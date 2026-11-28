@@ -1550,3 +1550,7 @@ Format (at most 6 lines):
 - Done: render 7 (run 46189159447): in-scene log and number cards (pedestal, lit, shadow, three-quarter), labels on objects, lower-third two-line monospace subtitles, no selection boxes, effect sounds 60 ms earlier. Output QA all PASS except FLICKER 8.13 s (4.4) and 11.90 s (13.4, whip pan). Study run 46193890204: 1.75 / 1.18 / longest gap 3.6 s (render 6: 2.49 / 1.51 / 2.7 s). Reviewer session_01YGjqKHUohhUY27ua5pNCUo.
 - Lesson: the 120 fps blended screen must cover every window after a scene change, whip pans included; and moving info pieces into the 3D world makes them camera motion for the action counter.
 - Left: the reviewer verdict; the owner decides between render 7 as it is, or render 8 with render 6's overlay info pieces plus the rest.
+
+## 2026-11-29 · claude/tech-hz1100-29nov · Tech reel 29 Nov: how a screen draws 1,100 pictures a second (build)
+- Done: 2.5D map scene scripts/explainer/tech-hz1100.html and config (engine of tag-relay, new ink-green colour world, six new cards with counts and fills), direction card with the three lab gaps, review file, captions.json entry (tech, 29 Nov 20:30, showdown, laptop).
+- Left: 60 fps flicker check, outside stills check, render 1, Output QA, action count, reviewer. Light ground tried and dropped: Output QA LOOK fails it against the dark gold.
