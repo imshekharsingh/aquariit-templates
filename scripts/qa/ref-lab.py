@@ -605,7 +605,7 @@ GAPS = [('actions_s', 'actions a second', True), ('moving', 'things moving at on
 COLS2 = [('raw30_s', 'actions/s raw 30 fps', '{:.2f}'), ('comp_s', 'actions/s camera removed', '{:.2f}'), ('cam_raw', 'camera share raw', '{:.2f}'), ('cam_comp', 'camera share left', '{:.2f}'),
          ('sync40', 'sync 40 ms %', '{:.0f}'), ('sync80', 'sync 80 ms %', '{:.0f}'), ('sync_ms', 'sync median ms', '{:+.0f}'), ('voice_share', 'voice-like % (est.)', '{:.0f}'),
          ('fx_voice', 'effects vs voice dB (est.)', '{:+.1f}'), ('bed_db', 'music bed dBFS (est.)', '{:.0f}'), ('hue', 'hue deg', '{:.0f}'), ('sat', 'sat %', '{:.0f}'),
-         ('contrast', 'contrast %', '{:.0f}'), ('same', 'sameness vs last 3', '{:.0f}')]
+         ('contrast', 'contrast %', '{:.0f}'), ('same', 'sameness vs nearest of last 3', '{:.0f}')]
 
 
 def colour_calibration(rows, last3):
@@ -622,11 +622,11 @@ def colour_calibration(rows, last3):
         prev = last3.get(r['label'], [])
         if not prev:
             print(f'SAMENESS {r["label"]}: no earlier reels of its channel given (--last3)'); continue
-        sc = [(n, sameness(r['_colour'], c)) for n, c in prev]; mean = float(np.mean([v for _, v in sc])); r['same'] = mean
-        flag = 'LOOKS LIKE THE LAST REELS' if mean >= thr else 'distinct enough'
-        print(f'SAMENESS {r["label"]} against its last {len(sc)}: ' + ', '.join(f'{n} {v:.0f}' for n, v in sc) + f'; mean {mean:.0f} against threshold {thr:.0f}: {flag}; '
+        sc = [(n, sameness(r['_colour'], c)) for n, c in prev]; mean = float(np.mean([v for _, v in sc])); top = max(v for _, v in sc); r['same'] = top
+        flag = 'LOOKS LIKE THE LAST REELS' if top >= thr else 'distinct enough'   # the nearest earlier reel decides: "seems like the previous reel" (owner, 28 Nov)
+        print(f'SAMENESS {r["label"]} against its last {len(sc)}: ' + ', '.join(f'{n} {v:.0f}' for n, v in sc) + f'; nearest {top:.0f}, mean {mean:.0f}, threshold {thr:.0f}: {flag}; '
               f'mean hue {r["hue"]:.0f} deg against ' + ', '.join(f'{c["hue"]:.0f}' for _, c in prev) + f'; palette {r["_colour"]["hexes"]}')
-        r['same_flag'] = mean >= thr
+        r['same_flag'] = top >= thr
 
 
 def scorecard(rows, last3=None):
@@ -657,7 +657,7 @@ def scorecard(rows, last3=None):
         print(f'GAP {r["label"]} against the reference median of {len(refs)}: ' + ('; '.join(f'{i}) {t}' for i, t in enumerate(gaps([r]), 1)) or 'none over 5 %'))
     for r in ours:
         if r.get('same') is not None:
-            print(f'GAP {r["label"]} colour: sameness {r["same"]:.0f} against its last reels' + (' - LOOKS LIKE THE LAST REELS: change the accent hue or the ground colour, not only the layout' if r.get('same_flag') else ' - distinct enough'))
+            print(f'GAP {r["label"]} colour: sameness {r["same"]:.0f} against its nearest earlier reel' + (' - LOOKS LIKE THE LAST REELS: change the accent hue or the ground colour, not only the layout' if r.get('same_flag') else ' - distinct enough'))
         b = [x for x in refs if x.get('fx_voice') is not None]
         if r.get('fx_voice') is not None and b and r['fx_voice'] - med([x['fx_voice'] for x in b]) > 3:
             print(f'GAP {r["label"]} balance: effects {r["fx_voice"]:+.1f} dB against the voice, references {med([x["fx_voice"] for x in b]):+.1f} dB (estimates): effects too loud')
