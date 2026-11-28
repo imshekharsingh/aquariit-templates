@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-28 · claude/critic-gold3d-v7-r6 · main account: reviewer verdict on the 3D kit v7, render 6
+- Real MP4 vs render 4: NOT READY, not STABLE (animation 7.0, cleanliness 6.0, premium 7.5). Livelier (2.49 actions a second vs 1.79); FLICKER at 8.13 / 14.40 s waived (not visible). Faults: the 24-to-11 counter shows "3 + 8" over 19-15 after "eleven", two empty selection boxes (15.6 s, 19.7-20.2 s), a stamp over the 12's leader, ghosted app labels at 3.0 s. Exact fix for one last render in review/tech/showreel-tech-gold3d-v7.md.
+
+## 2026-11-28 · claude/v7-r6-preview-card · other account (Inputs): the v7 card in Inbox > Tests shows render 6
+- templates/showreels/previews.json: showreel-pv-tech-gold3d-v7 now points at study/showreel-tech-gold3d-v7-r6-preview.mp4 (was render 3).
 ## 2026-11-28 · claude/owner-chat-28nov-eve · owner chat: evening update
 - Two full-video reviewer runs on the web focus test (render 1 KEEP, render 2 SWAP); the other account promoted render 2 as the 19:00 web post (#1750). Reviews cost about $2 and $9.5 (over the $5 cap: brief a tighter cap next time).
 - Turns Out 27 Nov reel (c3-27nov): DROPPED, not rebuilt (a reel is built only on its own day). The probe can stop flagging it.
