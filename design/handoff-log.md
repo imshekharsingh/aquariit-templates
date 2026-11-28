@@ -8,6 +8,8 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-28 · claude/v7-r6-preview-card · other account (Inputs): the v7 card in Inbox > Tests shows render 6
+- templates/showreels/previews.json: showreel-pv-tech-gold3d-v7 now points at study/showreel-tech-gold3d-v7-r6-preview.mp4 (was render 3).
 ## 2026-11-28 · claude/owner-chat-28nov-eve · owner chat: evening update
 - Two full-video reviewer runs on the web focus test (render 1 KEEP, render 2 SWAP); the other account promoted render 2 as the 19:00 web post (#1750). Reviews cost about $2 and $9.5 (over the $5 cap: brief a tighter cap next time).
 - Turns Out 27 Nov reel (c3-27nov): DROPPED, not rebuilt (a reel is built only on its own day). The probe can stop flagging it.
