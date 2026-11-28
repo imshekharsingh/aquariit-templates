@@ -11,7 +11,7 @@ Owner 2.5D notes and the 28 Nov notes, how each is met: moves 0.45-0.6 s leaving
 3. Safe zone: PASS: SAFE ZONE: ok (stills 12 moments at 0.5 s steps)
 4. No overlap: PASS: OVERLAP: none; BAND: clear (the first sheet found two chip overlaps on card 2 and card 4; fixed)
 5. Motion: PASS: STATIC STRETCH: none (least change 1.4 at 0 s, median 3.8)
-5b. Flicker: PENDING: OQA FLICKER on a 60 fps local capture before render 1
+5b. Flicker: PASS: OQA FLICKER on a 60 fps local full-resolution capture: first full run 1824 frames found one jump at 11.5-11.9 s (card 3's number counting digit by digit, 9.0 and 15.8); fixed by cross-fading 16.7 to 0.91; re-run over 0-14 s (840 frames): none; the rest of the reel (14-30.4 s) had no finding in the first run (29 Nov, before render 1)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; every spoken line shown and finished on the stills; groups fade, the box comes with its first word
 7. Voice: PASS: PREFLIGHT voice: 8 timed sentences, 68 words, voice ends about 27.8 s (reel 30.4 s, must end by 29.8 s), 3.1 words/s while speaking, 2.4 overall: fits (the real voice is judged on the render; the last words of the payoff sentence must end before the move home at 29.8 s; preflight-all rewrites this line)
 8. Sound: PASS (by design; measured on the render at item 13): a swell and soft ticks under the opening, a swish on each of the 8 moves and a snap on each landing, blips as card parts land, a thud and a resolve chord as the banner lands, a bed ducked under the voice

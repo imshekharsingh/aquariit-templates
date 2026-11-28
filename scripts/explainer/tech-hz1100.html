@@ -225,10 +225,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   (function(){ var p = PAN[3], cs = rgb(COL[3]); E(p, 'ph', '', 'THE PANEL');
     var gd = svgBox(p, 'left:24px;top:70px', 150, 110), cells = [], sw;
     for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) cells.push(S(gd._s, 'rect', { x: 4 + c * 24, y: 4 + r * 26, width: 20, height: 22, rx: 5, fill: cs, opacity: .25 }));
-    var big = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:#fff;white-space:nowrap', '16.7'), un = E(p, '', 'left:196px;top:156px;font:800 22px/1 var(--m);letter-spacing:.03em;color:' + cs + ';white-space:nowrap', 'MS A PICTURE'), sm = E(p, '', 'left:24px;top:214px;font:800 24px/1.2 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'THE NEW ONE: 0.91 MS');
+    var big = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:#fff;white-space:nowrap', '16.7'), big2 = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:' + cs + ';white-space:nowrap', '0.91'), un = E(p, '', 'left:196px;top:156px;font:800 22px/1 var(--m);letter-spacing:.03em;color:' + cs + ';white-space:nowrap', 'MS A PICTURE'), sm = E(p, '', 'left:24px;top:214px;font:800 24px/1.2 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'THE NEW ONE: 0.91 MS');
     X[3] = function(lt, t){ ent(gd, lt, .05, 'l', .3); cells.forEach(function(c, n){ var rr = Math.floor(n / 6), u = P(lt, .35 + rr * .1, .55 + rr * .1); c.setAttribute('opacity', (.25 + .75 * u).toFixed(3)); });
-      ent(big, lt, .3, 'up', .3); ent(un, lt, .55, 'up', .3); var k = io(P(lt, .9, 1.9)); var v3 = 16.7 + (0.91 - 16.7) * k; big.textContent = v3 >= 10 ? v3.toFixed(1) : v3.toFixed(2); big.style.color = rgb(cmix([255, 255, 255], COL[3], k));
-      ent(sm, lt, 1.9, 'up', .35); };
+      ent(big, lt, .3, 'up', .3); ent(un, lt, .55, 'up', .3); var k = io(P(lt, 1.0, 1.6)); big.style.opacity = (cl(P(lt, .3, .45)) * (1 - k)).toFixed(3); big.style.transform = 'translateY(' + (-30 * k).toFixed(2) + 'px)';
+      big2.style.opacity = k.toFixed(3); big2.style.transform = 'translateY(' + (30 * (1 - k)).toFixed(2) + 'px) scale(' + (.9 + .1 * k).toFixed(3) + ')'; ent(sm, lt, 1.9, 'up', .35); };
   })();
   // 4: PER SECOND: the count climbs to 1,100 (HD) with the ticks filling
   (function(){ var p = PAN[4], cs = rgb(COL[4]); E(p, 'ph', '', 'PICTURES A SECOND');
