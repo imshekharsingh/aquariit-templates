@@ -126,16 +126,29 @@ const NUM_AT = { n24: [210, 800], n11: [190, 880], n12: [890, 860] };
 const anchorOf = (v3) => { const p = v3.clone().project(S.cam); return p.z < 1 ? [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H] : null; };
 // render 3 plan critic (item 13): big words on the wide and clean shots only, none on the close shots; "TANGLED" (the number spot already shows 24); no grey older word
 const END_T = TOTAL - 1.86;                                           // the dolly home starts 0.7 s before this; the headline and the pill leave as it starts
-const HEAD_ = W3D.headline({ y: 486, words: [{ t: .5, text: 'ONE TOOL' }, { t: 1.4, t1: BOARD, text: '3 APPS' }, { t: 3.1, t1: T_IN + 1.3, text: '8 TOOLS' },
-  { t: C.twenty - .05, t1: HUB_IN - .55, text: 'TANGLED', color: '#ff5a5a' }, { t: C.same, t1: END_T - .45, text: 'LESS WIRING', color: '#5be29a' }] });
+const HEAD_ = () => ({ box: null, el: null });   // the big words are labels on their objects now (reference 20 study, 28 Nov: no centred top word, no box)
 // render 3 plan critic (B, structure): one step pill, one fixed place, 24 px under the subtitles' lowest line and above the headline
 const PILL_ = W3D.headline({ y: 406, pill: true, words: [{ t: .5, text: '01 / 04 · THE SETUP' }, { t: T_IN + 1.3, text: '02 / 04 · THE WIRING' }, { t: C.twenty - .05, text: '03 / 04 · THE PROBLEM' }, { t: C.hub, t1: END_T - .45, text: '04 / 04 · THE FIX' }] });
 
 const shadows = [...apps.map((m) => W3D.contactShadow(S, m, { w: 2.4, d: .6, strength: .9 })), W3D.contactShadow(S, hub, { w: 1.4, d: 1.4, rest: 0, strength: .7 }), W3D.contactShadow(S, newTool, { w: .8, d: .8, rest: 0, strength: .6 })];
 
 // ---------- captions ----------
-const KEYS = [[4, 4], [3, 4], [4, 5], [2, 3], [8, 8], [4, 6], null];   // the last line has no box: "LESS WIRING" carries it, and the box's top came within 6 px of "apps," (TEXT CLEAR)
-const cap = W3D.captions({ y: 190, size: 60, lh: 1.6, handles: false, scrimRGB: '10,10,11', scrimA: [.985, .965], scrimMid: 175, lines: TL.scenes.map((s, i) => ({ t0: i === 0 ? -.2 : s.start, t1: i === TL.scenes.length - 1 ? TOTAL + 1 : s.end, words: s.words.map((w) => w.w), times: s.words.map((w) => w.t0), keyIdx: KEYS[i] })) });
+const KEYS = [[4, 4], [3, 4], [4, 5], [2, 3], [8, 8], [4, 6], null];   // key words: an underline draws under them (never a box)
+// the spoken line, reference 20 study (28 Nov): lower third (above the Instagram overlay), two short lines, a monospace face, the whole phrase visible at once, only the current word lifts 6 px and takes the accent; no grey older words, no box, no top strip
+const ACCENT = '#5fe3c0', SUBF = '"JetBrains Mono","DejaVu Sans Mono",ui-monospace,Menlo,monospace';
+const subs = TL.scenes.map((sc, i) => { const ws = sc.words.map((w) => w.w), n = ws.length; let best = n > 2 ? 1 : 0, bd = 1e9;   // split after word k: the two lines as equal as possible
+    if (n > 2) for (let k = 1; k < n; k++) { const a = ws.slice(0, k).join(' ').length, b = ws.slice(k).join(' ').length, d = Math.abs(a - b); if (d < bd) { bd = d; best = k; } }
+    const el = document.createElement('div'); el.style.cssText = 'position:absolute;left:56px;top:1176px;width:968px;pointer-events:none;z-index:5;opacity:0;font:600 54px/1.26 ' + SUBF + ';color:#f2f4f8;letter-spacing:-.02em;text-align:left';
+    const spans = []; [ws.slice(0, best || n), n > 2 ? ws.slice(best) : []].forEach((line, li) => { if (!line.length) return; const row = document.createElement('div'); row.style.cssText = 'margin-bottom:10px';
+      const chip = document.createElement('span'); chip.style.cssText = 'display:inline-block;padding:8px 20px 10px;border-radius:16px;background:rgba(10,10,11,.74)'; row.appendChild(chip);
+      line.forEach((w, k) => { const sp = document.createElement('span'); sp.textContent = w; sp.style.cssText = 'display:inline-block;position:relative;margin-right:' + (k < line.length - 1 ? '.62em' : '0'); const ul = document.createElement('i'); ul.style.cssText = `position:absolute;left:0;bottom:-2px;height:4px;width:0;border-radius:2px;background:${ACCENT}`; sp.appendChild(ul); chip.appendChild(sp); spans.push({ sp, ul }); }); el.appendChild(row); });
+    document.body.appendChild(el); const ki = KEYS[i]; return { el, spans, sc, ki }; });
+const cap = (t) => { subs.forEach((S_, i) => { const sc = S_.sc, t0 = i === 0 ? -.2 : sc.start, t1 = i === TL.scenes.length - 1 ? TOTAL + 1 : sc.end, a = clamp((t - (t0 - .05)) / .15) * clamp((t1 + .3 - t) / .15);
+    S_.el.style.opacity = a.toFixed(3); if (a <= 0) return;
+    S_.spans.forEach((w, k) => { const tw = sc.words[k].t0, nx = k + 1 < sc.words.length ? sc.words[k + 1].t0 : t1, up = sm(prog(t, tw, tw + .12)) * (1 - sm(prog(t, nx - .02, nx + .12)));
+      w.sp.style.transform = `translateY(${(-6 * up).toFixed(2)}px)`; w.sp.style.color = up > .01 ? mixCol(up) : ''; const key = S_.ki && k >= S_.ki[0] && k <= S_.ki[1];
+      w.ul.style.width = (key ? 100 * sm(prog(t, tw, tw + .3)) : 0).toFixed(1) + '%'; }); }); };
+const mixCol = (k) => { const a = [242, 244, 248], b = [95, 227, 192]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`; };
 
 // ---------- camera: one shot per beat, each with a reason; never the same move type twice in a row ----------
 const START = { pos: [-5.5, 2.1, 9.6], look: [-1.88, .95, 2], fov: 42 };
@@ -308,7 +321,7 @@ const ACT = (() => {
   const selEl = document.createElement('div'); selEl.style.cssText = 'position:absolute;pointer-events:none;z-index:7;border:5px solid #4a8cff;border-radius:10px;background:rgba(74,140,255,.16);opacity:0'; document.body.appendChild(selEl);
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const h = document.createElement('i'); h.style.cssText = `position:absolute;width:16px;height:16px;background:#fff;border:3px solid #4a8cff;${a < 0 ? 'left' : 'right'}:-11px;${b < 0 ? 'top' : 'bottom'}:-11px`; selEl.appendChild(h); });
   const numRect = (at, bx) => [at[0] - 112, bx[1] + 52, at[0] + 112, bx[1] + 214];
-  const SEL = [{ t0: 1.55, d: 1.0, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: T_IN + .5, d: 1.2, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: C.twenty + .3, d: .75, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: C.same + .3, d: .6, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: CASC[1] - .1, d: 1.8, num: 1, rect: () => LAST_NUM && NUM_AT && numRect(NUM_AT.n24, LAST_NUM.box) },
+  const SEL = [], SEL_OLD = [{ t0: 1.55, d: 1.0, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: T_IN + .5, d: 1.2, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: C.twenty + .3, d: .75, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: C.same + .3, d: .6, rect: () => LAST_HEAD && LAST_HEAD.box }, { t0: CASC[1] - .1, d: 1.8, num: 1, rect: () => LAST_NUM && NUM_AT && numRect(NUM_AT.n24, LAST_NUM.box) },
     { t0: 14.25, d: 1.1, num: 1, rect: () => LAST_NUM && numRect(NUM_AT.n11, LAST_NUM.box) }, { t0: PAY + .55, d: 5, num: 1, rect: () => LAST_NUM && numRect(NUM_AT.n12, LAST_NUM.box) }];
   const JUMPS = [];   // keyword jump: the headline word bounces once as it is said
   const selUpdate = (t) => { if (LAST_HEAD && LAST_HEAD.el) { const jp = JUMPS.reduce((a, t0) => a + Math.sin(Math.PI * prog(t, t0, t0 + .38)), 0); LAST_HEAD.el.style.transform = `scale(${(1 + .1 * jp).toFixed(3)})`; }
@@ -412,8 +425,19 @@ function frame(t) {
   dimPass(t); ACT.update(t);
   if (t < 1.3) { const np = new THREE.Box3().setFromObject(apps[0]).getCenter(new THREE.Vector3()); focus.copy(p.look).lerp(np, 1 - prog(t, 1.0, 1.3)); }   // Notes sharp while it slams in
 }
+
+// ---------- the big words as labels that sit on their objects (reference 20 study: not a centred top word) ----------
+const LBL = (() => { const mk = () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:5;opacity:0;white-space:nowrap;font-family:"Inter Display",Inter,system-ui,sans-serif;font-weight:900;font-size:86px;line-height:1;letter-spacing:-.02em;padding:10px 26px 14px;border-radius:26px;background:rgba(10,10,11,.66);text-shadow:0 3px 18px rgba(5,4,12,.8)'; document.body.appendChild(d); return d; };
+  const nTools = (t) => ORDER.reduce((n, j, o) => n + (t >= T_IN + o * STEP + .32 ? 1 : 0), 0);
+  const L = [{ t0: .5, t1: 1.5, text: () => 'ONE TOOL', at: () => V(AX(0), 2.75, 2) }, { t0: 1.4, t1: BOARD, text: () => '3 APPS', at: () => V(0, 2.85, 2) },
+    { t0: 3.1, t1: T_IN + 1.3, text: (t) => nTools(t) + ' TOOLS', at: () => V(0, BY + BH_ / 2 + .5, BZ) }, { t0: C.twenty - .05, t1: CASC[1] + .1, text: () => 'TANGLED', color: '#ff5a5a', at: () => V(1.5, 1.7, -.9) },
+    { t0: C.same, t1: END_T - .45, text: () => 'LESS WIRING', color: '#5be29a', at: () => V(HUB_P.x, HUB_P.y + .2, HUB_P.z + .6) }].map((o) => ({ ...o, el: mk() }));
+  return (t) => { for (const o of L) { const a = eout((t - o.t0) / .28) * (1 - sm(prog(t, o.t1 - .25, o.t1))); const p = a > .01 ? anchorOf(o.at()) : null;
+      if (!p) { o.el.style.opacity = '0'; continue; } const e = eout((t - o.t0) / .28), x = clamp(p[0], 270, 810), y = clamp(p[1], 520, 1050);
+      o.el.textContent = o.text(t); o.el.style.color = o.color || '#fff'; const w = o.el.offsetWidth, h = o.el.offsetHeight;
+      o.el.style.opacity = a.toFixed(3); o.el.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${(y - h / 2 + (1 - e) * 30).toFixed(1)}px)`; } }; })();
 let LAST_HEAD = null; const HEAD = (t) => { const a = HEAD_(t), b = PILL_(t); LAST_HEAD = { box: a.box, pill: b.box, el: a.el }; return LAST_HEAD; };   // both leave at END_T, before the loop joins frame 0
-window.render = (t) => { t = clamp(t, 0, TOTAL); frame(t); S.draw(t); cap(t); HEAD(t); ACT.selUpdate(t); };
+window.render = (t) => { t = clamp(t, 0, TOTAL); frame(t); S.draw(t); cap(t); HEAD(t); LBL(t); ACT.selUpdate(t); };
 // the headline never sits on an object: which tiles (or the hub, the New tile) its words touch at t
 window.__headCheck = (t) => { frame(clamp(t, 0, TOTAL)); HEAD(clamp(t, 0, TOTAL)); const bs = [LAST_HEAD && LAST_HEAD.box, LAST_HEAD && LAST_HEAD.pill].filter(Boolean); if (!bs.length) return []; return [...apps, ...tools, hub, newTool].filter((m) => { if (!m.visible) return false; const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).project(S.cam); return c.z < 1 && bs.some((b) => W3D.overlaps(W3D.screenBox(S, m, -10), b)); }).map(nameOf); };
 window.__layoutCheck = (t) => { frame(clamp(t, 0, TOTAL)); return { band: 0, wall: false }; };

@@ -341,10 +341,10 @@
    }
   ],
   "subs": [
-   0.09,
-   0.22
+   0.6,
+   0.72
   ],
-  "subs_why": "v7 has its subtitles at the top (y 190-400 of 1920), not in the tech default band; the checks leave this band out (its words change on purpose)"
+  "subs_why": "v7 has its subtitles in the lower third (y 1150-1380 of 1920, above the Instagram overlay), two short lines; the checks leave this band out (its words change on purpose)"
  },
  "say": {},
  "look": "3d",
