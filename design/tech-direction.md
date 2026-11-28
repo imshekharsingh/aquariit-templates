@@ -63,6 +63,6 @@ This page sets the look; design/rules-tech.md keeps the facts, brand and safety 
 - Ground dark, objects colourful (purple, warm orange / amber glowing cables, neon green, colourful app tiles); no two-accent cap.
 - One continuous 3D world per reel; the camera travels through it; objects recur (product block, chip, cables).
 - Real artifacts (code cards, JSON, login dialog, dated announcement page); ideas drawn as pictures (3 x 8 = 24 as cables).
-- Captions: the spoken line word by word near the top, 54-64 px, grey spoken words, white current word, key word in a thin #4a8cff selection box with square handles; no keyword bar.
+- Captions: the spoken line word by word near the top, 54-64 px, grey spoken words, white current word, key word in a thin #4a8cff selection box with square handles; no keyword bar. **BANNED (owner, 29 Nov 2026, design/safety.md item 20): no selection box with handles, no one-line top transcript with grey older words; use the phrase caption (design/references.md R-ref 29 Nov 2026).**
 - Real product logos allowed to identify the product (rules-tech.md L7). No presenter.
 - Craft check questions 2 ("one bold word outside the object") and 5 ("only white, grey, signal, heat") now read: "is the key word boxed in the caption line?" and "is the ground dark with colour on the objects?".

@@ -9,7 +9,7 @@ Stills: review/tech/study-25nov/kit-phase1.jpg (frames at 0.1, 1.0, 1.4, 2.6, 4.
 | 3 cables | `W3D.cable(S, pts, {color, radius, glow, pulse, floorGlow})` | thick tube + white-hot core (HDR, bloom), additive light ribbon on the floor, a point light that rides the travelling pulse; `update(t, on)` |
 | 4 depth of field | `S.focus = obj` (on by default, `S.dof`) | focus plane follows the hero, objects within `focusRange` stay sharp |
 | 5 layout | `W3D.place(THREE, objs, {mode: row/column/stack/ring})`, `W3D.check(S, objs, rects)`, `W3D.clearOf(S, obj, rects)` | placement from real bounding boxes; screen-rectangle check against logos, labels and the caption band; the demo asserts none of them touch (`window.__layoutCheck(t)`) |
-| captions | `W3D.captions({lines:[{t0,t1,text,key}]})` | spoken line near the top, 60 px, grey words, current word white, key word in a thin blue (#4a8cff) selection box with square handles |
+| captions | `W3D.captions({lines:[{t0,t1,text,key}]})` | spoken line near the top, 60 px, grey words, current word white, key word in a thin blue (#4a8cff) selection box with square handles | **BANNED (owner, 29 Nov 2026, design/safety.md item 20): no selection box with handles, no one-line top transcript with grey older words; use the phrase caption (design/references.md R-ref 29 Nov 2026).**
 
 Usage order per frame: set the objects and camera from t, `cable.update(t, on)`, each `shadow.update()`, `S.draw(t)`, caption fn(t).
 Cost (local software GPU, 1080x1920): about 2 s a frame (same chain as the quality test: HDR + 4 bloom mips + 24-tap DOF). Floor, props, shadows and cable add little.
