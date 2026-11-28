@@ -1,6 +1,6 @@
-# Review: showreel-c3-tap-targets (c3, no date: onGo, the owner posts on response)
+# Review: showreel-c3-tap-targets (c3, posts 29 Nov 2026 14:00 IST)
 
-Turns Out design series, queue of 10 (owner, 21 Nov 2026: "add 10 more to Turns Out upload section, I'll decide upload time"; design/c3-queue.md).
+Turns Out design series, held design rebuilt on the improved kit (29 Nov 2026, the next unposted one: menu-spacing and stop-centring posted 21 Nov, optical-centre withdrawn).
 Scene scripts/channel3/design/thumb.js (copy for the tools: scripts/channel3/tap-targets.html). AUTO lines from preflight.mjs, stills.mjs, flow.mjs and
 qa/align.mjs on scripts/channel3/tap-targets.json.
 
@@ -16,7 +16,6 @@ qa/align.mjs on scripts/channel3/tap-targets.json.
 10. Facts: PASS: touch targets should be at least about 1 cm x 1 cm, targets packed close together cause wrong taps, and primary calls to action deserve a larger tap target (Nielsen Norman Group, Touch Targets on Touchscreens); WCAG 2.2 SC 2.5.8 asks for a minimum target size or spacing; the app and restaurant are invented; sources (read in full in the Sources run 44949452447 and the second Sources run for WCAG 2.5.8): Touch Targets on Touchscreens (Nielsen Norman Group); Understanding SC 2.5.8 Target Size (Minimum) (W3C WCAG 2.2)
 11. Post data: PASS: captions.json entry (c3, engine design, concept, onGo: no date, owner posts on response); caption: the claim, the fixes as a numbered list with one reason each, a save ask and one question; 6 keywords, 5 hashtags; 2 sources
 12. Review file: PASS: this file, items 1-12 and 14-20 before the one render; ALIGN: ok (1 groups); local Output QA copy: FILL median 92% (0% of samples under 80%), GRADE subject vs surroundings 0.73, ELEMENTS longest gap 1.6 s at 14.4-16.0 s
-13. After the render: PASS: render 1 (run 44951340021): OUTPUT QA PASS (PACE 2.66 words/s, GRADE 0.73, FILL median 92%, ELEMENTS longest gap 1.5 s, NUMBERS none past the voice, DEAD none, SOUND 100% cues audible, LOUD -14 LUFS)
 14. Cuts: PASS: FLOW: cuts 0
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 100% (median step 1.4, 0 declared transitions)
@@ -27,4 +26,13 @@ qa/align.mjs on scripts/channel3/tap-targets.json.
 
 Owner feedback (design/owner-feedback.md) against the stills: "doesn't look aligned": ALIGN where the scene declares groups; "drum-like sounds": no drum kinds; "frame 0": one message first, the flaw obvious at phone size; "feels useless": every element on screen takes part; numbers on screen never run ahead of the voice (end states as words); "same background": its own stage.
 
-Critic: PENDING (an independent session writes CRITIC: READY or NOT READY; the owner's watch decides the post).
+
+13. After the render: PENDING (render 1 not started)
+
+Rebuild notes (29 Nov): voice is seven spoken sentences with breaths (V1-V3); before = two small buttons side by side with no gap (B1, source NN/g); fresh cobalt-blue colour world with the broken state kept saturated; claim on frame 0 leaves at the second sentence (first build had it leaving at 0 s, caught on the stills); ticks on every slot, chip and tap (KREF.tick); bed 4 dB lower; BEFORE thumbnail 230 px wide at 1080.
+Lab inputs closed (direction card): sound hit on every change, bed lower, small actions inside the card.
+Colour world vs the last three Turns Out reels (text-on-photo violet night, price-list dark teal, fix-invite pale fridge): cobalt blue (hue about 220), clearly different at a glance.
+PREMIUM: animation 7/10 (t 8-10.6 buttons spring and measure), cleanliness 7/10 (t 17.5), premium 7/10 (t 12-17.5); weakest: t 15-19, the tail is mostly the held card with small sparks.
+STILLS CHECK: PENDING (outside session)
+Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
+PREFLIGHT-ALL: FAIL REVIEW - no "STILLS CHECK: APPROVED (<session>, <date>): ..." line: the stills check approves the card and the stills together before the render
