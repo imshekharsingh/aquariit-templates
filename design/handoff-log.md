@@ -1534,6 +1534,14 @@ Format (at most 6 lines):
 - Recipe that predicts the render: capture the window at 120 fps (KIT_SCALE=0.25, techkit/capture.cjs), blend four frames into one (ffmpeg tmix=frames=4, select every 4th, 30 fps), run output-qa.py --only flicker on it. The raw 60 fps screen misses entrance ghosting and over-reports elsewhere.
 - Left: a reviewer on the real MP4 (R2 study/showreel-tech-gold3d-v7-r6-preview.mp4) where reel-fetch works; the owner decides whether two marginal flicker moments are acceptable or a 7th render is worth it.
 
+## 2026-11-29 · claude/ref-lab-v2-results · other account (Inputs): lab v2 results written
+- design/references.md "Lab v2 results": the new numbers for refs 15, 16, 18, 19 against web popover, tech tag-relay, 3D kit v7 r6 and Turns Out text-on-photo, and each channel's top 2-3 gaps tied to a kit piece or a reviewer question; design/critic.md "Motion density" gets reviewer questions 4-6 (sound on the frame, effects against voice and bed, ground hue against the last reel).
+- Findings: the references' camera barely translates (removal changes nothing); sound sync sits near chance, only the offset sign (refs 20 ms early, v7 45 ms late) and the "any hit within 250 ms" share mean something; the lab flags the tech tag-relay reel (73 against ai-words, threshold 67): the owner's 28 Nov "like the previous reel". scripts/qa/ref-lab.py now flags on the nearest earlier reel, not the mean (not re-run).
 ## 2026-11-29 · claude/kit-ref-live-screen · KREF.liveScreen and KREF.tick (ref lab kit pieces)
 - Done: scripts/explainer/kitref.js gains liveScreen (typing prompt, rows fading in 4+ frames, ticking badge, button to check; every change a fade, FLICKER-safe) and tick (one-line high tick cue, also on KM / KMAP); how-to in the kit header and a line in design/runbook-reels.md; test scene scripts/previews/kit-ref-live.html with one stills sheet and a 60 fps local flicker screen (no render).
 - Left: web and 2.5D tech builders use it from the next daily build; the flicker screen on a real reel's MP4 is still the proof.
+
+## 2026-11-29 · claude/refs-29nov · Reference check: refs 20 and 22 studied, caption likeness fixed for v7
+- Done: lab run 46183263375 (refs 20, 22 and v7 r6); pattern cards with the 12-row coverage card in design/references.md; ref 20 against v7: the top grey-fade subtitle and blue selection box are too close, exact change sent to the Inputs and v7 sessions; safety item 20, critic "Caption and box likeness", todo line for KREF.caption "phrase"; STUDY RULES 5 (daily check) and 6 (coverage card) plus the skill lines; refs 20 and 22 marked studied.
+- Left: v7 applies the caption change; the 04:55 builders read the card.
+

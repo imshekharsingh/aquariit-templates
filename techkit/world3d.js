@@ -7,7 +7,7 @@
 //   const cb = W3D.cable(S, points, o)         gap 3: thick glowing tube, emissive core, light on the floor, a pulse that travels along it
 //   S.focus = obj | Vector3 | null             gap 4: depth of field is ON by default and follows the hero (S.dof = {aperture, maxR, on})
 //   W3D.place / W3D.screenBox / W3D.clearOf    gap 5: row/stack/ring placement from real sizes; keep objects off logos and labels (screen rectangles)
-//   W3D.captions(opt)                          the spoken line near the top, word by word: grey words, current word white, key word in a blue selection box
+//   W3D.captions(opt)                          the spoken line near the top, word by word: grey words, current word white, key word in a blue selection box (BANNED 29 Nov 2026, safety item 20: do not use; see design/references.md)
 //   S.draw(t, o)                               draws a frame (call world.update(t), cable.update(t), shadow.update() first)
 // Helpers: W3D.roundBox, W3D.roundedShape, W3D.tex, W3D.gloss(color, o) (clearcoat material).
 window.W3D = (() => {

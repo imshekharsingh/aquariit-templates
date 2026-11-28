@@ -83,6 +83,9 @@ A study is finished only when it leaves at least one kit piece (or a dated todo 
 action and sound count of the reference next to one of our reels. Weekly, the spare usage night counts our newest reels against the kept references
 (design/references.md "STUDY RULES").
 
+Daily reference check (owner, 29 Nov 2026): every morning the daily starter (04:55 IST) reads the app's new references (asks.yml refs); a new one gets a study session the same morning (lab run, pattern card, one kit piece, one reviewer question, refs-done), and builders read the newest lab block first.
+Required coverage card (owner, 29 Nov 2026): the pattern card answers 12 rows, each MEASURED (lab line), LOOKED (strip or sheet time) or N/A (why): motion density, move timing and easing, camera language, transitions, captions and on-screen words, typography, layout and safe zone, colour and light, sound, voice, script and story, performance (design/references.md STUDY RULES 6).
+
 ## Every layer (what it is, how we would build it)
 
 - **A component** (text, captions, stickers, cards, UI, charts, maps): we rebuild the TECHNIQUE in our kit with our own content.
