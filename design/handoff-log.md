@@ -1537,3 +1537,8 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/kit-ref-live-screen · KREF.liveScreen and KREF.tick (ref lab kit pieces)
 - Done: scripts/explainer/kitref.js gains liveScreen (typing prompt, rows fading in 4+ frames, ticking badge, button to check; every change a fade, FLICKER-safe) and tick (one-line high tick cue, also on KM / KMAP); how-to in the kit header and a line in design/runbook-reels.md; test scene scripts/previews/kit-ref-live.html with one stills sheet and a 60 fps local flicker screen (no render).
 - Left: web and 2.5D tech builders use it from the next daily build; the flicker screen on a real reel's MP4 is still the proof.
+
+## 2026-11-29 · claude/refs-29nov · Reference check: refs 20 and 22 studied, caption likeness fixed for v7
+- Done: lab run 46183263375 (refs 20, 22 and v7 r6); pattern cards with the 12-row coverage card in design/references.md; ref 20 against v7: the top grey-fade subtitle and blue selection box are too close, exact change sent to the Inputs and v7 sessions; safety item 20, critic "Caption and box likeness", todo line for KREF.caption "phrase"; STUDY RULES 5 (daily check) and 6 (coverage card) plus the skill lines; refs 20 and 22 marked studied.
+- Left: v7 applies the caption change; the 04:55 builders read the card.
+

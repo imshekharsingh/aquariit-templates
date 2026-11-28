@@ -66,3 +66,5 @@ overlays, our type and sound). This overrides "Images: code only" for these two 
 - GitHub does the fetching and processing: the session writes search terms or file URLs into the config; the "Media" workflow (Openverse /
   Wikimedia / NASA / LoC APIs, no keys) downloads, checks the licence, cuts/resizes, stores in R2 and the render pulls it. Sessions do not
   download media themselves.
+20. Caption treatment (owner, 29 Nov 2026, from ref 20 against the 3D kit v7): a reference's caption treatment as a whole is not ours to reuse. Never combine its placement, one-line strip, grey-fade of older words and highlight style (for example the blue selection box with corner handles) in one reel. Pick one of ours: phrase visible, current word lifted and accent-coloured, underline on the keyword (kit CAPTION "phrase").
+
