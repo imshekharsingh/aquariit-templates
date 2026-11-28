@@ -12,6 +12,7 @@ STUDY RULES (owner, 28 Nov 2026: "learning from references should be the right p
 2. A study is done only when it has produced at least ONE kit piece (or a dated todo line naming it) and ONE reviewer question in design/critic.md; notes alone do not count.
 3. Measure, then re-measure: each study runs the reference lab (asks.yml refs-study with "lab": true: crop, action and sound count, moves, key-moment strips, scorecard; skill reverse-any-video "Study with the lab") on the reference AND one of our reels; every week (spare usage night)
    the newest reels of each channel are counted again against the kept references and the gap goes in one line under that reference's card.
+4. Lab v2 (29 Nov 2026) adds four readings to every lab run: actions a second with the camera removed, sound-to-picture sync (share within 40 / 80 ms, median offset), voice / effects / music balance (estimates) and the colour world with a SAMENESS score against the channel's last 3 reels. Every gap line a study writes names one of these when it applies, and each is tied to a kit piece or a reviewer question (rule 2).
 Older study notes stay in attic/design/film-playbook.md ("Reference study 2" and "3") and design/webin20sec.md ("Density").
 
 ## R1. A numbered "20 graphic design styles" list (13 Oct 2026; design/experiments.md E7: 470K saves, 171K shares)

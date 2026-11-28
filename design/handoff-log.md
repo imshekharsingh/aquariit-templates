@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-29 · claude/ref-lab-v2 · other account (Inputs): reference lab v2 (no renders)
+- scripts/qa/ref-lab.py: SYNC (picture action onset against nearest sound hit, 40 / 80 ms share, median offset), BALANCE (voice / effects / music, labelled estimates), CAMERA (translation removed by phase correlation, chosen by the smallest residual so captions and UI frames cannot veto it; actions a second raw and compensated), COLOUR (5-colour Lab palette, hue / saturation / contrast, SAMENESS against the channel's last 3 reels, threshold calibrated on reference pairs). SCORECARD 2 and new GAP lines.
+- scripts/asks.mjs refs-study "lab": fetches each of our reels' last 3 same-channel reels from captions.json (postOn order) for SAMENESS. scripts/qa/ref-lab-test.py gained synthetic tests (pan + pops + clicks, voice / bed / effects, red / red / blue; the file now runs about 18 s in npm run check). Skill and STUDY RULES updated.
+- Left: run refs-study with lab on refs 15, 16, 18, 19 and write "Lab v2 results" in design/references.md (next).
 ## 2026-11-28 · claude/critic-gold3d-v7-r6 · main account: reviewer verdict on the 3D kit v7, render 6
 - Real MP4 vs render 4: NOT READY, not STABLE (animation 7.0, cleanliness 6.0, premium 7.5). Livelier (2.49 actions a second vs 1.79); FLICKER at 8.13 / 14.40 s waived (not visible). Faults: the 24-to-11 counter shows "3 + 8" over 19-15 after "eleven", two empty selection boxes (15.6 s, 19.7-20.2 s), a stamp over the 12's leader, ghosted app labels at 3.0 s. Exact fix for one last render in review/tech/showreel-tech-gold3d-v7.md.
 

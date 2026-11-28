@@ -17,6 +17,15 @@ Labels that start with "ref-" are references; anything else is one of OUR reels 
                time stamped) and TEXT LIFE: the largest text block in it, how it arrives (fade / scale / slide / word by word / pop) and its
                line height in px at 1080 wide.
 5. SCORECARD   one table row per video with all numbers side by side, and GAP lines: the 3 largest gaps of our reels against the references.
+LAB V2 (owner, 28-29 Nov 2026):
+6. SYNC        every picture action onset (30 fps, camera removed) against the nearest sound hit: share with a hit within 40 ms / 80 ms and the median
+               offset (+ = sound late, - = sound early). Audio hit times are corrected by HIT_LAG (the flux peak fires ~50 ms before the onset; measured on tone bursts).
+7. BALANCE     ESTIMATES (no stem separation): voice = windows where the 300-3400 Hz envelope pulses at syllable rate (2.5-7 Hz) with pauses; effects = hits outside voice;
+               "effects over voice" in dB, whether effects are quieter inside speech (ducking), and whether a music bed exists (the 10th-percentile level is audible all through).
+8. CAMERA      global translation per frame by phase correlation on 180x320 grey, subtracted before counting; reports actions a second without (raw) and with compensation.
+               Only translation is removed: zoom, rotation and parallax stay in the residual.
+9. COLOUR      per reel a weighted 5-colour palette (k-means, 2 fps), mean hue / saturation, contrast; SAMENESS (0-100) against the channel's last 3 reels
+               (--last3=<label>=<p1>,<p2>,<p3>, newest first) and the flag "looks like the last reels" over a threshold calibrated on reference-against-reference pairs.
 All of it is measured from pixels and audio, with simple rules (listed in the code); the strips are there to confirm by eye.
 """
 import base64, importlib.util, itertools, json, math, os, subprocess, sys, tempfile
@@ -27,6 +36,8 @@ ac = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ac)
 
 TW, TH, TC = 180, 320, 6          # motion frames: 180 x 320 grey, 6 px cells (30 x 53 grid)
 KEYS = 5
+HIT_LAG = 0.05                    # seconds: the sound onset sits this long after its spectral-flux peak (tone bursts in ref-lab-test.py)
+SAME_FLOOR, SAME_CEIL = 55, 90    # limits of the calibrated "looks like the last reels" threshold
 
 
 # ---------------------------------------------------------------- helpers
@@ -324,6 +335,198 @@ def key_moments(path, crop, dur, onsets_pic, hits, strips, tmp, label):
     return lines, sizes, hows
 
 
+# ---------------------------------------------------------------- 6. camera-compensated actions (30 fps)
+def phase_candidates(a, b, win, n=3):
+    """Whole-pixel translation candidates of b against a by phase correlation: b(y, x) ~ a(y - dy, x - dx). The n strongest peaks as (dy, dx, peak 0-1)."""
+    A = np.fft.rfft2(a * win); B = np.fft.rfft2(b * win)
+    R = B * np.conj(A); R /= np.abs(R) + 1e-6
+    r = np.fft.irfft2(R, s=a.shape); H, W = a.shape; out = []
+    for _ in range(n):
+        py, px = np.unravel_index(int(r.argmax()), r.shape); out.append(((py if py < H // 2 else py - H), (px if px < W // 2 else px - W), float(r[py, px])))
+        r[max(py - 2, 0):py + 3, max(px - 2, 0):px + 3] = -1
+    return out
+
+
+def best_shift(a, b, win):
+    """The camera translation of this frame pair: of the correlation peaks (and no shift) the one that leaves the smallest difference over the area still inside both frames.
+    A static overlay (caption, UI frame) votes for 'no shift' in the correlation but costs little in the residual, so the residual decides; a shift must cut the difference by a quarter."""
+    def resid(dy, dx):
+        d = np.abs(b - np.roll(a, (dy, dx), axis=(0, 1))); H, W = d.shape
+        return float(d[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)].mean())
+    base = resid(0, 0); best = (0, 0)
+    for dy, dx, pk in phase_candidates(a, b, win):
+        if (dy or dx) and abs(dy) <= 40 and abs(dx) <= 40 and pk >= 0.05:
+            e = resid(dy, dx)
+            if e < 0.75 * base and e < resid(*best) - 1e-6:
+                best = (dy, dx)
+    return best
+
+
+def shifted_diff(prev, cur, dy, dx):
+    """|cur - prev moved by (dy, dx)|, with the strip that wrapped around zeroed."""
+    d = np.abs(cur - np.roll(prev, (dy, dx), axis=(0, 1)))
+    if dy > 0: d[:dy] = 0
+    elif dy < 0: d[dy:] = 0
+    if dx > 0: d[:, :dx] = 0
+    elif dx < 0: d[:, dx:] = 0
+    return d
+
+
+def actions30(path, crop):
+    """One 30 fps pass, the picture measure of action-count.py (12 levels, 20 px cells over 15 %, new region = none active in the last 0.3 s, picture rows only)
+    run twice: on the raw frame difference and on the difference left after the camera's translation is subtracted. Returns frame lists of picture onsets + counts."""
+    W, H, C = TW, TH, 20; gy, gx = H // C, W // C
+    win = np.outer(np.hanning(H), np.hanning(W)).astype(np.float32)
+    top, bot = int(gy * 0.12), gy - int(gy * 0.25)
+    prev, base, hist = None, [], {'raw': [], 'comp': []}
+    on = {'raw': [], 'comp': []}; cam = {'raw': 0, 'comp': 0}; n = moved = cuts = 0
+    for f in ac.frames(path, crop, W, H, 30, np.float32):
+        n += 1
+        if prev is None:
+            prev = f; continue
+        d = np.abs(f - prev); m = float(d.mean()); b = float(np.median(base[-30:])) if base else m; base.append(m)
+        cut = m > 40 and m > 4 * max(b, 1)
+        sh = (0, 0)
+        if cut:
+            cuts += 1
+        elif m > 1.0:
+            sh = best_shift(prev, f, win)
+            if sh != (0, 0):
+                moved += 1
+        for key, dd in (('raw', d), ('comp', shifted_diff(prev, f, *sh) if sh != (0, 0) else d)):
+            cell = np.zeros((gy, gx), bool) if cut else (dd[:gy * C, :gx * C] > 12).reshape(gy, C, gx, C).mean(axis=(1, 3)) > 0.15
+            if not cut and cell.mean() > 0.45:
+                cam[key] += 1; cell = np.zeros_like(cell)
+            elif not cut:
+                recent = np.any(np.stack(hist[key][-9:]), axis=0) if hist[key] else np.zeros_like(cell)
+                for r in ac.regions(cell):
+                    if any(top <= y < bot for y, _ in r) and not any(recent[y, x] for y, x in r):
+                        on[key].append(n - 1)
+            hist[key].append(cell)
+        prev = f
+    dur = n / 30.0
+    return {'seconds': dur, 'raw': on['raw'], 'comp': on['comp'], 'raw_s': len(on['raw']) / max(dur, 0.1), 'comp_s': len(on['comp']) / max(dur, 0.1),
+            'cam_raw': cam['raw'] / max(n, 1), 'cam_comp': cam['comp'] / max(n, 1), 'panned': moved / max(n, 1), 'cuts': cuts}
+
+
+# ---------------------------------------------------------------- 7. sound sync
+def sound_sync(onset_frames, hit_times):
+    """Per distinct action onset (time = middle of the frame pair that changed): the nearest sound hit. Returns share within 40 / 80 ms, median offset (ms, + = sound late), actions with a hit within 250 ms."""
+    acts = sorted({(f - 0.5) / 30.0 for f in onset_frames}); ht = np.array(sorted(hit_times)) + HIT_LAG if hit_times else np.array([])
+    if not len(acts) or not len(ht):
+        return None
+    offs = np.array([float(ht[int(np.abs(ht - t).argmin())] - t) for t in acts])
+    near = np.abs(offs) <= 0.25
+    return {'n': len(acts), 's40': float((np.abs(offs) <= 0.04).mean() * 100), 's80': float((np.abs(offs) <= 0.08).mean() * 100), 'with_hit': float(near.mean() * 100),
+            'median_ms': float(np.median(offs[near]) * 1000) if near.any() else 0.0}
+
+
+# ---------------------------------------------------------------- 8. voice / effects / music balance (estimates)
+def balance(sd):
+    """ESTIMATES from the mixed track alone. Voice: 1.5 s windows whose 300-3400 Hz envelope pulses at 2.5-7 Hz (a third or more of its variation) and has pauses (10th-90th percentile spread over 8 dB).
+    Effects: sound hits that start outside those windows. Music bed: the 10th-percentile level is audible (over -50 dBFS) and the track is audible 85 % of the time."""
+    db, mag, step = sd['db'], sd['mag'], sd['step']
+    fq = np.fft.rfftfreq(1024, 1 / 16000); band = (fq >= 300) & (fq < 3400)
+    env = np.sqrt((mag[:, band] ** 2).mean(axis=1)); n = len(db); win = max(int(1.5 / step), 16)
+    voice = np.zeros(n, bool); hw = np.hanning(win)
+    for s in range(0, max(n - win, 0) + 1, max(win // 3, 1)):
+        seg = env[s:s + win]
+        if len(seg) < win or db[s:s + win].mean() < -45 or np.percentile(db[s:s + win], 90) - np.percentile(db[s:s + win], 10) < 8:
+            continue
+        P = np.abs(np.fft.rfft((seg - seg.mean()) * hw)) ** 2; f = np.fft.rfftfreq(win, step)
+        tot = P[(f >= 0.5) & (f <= 16)].sum()
+        if tot > 0 and P[(f >= 2.5) & (f <= 7)].sum() / tot >= 0.33:
+            voice[s + win // 3:s + 2 * win // 3 + 1] = True
+    peaks = [(float(db[i:i + 6].max()), bool(voice[min(i, n - 1)])) for i in sd['hit_idx']]
+    fx_out = [p for p, v in peaks if not v]; fx_in = [p for p, v in peaks if v]
+    voice_db = med(db[voice]) if voice.sum() > 20 else None
+    floor = float(np.percentile(db, 10)); bed = floor > -50 and float(sd['audible'].mean()) >= 0.85
+    o = {'voice_share': float(voice.mean() * 100), 'voice_db': voice_db, 'fx_n': len(fx_out), 'fx_db': med(fx_out) if len(fx_out) >= 3 else None,
+         'bed': bed, 'bed_db': floor if bed else None}
+    o['fx_over_voice'] = (o['fx_db'] - voice_db) if (voice_db is not None and o['fx_db'] is not None) else None
+    o['bed_vs_voice'] = (floor - voice_db) if (bed and voice_db is not None) else None
+    o['duck_db'] = (med(fx_out) - med(fx_in)) if (len(fx_out) >= 3 and len(fx_in) >= 3) else None
+    return o
+
+
+def balance_line(label, b):
+    f = lambda v, u='dB': 'n/a' if v is None else f'{v:+.1f} {u}'
+    duck = 'not measurable (too few effects inside or outside speech)' if b['duck_db'] is None else (f'YES, {b["duck_db"]:.1f} dB quieter inside speech' if b['duck_db'] >= 3 else f'no ({b["duck_db"]:+.1f} dB)')
+    bed = (f'yes at {b["bed_db"]:.0f} dBFS' + ('' if b['bed_vs_voice'] is None else f' ({b["bed_vs_voice"]:+.0f} dB against the voice)')) if b['bed'] else 'no'
+    return (f'BALANCE {label} (ESTIMATE from the mixed track): voice-like {b["voice_share"]:.0f} % of the time' + ('' if b['voice_db'] is None else f' at {b["voice_db"]:.0f} dBFS') +
+            f'; effects outside speech {b["fx_n"]}, {f(b["fx_over_voice"])} against the voice; effects duck under speech: {duck}; music bed: {bed}')
+
+
+# ---------------------------------------------------------------- 9. colour world
+def grab_rgb(path, crop, fps=2, w=36, h=64):
+    vf = f'crop={crop[2]}:{crop[3]}:{crop[0]}:{crop[1]},fps={fps},scale={w}:{h},format=rgb24'
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', vf, '-f', 'rawvideo', '-'], capture_output=True)
+    n = w * h * 3; b = p.stdout
+    return np.frombuffer(b[:len(b) // n * n], np.uint8).reshape(-1, h * w, 3)
+
+
+def rgb2lab(c):
+    c = np.asarray(c, np.float64) / 255.0
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    xyz = c @ np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]]) / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], axis=-1)
+
+
+def palette(px, k=5, seed=7):
+    """Weighted k-means palette in Lab: list of (share, (r, g, b), lab centre), biggest first."""
+    lab = rgb2lab(px); rng = np.random.default_rng(seed)
+    if len(lab) > 30000:
+        sel = rng.choice(len(lab), 30000, replace=False); lab, px = lab[sel], px[sel]
+    cen = [lab[rng.integers(len(lab))]]
+    for _ in range(k - 1):                               # k-means++ start
+        d2 = np.min([((lab - c) ** 2).sum(axis=1) for c in cen], axis=0)
+        cen.append(lab[rng.choice(len(lab), p=d2 / d2.sum())] if d2.sum() > 0 else lab[rng.integers(len(lab))])
+    cen = np.array(cen)
+    for _ in range(14):
+        lbl = np.argmin(((lab[:, None, :] - cen[None]) ** 2).sum(axis=2), axis=1)
+        for j in range(k):
+            if (lbl == j).any():
+                cen[j] = lab[lbl == j].mean(axis=0)
+    lbl = np.argmin(((lab[:, None, :] - cen[None]) ** 2).sum(axis=2), axis=1)
+    out = [((lbl == j).mean(), tuple(int(v) for v in px[lbl == j].mean(axis=0)), cen[j]) for j in range(k) if (lbl == j).any()]
+    out.sort(key=lambda t: -t[0])
+    return out
+
+
+def colour_world(path, crop):
+    fr = grab_rgb(path, crop)
+    if not len(fr):
+        return None
+    px = fr.reshape(-1, 3); pal = palette(px)
+    x = px.astype(np.float64) / 255.0; mx, mn = x.max(axis=1), x.min(axis=1); sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    r, g, b = x[:, 0], x[:, 1], x[:, 2]; dlt = np.maximum(mx - mn, 1e-6)
+    hue = np.where(mx == r, ((g - b) / dlt) % 6, np.where(mx == g, (b - r) / dlt + 2, (r - g) / dlt + 4)) * 60
+    w = sat * mx + 1e-9; hrad = np.deg2rad(hue)
+    mean_hue = float(np.rad2deg(np.arctan2((w * np.sin(hrad)).sum(), (w * np.cos(hrad)).sum())) % 360)
+    luma = 100 * (0.2126 * r + 0.7152 * g + 0.0722 * b)
+    return {'pal': pal, 'hue': mean_hue, 'sat': float(sat.mean() * 100), 'contrast': float(np.percentile(luma, 95) - np.percentile(luma, 5)),
+            'hexes': ' '.join('#%02x%02x%02x %d%%' % (c[0], c[1], c[2], round(s * 100)) for s, c, _ in pal)}
+
+
+def palette_distance(a, b):
+    """Symmetric mean Lab distance from each colour to the nearest colour of the other palette; weights are sqrt(share), so small accent colours still count."""
+    def one(p, q):
+        w = np.array([np.sqrt(s) for s, _, _ in p]); w /= w.sum()
+        return float(sum(wi * min(float(np.linalg.norm(c - c2)) for _, _, c2 in q) for wi, (_, _, c) in zip(w, p)))
+    return (one(a['pal'], b['pal']) + one(b['pal'], a['pal'])) / 2
+
+
+def sameness(a, b):
+    """0-100: 100 = the same palette, about 37 = a palette distance of 18 Lab units, near 0 = unrelated."""
+    return 100.0 * math.exp(-palette_distance(a, b) / 18.0)
+
+
+def video_colour(path):
+    pw, ph, _ = probe(path); crop, _ = find_crop(path, pw, ph)
+    return colour_world(path, phone_trim(crop, pw, ph))
+
+
 # ---------------------------------------------------------------- per video
 def study(label, path, strips, tmp):
     pw, ph, dur = probe(path)
@@ -361,11 +564,30 @@ def study(label, path, strips, tmp):
           + '(' + ', '.join(f'{k} {v}' for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])) + ')')
     for mv in sorted(moves, key=lambda x: -x['travel'])[:10]:
         print(f'  MOVE {label} at {mv["start"]:.2f} s, {mv["dur"]:.2f} s, travel {mv["travel"]:.0f} %, {mv["ease"]}, overshoot {mv["over"]:.0f} %')
+    # lab v2: camera-compensated actions, sound sync, balance
+    a30 = actions30(path, crop)
+    m.update(raw30_s=a30['raw_s'], comp_s=a30['comp_s'], cam_raw=a30['cam_raw'], cam_comp=a30['cam_comp'])
+    print(f'CAMERA {label}: actions a second at 30 fps without compensation {a30["raw_s"]:.2f}, with the camera subtracted {a30["comp_s"]:.2f}; camera frames {a30["cam_raw"] * 100:.0f} % -> {a30["cam_comp"] * 100:.0f} % '
+          f'(translation found in {a30["panned"] * 100:.0f} % of frames; zoom and rotation are not removed)')
+    ss = sound_sync(a30['comp'], [h['t'] for h in hits]) if hits else None
+    if ss:
+        m.update(sync40=ss['s40'], sync80=ss['s80'], sync_ms=ss['median_ms'], sync_with=ss['with_hit'])
+        print(f'SYNC {label}: {ss["n"]} action onsets; a sound hit within 40 ms {ss["s40"]:.0f} %, within 80 ms {ss["s80"]:.0f} %, any hit within 250 ms {ss["with_hit"]:.0f} %; median offset {ss["median_ms"]:+.0f} ms '
+              f'({"sound late" if ss["median_ms"] > 5 else "sound early" if ss["median_ms"] < -5 else "on the frame"}; voice syllables count as hits)')
+    else:
+        print(f'SYNC {label}: ' + ('no audio track' if sd is None else 'no hits or no actions to compare'))
+    if sd is not None:
+        bl = balance(sd); print(balance_line(label, bl))
+        m.update(fx_voice=bl['fx_over_voice'], bed_db=bl['bed_db'], voice_share=bl['voice_share'])
     # key moments
     klines, sizes, hows = key_moments(path, crop, dur, onsets_pic, hits, strips, tmp, label)
     for l in klines:
         print(l)
     m.update(text_px=med(sizes), arrival=(max(set(hows), key=hows.count) if hows else '-'))
+    cw = colour_world(path, crop)
+    if cw:
+        m.update(hue=cw['hue'], sat=cw['sat'], contrast=cw['contrast']); m['_colour'] = cw
+        print(f'COLOUR {label}: palette {cw["hexes"]}; mean hue {cw["hue"]:.0f} deg, saturation {cw["sat"]:.0f} %, contrast {cw["contrast"]:.0f} %')
     return m
 
 
@@ -377,10 +599,42 @@ COLS = [('crop', 'crop', '{}'), ('seconds', 's', '{:.0f}'), ('actions_s', 'actio
         ('arrival', 'text arrival', '{}')]
 # (key, name, higher is better): the gap is the share by which ours falls short of the reference median
 GAPS = [('actions_s', 'actions a second', True), ('moving', 'things moving at once', True), ('moves_10s', 'moves per 10 s', True), ('hits_s', 'sound hits a second', True),
-        ('high_s', 'high ticks a second', True), ('gap_s', 'longest still gap (s)', False), ('still', 'still share', False), ('silence_s', 'longest silence (s)', False)]
+        ('high_s', 'high ticks a second', True), ('comp_s', 'actions a second with the camera removed', True), ('sync80', 'actions with a sound hit within 80 ms (%)', True), ('gap_s', 'longest still gap (s)', False), ('still', 'still share', False), ('silence_s', 'longest silence (s)', False)]
 
 
-def scorecard(rows):
+COLS2 = [('raw30_s', 'actions/s raw 30 fps', '{:.2f}'), ('comp_s', 'actions/s camera removed', '{:.2f}'), ('cam_raw', 'camera share raw', '{:.2f}'), ('cam_comp', 'camera share left', '{:.2f}'),
+         ('sync40', 'sync 40 ms %', '{:.0f}'), ('sync80', 'sync 80 ms %', '{:.0f}'), ('sync_ms', 'sync median ms', '{:+.0f}'), ('voice_share', 'voice-like % (est.)', '{:.0f}'),
+         ('fx_voice', 'effects vs voice dB (est.)', '{:+.1f}'), ('bed_db', 'music bed dBFS (est.)', '{:.0f}'), ('hue', 'hue deg', '{:.0f}'), ('sat', 'sat %', '{:.0f}'),
+         ('contrast', 'contrast %', '{:.0f}'), ('same', 'sameness vs last 3', '{:.0f}')]
+
+
+def colour_calibration(rows, last3):
+    """Sameness of each of our reels against its channel's last reels, and the threshold: just over the highest reference-against-reference sameness (unrelated reels), kept between SAME_FLOOR and SAME_CEIL."""
+    refs = [r for r in rows if r['label'].startswith('ref-') and '_colour' in r]; pairs = []
+    for i in range(len(refs)):
+        for j in range(i + 1, len(refs)):
+            pairs.append(sameness(refs[i]['_colour'], refs[j]['_colour']))
+    thr = min(max(max(pairs) + 5, SAME_FLOOR), SAME_CEIL) if len(pairs) >= 3 else 70.0
+    print(f'CALIBRATION sameness (0-100): reference-against-reference pairs ' + (' '.join(f'{p:.0f}' for p in sorted(pairs)) or 'none') + f'; threshold {thr:.0f} (highest reference pair + 5, kept {SAME_FLOOR}-{SAME_CEIL}; 70 when under 3 pairs)')
+    for r in rows:
+        if r['label'].startswith('ref-') or '_colour' not in r:
+            continue
+        prev = last3.get(r['label'], [])
+        if not prev:
+            print(f'SAMENESS {r["label"]}: no earlier reels of its channel given (--last3)'); continue
+        sc = [(n, sameness(r['_colour'], c)) for n, c in prev]; mean = float(np.mean([v for _, v in sc])); r['same'] = mean
+        flag = 'LOOKS LIKE THE LAST REELS' if mean >= thr else 'distinct enough'
+        print(f'SAMENESS {r["label"]} against its last {len(sc)}: ' + ', '.join(f'{n} {v:.0f}' for n, v in sc) + f'; mean {mean:.0f} against threshold {thr:.0f}: {flag}; '
+              f'mean hue {r["hue"]:.0f} deg against ' + ', '.join(f'{c["hue"]:.0f}' for _, c in prev) + f'; palette {r["_colour"]["hexes"]}')
+        r['same_flag'] = mean >= thr
+
+
+def scorecard(rows, last3=None):
+    colour_calibration(rows, last3 or {})
+    print('\nSCORECARD 2 (lab v2: camera, sound sync, balance and colour; "(est.)" = estimated from the mixed track)')
+    print('| video | ' + ' | '.join(c[1] for c in COLS2) + ' |'); print('|' + '---|' * (len(COLS2) + 1))
+    for r in rows:
+        print(f'| {r["label"]} | ' + ' | '.join((f.format(r[k]) if r.get(k) is not None else '-') for k, _, f in COLS2) + ' |')
     print('\nSCORECARD (one line per video; ref-* are references, the rest ours)')
     print('| video | ' + ' | '.join(c[1] for c in COLS) + ' |'); print('|' + '---|' * (len(COLS) + 1))
     for r in rows:
@@ -392,13 +646,21 @@ def scorecard(rows):
     def gaps(subset):
         out = []
         for k, name, up in GAPS:
-            rv = med([r[k] for r in refs if k in r]); ov = float(np.mean([r[k] for r in subset if k in r]))
+            if not [r for r in refs if r.get(k) is not None] or not [r for r in subset if r.get(k) is not None]:
+                continue
+            rv = med([r[k] for r in refs if r.get(k) is not None]); ov = float(np.mean([r[k] for r in subset if r.get(k) is not None]))
             g = (rv - ov) / max(rv, 0.05) if up else (ov - rv) / max(ov, 0.05)
             if g > 0.05:
                 out.append((g, f'{name}: {ov:.2f} against {rv:.2f}' + (f' ({g * 100:.0f} % short)' if up else f' ({g * 100:.0f} % worse)')))
         return [t for _, t in sorted(out, reverse=True)[:3]]
     for r in ours:
         print(f'GAP {r["label"]} against the reference median of {len(refs)}: ' + ('; '.join(f'{i}) {t}' for i, t in enumerate(gaps([r]), 1)) or 'none over 5 %'))
+    for r in ours:
+        if r.get('same') is not None:
+            print(f'GAP {r["label"]} colour: sameness {r["same"]:.0f} against its last reels' + (' - LOOKS LIKE THE LAST REELS: change the accent hue or the ground colour, not only the layout' if r.get('same_flag') else ' - distinct enough'))
+        b = [x for x in refs if x.get('fx_voice') is not None]
+        if r.get('fx_voice') is not None and b and r['fx_voice'] - med([x['fx_voice'] for x in b]) > 3:
+            print(f'GAP {r["label"]} balance: effects {r["fx_voice"]:+.1f} dB against the voice, references {med([x["fx_voice"] for x in b]):+.1f} dB (estimates): effects too loud')
     if len(ours) > 1:
         print(f'GAP all {len(ours)} of ours: ' + ('; '.join(f'{i}) {t}' for i, t in enumerate(gaps(ours), 1)) or 'none over 5 %'))
 
@@ -406,8 +668,19 @@ def scorecard(rows):
 def main():
     args = sys.argv[1:]; strips = '--no-strips' not in args
     vids = [a.split('=', 1) for a in args if '=' in a and not a.startswith('--')]
+    l3 = [a[len('--last3='):] for a in args if a.startswith('--last3=')]   # --last3=<our label>=<p1>,<p2>,<p3> (newest first), repeatable
     if not vids:
         print(__doc__); sys.exit(2)
+    last3 = {}
+    for item in l3:
+        lab_, _, paths = item.partition('=')
+        for pth in [x for x in paths.split(',') if x]:
+            try:
+                c = video_colour(pth)
+                if c:
+                    last3.setdefault(lab_, []).append((os.path.basename(pth).rsplit('.', 1)[0], c))
+            except Exception as e:
+                print(f'LAB last3 {lab_}: {pth} failed ({type(e).__name__}: {e})')
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         for label, path in vids:
@@ -416,7 +689,7 @@ def main():
             except Exception as e:
                 print(f'LAB {label}: failed ({type(e).__name__}: {e})')
             sys.stdout.flush()
-    scorecard(rows)
+    scorecard(rows, last3)
 
 
 if __name__ == '__main__':

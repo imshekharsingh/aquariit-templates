@@ -3,6 +3,8 @@
   A. a moving background inside black bars and a static bottom strip      -> CROP finds the moving area
   B. a box easing in with overshoot at 1.0 s, three tone bursts (120 Hz at 0.5 s, 800 Hz at 2.0 s, 5 kHz at 4.0 s),
      a text line fading in at 3.0 s                                         -> MOVES, HITS by kind, TEXT LIFE
+  C. lab v2: a panning textured background with two box pops (1.0 s, 2.5 s) and a click on each -> camera-compensated actions find the 2 pops (raw finds
+     the camera's residue), SOUND SYNC within 80 ms; D. voice-like pulsed noise + steady bed + loud effects -> BALANCE; E. red / red / blue -> SAMENESS.
   python3 scripts/qa/ref-lab-test.py        (skips with a note when ffmpeg or numpy is missing)
 """
 import importlib.util, os, shutil, subprocess, sys, tempfile
@@ -81,6 +83,60 @@ with tempfile.TemporaryDirectory() as td:
     check(out.returncode == 0 and 'SCORECARD' in out.stdout and 'GAP' in out.stdout and out.stdout.count('KEY ') >= 4, 'the full run prints CROP, MOVES, HITS, KEY lines, the scorecard and GAP lines')
     if out.returncode:
         print(out.stderr)
+
+    # C. camera-compensated actions + sound sync
+    Cv = os.path.join(td, 'c.mp4')
+    ff('-f', 'lavfi', '-i', "color=c=gray:s=360x640:r=30:d=5,geq=r='128+60*sin((X+120*T)/14)+30*sin((X+120*T+Y)/37)':g='128+60*sin((X+120*T)/23)+30*sin(Y/29)':b='128+50*sin((X+120*T)/31+Y/17)'",
+       '-f', 'lavfi', '-i', 'sine=f=800:d=0.1', '-f', 'lavfi', '-i', 'sine=f=800:d=0.1',
+       '-filter_complex', "[0:v]drawbox=x=100:y=250:w=90:h=90:color=magenta:t=fill:enable='gte(t,1)',drawbox=x=220:y=450:w=90:h=90:color=yellow:t=fill:enable='gte(t,2.5)'[v];"
+                          "[1]adelay=1000|1000[a];[2]adelay=2500|2500[b];[a][b]amix=inputs=2:normalize=0,apad=whole_dur=5[aud]",
+       '-map', '[v]', '-map', '[aud]', '-t', '5', '-pix_fmt', 'yuv420p', Cv)
+    a30 = lab.actions30(Cv, (0, 0, 360, 640))
+    print('ACTIONS30', {k: v for k, v in a30.items() if k not in ('raw', 'comp')}, 'comp onsets', [round((f - .5) / 30, 2) for f in a30['comp']])
+    pops = [t for t in ((f - .5) / 30 for f in a30['comp'])]
+    check(len(pops) == 2 and abs(pops[0] - 1.0) < 0.1 and abs(pops[1] - 2.5) < 0.1, f'camera removed: exactly the 2 box pops remain (got {pops})')
+    check(a30['raw_s'] >= 3 * a30['comp_s'], f"without compensation the pan's residue inflates the count ({a30['raw_s']:.2f} against {a30['comp_s']:.2f} a second)")
+    check(a30['panned'] > 0.9, f"the translation is found in nearly every frame (got {a30['panned']:.2f})")
+    sdc = lab.ac.sound_hits(Cv); hc = lab.hit_kinds(sdc)
+    ss = lab.sound_sync(a30['comp'], [h['t'] for h in hc])
+    print('SYNC', ss)
+    check(ss is not None and ss['s80'] == 100 and abs(ss['median_ms']) <= 50, f'sound sync: both pops have a hit within 80 ms, median offset small (got {ss})')
+    late = lab.sound_sync(a30['comp'], [h['t'] + 0.15 for h in hc])
+    check(late is not None and late['s80'] == 0 and late['median_ms'] > 150, f'sound sync: clicks 150 ms late are not within 80 ms and read as late (got {late})')
+
+    # D. balance (estimates): voice-like pulsed noise, a steady bed, loud effects
+    D, D2 = os.path.join(td, 'd.mp4'), os.path.join(td, 'd2.mp4')
+    ff('-f', 'lavfi', '-i', 'color=c=black:s=90x160:r=10:d=8', '-f', 'lavfi', '-i', 'anoisesrc=d=8:c=pink:a=0.5:r=16000,bandpass=f=1200:w=1500:t=h,tremolo=f=4:d=1,volume=0.5',
+       '-f', 'lavfi', '-i', 'sine=f=200:d=8,volume=0.02', '-filter_complex', '[1][2]amix=inputs=2:normalize=0[aud]', '-map', '0:v', '-map', '[aud]', '-t', '8', D)
+    ff('-f', 'lavfi', '-i', 'color=c=black:s=90x160:r=10:d=8', '-f', 'lavfi', '-i', 'sine=f=200:d=8,volume=0.4', '-f', 'lavfi', '-i', 'sine=f=1500:d=0.1,volume=0.9',
+       '-filter_complex', '[2]asplit=3[x1][x2][x3];[x1]adelay=1000|1000[a];[x2]adelay=3500|3500[b];[x3]adelay=6000|6000[c];[1][a][b][c]amix=inputs=4:normalize=0[aud]', '-map', '0:v', '-map', '[aud]', '-t', '8', D2)
+    bd = lab.balance(lab.ac.sound_hits(D)); b2 = lab.balance(lab.ac.sound_hits(D2)); b0 = lab.balance(sd)
+    print('BALANCE voice', {k: v for k, v in bd.items()}); print('BALANCE bed+fx', b2); print('BALANCE none', b0)
+    check(bd['voice_share'] >= 40 and bd['voice_db'] is not None, f"voice-like pulsed noise is read as speech (got {bd['voice_share']:.0f} %)")
+    check(b2['voice_share'] < 10 and b2['bed'] and b2['fx_n'] >= 3, f"a steady bed with 3 loud clicks: no voice, a bed, 3 effects (got {b2['voice_share']:.0f} %, bed {b2['bed']}, effects {b2['fx_n']})")
+    check(not b0['bed'], 'a track that is silent between its bursts has no music bed')
+    check('music bed: no' in lab.balance_line('x', b0) and 'ESTIMATE' in lab.balance_line('x', b0), 'the balance line says "ESTIMATE" and reports the bed')
+
+    # E. colour world and sameness
+    cols = {}
+    for name, bg, box in (('r1', '0xd02020', 'white'), ('r2', '0xc82828', 'white'), ('bl', '0x2030d0', 'white')):
+        pth = os.path.join(td, name + '.mp4')
+        ff('-f', 'lavfi', '-i', f'color=c={bg}:s=180x320:r=10:d=4', '-vf', f'drawbox=x=40:y=100:w=100:h=100:color={box}:t=fill:enable=\'gte(t,1)\',drawbox=x=0:y=0:w=180:h=40:color=0x101010:t=fill:enable=\'gte(t,2)\'', '-pix_fmt', 'yuv420p', pth)
+        cols[name] = lab.video_colour(pth)
+    print('COLOUR', {k: (round(v['hue']), round(v['sat']), v['hexes']) for k, v in cols.items()})
+    s_rr, s_rb = lab.sameness(cols['r1'], cols['r2']), lab.sameness(cols['r1'], cols['bl'])
+    check(s_rr >= 60 and s_rb <= 20 and s_rr > s_rb + 40, f'sameness: two reds {s_rr:.0f}, red against blue {s_rb:.0f}')
+    check(abs(cols['r1']['hue'] - 0) < 15 or abs(cols['r1']['hue'] - 360) < 15, f"mean hue of the red reel is red (got {cols['r1']['hue']:.0f})")
+    check(len(cols['r1']['pal']) >= 3 and abs(sum(c[0] for c in cols['r1']['pal']) - 1) < 1e-6, 'a palette of up to 5 colours whose shares add up to 1')
+
+    # the full run with --last3: scorecard 2, SAMENESS and CALIBRATION lines
+    out3 = subprocess.run([sys.executable, os.path.join(here, 'ref-lab.py'), '--no-strips', 'ref-1=' + B, 'ref-2=' + D2, 'ref-3=' + os.path.join(td, 'bl.mp4'), 'ours=' + os.path.join(td, 'r1.mp4'),
+                           '--last3=ours=' + os.path.join(td, 'r2.mp4') + ',' + os.path.join(td, 'r1.mp4')], capture_output=True, text=True)
+    check(out3.returncode == 0 and all(k in out3.stdout for k in ('SCORECARD 2', 'CALIBRATION', 'SAMENESS ours against its last 2', 'SYNC ', 'BALANCE ', 'CAMERA ', 'COLOUR ')),
+          'the full run prints CAMERA, SYNC, BALANCE, COLOUR, CALIBRATION, SAMENESS and scorecard 2')
+    check('LOOKS LIKE THE LAST REELS' in out3.stdout, 'a red reel against two earlier red reels is flagged "LOOKS LIKE THE LAST REELS"')
+    if out3.returncode or 'LOOKS LIKE' not in out3.stdout:
+        print(out3.stdout[-3000:]); print(out3.stderr[-1500:])
 
 print('ref-lab-test: ' + ('FAILED: ' + '; '.join(fails) if fails else 'all passed'))
 sys.exit(1 if fails else 0)
