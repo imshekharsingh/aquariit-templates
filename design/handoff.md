@@ -456,6 +456,7 @@ Read this file, then CLAUDE.md, then the last 5 entries of design/handoff-log.md
 - 29 Nov 01:10 IST, other account (ref lab v2, claude/ref-lab-v2): stage 1 built and tested locally, no renders: sound sync, voice / effects / music balance (estimates), camera-compensated action counts, colour world with SAMENESS against the channel's last 3 reels; scorecard 2 and GAP lines; synthetic tests pass. Next: npm run check, push, then the refs-study run and the "Lab v2 results" block.
 
 - 29 Nov 01:50 IST, other account (ref lab v2): DONE, no renders. Lab merged (#1761), study run on refs 15, 16, 18, 19 against 4 of our reels; "Lab v2 results" is in design/references.md under "Lab results 28 Nov" (gaps per channel with kit piece or reviewer question), reviewer questions 4-6 in design/critic.md. Headlines: tech tag-relay is 73 sameness against ai-words (flagged, threshold 67); v7 sound is 45 ms late with a near-silent bed; ours run 4.6-4.9 actions a second at 30 fps against 6.1.
+- 28 Nov night, other account (v7 render 7, claude/v7-actions): Progress: render 7 (the last) done: all Output QA checks pass except FLICKER 8.13 s (4.4, waived on render 6) and 11.90 s (13.4, new, the whip pan). Study on the real MP4 (run 46193890204): 1.75 actions a second, 1.18 at once, longest gap 3.6 s (render 6: 2.49 / 1.51 / 2.7 s): the in-scene cards cost liveliness. Reviewer session_01YGjqKHUohhUY27ua5pNCUo running. Numbers in review/tech/showreel-tech-gold3d-v7.md "Render 7".
 
 ## How to work
 - Use the cheaper model unless the task needs more. One task per session.
