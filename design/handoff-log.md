@@ -1550,3 +1550,7 @@ Format (at most 6 lines):
 - Done: render 7 (run 46189159447): in-scene log and number cards (pedestal, lit, shadow, three-quarter), labels on objects, lower-third two-line monospace subtitles, no selection boxes, effect sounds 60 ms earlier. Output QA all PASS except FLICKER 8.13 s (4.4) and 11.90 s (13.4, whip pan). Study run 46193890204: 1.75 / 1.18 / longest gap 3.6 s (render 6: 2.49 / 1.51 / 2.7 s). Reviewer session_01YGjqKHUohhUY27ua5pNCUo.
 - Lesson: the 120 fps blended screen must cover every window after a scene change, whip pans included; and moving info pieces into the 3D world makes them camera motion for the action counter.
 - Left: the reviewer verdict; the owner decides between render 7 as it is, or render 8 with render 6's overlay info pieces plus the rest.
+
+## 2026-11-29 · claude/web-reel-29nov · Web showreel-51-fieldsize: a chat box stuck at two lines (field-sizing: content), build pushed
+- Done: topic W29-1 (the banked @starting-style option was already used twice); scene on the popover critic's upgrades (one wide composer, broken from frame 0, fixed in place at "content", lost lines fly back, warm pool to cool pool, ticks on every small change); captions.json entry (postOn 2026-11-29, postAt 19:00), direction card with the three lab gaps, review file items 1-12 and 14-18, stills sheet.
+- Left: outside stills check, full preflight, ONE render, Output QA, action count, reviewer.

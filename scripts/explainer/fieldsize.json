@@ -1,0 +1,72 @@
+{
+ "name": "showreel-51-fieldsize",
+ "seek": "scripts/explainer/fieldsize.html",
+ "style": "Black look, ONE wide chat composer (broken, then fixed in place): a textarea stuck at 2 rows pushes every older line out above the box (a red LINES HIDDEN count climbs), then at the word content the same box grows, the lost lines slide back in and the count flips to 0; cyan accent (hue 195), warm pool for broken, cool pool for fixed; no phone, one slow push",
+ "dur": 12,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why can't you see your text? The box is stuck at two lines, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    28,
+    396,
+    512,
+    800
+   ],
+   "subject": [
+    34,
+    640,
+    480,
+    790
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "pushed"
+   },
+   "after": {
+    "say": "grows"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why can't you see what you just typed? 👆 The text box stays two lines tall, so every new line pushes an older one out of sight. You scroll up to check what you wrote.\n\nThe fix: one line of CSS.\n\ntextarea { field-sizing: content; }\n\nThe box now grows with its text and shrinks back when it is empty. Add a max-height and it stops growing and scrolls only when it really has to. Chrome 123, Safari 26.2, Firefox 152.\n\n💾 Save this for your next chat box or comment field, and send it to whoever still fights textarea heights with JavaScript.",
+ "keywords": [
+  "css field-sizing",
+  "textarea auto grow css",
+  "auto resize textarea",
+  "field-sizing content",
+  "textarea height css",
+  "chat input css",
+  "CSS tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdevelopment",
+  "#uidesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing",
+   "note": "MDN field-sizing (page source mdn/content, read 29 Nov 2026): field-sizing: content lets a form control adjust its size to fit its contents; fixed is the default; text inputs and textareas grow as more text is entered and stop at their maximum size, then scroll"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/properties/field-sizing.json",
+   "note": "MDN BCD css.properties.field-sizing (read 29 Nov 2026): Chrome 123, Firefox 152, Safari 26.2 (iOS and Android follow their engines)"
+  }
+ ]
+}
