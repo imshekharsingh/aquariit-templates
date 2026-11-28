@@ -29,4 +29,15 @@ Fixed: top band y 0-262 (logo chip, title, step pill on a solid tinted band); ca
 - 21.5-25.1 s step 6 VS 60 HZ: card 6 (one square against eighteen, ABOUT 18X); sub-nodes 60 HZ, CLEAR MOTION.
 - 25.1-29.8 s payoff: the whole map, six tags, the banner; 29.8-30.4 s the move home.
 
-STILLS CHECK: PENDING
+Stills check faults (outside check, 29 Nov 2026, ranked):
+1. Overlap, 9.7 s (line 4 / whole-frame map): the "HDMI 2.1" sub-node sits half under the top edge of card 2 (only "HDMI 2.1" tops show). Move that sub-node 40 px up and right so it clears card 2 by 12 px+, or drop it (card 2 already carries the HDMI 2.1 chip).
+2. Caption text does not match the voice (line 5): the sheet shows "How many pictures can a screen draw in one second?" and "Two: a cable carries it to the screen." but voice.text and SCRIPT say "draw every second?" and "carries each picture to the screen". Use one text everywhere: set voice.text (tech-hz1100.json) and SCRIPT (tech-hz1100.html line 294) to "in one second?" and "carries it to the screen." (matches frame 0 and the post text), then rebuild the stills sheet from that voice.
+3. Caption fragment, 24.3 s (line 5): the 10-word step-6 sentence splits mid-thought and the plate reads "on a sixty hertz screen." alone. Change the line to "Six: about eighteen for every one at sixty hertz." (9 words, one group) in voice.text and SCRIPT; keep KEY sixty/hertz.
+4. Panel text under 24 px (line 5, tag-relay lesson): "ONE PICTURE, THEN THE NEXT" (card 1), "MS A PICTURE" and "THE NEW ONE: 0.91 MS" (card 3), the "60 HZ" / "1,100 HZ" row labels (card 6) and "SPEED" / "SHARP" (card 5) read at about 9-11 px css. Raise each to 24 px css or cut it; the card titles may stay small.
+5. Hook subject thin at frame 0 (line 1): the smear is a small ball and trail in the strip's right corner; the strip is mostly empty dark. Let the five fading copies span the strip (x about 60-420 css inside the window) so the smear is the first thing read.
+6. Name mismatch (line 4): step 4 is "PER SECOND" on the pill and payoff tag but its node says "HOW OFTEN" (15.5 s, 18.4 s, 21.3 s). Rename the node "PER SECOND".
+7. Facts (line 9): 16.7 ms (card 3) and 18x (card 6) are our maths but T28-2 quotes only the 0.91 ms maths. Add to design/topic-bank.md T28-2: "Maths (ours): 60 Hz is one picture every 16.7 ms; 1,100 / 60 = 18.3, about 18x."
+Fresh look: PASS. Frame 0 beside tag-relay's frame 0 reads new at a glance (green-black ground and a vermilion window against purple-black and a blue window); the layout is the same template, accepted as deliberate difference (d).
+Kept: frame 0 hook caption whole and legible; title and step pill clear on every frame; payoff banner and map tags clear of the caption at 27.2 s; 30.1 s is mid-move home (the last frame was not on the sheet; the reviewer checks it on the render).
+
+STILLS CHECK: REDO: line 1 widen the smear across the strip; line 4 clear the HDMI 2.1 sub-node from card 2 and rename HOW OFTEN to PER SECOND; line 5 make voice.text and SCRIPT match the shown captions ("in one second?", "carries it to the screen."), recut step 6 to "Six: about eighteen for every one at sixty hertz." and raise the listed panel labels to 24 px or cut them; line 9 add the 16.7 ms and 18x maths to T28-2; then rebuild the stills sheet before render 1.
