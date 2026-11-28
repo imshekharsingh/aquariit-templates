@@ -755,7 +755,7 @@ var KREF = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#58d0f5' });   // the black look (rules-web.md rule 19), a cyan accent: one accent a reel, a new one each time
   [['--soft', 'rgba(88,208,245,.16)'], ['--ring', 'rgba(88,208,245,.55)'], ['--on', '#03151c']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   var TEXT = "Why can't you see your text? The box is stuck at two lines, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.", DUR = 12, HOOK_N = 6, FIX_S = 2;
-  var CODE = '<span class="big">FIELD-SIZING</span>\n<span class="dim">textarea {</span>\n<b>  field-sizing: content;</b>\n<span class="dim">}</span>';
+  var CODE = '<span class="big">FIELD-SIZING</span>\n<span class="dim">textarea {</span>\n<b>  field-sizing: content;</b>\n<span class="dim">}  <span style="font-size:14px">/* Chrome 123, Safari 26.2, Firefox 152 */</span></span>';
   var LINES = ['Running late, start without', 'me! Grab the window table and', 'order the big pizza. Tell Sam', "I owe him a coffee. I'll be", 'there in ten minutes, or', 'fifteen if the bus is slow.'];
   var CPS = 15, BOT = 790, PADV = 14, LH = 35, V, PH, A = {}, CAM, T = {}, TB = [], TS = [], EL = {}, STEP = [];
   // when each line starts: line 3 starts at -.05 s (the first line is already out of the box in frame 0), the rest follow at the typing speed
