@@ -101,8 +101,8 @@
     DT.hook(t, '<i>Your</i> <i>thumb</i> <i>keeps</i> <em><i>missing</i></em> <i>this</i> <i>button.</i>', A.hook);
     // frame 0: the problems ringed
     var ro = 1 - P(t, A.turns - .3, A.turns);
-    [[0, { x: BX + 160, y: BY + 292, w: 126, h: 38, r: 12 }, 'TINY', BX + 150, BY + 344], [.1, { x: BX + 214, y: BY + 288, w: 16, h: 46, r: 8 }, 'NO GAP', BX + 230, BY + 344]].forEach(function(r, i){
-      DT.box('ring' + i, r[1], Math.max(.001, P(t, r[0], r[0] + .2)) * ro, '#ff5f5f'); DT.chip('rl' + i, r[2], r[3], r[4], Math.max(.001, P(t, r[0], r[0] + .2)) * ro, 'r sm'); });
+    [[0, { x: BX + 160, y: BY + 292, w: 126, h: 38, r: 12 }, 'TINY', BX + 150, BY + 344], [.1, { x: BX + 214, y: BY + 288, w: 16, h: 46, r: 8 }, 'NO GAP', BX + 196, BY + 250]].forEach(function(r, i){
+      DT.box('ring' + i, r[1], ro, '#ff5f5f'); DT.chip('rl' + i, r[2], r[3], r[4], ro, 'r sm'); });
     // "it's tiny": the button's width measured against the thumb print
     DT.hmeasure('w0', BX + 168, BX + 220, BY + 290, P(t, A.tiny - .1, A.tiny + .3) * (1 - P(t, A.f1, A.f1 + .3)), 'TINY');
     var pr = $('print'), po = P(t, A.room - .4, A.room) * (1 - P(t, A.f1 + .2, A.f1 + .5)); pr.style.left = (BX + 194) + 'px'; pr.style.top = (BY + 311) + 'px'; pr.style.opacity = po.toFixed(3); pr.style.transform = 'scale(' + (.6 + .4 * E.back(po, 2)).toFixed(3) + ')';

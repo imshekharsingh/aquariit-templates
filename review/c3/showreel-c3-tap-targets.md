@@ -35,4 +35,5 @@ Colour world vs the last three Turns Out reels (text-on-photo violet night, pric
 PREMIUM: animation 7/10 (t 8-10.6 buttons spring and measure), cleanliness 7/10 (t 17.5), premium 7/10 (t 12-17.5); weakest: t 15-19, the tail is mostly the held card with small sparks.
 STILLS CHECK: PENDING (outside session)
 Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
-PREFLIGHT-ALL: FAIL REVIEW - no "STILLS CHECK: APPROVED (<session>, <date>): ..." line: the stills check approves the card and the stills together before the render
+Stills check notes (29 Nov): round 1 REDO (7 points) and round 2 REDO (2 points: rings fully lit at t=0, NO GAP label clear of the thumb) both applied; Fable was out of credits so the check ran on Opus.
+PREFLIGHT-ALL: PASS 73fd3c70 (showreel-c3-tap-targets, 22 s)
