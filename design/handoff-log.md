@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-29 · claude/ref-lab-v2 · other account (Inputs): reference lab v2 (no renders)
+- scripts/qa/ref-lab.py: SYNC (picture action onset against nearest sound hit, 40 / 80 ms share, median offset), BALANCE (voice / effects / music, labelled estimates), CAMERA (translation removed by phase correlation, chosen by the smallest residual so captions and UI frames cannot veto it; actions a second raw and compensated), COLOUR (5-colour Lab palette, hue / saturation / contrast, SAMENESS against the channel's last 3 reels, threshold calibrated on reference pairs). SCORECARD 2 and new GAP lines.
+- scripts/asks.mjs refs-study "lab": fetches each of our reels' last 3 same-channel reels from captions.json (postOn order) for SAMENESS. scripts/qa/ref-lab-test.py gained synthetic tests (pan + pops + clicks, voice / bed / effects, red / red / blue; the file now runs about 18 s in npm run check). Skill and STUDY RULES updated.
+- Left: run refs-study with lab on refs 15, 16, 18, 19 and write "Lab v2 results" in design/references.md (next).
 ## 2026-11-28 · claude/critic-gold3d-v7-r6 · main account: reviewer verdict on the 3D kit v7, render 6
 - Real MP4 vs render 4: NOT READY, not STABLE (animation 7.0, cleanliness 6.0, premium 7.5). Livelier (2.49 actions a second vs 1.79); FLICKER at 8.13 / 14.40 s waived (not visible). Faults: the 24-to-11 counter shows "3 + 8" over 19-15 after "eleven", two empty selection boxes (15.6 s, 19.7-20.2 s), a stamp over the 12's leader, ghosted app labels at 3.0 s. Exact fix for one last render in review/tech/showreel-tech-gold3d-v7.md.
 
@@ -1529,3 +1533,7 @@ Format (at most 6 lines):
 - Done: render 5 (run 46163732929) failed FLICKER only; cause found: Chat and Mail entered as flat spinning slabs and ghosted in the 4-frame blend (render 4's 0.77 s fault too). Render 6 (run 46171458469) passes Output QA except FLICKER 8.13 s (4.4) and 14.40 s (5.8). Entrance fix in gold3d-v7.html (second-row apps slide from a speck, no spin), slam squash option in lib3d.js (o.sq), log card in fixed slots, app screens only after the pull-back. Action count on final scene frames 2.40 / 1.52 / longest gap 2.6 s.
 - Recipe that predicts the render: capture the window at 120 fps (KIT_SCALE=0.25, techkit/capture.cjs), blend four frames into one (ffmpeg tmix=frames=4, select every 4th, 30 fps), run output-qa.py --only flicker on it. The raw 60 fps screen misses entrance ghosting and over-reports elsewhere.
 - Left: a reviewer on the real MP4 (R2 study/showreel-tech-gold3d-v7-r6-preview.mp4) where reel-fetch works; the owner decides whether two marginal flicker moments are acceptable or a 7th render is worth it.
+
+## 2026-11-29 · claude/kit-ref-live-screen · KREF.liveScreen and KREF.tick (ref lab kit pieces)
+- Done: scripts/explainer/kitref.js gains liveScreen (typing prompt, rows fading in 4+ frames, ticking badge, button to check; every change a fade, FLICKER-safe) and tick (one-line high tick cue, also on KM / KMAP); how-to in the kit header and a line in design/runbook-reels.md; test scene scripts/previews/kit-ref-live.html with one stills sheet and a 60 fps local flicker screen (no render).
+- Left: web and 2.5D tech builders use it from the next daily build; the flicker screen on a real reel's MP4 is still the proof.

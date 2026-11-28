@@ -11,7 +11,7 @@
 //                  node scripts/media/from-log.mjs <run id> <dir> turns them back into files. Study each into design/references.md, then refs-done
 //   refs-study:    ASKS {"ids": [10], "reels": ["study/showreel-x-preview.mp4"], "sheets": true}: the action count (scripts/qa/action-count.py) of references (any state) and our reels, plus 2 fps sheets
 //                  "lab": true (owner, 28 Nov 2026) runs the reference lab instead (scripts/qa/ref-lab.py): CROP, MOVES (ease, overshoot), sound HITS by kind, the 5 KEY moments
-//                  as one 6-frame strip each (B64 lab-<label>-km<n>-t<s>.jpg) with TEXT LIFE, a SCORECARD table and GAP lines for our reels; it includes the action count and sound lines. Default off keeps the fast path
+//                  as one 6-frame strip each (B64 lab-<label>-km<n>-t<s>.jpg) with TEXT LIFE, a SCORECARD table and GAP lines for our reels; it includes the action count and sound lines. Lab v2 (28 Nov): CAMERA (actions with the camera removed), SYNC (sound within 40/80 ms of an action), BALANCE (estimates), COLOUR and SAMENESS against the channel's last 3 reels (fetched here from captions.json postOn order), SCORECARD 2. Default off keeps the fast path
 //   refs-done:     (also "checklist", "stills", "replies", "close": true, see below) ASKS = {"ids": [3], "state": "studied" | "used", "note": "what was taken, or the reel it went into"}; the app shows the note
 //   add:   ASKS = [{ "id": "tech-bio", "question": "plain English", "why": "why it matters", "kind": "yesno" | "done" | "text", "channel": "web"|"tech"|"c3" }]
 //          optional "reel": "showreel-..." or "preview": "showreel-pv-..." (task 12, 27 Nov 2026): the app shows that reel's cover and player beside the question,
@@ -95,7 +95,24 @@ if (ACTION === 'refs-study') {   // owner, 28 Nov 2026: count actions per second
     }
   }
   if (q.lab && got.length) {   // one run for all videos: the scorecard and GAP lines compare them; the key-moment strips go to stderr as B64 lines
-    const r = spawnSync('python3', ['scripts/qa/ref-lab.py', ...got], { timeout: 2400000, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'inherit'] });
+    // lab v2 (28 Nov 2026): the channel's last 3 reels before each of ours (captions.json, postOn order, newest first), fetched the same way, for the colour SAMENESS score
+    const last3 = []; let cap = {}; try { cap = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')); } catch { /* not checked out */ }
+    const chanOf = (n) => (cap[n] && cap[n].channel) || (/-tech-/.test(n) ? 'tech' : /-c3-/.test(n) ? 'c3' : 'web');
+    for (const r of reels) {
+      const name = r.replace(/^study\//, '').replace(/\.mp4$/, ''); if (!got.some((g) => g.startsWith(name + '='))) continue;
+      const mine = cap[name] && cap[name].postOn, ch = chanOf(name);
+      const before = Object.keys(cap).filter((k) => k !== name && cap[k].channel === ch && cap[k].postOn && (!mine || cap[k].postOn < mine)).sort((a, b) => cap[b].postOn.localeCompare(cap[a].postOn) || b.localeCompare(a));
+      const paths = [];
+      for (const k of before) {
+        if (paths.length === 3) break;
+        const g = await fetch(`${SITE}/reels/${k}.mp4`, { headers: { Cookie: cookie } });
+        if (!g.ok) { console.log(`LAST3 ${name}: ${k} not available (HTTP ${g.status}), skipped`); continue; }
+        const dst = join(td, `last3-${name}-${k}.mp4`); await pipeline(Readable.fromWeb(g.body), createWriteStream(dst)); paths.push(dst);
+      }
+      console.log(`LAST3 ${name} (${ch}): ${paths.length} earlier reels: ${paths.map((x) => x.replace(/^.*last3-[^/]*?-(showreel-)/, '$1')).join(', ') || 'none'}`);
+      if (paths.length) last3.push(`--last3=${name}=${paths.join(',')}`);
+    }
+    const r = spawnSync('python3', ['scripts/qa/ref-lab.py', ...got, ...last3], { timeout: 2400000, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'inherit'] });
     console.log((r.stdout || '').toString().trim()); if (r.status !== 0) console.log(`LAB failed (exit ${r.status})`);
   }
 }

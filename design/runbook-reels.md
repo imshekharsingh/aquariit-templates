@@ -58,6 +58,7 @@ Channel briefs: web design/rules-web.md, tech design/rules-tech.md ("Channel bri
   the slow-mo "details" pieces: live easing curve, time scale, spec chip, part bar). `newweb.mjs <slug> --details N` makes a compilation of
   N small UI motions with a recap grid (owner, 8 Nov 2026). Premium motion by default, not hand-built per reel (owner, 7 Nov 2026).
   A kit change: `node scripts/channel3/kit-inline.mjs <scene>`.
+- Screens and small UI changes (owner yes 29 Nov 2026, ref lab): web and 2.5D tech builds use `KREF.liveScreen` (a prompt that types, rows that fill in, a ticking badge, a button that turns to a check; every change fades 4+ frames) for any screen on show, and `KREF.tick(t)` (one line, a high tick) for every small UI change (chip, row, toggle, pip). How to use: header of scripts/explainer/kitref.js; test scene scripts/previews/kit-ref-live.html.
 - Look and render budget: design/rules-web.md ("Channel brief").
 - One seekable scene per reel, `scripts/explainer/<slug>.html` exposing `window.seek(t)` (every frame a pure function of t, seeded randomness
   only), plus `scripts/explainer/<slug>.json` (name `showreel-NN-<slug>`, dur, fps 60, cover time, caption, 6+ keywords, exactly 5 hashtags).
