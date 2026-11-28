@@ -121,7 +121,7 @@ const COLD = { key: new THREE.Color(0xc4d0f2), hemi: new THREE.Color(0x9fb0d6) }
 const warmAt = (t) => sm(prog(t, LAND, LAND + .5)) * (1 - sm(prog(t, TOTAL - .3, TOTAL)));
 
 // ---------- numbers (fix 8): one style, a fixed spot per section, typed top line, odometer, bar, leader; fix 13: the headline words ----------
-const NUM = W3D.numbers({ y: 1540, w: 300 }); let LAST_NUM = null;
+const NUM = W3D.numbers({ y: 1540, w: 300 }); let LAST_NUM = null, NUMQ = null; const NUM_SVG = [...document.querySelectorAll('svg')];
 const NUM_AT = { n24: [210, 800], n11: [190, 880], n12: [890, 860] };
 const anchorOf = (v3) => { const p = v3.clone().project(S.cam); return p.z < 1 ? [(p.x * .5 + .5) * W, (-p.y * .5 + .5) * H] : null; };
 // render 3 plan critic (item 13): big words on the wide and clean shots only, none on the close shots; "TANGLED" (the number spot already shows 24); no grey older word
@@ -274,7 +274,7 @@ const ACT = (() => {
     const m = plane(w, w * 220 / 560, cv, 6), shock = new THREE.Mesh(new THREE.RingGeometry(.9, 1.0, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(1.5), toneMapped: false, transparent: true, depthWrite: false, opacity: 0 })); shock.renderOrder = 5;
     const g = new THREE.Group(); g.add(m); g.position.set(...at); (parent || S.scene).add(g); S.scene.add(shock); m.material.opacity = 0; return { g, m, shock, t0, t1, rot, w }; };
   const STAMPS = [mkStamp('$4', '#2fd27a', .8, -.05, [0, .72, .24], 5.5, 6.2, tools[0]), mkStamp('$9', '#2fd27a', .8, .05, [0, .72, .24], 6.2, 6.9, tools[0]), mkStamp('PAID', '#2fd27a', 1.0, -.1, [0, .72, .24], 6.9, 8.6, tools[0]), mkStamp('24 CABLES', '#ff5a5a', 3.4, -.07, [1.5, 1.7, -.9], CASC[1] + .05, WORST + 1.4), mkStamp('11 CABLES', '#2fd27a', 2.6, .06, [0, HUB_P.y + 1.35, HUB_P.z + .2], HUBW[1] + .1, NEW_IN - .25),
-    mkStamp('+1 CABLE', '#2fd27a', 1.3, -.08, [NEW_P[0] - 1.15, NEW_P[1] + 1.75, NEW_P[2] + .3], PAY + .15, TOTAL - .6),
+    mkStamp('+1 CABLE', '#2fd27a', 1.3, -.08, [NEW_P[0] + .2, NEW_P[1] + 2.2, NEW_P[2] + .3], PAY + .15, TOTAL - .6),
     mkStamp('SAVED', '#22d3ee', .95, -.06, [0, 1.95, .3], 1.85, 2.6, apps[0]), mkStamp('3 NEW', '#ff4f8a', .95, .06, [0, 1.95, .3], 2.1, 2.85, apps[1]), mkStamp('+1 MAIL', '#ffb62e', 1.0, -.05, [0, 1.95, .3], 2.35, 3.0, apps[2]),
     ];
   const stampUpdate = (t) => STAMPS.forEach((s) => { const u = prog(t, s.t0, s.t0 + .4), out = sm(prog(t, s.t1 - .3, s.t1)), vis = u > 0 && out < 1; s.g.visible = vis; s.shock.visible = vis;
@@ -283,18 +283,13 @@ const ACT = (() => {
     const wp = s.g.getWorldPosition(new THREE.Vector3()), k = prog(t, s.t0 + .2, s.t0 + .9); s.shock.position.copy(wp); s.shock.quaternion.copy(S.cam.quaternion); s.shock.scale.setScalar(s.w * (.32 + .32 * eout(k)) * (s.g.parent === S.scene ? 1 : s.g.parent.scale.x)); s.shock.material.opacity = s.g.parent === S.scene && k > 0 && k < 1 ? .4 * Math.sin(Math.PI * Math.pow(k, .5)) * (1 - k) : 0; });
   // ----- the connection log (screen space, the number block's twin on the other side) with 24 pips: the number as a picture -----
   const APPC = ['#22d3ee', '#ff4f8a', '#ffb62e'];
-  const logEl = document.createElement('div'); logEl.style.cssText = 'position:absolute;top:620px;width:320px;padding:18px 20px 14px;border-radius:26px;background:rgba(10,10,11,.97);pointer-events:none;z-index:6;font-family:"Inter Display",Inter,system-ui,sans-serif;color:#c9cfdb;opacity:0;box-shadow:0 0 0 2px rgba(255,255,255,.08) inset';
-  logEl.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;height:40px"><span data-h style="font-weight:700;font-size:24px;letter-spacing:.08em">LOG</span><span data-c style="font-weight:800;font-size:36px;color:#fff;white-space:nowrap"></span></div><div data-p style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:10px 0 14px"></div><div data-r></div>';
-  document.body.appendChild(logEl);
-  const pipEls = Array.from({ length: 24 }, () => { const e = document.createElement('i'); e.style.cssText = 'display:block;aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.1)'; logEl.querySelector('[data-p]').appendChild(e); return e; });
-  const rowEls = Array.from({ length: 4 }, () => { const e = document.createElement('div'); e.style.cssText = 'height:44px;line-height:44px;font-weight:700;font-size:34px;color:#e6e9f1;white-space:nowrap;overflow:hidden;display:flex;gap:12px;align-items:center'; logEl.querySelector('[data-r]').appendChild(e); return e; });
-  const hEl = logEl.querySelector('[data-h]'), cEl = logEl.querySelector('[data-c]');
+  const logEl = { style: {} }, pipEls = Array.from({ length: 24 }, () => ({ style: {} })), rowEls = Array.from({ length: 4 }, () => ({ style: {}, dataset: {}, innerHTML: '' })), hEl = { textContent: '' }, cEl = { textContent: '' };   // the log is a card in the scene now; this is its state
   const dotHtml = (c) => `<b style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${c}"></b>`;
   const STEP_T = (j) => CASC[0] + .6 + Math.floor(ORDER.indexOf(j) / 2) * .42;   // the log fills one pair of tools at a time (0.42 s apart): discrete beats
   const ALL = tangle.map((q) => ({ k: q.k, i: q.i, j: q.j, t: q.k === 0 ? logT(0) : STEP_T(q.j) })).sort((a, b) => a.t - b.t || a.k - b.k);
   const logUpdate = (t) => {
     const sec = t >= PAY - .3 ? 3 : t >= 12.3 ? 2 : 1, winA = sm(prog(t, 8.45, 8.85)) * (1 - sm(prog(t, HUB_IN - .55, HUB_IN - .2))),
-      winB = sm(prog(t, 12.3, 12.65)) * (1 - sm(prog(t, NEW_IN - .5, NEW_IN - .15))), winC = sm(prog(t, PAY - .3, PAY)) * (1 - sm(prog(t, TOTAL - 2.6, TOTAL - 2.3)));
+      winB = sm(prog(t, 12.3, 12.65)) * (1 - sm(prog(t, NEW_IN - .5, NEW_IN - .15))), winC = 0;
     const a = Math.max(winA, winB, winC); logEl.style.opacity = a.toFixed(3); logEl.style.transform = `translateY(${((1 - a) * 40).toFixed(1)}px)`;
     logEl.style.left = (sec === 3 ? 26 : 736) + 'px'; logEl.style.top = (sec === 3 ? 760 : 640) + 'px';
     if (a < .01) return;
@@ -337,7 +332,7 @@ const ACT = (() => {
       o.fl.material.opacity = (age < .5 ? .3 * Math.sin(Math.PI * Math.pow(age / .5, .6)) * (1 - age / .5) : 0) * lv; o.fl.visible = tile.visible && o.fl.material.opacity > .01;
       const rk = age / .8; o.ring.visible = tile.visible && last > -5 && rk < 1; if (o.ring.visible) { o.ring.scale.setScalar(.9 + .8 * eout(rk)); o.ring.material.opacity = .5 * Math.sin(Math.PI * Math.pow(rk, .5)) * (1 - rk) * lv; o.ring.quaternion.copy(S.cam.quaternion); } });
     stampUpdate(t); logUpdate(t); }
-  return { update, selUpdate, STAMPS, logEl, selEl };
+  return { update, selUpdate, STAMPS, logEl, selEl, pipEls, rowEls, hEl, cEl };
 })();
 const focus = V(0, 1.6, -3); S.focus = focus;
 const flash = new THREE.Mesh(new THREE.BoxGeometry(1, 1, .02), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.4, 2.8), toneMapped: false, transparent: true, depthWrite: false })); flash.visible = false; S.scene.add(flash);
@@ -421,23 +416,81 @@ function frame(t) {
   const q = sec === 3 ? { top: '3 + 9', from: 11, to: 12, k: toTwelve, label: 'cables', bar: 12 / 24, anchor: anchorOf(V(NEW_P[0], NEW_P[1] + 1.25, NEW_P[2])), at: NUM_AT.n12, tick: prog(t, PAY + .3, PAY + .7) }
     : sec === 2 ? { top: t < 14.2 ? '24 to 11' : '3 + 8', from: 24, to: 24 - 13 * rollK(t), k: 1, label: 'cables', bar: (24 - 13 * rollK(t)) / 24,   /* r4: one smooth roll over ~2 s (the wave's 0.5 s roll flashed the digits) */ anchor: anchorOf(V(-1.3, HUB_P.y + 1.05, HUB_P.z)), at: NUM_AT.n11 }
     : { top: '3 × 8', from: 0, to: 24, k: n24, label: 'cables', bar: lerp(0, 1, eout(n24)), color: (() => { const r = pulse(t, C.twenty + .5, .22); return `rgb(255,${Math.round(255 - 165 * r)},${Math.round(255 - 165 * r)})`; })(), anchor: anchorOf(V(-.4, FL, -1.4)), at: NUM_AT.n24, tick: prog(t, C.twenty + .35, C.twenty + .75) };
-  LAST_NUM = NUM.set(t, { ...q, show, typed, labelIn });
-  dimPass(t); ACT.update(t);
+  LAST_NUM = NUM.set(t, { ...q, show, typed, labelIn }); NUMQ = { ...q, show, typed, labelIn }; NUM.el.style.opacity = '0'; NUM_SVG.forEach((e) => { e.style.opacity = '0'; });
+  dimPass(t); ACT.update(t); INFO.update(t);
   if (t < 1.3) { const np = new THREE.Box3().setFromObject(apps[0]).getCenter(new THREE.Vector3()); focus.copy(p.look).lerp(np, 1 - prog(t, 1.0, 1.3)); }   // Notes sharp while it slams in
 }
 
-// ---------- the big words as labels that sit on their objects (reference 20 study: not a centred top word) ----------
-const LBL = (() => { const mk = () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:5;opacity:0;white-space:nowrap;font-family:"Inter Display",Inter,system-ui,sans-serif;font-weight:900;font-size:86px;line-height:1;letter-spacing:-.02em;padding:10px 26px 14px;border-radius:26px;background:rgba(10,10,11,.66);text-shadow:0 3px 18px rgba(5,4,12,.8)'; document.body.appendChild(d); return d; };
+// ---------- the info pieces live IN the 3D scene (owner, 29 Nov 01:40 IST: "at instances 3D looks more like 2.5D") ----------
+// The connection log and the number card are cards standing on pedestals beside the scene (three-quarter to the camera, lit by the key light,
+// a soft shadow on the floor, their own depth in the depth-of-field pass); the big words are angled labels on their objects with a soft shadow.
+// Only the spoken line stays attached to the screen.
+const INFO = (() => {
+  const Yax = new THREE.Vector3(0, 1, 0);
+  const mkTex = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 8; return { c, x: c.getContext('2d'), tx, w, h }; };
+  const rr = (x, a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+  const SANS = '"Inter Display",Inter,"DejaVu Sans",system-ui,sans-serif';
+  const soft = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; })();
+  const lit = (tex) => new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: .5, roughness: .55, metalness: 0, alphaTest: .45, toneMapped: false });
+  // a standing card: a pedestal, a dark back plate with a little depth, the lit face, a soft shadow on the floor
+  function card(w, h, cv, base) {
+    const g = new THREE.Group(), face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lit(cv.tx)), back = new THREE.Mesh(new THREE.PlaneGeometry(w + .1, h + .1), new THREE.MeshStandardMaterial({ color: 0x14151b, roughness: .6, metalness: .2 }));
+    face.userData.noShadow = back.userData.noShadow = true; back.position.z = -.06; g.add(back); g.add(face); S.scene.add(g);
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(.11, .14, base, 16), frameMat); ped.position.y = base / 2; S.scene.add(ped);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, w * 1.1), new THREE.MeshBasicMaterial({ map: soft, transparent: true, depthWrite: false, toneMapped: false, opacity: .85 })); sh.rotation.x = -Math.PI / 2; sh.position.y = .012; sh.renderOrder = 1; sh.userData.noShadow = true; S.scene.add(sh);
+    return { g, ped, sh, w, h, base };
+  }
+  const place = (c, x, y, z, yaw, k) => { const v = k > .003;[c.g, c.ped, c.sh].forEach((o) => { o.visible = v; }); if (!v) return; c.g.position.set(x, y, z); c.g.quaternion.copy(S.cam.quaternion); c.g.rotateOnWorldAxis(Yax, yaw); c.g.scale.setScalar(k);
+    c.ped.position.set(x, c.base * .5 * k, z); c.ped.scale.set(k, k, k); c.sh.position.set(x, .012, z); c.sh.scale.setScalar(k); };
+  const pop = (t, a, b) => eout(prog(t, a, a + .32)) * (1 - eout(prog(t, b - .3, b)));
+  // ---- the connection log: 24 pips and four fixed rows (the same state the screen version computed) ----
+  const logCv = mkTex(640, 720), LOGC = card(3.1, 3.49, logCv, 2.35);
+  const drawLog = () => { const { x, w, h } = logCv; x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(10,10,11,.98)'; rr(x, 0, 0, w, h, 54); x.fill(); x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 4; rr(x, 3, 3, w - 6, h - 6, 52); x.stroke();
+    const A = ACT; x.fillStyle = '#c9cfdb'; x.font = `700 46px ${SANS}`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText(A.hEl.textContent || 'LOG', 44, 76); x.fillStyle = '#fff'; x.font = `800 70px ${SANS}`; x.textAlign = 'right'; x.fillText(A.cEl.textContent || '', w - 44, 78);
+    const px = 44, pw = (w - 88 - 7 * 16) / 8; A.pipEls.forEach((e, i) => { const cx = px + (i % 8) * (pw + 16) + pw / 2, cy = 168 + Math.floor(i / 8) * (pw + 16) + pw / 2, m = /scale\(([\d.]+)\)/.exec(e.style.transform || ''), sc = m ? +m[1] : 1;
+      x.fillStyle = e.style.background || 'rgba(255,255,255,.1)'; rr(x, cx - pw / 2 * sc, cy - pw / 2 * sc, pw * sc, pw * sc, 12); x.fill(); });
+    A.rowEls.forEach((e, r) => { const op = +(e.style.opacity ?? 0); if (op < .01) return; const y = 168 + 3 * (pw + 16) + 24 + r * 84; x.save(); x.globalAlpha = op; x.fillStyle = e.style.background || 'rgba(0,0,0,0)'; rr(x, 30, y, w - 60, 72, 18); x.fill();
+      x.fillStyle = '#2fd27a'; x.beginPath(); x.arc(70, y + 36, 15, 0, 7); x.fill(); x.fillStyle = '#e6e9f1'; x.font = `700 46px ${SANS}`; x.textAlign = 'left'; x.fillText(e.dataset.l || '', 104, y + 38); x.fillStyle = '#5be29a'; x.textAlign = 'right'; x.fillText('✓', w - 52, y + 38); x.restore(); });
+    logCv.tx.needsUpdate = true; };
+  // ---- the number card: the counting figure, the bar, the word under it ----
+  const numCv = mkTex(600, 592), NUMC = card(2.7, 2.66, numCv, 2.9);
+  const drawNum = (q) => { const { x, w, h } = numCv; x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(10,10,11,.98)'; rr(x, 0, 0, w, h, 54); x.fill(); x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 4; rr(x, 3, 3, w - 6, h - 6, 52); x.stroke();
+    const tl = q.top || '', ty = clamp(q.typed ?? 1) * (tl.length + 1); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `600 80px ${SANS}`; const tw = x.measureText(tl).width; let cx = w / 2 - tw / 2; x.textAlign = 'left';
+    [...tl].forEach((ch, i) => { x.fillStyle = `rgba(201,207,219,${clamp(ty - i - .5).toFixed(3)})`; x.fillText(ch, cx, 92); cx += x.measureText(ch).width; });
+    const kk = 1 - Math.pow(1 - clamp(q.k ?? 1), 3), vf = lerp(q.from ?? q.value, q.to ?? q.value, kk), op = ((vf % 10) + 10) % 10, tp = Math.floor(Math.max(0, vf) / 10) + Math.max(0, op - 9), d0 = Math.floor(op), f = op - d0, R = 60;
+    x.font = `800 300px ${SANS}`; x.textAlign = 'center'; const col = q.color || '#fff', dig = (s2, xx, al, dy) => { if (al < .01) return; x.fillStyle = col; x.globalAlpha = al; x.fillText(s2, xx, 330 + dy); x.globalAlpha = 1; }, g2 = 92;
+    const tF = tp - Math.floor(tp), tD = Math.floor(tp), tAl = clamp(vf - 9);
+    dig(String(tD % 10), w / 2 - g2, (1 - tF) * tAl, -tF * R); dig(String((tD + 1) % 10), w / 2 - g2, tF * tAl, (1 - tF) * R);
+    dig(String(d0 % 10), w / 2 + (tAl > .01 ? g2 : 0) - (tAl > .01 ? 0 : 0), 1 - f, -f * R); dig(String((d0 + 1) % 10), w / 2 + (tAl > .01 ? g2 : 0), f, (1 - f) * R);
+    x.fillStyle = 'rgba(255,255,255,.16)'; rr(x, 170, 462, 260, 16, 8); x.fill(); x.fillStyle = col; rr(x, 170, 462, Math.max(16, 260 * clamp(q.bar ?? 1)), 16, 8); x.fill();
+    const li = clamp(q.labelIn ?? 1); x.globalAlpha = li; x.fillStyle = '#c9cfdb'; x.font = `600 70px ${SANS}`; x.fillText(q.label || '', w / 2, 540 - (1 - li) * 20); x.globalAlpha = 1; numCv.tx.needsUpdate = true; };
+  // ---- leader line from the number card to its object ----
+  const leadGeo = new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 1, 0)]), lead = new THREE.Line(leadGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .8, toneMapped: false })); lead.visible = false; S.scene.add(lead);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.1, .14, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, side: THREE.DoubleSide })); ring.visible = false; S.scene.add(ring);
+  // ---- the big words: angled labels on their objects ----
+  const mkLabel = (text0, color, w, at, yaw) => { const cv = mkTex(640, 176), h = w * 176 / 640, mat = lit(cv.tx), m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat), shd = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.35, h * 2.2), new THREE.MeshBasicMaterial({ map: soft, transparent: true, depthWrite: false, toneMapped: false, opacity: .8 }));
+    m.userData.noShadow = shd.userData.noShadow = true; shd.renderOrder = 1; const g = new THREE.Group(); g.add(shd); shd.position.set(.04 * w, -.12 * h, -.05); g.add(m); S.scene.add(g); g.visible = false; return { cv, g, color, at, yaw, key: '', w, h }; };
+  const drawLabel = (o, text) => { if (o.key === text) return; o.key = text; const { x, w, h } = o.cv; x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(10,10,11,.8)'; rr(x, 6, 6, w - 12, h - 12, 44); x.fill(); x.fillStyle = o.color; let fs = 112; x.font = `900 ${fs}px ${SANS}`; while (x.measureText(text).width > w - 80 && fs > 40) { fs -= 4; x.font = `900 ${fs}px ${SANS}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 6); o.cv.tx.needsUpdate = true; };
   const nTools = (t) => ORDER.reduce((n, j, o) => n + (t >= T_IN + o * STEP + .32 ? 1 : 0), 0);
-  const L = [{ t0: .5, t1: 1.5, text: () => 'ONE TOOL', at: () => V(AX(0), 2.75, 2) }, { t0: 1.4, t1: BOARD, text: () => '3 APPS', at: () => V(0, 2.85, 2) },
-    { t0: 3.1, t1: T_IN + 1.3, text: (t) => nTools(t) + ' TOOLS', at: () => V(0, BY + BH_ / 2 + .5, BZ) }, { t0: C.twenty - .05, t1: CASC[1] + .1, text: () => 'TANGLED', color: '#ff5a5a', at: () => V(1.5, 1.7, -.9) },
-    { t0: C.same, t1: END_T - .45, text: () => 'LESS WIRING', color: '#5be29a', at: () => V(HUB_P.x, HUB_P.y + .2, HUB_P.z + .6) }].map((o) => ({ ...o, el: mk() }));
-  return (t) => { for (const o of L) { const a = eout((t - o.t0) / .28) * (1 - sm(prog(t, o.t1 - .25, o.t1))); const p = a > .01 ? anchorOf(o.at()) : null;
-      if (!p) { o.el.style.opacity = '0'; continue; } const e = eout((t - o.t0) / .28), x = clamp(p[0], 270, 810), y = clamp(p[1], 520, 1050);
-      o.el.textContent = o.text(t); o.el.style.color = o.color || '#fff'; const w = o.el.offsetWidth, h = o.el.offsetHeight;
-      o.el.style.opacity = a.toFixed(3); o.el.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${(y - h / 2 + (1 - e) * 30).toFixed(1)}px)`; } }; })();
+  const LB = [{ t0: .5, t1: 1.5, text: () => 'ONE TOOL', o: mkLabel('', '#fff', 3.2, null, .3), at: () => V(AX(0) + .3, 2.45, 2.1) }, { t0: 1.4, t1: BOARD, text: () => '3 APPS', o: mkLabel('', '#fff', 3.0, null, -.25), at: () => V(0, 2.9, 2.1) },
+    { t0: 3.1, t1: T_IN + 1.3, text: (t) => { const n = nTools(t); return n < 1 ? 'TOOLS' : n === 1 ? '1 TOOL' : n + ' TOOLS'; }, o: mkLabel('', '#fff', 2.4, null, .2), at: () => V(0, BY + BH_ / 2 + .3, BZ + .35) }, { t0: C.twenty - .05, t1: CASC[1] + .1, text: () => 'TANGLED', o: mkLabel('', '#ff5a5a', 3.4, null, -.3), at: () => V(0, 4.1, -.9) },
+    { t0: C.same, t1: END_T - .45, text: () => 'LESS WIRING', o: mkLabel('', '#5be29a', 4.2, null, .25), at: () => V(0, 3.3, 1.2) }];
+  function update(t) {
+    // log card: right of the scene; number card: left of it
+    const aLog = Math.max(...[ACT.logEl.style.opacity].map(Number)), kLog = aLog;   // 0..1 from the log state (its window)
+    if (aLog > .01) drawLog(); place(LOGC, 3.75, 2.35 + 1.85, -2.0, -.4, eout(aLog));
+    const q = NUMQ, sh = q ? q.show : 0; if (q && sh > .01) drawNum(q); { const fk = sm(prog(t, 20.3, 20.9)); let nx = -3.2, ny = 2.9 + 1.33, nz = -1.6, ns = 1;
+      if (fk > 0) { const cp = S.cam.position, fw = new THREE.Vector3(0, 0, -1).applyQuaternion(S.cam.quaternion), rt = new THREE.Vector3(1, 0, 0).applyQuaternion(S.cam.quaternion), up = new THREE.Vector3(0, 1, 0).applyQuaternion(S.cam.quaternion), tg = cp.clone().addScaledVector(fw, 9).addScaledVector(rt, .25).addScaledVector(up, 2.35); nx = lerp(nx, tg.x, fk); ny = lerp(ny, tg.y, fk); nz = lerp(nz, tg.z, fk); ns = lerp(1, .56, fk); }
+      place(NUMC, nx, ny, nz, lerp(.4, .15, fk), eout(sh) * ns); const gk = 1 - fk; NUMC.ped.scale.multiplyScalar(gk); NUMC.sh.scale.multiplyScalar(gk); NUMC.ped.visible = NUMC.ped.visible && gk > .01; NUMC.sh.visible = NUMC.sh.visible && gk > .01; }
+    // leader: from the number card's inner edge to its object
+    const an = q && sh > .5 && t < 20.3 ? (q.top === '3 × 8' ? V(-.4, FL, -1.4) : (String(q.top).startsWith('3 + 9') ? V(NEW_P[0], NEW_P[1] + 1.25, NEW_P[2]) : V(-1.3, HUB_P.y + 1.05, HUB_P.z))) : null;
+    lead.visible = ring.visible = !!an; if (an) { const p0 = NUMC.g.position.clone(); p0.x += 1.3 * (NUMC.g.scale.x); const pos = lead.geometry.attributes.position; pos.setXYZ(0, p0.x, p0.y, p0.z); pos.setXYZ(1, an.x, an.y, an.z); pos.needsUpdate = true; lead.material.opacity = .8 * clamp((sh - .5) * 2); ring.position.copy(an); ring.quaternion.copy(S.cam.quaternion); ring.scale.setScalar(1.4); }
+    LB.forEach((L) => { const k = pop(t, L.t0, L.t1), o = L.o, v = k > .003; o.g.visible = v; if (!v) return; drawLabel(o, L.text(t)); const p = L.at(); o.g.position.copy(p); o.g.quaternion.copy(S.cam.quaternion); o.g.rotateOnWorldAxis(Yax, o.yaw); o.g.scale.setScalar(k); });
+  }
+  return { update };
+})();
 let LAST_HEAD = null; const HEAD = (t) => { const a = HEAD_(t), b = PILL_(t); LAST_HEAD = { box: a.box, pill: b.box, el: a.el }; return LAST_HEAD; };   // both leave at END_T, before the loop joins frame 0
-window.render = (t) => { t = clamp(t, 0, TOTAL); frame(t); S.draw(t); cap(t); HEAD(t); LBL(t); ACT.selUpdate(t); };
+window.render = (t) => { t = clamp(t, 0, TOTAL); frame(t); S.draw(t); cap(t); HEAD(t); ACT.selUpdate(t); };
 // the headline never sits on an object: which tiles (or the hub, the New tile) its words touch at t
 window.__headCheck = (t) => { frame(clamp(t, 0, TOTAL)); HEAD(clamp(t, 0, TOTAL)); const bs = [LAST_HEAD && LAST_HEAD.box, LAST_HEAD && LAST_HEAD.pill].filter(Boolean); if (!bs.length) return []; return [...apps, ...tools, hub, newTool].filter((m) => { if (!m.visible) return false; const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).project(S.cam); return c.z < 1 && bs.some((b) => W3D.overlaps(W3D.screenBox(S, m, -10), b)); }).map(nameOf); };
 window.__layoutCheck = (t) => { frame(clamp(t, 0, TOTAL)); return { band: 0, wall: false }; };
