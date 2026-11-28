@@ -1545,3 +1545,7 @@ Format (at most 6 lines):
 - Done: lab run 46183263375 (refs 20, 22 and v7 r6); pattern cards with the 12-row coverage card in design/references.md; ref 20 against v7: the top grey-fade subtitle and blue selection box are too close, exact change sent to the Inputs and v7 sessions; safety item 20, critic "Caption and box likeness", todo line for KREF.caption "phrase"; STUDY RULES 5 (daily check) and 6 (coverage card) plus the skill lines; refs 20 and 22 marked studied.
 - Left: v7 applies the caption change; the 04:55 builders read the card.
 
+
+## 2026-11-29 · claude/v7-r7-critic · Reviewer verdict on 3D kit v7 render 7
+- Done: judged the real render 7 study (run 46193890204 sheets and strips): CRITIC: NOT READY. All render 6 faults are fixed and the in-scene cards answer the 2.5D note, but the number card is cut by the frame edge at 11.5 and 13.5 s, labels double at 0.5-2.0 s, actions 1.75/s (target 2.5), and FLICKER 11.90 s has no strip so it is not cleared. Recommends closing v7 with this render; the EXACT FIX is written for the next reel on the kit.
+- Left: the owner decides whether v7 closes (recommended). The kit fixes go to the next real reel.
