@@ -453,6 +453,8 @@ Read this file, then CLAUDE.md, then the last 5 entries of design/handoff-log.md
 - 28 Nov 15:45 IST, other account: web focus swap, the 19:00 web post is now the focus version: R2 promote of run 46122018953 over v/showreel-50-popover.mp4 (old render 3 backed up as study/showreel-50-popover-r3-backup), same reel name, captions entry and slot; no new render. App probe next.
 - 28 Nov, other account (v7 part b, claude/v7-actions): Progress: both renders used. Render 5 failed FLICKER only (Chat / Mail entering as spinning slabs ghost in the 4-frame blend; cause found with a 120 fps blended local capture); render 6 passes every Output QA check except two marginal flicker moments (8.13 s 4.4 vs 4.0, 14.40 s 5.8 vs 5.0). Action count on scene frames 2.40 a second, 1.52 at once, longest gap 2.6 s (target 2.5 / 2 / 1.2 s not met; about 1.9 expected on the MP4). The MP4 is in R2 study/ (r6); a reviewer must run where reel-fetch works. Numbers in review/tech/showreel-tech-gold3d-v7.md "Render 5 and 6".
 
+- 29 Nov 01:10 IST, other account (ref lab v2, claude/ref-lab-v2): stage 1 built and tested locally, no renders: sound sync, voice / effects / music balance (estimates), camera-compensated action counts, colour world with SAMENESS against the channel's last 3 reels; scorecard 2 and GAP lines; synthetic tests pass. Next: npm run check, push, then the refs-study run and the "Lab v2 results" block.
+
 ## How to work
 - Use the cheaper model unless the task needs more. One task per session.
 - Branch from latest main (`claude/<topic>`). `npm run check` before every push. The pipeline merges and deploys; never push to main,

@@ -67,6 +67,15 @@ A 1-frame-a-second sheet misses most small actions (a screen typing, a ripple, a
 5. Sound (28 Nov 2026): the same script also prints SOUND (audible hits a second: spectral-flux peaks over a floor, with a per-second list) and QUIET
    (the longest stretch with no hit and no audible level). refs-study prints them for references and our reels together; read them next to the
    TIMELINE (voice syllables count as hits, so compare like with like). Add one line "Sound hits a second: reference vs ours, longest quiet" to the card.
+6. Lab v2 (29 Nov 2026), printed by the lab ("lab": true) next to the lines above; read them with the strips:
+   - CAMERA: actions a second at 30 fps without and with the camera's translation subtracted (phase correlation; zoom and rotation stay in). A reel whose count falls a lot
+     when the camera is removed is busy only because the camera moves: the real picture count is the "camera removed" number (scorecard 2: "actions/s camera removed").
+   - SYNC: share of action onsets with a sound hit within 40 ms and 80 ms, and the median offset (+ = sound late). Compare with the references' share; a late median (over +40 ms) or a low share means the effects are placed by eye, not on the frame.
+     Voice syllables count as hits, so the share runs high in voiced reels.
+   - BALANCE (ESTIMATE, from the mixed track only): voice-like share, effects against the voice in dB, whether effects duck under speech, whether a music bed exists and its level. Cite it as an estimate.
+   - COLOUR / SAMENESS: weighted 5-colour palette, mean hue / saturation / contrast; SAMENESS against the channel's last 3 reels (refs-study fetches them from captions.json) and "LOOKS LIKE THE LAST REELS"
+     over a threshold calibrated on reference-against-reference pairs. A flag means change the ground or accent colour, not only the layout (owner, 28 Nov: "colour seems like the previous reel").
+   The card's "Action count" line quotes the camera-removed number; its "Sound" line adds the sync share and median offset; add one "Colour world" line (palette, sameness).
 The count is a guide, not a target to game: captions and camera moves are kept out of "picture" actions on purpose.
 
 ## Done means built (owner, 28 Nov 2026)
