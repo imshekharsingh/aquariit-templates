@@ -146,10 +146,10 @@ const SH = [
   { t: A_IN[2] + .65, pos: [0, 3.4, 15.2], look: [0, .95, 2], fov: 44, mv: 'pull-back' },             // 2 the chain of three: all whole
   { t: BOARD - .1, pos: [0, 7.8, 13.6], look: [0, 3.2, -4.0], fov: 46, mv: 'crane-up', frac: .9 },    // 3 rise: the apps sink slowly out of the frame, the board starts to build
   { t: T_IN - .1, pos: [.3, 6.95, 3.9], look: [0, 6.95, -6.5], fov: 50, mv: 'dolly-in', frac: .9 },   // the board a little smaller (about 64 % of the width) so the top row sits below the headline     // 4 push to the board as it finishes; the tools stack, the camera rides them
-  { t: W1 + .5, pos: [-2.35, 5.2, .05], look: [-1.75, 4.4, -6.45], fov: 32, mv: 'truck-down', dur: 1.0 },   // the plug in the lower half (the headline above it)      // 5 the first plug clicks in
+  { t: W1 + .5, pos: [-5.0, 3.4, -3.8], look: [-1.75, 4.4, -6.45], fov: 46, mv: 'truck-down' },   // the plug in the lower half (the headline above it)      // 5 the first plug clicks in
    // a smaller arc (a wide sideways sweep slid the apps' gaps across the frame in one frame)               // 6 the tangle grows on the floor
-  { t: W1 + 3.1, pos: [0, 7.0, 13.4], look: [0, 4.7, -3.0], fov: 64, mv: 'pull-back', dur: 1.08, bend: [0, 3.2, 0] },   // the far high wide (the collapse framing): the whole cascade small, its tips slow   // render 4 critic fix 1: one move to the still high wide right after the first plug clicks in; the 23 cables then grow with the camera still (they strobed as tips raced past the lens)   // a longer move that rises over the apps (they swept past the camera)   // tilted down a little: the board's top edge stays out of the headline (TEXT CLEAR)                   // 7 the tangle at its worst (big moment 2), the problem breaks
-  { t: PAN, pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50, mv: 'whip', dur: .77 },     // 8 fix 9 (U14): a whip pan to the hub on "hub" (big moment 3)
+  { t: W1 + 3.1, pos: [0, 7.0, 13.4], look: [0, 4.7, -3.0], fov: 64, mv: 'pull-back', dur: 1.43, bend: [0, 3.2, 0] },   // the far high wide (the collapse framing): the whole cascade small, its tips slow   // render 4 critic fix 1: one move to the still high wide right after the first plug clicks in; the 23 cables then grow with the camera still (they strobed as tips raced past the lens)   // a longer move that rises over the apps (they swept past the camera)   // tilted down a little: the board's top edge stays out of the headline (TEXT CLEAR)                   // 7 the tangle at its worst (big moment 2), the problem breaks
+  { t: PAN, pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50, mv: 'whip', dur: 1.1 },     // 8 fix 9 (U14): a whip pan to the hub on "hub" (big moment 3)
   { t: COLLAPSE[0] + .8, pos: [0, 7.0, 13.4], look: [0, 3.7, -3.0], fov: 64, mv: 'crane-up', dur: 1.35, ease: 2 },       // 9 the collapse in one wave, from the high wide (fix 11: Notes whole)
   { t: C.newt, pos: [0, 6.934, 13.07], look: [0, 3.7, -3.0], fov: 64, mv: 'hold', frac: .96 },       // 10 the clean picture, 11: a still hold (a 2 % push) while the green sweep runs (plan critic C)
   { t: NEW_IN + .6, pos: NEWCAM.pos, look: NEWCAM.look, fov: NEWCAM.fov, mv: 'truck', dur: 1.18, bend: [.8, 4.0, 0] },   // curved over the apps (not skimming past Chat at the frame edge)   // 11 the new tool and its one cable, from beside Mail (Mail outside the frame: plan critic D)
@@ -224,12 +224,12 @@ const ACT = (() => {
     x.fillStyle = 'rgba(255,79,138,.9)'; x.fillRect(0, 0, w, 34); x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(22, 17, 8, 0, 7); x.fill();
     const tB = (i) => 1.3 + i * .95, RH = 64; let c = 0; for (let i = 0; i < 26; i++) c += sm(prog(t, tB(i), tB(i) + .3));
     for (let i = 0; i < 26; i++) { const age = c - i; if (t < tB(i) - .6 || age > 3.4) continue; const [side, wf] = CBS[i % CBS.length], bw = (w - 60) * wf, bh = 44, top = h - 18 - RH * age + (age < 1 ? 0 : 0);
-      const pop = t >= tB(i) ? eb(prog(t, tB(i), tB(i) + .32)) : 0, al = clamp(1 - Math.max(0, age - 2.4)) * (t >= tB(i) ? 1 : 0), bx = side ? w - 30 - bw : 30;
+      const pop = t >= tB(i) ? eout(prog(t, tB(i), tB(i) + .32)) : 0, al = clamp(1 - Math.max(0, age - 2.4)) * (t >= tB(i) ? 1 : 0), bx = side ? w - 30 - bw : 30;
       if (al > 0.01 && pop > 0.01) { x.save(); x.globalAlpha = al; x.translate(bx + (side ? bw : 0), top + bh); x.scale(pop, pop); x.translate(-(bx + (side ? bw : 0)), -(top + bh)); x.fillStyle = side ? '#ff4f8a' : '#3a2a44'; rrect(x, bx, top, bw, bh, 20); x.fill();
         x.fillStyle = side ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.6)'; rrect(x, bx + 18, top + 14, bw - 36, 8, 4); x.fill(); rrect(x, bx + 18, top + 28, (bw - 36) * .6, 8, 4); x.fill(); x.restore(); } }
     for (let i = 0; i < 26; i++) { const k = prog(t, tB(i) - .6, tB(i) - .02); if (k > 0 && k < 1) { const a = Math.sin(Math.PI * k); x.fillStyle = `rgba(255,255,255,${(.8 * a).toFixed(2)})`; for (let d = 0; d < 3; d++) { x.beginPath(); x.arc(52 + d * 22, h - 34 - 3 * Math.sin(t * 9 + d * 1.3), 7, 0, 7); x.fill(); } } }
     x.restore(); };
-  const EVM = [2.6, 9.9, 15.7, 19.7, 21.5];
+  const EVM = [2.2, 21.2];
   const drawMail = (x, w, h, t) => {
     x.clearRect(0, 0, w, h); x.save(); rrect(x, 0, 0, w, h, 26); x.clip(); x.fillStyle = 'rgba(30,22,6,.96)'; x.fillRect(0, 0, w, h);
     x.fillStyle = 'rgba(255,182,46,.92)'; x.fillRect(0, 0, w, 34);
@@ -264,10 +264,10 @@ const ACT = (() => {
     mkStamp('+1 CABLE', '#2fd27a', 1.5, -.08, [NEW_P[0], NEW_P[1] + 1.2, NEW_P[2] + .3], PAY + .15, PAY + 2.0),
     mkStamp('SAVED', '#22d3ee', .95, -.06, [0, 1.95, .3], 1.55, 2.5, apps[0]), mkStamp('3 NEW', '#ff4f8a', .95, .06, [0, 1.95, .3], 2.05, 3.0, apps[1]), mkStamp('+1 MAIL', '#ffb62e', 1.0, -.05, [0, 1.95, .3], 2.65, 3.6, apps[2]),
     mkStamp('SYNCED', '#22d3ee', .95, -.06, [0, 1.95, .3], 20.9, 21.6, apps[0]), mkStamp('3 NEW', '#ff4f8a', .95, .06, [0, 1.95, .3], 21.6, 22.3, apps[1]), mkStamp('+1 MAIL', '#ffb62e', 1.0, -.05, [0, 1.95, .3], 22.25, 22.72, apps[2])];
-  const stampUpdate = (t) => STAMPS.forEach((s) => { const u = prog(t, s.t0, s.t0 + .24), out = sm(prog(t, s.t1 - .3, s.t1)), vis = u > 0 && out < 1; s.g.visible = vis; s.shock.visible = vis;
-    if (!vis) return; const sc = 1.9 - .9 * eout(u); s.g.scale.setScalar(sc); s.m.material.opacity = sm(u * 3) * (1 - out) * (s.g.parent !== S.scene ? dimAt(t, s.g.parent) : 1);
+  const stampUpdate = (t) => STAMPS.forEach((s) => { const u = prog(t, s.t0, s.t0 + .4), out = sm(prog(t, s.t1 - .3, s.t1)), vis = u > 0 && out < 1; s.g.visible = vis; s.shock.visible = vis;
+    if (!vis) return; const sc = 1.5 - .5 * eout(u); s.g.scale.setScalar(sc); s.m.material.opacity = sm(prog(u, 0, .6)) * (1 - out) * (s.g.parent !== S.scene ? dimAt(t, s.g.parent) : 1);
     if (s.g.parent === S.scene) { s.g.quaternion.copy(S.cam.quaternion); s.g.rotateZ(s.rot); } else { s.g.rotation.z = s.rot; }
-    const wp = s.g.getWorldPosition(new THREE.Vector3()), k = prog(t, s.t0 + .18, s.t0 + .7); s.shock.position.copy(wp); s.shock.quaternion.copy(S.cam.quaternion); s.shock.scale.setScalar(s.w * (.32 + .32 * eout(k)) * (s.g.parent === S.scene ? 1 : s.g.parent.scale.x)); s.shock.material.opacity = k > 0 && k < 1 ? .5 * (1 - k) : 0; });
+    const wp = s.g.getWorldPosition(new THREE.Vector3()), k = prog(t, s.t0 + .2, s.t0 + .9); s.shock.position.copy(wp); s.shock.quaternion.copy(S.cam.quaternion); s.shock.scale.setScalar(s.w * (.32 + .32 * eout(k)) * (s.g.parent === S.scene ? 1 : s.g.parent.scale.x)); s.shock.material.opacity = s.g.parent === S.scene && k > 0 && k < 1 ? .4 * Math.sin(Math.PI * Math.pow(k, .5)) * (1 - k) : 0; });
   // ----- the connection log (screen space, the number block's twin on the other side) with 24 pips: the number as a picture -----
   const APPC = ['#22d3ee', '#ff4f8a', '#ffb62e'];
   const logEl = document.createElement('div'); logEl.style.cssText = 'position:absolute;top:620px;width:320px;padding:18px 20px 14px;border-radius:26px;background:rgba(10,10,11,.97);pointer-events:none;z-index:6;font-family:"Inter Display",Inter,system-ui,sans-serif;color:#c9cfdb;opacity:0;box-shadow:0 0 0 2px rgba(255,255,255,.08) inset';
@@ -285,21 +285,25 @@ const ACT = (() => {
     const a = Math.max(winA, winB, winC); logEl.style.opacity = a.toFixed(3); logEl.style.transform = `translateY(${((1 - a) * 40).toFixed(1)}px)`;
     logEl.style.left = (sec === 3 ? 26 : 736) + 'px'; logEl.style.top = (sec === 3 ? 760 : 640) + 'px';
     if (a < .01) return;
-    let n = 0; const done = ALL.filter((r) => t >= r.t); n = done.length;
-    if (sec === 1) { pipEls.forEach((e, p) => { const q = ALL[p], on = q && t >= q.t; e.style.background = on ? APPC[q.i] : 'rgba(255,255,255,.1)'; e.style.transform = `scale(${on ? (1 + .5 * pulse(t, q.t + .06, .12) + (p === 0 ? .9 * (pulse(t, 8.75, .12) + pulse(t, 9.15, .12)) : 0)).toFixed(3) : 1})`; }); hEl.textContent = 'PLUGS'; cEl.textContent = n + '/24';
-      const seen = [], uniq = []; for (const r of done) if (!seen.includes(r.j)) { seen.push(r.j); uniq.push(r); } const last = uniq.slice(-4).reverse();
-      rowEls.forEach((e, r) => { const q = last[r], age = q ? t - (q.k === 0 ? logT(0) : STEP_T(q.j)) : 9; e.style.opacity = q ? (1 - r * .2).toFixed(2) : 0; e.style.background = `rgba(91,226,154,${(.34 * (1 - sm(prog(age, 0, .4)))).toFixed(3)})`; e.style.borderRadius = '10px'; e.style.padding = '0 8px';
-        if (q) e.innerHTML = `${dotHtml('#e6e9f1')}<span>→ ${TOOLS[q.j][0]}</span><span style="margin-left:auto;color:#5be29a">✓ ✓ ✓</span>`; }); }
-    else if (sec === 2) { const gone = RET.reduce((s, k) => s + sm(prog(t, retT(k) + .1, retT(k) + .3)), 0), hubOn = hubW.reduce((s, q) => s + sm(prog(t, hubT(q.k) + .4, hubT(q.k) + .5)), 0);
-      pipEls.forEach((e, p) => { const q = ALL[p], off = sm(prog(t, retT(q.k) + .1, retT(q.k) + .3)); if (off < .98) { e.style.background = APPC[q.i]; e.style.opacity = (1 - .75 * off).toFixed(2); } else { const g = p < hubOn; e.style.background = g ? '#2fd27a' : 'rgba(255,255,255,.1)'; e.style.opacity = g ? '1' : '.4'; } e.style.transform = 'scale(1)'; });
+    const done = ALL.filter((r) => t >= r.t), n = done.length, GREY = [255, 255, 255, .1], hx = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16), 1],
+      mix = (A, B, k) => A.map((v, i) => v + (B[i] - v) * clamp(k)), css = (c) => `rgba(${c[0].toFixed(0)},${c[1].toFixed(0)},${c[2].toFixed(0)},${c[3].toFixed(3)})`, GREEN = hx('#2fd27a');
+    const slotRow = (e, on, label, age) => { e.style.opacity = on.toFixed(3); e.style.background = `rgba(91,226,154,${(.3 * Math.sin(Math.PI * clamp(age / .6)) * on).toFixed(3)})`; e.style.borderRadius = '10px'; e.style.padding = '0 8px';
+      if (e.dataset.l !== label) { e.dataset.l = label; e.innerHTML = `${dotHtml('#2fd27a')}<span>${label}</span><span style="margin-left:auto;color:#5be29a">✓</span>`; } };   // four fixed slots: a row fades in where it is, nothing shifts
+    if (sec === 1) { const STEPS = [...new Set(TOOLS.map((_, j) => STEP_T(j)))].sort((a, b) => a - b);   // the four beats
+      pipEls.forEach((e, p) => { const q = ALL[p], k = q ? sm(prog(t, q.t, q.t + .3)) : 0; e.style.background = css(mix(GREY, hx(APPC[q ? q.i : 0]), k)); e.style.transform = `scale(${(1 + .25 * pulse(t, (q ? q.t : -9) + .2, .25) + (p === 0 ? .4 * (pulse(t, 8.75, .22) + pulse(t, 9.15, .22)) : 0)).toFixed(3)})`; });
+      hEl.textContent = 'PLUGS'; cEl.textContent = Math.round(lerp(0, n, 1)) + '/24';
+      const SL = [['→ Pay', logT(0)], ...STEPS.slice(0, 3).map((st, i) => ['→ ' + TOOLS[ORDER.filter((j) => STEP_T(j) === st)[0]][0] + ' +', st])];
+      rowEls.forEach((e, r) => { const L2 = SL[r]; slotRow(e, L2 ? sm(prog(t, L2[1], L2[1] + .3)) : 0, L2 ? L2[0] : '', L2 ? t - L2[1] : 9); }); }
+    else if (sec === 2) { const hubOn = hubW.reduce((s, q) => s + sm(prog(t, hubT(q.k) + .4, hubT(q.k) + .5)), 0), gone = RET.reduce((s, k) => s + sm(prog(t, retT(k) + .1, retT(k) + .3)), 0);
+      pipEls.forEach((e, p) => { const q = ALL[p], off = sm(prog(t, retT(q.k) + .1, retT(q.k) + .3)), g = p < 11 ? sm(prog(t, hubT(p) + .4, hubT(p) + .7)) : 0;
+        const c = mix(mix(hx(APPC[q.i]), GREY, off), GREEN, g); e.style.background = css(c); e.style.opacity = '1'; e.style.transform = 'scale(1)'; });
       hEl.textContent = 'LOG'; cEl.textContent = gone < 23.5 ? Math.round(24 - gone) + '/24' : Math.round(hubOn) + '/11';
-      const upto = Math.floor(hubOn), last = Array.from({ length: Math.min(4, upto) }, (_, r) => upto - 1 - r), HL = [...APPS.map((x) => x.n), ...TOOLS.map((x) => x[0])];
-      rowEls.forEach((e, r) => { const q = last[r]; e.style.opacity = q != null ? (1 - r * .22).toFixed(2) : 0; if (q != null) e.innerHTML = `${dotHtml('#2fd27a')}<span>Hub → ${HL[q]}</span><span style="margin-left:auto;color:#5be29a">✓</span>`; }); }
-    else { const nw = sm(prog(t, NEW_W[1] - .1, NEW_W[1] + .3)); pipEls.forEach((e, p) => { e.style.background = p < 11 ? '#2fd27a' : p === 11 ? '#2fd27a' : 'rgba(255,255,255,.1)'; e.style.opacity = p < 11 ? '1' : p === 11 ? sm(prog(t, PAY - .25, PAY + .1)).toFixed(2) : '.45'; e.style.transform = p === 11 ? `scale(${(1 + .6 * pulse(t, PAY + .15, .14)).toFixed(3)})` : 'scale(1)'; });
-      hEl.textContent = 'LOG'; cEl.textContent = (11 + (t >= PAY - .1 ? 1 : 0)) + '/12';
-      const FIN = [19.2, 19.55, 19.9], FL_ = [['Hub → New', PAY - .25], ['Hub → 3 apps', FIN[0]], ['Hub → 8 tools', FIN[1]], ['All 12 linked', FIN[2]]];   // the log confirms each link in turn on the payoff hold, one beat every 0.35 s
-      rowEls.forEach((e, r) => { const L2 = FL_[r], age = t - L2[1], on = sm(prog(t, L2[1], L2[1] + .2)); e.style.opacity = (r === 0 ? sm(prog(t, PAY - .25, PAY + .1)) : on).toFixed(2); e.style.background = `rgba(91,226,154,${(.34 * (1 - sm(prog(age, 0, .4))) * (age > -.01 ? 1 : 0)).toFixed(3)})`; e.style.borderRadius = '10px'; e.style.padding = '0 8px';
-        e.innerHTML = `${dotHtml('#2fd27a')}<span>${L2[0]}</span><span style="margin-left:auto;color:#5be29a">✓</span>`; }); } };
+      const SL = [['Hub → Notes', hubT(0)], ['Hub → Chat', hubT(1)], ['Hub → Mail', hubT(2)], ['Hub → 8 tools', hubT(10)]];
+      rowEls.forEach((e, r) => { const L2 = SL[r]; slotRow(e, sm(prog(t, L2[1] + .3, L2[1] + .6)), L2[0], t - L2[1] - .3); }); }
+    else { pipEls.forEach((e, p) => { const k = p < 11 ? 1 : p === 11 ? sm(prog(t, PAY - .25, PAY + .2)) : 0; e.style.background = css(mix(GREY, GREEN, k)); e.style.opacity = p < 12 ? '1' : '.45'; e.style.transform = p === 11 ? `scale(${(1 + .4 * pulse(t, PAY + .2, .25)).toFixed(3)})` : 'scale(1)'; });
+      hEl.textContent = 'LOG'; cEl.textContent = (11 + (t >= PAY - .05 ? 1 : 0)) + '/12';
+      const FIN = [19.2, 19.55, 19.9], FL_ = [['Hub → New', PAY - .25], ['Hub → 3 apps', FIN[0]], ['Hub → 8 tools', FIN[1]], ['All 12 linked', FIN[2]]];
+      rowEls.forEach((e, r) => { const L2 = FL_[r]; slotRow(e, sm(prog(t, L2[1], L2[1] + .35)), L2[0], t - L2[1]); }); } };
   // ----- a selection box that snaps round each thing said (the captions' own blue box, on the numbers and the headline) -----
   const selEl = document.createElement('div'); selEl.style.cssText = 'position:absolute;pointer-events:none;z-index:7;border:5px solid #4a8cff;border-radius:10px;background:rgba(74,140,255,.16);opacity:0'; document.body.appendChild(selEl);
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const h = document.createElement('i'); h.style.cssText = `position:absolute;width:16px;height:16px;background:#fff;border:3px solid #4a8cff;${a < 0 ? 'left' : 'right'}:-11px;${b < 0 ? 'top' : 'bottom'}:-11px`; selEl.appendChild(h); });
@@ -309,16 +313,16 @@ const ACT = (() => {
   const JUMPS = [];   // keyword jump: the headline word bounces once as it is said
   const selUpdate = (t) => { if (LAST_HEAD && LAST_HEAD.el) { const jp = JUMPS.reduce((a, t0) => a + Math.sin(Math.PI * prog(t, t0, t0 + .38)), 0); LAST_HEAD.el.style.transform = `scale(${(1 + .1 * jp).toFixed(3)})`; }
     let on = null; for (const s of SEL) if (t >= s.t0 && t < s.t0 + s.d) on = s; if (!on) { selEl.style.opacity = '0'; return; } const r = on.rect(); if (!r) { selEl.style.opacity = '0'; return; }
-    const u = eout(prog(t, on.t0, on.t0 + .24)), o = Math.min(sm(prog(t, on.t0, on.t0 + .1)), 1 - sm(prog(t, on.t0 + on.d - .25, on.t0 + on.d))), pad = 12, W2 = r[2] - r[0] + 2 * pad, H2 = r[3] - r[1] + 2 * pad;
+    const u = eout(prog(t, on.t0, on.t0 + .4)), o = Math.min(sm(prog(t, on.t0, on.t0 + .3)), 1 - sm(prog(t, on.t0 + on.d - .35, on.t0 + on.d))), pad = 12, W2 = r[2] - r[0] + 2 * pad, H2 = r[3] - r[1] + 2 * pad;
     selEl.style.left = (r[0] - pad) + 'px'; selEl.style.top = (r[1] - pad) + 'px'; selEl.style.width = W2 + 'px'; selEl.style.height = H2 + 'px'; selEl.style.opacity = o.toFixed(3); selEl.style.transform = `scale(${(1 + .35 * (1 - u)).toFixed(3)})`; };
   // ----- update, called at the end of frame(t) -----
   function update(t) {
-    screens.forEach((s, i) => { s.draw(s.cv.x, SW, SH2, t); s.cv.tx.needsUpdate = true; const vis = apps[i].visible; s.m.visible = vis; appFace(s, t, i, sm(prog(t, A_IN[i] + APPS[i].d - .1, A_IN[i] + APPS[i].d + .4))); });
+    screens.forEach((s, i) => { s.draw(s.cv.x, SW, SH2, t); s.cv.tx.needsUpdate = true; const vis = apps[i].visible; s.m.visible = vis; appFace(s, t, i, sm(prog(t, A_IN[i] + APPS[i].d - .1, A_IN[i] + APPS[i].d + .4)) * (1 - sm(prog(t, 2.5, 2.9)) + sm(prog(t, 20.2, 20.6)) * sm(prog(t, 2.9, 3.0))) * (1 - sm(prog(t, 21.9, 22.6)))); });
     tools.forEach((tile, j) => { const o = tOv[j], ev = EVT[j], ups = UPS[j].filter((e) => t >= e).length, downs = DOWN[j].filter((e) => t >= e).length, hubOn = t >= HUBTK[j] ? 1 : 0, n = Math.max(0, ups - downs) + hubOn * (ups - downs <= 0 ? 1 : 0);
-      const green = ups - downs <= 0 && hubOn; drawBadge(o, n, green, t);
-      const last = Math.max(-9, ...ev.filter((e) => t >= e)), age = t - last, lv = dimAt(t, tile), pop = age < .3 ? eb(age / .3) : 1; o.badge.scale.setScalar(.5 + .5 * pop); o.badge.material.color.setScalar(lv);
-      o.fl.material.opacity = (age < .35 ? .42 * Math.pow(1 - age / .35, 1.5) : 0) * lv; o.fl.visible = tile.visible && o.fl.material.opacity > .01;
-      const rk = age / .6; o.ring.visible = tile.visible && last > -5 && rk < 1; if (o.ring.visible) { o.ring.scale.setScalar(.9 + .8 * eout(rk)); o.ring.material.opacity = .6 * Math.pow(1 - rk, 1.6) * lv; o.ring.quaternion.copy(S.cam.quaternion); } });
+      const inCollapse = t > COLLAPSE[0] - .1 && !hubOn, green = hubOn > 0; drawBadge(o, inCollapse ? 0 : (green ? 1 : ups), green, t);
+      const last = Math.max(-9, ...ev.filter((e) => t >= e)), age = t - last, lv = dimAt(t, tile), pop = age < .4 ? eb(age / .4) : 1; o.badge.scale.setScalar(Math.max(.01, pop)); o.badge.material.color.setScalar(lv);
+      o.fl.material.opacity = (age < .5 ? .3 * Math.sin(Math.PI * Math.pow(age / .5, .6)) * (1 - age / .5) : 0) * lv; o.fl.visible = tile.visible && o.fl.material.opacity > .01;
+      const rk = age / .8; o.ring.visible = tile.visible && last > -5 && rk < 1; if (o.ring.visible) { o.ring.scale.setScalar(.9 + .8 * eout(rk)); o.ring.material.opacity = .5 * Math.sin(Math.PI * Math.pow(rk, .5)) * (1 - rk) * lv; o.ring.quaternion.copy(S.cam.quaternion); } });
     stampUpdate(t); logUpdate(t); }
   return { update, selUpdate, STAMPS, logEl, selEl };
 })();
