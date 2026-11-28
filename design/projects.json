@@ -5,10 +5,10 @@
       "id": "3d-kit-v7",
       "name": "3D kit v7: the last sample",
       "account": "other",
-      "stage": "checking",
-      "line": "Part b (more actions inside the objects): built and measured on scene frames. It adds live app screens, a connection log, stamps and selection boxes and fixes the opening flicker, but it does not reach 2.5 actions a second: 11 of 23 seconds are camera moves, where nothing counts. Waiting for the owner's choice before render 5.",
-      "pct": 60,
-      "updatedAt": "2026-11-28T07:05:00Z",
+      "stage": "critic",
+      "line": "Part b rendered twice (the limit). Render 6 passes every check except two marginal flicker moments (8.1 s and 14.4 s); the reel has more going on (live app screens, a connection log, stamps, number boxes) but the action count is about 1.9 a second, under the 2.5 goal, because a quarter of the reel is camera moves. Needs a reviewer on the real video.",
+      "pct": 90,
+      "updatedAt": "2026-11-28T18:50:00Z",
       "history": [
         {
           "at": "2026-11-26T13:12:00Z",
@@ -94,6 +94,11 @@
           "at": "2026-11-28T07:05:00Z",
           "stage": "checking",
           "line": "Part b (more actions inside the objects): built and measured on scene frames. It adds live app screens, a connection log, stamps and selection boxes and fixes the opening flicker, but it does not reach 2.5 actions a second: 11 of 23 seconds are camera moves, where nothing counts. Waiting for the owner's choice before render 5."
+        },
+        {
+          "at": "2026-11-28T18:50:00Z",
+          "stage": "critic",
+          "line": "Part b rendered twice (the limit). Render 6 passes every check except two marginal flicker moments (8.1 s and 14.4 s); the reel has more going on (live app screens, a connection log, stamps, number boxes) but the action count is about 1.9 a second, under the 2.5 goal, because a quarter of the reel is camera moves. Needs a reviewer on the real video."
         }
       ],
       "steps": [

@@ -1519,3 +1519,8 @@ Format (at most 6 lines):
 ## 2026-11-28 · claude/web-popover-swap · Web: the 19:00 post becomes the focus version (owner yes), no new render
 - Done: R2 promote of the focus render 2 (study/showreel-50-popover-focus-preview, run 46122018953) over v/showreel-50-popover.mp4, old render 3 backed up as study/showreel-50-popover-r3-backup; swap note in review/web/showreel-50-popover.md. Same reel name, captions entry and slot, so the app card, Ready box, Post now and the journey follow it without any new run.
 - Left: the App probe (web tab Ready box lists the one reel), the owner posts at 19:00 IST.
+
+## 2026-11-28 · claude/v7-actions · 3D kit v7 part b: renders 5 and 6 (both used), numbers and findings
+- Done: render 5 (run 46163732929) failed FLICKER only; cause found: Chat and Mail entered as flat spinning slabs and ghosted in the 4-frame blend (render 4's 0.77 s fault too). Render 6 (run 46171458469) passes Output QA except FLICKER 8.13 s (4.4) and 14.40 s (5.8). Entrance fix in gold3d-v7.html (second-row apps slide from a speck, no spin), slam squash option in lib3d.js (o.sq), log card in fixed slots, app screens only after the pull-back. Action count on final scene frames 2.40 / 1.52 / longest gap 2.6 s.
+- Recipe that predicts the render: capture the window at 120 fps (KIT_SCALE=0.25, techkit/capture.cjs), blend four frames into one (ffmpeg tmix=frames=4, select every 4th, 30 fps), run output-qa.py --only flicker on it. The raw 60 fps screen misses entrance ghosting and over-reports elsewhere.
+- Left: a reviewer on the real MP4 (R2 study/showreel-tech-gold3d-v7-r6-preview.mp4) where reel-fetch works; the owner decides whether two marginal flicker moments are acceptable or a 7th render is worth it.
