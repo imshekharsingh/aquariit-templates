@@ -138,3 +138,4 @@ Ask on every reel: (1) is any still over 1.5 s with nothing moving inside an obj
 
 ## Caption and box likeness (owner yes 29 Nov 2026; design/references.md "R-ref 29 Nov 2026")
 Ask on every reel: (1) does any caption or headline word sit in a blue selection box with corner handles, or does the spoken line run as one top strip with older words fading to grey (the look of ref 20)? Either is NOT READY. (2) Put one still of ours beside a reference still: would a stranger take the caption treatment for theirs? (3) Does the spoken line use our phrase treatment (whole phrase visible, current word lifted in the accent, underline on the keyword)?
+(4) Safety item 20 check: does any caption or keyword use a selection box with handles or a one-line top transcript with grey older words? Yes = NOT READY. Banned in the 3D kit captions (W3D.captions), rules-tech L5 and tech-direction until the phrase caption replaces them.
