@@ -2499,9 +2499,38 @@
  "showreel-c3-tap-targets": {
   "channel": "c3",
   "engine": "design",
-  "onGo": true,
   "concept": "Design series · Your thumb keeps missing this button. Three fixes. 👍 (a table-booking app on a phone on a café table where a thumb misses a tiny Book button twice, fixed in three moves: make the buttons bigger, space between them, the main action biggest)",
-  "note": "Design series, queue of 10 (21 Nov 2026). No date (owner: upload based on response); posted from the Turns Out section when the owner chooses."
+  "note": "Rebuilt on the improved design kit (29 Nov 2026) from the held 21 Nov build: new cobalt-blue colour world, spoken sentences with breaths, before/after proof, ticks on every change.",
+  "postOn": "2026-11-29",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Your thumb keeps missing this button. Three fixes. 👍\n\n1. Make it bigger. Nielsen Norman Group puts the minimum for a touch target at about 1 cm × 1 cm.\n2. Add space between buttons. Targets packed close together cause taps on the wrong one.\n3. Make the main one biggest. The action people came for deserves the largest target.\n\nSave this for your next app, form or website. Which app makes you miss the most?",
+  "keywords": [
+   "tap target size",
+   "button design tips",
+   "mobile ux design",
+   "ui design for beginners",
+   "app design tips",
+   "touch target"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#typography",
+   "#uxdesign",
+   "#uidesign"
+  ],
+  "style": {
+   "lengthS": 19,
+   "wordsPerS": 2,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "a table-booking app on a phone",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  },
  "showreel-c3-resume": {
   "channel": "c3",
