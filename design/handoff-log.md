@@ -1545,3 +1545,8 @@ Format (at most 6 lines):
 - Done: lab run 46183263375 (refs 20, 22 and v7 r6); pattern cards with the 12-row coverage card in design/references.md; ref 20 against v7: the top grey-fade subtitle and blue selection box are too close, exact change sent to the Inputs and v7 sessions; safety item 20, critic "Caption and box likeness", todo line for KREF.caption "phrase"; STUDY RULES 5 (daily check) and 6 (coverage card) plus the skill lines; refs 20 and 22 marked studied.
 - Left: v7 applies the caption change; the 04:55 builders read the card.
 
+
+## 2026-11-28 · claude/v7-actions · 3D kit v7 render 7 (the last): in-scene info cards, reference 20 rules, reviewer started
+- Done: render 7 (run 46189159447): in-scene log and number cards (pedestal, lit, shadow, three-quarter), labels on objects, lower-third two-line monospace subtitles, no selection boxes, effect sounds 60 ms earlier. Output QA all PASS except FLICKER 8.13 s (4.4) and 11.90 s (13.4, whip pan). Study run 46193890204: 1.75 / 1.18 / longest gap 3.6 s (render 6: 2.49 / 1.51 / 2.7 s). Reviewer session_01YGjqKHUohhUY27ua5pNCUo.
+- Lesson: the 120 fps blended screen must cover every window after a scene change, whip pans included; and moving info pieces into the 3D world makes them camera motion for the action counter.
+- Left: the reviewer verdict; the owner decides between render 7 as it is, or render 8 with render 6's overlay info pieces plus the rest.
