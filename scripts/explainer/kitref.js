@@ -13,6 +13,20 @@
 //   KREF.handoff(a, b, t, t0, o) -> k 0..1   BLUR HAND-OFF: card A blurs and dims (brightness down + blur, saturation kept, never grey) while
 //       card B sharpens and lifts, o.d (default .5 s), no camera move. o.mode 'swap' (default: B enters, A leaves) or 'focus' (both stay on
 //       screen: A lit -> dimmed, B dimmed -> lit; the web "focus hand-off"). o.blur px (default 9), o.dim brightness left (default .5).
+//   KREF.liveScreen(host, o) -> { draw(t), cues, el, end, at(t) }   LIVE SCREEN (owner yes 29 Nov 2026): a small UI card that works by itself:
+//       a prompt types letter by letter (soft cursor), rows/tiles fill in one by one, a badge counts up, it ends on a button that turns to a check.
+//       Every change is a fade of 0.15 s or more (4+ frames at 30 fps; letters 0.08 s): nothing pops in one frame, nothing is a hard on/off blink
+//       (FLICKER-safe, the 3D v7 lesson). o.x, o.y, o.w (default 440), o.t0 (card in), o.title (small header), o.lines (array of prompt lines, typed
+//       one after the other), o.cps (letters a second, default 26), o.rows [{ t: 'Row title', s: 'small text', b: 'badge' }] (default 4 rows),
+//       o.rowGap (s between rows, default .34), o.count (the badge counter ends here, default rows.length; o.countLabel e.g. 'found'), o.button
+//       (text, default 'Done'), o.colors { bg, card, line, text, muted, accent, ink }, o.font, o.tick (false = no sound cues; default writes them).
+//       cues = [{ t, k: 'tick', g, p, x }]: one per 3 letters, one per row, one for the counter's last step, one for the button, one for the check
+//       (also pushed to KM.cue when the web kit is there; the 2.5D kit scene passes them on with KMAP / its own cue list). end = time the check lands.
+//       USE IT FOR ANY SCREEN ON SHOW in web and 2.5D tech builds: build it once, call h.draw(t) from seek(t), keep the card inside the beat that talks about it.
+//   KREF.tick(t, o) -> cue   TICK CUE (one line): a high tick for any small UI change (chip, row, toggle, pip): KREF.tick(1.8) or
+//       KREF.tick(1.8, { p: 3, x: 270, g: 1 }). o.g gain multiplier (default 1; base .17 = about 5 dB over the bed after the detail bus), o.p pitch
+//       steps (0-7 stays high, around 2.4-3.6 kHz), o.x stereo position (0-540). Pushes to KM.cue (web) or KMAP.cue (2.5D) when present and always
+//       returns the cue, so a scene with its own cue list can do CUES.push(KREF.tick(t)). Two ticks closer than 60 ms merge on the sound bus.
 // Inlined into a scene between the kitref markers (scripts/channel3/kit-inline.mjs); a scene without the markers is unchanged.
 var KREF = (function(){
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); },
@@ -77,8 +91,54 @@ var KREF = (function(){
     b.style.transform = 'translateY(' + (kb * 14).toFixed(2) + 'px) scale(' + (1 - .035 * kb).toFixed(4) + ')'; b.style.opacity = focus ? '1' : P(k, 0, .45).toFixed(3);
     return k;
   }
-  var api = { numberFill: numberFill, keyword: keyword, handoff: handoff };
-  if (typeof KM !== 'undefined' && KM) { KM.numberFill = numberFill; KM.keyword = keyword; KM.handoff = handoff; }
-  if (typeof KMAP !== 'undefined' && KMAP) { KMAP.numberFill = numberFill; KMAP.keyword = keyword; KMAP.handoff = handoff; }
+  function tick(t, o){ o = o || {}; var c = { t: t, k: 'tick', g: .17 * (o.g == null ? 1 : o.g), p: o.p == null ? (Math.round(t * 10) % 4) * 1.5 : o.p };
+    if (o.x != null) c.x = o.x;
+    var K = (typeof KM !== 'undefined' && KM && KM.cue) ? KM : (typeof KMAP !== 'undefined' && KMAP && KMAP.cue) ? KMAP : null; if (K) K.cue(c); return c; }
+  function liveScreen(host, o){ o = o || {}; var C = o.colors || {}, col = { bg: C.bg || '#12151d', card: C.card || '#1b2030', line: C.line || 'rgba(255,255,255,.09)', text: C.text || '#f2f5ff', muted: C.muted || '#8a93ad', accent: C.accent || '#7ee0b0', ink: C.ink || '#08130d' },
+      W = o.w || 440, t0 = o.t0 || 0, FD = .16, lines = o.lines || ['Find a quiet cafe near me'], cps = o.cps || 26, gap = o.rowGap == null ? .34 : o.rowGap, font = o.font || 'system-ui,sans-serif',
+      rows = o.rows || [{ t: 'Blue Door', s: '4 min walk', b: '4.8' }, { t: 'Paper Moon', s: '7 min walk', b: '4.7' }, { t: 'Hush', s: '9 min walk', b: '4.6' }, { t: 'Oak & Bean', s: '12 min walk', b: '4.5' }],
+      cnt = o.count == null ? rows.length : o.count, btn = o.button || 'Done', sound = o.tick !== false, cues = [], i, j;
+    var el = document.createElement('div'); el.setAttribute('aria-hidden', 'true'); el.setAttribute('data-key', 'livescreen');
+    el.style.cssText = 'position:absolute;left:' + (o.x == null ? 50 : o.x) + 'px;top:' + (o.y == null ? 220 : o.y) + 'px;width:' + W + 'px;box-sizing:border-box;padding:18px;border-radius:26px;background:' + col.bg + ';border:1px solid ' + col.line +
+      ';box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:' + font + ';color:' + col.text + ';opacity:0';
+    var head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font:700 14px/1 ' + font + ';color:' + col.muted + ';letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px';
+    var ttl = document.createElement('span'); ttl.textContent = o.title || 'Search'; var badge = document.createElement('span'); badge.style.cssText = 'padding:5px 10px;border-radius:99px;background:' + col.card + ';color:' + col.accent + ';font-weight:800';
+    head.appendChild(ttl); head.appendChild(badge); el.appendChild(head);
+    var field = document.createElement('div'); field.style.cssText = 'min-height:' + (22 * lines.length + 26) + 'px;padding:13px 14px;border-radius:16px;background:' + col.card + ';border:1px solid ' + col.line + ';font:600 21px/22px ' + font + ';margin-bottom:12px';
+    var chars = [], T = o.tStart == null ? t0 + FD + .25 : o.tStart, ct = T, pos = [];   // letter i shows at pos[i]
+    lines.forEach(function(ln, li){ var d = document.createElement('div'); d.style.cssText = 'min-height:22px;white-space:pre-wrap';
+      for (j = 0; j < ln.length; j++) { var sp = document.createElement('span'); sp.textContent = ln[j]; sp.style.cssText = 'opacity:0;white-space:pre-wrap'; d.appendChild(sp); chars.push(sp); pos.push(ct); ct += 1 / cps; }
+      field.appendChild(d); ct += .12; });
+    var cur = document.createElement('span'); cur.style.cssText = 'position:absolute;width:2px;height:22px;background:' + col.accent + ';border-radius:1px;opacity:0'; field.style.position = 'relative'; field.appendChild(cur);
+    el.appendChild(field);
+    var tEnd = ct;   // typing done
+    var rowEls = rows.map(function(r){ var d = document.createElement('div'); d.style.cssText = 'display:flex;align-items:center;gap:12px;padding:11px 12px;margin-bottom:8px;border-radius:16px;background:' + col.card + ';border:1px solid ' + col.line + ';opacity:0;will-change:transform,opacity';
+      var dot = document.createElement('div'); dot.style.cssText = 'width:36px;height:36px;border-radius:11px;background:' + col.accent + ';opacity:.85;flex:none';
+      var tx = document.createElement('div'); tx.style.cssText = 'flex:1;min-width:0'; tx.innerHTML = '<div style="font:800 20px/1.15 ' + font + '">' + r.t + '</div><div style="font:600 14px/1.3 ' + font + ';color:' + col.muted + '">' + (r.s || '') + '</div>';
+      var b = document.createElement('div'); b.textContent = r.b || ''; b.style.cssText = 'font:800 17px/1 ' + font + ';color:' + col.accent; d.appendChild(dot); d.appendChild(tx); d.appendChild(b); el.appendChild(d); return d; });
+    var bt = document.createElement('div'); bt.style.cssText = 'position:relative;height:52px;margin-top:6px;border-radius:16px;background:' + col.accent + ';color:' + col.ink + ';font:800 20px/52px ' + font + ';text-align:center;opacity:0;will-change:transform,opacity';
+    var b1 = document.createElement('span'); b1.textContent = btn; b1.style.cssText = 'position:absolute;inset:0'; var b2 = document.createElement('span'); b2.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26" style="vertical-align:-6px"><path d="M5 13.5l5 5 11-12" fill="none" stroke="' + col.ink + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; b2.style.cssText = 'position:absolute;inset:0;opacity:0';
+    bt.appendChild(b1); bt.appendChild(b2); el.appendChild(bt); host.appendChild(el);
+    // positions of the letters for the caret: measured once (layout only, no time)
+    var tRows = tEnd + .3, tBtn = tRows + rows.length * gap + .15, tChk = tBtn + .9, tCnt1 = tRows + (rows.length - 1) * gap + FD;
+    el.style.opacity = '1'; var caret = chars.map(function(c){ var f = field.getBoundingClientRect(), r = c.getBoundingClientRect(); return { x: r.right - f.left, y: r.top - f.top }; }); el.style.opacity = '0';
+    var c0 = { x: 14, y: 13 }; if (!chars.length) caret = [];
+    function mk(tt, g, p){ if (!sound) return; var c = tick(tt, { g: g, p: p, x: cl((o.x == null ? 50 : o.x) + W / 2, 30, 510) }); cues.push(c); }
+    for (i = 0; i < chars.length; i += 3) mk(pos[i], .8, (i / 3 % 3) * 1.5);
+    rows.forEach(function(r, k){ mk(tRows + k * gap, 1.1, 2 + k % 4); }); mk(tBtn, 1, 4); mk(tChk, 1.25, 7);
+    function draw(t){ var a = P(t, t0, t0 + FD); el.style.opacity = out3(a).toFixed(3); el.style.transform = 'translateY(' + ((1 - out3(a)) * 14).toFixed(2) + 'px) scale(' + (.97 + .03 * out3(a)).toFixed(4) + ')';
+      var shown = 0; for (i = 0; i < chars.length; i++) { var k = P(t, pos[i], pos[i] + .08); chars[i].style.opacity = k.toFixed(3); if (k > 0) shown = i + 1; }
+      var cp = shown ? caret[shown - 1] : c0; cur.style.left = (cp.x + 2).toFixed(1) + 'px'; cur.style.top = (cp.y + 0).toFixed(1) + 'px';
+      var typing = t > T - .1 && t < tRows + .1, blink = .5 + .5 * Math.cos(t * 7.5);   // smooth blink, never a hard on/off
+      cur.style.opacity = (P(t, T - .1, T + .1) * (1 - P(t, tEnd + .1, tRows + .1)) * (typing && t < tEnd ? 1 : .35 + .65 * blink)).toFixed(3);
+      var n = 0; rowEls.forEach(function(d, q){ var s = tRows + q * gap, kk = P(t, s, s + FD + .06), e = out3(kk); d.style.opacity = Math.min(1, e * 1.5).toFixed(3); d.style.transform = 'translateY(' + ((1 - e) * 16).toFixed(2) + 'px) scale(' + (.96 + .04 * back(kk, 1.6)).toFixed(4) + ')'; if (kk > 0) n = q + 1; });
+      var cn = Math.round(cnt * out3(P(t, tRows, tCnt1))); badge.textContent = (o.countLabel ? cn + ' ' + o.countLabel : String(cn)); badge.style.opacity = (.35 + .65 * P(t, tRows - .1, tRows + .1)).toFixed(3);
+      var kb = P(t, tBtn, tBtn + FD + .04); bt.style.opacity = out3(kb).toFixed(3); var ck = inOut(P(t, tChk, tChk + .16)), press = Math.sin(P(t, tChk - .08, tChk + .14) * Math.PI);
+      bt.style.transform = 'translateY(' + ((1 - out3(kb)) * 10).toFixed(2) + 'px) scale(' + (1 - .035 * press).toFixed(4) + ')'; b1.style.opacity = (1 - ck).toFixed(3); b2.style.opacity = ck.toFixed(3); return n; }
+    return { draw: draw, cues: cues, el: el, end: tChk + .16, at: function(t){ return t; } };
+  }
+  var api = { numberFill: numberFill, keyword: keyword, handoff: handoff, liveScreen: liveScreen, tick: tick };
+  if (typeof KM !== 'undefined' && KM) { KM.numberFill = numberFill; KM.keyword = keyword; KM.handoff = handoff; KM.liveScreen = liveScreen; KM.tick = tick; }
+  if (typeof KMAP !== 'undefined' && KMAP) { KMAP.numberFill = numberFill; KMAP.keyword = keyword; KMAP.handoff = handoff; KMAP.liveScreen = liveScreen; KMAP.tick = tick; }
   return api;
 })();
