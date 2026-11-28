@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-28 · claude/owner-chat-28nov-eve · owner chat: evening update
+- Two full-video reviewer runs on the web focus test (render 1 KEEP, render 2 SWAP); the other account promoted render 2 as the 19:00 web post (#1750). Reviews cost about $2 and $9.5 (over the $5 cap: brief a tighter cap next time).
+- Turns Out 27 Nov reel (c3-27nov): DROPPED, not rebuilt (a reel is built only on its own day). The probe can stop flagging it.
+- Left for the other account, not restarted from here: the 2.5D depth study reviewer, the 3D kit v7 template build (failed 17:57 IST).
+- Web 18:45 post early numbers: 320 views, 115 reach, 4 saves, 0 shares.
+
 ## 2026-11-28 · claude/critic-popover-focus-r2 · main account: reviewer verdict on the web focus test, render 2
 - Real MP4 (13:31 IST upload) vs the original: READY and SWAP for 19:00: the burst now lands on "popover", BEFORE stays broken through the hand-over, the ending moves (1 action gap vs 3). PACE (4.51 vs 4.5) and HUE (its own original) waived. Length: 15 s is right. Next-version fixes in review/web/showreel-50-popover-focus.md.
 ## 2026-11-28 · claude/tech-pace-feedback · other account (Inputs): owner feedback on today's tech reel
