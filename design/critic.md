@@ -136,3 +136,5 @@ The app's Journey shows only the start of the critic line to the owner, so write
 ## Motion density, from the reference lab (owner yes 28 Nov 2026; design/references.md "Lab results 28 Nov")
 Ask on every reel: (1) is any still over 1.5 s with nothing moving inside an object on screen (the references' longest still gap is 1.4-2.6 s, ours up to 3.5 s)? (2) is there a high sound tick wherever a small thing changes (chip, row, toggle, number)? (3) are the sound hits no more than about 6 dB over the bed? Name the second of each miss.
 
+## Caption and box likeness (owner yes 29 Nov 2026; design/references.md "R-ref 29 Nov 2026")
+Ask on every reel: (1) does any caption or headline word sit in a blue selection box with corner handles, or does the spoken line run as one top strip with older words fading to grey (the look of ref 20)? Either is NOT READY. (2) Put one still of ours beside a reference still: would a stranger take the caption treatment for theirs? (3) Does the spoken line use our phrase treatment (whole phrase visible, current word lifted in the accent, underline on the keyword)?
