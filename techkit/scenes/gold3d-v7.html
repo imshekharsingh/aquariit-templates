@@ -44,7 +44,7 @@ const PAY = C.same + .4;
 
 // ---------- the cast ----------
 const TILT = +(window.__TILT ?? .15);   // plan critic item 4: Notes leans back less while it slams in, so frame 0 reads "Notes" (the label faced the key light)
-const APPS = [{ n: 'Notes', c: 0x16b8d6, g: 'notes', e: 'slam', s: -1, amp: .4, d: 1.4, tilt: TILT }, { n: 'Chat', c: 0xff4f8a, g: 'chat', e: 'rise', s: 1, amp: .5, d: .45 }, { n: 'Mail', c: 0xffb62e, g: 'mail', e: 'slideTurn', s: 1, amp: .45, d: .45 }];
+const APPS = [{ n: 'Notes', c: 0x16b8d6, g: 'notes', e: 'slam', s: -1, amp: .4, d: 1.4, tilt: TILT }, { n: 'Chat', c: 0xff4f8a, g: 'chat', e: 'rise', s: 1, amp: .5, d: .5 }, { n: 'Mail', c: 0xffb62e, g: 'mail', e: 'slideTurn', s: 1, amp: .45, d: .5 }];
 const TOOLS = [['Pay', 0x6b3cff, 'pay'], ['Photos', 0xe0449a, 'photos'], ['Files', 0x2f7bff, 'files'], ['Maps', 0x1fb86a, 'maps'], ['Calendar', 0xff6a3c, 'calendar'], ['Docs', 0x7a4cff, 'files'], ['Tasks', 0x1294d6, 'tasks'], ['Music', 0xd9a21b, 'music']];
 const WALL_Y = 2.3, WALL_Z = -6.5, HUB_P = V(0, 1.25, -2.2), NEW_P = [2.85, HUB_P.y - .05, -1.7], R = .048, FL = R + .006;
 const AX = (i) => (i - 1) * 1.88, TX = (j) => (j % 2 - .5) * 2.2, TY = (j) => WALL_Y + Math.floor(j / 2) * 1.45, SIDE = (j) => (j % 2 ? 1 : -1);
@@ -149,7 +149,7 @@ const SH = [
   { t: W1 + .5, pos: [-2.35, 5.2, .05], look: [-1.75, 4.4, -6.45], fov: 32, mv: 'truck-down', dur: 1.0 },   // the plug in the lower half (the headline above it)      // 5 the first plug clicks in
    // a smaller arc (a wide sideways sweep slid the apps' gaps across the frame in one frame)               // 6 the tangle grows on the floor
   { t: W1 + 3.1, pos: [0, 7.0, 13.4], look: [0, 4.7, -3.0], fov: 64, mv: 'pull-back', dur: 1.08, bend: [0, 3.2, 0] },   // the far high wide (the collapse framing): the whole cascade small, its tips slow   // render 4 critic fix 1: one move to the still high wide right after the first plug clicks in; the 23 cables then grow with the camera still (they strobed as tips raced past the lens)   // a longer move that rises over the apps (they swept past the camera)   // tilted down a little: the board's top edge stays out of the headline (TEXT CLEAR)                   // 7 the tangle at its worst (big moment 2), the problem breaks
-  { t: PAN, pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50, mv: 'whip', dur: .77 },     // 8 fix 9 (U14): a whip pan to the hub on "hub" (big moment 3)
+  { t: PAN, pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50, mv: 'whip', dur: 1.1 },     // 8 fix 9 (U14): a whip pan to the hub on "hub" (big moment 3)
   { t: COLLAPSE[0] + .8, pos: [0, 7.0, 13.4], look: [0, 3.7, -3.0], fov: 64, mv: 'crane-up', dur: 1.35, ease: 2 },       // 9 the collapse in one wave, from the high wide (fix 11: Notes whole)
   { t: C.newt, pos: [0, 6.934, 13.07], look: [0, 3.7, -3.0], fov: 64, mv: 'hold', frac: .96 },       // 10 the clean picture, 11: a still hold (a 2 % push) while the green sweep runs (plan critic C)
   { t: NEW_IN + .6, pos: NEWCAM.pos, look: NEWCAM.look, fov: NEWCAM.fov, mv: 'truck', dur: 1.18, bend: [.8, 4.0, 0] },   // curved over the apps (not skimming past Chat at the frame edge)   // 11 the new tool and its one cable, from beside Mail (Mail outside the frame: plan critic D)
@@ -264,10 +264,10 @@ const ACT = (() => {
     mkStamp('+1 CABLE', '#2fd27a', 1.5, -.08, [NEW_P[0], NEW_P[1] + 1.2, NEW_P[2] + .3], PAY + .15, PAY + 2.0),
     mkStamp('SAVED', '#22d3ee', .95, -.06, [0, 1.95, .3], 1.55, 2.5, apps[0]), mkStamp('3 NEW', '#ff4f8a', .95, .06, [0, 1.95, .3], 2.05, 3.0, apps[1]), mkStamp('+1 MAIL', '#ffb62e', 1.0, -.05, [0, 1.95, .3], 2.65, 3.6, apps[2]),
     mkStamp('SYNCED', '#22d3ee', .95, -.06, [0, 1.95, .3], 20.9, 21.6, apps[0]), mkStamp('3 NEW', '#ff4f8a', .95, .06, [0, 1.95, .3], 21.6, 22.3, apps[1]), mkStamp('+1 MAIL', '#ffb62e', 1.0, -.05, [0, 1.95, .3], 22.25, 22.72, apps[2])];
-  const stampUpdate = (t) => STAMPS.forEach((s) => { const u = prog(t, s.t0, s.t0 + .24), out = sm(prog(t, s.t1 - .3, s.t1)), vis = u > 0 && out < 1; s.g.visible = vis; s.shock.visible = vis;
-    if (!vis) return; const sc = 1.9 - .9 * eout(u); s.g.scale.setScalar(sc); s.m.material.opacity = sm(u * 3) * (1 - out) * (s.g.parent !== S.scene ? dimAt(t, s.g.parent) : 1);
+  const stampUpdate = (t) => STAMPS.forEach((s) => { const u = prog(t, s.t0, s.t0 + .4), out = sm(prog(t, s.t1 - .3, s.t1)), vis = u > 0 && out < 1; s.g.visible = vis; s.shock.visible = vis;
+    if (!vis) return; const sc = 1.5 - .5 * eout(u); s.g.scale.setScalar(sc); s.m.material.opacity = sm(prog(u, 0, .6)) * (1 - out) * (s.g.parent !== S.scene ? dimAt(t, s.g.parent) : 1);
     if (s.g.parent === S.scene) { s.g.quaternion.copy(S.cam.quaternion); s.g.rotateZ(s.rot); } else { s.g.rotation.z = s.rot; }
-    const wp = s.g.getWorldPosition(new THREE.Vector3()), k = prog(t, s.t0 + .18, s.t0 + .7); s.shock.position.copy(wp); s.shock.quaternion.copy(S.cam.quaternion); s.shock.scale.setScalar(s.w * (.32 + .32 * eout(k)) * (s.g.parent === S.scene ? 1 : s.g.parent.scale.x)); s.shock.material.opacity = k > 0 && k < 1 ? .5 * (1 - k) : 0; });
+    const wp = s.g.getWorldPosition(new THREE.Vector3()), k = prog(t, s.t0 + .2, s.t0 + .9); s.shock.position.copy(wp); s.shock.quaternion.copy(S.cam.quaternion); s.shock.scale.setScalar(s.w * (.32 + .32 * eout(k)) * (s.g.parent === S.scene ? 1 : s.g.parent.scale.x)); s.shock.material.opacity = k > 0 && k < 1 ? .4 * Math.sin(Math.PI * Math.pow(k, .5)) * (1 - k) : 0; });
   // ----- the connection log (screen space, the number block's twin on the other side) with 24 pips: the number as a picture -----
   const APPC = ['#22d3ee', '#ff4f8a', '#ffb62e'];
   const logEl = document.createElement('div'); logEl.style.cssText = 'position:absolute;top:620px;width:320px;padding:18px 20px 14px;border-radius:26px;background:rgba(10,10,11,.97);pointer-events:none;z-index:6;font-family:"Inter Display",Inter,system-ui,sans-serif;color:#c9cfdb;opacity:0;box-shadow:0 0 0 2px rgba(255,255,255,.08) inset';
@@ -286,7 +286,7 @@ const ACT = (() => {
     logEl.style.left = (sec === 3 ? 26 : 736) + 'px'; logEl.style.top = (sec === 3 ? 760 : 640) + 'px';
     if (a < .01) return;
     let n = 0; const done = ALL.filter((r) => t >= r.t); n = done.length;
-    if (sec === 1) { pipEls.forEach((e, p) => { const q = ALL[p], on = q && t >= q.t; e.style.background = on ? APPC[q.i] : 'rgba(255,255,255,.1)'; e.style.transform = `scale(${on ? (1 + .5 * pulse(t, q.t + .06, .12) + (p === 0 ? .9 * (pulse(t, 8.75, .12) + pulse(t, 9.15, .12)) : 0)).toFixed(3) : 1})`; }); hEl.textContent = 'PLUGS'; cEl.textContent = n + '/24';
+    if (sec === 1) { pipEls.forEach((e, p) => { const q = ALL[p], on = q && t >= q.t; e.style.background = on ? APPC[q.i] : 'rgba(255,255,255,.1)'; e.style.transform = `scale(${on ? (1 + .5 * pulse(t, q.t + .1, .2) + (p === 0 ? .9 * (pulse(t, 8.75, .12) + pulse(t, 9.15, .12)) : 0)).toFixed(3) : 1})`; }); hEl.textContent = 'PLUGS'; cEl.textContent = n + '/24';
       const seen = [], uniq = []; for (const r of done) if (!seen.includes(r.j)) { seen.push(r.j); uniq.push(r); } const last = uniq.slice(-4).reverse();
       rowEls.forEach((e, r) => { const q = last[r], age = q ? t - (q.k === 0 ? logT(0) : STEP_T(q.j)) : 9; e.style.opacity = q ? (1 - r * .2).toFixed(2) : 0; e.style.background = `rgba(91,226,154,${(.34 * (1 - sm(prog(age, 0, .4)))).toFixed(3)})`; e.style.borderRadius = '10px'; e.style.padding = '0 8px';
         if (q) e.innerHTML = `${dotHtml('#e6e9f1')}<span>→ ${TOOLS[q.j][0]}</span><span style="margin-left:auto;color:#5be29a">✓ ✓ ✓</span>`; }); }
@@ -309,16 +309,16 @@ const ACT = (() => {
   const JUMPS = [];   // keyword jump: the headline word bounces once as it is said
   const selUpdate = (t) => { if (LAST_HEAD && LAST_HEAD.el) { const jp = JUMPS.reduce((a, t0) => a + Math.sin(Math.PI * prog(t, t0, t0 + .38)), 0); LAST_HEAD.el.style.transform = `scale(${(1 + .1 * jp).toFixed(3)})`; }
     let on = null; for (const s of SEL) if (t >= s.t0 && t < s.t0 + s.d) on = s; if (!on) { selEl.style.opacity = '0'; return; } const r = on.rect(); if (!r) { selEl.style.opacity = '0'; return; }
-    const u = eout(prog(t, on.t0, on.t0 + .24)), o = Math.min(sm(prog(t, on.t0, on.t0 + .1)), 1 - sm(prog(t, on.t0 + on.d - .25, on.t0 + on.d))), pad = 12, W2 = r[2] - r[0] + 2 * pad, H2 = r[3] - r[1] + 2 * pad;
+    const u = eout(prog(t, on.t0, on.t0 + .4)), o = Math.min(sm(prog(t, on.t0, on.t0 + .3)), 1 - sm(prog(t, on.t0 + on.d - .35, on.t0 + on.d))), pad = 12, W2 = r[2] - r[0] + 2 * pad, H2 = r[3] - r[1] + 2 * pad;
     selEl.style.left = (r[0] - pad) + 'px'; selEl.style.top = (r[1] - pad) + 'px'; selEl.style.width = W2 + 'px'; selEl.style.height = H2 + 'px'; selEl.style.opacity = o.toFixed(3); selEl.style.transform = `scale(${(1 + .35 * (1 - u)).toFixed(3)})`; };
   // ----- update, called at the end of frame(t) -----
   function update(t) {
     screens.forEach((s, i) => { s.draw(s.cv.x, SW, SH2, t); s.cv.tx.needsUpdate = true; const vis = apps[i].visible; s.m.visible = vis; appFace(s, t, i, sm(prog(t, A_IN[i] + APPS[i].d - .1, A_IN[i] + APPS[i].d + .4))); });
     tools.forEach((tile, j) => { const o = tOv[j], ev = EVT[j], ups = UPS[j].filter((e) => t >= e).length, downs = DOWN[j].filter((e) => t >= e).length, hubOn = t >= HUBTK[j] ? 1 : 0, n = Math.max(0, ups - downs) + hubOn * (ups - downs <= 0 ? 1 : 0);
-      const green = ups - downs <= 0 && hubOn; drawBadge(o, n, green, t);
-      const last = Math.max(-9, ...ev.filter((e) => t >= e)), age = t - last, lv = dimAt(t, tile), pop = age < .3 ? eb(age / .3) : 1; o.badge.scale.setScalar(.5 + .5 * pop); o.badge.material.color.setScalar(lv);
-      o.fl.material.opacity = (age < .35 ? .42 * Math.pow(1 - age / .35, 1.5) : 0) * lv; o.fl.visible = tile.visible && o.fl.material.opacity > .01;
-      const rk = age / .6; o.ring.visible = tile.visible && last > -5 && rk < 1; if (o.ring.visible) { o.ring.scale.setScalar(.9 + .8 * eout(rk)); o.ring.material.opacity = .6 * Math.pow(1 - rk, 1.6) * lv; o.ring.quaternion.copy(S.cam.quaternion); } });
+      const inCollapse = t > COLLAPSE[0] - .1 && !hubOn, green = hubOn > 0; drawBadge(o, inCollapse ? 0 : (green ? 1 : ups), green, t);
+      const last = Math.max(-9, ...ev.filter((e) => t >= e)), age = t - last, lv = dimAt(t, tile), pop = age < .4 ? eb(age / .4) : 1; o.badge.scale.setScalar(Math.max(.01, pop)); o.badge.material.color.setScalar(lv);
+      o.fl.material.opacity = (age < .5 ? .3 * Math.sin(Math.PI * Math.pow(age / .5, .6)) * (1 - age / .5) : 0) * lv; o.fl.visible = tile.visible && o.fl.material.opacity > .01;
+      const rk = age / .8; o.ring.visible = tile.visible && last > -5 && rk < 1; if (o.ring.visible) { o.ring.scale.setScalar(.9 + .8 * eout(rk)); o.ring.material.opacity = .5 * Math.sin(Math.PI * Math.pow(rk, .5)) * (1 - rk) * lv; o.ring.quaternion.copy(S.cam.quaternion); } });
     stampUpdate(t); logUpdate(t); }
   return { update, selUpdate, STAMPS, logEl, selEl };
 })();
@@ -381,7 +381,7 @@ function frame(t) {
     const gs = prog(t, C.eleven + .4 + q.k * .03, C.eleven + 1.4 + q.k * .03);   // fix 12 (U8): the green sweep along the 11, the before/after rhyme
     q.w.pulse(Math.max(prog(t, s0 + .45, s0 + .8), gs * .9, prog(t, PAY + 1.6 + q.k * .03, PAY + 2.0 + q.k * .03)), t, (gs > 0 && gs < 1) || prog(t, PAY + 1.6, PAY + 2.4) > 0 ? .45 : 1); });
   leds.forEach((m, k) => { const on = sm(prog(t, hubT(k) + .4, hubT(k) + .5)); m.material.color.setRGB(lerp(.05, .3, on), lerp(.12, 1.4, on), lerp(.08, .7, on)); });   // softer LEDs (small bright dots twinkled in fast moves)
-  W3D.enter(newTool, 'pop', eout(prog(t, NEW_IN, NEW_IN + .45)), { side: 1 }); if (newTool.visible && t > NEW_IN + .6) newTool.rotation.y = Math.sin(t * .8) * .04 * sm(prog(t, NEW_IN + .6, NEW_IN + 1.1));   // a steady grow (no fast middle), the sway fades in
+  W3D.enter(newTool, 'pop', eout(prog(t, NEW_IN, NEW_IN + .6)), { side: 1 }); if (newTool.visible && t > NEW_IN + .6) newTool.rotation.y = Math.sin(t * .8) * .04 * sm(prog(t, NEW_IN + .6, NEW_IN + 1.1));   // a steady grow (no fast middle), the sway fades in
   newW.reveal(sm(prog(t, NEW_W[0], NEW_W[1])) * .3 + prog(t, NEW_W[0], NEW_W[1]) * .7);   // a near-even speed (the tip swept past the close camera) newW.pulse(Math.max(prog(t, NEW_W[1], NEW_W[1] + .6), prog(t, PAY + 1.6, PAY + 2.1), prog(t, TOTAL - 1.3, TOTAL - .7)));
   // light sweeps: Notes (big moment 1), along one tangle cable plug to plug for 1 s (big moment 2), the hub (big moment 3), green along the 11
   let sw = 0; sweep.color.setRGB(1, .95, .86);
