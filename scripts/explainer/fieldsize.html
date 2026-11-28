@@ -26,6 +26,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #snd{position:absolute;left:418px;width:48px;height:48px;border-radius:50%;font:800 24px/48px var(--f);text-align:center;color:#1a0d06;transform-origin:50% 50%}
 .tl{position:absolute;left:54px;white-space:pre;font:500 23px/35px var(--t);letter-spacing:.005em;color:var(--paper);transform-origin:0 50%}
 #thm{position:absolute;left:470px;width:4px;border-radius:2px;background:rgba(255,255,255,.55);opacity:0}
+#rip{position:absolute;left:418px;width:48px;height:48px;border-radius:50%;border:3px solid var(--acc);opacity:0;pointer-events:none}
+#dts{position:absolute;left:34px;top:550px;width:66px;height:30px;border-radius:15px 15px 15px 5px;background:#33303a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:0;transform-origin:0 100%}
+#dts i{position:absolute;top:11px;width:8px;height:8px;border-radius:50%;background:#cfcad8}
 #cl{position:absolute;left:34px;top:402px;font:500 16px/20px var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #cn{position:absolute;right:78px;top:392px;font:800 66px/62px var(--f);letter-spacing:-.04em;white-space:nowrap;transform-origin:100% 60%;font-variant-numeric:tabular-nums}
 #tg{position:absolute;right:70px;padding:4px 14px;border-radius:999px;font:500 18px/22px var(--m);letter-spacing:.01em;color:var(--acc);background:rgba(88,208,245,.14);box-shadow:inset 0 0 0 1.5px var(--ring);opacity:0;white-space:nowrap}
@@ -752,7 +755,7 @@ var KREF = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#58d0f5' });   // the black look (rules-web.md rule 19), a cyan accent: one accent a reel, a new one each time
   [['--soft', 'rgba(88,208,245,.16)'], ['--ring', 'rgba(88,208,245,.55)'], ['--on', '#03151c']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   var TEXT = "Why can't you see your text? The box is stuck at two lines, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.", DUR = 12, HOOK_N = 6, FIX_S = 2;
-  var CODE = '<span class="big">FIELD-SIZING</span>\n<span class="dim">textarea {</span>\n<b>  field-sizing: content;</b>\n<span class="dim">}</span>';
+  var CODE = '<span class="big">FIELD-SIZING</span>\n<span class="dim">textarea {</span>\n<b>  field-sizing: content;</b>\n<span class="dim">}  <span style="font-size:14px">/* Chrome 123, Safari 26.2, Firefox 152 */</span></span>';
   var LINES = ['Running late, start without', 'me! Grab the window table and', 'order the big pizza. Tell Sam', "I owe him a coffee. I'll be", 'there in ten minutes, or', 'fifteen if the bus is slow.'];
   var CPS = 15, BOT = 790, PADV = 14, LH = 35, V, PH, A = {}, CAM, T = {}, TB = [], TS = [], EL = {}, STEP = [];
   // when each line starts: line 3 starts at -.05 s (the first line is already out of the box in frame 0), the rest follow at the typing speed
@@ -778,6 +781,8 @@ var KREF = (function(){
     EL.pc = mkEl('div', 'pool', $('sp'), 'background:radial-gradient(closest-side,rgba(32,200,236,.85),rgba(32,200,236,.3) 55%,rgba(32,200,236,0) 100%)');
     EL.cl = mkEl('div', '', $('sp')); EL.cl.id = 'cl'; EL.cl.innerHTML = 'LINES<br>HIDDEN'; EL.cn = mkEl('div', '', $('sp')); EL.cn.id = 'cn';
     EL.b1 = mkEl('div', 'bub', $('sp'), 'top:460px'); EL.b1.textContent = 'Where are you?'; EL.b2 = mkEl('div', 'bub', $('sp'), 'top:504px'); EL.b2.textContent = 'Food is here!';
+    EL.dts = mkEl('div', '', $('sp')); EL.dts.id = 'dts'; EL.dd = [0, 1, 2].map(function(k){ return mkEl('i', '', EL.dts, 'left:' + (15 + k * 15) + 'px'); });
+    EL.rip = mkEl('div', '', $('sp')); EL.rip.id = 'rip';
     EL.cmp = mkEl('div', '', $('sp')); EL.cmp.id = 'cmp'; EL.snd = mkEl('div', '', $('sp')); EL.snd.id = 'snd'; EL.thm = mkEl('div', '', $('sp')); EL.thm.id = 'thm';
     EL.tl = LINES.map(function(s, j){ return mkEl('div', 'tl', $('sp')); }); EL.tg = mkEl('div', '', $('sp')); EL.tg.id = 'tg'; EL.tg.textContent = 'field-sizing: content';
     // each small change has a high tick: a line starting, the count stepping, the typing every 6 letters, the tag, the send button
@@ -790,7 +795,7 @@ var KREF = (function(){
     KM.cue({ t: 0, k: 'hit', g: .45, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .35 });
     KM.cue({ t: A.fixAt, k: 'pop', g: .6, p: 4 }); KM.cue({ t: A.fixAt + .12, k: 'resolve', g: .6, x: 255, r: .3, notes: [57, 64, 69, 76] });
     [.1, .2, .3, .4].forEach(function(d, q){ KREF.tick(A.fixAt + d, { g: 1.6, p: 8 + q * 2 }); });   // the lost lines land back in the box, one tick each
-    KREF.tick(A.fixAt + .45, { g: 1.7, p: 14 }); KREF.tick(A.sent + .02, { g: 1.6, p: 12 }); KREF.tick(A.cp + .02, { g: 1.4, p: 14 }); KREF.tick(A.cp + .55, { g: 1.4, p: 12 });
+    KREF.tick(A.fixAt + .45, { g: 1.7, p: 14 }); KREF.tick(A.sent + .02, { g: 1.6, p: 12 }); KREF.tick(A.cp + .02, { g: 1.4, p: 14 }); KREF.tick(A.cp + .55, { g: 1.4, p: 12 }); KREF.tick(A.cp + 1.1, { g: 1.3, p: 14 }); KREF.tick(A.sent + .12, { g: 1.2, p: 15 }); KREF.tick(4.08, { g: 1.1, p: 9 });
     KM.cue({ t: DUR - .45, k: 'swish', d: .6, g: .4, p: -.6 });
     KM.mark($('sp'), 'tree', 'the composer, its lines and counts have a tick cue each (every line start, every 6 letters, the count steps, the lines landing, the send check)');
     KM.sfx($('lbl'), A.leave - .2, 'exit', { size: 'small' }); KM.sfx($('band'), A.leave - .1, 'enter', { size: 'medium', g: .6 });
@@ -833,6 +838,11 @@ var KREF = (function(){
     var b2k = E.back(P(t, .12, .5), 1.4), cs = fixed ? 1 : 1;
     EL.b1.style.opacity = '0.92'; EL.b2.style.opacity = cl(b2k * 3).toFixed(3); EL.b2.style.transform = 'translateY(' + (22 * (1 - b2k)).toFixed(2) + 'px)';
     var dimK = cl(1 - (top - 548) / 60) * .6; EL.b1.style.filter = EL.b2.style.filter = 'brightness(' + (1 - .25 * dimK).toFixed(3) + ')';
+    // two rings leave the send button as the check lands (a small action each, with a tick)
+    { var r1 = P(t, A.sent + .1, A.sent + .65), r2 = P(t, A.cp + .7, A.cp + 1.25), rk = r2 > 0 && r2 < 1 ? r2 : r1; EL.rip.style.top = EL.snd.style.top; EL.rip.style.opacity = (rk > 0 && rk < 1 ? .8 * (1 - E.out3(rk)) : 0).toFixed(3); EL.rip.style.transform = 'scale(' + (1 + 1.5 * E.out3(rk)).toFixed(3) + ')'; }
+    // the friend's typing dots (4.1-5.3 s): three dots that bounce one after the other, so the thread is alive while the lines are pushed out
+    { var dk = E.back(P(t, 4.05, 4.35), 1.6) * (1 - E.out3(P(t, 5.0, 5.25))); EL.dts.style.opacity = cl(dk * 2).toFixed(3); EL.dts.style.transform = 'scale(' + mix(.6, 1, cl(dk)).toFixed(3) + ')';
+      EL.dd.forEach(function(d, k){ d.style.transform = 'translateY(' + (-5 * Math.max(0, Math.sin(6.2832 * (t / .85 - k * .2)))).toFixed(2) + 'px)'; }); }
     // the count: lines hidden (red, steps up on each push), 0 and cyan once the box grows; it pops on each change
     var hidden = (t >= A.fixAt + .2) ? 0 : Math.max(0, started(t) - 2), last = -9; STEP.forEach(function(x){ if (t >= x) last = x; });
     var pk = 1 + .3 * (1 - E.out3(P(t, last, last + .3))) * (last > 0 ? 1 : 0);
@@ -844,7 +854,7 @@ var KREF = (function(){
     var tp2 = P(t, A.fixAt + .35, A.fixAt + .65); EL.tg.style.top = (top - 36).toFixed(2) + 'px'; EL.tg.style.opacity = cl(tp2 * 3).toFixed(3); EL.tg.style.transform = 'scale(' + mix(.6, 1, E.back(tp2, 2)).toFixed(3) + ')';
     var bmp = function(x){ return x < 0 || x > .2 ? 0 : x < .06 ? x / .06 : 1 - (x - .06) / .14; };
     var push = 1 + .03 * E.inOut3(P(t, A.wideIn, A.wideIn + .8)) * (1 - E.inOut3(P(t, A.fix - .3, A.fix + .5))) + .04 * E.inOut3(P(t, A.fixAt, A.fixAt + .6));
-    $('sp').style.transform = 'scale(' + (push + .035 * Math.max(bmp(t - A.cp), bmp(t - (A.cp + .55)))).toFixed(4) + ')';
+    $('sp').style.transform = 'scale(' + (push + .035 * Math.max(bmp(t - A.cp), bmp(t - (A.cp + .55)), bmp(t - (A.cp + 1.1)))).toFixed(4) + ')';
     // the reaction words sit on the thread's right, between the label and the count
     [['rx1', 0], ['rx2', 1]].forEach(function(q){ $(q[0]).style.left = (q[1] ? 190 : 150) + 'px'; $(q[0]).style.top = (404 + q[1] * 2) + 'px'; KM.react($(q[0]), t, TB[q[1]] + .2, { rot: q[1] ? 5 : -7 }); });
     // ---- the hook: on screen from frame 0; it lifts away before the first sentence ----
