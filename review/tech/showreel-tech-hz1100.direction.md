@@ -26,4 +26,5 @@ Fixed: top band y 0-262 (logo chip, title, step pill on a solid tinted band); th
 - 3.6-6.0 s step 1 YOUR GAME; 6.0-8.4 s step 2 THE CABLE; 8.4-11.6 s step 3 THE PANEL; 11.6-14.2 s step 4 PER SECOND; 14.2-17.0 s step 5 DUAL MODE; 17.0-20.4 s step 6 VS 60 HZ: each a card centred with its tile lit and the next tile ringed; sub-nodes of the lit step pop in turn.
 - 20.4-23.4 s payoff: the whole map, six tags, the banner, the tile ripple; 23.4-24 s the move home.
 
-STILLS CHECK: PENDING (re-check of the reworked opening, length and redraw meter by the outside session)
+BUILDER REPLY 3 (29 Nov): the outside stills check (session_01YGjqKHBXu4V6XXDH7LFYF3) ruled REDO twice with small fixes, both applied: the meter label is SLOW-MO 660X (0.6 s / 0.91 ms; the maths is in design/topic-bank.md T28-2), and the opening ball swing is x 160-400 so no ball sits on a label (checked at 1.5, 1.9, 2.3 and 2.7 s). The checker wrote that with these two fixes the check counts as APPROVED; it still has to write its own APPROVED line here (the builder never writes it).
+STILLS CHECK: PENDING (confirmation of the two fixes by the outside session)
