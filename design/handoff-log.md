@@ -1634,3 +1634,6 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/ref-lab-v3-results · Lab v3 results block (refs 15, 16, 18, 19, 20, 22 against the three reels posted 29 Nov)
 - Done: runs 46282115543 and 46282154177 read; "Lab v3 results" block in design/references.md with the trust notes (text counts are upper bounds, beat is weak, performance order is likely not proven), the keyword-jump, caption-style and sound-timing gaps with their kit pieces and reviewer questions; todo line for the OCR floor and the bed-only beat.
 - Left: the lab-itself fixes in design/todo.md; builders read the block before the 30 Nov plan.
+
+## 29 Nov 2026: reviewer for v7 render 8 (branch claude/v7-r8-critic)
+- Judged render 8 from the real-MP4 study sheets (run 46284942456): CRITIC: NOT READY (animation 7.0, cleanliness 7.0, premium 7.0). Every render 7 fault fixed and 2.53 actions a second; faults: the near-black dips pulse at every cut, the "new tool" shot cuts the hub and New at the frame edges and the cable never plugs in, the last 5 s are nearly still. EXACT FIX in review/tech/showreel-tech-gold3d-v7.md "Reviewer (render 8)"; advises against the prepared fully black plateau.
