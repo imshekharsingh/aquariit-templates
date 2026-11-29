@@ -178,18 +178,20 @@ def render(ev, vo_wav, dur, out_wav, chords=None):
     # the detail bus: 250 Hz high-pass, a transient lift, each peak 10-16 dB under the voice's speech peak, cues within 60 ms merged
     # small = high blip, medium = mid snap, large = low thud with a swish; panned by the element's x
     det = np.zeros((2, n)); hits = []; K = {'blip', 'snap', 'low'}
-    dets = detail.merge(dets, K); peak = detail.level(dets, detail.speech_peaks(vo)[2], K)
+    dets_raw = dets; dets = detail.merge(dets, K); peak = detail.level(dets, detail.speech_peaks(vo)[2], K)
     for c in dets:
         x = blip(c['f'], 1) if c['k'] == 'blip' else snap(c['m'], 1) if c['k'] == 'snap' else lowhit(1)
         x = samples.swap({'blip': 'tick', 'snap': 'snap', 'low': 'low'}[c['k']], x, c['t'])
         if c['k'] != 'low':   # the low hit keeps its body: the 250 Hz high-pass would take it away
             x = detail.shape(x)[0]
+        else:
+            x = detail.trim(x)[0]
         if c['k'] == 'snap':
             x = x + .25 * fftconvolve(x, ir)[:len(x)]
-        st = pan(c['x'], x); st = st / (np.abs(st).max() + 1e-9) * peak(c['g']); hits.append((c['t'], peak(c['g'])))
-        i0 = int(c['t'] * SR)
+        st = pan(c['x'], x); st = st / (np.abs(st).max() + 1e-9) * peak(c['g']); hits.append((detail.onset_lead(c['t']), peak(c['g'])))
+        i0 = int(detail.onset_lead(c['t']) * SR)
         if i0 < n: det[:, i0:i0 + st.shape[1]] += st[:, :n - i0]
-    line, ok = detail.gate(hits, vo)
+    line, ok = detail.gate(hits, vo, len(dets_raw))
     print(line)
     src = samples.report()
     mix = (vo + bed)[None, :] + det

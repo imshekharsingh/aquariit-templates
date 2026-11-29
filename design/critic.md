@@ -13,7 +13,7 @@ Answer each with the frame times you looked at. First of all, question 43: the s
 3. Does what is on screen match what the voice says at that moment (numbers, names, colours, counts)? Never more or less than the claim.
 4. Does the motion lead the eye to what is being said (rules-web.md rule 14)? Is there one focus at a time?
 5. Is every spoken line shown and finished, at natural speed 1.0 (no slowed voice; a full sentence under 4.5 words/s, a short line may be quicker), with no stray words?
-6. Is every moving element's sound audible (SOUND DETAIL) and the mix -14 LUFS?
+6. Is the sound calm (SOUND DETAIL: one soft sound per story beat, max 4 onsets in 1 s, under the voice; owner 29 Nov: not a sound for every moving element) and the mix -14 LUFS?
 7. Does the end land on the payoff (not drift into filler)? Would I watch it twice or send it to a friend?
 
 ## Turns Out, design series (owner, 23 Nov 2026 night)

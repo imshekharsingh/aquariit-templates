@@ -386,7 +386,7 @@ def shifted_diff(prev, cur, dy, dx):
 
 
 def actions30(path, crop):
-    """One 30 fps pass, the picture measure of action-count.py (12 levels, 20 px cells over 15 %, new region = none active in the last 0.3 s, picture rows only)
+    """One 30 fps pass, the picture measure of action-count.py (12 levels, 20 px cells over 15 % or 6 % over 80 levels (ac.active_cells; the second test since 29 Nov 2026), new region = none active in the last 0.3 s, picture rows only)
     run twice: on the raw frame difference and on the difference left after the camera's translation is subtracted. Returns frame lists of picture onsets + counts."""
     W, H, C = TW, TH, 20; gy, gx = H // C, W // C
     win = np.outer(np.hanning(H), np.hanning(W)).astype(np.float32)
@@ -408,7 +408,7 @@ def actions30(path, crop):
             if sh != (0, 0):
                 moved += 1
         for key, dd in (('raw', d), ('comp', shifted_diff(prev, f, *sh) if sh != (0, 0) else d)):
-            cell = np.zeros((gy, gx), bool) if cut else (dd[:gy * C, :gx * C] > 12).reshape(gy, C, gx, C).mean(axis=(1, 3)) > 0.15
+            cell = np.zeros((gy, gx), bool) if cut else ac.active_cells(dd, gy, gx, C)
             if not cut and cell.mean() > 0.45:
                 cam[key] += 1; cell = np.zeros_like(cell)
             elif not cut:

@@ -1624,3 +1624,6 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/fix-button-owner-only · App: Fix button only when the owner can help
 - Done: owner (Inputs, ~18:45 IST): no Fix button when nothing needs them. Reel cards show Fix only for a stalled step (bProblem stalled); project cards only after 3 h with no news on a failed project. Owner feedback line added. App board test passes.
 - Left: App probe on the live app after deploy (no Fix on today's cards).
+## 2026-11-29 · claude/sound-mixer-calm · Calm sound mixer and finer action counter
+- Done: shared mixer made calm (one sound per beat, 17 dB under the voice, warm, attacks trimmed, 20 ms early, per-reel fx_db), SOUND check now a density limit, mixer test in npm run check, action counter cell floor 6 %, design notes updated.
+- Left: re-run refs 15, 16, 18, 19 and the three posted reels on the lab for before/after, then tell the v7 session it is merged.
