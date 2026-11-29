@@ -2539,9 +2539,37 @@
   "channel": "c3",
   "engine": "design",
   "concept": "Design series · Stop writing in all caps. It's hard to read. 🛍️ (a sale flyer on a shop's glass door set entirely in bold caps, fixed in three moves: sentence case, caps only for a short label, letterspacing on those caps)",
-  "note": "Design series, queue of 10 (21 Nov 2026). No date (owner: upload based on response); posted from the Turns Out section when the owner chooses.",
-  "hidden": true,
-  "hold": "Not ready to post (owner, 23 Nov 2026: the voice does not sound natural and the 'before' looks forced). Being rebuilt on the improved design kit; the new version comes to Inbox -> Previews first."
+  "note": "Rebuilt on the improved design kit (29 Nov 2026) from the held all-caps design; checked against every posted reel first: never posted (captions history, Instagram collect POSTED and REEL lines 11-28 Nov).",
+  "postOn": "2026-11-29",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Stop writing in all caps. It's hard to read. 🛍️\n\n1. Sentence case. Lowercase letters are taller and shorter (d, h, k, p, y), so words get shapes the eye knows; caps are all one height.\n2. Caps for short labels only. A tag or a heading under one line is fine in caps; a paragraph is not.\n3. Space out those caps. Add about 5 to 12% letterspacing to text in caps.\n\nSave this for your next flyer, sign or slide. Who in your life types in all caps?",
+  "keywords": [
+   "all caps typography",
+   "flyer design tips",
+   "sentence case",
+   "typography tips",
+   "graphic design for beginners",
+   "letter spacing"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#typography",
+   "#flyerdesign",
+   "#smallbusiness"
+  ],
+  "style": {
+   "lengthS": 19,
+   "wordsPerS": 2,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "warm",
+   "hero": "a sale flyer on a shop's glass door",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  },
  "showreel-c3-line-spacing": {
   "channel": "c3",

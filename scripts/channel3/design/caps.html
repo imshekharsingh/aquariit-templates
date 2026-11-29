@@ -71,7 +71,7 @@ body:not(.ctx) #topband{display:none}
 </head>
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
-  <div id="ctx" class="a"><div style="position:absolute;inset:0;background:linear-gradient(160deg,#6d8a8f 0%,#56717a 50%,#43585f 100%)"></div>
+  <div id="ctx" class="a"><div style="position:absolute;inset:0;background:linear-gradient(160deg,#a8644a 0%,#93553f 50%,#7a4533 100%)"></div>
 <div style="position:absolute;inset:0;background:radial-gradient(30% 20% at 20% 30%,rgba(255,220,160,.35),transparent 70%),radial-gradient(25% 18% at 80% 70%,rgba(255,200,140,.3),transparent 70%),radial-gradient(20% 30% at 60% 20%,rgba(200,120,90,.3),transparent 70%)"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 38%,transparent 44%,transparent 60%,rgba(255,255,255,.12) 66%,transparent 70%)"></div>
 <div style="position:absolute;left:-20px;top:-20px;width:44px;height:1080px;background:linear-gradient(90deg,#2a2e33,#5a6068,#2a2e33)"></div>
@@ -601,6 +601,152 @@ var KM = (function(){
   KM.sfx = sfx; KM.sfxRun = sfxRun; KM.mark = mark; KM.enter = enter; KM.leave = leave; KM.VARIANTS = VARIANTS; KM.variant = variant; KM.cascade = cascade; KM.el = el; KM.sizeOf = sizeOf;
 })(KM);
 /*kitsfx:end*/
+/*kitref:begin*/
+// ---- Reference pieces kit (scripts/explainer/kitref.js; owner yes 28 Nov 2026, R-ref 28 Nov in design/references.md "action count") ----
+// Shared opt-in pieces for the web kit (KM), the 2.5D tech kit (KMAP) and Turns Out scenes: they need neither, but join KM / KMAP when present
+// (KM.numberFill ..., KMAP.numberFill ...). Every piece is a pure function of t (seekable): no Math.random (a seeded generator only), no timers.
+//   KREF.numberFill(host, o) -> { draw(t), cues, el, at(t) }   NUMBER-TO-PICTURE: a big number becomes many small things filling in.
+//       o.count (the number, default 1000), o.shape 'grid' | 'dots' | 'pins' | 'bars', o.t0, o.d (default 1.6 s), o.color, o.x, o.y, o.w, o.h
+//       (px of the picture box inside host), o.ticks (sound groups, default 10), o.unit ('' | ' %' ...), o.label (an element that shows the
+//       count, ticking with the fill; optional), o.seed. At most 360 small things are drawn; each stands for count / n of the number.
+//       cues = [{ t, k: 'tick', g, p }] one light tick per group (also pushed to KM.cue when the web kit is there).
+//   KREF.keyword(el, words, o) -> { draw(t), width }   KEYWORD JUMP: the word-by-word headline; word o.key (index) lands at 2-3x size (o.scale,
+//       default 2.2) or an accent style (o.accent: { weight, italic, color }, scale 1) with a small overshoot; the others stay put (the
+//       key's box is reserved at its final size). o.t0 first word time, o.gap per word, o.keyAt (default: its word time), o.size (font px of the
+//       others), o.maxW (default 484 of a 540 frame, i.e. 1080 wide with 28 px margins) : the key's scale is cut so it never runs past maxW.
+//   KREF.handoff(a, b, t, t0, o) -> k 0..1   BLUR HAND-OFF: card A blurs and dims (brightness down + blur, saturation kept, never grey) while
+//       card B sharpens and lifts, o.d (default .5 s), no camera move. o.mode 'swap' (default: B enters, A leaves) or 'focus' (both stay on
+//       screen: A lit -> dimmed, B dimmed -> lit; the web "focus hand-off"). o.blur px (default 9), o.dim brightness left (default .5).
+//   KREF.liveScreen(host, o) -> { draw(t), cues, el, end, at(t) }   LIVE SCREEN (owner yes 29 Nov 2026): a small UI card that works by itself:
+//       a prompt types letter by letter (soft cursor), rows/tiles fill in one by one, a badge counts up, it ends on a button that turns to a check.
+//       Every change is a fade of 0.15 s or more (4+ frames at 30 fps; letters 0.08 s): nothing pops in one frame, nothing is a hard on/off blink
+//       (FLICKER-safe, the 3D v7 lesson). o.x, o.y, o.w (default 440), o.t0 (card in), o.title (small header), o.lines (array of prompt lines, typed
+//       one after the other), o.cps (letters a second, default 26), o.rows [{ t: 'Row title', s: 'small text', b: 'badge' }] (default 4 rows),
+//       o.rowGap (s between rows, default .34), o.count (the badge counter ends here, default rows.length; o.countLabel e.g. 'found'), o.button
+//       (text, default 'Done'), o.colors { bg, card, line, text, muted, accent, ink }, o.font, o.tick (false = no sound cues; default writes them).
+//       cues = [{ t, k: 'tick', g, p, x }]: one per 3 letters, one per row, one for the counter's last step, one for the button, one for the check
+//       (also pushed to KM.cue when the web kit is there; the 2.5D kit scene passes them on with KMAP / its own cue list). end = time the check lands.
+//       USE IT FOR ANY SCREEN ON SHOW in web and 2.5D tech builds: build it once, call h.draw(t) from seek(t), keep the card inside the beat that talks about it.
+//   KREF.tick(t, o) -> cue   TICK CUE (one line): a high tick for any small UI change (chip, row, toggle, pip): KREF.tick(1.8) or
+//       KREF.tick(1.8, { p: 3, x: 270, g: 1 }). o.g gain multiplier (default 1; base .17 = about 5 dB over the bed after the detail bus), o.p pitch
+//       steps (0-7 stays high, around 2.4-3.6 kHz), o.x stereo position (0-540). Pushes to KM.cue (web) or KMAP.cue (2.5D) when present and always
+//       returns the cue, so a scene with its own cue list can do CUES.push(KREF.tick(t)). Two ticks closer than 60 ms merge on the sound bus.
+// Inlined into a scene between the kitref markers (scripts/channel3/kit-inline.mjs); a scene without the markers is unchanged.
+var KREF = (function(){
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); },
+      out3 = function(k){ return 1 - Math.pow(1 - k, 3); }, inOut = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; },
+      back = function(k, s){ s = s == null ? 1.7 : s; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); },
+      fill = function(k){ return k < .15 ? k * k / .3 : .075 + (k - .15) * .925 / .85 > 1 ? 1 : .075 + (k - .15) * .925 / .85; };   // starts gently, then even: ticks are evenly spaced
+  function rng(seed){ var s = (seed || 1) >>> 0; return function(){ s = (s + 0x6D2B79F5) >>> 0; var z = s; z = Math.imul(z ^ z >>> 15, z | 1); z ^= z + Math.imul(z ^ z >>> 7, z | 61); return ((z ^ z >>> 14) >>> 0) / 4294967296; }; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function numberFill(host, o){ o = o || {}; var count = o.count == null ? 1000 : o.count, shape = o.shape || 'grid', t0 = o.t0 || 0, d = o.d || 1.6, col = o.color || '#7aa2ff',
+      W = o.w || 440, H = o.h || 360, G = Math.max(1, o.ticks || 10), unit = o.unit || '', R = rng(o.seed || 7), n, pos = [], i;
+    var box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-key', 'numberfill');
+    box.style.cssText = 'position:absolute;left:' + (o.x || 50) + 'px;top:' + (o.y || 300) + 'px;width:' + W + 'px;height:' + H + 'px;pointer-events:none';
+    if (shape === 'bars') { n = Math.min(24, Math.max(6, Math.round(Math.sqrt(count)))); var bw = W / n;
+      for (i = 0; i < n; i++) pos.push({ x: i * bw + bw * .12, y: 0, w: bw * .76, h: H * (.3 + .7 * (i + 1) / n * (.88 + .12 * R())), bar: 1 }); }
+    else if (shape === 'dots' || shape === 'pins') { n = Math.min(360, Math.max(24, Math.round(count / 3))); var rad = Math.min(W, H) / 2, sz = Math.max(6, Math.min(18, rad * 1.5 / Math.sqrt(n) * 1.15));
+      for (i = 0; i < n; i++) { var r = rad * Math.sqrt((i + .5) / n), a = i * 2.39996323; pos.push({ x: W / 2 + r * Math.cos(a) - sz / 2, y: H / 2 + r * Math.sin(a) * (shape === 'pins' ? .86 : 1) - sz / 2, w: sz, h: sz, pin: shape === 'pins' }); } }
+    else { var cols = Math.max(4, Math.round(Math.sqrt(Math.min(count, 360) * W / H))), rows = Math.ceil(Math.min(count, 360) / cols); n = Math.min(count, 360); var cw = W / cols, ch = H / rows, g = Math.max(2, Math.min(cw, ch) * .14);
+      for (i = 0; i < n; i++) pos.push({ x: (i % cols) * cw + g / 2, y: Math.floor(i / cols) * ch + g / 2, w: cw - g, h: ch - g, tile: 1 }); }
+    // the order things fill in: a seeded shuffle blended with the natural order, so it reads as a wave with some life (same every time)
+    var order = pos.map(function(_, j){ return { j: j, k: j / pos.length + (R() - .5) * .22 }; }).sort(function(a, b){ return a.k - b.k; }).map(function(e){ return e.j; }), rank = [];
+    order.forEach(function(j, r){ rank[j] = r; });
+    var els = pos.map(function(p, j){ var e = document.createElement('div'), rd = p.tile ? Math.min(p.w, p.h) * .22 : p.bar ? 4 : p.w;
+      e.style.cssText = 'position:absolute;left:' + p.x.toFixed(1) + 'px;' + (p.bar ? 'bottom:0;' : 'top:' + p.y.toFixed(1) + 'px;') + 'width:' + p.w.toFixed(1) + 'px;height:' + p.h.toFixed(1) + 'px;background:' + col + ';border-radius:' +
+        (p.pin ? '50% 50% 50% 0' : rd.toFixed(1) + 'px') + ';opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 3px 8px rgba(0,0,0,.3);' + (p.bar ? 'transform-origin:50% 100%;' : '') + (p.pin ? 'rotate:-45deg;' : '');
+      box.appendChild(e); return e; });
+    host.appendChild(box);
+    function level(t){ return fill(P(t, t0, t0 + d)); }   // 0..1 of the fill
+    var cues = []; (function(){ for (var q = 1; q <= G; q++) { var lo = 0, hi = 1; for (var s = 0; s < 24; s++) { var m = (lo + hi) / 2; if (fill(m) < q / G) lo = m; else hi = m; }
+      cues.push({ t: t0 + d * hi, k: 'tick', g: .06 + .05 * q / G, p: q % 8 * 2 }); } })();
+    if (typeof KM !== 'undefined' && KM && KM.cue) cues.forEach(function(c){ KM.cue(c); });
+    function at(t){ return count * level(t); }
+    function draw(t){ var L = level(t) * n, v = Math.round(at(t));
+      box.style.opacity = P(t, t0 - .15, t0) .toFixed(3);
+      for (var j = 0; j < els.length; j++) { var k = cl(L - rank[j]) ; var kk = out3(k), p = pos[j];   // each thing lands over about one step of the fill
+        els[j].style.opacity = Math.min(1, kk * 1.6).toFixed(3);
+        els[j].style.transform = p.bar ? 'scaleY(' + (kk * (1 + .04 * Math.sin(k * Math.PI))).toFixed(4) + ')' : 'scale(' + (.4 + .6 * back(k, 2.2)).toFixed(3) + ')'; }
+      if (o.label) o.label.textContent = fmt(v) + unit; return v; }
+    return { draw: draw, cues: cues, el: box, at: at };
+  }
+  function keyword(el, words, o){ o = o || {}; var key = o.key == null ? words.length - 1 : o.key, t0 = o.t0 || 0, gap = o.gap == null ? .22 : o.gap, size = o.size || 44, maxW = o.maxW || 484,
+      scale = o.accent ? 1 : (o.scale || 2.2), ac = o.accent || null, ws = [], keyBox, i;
+    el.style.cssText += ';display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:' + (size * .28).toFixed(1) + 'px;max-width:' + maxW + 'px;line-height:1.05;font-size:' + size + 'px';
+    el.innerHTML = '';
+    words.forEach(function(w, j){ var s = document.createElement('span'); s.textContent = w; s.style.cssText = 'display:inline-block;white-space:nowrap;opacity:0;will-change:transform'; el.appendChild(s); ws.push(s); });
+    keyBox = ws[key];
+    // measure the key at its final look (size and style) and cut the scale so it fits the frame width with the margins
+    if (ac) { if (ac.weight) keyBox.style.fontWeight = ac.weight; if (ac.italic) keyBox.style.fontStyle = 'italic'; if (ac.color) keyBox.style.color = ac.color; }
+    keyBox.style.fontSize = (size * scale).toFixed(1) + 'px'; var w1 = keyBox.getBoundingClientRect().width;
+    if (w1 > maxW) { scale = Math.max(1, scale * maxW / w1); keyBox.style.fontSize = (size * scale).toFixed(1) + 'px'; }
+    var keyAt = o.keyAt == null ? t0 + key * gap : o.keyAt, rest = scale > 1 ? 1 / scale : 1;
+    function draw(t){ for (var j = 0; j < ws.length; j++) { var tj = j === key ? keyAt : t0 + j * gap, k = P(t, tj, tj + .2);
+        if (j !== key) { ws[j].style.opacity = out3(k).toFixed(3); ws[j].style.transform = 'translateY(' + ((1 - out3(k)) * 10).toFixed(2) + 'px)'; continue; }
+        var kk = P(t, tj, tj + .34), s = scale > 1 ? rest + (1 - rest) * back(kk, 2.4) : .86 + .14 * back(kk, 3);   // from the others' size up, one small overshoot, settles at 1
+        ws[j].style.opacity = out3(P(t, tj, tj + .12)).toFixed(3); ws[j].style.transform = 'translateY(' + ((1 - out3(kk)) * 8).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')'; ws[j].style.transformOrigin = '50% 78%'; } }
+    return { draw: draw, scale: scale, width: keyBox.getBoundingClientRect().width };
+  }
+  function handoff(a, b, t, t0, o){ o = o || {}; var d = o.d || .5, k = inOut(P(t, t0, t0 + d)), bl = o.blur == null ? 9 : o.blur, dim = o.dim == null ? .5 : o.dim, focus = o.mode === 'focus',
+      sat = function(x){ return ' saturate(' + (1 + .08 * x).toFixed(3) + ')'; };   // saturation kept (a touch up while dim), never a grey fade
+    a.style.filter = 'blur(' + (bl * k).toFixed(2) + 'px) brightness(' + (1 - (1 - dim) * k).toFixed(3) + ')' + sat(k);
+    a.style.transform = 'scale(' + (1 - .03 * k).toFixed(4) + ')'; a.style.opacity = focus ? '1' : (1 - P(k, .55, 1)).toFixed(3);
+    var kb = 1 - k; b.style.filter = 'blur(' + (bl * kb).toFixed(2) + 'px) brightness(' + (1 - (1 - dim) * kb).toFixed(3) + ')' + sat(kb);
+    b.style.transform = 'translateY(' + (kb * 14).toFixed(2) + 'px) scale(' + (1 - .035 * kb).toFixed(4) + ')'; b.style.opacity = focus ? '1' : P(k, 0, .45).toFixed(3);
+    return k;
+  }
+  function tick(t, o){ o = o || {}; var c = { t: t, k: 'tick', g: .17 * (o.g == null ? 1 : o.g), p: o.p == null ? (Math.round(t * 10) % 4) * 1.5 : o.p };
+    if (o.x != null) c.x = o.x;
+    var K = (typeof KM !== 'undefined' && KM && KM.cue) ? KM : (typeof KMAP !== 'undefined' && KMAP && KMAP.cue) ? KMAP : null; if (K) K.cue(c); return c; }
+  function liveScreen(host, o){ o = o || {}; var C = o.colors || {}, col = { bg: C.bg || '#12151d', card: C.card || '#1b2030', line: C.line || 'rgba(255,255,255,.09)', text: C.text || '#f2f5ff', muted: C.muted || '#8a93ad', accent: C.accent || '#7ee0b0', ink: C.ink || '#08130d' },
+      W = o.w || 440, t0 = o.t0 || 0, FD = .16, lines = o.lines || ['Find a quiet cafe near me'], cps = o.cps || 26, gap = o.rowGap == null ? .34 : o.rowGap, font = o.font || 'system-ui,sans-serif',
+      rows = o.rows || [{ t: 'Blue Door', s: '4 min walk', b: '4.8' }, { t: 'Paper Moon', s: '7 min walk', b: '4.7' }, { t: 'Hush', s: '9 min walk', b: '4.6' }, { t: 'Oak & Bean', s: '12 min walk', b: '4.5' }],
+      cnt = o.count == null ? rows.length : o.count, btn = o.button || 'Done', sound = o.tick !== false, cues = [], i, j;
+    var el = document.createElement('div'); el.setAttribute('aria-hidden', 'true'); el.setAttribute('data-key', 'livescreen');
+    el.style.cssText = 'position:absolute;left:' + (o.x == null ? 50 : o.x) + 'px;top:' + (o.y == null ? 220 : o.y) + 'px;width:' + W + 'px;box-sizing:border-box;padding:18px;border-radius:26px;background:' + col.bg + ';border:1px solid ' + col.line +
+      ';box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:' + font + ';color:' + col.text + ';opacity:0';
+    var head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font:700 14px/1 ' + font + ';color:' + col.muted + ';letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px';
+    var ttl = document.createElement('span'); ttl.textContent = o.title || 'Search'; var badge = document.createElement('span'); badge.style.cssText = 'padding:5px 10px;border-radius:99px;background:' + col.card + ';color:' + col.accent + ';font-weight:800';
+    head.appendChild(ttl); head.appendChild(badge); el.appendChild(head);
+    var field = document.createElement('div'); field.style.cssText = 'min-height:' + (22 * lines.length + 26) + 'px;padding:13px 14px;border-radius:16px;background:' + col.card + ';border:1px solid ' + col.line + ';font:600 21px/22px ' + font + ';margin-bottom:12px';
+    var chars = [], T = o.tStart == null ? t0 + FD + .25 : o.tStart, ct = T, pos = [];   // letter i shows at pos[i]
+    lines.forEach(function(ln, li){ var d = document.createElement('div'); d.style.cssText = 'min-height:22px;white-space:pre-wrap';
+      for (j = 0; j < ln.length; j++) { var sp = document.createElement('span'); sp.textContent = ln[j]; sp.style.cssText = 'opacity:0;white-space:pre-wrap'; d.appendChild(sp); chars.push(sp); pos.push(ct); ct += 1 / cps; }
+      field.appendChild(d); ct += .12; });
+    var cur = document.createElement('span'); cur.style.cssText = 'position:absolute;width:2px;height:22px;background:' + col.accent + ';border-radius:1px;opacity:0'; field.style.position = 'relative'; field.appendChild(cur);
+    el.appendChild(field);
+    var tEnd = ct;   // typing done
+    var rowEls = rows.map(function(r){ var d = document.createElement('div'); d.style.cssText = 'display:flex;align-items:center;gap:12px;padding:11px 12px;margin-bottom:8px;border-radius:16px;background:' + col.card + ';border:1px solid ' + col.line + ';opacity:0;will-change:transform,opacity';
+      var dot = document.createElement('div'); dot.style.cssText = 'width:36px;height:36px;border-radius:11px;background:' + col.accent + ';opacity:.85;flex:none';
+      var tx = document.createElement('div'); tx.style.cssText = 'flex:1;min-width:0'; tx.innerHTML = '<div style="font:800 20px/1.15 ' + font + '">' + r.t + '</div><div style="font:600 14px/1.3 ' + font + ';color:' + col.muted + '">' + (r.s || '') + '</div>';
+      var b = document.createElement('div'); b.textContent = r.b || ''; b.style.cssText = 'font:800 17px/1 ' + font + ';color:' + col.accent; d.appendChild(dot); d.appendChild(tx); d.appendChild(b); el.appendChild(d); return d; });
+    var bt = document.createElement('div'); bt.style.cssText = 'position:relative;height:52px;margin-top:6px;border-radius:16px;background:' + col.accent + ';color:' + col.ink + ';font:800 20px/52px ' + font + ';text-align:center;opacity:0;will-change:transform,opacity';
+    var b1 = document.createElement('span'); b1.textContent = btn; b1.style.cssText = 'position:absolute;inset:0'; var b2 = document.createElement('span'); b2.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26" style="vertical-align:-6px"><path d="M5 13.5l5 5 11-12" fill="none" stroke="' + col.ink + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; b2.style.cssText = 'position:absolute;inset:0;opacity:0';
+    bt.appendChild(b1); bt.appendChild(b2); el.appendChild(bt); host.appendChild(el);
+    // positions of the letters for the caret: measured once (layout only, no time)
+    var tRows = tEnd + .3, tBtn = tRows + rows.length * gap + .15, tChk = tBtn + .9, tCnt1 = tRows + (rows.length - 1) * gap + FD;
+    el.style.opacity = '1'; var caret = chars.map(function(c){ var f = field.getBoundingClientRect(), r = c.getBoundingClientRect(); return { x: r.right - f.left, y: r.top - f.top }; }); el.style.opacity = '0';
+    var c0 = { x: 14, y: 13 }; if (!chars.length) caret = [];
+    function mk(tt, g, p){ if (!sound) return; var c = tick(tt, { g: g, p: p, x: cl((o.x == null ? 50 : o.x) + W / 2, 30, 510) }); cues.push(c); }
+    for (i = 0; i < chars.length; i += 3) mk(pos[i], .8, (i / 3 % 3) * 1.5);
+    rows.forEach(function(r, k){ mk(tRows + k * gap, 1.1, 2 + k % 4); }); mk(tBtn, 1, 4); mk(tChk, 1.25, 7);
+    function draw(t){ var a = P(t, t0, t0 + FD); el.style.opacity = out3(a).toFixed(3); el.style.transform = 'translateY(' + ((1 - out3(a)) * 14).toFixed(2) + 'px) scale(' + (.97 + .03 * out3(a)).toFixed(4) + ')';
+      var shown = 0; for (i = 0; i < chars.length; i++) { var k = P(t, pos[i], pos[i] + .08); chars[i].style.opacity = k.toFixed(3); if (k > 0) shown = i + 1; }
+      var cp = shown ? caret[shown - 1] : c0; cur.style.left = (cp.x + 2).toFixed(1) + 'px'; cur.style.top = (cp.y + 0).toFixed(1) + 'px';
+      var typing = t > T - .1 && t < tRows + .1, blink = .5 + .5 * Math.cos(t * 7.5);   // smooth blink, never a hard on/off
+      cur.style.opacity = (P(t, T - .1, T + .1) * (1 - P(t, tEnd + .1, tRows + .1)) * (typing && t < tEnd ? 1 : .35 + .65 * blink)).toFixed(3);
+      var n = 0; rowEls.forEach(function(d, q){ var s = tRows + q * gap, kk = P(t, s, s + FD + .06), e = out3(kk); d.style.opacity = Math.min(1, e * 1.5).toFixed(3); d.style.transform = 'translateY(' + ((1 - e) * 16).toFixed(2) + 'px) scale(' + (.96 + .04 * back(kk, 1.6)).toFixed(4) + ')'; if (kk > 0) n = q + 1; });
+      var cn = Math.round(cnt * out3(P(t, tRows, tCnt1))); badge.textContent = (o.countLabel ? cn + ' ' + o.countLabel : String(cn)); badge.style.opacity = (.35 + .65 * P(t, tRows - .1, tRows + .1)).toFixed(3);
+      var kb = P(t, tBtn, tBtn + FD + .04); bt.style.opacity = out3(kb).toFixed(3); var ck = inOut(P(t, tChk, tChk + .16)), press = Math.sin(P(t, tChk - .08, tChk + .14) * Math.PI);
+      bt.style.transform = 'translateY(' + ((1 - out3(kb)) * 10).toFixed(2) + 'px) scale(' + (1 - .035 * press).toFixed(4) + ')'; b1.style.opacity = (1 - ck).toFixed(3); b2.style.opacity = ck.toFixed(3); return n; }
+    return { draw: draw, cues: cues, el: el, end: tChk + .16, at: function(t){ return t; } };
+  }
+  var api = { numberFill: numberFill, keyword: keyword, handoff: handoff, liveScreen: liveScreen, tick: tick };
+  if (typeof KM !== 'undefined' && KM) { KM.numberFill = numberFill; KM.keyword = keyword; KM.handoff = handoff; KM.liveScreen = liveScreen; KM.tick = tick; }
+  if (typeof KMAP !== 'undefined' && KMAP) { KMAP.numberFill = numberFill; KMAP.keyword = keyword; KMAP.handoff = handoff; KMAP.liveScreen = liveScreen; KMAP.tick = tick; }
+  return api;
+})();
+/*kitref:end*/
 // ---- Turns Out design-tutorial layer (scripts/channel3/design/core.js, 21 Nov 2026), on the web motion kit (KM) ----
 //   DT.dial(t, steps)              the brand dial: steps [{t, n (0 = intro), label}] -> the ring fills fix by fix, "FIX n OF N"
 //   DT.title(t, list)              the step title in the top zone: list [{t, html}] (each rises in, the old one leaves)
@@ -746,10 +892,45 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   DT.S.reveal = function(t){ c({ t: t, k: 'riser', d: .9, g: .14 }); c({ t: t, k: 'snap', g: .2, x: 270 }); [0, 4, 7, 12].forEach(function(n, j){ pl(t + .02 + j * .03, 180 + j * 60, n, .13); }); c({ t: t + .05, k: 'shimmer', g: .16, x: 270, r: .6 }); };
 })();
 
+// ---- premium program, 24 Nov 2026: the before/after proof and the fix seen close ----
+// Why: on resume and card-margins the fixed design is the only thing on the last frame; a viewer who joins late or sends the frame on
+// cannot see what changed, and each fix is a small change on a small page. So:
+//   DT.keep(board)             call once when the design is in its "before" state (after fonts, e.g. after a first seek): keeps a still copy
+//   DT.proof(t, t0, o)         the payoff: at t0 the kept "before" flashes back over the design for o.flash (0.5 s) under a red BEFORE tag,
+//                              then shrinks to a tilted thumbnail at the design's lower corner (o.x, o.y, o.s; its tag beside it, inside the safe zone) and stays, while
+//                              the design itself is tagged AFTER: the last frame shows both. Returns 0..1 (the thumbnail's way down).
+//   DT.S.flip(t)               its sound: paper back, paper forward, a bright snap
+//   DT.close(CAM, t0, z, top)  a fix seen close: the camera goes in (z, default 1.1) before the fix lands and comes back after
+(function(){
+  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, WAS = null, TAG = null, TAG2 = null;
+  DT.keep = function(board){ if (WAS) WAS.remove(); var cs = getComputedStyle(board), c = board.cloneNode(true); c.removeAttribute('id'); c.id = 'dt-was';
+    // the copy carries its look inline and drops ids and classes, so no rule, selector or check (ALIGN, OVERLAP) takes it for the live design
+    var src = board.querySelectorAll('*'), dst = c.querySelectorAll('*'), KEEP = ['position', 'left', 'top', 'right', 'bottom', 'width', 'height', 'display', 'whiteSpace', 'font', 'color', 'letterSpacing', 'lineHeight', 'textAlign',
+      'background', 'border', 'borderRadius', 'padding', 'margin', 'boxSizing', 'transform', 'transformOrigin', 'boxShadow', 'opacity'];
+    for (var i = 0; i < src.length; i++) { var q = getComputedStyle(src[i]), d = dst[i]; KEEP.forEach(function(k){ d.style[k] = q[k]; }); d.removeAttribute('class'); if (src[i].parentNode === board) d.style.opacity = src[i].id === 'stamp' ? '0' : '1'; d.removeAttribute('id'); }
+    c.style.cssText = 'position:absolute;left:' + board.offsetLeft + 'px;top:' + board.offsetTop + 'px;width:' + board.offsetWidth + 'px;height:' + board.offsetHeight + 'px;background:' + cs.backgroundColor + ';background-image:' + cs.backgroundImage +
+      ';border-radius:' + cs.borderRadius + ';overflow:hidden;transform-origin:0 0;opacity:0;z-index:27;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.5)';
+    c.setAttribute('aria-hidden', 'true'); board.parentNode.appendChild(c); WAS = c; WAS._b = { x: board.offsetLeft, y: board.offsetTop, w: board.offsetWidth, h: board.offsetHeight };
+    var mk = function(txt, col){ var e = document.createElement('div'); e.textContent = txt; e.style.cssText = 'position:absolute;left:0;top:0;padding:7px 12px;border-radius:9px;font:900 15px/1 var(--d);letter-spacing:.1em;color:#0b0d16;background:' + col + ';opacity:0;z-index:28;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)'; board.parentNode.appendChild(e); return e; };
+    if (!TAG) { TAG = mk('BEFORE', '#ff6b6b'); TAG2 = mk('AFTER', '#5ee0a0'); } };
+  DT.proof = function(t, t0, o){ if (!WAS) return 0; o = o || {}; var b = WAS._b, fl = o.flash || .5, sx = o.x == null ? 44 : o.x, sy = o.y == null ? b.y + b.h + 26 : o.y, sc = o.s || .36, fs = o.fs || 1, fx = o.fx || 0, fy = o.fy || 0;   // fs/fx/fy: the flash can start smaller and lower (all optional; default = over the whole design)
+    var on = P(t, t0, t0 + .07), k = E.inOut3(P(t, t0 + fl, t0 + fl + .55)), sh = (1 - P(t, t0, t0 + .25)) * 4 * (t >= t0 ? 1 : 0);
+    WAS.style.opacity = on.toFixed(3); WAS.style.filter = 'grayscale(' + (.5 * k).toFixed(3) + ') brightness(' + (1 - .14 * k).toFixed(3) + ')';
+    WAS.style.transform = 'translate(' + (mix(fx, sx - b.x, k) + Math.sin(t * 70) * sh).toFixed(2) + 'px,' + mix(fy, sy - b.y, k).toFixed(2) + 'px) rotate(' + (-5 * k).toFixed(2) + 'deg) scale(' + mix(fs, sc, k).toFixed(4) + ')';
+    var bx = mix(b.x + 14 + fx, o.tx == null ? sx + b.w * sc + 10 : o.tx, k), by = mix(b.y + fy + b.h * fs - 18, o.ty == null ? sy + 10 : o.ty, k);   // the tags sit on the design's lower edge: the chips own its top edge
+    TAG.style.opacity = on.toFixed(3); TAG.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px) scale(' + (1 + .5 * (1 - E.out3(P(t, t0, t0 + .3)))).toFixed(3) + ')';
+    var a = E.back(P(t, t0 + fl + .1, t0 + fl + .5), 2.2); TAG2.style.opacity = cl(a * 3).toFixed(3); TAG2.style.transform = 'translate(' + (b.x + b.w - 96).toFixed(1) + 'px,' + (b.y + b.h - 18).toFixed(1) + 'px) scale(' + (.6 + .4 * a).toFixed(3) + ')';
+    return k; };
+  DT.S.flip = function(t, fl){ fl = fl || .5; KM.cue({ t: t, k: 'rustle', d: .12, g: .14, x: 270 }); KM.cue({ t: t + .02, k: 'snap', g: .16, x: 200 }); KM.cue({ t: t + fl, k: 'rustle', d: .14, g: .12, x: 270 }); KM.cue({ t: t + fl + .05, k: 'swish', d: .4, g: .14, x: 160, r: .3 }); KM.cue({ t: t + fl + .5, k: 'click', g: .1, x: 120 }); };
+  // (the zoom is anchored on the design's top edge, so the design grows down into the stage and never up into the words; slow enough to be a move, not a jump)
+  DT.close = function(CAM, t0, z, top){ z = z || 1.1; top = top == null ? 396 : top; return CAM.pushIn(t0 - .9, .8, 270, top + (480 - top) / z, z).pull(t0 + .7, .7, 270, 490, 1); };
+})();
+
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#ff8a5a', '#7aa2ff');
-  var TEXT = "Stop writing in all caps. It's hard to read. Turns out, lowercase words have shapes. Fix one: sentence case. Fix two: caps for short labels. Fix three: space out those caps. Calm, and easy to read.";
-  var DUR = 16, BX = 66, BY = 396, V, PH, A = {}, CAM, NS = 'http://www.w3.org/2000/svg';
+  // spoken sentences with breaths (rules-c3.md V1-V3); the before is the everyday draft: a sale flyer set entirely in capitals (B1)
+  var TEXT = "Stop writing in all caps. It's hard to read. Turns out, lowercase words have shapes. First, use sentence case. Next, keep caps for short labels. Then space those caps out. Now it feels calm, and easy to read.";
+  var DUR = 18, BX = 66, BY = 396, V, PH, A = {}, CAM, NS = 'http://www.w3.org/2000/svg';
   // every line starts in caps; the paragraph turns to sentence case (fix 1), the heading too (fix 2, caps stay only on the short tag), the tag gets letterspacing (fix 3)
   var TXT = { tag: ['THIS WEEKEND ONLY', 'THIS WEEKEND ONLY'], hd: ['WINTER SALE AT MOSS & THREAD', 'Winter sale at Moss & Thread'],
     pa: ['EVERYTHING IN THE SHOP IS HALF PRICE. COME EARLY FOR THE BEST PICKS. OPEN TEN TILL SIX.', 'Everything in the shop is half price. Come early for the best picks. Open ten till six.'] };
@@ -769,8 +950,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
-    A.hook = at('It\'s') - .1; A.hard = at('hard'); A.turns = at('Turns'); A.shapes = at('shapes'); A.f1 = at('Fix'); A.sent = at('sentence'); A.f2 = at('Fix', 2); A.labels = at('labels'); A.f3 = at('Fix', 3); A.space = at('space');
-    A.calm = at('Calm'); A.easy = at('easy'); A.end = Math.min(DUR - .2, V.end + .8); A.e1 = Math.min(DUR - 1.8, A.easy + 1); A.e2 = Math.min(DUR - .8, A.easy + 2);
+    A.hook = at('It\'s') - .1; A.hard = at('hard'); A.turns = at('Turns'); A.shapes = at('shapes'); A.f1 = at('First'); A.sent = at('sentence'); A.f2 = at('Next'); A.labels = at('labels'); A.f3 = at('Then'); A.space = at('space');
+    A.calm = at('Now'); A.easy = at('easy'); A.read = at('read', 2); A.proof = A.read + .6; A.e1 = A.proof + 1.0; A.e2 = A.e1 + .8; A.end = Math.min(DUR - .2, A.e2 + 1.2);
     A.fl1 = A.sent; A.fl2 = A.f2 + .5;
     window.COVER = .6;
     var S = DT.S; S.sting(0); [.35, .65, .95].forEach(function(t0, i){ S.land(t0 + .05, 270, i + 1); KM.cue({ t: t0, k: 'tick', g: .08, p: i, x: 270, synth: true }); }); S.whoosh(0, 270, .4);
@@ -778,12 +959,17 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.rise(A.f1 - .4, .45); S.swap(A.fl1, 1.1, 270, 14); A.d1 = A.fl1 + 1.2; S.done(A.d1, 270, 0);
     S.rise(A.f2 - .1, .4); S.swap(A.fl2, .7, 270, 9); S.snap(A.labels, 150, 2); A.d2 = A.labels + .5; S.done(A.d2, 200, 2);
     S.rise(A.f3 - .1, .4); S.drag(A.space, .5, 150, 300); A.d3 = A.space + .6; S.done(A.d3, 200, 4);
-    S.reveal(A.easy); S.land(A.e1, 330, 5); S.done(A.e2, 270, 6);
+    S.reveal(A.calm); S.flip(A.proof, .5); S.land(A.e1, 330, 5); S.done(A.e2, 270, 6);
+    var TK = function(t, p){ KREF.tick(t, { p: p, x: 270 }); };
+    [A.hard, A.shapes, A.sent, A.labels, A.space, A.easy].forEach(function(t0, i){ TK(t0 + .12, 3 + i); });
+    // the reading light: one word after another, every 0.32 s, stuttering on the caps and running smooth once they are fixed (small actions inside the flyer)
+    A.RL = []; for (var rt = A.turns + .2, q = 0; rt < A.read - .1; rt += .32, q++) { A.RL.push([rt, q]); TK(rt, q % 4 * 2); }
     CAM = KM.rig({ x: 270, y: 490, z: 1.06, drift: 1 }).pull(0, .55, 270, 490, 1);
-    [A.d1, A.d2, A.d3].forEach(function(d){ CAM.pushIn(d - .12, .28, 270, 490, 1.06).pull(d + .55, .6, 270, 490, 1); });
+    [A.d1, A.d2, A.d3].forEach(function(d){ DT.close(CAM, d, 1.08, BY); });
     window.ALIGN = [{ at: A.end - .05, sel: '#tag .w:first-child, #hd .w:first-child, #pa .w:first-child', edge: 'left', why: 'tag, heading and text on one edge' }];
     window.HOLDS = [[A.end, DUR]];
-    KM.publish(DT.score(A.calm, A.f1));
+    var SCORE = DT.score(A.calm, A.f1); SCORE.bed.gain = .24; KM.publish(SCORE);
+    window.TRANSITIONS = [[A.proof - .1, A.proof + .2, 'before flashes back']];
   }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var c = CAM.apply($('world'), t, null); KM.lights(t, c);
@@ -796,34 +982,39 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the word shapes: red flat boxes on the caps, turning into green skylines as the letters drop to lowercase
     var so = P(t, A.turns + .2, A.turns + .5) * (1 - P(t, A.d1 + .4, A.d1 + .8)); shapes(t, so * .55, t < A.fl1 + .55 ? '#ff5f5f' : '#2fb37a');
     DT.mood(t, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5)));
+    var mk = Math.min(1, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5))); $('ctx').style.filter = 'grayscale(' + (.2 * (1 - mk)).toFixed(3) + ') brightness(' + (.8 + .2 * mk).toFixed(3) + ') saturate(1)';
     DT.sweep(t, [A.d1, A.d2, A.d3, A.easy]);
     DT.hook(t, '<i>Stop</i> <i>writing</i> <i>in</i> <em><i>all</i> <i>caps.</i></em>', A.hook);
     var ro = 1 - P(t, A.turns - .3, A.turns);
     [[.35, { x: BX + 22, y: BY + 52, w: 364, h: 72, r: 12 }, 'ALL CAPS', BX + 24, BY + 318], [.65, { x: BX + 22, y: BY + 142, w: 364, h: 138, r: 14 }, 'A WALL', BX + 150, BY + 318]].forEach(function(q, i){
       DT.box('ring' + i, q[1], P(t, q[0], q[0] + .3) * ro, '#ff5f5f'); DT.chip('rl' + i, q[2], q[3], q[4], P(t, q[0] + .1, q[0] + .35) * ro, 'r sm'); });
-    DT.chip('hard', 'HARD <b>TO READ</b>', 300, 396, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
-    DT.chip('shp', 'CAPS = <b>FLAT BOXES</b>', 120, 396, P(t, A.shapes - .3, A.shapes) - P(t, A.f1 - .2, A.f1 + .1));
-    DT.chip('c1', 'SENTENCE <b>CASE</b>', 120, 396, P(t, A.sent, A.sent + .3) - P(t, A.f2 - .1, A.f2 + .2));
+    DT.chip('hard', 'HARD <b>TO READ</b>', 300, 352, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
+    DT.chip('shp', 'CAPS = <b>FLAT BOXES</b>', 120, 352, P(t, A.shapes - .3, A.shapes) - P(t, A.f1 - .2, A.f1 + .1));
+    DT.chip('c1', 'SENTENCE <b>CASE</b>', 120, 352, P(t, A.sent, A.sent + .3) - P(t, A.f2 - .1, A.f2 + .2));
     DT.sel('s2', { x: BX + 14, y: BY + 18, w: tg.offsetWidth + 22, h: 36 }, P(t, A.labels - .2, A.labels + .1) * (1 - P(t, A.d2 + .2, A.d2 + .5)));
-    DT.chip('c2', 'CAPS · <b>SHORT LABELS</b>', 200, 396, P(t, A.labels, A.labels + .3) - P(t, A.f3 - .1, A.f3 + .2));
+    DT.chip('c2', 'CAPS · <b>SHORT LABELS</b>', 200, 352, P(t, A.labels, A.labels + .3) - P(t, A.f3 - .1, A.f3 + .2));
     DT.hmeasure('ls', BX + 20, BX + 20 + tg.offsetWidth, BY + 16, P(t, A.space, A.space + .3) * (1 - P(t, A.calm - .2, A.calm + .1)), 'SPACED');
-    DT.chip('c3', 'SPACE OUT · <b>CAPS</b>', 200, 396, P(t, A.space + .1, A.space + .4) - P(t, A.calm - .2, A.calm + .1));
+    DT.chip('c3', 'SPACE OUT · <b>CAPS</b>', 200, 352, P(t, A.space + .1, A.space + .4) - P(t, A.calm - .2, A.calm + .1));
     [[A.d1, BX + 200, BY + 200], [A.d2, BX + 200, BY + 90], [A.d3, BX + 120, BY + 36]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#ffb35a'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
     $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(255,179,90,.55)';
-    DT.chip('win', 'CALM · <b>EASY TO READ</b>', 150, 396, P(t, A.easy - .2, A.easy + .1) - P(t, A.e2 - .2, A.e2 + .1), 'g'); DT.chip('win2', 'SAME WORDS · <b>NO SHOUTING</b>', 120, 396, P(t, A.e2, A.e2 + .3), 'g');
+    DT.chip('win', 'CALM · <b>EASY TO READ</b>', 150, 352, P(t, A.easy - .2, A.easy + .1) - P(t, A.proof - .2, A.proof - .05), 'g'); DT.chip('win2', 'SAME WORDS · <b>NO SHOUTING</b>', 120, 352, P(t, A.e2, A.e2 + .3), 'g');
     if (t >= A.e1) L.hd.forEach(function(c, i){ var u = P(t, A.e1 + i * .03, A.e1 + i * .03 + .35); if (u > 0 && u < 1) { c.style.transform = 'translateY(' + (-10 * Math.sin(Math.PI * u)).toFixed(2) + 'px)'; c.style.color = '#2fb37a'; } else c.style.color = ''; });
     var sp = E.back(P(t, A.e1, A.e1 + .4), 2); $('scarf').style.boxShadow = '0 6px 12px rgba(0,0,0,.18),0 0 0 ' + (4 * Math.sin(Math.PI * P(t, A.e1, A.e1 + .5))).toFixed(1) + 'px rgba(94,224,160,.7)';
     DT.burst('b3', BX + 320, BY + 320, t, A.e1, '#5ee0a0');
     DT.box('ok', { x: BX + 18, y: BY + 50, w: 372, h: 230, r: 14 }, P(t, A.e2, A.e2 + .5), '#5ee0a0');
+    var ri = -1; (A.RL || []).forEach(function(r){ if (t >= r[0]) ri = r[1]; });
+    var words = [].slice.call(document.querySelectorAll('#tag .w, #hd .w, #pa .w'));
+    words.forEach(function(w, i){ var on = ri >= 0 && i === ri % words.length && t < A.read; w.style.background = on ? 'rgba(255,179,90,.45)' : 'transparent'; w.style.borderRadius = '4px'; });
+    DT.proof(t, A.proof, { flash: .5, x: 78, y: 652, s: .30, tx: 100, ty: 638 });
     DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.calm, end: 1, sym: '✓', label: 'CALM' }]);
     DT.title(t, [{ t: A.hook, html: 'Why does it <em>shout</em>?' }, { t: A.f1, html: 'Fix 1 · <em>sentence case</em>' }, { t: A.f2, html: 'Fix 2 · <em>short labels</em>' }, { t: A.f3, html: 'Fix 3 · <em>space caps</em>' }, { t: A.calm, html: 'Calm. <em>Easy.</em>' }]);
-    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), A.end, function(w){ return /^(hard|lowercase|shapes|sentence|case|labels|space|caps|easy)/i.test(w) ? 'var(--amb)' : null; });
+    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), Math.min(A.end, V.end + .8), function(w){ return /^(hard|lowercase|shapes|sentence|case|labels|space|caps|easy)/i.test(w) ? 'var(--amb)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
   Promise.all(["700 22px 'Space Grotesk'", "500 22px 'Space Grotesk'", "700 29px 'Space Grotesk'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
-    .then(function(){ ['tag', 'hd', 'pa'].forEach(build); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+      .then(function(){ ['tag', 'hd', 'pa'].forEach(build); anchors(); seek(1.2); DT.keep($('board')); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 </script>
 </body>

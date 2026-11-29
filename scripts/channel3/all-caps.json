@@ -2,7 +2,8 @@
  "name": "showreel-c3-all-caps",
  "seek": "scripts/channel3/all-caps.html",
  "engine": "design",
- "dur": 16,
+ "dt": 2,
+ "dur": 18,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -10,9 +11,17 @@
  "vignette": false,
  "cover": 0.6,
  "voice": {
-  "text": "Stop writing in all caps. It's hard to read. Turns out, lowercase words have shapes. Fix one: sentence case. Fix two: caps for short labels. Fix three: space out those caps. Calm, and easy to read.",
+  "text": "Stop writing in all caps. It's hard to read. Turns out, lowercase words have shapes. First, use sentence case. Next, keep caps for short labels. Then space those caps out. Now it feels calm, and easy to read.",
   "voice": "af_heart",
-  "speed": 1
+  "speed": 1,
+  "gap": [
+   0.3,
+   0.35,
+   0.3,
+   0.3,
+   0.3,
+   0.4
+  ]
  },
  "experiment": {
   "id": "c3-design-series",
@@ -64,6 +73,27 @@
    400,
    474,
    764
+  ],
+  "textclear_ok": [
+   [
+    0,
+    1.6,
+    "the red rings and their labels point at the all-caps lines on purpose"
+   ],
+   [
+    1.5,
+    15.5,
+    "the reading light, the word-shape boxes, the selection box and the spacing measure sit on the flyer's own words while they change; that contact is the lesson"
+   ],
+   [
+    15.5,
+    18,
+    "the BEFORE flash covers the flyer for half a second, then a miniature of the before flyer lies at its lower left with its tags; its tiny words are part of that picture"
+   ]
   ]
+ },
+ "before": {
+  "mistake": "a whole flyer set in capital letters, so every word is a flat block of the same height",
+  "source": "https://practicaltypography.com/all-caps.html"
  }
 }
