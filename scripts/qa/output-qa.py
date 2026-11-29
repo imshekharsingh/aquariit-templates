@@ -343,8 +343,10 @@ def sound_checks(mp4, logs):
     if 'synthesized' in s: line('SOUND', 'FAIL', s[:220])
     else:
         d = det[-1].strip() if det else 'SOUND DETAIL: not printed'
-        m = re.search(r'(\d+) of (\d+)', d); pct = 100 * int(m.group(1)) / max(1, int(m.group(2))) if m else None
-        line('SOUND', 'FAIL' if (pct is not None and pct < 80) else 'PASS', f'{s[:120]} | {d[:120]}')
+        m = re.search(r'DENSITY max (\d+) in 1 s', d); mx = int(m.group(1)) if m else None
+        # calm mix (owner, 29 Nov 2026): no sound is required for every moving element; too many onsets close together (over 4 in 1 s) or a log FAIL fails
+        bad = (mx is not None and mx > 4) or d.rstrip().endswith('FAIL') or 'FAIL (' in d
+        line('SOUND', 'FAIL' if bad else 'PASS', f'{s[:120]} | {d[:170]}')
 
 
 def colour_checks(F, fps, cover):

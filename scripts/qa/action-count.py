@@ -7,7 +7,7 @@ Used on references and on our own reels the same way, so "more actions" becomes 
   python3 scripts/qa/action-count.py <video> [label]
 
 Method (10 fps, 135x240 grey, a 9x16 grid of 15 px cells):
-- a cell is active when over 15 % of its pixels changed by more than 12 levels since the last frame;
+- a cell is active when over 15 % of its pixels changed by more than 12 levels since the last frame, OR (29 Nov 2026) over 6 % changed by more than 80 levels, so a pop, a pulse or a pip filling of a few cells with real contrast counts;
 - a hard cut (mean change over 40 and over 4x the running median) is counted and skipped;
 - a camera move = over 45 % of the cells active: counted as camera time, not as actions;
 - otherwise active cells are grouped into regions (4-neighbour); a region is an ACTION ONSET when none of its cells
@@ -25,6 +25,14 @@ import subprocess, sys, json
 import numpy as np
 
 W, H, FPS, C = 135, 240, 10, 15
+CELL_FRAC = 0.15   # share of a cell's pixels that must change by over 12 levels
+SMALL_FRAC, SMALL_LEVEL = 0.06, 80   # 29 Nov 2026: or 6 % of a cell over 80 levels (a pop, pulse or pip with real contrast; a pan's texture residue stays out, ref-lab-test.py)
+
+
+def active_cells(d, gy, gx, c):
+    """Active cells of a frame difference d: over CELL_FRAC of a cell's pixels moved over 12 levels, or over SMALL_FRAC moved over SMALL_LEVEL."""
+    d = d[:gy * c, :gx * c]
+    return ((d > 12).reshape(gy, c, gx, c).mean(axis=(1, 3)) > CELL_FRAC) | ((d > SMALL_LEVEL).reshape(gy, c, gx, c).mean(axis=(1, 3)) > SMALL_FRAC)
 GX, GY = W // C, H // C   # 9 x 16
 
 
@@ -117,7 +125,7 @@ def count(path, label, crop=None):
         d = np.abs(f - prev); prev = f; m = float(d.mean())
         base = float(np.median(med[-30:])) if med else m
         med.append(m)
-        cell = (d[:GY * C, :GX * C] > 12).reshape(GY, C, GX, C).mean(axis=(1, 3)) > 0.15
+        cell = active_cells(d, GY, GX, C)
         o = op = 0; mv = mp = 0
         if m > 40 and m > 4 * max(base, 1):
             cuts += 1; cell = np.zeros_like(cell)
