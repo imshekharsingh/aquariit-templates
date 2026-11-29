@@ -29,4 +29,4 @@ NOT CLOSED, said plainly: the moving caption highlight (KREF.caption "phrase" is
 8. Rewatch moment: about 9.5-10.5 s, pink: the page's eight blue controls turn pink in a wave from the Save pill's row down to the bar while OFF-BRAND 4 turns into ON BRAND 4 and OFF-BRAND 0 | Why: the whole page lands in one second; the viewer wants to see the wave again and then the other two colours.
 9. Payoff: the last 3 s hold the page in orange with the code card showing accent-color: #ff9f43; and three colour dots, every control pulsing once at "every control" and the checkbox, radio, slider and bar still moving | Why: the viewer takes away the one line and its proof (saves), with the page alive to the last frame.
 
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (session_01YGjqKJiwY6ShxEnDipnp2C, 2026-11-30): Fresh frames at 9.4-10.5 s show OFF-BRAND counting 4, 3, 2, 1, 0 in step with ON BRAND 0 to 4, each tile turning green only at the end; the pink, violet and orange waves read clearly at phone size, the keyword and the code line are clean, and nothing is cut or overlapping.
