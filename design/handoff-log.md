@@ -1610,6 +1610,9 @@ Format (at most 6 lines):
 - Done: judged the real render (contact sheet, key strips, item 13 numbers, run 46230328904 lab lines). All five reference-10 patterns present (report card only partly: held about 0.8 s). Lab gaps: 1 partly (still share 0.24), 2 partly (1.38 at once), 3 closed (effects +2.9 dB). FLICKER times read as planned stage changes; PACE FAIL waived (recogniser split "enterkeyhint"). STOP 7.5, REWATCH 7, PREMIUM 7.5 / 7 / 7.5, GOLD matches.
 - Left: post showreel-53-formfixes at 19:00 IST instead of the backup; next web reel takes the UPGRADES (longer report hold, sound earlier).
 
+## 2026-11-29 · claude/hz1100-critic3 · Reviewer verdict on tech showreel-tech-hz1100 last render: READY
+- Done: judged from the real-MP4 lab sheets and strips (Owner answers run 46232010494) and Output QA PASS: STOP 8, REWATCH 7, PREMIUM 7.5 / 7.5 / 7, GOLD matches, all six ref 18/19 patterns on screen; the Lab v2 aims stay open (5 gaps 1.4-2.0 s, effects -5.0 dB, sound +69 ms late) and another scene render would not move them; lab line under Lab v2 in design/references.md.
+- Left: the owner posts at 20:30 IST. Tooling for the helper queue: a per-reel detail level in scripts/showreel/detail.py (TARGET_DB -13 ignores scene gains) and sample attack trimming for sync.
 ## 2026-11-29 · claude/web-swap-formfixes · Web rework done: showreel-53-formfixes takes the 19:00 slot, backup hidden
 - Done: owner rework (reference-first, new fixes only) built, outside stills check approved (4 fixes applied), render 1 (Output QA PASS but PACE, a recogniser artefact the reviewer waived), reviewer READY and better than the backup; captions swap (showreel-51-fieldsize hidden, showreel-53-formfixes 19:00); the three web lab result lines under Lab v2 in design/references.md.
 - Left: the owner posts at 19:00 IST; next web reel takes the upgrades in design/todo.md and the reviewer's optional list.
