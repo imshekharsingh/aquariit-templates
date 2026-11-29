@@ -33,3 +33,4 @@ Deliberate differences from gold, for the critic: (a) a list of five stages on o
 16. Continuity: PASS: FLOW: continuity 67% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 48 of 48 animated elements have a cue (100%): ok
+PREFLIGHT-ALL: PASS d2c6822d (showreel-53-formfixes, 27 s)
