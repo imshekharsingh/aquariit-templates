@@ -1644,3 +1644,18 @@ Format (at most 6 lines):
 - Done: render 9 (run 46300681401, on the branch): the reviewer's six items, with dissolves (0.3 s) instead of blur-only or the dark dip (blur-only jumped about 154 at the 7.9 and 12.3 s cuts locally, the dip pulsed); seven cuts, two pushes; plain TOOLS label; New shot pulled back, cable plugged by 16.4 s; title set once; cards whole; payoff beats. Output QA all PASS except FLICKER 12.33 s (6.9). Study run 46305738418: 2.05 / 1.37 / longest gap 2.5 s. Reviewer session_01YGjqKJbhigL3cMLn7F8pw6.
 - Lesson: a dissolve (draw the old shot, copy the canvas, fade it over the new one) is the cut hand-off that passes the flicker check without a dark pulse; it costs counted actions (2.53 to 2.05), so for a cut-based reel count actions in the beats inside the shots, not in the transitions.
 - Left: the reviewer verdict and the owner's call to freeze v7 as the kit; no render 10.
+
+## 2026-11-30 · claude/tech-reel-30nov · Tech reel showreel-tech-wifi-rtt built (evergreen, Wi-Fi ranging)
+- Done: topic T30-1 (Android Wi-Fi RTT, facts from developer.android.com read 30 Nov), scene and config in scripts/explainer/tech-wifi-rtt.*, direction card, review file, captions entry (postOn 30 Nov 20:30), pick-log and topic-bank lines; local preflight passes except the outside stills check.
+- Left: outside stills check, one render, Output QA, the reviewer session, the real-MP4 lab line in design/references.md.
+## 2026-11-30 · claude/refs-23-24-study · Refs 23 and 24 studied (lab run 46323546142; ref 24 a screenshot, looked at)
+- Done: ref 23 (43 s step-by-step tutorial recording) measured with the lab and read on the sheets and strips: pattern card, scorecard against Turns Out card-margins, coverage card, take / do-not-take in design/references.md; ref 24 (Turns Out screenshot, the lab fails on stills) measured by hand on the preview: dead top 160 px, spoken line touching the pill; the fix is rule P3 in design/rules-c3.md. Kit pieces KREF.stepScene and DT.lanes and three reviewer questions (design/critic.md "Step scenes and top margin") in design/todo.md.
+- Left: build the two kit pieces (helper queue); the lab should accept image references without failing (KeyError: duration, scripts/qa/ref-lab.py); the Turns Out 14:00 builder reads rule P3 and applies the fix today.
+## 2026-11-30 · claude/audit-30nov · audit actions applied
+- Done: PROMOTE numbers added to design/rules-web.md (details-format, dynamic-fix), rules-tech.md (kit-engine, myth-verdict with the small-base caveat), rules-c3.md (c3-journey, plus the design-series rule S1 checked against captions.json); DROP lines for web-comment-ask, web-touch-bug and c3-guess in design/playbook.md; one Results log line in design/experiments.md.
+- Lesson: most of these promotions were already rules; the audit keeps reprinting them, so the numbers now sit in the rules and the audit lines can be read as already done.
+- Left: nothing.
+## 2026-11-30 · claude/stills-check-wifi-rtt-30nov · stills check, tech wifi-rtt
+- Done: outside stills check of showreel-tech-wifi-rtt: REDO line written at the end of its direction card (step 4 voice vs card, YOU ARE HERE on the circles, "typically" in voice line 6, 23 px chips, TIME is 84 px at 1080 not 168).
+- Lesson: the build branch was merged before the stills check landed; the check goes on its own branch.
+- Left: the builder applies the five fixes before the render.
