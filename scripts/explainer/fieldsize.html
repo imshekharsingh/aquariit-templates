@@ -30,7 +30,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #dts{position:absolute;left:34px;top:550px;width:66px;height:30px;border-radius:15px 15px 15px 5px;background:#33303a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:0;transform-origin:0 100%}
 #dts i{position:absolute;top:11px;width:8px;height:8px;border-radius:50%;background:#cfcad8}
 #cl{position:absolute;left:34px;top:414px;font:500 16px/20px var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
-#cn{position:absolute;right:78px;top:402px;font:800 66px/62px var(--f);letter-spacing:-.04em;white-space:nowrap;transform-origin:100% 60%;font-variant-numeric:tabular-nums}
+#cn,#cn2{position:absolute;right:78px;top:402px;font:800 66px/62px var(--f);letter-spacing:-.04em;white-space:nowrap;transform-origin:100% 60%;font-variant-numeric:tabular-nums}
 #tg{position:absolute;right:70px;padding:4px 14px;border-radius:999px;font:500 18px/22px var(--m);letter-spacing:.01em;color:var(--acc);background:rgba(88,208,245,.14);box-shadow:inset 0 0 0 1.5px var(--ring);opacity:0;white-space:nowrap}
 /* screen space: the label row, the hook, the rule picture, the code card, the subtitles */
 #lbl{left:34px;top:130px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
@@ -754,7 +754,7 @@ var KREF = (function(){
 /*kitref:end*/
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#58d0f5' });   // the black look (rules-web.md rule 19), a cyan accent: one accent a reel, a new one each time
   [['--soft', 'rgba(88,208,245,.16)'], ['--ring', 'rgba(88,208,245,.55)'], ['--on', '#03151c']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Why can't you see your text? The box is stuck at two lines, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.", DUR = 12, HOOK_N = 6, FIX_S = 2;
+  var TEXT = "Why can't you see your text? The box never grows, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.", DUR = 12, HOOK_N = 6, FIX_S = 2;
   var CODE = '<span class="big">FIELD-SIZING</span>\n<span class="dim">textarea {</span>\n<b>  field-sizing: content;</b>\n<span class="dim">}  <span style="font-size:15px">/* Chrome 123, Safari 26.2, Firefox 152 */</span></span>';
   var LINES = ['Running late, start without', 'me! Grab the window table and', 'order the big pizza. Tell Sam', "I owe him a coffee. I'll be", 'there in ten minutes, or', 'fifteen if the bus is slow.'];
   var CPS = 15, BOT = 790, PADV = 14, LH = 35, V, PH, A = {}, CAM, T = {}, TB = [], TS = [], EL = {}, STEP = [];
@@ -779,7 +779,7 @@ var KREF = (function(){
     // the scene: two light pools (warm = broken, cool = fixed), the thread, the count, the composer with its lines
     EL.pw = mkEl('div', 'pool', $('sp'), 'background:radial-gradient(closest-side,rgba(255,128,48,.85),rgba(255,128,48,.3) 55%,rgba(255,128,48,0) 100%)');
     EL.pc = mkEl('div', 'pool', $('sp'), 'background:radial-gradient(closest-side,rgba(32,200,236,.85),rgba(32,200,236,.3) 55%,rgba(32,200,236,0) 100%)');
-    EL.cl = mkEl('div', '', $('sp')); EL.cl.id = 'cl'; EL.cl.innerHTML = 'LINES<br>HIDDEN'; EL.cn = mkEl('div', '', $('sp')); EL.cn.id = 'cn';
+    EL.cl = mkEl('div', '', $('sp')); EL.cl.id = 'cl'; EL.cl.innerHTML = 'LINES<br>HIDDEN'; EL.cn = mkEl('div', '', $('sp')); EL.cn.id = 'cn'; EL.cn2 = mkEl('div', '', $('sp')); EL.cn2.id = 'cn2';
     EL.b1 = mkEl('div', 'bub', $('sp'), 'top:468px'); EL.b1.textContent = 'Where are you?'; EL.b2 = mkEl('div', 'bub', $('sp'), 'top:510px'); EL.b2.textContent = 'Food is here!';
     EL.dts = mkEl('div', '', $('sp')); EL.dts.id = 'dts'; EL.dd = [0, 1, 2].map(function(k){ return mkEl('i', '', EL.dts, 'left:' + (15 + k * 15) + 'px'); });
     EL.rip = mkEl('div', '', $('sp')); EL.rip.id = 'rip';
@@ -821,7 +821,7 @@ var KREF = (function(){
     // the send button sits at the card's bottom right; it turns to a check at the end
     var sk = E.back(P(t, A.sent, A.sent + .3), 1.8), press = E.out3(P(t, A.sent - .12, A.sent)) * (1 - E.out3(P(t, A.sent, A.sent + .2)));
     EL.snd.style.top = (top + h - 14 - 48).toFixed(2) + 'px'; EL.snd.style.background = mixC(mixC(SNDW, SNDC, 1 - warm).match(/\d+/g).map(Number), [88, 208, 245], 0); EL.snd.style.background = mixC(SNDW, SNDC, Math.max(1 - warm, E.out3(P(t, A.sent, A.sent + .3))));
-    EL.snd.style.transform = 'scale(' + (1 - .1 * press + .12 * Math.max(0, sk - 1) + .0).toFixed(4) + ')'; var snd = t >= A.sent + .12 ? '✓' : '↑'; if (EL.snd.__v !== snd) { EL.snd.textContent = snd; EL.snd.__v = snd; }
+    EL.snd.style.transform = 'scale(' + (1 - .1 * press + .12 * Math.max(0, sk - 1) + .0).toFixed(4) + ')'; if (!EL.snd.__v) { EL.snd.innerHTML = '<span style="position:absolute;left:0;right:0">↑</span><span style="position:absolute;left:0;right:0;opacity:0">✓</span>'; EL.snd.__v = 1; } var gk = P(t, A.sent + .06, A.sent + .26); EL.snd.children[0].style.opacity = (1 - gk).toFixed(3); EL.snd.children[1].style.opacity = gk.toFixed(3);
     // the lines
     var act = -1; for (j = 0; j < LINES.length; j++) if (t >= TS[j]) act = j;
     for (j = 0; j < LINES.length; j++) {
@@ -841,18 +841,18 @@ var KREF = (function(){
     // two rings leave the send button as the check lands (a small action each, with a tick)
     { var r1 = P(t, A.sent + .1, A.sent + .65), r2 = P(t, A.cp + .7, A.cp + 1.25), rk = r2 > 0 && r2 < 1 ? r2 : r1; EL.rip.style.top = EL.snd.style.top; EL.rip.style.opacity = (rk > 0 && rk < 1 ? .8 * (1 - E.out3(rk)) : 0).toFixed(3); EL.rip.style.transform = 'scale(' + (1 + 1.5 * E.out3(rk)).toFixed(3) + ')'; }
     // the friend's typing dots (4.1-5.3 s): three dots that bounce one after the other, so the thread is alive while the lines are pushed out
-    { var dk = E.back(P(t, 4.05, 4.35), 1.6) * (1 - E.out3(P(t, 5.0, 5.25))); EL.dts.style.opacity = cl(dk * 2).toFixed(3); EL.dts.style.transform = 'scale(' + mix(.6, 1, cl(dk)).toFixed(3) + ')';
+    { var dk = E.out3(P(t, 4.05, 4.4)) * (1 - E.out3(P(t, 5.0, 5.25))); EL.dts.style.opacity = dk.toFixed(3); EL.dts.style.transform = 'scale(' + mix(.6, 1, cl(dk)).toFixed(3) + ')';
       EL.dd.forEach(function(d, k){ d.style.transform = 'translateY(' + (-5 * Math.max(0, Math.sin(6.2832 * (t / .85 - k * .2)))).toFixed(2) + 'px)'; }); }
     // the count: lines hidden (red, steps up on each push), 0 and cyan once the box grows; it pops on each change
-    var hidden = (t >= A.fixAt + .2) ? 0 : Math.max(0, started(t) - 2), last = -9; STEP.forEach(function(x){ if (t >= x) last = x; });
-    var pk = 1 + .3 * (1 - E.out3(P(t, last, last + .3))) * (last > 0 ? 1 : 0);
-    var cs2 = String(hidden); if (EL.cn.__v !== cs2) { EL.cn.textContent = cs2; EL.cn.__v = cs2; } EL.cn.style.color = hidden ? 'var(--red)' : 'var(--acc)'; EL.cn.style.transform = 'scale(' + pk.toFixed(3) + ')';
+    var hv = function(x){ return x >= A.fixAt + .2 ? 0 : Math.max(0, started(x) - 2); }, hidden = hv(t), last = -9; STEP.forEach(function(x){ if (t >= x) last = x; });
+    var pk = 1 + .3 * (1 - E.out3(P(t, last, last + .3))) * (last > 0 ? 1 : 0), ck = last > 0 ? P(t, last, last + .18) : 1, pv = last > 0 ? hv(last - .001) : hidden;   // the count cross-fades from the old digit to the new one (no one-frame swap)
+    [[EL.cn, hidden, ck], [EL.cn2, pv, 1 - ck]].forEach(function(q){ var cs2 = String(q[1]); if (q[0].__v !== cs2) { q[0].textContent = cs2; q[0].__v = cs2; } q[0].style.color = q[1] ? 'var(--red)' : 'var(--acc)'; q[0].style.opacity = q[2].toFixed(3); q[0].style.transform = 'scale(' + pk.toFixed(3) + ')'; });
     EL.cl.style.color = hidden ? 'var(--dim)' : 'var(--acc)';
     // the pools: warm light behind the broken box, cool light behind the fixed one
     EL.pw.style.opacity = (.8 * warm).toFixed(3); EL.pc.style.opacity = (.85 * (1 - warm)).toFixed(3);
     // the tag lands on the box's top edge when it grows; a small push in on the box as it grows
     var tp2 = P(t, A.fixAt + .35, A.fixAt + .65); EL.tg.style.top = (top - 36).toFixed(2) + 'px'; EL.tg.style.opacity = cl(tp2 * 3).toFixed(3); EL.tg.style.transform = 'scale(' + mix(.6, 1, E.back(tp2, 2)).toFixed(3) + ')';
-    var bmp = function(x){ return x < 0 || x > .2 ? 0 : x < .06 ? x / .06 : 1 - (x - .06) / .14; };
+    var bmp = function(x){ return x < 0 || x > .36 ? 0 : x < .1 ? x / .1 : 1 - (x - .1) / .26; };
     var push = 1 + .03 * E.inOut3(P(t, A.wideIn, A.wideIn + .8)) * (1 - E.inOut3(P(t, A.fix - .3, A.fix + .5))) + .04 * E.inOut3(P(t, A.fixAt, A.fixAt + .6));
     $('sp').style.transform = 'scale(' + (push + .035 * Math.max(bmp(t - A.cp), bmp(t - (A.cp + .55)), bmp(t - (A.cp + 1.1)))).toFixed(4) + ')';
     // the reaction words sit on the thread's right, between the label and the count
