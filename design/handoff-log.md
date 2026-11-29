@@ -1618,3 +1618,4 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/web-swap-formfixes · Web rework done: showreel-53-formfixes takes the 19:00 slot, backup hidden
 - Done: owner rework (reference-first, new fixes only) built, outside stills check approved (4 fixes applied), render 1 (Output QA PASS but PACE, a recogniser artefact the reviewer waived), reviewer READY and better than the backup; captions swap (showreel-51-fieldsize hidden, showreel-53-formfixes 19:00); the three web lab result lines under Lab v2 in design/references.md.
 - Left: the owner posts at 19:00 IST; next web reel takes the upgrades in design/todo.md and the reviewer's optional list.
+- Render 2 (run 46229106261, lab 46234026442): both fixes hold, no new overlap: CRITIC: READY. Left: posts 14:00 IST.
