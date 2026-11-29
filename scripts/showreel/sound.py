@@ -335,7 +335,8 @@ def main(cues_path, out_path, narration=None):
         with wave.open(narration) as w: v = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, w.getnchannels()).T / 32767
         put(vox, v[:2] if v.shape[0] > 1 else np.vstack([v, v]), 0)
     cues = C['cues'] if LEGACY else detail.merge(C['cues'])
-    dpeak = detail.level(cues, detail.speech_peaks(vox[:, :n])[2]); hits = []
+    raw = sum(1 for c in C['cues'] if c.get('k') in detail.KINDS)
+    dpeak = detail.level(cues, detail.speech_peaks(vox[:, :n])[2], fx_db=(C.get('mix') or {}).get('fx_db')); hits = []
     def _detail(s, k, g, t):   # a detail cue: shaped and set to its level on its own bus (the old routing: as is, on the effects bus at .75)
         if k not in detail.KINDS: return s
         if LEGACY: hits.append((t, .75 * float(np.abs(s).max()))); return s
@@ -343,6 +344,7 @@ def main(cues_path, out_path, narration=None):
     for c in cues:
         k, t, g, p = c['k'], float(c['t']), c.get('g', 1), c.get('p', 0)
         if t >= dur or k == 'voice': continue
+        if not LEGACY: t = detail.onset_lead(t)   # calm mix: every effect plays 20 ms before its cue (sound slightly before the picture)
         bus = sfx if LEGACY or k not in detail.KINDS else det
         if k in NEW_KINDS:   # sample 2 kinds: own seeded noise, stereo from x, room send r
             kw = {'r': _rng(t, k)}
@@ -370,7 +372,7 @@ def main(cues_path, out_path, narration=None):
         put(bus, s, t)
         if c.get('r'): put(wet, s * float(c['r']), t)
     sfx, vox, det = sfx[:, :n], vox[:, :n], det[:, :n]
-    line, ok = detail.gate(hits, vox)
+    line, ok = detail.gate(hits, vox, raw)
     print(line)
     samples.report()
     B = C.get('bed')
