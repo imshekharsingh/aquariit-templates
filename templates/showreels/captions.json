@@ -3448,7 +3448,7 @@
   "hidden": true
  },
  "showreel-52-threefixes": {
-  "postOn": "2026-11-29",
+  "postOn": "2026-12-21",
   "postAt": "19:00",
   "caption": "Why does your UI wiggle? 👆 Three one-line fixes for the jumps people notice on a phone.\n\n1) Numbers that shift as digits change: font-variant-numeric: tabular-nums; gives every digit the same width.\n\n2) A tab bar that jumps when the active tab turns bold: add a hidden bold copy to each tab, .tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden }, so a tab is always as wide as its bold self.\n\n3) A button that is shoved down when a photo loads: img { aspect-ratio: 16 / 9; } reserves the space before it arrives.\n\nSupport (MDN browser-compat-data): tabular-nums Chrome 52, Firefox 34, Safari 9.1; aspect-ratio Chrome 88, Firefox 89, Safari 15; attr() in content works everywhere. (Tabular figures need a font that has them.)\n\n💾 Save this list for your next UI review, and send it to whoever keeps shipping jumpy tabs.",
   "keywords": [
@@ -3469,7 +3469,7 @@
   ],
   "channel": "web",
   "concept": "a numbered list of three one-line fixes as three stacked live demos (a ticking score with proportional digits, a tab bar whose bold tab grows, a photo that shoves a button) all jumpy from frame 0 and fixed one by one on the spoken word, a total WIGGLE counter falling to 0, the proof frame still changing with zero shift",
-  "about": "29 Nov (owner rework, via Inputs): the web slot's format changes (ESCALATE two days running): a numbered fix list built from the wiggle family that earned the channel's best reach (numbers wiggle 107,848 reached, tabs 2,249) and the E7 list idea (470K saves); backup is showreel-51-fieldsize (hidden only after the reviewer says this one is better) | SUPERSEDED 29 Nov by showreel-53-formfixes (owner: reference-first, new fixes only); never rendered, hidden.",
+  "about": "29 Nov (owner rework, via Inputs): the web slot's format changes (ESCALATE two days running): a numbered fix list built from the wiggle family that earned the channel's best reach (numbers wiggle 107,848 reached, tabs 2,249) and the E7 list idea (470K saves); backup is showreel-51-fieldsize (hidden only after the reviewer says this one is better) | SUPERSEDED 29 Nov by showreel-53-formfixes (owner: reference-first, new fixes only); never rendered, hidden. | postOn moved to 2026-12-21 on 29 Nov so the hidden, never rendered reel is not on today's board (it was picked for the web card instead of showreel-53-formfixes).",
   "aiLabel": false,
   "experiment": {
    "id": "web-fix-list",
