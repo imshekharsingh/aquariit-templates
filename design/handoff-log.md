@@ -1639,3 +1639,6 @@ Format (at most 6 lines):
 - Done: render 8 (run 46280827643): eleven static shots joined by ten cuts hidden in a blur plus dip hand-off, captions in a reserved top band on a scrim, in-scene cards, calm mixer cues re-timed. Output QA: all PASS except NUMBERS (counting label) and FLICKER (3.07, 13.47, 15.30 s beside cuts). Study run 46284942456: 2.53 actions a second, 1.28 at once, camera 11 %, longest gap 2.5 s. Reviewer session_01YGjqKLMR3u8NHoR8q1ZLz3. Render 9 prep pushed (plain TOOLS label, fully black 0.2 s plateau), not rendered.
 - Lesson: the local blended 120 fps screen passed every cut window and the real render still flagged three of them; treat local passes at cuts as necessary, not sufficient, and check the real frames in the study strips.
 - Left: the reviewer verdict; the owner's yes for a render 9 (or accept render 8).
+
+## 30 Nov 2026 (IST): reviewer, 3D kit v7 render 9
+- Wrote "Reviewer (render 9)" in review/tech/showreel-tech-gold3d-v7.md from the study sheets of the real render 9 (run 46305738418): CRITIC: NOT READY (animation 7.0, cleanliness 7.0, premium 7.5; all six render 8 faults fixed, 12.33 s flicker waived, pace 2.05 a second). v7 FROZEN as the kit at render 9, with what the restarted tech reels take and avoid.

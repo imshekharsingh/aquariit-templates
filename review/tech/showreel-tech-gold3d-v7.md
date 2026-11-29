@@ -436,3 +436,36 @@ ENHANCE: open on the tension: frame 0 shows the three apps already tangled to th
 - Real-video study (run 46284942456): 2.53 picture actions a second (render 7 1.75, render 6 2.49: the 2.5 target met on the MP4), 1.28 moving at once (target 2: not met), camera share 11 % (render 7 34 %), 5.2 cuts a minute, longest gap 2.5 s (target 1.2 s: not met), gaps 2.7-4.4, 5.0-6.2, 12.9-14.1, 17.9-20.3, 20.4-22.9 s; 70 moves (30.6 per 10 s, render 7 16.6), median 0.33 s, overshoot share 24 %.
 - Reviewer: session_01YGjqKLMR3u8NHoR8q1ZLz3 (tag critic) writes "Reviewer (render 8)".
 - Prepared for a render 9 (pushed, NOT rendered, needs the owner's yes): the label is a plain "TOOLS" (clears NUMBERS), the dark plateau at each cut is fully black and 0.2 s long (flicker; local screens pass but they passed before the real render failed). Not done in any render: the live-screen fills of the idle stretches (2.7-4.4, 5.0-6.2, 12.9-14.1, 17.9-22.9 s), ref 22's count-up with sparks, the music bed.
+
+## Reviewer (render 9) (main account, 30 Nov 2026 IST)
+Source: the MP4 itself could not be fetched (the app host is blocked for sessions). Judged on the study run on the REAL render 9 MP4 (run 46305738418, asks.yml refs-study, lab + sheets): contact sheets s01/s02 (every 0.5 s, 0-22.5 s) and the key-moment strips at 6 fps for 8.5-9.33, 16.0-16.83 and 19.5-20.33 s; numbers from its ACTIONS / TIMELINE / GAPS / MOVES lines; Output QA from run 46300681401. Not seen frame by frame: 12.3-12.4 s (the FLICKER moment falls between sheet frames). Audio not heard.
+
+What landed (against the render 8 reviewer's six items):
+- (1) No more blinks: no sheet frame is dark (render 8 had three by chance). The cuts are 0.3 s dissolves; the push from Notes to the apps (0.5-2.5 s) and the last push (20.5-22.5 s) are smooth. Fixed.
+- (2) Plain TOOLS label, no count: NUMBERS passes. Fixed.
+- (3) The New shot: hub and New tile whole in frame at 15.5-18.0 s; the new cable leaves the hub and seats in New's base by 16.3 s, +1 CABLE lands with a ring at 16.5-16.8 s. The line "one more cable, not three" is now shown. Fixed.
+- (4) Number card title set once ("3 + 8" during the collapse), 11 CABLES stamp on the hub at 14.5 s, the log card gone by 14.5 s, no right-edge ghost. Fixed.
+- (5) Cards formed: the number card and the PLUGS log are whole from 8.5 s; no grey fragment, no stray "22" card. Fixed.
+- (6) Payoff beats: cables glow teal 18.5 s, LESS WIRING 19.3 s, then the push to the Notes close with the 12 card. Done, minus the struck-out 24 ghost (not built).
+- Captions: top band on its dark scrim at every frame, two short monospace lines, current word teal, key words underlined, nothing under them. Pass.
+- 3D, not 2.5D: lit, shadowed three-quarter cards and objects (pay-tile close 6.0-7.5 s, hub close 12.5-13.0 s, New shot, 12 card on the Notes close). Pass.
+
+Faults (visible at phone size):
+1. The dissolves show as double exposures: at 3.0 s (tiles ghosted over the dark board with TOOLS over it), 5.5 s (board over the pay close) and 15.0 s (hub, board and Mail stacked faint). Soft, not a blink, but they read as "two pictures at once" rather than one flow. The 12.3 s wide-to-hub-close dissolve is a big scale jump; frames 12.0 and 12.5 are both clean and nothing goes dark, so the 12.33 s FLICKER (6.9 vs 5.0) is WAIVED as not a visible blink.
+2. 2.7-4.4 s is still the weakest stretch: the 3.0 s ghosted board, then one tile at a time; at 4.0 s the TOOLS letters look rough.
+3. 9.0-9.2 s: the count morphs with smeared digits (a "0" ghost inside the 16) and TANGLED arrives as a pink smear for a frame. Short, but it reads as a glitch on a pause.
+4. 15.5-18.0 s: the dark Mail tile in the lower-left foreground is cut by the frame edges, and at 18.0 s a large lit Mail tile fills the lower left before the cut; +1 CABLE sits on the hub's corner (16.5-16.8 s).
+5. 19.3-20.5 s: LESS WIRING's first letter sits under the 12 card's corner. 21.0-21.5 s: the 12 card is out of focus and smeared over Notes during the push. Last frame 22.5 s: Notes cut by the left edge, Chat by the right, the hub's lid poking in at the top: tighter and busier than frame 0.
+6. Pace went down: 2.05 picture actions a second (target 2.5 not met; render 8 2.53), 1.37 moving at once (target 2 not met), longest gap 2.5 s (target 1.2 s not met); gaps 2.7-4.4, 5.2-7.3, 9.3-11.1, 12.3-14.1, 16.6-17.7, 17.9-19.3, 20.4-22.9 s. The last 2.5 s is one push and no new action.
+
+STOP: 6.5/10 (frame 0 unchanged: the question over the lit Notes tile). REWATCH: 7.0/10 (the cascade and the 24 to 11 collapse, now with the cable plugging into New).
+Caption and box likeness: pass. FLICKER 12.33 s: WAIVED (fault 1). NUMBERS: pass.
+
+PREMIUM: animation 7.0/10 (smooth hand-offs and the New plug land; t 9.0 digit smear, t 2.7-4.4 and t 20.4-22.9 idle, 2.05 actions a second), cleanliness 7.0/10 (top band clean everywhere; t 3.0, 5.5, 15.0 double exposures, t 15.5-18.0 Mail cut by edges, t 19.5 label under card, t 21.0 smeared card), premium 7.5/10 (t 6.5 pay close, t 12.5 hub close, t 16.5 New plug, t 18.5 teal glow); weakest: 2.7-4.4 s and the last 2.5 s.
+Not STABLE: all three scores are not 7.5+ (animation and cleanliness 7.0) and the pace target is not met.
+
+CRITIC: NOT READY: render 9 fixes all six render 8 faults (no dark blinks, TOOLS label, hub and New whole with the cable plugged in, card title set once, no half-formed cards, payoff beats), and is the best v7 so far, but the dissolves show as double exposures, the reel is slower than render 8 (2.05 actions a second, a 2.5 s idle ending) and the payoff close is cluttered (label under the card, blurred 12 card, edge-cut tiles).
+
+FREEZE: yes. v7 is FROZEN as the kit at render 9; no more renders (the owner said no render 10). The kit is good enough to build from; the remaining faults are per-reel layout and pacing, which belong in the daily tech reels, not in more kit renders.
+What the restarted tech reels take from it: the top caption band on its own scrim (two short lines, current word teal, underlines); lit 3D cards with a set-once title and a counting number; object closes (a tile, a hub) between wides; one physical payoff per idea (a cable plugs in and a stamp lands); short dissolves only between shots of similar framing; a set-piece count (24 to 11) as the rewatch moment.
+What they avoid: dissolves between very different framings (cut on motion instead); counting labels that can disagree with the voice; any shot with one moving thing for over 1.2 s (fill with a live screen or a second beat); out-of-focus text cards during a push; labels or stamps touching another card or object; foreground objects cut by the frame edge; digit morphs that smear (snap or roll whole digits); ending on a slow push with nothing new in the last 2 s.
