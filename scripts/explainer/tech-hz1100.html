@@ -210,7 +210,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
     P1H = E(p, 'ph', '', 'YOUR GAME'); bubble(p);
     var th = [0, 1, 2, 3].map(function(k){ var d = svgBox(p, 'left:' + (24 + k * 104) + 'px;top:150px', 92, 74); S(d._s, 'rect', { x: 2, y: 2, width: 88, height: 70, rx: 12, fill: '#10131b', stroke: cs, 'stroke-width': 3 });
       var b = S(d._s, 'circle', { cx: 18 + k * 18, cy: 48 - (k === 1 || k === 2 ? 14 : 0), r: 9, fill: cs }); return d; });
-    var lab = E(p, '', 'left:24px;top:238px;font:800 24px/1 var(--m);letter-spacing:.05em;color:' + cs + ';white-space:nowrap', 'ONE PICTURE, THEN THE NEXT');
+    var lab = E(p, '', 'left:24px;top:238px;font:800 24px/1 var(--m);letter-spacing:.05em;color:' + cs + ';white-space:nowrap;display:none', '');
     X[1] = function(lt, t){ th.forEach(function(d, k){ ent(d, lt, .2 + k * .3, 'pop', .3); }); ent(lab, lt, 1.5, 'up', .35); };
   })();
   // 2: THE CABLE: pictures ride a cable to the screen (DisplayPort 2.1 or HDMI 2.1)
@@ -225,7 +225,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   (function(){ var p = PAN[3], cs = rgb(COL[3]); E(p, 'ph', '', 'THE PANEL');
     var gd = svgBox(p, 'left:24px;top:70px', 150, 110), cells = [], sw;
     for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) cells.push(S(gd._s, 'rect', { x: 4 + c * 24, y: 4 + r * 26, width: 20, height: 22, rx: 5, fill: cs, opacity: .25 }));
-    var big = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:#fff;white-space:nowrap', '16.7'), big2 = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:' + cs + ';white-space:nowrap', '0.91'), un = E(p, '', 'left:196px;top:156px;font:800 24px/1 var(--m);letter-spacing:.02em;color:' + cs + ';white-space:nowrap', 'MS A PICTURE'), sm = E(p, '', 'left:24px;top:214px;font:800 24px/1.2 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'THE NEW ONE: 0.91 MS');
+    var big = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:#fff;white-space:nowrap', '16.7'), big2 = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:' + cs + ';white-space:nowrap', '0.91'), un = E(p, '', 'left:196px;top:156px;font:800 24px/1 var(--m);letter-spacing:.02em;color:' + cs + ';white-space:nowrap', 'MS A PICTURE'), sm = E(p, '', 'left:24px;top:214px;display:none', '');
     X[3] = function(lt, t){ ent(gd, lt, .05, 'l', .3); cells.forEach(function(c, n){ var rr = Math.floor(n / 6), u = P(lt, .35 + rr * .1, .55 + rr * .1); c.setAttribute('opacity', (.25 + .75 * u).toFixed(3)); });
       ent(big, lt, .3, 'up', .3); ent(un, lt, .55, 'up', .3); var k = io(P(lt, 1.0, 1.6)); big.style.opacity = (cl(P(lt, .3, .45)) * (1 - k)).toFixed(3); big.style.transform = 'translateY(' + (-30 * k).toFixed(2) + 'px)';
       big2.style.opacity = k.toFixed(3); big2.style.transform = 'translateY(' + (30 * (1 - k)).toFixed(2) + 'px) scale(' + (.9 + .1 * k).toFixed(3) + ')'; ent(sm, lt, 1.9, 'up', .35); };
@@ -262,7 +262,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   var CWH = [E(cw, '', 'left:22px;top:20px;width:20px;height:20px;border-radius:50%;background:' + rgb(COL[6]), ''), E(cw, 'ph', 'left:52px;top:18px;color:#fff;letter-spacing:.06em', 'FAST GAME'), E(cw, '', 'left:0;top:58px;width:470px;height:2px;background:rgba(255,255,255,.12)', '')];
   var cq = bubble(cw);
   var wm = svgBox(cw, 'left:20px;top:152px;overflow:hidden;border-radius:18px;background:#111620;border:2px solid rgba(255,255,255,.16)', 430, 130), WTR = [];
-  for (var wq = 0; wq < 5; wq++) WTR.push(S(wm._s, 'circle', { cx: 0, cy: 70, r: 22, fill: rgb(COL[1]), opacity: 0 })); S(wm._s, 'line', { x1: 0, y1: 118, x2: 430, y2: 118, stroke: 'rgba(255,255,255,.18)', 'stroke-width': 3 });
+  for (var wq = 0; wq < 5; wq++) WTR.push(S(wm._s, 'circle', { cx: 0, cy: 70, r: 17, fill: rgb(COL[1]), opacity: 0 })); S(wm._s, 'line', { x1: 0, y1: 118, x2: 430, y2: 118, stroke: 'rgba(255,255,255,.18)', 'stroke-width': 3 });
   WIN_R = ringsOf(wm._s, 20, 20, rgb(COL[1]), 0);
   var wl = E(cw, '', 'left:34px;top:164px;height:42px;border-radius:21px;background:#0c0e14;border:2px solid ' + rgb(COL[1]) + ';padding:0 16px;font:800 24px/38px var(--m);letter-spacing:.05em;color:#fff;white-space:nowrap', 'AN OLD 60 HZ SCREEN');
 
@@ -367,7 +367,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
       if (kp > 0) X[pi](t - pin, t); }
     // the opening window: the pin pulses, then it hands over to panel 1 during the pull-back (2.85-3.25 s); the last move (29.8-30.4 s) brings it back (the loop)
     var cwo = t < 10 ? 1 - io(P(t, 3.45, 3.85)) : io(P(t, 29.85, 30.3)); cw.style.opacity = cwo.toFixed(3); cw.style.visibility = cwo > 0 ? 'visible' : 'hidden';
-    if (cwo > 0){ WTR.forEach(function(c, q){ var tt = t - q * .11; c.setAttribute('cx', (215 + 170 * Math.sin(tt * 2.3 + 1.1)).toFixed(1)); c.setAttribute('cy', (66 + 24 * Math.sin(tt * 4.6)).toFixed(1)); c.setAttribute('opacity', (q === 0 ? 1 : .5 - q * .08).toFixed(3)); }); wl.style.opacity = '1'; wm.style.opacity = '1';
+    if (cwo > 0){ WTR.forEach(function(c, q){ var tt = t - q * .18; c.setAttribute('cx', (215 + 170 * Math.sin(tt * 2.3 + .5)).toFixed(1)); c.setAttribute('cy', (88 + 12 * Math.sin(tt * 4.6)).toFixed(1)); c.setAttribute('opacity', (q === 0 ? 1 : .5 - q * .08).toFixed(3)); }); wl.style.opacity = '1'; wm.style.opacity = '1';
       var hk0 = t < 10 ? 1 - io(P(t, 3.45, 3.65)) : cwo; CWH.forEach(function(e){ e.style.opacity = hk0.toFixed(3); }); cq.style.opacity = '1'; }
     P1H.style.opacity = t < 4.6 ? io(P(t, 3.65, 3.85)).toFixed(3) : '1';
     // tags (screen space) on the wide shots, so every node's name reads at phone size on the whole map
