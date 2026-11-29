@@ -8,6 +8,8 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-29 · claude/inputs-handover-29nov · other account (Inputs): handover to "Inputs 2"
+- design/inputs-brief.md "Handover 29 Nov": today's posts, running sessions and schedules, standing amendments 1-7, owner decisions. Running sessions repointed to the new Inputs session.
 ## 2026-11-29 · claude/owner-chat-29nov · owner chat: no extra sessions on this account until Tuesday
 - Owner: this account starts no other sessions until Tue 1 Dec; the other account does all jobs. Studio probe scheduled task PAUSED (Tuesday's owner chat re-enables it). Tue evening weekly review and spare night stay as scheduled; Learning review next fires Fri 4 Dec.
 - Today: tech reel (1,100 pictures a second) reviewer READY on the reworked render for 20:30; a duplicate request for a 3rd render was stopped (the fix was already rendered). 3D kit v7 render 7 NOT READY and scored lower than render 6: recommend parking it (owner to decide).
