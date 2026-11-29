@@ -1554,3 +1554,6 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/tech-hz1100-29nov · Tech reel 29 Nov: how a screen draws 1,100 pictures a second (build)
 - Done: 2.5D map scene scripts/explainer/tech-hz1100.html and config (engine of tag-relay, new ink-green colour world, six new cards with counts and fills), direction card with the three lab gaps, review file, captions.json entry (tech, 29 Nov 20:30, showdown, laptop).
 - Left: 60 fps flicker check, outside stills check, render 1, Output QA, action count, reviewer. Light ground tried and dropped: Output QA LOOK fails it against the dark gold.
+## 2026-11-29 · claude/web-reel-29nov · Web showreel-51-fieldsize: a chat box stuck at two lines (field-sizing: content), build pushed
+- Done: topic W29-1 (the banked @starting-style option was already used twice); scene on the popover critic's upgrades (one wide composer, broken from frame 0, fixed in place at "content", lost lines fly back, warm pool to cool pool, ticks on every small change); captions.json entry (postOn 2026-11-29, postAt 19:00), direction card with the three lab gaps, review file items 1-12 and 14-18, stills sheet.
+- Left: outside stills check, full preflight, ONE render, Output QA, action count, reviewer.
