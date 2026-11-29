@@ -185,6 +185,8 @@ Why: the 22 Nov look made tech reels grey and flat; the owner's reference (an ex
 
 **26 Nov audit:** tech OK (median reach 1,200 over the last 7 vs target 300). PROMOTE tech-kit-engine and tech-myth-verdict printed again; both are already rules (18 Nov, F5), no change. Today's tech reel is built from fresh news (N1-N4) by its own builder.
 
+**29 Nov audit:** tech OK (median reach 1,202 over the last 7 vs target 300). PROMOTE tech-myth-verdict (3 WINs, 0 LOSEs at 72 h: close-apps +6%, heat-battery +2%, drain-zero +2%) is rule F5 since 14 Nov; PROMOTE tech-kit-engine (4 WINs, 0 LOSEs: night mode 1,481 vs median 123 at 72 h, 120 Hz 1,013, 5 ATM 1,207 at 24 h) is the kit-engine rule since 18 Nov; both stay as written.
+
 ## Colour-world 3D look: rules from the first critic (26 Nov 2026, showreel-tech-gold3d-sample v3 NOT READY; kit: techkit/world3d.js + lib3d.js)
 The first 3D sample had the right look (neutral dark world, glossy colour, separate cables, 3D numbers) and failed on camera and story. Every reel in this look (starter: `node scripts/starter.mjs tech3d <slug>`) follows these, and the stills sheet is checked against them:
 - **D1. Frame 0 is the hook.** Open on the finished, busy picture (here the wired tangle with the big number), not on a calm intro; the first line is a question or a number; the caption is on screen from frame 0 and something already moves.
