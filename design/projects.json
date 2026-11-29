@@ -6,9 +6,9 @@
       "name": "3D kit v7: the last sample",
       "account": "other",
       "stage": "critic",
-      "line": "Render 8 is done: the camera now cuts instead of flying, captions sit in a top band, and the actions a second reach 2.53 on the real video (goal 2.5). Two checks fail: a counting label ran ahead of the voice, and three flicker moments sit next to cuts. A reviewer is judging the real video; fixes for a render 9 are prepared and need the owner's yes.",
-      "pct": 97,
-      "updatedAt": "2026-11-29T16:50:00Z",
+      "line": "Render 9 (the last) is done: every check passes except one flicker moment at 12.3 s (a small jump at the cut to the hub). The cuts are now smooth dissolves, the new-tool shot shows the cable plugging in, the captions sit in the top band. The actions a second on the real video are 2.05 (goal 2.5, render 8 had 2.53). A reviewer is judging whether to freeze v7 as the kit.",
+      "pct": 99,
+      "updatedAt": "2026-11-29T20:35:00Z",
       "history": [
         {
           "at": "2026-11-26T13:12:00Z",
@@ -109,6 +109,11 @@
           "at": "2026-11-29T16:50:00Z",
           "stage": "critic",
           "line": "Render 8 is done: the camera now cuts instead of flying, captions sit in a top band, and the actions a second reach 2.53 on the real video (goal 2.5). Two checks fail: a counting label ran ahead of the voice, and three flicker moments sit next to cuts. A reviewer is judging the real video; fixes for a render 9 are prepared and need the owner's yes."
+        },
+        {
+          "at": "2026-11-29T20:35:00Z",
+          "stage": "critic",
+          "line": "Render 9 (the last) is done: every check passes except one flicker moment at 12.3 s (a small jump at the cut to the hub). The cuts are now smooth dissolves, the new-tool shot shows the cable plugging in, the captions sit in the top band. The actions a second on the real video are 2.05 (goal 2.5, render 8 had 2.53). A reviewer is judging whether to freeze v7 as the kit."
         }
       ],
       "steps": [
