@@ -35,6 +35,9 @@ jobs:
       - name: numpy for the action count
         if: inputs.action == 'refs-study'
         run: python3 -c 'import numpy' 2>/dev/null || pip install -q numpy
+      - name: tesseract for the lab's text and performance readings
+        if: inputs.action == 'refs-study'
+        run: which tesseract || (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr >/dev/null)
       - name: Owner answers
         env:
           ACTION: ${{ inputs.action }}
