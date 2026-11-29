@@ -1439,7 +1439,7 @@
     var want = o.thumb ? o.thumb + '?v=' + encodeURIComponent((SROWS.filter(function(x){ return x.ch === c.k; })[0] || {}).at || '') : null;
     if (want !== c.img) { c.img = want; c.th.textContent = ''; if (want) { var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = want; im.onerror = function(){ im.remove(); c.th.appendChild(chDot(c.k)); }; c.th.appendChild(im); } else c.th.appendChild(chDot(c.k)); }
     // Fix (owner, 26 Nov 2026): a red step sends its failure line (reel, step, why) as a top-priority Feedback item
-    var bad = !!(o.fail && o.prob); c.fix.hidden = !bad;
+    var bad = !!(o.fail && o.prob && o.prob.stalled); c.fix.hidden = !bad;   // owner, 29 Nov 2026: Fix only when the owner can help (a stalled step nobody is on); a failure the builder is already fixing shows its line, no button
     if (bad) { var at2 = rows[o.prob.idx]; if (c.fix.parentNode !== at2) at2.after(c.fix); if (o.prob.idx === BST.length) fr.lastChild.textContent = pw(o.prob.why);   // the Fix button sits under the row that failed or stalled
     }   // the card stays folded (owner, 28 Nov 2026): its one line says the problem; a tap shows the steps and Fix
     if (bad) { if (c.fail !== o.fail) { c.fail = o.fail; c.sent = null; } c.fixb.disabled = c.sent === c.fail; c.fixb.textContent = c.sent === c.fail ? 'Sent to the studio' : 'Fix'; } else c.fail = null;
@@ -1484,7 +1484,7 @@
       var WHO = { other: 'Other account', main: 'Main account', owner: 'You', github: 'GitHub' }, n = x.next;
       c.nxt.hidden = !n; c.nxt.textContent = ''; if (n) { c.nxt.appendChild(el('b', null, 'Next: ')); c.nxt.appendChild(document.createTextNode((WHO[n.who] || '') + ': ' + n.action + (n.eta ? ' (' + n.eta + ')' : ''))); }
       c.ol.textContent = ''; (x.history || []).slice().reverse().forEach(function(h){ var li = el('li'); li.appendChild(el('b', null, pWhen(h.at) + ' · ' + (PST[h.stage] || h.stage))); li.appendChild(el('span', null, h.line || '')); c.ol.appendChild(li); });
-      var fail = x.stage === 'failed' ? 'Project ' + x.name + ', why: ' + String(x.line || '').slice(0, 400) : null; c.fix.hidden = !fail;
+      var quiet = x.updatedAt && Date.now() - Date.parse(x.updatedAt) > 3 * 36e5, fail = x.stage === 'failed' && quiet ? 'Project ' + x.name + ', why: ' + String(x.line || '').slice(0, 400) : null; c.fix.hidden = !fail;   // owner, 29 Nov 2026: Fix only when a failed project has had no news for 3 h
       if (fail) { if (c.fail !== fail) { c.fail = fail; c.sent = null; } c.fixb.disabled = c.sent === c.fail; c.fixb.textContent = c.sent === c.fail ? 'Sent to the studio' : 'Fix'; } else c.fail = null; }); }
   function pLoad(){ return fetch('/api/projects', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(j){ PROWS = (j && j.projects) || []; pRender(); }, function(){}); }

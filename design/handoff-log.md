@@ -1621,3 +1621,6 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/ticks-feedback-29nov · Owner: too many tick sounds; tonight's mixer job turns to fewer, softer sounds
 - Done: owner feedback line (29 Nov, all reels) in design/owner-feedback.md; Progress line in design/handoff.md re-aiming the 20:35 IST sound-mixer tooling job (owner yes, no extra cost).
 - Left: the tooling session builds it and changes the SOUND check; the 30 Nov builders and reviewers use it.
+## 2026-11-29 · claude/fix-button-owner-only · App: Fix button only when the owner can help
+- Done: owner (Inputs, ~18:45 IST): no Fix button when nothing needs them. Reel cards show Fix only for a stalled step (bProblem stalled); project cards only after 3 h with no news on a failed project. Owner feedback line added. App board test passes.
+- Left: App probe on the live app after deploy (no Fix on today's cards).
