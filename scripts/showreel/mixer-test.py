@@ -5,7 +5,10 @@ UNDER the voice (median 8-24 dB under its speech peak) and a per-reel fx_db move
 no second holds over 3 sounds; (4) the gate fails 5 onsets in 1 s and a too-loud level, and passes the calm mix. Runs in about 10 s.
   python3 scripts/showreel/mixer-test.py"""
 import json, os, subprocess, sys, tempfile, wave
-import numpy as np
+try:
+    import numpy as np
+except ImportError:   # the check runner has no numpy: skip, as ref-lab-test.py does
+    print('mixer-test: skipped (numpy missing)'); sys.exit(0)
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import detail  # noqa: E402
 SR = 48000; fails = []
