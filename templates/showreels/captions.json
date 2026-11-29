@@ -3534,5 +3534,51 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-tech-wifi-rtt": {
+  "channel": "tech",
+  "postOn": "2026-11-30",
+  "postAt": "20:30",
+  "format": "xray",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "How a phone measures the distance to a router with no GPS (Android Wi-Fi RTT), as a 2.5D system map on a warm umber ground: your phone sends a tiny message, the router answers back, the phone times the round trip and that time (times the speed of light) is the distance, three or more routers make the circles meet on you, typically within 1-2 m; it does not join the Wi-Fi and only the phone learns the distance. 24 s. Opens on the answer (within 1-2 m) with a ping bouncing between a phone and a router. Payoff: within 1-2 metres, no GPS needed. Source: Android Developers, Wi-Fi location: Wi-Fi RTT (read 30 Nov 2026).",
+  "experiment": {
+   "id": "tech-warm-ground-keyword-jump",
+   "change": "first tech 2.5D reel on a warm umber ground (hue about 15, against purple-black and ink-green) with a 168 px keyword jump (TIME to DISTANCE), a phrase caption whose current word lifts and a calm one-sound-per-beat mix",
+   "vs": "median"
+  },
+  "caption": "Your phone can measure how far your router is, with no GPS. 📡 Here is how, step by step.\n\n1. It sends a tiny message to the router.\n2. The router answers back.\n3. The phone times the whole round trip.\n4. That time, multiplied by the speed of light, gives the distance.\n5. It does not even join the Wi-Fi, and only your phone learns the distance.\n6. Ask three or more routers and the circles meet on you, typically within 1-2 metres.\n\nThe catch: both your phone and the router must support Wi-Fi round-trip timing (Android 9 or newer, location on). Not every phone or router does.\n\nWould you use it indoors where GPS fails? 👇\n\nSource: Android developer documentation, Wi-Fi location: Wi-Fi RTT. The phone, router and circles are drawn as an example.",
+  "keywords": [
+   "wifi rtt",
+   "how gps works indoors",
+   "wifi distance",
+   "android wifi",
+   "indoor navigation",
+   "how wifi works",
+   "tech explained"
+  ],
+  "hashtags": [
+   "#tech",
+   "#wifi",
+   "#android",
+   "#techexplained",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 24,
+   "wordsPerS": 2.4,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "system map",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  },
+  "refs": [
+   "R-ref 28 Nov: 18",
+   "Lab v3 29 Nov: keyword jump"
+  ]
  }
 }

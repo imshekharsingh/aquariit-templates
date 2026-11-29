@@ -185,6 +185,14 @@ research pulls fresh news (last 7 days, primary sources, each option names its d
 
 Every tech fact below is read on the maker's own page tonight. Brands may be named as text (rules-tech.md).
 
+### Mon 30 Nov (tech)
+Researched 30 Nov 2026 (builder on the other account). No maker newsroom opened from this container (Samsung, Google, Apple, Bluetooth SIG, standards bodies: proxy 403 or no DNS); only developer.android.com is reachable. The Inputs session (30 Nov, NO SKIP DAYS) allowed an evergreen how-it-works topic whose facts sit on a reachable primary page; N1 (news in the last 7 days) is not met today and said so in the review file.
+**T30-1 PICK: your phone measures how far the router is with no GPS (Android Wi-Fi RTT)** (evergreen, page read 30 Nov 2026)
+- Hook: "Your phone knows how far your router is." Tension: indoors, with no GPS, a clock does the work.
+- Fact 1: Wi-Fi RTT "calculates the distance between two devices by measuring the time a packet takes to make a round trip between the devices and multiplying that time by the speed of light"; three or more access points: "typically accurate within 1-2 meters". https://developer.android.com/develop/connectivity/wifi/wifi-rtt
+- Fact 2: "The requesting device doesn't need to connect to the access points"; only the requesting device can determine the distance; needs IEEE 802.11-2016 FTM on both phone and access point, Android 9 (API 28)+, location services on (same page).
+- Fit: 2.5D map: ping, reply, timer, three routers, no login, 1-2 m; opens on a phone and a router with a ping. Not posted before.
+
 ### Sat 28 Nov (tech)
 Researched 28 Nov 2026 (Sonnet builder). The last-7-days pool is thin: only Samsung's and Google's own feeds (news.samsung.com/global/feed, blog.google/rss) opened from this container, so every option below is read in the maker's feed text (title, date, body). Apple's feed stopped at 19 Nov; Bluetooth SIG's newest post is 5 Nov; other maker hosts are blocked here. Yesterday (27 Nov) was AI / chatbots, laptop, xray: so no AI option leads, and format must not be xray today. One phone option in the list: none.
 **T28-1 PICK: a lost tag can be found with no phone near it: the relay chain (Galaxy SmartTag3, Galaxy Find Network)**

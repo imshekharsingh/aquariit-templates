@@ -1644,3 +1644,7 @@ Format (at most 6 lines):
 - Done: render 9 (run 46300681401, on the branch): the reviewer's six items, with dissolves (0.3 s) instead of blur-only or the dark dip (blur-only jumped about 154 at the 7.9 and 12.3 s cuts locally, the dip pulsed); seven cuts, two pushes; plain TOOLS label; New shot pulled back, cable plugged by 16.4 s; title set once; cards whole; payoff beats. Output QA all PASS except FLICKER 12.33 s (6.9). Study run 46305738418: 2.05 / 1.37 / longest gap 2.5 s. Reviewer session_01YGjqKJbhigL3cMLn7F8pw6.
 - Lesson: a dissolve (draw the old shot, copy the canvas, fade it over the new one) is the cut hand-off that passes the flicker check without a dark pulse; it costs counted actions (2.53 to 2.05), so for a cut-based reel count actions in the beats inside the shots, not in the transitions.
 - Left: the reviewer verdict and the owner's call to freeze v7 as the kit; no render 10.
+
+## 2026-11-30 · claude/tech-reel-30nov · Tech reel showreel-tech-wifi-rtt built (evergreen, Wi-Fi ranging)
+- Done: topic T30-1 (Android Wi-Fi RTT, facts from developer.android.com read 30 Nov), scene and config in scripts/explainer/tech-wifi-rtt.*, direction card, review file, captions entry (postOn 30 Nov 20:30), pick-log and topic-bank lines; local preflight passes except the outside stills check.
+- Left: outside stills check, one render, Output QA, the reviewer session, the real-MP4 lab line in design/references.md.

@@ -13,3 +13,4 @@ research moves to Opus (add a line `2026-MM-DD | note | research to Opus` here; 
 2026-11-27 | web | W27-1:keep W27-2:keep W27-3:reject W27-4:reject W27-5:reject (Fable pick session_01AYvWRiwLKGTbPUoWbqUHTV; W27-1 first: the bar tracks a thumb scroll, visible in the first second)
 2026-11-28 | tech | T28-1:keep T28-2:keep T28-3:reject T28-4:reject T28-5:reject (Fable pick session_01AYvWRjoAiQ2nAkzDMXwCQq; T28-1 first: the only real system-map topic, the tag-to-map relay; T28-2 fallback)
 2026-11-28 | web | W28-1:keep W28-2:keep W28-3:reject W28-4:reject W28-5:reject W27-2:keep (Fable pick session_01AYvWRhogQmPKXPWv7WEkac; W28-1 first: the sliced menu reads broken in frame 0 on mute)
+2026-11-30 | tech | T30-1:keep (no Fable call on this account; no news pages readable here, so the Inputs session allowed an evergreen how-it-works topic: Wi-Fi RTT, facts from developer.android.com read 30 Nov; the bank had no 30 Nov options, T30-1 was written first)
