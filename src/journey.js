@@ -10,7 +10,7 @@ const IST_MS = 5.5 * 3600e3, DAY_MS = 864e5;
 const GH_TTL = 60, DONE_TTL = 6 * 3600, REVIEW_TTL = 120;   // seconds: run lists, a finished run's jobs, the review files
 
 // Output QA check names in plain words (scripts/qa/output-qa.py "OQA <CHECK>")
-const QA_WORDS = { PACE: 'voice too fast or slow', STRAY: 'stray words at the end', LOUD: 'loudness', SOUND: 'sound effects', COLOUR: 'colour', GRADE: 'colour grade',
+const QA_WORDS = { ENDING: 'the ending is cut', PACE: 'voice too fast or slow', STRAY: 'stray words at the end', LOUD: 'loudness', SOUND: 'sound effects', COLOUR: 'colour', GRADE: 'colour grade',
   BULK: 'white blobs on screen', VIBRANCY: 'too dull', SPREAD: 'layout squeezed', EDGES: 'content at the edge', GUESS: 'guess timing', SYNC: 'words not shown in time',
   LICENCE: 'media licence', CALM: 'screen too busy', HUE: 'colour too close to another reel', MUTE: 'unclear without sound', SPLIT: 'before / after not clear',
   DEMO: 'demo looks flat', NUMBERS: 'numbers differ from the voice', DEAD: 'dead stretch', SHEEN: 'glass sheen', HERO: 'main subject too small or still', FILL: 'picture too small' };
@@ -94,7 +94,7 @@ export function criticOf(verdict, rest) {
 }
 // 28 Nov 2026: a check the independent critic waived in the review file ("NUMBERS WAIVER (critic, 28 Nov 2026): ..."); a builder's waiver (no "(critic") counts for nothing
 export function waiversOf(text) {
-  const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m) w.add(m[1]); }
+  const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m && m[1] !== 'ENDING') w.add(m[1]); }   // 29 Nov 2026: a cut ending can never be waived (showreel-53-formfixes: a waived PACE hid it)
   return [...w];
 }
 // the review file: CRITIC: READY / NOT READY on the critic line (item 20), and item 13 (the render's Output QA line) as a fallback for checks
@@ -103,8 +103,9 @@ async function review(ch, name, warns) {
     try {
       const r = await fetch(RAW + `review/${ch}/${name}.md`, { cf: { cacheTtl: REVIEW_TTL, cacheEverything: true } });
       if (!r.ok) { if (warns && r.status !== 404 && warns.length < 12) warns.push('review ' + name + ': HTTP ' + r.status); return { exists: false }; }
-      const t = await r.text(), out = { exists: true, critic: null, qa: null, waivers: waiversOf(t) };
+      const t = await r.text(), out = { exists: true, critic: null, qa: null, waivers: waiversOf(t), qaNames: [] };
       for (const l of t.split('\n')) {
+        const qn = /^\s*(?:\d+\.\s*)?QA CHECKS FAILED:\s*([A-Z][A-Z, ]*[A-Z])\b/.exec(l); if (qn) out.qaNames = qn[1].split(',').map((x) => x.trim()).filter(Boolean);   // 29 Nov 2026: the checks that failed, named in the review file, for when the run's own failure lines could not be read (GitHub subrequest cap)
         const c = /^\s*(?:\d+\.\s*)?(?:Critic\b.*?\b)?CRITIC:\s*(NOT READY|READY)\b(.*)$/i.exec(l);   // any item number (27 Nov: a fix verdict as item 22 was missed, so a READY web reel showed as not ready); both "20. CRITIC: READY" and "Critic ... CRITIC: READY" (25 Nov: the first form was missed, so READY reels stayed on Checking)
         if (c) out.critic = criticOf(c[1], c[2]);
         const pm = /\bPREMIUM\s+(\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)*)/i.exec(l);   // "PREMIUM 7.5 / 8 / 7.5": the critic's craft scores (0-10); the average goes on the weekly scorecard
@@ -159,6 +160,7 @@ export function qaStage(render, qaRun, rv, rStage) {
   if (pick && pick.fail) {   // every failing check waived by the critic = done (any unwaived failing check still fails)
     const lines = pick.fail.map((x) => String(x).replace(/^[-*\s]+/, '')), names = [...new Set(lines.map((x) => (/^([A-Z]{3,10}): /.exec(x) || [])[1]).filter(Boolean))];   // the GitHub annotation reads "- NUMBERS: ..."
     if (names.length && lines.every((x) => /^[A-Z]{3,10}: /.test(x)) && names.every((n) => rv && (rv.waivers || []).includes(n))) return { s: 'done', t: 'Output QA PASS (waived by the reviewer)', at: pick.at };
+    if (!lines.length && rv && (rv.qaNames || []).length && rv.qaNames.every((n) => (rv.waivers || []).includes(n))) return { s: 'done', t: 'Output QA PASS (waived by the reviewer)', at: pick.at };   // the run's failure lines were not readable: the review file names the failed checks and the reviewer waived every one
     return { s: 'fail', ...qaReason(pick.fail), at: pick.at }; }
   if (rStage.s === 'now') return { s: 'wait', t: 'After the render' };
   if (rv && rv.qa) return rv.qa.pass ? { s: 'done', t: 'Output QA PASS' } : { s: 'fail', t: 'Failed', why: rv.qa.why || 'See the review file.' };

@@ -2,7 +2,8 @@
  "name": "showreel-c3-tap-targets",
  "seek": "scripts/channel3/tap-targets.html",
  "engine": "design",
- "dur": 16,
+ "dt": 2,
+ "dur": 17.6,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -10,16 +11,24 @@
  "vignette": false,
  "cover": 0.6,
  "voice": {
-  "text": "Your thumb keeps missing this button. It's tiny. Turns out, a thumb needs room. Fix one: make it bigger. Fix two: space between buttons. Fix three: the main one, biggest. One tap, every time.",
+  "text": "Your thumb keeps missing this button. It's too small. Turns out, a thumb needs room. First, make it bigger. Next, add space between the buttons. Then make the main one biggest. Now one tap does it.",
   "voice": "af_heart",
-  "speed": 1
+  "speed": 1,
+  "gap": [
+   0.3,
+   0.35,
+   0.3,
+   0.3,
+   0.3,
+   0.4
+  ]
  },
  "experiment": {
   "id": "c3-design-series",
   "change": "design-tutorial format (queue of 10)",
   "vs": "median"
  },
- "caption": "Your thumb keeps missing this button. Three fixes. 👍\n\n1. Make it bigger. Nielsen Norman Group puts the minimum for a touch target at about 1 cm × 1 cm.\n2. Space between buttons. Targets packed close together cause taps on the wrong one.\n3. The main one, biggest. The action people came for deserves the largest target.\n\nSave this for your next app, form or website. Which app makes you miss the most?",
+ "caption": "Your thumb keeps missing this button. Three fixes. 👍\n\n1. Make it bigger. Nielsen Norman Group puts the minimum for a touch target at about 1 cm × 1 cm.\n2. Add space between buttons. Targets packed close together cause taps on the wrong one.\n3. Make the main one biggest. The action people came for deserves the largest target.\n\nSave this for your next app, form or website. Which app makes you miss the most?",
  "keywords": [
   "tap target size",
   "button design tips",
@@ -49,7 +58,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 18,
+    "to": 17.6,
     "sides": [
      "left",
      "right",
@@ -64,6 +73,27 @@
    400,
    430,
    780
+  ],
+  "textclear_ok": [
+   [
+    0,
+    1.6,
+    "the red rings and their labels point at the small buttons on purpose"
+   ],
+   [
+    2.8,
+    13,
+    "the tiny-button measure line (TINY), the ROOM gap measure and the selection box sit on the buttons' own small labels while the buttons spring to size; that contact is the lesson"
+   ],
+   [
+    13.5,
+    17.6,
+    "the closing chips sit on the phone's top edge, the toast drops over the card, the BEFORE flash covers the design for half a second and then a miniature of the before card lies at its corner with its tags; those tiny words and tags are part of that picture"
+   ]
   ]
+ },
+ "before": {
+  "mistake": "two small buttons side by side with no gap, both the same size, so a thumb lands on the wrong one",
+  "source": "https://www.nngroup.com/articles/touch-target-size/"
  }
 }

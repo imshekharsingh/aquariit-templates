@@ -60,3 +60,8 @@ jobs:
           [ -s oqa-fails.txt ] && head -8 oqa-fails.txt | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Output QA::$l"; done   # the app's journey shows these reasons
           [ "${{ inputs.notify }}" = true ] && bash scripts/qa/notify.sh "$NAME" oqa-fails.txt
           exit $rc
+      - name: Audio windows (STRAY evidence, 29 Nov 2026)
+        if: always()
+        run: |
+          pip install -q numpy 2>/dev/null || true
+          [ -f reel.mp4 ] && python3 scripts/qa/tail-audio.py reel.mp4 25.2-28.4 28.6-29.7 29.8-30.5 | tee -a "$GITHUB_STEP_SUMMARY" || true

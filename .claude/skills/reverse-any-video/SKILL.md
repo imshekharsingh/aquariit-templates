@@ -76,6 +76,9 @@ A 1-frame-a-second sheet misses most small actions (a screen typing, a ripple, a
    - COLOUR / SAMENESS: weighted 5-colour palette, mean hue / saturation / contrast; SAMENESS against the channel's last 3 reels (refs-study fetches them from captions.json) and "LOOKS LIKE THE LAST REELS"
      over a threshold calibrated on reference-against-reference pairs. A flag means change the ground or accent colour, not only the layout (owner, 28 Nov: "colour seems like the previous reel").
    The card's "Action count" line quotes the camera-removed number; its "Sound" line adds the sync share and median offset; add one "Colour world" line (palette, sameness).
+7. Lab v3 (29 Nov 2026, scripts/qa/lab-v3.py, tesseract): CAPTIONS (text map in thirds, share of frames with text, words on screen, new words a second, word-by-word highlight vs whole lines vs words appearing one by one),
+   TEXTSIZE (largest and median word-box px at 1080 wide at the key moments, keyword-to-body ratio), BEAT (tempo of the bed outside the voice band, share of cuts and big actions within 80 ms of a beat against the chance share; a strength under 0.15 means no steady pulse),
+   PERFORMANCE (likes / comments / shares / views read from the Instagram UI of a phone recording before the crop, else "not shown"). Scorecard 3 holds the numbers; the lab prints COVERAGE lines for rows 5, 6, 9 and 12: paste them into the card as MEASURED.
 The count is a guide, not a target to game: captions and camera moves are kept out of "picture" actions on purpose.
 
 ## Done means built (owner, 28 Nov 2026)
