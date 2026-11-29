@@ -32,3 +32,4 @@ Deliberate differences from the brief, for the critic: (a) no hub: the process h
 PREFLIGHT-ALL: FAIL REVIEW - item 7 is PENDING: fix the reel (or swap the topic) before it is rendered or called ready (+1 more)
 
 Outside stills check (29 Nov 2026): ran on the Opus model because the Fable call failed with no usage credits; verdict REDO (see the direction card).
+Outside stills re-check (29 Nov 2026): 5 of 7 fixed; REDO on the frame-0 smear and the card label size (see the direction card).
