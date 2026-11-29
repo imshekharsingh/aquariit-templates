@@ -51,7 +51,7 @@ var DT = (function(){
   function hmeasure(id, x1, x2, y, k, txt){ var kk = E.out3(cl(k)), xm = (x1 + x2) / 2, w = (x2 - x1) / 2 * kk;
     line(id + 'm', xm, y, xm - w, y, k > .01 ? 1 : 0, '#ffb35a', 2); line(id + 'n', xm, y, xm + w, y, k > .01 ? 1 : 0, '#ffb35a', 2);
     line(id + 'l', xm - w, y - 6, xm - w, y + 6, k > .01 ? 1 : 0, '#ffb35a', 2); line(id + 'r', xm + w, y - 6, xm + w, y + 6, k > .01 ? 1 : 0, '#ffb35a', 2);
-    label(id + 't', xm, y - 10, txt, P(k, .5, 1), '#ffb35a', 'middle'); }
+    if (txt) label(id + 't', xm, y - 10, txt, P(k, .5, 1), '#ffb35a', 'middle'); }   // an empty text draws no label pill (29 Nov: the chip already names it)
   var CH = {};
   function chip(id, html, x, y, k, cls){ var e = CH[id]; if (!e) { e = document.createElement('div'); e.className = 'chip' + (cls ? ' ' + cls : ''); $('world').appendChild(e); CH[id] = e; }
     if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; } k = cl(k); var s = E.back(k, 2.2);
