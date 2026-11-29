@@ -1,5 +1,5 @@
 /*css:begin*/
-#topband{background:linear-gradient(180deg,rgba(6,24,20,.42) 0%,rgba(6,24,20,.84) 34%,rgba(6,24,20,.9) 86%,rgba(6,24,20,0) 100%)}
+#topband{background:linear-gradient(180deg,rgba(5,18,15,.6) 0%,rgba(5,18,15,.92) 34%,rgba(5,18,15,.95) 86%,rgba(6,24,20,0) 100%)}
 #sbox{left:46px!important;top:410px!important;width:428px!important;height:306px!important}
 #board{left:46px;top:396px;width:428px;height:320px;border-radius:3px;background:linear-gradient(170deg,#fbf8ef,#efe9d8)}
 .ev{position:absolute;left:34px;white-space:nowrap;font-family:'Space Grotesk';color:#1b2a4a;z-index:5}
@@ -11,6 +11,7 @@
 .lan{position:absolute;width:40px;height:52px;border-radius:15px;background:radial-gradient(60% 55% at 50% 50%,#fff2c4,#ffb347 60%,#e0701f);box-shadow:0 0 26px rgba(255,180,80,.7);transform-origin:50% -26px;z-index:3}
 .lan::before{content:'';position:absolute;left:19px;top:-26px;width:2px;height:26px;background:rgba(80,60,40,.55)}
 .pin{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a8a,#c62f2f);box-shadow:0 3px 4px rgba(0,0,0,.4);z-index:6}
+#ck1,#ck2{position:absolute;width:30px;height:30px;border-radius:50%;background:#2fb37a;color:#fff;font:900 18px/30px 'Space Grotesk';text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:7;opacity:0}
 #rail{position:absolute;left:0;top:0;width:0;height:0}
 /*css:end*/
 /*board:begin*/
@@ -29,11 +30,12 @@
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#7fe0b8', '#3aa8ff');
   // spoken sentences with breaths (rules-c3.md V1-V3). The before is the everyday draft: left-aligned, one size, every gap the same (B1, source: NN/g proximity)
   var TEXT = "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now you can find it in a second.";
-  var DUR = 19, BX = 46, BY = 396, V, PH, A = {}, CAM;
+  var DUR = 18, BX = 46, BY = 396, V, PH, A = {}, CAM;
   var WORDS = { tt: 'Lantern Walk', d1: 'Saturday 23 November', d2: '7 PM to 9 PM', pl: 'Riverside Park, east gate', ex: 'Free, bring a torch' };
   // y of each line inside the board: before (every gap 20), after fix 1 (time under date), after fix 2 (details under place), after fix 3 (the groups pulled apart)
   var Y = { tt: [20, 20, 20, 20], d1: [83, 83, 83, 76], d2: [135, 118, 118, 112], pl: [187, 187, 187, 186], ex: [233, 233, 216, 214] };
   var IDS = ['tt', 'd1', 'd2', 'pl', 'ex'], WEL = [];
+  function badge(id){ var e = document.createElement('div'); e.id = id; e.className = 'ck'; e.textContent = '\u2713'; $('world').appendChild(e); }
   function build(id){ var el = $(id); el.innerHTML = ''; WORDS[id].split(' ').forEach(function(w){ var s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.appendChild(s); WEL.push(s); }); }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
@@ -47,7 +49,7 @@
     S.rise(A.f1 - .4, .45); S.snap(A.s1 + .1, 200, 0); S.done(A.d1, 200, 0);
     S.rise(A.f2 - .1, .4); S.snap(A.s2 + .1, 200, 2); S.done(A.d2, 200, 2);
     S.rise(A.f3 - .1, .4); S.drag(A.s3, .5, 200, 300); S.done(A.d3, 270, 4);
-    S.reveal(A.calm); S.flip(A.proof, .5); S.land(A.e1, 330, 5);
+    S.reveal(A.calm); S.flip(A.proof, .5); S.land(A.e1, 330, 5); S.done(A.e1 + 1.2, 300, 4);
     [A.turns + .1, A.s1 + .15, A.s2 + .15].forEach(function(t0, i){ KREF.tick(t0, { p: 2 + i * 2, x: 270, g: .7 }); });
     // the reading light: a word at a time through the poster, silent but for a soft tick every fourth step (small actions inside the held object)
     A.RL = []; for (var rt = A.turns + .15, q = 0; rt < A.second - .1; rt += .3, q++) { A.RL.push([rt, q]); if (q % 4 === 0) KREF.tick(rt, { p: q % 3 * 2, x: 270, g: .5 }); }
@@ -97,9 +99,10 @@
     DT.chip('win2', 'WHEN · WHERE · <b>GROUPED</b>', 60, RY, P(t, A.e1, A.e1 + .3), 'g');
     DT.burst('b3', BX + 200, BY + 100, t, A.proof - .3, '#5ee0a0');
     // the reading light: one word after another, stuttering over the lost date and gliding once the groups are made
+    [['ck1', A.e1 + .45, BX + 0, 0], ['ck2', A.e1 + 1.25, BX + 0, 0]].forEach(function(c, i){ var e = $(c[0]), u = E.back(P(t, c[1], c[1] + .35), 2.2); e.style.left = (BX + 388) + 'px'; e.style.top = (BY + (i ? lineY('pl', k1, k2, k3) + 2 : lineY('d1', k1, k2, k3) + 10)) + 'px'; e.style.opacity = P(t, c[1], c[1] + .15).toFixed(3); e.style.transform = 'scale(' + (.5 + .5 * u).toFixed(3) + ')'; });
     var ri = -1; (A.RL || []).forEach(function(r){ if (t >= r[0]) ri = r[1]; });
     WEL.forEach(function(w, i){ var on = ri >= 0 && i === ri % WEL.length && t < A.second; w.style.background = on ? 'rgba(127,224,184,.55)' : 'transparent'; });
-    DT.proof(t, A.proof, { flash: .5, x: BX + 14, y: BY + 245, s: .23, tx: BX + 14 + 98 + 10, ty: BY + 250 });
+    DT.proof(t, A.proof, { flash: .5, x: BX + 14, y: BY + 249, s: .23, tx: BX + 14 + 98 + 10, ty: BY + 254 });
     DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.calm, end: 1, sym: '✓', label: 'FOUND' }]);
     $('dial').style.opacity = P(t, A.hook - .2, A.hook + .2).toFixed(3);   // the dial shows from the claim on, so the top band is never empty (owner 29 Nov)
     DT.title(t, [{ t: A.hook, html: 'Date <em>lost</em>' }, { t: A.f1, html: '<em>Together</em>' }, { t: A.f2, html: '<em>Paired</em>' }, { t: A.f3, html: '<em>Space</em>' }, { t: A.calm, html: '<em>Found.</em>' }]);
@@ -108,19 +111,19 @@
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
   Promise.all(["600 24px 'Space Grotesk'", "700 26px 'Space Grotesk'", "500 21px 'Space Grotesk'", "900 28px 'Unbounded'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
-    .then(function(){ IDS.forEach(build); anchors(); seek(1.2); DT.keep($('board')); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+    .then(function(){ IDS.forEach(build); badge('ck1'); badge('ck2'); anchors(); seek(1.2); DT.keep($('board')); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 /*script:end*/
 
 /*stage:begin*/
-<div style="position:absolute;inset:0;background:linear-gradient(170deg,#2f6a5a 0%,#27584b 50%,#1f4a3f 100%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(170deg,#1f4d40 0%,#173d33 50%,#10302a 100%)"></div>
 <div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(10,40,32,.45) 1px,transparent 1.6px) 0 0/6px 6px,radial-gradient(circle,rgba(190,235,215,.16) 1px,transparent 1.6px) 3px 3px/8px 8px"></div>
 <div style="position:absolute;left:-20px;top:-20px;width:660px;height:34px;background:linear-gradient(180deg,#d9d3c4,#9b958a)"></div>
-<div style="position:absolute;left:28px;top:44px;width:150px;height:120px;background:#f4efe4;transform:rotate(-7deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
-<div style="position:absolute;left:250px;top:30px;width:120px;height:96px;background:#ffe27a;transform:rotate(5deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
-<div style="position:absolute;left:398px;top:58px;width:130px;height:110px;background:#cfe8ff;transform:rotate(-4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
-<div style="position:absolute;left:-14px;top:760px;width:190px;height:150px;background:#ffd0d8;transform:rotate(4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
-<div style="position:absolute;left:380px;top:790px;width:170px;height:140px;background:#f4efe4;transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
-<div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(210,255,235,.42),transparent 75%)"></div>
-<div class="lit" style="background:linear-gradient(180deg,rgba(200,255,230,.12),rgba(160,230,200,.05))"></div>
+<div style="position:absolute;left:28px;top:44px;width:150px;height:120px;background:#b9b3a3;transform:rotate(-7deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:250px;top:30px;width:120px;height:96px;background:#a8964a;transform:rotate(5deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:398px;top:58px;width:130px;height:110px;background:#7a95ab;transform:rotate(-4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:-14px;top:760px;width:190px;height:150px;background:#a8808a;transform:rotate(4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:380px;top:790px;width:170px;height:140px;background:#b9b3a3;transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(210,255,235,.2),transparent 75%)"></div>
+<div class="lit" style="background:linear-gradient(180deg,rgba(200,255,230,.06),rgba(160,230,200,.03))"></div>
 /*stage:end*/
