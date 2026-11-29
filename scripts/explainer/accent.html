@@ -73,11 +73,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hud{position:absolute;left:0;bottom:0;width:484px;height:160px;background:#111114;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);z-index:5}
 #meter{position:absolute;left:10px;top:9px;width:440px;display:flex;gap:22px}
 .km-m{padding:11px 18px 13px 16px;border-radius:18px;min-width:118px}
-.km-bad{background:rgba(255,95,109,.32);min-width:160px}.km-good{background:rgba(95,227,192,.27);min-width:160px}
+.km-dim{background:rgba(255,255,255,.07);min-width:160px}.km-dim b{color:#6f6c66}.km-bad{background:rgba(255,95,109,.32);min-width:160px}.km-good{background:rgba(95,227,192,.27);min-width:160px}
 .km-m small{display:block;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);margin-bottom:10px}
 .km-m b{display:inline-block;font:800 72px/.9 var(--f);letter-spacing:-.05em;transform-origin:0 100%;font-variant-numeric:tabular-nums}
 .km-bad b{color:var(--red)}.km-good b{color:var(--acc)}
-#mtag{position:absolute;right:24px;top:66px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--acc);white-space:nowrap;opacity:0}
 #msr{position:absolute;left:-2000px;top:0;white-space:nowrap;font-family:var(--t);visibility:hidden}
 .hook-blue,#hook .acc{color:#4f8dff}
 #wide{left:34px;top:138px;width:472px;height:150px;opacity:0}
@@ -88,10 +87,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .ne{position:absolute;left:218px;top:16px;font:800 54px/1 var(--f);color:var(--paper)}
 #code{left:30px;top:124px;width:450px;height:164px;border-radius:20px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
 #kw{position:absolute;left:22px;top:16px;font:800 92px/1 var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;color:var(--acc)}
-#dots{position:absolute;right:24px;top:128px;width:66px;height:14px;opacity:0}
+#dots{position:absolute;right:24px;top:134px;width:66px;height:14px;opacity:0}
 #dots i{position:absolute;top:0;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
 #dots i:nth-child(1){left:0}#dots i:nth-child(2){left:26px}#dots i:nth-child(3){left:52px}
-#cd{position:absolute;left:22px;top:124px;font:500 17px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd{position:absolute;left:22px;top:126px;font:500 22px/1.3 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc);border-radius:4px}#cd .dim{color:var(--dim)}
 
 </style>
@@ -105,7 +104,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     <div id="scr">
       <div id="sb">9:41</div>
       <div id="pgs"></div>
-      <div id="hud"><div id="meter"></div><div id="mtag">AFTER THE FIX</div><i id="pill"></i></div>
+      <div id="hud"><div id="meter"></div><i id="pill"></i></div>
     </div>
   </div>
 </div></div>
@@ -722,7 +721,7 @@ var KM = (function(){
     // element sound (scripts/explainer/kitsfx.js): every element that enters, moves or changes has a cue by its size, or is marked with the cue that covers it
     KM.mark($('ph'), 'tree', 'the controls move on the bug cues and the colour pops; the settled ones are quiet by design (calm sound, 29 Nov)');
     KM.sfx($('lbl'), A.leave - .2, 'exit', { size: 'small' }); KM.sfx($('band'), A.leave - .1, 'enter', { size: 'medium', g: .6 });
-    KM.mark($('meter'), 'tree', 'each number steps on its bug or landing'); KM.sfx($('mtag'), A.w1 + .6, 'enter', { size: 'small', g: .5 });
+    KM.mark($('meter'), 'tree', 'each number steps on its bug or landing');
     KM.sfx($('wide'), A.wideIn, 'enter', { size: 'medium', g: .6 }); ['wide'].forEach(function(){});
     ['rx1', 'rx2'].forEach(function(id, k){ KM.sfx($(id), TB[k] + .28, 'enter', { size: 'small', g: .6, deg: k }); });
     KM.sfx($('code'), A.fix - .1, 'enter', { size: 'medium' }); KM.mark($('cd'), 'tree', 'the typing ticks'); KM.mark($('kw'), 'self', 'its colour pop'); KM.mark($('dots'), 'self', 'its colour pop');
@@ -730,7 +729,7 @@ var KM = (function(){
     KM.publish();
   }
   function stageCol(t, d, k0){   // the colour of one control: blue, then each stage's colour in a wave (delay d)
-    var c = BLUE, st = [[A.w1 + d, COLS[0][1]], [A.w2 + d, COLS[1][1]], [A.w3 + d, COLS[2][1]]], i;
+    var c = BLUE, st = [[A.w1 + d, COLS[0][1]], [A.w2 + d * .4, COLS[1][1]], [A.w3 + d * .4, COLS[2][1]]], i;
     for (i = 0; i < 3; i++) c = mc(c, st[i][1], E.inOut3(P(t, st[i][0], st[i][0] + .3)));
     return c; }
   function seek(t){
@@ -758,14 +757,14 @@ var KM = (function(){
       o.fill.style.width = (pv * 282).toFixed(1) + 'px'; o.fill.style.background = pcol; o.fill.style.transform = 'scaleY(' + pg.toFixed(3) + ')';
       var pn = Math.round(pv * 100) + '%'; if (o.val.textContent !== pn) o.val.textContent = pn; });
     // the brand's Save pill: pink from the first frame; it follows the value once the value changes (violet, orange)
-    var bcol = mc(mc('#ff5fa8', COLS[1][1], E.inOut3(P(t, A.w2, A.w2 + .3))), COLS[2][1], E.inOut3(P(t, A.w3, A.w3 + .3))); SAVE.forEach(function(s){ s.style.background = bcol; });
+    var bcol = mc(mc('#ff5fa8', COLS[1][1], E.inOut3(P(t, A.w2, A.w2 + .25))), COLS[2][1], E.inOut3(P(t, A.w3, A.w3 + .25))); SAVE.forEach(function(s){ s.style.background = bcol; });
     // the reaction words sit in the empty middle of the page's header row: never in the subtitle band
     [[205, 452, 0, .5], [215, 450, 1, .55]].forEach(function(q){ var s3 = CAM.toScreen(c, q[0], q[1]); $('rx' + (q[2] + 1)).style.left = s3[0].toFixed(1) + 'px'; $('rx' + (q[2] + 1)).style.top = s3[1].toFixed(1) + 'px'; KM.react($('rx' + (q[2] + 1)), t, TB[q[2]] + .28, { rot: q[2] % 2 ? 5 : -7, hold: q[3] }); });
     // ---- the measurement, from frame 0 to the last frame: BEFORE the controls that ignore the brand, AFTER the ones that follow it ----
     var land = [0, 1, 2, 3].map(function(r){ return A.w1 + .3 + r * .16; });
     var after = t >= A.w1 - .05, dip = cl(Math.abs(t - (A.w1 - .05)) / .22);
-    KM.meter($('meter'), t, after ? [{ label: 'ON BRAND', at: land, tone: 'good' }, { label: 'OFF-BRAND', at: [], tone: 'good' }] : [{ label: 'OFF-BRAND', at: COUNT, tone: 'bad' }]);
-    $('meter').style.opacity = dip.toFixed(3); $('mtag').style.opacity = P(t, A.w1 + .5, A.w1 + .8).toFixed(3);
+    KM.meter($('meter'), t, after ? [{ label: 'OFF-BRAND', at: [], tone: 'good' }, { label: 'ON BRAND', at: land, tone: 'good' }] : [{ label: 'OFF-BRAND', at: COUNT, tone: 'bad' }, { label: 'ON BRAND', at: [], tone: 'dim' }]);
+    $('meter').style.opacity = dip.toFixed(3);
     // ---- the hook: word by word; it lifts away before the first sentence ----
     var gone = E.inOut3(P(t, A.leave, A.leave + .25)), st = [];
     for (i = 0; i < HOOK_N; i++) st.push(i === 0 ? -.3 : V.words[i].s - V.lead);
@@ -775,12 +774,12 @@ var KM = (function(){
     var wi = E.out3(P(t, A.wideIn, A.wideIn + .35)) * (1 - P(t, A.fix - .4, A.fix - .15));
     $('wide').style.opacity = wi.toFixed(3); $('wide').style.transform = 'translateY(' + ((1 - E.out3(P(t, A.wideIn, A.wideIn + .35))) * 12).toFixed(2) + 'px)';
     // ---- the fix: the picture's place becomes the code card; the one line is typed, then the value is changed twice ----
-    var mk = T.morph(t), cd = $('code'), lit = function(v){ return '<span class="dim">:root { </span><b>accent-color: ' + v + ';</b><span class="dim"> }</span>'; };
+    var mk = T.morph(t), cd = $('code'), lit = function(v, c){ return '<b>accent-color: <span style="color:' + c + '">' + v + '</span>;</b>'; };
     KM.morph(cd, BOX, CARD, mk); cd.style.opacity = P(t, A.fix - .1, A.fix + .1).toFixed(3);
-    if (t < A.typeEnd + .05) KM.type($('cd'), lit(COLS[0][1]), t, A.fix + .35, A.typeEnd);
+    if (t < A.typeEnd + .05) KM.type($('cd'), lit(COLS[0][1], COLS[0][1]), t, A.fix + .35, A.typeEnd);
     else { var vv = COLS[0][1], tt0 = [A.w2, A.w3];
       for (j = 0; j < 2; j++) { var to = COLS[j + 1][1], n = Math.round(7 * P(t, tt0[j] - .42, tt0[j] - .06)); if (n > 0) vv = to.slice(0, Math.min(n, 7)) + COLS[j][1].slice(Math.min(n, 7)); if (n >= 7) vv = to; }
-      var h2 = lit(vv); if ($('cd').__h !== h2) { $('cd').innerHTML = h2; $('cd').__h = h2; } }
+      var h2 = lit(vv, t >= A.w3 - .42 ? COLS[2][1] : t >= A.w2 - .42 ? COLS[1][1] : COLS[0][1]); if ($('cd').__h !== h2) { $('cd').innerHTML = h2; $('cd').__h = h2; } }
     $('cd').style.opacity = P(mk, .6, 1).toFixed(3);
     // the keyword: ONE LINE, then each colour's name lands big in its colour (a jump with a small overshoot), with its dot and its 01 / 03
     var stg = t >= A.w3 ? 3 : t >= A.w2 ? 2 : t >= A.w1 ? 1 : 0, ts = [0, A.w1, A.w2, A.w3][stg], kj = E.back(P(t, ts, ts + .3), 2.1);
