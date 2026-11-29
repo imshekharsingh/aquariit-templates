@@ -10,7 +10,7 @@ const IST_MS = 5.5 * 3600e3, DAY_MS = 864e5;
 const GH_TTL = 60, DONE_TTL = 6 * 3600, REVIEW_TTL = 120;   // seconds: run lists, a finished run's jobs, the review files
 
 // Output QA check names in plain words (scripts/qa/output-qa.py "OQA <CHECK>")
-const QA_WORDS = { PACE: 'voice too fast or slow', STRAY: 'stray words at the end', LOUD: 'loudness', SOUND: 'sound effects', COLOUR: 'colour', GRADE: 'colour grade',
+const QA_WORDS = { ENDING: 'the ending is cut', PACE: 'voice too fast or slow', STRAY: 'stray words at the end', LOUD: 'loudness', SOUND: 'sound effects', COLOUR: 'colour', GRADE: 'colour grade',
   BULK: 'white blobs on screen', VIBRANCY: 'too dull', SPREAD: 'layout squeezed', EDGES: 'content at the edge', GUESS: 'guess timing', SYNC: 'words not shown in time',
   LICENCE: 'media licence', CALM: 'screen too busy', HUE: 'colour too close to another reel', MUTE: 'unclear without sound', SPLIT: 'before / after not clear',
   DEMO: 'demo looks flat', NUMBERS: 'numbers differ from the voice', DEAD: 'dead stretch', SHEEN: 'glass sheen', HERO: 'main subject too small or still', FILL: 'picture too small' };
@@ -94,7 +94,7 @@ export function criticOf(verdict, rest) {
 }
 // 28 Nov 2026: a check the independent critic waived in the review file ("NUMBERS WAIVER (critic, 28 Nov 2026): ..."); a builder's waiver (no "(critic") counts for nothing
 export function waiversOf(text) {
-  const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m) w.add(m[1]); }
+  const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m && m[1] !== 'ENDING') w.add(m[1]); }   // 29 Nov 2026: a cut ending can never be waived (showreel-53-formfixes: a waived PACE hid it)
   return [...w];
 }
 // the review file: CRITIC: READY / NOT READY on the critic line (item 20), and item 13 (the render's Output QA line) as a fallback for checks

@@ -7,6 +7,7 @@ const run = (fail) => ({ status: 'completed', conclusion: 'failure', updated_at:
 const W = waiversOf('x\nNUMBERS WAIVER (critic, 28 Nov 2026): not a number.\nHUE WAIVER (builder): mine.\n');
 ok('waiversOf reads critic waivers only', W.length === 1 && W[0] === 'NUMBERS');
 const rv = { waivers: W }, num = 'NUMBERS: counter at (608, 978) shows "6"', hue = 'HUE: too close';
+ok('an ENDING waiver counts for nothing', waiversOf('ENDING WAIVER (critic, 29 Nov 2026): fine.\nPACE WAIVER (critic, 29 Nov 2026): ok.').join(',') === 'PACE');
 ok('all failing checks waived = done', qaStage(render, run([num]), rv, rStage).s === 'done');
 ok('the real annotation form "- NUMBERS: ..." is waived too', qaStage(render, run(['- ' + num]), rv, rStage).s === 'done');
 ok('one unwaived failing check = fail', qaStage(render, run([num, hue]), rv, rStage).s === 'fail');

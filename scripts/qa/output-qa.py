@@ -276,6 +276,20 @@ def window(spec, heard, span):
     return (t, t + float(spec.get('span', span))) if t is not None else None
 
 
+def ending_check(text, heard, dur):
+    """ENDING (owner, 29 Nov 2026: web showreel-53-formfixes "cut off in the end"): the reel was 18.6 s, the narration 19.1 s, so the last sentence was cut and a
+    reviewer's waiver of the PACE line ("not heard") hid it. Measured on the FINAL mp4's audio: the script's last word must be heard, and the voice must end at
+    least 0.8 s before the video does. Never waivable (src/journey.js waiversOf ignores ENDING)."""
+    if not text or heard is None: line('ENDING', 'SKIP', 'no narration or no recogniser on this runner'); return
+    want = vwords(plain(text))
+    if not want: line('ENDING', 'SKIP', 'no narration'); return
+    m = align(want, heard); last = len(want) - 1
+    if last not in m: line('ENDING', 'FAIL', f'the last scripted word ("{want[-1]}") is not heard in the final video ({dur:.1f} s): the ending is cut'); return
+    en = heard[m[last]][2]; gap = dur - en
+    if gap < .8: line('ENDING', 'FAIL', f'the voice ends {gap:.2f} s before the video ends (at least 0.8 s): the last words may be cut or the reel ends on the word')
+    else: line('ENDING', 'PASS', f'the last word ends at {en:.1f} s, {gap:.1f} s before the video ends ({dur:.1f} s)')
+
+
 def voice_checks(text, speeds, heard):
     slow = [s for s in speeds if s < T['min_speed']]
     if slow: line('PACE', 'FAIL', f'voice speed {min(slow)} in the config (natural speed is 1.0; at least {T["min_speed"]})')
@@ -1198,6 +1212,7 @@ def main():
     except ImportError as e: heard = None; print(f'::warning::no recogniser: {e}')
     licence_check(c, ch)
     voice_checks(text, speeds, heard) if text else line('PACE', 'SKIP', 'no narration in the config')
+    ending_check(text, heard, dur)
     sound_checks(mp4, logs)
     F = frames(mp4, fps, 270, 480)
     look3d = c.get('look') == '3d'   # the colour-world 3D look (26 Nov 2026, design/3d-kit-phase2.md): its LOOK gold is gold.json "tech3d", and saturated fill may cover more of the frame
