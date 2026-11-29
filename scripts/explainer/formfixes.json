@@ -2,7 +2,7 @@
  "name": "showreel-53-formfixes",
  "seek": "scripts/explainer/formfixes.html",
  "style": "Black look, REFERENCE-FIRST list reel (reference 10, design/references.md R-ref 26 Nov): a counting pill 01/05, one item every ~2.7 s, five NEW phone-form fixes each a mini story on a rebuilt UI (problem red, fix green), ONE recurring 'Your form' card whose checklist starts as five red problems and turns green one by one, a report card at the end; frosted teal cards on black, amber accent",
- "dur": 18.6,
+ "dur": 20.8,
  "fps": 60,
  "blur": 3,
  "shutter": 0.45,
