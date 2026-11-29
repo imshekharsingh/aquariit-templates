@@ -1655,3 +1655,7 @@ Format (at most 6 lines):
 - Done: PROMOTE numbers added to design/rules-web.md (details-format, dynamic-fix), rules-tech.md (kit-engine, myth-verdict with the small-base caveat), rules-c3.md (c3-journey, plus the design-series rule S1 checked against captions.json); DROP lines for web-comment-ask, web-touch-bug and c3-guess in design/playbook.md; one Results log line in design/experiments.md.
 - Lesson: most of these promotions were already rules; the audit keeps reprinting them, so the numbers now sit in the rules and the audit lines can be read as already done.
 - Left: nothing.
+## 2026-11-30 · claude/stills-check-wifi-rtt-30nov · stills check, tech wifi-rtt
+- Done: outside stills check of showreel-tech-wifi-rtt: REDO line written at the end of its direction card (step 4 voice vs card, YOU ARE HERE on the circles, "typically" in voice line 6, 23 px chips, TIME is 84 px at 1080 not 168).
+- Lesson: the build branch was merged before the stills check landed; the check goes on its own branch.
+- Left: the builder applies the five fixes before the render.
