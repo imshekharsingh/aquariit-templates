@@ -83,16 +83,16 @@
     var mk = Math.min(1, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5))); $('ctx').style.filter = 'grayscale(' + (.2 * (1 - mk)).toFixed(3) + ') brightness(' + (.8 + .2 * mk).toFixed(3) + ') saturate(1)';
     DT.sweep(t, [A.d1, A.d2, A.d3, A.easy]);
     DT.hook(t, '<i>Stop</i> <i>writing</i> <i>in</i> <em><i>all</i> <i>caps.</i></em>', A.hook);
-    var ro = 1 - P(t, A.turns - .3, A.turns);
+    var ro = 1 - P(t, A.turns - .3, A.turns);   // both rings and labels fully lit from frame 0 (stills check, card line 1)
     [[.35, { x: BX + 22, y: BY + 52, w: 364, h: 72, r: 12 }, 'ALL CAPS', BX + 24, BY + 318], [.65, { x: BX + 22, y: BY + 142, w: 364, h: 138, r: 14 }, 'A WALL', BX + 150, BY + 318]].forEach(function(q, i){
-      DT.box('ring' + i, q[1], P(t, q[0], q[0] + .3) * ro, '#ff5f5f'); DT.chip('rl' + i, q[2], q[3], q[4], P(t, q[0] + .1, q[0] + .35) * ro, 'r sm'); });
+      DT.box('ring' + i, q[1], ro, '#ff5f5f'); DT.chip('rl' + i, q[2], q[3], q[4], ro, 'r sm'); });
     DT.chip('hard', 'HARD <b>TO READ</b>', 300, 352, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
     DT.chip('shp', 'CAPS = <b>FLAT BOXES</b>', 120, 352, P(t, A.shapes - .3, A.shapes) - P(t, A.f1 - .2, A.f1 + .1));
     DT.chip('c1', 'SENTENCE <b>CASE</b>', 120, 352, P(t, A.sent, A.sent + .3) - P(t, A.f2 - .1, A.f2 + .2));
     DT.sel('s2', { x: BX + 14, y: BY + 18, w: tg.offsetWidth + 22, h: 36 }, P(t, A.labels - .2, A.labels + .1) * (1 - P(t, A.d2 + .2, A.d2 + .5)));
     DT.chip('c2', 'CAPS · <b>SHORT LABELS</b>', 200, 352, P(t, A.labels, A.labels + .3) - P(t, A.f3 - .1, A.f3 + .2));
     DT.hmeasure('ls', BX + 20, BX + 20 + tg.offsetWidth, BY + 16, P(t, A.space, A.space + .3) * (1 - P(t, A.calm - .2, A.calm + .1)), 'SPACED');
-    DT.chip('c3', 'SPACE OUT · <b>CAPS</b>', 200, 352, P(t, A.space + .1, A.space + .4) - P(t, A.calm - .2, A.calm + .1));
+    DT.chip('c3', 'SPACE OUT · <b>CAPS</b>', 280, 352, P(t, A.space + .1, A.space + .4) - P(t, A.calm - .2, A.calm + .1));
     [[A.d1, BX + 200, BY + 200], [A.d2, BX + 200, BY + 90], [A.d3, BX + 120, BY + 36]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#ffb35a'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
     $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(255,179,90,.55)';
@@ -104,7 +104,7 @@
     var ri = -1; (A.RL || []).forEach(function(r){ if (t >= r[0]) ri = r[1]; });
     var words = [].slice.call(document.querySelectorAll('#tag .w, #hd .w, #pa .w'));
     words.forEach(function(w, i){ var on = ri >= 0 && i === ri % words.length && t < A.read; w.style.background = on ? 'rgba(255,179,90,.45)' : 'transparent'; w.style.borderRadius = '4px'; });
-    DT.proof(t, A.proof, { flash: .5, x: 78, y: 652, s: .30, tx: 100, ty: 638 });
+    DT.proof(t, A.proof, { flash: .5, x: 78, y: 690, s: .24, tx: 96, ty: 676 });
     DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.calm, end: 1, sym: '✓', label: 'CALM' }]);
     DT.title(t, [{ t: A.hook, html: 'Why does it <em>shout</em>?' }, { t: A.f1, html: 'Fix 1 · <em>sentence case</em>' }, { t: A.f2, html: 'Fix 2 · <em>short labels</em>' }, { t: A.f3, html: 'Fix 3 · <em>space caps</em>' }, { t: A.calm, html: 'Calm. <em>Easy.</em>' }]);
     KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), Math.min(A.end, V.end + .8), function(w){ return /^(hard|lowercase|shapes|sentence|case|labels|space|caps|easy)/i.test(w) ? 'var(--amb)' : null; });
