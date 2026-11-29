@@ -1,0 +1,76 @@
+{
+ "name": "showreel-52-threefixes",
+ "seek": "scripts/explainer/threefixes.html",
+ "style": "Black look, a numbered list of three one-line fixes as three stacked live demos (a ticking score with proportional digits, a tab bar whose bold tab grows, a photo that shoves a button), all jumpy from frame 0 and fixed one by one on the spoken word; a total WIGGLE counter takes the hook's place and falls to 0; the proof frame keeps changing with zero shift; violet accent, rose for broken",
+ "dur": 16.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your UI wiggle? A single line fixes each. First, numbers: tabular nums gives every digit the same width. Next, tabs: a hidden bold copy stops the bold tab growing. Last, photos: aspect ratio saves their space before they load. Now nothing moves.",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    28,
+    392,
+    512,
+    784
+   ],
+   "subject": [
+    34,
+    392,
+    480,
+    560
+   ],
+   "from": 5.4,
+   "to": 6.8
+  },
+  "mute": {
+   "before": {
+    "say": "wiggle"
+   },
+   "after": {
+    "say": "nothing"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why does your UI wiggle? 👆 Three one-line fixes for the jumps people notice on a phone.\n\n1) Numbers that shift as digits change: font-variant-numeric: tabular-nums; gives every digit the same width.\n\n2) A tab bar that jumps when the active tab turns bold: add a hidden bold copy to each tab, .tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden }, so a tab is always as wide as its bold self.\n\n3) A button that is shoved down when a photo loads: img { aspect-ratio: 16 / 9; } reserves the space before it arrives.\n\nSupport (MDN browser-compat-data): tabular-nums Chrome 52, Firefox 34, Safari 9.1; aspect-ratio Chrome 88, Firefox 89, Safari 15; attr() in content works everywhere. (Tabular figures need a font that has them.)\n\n💾 Save this list for your next UI review, and send it to whoever keeps shipping jumpy tabs.",
+ "keywords": [
+  "tabular-nums css",
+  "css layout shift fixes",
+  "aspect-ratio css image",
+  "tab bar jumping css",
+  "font-variant-numeric",
+  "cumulative layout shift css",
+  "CSS tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdevelopment",
+  "#uidesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric",
+   "note": "MDN font-variant-numeric (page source, read 29 Nov 2026): tabular-nums sets figures of the same width, proportional-nums figures of different widths; browser-compat-data: Chrome 52, Firefox 34, Safari 9.1"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio",
+   "note": "MDN aspect-ratio (page source, read 29 Nov 2026): defines the desired width-to-height ratio of an element's box; browser-compat-data: Chrome 88, Firefox 89, Safari 15"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content",
+   "note": "the hidden bold copy: attr() in content, as in the 24 Nov tab-wiggle reel (showreel-46-tabwiggle sources)"
+  }
+ ]
+}
