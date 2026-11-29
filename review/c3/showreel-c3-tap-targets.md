@@ -27,7 +27,7 @@ qa/align.mjs on scripts/channel3/tap-targets.json.
 Owner feedback (design/owner-feedback.md) against the stills: "doesn't look aligned": ALIGN where the scene declares groups; "drum-like sounds": no drum kinds; "frame 0": one message first, the flaw obvious at phone size; "feels useless": every element on screen takes part; numbers on screen never run ahead of the voice (end states as words); "same background": its own stage.
 
 
-13. After the render: PENDING (render 1 not started)
+13. After the render: PENDING (render 2). Render 1 (run 46204893022) failed: Output QA failed only ELEMENTS (nothing new for 3.2 s at 15.8-19.0 s, limit 3.0); every other check passed (GRADE 0.69, LOOK matches gold, DEAD none with visual change in 97% of steps, FILL 93%, VARIETY 16%), FLICKER only a warning. Fix for render 2 (the last): reel cut from 19 s to 17.6 s so the held tail is under 2 s.
 
 Rebuild notes (29 Nov): voice is seven spoken sentences with breaths (V1-V3); before = two small buttons side by side with no gap (B1, source NN/g); fresh cobalt-blue colour world with the broken state kept saturated; claim on frame 0 leaves at the second sentence (first build had it leaving at 0 s, caught on the stills); ticks on every slot, chip and tap (KREF.tick); bed 4 dB lower; BEFORE thumbnail 230 px wide at 1080.
 Lab inputs closed (direction card): sound hit on every change, bed lower, small actions inside the card.
@@ -36,4 +36,4 @@ PREMIUM: animation 7/10 (t 8-10.6 buttons spring and measure), cleanliness 7/10 
 STILLS CHECK: PENDING (outside session)
 Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
 Stills check notes (29 Nov): round 1 REDO (7 points) and round 2 REDO (2 points: rings fully lit at t=0, NO GAP label clear of the thumb) both applied; Fable was out of credits so the check ran on Opus.
-PREFLIGHT-ALL: PASS 73fd3c70 (showreel-c3-tap-targets, 22 s)
+PREFLIGHT-ALL: PASS dfd5efa0 (showreel-c3-tap-targets, 22 s)

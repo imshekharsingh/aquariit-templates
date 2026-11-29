@@ -40,7 +40,7 @@
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#ffb35a', '#ff7a45');
   // spoken sentences with breaths (rules-c3.md V1-V3); the before is the everyday draft: two small buttons side by side, no gap (B1)
   var TEXT = "Your thumb keeps missing this button. It's too small. Turns out, a thumb needs room. First, make it bigger. Next, add space between the buttons. Then make the main one biggest. Now one tap does it.";
-  var DUR = 19, BX = 121, BY = 396, V, PH, A = {}, CAM, SLT = [];
+  var DUR = 17.6, BX = 121, BY = 396, V, PH, A = {}, CAM, SLT = [];
   // the two buttons in board-screen px (inside the 11 px bezel): A tiny and touching, 1 bigger, 2 apart, 3 the main one full width
   var BK = [{ x: 168, y: 300, w: 52, h: 22, f: 11 }, { x: 40, y: 286, w: 112, h: 52, f: 18 }, { x: 28, y: 286, w: 116, h: 52, f: 18 }, { x: 14, y: 252, w: 270, h: 60, f: 22 }];
   var CN = [{ x: 222, y: 300, w: 56, h: 22, f: 11 }, { x: 156, y: 286, w: 112, h: 52, f: 18 }, { x: 168, y: 286, w: 116, h: 52, f: 18 }, { x: 89, y: 326, w: 120, h: 40, f: 16 }];

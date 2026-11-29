@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/tap-targets.html",
  "engine": "design",
  "dt": 2,
- "dur": 19,
+ "dur": 17.6,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -58,7 +58,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 19,
+    "to": 17.6,
     "sides": [
      "left",
      "right",
@@ -87,7 +87,7 @@
    ],
    [
     13.5,
-    19,
+    17.6,
     "the closing chips sit on the phone's top edge, the toast drops over the card, the BEFORE flash covers the design for half a second and then a miniature of the before card lies at its corner with its tags; those tiny words and tags are part of that picture"
    ]
   ]
