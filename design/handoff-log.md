@@ -1627,3 +1627,6 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/sound-mixer-calm · Calm sound mixer and finer action counter
 - Done: shared mixer made calm (one sound per beat, 17 dB under the voice, warm, attacks trimmed, 20 ms early, per-reel fx_db), SOUND check now a density limit, mixer test in npm run check, action counter cell floor 6 %, design notes updated.
 - Left: re-run refs 15, 16, 18, 19 and the three posted reels on the lab for before/after, then tell the v7 session it is merged.
+## 2026-11-29 · claude/calm-recal · Counter re-calibration result
+- Done: lab re-run on refs 15, 16, 18, 19 and the three posted reels; scale unchanged; result block in design/references.md and a Progress line in design/handoff.md.
+- Left: the 30 Nov builds are the first reels with the calm mixer; reviewers read the SOUND DETAIL density line.
