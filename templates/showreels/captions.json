@@ -3405,7 +3405,7 @@
   ]
  },
  "showreel-51-fieldsize": {
-  "postOn": "2026-11-29",
+  "postOn": "2026-12-20",
   "postAt": "19:00",
   "caption": "Why can't you see what you just typed? 👆 The text box stays two lines tall, so every new line pushes an older one out of sight. You scroll up to check what you wrote.\n\nThe fix: one line of CSS.\n\ntextarea { field-sizing: content; }\n\nThe box now grows with its text and shrinks back when it is empty. Add a max-height and it stops growing and scrolls only when it really has to. Chrome 123, Safari 26.2, Firefox 152.\n\n💾 Save this for your next chat box or comment field, and send it to whoever still fights textarea heights with JavaScript.",
   "keywords": [
@@ -3426,7 +3426,7 @@
   ],
   "channel": "web",
   "concept": "a chat text box stuck at two rows pushes older lines out of sight (LINES HIDDEN counts up in red) against field-sizing: content, the same box growing with its text and the count flipping to 0, one wide composer broken then fixed in place",
-  "about": "29 Nov: web, a form-input topic type with a visible bug in frame 0 (W29-1, builder pick after @starting-style turned out to be used twice); the critic's 28 Nov upgrades applied (one wide card, the fix as the payoff); field-sizing: Chrome 123, Safari 26.2, Firefox 152 | BACKUP: replaced in the 19:00 slot on 29 Nov by showreel-53-formfixes (reviewer: better than backup); hidden 29 Nov after the swap, kept for later use.",
+  "about": "29 Nov: web, a form-input topic type with a visible bug in frame 0 (W29-1, builder pick after @starting-style turned out to be used twice); the critic's 28 Nov upgrades applied (one wide card, the fix as the payoff); field-sizing: Chrome 123, Safari 26.2, Firefox 152 | BACKUP: replaced in the 19:00 slot on 29 Nov by showreel-53-formfixes (reviewer: better than backup); hidden 29 Nov after the swap, kept for later use. | postOn moved from 2026-11-29 to 2026-12-20 on 29 Nov (a hidden reel dated today is shown first on the web card as held and hid the ready reel showreel-53-formfixes); it has no post date until it is used.",
   "aiLabel": false,
   "experiment": {
    "id": "web-grow-to-fit",
