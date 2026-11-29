@@ -763,7 +763,7 @@ var KM = (function(){
     // ---- the measurement, from frame 0 to the last frame: BEFORE the controls that ignore the brand, AFTER the ones that follow it ----
     var land = [0, 1, 2, 3].map(function(r){ return A.w1 + .3 + r * .16; });
     var after = t >= A.w1 - .05, dip = cl(Math.abs(t - (A.w1 - .05)) / .22);
-    KM.meter($('meter'), t, after ? [{ label: 'OFF-BRAND', at: [], tone: 'good' }, { label: 'ON BRAND', at: land, tone: 'good' }] : [{ label: 'OFF-BRAND', at: COUNT, tone: 'bad' }, { label: 'ON BRAND', at: [], tone: 'dim' }]);
+    KM.meter($('meter'), t, after ? [{ label: 'OFF-BRAND', from: 4, step: -1, at: land, tone: t >= land[3] ? 'good' : 'bad' }, { label: 'ON BRAND', at: land, tone: t >= land[3] ? 'good' : 'dim' }] : [{ label: 'OFF-BRAND', at: COUNT, tone: 'bad' }, { label: 'ON BRAND', at: [], tone: 'dim' }]);
     $('meter').style.opacity = dip.toFixed(3);
     // ---- the hook: word by word; it lifts away before the first sentence ----
     var gone = E.inOut3(P(t, A.leave, A.leave + .25)), st = [];
