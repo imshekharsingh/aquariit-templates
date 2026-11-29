@@ -88,7 +88,7 @@ Every tech reel from 24 Nov is built on techkit/kit3d.js and must reach 7+ on al
 Why: the first 3D reel had seven real shots but one sideways whip six times, stepped ghost copies in every whip, shots that slammed in and froze, flat teal chips, and two words on top of the object. What changed in the kit: techkit/README.md "The 3D kit".
 
 ## K0. The kit engine (owner, 15 Nov 2026: "port the owner's kit as it is ... get past our engine if it's not helping"; E26)
-PROMOTED 18 Nov 2026 (tech-kit-engine: 2 WINs, 0 LOSEs at 24 h: night mode 1,468 vs median 123, 120 Hz 958 vs 123; 5 ATM 1,203 at its first reading).
+PROMOTED 18 Nov 2026, re-confirmed 30 Nov audit (tech-kit-engine: 4 WINs, 0 LOSEs; at 24 h night mode 1,468 vs median 123, 120 Hz 958 vs 123; 5 ATM 1,203 at its first reading). Experiment E26: WIN = reach 150+ or saves + shares 3+ and watch above the 20 s median.
 Tech reels are built on techkit/ (techkit/README.md): the owner's motion kit (design/kits/motion_kit.zip, motion_content_prompt.md), topic
 `"engine": "kit"`, a scene in techkit/scenes/. The shared frame (techkit/base.html: header y 250, chip y 408, hero y 500-1200, panel y 1240,
 captions y 1430) is the default layout; a format may hide the panel or header and use the space for the world (from 22 Nov). Kept: SAFE
@@ -126,7 +126,7 @@ ZONE, OVERLAP, SUBTITLES, CAPTIONS, FLOW (techkit/preflight.mjs), PREFLIGHT voic
   generically by us); every spec from the maker's official spec or support page (or the standard), cited in the topic's "sources" with the date read.
 - **F4. One useful verdict a viewer can act on**, said in the last line and shown on the product: the reason to save and send. The caption
   repeats it in text with the numbers and invites a send to a named kind of friend.
-- **F5. Myth days carry a verdict stamp** (PROMOTED 14 Nov 2026, tech-myth-verdict: 3 WINs of 3 at 24 h): on a quickmyth reel the belief is
+- **F5. Myth days carry a verdict stamp** (PROMOTED 14 Nov 2026, re-confirmed 30 Nov audit, tech-myth-verdict: 3 WINs, 0 LOSEs; honest size: tech reach was near 120 at that time, so the win is small, a few points above a very low base (close-apps +6%, heat-battery +2%, drain-zero +2% at 72 h), not proof of a big lift): on a quickmyth reel the belief is
   stamped MYTH (or TRUE) in frame 0 and the stamp returns on the verdict.
 
 ## Voice, length and gates (V1-V4, kept from the old rulebook)

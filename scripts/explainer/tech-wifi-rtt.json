@@ -1,0 +1,90 @@
+{
+ "name": "showreel-tech-wifi-rtt",
+ "seek": "scripts/explainer/tech-wifi-rtt.html",
+ "style": "Tech 2.5D system map (engine of showreel-tech-hz1100; design/references.md R-ref 27 Nov 2026): one camera over one canvas, a line out, a loop, a line back; NEW colour world: warm umber ground (hue about 15) and a fresh six-colour set; fixed title, step pill, ghost of the next card, light wedges and dim sub-nodes; opens on a phone and a router with a ping bouncing between them and ends on the same framing",
+ "dur": 24.0,
+ "fps": 60,
+ "blur": 2,
+ "shutter": 0.4,
+ "width": 540,
+ "height": 960,
+ "vignette": false,
+ "grain": 2,
+ "cover": 0.6,
+ "voice": {
+  "text": "Your phone knows how far your router is. One: it sends a tiny message. Two: the router answers back. Three: it times the whole round trip. Four: that time gives the distance. Five: no login, only your phone knows. Six: three circles meet on you, within two metres. So yes: no GPS needed.",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "at": [
+   0.2,
+   3.6,
+   6.0,
+   8.4,
+   11.6,
+   14.2,
+   17.0,
+   20.4
+  ]
+ },
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0.0,
+    "to": 2.9,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the camera is close on the opening phone and router window; the dim tiles around it run past the frame on purpose (the pull-back reveals them at 2.8-3.4 s)"
+   },
+   {
+    "from": 20.4,
+    "to": 23.4,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the payoff banner WITHIN 1-2 METRES is a tilted band that runs edge to edge across the top third on purpose (the reference's kinetic banner)"
+   },
+   {
+    "from": 23.4,
+    "to": 24.0,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the last move goes home to the opening window's framing (the loop): the dim tiles run past the frame as at frame 0"
+   }
+  ],
+  "textclear_ok": [
+   [
+    5.25,
+    6.0,
+    "the check's A and B pictures differ at one pixel (x 348, y 598 css) on the red border corner of card 1 where tile 3's dim corner passes under it; no text is there (the digit badge of tile 3 steps aside in this window, looked at on the 5.4, 5.7 and 6.0 s stills)"
+   ]
+  ]
+ },
+ "caption": "Your phone can measure how far your router is, with no GPS. 📡 Here is how, step by step.\n\n1. It sends a tiny message to the router.\n2. The router answers back.\n3. The phone times the whole round trip.\n4. That time, multiplied by the speed of light, gives the distance.\n5. It does not even join the Wi-Fi, and only your phone learns the distance.\n6. Ask three or more routers and the circles meet on you, typically within 1-2 metres.\n\nThe catch: both your phone and the router must support Wi-Fi round-trip timing (Android 9 or newer, location on). Not every phone or router does.\n\nWould you use it indoors where GPS fails? 👇\n\nSource: Android developer documentation, Wi-Fi location: Wi-Fi RTT. The phone, router and circles are drawn as an example.",
+ "keywords": [
+  "wifi rtt",
+  "how gps works indoors",
+  "wifi distance",
+  "android wifi",
+  "indoor navigation",
+  "how wifi works",
+  "tech explained"
+ ],
+ "hashtags": [
+  "#tech",
+  "#wifi",
+  "#android",
+  "#techexplained",
+  "#gadgets"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.android.com/develop/connectivity/wifi/wifi-rtt",
+   "note": "Android Developers, Wi-Fi location: Wi-Fi RTT (read 30 Nov 2026): measure the distance to RTT-capable access points; three or more give a position typically accurate within 1-2 meters; the device does not need to connect to the access points; only the requesting device learns the distance; the distance is the round-trip time of a packet multiplied by the speed of light (IEEE 802.11-2016 FTM); needs phone and access point support, Android 9 (API 28) or later, location services on."
+  }
+ ]
+}

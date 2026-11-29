@@ -1648,3 +1648,17 @@ Format (at most 6 lines):
 ## 2026-11-30 · claude/web-reel-30nov · Web showreel-54-accent: browser-blue controls recoloured by one line (accent-color), build pushed
 - Done: ESCALATE day (second ALARM), so a new topic type and a new format: topic W30-1 (bank "Mon 30 Nov", own-model pick logged in design/pick-log.md, MDN and browser-compat-data re-read 30 Nov); scene from the tabwiggle gold with the demo rebuilt (one settings page, eight controls running from frame 0, recoloured in place in a wave to pink, violet and orange; a code card with a 92 px keyword per colour; OFF-BRAND 4 to 0 and ON BRAND 4); reference 23 direction card with the three lab gaps; review file items 1-12 and 14-18; captions.json entry (postOn 2026-11-30, postAt 19:00); stills sheet.
 - Left: outside stills check, full preflight, ONE render (voice vs picture checked first: estimate 14.4 s, expected real about 16.8 s in an 18.6 s reel), Output QA, action count, reviewer, lab line under Lab v3.
+## 2026-11-30 · claude/tech-reel-30nov · Tech reel showreel-tech-wifi-rtt built (evergreen, Wi-Fi ranging)
+- Done: topic T30-1 (Android Wi-Fi RTT, facts from developer.android.com read 30 Nov), scene and config in scripts/explainer/tech-wifi-rtt.*, direction card, review file, captions entry (postOn 30 Nov 20:30), pick-log and topic-bank lines; local preflight passes except the outside stills check.
+- Left: outside stills check, one render, Output QA, the reviewer session, the real-MP4 lab line in design/references.md.
+## 2026-11-30 · claude/refs-23-24-study · Refs 23 and 24 studied (lab run 46323546142; ref 24 a screenshot, looked at)
+- Done: ref 23 (43 s step-by-step tutorial recording) measured with the lab and read on the sheets and strips: pattern card, scorecard against Turns Out card-margins, coverage card, take / do-not-take in design/references.md; ref 24 (Turns Out screenshot, the lab fails on stills) measured by hand on the preview: dead top 160 px, spoken line touching the pill; the fix is rule P3 in design/rules-c3.md. Kit pieces KREF.stepScene and DT.lanes and three reviewer questions (design/critic.md "Step scenes and top margin") in design/todo.md.
+- Left: build the two kit pieces (helper queue); the lab should accept image references without failing (KeyError: duration, scripts/qa/ref-lab.py); the Turns Out 14:00 builder reads rule P3 and applies the fix today.
+## 2026-11-30 · claude/audit-30nov · audit actions applied
+- Done: PROMOTE numbers added to design/rules-web.md (details-format, dynamic-fix), rules-tech.md (kit-engine, myth-verdict with the small-base caveat), rules-c3.md (c3-journey, plus the design-series rule S1 checked against captions.json); DROP lines for web-comment-ask, web-touch-bug and c3-guess in design/playbook.md; one Results log line in design/experiments.md.
+- Lesson: most of these promotions were already rules; the audit keeps reprinting them, so the numbers now sit in the rules and the audit lines can be read as already done.
+- Left: nothing.
+## 2026-11-30 · claude/stills-check-wifi-rtt-30nov · stills check, tech wifi-rtt
+- Done: outside stills check of showreel-tech-wifi-rtt: REDO line written at the end of its direction card (step 4 voice vs card, YOU ARE HERE on the circles, "typically" in voice line 6, 23 px chips, TIME is 84 px at 1080 not 168).
+- Lesson: the build branch was merged before the stills check landed; the check goes on its own branch.
+- Left: the builder applies the five fixes before the render.

@@ -2531,9 +2531,41 @@
  "showreel-c3-event-poster": {
   "channel": "c3",
   "engine": "design",
-  "onGo": true,
-  "concept": "Design series · When is this event? You can't tell. 🏮 (a lantern-walk poster on a notice board whose date, time and place are scattered, tiny and tilted, fixed in three moves: date and time in one block, the place right under, space between groups)",
-  "note": "Design series, queue of 10 (21 Nov 2026). No date (owner: upload based on response); posted from the Turns Out section when the owner chooses."
+  "concept": "Design series · When is this event? It's hard to tell. 🏮 (a lantern-walk poster pinned on a green felt notice board, every line one size with the same gap between each, fixed in three moves: date and time into one group, place and details into one group, space between the groups)",
+  "note": "Rebuilt on the improved design kit (30 Nov 2026) from the held event-poster design; checked against every posted reel first: never posted (captions history, Instagram collect POSTED and REEL lines 11-29 Nov). Audit 30 Nov ESCALATE: a viewer-owned object, a green felt world and a proximity fix.",
+  "postOn": "2026-11-30",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "When is this event? It's hard to tell. 🏮\n\n1. Date and time in one group. Put the time right under the date, so the two read as one fact.\n2. Place and details in one group. The park and \"bring a torch\" belong together, so keep them close.\n3. Space between the groups. Things that sit close look related; a clear gap says \"this is something else\".\n\nSave this for your next poster, flyer or invite. Which poster made you hunt for the date?",
+  "keywords": [
+   "poster design tips",
+   "event poster layout",
+   "proximity in design",
+   "gestalt principles",
+   "graphic design for beginners",
+   "flyer design"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#typography",
+   "#posterdesign",
+   "#layoutdesign"
+  ],
+  "refs": [
+   "R-ref 26 Nov: 10"
+  ],
+  "style": {
+   "lengthS": 19,
+   "wordsPerS": 2.2,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "an event poster on a green felt notice board",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  },
  "showreel-c3-all-caps": {
   "channel": "c3",
@@ -3579,5 +3611,51 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-tech-wifi-rtt": {
+  "channel": "tech",
+  "postOn": "2026-11-30",
+  "postAt": "20:30",
+  "format": "xray",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "How a phone measures the distance to a router with no GPS (Android Wi-Fi RTT), as a 2.5D system map on a warm umber ground: your phone sends a tiny message, the router answers back, the phone times the round trip and that time (times the speed of light) is the distance, three or more routers make the circles meet on you, typically within 1-2 m; it does not join the Wi-Fi and only the phone learns the distance. 24 s. Opens on the answer (within 1-2 m) with a ping bouncing between a phone and a router. Payoff: within 1-2 metres, no GPS needed. Source: Android Developers, Wi-Fi location: Wi-Fi RTT (read 30 Nov 2026).",
+  "experiment": {
+   "id": "tech-warm-ground-keyword-jump",
+   "change": "first tech 2.5D reel on a warm umber ground (hue about 15, against purple-black and ink-green) with a 168 px keyword jump (TIME to DISTANCE), a phrase caption whose current word lifts and a calm one-sound-per-beat mix",
+   "vs": "median"
+  },
+  "caption": "Your phone can measure how far your router is, with no GPS. 📡 Here is how, step by step.\n\n1. It sends a tiny message to the router.\n2. The router answers back.\n3. The phone times the whole round trip.\n4. That time, multiplied by the speed of light, gives the distance.\n5. It does not even join the Wi-Fi, and only your phone learns the distance.\n6. Ask three or more routers and the circles meet on you, typically within 1-2 metres.\n\nThe catch: both your phone and the router must support Wi-Fi round-trip timing (Android 9 or newer, location on). Not every phone or router does.\n\nWould you use it indoors where GPS fails? 👇\n\nSource: Android developer documentation, Wi-Fi location: Wi-Fi RTT. The phone, router and circles are drawn as an example.",
+  "keywords": [
+   "wifi rtt",
+   "how gps works indoors",
+   "wifi distance",
+   "android wifi",
+   "indoor navigation",
+   "how wifi works",
+   "tech explained"
+  ],
+  "hashtags": [
+   "#tech",
+   "#wifi",
+   "#android",
+   "#techexplained",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 24,
+   "wordsPerS": 2.4,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "system map",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  },
+  "refs": [
+   "R-ref 28 Nov: 18",
+   "Lab v3 29 Nov: keyword jump"
+  ]
  }
 }

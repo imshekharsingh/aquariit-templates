@@ -2,7 +2,7 @@
  "name": "showreel-c3-event-poster",
  "seek": "scripts/channel3/event-poster.html",
  "engine": "design",
- "dur": 16,
+ "dur": 19,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -10,23 +10,31 @@
  "vignette": false,
  "cover": 0.6,
  "voice": {
-  "text": "When is this event? You can't tell. Turns out, related things sit together. Fix one: date and time together. Fix two: the place right under. Fix three: space between groups. Found it in a second.",
+  "text": "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now you can find it in a second.",
   "voice": "af_heart",
-  "speed": 1
+  "speed": 1,
+  "gap": [
+   0.3,
+   0.35,
+   0.4,
+   0.3,
+   0.3,
+   0.4
+  ]
  },
  "experiment": {
   "id": "c3-design-series",
   "change": "design-tutorial format (queue of 10)",
   "vs": "median"
  },
- "caption": "When is this event? You can't tell. 🏮\n\n1. Date and time together, in one block. Things placed close together are read as one group.\n2. The place right under it. When, then where: one look answers both.\n3. Space between groups. Extra space tells the eye where one group ends and the next begins.\n\nSave this for your next poster, flyer or event post. What do you look for first on a poster?",
+ "caption": "When is this event? It's hard to tell. 🏮\n\n1. Date and time in one group. Put the time right under the date, so the two read as one fact.\n2. Place and details in one group. The park and \"bring a torch\" belong together, so keep them close.\n3. Space between the groups. Things that sit close look related; a clear gap says \"this is something else\".\n\nSave this for your next poster, flyer or invite. Which poster made you hunt for the date?",
  "keywords": [
   "poster design tips",
-  "event flyer design",
+  "event poster layout",
   "proximity in design",
   "gestalt principles",
   "graphic design for beginners",
-  "layout tips"
+  "flyer design"
  ],
  "hashtags": [
   "#designtips",
@@ -49,21 +57,43 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 18,
+    "to": 19,
     "sides": [
      "left",
      "right",
      "top",
      "bottom"
     ],
-    "why": "the design-tutorial stage (a cork community notice board) fills the frame by design"
+    "why": "the design-tutorial stage (a green felt notice board with pinned notes) fills the frame by design"
    }
   ],
   "subject": [
-   70,
-   400,
-   470,
-   766
+   46,
+   410,
+   474,
+   716
+  ],
+  "textclear_ok": [
+   [
+    0,
+    1.8,
+    "the gap brackets and their numbers point at the equal spaces between the poster's lines on purpose"
+   ],
+   [
+    1.5,
+    16,
+    "the reading light, the selection boxes, the gap bracket and the green frame sit on the poster's own lines while they change; that contact is the lesson"
+   ],
+   [
+    15.5,
+    19,
+    "the BEFORE flash covers the poster for half a second, then a miniature of the before poster lies at its lower left with its tags; its tiny words are part of that picture"
+   ]
   ]
+ },
+ "dt": 2,
+ "before": {
+  "mistake": "every line the same size and the same distance from the next, so nothing looks related to anything",
+  "source": "https://www.nngroup.com/articles/gestalt-proximity/"
  }
 }
