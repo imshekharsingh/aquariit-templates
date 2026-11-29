@@ -965,12 +965,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.rise(A.f2 - .1, .4); S.drag(A.space, .5, 200, 340); A.d2 = A.space + .6; S.done(A.d2, 270, 2);
     S.rise(A.f3 - .1, .4); S.whoosh(A.main, 270, .3); S.snap(A.most, 270, 3); A.d3 = A.most + .45; S.done(A.d3, 270, 4);
     S.drag(A.tap - .35, .3, 470, 270); S.click(A.tap, 270); S.reveal(A.every - .05); S.land(A.toast, 270, 5); S.flip(A.proof, .5); S.done(A.e1, 270, 6); S.land(A.e2, 200, 7);
+    A.fill = [[A.d2 + .45, BX + 150, BY + 312], [A.d2 + 1.0, BX + 150, BY + 312], [A.d3 + .7, 270, BY + 282], [A.d3 + 1.25, 270, BY + 282], [A.one - .45, 270, BY + 282]]; A.fill.forEach(function(f, i){ TK(f[0], 2 + i * 2); });
     TK(A.tap + .12, 9); TK(A.e1 + .2, 2); TK(A.e2 + .15, 5); for (var z = 0; A.proof + .5 + z * .6 < DUR - .3; z++) TK(A.proof + .5 + z * .6, 1 + z % 5 * 2);
     CAM = KM.rig({ x: 270, y: 490, z: 1.06, drift: 1 }).pull(0, .55, 270, 490, 1);
     [A.d1, A.d2, A.d3].forEach(function(d){ DT.close(CAM, d, 1.08, BY); });
     window.ALIGN = [{ at: A.end - .05, sel: '.ln', edge: 'left', why: 'the card lines start on one edge' }];
     window.HOLDS = [[A.end, DUR]];
-    var SCORE = DT.score(A.one, A.f1); SCORE.bed.gain = .3; KM.publish(SCORE);   // bed about 4 dB lower than the default .5 (lab v2: references sit 10-14 dB under the voice)
+    var SCORE = DT.score(A.one, A.f1); SCORE.bed.gain = .24; KM.publish(SCORE);   // bed about 4 dB lower than the default .5 (lab v2: references sit 10-14 dB under the voice)
     window.TRANSITIONS = [[A.proof - .1, A.proof + .2, 'before flashes back']];
   }
   // the thumb: [t, x, y, press] in world px (its tip), from the bottom right
@@ -991,7 +992,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     $('cn').style.background = k3 > .5 ? 'transparent' : '#ece6dc'; $('cn').style.textDecoration = k3 > .5 ? 'underline' : 'none';
     // the missed taps: red ripples on Cancel (the wrong button), the hit: a green one on Book
     ripple('rp0', BX + 238, BY + 311, t, A.miss[0], 0); ripple('rp1', BX + 244, BY + 311, t, A.miss[1], 0); ripple('rp2', 270, BY + 282, t, A.tap, 0);
-    DT.chip('m0', 'MISSED · <b>CANCEL</b>', 280, 372, P(t, A.miss[0] + .1, A.miss[0] + .3) - P(t, A.hook, A.hook + .3), 'r sm');
+    DT.chip('m0', 'MISSED · <b>CANCEL</b>', 280, 340, P(t, A.miss[0] + .1, A.miss[0] + .3) - P(t, A.hook, A.hook + .3), 'r sm');
     thumb(t);
     var tl = P(t, A.proof + .5, DUR); if (tl > 0) ripple('rp2', 270, BY + 282, t, Math.floor((t - A.proof - .5) / .6) * .6 + A.proof + .5, 0);
     var si = -1; SLT.forEach(function(r){ if (t >= r[0]) si = r[1]; }); if (t >= A.tap - .3) si = 1;
@@ -1005,23 +1006,24 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     [[0, { x: BX + 160, y: BY + 292, w: 126, h: 38, r: 12 }, 'TINY', BX + 150, BY + 344], [.1, { x: BX + 214, y: BY + 288, w: 16, h: 46, r: 8 }, 'NO GAP', BX + 196, BY + 250]].forEach(function(r, i){
       DT.box('ring' + i, r[1], ro, '#ff5f5f'); DT.chip('rl' + i, r[2], r[3], r[4], ro, 'r sm'); });
     // "it's tiny": the button's width measured against the thumb print
-    DT.hmeasure('w0', BX + 168, BX + 220, BY + 290, P(t, A.tiny - .1, A.tiny + .3) * (1 - P(t, A.f1, A.f1 + .3)), 'TINY');
+    DT.hmeasure('w0', BX + 168, BX + 220, BY + 290, P(t, A.tiny - .1, A.tiny + .3) * (1 - P(t, A.f1, A.f1 + .3)) * (1 - P(t, A.room - .5, A.room - .3)), 'TINY');
     var pr = $('print'), po = P(t, A.room - .4, A.room) * (1 - P(t, A.f1 + .2, A.f1 + .5)); pr.style.left = (BX + 194) + 'px'; pr.style.top = (BY + 311) + 'px'; pr.style.opacity = po.toFixed(3); pr.style.transform = 'scale(' + (.6 + .4 * E.back(po, 2)).toFixed(3) + ')';
-    DT.chip('rm', 'THUMB <b>&gt; BUTTON</b>', 120, 396, P(t, A.room - .2, A.room + .1) - P(t, A.f1 - .2, A.f1 + .1));
+    DT.chip('rm', 'THUMB <b>&gt; BUTTON</b>', 120, 352, P(t, A.room - .2, A.room + .1) - P(t, A.f1 - .2, A.f1 + .1));
     // fix one: the buttons grow to fingertip size
     DT.sel('s1', { x: BX + b.x - 6, y: BY + b.y - 6, w: n.x + n.w - b.x + 12, h: b.h + 12 }, P(t, A.big - .3, A.big) * (1 - P(t, A.d1, A.d1 + .3)));
-    DT.chip('c1', 'FINGERTIP <b>SIZE</b>', 120, 396, P(t, A.big, A.big + .3) - P(t, A.f2 - .1, A.f2 + .2));
+    DT.chip('c1', 'FINGERTIP <b>SIZE</b>', 120, 352, P(t, A.big, A.big + .3) - P(t, A.f2 - .1, A.f2 + .2));
     // fix two: the gap opens, measured
     DT.hmeasure('g', BX + b.x + b.w, BX + n.x, BY + 278, P(t, A.space, A.space + .3) * (1 - P(t, A.f3 - .2, A.f3 + .1)), 'ROOM');
-    DT.chip('c2', 'SPACE <b>BETWEEN</b>', 280, 396, P(t, A.space, A.space + .3) - P(t, A.f3 - .1, A.f3 + .2));
+    DT.chip('c2', 'SPACE <b>BETWEEN</b>', 280, 352, P(t, A.space, A.space + .3) - P(t, A.f3 - .1, A.f3 + .2));
     // fix three: the main action takes the full width
     DT.sel('s3', { x: BX + b.x - 6, y: BY + b.y - 6, w: b.w + 12, h: b.h + 12 }, P(t, A.main, A.main + .3) * (1 - P(t, A.d3 + .2, A.d3 + .5)));
-    DT.chip('c3', 'MAIN ONE <b>BIGGEST</b>', 120, 396, P(t, A.most - .1, A.most + .2) - P(t, A.one - .2, A.one + .1));
+    DT.chip('c3', 'MAIN ONE <b>BIGGEST</b>', 120, 352, P(t, A.most - .1, A.most + .2) - P(t, A.one - .2, A.one + .1));
     [[A.d1, BX + 150, BY + 312], [A.d2, BX + 150, BY + 312], [A.d3, 270, BY + 282], [A.tap + .1, 270, BY + 282]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], i === 3 ? '#5ee0a0' : '#ffb35a'); });
+    A.fill.forEach(function(f, i){ DT.burst('f' + i, f[1], f[2], t, f[0], '#ffb35a'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
     $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(255,179,90,.55)';
-    DT.proof(t, A.proof, { flash: .5, x: -2, y: 652, s: .32, tx: 44, ty: 638 });
-    DT.chip('win', 'ONE TAP · <b>EVERY TIME</b>', 150, 396, P(t, A.every - .2, A.every + .1) - P(t, A.proof - .2, A.proof - .05), 'g'); DT.chip('win2', 'NO MORE <b>MISSES</b>', 150, 396, P(t, A.e2, A.e2 + .3), 'g');
+    DT.proof(t, A.proof, { flash: .5, x: 30, y: 652, s: .30, tx: 62, ty: 638 });
+    DT.chip('win', 'ONE TAP · <b>EVERY TIME</b>', 150, 352, P(t, A.every - .2, A.every + .1) - P(t, A.proof - .2, A.proof - .05), 'g'); DT.chip('win2', 'NO MORE <b>MISSES</b>', 150, 352, P(t, A.e2, A.e2 + .3), 'g');
     // the tail: the booking toast drops in over the card, then the card lifts to say it is done
     var tk = E.back(P(t, A.toast, A.toast + .45), 1.6), te = $('toast'); te.style.opacity = cl(tk).toFixed(3); te.style.transform = 'translateY(' + ((1 - tk) * -30).toFixed(1) + 'px)';
     $('card').style.transform = 'translateY(' + (12 * E.out3(P(t, A.toast, A.toast + .45))).toFixed(1) + 'px)';
