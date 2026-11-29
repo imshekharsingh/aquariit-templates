@@ -39,7 +39,7 @@ const CASC = [8.5, 9.65];   // render 8: the shots are cuts, so the cascade star
 const WORST = CASC[1] + .2, BREAK = WORST + .6;                       // fix 6: the problem breaks at BREAK
 const PAN = Math.max(C.hub + .1, WORST + 1.34), HUB_IN = PAN, HUB_D = 1.4, LAND = HUB_IN + .7 * HUB_D;   // the camera arrives on the empty spot first, then the hub drops in (a moving camera over a moving hub strobed)   // the drop lasts 0.7 s (slow enough that no part of the frame flashes past in one frame)
 const COLLAPSE = [LAND + .2, LAND + .2 + 24 * .04 + .25], HUBW = [13.95, 14.65];   // render 8: the 11 appear as the 24 retract, so the log and the number card agree   // fix 10: one wave out, then the 11 fan out
-const NEW_IN = Math.max(C.newt, HUBW[1] + .5), NEW_W = [NEW_IN + .45, NEW_IN + 2.4];   // the New cable grows slowly (its tip swept past the close camera)
+const NEW_IN = Math.max(C.newt, HUBW[1] + .5), NEW_W = [15.4, 16.4];   // the New cable grows slowly (its tip swept past the close camera)
 const PAY = C.same + .4;
 
 // ---------- the cast ----------
@@ -157,17 +157,19 @@ const START = { pos: [-5.5, 2.1, 9.6], look: [-1.88, .95, 2], fov: 42 };
 const ENDCAM = { pos: [-4.919, 1.277, 8.127], look: [-2.0, .35, 2], fov: 42 };   // solved so the resting Notes has frame 0's size and place (box within 0.5 %; Chat's edge stays at the right: it sits 1.88 beside Notes)
 const NEWCAM = { pos: [4.6, 5.4, 4.4], look: [1.1, 1.5, -2.0], fov: 48 };   // render 4 critic fix 3: further back, so the hub and New stay whole as the camera leaves
 // render 8 (owner plan A, 29 Nov: cut, don't fly): eleven static shots, each with a slow drift, joined by cuts hidden in a short blur hand-off (refs 18, 20, 22).
-const CUTS = [1.7, 3.05, 5.0, 6.2, 7.9, 12.3, 13.45, 15.1, 18.4, 21.0];
-const SHOT = [{ ...START }, { pos: [0, 3.4, 15.2], look: [0, .95, 2], fov: 44 }, { pos: [.3, 6.95, 3.9], look: [0, 6.95, -6.5], fov: 50 }, { pos: [0, 7.4, 17.4], look: [0, 4.7, -3.0], fov: 54 }, { pos: [-5.0, 3.4, -3.8], look: [-1.75, 4.4, -6.45], fov: 46 },
-  { pos: [0, 7.4, 17.4], look: [0, 4.7, -3.0], fov: 54 }, { pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50 }, { pos: [0, 7.4, 17.4], look: [0, 3.7, -3.0], fov: 54 }, { ...NEWCAM }, { pos: [0, 6.7, 18.3], look: [0, 4.3, -3.2], fov: 54 }, { ...ENDCAM }];
+const CUTS = [3.05, 5.6, 7.9, 12.3, 13.45, 15.1, 18.4];   // render 9 (reviewer's fix 1): seven cuts; Notes -> the three apps is one push (0.45-1.6 s), the payoff -> the Notes close is one slow push (19.9 s to the end)
+const APPSCAM = { pos: [0, 3.4, 15.2], look: [0, .95, 2], fov: 44 }, PAYCAM = { pos: [0, 6.7, 18.3], look: [0, 4.3, -3.2], fov: 54 };
+const NEWCAM9 = { pos: [1.1 + (NEWCAM.pos[0] - 1.1) * 1.32, 1.5 + (NEWCAM.pos[1] - 1.5) * 1.32, -2 + (NEWCAM.pos[2] + 2) * 1.32], look: NEWCAM.look, fov: NEWCAM.fov };   // pulled back about 30 % so the hub and the New tile sit whole inside the frame
+const SHOT = [{ ...START }, { pos: [.3, 6.95, 3.9], look: [0, 6.95, -6.5], fov: 50 }, { pos: [-5.0, 3.4, -3.8], look: [-1.75, 4.4, -6.45], fov: 46 }, { pos: [0, 7.4, 17.4], look: [0, 4.7, -3.0], fov: 54 }, { pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50 }, { pos: [0, 7.4, 17.4], look: [0, 3.7, -3.0], fov: 54 }, { ...NEWCAM9 }, { ...PAYCAM }];
 const shotIdx = (t) => CUTS.reduce((n, c) => (t >= c ? n + 1 : n), 0);
-const HOW = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1];   // how much hand-off each cut gets: two cuts join near-identical shots, where a dip would read as a blink, so they are plain cuts
-const handoff = (t) => CUTS.reduce((m, c, n) => Math.max(m, HOW[n] * (t < c - .1 ? sm(prog(t, c - .25, c - .1)) : t < c + .1 ? 1 : 1 - sm(prog(t, c + .1, c + .3)))), 0);   // 0..1: how blurred the hand-off is
+const handoff = (t) => CUTS.reduce((m, c) => Math.max(m, t < c ? sm(prog(t, c - .15, c)) : 1 - sm(prog(t, c, c + .15))), 0);   // blur only: no dip, the brightness stays the same across the cut (reviewer fix 1)
 const VA = (a) => new THREE.Vector3(...a);
 const newest = (t) => { let n = -1; ORDER.forEach((j, o) => { if (t >= T_IN + o * STEP) n = j; }); return n; };
 function camAt(t) {
-  const i = shotIdx(t), k = SHOT[i], t0 = i ? CUTS[i - 1] : 0, dr = i === SHOT.length - 1 ? 0 : Math.min(.05, .012 * (t - t0));   // a slow drift toward what the shot looks at (the last shot is still: it is frame 0's framing)
-  const pos = VA(k.pos).lerp(VA(k.look), dr), look = VA(k.look), fov = k.fov;
+  const i = shotIdx(t), k = SHOT[i], t0 = i ? CUTS[i - 1] : 0, dr = Math.min(.05, .012 * (t - t0)); let pos, look, fov;
+  if (i === 0) { const u = sm(prog(t, .45, 1.6)); pos = VA(START.pos).lerp(VA(APPSCAM.pos), u); look = VA(START.look).lerp(VA(APPSCAM.look), u); fov = lerp(START.fov, APPSCAM.fov, u); }
+  else if (i === SHOT.length - 1) { const u = sm(prog(t, 19.9, TOTAL)); pos = VA(PAYCAM.pos).lerp(VA(ENDCAM.pos), u); look = VA(PAYCAM.look).lerp(VA(ENDCAM.look), u); fov = lerp(PAYCAM.fov, ENDCAM.fov, u); }
+  else { pos = VA(k.pos).lerp(VA(k.look), dr); look = VA(k.look); fov = k.fov; }
   // fix 2 (N1): the camera rides the stack: it follows the newest tile up and down the board, the newest in the upper part of the frame
   const ride = sm(prog(t, T_IN - .05, T_IN + .3)) * (1 - sm(prog(t, T_IN + ORDER.length * STEP + .3, T_IN + ORDER.length * STEP + .9)));
   if (ride > 0) { let ty = TY(ORDER[0]); for (let o = 1; o < ORDER.length; o++) ty += (TY(ORDER[o]) - TY(ORDER[o - 1])) * sm(prog(t, T_IN + o * STEP, T_IN + o * STEP + .3));   // glides to each new tile (it stepped in one frame)
@@ -261,8 +263,8 @@ const ACT = (() => {
     x.fillStyle = color; x.font = `900 ${text.length > 8 ? 92 : 116}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 280, 116); cv.tx.needsUpdate = true;
     const m = plane(w, w * 220 / 560, cv, 6), shock = new THREE.Mesh(new THREE.RingGeometry(.9, 1.0, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(1.5), toneMapped: false, transparent: true, depthWrite: false, opacity: 0 })); shock.renderOrder = 5;
     const g = new THREE.Group(); g.add(m); g.position.set(...at); (parent || S.scene).add(g); S.scene.add(shock); m.material.opacity = 0; return { g, m, shock, t0, t1, rot, w }; };
-  const STAMPS = [mkStamp('$4', '#2fd27a', .8, -.05, [0, .72, .24], 5.5, 6.2, tools[0]), mkStamp('$9', '#2fd27a', .8, .05, [0, .72, .24], 6.2, 6.9, tools[0]), mkStamp('PAID', '#2fd27a', 1.0, -.1, [0, .72, .24], 6.9, 8.6, tools[0]), mkStamp('24 CABLES', '#ff5a5a', 3.4, -.07, [-.1, 1.7, -.9], CASC[1] + .05, WORST + 1.4), mkStamp('11 CABLES', '#2fd27a', 2.6, .06, [0, HUB_P.y + 1.35, HUB_P.z + .2], HUBW[1] + .1, NEW_IN - .05),
-    mkStamp('+1 CABLE', '#2fd27a', 1.3, -.08, [NEW_P[0] + .2, NEW_P[1] + 2.2, NEW_P[2] + .3], PAY + .15, TOTAL - .6),
+  const STAMPS = [mkStamp('$4', '#2fd27a', .8, -.05, [0, .72, .24], 5.5, 6.2, tools[0]), mkStamp('$9', '#2fd27a', .8, .05, [0, .72, .24], 6.2, 6.9, tools[0]), mkStamp('PAID', '#2fd27a', 1.0, -.1, [0, .72, .24], 6.9, 8.6, tools[0]), mkStamp('24 CABLES', '#ff5a5a', 3.4, -.07, [-.1, 1.7, -.9], CASC[1] + .05, WORST + 1.4), mkStamp('11 CABLES', '#2fd27a', 2.6, .06, [0, HUB_P.y + 1.35, HUB_P.z + .2], 14.3, 15.0),
+    mkStamp('+1 CABLE', '#2fd27a', 1.2, -.08, [NEW_P[0] - .45, NEW_P[1] + 1.75, NEW_P[2] + .3], 16.4, 17.9),
     mkStamp('SAVED', '#22d3ee', .95, -.06, [0, 1.95, .3], 1.85, 2.6, apps[0]), mkStamp('3 NEW', '#ff4f8a', .95, .06, [0, 1.95, .3], 2.1, 2.85, apps[1]), mkStamp('+1 MAIL', '#ffb62e', 1.0, -.05, [0, 1.95, .3], 2.35, 3.0, apps[2]),
     ];
   const stampUpdate = (t) => STAMPS.forEach((s) => { const u = prog(t, s.t0, s.t0 + .4), out = sm(prog(t, s.t1 - .3, s.t1)), vis = u > 0 && out < 1; s.g.visible = vis; s.shock.visible = vis;
@@ -277,7 +279,7 @@ const ACT = (() => {
   const ALL = tangle.map((q) => ({ k: q.k, i: q.i, j: q.j, t: q.k === 0 ? logT(0) : STEP_T(q.j) })).sort((a, b) => a.t - b.t || a.k - b.k);
   const logUpdate = (t) => {
     const sec = t >= PAY - .3 ? 3 : t >= 12.3 ? 2 : 1, winA = sm(prog(t, 8.45, 8.85)) * (1 - sm(prog(t, HUB_IN - .55, HUB_IN - .2))),
-      winB = sm(prog(t, 12.3, 12.65)) * (1 - sm(prog(t, NEW_IN - .5, NEW_IN - .15))), winC = 0;
+      winB = sm(prog(t, 12.3, 12.65)) * (1 - sm(prog(t, 14.0, 14.35))), winC = 0;
     const a = Math.max(winA, winB, winC); logEl.style.opacity = a.toFixed(3); logEl.style.transform = `translateY(${((1 - a) * 40).toFixed(1)}px)`;
     logEl.style.left = (sec === 3 ? 26 : 736) + 'px'; logEl.style.top = (sec === 3 ? 760 : 640) + 'px';
     if (a < .01) return;
@@ -325,7 +327,7 @@ const ACT = (() => {
 const focus = V(0, 1.6, -3); S.focus = focus;
 const flash = new THREE.Mesh(new THREE.BoxGeometry(1, 1, .02), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.4, 2.8), toneMapped: false, transparent: true, depthWrite: false })); flash.visible = false; S.scene.add(flash);
 function frame(t) {
-  const p = camAt(t); focus.copy(p.look); { const hb = handoff(t); S.dof.aperture = 2.4 + 34 * hb; S.dof.focusRange = 7 - 5.5 * hb; DIP.style.opacity = hb.toFixed(3); }
+  const p = camAt(t); focus.copy(p.look); { const hb = handoff(t); S.dof.aperture = 2.4 + 30 * hb; S.dof.focusRange = 7 - 5.5 * hb; DIP.style.opacity = '0'; }
   const lean = pulse(t, LAND + .15, .35) * .07, warm = warmAt(t);
   S.lights.key.color.copy(COLD.key).lerp(WARM.key, warm); S.lights.hemi.color.copy(COLD.hemi).lerp(WARM.hemi, warm);
   // floor (fix 5, 9): the grid draws outward from Notes in the first second; the ring from the hub's pillar at the landing
@@ -382,7 +384,7 @@ function frame(t) {
   W3D.enter(hub, 'slam', prog(t, HUB_IN, HUB_IN + HUB_D), { amp: .45, toward: 0 }); const hf = sm(prog(t, HUB_IN, HUB_IN + .3)); HUBMATS.forEach((m) => { m.opacity = hf; }); if (prog(t, HUB_IN, HUB_IN + HUB_D) >= 1) hub.position.y = HUB_P.y + Math.sin(t * 1.1) * .02 * sm(prog(t, HUB_IN + HUB_D, HUB_IN + HUB_D + .55));   // see-through only while it fades in (sorting flipped the label frame to frame)   // a short, slow drop that fades in over 0.3 s (no pop, nothing flashes past)   // falls straight down from above the frame (it appeared mid-frame, then swept past the camera)
   hubW.forEach((q) => { const s0 = hubT(q.k); q.w.reveal(ease(prog(t, s0, s0 + .45)));
     const gs = prog(t, C.eleven + .4 + q.k * .03, C.eleven + 1.4 + q.k * .03);   // fix 12 (U8): the green sweep along the 11, the before/after rhyme
-    q.w.pulse(Math.max(prog(t, s0 + .45, s0 + .8), gs * .9, prog(t, PAY + 1.6 + q.k * .03, PAY + 2.0 + q.k * .03)), t, (gs > 0 && gs < 1) || prog(t, PAY + 1.6, PAY + 2.4) > 0 ? .45 : 1); });
+    q.w.pulse(Math.max(prog(t, s0 + .45, s0 + .8), gs * .9, prog(t, 18.6 + q.k * .03, 19.0 + q.k * .03)), t, (gs > 0 && gs < 1) || prog(t, 18.6, 19.4) > 0 ? .45 : 1); });
   leds.forEach((m, k) => { const on = sm(prog(t, hubT(k) + .4, hubT(k) + .5)); m.material.color.setRGB(lerp(.05, .3, on), lerp(.12, 1.4, on), lerp(.08, .7, on)); });   // softer LEDs (small bright dots twinkled in fast moves)
   W3D.enter(newTool, 'pop', eout(prog(t, NEW_IN, NEW_IN + .6)), { side: 1 }); if (newTool.visible && t > NEW_IN + .6) newTool.rotation.y = Math.sin(t * .8) * .04 * sm(prog(t, NEW_IN + .6, NEW_IN + 1.1));   // a steady grow (no fast middle), the sway fades in
   newW.reveal(sm(prog(t, NEW_W[0], NEW_W[1])) * .3 + prog(t, NEW_W[0], NEW_W[1]) * .7);   // a near-even speed (the tip swept past the close camera) newW.pulse(Math.max(prog(t, NEW_W[1], NEW_W[1] + .6), prog(t, PAY + 1.6, PAY + 2.1), prog(t, TOTAL - 1.3, TOTAL - .7)));
@@ -397,12 +399,12 @@ function frame(t) {
   const rollK = (t) => { const x = prog(t, 13.5, 14.2); return .25 * sm(x) + .75 * x; };   // render 6 reviewer fix 1: the count finishes by 14.2 s   // r4: nearly even speed (the odometer's peak speed made its digits flicker)
   const n24 = prog(t, CASC[0] + .55, CASC[1]), retracted = RET.reduce((a, k) => a + sm(prog(t, retT(k) + .1, retT(k) + .3)), 0), toTwelve = prog(t, PAY - .2, PAY + .35);   // n24 counts up as the cables land; the count rolls down with each retraction (continuous)
   const win = (a, b) => sm(prog(t, a, a + .35)) * (1 - sm(prog(t, b - .3, b)));
-  const show = Math.max(win(CASC[1] - .35, HUB_IN + .1), win(13.45, NEW_IN - .1), sm(prog(t, PAY - .3, PAY + .05)));   // the 12 stays to the end (reviewer enhance)
+  const show = Math.max(win(CASC[0] - .1, HUB_IN + .1), win(13.45, NEW_IN - .1), sm(prog(t, PAY - .3, PAY + .05)));   // the 12 stays to the end (reviewer enhance)
   const sec = t >= PAY - .3 ? 3 : t >= HUB_IN + .1 ? 2 : 1,   // each section's content changes only while the block is hidden
         s0 = sec === 3 ? PAY - .3 : sec === 2 ? 13.45 : CASC[0] + .2;   // r4: the 3 x 8 block types in just before the first cable of the cascade lands
-  const typed = sec === 2 && t >= 14.2 ? prog(t, 14.2, 14.5) : prog(t, s0, s0 + .3), labelIn = eout(prog(t, s0 + .35, s0 + .6));
+  const typed = prog(t, s0, s0 + .3), labelIn = eout(prog(t, s0 + .35, s0 + .6));
   const q = sec === 3 ? { top: '3 + 9', from: 11, to: 12, k: toTwelve, label: 'cables', bar: 12 / 24, anchor: anchorOf(V(NEW_P[0], NEW_P[1] + 1.25, NEW_P[2])), at: NUM_AT.n12, tick: prog(t, PAY + .3, PAY + .7) }
-    : sec === 2 ? { top: t < 14.2 ? '24 to 11' : '3 + 8', from: 24, to: 24 - 13 * rollK(t), k: 1, label: 'cables', bar: (24 - 13 * rollK(t)) / 24,   /* r4: one smooth roll over ~2 s (the wave's 0.5 s roll flashed the digits) */ anchor: anchorOf(V(-1.3, HUB_P.y + 1.05, HUB_P.z)), at: NUM_AT.n11 }
+    : sec === 2 ? { top: '3 + 8', from: 24, to: 24 - 13 * rollK(t), k: 1, label: 'cables', bar: (24 - 13 * rollK(t)) / 24,   /* r4: one smooth roll over ~2 s (the wave's 0.5 s roll flashed the digits) */ anchor: anchorOf(V(-1.3, HUB_P.y + 1.05, HUB_P.z)), at: NUM_AT.n11 }
     : { top: '3 × 8', from: 0, to: 24, k: n24, label: 'cables', bar: lerp(0, 1, eout(n24)), color: (() => { const r = pulse(t, C.twenty + .5, .22); return `rgb(255,${Math.round(255 - 165 * r)},${Math.round(255 - 165 * r)})`; })(), anchor: anchorOf(V(-.4, FL, -1.4)), at: NUM_AT.n24, tick: prog(t, C.twenty + .35, C.twenty + .75) };
   LAST_NUM = NUM.set(t, { ...q, show, typed, labelIn }); NUMQ = { ...q, show, typed, labelIn }; NUM.el.style.opacity = '0'; NUM_SVG.forEach((e) => { e.style.opacity = '0'; });
   dimPass(t); ACT.update(t); INFO.update(t);
@@ -462,16 +464,16 @@ const INFO = (() => {
   const nTools = (t) => ORDER.reduce((n, j, o) => n + (t >= T_IN + o * STEP + .32 ? 1 : 0), 0);
   const LB = [{ t0: .5, t1: 1.35, text: () => 'ONE TOOL', o: mkLabel('', '#fff', 1.9, null, .25), at: () => V(AX(0) - .15, .42, 2.65) }, { t0: 1.4, t1: BOARD, text: () => '3 APPS', o: mkLabel('', '#fff', 3.0, null, -.25), at: () => V(0, 2.9, 2.1) },
     { t0: 3.1, t1: T_IN + 1.3, text: () => 'TOOLS', o: mkLabel('', '#fff', 2.4, null, .2), at: () => V(0, BY + BH_ / 2 + .3, BZ + .35) }, { t0: C.twenty - .05, t1: CASC[1] + .1, text: () => 'TANGLED', o: mkLabel('', '#ff5a5a', 3.4, null, -.3), at: () => V(0, 4.1, -.9) },
-    { t0: C.same, t1: END_T - .45, text: () => 'LESS WIRING', o: mkLabel('', '#5be29a', 4.2, null, .25), at: () => V(0, 3.3, 1.2) }];
+    { t0: 19.3, t1: 21.2, text: () => 'LESS WIRING', o: mkLabel('', '#5be29a', 4.2, null, .25), at: () => V(0, 3.3, 1.2) }];
   function update(t) {
     // log card: right of the scene; number card: left of it
     const aLog = Math.max(...[ACT.logEl.style.opacity].map(Number)), kLog = aLog;   // 0..1 from the log state (its window)
-    if (aLog > .01) drawLog(); place(LOGC, 3.75, 2.35 + 1.85, -2.0, -.4, eout(aLog));
-    const q = NUMQ, sh = q ? q.show : 0; if (q && sh > .01) drawNum(q); { const fk = shotIdx(t) === SHOT.length - 1 ? 1 : 0; let nx = -3.2, ny = 2.9 + 1.33, nz = -1.6, ns = 1;
+    if (aLog > .01) drawLog(); place(LOGC, 3.75, 2.35 + 1.85, -2.0, -.4, aLog > .01 ? lerp(.6, 1, eout(aLog)) : 0);
+    const q = NUMQ, sh = q ? q.show : 0; if (q && sh > .01) drawNum(q); { const fk = sm(prog(t, 20.4, 21.4)); let nx = -3.2, ny = 2.9 + 1.33, nz = -1.6, ns = 1;
       if (fk > 0) { const cp = S.cam.position, fw = new THREE.Vector3(0, 0, -1).applyQuaternion(S.cam.quaternion), rt = new THREE.Vector3(1, 0, 0).applyQuaternion(S.cam.quaternion), up = new THREE.Vector3(0, 1, 0).applyQuaternion(S.cam.quaternion), tg = cp.clone().addScaledVector(fw, 3.0).addScaledVector(rt, .31).addScaledVector(up, -.35); nx = lerp(nx, tg.x, fk); ny = lerp(ny, tg.y, fk); nz = lerp(nz, tg.z, fk); ns = lerp(1, .17, fk); }
-      place(NUMC, nx, ny, nz, lerp(.4, .15, fk), eout(sh) * ns); const gk = 1 - fk; NUMC.ped.scale.multiplyScalar(gk); NUMC.sh.scale.multiplyScalar(gk); NUMC.ped.visible = NUMC.ped.visible && gk > .01; NUMC.sh.visible = NUMC.sh.visible && gk > .01; }
+      place(NUMC, nx, ny, nz, lerp(.4, .15, fk), (sh > .01 ? lerp(.6, 1, eout(sh)) : 0) * ns); const gk = 1 - fk; NUMC.ped.scale.multiplyScalar(gk); NUMC.sh.scale.multiplyScalar(gk); NUMC.ped.visible = NUMC.ped.visible && gk > .01; NUMC.sh.visible = NUMC.sh.visible && gk > .01; }
     // leader: from the number card's inner edge to its object
-    const an = q && sh > .5 && shotIdx(t) < SHOT.length - 1 ? (q.top === '3 × 8' ? V(-.4, FL, -1.4) : (String(q.top).startsWith('3 + 9') ? V(NEW_P[0], NEW_P[1] + 1.25, NEW_P[2]) : V(-1.3, HUB_P.y + 1.05, HUB_P.z))) : null;
+    const an = q && sh > .5 && t < 20.4 ? (q.top === '3 × 8' ? V(-.4, FL, -1.4) : (String(q.top).startsWith('3 + 9') ? V(NEW_P[0], NEW_P[1] + 1.25, NEW_P[2]) : V(-1.3, HUB_P.y + 1.05, HUB_P.z))) : null;
     lead.visible = ring.visible = !!an; if (an) { const p0 = NUMC.g.position.clone(); p0.x += 1.3 * (NUMC.g.scale.x); const pos = lead.geometry.attributes.position; pos.setXYZ(0, p0.x, p0.y, p0.z); pos.setXYZ(1, an.x, an.y, an.z); pos.needsUpdate = true; lead.material.opacity = .8 * clamp((sh - .5) * 2); ring.position.copy(an); ring.quaternion.copy(S.cam.quaternion); ring.scale.setScalar(1.4); }
     LB.forEach((L) => { const k = pop(t, L.t0, L.t1), o = L.o, v = k > .003; o.g.visible = v; if (!v) return; drawLabel(o, L.text(t)); const p = L.at(); o.g.position.copy(p); o.g.quaternion.copy(S.cam.quaternion); o.g.rotateOnWorldAxis(Yax, o.yaw); o.g.scale.setScalar(k); });
   }
