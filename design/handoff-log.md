@@ -1645,6 +1645,9 @@ Format (at most 6 lines):
 - Lesson: a dissolve (draw the old shot, copy the canvas, fade it over the new one) is the cut hand-off that passes the flicker check without a dark pulse; it costs counted actions (2.53 to 2.05), so for a cut-based reel count actions in the beats inside the shots, not in the transitions.
 - Left: the reviewer verdict and the owner's call to freeze v7 as the kit; no render 10.
 
+## 2026-11-30 · claude/tech-reel-30nov · Tech reel showreel-tech-wifi-rtt built (evergreen, Wi-Fi ranging)
+- Done: topic T30-1 (Android Wi-Fi RTT, facts from developer.android.com read 30 Nov), scene and config in scripts/explainer/tech-wifi-rtt.*, direction card, review file, captions entry (postOn 30 Nov 20:30), pick-log and topic-bank lines; local preflight passes except the outside stills check.
+- Left: outside stills check, one render, Output QA, the reviewer session, the real-MP4 lab line in design/references.md.
 ## 2026-11-30 · claude/refs-23-24-study · Refs 23 and 24 studied (lab run 46323546142; ref 24 a screenshot, looked at)
 - Done: ref 23 (43 s step-by-step tutorial recording) measured with the lab and read on the sheets and strips: pattern card, scorecard against Turns Out card-margins, coverage card, take / do-not-take in design/references.md; ref 24 (Turns Out screenshot, the lab fails on stills) measured by hand on the preview: dead top 160 px, spoken line touching the pill; the fix is rule P3 in design/rules-c3.md. Kit pieces KREF.stepScene and DT.lanes and three reviewer questions (design/critic.md "Step scenes and top margin") in design/todo.md.
 - Left: build the two kit pieces (helper queue); the lab should accept image references without failing (KeyError: duration, scripts/qa/ref-lab.py); the Turns Out 14:00 builder reads rule P3 and applies the fix today.
