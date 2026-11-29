@@ -56,3 +56,16 @@ PREFLIGHT-ALL: PASS 06b61ff1 (showreel-c3-all-caps, 23 s)
 Render 2 (run 46229106261): OUTPUT QA PASS (PACE 2.72 words/s, LOUD -14.0 LUFS / -2.6 dBTP, SOUND 76 of 76 cues audible, COLOUR saturated fill at most 2 %, GRADE 0.69, LOOK matches gold, DEAD none, FILL 92 %, ELEMENTS longest gap 1.7 s, VARIETY 11 %, FLICKER warning only).
 REAL-MP4 LAB, render 2 (refs-study lab:true run 46234026442, 18.0 s): ACTIONS 3.39 a second (picture 2.44, aim 2.5+: 0.06 short; render 1 had 2.56), moving at once 2.96, cuts 0, camera 1 %; longest picture gap 1.5 s with 6 gaps over 1 s (0.0-1.4, 3.0-4.3, 6.4-7.5, 8.1-9.3, 13.6-15.1, 15.1-16.3; aim no gap over 1.2 s: missed). HITS 1.17 a second. BALANCE (estimate): effects -3.9 dB against the voice, music bed -25 dBFS = 11 dB under the voice. COLOUR: mean hue 22, saturation 30 %. SAMENESS: nearest 75 (price-list) against threshold 70, flagged by the lab; the reviewer judged frame 0 by eye on render 1.
 Third render not planned (would need the owner's yes through Inputs).
+
+Critic (independent, render 2, 29 Nov 2026), judged from the real-MP4 sheets (refs-study lab run 46234026442: the 2 fps sheet 0-17.5 s and the strips at 1.0, 4.0, 9.5, 10.5 and 11.5 s), Showreel run 46229106261, Output QA PASS:
+GOLD: matches (16-17.5 s: the calm sentence-case flyer, green frame, a whole BEFORE thumbnail and the AFTER tag, the same before/after proof as gold)
+STOP: 7.5/10 (0-1 s: the capitals flyer, two red rings, ALL CAPS / A WALL lit, the claim whole by 0.5 s; the problem reads within 1 s at phone size)
+REWATCH: 7.5/10 (6.5-7.5 s: the body letters drop from capitals to lowercase one after another; 15.0 s the before flashes back)
+PREMIUM: animation 7.5/10 (t 6.5-7.5 letter flip, 8.3 heading hop), cleanliness 7.5/10 (t 4.7-5.0 chip now beside "shapes.", t 10.3-11.6 chip alone above the tag), premium 7.5/10 (t 16-17.5 calm flyer, green frame, both tags); weakest: t 4.8, the CAPS = FLAT BOXES chip sits only about 20 px right of the subtitle's "shapes.": clear, but tight
+Fix check: (1) 4.7-5.0 s: the chip no longer touches "shapes.": pass. (2) 10.3-11.6 s: the SPACED label is gone and the SPACE OUT · CAPS chip sits alone above the spaced tag, nothing cut: pass. (3) 2.0-2.5 s: HARD TO READ sits above the flyer: pass. Whole sheet: no new overlap; the BEFORE thumbnail is whole at 15-17.5 s.
+UPGRADES (next Turns Out reel, not a render):
+- MED: keep chips at least 40 px from a subtitle word, or hold a chip until the subtitle's wrapped line has cleared.
+- MED: change the ground hue 40+ degrees from this terracotta (sameness 75 against price-list).
+- LOW: a clear flat-box outline per capital word at 4-5 s, so "flat boxes" is seen, not only said.
+Lab gaps (render 2): gap 1 sound: closed (1.17 hits a second); gap 2 bed: closed (11 dB under the voice); gap 3 small actions: partly (picture actions 2.44 a second, longest gap 1.5 s against the 1.2 s aim).
+CRITIC: READY
