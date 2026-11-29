@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-/* @webin20sec Nº 52, "Why do phone forms fight you?" REFERENCE-FIRST build (owner direction 29 Nov via Inputs): the grammar of reference 10 ("27 security checks", design/references.md
+/* @webin20sec Nº 53, "Why do phone forms fight you?" REFERENCE-FIRST build (owner direction 29 Nov via Inputs): the grammar of reference 10 ("27 security checks", design/references.md
    R-ref 26 Nov): a LIST reel with a counting pill ("01/05"), one item every ~2.7 s, each item a mini story on a cleanly rebuilt UI where the problem breaks in red and the fix lands
    in green, ONE recurring object (the "Your form" card with its checklist, five problems at frame 0 that turn green one by one), a report card at the end. Our look: the black
    frame, frosted teal cards, an amber accent. Five NEW fixes (autocapitalize, spellcheck, enterkeyhint, one-time-code, aspect-ratio). Every frame a pure function of t. */
@@ -22,8 +22,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hero,#hero *{-webkit-text-fill-color:currentColor}
 .pool{position:absolute;left:-60px;top:360px;width:660px;height:600px;pointer-events:none;opacity:0}
 #card{position:absolute;left:34px;top:394px;width:446px;height:386px;border-radius:26px;background:linear-gradient(180deg,rgba(32,78,92,.86),rgba(18,44,58,.9));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 16px 34px -14px rgba(0,0,0,.75);overflow:hidden}
-#ct{position:absolute;left:20px;top:17px;font:500 14px/18px var(--m);letter-spacing:.14em;color:#b9d6dc;white-space:nowrap}
-#cs{position:absolute;right:16px;top:12px;padding:0 12px;height:28px;border-radius:14px;font:500 14px/28px var(--m);letter-spacing:.04em;white-space:nowrap;background:rgba(255,93,108,.18);color:#ff9aa4;transform-origin:100% 50%}
+#ct{position:absolute;left:20px;top:16px;font:500 15px/20px var(--m);letter-spacing:.14em;color:#b9d6dc;white-space:nowrap}
+#cs{position:absolute;right:16px;top:12px;padding:0 12px;height:30px;border-radius:15px;font:500 16px/30px var(--m);letter-spacing:.03em;white-space:nowrap;background:rgba(255,93,108,.18);color:#ff9aa4;transform-origin:100% 50%}
 #cb{position:absolute;left:0;top:52px;width:446px;height:334px}
 .lr{position:absolute;left:14px;width:418px;height:54px;border-radius:15px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);transform-origin:50% 50%}
 .lr .ic{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;font:800 17px/30px var(--f);text-align:center}
@@ -32,7 +32,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .lr .q{font:500 17px/54px var(--m);color:#c8ffe6;letter-spacing:-.01em;opacity:0}
 .st{position:absolute;left:0;top:0;width:446px;height:334px;opacity:0}
 .fld{position:absolute;left:28px;width:390px;height:66px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
-.lab{position:absolute;left:30px;font:500 14px/16px var(--m);letter-spacing:.12em;color:#b9d6dc;white-space:nowrap}
+.lab{position:absolute;left:30px;font:500 16px/18px var(--m);letter-spacing:.12em;color:#b9d6dc;white-space:nowrap}
 .tx{position:absolute;left:18px;top:0;font:600 32px/66px var(--f);letter-spacing:-.01em;white-space:nowrap}
 .tx.mo{font:500 30px/66px var(--m);letter-spacing:-.02em}
 .cr2{display:inline-block;width:3px;height:30px;margin-left:2px;vertical-align:-6px;background:#fff;border-radius:1px}
@@ -47,10 +47,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .im{position:absolute;border-radius:14px;width:200px}
 .im.fx{aspect-ratio:16/9}
 .bt{position:absolute;padding:0 22px;height:34px;border-radius:17px;font:700 16px/34px var(--f);white-space:nowrap}
-#pill{left:34px;top:136px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap;opacity:0}
+#pill{left:34px;top:136px;font:500 17px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap;opacity:0}
 #pn,#pn2{position:absolute;left:0;top:-6px;font:800 26px/26px var(--m);letter-spacing:.02em;color:var(--acc);opacity:0}
-#pt{position:absolute;left:92px;top:0;white-space:nowrap}
-#pd{position:absolute;left:236px;top:2px;white-space:nowrap}
+#pt{position:absolute;left:96px;top:1px;white-space:nowrap}
+#pd{position:absolute;left:262px;top:3px;white-space:nowrap}
 #pill i{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);margin-left:7px;vertical-align:1px}
 #hl{left:34px;top:172px;width:470px;opacity:0}
 .hl1{position:absolute;left:0;top:0;font:800 44px/48px var(--f);letter-spacing:-.035em;color:var(--acc);white-space:nowrap;opacity:0}
@@ -73,7 +73,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="hero" class="a" data-subject style="left:18px;top:388px;width:504px;height:398px"><div id="sp" class="a" style="left:-18px;top:-388px;width:540px;height:960px"></div></div>
 </div></div>
-<div id="lbl" class="a">Nº 52 · FORM FIXES</div>
+<div id="lbl" class="a">Nº 53 · FORM FIXES</div>
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>do</span> <span>phone</span></span><span class="ln"><span>forms</span> <span class="acc">fight</span> <span class="acc">you?</span></span></div>
 <div id="pill" class="a"><div id="pn"></div><div id="pn2"></div><span id="pt">FORM FIXES</span><span id="pd"></span></div>
 <div id="hl" class="a"><div class="hl1" id="h1a"></div><div class="hl1" id="h1b"></div><div class="hl2" id="h2a"></div><div class="hl2" id="h2b"></div></div>
@@ -852,28 +852,28 @@ var KREF = (function(){
     // ---- the stages ----
     var s, u, p;
     // 1 names
-    s = ST[0]; u = t - A.is[0] + .1; p = ((u % ITEMS[0].per) + ITEMS[0].per) % ITEMS[0].per; { var n = Math.max(0, Math.min(4, Math.floor((p - .1) / .2) + 1)), word = (fixed[0] ? 'a' : 'A') + 'lex'; setT(s.tx, word.slice(0, n) + (p < 1.1 || n < 4 ? '<i class="cr2" style="opacity:' + (.55 + .45 * Math.cos(t * 9)).toFixed(2) + '"></i>' : ''));
-      s.tx.style.color = p > .95 ? (fixed[0] ? '#b9ffe0' : '#ffb0b8') : '#fff'; s.f.style.boxShadow = 'inset 0 0 0 ' + (p > .95 ? 2.5 : 1.5) + 'px ' + (p > .95 ? (fixed[0] ? 'rgba(78,224,160,.7)' : 'rgba(255,93,108,.7)') : 'rgba(255,255,255,.16)'); toast(s.ts, p, .95, 1.4, fixed[0] ? 'Welcome back, alex' : 'No account named “Alex”', fixed[0]); }
+    s = ST[0]; u = t - A.is[0] + .1; p = ((u % ITEMS[0].per) + ITEMS[0].per) % ITEMS[0].per; { var n = Math.max(0, Math.min(4, Math.floor((p - .05) / .1) + 1)), word = (fixed[0] ? 'a' : 'A') + 'lex'; setT(s.tx, word.slice(0, n) + (p < 1.1 || n < 4 ? '<i class="cr2" style="opacity:' + (.55 + .45 * Math.cos(t * 9)).toFixed(2) + '"></i>' : ''));
+      s.tx.style.color = p > .5 ? (fixed[0] ? '#b9ffe0' : '#ffb0b8') : '#fff'; s.f.style.boxShadow = 'inset 0 0 0 ' + (p > .5 ? 2.5 : 1.5) + 'px ' + (p > .5 ? (fixed[0] ? 'rgba(78,224,160,.7)' : 'rgba(255,93,108,.7)') : 'rgba(255,255,255,.16)'); toast(s.ts, p, .5, 1.42, fixed[0] ? 'Welcome back, alex' : 'No account named “Alex”', fixed[0]); }
     // 2 spellcheck
-    s = ST[1]; u = t - A.is[1] + .1; p = ((u % ITEMS[1].per) + ITEMS[1].per) % ITEMS[1].per; { var n2 = Math.max(0, Math.min(8, Math.floor((p - .08) / .07) + 1)), code = 'xk7q-9m2'.slice(0, n2);
-      setT(s.tx, code + (n2 < 8 ? '<i class="cr2" style="opacity:.8"></i>' : '')); var sq = fixed[1] ? 0 : E.out3(P(p, .65, .8)); s.tx.style.textDecoration = sq > .5 ? 'underline wavy #ff5d6c' : 'none'; s.tx.style.textDecorationThickness = '3px'; s.tx.style.textUnderlineOffset = '6px';
-      var bb = fixed[1] ? 0 : E.out3(P(p, .72, .88)) * (1 - E.out3(P(p, 1.28, 1.38))); s.bb.style.opacity = bb.toFixed(3); s.bb.style.transform = 'translateY(' + (8 * (1 - bb)).toFixed(2) + 'px)';
-      s.f.style.boxShadow = 'inset 0 0 0 ' + (p > .8 ? 2.5 : 1.5) + 'px ' + (p > .8 ? (fixed[1] ? 'rgba(78,224,160,.7)' : 'rgba(255,93,108,.7)') : 'rgba(255,255,255,.16)'); toast(s.ts, p, .85, 1.3, fixed[1] ? 'Saved exactly as typed' : 'Flagged as a typo', fixed[1]); }
+    s = ST[1]; u = t - A.is[1] + .1; p = ((u % ITEMS[1].per) + ITEMS[1].per) % ITEMS[1].per; { var n2 = Math.max(0, Math.min(8, Math.floor((p - .04) / .04) + 1)), code = 'xk7q-9m2'.slice(0, n2);
+      setT(s.tx, code + (n2 < 8 ? '<i class="cr2" style="opacity:.8"></i>' : '')); var sq = fixed[1] ? 0 : E.out3(P(p, .4, .52)); s.tx.style.textDecoration = sq > .5 ? 'underline wavy #ff5d6c' : 'none'; s.tx.style.textDecorationThickness = '3px'; s.tx.style.textUnderlineOffset = '6px';
+      var bb = fixed[1] ? 0 : E.out3(P(p, .48, .62)) * (1 - E.out3(P(p, 1.28, 1.38))); s.bb.style.opacity = bb.toFixed(3); s.bb.style.transform = 'translateY(' + (8 * (1 - bb)).toFixed(2) + 'px)';
+      s.f.style.boxShadow = 'inset 0 0 0 ' + (p > .5 ? 2.5 : 1.5) + 'px ' + (p > .5 ? (fixed[1] ? 'rgba(78,224,160,.7)' : 'rgba(255,93,108,.7)') : 'rgba(255,255,255,.16)'); toast(s.ts, p, .55, 1.32, fixed[1] ? 'Saved exactly as typed' : 'Flagged as a typo', fixed[1]); }
     // 3 enter key
-    s = ST[2]; u = t - A.is[2] + .1; p = ((u % ITEMS[2].per) + ITEMS[2].per) % ITEMS[2].per; { var n3 = Math.max(0, Math.min(8, Math.floor((p - .08) / .07) + 1)); setT(s.tx, 'css tips'.slice(0, n3) + (n3 < 8 ? '<i class="cr2" style="opacity:.8"></i>' : ''));
-      var kp = bump(p - .82) * 1.6 > 1 ? 1 : bump(p - .82) * 1.6; setT(s.k3, fixed[2] ? 'Search' : 'return'); s.k3.style.background = fixed[2] ? 'rgba(78,224,160,.85)' : 'rgba(255,255,255,.14)'; s.k3.style.color = fixed[2] ? '#06241a' : '#e8f2f4'; s.k3.style.transform = 'scale(' + (1 - .09 * kp).toFixed(3) + ')';
-      toast(s.ts, p, .95, 1.35, fixed[2] ? 'Searching “css tips”' : 'Return… what does it do?', fixed[2]); s.ts.style.top = '114px'; s.f.style.boxShadow = 'inset 0 0 0 1.5px rgba(255,255,255,.16)'; }
+    s = ST[2]; u = t - A.is[2] + .1; p = ((u % ITEMS[2].per) + ITEMS[2].per) % ITEMS[2].per; { var n3 = Math.max(0, Math.min(8, Math.floor((p - .04) / .04) + 1)); setT(s.tx, 'css tips'.slice(0, n3) + (n3 < 8 ? '<i class="cr2" style="opacity:.8"></i>' : ''));
+      var kp = bump(p - .5) * 1.6 > 1 ? 1 : bump(p - .5) * 1.6; setT(s.k3, fixed[2] ? 'Search' : 'return'); s.k3.style.background = fixed[2] ? 'rgba(78,224,160,.85)' : 'rgba(255,255,255,.14)'; s.k3.style.color = fixed[2] ? '#06241a' : '#e8f2f4'; s.k3.style.transform = 'scale(' + (1 - .09 * kp).toFixed(3) + ')';
+      toast(s.ts, p, .6, 1.35, fixed[2] ? 'Searching “css tips”' : 'Return… what does it do?', fixed[2]); s.ts.style.top = '114px'; s.f.style.boxShadow = 'inset 0 0 0 1.5px rgba(255,255,255,.16)'; }
     // 4 one-time code
     s = ST[3]; u = t - A.is[3] + .1; p = ((u % ITEMS[3].per) + ITEMS[3].per) % ITEMS[3].per; { var fx4 = fixed[3];
       s.ob.forEach(function(b, j){ var on = fx4 ? E.out3(P(p, .62 + j * .07, .72 + j * .07)) * (1 - E.out3(P(p, 1.82, 1.95))) : 0; setT(b, on > .05 ? OTP[j] : ''); b.style.color = '#b9ffe0'; b.style.boxShadow = 'inset 0 0 0 ' + (1.5 + 1.5 * on) + 'px ' + (fx4 && on > .3 ? 'rgba(78,224,160,.8)' : (!fx4 && p > 1.5 ? 'rgba(255,93,108,.7)' : 'rgba(255,255,255,.18)')); b.style.transform = 'scale(' + (1 + .08 * bump(p - (.62 + j * .07))).toFixed(3) + ')'; });
-      var hk = fx4 ? 0 : E.out3(P(p, .1, .3)) * (1 - E.out3(P(p, 1.85, 1.95))), exp = fx4 ? 0 : P(p, 1.45, 1.55); setT(s.hint, exp > .5 ? 'Code expired' : 'Switch app, copy, switch back… ' + Math.max(0, 38 - Math.floor(p * 9)) + 's'); s.hint.className = 'bub2 bad'; s.hint.style.opacity = hk.toFixed(3); s.hint.style.transform = 'translateX(' + (-10 * (1 - hk)).toFixed(2) + 'px)';
+      var hk = fx4 ? 0 : E.out3(P(p, .1, .3)) * (1 - E.out3(P(p, 1.85, 1.95))), exp = fx4 ? 0 : P(p, 1.05, 1.15); setT(s.hint, exp > .5 ? 'Code expired' : 'Switch app, copy, switch back… ' + Math.max(0, 38 - Math.floor(p * 14)) + 's'); s.hint.className = 'bub2 bad'; s.hint.style.opacity = hk.toFixed(3); s.hint.style.transform = 'translateX(' + (-10 * (1 - hk)).toFixed(2) + 'px)';
       var cp = fx4 ? E.out3(P(p, .1, .32)) * (1 - E.out3(P(p, 1.7, 1.85))) : 0; s.chip.style.opacity = cp.toFixed(3); s.chip.style.transform = 'translateY(' + (14 * (1 - cp)).toFixed(2) + 'px) scale(' + (1 - .06 * bump(p - .5) * 1.6).toFixed(3) + ')';
-      toast(s.ts, p, 1.15, 1.7, fx4 ? 'Filled in one tap' : 'Code expired. Start again', fx4); }
+      toast(s.ts, p, fx4 ? 1.15 : 1.15, 1.7, fx4 ? 'Filled in one tap' : 'Code expired. Start again', fx4); }
     // 5 photo
     s = ST[4]; u = t - A.is[4] + .1; p = ((u % ITEMS[4].per) + ITEMS[4].per) % ITEMS[4].per; { var uu = p / ITEMS[4].per, hh = IMH * E.out3(P(uu, .22, .38)) * (1 - E.out3(P(uu, .9, 1)));
       s.im.className = 'im' + (fixed[4] ? ' fx' : ''); s.im.style.height = fixed[4] ? '' : hh.toFixed(2) + 'px'; s.im.style.opacity = (fixed[4] ? .25 + .75 * E.out3(P(uu, .22, .38)) * (1 - E.out3(P(uu, .9, 1))) : (hh > 1 ? 1 : 0)).toFixed(3);
       s.im.style.background = fixed[4] ? 'linear-gradient(135deg,#4ee0a0,#1f9e78)' : 'linear-gradient(135deg,#ff6b7a,#c2344a)'; var by = 40 + (fixed[4] ? IMH : hh) + 18; s.bt.style.top = by.toFixed(2) + 'px'; s.bt.style.background = fixed[4] ? 'rgba(78,224,160,' + (.4 + .35 * bump(uu - .72)).toFixed(3) + ')' : 'rgba(255,93,108,' + (.4 + .35 * bump(uu - .72)).toFixed(3) + ')'; s.bt.style.transform = 'scale(' + (1 - .07 * Math.min(1, bump(uu - .72) * 1.6)).toFixed(3) + ')';
-      toast(s.ts, p, .5, 1.1, fixed[4] ? 'Layout shift: 0 px' : 'Button shoved ' + IMH + ' px', fixed[4]); s.ts.style.top = '262px'; }
+      toast(s.ts, p, .45, .98, fixed[4] ? 'Layout shift: 0 px' : 'Button shoved ' + IMH + ' px', fixed[4]); s.ts.style.top = '262px'; }
     // ---- the top zone: the hook lifts; the counting pill and the item headline take its place ----
     var gone = E.inOut3(P(t, A.leave, A.leave + .25)), st = [];
     for (i = 0; i < HOOK_N; i++) st.push(-.75 + i * .06);
@@ -885,14 +885,14 @@ var KREF = (function(){
     [[$('pn'), num, cc], [$('pn2'), prevn, 1 - cc]].forEach(function(q){ var sN = (q[1] < 10 ? '0' : '') + q[1] + '/05'; if (q[0].__v !== sN) { q[0].textContent = sN; q[0].__v = sN; } q[0].style.opacity = (q[2] * tin).toFixed(3); q[0].style.transform = 'translateY(' + (6 * (1 - q[2])).toFixed(2) + 'px)'; });
     $('pd').querySelectorAll('i').forEach(function(d, j){ var lead = cur < 0 && t > A.leave && Math.floor((t - A.leave) * 3.2) % 5 === j; d.style.background = fixed[j] ? 'rgba(78,224,160,.95)' : (j === cur && !rp ? 'rgba(255,194,71,.95)' : (lead ? 'rgba(255,194,71,.9)' : 'rgba(255,255,255,.22)')); d.style.transform = 'scale(' + (lead ? 1.5 : 1) + ')'; });
     // the headline: the attribute big, its line of code under it (typed at the fix); the report says what to do with the list
-    var hA = [$('h1a'), $('h1b')], hB = [$('h2a'), $('h2b')], hid = rp ? 5 : cur, prv = hid - 1, hk2 = P(t, rp ? A.rep : (cur >= 0 ? A.is[cur] : 0), (rp ? A.rep : (cur >= 0 ? A.is[cur] : 0)) + .3);
+    var hs0 = 0, hA = [$('h1a'), $('h1b')], hB = [$('h2a'), $('h2b')], hid = rp ? 5 : cur, prv = hid - 1, hs0 = rp ? A.rep : (cur >= 0 ? A.is[cur] : A.leave), hk2 = P(t, hs0, hs0 + .3);
     var txt1 = hid < 0 ? 'tiny attributes' : hid === 5 ? 'Save this list' : ITEMS[hid].head, txt2 = hid < 0 ? 'a single line each' : hid === 5 ? 'five lines, five fixes' : ITEMS[hid].code, ptx1 = prv < 0 ? 'tiny attributes' : prv === 4 ? ITEMS[4].head : (prv >= 0 ? ITEMS[prv].head : ''), ptx2 = prv < 0 ? 'a single line each' : ITEMS[prv] ? ITEMS[prv].code : '';
     if (hid === 5) { ptx1 = ITEMS[4].head; ptx2 = ITEMS[4].code; }
     setX(hA[0], txt1); setX(hA[1], ptx1); setX(hB[0], txt2); setX(hB[1], ptx2); var e2 = E.out3(hk2);
-    vis(hA[0], e2, 4); vis(hA[1], 1 - e2, 4); vis(hB[0], e2, 3); vis(hB[1], 1 - e2, 3); hA[0].style.transform = 'translateY(' + (14 * (1 - e2)).toFixed(2) + 'px)'; hA[1].style.transform = 'translateY(' + (-14 * e2).toFixed(2) + 'px)'; hB[0].style.transform = 'translateY(' + (14 * (1 - e2)).toFixed(2) + 'px)'; hB[1].style.transform = 'translateY(' + (-14 * e2).toFixed(2) + 'px)';
-    hB[0].style.color = (hid >= 0 && hid < 5 && !fixed[hid]) ? '#8a9aa0' : '#fff'; hB[0].style.opacity = (e2 * (hid >= 0 && hid < 5 ? .35 + .65 * fk[hid] : 1)).toFixed(3);
+    var eo = 1 - E.out3(P(t, hs0, hs0 + .15)), en = E.out3(P(t, hs0 + .12, hs0 + .35)); vis(hA[0], en, 4); vis(hA[1], eo, 4); vis(hB[0], en, 3); vis(hB[1], eo, 3); hA[0].style.transform = 'translateY(' + (14 * (1 - e2)).toFixed(2) + 'px)'; hA[1].style.transform = 'translateY(' + (-14 * e2).toFixed(2) + 'px)'; hB[0].style.transform = 'translateY(' + (14 * (1 - e2)).toFixed(2) + 'px)'; hB[1].style.transform = 'translateY(' + (-14 * e2).toFixed(2) + 'px)';
+    hB[0].style.color = (hid >= 0 && hid < 5 && !fixed[hid]) ? '#8a9aa0' : '#fff'; hB[0].style.opacity = (en * (hid >= 0 && hid < 5 ? .35 + .65 * fk[hid] : 1)).toFixed(3);
     // reaction words next to the hook
-    [['rx1', 0], ['rx2', 1]].forEach(function(q){ $(q[0]).style.left = (q[1] ? 260 : 34) + 'px'; $(q[0]).style.top = '284px'; KM.react($(q[0]), t, TB[q[1]] + .05, { rot: q[1] ? 4 : -5, hold: .6 }); });
+    [['rx1', 0], ['rx2', 1]].forEach(function(q){ $(q[0]).style.left = (q[1] ? 260 : 34) + 'px'; $(q[0]).style.top = '284px'; KM.react($(q[0]), t, TB[q[1]] + .05, { rot: q[1] ? 4 : -5, hold: .45 }); });
     // ---- the subtitles ----
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bk = E.out3(P(t, A.leave - .1, A.leave + .35)) * (1 - E.out3(P(t, A.end + 1.1, A.end + 1.6)));
