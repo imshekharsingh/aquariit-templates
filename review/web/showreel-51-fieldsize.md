@@ -31,3 +31,4 @@ Deliberate differences from gold, for the critic: (a) the accent is cyan #58d0f5
 16. Continuity: PASS: FLOW: continuity 44% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 42 of 42 animated elements have a cue (100%): ok
+PREFLIGHT-ALL: PASS 255c9ad9 (showreel-51-fieldsize, 15 s)
