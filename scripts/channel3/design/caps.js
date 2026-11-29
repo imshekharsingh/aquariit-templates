@@ -86,12 +86,12 @@
     var ro = 1 - P(t, A.turns - .3, A.turns);   // both rings and labels fully lit from frame 0 (stills check, card line 1)
     [[.35, { x: BX + 22, y: BY + 52, w: 364, h: 72, r: 12 }, 'ALL CAPS', BX + 24, BY + 318], [.65, { x: BX + 22, y: BY + 142, w: 364, h: 138, r: 14 }, 'A WALL', BX + 150, BY + 318]].forEach(function(q, i){
       DT.box('ring' + i, q[1], ro, '#ff5f5f'); DT.chip('rl' + i, q[2], q[3], q[4], ro, 'r sm'); });
-    DT.chip('hard', 'HARD <b>TO READ</b>', 300, 352, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
-    DT.chip('shp', 'CAPS = <b>FLAT BOXES</b>', 120, 352, P(t, A.shapes - .3, A.shapes) - P(t, A.f1 - .2, A.f1 + .1));
+    DT.chip('hard', 'HARD <b>TO READ</b>', 300, 342, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
+    DT.chip('shp', 'CAPS = <b>FLAT BOXES</b>', 290, 352, P(t, A.shapes - .3, A.shapes) - P(t, A.f1 - .2, A.f1 + .1));
     DT.chip('c1', 'SENTENCE <b>CASE</b>', 120, 352, P(t, A.sent, A.sent + .3) - P(t, A.f2 - .1, A.f2 + .2));
     DT.sel('s2', { x: BX + 14, y: BY + 18, w: tg.offsetWidth + 22, h: 36 }, P(t, A.labels - .2, A.labels + .1) * (1 - P(t, A.d2 + .2, A.d2 + .5)));
     DT.chip('c2', 'CAPS · <b>SHORT LABELS</b>', 200, 352, P(t, A.labels, A.labels + .3) - P(t, A.f3 - .1, A.f3 + .2));
-    DT.hmeasure('ls', BX + 20, BX + 20 + tg.offsetWidth, BY + 16, P(t, A.space, A.space + .3) * (1 - P(t, A.calm - .2, A.calm + .1)), 'SPACED');
+    DT.hmeasure('ls', BX + 20, BX + 20 + tg.offsetWidth, BY + 16, P(t, A.space, A.space + .3) * (1 - P(t, A.calm - .2, A.calm + .1)), '');
     DT.chip('c3', 'SPACE OUT · <b>CAPS</b>', 280, 352, P(t, A.space + .1, A.space + .4) - P(t, A.calm - .2, A.calm + .1));
     [[A.d1, BX + 200, BY + 200], [A.d2, BX + 200, BY + 90], [A.d3, BX + 120, BY + 36]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#ffb35a'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
