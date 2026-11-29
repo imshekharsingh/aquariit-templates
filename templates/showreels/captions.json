@@ -3426,7 +3426,7 @@
   ],
   "channel": "web",
   "concept": "a chat text box stuck at two rows pushes older lines out of sight (LINES HIDDEN counts up in red) against field-sizing: content, the same box growing with its text and the count flipping to 0, one wide composer broken then fixed in place",
-  "about": "29 Nov: web, a form-input topic type with a visible bug in frame 0 (W29-1, builder pick after @starting-style turned out to be used twice); the critic's 28 Nov upgrades applied (one wide card, the fix as the payoff); field-sizing: Chrome 123, Safari 26.2, Firefox 152",
+  "about": "29 Nov: web, a form-input topic type with a visible bug in frame 0 (W29-1, builder pick after @starting-style turned out to be used twice); the critic's 28 Nov upgrades applied (one wide card, the fix as the payoff); field-sizing: Chrome 123, Safari 26.2, Firefox 152 | BACKUP: replaced in the 19:00 slot on 29 Nov by showreel-53-formfixes (reviewer: better than backup); hidden 29 Nov after the swap, kept for later use.",
   "aiLabel": false,
   "experiment": {
    "id": "web-grow-to-fit",
@@ -3444,7 +3444,8 @@
    "firstSecondTension": "yes",
    "payoff": "fact",
    "source": "plan"
-  }
+  },
+  "hidden": true
  },
  "showreel-52-threefixes": {
   "postOn": "2026-11-29",
