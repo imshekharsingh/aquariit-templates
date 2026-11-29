@@ -201,7 +201,7 @@ Researched 28 Nov 2026 (Sonnet builder). The last-7-days pool is thin: only Sams
 - Weakness: close to the screen-120hz reel, a gaming niche.
 - Fact 1: 27-inch G60H, "world's first gaming monitor to support a refresh rate of up to 1,100Hz in HD"; Dual Mode HD up to 1,100Hz or QHD (2,560 x 1,440) up to 600Hz; 1ms GtG. https://news.samsung.com/global/samsung-launches-odyssey-g6-the-worlds-first-1100hz-gaming-monitor
 - Fact 2: Odyssey Clear Motion reduces motion blur; DisplayPort 2.1 and two HDMI 2.1; availability and price vary by market; macOS does not support Dual Mode or 600Hz. Maths (ours): 1,100 Hz is one picture every 0.91 ms.
-- Maths (ours, 29 Nov): 60 Hz is one picture every 16.7 ms; 1,100 / 60 = 18.3, about 18 times as many pictures.
+- Maths (ours, 29 Nov): 60 Hz is one picture every 16.7 ms; 1,100 / 60 = 18.3, about 18 times as many pictures. The redraw meter in the reel ticks one picture every 0.6 s against 0.91 ms: 0.6 / 0.000909 = 660 times slower (label SLOW-MO 660X).
 - Fit: GPU -> cable -> panel steps; weak: close to the screen-120hz reel (17 Nov), a gaming niche.
 **T28-3: Search can now read your Wallet and Drive when you opt in (Google Search Personal Intelligence)**
 - Date and note: (Google blog, 23 Nov 2026) AI-adjacent: weak after yesterday
