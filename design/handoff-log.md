@@ -1597,7 +1597,7 @@ Format (at most 6 lines):
 - Left: the 30 Nov web builder reads that topics line.
 ## 2026-11-29 · claude/c3-critic-allcaps-29nov · reviewer: showreel-c3-all-caps render 1 NOT READY
 - Done: judged on the real-MP4 lab sheets (run 46227629470); two chips print over text (4.7-5.0 s over the subtitle "shapes.", 10.3-11.6 s over the SPACED ruler label); exact fix in the review file (caps.js lines 90, 94-95); lab gap line added to design/references.md.
-- Left: the builder applies the fix, render 2, Output QA, a reviewer re-check of 4.7-5.0 s and 10.3-11.6 s before 14:00 IST.
+- Render 2 (run 46229106261, lab 46234026442): both fixes hold, no new overlap: CRITIC: READY. Left: posts 14:00 IST.
 
 ## 2026-11-29 · claude/ref-lab-v3 · Reference lab v3: captions, text sizes, music beat, performance numbers
 - Done: scripts/qa/lab-v3.py (OCR text map, share of frames with text, words on screen, highlight kind; word-box sizes and keyword-to-body ratio at the key moments; tempo and share of cuts and big actions within 80 ms of a beat against chance; likes / comments / shares / views read from a phone recording's UI before the crop) wired into ref-lab.py (SCORECARD 3, COVERAGE lines for rows 5, 6, 9, 12); synthetic test scripts/qa/ref-lab-v3-test.py in npm run check; the lab workflow installs tesseract. No renders.
