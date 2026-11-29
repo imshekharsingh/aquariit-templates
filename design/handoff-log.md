@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-29 · claude/critic-3d-kit-v7 · main account: reviewer verdict on the 3D kit v7, render 7
+- Judged on the render's own 120 fps frames (run 46189159447 artifacts, 0-3.8, 11.4-15.2, 19.05-22.86 s) and contact sheet: NOT READY, not STABLE (animation 7.0, cleanliness 5.5, premium 7.0). FLICKER 11.90 s is visible (the 24 CABLES stamp strobing behind the caption in the whip), not waived.
+- Faults: captions over apps and labels (2.4, 15.1, 19-22.9 s), step pill on tiles (11.8-13.6 s), empty board 2.8-3.3 s, LOG 0/11 beside the 11 card, "cables" hidden by Notes on the last frame. Seven exact fixes + upgrades in review/tech/showreel-tech-gold3d-v7.md "Reviewer (render 7)".
+- Must know: templates.aquariit.com/reels/ answers 401 to this environment's network key (it opens /api/stage only): the key saved on the environment is not REELS_READ_KEY any more, so reviewers here cannot fetch MP4s or hear audio until it is fixed.
+
 ## 2026-11-29 · claude/ref-lab-v2 · other account (Inputs): reference lab v2 (no renders)
 - scripts/qa/ref-lab.py: SYNC (picture action onset against nearest sound hit, 40 / 80 ms share, median offset), BALANCE (voice / effects / music, labelled estimates), CAMERA (translation removed by phase correlation, chosen by the smallest residual so captions and UI frames cannot veto it; actions a second raw and compensated), COLOUR (5-colour Lab palette, hue / saturation / contrast, SAMENESS against the channel's last 3 reels, threshold calibrated on reference pairs). SCORECARD 2 and new GAP lines.
 - scripts/asks.mjs refs-study "lab": fetches each of our reels' last 3 same-channel reels from captions.json (postOn order) for SAMENESS. scripts/qa/ref-lab-test.py gained synthetic tests (pan + pops + clicks, voice / bed / effects, red / red / blue; the file now runs about 18 s in npm run check). Skill and STUDY RULES updated.
