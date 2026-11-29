@@ -3534,5 +3534,50 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-54-accent": {
+  "postOn": "2026-11-30",
+  "postAt": "19:00",
+  "caption": "Why are your checkboxes and sliders still browser blue? 👆 Your brand colour stops at your buttons: the checkboxes, radios, range sliders and progress bars the browser draws for you come out in its default blue.\n\nThe fix is one line:\n\n:root { accent-color: #a3e635; }\n\nEvery checkbox, radio, slider and progress bar on the page takes that colour, no custom controls needed. Change the value and they all follow.\n\nChrome 93, Firefox 92, Safari 15.4 (MDN). It works on checkbox, radio, range and progress.\n\n💾 Save this for your next form, and send it to the friend whose app is still default blue.",
+  "keywords": [
+   "css accent-color",
+   "custom checkbox color css",
+   "range slider color css",
+   "progress bar color css",
+   "html form styling",
+   "change checkbox color",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdevelopment",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a reference-first live-transformation reel (reference 23, the 60-30-10 brand reel; ESCALATE: a new topic type and format): one settings page of browser-blue checkboxes, radios, a slider and a progress bar clashing with a lime Save pill from frame 0, then :root { accent-color: #a3e635; } recolours every control in a wave, retyped to violet and orange; OFF-BRAND 4 to 0 and ON BRAND 4",
+  "about": "30 Nov (ESCALATE, second ALARM day, from the 29 Nov audit): a new topic type (the browser's own controls) and a new format (one live page transformed in place by one rule, rule on top and result below) after the list and the single fixes; built from reference 23 (design/references.md R-ref 23 Nov) with the style-sampling method; the owner posts at 19:00 IST.",
+  "aiLabel": false,
+  "refs": [
+   "R-ref 23 Nov"
+  ],
+  "experiment": {
+   "id": "web-accent-live",
+   "change": "a NEW TOPIC TYPE and FORMAT: the browser's own controls recoloured in place by one CSS line (accent-color), the rule on top and the live page below (reference 23), against the layout-shift fixes and the counting-pill list",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 18.6,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one settings page of controls",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
  }
 }

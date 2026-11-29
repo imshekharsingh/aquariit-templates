@@ -438,3 +438,4 @@ not the format, is the lever (hand to the research round).
 - 28 Nov (lesson): the real voice ends about 1 s after the simulated one, so a loop-home move planned on the simulated end clipped the last word; plan the payoff hold to the real voice end plus 0.2 s and start the move after it.
 
 - 29 Nov: web reads the popover critic's three notes as one build rule: ONE wide card that is broken from frame 0 and fixed in place (not two small panes), the lost thing flying back at the key word, an own colour pool per state; showreel-51-fieldsize (experiment web-grow-to-fit) is read against the 12-13 h and 19:00 medians at 24 h.
+- 30 Nov (lesson): after two ALARM days the web slot changes the topic TYPE and the format together: native controls (accent-color) on one live page with the rule on top (reference 23); the verdict at 24 h and 72 h reads reach against the median and watch time against the last 7.
