@@ -105,3 +105,5 @@ The day's topic stays the row above for its channel; these rows add the one expe
 | Tue 17 | c3 | E22 | Nº 2 · Easter Island's moai had eyes (the Tue 17 row) |
 | Wed 18 | c3 | E22 | Nº 3 · Stonehenge's bluestones came from Wales (the Wed 18 row) |
 The Tue 17 spare night re-checks these against E17-E19's verdicts and swaps any row the verdicts make wrong.
+
+- Mon 30 Nov, web (ESCALATE from the 29 Nov audit: second ALARM day, median reach 1,291 over the last 7 vs 2,000): the 30 Nov web reel changes topic type or format, not a tweak; the details format (rule 13: waiting +47%) and the dynamic fix (rule 15: list +70%) are the two kept formats to pick from.
