@@ -162,11 +162,12 @@ const APPSCAM = { pos: [0, 3.4, 15.2], look: [0, .95, 2], fov: 44 }, PAYCAM = { 
 const NEWCAM9 = { pos: [1.1 + (NEWCAM.pos[0] - 1.1) * 1.32, 1.5 + (NEWCAM.pos[1] - 1.5) * 1.32, -2 + (NEWCAM.pos[2] + 2) * 1.32], look: NEWCAM.look, fov: NEWCAM.fov };   // pulled back about 30 % so the hub and the New tile sit whole inside the frame
 const SHOT = [{ ...START }, { pos: [.3, 6.95, 3.9], look: [0, 6.95, -6.5], fov: 50 }, { pos: [-5.0, 3.4, -3.8], look: [-1.75, 4.4, -6.45], fov: 46 }, { pos: [0, 7.4, 17.4], look: [0, 4.7, -3.0], fov: 54 }, { pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50 }, { pos: [0, 7.4, 17.4], look: [0, 3.7, -3.0], fov: 54 }, { ...NEWCAM9 }, { ...PAYCAM }];
 const shotIdx = (t) => CUTS.reduce((n, c) => (t >= c ? n + 1 : n), 0);
-const handoff = (t) => CUTS.reduce((m, c) => Math.max(m, t < c ? sm(prog(t, c - .15, c)) : 1 - sm(prog(t, c, c + .15))), 0);   // blur only: no dip, the brightness stays the same across the cut (reviewer fix 1)
+const handoff = (t) => 0;   // no blur, no dip: each cut is a 0.3 s dissolve (the old shot is drawn first, copied, and faded out over the new one), brightness held
+let forceShot = -1; const XF_D = .3;   // blur only: no dip, the brightness stays the same across the cut (reviewer fix 1)
 const VA = (a) => new THREE.Vector3(...a);
 const newest = (t) => { let n = -1; ORDER.forEach((j, o) => { if (t >= T_IN + o * STEP) n = j; }); return n; };
 function camAt(t) {
-  const i = shotIdx(t), k = SHOT[i], t0 = i ? CUTS[i - 1] : 0, dr = Math.min(.05, .012 * (t - t0)); let pos, look, fov;
+  const i = forceShot >= 0 ? forceShot : shotIdx(t), k = SHOT[i], t0 = i ? CUTS[i - 1] : 0, dr = Math.min(.05, .012 * (t - t0)); let pos, look, fov;
   if (i === 0) { const u = sm(prog(t, .45, 1.6)); pos = VA(START.pos).lerp(VA(APPSCAM.pos), u); look = VA(START.look).lerp(VA(APPSCAM.look), u); fov = lerp(START.fov, APPSCAM.fov, u); }
   else if (i === SHOT.length - 1) { const u = sm(prog(t, 19.9, TOTAL)); pos = VA(PAYCAM.pos).lerp(VA(ENDCAM.pos), u); look = VA(PAYCAM.look).lerp(VA(ENDCAM.look), u); fov = lerp(PAYCAM.fov, ENDCAM.fov, u); }
   else { pos = VA(k.pos).lerp(VA(k.look), dr); look = VA(k.look); fov = k.fov; }
@@ -480,7 +481,10 @@ const INFO = (() => {
   return { update };
 })();
 let LAST_HEAD = null; const HEAD = (t) => { const a = HEAD_(t), b = PILL_(t); LAST_HEAD = { box: a.box, pill: b.box, el: a.el }; return LAST_HEAD; };   // both leave at END_T, before the loop joins frame 0
-window.render = (t) => { t = clamp(t, 0, TOTAL); frame(t); S.draw(t); cap(t); HEAD(t); ACT.selUpdate(t); };
+const XFC = document.createElement('canvas'); XFC.width = S.gl.domElement.width; XFC.height = S.gl.domElement.height; XFC.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:3;opacity:0`; document.body.appendChild(XFC); const xctx = XFC.getContext('2d');
+window.render = (t) => { t = clamp(t, 0, TOTAL); const cx = CUTS.find((c) => t >= c && t < c + XF_D);
+  if (cx !== undefined) { forceShot = shotIdx(t) - 1; frame(t); S.draw(t); xctx.drawImage(S.gl.domElement, 0, 0); forceShot = -1; XFC.style.opacity = (1 - sm(prog(t, cx, cx + XF_D))).toFixed(3); } else XFC.style.opacity = '0';
+  frame(t); S.draw(t); cap(t); HEAD(t); ACT.selUpdate(t); };
 // the headline never sits on an object: which tiles (or the hub, the New tile) its words touch at t
 window.__headCheck = (t) => { frame(clamp(t, 0, TOTAL)); HEAD(clamp(t, 0, TOTAL)); const bs = [LAST_HEAD && LAST_HEAD.box, LAST_HEAD && LAST_HEAD.pill].filter(Boolean); if (!bs.length) return []; return [...apps, ...tools, hub, newTool].filter((m) => { if (!m.visible) return false; const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).project(S.cam); return c.z < 1 && bs.some((b) => W3D.overlaps(W3D.screenBox(S, m, -10), b)); }).map(nameOf); };
 window.__layoutCheck = (t) => { frame(clamp(t, 0, TOTAL)); return { band: 0, wall: false }; };
