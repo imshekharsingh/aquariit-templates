@@ -244,7 +244,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
     var tg = E(p, '', 'left:150px;top:176px;width:170px;height:46px;border-radius:23px;border:3px solid ' + cs + ';background:rgba(255,255,255,.06)', ''), kn = E(tg, '', 'left:5px;top:5px;width:30px;height:30px;border-radius:50%;background:#fff', '');
     var l1 = E(p, '', 'left:24px;top:190px;font:800 24px/1 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'SPEED'), l2 = E(p, '', 'left:336px;top:190px;font:800 24px/1 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'SHARP');
     X[5] = function(lt, t){ ent(a, lt, .1, 'l', .3); ent(b, lt, .25, 'r', .3); ent(tg, lt, .4, 'up', .3); ent(l1, lt, .6, 'up', .3); ent(l2, lt, .7, 'up', .3);
-      var k = io(P(lt, 1.2, 1.7)); kn.style.transform = 'translateX(' + (120 * k).toFixed(2) + 'px)'; a.style.background = rgb(cmix([255, 255, 255], COL[5], 1 - k), .22 * (1 - k) + .04); b.style.background = rgb(COL[5], .04 + .22 * k); a.style.opacity = (cl((lt - .1) * 3.3) * (1 - .55 * k)).toFixed(3); b.style.opacity = (cl((lt - .25) * 3.3) * (.45 + .55 * k)).toFixed(3); };
+      var k = io(P(lt, 1.2, 1.7)); kn.style.transform = 'translateX(' + (120 * (1 - k)).toFixed(2) + 'px)'; a.style.background = rgb(COL[5], .04 + .22 * k); b.style.background = rgb(cmix([255, 255, 255], COL[5], k), .22 * (1 - k) + .04); a.style.opacity = (cl((lt - .1) * 3.3) * (.45 + .55 * k)).toFixed(3); b.style.opacity = (cl((lt - .25) * 3.3) * (1 - .55 * k)).toFixed(3); };
   })();
   // 6: VS 60 HZ: one square on a 60 Hz screen against about eighteen on this one
   var NETD = [];
@@ -277,7 +277,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   function drawBg(t, cm, col, fo){
     bg.setTransform(2, 0, 0, 2, 0, 0); bg.clearRect(0, 0, 540, 960);
     // wedges: each node casts a soft coloured beam outward; the lit one strongest; dim and low contrast
-    for (var i = 1; i <= 6; i++){ var sp = toScreen(PT[i], cm), a = (.06 + .19 * fo[i]) * (1 + .06 * Math.sin(t * .9 + i)), L = 520, ang = WEDGE[i] * Math.PI / 180, wd = 26 * Math.PI / 180;
+    for (var i = 1; i <= 6; i++){ var sp = toScreen(PT[i], cm), a = (.06 + .19 * fo[i] + .3 * popOf(NPOP, i, t)) * (1 + .06 * Math.sin(t * .9 + i)), L = 520, ang = WEDGE[i] * Math.PI / 180, wd = 26 * Math.PI / 180;
       var g = bg.createRadialGradient(sp[0], sp[1], 10, sp[0], sp[1], L); g.addColorStop(0, rgb(COL[i], a)); g.addColorStop(.55, rgb(COL[i], a * .35)); g.addColorStop(1, rgb(COL[i], 0));
       bg.fillStyle = g; bg.beginPath(); bg.moveTo(sp[0], sp[1]); bg.arc(sp[0], sp[1], L, ang - wd, ang + wd); bg.closePath(); bg.fill();
       var g2 = bg.createRadialGradient(sp[0], sp[1], 0, sp[0], sp[1], 240 * Math.max(cm[2] * 2, .6)); g2.addColorStop(0, rgb(COL[i], a * .7)); g2.addColorStop(1, rgb(COL[i], 0)); bg.fillStyle = g2; bg.fillRect(0, 0, 540, 960); }
@@ -363,7 +363,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
       var ns = toScreen(PT[i], cm), nz = safeK(ns[0] - 105 * cm[2], ns[0] + 105 * cm[2], ns[1] - 116 * cm[2], ns[1] + 116 * cm[2]);
       var op = .3 + .7 * Math.max(f3, pre * .55); NODE[i].style.opacity = op.toFixed(3); var lk = labelK(ns[0] - 105 * cm[2], ns[0] + 105 * cm[2], ns[1] + 116 * cm[2]); NODE[i]._tl.style.opacity = ((1 - wide) * lk).toFixed(3); NODE[i]._tn.style.opacity = lk.toFixed(3);
       var rg = i >= 2 ? P(t, AT[i] - .5, AT[i] - .2) * (1 - P(t, AT[i] + .1, AT[i] + FLY[i])) : 0; if (i === 2) rg = Math.max(rg, P(t, 3.5, 3.8) * (1 - P(t, 4.3, 4.7)));   // the next card's ghost: a dashed ring round its tile (with the panel ghost where that is inside the safe zone)
-      NODE[i]._ring.style.opacity = (rg * .9).toFixed(3); NODE[i]._ring.style.transform = 'scale(' + (1.06 - .06 * rg).toFixed(4) + ')'; NODE[i].style.transform = 'scale(' + (1 + .04 * f3 + .09 * popOf(NPOP, i, t)).toFixed(4) + ')'; }
+      NODE[i]._ring.style.opacity = (rg * .9).toFixed(3); NODE[i]._ring.style.transform = 'scale(' + (1.06 - .06 * rg).toFixed(4) + ')'; NODE[i].style.transform = 'scale(' + (1 + .04 * f3 + .25 * popOf(NPOP, i, t)).toFixed(4) + ')'; }
     // sub-nodes: dim context, a gentle bob (continuous), brighter next to the lit node
     SUBS.forEach(function(s){ var f4 = fo[s.i], sp2 = toScreen([PT[s.i][0] + SUBD[s.n][3], PT[s.i][1] + SUBD[s.n][4]], cm), hw = (SUBD[s.n][2].length * 8.1 + 44) * cm[2] * 2, sz = safeK(sp2[0] - hw, sp2[0] + hw, sp2[1] - 32 * cm[2], sp2[1] + 32 * cm[2]), pp = popOf(SPOP, s.n, t), o = Math.min(1, .32 + .4 * f4 + .4 * pp); s.el.style.opacity = o.toFixed(3); s.sl.style.opacity = ((1 - wide) * labelK(sp2[0] - hw, sp2[0] + hw, sp2[1] + 32 * cm[2])).toFixed(3); s.el.style.transform = 'translateY(' + (Math.sin(t * .8 + s.n * 1.3) * 4).toFixed(2) + 'px) scale(' + (1 + .16 * pp).toFixed(4) + ')'; s.ln.setAttribute('opacity', (.5 + .5 * f4).toFixed(3)); });
     // links: the one short draw (cause -> effect) just before the camera follows it, then it stays lit
