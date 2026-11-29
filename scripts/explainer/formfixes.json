@@ -1,0 +1,84 @@
+{
+ "name": "showreel-53-formfixes",
+ "seek": "scripts/explainer/formfixes.html",
+ "style": "Black look, REFERENCE-FIRST list reel (reference 10, design/references.md R-ref 26 Nov): a counting pill 01/05, one item every ~2.7 s, five NEW phone-form fixes each a mini story on a rebuilt UI (problem red, fix green), ONE recurring 'Your form' card whose checklist starts as five red problems and turns green one by one, a report card at the end; frosted teal cards on black, amber accent",
+ "dur": 18.6,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why do phone forms fight you? Tiny attributes fix them. Names get capitalized: autocapitalize none. Codes get squiggles: spellcheck false. Enter says return: enterkeyhint search. SMS codes by hand: one time code. Photos shove buttons: aspect ratio. Save this list.",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    28,
+    388,
+    512,
+    790
+   ],
+   "subject": [
+    44,
+    446,
+    470,
+    770
+   ],
+   "from": 16.9,
+   "to": 18.2
+  },
+  "mute": {
+   "before": {
+    "say": "fight"
+   },
+   "after": {
+    "say": "search"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why do phone forms fight you? 👆 Five one-line fixes, each one an attribute you add to the field:\n\n1) Names capitalized (Alex ≠ alex): autocapitalize=\"none\"\n2) A red squiggle under a code: spellcheck=\"false\"\n3) The enter key says return: enterkeyhint=\"search\" (it labels the key Search)\n4) Copying the SMS code by hand: autocomplete=\"one-time-code\"\n5) A photo that shoves the button when it loads: img { aspect-ratio: 16 / 9 }\n\nSupport (MDN browser-compat-data): autocapitalize Chrome 43, Firefox 111, iPhone Safari 10.3; enterkeyhint Chrome 77, Firefox 94, Safari 13.1; spellcheck every major browser; aspect-ratio Chrome 88, Firefox 89, Safari 15. The code hint (one-time-code) is a hint: the browser decides whether to offer the code.\n\n💾 Save this list for your next form, and send it to whoever builds your sign-in screen.",
+ "keywords": [
+  "autocapitalize none",
+  "spellcheck false input",
+  "enterkeyhint search",
+  "autocomplete one-time-code",
+  "aspect-ratio css image",
+  "html input attributes",
+  "mobile form tips"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#css",
+  "#webdevelopment",
+  "#uidesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autocapitalize",
+   "note": "MDN autocapitalize (page source mdn/content, read 29 Nov 2026): none or off turns automatic capitalization off for virtual keyboards; BCD html.global_attributes: Chrome 43, Firefox 111, Safari on iOS 10.3 (desktop Safari no)"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/spellcheck",
+   "note": "MDN spellcheck (read 29 Nov 2026): false says the element should not be checked for spelling errors (a hint, browsers are not required to check); BCD: Chrome 9, Firefox 2, Safari 5.1, Chrome Android 47, Safari iOS 9.3"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint",
+   "note": "MDN enterkeyhint (read 29 Nov 2026): defines the action label (or icon) shown for the enter key on virtual keyboards; search typically takes the user to the results; BCD: Chrome 77, Firefox 94, Safari 13.1"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+   "note": "MDN autocomplete (read 29 Nov 2026): one-time-code is a one-time password for verifying identity, most commonly a code received by SMS, email or an authenticator app; a hint to the browser"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio",
+   "note": "MDN aspect-ratio (read 29 Nov 2026): the desired width-to-height ratio of an element's box; BCD: Chrome 88, Firefox 89, Safari 15"
+  }
+ ]
+}
