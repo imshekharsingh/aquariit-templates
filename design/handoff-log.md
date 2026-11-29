@@ -8,6 +8,8 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-29 · claude/inputs-handover-29nov · other account (Inputs): handover to "Inputs 2"
+- design/inputs-brief.md "Handover 29 Nov": today's posts, running sessions and schedules, standing amendments 1-7, owner decisions. Running sessions repointed to the new Inputs session.
 ## 2026-11-29 · claude/owner-chat-29nov · owner chat: no extra sessions on this account until Tuesday
 - Owner: this account starts no other sessions until Tue 1 Dec; the other account does all jobs. Studio probe scheduled task PAUSED (Tuesday's owner chat re-enables it). Tue evening weekly review and spare night stay as scheduled; Learning review next fires Fri 4 Dec.
 - Today: tech reel (1,100 pictures a second) reviewer READY on the reworked render for 20:30; a duplicate request for a 3rd render was stopped (the fix was already rendered). 3D kit v7 render 7 NOT READY and scored lower than render 6: recommend parking it (owner to decide).
@@ -1606,3 +1608,13 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/hz1100-critic2 · Second reviewer verdict on tech showreel-tech-hz1100 (rework render): NOT READY
 - Done: judged the real render through GitHub (Owner answers run 46227641835: sheets, strips, ACTIONS / GAPS / SYNC / BALANCE / SAMENESS lines). It passes on hook, captions, loop, colour (hue 102, SAMENESS 60) and the count (2.88 a second against the 2.5 aim). It fails the owner's audit target "no hold over 1.2 s" (5 gaps, longest 2.0 s, and 17.4-20.5 s nearly still) and the lab sound questions (effects -6 dB under the voice, sound +81 ms late). Exact fix is in the review file (sound gains and cue times, plus one visible action in each gap); the LAB line is added to design/references.md.
 - Left: the builder applies the EXACT FIX and spends the owner's pre-approved spare render before 20:30 IST; then a fresh reviewer.
+## 2026-11-29 · claude/web-critic3-29nov · Reviewer verdict on web showreel-53-formfixes: READY, better than the backup
+- Done: judged the real render (contact sheet, key strips, item 13 numbers, run 46230328904 lab lines). All five reference-10 patterns present (report card only partly: held about 0.8 s). Lab gaps: 1 partly (still share 0.24), 2 partly (1.38 at once), 3 closed (effects +2.9 dB). FLICKER times read as planned stage changes; PACE FAIL waived (recogniser split "enterkeyhint"). STOP 7.5, REWATCH 7, PREMIUM 7.5 / 7 / 7.5, GOLD matches.
+- Left: post showreel-53-formfixes at 19:00 IST instead of the backup; next web reel takes the UPGRADES (longer report hold, sound earlier).
+
+## 2026-11-29 · claude/hz1100-critic3 · Reviewer verdict on tech showreel-tech-hz1100 last render: READY
+- Done: judged from the real-MP4 lab sheets and strips (Owner answers run 46232010494) and Output QA PASS: STOP 8, REWATCH 7, PREMIUM 7.5 / 7.5 / 7, GOLD matches, all six ref 18/19 patterns on screen; the Lab v2 aims stay open (5 gaps 1.4-2.0 s, effects -5.0 dB, sound +69 ms late) and another scene render would not move them; lab line under Lab v2 in design/references.md.
+- Left: the owner posts at 20:30 IST. Tooling for the helper queue: a per-reel detail level in scripts/showreel/detail.py (TARGET_DB -13 ignores scene gains) and sample attack trimming for sync.
+## 2026-11-29 · claude/web-swap-formfixes · Web rework done: showreel-53-formfixes takes the 19:00 slot, backup hidden
+- Done: owner rework (reference-first, new fixes only) built, outside stills check approved (4 fixes applied), render 1 (Output QA PASS but PACE, a recogniser artefact the reviewer waived), reviewer READY and better than the backup; captions swap (showreel-51-fieldsize hidden, showreel-53-formfixes 19:00); the three web lab result lines under Lab v2 in design/references.md.
+- Left: the owner posts at 19:00 IST; next web reel takes the upgrades in design/todo.md and the reviewer's optional list.
