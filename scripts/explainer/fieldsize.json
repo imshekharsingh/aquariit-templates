@@ -11,7 +11,7 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Why can't you see your text? The box is stuck at two lines, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.",
+  "text": "Why can't you see your text? The box never grows, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.",
   "voice": "af_heart",
   "speed": 1
  },
@@ -37,7 +37,7 @@
     "say": "pushed"
    },
    "after": {
-    "say": "grows"
+    "say": "content"
    },
    "span": 1.5
   }

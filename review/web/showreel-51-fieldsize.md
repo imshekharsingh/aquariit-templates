@@ -25,10 +25,10 @@ Craft improvement (design/craft-log.md): see the 29 Nov web line.
 References used: none by pattern (rules 19, 20; the tabwiggle gold; lab v2 kit pieces KREF.tick, a live typing screen).
 Deliberate differences from gold, for the critic: (a) the accent is cyan #58d0f5 (hue 195, new); (b) the hero is one wide chat composer (446 px), not a phone; (c) the meter strip is replaced by the LINES HIDDEN count at the top of the hero; (d) no camera drift, a 3% and a 4% push.
 
-13. After the render: PENDING: render 1 not started (stills check, then the full preflight, then ONE render on GitHub)
+13. After the render: PENDING: render 1 (Showreel run 46207709829, 29 Nov 06:13 IST) OUTPUT QA: FAIL (2): NUMBERS (the LINES HIDDEN count read 3 from 3.7 s while the voice said "two" at 2.7 s) and MUTE (the fix is measured around the word "grows", 8.5-10.0 s, after the box had already grown at "content": 0.7% against at least 2%); everything else PASS (LOUD -13.9 LUFS, SOUND 51 of 51 audible, DEMO 0.72, HUE 25 against 135 / 85 / 265, FOCUS, BLACKBG 6, VIBRANCY, SPREAD 0%, VARIETY 33%, LOOK, CALM, DEAD none, EDGES); FLICKER WARN (count digit swap at about 8 s, dots pop at 4.1 s, pulses). Render 2 (the fix render, allowed: the second): the voice no longer says a number word ("The box never grows"), MUTE reads at "content", the count and the send glyph cross-fade (0.18 s), the dots fade in smoothly, the proof pulses are wider. Note: the stills OVERLAP line reads "2" x "1" at 2.0 s on purpose (the two digits cross-fade in one place).
 14. Cuts: PASS: FLOW: cuts 0 (1 declared transition: the rule picture morphs into the code card)
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 44% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 42 of 42 animated elements have a cue (100%): ok
-PREFLIGHT-ALL: PASS 790588f0 (showreel-51-fieldsize, 16 s)
+PREFLIGHT-ALL: PASS 39848ec5 (showreel-51-fieldsize, 16 s)
