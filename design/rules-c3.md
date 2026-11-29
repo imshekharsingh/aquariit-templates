@@ -80,7 +80,7 @@ S. **Story engine, the default format** (owner, 14 Nov 2026, the rebuild from th
    seamless. At most 2.6 words/s overall (preflight), a change every 1.5-2 s.
 4. **The caption asks for the answer and a send**: line 1 is the question back to the viewer ("Gold, grey or red: what did you guess?"), the
    last line asks for the letter in the comments and a send to the friend who'd get it wrong. No other call to action (no "follow").
-5. **Journey of 4+ scenes with declared transitions, depth in every world** (kept from rules 9 and 11: Sphinx 1,273 and Opera House 1,225 were
+5. **Journey of 4+ scenes with declared transitions, depth in every world** (PROMOTED 12 Nov, re-confirmed 30 Nov audit, c3-journey: 2 WINs, 0 LOSEs, sphinx-sand +21%, opera-sphere +14%; kept from rules 9 and 11: Sphinx 1,273 and Opera House 1,225 were
    the two best and the first two journeys; owner, 8 Nov: "feels flat"). The question world first (the icon, big), then 2+ worlds for the why
    (a place, a close detail, an archive), joined by different transitions in window.TRANSITIONS, and back to the question world for the payoff
    (rule 3's loop): 4+ scenes counting the return (review item 19). Every world: Kt.world with 4+ Kt.plane layers, a foreground plane, contact shadows, one light from the upper left, ambient
@@ -151,3 +151,6 @@ Why: resume (reach 132) and card-margins end on the fixed design alone; a viewer
 - Checks: `scripts/qa/c3-script.mjs` (npm run check) for V1, V2, V3's first sentence and B1; the critic's D1-D4 for the rest. A design config on these rules carries `"dt": 2`; a design reel may wait for the owner's go only with it.
 - From the critic's first look (24 Nov, both NOT READY; CV old 6.5 / 6.5 / 6, voice 4.5, before 4 -> new 7 / 6.5 / 7, voice 7, before 7.5): the problem rings and their chips never touch each other or the text they point at; a fix starts on the word that names it, never a second early; every spoken phrase changes something on the page (a phrase that changes nothing is cut); the eye is already lost on the page inside the first second; after the proof the reel ends within about 1.5 s (no 4 s still tail); the before thumbnail is at least 0.45 of the design's size; a number the voice says is at least 20 px in the scene.
 
+
+## Design series: when it works (30 Nov 2026 audit, c3-design-series: 6 WINs, 6 LOSEs)
+- **S1.** The series works when it names a viewer-owned object with a clear problem in the first second (price-list 1,072, text-on-photo 1,006, tap-targets 1,112 reached) and fails when it does not (grey-text 115, looks-expensive 86). Checked against captions.json: the winners open on a thing the viewer owns or uses plus a concrete fault ("prices ... jump around", "words sit straight on a busy photo", "your thumb keeps missing this button"); the losers open on a taste judgment ("the soft grey looked nice, but it's too light", "looks cheap. Too much is going on"). Pick the object and the visible fault before the fix.
