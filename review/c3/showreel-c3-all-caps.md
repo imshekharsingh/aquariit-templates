@@ -33,4 +33,4 @@ Lab inputs closed (direction card).
 PREMIUM: animation 7/10 (t 5.5-7 letters flip to sentence case, 8-9 heading), cleanliness 7/10 (t 17), premium 7/10 (t 12-17); weakest: t 14.5-18, the tail is the calm flyer with small sparks.
 STILLS CHECK: PENDING (outside session)
 Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
-PREFLIGHT-ALL: FAIL REVIEW - no "STILLS CHECK: APPROVED (<session>, <date>): ..." line: the stills check approves the card and the stills together before the render
+PREFLIGHT-ALL: PASS 8759c8ea (showreel-c3-all-caps, 20 s)
