@@ -1588,3 +1588,6 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/audit-29nov · other account: 29 Nov audit PROMOTE / DROP / ESCALATE applied
 - Done: every PROMOTE (web details-format, dynamic-fix; tech tech-myth-verdict, tech-kit-engine; c3 c3-journey, c3-design-series) and DROP (web web-comment-ask, web-touch-bug; c3 c3-guess) printed by the 29 Nov audit checks is written with its numbers: the rules already existed (web 13 and 15, tech F5 and the kit-engine rule, c3 rule 5 and P1-P2) so each rulebook got a dated 29 Nov audit line, playbook What didn't got the DROP line; the web ESCALATE (second ALARM day, 30 Nov changes topic type or format) is a dated line in design/topics.md.
 - Left: the 30 Nov web builder reads that topics line.
+## 2026-11-29 · claude/c3-critic-allcaps-29nov · reviewer: showreel-c3-all-caps render 1 NOT READY
+- Done: judged on the real-MP4 lab sheets (run 46227629470); two chips print over text (4.7-5.0 s over the subtitle "shapes.", 10.3-11.6 s over the SPACED ruler label); exact fix in the review file (caps.js lines 90, 94-95); lab gap line added to design/references.md.
+- Left: the builder applies the fix, render 2, Output QA, a reviewer re-check of 4.7-5.0 s and 10.3-11.6 s before 14:00 IST.
