@@ -17,6 +17,9 @@ Labels that start with "ref-" are references; anything else is one of OUR reels 
                time stamped) and TEXT LIFE: the largest text block in it, how it arrives (fade / scale / slide / word by word / pop) and its
                line height in px at 1080 wide.
 5. SCORECARD   one table row per video with all numbers side by side, and GAP lines: the 3 largest gaps of our reels against the references.
+LAB V3 (owner, 29 Nov 2026; scripts/qa/lab-v3.py, needs tesseract for text and performance): CAPTIONS (where text sits, share of frames with text, words on screen, highlight kind),
+               TEXTSIZE (largest / median word box px at 1080 wide at the key moments, keyword-to-body ratio), BEAT (tempo of the bed, cuts and big actions within 80 ms of a beat
+               against chance), PERFORMANCE (the Instagram UI of a phone recording read before the crop); SCORECARD 3 and COVERAGE lines for rows 5, 6, 9 and 12 of the coverage card.
 LAB V2 (owner, 28-29 Nov 2026):
 6. SYNC        every picture action onset (30 fps, camera removed) against the nearest sound hit: share with a hit within 40 ms / 80 ms and the median
                offset (+ = sound late, - = sound early). Audio hit times are corrected by HIT_LAG (the flux peak fires ~50 ms before the onset; measured on tone bursts).
@@ -33,6 +36,9 @@ import numpy as np
 
 _spec = importlib.util.spec_from_file_location('ac', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'action-count.py'))
 ac = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ac)
+
+_spec3 = importlib.util.spec_from_file_location('lab3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lab-v3.py'))
+lab3 = importlib.util.module_from_spec(_spec3); _spec3.loader.exec_module(lab3)
 
 TW, TH, TC = 180, 320, 6          # motion frames: 180 x 320 grey, 6 px cells (30 x 53 grid)
 KEYS = 5
@@ -292,9 +298,8 @@ def text_life(G):
     return out
 
 
-def key_moments(path, crop, dur, onsets_pic, hits, strips, tmp, label):
-    """The KEYS busiest 1-second windows: picture action onsets + sound hits; each a strip of 6 frames and a text-life line."""
-    cw, ch = crop[2], crop[3]; th = max(2, int(round(360 * ch / cw / 2)) * 2)
+def pick_keys(dur, onsets_pic, hits):
+    """The KEYS busiest 1-second windows (score, picture actions, sound hits, start s), in time order."""
     cand = []
     for k in range(0, max(int((dur - 1) * 2), 0) + 1):
         t0 = k / 2.0
@@ -306,6 +311,14 @@ def key_moments(path, crop, dur, onsets_pic, hits, strips, tmp, label):
             picked.append((sc, a, s, t0))
         if len(picked) == KEYS:
             break
+    picked.sort(key=lambda p: p[3])
+    return picked
+
+
+def key_moments(path, crop, dur, onsets_pic, hits, strips, tmp, label):
+    """The KEYS busiest 1-second windows: picture action onsets + sound hits; each a strip of 6 frames and a text-life line."""
+    cw, ch = crop[2], crop[3]; th = max(2, int(round(360 * ch / cw / 2)) * 2)
+    picked = pick_keys(dur, onsets_pic, hits)
     picked.sort(key=lambda p: p[3]); lines, sizes, hows = [], [], []
     for n, (sc, a, s, t0) in enumerate(picked, 1):
         kinds = {b: sum(1 for h in hits if t0 <= h['t'] < t0 + 1 and h['band'] == b) for b in ('low', 'mid', 'high')}
@@ -379,6 +392,7 @@ def actions30(path, crop):
     win = np.outer(np.hanning(H), np.hanning(W)).astype(np.float32)
     top, bot = int(gy * 0.12), gy - int(gy * 0.25)
     prev, base, hist = None, [], {'raw': [], 'comp': []}
+    cut_frames = []
     on = {'raw': [], 'comp': []}; cam = {'raw': 0, 'comp': 0}; n = moved = cuts = 0
     for f in ac.frames(path, crop, W, H, 30, np.float32):
         n += 1
@@ -388,7 +402,7 @@ def actions30(path, crop):
         cut = m > 40 and m > 4 * max(b, 1)
         sh = (0, 0)
         if cut:
-            cuts += 1
+            cuts += 1; cut_frames.append(n - 1)
         elif m > 1.0:
             sh = best_shift(prev, f, win)
             if sh != (0, 0):
@@ -406,7 +420,7 @@ def actions30(path, crop):
         prev = f
     dur = n / 30.0
     return {'seconds': dur, 'raw': on['raw'], 'comp': on['comp'], 'raw_s': len(on['raw']) / max(dur, 0.1), 'comp_s': len(on['comp']) / max(dur, 0.1),
-            'cam_raw': cam['raw'] / max(n, 1), 'cam_comp': cam['comp'] / max(n, 1), 'panned': moved / max(n, 1), 'cuts': cuts}
+            'cam_raw': cam['raw'] / max(n, 1), 'cam_comp': cam['comp'] / max(n, 1), 'panned': moved / max(n, 1), 'cuts': cuts, 'cut_frames': cut_frames}
 
 
 # ---------------------------------------------------------------- 7. sound sync
@@ -584,11 +598,80 @@ def study(label, path, strips, tmp):
     for l in klines:
         print(l)
     m.update(text_px=med(sizes), arrival=(max(set(hows), key=hows.count) if hows else '-'))
+    # lab v3: captions and on-screen words, text sizes, music beat, performance (UI read on the uncropped frame)
+    v3 = lab3_study(label, path, crop, (pw, ph), dur, onsets_pic, hits, moves, a30, m)
     cw = colour_world(path, crop)
     if cw:
         m.update(hue=cw['hue'], sat=cw['sat'], contrast=cw['contrast']); m['_colour'] = cw
         print(f'COLOUR {label}: palette {cw["hexes"]}; mean hue {cw["hue"]:.0f} deg, saturation {cw["sat"]:.0f} %, contrast {cw["contrast"]:.0f} %')
+    coverage_lines(label, m)
     return m
+
+
+# ---------------------------------------------------------------- lab v3
+def lab3_study(label, path, crop, pwh, dur, onsets_pic, hits, moves, a30, m):
+    """Lab v3 measures (scripts/qa/lab-v3.py). Each is wrapped: a failed read must not stop the study."""
+    pw, ph = pwh
+    try:
+        S = lab3.ocr_samples(path, crop, dur)
+    except Exception as e:
+        S = None; print(f'CAPTIONS {label}: OCR failed ({type(e).__name__}: {e})')
+    if S is None:
+        print(f'CAPTIONS {label}: OCR not available (no tesseract); text rows left as LOOKED')
+    else:
+        c = lab3.captions(S)
+        for l in lab3.captions_lines(label, c):
+            print(l)
+        if c:
+            m.update(text_share=c['text_share'], words_on=c['words_on'], new_words_s=c['new_words_s'], cap_kind=c['kind'].split(' (')[0].split(';')[0], cap_peak=c['peak'], _heat=c['heat'])
+        keys = [(p[3] - 0.6, p[3] + 1.2) for p in pick_keys(dur, onsets_pic, hits)]
+        z = lab3.text_sizes(S, keys)
+        for l in lab3.sizes_lines(label, z):
+            print(l)
+        if z:
+            m.update(size_max=z['max'], size_med=z['med'], size_ratio=z['ratio'])
+    try:
+        b = lab3.beat_study(path, lab3.onsets_for_beat(a30.get('cut_frames', []), moves), dur)
+    except Exception as e:
+        b = None; print(f'BEAT {label}: failed ({type(e).__name__}: {e})')
+    for l in lab3.beat_lines(label, b):
+        print(l)
+    if b and b.get('bpm'):
+        m.update(bpm=b['bpm'], beat_strength=b['strength'])
+        if 'share' in b:
+            m.update(beat_share=b['share'], beat_chance=b['chance'], beat_ms=b['offset_ms'])
+    try:
+        pf = lab3.performance(path, pw, ph, dur)
+    except Exception as e:
+        pf = {'shown': False, 'why': f'read failed: {type(e).__name__}'}
+    print(lab3.performance_line(label, pf)); m['_perf'] = pf
+    return True
+
+
+def coverage_lines(label, m):
+    """Auto-filled MEASURED lines for rows 5, 6, 9 and 12 of the REQUIRED COVERAGE CARD (design/references.md STUDY RULES 6)."""
+    if m.get('text_share') is not None:
+        h = m.get('_heat')
+        print(f'COVERAGE {label} row 5 captions and on-screen words: MEASURED text on {m["text_share"] * 100:.0f} % of samples, mostly {m["cap_peak"]}, {m["words_on"]:.1f} words on screen, '
+              f'{m["new_words_s"]:.1f} new words a second, style: {m["cap_kind"]}; text arrival {m.get("arrival", "-")}')
+    else:
+        print(f'COVERAGE {label} row 5 captions and on-screen words: LOOKED (no OCR on this runner); text arrival {m.get("arrival", "-")}')
+    if m.get('size_max') is not None:
+        print(f'COVERAGE {label} row 6 typography: MEASURED largest word box {m["size_max"]:.0f} px, median {m["size_med"]:.0f} px at 1080 wide, keyword-to-body {m["size_ratio"]:.1f}; fonts and weights are LOOKED')
+    else:
+        print(f'COVERAGE {label} row 6 typography: LOOKED (no words read at the key moments); line height at key moments {m.get("text_px", 0):.0f} px')
+    snd = f'{m.get("hits_s", 0):.2f} hits a second'
+    if m.get('sync80') is not None:
+        snd += f', {m["sync80"]:.0f} % of actions with a hit within 80 ms (median {m["sync_ms"]:+.0f} ms)'
+    if m.get('fx_voice') is not None:
+        snd += f', effects {m["fx_voice"]:+.1f} dB against the voice (est.), bed {m["bed_db"]:.0f} dBFS (est.)'
+    if m.get('bpm'):
+        snd += f'; tempo {m["bpm"]:.0f} BPM (strength {m["beat_strength"]:.2f})'
+        if m.get('beat_share') is not None:
+            snd += f', {m["beat_share"]:.0f} % of cuts and big actions on a beat (chance {m["beat_chance"]:.0f} %)'
+    print(f'COVERAGE {label} row 9 sound: MEASURED {snd}')
+    pf = m.get('_perf')
+    print(f'COVERAGE {label} row 12 performance: ' + (('MEASURED ' + lab3.performance_line(label, pf).split(': ', 1)[1]) if pf and pf.get('shown') else 'not shown' + (f' ({pf["why"]})' if pf else '')))
 
 
 # ---------------------------------------------------------------- 5. scorecard
@@ -606,6 +689,11 @@ COLS2 = [('raw30_s', 'actions/s raw 30 fps', '{:.2f}'), ('comp_s', 'actions/s ca
          ('sync40', 'sync 40 ms %', '{:.0f}'), ('sync80', 'sync 80 ms %', '{:.0f}'), ('sync_ms', 'sync median ms', '{:+.0f}'), ('voice_share', 'voice-like % (est.)', '{:.0f}'),
          ('fx_voice', 'effects vs voice dB (est.)', '{:+.1f}'), ('bed_db', 'music bed dBFS (est.)', '{:.0f}'), ('hue', 'hue deg', '{:.0f}'), ('sat', 'sat %', '{:.0f}'),
          ('contrast', 'contrast %', '{:.0f}'), ('same', 'sameness vs nearest of last 3', '{:.0f}')]
+
+
+COLS3 = [('text_share', 'text on frames', '{:.0%}'), ('words_on', 'words on screen', '{:.1f}'), ('new_words_s', 'new words/s', '{:.1f}'), ('cap_peak', 'most text', '{}'),
+         ('cap_kind', 'caption style', '{}'), ('size_max', 'largest word px', '{:.0f}'), ('size_med', 'median word px', '{:.0f}'), ('size_ratio', 'keyword/body', '{:.1f}'),
+         ('bpm', 'BPM', '{:.0f}'), ('beat_strength', 'beat strength', '{:.2f}'), ('beat_share', 'on-beat % (80 ms)', '{:.0f}'), ('beat_chance', 'chance %', '{:.0f}')]
 
 
 def colour_calibration(rows, last3):
@@ -631,6 +719,10 @@ def colour_calibration(rows, last3):
 
 def scorecard(rows, last3=None):
     colour_calibration(rows, last3 or {})
+    print('\nSCORECARD 3 (lab v3: captions, text sizes, music beat; "-" = not measured)')
+    print('| video | ' + ' | '.join(c[1] for c in COLS3) + ' |'); print('|' + '---|' * (len(COLS3) + 1))
+    for r in rows:
+        print(f'| {r["label"]} | ' + ' | '.join((f.format(r[k]) if r.get(k) is not None else '-') for k, _, f in COLS3) + ' |')
     print('\nSCORECARD 2 (lab v2: camera, sound sync, balance and colour; "(est.)" = estimated from the mixed track)')
     print('| video | ' + ' | '.join(c[1] for c in COLS2) + ' |'); print('|' + '---|' * (len(COLS2) + 1))
     for r in rows:

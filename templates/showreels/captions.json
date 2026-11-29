@@ -3365,13 +3365,13 @@
   "format": "showdown",
   "device": "laptop",
   "aiLabel": false,
-  "concept": "How a screen draws up to 1,100 pictures a second, as a 2.5D system map in a NEW colour world (ink-green ground): your game draws a picture, a cable carries it, the panel redraws it in under a millisecond (0.91 ms), up to 1,100 times a second in HD, Dual Mode trades sharpness for speed (QHD up to 600 Hz), about 18 pictures for every one on a 60 Hz screen. Payoff: up to 1,100 a second. Samsung Newsroom 23 Nov 2026 (Odyssey G6 27-inch G60H).",
+  "concept": "This screen draws up to 1,100 pictures a second, as a 2.5D system map that opens on the answer (title, a 1,100 a second pill, a 60 Hz smear against a crisp ball): your game draws a picture, a cable carries it, the panel redraws it in under a millisecond (0.91 ms), 1,100 in HD, Dual Mode trades sharpness for speed (QHD up to 600 Hz), about 18 pictures for every one on a 60 Hz screen; a redraw meter ticks under the map. 24 s. Payoff: up to 1,100 a second. Samsung Newsroom 23 Nov 2026 (Odyssey G6 27-inch G60H).",
   "experiment": {
    "id": "tech-new-ground-hue",
    "change": "first tech 2.5D reel on a ground 100 degrees of hue from the last (ink-green against purple-black) with a game-window opening",
    "vs": "median"
   },
-  "caption": "How many pictures can a screen draw in one second? 🖥️ Up to 1,100. Here is how, step by step.\n\n1. Your game draws a picture.\n2. A cable carries it to the screen (DisplayPort 2.1 or HDMI 2.1).\n3. The panel redraws it in under a millisecond: 0.91 ms.\n4. That is up to 1,100 times a second, in HD.\n5. Dual Mode trades sharpness for speed: HD goes up to 1,100 Hz, sharper QHD up to 600 Hz.\n6. About 18 pictures for every one on a 60 Hz screen.\n\nThe useful bit: more pictures a second means less blur on fast motion, but only if your graphics card can send them. Availability and price vary by market; Mac does not support Dual Mode or 600 Hz.\n\nWould you pick speed or sharpness? 👇\n\nSource: Samsung Newsroom, Odyssey G6 (27-inch G60H) launch, 23 Nov 2026. The 0.91 ms and 18x figures are our own maths (1 / 1,100 s; 1,100 / 60). The game window and the 60 Hz smear are examples.",
+  "caption": "This screen draws up to 1,100 pictures a second. 🖥️ Here is how, step by step.\n\n1. Your game draws a picture.\n2. A cable carries it to the screen (DisplayPort 2.1 or HDMI 2.1).\n3. The panel redraws it in under a millisecond: 0.91 ms.\n4. That is up to 1,100 times a second, in HD.\n5. Dual Mode trades sharpness for speed: HD goes up to 1,100 Hz, sharper QHD up to 600 Hz.\n6. About 18 pictures for every one on a 60 Hz screen.\n\nThe useful bit: more pictures a second means less blur on fast motion, but only if your graphics card can send them. Availability and price vary by market; Mac does not support Dual Mode or 600 Hz.\n\nWould you pick speed or sharpness? 👇\n\nSource: Samsung Newsroom, Odyssey G6 (27-inch G60H) launch, 23 Nov 2026. The 0.91 ms and 18x figures are our own maths (1 / 1,100 s; 1,100 / 60). The game window and the 60 Hz smear are examples.",
   "keywords": [
    "1100hz monitor",
    "what is refresh rate",
@@ -3389,8 +3389,8 @@
    "#gadgets"
   ],
   "style": {
-   "lengthS": 30.4,
-   "wordsPerS": 2.5,
+   "lengthS": 24.0,
+   "wordsPerS": 2.4,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
@@ -3426,7 +3426,7 @@
   ],
   "channel": "web",
   "concept": "a chat text box stuck at two rows pushes older lines out of sight (LINES HIDDEN counts up in red) against field-sizing: content, the same box growing with its text and the count flipping to 0, one wide composer broken then fixed in place",
-  "about": "29 Nov: web, a form-input topic type with a visible bug in frame 0 (W29-1, builder pick after @starting-style turned out to be used twice); the critic's 28 Nov upgrades applied (one wide card, the fix as the payoff); field-sizing: Chrome 123, Safari 26.2, Firefox 152",
+  "about": "29 Nov: web, a form-input topic type with a visible bug in frame 0 (W29-1, builder pick after @starting-style turned out to be used twice); the critic's 28 Nov upgrades applied (one wide card, the fix as the payoff); field-sizing: Chrome 123, Safari 26.2, Firefox 152 | BACKUP: replaced in the 19:00 slot on 29 Nov by showreel-53-formfixes (reviewer: better than backup); hidden 29 Nov after the swap, kept for later use.",
   "aiLabel": false,
   "experiment": {
    "id": "web-grow-to-fit",
@@ -3441,6 +3441,95 @@
    "hookType": "question",
    "look": "dark",
    "hero": "one wide chat composer",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  },
+  "hidden": true
+ },
+ "showreel-52-threefixes": {
+  "postOn": "2026-11-29",
+  "postAt": "19:00",
+  "caption": "Why does your UI wiggle? 👆 Three one-line fixes for the jumps people notice on a phone.\n\n1) Numbers that shift as digits change: font-variant-numeric: tabular-nums; gives every digit the same width.\n\n2) A tab bar that jumps when the active tab turns bold: add a hidden bold copy to each tab, .tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden }, so a tab is always as wide as its bold self.\n\n3) A button that is shoved down when a photo loads: img { aspect-ratio: 16 / 9; } reserves the space before it arrives.\n\nSupport (MDN browser-compat-data): tabular-nums Chrome 52, Firefox 34, Safari 9.1; aspect-ratio Chrome 88, Firefox 89, Safari 15; attr() in content works everywhere. (Tabular figures need a font that has them.)\n\n💾 Save this list for your next UI review, and send it to whoever keeps shipping jumpy tabs.",
+  "keywords": [
+   "tabular-nums css",
+   "css layout shift fixes",
+   "aspect-ratio css image",
+   "tab bar jumping css",
+   "font-variant-numeric",
+   "cumulative layout shift css",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdevelopment",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a numbered list of three one-line fixes as three stacked live demos (a ticking score with proportional digits, a tab bar whose bold tab grows, a photo that shoves a button) all jumpy from frame 0 and fixed one by one on the spoken word, a total WIGGLE counter falling to 0, the proof frame still changing with zero shift",
+  "about": "29 Nov (owner rework, via Inputs): the web slot's format changes (ESCALATE two days running): a numbered fix list built from the wiggle family that earned the channel's best reach (numbers wiggle 107,848 reached, tabs 2,249) and the E7 list idea (470K saves); backup is showreel-51-fieldsize (hidden only after the reviewer says this one is better) | SUPERSEDED 29 Nov by showreel-53-formfixes (owner: reference-first, new fixes only); never rendered, hidden.",
+  "aiLabel": false,
+  "experiment": {
+   "id": "web-fix-list",
+   "change": "a NEW FORMAT: three live jumpy demos in one frame fixed one by one with a total wiggle counter, against the single narrated fix of the last 14 reels; lab v2 pieces (ticks on every change, no still end)",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 16.4,
+   "wordsPerS": 3.0,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "three stacked live demos",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  },
+  "hidden": true
+ },
+ "showreel-53-formfixes": {
+  "postOn": "2026-11-29",
+  "postAt": "19:00",
+  "caption": "Why do phone forms fight you? 👆 Five one-line fixes, each one an attribute you add to the field:\n\n1) Names capitalized (Alex ≠ alex): autocapitalize=\"none\"\n2) A red squiggle under a code: spellcheck=\"false\"\n3) The enter key says return: enterkeyhint=\"search\" (it labels the key Search)\n4) Copying the SMS code by hand: autocomplete=\"one-time-code\"\n5) A photo that shoves the button when it loads: img { aspect-ratio: 16 / 9 }\n\nSupport (MDN browser-compat-data): autocapitalize Chrome 43, Firefox 111, iPhone Safari 10.3; enterkeyhint Chrome 77, Firefox 94, Safari 13.1; spellcheck every major browser; aspect-ratio Chrome 88, Firefox 89, Safari 15. The code hint (one-time-code) is a hint: the browser decides whether to offer the code.\n\n💾 Save this list for your next form, and send it to whoever builds your sign-in screen.",
+  "keywords": [
+   "autocapitalize none",
+   "spellcheck false input",
+   "enterkeyhint search",
+   "autocomplete one-time-code",
+   "aspect-ratio css image",
+   "html input attributes",
+   "mobile form tips"
+  ],
+  "hashtags": [
+   "#htmltips",
+   "#css",
+   "#webdevelopment",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a reference-first list reel (reference 10, the owner's favourite): a counting pill 01/05, five new phone-form fixes (autocapitalize none, spellcheck false, enterkeyhint search, autocomplete one-time-code, aspect-ratio) each a mini story on a rebuilt UI, red problem then green fix, one recurring 'Your form' card whose checklist turns green one by one, a report card at the end",
+  "about": "29 Nov (owner rework, via Inputs, reference-first): the web slot's format changes (ESCALATE two days running); built on reference 10 (design/references.md R-ref 26 Nov, 'Everything, I loved this one') with five fixes none of which was posted before; backup is showreel-51-fieldsize (hidden only after the reviewer says this one is better)",
+  "aiLabel": false,
+  "refs": [
+   "R-ref 26 Nov: 10"
+  ],
+  "experiment": {
+   "id": "web-ref10-list",
+   "change": "a NEW FORMAT from the owner's favourite reference: a counting-pill list of five red-to-green micro-stories on one recurring card, against the single narrated fix of the last 14 reels; lab v2 pieces (ticks on every change, no still end)",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 18.6,
+   "wordsPerS": 3.0,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one recurring card, five stages",
    "firstSecondTension": "yes",
    "payoff": "fact",
    "source": "plan"
