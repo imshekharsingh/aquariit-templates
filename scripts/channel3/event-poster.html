@@ -88,7 +88,7 @@ body:not(.ctx) #topband{display:none}
   <div id="floor" class="a"></div>
   <div id="sbox" data-subject style="position:absolute;left:40px;top:412px;width:460px;height:366px"></div>
   <div id="board" class="board">
-  <div class="lan" id="ln0" style="left:350px;top:24px"></div><div class="lan" id="ln1" style="left:382px;top:36px;transform:scale(.8)"></div><div class="lan" id="ln2" style="left:312px;top:40px;transform:scale(.7)"></div>
+  <div class="lan" id="ln0" style="left:350px;top:4px"></div><div class="lan" id="ln1" style="left:382px;top:14px;transform:scale(.8)"></div><div class="lan" id="ln2" style="left:312px;top:18px;transform:scale(.7)"></div>
   <div class="ev" id="tt"></div>
   <div class="ev" id="d1"></div>
   <div class="ev" id="d2"></div>
@@ -936,7 +936,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var DUR = 19, BX = 46, BY = 396, V, PH, A = {}, CAM;
   var WORDS = { tt: 'Lantern Walk', d1: 'Saturday 23 November', d2: '7 PM to 9 PM', pl: 'Riverside Park, east gate', ex: 'Free, bring a torch' };
   // y of each line inside the board: before (every gap 20), after fix 1 (time under date), after fix 2 (details under place), after fix 3 (the groups pulled apart)
-  var Y = { tt: [20, 20, 20, 20], d1: [83, 83, 83, 80], d2: [135, 118, 118, 115], pl: [187, 187, 187, 192], ex: [233, 233, 216, 220] };
+  var Y = { tt: [20, 20, 20, 20], d1: [83, 83, 83, 76], d2: [135, 118, 118, 112], pl: [187, 187, 187, 186], ex: [233, 233, 216, 214] };
   var IDS = ['tt', 'd1', 'd2', 'pl', 'ex'], WEL = [];
   function build(id){ var el = $(id); el.innerHTML = ''; WORDS[id].split(' ').forEach(function(w){ var s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.appendChild(s); WEL.push(s); }); }
   function at(w, n){ return V.at(w, n); }
@@ -976,34 +976,34 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     DT.hook(t, '<i>When</i> <i>is</i> <i>this</i> <em><i>event?</i></em>', A.hook);
     // frame 0: every gap measured, and every one the same (the one mistake), in the rail chip below the poster
     var ro = 1 - P(t, A.turns - .3, A.turns), by0 = function(id){ return BY + Y[id][0]; };
-    [['g0', by0('tt') + 44, by0('d1'), .3], ['g1', by0('d1') + 33, by0('d2'), .5], ['g2', by0('d2') + 33, by0('pl'), .7], ['g3', by0('pl') + 27, by0('ex'), .9]].forEach(function(g){
+    [['g0', by0('tt') + 50, by0('d1'), 0], ['g1', by0('d1') + 33, by0('d2'), 0], ['g2', by0('d2') + 33, by0('pl'), 0], ['g3', by0('pl') + 27, by0('ex'), 0]].forEach(function(g){
       DT.measure(g[0], BX + 372, g[1], g[2], P(t, g[3], g[3] + .3) * ro, '19', 1); });
     var RY = 718;
-    DT.chip('same', 'EVERY GAP · <b>THE SAME</b>', 120, RY, P(t, .5, .8) - P(t, A.hard - .1, A.hard + .1), 'r');
+    DT.chip('same', 'EVERY GAP · <b>THE SAME</b>', 120, RY, 1 - P(t, A.hard - .1, A.hard + .1), 'r');
     DT.chip('lost', 'DATE · <b>LOST</b>', 130, RY, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
     DT.chip('tg', 'NOTHING · <b>GROUPED</b>', 120, RY, P(t, A.turns + .1, A.turns + .4) - P(t, A.f1 - .2, A.f1 + .1));
     // fix 1: date and time pulled into one group
     var gy = function(a, b){ return BY + lineY(a, k1, k2, k3) - 4; }, ge = function(id){ return BY + lineY(id, k1, k2, k3) + (id === 'd2' || id === 'd1' ? 36 : 30); };
-    DT.sel('s1', { x: BX + 22, y: gy('d1'), w: 280, h: ge('d2') - gy('d1') }, P(t, A.s1 - .2, A.s1 + .2) * (1 - P(t, A.d1 + .2, A.d1 + .5)));
+    DT.sel('s1', { x: BX + 22, y: gy('d1'), w: 326, h: ge('d2') - gy('d1') }, P(t, A.s1 - .2, A.s1 + .2) * (1 - P(t, A.d1 + .2, A.d1 + .5)));
     DT.chip('c1', 'DATE + TIME · <b>ONE GROUP</b>', 130, RY, P(t, A.s1, A.s1 + .3) - P(t, A.f2 - .1, A.f2 + .2));
     // fix 2: the place and its details pair up
     DT.sel('s2', { x: BX + 22, y: gy('pl'), w: 300, h: ge('ex') - gy('pl') }, P(t, A.s2 - .2, A.s2 + .2) * (1 - P(t, A.d2 + .2, A.d2 + .5)));
     DT.chip('c2', 'PLACE + DETAILS · <b>ONE GROUP</b>', 90, RY, P(t, A.s2, A.s2 + .3) - P(t, A.f3 - .1, A.f3 + .2));
     // fix 3: space opens between the groups, measured
     var mk = P(t, A.s3 - .1, A.s3 + .3) * (1 - P(t, A.calm - .25, A.calm + .05));
-    DT.measure('gap', BX + 372, BY + lineY('d2', k1, k2, k3) + 33, BY + lineY('pl', k1, k2, k3), mk, '44', 1);
+    DT.measure('gap', BX + 372, BY + lineY('d2', k1, k2, k3) + 33, BY + lineY('pl', k1, k2, k3), mk, '41', 1);
     DT.chip('c3', 'SPACE · <b>BETWEEN GROUPS</b>', 100, RY, P(t, A.s3, A.s3 + .3) - P(t, A.calm - .25, A.calm + .05));
     [[A.d1, BX + 120, BY + 130], [A.d2, BX + 120, BY + 226], [A.d3, BX + 200, BY + 170]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#7fe0b8'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
     $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(127,224,184,.6)';
-    DT.box('fd', { x: BX + 18, y: BY + 72, w: 300, h: 82 }, P(t, A.second - .2, A.second + .3), '#5ee0a0');
+    DT.box('fd', { x: BX + 18, y: BY + 72, w: 332, h: 82 }, P(t, A.second - .2, A.second + .3), '#5ee0a0');
     DT.chip('win', 'FOUND IN <b>A SECOND</b>', 130, RY, P(t, A.calm - .1, A.calm + .2) - P(t, A.e1 - .1, A.e1 + .2), 'g');
-    DT.chip('win2', 'WHEN · WHERE · <b>GROUPED</b>', 100, RY, P(t, A.e1, A.e1 + .3), 'g');
+    DT.chip('win2', 'WHEN · WHERE · <b>GROUPED</b>', 60, RY, P(t, A.e1, A.e1 + .3), 'g');
     DT.burst('b3', BX + 200, BY + 100, t, A.proof - .3, '#5ee0a0');
     // the reading light: one word after another, stuttering over the lost date and gliding once the groups are made
     var ri = -1; (A.RL || []).forEach(function(r){ if (t >= r[0]) ri = r[1]; });
     WEL.forEach(function(w, i){ var on = ri >= 0 && i === ri % WEL.length && t < A.second; w.style.background = on ? 'rgba(127,224,184,.55)' : 'transparent'; });
-    DT.proof(t, A.proof, { flash: .5, x: BX + 14, y: BY + 258, s: .19, tx: BX + 14 + 81 + 10, ty: BY + 264 });
+    DT.proof(t, A.proof, { flash: .5, x: BX + 14, y: BY + 245, s: .23, tx: BX + 14 + 98 + 10, ty: BY + 250 });
     DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.calm, end: 1, sym: '✓', label: 'FOUND' }]);
     $('dial').style.opacity = P(t, A.hook - .2, A.hook + .2).toFixed(3);   // the dial shows from the claim on, so the top band is never empty (owner 29 Nov)
     DT.title(t, [{ t: A.hook, html: 'Date <em>lost</em>' }, { t: A.f1, html: '<em>Together</em>' }, { t: A.f2, html: '<em>Paired</em>' }, { t: A.f3, html: '<em>Space</em>' }, { t: A.calm, html: '<em>Found.</em>' }]);
