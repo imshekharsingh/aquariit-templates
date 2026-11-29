@@ -32,19 +32,19 @@ const L = W3D.lib;
 
 // ---------- the beats, from the voice cues ----------
 const A_IN = [-.35, .55, .95];                                        // fix 4: a chain: Notes is already slamming in at frame 0 (lands at .35; started a little earlier so frame 0's label sits below the subtitle fade and reads), Chat launches off it, Mail is pushed by Chat
-const BOARD = 2.6, T_IN = 4.0;   // render 4 critic fix 2: the board's frame is in view by 3.0 s                                        // fix 1: the board builds 3.0-3.9; fix 2: the tools stack 4.0-5.3 on "eight tools"
+const BOARD = 2.55, T_IN = 3.2;   // render 4 critic fix 2: the board's frame is in view by 3.0 s                                        // fix 1: the board builds 3.0-3.9; fix 2: the tools stack 4.0-5.3 on "eight tools"
 const ORDER = [6, 4, 2, 0, 1, 3, 5, 7], STEP = .15;                   // an S path: down the left column, up the right
 const W1 = Math.max(T_IN + 1.6, C.wires - .1), W1_END = W1 + 1.4;
-const CASC = [W1_END + 1.5, Math.max(W1_END + 2.7, C.twenty - .35)];   // r4 glitch screen: the move to the high wide now runs 1.3 s after the first plug's click; the cascade starts once it is still   // render 4 critic fix 1: the cascade starts once the camera has reached the still high wide
+const CASC = [8.5, 9.65];   // render 8: the shots are cuts, so the cascade starts right after the cut to the far wide (7.9 s)
 const WORST = CASC[1] + .2, BREAK = WORST + .6;                       // fix 6: the problem breaks at BREAK
 const PAN = Math.max(C.hub + .1, WORST + 1.34), HUB_IN = PAN, HUB_D = 1.4, LAND = HUB_IN + .7 * HUB_D;   // the camera arrives on the empty spot first, then the hub drops in (a moving camera over a moving hub strobed)   // the drop lasts 0.7 s (slow enough that no part of the frame flashes past in one frame)
-const COLLAPSE = [LAND + .2, LAND + .2 + 24 * .04 + .25], HUBW = [COLLAPSE[1] - .05, COLLAPSE[1] + .7];   // fix 10: one wave out, then the 11 fan out
+const COLLAPSE = [LAND + .2, LAND + .2 + 24 * .04 + .25], HUBW = [13.95, 14.65];   // render 8: the 11 appear as the 24 retract, so the log and the number card agree   // fix 10: one wave out, then the 11 fan out
 const NEW_IN = Math.max(C.newt, HUBW[1] + .5), NEW_W = [NEW_IN + .45, NEW_IN + 2.4];   // the New cable grows slowly (its tip swept past the close camera)
 const PAY = C.same + .4;
 
 // ---------- the cast ----------
 const TILT = +(window.__TILT ?? .15);   // plan critic item 4: Notes leans back less while it slams in, so frame 0 reads "Notes" (the label faced the key light)
-const APPS = [{ n: 'Notes', c: 0x16b8d6, g: 'notes', e: 'slam', s: -1, amp: .4, d: 1.0, sq: .035, tilt: TILT }, { n: 'Chat', c: 0xff4f8a, g: 'chat', e: 'rise', s: 1, amp: .5, d: .8 }, { n: 'Mail', c: 0xffb62e, g: 'mail', e: 'slideTurn', s: 1, amp: .45, d: .8 }];
+const APPS = [{ n: 'Notes', c: 0x16b8d6, g: 'notes', e: 'slam', s: -1, amp: .4, d: 1.0, sq: .035, tilt: TILT }, { n: 'Chat', c: 0xff4f8a, g: 'chat', e: 'rise', s: 1, amp: .5, d: .5 }, { n: 'Mail', c: 0xffb62e, g: 'mail', e: 'slideTurn', s: 1, amp: .45, d: .5 }];
 const TOOLS = [['Pay', 0x6b3cff, 'pay'], ['Photos', 0xe0449a, 'photos'], ['Files', 0x2f7bff, 'files'], ['Maps', 0x1fb86a, 'maps'], ['Calendar', 0xff6a3c, 'calendar'], ['Docs', 0x7a4cff, 'files'], ['Tasks', 0x1294d6, 'tasks'], ['Music', 0xd9a21b, 'music']];
 const WALL_Y = 2.3, WALL_Z = -6.5, HUB_P = V(0, 1.25, -2.2), NEW_P = [2.85, HUB_P.y - .05, -1.7], R = .048, FL = R + .006;
 const AX = (i) => (i - 1) * 1.88, TX = (j) => (j % 2 - .5) * 2.2, TY = (j) => WALL_Y + Math.floor(j / 2) * 1.45, SIDE = (j) => (j % 2 ? 1 : -1);
@@ -136,11 +136,12 @@ const shadows = [...apps.map((m) => W3D.contactShadow(S, m, { w: 2.4, d: .6, str
 const KEYS = [[4, 4], [3, 4], [4, 5], [2, 3], [8, 8], [4, 6], null];   // key words: an underline draws under them (never a box)
 // the spoken line, reference 20 study (28 Nov): lower third (above the Instagram overlay), two short lines, a monospace face, the whole phrase visible at once, only the current word lifts 6 px and takes the accent; no grey older words, no box, no top strip
 const ACCENT = '#5fe3c0', SUBF = '"JetBrains Mono","DejaVu Sans Mono",ui-monospace,Menlo,monospace';
+{ const sc = document.createElement('div'); sc.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:480px;pointer-events:none;z-index:4;background:linear-gradient(180deg,rgba(10,10,11,.985) 0,rgba(10,10,11,.97) 380px,rgba(10,10,11,0) 480px)'; document.body.appendChild(sc); }
 const subs = TL.scenes.map((sc, i) => { const ws = sc.words.map((w) => w.w), n = ws.length; let best = n > 2 ? 1 : 0, bd = 1e9;   // split after word k: the two lines as equal as possible
     if (n > 2) for (let k = 1; k < n; k++) { const a = ws.slice(0, k).join(' ').length, b = ws.slice(k).join(' ').length, d = Math.abs(a - b); if (d < bd) { bd = d; best = k; } }
-    const el = document.createElement('div'); el.style.cssText = 'position:absolute;left:56px;top:1176px;width:968px;pointer-events:none;z-index:5;opacity:0;font:600 54px/1.26 ' + SUBF + ';color:#f2f4f8;letter-spacing:-.02em;text-align:left';
-    const spans = []; [ws.slice(0, best || n), n > 2 ? ws.slice(best) : []].forEach((line, li) => { if (!line.length) return; const row = document.createElement('div'); row.style.cssText = 'margin-bottom:10px';
-      const chip = document.createElement('span'); chip.style.cssText = 'display:inline-block;padding:8px 20px 10px;border-radius:16px;background:rgba(10,10,11,.74)'; row.appendChild(chip);
+    const el = document.createElement('div'); el.style.cssText = 'position:absolute;left:56px;top:238px;width:968px;pointer-events:none;z-index:5;opacity:0;font:600 52px/1.26 ' + SUBF + ';color:#f2f4f8;letter-spacing:-.02em;text-align:left';
+    const spans = []; [ws.slice(0, best || n), n > 2 ? ws.slice(best) : []].forEach((line, li) => { if (!line.length) return; const row = document.createElement('div'); row.style.cssText = 'margin-bottom:6px';
+      const chip = document.createElement('span'); chip.style.cssText = 'display:inline-block;padding:4px 8px 6px;border-radius:16px;background:none'; row.appendChild(chip);
       line.forEach((w, k) => { const sp = document.createElement('span'); sp.textContent = w; sp.style.cssText = 'display:inline-block;position:relative;margin-right:' + (k < line.length - 1 ? '.62em' : '0'); const ul = document.createElement('i'); ul.style.cssText = `position:absolute;left:0;bottom:-2px;height:4px;width:0;border-radius:2px;background:${ACCENT}`; sp.appendChild(ul); chip.appendChild(sp); spans.push({ sp, ul }); }); el.appendChild(row); });
     document.body.appendChild(el); const ki = KEYS[i]; return { el, spans, sc, ki }; });
 const cap = (t) => { subs.forEach((S_, i) => { const sc = S_.sc, t0 = i === 0 ? -.2 : sc.start, t1 = i === TL.scenes.length - 1 ? TOTAL + 1 : sc.end, a = clamp((t - (t0 - .05)) / .15) * clamp((t1 + .3 - t) / .15);
@@ -151,35 +152,22 @@ const cap = (t) => { subs.forEach((S_, i) => { const sc = S_.sc, t0 = i === 0 ? 
 const mixCol = (k) => { const a = [242, 244, 248], b = [95, 227, 192]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`; };
 
 // ---------- camera: one shot per beat, each with a reason; never the same move type twice in a row ----------
+const DIP = document.createElement('div'); DIP.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;background:#0a0a0b;opacity:0'; document.body.appendChild(DIP);   // the blur hand-off dips the picture to near-black at each cut (under the on-screen text)
 const START = { pos: [-5.5, 2.1, 9.6], look: [-1.88, .95, 2], fov: 42 };
 const ENDCAM = { pos: [-4.919, 1.277, 8.127], look: [-2.0, .35, 2], fov: 42 };   // solved so the resting Notes has frame 0's size and place (box within 0.5 %; Chat's edge stays at the right: it sits 1.88 beside Notes)
 const NEWCAM = { pos: [4.6, 5.4, 4.4], look: [1.1, 1.5, -2.0], fov: 48 };   // render 4 critic fix 3: further back, so the hub and New stay whole as the camera leaves
-const SH = [
-  { t: 0, ...START, mv: 'hold' },                                                                   // 1 Notes slams in (big moment 1), in frame from frame 0
-  { t: A_IN[2] + .65, pos: [0, 3.4, 15.2], look: [0, .95, 2], fov: 44, mv: 'pull-back' },             // 2 the chain of three: all whole
-  { t: BOARD - .1, pos: [0, 7.8, 13.6], look: [0, 3.2, -4.0], fov: 46, mv: 'crane-up', frac: .9 },    // 3 rise: the apps sink slowly out of the frame, the board starts to build
-  { t: T_IN - .1, pos: [.3, 6.95, 3.9], look: [0, 6.95, -6.5], fov: 50, mv: 'dolly-in', frac: .9 },   // the board a little smaller (about 64 % of the width) so the top row sits below the headline     // 4 push to the board as it finishes; the tools stack, the camera rides them
-  { t: W1 + .5, pos: [-5.0, 3.4, -3.8], look: [-1.75, 4.4, -6.45], fov: 46, mv: 'truck-down' },   // the plug in the lower half (the headline above it)      // 5 the first plug clicks in
-   // a smaller arc (a wide sideways sweep slid the apps' gaps across the frame in one frame)               // 6 the tangle grows on the floor
-  { t: W1 + 3.1, pos: [0, 7.4, 17.4], look: [0, 4.7, -3.0], fov: 54, mv: 'pull-back', dur: 1.7, bend: [0, 3.2, 0] },   // the far high wide (the collapse framing): the whole cascade small, its tips slow   // render 4 critic fix 1: one move to the still high wide right after the first plug clicks in; the 23 cables then grow with the camera still (they strobed as tips raced past the lens)   // a longer move that rises over the apps (they swept past the camera)   // tilted down a little: the board's top edge stays out of the headline (TEXT CLEAR)                   // 7 the tangle at its worst (big moment 2), the problem breaks
-  { t: PAN, pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50, mv: 'whip', dur: 1.1 },     // 8 fix 9 (U14): a whip pan to the hub on "hub" (big moment 3)
-  { t: COLLAPSE[0] + .8, pos: [0, 7.4, 17.4], look: [0, 3.7, -3.0], fov: 54, mv: 'crane-up', frac: .96, ease: 2 },       // 9 the collapse in one wave, from the high wide (fix 11: Notes whole)
-  { t: C.newt, pos: [0, 7.326, 16.992], look: [0, 3.7, -3.0], fov: 54, mv: 'hold', frac: .96 },       // 10 the clean picture, 11: a still hold (a 2 % push) while the green sweep runs (plan critic C)
-  { t: NEW_IN + .6, pos: NEWCAM.pos, look: NEWCAM.look, fov: NEWCAM.fov, mv: 'truck', frac: .96, bend: [.8, 4.0, 0] },   // curved over the apps (not skimming past Chat at the frame edge)   // 11 the new tool and its one cable, from beside Mail (Mail outside the frame: plan critic D)
-  { t: PAY, pos: [0, 6.7, 18.3], look: [0, 4.3, -3.2], fov: 54, mv: 'pull-back', bend: [1.0, 3.0, 0] },   // the board's top row below the headline                   // 12 the payoff wide: 12
-  { t: END_T - .7, pos: [-3.4, 6.1, 16.4], look: [-.4, 4.2, -3.2], fov: 54, mv: 'push-in', frac: .96 },   // a slow push in on the result while "LESS WIRING" lands (the last 4 s keep moving)
-  { t: TOTAL, ...ENDCAM, mv: 'dolly-in', dur: TOTAL - END_T + .7, bend: [-3.2, .8, 0] },   // starts 0.7 s before the words leave, so the last 4 s keep moving                // 13 one curved dolly home to Notes: the last frame matches frame 0 (plan critic C, item 15)
-];
-for (let k = 1; k < SH.length - 1; k++) SH[k].t = Math.min(Math.max(SH[k].t, SH[k - 1].t + .5), SH[SH.length - 1].t - (SH.length - 1 - k) * .5);
+// render 8 (owner plan A, 29 Nov: cut, don't fly): eleven static shots, each with a slow drift, joined by cuts hidden in a short blur hand-off (refs 18, 20, 22).
+const CUTS = [1.7, 3.05, 5.0, 6.2, 7.9, 12.3, 13.45, 15.1, 18.4, 21.0];
+const SHOT = [{ ...START }, { pos: [0, 3.4, 15.2], look: [0, .95, 2], fov: 44 }, { pos: [.3, 6.95, 3.9], look: [0, 6.95, -6.5], fov: 50 }, { pos: [0, 7.4, 17.4], look: [0, 4.7, -3.0], fov: 54 }, { pos: [-5.0, 3.4, -3.8], look: [-1.75, 4.4, -6.45], fov: 46 },
+  { pos: [0, 7.4, 17.4], look: [0, 4.7, -3.0], fov: 54 }, { pos: [2.6, 4.4, 5.0], look: [0, 2.4, -2.2], fov: 50 }, { pos: [0, 7.4, 17.4], look: [0, 3.7, -3.0], fov: 54 }, { ...NEWCAM }, { pos: [0, 6.7, 18.3], look: [0, 4.3, -3.2], fov: 54 }, { ...ENDCAM }];
+const shotIdx = (t) => CUTS.reduce((n, c) => (t >= c ? n + 1 : n), 0);
+const HOW = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1];   // how much hand-off each cut gets: two cuts join near-identical shots, where a dip would read as a blink, so they are plain cuts
+const handoff = (t) => CUTS.reduce((m, c, n) => Math.max(m, HOW[n] * (t < c - .06 ? sm(prog(t, c - .17, c - .06)) : t < c + .06 ? 1 : 1 - sm(prog(t, c + .06, c + .24)))), 0);   // 0..1: how blurred the hand-off is
 const VA = (a) => new THREE.Vector3(...a);
 const newest = (t) => { let n = -1; ORDER.forEach((j, o) => { if (t >= T_IN + o * STEP) n = j; }); return n; };
 function camAt(t) {
-  let i = 0; while (i < SH.length - 2 && t >= SH[i + 1].t) i++;
-  const a = SH[i], b = SH[i + 1], gap = b.t - a.t, dur = b.dur ?? Math.min(2.0, gap * (b.frac ?? .72)), ms = b.t - dur;
-  const u = Math.pow(sm(prog(t, ms, b.t)), b.ease ?? 1), hold = ms > a.t + 1e-6 ? prog(t, a.t, ms) : 1;   // a move that starts the moment the last one ends has no hold (no 0/0)   // ease 2: a slow start (the near apps leave the frame edge gently)
-  const drift = (k) => VA(k.pos).lerp(VA(k.look), .025 * hold);
-  const pos = drift(a).lerp(VA(b.pos), u), look = VA(a.look).lerp(VA(b.look), u), fov = lerp(a.fov, b.fov, u);
-  if (b.bend) pos.addScaledVector(VA(b.bend), Math.sin(Math.PI * u));   // a curved move (one move, not two)
+  const i = shotIdx(t), k = SHOT[i], t0 = i ? CUTS[i - 1] : 0, dr = i === SHOT.length - 1 ? 0 : Math.min(.05, .012 * (t - t0));   // a slow drift toward what the shot looks at (the last shot is still: it is frame 0's framing)
+  const pos = VA(k.pos).lerp(VA(k.look), dr), look = VA(k.look), fov = k.fov;
   // fix 2 (N1): the camera rides the stack: it follows the newest tile up and down the board, the newest in the upper part of the frame
   const ride = sm(prog(t, T_IN - .05, T_IN + .3)) * (1 - sm(prog(t, T_IN + ORDER.length * STEP + .3, T_IN + ORDER.length * STEP + .9)));
   if (ride > 0) { let ty = TY(ORDER[0]); for (let o = 1; o < ORDER.length; o++) ty += (TY(ORDER[o]) - TY(ORDER[o - 1])) * sm(prog(t, T_IN + o * STEP, T_IN + o * STEP + .3));   // glides to each new tile (it stepped in one frame)
@@ -194,7 +182,7 @@ const RET = [...RED, ...tangle.map((q) => q.k).filter((k) => !RED.includes(k)).s
 const retT = (k) => COLLAPSE[0] + RET.indexOf(k) * .04;
 const hubT = (k) => HUBW[0] + k * .04;
 // render 3 plan critic A (focus): in three moments everything but the subject comes down to 30-50 % over 0.3 s and back over 0.4 s
-const DIMW = [[T_IN + 1.3, W1_END + 1.6, .3,   /* held through the pull-back: Chat and Mail enter the frame edge dim (r4 glitch screen) */ (o) => o === apps[0] || o === tools[0] || o === tangle[0].w],                      // the first cable: Notes, Pay and that cable
+const DIMW = [[W1 - .3, W1_END + 1.6, .3,   /* held through the pull-back: Chat and Mail enter the frame edge dim (r4 glitch screen) */ (o) => o === apps[0] || o === tools[0] || o === tangle[0].w],                      // the first cable: Notes, Pay and that cable
   [C.twenty - .05, HUB_IN - .55, .5, (o) => o === tools[0] || o === tangle[0].w || tangle.some((q) => q.w === o && RED.includes(q.k))],   // the problem: the red crossings, the pulled plug, Pay
   [C.newt, C.same, .3, () => false]];                                                                                     // New: New, its cable and the hub (never dimmed)
 const matsOf = (o) => { const out = []; o.traverse((m) => { if (m.isMesh && m.material && m.material.color) out.push(m.material); }); return [...new Set(out)]; };
@@ -225,7 +213,7 @@ const ACT = (() => {
   const drawNotes = (x, w, h, t) => {
     x.clearRect(0, 0, w, h); x.save(); rrect(x, 0, 0, w, h, 26); x.clip(); x.fillStyle = 'rgba(8,16,28,.96)'; x.fillRect(0, 0, w, h);
     x.fillStyle = 'rgba(34,211,238,.9)'; x.fillRect(0, 0, w, 34); x.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(22 + i * 22, 17, 6, 0, 7); x.fill(); }
-    const RH = 46, T0 = 1.7, DT = 1.1, L = Math.max(0, (t - T0) / DT), scroll = Math.max(0, L - 3.0) * RH;
+    const RH = 46, T0 = .95, DT = 1.1, L = Math.max(0, (t - T0) / DT), scroll = Math.max(0, L - 3.0) * RH;
     for (let i = 0; i < 24; i++) { const p = clamp((t - (T0 + i * DT)) / (DT * .85)); if (p <= 0) break; const y = 62 + i * RH - scroll; if (y < 30 || y > h) continue;
       const W2 = (w - 56) * LW[i % LW.length], cw = [.4, .33, .27], head = i % 5 === 0; x.fillStyle = head ? 'rgba(34,211,238,.95)' : 'rgba(205,222,240,.88)'; let px = 28, left = p * W2;
       for (let c = 0; c < 3; c++) { const cwid = (W2 - 20) * cw[c], seg = Math.min(cwid, Math.max(0, left)); if (seg > 0) { rrect(x, px, y, seg, head ? 18 : 15, 6); x.fill(); } left -= cwid + 10; px += cwid + 10; }
@@ -235,7 +223,7 @@ const ACT = (() => {
   const drawChat = (x, w, h, t) => {
     x.clearRect(0, 0, w, h); x.save(); rrect(x, 0, 0, w, h, 26); x.clip(); x.fillStyle = 'rgba(30,10,24,.96)'; x.fillRect(0, 0, w, h);
     x.fillStyle = 'rgba(255,79,138,.9)'; x.fillRect(0, 0, w, 34); x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(22, 17, 8, 0, 7); x.fill();
-    const tB = (i) => 1.9 + i * .95, RH = 64; let c = 0; for (let i = 0; i < 26; i++) c += sm(prog(t, tB(i), tB(i) + .3));
+    const tB = (i) => 1.3 + i * .85, RH = 64; let c = 0; for (let i = 0; i < 26; i++) c += sm(prog(t, tB(i), tB(i) + .3));
     for (let i = 0; i < 26; i++) { const age = c - i; if (t < tB(i) - .6 || age > 3.4) continue; const [side, wf] = CBS[i % CBS.length], bw = (w - 60) * wf, bh = 44, top = h - 18 - RH * age + (age < 1 ? 0 : 0);
       const pop = t >= tB(i) ? eout(prog(t, tB(i), tB(i) + .32)) : 0, al = clamp(1 - Math.max(0, age - 2.4)) * (t >= tB(i) ? 1 : 0), bx = side ? w - 30 - bw : 30;
       if (al > 0.01 && pop > 0.01) { x.save(); x.globalAlpha = al; x.translate(bx + (side ? bw : 0), top + bh); x.scale(pop, pop); x.translate(-(bx + (side ? bw : 0)), -(top + bh)); x.fillStyle = side ? '#ff4f8a' : '#3a2a44'; rrect(x, bx, top, bw, bh, 20); x.fill();
@@ -273,7 +261,7 @@ const ACT = (() => {
     x.fillStyle = color; x.font = `900 ${text.length > 8 ? 92 : 116}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 280, 116); cv.tx.needsUpdate = true;
     const m = plane(w, w * 220 / 560, cv, 6), shock = new THREE.Mesh(new THREE.RingGeometry(.9, 1.0, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(1.5), toneMapped: false, transparent: true, depthWrite: false, opacity: 0 })); shock.renderOrder = 5;
     const g = new THREE.Group(); g.add(m); g.position.set(...at); (parent || S.scene).add(g); S.scene.add(shock); m.material.opacity = 0; return { g, m, shock, t0, t1, rot, w }; };
-  const STAMPS = [mkStamp('$4', '#2fd27a', .8, -.05, [0, .72, .24], 5.5, 6.2, tools[0]), mkStamp('$9', '#2fd27a', .8, .05, [0, .72, .24], 6.2, 6.9, tools[0]), mkStamp('PAID', '#2fd27a', 1.0, -.1, [0, .72, .24], 6.9, 8.6, tools[0]), mkStamp('24 CABLES', '#ff5a5a', 3.4, -.07, [1.5, 1.7, -.9], CASC[1] + .05, WORST + 1.4), mkStamp('11 CABLES', '#2fd27a', 2.6, .06, [0, HUB_P.y + 1.35, HUB_P.z + .2], HUBW[1] + .1, NEW_IN - .25),
+  const STAMPS = [mkStamp('$4', '#2fd27a', .8, -.05, [0, .72, .24], 5.5, 6.2, tools[0]), mkStamp('$9', '#2fd27a', .8, .05, [0, .72, .24], 6.2, 6.9, tools[0]), mkStamp('PAID', '#2fd27a', 1.0, -.1, [0, .72, .24], 6.9, 8.6, tools[0]), mkStamp('24 CABLES', '#ff5a5a', 3.4, -.07, [-.1, 1.7, -.9], CASC[1] + .05, WORST + 1.4), mkStamp('11 CABLES', '#2fd27a', 2.6, .06, [0, HUB_P.y + 1.35, HUB_P.z + .2], HUBW[1] + .1, NEW_IN - .05),
     mkStamp('+1 CABLE', '#2fd27a', 1.3, -.08, [NEW_P[0] + .2, NEW_P[1] + 2.2, NEW_P[2] + .3], PAY + .15, TOTAL - .6),
     mkStamp('SAVED', '#22d3ee', .95, -.06, [0, 1.95, .3], 1.85, 2.6, apps[0]), mkStamp('3 NEW', '#ff4f8a', .95, .06, [0, 1.95, .3], 2.1, 2.85, apps[1]), mkStamp('+1 MAIL', '#ffb62e', 1.0, -.05, [0, 1.95, .3], 2.35, 3.0, apps[2]),
     ];
@@ -325,7 +313,7 @@ const ACT = (() => {
     selEl.style.left = (r[0] - pad) + 'px'; selEl.style.top = (r[1] - pad) + 'px'; selEl.style.width = W2 + 'px'; selEl.style.height = H2 + 'px'; selEl.style.opacity = o.toFixed(3); selEl.style.transform = `scale(${(1 + .35 * (1 - u)).toFixed(3)})`; };
   // ----- update, called at the end of frame(t) -----
   function update(t) {
-    screens.forEach((s, i) => { s.draw(s.cv.x, SW, SH2, t); s.cv.tx.needsUpdate = true; const vis = apps[i].visible; s.m.visible = vis; appFace(s, t, i, sm(prog(t, 1.6, 2.1)) * (1 - sm(prog(t, 2.5, 2.9)))); });
+    screens.forEach((s, i) => { s.draw(s.cv.x, SW, SH2, t); s.cv.tx.needsUpdate = true; const vis = apps[i].visible; s.m.visible = vis; appFace(s, t, i, sm(prog(t, .9, 1.3)) * (1 - sm(prog(t, 2.2, 2.4)))); });
     tools.forEach((tile, j) => { const o = tOv[j], ev = EVT[j], ups = UPS[j].filter((e) => t >= e).length, downs = DOWN[j].filter((e) => t >= e).length, hubOn = t >= HUBTK[j] ? 1 : 0, n = Math.max(0, ups - downs) + hubOn * (ups - downs <= 0 ? 1 : 0);
       const inCollapse = t > COLLAPSE[0] - .1 && !hubOn, green = hubOn > 0; drawBadge(o, inCollapse ? 0 : (green ? 1 : ups), green, t);
       const last = Math.max(-9, ...ev.filter((e) => t >= e)), age = t - last, lv = dimAt(t, tile), pop = age < .4 ? eb(age / .4) : 1; o.badge.scale.setScalar(Math.max(.01, pop)); o.badge.material.color.setScalar(lv);
@@ -337,13 +325,13 @@ const ACT = (() => {
 const focus = V(0, 1.6, -3); S.focus = focus;
 const flash = new THREE.Mesh(new THREE.BoxGeometry(1, 1, .02), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.4, 2.8), toneMapped: false, transparent: true, depthWrite: false })); flash.visible = false; S.scene.add(flash);
 function frame(t) {
-  const p = camAt(t); focus.copy(p.look);
+  const p = camAt(t); focus.copy(p.look); { const hb = handoff(t); S.dof.aperture = 2.4 + 34 * hb; S.dof.focusRange = 7 - 5.5 * hb; DIP.style.opacity = (.9 * hb).toFixed(3); }
   const lean = pulse(t, LAND + .15, .35) * .07, warm = warmAt(t);
   S.lights.key.color.copy(COLD.key).lerp(WARM.key, warm); S.lights.hemi.color.copy(COLD.hemi).lerp(WARM.hemi, warm);
   // floor (fix 5, 9): the grid draws outward from Notes in the first second; the ring from the hub's pillar at the landing
   FU.uR.value = lerp(1.0, 34, eout(prog(t, 0, 1.0))); FU.uW.value = t > LAND ? (t - LAND) * 16 : 0;
   // apps (fix 4): a chain, shadow first
-  const appVis = (t) => 1 - sm(prog(t, 2.45, 2.85)) + sm(prog(t, 8.0, 8.6)) * sm(prog(t, 2.85, 2.9));   // reviewer fix 4: no doubled labels at the bottom edge during the crane
+  const appVis = (t) => 1;   // reviewer fix 4: no doubled labels at the bottom edge during the crane
   apps.forEach((m, i) => { const A = APPS[i], u = prog(t, A_IN[i], A_IN[i] + A.d), inn = A.e === 'slam' ? u : ease(u); W3D.enter(m, A.e, inn, { side: A.s, amp: A.amp, tilt: A.tilt, sq: A.sq });
     if (i > 0) { W3D.enter(m, 'rise', 1); const h = m.userData.home, k = eout(u); m.visible = u > .002; m.position.set(h.p.x + A.s * 1.1 * (1 - k), h.p.y - .3 * (1 - k), h.p.z); m.rotation.copy(h.r); m.scale.setScalar(Math.max(.001, h.s * (.08 + .92 * sm(u)))); }   // Chat and Mail: a short slide from a speck at their own place, no spin (the spinning slab ghosted in the 4-frame blend: render 4's 0.77 s fault)
     if (u >= 1) { const bump = 0, push = 0,   /* no bump or push: quick scale pulses on big near tiles read as flicker at 30 fps */ idle = sm(prog(t, A_IN[i] + A.d, A_IN[i] + A.d + .6));   // the idle sway fades in after the landing (owner 27 Nov: no snaps)
@@ -409,7 +397,7 @@ function frame(t) {
   const rollK = (t) => { const x = prog(t, 13.5, 14.2); return .25 * sm(x) + .75 * x; };   // render 6 reviewer fix 1: the count finishes by 14.2 s   // r4: nearly even speed (the odometer's peak speed made its digits flicker)
   const n24 = prog(t, CASC[0] + .55, CASC[1]), retracted = RET.reduce((a, k) => a + sm(prog(t, retT(k) + .1, retT(k) + .3)), 0), toTwelve = prog(t, PAY - .2, PAY + .35);   // n24 counts up as the cables land; the count rolls down with each retraction (continuous)
   const win = (a, b) => sm(prog(t, a, a + .35)) * (1 - sm(prog(t, b - .3, b)));
-  const show = Math.max(win(CASC[1] - .35, HUB_IN + .1), win(13.45, NEW_IN - .6), sm(prog(t, PAY - .3, PAY + .05)));   // the 12 stays to the end (reviewer enhance)
+  const show = Math.max(win(CASC[1] - .35, HUB_IN + .1), win(13.45, NEW_IN - .1), sm(prog(t, PAY - .3, PAY + .05)));   // the 12 stays to the end (reviewer enhance)
   const sec = t >= PAY - .3 ? 3 : t >= HUB_IN + .1 ? 2 : 1,   // each section's content changes only while the block is hidden
         s0 = sec === 3 ? PAY - .3 : sec === 2 ? 13.45 : CASC[0] + .2;   // r4: the 3 x 8 block types in just before the first cable of the cascade lands
   const typed = sec === 2 && t >= 14.2 ? prog(t, 14.2, 14.5) : prog(t, s0, s0 + .3), labelIn = eout(prog(t, s0 + .35, s0 + .6));
@@ -431,7 +419,7 @@ const INFO = (() => {
   const rr = (x, a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
   const SANS = '"Inter Display",Inter,"DejaVu Sans",system-ui,sans-serif';
   const soft = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; })();
-  const lit = (tex) => new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: .5, roughness: .55, metalness: 0, alphaTest: .45, toneMapped: false });
+  const lit = (tex) => new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: .5, roughness: .55, metalness: 0, transparent: true, alphaTest: .02, toneMapped: false });
   // a standing card: a pedestal, a dark back plate with a little depth, the lit face, a soft shadow on the floor
   function card(w, h, cv, base) {
     const g = new THREE.Group(), face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lit(cv.tx)), back = new THREE.Mesh(new THREE.PlaneGeometry(w + .1, h + .1), new THREE.MeshStandardMaterial({ color: 0x14151b, roughness: .6, metalness: .2 }));
@@ -472,18 +460,18 @@ const INFO = (() => {
     m.userData.noShadow = shd.userData.noShadow = true; shd.renderOrder = 1; const g = new THREE.Group(); g.add(shd); shd.position.set(.04 * w, -.12 * h, -.05); g.add(m); S.scene.add(g); g.visible = false; return { cv, g, color, at, yaw, key: '', w, h }; };
   const drawLabel = (o, text) => { if (o.key === text) return; o.key = text; const { x, w, h } = o.cv; x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(10,10,11,.8)'; rr(x, 6, 6, w - 12, h - 12, 44); x.fill(); x.fillStyle = o.color; let fs = 112; x.font = `900 ${fs}px ${SANS}`; while (x.measureText(text).width > w - 80 && fs > 40) { fs -= 4; x.font = `900 ${fs}px ${SANS}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 6); o.cv.tx.needsUpdate = true; };
   const nTools = (t) => ORDER.reduce((n, j, o) => n + (t >= T_IN + o * STEP + .32 ? 1 : 0), 0);
-  const LB = [{ t0: .5, t1: 1.5, text: () => 'ONE TOOL', o: mkLabel('', '#fff', 3.2, null, .3), at: () => V(AX(0) + .3, 2.45, 2.1) }, { t0: 1.4, t1: BOARD, text: () => '3 APPS', o: mkLabel('', '#fff', 3.0, null, -.25), at: () => V(0, 2.9, 2.1) },
+  const LB = [{ t0: .5, t1: 1.35, text: () => 'ONE TOOL', o: mkLabel('', '#fff', 1.9, null, .25), at: () => V(AX(0) - .15, .42, 2.65) }, { t0: 1.4, t1: BOARD, text: () => '3 APPS', o: mkLabel('', '#fff', 3.0, null, -.25), at: () => V(0, 2.9, 2.1) },
     { t0: 3.1, t1: T_IN + 1.3, text: (t) => { const n = nTools(t); return n < 1 ? 'TOOLS' : n === 1 ? '1 TOOL' : n + ' TOOLS'; }, o: mkLabel('', '#fff', 2.4, null, .2), at: () => V(0, BY + BH_ / 2 + .3, BZ + .35) }, { t0: C.twenty - .05, t1: CASC[1] + .1, text: () => 'TANGLED', o: mkLabel('', '#ff5a5a', 3.4, null, -.3), at: () => V(0, 4.1, -.9) },
     { t0: C.same, t1: END_T - .45, text: () => 'LESS WIRING', o: mkLabel('', '#5be29a', 4.2, null, .25), at: () => V(0, 3.3, 1.2) }];
   function update(t) {
     // log card: right of the scene; number card: left of it
     const aLog = Math.max(...[ACT.logEl.style.opacity].map(Number)), kLog = aLog;   // 0..1 from the log state (its window)
     if (aLog > .01) drawLog(); place(LOGC, 3.75, 2.35 + 1.85, -2.0, -.4, eout(aLog));
-    const q = NUMQ, sh = q ? q.show : 0; if (q && sh > .01) drawNum(q); { const fk = sm(prog(t, 20.3, 20.9)); let nx = -3.2, ny = 2.9 + 1.33, nz = -1.6, ns = 1;
-      if (fk > 0) { const cp = S.cam.position, fw = new THREE.Vector3(0, 0, -1).applyQuaternion(S.cam.quaternion), rt = new THREE.Vector3(1, 0, 0).applyQuaternion(S.cam.quaternion), up = new THREE.Vector3(0, 1, 0).applyQuaternion(S.cam.quaternion), tg = cp.clone().addScaledVector(fw, 9).addScaledVector(rt, .25).addScaledVector(up, 2.35); nx = lerp(nx, tg.x, fk); ny = lerp(ny, tg.y, fk); nz = lerp(nz, tg.z, fk); ns = lerp(1, .56, fk); }
+    const q = NUMQ, sh = q ? q.show : 0; if (q && sh > .01) drawNum(q); { const fk = shotIdx(t) === SHOT.length - 1 ? 1 : 0; let nx = -3.2, ny = 2.9 + 1.33, nz = -1.6, ns = 1;
+      if (fk > 0) { const cp = S.cam.position, fw = new THREE.Vector3(0, 0, -1).applyQuaternion(S.cam.quaternion), rt = new THREE.Vector3(1, 0, 0).applyQuaternion(S.cam.quaternion), up = new THREE.Vector3(0, 1, 0).applyQuaternion(S.cam.quaternion), tg = cp.clone().addScaledVector(fw, 3.0).addScaledVector(rt, .31).addScaledVector(up, -.35); nx = lerp(nx, tg.x, fk); ny = lerp(ny, tg.y, fk); nz = lerp(nz, tg.z, fk); ns = lerp(1, .17, fk); }
       place(NUMC, nx, ny, nz, lerp(.4, .15, fk), eout(sh) * ns); const gk = 1 - fk; NUMC.ped.scale.multiplyScalar(gk); NUMC.sh.scale.multiplyScalar(gk); NUMC.ped.visible = NUMC.ped.visible && gk > .01; NUMC.sh.visible = NUMC.sh.visible && gk > .01; }
     // leader: from the number card's inner edge to its object
-    const an = q && sh > .5 && t < 20.3 ? (q.top === '3 × 8' ? V(-.4, FL, -1.4) : (String(q.top).startsWith('3 + 9') ? V(NEW_P[0], NEW_P[1] + 1.25, NEW_P[2]) : V(-1.3, HUB_P.y + 1.05, HUB_P.z))) : null;
+    const an = q && sh > .5 && shotIdx(t) < SHOT.length - 1 ? (q.top === '3 × 8' ? V(-.4, FL, -1.4) : (String(q.top).startsWith('3 + 9') ? V(NEW_P[0], NEW_P[1] + 1.25, NEW_P[2]) : V(-1.3, HUB_P.y + 1.05, HUB_P.z))) : null;
     lead.visible = ring.visible = !!an; if (an) { const p0 = NUMC.g.position.clone(); p0.x += 1.3 * (NUMC.g.scale.x); const pos = lead.geometry.attributes.position; pos.setXYZ(0, p0.x, p0.y, p0.z); pos.setXYZ(1, an.x, an.y, an.z); pos.needsUpdate = true; lead.material.opacity = .8 * clamp((sh - .5) * 2); ring.position.copy(an); ring.quaternion.copy(S.cam.quaternion); ring.scale.setScalar(1.4); }
     LB.forEach((L) => { const k = pop(t, L.t0, L.t1), o = L.o, v = k > .003; o.g.visible = v; if (!v) return; drawLabel(o, L.text(t)); const p = L.at(); o.g.position.copy(p); o.g.quaternion.copy(S.cam.quaternion); o.g.rotateOnWorldAxis(Yax, o.yaw); o.g.scale.setScalar(k); });
   }
