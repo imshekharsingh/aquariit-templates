@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
 #hud span{top:0;line-height:34px;white-space:nowrap;font-family:var(--m);font-weight:800}
 #hl{left:14px;font-size:19px;letter-spacing:.08em;color:rgba(255,255,255,.85)}
 #hn{left:128px;font-size:26px;letter-spacing:.04em;color:#fff}
-#hs{right:14px;font-size:17px;letter-spacing:.08em;color:var(--c)}
+#hs{right:14px;font-size:17px;letter-spacing:.08em;color:rgba(255,255,255,.92)}
 #cap{left:44px;top:708px;width:410px;text-align:center;font:800 27px/1.22 var(--f);letter-spacing:-.01em}
 #cap .bx{display:inline-block;padding:10px 18px 12px;border-radius:16px;background:#12141b;border:1px solid rgba(255,255,255,.08)}
 #cap .w{display:inline-block;margin:0 .12em;white-space:nowrap}
@@ -195,7 +195,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   arc(3, 4, -Math.PI / 2, Math.PI / 6, AT[4] - .5); arc(4, 5, Math.PI / 6, 5 * Math.PI / 6, AT[5] - .5);
   straight(5, 6, AT[6] - .5); straight(6, 1, AT[6] + 1.6);
   LINKS.forEach(function(l){ if (l.head) lines.appendChild(l.head); });
-  TRAV = S(lines, 'circle', { cx: 0, cy: 0, r: 20, fill: '#fff', stroke: 'rgba(255,255,255,.4)', 'stroke-width': 10, opacity: 0 });
+  TRAV = S(lines, 'circle', { cx: 0, cy: 0, r: 20, fill: '#fff', opacity: 0 });
   // ---- panels (one working interface per step); ghost outline shows before the camera goes there
   var PAN = [null], GH = [null], X = [null], P1H;
   var PPOS = [null, [745, 690, 470, 300], [1380, 650, 520, 300], [1060, 1150, 430, 260], [1060, 1150, 430, 260], [1060, 1150, 430, 260], [700, 690, 470, 300]];
