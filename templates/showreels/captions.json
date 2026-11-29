@@ -3366,13 +3366,13 @@
   "format": "showdown",
   "device": "laptop",
   "aiLabel": false,
-  "concept": "How a screen draws up to 1,100 pictures a second, as a 2.5D system map in a NEW colour world (ink-green ground): your game draws a picture, a cable carries it, the panel redraws it in under a millisecond (0.91 ms), up to 1,100 times a second in HD, Dual Mode trades sharpness for speed (QHD up to 600 Hz), about 18 pictures for every one on a 60 Hz screen. Payoff: up to 1,100 a second. Samsung Newsroom 23 Nov 2026 (Odyssey G6 27-inch G60H).",
+  "concept": "This screen draws up to 1,100 pictures a second, as a 2.5D system map that opens on the answer (title, a 1,100 a second pill, a 60 Hz smear against a crisp ball): your game draws a picture, a cable carries it, the panel redraws it in under a millisecond (0.91 ms), 1,100 in HD, Dual Mode trades sharpness for speed (QHD up to 600 Hz), about 18 pictures for every one on a 60 Hz screen; a redraw meter ticks under the map. 24 s. Payoff: up to 1,100 a second. Samsung Newsroom 23 Nov 2026 (Odyssey G6 27-inch G60H).",
   "experiment": {
    "id": "tech-new-ground-hue",
    "change": "first tech 2.5D reel on a ground 100 degrees of hue from the last (ink-green against purple-black) with a game-window opening",
    "vs": "median"
   },
-  "caption": "How many pictures can a screen draw in one second? 🖥️ Up to 1,100. Here is how, step by step.\n\n1. Your game draws a picture.\n2. A cable carries it to the screen (DisplayPort 2.1 or HDMI 2.1).\n3. The panel redraws it in under a millisecond: 0.91 ms.\n4. That is up to 1,100 times a second, in HD.\n5. Dual Mode trades sharpness for speed: HD goes up to 1,100 Hz, sharper QHD up to 600 Hz.\n6. About 18 pictures for every one on a 60 Hz screen.\n\nThe useful bit: more pictures a second means less blur on fast motion, but only if your graphics card can send them. Availability and price vary by market; Mac does not support Dual Mode or 600 Hz.\n\nWould you pick speed or sharpness? 👇\n\nSource: Samsung Newsroom, Odyssey G6 (27-inch G60H) launch, 23 Nov 2026. The 0.91 ms and 18x figures are our own maths (1 / 1,100 s; 1,100 / 60). The game window and the 60 Hz smear are examples.",
+  "caption": "This screen draws up to 1,100 pictures a second. 🖥️ Here is how, step by step.\n\n1. Your game draws a picture.\n2. A cable carries it to the screen (DisplayPort 2.1 or HDMI 2.1).\n3. The panel redraws it in under a millisecond: 0.91 ms.\n4. That is up to 1,100 times a second, in HD.\n5. Dual Mode trades sharpness for speed: HD goes up to 1,100 Hz, sharper QHD up to 600 Hz.\n6. About 18 pictures for every one on a 60 Hz screen.\n\nThe useful bit: more pictures a second means less blur on fast motion, but only if your graphics card can send them. Availability and price vary by market; Mac does not support Dual Mode or 600 Hz.\n\nWould you pick speed or sharpness? 👇\n\nSource: Samsung Newsroom, Odyssey G6 (27-inch G60H) launch, 23 Nov 2026. The 0.91 ms and 18x figures are our own maths (1 / 1,100 s; 1,100 / 60). The game window and the 60 Hz smear are examples.",
   "keywords": [
    "1100hz monitor",
    "what is refresh rate",
@@ -3390,8 +3390,8 @@
    "#gadgets"
   ],
   "style": {
-   "lengthS": 30.4,
-   "wordsPerS": 2.5,
+   "lengthS": 24.0,
+   "wordsPerS": 2.4,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
