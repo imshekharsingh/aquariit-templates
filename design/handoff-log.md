@@ -1572,3 +1572,7 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/web-lab-lines-29nov · Web showreel-51-fieldsize READY, lab result lines
 - Done: render 1 failed NUMBERS and MUTE (a count passed the spoken number; the fix measured at the wrong word), fixed in render 2 (Output QA PASS, run 46210766926); reviewer on the real render: READY, STOP 7, REWATCH 6.5, PREMIUM 7 / 7.5 / 7.5; lab lines for the 3 web gaps (all open) under Lab v2 in design/references.md; upgrades in design/todo.md.
 - Left: the owner posts at 19:00 IST; the next web reel takes the todo upgrades (a live proof frame, a bigger hero, louder effects).
+
+## 2026-11-29 · claude/tail-audio-report · Audio window report for the Output QA workflow (STRAY waiver evidence)
+- Done: scripts/qa/tail-audio.py prints level, voice-band share and syllabic rhythm for chosen windows of a finished MP4; the Output QA workflow runs it after every run (25.2-28.4 speaking, 28.6-29.7, 29.8-30.5 s), so a reviewer can say whether a STRAY word has voice-like energy under it.
+- Left: used first on showreel-tech-hz1100 (STRAY "for watching!" at 30.0-30.3 s in renders 1 and 2).
