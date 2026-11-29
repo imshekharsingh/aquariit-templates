@@ -64,6 +64,10 @@
   "showreel-50-popover": {
    "hue": 135,
    "world": "black,greenaccent"
+  },
+  "showreel-51-fieldsize": {
+   "hue": 25,
+   "world": "black,cyanaccent"
   }
  }
 }

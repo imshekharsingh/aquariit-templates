@@ -1568,3 +1568,14 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/c3-critic-29nov · Reviewer verdict on Turns Out showreel-c3-tap-targets render 2: NOT READY
 - Done: judged from the real-MP4 lab sheets (run 46211632818): GOLD matches, STOP 7, REWATCH 7, PREMIUM 7.5 / 6 / 7; text overlaps (thumb ring over TINY 4.3-5.0 s, every chip across the phone's top edge, BEFORE thumbnail cut at the left edge 14-17.6 s); exact fix (4 lines of thumb.js) in the review file; lab gaps line under Lab v2 results (sound closed, bed partly, actions partly).
 - Left: owner's yes for render 3 (third render), then the builder applies the fix, preflight-all, render 3, Output QA, a fresh reviewer.
+## 2026-11-29 · claude/web-critic-29nov · reviewer verdict for web showreel-51-fieldsize
+- Done: CRITIC: READY on render 2 (judged from the 2 fps sheet, the five key-moment strips and refs-study run 46212901102; STOP 7, REWATCH 6.5, PREMIUM 7 / 7.5 / 7.5); three web lab gap lines written (all three not closed: still share 0.38, 1.23 moving at once, effects -3.8 dB).
+- Left: the owner posts at 19:00 IST. Next web reel: end within 1.2 s of the last word or keep the proof frame acting, a bigger hero before the fix, effects +4-6 dB.
+
+## 2026-11-29 · claude/web-lab-lines-29nov · Web showreel-51-fieldsize READY, lab result lines
+- Done: render 1 failed NUMBERS and MUTE (a count passed the spoken number; the fix measured at the wrong word), fixed in render 2 (Output QA PASS, run 46210766926); reviewer on the real render: READY, STOP 7, REWATCH 6.5, PREMIUM 7 / 7.5 / 7.5; lab lines for the 3 web gaps (all open) under Lab v2 in design/references.md; upgrades in design/todo.md.
+- Left: the owner posts at 19:00 IST; the next web reel takes the todo upgrades (a live proof frame, a bigger hero, louder effects).
+
+## 2026-11-29 · claude/tail-audio-report · Audio window report for the Output QA workflow (STRAY waiver evidence)
+- Done: scripts/qa/tail-audio.py prints level, voice-band share and syllabic rhythm for chosen windows of a finished MP4; the Output QA workflow runs it after every run (25.2-28.4 speaking, 28.6-29.7, 29.8-30.5 s), so a reviewer can say whether a STRAY word has voice-like energy under it.
+- Left: used first on showreel-tech-hz1100 (STRAY "for watching!" at 30.0-30.3 s in renders 1 and 2).
