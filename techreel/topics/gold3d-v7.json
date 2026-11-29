@@ -350,10 +350,10 @@
    }
   ],
   "subs": [
-   0.6,
-   0.72
+   0.12,
+   0.22
   ],
-  "subs_why": "v7 has its subtitles in the lower third (y 1150-1380 of 1920, above the Instagram overlay), two short lines; the checks leave this band out (its words change on purpose)"
+  "subs_why": "v7 render 8 has its subtitles in a reserved band at the top (y 238-380 of 1920, below the Instagram overlay) on a dark scrim; the checks leave this band out (its words change on purpose)"
  },
  "say": {},
  "look": "3d",
