@@ -1588,3 +1588,7 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/audit-29nov · other account: 29 Nov audit PROMOTE / DROP / ESCALATE applied
 - Done: every PROMOTE (web details-format, dynamic-fix; tech tech-myth-verdict, tech-kit-engine; c3 c3-journey, c3-design-series) and DROP (web web-comment-ask, web-touch-bug; c3 c3-guess) printed by the 29 Nov audit checks is written with its numbers: the rules already existed (web 13 and 15, tech F5 and the kit-engine rule, c3 rule 5 and P1-P2) so each rulebook got a dated 29 Nov audit line, playbook What didn't got the DROP line; the web ESCALATE (second ALARM day, 30 Nov changes topic type or format) is a dated line in design/topics.md.
 - Left: the 30 Nov web builder reads that topics line.
+
+## 2026-11-29 · claude/ref-lab-v3 · Reference lab v3: captions, text sizes, music beat, performance numbers
+- Done: scripts/qa/lab-v3.py (OCR text map, share of frames with text, words on screen, highlight kind; word-box sizes and keyword-to-body ratio at the key moments; tempo and share of cuts and big actions within 80 ms of a beat against chance; likes / comments / shares / views read from a phone recording's UI before the crop) wired into ref-lab.py (SCORECARD 3, COVERAGE lines for rows 5, 6, 9, 12); synthetic test scripts/qa/ref-lab-v3-test.py in npm run check; the lab workflow installs tesseract. No renders.
+- Left: lab run (refs 15, 16, 18, 19, 20, 22 and today's three posted reels) and a "Lab v3 results" block in design/references.md.
