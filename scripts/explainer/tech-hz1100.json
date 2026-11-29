@@ -2,7 +2,7 @@
  "name": "showreel-tech-hz1100",
  "seek": "scripts/explainer/tech-hz1100.html",
  "style": "Tech 2.5D system map (engine of showreel-tech-tag-relay; design/references.md R-ref 27 Nov 2026): one camera over one canvas, a line out, a loop, a line back; NEW colour world: deep ink-green ground (hue about 160) and a fresh six-colour set; fixed title, step pill, ghost of the next card, light wedges and dim sub-nodes; opens on a game window a 60 Hz screen smears and ends on the same framing",
- "dur": 30.4,
+ "dur": 24.0,
  "fps": 60,
  "blur": 2,
  "shutter": 0.4,
@@ -12,34 +12,34 @@
  "grain": 2,
  "cover": 0.6,
  "voice": {
-  "text": "How many pictures can a screen draw every second? One: your game draws a picture. Two: a cable carries each picture to the screen. Three: the panel redraws it in under one millisecond. Four: up to eleven hundred times a second, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one at sixty hertz. So yes: up to eleven hundred pictures, every single second.",
+  "text": "This screen draws eleven hundred pictures a second. One: your game draws a picture. Two: a cable carries it across. Three: the panel redraws it in under a millisecond. Four: eleven hundred, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one at sixty hertz. So yes: eleven hundred pictures, every second.",
   "voice": "af_heart",
   "speed": 1.0,
   "at": [
-   0.25,
-   3.9,
-   7.0,
-   10.5,
-   14.3,
-   18.1,
-   21.5,
-   25.1
+   0.2,
+   3.6,
+   6.0,
+   8.4,
+   11.6,
+   14.2,
+   17.0,
+   20.4
   ]
  },
  "qa": {
   "edges_ok": [
    {
     "from": 0.0,
-    "to": 3.3,
+    "to": 2.9,
     "sides": [
      "left",
      "right"
     ],
-    "why": "the camera is close on the opening game window; the dim tiles around it run past the frame on purpose (the pull-back reveals them at 3.2-3.8 s)"
+    "why": "the camera is close on the opening game window; the dim tiles around it run past the frame on purpose (the pull-back reveals them at 2.8-3.4 s)"
    },
    {
-    "from": 25.1,
-    "to": 29.8,
+    "from": 20.4,
+    "to": 23.4,
     "sides": [
      "left",
      "right"
@@ -47,8 +47,8 @@
     "why": "the payoff banner UP TO 1,100 A SECOND is a tilted band that runs edge to edge across the top third on purpose (the reference's kinetic banner)"
    },
    {
-    "from": 29.8,
-    "to": 30.4,
+    "from": 23.4,
+    "to": 24.0,
     "sides": [
      "left",
      "right"
@@ -57,7 +57,7 @@
    }
   ]
  },
- "caption": "How many pictures can a screen draw in one second? 🖥️ Up to 1,100. Here is how, step by step.\n\n1. Your game draws a picture.\n2. A cable carries it to the screen (DisplayPort 2.1 or HDMI 2.1).\n3. The panel redraws it in under a millisecond: 0.91 ms.\n4. That is up to 1,100 times a second, in HD.\n5. Dual Mode trades sharpness for speed: HD goes up to 1,100 Hz, sharper QHD up to 600 Hz.\n6. About 18 pictures for every one on a 60 Hz screen.\n\nThe useful bit: more pictures a second means less blur on fast motion, but only if your graphics card can send them. Availability and price vary by market; Mac does not support Dual Mode or 600 Hz.\n\nWould you pick speed or sharpness? 👇\n\nSource: Samsung Newsroom, Odyssey G6 (27-inch G60H) launch, 23 Nov 2026. The 0.91 ms and 18x figures are our own maths (1 / 1,100 s; 1,100 / 60). The game window and the 60 Hz smear are examples.",
+ "caption": "This screen draws up to 1,100 pictures a second. 🖥️ Here is how, step by step.\n\n1. Your game draws a picture.\n2. A cable carries it to the screen (DisplayPort 2.1 or HDMI 2.1).\n3. The panel redraws it in under a millisecond: 0.91 ms.\n4. That is up to 1,100 times a second, in HD.\n5. Dual Mode trades sharpness for speed: HD goes up to 1,100 Hz, sharper QHD up to 600 Hz.\n6. About 18 pictures for every one on a 60 Hz screen.\n\nThe useful bit: more pictures a second means less blur on fast motion, but only if your graphics card can send them. Availability and price vary by market; Mac does not support Dual Mode or 600 Hz.\n\nWould you pick speed or sharpness? 👇\n\nSource: Samsung Newsroom, Odyssey G6 (27-inch G60H) launch, 23 Nov 2026. The 0.91 ms and 18x figures are our own maths (1 / 1,100 s; 1,100 / 60). The game window and the 60 Hz smear are examples.",
  "keywords": [
   "1100hz monitor",
   "what is refresh rate",
