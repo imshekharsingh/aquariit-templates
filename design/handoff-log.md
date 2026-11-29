@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-11-29 · claude/owner-chat-29nov · owner chat: no extra sessions on this account until Tuesday
+- Owner: this account starts no other sessions until Tue 1 Dec; the other account does all jobs. Studio probe scheduled task PAUSED (Tuesday's owner chat re-enables it). Tue evening weekly review and spare night stay as scheduled; Learning review next fires Fri 4 Dec.
+- Today: tech reel (1,100 pictures a second) reviewer READY on the reworked render for 20:30; a duplicate request for a 3rd render was stopped (the fix was already rendered). 3D kit v7 render 7 NOT READY and scored lower than render 6: recommend parking it (owner to decide).
+- Waiting on owner: re-save the reel read key on this account's environment (the reel site refuses the current one, so reviewers here judge from frames, not the MP4).
+- Tomorrow: owner chat only; read the other account's Progress and tell the owner.
 ## 2026-11-29 · claude/critic-3d-kit-v7 · main account: reviewer verdict on the 3D kit v7, render 7
 - Judged on the render's own 120 fps frames (run 46189159447 artifacts, 0-3.8, 11.4-15.2, 19.05-22.86 s) and contact sheet: NOT READY, not STABLE (animation 7.0, cleanliness 5.5, premium 7.0). FLICKER 11.90 s is visible (the 24 CABLES stamp strobing behind the caption in the whip), not waived.
 - Faults: captions over apps and labels (2.4, 15.1, 19-22.9 s), step pill on tiles (11.8-13.6 s), empty board 2.8-3.3 s, LOG 0/11 beside the 11 card, "cables" hidden by Notes on the last frame. Seven exact fixes + upgrades in review/tech/showreel-tech-gold3d-v7.md "Reviewer (render 7)".
@@ -1591,3 +1596,13 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/c3-critic-allcaps-29nov · reviewer: showreel-c3-all-caps render 1 NOT READY
 - Done: judged on the real-MP4 lab sheets (run 46227629470); two chips print over text (4.7-5.0 s over the subtitle "shapes.", 10.3-11.6 s over the SPACED ruler label); exact fix in the review file (caps.js lines 90, 94-95); lab gap line added to design/references.md.
 - Left: the builder applies the fix, render 2, Output QA, a reviewer re-check of 4.7-5.0 s and 10.3-11.6 s before 14:00 IST.
+
+## 2026-11-29 · claude/ref-lab-v3 · Reference lab v3: captions, text sizes, music beat, performance numbers
+- Done: scripts/qa/lab-v3.py (OCR text map, share of frames with text, words on screen, highlight kind; word-box sizes and keyword-to-body ratio at the key moments; tempo and share of cuts and big actions within 80 ms of a beat against chance; likes / comments / shares / views read from a phone recording's UI before the crop) wired into ref-lab.py (SCORECARD 3, COVERAGE lines for rows 5, 6, 9, 12); synthetic test scripts/qa/ref-lab-v3-test.py in npm run check; the lab workflow installs tesseract. No renders.
+- Left: lab run (refs 15, 16, 18, 19, 20, 22 and today's three posted reels) and a "Lab v3 results" block in design/references.md.
+## 2026-11-29 · claude/critic-hz1100-r3 · Reviewer verdict on tech showreel-tech-hz1100 render 3: READY
+- Done: judged from render 3's own picture (run 46220319002 frames artifacts joined to 24.0 s, its contact sheet, a 4 fps tail strip, frame 0 against the last frame, the voice word times and the Output QA log; the app download was refused, HTTP 401): the Dual Mode switch now goes SHARP / QHD 600 to SPEED / HD 1,100 on "trades sharpness for speed" (15.3-15.7 s); answer-first frame 0, payoff alive every 0.2-0.6 s, last frame matches frame 0, every line shown; STOP 8, REWATCH 7, PREMIUM 7.5 / 7.5 / 7, GOLD matches.
+- Left: the owner posts tonight at the tech slot; the next tech reel takes the UPGRADES (end on one big number card, frame-0 pill on the true number).
+## 2026-11-29 · claude/hz1100-critic2 · Second reviewer verdict on tech showreel-tech-hz1100 (rework render): NOT READY
+- Done: judged the real render through GitHub (Owner answers run 46227641835: sheets, strips, ACTIONS / GAPS / SYNC / BALANCE / SAMENESS lines). It passes on hook, captions, loop, colour (hue 102, SAMENESS 60) and the count (2.88 a second against the 2.5 aim). It fails the owner's audit target "no hold over 1.2 s" (5 gaps, longest 2.0 s, and 17.4-20.5 s nearly still) and the lab sound questions (effects -6 dB under the voice, sound +81 ms late). Exact fix is in the review file (sound gains and cue times, plus one visible action in each gap); the LAB line is added to design/references.md.
+- Left: the builder applies the EXACT FIX and spends the owner's pre-approved spare render before 20:30 IST; then a fresh reviewer.

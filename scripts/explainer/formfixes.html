@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why do phone forms fight you?</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* @webin20sec Nº 53, "Why do phone forms fight you?" REFERENCE-FIRST build (owner direction 29 Nov via Inputs): the grammar of reference 10 ("27 security checks", design/references.md
+   R-ref 26 Nov): a LIST reel with a counting pill ("01/05"), one item every ~2.7 s, each item a mini story on a cleanly rebuilt UI where the problem breaks in red and the fix lands
+   in green, ONE recurring object (the "Your form" card with its checklist, five problems at frame 0 that turn green one by one), a report card at the end. Our look: the black
+   frame, frosted teal cards, an amber accent. Five NEW fixes (autocapitalize, spellcheck, enterkeyhint, one-time-code, aspect-ratio). Every frame a pure function of t. */
+:root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--g:#4ee0a0}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
+#world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#sp{left:0;top:0;width:540px;height:960px;transform-origin:270px 600px}
+#hero{color:var(--paper)}
+#hero,#hero *{-webkit-text-fill-color:currentColor}
+.pool{position:absolute;left:-60px;top:360px;width:660px;height:600px;pointer-events:none;opacity:0}
+#card{position:absolute;left:34px;top:394px;width:446px;height:386px;border-radius:26px;background:linear-gradient(180deg,rgba(32,78,92,.86),rgba(18,44,58,.9));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 16px 34px -14px rgba(0,0,0,.75);overflow:hidden}
+#ct{position:absolute;left:20px;top:16px;font:500 15px/20px var(--m);letter-spacing:.14em;color:#b9d6dc;white-space:nowrap}
+#cs{position:absolute;right:16px;top:12px;padding:0 12px;height:30px;border-radius:15px;font:500 16px/30px var(--m);letter-spacing:.03em;white-space:nowrap;background:rgba(255,93,108,.18);color:#ff9aa4;transform-origin:100% 50%}
+#cb{position:absolute;left:0;top:52px;width:446px;height:334px}
+.lr{position:absolute;left:14px;width:418px;height:54px;border-radius:15px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);transform-origin:50% 50%}
+.lr .ic{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;font:800 17px/30px var(--f);text-align:center}
+.lr .p,.lr .q{position:absolute;left:56px;top:0;white-space:nowrap;line-height:54px}
+.lr .p{font:600 19px/54px var(--f);letter-spacing:-.01em;color:#ffd0d5}
+.lr .q{font:500 17px/54px var(--m);color:#c8ffe6;letter-spacing:-.01em;opacity:0}
+.st{position:absolute;left:0;top:0;width:446px;height:334px;opacity:0}
+.fld{position:absolute;left:28px;width:390px;height:66px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.lab{position:absolute;left:30px;font:500 16px/18px var(--m);letter-spacing:.12em;color:#b9d6dc;white-space:nowrap}
+.tx{position:absolute;left:18px;top:0;font:600 32px/66px var(--f);letter-spacing:-.01em;white-space:nowrap}
+.tx.mo{font:500 30px/66px var(--m);letter-spacing:-.02em}
+.cr2{display:inline-block;width:3px;height:30px;margin-left:2px;vertical-align:-6px;background:#fff;border-radius:1px}
+.ts{position:absolute;left:28px;width:390px;height:50px;border-radius:14px;font:600 18px/50px var(--f);padding:0 18px;white-space:nowrap;letter-spacing:-.01em;opacity:0}
+.bad{background:rgba(255,93,108,.2);color:#ffb0b8;box-shadow:inset 0 0 0 1.5px rgba(255,93,108,.5)}
+.ok{background:rgba(78,224,160,.2);color:#b9ffe0;box-shadow:inset 0 0 0 1.5px rgba(78,224,160,.55)}
+.bub2{position:absolute;padding:0 16px;height:40px;border-radius:14px;font:600 17px/40px var(--f);white-space:nowrap;opacity:0}
+.kb{position:absolute;left:28px;top:150px;width:390px;height:150px;border-radius:16px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
+.key{position:absolute;top:84px;height:48px;border-radius:10px;font:600 18px/48px var(--f);text-align:center;background:rgba(255,255,255,.14);color:#e8f2f4;transform-origin:50% 50%}
+.keyr{position:absolute;top:10px;height:56px;border-radius:10px;background:rgba(255,255,255,.1)}
+.otp{position:absolute;top:22px;width:50px;height:62px;border-radius:13px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);font:600 32px/62px var(--m);text-align:center}
+.im{position:absolute;border-radius:14px;width:200px}
+.im.fx{aspect-ratio:16/9}
+.bt{position:absolute;padding:0 22px;height:34px;border-radius:17px;font:700 16px/34px var(--f);white-space:nowrap}
+#pill{left:34px;top:136px;font:500 17px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap;opacity:0}
+#pn,#pn2{position:absolute;left:0;top:-6px;font:800 26px/26px var(--m);letter-spacing:.02em;color:var(--acc);opacity:0}
+#pt{position:absolute;left:96px;top:1px;white-space:nowrap}
+#pd{position:absolute;left:262px;top:3px;white-space:nowrap}
+#pill i{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);margin-left:7px;vertical-align:1px}
+#hl{left:34px;top:172px;width:470px;opacity:0}
+.hl1{position:absolute;left:0;top:0;font:800 44px/48px var(--f);letter-spacing:-.035em;color:var(--acc);white-space:nowrap;opacity:0}
+.hl2{position:absolute;left:0;top:56px;font:500 21px/26px var(--m);letter-spacing:-.02em;color:var(--paper);white-space:nowrap;opacity:0}
+#lbl{left:34px;top:130px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hook{left:34px;top:158px;font-weight:var(--hw);font-size:54px;line-height:.98;letter-spacing:var(--ht)}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+#band{left:0;top:292px;width:540px;height:96px;background:transparent}
+#cap{left:34px;top:296px;width:450px;min-height:80px;padding:6px 0 0;font:600 30px/1.16 var(--f);letter-spacing:-.025em}
+#cap span{display:inline-block;margin-right:.24em}
+.rx{font:800 italic 28px/1 var(--f);letter-spacing:-.03em;color:var(--red);white-space:nowrap;opacity:0;transform-origin:0 100%;text-shadow:0 2px 14px rgba(0,0,0,.8);z-index:7}
+</style>
+</head>
+<body>
+<!-- Built from the GOLD web reel showreel-46-tabwiggle (design/gold.md "Web") and the threefixes / fieldsize builds: the black look, label row + hook top-left, subtitles under it, the demo filling
+     y 394-780, the bug moving at frame 0, reaction words. Different from gold on purpose: a LIST reel in the grammar of reference 10 (counting pill, one item every ~2.7 s, problem red -> fix green on a
+     rebuilt UI, one recurring card, a report card at the end). -->
+<div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
+  <div id="hero" class="a" data-subject style="left:18px;top:388px;width:504px;height:398px"><div id="sp" class="a" style="left:-18px;top:-388px;width:540px;height:960px"></div></div>
+</div></div>
+<div id="lbl" class="a">Nº 53 · FORM FIXES</div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>do</span> <span>phone</span></span><span class="ln"><span>forms</span> <span class="acc">fight</span> <span class="acc">you?</span></span></div>
+<div id="pill" class="a"><div id="pn"></div><div id="pn2"></div><span id="pt">FORM FIXES</span><span id="pd"></span></div>
+<div id="hl" class="a"><div class="hl1" id="h1a"></div><div class="hl1" id="h1b"></div><div class="hl2" id="h2a"></div><div class="hl2" id="h2b"></div></div>
+<div id="rx1" class="a rx">wrong!</div><div id="rx2" class="a rx">again?!</div>
+<div id="fe" class="a" aria-hidden="true"></div>
+<div id="band" class="a" data-band></div>
+<div id="cap" class="a" data-subs></div>
+<script>
+(function(){
+/*kitmotion:begin*/
+// ---- @webin20sec motion kit (scripts/explainer/kitmotion.js; owner, 7 Nov 2026: "Can we further improve the overall animation and flow?") ----
+// Premium motion by default for every web reel, like kit25d.js for Turns Out. Inlined into a scene's main script between the kitmotion
+// begin and end markers by node scripts/channel3/kit-inline.mjs <scene.html> (npm run check fails on a stale copy); start a reel with
+// node scripts/explainer/newweb.mjs <slug> "Hook?" "Sentence." ... Every frame is a pure function of t: moves, transitions and taps are
+// registered once (in the scene's anchors(), after the voice timings are known), then drawn from t alone in seek(t).
+// Registering a move, transition or tap also writes its sound cue (move / swell / snap / blip / touch, with x) and declares a transition in
+// window.TRANSITIONS, so the FLOW gate (scripts/showreel/flow.mjs: no undeclared cuts, no dead runs, continuity 85%+) knows it was meant.
+//   KM.reset(dur)                         before registering (anchors()); KM.publish(extra) after: window.CUES and window.TRANSITIONS
+//   eases: KM.ease.out3 / inOut3 / expoInOut / back(k, s) / spring(k) (critically damped) / settle(k, f) (overshoot and settle)
+//   KM.rig({ x, y, z, drift })            the camera: a continuous eased drift (never still) + named moves, rig.at(t) -> { x, y, z, vx, vy, vz }
+//     rig.pushIn(t0, d, x, y, z) · rig.pan(t0, d, x, y) · rig.pushThrough(t0, d, x, y, z) (a fast zoom through, declared) ·
+//     rig.matchMove(t0, d, x, y, z) (follows a shared element, declared) · rig.creep(t0, d, dz) (a slow steady push through a held beat) · rig.apply(worldEl, t, tiltEl) · rig.toScreen(c, x, y)
+//   KM.transition(kind, t0, d, cue)       declares [t0, t0 + d, kind], writes its cue, returns k(t) (0 -> 1, eased) for the setters:
+//     KM.shared(el, a, b, k) (sharedElement: a box glides and scales between layouts, a/b = { x, y, w, h, r }) · KM.pushThrough(el, k, dir) ·
+//     KM.morph(el, a, b, k, colA, colB) · KM.wipe(newLayer, k) (wipeRestyle: the new theme comes down top to bottom)
+//   text: KM.rise(spans, t, starts, gone) (blur to sharp, word by word) · KM.type(el, html, t, t0, t1) (typing with a caret) ·
+//     KM.sweep(el, t, t0, d, col) (a highlight sweep) · KM.leader(line, label, from, to, k) (a leader-line label, SVG line + text)
+//   secondary: KM.parallax(el, c, depth) · KM.stagger(els, t, t0, gap, d) · KM.squeeze(el, t, tTap) (press and pop) ·
+//     KM.ripple(el, t, tTap, x, y) · KM.tap(t, x) (the touch cue for a tap at screen x) · KM.touch(host) -> draw(t, s) (the slim ring touch marker, 13 Nov 2026)
+//   details format (8 Nov 2026): KM.curve(spec) · KM.linearCss(f, n) · KM.timeScale(t0, t1, factor) (slow motion; the camera keeps reel time) ·
+//     KM.curveGraph(svg, spec, c0, d, { clock, real }) (the live easing curve with a riding dot) · KM.slowmoBadge(el, ts, label) ·
+//     KM.specChip(el, items, t0, d) (numbers roll in) · KM.partProgress(el, parts) (the segmented top bar); start a reel with newweb.mjs --details N
+//   voice and subtitles: KM.voice(text, lead) -> { words, at(word, nth), phrases(max) } · KM.subs(capEl, t, V, PH, from, until, colour)
+//   look (owner, 8 Nov 2026: "Let's go with C."): KM.theme(name) -> T (hex colours for KM.mixCol) sets the :root tokens (--ink, --paper, --dim,
+//     --acc, --red, --ctl, --raise, --skel, --pg, --card, --on, --glass, --frost, --edge, --lift, --glow, --soft, --ring, --f, --m, --hw, --ht) and lays a
+//     light canvas behind everything; KM.lights(t, c) paints it every frame: the blooms drifting (with the camera c, at depth) and the grade; KM.cutBelow(vp, fe, y, k) ends the world
+//     at y (an overflow cut under a soft feather: a mask costs ~75 ms a frame); KM.depth(el, c, cx, cy, d) (a pane at its own depth: parallax in
+//     the camera's moves); KM.float(t, seed, amp) (a pane's slow sine float). 'glass' (style C, "Glass and light") is the web default from
+//     8 Nov 2026; 'dark' is the old ink-and-mint look. KM.theme('glass', palette) (or window.WEB_PALETTE) swaps the light and the accents:
+//     KM.PALETTES aurora (the original), ember, lagoon, orchid, glacier (owner, 8 Nov 2026: colour variety, reel to reel).
+//     KM.theme('dark', world): KM.WORLDS saffron, berry, jade, the dark look's own colour world per reel (owner, 15 Nov 2026: "similar colour grading");
+//     KM.lights(t, c, true) holds the light still and KM.rig({ drift: 0 }) holds the camera (owner, 15 Nov 2026: "too wiggly").
+//   the whole frame (owner, 14 Nov 2026: "we are squeezing most of it in one place of the screen"; rules-web.md rule 16): KM.ZONES = the
+//     screen bands a web reel fills top to bottom (top: hook, counters, code; hero: the subject of the fix, the biggest thing on screen, down
+//     to the band; band: subtitles), in CSS px of the 540x960 frame inside the safe zone; KM.worldY(c, y) = the world y at screen y under
+//     camera c, so a card's top and bottom edges can be locked to the zones while the camera pushes in (no gap opens, nothing enters the band).
+var KM = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var ease = {
+    linear: function(k){ return k; },
+    out3: function(k){ return 1 - Math.pow(1 - k, 3); },
+    inOut3: function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; },
+    expoInOut: function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2; },
+    back: function(k, s){ s = s == null ? 1.3 : s; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); },
+    // a critically damped spring over the move's length (no overshoot, a fast start and a long soft landing), exactly 1 at the end
+    spring: function(k){ if (k <= 0) return 0; if (k >= 1) return 1; var w = 9; return (1 - (1 + w * k) * Math.exp(-w * k)) / (1 - (1 + w) * Math.exp(-w)); },
+    // overshoot and settle (an underdamped spring): about f wobbles, dying out, exactly 1 at the end
+    settle: function(k, f){ if (k <= 0) return 0; if (k >= 1) return 1; f = f || 1.4; return 1 - Math.exp(-5 * k) * Math.cos(k * Math.PI * f) * (1 - k); }
+  };
+  var Q = [], TR = [], DUR = 20;
+  function reset(dur){ Q = []; TR = []; DUR = dur || DUR; }
+  function cue(c){ Q.push(c); return c; }
+  function declare(t0, t1, kind){ TR.push([+t0.toFixed(2), +t1.toFixed(2), kind]); }
+  // ---- the camera: base framing, a drift that never stops, and named moves folded in order ----
+  function rig(o){
+    var base = [o.x, o.y, o.z], D = o.drift == null ? 1 : o.drift, moves = [], last = base.slice();
+    function add(t0, d, x, y, z, kind, e){ var to = [x, y, z == null ? last[2] : z], m = { t0: t0, d: d, to: to, kind: kind, e: e };
+      moves.push(m); var dz = to[2] - last[2];
+      cue({ t: t0, k: 'move', d: Math.max(.4, d * .8), g: kind === 'pan' ? .26 : .34, dir: dz >= 0 ? 1 : -1, x: 255, x2: cl(255 + (x - last[0]) * 2, 40, 500), r: .25 });
+      if (kind === 'pushThrough') { cue({ t: t0, k: 'swell', d: Math.max(.5, d), g: .4, x: 255 }); cue({ t: t0 + d * .55, k: 'snap', g: .3, p: 5, x: 255, r: .2 }); declare(t0, t0 + d, 'pushThrough'); }
+      if (kind === 'matchMove') declare(t0, t0 + d, 'matchMove');
+      last = to; return R; }
+    var R = {
+      moves: moves,
+      pushIn: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pushIn', 'settle'); },
+      pan: function(t0, d, x, y){ return add(t0, d, x, y, null, 'pan', 'inOut3'); },
+      pushThrough: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pushThrough', 'expoInOut'); },
+      matchMove: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'matchMove', 'inOut3'); },
+      pull: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pull', 'settle'); },
+      // creep: a slow, steady push to the end of a beat (a held shot that still breathes: FLOW dead runs), no cue
+      creep: function(t0, d, dz){ moves.push({ t0: t0, d: d, to: [last[0], last[1], last[2] * (1 + (dz || .08))], kind: 'creep', e: 'linear' }); last = moves[moves.length - 1].to; return R; },
+      at: function(t){ var c = base.slice();
+        moves.forEach(function(m){ var k = P(t, m.t0, m.t0 + m.d), e = m.e === 'settle' ? ease.settle(k, 1.2) : ease[m.e](k); if (k > 0) c = [mix(c[0], m.to[0], e), mix(c[1], m.to[1], e), mix(c[2], m.to[2], e)]; });
+        // the drift: a slow sway and breathing zoom, so no stretch of the reel is ever still (FLOW: dead runs)
+        c[0] += D * (Math.sin(t * .55) * 9 + Math.sin(t * 1.3 + 2) * 2.5); c[1] += D * (Math.sin(t * .41 + 1) * 11 + Math.sin(t * 1.1) * 3); c[2] *= 1 + D * (Math.sin(t * .33) * .012 + Math.sin(t * .9 + 1) * .004);
+        return { x: c[0], y: c[1], z: c[2] }; },
+      vel: function(t){ var a = R.at(t - .05), b = R.at(t + .05); return { vx: (b.x - a.x) * 10, vy: (b.y - a.y) * 10, vz: (b.z - a.z) * 10 }; },
+      // world point -> screen point (the world is laid out at 540x960 and the camera centres (x, y) at (255, 480): the safe zone's middle)
+      toScreen: function(c, x, y){ return [(x - c.x) * c.z + 255, (y - c.y) * c.z + 480]; },
+      apply: function(world, t, tiltEl){ var c = R.at(t); world.style.transform = 'translate(' + (255 - c.x * c.z).toFixed(2) + 'px,' + (480 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(4) + ')';
+        if (tiltEl) { var v = R.vel(t); tiltEl.style.transform = 'perspective(1600px) rotateX(' + cl(v.vy * .02 + v.vz * 3, -5, 5).toFixed(2) + 'deg) rotateY(' + cl(-v.vx * .03, -5, 5).toFixed(2) + 'deg)'; }
+        return c; }
+    };
+    return R;
+  }
+  // ---- transitions: declared once, drawn from k ----
+  var CUE = { sharedElement: 'move', pushThrough: 'swell', morph: 'snap', wipeRestyle: 'swell' };
+  function transition(kind, t0, d, sound){ declare(t0, t0 + d, kind);
+    var s = sound === false ? null : sound || CUE[kind] || 'move';
+    if (s === 'move') cue({ t: t0, k: 'move', d: Math.max(.4, d), g: .3, dir: 1, x: 255, x2: 255, r: .25 });
+    else if (s === 'swell') cue({ t: t0, k: 'swell', d: Math.max(.5, d), g: .42, x: 255 });
+    else if (s) cue({ t: t0, k: s, g: .35, p: 5, x: 255, r: .2 });
+    if (kind !== 'sharedElement') cue({ t: t0 + d, k: 'snap', g: .3, p: 7, x: 255, r: .2 });
+    var e = kind === 'pushThrough' ? ease.expoInOut : kind === 'sharedElement' ? function(k){ return ease.settle(k, 1.1); } : ease.inOut3;
+    return function(t){ return e(P(t, t0, t0 + d)); }; }
+  function box(el, b){ el.style.left = b.x.toFixed(2) + 'px'; el.style.top = b.y.toFixed(2) + 'px'; el.style.width = b.w.toFixed(2) + 'px'; el.style.height = b.h.toFixed(2) + 'px'; if (b.r != null) el.style.borderRadius = b.r.toFixed(2) + 'px'; }
+  function lerpBox(a, b, k){ return { x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), w: mix(a.w, b.w, k), h: mix(a.h, b.h, k), r: mix(a.r || 0, b.r || 0, cl(k)) }; }
+  // sharedElement: the element glides and scales from layout a to layout b; it lifts (a shadow) in the middle of the glide
+  function shared(el, a, b, k){ box(el, lerpBox(a, b, k)); var lift = Math.sin(cl(k) * Math.PI); el.style.boxShadow = '0 ' + (8 + lift * 22).toFixed(1) + 'px ' + (20 + lift * 40).toFixed(1) + 'px rgba(0,0,0,' + (.25 + lift * .2).toFixed(2) + ')'; }
+  // pushThrough: the layer scales up past the camera and blurs out (dir -1: comes in from behind the camera instead)
+  function pushThrough(el, k, dir){ var q = dir === -1 ? 1 - k : k; el.style.transform = 'scale(' + (1 + q * q * 2.4).toFixed(3) + ')'; el.style.opacity = (1 - P(q, .35, .9)).toFixed(3); el.style.filter = 'blur(' + (q * 10).toFixed(2) + 'px)'; }
+  function rgb(h){ var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mixCol(a, b, k){ var x = rgb(a), y = rgb(b); return 'rgb(' + x.map(function(v, i){ return Math.round(mix(v, y[i], k)); }).join(',') + ')'; }
+  // morph: a box becomes another box (position, size, corner radius and colour)
+  function morph(el, a, b, k, colA, colB){ box(el, lerpBox(a, b, k)); if (colA) el.style.background = mixCol(colA, colB, k); }
+  // wipeRestyle: the new-theme copy of a layer is revealed top to bottom (it sits over the old one); clip-path inset in px for the BAND check
+  function wipe(el, k){ var h = el.offsetHeight || 1000; el.style.clipPath = k >= 1 ? 'none' : 'inset(0px 0px ' + ((1 - k) * h).toFixed(1) + 'px 0px)'; el.style.visibility = k > 0 ? 'visible' : 'hidden'; }
+  // ---- text ----
+  // rise: each word comes up from blur to sharp with a little overshoot at its own start time; gone (0 -> 1) blurs the line away, lifting it
+  // only a little (it fades before it can leave the safe zone)
+  function rise(spans, t, starts, gone){ gone = gone || 0;
+    [].forEach.call(spans, function(sp, i){ var s = starts[i], k = ease.back(P(t, s, s + .34), 1.6);
+      sp.style.filter = 'blur(' + ((1 - P(t, s, s + .24)) * 8 + gone * 6).toFixed(2) + 'px)'; sp.style.opacity = (cl((t - s) * 9) * (1 - gone) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 44 - gone * 24).toFixed(2) + 'px)'; }); }
+  // type: html (tags and entities allowed) typed from t0 to t1 with a caret that blinks when idle
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; if (src[i] === '&') { var e2 = src.indexOf(';', i); o += src.slice(i, e2 + 1); i = e2; } else o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function type(el, html, t, t0, t1){ var N = html.replace(/<[^>]+>/g, '').replace(/&\w+;/g, '_').length, n = Math.floor(N * P(t, t0, t1)), busy = t >= t0 && t < t1 + .15;
+    el.innerHTML = typed(html, n) + (t >= t0 - .3 ? '<span class="km-caret" style="opacity:' + (busy || Math.floor((t - t1) * 2.4) % 2 === 0 ? 1 : 0) + '"></span>' : ''); }
+  function sweep(el, t, t0, d, col){ var k = ease.inOut3(P(t, t0, t0 + d)); el.style.backgroundImage = 'linear-gradient(' + col + ',' + col + ')'; el.style.backgroundRepeat = 'no-repeat'; el.style.backgroundSize = (k * 100).toFixed(1) + '% 100%'; }
+  // leader: an SVG line drawn from the thing to its label, then the label fades up at the end of the line
+  function leader(line, label, from, to, k){ var e = ease.out3(cl(k / .7)); line.setAttribute('x1', from[0]); line.setAttribute('y1', from[1]); line.setAttribute('x2', mix(from[0], to[0], e).toFixed(1)); line.setAttribute('y2', mix(from[1], to[1], e).toFixed(1));
+    line.style.opacity = k > 0 ? 1 : 0; label.style.opacity = ease.out3(P(k, .55, 1)).toFixed(3); label.style.transform = 'translateY(' + ((1 - ease.back(P(k, .55, 1), 1.4)) * 10).toFixed(2) + 'px)'; }
+  // ---- secondary motion ----
+  function parallax(el, c, depth){ el.style.transform = 'translate(' + (-(c.x - 270) * depth).toFixed(2) + 'px,' + (-(c.y - 480) * depth).toFixed(2) + 'px) scale(' + (1 + (c.z - 1) * depth).toFixed(4) + ')'; }
+  function stagger(els, t, t0, gap, d){ [].forEach.call(els, function(el, i){ var k = ease.settle(P(t, t0 + i * gap, t0 + i * gap + (d || .6)), 1.2);
+    el.style.opacity = cl(k * 2.5).toFixed(3); el.style.transform = 'translateY(' + ((1 - k) * 44).toFixed(2) + 'px) scale(' + mix(.94, 1, k).toFixed(4) + ')'; }); }
+  // squeeze: pressed in 0.12 s before the tap, popped past full size after it, settled by 0.5 s
+  function squeeze(el, t, tap){ var press = win(t, tap - .12, tap + .06, .1), pop = t > tap ? Math.sin(P(t, tap, tap + .5) * Math.PI) * (1 - P(t, tap, tap + .5)) : 0;
+    el.style.transform = 'scale(' + (1 - press * .07 + pop * .09).toFixed(4) + ')'; }
+  function ripple(el, t, tap, x, y){ var k = P(t, tap, tap + .55); el.style.left = (x - 32) + 'px'; el.style.top = (y - 32) + 'px'; el.style.opacity = (k > 0 && k < 1 ? 1 - k : 0).toFixed(3); el.style.transform = 'scale(' + mix(.5, 2.6, ease.out3(k)).toFixed(3) + ')'; }
+  function tap(t, x){ cue({ t: t, k: 'touch', g: .38, x: cl(x, 30, 510) }); cue({ t: t + .05, k: 'blip', g: .24, x: cl(x, 30, 510) }); }
+  // touch marker (owner, 13 Nov 2026: "the finger looks a bit bulky on screen"): a slim soft-white ring (60 px) around the button it taps,
+  // never over it (the button stays visible inside the ring); it presses in on each tap and sends out one ripple, with a faint shadow.
+  // KM.touch(host) makes the marker in host (the world, so it moves with the camera) and returns draw(t, s), s = { x, y (world centre of the
+  // button), press (0 lifted .. 1 down), tap (time of the last tap, for the ripple), o (opacity), c (the camera: the ring is kept inside the
+  // safe zone, x 30-480 / y 125-785 on screen, by at most 14 px, so the button stays inside it) }. Its sound: KM.tap(t, x) on each tap.
+  // The ring carries data-key, so the SAFE ZONE line checks it on every still; Output QA BULK fails a solid white shape on the final frames.
+  function touch(host, o){ o = o || {}; var D = o.size || 60, el = document.createElement('div'), rp = document.createElement('div'), rg = document.createElement('div');
+    el.className = 'km-touch'; el.setAttribute('data-key', 'touch'); el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;pointer-events:none;z-index:8;opacity:0';
+    rp.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0';
+    rg.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;border-radius:50%;border:2.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.08);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 10px rgba(255,255,255,.12)';
+    el.appendChild(rp); el.appendChild(rg); host.appendChild(el);
+    var draw = function(t, s){ var x = s.x, y = s.y, p = cl(s.press || 0), R = D / 2;
+      if (s.c) { var z = s.c.z, sx = (x - s.c.x) * z + 255, sy = (y - s.c.y) * z + 480, r = R * z + 3;
+        var nx = cl(sx, 30 + r, 480 - r), ny = cl(sy, 125 + r, 785 - r); nx = sx + cl(nx - sx, -14, 14); ny = sy + cl(ny - sy, -14, 14);
+        x += (nx - sx) / z; y += (ny - sy) / z; }
+      el.style.left = (x - R).toFixed(2) + 'px'; el.style.top = (y - R).toFixed(2) + 'px'; el.style.opacity = cl(s.o == null ? 1 : s.o).toFixed(3);
+      rg.style.transform = 'scale(' + mix(1, .84, p).toFixed(4) + ')'; rg.style.background = 'rgba(255,255,255,' + (.08 + .16 * p).toFixed(3) + ')';
+      var k = s.tap == null ? 1 : P(t, s.tap, s.tap + .55);
+      rp.style.opacity = (k > 0 && k < 1 ? .75 * (1 - ease.out3(k)) : 0).toFixed(3); rp.style.transform = 'scale(' + mix(.9, 1.9, ease.out3(k)).toFixed(4) + ')'; };
+    draw.el = el; return draw; }
+  // ---- voice timings and subtitles ----
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function voice(text, lead, words){ lead = lead == null ? .15 : lead; var T = text.split(/\s+/).filter(Boolean), W = [];
+    if (words && words.length) { var j = 0; words.forEach(function(w){ var o = { w: w.w, s: w.s, e: w.e, d: w.w }; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { o.d = T[k]; j = k + 1; break; } W.push(o); }); }
+    else { var t = .2; T.forEach(function(w){ var d = .14 + w.length * .03; W.push({ w: w, d: w, s: t, e: t + d }); t += d + (/[.?:,;!]$/.test(w) ? .32 : .06); }); }
+    return { words: W, lead: lead, end: W.length ? W[W.length - 1].e : 0,
+      at: function(word, nth){ var n = nth || 1; for (var i = 0; i < W.length; i++) if (norm(W[i].w) === norm(word) && --n === 0) return W[i].s - lead; return 99; },
+      // sentence starts (minus the lead), and whole phrases of at most max words, split at a comma where it can
+      starts: function(){ var o = []; W.forEach(function(w, i){ if (i === 0 || /[.?!]$/.test(W[i - 1].d)) o.push(w.s - lead); }); return o; },
+      phrases: function(max){ max = max || 6; var PH = [], cur = [];
+        W.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === W.length - 1) { while (cur.length > max) { var best = -1;
+              cur.forEach(function(q, k){ if (/[,:;]$/.test(W[q].d) && k >= 1 && k < max && (best < 0 || k > best)) best = k; });
+              if (best < 0) best = Math.min(max, Math.ceil(cur.length / 2)) - 1; PH.push(cur.slice(0, best + 1)); cur = cur.slice(best + 1); }
+            if (cur.length) PH.push(cur); cur = []; } });
+        return PH; } };
+  }
+  // subtitles: the phrase being spoken, each word sharpening as it is said; colour(word, i) -> a CSS colour (or null)
+  function subs(capEl, t, V, PH, from, until, colour){ var W = V.words, L = V.lead, ph = null, html = '';
+    for (var i = 0; i < PH.length; i++) if (t >= W[PH[i][0]].s - L - .05 && (i === PH.length - 1 || t < W[PH[i + 1][0]].s - L - .05)) ph = PH[i];
+    if (ph && ph[0] >= from && t < until) ph.forEach(function(j){ var w = W[j], on = t >= w.s - L, k = ease.out3(P(t, w.s - L, w.s - L + .2)), c = colour ? colour(w.d, j) : null;
+      html += '<span style="opacity:' + (on ? 1 : .32) + ';filter:blur(' + (on ? (1 - k) * 4 : 1.2).toFixed(2) + 'px);transform:translateY(' + ((1 - k) * 5).toFixed(2) + 'px)' + (c ? ';color:' + c : '') + '">' + w.d.replace(/</g, '') + '</span>'; });
+    capEl.innerHTML = html; capEl.style.opacity = html ? 1 : 0; }
+  // ---- the details format (owner, 8 Nov 2026: small UI motions in slow motion, each with its live easing curve and its CSS) ----
+  // KM.curve(spec) -> { f(k), css, min, max }: spec = a kit ease name ('settle', 'spring', 'back', 'out3' ...), { bezier: [x1, y1, x2, y2] }
+  //   (CSS cubic-bezier: y may leave 0-1 for an overshoot), { linear: [0, [.62, 18], 1.1, 1] } (CSS linear(): a value, or [value, percent];
+  //   stops without a percent are spread evenly, as the spec does) or { keyframes: [[0, 1], [40, 1.3], [100, 1]] } (percent, value).
+  //   KM.linearCss(f, n) writes any ease (a kit spring included) as a CSS linear() string, so the curve on screen is the curve in the code.
+  function bezier(x1, y1, x2, y2){ var B = function(a, b, s){ return 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s; };
+    return function(k){ if (k <= 0) return 0; if (k >= 1) return 1; var lo = 0, hi = 1, s = k; for (var i = 0; i < 40; i++) { s = (lo + hi) / 2; if (B(x1, x2, s) < k) lo = s; else hi = s; } return B(y1, y2, s); }; }
+  function stops(list){ var S = list.map(function(s){ return Array.isArray(s) ? { v: s[0], p: s[1] / 100 } : { v: s, p: null }; });
+    if (S[0].p == null) S[0].p = 0; if (S[S.length - 1].p == null) S[S.length - 1].p = 1;
+    for (var i = 1; i < S.length; i++) if (S[i].p == null) { var j = i; while (S[j].p == null) j++; for (var q = i; q < j; q++) S[q].p = S[i - 1].p + (S[j].p - S[i - 1].p) * (q - i + 1) / (j - i + 1); }
+    for (var m = 1; m < S.length; m++) S[m].p = Math.max(S[m].p, S[m - 1].p);
+    return function(k){ if (k <= S[0].p) return S[0].v; for (var i = 1; i < S.length; i++) if (k <= S[i].p) return S[i].p === S[i - 1].p ? S[i].v : mix(S[i - 1].v, S[i].v, (k - S[i - 1].p) / (S[i].p - S[i - 1].p)); return S[S.length - 1].v; }; }
+  var num = function(v){ return (+v.toFixed(3)).toString().replace(/^0\./, '.').replace(/^-0\./, '-.'); };
+  function linearCss(f, n){ n = n || 10; var o = []; for (var i = 0; i <= n; i++) o.push(i === 0 || i === n ? num(f(i / n)) : num(f(i / n)) + ' ' + Math.round(i / n * 100) + '%'); return 'linear(' + o.join(', ') + ')'; }
+  function curve(spec){ var f, css;
+    if (typeof spec === 'string') { f = ease[spec]; css = linearCss(f, 10); }
+    else if (spec.bezier) { f = bezier.apply(null, spec.bezier); css = 'cubic-bezier(' + spec.bezier.map(num).join(', ') + ')'; }
+    else if (spec.linear) { f = stops(spec.linear); css = 'linear(' + spec.linear.map(function(s){ return Array.isArray(s) ? num(s[0]) + ' ' + s[1] + '%' : num(s); }).join(', ') + ')'; }
+    else { f = stops(spec.keyframes.map(function(s){ return [s[1], s[0]]; })); css = '@keyframes'; }
+    var lo = 0, hi = 1; for (var i = 0; i <= 80; i++) { var v = f(i / 80); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    return { f: f, css: css, min: lo, max: hi }; }
+  // KM.timeScale(t0, t1, factor, ramp): a slow-motion stretch of the reel. The component's own clock, at(t) (seconds, 0 at t0), runs at
+  //   1x before t0, eases down to factor over ramp, runs at factor, eases back to 1x by t1; the camera keeps reel time, so it never slows.
+  //   on(t) 0 -> 1 (how slow it is, for the badge), real(c) = the reel time the component clock reaches c. Cues: a falling swell into the
+  //   slow motion, a whoosh as it speeds back up.
+  function timeScale(t0, t1, f, ramp){ ramp = ramp == null ? .25 : Math.min(ramp, (t1 - t0) / 2);
+    var a1 = t0 + ramp, b0 = t1 - ramp, A1 = ramp * (1 + f) / 2, B0 = A1 + (b0 - a1) * f, B1 = B0 + ramp * (1 + f) / 2;
+    cue({ t: a1, k: 'swell', d: .55, g: .3, x: 255 }); cue({ t: t1 - .05, k: 'whoosh', d: .4, g: .22 });
+    var at = function(t){ if (t <= t0) return t - t0; if (t <= a1) { var u = t - t0; return u - (1 - f) * u * u / (2 * ramp); }
+      if (t <= b0) return A1 + (t - a1) * f; if (t <= t1) { var w = t - b0; return B0 + f * w + (1 - f) * w * w / (2 * ramp); } return B1 + t - t1; };
+    return { t0: t0, t1: t1, f: f, at: at,
+      speed: function(t){ return t <= t0 || t >= t1 ? 1 : t < a1 ? mix(1, f, (t - t0) / ramp) : t > b0 ? mix(f, 1, (t - b0) / ramp) : f; },
+      on: function(t){ return f >= 1 ? 0 : (1 - this.speed(t)) / (1 - f); },
+      real: function(c){ var lo = t0 - 50, hi = t1 + 50; for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (at(m) < c) lo = m; else hi = m; } return hi; } }; }
+  // KM.curveGraph(svg, spec, c0, d, o): the easing curve drawn live, synced to the element it describes: the curve draws itself behind a dot
+  //   that rides it, on a time axis (0 to d, in the component's own seconds), with dashed guides at 0 and 1 and the dot's value on the left edge.
+  //   o.clock(t) = the component's clock (a timeScale's at, or reel time when left out); o.real(c) = the reel time of clock c (for the cues).
+  //   Returns { k(t), v(t), draw(t, alpha) }. Cues: a soft move while it draws, a snap when the dot lands.
+  function curveGraph(svg, spec, c0, d, o){ o = o || {}; var C = curve(spec), clock = o.clock || function(t){ return t; }, real = o.real || function(c){ return c; };
+    var W = +svg.getAttribute('width'), H = +svg.getAttribute('height'), pl = 6, pr = 10, pt = 10, pb = 22, lo = Math.min(0, C.min) - .06, hi = Math.max(1, C.max) + .06;
+    var X = function(k){ return pl + k * (W - pl - pr); }, Y = function(v){ return pt + (hi - v) / (hi - lo) * (H - pt - pb); }, NS = 'http://www.w3.org/2000/svg';
+    var mk = function(tag, at){ var e = document.createElementNS(NS, tag); for (var a in at) e.setAttribute(a, at[a]); svg.appendChild(e); return e; };
+    svg.innerHTML = '';
+    var g0 = mk('line', { x1: X(0), x2: X(1), y1: Y(0), y2: Y(0), class: 'cg-axis' }), g1 = mk('line', { x1: X(0), x2: X(1), y1: Y(1), y2: Y(1), class: 'cg-guide' });
+    var full = '', N = 72; for (var i = 0; i <= N; i++) full += (i ? 'L' : 'M') + X(i / N).toFixed(1) + ' ' + Y(C.f(i / N)).toFixed(1);
+    var ghost = mk('path', { d: full, class: 'cg-ghost' }), line = mk('path', { d: '', class: 'cg-line' }), hz = mk('line', { class: 'cg-h' }), dot = mk('circle', { r: 5.5, class: 'cg-dot' });
+    var l0 = mk('text', { x: X(0), y: H - 5, class: 'cg-t' }), l1 = mk('text', { x: X(1), y: H - 5, class: 'cg-t', 'text-anchor': 'end' });
+    l0.textContent = '0'; l1.textContent = Math.round(d * 1000) + ' ms';
+    cue({ t: real(c0), k: 'move', d: Math.max(.4, real(c0 + d) - real(c0)), g: .16, dir: 1, x: 120, x2: 230, r: .2 }); cue({ t: real(c0 + d), k: 'snap', g: .22, p: 9, x: 230, r: .2 });
+    var R = { css: C.css, f: C.f, k: function(t){ return cl((clock(t) - c0) / d); }, v: function(t){ return C.f(R.k(t)); },
+      draw: function(t, alpha){ var k = R.k(t), p = '', n = Math.max(1, Math.round(N * k)); for (var i = 0; i <= n; i++) { var q = k * i / n; p += (i ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Y(C.f(q)).toFixed(1); }
+        line.setAttribute('d', p); var x = X(k), y = Y(C.f(k)); dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+        hz.setAttribute('x1', X(0)); hz.setAttribute('x2', x.toFixed(1)); hz.setAttribute('y1', y.toFixed(1)); hz.setAttribute('y2', y.toFixed(1));
+        dot.style.opacity = hz.style.opacity = clock(t) >= c0 - .05 ? 1 : 0; svg.style.opacity = alpha == null ? 1 : alpha; } };
+    return R; }
+  // KM.slowmoBadge(el, ts, label): a pill that pops in as the slow motion starts (a blip) and lets go as it ends; its dot pulses with the speed.
+  function slowmoBadge(el, ts, label){ el.innerHTML = '<i></i><span>' + label + '</span>'; cue({ t: ts.t0 + .05, k: 'blip', g: .2, x: 430 });
+    return function(t){ var on = ts.on(t), k = ease.back(P(t, ts.t0, ts.t0 + .35), 1.8) * (1 - ease.inOut3(P(t, ts.t1 - .2, ts.t1 + .1)));
+      el.style.opacity = cl(k * 1.4).toFixed(3); el.style.transform = 'scale(' + mix(.7, 1, cl(k)).toFixed(3) + ')';
+      el.firstChild.style.transform = 'scale(' + (1 + .35 * on * Math.max(0, Math.sin(t * 7))).toFixed(3) + ')'; }; }
+  // KM.specChip(el, items, t0, d, kf): the numbers roll up from 0 (ticks as they count) and land; items = [{ label, v, unit, dp }];
+  //   kf(t) -> 0-1 (optional) drives the roll instead of t0 + d, e.g. a curveGraph's k: the "ms" counter then is the component's own clock
+  function specChip(el, items, t0, d, kf){ d = d || .55; for (var i = 0; i < 6; i++) cue({ t: t0 + i * d / 6, k: 'tick', g: .07, p: i * 2 }); cue({ t: t0 + d, k: 'pop', g: .22, p: 6 });
+    el.innerHTML = items.map(function(it, i){ return '<div class="sc-r' + i + '">' + (it.label ? '<small>' + it.label + '</small>' : '') + '<b></b>' + (it.unit && it.unit[0] !== '%' ? ' ' : '') + '<span>' + (it.unit || '') + '</span></div>'; }).join('');
+    var B = el.querySelectorAll('b');
+    return function(t){ var k = kf ? kf(t) : P(t, t0, t0 + d);
+      items.forEach(function(it, i){ var q = kf ? (i ? ease.out3(P(t, t0 + d, t0 + d + .4)) : k) : ease.out3(P(k, i * .2, Math.min(1, .7 + i * .2))); B[i].textContent = (it.v * q).toFixed(it.dp || 0); if (kf && i) B[i].parentNode.style.opacity = P(t, t0 + d - .05, t0 + d + .15).toFixed(3); });
+      el.style.opacity = ease.out3(P(t, t0 - .15, t0 + .1)).toFixed(3); el.style.transform = 'translateY(' + ((1 - ease.back(P(t, t0 - .15, t0 + .3), 1.5)) * 10).toFixed(2) + 'px)'; }; }
+  // KM.partProgress(el, parts): a segmented bar, one segment per part ([[t0, t1], ...]); the current one fills as its part plays (a click at each)
+  function partProgress(el, parts){ el.innerHTML = parts.map(function(){ return '<i><b></b></i>'; }).join(''); var S = el.querySelectorAll('b');
+    parts.forEach(function(p){ cue({ t: p[0], k: 'click', g: .08, p: 3 }); });
+    return function(t){ parts.forEach(function(p, i){ var k = P(t, p[0], p[1]); S[i].style.transform = 'scaleX(' + k.toFixed(4) + ')'; S[i].parentNode.style.opacity = t >= p[0] && t < p[1] ? 1 : .6; }); }; }
+  // ---- the look: themes (owner, 8 Nov 2026: "Let's go with C."; scripts/explainer/styles/C.html was the test) ----
+  // Style C, "Glass and light": layered frosted panes over slow coloured light, a soft gradient grade, crisp white type, floating code panes.
+  // The cheap path (render minutes): no backdrop-filter (style C's test took 52 GitHub minutes for 8 s; real backdrop blur roughly doubles the
+  // cost of a frame), no live filter blur on big layers, no full-frame mask. The blooms are soft radial gradients, so blurring them would change
+  // nothing you can see: a translucent gradient pane with a 1 px lit edge over them reads as frosted glass. Each bloom and the grade is its own
+  // The light is painted in a 135x240 canvas scaled up to the frame (soft light needs no resolution: the upscale is the blur), with the grade on
+  // it: four bloom layers and a grade layer at full size cost ~160 ms a frame to composite in the headless capture, the canvas almost nothing.
+  var THEMES = {
+    glass: { name: 'Glass and light',
+      d: { warm: '#ff8a7a', cool: '#8fe6ff' },
+      c: { ink: '#070816', paper: '#f7f8ff', dim: '#9ea4c9', acc: '#8fe6ff', red: '#ff7aa8', ctl: '#272b55', raise: '#1e2148', skel: '#1b1d40', pg: '#0c0d26',
+        card: '#161939', on: '#0b0c1d' },
+      // glass: the pane's frost; 15 Nov 2026 (owner, 14 Nov: the live demo "looks faded grey"): less white (.17 -> .1 at the top, .03 in the middle),
+      // so the coloured light shows through the pane instead of a grey wash
+      v: { glass: 'linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 46%,rgba(255,255,255,.06))',
+        // frost: the opaque pane for glass that sits over other content (a code pane over the phone): what frosted glass shows, an averaged colour
+        frost: 'linear-gradient(155deg,#2c2c66,#17183c 46%,#1f2050)',
+        edge: 'inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.5)', lift: '0 18px 28px rgba(18,8,60,.55)',
+        glow: 'rgba(143,230,255,.6)', soft: 'rgba(143,230,255,.16)', ring: 'rgba(143,230,255,.55)',
+        f: "'Sora',system-ui,sans-serif", m: "'DM Mono',ui-monospace,monospace", hw: '680', ht: '-.04em' },
+      // [rgb, alpha, size, x, y, fx, fy, phase] in a 940x1280 field behind the frame (violet, rose, cyan, amber: light, never fills)
+      blooms: [['122,92,255', .62, 640, 180, 220, .31, .23, 0], ['255,111,207', .42, 580, 460, 640, .27, .35, 1.7], ['63,216,255', .4, 540, 120, 860, .37, .21, 3.1],
+        ['255,180,92', .3, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(90,60,200,.2)'], [.4, 'rgba(7,8,22,0)'], [1, 'rgba(0,150,170,.14)']] },
+    // dark (E18), 13 Nov 2026 (owner: "a little vibrancy in the colour grading, it feels slightly dull"): stronger mint and coral, cards a touch
+    // lighter with a soft top highlight, a faint mint / violet / coral glow behind the subject; KM.JEWELS = the avatar and chip tints
+    dark: { name: 'Ink and mint',
+      d: { warm: '#ff6a5c', cool: '#5ff2b0' },
+      c: { ink: '#101116', paper: '#f4f1ea', dim: '#9a978f', acc: '#5ff2b0', red: '#ff6a5c', ctl: '#3c3e4a', raise: '#363845', skel: '#30323d', pg: '#171820',
+        card: '#262833', on: '#0c0d12' },
+      v: { glass: 'linear-gradient(160deg,#262a63,#191b42 55%,#2a1c4a)', frost: '#1d1e26', edge: 'inset 0 1px 0 rgba(255,255,255,.11)', lift: '0 24px 60px rgba(0,0,0,.45)', glow: 'rgba(95,242,176,.6)', soft: 'rgba(95,242,176,.16)',
+        ring: 'rgba(95,242,176,.55)', f: "'Sora',system-ui,sans-serif", m: "'DM Mono',ui-monospace,monospace", hw: '800', ht: '-.024em' },
+      blooms: [['95,242,176', .17, 460, 140, 200, .2, .17, 0], ['124,108,255', .19, 440, 520, 640, .23, .19, 2], ['255,106,92', .1, 380, 500, 860, .17, .21, 4]], grade: null }
+  };
+  // jewel tones for avatars and chips on the dark look (13 Nov 2026): rich, mid-dark, white text on each at 4.5:1 or more;
+  // 14 Nov 2026 (owner: "main elements colouring can be made a bit more vibrant"): more saturated at the same lightness (white text 4.5:1+)
+  var JEWELS = ['#127a55', '#5a3ee0', '#c02a58', '#2257d6', '#8a3fd0', '#0b7590', '#b8420f'];
+  // ---- palettes (owner, 8 Nov 2026: "introduce more colour combinations, video to video"; rules-web.md rule 12): the glass look keeps its
+  // type, panes and layout; a palette swaps only the light (blooms, grade), the accent pair and the tints that follow them. newweb.mjs rotates
+  // them reel to reel (the next after the last web reel's "palette" in captions.json) and writes the name into the config, so reach reads per
+  // palette; preflight's CONTRAST line measures captions and labels over the light on rendered frames (4.5:1 or it fails).
+  // KM.theme('glass', name) or window.WEB_PALETTE; 'aurora' is the original glass light.
+  var PALETTES = {
+    // aurora: the original light; its labels lifted for CONTRAST (the old --dim read 2.9:1 over the top bloom). A scene with no palette keeps the old tokens.
+    aurora: { d: { warm: '#ff8a7a', cool: '#8fe6ff' }, c: { dim: '#cdd1ee', red: '#ff8ab4' } },
+    ember: { d: { warm: '#ff7a6b', cool: '#6fd8c8' }, c: { ink: '#0d0710', dim: '#e6d2ce', acc: '#ffcf7a', red: '#ff8a7a', ctl: '#3a2630', raise: '#2c1c26', skel: '#28192a', pg: '#150b12', card: '#211520', on: '#140a0c' },
+      v: { frost: 'linear-gradient(155deg,#4a2a3a,#241521 46%,#33202c)', lift: '0 18px 28px rgba(50,10,20,.55)', glow: 'rgba(255,207,122,.6)', soft: 'rgba(255,207,122,.16)', ring: 'rgba(255,207,122,.55)' },
+      blooms: [['255,96,84', .5, 640, 180, 220, .31, .23, 0], ['255,170,60', .4, 580, 460, 640, .27, .35, 1.7], ['214,64,150', .42, 540, 120, 860, .37, .21, 3.1], ['130,60,210', .34, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(160,40,60,.2)'], [.4, 'rgba(13,7,16,0)'], [1, 'rgba(170,90,20,.14)']] },
+    lagoon: { d: { warm: '#ff8a6b', cool: '#8ff7dc' }, c: { ink: '#04101a', dim: '#c4dde2', acc: '#8ff7dc', red: '#ffc27a', ctl: '#1d3a4a', raise: '#16303e', skel: '#142b38', pg: '#081a24', card: '#0f2633', on: '#04121a' },
+      v: { frost: 'linear-gradient(155deg,#1d4a5e,#0f2a38 46%,#173c4c)', lift: '0 18px 28px rgba(0,30,50,.55)', glow: 'rgba(143,247,220,.6)', soft: 'rgba(143,247,220,.16)', ring: 'rgba(143,247,220,.55)' },
+      blooms: [['30,200,180', .38, 640, 180, 220, .31, .23, 0], ['50,120,255', .44, 580, 460, 640, .27, .35, 1.7], ['120,240,160', .32, 540, 120, 860, .37, .21, 3.1], ['20,150,210', .4, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(0,120,140,.2)'], [.4, 'rgba(4,16,26,0)'], [1, 'rgba(30,60,180,.14)']] },
+    orchid: { d: { warm: '#ff8a7a', cool: '#a8b8ff' }, c: { ink: '#0e0718', dim: '#ddd2ea', acc: '#ffb8e4', red: '#c6a8ff', ctl: '#352650', raise: '#2a1d42', skel: '#261a3c', pg: '#140b22', card: '#1f1534', on: '#120818' },
+      v: { frost: 'linear-gradient(155deg,#432a66,#22153a 46%,#30204e)', lift: '0 18px 28px rgba(40,8,60,.55)', glow: 'rgba(255,184,228,.6)', soft: 'rgba(255,184,228,.16)', ring: 'rgba(255,184,228,.55)' },
+      blooms: [['200,80,255', .52, 640, 180, 220, .31, .23, 0], ['255,80,170', .44, 580, 460, 640, .27, .35, 1.7], ['110,100,255', .44, 540, 120, 860, .37, .21, 3.1], ['255,150,200', .26, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(120,40,200,.2)'], [.4, 'rgba(14,7,24,0)'], [1, 'rgba(200,40,140,.14)']] },
+    glacier: { d: { warm: '#ff8a7a', cool: '#a6d8ff' }, c: { ink: '#060b18', dim: '#cdd8ea', acc: '#a6d8ff', red: '#ff9cb4', ctl: '#24314f', raise: '#1c2742', skel: '#18223a', pg: '#0a1222', card: '#141d34', on: '#081020' },
+      v: { frost: 'linear-gradient(155deg,#2a3d66,#141f3a 46%,#1e2c50)', lift: '0 18px 28px rgba(0,15,50,.55)', glow: 'rgba(166,216,255,.6)', soft: 'rgba(166,216,255,.16)', ring: 'rgba(166,216,255,.55)' },
+      blooms: [['80,150,255', .5, 640, 180, 220, .31, .23, 0], ['150,200,255', .34, 580, 460, 640, .27, .35, 1.7], ['70,80,240', .46, 540, 120, 860, .37, .21, 3.1], ['190,150,255', .3, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(40,80,200,.2)'], [.4, 'rgba(6,11,24,0)'], [1, 'rgba(60,140,200,.14)']] }
+  };
+  // ---- vivid demo (owner, 14 Nov 2026: "the actual frame where everything is flowing with animation to show the difference looks faded grey;
+  // it can be made more radiant and vibrant"): the demo's surfaces (--pg, --card, --raise, --ctl, --skel and a hex --glass / --frost) are lifted
+  // to at least VIVID.s saturation in HSL at the same hue (a grey #262833 becomes a deep indigo), cards a touch lighter (VIVID.l) for contrast
+  // with the ink; --tint and --tile are hued washes (accent and second accent) for the rows and panels a scene used to paint with white at
+  // 5-12% (white over dark reads grey); --hi1..--hi4 are full-saturation thumbnail gradients (KM.VIVID.hi). VIVID.light scales the blooms: kept at 1, since 1.22 added nothing inside
+  // the demo box and took the hook's CONTRAST from 4.1 to 3.4:1; the thinner frost on --glass lets the light through the panes instead.
+  // Cheap: token values only, no filter (rules-web.md rule 12). Output QA DEMO measures the result on the final MP4.
+  var VIVID = { s: .55, l: 1.3, light: 1, keys: ['pg', 'card', 'raise', 'ctl', 'skel'], lift: ['card', 'raise', 'ctl'],
+    hi: ['linear-gradient(150deg,#8a6bff,#4b2fe0)', 'linear-gradient(150deg,#ff5fae,#b0279b)', 'linear-gradient(150deg,#2fd2ff,#2466f0)', 'linear-gradient(150deg,#ffbf4a,#ff5a5f)'] };
+  function hsl(hex){ var n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m, h = 0, s = 0;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; } return [h * 60, s, l]; }
+  function hex(h, s, l){ var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60) % 6,
+    v = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][k];
+    return '#' + v.map(function(q){ return ('0' + Math.round(Math.min(1, Math.max(0, q + m)) * 255).toString(16)).slice(-2); }).join(''); }
+  function vivid(col, lift){ if (!/^#[0-9a-f]{6}$/i.test(col)) return col; var q = hsl(col); return hex(q[0], Math.max(q[1], VIVID.s), Math.min(.6, q[2] * (lift ? VIVID.l : 1))); }
+  function rgbOf(col){ var n = parseInt(col.slice(1), 16); return (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
+  function vividTokens(th){ var o = { name: th.name, c: {}, v: {}, blooms: th.blooms, grade: th.grade }, k;
+    for (k in th.c) o.c[k] = VIVID.keys.indexOf(k) < 0 ? th.c[k] : vivid(th.c[k], VIVID.lift.indexOf(k) >= 0);
+    for (k in th.v) o.v[k] = k === 'glass' || k === 'frost' ? vivid(th.v[k]) : th.v[k];
+    var a = rgbOf(o.c.acc), r = rgbOf(o.c.red);
+    o.v.tint = 'rgba(' + a + ',.1)'; o.v.tile = 'linear-gradient(180deg,rgba(' + a + ',.16),rgba(' + r + ',.08))';
+    VIVID.hi.forEach(function(g, i){ o.v['hi' + (i + 1)] = g; }); return o; }
+  function withPalette(th, pal, src){ var p = src || PALETTES[pal], o = { name: th.name, c: {}, v: {}, blooms: p.blooms || th.blooms, grade: p.grade || th.grade }, k;
+    for (k in th.c) o.c[k] = (p.c && p.c[k]) || th.c[k]; for (k in th.v) o.v[k] = (p.v && p.v[k]) || th.v[k]; return o; }
+  // ---- colour worlds for the dark look (owner, 15 Nov 2026: the main frame "seem[s] to show similar colour grading so doesn't look different
+  // from other videos"; rules-web.md rule 17): every web reel gives its demo pane and its background light their own hue family and accent,
+  // so two reels side by side in the grid never look alike; the type, layout, BEFORE red / AFTER green signals and the brand frame stay.
+  // KM.theme('dark', name); the vivid pass then lifts the surfaces at the world's hue. Output QA HUE fails a demo whose main hue sits within
+  // 40 degrees of any of the last 3 web reels (scripts/qa/demo-hues.json). Pick the next with node scripts/explainer/palette.mjs --world.
+  // A new world passes CONTRAST and HUE on a scene before it is used.
+  var WORLDS = {
+    // saffron: warm amber surfaces, a gold accent, tangerine and plum light (measured main hue ~35 deg)
+    saffron: { d: { warm: '#ff6b5a', cool: '#5fd8c8' }, c: { ink: '#140b06', dim: '#d9c9b4', acc: '#ffc247', red: '#ff5f6d', ctl: '#4e2e12', raise: '#44280e', skel: '#38210c', pg: '#1e1108', card: '#3e240e', on: '#1d1102' },
+      v: { glass: 'linear-gradient(160deg,#723e12,#42220c 55%,#521a2e)', frost: '#2a180a', glow: 'rgba(255,194,71,.6)', soft: 'rgba(255,194,71,.16)', ring: 'rgba(255,194,71,.55)' },
+      blooms: [['255,150,40', .4, 540, 140, 220, .2, .17, 0], ['255,90,50', .26, 480, 520, 660, .23, .19, 2], ['190,50,120', .28, 440, 480, 900, .17, .21, 4]] },
+    // berry: magenta-rose surfaces, a pink accent, raspberry and violet light (measured main hue ~325 deg)
+    berry: { d: { warm: '#ff7a4a', cool: '#7fd8ff' }, c: { ink: '#13060f', dim: '#e0c8d8', acc: '#ff8fd0', red: '#ff7a4a', ctl: '#4a1a3c', raise: '#3e1632', skel: '#36132c', pg: '#1d0a17', card: '#3a1230', on: '#22041a' },
+      v: { glass: 'linear-gradient(160deg,#6a1650,#3c0c30 55%,#2c1250)', frost: '#26101f', glow: 'rgba(255,143,208,.6)', soft: 'rgba(255,143,208,.16)', ring: 'rgba(255,143,208,.55)' },
+      blooms: [['255,60,170', .38, 540, 140, 220, .2, .17, 0], ['150,60,255', .3, 480, 520, 660, .23, .19, 2], ['255,90,120', .26, 440, 480, 900, .17, .21, 4]] },
+    // jade: emerald surfaces, a mint accent, emerald, teal and leaf light (18 Nov 2026: saffron's ~35 deg sits within 40 of the form reel's 25;
+    // jade's ~155 deg is clear of the last three web reels, 25 / 225 / 325)
+    jade: { d: { warm: '#ff7a6b', cool: '#62f0bf' }, c: { ink: '#04120d', dim: '#c2ded1', acc: '#62f0bf', red: '#ff7a6b', ctl: '#11402f', raise: '#0f3828', skel: '#0c3022', pg: '#071a13', card: '#0f3626', on: '#03140d' },
+      v: { glass: 'linear-gradient(160deg,#0f5a40,#093626 55%,#0b3a44)', frost: '#0a2219', glow: 'rgba(98,240,191,.6)', soft: 'rgba(98,240,191,.16)', ring: 'rgba(98,240,191,.55)' },
+      blooms: [['40,220,150', .38, 540, 140, 220, .2, .17, 0], ['30,170,190', .3, 480, 520, 660, .23, .19, 2], ['120,230,120', .22, 440, 480, 900, .17, .21, 4]] }
+  };
+  // demo tokens (owner, 20 Nov 2026: "the colour combination doesn't give a feeling that any thought was put into it"; rules-web.md rule 18).
+  // Every demo's colours come from here, never hard-coded: ONE base hue in 3 tonal steps for content (--d1 mid, --d2 lighter, --d3 darker: tiles,
+  // cards, dots, rows), ONE accent (--dacc) for the subject, and the fixed pair (--dwarm = broken / before, --dcool = fixed / after). The steps
+  // follow the surface hue (c.card) at low saturation; a palette or world may list d: { warm, cool }, otherwise warm = c.red and cool = c.acc.
+  // KM.demo() reads them in JS, KM.demoFill(i) is the i-th content step as a CSS value (rows and tiles rotate through the 3 steps).
+  var DEMO = null;
+  function demoTokens(th, src){ var d = (src && src.d) || {}, q = hsl(th.c.card);
+    return { s: [hex(q[0], .42, .22), hex(q[0], .42, .29), hex(q[0], .4, .16)], acc: th.c.acc, warm: d.warm || th.c.red, cool: d.cool || th.c.acc }; }
+  function demo(){ return DEMO; }
+  function demoFill(i){ return 'var(--d' + (1 + ((i % 3) + 3) % 3) + ')'; }
+  var LT = {};
+  function theme(name, pal){ var th = THEMES[name] || THEMES.glass, R = document.documentElement, k;
+    pal = pal || window.WEB_PALETTE; if (th === THEMES.glass && PALETTES[pal]) { th = withPalette(th, pal); R.dataset.palette = pal; }
+    if (th === THEMES.dark && WORLDS[pal]) { var w = WORLDS[pal]; th = withPalette(th, pal, w); th.grade = w.grade || null; R.dataset.palette = pal; }
+    var dsrc = (th === THEMES.dark && WORLDS[pal]) ? WORLDS[pal] : (th === THEMES.glass && PALETTES[pal]) ? PALETTES[pal] : th;
+    th = vividTokens(th); DEMO = demoTokens(th, dsrc);
+    R.style.setProperty('--d1', DEMO.s[0]); R.style.setProperty('--d2', DEMO.s[1]); R.style.setProperty('--d3', DEMO.s[2]);
+    R.style.setProperty('--dacc', DEMO.acc); R.style.setProperty('--dwarm', DEMO.warm); R.style.setProperty('--dcool', DEMO.cool);
+    for (k in th.c) R.style.setProperty('--' + k, th.c[k]); for (k in th.v) R.style.setProperty('--' + k, th.v[k]);
+    R.style.background = document.body.style.background = th.c.ink; R.dataset.theme = name in THEMES ? name : 'glass';
+    // the light and the grade in one tiny canvas (135x240, a quarter of the frame) scaled up to the frame: the upscale is the blur, for free
+    var L = document.createElement('canvas'); L.id = 'km-lights'; L.className = 'a'; L.width = 135; L.height = 240; L.setAttribute('data-fit', 'free'); L.setAttribute('aria-hidden', 'true');
+    L.style.cssText = 'position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none';
+    document.body.insertBefore(L, document.body.firstChild); LT = { cx: L.getContext('2d'), th: th };
+    var T = {}; for (k in th.c) T[k] = th.c[k]; T.name = th.name; T.palette = R.dataset.palette || null; return T; }
+  // the blooms drift on slow Lissajous paths (a pure function of t), breathe a little, and follow the camera at a shallow depth
+  // (x .05: the camera crosses 560 px a part in the details format; y .2; zoom .25), so the light is never still; the grade is painted over them
+  // still (owner, 15 Nov 2026: web reels "too wiggly"): KM.lights(t, c, true) holds the light where it is at t 0 and ignores the camera,
+  // so only the broken element moves (Output QA CALM)
+  function lights(t, c, still){ if (!LT.cx) return; if (still) { t = 0; c = null; } c = c || { x: 270, y: 480, z: 1 }; var g = LT.cx, th = LT.th, q = .25, zs = 1 + (c.z - 1) * .25;
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = th.c.ink; g.fillRect(0, 0, 135, 240); g.globalCompositeOperation = 'lighter';
+    th.blooms.forEach(function(b, i){ var r = b[2] / 2 * zs * (1 + .08 * Math.sin(t * .5 + i)), a = Math.min(.85, b[1] * VIVID.light) * (.82 + .18 * Math.sin(t * .7 + i * 2.1));
+      var x = (b[3] - 200 + Math.sin(t * b[5] + b[7]) * 90 - (c.x - 270) * .05 - 270) * zs + 270, y = (b[4] - 160 + Math.sin(t * b[6] + b[7] * 1.3) * 110 - (c.y - 480) * .2 - 480) * zs + 480;
+      var gr = g.createRadialGradient(x * q, y * q, 0, x * q, y * q, r * q); gr.addColorStop(0, 'rgba(' + b[0] + ',' + a.toFixed(3) + ')'); gr.addColorStop(.5, 'rgba(' + b[0] + ',' + (a * .5).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + b[0] + ',0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 135, 240); });
+    if (th.grade) { g.globalCompositeOperation = 'source-over'; var gd = g.createLinearGradient(0, 0, 0, 240);
+      th.grade.forEach(function(s){ gd.addColorStop(s[0], s[1]); }); g.fillStyle = gd; g.fillRect(0, 0, 135, 240); } }
+  // the world ends at y (viewport px) by k (0: the full frame, 1: cut at y): an overflow cut (cheap, and the BAND check reads it) under a soft
+  // feather (fe: a gradient from transparent to the ink, 28 px tall, ending at the cut) that fades the panes and the light into the band
+  function cutBelow(vp, fe, y, k){ var e = mix(960, y, k); vp.style.height = e.toFixed(1) + 'px';
+    if (fe) { fe.style.cssText = 'position:absolute;left:0;top:' + (e - 28).toFixed(1) + 'px;width:540px;height:28px;pointer-events:none;background:linear-gradient(transparent,var(--ink));opacity:' + k.toFixed(3); } }
+  // a pane at its own depth: it slides against the camera's moves (d > 0: nearer than the world, so it moves more), measured from (cx, cy),
+  // the camera's centre when the pane is framed; extra = a transform to add (a float)
+  var ZONES = { top: [125, 300], hero: [300, 672], band: [680, 784] };
+  function worldY(c, y){ return c.y + (y - 480) / c.z; }
+  function depth(el, c, cx, cy, d, extra){ el.style.transform = 'translate(' + (-(c.x - cx) * d).toFixed(2) + 'px,' + (-(c.y - cy) * d).toFixed(2) + 'px)' + (extra || ''); }
+  function float(t, seed, amp){ return (amp == null ? 3 : amp) * Math.sin(t * (4.4 + seed % 1.2) / 1.2 + seed * 2.3); }
+  function publish(extra){ extra = extra || {}; window.TRANSITIONS = TR.slice().sort(function(a, b){ return a[0] - b[0]; });
+    window.CUES = { dur: DUR, cues: Q.slice().sort(function(a, b){ return a.t - b.t; }), mix: extra.mix || { duck: 8 }, bed: extra.bed || { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }; }
+  return { cl: cl, P: P, mix: mix, win: win, ease: ease, reset: reset, cue: cue, declare: declare, rig: rig, transition: transition, shared: shared, pushThrough: pushThrough, morph: morph, wipe: wipe, mixCol: mixCol,
+    rise: rise, type: type, typed: typed, sweep: sweep, leader: leader, parallax: parallax, stagger: stagger, squeeze: squeeze, ripple: ripple, tap: tap, touch: touch, voice: voice, subs: subs, publish: publish,
+    curve: curve, linearCss: linearCss, timeScale: timeScale, curveGraph: curveGraph, slowmoBadge: slowmoBadge, specChip: specChip, partProgress: partProgress,
+    THEMES: THEMES, PALETTES: PALETTES, WORLDS: WORLDS, JEWELS: JEWELS, VIVID: VIVID, vivid: vivid, demo: demo, demoFill: demoFill, theme: theme, lights: lights, cutBelow: cutBelow, depth: depth, float: float, ZONES: ZONES, worldY: worldY };
+})();
+/*kitmotion:end*/
+/*kitsfx:begin*/
+// ---- @webin20sec element sound + entrance variants (scripts/explainer/kitsfx.js; owner, 8 Nov 2026: "Each element should have a flow,
+// whether it's a small, medium or large element on the screen. Every element's flow should have a compatible sound, low, medium or high
+// pitch based on the need.") Part of the motion kit: inlined after kitmotion.js between the kitsfx begin and end markers (the starters
+// carry both markers; node scripts/channel3/kit-inline.mjs <scene> fills them; npm run check fails on a stale copy). It extends KM:
+//   KM.sfx(el, t, verb, o)     the element's sound, picked by its rendered size (layout box, transform-free): small (chips, icons, dots,
+//                              under 4,000 px²) = a high blip; medium (buttons, cards, rows, under 45,000 px²) = a mid snap (enter, land) or
+//                              touch (change, tap); large (panels, screens) = a low move with reverb. Panned by the element's x in its frame
+//                              (the nearest [data-sfx-frame], else the page), pitched to the bed's chord at t (at publish). verb: enter |
+//                              land | change | exit. o: { g (gain x), x, size: 'small'|'medium'|'large', sizeEl, mode: 'tree'|'self' }.
+//   KM.sfxRun(els, t0, gap, verb, o)  a stagger as ONE pitched run (rising chord tones, gain falling, at most 6 notes), not a click storm
+//   KM.mark(el, mode, why)     an animated element whose sound another kit piece already writes (the camera, the voice, a curve graph)
+//   KM.enter(variant, k) / KM.leave(variant, k) -> { o, tf } (k 0..1 raw; eased inside): 'pop' (scale-pop) · 'slide' (slide-settle) ·
+//     'unfold' · 'flip' · 'morph' (stretch out of a pill) · 'drop' (fall and settle); KM.VARIANTS; KM.variant(i) rotates them so neighbours
+//     never move alike; KM.cascade(els, t, t0, gap, d, variant) (stagger-cascade: each element its own entrance, offset by gap)
+//   KM.el(el, { t0, d, variant, t1, d1, out, verb, g }) -> h(t) = { o, tf }, h.apply(t, base): an entrance (and an exit at t1) with its sound
+// Every registration marks the element (data-sfx = tree: it and its children; self: it alone), so the stills run can print
+// "ELEMENT SOUND: n of m animated elements have a cue" (scripts/showreel/elsound.mjs; pass at 90%). Cues stay sparse: two sound cues of one
+// kind closer than 70 ms merge into one (the element still counts), gains stay under the voice (the mix ducks them by 8 dB).
+(function(KM){
+  if (!KM || KM.sfx) return;
+  var cl = KM.cl, P = KM.P, mix = KM.mix, E = KM.ease, REG = [], LAST = {}, PEND = [];
+  var oReset = KM.reset, oPublish = KM.publish, oRig = KM.rig, oDepth = KM.depth, oSubs = KM.subs, oCut = KM.cutBelow, oBar = KM.partProgress, oCG = KM.curveGraph, oBadge = KM.slowmoBadge;
+  KM.reset = function(d){ REG = []; LAST = {}; PEND = []; return oReset(d); };
+  function mark(el, mode, why){ if (!el || !el.setAttribute) return el; if (el.getAttribute('data-sfx') !== 'tree') el.setAttribute('data-sfx', mode || 'tree'); if (REG.indexOf(el) < 0) REG.push(el); return el; }
+  // the layout box (offset chain, transform-free) up to the element's frame (a panel the width of the screen) or the page
+  function box(el){ var w, h, x = 0, y = 0, e = el;
+    if (el instanceof SVGElement && !(el instanceof SVGSVGElement) && el.getBBox) { var bb; try { bb = el.getBBox(); } catch (er) { bb = { x: 0, y: 0, width: 20, height: 20 }; } w = bb.width; h = bb.height; x = bb.x; y = bb.y; e = el.ownerSVGElement; }
+    else { w = el.offsetWidth || (el.getBoundingClientRect ? el.getBoundingClientRect().width : 0); h = el.offsetHeight || (el.getBoundingClientRect ? el.getBoundingClientRect().height : 0); }
+    for (; e && e !== document.body && !(e.hasAttribute && e.hasAttribute('data-sfx-frame')); e = e.offsetParent) { x += e.offsetLeft || 0; y += e.offsetTop || 0; }
+    return { x: x, y: y, w: w, h: h }; }
+  function sizeOf(el){ var b = box(el), a = b.w * b.h; return a < 4000 ? 'small' : a < 45000 ? 'medium' : 'large'; }
+  // a cue whose pitch is set at publish from the bed's chord at its time: reg = 'hi' (small, blip around A5-A6), 'blo' (a small exit, a blip an octave down), 'mid' (snap around A4-A5),
+  // 'low' (touch around A3-A4); deg = which chord tone (a run climbs it)
+  function tuned(c, reg, deg){ var k = c.k + (reg || ''); if (LAST[k] != null && Math.abs(LAST[k] - c.t) < .07) return null; LAST[k] = c.t;
+    c._reg = reg; c._deg = deg || 0; KM.cue(c); if (reg) PEND.push(c); return c; }
+  function sfx(el, t, verb, o){ o = o || {}; verb = verb || 'enter'; if (!el) return null; mark(el, o.mode || 'tree');
+    var b = box(o.sizeEl || el), size = o.size || sizeOf(o.sizeEl || el), g = o.g == null ? 1 : o.g, x = o.x != null ? o.x : cl(b.x + b.w / 2, 30, 510), deg = o.deg || 0;
+    if (size === 'small') return verb === 'exit' ? tuned({ t: t, k: 'blip', g: .07 * g, x: x, r: .15 }, 'blo', deg) : tuned({ t: t, k: 'blip', g: .13 * g, x: x, r: .12 }, 'hi', deg);
+    if (size === 'medium') { if (verb === 'exit') return tuned({ t: t, k: 'move', d: .32, g: .1 * g, dir: -1, p: -.3, x: x, r: .2 });
+      return verb === 'change' ? tuned({ t: t, k: 'touch', g: .26 * g, x: x, r: .15 }, 'low', deg) : tuned({ t: t, k: 'snap', g: .17 * g, x: x, r: .2 }, 'mid', deg); }
+    return tuned({ t: t, k: 'move', d: verb === 'exit' ? .45 : .6, g: (verb === 'exit' ? .12 : .18) * g, dir: verb === 'exit' ? -1 : 1, p: -1, x: x, r: .38 }); }
+  function sfxRun(els, t0, gap, verb, o){ o = o || {}; els = [].slice.call(els || []); if (!els.length) return;
+    var size = o.size || sizeOf(els[0]), step = Math.max(1, Math.ceil(els.length / 6)), n = 0;
+    els.forEach(function(el, i){ mark(el, o.mode || 'tree'); if (i % step) return;
+      var t = t0 + i * gap, g = (o.g == null ? 1 : o.g) * Math.pow(.84, n), x = o.x != null ? o.x : null;
+      sfx(el, t, verb, { g: g, x: x, size: size === 'large' ? 'medium' : size, deg: n, mode: o.mode }); n++; }); }
+  // ---- entrance and exit variants (k raw 0..1, the ease is inside; tf = a transform to append) ----
+  var V = {
+    pop: function(k){ var e = E.back(k, 1.9); return { o: cl(k * 3.5), tf: ' scale(' + mix(.55, 1, e).toFixed(4) + ')' }; },
+    slide: function(k){ var e = E.settle(k, 1.3); return { o: cl(k * 3), tf: ' translateY(' + ((1 - e) * 30).toFixed(2) + 'px)' }; },
+    unfold: function(k){ var e = E.out3(k); return { o: cl(k * 2.5), tf: ' perspective(700px) rotateX(' + ((1 - e) * -78).toFixed(2) + 'deg) scaleY(' + mix(.6, 1, e).toFixed(4) + ')' }; },
+    flip: function(k){ var e = E.settle(k, 1.1); return { o: cl(k * 4), tf: ' perspective(700px) rotateY(' + ((1 - e) * 84).toFixed(2) + 'deg)' }; },
+    morph: function(k){ var e = E.spring(k), sx = mix(.18, 1, E.out3(cl(k * 1.4))), sy = mix(.08, 1, e); return { o: cl(k * 4), tf: ' scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' }; },
+    drop: function(k){ var e = E.settle(k, 1.6); return { o: cl(k * 3), tf: ' translateY(' + ((1 - e) * -34).toFixed(2) + 'px) rotate(' + ((1 - e) * -3).toFixed(2) + 'deg)' }; }
+  };
+  var VARIANTS = ['pop', 'slide', 'unfold', 'flip', 'morph', 'drop'];
+  function enter(v, k){ k = cl(k); if (k >= 1) return { o: 1, tf: '' }; return (V[v] || V.slide)(k); }
+  function leave(v, k){ k = cl(k); if (k <= 0) return { o: 1, tf: '' }; var r = (V[v] || V.slide)(1 - E.inOut3(k)); return { o: Math.min(r.o, 1 - k), tf: r.tf }; }
+  function variant(i){ return VARIANTS[((i % VARIANTS.length) + VARIANTS.length) % VARIANTS.length]; }
+  function cascade(els, t, t0, gap, d, v){ [].forEach.call(els, function(el, i){ var r = enter(v || 'pop', P(t, t0 + i * gap, t0 + i * gap + d)); el.style.opacity = r.o.toFixed(3); el.style.transform = r.tf; }); }
+  function el(node, o){ var d = o.d || .5, d1 = o.d1 || .35, v = o.variant || 'slide', out = o.out || v;
+    if (o.sound !== false) { sfx(node, o.t0, o.verb || 'enter', { g: o.g, mode: o.mode }); if (o.t1 != null) sfx(node, o.t1, 'exit', { g: o.g, mode: o.mode }); } else mark(node, o.mode);
+    var h = function(t){ var a = enter(v, P(t, o.t0, o.t0 + d)); if (o.t1 == null) return a; var b = leave(out, P(t, o.t1, o.t1 + d1)); return t < o.t1 ? a : { o: Math.min(a.o, b.o), tf: b.tf }; };
+    h.apply = function(t, base){ var r = h(t); node.style.opacity = r.o.toFixed(3); node.style.transform = (base || '') + r.tf; return r; };
+    return h; }
+  // ---- the kit pieces that already write a cue mark their element ----
+  KM.rig = function(o){ var R = oRig(o), ap = R.apply; R.apply = function(w, t, tilt){ mark(w, 'self', 'camera'); if (tilt) mark(tilt, 'self', 'camera'); return ap.apply(R, arguments); }; return R; };
+  KM.depth = function(node){ mark(node, 'self', 'camera'); return oDepth.apply(KM, arguments); };
+  KM.subs = function(cap){ mark(cap, 'tree', 'voice'); return oSubs.apply(KM, arguments); };
+  KM.cutBelow = function(vp, fe){ mark(vp, 'self', 'band'); if (fe) mark(fe, 'self', 'band'); return oCut.apply(KM, arguments); };
+  if (oBar) KM.partProgress = function(node){ mark(node, 'tree', 'clicks'); return oBar.apply(KM, arguments); };
+  if (oCG) KM.curveGraph = function(svg){ mark(svg, 'tree', 'move + snap'); return oCG.apply(KM, arguments); };
+  if (oBadge) KM.slowmoBadge = function(node){ mark(node, 'tree', 'blip'); return oBadge.apply(KM, arguments); };
+  // at publish: every tuned cue takes a chord tone of the bed at its time, in its register
+  KM.publish = function(extra){ var r = oPublish(extra), C = window.CUES, bd = C && C.bed;
+    if (bd && bd.chords) { var bar = 240 / bd.bpm, org = bd.origin || 0, RG = { hi: [79, 81, 92], blo: [67, 81, 79], mid: [69, 76, 81], low: [57, 62, 69] };
+      PEND.forEach(function(c){ var ch = bd.chords[((Math.floor((c.t - org) / bar) % bd.chords.length) + bd.chords.length) % bd.chords.length], rg = RG[c._reg], ns = [];
+        ch.forEach(function(m){ for (var q = m - 48; q <= rg[2]; q += 12) if (q >= rg[0] && ns.indexOf(q) < 0) ns.push(q); }); ns.sort(function(a, b){ return a - b; });
+        var note = ns.length ? ns[c._deg % ns.length] : rg[1]; c.p = note - rg[1]; delete c._reg; delete c._deg; }); }
+    window.ELEMENT_SOUND = { marked: REG.length }; return r; };
+  KM.sfx = sfx; KM.sfxRun = sfxRun; KM.mark = mark; KM.enter = enter; KM.leave = leave; KM.VARIANTS = VARIANTS; KM.variant = variant; KM.cascade = cascade; KM.el = el; KM.sizeOf = sizeOf;
+})(KM);
+/*kitsfx:end*/
+/*kithook:begin*/
+// ---- @webin20sec hook kit (scripts/explainer/kithook.js; premium program, 24 Nov 2026) ----
+// Why: showreel-45-homebar (black look) lost 64% of viewers in 3 s and held 36%; the top web reels (numbers 165K, list 10K, popup 6.2K)
+// hold because the bug HAPPENS in the first half second, happens again before 2 s, is named on the spot by a short reaction word, and is
+// then measured by a big number that takes the hook's place. This kit makes that the default (rules-web.md rule 20):
+//   KM.black()                      the black look (rule 19) as one call: near-black ink, no blooms, neutral surfaces, one accent
+//   KM.bugs([t1, t2, ...], o)       declares when the bug happens; the first must be at or before 0.6 s, the second before 2.0 s
+//                                   (window.HOOK for the preflight); each gets a low hit so the ear catches it too
+//   KM.react(el, t, t0, o)          a short reaction word ("gone!", "again?!") that pops in at the place of the bug, tilted, in the bug
+//                                   colour, and leaves by itself (o.hold, default 0.85 s)
+//   KM.meter(el, t, items)          the measurement that replaces the hook: [{ label, at: [times], tone: 'bad' | 'good' | null }];
+//                                   each number steps on its event with a small pop, never counts past it
+//   KM.away(el, t, t0, o)           0..1..0 envelope for "the thing goes wrong and comes back" (out fast, held, back), for transforms
+// Inlined after the kitsfx block between the kithook markers (scripts/channel3/kit-inline.mjs); scenes without the markers are untouched.
+(function(KM){
+  var P = KM.P, E = KM.ease, cl = KM.cl, mix = KM.mix;
+  KM.black = function(o){ o = o || {}; KM.VIVID.s = 0;
+    KM.WORLDS.black = { d: { warm: '#ff5f6d', cool: '#5fd8c8' }, c: { ink: '#060608', dim: '#c9c5bd', acc: o.acc || '#ffc247', red: '#ff5f6d', ctl: '#34302a', raise: '#2c2822', skel: '#1f1d19', pg: '#141416', card: '#2a2418', on: '#1d1102' },
+      v: { glass: '#17171b', frost: '#17171b', glow: 'rgba(255,194,71,.0)', soft: 'rgba(255,194,71,.1)', ring: 'rgba(255,194,71,.55)' }, blooms: [] };
+    return KM.theme('dark', 'black'); };
+  KM.bugs = function(times, o){ o = o || {}; times = times.slice().sort(function(a, b){ return a - b; });
+    window.HOOK = { first: times[0], second: times[1] == null ? null : times[1], ok: times[0] <= .6 && times[1] != null && times[1] <= 2 };
+    times.forEach(function(t, i){ KM.cue({ t: t + (o.lag || .1), k: 'hit', g: (o.g || .34) * Math.pow(.85, i), p: -.5 - .1 * i }); });
+    return times; };
+  KM.away = function(t, t0, o){ o = o || {}; var out = o.out || .28, hold = o.hold || .55, back = o.back || .4;
+    return E.out3(P(t, t0, t0 + out)) * (1 - E.inOut3(P(t, t0 + out + hold, t0 + out + hold + back))); };
+  KM.react = function(el, t, t0, o){ o = o || {}; var hold = o.hold || .85, k = P(t, t0, t0 + .22), g = P(t, t0 + hold, t0 + hold + .2), e = E.back(k, 2.2);
+    el.style.opacity = (cl(k * 4) * (1 - g)).toFixed(3);
+    el.style.transform = 'rotate(' + (o.rot == null ? -7 : o.rot) + 'deg) scale(' + mix(.5, 1, e).toFixed(4) + ') translateY(' + (-10 * g).toFixed(2) + 'px)'; };
+  KM.meter = function(el, t, items){ var html = '';
+    items.forEach(function(it){ var n = (it.from || 0), last = -9; it.at.forEach(function(x){ if (t >= x) { n += (it.step == null ? 1 : it.step); last = x; } });
+      var pop = 1 + .22 * (1 - E.out3(P(t, last, last + .3)));
+      html += '<div class="km-m' + (it.tone ? ' km-' + it.tone : '') + '"><small>' + it.label + '</small><b style="transform:scale(' + pop.toFixed(3) + ')">' + n + (it.unit || '') + '</b></div>'; });
+    if (el.__km !== html) { el.innerHTML = html; el.__km = html; } };
+})(KM);
+/*kithook:end*/
+/*kitref:begin*/
+// ---- Reference pieces kit (scripts/explainer/kitref.js; owner yes 28 Nov 2026, R-ref 28 Nov in design/references.md "action count") ----
+// Shared opt-in pieces for the web kit (KM), the 2.5D tech kit (KMAP) and Turns Out scenes: they need neither, but join KM / KMAP when present
+// (KM.numberFill ..., KMAP.numberFill ...). Every piece is a pure function of t (seekable): no Math.random (a seeded generator only), no timers.
+//   KREF.numberFill(host, o) -> { draw(t), cues, el, at(t) }   NUMBER-TO-PICTURE: a big number becomes many small things filling in.
+//       o.count (the number, default 1000), o.shape 'grid' | 'dots' | 'pins' | 'bars', o.t0, o.d (default 1.6 s), o.color, o.x, o.y, o.w, o.h
+//       (px of the picture box inside host), o.ticks (sound groups, default 10), o.unit ('' | ' %' ...), o.label (an element that shows the
+//       count, ticking with the fill; optional), o.seed. At most 360 small things are drawn; each stands for count / n of the number.
+//       cues = [{ t, k: 'tick', g, p }] one light tick per group (also pushed to KM.cue when the web kit is there).
+//   KREF.keyword(el, words, o) -> { draw(t), width }   KEYWORD JUMP: the word-by-word headline; word o.key (index) lands at 2-3x size (o.scale,
+//       default 2.2) or an accent style (o.accent: { weight, italic, color }, scale 1) with a small overshoot; the others stay put (the
+//       key's box is reserved at its final size). o.t0 first word time, o.gap per word, o.keyAt (default: its word time), o.size (font px of the
+//       others), o.maxW (default 484 of a 540 frame, i.e. 1080 wide with 28 px margins) : the key's scale is cut so it never runs past maxW.
+//   KREF.handoff(a, b, t, t0, o) -> k 0..1   BLUR HAND-OFF: card A blurs and dims (brightness down + blur, saturation kept, never grey) while
+//       card B sharpens and lifts, o.d (default .5 s), no camera move. o.mode 'swap' (default: B enters, A leaves) or 'focus' (both stay on
+//       screen: A lit -> dimmed, B dimmed -> lit; the web "focus hand-off"). o.blur px (default 9), o.dim brightness left (default .5).
+//   KREF.liveScreen(host, o) -> { draw(t), cues, el, end, at(t) }   LIVE SCREEN (owner yes 29 Nov 2026): a small UI card that works by itself:
+//       a prompt types letter by letter (soft cursor), rows/tiles fill in one by one, a badge counts up, it ends on a button that turns to a check.
+//       Every change is a fade of 0.15 s or more (4+ frames at 30 fps; letters 0.08 s): nothing pops in one frame, nothing is a hard on/off blink
+//       (FLICKER-safe, the 3D v7 lesson). o.x, o.y, o.w (default 440), o.t0 (card in), o.title (small header), o.lines (array of prompt lines, typed
+//       one after the other), o.cps (letters a second, default 26), o.rows [{ t: 'Row title', s: 'small text', b: 'badge' }] (default 4 rows),
+//       o.rowGap (s between rows, default .34), o.count (the badge counter ends here, default rows.length; o.countLabel e.g. 'found'), o.button
+//       (text, default 'Done'), o.colors { bg, card, line, text, muted, accent, ink }, o.font, o.tick (false = no sound cues; default writes them).
+//       cues = [{ t, k: 'tick', g, p, x }]: one per 3 letters, one per row, one for the counter's last step, one for the button, one for the check
+//       (also pushed to KM.cue when the web kit is there; the 2.5D kit scene passes them on with KMAP / its own cue list). end = time the check lands.
+//       USE IT FOR ANY SCREEN ON SHOW in web and 2.5D tech builds: build it once, call h.draw(t) from seek(t), keep the card inside the beat that talks about it.
+//   KREF.tick(t, o) -> cue   TICK CUE (one line): a high tick for any small UI change (chip, row, toggle, pip): KREF.tick(1.8) or
+//       KREF.tick(1.8, { p: 3, x: 270, g: 1 }). o.g gain multiplier (default 1; base .17 = about 5 dB over the bed after the detail bus), o.p pitch
+//       steps (0-7 stays high, around 2.4-3.6 kHz), o.x stereo position (0-540). Pushes to KM.cue (web) or KMAP.cue (2.5D) when present and always
+//       returns the cue, so a scene with its own cue list can do CUES.push(KREF.tick(t)). Two ticks closer than 60 ms merge on the sound bus.
+// Inlined into a scene between the kitref markers (scripts/channel3/kit-inline.mjs); a scene without the markers is unchanged.
+var KREF = (function(){
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); },
+      out3 = function(k){ return 1 - Math.pow(1 - k, 3); }, inOut = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; },
+      back = function(k, s){ s = s == null ? 1.7 : s; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); },
+      fill = function(k){ return k < .15 ? k * k / .3 : .075 + (k - .15) * .925 / .85 > 1 ? 1 : .075 + (k - .15) * .925 / .85; };   // starts gently, then even: ticks are evenly spaced
+  function rng(seed){ var s = (seed || 1) >>> 0; return function(){ s = (s + 0x6D2B79F5) >>> 0; var z = s; z = Math.imul(z ^ z >>> 15, z | 1); z ^= z + Math.imul(z ^ z >>> 7, z | 61); return ((z ^ z >>> 14) >>> 0) / 4294967296; }; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function numberFill(host, o){ o = o || {}; var count = o.count == null ? 1000 : o.count, shape = o.shape || 'grid', t0 = o.t0 || 0, d = o.d || 1.6, col = o.color || '#7aa2ff',
+      W = o.w || 440, H = o.h || 360, G = Math.max(1, o.ticks || 10), unit = o.unit || '', R = rng(o.seed || 7), n, pos = [], i;
+    var box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-key', 'numberfill');
+    box.style.cssText = 'position:absolute;left:' + (o.x || 50) + 'px;top:' + (o.y || 300) + 'px;width:' + W + 'px;height:' + H + 'px;pointer-events:none';
+    if (shape === 'bars') { n = Math.min(24, Math.max(6, Math.round(Math.sqrt(count)))); var bw = W / n;
+      for (i = 0; i < n; i++) pos.push({ x: i * bw + bw * .12, y: 0, w: bw * .76, h: H * (.3 + .7 * (i + 1) / n * (.88 + .12 * R())), bar: 1 }); }
+    else if (shape === 'dots' || shape === 'pins') { n = Math.min(360, Math.max(24, Math.round(count / 3))); var rad = Math.min(W, H) / 2, sz = Math.max(6, Math.min(18, rad * 1.5 / Math.sqrt(n) * 1.15));
+      for (i = 0; i < n; i++) { var r = rad * Math.sqrt((i + .5) / n), a = i * 2.39996323; pos.push({ x: W / 2 + r * Math.cos(a) - sz / 2, y: H / 2 + r * Math.sin(a) * (shape === 'pins' ? .86 : 1) - sz / 2, w: sz, h: sz, pin: shape === 'pins' }); } }
+    else { var cols = Math.max(4, Math.round(Math.sqrt(Math.min(count, 360) * W / H))), rows = Math.ceil(Math.min(count, 360) / cols); n = Math.min(count, 360); var cw = W / cols, ch = H / rows, g = Math.max(2, Math.min(cw, ch) * .14);
+      for (i = 0; i < n; i++) pos.push({ x: (i % cols) * cw + g / 2, y: Math.floor(i / cols) * ch + g / 2, w: cw - g, h: ch - g, tile: 1 }); }
+    // the order things fill in: a seeded shuffle blended with the natural order, so it reads as a wave with some life (same every time)
+    var order = pos.map(function(_, j){ return { j: j, k: j / pos.length + (R() - .5) * .22 }; }).sort(function(a, b){ return a.k - b.k; }).map(function(e){ return e.j; }), rank = [];
+    order.forEach(function(j, r){ rank[j] = r; });
+    var els = pos.map(function(p, j){ var e = document.createElement('div'), rd = p.tile ? Math.min(p.w, p.h) * .22 : p.bar ? 4 : p.w;
+      e.style.cssText = 'position:absolute;left:' + p.x.toFixed(1) + 'px;' + (p.bar ? 'bottom:0;' : 'top:' + p.y.toFixed(1) + 'px;') + 'width:' + p.w.toFixed(1) + 'px;height:' + p.h.toFixed(1) + 'px;background:' + col + ';border-radius:' +
+        (p.pin ? '50% 50% 50% 0' : rd.toFixed(1) + 'px') + ';opacity:0;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 3px 8px rgba(0,0,0,.3);' + (p.bar ? 'transform-origin:50% 100%;' : '') + (p.pin ? 'rotate:-45deg;' : '');
+      box.appendChild(e); return e; });
+    host.appendChild(box);
+    function level(t){ return fill(P(t, t0, t0 + d)); }   // 0..1 of the fill
+    var cues = []; (function(){ for (var q = 1; q <= G; q++) { var lo = 0, hi = 1; for (var s = 0; s < 24; s++) { var m = (lo + hi) / 2; if (fill(m) < q / G) lo = m; else hi = m; }
+      cues.push({ t: t0 + d * hi, k: 'tick', g: .06 + .05 * q / G, p: q % 8 * 2 }); } })();
+    if (typeof KM !== 'undefined' && KM && KM.cue) cues.forEach(function(c){ KM.cue(c); });
+    function at(t){ return count * level(t); }
+    function draw(t){ var L = level(t) * n, v = Math.round(at(t));
+      box.style.opacity = P(t, t0 - .15, t0) .toFixed(3);
+      for (var j = 0; j < els.length; j++) { var k = cl(L - rank[j]) ; var kk = out3(k), p = pos[j];   // each thing lands over about one step of the fill
+        els[j].style.opacity = Math.min(1, kk * 1.6).toFixed(3);
+        els[j].style.transform = p.bar ? 'scaleY(' + (kk * (1 + .04 * Math.sin(k * Math.PI))).toFixed(4) + ')' : 'scale(' + (.4 + .6 * back(k, 2.2)).toFixed(3) + ')'; }
+      if (o.label) o.label.textContent = fmt(v) + unit; return v; }
+    return { draw: draw, cues: cues, el: box, at: at };
+  }
+  function keyword(el, words, o){ o = o || {}; var key = o.key == null ? words.length - 1 : o.key, t0 = o.t0 || 0, gap = o.gap == null ? .22 : o.gap, size = o.size || 44, maxW = o.maxW || 484,
+      scale = o.accent ? 1 : (o.scale || 2.2), ac = o.accent || null, ws = [], keyBox, i;
+    el.style.cssText += ';display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:' + (size * .28).toFixed(1) + 'px;max-width:' + maxW + 'px;line-height:1.05;font-size:' + size + 'px';
+    el.innerHTML = '';
+    words.forEach(function(w, j){ var s = document.createElement('span'); s.textContent = w; s.style.cssText = 'display:inline-block;white-space:nowrap;opacity:0;will-change:transform'; el.appendChild(s); ws.push(s); });
+    keyBox = ws[key];
+    // measure the key at its final look (size and style) and cut the scale so it fits the frame width with the margins
+    if (ac) { if (ac.weight) keyBox.style.fontWeight = ac.weight; if (ac.italic) keyBox.style.fontStyle = 'italic'; if (ac.color) keyBox.style.color = ac.color; }
+    keyBox.style.fontSize = (size * scale).toFixed(1) + 'px'; var w1 = keyBox.getBoundingClientRect().width;
+    if (w1 > maxW) { scale = Math.max(1, scale * maxW / w1); keyBox.style.fontSize = (size * scale).toFixed(1) + 'px'; }
+    var keyAt = o.keyAt == null ? t0 + key * gap : o.keyAt, rest = scale > 1 ? 1 / scale : 1;
+    function draw(t){ for (var j = 0; j < ws.length; j++) { var tj = j === key ? keyAt : t0 + j * gap, k = P(t, tj, tj + .2);
+        if (j !== key) { ws[j].style.opacity = out3(k).toFixed(3); ws[j].style.transform = 'translateY(' + ((1 - out3(k)) * 10).toFixed(2) + 'px)'; continue; }
+        var kk = P(t, tj, tj + .34), s = scale > 1 ? rest + (1 - rest) * back(kk, 2.4) : .86 + .14 * back(kk, 3);   // from the others' size up, one small overshoot, settles at 1
+        ws[j].style.opacity = out3(P(t, tj, tj + .12)).toFixed(3); ws[j].style.transform = 'translateY(' + ((1 - out3(kk)) * 8).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')'; ws[j].style.transformOrigin = '50% 78%'; } }
+    return { draw: draw, scale: scale, width: keyBox.getBoundingClientRect().width };
+  }
+  function handoff(a, b, t, t0, o){ o = o || {}; var d = o.d || .5, k = inOut(P(t, t0, t0 + d)), bl = o.blur == null ? 9 : o.blur, dim = o.dim == null ? .5 : o.dim, focus = o.mode === 'focus',
+      sat = function(x){ return ' saturate(' + (1 + .08 * x).toFixed(3) + ')'; };   // saturation kept (a touch up while dim), never a grey fade
+    a.style.filter = 'blur(' + (bl * k).toFixed(2) + 'px) brightness(' + (1 - (1 - dim) * k).toFixed(3) + ')' + sat(k);
+    a.style.transform = 'scale(' + (1 - .03 * k).toFixed(4) + ')'; a.style.opacity = focus ? '1' : (1 - P(k, .55, 1)).toFixed(3);
+    var kb = 1 - k; b.style.filter = 'blur(' + (bl * kb).toFixed(2) + 'px) brightness(' + (1 - (1 - dim) * kb).toFixed(3) + ')' + sat(kb);
+    b.style.transform = 'translateY(' + (kb * 14).toFixed(2) + 'px) scale(' + (1 - .035 * kb).toFixed(4) + ')'; b.style.opacity = focus ? '1' : P(k, 0, .45).toFixed(3);
+    return k;
+  }
+  function tick(t, o){ o = o || {}; var c = { t: t, k: 'tick', g: .17 * (o.g == null ? 1 : o.g), p: o.p == null ? (Math.round(t * 10) % 4) * 1.5 : o.p };
+    if (o.x != null) c.x = o.x;
+    var K = (typeof KM !== 'undefined' && KM && KM.cue) ? KM : (typeof KMAP !== 'undefined' && KMAP && KMAP.cue) ? KMAP : null; if (K) K.cue(c); return c; }
+  function liveScreen(host, o){ o = o || {}; var C = o.colors || {}, col = { bg: C.bg || '#12151d', card: C.card || '#1b2030', line: C.line || 'rgba(255,255,255,.09)', text: C.text || '#f2f5ff', muted: C.muted || '#8a93ad', accent: C.accent || '#7ee0b0', ink: C.ink || '#08130d' },
+      W = o.w || 440, t0 = o.t0 || 0, FD = .16, lines = o.lines || ['Find a quiet cafe near me'], cps = o.cps || 26, gap = o.rowGap == null ? .34 : o.rowGap, font = o.font || 'system-ui,sans-serif',
+      rows = o.rows || [{ t: 'Blue Door', s: '4 min walk', b: '4.8' }, { t: 'Paper Moon', s: '7 min walk', b: '4.7' }, { t: 'Hush', s: '9 min walk', b: '4.6' }, { t: 'Oak & Bean', s: '12 min walk', b: '4.5' }],
+      cnt = o.count == null ? rows.length : o.count, btn = o.button || 'Done', sound = o.tick !== false, cues = [], i, j;
+    var el = document.createElement('div'); el.setAttribute('aria-hidden', 'true'); el.setAttribute('data-key', 'livescreen');
+    el.style.cssText = 'position:absolute;left:' + (o.x == null ? 50 : o.x) + 'px;top:' + (o.y == null ? 220 : o.y) + 'px;width:' + W + 'px;box-sizing:border-box;padding:18px;border-radius:26px;background:' + col.bg + ';border:1px solid ' + col.line +
+      ';box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:' + font + ';color:' + col.text + ';opacity:0';
+    var head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font:700 14px/1 ' + font + ';color:' + col.muted + ';letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px';
+    var ttl = document.createElement('span'); ttl.textContent = o.title || 'Search'; var badge = document.createElement('span'); badge.style.cssText = 'padding:5px 10px;border-radius:99px;background:' + col.card + ';color:' + col.accent + ';font-weight:800';
+    head.appendChild(ttl); head.appendChild(badge); el.appendChild(head);
+    var field = document.createElement('div'); field.style.cssText = 'min-height:' + (22 * lines.length + 26) + 'px;padding:13px 14px;border-radius:16px;background:' + col.card + ';border:1px solid ' + col.line + ';font:600 21px/22px ' + font + ';margin-bottom:12px';
+    var chars = [], T = o.tStart == null ? t0 + FD + .25 : o.tStart, ct = T, pos = [];   // letter i shows at pos[i]
+    lines.forEach(function(ln, li){ var d = document.createElement('div'); d.style.cssText = 'min-height:22px;white-space:pre-wrap';
+      for (j = 0; j < ln.length; j++) { var sp = document.createElement('span'); sp.textContent = ln[j]; sp.style.cssText = 'opacity:0;white-space:pre-wrap'; d.appendChild(sp); chars.push(sp); pos.push(ct); ct += 1 / cps; }
+      field.appendChild(d); ct += .12; });
+    var cur = document.createElement('span'); cur.style.cssText = 'position:absolute;width:2px;height:22px;background:' + col.accent + ';border-radius:1px;opacity:0'; field.style.position = 'relative'; field.appendChild(cur);
+    el.appendChild(field);
+    var tEnd = ct;   // typing done
+    var rowEls = rows.map(function(r){ var d = document.createElement('div'); d.style.cssText = 'display:flex;align-items:center;gap:12px;padding:11px 12px;margin-bottom:8px;border-radius:16px;background:' + col.card + ';border:1px solid ' + col.line + ';opacity:0;will-change:transform,opacity';
+      var dot = document.createElement('div'); dot.style.cssText = 'width:36px;height:36px;border-radius:11px;background:' + col.accent + ';opacity:.85;flex:none';
+      var tx = document.createElement('div'); tx.style.cssText = 'flex:1;min-width:0'; tx.innerHTML = '<div style="font:800 20px/1.15 ' + font + '">' + r.t + '</div><div style="font:600 14px/1.3 ' + font + ';color:' + col.muted + '">' + (r.s || '') + '</div>';
+      var b = document.createElement('div'); b.textContent = r.b || ''; b.style.cssText = 'font:800 17px/1 ' + font + ';color:' + col.accent; d.appendChild(dot); d.appendChild(tx); d.appendChild(b); el.appendChild(d); return d; });
+    var bt = document.createElement('div'); bt.style.cssText = 'position:relative;height:52px;margin-top:6px;border-radius:16px;background:' + col.accent + ';color:' + col.ink + ';font:800 20px/52px ' + font + ';text-align:center;opacity:0;will-change:transform,opacity';
+    var b1 = document.createElement('span'); b1.textContent = btn; b1.style.cssText = 'position:absolute;inset:0'; var b2 = document.createElement('span'); b2.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26" style="vertical-align:-6px"><path d="M5 13.5l5 5 11-12" fill="none" stroke="' + col.ink + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; b2.style.cssText = 'position:absolute;inset:0;opacity:0';
+    bt.appendChild(b1); bt.appendChild(b2); el.appendChild(bt); host.appendChild(el);
+    // positions of the letters for the caret: measured once (layout only, no time)
+    var tRows = tEnd + .3, tBtn = tRows + rows.length * gap + .15, tChk = tBtn + .9, tCnt1 = tRows + (rows.length - 1) * gap + FD;
+    el.style.opacity = '1'; var caret = chars.map(function(c){ var f = field.getBoundingClientRect(), r = c.getBoundingClientRect(); return { x: r.right - f.left, y: r.top - f.top }; }); el.style.opacity = '0';
+    var c0 = { x: 14, y: 13 }; if (!chars.length) caret = [];
+    function mk(tt, g, p){ if (!sound) return; var c = tick(tt, { g: g, p: p, x: cl((o.x == null ? 50 : o.x) + W / 2, 30, 510) }); cues.push(c); }
+    for (i = 0; i < chars.length; i += 3) mk(pos[i], .8, (i / 3 % 3) * 1.5);
+    rows.forEach(function(r, k){ mk(tRows + k * gap, 1.1, 2 + k % 4); }); mk(tBtn, 1, 4); mk(tChk, 1.25, 7);
+    function draw(t){ var a = P(t, t0, t0 + FD); el.style.opacity = out3(a).toFixed(3); el.style.transform = 'translateY(' + ((1 - out3(a)) * 14).toFixed(2) + 'px) scale(' + (.97 + .03 * out3(a)).toFixed(4) + ')';
+      var shown = 0; for (i = 0; i < chars.length; i++) { var k = P(t, pos[i], pos[i] + .08); chars[i].style.opacity = k.toFixed(3); if (k > 0) shown = i + 1; }
+      var cp = shown ? caret[shown - 1] : c0; cur.style.left = (cp.x + 2).toFixed(1) + 'px'; cur.style.top = (cp.y + 0).toFixed(1) + 'px';
+      var typing = t > T - .1 && t < tRows + .1, blink = .5 + .5 * Math.cos(t * 7.5);   // smooth blink, never a hard on/off
+      cur.style.opacity = (P(t, T - .1, T + .1) * (1 - P(t, tEnd + .1, tRows + .1)) * (typing && t < tEnd ? 1 : .35 + .65 * blink)).toFixed(3);
+      var n = 0; rowEls.forEach(function(d, q){ var s = tRows + q * gap, kk = P(t, s, s + FD + .06), e = out3(kk); d.style.opacity = Math.min(1, e * 1.5).toFixed(3); d.style.transform = 'translateY(' + ((1 - e) * 16).toFixed(2) + 'px) scale(' + (.96 + .04 * back(kk, 1.6)).toFixed(4) + ')'; if (kk > 0) n = q + 1; });
+      var cn = Math.round(cnt * out3(P(t, tRows, tCnt1))); badge.textContent = (o.countLabel ? cn + ' ' + o.countLabel : String(cn)); badge.style.opacity = (.35 + .65 * P(t, tRows - .1, tRows + .1)).toFixed(3);
+      var kb = P(t, tBtn, tBtn + FD + .04); bt.style.opacity = out3(kb).toFixed(3); var ck = inOut(P(t, tChk, tChk + .16)), press = Math.sin(P(t, tChk - .08, tChk + .14) * Math.PI);
+      bt.style.transform = 'translateY(' + ((1 - out3(kb)) * 10).toFixed(2) + 'px) scale(' + (1 - .035 * press).toFixed(4) + ')'; b1.style.opacity = (1 - ck).toFixed(3); b2.style.opacity = ck.toFixed(3); return n; }
+    return { draw: draw, cues: cues, el: el, end: tChk + .16, at: function(t){ return t; } };
+  }
+  var api = { numberFill: numberFill, keyword: keyword, handoff: handoff, liveScreen: liveScreen, tick: tick };
+  if (typeof KM !== 'undefined' && KM) { KM.numberFill = numberFill; KM.keyword = keyword; KM.handoff = handoff; KM.liveScreen = liveScreen; KM.tick = tick; }
+  if (typeof KMAP !== 'undefined' && KMAP) { KMAP.numberFill = numberFill; KMAP.keyword = keyword; KMAP.handoff = handoff; KMAP.liveScreen = liveScreen; KMAP.tick = tick; }
+  return api;
+})();
+/*kitref:end*/
+
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ffc247' });   // the black look (rules-web.md rule 19), an amber accent: red = broken, green = fixed
+  var TEXT = "Why do phone forms fight you? Tiny attributes fix them. Names get capitalized: autocapitalize none. Codes get squiggles: spellcheck false. Enter says return: enterkeyhint search. SMS codes by hand: one time code. Photos shove buttons: aspect ratio. Save this list.", DUR = 18.6, HOOK_N = 6;
+  var V, PH, A = {}, CAM, T = {}, TB = [], EL = {}, ST = [], LR = [], IMH = 84;
+  var ITEMS = [
+    { prob: 'Username turns into “Alex”', fix: 'autocapitalize="none"', head: 'autocapitalize', code: '<input autocapitalize="none">', per: 1.5, word: 'autocapitalize' },
+    { prob: 'A red squiggle under a code', fix: 'spellcheck="false"', head: 'spellcheck', code: '<input spellcheck="false">', per: 1.4, word: 'spellcheck' },
+    { prob: 'The enter key says “return”', fix: 'enterkeyhint="search"', head: 'enterkeyhint', code: '<input enterkeyhint="search">', per: 1.4, word: 'enterkeyhint' },
+    { prob: 'You copy the SMS code by hand', fix: 'autocomplete="one-time-code"', head: 'one-time-code', code: '<input autocomplete="one-time-code">', per: 2.0, word: 'one' },
+    { prob: 'A photo shoves the button', fix: 'aspect-ratio: 16 / 9', head: 'aspect-ratio', code: 'img { aspect-ratio: 16 / 9 }', per: 1.0, word: 'aspect' } ];
+  var OTP = ['4', '8', '2', '9', '1', '3'];
+  function mkEl(tag, cls, parent, css){ var e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (parent) parent.appendChild(e); return e; }
+  function bump(x){ return x < 0 || x > .4 ? 0 : x < .1 ? x / .1 : 1 - (x - .1) / .3; }
+  function vis(e, k, blur){ e.style.opacity = k.toFixed(3); e.style.filter = k < .999 ? 'blur(' + ((blur || 6) * (1 - k)).toFixed(2) + 'px)' : 'none'; e.style.visibility = k < .004 ? 'hidden' : 'visible'; }
+  function toast(el, t0, a, b, txt, ok){ var k = E.out3(P(t0, a, a + .14)) * (1 - E.out3(P(t0, b, b + .1))); el.style.opacity = k.toFixed(3); el.style.transform = 'translateY(' + (8 * (1 - E.out3(P(t0, a, a + .2)))).toFixed(2) + 'px)'; el.className = 'ts ' + (ok ? 'ok' : 'bad'); if (el.__v !== txt) { el.textContent = txt; el.__v = txt; } }
+  function setT(el, s){ if (el.__v !== s) { el.innerHTML = s; el.__v = s; } }
+  function setX(el, s){ if (el.__v !== s) { el.textContent = s; el.__v = s; } }
+  function addKb(parent, top){ var kb = mkEl('div', 'kb', parent, 'top:' + top + 'px;height:100px'); for (var r = 0; r < 2; r++) for (var q = 0; q < (r ? 9 : 10); q++) mkEl('div', 'keyr', kb, 'left:' + (6 + (r ? 20 : 0) + q * 38) + 'px;top:' + (8 + r * 44) + 'px;width:32px;height:36px'); return kb; }
+  function measure(){ var h = mkEl('div', '', $('sp'), 'position:absolute;left:0;top:0;visibility:hidden;width:200px'), im = mkEl('div', 'im fx', h, 'position:relative'); IMH = Math.round(im.getBoundingClientRect().height); h.parentNode.removeChild(h); }
+  function anchors(words){
+    V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR); $('sp').innerHTML = ''; EL = {}; ST = []; LR = [];
+    var S = V.starts(), W = V.words, at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
+    A.hookIn = (W[HOOK_N - 1] ? W[HOOK_N - 1].s - V.lead : 1.2) + .3; A.leave = Math.max(S[1] - .1, A.hookIn + .45);
+    A.is = [S[2], S[3], S[4], S[5], S[6]]; A.ie = [S[3], S[4], S[5], S[6], S[7] != null ? S[7] : S[6] + 2.8]; A.rep = A.ie[4];
+    A.f = ITEMS.map(function(it, k){ return Math.min(at(it.word, 1, A.is[k] + .9), A.ie[k] - .6); }); A.end = V.end;
+    CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
+    TB = KM.bugs([.15, 1.25], { g: .5 });
+    window.COVER = +(Math.min(TB[1] + .3, A.leave - .02)).toFixed(2);
+    measure();
+    // the recurring card
+    EL.pr = mkEl('div', 'pool', $('sp'), 'background:radial-gradient(closest-side,rgba(255,60,80,.85),rgba(255,60,80,.28) 55%,rgba(255,60,80,0) 100%)');
+    EL.pg = mkEl('div', 'pool', $('sp'), 'background:radial-gradient(closest-side,rgba(40,220,160,.85),rgba(40,220,160,.3) 55%,rgba(40,220,160,0) 100%)');
+    EL.card = mkEl('div', '', $('sp')); EL.card.id = 'card'; EL.ct = mkEl('div', '', EL.card); EL.ct.id = 'ct'; EL.ct.textContent = 'YOUR FORM'; EL.cs = mkEl('div', '', EL.card); EL.cs.id = 'cs'; EL.cb = mkEl('div', '', EL.card); EL.cb.id = 'cb';
+    EL.list = mkEl('div', 'st', EL.cb, 'opacity:1');
+    ITEMS.forEach(function(it, k){ var r = mkEl('div', 'lr', EL.list, 'top:' + (6 + k * 62) + 'px'); r.ic = mkEl('div', 'ic', r); r.p = mkEl('div', 'p', r); r.q = mkEl('div', 'q', r); r.p.textContent = it.prob; r.q.textContent = it.fix; LR.push(r); });
+    // stage 1: username
+    var s1 = mkEl('div', 'st', EL.cb); mkEl('div', 'lab', s1, 'top:22px').textContent = 'USERNAME'; s1.f = mkEl('div', 'fld', s1, 'top:46px'); addKb(s1, 216); s1.tx = mkEl('div', 'tx', s1.f); s1.ts = mkEl('div', 'ts', s1, 'top:136px'); ST.push(s1);
+    // stage 2: spellcheck
+    var s2 = mkEl('div', 'st', EL.cb); mkEl('div', 'lab', s2, 'top:22px').textContent = 'PROMO CODE'; s2.f = mkEl('div', 'fld', s2, 'top:46px'); addKb(s2, 216); s2.tx = mkEl('div', 'tx mo', s2.f); s2.bb = mkEl('div', 'bub2 bad', s2, 'left:196px;top:2px'); s2.bb.textContent = 'Did you mean “six”?'; s2.ts = mkEl('div', 'ts', s2, 'top:136px'); ST.push(s2);
+    // stage 3: enter key
+    var s3 = mkEl('div', 'st', EL.cb); mkEl('div', 'lab', s3, 'top:22px').textContent = 'SEARCH'; s3.f = mkEl('div', 'fld', s3, 'top:46px'); s3.tx = mkEl('div', 'tx', s3.f); s3.ts = mkEl('div', 'ts', s3, 'top:114px');
+    s3.kb = mkEl('div', 'kb', s3, 'top:176px;height:150px'); mkEl('div', 'keyr', s3.kb, 'left:10px;width:80px').textContent = ''; s3.k1 = mkEl('div', 'key', s3.kb, 'left:10px;width:84px;top:84px'); s3.k1.textContent = '123'; s3.k2 = mkEl('div', 'key', s3.kb, 'left:102px;width:162px;top:84px'); s3.k2.textContent = 'space'; s3.k3 = mkEl('div', 'key', s3.kb, 'left:272px;width:108px;top:84px'); ST.push(s3);
+    // stage 4: one-time code
+    var s4 = mkEl('div', 'st', EL.cb); s4.ob = OTP.map(function(d, j){ var b = mkEl('div', 'otp', s4, 'left:' + (28 + j * 68) + 'px'); return b; }); addKb(s4, 226); s4.ts = mkEl('div', 'ts', s4, 'top:106px'); s4.hint = mkEl('div', 'bub2 bad', s4, 'left:28px;top:110px;height:44px;line-height:44px;font-size:17px'); s4.chip = mkEl('div', 'bub2 ok', s4, 'left:28px;top:162px;height:50px;line-height:50px;font-size:18px'); s4.chip.innerHTML = 'From Messages · <b style="font-family:var(--m);font-weight:500">482 913</b>'; ST.push(s4);
+    // stage 5: photo
+    var s5 = mkEl('div', 'st', EL.cb); mkEl('div', 'lab', s5, 'top:14px').textContent = 'TRIP TO LISBON'; s5.im = mkEl('div', 'im', s5, 'left:28px;top:40px'); s5.bt = mkEl('div', 'bt', s5, 'left:28px;top:150px;height:40px;line-height:40px;font-size:18px;border-radius:20px'); s5.bt.textContent = 'Read more'; s5.ts = mkEl('div', 'ts', s5, 'top:226px'); ST.push(s5);
+    // top zone: pill and headline
+    A.pn = $('pn'); A.pn2 = $('pn2'); setT($('pd'), '<i></i><i></i><i></i><i></i><i></i>');
+    EL.rx = [$('rx1'), $('rx2')];
+    // sound: gains written for effects at about the voice level (lab gap 3): typing ticks, toasts, the fixes (a pop, a chord and ticks), the pill
+    [.2, .6, 1.0, 1.4].forEach(function(x, q){ KREF.tick(x + .02, { g: 2.2, p: 2 + q }); });
+    ITEMS.forEach(function(it, k){
+      var u = A.is[k]; KREF.tick(u + .02, { g: 2.2, p: 9 }); KM.cue({ t: u + .05, k: 'whoosh', d: .3, g: .22 });
+      for (var q = 0; q < 14; q++) { var tt = u + .15 + q * .17; if (tt < A.ie[k] - .1) KREF.tick(tt, { g: 1.3, p: tt < A.f[k] ? 2 + q % 3 : 10 + q % 3 }); }
+      KM.cue({ t: A.f[k], k: 'pop', g: .7, p: 4 + k }); KM.cue({ t: A.f[k] + .12, k: 'resolve', g: .6, x: 255, r: .3, notes: [57 + k * 2, 64 + k * 2, 69 + k * 2, 76 + k * 2] }); [.1, .2, .3].forEach(function(d, q){ KREF.tick(A.f[k] + d, { g: 2.4, p: 8 + q * 2 }); }); });
+    KM.cue({ t: 0, k: 'hit', g: .6, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .4 }); KM.cue({ t: A.rep, k: 'swell', d: .8, g: .4, x: 270 });
+    for (var q2 = 0; q2 < 5; q2++) KREF.tick(A.rep + .15 + q2 * .18, { g: 2.4, p: 8 + q2 * 2 });
+    KM.cue({ t: DUR - .45, k: 'swish', d: .6, g: .4, p: -.6 });
+    KM.mark($('sp'), 'tree', 'the card, its checklist and the five stages have a tick or pop cue on every change; each fix has a pop, a chord and three ticks; the report ticks row by row');
+    KM.mark($('hl'), 'tree', 'the headline changes with the item tick'); KM.sfx($('pill'), A.leave + .1, 'enter', { size: 'small', g: .6 });
+    KM.sfx($('lbl'), A.leave - .2, 'exit', { size: 'small' }); KM.sfx($('band'), A.leave - .1, 'enter', { size: 'medium', g: .6 });
+    ['rx1', 'rx2'].forEach(function(id, k){ KM.sfx($(id), TB[k] + .1, 'enter', { size: 'small', g: .7, deg: k }); });
+    var hs = $('hook').querySelectorAll('.ln > span'); for (var h = 0; h < hs.length; h++) KM.sfx(hs[h], h === 0 ? 0 : V.words[h].s - V.lead, 'enter', { size: 'small', g: .6, deg: h % 3 });
+    KM.publish();
+  }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    var c = CAM.apply($('world'), t), i, k;
+    KM.lights(t, c);
+    var fixed = A.f.map(function(f){ return t >= f; }), nfx = fixed.filter(Boolean).length, fk = A.f.map(function(f){ return E.out3(P(t, f, f + .3)); });
+    // which view the card body shows: the checklist, or one stage (cross-fade with a small blur)
+    var sv = ITEMS.map(function(it, j){ return E.out3(P(t, A.is[j] - .1, A.is[j] + .25)) * (1 - E.inOut3(P(t, A.ie[j] - .2, A.ie[j] + .1))); }), tot = Math.min(1, sv.reduce(function(a, b){ return a + b; }, 0));
+    vis(EL.list, 1 - tot, 5); ST.forEach(function(s, j){ vis(s, sv[j], 5); });
+    // the checklist rows: five problems pulsing in turn, each turning green on its fix; the report at the end sweeps the ticks
+    var rep = P(t, A.rep, A.rep + .3);
+    LR.forEach(function(r, j){ var f = fk[j], pul = fixed[j] ? 0 : bump(((t - .2 - j * .4) % 2.0 + 2.0) % 2.0), sw = rep > 0 ? bump(((t - A.rep - .2 - j * .16) % 1.0 + 1.0) % 1.0) : 0;
+      r.style.background = 'rgba(' + Math.round(mix(255, 78, f)) + ',' + Math.round(mix(93, 224, f)) + ',' + Math.round(mix(108, 160, f)) + ',' + (.1 + .12 * f + .22 * pul + .18 * sw).toFixed(3) + ')';
+      r.style.boxShadow = 'inset 0 0 0 ' + (1.5 + 2 * pul + 1 * f + 1.6 * sw).toFixed(2) + 'px ' + (f > .5 ? 'rgba(78,224,160,' + (.45 + .4 * sw).toFixed(3) + ')' : 'rgba(255,93,108,' + (.25 + .6 * pul).toFixed(3) + ')');
+      r.style.transform = 'scale(' + (1 + .035 * pul + .03 * sw + .05 * (1 - E.out3(P(t, A.f[j] + .05, A.f[j] + .35))) * (fixed[j] ? 1 : 0)).toFixed(4) + ')';
+      r.ic.style.background = f > .5 ? 'rgba(78,224,160,.9)' : 'rgba(255,93,108,.9)'; r.ic.style.color = '#0b1a12'; var ic = f > .5 ? '✓' : '✗'; if (r.ic.__v !== ic) { r.ic.textContent = ic; r.ic.__v = ic; }
+      r.p.style.opacity = (1 - f).toFixed(3); r.q.style.opacity = f.toFixed(3); });
+    // the card header: the score counts the fixes; the card's ring and the pools follow it
+    var sc = nfx + ' / 5 FIXED', fl = 0; A.f.forEach(function(f){ fl = Math.max(fl, bump(t - f) * 1); });
+    if (EL.cs.__v !== sc) { EL.cs.textContent = sc; EL.cs.__v = sc; } EL.cs.style.background = nfx === 5 ? 'rgba(78,224,160,.25)' : nfx ? 'rgba(255,194,71,.2)' : 'rgba(255,93,108,.18)'; EL.cs.style.color = nfx === 5 ? '#c8ffe6' : nfx ? '#ffe0a0' : '#ff9aa4';
+    EL.cs.style.transform = 'scale(' + (1 + .25 * fl).toFixed(3) + ')';
+    var sh = A.f.reduce(function(a, f){ return a + fk[A.f.indexOf(f)]; }, 0) / 5; EL.pr.style.opacity = (.8 * (1 - sh)).toFixed(3); EL.pg.style.opacity = (.85 * sh).toFixed(3);
+    EL.card.style.boxShadow = 'inset 0 0 0 ' + (1.5 + 1.5 * sh + 2 * fl).toFixed(2) + 'px ' + (fl > .02 || sh > .5 ? 'rgba(78,224,160,' + (.25 + .5 * Math.max(sh, fl)).toFixed(3) + ')' : 'rgba(255,255,255,.14)') + ',0 16px 34px -14px rgba(0,0,0,.75),0 0 ' + (30 * sh).toFixed(1) + 'px rgba(40,220,160,' + (.3 * sh).toFixed(3) + ')';
+    // ---- the stages ----
+    var s, u, p;
+    // 1 names
+    s = ST[0]; u = t - A.is[0] + .1; p = ((u % ITEMS[0].per) + ITEMS[0].per) % ITEMS[0].per; { var n = Math.max(0, Math.min(4, Math.floor((p - .05) / .1) + 1)), word = (fixed[0] ? 'a' : 'A') + 'lex'; setT(s.tx, word.slice(0, n) + (p < 1.1 || n < 4 ? '<i class="cr2" style="opacity:' + (.55 + .45 * Math.cos(t * 9)).toFixed(2) + '"></i>' : ''));
+      s.tx.style.color = p > .5 ? (fixed[0] ? '#b9ffe0' : '#ffb0b8') : '#fff'; s.f.style.boxShadow = 'inset 0 0 0 ' + (p > .5 ? 2.5 : 1.5) + 'px ' + (p > .5 ? (fixed[0] ? 'rgba(78,224,160,.7)' : 'rgba(255,93,108,.7)') : 'rgba(255,255,255,.16)'); toast(s.ts, p, .5, 1.42, fixed[0] ? 'Welcome back, alex' : 'No account named “Alex”', fixed[0]); }
+    // 2 spellcheck
+    s = ST[1]; u = t - A.is[1] + .1; p = ((u % ITEMS[1].per) + ITEMS[1].per) % ITEMS[1].per; { var n2 = Math.max(0, Math.min(8, Math.floor((p - .04) / .04) + 1)), code = 'xk7q-9m2'.slice(0, n2);
+      setT(s.tx, code + (n2 < 8 ? '<i class="cr2" style="opacity:.8"></i>' : '')); var sq = fixed[1] ? 0 : E.out3(P(p, .4, .52)); s.tx.style.textDecoration = sq > .5 ? 'underline wavy #ff5d6c' : 'none'; s.tx.style.textDecorationThickness = '3px'; s.tx.style.textUnderlineOffset = '6px';
+      var bb = fixed[1] ? 0 : E.out3(P(p, .48, .62)) * (1 - E.out3(P(p, 1.28, 1.38))); s.bb.style.opacity = bb.toFixed(3); s.bb.style.transform = 'translateY(' + (8 * (1 - bb)).toFixed(2) + 'px)';
+      s.f.style.boxShadow = 'inset 0 0 0 ' + (p > .5 ? 2.5 : 1.5) + 'px ' + (p > .5 ? (fixed[1] ? 'rgba(78,224,160,.7)' : 'rgba(255,93,108,.7)') : 'rgba(255,255,255,.16)'); toast(s.ts, p, .55, 1.32, fixed[1] ? 'Saved exactly as typed' : 'Flagged as a typo', fixed[1]); }
+    // 3 enter key
+    s = ST[2]; u = t - A.is[2] + .1; p = ((u % ITEMS[2].per) + ITEMS[2].per) % ITEMS[2].per; { var n3 = Math.max(0, Math.min(8, Math.floor((p - .04) / .04) + 1)); setT(s.tx, 'css tips'.slice(0, n3) + (n3 < 8 ? '<i class="cr2" style="opacity:.8"></i>' : ''));
+      var kp = bump(p - .5) * 1.6 > 1 ? 1 : bump(p - .5) * 1.6; setT(s.k3, fixed[2] ? 'Search' : 'return'); s.k3.style.background = fixed[2] ? 'rgba(78,224,160,.85)' : 'rgba(255,255,255,.14)'; s.k3.style.color = fixed[2] ? '#06241a' : '#e8f2f4'; s.k3.style.transform = 'scale(' + (1 - .09 * kp).toFixed(3) + ')';
+      toast(s.ts, p, .6, 1.35, fixed[2] ? 'Searching “css tips”' : 'Return… what does it do?', fixed[2]); s.ts.style.top = '114px'; s.f.style.boxShadow = 'inset 0 0 0 1.5px rgba(255,255,255,.16)'; }
+    // 4 one-time code
+    s = ST[3]; u = t - A.is[3] + .1; p = ((u % ITEMS[3].per) + ITEMS[3].per) % ITEMS[3].per; { var fx4 = fixed[3];
+      s.ob.forEach(function(b, j){ var on = fx4 ? E.out3(P(p, .62 + j * .07, .72 + j * .07)) * (1 - E.out3(P(p, 1.82, 1.95))) : 0; setT(b, on > .05 ? OTP[j] : ''); b.style.color = '#b9ffe0'; b.style.boxShadow = 'inset 0 0 0 ' + (1.5 + 1.5 * on) + 'px ' + (fx4 && on > .3 ? 'rgba(78,224,160,.8)' : (!fx4 && p > 1.5 ? 'rgba(255,93,108,.7)' : 'rgba(255,255,255,.18)')); b.style.transform = 'scale(' + (1 + .08 * bump(p - (.62 + j * .07))).toFixed(3) + ')'; });
+      var hk = fx4 ? 0 : E.out3(P(p, .1, .3)) * (1 - E.out3(P(p, 1.85, 1.95))), exp = fx4 ? 0 : P(p, 1.05, 1.15); setT(s.hint, exp > .5 ? 'Code expired' : 'Switch app, copy, switch back… ' + Math.max(0, 38 - Math.floor(p * 14)) + 's'); s.hint.className = 'bub2 bad'; s.hint.style.opacity = hk.toFixed(3); s.hint.style.transform = 'translateX(' + (-10 * (1 - hk)).toFixed(2) + 'px)';
+      var cp = fx4 ? E.out3(P(p, .1, .32)) * (1 - E.out3(P(p, 1.7, 1.85))) : 0; s.chip.style.opacity = cp.toFixed(3); s.chip.style.transform = 'translateY(' + (14 * (1 - cp)).toFixed(2) + 'px) scale(' + (1 - .06 * bump(p - .5) * 1.6).toFixed(3) + ')';
+      toast(s.ts, p, fx4 ? 1.15 : 1.15, 1.7, fx4 ? 'Filled in one tap' : 'Code expired. Start again', fx4); }
+    // 5 photo
+    s = ST[4]; u = t - A.is[4] + .1; p = ((u % ITEMS[4].per) + ITEMS[4].per) % ITEMS[4].per; { var uu = p / ITEMS[4].per, hh = IMH * E.out3(P(uu, .22, .38)) * (1 - E.out3(P(uu, .9, 1)));
+      s.im.className = 'im' + (fixed[4] ? ' fx' : ''); s.im.style.height = fixed[4] ? '' : hh.toFixed(2) + 'px'; s.im.style.opacity = (fixed[4] ? .25 + .75 * E.out3(P(uu, .22, .38)) * (1 - E.out3(P(uu, .9, 1))) : (hh > 1 ? 1 : 0)).toFixed(3);
+      s.im.style.background = fixed[4] ? 'linear-gradient(135deg,#4ee0a0,#1f9e78)' : 'linear-gradient(135deg,#ff6b7a,#c2344a)'; var by = 40 + (fixed[4] ? IMH : hh) + 18; s.bt.style.top = by.toFixed(2) + 'px'; s.bt.style.background = fixed[4] ? 'rgba(78,224,160,' + (.4 + .35 * bump(uu - .72)).toFixed(3) + ')' : 'rgba(255,93,108,' + (.4 + .35 * bump(uu - .72)).toFixed(3) + ')'; s.bt.style.transform = 'scale(' + (1 - .07 * Math.min(1, bump(uu - .72) * 1.6)).toFixed(3) + ')';
+      toast(s.ts, p, .45, .98, fixed[4] ? 'Layout shift: 0 px' : 'Button shoved ' + IMH + ' px', fixed[4]); s.ts.style.top = '262px'; }
+    // ---- the top zone: the hook lifts; the counting pill and the item headline take its place ----
+    var gone = E.inOut3(P(t, A.leave, A.leave + .25)), st = [];
+    for (i = 0; i < HOOK_N; i++) st.push(-.75 + i * .06);
+    KM.rise($('hook').querySelectorAll('.ln > span'), t, st, gone);
+    $('lbl').style.opacity = (1 - P(t, A.leave - .2, A.leave)).toFixed(3);
+    var tin = E.out3(P(t, A.leave + .12, A.leave + .42)); $('pill').style.opacity = tin.toFixed(3); $('hl').style.opacity = tin.toFixed(3);
+    var cur = -1; for (k = 0; k < 5; k++) if (t >= A.is[k] - .05) cur = k; var rp = t >= A.rep - .05;
+    var num = rp ? 5 : cur + 1, lastc = rp ? A.rep : cur >= 0 ? A.is[cur] : -9, cc = P(t, lastc, lastc + .2), prevn = rp ? 5 : Math.max(0, cur);
+    [[$('pn'), num, cc], [$('pn2'), prevn, 1 - cc]].forEach(function(q){ var sN = (q[1] < 10 ? '0' : '') + q[1] + '/05'; if (q[0].__v !== sN) { q[0].textContent = sN; q[0].__v = sN; } q[0].style.opacity = (q[2] * tin).toFixed(3); q[0].style.transform = 'translateY(' + (6 * (1 - q[2])).toFixed(2) + 'px)'; });
+    $('pd').querySelectorAll('i').forEach(function(d, j){ var lead = cur < 0 && t > A.leave && Math.floor((t - A.leave) * 3.2) % 5 === j; d.style.background = fixed[j] ? 'rgba(78,224,160,.95)' : (j === cur && !rp ? 'rgba(255,194,71,.95)' : (lead ? 'rgba(255,194,71,.9)' : 'rgba(255,255,255,.22)')); d.style.transform = 'scale(' + (lead ? 1.5 : 1) + ')'; });
+    // the headline: the attribute big, its line of code under it (typed at the fix); the report says what to do with the list
+    var hs0 = 0, hA = [$('h1a'), $('h1b')], hB = [$('h2a'), $('h2b')], hid = rp ? 5 : cur, prv = hid - 1, hs0 = rp ? A.rep : (cur >= 0 ? A.is[cur] : A.leave), hk2 = P(t, hs0, hs0 + .3);
+    var txt1 = hid < 0 ? 'tiny attributes' : hid === 5 ? 'Save this list' : ITEMS[hid].head, txt2 = hid < 0 ? 'a single line each' : hid === 5 ? 'five lines, five fixes' : ITEMS[hid].code, ptx1 = prv < 0 ? 'tiny attributes' : prv === 4 ? ITEMS[4].head : (prv >= 0 ? ITEMS[prv].head : ''), ptx2 = prv < 0 ? 'a single line each' : ITEMS[prv] ? ITEMS[prv].code : '';
+    if (hid === 5) { ptx1 = ITEMS[4].head; ptx2 = ITEMS[4].code; }
+    setX(hA[0], txt1); setX(hA[1], ptx1); setX(hB[0], txt2); setX(hB[1], ptx2); var e2 = E.out3(hk2);
+    var eo = 1 - E.out3(P(t, hs0, hs0 + .15)), en = E.out3(P(t, hs0 + .12, hs0 + .35)); vis(hA[0], en, 4); vis(hA[1], eo, 4); vis(hB[0], en, 3); vis(hB[1], eo, 3); hA[0].style.transform = 'translateY(' + (14 * (1 - e2)).toFixed(2) + 'px)'; hA[1].style.transform = 'translateY(' + (-14 * e2).toFixed(2) + 'px)'; hB[0].style.transform = 'translateY(' + (14 * (1 - e2)).toFixed(2) + 'px)'; hB[1].style.transform = 'translateY(' + (-14 * e2).toFixed(2) + 'px)';
+    hB[0].style.color = (hid >= 0 && hid < 5 && !fixed[hid]) ? '#8a9aa0' : '#fff'; hB[0].style.opacity = (en * (hid >= 0 && hid < 5 ? .35 + .65 * fk[hid] : 1)).toFixed(3);
+    // reaction words next to the hook
+    [['rx1', 0], ['rx2', 1]].forEach(function(q){ $(q[0]).style.left = (q[1] ? 260 : 34) + 'px'; $(q[0]).style.top = '284px'; KM.react($(q[0]), t, TB[q[1]] + .05, { rot: q[1] ? 4 : -5, hold: .45 }); });
+    // ---- the subtitles ----
+    KM.cutBelow($('vp'), $('fe'), 960, 0);
+    var bk = E.out3(P(t, A.leave - .1, A.leave + .35)) * (1 - E.out3(P(t, A.end + 1.1, A.end + 1.6)));
+    $('band').style.opacity = bk.toFixed(3);
+    KM.subs($('cap'), t, V, PH, HOOK_N, Math.min(DUR - .9, A.end + 1.1), function(w, j2){ return V.words[j2].s >= V.words[HOOK_N].s && /^(autocapitalize|spellcheck|enterkeyhint|one|aspect|none|false|search|lowercase|squiggle|jump|list|names|codes|texts|photos|first|next|then|last)/i.test(w) ? 'var(--acc)' : null; });
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
+  window.seek = seek; window.DURATION = DUR;
+  document.fonts.load("680 50px 'Sora'").then(function(){ return document.fonts.load("400 30px 'Sora'"); }).then(function(){ return document.fonts.load("800 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.load("500 20px 'Open Sans'"); }).then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
