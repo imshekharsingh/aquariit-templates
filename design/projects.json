@@ -6,9 +6,9 @@
       "name": "3D kit v7: the last sample",
       "account": "other",
       "stage": "critic",
-      "line": "Render 7 (the last) is done: the info pieces now stand in the 3D scene and the new on-screen words follow the reference-20 rules. Everything passes except two flicker moments (8.1 s and 11.9 s), and the video is less lively by the counter than render 6 (1.75 against 2.49 actions a second). A reviewer is judging it from the real video.",
-      "pct": 95,
-      "updatedAt": "2026-11-28T22:10:00Z",
+      "line": "Render 8 is done: the camera now cuts instead of flying, captions sit in a top band, and the actions a second reach 2.53 on the real video (goal 2.5). Two checks fail: a counting label ran ahead of the voice, and three flicker moments sit next to cuts. A reviewer is judging the real video; fixes for a render 9 are prepared and need the owner's yes.",
+      "pct": 97,
+      "updatedAt": "2026-11-29T16:50:00Z",
       "history": [
         {
           "at": "2026-11-26T13:12:00Z",
@@ -104,6 +104,11 @@
           "at": "2026-11-28T22:10:00Z",
           "stage": "critic",
           "line": "Render 7 (the last) is done: the info pieces now stand in the 3D scene and the new on-screen words follow the reference-20 rules. Everything passes except two flicker moments (8.1 s and 11.9 s), and the video is less lively by the counter than render 6 (1.75 against 2.49 actions a second). A reviewer is judging it from the real video."
+        },
+        {
+          "at": "2026-11-29T16:50:00Z",
+          "stage": "critic",
+          "line": "Render 8 is done: the camera now cuts instead of flying, captions sit in a top band, and the actions a second reach 2.53 on the real video (goal 2.5). Two checks fail: a counting label ran ahead of the voice, and three flicker moments sit next to cuts. A reviewer is judging the real video; fixes for a render 9 are prepared and need the owner's yes."
         }
       ],
       "steps": [

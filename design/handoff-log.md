@@ -1634,3 +1634,8 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/ref-lab-v3-results · Lab v3 results block (refs 15, 16, 18, 19, 20, 22 against the three reels posted 29 Nov)
 - Done: runs 46282115543 and 46282154177 read; "Lab v3 results" block in design/references.md with the trust notes (text counts are upper bounds, beat is weak, performance order is likely not proven), the keyword-jump, caption-style and sound-timing gaps with their kit pieces and reviewer questions; todo line for the OCR floor and the bed-only beat.
 - Left: the lab-itself fixes in design/todo.md; builders read the block before the 30 Nov plan.
+
+## 2026-11-29 · claude/v7-actions · 3D kit v7 render 8: cut instead of fly, captions in a top band, reviewer started
+- Done: render 8 (run 46280827643): eleven static shots joined by ten cuts hidden in a blur plus dip hand-off, captions in a reserved top band on a scrim, in-scene cards, calm mixer cues re-timed. Output QA: all PASS except NUMBERS (counting label) and FLICKER (3.07, 13.47, 15.30 s beside cuts). Study run 46284942456: 2.53 actions a second, 1.28 at once, camera 11 %, longest gap 2.5 s. Reviewer session_01YGjqKLMR3u8NHoR8q1ZLz3. Render 9 prep pushed (plain TOOLS label, fully black 0.2 s plateau), not rendered.
+- Lesson: the local blended 120 fps screen passed every cut window and the real render still flagged three of them; treat local passes at cuts as necessary, not sufficient, and check the real frames in the study strips.
+- Left: the reviewer verdict; the owner's yes for a render 9 (or accept render 8).
