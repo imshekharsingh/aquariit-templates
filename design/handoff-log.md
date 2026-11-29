@@ -1644,3 +1644,8 @@ Format (at most 6 lines):
 - Done: render 9 (run 46300681401, on the branch): the reviewer's six items, with dissolves (0.3 s) instead of blur-only or the dark dip (blur-only jumped about 154 at the 7.9 and 12.3 s cuts locally, the dip pulsed); seven cuts, two pushes; plain TOOLS label; New shot pulled back, cable plugged by 16.4 s; title set once; cards whole; payoff beats. Output QA all PASS except FLICKER 12.33 s (6.9). Study run 46305738418: 2.05 / 1.37 / longest gap 2.5 s. Reviewer session_01YGjqKJbhigL3cMLn7F8pw6.
 - Lesson: a dissolve (draw the old shot, copy the canvas, fade it over the new one) is the cut hand-off that passes the flicker check without a dark pulse; it costs counted actions (2.53 to 2.05), so for a cut-based reel count actions in the beats inside the shots, not in the transitions.
 - Left: the reviewer verdict and the owner's call to freeze v7 as the kit; no render 10.
+
+## 2026-11-30 · claude/audit-30nov · audit actions applied
+- Done: PROMOTE numbers added to design/rules-web.md (details-format, dynamic-fix), rules-tech.md (kit-engine, myth-verdict with the small-base caveat), rules-c3.md (c3-journey, plus the design-series rule S1 checked against captions.json); DROP lines for web-comment-ask, web-touch-bug and c3-guess in design/playbook.md; one Results log line in design/experiments.md.
+- Lesson: most of these promotions were already rules; the audit keeps reprinting them, so the numbers now sit in the rules and the audit lines can be read as already done.
+- Left: nothing.
