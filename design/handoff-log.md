@@ -1565,3 +1565,6 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/c3-reel-29nov · Turns Out showreel-c3-tap-targets rebuilt on the improved kit (cobalt world, proof, ticks)
 - Done: held 21 Nov tap-targets design rebuilt (scripts/channel3/design/thumb.js): cobalt-blue colour world with a saturated broken state, seven spoken sentences with breaths, before/after proof, KREF.tick on every slot, chip and tap, bed 4 dB lower, claim kept on frame 0 until the second sentence (kit-inline gets the reference pieces block in the design template). Stills check ran on Opus (Fable out of credits), two REDO rounds applied. Render 1 failed ELEMENTS only; reel cut 19 -> 17.6 s; render 2 Output QA PASS.
 - Left: lab run and reviewer on the real MP4, then the owner posts at 14:00 IST.
+## 2026-11-29 · claude/web-critic-29nov · reviewer verdict for web showreel-51-fieldsize
+- Done: CRITIC: READY on render 2 (judged from the 2 fps sheet, the five key-moment strips and refs-study run 46212901102; STOP 7, REWATCH 6.5, PREMIUM 7 / 7.5 / 7.5); three web lab gap lines written (all three not closed: still share 0.38, 1.23 moving at once, effects -3.8 dB).
+- Left: the owner posts at 19:00 IST. Next web reel: end within 1.2 s of the last word or keep the proof frame acting, a bigger hero before the fix, effects +4-6 dB.
