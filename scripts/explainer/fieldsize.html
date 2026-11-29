@@ -21,7 +21,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hero{color:var(--paper)}
 #hero,#hero *{-webkit-text-fill-color:currentColor}
 .pool{position:absolute;left:-50px;top:360px;width:640px;height:560px;pointer-events:none;opacity:0}
-.bub{position:absolute;left:34px;height:40px;border-radius:20px 20px 20px 6px;background:#33303a;color:#ece9f0;font:500 20px/40px var(--t);padding:0 18px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bub{position:absolute;left:34px;height:38px;border-radius:20px 20px 20px 6px;background:#33303a;color:#ece9f0;font:500 20px/38px var(--t);padding:0 18px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 #cmp{position:absolute;left:34px;width:446px;border-radius:28px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
 #snd{position:absolute;left:418px;width:48px;height:48px;border-radius:50%;font:800 24px/48px var(--f);text-align:center;color:#1a0d06;transform-origin:50% 50%}
 .tl{position:absolute;left:54px;white-space:pre;font:500 23px/35px var(--t);letter-spacing:.005em;color:var(--paper);transform-origin:0 50%}
@@ -29,8 +29,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #rip{position:absolute;left:418px;width:48px;height:48px;border-radius:50%;border:3px solid var(--acc);opacity:0;pointer-events:none}
 #dts{position:absolute;left:34px;top:550px;width:66px;height:30px;border-radius:15px 15px 15px 5px;background:#33303a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:0;transform-origin:0 100%}
 #dts i{position:absolute;top:11px;width:8px;height:8px;border-radius:50%;background:#cfcad8}
-#cl{position:absolute;left:34px;top:402px;font:500 16px/20px var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
-#cn{position:absolute;right:78px;top:392px;font:800 66px/62px var(--f);letter-spacing:-.04em;white-space:nowrap;transform-origin:100% 60%;font-variant-numeric:tabular-nums}
+#cl{position:absolute;left:34px;top:414px;font:500 16px/20px var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#cn{position:absolute;right:78px;top:402px;font:800 66px/62px var(--f);letter-spacing:-.04em;white-space:nowrap;transform-origin:100% 60%;font-variant-numeric:tabular-nums}
 #tg{position:absolute;right:70px;padding:4px 14px;border-radius:999px;font:500 18px/22px var(--m);letter-spacing:.01em;color:var(--acc);background:rgba(88,208,245,.14);box-shadow:inset 0 0 0 1.5px var(--ring);opacity:0;white-space:nowrap}
 /* screen space: the label row, the hook, the rule picture, the code card, the subtitles */
 #lbl{left:34px;top:130px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
@@ -755,7 +755,7 @@ var KREF = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#58d0f5' });   // the black look (rules-web.md rule 19), a cyan accent: one accent a reel, a new one each time
   [['--soft', 'rgba(88,208,245,.16)'], ['--ring', 'rgba(88,208,245,.55)'], ['--on', '#03151c']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   var TEXT = "Why can't you see your text? The box is stuck at two lines, so older lines get pushed out. The fix: field sizing content. Now it grows, and nothing hides.", DUR = 12, HOOK_N = 6, FIX_S = 2;
-  var CODE = '<span class="big">FIELD-SIZING</span>\n<span class="dim">textarea {</span>\n<b>  field-sizing: content;</b>\n<span class="dim">}  <span style="font-size:14px">/* Chrome 123, Safari 26.2, Firefox 152 */</span></span>';
+  var CODE = '<span class="big">FIELD-SIZING</span>\n<span class="dim">textarea {</span>\n<b>  field-sizing: content;</b>\n<span class="dim">}  <span style="font-size:15px">/* Chrome 123, Safari 26.2, Firefox 152 */</span></span>';
   var LINES = ['Running late, start without', 'me! Grab the window table and', 'order the big pizza. Tell Sam', "I owe him a coffee. I'll be", 'there in ten minutes, or', 'fifteen if the bus is slow.'];
   var CPS = 15, BOT = 790, PADV = 14, LH = 35, V, PH, A = {}, CAM, T = {}, TB = [], TS = [], EL = {}, STEP = [];
   // when each line starts: line 3 starts at -.05 s (the first line is already out of the box in frame 0), the rest follow at the typing speed
@@ -780,7 +780,7 @@ var KREF = (function(){
     EL.pw = mkEl('div', 'pool', $('sp'), 'background:radial-gradient(closest-side,rgba(255,128,48,.85),rgba(255,128,48,.3) 55%,rgba(255,128,48,0) 100%)');
     EL.pc = mkEl('div', 'pool', $('sp'), 'background:radial-gradient(closest-side,rgba(32,200,236,.85),rgba(32,200,236,.3) 55%,rgba(32,200,236,0) 100%)');
     EL.cl = mkEl('div', '', $('sp')); EL.cl.id = 'cl'; EL.cl.innerHTML = 'LINES<br>HIDDEN'; EL.cn = mkEl('div', '', $('sp')); EL.cn.id = 'cn';
-    EL.b1 = mkEl('div', 'bub', $('sp'), 'top:460px'); EL.b1.textContent = 'Where are you?'; EL.b2 = mkEl('div', 'bub', $('sp'), 'top:504px'); EL.b2.textContent = 'Food is here!';
+    EL.b1 = mkEl('div', 'bub', $('sp'), 'top:468px'); EL.b1.textContent = 'Where are you?'; EL.b2 = mkEl('div', 'bub', $('sp'), 'top:510px'); EL.b2.textContent = 'Food is here!';
     EL.dts = mkEl('div', '', $('sp')); EL.dts.id = 'dts'; EL.dd = [0, 1, 2].map(function(k){ return mkEl('i', '', EL.dts, 'left:' + (15 + k * 15) + 'px'); });
     EL.rip = mkEl('div', '', $('sp')); EL.rip.id = 'rip';
     EL.cmp = mkEl('div', '', $('sp')); EL.cmp.id = 'cmp'; EL.snd = mkEl('div', '', $('sp')); EL.snd.id = 'snd'; EL.thm = mkEl('div', '', $('sp')); EL.thm.id = 'thm';
@@ -800,7 +800,7 @@ var KREF = (function(){
     KM.mark($('sp'), 'tree', 'the composer, its lines and counts have a tick cue each (every line start, every 6 letters, the count steps, the lines landing, the send check)');
     KM.sfx($('lbl'), A.leave - .2, 'exit', { size: 'small' }); KM.sfx($('band'), A.leave - .1, 'enter', { size: 'medium', g: .6 });
     KM.sfx($('wide'), A.wideIn, 'enter', { size: 'medium', g: .6 }); KM.sfx($('wl'), A.half, 'enter', { size: 'small', g: .8, deg: 2 });
-    ['rx1', 'rx2'].forEach(function(id, k){ KM.sfx($(id), TB[k] + .22, 'enter', { size: 'small', g: .7, deg: k }); });
+    ['rx1', 'rx2'].forEach(function(id, k){ KM.sfx($(id), TB[k] + .1, 'enter', { size: 'small', g: .7, deg: k }); });
     KM.sfx($('code'), A.fix - .1, 'enter', { size: 'medium' }); KM.mark($('cd'), 'tree', 'the typing ticks');
     var hs = $('hook').querySelectorAll('.ln > span'); for (var h = 0; h < hs.length; h++) KM.sfx(hs[h], h === 0 ? 0 : V.words[h].s - V.lead, 'enter', { size: 'small', g: .6, deg: h % 3 });
     KM.publish();
@@ -856,7 +856,7 @@ var KREF = (function(){
     var push = 1 + .03 * E.inOut3(P(t, A.wideIn, A.wideIn + .8)) * (1 - E.inOut3(P(t, A.fix - .3, A.fix + .5))) + .04 * E.inOut3(P(t, A.fixAt, A.fixAt + .6));
     $('sp').style.transform = 'scale(' + (push + .035 * Math.max(bmp(t - A.cp), bmp(t - (A.cp + .55)), bmp(t - (A.cp + 1.1)))).toFixed(4) + ')';
     // the reaction words sit on the thread's right, between the label and the count
-    [['rx1', 0], ['rx2', 1]].forEach(function(q){ $(q[0]).style.left = (q[1] ? 190 : 150) + 'px'; $(q[0]).style.top = (404 + q[1] * 2) + 'px'; KM.react($(q[0]), t, TB[q[1]] + .2, { rot: q[1] ? 5 : -7 }); });
+    [['rx1', 0], ['rx2', 1]].forEach(function(q){ $(q[0]).style.left = (q[1] ? 190 : 150) + 'px'; $(q[0]).style.top = (414 + q[1] * 2) + 'px'; KM.react($(q[0]), t, TB[q[1]] + .08, { rot: q[1] ? 5 : -7 }); });
     // ---- the hook: on screen from frame 0; it lifts away before the first sentence ----
     var gone = E.inOut3(P(t, A.leave, A.leave + .25)), st = [];
     for (i = 0; i < HOOK_N; i++) st.push(-.75 + i * .06);
