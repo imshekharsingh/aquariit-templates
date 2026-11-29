@@ -13,5 +13,9 @@ ok('one unwaived failing check = fail', qaStage(render, run([num, hue]), rv, rSt
 ok('a builder-written waiver is not a waiver', qaStage(render, run([hue]), { waivers: waiversOf('HUE WAIVER (builder): mine.') }, rStage).s === 'fail');
 ok('no waivers = fail', qaStage(render, run([num]), { waivers: [] }, rStage).s === 'fail');
 ok('no review = fail', qaStage(render, run([num]), null, rStage).s === 'fail');
+const rq = { waivers: ['PACE'], qaNames: ['PACE'] };
+ok('unreadable failure lines + the review names the failed check + the reviewer waived it = done', qaStage(render, run([]), rq, rStage).s === 'done');
+ok('unreadable failure lines + the check is not waived = fail', qaStage(render, run([]), { waivers: ['HUE'], qaNames: ['PACE'] }, rStage).s === 'fail');
+ok('unreadable failure lines and no names in the review = fail', qaStage(render, run([]), { waivers: ['PACE'], qaNames: [] }, rStage).s === 'fail');
 ok('a passing run is still done', qaStage(render, { status: 'completed', conclusion: 'success', updated_at: '2026-11-28T07:00:00Z', jobs: [] }, rv, rStage).s === 'done');
 console.log(bad ? `QA WAIVER TEST: ${bad} failed` : 'QA WAIVER TEST: all passed'); process.exit(bad ? 1 : 0);
