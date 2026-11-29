@@ -2499,38 +2499,9 @@
  "showreel-c3-tap-targets": {
   "channel": "c3",
   "engine": "design",
+  "onGo": true,
   "concept": "Design series · Your thumb keeps missing this button. Three fixes. 👍 (a table-booking app on a phone on a café table where a thumb misses a tiny Book button twice, fixed in three moves: make the buttons bigger, space between them, the main action biggest)",
-  "note": "Rebuilt on the improved design kit (29 Nov 2026) from the held 21 Nov build: new cobalt-blue colour world, spoken sentences with breaths, before/after proof, ticks on every change.",
-  "postOn": "2026-11-29",
-  "postAt": "14:00",
-  "aiLabel": false,
-  "caption": "Your thumb keeps missing this button. Three fixes. 👍\n\n1. Make it bigger. Nielsen Norman Group puts the minimum for a touch target at about 1 cm × 1 cm.\n2. Add space between buttons. Targets packed close together cause taps on the wrong one.\n3. Make the main one biggest. The action people came for deserves the largest target.\n\nSave this for your next app, form or website. Which app makes you miss the most?",
-  "keywords": [
-   "tap target size",
-   "button design tips",
-   "mobile ux design",
-   "ui design for beginners",
-   "app design tips",
-   "touch target"
-  ],
-  "hashtags": [
-   "#designtips",
-   "#graphicdesign",
-   "#typography",
-   "#uxdesign",
-   "#uidesign"
-  ],
-  "style": {
-   "lengthS": 19,
-   "wordsPerS": 2,
-   "shotChanges": 0,
-   "hookType": "claim",
-   "look": "dark",
-   "hero": "a table-booking app on a phone",
-   "firstSecondTension": "yes",
-   "payoff": "tip",
-   "source": "plan"
-  }
+  "note": "Design series, queue of 10 (21 Nov 2026). No date (owner: upload based on response); posted from the Turns Out section when the owner chooses."
  },
  "showreel-c3-resume": {
   "channel": "c3",
@@ -2568,9 +2539,37 @@
   "channel": "c3",
   "engine": "design",
   "concept": "Design series · Stop writing in all caps. It's hard to read. 🛍️ (a sale flyer on a shop's glass door set entirely in bold caps, fixed in three moves: sentence case, caps only for a short label, letterspacing on those caps)",
-  "note": "Design series, queue of 10 (21 Nov 2026). No date (owner: upload based on response); posted from the Turns Out section when the owner chooses.",
-  "hidden": true,
-  "hold": "Not ready to post (owner, 23 Nov 2026: the voice does not sound natural and the 'before' looks forced). Being rebuilt on the improved design kit; the new version comes to Inbox -> Previews first."
+  "note": "Rebuilt on the improved design kit (29 Nov 2026) from the held all-caps design; checked against every posted reel first: never posted (captions history, Instagram collect POSTED and REEL lines 11-28 Nov).",
+  "postOn": "2026-11-29",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Stop writing in all caps. It's hard to read. 🛍️\n\n1. Sentence case. Lowercase letters are taller and shorter (d, h, k, p, y), so words get shapes the eye knows; caps are all one height.\n2. Caps for short labels only. A tag or a heading under one line is fine in caps; a paragraph is not.\n3. Space out those caps. Add about 5 to 12% letterspacing to text in caps.\n\nSave this for your next flyer, sign or slide. Who in your life types in all caps?",
+  "keywords": [
+   "all caps typography",
+   "flyer design tips",
+   "sentence case",
+   "typography tips",
+   "graphic design for beginners",
+   "letter spacing"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#typography",
+   "#flyerdesign",
+   "#smallbusiness"
+  ],
+  "style": {
+   "lengthS": 19,
+   "wordsPerS": 2,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "a sale flyer on a shop's glass door",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  },
  "showreel-c3-line-spacing": {
   "channel": "c3",
@@ -3442,6 +3441,48 @@
    "hookType": "question",
    "look": "dark",
    "hero": "one wide chat composer",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
+ },
+ "showreel-52-threefixes": {
+  "postOn": "2026-11-29",
+  "postAt": "19:00",
+  "caption": "Why does your UI wiggle? 👆 Three one-line fixes for the jumps people notice on a phone.\n\n1) Numbers that shift as digits change: font-variant-numeric: tabular-nums; gives every digit the same width.\n\n2) A tab bar that jumps when the active tab turns bold: add a hidden bold copy to each tab, .tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden }, so a tab is always as wide as its bold self.\n\n3) A button that is shoved down when a photo loads: img { aspect-ratio: 16 / 9; } reserves the space before it arrives.\n\nSupport (MDN browser-compat-data): tabular-nums Chrome 52, Firefox 34, Safari 9.1; aspect-ratio Chrome 88, Firefox 89, Safari 15; attr() in content works everywhere. (Tabular figures need a font that has them.)\n\n💾 Save this list for your next UI review, and send it to whoever keeps shipping jumpy tabs.",
+  "keywords": [
+   "tabular-nums css",
+   "css layout shift fixes",
+   "aspect-ratio css image",
+   "tab bar jumping css",
+   "font-variant-numeric",
+   "cumulative layout shift css",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdevelopment",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a numbered list of three one-line fixes as three stacked live demos (a ticking score with proportional digits, a tab bar whose bold tab grows, a photo that shoves a button) all jumpy from frame 0 and fixed one by one on the spoken word, a total WIGGLE counter falling to 0, the proof frame still changing with zero shift",
+  "about": "29 Nov (owner rework, via Inputs): the web slot's format changes (ESCALATE two days running): a numbered fix list built from the wiggle family that earned the channel's best reach (numbers wiggle 107,848 reached, tabs 2,249) and the E7 list idea (470K saves); backup is showreel-51-fieldsize (hidden only after the reviewer says this one is better)",
+  "aiLabel": false,
+  "experiment": {
+   "id": "web-fix-list",
+   "change": "a NEW FORMAT: three live jumpy demos in one frame fixed one by one with a total wiggle counter, against the single narrated fix of the last 14 reels; lab v2 pieces (ticks on every change, no still end)",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 16.4,
+   "wordsPerS": 3.0,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "three stacked live demos",
    "firstSecondTension": "yes",
    "payoff": "fact",
    "source": "plan"

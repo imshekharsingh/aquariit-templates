@@ -106,6 +106,8 @@ of the 10 on both days, the research of the options moves from Sonnet to Opus un
 and the day in design/pick-log.md. Fable budget (CLAUDE.md "Sessions"): the pick and the stills check are short calls (one sheet each) inside
 the daily Fable allowance; if Fable hits a limit, Opus does that call.
 
+Topic check (owner, 29 Nov 2026): a topic is checked against every posted reel (captions history, POSTED lines of Instagram collect, reach notes), not the held list alone, and a new reel never reuses an existing reel's name.
+
 ## Daily improvement loop (owner, 7 Nov 2026)
 Claude is social media manager, design manager and product manager; content, design, sound, growth, audience, product, process, cost and
 research are all Claude's to improve every day without waiting to be asked. The owner only posts, and answers what needs them.
