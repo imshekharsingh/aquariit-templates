@@ -322,6 +322,7 @@ Lab v2 result lines (the reviewer re-ran the lab on the real MP4, refs-study run
 - WEB 29 Nov showreel-51-fieldsize: gap 1 not closed: still share 0.38 (popover 0.33, reference 0.06), 25.0 moves per 10 s (popover 24.7, reference 43.7); picture onsets 3.33 a second; the timeline is 2 4 5 4 6 7 7 then 1 2 1 1 0, so 0-7 s is busy and 7-12 s is almost still (gap 10.7-12.0 s)
 - WEB 29 Nov showreel-51-fieldsize: gap 2 not closed: 1.23 moving at once in the picture (1.69 with sound onsets; popover 1.5, reference 2.0); peak 7 at the fix, but the typing, count and ghost lines mostly take turns
 - WEB 29 Nov showreel-51-fieldsize: gap 3 not closed: effects -3.8 dB against the voice (estimate; popover -3.5 dB, references +1 to +4 dB), no ducking (-6.6 dB), bed -25 dBFS; sound hits 1.00 a second, sync +33 ms late
+- TECH 29 Nov showreel-tech-hz1100 render 2 (refs-study run 46215466818): gap 1 colour closed (hue 122 against 262, contrast 28 %, SAMENESS 63 against 67) | gap 2 still share closed (0.05) but the payoff hold 25.3-27.6 s shows no countable action | gap 3 actions not closed (1.91 a second against 2.5; render 1 1.88); effects +2.6 dB over the voice, bed -9 dB, sound -21 ms early. Next 2.5D tech reel: actions big enough to count at map scale (tile pops 1.25x, a dot running the pipeline), not more tiny ones.
 
 ### R-ref 29 Nov 2026 · ids 20 and 22 (lab run 46183263375, 3D kit v7 r6 measured in the same run)
 Crop of both: 1038x1914 (phone recording, app header and buttons cut); ours 1080x1734.
