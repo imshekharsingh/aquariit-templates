@@ -52,3 +52,7 @@ CRITIC: NOT READY: two labels print over other text, the owner's complaint from 
 
 Render 2 fix (builder, 29 Nov, owner-approved budget: 2 renders): the reviewer's exact fix applied: chip CAPS = FLAT BOXES moved right (x 120 -> 290) off the subtitle word "shapes.", the SPACED measure label dropped (the SPACE OUT chip names it; core.js hmeasure draws no label for an empty text), chip HARD TO READ lifted 10 px. Checked on frames at the chips' own times (5.8 s, 11.4 s): clear of subtitle, flyer and ruler; chips end before x 480.
 PREFLIGHT-ALL: PASS 06b61ff1 (showreel-c3-all-caps, 23 s)
+
+Render 2 (run 46229106261): OUTPUT QA PASS (PACE 2.72 words/s, LOUD -14.0 LUFS / -2.6 dBTP, SOUND 76 of 76 cues audible, COLOUR saturated fill at most 2 %, GRADE 0.69, LOOK matches gold, DEAD none, FILL 92 %, ELEMENTS longest gap 1.7 s, VARIETY 11 %, FLICKER warning only).
+REAL-MP4 LAB, render 2 (refs-study lab:true run 46234026442, 18.0 s): ACTIONS 3.39 a second (picture 2.44, aim 2.5+: 0.06 short; render 1 had 2.56), moving at once 2.96, cuts 0, camera 1 %; longest picture gap 1.5 s with 6 gaps over 1 s (0.0-1.4, 3.0-4.3, 6.4-7.5, 8.1-9.3, 13.6-15.1, 15.1-16.3; aim no gap over 1.2 s: missed). HITS 1.17 a second. BALANCE (estimate): effects -3.9 dB against the voice, music bed -25 dBFS = 11 dB under the voice. COLOUR: mean hue 22, saturation 30 %. SAMENESS: nearest 75 (price-list) against threshold 70, flagged by the lab; the reviewer judged frame 0 by eye on render 1.
+Third render not planned (would need the owner's yes through Inputs).
