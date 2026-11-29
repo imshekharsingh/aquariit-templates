@@ -1568,3 +1568,7 @@ Format (at most 6 lines):
 ## 2026-11-29 · claude/web-critic-29nov · reviewer verdict for web showreel-51-fieldsize
 - Done: CRITIC: READY on render 2 (judged from the 2 fps sheet, the five key-moment strips and refs-study run 46212901102; STOP 7, REWATCH 6.5, PREMIUM 7 / 7.5 / 7.5); three web lab gap lines written (all three not closed: still share 0.38, 1.23 moving at once, effects -3.8 dB).
 - Left: the owner posts at 19:00 IST. Next web reel: end within 1.2 s of the last word or keep the proof frame acting, a bigger hero before the fix, effects +4-6 dB.
+
+## 2026-11-29 · claude/web-lab-lines-29nov · Web showreel-51-fieldsize READY, lab result lines
+- Done: render 1 failed NUMBERS and MUTE (a count passed the spoken number; the fix measured at the wrong word), fixed in render 2 (Output QA PASS, run 46210766926); reviewer on the real render: READY, STOP 7, REWATCH 6.5, PREMIUM 7 / 7.5 / 7.5; lab lines for the 3 web gaps (all open) under Lab v2 in design/references.md; upgrades in design/todo.md.
+- Left: the owner posts at 19:00 IST; the next web reel takes the todo upgrades (a live proof frame, a bigger hero, louder effects).
