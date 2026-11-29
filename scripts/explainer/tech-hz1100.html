@@ -291,7 +291,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   // ---- captions: word by word from the real voice (window.setVoice); the box comes with its first word; groups cross-fade (no instant swap)
   var WORDS = [], GR = [], KEY = { pictures: 1, game: 1, cable: 1, panel: 1, millisecond: 1, eleven: 1, hundred: 1, hd: 1, dual: 1, mode: 1, sharpness: 1, speed: 1, eighteen: 1, sixty: 1, hertz: 1, yes: 1 }, capEls = [], capG = -1;
   // the script itself (the config's voice.text): captions show its words WITH their marks ("One:", "in,", "text."), so every step number keeps its pause
-  var SCRIPT = 'How many pictures can a screen draw every second? One: your game draws a picture. Two: a cable carries each picture to the screen. Three: the panel redraws it in under one millisecond. Four: up to eleven hundred times a second, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one at sixty hertz. So yes: eleven hundred pictures, every second.'.split(/\s+/);
+  var SCRIPT = 'How many pictures can a screen draw every second? One: your game draws a picture. Two: a cable carries each picture to the screen. Three: the panel redraws it in under one millisecond. Four: up to eleven hundred times a second, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one at sixty hertz. So yes: up to eleven hundred pictures, every single second.'.split(/\s+/);
   var letters = function(x){ return String(x).toLowerCase().replace(/[^a-z0-9]/g, ''); };
   // a group is one sentence (critic, render 1: no lone words left in the box); a sentence of 10+ words splits once at its comma
   function groups(){ GR = []; var cur = [];
@@ -322,7 +322,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   }
   // ---- sound: a swish on each move, a soft snap on arrival, blips as interface parts land, a tick per streamed token, a lift at the payoff
   var cues = [], cue = function(o){ cues.push(o); };
-  for (var f = 1; f <= 8; f++){ cue({ t: AT[f] - .05, k: 'move', d: FLY[f] + .1, g: .28, dir: 1, x: 270, r: .25 }); cue({ t: AT[f] + FLY[f], k: 'snap', g: .26, p: 4 + f, x: 270, r: .2 }); }
+  for (var f = 1; f <= 8; f++){ cue({ t: AT[f] - .05, k: 'move', d: FLY[f] + .1, g: f === 8 ? .12 : .28, dir: 1, x: 270, r: .25 }); cue({ t: AT[f] + FLY[f], k: 'snap', g: .26, p: 4 + f, x: 270, r: .2 }); }
   for (var f2 = 2; f2 <= 6; f2++) cue({ t: AT[f2] - .5, k: 'blip', g: .12, p: 9 + f2, x: 300, r: .1 });
   [[1, .7], [1, 1.7], [2, .5], [2, 1.0], [2, 1.3], [3, .9], [3, 1.6], [4, .8], [4, 1.7]].forEach(function(a, n){ cue({ t: AT[a[0]] + a[1], k: 'blip', g: .15, p: 3 + n, x: 160 + n * 30, r: .15 }); });
   [0, .5, 1.0, 1.45, 1.9, 2.3, 2.7].forEach(function(tt, n){ cue({ t: .3 + tt, k: 'tick', g: .1, p: n + 2 }); });
@@ -331,6 +331,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   window.CUES = { dur: DUR, cues: cues.sort(function(a, b){ return a.t - b.t; }), mix: { duck: 8 }, bed: { bpm: 100, origin: 0, gain: .2, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [45, 57, 64, 67, 71]] } };
   window.COVER = .6; window.HOLDS = [[26.8, 29.8]];   // the payoff: the whole map held (the loop still turns, the camera drifts)
   window.TRANSITIONS = [1, 2, 3, 4, 5, 6, 7, 8].map(function(f){ return [CAT[f], CAT[f] + FLY[f], f === 7 ? 'pullback' : 'fly']; });
+  // ---- small actions inside the held cards (render 2, 29 Nov: the action count found 8 gaps over 1 s, 1.9 picture actions a second): sub-nodes of the lit step pop in turn
+  // (a 0.3 s lift and brighten), and during the payoff a ripple of pops runs round the six tiles; every value is a sine of t (continuous), each with a soft tick
+  var bell = function(t, T){ var u = (t - T) / .3; return u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0; };
+  var SPOP = [], NPOP = [];
+  (function(){ for (var i = 1; i <= 6; i++){ var mine = []; SUBS.forEach(function(s, n){ if (s.i === i) mine.push(n); });
+      [1.3, 1.9, 2.5].forEach(function(dt, k){ var T = AT[i] + dt; if (T < (i < 6 ? AT[i + 1] : AT[7]) - .25 && mine.length) SPOP.push([mine[k % mine.length], T]); }); }
+    for (var k = 0; k < 11; k++) NPOP.push([k % 6 + 1, 25.6 + .35 * k]);
+    SPOP.forEach(function(a, n){ cue({ t: a[1] - .02, k: 'tick', g: .1, p: 3 + n % 5 }); }); NPOP.forEach(function(a, n){ cue({ t: a[1] - .02, k: 'blip', g: .1, p: 6 + n % 6, x: 200 + a[0] * 40, r: .1 }); }); })();
+  cues.sort(function(a, b){ return a.t - b.t; });
+  function popOf(list, key, t){ var m = 0; list.forEach(function(a){ if (a[0] === key) m = Math.max(m, bell(t, a[1])); }); return m; }
   // ---- one frame (a pure function of t)
   function seek(t){
     t = cl(t, 0, DUR); var cm = cam(t), W = $('world');
@@ -353,9 +363,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
       var ns = toScreen(PT[i], cm), nz = safeK(ns[0] - 105 * cm[2], ns[0] + 105 * cm[2], ns[1] - 116 * cm[2], ns[1] + 116 * cm[2]);
       var op = .3 + .7 * Math.max(f3, pre * .55); NODE[i].style.opacity = op.toFixed(3); var lk = labelK(ns[0] - 105 * cm[2], ns[0] + 105 * cm[2], ns[1] + 116 * cm[2]); NODE[i]._tl.style.opacity = ((1 - wide) * lk).toFixed(3); NODE[i]._tn.style.opacity = lk.toFixed(3);
       var rg = i >= 2 ? P(t, AT[i] - .5, AT[i] - .2) * (1 - P(t, AT[i] + .1, AT[i] + FLY[i])) : 0; if (i === 2) rg = Math.max(rg, P(t, 3.5, 3.8) * (1 - P(t, 4.3, 4.7)));   // the next card's ghost: a dashed ring round its tile (with the panel ghost where that is inside the safe zone)
-      NODE[i]._ring.style.opacity = (rg * .9).toFixed(3); NODE[i]._ring.style.transform = 'scale(' + (1.06 - .06 * rg).toFixed(4) + ')'; NODE[i].style.transform = 'scale(' + (1 + .04 * f3).toFixed(4) + ')'; }
+      NODE[i]._ring.style.opacity = (rg * .9).toFixed(3); NODE[i]._ring.style.transform = 'scale(' + (1.06 - .06 * rg).toFixed(4) + ')'; NODE[i].style.transform = 'scale(' + (1 + .04 * f3 + .09 * popOf(NPOP, i, t)).toFixed(4) + ')'; }
     // sub-nodes: dim context, a gentle bob (continuous), brighter next to the lit node
-    SUBS.forEach(function(s){ var f4 = fo[s.i], sp2 = toScreen([PT[s.i][0] + SUBD[s.n][3], PT[s.i][1] + SUBD[s.n][4]], cm), hw = (SUBD[s.n][2].length * 8.1 + 44) * cm[2] * 2, sz = safeK(sp2[0] - hw, sp2[0] + hw, sp2[1] - 32 * cm[2], sp2[1] + 32 * cm[2]), o = .32 + .4 * f4; s.el.style.opacity = o.toFixed(3); s.sl.style.opacity = ((1 - wide) * labelK(sp2[0] - hw, sp2[0] + hw, sp2[1] + 32 * cm[2])).toFixed(3); s.el.style.transform = 'translateY(' + (Math.sin(t * .8 + s.n * 1.3) * 4).toFixed(2) + 'px)'; s.ln.setAttribute('opacity', (.5 + .5 * f4).toFixed(3)); });
+    SUBS.forEach(function(s){ var f4 = fo[s.i], sp2 = toScreen([PT[s.i][0] + SUBD[s.n][3], PT[s.i][1] + SUBD[s.n][4]], cm), hw = (SUBD[s.n][2].length * 8.1 + 44) * cm[2] * 2, sz = safeK(sp2[0] - hw, sp2[0] + hw, sp2[1] - 32 * cm[2], sp2[1] + 32 * cm[2]), pp = popOf(SPOP, s.n, t), o = Math.min(1, .32 + .4 * f4 + .4 * pp); s.el.style.opacity = o.toFixed(3); s.sl.style.opacity = ((1 - wide) * labelK(sp2[0] - hw, sp2[0] + hw, sp2[1] + 32 * cm[2])).toFixed(3); s.el.style.transform = 'translateY(' + (Math.sin(t * .8 + s.n * 1.3) * 4).toFixed(2) + 'px) scale(' + (1 + .16 * pp).toFixed(4) + ')'; s.ln.setAttribute('opacity', (.5 + .5 * f4).toFixed(3)); });
     // links: the one short draw (cause -> effect) just before the camera follows it, then it stays lit
     LINKS.forEach(function(l){ var k = io(P(t, l.drawAt, l.drawAt + .4)); l.lit.setAttribute('stroke-dashoffset', (l.len * (1 - k)).toFixed(1)); l.lit.setAttribute('opacity', ((k > 0 ? .55 + .45 * Math.max(fo[l.to], fo[l.from] * .6) : 0) * (1 - io(P(t, 29.9, 30.4)))).toFixed(3)); if (l.head) l.head.setAttribute('opacity', (P(t, l.drawAt + .3, l.drawAt + .45)).toFixed(3)); });
     // panels: ghost before the move, content builds from 0.15 s after the move starts (before the camera lands), out as the camera leaves
