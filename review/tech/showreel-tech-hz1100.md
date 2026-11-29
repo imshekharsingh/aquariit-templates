@@ -29,7 +29,7 @@ PREMIUM: animation 7.5/10 (t 11.4-12.4 the number falls 16.7 to 0.91 while the g
 Researched improvement: a new ground hue 100 degrees from the last tech reel (the lab's colour gap, the 'clearly different hue' option; the light-ground option was built and dropped because Output QA LOOK fails any light ground against the dark gold), from design/references.md Lab v2 results.
 References used (design/references.md): R-ref 27 Nov 2026 (system-map grammar) and its rules; Lab v2 results 29 Nov (colour, still share, actions).
 Deliberate differences from the brief, for the critic: (a) no hub: the process has none; (b) the wide shots are small (scale 0.24) so the whole map fits between the title and the caption; their names are read on screen-space tags; (c) the kit pieces KREF.liveScreen / tick / numberFill are not imported: the scene builds the same behaviours itself (counts, filling ticks and cells); (d) the card layout and camera path are the tag-relay's (a deliberate reuse of a proven engine); the sameness is judged on frame 0 and the colour world; (e) the format field says showdown for the rotation (the last step is a 1,100 Hz against 60 Hz comparison) though the reel is a process map.
-PREFLIGHT-ALL: FAIL REVIEW - item 7 is PENDING: fix the reel (or swap the topic) before it is rendered or called ready (+1 more)
 
 Outside stills check (29 Nov 2026): ran on the Opus model because the Fable call failed with no usage credits; verdict REDO (see the direction card).
 Outside stills second re-check (29 Nov 2026): APPROVED (see the direction card).
+PREFLIGHT-ALL: PASS 7bbc7d61 (showreel-tech-hz1100, 46 s)
