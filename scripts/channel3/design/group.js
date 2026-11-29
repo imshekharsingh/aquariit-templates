@@ -1,117 +1,126 @@
 /*css:begin*/
-.rul{position:absolute;width:24px;border-radius:6px;background:repeating-linear-gradient(180deg,rgba(24,26,36,.9) 0 2px,transparent 2px 12px) left/9px 100% no-repeat,repeating-linear-gradient(180deg,rgba(24,26,36,.75) 0 2px,transparent 2px 60px) left/16px 100% no-repeat,linear-gradient(90deg,#ece7dd,#dcd5c7);box-shadow:0 10px 26px rgba(0,0,0,.35);z-index:1}
-.rul.r{transform:scaleX(-1)}
-#board{left:70px;top:396px;width:400px;height:370px;border-radius:4px;background:linear-gradient(170deg,#fdf6e6,#f0e2c6)}
-.ev{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;font-family:'Space Grotesk'}
-#tt{font:900 34px var(--d);color:#1d2a52;letter-spacing:-.01em}
-.lan{position:absolute;width:44px;height:58px;border-radius:16px;background:radial-gradient(60% 55% at 50% 50%,#fff2c4,#ffb347 60%,#e0701f);box-shadow:0 0 30px rgba(255,180,80,.7);transform-origin:50% -30px}
-.lan::before{content:'';position:absolute;left:21px;top:-30px;width:2px;height:30px;background:rgba(255,230,190,.6)}
-.pin{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a8a,#c62f2f);box-shadow:0 3px 4px rgba(0,0,0,.4);z-index:5}
-#beam{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,.08) 60%,transparent 70%);border:2px dashed rgba(255,255,255,.6);opacity:0;z-index:26}
+#topband{background:linear-gradient(180deg,rgba(6,24,20,.42) 0%,rgba(6,24,20,.84) 34%,rgba(6,24,20,.9) 86%,rgba(6,24,20,0) 100%)}
+#sbox{left:46px!important;top:410px!important;width:428px!important;height:306px!important}
+#board{left:46px;top:396px;width:428px;height:320px;border-radius:3px;background:linear-gradient(170deg,#fbf8ef,#efe9d8)}
+.ev{position:absolute;left:34px;white-space:nowrap;font-family:'Space Grotesk';color:#1b2a4a;z-index:5}
+.ev .w{display:inline-block;margin-right:.28em;border-radius:4px}
+#tt{top:20px;font:900 28px/44px 'Unbounded';letter-spacing:-.01em;color:#16254a}
+#d1,#d2{font:600 24px/28px 'Space Grotesk'}
+#pl,#ex{font:500 21px/28px 'Space Grotesk';color:#2c3a5c}
+#ex{color:#b4531f}
+.lan{position:absolute;width:40px;height:52px;border-radius:15px;background:radial-gradient(60% 55% at 50% 50%,#fff2c4,#ffb347 60%,#e0701f);box-shadow:0 0 26px rgba(255,180,80,.7);transform-origin:50% -26px;z-index:3}
+.lan::before{content:'';position:absolute;left:19px;top:-26px;width:2px;height:26px;background:rgba(80,60,40,.55)}
+.pin{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a8a,#c62f2f);box-shadow:0 3px 4px rgba(0,0,0,.4);z-index:6}
+#rail{position:absolute;left:0;top:0;width:0;height:0}
 /*css:end*/
 /*board:begin*/
-<div class="rul" style="left:8px;top:400px;height:246px"></div><div class="rul r" style="left:508px;top:400px;height:246px"></div>
 <div id="board" class="board">
-  <div class="lan" id="ln0" style="left:318px;top:196px"></div><div class="lan" id="ln1" style="left:352px;top:262px"></div><div class="lan" id="ln2" style="left:290px;top:282px"></div>
-  <div class="ev" id="tt">LANTERN WALK</div>
-  <div class="ev" id="d1">Saturday 23 Nov</div>
-  <div class="ev" id="d2">7 PM</div>
-  <div class="ev" id="pl">Riverside Park, east gate</div>
-  <div class="ev" id="ex">Free · bring a torch</div>
-  <div class="pin" style="left:8px;top:8px"></div><div class="pin" style="left:376px;top:8px"></div>
+  <div class="lan" id="ln0" style="left:350px;top:24px"></div><div class="lan" id="ln1" style="left:382px;top:36px;transform:scale(.8)"></div><div class="lan" id="ln2" style="left:312px;top:40px;transform:scale(.7)"></div>
+  <div class="ev" id="tt"></div>
+  <div class="ev" id="d1"></div>
+  <div class="ev" id="d2"></div>
+  <div class="ev" id="pl"></div>
+  <div class="ev" id="ex"></div>
+  <div class="pin" style="left:8px;top:8px"></div><div class="pin" style="left:405px;top:8px"></div>
 </div>
-<div id="beam"></div>
 /*board:end*/
 /*script:begin*/
 (function(){
-  var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#ffd27a', '#ff7a45');
-  var TEXT = "When is this event? You can't tell. Turns out, related things sit together. Fix one: date and time together. Fix two: the place right under. Fix three: space between groups. Found it in a second.";
-  var DUR = 16, BX = 70, BY = 396, V, PH, A = {}, CAM;
-  // A: date, time and place scattered, tiny and tilted; 1: date and time in one block; 2: the place under it; 3: space between the groups
-  var EV = {
-    tt: { A: { x: 22, y: 112, s: 1, r: -3 }, B: { x: 28, y: 34, s: 1, r: 0 }, g: 0 },
-    d1: { A: { x: 252, y: 24, s: .62, r: 7 }, B: { x: 28, y: 92, s: 1, r: 0 }, f: 1 },
-    d2: { A: { x: 28, y: 318, s: .62, r: -9 }, B: { x: 28, y: 124, s: 1, r: 0 }, f: 1 },
-    pl: { A: { x: 168, y: 246, s: .66, r: 11 }, B: { x: 28, y: 160, s: 1, r: 0 }, f: 2 },
-    ex: { A: { x: 30, y: 190, s: .8, r: -5 }, B: { x: 28, y: 300, s: 1, r: 0 }, f: 2 } };
-  var IDS = ['tt', 'd1', 'd2', 'pl', 'ex'];
+  var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#7fe0b8', '#3aa8ff');
+  // spoken sentences with breaths (rules-c3.md V1-V3). The before is the everyday draft: left-aligned, one size, every gap the same (B1, source: NN/g proximity)
+  var TEXT = "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now you can find it in a second.";
+  var DUR = 19, BX = 46, BY = 396, V, PH, A = {}, CAM;
+  var WORDS = { tt: 'Lantern Walk', d1: 'Saturday 23 November', d2: '7 PM to 9 PM', pl: 'Riverside Park, east gate', ex: 'Free, bring a torch' };
+  // y of each line inside the board: before (every gap 20), after fix 1 (time under date), after fix 2 (details under place), after fix 3 (the groups pulled apart)
+  var Y = { tt: [20, 20, 20, 20], d1: [83, 83, 83, 80], d2: [135, 118, 118, 115], pl: [187, 187, 187, 192], ex: [233, 233, 216, 220] };
+  var IDS = ['tt', 'd1', 'd2', 'pl', 'ex'], WEL = [];
+  function build(id){ var el = $(id); el.innerHTML = ''; WORDS[id].split(' ').forEach(function(w){ var s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.appendChild(s); WEL.push(s); }); }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
-    A.hook = at('You') - .1; A.tell = at('tell'); A.turns = at('Turns'); A.tog = at('together'); A.f1 = at('Fix'); A.date = at('date'); A.tog2 = at('together', 2); A.f2 = at('Fix', 2); A.under = at('under'); A.f3 = at('Fix', 3); A.groups = at('groups');
-    A.found = at('Found'); A.second = at('second'); A.end = Math.min(DUR - .2, V.end + .8); A.e1 = Math.min(DUR - 1.8, A.second + .9); A.e2 = Math.min(DUR - .8, A.second + 2);
+    A.hook = at('It\'s') - .1; A.hard = at('hard'); A.turns = at('Turns'); A.group = at('grouped'); A.f1 = at('First'); A.date = at('date'); A.tog = at('together'); A.f2 = at('Next'); A.pair = at('pair'); A.f3 = at('Then'); A.space = at('space');
+    A.calm = at('Now'); A.second = at('second'); A.proof = A.second + .6; A.e1 = A.proof + .9; A.end = Math.min(DUR - .2, A.e1 + 1.5);
+    A.s1 = A.tog - .05; A.s2 = A.pair + .1; A.s3 = A.space - .05; A.d1 = A.s1 + .55; A.d2 = A.s2 + .55; A.d3 = A.s3 + .6;
     window.COVER = .6;
-    var S = DT.S; S.sting(0); [.35, .65, .95].forEach(function(t0, i){ S.land(t0 + .05, 270, i + 1); KM.cue({ t: t0, k: 'tick', g: .08, p: i, x: 270, synth: true }); }); S.whoosh(0, 270, .4);
-    S.drag(A.hook, .5, 400, 120); S.drag(A.hook + .5, .5, 120, 360); S.stamp(A.tell + .1, 270); S.tint(A.tog, 270);
-    S.rise(A.f1 - .4, .45); S.click(A.date - .1, 380); S.drag(A.date, .6, 380, 120); S.snap(A.tog2, 120, 0); S.snap(A.tog2 + .15, 120, 1); A.d1 = A.tog2 + .45; S.done(A.d1, 150, 0);
-    S.rise(A.f2 - .1, .4); S.drag(A.under - .2, .4, 300, 120); S.snap(A.under + .2, 120, 2); A.d2 = A.under + .5; S.done(A.d2, 150, 2);
-    S.rise(A.f3 - .1, .4); S.drag(A.groups - .1, .6, 270, 270); A.d3 = A.groups + .6; S.done(A.d3, 270, 4);
-    S.whoosh(A.found - .1, 270, .3); S.reveal(A.second); S.land(A.e1, 200, 5); S.done(A.e2, 270, 6);
+    // sound (owner, 29 Nov: fewer, softer): one sound per story beat, none per moving element
+    var S = DT.S; S.sting(0); S.stamp(A.hard + .1, 270);
+    S.rise(A.f1 - .4, .45); S.snap(A.s1 + .1, 200, 0); S.done(A.d1, 200, 0);
+    S.rise(A.f2 - .1, .4); S.snap(A.s2 + .1, 200, 2); S.done(A.d2, 200, 2);
+    S.rise(A.f3 - .1, .4); S.drag(A.s3, .5, 200, 300); S.done(A.d3, 270, 4);
+    S.reveal(A.calm); S.flip(A.proof, .5); S.land(A.e1, 330, 5);
+    [A.turns + .1, A.s1 + .15, A.s2 + .15].forEach(function(t0, i){ KREF.tick(t0, { p: 2 + i * 2, x: 270, g: .7 }); });
+    // the reading light: a word at a time through the poster, silent but for a soft tick every fourth step (small actions inside the held object)
+    A.RL = []; for (var rt = A.turns + .15, q = 0; rt < A.second - .1; rt += .3, q++) { A.RL.push([rt, q]); if (q % 4 === 0) KREF.tick(rt, { p: q % 3 * 2, x: 270, g: .5 }); }
     CAM = KM.rig({ x: 270, y: 490, z: 1.06, drift: 1 }).pull(0, .55, 270, 490, 1);
-    [A.d1, A.d2, A.d3].forEach(function(d){ CAM.pushIn(d - .12, .28, 270, 490, 1.06).pull(d + .55, .6, 270, 490, 1); });
-    window.ALIGN = [{ at: A.end - .05, sel: '.ev', edge: 'left', why: 'every group starts on one edge' }];
+    [A.d1, A.d2, A.d3].forEach(function(d){ DT.close(CAM, d, 1.05, BY); });
+    window.ALIGN = [{ at: A.end - .05, sel: '.ev', edge: 'left', why: 'every line starts on one edge' }];
     window.HOLDS = [[A.end, DUR]];
-    KM.publish(DT.score(A.found, A.f1));
+    var SCORE = DT.score(A.calm, A.f1); SCORE.bed.gain = .24; KM.publish(SCORE);
+    window.TRANSITIONS = [[A.proof - .1, A.proof + .2, 'before flashes back']];
   }
+  function lineY(id, k1, k2, k3){ var y = Y[id]; return mix(mix(mix(y[0], y[1], k1), y[2], k2), y[3], k3); }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var c = CAM.apply($('world'), t, null); KM.lights(t, c);
     DT.intro($('board'), t + .6, .55);
-    var K = [0, DT.spring(t, A.date + .1, .8), DT.spring(t, A.under - .1, .7), DT.spring(t, A.groups - .05, .8)], k3 = K[3];
-    IDS.forEach(function(id){ var e = EV[id], el = $(id), k = id === 'tt' ? K[1] : K[e.f], a = e.A, b = e.B, gy = id === 'tt' ? 0 : (id === 'ex' ? 0 : 14 * k3);
-      var x = mix(a.x, b.x, k), y = mix(a.y, b.y, k) + gy - (id === 'tt' ? 0 : 0), s = mix(a.s, b.s, k), r = mix(a.r, b.r, k);
-      if (id === 'd1' || id === 'd2') { el.style.font = '700 20px var(--f)'; el.style.color = '#1d1a16'; } else if (id === 'pl') { el.style.font = '500 17px var(--f)'; el.style.color = '#44506e'; } else if (id === 'ex') { el.style.font = '500 15px var(--f)'; el.style.color = '#c4572a'; el.style.letterSpacing = '.04em'; }
-      el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')'; });
-    for (var i = 0; i < 3; i++) { var ln = $('ln' + i); ln.style.transform = 'rotate(' + (Math.sin(t * 1.6 + i * 1.3) * 6).toFixed(2) + 'deg) scale(' + [1, .8, .7][i] + ')'; }
-    DT.mood(t, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5)));
+    var k1 = DT.spring(t, A.s1, .7), k2 = DT.spring(t, A.s2, .7), k3 = DT.spring(t, A.s3, .8);
+    IDS.forEach(function(id){ $(id).style.top = lineY(id, k1, k2, k3).toFixed(1) + 'px'; });
+    $('d1').style.fontWeight = $('d2').style.fontWeight = t >= A.d1 ? 700 : 600; $('d1').style.fontSize = $('d2').style.fontSize = mix(24, 26, k1).toFixed(2) + 'px';
+    for (var i = 0; i < 3; i++) { var ln = $('ln' + i); ln.style.transform = 'rotate(' + (Math.sin(t * 1.6 + i * 1.3) * 7).toFixed(2) + 'deg) scale(' + [1, .8, .7][i] + ')'; ln.style.boxShadow = '0 0 ' + (22 + 8 * Math.sin(t * 3 + i)).toFixed(1) + 'px rgba(255,180,80,.7)'; }
+    var mood = Math.min(1, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5)));
+    DT.mood(t, mood); $('ctx').style.filter = 'grayscale(' + (.2 * (1 - mood)).toFixed(3) + ') brightness(' + (.8 + .2 * mood).toFixed(3) + ') saturate(1)';
     DT.sweep(t, [A.d1, A.d2, A.d3, A.second]);
     DT.hook(t, '<i>When</i> <i>is</i> <i>this</i> <em><i>event?</i></em>', A.hook);
-    // frame 0: the three facts ringed where they hide
-    var ro = 1 - P(t, A.turns - .3, A.turns);
-    [[.35, { x: BX + 244, y: BY + 14, w: 120, h: 34, r: 10 }, 'DATE?', BX + 290, BY + 330], [.65, { x: BX + 20, y: BY + 306, w: 66, h: 34, r: 10 }, 'TIME?', BX + 20, BY + 330], [.95, { x: BX + 160, y: BY + 238, w: 150, h: 58, r: 12 }, 'WHERE?', BX + 150, BY + 330]].forEach(function(q, i){
-      DT.box('ring' + i, q[1], P(t, q[0], q[0] + .3) * ro, '#ff5f5f'); DT.chip('rl' + i, q[2], q[3], q[4], P(t, q[0] + .1, q[0] + .35) * ro, 'r sm'); });
-    // the search beam hunts across the poster (lost), and at the end finds the block at once
-    var bm = $('beam'), hu = P(t, A.hook, A.turns), pts = [[BX + 80, BY + 60], [BX + 320, BY + 300], [BX + 120, BY + 220], [BX + 300, BY + 90], [BX + 200, BY + 180]], si = Math.min(3, Math.floor(hu * 4)), sf = E.inOut3(hu * 4 - si);
-    var bx = mix(pts[si][0], pts[si + 1][0], sf), by = mix(pts[si][1], pts[si + 1][1], sf), fo = P(t, A.found - .2, A.found + .2), fx = BX + 100, fy = BY + mix(EV.d1.B.y, EV.d2.B.y, .5) + 20;
-    if (t >= A.found - .2) { bx = mix(BX + 300, fx, E.out3(P(t, A.found - .2, A.found + .2))); by = mix(BY + 300, fy, E.out3(P(t, A.found - .2, A.found + .2))); }
-    bm.style.left = bx.toFixed(1) + 'px'; bm.style.top = by.toFixed(1) + 'px'; bm.style.opacity = Math.max(P(t, A.hook, A.hook + .2) * (1 - P(t, A.turns, A.turns + .3)), fo * (1 - P(t, A.e1, A.e1 + .3))).toFixed(3);
-    DT.chip('lost', 'DATE · <b>LOST</b>', 300, 396, P(t, A.tell - .1, A.tell + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
-    DT.chip('tg', 'RELATED · <b>TOGETHER</b>', 120, 396, P(t, A.tog - .1, A.tog + .2) - P(t, A.f1 - .2, A.f1 + .1));
-    // fix one: date and time pulled into one block
-    var b1 = { x: BX + 22, y: BY + 86 + 14 * k3, w: 210, h: 66 }; DT.sel('s1', b1, P(t, A.tog2 - .2, A.tog2 + .2) * (1 - P(t, A.d1 + .2, A.d1 + .5)));
-    DT.chip('c1', 'DATE + TIME · <b>ONE BLOCK</b>', 120, 396, P(t, A.tog2, A.tog2 + .3) - P(t, A.f2 - .1, A.f2 + .2));
-    // fix two: the place snaps in right under
-    DT.line('g2', BX + 28, BY + 154 + 14 * k3, BX + 300, BY + 154 + 14 * k3, P(t, A.under - .2, A.under + .2) * (1 - P(t, A.d2 + .2, A.d2 + .5)), '#ffb35a', 2, '6 5');
-    DT.chip('c2', 'PLACE · <b>RIGHT UNDER</b>', 160, 396, P(t, A.under, A.under + .3) - P(t, A.f3 - .1, A.f3 + .2));
-    // fix three: the gaps between groups open, measured
-    var mk = P(t, A.groups - .1, A.groups + .3) * (1 - P(t, A.found - .2, A.found + .1));
-    DT.measure('gA', BX + 300, BY + 76, BY + 86 + 14 * k3, mk, 'GAP', 1); DT.measure('gB', BX + 300, BY + 186 + 14 * k3, BY + 296, mk, 'GAP', 1);
-    DT.chip('c3', 'SPACE · <b>BETWEEN GROUPS</b>', 120, 396, P(t, A.groups, A.groups + .3) - P(t, A.found - .2, A.found + .1));
-    [[A.d1, BX + 120, BY + 120], [A.d2, BX + 120, BY + 175], [A.d3, BX + 300, BY + 200]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#ffb35a'); });
+    // frame 0: every gap measured, and every one the same (the one mistake), in the rail chip below the poster
+    var ro = 1 - P(t, A.turns - .3, A.turns), by0 = function(id){ return BY + Y[id][0]; };
+    [['g0', by0('tt') + 44, by0('d1'), .3], ['g1', by0('d1') + 33, by0('d2'), .5], ['g2', by0('d2') + 33, by0('pl'), .7], ['g3', by0('pl') + 27, by0('ex'), .9]].forEach(function(g){
+      DT.measure(g[0], BX + 372, g[1], g[2], P(t, g[3], g[3] + .3) * ro, '19', 1); });
+    var RY = 718;
+    DT.chip('same', 'EVERY GAP · <b>THE SAME</b>', 120, RY, P(t, .5, .8) - P(t, A.hard - .1, A.hard + .1), 'r');
+    DT.chip('lost', 'DATE · <b>LOST</b>', 130, RY, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
+    DT.chip('tg', 'NOTHING · <b>GROUPED</b>', 120, RY, P(t, A.turns + .1, A.turns + .4) - P(t, A.f1 - .2, A.f1 + .1));
+    // fix 1: date and time pulled into one group
+    var gy = function(a, b){ return BY + lineY(a, k1, k2, k3) - 4; }, ge = function(id){ return BY + lineY(id, k1, k2, k3) + (id === 'd2' || id === 'd1' ? 36 : 30); };
+    DT.sel('s1', { x: BX + 22, y: gy('d1'), w: 280, h: ge('d2') - gy('d1') }, P(t, A.s1 - .2, A.s1 + .2) * (1 - P(t, A.d1 + .2, A.d1 + .5)));
+    DT.chip('c1', 'DATE + TIME · <b>ONE GROUP</b>', 130, RY, P(t, A.s1, A.s1 + .3) - P(t, A.f2 - .1, A.f2 + .2));
+    // fix 2: the place and its details pair up
+    DT.sel('s2', { x: BX + 22, y: gy('pl'), w: 300, h: ge('ex') - gy('pl') }, P(t, A.s2 - .2, A.s2 + .2) * (1 - P(t, A.d2 + .2, A.d2 + .5)));
+    DT.chip('c2', 'PLACE + DETAILS · <b>ONE GROUP</b>', 90, RY, P(t, A.s2, A.s2 + .3) - P(t, A.f3 - .1, A.f3 + .2));
+    // fix 3: space opens between the groups, measured
+    var mk = P(t, A.s3 - .1, A.s3 + .3) * (1 - P(t, A.calm - .25, A.calm + .05));
+    DT.measure('gap', BX + 372, BY + lineY('d2', k1, k2, k3) + 33, BY + lineY('pl', k1, k2, k3), mk, '44', 1);
+    DT.chip('c3', 'SPACE · <b>BETWEEN GROUPS</b>', 100, RY, P(t, A.s3, A.s3 + .3) - P(t, A.calm - .25, A.calm + .05));
+    [[A.d1, BX + 120, BY + 130], [A.d2, BX + 120, BY + 226], [A.d3, BX + 200, BY + 170]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#7fe0b8'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
-    $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(255,179,90,.55)';
-    DT.box('fd', { x: BX + 18, y: BY + 84 + 14 * k3, w: 240, h: 110, r: 12 }, P(t, A.second - .2, A.second + .3), '#5ee0a0');
-    DT.chip('win', 'FOUND IN <b>A SECOND</b>', 150, 396, P(t, A.second - .2, A.second + .1) - P(t, A.e2 - .2, A.e2 + .1), 'g');
-    DT.chip('win2', 'WHEN · WHERE · <b>GROUPED</b>', 120, 396, P(t, A.e2, A.e2 + .3), 'g');
-    DT.burst('b3', BX + 250, BY + 100, t, A.e1, '#5ee0a0');
-    DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.found, end: 1, sym: '✓', label: 'FOUND' }]);
-    DT.title(t, [{ t: A.hook, html: 'Where is the <em>date</em>?' }, { t: A.f1, html: 'Fix 1 · <em>one block</em>' }, { t: A.f2, html: 'Fix 2 · <em>place under</em>' }, { t: A.f3, html: 'Fix 3 · <em>space groups</em>' }, { t: A.found, html: 'Found it. <em>Fast.</em>' }]);
-    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), A.end, function(w){ return /^(tell|together|date|time|place|under|space|groups|second)/i.test(w) ? 'var(--amb)' : null; });
+    $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(127,224,184,.6)';
+    DT.box('fd', { x: BX + 18, y: BY + 72, w: 300, h: 82 }, P(t, A.second - .2, A.second + .3), '#5ee0a0');
+    DT.chip('win', 'FOUND IN <b>A SECOND</b>', 130, RY, P(t, A.calm - .1, A.calm + .2) - P(t, A.e1 - .1, A.e1 + .2), 'g');
+    DT.chip('win2', 'WHEN · WHERE · <b>GROUPED</b>', 100, RY, P(t, A.e1, A.e1 + .3), 'g');
+    DT.burst('b3', BX + 200, BY + 100, t, A.proof - .3, '#5ee0a0');
+    // the reading light: one word after another, stuttering over the lost date and gliding once the groups are made
+    var ri = -1; (A.RL || []).forEach(function(r){ if (t >= r[0]) ri = r[1]; });
+    WEL.forEach(function(w, i){ var on = ri >= 0 && i === ri % WEL.length && t < A.second; w.style.background = on ? 'rgba(127,224,184,.55)' : 'transparent'; });
+    DT.proof(t, A.proof, { flash: .5, x: BX + 14, y: BY + 258, s: .19, tx: BX + 14 + 81 + 10, ty: BY + 264 });
+    DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.calm, end: 1, sym: '✓', label: 'FOUND' }]);
+    $('dial').style.opacity = P(t, A.hook - .2, A.hook + .2).toFixed(3);   // the dial shows from the claim on, so the top band is never empty (owner 29 Nov)
+    DT.title(t, [{ t: A.hook, html: 'Date <em>lost</em>' }, { t: A.f1, html: '<em>Together</em>' }, { t: A.f2, html: '<em>Paired</em>' }, { t: A.f3, html: '<em>Space</em>' }, { t: A.calm, html: '<em>Found.</em>' }]);
+    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), Math.min(A.end, V.end + .8), function(w){ return /^(hard|grouped|date|time|together|pair|place|space|groups|second)/i.test(w) ? 'var(--amb)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
-  Promise.all(["700 20px 'Space Grotesk'", "500 17px 'Space Grotesk'", "900 34px 'Unbounded'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
-    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+  Promise.all(["600 24px 'Space Grotesk'", "700 26px 'Space Grotesk'", "500 21px 'Space Grotesk'", "900 28px 'Unbounded'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
+    .then(function(){ IDS.forEach(build); anchors(); seek(1.2); DT.keep($('board')); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 /*script:end*/
 
 /*stage:begin*/
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,#b88d5e 0%,#a87d50 50%,#946a42 100%)"></div>
-<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(70,40,15,.35) 1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(circle,rgba(255,230,190,.18) 1px,transparent 1.6px) 3px 4px/9px 9px"></div>
-<div style="position:absolute;left:-20px;top:-20px;width:580px;height:30px;background:linear-gradient(180deg,#6b4a2c,#4e341e)"></div>
-<div style="position:absolute;left:-10px;top:300px;width:90px;height:120px;background:#f4efe4;transform:rotate(-8deg);box-shadow:0 6px 12px rgba(0,0,0,.3)"></div>
-<div style="position:absolute;left:470px;top:520px;width:100px;height:130px;background:#ffe27a;transform:rotate(7deg);box-shadow:0 6px 12px rgba(0,0,0,.3)"></div>
-<div style="position:absolute;left:60px;top:800px;width:150px;height:110px;background:#cfe8ff;transform:rotate(4deg);box-shadow:0 6px 12px rgba(0,0,0,.3)"></div>
-<div style="position:absolute;left:330px;top:810px;width:140px;height:100px;background:#ffd0d8;transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.3)"></div>
-<div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(255,226,170,.5),transparent 75%)"></div>
-<div class="lit" style="background:linear-gradient(180deg,rgba(255,200,130,.14),rgba(255,170,100,.05))"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(170deg,#2f6a5a 0%,#27584b 50%,#1f4a3f 100%)"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(10,40,32,.45) 1px,transparent 1.6px) 0 0/6px 6px,radial-gradient(circle,rgba(190,235,215,.16) 1px,transparent 1.6px) 3px 3px/8px 8px"></div>
+<div style="position:absolute;left:-20px;top:-20px;width:660px;height:34px;background:linear-gradient(180deg,#d9d3c4,#9b958a)"></div>
+<div style="position:absolute;left:28px;top:44px;width:150px;height:120px;background:#f4efe4;transform:rotate(-7deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:250px;top:30px;width:120px;height:96px;background:#ffe27a;transform:rotate(5deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:398px;top:58px;width:130px;height:110px;background:#cfe8ff;transform:rotate(-4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:-14px;top:760px;width:190px;height:150px;background:#ffd0d8;transform:rotate(4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:380px;top:790px;width:170px;height:140px;background:#f4efe4;transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(210,255,235,.42),transparent 75%)"></div>
+<div class="lit" style="background:linear-gradient(180deg,rgba(200,255,230,.12),rgba(160,230,200,.05))"></div>
 /*stage:end*/
