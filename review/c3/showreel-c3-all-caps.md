@@ -16,7 +16,7 @@ qa/align.mjs on scripts/channel3/all-caps.json.
 10. Facts: PASS: all-caps text is harder to read at body sizes; lowercase letters have varied shapes (some tall, some short, some descend), caps are rectangular; caps are fine for headings shorter than one line and labels; always add letterspacing to caps (Butterick, All caps); 5-12% extra letterspacing for caps (Butterick, Letterspacing); the shop is invented; sources (read in full in the Sources run 44949452447): All caps (Butterick's Practical Typography); Letterspacing (Butterick's Practical Typography)
 11. Post data: PASS: captions.json entry (c3, engine design, concept, postOn 2026-11-29, postAt 14:00); caption: the claim, the fixes as a numbered list with one reason each, a save ask and one question; 6 keywords, 5 hashtags; 2 sources
 12. Review file: PASS: this file, items 1-12 and 14-20 before the one render; ALIGN: ok (1 groups); local Output QA copy: FILL median 92% (3% of samples under 80%), GRADE subject vs surroundings 0.74, ELEMENTS longest gap 1.5 s at 14.5-16.0 s
-13. After the render: PENDING (render 1 not started)
+13. After the render: PASS on render 1 (run 46219749812): OUTPUT QA PASS (PACE 2.72 words/s, LOUD -14.0 LUFS / -2.5 dBTP, SOUND 76 of 76 cues audible, COLOUR saturated fill at most 2 %, GRADE 0.69, LOOK matches gold, DEAD none, FILL 92 %, ELEMENTS longest gap 1.7 s, VARIETY 11 %)
 14. Cuts: PASS: FLOW: cuts 0
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 100% (median step 1.5, 0 declared transitions)
@@ -34,3 +34,5 @@ PREMIUM: animation 7/10 (t 5.5-7 letters flip to sentence case, 8-9 heading), cl
 STILLS CHECK: PENDING (outside session)
 Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
 PREFLIGHT-ALL: PASS 8759c8ea (showreel-c3-all-caps, 20 s)
+
+REAL-MP4 LAB (refs-study lab:true run 46227629470, render 1, 18.0 s): ACTIONS 3.61 a second (picture 2.56, aim 2.5+: just ok), moving at once 2.98 (picture 2.5), cuts 0, camera 1 %; longest picture gap 1.4 s with 4 gaps over 1 s (0.0-1.4, 2.9-4.3, 8.1-9.3, 13.6-14.7; aim no gap over 1.2 s: missed by 0.2 s). HITS 1.17 a second (tap-targets 1.31, text-on-photo 0.80, references 1.13). BALANCE (estimate): effects -3.6 dB against the voice, music bed -26 dBFS = 11 dB under the voice (references 10-14: closed). COLOUR: mean hue 22, saturation 30 %, contrast 92 %. SAMENESS against its last 3: text-on-photo 49, price-list 75, fix-invite 64, nearest 75 against threshold 70: the lab says LOOKS LIKE THE LAST REELS (price-list also has mean hue 22: warm brown-red wall); reviewer to judge whether frame 0 next to price-list's looks new at a glance. Strips and the 2 fps sheet: node scripts/media/from-log.mjs 46227629470 <dir>.
