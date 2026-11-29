@@ -87,7 +87,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   var PT = [null, [420, 380], [1060, 380], [1060, 860], [C[0] + R * Math.cos(Math.PI / 6), C[1] + R * Math.sin(Math.PI / 6)], [C[0] + R * Math.cos(5 * Math.PI / 6), C[1] + R * Math.sin(5 * Math.PI / 6)], [420, 1000]];
   var COL = [[214,238,228],[255,92,56],[16,160,150],[238,160,20],[44,112,232],[214,50,122],[62,176,72]];
   var NAME = ['', 'YOUR GAME', 'THE CABLE', 'THE PANEL', 'PER SECOND', 'DUAL MODE', 'VS 60 HZ'];
-  var LAB = ['', ['YOUR', 'GAME'], ['THE', 'CABLE'], ['THE', 'PANEL'], ['HOW', 'OFTEN'], ['DUAL', 'MODE'], ['VS', '60 HZ']];
+  var LAB = ['', ['YOUR', 'GAME'], ['THE', 'CABLE'], ['THE', 'PANEL'], ['PER', 'SECOND'], ['DUAL', 'MODE'], ['VS', '60 HZ']];
   // camera stops: [x, y, scale] (screen centre of the map area is x 256, y 452); 0 = the whole map, 7 = the whole map again (payoff)
   var WIDE0 = [885, 724, .24], WIDE1 = [885, 744, .24];
   var STOP = [[745, 690, .94], [740, 600, .5], [1250, 610, .5], [1060, 1080, .51], [1120, 1150, .51], [1000, 1180, .51], [650, 740, .5], WIDE1];
@@ -162,7 +162,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
     var tg = E(tagsEl, 'tg', '--c:' + rgb(c), '<i>' + i + '</i>' + NAME[i]); TAG.push(tg);
   }
   // sub-nodes: 1-2 small real things per node (icon + short label), dim context that fills the map (each bobs gently, continuous)
-  var SUBD = [[1, 'game', 'GPU', -260, -40], [1, 'bolt', 'A PICTURE', -250, 200], [2, 'cable', 'DP 2.1', 300, -40], [2, 'cable', 'HDMI 2.1', 280, 120], [3, 'clock', '0.91 MS', -300, -60], [3, 'grid', '1 MS GTG', 290, 20],
+  var SUBD = [[1, 'game', 'GPU', -260, -40], [1, 'bolt', 'A PICTURE', -250, 200], [2, 'cable', 'DP 2.1', 300, -40], [3, 'clock', '0.91 MS', -300, -60], [3, 'grid', '1 MS GTG', 290, 20],
     [4, 'bolt', '1,100 HZ', 120, 260], [4, 'eye', 'IN HD', 260, -170], [5, 'grid', 'QHD 600', -230, 170], [5, 'bolt', 'HD 1,100', -40, 300], [6, 'clock', '60 HZ', -250, 120], [6, 'eye', 'CLEAR MOTION', -110, 300]];
   var SUBS = SUBD.map(function(d, n){ var c = COL[d[0]], w = 62 + 18 + d[2].length * 16.2 + 8; var el = E(subsEl, 'sub', 'left:' + (PT[d[0]][0] + d[3] - w / 2) + 'px;top:' + (PT[d[0]][1] + d[4] - 32) + 'px;--c:' + rgb(c, .7), sico(d[1], rgb(c)) + '<span class="sl">' + d[2] + '</span>');
     var x1 = PT[d[0]][0] + d[3], y1 = PT[d[0]][1] + d[4], L = S(lines, 'line', { x1: PT[d[0]][0], y1: PT[d[0]][1], x2: x1, y2: y1, stroke: rgb(c, .32), 'stroke-width': 2, 'stroke-dasharray': '4 9' });
@@ -225,7 +225,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   (function(){ var p = PAN[3], cs = rgb(COL[3]); E(p, 'ph', '', 'THE PANEL');
     var gd = svgBox(p, 'left:24px;top:70px', 150, 110), cells = [], sw;
     for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) cells.push(S(gd._s, 'rect', { x: 4 + c * 24, y: 4 + r * 26, width: 20, height: 22, rx: 5, fill: cs, opacity: .25 }));
-    var big = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:#fff;white-space:nowrap', '16.7'), big2 = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:' + cs + ';white-space:nowrap', '0.91'), un = E(p, '', 'left:196px;top:156px;font:800 22px/1 var(--m);letter-spacing:.03em;color:' + cs + ';white-space:nowrap', 'MS A PICTURE'), sm = E(p, '', 'left:24px;top:214px;font:800 24px/1.2 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'THE NEW ONE: 0.91 MS');
+    var big = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:#fff;white-space:nowrap', '16.7'), big2 = E(p, '', 'left:196px;top:84px;font:800 62px/1 var(--m);color:' + cs + ';white-space:nowrap', '0.91'), un = E(p, '', 'left:196px;top:156px;font:800 24px/1 var(--m);letter-spacing:.02em;color:' + cs + ';white-space:nowrap', 'MS A PICTURE'), sm = E(p, '', 'left:24px;top:214px;font:800 24px/1.2 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'THE NEW ONE: 0.91 MS');
     X[3] = function(lt, t){ ent(gd, lt, .05, 'l', .3); cells.forEach(function(c, n){ var rr = Math.floor(n / 6), u = P(lt, .35 + rr * .1, .55 + rr * .1); c.setAttribute('opacity', (.25 + .75 * u).toFixed(3)); });
       ent(big, lt, .3, 'up', .3); ent(un, lt, .55, 'up', .3); var k = io(P(lt, 1.0, 1.6)); big.style.opacity = (cl(P(lt, .3, .45)) * (1 - k)).toFixed(3); big.style.transform = 'translateY(' + (-30 * k).toFixed(2) + 'px)';
       big2.style.opacity = k.toFixed(3); big2.style.transform = 'translateY(' + (30 * (1 - k)).toFixed(2) + 'px) scale(' + (.9 + .1 * k).toFixed(3) + ')'; ent(sm, lt, 1.9, 'up', .35); };
@@ -242,15 +242,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   (function(){ var p = PAN[5], cs = rgb(COL[5]); E(p, 'ph', '', 'DUAL MODE');
     var a = E(p, 'chip', 'left:24px;top:76px;height:70px;line-height:66px;font-size:30px;--c:' + cs + ';width:200px', 'HD  1,100'), b = E(p, 'chip', 'left:240px;top:76px;height:70px;line-height:66px;font-size:30px;--c:' + cs + ';width:200px', 'QHD  600');
     var tg = E(p, '', 'left:150px;top:176px;width:170px;height:46px;border-radius:23px;border:3px solid ' + cs + ';background:rgba(255,255,255,.06)', ''), kn = E(tg, '', 'left:5px;top:5px;width:30px;height:30px;border-radius:50%;background:#fff', '');
-    var l1 = E(p, '', 'left:24px;top:190px;font:800 22px/1 var(--m);letter-spacing:.05em;color:#fff;white-space:nowrap', 'SPEED'), l2 = E(p, '', 'left:344px;top:190px;font:800 22px/1 var(--m);letter-spacing:.05em;color:#fff;white-space:nowrap', 'SHARP');
+    var l1 = E(p, '', 'left:24px;top:190px;font:800 24px/1 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'SPEED'), l2 = E(p, '', 'left:336px;top:190px;font:800 24px/1 var(--m);letter-spacing:.04em;color:#fff;white-space:nowrap', 'SHARP');
     X[5] = function(lt, t){ ent(a, lt, .1, 'l', .3); ent(b, lt, .25, 'r', .3); ent(tg, lt, .4, 'up', .3); ent(l1, lt, .6, 'up', .3); ent(l2, lt, .7, 'up', .3);
       var k = io(P(lt, 1.2, 1.7)); kn.style.transform = 'translateX(' + (120 * k).toFixed(2) + 'px)'; a.style.background = rgb(cmix([255, 255, 255], COL[5], 1 - k), .22 * (1 - k) + .04); b.style.background = rgb(COL[5], .04 + .22 * k); a.style.opacity = (cl((lt - .1) * 3.3) * (1 - .55 * k)).toFixed(3); b.style.opacity = (cl((lt - .25) * 3.3) * (.45 + .55 * k)).toFixed(3); };
   })();
   // 6: VS 60 HZ: one square on a 60 Hz screen against about eighteen on this one
   var NETD = [];
   (function(){ var p = PAN[6], cs = rgb(COL[6]); E(p, 'ph', '', 'VS A 60 HZ SCREEN');
-    var r1 = E(p, '', 'left:24px;top:70px;font:800 22px/1 var(--m);letter-spacing:.05em;color:rgba(255,255,255,.7);white-space:nowrap', '60 HZ'), r2 = E(p, '', 'left:24px;top:132px;font:800 22px/1 var(--m);letter-spacing:.05em;color:' + cs + ';white-space:nowrap', '1,100 HZ');
-    var g = svgBox(p, 'left:150px;top:62px', 300, 120), sq = [];
+    var r1 = E(p, '', 'left:24px;top:70px;font:800 24px/1 var(--m);letter-spacing:.03em;color:rgba(255,255,255,.8);white-space:nowrap', '60 HZ'), r2 = E(p, '', 'left:24px;top:132px;font:800 24px/1 var(--m);letter-spacing:.0em;color:' + cs + ';white-space:nowrap', '1,100');
+    var g = svgBox(p, 'left:130px;top:62px', 300, 120), sq = [];
     sq.push(S(g._s, 'rect', { x: 2, y: 2, width: 26, height: 26, rx: 6, fill: '#fff', opacity: 0 }));
     for (var n = 0; n < 18; n++) sq.push(S(g._s, 'rect', { x: 2 + (n % 9) * 31, y: 56 + Math.floor(n / 9) * 31, width: 26, height: 26, rx: 6, fill: cs, opacity: 0 }));
     var big = E(p, '', 'left:24px;top:206px;font:800 52px/1 var(--m);color:' + cs + ';white-space:nowrap', 'ABOUT 18X');
@@ -262,7 +262,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   var CWH = [E(cw, '', 'left:22px;top:20px;width:20px;height:20px;border-radius:50%;background:' + rgb(COL[6]), ''), E(cw, 'ph', 'left:52px;top:18px;color:#fff;letter-spacing:.06em', 'FAST GAME'), E(cw, '', 'left:0;top:58px;width:470px;height:2px;background:rgba(255,255,255,.12)', '')];
   var cq = bubble(cw);
   var wm = svgBox(cw, 'left:20px;top:152px;overflow:hidden;border-radius:18px;background:#111620;border:2px solid rgba(255,255,255,.16)', 430, 130), WTR = [];
-  for (var wq = 0; wq < 5; wq++) WTR.push(S(wm._s, 'circle', { cx: 0, cy: 70, r: 15, fill: rgb(COL[1]), opacity: 0 })); S(wm._s, 'line', { x1: 0, y1: 118, x2: 430, y2: 118, stroke: 'rgba(255,255,255,.18)', 'stroke-width': 3 });
+  for (var wq = 0; wq < 5; wq++) WTR.push(S(wm._s, 'circle', { cx: 0, cy: 70, r: 22, fill: rgb(COL[1]), opacity: 0 })); S(wm._s, 'line', { x1: 0, y1: 118, x2: 430, y2: 118, stroke: 'rgba(255,255,255,.18)', 'stroke-width': 3 });
   WIN_R = ringsOf(wm._s, 20, 20, rgb(COL[1]), 0);
   var wl = E(cw, '', 'left:34px;top:164px;height:42px;border-radius:21px;background:#0c0e14;border:2px solid ' + rgb(COL[1]) + ';padding:0 16px;font:800 24px/38px var(--m);letter-spacing:.05em;color:#fff;white-space:nowrap', 'AN OLD 60 HZ SCREEN');
 
@@ -291,7 +291,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
   // ---- captions: word by word from the real voice (window.setVoice); the box comes with its first word; groups cross-fade (no instant swap)
   var WORDS = [], GR = [], KEY = { pictures: 1, game: 1, cable: 1, panel: 1, millisecond: 1, eleven: 1, hundred: 1, hd: 1, dual: 1, mode: 1, sharpness: 1, speed: 1, eighteen: 1, sixty: 1, hertz: 1, yes: 1 }, capEls = [], capG = -1;
   // the script itself (the config's voice.text): captions show its words WITH their marks ("One:", "in,", "text."), so every step number keeps its pause
-  var SCRIPT = 'How many pictures can a screen draw every second? One: your game draws a picture. Two: a cable carries each picture to the screen. Three: the panel redraws it in under one millisecond. Four: up to eleven hundred times a second, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one on a sixty hertz screen. So yes: eleven hundred pictures, every second.'.split(/\s+/);
+  var SCRIPT = 'How many pictures can a screen draw every second? One: your game draws a picture. Two: a cable carries each picture to the screen. Three: the panel redraws it in under one millisecond. Four: up to eleven hundred times a second, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one at sixty hertz. So yes: eleven hundred pictures, every second.'.split(/\s+/);
   var letters = function(x){ return String(x).toLowerCase().replace(/[^a-z0-9]/g, ''); };
   // a group is one sentence (critic, render 1: no lone words left in the box); a sentence of 10+ words splits once at its comma
   function groups(){ GR = []; var cur = [];
@@ -367,7 +367,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#07120f;font-famil
       if (kp > 0) X[pi](t - pin, t); }
     // the opening window: the pin pulses, then it hands over to panel 1 during the pull-back (2.85-3.25 s); the last move (29.8-30.4 s) brings it back (the loop)
     var cwo = t < 10 ? 1 - io(P(t, 3.45, 3.85)) : io(P(t, 29.85, 30.3)); cw.style.opacity = cwo.toFixed(3); cw.style.visibility = cwo > 0 ? 'visible' : 'hidden';
-    if (cwo > 0){ WTR.forEach(function(c, q){ var tt = t - q * .06; c.setAttribute('cx', (215 + 170 * Math.sin(tt * 2.3)).toFixed(1)); c.setAttribute('cy', (66 + 26 * Math.sin(tt * 4.6)).toFixed(1)); c.setAttribute('opacity', (q === 0 ? 1 : .42 - q * .07).toFixed(3)); }); wl.style.opacity = '1'; wm.style.opacity = '1';
+    if (cwo > 0){ WTR.forEach(function(c, q){ var tt = t - q * .11; c.setAttribute('cx', (215 + 170 * Math.sin(tt * 2.3 + 1.1)).toFixed(1)); c.setAttribute('cy', (66 + 24 * Math.sin(tt * 4.6)).toFixed(1)); c.setAttribute('opacity', (q === 0 ? 1 : .5 - q * .08).toFixed(3)); }); wl.style.opacity = '1'; wm.style.opacity = '1';
       var hk0 = t < 10 ? 1 - io(P(t, 3.45, 3.65)) : cwo; CWH.forEach(function(e){ e.style.opacity = hk0.toFixed(3); }); cq.style.opacity = '1'; }
     P1H.style.opacity = t < 4.6 ? io(P(t, 3.65, 3.85)).toFixed(3) : '1';
     // tags (screen space) on the wide shots, so every node's name reads at phone size on the whole map

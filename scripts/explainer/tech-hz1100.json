@@ -12,7 +12,7 @@
  "grain": 2,
  "cover": 0.6,
  "voice": {
-  "text": "How many pictures can a screen draw every second? One: your game draws a picture. Two: a cable carries each picture to the screen. Three: the panel redraws it in under one millisecond. Four: up to eleven hundred times a second, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one on a sixty hertz screen. So yes: eleven hundred pictures, every second.",
+  "text": "How many pictures can a screen draw every second? One: your game draws a picture. Two: a cable carries each picture to the screen. Three: the panel redraws it in under one millisecond. Four: up to eleven hundred times a second, in HD. Five: Dual Mode trades sharpness for speed. Six: about eighteen for every one at sixty hertz. So yes: eleven hundred pictures, every second.",
   "voice": "af_heart",
   "speed": 1.0,
   "at": [
