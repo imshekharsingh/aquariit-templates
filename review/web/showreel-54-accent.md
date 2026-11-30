@@ -37,7 +37,10 @@ Deliberate differences from gold, for the reviewer: (a) the phone shows three se
 
 
 RENDER 2 (the fix render; the reviewer's four fixes, no other change): (1) the whole hook at frame 0, unspoken words dim; (2) the missing finale time A.fin set (every pulse was scale NaN; the finale wave and the bug pulses now play); (3) reel 17.4 s (voice ends 15.6 s, ending 1.8 s later); (4) no per-word hook sounds (the opening hit covers the hook).
-## Reviewer (independent critic, 30 Nov 2026; did not build this reel)
+
+13b. RENDER 2 (Showreel run 46334917932, the fix render; the reviewer's four fixes): OUTPUT QA: PASS (run 46337755828): PACE 42 words in 15.6 s, all sentences heard; ENDING PASS (the last word ends at 15.6 s, 1.8 s before the video ends at 17.4 s); STRAY PASS; LOUD -14.0 LUFS; HUE 335 deg PASS; FOCUS PASS; VARIETY 29%; LOOK PASS; DEAD none; CALM PASS; MUTE PASS; FLICKER WARN only (3.63-3.73, 11.63-11.68, 12.83-12.95 s: the page slides and colour waves, as in render 1). ACTION COUNT (Owner answers run 46337757816): 3.85 picture actions a second, 1.64 things moving at once (peak 7), still share 0.21, camera 0; GAPS: one gap over 1 s, 3.7-5.4 s (1.7 s; render 1 had none over 0.8 s): page B has just slid in at about 3.5 s and the blue-versus-pink picture holds; the reviewer decides whether it needs a third render (the owner's yes). TEXTSIZE largest word 216 px. SYNC median -5 ms.
+
+## Reviewer, RENDER 1 (independent critic, 30 Nov 2026; did not build this reel)
 Judged on the real render 1 (Owner answers lab run 46329332885: the 2 fps sheet 0-18 s and the five 6 fps key-moment strips at 0.0, 1.0, 7.0, 11.5 and 13.0 s; the MP4 itself answers 401 on this account, so side-by-side.py could not run and GOLD is read from Output QA LOOK) plus Output QA run 46329330317 and the scene code (scripts/explainer/accent.html, accent.json). I could not listen; the sound lines below come from the cue list and the measured numbers.
 
 - Frame 0 and 1.4 s (q1, q42): the clash is there and moving at frame 0 (blue sliders and bar beside the pink Save pill; a checkbox ticks at 0.33 s, OFF-BRAND 1 at 0.33 s, "clash!" at 0.5 s; at 1.5 s OFF-BRAND 3 and the whole hook). But the HOOK TEXT is built word by word: frame 0 and 0.167 s show only "Why"; "are your" blur in at 0.33-0.5 s, "controls" at 0.5-0.67 s, "blue?" (the key word, in blue) only at about 1.0 s. That is exactly question 42's fail ("frame 0 shows one word"). Item 2's "the whole hook ... on screen at frame 0" is not true on the render.
@@ -71,3 +74,42 @@ Detail: questions 42, 9, 7 and 5. EXACT FIX (scripts/explainer/accent.html and a
 4. Sound (owner 29 Nov, fewer and softer): line 728, replace the per-word `KM.sfx(hs[h], ...)` with `KM.mark(hs[h], 'self', 'the opening hit covers the hook')`, so the first second has the hit at 0 and the bug hits only. ELEMENT SOUND stays at 100 % (marked).
 PREMIUM 7 / 7.5 / 6.5
 PREFLIGHT-ALL: PASS 9f2c6cbf (showreel-54-accent, 29 s)
+
+## Reviewer, RENDER 2 (independent critic, 30 Nov 2026; did not build this reel)
+Judged on the real render 2 frames (Owner answers lab run 46337757816: the 2 fps sheet 0-17.0 s, zoomed at 3.5-6.0 s and 14.5-17.0 s, and the five 6 fps strips at 0.0, 1.0, 7.0, 9.0 and 12.5 s) plus Output QA run 46337755828 and the scene code (scripts/explainer/accent.html, accent.json). The MP4 answers 401 on this account, so side-by-side.py could not run. I did not dispatch another lab run: the lab picks its own busiest seconds and cannot be pointed at 3.5-5.5 or 14.6-16 s, so the 2 fps sheet is the evidence there. I cannot listen. Output QA skipped the SOUND line on this render (no render log passed in), so the sound notes come from the cue list.
+
+1. Hook at frame 0 (q1, q42): FIXED. Frame 0 shows all five words: "Why" bright, "are your controls" dim, "blue?" dim in blue. The words light on their spoken word (0.167-0.5 s) and "blue?" is full blue by 1.0 s. The clash is already running at frame 0: blue sliders and bar beside the pink Save pill, a checkbox ticks at 0.33 s, OFF-BRAND 1 at 0.33 s, "clash!" at 0.5 s, "again?!" at 1.83 s as the hook blurs out.
+2. Finale (q9): FIXED. At 15.5 s the Photos and Videos bars and the Limit thumb are visibly larger than at 15.0 and 16.0 s, which is the pulse on "every control" (A.fin is set, line 708). I saw it at 2 fps only, so I cannot confirm the row-by-row order frame by frame. After the voice ends the static parts (code card, keyword, meter) hold from about 16.1 s to 17.4 s, 1.3 s and under the 1.8 s limit. The bars and the slider keep moving to the last frame (16.0, 16.5 and 17.0 s all differ), so it never becomes a still page.
+3. Length and ending (owner 28 Nov): FIXED. The video is 17.4 s (lab seconds 17.4). The last word ends at 15.6 s (ENDING PASS, 1.8 s). The last line "One line, every control." is whole on screen from 15.0 s and gone at about 16.5 s, then the end swish at 16.95 s. Nothing is cut.
+4. Sound (owner 29 Nov): FIXED by the code. The hook words are KM.mark only (line 729) and there is no per-word sfx. The cues are: hit at 0, two bug hits (0.25, 1.45 s), small entry sounds on the reaction words, the band, the picture and the code card, soft ticks (gain 0.07) 0.24 s apart, one pop per colour, one chord, three page swishes and one end swish. The first second is hit, bug hit and "clash!" only. There is no finale pop (the card planned one), which is fine under fewer and softer. I could not hear it.
+5. Clash and wave at phone size (q28): yes on every page. Frame 0 and 1.4 s show blue against pink. Playback turns pink in a wave from 9.67 s (Autoplay first, the rows below 0.16 s apart, OFF-BRAND 4 to 0). Preferences turns violet by 12.5 s. Storage is violet at 13.0 s and orange from 13.3 s. The Save pill passes through a salmon mix for about one frame at 13.33 s, which you cannot see at speed.
+6. The 1.7 s gap at 3.7-5.4 s: a real but small held stretch, and partly a counter artefact. NOT worth a third render. On the frames, the page under the card is not still: Autoplay unticks at about 4.0 s (gen time 4.09), the Speed radio steps 0.5x to 1x at 4.5 s and 1x to 2x at about 5.6 s, Captions unticks at about 5.7 s, and the Buffer bar drains 99, 84, 59, 24, 3 % across 4.0-6.0 s. These are small boxes, under the counter's 6 % cell floor. What does hold: the top half (the blue-vs-pink swatches) and the meter at OFF-BRAND 4 do not change from 2.0 s to 5.9 s. Render 1 had the same content in this window and measured no gap over 0.8 s, so the 1.7 s is the counter wobbling at its threshold, not something render 2 broke. Upgrade for the next reel, not a fix now: give the top half one beat at about 4.5 s, for example the "≠" pulsing on "radio and slider", so a large area changes inside the window.
+7. FLICKER (3.63-3.73, 11.63-11.68, 12.83-12.95 s): these are the planned 0.45 s page slides, not flashes. At 3.5 s the Preferences to Playback slide is shown with motion blur. At 11.5 s the slide back to Preferences is a blurred double image. At 12.83 s the Preferences to Storage slide is a blurred double image, settled by 13.0 s. All three were seen at 2 fps or 6 fps.
+8. Reference 23 against its card:
+   - R23-1, rule on top and live result below, both moving: present at the card's level from 6.5 s to the end.
+   - R23-2, live transformation of one object: present for pink 9.67 s, violet 12.2 s and orange 13.3 s.
+   - R23-3, stacking exact-value cards: partly. Exact hex values and a dot per colour, not stacked swatch cards.
+   - R23-4, a new state every ~1 s: partly. Three states in about 4 s after 9.5 s, but 9.5 s of setup before the first.
+   - R23-5, colour words in their colour: present ("pink" at 1.67 and 9.83 s, "Violet." and "Orange.").
+   Lab gaps:
+   - Gap 1, keyword jump: closed. Largest word box 216 px (302 px at 6.4 s), keyword-to-body ratio 5.6.
+   - Gap 2, still share and things moving at once: partly. 1.64 things moving at once (references 2.0), still share 0.21 (render 1 0.17, references 0.06), one gap of 1.7 s by the counter (see 6).
+   - Gap 3, sound timing and density: partly. 23 % of actions within 80 ms of a hit (render 1 19 %, ref 23 25 %), median -5 ms, and the hook blips are gone.
+   Too busy or too sharp: not from the cue list. The opening second, which was the busy spot, now has 3 sounds.
+9. Facts (q10): accent-color applies to checkbox, radio, range and progress; Chrome 93, Firefox 92, Safari 15.4. Correct on screen and in the caption.
+   Text over text or cut-off (q2, q35): none on the sheets or strips. "clash!" and "again?!" sit between the title and Save, the subtitle stays clear of the card and the page, and the keyword is whole on every strip.
+   Safety: invented pages, no brands, flat drawn UI. aiLabel false is right.
+   Minor: at 13.0-13.17 s the big word still says VIOLET while the code line already reads #ff9bfa, then #ff9f43 (the retype runs ahead). It is fine at speed and was carried over from render 1 as an upgrade.
+
+GOLD: matches (Output QA LOOK vs gold showreel-46-tabwiggle PASS: bright 0.099 vs 0.098, dark 69 % vs 68 %, contrast 0.149 vs 0.144; read from the numbers, since side-by-side needs the MP4)
+STOP: 8/10 (frame 0: the whole question with "blue?" in blue over blue controls running next to a pink pill)
+REWATCH: 7/10 (the pink wave 9.67-10.5 s, then violet and orange about 1 s apart)
+PREMIUM: animation 7.5/10 (t 9.67-10.5 the wave lands row by row, t 15.5 the finale pulse, t 11.5 and 12.83 the blurred page slides), cleanliness 7.5/10 (nothing cut or overlapping, hook whole at t 0, end hold 1.3 s), premium 7/10 (t 13.3 ORANGE with the hex and three dots is the save frame; next to reference 23 it is plainer: dots, not stacked swatch cards); weakest: t 2.0-5.9 s, the top half and the meter hold while only small controls move. Fix next time: one large beat in that window.
+UPGRADES (next reels in this format, not render 3):
+- HIGH (9.67, 12.2, 13.3 s): each colour lands as a small swatch card (name and hex) that stacks under the code line, replacing the dot (R23-3 at the card's level).
+- HIGH (2.0-5.9 s): one large beat in the top half while the setup runs (the "≠" pulses and the BROWSER DEFAULT swatch shakes on "radio and slider"), so no large area holds for 4 s.
+- MED (13.0-13.3 s): swap the keyword when the retype starts, so the big word and the code line never disagree.
+- LOW (15.0 s): a soft finale pop under the pulse wave, as the card planned, if the sound density allows it.
+
+PREMIUM 7.5 / 7.5 / 7
+CRITIC: READY
