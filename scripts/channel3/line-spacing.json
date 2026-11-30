@@ -10,16 +10,24 @@
  "vignette": false,
  "cover": 0.6,
  "voice": {
-  "text": "Nobody can cook from this. The lines are too tight. Turns out, lines need air. Fix one: more space between lines. Fix two: space between steps. Fix three: number each step. Easy to cook from.",
+  "text": "Can you cook from this? The lines are too tight. Turns out, lines need air. First, open up the line spacing. Next, put a gap between steps. Then number every step. Now it's easy to follow.",
   "voice": "af_heart",
-  "speed": 1
+  "speed": 1,
+  "gap": [
+   0.3,
+   0.35,
+   0.4,
+   0.3,
+   0.3,
+   0.4
+  ]
  },
  "experiment": {
   "id": "c3-design-series",
   "change": "design-tutorial format (queue of 10)",
   "vs": "median"
  },
- "caption": "Nobody can cook from this. The lines are too tight. 🍋\n\n1. More space between lines. Line spacing of about 120 to 145% of the text size keeps each line easy to follow.\n2. Space between steps. A gap of half to a whole line height shows where one step ends.\n3. Number each step. With a spoon in one hand, you find your place at a glance.\n\nSave this for your next recipe, guide or how-to. Do you cook from your phone or from paper?",
+ "caption": "Can you cook from this? The lines are too tight. 🍋\n\n1. More space between lines. Line spacing of about 120 to 145% of the text size keeps each line easy to follow.\n2. A gap between steps. Half to a whole line of space shows where one step ends and the next begins.\n3. Number each step. With a spoon in one hand, you find your place at a glance.\n\nSave this for your next recipe, guide or how-to. Do you cook from your phone or from paper?",
  "keywords": [
   "line spacing typography",
   "recipe card design",
@@ -49,21 +57,43 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 18,
+    "to": 16,
     "sides": [
      "left",
      "right",
      "top",
      "bottom"
     ],
-    "why": "the design-tutorial stage (a recipe card on a kitchen counter) fills the frame by design"
+    "why": "the design-tutorial stage (a blue-tiled kitchen wall with jars and a shelf) fills the frame by design"
    }
   ],
   "subject": [
-   60,
-   400,
-   480,
-   768
+   46,
+   410,
+   474,
+   716
+  ],
+  "textclear_ok": [
+   [
+    0,
+    1.8,
+    "the red ring and the line-pitch bracket point at the tight recipe text on purpose"
+   ],
+   [
+    1.5,
+    14,
+    "the reading light, the selection box, the guides and the pitch bracket sit on the recipe's own lines while they change; that contact is the lesson"
+   ],
+   [
+    13.5,
+    16,
+    "the BEFORE flash covers the card for half a second, then a miniature of the before card lies at its top right with its tags; its tiny words are part of that picture"
+   ]
   ]
+ },
+ "dt": 2,
+ "before": {
+  "mistake": "single line spacing and no gaps, so the whole recipe is one tight block",
+  "source": "https://practicaltypography.com/line-spacing.html"
  }
 }

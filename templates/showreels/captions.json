@@ -2565,7 +2565,9 @@
    "firstSecondTension": "yes",
    "payoff": "tip",
    "source": "plan"
-  }
+  },
+  "hidden": true,
+  "hold": "Already posted on 22 Nov 23:10 IST (reach 261): the 30 Nov rebuild (render 2, reviewer READY) is held until the owner decides: post under a new name or drop. Today's Turns Out reel is showreel-c3-line-spacing."
  },
  "showreel-c3-all-caps": {
   "channel": "c3",
@@ -2606,10 +2608,41 @@
  "showreel-c3-line-spacing": {
   "channel": "c3",
   "engine": "design",
-  "concept": "Design series · Nobody can cook from this. The lines are too tight. 🍋 (a soup recipe card on a kitchen counter set as one tight wall of text, fixed in three moves: more line spacing, space between steps, a number on each step)",
-  "note": "Design series, queue of 10 (21 Nov 2026). No date (owner: upload based on response); posted from the Turns Out section when the owner chooses.",
-  "hidden": true,
-  "hold": "Not ready to post (owner, 23 Nov 2026: the voice does not sound natural and the 'before' looks forced). Being rebuilt on the improved design kit; the new version comes to Inbox -> Previews first."
+  "concept": "Design series · Can you cook from this? The lines are too tight. 🍋 (a lemon lentil soup recipe card on a blue-tiled kitchen wall set in single line spacing with no gaps, fixed in three moves: more line spacing, a gap between steps, a number on each step)",
+  "note": "Rebuilt on the improved design kit (30 Nov 2026) from the held line-spacing design, as the swap for event-poster, which had already posted on 22 Nov (Instagram collect POSTED line). Checked unposted: no POSTED/REEL line for a recipe or line-spacing reel.",
+  "postOn": "2026-11-30",
+  "postAt": "17:00",
+  "aiLabel": false,
+  "caption": "Can you cook from this? The lines are too tight. 🍋\n\n1. More space between lines. Line spacing of about 120 to 145% of the text size keeps each line easy to follow.\n2. A gap between steps. Half to a whole line of space shows where one step ends and the next begins.\n3. Number each step. With a spoon in one hand, you find your place at a glance.\n\nSave this for your next recipe, guide or how-to. Do you cook from your phone or from paper?",
+  "keywords": [
+   "line spacing typography",
+   "recipe card design",
+   "leading in typography",
+   "typography tips",
+   "graphic design for beginners",
+   "readable text"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#typography",
+   "#recipecard",
+   "#readability"
+  ],
+  "refs": [
+   "R-ref 26 Nov: 10"
+  ],
+  "style": {
+   "lengthS": 16,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a recipe card on a blue-tiled kitchen wall",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  },
  "showreel-c3-grey-text": {
   "channel": "c3",
