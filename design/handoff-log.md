@@ -1645,6 +1645,9 @@ Format (at most 6 lines):
 - Lesson: a dissolve (draw the old shot, copy the canvas, fade it over the new one) is the cut hand-off that passes the flicker check without a dark pulse; it costs counted actions (2.53 to 2.05), so for a cut-based reel count actions in the beats inside the shots, not in the transitions.
 - Left: the reviewer verdict and the owner's call to freeze v7 as the kit; no render 10.
 
+## 2026-11-30 · claude/web-reel-30nov · Web showreel-54-accent: browser-blue controls recoloured by one line (accent-color), build pushed
+- Done: ESCALATE day (second ALARM), so a new topic type and a new format: topic W30-1 (bank "Mon 30 Nov", own-model pick logged in design/pick-log.md, MDN and browser-compat-data re-read 30 Nov); scene from the tabwiggle gold with the demo rebuilt (one settings page, eight controls running from frame 0, recoloured in place in a wave to pink, violet and orange; a code card with a 92 px keyword per colour; OFF-BRAND 4 to 0 and ON BRAND 4); reference 23 direction card with the three lab gaps; review file items 1-12 and 14-18; captions.json entry (postOn 2026-11-30, postAt 19:00); stills sheet.
+- Left: outside stills check, full preflight, ONE render (voice vs picture checked first: estimate 14.4 s, expected real about 16.8 s in an 18.6 s reel), Output QA, action count, reviewer, lab line under Lab v3.
 ## 2026-11-30 · claude/tech-reel-30nov · Tech reel showreel-tech-wifi-rtt built (evergreen, Wi-Fi ranging)
 - Done: topic T30-1 (Android Wi-Fi RTT, facts from developer.android.com read 30 Nov), scene and config in scripts/explainer/tech-wifi-rtt.*, direction card, review file, captions entry (postOn 30 Nov 20:30), pick-log and topic-bank lines; local preflight passes except the outside stills check.
 - Left: outside stills check, one render, Output QA, the reviewer session, the real-MP4 lab line in design/references.md.
