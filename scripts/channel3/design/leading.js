@@ -1,100 +1,123 @@
 /*css:begin*/
-.rul{position:absolute;width:24px;border-radius:6px;background:repeating-linear-gradient(180deg,rgba(24,26,36,.9) 0 2px,transparent 2px 12px) left/9px 100% no-repeat,repeating-linear-gradient(180deg,rgba(24,26,36,.75) 0 2px,transparent 2px 60px) left/16px 100% no-repeat,linear-gradient(90deg,#ece7dd,#dcd5c7);box-shadow:0 10px 26px rgba(0,0,0,.35);z-index:1}
-.rul.r{transform:scaleX(-1)}
-#board{left:60px;top:396px;width:420px;height:372px;border-radius:10px;background:#fffdf7}
-#rt{position:absolute;left:24px;top:18px;font:700 24px 'Space Grotesk';color:#1d1a16;white-space:nowrap}
-#rs{position:absolute;left:24px;top:50px;font:500 13px 'Space Grotesk';color:#8a8276;letter-spacing:.14em;white-space:nowrap}
-#steps{position:absolute;left:24px;top:78px;width:372px}
-.st{position:relative;font:400 16.5px 'Space Grotesk';color:#2d2924}
-.nm{position:absolute;left:-2px;top:0;width:24px;height:24px;border-radius:50%;background:#e0662f;color:#fff;font:700 13px/24px 'Space Grotesk';text-align:center;opacity:0}
-#lemon{position:absolute;left:330px;top:14px;width:62px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6a8,#f5d327 55%,#d9a90c);transform:rotate(-18deg);box-shadow:0 4px 8px rgba(0,0,0,.15)}
+#topband{background:linear-gradient(180deg,rgba(6,16,26,.6) 0%,rgba(6,16,26,.92) 34%,rgba(6,16,26,.95) 86%,rgba(6,16,26,0) 100%)}
+#sbox{left:46px!important;top:410px!important;width:428px!important;height:306px!important}
+#board{left:46px;top:396px;width:428px;height:320px;border-radius:6px;background:linear-gradient(170deg,#fffdf6,#f3ecdb)}
+#rt{position:absolute;left:24px;top:16px;font:900 24px/32px 'Unbounded';letter-spacing:-.01em;color:#2a2018;white-space:nowrap;z-index:5}
+.st{position:absolute;left:24px;width:290px;font:400 15px 'Space Grotesk';color:#2d2924;white-space:nowrap;z-index:5}
+.st .w{display:inline-block;line-height:1;margin-right:.26em;border-radius:3px}
+.st .l{display:block;white-space:nowrap}
+.nm{position:absolute;left:-2px;top:0;width:24px;height:24px;border-radius:50%;background:#e0662f;color:#fff;font:700 13px/24px 'Space Grotesk';text-align:center;opacity:0;z-index:6}
+#lemon{position:absolute;left:350px;top:14px;width:58px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6a8,#f5d327 55%,#d9a90c);transform:rotate(-18deg);box-shadow:0 4px 8px rgba(0,0,0,.18)}
+#ck1,#ck2{position:absolute;width:30px;height:30px;border-radius:50%;background:#2fb37a;color:#fff;font:900 18px/30px 'Space Grotesk';text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:7;opacity:0}
+.clip{position:absolute;width:64px;height:20px;border-radius:5px;background:linear-gradient(180deg,#c9ced6,#8c929c);box-shadow:0 3px 6px rgba(0,0,0,.35);z-index:6}
 /*css:end*/
 /*board:begin*/
-<div class="rul" style="left:8px;top:400px;height:246px"></div><div class="rul r" style="left:508px;top:400px;height:246px"></div>
 <div id="board" class="board">
   <div id="lemon"></div>
   <div id="rt">Lemon lentil soup</div>
-  <div id="rs">SERVES FOUR</div>
-  <div id="steps">
-    <div class="st" id="s0"><i class="nm">1</i><span>Rinse the lentils and chop an onion, two carrots and a stick of celery.</span></div>
-    <div class="st" id="s1"><i class="nm">2</i><span>Warm a spoon of oil in a big pot and soften the vegetables gently.</span></div>
-    <div class="st" id="s2"><i class="nm">3</i><span>Add the lentils, the stock and a pinch of cumin, then let it simmer.</span></div>
-    <div class="st" id="s3"><i class="nm">4</i><span>When the lentils are soft, blend half the soup and stir it back in.</span></div>
-    <div class="st" id="s4"><i class="nm">5</i><span>Finish with the juice of a lemon, salt and pepper, and serve hot.</span></div>
-  </div>
+  <div class="st" id="s0"><i class="nm">1</i></div>
+  <div class="st" id="s1"><i class="nm">2</i></div>
+  <div class="st" id="s2"><i class="nm">3</i></div>
+  <div class="st" id="s3"><i class="nm">4</i></div>
+  <div class="clip" style="left:182px;top:-8px"></div>
 </div>
 /*board:end*/
 /*script:begin*/
 (function(){
-  var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#ffd23f', '#e0662f');
-  var TEXT = "Nobody can cook from this. The lines are too tight. Turns out, lines need air. Fix one: more space between lines. Fix two: space between steps. Fix three: number each step. Easy to cook from.";
-  var DUR = 16, BX = 60, BY = 396, V, PH, A = {}, CAM;
+  var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#7ab8ff', '#4a7fd8');
+  // spoken sentences with breaths (rules-c3.md V1-V3, every sentence 6 words or fewer). The before is the tool's default: tight single spacing, one block (B1; Butterick: line spacing 120-145% of the text size)
+  var TEXT = "Can you cook from this? The lines are too tight. Turns out, lines need air. First, open up the line spacing. Next, put a gap between steps. Then number every step. Now it's easy to follow.";
+  var DUR = 16, BX = 46, BY = 396, V, PH, A = {}, CAM;
+  var STEPS = [['Rinse the lentils, then chop', 'an onion and two carrots.'], ['Soften the veg in oil in a', 'big pot for ten minutes.'], ['Add lentils, stock and cumin,', 'then simmer until soft.'], ['Blend half, stir it back in,', 'and squeeze in the lemon.']];
+  var IDS = ['s0', 's1', 's2', 's3'], WEL = [];
+  var TOP0 = 58, LH0 = 17, LH1 = 21, GAP = 10, SHIFT = 28;
+  function build(id, i){ var el = $(id); STEPS[i].forEach(function(line){ var d = document.createElement('span'); d.className = 'l'; line.split(' ').forEach(function(w){ var s = document.createElement('span'); s.className = 'w'; s.textContent = w; d.appendChild(s); WEL.push(s); }); el.appendChild(d); }); }
+  function badge(id){ var e = document.createElement('div'); e.id = id; e.className = 'ck'; e.textContent = '✓'; $('world').appendChild(e); }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
-    A.hook = at('The') - .1; A.tight = at('tight'); A.turns = at('Turns'); A.air = at('air'); A.f1 = at('Fix'); A.lines = at('lines', 3); A.f2 = at('Fix', 2); A.steps = at('steps'); A.f3 = at('Fix', 3); A.number = at('number');
-    A.easy = at('Easy'); A.cook = at('cook', 2); A.end = Math.min(DUR - .2, V.end + .8); A.e1 = Math.min(DUR - 1.8, A.cook + 1); A.e2 = Math.min(DUR - .8, A.cook + 2);
+    A.hook = at('lines') - .1; A.hard = at('tight'); A.turns = at('Turns'); A.air = at('air'); A.f1 = at('First'); A.sp = at('spacing'); A.f2 = at('Next'); A.gap = at('gap'); A.f3 = at('Then'); A.num = at('number');
+    A.calm = at('Now'); A.second = at('follow'); A.proof = A.second + .6; A.e1 = A.proof + .9; A.end = Math.min(DUR - .2, A.e1 + 1.5);
+    A.s1 = A.sp - .25; A.s2 = A.gap - .3; A.s3 = A.num - .1; A.d1 = A.s1 + .55; A.d2 = A.s2 + .55; A.d3 = A.s3 + .8;
     window.COVER = .6;
-    var S = DT.S; S.sting(0); [.35, .65].forEach(function(t0, i){ S.land(t0 + .05, 270, i + 1); KM.cue({ t: t0, k: 'tick', g: .08, p: i, x: 270, synth: true }); }); S.whoosh(0, 270, .4);
-    S.stamp(A.tight + .1, 270); S.tint(A.air, 270);
-    S.rise(A.f1 - .4, .45); S.drag(A.lines - .2, .7, 270, 270); A.d1 = A.lines + .6; S.done(A.d1, 270, 0);
-    S.rise(A.f2 - .1, .4); for (var i = 0; i < 4; i++) S.snap(A.steps + i * .1, 200, i); A.d2 = A.steps + .6; S.done(A.d2, 270, 2);
-    S.rise(A.f3 - .1, .4); for (i = 0; i < 5; i++) S.land(A.number + .1 + i * .09, 120, i * 2); A.d3 = A.number + .7; S.done(A.d3, 150, 4);
-    S.reveal(A.cook); S.land(A.e1, 380, 5); S.done(A.e2, 270, 6);
+    // sound (owner, 29 Nov: fewer, softer): one sound per story beat, none per moving element
+    var S = DT.S; S.sting(0); S.stamp(A.hard + .1, 270);
+    S.rise(A.f1 - .4, .45); S.snap(A.s1 + .1, 200, 0); S.done(A.d1, 200, 0);
+    S.rise(A.f2 - .1, .4); S.snap(A.s2 + .1, 200, 2); S.done(A.d2, 200, 2);
+    S.rise(A.f3 - .1, .4); S.drag(A.s3, .5, 200, 300); S.done(A.d3, 270, 4);
+    S.reveal(A.calm); S.flip(A.proof, .5); S.land(A.e1, 330, 5); S.done(A.e1 + 1.2, 300, 4);
+    [A.turns + .1, A.s1 + .15, A.s2 + .15].forEach(function(t0, i){ KREF.tick(t0, { p: 2 + i * 2, x: 270, g: .7 }); });
+    A.RL = []; for (var rt = A.turns + .15, q = 0; rt < A.second - .1; rt += .3, q++) { A.RL.push([rt, q]); if (q % 4 === 0) KREF.tick(rt, { p: q % 3 * 2, x: 270, g: .5 }); }
     CAM = KM.rig({ x: 270, y: 490, z: 1.06, drift: 1 }).pull(0, .55, 270, 490, 1);
-    [A.d1, A.d2, A.d3].forEach(function(d){ CAM.pushIn(d - .12, .28, 270, 490, 1.06).pull(d + .55, .6, 270, 490, 1); });
-    window.ALIGN = [{ at: A.end - .05, sel: '.st > span', edge: 'left', why: 'every step starts on one edge' }, { at: A.end - .05, sel: '.nm', edge: 'left', why: 'the numbers on one edge' }];
+    [A.d1, A.d2, A.d3].forEach(function(d){ DT.close(CAM, d, 1.05, BY); });
+    window.ALIGN = [{ at: A.end - .05, sel: '#rt, .st', edge: 'left', why: 'title and steps share the card margin' }];
     window.HOLDS = [[A.end, DUR]];
-    KM.publish(DT.score(A.easy, A.f1));
+    var SCORE = DT.score(A.calm, A.f1); SCORE.bed.gain = .24; KM.publish(SCORE);
+    window.TRANSITIONS = [[A.proof - .1, A.proof + .2, 'before flashes back']];
   }
+  // geometry: every step is two lines; line height and the gap between steps move with the fixes
+  function geo(k1, k2){ var lh = mix(LH0, LH1, k1), gap = mix(0, GAP, k2), y = [], t = TOP0; for (var i = 0; i < 4; i++) { y.push(t); t += 2 * lh + gap; } return { lh: lh, gap: gap, y: y, end: t - gap }; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var c = CAM.apply($('world'), t, null); KM.lights(t, c);
     DT.intro($('board'), t + .6, .55);
-    var k1 = DT.spring(t, A.lines - .1, .8), k2 = DT.spring(t, A.steps, .6), k3 = DT.spring(t, A.number, .6);
-    for (var i = 0; i < 5; i++) { var st = $('s' + i), sp = st.querySelector('span'), nm = st.querySelector('.nm');
-      st.style.lineHeight = mix(1.0, 1.4, k1).toFixed(3); st.style.marginBottom = (mix(0, 10, k2)).toFixed(2) + 'px'; st.style.paddingLeft = (34 * k3).toFixed(2) + 'px';
-      var kn = E.back(P(t, A.number + .1 + i * .09, A.number + .45 + i * .09), 2.2); nm.style.opacity = cl(kn * 2).toFixed(3); nm.style.transform = 'scale(' + (.4 + .6 * kn).toFixed(3) + ')'; nm.style.top = ((16.5 * mix(1, 1.4, k1) - 24) / 2).toFixed(1) + 'px'; }
-    $('lemon').style.transform = 'rotate(' + (-18 + Math.sin(t * 1.4) * 4).toFixed(2) + 'deg)';
-    DT.mood(t, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5)));
-    DT.sweep(t, [A.d1, A.d2, A.d3, A.cook]);
-    DT.hook(t, '<i>Nobody</i> <i>can</i> <em><i>cook</i></em> <i>from</i> <i>this.</i>', A.hook);
+    var k1 = DT.spring(t, A.s1, .7), k2 = DT.spring(t, A.s2, .7), k3 = DT.spring(t, A.s3, .8), g = geo(k1, k2);
+    IDS.forEach(function(id, i){ var el = $(id); el.style.top = g.y[i].toFixed(1) + 'px'; el.style.lineHeight = g.lh.toFixed(2) + 'px'; el.style.transform = 'translateX(' + (SHIFT * k3).toFixed(2) + 'px)';
+      var nm = el.querySelector('.nm'), u = E.back(P(t, A.s3 + .1 + i * .18, A.s3 + .45 + i * .18), 2.2); nm.style.opacity = P(t, A.s3 + .1 + i * .18, A.s3 + .3 + i * .18).toFixed(3); nm.style.transform = 'translateX(' + (-SHIFT * 0 - 0).toFixed(1) + 'px) scale(' + (.5 + .5 * u).toFixed(3) + ')'; nm.style.top = ((g.lh - 24) / 2 + 0).toFixed(1) + 'px'; nm.style.left = '-30px'; });
+    var lm = $('lemon'); lm.style.transform = 'rotate(' + (-18 + Math.sin(t * 1.4) * 5).toFixed(2) + 'deg)';
+    var mood = Math.min(1, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5)));
+    DT.mood(t, mood); $('ctx').style.filter = 'grayscale(' + (.2 * (1 - mood)).toFixed(3) + ') brightness(' + (.8 + .2 * mood).toFixed(3) + ') saturate(1)';
+    DT.sweep(t, [A.d1, A.d2, A.d3, A.second]);
+    DT.hook(t, '<i>Can</i> <i>you</i> <i>cook</i> <i>from</i> <em><i>this?</i></em>', A.hook);
+    // frame 0: the whole recipe is one tight block: a red ring round it and a bracket on three lines (the one mistake), the red chip below the card
     var ro = 1 - P(t, A.turns - .3, A.turns);
-    [[.35, { x: BX + 16, y: BY + 74, w: 388, h: 170, r: 14 }, 'A WALL', BX + 20, BY + 320], [.65, { x: BX + 16, y: BY + 74, w: 388, h: 34, r: 10 }, 'TIGHT LINES', BX + 140, BY + 320]].forEach(function(q, i){
-      DT.box('ring' + i, q[1], P(t, q[0], q[0] + .3) * ro, '#ff5f5f'); DT.chip('rl' + i, q[2], q[3], q[4], P(t, q[0] + .1, q[0] + .35) * ro, 'r sm'); });
-    DT.chip('tg', 'LINES <b>TOO TIGHT</b>', 280, 396, P(t, A.tight - .1, A.tight + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
-    DT.chip('air', 'LINES NEED <b>AIR</b>', 150, 396, P(t, A.air - .1, A.air + .2) - P(t, A.f1 - .2, A.f1 + .1));
-    // fix one: the leading opens, measured between the first two lines of step one
-    var lh = 16.5 * mix(1, 1.4, k1), go = P(t, A.lines - .3, A.lines) * (1 - P(t, A.f2 - .2, A.f2 + .1)); for (var b = 1; b <= 3; b++) DT.line('bl' + b, BX + 24, BY + 78 + lh * b - 2, BX + 396, BY + 78 + lh * b - 2, go, '#ffb35a', 2, '4 6');
-    DT.chip('c1', 'LINE SPACING · <b>OPEN</b>', 120, 396, P(t, A.lines, A.lines + .3) - P(t, A.f2 - .1, A.f2 + .2));
-    // fix two: gaps between the steps, ticked
-    var gy = BY + 78; for (i = 0; i < 4; i++) { var e = $('s' + i); gy = BY + 78 + e.offsetTop + e.offsetHeight; DT.line('gp' + i, BX + 40, gy + 5 * k2, BX + 380, gy + 5 * k2, P(t, A.steps + i * .1, A.steps + .2 + i * .1) * (1 - P(t, A.f3 - .2, A.f3 + .1)), '#ffb35a', 2, '6 5'); }
-    DT.chip('c2', 'SPACE · <b>BETWEEN STEPS</b>', 120, 396, P(t, A.steps, A.steps + .3) - P(t, A.f3 - .1, A.f3 + .2));
-    DT.chip('c3', 'NUMBER <b>EACH STEP</b>', 150, 396, P(t, A.number, A.number + .3) - P(t, A.easy - .2, A.easy + .1));
-    [[A.d1, BX + 200, BY + 120], [A.d2, BX + 200, BY + 200], [A.d3, BX + 40, BY + 160]].forEach(function(d, j){ DT.burst('b' + j, d[1], d[2], t, d[0], '#ffb35a'); });
+    DT.box('ring', { x: BX + 14, y: BY + 66, w: 270, h: 8 * LH0 + 8 }, ro, '#ff5f5f');
+    DT.measure('tight', BX + 300, BY + TOP0 + 2, BY + TOP0 + 2 + 3 * LH0, ro, '15', 1);
+    var RY = 713;
+    DT.chip('same', 'ONE BLOCK · <b>NO ROOM</b>', 120, RY, 1 - P(t, A.hard - .1, A.hard + .1), 'r');
+    DT.chip('lost', 'LINES · <b>TOO TIGHT</b>', 130, RY, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
+    DT.chip('tg', 'LINES NEED · <b>AIR</b>', 130, RY, P(t, A.turns + .1, A.turns + .4) - P(t, A.f1 - .2, A.f1 + .1));
+    // fix 1: more space between lines (a selection box and a pitch measure)
+    var top = BY + g.y[0] - 4, bot = BY + g.end + 6;
+    DT.sel('s1', { x: BX + 16, y: top, w: 276, h: bot - top }, P(t, A.s1 - .2, A.s1 + .2) * (1 - P(t, A.d1 + .2, A.d1 + .5)));
+    DT.measure('pitch', BX + 300, BY + g.y[0] + 2, BY + g.y[0] + 2 + 3 * g.lh, P(t, A.s1, A.s1 + .3) * (1 - P(t, A.s2 - .1, A.s2 + .2)), '140%', 1);
+    DT.chip('c1', 'LINE SPACING · <b>140%</b>', 100, RY, P(t, A.s1, A.s1 + .3) - P(t, A.f2 - .1, A.f2 + .2));
+    // fix 2: a gap opens between the steps (guides in each gap)
+    [0, 1, 2].forEach(function(i){ var gy = BY + g.y[i + 1] - g.gap / 2 - 1; DT.line('gd' + i, BX + 20, gy, BX + 290, gy, P(t, A.s2 - .1 + i * .08, A.s2 + .2 + i * .08) * (1 - P(t, A.d2 + .2, A.d2 + .5)), '#ffb35a', 2, '6 5'); });
+    DT.chip('c2', 'GAP · <b>BETWEEN STEPS</b>', 100, RY, P(t, A.s2, A.s2 + .3) - P(t, A.f3 - .1, A.f3 + .2));
+    // fix 3: every step gets its number
+    DT.chip('c3', 'EACH STEP · <b>ITS NUMBER</b>', 100, RY, P(t, A.s3, A.s3 + .3) - P(t, A.calm - .25, A.calm + .05));
+    [[A.d1, BX + 150, BY + 120], [A.d2, BX + 150, BY + 190], [A.d3, BX + 40, BY + 140]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#7ab8ff'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
-    $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(255,179,90,.55)';
-    DT.chip('win', 'EASY TO <b>COOK FROM</b>', 150, 396, P(t, A.cook - .2, A.cook + .1) - P(t, A.e2 - .2, A.e2 + .1), 'g');
-    DT.chip('win2', 'SAME RECIPE · <b>MORE AIR</b>', 120, 396, P(t, A.e2, A.e2 + .3), 'g');
-    // the tail: a tick lands on each step, one after another (as if cooked)
-    for (i = 0; i < 5; i++) { var s2 = $('s' + i), yy = BY + 78 + s2.offsetTop + 12; DT.line('ck' + i + 'a', BX + 392, yy, BX + 398, yy + 6, P(t, A.e1 + i * .12, A.e1 + .15 + i * .12), '#2fb37a', 4); DT.line('ck' + i + 'b', BX + 398, yy + 6, BX + 410, yy - 8, P(t, A.e1 + .1 + i * .12, A.e1 + .25 + i * .12), '#2fb37a', 4); }
-    DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.easy, end: 1, sym: '✓', label: 'EASY' }]);
-    DT.title(t, [{ t: A.hook, html: 'Why is it so <em>hard</em>?' }, { t: A.f1, html: 'Fix 1 · <em>line spacing</em>' }, { t: A.f2, html: 'Fix 2 · <em>step gaps</em>' }, { t: A.f3, html: 'Fix 3 · <em>numbers</em>' }, { t: A.easy, html: 'Room to <em>breathe.</em>' }]);
-    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), A.end, function(w){ return /^(tight|air|space|lines|steps|number|easy|cook)/i.test(w) ? 'var(--amb)' : null; });
+    $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(122,184,255,.6)';
+    DT.box('fd', { x: BX + 12, y: BY + g.y[0] - 6, w: 306, h: g.end - g.y[0] + 12 }, P(t, A.second - .2, A.second + .3), '#5ee0a0');
+    DT.chip('win', 'EASY · <b>TO FOLLOW</b>', 130, RY, P(t, A.calm - .1, A.calm + .2) - P(t, A.e1 - .1, A.e1 + .2), 'g');
+    DT.chip('win2', 'AIR · GAPS · <b>NUMBERS</b>', 80, RY, P(t, A.e1, A.e1 + .3), 'g');
+    DT.burst('b3', BX + 150, BY + 150, t, A.proof - .3, '#5ee0a0');
+    [['ck1', A.e1 + .45, BY + 20], ['ck2', A.e1 + 1.25, BY + g.y[3] + 4]].forEach(function(c){ var e = $(c[0]), u = E.back(P(t, c[1], c[1] + .35), 2.2); e.style.left = (BX + 330) + 'px'; e.style.top = c[2] + 'px'; e.style.opacity = P(t, c[1], c[1] + .15).toFixed(3); e.style.transform = 'scale(' + (.5 + .5 * u).toFixed(3) + ')'; });
+    var ri = -1; (A.RL || []).forEach(function(r){ if (t >= r[0]) ri = r[1]; });
+    WEL.forEach(function(w, i){ var on = ri >= 0 && i === ri % WEL.length && t < A.second; w.style.background = on ? 'rgba(122,184,255,.5)' : 'transparent'; });
+    DT.proof(t, A.proof, { flash: .5, x: BX + 14, y: BY + 264, s: .16, tx: BX + 14 + 69 + 8, ty: BY + 268 });
+    DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.calm, end: 1, sym: '✓', label: 'EASY' }]);
+    $('dial').style.opacity = P(t, A.hook - .2, A.hook + .2).toFixed(3);   // the dial shows from the claim on, so the top band is never empty (owner 29 Nov)
+    DT.title(t, [{ t: A.hook, html: 'Too <em>tight</em>' }, { t: A.f1, html: '<em>Air</em>' }, { t: A.f2, html: '<em>Gaps</em>' }, { t: A.f3, html: '<em>Numbers</em>' }, { t: A.calm, html: '<em>Easy.</em>' }]);
+    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), Math.min(A.end, V.end + .8), function(w){ return /^(tight|air|spacing|gap|steps|number|easy|follow|lines)/i.test(w) ? 'var(--amb)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
-  Promise.all(["400 16.5px 'Space Grotesk'", "700 24px 'Space Grotesk'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
-    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+  Promise.all(["400 15px 'Space Grotesk'", "900 24px 'Unbounded'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
+    .then(function(){ IDS.forEach(build); badge('ck1'); badge('ck2'); anchors(); seek(1.2); DT.keep($('board')); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 /*script:end*/
 
 /*stage:begin*/
-<div style="position:absolute;inset:0;background:linear-gradient(165deg,#e9e4dc 0%,#d9d2c6 55%,#c9c0b2 100%)"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(150,140,130,.18) 22%,transparent 26%,transparent 55%,rgba(150,140,130,.14) 57%,transparent 60%),linear-gradient(60deg,transparent 40%,rgba(120,110,100,.12) 41%,transparent 44%)"></div>
-<div style="position:absolute;left:0;right:0;top:0;height:300px;background:repeating-linear-gradient(90deg,#f3f1ec 0 66px,#dcd8d0 66px 68px),#f3f1ec;opacity:.9"></div>
-<div style="position:absolute;left:0;right:0;top:300px;height:12px;background:linear-gradient(180deg,#8f8a80,#c9c0b2)"></div>
-<div style="position:absolute;left:420px;top:800px;width:180px;height:26px;border-radius:13px;background:linear-gradient(90deg,#b07a46,#d9a066);transform:rotate(-22deg);box-shadow:0 6px 10px rgba(0,0,0,.25)"></div>
-<div style="position:absolute;left:-30px;top:820px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#f4f1ea 0 50px,#c64a2c 51px 62px,transparent 63px);box-shadow:0 8px 14px rgba(0,0,0,.2)"></div>
-<div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(255,240,210,.5),transparent 75%)"></div>
-<div class="lit" style="background:linear-gradient(180deg,rgba(255,226,180,.12),rgba(255,200,140,.05))"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(170deg,#2c4a66 0%,#223c54 50%,#182d42 100%)"></div>
+<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(8,20,32,.5) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(8,20,32,.5) 0 2px,transparent 2px 60px)"></div>
+<div style="position:absolute;left:-20px;top:-20px;width:660px;height:34px;background:linear-gradient(180deg,#b7bdc6,#7d848e)"></div>
+<div style="position:absolute;left:30px;top:44px;width:70px;height:78px;border-radius:12px;background:#6e8aa6;box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:112px;top:58px;width:60px;height:64px;border-radius:10px;background:#8a7a58;box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:340px;top:38px;width:110px;height:84px;border-radius:10px;background:#7c8794;box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:-14px;top:760px;width:190px;height:150px;border-radius:14px;background:#8a6a4a;transform:rotate(4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:380px;top:790px;width:170px;height:140px;background:#a9b3be;transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(200,225,255,.2),transparent 75%)"></div>
+<div class="lit" style="background:linear-gradient(180deg,rgba(190,220,255,.06),rgba(150,190,240,.03))"></div>
 /*stage:end*/
