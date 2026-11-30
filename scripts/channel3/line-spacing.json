@@ -2,7 +2,7 @@
  "name": "showreel-c3-line-spacing",
  "seek": "scripts/channel3/line-spacing.html",
  "engine": "design",
- "dur": 16,
+ "dur": 14.6,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -57,7 +57,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 16,
+    "to": 14.6,
     "sides": [
      "left",
      "right",
@@ -86,7 +86,7 @@
    ],
    [
     13.5,
-    16,
+    14.6,
     "the BEFORE flash covers the card for half a second, then a miniature of the before card lies at its top right with its tags; its tiny words are part of that picture"
    ]
   ]

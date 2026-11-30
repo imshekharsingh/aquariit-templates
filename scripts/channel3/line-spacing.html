@@ -933,7 +933,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#7ab8ff', '#4a7fd8');
   // spoken sentences with breaths (rules-c3.md V1-V3, every sentence 6 words or fewer). The before is the tool's default: tight single spacing, one block (B1; Butterick: line spacing 120-145% of the text size)
   var TEXT = "Can you cook from this? The lines are too tight. Turns out, lines need air. First, open up the line spacing. Next, put a gap between steps. Then number every step. Now it's easy to follow.";
-  var DUR = 16, BX = 46, BY = 396, V, PH, A = {}, CAM;
+  var DUR = 14.6, BX = 46, BY = 396, V, PH, A = {}, CAM;
   var STEPS = [['Rinse the lentils, then chop', 'an onion and two carrots.'], ['Soften the veg in oil in a', 'big pot for ten minutes.'], ['Add lentils, stock and cumin,', 'then simmer until soft.'], ['Blend half, stir it back in,', 'and squeeze in the lemon.']];
   var IDS = ['s0', 's1', 's2', 's3'], WEL = [];
   var TOP0 = 58, LH0 = 17, LH1 = 21, GAP = 10, SHIFT = 28;
@@ -943,7 +943,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function anchors(words){
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
     A.hook = at('lines') - .1; A.hard = at('tight'); A.turns = at('Turns'); A.air = at('air'); A.f1 = at('First'); A.sp = at('spacing'); A.f2 = at('Next'); A.gap = at('gap'); A.f3 = at('Then'); A.num = at('number');
-    A.calm = at('Now'); A.second = at('follow'); A.proof = A.second + .6; A.e1 = A.proof + .9; A.end = Math.min(DUR - .2, A.e1 + 1.5);
+    A.calm = at('Now'); A.second = at('follow'); A.proof = A.second + .6; A.e1 = A.proof + .6; A.end = Math.min(DUR - .2, A.e1 + .8);
     A.s1 = A.sp - .05; A.s2 = A.gap - .05; A.s3 = A.num - .1; A.d1 = A.s1 + .55; A.d2 = A.s2 + .55; A.d3 = A.s3 + .8;
     window.COVER = .6;
     // sound (owner, 29 Nov: fewer, softer): one sound per story beat, none per moving element
@@ -951,7 +951,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.rise(A.f1 - .4, .45); S.snap(A.s1 + .1, 200, 0); S.done(A.d1, 200, 0);
     S.rise(A.f2 - .1, .4); S.snap(A.s2 + .1, 200, 2); S.done(A.d2, 200, 2);
     S.rise(A.f3 - .1, .4); S.drag(A.s3, .5, 200, 300); S.done(A.d3, 270, 4);
-    S.reveal(A.calm); S.flip(A.proof, .5); S.land(A.e1, 330, 5); S.done(A.e1 + 1.2, 300, 4);
+    S.reveal(A.calm); S.flip(A.proof, .5); S.land(A.e1, 330, 5); S.done(A.e1 + .6, 300, 4);
     [A.turns + .1, A.s1 + .15, A.s2 + .15].forEach(function(t0, i){ KREF.tick(t0, { p: 2 + i * 2, x: 270, g: .7 }); });
     A.RL = []; for (var rt = A.turns + .15, q = 0; rt < A.second - .1; rt += .3, q++) { A.RL.push([rt, q]); if (q % 4 === 0) KREF.tick(rt, { p: q % 3 * 2, x: 270, g: .5 }); }
     CAM = KM.rig({ x: 270, y: 490, z: 1.06, drift: 1 }).pull(0, .55, 270, 490, 1);
@@ -999,7 +999,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     DT.chip('win', 'EASY · <b>TO FOLLOW</b>', 130, RY, P(t, A.calm + .05, A.calm + .3) - P(t, A.proof - .3, A.proof), 'g');
     DT.chip('win2', 'AIR · GAPS · <b>NUMBERS</b>', 80, RY, P(t, A.e1, A.e1 + .3), 'g');
     DT.burst('b3', BX + 150, BY + 150, t, A.proof - .3, '#5ee0a0');
-    [['ck1', A.e1 + .45, BY + 20], ['ck2', A.e1 + 1.25, BY + g.y[3] + 4]].forEach(function(c){ var e = $(c[0]), u = E.back(P(t, c[1], c[1] + .35), 2.2); e.style.left = (BX + 330) + 'px'; e.style.top = c[2] + 'px'; e.style.opacity = P(t, c[1], c[1] + .15).toFixed(3); e.style.transform = 'scale(' + (.5 + .5 * u).toFixed(3) + ')'; });
+    [['ck1', A.e1 + .25, BY + 20], ['ck2', A.e1 + .7, BY + g.y[3] + 4]].forEach(function(c){ var e = $(c[0]), u = E.back(P(t, c[1], c[1] + .35), 2.2); e.style.left = (BX + 330) + 'px'; e.style.top = c[2] + 'px'; e.style.opacity = P(t, c[1], c[1] + .15).toFixed(3); e.style.transform = 'scale(' + (.5 + .5 * u).toFixed(3) + ')'; });
     var ri = -1; (A.RL || []).forEach(function(r){ if (t >= r[0]) ri = r[1]; });
     WEL.forEach(function(w, i){ var on = ri >= 0 && i === ri % WEL.length && t < A.second; w.style.background = on ? 'rgba(122,184,255,.5)' : 'transparent'; });
     DT.proof(t, A.proof, { flash: .5, x: BX + 14, y: BY + 264, s: .16, tx: BX + 14 + 69 + 8, ty: BY + 268 });
