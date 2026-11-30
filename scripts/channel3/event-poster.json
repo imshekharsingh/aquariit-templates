@@ -2,7 +2,7 @@
  "name": "showreel-c3-event-poster",
  "seek": "scripts/channel3/event-poster.html",
  "engine": "design",
- "dur": 18,
+ "dur": 16.5,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -10,7 +10,7 @@
  "vignette": false,
  "cover": 0.6,
  "voice": {
-  "text": "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now you can find it in a second.",
+  "text": "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now it's easy to find.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
@@ -57,7 +57,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 18,
+    "to": 16.5,
     "sides": [
      "left",
      "right",
@@ -86,7 +86,7 @@
    ],
    [
     15.5,
-    18,
+    16.5,
     "the BEFORE flash covers the poster for half a second, then a miniature of the before poster lies at its lower left with its tags; its tiny words are part of that picture"
    ]
   ]
