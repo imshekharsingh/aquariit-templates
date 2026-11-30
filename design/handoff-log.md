@@ -1662,3 +1662,11 @@ Format (at most 6 lines):
 - Done: outside stills check of showreel-tech-wifi-rtt: REDO line written at the end of its direction card (step 4 voice vs card, YOU ARE HERE on the circles, "typically" in voice line 6, 23 px chips, TIME is 84 px at 1080 not 168).
 - Lesson: the build branch was merged before the stills check landed; the check goes on its own branch.
 - Left: the builder applies the five fixes before the render.
+## 2026-11-30 · claude/stills-check2-wifi-rtt-30nov · stills check 2, tech wifi-rtt
+- Done: re-check of the five fixes (all hold); REDO for one new defect: the 46 px banner text runs under the right-side buttons at 21.5-23.4 s; fix: 40 px.
+- Lesson: the fix branch merged before its check landed again; builders should wait for the check line before the merge.
+- Left: the builder sets the banner to 40 px and re-runs stills.
+## 2026-11-30 · claude/stills-approve-wifi-rtt-30nov · stills check 3, tech wifi-rtt
+- Done: stills check APPROVED for showreel-tech-wifi-rtt with the 40 px banner (claude/tech-wifi-rtt-banner), SAFE ZONE ok.
+- Lesson: a fix that enlarges text needs the stills SAFE ZONE line re-read, not only the defect it fixed.
+- Left: render from main after the banner branch merges.
