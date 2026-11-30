@@ -26,9 +26,9 @@ Scene scripts/channel3/design/leading.js (copy for the tools: scripts/channel3/l
 
 Owner feedback (design/owner-feedback.md) against the stills: frame 0 one message first; numbers never run ahead of the voice; own stage (blue tiles, hue ~210); 29 Nov ref 24 / P3: dial and title fill the top band, chips only in a rail below the card (card starts y 396, caption gap 60 px+); 29 Nov softer sounds: item 8; 29 Nov voice cut-off: item 7 (ENDING is checked on the render).
 Lessons applied from the 30 Nov event-poster: sentences of 6 words or fewer, the sound check reads the Output QA gate, the thumbnail kept whole under the last line, a darker stage for the LOOK check, no tail longer than 2 s.
-STILLS CHECK: PENDING (outside session)
+STILLS CHECK: APPROVED (session_01YGjqKHbLremqreokUK4ZLz, 30 Nov 2026): the overlaps are gone, P3 holds at every 0.1 s, and the problem reads in the first second.
 Critic: PENDING
-PREFLIGHT-ALL: FAIL REVIEW - no "STILLS CHECK: APPROVED (<session>, <date>): ..." line: the stills check approves the card and the stills together before the render (+1 more)
 
 Stills check round 1 (Opus, session_01YGjqKHbLremqreokUK4ZLz, 30 Nov 2026): REDO: the red ring crossed recipe line 1 (ring y -> BY+TOP0-6), chip swaps printed over each other (same/lost, c3, win now sequential, win gone before the BEFORE flash), the ledge line read as a ruled line through the text lane (softened to .7 alpha: any softer fails Output QA FILL), line spacing and gap changes started 0.25-0.3 s before their words (now 0.05 s). All applied.
 PREMIUM: animation 7/10 (t 6.5-7.5 the lines open up inside the selection box, 9.5 the steps part, 11.5 numbers pop), cleanliness 7/10 (t 13-16 BEFORE thumbnail whole, chips only in the rail), premium 7/10 (t 14-16 fixed card with numbered steps, green frame, BEFORE / AFTER); weakest: the card's right third is empty cream and the ledge line is a fill compromise
+PREFLIGHT-ALL: PASS 8debe95c (showreel-c3-line-spacing, 22 s)
