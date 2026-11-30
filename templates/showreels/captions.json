@@ -2531,43 +2531,9 @@
  "showreel-c3-event-poster": {
   "channel": "c3",
   "engine": "design",
-  "concept": "Design series · When is this event? It's hard to tell. 🏮 (a lantern-walk poster pinned on a green felt notice board, every line one size with the same gap between each, fixed in three moves: date and time into one group, place and details into one group, space between the groups)",
-  "note": "Rebuilt on the improved design kit (30 Nov 2026) from the held event-poster design; checked against every posted reel first: never posted (captions history, Instagram collect POSTED and REEL lines 11-29 Nov). Audit 30 Nov ESCALATE: a viewer-owned object, a green felt world and a proximity fix.",
-  "postOn": "2026-11-30",
-  "postAt": "14:00",
-  "aiLabel": false,
-  "caption": "When is this event? It's hard to tell. 🏮\n\n1. Date and time in one group. Put the time right under the date, so the two read as one fact.\n2. Place and details in one group. The park and \"bring a torch\" belong together, so keep them close.\n3. Space between the groups. Things that sit close look related; a clear gap says \"this is something else\".\n\nSave this for your next poster, flyer or invite. Which poster made you hunt for the date?",
-  "keywords": [
-   "poster design tips",
-   "event poster layout",
-   "proximity in design",
-   "gestalt principles",
-   "graphic design for beginners",
-   "flyer design"
-  ],
-  "hashtags": [
-   "#designtips",
-   "#graphicdesign",
-   "#typography",
-   "#posterdesign",
-   "#layoutdesign"
-  ],
-  "refs": [
-   "R-ref 26 Nov: 10"
-  ],
-  "style": {
-   "lengthS": 19,
-   "wordsPerS": 2.2,
-   "shotChanges": 0,
-   "hookType": "claim",
-   "look": "dark",
-   "hero": "an event poster on a green felt notice board",
-   "firstSecondTension": "yes",
-   "payoff": "tip",
-   "source": "plan"
-  },
-  "hidden": true,
-  "hold": "Already posted on 22 Nov 23:10 IST (reach 261): the 30 Nov rebuild (render 2, reviewer READY) is held until the owner decides: post under a new name or drop. Today's Turns Out reel is showreel-c3-line-spacing."
+  "onGo": true,
+  "concept": "Design series · When is this event? You can't tell. 🏮 (a lantern-walk poster on a notice board whose date, time and place are scattered, tiny and tilted, fixed in three moves: date and time in one block, the place right under, space between groups)",
+  "note": "Design series, queue of 10 (21 Nov 2026). No date (owner: upload based on response); posted from the Turns Out section when the owner chooses."
  },
  "showreel-c3-all-caps": {
   "channel": "c3",
