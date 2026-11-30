@@ -12,7 +12,7 @@
  "grain": 2,
  "cover": 0.6,
  "voice": {
-  "text": "Your phone knows how far your router is. One: it sends a tiny message. Two: the router answers back. Three: it times the whole round trip. Four: that time gives the distance. Five: no login, only your phone knows. Six: three circles meet on you, within two metres. So yes: no GPS needed.",
+  "text": "Your phone knows how far your router is. One: it sends a tiny message. Two: the router answers back. Three: the round trip time gives the distance. Four: it asks three routers. Five: no login, only your phone knows. Six: three circles meet on you, typically within two metres. So yes: no GPS needed.",
   "voice": "af_heart",
   "speed": 1.0,
   "at": [
@@ -64,7 +64,7 @@
    ]
   ]
  },
- "caption": "Your phone can measure how far your router is, with no GPS. 📡 Here is how, step by step.\n\n1. It sends a tiny message to the router.\n2. The router answers back.\n3. The phone times the whole round trip.\n4. That time, multiplied by the speed of light, gives the distance.\n5. It does not even join the Wi-Fi, and only your phone learns the distance.\n6. Ask three or more routers and the circles meet on you, typically within 1-2 metres.\n\nThe catch: both your phone and the router must support Wi-Fi round-trip timing (Android 9 or newer, location on). Not every phone or router does.\n\nWould you use it indoors where GPS fails? 👇\n\nSource: Android developer documentation, Wi-Fi location: Wi-Fi RTT. The phone, router and circles are drawn as an example.",
+ "caption": "Your phone can measure how far your router is, with no GPS. 📡 Here is how, step by step.\n\n1. It sends a tiny message to the router.\n2. The router answers back.\n3. The round-trip time, multiplied by the speed of light, gives the distance.\n4. It asks three or more routers.\n5. It does not even join the Wi-Fi, and only your phone learns the distance.\n6. The three circles meet on you, typically within 1-2 metres.\n\nThe catch: both your phone and the router must support Wi-Fi round-trip timing (Android 9 or newer, location on). Not every phone or router does.\n\nWould you use it indoors where GPS fails? 👇\n\nSource: Android developer documentation, Wi-Fi location: Wi-Fi RTT. The phone, router and circles are drawn as an example.",
  "keywords": [
   "wifi rtt",
   "how gps works indoors",

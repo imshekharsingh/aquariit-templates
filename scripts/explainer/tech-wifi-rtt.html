@@ -39,7 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#170c08;font-famil
 #pillw{left:50%;top:216px;width:260px;margin-left:-130px;height:30px;overflow:hidden;border-radius:999px;border:2px solid var(--c);background:#160f0c}
 #pillw span{left:0;top:0;width:100%;text-align:center;font:800 13px/26px var(--m);letter-spacing:.12em;color:#fff;white-space:nowrap}
 #banner{left:-60px;top:262px;width:660px;height:56px;transform-origin:50% 50%}
-#banner div{left:0;top:0;width:660px;height:56px;background:var(--c);color:#1a0d08;font:900 31px/56px var(--f);letter-spacing:.02em;text-align:center;white-space:nowrap}
+#banner div{left:0;top:0;width:660px;height:56px;background:var(--c);color:#1a0d08;font:900 46px/56px var(--f);letter-spacing:.02em;text-align:center;white-space:nowrap}
 #hud{left:26px;top:664px;width:444px;height:38px;border-radius:14px;border:2px solid var(--c);background:#160f0c;overflow:hidden}
 #hud span{top:0;line-height:34px;white-space:nowrap;font-family:var(--m);font-weight:800}
 #hl{left:14px;font-size:19px;letter-spacing:.08em;color:rgba(255,255,255,.85)}
@@ -230,7 +230,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#170c08;font-famil
   (function(){ var p = PAN[2], cs = rgb(COL[2]); E(p, 'ph', '', 'THE REPLY');
     var cb = svgBox(p, 'left:24px;top:96px', 430, 70); S(cb._s, 'path', { d: 'M8 35h414', stroke: cs, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .5 }); S(cb._s, 'rect', { x: 0, y: 12, width: 34, height: 46, rx: 8, fill: '#13161d', stroke: cs, 'stroke-width': 4 });
     var pk = [0, 1, 2, 3].map(function(k){ return S(cb._s, 'rect', { x: 0, y: 22, width: 26, height: 26, rx: 6, fill: '#fff', opacity: 0 }); });
-    var c1 = E(p, 'chip', 'left:24px;top:190px;font-size:23px;--c:' + cs + ';width:234px', 'ROUTER REPLIES'), c2 = E(p, 'chip', 'left:276px;top:190px;font-size:23px;--c:' + cs + ';width:130px', 'FTM');
+    var c1 = E(p, 'chip', 'left:24px;top:190px;font-size:24px;--c:' + cs + ';width:244px', 'ROUTER REPLIES'), c2 = E(p, 'chip', 'left:282px;top:190px;font-size:24px;--c:' + cs + ';width:130px', 'FTM');
     X[2] = function(lt, t){ pk.forEach(function(r, k){ var u = P(lt, .15 + k * .32, .75 + k * .32); r.setAttribute('x', (354 - 330 * io(u)).toFixed(1)); r.setAttribute('opacity', (Math.min(cl(u * 5), cl((1 - u) * 5))).toFixed(3)); });
       ent(c1, lt, 1.1, 'up', .35); ent(c2, lt, 1.3, 'up', .35); };
   })();
@@ -271,7 +271,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#170c08;font-famil
     var g = svgBox(p, 'left:24px;top:60px', 280, 140), cc = [[120, 105, 54], [220, 105, 54], [170, 50, 35]].map(function(q){ return S(g._s, 'circle', { cx: q[0], cy: q[1], r: 0, fill: 'none', stroke: cs, 'stroke-width': 5, opacity: 0 }); });
     var dot = S(g._s, 'circle', { cx: 170, cy: 75, r: 10, fill: '#fff', opacity: 0 }), halo = S(g._s, 'circle', { cx: 170, cy: 75, r: 10, fill: 'none', stroke: '#fff', 'stroke-width': 3, opacity: 0 });
     var wl6 = E(p, '', 'left:306px;top:74px;font:800 24px/1 var(--m);letter-spacing:.03em;color:rgba(255,255,255,.85);white-space:nowrap', 'TYPICALLY'), w6 = E(p, '', 'left:296px;top:104px;font:800 52px/1 var(--m);color:' + cs + ';white-space:nowrap', '1-2 M');
-    var big = E(p, '', 'left:24px;top:214px;font:800 36px/1 var(--m);color:' + cs + ';white-space:nowrap', 'YOU ARE HERE');
+    var big = E(p, '', 'left:24px;top:236px;font:800 36px/1 var(--m);color:' + cs + ';white-space:nowrap', 'YOU ARE HERE');
     X[6] = function(lt, t){ [[.25, 54], [.6, 54], [.95, 35]].forEach(function(q, n){ var u = out(P(lt, q[0], q[0] + .4)); cc[n].setAttribute('r', (q[1] * u).toFixed(2)); cc[n].setAttribute('opacity', cl(u * 3).toFixed(3)); });
       var du = out(P(lt, 1.4, 1.7)); dot.setAttribute('opacity', du.toFixed(3)); dot.setAttribute('r', (6 + 4 * du + 1.6 * Math.sin(t * 3)).toFixed(2)); halo.setAttribute('opacity', (du * (.2 + .3 * (.5 + .5 * Math.sin(t * 2.4)))).toFixed(3)); halo.setAttribute('r', (16 + 8 * (.5 + .5 * Math.sin(t * 2.4))).toFixed(2));
       ent(wl6, lt, 1.5, 'l', .3); ent(w6, lt, 1.65, 'l', .35); ent(big, lt, 2.1, 'up', .4); big.style.transform += ' scale(' + (1 + .15 * pb(lt, 3.2)).toFixed(3) + ')'; };
@@ -313,9 +313,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#170c08;font-famil
       sx = ((sx % 600) + 600) % 600 - 30; if (sy < 270 || sx < -10 || sx > 550) continue; var r = .7 + hh(n, 5) * 1.6; bg.fillStyle = rgb(cmix(col, [255, 255, 255], .4), .1 + .18 * hh(n, 6)); bg.beginPath(); bg.arc(sx, sy, r, 0, 6.283); bg.fill(); }
   }
   // ---- captions: word by word from the real voice (window.setVoice); the box comes with its first word; groups cross-fade (no instant swap)
-  var WORDS = [], GR = [], KEY = { phone: 1, router: 1, message: 1, answers: 1, times: 1, trip: 1, time: 1, distance: 1, login: 1, knows: 1, circles: 1, metres: 1, gps: 1, needed: 1, yes: 1 }, capEls = [], capG = -1;
+  var WORDS = [], GR = [], KEY = { phone: 1, router: 1, routers: 1, message: 1, answers: 1, trip: 1, time: 1, distance: 1, three: 1, login: 1, knows: 1, circles: 1, metres: 1, gps: 1, needed: 1, yes: 1 }, capEls = [], capG = -1;
   // the script itself (the config's voice.text): captions show its words WITH their marks ("One:", "in,", "text."), so every step number keeps its pause
-  var SCRIPT = 'Your phone knows how far your router is. One: it sends a tiny message. Two: the router answers back. Three: it times the whole round trip. Four: that time gives the distance. Five: no login, only your phone knows. Six: three circles meet on you, within two metres. So yes: no GPS needed.'.split(/\s+/);
+  var SCRIPT = 'Your phone knows how far your router is. One: it sends a tiny message. Two: the router answers back. Three: the round trip time gives the distance. Four: it asks three routers. Five: no login, only your phone knows. Six: three circles meet on you, typically within two metres. So yes: no GPS needed.'.split(/\s+/);
   var letters = function(x){ return String(x).toLowerCase().replace(/[^a-z0-9]/g, ''); };
   // a group is one sentence (critic, render 1: no lone words left in the box); a sentence of 10+ words splits once at its comma
   function groups(){ GR = []; var cur = [];
