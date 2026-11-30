@@ -33,6 +33,10 @@ Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
 
 Preflight round (30 Nov): OQA LOOK failed vs gold (stage too bright, 0% dark) and ELEMENTS (3.6 s tail with nothing new): stage darkened (felt, pinned notes, light), reel 19 -> 18 s, two green check badges land in the tail (they live outside the board so the BEFORE copy has none).
 PREMIUM: animation 7/10 (t 6.5-8 the time line closes up inside the selection box, 9.5 details close up, 11.5 groups part), cleanliness 7.5/10 (t 17 nothing over text, chips only in the rail, thumbnail whole), premium 7/10 (t 16-18 the felt board, two grouped blocks, BEFORE/AFTER); weakest: t 15-18, the BEFORE thumbnail is small (about 98 px wide) and the poster is only 428 px of the 540 frame.
+<<<<<<< HEAD
 
 Render 1 (run 46327311214): OUTPUT QA FAIL on PACE only: the last sentence "Now you can find it in a second." (8 words) was read at 6.25 words/s (real voice 13.4 s, shorter than the 15.8 s estimate, so the estimate was safe on length but not on pace). All else PASS (ENDING 4.6 s before the end, LOUD -14.7 LUFS, SOUND density max 3 in 1 s, LOOK, COLOUR, GRADE, ELEMENTS 2.0 s, VARIETY 17 %, FLICKER warning only). Render 2 fix: last sentence cut to "Now it's easy to find." (5 words), reel 18 -> 16.5 s so the held tail is not dead air (voice ends about 12.8 s).
 PREFLIGHT-ALL: PASS 428ca424 (showreel-c3-event-poster, 17 s)
+=======
+PREFLIGHT-ALL: PASS a60f090b (showreel-c3-event-poster, 19 s)
+>>>>>>> origin/main

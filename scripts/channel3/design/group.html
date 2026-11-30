@@ -933,8 +933,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#7fe0b8', '#3aa8ff');
   // spoken sentences with breaths (rules-c3.md V1-V3). The before is the everyday draft: left-aligned, one size, every gap the same (B1, source: NN/g proximity)
+<<<<<<< HEAD
   var TEXT = "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now it's easy to find.";
   var DUR = 16.5, BX = 46, BY = 396, V, PH, A = {}, CAM;
+=======
+  var TEXT = "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now you can find it in a second.";
+  var DUR = 18, BX = 46, BY = 396, V, PH, A = {}, CAM;
+>>>>>>> origin/main
   var WORDS = { tt: 'Lantern Walk', d1: 'Saturday 23 November', d2: '7 PM to 9 PM', pl: 'Riverside Park, east gate', ex: 'Free, bring a torch' };
   // y of each line inside the board: before (every gap 20), after fix 1 (time under date), after fix 2 (details under place), after fix 3 (the groups pulled apart)
   var Y = { tt: [20, 20, 20, 20], d1: [83, 83, 83, 76], d2: [135, 118, 118, 112], pl: [187, 187, 187, 186], ex: [233, 233, 216, 214] };
