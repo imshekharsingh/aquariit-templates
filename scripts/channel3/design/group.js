@@ -29,8 +29,8 @@
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#7fe0b8', '#3aa8ff');
   // spoken sentences with breaths (rules-c3.md V1-V3). The before is the everyday draft: left-aligned, one size, every gap the same (B1, source: NN/g proximity)
-  var TEXT = "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now you can find it in a second.";
-  var DUR = 18, BX = 46, BY = 396, V, PH, A = {}, CAM;
+  var TEXT = "When is this event? It's hard to tell. Turns out, nothing is grouped. First, pull the date and time together. Next, pair the place with its details. Then leave space between the groups. Now it's easy to find.";
+  var DUR = 16.5, BX = 46, BY = 396, V, PH, A = {}, CAM;
   var WORDS = { tt: 'Lantern Walk', d1: 'Saturday 23 November', d2: '7 PM to 9 PM', pl: 'Riverside Park, east gate', ex: 'Free, bring a torch' };
   // y of each line inside the board: before (every gap 20), after fix 1 (time under date), after fix 2 (details under place), after fix 3 (the groups pulled apart)
   var Y = { tt: [20, 20, 20, 20], d1: [83, 83, 83, 76], d2: [135, 118, 118, 112], pl: [187, 187, 187, 186], ex: [233, 233, 216, 214] };
@@ -41,7 +41,7 @@
   function anchors(words){
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
     A.hook = at('It\'s') - .1; A.hard = at('hard'); A.turns = at('Turns'); A.group = at('grouped'); A.f1 = at('First'); A.date = at('date'); A.tog = at('together'); A.f2 = at('Next'); A.pair = at('pair'); A.f3 = at('Then'); A.space = at('space');
-    A.calm = at('Now'); A.second = at('second'); A.proof = A.second + .6; A.e1 = A.proof + .9; A.end = Math.min(DUR - .2, A.e1 + 1.5);
+    A.calm = at('Now'); A.second = at('find'); A.proof = A.second + .6; A.e1 = A.proof + .9; A.end = Math.min(DUR - .2, A.e1 + 1.5);
     A.s1 = A.tog - .05; A.s2 = A.pair + .1; A.s3 = A.space - .05; A.d1 = A.s1 + .55; A.d2 = A.s2 + .55; A.d3 = A.s3 + .6;
     window.COVER = .6;
     // sound (owner, 29 Nov: fewer, softer): one sound per story beat, none per moving element
@@ -106,7 +106,7 @@
     DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.calm, end: 1, sym: '✓', label: 'FOUND' }]);
     $('dial').style.opacity = P(t, A.hook - .2, A.hook + .2).toFixed(3);   // the dial shows from the claim on, so the top band is never empty (owner 29 Nov)
     DT.title(t, [{ t: A.hook, html: 'Date <em>lost</em>' }, { t: A.f1, html: '<em>Together</em>' }, { t: A.f2, html: '<em>Paired</em>' }, { t: A.f3, html: '<em>Space</em>' }, { t: A.calm, html: '<em>Found.</em>' }]);
-    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), Math.min(A.end, V.end + .8), function(w){ return /^(hard|grouped|date|time|together|pair|place|space|groups|second)/i.test(w) ? 'var(--amb)' : null; });
+    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), Math.min(A.end, V.end + .8), function(w){ return /^(hard|grouped|date|time|together|pair|place|space|groups|easy|find)/i.test(w) ? 'var(--amb)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
