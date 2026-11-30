@@ -19,3 +19,6 @@ LAB INPUTS (design/references.md "Lab v3 results" and the 30 Nov event-poster la
 7. Sound moments: sting at 0 s, a stamp on "tight", a rise + snap + done chime per fix, a drag as the numbers land, the reveal on "Now", the paper flip at the proof, all soft | Why: each story beat is heard once, none per moving thing
 8. Rewatch moment: 6-7 s, the whole recipe block opens up line by line inside a selection box with the 140% measure | Why: it is the move people scrub back to see happen
 9. Payoff: the fixed card with air, gaps and numbered steps, a green frame, then the BEFORE card flashes back and sits as a thumbnail under a red BEFORE tag with a green AFTER tag, two green checks | Why: the viewer keeps before and after side by side to copy
+
+Stills check round 2 (a91ebb5): every round 1 item fixed, nothing new; P3 first text line top 281-285 px, caption-to-card gap 84 px or more at every 0.1 s, nothing above the card; ledge at .7 reads as faint grout.
+STILLS CHECK: APPROVED (session_01YGjqKHbLremqreokUK4ZLz, 30 Nov 2026): the overlaps are gone, P3 holds at every 0.1 s, and the problem reads in the first second.
