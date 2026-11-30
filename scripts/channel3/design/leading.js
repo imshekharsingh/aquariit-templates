@@ -1,5 +1,5 @@
 /*css:begin*/
-#topband{background:linear-gradient(180deg,rgba(6,16,26,.6) 0%,rgba(6,16,26,.92) 34%,rgba(6,16,26,.95) 86%,rgba(6,16,26,0) 100%)}
+#topband{background:linear-gradient(180deg,rgba(6,16,26,.42) 0%,rgba(6,16,26,.82) 34%,rgba(6,16,26,.88) 86%,rgba(6,16,26,0) 100%)}
 #sbox{left:46px!important;top:410px!important;width:428px!important;height:306px!important}
 #board{left:46px;top:396px;width:428px;height:320px;border-radius:6px;background:linear-gradient(170deg,#fffdf6,#f3ecdb)}
 #rt{position:absolute;left:24px;top:16px;font:900 24px/32px 'Unbounded';letter-spacing:-.01em;color:#2a2018;white-space:nowrap;z-index:5}
@@ -50,7 +50,7 @@
     A.RL = []; for (var rt = A.turns + .15, q = 0; rt < A.second - .1; rt += .3, q++) { A.RL.push([rt, q]); if (q % 4 === 0) KREF.tick(rt, { p: q % 3 * 2, x: 270, g: .5 }); }
     CAM = KM.rig({ x: 270, y: 490, z: 1.06, drift: 1 }).pull(0, .55, 270, 490, 1);
     [A.d1, A.d2, A.d3].forEach(function(d){ DT.close(CAM, d, 1.05, BY); });
-    window.ALIGN = [{ at: A.end - .05, sel: '#rt, .st', edge: 'left', why: 'title and steps share the card margin' }];
+    window.ALIGN = [{ at: A.end - .05, sel: '#rt, .nm', edge: 'left', why: 'the title and the step numbers share the card margin (the numbered text hangs to their right)' }];
     window.HOLDS = [[A.end, DUR]];
     var SCORE = DT.score(A.calm, A.f1); SCORE.bed.gain = .24; KM.publish(SCORE);
     window.TRANSITIONS = [[A.proof - .1, A.proof + .2, 'before flashes back']];
@@ -62,7 +62,7 @@
     DT.intro($('board'), t + .6, .55);
     var k1 = DT.spring(t, A.s1, .7), k2 = DT.spring(t, A.s2, .7), k3 = DT.spring(t, A.s3, .8), g = geo(k1, k2);
     IDS.forEach(function(id, i){ var el = $(id); el.style.top = g.y[i].toFixed(1) + 'px'; el.style.lineHeight = g.lh.toFixed(2) + 'px'; el.style.transform = 'translateX(' + (SHIFT * k3).toFixed(2) + 'px)';
-      var nm = el.querySelector('.nm'), u = E.back(P(t, A.s3 + .1 + i * .18, A.s3 + .45 + i * .18), 2.2); nm.style.opacity = P(t, A.s3 + .1 + i * .18, A.s3 + .3 + i * .18).toFixed(3); nm.style.transform = 'translateX(' + (-SHIFT * 0 - 0).toFixed(1) + 'px) scale(' + (.5 + .5 * u).toFixed(3) + ')'; nm.style.top = ((g.lh - 24) / 2 + 0).toFixed(1) + 'px'; nm.style.left = '-30px'; });
+      var nm = el.querySelector('.nm'), u = E.back(P(t, A.s3 + .1 + i * .18, A.s3 + .45 + i * .18), 2.2); nm.style.opacity = P(t, A.s3 + .1 + i * .18, A.s3 + .3 + i * .18).toFixed(3); nm.style.transform = 'translateX(' + (-SHIFT * 0 - 0).toFixed(1) + 'px) scale(' + (.5 + .5 * u).toFixed(3) + ')'; nm.style.top = ((g.lh - 24) / 2 + 0).toFixed(1) + 'px'; nm.style.left = '-28px'; });
     var lm = $('lemon'); lm.style.transform = 'rotate(' + (-18 + Math.sin(t * 1.4) * 5).toFixed(2) + 'deg)';
     var mood = Math.min(1, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5)));
     DT.mood(t, mood); $('ctx').style.filter = 'grayscale(' + (.2 * (1 - mood)).toFixed(3) + ') brightness(' + (.8 + .2 * mood).toFixed(3) + ') saturate(1)';
@@ -110,14 +110,16 @@
 /*script:end*/
 
 /*stage:begin*/
-<div style="position:absolute;inset:0;background:linear-gradient(170deg,#2c4a66 0%,#223c54 50%,#182d42 100%)"></div>
-<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(8,20,32,.5) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(8,20,32,.5) 0 2px,transparent 2px 60px)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(170deg,#1f3a52 0%,#182f45 50%,#10243a 100%)"></div>
+<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(190,220,255,.2) 0 4px,transparent 4px 24px),repeating-linear-gradient(90deg,rgba(190,220,255,.2) 0 4px,transparent 4px 24px)"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(4,12,22,.5) 1px,transparent 1.6px) 3px 3px/6px 6px"></div>
 <div style="position:absolute;left:-20px;top:-20px;width:660px;height:34px;background:linear-gradient(180deg,#b7bdc6,#7d848e)"></div>
 <div style="position:absolute;left:30px;top:44px;width:70px;height:78px;border-radius:12px;background:#6e8aa6;box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
 <div style="position:absolute;left:112px;top:58px;width:60px;height:64px;border-radius:10px;background:#8a7a58;box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
 <div style="position:absolute;left:340px;top:38px;width:110px;height:84px;border-radius:10px;background:#7c8794;box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
 <div style="position:absolute;left:-14px;top:760px;width:190px;height:150px;border-radius:14px;background:#8a6a4a;transform:rotate(4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
 <div style="position:absolute;left:380px;top:790px;width:170px;height:140px;background:#a9b3be;transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
+<div style="position:absolute;left:0;top:243px;width:620px;height:4px;background:linear-gradient(180deg,rgba(225,240,255,.95),rgba(140,170,205,.9));box-shadow:0 3px 6px rgba(0,0,0,.4)"></div>
 <div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(200,225,255,.2),transparent 75%)"></div>
 <div class="lit" style="background:linear-gradient(180deg,rgba(190,220,255,.06),rgba(150,190,240,.03))"></div>
 /*stage:end*/

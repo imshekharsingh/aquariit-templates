@@ -9,7 +9,7 @@ Scene scripts/channel3/design/leading.js (copy for the tools: scripts/channel3/l
 4. No overlap: PASS: OVERLAP: none; BAND: clear; HOOK: clear of the subject
 5. Motion: PASS: STATIC STRETCH: none (least change 0.9 at 14 s); EMPTY FRAMES: none (least detail 80.6 at 13.5 s); TEXT FIT: all text inside its box
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
-7. Voice: PASS: PREFLIGHT in this file after preflight-all; every sentence 6 words or fewer (30 Nov lesson: an 8-word sentence was read at 6.25 words/s); first sentence 5 words; the real voice ran 2.5 s SHORTER than the estimate on the poster, reel 16 s
+7. Voice: PASS: PREFLIGHT voice: 142 letters, 7 sentences, about 11.9 s at speed 1 with 2.05 s of breaths (reel 16 s, voice must end by 15.4 s): fits; every sentence 6 words or fewer (30 Nov lesson: an 8-word sentence was read at 6.25 words/s); first sentence 5 words; the real voice ran 2.5 s SHORTER than the estimate on the poster, reel 16 s
 8. Sound: PASS: the design vocabulary on the tense-to-bright score, calm (owner 29 Nov): one sound per story beat, bed .24
 9. Payoff: PASS: ends on the fixed card with air, gaps and numbers, a green frame, the BEFORE thumbnail under a red BEFORE tag with a green AFTER tag; no call to action on screen
 10. Facts: PASS: optimal line spacing is 120-145% of the point size (the reel uses 140%); single-spaced text is dense and hard to read (Butterick, Line spacing); space between paragraphs of 50-100% of the body text size (the reel uses about 67%) (Butterick, Space between paragraphs); read in full in the Sources run 44949452447; the recipe is written for this reel
@@ -28,3 +28,4 @@ Owner feedback (design/owner-feedback.md) against the stills: frame 0 one messag
 Lessons applied from the 30 Nov event-poster: sentences of 6 words or fewer, the sound check reads the Output QA gate, the thumbnail kept whole under the last line, a darker stage for the LOOK check, no tail longer than 2 s.
 STILLS CHECK: PENDING (outside session)
 Critic: PENDING
+PREFLIGHT-ALL: FAIL REVIEW - item 7 must paste its AUTO line (fits) (+2 more)
