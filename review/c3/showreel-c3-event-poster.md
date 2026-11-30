@@ -60,3 +60,5 @@ FEWER, SOFTER: met as far as it can be judged without listening: at most 3 sound
 ENHANCE: let the payoff's second green check stay on screen to the end, matching the first.
 (Builder's note: this reviewer quotes the reel as 19 s with the voice ending about 15.8 s; the final render is 16.5 s with the voice ending 13.1 s, ENDING PASS.)
 CRITIC: READY
+
+TOPIC CHECK FAILURE (30 Nov, builder): this topic was already posted on 22 Nov 23:10 IST as showreel-c3-event-poster ("When is this event? You can't tell.", reach 261, 24 h/72 h experiment WIN +94% vs median; Instagram collect POSTED line). The first topic check read only captions.json postOn (the old entry had none) and the Topic check of 29 Nov (every posted reel, never reuse a name) was broken. Item 1 above is therefore a FAIL on repeat; owner decision pending (post under a new name, swap to line-spacing, or skip).
