@@ -1666,3 +1666,7 @@ Format (at most 6 lines):
 - Done: re-check of the five fixes (all hold); REDO for one new defect: the 46 px banner text runs under the right-side buttons at 21.5-23.4 s; fix: 40 px.
 - Lesson: the fix branch merged before its check landed again; builders should wait for the check line before the merge.
 - Left: the builder sets the banner to 40 px and re-runs stills.
+## 2026-11-30 · claude/stills-approve-wifi-rtt-30nov · stills check 3, tech wifi-rtt
+- Done: stills check APPROVED for showreel-tech-wifi-rtt with the 40 px banner (claude/tech-wifi-rtt-banner), SAFE ZONE ok.
+- Lesson: a fix that enlarges text needs the stills SAFE ZONE line re-read, not only the defect it fixed.
+- Left: render from main after the banner branch merges.
