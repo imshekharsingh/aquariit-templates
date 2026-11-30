@@ -1674,3 +1674,7 @@ Format (at most 6 lines):
 - Done: reviewed render 1 on the real frames (lab run 46329332885 sheet and strips) and Output QA 46329330317: the hook text builds word by word (frame 0 shows only "Why"), and A.fin is never set in accent.html, so every control's pulse is scale(NaN) and the finale at "every control" never plays, leaving 3 s of still page after the voice. FLICKER warns are the three planned page slides. EXACT FIX (4 items) in the review file; per-gap lines under the Lab v3 web 30 Nov line in design/references.md.
 - Lesson: read the scene code for the payoff move, not only the frames: a NaN transform fails silently and no check sees it.
 - Left: the builder applies the fix, render 2, Output QA, then a new reviewer pass; posts today 19:00 IST.
+## 2026-11-30 · claude/critic-wifi-rtt-30nov · reviewer verdict, tech showreel-tech-wifi-rtt: READY
+- Done: reviewed render 1 on the real frames (lab run 46335185368 sheets and strips) and the render's Output QA log: steps 3-4 match their cards, every line finished (voice ends 22.3 s of 24.0 s), facts only the Android Wi-Fi RTT page, sound calm (6 sounds, -17 dB under the voice), no flicker; STOP 7, REWATCH 7, PREMIUM 7.5/7.5/7; lab line under Lab v3 in design/references.md.
+- Lesson: the lab's effects-vs-voice number is an estimate from the gaps between lines; the render's SOUND DETAIL line is the measure.
+- Left: post at 20:30 IST; next tech reel takes UPGRADES 1-2 (a 160+ px keyword per step; no gap over 1.2 s).
