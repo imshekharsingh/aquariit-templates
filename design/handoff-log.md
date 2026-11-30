@@ -1670,3 +1670,7 @@ Format (at most 6 lines):
 - Done: stills check APPROVED for showreel-tech-wifi-rtt with the 40 px banner (claude/tech-wifi-rtt-banner), SAFE ZONE ok.
 - Lesson: a fix that enlarges text needs the stills SAFE ZONE line re-read, not only the defect it fixed.
 - Left: render from main after the banner branch merges.
+## 2026-11-30 · claude/critic-accent-30nov · reviewer verdict, web showreel-54-accent: NOT READY
+- Done: reviewed render 1 on the real frames (lab run 46329332885 sheet and strips) and Output QA 46329330317: the hook text builds word by word (frame 0 shows only "Why"), and A.fin is never set in accent.html, so every control's pulse is scale(NaN) and the finale at "every control" never plays, leaving 3 s of still page after the voice. FLICKER warns are the three planned page slides. EXACT FIX (4 items) in the review file; per-gap lines under the Lab v3 web 30 Nov line in design/references.md.
+- Lesson: read the scene code for the payoff move, not only the frames: a NaN transform fails silently and no check sees it.
+- Left: the builder applies the fix, render 2, Output QA, then a new reviewer pass; posts today 19:00 IST.
