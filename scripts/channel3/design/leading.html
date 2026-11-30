@@ -79,7 +79,7 @@ body:not(.ctx) #topband{display:none}
 <div style="position:absolute;left:340px;top:38px;width:110px;height:84px;border-radius:10px;background:#7c8794;box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
 <div style="position:absolute;left:-14px;top:760px;width:190px;height:150px;border-radius:14px;background:#8a6a4a;transform:rotate(4deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
 <div style="position:absolute;left:380px;top:790px;width:170px;height:140px;background:#a9b3be;transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.35)"></div>
-<div style="position:absolute;left:0;top:243px;width:620px;height:4px;background:linear-gradient(180deg,rgba(225,240,255,.95),rgba(140,170,205,.9));box-shadow:0 3px 6px rgba(0,0,0,.4)"></div>
+<div style="position:absolute;left:0;top:243px;width:620px;height:4px;background:linear-gradient(180deg,rgba(225,240,255,.7),rgba(140,170,205,.65));box-shadow:0 3px 6px rgba(0,0,0,.3)"></div>
 <div class="lit" style="background:radial-gradient(55% 40% at 50% 55%,rgba(200,225,255,.2),transparent 75%)"></div>
 <div class="lit" style="background:linear-gradient(180deg,rgba(190,220,255,.06),rgba(150,190,240,.03))"></div></div>
   <div id="spot" class="a"></div>
@@ -944,7 +944,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
     A.hook = at('lines') - .1; A.hard = at('tight'); A.turns = at('Turns'); A.air = at('air'); A.f1 = at('First'); A.sp = at('spacing'); A.f2 = at('Next'); A.gap = at('gap'); A.f3 = at('Then'); A.num = at('number');
     A.calm = at('Now'); A.second = at('follow'); A.proof = A.second + .6; A.e1 = A.proof + .9; A.end = Math.min(DUR - .2, A.e1 + 1.5);
-    A.s1 = A.sp - .25; A.s2 = A.gap - .3; A.s3 = A.num - .1; A.d1 = A.s1 + .55; A.d2 = A.s2 + .55; A.d3 = A.s3 + .8;
+    A.s1 = A.sp - .05; A.s2 = A.gap - .05; A.s3 = A.num - .1; A.d1 = A.s1 + .55; A.d2 = A.s2 + .55; A.d3 = A.s3 + .8;
     window.COVER = .6;
     // sound (owner, 29 Nov: fewer, softer): one sound per story beat, none per moving element
     var S = DT.S; S.sting(0); S.stamp(A.hard + .1, 270);
@@ -976,11 +976,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     DT.hook(t, '<i>Can</i> <i>you</i> <i>cook</i> <i>from</i> <em><i>this?</i></em>', A.hook);
     // frame 0: the whole recipe is one tight block: a red ring round it and a bracket on three lines (the one mistake), the red chip below the card
     var ro = 1 - P(t, A.turns - .3, A.turns);
-    DT.box('ring', { x: BX + 14, y: BY + 66, w: 270, h: 8 * LH0 + 8 }, ro, '#ff5f5f');
+    DT.box('ring', { x: BX + 14, y: BY + TOP0 - 6, w: 270, h: 8 * LH0 + 14 }, ro, '#ff5f5f');
     DT.measure('tight', BX + 300, BY + TOP0 + 2, BY + TOP0 + 2 + 3 * LH0, ro, '15', 1);
     var RY = 713;
-    DT.chip('same', 'ONE BLOCK · <b>NO ROOM</b>', 120, RY, 1 - P(t, A.hard - .1, A.hard + .1), 'r');
-    DT.chip('lost', 'LINES · <b>TOO TIGHT</b>', 130, RY, P(t, A.hard - .1, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
+    DT.chip('same', 'ONE BLOCK · <b>NO ROOM</b>', 120, RY, 1 - P(t, A.hard - .2, A.hard), 'r');
+    DT.chip('lost', 'LINES · <b>TOO TIGHT</b>', 130, RY, P(t, A.hard, A.hard + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
     DT.chip('tg', 'LINES NEED · <b>AIR</b>', 130, RY, P(t, A.turns + .1, A.turns + .4) - P(t, A.f1 - .2, A.f1 + .1));
     // fix 1: more space between lines (a selection box and a pitch measure)
     var top = BY + g.y[0] - 4, bot = BY + g.end + 6;
@@ -991,12 +991,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     [0, 1, 2].forEach(function(i){ var gy = BY + g.y[i + 1] - g.gap / 2 - 1; DT.line('gd' + i, BX + 20, gy, BX + 290, gy, P(t, A.s2 - .1 + i * .08, A.s2 + .2 + i * .08) * (1 - P(t, A.d2 + .2, A.d2 + .5)), '#ffb35a', 2, '6 5'); });
     DT.chip('c2', 'GAP · <b>BETWEEN STEPS</b>', 100, RY, P(t, A.s2, A.s2 + .3) - P(t, A.f3 - .1, A.f3 + .2));
     // fix 3: every step gets its number
-    DT.chip('c3', 'EACH STEP · <b>ITS NUMBER</b>', 100, RY, P(t, A.s3, A.s3 + .3) - P(t, A.calm - .25, A.calm + .05));
+    DT.chip('c3', 'EACH STEP · <b>ITS NUMBER</b>', 100, RY, P(t, A.s3 + .1, A.s3 + .4) - P(t, A.calm - .25, A.calm + .05));
     [[A.d1, BX + 150, BY + 120], [A.d2, BX + 150, BY + 190], [A.d3, BX + 40, BY + 140]].forEach(function(d, i){ DT.burst('b' + i, d[1], d[2], t, d[0], '#7ab8ff'); });
     var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
     $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(122,184,255,.6)';
     DT.box('fd', { x: BX + 12, y: BY + g.y[0] - 6, w: 306, h: g.end - g.y[0] + 12 }, P(t, A.second - .2, A.second + .3), '#5ee0a0');
-    DT.chip('win', 'EASY · <b>TO FOLLOW</b>', 130, RY, P(t, A.calm - .1, A.calm + .2) - P(t, A.e1 - .1, A.e1 + .2), 'g');
+    DT.chip('win', 'EASY · <b>TO FOLLOW</b>', 130, RY, P(t, A.calm + .05, A.calm + .3) - P(t, A.proof - .3, A.proof), 'g');
     DT.chip('win2', 'AIR · GAPS · <b>NUMBERS</b>', 80, RY, P(t, A.e1, A.e1 + .3), 'g');
     DT.burst('b3', BX + 150, BY + 150, t, A.proof - .3, '#5ee0a0');
     [['ck1', A.e1 + .45, BY + 20], ['ck2', A.e1 + 1.25, BY + g.y[3] + 4]].forEach(function(c){ var e = $(c[0]), u = E.back(P(t, c[1], c[1] + .35), 2.2); e.style.left = (BX + 330) + 'px'; e.style.top = c[2] + 'px'; e.style.opacity = P(t, c[1], c[1] + .15).toFixed(3); e.style.transform = 'scale(' + (.5 + .5 * u).toFixed(3) + ')'; });
