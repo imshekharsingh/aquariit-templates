@@ -103,6 +103,14 @@ settings you change right now, each tapped on a phone on screen with its path on
   Order: 1) kit + Tintwell redo; 2) market-fit pages: Tidemark, Gojigo, Lumen, Chatwise, Devstream, Halcyon, Kinetika; 3) Stratos, Gumdrop, Tessera, Pulsarium, Loudhaus (quick ₹ check);
   4) only if wanted: the vintage pages (Ledgerleaf, Shizuku, Maison Vesper, Understory, Quasarine) and the dropped Popcraft/Vantaris, after their copy is fixed for design/market.md.
 
+## E33 · @techin20sec: the tech test, real-product format + the full reference lab + the first-second checklist (owner, 1 Dec 2026; id `tech-lab-test`; the next 6 tech reels, Mon/Wed/Fri from Wed 2 Dec to about 14 Dec)
+Why: tech is the test channel; web and Turns Out stay on their proven formula and only take what tech proves (rules-tech.md A8).
+- Change: each of the 6 reels = the real-product explainer format (rules-tech.md A6) + the full reference-lab treatment (scripts/qa/ref-lab.py read against the references, its gaps closed before the render; the lab's sound-balance reading was fixed 1 Dec: where the voice covers the track it says n/a and the render's SOUND DETAIL line is the one to read) + the first-second checklist F1-F7 (rules A7, design/critic.md). Each reel's config carries `"experiment": {"id": "tech-lab-test", "change": "real-product format + full lab + first-second checklist", "vs": "baseline"}`.
+- Baseline: tech's earlier real-product reels made WITHOUT the lab: laptop-plugged, wireless-worth and ai-memory reached 1,200-1,400; wifi-button and phone-claim stopped; about 3 of 6 reached 1,000+.
+- Measures (per reel, from the Instagram collect numbers): share of viewers past 3 s, hold, and how many of the 6 reach 1,000+.
+- Verdict: after the 6th reel only, not before. THE LAB HELPS if more than half of the 6 stay past 3 s AND 4 or more of 6 reach 1,000+ (the baseline is about 3 of 6). Otherwise: stop spending on lab work and keep only the first-second checklist. Then web and Turns Out take over only what the 6 reels showed.
+- Status: written 1 Dec 2026; reel 1 is Wed 2 Dec.
+
 ## Results log
 From 2 Nov 2026 one line a day (`- DD Mon: lesson`); the full audit is a card in the app (design/runbook-daily.md, "Audit card").
 - 02 Nov: Nº 09's 97k reach did not carry over: Nº 10 (sticky hover) has 312 at ~16 h, so reach follows the topic, not the account; keep picking annoyances people see daily. Tech's passkey explainer (110 reach, 4.9 s) beat every news reel since 26 Oct on reach and watch: the explainer format holds.
