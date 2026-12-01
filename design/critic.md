@@ -5,6 +5,16 @@ Judge the REAL video (owner chat, 23 Nov 2026): `node scripts/reel-fetch.mjs <re
 Answer each with the frame times you looked at. First of all, question 43: the side-by-side sheet against the gold reel (design/gold.md). Any "no" = not ready. Add a question here the same day the critic or the owner finds a new kind of miss.
 **NOT READY is never a skip (owner, 25 Nov 2026: no skip days).** After a NOT READY the critic writes "EXACT FIX:" in the review file (the numbered changes, the frames or lines they touch). The builder applies it and the reel posts the same day; render 3 needs the owner's yes via the owner chat, with a cost estimate.
 
+## First-second checklist (owner yes 1 Dec 2026; design/references.md "First second (1 Dec 2026)"; rule A7 in every design/rules-*.md)
+Score on the frames at 0, 0.5, 1, 2 and 3 s of the REAL MP4, one line each with the time you looked at. Items F1-F3 must be yes; at least 5 of 7 yes, else NOT READY with an EXACT FIX.
+F1. Does the picture change in the first 0.5 s and again by 1 s (a number counting, an object moving), not a still frame with a title?
+F2. Is the problem happening on screen by 1 s (a counter rising, a wiggle, words washing out), not only named in a label?
+F3. Sound off, first second only: can a stranger tell what is wrong without reading? (A flyer or card that looks tidy and carries a label saying "ALL CAPS" fails.)
+F4. Is there one giant number or word, 130 px or more at 1080 wide and at least 3 times the body words (read the largest word box on the strip)?
+F5. At 1 s: one object, and 12 words or fewer on screen counting the title? (No list of items, no diagram with five labels.)
+F6. Does the first spoken line name what the viewer can already see, and not give the answer first ("Tiny attributes fix them")?
+F7. Is the proof of the point (the result number or picture) visible by 3 s?
+
 ## Every channel
 0. Does the reel pass every line of design/safety.md (plagiarism, controversy, disrespect, sentiment, licences, Instagram rules, maps, brands)?
 0b. AI label (owner, 24 Nov 2026): is the reel's "aiLabel" in captions.json right? It must be true when anything looks realistic enough to pass as real footage (a photoreal object, a real-looking person, place or screen recording, a voice that could pass as a real person's), false for flat or clearly drawn graphics. A wrong or missing value = not ready.
