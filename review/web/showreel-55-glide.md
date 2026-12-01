@@ -33,4 +33,6 @@ Deliberate differences from gold, for the reviewer: (a) the phone shows three pa
 16. Continuity: PASS: FLOW: continuity 49% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 34 of 34 animated elements have a cue (100%): ok
-PREFLIGHT-ALL: PASS c2d982d0 (showreel-55-glide, 23 s)
+PREFLIGHT-ALL: PASS 14689ab0 (showreel-55-glide, 21 s)
+
+RENDER 2 (the fix render; the reviewer's two fixes, no other change): (1) the reel 14.4 s (voice ends 12.9 s, ending 1.5 s later; the band closes A.end + 0.6 to 1.1 s so it is gone by 14.0 s); (2) the colour wave lands A.w1 + 0.1 + 0.12 s a row so it finishes before the Stories slide; also the pill label box inset 30 px each side (preflight TEXT-CLEAR counted the label's full-width box against the pill's edge at 1.75-2.25 s; PREFLIGHT-ALL PASS again).
