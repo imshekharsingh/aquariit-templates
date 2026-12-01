@@ -70,3 +70,22 @@ PREMIUM 7.5 / 8 / 7
 
 13b. RENDER 2 (Showreel run 46608105594, 1 Dec 08:34-08:45 UTC, the fix render; the reviewer's two fixes): OUTPUT QA: PASS: PACE 35 words in 12.9 s = 2.70 words/s, all 7 sentences heard, none quick; ENDING PASS (the last word ends at 12.9 s, 1.5 s before the video ends at 14.4 s); STRAY PASS; LOUD -14.0 LUFS, peak -2.9 dBTP; SOUND DETAIL 12 element sounds from 21 cues, median -17.8 dB vs voice, max 3 in 1 s; HUE 25 deg PASS; FOCUS PASS; VARIETY 29 %; DEAD none; CALM PASS (median 0.7 %); MUTE PASS (fix 14.2 %, before 6.2 %); FLICKER WARN only at the planned snaps and the glide wave (0.25-0.48, 0.92, 8.75, 9.90 s). Lab on the real MP4 of render 2: see the Progress line.
 
+
+## Reviewer, RENDER 2 (independent critic, 1 Dec 2026; did not build this reel)
+Judged on the real render 2 (Owner answers lab run 46610428343: the 2 fps sheet 0-14.0 s, the 6 fps strips at 0, 6, 7, 12 and 13 s; the lab reads the reel as 14.4 s, so this is render 2) plus item 13b (render 2 Output QA, all PASS, ENDING 1.5 s) and the scene on main (glide.html line 633 `DUR = 14.4`, line 675 `A.w1 + .1 + r * .12`, line 750 band close `A.end + .6` to `A.end + 1.1`; glide.json "dur" 14.4). The MP4 answers 401 on this account; I could not listen, so sound notes come from the lab HITS line.
+
+- Fix 1, tail (q5): PASS. "One rule, any gradient." stands whole at 12.5-13.33 s and is gone at 13.5 s (strip 13.0-13.83 s: the band is empty from 13.5 s, no half-faded subtitle). The video ends at 14.4 s, 1.5 s after the last word (OQA ENDING 1.5 s). The Storage bars keep sliding every frame to the end (Photos 71, 63, 55, 47, 39, 31 % across 13.0-13.83 s), so the tail is a live save frame, not a wait.
+- Fix 2, the glide wave (direction card rewatch moment): PASS. The wave starts at about 7.6 s on "Color" (Go Pro amber, GLIDES 2 at 7.67 s, 3 at 7.83 s) and is finished by 8.0 s: all four buttons glided, JUMPS 0, GLIDES 4, the counter cards turned green. The Stories slide starts after that, at about 8.3-8.5 s (8.5 s frame: the Buttons page sliding out with every button already settled). No half-finished glide is visible during the slide; the finished wave holds for about 0.4 s whole.
+- Frame 0 and the snap on mute (q1, q42): PASS, unchanged. Frame 0 has the whole hook ("jump?" dim lavender) over the orange Go Pro card; it snaps to blue-violet, "snap!" at 0.5 s, JUMPS 1, 2, 3 by 1.5 s, 4 and "again?!" at 2.0 s.
+- Every spoken line shown and finished (q7): PASS. All seven lines read whole on the sheet (1.5, 3.5-4.5, 5.0-6.0, 6.5-7.33, 7.67-8.5, 9.0-9.5, 10.0-11.0, 12.5-13.33 s).
+- New defects: none that matter. (a) At 7.5 s, one frame of the subtitle cross-fade shows the fading "and now it can." over the arriving "Color glides." (about 0.1 s, both dim); the same treatment was in render 1 and it is a cross-fade, not text sitting over text; no fix. (b) At 7.33 s the JUMPS / GLIDES cards dim for one frame as the counter resets for the glide; reads as a deliberate reset; no fix. No clipping; the code cards (color, angle, percentage) are complete and valid with "}" clear of the card edge; "snap!" and "again?!" sit between the page title and the Go Pro card, touching nothing; the band never covers the phone.
+- Motion and sound (lab): GAPS none over 1 s; 5.1 picture onsets a second; 12 hits in 14.4 s (0.83 a second), the last at 13.0 s; longest silence 0.1 s.
+
+GOLD: matches (Output QA LOOK vs gold showreel-46-tabwiggle PASS in render 1; render 2 changes only timing, the same look on the sheet)
+STOP: 8/10 (frame 0: the whole question with "jump?" in lavender over an orange card that snaps to blue at 0.33 s)
+REWATCH: 7.5/10 (the wave 7.6-8.0 s now lands whole, GLIDES 1-2-3-4, before the Stories slide)
+PREMIUM: animation 7.5/10 (t 0.33 and 0.83 the hard snaps, t 7.6-8.0 the full glide wave, t 8.5 and 10.0 the page slides, t 10-14.4 the bars never stop), cleanliness 8/10 (t 0 the whole hook, t 13.5 the band gone cleanly, no overlap), premium 7/10 (t 10.5 PERCENT with three dots over sliding bars is a clean save frame; plainer than reference 23's stacked swatch cards, the render 1 HIGH upgrade for the next reel in this format); weakest: still the 44 px keyword and dots instead of stacked swatch cards (a format upgrade, not a defect).
+
+CRITIC: READY
+Both render 1 fixes are on the real frames (tail 1.5 s with the last subtitle gone by 13.5 s; the colour wave done by 8.0 s, before the Stories slide), nothing new broke; post it at 19:00 IST.
+PREMIUM 7.5 / 8 / 7
