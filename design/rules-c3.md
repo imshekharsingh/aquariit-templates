@@ -9,6 +9,7 @@ reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's fi
 - **A3. One fix per reel. No lists** (the 29 Nov five-fixes web reel, 20.8 s, reached 253 against about 1,150 usual).
 - **A4. Post at 14:00 IST** (design/slots.json; all three channels).
 - **A5. Only everyday before-and-after fixes of a thing people recognise** (the price list, 1,078, and the text on a busy photo, 1,018, broke out; grey text, invitation, all caps, line spacing stopped at about 120).
+- **A7. First-second checklist** (1 Dec study, design/references.md "First second (1 Dec 2026)"; the reviewer scores every reel on it, design/critic.md "First-second checklist"): the problem is already happening on screen by 1 s (a number counting, something moving), a stranger can see what is wrong with the sound off, one object and 12 words or fewer at 1 s, one giant number or word (130 px or more at 1080 wide), the first spoken line names what is already visible, and the proof of the point shows by 3 s. At least 5 of 7 yes, and items 1-3 must be yes.
 
 ## Start from gold (owner chat, 24 Nov 2026; design/gold.md)
 Every new Turns Out reel starts as a copy of the gold reel showreel-c3-grey-text (render 3): `node scripts/starter.mjs c3 <slug>` copies scripts/channel3/design/contrast2.js and scripts/channel3/grey-text.json, then `node scripts/channel3/design/build.mjs <slug>` and marks the only places to
