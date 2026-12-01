@@ -15,6 +15,18 @@ number that changes when the voice says it, amber for the problem and cyan for t
 
 ## WEB
 
+### Tue 1 Dec
+(builder on this account, one-reel day; facts read 1 Dec in the MDN content source and browser-compat-data on raw.githubusercontent.com)
+
+**W1-1 PICK: your gradient jumps instead of gliding (@property)**
+- Hook: "Why does your gradient jump?" Tension: a CSS variable that holds a colour is plain text, so a transition on it snaps; the same buttons glide once it is registered.
+- Learn: `@property --c { syntax: "<color>"; inherits: false; initial-value: #ffb347; }` then `transition: --c .5s`; also "<angle>" (a ring that turns) and "<percentage>" (a stop that slides).
+- Fact 1: registered custom properties can be transitioned and animated because browsers can interpolate their values; unregistered -- properties behave like string substitution. https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Properties_and_values_API
+- Fact 2: syntax and inherits are required, initial-value is required unless the syntax is `*`. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property
+- Fact 3: support: Chrome 85, Firefox 128, Safari 16.4 (css.at-rules.property).
+- Built 1 Dec as showreel-55-glide.
+
+
 ### Mon 30 Nov
 (researched 30 Nov by the web builder on the other account; ESCALATE day, so a new topic TYPE, not another layout shift. Facts for W30-1 read in the MDN content source and browser-compat-data on raw.githubusercontent.com, 30 Nov. The other four are options only, NOT re-checked today.)
 
