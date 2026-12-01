@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-01 · claude/topic-prep-2-8dec · topic prep for 2-8 Dec (no renders)
+- design/topic-bank.md, top block "Next 7 days (1 Dec rules)": 7 web, 7 Turns Out, 3 tech (Wed, Fri, Mon) topics, each with its first-second picture, one spoken line, source and reason; checked new against captions.json and every post in the 1 Dec collect run.
+- Web facts read in the MDN source and browser-compat-data; tech on support.apple.com. Turns Out: one source read here (w3.org); nngroup.com and practicaltypography.com are blocked, so the builder reads them in the Sources workflow on the build day; the 8 Dec Wi-Fi sign has no source yet (spare named).
+- Turns Out held list: all posted; only the optical centre reel is left and it does not fit A5, so all 7 are new, ONE fix each.
+- design/gold.md "1 Dec fit": web gold lacks the fixed thing in the first second (use KM.split); tech gold is 30.7 s (4 shots, 4 lines, max_end 18); Turns Out gold is 21.2 s with three fixes (16-17 s, one fix, before and after together from the first second). Starters not changed; builders apply it.
+- Next: 2 Dec builds take the first row of each table (web viewport, Turns Out phone number, tech wet phone).
 ## 2026-12-01 · claude/plan-2dec-14h · owner chat: audit, new plan from 2 Dec
 - Audit (collect 1 Dec): 15-19 s reels that keep half the viewers past 3 s reach about 1,000+; 20-30 s or 55%+ early skips stop at about 125 (all channels). Audit card posted.
 - Owner decisions: all channels post at 14:00 IST; tech Mon/Wed/Fri only, real-product format, no 2.5D map look; restart this account's daily tasks; the other account stays stopped.

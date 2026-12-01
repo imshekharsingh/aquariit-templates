@@ -150,3 +150,34 @@ What makes it the model: a neutral dark world with blurred background props, glo
 Render v1 (26 Nov 2026, Actions run "Tech reel · gold3d-sample (preview)", about 12 min wall, 5.5 min a part on 6 parts): 13.8 s (the real voice is 11.3 s, so shorter than the 20 s asked), Output QA PASS (COLOUR, EDGES, LOUD, PACE, NUMBERS, VARIETY, DEAD pass; HERO warns: no subject box). LOOK numbers measured from that MP4 are in gold.json "tech3d": bright 0.19, bg 0.124, dark 43 %, grey 2 %, contrast 0.225. File: R2 study/showreel-tech-gold3d-sample-v1-preview.mp4 (app: Studio log, "3D kit sample reel", Watch).
 Render v3 (the final sample, 26 Nov 2026): 18.4 s, six voice lines, Output QA PASS (only HERO warns: no subject box). v2 failed PACE on one 10-word line (4.63 words/s), v3 shortened it. gold.json "tech3d" now holds the v3 numbers (bright 0.19x, bg 0.13, dark 41 %, contrast 0.23). File: R2 study/showreel-tech-gold3d-sample-v3-preview.mp4 (app: Studio log, "3D kit sample reel").
 Render v4 (critic NOT READY, 6.5 / 7 / 7.5) and v5 (26 Nov 2026, critic READY): v5 fixed v4's six faults (a camera move in the opening, the hub floating between apps and wall so all eight tools stay whole, the push-in pulled back so the app names are whole, the tangle outside the wall, a small turn home in the last 2 s, no small sub-line) and has much less glow (owner). The scene: techkit/scenes/gold3d-sample.html; its no-render layout check: techkit/check-gold3d.cjs. Render 5 failed only on loudness (the mux loop, fixed in techkit/make.py); render 6 is the v5 video.
+
+## 1 Dec fit: what each starter must change to meet the audit rules A1-A6 (checked 1 Dec 2026, no renders)
+The gold reels were chosen before the 1 Dec audit. Their look (light, type, sound, one accent) stays the model; their length and opening do
+not all fit. Until a newer reel replaces a gold, every build makes these changes after `node scripts/starter.mjs <channel> <slug>` and says
+so in its review file. scripts/preflight-all.mjs LENGTH already fails a web or Turns Out reel over 18 s; tech kit reels are checked by hand.
+
+| Channel | Gold | A1 length (15-18 s) | A2 fixed thing in the first second | A3 one fix |
+|---|---|---|---|---|
+| Web | showreel-46-tabwiggle | fits (15.0 s) | does NOT fit: 0-1.4 s shows only the bug; the fixed state arrives at 10 s | fits |
+| Tech | showreel-tech-ai-memory | does NOT fit (30.7 s, 7 shots, 7 voice lines, 69 words, `max_end` 32) | partly: the number is there, the verdict is not | fits |
+| Turns Out | showreel-c3-grey-text | does NOT fit (21.2 s) | does NOT fit: the before alone until 15 s; before and after side by side only at the end | does NOT fit (three fixes) |
+
+Exact changes:
+- **Web** (scripts/explainer/<slug>.html/.json from tabwiggle): replace the single phone hero with the pair from scripts/explainer/kitsplit.js
+  (`KM.split`, as scripts/explainer/popover.html does): the same screen twice from frame 0, broken left with the red count, fixed right with
+  the mint count, both running in step, so the fixed thing is visible by 0.5 s. Keep the hook top-left, the meter, the code card at 7-10 s and
+  the black look. `dur` stays 15-17. Voice: 32-38 words, and the last sentence is "Follow for one fix a day." (A5, this week's test); keep the
+  last 1.5 s on the fixed side with its count at 0.
+- **Tech** (techkit/scenes/<slug>.html and techreel/topics/<slug>.json from ai-memory-r4): keep 4 of the 7 shots, A hero (the verdict), C or D
+  (why), E (the proof, one number) and G (the hero again, the loop); delete the B, D or C, and F worlds and their cuts. `lines`: 4, one a
+  shot, 34-38 words in all; `max_end`: 18 (was 32); `gap` stays 0.4. Shot A opens on the verdict word (YES / NO / SAFER, 270-320 px, in the
+  top band) with the product already lit, not on a count-down. Check the length by hand on the stills run (`--fake-vo` prints the end time):
+  over 18 s means cut words. The 3D colour-world starter (`tech3d`, 18.5 s sample) needs the same check: trim to 18 s or under.
+- **Turns Out** (scripts/channel3/design/<slug>.js and scripts/channel3/<slug>.json from contrast2 / grey-text): `DUR` and `dur` 16-17 (was
+  21.2). Call `DT.keep` on the before state as now, but show the kept before as a tagged BEFORE thumbnail beside the board from 0.3 s, with
+  the board already in its AFTER state by 1.0 s for a half-second flash (then back to before for the telling), so the first second holds both.
+  ONE fix: drop the "FIX n OF 3" dial and two of the three `DT.close` pushes; one push on the one change at about 6-8 s. Voice: 27-33 words in
+  five or six sentences, `gap` list shortened to match; the proof (`DT.proof`) at about 11 s, the side-by-side held from 12 s to the end.
+  The check chip stays only when the topic has a real number to check.
+None of this is built or rendered yet: the 2 Dec builds are the first to use it. If a 2 Dec reel passes its reviewer and holds half its
+viewers past 3 s, it replaces its channel's gold (gold.json, this file and the starter sources in one push).
