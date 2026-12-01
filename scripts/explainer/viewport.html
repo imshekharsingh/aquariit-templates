@@ -20,20 +20,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hero{color:var(--paper)}
 #hero,#hero *{-webkit-text-fill-color:currentColor}
 /* the demo page (built twice by KM.split, once per layout): a small lamp shop; WIDE = laid out in the 980 px virtual window and shrunk to the pane, NARROW = laid out at the phone's own 390 px */
-.pg{position:absolute;left:0;top:10px;transform-origin:0 0;background:#e9ebf5;color:#1f2233;font-family:var(--t);overflow:hidden}
+.pg{position:absolute;left:0;top:10px;transform-origin:0 0;background:#262a63;color:#eceeff;font-family:var(--t);overflow:hidden}
 .pg>div{position:absolute;white-space:nowrap}
-.pn{background:#d3d7ea}
-.pl{font:800 24px/30px var(--f);letter-spacing:-.03em;color:#2c2f6b}
-.pk{font:600 16px/22px var(--t);color:#3a3d5c}
-.ph{font:800 44px/1.08 var(--f);letter-spacing:-.035em;color:#1c1e3a}
-.pp{font:400 16px/24px var(--t);color:#3b3e57}
-.pb{width:168px;height:48px;border-radius:24px;background:#3b3f8f;color:#fff;font:700 18px/48px var(--f);text-align:center}
-.pi{border-radius:22px;background:linear-gradient(150deg,#d4d0f7,#a49ee0);overflow:hidden}
+.pn{background:#1b1e4d}
+.pl{font:800 24px/30px var(--f);letter-spacing:-.03em;color:#b9c0ff}
+.pk{font:600 16px/22px var(--t);color:#aeb4ee}
+.ph{font:800 44px/1.08 var(--f);letter-spacing:-.035em;color:#f2f3ff}
+.pp{font:400 16px/24px var(--t);color:#c4c8f2}
+.pb{width:168px;height:48px;border-radius:24px;background:#4b52b8;color:#fff;font:700 18px/48px var(--f);text-align:center}
+.pi{border-radius:22px;background:linear-gradient(150deg,#4a52b8,#8570d8);overflow:hidden}
 .pi>div{position:absolute}
-.pc{background:#dcdff1;border-radius:16px}
-.pq{font:800 24px/30px var(--f);letter-spacing:-.03em;color:#1c1e3a}
-.pcn{font:700 16px/22px var(--f);color:#1f2233}
-.pcp{font:600 15px/20px var(--t);color:#4a4d6a}
+.pc{background:#30356f;border-radius:16px}
+.pq{font:800 24px/30px var(--f);letter-spacing:-.03em;color:#f2f3ff}
+.pcn{font:700 16px/22px var(--f);color:#f0f1ff}
+.pcp{font:600 15px/20px var(--t);color:#aab0e8}
 .ptp{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);border:2.5px solid rgba(255,255,255,.8);opacity:0;z-index:6}
 .pcnt{position:absolute;right:50px;top:-4px;font:800 66px/56px var(--f);letter-spacing:-.04em;white-space:nowrap;transform-origin:100% 60%;font-variant-numeric:tabular-nums}
 .pcnt small{font:500 13px/1 var(--m);letter-spacing:.04em;color:var(--dim);margin-left:3px}
@@ -42,7 +42,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hook{left:34px;top:158px;font-weight:var(--hw);font-size:54px;line-height:.98;letter-spacing:var(--ht)}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
-#hook .acc{color:var(--acc)}
+#hook .acc{color:var(--red)}
 #wide{left:34px;top:132px;width:472px;height:156px;opacity:0}
 #ww{position:absolute;left:0;top:4px;font:500 42px/1.1 var(--m);letter-spacing:-.04em;white-space:nowrap;color:var(--dim)}
 #ww em{font-style:normal;color:var(--red)}
@@ -680,14 +680,14 @@ var KM = (function(){
     e('pp', 'left:' + x + 'px;top:' + (wide ? 222 : 164) + 'px', 'Hand-made lamps that ship<br>in two days. Free returns<br>for 30 days.');
     e('pb', 'left:' + x + 'px;top:' + (wide ? 318 : 256) + 'px', 'Shop lamps');
     var im = e('pi', 'left:' + (wide ? 520 : 16) + 'px;top:' + (wide ? 84 : 330) + 'px;width:' + iw + 'px;height:' + ih + 'px');
-    e('', 'left:' + (iw * .5 - iw * .4) + 'px;top:' + (ih * .02) + 'px;width:' + (iw * .8) + 'px;height:' + (iw * .8) + 'px;border-radius:50%;background:radial-gradient(circle,rgba(255,252,240,.85),rgba(255,252,240,0) 62%)', '', im);
-    e('', 'left:' + (iw * .32) + 'px;top:' + (ih * .2) + 'px;width:' + (iw * .36) + 'px;height:' + (ih * .3) + 'px;background:#f7f3ff;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)', '', im);
-    e('', 'left:' + (iw * .5 - 4) + 'px;top:' + (ih * .5) + 'px;width:8px;height:' + (ih * .36) + 'px;background:#58578a', '', im);
-    e('', 'left:' + (iw * .4) + 'px;top:' + (ih * .86) + 'px;width:' + (iw * .2) + 'px;height:10px;border-radius:5px;background:#58578a', '', im);
+    e('', 'left:' + (iw * .5 - iw * .4) + 'px;top:' + (ih * .02) + 'px;width:' + (iw * .8) + 'px;height:' + (iw * .8) + 'px;border-radius:50%;background:radial-gradient(circle,rgba(190,180,255,.55),rgba(190,180,255,0) 62%)', '', im);
+    e('', 'left:' + (iw * .32) + 'px;top:' + (ih * .2) + 'px;width:' + (iw * .36) + 'px;height:' + (ih * .3) + 'px;background:#b8b0ff;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)', '', im);
+    e('', 'left:' + (iw * .5 - 4) + 'px;top:' + (ih * .5) + 'px;width:8px;height:' + (ih * .36) + 'px;background:#9aa0f0', '', im);
+    e('', 'left:' + (iw * .4) + 'px;top:' + (ih * .86) + 'px;width:' + (iw * .2) + 'px;height:10px;border-radius:5px;background:#9aa0f0', '', im);
     e('pq', 'left:' + x + 'px;top:' + (wide ? 410 : 548) + 'px', 'Best sellers');
     [['Dome', '$48'], ['Arc', '$62'], ['Bell', '$39'], ['Pin', '$55']].forEach(function(q, i){
       var cx = wide ? 24 + i * 236 : (i % 2 ? 204 : 16), cy = wide ? 452 : 590 + (i > 1 ? 232 : 0), cw = wide ? 220 : 170, ch = wide ? 226 : 216, c = e('pc', 'left:' + cx + 'px;top:' + cy + 'px;width:' + cw + 'px;height:' + ch + 'px');
-      e('pi', 'left:10px;top:10px;width:' + (cw - 20) + 'px;height:' + (ch - 76) + 'px;border-radius:12px;background:linear-gradient(' + (140 + i * 25) + 'deg,#d8d4f8,#aaa4e2)', '', c);
+      e('pi', 'left:10px;top:10px;width:' + (cw - 20) + 'px;height:' + (ch - 76) + 'px;border-radius:12px;background:linear-gradient(' + (140 + i * 25) + 'deg,#4a52b8,#7a64cf)', '', c);
       e('pcn', 'left:12px;top:' + (ch - 58) + 'px', q[0], c); e('pcp', 'left:12px;top:' + (ch - 32) + 'px', q[1], c); });
     return pg;
   }
@@ -755,7 +755,7 @@ var KM = (function(){
     SP.chips[1].style.color = '#d9fff2'; SP.chips[1].style.background = 'rgba(' + ac + ',.24)';
     if (SP.chips[0].__f !== fxd) { SP.chips[0].__f = fxd; SP.chips[0].textContent = fxd ? 'NOW' : 'BEFORE'; SP.chips[0].style.color = fxd ? '#d9fff2' : '#ffd9dc'; SP.chips[0].style.background = fxd ? 'rgba(' + ac + ',.24)' : 'rgba(255,95,109,.24)'; }
     // the reaction words sit in the empty part of the BEFORE pane, under the stamp
-    [['rx1', 52, 0], ['rx2', 72, 1]].forEach(function(q){ $(q[0]).style.left = q[1] + 'px'; $(q[0]).style.top = (PY + 68 + 190) + 'px'; KM.react($(q[0]), t, TB[q[2]] + .2, { rot: q[2] ? 5 : -7 }); });
+    [['rx1', 52, 0], ['rx2', 72, 1]].forEach(function(q){ $(q[0]).style.left = q[1] + 'px'; $(q[0]).style.top = (PY + 68 + 206) + 'px'; KM.react($(q[0]), t, TB[q[2]] + .2, { rot: q[2] ? 5 : -7 }); });
     // ---- the hook: it is on screen from frame 0 (all words in by 0 s); it lifts away before the first sentence ----
     var gone = E.inOut3(P(t, A.leave, A.leave + .25)), st = [];
     for (i = 0; i < HOOK_N; i++) st.push(-.75 + i * .06);
