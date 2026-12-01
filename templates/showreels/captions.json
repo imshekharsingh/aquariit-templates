@@ -3656,5 +3656,50 @@
    "R-ref 28 Nov: 18",
    "Lab v3 29 Nov: keyword jump"
   ]
+ },
+ "showreel-55-glide": {
+  "postOn": "2026-12-01",
+  "postAt": "19:00",
+  "caption": "Why does your gradient jump instead of glide? 👆 A CSS variable is just text until you register it, so the browser can't blend it between two values: it snaps.\n\nThe fix is one @property rule:\n\n@property --c {\n  syntax: \"<color>\";\n  inherits: false;\n  initial-value: #ffb347;\n}\n\nNow a transition on --c glides. Use \"<angle>\" and a gradient's angle turns, \"<percentage>\" and a colour stop slides.\n\nChrome 85, Safari 16.4, Firefox 128 (MDN).\n\n💾 Save this for your next gradient button, and send it to the friend whose hover effect still jumps.",
+  "keywords": [
+   "css @property",
+   "animate gradient css",
+   "css gradient transition",
+   "css houdini",
+   "css variables animation",
+   "gradient button hover",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdevelopment",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a reference-first live-transformation reel (reference 23 format, a new topic type): one phone page of four gradient buttons that SNAP between two colourways because the gradient variable is plain text, then @property { syntax: \"<color>\"; inherits: false; initial-value } registers it and the same buttons GLIDE; retyped to <angle> (story rings turn) and <percentage> (storage bars slide); JUMPS 4 to 0, GLIDES 4",
+  "about": "1 Dec (owner: one web reel today, built on this account): a topic never posted (registered custom properties, @property; the earlier gradient reel 41 was about colour interpolation, not animation), on the reference-23 grammar the 30 Nov accent reel used, with a new demo, new accent (lavender) and the calm mixer; the owner posts at 19:00 IST.",
+  "aiLabel": false,
+  "refs": [
+   "R-ref 23 Nov"
+  ],
+  "experiment": {
+   "id": "web-property-glide",
+   "change": "a NEW TOPIC TYPE inside the reference-23 live-transformation format: a variable that is only text (the gradient snaps) fixed by registering it, three examples (colour, angle, percentage), against accent-color (1,129 reach) and the layout fixes",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 15.2,
+   "wordsPerS": 2.5,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one phone page of live gradients",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
  }
 }
