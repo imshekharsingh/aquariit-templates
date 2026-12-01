@@ -1722,3 +1722,7 @@ Format (at most 6 lines):
 - JOB 2: rule A8 at the top of design/rules-tech.md and E33 (id tech-lab-test) in design/experiments.md: next 6 tech reels, baseline about 3 of 6, verdict after the 6th only (more than half past 3 s AND 4+ of 6 at 1,000+).
 - Lesson: (1) a mixed-track estimate of effects against a continuous voice is mostly syllables: never trust it for our reels, read SOUND DETAIL; (2) reel-fetch's second argument is a folder, not a file.
 - Left: each tech reel's config must carry experiment id tech-lab-test. No renders. html-validate not installed in this container (the pipeline runs it); no templates HTML changed.
+## 2026-12-02 · claude/daily-run-2dec · Daily studio run (2 Dec): audit card, picks, two builders started
+- Done: Owner answers read (no new feedback or answers); audit card dispatched (the ALARM, PROMOTE and DROP lines are the same as 30 Nov and already applied: rules A1-A8 and the 30 Nov promotions); picks logged in design/pick-log.md (own-model, no Fable call): web showreel-56-viewport, tech showreel-tech-wet-rice (tech experiment tech-lab-test); one builder session each (sonnet, tag build), reviewers start from the builders.
+- Lesson: this run's task prompt still says 13:00 and tech daily; the day's slot is 14:00 and tech is Mon/Wed/Fri (the launcher session should update it).
+- Left: both builders to READY and merged by 12:30 IST; Turns Out has its own task.
