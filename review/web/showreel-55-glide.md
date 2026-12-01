@@ -33,3 +33,4 @@ Deliberate differences from gold, for the reviewer: (a) the phone shows three pa
 16. Continuity: PASS: FLOW: continuity 49% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 34 of 34 animated elements have a cue (100%): ok
+PREFLIGHT-ALL: PASS c2d982d0 (showreel-55-glide, 23 s)
