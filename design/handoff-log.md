@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-01 · claude/owner-chat-1dec-eve · owner chat: evening decisions
+- Owner: all channels 14:00; tech Mon/Wed/Fri as THE test channel (E33, A8: 6 reels, verdict after the 6th); web and Turns Out stay on the proven formula; the other account stays stopped. Weekly review, spare night and learning review re-enabled (next Tue 8 Dec / Fri 4 Dec).
+- Done tonight: topic bank 2-8 Dec, gold '1 Dec fit' changes (builders apply), first-second checklist (A7, critic F1-F7), lab sound fix. Reel key re-saved on this environment: reviewers fetch real MP4s again (200).
+- Tomorrow's owner chat: the Daily studio run task's prompt could not be edited from this chat (still says 13:00 and web+tech daily): update it from the launcher session to 14:00, tech Mon/Wed/Fri, A1-A8, reviewer verdict merged on main.
 ## 2026-12-01 · claude/topic-prep-2-8dec · topic prep for 2-8 Dec (no renders)
 - design/topic-bank.md, top block "Next 7 days (1 Dec rules)": 7 web, 7 Turns Out, 3 tech (Wed, Fri, Mon) topics, each with its first-second picture, one spoken line, source and reason; checked new against captions.json and every post in the 1 Dec collect run.
 - Web facts read in the MDN source and browser-compat-data; tech on support.apple.com. Turns Out: one source read here (w3.org); nngroup.com and practicaltypography.com are blocked, so the builder reads them in the Sources workflow on the build day; the 8 Dec Wi-Fi sign has no source yet (spare named).
