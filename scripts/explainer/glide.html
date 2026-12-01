@@ -51,7 +51,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #dots{position:absolute;right:24px;top:18px;width:66px;height:14px;opacity:0}
 #dots i{position:absolute;top:0;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
 #dots i:nth-child(1){left:0}#dots i:nth-child(2){left:26px}#dots i:nth-child(3){left:52px}
-#cd{position:absolute;left:22px;top:56px;font:500 17.5px/1.22 var(--m);white-space:pre;color:var(--paper)}
+#cd{position:absolute;left:22px;top:58px;font:500 17.5px/1.1 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc);border-radius:4px}#cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:3px;height:19px;margin-left:2px;vertical-align:-4px;background:var(--acc)}
 #band{left:0;top:292px;width:540px;height:96px;background:transparent}
@@ -716,7 +716,7 @@ var KM = (function(){
       o.fill.style.background = 'linear-gradient(90deg,#ffb347,#ff8a3d ' + (pv * 45).toFixed(1) + '%,#a98bff ' + pc + '%,transparent ' + pc + '%)'; o.fill.style.transform = 'scaleY(' + pg.toFixed(3) + ')';
       var pn = Math.round(pv * 100) + '%'; if (o.val.textContent !== pn) o.val.textContent = pn; });
     // the reaction words sit in the empty middle of the page's header row: never in the subtitle band
-    [[205, 452, 0, .5], [215, 450, 1, .55]].forEach(function(q){ var s3 = CAM.toScreen(c, q[0], q[1]); $('rx' + (q[2] + 1)).style.left = s3[0].toFixed(1) + 'px'; $('rx' + (q[2] + 1)).style.top = s3[1].toFixed(1) + 'px'; KM.react($('rx' + (q[2] + 1)), t, TB[q[2]] + .28, { rot: q[2] % 2 ? 5 : -7, hold: q[3] }); });
+    [[205, 441, 0, .5], [215, 439, 1, .55]].forEach(function(q){ var s3 = CAM.toScreen(c, q[0], q[1]); $('rx' + (q[2] + 1)).style.left = s3[0].toFixed(1) + 'px'; $('rx' + (q[2] + 1)).style.top = s3[1].toFixed(1) + 'px'; KM.react($('rx' + (q[2] + 1)), t, TB[q[2]] + .28, { rot: q[2] % 2 ? 5 : -7, hold: q[3] }); });
     // ---- the measurement, from frame 0 to the last frame: BEFORE the gradients that jump, AFTER the ones that glide ----
     var after = t >= A.w1 - .05, dip = cl(Math.abs(t - (A.w1 - .05)) / .22);
     KM.meter($('meter'), t, after ? [{ label: 'JUMPS', from: 4, step: -1, at: A.land, tone: t >= A.land[3] ? 'good' : 'bad' }, { label: 'GLIDES', at: A.land, tone: t >= A.land[3] ? 'good' : 'dim' }] : [{ label: 'JUMPS', at: COUNT, tone: 'bad' }, { label: 'GLIDES', at: [], tone: 'dim' }]);

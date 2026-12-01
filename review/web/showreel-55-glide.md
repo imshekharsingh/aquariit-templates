@@ -10,7 +10,7 @@ Eye path (rule 14): 0-2.6 s hook while the buttons snap; 2.8-5.6 s the "just tex
 1. Topic: PASS: one CSS rule (@property) that makes a gradient animate instead of snap; a registered-variable topic after layout / tap / scroll / form / control fixes; checked against every posted reel (above)
 2. Frame 0: PASS: SUBJECT FILL: 52% at frame 0; HOOK: clear of the subject; the whole hook ("jump?" in lavender, unspoken words dim) and the Buttons page already running are on screen at frame 0; the Go Pro card snaps at 0.25 s
 3. Safe zone: PASS: SAFE ZONE: ok (the hook at y 130-230, the code card y 248-576, the phone y 780-1672 of the 1080x1920 frame; the storage values were moved in from x 984 to x 944 after the first stills flagged them, the keyword box clear of y 250 once its overshoot grows downward)
-4. No overlap: PASS: OVERLAP: none; BAND: clear; the keyword and the colour dots do not touch (the dots sit at the right of the keyword row), the five-line rule sits under the keyword with 5 px to spare
+4. No overlap: PASS: OVERLAP: none; BAND: clear; the keyword and the colour dots do not touch (the dots sit at the right of the keyword row), the five-line rule (17.5 px, line height 1.1, top 58 px) sits under the keyword and clear of the card's bottom edge after the stills check's fix 1
 5. Motion: PASS: STATIC STRETCH: none (least change 0.7 at 7 s, median 2.7); the action counter on the real MP4 decides the aim of 2.5 actions a second and no gap over 1.2 s (item 13)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
 7. Voice: PASS: PREFLIGHT voice: 155 letters, 7 sentences, about 12.1 s at speed 1 in one take (reel 15.2 s, voice must end by 14.6 s): fits (expected real voice about 13.1-14.1 s); PRONUNCIATION: 1 override used (at-property), no unchecked words; HOOK PACE: 5 words ok
@@ -33,3 +33,4 @@ Deliberate differences from gold, for the reviewer: (a) the phone shows three pa
 16. Continuity: PASS: FLOW: continuity 49% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 34 of 34 animated elements have a cue (100%): ok
+PREFLIGHT-ALL: PASS c2d982d0 (showreel-55-glide, 23 s)
