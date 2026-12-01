@@ -1,0 +1,72 @@
+{
+ "name": "showreel-56-viewport",
+ "seek": "scripts/explainer/viewport.html",
+ "style": "Black look (rule 19) with an aqua accent, the KM.split pair from frame 0 (popover grammar): one small shop page twice, BEFORE laid out in the phone's 980 px virtual window and shrunk to a postage stamp (text 6 px, red), AFTER laid out at the phone's own 390 px and readable (16 px, aqua); two pinches that change nothing; on the viewport tag the stamp re-lays out and fills its pane; no phone shell, one slow push on the stamp",
+ "dur": 15,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "Why is your page so tiny? A phone lays the page out in a wide window. Then it shrinks it to fit. One line fixes it: the viewport tag, width equals device width. Now 16 pixel text stays 16. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    26,
+    392,
+    514,
+    812
+   ],
+   "subject": [
+    26,
+    392,
+    264,
+    520
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "tiny"
+   },
+   "after": {
+    "say": "width"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why is your page so tiny on a phone? 📱 A phone lays a page out in a wide virtual window, then shrinks the result to fit the screen. MDN's example: a 980px page squeezed into 640px. Your text goes with it.\n\nThe fix is one line in the head:\n\n<meta name=\"viewport\" content=\"width=device-width\" />\n\nwidth=device-width tells the phone to lay the page out at the screen's own width, so 16px text stays 16px. MDN's note: initial-scale=1 is usually unnecessary.\n\nChrome on Android 18, Firefox on Android 4, Safari on iPhone 3 (MDN).\n\n💾 Save this for your next page, and send it to the friend whose site looks like a postage stamp on a phone.\n\nFollow for one fix a day.",
+ "keywords": [
+  "viewport meta tag",
+  "responsive web design",
+  "width=device-width",
+  "mobile friendly website",
+  "html meta viewport",
+  "website looks small on phone",
+  "CSS tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#html",
+  "#responsivedesign",
+  "#webdevelopment",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport",
+   "note": "MDN meta name=viewport (page source mdn/content, read 2 Dec 2026): narrow screens render pages in a virtual window wider than the screen, then shrink the result to fit (its example: 980px shrunk into 640px); the recommended setting is <meta name=\"viewport\" content=\"width=device-width\" />, and initial-scale=1 is usually unnecessary"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/html/elements/meta.json",
+   "note": "MDN BCD html.elements.meta.name.viewport (read 2 Dec 2026): Chrome Android 18, Firefox Android 4, Safari iOS 3"
+  }
+ ]
+}
