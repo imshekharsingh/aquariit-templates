@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-01 · claude/plan-2dec-14h · owner chat: audit, new plan from 2 Dec
+- Audit (collect 1 Dec): 15-19 s reels that keep half the viewers past 3 s reach about 1,000+; 20-30 s or 55%+ early skips stop at about 125 (all channels). Audit card posted.
+- Owner decisions: all channels post at 14:00 IST; tech Mon/Wed/Fri only, real-product format, no 2.5D map look; restart this account's daily tasks; the other account stays stopped.
+- Done: rules A1-A6 at the top of each rules-*.md, slots.json all 14:00 (tests ended), preflight-all LENGTH fails reels over 18 s, CLAUDE.md schedule. Today's web reel showreel-55-glide READY (19:00, built before the slot change).
+- Tomorrow (Wed 2 Dec): web, tech and Turns Out reels for 14:00, 15-18 s each.
 ## 2026-11-29 · claude/inputs-handover-29nov · other account (Inputs): handover to "Inputs 2"
 - design/inputs-brief.md "Handover 29 Nov": today's posts, running sessions and schedules, standing amendments 1-7, owner decisions. Running sessions repointed to the new Inputs session.
 ## 2026-11-29 · claude/owner-chat-29nov · owner chat: no extra sessions on this account until Tuesday

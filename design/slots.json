@@ -1,23 +1,12 @@
 {
   "slots": {
-    "tech": "20:30",
+    "tech": "14:00",
     "c3": "14:00",
-    "web": "19:00"
+    "web": "14:00"
   },
-  "setOn": "2026-11-26",
-  "reviewOn": "2026-12-02",
-  "note": "Posting slots (IST). TESTS until the review on 2026-12-02 (owner, 26 Nov 2026: 'growth validation is primary'): web 19:00 (one-week test against the 12-13h median), Turns Out 14:00 (moved from 17:00, against its 17:00 posts). Tech restarted 27 Nov 2026 in the 2.5D look at 20:30 (not part of the slot test). The owner is reminded at each slot and held to it; complete both tests before changing a slot. Builders take postAt for every new captions.json entry from here.",
-  "tests": {
-    "c3": {
-      "slot": "14:00",
-      "from": "2026-11-26",
-      "until": "2026-12-02"
-    },
-    "web": {
-      "slot": "19:00",
-      "from": "2026-11-26",
-      "until": "2026-12-02"
-    }
-  },
+  "setOn": "2026-12-01",
+  "reviewOn": "2026-12-08",
+  "note": "Posting slots (IST). Owner, 1 Dec 2026: all three channels post at 14:00 (the slot test ended: web's 14:00 posts beat 19:00, about 2,100 vs 1,150 people). Tech posts Mon, Wed and Fri only (design/rules-tech.md A5). Builders take postAt for every new captions.json entry from here.",
+  "tests": {},
   "tests_note": "Slot tests (owner, 26 Nov 2026): while a channel is listed here and today is between from and until, its pushes follow the \"test\" plan in design/notify-policy.json (day n of the test, nudge at 10 min, late at 30 min, logged when posted); after until they return to the regular plan by themselves."
 }
