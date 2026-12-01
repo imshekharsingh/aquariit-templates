@@ -438,7 +438,9 @@ def sound_sync(onset_frames, hit_times):
 # ---------------------------------------------------------------- 8. voice / effects / music balance (estimates)
 def balance(sd):
     """ESTIMATES from the mixed track alone. Voice: 1.5 s windows whose 300-3400 Hz envelope pulses at 2.5-7 Hz (a third or more of its variation) and has pauses (10th-90th percentile spread over 8 dB).
-    Effects: sound hits that start outside those windows. Music bed: the 10th-percentile level is audible (over -50 dBFS) and the track is audible 85 % of the time."""
+    The windows are widened by 0.4 s each side (a sentence's first syllable is a sound onset too), and the voice level is its 95th-percentile level (the speech PEAK, the same definition as the Output QA SOUND DETAIL gate; it was the median until 1 Dec 2026, which put it about 7 dB lower and
+    counted syllables as effects: +5.7 dB over the voice on a reel whose gate read -16.7 dB under). Effects: sound hits that start outside those windows; with speech over most of the track (our reels: 85-95 %) fewer than 3 are left and the level is NOT estimated ('fx_over_voice' None):
+    in a mix with a continuous voice only the stems can tell effects from syllables, so read the SOUND DETAIL line of the render. Music bed: the 10th-percentile level is audible (over -50 dBFS) and the track is audible 85 % of the time."""
     db, mag, step = sd['db'], sd['mag'], sd['step']
     fq = np.fft.rfftfreq(1024, 1 / 16000); band = (fq >= 300) & (fq < 3400)
     env = np.sqrt((mag[:, band] ** 2).mean(axis=1)); n = len(db); win = max(int(1.5 / step), 16)
@@ -451,11 +453,12 @@ def balance(sd):
         tot = P[(f >= 0.5) & (f <= 16)].sum()
         if tot > 0 and P[(f >= 2.5) & (f <= 7)].sum() / tot >= 0.33:
             voice[s + win // 3:s + 2 * win // 3 + 1] = True
-    peaks = [(float(db[i:i + 6].max()), bool(voice[min(i, n - 1)])) for i in sd['hit_idx']]
+    k = int(0.4 / step); wide = np.convolve(voice.astype(float), np.ones(2 * k + 1), 'same') > 0
+    peaks = [(float(db[i:i + 6].max()), bool(wide[min(i, n - 1)])) for i in sd['hit_idx']]
     fx_out = [p for p, v in peaks if not v]; fx_in = [p for p, v in peaks if v]
-    voice_db = med(db[voice]) if voice.sum() > 20 else None
+    voice_db = float(np.percentile(db[wide], 95)) if voice.sum() > 20 else None
     floor = float(np.percentile(db, 10)); bed = floor > -50 and float(sd['audible'].mean()) >= 0.85
-    o = {'voice_share': float(voice.mean() * 100), 'voice_db': voice_db, 'fx_n': len(fx_out), 'fx_db': med(fx_out) if len(fx_out) >= 3 else None,
+    o = {'voice_share': float(wide.mean() * 100), 'voice_db': voice_db, 'fx_n': len(fx_out), 'fx_db': med(fx_out) if len(fx_out) >= 3 else None,
          'bed': bed, 'bed_db': floor if bed else None}
     o['fx_over_voice'] = (o['fx_db'] - voice_db) if (voice_db is not None and o['fx_db'] is not None) else None
     o['bed_vs_voice'] = (floor - voice_db) if (bed and voice_db is not None) else None
@@ -468,7 +471,7 @@ def balance_line(label, b):
     duck = 'not measurable (too few effects inside or outside speech)' if b['duck_db'] is None else (f'YES, {b["duck_db"]:.1f} dB quieter inside speech' if b['duck_db'] >= 3 else f'no ({b["duck_db"]:+.1f} dB)')
     bed = (f'yes at {b["bed_db"]:.0f} dBFS' + ('' if b['bed_vs_voice'] is None else f' ({b["bed_vs_voice"]:+.0f} dB against the voice)')) if b['bed'] else 'no'
     return (f'BALANCE {label} (ESTIMATE from the mixed track): voice-like {b["voice_share"]:.0f} % of the time' + ('' if b['voice_db'] is None else f' at {b["voice_db"]:.0f} dBFS') +
-            f'; effects outside speech {b["fx_n"]}, {f(b["fx_over_voice"])} against the voice; effects duck under speech: {duck}; music bed: {bed}')
+            f'; effects outside speech {b["fx_n"]}, '+('n/a (speech covers the track; read SOUND DETAIL)' if b['fx_over_voice'] is None else f(b['fx_over_voice']))+f' against the voice; effects duck under speech: {duck}; music bed: {bed}')
 
 
 # ---------------------------------------------------------------- 9. colour world
