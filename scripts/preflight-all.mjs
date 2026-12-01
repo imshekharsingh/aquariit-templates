@@ -32,6 +32,8 @@ const run = (cmd, args, o = {}) => new Promise((ok) => { const p = spawn(cmd, ar
 const fails = [];   // { check, time, what }
 const fail = (check, time, what) => fails.push({ check, time, what });
 const dur = kind === 'kit' ? null : kind === 'pil' ? +(cfg.dur || 20) : +cfg.dur;
+// LENGTH (owner, 1 Dec 2026): 15-19 s reels reached 1,000+, 20-30 s reels stopped at about 125 on all three channels; nothing over 18 s.
+if (dur && dur > 18) fail('LENGTH', dur, `the reel is ${dur} s; the limit is 18 s (aim 15-18 s): cut words, not pace`);
 
 // ---- 1 + 2: preview, then Output QA on it ----
 const previewAndQa = async () => {

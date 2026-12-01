@@ -1,5 +1,15 @@
 # Turns Out rulebook (the gate every Turns Out reel passes before its one render)
 
+
+## FIRST: the 1 Dec 2026 audit rules (owner, 1 Dec 2026; these override any older line below)
+Evidence, last 7 reels per channel: reels that kept more than half the viewers past 3 s and ran 15-19 s reached about 1,000+;
+reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's first test (about 125).
+- **A1. 15-18 s, never over 18 s** (scripts/preflight-all.mjs LENGTH fails anything longer; tech kit reels check it by hand). Cut words, not pace.
+- **A2. The answer (the fixed thing) is on screen in the first second**, next to the broken thing; no build-up before it.
+- **A3. One fix per reel. No lists** (the 29 Nov five-fixes web reel, 20.8 s, reached 253 against about 1,150 usual).
+- **A4. Post at 14:00 IST** (design/slots.json; all three channels).
+- **A5. Only everyday before-and-after fixes of a thing people recognise** (the price list, 1,078, and the text on a busy photo, 1,018, broke out; grey text, invitation, all caps, line spacing stopped at about 120).
+
 ## Start from gold (owner chat, 24 Nov 2026; design/gold.md)
 Every new Turns Out reel starts as a copy of the gold reel showreel-c3-grey-text (render 3): `node scripts/starter.mjs c3 <slug>` copies scripts/channel3/design/contrast2.js and scripts/channel3/grey-text.json, then `node scripts/channel3/design/build.mjs <slug>` and marks the only places to
 change with "CHANGE:" (the board's design, the before mistake, the three fixes, the check chip, the voice text). Keep the rest as gold (light, framing, type sizes, shot rhythm, motion, sound) unless the review file says
