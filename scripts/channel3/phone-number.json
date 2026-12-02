@@ -1,0 +1,80 @@
+{
+ "name": "showreel-c3-phone-number",
+ "seek": "scripts/channel3/phone-number.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 16.4,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.6,
+ "voice": {
+  "text": "Try to remember this number. Ten digits in a row, and it's gone. Turns out, we remember in small groups. Split it in three. Same number, now it sticks.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   0.3,
+   0.35,
+   0.3,
+   0.4
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "design-tutorial format (queue of 10)",
+  "vs": "median"
+ },
+ "caption": "Try to remember this number. Ten digits in a row, and it's gone. 📞\n\nTurns out, we remember in small groups. Split the same number in three (555 014 2387) and it sticks. Researchers call this chunking: grouping information into a few clear pieces so it is easier to take in. Phone numbers are written in groups for exactly this reason, and the grouping changes by country.\n\nThe fix: write a phone number on your flyer, sign or card in short groups, not one long row.\n\nSave this for your next flyer, sign or business card. What is the longest number you have ever tried to remember?",
+ "keywords": [
+  "chunking",
+  "phone number design",
+  "flyer design tips",
+  "how to format a phone number",
+  "graphic design for beginners",
+  "memory and design"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#graphicdesign",
+  "#flyerdesign",
+  "#chunking",
+  "#designhacks"
+ ],
+ "sources": [
+  {
+   "title": "How Chunking Helps Content Processing (Nielsen Norman Group)",
+   "url": "https://www.nngroup.com/articles/chunking/"
+  },
+  {
+   "title": "The Magical Number Seven, Plus or Minus Two (Miller, 1956)",
+   "url": "https://psychclassics.yorku.ca/Miller/"
+  }
+ ],
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 16.4,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the design-tutorial stage (a flyer taped on a café wall) fills the frame by design"
+   }
+  ],
+  "subject": [
+   66,
+   400,
+   474,
+   764
+  ]
+ },
+ "before": {
+  "mistake": "a flyer with a ten-digit phone number printed as one unbroken row: too long to remember or copy",
+  "source": "https://www.nngroup.com/articles/chunking/"
+ }
+}

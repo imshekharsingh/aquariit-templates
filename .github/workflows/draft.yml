@@ -1,0 +1,95 @@
+name: Draft
+
+# The DRAFT gate (owner, 2 Dec 2026): the whole reel at 540x960 and 30 fps with the REAL voice and sound, every Output QA check valid at that size run on it
+# (scripts/draft.mjs), before the one real render. A web reel posting from 2026-12-03 is not rendered (Showreel workflow, scripts/review-gate.mjs) until
+# review/web/<name>.draft.md says "DRAFT: PASS <fingerprint>". No secret is needed for the voice (Kokoro is open); the optional LAB lines read the previous
+# reel from R2 with the same Cloudflare secrets as the Showreel workflow. Run by hand: Actions -> Draft -> config. When it is red, fix what it names and run it
+# again (about 6-8 minutes of which the voice install is most). When it is green, download the artifact into the reel's branch:
+#   gh run download <run id> -n draft     (puts review/<channel>/<name>.draft.md in the checkout; commit it with the reel)
+# reel_ref (optional): test an older version of the reel (its config and scene are taken from that commit, everything else from this branch).
+run-name: "Draft · ${{ inputs.config }}"
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Reel config
+        default: scripts/explainer/viewport.json
+      reel_ref:
+        description: Optional commit, to draft an OLDER version of the reel's config and scene (a test of the gate); empty = this branch
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-24.04   # Playwright 1.56 has no Chromium build for ubuntu-latest yet
+    timeout-minutes: 40
+    env:
+      CFG: ${{ inputs.config }}
+      REEL_REF: ${{ inputs.reel_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Older version of the reel (test only)
+        if: inputs.reel_ref != ''
+        run: |
+          SEEK=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1])).get('seek',''))" "$CFG")
+          git checkout "$REEL_REF" -- "$CFG" "$SEEK"
+          git --no-pager diff --stat --cached HEAD | tail -3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        timeout-minutes: 10
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          timeout 180 npx playwright install --with-deps chromium || npx playwright install chromium
+          if ! timeout 180 sudo apt-get install -y --no-install-recommends ffmpeg; then
+            python3 -m pip install --quiet --target "$RUNNER_TEMP/iff" imageio-ffmpeg==0.6.0
+            f=$(find "$RUNNER_TEMP/iff" -type f -name "ffmpeg-*" | head -1); [ -n "$f" ] || { echo "::error::no ffmpeg in imageio-ffmpeg"; exit 1; }; chmod +x "$f"; sudo ln -sf "$f" /usr/local/bin/ffmpeg
+          fi
+          ffmpeg -hide_banner -version | head -1
+          bash scripts/qa/tools.sh
+      - name: Voice model
+        # the same install and the same scripts/showreel/voice.py as the Showreel workflow: the draft hears the voice the render will make
+        run: |
+          timeout 120 sudo apt-get install -y --no-install-recommends espeak-ng || echo 'espeak-ng from apt unavailable; using the bundled one'
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile==0.12.1 preshed==3.0.13 cymem==2.0.13 murmurhash==1.0.15 srsly==2.5.4 spacy==3.8.16 thinc==8.3.13 blis==1.3.3
+      - name: Recorded sound samples (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/cc0-sounds
+          key: cc0-sounds-kenney-v1
+      - name: Recorded sound samples
+        continue-on-error: true
+        run: |
+          bash scripts/sound/fetch-samples.sh "$HOME/.cache/cc0-sounds"
+          echo "SFX_SAMPLES=$HOME/.cache/cc0-sounds" >> "$GITHUB_ENV"
+      - name: Draft (voice, frames, sound, Output QA, LAB)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e; node scripts/draft.mjs "$CFG" --write --lab 2>&1 | tee draft.log; rc=${PIPESTATUS[0]}; set -e
+          { echo '### Draft'; echo; echo '```'; grep -E '^(PASS|FAIL|WARN|SKIP|DRAFT|LAB|[0-9]+ pass|VOICE|FRAMES|SOUND|OUTPUT)' draft.log | cut -c1-260; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^FAIL ' draft.log | head -8 | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Draft::$l"; done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: draft
+          path: |
+            review/**/*.draft.md
+            out/draft/**/*.draft.md
+            out/draft/**/*.mp4
+            out/draft/**/oqa.txt
+            out/draft/**/sound.log
+          if-no-files-found: ignore
+          retention-days: 3

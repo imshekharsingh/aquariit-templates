@@ -75,6 +75,18 @@
   },
   "showreel-54-accent": {
    "hue": 335
+  },
+  "showreel-55-glide": {
+   "hue": 25,
+   "world": "black, lavender accent"
+  },
+  "showreel-56-viewport": {
+   "hue": 235,
+   "world": "black,aquaaccent"
+  },
+  "showreel-57-inputzoom": {
+   "hue": 105,
+   "world": "black, lime accent"
   }
  }
 }

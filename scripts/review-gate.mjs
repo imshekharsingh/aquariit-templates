@@ -12,6 +12,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cardProblems, DIRECTION_FROM } from './direction.mjs';
 import { resolveReel, reelHash } from './showreel/resolve.mjs';
+import { storyProblems, NEW_CHECKS_FROM } from './story-gate.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const GATE_FROM = '2026-11-08', ITEMS = 13, FLOW_FROM = '2026-11-08', FLOW_ITEMS = [14, 15, 16, 17];
@@ -30,6 +31,21 @@ export const DEPTH_FROM = '2026-11-11', DEPTH_ITEM = 20;
 // FULL CHECK (owner, 26 Nov 2026; scripts/preflight-all.mjs): reels posting from PREFLIGHT_FROM need "PREFLIGHT-ALL: PASS <fingerprint>" in the review file before
 // render 1, the fingerprint being the config and scene as they are now (a PASS goes stale when either changes). Reels posting before it were already rendered.
 export const PREFLIGHT_FROM = '2026-11-27';
+// DRAFT (owner, 2 Dec 2026; scripts/draft.mjs, the Draft workflow): before the one render, web reels posting from DRAFT_FROM need review/web/<name>.draft.md whose
+// first line is "DRAFT: PASS <fingerprint>" (the whole reel at 540x960 and 30 fps with the real voice, every Output QA check valid at that size run on it),
+// the fingerprint being the config and scene as they are now. Turns Out next, tech later (DRAFT_CHANNELS).
+export const DRAFT_FROM = '2026-12-03', DRAFT_CHANNELS = ['web'];
+export const draftPath = (channel, name) => `review/${channel}/${name}.draft.md`;
+export const draftProblems = (name, e, { root: rt = root, now = null } = {}) => {
+  const p = draftPath(e.channel, name), f = join(rt, p);
+  if (!existsSync(f)) return [`${p} is missing: run the Draft workflow (Actions -> Draft -> the reel's config, or npm run draft -- ${name}) and fix every FAIL before the one render (owner, 2 Dec 2026)`];
+  const l = readFileSync(f, 'utf8').split('\n').find((x) => /^DRAFT: /.test(x));
+  if (!l) return [`${p} has no "DRAFT: PASS <fingerprint>" first line`];
+  if (!/^DRAFT: PASS\b/.test(l)) return [`${p}: ${l.slice(0, 180)}: fix it and run the Draft workflow again (a draft that fails or is only partial does not allow the render)`];
+  let h = now; if (h === null) { try { h = reelHash(resolveReel(name)); } catch (err) { return [`${p}: cannot find the reel's config (${err.message})`]; } }
+  if (!l.startsWith(`DRAFT: PASS ${h}`)) return [`${p}: the DRAFT: PASS is stale (the config or scene changed after it): run the Draft workflow again`];
+  return [];
+};
 export const reviewPath = (channel, name) => `review/${channel}/${name}.md`;
 const NEED = { 2: /SUBJECT FILL/, 3: /SAFE ZONE: ok/, 4: /OVERLAP: none/, 7: /fits/,
   // FLOW (owner, 7 Nov 2026: the gate is a floor, motion quality is the ceiling; scripts/showreel/flow.mjs): pasted from stills.mjs, qa.mjs or make.py --stills
@@ -66,6 +82,9 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
     else if (!/^PREFLIGHT-ALL: PASS\b/.test(pf)) out.push(`${p}: ${pf.slice(0, 160)}: fix it and run node scripts/preflight-all.mjs ${name} --write again`);
     else if (now && !pf.startsWith(`PREFLIGHT-ALL: PASS ${now}`)) out.push(`${p}: the PREFLIGHT-ALL: PASS is stale (the config or scene changed after it): run node scripts/preflight-all.mjs ${name} --write again`);
   }
+  if (render && preflight && DRAFT_CHANNELS.includes(e.channel) && e.postOn >= DRAFT_FROM) out.push(...draftProblems(name, e));
+  // N1, N2, N10, N11 (owner, 2 Dec 2026; scripts/story-gate.mjs): WARN for the first 3 web reels, then FAIL
+  if (render && preflight && e.postOn >= NEW_CHECKS_FROM) { const sg = storyProblems(name, e); sg.warns.forEach((w) => console.warn('STORY GATE warning: ' + w)); out.push(...sg.fails); }
   // the direction card (owner, 24 Nov 2026; design/direction.md): filled lines whenever it exists; before the render also APPROVED by the stills check
   if (e.postOn >= DIRECTION_FROM) out.push(...cardProblems(e.channel, name, { render }));
   return out;

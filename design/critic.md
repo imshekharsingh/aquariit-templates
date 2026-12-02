@@ -5,6 +5,16 @@ Judge the REAL video (owner chat, 23 Nov 2026): `node scripts/reel-fetch.mjs <re
 Answer each with the frame times you looked at. First of all, question 43: the side-by-side sheet against the gold reel (design/gold.md). Any "no" = not ready. Add a question here the same day the critic or the owner finds a new kind of miss.
 **NOT READY is never a skip (owner, 25 Nov 2026: no skip days).** After a NOT READY the critic writes "EXACT FIX:" in the review file (the numbered changes, the frames or lines they touch). The builder applies it and the reel posts the same day; render 3 needs the owner's yes via the owner chat, with a cost estimate.
 
+## First-second checklist (owner yes 1 Dec 2026; design/references.md "First second (1 Dec 2026)"; rule A7 in every design/rules-*.md)
+Score on the frames at 0, 0.5, 1, 2 and 3 s of the REAL MP4, one line each with the time you looked at. Items F1-F3 must be yes; at least 5 of 7 yes, else NOT READY with an EXACT FIX.
+F1. Does the picture change in the first 0.5 s and again by 1 s (a number counting, an object moving), not a still frame with a title?
+F2. Is the problem happening on screen by 1 s (a counter rising, a wiggle, words washing out), not only named in a label?
+F3. Sound off, first second only: can a stranger tell what is wrong without reading? (A flyer or card that looks tidy and carries a label saying "ALL CAPS" fails.)
+F4. Is there one giant number or word, 130 px or more at 1080 wide and at least 3 times the body words (read the largest word box on the strip)?
+F5. At 1 s: one object, and 12 words or fewer on screen counting the title? (No list of items, no diagram with five labels.)
+F6. Does the first spoken line name what the viewer can already see, and not give the answer first ("Tiny attributes fix them")?
+F7. Is the proof of the point (the result number or picture) visible by 3 s?
+
 ## Every channel
 0. Does the reel pass every line of design/safety.md (plagiarism, controversy, disrespect, sentiment, licences, Instagram rules, maps, brands)?
 0b. AI label (owner, 24 Nov 2026): is the reel's "aiLabel" in captions.json right? It must be true when anything looks realistic enough to pass as real footage (a photoreal object, a real-looking person, place or screen recording, a voice that could pass as a real person's), false for flat or clearly drawn graphics. A wrong or missing value = not ready.
@@ -103,6 +113,13 @@ Under 7 on either = CRITIC: NOT READY. **A reel that is clean but safe is NOT RE
 51. (26 Nov, owner, 3D look; D12 and Output QA GLOW) Is any frame over-glowing: bloom haze round cables, tiles or numbers, light from anything that is not a screen or a lamp? Give the time of the worst frame.
 52. (26 Nov, owner, references) The review file names the reference patterns this reel uses (design/references.md). Pick the two most important and find each in the real video, with its time. A named pattern that does not show on screen = NOT READY (write the time it should appear and what it should look like).
 
+53. (2 Dec, owner, N3; props look real) Freeze the key frames at phone size: would each prop (a page, tab bar, card, code block, a hand, a cable) pass as the real thing? Real type sizes, real spacing, real content, not a grey or coloured block; "rice like rice, a hand like a hand, moving air visible". Name the weakest prop with its time. Earliest gate: stills.
+54. (2 Dec, owner, N6; a colour pairing with a reason) Does every hue on screen have a job (bug, fix, surface, ground), with the pairing chosen for contrast and mood, and does the demo's page colour avoid becoming a third accent? Name each hue and its job; an unnamed hue fails. Earliest gate: stills.
+55. (5 and 11 Nov, owner, N8; every word said right) Listen to the whole audio at least once and write every technical word and every plural you heard ("Wi-Fi", "photos", "viewport"): is each said the way a person says it? Give the time of any odd one. Earliest gate: draft.
+56. (21 Nov, owner, N9; never claim what is not true of the viewer) Read the voice script and captions: no "you asked", "everyone", "most people" or a number about viewers unless a source on screen backs it. Say "let's fix", not "you asked us". Earliest gate: story.
+57. (27 Nov, owner, N12; the whole frame has a plan) Does the direction card carry a per-beat map of the 9:16 frame (top band, middle subject, edges, lower zone, background), and does the video match it at the beats' times? Name any beat whose zone is empty. Earliest gate: story (the plan), stills (the match).
+58. (26 Nov, owner, N13; when we know what is missing, fix it) Does the EXACT FIX list contain every HIGH upgrade as well as the faults? Compare the UPGRADES block with the fix list line by line; a HIGH item missing from the fix list = the verdict is incomplete. Earliest gate: final.
+
 ## Premium check (owner, 23 Nov 2026): before any verdict
 Load the skills frontend-design and hyperframes (.claude/skills/; Skill tool) and read hyperframes/references/motion.md and review.md, plus
 types/vertical.md. Then score the reel on its stills and the render (frame times for every point), each out of 10:
@@ -145,3 +162,6 @@ Ask on every reel with steps or a counted list (all channels) and on every Turns
 1. Step scenes (ref 23): is each step ONE scene with its own number and title visible for the whole step, one object doing the thing (typing, filling, counting), the spoken line separate at the bottom, and the title swap within 0.3 s of the voice naming the step? A step that is only text, or a title that vanishes while the object acts, = no.
 2. Top margin (ref 24): at the first frame and at the 3 busiest frames, does the first text line start within 250-290 px of the top (1080x1920), with no dead band of more than 100 px between the safe-zone top and the text? Give the pixel rows.
 3. Text lane (ref 24): in every contact-sheet frame with a spoken line on screen, is there at least 48 px of clear ground between the lowest text pixel and the nearest tag, pill, ring or card edge, and does no stage label sit in the text lane? Name the frame times; one touch = NOT READY (EXACT FIX: move the label onto the card or delay it until the line ends).
+
+## LAB lines (owner, 2 Dec 2026: "run the lab tool on every finished video")
+After every render Output QA is followed by a LAB step (scripts/qa/lab-step.sh, lab-lines.py): one `LAB <name>:` line each for the five rules of design/direction.md line 10 (keyword jump, still gap, ticks, sound timing / hits over bed / effects against voice / bed under voice, ground hue against the channel's previous reel), next to the reference medians. Read them in the Output QA run log, its job summary and the "lab" artifact (lab-lines.txt, lab-full.txt with the full lab output). REPORT ONLY: they never make a reel NOT READY and never fail the job; "LAB <name>: not measured" means the lab could not read it (check by eye). The critic quotes them in its verdict and judges each rule on the frames and audio, as before. The review file copy lives only on the runner, so the critic pastes the lines into the review file itself.

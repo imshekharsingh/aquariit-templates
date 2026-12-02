@@ -117,6 +117,22 @@ with tempfile.TemporaryDirectory() as td:
     check(not b0['bed'], 'a track that is silent between its bursts has no music bed')
     check('music bed: no' in lab.balance_line('x', b0) and 'ESTIMATE' in lab.balance_line('x', b0), 'the balance line says "ESTIMATE" and reports the bed')
 
+    # D2. 1 Dec 2026 regression: the lab read effects +5.7 dB OVER the voice on a reel whose Output QA gate read -16.7 dB UNDER, because the voice level was its
+    # MEDIAN (not its speech peak) and sentence-first syllables outside the voice windows counted as effects. (a) a voice alone, with a pause and a loud
+    # first syllable after it, has NO effects and must not read "over the voice"; (b) soft clicks in the voice-free tail (about 18 dB under the speech peak) read UNDER the voice.
+    F, F2 = os.path.join(td, 'f.mp4'), os.path.join(td, 'f2.mp4')
+    vox = "anoisesrc=d=6:c=pink:a=0.5:r=16000,bandpass=f=1200:w=1500:t=h,tremolo=f=4:d=1,volume=6,volume='if(between(t,2.4,2.9),0.15,1)':eval=frame"
+    ff('-f', 'lavfi', '-i', 'color=c=black:s=90x160:r=10:d=9', '-f', 'lavfi', '-i', vox, '-filter_complex', '[1]apad=whole_dur=9[aud]', '-map', '0:v', '-map', '[aud]', '-t', '9', F)
+    ff('-f', 'lavfi', '-i', 'color=c=black:s=90x160:r=10:d=9', '-f', 'lavfi', '-i', vox, '-f', 'lavfi', '-i', 'sine=f=1500:d=0.1,volume=0.9',
+       '-filter_complex', '[2]asplit=3[x1][x2][x3];[x1]adelay=6800|6800[a];[x2]adelay=7500|7500[b];[x3]adelay=8200|8200[c];[1]apad=whole_dur=9[v];[v][a][b][c]amix=inputs=4:normalize=0[aud]',
+       '-map', '0:v', '-map', '[aud]', '-t', '9', F2)
+    bf, bf2 = lab.balance(lab.ac.sound_hits(F)), lab.balance(lab.ac.sound_hits(F2))
+    print('BALANCE voice alone', bf); print('BALANCE voice + soft clicks', bf2)
+    check(bf['voice_db'] is not None and bf['voice_db'] > lab.med(lab.ac.sound_hits(F)['db'][lab.ac.sound_hits(F)['db'] > -40]) - 0.5, 'the voice level is its speech peak (95th percentile), not its median')
+    check(bf['fx_over_voice'] is None or bf['fx_over_voice'] <= 3, f"a voice alone (syllable onsets, no effects) never reads effects over the voice (got {bf['fx_over_voice']})")
+    check(bf2['fx_over_voice'] is not None and bf2['fx_over_voice'] <= -3, f"soft clicks clearly under the speech peak read under the voice (got {bf2['fx_over_voice']})")
+    check('read SOUND DETAIL' in lab.balance_line('x', bf) or bf['fx_over_voice'] is not None, 'when effects cannot be told from syllables the line says so and points to SOUND DETAIL')
+
     # E. colour world and sameness
     cols = {}
     for name, bg, box in (('r1', '0xd02020', 'white'), ('r2', '0xc82828', 'white'), ('bl', '0x2030d0', 'white')):

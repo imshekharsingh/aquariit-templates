@@ -7,6 +7,7 @@ The goal of every change is reach and followers; a change that does not serve th
 the detail lives in the files indexed below. Read only the parts your task needs.
 
 ## Index (where the detail lives)
+- Owner bar (read first at every gate): **design/owner-bar.md**; owner input tracker (web): design/owner-inputs-web.md
 - Reels, the app, render, post text, tips, scheduling, archiving, gates, preflight: **design/runbook-reels.md**
 - Daily run, improvement loop, audit card, post check, owner questions: **design/runbook-daily.md**
 - Spare usage night: **design/runbook-spare.md**
@@ -19,9 +20,10 @@ the detail lives in the files indexed below. Read only the parts your task needs
 - Learning: design/playbook.md, design/experiments.md, design/improvements.md, design/references.md, design/craft-log.md, design/topics.md, design/todo.md
 
 ## Schedule (owner, 18 Nov 2026)
-- ONE reel a day per channel (web, tech, Turns Out), every day, aim for **13:00 IST**; any time in the **13:00-21:00 IST window** is fine (owner, 20 Nov 2026). NO SKIP DAYS (owner, 25 Nov 2026): every channel posts every day; a reel that fails the critic is fixed and posted the same day; renders 1-2 are the builder's, a 3rd needs the owner's yes with its cost estimate; nothing blocks the next push. Turns Out posts one dated reel a day like web and tech (postOn + postAt), taken in order from the held design list (design/c3-research-2026-11-24.md), each rebuilt only on its own day; its own daily task builds it (owner, 24 Nov 2026; design/c3-plan.md section 0).
+- POSTING PAUSED (owner, 2 Dec 2026): nothing is posted until the studio is fixed, channel by channel: web first, then Turns Out, tech last. Scheduled tasks keep running, but NO reel is built for any day without the owner's go in the owner chat: the daily run and the Turns Out task send their topic and storyline to the owner chat and stop. The owner chat shows them to the owner and passes the go or the changes back.
+- ALL CHANNELS POST AT **14:00 IST** (owner, 1 Dec 2026). Web and Turns Out: one reel every day. Tech: Mon, Wed and Fri only until a tech reel reaches 1,000+ (owner, 1 Dec 2026). Every reel 15-18 s, the fix on screen in the first second, one fix, no lists (the 1 Dec audit rules A1-A6 at the top of each design/rules-*.md). NO SKIP DAYS (owner, 25 Nov 2026): every channel posts every day; a reel that fails the critic is fixed and posted the same day; renders 1-2 are the builder's, a 3rd needs the owner's yes with its cost estimate; nothing blocks the next push. Turns Out posts one dated reel a day like web and tech (postOn + postAt), taken in order from the held design list (design/c3-research-2026-11-24.md), skipping any that is not an everyday before-and-after fix (rules-c3.md A5), each rebuilt only on its own day; its own daily task builds it (owner, 24 Nov 2026; design/c3-plan.md section 0).
   Every reel needs its entry in templates/showreels/captions.json ("channel", "postOn", "postAt", "concept"; npm run check fails without it).
-- Posting slots come from design/slots.json (Turns Out 14:00, web 19:00 IST, both running TESTS until 2 Dec 2026, owner 26 Nov: growth validation first; tech paused). The owner chat reminds the owner at each slot and checks the post went out.
+- Posting slots come from design/slots.json (all 14:00 IST from 2 Dec 2026, owner 1 Dec; the slot tests are over). The owner chat reminds the owner at each slot and checks the post went out.
 - TECH PAUSED (owner, 26 Nov 2026): no tech reel is built or posted until the 3D kit v7 (the last sample) passes its critic (design/handoff.md task 10); then tech restarts the next day with a real reel in that look, judged by its numbers. Stable = critic READY, all PREMIUM scores 7.5+, Output QA pass; at most 2 v7 renders, then the owner decides. Today's tag-sounding reel is held (hidden). RESTARTED 27 Nov 2026 (owner): tech posts again in the 2.5D system-map look (design/direction.md "2.5D map reels"); the 3D kit v7 keeps improving separately as a kit.
 - Tech follows design/tech-direction.md (owner approved 22 Nov 2026). The owner is NOT asked to approve a tech preview or render (owner, 24 Nov 2026):
   the critic decides.
@@ -39,6 +41,7 @@ audit card, rulebooks, build the day's web and tech reels, results line). Turns 
 The "Spare usage night" scheduled task (Tue ~22:44 IST) follows **design/runbook-spare.md** (Feedback first, Spare check, growth work only, stop by 04:00 IST).
 
 ## Quality gates (nothing is called ready until all pass)
+- Lab learnings (owner, 2 Dec 2026): every direction card carries line 10 "Lab" (design/direction.md); the stills check and the critic check it, all channels.
 - Mandatory Gate: every reel passes design/mandatory.md with its review file review/<channel>/<name>.md (scripts/review-gate.mjs enforces it),
   scored against its channel rulebook (design/rules-*.md) before its ONE render.
 - Verify the output, not the input: checks measure the rendered MP4, frames at phone size and audible audio; read design/owner-feedback.md
@@ -54,6 +57,8 @@ The "Spare usage night" scheduled task (Tue ~22:44 IST) follows **design/runbook
   in chat with a plain cost estimate and moves only on a yes. Builders stop and message the owner chat when they would pass their stated cap.
 - Stage updates without asking (owner, 25 Nov 2026): every build session messages the owner chat at each stage; the owner chat tells the owner in one line, unasked
   (design/runbook-studio.md). Turns Out stills are checked by a separate session too (design/runbook-daily.md).
+- Draft gate (owner, 2 Dec 2026; web reels posting from 3 Dec): after the full check and before render 1, run the Draft workflow (Actions -> Draft; design/runbook-reels.md "Draft gate"), fix every FAIL, commit its review/web/<name>.draft.md; the render refuses without a PASS.
+- 3-GATE RULE (owner, 2 Dec 2026; design/runbook-reels.md, bar = design/owner-bar.md): every reel passes STORY (topic, full voice script, shot list, Lab line 10, Owner bar; the owner gives the go), then STILLS (side by side with gold; the outside check approves), then DRAFT (a fast low-res whole reel with the real voice, every motion and sound check clean), then ONE real render; the reviewer signs the stills and the draft too.
 - Preflight: settle everything first, then ONE render on GitHub; never render whole videos in the session; re-render only for a real defect; at most 2 renders per reel, then stop and report (owner, 18 Nov 2026).
 - Every reel feels premium, nothing looks broken, every spoken line is shown and finished, every reel teaches one concrete, useful thing.
 
@@ -66,7 +71,7 @@ The "Spare usage night" scheduled task (Tue ~22:44 IST) follows **design/runbook
 - No side programs while the weekly limit is low (owner, 24 Nov 2026): the Improvement lab task is paused; no preview studies, no kit programs.
   One reel per channel a day, and that is it.
 - Read the last 5 entries of design/handoff-log.md before starting; a session that changes the repo adds one entry there in its push.
-- 29 Nov - 2 Dec 2026 (owner, 28 Nov): the other account does EVERYTHING, daily reels included (design/handoff.md "GO NOW 28 Nov"); this account runs only the owner chat (owner, 29 Nov: no other sessions here until Tue 1 Dec; the Studio probe is paused and Tuesday's owner chat re-enables it), and the owner chat re-enables the Daily studio run and Turns Out tasks on Wed 3 Dec.
+- From 2 Dec 2026 (owner, 1 Dec): this account runs everything again (owner chat, daily studio run, Turns Out task, Studio probe). The other account stays STOPPED: no tasks go to design/handoff.md until the owner says so; app and tooling fixes wait for the owner's call.
 - App, tooling and kit work (code fixes, app features, the 3D kit) go to the other account's queue in design/handoff.md (owner, 26 and 27 Nov 2026: it is a temporary helper for bigger chunks, never daily reels); the owner chat only writes those tasks there, reads Progress and tells the owner. This account keeps the daily reel builds, critics, anything needing reel videos and posting reminders. ALL app work, including fixes that block today's post, goes to the other account (owner, 27 Nov 2026, option 1); the owner chat only writes the task and reads Progress. No app change is called fixed until the App probe workflow (signed in, phone size) passes on the live app.
 - One session = one task, one channel, one branch; finish it (pushed, merged, checked) and archive it before the next starts. One heavy
   session at a time. The owner chats in the daily "Owner chat <date>" session, which never builds.

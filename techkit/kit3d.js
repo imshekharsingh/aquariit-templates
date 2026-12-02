@@ -103,6 +103,7 @@ window.KIT3D = (() => {
     else if (kind === 'track') { const ls = (1 - eout5(u)) * .32 * size; a *= clamp(u * 2.4); o.letterSpacing = ls.toFixed(1) + 'px'; o.translate(ls / 2, 0); }
     else if (kind === 'rise') { o.beginPath(); o.rect(-w / 2 - 60, -size * .9, w + 120, size * .98); o.clip(); o.translate(0, size * .95 * (1 - eout5(u))); }
     else if (kind === 'wipe') { o.beginPath(); o.rect(-w / 2 - 20, -size, (w + 40) * eout(u), size * 1.3); o.clip(); }
+    if (opt.fade) a *= clamp((t - (t0 - .05)) / opt.fade);   // opt.fade: seconds to fade in, on top of the arrival kind (a word never pops in whole)
     o.globalAlpha = clamp(a);
     if (opt.split > 0) {   // the word is sliced along a line through its middle: the halves slip apart a little
       const d = 15 * clamp(opt.split), cy = -size * .36;

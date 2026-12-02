@@ -1,5 +1,16 @@
 # @webin20sec rulebook (the gate every web reel passes before its one render)
 
+
+## FIRST: the 1 Dec 2026 audit rules (owner, 1 Dec 2026; these override any older line below)
+Evidence, last 7 reels per channel: reels that kept more than half the viewers past 3 s and ran 15-19 s reached about 1,000+;
+reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's first test (about 125).
+- **A1. 15-18 s, never over 18 s** (scripts/preflight-all.mjs LENGTH fails anything longer; tech kit reels check it by hand). Cut words, not pace.
+- **A2. The answer (the fixed thing) is on screen in the first second**, next to the broken thing; no build-up before it.
+- **A3. One fix per reel. No lists** (the 29 Nov five-fixes web reel, 20.8 s, reached 253 against about 1,150 usual).
+- **A4. Post at 14:00 IST** (design/slots.json; all three channels).
+- **A5. This week's test: the last line invites a follow for one fix a day** (follows were about 2 per 1,000 reached); judge it on follows per 1,000 after 6 reels.
+- **A7. First-second checklist** (1 Dec study, design/references.md "First second (1 Dec 2026)"; the reviewer scores every reel on it, design/critic.md "First-second checklist"): the problem is already happening on screen by 1 s (a number counting, something moving), a stranger can see what is wrong with the sound off, one object and 12 words or fewer at 1 s, one giant number or word (130 px or more at 1080 wide), the first spoken line names what is already visible, and the proof of the point shows by 3 s. At least 5 of 7 yes, and items 1-3 must be yes.
+
 ## Start from gold (owner chat, 24 Nov 2026; design/gold.md)
 Every new web reel starts as a copy of the gold reel showreel-46-tabwiggle: `node scripts/starter.mjs web <slug>` copies scripts/explainer/tabwiggle.html/.json (also `node scripts/explainer/newweb.mjs <slug> --gold`) and marks the only places to
 change with "CHANGE:" (the phone's broken and fixed content, the hook words, the measurement, the code, the reaction words, the meter labels and the voice text). Keep the rest as gold (light, framing, type sizes, shot rhythm, motion, sound) unless the review file says

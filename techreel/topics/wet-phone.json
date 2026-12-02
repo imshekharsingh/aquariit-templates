@@ -1,0 +1,268 @@
+{
+ "slug": "wet-phone",
+ "engine": "kit",
+ "scene": "techkit/scenes/wet-phone.html",
+ "topic": "Wet iPhone: skip the rice; Apple says rice particles can damage it (rebuild of wet-rice, owner rejected v1)",
+ "format": "quickmyth",
+ "audience": "global",
+ "gadget": "phone",
+ "device": "phone",
+ "voice": "af_heart",
+ "speed": 1,
+ "max_speed": 1,
+ "gap": 0.4,
+ "max_end": 18.0,
+ "lines": [
+  {
+   "text": "Wet iPhone? Skip the rice.",
+   "beat": "question",
+   "source": 0
+  },
+  {
+   "text": "Apple says rice particles can damage your iPhone.",
+   "beat": "problem",
+   "source": 0
+  },
+  {
+   "text": "Instead, tap it gently on your hand, connector facing down.",
+   "beat": "fix",
+   "source": 0
+  },
+  {
+   "text": "Then leave it in moving air. Wait at least thirty minutes to charge.",
+   "beat": "step",
+   "source": 0
+  }
+ ],
+ "cues": {
+  "wet": [
+   0,
+   "wet"
+  ],
+  "skip": [
+   0,
+   "skip"
+  ],
+  "rice0": [
+   0,
+   "rice"
+  ],
+  "apple": [
+   1,
+   "apple"
+  ],
+  "particles": [
+   1,
+   "particles"
+  ],
+  "dmg": [
+   1,
+   "damage"
+  ],
+  "instead": [
+   2,
+   "instead"
+  ],
+  "tap": [
+   2,
+   "tap"
+  ],
+  "gently": [
+   2,
+   "gently"
+  ],
+  "hand": [
+   2,
+   "hand"
+  ],
+  "conn": [
+   2,
+   "connector"
+  ],
+  "down": [
+   2,
+   "down"
+  ],
+  "air": [
+   3,
+   "air"
+  ],
+  "wait": [
+   3,
+   "wait"
+  ],
+  "thirty": [
+   3,
+   "thirty"
+  ],
+  "minutes": [
+   3,
+   "minutes"
+  ],
+  "charge": [
+   3,
+   "charge"
+  ],
+  "final": [
+   3,
+   "charge"
+  ]
+ },
+ "sfx": [
+  [
+   "start",
+   "impact",
+   0.42,
+   0,
+   {
+    "at": 0.05
+   }
+  ],
+  [
+   "skip",
+   "whoosh",
+   0.38,
+   0
+  ],
+  [
+   "apple",
+   "pop",
+   0.3,
+   0
+  ],
+  [
+   "dmg",
+   "impact",
+   0.42,
+   0
+  ],
+  [
+   "tap",
+   "thud",
+   0.5,
+   -0.08
+  ],
+  [
+   "hand",
+   "thud",
+   0.45,
+   -0.08
+  ],
+  [
+   "air",
+   "whoosh",
+   0.32,
+   0
+  ],
+  [
+   "thirty",
+   "ticks",
+   0.2,
+   0
+  ],
+  [
+   "charge",
+   "snap",
+   0.4,
+   0.82
+  ],
+  [
+   "charge",
+   "chime",
+   0.35,
+   1.05,
+   {
+    "notes": [
+     "E5",
+     "B5"
+    ]
+   }
+  ]
+ ],
+ "cutsound": {
+  "payoff": "charge",
+  "rise": 1.8
+ },
+ "post": {
+  "title": "Wet iPhone? Skip the rice",
+  "caption": "Wet iPhone? Skip the rice 🍚🚫\n\nApple's support page is clear: don't put your iPhone in a bag of rice, because small particles of rice could damage it.\n\nWhat Apple says to do instead: tap your iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow. After at least 30 minutes, try charging. If the alert comes back, there is still liquid in the connector: keep it in the airflow for up to a day (it can take up to 24 hours to dry). And don't use heat or compressed air.\n\nSource: Apple Support, \"If you see a liquid-detection alert on your iPhone\" (covers iPhone XS, XS Max, XR and later). Read 2 Dec 2026.\n\nDid you ever try the rice trick? 👇 Send this to a friend who just dropped their phone in water.",
+  "keywords": [
+   "wet iphone",
+   "iphone in rice",
+   "water damaged iphone",
+   "liquid detected iphone",
+   "dry a wet phone",
+   "iphone liquid detection alert",
+   "phone fell in water"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#techtips",
+   "#phonetips",
+   "#waterdamage",
+   "#techexplained"
+  ],
+  "sources": [
+   {
+    "url": "https://support.apple.com/en-us/102643",
+    "note": "Apple Support, If you see a liquid-detection alert on your iPhone (published 30 Oct 2024; re-read 2 Dec 2026): \"Don’t put your iPhone in a bag of rice. Doing so could allow small particles of rice to damage your iPhone.\"; \"Tap your iPhone gently against your hand with the connector facing down to remove excess liquid. Leave your iPhone in a dry area with some airflow.\"; \"After at least 30 minutes, try charging with a Lightning or USB-C cable or connecting an accessory.\"; \"It might take up to 24 hours to fully dry.\"; \"Don’t dry your iPhone using an external heat source or compressed air.\" Alerts apply to iPhone XS, iPhone XS Max, iPhone XR, or later (the page names no newer models)."
+   }
+  ]
+ },
+ "qa": {
+  "sync": [
+   "NO RICE",
+   "TAP",
+   "30 MIN"
+  ],
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 17.5,
+    "sides": [
+     "left",
+     "right",
+     "bottom"
+    ],
+    "why": "product-film framing: the phone is shot close and runs past the frame edges on purpose (the gold reel's hero shots do the same)"
+   },
+   {
+    "from": 5.2,
+    "to": 9.6,
+    "sides": [
+     "top"
+    ],
+    "why": "the tap shot is framed on the port and the burst of drops (look gate): the phone's top runs past the frame on purpose"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    1.9,
+    "the hook: rice rains past the top band and blows away behind RICE? / NO RICE on purpose; the words are drawn over the grains and stay readable"
+   ],
+   [
+    0,
+    2.6,
+    "the subtitle sits over the dimmed lower part of the hero phone, as on the gold reel (beads and glass behind the caption plate)"
+   ],
+   [
+    9.2,
+    13.1,
+    "the subtitle sits over the dimmed lower part of the phone lying in the air (product framing, caption plate shadow)"
+   ],
+   [
+    12.6,
+    13.1,
+    "30 MIN exits inside the rack dissolve into the plug macro, as the look gate asked; the incoming shot shows through it"
+   ]
+  ]
+ },
+ "say": {},
+ "fps": 30,
+ "experiment": {
+  "id": "tech-lab-test",
+  "change": "E33 (rule A8), rebuild after the owner rejected v1: one hero phone close and full-frame in every shot (product-film macro), the real-life alert on its screen, the maker's own sentence as an on-screen card by 3 s, a giant countdown; first-second checklist A7",
+  "vs": "median"
+ }
+}

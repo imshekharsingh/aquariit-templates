@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>wet-phone</title>
+<!-- @techin20sec "Wet iPhone? Skip the rice" (2 Dec 2026), the rebuild after the owner rejected v1 (techkit/scenes/wet-rice.html: small grey
+     toy objects in an empty black void). Started from the GOLD tech reel showreel-tech-ai-memory (node scripts/starter.mjs tech wet-phone):
+     kept its renderer, studio reflections, light, motion blur, cut kinds, caption plate and the empty top band for one bold word.
+     New: ONE hero phone, shot like a product film, close and large in every shot (it runs past the frame edges, as gold's hero does),
+     with real detail where the story is: water beads on the glass, the real-life "Liquid detected" alert on its screen, the bottom edge
+     with the USB-C port, its contacts, speaker holes and screws. Shots (one voice line each):
+       A 0-2.6 s  the hook: rice pours onto the wet phone, NO RICE stamps, a gust of moving air blows the rice off (the answer by 1 s)
+       B          the proof: macro on the port, a rice grain lodged in the connector, starch dust; Apple's own sentence as a card
+       C          the fix: port down, two taps on a palm, water spits out of the connector on each tap (TAP, TAP TAP)
+       D          the wait: the phone flat in moving air, beads shrink while a giant 30 counts down, the cable clicks in, Charging
+     Ink + white + ONE accent (red: only the myth and the harm). Real 3D: three.js r149 (MIT, techkit/vendor), inlined by techkit/make.py.
+     window.render(t) sets everything from t (no rAF, seeded randomness). -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07080c}
+#out{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#gl{position:absolute;left:-4000px;top:0}
+#caps{position:absolute;left:130px;right:130px;top:1448px;text-align:center;color:#f4f6f8;font-family:"Inter Display",Inter,sans-serif;font-weight:700;
+  font-size:56px;line-height:1.14;letter-spacing:-.01em;text-shadow:0 3px 18px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+</style></head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<div id="caps" data-subs></div>
+<script src="timeline.js"></script>
+<!--THREE-->
+<!--KIT3D-->
+<script>
+(() => {
+const W = 1080, H = 1920;
+const INK = 0x07080c, WHITE = '#f4f6f8', RED = 0xff4a4a, REDC = '#ff4a4a';
+const TL = window.TL, C = TL.cues, SC = TL.scenes, TOTAL = TL.total;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (u) => (u = clamp(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const eout = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const ein = (u) => Math.pow(clamp(u), 3);
+const smooth = (u) => (u = clamp(u), u * u * (3 - 2 * u));
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const KIT = window.KIT3D, Q = window.KITQ || 1;   // KITQ < 1: a quick local draft (fewer samples)
+
+// ---------- renderer (gold) ----------
+const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+gl.setPixelRatio(1); gl.setSize(W, H, false); gl.domElement.id = 'gl'; document.body.appendChild(gl.domElement);
+gl.outputEncoding = THREE.sRGBEncoding; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.2;
+gl.setClearColor(INK, 1);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(INK);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.02, 400);
+const out = document.getElementById('out'), o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high';
+{ const env = new THREE.Scene(); env.background = new THREE.Color(0x050608);
+  const box = (w, h, x, y, z, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  box(8, 3, 0, 7, 5, 0xdde2e8); box(2, 9, -8, 1, 3, 0x9fb4c8); box(2, 9, 8, 0, 2, 0xd8c8b0); box(10, 2, 0, -8, -4, 0x202428); box(3, 3, 0, 0, 9, 0x8a929c);
+  const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(env, 0.02).texture; }
+
+// ---------- textures (canvas, code-drawn) ----------
+function ctex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; t.userData = { c }; return t; }
+const KM = KIT.materials(THREE, ctex);
+const FONT = '"Inter Display", Inter, sans-serif';
+const glowTex = ctex(256, 256, (c) => { const g = c.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); });
+glowTex.encoding = THREE.LinearEncoding;
+const streakTex = ctex(512, 16, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.7, 'rgba(255,255,255,.55)'); g.addColorStop(.97, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; const v = c.createLinearGradient(0, 0, 0, h); c.fillRect(0, 4, w, 8); });
+streakTex.encoding = THREE.LinearEncoding;
+// the studio wall behind every shot: a soft cool light on ink, so the phone sits in a room, not a void
+const wallTex = ctex(512, 1024, (c, w, h) => {
+  const g = c.createRadialGradient(256, 430, 10, 256, 430, 640); g.addColorStop(0, '#2a3442'); g.addColorStop(.42, '#121821'); g.addColorStop(1, '#07080c'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const b = c.createRadialGradient(380, 300, 0, 380, 300, 300); b.addColorStop(0, 'rgba(255,255,255,.10)'); b.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = b; c.fillRect(0, 0, w, h);
+});
+
+// the phone's screen: a lock screen with the real-life alert (generic card, no brand art) / the same screen charging. 640 x 1400.
+const SW = 640, SH = 1400;
+function drawLock(c, min = false) {
+  const g = c.createLinearGradient(0, 0, SW, SH); g.addColorStop(0, '#0d1626'); g.addColorStop(.55, '#0a0f19'); g.addColorStop(1, '#05070b'); c.fillStyle = g; c.fillRect(0, 0, SW, SH);
+  const a = c.createRadialGradient(470, 260, 10, 470, 260, 520); a.addColorStop(0, 'rgba(70,110,170,.35)'); a.addColorStop(1, 'rgba(70,110,170,0)'); c.fillStyle = a; c.fillRect(0, 0, SW, SH);
+  if (!min) { c.fillStyle = 'rgba(244,246,248,.9)'; c.font = `600 26px ${FONT}`; c.textAlign = 'left'; c.fillText('9:41', 54, 70);
+    c.fillRect(530, 52, 46, 20); c.fillStyle = '#0a0f19'; c.fillRect(533, 55, 40, 14); c.fillStyle = 'rgba(244,246,248,.9)'; c.fillRect(536, 58, 22, 8);
+    c.textAlign = 'center'; c.fillStyle = 'rgba(244,246,248,.78)'; c.font = `600 30px ${FONT}`; c.fillText('Wednesday, 2 December', SW / 2, 190); }
+  c.textAlign = 'center';
+  c.fillStyle = '#f4f6f8'; c.font = `700 150px ${FONT}`; c.fillText('9:41', SW / 2, 335);
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function drop(c, x, y, s, col) { c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(0, -30); c.bezierCurveTo(14, -10, 22, 2, 22, 12); c.arc(0, 12, 22, 0, Math.PI); c.bezierCurveTo(-22, 2, -14, -10, 0, -30); c.fillStyle = col; c.fill(); c.restore(); }
+const alertTex = ctex(SW, SH, (c) => {
+  drawLock(c);
+  c.fillStyle = 'rgba(30,36,48,.92)'; rr(c, 40, 410, SW - 80, 300, 40); c.fill(); c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 2; c.stroke();
+  const rg = c.createRadialGradient(118, 500, 0, 118, 500, 56); rg.addColorStop(0, 'rgba(255,74,74,.95)'); rg.addColorStop(1, 'rgba(255,74,74,.7)'); c.fillStyle = rg; c.beginPath(); c.arc(118, 500, 46, 0, 7); c.fill();
+  drop(c, 118, 498, 1.05, '#ffffff');
+  c.textAlign = 'left'; c.fillStyle = '#f4f6f8'; c.font = `700 44px ${FONT}`; c.fillText('Liquid detected', 186, 486);
+  c.fillStyle = 'rgba(244,246,248,.62)'; c.font = `500 28px ${FONT}`; c.fillText('in the charging port', 186, 528);
+  c.fillStyle = 'rgba(244,246,248,.78)'; c.font = `500 29px ${FONT}`; c.fillText('Unplug the cable. Charging is', 80, 610); c.fillText('not available until it dries.', 80, 650);
+});
+// shot A: only the time and the alert's title (the first second carries 12 words or fewer, rule A7 / F5)
+const alertMinTex = ctex(SW, SH, (c) => {
+  drawLock(c, true);
+  c.fillStyle = 'rgba(30,36,48,.92)'; rr(c, 40, 420, SW - 80, 190, 40); c.fill(); c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 2; c.stroke();
+  const rg = c.createRadialGradient(124, 515, 0, 124, 515, 56); rg.addColorStop(0, 'rgba(255,74,74,.95)'); rg.addColorStop(1, 'rgba(255,74,74,.7)'); c.fillStyle = rg; c.beginPath(); c.arc(124, 515, 50, 0, 7); c.fill();
+  drop(c, 124, 513, 1.15, '#ffffff');
+  c.textAlign = 'left'; c.fillStyle = '#f4f6f8'; c.font = `700 54px ${FONT}`; c.fillText('Liquid detected', 196, 534);
+});
+const chargeTex = ctex(SW, SH, (c) => {
+  drawLock(c);
+  c.fillStyle = 'rgba(30,36,48,.92)'; rr(c, 40, 410, SW - 80, 300, 40); c.fill(); c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 2; c.stroke();
+  c.strokeStyle = '#f4f6f8'; c.lineWidth = 6; rr(c, 90, 470, 180, 92, 22); c.stroke(); c.fillStyle = '#f4f6f8'; c.fillRect(274, 500, 10, 32);
+  c.fillStyle = 'rgba(244,246,248,.92)'; rr(c, 102, 482, 78, 68, 12); c.fill();
+  c.fillStyle = '#0d1420'; c.beginPath(); c.moveTo(196, 476); c.lineTo(160, 524); c.lineTo(184, 524); c.lineTo(170, 560); c.lineTo(212, 506); c.lineTo(188, 506); c.lineTo(204, 476); c.closePath(); c.fill();
+  c.fillStyle = '#f4f6f8'; c.beginPath(); c.moveTo(194, 482); c.lineTo(166, 520); c.lineTo(188, 520); c.lineTo(176, 552); c.lineTo(206, 510); c.lineTo(184, 510); c.lineTo(198, 482); c.closePath(); c.fill();
+  c.textAlign = 'left'; c.fillStyle = '#f4f6f8'; c.font = `800 66px ${FONT}`; c.fillText('Charging', 306, 528);
+  c.fillStyle = 'rgba(244,246,248,.7)'; c.font = `600 34px ${FONT}`; c.fillText('Connector is dry', 80, 652);
+});
+// one screen canvas that mixes the two states (redrawn only when the mix changes)
+const mixTex = ctex(SW, SH, (c) => c.drawImage(alertMinTex.userData.c, 0, 0)); let mixNow = '0|1';
+function setMix(m, base = alertTex) { m = Math.round(clamp(m) * 24) / 24; const key = m + '|' + (base === alertMinTex ? 1 : 0); if (key === mixNow) return; mixNow = key; const c = mixTex.userData.c.getContext('2d');
+  c.globalAlpha = 1; c.drawImage(base.userData.c, 0, 0); c.globalAlpha = m; c.drawImage(chargeTex.userData.c, 0, 0); c.globalAlpha = 1; mixTex.needsUpdate = true; }
+
+// ---------- materials ----------
+const M = {
+  frame: new THREE.MeshPhysicalMaterial({ color: 0x8d949e, metalness: 1, roughness: .3, clearcoat: .6, clearcoatRoughness: .2, envMapIntensity: 1.4 }),   // brushed titanium
+  back: new THREE.MeshPhysicalMaterial({ color: 0x1a1d22, metalness: .3, roughness: .55, clearcoat: .8, clearcoatRoughness: .5 }),                       // frosted glass back
+  bezel: new THREE.MeshPhysicalMaterial({ color: 0x020304, metalness: .2, roughness: .05, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.2 }),
+  screen: new THREE.MeshPhysicalMaterial({ color: 0x050608, metalness: .1, roughness: .06, clearcoat: 1, clearcoatRoughness: .03, emissive: 0xffffff, emissiveMap: mixTex, emissiveIntensity: .95, envMapIntensity: .7 }),
+  hole: new THREE.MeshStandardMaterial({ color: 0x010101, roughness: .9, metalness: 0 }),
+  gold: new THREE.MeshPhysicalMaterial({ color: 0xc9953e, metalness: 1, roughness: .32, envMapIntensity: .8 }),
+  tongue: new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: .6, metalness: .1, envMapIntensity: .2 }),
+  screw: new THREE.MeshPhysicalMaterial({ color: 0x9aa1aa, metalness: 1, roughness: .35 }),
+  water: new THREE.MeshPhysicalMaterial({ color: 0xeaf4ff, metalness: 0, roughness: .02, clearcoat: 1, clearcoatRoughness: 0, transparent: true, opacity: .32, envMapIntensity: 2.2, depthWrite: false }),
+  rice: new THREE.MeshPhysicalMaterial({ color: 0xfffaf0, roughness: .62, metalness: 0, clearcoat: 0, clearcoatRoughness: .35, emissive: 0x6d6556, emissiveIntensity: .7, sheen: 0, sheenColor: new THREE.Color(0xffffff) }),
+  skin: new THREE.MeshStandardMaterial({ color: new THREE.Color(0x9a6448).convertSRGBToLinear(), roughness: .6, metalness: 0, envMapIntensity: .45 }),
+  wall: new THREE.MeshBasicMaterial({ map: wallTex, fog: false }),
+  floor: new THREE.MeshPhysicalMaterial({ color: 0x0c0e12, metalness: .6, roughness: .22, clearcoat: .7, clearcoatRoughness: .15 }),
+  plug: new THREE.MeshPhysicalMaterial({ color: 0xb9c0c9, metalness: 1, roughness: .22, clearcoat: .5 }),
+  cable: new THREE.MeshPhysicalMaterial({ color: 0x0e1012, metalness: 0, roughness: .4, clearcoat: .7, clearcoatRoughness: .2, envMapIntensity: .45 }),
+  boot: new THREE.MeshPhysicalMaterial({ color: 0x030304, metalness: 0, roughness: .22, specularIntensity: .5, clearcoat: .4, clearcoatRoughness: .1, envMapIntensity: .6 }),
+  waterBig: new THREE.MeshPhysicalMaterial({ color: 0xeef6ff, metalness: 0, roughness: .01, clearcoat: 1, clearcoatRoughness: 0, transparent: true, opacity: .58, emissive: 0x1c2836, emissiveIntensity: 1, envMapIntensity: 2.8, depthWrite: false }),
+  glint: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .92, depthWrite: false }),
+  redGlow: new THREE.SpriteMaterial({ map: glowTex, color: RED, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
+};
+
+// ---------- the phone (front faces +z, top +y; bottom edge at y = -PH/2 carries the port) ----------
+const PW = 3, PH = 6.2, PD = .3, PR = .5;
+function rrShape(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+function uvFit(g, w, h) { const uv = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5); return g; }
+const phone = new THREE.Group();
+{ const body = new THREE.ExtrudeGeometry(rrShape(PW - .08, PH - .08, PR - .04), { depth: PD - .08, bevelEnabled: true, bevelThickness: .04, bevelSize: .04, bevelSegments: 6, curveSegments: 32 }); body.translate(0, 0, -(PD - .08) / 2);
+  phone.add(new THREE.Mesh(body, M.frame));
+  const front = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(PW - .07, PH - .07, PR - .05), 32), M.bezel); front.position.z = PD / 2 + .002; phone.add(front);
+  const dW = PW - .26, dH = PH - .26, disp = new THREE.Mesh(uvFit(new THREE.ShapeGeometry(rrShape(dW, dH, PR - .14), 32), dW, dH), M.screen); disp.position.z = PD / 2 + .004; phone.add(disp);
+  const isl = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(.78, .23, .115), 16), M.hole); isl.position.set(0, PH / 2 - .36, PD / 2 + .006); phone.add(isl);
+  const back = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(PW - .07, PH - .07, PR - .05), 32), M.back); back.position.z = -PD / 2 - .002; back.rotation.y = Math.PI; phone.add(back);
+  // side buttons
+  [[-1, 1.5, .5], [-1, .85, .5], [-1, 2.15, .22], [1, 1.2, .8]].forEach(([s, y, l]) => { const b = new THREE.Mesh(new THREE.CapsuleGeometry(.035, l, 4, 10), M.frame); b.position.set(s * (PW / 2 + .015), y, 0); phone.add(b); });
+  // the bottom edge: USB-C port (a dark rounded slot, a tongue with gold contacts), two speaker grilles, two screws
+  const bot = new THREE.Group(); bot.position.set(0, -PH / 2 - .001, 0); bot.rotation.x = Math.PI / 2; phone.add(bot);   // local x across, local y = phone z (front up)
+  const slot = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(.36, .115, .057), 16), M.hole); slot.position.z = .0008; bot.add(slot);
+  { const sh = rrShape(.40, .15, .075); sh.holes.push(new THREE.Path(rrShape(.36, .115, .057).getPoints(24))); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 16), M.plug); m.position.z = .0012; bot.add(m); }
+  const tg = new THREE.Mesh(new THREE.PlaneGeometry(.27, .034), M.tongue); tg.position.set(0, 0, .0016); bot.add(tg);
+  for (let i = 0; i < 12; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.011, .024), M.gold); p.position.set(-.11 + i * .02, 0, .002); bot.add(p); }
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const h = new THREE.Mesh(new THREE.CircleGeometry(.026, 16), M.hole); h.position.set(s * (.42 + i * .085), 0, .0008); bot.add(h); }
+  for (const s of [-1, 1]) { const sc = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .01, 16), M.screw); sc.rotation.x = Math.PI / 2; sc.position.set(s * .29, 0, .002); bot.add(sc);
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(.036, .006), M.hole); st.position.set(s * .29, 0, .0075); bot.add(st); }
+  phone.userData.bot = bot;
+}
+// water beads on the glass (fixed spots, each shrinks as it dries)
+const BEADS = []; { const R = rng(7); const geo = new THREE.SphereGeometry(1, 20, 12);
+  const SPOTS = [[-.95, -1.9], [.85, -1.25], [-.6, -.55], [1.0, 2.35], [-1.0, 1.95], [.35, -2.45], [-.2, 2.6], [.95, .2]];
+  for (let i = 0; i < 46; i++) { const big = i < 8, m = new THREE.Mesh(geo, big ? M.waterBig : M.water), s = big ? .13 + .07 * R() : .025 + .035 * R();
+    if (big) { const gl = new THREE.Mesh(geo, M.glint); gl.position.set(-.38, .4, .75); gl.scale.setScalar(.2); m.add(gl); } m.position.set(big ? SPOTS[i][0] : (R() - .5) * (PW - .5), big ? SPOTS[i][1] : (R() - .5) * (PH - .6), PD / 2 + .006); m.scale.set(s, s * (1 + .3 * R()), s * .45); phone.add(m); BEADS.push({ m, s, k: 0.6 + .4 * R(), y0: m.position.y, run: big && R() < .5 ? .3 + .5 * R() : 0 }); } }
+function setBeads(t, dry, runT = 0) { BEADS.forEach((b, i) => { const k = clamp(1 - dry / (.55 + .45 * b.k)); /* every bead is gone by dry = 1 */ b.m.visible = k > .02; b.m.scale.set(b.s * k, b.s * k * 1.25, b.s * .45 * k); b.m.position.y = b.y0 - b.run * runT; }); }
+scene.add(phone);
+
+// ---------- shot props ----------
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(70, 120), M.wall); scene.add(wall);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M.floor); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+// rice: elongated grains (not discs), instanced
+const RICE_N = 90, riceGeo = new THREE.SphereGeometry(1, 14, 10), rice = new THREE.InstancedMesh(riceGeo, M.rice, RICE_N); rice.frustumCulled = false; scene.add(rice);
+const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x: (R() - .5) * 6.5, z: lerp(-2.2, .9, R()), t0: -4.2 + R() * 4.4, v: 1.0 + .7 * R(), sp: R() * 9, ax: R() * 6, s: .85 + .3 * R(), gust: .9 + .5 * R() }); }
+// air: thin streaks of light that run past the phone
+const AIR = []; { const R = rng(55); for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); scene.add(m); AIR.push({ m, y: (R() - .5) * 9, z: lerp(-1.5, 2.6, R()), sp: 1.5 + 1.1 * R(), off: R(), len: 3.0 + 3 * R(), th: .018 + .02 * R(), a: .25 + .35 * R() }); } }
+// starch dust and the lodged grain in the port (shot B)
+const lodged = new THREE.Mesh(riceGeo, new THREE.MeshPhysicalMaterial({ color: 0xfff8ec, roughness: .3, clearcoat: .6, clearcoatRoughness: .25, emissive: 0x7a7060, emissiveIntensity: .7, transparent: true, opacity: .93 })); scene.add(lodged);
+{ const notch = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xbfb39a, roughness: .7 })); notch.position.set(.92, .25, 0); notch.scale.set(.18, .3, .45); lodged.add(notch); }
+const DUST = []; { const R = rng(77); const mat = new THREE.SpriteMaterial({ map: glowTex, color: 0xfff6e6, transparent: true, opacity: .5, depthWrite: false, fog: false }); for (let i = 0; i < 40; i++) { const s = new THREE.Sprite(mat.clone()); scene.add(s); DUST.push({ s, a: R() * 6.28, r: .05 + .5 * R(), y: (R() - .3) * .5, sp: .3 + .6 * R(), sz: .012 + .02 * R() }); } }
+const portGlow = new THREE.Sprite(M.redGlow); scene.add(portGlow);
+// the palm (shot C): a palm pad and four fingers, soft skin, out of focus at the frame foot
+const hand = new THREE.Group(); hand.visible = false; { const pad = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), M.skin); pad.scale.set(2.3, .55, 1.8); hand.add(pad);
+  for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(new THREE.CapsuleGeometry(.34 - i * .03, 2.0 - i * .25, 6, 16), M.skin); f.rotation.z = Math.PI / 2; f.position.set(2.9 + .3 * (1 - i / 3) - i * .2, .06, -1.25 + i * .82); f.rotation.y = -.08 * (i - 1.5); hand.add(f); }
+  const th = new THREE.Mesh(new THREE.CapsuleGeometry(.4, 1.5, 6, 16), M.skin); th.position.set(-.6, .15, 2.05); th.rotation.set(Math.PI / 2, 0, .9); hand.add(th);
+  scene.add(hand); }
+// spray from the port at each tap (shot C)
+const SPRAY_N = 32, spray = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xf4f9ff, roughness: .01, clearcoat: 1, transparent: true, opacity: .92, emissive: 0xb4cde6, emissiveIntensity: .9, envMapIntensity: 3, depthWrite: false }), SPRAY_N); spray.frustumCulled = false; scene.add(spray);
+// the cable (shot D): a metal plug, a white overmould and the cable
+const plug = new THREE.Group(); { const shell = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(.33, .1, .05), { depth: .3, bevelEnabled: true, bevelThickness: .008, bevelSize: .006, bevelSegments: 2, curveSegments: 12 }), M.plug); shell.position.z = -.31; plug.add(shell);
+  const mouth = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(.29, .065, .032), 12), M.hole); mouth.position.z = -.32; mouth.rotation.y = Math.PI; plug.add(mouth);
+  const boot = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(.46, .2, .1), { depth: .62, bevelEnabled: true, bevelThickness: .05, bevelSize: .03, bevelSegments: 6, curveSegments: 18 }), M.boot); boot.position.z = .02; plug.add(boot);
+  const relief = new THREE.Mesh(new THREE.CylinderGeometry(.075, .1, .32, 20), M.boot); relief.rotation.x = Math.PI / 2; relief.position.z = .84; plug.add(relief);
+  const curve = new THREE.CatmullRomCurve3([V(0, 0, .95), V(0, -.02, 2.2), V(.3, -.12, 4), V(1.4, -.2, 7.5)]); plug.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 64, .062, 14, false), M.cable));
+  scene.add(plug); }
+
+const LIT = KIT.light(THREE, scene), keyL = LIT.key, rimL = LIT.rim, rim2L = LIT.rim2;
+
+// ---------- shot timing (from the voice) ----------
+const S = SC.map((s) => s.start);
+const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, C.charge + 1.12, TOTAL];   // F (k 5): the screen, from just after the snap   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
+const shotAt = (t) => { for (let k = B.length - 2; k >= 0; k--) if (t >= B[k]) return k; return 0; };
+const CUTS = [null, { kind: 'rack', blur: 16 }, { kind: 'rack', blur: 26 }, { kind: 'rack', blur: 22 }, { kind: 'rack', blur: 14 }, { kind: 'rack', blur: 18 }];   // rack dissolves, not push-throughs: a push mixes in about 3 frames (FLICKER, local 30 fps check)
+const cutAt = (t) => { for (let k = 1; k <= 5; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
+const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;
+const G = KIT.glide;
+const T_RQ = 0, T_NO = .36, GUST0 = .5, GUST1 = 1.5;          // first second: RICE? -> NO RICE, the gust of air blows the rice away
+const TAP1 = () => C.tap + .04, TAP2 = () => C.hand + .02;    // the two taps land on their words
+const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .05, PLUG = () => B[4] + 1.0;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
+
+// ---------- poses per shot ----------
+const _d = new THREE.Object3D();
+function hideAll() { rice.visible = false; lodged.visible = false; DUST.forEach((d) => d.s.visible = false); portGlow.visible = false; hand.visible = false; spray.visible = false; plug.visible = false; AIR.forEach((a) => a.m.visible = false); floor.visible = false; wall.visible = true; }
+function setAir(t, k, yc, zc, spread, dir = 1, tilt = 0) {   // k: strength 0..1
+  AIR.forEach((a, i) => { if (k <= .01) { a.m.visible = false; return; } const p = ((t * a.sp / 12 + a.off) % 1), x = lerp(-9, 9, p) * dir;
+    a.m.visible = true; a.m.position.set(x, yc + a.y * spread, zc + a.z); a.m.scale.set(a.len * (.6 + .6 * k), a.th, 1); a.m.rotation.set(tilt, 0, dir < 0 ? Math.PI : 0);
+    a.m.material.opacity = a.a * k * Math.sin(Math.PI * p); });
+}
+function poseA(t) {   // the hook
+  hideAll(); setMix(0, alertMinTex);
+  phone.position.set(0, 0, 0); phone.rotation.set(-.32, .22 + .05 * t, .06);
+  setBeads(t, 0, 0);
+  wall.position.set(0, 4, -14); wall.rotation.set(0, 0, 0);
+  rice.visible = true;
+  const g = smooth(prog(t, GUST0, GUST0 + .6));
+  RG.forEach((r, i) => { const tt = t - r.t0, fall = Math.max(0, tt); let y = 6.5 - .5 * r.v * fall * fall - .4 * fall, x = r.x, z = r.z;   // slow motion: a grain moves a few px a frame (Output QA FLICKER on render 1)
+    const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = .5 * r.gust * gt * gt + .32 * r.gust * gt;   // grains near the lens moved about 60 px a frame (FLICKER)   // the air takes them sideways and up
+    x += push * 1.0; y += push * .22;
+    const s = r.s * (tt < 0 ? 0 : 1);
+    _d.position.set(x, y, z); _d.rotation.set(r.ax + t * (.3 + .5 * g) + r.sp, r.sp * 2, r.ax); _d.scale.set(.17 * s, .058 * s, .058 * s); _d.updateMatrix(); rice.setMatrixAt(i, _d.matrix); });
+  rice.instanceMatrix.needsUpdate = true;
+  setAir(t, Math.sin(Math.PI * prog(t, GUST0 - .05, GUST1 + .8)) * 1.0, 0, 0, 1);
+}
+function poseB(t) {   // the proof: macro on the port
+  hideAll(); setMix(0);
+  phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, 0);   // lying on its back; the bottom edge faces the camera (+z)
+  setBeads(t, 1, 0);   // the macro looks along the edge: beads on the glass would read as blurred domes
+  wall.position.set(0, 2, -16); floor.visible = true; floor.position.y = -PD / 2 - .002;
+  const port = V(0, 0, PH / 2 + .002);
+  lodged.visible = true; const ins = eout(prog(t, B[1] - .3, B[1] + .6)); lodged.position.set(.05, .004, port.z + lerp(.5, .075, ins)); lodged.rotation.set(-.42, -.4, .15); lodged.scale.set(.032, .03, .11);
+  DUST.forEach((d, i) => { const a = d.a + t * d.sp, r = d.r * (.6 + .4 * Math.sin(t * .7 + i)); d.s.visible = true; d.s.position.set(Math.cos(a) * r * .9, d.y * .3 + .12 * Math.sin(t * d.sp + i), port.z + .12 + Math.abs(Math.sin(a)) * r * .6); d.s.scale.setScalar(d.sz); d.s.material.opacity = .45 * clamp(prog(t, B[1], B[1] + .5)); });
+  portGlow.visible = true; portGlow.position.set(0, 0, port.z + .02); portGlow.scale.set(.7, .35, 1); portGlow.material.opacity = (.35 + .45 * eout(prog(t, C.dmg - .1, C.dmg + .3))) * (.85 + .15 * Math.sin(t * 6));
+}
+const HAND_Y = -3.75, CX = .9;
+function tapDip(t) { const hit = (t0) => { const q = (t - t0 + .16) / .32; return q < 0 || q > 1 ? 0 : Math.sin(Math.PI * q); }; return Math.max(hit(TAP1()), hit(TAP2())); }
+function poseC(t) {   // the fix: port down, two taps on the palm
+  hideAll(); setMix(0);
+  const u = prog(t, B[2], B[3]), dip = tapDip(t), lift = lerp(.42, .3, u) + .04 * Math.sin(t * 2.2);
+  const y = HAND_Y + .55 + PH / 2 + lift * (1 - dip * .97);
+  phone.position.set(CX, y, 0); phone.rotation.set(.08 + .04 * Math.sin(t * 1.7), -.6 + .1 * Math.sin((t - B[2]) * 1.1), -.05 + .05 * dip);
+  setBeads(t, .25, .6 * prog(t, TAP1(), TAP2() + .5));
+  wall.position.set(0, 2, -14);
+  spray.visible = true; const portY = y - PH / 2;
+  for (let i = 0; i < SPRAY_N; i++) { const R = rng(900 + i), tt = i < SPRAY_N / 2 ? TAP1() : TAP2(), dt = t - tt - (i % 16) * .008;
+    if (dt < 0 || dt > .7) { _d.position.set(0, -99, 0); _d.scale.setScalar(.0001); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); continue; }
+    const vx = (R() < .5 ? -1 : 1) * (.5 + 1.9 * R()), vz = 1.6 + 2.6 * R(), vy = .5 + 1.5 * R(), s = (.06 + .026 * R()) * clamp(dt / .12) * (1 - prog(dt, .35, .8));
+    _d.position.set(CX + vx * dt, portY + vy * dt - 9 * dt * dt + .02, vz * dt); _d.scale.set(s, s * 1.2, s); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); }
+  spray.instanceMatrix.needsUpdate = true;
+}
+function poseD(t) {   // the wait: flat in moving air, count down, plug in
+  hideAll();
+  setMix(0);
+  phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, lerp(.1, .04, prog(t, B[3], B[4])));
+  setBeads(t, .25 + .75 * ease(prog(t, CNT0(), B[4] + .1)), 0);   // the beads dry while the 30 MIN ring sweeps
+  wall.position.set(0, 3, -18); floor.visible = false;   // the phone on ink in moving air (Output QA LOOK: a lit floor washed the frame out)
+  setAir(t, 1.0, .7, -.4, .35, 1, -.5);
+}
+function poseE(t) {   // the payoff: the plug clicks into the port, the screen turns to Charging, the camera rises to it
+  hideAll();
+  setMix(smooth(prog(t, PLUG() + .02, PLUG() + .42)));
+  phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, .04);
+  setBeads(t, 1, 0);
+  wall.position.set(0, 3, -18); floor.visible = false;   // ink behind the macro: a glancing floor reads as a pale wash
+  setAir(t, .45 * (1 - prog(t, PLUG(), PLUG() + 1.2)), .7, -.4, .35, 1, -.5);
+  const pin = smooth(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(.34, .02, pin));   // already in frame when E starts (render 1: it entered from off frame in two frames)
+}
+
+// ---------- camera per shot (every shot keeps moving; the phone is large and the top band stays empty for the word) ----------
+function shotCam(t, sh) {
+  const u = prog(t, B[sh], B[sh + 1]), k = G(u);
+  if (sh === 0) return { pos: V(lerp(-1.3, -.5, k), lerp(-1.2, -1.5, k), lerp(13.2, 11.6, k)), look: V(.05, lerp(1.95, 2.0, k), 0), fov: 30 };
+  if (sh === 1) { const pz = PH / 2; return { pos: V(lerp(.42, .2, k), lerp(.2, .16, k), pz + lerp(1.42, 1.2, k)), look: V(lerp(.08, .03, k), lerp(.06, .053, k), pz), fov: 30, ap: .006, focus: V(0, 0, pz) }; }
+  if (sh === 2) return { pos: V(lerp(-2.4, -1.8, k), lerp(-.7, -.9, k), lerp(14.0, 13.2, k)), look: V(lerp(-.17, -.1, k), lerp(-1.5, -1.57, k), 0), fov: 30 };
+  if (sh === 3) { const kk = G(prog(t, B[3], B[4]), .45);
+    return { pos: V(lerp(3.4, 2.7, kk), lerp(5.0, 4.6, kk), lerp(11.2, 10.3, kk)), look: V(lerp(.1, .05, kk), lerp(1.15, 1.05, kk), lerp(2.3, 2.45, kk)), fov: 30 }; }
+  const pz = PH / 2;
+  if (sh === 5) { const kh = G(prog(t, B[5], TOTAL), .4); return { pos: V(lerp(.25, 0, kh), lerp(11.3, 10.7, kh), lerp(.75, .5, kh)), look: V(.15, 0, lerp(-.75, -.8, kh)), fov: 30 }; }
+  const km = G(prog(t, B[4], B[5] + .4));
+  const mac = { pos: V(lerp(2.75, 2.45, km), lerp(.78, .7, km), pz + lerp(1.05, .95, km)), look: V(lerp(.25, .3, km), lerp(.06, .08, km), pz + .22) };
+  return { pos: mac.pos, look: mac.look, fov: 30 };
+}
+const SHAKES = () => [];   // no jolts: a shake at 83 rad/s flips every 1-2 frames at 30 fps (Output QA FLICKER, render 1)
+const pushTarget = (k) => k === 1 ? V(0, -PH / 2 * Math.cos(.32), PH / 2 * Math.sin(.32) + .2) : k === 4 ? V(0, 0, PH / 2) : V(0, 0, 0);
+function cutMod(t, k, side) { const d = KIT.DUR[CUTS[k].kind], u = (t - (B[k] - d / 2)) / d; return { ...KIT.cut(CUTS[k].kind, clamp(u), CUTS[k])[side], k, side }; }
+function camAt(t, sh, mod) {
+  const c = shotCam(t, sh), pos = c.pos.clone(), look = c.look.clone(); let yaw = 0;
+  if (mod) {
+    if (mod.dolly > 0) { const tg = pushTarget(mod.k); pos.lerp(tg, mod.dolly * .85); look.lerp(tg, mod.dolly * .6); }
+    if (mod.dolly < 0) pos.add(pos.clone().sub(look).multiplyScalar(-mod.dolly));
+    if (mod.truck) { const dx = mod.truck * pos.distanceTo(look) * .12; pos.x += dx; look.x += dx; }
+    yaw = mod.yaw || 0;
+  }
+  const sk = SHAKES().reduce((acc, [t0, amp]) => { const d = t - t0; if (d < 0 || d > .6) return acc; const e = amp * Math.exp(-d * 9); return acc.add(V(Math.sin(d * 83) * e, Math.cos(d * 67) * e, 0)); }, V(0, 0, 0));
+  return { ...c, pos: pos.add(sk), look: look.add(sk.clone().multiplyScalar(.5)), yaw, sh };
+}
+const FOG = new THREE.FogExp2(0x07080c, .012), BFOG = new THREE.FogExp2(0x07080c, .07);
+function pose(cm, c) { cm.fov = c.fov; cm.updateProjectionMatrix(); cm.position.copy(c.pos); cm.lookAt(c.look); if (c.yaw) cm.rotateY(c.yaw); cm.updateMatrixWorld(true); }
+function apply(t, sh = shotAt(t), mod = null) {
+  const c = camAt(t, sh, mod);
+  scene.fog = sh === 1 ? BFOG : FOG;
+  keyL.intensity = sh === 1 ? 1.3 : sh === 2 ? 1.6 : sh >= 4 ? 1.5 : 2.6; rimL.intensity = sh >= 4 ? 2.0 : sh === 3 ? 2.4 : 3.0; rim2L.intensity = sh === 2 ? 2.0 : sh >= 4 ? .5 : 1.5;
+  M.wall.color.setScalar(sh === 1 ? .4 : sh >= 4 ? .3 : sh === 3 ? .4 : .78); M.floor.envMapIntensity = sh >= 3 ? .15 : 1; M.floor.clearcoat = sh >= 4 ? 0 : sh === 3 ? .25 : .7; M.floor.roughness = sh >= 4 ? .6 : sh === 3 ? .4 : .22;
+  M.screen.envMapIntensity = sh >= 3 ? .12 : .7; M.screen.clearcoat = sh >= 3 ? .3 : 1; M.screen.emissiveIntensity = sh === 5 ? .7 : .95;   // Output QA LOOK: a lit floor and a glossy screen read as a washed-out background   // the macro's wall darker; D and E 30 % dimmer than the hook
+  if (sh === 0) poseA(t); if (sh === 1) poseB(t); if (sh === 2) poseC(t); if (sh === 3) poseD(t); if (sh >= 4) poseE(t);
+  wall.lookAt(c.pos);
+  scene.updateMatrixWorld(true);
+  pose(cam, c);
+  return c;
+}
+
+// ---------- type: one bold word or number at a time (2D, screen space, the empty top band) ----------
+let BOXES = []; window.__boxes = () => BOXES;
+const big = (text, kind, color, t, t0, t1, opt = {}) => { const bx = KIT.word(o, text, kind, t, t0, t1, { color, ...opt }); if (bx) BOXES.push(bx); };
+function strike(t, t0, x0, x1, y) { const u = eout(prog(t, t0, t0 + .22)); if (u <= 0) return; o.save(); o.strokeStyle = REDC; o.lineWidth = 18; o.lineCap = 'round'; o.shadowColor = 'rgba(255,74,74,.6)'; o.shadowBlur = 30; o.beginPath(); o.moveTo(x0, y); o.lineTo(lerp(x0, x1, u), y - 26 * u); o.stroke(); o.restore(); }
+function quoteCard(t) {   // Apple's own sentence (support.apple.com/102643), the proof by 3 s
+  const t0 = C.apple - .15, a = eout(prog(t, t0, t0 + .4)) * (1 - prog(t, wEnd(2) - .15, wEnd(2))); if (a <= 0) return;
+  const y = 250 + 26 * (1 - eout(prog(t, t0, t0 + .45)));
+  o.save(); o.globalAlpha = a;
+  o.fillStyle = 'rgba(18,22,30,.86)'; rr(o, 72, y + 4, 880, 326, 34); o.fill(); o.strokeStyle = 'rgba(255,255,255,.14)'; o.lineWidth = 2; o.stroke();
+  o.fillStyle = 'rgba(244,246,248,.6)'; o.font = `600 32px ${FONT}`; o.textAlign = 'left'; o.fillText('support.apple.com', 118, y + 70);
+  o.fillStyle = WHITE; o.font = `800 64px ${FONT}`; o.fillText('“Don’t put your', 118, y + 160); o.fillText('iPhone in a bag of', 118, y + 236);
+  const wR = o.measureText('rice.”').width; o.fillStyle = REDC; o.fillText('rice.”', 118, y + 312);
+  o.restore(); BOXES.push(['quote', 72, 952, y + 4, y + 330]);
+}
+function waitRing(t) {   // "30 MIN" slams on "thirty" and holds; a ring beside it sweeps once while the beads dry (time passing, no counter that parks on 0)
+  const t0 = C.thirty - .1, t1 = B[4] - .02; if (t < t0 - .05 || t > t1) return;   // held until the dissolve into E, fading only inside it
+  big('30 MIN', 'rise', WHITE, t, t0, t1, { size: 190, x: 600, y: 540, fade: .2, glow: 'rgba(244,246,248,.3)' });
+  const a = eout(prog(t, t0, t0 + .25)) * (1 - prog(t, t1 - .16, t1)), sw = ease(prog(t, t0 + .12, B[4] - .1)), cx = 168, cy = 474, r = 92;
+  o.save(); o.globalAlpha = a; o.lineCap = 'round';
+  o.strokeStyle = 'rgba(244,246,248,.18)'; o.lineWidth = 16; o.beginPath(); o.arc(cx, cy, r, 0, Math.PI * 2); o.stroke();
+  o.strokeStyle = WHITE; o.shadowColor = 'rgba(244,246,248,.45)'; o.shadowBlur = 24; o.beginPath(); o.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.002, sw)); o.stroke();
+  const ha = -Math.PI / 2 + Math.PI * 2 * sw; o.shadowBlur = 0; o.lineWidth = 9; o.beginPath(); o.moveTo(cx, cy); o.lineTo(cx + Math.cos(ha) * (r - 34), cy + Math.sin(ha) * (r - 34)); o.stroke();
+  o.fillStyle = WHITE; o.beginPath(); o.arc(cx, cy, 9, 0, 7); o.fill(); o.restore();
+  if (a > .3) BOXES.push(['ring', cx - r - 8, cx + r + 8, cy - r - 8, cy + r + 8]);
+}
+function typeLayer(t) {
+  BOXES = [];
+  const sh = shotAt(t);
+  if (sh === 0) {
+    if (t < T_NO) big('RICE?', 'stamp', WHITE, t, T_RQ, T_NO + .02, { size: 230, y: 520, fade: .08 });
+    else { big('NO RICE', 'stamp', REDC, t, T_NO, wEnd(1), { size: 200, y: 520, fade: .22, glow: 'rgba(255,74,74,.5)' }); }
+  }
+  if (sh === 1) quoteCard(t);
+  if (sh === 2) { big('TAP', 'slam', WHITE, t, TAP1() - .1, wEnd(3), { size: 140, y: 470, x: 215, fade: .2 });
+    big('TAP', 'slam', WHITE, t, TAP2() - .1, wEnd(3), { size: 140, y: 620, x: 215, fade: .2 }); }
+  if (sh === 3) waitRing(t);
+}
+
+// ---------- captions (stable phrases, bottom third; gold) ----------
+const CHUNKS = []; SC.forEach((s, si) => { let cur = []; s.words.forEach((w, i) => { cur.push(w); const nx = s.words[i + 1], len = cur.map((x) => x.w).join(' ').length + (nx ? nx.w.length + 1 : 0);
+    if (/[.,?!]$/.test(w.w) || (cur.length >= 6 && !(nx && /[.,?!]$/.test(nx.w))) || (len > 28 && !(nx && /[.,?!]$/.test(nx.w))) || i === s.words.length - 1) { CHUNKS.push({ si, words: cur }); cur = []; } }); });
+CHUNKS.forEach((c, i) => { c.t0 = c.words[0].t0; const nx = CHUNKS[i + 1]; c.t1 = nx && nx.si === c.si ? nx.words[0].t0 - .03 : c.words[c.words.length - 1].t1 + .35; });
+window.CHUNKS = CHUNKS;
+const capEl = document.getElementById('caps'); let capIdx = -2;
+function captions(t) {
+  const ci = CHUNKS.findIndex((c) => t >= c.t0 - .05 && t < c.t1);
+  if (ci !== capIdx) { capIdx = ci; capEl.textContent = ci < 0 ? '' : CHUNKS[ci].words.map((w) => w.w).join(' '); }
+  if (ci >= 0) { const p = eout(prog(t, CHUNKS[ci].t0 - .05, CHUNKS[ci].t0 + .15)); capEl.style.opacity = clamp(p * 1.5); capEl.style.transform = `translateY(${(1 - p) * 10}px)`; }
+}
+
+// ---------- the hero's box (Output QA HERO): the phone projected ----------
+let SUBJ = null; window.__subject = () => SUBJ;
+function subjectBox() {
+  const bx = new THREE.Box3().setFromObject(phone); let l = 1e9, r = -1e9, tp = 1e9, b = -1e9;
+  for (const x of [bx.min.x, bx.max.x]) for (const y of [bx.min.y, bx.max.y]) for (const z of [bx.min.z, bx.max.z]) { const p = V(x, y, z).project(cam); if (p.z > 1) continue; const sx = (p.x + 1) / 2 * W, sy = (1 - p.y) / 2 * H; l = Math.min(l, sx); r = Math.max(r, sx); tp = Math.min(tp, sy); b = Math.max(b, sy); }
+  SUBJ = [clamp(l, 0, W), clamp(tp, 0, H), clamp(r, 0, W), clamp(b, 0, H)];
+}
+
+// ---------- foreground grains (shot A): a few big, out-of-focus grains close to the lens, falling, then blown away with the gust ----------
+const FG = [[90, -560, 150, .2, 1], [960, -420, 170, .9, .9], [170, -920, 120, 2.1, 1.2], [1000, -860, 140, 1.4, 1.1], [60, 600, 130, .6, .95], [1010, 400, 160, 2.6, 1.05], [140, -200, 110, 1.1, 1.2], [930, -80, 125, 3.0, 1.0]];
+function fgRice(t) {
+  if (shotAt(t) !== 0) return; const g = Math.max(0, t - GUST0);
+  o.save(); o.filter = 'blur(10px)';
+  const at = (x0, y0, sp, tt) => { const gg = Math.max(0, tt - GUST0); return [x0 + 160 * gg, y0 + 300 * sp * tt]; };   // slow drift (FLICKER); they fade out with the gust instead of flying
+  FG.forEach(([x0, y0, len, rot, sp]) => { for (let j = 0; j < 5; j++) { const tt = t + (j / 4 - .5) / 30, [x, y] = at(x0, y0 + 500, sp, tt); if (y > 2100 || x > 1300 || y < -200) continue;
+    o.save(); o.translate(x, y); o.rotate(rot + tt * .6 * sp); o.globalAlpha = .78 / 5 * 1.6 * (1 - smooth(prog(t, GUST0, GUST0 + .9)));
+    const gr = o.createLinearGradient(-len / 2, 0, len / 2, 0); gr.addColorStop(0, 'rgba(236,230,214,.9)'); gr.addColorStop(.5, 'rgba(255,252,244,1)'); gr.addColorStop(1, 'rgba(214,206,188,.9)');
+    o.fillStyle = gr; o.beginPath(); o.ellipse(0, 0, len / 2, len * .18, 0, 0, Math.PI * 2); o.fill(); o.restore(); } });
+  o.restore(); o.filter = 'none';
+}
+
+// ---------- frame (gold) ----------
+function post() {
+  const vg = o.createRadialGradient(540, 980, 560, 540, 980, 1340); vg.addColorStop(0, 'rgba(7,8,12,0)'); vg.addColorStop(1, 'rgba(7,8,12,.5)'); o.fillStyle = vg; o.fillRect(0, 0, W, H);
+  const bf = o.createLinearGradient(0, 1300, 0, 1920); bf.addColorStop(0, 'rgba(7,8,12,0)'); bf.addColorStop(.22, 'rgba(7,8,12,.55)'); bf.addColorStop(.5, 'rgba(7,8,12,.72)'); bf.addColorStop(.93, 'rgba(7,8,12,.95)'); bf.addColorStop(1, 'rgba(7,8,12,1)'); o.fillStyle = bf; o.fillRect(0, 1300, W, 620);
+  const tf = o.createLinearGradient(0, 200, 0, 0); tf.addColorStop(0, 'rgba(7,8,12,0)'); tf.addColorStop(1, 'rgba(7,8,12,.6)'); o.fillStyle = tf; o.fillRect(0, 0, W, 200);
+}
+const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d'); };
+const ACC = [mk(), mk()], TMP = mk(), SMR = mk(), cam2 = new THREE.PerspectiveCamera(30, W / H, 0.02, 400), SHUT = 1 / 50;
+const scr2 = (p) => { p.project(cam2); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+function refs(cHere, cThere) {
+  pose(cam2, cHere); const up = new THREE.Vector3().setFromMatrixColumn(cam2.matrixWorld, 1), P1 = cHere.look.clone(), P2 = P1.clone().add(up.multiplyScalar(cHere.pos.distanceTo(cHere.look) * .2));
+  const a = [...scr2(P1.clone()), ...scr2(P2.clone())]; pose(cam2, cThere); return [a, [...scr2(P1.clone()), ...scr2(P2.clone())]];
+}
+const busy = (t, sh) => (sh === 0 && t < GUST1 + .5) || (sh === 4 && t > PLUG0() - .05 && t < PLUG() + .1) || (sh === 2 && (Math.abs(t - TAP1()) < .35 || Math.abs(t - TAP2()) < .35));
+function accumulate(ctx, t, sh, side, k) {
+  const modAt = (ts) => side ? cutMod(ts, k, side) : null, at = (ts) => camAt(ts, sh, modAt(ts));
+  const [a0, b0] = refs(at(t - SHUT / 2), at(t + SHUT / 2)), la = Math.hypot(a0[2] - a0[0], a0[3] - a0[1]) || 1;
+  const px = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]) + Math.abs(Math.hypot(b0[2] - b0[0], b0[3] - b0[1]) / la - 1) * 1100;
+  const c0 = at(t), K = Math.max(2, Math.round(Math.max(KIT.plan(px, c0.ap > 0, busy(t, sh)), busy(t, sh) ? (sh === 0 ? 14 : 10) : 0) * Q));   // parts flying: 10 time samples, so a grain or a drop is a streak, not a pop
+  for (let i = 0; i < K; i++) { const ts = clamp(t + SHUT * ((i + .5) / K - .5), 0, TOTAL), c = apply(ts, sh, modAt(ts)), [jx, jy] = KIT.jitter(i);
+    if (c.ap > 0) { const r = c.ap * Math.sqrt((i + .5) / K), th = i * 2.39996, rx = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), uy = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      const fw = new THREE.Vector3(); cam.getWorldDirection(fw); const dl = c.look.clone().sub(cam.position).dot(fw), df = Math.max(.3, c.focus.clone().sub(cam.position).dot(fw));
+      const dd = rx.multiplyScalar(Math.cos(th) * r).add(uy.multiplyScalar(Math.sin(th) * r)); cam.position.add(dd); cam.lookAt(c.look.clone().add(dd.multiplyScalar(1 - dl / df))); }
+    cam.setViewOffset(W, H, jx * .9, jy * .9, W, H); gl.render(scene, cam); cam.clearViewOffset();
+    TMP.globalAlpha = 1; TMP.drawImage(gl.domElement, 0, 0, W, H);
+    const [a, b] = refs(c, at(ts + SHUT / K)); ctx.globalAlpha = 1 / (i + 1);
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.abs(Math.hypot(b[2] - b[0], b[3] - b[1]) / (Math.hypot(a[2] - a[0], a[3] - a[1]) || 1) - 1) * 1100 < 1.5) ctx.drawImage(TMP.canvas, 0, 0);
+    else { SMR.globalAlpha = 1; SMR.fillStyle = '#07080c'; SMR.fillRect(0, 0, W, H); KIT.smear(SMR, TMP.canvas, a, b, W, H); ctx.drawImage(SMR.canvas, 0, 0); } }
+  ctx.globalAlpha = 1;
+}
+window.render = (t) => {
+  t = clamp(t, 0, TOTAL);
+  const cu = cutAt(t), st = cu && KIT.cut(cu.kind, cu.u, cu);
+  o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.filter = 'none'; o.fillStyle = '#07080c'; o.fillRect(0, 0, W, H);
+  if (!cu) { accumulate(ACC[0], t, shotAt(t), null, 0); o.drawImage(ACC[0].canvas, 0, 0); }
+  else {
+    const needA = st.wipe != null || st.mix < 1, needB = st.wipe != null || st.mix > 0;
+    if (needA) accumulate(ACC[0], t, cu.k - 1, 'out', cu.k); if (needB) accumulate(ACC[1], t, cu.k, 'in', cu.k);
+    KIT.compose(o, ACC[0].canvas, ACC[1].canvas, st, W, H, { color: cu.color, fy: .5 });
+  }
+  o.globalAlpha = 1; apply(t, shotAt(t), cu ? cutMod(t, cu.k, t >= B[cu.k] ? 'in' : 'out') : null); subjectBox();
+  fgRice(t); post(); typeLayer(t); captions(t);
+};
+window.TRANSITIONS = [...[1, 2, 3, 4, 5].map((k) => { const d = KIT.DUR[CUTS[k].kind]; return [+(B[k] - d / 2 - .1).toFixed(2), +(B[k] + d / 2 + .15).toFixed(2), 'camera']; }), ...SHAKES().map(([t0]) => [+(t0 - .1).toFixed(2), +(t0 + .5).toFixed(2), 'jolt'])];
+window.HOLDS = [[+(TOTAL - 1.2).toFixed(2), +TOTAL.toFixed(2)]];
+window.seek = window.render;
+window.DUR = TOTAL;
+window.render(0);
+})();
+</script>
+</body></html>

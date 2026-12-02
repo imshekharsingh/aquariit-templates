@@ -1,0 +1,288 @@
+{
+ "slug": "same-phone",
+ "engine": "kit",
+ "scene": "techkit/scenes/same-phone.html",
+ "topic": "Same phone? 40% more: Counterpoint (11 Nov 2026) says the Redmi A7 launched 40% dearer than the Redmi A5 with almost identical hardware; memory is now 54% of a low-end phone's parts cost (from 20%)",
+ "format": "xray",
+ "audience": "global",
+ "gadget": "phone",
+ "device": "phone",
+ "voice": "af_heart",
+ "speed": 1,
+ "max_speed": 1,
+ "gap": 0.25,
+ "max_end": 20.0,
+ "lines": [
+  {
+   "text": "This new phone costs forty percent more than last year's.",
+   "beat": "question",
+   "source": 0
+  },
+  {
+   "text": "The hardware is almost the same.",
+   "beat": "problem",
+   "source": 0
+  },
+  {
+   "text": "Why? Memory is now 54% of a cheap phone's parts, up from 20.",
+   "beat": "fix",
+   "source": 0
+  },
+  {
+   "text": "AI servers buy it first.",
+   "beat": "step",
+   "source": 0
+  },
+  {
+   "text": "If the specs match, buy the cheaper one.",
+   "beat": "takeaway",
+   "source": 1
+  }
+ ],
+ "cues": {
+  "same0": [
+   0,
+   "new"
+  ],
+  "forty": [
+   0,
+   "forty"
+  ],
+  "more": [
+   0,
+   "more"
+  ],
+  "almost": [
+   1,
+   "the"
+  ],
+  "hardware": [
+   1,
+   "hardware"
+  ],
+  "why": [
+   2,
+   "why"
+  ],
+  "memory2": [
+   2,
+   "memory"
+  ],
+  "fiftyfour": [
+   2,
+   "54"
+  ],
+  "parts": [
+   2,
+   "parts"
+  ],
+  "twenty": [
+   2,
+   "20"
+  ],
+  "ai": [
+   3,
+   "ai"
+  ],
+  "first": [
+   3,
+   "first"
+  ],
+  "last": [
+   4,
+   "match"
+  ],
+  "samespecs": [
+   4,
+   "if"
+  ],
+  "specs": [
+   4,
+   "specs"
+  ],
+  "buy": [
+   4,
+   "buy"
+  ],
+  "cheaper": [
+   4,
+   "cheaper"
+  ],
+  "final": [
+   4,
+   "one"
+  ]
+ },
+ "sfx": [
+  [
+   "start",
+   "impact",
+   0.5,
+   0,
+   {
+    "at": 0.05
+   }
+  ],
+  [
+   "forty",
+   "thud",
+   0.5,
+   0
+  ],
+  [
+   "more",
+   "pop",
+   0.45,
+   0.2
+  ],
+  [
+   "almost",
+   "whoosh",
+   0.35,
+   0
+  ],
+  [
+   "hardware",
+   "tick",
+   0.4,
+   0.2
+  ],
+  [
+   "why",
+   "whoosh",
+   0.4,
+   0
+  ],
+  [
+   "memory2",
+   "blip",
+   0.4,
+   0.2,
+   {
+    "f": 500,
+    "f2": 900
+   }
+  ],
+  [
+   "fiftyfour",
+   "impact",
+   0.55,
+   0
+  ],
+  [
+   "ai",
+   "impact",
+   0.55,
+   0
+  ],
+  [
+   "first",
+   "zaps",
+   0.25,
+   0
+  ],
+  [
+   "samespecs",
+   "tick",
+   0.4,
+   0
+  ],
+  [
+   "specs",
+   "pop",
+   0.45,
+   0.2
+  ],
+  [
+   "buy",
+   "whoosh",
+   0.35,
+   0
+  ],
+  [
+   "cheaper",
+   "chime",
+   0.35,
+   0,
+   {
+    "notes": [
+     "E5",
+     "B5"
+    ]
+   }
+  ],
+  [
+   "final",
+   "riser_end",
+   0.2,
+   0
+  ],
+  [
+   "final",
+   "impact",
+   0.5,
+   0
+  ],
+  [
+   "twenty",
+   "tick",
+   0.35,
+   -0.2
+  ]
+ ],
+ "cutsound": {
+  "payoff": "cheaper",
+  "rise": 1.8
+ },
+ "post": {
+  "title": "Same phone? 40% more",
+  "caption": "Same phone? 40% MORE 📈📱\n\nCounterpoint Research (11 Nov 2026): the Xiaomi Redmi A7 launched 40% more expensive than the Redmi A5, despite almost identical hardware.\n\nWhy? In a low-end phone, memory is now 54% of the parts cost (bill of materials), up from 20% in Q3 2025. AI data centres are buying the newest memory first, and phone retail prices are up about 20% worldwide in 2026.\n\nBefore you buy: compare the new model with last year's. Same RAM, storage, chip and camera? Buy the cheaper one.\n\nSource: Counterpoint Research, \"Memory Price Crisis: Greatest Ever Threat to Smartphone Affordability\" (11 Nov 2026). Brands and model names are used only to identify the products; no endorsement.\n\nFollow @techin20sec for the tech news that hits your wallet.",
+  "keywords": [
+   "phone prices",
+   "memory shortage",
+   "budget phone",
+   "Redmi",
+   "RAM",
+   "buying guide"
+  ],
+  "hashtags": [
+   "#smartphone",
+   "#technews",
+   "#phoneprices",
+   "#budgetphone",
+   "#ram",
+   "#ai",
+   "#buyingguide",
+   "#xiaomi"
+  ],
+  "sources": [
+   {
+    "url": "https://counterpointresearch.com/en/reports/memory-price-crisis-great-threat-to-affordability",
+    "note": "Redmi A7 40% more expensive than Redmi A5 at launch despite almost identical hardware; memory 54% of low-end BoM, up from 20% in Q3 2025; retail ASPs +20% in 2026 (published 11 Nov 2026)"
+   },
+   {
+    "url": "https://9to5google.com/2026/07/07/android-phones-downgrades-cheap-devices-ramageddon/",
+    "note": "Omdia: brands reuse last-gen chips and downgrade parts; buying last year's hardware is more attractive than ever"
+   }
+  ]
+ },
+ "qa": {
+  "sync": [
+   "+40%",
+   "54%",
+   "AI FIRST"
+  ],
+  "edges_ok": [],
+  "textclear_ok": []
+ },
+ "say": {
+  "54%": "fifty four percent",
+  "20": "twenty"
+ },
+ "fps": 30,
+ "experiment": {
+  "id": "tech-lab-test",
+  "change": "E33 (rule A8), rebuild 2 after the owner dropped wet-phone: news that hits your wallet told as a story with a why (the gold ai-memory formula), twin real models with the price gap readable at frame 0, six different worlds (store plinth, x-ray scan, board macro, AI hall, spec cards, plinth payoff); first-second checklist A7",
+  "vs": "median"
+ }
+}

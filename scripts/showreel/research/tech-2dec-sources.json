@@ -1,0 +1,15 @@
+{
+ "note": "Tech topic research, Wed 2 Dec 2026: primary sources fetched by the Sources workflow (the session network blocks these hosts).",
+ "sources": [
+  {"url": "https://counterpointresearch.com/en/reports/memory-price-crisis-great-threat-to-affordability", "note": "memory share of a low-end phone's bill of materials (54%, from 20%)"},
+  {"url": "https://counterpointresearch.com/en/insights/us-smartphone-shipments-fell-9-percent-yoy-as-memory-costs-squeeze-android", "note": "Q3 2026 US shipments, memory costs squeeze Android"},
+  {"url": "https://www.digitimes.com/news/a20261116PD232/budget-bom-materials-demand-data.html", "note": "memory over half of budget phone BOM, 3Q26"},
+  {"url": "https://idc.com/resource-center/blog/smartphone-shipments-set-for-record-16-7-drop-in-2026-as-the-memory-crisis-hits-full-force", "note": "2026 ASP $581, up 27.6%"},
+  {"url": "https://www.trendforce.com/research/download/RP261118TU", "note": "NAND contract gains fading, brands trimming storage specs"},
+  {"url": "https://www.trendforce.com/presscenter/news/20260310-12959.html", "note": "notebook retail prices up nearly 40%"},
+  {"url": "https://www.tomshardware.com/phones/budget-smartphone-market-collapses-under-the-weight-of-memory-shortages-sales-expected-to-drop-22-percent-memory-alone-now-comprises-up-to-64-percent-of-the-total-cost-of-lower-tier-smartphones", "note": "Omdia: memory up to 64% of sub-$99 phone cost"},
+  {"url": "https://www.notebookcheck.net/Budget-smartphones-slowly-disappear-in-the-US-as-memory-crisis-deepens.1369648.0.html", "note": "sub-$100 US sales down 64% (Counterpoint)"},
+  {"url": "https://9to5google.com/2026/07/07/android-phones-downgrades-cheap-devices-ramageddon/", "note": "Android spec downgrades on cheap devices"},
+  {"url": "https://www.androidheadlines.com/2026/09/apple-raises-iphone-prices-memory-shortage.html", "note": "Apple +$100 on older iPhones"}
+ ]
+}

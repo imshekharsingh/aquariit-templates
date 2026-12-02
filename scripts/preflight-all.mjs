@@ -32,6 +32,10 @@ const run = (cmd, args, o = {}) => new Promise((ok) => { const p = spawn(cmd, ar
 const fails = [];   // { check, time, what }
 const fail = (check, time, what) => fails.push({ check, time, what });
 const dur = kind === 'kit' ? null : kind === 'pil' ? +(cfg.dur || 20) : +cfg.dur;
+// LENGTH (owner, 1 Dec 2026): 15-19 s reels reached 1,000+, 20-30 s reels stopped at about 125 on all three channels; nothing over 18 s.
+// a reel's config may carry "max_len" (owner, 2 Dec 2026: full sentences matter more than length, up to 20 s; showreel-57-inputzoom); every other reel keeps 18 s
+const maxLen = Math.min(20, +cfg.max_len || 18);
+if (dur && dur > maxLen) fail('LENGTH', dur, `the reel is ${dur} s; the limit is ${maxLen} s (aim 15-18 s): cut words, not pace`);
 
 // ---- 1 + 2: preview, then Output QA on it ----
 const previewAndQa = async () => {

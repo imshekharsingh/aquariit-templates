@@ -301,3 +301,25 @@ jobs:
           [ -s oqa-fails.txt ] && head -8 oqa-fails.txt | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Output QA::$l"; done   # the app's journey shows these reasons
           bash scripts/qa/notify.sh "$NAME" oqa-fails.txt
           exit $rc
+      - name: LAB lines (report only, 2 Dec 2026)
+        # the reference lab on the final MP4: LAB lines in this log, the summary and the "lab" artifact; never fails the run and never changes NOT READY
+        if: always() && inputs.seconds == ''
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash scripts/qa/lab-step.sh "out/$NAME.mp4" "$NAME" lab-out
+      - name: Owner checks (N5, N7, N14)
+        # owner, 2 Dec 2026: the OWNERCHECK lines of the lab decide; a FAIL is NOT READY (N7 and N14 on web at once, N5 after 3 web reels)
+        if: always() && inputs.seconds == ''
+        run: |
+          if [ -f lab-out/lab-lines.txt ] && grep -q '^OWNERCHECK N[0-9]* FAIL' lab-out/lab-lines.txt; then grep '^OWNERCHECK' lab-out/lab-lines.txt; echo "OWNER CHECK FAIL: fix the reel (design/owner-inputs-web.md)"; exit 1; fi
+      - name: LAB lines artifact
+        if: always() && inputs.seconds == ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab
+          path: lab-out
+          retention-days: 7

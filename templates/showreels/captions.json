@@ -3656,5 +3656,321 @@
    "R-ref 28 Nov: 18",
    "Lab v3 29 Nov: keyword jump"
   ]
+ },
+ "showreel-55-glide": {
+  "postOn": "2026-12-01",
+  "postAt": "19:00",
+  "caption": "Why does your gradient jump instead of glide? 👆 A CSS variable is just text until you register it, so the browser can't blend it between two values: it snaps.\n\nThe fix is one @property rule:\n\n@property --c {\n  syntax: \"<color>\";\n  inherits: false;\n  initial-value: #ffb347;\n}\n\nNow a transition on --c glides. Use \"<angle>\" and a gradient's angle turns, \"<percentage>\" and a colour stop slides.\n\nChrome 85, Safari 16.4, Firefox 128 (MDN).\n\n💾 Save this for your next gradient button, and send it to the friend whose hover effect still jumps.",
+  "keywords": [
+   "css @property",
+   "animate gradient css",
+   "css gradient transition",
+   "css houdini",
+   "css variables animation",
+   "gradient button hover",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdevelopment",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a reference-first live-transformation reel (reference 23 format, a new topic type): one phone page of four gradient buttons that SNAP between two colourways because the gradient variable is plain text, then @property { syntax: \"<color>\"; inherits: false; initial-value } registers it and the same buttons GLIDE; retyped to <angle> (story rings turn) and <percentage> (storage bars slide); JUMPS 4 to 0, GLIDES 4",
+  "about": "1 Dec (owner: one web reel today, built on this account): a topic never posted (registered custom properties, @property; the earlier gradient reel 41 was about colour interpolation, not animation), on the reference-23 grammar the 30 Nov accent reel used, with a new demo, new accent (lavender) and the calm mixer; the owner posts at 19:00 IST.",
+  "aiLabel": false,
+  "refs": [
+   "R-ref 23 Nov"
+  ],
+  "experiment": {
+   "id": "web-property-glide",
+   "change": "a NEW TOPIC TYPE inside the reference-23 live-transformation format: a variable that is only text (the gradient snaps) fixed by registering it, three examples (colour, angle, percentage), against accent-color (1,129 reach) and the layout fixes",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 14.4,
+   "wordsPerS": 2.5,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one phone page of live gradients",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
+ },
+ "showreel-tech-wet-rice": {
+  "channel": "tech",
+  "postOn": "2099-01-01",
+  "postAt": "14:00",
+  "format": "quickmyth",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "Question-and-verdict, a myth overturned by the maker: wet iPhone, skip the rice (Apple Support, liquid-detection alert page, re-read 2 Dec 2026). 16 s, 4 shots, one voice line a shot, one fix. Frame 0 is the verdict: a wet phone sinking toward a bowl of rice under a red NO beside the same phone dry in moving air under DRY. Then rice grains drift into the connector (DAMAGE), a tap on the hand with the connector down (the water falls out), the phone left in moving air while a dial fills for 30 minutes and the screen turns to Dry. Dark look, one accent (red).",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8): question-and-verdict real-product format (A6), first-second checklist (A7): the red NO beside DRY on frame 0, 4 shots, one voice line a shot, 15-18 s, one fix; lab: nothing in the first second but the verdict, the proof by 3 s",
+   "vs": "median"
+  },
+  "caption": "Wet iPhone? Skip the rice 🍚🚫\n\nApple's support page is clear: don't put your iPhone in a bag of rice, because small particles of rice could damage it.\n\nWhat Apple says to do instead: tap your iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow. After at least 30 minutes, try charging. If the alert comes back, there is still liquid in the connector: keep it in the airflow for up to a day (it can take up to 24 hours to dry). And don't use heat or compressed air.\n\nSource: Apple Support, \"If you see a liquid-detection alert on your iPhone\" (covers iPhone XS, XS Max, XR and later). Read 2 Dec 2026.\n\nDid you ever try the rice trick? 👇 Send this to a friend who just dropped their phone in water.",
+  "keywords": [
+   "wet iphone",
+   "iphone in rice",
+   "water damaged iphone",
+   "liquid detected iphone",
+   "dry a wet phone",
+   "iphone liquid detection alert",
+   "phone fell in water"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#techtips",
+   "#phonetips",
+   "#waterdamage",
+   "#techexplained"
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "wordsPerS": 2.25,
+   "shotChanges": 3,
+   "hookType": "contrast",
+   "look": "dark",
+   "hero": "wet phone beside a dry phone",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "refs": [
+   "First second 1 Dec study (A7)"
+  ],
+  "hidden": true,
+  "hold": "Held 2 Dec 2026: owner rejected the look; no third render, not posted today. Stays hidden until the owner says otherwise. Render 2 only failed Output QA on one bright frame near 9.8 s (fixed in the scene, never rendered)."
+ },
+ "showreel-tech-wet-phone": {
+  "channel": "tech",
+  "postOn": "2099-01-01",
+  "postAt": "14:00",
+  "format": "quickmyth",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "Question-and-verdict, a myth overturned by the maker, rebuilt after the owner rejected v1: wet iPhone, skip the rice (Apple Support, liquid-detection alert page, re-read 2 Dec 2026). 16 s, 4 shots, one voice line a shot, one fix. ONE hero phone shot like a product film, large in every shot: frame 0 rice rains onto the wet phone with its real-life 'Liquid detected' alert, NO RICE slams at 0.36 s and a gust of moving air blows the rice off; a macro of the USB-C port with a rice grain lodged in it beside Apple's own sentence on a support.apple.com card; two taps on a palm with water spraying from the port; the phone flat in moving air while a giant 30 counts down to 0, the cable clicks in and the alert turns to Charging. Dark look, one accent (red, the myth and the harm only).",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8), rebuild after the owner rejected v1: one hero phone close and full-frame in every shot (product-film macro), the real-life alert on its screen, the maker's own sentence as an on-screen card by 3 s, a giant countdown; first-second checklist A7",
+   "vs": "median"
+  },
+  "caption": "Wet iPhone? Skip the rice 🍚🚫\n\nApple's support page is clear: don't put your iPhone in a bag of rice, because small particles of rice could damage it.\n\nWhat Apple says to do instead: tap your iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow. After at least 30 minutes, try charging. If the alert comes back, there is still liquid in the connector: keep it in the airflow for up to a day (it can take up to 24 hours to dry). And don't use heat or compressed air.\n\nSource: Apple Support, \"If you see a liquid-detection alert on your iPhone\" (covers iPhone XS, XS Max, XR and later). Read 2 Dec 2026.\n\nDid you ever try the rice trick? 👇 Send this to a friend who just dropped their phone in water.",
+  "keywords": [
+   "wet iphone",
+   "iphone in rice",
+   "water damaged iphone",
+   "liquid detected iphone",
+   "dry a wet phone",
+   "iphone liquid detection alert",
+   "phone fell in water"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#techtips",
+   "#phonetips",
+   "#waterdamage",
+   "#techexplained"
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "wordsPerS": 2.25,
+   "shotChanges": 3,
+   "hookType": "myth-broken",
+   "look": "dark",
+   "hero": "one wet phone, product-film close-ups",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "refs": [
+   "R-ref 26 Nov: 9",
+   "R-ref 26 Nov: 11",
+   "R-ref 28 Nov: 15"
+  ],
+  "hidden": true,
+  "hold": "Dropped 2 Dec 2026 by the owner: tip list with no stakes, far below ai-memory."
+ },
+ "showreel-56-viewport": {
+  "postOn": "2026-12-02",
+  "postAt": "14:00",
+  "caption": "Why is your page so tiny on a phone? 📱 A phone lays a page out in a wide virtual window, then shrinks the result to fit the screen. MDN's example: a 980px page squeezed into 640px. Your text goes with it.\n\nThe fix is one line in the head:\n\n<meta name=\"viewport\" content=\"width=device-width\" />\n\nwidth=device-width tells the phone to lay the page out at the screen's own width, so 16px text stays 16px. MDN's note: initial-scale=1 is usually unnecessary.\n\nChrome on Android 18, Firefox on Android 4, Safari on iPhone 3 (MDN).\n\n💾 Save this for your next page, and send it to the friend whose site looks like a postage stamp on a phone.\n\nFollow for one fix a day.",
+  "keywords": [
+   "viewport meta tag",
+   "responsive web design",
+   "width=device-width",
+   "mobile friendly website",
+   "html meta viewport",
+   "website looks small on phone",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#html",
+   "#responsivedesign",
+   "#webdevelopment",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a phone page laid out in the 980 px virtual window and shrunk to a postage stamp (text 6 px) beside the same page laid out at the phone's own width (16 px), BEFORE and AFTER side by side in step with KM.split from frame 0; the viewport meta tag (width=device-width) makes the stamp re-lay out and fill its pane",
+  "about": "2 Dec (14:00 slot, the first reel judged on the 1 Dec first-second rules A1-A7): topic W2-1 from design/topic-bank.md (the biggest before and after of the week: tiny against readable shows with the sound off), facts re-read on MDN (page source mdn/content and browser-compat-data) 2 Dec; popover's pair grammar with the fixed phone on screen from frame 0 and a new aqua accent.",
+  "aiLabel": false,
+  "experiment": {
+   "id": "web-first-second-pair",
+   "change": "the fixed phone on screen from frame 0 beside the broken one (A2), a postage-stamp page against a readable one, 6 px against 16 px counted in the pane headers, a 140 px counter; against the median and the earlier popover and glide reels",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 14.6,
+   "wordsPerS": 2.7,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one shop page twice, a postage stamp and a readable phone",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "plan"
+  }
+ },
+ "showreel-c3-phone-number": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Design series · Try to remember this number. Ten digits in a row, and it's gone. (a 'Room to let' flyer on a community board with its phone number as one unbroken ten-digit row; ONE fix: split it into 3 + 3 + 4; AFTER thumbnail in the first second, BEFORE thumbnail at the end; 16.4 s)",
+  "note": "Built 2 Dec 2026 on the 1 Dec fit of the gold (design/gold.md): one fix, 16.4 s, before and after together from the first second, no FIX dial of three, no check chip. Source: NN/g 'How Chunking Helps Content Processing', read in the Sources workflow (run 46778990305): chunking divides information into distinct groups; phone numbers are shown chunked and the format varies by country; Miller 1956, about 7 chunks.",
+  "postOn": "2026-12-02",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Try to remember this number. Ten digits in a row, and it's gone. 📞\n\nTurns out, we remember in small groups. Split the same number in three (555 014 2387) and it sticks. Researchers call this chunking: grouping information into a few clear pieces so it is easier to take in. Phone numbers are written in groups for exactly this reason, and the grouping changes by country.\n\nThe fix: write a phone number on your flyer, sign or card in short groups, not one long row.\n\nSave this for your next flyer, sign or business card. What is the longest number you have ever tried to remember?",
+  "keywords": [
+   "chunking",
+   "phone number design",
+   "flyer design tips",
+   "how to format a phone number",
+   "graphic design for beginners",
+   "memory and design"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#flyerdesign",
+   "#chunking",
+   "#designhacks"
+  ],
+  "refs": [
+   "R-ref 1 Dec: first-second checklist A7"
+  ],
+  "style": {
+   "lengthS": 16.4,
+   "wordsPerS": 1.8,
+   "shotChanges": 0,
+   "hookType": "contrast",
+   "look": "dark",
+   "hero": "a Room to let flyer with its phone number on a community board",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  }
+ },
+ "showreel-tech-same-phone": {
+  "channel": "tech",
+  "postOn": "2099-01-01",
+  "postAt": "17:00",
+  "format": "xray",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "News that hits your wallet, told as a story with a why (the gold ai-memory formula), rebuild 2 after the owner dropped wet-phone: Counterpoint (11 Nov 2026) says the Redmi A7 launched 40% dearer than the Redmi A5 with almost identical hardware; memory is now 54% of a low-end phone's parts cost (from 20%), AI servers buy it first. About 17 s, 6 shots in 5 worlds: twin phones on a store plinth with +40% counting from frame 0, the same phones in x-ray with a scan ticking matching parts (ALMOST SAME), a board macro where the memory chips swell and heat 20 -> 54%, the AI server hall, two spec cards ticking four rows, and back to the plinth where last year's phone comes forward. Action: same specs as last year's? Buy the cheaper one.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8), rebuild 2 after the owner dropped wet-phone: news that hits your wallet told as a story with a why (the gold ai-memory formula), twin real models with the price gap readable at frame 0, six different worlds (store plinth, x-ray scan, board macro, AI hall, spec cards, plinth payoff); first-second checklist A7",
+   "vs": "median"
+  },
+  "caption": "Same phone? 40% MORE 📈📱\n\nCounterpoint Research (11 Nov 2026): the Xiaomi Redmi A7 launched 40% more expensive than the Redmi A5, despite almost identical hardware.\n\nWhy? In a low-end phone, memory is now 54% of the parts cost (bill of materials), up from 20% in Q3 2025. AI data centres are buying the newest memory first, and phone retail prices are up about 20% worldwide in 2026.\n\nBefore you buy: compare the new model with last year's. Same RAM, storage, chip and camera? Buy the cheaper one.\n\nSource: Counterpoint Research, \"Memory Price Crisis: Greatest Ever Threat to Smartphone Affordability\" (11 Nov 2026). Brands and model names are used only to identify the products; no endorsement.\n\nFollow @techin20sec for the tech news that hits your wallet.",
+  "keywords": [
+   "phone prices",
+   "memory shortage",
+   "budget phone",
+   "Redmi",
+   "RAM",
+   "buying guide"
+  ],
+  "hashtags": [
+   "#smartphone",
+   "#technews",
+   "#phoneprices",
+   "#budgetphone",
+   "#ram",
+   "#ai",
+   "#buyingguide",
+   "#xiaomi"
+  ],
+  "style": {
+   "lengthS": 17.3,
+   "wordsPerS": 2.3,
+   "shotChanges": 5,
+   "hookType": "price-gap",
+   "look": "dark",
+   "hero": "twin real phones (Redmi A5 / A7) on a plinth"
+  },
+  "hidden": true,
+  "hold": "Parked 2 Dec: owner fixing web first; render when tech's turn comes"
+ },
+ "showreel-57-inputzoom": {
+  "postOn": "2026-12-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "hold": "Hidden until CRITIC: READY (owner, 2 Dec: first reel on the new studio bar)",
+  "caption": "Why does your page zoom in when you tap a box? 📱 On an iPhone, a text field with text smaller than 16px can make Safari zoom the page in so you can read it, and the page stays stuck at that zoom.\n\nThe zoom is 16 divided by your text size: 12px text zooms the page to 133%.\n\nThe fix is one line:\n\ninput { font-size: 16px; }\n\nAt 16px or more the zoom is 100% or less, so the tap moves nothing. (15px does not zoom either: WebKit skips any zoom under 10%.) Don't switch zoom off with the viewport tag; that blocks people who need to zoom.\n\n💾 Save this for your next form, and send it to the friend whose sign-in page jumps.\n\nFollow for one web fix a day.",
+  "keywords": [
+   "iOS input zoom",
+   "font-size 16px input",
+   "Safari zoom on focus",
+   "prevent zoom on input iPhone",
+   "mobile form UX",
+   "html form tips",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#html",
+   "#ios",
+   "#webdevelopment",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a sign-in page of an invented brand whose email box has 12 px text: the tap zooms the page to 133% (16 / 12, WebKit source) and cuts its edges (ZOOM, +33% extra zoom in red) against the same tap after font-size: 16px, 0% extra zoom in lime green; one huge word a beat (ZOOM, 12 PX, 133%, 16 PX, STAYS, 0%), step pill, ruler card, one typed line; teal-black ground (hue 195) with an lime green fix",
+  "about": "3 Dec web reel, the first on the new studio bar (owner, 2 Dec): topic picked from the story gate, owner go 2 Dec; the 16 px rule checked against WebKit's own source (a zoom of 16 / text size, skipped under 10%), which changed the example to 12 px and 133%, owner ok 2 Dec",
+  "aiLabel": false,
+  "experiment": {
+   "id": "web-owner-bar-proof",
+   "change": "one huge word a beat, whole-frame page, a high tick on every change, new ground hue; judged against tabwiggle and the system-map reference",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 19,
+   "wordsPerS": 2.7,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one sign-in page zooming on a tap, then still",
+   "firstSecondTension": "yes",
+   "payoff": "number",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 0.8,
+   "lines": [
+    "Page zooms",
+    "on tap?"
+   ],
+   "accent": 1
+  }
  }
 }

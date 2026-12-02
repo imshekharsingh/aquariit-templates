@@ -131,6 +131,40 @@ Channel briefs: web design/rules-web.md, tech design/rules-tech.md ("Channel bri
 - Replaced code moves to attic/ in the change that replaces it. `attic/` holds retired tooling; nothing in it runs or deploys; don't build on it.
 - The app's GitHub minutes meter comes from the same workflow; set the repo variable ACTIONS_MINUTES_ALLOWANCE for Pro (3000).
 
+## The 3-gate rule (owner, 2 Dec 2026)
+Cause: the studio held 600+ rules and only the automatic checks stuck; a reel passed nearly every check and still missed every taste rule.
+Every reel passes three gates in order, then ONE real render. The bar is design/owner-bar.md (read first at every gate) and the gold reel.
+1. **STORY gate.** Topic, the full voice script (complete plain sentences), the shot list, Lab line 10 of the direction card, and the Owner bar scored
+   rule by rule (PASS or MISS with the plan for each MISS). Sent to the owner chat; **the owner gives the go**. No build before it.
+2. **STILLS gate.** Key frames side by side with the gold reel (`python3 scripts/qa/side-by-side.py`): look, layout, text, edges, keyword jump, hue, real props.
+   **The outside check approves** (a session that did not build it); the reviewer (critic) also signs the stills.
+3. **DRAFT gate.** A fast low-res video of the WHOLE reel with the real voice. Run every motion and sound QA check on it (flicker, pace, ending, sync,
+   numbers, still gap, sound timing, loudness) and fix until clean. The reviewer signs the draft too.
+   Tooling note: there is no draft mode yet (the Showreel workflow renders final quality only). Until one exists the nearest thing is the scene's own
+   frames at 30 fps plus the voice file (`node scripts/qa/frames.mjs`, `python3 scripts/qa/look.py`, preflight-all); building a real draft mode is a tooling
+   task for the owner to approve (app and tooling work waits for the owner's call, CLAUDE.md).
+Then ONE real render on GitHub, Output QA, the reviewer's final verdict. A second render only for a defect the draft could not show (name that defect in the
+review file). The review file carries one line per gate (review/TEMPLATE.md).
+
+### New owner checks (owner, 2 Dec 2026: "new checks start as WARN for 3 reels, then FAIL")
+Eight automatic checks came from the tracker's NOTHING rows (design/owner-inputs-web.md N1-N14). Each prints WARN for the first 3 web reels that post on or after
+2026-12-03 and FAIL from the 4th (`modeFor` in scripts/story-gate.mjs counts them from captions.json; other channels stay WARN until their own start). A WARN is
+fixed or explained in the review file; it is never ignored. Exceptions that FAIL at once on web: N7 and N14.
+- STORY gate, scripts/story-gate.mjs, read by scripts/review-gate.mjs before the render: N1 full plain sentences, N2 "GO: owner, <date>" in the direction card, N10 banned looks (scene scan), N11 "REVIEWER STILLS: SIGNED <session> <date>" and "REVIEWER DRAFT: SIGNED <session> <date>" in the review file.
+- DRAFT gate, in the Draft workflow's check list: N4 key word 180+ px (scripts/qa/keyword-size.mjs, from the scene DOM), N5 ticks, N7 move length, N14 sound timing and level (OWNERCHECK lines of scripts/qa/lab-lines.py). The Showreel workflow re-runs the lab on the final MP4 and fails the run on an OWNERCHECK FAIL.
+- Reviewer questions Q53-Q58 in design/critic.md cover the six rules no script can judge (props, colour pairing, pronunciation, false claims, whole-frame plan, HIGH upgrades in the fix).
+Thresholds for N4, N5, N7 and N14 come from two reels (tabwiggle and viewport); after the 3 WARN reels the owner chat re-tunes them from the real numbers before they FAIL.
+
+### Every check and question, with its earliest gate
+A check or question can only fail a reel at the gate where the evidence first exists; the final run repeats all of them.
+| gate | Output QA checks (scripts/qa/output-qa.py) | reviewer questions (design/critic.md) |
+|---|---|---|
+| story | LICENCE, REUSE (facts, sources); direction-card and Lab line 10 text; Owner bar; N1, N2 | F6, F3 (as a plan), 0, 0b, Q44 (card), Q56, Q57 (plan) |
+| stills | N10, N11 (stills line); LOOK, HUE, GRADE, COLOUR, BLACKBG, VIBRANCY, SPREAD, EDGES, STRAY, HERO, FOCUS, SPLIT, BULK, SHEEN, GLOW, COVER, DEMO, FILL | F1-F5, F7 (stills at 0, 0.5, 1, 2, 3 s), Q1, Q2, Q11, Q12, Q18, Q23, Q28, Q30, Q42, Q43, Q47, Q52, Q53, Q54, Q57 (match), Premium (cleanliness, premium) |
+| draft | N4, N5, N7, N14, N11 (draft line); FLICKER, CALM, DEAD, VARIETY, ELEMENTS, PACE, ENDING, NUMBERS, SYNC, SOUND (SOUND DETAIL), LOUD, MUTE; lab-lines: still gap, ticks, sound timing | Q3, Q4, Q5, Q6, Q7, Q32, Q37, Q44 (STOP, REWATCH), Q45, Q55, Premium (animation), Ambition pass |
+| final | all of the above again on the real MP4; encode checks (size, duration, audio present) | the verdict: CRITIC: READY, UPGRADES, ENHANCE (Q29), Q58 |
+Tech-only and Turns Out-only questions (Q13-Q17, Q19, Q21, Q25-Q27, Q33-Q36, Q38-Q41, Q46, Q48-Q51, D1-D4, guess Q8-Q10, Q15, Q22, Q24) keep the gate of their kind: look questions at stills, motion and sound at draft.
+
 ## Mandatory Gate (owner, 7 Nov 2026)
 design/mandatory.md: 13 items with a pass condition each, plus the FLOW items 14-17 (no undeclared cuts, no dead runs, continuity 85%+, at
 most one declared strobe) (AUTO = a script prints it, REVIEW = the builder checks the stills and writes the evidence), plus the daily musts
@@ -177,6 +211,14 @@ Every render, workflow run and push costs usage; a failed or repeated one is was
   `PREFLIGHT-ALL: PASS <fingerprint>` or `PREFLIGHT-ALL: FAIL <check> <time> <what>`; --write puts the line in the review file and scripts/review-gate.mjs
   refuses render 1 without a PASS for the current config and scene. Fix every FAIL, run again; a demo that overlaps on purpose is waived in its
   config: "qa": {"textclear_ok": [[t0, t1, "why"]]}. Run time: web and Turns Out a few minutes, a 3D tech scene longer (software GPU).
+- DRAFT GATE after the full check, before render 1 (owner, 2 Dec 2026; web reels posting from 3 Dec, Turns Out next, tech later; scripts/draft.mjs,
+  .github/workflows/draft.yml): Actions -> Draft -> the reel's config (no secret; Kokoro makes the same voice as the render). It renders the whole reel at
+  540x960 and 30 fps (no blur or grain), mixes the real voice and sound to -14 LUFS, runs Output QA with OQA_DRAFT=1 and the LAB lines (report only), prints a
+  PASS/FAIL list with, per check, "draft size" or "final only" (LOOK, GRADE, COLOUR, GLOW, HERO, SHEEN wait for the render; PACE, ENDING, STRAY, SYNC,
+  NUMBERS, EDGES, FLICKER, DEAD, MUTE, LOUD, SOUND and the web look checks run), and writes review/web/<name>.draft.md ("DRAFT: PASS <fingerprint>").
+  Fix every FAIL and run it again until it is clean (a draft takes minutes, a render costs a session), then `gh run download <run id> -n draft` into the
+  reel's branch and commit the draft.md with the reel. scripts/review-gate.mjs refuses the Showreel render without a PASS for the current config and scene.
+  Locally `npm run draft -- <name>` runs the same with a FAKE voice (motion checks only, "DRAFT: PARTIAL", no draft.md; the model host is blocked in sessions).
 - Script, pacing, hook and every visual fix are settled first, then ONE render. Run the local preview (`--fake-vo --stills` for techreel,
   which also prints SAFE ZONE and OVERLAP; `node scripts/showreel/preflight.mjs <config>` plus `node scripts/showreel/stills.mjs <config> <out>`
   for showreels, one sheet to review) and clear all of it:

@@ -1,0 +1,251 @@
+{
+ "slug": "wet-rice",
+ "engine": "kit",
+ "scene": "techkit/scenes/wet-rice.html",
+ "topic": "Wet phone: skip the rice, Apple says rice can damage it",
+ "format": "quickmyth",
+ "audience": "global",
+ "gadget": "phone",
+ "device": "phone",
+ "voice": "af_heart",
+ "speed": 1,
+ "max_speed": 1,
+ "gap": 0.4,
+ "max_end": 18.0,
+ "lines": [
+  {
+   "text": "Wet iPhone? Skip the rice.",
+   "beat": "question",
+   "source": 0
+  },
+  {
+   "text": "Rice particles can damage your iPhone. Apple's support page says so.",
+   "beat": "problem",
+   "source": 0
+  },
+  {
+   "text": "Tap it gently on your hand. Connector facing down.",
+   "beat": "fix",
+   "source": 0
+  },
+  {
+   "text": "Then leave it in moving air. Wait thirty minutes before charging.",
+   "beat": "step",
+   "source": 0
+  }
+ ],
+ "cues": {
+  "wet": [
+   0,
+   "wet"
+  ],
+  "skip": [
+   0,
+   "skip"
+  ],
+  "rice0": [
+   0,
+   "rice"
+  ],
+  "rice1": [
+   1,
+   "rice"
+  ],
+  "dmg": [
+   1,
+   "damage"
+  ],
+  "page": [
+   1,
+   "page"
+  ],
+  "tap": [
+   2,
+   "tap"
+  ],
+  "gently": [
+   2,
+   "gently"
+  ],
+  "hand": [
+   2,
+   "hand"
+  ],
+  "conn": [
+   2,
+   "connector"
+  ],
+  "down": [
+   2,
+   "down"
+  ],
+  "air": [
+   3,
+   "air"
+  ],
+  "wait": [
+   3,
+   "wait"
+  ],
+  "thirty": [
+   3,
+   "thirty"
+  ],
+  "minutes": [
+   3,
+   "minutes"
+  ],
+  "charging": [
+   3,
+   "charging"
+  ],
+  "final": [
+   3,
+   "charging"
+  ]
+ },
+ "sfx": [
+  [
+   "start",
+   "impact",
+   0.5,
+   0,
+   {
+    "at": 0.05
+   }
+  ],
+  [
+   "skip",
+   "thud",
+   0.45,
+   0
+  ],
+  [
+   "rice1",
+   "whoosh",
+   0.3,
+   0
+  ],
+  [
+   "dmg",
+   "impact",
+   0.55,
+   0
+  ],
+  [
+   "dmg",
+   "zaps",
+   0.22,
+   0.2
+  ],
+  [
+   "tap",
+   "thud",
+   0.5,
+   -0.1
+  ],
+  [
+   "gently",
+   "thud",
+   0.4,
+   0.1
+  ],
+  [
+   "conn",
+   "blip",
+   0.4,
+   0.2,
+   {
+    "f": 520,
+    "f2": 880
+   }
+  ],
+  [
+   "down",
+   "pop",
+   0.4,
+   0
+  ],
+  [
+   "air",
+   "whoosh",
+   0.4,
+   0
+  ],
+  [
+   "thirty",
+   "ticks",
+   0.3,
+   0
+  ],
+  [
+   "charging",
+   "chime",
+   0.4,
+   0,
+   {
+    "notes": [
+     "E5",
+     "B5"
+    ]
+   }
+  ]
+ ],
+ "cutsound": {
+  "payoff": "charging",
+  "rise": 1.8
+ },
+ "post": {
+  "title": "Wet iPhone? Skip the rice",
+  "caption": "Wet iPhone? Skip the rice 🍚🚫\n\nApple's support page is clear: don't put your iPhone in a bag of rice, because small particles of rice could damage it.\n\nWhat Apple says to do instead: tap your iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow. After at least 30 minutes, try charging. If the alert comes back, there is still liquid in the connector: keep it in the airflow for up to a day (it can take up to 24 hours to dry). And don't use heat or compressed air.\n\nSource: Apple Support, \"If you see a liquid-detection alert on your iPhone\" (covers iPhone XS, XS Max, XR and later). Read 2 Dec 2026.\n\nDid you ever try the rice trick? 👇 Send this to a friend who just dropped their phone in water.",
+  "keywords": [
+   "wet iphone",
+   "iphone in rice",
+   "water damaged iphone",
+   "liquid detected iphone",
+   "dry a wet phone",
+   "iphone liquid detection alert",
+   "phone fell in water"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#techtips",
+   "#phonetips",
+   "#waterdamage",
+   "#techexplained"
+  ],
+  "sources": [
+   {
+    "url": "https://support.apple.com/en-us/102643",
+    "note": "Apple Support, If you see a liquid-detection alert on your iPhone (published 30 Oct 2024; re-read 2 Dec 2026): \"Don’t put your iPhone in a bag of rice. Doing so could allow small particles of rice to damage your iPhone.\"; \"Tap your iPhone gently against your hand with the connector facing down to remove excess liquid. Leave your iPhone in a dry area with some airflow.\"; \"After at least 30 minutes, try charging with a Lightning or USB-C cable or connecting an accessory.\"; \"It might take up to 24 hours to fully dry.\"; \"Don’t dry your iPhone using an external heat source or compressed air.\" Alerts apply to iPhone XS, iPhone XS Max, iPhone XR, or later (the page names no newer models)."
+   }
+  ]
+ },
+ "qa": {
+  "sync": [
+   "DAMAGE",
+   "TAP",
+   "30 MIN"
+  ],
+  "edges_ok": [
+   {
+    "from": 2.2,
+    "to": 6.8,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "a macro along the phone's body: the edge with the connector fills the frame sideways, the body fades into ink behind it, and rice grains drift in from every side by design"
+   }
+  ]
+ },
+ "say": {},
+ "fps": 30,
+ "experiment": {
+  "id": "tech-lab-test",
+  "change": "E33 (rule A8): question-and-verdict real-product format (A6), first-second checklist (A7): the red NO beside DRY on frame 0, 4 shots, one voice line a shot, 15-18 s, one fix; lab: nothing in the first second but the verdict, the proof by 3 s",
+  "vs": "median"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "name": "showreel-57-inputzoom",
+ "seek": "scripts/explainer/inputzoom.html",
+ "style": "Black look with a lime-green accent, ground hue 195 (teal-black): one huge word a beat at 118 px (236 px at 1080), a fixed step pill, a readout line (PAGE ZOOM 133% live, EXTRA ZOOM +0% after the fix), a sign-in page of an invented brand as the hero, a macro close-up, a ruler card; BEFORE the tap zooms the page to 133% (16 / 12) and cuts its edges, AFTER the same tap moves nothing (0%); the rule and the one line in one opaque card.",
+ "dur": 20,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.8,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your whole page suddenly zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.35
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    18,
+    404,
+    522,
+    724
+   ],
+   "subject": [
+    18,
+    404,
+    522,
+    724
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "zoom"
+   },
+   "after": {
+    "say": "still"
+   },
+   "span": 1.5
+  },
+  "textclear_ok": [
+   [
+    0.2,
+    3.0,
+    "the bug: the zoomed page, the tap ring and the focus ring cross the page text, and the window edge cuts it, on purpose"
+   ],
+   [
+    13.0,
+    17.6,
+    "the tap ring crosses the field text for under a second on each tap: the tap is the story"
+   ]
+  ]
+ },
+ "caption": "Why does your page zoom in when you tap a box? 📱 On an iPhone, a text field with text smaller than 16px can make Safari zoom the page in so you can read it, and the page stays stuck at that zoom.\n\nThe zoom is 16 divided by your text size: 12px text zooms the page to 133%.\n\nThe fix is one line:\n\ninput { font-size: 16px; }\n\nAt 16px or more the zoom is 100% or less, so the tap moves nothing. (15px does not zoom either: WebKit skips any zoom under 10%.) Don't switch zoom off with the viewport tag; that blocks people who need to zoom.\n\n💾 Save this for your next form, and send it to the friend whose sign-in page jumps.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "iOS input zoom",
+  "font-size 16px input",
+  "Safari zoom on focus",
+  "prevent zoom on input iPhone",
+  "mobile form UX",
+  "html form tips",
+  "CSS tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#html",
+  "#ios",
+  "#webdevelopment",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/ios/WKWebViewIOS.mm",
+   "note": "WebKit source, WKWebViewIOS.mm, -_zoomToFocusRect (read 2 Dec 2026): const double webViewStandardFontSize = 16; scale = clampTo<double>(webViewStandardFontSize / fontSize, minimumScale, maximumScale); then: minimumRelativeScaleChangeToRevealFocusedElement = 0.1, so a change under 10% is skipped (15 px text does not zoom; 12 px zooms to 133%). The focused field passes its nodeFontSize from WKContentViewInteraction.mm"
+  }
+ ],
+ "max_len": 20
+}

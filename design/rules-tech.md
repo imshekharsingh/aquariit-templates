@@ -1,5 +1,18 @@
 # @techin20sec rulebook (the gate every tech reel passes before its one render)
 
+
+## FIRST: the 1 Dec 2026 audit rules (owner, 1 Dec 2026; these override any older line below)
+Evidence, last 7 reels per channel: reels that kept more than half the viewers past 3 s and ran 15-19 s reached about 1,000+;
+reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's first test (about 125).
+- **A1. 15-18 s, never over 18 s** (scripts/preflight-all.mjs LENGTH fails anything longer; tech kit reels check it by hand). Cut words, not pace.
+- **A2. The answer (the fixed thing) is on screen in the first second**, next to the broken thing; no build-up before it.
+- **A3. One fix per reel. No lists** (the 29 Nov five-fixes web reel, 20.8 s, reached 253 against about 1,150 usual).
+- **A4. Post at 14:00 IST** (design/slots.json; all three channels).
+- **A5. Three reels a week: Mon, Wed, Fri** (owner, 1 Dec 2026) until one reaches 1,000+, then daily again.
+- **A6. Drop the 2.5D system-map look** (all 4 map reels, 27-30 Nov, stopped at about 125 with 0 saves and 12-22% held). Go back to the real-product explainer format of the reels that reached 1,200-1,400 (laptop left plugged in, wireless charging worth it, AI memory).
+- **A7. First-second checklist** (1 Dec study, design/references.md "First second (1 Dec 2026)"; the reviewer scores every reel on it, design/critic.md "First-second checklist"): the problem is already happening on screen by 1 s (a number counting, something moving), a stranger can see what is wrong with the sound off, one object and 12 words or fewer at 1 s, one giant number or word (130 px or more at 1080 wide), the first spoken line names what is already visible, and the proof of the point shows by 3 s. At least 5 of 7 yes, and items 1-3 must be yes.
+- **A8. Tech is the test channel (owner, 1 Dec 2026; experiment id `tech-lab-test`, design/experiments.md E33).** Web and Turns Out stay on their proven formula and only take what tech proves. The next 6 tech reels (Mon/Wed/Fri from Wed 2 Dec, about to 14 Dec) are built as: real-product format (A6) + the full reference-lab treatment (run scripts/qa/ref-lab.py against the references and close its gaps, design/references.md) + the first-second checklist (A7). Each of the 6 tech reels' config carries `"experiment": {"id": "tech-lab-test", ...}`. Verdict after the 6th reel only (see E33): the lab helps if more than half of the 6 stay past 3 s AND 4 or more of 6 reach 1,000+; otherwise stop spending on lab work and keep only the first-second checklist.
+
 ## Start from gold (owner chat, 24 Nov 2026; design/gold.md)
 From 26 Nov 2026 every new tech daily reel starts from the 3D gold: `node scripts/starter.mjs tech3d <slug>` (section L0). Before that, every new tech reel started as a copy of the gold reel showreel-tech-ai-memory: `node scripts/starter.mjs tech <slug>` copies techkit/scenes/ai-memory-r4.html and techreel/topics/ai-memory.json (+ the r4 preview keys) and marks the only places to
 change with "CHANGE:" (the objects in each world, the bold words and numbers, the hook motion, the screen card, the 7 voice lines, cues, sfx and post text). Keep the rest as gold (light, framing, type sizes, shot rhythm, motion, sound) unless the review file says

@@ -1,0 +1,76 @@
+{
+ "name": "showreel-55-glide",
+ "seek": "scripts/explainer/glide.html",
+ "style": "Black look (rule 19) with a lavender accent: near-black, whole frame, calm. Reference-first (R-ref 23 Nov, the 60-30-10 brand reel): the rule on top (a code card with a big keyword that lands per example, stacking dots), the live page below running from frame 0; one phone page of gradient buttons that SNAP between two colourways until the variable is registered with @property, then the same buttons glide; three pages (Buttons, Stories, Storage) for <color>, <angle> and <percentage>; JUMPS 4 to 0, GLIDES 4",
+ "dur": 14.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your gradient jump? Your variable is just text, so the browser can't blend it. Register it with at-property, and now it can. Color glides. Angle turns. Percent slides. One rule, any gradient.",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    28,
+    400,
+    512,
+    666
+   ],
+   "subject": [
+    38,
+    444,
+    502,
+    666
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "jump"
+   },
+   "after": {
+    "say": "glides"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why does your gradient jump instead of glide? 👆 A CSS variable is just text until you register it, so the browser can't blend it between two values: it snaps.\n\nThe fix is one @property rule:\n\n@property --c {\n  syntax: \"<color>\";\n  inherits: false;\n  initial-value: #ffb347;\n}\n\nNow a transition on --c glides. Use \"<angle>\" and a gradient's angle turns, \"<percentage>\" and a colour stop slides.\n\nChrome 85, Safari 16.4, Firefox 128 (MDN).\n\n💾 Save this for your next gradient button, and send it to the friend whose hover effect still jumps.",
+ "keywords": [
+  "css @property",
+  "animate gradient css",
+  "css gradient transition",
+  "css houdini",
+  "css variables animation",
+  "gradient button hover",
+  "CSS tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdevelopment",
+  "#uidesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property",
+   "note": "MDN @property (page source mdn/content, read 1 Dec 2026): defines a custom property with a syntax, inherits and an initial-value (the initial value is required unless the syntax is *); its example animates a registered percentage that moves a gradient's colour stops"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Properties_and_values_API",
+   "note": "MDN CSS properties and values API guide (read 1 Dec 2026): registered custom properties can be transitioned and animated because browsers can interpolate their values; unregistered -- properties behave like string substitution"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/property.json",
+   "note": "MDN BCD css.at-rules.property (read 1 Dec 2026): Chrome 85, Safari 16.4, Firefox 128"
+  }
+ ]
+}
