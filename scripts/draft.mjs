@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+// The DRAFT gate (owner, 2 Dec 2026): before the ONE real render, the whole reel as a fast, low-res video with the REAL voice and sound, and every motion and
+// sound Output QA check run on it, so a render is never wasted on PACE, ENDING, FLICKER, NUMBERS, SYNC or EDGES that a draft would have caught.
+//   npm run draft -- <reel name | config path> [--voice narration.wav --words words.json] [--write] [--lab] [--out dir]
+// 1. VOICE: --voice/--words (the Draft workflow's narration, made by scripts/showreel/voice.py exactly as the Showreel workflow does), else voice.py here when
+//    Kokoro is installed (it is on the GitHub runners; the model needs a host this session network blocks, so the real voice comes from the "Draft" workflow:
+//    Actions -> Draft -> config; no secret is needed, Kokoro is open and keyless), else a FAKE voice (simulated word times, silence): the motion checks still
+//    run, the voice and sound checks SKIP, and no draft.md is written (the gate needs the real voice).
+// 2. FRAMES: scripts/showreel/seek.mjs --draft: 540x960, 30 fps, no blur or grain, fast encode (a 15 s reel takes about 1 minute on a runner).
+// 3. SOUND: scripts/showreel/sound.py on the scene's cues + the voice, levelled to -14 LUFS like the render, muxed.
+// 4. OUTPUT QA on it (OQA_DRAFT=1: scripts/qa/output-qa.py FINAL_ONLY lists the few checks a draft cannot judge; they say SKIP "final only"), then the LAB lines
+//    (--lab, report only).
+// 5. A plain PASS / FAIL list, and with --write review/<channel>/<name>.draft.md whose first line is "DRAFT: PASS <fingerprint>" or "DRAFT: FAIL <fingerprint> ...";
+//    scripts/review-gate.mjs makes the Showreel workflow refuse a web reel posting from 2026-12-03 whose draft.md is missing, FAIL or stale (the fingerprint is
+//    the config + scene, as for PREFLIGHT-ALL).
+// Exit 1 on any FAIL. Web and Turns Out scenes (seek.mjs); the tech kit has its own path (techkit/make.py with KIT_Q=0.25 --fake-vo --stills).
+import { spawn, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, copyFileSync, renameSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { resolveReel, reelHash, root } from './showreel/resolve.mjs';
+import { simWords } from './showreel/flow.mjs';
+
+const argv = process.argv.slice(2), at = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
+if (!argv[0] || argv[0].startsWith('--')) { console.error('Usage: npm run draft -- <reel name | config path> [--voice narration.wav --words words.json] [--write] [--lab] [--out dir]'); process.exit(2); }
+process.chdir(root);
+const r = resolveReel(argv[0]), { name, cfgPath, cfg, kind } = r;
+if (kind !== 'web' && kind !== 'c3') { console.error(`DRAFT: ${name} is a ${kind} reel; the draft gate covers web and Turns Out scenes (seek.mjs). Tech kit: python3 techkit/make.py <slug> --fake-vo --stills with KIT_Q=0.25.`); process.exit(2); }
+const env = { ...process.env, PW_FROM: process.env.PW_FROM || (existsSync(join(root, 'node_modules/playwright')) ? join(root, 'node_modules/') : '/opt/node-tools/node_modules/') };
+const work = resolve(at('--out') || join('out/draft', name)); rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });
+const log = (s) => console.log(s), T0 = Date.now(), secs = (t) => Math.round((Date.now() - t) / 1000), timing = [];
+const run = (cmd, args, o = {}) => new Promise((ok) => { const p = spawn(cmd, args, { env: { ...env, ...(o.env || {}) }, stdio: ['ignore', 'pipe', 'pipe'] }); let out = ''; p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; }); p.on('close', (c) => ok({ code: c, out })); });
+const tail = (s, n = 3) => s.trim().split('\n').slice(-n).join(' | ').slice(0, 300);
+const stop = (what, out) => { log(`DRAFT: FAIL ${what}: ${tail(out || '')}`); process.exit(1); };
+const step = async (label, f) => { const t = Date.now(); const v = await f(); timing.push(`${label} ${secs(t)} s`); log(`${label}: ${secs(t)} s`); return v; };
+
+const mp4 = join(work, `${name}.mp4`), silent = join(work, `${name}.silent.mp4`), cues = join(work, `${name}.cues.json`), sound = join(work, 'sound.wav');
+let voiceWav = at('--voice'), words = at('--words'), real = !!(voiceWav && words), why = real ? 'real voice (the Draft workflow\'s narration)' : '';
+const hasVoice = !!cfg.voice;
+if (!hasVoice) { real = true; why = 'no narration in this reel'; }
+else if (!real && spawnSync('python3', ['-c', 'import kokoro'], { stdio: 'ignore' }).status === 0) {
+  voiceWav = join(work, 'narration.wav'); words = join(work, 'words.json');
+  const v = await step('VOICE (Kokoro)', () => run('python3', ['scripts/showreel/voice.py', cfgPath, voiceWav, words]));
+  if (v.code) stop('VOICE', v.out); real = true; why = 'real voice (Kokoro here)';
+}
+if (!real) {   // fake voice: simulated word times, no audio from the voice
+  words = join(work, 'words.json'); writeFileSync(words, JSON.stringify({ words: simWords(cfg).words })); voiceWav = null; why = 'FAKE voice (simulated word times): voice and sound checks skipped, no draft.md; run the Draft workflow for the real voice';
+}
+else if (hasVoice) { const w = join(work, 'words.json'); if (resolve(words) !== w) copyFileSync(words, w); words = w; if (voiceWav && resolve(voiceWav) !== join(work, 'narration.wav')) { copyFileSync(voiceWav, join(work, 'narration.wav')); voiceWav = join(work, 'narration.wav'); } }
+
+// ---- 2: the frames ----
+const cap = await step('FRAMES (540x960, 30 fps)', () => run('node', ['scripts/showreel/seek.mjs', cfgPath, mp4, '--draft'], { env: hasVoice ? { VOICE_WORDS: words } : {} }));
+if (cap.code || !existsSync(mp4)) stop('FRAMES', cap.out);
+const pageErr = cap.out.split('\n').find((l) => /page errors?:/i.test(l)); if (pageErr) stop('FRAMES', pageErr);
+renameSync(mp4, silent);
+// seek.mjs wrote <name>.cues.json, .cover.txt, .subject0.json and .panes0.json next to the file it was given, which is mp4 (now silent): same base, nothing to move
+
+// ---- 3: sound, levelled like the render, muxed ----
+const ff = (args) => run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...args]);
+const EQ = 'highpass=f=55,equalizer=f=200:t=q:w=1.2:g=-3,equalizer=f=3000:t=q:w=1:g=2';
+const meas = async (file, af, key) => { const o = await run('ffmpeg', ['-hide_banner', '-i', file, '-af', af, '-f', 'null', '-']); const m = [...o.out.matchAll(new RegExp(`^\\s+${key}:\\s+(-?[\\d.]+|-?inf)`, 'gm'))].pop(); return m ? +m[1] : NaN; };
+let soundLog = join(work, 'sound.log');
+const mix = async () => {
+  if (!existsSync(cues)) { writeFileSync(soundLog, 'no cues: the scene has no window.CUES\n'); await ff(['-i', silent, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-shortest', mp4]); return; }
+  const echoes = readFileSync(cues, 'utf8').includes('"engine":"echoes"');
+  const s = await run('python3', echoes ? ['scripts/echoes/sound.py', cues, sound, ...(voiceWav ? [voiceWav] : [])] : ['scripts/showreel/sound.py', cues, sound, ...(voiceWav ? [voiceWav] : [])], { env: { SAY_CONFIG: cfgPath } });
+  writeFileSync(soundLog, s.out); if (s.code) stop('SOUND', s.out);
+  const lim = (g, l = '0.7', a = '5') => `${EQ},volume=${g}dB,alimiter=limit=${l}:attack=${a}:release=60:level=false`;
+  const muxWith = (g, l, a) => ff(['-i', silent, '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', lim(g, l, a), '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4]);
+  const IN = await meas(sound, `${EQ},ebur128`, 'I'); let gain = Math.round((-13.8 - IN) * 100) / 100;
+  let m = await muxWith(gain); if (m.code) stop('MUX', m.out);
+  for (let pass = 0; pass < 2; pass++) {   // the render's corrective passes: add the limiter's shortfall back (up to 3 dB a pass)
+    const out = await meas(mp4, 'ebur128', 'I'), d = Math.max(0, Math.min(3, -13.9 - out)); if (!(d > .15)) break;
+    gain = Math.round((gain + d) * 100) / 100; m = await muxWith(gain); if (m.code) stop('MUX', m.out);
+  }
+  const tp = await meas(mp4, 'ebur128=peak=true', 'Peak'); if (tp > -1.3) { m = await muxWith(gain, '0.6', '1'); if (m.code) stop('MUX', m.out); }
+};
+await step('SOUND + MUX', mix);
+if (!existsSync(mp4)) stop('MUX', 'no muxed file');
+const total = +(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }).stdout) || 0;
+
+// ---- 4: Output QA ----
+const qa = await step('OUTPUT QA', () => run('python3', ['scripts/qa/output-qa.py', mp4, cfgPath, '--log', soundLog, '--fails', join(work, 'oqa-fails.txt')], { env: { OQA_DRAFT: '1', ...(real ? {} : { OQA_PREVIEW: '1' }) } }));
+writeFileSync(join(work, 'oqa.txt'), qa.out);
+const rows = qa.out.split('\n').map((l) => l.match(/^OQA (\S+): (PASS|FAIL|WARN|SKIP) (.*?)(?: \[guards:.*)?$/)).filter(Boolean).map((m) => ({ check: m[1], st: m[2], msg: m[3] }));
+if (!rows.length) stop('OUTPUT QA', qa.out);
+const OCR = new Set(['NUMBERS', 'SYNC', 'EDGES']);   // read text off the frames: the draft's 540 px frames are upscaled to the same 1080 px grab as the render's, small type can read worse
+const valid = (x) => /^\(final only/.test(x.msg) ? 'final only' : /^\(preview:/.test(x.msg) ? 'needs the real voice' : x.st === 'SKIP' && /recogniser|tesseract/.test(x.msg) ? 'runs on GitHub (needs the recogniser)' : x.st === 'SKIP' ? 'n/a for this reel' : OCR.has(x.check) ? 'draft size (OCR on 540 px frames)' : 'draft size';
+
+// ---- 5: LAB (report only) ----
+let lab = [];
+if (argv.includes('--lab') && real) {
+  const l = await step('LAB (report only)', () => run('bash', ['scripts/qa/lab-step.sh', mp4, name, join(work, 'lab')]));
+  const f = join(work, 'lab/lab-lines.txt'); lab = existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter((x) => /^LAB /.test(x)) : [`LAB all: not measured (${tail(l.out, 1)})`];
+}
+
+const fails = rows.filter((x) => x.st === 'FAIL'), hash = reelHash(r), build = secs(T0);
+const first = fails[0], tm = (first && (first.msg.match(/(\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?)? ?s\b/) || [])[1]) || '-';
+const verdict = !fails.length && !real ? `DRAFT: PARTIAL ${hash} (${name}: motion checks only, FAKE voice; the gate needs the Draft workflow's real-voice draft)` : fails.length ? `DRAFT: FAIL ${hash} ${first.check} ${tm === '-' ? '-' : tm + 's'} ${first.msg.slice(0, 160)}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `DRAFT: PASS ${hash} (${name}, 540x960 30 fps, ${why}, ${total.toFixed(1)} s, built in ${build} s)`;
+log(''); log(`DRAFT CHECKS for ${name} (${total.toFixed(1)} s, ${why})`);
+for (const x of rows) log(`${x.st.padEnd(4)} ${x.check.padEnd(9)} [${valid(x)}] ${x.msg.slice(0, 150)}`);
+for (const l of lab) log(l);
+log(`${rows.filter((x) => x.st === 'PASS').length} pass, ${fails.length} fail, ${rows.filter((x) => x.st === 'WARN').length} warn, ${rows.filter((x) => x.st === 'SKIP').length} skipped; ${timing.join(', ')}; total ${build} s`);
+log(verdict);
+
+const md = [verdict, '', `# Draft gate: ${name}`, '',
+  `The whole reel at 540x960 and 30 fps with ${why}, then every Output QA check that is valid at that size (scripts/draft.mjs; "final only" checks wait for the render). ${new Date().toISOString().slice(0, 16)}Z.`, '',
+  '| Check | Result | Valid at | Detail |', '|---|---|---|---|',
+  ...rows.map((x) => `| ${x.check} | ${x.st} | ${valid(x)} | ${x.msg.replace(/\|/g, '/').slice(0, 260)} |`), '',
+  ...(lab.length ? ['## LAB lines (report only)', '', ...lab.map((l) => '- ' + l), ''] : []), `Timing: ${timing.join(', ')}; total ${build} s.`, ''].join('\n');
+writeFileSync(join(work, `${name}.draft.md`), md);
+if (argv.includes('--write')) {
+  if (!real) log('DRAFT: not written to review/: the gate needs the real voice (run the Draft workflow)');
+  else { const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')), e = caps[name], ch = e ? e.channel : kind;
+    mkdirSync(join(root, 'review', ch), { recursive: true }); writeFileSync(join(root, 'review', ch, `${name}.draft.md`), md); log(`written to review/${ch}/${name}.draft.md`); }
+}
+process.exit(fails.length ? 1 : 0);

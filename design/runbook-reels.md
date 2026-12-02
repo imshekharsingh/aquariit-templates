@@ -202,6 +202,14 @@ Every render, workflow run and push costs usage; a failed or repeated one is was
   `PREFLIGHT-ALL: PASS <fingerprint>` or `PREFLIGHT-ALL: FAIL <check> <time> <what>`; --write puts the line in the review file and scripts/review-gate.mjs
   refuses render 1 without a PASS for the current config and scene. Fix every FAIL, run again; a demo that overlaps on purpose is waived in its
   config: "qa": {"textclear_ok": [[t0, t1, "why"]]}. Run time: web and Turns Out a few minutes, a 3D tech scene longer (software GPU).
+- DRAFT GATE after the full check, before render 1 (owner, 2 Dec 2026; web reels posting from 3 Dec, Turns Out next, tech later; scripts/draft.mjs,
+  .github/workflows/draft.yml): Actions -> Draft -> the reel's config (no secret; Kokoro makes the same voice as the render). It renders the whole reel at
+  540x960 and 30 fps (no blur or grain), mixes the real voice and sound to -14 LUFS, runs Output QA with OQA_DRAFT=1 and the LAB lines (report only), prints a
+  PASS/FAIL list with, per check, "draft size" or "final only" (LOOK, GRADE, COLOUR, GLOW, HERO, SHEEN wait for the render; PACE, ENDING, STRAY, SYNC,
+  NUMBERS, EDGES, FLICKER, DEAD, MUTE, LOUD, SOUND and the web look checks run), and writes review/web/<name>.draft.md ("DRAFT: PASS <fingerprint>").
+  Fix every FAIL and run it again until it is clean (a draft takes minutes, a render costs a session), then `gh run download <run id> -n draft` into the
+  reel's branch and commit the draft.md with the reel. scripts/review-gate.mjs refuses the Showreel render without a PASS for the current config and scene.
+  Locally `npm run draft -- <name>` runs the same with a FAKE voice (motion checks only, "DRAFT: PARTIAL", no draft.md; the model host is blocked in sessions).
 - Script, pacing, hook and every visual fix are settled first, then ONE render. Run the local preview (`--fake-vo --stills` for techreel,
   which also prints SAFE ZONE and OVERLAP; `node scripts/showreel/preflight.mjs <config>` plus `node scripts/showreel/stills.mjs <config> <out>`
   for showreels, one sheet to review) and clear all of it:
