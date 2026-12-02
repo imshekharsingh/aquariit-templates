@@ -3702,10 +3702,57 @@
    "source": "plan"
   }
  },
+ "showreel-tech-wet-rice": {
+  "channel": "tech",
+  "postOn": "2026-12-02",
+  "postAt": "14:00",
+  "format": "quickmyth",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "Question-and-verdict, a myth overturned by the maker: wet iPhone, skip the rice (Apple Support, liquid-detection alert page, re-read 2 Dec 2026). 16 s, 4 shots, one voice line a shot, one fix. Frame 0 is the verdict: a wet phone sinking toward a bowl of rice under a red NO beside the same phone dry in moving air under DRY. Then rice grains drift into the connector (DAMAGE), a tap on the hand with the connector down (the water falls out), the phone left in moving air while a dial fills for 30 minutes and the screen turns to Dry. Dark look, one accent (red).",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8): question-and-verdict real-product format (A6), first-second checklist (A7): the red NO beside DRY on frame 0, 4 shots, one voice line a shot, 15-18 s, one fix; lab: nothing in the first second but the verdict, the proof by 3 s",
+   "vs": "median"
+  },
+  "caption": "Wet iPhone? Skip the rice 🍚🚫\n\nApple's support page is clear: don't put your iPhone in a bag of rice, because small particles of rice could damage it.\n\nWhat Apple says to do instead: tap your iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow. After at least 30 minutes, try charging. If the alert comes back, there is still liquid in the connector: keep it in the airflow for up to a day (it can take up to 24 hours to dry). And don't use heat or compressed air.\n\nSource: Apple Support, \"If you see a liquid-detection alert on your iPhone\" (covers iPhone XS, XS Max, XR and later). Read 2 Dec 2026.\n\nDid you ever try the rice trick? 👇 Send this to a friend who just dropped their phone in water.",
+  "keywords": [
+   "wet iphone",
+   "iphone in rice",
+   "water damaged iphone",
+   "liquid detected iphone",
+   "dry a wet phone",
+   "iphone liquid detection alert",
+   "phone fell in water"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#techtips",
+   "#phonetips",
+   "#waterdamage",
+   "#techexplained"
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "wordsPerS": 2.25,
+   "shotChanges": 3,
+   "hookType": "contrast",
+   "look": "dark",
+   "hero": "wet phone beside a dry phone",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "refs": [
+   "First second 1 Dec study (A7)"
+  ],
+  "hidden": true,
+  "hold": "Built 2 Dec 2026, render and reviewer pending; the reviewer's READY removes this hold and the hidden flag."
+ },
  "showreel-56-viewport": {
   "postOn": "2026-12-02",
   "postAt": "14:00",
-  "caption": "Why is your page so tiny on a phone? \ud83d\udcf1 A phone lays a page out in a wide virtual window, then shrinks the result to fit the screen. MDN's example: a 980px page squeezed into 640px. Your text goes with it.\n\nThe fix is one line in the head:\n\n<meta name=\"viewport\" content=\"width=device-width\" />\n\nwidth=device-width tells the phone to lay the page out at the screen's own width, so 16px text stays 16px. MDN's note: initial-scale=1 is usually unnecessary.\n\nChrome on Android 18, Firefox on Android 4, Safari on iPhone 3 (MDN).\n\n\ud83d\udcbe Save this for your next page, and send it to the friend whose site looks like a postage stamp on a phone.\n\nFollow for one fix a day.",
+  "caption": "Why is your page so tiny on a phone? 📱 A phone lays a page out in a wide virtual window, then shrinks the result to fit the screen. MDN's example: a 980px page squeezed into 640px. Your text goes with it.\n\nThe fix is one line in the head:\n\n<meta name=\"viewport\" content=\"width=device-width\" />\n\nwidth=device-width tells the phone to lay the page out at the screen's own width, so 16px text stays 16px. MDN's note: initial-scale=1 is usually unnecessary.\n\nChrome on Android 18, Firefox on Android 4, Safari on iPhone 3 (MDN).\n\n💾 Save this for your next page, and send it to the friend whose site looks like a postage stamp on a phone.\n\nFollow for one fix a day.",
   "keywords": [
    "viewport meta tag",
    "responsive web design",
@@ -3743,5 +3790,35 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-c3-phone-number": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Design series · Try to remember this number. Ten digits in a row, and it's gone. (a 'Room to let' flyer on a community board with its phone number as one unbroken ten-digit row; ONE fix: split it into 3 + 3 + 4; AFTER thumbnail in the first second, BEFORE thumbnail at the end; 16.4 s)",
+  "note": "Built 2 Dec 2026 on the 1 Dec fit of the gold (design/gold.md): one fix, 16.4 s, before and after together from the first second, no FIX dial of three, no check chip. Source: NN/g 'How Chunking Helps Content Processing', read in the Sources workflow (run 46778990305): chunking divides information into distinct groups; phone numbers are shown chunked and the format varies by country; Miller 1956, about 7 chunks.",
+  "postOn": "2026-12-02",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Try to remember this number. Ten digits in a row, and it's gone. 📞\n\nTurns out, we remember in small groups. Split the same number in three (555 014 2387) and it sticks. Researchers call this chunking: grouping information into a few clear pieces so it is easier to take in. Phone numbers are written in groups for exactly this reason, and the grouping changes by country.\n\nThe fix: write a phone number on your flyer, sign or card in short groups, not one long row.\n\nSave this for your next flyer, sign or business card. What is the longest number you have ever tried to remember?",
+  "keywords": [
+   "chunking",
+   "phone number design",
+   "flyer design tips",
+   "how to format a phone number",
+   "graphic design for beginners",
+   "memory and design"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#flyerdesign",
+   "#chunking",
+   "#designhacks"
+  ],
+  "refs": [
+   "R-ref 1 Dec: first-second checklist A7"
+  ],
+  "hidden": true,
+  "hold": "Built 2 Dec 2026, render and reviewer pending; the reviewer's READY removes this hold and the hidden flag."
  }
 }
