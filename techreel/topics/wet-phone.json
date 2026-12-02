@@ -225,7 +225,22 @@
      "bottom"
     ],
     "why": "product-film framing: the phone is shot close and runs past the frame edges on purpose (the gold reel's hero shots do the same)"
+   },
+   {
+    "from": 5.2,
+    "to": 9.6,
+    "sides": [
+     "top"
+    ],
+    "why": "the tap shot is framed on the port and the burst of drops (look gate): the phone's top runs past the frame on purpose"
    }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    1.9,
+    "the hook: rice rains past the top band and blows away behind RICE? / NO RICE on purpose; the words are drawn over the grains and stay readable"
+   ]
   ]
  },
  "say": {},
