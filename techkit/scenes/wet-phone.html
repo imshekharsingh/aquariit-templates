@@ -202,13 +202,13 @@ const LIT = KIT.light(THREE, scene), keyL = LIT.key, rimL = LIT.rim, rim2L = LIT
 const S = SC.map((s) => s.start);
 const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, C.charge + .92, TOTAL];   // F (k 5): the screen, from just after the snap   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
 const shotAt = (t) => { for (let k = B.length - 2; k >= 0; k--) if (t >= B[k]) return k; return 0; };
-const CUTS = [null, { kind: 'rack', blur: 16 }, { kind: 'whip', dir: 1, yaw: .32 }, { kind: 'rack', blur: 22 }, { kind: 'rack', blur: 14 }, { kind: 'rack', blur: 18 }];   // rack dissolves, not push-throughs: a push mixes in about 3 frames (FLICKER, local 30 fps check)
+const CUTS = [null, { kind: 'rack', blur: 16 }, { kind: 'rack', blur: 26 }, { kind: 'rack', blur: 22 }, { kind: 'rack', blur: 14 }, { kind: 'rack', blur: 18 }];   // rack dissolves, not push-throughs: a push mixes in about 3 frames (FLICKER, local 30 fps check)
 const cutAt = (t) => { for (let k = 1; k <= 5; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
 const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;
 const G = KIT.glide;
 const T_RQ = 0, T_NO = .36, GUST0 = .5, GUST1 = 1.5;          // first second: RICE? -> NO RICE, the gust of air blows the rice away
 const TAP1 = () => C.tap + .04, TAP2 = () => C.hand + .02;    // the two taps land on their words
-const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .3, PLUG = () => B[4] + .68;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
+const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .12, PLUG = () => B[4] + .68;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
 
 // ---------- poses per shot ----------
 const _d = new THREE.Object3D();
@@ -274,7 +274,7 @@ function poseE(t) {   // the payoff: the plug clicks into the port, the screen t
   setBeads(t, 1, 0);
   wall.position.set(0, 3, -18); floor.visible = false;   // ink behind the macro: a glancing floor reads as a pale wash
   setAir(t, .45 * (1 - prog(t, PLUG(), PLUG() + 1.2)), .7, -.4, .35, 1, -.5);
-  const pin = eout(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(1.3, .02, pin) - .006 * Math.exp(-Math.max(0, t - PLUG()) * 20) * (t > PLUG() ? 1 : 0));
+  const pin = ease(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(1.3, .02, pin) - .006 * Math.exp(-Math.max(0, t - PLUG()) * 20) * (t > PLUG() ? 1 : 0));
 }
 
 // ---------- camera per shot (every shot keeps moving; the phone is large and the top band stays empty for the word) ----------
@@ -291,7 +291,7 @@ function shotCam(t, sh) {
   const mac = { pos: V(lerp(2.75, 2.45, km), lerp(.78, .7, km), pz + lerp(1.05, .95, km)), look: V(lerp(.25, .3, km), lerp(.06, .08, km), pz + .22) };
   return { pos: mac.pos, look: mac.look, fov: 30 };
 }
-const SHAKES = () => [[T_NO, .07], [TAP1(), .07], [TAP2(), .07], [PLUG(), .015]];
+const SHAKES = () => [[T_NO, .05], [TAP1(), .03], [TAP2(), .03], [PLUG(), .012]];
 const pushTarget = (k) => k === 1 ? V(0, -PH / 2 * Math.cos(.32), PH / 2 * Math.sin(.32) + .2) : k === 4 ? V(0, 0, PH / 2) : V(0, 0, 0);
 function cutMod(t, k, side) { const d = KIT.DUR[CUTS[k].kind], u = (t - (B[k] - d / 2)) / d; return { ...KIT.cut(CUTS[k].kind, clamp(u), CUTS[k])[side], k, side }; }
 function camAt(t, sh, mod) {
@@ -336,7 +336,7 @@ function quoteCard(t) {   // Apple's own sentence (support.apple.com/102643), th
 }
 function waitRing(t) {   // "30 MIN" slams on "thirty" and holds; a ring beside it sweeps once while the beads dry (time passing, no counter that parks on 0)
   const t0 = C.thirty - .08, t1 = wEnd(4); if (t < t0 - .05 || t > t1) return;
-  big('30 MIN', 'slam', WHITE, t, t0, t1, { size: 190, x: 600, y: 540, fade: .15, glow: 'rgba(244,246,248,.3)' });
+  big('30 MIN', 'rise', WHITE, t, t0, t1, { size: 190, x: 600, y: 540, fade: .3, glow: 'rgba(244,246,248,.3)' });
   const a = eout(prog(t, t0, t0 + .25)) * (1 - prog(t, t1 - .16, t1)), sw = ease(prog(t, t0 + .1, B[4] - .1)), cx = 168, cy = 474, r = 92;
   o.save(); o.globalAlpha = a; o.lineCap = 'round';
   o.strokeStyle = 'rgba(244,246,248,.18)'; o.lineWidth = 16; o.beginPath(); o.arc(cx, cy, r, 0, Math.PI * 2); o.stroke();
@@ -379,14 +379,15 @@ function subjectBox() {
 }
 
 // ---------- foreground grains (shot A): a few big, out-of-focus grains close to the lens, falling, then blown away with the gust ----------
-const FG = [[90, -260, 150, .2, 1], [960, -120, 170, .9, .9], [170, -620, 120, 2.1, 1.2], [1000, -560, 140, 1.4, 1.1], [60, 1100, 130, .6, .95], [1010, 900, 160, 2.6, 1.05], [140, 300, 110, 1.1, 1.2], [930, 420, 125, 3.0, 1.0]];
+const FG = [[90, -560, 150, .2, 1], [960, -420, 170, .9, .9], [170, -920, 120, 2.1, 1.2], [1000, -860, 140, 1.4, 1.1], [60, 600, 130, .6, .95], [1010, 400, 160, 2.6, 1.05], [140, -200, 110, 1.1, 1.2], [930, -80, 125, 3.0, 1.0]];
 function fgRice(t) {
   if (shotAt(t) !== 0) return; const g = Math.max(0, t - GUST0);
   o.save(); o.filter = 'blur(10px)';
-  FG.forEach(([x0, y0, len, rot, sp]) => { const y = y0 + 1500 * sp * t, x = x0 + 2600 * g * g + 700 * g; if (y > 2100 || x > 1300) return;
-    o.save(); o.translate(x, y % 2300); o.rotate(rot + t * 1.5 * sp); o.globalAlpha = .78;
+  const at = (x0, y0, sp, tt) => { const gg = Math.max(0, tt - GUST0); return [x0 + 1100 * gg * gg + 380 * gg, y0 + 640 * sp * tt]; };
+  FG.forEach(([x0, y0, len, rot, sp]) => { for (let j = 0; j < 5; j++) { const tt = t + (j / 4 - .5) / 30, [x, y] = at(x0, y0 + 500, sp, tt); if (y > 2100 || x > 1300 || y < -200) continue;
+    o.save(); o.translate(x, y); o.rotate(rot + tt * .6 * sp); o.globalAlpha = .78 / 5 * 1.6;
     const gr = o.createLinearGradient(-len / 2, 0, len / 2, 0); gr.addColorStop(0, 'rgba(236,230,214,.9)'); gr.addColorStop(.5, 'rgba(255,252,244,1)'); gr.addColorStop(1, 'rgba(214,206,188,.9)');
-    o.fillStyle = gr; o.beginPath(); o.ellipse(0, 0, len / 2, len * .18, 0, 0, Math.PI * 2); o.fill(); o.restore(); });
+    o.fillStyle = gr; o.beginPath(); o.ellipse(0, 0, len / 2, len * .18, 0, 0, Math.PI * 2); o.fill(); o.restore(); } });
   o.restore(); o.filter = 'none';
 }
 
@@ -403,7 +404,7 @@ function refs(cHere, cThere) {
   pose(cam2, cHere); const up = new THREE.Vector3().setFromMatrixColumn(cam2.matrixWorld, 1), P1 = cHere.look.clone(), P2 = P1.clone().add(up.multiplyScalar(cHere.pos.distanceTo(cHere.look) * .2));
   const a = [...scr2(P1.clone()), ...scr2(P2.clone())]; pose(cam2, cThere); return [a, [...scr2(P1.clone()), ...scr2(P2.clone())]];
 }
-const busy = (t, sh) => (sh === 0 && t < GUST1 + .5) || (sh === 2 && (Math.abs(t - TAP1()) < .35 || Math.abs(t - TAP2()) < .35));
+const busy = (t, sh) => (sh === 0 && t < GUST1 + .5) || (sh === 4 && t > PLUG0() - .05 && t < PLUG() + .1) || (sh === 2 && (Math.abs(t - TAP1()) < .35 || Math.abs(t - TAP2()) < .35));
 function accumulate(ctx, t, sh, side, k) {
   const modAt = (ts) => side ? cutMod(ts, k, side) : null, at = (ts) => camAt(ts, sh, modAt(ts));
   const [a0, b0] = refs(at(t - SHUT / 2), at(t + SHUT / 2)), la = Math.hypot(a0[2] - a0[0], a0[3] - a0[1]) || 1;
