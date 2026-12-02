@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/phone-number.html",
  "engine": "design",
  "dt": 2,
- "dur": 21.2,
+ "dur": 16.4,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -11,15 +11,12 @@
  "vignette": false,
  "cover": 0.6,
  "voice": {
-  "text": "CHANGE: This menu is hard to read. The soft grey looked nice, but it's too light. Turns out, text needs contrast. First, darken the words. Next, lighten the board slightly. Then check the ratio. Aim for four point five. Same menu, now easy to read.",
+  "text": "Try to remember this number. Ten digits in a row, and it's gone. Turns out, we remember in small groups. Split it in three. Same number, now it sticks.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   0.25,
    0.3,
    0.35,
-   0.3,
-   0.3,
    0.3,
    0.4
   ]
@@ -29,40 +26,44 @@
   "change": "design-tutorial format (queue of 10)",
   "vs": "median"
  },
- "caption": "CHANGE: This menu is hard to read. The soft grey looked nice, but it's too light. ☕\n\n1. Darken the words. Contrast is the difference in brightness between text and what's behind it.\n2. A lighter board. Pull the background the other way and the gap grows from both sides.\n3. Check the ratio. Aim for at least 4.5 to 1 for normal text (WCAG); a free contrast checker gives the number in seconds.\n\nSave this for your next menu, slide or sign. Which soft colour combo have you seen that nobody could read?",
+ "caption": "Try to remember this number. Ten digits in a row, and it's gone. 📞\n\nTurns out, we remember in small groups. Split the same number in three (555 014 2387) and it sticks. Researchers call this chunking: grouping information into a few clear pieces so it is easier to take in. Phone numbers are written in groups for exactly this reason, and the grouping changes by country.\n\nThe fix: write a phone number on your flyer, sign or card in short groups, not one long row.\n\nSave this for your next flyer, sign or business card. What is the longest number you have ever tried to remember?",
  "keywords": [
-  "colour contrast",
-  "text contrast ratio",
-  "accessible design",
-  "menu design tips",
+  "chunking",
+  "phone number design",
+  "flyer design tips",
+  "how to format a phone number",
   "graphic design for beginners",
-  "wcag contrast"
+  "memory and design"
  ],
  "hashtags": [
   "#designtips",
   "#graphicdesign",
-  "#typography",
-  "#accessibility",
-  "#colourcontrast"
+  "#flyerdesign",
+  "#chunking",
+  "#designhacks"
  ],
  "sources": [
   {
    "title": "How Chunking Helps Content Processing (Nielsen Norman Group)",
    "url": "https://www.nngroup.com/articles/chunking/"
+  },
+  {
+   "title": "The Magical Number Seven, Plus or Minus Two (Miller, 1956)",
+   "url": "https://psychclassics.yorku.ca/Miller/"
   }
  ],
  "qa": {
   "edges_ok": [
    {
     "from": 0,
-    "to": 21.2,
+    "to": 16.4,
     "sides": [
      "left",
      "right",
      "top",
      "bottom"
     ],
-    "why": "the design-tutorial stage (a café specials board on a counter) fills the frame by design"
+    "why": "the design-tutorial stage (a flyer taped on a café wall) fills the frame by design"
    }
   ],
   "subject": [
@@ -73,23 +74,7 @@
   ]
  },
  "before": {
-  "mistake": "CHANGE: light grey text on a cream board (about 2.4 to 1): the soft, elegant look that fails the 4.5 to 1 minimum for body text",
-  "source": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"
- },
- "_starter": {
-  "gold": "showreel-c3-grey-text",
-  "from": [
-   "scripts/channel3/design/contrast2.js",
-   "scripts/channel3/grey-text.json"
-  ],
-  "change": [
-   "voice.text (spoken sentences, a breath after each: rules-c3.md V1-V3)",
-   "before.mistake and before.source",
-   "caption, keywords, hashtags, sources",
-   "qa.subject if the board moved",
-   "note",
-   "the CHANGE: places in the concept file"
-  ],
-  "keep": "engine design, dt 2, fps, blur, shutter, grain, the stage and the board box"
+  "mistake": "a flyer with a ten-digit phone number printed as one unbroken row: too long to remember or copy",
+  "source": "https://www.nngroup.com/articles/chunking/"
  }
 }

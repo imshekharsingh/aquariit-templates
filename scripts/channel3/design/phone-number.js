@@ -1,111 +1,101 @@
 /* STARTER (node scripts/starter.mjs c3 phone-number) from the GOLD Turns Out reel showreel-c3-grey-text (design/gold.md "Turns Out"), on the design engine
    (template.html + core.js; node scripts/channel3/design/build.mjs phone-number). Keep: the dark café stage, one artboard (the "board") at
    x 66-474 / y 396-764 that changes in place, the title line top-left with the accent word, the numbered fix chips (FIX n OF 3), one change
-   per spoken sentence, the before thumbnail + after on the last 3 s. Change only the "CHANGE: " places: the board's content (this topic's
+   per spoken sentence, the AFTER thumbnail in the first second, the BEFORE thumbnail on the last 3 s. Changed only the marked places: the board's content (this topic's
    design), the before mistake, the three fixes in the script, the check chip. */
-/* CHANGE: the board's CSS (sizes of this topic's design). */
+/* 2 Dec 2026 fit (design/gold.md "1 Dec fit"): 16.4 s, ONE fix, AFTER thumbnail from 0.3 s, no FIX dial, no check chip. */
+
 /*css:begin*/
-.rul{position:absolute;width:24px;border-radius:6px;background:repeating-linear-gradient(180deg,rgba(24,26,36,.9) 0 2px,transparent 2px 12px) left/9px 100% no-repeat,repeating-linear-gradient(180deg,rgba(24,26,36,.75) 0 2px,transparent 2px 60px) left/16px 100% no-repeat,linear-gradient(90deg,#ece7dd,#dcd5c7);box-shadow:0 10px 26px rgba(0,0,0,.35);z-index:1}
-.rul.r{transform:scaleX(-1)}
-#board{left:66px;top:396px;width:408px;height:368px;border-radius:14px;border:10px solid #6b4a2e}
-.sp{position:absolute;left:28px;white-space:nowrap;font-family:'Space Grotesk'}
-#h0{top:20px;font:700 30px 'Space Grotesk';letter-spacing:-.01em}
-#h1{top:60px;font:500 14px 'Space Grotesk';letter-spacing:.18em}
-.it{font:700 21px 'Space Grotesk'}.ds{font:400 15px 'Space Grotesk'}
-#chk{left:292px;top:676px;width:176px;padding:9px 11px;border-radius:16px;background:#141827;border:1.5px solid #2a3150;box-shadow:0 14px 30px rgba(0,0,0,.5);z-index:28;opacity:0;font-family:'Space Grotesk'}
-#chk .sw{display:inline-block;width:24px;height:24px;border-radius:8px;vertical-align:middle;border:2px solid rgba(255,255,255,.2)}
-#chk .lb{display:block;font:700 11px 'Space Grotesk';letter-spacing:.16em;color:#9aa1b8;margin-bottom:5px}
-#chk .rs{display:inline-block;margin-left:8px;font:900 19px var(--d);vertical-align:middle}
-#chk .rt{display:block;margin-top:6px;font:700 21px 'Space Grotesk';color:#fff;letter-spacing:.02em;white-space:nowrap}
-#drop{position:absolute;left:0;top:0;width:34px;height:34px;z-index:31;opacity:0;pointer-events:none}
+#board{left:66px;top:396px;width:408px;height:368px;border-radius:6px;border:0;background:#f1ead8}
+.sp{position:absolute;left:28px;white-space:nowrap;font-family:'Space Grotesk';color:#2b241e}
+#h0{top:44px;font:700 38px 'Space Grotesk';letter-spacing:.02em}
+#num{position:absolute;left:0;top:140px;width:408px;height:80px}
+#num b{position:absolute;top:0;width:34px;text-align:center;font:700 54px/80px 'Space Grotesk';color:#2b241e}
+#slips{position:absolute;left:0;right:0;bottom:0;height:78px;background:repeating-linear-gradient(90deg,transparent 0 47px,rgba(43,36,30,.45) 47px 49px) ,linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.07) 100%);border-top:2px dashed rgba(43,36,30,.5)}
+.tape{position:absolute;top:-10px;width:70px;height:26px;background:rgba(255,236,170,.75);box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
+#board{z-index:2}
+.peek{position:absolute;z-index:1;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.peek u{position:absolute;left:14px;height:7px;border-radius:3px;background:rgba(43,36,30,.28)}
+#mini{position:absolute;left:30px;top:772px;width:160px;height:144px;border-radius:6px;background:#f1ead8;z-index:26;opacity:0;transform-origin:0 0;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+#mini .mh{position:absolute;left:10px;top:9px;font:700 14px 'Space Grotesk';color:#2b241e;letter-spacing:.03em;white-space:nowrap}
+#mini .mn{position:absolute;left:0;right:0;top:52px;text-align:center;font:700 21px 'Space Grotesk';color:#2b241e;white-space:nowrap}
+#mini .ms{position:absolute;left:0;right:0;bottom:0;height:26px;border-top:2px dashed rgba(43,36,30,.5);background:repeating-linear-gradient(90deg,transparent 0 15px,rgba(43,36,30,.45) 15px 16px)}
+.otag{position:absolute;left:0;top:0;padding:7px 12px;border-radius:9px;font:900 15px/1 var(--d);letter-spacing:.1em;color:#0b0d16;opacity:0;z-index:28;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)}
 /*css:end*/
-/* CHANGE: the board markup: this topic's design as a believable first draft (rules-c3.md B1-B2). */
 /*board:begin*/
-<div class="rul" style="left:8px;top:400px;height:246px"></div><div class="rul r" style="left:508px;top:400px;height:246px"></div>
+<div class="peek" style="left:4px;top:418px;width:108px;height:300px;background:#8f8470;transform:rotate(-3deg)"><u style="top:30px;width:70%"></u><u style="top:46px;width:50%"></u><u style="top:150px;width:80%"></u><u style="top:166px;width:40%"></u></div>
+<div class="peek" style="left:428px;top:436px;width:108px;height:290px;background:#6e8374;transform:rotate(4deg)"><u style="top:34px;width:60%"></u><u style="top:50px;width:75%"></u><u style="top:140px;width:50%"></u><u style="top:156px;width:70%"></u></div>
 <div id="board" class="board">
-  <div class="sp" id="h0">Today's specials</div>
-  <div class="sp" id="h1">FROM THE KITCHEN</div>
-  <div class="sp it" id="i0" style="top:100px">Pumpkin soup</div><div class="sp ds" id="j0" style="top:128px">with toasted seeds and warm bread</div>
-  <div class="sp it" id="i1" style="top:164px">Cheese toastie</div><div class="sp ds" id="j1" style="top:192px">three cheeses, sourdough, chutney</div>
-  <div class="sp it" id="i2" style="top:228px">Masala chai</div><div class="sp ds" id="j2" style="top:256px">brewed slow with fresh ginger</div>
-  <div class="sp it" id="i3" style="top:292px">Carrot cake</div>
+  <div class="sp" id="h0">ROOM TO LET</div>
+  <div id="num"></div>
+  <div id="slips"></div>
 </div>
-<div id="chk" class="a"><span class="lb">CONTRAST</span><i class="sw" id="cw1"></i><i class="sw" id="cw2" style="margin-left:6px"></i><span class="rs" id="crs">FAIL</span><span class="rt" id="crt"></span></div>
-<svg id="drop" class="a" viewBox="0 0 34 34"><path d="M24 4 L30 10 L14 26 L6 28 L8 20 Z" fill="#fff" stroke="#0b0d16" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="27" r="3" fill="#ffb35a"/></svg>
+<div id="mini" class="a" aria-hidden="true"><div class="mn">555 014 2387</div><div class="ms"></div></div>
+<div id="ob" class="otag a" style="background:#ff6b6b">BEFORE</div><div id="oa" class="otag a" style="background:#5ee0a0">AFTER</div>
 /*board:end*/
-/* CHANGE: the three fixes: each lands on its spoken sentence (rules-c3.md V1-V3; critic D2). */
 /*script:begin*/
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#5ee0a0', '#ffb35a');
-  // spoken sentences with breaths (rules-c3.md V1-V3); the before is the common "soft grey looks elegant" choice, about 2.4 : 1 (B1), not text too faint to exist
-  var TEXT = "This menu is hard to read. The soft grey looked nice, but it's too light. Turns out, text needs contrast. First, darken the words. Next, lighten the board slightly. Then check the ratio. Aim for four point five. Same menu, now easy to read.";
-  var DUR = 21.2, BX = 66, BY = 396, V, PH, A = {}, CAM;
-  var TA = [158, 152, 142], TB = [43, 36, 30], GA = [238, 231, 216], GB = [250, 246, 238];   // text grey -> near black, board beige -> warm white
-  var IDS = ['h0', 'h1', 'i0', 'j0', 'i1', 'j1', 'i2', 'j2', 'i3'];
-  function rgb(a){ return 'rgb(' + a.map(function(v){ return Math.round(v); }).join(',') + ')'; }
-  function mixc(a, b, k){ return [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)]; }
-  function lum(c){ var v = c.map(function(x){ x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
-  function ratio(a, b){ var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05); }   // WCAG contrast ratio
-  function at(w, n){ return V.at(w, n); }
+  // five spoken sentences with breaths (rules-c3.md V1-V3, audit A1-A3: one fix, 16-17 s)
+  var TEXT = "Try to remember this number. Ten digits in a row, and it's gone. Turns out, we remember in small groups. Split it in three. Same number, now it sticks.";
+  var DUR = 16.4, BX = 66, BY = 396, V, PH, A = {}, CAM, NUM = '5550142387', DG = [], SH = [0, 0, 0, 18, 18, 18, 36, 36, 36, 36];
+  var n = $('num'); for (var i = 0; i < 10; i++) { var b = document.createElement('b'); b.textContent = NUM[i]; n.appendChild(b); DG.push(b); }
+  function at(w, k){ return V.at(w, k); }
   function anchors(words){
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
-    A.hook = at('The') - .1; A.read = at('light'); A.turns = at('Turns'); A.con = at('contrast'); A.f1 = at('First'); A.dark = at('darken'); A.f2 = at('Next'); A.light = at('lighten'); A.f3 = at('Then'); A.ratio = at('ratio'); A.four = at('four');
-    A.same = at('Same'); A.readable = at('read', 2); A.proof = A.readable + .8; A.e1 = A.proof + 1.2; A.e2 = A.e1 + .9; A.end = Math.min(DUR - .2, A.e2 + 1.5);   // the payoff word, the before/after proof, the ticks, the frame, a hold
+    A.hook = at('Try') - .1; A.hout = at('Ten') - .05; A.gone = at('gone'); A.turns = at('Turns'); A.groups = at('groups'); A.split = at('Split'); A.three = at('three');
+    A.same = at('Same'); A.sticks = at('sticks'); A.proof = A.sticks + .8; A.e1 = A.proof + 1.2; A.e2 = A.e1 + .9; A.end = Math.min(DUR - .2, A.e2 + 1.4);
     window.COVER = .6;
-    var S = DT.S; S.sting(0); [.35, .65].forEach(function(t0, i){ S.land(t0 + .05, 270, i + 1); KM.cue({ t: t0, k: 'tick', g: .08, p: i, x: 270, synth: true }); }); S.whoosh(0, 270, .4);
-    S.stamp(A.read + .1, 270); S.tint(A.con, 270);
-    S.rise(A.f1 - .4, .45); for (var i = 0; i < 9; i++) S.land(A.dark + .1 + i * .08, 140 + i * 25, i); A.d1 = A.dark + 1; S.done(A.d1, 270, 0);
-    S.rise(A.f2 - .1, .4); S.tint(A.light, 270); S.drag(A.light - .1, .6, 120, 420); A.d2 = A.light + .6; S.done(A.d2, 270, 2);
-    S.rise(A.f3 - .1, .4); S.click(A.ratio - .2, 200); S.click(A.ratio + .2, 330); S.whoosh(A.ratio, 400, .3); S.stamp(A.four + .2, 400); A.d3 = A.four + .6; S.done(A.d3, 400, 4);
-    S.reveal(A.readable); S.flip(A.proof, .5); S.land(A.e1, 200, 5); S.done(A.e2, 270, 6);
+    var S = DT.S; S.sting(0); [.4, .8].forEach(function(t0, i){ S.land(t0, 270, i + 1); }); S.whoosh(0, 270, .4);
+    S.stamp(A.gone + .1, 200); S.tint(A.groups, 270);
+    S.rise(A.split - .4, .45); S.drag(A.split, .6, 120, 420); A.d1 = A.three + .1; S.done(A.d1, 270, 0);
+    S.stamp(A.sticks + .1, 270); S.reveal(A.sticks - .3 > A.d1 + .3 ? A.sticks - .3 : A.sticks);
+    S.flip(A.proof, .5); S.land(A.e1, 200, 5); S.done(A.e2, 270, 6);
     CAM = KM.rig({ x: 270, y: 490, z: 1.06, drift: 1 }).pull(0, .55, 270, 490, 1);
-    DT.close(CAM, A.d1, 1.09); DT.close(CAM, A.d2, 1.07);   // the first two fixes seen close; the third happens on the checker card below the board
+    DT.close(CAM, A.split, 1.09);   // the one fix seen close
     window.ALIGN = [{ at: A.end - .05, sel: '.sp', edge: 'left', why: 'every line starts on one edge' }];
     window.HOLDS = [[A.end, DUR]];
-    KM.publish(DT.score(A.same, A.f1));
+    KM.publish(DT.score(A.same, A.split));
   }
+  function digit(i, t){ var s = .2 + i * .07; if (t >= s) return NUM[i]; var h = Math.sin((i + 1) * 91.7 + Math.floor(t * 24) * 17.3) * 43758.5; return String(Math.floor((h - Math.floor(h)) * 10)); }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var c = CAM.apply($('world'), t, null); KM.lights(t, c);
     DT.intro($('board'), t + .6, .55);
-    var k2 = E.inOut3(P(t, A.light - .1, A.light + .6)), bg = mixc(GA, GB, k2); $('board').style.background = rgb(bg);
-    var txt = TA, worst = 99;
-    IDS.forEach(function(id, i){ var k = E.out3(P(t, A.dark + .1 + i * .08, A.dark + .45 + i * .08)), col = mixc(TA, TB, k); if (id === 'h1') col = mixc(col, [196, 87, 42], k * .9); $(id).style.color = rgb(col); worst = Math.min(worst, ratio(col, bg)); if (i === 2) txt = col; });
-    DT.mood(t, .34 * E.out3(P(t, A.d1 - .2, A.d1 + .5)) + .33 * E.out3(P(t, A.d2 - .2, A.d2 + .5)) + .33 * E.out3(P(t, A.d3 - .2, A.d3 + .5)));
-    DT.sweep(t, [A.d1, A.d2, A.d3, A.readable]);
-    DT.hook(t, '<i>Hard</i> <i>to</i> <em><i>read.</i></em>', A.hook);
+    var g = E.inOut3(P(t, A.split - .05, A.split + .55));          // the one fix: the row opens into 3 + 3 + 4
+    var lock = Math.sin(Math.PI * P(t, A.sticks, A.sticks + .4));
+    for (var i = 0; i < 10; i++) {
+      var d = DG[i], x = mix(34 + i * 34, 16 + i * 34 + SH[i], g); d.style.left = x.toFixed(1) + 'px'; d.textContent = digit(i, t);
+      var fade = E.out3(P(t, A.gone + i * .04, A.gone + .3 + i * .04)) * (1 - E.out3(P(t, A.turns, A.turns + .3)));   // "and it's gone": the digits drain away left to right
+      d.style.opacity = (1 - .82 * fade).toFixed(3);
+      d.style.transform = 'scale(' + (1 + .06 * lock).toFixed(3) + ')'; }
+    DT.mood(t, E.out3(P(t, A.three - .2, A.three + .5)));
+    DT.sweep(t, [A.three, A.sticks]);
+    DT.hook(t, '<i>Remember</i> <em><i>this?</i></em>', A.hout);
     var ro = 1 - P(t, A.turns - .3, A.turns);
-    [[.35, { x: BX + 20, y: BY + 16, w: 300, h: 82, r: 12 }, 'LIGHT GREY', BX + 24, BY + 350], [.65, { x: BX + 20, y: BY + 102, w: 368, h: 240, r: 14 }, 'LOW CONTRAST', BX + 160, BY + 350]].forEach(function(q, i){
-      DT.box('ring' + i, q[1], P(t, q[0], q[0] + .3) * ro, '#ff5f5f'); DT.chip('rl' + i, q[2], q[3], q[4], P(t, q[0] + .1, q[0] + .35) * ro, 'r sm'); });
-    DT.chip('rd', 'TOO <b>LIGHT</b>', 300, 396, P(t, A.read - .1, A.read + .2) - P(t, A.turns - .2, A.turns + .1), 'r');
-    DT.chip('con', 'TEXT NEEDS <b>CONTRAST</b>', 120, 396, P(t, A.con - .1, A.con + .2) - P(t, A.f1 - .2, A.f1 + .1));
-    var sk = P(t, A.dark + .05, A.dark + 1); DT.line('scan', BX + 6, BY + 16 + sk * 320, BX + 402, BY + 16 + sk * 320, sk > 0 && sk < 1 ? 1 : 0, '#ffb35a', 3);
-    DT.chip('c1', 'DARKEN <b>THE WORDS</b>', 120, 396, P(t, A.dark, A.dark + .3) - P(t, A.f2 - .1, A.f2 + .2));
-    DT.sel('s2', { x: BX - 6, y: BY - 6, w: 420, h: 380 }, P(t, A.light - .3, A.light) * (1 - P(t, A.d2 + .2, A.d2 + .5)));
-    DT.chip('c2', 'LIGHTER <b>BOARD</b>', 280, 396, P(t, A.light, A.light + .3) - P(t, A.f3 - .1, A.f3 + .2));
-    // fix three: the eyedropper samples the words, then the board; the checker card shows both swatches, PASS, then the minimum as the voice says it
-    var dr = $('drop'), dk = [[A.ratio - .4, 300, 520], [A.ratio - .2, 150, 512], [A.ratio + .2, 380, 600], [A.ratio + .6, 400, 720]], dx = dk[0][1], dy = dk[0][2];
-    for (var i = 0; i < dk.length - 1; i++) if (t >= dk[i][0]) { var u = E.inOut3(P(t, dk[i][0], dk[i + 1][0])); dx = mix(dk[i][1], dk[i + 1][1], u); dy = mix(dk[i][2], dk[i + 1][2], u); }
-    dr.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + (dy - 30).toFixed(1) + 'px)'; dr.style.opacity = (P(t, A.ratio - .6, A.ratio - .4) * (1 - P(t, A.ratio + .6, A.ratio + .9))).toFixed(3);
-    var ck = E.back(P(t, A.ratio - .1, A.ratio + .3), 1.8), ch = $('chk'); ch.style.opacity = (cl(ck) * (1 - P(t, A.proof - .35, A.proof - .05))).toFixed(3);   // the checker leaves before the before/after proof ch.style.transform = 'translateY(' + ((1 - ck) * 30).toFixed(1) + 'px)';
-    var was = t < A.ratio + .45; $('cw1').style.background = rgb(was ? TA : txt); $('cw2').style.background = rgb(was ? GA : bg); var ok = !was && worst >= 4.5;   // the checker first reads the old pair (FAIL), then the fixed one (PASS)
-    $('crs').textContent = ok ? 'PASS' : 'FAIL'; $('crs').style.color = ok ? '#5ee0a0' : '#ff6b6b';
-    $('crt').textContent = t >= A.four ? 'MIN 4.5 : 1' : '';
-    DT.chip('c3', 'CHECK <b>THE RATIO</b>', 120, 396, P(t, A.ratio, A.ratio + .3) - P(t, A.same - .2, A.same + .1));
-    [[A.d1, BX + 200, BY + 150], [A.d2, BX + 200, BY + 200], [A.d3, 390, 720]].forEach(function(d, j){ DT.burst('b' + j, d[1], d[2], t, d[0], '#ffb35a'); });
-    var br = Math.max(Math.sin(Math.PI * P(t, A.d1, A.d1 + .35)), Math.sin(Math.PI * P(t, A.d2, A.d2 + .35)), Math.sin(Math.PI * P(t, A.d3, A.d3 + .35)));
+    DT.box('ring0', { x: BX + 4, y: BY + 136, w: 400, h: 90, r: 12 }, P(t, .45, .75) * ro, '#ff5f5f'); 
+    DT.chip('con', 'WE REMEMBER <b>IN GROUPS</b>', 100, 396, P(t, A.groups - .1, A.groups + .2) - P(t, A.split - .2, A.split + .1));
+    DT.chip('c1', 'SPLIT <b>IN THREE</b>', 150, 396, P(t, A.split, A.split + .3) - P(t, A.same - .2, A.same + .1));
+    [[16, 118], [136, 238], [256, 392]].forEach(function(r, j){ var u = P(t, A.three - .1 + j * .1, A.three + .3 + j * .1); DT.line('br' + j, BX + r[0] + 6, BY + 232, BX + r[1] - 6, BY + 232, u, '#2fb37a', 5); });
+    DT.burst('b0', BX + 200, BY + 232, t, A.d1, '#ffb35a');
+    var br = Math.sin(Math.PI * P(t, A.d1, A.d1 + .35));
     $('board').style.boxShadow = '0 30px 70px rgba(0,0,0,.55),0 0 0 ' + (3 * br).toFixed(1) + 'px rgba(255,179,90,.55)';
+    // the first second holds both: the AFTER thumbnail beside the BEFORE board
+    var mo = P(t, .25, .5) * (1 - P(t, A.turns - .2, A.turns + .1)), mk = $('mini');
+    mk.style.opacity = mo.toFixed(3); mk.style.transform = 'translate(0px,' + ((1 - E.out3(P(t, .25, .6))) * 40).toFixed(1) + 'px) rotate(-5deg)';
+    $('oa').style.opacity = mo.toFixed(3); $('oa').style.transform = 'translate(200px,752px)';
+    $('ob').style.opacity = mo.toFixed(3); $('ob').style.transform = 'translate(' + (BX + 14) + 'px,' + (BY + 350) + 'px)';
     DT.proof(t, A.proof, { flash: .5, x: 30, y: 772, s: .34, tx: 180, ty: 752 });
-    DT.chip('win', 'SAME MENU · <b>READABLE</b>', 120, 396, P(t, A.readable - .2, A.readable + .1) - P(t, A.e2 - .2, A.e2 + .1), 'g'); DT.chip('win2', 'CONTRAST · <b>PASS</b>', 150, 396, P(t, A.e2, A.e2 + .3), 'g');
-    // the tail: a green tick on each special in turn, then the board frame
-    for (var j = 0; j < 4; j++) { var yy = BY + [112, 176, 240, 304][j]; DT.line('tk' + j + 'a', BX + 340, yy, BX + 348, yy + 8, P(t, A.e1 + j * .12, A.e1 + .15 + j * .12), '#2fb37a', 4); DT.line('tk' + j + 'b', BX + 348, yy + 8, BX + 364, yy - 10, P(t, A.e1 + .1 + j * .12, A.e1 + .25 + j * .12), '#2fb37a', 4); }
-    DT.box('ok', { x: BX + 14, y: BY + 14, w: 380, h: 328, r: 14 }, P(t, A.e2, A.e2 + .5), '#5ee0a0');
-    DT.dial(t, [{ t: 0, sym: '3', label: '3 FIXES' }, { t: A.f1, n: 1 }, { t: A.f2, n: 2 }, { t: A.f3, n: 3 }, { t: A.same, end: 1, sym: '✓', label: 'READABLE' }]);
-    DT.title(t, [{ t: A.hook, html: 'Soft, but <em>too light</em>' }, { t: A.f1, html: 'Fix 1 · <em>darker words</em>' }, { t: A.f2, html: 'Fix 2 · <em>lighter board</em>' }, { t: A.f3, html: 'Fix 3 · <em>check it</em>' }, { t: A.same, html: 'Same menu. <em>Clear.</em>' }]);
-    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), A.end, function(w){ return /^(read|light|contrast|darken|words|lighten|board|ratio)/i.test(w) ? 'var(--amb)' : null; });
+    DT.chip('win', 'SAME NUMBER · <b>IT STICKS</b>', 100, 396, P(t, A.sticks - .2, A.sticks + .1) - P(t, A.proof - .3, A.proof - .05), 'g');
+    for (var j = 0; j < 3; j++) { var xx = BX + [67, 187, 324][j], yy = BY + 262; DT.line('tk' + j + 'a', xx - 8, yy, xx, yy + 8, P(t, A.e1 + j * .12, A.e1 + .15 + j * .12), '#2fb37a', 4); DT.line('tk' + j + 'b', xx, yy + 8, xx + 16, yy - 10, P(t, A.e1 + .1 + j * .12, A.e1 + .25 + j * .12), '#2fb37a', 4); }
+    DT.chip('gr', 'GROUPS · <b>3 · 3 · 4</b>', 120, 396, P(t, A.e2 + .9, A.e2 + 1.2), 'g'); DT.burst('b1', BX + 200, BY + 232, t, A.e2 + .9, '#5ee0a0');
+    DT.box('ok', { x: BX + 4, y: BY + 4, w: 400, h: 360, r: 10 }, P(t, A.e2, A.e2 + .5), '#5ee0a0');
+    DT.dial(t, [{ t: 0, sym: '1', label: '1 FIX' }, { t: A.split, n: 1 }, { t: A.same, end: 1, sym: '✓', label: 'IT STICKS' }]);
+    DT.title(t, [{ t: A.hout, html: 'Ten digits. <em>One blur.</em>' }, { t: A.groups, html: 'Memory likes <em>small groups</em>' }, { t: A.split, html: 'The fix · <em>split in three</em>' }, { t: A.same, html: 'Same number. <em>Sticks.</em>' }]);
+    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), A.end, function(w){ return /^(number|digits|gone|groups|split|three|sticks|remember)/i.test(w) ? 'var(--amb)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
-  Promise.all(["700 30px 'Space Grotesk'", "400 15px 'Space Grotesk'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
+  Promise.all(["700 30px 'Space Grotesk'", "700 54px 'Space Grotesk'", "900 31px 'Unbounded'"].map(function(f){ return document.fonts.load(f); }))
     .then(function(){ anchors(); seek(1.2); DT.keep($('board')); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 /*script:end*/

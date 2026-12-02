@@ -3705,7 +3705,7 @@
  "showreel-56-viewport": {
   "postOn": "2026-12-02",
   "postAt": "14:00",
-  "caption": "Why is your page so tiny on a phone? \ud83d\udcf1 A phone lays a page out in a wide virtual window, then shrinks the result to fit the screen. MDN's example: a 980px page squeezed into 640px. Your text goes with it.\n\nThe fix is one line in the head:\n\n<meta name=\"viewport\" content=\"width=device-width\" />\n\nwidth=device-width tells the phone to lay the page out at the screen's own width, so 16px text stays 16px. MDN's note: initial-scale=1 is usually unnecessary.\n\nChrome on Android 18, Firefox on Android 4, Safari on iPhone 3 (MDN).\n\n\ud83d\udcbe Save this for your next page, and send it to the friend whose site looks like a postage stamp on a phone.\n\nFollow for one fix a day.",
+  "caption": "Why is your page so tiny on a phone? 📱 A phone lays a page out in a wide virtual window, then shrinks the result to fit the screen. MDN's example: a 980px page squeezed into 640px. Your text goes with it.\n\nThe fix is one line in the head:\n\n<meta name=\"viewport\" content=\"width=device-width\" />\n\nwidth=device-width tells the phone to lay the page out at the screen's own width, so 16px text stays 16px. MDN's note: initial-scale=1 is usually unnecessary.\n\nChrome on Android 18, Firefox on Android 4, Safari on iPhone 3 (MDN).\n\n💾 Save this for your next page, and send it to the friend whose site looks like a postage stamp on a phone.\n\nFollow for one fix a day.",
   "keywords": [
    "viewport meta tag",
    "responsive web design",
@@ -3743,5 +3743,35 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-c3-phone-number": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Design series · Try to remember this number. Ten digits in a row, and it's gone. (a 'Room to let' flyer on a community board with its phone number as one unbroken ten-digit row; ONE fix: split it into 3 + 3 + 4; AFTER thumbnail in the first second, BEFORE thumbnail at the end; 16.4 s)",
+  "note": "Built 2 Dec 2026 on the 1 Dec fit of the gold (design/gold.md): one fix, 16.4 s, before and after together from the first second, no FIX dial of three, no check chip. Source: NN/g 'How Chunking Helps Content Processing', read in the Sources workflow (run 46778990305): chunking divides information into distinct groups; phone numbers are shown chunked and the format varies by country; Miller 1956, about 7 chunks.",
+  "postOn": "2026-12-02",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Try to remember this number. Ten digits in a row, and it's gone. 📞\n\nTurns out, we remember in small groups. Split the same number in three (555 014 2387) and it sticks. Researchers call this chunking: grouping information into a few clear pieces so it is easier to take in. Phone numbers are written in groups for exactly this reason, and the grouping changes by country.\n\nThe fix: write a phone number on your flyer, sign or card in short groups, not one long row.\n\nSave this for your next flyer, sign or business card. What is the longest number you have ever tried to remember?",
+  "keywords": [
+   "chunking",
+   "phone number design",
+   "flyer design tips",
+   "how to format a phone number",
+   "graphic design for beginners",
+   "memory and design"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#flyerdesign",
+   "#chunking",
+   "#designhacks"
+  ],
+  "refs": [
+   "R-ref 1 Dec: first-second checklist A7"
+  ],
+  "hidden": true,
+  "hold": "Built 2 Dec 2026, render and reviewer pending; the reviewer's READY removes this hold and the hidden flag."
  }
 }
