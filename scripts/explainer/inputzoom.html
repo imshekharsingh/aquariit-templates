@@ -654,7 +654,7 @@ var KM = (function(){
     KM.sfx($('card'), A.sm - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('rl'), 'tree', 'the ruler ticks'); KM.mark($('cd'), 'tree', 'the typing ticks'); KM.mark($('sw'), 'self', 'a light sweep, quiet');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 }); KM.sfx($('card'), A.cardIn, 'enter', { size: 'medium', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .015); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB under the voice instead of 8: the lab counts speech syllables as hits, so a bed that sits nearer the voice lowers their level over it   // every cue 15 ms before its frame (reviewer, 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .04); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB under the voice instead of 8: the lab counts speech syllables as hits, so a bed that sits nearer the voice lowers their level over it   // every cue 40 ms before its frame (reviewer, 2 Dec; the louder bed moved the measured offset to +23 ms, rule at most +20)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   var CL = ['input {', ' font-size: 16px;', '}'], CLEN = CL.join('\n').length;

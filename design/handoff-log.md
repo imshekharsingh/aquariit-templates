@@ -1891,3 +1891,6 @@ Format (at most 6 lines):
 - Done: fx_db changed nothing (+6.9); the N14 median is over all hits including speech syllables (lab note), so the bed is louder (gain .5) and ducked 4 dB under the voice instead of 8 (window.CUES.mix.duck), which also moves the bed under the voice from -15 towards the 8-14 dB rule; high ticks (N5, warn only) were 0.00 a second since the louder bed.
 - Lesson: N14 is a voice-over-bed measure here; fix it with the bed, not the effects.
 - Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-fix6 · Web showreel-57-inputzoom: N14 sound offset
+- Done: with the bed nearer the voice N14's level passed (+4.8 dB, bed -11 dB under the voice) but the median hit offset moved from -25 to +23 ms (rule -60 to +20): every cue 40 ms before its frame (was 15).
+- Left: Draft run, render 2, Output QA, the fresh reviewer.
