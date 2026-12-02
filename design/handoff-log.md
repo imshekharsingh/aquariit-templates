@@ -1768,3 +1768,7 @@ Format (at most 6 lines):
 - Done: judged the real MP4 (Showreel run 46787392912): 4 fps phone-size frames, a first-second strip (0/0.5/1/2/3 s), a 2 fps contact sheet, the tail at 12-16 s, ebur128 (-13.9 LUFS), the side-by-side sheet against grey-text. First second 6 of 7 (F4 no: number about 108 px); STOP 7, REWATCH 7, PREMIUM 7 / 7.5 / 7; GOLD matches. Item 13 PASS; verdict CRITIC: READY with three upgrades and one ENHANCE line.
 - Lesson: a ten-digit row on a flyer cannot reach 130 px in the safe zone in this face; plan the giant number's face and the flyer layout around it before the build.
 - Left: READY removes hidden and hold; the owner posts at 14:00 IST.
+## 2026-12-02 · claude/c3-post-2dec · Turns Out showreel-c3-phone-number released (CRITIC: READY, posts 14:00 IST)
+- Done: reviewer READY on render 2 (merged in #2008), item 13 PASS; hidden and hold removed, postOn 2026-12-02, postAt 14:00.
+- Lesson: upgrades for the next Turns Out reel are in the review file (a 130 px+ number, one last move after 13.6 s, the title changing on "Turns out").
+- Left: the 14:00 post and its check.

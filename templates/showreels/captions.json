@@ -3817,8 +3817,6 @@
   ],
   "refs": [
    "R-ref 1 Dec: first-second checklist A7"
-  ],
-  "hidden": true,
-  "hold": "Built 2 Dec 2026, render and reviewer pending; the reviewer's READY removes this hold and the hidden flag."
+  ]
  }
 }
