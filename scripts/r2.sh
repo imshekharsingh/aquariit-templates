@@ -13,7 +13,7 @@
 #   bash scripts/r2.sh faststart <list.json>   for each reel in the app's /api/showreels list (saved to list.json) with an MP4 uploaded less
 #                                             than 14 days ago: moov atom first (-c copy, no re-encode), verified (moov before mdat, same
 #                                             duration) before it is uploaded. The app plays the full MP4 (owner, 11 Nov 2026); no 720p copy
-#   bash scripts/r2.sh promote <src> <dst> [backup]
+#   bash scripts/r2.sh promote <src> <dst> [backup]   (dst may be study/<name> to keep a copy as a Tests video, 2 Dec 2026)
 #                                             make a kept render the reel the app plays (owner's choice, e.g. a preview r3 over render 1):
 #                                             names without .mp4, folders allowed (src study/showreel-x-r3-preview, dst showreel-x, backup
 #                                             study/showreel-x-r1-backup). The old dst MP4 and cover are copied to backup first; src goes to
@@ -152,7 +152,7 @@ faststart() { # list.json from /api/showreels (owner, 6 Nov 2026: videos were sl
 
 promote() { # src dst [backup]: see the usage line above
   local src=$1 dst=$2 bak=${3:-} W d0 d1 b; W=$(mktemp -d)
-  [[ "$src" =~ ^(study/)?showreel-[a-z0-9-]+$ && "$dst" =~ ^showreel-[a-z0-9-]+$ && ( -z "$bak" || "$bak" =~ ^study/showreel-[a-z0-9-]+$ ) ]] || { echo "::error::promote: bad names"; return 1; }
+  [[ "$src" =~ ^(study/)?showreel-[a-z0-9-]+$ && "$dst" =~ ^(study/)?showreel-[a-z0-9-]+$ && ( -z "$bak" || "$bak" =~ ^study/showreel-[a-z0-9-]+$ ) ]] || { echo "::error::promote: bad names"; return 1; }
   get "v/$src.mp4" "$W/src.mp4" || { echo "::error::promote: v/$src.mp4 not found"; return 1; }
   d0=$(dur "$W/src.mp4")
   if [ -n "$bak" ]; then

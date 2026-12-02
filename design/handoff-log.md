@@ -1694,3 +1694,6 @@ Format (at most 6 lines):
 ## 2026-11-30 · claude/c3-restore-event-poster · Turns Out: event-poster entry restored (already posted 22 Nov)
 - Done: showreel-c3-event-poster's captions entry is back to its state before 30 Nov (no postOn / postAt / hidden), so the hidden repeat no longer sits on today's board next to the 17:00 line-spacing reel. The 30 Nov rebuild's post text stays in git history (commit before this one) if the owner ever picks it under a new name.
 - Left: the owner posts showreel-c3-line-spacing at 17:00 IST.
+## 2026-12-02 · claude/web-inputzoom-r3-preview · Web showreel-57-inputzoom: render 3 as a preview card (owner asked to watch it)
+- Done: scripts/r2.sh promote accepts a study/ destination (a copy kept as a Tests video, never a reel); previews.json entry showreel-pv-web-inputzoom-r3 (needsOwner false, not postable). Reel, checks and captions.json untouched; no render.
+- Left: run the R2 workflow promote (src showreel-57-inputzoom, dst study/showreel-57-inputzoom-r3-preview) after the merge, then confirm the card.
