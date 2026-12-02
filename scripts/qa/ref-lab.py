@@ -7,7 +7,7 @@ Python with ffmpeg + numpy only. Run by the "Owner answers" workflow, action ref
 Per video it prints text lines; the key-moment strips go to stderr as "B64 <file> <base64>" log lines (scripts/media/from-log.mjs turns them back into files).
 Labels that start with "ref-" are references; anything else is one of OUR reels (the scorecard compares them).
 
-1. CROP        the reel area inside a phone screen recording: pixels that change over time are the reel, the rest (black bars, the status
+import json, os, re, shutil, subprocess, sys
                and top bar, a static bottom area) is stripped. Prints "CROP x,y,w,h" in source pixels. Every later measure uses it.
 2. MOVES       main moving elements at 30 fps: changed regions tracked frame to frame; per move start, duration, travel (% of the frame),
                ease (linear / ease-out / ease-in / ease-in-out / overshoot + settle, from the speed profile) and overshoot %.
@@ -31,7 +31,7 @@ LAB V2 (owner, 28-29 Nov 2026):
                (--last3=<label>=<p1>,<p2>,<p3>, newest first) and the flag "looks like the last reels" over a threshold calibrated on reference-against-reference pairs.
 All of it is measured from pixels and audio, with simple rules (listed in the code); the strips are there to confirm by eye.
 """
-import base64, importlib.util, itertools, json, math, os, subprocess, sys, tempfile
+import base64, importlib.util, itertools, json, math, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 
 _spec = importlib.util.spec_from_file_location('ac', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'action-count.py'))
@@ -47,7 +47,18 @@ SAME_FLOOR, SAME_CEIL = 55, 90    # limits of the calibrated "looks like the las
 
 
 # ---------------------------------------------------------------- helpers
+def probe_ffmpeg(path):
+    """width, height, duration from `ffmpeg -i` when ffprobe is missing (the Tools steps fall back to a static ffmpeg without ffprobe when apt is slow; 2 Dec 2026)"""
+    t = subprocess.run(['ffmpeg', '-hide_banner', '-i', path], capture_output=True, text=True).stderr
+    d = re.search(r'Duration: (\d+):(\d+):([\d.]+)', t); v = re.search(r'Video:.*?(\d{2,5})x(\d{2,5})', t)
+    if not d or not v: raise RuntimeError('no duration or size from ffmpeg -i')
+    w, h = int(v.group(1)), int(v.group(2)); rot = re.search(r'rotation of (-?[\d.]+) degrees', t)
+    if rot and abs(int(float(rot.group(1)))) % 180 == 90: w, h = h, w
+    return w, h, int(d.group(1)) * 3600 + int(d.group(2)) * 60 + float(d.group(3))
+
+
 def probe(path):
+    if not shutil.which('ffprobe'): return probe_ffmpeg(path)
     out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:stream_side_data=rotation:format=duration',
                           '-of', 'json', path], capture_output=True, text=True).stdout
     j = json.loads(out); st = j['streams'][0]; w, h = int(st['width']), int(st['height'])

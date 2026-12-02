@@ -76,7 +76,8 @@ const mix = async () => {
 };
 await step('SOUND + MUX', mix);
 if (!existsSync(mp4)) stop('MUX', 'no muxed file');
-const total = +(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }).stdout) || 0;
+const dm = spawnSync('ffmpeg', ['-hide_banner', '-i', mp4], { encoding: 'utf8' }).stderr.match(/Duration: (\d+):(\d+):([\d.]+)/);   // ffmpeg itself: the runner's fallback ffmpeg has no ffprobe
+const total = dm ? +dm[1] * 3600 + +dm[2] * 60 + +dm[3] : 0;
 
 // ---- 4: Output QA ----
 const qa = await step('OUTPUT QA', () => run('python3', ['scripts/qa/output-qa.py', mp4, cfgPath, '--log', soundLog, '--fails', join(work, 'oqa-fails.txt')], { env: { OQA_DRAFT: '1', ...(real ? {} : { OQA_PREVIEW: '1' }) } }));

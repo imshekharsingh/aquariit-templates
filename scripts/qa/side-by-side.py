@@ -7,7 +7,7 @@
 #   Without --gold: the channel's gold reel from scripts/qa/gold.json, fetched with scripts/reel-fetch.mjs into reel-files/.
 #   --contact <mp4> [--out f.jpg]: a one-reel contact sheet instead (16 frames, 4 x 4, times printed), used for design/gold.md.
 # Needs ffmpeg, numpy, Pillow.
-import json, os, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -16,6 +16,9 @@ W, H = 390, 693
 
 
 def dur(mp4):
+    if not shutil.which('ffprobe'):   # a static ffmpeg without ffprobe (the Tools steps' fallback)
+        m = re.search(r'Duration: (\d+):(\d+):([\d.]+)', subprocess.run(['ffmpeg', '-hide_banner', '-i', mp4], capture_output=True, text=True).stderr)
+        return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
     t = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], capture_output=True, text=True).stdout
     return float(t.strip())
 
