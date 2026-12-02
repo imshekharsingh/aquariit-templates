@@ -3880,7 +3880,7 @@
  },
  "showreel-tech-same-phone": {
   "channel": "tech",
-  "postOn": "2026-12-02",
+  "postOn": "2099-01-01",
   "postAt": "17:00",
   "format": "xray",
   "device": "phone",
@@ -3919,6 +3919,6 @@
    "hero": "twin real phones (Redmi A5 / A7) on a plinth"
   },
   "hidden": true,
-  "hold": "Held until CRITIC: READY (tech rebuild 2, 2 Dec 2026)."
+  "hold": "Parked 2 Dec: owner fixing web first"
  }
 }
