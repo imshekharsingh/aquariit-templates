@@ -5,7 +5,7 @@
  "dur": 20,
  "fps": 60,
  "blur": 3,
- "shutter": 0.45,
+ "shutter": 0.25,
  "grain": 2,
  "vignette": false,
  "cover": 0.8,

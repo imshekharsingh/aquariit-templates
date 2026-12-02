@@ -654,7 +654,7 @@ var KM = (function(){
     KM.sfx($('card'), A.sm - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('rl'), 'tree', 'the ruler ticks'); KM.mark($('cd'), 'tree', 'the typing ticks'); KM.mark($('sw'), 'self', 'a light sweep, quiet');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 }); KM.sfx($('card'), A.cardIn, 'enter', { size: 'medium', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .04); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB under the voice instead of 8: the lab counts speech syllables as hits, so a bed that sits nearer the voice lowers their level over it   // every cue 40 ms before its frame (reviewer, 2 Dec; the louder bed moved the measured offset to +23 ms, rule at most +20)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .075); if (c.k === 'tick' && c.g) c.g = +(c.g * 1.6).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB under the voice instead of 8: the lab counts speech syllables as hits, so a bed that sits nearer the voice lowers their level over it   // every cue 75 ms before its frame and the ticks 1.6x louder (reviewers, 2 Dec: the final 60 fps render measured +36 ms with 40 ms, rule at most +20; no high ticks registered)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   var CL = ['input {', ' font-size: 16px;', '}'], CLEN = CL.join('\n').length;
@@ -669,7 +669,7 @@ var KM = (function(){
     var z1 = E.out3(P(t, TB[0] + .04, TB[0] + .34)) * (1 - E.inOut3(P(t, TB[0] + .85, TB[0] + 1.15)));
     var z2 = E.out3(P(t, TB[1] + .04, TB[1] + .34)) * (1 - E.inOut3(P(t, A.s1 - .1, A.s1 + .3)));
     var zb = 1 + (ZOOM - 1) * Math.min(1, z1 + z2);
-    var mk = E.inOut3(P(t, A.s1 + .25, A.s1 + .75)) * (1 - E.inOut3(P(t, A.sm - .3, A.sm + .05)));
+    var mk = E.inOut3(P(t, A.s1 + .25, A.s1 + .75)) * (1 - E.inOut3(P(t, A.sm - .7, A.sm - .4)));
     var zz, tx, ty;
     if (mk > 0) { zz = mix(1, MACRO, mk); tx = mix(0, 60, mk) - zz * mix(0, 34, mk) + (mk > 0 ? 0 : 0); ty = mix(0, 430, mk) - zz * mix(0, QY, mk); }
     else { zz = zb; var pan = -46 * E.inOut3(P(t, 2.2, 2.5)) * (1 - E.inOut3(P(t, A.s1 - .1, A.s1 + .3))); tx = QX * (1 - zb) + pan; ty = OY * (1 - zb); }
@@ -677,12 +677,12 @@ var KM = (function(){
     $('pgc').style.transform = 'translate(' + tx.toFixed(2) + 'px,' + (ty + bob).toFixed(2) + 'px) scale(' + zz.toFixed(4) + ')';
     var zn = Math.round(zb * 100);
     var fs = mix(FS0, FS1, E.out3(P(t, A.typeEnd + .05, A.typeEnd + .4)));
-    var tyS = A.stay + .4, TYT = 'maya@lumo.app', tyx = TYT; t1.style.setProperty('--caret', (t > A.s1 + .3 && t < A.sm && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0);
+    var tyS = A.stay + .4, TYT = 'maya@lumo.app', tyx = TYT; t1.style.setProperty('--caret', (t > A.s1 + .3 && t < A.sm - .6 && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0);
     if (t >= tyS && t < A.cardIn - .2) { var ph = (t - tyS) % 3.4, nn = Math.min(TYT.length, Math.floor(ph / .15)); tyx = TYT.slice(0, nn) + (Math.floor(t * 3) % 2 ? '' : '|'); }
     if (t1.__ty !== tyx) { t1.textContent = tyx; t1.__ty = tyx; }
     t1.style.fontSize = fs.toFixed(2) + 'px'; t2.style.fontSize = fs.toFixed(2) + 'px';
     // the caliper (macro beat): lines at the text's top and baseline, a dimension line between them
-    var ca = P(t, A.s1 + .55, A.s1 + .85) * (1 - P(t, A.sm - .3, A.sm - .1)), cy = QY, tp = cy - fs * .5, bt = cy + fs * .34, x0 = 14, x1 = 0;
+    var ca = P(t, A.s1 + .55, A.s1 + .85) * (1 - P(t, A.sm - .75, A.sm - .55)), cy = QY, tp = cy - fs * .5, bt = cy + fs * .34, x0 = 14, x1 = 0;
     [['c1', 0, 0, 0, 0], ['c2', 0, 0, 0, 0], ['c3', 27, tp, 1.5, bt - tp], ['c4', 23, tp - .75, 9, 1.5], ['c5', 23, bt - .75, 9, 1.5]].forEach(function(q){ var e = $(q[0]); e.style.left = q[1].toFixed(1) + 'px'; e.style.top = q[2].toFixed(1) + 'px'; e.style.width = q[3].toFixed(1) + 'px'; e.style.height = q[4].toFixed(1) + 'px'; e.style.opacity = ca.toFixed(3); });
     var bp = E.inOut3(P(t, A.fix - .2, A.fix + .35)), bc = function(a, b){ return 'rgb(' + [0, 1, 2].map(function(q){ return Math.round(mix(a[q], b[q], bp)); }).join(',') + ')'; };
     document.querySelector('.bn').style.background = 'linear-gradient(120deg,' + bc([42, 55, 60], [34, 70, 26]) + ',' + bc([61, 80, 88], [52, 112, 30]) + ' 60%,' + bc([47, 65, 70], [40, 84, 30]) + ')';
@@ -702,20 +702,20 @@ var KM = (function(){
     if (wi !== lastWord2) { if (wp) { big2.textContent = wp[1]; big2.style.color = wp[2] === 'r' ? 'var(--red)' : 'var(--acc)'; } lastWord2 = wi; }
     var pz = wi ? w[3] : 'PAGE ZOOM ' + zn + '%'; if ($('pre').textContent !== pz) $('pre').textContent = pz;
     var br = 1 + .012 * Math.sin(t * 5);
-    big.style.opacity = k.toFixed(3); big.style.transform = 'scale(' + (mix(.95, 1, k) * br).toFixed(4) + ')';
-    big2.style.opacity = (wp ? (1 - k) : 0).toFixed(3); big2.style.transform = 'scale(' + (mix(1, 1.04, k) * br).toFixed(4) + ')';
+    big.style.opacity = cl(1.6 * k - .6).toFixed(3); big.style.transform = 'scale(' + (mix(.95, 1, k) * br).toFixed(4) + ')';
+    big2.style.opacity = (wp ? cl(1 - 1.6 * k) : 0).toFixed(3); big2.style.transform = 'scale(' + (mix(1, 1.04, k) * br).toFixed(4) + ')';
     $('pre').style.opacity = cl((t - w[0]) * 6 + (wi ? 0 : 1)).toFixed(3);
     // ---- the card over the page: the rule (the big ruler), then the one line typed large; it leaves for the taps and returns small for the payoff ----
-    var card = $('card'), enterA = P(t, A.sm - .25, A.sm - .05), cOut = P(t, A.cardOut, A.cardOut + .1), bgOut = P(t, A.cardOut + .1, A.cardOut + .3), pay = P(t, A.cardIn, A.cardIn + .15);
+    var card = $('card'), enterA = P(t, A.sm - .15, A.sm + .05), cOut = P(t, A.cardOut, A.cardOut + .1), bgOut = P(t, A.cardOut + .1, A.cardOut + .3), pay = P(t, A.cardIn, A.cardIn + .15);
     var cardIn2 = t >= A.cardIn - .05, cardH = cardIn2 ? 232 : 540, cardTop = cardIn2 ? 494 : 186;
     card.style.opacity = cl(enterA * (1 - bgOut) + pay).toFixed(3); card.style.height = cardH + 'px'; card.style.top = cardTop + 'px';
     card.style.background = 'var(--frost)'; card.style.boxShadow = cardIn2 ? 'inset 0 0 0 2px rgba(98,234,62,.7)' : 'var(--edge),var(--lift)';
-    var inner = t >= A.cardIn - .05 ? P(t, A.cardIn + .1, A.cardIn + .25) : P(t, A.sm - .05, A.sm + .15) * (1 - cOut);
+    var inner = t >= A.cardIn - .05 ? P(t, A.cardIn + .1, A.cardIn + .25) : P(t, A.sm + .05, A.sm + .25) * (1 - cOut);
     var p4 = E.inOut3(P(t, A.fix - .2, A.fix + .25)), rlEl = $('rl');
     rlEl.style.opacity = (t >= A.cardIn - .05 ? 0 : inner).toFixed(3); rlEl.style.transform = 'translate(' + mix(0, 70, p4).toFixed(1) + 'px,' + mix(0, 236, p4).toFixed(1) + 'px) scale(' + mix(1, .62, p4).toFixed(3) + ')';
     $('rlab').style.opacity = (1 - P(t, A.fix - .2, A.fix + .05)).toFixed(3);
     var zf = Math.max(0, 1 - Math.abs(t - A.zflash - .15) / .2); $('zr').style.background = 'rgba(255,95,109,' + (.05 + .2 * zf).toFixed(3) + ')';
-    $('sw').style.left = (-140 + ((t * .75) % 1) * 644).toFixed(1) + 'px'; $('sw').style.opacity = (cardIn2 ? .8 * Math.sin(Math.PI * ((t * .75) % 1)) : 0).toFixed(3);
+    $('sw').style.left = (-140 + ((t * .75) % 1) * 644).toFixed(1) + 'px'; $('sw').style.opacity = '0';
     for (i = 13; i <= 16; i++) { var on = P(t, A.sm + .3 + (i - 13) * .28, A.sm + .3 + (i - 13) * .28 + .12); $('k' + i).style.background = i === 16 ? 'var(--acc)' : 'rgba(255,255,255,' + (.3 + .5 * on).toFixed(2) + ')'; $('k' + i).style.transform = 'scaleY(' + (1 + .6 * on).toFixed(2) + ')'; }
     $('ln').style.opacity = P(t, A.sm + .3 + 3 * .28, A.sm + .3 + 3 * .28 + .15).toFixed(3); $('mk').style.transform = 'scale(' + (1 + .28 * Math.sin(t * 8)).toFixed(3) + ')'; $('mk').style.left = mix(RX(12), RX(16), E.inOut3(P(t, A.slide, A.slide + .45))).toFixed(1) + 'px'; $('mk').style.background = t >= A.slide + .4 ? 'var(--acc)' : 'var(--red)';
     var sc = (t * .7) % 1; $('sc').style.left = (RX(8) + (RX(20) - RX(8)) * sc).toFixed(1) + 'px'; $('sc').style.opacity = (.55 * Math.sin(Math.PI * sc)).toFixed(3);
@@ -724,7 +724,7 @@ var KM = (function(){
     var cdOp = t >= A.cardIn - .05 ? P(t, A.cardIn + .1, A.cardIn + .25) : P(t, A.fix + .1, A.fix + .3) * (1 - cOut); $('cd').style.opacity = cdOp.toFixed(3);
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typeEnd + .05, .4, 'var(--soft)'); });
     $('cd').style.top = (cardIn2 ? 24 : 172) + 'px'; $('cd').style.left = (cardIn2 ? 24 : 14) + 'px'; $('cd').style.fontSize = (cardIn2 ? 34 : 43) + 'px'; $('cd').style.lineHeight = cardIn2 ? '1.42' : '1.6';
-    $('win').style.opacity = (t >= A.cardIn - .3 ? mix(1, .6, P(t, A.cardIn - .3, A.cardIn)) : 1).toFixed(3);
+    $('win').style.opacity = (t >= A.cardIn - .35 ? mix(1, .55, P(t, A.cardIn - .35, A.cardIn - .2)) : 1).toFixed(3);
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bk = P(t, 0, .12) * (1 - P(t, A.end + 1, A.end + 1.4)); $('band').style.opacity = bk.toFixed(3);
     KM.subs($('cap'), t, V, PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd2, j2){ return V.words[j2].s - V.lead >= A.fix - .1 && /^(sixteen|zoom|still|fix)/i.test(wd2) ? 'var(--acc)' : null; });
