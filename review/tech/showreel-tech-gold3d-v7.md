@@ -442,3 +442,39 @@ ENHANCE: open on the tension: frame 0 shows the three apps already tangled to th
 - Output QA: PACE, ENDING, STRAY, LOUD -14.5 LUFS (peak -1.4), SOUND (calm mixer, max 3 in 1 s), COLOUR, EDGES, GLOW 0.7 %, VARIETY, LOOK (0 washed-out frames), NUMBERS (now PASS, 22 large numbers in 4 places), DEAD all PASS. FLICKER FAIL on ONE moment: a jump at 12.33 s (6.9, limit 5.0), the cut to the hub close (my local screen of that window had read 5.2).
 - Real-video study (run 46305738418): 2.05 picture actions a second (render 8 2.53, render 7 1.75, render 6 2.49: target 2.5 NOT met), 1.37 moving at once (target 2), camera share 15 %, longest gap 2.5 s, gaps 2.7-4.4, 5.2-7.3, 9.3-11.1, 12.3-14.1, 16.6-17.7, 17.9-19.3, 20.4-22.9 s; 66 moves (28.9 per 10 s), median 0.38 s, overshoot share 23 %. The dissolves and the smoother pushes make the picture steadier and cost counted actions against render 8.
 - Reviewer: session_01YGjqKJbhigL3cMLn7F8pw6 (tag critic) writes "Reviewer (render 9)" on branch claude/v7-r9-critic and says whether to freeze v7.
+
+## Reviewer (render 9, real MP4) (main account, 2 Dec 2026 06:04 IST)
+Source: the REAL MP4 R2 study/showreel-tech-gold3d-v7-r9-preview.mp4 (22.87 s, 1080x1920, 30 fps), fetched this time (the 30 Nov reviewer on claude/v7-r9-critic judged study sheets only and was never merged; its verdict was the same). Looked at: a 2 fps contact sheet at phone size (0-22.5 s), full phone-size frames at 0.0, 3.0, 9.1, 14.5, 19.6, 21.0 and 22.8 s, a 30 fps strip over 12.1-12.6 s (the FLICKER moment). Loudness measured: -14.5 LUFS integrated. Output QA from run 46300681401 (all PASS except FLICKER 12.33 s).
+
+What the real video confirms is fixed: no dark blinks at any cut; plain TOOLS label (NUMBERS pass); the New shot whole, cable seated by 16.4 s, +1 CABLE lands; 3 + 8 title set once, 11 CABLES stamp on the hub at 14.5 s, log gone; cards whole; payoff teal glow and LESS WIRING; captions in the top band on their scrim in every frame, nothing under them (caption and box likeness: pass).
+
+Faults seen on the real frames:
+1. 12.1-12.6 s: the wide-to-hub dissolve is smooth (no blink, no dark frame), so FLICKER 12.33 s is WAIVED as not visible; but for 0.3 s the two step pills ("03 / 04 THE PROBLEM" and "04 / 04 THE FIX") are stacked on each other and the 24 card ghosts through the hub.
+2. 3.0 s: an empty ghost board fades over the three apps while the caption is grey (between lines): the weakest frame; 5.5 s and 15.0 s: the same double-exposure look (board over the pay close; hub, board and Mail stacked faint).
+3. 9.1 s: the count card shows a smeared double digit (a 6 over a 0) and TANGLED is a pink smear across the Pay tile, on the reel's tension beat.
+4. 15.5-18.0 s: the dark Mail tile in the lower-left foreground is cut by two frame edges; +1 CABLE sits on the hub's corner.
+5. 19.6 s: LESS WIRING runs under the 12 card's leader and over the hub's lid; 21.0 s: the 12 card is out of focus and smeared over Notes and the board during the push.
+6. 22.8 s (last frame): Notes cut by the left edge, Chat by the right, the hub lid poking in at the top: busier than frame 0, so the loop back to the opening does not land.
+7. Pace: 2.05 picture actions a second (goal 2.5), longest gap 2.5 s; the last 2.5 s is one push with nothing new. The lower quarter of the frame is bare floor in most wides (9-15 s, 18-20 s).
+
+First second: F1 yes (Notes slams in, ONE TOOL by 0.5 s), F2 no (the problem, cables multiplying, starts at 8.5 s), F3 no, F4 no (no word 130 px+), F5 yes, F6 yes, F7 no (24 at 9.5 s). 3 of 7, under the 5 needed for a daily reel (a kit sample, noted not applied).
+STOP: 6.5/10 (frame 0 is a clean lit tile with the question, but nothing is wrong on screen yet). REWATCH: 7.0/10 (the 24 to 11 collapse at 13.9-14.6 s and the cable seating into New at 16.3 s).
+
+PREMIUM: animation 7.0/10 (t 0-1.6 slam and push clean, t 13.9-14.6 collapse clean; t 9.1 digit smear, t 3.0, 5.5, 12.3, 15.0 double exposures, t 20.4-22.9 idle push), cleanliness 6.5/10 (t 12.3 two step pills stacked, t 15.5-18 Mail cut by edges, t 19.6 label under leader, t 21.0 blurred card, t 22.8 tiles cut at both edges), premium 7.0/10 (t 6.5 pay close and t 12.6 hub close are lit and solid, t 14.5 11 CABLES; next to the owner's references the bare lower floor and the crowded end look plainer); weakest: 20.4-22.9 s, the ending: blurred card, cut tiles, nothing new.
+
+UPGRADES (for the restarted tech reels in this look, not another v7 render):
+- HIGH: cut on motion between different framings (12.3, 15.0 s) instead of dissolving; dissolve only between near-identical framings.
+- HIGH: end on a clean hold: the payoff wide with the 12 card whole and sharp for the last 1.2 s, framed like frame 0, so the replay loops.
+- HIGH: show the problem in the first second (the first cable snakes out of Notes on frame 0 and the counter starts at 1), per the first-second checklist.
+- MED: numbers snap or roll whole digits, never morph; TANGLED lands as one stamp after the count settles.
+- MED: use the lower quarter: floor reflections, cable shadows and the log card down there in the wides.
+- LOW: foreground objects either whole or fully out of frame.
+
+ENHANCE: open on the tangle itself (24 coloured cables bursting from three apps in the first second) and answer with the hub; the tension is the picture, not the question.
+
+STABLE: no (READY: no; PREMIUM 7.0 / 6.5 / 7.0, none of the three at 7.5+; Output QA: FLICKER fail waived, all else pass).
+FREEZE: yes, as the 30 Nov reviewer said. v7 render 9 is the frozen 3D kit sample; no render 10 (owner). Its parts (top caption band, lit 3D cards with set-once titles, object closes between wides, a physical payoff, the 24-to-11 set piece) are good to build tech reels from; the faults above are per-reel layout and pacing.
+
+EXACT FIX (kit pass, only if the owner ever wants another v7 render; not needed to use the kit): (1) 12.3 s and 15.0 s: hard cut on the hub's drop and on the New pop instead of 0.3 s dissolves, and keep only one step pill visible (swap it 0.2 s after the cut); (2) 3.0 s: no empty board fading in: cut straight to the board close with the first tool landing; (3) 9.0-9.2 s: the counter rolls whole digits, TANGLED stamps in at 9.3 s after the count stops; (4) 15.5-18.0 s: pull the Mail tile out of the foreground or frame it whole, +1 CABLE above the cable, clear of the hub by 24 px; (5) 19.3 s: LESS WIRING above the hub, clear of the 12 card's leader; 20.4-22.9 s: hold the payoff wide with the 12 card sharp (no push), or make the push end 1 s early and hold, every tile whole.
+
+CRITIC: NOT READY: render 9 is the cleanest v7 so far and every render 8 fault is fixed, but on the real video the shot changes show two pictures at once (3, 5.5, 12.3 and 15 s), the count smears at 9 s and the ending is blurred and cut at the edges (21-22.9 s), so it is not stable; freeze it as the kit and build tech reels from its parts. Detail: PREMIUM 7.0 / 6.5 / 7.0, STOP 6.5, REWATCH 7.0, FLICKER 12.33 s waived (no visible blink), first second 3 of 7.
