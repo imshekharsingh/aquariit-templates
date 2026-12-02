@@ -264,7 +264,7 @@ function poseD(t) {   // the wait: flat in moving air, count down, plug in
   setMix(0);
   phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, lerp(.1, .04, prog(t, B[3], B[4])));
   setBeads(t, .25 + .75 * ease(prog(t, CNT0(), B[4] + .1)), 0);   // the beads dry while the 30 MIN ring sweeps
-  wall.position.set(0, 3, -18); floor.visible = true; floor.position.y = -PD / 2 - .002;
+  wall.position.set(0, 3, -18); floor.visible = false;   // the phone on ink in moving air (Output QA LOOK: a lit floor washed the frame out)
   setAir(t, 1.0, .7, -.4, .35, 1, -.5);
 }
 function poseE(t) {   // the payoff: the plug clicks into the port, the screen turns to Charging, the camera rises to it
@@ -286,7 +286,7 @@ function shotCam(t, sh) {
   if (sh === 3) { const kk = G(prog(t, B[3], B[4]), .45);
     return { pos: V(lerp(3.4, 2.7, kk), lerp(5.0, 4.6, kk), lerp(11.2, 10.3, kk)), look: V(lerp(.1, .05, kk), lerp(1.15, 1.05, kk), lerp(2.3, 2.45, kk)), fov: 30 }; }
   const pz = PH / 2;
-  if (sh === 5) { const kh = G(prog(t, B[5], TOTAL), .4); return { pos: V(lerp(.25, 0, kh), lerp(10.1, 9.5, kh), lerp(.75, .5, kh)), look: V(0, 0, lerp(-.55, -.62, kh)), fov: 30 }; }
+  if (sh === 5) { const kh = G(prog(t, B[5], TOTAL), .4); return { pos: V(lerp(.25, 0, kh), lerp(11.3, 10.7, kh), lerp(.75, .5, kh)), look: V(.15, 0, lerp(-.75, -.8, kh)), fov: 30 }; }
   const km = G(prog(t, B[4], B[5] + .4));
   const mac = { pos: V(lerp(2.75, 2.45, km), lerp(.78, .7, km), pz + lerp(1.05, .95, km)), look: V(lerp(.25, .3, km), lerp(.06, .08, km), pz + .22) };
   return { pos: mac.pos, look: mac.look, fov: 30 };
@@ -311,7 +311,8 @@ function apply(t, sh = shotAt(t), mod = null) {
   const c = camAt(t, sh, mod);
   scene.fog = sh === 1 ? BFOG : FOG;
   keyL.intensity = sh === 1 ? 1.3 : sh === 2 ? 1.6 : sh >= 4 ? 1.5 : 2.6; rimL.intensity = sh >= 4 ? 2.0 : sh === 3 ? 2.4 : 3.0; rim2L.intensity = sh === 2 ? 2.0 : sh >= 4 ? .5 : 1.5;
-  M.wall.color.setScalar(sh === 1 ? .4 : sh >= 4 ? .3 : sh === 3 ? .7 : 1); M.floor.envMapIntensity = sh >= 4 ? .15 : 1; M.floor.clearcoat = sh >= 4 ? 0 : .7; M.floor.roughness = sh >= 4 ? .6 : .22;   // the macro's wall darker; D and E 30 % dimmer than the hook
+  M.wall.color.setScalar(sh === 1 ? .4 : sh >= 4 ? .3 : sh === 3 ? .4 : .78); M.floor.envMapIntensity = sh >= 3 ? .15 : 1; M.floor.clearcoat = sh >= 4 ? 0 : sh === 3 ? .25 : .7; M.floor.roughness = sh >= 4 ? .6 : sh === 3 ? .4 : .22;
+  M.screen.envMapIntensity = sh >= 3 ? .12 : .7; M.screen.clearcoat = sh >= 3 ? .3 : 1; M.screen.emissiveIntensity = sh === 5 ? .7 : .95;   // Output QA LOOK: a lit floor and a glossy screen read as a washed-out background   // the macro's wall darker; D and E 30 % dimmer than the hook
   if (sh === 0) poseA(t); if (sh === 1) poseB(t); if (sh === 2) poseC(t); if (sh === 3) poseD(t); if (sh >= 4) poseE(t);
   wall.lookAt(c.pos);
   scene.updateMatrixWorld(true);
