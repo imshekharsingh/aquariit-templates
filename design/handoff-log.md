@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-02 · claude/owner-chat-2dec-log · owner chat: posting paused, web first, budget
+- Owner: POSTING PAUSED until the studio is fixed, web first, then Turns Out, tech last; daily tasks keep running but send topic + storyline to the owner chat and build nothing without the owner's go (CLAUDE.md). Lab line 10 on every direction card, all channels; lab tool runs on every finished reel; new process = story go -> stills check -> draft video -> ONE render -> reviewer.
+- Dropped/parked: tech wet phone (dropped; later fixes: real rice, hand tap, visible air, AI Memory detail), tech same-phone (parked). Voice: full sentences, no shorthand openers, up to 20 s allowed.
+- Web 3 Dec showreel-57-inputzoom (hidden): render 1 reviewer NOT READY 7/7/7; owner said yes to ONE fix render, cap $20 total, voice at 1.0 with the 18 s limit lifted to 20 s. Builder session "Web reel (3 Dec)". If render 2 fails: stop, owner decides.
+- Waiting on owner: "go" typed directly in the "Web fix 1" session for the 14 unenforced rules (~$6, stop at $11). Budget: 23% of the week used on 2 Dec (~$205); this owner chat alone ~$126 (opus, 765k context). From now: owner chat on sonnet, fresh each day, never paste child transcripts; builds on sonnet; each child states and keeps a cap.
+- Tomorrow: Turns Out gets the web treatment (Owner bar section, draft gate on); Daily studio run task prompt still outdated (fix from the launcher session).
 ## 2026-12-01 · claude/owner-chat-1dec-eve · owner chat: evening decisions
 - Owner: all channels 14:00; tech Mon/Wed/Fri as THE test channel (E33, A8: 6 reels, verdict after the 6th); web and Turns Out stay on the proven formula; the other account stays stopped. Weekly review, spare night and learning review re-enabled (next Tue 8 Dec / Fri 4 Dec).
 - Done tonight: topic bank 2-8 Dec, gold '1 Dec fit' changes (builders apply), first-second checklist (A7, critic F1-F7), lab sound fix. Reel key re-saved on this environment: reviewers fetch real MP4s again (200).
