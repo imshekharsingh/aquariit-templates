@@ -13,6 +13,15 @@ How:
   The Tech reel and Showreel workflows refuse to render a reel that posts from 25 Nov without the APPROVED line (scripts/review-gate.mjs).
 - The critic checks that the reel delivers the card: the rewatch moment really happens, and so do the hook and payoff (critic.md question 44).
 
+## 10. Lab line (owner, 2 Dec 2026: "make a rule to correctly refer labs learnings starting now"), every channel
+Every direction card adds `10. Lab: ...` answering all five with times or numbers (sources: design/references.md "Lab v3 results",
+design/critic.md "Motion density"). The stills check refuses a card without it; the critic checks each in the MP4 and names misses.
+(a) KEYWORD JUMP: one key word or number per shot at 180+ px on 1080 wide, 4-10x the body text (refs median 4.8x; ours were 2.7-3.6x).
+(b) STILL GAP: no stretch over 1.5 s where nothing moves inside an object on screen.
+(c) TICKS: a high tick sound on every small change (chip, row, tag, number, toggle).
+(d) SOUND: hits land on or about 20 ms before their frame and sit at most ~6 dB over the bed; effects level with the voice; bed 8-14 dB under the voice.
+(e) HUE: the ground hue is 40+ degrees from the channel's last reel.
+
 ## Focus, structure, reason (owner, 27 Nov 2026; measured on the R-ref 27 Nov system-map reel)
 The reel the owner wants to reach moves LESS than our 3D v7 (motion per frame ~11-13 vs 21; still frames 8-13 % vs 1 %) yet reads far more
 designed. Quality comes from three things, not from more motion; every plan, every channel, every kit (2.5D, 3D, web, Turns Out) answers them:

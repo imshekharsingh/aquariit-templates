@@ -39,6 +39,7 @@ audit card, rulebooks, build the day's web and tech reels, results line). Turns 
 The "Spare usage night" scheduled task (Tue ~22:44 IST) follows **design/runbook-spare.md** (Feedback first, Spare check, growth work only, stop by 04:00 IST).
 
 ## Quality gates (nothing is called ready until all pass)
+- Lab learnings (owner, 2 Dec 2026): every direction card carries line 10 "Lab" (design/direction.md); the stills check and the critic check it, all channels.
 - Mandatory Gate: every reel passes design/mandatory.md with its review file review/<channel>/<name>.md (scripts/review-gate.mjs enforces it),
   scored against its channel rulebook (design/rules-*.md) before its ONE render.
 - Verify the output, not the input: checks measure the rendered MP4, frames at phone size and audible audio; read design/owner-feedback.md
