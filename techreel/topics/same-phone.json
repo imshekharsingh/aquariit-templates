@@ -11,20 +11,20 @@
  "speed": 1,
  "max_speed": 1,
  "gap": 0.25,
- "max_end": 18.0,
+ "max_end": 20.0,
  "lines": [
   {
-   "text": "Same phone? Forty percent more.",
+   "text": "This new phone costs forty percent more than last year's.",
    "beat": "question",
    "source": 0
   },
   {
-   "text": "Almost the same hardware.",
+   "text": "The hardware is almost the same.",
    "beat": "problem",
    "source": 0
   },
   {
-   "text": "Why? In cheap phones, memory is now 54% of parts.",
+   "text": "Why? Memory is now 54% of a cheap phone's parts, up from 20.",
    "beat": "fix",
    "source": 0
   },
@@ -34,7 +34,7 @@
    "source": 0
   },
   {
-   "text": "Same specs as last year's? Buy the cheaper one.",
+   "text": "If the specs match, buy the cheaper one.",
    "beat": "takeaway",
    "source": 1
   }
@@ -42,7 +42,7 @@
  "cues": {
   "same0": [
    0,
-   "same"
+   "new"
   ],
   "forty": [
    0,
@@ -54,7 +54,7 @@
   ],
   "almost": [
    1,
-   "almost"
+   "the"
   ],
   "hardware": [
    1,
@@ -63,10 +63,6 @@
   "why": [
    2,
    "why"
-  ],
-  "cheap": [
-   2,
-   "cheap"
   ],
   "memory2": [
    2,
@@ -80,6 +76,10 @@
    2,
    "parts"
   ],
+  "twenty": [
+   2,
+   "20"
+  ],
   "ai": [
    3,
    "ai"
@@ -90,11 +90,15 @@
   ],
   "last": [
    4,
-   "last"
+   "match"
   ],
   "samespecs": [
    4,
-   "same"
+   "if"
+  ],
+  "specs": [
+   4,
+   "specs"
   ],
   "buy": [
    4,
@@ -107,10 +111,6 @@
   "final": [
    4,
    "one"
-  ],
-  "specs": [
-   4,
-   "specs"
   ]
  },
  "sfx": [
@@ -222,6 +222,12 @@
    "impact",
    0.5,
    0
+  ],
+  [
+   "twenty",
+   "tick",
+   0.35,
+   -0.2
   ]
  ],
  "cutsound": {
@@ -270,7 +276,8 @@
   "textclear_ok": []
  },
  "say": {
-  "54%": "fifty four percent"
+  "54%": "fifty four percent",
+  "20": "twenty"
  },
  "fps": 30,
  "experiment": {
