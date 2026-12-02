@@ -3704,7 +3704,7 @@
  },
  "showreel-tech-wet-rice": {
   "channel": "tech",
-  "postOn": "2026-12-02",
+  "postOn": "2099-01-01",
   "postAt": "14:00",
   "format": "quickmyth",
   "device": "phone",
@@ -3747,7 +3747,7 @@
    "First second 1 Dec study (A7)"
   ],
   "hidden": true,
-  "hold": "Built 2 Dec 2026, render and reviewer pending; the reviewer's READY removes this hold and the hidden flag."
+  "hold": "Held 2 Dec 2026: owner rejected the look; no third render, not posted today. Stays hidden until the owner says otherwise. Render 2 only failed Output QA on one bright frame near 9.8 s (fixed in the scene, never rendered)."
  },
  "showreel-56-viewport": {
   "postOn": "2026-12-02",
