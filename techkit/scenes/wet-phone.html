@@ -332,7 +332,6 @@ function quoteCard(t) {   // Apple's own sentence (support.apple.com/102643), th
   o.fillStyle = 'rgba(244,246,248,.6)'; o.font = `600 32px ${FONT}`; o.textAlign = 'left'; o.fillText('support.apple.com', 118, y + 70);
   o.fillStyle = WHITE; o.font = `800 64px ${FONT}`; o.fillText('“Don’t put your', 118, y + 160); o.fillText('iPhone in a bag of', 118, y + 236);
   const wR = o.measureText('rice.”').width; o.fillStyle = REDC; o.fillText('rice.”', 118, y + 312);
-  const hl = eout(prog(t, C.particles - .1, C.particles + .3)); if (hl > 0) { o.fillStyle = REDC; o.fillRect(118, y + 322, wR * hl, 7); }
   o.restore(); BOXES.push(['quote', 72, 952, y + 4, y + 330]);
 }
 function waitRing(t) {   // "30 MIN" slams on "thirty" and holds; a ring beside it sweeps once while the beads dry (time passing, no counter that parks on 0)
