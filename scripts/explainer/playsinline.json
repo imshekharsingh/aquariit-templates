@@ -1,0 +1,73 @@
+{
+ "name": "showreel-58-playsinline",
+ "seek": "scripts/explainer/playsinline.html",
+ "style": "Black look with a violet accent (ground hue near neutral black, 60 degrees from the last web reel's 195): a feed page of an invented app with one video card; BEFORE every tap on play throws the video full screen and the page is gone (TAKEOVERS counted in red); the tag with its missing word and FULLSCREEN in red; one typed word, playsinline; AFTER the same tap plays and pauses the video in its card and the page stays (TAKEOVERS 0 in violet)",
+ "dur": 18,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your video jump to full screen? On an iPhone, a video without one special word plays full screen. So your whole page disappears. The fix: add playsinline to the tag. Now it plays in place, and the page stays. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    38,
+    454,
+    502,
+    676
+   ],
+   "subject": [
+    38,
+    454,
+    502,
+    676
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "jump"
+   },
+   "after": {
+    "say": "stays"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why does your video jump to full screen when you tap play? 📱 On an iPhone, a video that is missing one attribute has to play full screen, so the whole page disappears behind it.\n\nThe fix is one word on the video tag:\n\n<video src=\"clip.mp4\" controls playsinline></video>\n\nWith playsinline, the video plays right where it is and your page stays. (WebKit: video elements without playsinline require fullscreen on iPhone.) Autoplaying muted clips are a separate rule.\n\n💾 Save this for your next video block, and send it to the friend whose page keeps vanishing.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "playsinline attribute",
+  "iPhone video full screen",
+  "HTML video tag",
+  "video autoplay iOS",
+  "mobile web video",
+  "html tips",
+  "web development tips"
+ ],
+ "hashtags": [
+  "#html",
+  "#webdevelopment",
+  "#ios",
+  "#frontenddev",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://webkit.org/blog/6784/new-video-policies-for-ios/",
+   "note": "WebKit blog, New video policies for iOS (read 1 Dec 2026): <video> elements without playsinline attributes will continue to require fullscreen mode for playback on iPhone"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video",
+   "note": "MDN video (read 1 Dec 2026): playsinline is a boolean attribute that says the video is played inline, within the element's playback area"
+  }
+ ],
+ "max_len": 18
+}
