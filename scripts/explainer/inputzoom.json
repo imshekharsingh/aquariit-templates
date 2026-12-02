@@ -1,7 +1,7 @@
 {
  "name": "showreel-57-inputzoom",
  "seek": "scripts/explainer/inputzoom.html",
- "style": "Black look with an amber accent, ground hue 195 (teal-black): one huge word a beat at 118 px (236 px at 1080), a fixed step pill, a readout line (PAGE ZOOM 133% live, EXTRA ZOOM +0% after the fix), a sign-in page of an invented brand as the hero, a macro close-up, a ruler card; BEFORE the tap zooms the page to 133% (16 / 12) and cuts its edges, AFTER the same tap moves nothing (0%); the rule and the one line in one opaque card.",
+ "style": "Black look with a lime-green accent, ground hue 195 (teal-black): one huge word a beat at 118 px (236 px at 1080), a fixed step pill, a readout line (PAGE ZOOM 133% live, EXTRA ZOOM +0% after the fix), a sign-in page of an invented brand as the hero, a macro close-up, a ruler card; BEFORE the tap zooms the page to 133% (16 / 12) and cuts its edges, AFTER the same tap moves nothing (0%); the rule and the one line in one opaque card.",
  "dur": 19,
  "fps": 60,
  "blur": 3,
@@ -11,7 +11,7 @@
  "cover": 0.8,
  "palette": "black",
  "voice": {
-  "text": "Why does your page zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one web fix a day.",
+  "text": "Why does your page zoom in, when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1
  },
