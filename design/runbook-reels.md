@@ -131,6 +131,31 @@ Channel briefs: web design/rules-web.md, tech design/rules-tech.md ("Channel bri
 - Replaced code moves to attic/ in the change that replaces it. `attic/` holds retired tooling; nothing in it runs or deploys; don't build on it.
 - The app's GitHub minutes meter comes from the same workflow; set the repo variable ACTIONS_MINUTES_ALLOWANCE for Pro (3000).
 
+## The 3-gate rule (owner, 2 Dec 2026)
+Cause: the studio held 600+ rules and only the automatic checks stuck; a reel passed nearly every check and still missed every taste rule.
+Every reel passes three gates in order, then ONE real render. The bar is design/owner-bar.md (read first at every gate) and the gold reel.
+1. **STORY gate.** Topic, the full voice script (complete plain sentences), the shot list, Lab line 10 of the direction card, and the Owner bar scored
+   rule by rule (PASS or MISS with the plan for each MISS). Sent to the owner chat; **the owner gives the go**. No build before it.
+2. **STILLS gate.** Key frames side by side with the gold reel (`python3 scripts/qa/side-by-side.py`): look, layout, text, edges, keyword jump, hue, real props.
+   **The outside check approves** (a session that did not build it); the reviewer (critic) also signs the stills.
+3. **DRAFT gate.** A fast low-res video of the WHOLE reel with the real voice. Run every motion and sound QA check on it (flicker, pace, ending, sync,
+   numbers, still gap, sound timing, loudness) and fix until clean. The reviewer signs the draft too.
+   Tooling note: there is no draft mode yet (the Showreel workflow renders final quality only). Until one exists the nearest thing is the scene's own
+   frames at 30 fps plus the voice file (`node scripts/qa/frames.mjs`, `python3 scripts/qa/look.py`, preflight-all); building a real draft mode is a tooling
+   task for the owner to approve (app and tooling work waits for the owner's call, CLAUDE.md).
+Then ONE real render on GitHub, Output QA, the reviewer's final verdict. A second render only for a defect the draft could not show (name that defect in the
+review file). The review file carries one line per gate (review/TEMPLATE.md).
+
+### Every check and question, with its earliest gate
+A check or question can only fail a reel at the gate where the evidence first exists; the final run repeats all of them.
+| gate | Output QA checks (scripts/qa/output-qa.py) | reviewer questions (design/critic.md) |
+|---|---|---|
+| story | LICENCE, REUSE (facts, sources); direction-card and Lab line 10 text; Owner bar | F6, F3 (as a plan), 0, 0b, Q44 (card) |
+| stills | LOOK, HUE, GRADE, COLOUR, BLACKBG, VIBRANCY, SPREAD, EDGES, STRAY, HERO, FOCUS, SPLIT, BULK, SHEEN, GLOW, COVER, DEMO, FILL | F1-F5, F7 (stills at 0, 0.5, 1, 2, 3 s), Q1, Q2, Q11, Q12, Q18, Q23, Q28, Q30, Q42, Q43, Q47, Q52, Premium (cleanliness, premium) |
+| draft | FLICKER, CALM, DEAD, VARIETY, ELEMENTS, PACE, ENDING, NUMBERS, SYNC, SOUND (SOUND DETAIL), LOUD, MUTE; lab-lines: still gap, ticks, sound timing | Q3, Q4, Q5, Q6, Q7, Q32, Q37, Q44 (STOP, REWATCH), Q45, Premium (animation), Ambition pass |
+| final | all of the above again on the real MP4; encode checks (size, duration, audio present) | the verdict: CRITIC: READY, UPGRADES, ENHANCE (Q29) |
+Tech-only and Turns Out-only questions (Q13-Q17, Q19, Q21, Q25-Q27, Q33-Q36, Q38-Q41, Q46, Q48-Q51, D1-D4, guess Q8-Q10, Q15, Q22, Q24) keep the gate of their kind: look questions at stills, motion and sound at draft.
+
 ## Mandatory Gate (owner, 7 Nov 2026)
 design/mandatory.md: 13 items with a pass condition each, plus the FLOW items 14-17 (no undeclared cuts, no dead runs, continuity 85%+, at
 most one declared strobe) (AUTO = a script prints it, REVIEW = the builder checks the stills and writes the evidence), plus the daily musts
