@@ -3701,5 +3701,50 @@
    "payoff": "fact",
    "source": "plan"
   }
+ },
+ "showreel-tech-wet-rice": {
+  "channel": "tech",
+  "postOn": "2026-12-02",
+  "postAt": "14:00",
+  "format": "quickmyth",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "Question-and-verdict, a myth overturned by the maker: wet iPhone, skip the rice (Apple Support, liquid-detection alert page, re-read 2 Dec 2026). 16 s, 4 shots, one voice line a shot, one fix. Frame 0 is the verdict: a wet phone sinking toward a bowl of rice under a red NO beside the same phone dry in moving air under DRY. Then rice grains drift into the connector (DAMAGE), a tap on the hand with the connector down (the water falls out), the phone left in moving air while a dial fills for 30 minutes and the screen turns to Dry. Dark look, one accent (red).",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8): question-and-verdict real-product format (A6), first-second checklist (A7): the red NO beside DRY on frame 0, 4 shots, one voice line a shot, 15-18 s, one fix; lab: nothing in the first second but the verdict, the proof by 3 s",
+   "vs": "median"
+  },
+  "caption": "Wet iPhone? Skip the rice 🍚🚫\n\nApple's support page is clear: don't put your iPhone in a bag of rice, because small particles of rice could damage it.\n\nWhat Apple says to do instead: tap your iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow. After at least 30 minutes, try charging. If the alert comes back, there is still liquid in the connector: keep it in the airflow for up to a day (it can take up to 24 hours to dry). And don't use heat or compressed air.\n\nSource: Apple Support, \"If you see a liquid-detection alert on your iPhone\" (covers iPhone XS, XS Max, XR and later). Read 2 Dec 2026.\n\nDid you ever try the rice trick? 👇 Send this to a friend who just dropped their phone in water.",
+  "keywords": [
+   "wet iphone",
+   "iphone in rice",
+   "water damaged iphone",
+   "liquid detected iphone",
+   "dry a wet phone",
+   "iphone liquid detection alert",
+   "phone fell in water"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#techtips",
+   "#phonetips",
+   "#waterdamage",
+   "#techexplained"
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "wordsPerS": 2.25,
+   "shotChanges": 3,
+   "hookType": "contrast",
+   "look": "dark",
+   "hero": "wet phone beside a dry phone",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "refs": [
+   "First second 1 Dec study (A7)"
+  ]
  }
 }
