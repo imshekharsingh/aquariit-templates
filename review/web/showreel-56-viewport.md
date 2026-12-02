@@ -19,7 +19,7 @@ Eye path (rule 14): 0-1.9 s hook top-left, then down to the two panes (the stamp
 10. Facts: PASS: MDN meta name=viewport (page source mdn/content, read 2 Dec 2026) and browser-compat-data html.elements.meta.name.viewport (Chrome Android 18, Firefox Android 4, Safari iOS 3); the demo's numbers are our own model, said plainly: the 980 px window is MDN's example width, 390 px is the demo phone's width, so 16 px text shows at 16 x 390 / 980 = about 6 px (the counter reads 6) and the page is shrunk to 40%; the code on screen is the MDN recommended tag; npm run check passes
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-02, postAt 14:00, concept, experiment web-first-second-pair, palette black, style record, aiLabel false); 7 keywords, 5 hashtags, two sources
 12. Review file: PASS: this file; items 1 to 11 read PASS
-13. After the render: PENDING
+13. After the render: PASS: render 2 (Showreel run 46781431562, 2 Dec 00:44-01:01 UTC) OUTPUT QA: PASS; PACE 38 words in 11.8 s = 3.21 words/s (sentence 2 at 4.41/s ok), ENDING the last word ends 2.8 s before the video's end (14.6 s), LOUD -14.0 LUFS / true peak -2.8 dBTP, SOUND recorded CC0 samples, 12 element sounds, max 3 in 1 s, median -15.4 dB vs the voice; HUE, FOCUS, MUTE, CALM, DEAD pass (the full lines are in the run log); the reviewer's verdict follows below
 14. Cuts: PASS: FLOW: cuts 0 (declared: the split entry, the card morph at about 5.5 s)
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 74% (web: 35% or more)
