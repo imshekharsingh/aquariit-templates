@@ -19,7 +19,7 @@ AI label: false: code-drawn 3D (three.js) with a clearly rendered phone and a st
 11. Post data: PASS: captions.json entry (channel tech, postOn 2026-12-02, postAt 14:00, format quickmyth, device phone, aiLabel false, concept, experiment tech-lab-test, style, refs; hidden and held until READY); post text kept from v1 (facts unchanged, re-read today): 7 keywords, 5 hashtags, source named, a question and a share ask
 12. Review file: PASS: this file, items 1-11 and 14-17 PASS
 13. After the render: PENDING
-14. Cuts: PASS: FLOW: cuts 0 (5 declared shot changes: rack-focus dissolve A>B, whip B>C, rack-focus dissolves C>D, D>E and E>F, plus small jolts on the slam, the two taps and the plug)
+14. Cuts: PASS: FLOW: cuts 0 (5 declared shot changes: rack-focus dissolves A>B, B>C, C>D, D>E and E>F (each a different blur and direction of the story), plus small jolts on the slam, the two taps and the plug)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the last 1.2 s, the Charging screen held while the air runs on)
 16. Continuity: PASS: FLOW: continuity 97% (median step 1.4, 9 declared transitions)
 17. Strobes: PASS: FLOW: strobes 0
