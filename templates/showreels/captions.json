@@ -3822,11 +3822,11 @@
    "lengthS": 16.4,
    "wordsPerS": 1.8,
    "shotChanges": 0,
-   "hookType": "dare",
+   "hookType": "contrast",
    "look": "dark",
    "hero": "a Room to let flyer with its phone number on a community board",
    "firstSecondTension": "yes",
-   "payoff": "before-after"
+   "payoff": "tip"
   }
  }
 }
