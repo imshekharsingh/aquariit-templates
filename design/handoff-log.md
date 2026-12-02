@@ -1784,3 +1784,7 @@ Format (at most 6 lines):
 - Done: judged the builder's 18-frame sheet (75be98d) and 10 frames captured from the branch head; crane gap, tap shot, plug and payoff all fixed. One fix left: "30 MIN" is fully visible for only about 0.4 s (gone by 12.7 s) and its ring sweeps a quarter; hold it until the dissolve into shot E and finish the sweep. STILLS CHECK stays REDO naming that line only; nothing in the scene was changed.
 - Lesson: sample the key number's whole window (every 0.1-0.2 s), not one frame; a single 12.6 s still hid that the number was already fading.
 - Left: the builder holds 30 MIN, sends 12.2 / 12.6 / 12.9 s frames, the gate turns YES; then one render, Output QA, the full reviewer.
+## 2026-12-02 · claude/lookgate4-tech-wet-phone-2dec · Look gate, tech showreel-tech-wet-phone: YES (stills approved)
+- Done: re-check 3 on frames captured from the builder's head (c6abaa2): 30 MIN held 12.2-12.9 s with a full ring, exit inside the dissolve; the last open item from re-check 2 is fixed. LOOK GATE: YES and STILLS CHECK: APPROVED written in the direction card; nothing in the scene was changed.
+- Lesson: three rounds were needed because each sheet was a handful of single frames; for the gate, capture every 0.1-0.2 s across each key word and each transition from the branch head.
+- Left: the builder's one render, Output QA, then the full reviewer (sound, pacing, beads and port grain noted).
