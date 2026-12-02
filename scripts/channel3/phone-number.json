@@ -1,0 +1,95 @@
+{
+ "name": "showreel-c3-phone-number",
+ "seek": "scripts/channel3/phone-number.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 21.2,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.6,
+ "voice": {
+  "text": "CHANGE: This menu is hard to read. The soft grey looked nice, but it's too light. Turns out, text needs contrast. First, darken the words. Next, lighten the board slightly. Then check the ratio. Aim for four point five. Same menu, now easy to read.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   0.25,
+   0.3,
+   0.35,
+   0.3,
+   0.3,
+   0.3,
+   0.4
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "design-tutorial format (queue of 10)",
+  "vs": "median"
+ },
+ "caption": "CHANGE: This menu is hard to read. The soft grey looked nice, but it's too light. ☕\n\n1. Darken the words. Contrast is the difference in brightness between text and what's behind it.\n2. A lighter board. Pull the background the other way and the gap grows from both sides.\n3. Check the ratio. Aim for at least 4.5 to 1 for normal text (WCAG); a free contrast checker gives the number in seconds.\n\nSave this for your next menu, slide or sign. Which soft colour combo have you seen that nobody could read?",
+ "keywords": [
+  "colour contrast",
+  "text contrast ratio",
+  "accessible design",
+  "menu design tips",
+  "graphic design for beginners",
+  "wcag contrast"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#graphicdesign",
+  "#typography",
+  "#accessibility",
+  "#colourcontrast"
+ ],
+ "sources": [
+  {
+   "title": "How Chunking Helps Content Processing (Nielsen Norman Group)",
+   "url": "https://www.nngroup.com/articles/chunking/"
+  }
+ ],
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 21.2,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the design-tutorial stage (a café specials board on a counter) fills the frame by design"
+   }
+  ],
+  "subject": [
+   66,
+   400,
+   474,
+   764
+  ]
+ },
+ "before": {
+  "mistake": "CHANGE: light grey text on a cream board (about 2.4 to 1): the soft, elegant look that fails the 4.5 to 1 minimum for body text",
+  "source": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"
+ },
+ "_starter": {
+  "gold": "showreel-c3-grey-text",
+  "from": [
+   "scripts/channel3/design/contrast2.js",
+   "scripts/channel3/grey-text.json"
+  ],
+  "change": [
+   "voice.text (spoken sentences, a breath after each: rules-c3.md V1-V3)",
+   "before.mistake and before.source",
+   "caption, keywords, hashtags, sources",
+   "qa.subject if the board moved",
+   "note",
+   "the CHANGE: places in the concept file"
+  ],
+  "keep": "engine design, dt 2, fps, blur, shutter, grain, the stage and the board box"
+ }
+}
