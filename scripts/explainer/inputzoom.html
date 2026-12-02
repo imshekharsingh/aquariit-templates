@@ -6,73 +6,71 @@
 <title>Why does your page zoom in?</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec inputzoom, "Why does your page zoom in when you tap a box?" (owner go 2 Dec 2026; owner bar rules 7, 9, 12, 14, 15, 16, 17). One big word a beat at 118 px (236 px at 1080),
-   a fixed step pill, two chips (BEFORE / AFTER extra zoom), the sign-in page filling the width, then one card (the rule, the code). Ground hue 195. Every frame a pure function of t. */
+/* @webin20sec inputzoom, "Why does your page zoom in when you tap a box?" (owner go 2 Dec 2026; owner bar rules 7, 9, 12, 14, 15, 16, 17). v2 (owner chat, 2 Dec): the sign-in page is the hero (504 x 528 px, 38% of the frame), the huge word (118 px = 236 px at 1080) lies over its empty banner;
+   six different frames: the jump, a macro close-up of the field text with a caliper, the big ruler, code typed large over the dimmed page, the page tapped and still, the payoff. Ground hue 195. Every frame a pure function of t. */
 :root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
-#win{left:18px;top:480px;width:504px;height:305px;border-radius:28px;overflow:hidden;background:var(--pg);box-shadow:var(--edge),var(--lift)}
-#pgc{position:absolute;left:0;top:0;width:504px;height:305px;transform-origin:120px 130px}
-.br{position:absolute;left:22px;top:16px;font:700 22px/28px var(--t);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.br i{display:block;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#e6edf0,#8fa3ab)}
-.ti{position:absolute;left:22px;top:54px;font:700 30px/1 var(--t);letter-spacing:-.02em}
+#win{left:18px;top:186px;width:504px;height:520px;border-radius:28px;overflow:hidden;background:var(--pg);box-shadow:var(--edge),var(--lift)}
+#pgc{position:absolute;left:0;top:0;width:504px;height:520px;transform-origin:0 0}
+.br{position:absolute;left:22px;top:6px;font:700 20px/26px var(--t);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.br i{display:block;width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#e6edf0,#8fa3ab)}
+.bn{position:absolute;left:20px;top:14px;width:464px;height:150px;border-radius:20px;background:linear-gradient(120deg,#1b2f36,#2c4852 60%,#22393f)}
+.bn i{position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.ti{position:absolute;left:22px;top:184px;font:700 30px/1 var(--t);letter-spacing:-.02em}
 .lb{position:absolute;left:22px;font:600 15px/1 var(--t);color:var(--dim)}
-.fd{position:absolute;left:20px;width:464px;height:50px;border-radius:14px;background:#17262b;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
-.fd span{position:absolute;left:16px;top:0;line-height:52px;font-family:var(--t);font-weight:400;white-space:nowrap;color:#e9f1f3}
-.bt{position:absolute;left:20px;top:246px;width:464px;height:50px;border-radius:14px;background:#3a5058;font:700 19px/48px var(--t);text-align:center;color:#e9f1f3}
-#fgl{position:absolute;left:20px;top:110px;width:464px;height:50px;border-radius:14px;box-shadow:0 0 0 3px var(--acc);opacity:0}
-#cw{position:absolute;left:0;top:0;height:3px;border-radius:2px;background:var(--red);opacity:0}
+.fd{position:absolute;left:20px;width:464px;height:54px;border-radius:14px;background:#17262b;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
+.fd span{position:absolute;left:16px;top:0;line-height:54px;font-family:var(--t);font-weight:400;white-space:nowrap;color:#e9f1f3}
+.bt{position:absolute;left:20px;top:412px;width:464px;height:50px;border-radius:14px;background:#3a5058;font:700 19px/50px var(--t);text-align:center;color:#e9f1f3}
+.lk{position:absolute;left:22px;top:476px;font:600 15px/1 var(--t);color:#9fb4bb}
+.fp{position:absolute;left:22px;top:500px;font:400 13px/1 var(--t);color:#6f858c}
+#fgl{position:absolute;left:20px;top:250px;width:464px;height:54px;border-radius:14px;box-shadow:0 0 0 3px var(--acc);opacity:0}
+#cal i{position:absolute;background:var(--red);opacity:0}
 #fg{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.75);z-index:6;opacity:0}
 .tr{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--red);z-index:6;opacity:0}
 .rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
-#zl{position:absolute;left:14px;top:12px;padding:7px 11px;border-radius:9px;background:rgba(4,9,11,.82);font:500 15px/1 var(--m);letter-spacing:.1em;color:var(--dim);z-index:5}
-#zl b{font-weight:500;color:var(--red)}
 #pill{left:34px;top:128px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
-#pre{left:34px;top:154px;font:500 22px/1 var(--m);letter-spacing:.1em;color:var(--dim);white-space:nowrap}
-#big{left:34px;top:198px;height:128px;font:800 118px/128px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%}
-#chips{left:34px;top:328px;width:440px;display:flex;gap:16px}
-.ch{flex:1;padding:8px 14px 8px;border-radius:16px;background:rgba(255,255,255,.06)}
-.ch small{display:block;font:500 13px/1 var(--m);letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
-.ch b{display:block;height:38px;font:800 40px/38px var(--f);letter-spacing:-.04em;transform-origin:0 100%;font-variant-numeric:tabular-nums}
-#c1 b{color:var(--red)}#c1{background:rgba(255,95,109,.2)}#c2 b{color:var(--acc)}#c2{background:rgba(255,184,48,.16)}
-#cap{left:34px;top:420px;width:440px;min-height:58px;font:600 28px/1.14 var(--f);letter-spacing:-.025em}
+#pre{left:34px;top:152px;font:500 24px/1 var(--m);letter-spacing:.08em;color:var(--dim);white-space:nowrap}
+#big{left:34px;top:206px;height:128px;font:800 118px/128px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;text-shadow:0 4px 26px rgba(4,9,11,.65)}
+#cap{left:34px;top:712px;width:440px;min-height:58px;font:600 28px/1.14 var(--f);letter-spacing:-.025em}
 #cap span{display:inline-block;margin-right:.24em}
-#card{left:18px;top:480px;width:504px;height:305px;border-radius:28px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
-#cd{position:absolute;left:30px;top:24px;font:500 34px/1.42 var(--m);white-space:pre;color:var(--paper)}
+#card{left:18px;top:186px;width:504px;height:520px;border-radius:28px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
+#cd{position:absolute;left:30px;top:210px;font:500 36px/1.42 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
-.km-caret{display:inline-block;width:3px;height:36px;margin-left:2px;vertical-align:-6px;background:var(--acc)}
+.km-caret{display:inline-block;width:3px;height:42px;margin-left:2px;vertical-align:-7px;background:var(--acc)}
 #sw{position:absolute;top:0;width:140px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,184,48,.16),transparent);opacity:0}
-#rl{position:absolute;left:0;top:0;width:504px;height:305px}
-#rl .tk{position:absolute;top:150px;width:2px;height:20px;background:rgba(255,255,255,.28);transform-origin:50% 100%}
-#rl .nm{position:absolute;top:182px;font:500 22px/1 var(--m);color:var(--dim);width:60px;margin-left:-30px;text-align:center}
-#rl .z{position:absolute;top:60px;height:90px;font:500 17px/1 var(--m);letter-spacing:.1em;padding-top:8px}
-#rl .mk{position:absolute;top:128px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--red)}
-#rl .ln{position:absolute;top:70px;width:4px;height:100px;margin-left:-2px;border-radius:2px;background:var(--acc)}
+#rl{position:absolute;left:0;top:0;width:504px;height:520px}
+#rl .tk{position:absolute;top:360px;width:3px;height:34px;background:rgba(255,255,255,.3);transform-origin:50% 100%}
+#rl .nm{position:absolute;top:404px;font:500 38px/1 var(--m);color:var(--dim);width:56px;margin-left:-28px;text-align:center}
+#rl .z{position:absolute;top:196px;height:164px;font:600 24px/1 var(--m);letter-spacing:.1em;padding-top:16px}
+#rl .mk{position:absolute;top:322px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--red)}
+#rl .ln{position:absolute;top:196px;width:6px;height:200px;margin-left:-3px;border-radius:3px;background:var(--acc)}
 #fe{left:0;top:0}
-#band{left:0;top:412px;width:540px;height:68px;background:transparent}
+#band{left:0;top:708px;width:540px;height:68px;background:transparent}
 </style>
 </head>
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="win" class="a" data-subject>
     <div id="pgc">
-      <div class="br"><i></i>Lumo</div><div class="ti">Sign in</div>
-      <div class="lb" style="top:92px">Email</div><div class="fd" style="top:110px"><span id="t1">maya@lumo.app</span><i id="cw"></i></div><div id="fgl"></div>
-      <div class="lb" style="top:168px">Password</div><div class="fd" style="top:188px"><span id="t2">••••••••••</span></div>
-      <div class="bt">Sign in</div>
+      <div class="bn"><i style="left:300px;top:-60px;width:220px;height:220px"></i><i style="left:360px;top:40px;width:140px;height:140px"></i><i style="left:-40px;top:70px;width:120px;height:120px"></i></div>
+      <div class="ti">Sign in</div>
+      <div class="lb" style="top:232px">Email</div><div class="fd" style="top:250px"><span id="t1">maya@lumo.app</span></div><div id="fgl"></div>
+      <div class="lb" style="top:320px">Password</div><div class="fd" style="top:338px"><span id="t2">••••••••••</span></div>
+      <div class="bt">Sign in</div><div class="lk">Forgot your password?</div><div class="fp">By signing in you agree to the Terms of Lumo.</div>
+      <div id="cal"><i id="c1"></i><i id="c2"></i><i id="c3"></i><i id="c4"></i><i id="c5"></i></div>
     </div>
-        <div class="tr" id="tr0"></div><div class="tr" id="tr1"></div>
+    <div class="tr" id="tr0"></div><div class="tr" id="tr1"></div>
     <div class="rp" id="rp0"></div><div class="rp" id="rp1"></div><div class="rp" id="rp2"></div><div class="rp" id="rp3"></div><div class="rp" id="rp4"></div><div class="rp" id="rp5"></div><div id="fg"></div>
   </div>
 </div></div>
 <div id="pill" class="a">01 / 06 · THE BUG</div>
-<div id="pre" class="a"></div>
-<div id="big" class="a" data-hook></div>
-<div id="chips" class="a"><div class="ch" id="c1"></div><div class="ch" id="c2"></div></div>
+<div id="pre" class="a" data-hook></div>
 <div id="card" class="a"><i id="sw"></i><div id="rl"></div><div id="cd"></div></div>
+<div id="big" class="a"></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
 <div id="cap" class="a" data-subs></div>
@@ -615,15 +613,15 @@ var KM = (function(){
   [['--ink', '#04090b'], ['--pg', '#0f1b1f'], ['--frost', '#0c1519'], ['--soft', 'rgba(255,184,48,.16)'], ['--ring', 'rgba(255,184,48,.55)'], ['--on', '#1d1102']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   var TEXT = "Why does your page zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one web fix a day.", DUR = 19;
   // the rule, from WebKit's own source (WKWebViewIOS.mm, _zoomToFocusRect): zoom = 16 / field text size; skipped when it changes the page by under 10 %
-  var ZOOM = 16 / 12, FS0 = 12 * 1.4, FS1 = 16 * 1.4;   // the phone page is drawn at 1.4 screen px per CSS px
+  var ZOOM = 16 / 12, MACRO = 2.6, FS0 = 12 * 1.4, FS1 = 16 * 1.4, QX = 150, QY = 277, OY = 200;   // the phone page is drawn at 1.4 screen px per CSS px; the field centre is (QX, QY) in page px
   var CODE = '<span class="dim">input {</span>\n  <b>font-size: 16px;</b>\n<span class="dim">}</span>';
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), t2 = $('t2');
-  function ruler(){ var h = '', i, X = function(n){ return 36 + (n - 8) * 33; };
-    h += '<div class="z" style="left:' + X(8) + 'px;width:' + (X(16) - X(8)) + 'px;background:rgba(255,95,109,.14);color:var(--red);padding-left:12px;border-radius:12px 0 0 12px" id="zr">ZOOMS</div>';
-    h += '<div class="z" style="left:' + X(16) + 'px;width:' + (X(20) - X(16) + 14) + 'px;background:rgba(255,184,48,.14);color:var(--acc);padding-left:12px;border-radius:0 12px 12px 0" id="za">NO ZOOM</div>';
+  function ruler(){ var h = '', i, X = function(n){ return 28 + (n - 8) * 32.7; };
+    h += '<div class="z" style="left:' + X(8) + 'px;width:' + (X(16) - X(8)) + 'px;background:rgba(255,95,109,.14);color:var(--red);padding-left:16px;border-radius:16px 0 0 16px">ZOOMS</div>';
+    h += '<div class="z" style="left:' + X(16) + 'px;width:' + (X(20) - X(16) + 10) + 'px;background:rgba(255,184,48,.14);color:var(--acc);padding-left:12px;border-radius:0 16px 16px 0">NO ZOOM</div>';
     for (i = 8; i <= 20; i++) { h += '<i class="tk" id="k' + i + '" style="left:' + X(i) + 'px"></i>'; if (i % 4 === 0) h += '<div class="nm" style="left:' + X(i) + 'px">' + i + '</div>'; }
-    h += '<i id="sc" style="position:absolute;top:70px;width:3px;height:100px;border-radius:2px;background:rgba(255,255,255,.7);opacity:0"></i><i class="mk" id="mk" style="left:' + X(12) + 'px"></i><i class="ln" id="ln" style="left:' + X(16) + 'px"></i>';
-    h += '<div style="position:absolute;left:40px;top:240px;font:500 20px/1.3 var(--m);letter-spacing:.08em;color:var(--dim)">TEXT SIZE, IN PX</div>'; $('rl').innerHTML = h; return X; }
+    h += '<i id="sc" style="position:absolute;top:196px;width:4px;height:200px;border-radius:2px;background:rgba(255,255,255,.7);opacity:0"></i><i class="mk" id="mk" style="left:' + X(12) + 'px"></i><i class="ln" id="ln" style="left:' + X(16) + 'px"></i>';
+    h += '<div style="position:absolute;left:28px;top:468px;font:500 24px/1.3 var(--m);letter-spacing:.08em;color:var(--dim)">TEXT SIZE, IN PX</div>'; $('rl').innerHTML = h; return X; }
   var RX = ruler();
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR);
@@ -634,16 +632,14 @@ var KM = (function(){
     T.morph = KM.transition('morph', A.fix - .15, .45);
     T.fixed = KM.transition('morph', A.cardOut, .4);
     var tb = [.25, 1.55]; TB = KM.bugs(tb, { g: .42 });
-    TB.forEach(function(x, k){ KM.tap(x, 18 + 180); KM.cue({ t: x + .1, k: 'swish', d: .3, g: .36, p: k ? .3 : -.3 }); KM.cue({ t: x + .34, k: 'tick', g: .14, p: 9 }); });
+    TB.forEach(function(x, k){ KM.tap(x, 18 + QX); KM.cue({ t: x + .1, k: 'swish', d: .3, g: .36, p: k ? .3 : -.3 }); KM.cue({ t: x + .34, k: 'tick', g: .14, p: 9 }); });
+    KM.cue({ t: A.s1 + .1, k: 'swish', d: .3, g: .3, p: .6 }); KM.cue({ t: A.s1 + .5, k: 'tick', g: .14, p: 10 });
     window.COVER = +(TB[0] + .5).toFixed(2);
-    // the page lets go of the zoom when the next beat opens
     TG = []; for (var q = A.stay + .2; q < DUR - 1.2 && TG.length < 8; q += 1.15) TG.push(+q.toFixed(2));
-    TG.forEach(function(x, k){ KM.tap(x, 18 + 180); KM.cue({ t: x + .08, k: 'pop', g: .2, p: 4 + 2 * k }); });
-    // beat words: the huge word swaps with a high tick and a soft hit
-    WORDS = [[0, 'ZOOM', 'r', 'THE PAGE JUMPS', '01 / 06 · THE BUG'], [A.s1, '12 PX', 'r', 'THE TEXT IS SMALL', '02 / 06 · THE CAUSE'], [A.sm, '133%', 'r', '16 ÷ 12 =', '03 / 06 · THE RULE'],
-      [A.fix, '16 PX', 'a', 'THE FIX', '04 / 06 · THE ONE LINE'], [A.stay, 'STAYS', 'a', 'THE TAP, AFTER', '05 / 06 · THE RESULT'], [A.pay, '0%', 'a', 'EXTRA ZOOM', '06 / 06 · THE PAYOFF']];
+    TG.forEach(function(x, k){ KM.tap(x, 18 + QX); KM.cue({ t: x + .08, k: 'pop', g: .2, p: 4 + 2 * k }); });
+    WORDS = [[0, 'ZOOM', 'r', '', '01 / 06 · THE BUG'], [A.s1, '12 PX', 'r', 'THE TEXT IS SMALL', '02 / 06 · THE CAUSE'], [A.sm, '133%', 'r', '16 ÷ 12 =', '03 / 06 · THE RULE'],
+      [A.fix, '16 PX', 'a', 'THE FIX', '04 / 06 · THE ONE LINE'], [A.stay, 'STAYS', 'a', 'EXTRA ZOOM  +0%', '05 / 06 · THE RESULT'], [A.pay, '0%', 'a', 'EXTRA ZOOM', '06 / 06 · THE PAYOFF']];
     WORDS.forEach(function(w, i){ if (i) { KM.cue({ t: w[0], k: 'hit', g: .3, p: -1 + i * .3 }); KM.cue({ t: w[0] + .05, k: 'tick', g: .16, p: 8 + i }); } });
-    // the rule beat: the ruler's ticks light one by one (a tick each), the 16 line lands on its own
     for (var n = 13; n <= 16; n++) KM.cue({ t: A.sm + .3 + (n - 13) * .28, k: 'tick', g: .13, p: 5 + n % 7 });
     KM.cue({ t: 0, k: 'hit', g: .4, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3 });
     for (var c = 0, t0 = A.fix + .4; t0 + c * .1 < A.typeEnd; c++) KM.cue({ t: t0 + c * .1, k: 'tick', g: .08, p: (c * 5) % 7 });
@@ -651,66 +647,70 @@ var KM = (function(){
     for (var ty0 = A.stay + .4; ty0 < DUR - 1; ty0 += 3.4) for (var q2 = 0; q2 < 13; q2 += 2) KM.cue({ t: ty0 + q2 * .15, k: 'tick', g: .07, p: 6 + q2 % 5 });
     KM.cue({ t: DUR - .45, k: 'swish', d: .6, g: .35, p: -.6 });
     KM.mark($('win'), 'tree', 'the page moves on the tap, bug and tick cues'); KM.mark($('fg'), 'self', 'the tap cue'); ['tr0', 'tr1', 'rp0', 'rp1', 'rp2', 'rp3', 'rp4', 'rp5'].forEach(function(id){ KM.mark($(id), 'self', 'the tap cue'); });
-    KM.mark($('big'), 'tree', 'a hit and a tick on every word swap'); KM.mark($('pre'), 'self', 'with the big word'); KM.mark($('pill'), 'self', 'with the big word');
-    KM.mark($('chips'), 'tree', 'a tick on every number step');
-    KM.sfx($('card'), A.sm - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('rl'), 'tree', 'the ruler ticks'); KM.mark($('sw'), 'self', 'a light sweep, quiet'); KM.mark($('cd'), 'tree', 'the typing ticks');
+    KM.mark($('big'), 'tree', 'a hit and a tick on every word swap'); KM.mark($('pre'), 'self', 'with the big word'); KM.mark($('pill'), 'self', 'with the big word'); KM.mark($('cal'), 'tree', 'with the macro swish and tick');
+    KM.sfx($('card'), A.sm - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('rl'), 'tree', 'the ruler ticks'); KM.mark($('cd'), 'tree', 'the typing ticks'); KM.mark($('sw'), 'self', 'a light sweep, quiet');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 }); KM.sfx($('card'), A.cardIn, 'enter', { size: 'medium', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
     KM.publish();
   }
-  var lastWord = -1, lastChip = '';
+  var lastWord = -1;
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var c = CAM.apply($('world'), t, $('win')), i;
     KM.lights(t, c);
-    // ---- the page: zoom on the first two taps, back to 100 % when the cause beat opens; after the fix the taps move nothing ----
+    // ---- the page: the bug zoom (133 %, about the field) on the first two taps; a macro close-up on the field text in the cause beat; after the fix the taps move nothing ----
     var z1 = E.out3(P(t, TB[0] + .04, TB[0] + .34)) * (1 - E.inOut3(P(t, TB[0] + .85, TB[0] + 1.15)));
     var z2 = E.out3(P(t, TB[1] + .04, TB[1] + .34)) * (1 - E.inOut3(P(t, A.s1 - .1, A.s1 + .3)));
-    var z = 1 + (ZOOM - 1) * Math.min(1, z1 + z2);
-    $('pgc').style.transform = 'translateY(' + (5 * Math.sin(t * 1.7)).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
-    var tyS = A.stay + .4, TYT = 'maya@lumo.app', ty = TYT;
-    if (t >= tyS) { var ph = (t - tyS) % 3.4, nn = Math.min(TYT.length, Math.floor(ph / .15)); ty = TYT.slice(0, nn) + (Math.floor(t * 3) % 2 ? '' : '|'); }
-    if (t1.__ty !== ty) { t1.textContent = ty; t1.__ty = ty; }
+    var zb = 1 + (ZOOM - 1) * Math.min(1, z1 + z2);
+    var mk = E.inOut3(P(t, A.s1 + .25, A.s1 + .75)) * (1 - E.inOut3(P(t, A.sm - .3, A.sm + .05)));
+    var zz, tx, ty;
+    if (mk > 0) { zz = mix(1, MACRO, mk); tx = mix(0, 60, mk) - zz * mix(0, 36, mk) + (mk > 0 ? 0 : 0); ty = mix(0, 430, mk) - zz * mix(0, QY, mk); }
+    else { zz = zb; tx = QX * (1 - zb); ty = OY * (1 - zb); }
+    var bob = 4 * Math.sin(t * 1.7);
+    $('pgc').style.transform = 'translate(' + tx.toFixed(2) + 'px,' + (ty + bob).toFixed(2) + 'px) scale(' + zz.toFixed(4) + ')';
+    var zn = Math.round(zb * 100);
     var fs = mix(FS0, FS1, E.out3(P(t, A.typeEnd + .05, A.typeEnd + .4)));
+    var tyS = A.stay + .4, TYT = 'maya@lumo.app', tyx = TYT;
+    if (t >= tyS) { var ph = (t - tyS) % 3.4, nn = Math.min(TYT.length, Math.floor(ph / .15)); tyx = TYT.slice(0, nn) + (Math.floor(t * 3) % 2 ? '' : '|'); }
+    if (t1.__ty !== tyx) { t1.textContent = tyx; t1.__ty = tyx; }
     t1.style.fontSize = fs.toFixed(2) + 'px'; t2.style.fontSize = fs.toFixed(2) + 'px';
-    var zn = Math.round(z * 100);
-    var wd = t1.getBoundingClientRect().width / Math.max(.001, z), cw = $('cw'); cw.style.left = '16px'; cw.style.top = (26 + fs * .62).toFixed(1) + 'px'; cw.style.width = (wd).toFixed(1) + 'px';
-    cw.style.opacity = (P(t, A.s1 + .1, A.s1 + .35) * (1 - P(t, A.sm - .2, A.sm))).toFixed(3);
-    // the field: focus ring on every tap
+    // the caliper (macro beat): lines at the text's top and baseline, a dimension line between them
+    var ca = P(t, A.s1 + .55, A.s1 + .85) * (1 - P(t, A.sm - .3, A.sm - .1)), cy = QY, tp = cy - fs * .52, bt = cy + fs * .36, x0 = 14, x1 = 36 + 112 * (fs / FS0) + 10;
+    [['c1', x0, tp - .75, x1 - x0, 1.5], ['c2', x0, bt - .75, x1 - x0, 1.5], ['c3', 26, tp, 1.5, bt - tp], ['c4', 21, tp - .75, 11, 1.5], ['c5', 21, bt - .75, 11, 1.5]].forEach(function(q){ var e = $(q[0]); e.style.left = q[1].toFixed(1) + 'px'; e.style.top = q[2].toFixed(1) + 'px'; e.style.width = q[3].toFixed(1) + 'px'; e.style.height = q[4].toFixed(1) + 'px'; e.style.opacity = ca.toFixed(3); });
     var taps = TB.concat(TG), ring = 0; taps.forEach(function(x){ ring = Math.max(ring, P(t, x, x + .1) * (1 - P(t, x + .9, x + 1.1))); });
-    $('fgl').style.opacity = ring.toFixed(3); $('fgl').style.boxShadow = '0 0 0 3px ' + (t < A.typeEnd ? 'var(--red)' : 'var(--acc)');
-    TB.forEach(function(x, k){ KM.ripple($('tr' + k), t, x, 180, 135); }); for (var e = 0; e < 6; e++) { var mine = TG.filter(function(x, ix){ return ix % 6 === e; }), cur = mine[0]; mine.forEach(function(x){ if (t >= x - .01) cur = x; }); KM.ripple($('rp' + e), t, cur == null ? 99 : cur, 180, 135); }
-    var fo = 0, fx = 300, fy = 260; taps.forEach(function(x){ var a1 = E.inOut3(P(t, x - .35, x - .04)), l1 = E.inOut3(P(t, x + .12, x + .45)), o = cl((t - x + .35) * 5) * (1 - l1);
-      if (o > fo) { fo = o; fx = mix(250, 180, a1) + l1 * 30; fy = mix(240, 150, a1) + l1 * 60; } });
+    $('fgl').style.opacity = (ring + (mk > .5 ? .9 * mk : 0)).toFixed(3); $('fgl').style.boxShadow = '0 0 0 3px ' + (t < A.typeEnd ? 'var(--red)' : 'var(--acc)');
+    var sx = function(px){ return px }, tapX = QX, tapY = QY;
+    TB.forEach(function(x, k){ KM.ripple($('tr' + k), t, x, tapX + tx * 0, tapY - 8); });
+    for (var e = 0; e < 6; e++) { var mine = TG.filter(function(x, ix){ return ix % 6 === e; }), cur = mine[0]; mine.forEach(function(x){ if (t >= x - .01) cur = x; }); KM.ripple($('rp' + e), t, cur == null ? 99 : cur, tapX, tapY - 8); }
+    var fo = 0, fx = 300, fy = 400; taps.forEach(function(x){ var a1 = E.inOut3(P(t, x - .35, x - .04)), l1 = E.inOut3(P(t, x + .12, x + .45)), o = cl((t - x + .35) * 5) * (1 - l1);
+      if (o > fo) { fo = o; fx = mix(QX + 90, QX, a1) + l1 * 30; fy = mix(QY + 150, QY + 20, a1) + l1 * 60; } });
     $('fg').style.left = (fx - 23).toFixed(1) + 'px'; $('fg').style.top = (fy - 23).toFixed(1) + 'px'; $('fg').style.opacity = fo.toFixed(3);
-    // ---- the huge word, the pre-line and the pill: one a beat ----
+    // ---- the huge word over the banner, the pre-line and the pill: one a beat ----
     var wi = 0; for (i = 0; i < WORDS.length; i++) if (t >= WORDS[i][0]) wi = i;
     var w = WORDS[wi], k = E.back(P(t, w[0], w[0] + .26), 1.9), big = $('big');
-    if (wi !== lastWord) { big.textContent = w[1]; $('pre').textContent = wi ? w[3] : ''; $('pill').textContent = w[4]; big.style.color = w[2] === 'r' ? 'var(--red)' : 'var(--acc)'; lastWord = wi; }
+    if (wi !== lastWord) { big.textContent = w[1]; $('pill').textContent = w[4]; big.style.color = w[2] === 'r' ? 'var(--red)' : 'var(--acc)'; $('pre').style.color = w[2] === 'r' ? 'var(--dim)' : 'var(--acc)'; lastWord = wi; }
+    var pz = wi ? w[3] : 'PAGE ZOOM ' + zn + '%'; if ($('pre').textContent !== pz) $('pre').textContent = pz;
     big.style.opacity = cl(k * 5).toFixed(3); big.style.transform = 'scale(' + (mix(.8, 1, k) * (1 + .018 * Math.sin(t * 5))).toFixed(4) + ') translateY(' + ((1 - k) * 10).toFixed(2) + 'px)';
-    if (!wi) { var pz = 'PAGE ZOOM ' + zn + '%'; if ($('pre').textContent !== pz) $('pre').textContent = pz; } $('pre').style.opacity = cl((t - w[0]) * 6).toFixed(3);
-    // ---- the chips: BEFORE keeps the zoom the bug caused, AFTER shows the fixed tap ----
-    var bef = t >= TB[0] + .3 ? '+' + Math.round((ZOOM - 1) * 100) + '%' : '+0%', aft = t >= A.stay + .3 ? '+0%' : '--';
-    var pop1 = 1 + .12 * (1 - E.out3(P(t, TB[0] + .3, TB[0] + .6))), pop2 = 1 + .12 * (1 - E.out3(P(t, A.stay + .3, A.stay + .6)));
-    var key = bef + aft; if (key !== lastChip) { $('c1').innerHTML = '<small>BEFORE · EXTRA ZOOM</small><b>' + bef + '</b>'; $('c2').innerHTML = '<small>AFTER · EXTRA ZOOM</small><b>' + aft + '</b>'; lastChip = key; }
-    $('c1').firstChild && ($('c1').querySelector('b').style.transform = 'scale(' + pop1.toFixed(3) + ')'); $('c2').querySelector('b').style.transform = 'scale(' + pop2.toFixed(3) + ')';
-    $('c1').style.opacity = (t >= A.stay ? .35 : 1).toFixed(2); $('c2').style.opacity = (t >= A.stay ? 1 : .3).toFixed(2);
-    // ---- the card: the rule (ruler), then the one line typed; after the fix it leaves, and comes back small for the payoff ----
+    $('pre').style.opacity = cl((t - w[0]) * 6 + (wi ? 0 : 1)).toFixed(3);
+    // ---- the card over the page: the rule (the big ruler), then the one line typed large; it leaves for the taps and returns small for the payoff ----
     var card = $('card'), shown = P(t, A.sm - .1, A.sm + .25) * (1 - P(t, A.cardOut, A.cardOut + .3)) + P(t, A.cardIn, A.cardIn + .3), ruleA = P(t, A.sm - .1, A.sm + .2) * (1 - P(t, A.fix - .15, A.fix + .1));
-    var cardIn2 = t >= A.cardIn - .05, cardH = cardIn2 ? 225 : 305, cardTop = cardIn2 ? 560 : 480;
+    var cardIn2 = t >= A.cardIn - .05, cardH = cardIn2 ? 210 : 520, cardTop = cardIn2 ? 496 : 186;
     card.style.opacity = cl(shown).toFixed(3); card.style.height = cardH + 'px'; card.style.top = cardTop + 'px';
+    card.style.background = t >= A.fix - .1 ? 'rgba(8,14,17,.9)' : 'var(--frost)';
     $('rl').style.opacity = ruleA.toFixed(3); $('sw').style.left = (-140 + ((t * .75) % 1) * 644).toFixed(1) + 'px'; $('sw').style.opacity = (cardIn2 ? 1 : 0).toString();
-    for (i = 13; i <= 16; i++) { var on = P(t, A.sm + .3 + (i - 13) * .28, A.sm + .3 + (i - 13) * .28 + .12); $('k' + i).style.background = i === 16 ? 'var(--acc)' : 'rgba(255,255,255,' + (.28 + .5 * on).toFixed(2) + ')'; $('k' + i).style.transform = 'scaleY(' + (1 + .6 * on).toFixed(2) + ')'; }
-    $('ln').style.opacity = P(t, A.sm + .3 + 3 * .28, A.sm + .3 + 3 * .28 + .15).toFixed(3); $('mk').style.transform = 'scale(' + (1 + .28 * Math.sin(t * 8)).toFixed(3) + ')'; var sc = (t * .7) % 1; $('sc').style.left = (RX(8) + (RX(20) - RX(8)) * sc).toFixed(1) + 'px'; $('sc').style.opacity = (.55 * Math.sin(Math.PI * sc)).toFixed(3);
+    for (i = 13; i <= 16; i++) { var on = P(t, A.sm + .3 + (i - 13) * .28, A.sm + .3 + (i - 13) * .28 + .12); $('k' + i).style.background = i === 16 ? 'var(--acc)' : 'rgba(255,255,255,' + (.3 + .5 * on).toFixed(2) + ')'; $('k' + i).style.transform = 'scaleY(' + (1 + .6 * on).toFixed(2) + ')'; }
+    $('ln').style.opacity = P(t, A.sm + .3 + 3 * .28, A.sm + .3 + 3 * .28 + .15).toFixed(3); $('mk').style.transform = 'scale(' + (1 + .28 * Math.sin(t * 8)).toFixed(3) + ')';
+    var sc = (t * .7) % 1; $('sc').style.left = (RX(8) + (RX(20) - RX(8)) * sc).toFixed(1) + 'px'; $('sc').style.opacity = (.55 * Math.sin(Math.PI * sc)).toFixed(3);
     var cdOp = t < A.fix ? 0 : t < A.cardIn ? P(t, A.fix + .15, A.fix + .35) : 1; $('cd').style.opacity = cdOp.toFixed(3);
-    var mk = T.morph(t); KM.type($('cd'), CODE, t, A.fix + .35, A.typeEnd);
+    KM.type($('cd'), CODE, t, A.fix + .35, A.typeEnd);
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typeEnd + .05, .4, 'var(--soft)'); });
-    $('cd').style.top = (cardIn2 ? 20 : 24) + 'px';
-    $('win').style.opacity = (t >= A.cardIn - .05 ? mix(1, .4, P(t, A.cardIn - .05, A.cardIn + .3)) : t >= A.sm - .1 ? mix(1, .2, P(t, A.sm - .1, A.sm + .25)) * 1 : 1).toFixed(3);
-    if (t >= A.cardOut && t < A.cardIn - .05) $('win').style.opacity = mix(.2, 1, P(t, A.cardOut, A.cardOut + .3)).toFixed(3);
+    $('cd').style.top = (cardIn2 ? 22 : 210) + 'px'; $('cd').style.fontSize = (cardIn2 ? 32 : 36) + 'px';
+    var wo = 1;
+    if (t >= A.cardIn - .05) wo = mix(1, .4, P(t, A.cardIn - .05, A.cardIn + .3)); else if (t >= A.cardOut) wo = mix(.2, 1, P(t, A.cardOut, A.cardOut + .3)); else if (t >= A.fix - .1) wo = .2; else if (t >= A.sm - .1) wo = mix(1, .2, P(t, A.sm - .1, A.sm + .25));
+    $('win').style.opacity = wo.toFixed(3);
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bk = P(t, .1, .4) * (1 - P(t, A.end + 1, A.end + 1.4)); $('band').style.opacity = bk.toFixed(3);
-    KM.subs($('cap'), t, V, PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd2, j2){ return /^(sixteen|zoom|still|fix)/i.test(wd2) ? 'var(--acc)' : null; });
+    KM.subs($('cap'), t, V, PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd2){ return /^(sixteen|zoom|still|fix)/i.test(wd2) ? 'var(--acc)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR;
