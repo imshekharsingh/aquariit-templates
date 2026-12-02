@@ -3749,6 +3749,55 @@
   "hidden": true,
   "hold": "Held 2 Dec 2026: owner rejected the look; no third render, not posted today. Stays hidden until the owner says otherwise. Render 2 only failed Output QA on one bright frame near 9.8 s (fixed in the scene, never rendered)."
  },
+ "showreel-tech-wet-phone": {
+  "channel": "tech",
+  "postOn": "2026-12-02",
+  "postAt": "14:00",
+  "format": "quickmyth",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "Question-and-verdict, a myth overturned by the maker, rebuilt after the owner rejected v1: wet iPhone, skip the rice (Apple Support, liquid-detection alert page, re-read 2 Dec 2026). 16 s, 4 shots, one voice line a shot, one fix. ONE hero phone shot like a product film, large in every shot: frame 0 rice rains onto the wet phone with its real-life 'Liquid detected' alert, NO RICE slams at 0.36 s and a gust of moving air blows the rice off; a macro of the USB-C port with a rice grain lodged in it beside Apple's own sentence on a support.apple.com card; two taps on a palm with water spraying from the port; the phone flat in moving air while a giant 30 counts down to 0, the cable clicks in and the alert turns to Charging. Dark look, one accent (red, the myth and the harm only).",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8), rebuild after the owner rejected v1: one hero phone close and full-frame in every shot (product-film macro), the real-life alert on its screen, the maker's own sentence as an on-screen card by 3 s, a giant countdown; first-second checklist A7",
+   "vs": "median"
+  },
+  "caption": "Wet iPhone? Skip the rice 🍚🚫\n\nApple's support page is clear: don't put your iPhone in a bag of rice, because small particles of rice could damage it.\n\nWhat Apple says to do instead: tap your iPhone gently against your hand with the connector facing down to remove excess liquid, then leave it in a dry area with some airflow. After at least 30 minutes, try charging. If the alert comes back, there is still liquid in the connector: keep it in the airflow for up to a day (it can take up to 24 hours to dry). And don't use heat or compressed air.\n\nSource: Apple Support, \"If you see a liquid-detection alert on your iPhone\" (covers iPhone XS, XS Max, XR and later). Read 2 Dec 2026.\n\nDid you ever try the rice trick? 👇 Send this to a friend who just dropped their phone in water.",
+  "keywords": [
+   "wet iphone",
+   "iphone in rice",
+   "water damaged iphone",
+   "liquid detected iphone",
+   "dry a wet phone",
+   "iphone liquid detection alert",
+   "phone fell in water"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#techtips",
+   "#phonetips",
+   "#waterdamage",
+   "#techexplained"
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "wordsPerS": 2.25,
+   "shotChanges": 3,
+   "hookType": "myth-broken",
+   "look": "dark",
+   "hero": "one wet phone, product-film close-ups",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "refs": [
+   "R-ref 26 Nov: 9",
+   "R-ref 26 Nov: 11",
+   "R-ref 28 Nov: 15"
+  ],
+  "hidden": true,
+  "hold": "Rebuild of showreel-tech-wet-rice after the owner rejected v1 (2 Dec 2026). Held until the look gate says YES, Output QA passes and the reviewer writes READY; not posted unless READY by 13:30 IST."
+ },
  "showreel-56-viewport": {
   "postOn": "2026-12-02",
   "postAt": "14:00",
