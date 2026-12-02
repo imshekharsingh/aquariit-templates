@@ -11,7 +11,7 @@
  "cover": 0.8,
  "palette": "black",
  "voice": {
-  "text": "Why does your page zoom in, when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.",
+  "text": "Why does your page suddenly zoom in, when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1
  },
