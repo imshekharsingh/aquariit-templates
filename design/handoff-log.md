@@ -1758,3 +1758,7 @@ Format (at most 6 lines):
 - Done: the outside check found the opening BEFORE and AFTER tags swapped and the thumbnail below the safe zone; fixed (tags on their own picture, thumbnail at x 40 y 628 in the opening, y 662 at the end with the ticks lifted to clear it, tag at x 40).
 - Lesson: when a thumbnail moves, check what it now covers (here the first group's bar and tick) and the tag's own x against the 60 px safe margin.
 - Left: confirm by the stills session, then render.
+## 2026-12-02 · claude/critic-viewport-2dec · Reviewer, web showreel-56-viewport render 2: READY
+- Done: judged the real MP4 (Showreel run 46781431562): 58 phone-size frames, strips over the pinch and the re-layout, ebur128 (-14.0 LUFS), voice against subtitles, the side-by-side sheet against gold, MDN and BCD facts re-read. First second 6 of 7 (F5 no: 16 words at 1 s); STOP 7, REWATCH 7, PREMIUM 7 / 8 / 7; GOLD matches. Verdict CRITIC: READY with three upgrades and one ENHANCE line for the next web reel.
+- Lesson: a 4% camera push on a small pane does not show at phone size; explain the mechanism on the object itself (the stamp sat still 2.3-7.8 s while the voice explained it).
+- Left: the builder or owner chat marks the reel ready to post at 14:00 IST.
