@@ -1816,3 +1816,7 @@ Format (at most 6 lines):
 - Done: owner decision through the owner chat: tech parked, no preflight, no render, nothing posted today; captions.json showreel-tech-same-phone set to postOn 2099-01-01, hidden, hold "Parked 2 Dec: owner fixing web first"; review file header updated.
 - Lesson: the outside stills check was already running when the park came; its verdict lands in the direction card in a follow-up push.
 - Left: the look-gate verdict; if tech restarts, preflight-all, one render, Output QA, the reviewer.
+## 2026-12-02 · claude/tech-same-phone-notes-2dec · Tech same-phone (parked): owner script feedback and Lab line recorded
+- Done: owner feedback that reached this session late applied to the config only (no stills, no render): every voice line a full plain sentence, "up from twenty" restored, max_end 20 (owner exception for this reel; 42 words, 18.5 s simulated); direction card line 10 (Lab a-e) answered with three to-dos before the render (CHEAPER 180 px, a tick per scan stop and spec row, a ground hue 40+ degrees from ai-memory); hold text "Parked 2 Dec: owner fixing web first; render when tech's turn comes".
+- Lesson: owner-chat messages can reach a busy builder an hour late; read notifications before each stage, not only when woken.
+- Left: the look-gate verdict into the direction card; when tech's turn comes: the Lab to-dos, new stills, preflight-all, one render.
