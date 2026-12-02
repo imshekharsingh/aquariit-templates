@@ -335,9 +335,9 @@ function quoteCard(t) {   // Apple's own sentence (support.apple.com/102643), th
   o.restore(); BOXES.push(['quote', 72, 952, y + 4, y + 330]);
 }
 function waitRing(t) {   // "30 MIN" slams on "thirty" and holds; a ring beside it sweeps once while the beads dry (time passing, no counter that parks on 0)
-  const t0 = C.thirty - .08, t1 = wEnd(4); if (t < t0 - .05 || t > t1) return;
-  big('30 MIN', 'rise', WHITE, t, t0, t1, { size: 190, x: 600, y: 540, fade: .3, glow: 'rgba(244,246,248,.3)' });
-  const a = eout(prog(t, t0, t0 + .25)) * (1 - prog(t, t1 - .16, t1)), sw = ease(prog(t, t0 + .1, B[4] - .1)), cx = 168, cy = 474, r = 92;
+  const t0 = C.thirty - .1, t1 = B[4] - .02; if (t < t0 - .05 || t > t1) return;   // held until the dissolve into E, fading only inside it
+  big('30 MIN', 'rise', WHITE, t, t0, t1, { size: 190, x: 600, y: 540, fade: .2, glow: 'rgba(244,246,248,.3)' });
+  const a = eout(prog(t, t0, t0 + .25)) * (1 - prog(t, t1 - .16, t1)), sw = ease(prog(t, t0 + .12, B[4] - .1)), cx = 168, cy = 474, r = 92;
   o.save(); o.globalAlpha = a; o.lineCap = 'round';
   o.strokeStyle = 'rgba(244,246,248,.18)'; o.lineWidth = 16; o.beginPath(); o.arc(cx, cy, r, 0, Math.PI * 2); o.stroke();
   o.strokeStyle = WHITE; o.shadowColor = 'rgba(244,246,248,.45)'; o.shadowBlur = 24; o.beginPath(); o.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.002, sw)); o.stroke();
