@@ -291,7 +291,7 @@ function shotCam(t, sh) {
   const mac = { pos: V(lerp(2.75, 2.45, km), lerp(.78, .7, km), pz + lerp(1.05, .95, km)), look: V(lerp(.25, .3, km), lerp(.06, .08, km), pz + .22) };
   return { pos: mac.pos, look: mac.look, fov: 30 };
 }
-const SHAKES = () => [[T_NO, .05], [TAP1(), .03], [TAP2(), .03]];
+const SHAKES = () => [];   // no jolts: a shake at 83 rad/s flips every 1-2 frames at 30 fps (Output QA FLICKER, render 1)
 const pushTarget = (k) => k === 1 ? V(0, -PH / 2 * Math.cos(.32), PH / 2 * Math.sin(.32) + .2) : k === 4 ? V(0, 0, PH / 2) : V(0, 0, 0);
 function cutMod(t, k, side) { const d = KIT.DUR[CUTS[k].kind], u = (t - (B[k] - d / 2)) / d; return { ...KIT.cut(CUTS[k].kind, clamp(u), CUTS[k])[side], k, side }; }
 function camAt(t, sh, mod) {
@@ -350,7 +350,7 @@ function typeLayer(t) {
   const sh = shotAt(t);
   if (sh === 0) {
     if (t < T_NO) big('RICE?', 'stamp', WHITE, t, T_RQ, T_NO + .02, { size: 230, y: 520, fade: .08 });
-    else { big('NO RICE', 'slam', REDC, t, T_NO, wEnd(1), { size: 200, y: 520, fade: .12, glow: 'rgba(255,74,74,.5)' }); }
+    else { big('NO RICE', 'stamp', REDC, t, T_NO, wEnd(1), { size: 200, y: 520, fade: .22, glow: 'rgba(255,74,74,.5)' }); }
   }
   if (sh === 1) quoteCard(t);
   if (sh === 2) { big('TAP', 'slam', WHITE, t, TAP1() - .1, wEnd(3), { size: 140, y: 470, x: 215, fade: .2 });
