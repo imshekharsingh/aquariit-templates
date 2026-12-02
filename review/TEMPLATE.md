@@ -24,3 +24,8 @@ The Mandatory Gate, design/mandatory.md. One line per item: "N. <item>: PASS: <e
 20. Depth and life (c3 only, from 11 Nov): PASS: DEPTH <world>: n planes, parallax nn px, foreground yes (one per world, pasted from qa.mjs); figure actions checked every 0.1 s (name them); ambient life and its cue per world
 
 References used (design/references.md): R<n>: <technique> (<kit piece>), ... or "none"
+
+Gates (owner, 2 Dec 2026; design/runbook-reels.md "The 3-gate rule"; not yet read by review-gate.mjs):
+STORY GATE: owner go <date, where>; Owner bar (design/owner-bar.md): rules ... PASS
+STILLS GATE: outside check + reviewer sign (session, date); key frames side by side with gold: ...
+DRAFT GATE: reviewer sign (session, date); draft QA lines (flicker, pace, ending, sync, numbers, still gap, sound timing, loudness): all PASS
