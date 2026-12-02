@@ -1873,3 +1873,33 @@ Format (at most 6 lines):
 ## 2026-12-02 · claude/web-inputzoom-render · Web showreel-57-inputzoom: the one render and Output QA (PASS)
 - Done: the Showreel render (run 46882687494, 18.0 s, voice 15.9 s) and its Output QA PASS; demo-hues.json line (105 deg) and review item 13 written. Final-render lab misses to hand to the reviewer: a 2.9 s stretch with nothing new (the draft said 1.3 s), 0.06 high ticks a second, sound +11 ms late, hits +6.9 dB over the bed; warnings FOCUS and FLICKER.
 - Left: the reviewer (CRITIC: READY or the exact fix; the hold in captions.json lifts only on READY), then the owner chat posts at 14:00 IST on 3 Dec.
+## 2026-12-02 · claude/web-nothing-checks · The 14 NOTHING rows now have a check or a reviewer question (owner go, 2 Dec)
+- Done: scripts/story-gate.mjs (N1 full sentences, N2 "GO: owner, <date>", N10 banned looks, N11 reviewer STILLS and DRAFT signed; wired into review-gate.mjs with one import and one line) plus scripts/qa/story-gate-test.mjs; scripts/qa/keyword-size.mjs (N4 from the scene DOM, no OCR); OWNERCHECK lines N5, N7, N14 in scripts/qa/lab-lines.py (draft.mjs counts them as draft checks, showreel.yml fails the run on one); critic questions 53-58 (N3, N6, N8, N9, N12, N13); runbook and tracker updated. New checks WARN for the first 3 web reels from 2026-12-03, then FAIL; N7 and N14 FAIL at once on web (viewport fails both, tabwiggle passes both).
+- Lesson: tabwiggle (gold) fails N4 too (hook 108 px, 1.8x the body): the 180 px rule is stricter than gold, so N4 stays WARN until the first reels show whether the rule or the kit moves. Thresholds rest on two reels; re-tune after the 3 WARN reels.
+- Left: nothing tested on a real draft run (the Draft workflow needs a reel); N4 needs playwright on the runner (it prints "not measured" if missing). Original NOTHING list: N1 full sentences, N2 owner go, N3 props, N4 key word size, N5 ticks, N6 colour pairing, N7 move length, N8 pronunciation, N9 false claims, N10 banned looks, N11 reviewer signs stills and draft, N12 whole-frame plan, N13 HIGH upgrades in the fix, N14 sound timing.
+## 2026-12-02 · claude/web-inputzoom-fix2 · Web showreel-57-inputzoom: the reviewer's fixes for render 2, the 18 s limit lifted for this reel
+- Done: reviewer verdict NOT READY (premium 7, flicker visible at 60 fps: hard word swaps with a half-strength frame, card and page text showing through each other, two cursors while typing). Owner yes and $20 cap (2 Dec). Applied every fix (listed in the review file, v8). Voice at natural speed 1.0 with 0.35 s breaths; length 20 s: scripts/preflight-all.mjs now reads an optional "max_len" from a reel's config (capped at 20; every other reel keeps 18 s), set to 20 in scripts/explainer/inputzoom.json (owner, 2 Dec: up to 20 s). HUE: the banner is slate until the fix so the saturated lime (106 deg) carries the main hue; a local copy of the HUE measure gives 105 deg (.50 against red .40).
+- Lesson: the HUE gate counts saturation; a pale accent loses to a pure red even when it fills more of the frame.
+- Left: Draft run, render 2, Output QA, a fresh reviewer session; if render 2 fails the reviewer: stop and report, no render 3.
+## 2026-12-02 · claude/web-inputzoom-fix3 · Web showreel-57-inputzoom: N14 (hits over the bed) failed the second Draft run
+- Done: the second Draft run (all reviewer fixes) passed PACE, ENDING, EDGES, SPREAD and HUE (105 deg) and failed only the new N14 check from PR 2087 (hits +7.1 dB over the bed, at most 6.5): cues 10% softer, the music bed gain .3 to .4 (also nearer its 8-14 dB under the voice).
+- Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-fix4 · Web showreel-57-inputzoom: N14 needs the effects level, not the cue gains
+- Done: cue gains do not set the hit level (sound.py levels the detail bus against the voice, window.CUES.mix.fx_db, default -17): the 10% softer cues moved N14 only 0.4 dB (+7.1 to +6.7, rule 6.5) and removed the high ticks (0.00 a second); cue gains back, fx_db -20 and the bed .4 set in the scene.
+- Lesson: set the hit level through mix.fx_db.
+- Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-fix5 · Web showreel-57-inputzoom: N14 is set by the bed against the voice
+- Done: fx_db changed nothing (+6.9); the N14 median is over all hits including speech syllables (lab note), so the bed is louder (gain .5) and ducked 4 dB under the voice instead of 8 (window.CUES.mix.duck), which also moves the bed under the voice from -15 towards the 8-14 dB rule; high ticks (N5, warn only) were 0.00 a second since the louder bed.
+- Lesson: N14 is a voice-over-bed measure here; fix it with the bed, not the effects.
+- Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-fix6 · Web showreel-57-inputzoom: N14 sound offset
+- Done: with the bed nearer the voice N14's level passed (+4.8 dB, bed -11 dB under the voice) but the median hit offset moved from -25 to +23 ms (rule -60 to +20): every cue 40 ms before its frame (was 15).
+- Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-critic2 · Web showreel-57-inputzoom: reviewer 2 on render 2, NOT READY
+- Done: fresh reviewer on the final MP4 at 60 fps: fixes 1, 2, 3, 5, 6, 8 and the typing cursor fixed; still smudged at 15.6-15.8 s (code card over the page text, STAYS ghost beside 0%), N14 FAIL +36 ms; PREMIUM 7.5 / 7 / 7; the exact fix is in review/web/showreel-57-inputzoom.md.
+- Lesson: N14 read +15 ms on the 30 fps draft and +36 ms on the 60 fps final; judge sound timing on the final frame rate.
+- Left: the owner's yes for render 3 (fixes 1-3, with 4-5 riding along) or an N14 waiver.
+## 2026-12-02 · claude/web-inputzoom-fix7 · Web showreel-57-inputzoom: render 3 changes (owner yes, cap $22)
+- Done: after reviewer 2 (NOT READY: payoff smudge, YS ghost of STAYS beside 0%, sound +36 ms late on the 60 fps final, doubled page letters at 4.9 s, a sweeping light band) and the owner's yes to one more render with small fixes: cues 75 ms before their frame and ticks 1.6x louder; word swaps no longer overlap (the old word is out before the new one is fully in); the macro zoom ends 0.4 s before the ruler card starts, so the card never meets zoomed text; the page fades to 55% before the payoff card appears; the sweeping band removed; shutter 0.25 (motion blur).
+- Lesson: the 60 fps final measures sound about 20 ms later than the 30 fps draft; aim the draft at -20 ms.
+- Left: Draft run, render 3, Output QA, reviewer 3; if render 3 fails: stop and report.

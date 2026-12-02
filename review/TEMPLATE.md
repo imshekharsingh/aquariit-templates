@@ -25,7 +25,7 @@ The Mandatory Gate, design/mandatory.md. One line per item: "N. <item>: PASS: <e
 
 References used (design/references.md): R<n>: <technique> (<kit piece>), ... or "none"
 
-Gates (owner, 2 Dec 2026; design/runbook-reels.md "The 3-gate rule"; not yet read by review-gate.mjs):
-STORY GATE: owner go <date, where>; Owner bar (design/owner-bar.md): rules ... PASS
-STILLS GATE: outside check + reviewer sign (session, date); key frames side by side with gold: ...
-DRAFT GATE: reviewer sign (session, date); draft QA lines (flicker, pace, ending, sync, numbers, still gap, sound timing, loudness): all PASS
+Gates (owner, 2 Dec 2026; design/runbook-reels.md "The 3-gate rule"; read by scripts/story-gate.mjs through review-gate.mjs, WARN for 3 web reels then FAIL):
+REVIEWER STILLS: SIGNED <session> <date>
+REVIEWER DRAFT: SIGNED <session> <date>
+(the owner's go is the line "GO: owner, <date>" in the direction card)

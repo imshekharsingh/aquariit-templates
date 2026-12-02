@@ -11,23 +11,27 @@ Read with design/owner-bar.md (the 20 rules; the "bar #" column points there).
 - NOTHING: no check, no numbered question. The rule exists only as text.
 Earliest gate: story / stills / draft / final (the 3-gate rule, design/runbook-reels.md). Where a QA check is only partial, the missing half has its own NOTHING row.
 
-## NOTHING rows (14): the rules no check and no question enforces
-| # | date | input | where it lives | what is missing | earliest gate |
-|---|---|---|---|---|---|
-| N1 | 2 Dec | Full plain sentences, no shorthand openers ("Wet iPhone?") | owner-feedback 119, owner-bar 3 | a script check on the voice text: every line has a verb and 4+ words (build in the STORY gate) | story |
-| N2 | 2 Dec | Topic and story shown to the owner before any build | owner-feedback 120, owner-bar 1 | only daily-run text; no file proves the owner's go (build: a `go` line in the direction card the gate reads) | story |
-| N3 | 2 Dec | Props look real | owner-feedback 118, owner-bar 11 | web critic questions cover look vs gold only; no question asks "would this pass as a real page" | stills |
-| N4 | 2 Dec | Lab (a): key word 180+ px, 4-10x body | direction.md line 10 | lab-lines prints "not measured" (no tesseract on the runner) and the critic has no numbered question | stills |
-| N5 | 2 Dec | Lab (c): a high tick on every small change | direction.md line 10 | REPORT only, and it cannot tell a tick on a small change from any other hit | draft |
-| N6 | 20 Nov | A colour combination that shows thought (palette with a reason per hue) | owner-feedback 64 | HUE counts hues and GRADE compares frames; neither judges whether the pairing was chosen | stills |
-| N7 | 28 Nov | Focus hand-over and transitions 0.3-0.4 s, crisp ease-out, no wait over 0.5 s | owner-feedback 117 | no QA measures move duration (lab MOVES shows it, report only); critic Ambition 5 covers 2.5D maps only | draft |
-| N8 | 5 and 11 Nov | A technical word or plural read wrong ("Wi-Fi", "photos") | owner-feedback 14, 36 | only "listen" text; the voice check measures speed, not pronunciation | draft |
-| N9 | 21 Nov | Never claim a viewer asked for something ("You asked us") | owner-feedback 70 | critic Q3 compares voice to picture, not to truth about viewers | story |
-| N10 | 25 and 29 Nov | No giant keyword bar, no selection box with handles, no one-line transcript with grey older words | owner-feedback 87, 97, safety.md 20 | safety.md item, no script and no critic number | stills |
-| N11 | 2 Dec | Reviewer signs the stills and the draft, not only the final | owner (2 Dec task) | new: the review file has no STILLS and DRAFT verdict lines yet (added to review/TEMPLATE.md by this push's runbook rule) | stills |
-| N12 | 27 Nov | Whole-frame map: a per-beat plan for top band, middle subject, edges and background | owner-feedback 112 | direction card text only; SPREAD measures a final outcome, not the plan | story |
-| N13 | 26 Nov | "When we know what's missing, why not fix it": HIGH upgrades go into the same fix | owner-feedback 107, critic Ambition 3 | a line of critic text, nothing checks that the fix list contains the HIGH items | final |
-| N14 | 2 Dec | Lab (d): sound on the frame or up to 20 ms before; hits at most 6 dB over the bed | direction.md line 10 | REPORT only (viewport: +45 ms late, never failed anything) | draft |
+## Former NOTHING rows: all 14 now enforced (owner go, 2 Dec 2026; "drop none")
+New automatic checks start as WARN for the first 3 web reels that post on or after 2026-12-03, then FAIL (scripts/story-gate.mjs `modeFor`; other channels stay WARN).
+Exceptions that FAIL at once on web: N7 and N14 (they split tabwiggle from viewport clearly: median move 0.37 against 0.63 s, sound offset -9 against +45 ms).
+| # | date | input | enforced by now | earliest gate |
+|---|---|---|---|---|
+| N1 | 2 Dec | Full plain sentences, no shorthand openers | story-gate.mjs N1 (4+ words a line, a verb, first line not a 1-3 word question; a heuristic: it flags fragments, a person still reads the script) | story |
+| N2 | 2 Dec | Owner's go before a build | story-gate.mjs N2: "GO: owner, <date>" line in the direction card, read by review-gate.mjs before the render | story |
+| N3 | 2 Dec | Props look real | CRITIC Q53 | stills |
+| N4 | 2 Dec | Lab (a): key word 180+ px, 4-10x body | scripts/qa/keyword-size.mjs (scene DOM, no OCR), run by the Draft workflow as check N4; both gold and viewport fail today (hook 108 px), so it WARNs first | stills (draft run) |
+| N5 | 2 Dec | Lab (c): ticks on small changes | lab-lines.py OWNERCHECK N5 (20 % of actions with a hit in 80 ms, 0.15 high ticks a second; thresholds from 2 reels), WARN then FAIL | draft |
+| N6 | 20 Nov | Colour pairing with a reason | CRITIC Q54 (plus QA HUE, GRADE) | stills |
+| N7 | 28 Nov | Moves 0.3-0.4 s | lab-lines.py OWNERCHECK N7 (median move 0.45 s or less); FAIL at once on web | draft |
+| N8 | 5 and 11 Nov | Words said right | CRITIC Q55 | draft |
+| N9 | 21 Nov | No false claims about viewers | CRITIC Q56 | story |
+| N10 | 25 and 29 Nov | Banned looks | story-gate.mjs N10 (scene-source scan for a keyword bar, selection box with handles, grey-older-words transcript; class-name heuristic) | stills |
+| N11 | 2 Dec | Reviewer signs stills and draft | story-gate.mjs N11: "REVIEWER STILLS: SIGNED <session> <date>" and "REVIEWER DRAFT: SIGNED ..." in the review file, read by review-gate.mjs | stills |
+| N12 | 27 Nov | Whole-frame plan per beat | CRITIC Q57 | story |
+| N13 | 26 Nov | HIGH upgrades go into the fix | CRITIC Q58 | final |
+| N14 | 2 Dec | Lab (d): sound timing and level | lab-lines.py OWNERCHECK N14 (offset -60 to +20 ms, hits at most 6.5 dB over the bed); FAIL at once on web; read by the Draft and Showreel workflows | draft |
+
+Original text of these rows (what was missing) stays in the handoff-log entry of 2 Dec.
 
 ## Every other input
 | date | input (short) | where it lives | enforced by | earliest gate | bar # |

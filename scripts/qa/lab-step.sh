@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LAB lines after Output QA (owner, 2 Dec 2026). REPORT ONLY: this script always exits 0 and never touches the Output QA result.
+# LAB lines after Output QA (owner, 2 Dec 2026). REPORT ONLY: this script always exits 0 and never touches the Output QA result. Its OWNERCHECK lines (N5, N7, N14) are read by the Draft workflow and the Showreel workflow, which fail on an OWNERCHECK FAIL.
 #   bash scripts/qa/lab-step.sh <final mp4> <reel name e.g. showreel-56-viewport or showreel-tech-<slug>> [outdir]
 # Finds the channel and the channel's previous posted reel in templates/showreels/captions.json, fetches that MP4 from R2 when it is still there
 # (R2 keeps MP4s 15 days; otherwise "LAB ground hue: not measured"), then runs scripts/qa/lab-lines.py: LAB lines go to the log, the job summary,
@@ -21,7 +21,8 @@ PY
     if bash scripts/r2.sh get "$KEY" "$OUT/prev.mp4" >/dev/null 2>&1 && [ -s "$OUT/prev.mp4" ]; then PREV="$OUT/prev.mp4"; echo "LAB note: previous $CH reel is $p"; break; fi
   done
   REV="review/$CH/$NAME.md"; [ -f "$REV" ] || REV=
-  python3 -I scripts/qa/lab-lines.py "$MP4" --channel "$CH" ${PREV:+--prev "$PREV"} ${REV:+--review "$REV"} --summary "${GITHUB_STEP_SUMMARY:-/dev/null}" --full "$OUT/lab-full.txt" | tee "$OUT/lab-lines.txt"
+  MODE=$(node scripts/story-gate.mjs --mode "$NAME" 2>/dev/null || echo WARN)
+  python3 -I scripts/qa/lab-lines.py "$MP4" --channel "$CH" --mode "$MODE" ${PREV:+--prev "$PREV"} ${REV:+--review "$REV"} --summary "${GITHUB_STEP_SUMMARY:-/dev/null}" --full "$OUT/lab-full.txt" | tee "$OUT/lab-lines.txt"
   [ -n "$REV" ] && cp "$REV" "$OUT/review-with-lab.md"
   rm -f "$OUT/prev.mp4"
 } || echo "LAB all: not measured (lab step failed, report only)"

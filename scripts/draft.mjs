@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, copyFileSyn
 import { join, resolve } from 'node:path';
 import { resolveReel, reelHash, root } from './showreel/resolve.mjs';
 import { simWords } from './showreel/flow.mjs';
+import { modeFor } from './story-gate.mjs';
 
 const argv = process.argv.slice(2), at = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
 if (!argv[0] || argv[0].startsWith('--')) { console.error('Usage: npm run draft -- <reel name | config path> [--voice narration.wav --words words.json] [--write] [--lab] [--out dir]'); process.exit(2); }
@@ -91,9 +92,15 @@ const valid = (x) => /^\(final only/.test(x.msg) ? 'final only' : /^\(preview:/.
 let lab = [];
 if (argv.includes('--lab') && real) {
   const l = await step('LAB (report only)', () => run('bash', ['scripts/qa/lab-step.sh', mp4, name, join(work, 'lab')]));
-  const f = join(work, 'lab/lab-lines.txt'); lab = existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter((x) => /^LAB /.test(x)) : [`LAB all: not measured (${tail(l.out, 1)})`];
+  const f = join(work, 'lab/lab-lines.txt'); lab = existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter((x) => /^(LAB|OWNERCHECK) /.test(x)) : [`LAB all: not measured (${tail(l.out, 1)})`];
 }
 
+// OWNERCHECK lines of the lab (owner, 2 Dec 2026; N5, N7, N14): they count as draft checks, so a FAIL is fixed before the one render
+for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (.*)$/); if (m) rows.push({ check: m[1], st: m[2], msg: m[3] }); }
+// N4 keyword jump read from the scene's DOM (scripts/qa/keyword-size.mjs); WARN for the first 3 web reels, then FAIL
+{ let mode = 'WARN'; try { const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')); mode = modeFor(caps, name, (caps[name] || {}).channel || kind); } catch { /* no entry yet: WARN */ }
+  const k = spawnSync('node', ['scripts/qa/keyword-size.mjs', cfgPath, '--mode', mode], { cwd: root, encoding: 'utf8', timeout: 240000 }), m = (k.stdout || '').match(/OWNERCHECK (N4) (PASS|WARN|FAIL): (.*)/);
+  rows.push(m ? { check: m[1], st: m[2], msg: m[3] } : { check: 'N4', st: 'SKIP', msg: `not measured (${(k.stderr || '').trim().split('\n').pop() || 'no output'})` }); }
 const fails = rows.filter((x) => x.st === 'FAIL'), hash = reelHash(r), build = secs(T0);
 const first = fails[0], tm = (first && (first.msg.match(/(\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?)? ?s\b/) || [])[1]) || '-';
 const verdict = !fails.length && !real ? `DRAFT: PARTIAL ${hash} (${name}: motion checks only, FAKE voice; the gate needs the Draft workflow's real-voice draft)` : fails.length ? `DRAFT: FAIL ${hash} ${first.check} ${tm === '-' ? '-' : tm + 's'} ${first.msg.slice(0, 160)}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `DRAFT: PASS ${hash} (${name}, 540x960 30 fps, ${why}, ${total.toFixed(1)} s, built in ${build} s)`;

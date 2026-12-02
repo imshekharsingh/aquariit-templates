@@ -1,0 +1,21 @@
+// Test for scripts/story-gate.mjs (N1, N2, N10, N11 and the WARN-then-FAIL counter).
+import { voiceProblems, bannedLooks, modeFor, storyProblems } from '../story-gate.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+let bad = 0; const t = (ok, m) => { console.log(`${ok ? 'PASS' : 'FAIL'} story-gate: ${m}`); if (!ok) bad++; };
+t(voiceProblems('Wet iPhone? Same phone, 40 percent more.').length >= 1, 'shorthand opener "Wet iPhone?" is flagged');
+t(voiceProblems('Why is your page so tiny? A phone lays the page out in a wide window, then shrinks it to fit. Follow for one fix a day.').length === 0, 'viewport voice passes');
+t(voiceProblems('Why do your tabs wiggle? The one you tap turns bold, and bold letters are wider.').length === 0, 'tabwiggle voice passes');
+t(voiceProblems('Big. Bold. Fast.').length === 3, 'three one-word lines flagged');
+t(bannedLooks('<div class="keybar">x</div><div class="selbox">').length === 2 && bannedLooks('<div class="hero">').length === 0, 'banned looks scan');
+const caps = {}; for (let i = 0; i < 5; i++) caps['w' + i] = { channel: 'web', postOn: `2026-12-0${3 + i}` };
+t(['WARN', 'WARN', 'WARN', 'FAIL', 'FAIL'].every((m, i) => modeFor(caps, 'w' + i) === m) && modeFor(caps, 'w4', 'c3') === 'WARN', 'first 3 web reels WARN, then FAIL; other channels WARN');
+const rt = mkdtempSync(join(tmpdir(), 'sg-')); mkdirSync(join(rt, 'review/web'), { recursive: true });
+const r = storyProblems('showreel-56-viewport', { channel: 'web', postOn: '2026-12-02' }, { rt, caps: { 'showreel-56-viewport': { channel: 'web', postOn: '2026-12-09' }, a: { channel: 'web', postOn: '2026-12-03' }, b: { channel: 'web', postOn: '2026-12-04' }, c: { channel: 'web', postOn: '2026-12-05' } } });
+t(r.mode === 'FAIL' && r.fails.some((x) => /N2/.test(x)) && r.fails.some((x) => /N11 reviewer.*STILLS/.test(x)), 'a 4th web reel without GO and reviewer lines FAILs');
+writeFileSync(join(rt, 'review/web/showreel-56-viewport.direction.md'), 'GO: owner, 2026-12-03 in the owner chat\n');
+writeFileSync(join(rt, 'review/web/showreel-56-viewport.md'), 'REVIEWER STILLS: SIGNED session_x 2026-12-03\nREVIEWER DRAFT: SIGNED session_y 2026-12-03\n');
+const r2 = storyProblems('showreel-56-viewport', { channel: 'web', postOn: '2026-12-09' }, { rt, caps: { 'showreel-56-viewport': { channel: 'web', postOn: '2026-12-09' }, a: { channel: 'web', postOn: '2026-12-03' }, b: { channel: 'web', postOn: '2026-12-04' }, c: { channel: 'web', postOn: '2026-12-05' } } });
+t(!r2.fails.some((x) => /N2|N11/.test(x)), 'GO and reviewer lines present: N2 and N11 pass');
+process.exit(bad ? 1 : 0);

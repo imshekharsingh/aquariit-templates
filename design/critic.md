@@ -113,6 +113,13 @@ Under 7 on either = CRITIC: NOT READY. **A reel that is clean but safe is NOT RE
 51. (26 Nov, owner, 3D look; D12 and Output QA GLOW) Is any frame over-glowing: bloom haze round cables, tiles or numbers, light from anything that is not a screen or a lamp? Give the time of the worst frame.
 52. (26 Nov, owner, references) The review file names the reference patterns this reel uses (design/references.md). Pick the two most important and find each in the real video, with its time. A named pattern that does not show on screen = NOT READY (write the time it should appear and what it should look like).
 
+53. (2 Dec, owner, N3; props look real) Freeze the key frames at phone size: would each prop (a page, tab bar, card, code block, a hand, a cable) pass as the real thing? Real type sizes, real spacing, real content, not a grey or coloured block; "rice like rice, a hand like a hand, moving air visible". Name the weakest prop with its time. Earliest gate: stills.
+54. (2 Dec, owner, N6; a colour pairing with a reason) Does every hue on screen have a job (bug, fix, surface, ground), with the pairing chosen for contrast and mood, and does the demo's page colour avoid becoming a third accent? Name each hue and its job; an unnamed hue fails. Earliest gate: stills.
+55. (5 and 11 Nov, owner, N8; every word said right) Listen to the whole audio at least once and write every technical word and every plural you heard ("Wi-Fi", "photos", "viewport"): is each said the way a person says it? Give the time of any odd one. Earliest gate: draft.
+56. (21 Nov, owner, N9; never claim what is not true of the viewer) Read the voice script and captions: no "you asked", "everyone", "most people" or a number about viewers unless a source on screen backs it. Say "let's fix", not "you asked us". Earliest gate: story.
+57. (27 Nov, owner, N12; the whole frame has a plan) Does the direction card carry a per-beat map of the 9:16 frame (top band, middle subject, edges, lower zone, background), and does the video match it at the beats' times? Name any beat whose zone is empty. Earliest gate: story (the plan), stills (the match).
+58. (26 Nov, owner, N13; when we know what is missing, fix it) Does the EXACT FIX list contain every HIGH upgrade as well as the faults? Compare the UPGRADES block with the fix list line by line; a HIGH item missing from the fix list = the verdict is incomplete. Earliest gate: final.
+
 ## Premium check (owner, 23 Nov 2026): before any verdict
 Load the skills frontend-design and hyperframes (.claude/skills/; Skill tool) and read hyperframes/references/motion.md and review.md, plus
 types/vertical.md. Then score the reel on its stills and the render (frame times for every point), each out of 10:
