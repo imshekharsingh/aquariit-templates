@@ -5,6 +5,12 @@ night") works this list top-down, one item per push, and updates it: done items 
 Sources: design/webin20sec.md "Automation roadmap", design/channel3.md, the Results log (design/experiments.md) and the owner's brief of 1 Nov 2026.
 
 ## P1
+- [ ] **CRITICAL** 2 Dec 2026 (owner: "add it to to-do"): **Owner bar + input tracker.** 600+ rules sit across owner-feedback.md (104),
+  critic.md (66), references.md (187), playbook, direction, improvements and mandatory; builders and critics cannot hold them, so only
+  what is an automatic check sticks (wet-phone passed nearly every QA check and still missed every taste rule). (1) One page
+  design/owner-bar.md: the owner's top 15-20 rules in the owner's words, read first by every builder, stills check and critic; the rest
+  becomes reference. (2) A status for every owner input: where it is enforced (QA check / critic / nowhere); every "nowhere" gets a
+  check or goes to the owner to drop. (3) Weekly: score new reels against the bar; a rule failed twice becomes a QA check. Sonnet, ~$4.
 - [ ] 27 Nov 2026 (owner chat, first thing 28 Nov): the 09:11 "Turns Out daily reel" scheduled task fired as a session with no repo, built the reel and could not push (about $9 lost). Make every firing start a child session with source_url, and make the builder stop at once and message the owner chat if it has no push access.
 - [ ] **CRITICAL** 27 Nov 2026 (owner: "note it, we fix it all soon"; queued as handoff tasks 12-15 GO, 27 Nov):
   **The app does not show the owner what they need.** Four gaps:
