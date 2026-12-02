@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-02 · claude/owner-chat-2dec-web-only · owner chat: web only this week, render 3 posted by the owner
+- Owner: render 3 of showreel-57-inputzoom is good, the owner posts it (reviewer NOT READY 7.5/7/7 for a 3-frame card fade at 15.6 s; N14 +36 ms, N7 0.47 s). Watchable in Inbox > Tests as a preview card.
+- Owner: from 3 Dec web reels only, one a day at 14:00 IST; tech and Turns Out paused until the owner's go. Daily studio run re-enabled as web-only (prompt updated); all other scheduled tasks stay off.
+- Lessons in design/owner-feedback.md (2 Dec): draft-to-final sound offset (~50 ms), solid card backgrounds, move 0.40 s, every render shown to the owner, spend from the session's real cost (this reel cost about $36 against a $20-22 cap).
+
 ## 2026-12-02 · claude/owner-chat-2dec-log · owner chat: posting paused, web first, budget
 - Owner: POSTING PAUSED until the studio is fixed, web first, then Turns Out, tech last; daily tasks keep running but send topic + storyline to the owner chat and build nothing without the owner's go (CLAUDE.md). Lab line 10 on every direction card, all channels; lab tool runs on every finished reel; new process = story go -> stills check -> draft video -> ONE render -> reviewer.
 - Dropped/parked: tech wet phone (dropped; later fixes: real rice, hand tap, visible air, AI Memory detail), tech same-phone (parked). Voice: full sentences, no shorthand openers, up to 20 s allowed.
