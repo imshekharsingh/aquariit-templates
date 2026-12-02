@@ -3751,7 +3751,7 @@
  },
  "showreel-tech-wet-phone": {
   "channel": "tech",
-  "postOn": "2026-12-04",
+  "postOn": "2099-01-01",
   "postAt": "14:00",
   "format": "quickmyth",
   "device": "phone",
@@ -3796,7 +3796,7 @@
    "R-ref 28 Nov: 15"
   ],
   "hidden": true,
-  "hold": "Not READY by 13:30 IST on 2 Dec (render 1 failed Output QA FLICKER only); moved to the next tech slot, Fri 4 Dec 14:00 IST. Held and hidden until the fix render passes Output QA and the reviewer writes READY."
+  "hold": "Dropped 2 Dec 2026 by the owner: tip list with no stakes, far below ai-memory."
  },
  "showreel-56-viewport": {
   "postOn": "2026-12-02",
