@@ -3922,10 +3922,10 @@
   "hold": "Parked 2 Dec: owner fixing web first; render when tech's turn comes"
  },
  "showreel-57-inputzoom": {
-  "postOn": "2026-12-03",
+  "postOn": "2026-12-02",
   "postAt": "14:00",
   "hidden": true,
-  "hold": "Hidden until CRITIC: READY (owner, 2 Dec: first reel on the new studio bar)",
+  "hold": "Owner posts render 3 by hand on 2 Dec (reviewer NOT READY, owner accepted it); watch it in Inbox > Tests",
   "caption": "Why does your page zoom in when you tap a box? 📱 On an iPhone, a text field with text smaller than 16px can make Safari zoom the page in so you can read it, and the page stays stuck at that zoom.\n\nThe zoom is 16 divided by your text size: 12px text zooms the page to 133%.\n\nThe fix is one line:\n\ninput { font-size: 16px; }\n\nAt 16px or more the zoom is 100% or less, so the tap moves nothing. (15px does not zoom either: WebKit skips any zoom under 10%.) Don't switch zoom off with the viewport tag; that blocks people who need to zoom.\n\n💾 Save this for your next form, and send it to the friend whose sign-in page jumps.\n\nFollow for one web fix a day.",
   "keywords": [
    "iOS input zoom",
