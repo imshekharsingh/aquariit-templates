@@ -173,7 +173,7 @@ const wall = new THREE.Mesh(new THREE.PlaneGeometry(70, 120), M.wall); scene.add
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M.floor); floor.rotation.x = -Math.PI / 2; scene.add(floor);
 // rice: elongated grains (not discs), instanced
 const RICE_N = 150, riceGeo = new THREE.SphereGeometry(1, 14, 10), rice = new THREE.InstancedMesh(riceGeo, M.rice, RICE_N); rice.frustumCulled = false; scene.add(rice);
-const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x: (R() - .5) * 6.5, z: lerp(-1.5, 3.2, R()), t0: -1.6 + R() * 2.3, v: 6 + 4 * R(), sp: R() * 9, ax: R() * 6, s: .85 + .3 * R(), gust: .9 + .5 * R() }); }
+const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x: (R() - .5) * 6.5, z: lerp(-1.5, 3.2, R()), t0: -3.4 + R() * 3.6, v: 1.8 + 1.2 * R(), sp: R() * 9, ax: R() * 6, s: .85 + .3 * R(), gust: .9 + .5 * R() }); }
 // air: thin streaks of light that run past the phone
 const AIR = []; { const R = rng(55); for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); scene.add(m); AIR.push({ m, y: (R() - .5) * 9, z: lerp(-1.5, 2.6, R()), sp: 9 + 7 * R(), off: R(), len: 2.2 + 3 * R(), th: .018 + .02 * R(), a: .25 + .35 * R() }); } }
 // starch dust and the lodged grain in the port (shot B)
@@ -208,7 +208,7 @@ const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;
 const G = KIT.glide;
 const T_RQ = 0, T_NO = .36, GUST0 = .5, GUST1 = 1.5;          // first second: RICE? -> NO RICE, the gust of air blows the rice away
 const TAP1 = () => C.tap + .04, TAP2 = () => C.hand + .02;    // the two taps land on their words
-const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .12, PLUG = () => B[4] + .68;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
+const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .15, PLUG = () => B[4] + .78;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
 
 // ---------- poses per shot ----------
 const _d = new THREE.Object3D();
@@ -225,8 +225,8 @@ function poseA(t) {   // the hook
   wall.position.set(0, 4, -14); wall.rotation.set(0, 0, 0);
   rice.visible = true;
   const g = smooth(prog(t, GUST0, GUST0 + .6));
-  RG.forEach((r, i) => { const tt = t - r.t0, fall = Math.max(0, tt); let y = 6.5 - .5 * r.v * fall * fall * .9 - 0 * fall, x = r.x, z = r.z;
-    const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = 8 * r.gust * gt * gt + 1.5 * r.gust * gt;   // the air takes them sideways and up
+  RG.forEach((r, i) => { const tt = t - r.t0, fall = Math.max(0, tt); let y = 6.5 - .5 * r.v * fall * fall - .4 * fall, x = r.x, z = r.z;   // slow motion: a grain moves a few px a frame (Output QA FLICKER on render 1)
+    const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = 2.6 * r.gust * gt * gt + .9 * r.gust * gt;   // the air takes them sideways and up
     x += push * 1.0; y += push * .22;
     const s = r.s * (tt < 0 ? 0 : 1);
     _d.position.set(x, y, z); _d.rotation.set(r.ax + t * (.7 + 1.2 * g) + r.sp, r.sp * 2, r.ax); _d.scale.set(.17 * s, .058 * s, .058 * s); _d.updateMatrix(); rice.setMatrixAt(i, _d.matrix); });
@@ -255,7 +255,7 @@ function poseC(t) {   // the fix: port down, two taps on the palm
   spray.visible = true; const portY = y - PH / 2;
   for (let i = 0; i < SPRAY_N; i++) { const R = rng(900 + i), tt = i < SPRAY_N / 2 ? TAP1() : TAP2(), dt = t - tt - (i % 16) * .008;
     if (dt < 0 || dt > .7) { _d.position.set(0, -99, 0); _d.scale.setScalar(.0001); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); continue; }
-    const vx = (R() < .5 ? -1 : 1) * (.5 + 1.9 * R()), vz = 1.6 + 2.6 * R(), vy = .5 + 1.5 * R(), s = (.06 + .026 * R()) * clamp(dt / .12) * (1 - prog(dt, .45, .7));
+    const vx = (R() < .5 ? -1 : 1) * (.5 + 1.9 * R()), vz = 1.6 + 2.6 * R(), vy = .5 + 1.5 * R(), s = (.06 + .026 * R()) * clamp(dt / .12) * (1 - prog(dt, .35, .8));
     _d.position.set(CX + vx * dt, portY + vy * dt - 9 * dt * dt + .02, vz * dt); _d.scale.set(s, s * 1.2, s); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); }
   spray.instanceMatrix.needsUpdate = true;
 }
@@ -274,7 +274,7 @@ function poseE(t) {   // the payoff: the plug clicks into the port, the screen t
   setBeads(t, 1, 0);
   wall.position.set(0, 3, -18); floor.visible = false;   // ink behind the macro: a glancing floor reads as a pale wash
   setAir(t, .45 * (1 - prog(t, PLUG(), PLUG() + 1.2)), .7, -.4, .35, 1, -.5);
-  const pin = ease(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(1.3, .02, pin) - .006 * Math.exp(-Math.max(0, t - PLUG()) * 20) * (t > PLUG() ? 1 : 0));
+  const pin = ease(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(.62, .02, pin));   // already in frame when E starts (render 1: it entered from off frame in two frames)
 }
 
 // ---------- camera per shot (every shot keeps moving; the phone is large and the top band stays empty for the word) ----------
@@ -291,7 +291,7 @@ function shotCam(t, sh) {
   const mac = { pos: V(lerp(2.75, 2.45, km), lerp(.78, .7, km), pz + lerp(1.05, .95, km)), look: V(lerp(.25, .3, km), lerp(.06, .08, km), pz + .22) };
   return { pos: mac.pos, look: mac.look, fov: 30 };
 }
-const SHAKES = () => [[T_NO, .05], [TAP1(), .03], [TAP2(), .03], [PLUG(), .012]];
+const SHAKES = () => [[T_NO, .05], [TAP1(), .03], [TAP2(), .03]];
 const pushTarget = (k) => k === 1 ? V(0, -PH / 2 * Math.cos(.32), PH / 2 * Math.sin(.32) + .2) : k === 4 ? V(0, 0, PH / 2) : V(0, 0, 0);
 function cutMod(t, k, side) { const d = KIT.DUR[CUTS[k].kind], u = (t - (B[k] - d / 2)) / d; return { ...KIT.cut(CUTS[k].kind, clamp(u), CUTS[k])[side], k, side }; }
 function camAt(t, sh, mod) {
