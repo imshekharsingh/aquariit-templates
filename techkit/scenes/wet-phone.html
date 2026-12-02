@@ -165,7 +165,7 @@ const BEADS = []; { const R = rng(7); const geo = new THREE.SphereGeometry(1, 20
   const SPOTS = [[-.95, -1.9], [.85, -1.25], [-.6, -.55], [1.0, 2.35], [-1.0, 1.95], [.35, -2.45], [-.2, 2.6], [.95, .2]];
   for (let i = 0; i < 46; i++) { const big = i < 8, m = new THREE.Mesh(geo, big ? M.waterBig : M.water), s = big ? .13 + .07 * R() : .025 + .035 * R();
     if (big) { const gl = new THREE.Mesh(geo, M.glint); gl.position.set(-.38, .4, .75); gl.scale.setScalar(.2); m.add(gl); } m.position.set(big ? SPOTS[i][0] : (R() - .5) * (PW - .5), big ? SPOTS[i][1] : (R() - .5) * (PH - .6), PD / 2 + .006); m.scale.set(s, s * (1 + .3 * R()), s * .45); phone.add(m); BEADS.push({ m, s, k: 0.6 + .4 * R(), y0: m.position.y, run: big && R() < .5 ? .3 + .5 * R() : 0 }); } }
-function setBeads(t, dry, runT = 0) { BEADS.forEach((b, i) => { const k = clamp(1 - dry * (1.15 - .5 * b.k)); b.m.visible = k > .02; b.m.scale.set(b.s * k, b.s * k * 1.25, b.s * .45 * k); b.m.position.y = b.y0 - b.run * runT; }); }
+function setBeads(t, dry, runT = 0) { BEADS.forEach((b, i) => { const k = clamp(1 - dry / (.55 + .45 * b.k));   // every bead is gone by dry = 1 b.m.visible = k > .02; b.m.scale.set(b.s * k, b.s * k * 1.25, b.s * .45 * k); b.m.position.y = b.y0 - b.run * runT; }); }
 scene.add(phone);
 
 // ---------- shot props ----------
