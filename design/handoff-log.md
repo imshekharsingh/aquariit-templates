@@ -1824,3 +1824,7 @@ Format (at most 6 lines):
 - Done: the Draft test run (and any Showreel / Output QA run where apt is slow) falls back to a static ffmpeg without ffprobe, so scripts/qa/ref-lab.py (the LAB lines of PR 2047, also run after every Showreel and Output QA render) said "not measured (lab failed: ffprobe)" and the draft printed 0.0 s. ref-lab.py, side-by-side.py and scripts/draft.mjs now read size and duration from `ffmpeg -i` when ffprobe is missing. Tested with ffprobe removed from PATH (probe 540x960, 2.0 s; draft 14.6 s) and with it present; ref-lab-test passes.
 - Lesson: after a fallback tool install, every script that shells out to a second tool of the same package (ffprobe) needs its own fallback; check each one by running with that tool off the PATH.
 - Left: none; the next Draft or Showreel run should print LAB lines with numbers.
+## 2026-12-02 · claude/tech-same-phone-gatefix-2dec · Tech same-phone (parked): look-gate verdict recorded, its three text fixes applied
+- Done: look gate REDO with the look itself passing (matches gold ai-memory); fixes applied in the scene without new stills (owner: save resources): SAME and SPECS? together, spec cards without the real model names, 54% held until the push into the hall.
+- Lesson: when two real products are compared, keep the names on the price (sourced) and off any "all rows equal" checklist (not sourced).
+- Left: parked until tech's turn; then the Lab to-dos (direction card line 10), stills, preflight-all, one render, Output QA, the reviewer.
