@@ -1750,3 +1750,7 @@ Format (at most 6 lines):
 - Done: the builder's fix commit (4bacaba, claude/c3-2dec) re-checked on 6 frames plus measured element boxes; both REDO items fixed (tags on their own pictures, thumbnail inside the safe zone); the REDO line replaced by the APPROVED line in review/c3/showreel-c3-phone-number.direction.md. Nothing in the scene was changed.
 - Lesson: a tilted thumbnail's corner can sit past the side margin while its content is inside; judge the content box, not the rotated corner.
 - Left: the builder's one render, Output QA and the reviewer.
+## 2026-12-02 · claude/c3-2dec · Turns Out phone-number: stills check REDO applied
+- Done: the outside check found the opening BEFORE and AFTER tags swapped and the thumbnail below the safe zone; fixed (tags on their own picture, thumbnail at x 40 y 628 in the opening, y 662 at the end with the ticks lifted to clear it, tag at x 40).
+- Lesson: when a thumbnail moves, check what it now covers (here the first group's bar and tick) and the tag's own x against the 60 px safe margin.
+- Left: confirm by the stills session, then render.
