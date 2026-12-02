@@ -240,7 +240,7 @@ function poseC(t) {
   const hit = (t0) => { const q = (t - t0) / .34; return q < 0 || q > 1 ? 0 : Math.sin(Math.PI * q); };
   const base = HAND_TOP + PBOT * PSC * .85, taps = hit(TAP1() - .17) + hit(TAP2() - .17);   // each tap is a quick dip that lands on its word
   const lift = (lerp(.8, .45, G(prog(t, B[2], B[3]))) + .1 * Math.sin(t * 2.4) + .5 * Math.sin(Math.PI * prog(t, C.conn - .1, C.down + .5))) * (1 - clamp(taps) * .96) + .02;
-  phoneC.position.set(0, base + lift, 0); const spin = ease(prog(t, C.conn - .1, C.down + .5)); phoneC.rotation.set(.05 * Math.sin(t * 1.9), Math.PI + .3 * Math.sin((t - B[2]) * 1.15) + 2 * Math.PI * spin, .035 * Math.sin(t * 2.6));   // on "connector facing down" the phone turns once, so the connector is seen to point down
+  phoneC.position.set(0, base + lift, 0); const spin = ease(prog(t, C.conn - .1, C.down + .5)); phoneC.rotation.set(.05 * Math.sin(t * 1.9), Math.PI + .3 * Math.sin((t - B[2]) * 1.15) + .55 * Math.sin(2 * Math.PI * spin), .035 * Math.sin(t * 2.6));   // on "connector facing down" the phone rocks to one side and back (a full turn showed the metal back for one bright frame: FLICKER at 9.8 s in renders 1 and 2)
   setDrops(phoneC, t, prog(t, TAP2() + .2, B[3]), 0);
   phoneC.userData.ringM.emissive.setHex(0xffffff); phoneC.userData.ringM.emissiveIntensity = 1.4 * Math.sin(Math.PI * clamp(prog(t, C.conn - .05, C.down + .35)));
   // water leaves the connector at each tap and falls onto the hand
