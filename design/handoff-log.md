@@ -1856,3 +1856,6 @@ Format (at most 6 lines):
 - Done: the fourth Draft run (18 s, natural speed 1.0) failed ENDING only: the voice ended 17.5 s, 0.5 s before the end, 0.8 s is needed; the LENGTH limit of preflight-all is 18 s, so the voice runs at 1.03 (sentence 1 about 4.4 words/s, under 4.5) instead of the reel growing.
 - Lesson: when the voice and the cap leave no tail, a 3% faster voice is cheaper than a tooling change.
 - Left: Draft run on the new speed, one render, Output QA, the reviewer.
+## 2026-12-02 · claude/web-inputzoom-speeds · Web showreel-57-inputzoom: per-sentence voice speeds for the ending tail
+- Done: the fifth Draft run (speed 1.03) still ended the voice 0.72 s before the end of the 18 s reel (0.8 s needed): Kokoro's speed does not scale the pauses; the two long sentences now run at 1.06 and the short ones at 1.03 (config voice.speeds), which saves about 0.3 s; PACE stays under 4.5 words/s.
+- Left: Draft run, one render, Output QA, the reviewer.
