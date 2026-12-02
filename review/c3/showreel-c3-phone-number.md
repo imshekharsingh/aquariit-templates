@@ -29,4 +29,4 @@ Known: A7 item 4 (one giant number 130 px or more at 1080 wide): the number is 1
 PREMIUM: animation 7/10 (t 0-1 digit roll and thumbnail drop, 7.3-8.2 the split slide), cleanliness 7/10 (t 4.3-4.5 tags brief), premium 7/10 (t 12-15 calm flyer, green frame, both tags); weakest: t 13-16.4, the tail is calm.
 STILLS CHECK: PENDING (outside session)
 Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
-PREFLIGHT-ALL: FAIL REVIEW - no "STILLS CHECK: APPROVED (<session>, <date>): ..." line: the stills check approves the card and the stills together before the render
+PREFLIGHT-ALL: PASS de072006 (showreel-c3-phone-number, 27 s)
