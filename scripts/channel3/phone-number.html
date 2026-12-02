@@ -65,7 +65,7 @@ body:not(.ctx) #topband{display:none}
 #board{z-index:2}
 .peek{position:absolute;z-index:1;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .peek u{position:absolute;left:14px;height:7px;border-radius:3px;background:rgba(43,36,30,.28)}
-#mini{position:absolute;left:30px;top:772px;width:160px;height:144px;border-radius:6px;background:#f1ead8;z-index:26;opacity:0;transform-origin:0 0;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+#mini{position:absolute;left:40px;top:628px;width:160px;height:144px;border-radius:6px;background:#f1ead8;z-index:26;opacity:0;transform-origin:0 0;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden}
 #mini .mh{position:absolute;left:10px;top:9px;font:700 14px 'Space Grotesk';color:#2b241e;letter-spacing:.03em;white-space:nowrap}
 #mini .mn{position:absolute;left:0;right:0;top:52px;text-align:center;font:700 21px 'Space Grotesk';color:#2b241e;white-space:nowrap}
 #mini .ms{position:absolute;left:0;right:0;bottom:0;height:26px;border-top:2px dashed rgba(43,36,30,.5);background:repeating-linear-gradient(90deg,transparent 0 15px,rgba(43,36,30,.45) 15px 16px)}
@@ -976,11 +976,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the first second holds both: the AFTER thumbnail beside the BEFORE board
     var mo = P(t, .25, .5) * (1 - P(t, A.turns - .2, A.turns + .1)), mk = $('mini');
     mk.style.opacity = mo.toFixed(3); mk.style.transform = 'translate(0px,' + ((1 - E.out3(P(t, .25, .6))) * 40).toFixed(1) + 'px) rotate(-5deg)';
-    $('oa').style.opacity = mo.toFixed(3); $('oa').style.transform = 'translate(200px,752px)';
-    $('ob').style.opacity = mo.toFixed(3); $('ob').style.transform = 'translate(' + (BX + 14) + 'px,' + (BY + 350) + 'px)';
-    DT.proof(t, A.proof, { flash: .5, x: 30, y: 772, s: .34, tx: 180, ty: 752 });
+    $('oa').style.opacity = mo.toFixed(3); $('oa').style.transform = 'translate(44px,606px)';
+    $('ob').style.opacity = mo.toFixed(3); $('ob').style.transform = 'translate(330px,382px)';
+    DT.proof(t, A.proof, { flash: .5, x: 40, y: 662, s: .34, tx: 40, ty: 652 });
     DT.chip('win', 'SAME NUMBER · <b>IT STICKS</b>', 100, 396, P(t, A.sticks - .2, A.sticks + .1) - P(t, A.proof - .3, A.proof - .05), 'g');
-    for (var j = 0; j < 3; j++) { var xx = BX + [67, 187, 324][j], yy = BY + 262; DT.line('tk' + j + 'a', xx - 8, yy, xx, yy + 8, P(t, A.e1 + j * .12, A.e1 + .15 + j * .12), '#2fb37a', 4); DT.line('tk' + j + 'b', xx, yy + 8, xx + 16, yy - 10, P(t, A.e1 + .1 + j * .12, A.e1 + .25 + j * .12), '#2fb37a', 4); }
+    for (var j = 0; j < 3; j++) { var xx = BX + [67, 187, 324][j], yy = BY + 244; DT.line('tk' + j + 'a', xx - 8, yy, xx, yy + 8, P(t, A.e1 + j * .12, A.e1 + .15 + j * .12), '#2fb37a', 4); DT.line('tk' + j + 'b', xx, yy + 8, xx + 16, yy - 10, P(t, A.e1 + .1 + j * .12, A.e1 + .25 + j * .12), '#2fb37a', 4); }
     DT.chip('gr', 'GROUPS · <b>3 · 3 · 4</b>', 120, 396, P(t, A.e2 + .9, A.e2 + 1.2), 'g'); DT.burst('b1', BX + 200, BY + 232, t, A.e2 + .9, '#5ee0a0');
     DT.box('ok', { x: BX + 4, y: BY + 4, w: 400, h: 360, r: 10 }, P(t, A.e2, A.e2 + .5), '#5ee0a0');
     DT.dial(t, [{ t: 0, sym: '1', label: '1 FIX' }, { t: A.split, n: 1 }, { t: A.same, end: 1, sym: '✓', label: 'IT STICKS' }]);
