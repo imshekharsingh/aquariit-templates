@@ -3972,5 +3972,57 @@
    ],
    "accent": 1
   }
+ },
+ "showreel-58-playsinline": {
+  "postOn": "2026-12-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "hold": "Building 3 Dec; shown only once the reviewer writes CRITIC: READY",
+  "caption": "Why does your video jump to full screen when you tap play? 📱 On an iPhone, a video that is missing one attribute has to play full screen, so the whole page disappears behind it.\n\nThe fix is one word on the video tag:\n\n<video src=\"clip.mp4\" controls playsinline></video>\n\nWith playsinline, the video plays right where it is and your page stays. (WebKit: video elements without playsinline require fullscreen on iPhone.) Autoplaying muted clips are a separate rule.\n\n💾 Save this for your next video block, and send it to the friend whose page keeps vanishing.\n\nFollow for one web fix a day.",
+  "keywords": [
+   "playsinline attribute",
+   "iPhone video full screen",
+   "HTML video tag",
+   "video autoplay iOS",
+   "mobile web video",
+   "html tips",
+   "web development tips"
+  ],
+  "hashtags": [
+   "#html",
+   "#webdevelopment",
+   "#ios",
+   "#frontenddev",
+   "#webdesign"
+  ],
+  "channel": "web",
+  "concept": "a feed page of an invented app with one video card: every tap on play throws the video full screen and the page is gone (TAKEOVERS counted in red) against the same tap after playsinline, which plays it in its card with the page staying (TAKEOVERS 0 in violet); the tag with its missing word, FULLSCREEN in red, one typed word; neutral black ground with a violet fix",
+  "about": "3 Dec web reel, topic from design/topic-bank.md (WebKit: video without playsinline requires fullscreen on iPhone); owner's standing go for this week's web reels (2 Dec)",
+  "aiLabel": false,
+  "experiment": {
+   "id": "web-owner-bar-proof",
+   "change": "keyword at 144 px, a tick on every change, new ground and accent hue, the page staying as the proof",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 17,
+   "wordsPerS": 2.8,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one feed page with a video card, taken over then staying",
+   "firstSecondTension": "yes",
+   "payoff": "number",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 1.39,
+   "lines": [
+    "Video jumps",
+    "full screen?"
+   ],
+   "accent": 1
+  }
  }
 }
