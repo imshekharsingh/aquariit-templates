@@ -18,14 +18,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #pgc{position:absolute;left:0;top:0;width:504px;height:540px;transform-origin:0 0}
 .br{position:absolute;left:22px;top:6px;font:700 20px/26px var(--t);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
 .br i{display:block;width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#e6edf0,#8fa3ab)}
-.bn{position:absolute;left:20px;top:14px;width:464px;height:150px;border-radius:20px;background:linear-gradient(120deg,#1b2f36,#2c4852 60%,#22393f)}
+.bn{position:absolute;left:20px;top:14px;width:464px;height:150px;border-radius:20px;background:linear-gradient(120deg,#26401f,#3d6a2b 60%,#2e4f25)}
 .bn i{position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
 .ti{position:absolute;left:22px;top:184px;font:700 30px/1 var(--t);letter-spacing:-.02em}
 .lb{position:absolute;left:22px;font:600 15px/1 var(--t);color:var(--dim)}
 .fd{position:absolute;left:20px;width:464px;height:54px;border-radius:14px;background:#17262b;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
 .fd span::after{content:'';position:absolute;right:-5px;top:16%;width:2px;height:68%;background:var(--red);opacity:var(--caret,0)}
 .fd span{position:absolute;left:34px;top:0;line-height:54px;font-family:var(--t);font-weight:400;white-space:nowrap;color:#e9f1f3}
-.bt{position:absolute;left:20px;top:420px;width:464px;height:50px;border-radius:14px;background:#3a5058;font:700 19px/50px var(--t);text-align:center;color:#e9f1f3}
+.bt{position:absolute;left:20px;top:420px;width:464px;height:50px;border-radius:14px;background:#474f52;font:700 19px/50px var(--t);text-align:center;color:#e9f1f3}
 .lk{position:absolute;left:22px;top:486px;font:600 15px/1 var(--t);color:#9fb4bb}
 .fp{position:absolute;left:22px;top:512px;font:400 13px/1 var(--t);color:#6f858c}
 #fgl{position:absolute;left:20px;top:250px;width:464px;height:54px;border-radius:14px;box-shadow:0 0 0 3px var(--acc);opacity:0}
@@ -679,7 +679,7 @@ var KM = (function(){
     // the caliper (macro beat): lines at the text's top and baseline, a dimension line between them
     var ca = P(t, A.s1 + .55, A.s1 + .85) * (1 - P(t, A.sm - .3, A.sm - .1)), cy = QY, tp = cy - fs * .5, bt = cy + fs * .34, x0 = 14, x1 = 0;
     [['c1', 0, 0, 0, 0], ['c2', 0, 0, 0, 0], ['c3', 27, tp, 1.5, bt - tp], ['c4', 23, tp - .75, 9, 1.5], ['c5', 23, bt - .75, 9, 1.5]].forEach(function(q){ var e = $(q[0]); e.style.left = q[1].toFixed(1) + 'px'; e.style.top = q[2].toFixed(1) + 'px'; e.style.width = q[3].toFixed(1) + 'px'; e.style.height = q[4].toFixed(1) + 'px'; e.style.opacity = ca.toFixed(3); });
-    var okb = E.out3(P(t, A.typeEnd + .1, A.typeEnd + .5)); var bt0 = document.querySelector('.bt'); bt0.style.background = 'rgb(' + Math.round(mix(58, 126, okb)) + ',' + Math.round(mix(80, 224, okb)) + ',' + Math.round(mix(88, 106, okb)) + ')'; bt0.style.color = okb > .5 ? '#0b1d08' : '#e9f1f3';
+    var okb = E.out3(P(t, A.typeEnd + .1, A.typeEnd + .5)); var bt0 = document.querySelector('.bt'); bt0.style.background = 'rgb(' + Math.round(mix(71, 126, okb)) + ',' + Math.round(mix(79, 224, okb)) + ',' + Math.round(mix(82, 106, okb)) + ')'; bt0.style.color = okb > .5 ? '#0b1d08' : '#e9f1f3';
     var taps = TB.concat(TG), ring = 0; taps.forEach(function(x){ ring = Math.max(ring, P(t, x, x + .1) * (1 - P(t, x + .9, x + 1.1))); });
     $('fgl').style.opacity = (ring + (mk > .5 ? .9 * mk : 0)).toFixed(3); $('fgl').style.boxShadow = '0 0 0 2px ' + (t < A.typeEnd ? 'var(--red)' : 'var(--acc)');
     var sx = function(px){ return px }, tapX = QX, tapY = QY;
