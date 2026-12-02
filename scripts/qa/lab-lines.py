@@ -95,6 +95,33 @@ def lines_for(m, prev_cw, cw, label):
     return L
 
 
+def owner_checks(m, channel, mode):
+    """OWNERCHECK lines (owner, 2 Dec 2026; design/owner-inputs-web.md N5, N7, N14). N7 and N14 FAIL straight away on web (they split tabwiggle from viewport:
+    median move 0.37 against 0.63 s, sound offset -9 against +45 ms); N5 follows the new-check mode (WARN for the first 3 web reels, then FAIL; scripts/story-gate.mjs).
+    Other channels only WARN. A missing measure prints "not measured" and never fails."""
+    web = channel == 'web'; hard = 'FAIL' if web else 'WARN'; soft = mode if web else 'WARN'
+    L = []
+    if m.get('move_s') is not None:
+        L.append(f'OWNERCHECK N7 {"PASS" if m["move_s"] <= 0.45 else hard}: median move {m["move_s"]:.2f} s (rule 0.3-0.4 s with a crisp ease; limit 0.45 s; owner 28 Nov)')
+    else:
+        L.append('OWNERCHECK N7 not measured: no moves found')
+    if m.get('sync_ms') is not None:
+        bad = []
+        if not -60 <= m['sync_ms'] <= 20: bad.append(f'hit offset {m["sync_ms"]:+.0f} ms (rule -60 to +20)')
+        if m.get('loud_db') is not None and m['loud_db'] > 6.5: bad.append(f'hits {m["loud_db"]:+.1f} dB over the bed (rule at most 6.5)')
+        L.append(f'OWNERCHECK N14 {hard if bad else "PASS"}: ' + ('; '.join(bad) if bad else f'median hit offset {m["sync_ms"]:+.0f} ms, level inside the rule') + ' (owner 2 Dec, lab line 10 d; speech syllables count as hits in this measure)')
+    else:
+        L.append('OWNERCHECK N14 not measured: no audio hits or no actions')
+    if m.get('sync80') is not None and m.get('high_s') is not None:
+        bad = []
+        if m['sync80'] < 20: bad.append(f'only {m["sync80"]:.0f} % of picture actions have a hit within 80 ms (rule 20 % or more)')
+        if m['high_s'] < 0.15: bad.append(f'{m["high_s"]:.2f} high ticks a second (rule 0.15 or more)')
+        L.append(f'OWNERCHECK N5 {soft if bad else "PASS"}: ' + ('; '.join(bad) if bad else f'{m["sync80"]:.0f} % of actions have a hit, {m["high_s"]:.2f} high ticks a second') + ' (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)')
+    else:
+        L.append('OWNERCHECK N5 not measured: no audio hits or no actions')
+    return L
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0].startswith('--'):
@@ -123,7 +150,7 @@ def main():
                 prev_cw = lab.video_colour(prev)
             except Exception as e:
                 print(f'LAB ground hue: previous reel unreadable ({type(e).__name__})')
-        out = lines_for(m, prev_cw, m.get('_colour'), label)
+        out = lines_for(m, prev_cw, m.get('_colour'), label) + owner_checks(m, label, opt('--mode', 'WARN'))
     except Exception as e:
         out = [f'LAB all: not measured (lab failed: {type(e).__name__}: {e})'] + [f'LAB {n}: not measured (lab failed)' for n in ('keyword jump', 'still gap', 'ticks', 'sound timing', 'hits over bed', 'effects against voice', 'bed under voice', 'ground hue')]
     print('\n'.join(out))

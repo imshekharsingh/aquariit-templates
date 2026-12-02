@@ -146,14 +146,23 @@ Every reel passes three gates in order, then ONE real render. The bar is design/
 Then ONE real render on GitHub, Output QA, the reviewer's final verdict. A second render only for a defect the draft could not show (name that defect in the
 review file). The review file carries one line per gate (review/TEMPLATE.md).
 
+### New owner checks (owner, 2 Dec 2026: "new checks start as WARN for 3 reels, then FAIL")
+Eight automatic checks came from the tracker's NOTHING rows (design/owner-inputs-web.md N1-N14). Each prints WARN for the first 3 web reels that post on or after
+2026-12-03 and FAIL from the 4th (`modeFor` in scripts/story-gate.mjs counts them from captions.json; other channels stay WARN until their own start). A WARN is
+fixed or explained in the review file; it is never ignored. Exceptions that FAIL at once on web: N7 and N14.
+- STORY gate, scripts/story-gate.mjs, read by scripts/review-gate.mjs before the render: N1 full plain sentences, N2 "GO: owner, <date>" in the direction card, N10 banned looks (scene scan), N11 "REVIEWER STILLS: SIGNED <session> <date>" and "REVIEWER DRAFT: SIGNED <session> <date>" in the review file.
+- DRAFT gate, in the Draft workflow's check list: N4 key word 180+ px (scripts/qa/keyword-size.mjs, from the scene DOM), N5 ticks, N7 move length, N14 sound timing and level (OWNERCHECK lines of scripts/qa/lab-lines.py). The Showreel workflow re-runs the lab on the final MP4 and fails the run on an OWNERCHECK FAIL.
+- Reviewer questions Q53-Q58 in design/critic.md cover the six rules no script can judge (props, colour pairing, pronunciation, false claims, whole-frame plan, HIGH upgrades in the fix).
+Thresholds for N4, N5, N7 and N14 come from two reels (tabwiggle and viewport); after the 3 WARN reels the owner chat re-tunes them from the real numbers before they FAIL.
+
 ### Every check and question, with its earliest gate
 A check or question can only fail a reel at the gate where the evidence first exists; the final run repeats all of them.
 | gate | Output QA checks (scripts/qa/output-qa.py) | reviewer questions (design/critic.md) |
 |---|---|---|
-| story | LICENCE, REUSE (facts, sources); direction-card and Lab line 10 text; Owner bar | F6, F3 (as a plan), 0, 0b, Q44 (card) |
-| stills | LOOK, HUE, GRADE, COLOUR, BLACKBG, VIBRANCY, SPREAD, EDGES, STRAY, HERO, FOCUS, SPLIT, BULK, SHEEN, GLOW, COVER, DEMO, FILL | F1-F5, F7 (stills at 0, 0.5, 1, 2, 3 s), Q1, Q2, Q11, Q12, Q18, Q23, Q28, Q30, Q42, Q43, Q47, Q52, Premium (cleanliness, premium) |
-| draft | FLICKER, CALM, DEAD, VARIETY, ELEMENTS, PACE, ENDING, NUMBERS, SYNC, SOUND (SOUND DETAIL), LOUD, MUTE; lab-lines: still gap, ticks, sound timing | Q3, Q4, Q5, Q6, Q7, Q32, Q37, Q44 (STOP, REWATCH), Q45, Premium (animation), Ambition pass |
-| final | all of the above again on the real MP4; encode checks (size, duration, audio present) | the verdict: CRITIC: READY, UPGRADES, ENHANCE (Q29) |
+| story | LICENCE, REUSE (facts, sources); direction-card and Lab line 10 text; Owner bar; N1, N2 | F6, F3 (as a plan), 0, 0b, Q44 (card), Q56, Q57 (plan) |
+| stills | N10, N11 (stills line); LOOK, HUE, GRADE, COLOUR, BLACKBG, VIBRANCY, SPREAD, EDGES, STRAY, HERO, FOCUS, SPLIT, BULK, SHEEN, GLOW, COVER, DEMO, FILL | F1-F5, F7 (stills at 0, 0.5, 1, 2, 3 s), Q1, Q2, Q11, Q12, Q18, Q23, Q28, Q30, Q42, Q43, Q47, Q52, Q53, Q54, Q57 (match), Premium (cleanliness, premium) |
+| draft | N4, N5, N7, N14, N11 (draft line); FLICKER, CALM, DEAD, VARIETY, ELEMENTS, PACE, ENDING, NUMBERS, SYNC, SOUND (SOUND DETAIL), LOUD, MUTE; lab-lines: still gap, ticks, sound timing | Q3, Q4, Q5, Q6, Q7, Q32, Q37, Q44 (STOP, REWATCH), Q45, Q55, Premium (animation), Ambition pass |
+| final | all of the above again on the real MP4; encode checks (size, duration, audio present) | the verdict: CRITIC: READY, UPGRADES, ENHANCE (Q29), Q58 |
 Tech-only and Turns Out-only questions (Q13-Q17, Q19, Q21, Q25-Q27, Q33-Q36, Q38-Q41, Q46, Q48-Q51, D1-D4, guess Q8-Q10, Q15, Q22, Q24) keep the gate of their kind: look questions at stills, motion and sound at draft.
 
 ## Mandatory Gate (owner, 7 Nov 2026)
