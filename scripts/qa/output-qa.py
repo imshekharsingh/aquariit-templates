@@ -151,7 +151,19 @@ PREVIEW = bool(os.environ.get('OQA_PREVIEW'))   # scripts/preflight-all.mjs: a 3
 NO_SOUND = {'LOUD', 'SOUND', 'DEAD', 'MUTE', 'PACE', 'STRAY', 'SYNC', 'NUMBERS'}
 
 
+# DRAFT (2 Dec 2026, scripts/draft.mjs): the whole reel at 540x960 and 30 fps with the real voice and sound, but no motion blur, grain or slow encode.
+# Every check reads fixed-size frames (270x480, 135x240, 108x192) or the audio, so the motion and sound checks mean the same as on the render. FINAL ONLY
+# (a draft cannot judge them, said aloud as SKIP): the ones that read the film finish and the 1080 px colours: LOOK, GRADE, COLOUR (grain, blur and encode
+# move the colour numbers), GLOW and HERO / SHEEN (the 3D and tech looks; not part of a web draft). A draft without the real voice (a local run with no
+# recogniser) also sets OQA_PREVIEW, so the voice and sound checks SKIP there.
+DRAFT = bool(os.environ.get('OQA_DRAFT'))
+FINAL_ONLY = {'LOOK': 'grain, blur and the slow encode move the brightness numbers', 'GRADE': 'the colour grade is measured on the render\'s colours',
+              'COLOUR': 'saturation is measured on the render\'s colours (grain, blur)', 'GLOW': '3D look only, judged on the render',
+              'HERO': 'tech only, judged on the render', 'SHEEN': 'tech only, judged on the render'}
+
+
 def line(check, status, msg):
+    if DRAFT and check in FINAL_ONLY: status, msg = 'SKIP', f'(final only: {FINAL_ONLY[check]}) ' + msg
     if PREVIEW and check in NO_SOUND and status in ('FAIL', 'WARN'): status, msg = 'SKIP', '(preview: not judged without the real sound) ' + msg
     s = f'OQA {check}: {status} {msg} [guards: {FB.get(check.lower(), "")}]'
     out.append(s); print(s, flush=True)
