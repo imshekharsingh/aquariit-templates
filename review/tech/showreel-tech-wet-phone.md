@@ -7,24 +7,24 @@ Rulebook (design/rules-tech.md), scored: A1 length PASS (16.0 s in the simulatio
 AI label: false: code-drawn 3D (three.js) with a clearly rendered phone and a stylised hand; nothing passes as real footage, no person, no real screen recording.
 
 1. Topic: PASS: see the rulebook score above
-2. Frame 0: PENDING (stills)
-3. Safe zone: PENDING (stills)
-4. No overlap: PENDING (stills)
-5. Motion: PENDING (stills)
-6. Subtitles: PENDING (stills)
+2. Frame 0: PASS: tech reels are exempt from SUBJECT FILL (kit scenes); frame 0 is the wet phone large (about 75 % of the width, running off the bottom), its alert on screen, beads on the glass, rice already falling; RICE? in the empty top band, clear of the phone (OVERLAP: none)
+3. Safe zone: PASS: SAFE ZONE: ok (the first run flagged the Apple card at x 990, TAP at x 58 and CHARGE at x 1008: card narrowed to x 72-952, TAP moved to x 255, CHARGE 180 px at x 510; the re-run is clean)
+4. No overlap: PASS: OVERLAP: none
+5. Motion: PASS: FLOW: dead runs none, strobes 0; something moves in every shot (rice and gust, dust and the port glow under a creeping macro, the taps and spray, the air streaks, the counter and the plug)
+6. Subtitles: PASS: SUBTITLES: at least 52 px (56 px), at most 6 words a line; CAPTIONS: 10 chunks, every spoken word shown
 7. Voice: PASS: PREFLIGHT voice: 162 letters, about 13.5 s at speed 1.00 (limit 18.0): fits; PRONUNCIATION: 1 override used (iPhone), no unchecked words; 36 words in 4 lines
 8. Sound: PASS (by design; measured on the render at item 13): impact on the NO RICE slam, whoosh on "skip", pop as the Apple card lands, impact on "damage", thuds on the two taps, whoosh on "air", soft ticks under the count, a snap as the plug clicks in, a chime on "charge"; 10 cues (v1 had 12); real samples via sound.py
 9. Payoff: PASS: 13.2-16.0 s the plug slides into the port, the alert cross-fades to "Charging / Connector is dry", CHARGE rises, the beads are gone, held 1.2 s
 10. Facts: PASS: Apple Support, "If you see a liquid-detection alert on your iPhone" (https://support.apple.com/en-us/102643), re-read 2 Dec 2026 in this session: "Don’t put your iPhone in a bag of rice. Doing so could allow small particles of rice to damage your iPhone." (the card quotes the first sentence word for word; spoken: "Apple says rice particles can damage your iPhone"); "Tap your iPhone gently against your hand with the connector facing down to remove excess liquid." (spoken: "tap it gently on your hand, connector facing down"); "Leave your iPhone in a dry area with some airflow." (spoken: "moving air"); "After at least 30 minutes, try charging" (spoken: "Wait at least thirty minutes to charge", the counter shows 30). The page covers iPhone XS, XS Max, XR and later; the post text says so. Not claimed: anything about heat, Android or water resistance
 11. Post data: PASS: captions.json entry (channel tech, postOn 2026-12-02, postAt 14:00, format quickmyth, device phone, aiLabel false, concept, experiment tech-lab-test, style, refs; hidden and held until READY); post text kept from v1 (facts unchanged, re-read today): 7 keywords, 5 hashtags, source named, a question and a share ask
-12. Review file: PENDING
+12. Review file: PASS: this file, items 1-11 and 14-17 PASS
 13. After the render: PENDING
-14. Cuts: PENDING (stills)
-15. Dead runs: PENDING (stills)
-16. Continuity: PENDING (stills)
-17. Strobes: PENDING (stills)
+14. Cuts: PASS: FLOW: cuts 0 (3 declared camera changes: push-through A>B, whip B>C, rack-focus dissolve C>D, plus 4 small jolts on the slam, the two taps and the plug)
+15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the last 1.2 s, the Charging screen held while the air runs on)
+16. Continuity: PASS: FLOW: continuity 76% (median step 1.2, 7 declared transitions)
+17. Strobes: PASS: FLOW: strobes 0
 
-PREMIUM: PENDING (stills)
+PREMIUM: animation 7.5/10 (t 0.2-1.5 rice rains onto the phone and the gust throws it off; t 6.3 and 7.4 the taps spray water from the port; t 12.1-13.6 the 30 counts to 0 and the plug slides in as the screen turns to Charging), cleanliness 7.5/10 (t 0.6, 3.0, 7.5, 12.6 one word or the card in the top band, the phone below it, captions in their band), premium 8/10 (t 0.2, 3.0, 10.0 a real-looking phone: titanium frame, glass, port contacts, the lock-screen alert; builder's own score, the reviewer re-scores)
 Researched improvement: the reference patterns in the direction card (product as hero at full-frame scale, one persistent object with its real interface, numbers that count), against v1's measured faults (subject 25-30 % of the width, 40-60 % empty ink, toy objects).
 References used (design/references.md): gold ai-memory (design/gold.md), R-ref 26 Nov shared grammar and refs 9 / 11, R-ref 25 Nov MCP (real artifacts), R-ref 28 Nov action list item 1, First second (1 Dec 2026) findings 1-5.
 Deliberate choices, for the reviewer: (a) the phone runs past the frame edge in A, B and D on purpose (product-film framing; qa.edges_ok); (b) shot C is the one wide shot so the tap on the palm reads whole; (c) the alert and the charging card are our own generic lock-screen cards, not Apple's artwork; (d) the countdown is a time-lapse (30 to 0 in about 1 s while the voice says "wait at least thirty minutes").
