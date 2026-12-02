@@ -3817,6 +3817,16 @@
   ],
   "refs": [
    "R-ref 1 Dec: first-second checklist A7"
-  ]
+  ],
+  "style": {
+   "lengthS": 16.4,
+   "wordsPerS": 1.8,
+   "shotChanges": 0,
+   "hookType": "dare",
+   "look": "dark",
+   "hero": "a Room to let flyer with its phone number on a community board",
+   "firstSecondTension": "yes",
+   "payoff": "before-after"
+  }
  }
 }
