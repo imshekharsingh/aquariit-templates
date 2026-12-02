@@ -84,7 +84,7 @@
     mk.style.opacity = mo.toFixed(3); mk.style.transform = 'translate(0px,' + ((1 - E.out3(P(t, .25, .6))) * 40).toFixed(1) + 'px) rotate(-5deg)';
     $('oa').style.opacity = mo.toFixed(3); $('oa').style.transform = 'translate(44px,606px)';
     $('ob').style.opacity = mo.toFixed(3); $('ob').style.transform = 'translate(330px,382px)';
-    DT.proof(t, A.proof, { flash: .5, x: 40, y: 662, s: .34, tx: 40, ty: 652 });
+    DT.proof(t, A.proof, { flash: .5, x: 40, y: 662, s: .34, tx: 46, ty: 652 });
     DT.chip('win', 'SAME NUMBER · <b>IT STICKS</b>', 100, 396, P(t, A.sticks - .2, A.sticks + .1) - P(t, A.proof - .3, A.proof - .05), 'g');
     for (var j = 0; j < 3; j++) { var xx = BX + [67, 187, 324][j], yy = BY + 244; DT.line('tk' + j + 'a', xx - 8, yy, xx, yy + 8, P(t, A.e1 + j * .12, A.e1 + .15 + j * .12), '#2fb37a', 4); DT.line('tk' + j + 'b', xx, yy + 8, xx + 16, yy - 10, P(t, A.e1 + .1 + j * .12, A.e1 + .25 + j * .12), '#2fb37a', 4); }
     DT.chip('gr', 'GROUPS · <b>3 · 3 · 4</b>', 120, 396, P(t, A.e2 + .9, A.e2 + 1.2), 'g'); DT.burst('b1', BX + 200, BY + 232, t, A.e2 + .9, '#5ee0a0');
