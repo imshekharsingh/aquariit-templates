@@ -1,6 +1,17 @@
 {
  "note": "Only items that need you are here. Listen or look, then tap Like or Reject: the preview leaves this list and Claude reads your answer. Everything else is in the Studio log below.",
  "items": [
+ {
+   "name": "showreel-pv-web-inputzoom-r3",
+   "channel": "web",
+   "title": "iPhone zoom, render 3 (preview only, not postable)",
+   "about": "Render 3 of the iPhone zoom reel, kept so you can watch it. The reviewer said not ready: the payoff card covers the Password field for 3 frames at 15.6 s, the sound runs 36 ms late and one move is 0.47 s. It will not be posted as it is.",
+   "techniques": "",
+   "src": "/reels/study/showreel-57-inputzoom-r3-preview.mp4",
+   "added": "2026-12-02",
+   "needsOwner": false,
+   "ask": "Nothing to check: watch it if you like (not postable)."
+  },
   {
    "name": "showreel-pv-web-typescale",
    "channel": "web",
