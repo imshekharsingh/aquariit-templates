@@ -60,6 +60,25 @@ jobs:
           [ -s oqa-fails.txt ] && head -8 oqa-fails.txt | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Output QA::$l"; done   # the app's journey shows these reasons
           [ "${{ inputs.notify }}" = true ] && bash scripts/qa/notify.sh "$NAME" oqa-fails.txt
           exit $rc
+      - name: LAB lines (report only, 2 Dec 2026)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -f reel.mp4 ] || exit 0
+          NAME=$(python3 -I -c "import json,sys; c=json.load(open(sys.argv[1])); print('showreel-tech-'+c['slug'] if 'slug' in c and 'lines' in c else c['name'])" "$CFG")
+          bash scripts/qa/lab-step.sh reel.mp4 "$NAME" lab-out
+      - name: LAB lines artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab
+          path: lab-out
+          retention-days: 7
       - name: Audio windows (STRAY evidence, 29 Nov 2026)
         if: always()
         run: |
