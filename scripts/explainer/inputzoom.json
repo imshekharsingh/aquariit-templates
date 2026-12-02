@@ -1,7 +1,7 @@
 {
  "name": "showreel-57-inputzoom",
  "seek": "scripts/explainer/inputzoom.html",
- "style": "Black look with an amber accent, ground hue 195 (teal-black): one huge word a beat at 118 px (236 px at 1080), a fixed step pill, BEFORE / AFTER extra-zoom chips, a sign-in page of an invented brand filling the width; BEFORE the tap zooms the page to 133% (16 / 12) and cuts its edges, AFTER the same tap moves nothing (0%); one card for the rule and the one line.",
+ "style": "Black look with an amber accent, ground hue 195 (teal-black): one huge word a beat at 118 px (236 px at 1080), a fixed step pill, a readout line (PAGE ZOOM 133% live, EXTRA ZOOM +0% after the fix), a sign-in page of an invented brand as the hero, a macro close-up, a ruler card; BEFORE the tap zooms the page to 133% (16 / 12) and cuts its edges, AFTER the same tap moves nothing (0%); the rule and the one line in one opaque card.",
  "dur": 19,
  "fps": 60,
  "blur": 3,
