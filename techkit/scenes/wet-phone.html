@@ -173,7 +173,7 @@ const wall = new THREE.Mesh(new THREE.PlaneGeometry(70, 120), M.wall); scene.add
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M.floor); floor.rotation.x = -Math.PI / 2; scene.add(floor);
 // rice: elongated grains (not discs), instanced
 const RICE_N = 90, riceGeo = new THREE.SphereGeometry(1, 14, 10), rice = new THREE.InstancedMesh(riceGeo, M.rice, RICE_N); rice.frustumCulled = false; scene.add(rice);
-const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x: (R() - .5) * 6.5, z: lerp(-1.8, 1.3, R()), t0: -4.2 + R() * 4.4, v: 1.0 + .7 * R(), sp: R() * 9, ax: R() * 6, s: .85 + .3 * R(), gust: .9 + .5 * R() }); }
+const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x: (R() - .5) * 6.5, z: lerp(-2.2, .9, R()), t0: -4.2 + R() * 4.4, v: 1.0 + .7 * R(), sp: R() * 9, ax: R() * 6, s: .85 + .3 * R(), gust: .9 + .5 * R() }); }
 // air: thin streaks of light that run past the phone
 const AIR = []; { const R = rng(55); for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); scene.add(m); AIR.push({ m, y: (R() - .5) * 9, z: lerp(-1.5, 2.6, R()), sp: 1.5 + 1.1 * R(), off: R(), len: 3.0 + 3 * R(), th: .018 + .02 * R(), a: .25 + .35 * R() }); } }
 // starch dust and the lodged grain in the port (shot B)
@@ -226,7 +226,7 @@ function poseA(t) {   // the hook
   rice.visible = true;
   const g = smooth(prog(t, GUST0, GUST0 + .6));
   RG.forEach((r, i) => { const tt = t - r.t0, fall = Math.max(0, tt); let y = 6.5 - .5 * r.v * fall * fall - .4 * fall, x = r.x, z = r.z;   // slow motion: a grain moves a few px a frame (Output QA FLICKER on render 1)
-    const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = .8 * r.gust * gt * gt + .45 * r.gust * gt;   // grains near the lens moved about 60 px a frame (FLICKER)   // the air takes them sideways and up
+    const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = .5 * r.gust * gt * gt + .32 * r.gust * gt;   // grains near the lens moved about 60 px a frame (FLICKER)   // the air takes them sideways and up
     x += push * 1.0; y += push * .22;
     const s = r.s * (tt < 0 ? 0 : 1);
     _d.position.set(x, y, z); _d.rotation.set(r.ax + t * (.3 + .5 * g) + r.sp, r.sp * 2, r.ax); _d.scale.set(.17 * s, .058 * s, .058 * s); _d.updateMatrix(); rice.setMatrixAt(i, _d.matrix); });
@@ -409,7 +409,7 @@ function accumulate(ctx, t, sh, side, k) {
   const modAt = (ts) => side ? cutMod(ts, k, side) : null, at = (ts) => camAt(ts, sh, modAt(ts));
   const [a0, b0] = refs(at(t - SHUT / 2), at(t + SHUT / 2)), la = Math.hypot(a0[2] - a0[0], a0[3] - a0[1]) || 1;
   const px = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]) + Math.abs(Math.hypot(b0[2] - b0[0], b0[3] - b0[1]) / la - 1) * 1100;
-  const c0 = at(t), K = Math.max(2, Math.round(Math.max(KIT.plan(px, c0.ap > 0, busy(t, sh)), busy(t, sh) ? 10 : 0) * Q));   // parts flying: 10 time samples, so a grain or a drop is a streak, not a pop
+  const c0 = at(t), K = Math.max(2, Math.round(Math.max(KIT.plan(px, c0.ap > 0, busy(t, sh)), busy(t, sh) ? (sh === 0 ? 14 : 10) : 0) * Q));   // parts flying: 10 time samples, so a grain or a drop is a streak, not a pop
   for (let i = 0; i < K; i++) { const ts = clamp(t + SHUT * ((i + .5) / K - .5), 0, TOTAL), c = apply(ts, sh, modAt(ts)), [jx, jy] = KIT.jitter(i);
     if (c.ap > 0) { const r = c.ap * Math.sqrt((i + .5) / K), th = i * 2.39996, rx = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), uy = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
       const fw = new THREE.Vector3(); cam.getWorldDirection(fw); const dl = c.look.clone().sub(cam.position).dot(fw), df = Math.max(.3, c.focus.clone().sub(cam.position).dot(fw));
