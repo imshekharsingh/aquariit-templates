@@ -83,6 +83,10 @@
   "showreel-56-viewport": {
    "hue": 235,
    "world": "black,aquaaccent"
+  },
+  "showreel-57-inputzoom": {
+   "hue": 105,
+   "world": "black, lime accent"
   }
  }
 }

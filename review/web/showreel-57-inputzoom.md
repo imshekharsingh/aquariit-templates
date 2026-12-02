@@ -16,7 +16,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run an
 10. Facts: PASS: WebKit source WKWebViewIOS.mm (zoom = 16 / text size, skipped under 10%), read 2 Dec 2026; the captions.json entry and this file cite it; npm run check passes
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-03, postAt 14:00, concept, cover, experiment, palette, style record, hidden until CRITIC: READY); 7 keywords, 5 hashtags, one source
 12. Review file: PASS: items 1 to 11 above read PASS; the gates below are the 3-gate rule's story, stills and draft lines
-13. After the render: PENDING
+13. After the render: PASS: render 1 (Showreel run 46882687494, 2 Dec 12:35 UTC, 18.0 s) OUTPUT QA: PASS; PACE 59 words in 15.9 s = 3.71 words/s (sentence 1 at 4.48/s), ENDING the last word ends 2.1 s before the end, LOUD -14.0 LUFS / true peak -2.8 dBTP, SPREAD 4% empty (worst 25% at 17.5 s), HUE 105 deg (20%) against 235, 25, 335, LOOK vs gold ok, DEAD none, CALM ok, MUTE the fix moves 15.7% of the frame; warns: FOCUS (no coloured demo 0.3-2.3 s), FLICKER (one-frame jumps at 9.8-12.2 s, the typed code, and at the word swaps). LAB (report only, final 60 fps render): keyword 200 px (4.8x) PASS; still gap 2.9 s OVER the 1.5 s rule; high ticks 0.06 a second (low); sound +11 ms late (rule: on the frame or up to 20 ms before); hits +6.9 dB over the bed (rule 6); ground hue 194 against 300 PASS. Voice check: overall 3.72 words/s against its advisory 2.7 (the reel's gate PACE passes), breaths after sentences 0.2-0.44 s against 0.55 advised
 14. Cuts: PASS: FLOW: cuts 0 (declared: the card morph in, the card morph out)
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 79% (web: 35% or more)

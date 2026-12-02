@@ -1863,3 +1863,6 @@ Format (at most 6 lines):
 - Done: the sixth Draft run stopped at the voice step ("voice.speeds has 4 values for 1 sentences"): scripts/showreel/voice.py only splits the text into sentences when voice.gap (or voice.at) is set; gap 0.12 s and speeds [1.03, 1.08, 1.08, 1.03] added.
 - Lesson: per-sentence speeds work only together with a gap.
 - Left: Draft run, one render, Output QA, the reviewer.
+## 2026-12-02 · claude/web-inputzoom-render · Web showreel-57-inputzoom: the one render and Output QA (PASS)
+- Done: the Showreel render (run 46882687494, 18.0 s, voice 15.9 s) and its Output QA PASS; demo-hues.json line (105 deg) and review item 13 written. Final-render lab misses to hand to the reviewer: a 2.9 s stretch with nothing new (the draft said 1.3 s), 0.06 high ticks a second, sound +11 ms late, hits +6.9 dB over the bed; warnings FOCUS and FLICKER.
+- Left: the reviewer (CRITIC: READY or the exact fix; the hold in captions.json lifts only on READY), then the owner chat posts at 14:00 IST on 3 Dec.
