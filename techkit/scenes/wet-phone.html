@@ -172,10 +172,10 @@ scene.add(phone);
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(70, 120), M.wall); scene.add(wall);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), M.floor); floor.rotation.x = -Math.PI / 2; scene.add(floor);
 // rice: elongated grains (not discs), instanced
-const RICE_N = 150, riceGeo = new THREE.SphereGeometry(1, 14, 10), rice = new THREE.InstancedMesh(riceGeo, M.rice, RICE_N); rice.frustumCulled = false; scene.add(rice);
-const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x: (R() - .5) * 6.5, z: lerp(-1.5, 3.2, R()), t0: -3.4 + R() * 3.6, v: 1.8 + 1.2 * R(), sp: R() * 9, ax: R() * 6, s: .85 + .3 * R(), gust: .9 + .5 * R() }); }
+const RICE_N = 90, riceGeo = new THREE.SphereGeometry(1, 14, 10), rice = new THREE.InstancedMesh(riceGeo, M.rice, RICE_N); rice.frustumCulled = false; scene.add(rice);
+const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x: (R() - .5) * 6.5, z: lerp(-1.5, 3.2, R()), t0: -4.2 + R() * 4.4, v: 1.0 + .7 * R(), sp: R() * 9, ax: R() * 6, s: .85 + .3 * R(), gust: .9 + .5 * R() }); }
 // air: thin streaks of light that run past the phone
-const AIR = []; { const R = rng(55); for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); scene.add(m); AIR.push({ m, y: (R() - .5) * 9, z: lerp(-1.5, 2.6, R()), sp: 9 + 7 * R(), off: R(), len: 2.2 + 3 * R(), th: .018 + .02 * R(), a: .25 + .35 * R() }); } }
+const AIR = []; { const R = rng(55); for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); scene.add(m); AIR.push({ m, y: (R() - .5) * 9, z: lerp(-1.5, 2.6, R()), sp: 1.5 + 1.1 * R(), off: R(), len: 3.0 + 3 * R(), th: .018 + .02 * R(), a: .25 + .35 * R() }); } }
 // starch dust and the lodged grain in the port (shot B)
 const lodged = new THREE.Mesh(riceGeo, new THREE.MeshPhysicalMaterial({ color: 0xfff8ec, roughness: .3, clearcoat: .6, clearcoatRoughness: .25, emissive: 0x7a7060, emissiveIntensity: .7, transparent: true, opacity: .93 })); scene.add(lodged);
 { const notch = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xbfb39a, roughness: .7 })); notch.position.set(.92, .25, 0); notch.scale.set(.18, .3, .45); lodged.add(notch); }
@@ -200,7 +200,7 @@ const LIT = KIT.light(THREE, scene), keyL = LIT.key, rimL = LIT.rim, rim2L = LIT
 
 // ---------- shot timing (from the voice) ----------
 const S = SC.map((s) => s.start);
-const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, C.charge + .92, TOTAL];   // F (k 5): the screen, from just after the snap   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
+const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, C.charge + 1.12, TOTAL];   // F (k 5): the screen, from just after the snap   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
 const shotAt = (t) => { for (let k = B.length - 2; k >= 0; k--) if (t >= B[k]) return k; return 0; };
 const CUTS = [null, { kind: 'rack', blur: 16 }, { kind: 'rack', blur: 26 }, { kind: 'rack', blur: 22 }, { kind: 'rack', blur: 14 }, { kind: 'rack', blur: 18 }];   // rack dissolves, not push-throughs: a push mixes in about 3 frames (FLICKER, local 30 fps check)
 const cutAt = (t) => { for (let k = 1; k <= 5; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
@@ -208,7 +208,7 @@ const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;
 const G = KIT.glide;
 const T_RQ = 0, T_NO = .36, GUST0 = .5, GUST1 = 1.5;          // first second: RICE? -> NO RICE, the gust of air blows the rice away
 const TAP1 = () => C.tap + .04, TAP2 = () => C.hand + .02;    // the two taps land on their words
-const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .15, PLUG = () => B[4] + .78;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
+const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .05, PLUG = () => B[4] + 1.0;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
 
 // ---------- poses per shot ----------
 const _d = new THREE.Object3D();
@@ -226,10 +226,10 @@ function poseA(t) {   // the hook
   rice.visible = true;
   const g = smooth(prog(t, GUST0, GUST0 + .6));
   RG.forEach((r, i) => { const tt = t - r.t0, fall = Math.max(0, tt); let y = 6.5 - .5 * r.v * fall * fall - .4 * fall, x = r.x, z = r.z;   // slow motion: a grain moves a few px a frame (Output QA FLICKER on render 1)
-    const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = 2.6 * r.gust * gt * gt + .9 * r.gust * gt;   // the air takes them sideways and up
+    const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = 1.6 * r.gust * gt * gt + .7 * r.gust * gt;   // the air takes them sideways and up
     x += push * 1.0; y += push * .22;
     const s = r.s * (tt < 0 ? 0 : 1);
-    _d.position.set(x, y, z); _d.rotation.set(r.ax + t * (.7 + 1.2 * g) + r.sp, r.sp * 2, r.ax); _d.scale.set(.17 * s, .058 * s, .058 * s); _d.updateMatrix(); rice.setMatrixAt(i, _d.matrix); });
+    _d.position.set(x, y, z); _d.rotation.set(r.ax + t * (.3 + .5 * g) + r.sp, r.sp * 2, r.ax); _d.scale.set(.17 * s, .058 * s, .058 * s); _d.updateMatrix(); rice.setMatrixAt(i, _d.matrix); });
   rice.instanceMatrix.needsUpdate = true;
   setAir(t, Math.sin(Math.PI * prog(t, GUST0 - .05, GUST1 + .8)) * 1.0, 0, 0, 1);
 }
@@ -274,7 +274,7 @@ function poseE(t) {   // the payoff: the plug clicks into the port, the screen t
   setBeads(t, 1, 0);
   wall.position.set(0, 3, -18); floor.visible = false;   // ink behind the macro: a glancing floor reads as a pale wash
   setAir(t, .45 * (1 - prog(t, PLUG(), PLUG() + 1.2)), .7, -.4, .35, 1, -.5);
-  const pin = ease(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(.62, .02, pin));   // already in frame when E starts (render 1: it entered from off frame in two frames)
+  const pin = smooth(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(.34, .02, pin));   // already in frame when E starts (render 1: it entered from off frame in two frames)
 }
 
 // ---------- camera per shot (every shot keeps moving; the phone is large and the top band stays empty for the word) ----------
@@ -383,9 +383,9 @@ const FG = [[90, -560, 150, .2, 1], [960, -420, 170, .9, .9], [170, -920, 120, 2
 function fgRice(t) {
   if (shotAt(t) !== 0) return; const g = Math.max(0, t - GUST0);
   o.save(); o.filter = 'blur(10px)';
-  const at = (x0, y0, sp, tt) => { const gg = Math.max(0, tt - GUST0); return [x0 + 1100 * gg * gg + 380 * gg, y0 + 640 * sp * tt]; };
+  const at = (x0, y0, sp, tt) => { const gg = Math.max(0, tt - GUST0); return [x0 + 160 * gg, y0 + 300 * sp * tt]; };   // slow drift (FLICKER); they fade out with the gust instead of flying
   FG.forEach(([x0, y0, len, rot, sp]) => { for (let j = 0; j < 5; j++) { const tt = t + (j / 4 - .5) / 30, [x, y] = at(x0, y0 + 500, sp, tt); if (y > 2100 || x > 1300 || y < -200) continue;
-    o.save(); o.translate(x, y); o.rotate(rot + tt * .6 * sp); o.globalAlpha = .78 / 5 * 1.6;
+    o.save(); o.translate(x, y); o.rotate(rot + tt * .6 * sp); o.globalAlpha = .78 / 5 * 1.6 * (1 - smooth(prog(t, GUST0, GUST0 + .9)));
     const gr = o.createLinearGradient(-len / 2, 0, len / 2, 0); gr.addColorStop(0, 'rgba(236,230,214,.9)'); gr.addColorStop(.5, 'rgba(255,252,244,1)'); gr.addColorStop(1, 'rgba(214,206,188,.9)');
     o.fillStyle = gr; o.beginPath(); o.ellipse(0, 0, len / 2, len * .18, 0, 0, Math.PI * 2); o.fill(); o.restore(); } });
   o.restore(); o.filter = 'none';
