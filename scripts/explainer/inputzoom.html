@@ -38,16 +38,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #cap{left:34px;top:712px;width:440px;min-height:58px;font:600 28px/1.14 var(--f);letter-spacing:-.025em}
 #cap span{display:inline-block;margin-right:.24em}
 #card{left:18px;top:186px;width:504px;height:520px;border-radius:28px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
-#cd{position:absolute;left:14px;top:222px;font:500 43px/1.7 var(--m);white-space:pre;color:var(--paper)}
+#cd{position:absolute;left:14px;top:258px;font:500 43px/1.7 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:3px;height:42px;margin-left:2px;vertical-align:-7px;background:var(--acc)}
-#sw{position:absolute;top:0;width:140px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,184,48,.16),transparent);opacity:0}
+#sw{position:absolute;top:0;width:140px;height:100%;background:linear-gradient(90deg,transparent,rgba(126,224,106,.16),transparent);opacity:0}
 #rl{position:absolute;left:0;top:0;width:504px;height:520px}
-#rl .tk{position:absolute;top:360px;width:3px;height:34px;background:rgba(255,255,255,.3);transform-origin:50% 100%}
-#rl .nm{position:absolute;top:404px;font:500 38px/1 var(--m);color:var(--dim);width:56px;margin-left:-28px;text-align:center}
-#rl .z{position:absolute;top:196px;height:164px;font:600 24px/1 var(--m);letter-spacing:.1em;padding-top:16px}
-#rl .mk{position:absolute;top:322px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--red)}
-#rl .ln{position:absolute;top:196px;width:6px;height:200px;margin-left:-3px;border-radius:3px;background:var(--acc)}
+#rl .tk{position:absolute;top:396px;width:3px;height:34px;background:rgba(255,255,255,.3);transform-origin:50% 100%}
+#rl .nm{position:absolute;top:440px;font:500 38px/1 var(--m);color:var(--dim);width:56px;margin-left:-28px;text-align:center}
+#rl .z{position:absolute;top:232px;height:164px;font:600 24px/1 var(--m);letter-spacing:.1em;padding-top:16px}
+#rl .mk{position:absolute;top:358px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--red)}
+#rl .ln{position:absolute;top:232px;width:6px;height:200px;margin-left:-3px;border-radius:3px;background:var(--acc)}
 #fe{left:0;top:0}
 #band{left:0;top:708px;width:540px;height:68px;background:transparent}
 </style>
@@ -609,19 +609,19 @@ var KM = (function(){
     if (el.__km !== html) { el.innerHTML = html; el.__km = html; } };
 })(KM);
 /*kithook:end*/
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ffb830' });   // black look, amber accent, ground hue 195 (last web reel: 300)
-  [['--ink', '#04090b'], ['--pg', '#0f1b1f'], ['--frost', '#0c1519'], ['--soft', 'rgba(255,184,48,.16)'], ['--ring', 'rgba(255,184,48,.55)'], ['--on', '#1d1102']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Why does your page zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one web fix a day.", DUR = 19;
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7ee06a' });   // black look, amber accent, ground hue 195 (last web reel: 300)
+  [['--ink', '#04090b'], ['--pg', '#0f1b1f'], ['--frost', '#0c1519'], ['--soft', 'rgba(126,224,106,.16)'], ['--ring', 'rgba(126,224,106,.55)'], ['--on', '#0b1d08']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
+  var TEXT = "Why does your page zoom in, when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.", DUR = 19;
   // the rule, from WebKit's own source (WKWebViewIOS.mm, _zoomToFocusRect): zoom = 16 / field text size; skipped when it changes the page by under 10 %
   var ZOOM = 16 / 12, MACRO = 2.6, FS0 = 12 * 1.4, FS1 = 16 * 1.4, QX = 150, QY = 277, OY = 200;   // the phone page is drawn at 1.4 screen px per CSS px; the field centre is (QX, QY) in page px
   var CODE = '<span class="dim">input {</span>\n <b>font-size: 16px;</b>\n<span class="dim">}</span>';
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), t2 = $('t2');
   function ruler(){ var h = '', i, X = function(n){ return 28 + (n - 8) * 32.7; };
     h += '<div class="z" style="left:' + X(8) + 'px;width:' + (X(16) - X(8)) + 'px;background:rgba(255,95,109,.14);color:var(--red);padding-left:16px;border-radius:16px 0 0 16px">ZOOMS</div>';
-    h += '<div class="z" style="left:' + X(16) + 'px;width:' + (X(20) - X(16) + 10) + 'px;background:rgba(255,184,48,.14);color:var(--acc);padding-left:12px;border-radius:0 16px 16px 0">NO ZOOM</div>';
+    h += '<div class="z" style="left:' + X(16) + 'px;width:' + (X(20) - X(16) + 10) + 'px;background:rgba(126,224,106,.14);color:var(--acc);padding-left:12px;border-radius:0 16px 16px 0">NO ZOOM</div>';
     for (i = 8; i <= 20; i++) { h += '<i class="tk" id="k' + i + '" style="left:' + X(i) + 'px"></i>'; if (i % 4 === 0) h += '<div class="nm" style="left:' + X(i) + 'px">' + i + '</div>'; }
-    h += '<i id="sc" style="position:absolute;top:196px;width:4px;height:200px;border-radius:2px;background:rgba(255,255,255,.7);opacity:0"></i><i class="mk" id="mk" style="left:' + X(12) + 'px"></i><i class="ln" id="ln" style="left:' + X(16) + 'px"></i>';
-    h += '<div style="position:absolute;left:28px;top:468px;font:500 24px/1.3 var(--m);letter-spacing:.08em;color:var(--dim)">TEXT SIZE, IN PX</div>'; $('rl').innerHTML = h; return X; }
+    h += '<i id="sc" style="position:absolute;top:232px;width:4px;height:200px;border-radius:2px;background:rgba(255,255,255,.7);opacity:0"></i><i class="mk" id="mk" style="left:' + X(12) + 'px"></i><i class="ln" id="ln" style="left:' + X(16) + 'px"></i>';
+    h += '<div style="position:absolute;left:28px;top:496px;font:500 24px/1.3 var(--m);letter-spacing:.08em;color:var(--dim)">TEXT SIZE, IN PX</div>'; $('rl').innerHTML = h; return X; }
   var RX = ruler();
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR);
@@ -696,7 +696,7 @@ var KM = (function(){
     var card = $('card'), shown = P(t, A.sm - .1, A.sm + .25) * (1 - P(t, A.cardOut, A.cardOut + .3)) + P(t, A.cardIn, A.cardIn + .3), ruleA = P(t, A.sm - .1, A.sm + .2) * (1 - P(t, A.fix - .15, A.fix + .1));
     var cardIn2 = t >= A.cardIn - .05, cardH = cardIn2 ? 210 : 520, cardTop = cardIn2 ? 496 : 186;
     card.style.opacity = cl(shown).toFixed(3); card.style.height = cardH + 'px'; card.style.top = cardTop + 'px';
-    card.style.background = 'var(--frost)'; card.style.boxShadow = cardIn2 ? 'inset 0 0 0 2px rgba(255,184,48,.7)' : 'var(--edge),var(--lift)';
+    card.style.background = 'var(--frost)'; card.style.boxShadow = cardIn2 ? 'inset 0 0 0 2px rgba(126,224,106,.7)' : 'var(--edge),var(--lift)';
     $('rl').style.opacity = ruleA.toFixed(3); $('sw').style.left = (-140 + ((t * .75) % 1) * 644).toFixed(1) + 'px'; $('sw').style.opacity = (cardIn2 ? .8 * Math.sin(Math.PI * ((t * .75) % 1)) : 0).toFixed(3);
     for (i = 13; i <= 16; i++) { var on = P(t, A.sm + .3 + (i - 13) * .28, A.sm + .3 + (i - 13) * .28 + .12); $('k' + i).style.background = i === 16 ? 'var(--acc)' : 'rgba(255,255,255,' + (.3 + .5 * on).toFixed(2) + ')'; $('k' + i).style.transform = 'scaleY(' + (1 + .6 * on).toFixed(2) + ')'; }
     $('ln').style.opacity = P(t, A.sm + .3 + 3 * .28, A.sm + .3 + 3 * .28 + .15).toFixed(3); $('mk').style.transform = 'scale(' + (1 + .28 * Math.sin(t * 8)).toFixed(3) + ')';
@@ -704,12 +704,12 @@ var KM = (function(){
     var cdOp = t < A.fix ? 0 : t < A.cardIn ? P(t, A.fix + .15, A.fix + .35) : 1; $('cd').style.opacity = cdOp.toFixed(3);
     KM.type($('cd'), CODE, t, A.fix + .35, A.typeEnd);
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typeEnd + .05, .4, 'var(--soft)'); });
-    $('cd').style.top = (cardIn2 ? 24 : 222) + 'px'; $('cd').style.left = (cardIn2 ? 24 : 14) + 'px'; $('cd').style.fontSize = (cardIn2 ? 34 : 43) + 'px'; $('cd').style.lineHeight = cardIn2 ? '1.42' : '1.7';
+    $('cd').style.top = (cardIn2 ? 24 : 258) + 'px'; $('cd').style.left = (cardIn2 ? 24 : 14) + 'px'; $('cd').style.fontSize = (cardIn2 ? 34 : 43) + 'px'; $('cd').style.lineHeight = cardIn2 ? '1.42' : '1.7';
     var wo = 1;
     if (t >= A.cardIn - .05) wo = mix(1, .6, P(t, A.cardIn - .05, A.cardIn + .3)); else if (t >= A.cardOut) wo = mix(.3, 1, P(t, A.cardOut, A.cardOut + .3)); else if (t >= A.fix - .1) wo = .3; else if (t >= A.sm - .1) wo = mix(1, .3, P(t, A.sm - .1, A.sm + .25));
     $('win').style.opacity = wo.toFixed(3);
     KM.cutBelow($('vp'), $('fe'), 960, 0);
-    var bk = P(t, .1, .4) * (1 - P(t, A.end + 1, A.end + 1.4)); $('band').style.opacity = bk.toFixed(3);
+    var bk = P(t, 0, .12) * (1 - P(t, A.end + 1, A.end + 1.4)); $('band').style.opacity = bk.toFixed(3);
     KM.subs($('cap'), t, V, PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd2, j2){ return V.words[j2].s - V.lead >= A.fix - .1 && /^(sixteen|zoom|still|fix)/i.test(wd2) ? 'var(--acc)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };

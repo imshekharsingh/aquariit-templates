@@ -3944,7 +3944,7 @@
    "#frontenddev"
   ],
   "channel": "web",
-  "concept": "a sign-in page of an invented brand whose email box has 12 px text: the tap zooms the page to 133% (16 / 12, WebKit source) and cuts its edges (ZOOM, +33% extra zoom in red) against the same tap after font-size: 16px, 0% extra zoom in amber; one huge word a beat (ZOOM, 12 PX, 133%, 16 PX, STAYS, 0%), step pill, ruler card, one typed line; teal-black ground (hue 195) with an amber fix",
+  "concept": "a sign-in page of an invented brand whose email box has 12 px text: the tap zooms the page to 133% (16 / 12, WebKit source) and cuts its edges (ZOOM, +33% extra zoom in red) against the same tap after font-size: 16px, 0% extra zoom in lime green; one huge word a beat (ZOOM, 12 PX, 133%, 16 PX, STAYS, 0%), step pill, ruler card, one typed line; teal-black ground (hue 195) with an lime green fix",
   "about": "3 Dec web reel, the first on the new studio bar (owner, 2 Dec): topic picked from the story gate, owner go 2 Dec; the 16 px rule checked against WebKit's own source (a zoom of 16 / text size, skipped under 10%), which changed the example to 12 px and 133%, owner ok 2 Dec",
   "aiLabel": false,
   "experiment": {
