@@ -11,10 +11,11 @@
  "vignette": false,
  "cover": 0.6,
  "voice": {
-  "text": "Try to remember this number. Ten digits in a row, and it's gone. Turns out, we remember in small groups. Split it in three. Same number, now it sticks.",
+  "text": "Try to remember this number. Ten digits in a row. It's gone. Turns out, we remember in small groups. Split it in three. Same number, now it sticks.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
+   0.3,
    0.3,
    0.35,
    0.3,

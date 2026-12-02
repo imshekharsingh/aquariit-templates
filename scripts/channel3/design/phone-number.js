@@ -37,7 +37,7 @@
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#5ee0a0', '#ffb35a');
   // five spoken sentences with breaths (rules-c3.md V1-V3, audit A1-A3: one fix, 16-17 s)
-  var TEXT = "Try to remember this number. Ten digits in a row, and it's gone. Turns out, we remember in small groups. Split it in three. Same number, now it sticks.";
+  var TEXT = "Try to remember this number. Ten digits in a row. It's gone. Turns out, we remember in small groups. Split it in three. Same number, now it sticks.";
   var DUR = 16.4, BX = 66, BY = 396, V, PH, A = {}, CAM, NUM = '5550142387', DG = [], SH = [0, 0, 0, 18, 18, 18, 36, 36, 36, 36];
   var n = $('num'); for (var i = 0; i < 10; i++) { var b = document.createElement('b'); b.textContent = NUM[i]; n.appendChild(b); DG.push(b); }
   function at(w, k){ return V.at(w, k); }
@@ -87,7 +87,7 @@
     DT.proof(t, A.proof, { flash: .5, x: 40, y: 662, s: .34, tx: 46, ty: 652 });
     DT.chip('win', 'SAME NUMBER · <b>IT STICKS</b>', 100, 396, P(t, A.sticks - .2, A.sticks + .1) - P(t, A.proof - .3, A.proof - .05), 'g');
     for (var j = 0; j < 3; j++) { var xx = BX + [67, 187, 324][j], yy = BY + 244; DT.line('tk' + j + 'a', xx - 8, yy, xx, yy + 8, P(t, A.e1 + j * .12, A.e1 + .15 + j * .12), '#2fb37a', 4); DT.line('tk' + j + 'b', xx, yy + 8, xx + 16, yy - 10, P(t, A.e1 + .1 + j * .12, A.e1 + .25 + j * .12), '#2fb37a', 4); }
-    DT.chip('gr', 'GROUPS · <b>3 · 3 · 4</b>', 120, 396, P(t, A.e2 + .9, A.e2 + 1.2), 'g'); DT.burst('b1', BX + 200, BY + 232, t, A.e2 + .9, '#5ee0a0');
+    DT.chip('gr', 'GROUPS · <b>3 · 3 · 4</b>', 120, 396, P(t, A.e2 + .9, A.e2 + 1.2), 'g'); DT.burst('b1', BX + 200, BY + 232, t, A.e2 + .9, '#5ee0a0'); DT.burst('b2', BX + 330, BY + 262, t, A.e2 + 1.9, '#ffb35a');
     DT.box('ok', { x: BX + 4, y: BY + 4, w: 400, h: 360, r: 10 }, P(t, A.e2, A.e2 + .5), '#5ee0a0');
     DT.dial(t, [{ t: 0, sym: '1', label: '1 FIX' }, { t: A.split, n: 1 }, { t: A.same, end: 1, sym: '✓', label: 'IT STICKS' }]);
     DT.title(t, [{ t: A.hout, html: 'Ten digits. <em>One blur.</em>' }, { t: A.groups, html: 'Memory likes <em>small groups</em>' }, { t: A.split, html: 'The fix · <em>split in three</em>' }, { t: A.same, html: 'Same number. <em>Sticks.</em>' }]);

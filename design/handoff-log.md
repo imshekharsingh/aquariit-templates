@@ -1754,3 +1754,7 @@ Format (at most 6 lines):
 - Done: the outside check found the opening BEFORE and AFTER tags swapped and the thumbnail below the safe zone; fixed (tags on their own picture, thumbnail at x 40 y 628 in the opening, y 662 at the end with the ticks lifted to clear it, tag at x 40).
 - Lesson: when a thumbnail moves, check what it now covers (here the first group's bar and tick) and the tag's own x against the 60 px safe margin.
 - Left: confirm by the stills session, then render.
+## 2026-12-02 · claude/c3-2dec · Turns Out phone-number: render 1 failed Output QA, render 2 fix
+- Done: render 1 failed PACE (an 8-word sentence at 4.94 words/s) and ELEMENTS (3.1 s with nothing new at the tail); the sentence is split in two short ones and a second burst lands at the tail; preflight-all PASS again.
+- Lesson: keep any sentence under 4.5 words/s in the script (about 7 words at most), and give the tail something new every 2.5 s from the proof on.
+- Left: render 2, Output QA, the reviewer.
