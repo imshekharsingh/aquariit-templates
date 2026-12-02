@@ -3920,5 +3920,57 @@
   },
   "hidden": true,
   "hold": "Parked 2 Dec: owner fixing web first; render when tech's turn comes"
+ },
+ "showreel-57-inputzoom": {
+  "postOn": "2026-12-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "hold": "Hidden until CRITIC: READY (owner, 2 Dec: first reel on the new studio bar)",
+  "caption": "Why does your page zoom in when you tap a box? 📱 On an iPhone, a text field with text smaller than 16px can make Safari zoom the page in so you can read it, and the page stays stuck at that zoom.\n\nThe zoom is 16 divided by your text size: 12px text zooms the page to 133%.\n\nThe fix is one line:\n\ninput { font-size: 16px; }\n\nAt 16px or more the zoom is 100% or less, so the tap moves nothing. (15px does not zoom either: WebKit skips any zoom under 10%.) Don't switch zoom off with the viewport tag; that blocks people who need to zoom.\n\n💾 Save this for your next form, and send it to the friend whose sign-in page jumps.\n\nFollow for one web fix a day.",
+  "keywords": [
+   "iOS input zoom",
+   "font-size 16px input",
+   "Safari zoom on focus",
+   "prevent zoom on input iPhone",
+   "mobile form UX",
+   "html form tips",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#csstips",
+   "#html",
+   "#ios",
+   "#webdevelopment",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a sign-in page of an invented brand whose email box has 12 px text: the tap zooms the page to 133% (16 / 12, WebKit source) and cuts its edges (ZOOM, +33% extra zoom in red) against the same tap after font-size: 16px, 0% extra zoom in amber; one huge word a beat (ZOOM, 12 PX, 133%, 16 PX, STAYS, 0%), step pill, ruler card, one typed line; teal-black ground (hue 195) with an amber fix",
+  "about": "3 Dec web reel, the first on the new studio bar (owner, 2 Dec): topic picked from the story gate, owner go 2 Dec; the 16 px rule checked against WebKit's own source (a zoom of 16 / text size, skipped under 10%), which changed the example to 12 px and 133%, owner ok 2 Dec",
+  "aiLabel": false,
+  "experiment": {
+   "id": "web-owner-bar-proof",
+   "change": "one huge word a beat, whole-frame page, a high tick on every change, new ground hue; judged against tabwiggle and the system-map reference",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 19,
+   "wordsPerS": 2.7,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one sign-in page zooming on a tap, then still",
+   "firstSecondTension": "yes",
+   "payoff": "number",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 0.8,
+   "lines": [
+    "Page zooms",
+    "on tap?"
+   ],
+   "accent": 1
+  }
  }
 }
