@@ -11,7 +11,7 @@
  "cover": 1.39,
  "palette": "black",
  "voice": {
-  "text": "Why does your video jump to full screen? On an iPhone, a video without one special word plays full screen. So your whole page disappears. The fix: add playsinline to the tag. Now it plays in place, and the page stays. Follow for one fix a day.",
+  "text": "Why does your video jump to full screen? On an iPhone, a video without one special word plays full screen. So your whole page disappears. The fix: add playsinline to the tag. Now it plays in place. The page stays. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1
  },

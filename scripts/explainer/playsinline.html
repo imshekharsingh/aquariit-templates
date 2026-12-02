@@ -675,7 +675,7 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#a98bff' });   // the black look (rules-web.md rule 19) with a mint accent: violet this time, one accent a reel, a new one each time (rule 17, Output QA HUE)
   [['--soft', 'rgba(169,139,255,.18)'], ['--ring', 'rgba(169,139,255,.6)'], ['--on', '#140a30']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Why does your video jump to full screen? On an iPhone, a video without one special word plays full screen. So your whole page disappears. The fix: add playsinline to the tag. Now it plays in place, and the page stays. Follow for one fix a day.", DUR = 18, HOOK_N = 8, FIX_S = 3;
+  var TEXT = "Why does your video jump to full screen? On an iPhone, a video without one special word plays full screen. So your whole page disappears. The fix: add playsinline to the tag. Now it plays in place. The page stays. Follow for one fix a day.", DUR = 18, HOOK_N = 8, FIX_S = 3;
   // the fix: one word in the video tag (the one lit line)
   var CODE = '<span class="dim">&lt;video</span>\n<span class="dim">  src="clip.mp4"</span>\n<span class="dim">  controls</span>\n<b>  playsinline</b><span class="dim">&gt;</span>';
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [];
@@ -731,6 +731,7 @@ var KM = (function(){
     KM.publish();
     // every cue 120 ms before its frame (the final 60 fps render lands sound about 50 ms later than the draft measures, 2 Dec owner line; the 75 ms of showreel-57 still measured +36 ms) and the ticks 1.6x louder
     if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(q){ q.t = Math.max(0, q.t - .12); if (q.k === 'tick' && q.g) q.g = +(q.g * 1.6).toFixed(3); });
+    if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // N14: the bed nearer the voice (showreel-57 lesson: hits are measured over the bed, speech syllables count)
   }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
