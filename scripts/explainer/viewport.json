@@ -2,7 +2,7 @@
  "name": "showreel-56-viewport",
  "seek": "scripts/explainer/viewport.html",
  "style": "Black look (rule 19) with an aqua accent, the KM.split pair from frame 0 (popover grammar): one small shop page twice, BEFORE laid out in the phone's 980 px virtual window and shrunk to a postage stamp (text 6 px, red), AFTER laid out at the phone's own 390 px and readable (16 px, aqua); two pinches that change nothing; on the viewport tag the stamp re-lays out and fills its pane; no phone shell, one slow push on the stamp",
- "dur": 15,
+ "dur": 14,
  "fps": 60,
  "blur": 3,
  "shutter": 0.45,
@@ -11,7 +11,7 @@
  "cover": 1.39,
  "palette": "black",
  "voice": {
-  "text": "Why is your page so tiny? A phone lays the page out in a wide window. Then it shrinks it to fit. One line fixes it: the viewport tag, width equals device width. Now 16 pixel text stays 16. Follow for one fix a day.",
+  "text": "Why is your page so tiny? A phone lays the page out in a wide window, then shrinks it to fit. One line fixes it: the viewport tag, width equals device width. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1
  },
