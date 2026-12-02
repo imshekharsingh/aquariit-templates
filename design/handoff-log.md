@@ -1887,3 +1887,7 @@ Format (at most 6 lines):
 - Done: cue gains do not set the hit level (sound.py levels the detail bus against the voice, window.CUES.mix.fx_db, default -17): the 10% softer cues moved N14 only 0.4 dB (+7.1 to +6.7, rule 6.5) and removed the high ticks (0.00 a second); cue gains back, fx_db -20 and the bed .4 set in the scene.
 - Lesson: set the hit level through mix.fx_db.
 - Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-fix5 · Web showreel-57-inputzoom: N14 is set by the bed against the voice
+- Done: fx_db changed nothing (+6.9); the N14 median is over all hits including speech syllables (lab note), so the bed is louder (gain .5) and ducked 4 dB under the voice instead of 8 (window.CUES.mix.duck), which also moves the bed under the voice from -15 towards the 8-14 dB rule; high ticks (N5, warn only) were 0.00 a second since the louder bed.
+- Lesson: N14 is a voice-over-bed measure here; fix it with the bed, not the effects.
+- Left: Draft run, render 2, Output QA, the fresh reviewer.
