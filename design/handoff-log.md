@@ -1764,3 +1764,7 @@ Format (at most 6 lines):
 - Done: judged the real MP4 (Showreel run 46781431562): 58 phone-size frames, strips over the pinch and the re-layout, ebur128 (-14.0 LUFS), voice against subtitles, the side-by-side sheet against gold, MDN and BCD facts re-read. First second 6 of 7 (F5 no: 16 words at 1 s); STOP 7, REWATCH 7, PREMIUM 7 / 8 / 7; GOLD matches. Verdict CRITIC: READY with three upgrades and one ENHANCE line for the next web reel.
 - Lesson: a 4% camera push on a small pane does not show at phone size; explain the mechanism on the object itself (the stamp sat still 2.3-7.8 s while the voice explained it).
 - Left: the builder or owner chat marks the reel ready to post at 14:00 IST.
+## 2026-12-02 · claude/critic-c3-phone-2dec · Reviewer, Turns Out showreel-c3-phone-number render 2: READY
+- Done: judged the real MP4 (Showreel run 46787392912): 4 fps phone-size frames, a first-second strip (0/0.5/1/2/3 s), a 2 fps contact sheet, the tail at 12-16 s, ebur128 (-13.9 LUFS), the side-by-side sheet against grey-text. First second 6 of 7 (F4 no: number about 108 px); STOP 7, REWATCH 7, PREMIUM 7 / 7.5 / 7; GOLD matches. Item 13 PASS; verdict CRITIC: READY with three upgrades and one ENHANCE line.
+- Lesson: a ten-digit row on a flyer cannot reach 130 px in the safe zone in this face; plan the giant number's face and the flyer layout around it before the build.
+- Left: READY removes hidden and hold; the owner posts at 14:00 IST.
