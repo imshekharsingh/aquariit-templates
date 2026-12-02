@@ -38,7 +38,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #cap{left:34px;top:712px;width:440px;min-height:58px;font:600 28px/1.14 var(--f);letter-spacing:-.025em}
 #cap span{display:inline-block;margin-right:.24em}
 #card{left:18px;top:186px;width:504px;height:520px;border-radius:28px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
-#cd{position:absolute;left:30px;top:210px;font:500 36px/1.42 var(--m);white-space:pre;color:var(--paper)}
+#cd{position:absolute;left:24px;top:150px;font:500 42px/1.6 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:3px;height:42px;margin-left:2px;vertical-align:-7px;background:var(--acc)}
 #sw{position:absolute;top:0;width:140px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,184,48,.16),transparent);opacity:0}
@@ -614,7 +614,7 @@ var KM = (function(){
   var TEXT = "Why does your page zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one web fix a day.", DUR = 19;
   // the rule, from WebKit's own source (WKWebViewIOS.mm, _zoomToFocusRect): zoom = 16 / field text size; skipped when it changes the page by under 10 %
   var ZOOM = 16 / 12, MACRO = 2.6, FS0 = 12 * 1.4, FS1 = 16 * 1.4, QX = 150, QY = 277, OY = 200;   // the phone page is drawn at 1.4 screen px per CSS px; the field centre is (QX, QY) in page px
-  var CODE = '<span class="dim">input {</span>\n  <b>font-size: 16px;</b>\n<span class="dim">}</span>';
+  var CODE = '<span class="dim">input {</span>\n <b>font-size: 16px;</b>\n<span class="dim">}</span>';
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), t2 = $('t2');
   function ruler(){ var h = '', i, X = function(n){ return 28 + (n - 8) * 32.7; };
     h += '<div class="z" style="left:' + X(8) + 'px;width:' + (X(16) - X(8)) + 'px;background:rgba(255,95,109,.14);color:var(--red);padding-left:16px;border-radius:16px 0 0 16px">ZOOMS</div>';
@@ -696,7 +696,7 @@ var KM = (function(){
     var card = $('card'), shown = P(t, A.sm - .1, A.sm + .25) * (1 - P(t, A.cardOut, A.cardOut + .3)) + P(t, A.cardIn, A.cardIn + .3), ruleA = P(t, A.sm - .1, A.sm + .2) * (1 - P(t, A.fix - .15, A.fix + .1));
     var cardIn2 = t >= A.cardIn - .05, cardH = cardIn2 ? 210 : 520, cardTop = cardIn2 ? 496 : 186;
     card.style.opacity = cl(shown).toFixed(3); card.style.height = cardH + 'px'; card.style.top = cardTop + 'px';
-    card.style.background = t >= A.fix - .1 ? 'rgba(8,14,17,.9)' : 'var(--frost)';
+    card.style.background = t >= A.fix - .1 ? 'rgba(8,14,17,.82)' : 'var(--frost)';
     $('rl').style.opacity = ruleA.toFixed(3); $('sw').style.left = (-140 + ((t * .75) % 1) * 644).toFixed(1) + 'px'; $('sw').style.opacity = (cardIn2 ? 1 : 0).toString();
     for (i = 13; i <= 16; i++) { var on = P(t, A.sm + .3 + (i - 13) * .28, A.sm + .3 + (i - 13) * .28 + .12); $('k' + i).style.background = i === 16 ? 'var(--acc)' : 'rgba(255,255,255,' + (.3 + .5 * on).toFixed(2) + ')'; $('k' + i).style.transform = 'scaleY(' + (1 + .6 * on).toFixed(2) + ')'; }
     $('ln').style.opacity = P(t, A.sm + .3 + 3 * .28, A.sm + .3 + 3 * .28 + .15).toFixed(3); $('mk').style.transform = 'scale(' + (1 + .28 * Math.sin(t * 8)).toFixed(3) + ')';
@@ -704,9 +704,9 @@ var KM = (function(){
     var cdOp = t < A.fix ? 0 : t < A.cardIn ? P(t, A.fix + .15, A.fix + .35) : 1; $('cd').style.opacity = cdOp.toFixed(3);
     KM.type($('cd'), CODE, t, A.fix + .35, A.typeEnd);
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typeEnd + .05, .4, 'var(--soft)'); });
-    $('cd').style.top = (cardIn2 ? 22 : 210) + 'px'; $('cd').style.fontSize = (cardIn2 ? 32 : 36) + 'px';
+    $('cd').style.top = (cardIn2 ? 22 : 150) + 'px'; $('cd').style.fontSize = (cardIn2 ? 32 : 42) + 'px'; $('cd').style.lineHeight = cardIn2 ? '1.42' : '1.6';
     var wo = 1;
-    if (t >= A.cardIn - .05) wo = mix(1, .4, P(t, A.cardIn - .05, A.cardIn + .3)); else if (t >= A.cardOut) wo = mix(.2, 1, P(t, A.cardOut, A.cardOut + .3)); else if (t >= A.fix - .1) wo = .2; else if (t >= A.sm - .1) wo = mix(1, .2, P(t, A.sm - .1, A.sm + .25));
+    if (t >= A.cardIn - .05) wo = mix(1, .6, P(t, A.cardIn - .05, A.cardIn + .3)); else if (t >= A.cardOut) wo = mix(.3, 1, P(t, A.cardOut, A.cardOut + .3)); else if (t >= A.fix - .1) wo = .3; else if (t >= A.sm - .1) wo = mix(1, .3, P(t, A.sm - .1, A.sm + .25));
     $('win').style.opacity = wo.toFixed(3);
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bk = P(t, .1, .4) * (1 - P(t, A.end + 1, A.end + 1.4)); $('band').style.opacity = bk.toFixed(3);
