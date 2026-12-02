@@ -1859,3 +1859,7 @@ Format (at most 6 lines):
 ## 2026-12-02 · claude/web-inputzoom-speeds · Web showreel-57-inputzoom: per-sentence voice speeds for the ending tail
 - Done: the fifth Draft run (speed 1.03) still ended the voice 0.72 s before the end of the 18 s reel (0.8 s needed): Kokoro's speed does not scale the pauses; the two long sentences now run at 1.06 and the short ones at 1.03 (config voice.speeds), which saves about 0.3 s; PACE stays under 4.5 words/s.
 - Left: Draft run, one render, Output QA, the reviewer.
+## 2026-12-02 · claude/web-inputzoom-gap · Web showreel-57-inputzoom: voice.speeds needs voice.gap
+- Done: the sixth Draft run stopped at the voice step ("voice.speeds has 4 values for 1 sentences"): scripts/showreel/voice.py only splits the text into sentences when voice.gap (or voice.at) is set; gap 0.12 s and speeds [1.03, 1.08, 1.08, 1.03] added.
+- Lesson: per-sentence speeds work only together with a gap.
+- Left: Draft run, one render, Output QA, the reviewer.
