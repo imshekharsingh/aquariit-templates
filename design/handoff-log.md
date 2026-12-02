@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-02 · claude/inputzoom-postdate-2dec · owner chat: inputzoom dated 2 Dec
+- showreel-57-inputzoom postOn moved 3 Dec -> 2 Dec (owner posts render 3 by hand from the Inbox > Tests preview); still hidden because the reviewer said NOT READY. 3 Dec is free for a new web reel.
+
 ## 2026-12-02 · claude/owner-chat-2dec-web-only · owner chat: web only this week, render 3 posted by the owner
 - Owner: render 3 of showreel-57-inputzoom is good, the owner posts it (reviewer NOT READY 7.5/7/7 for a 3-frame card fade at 15.6 s; N14 +36 ms, N7 0.47 s). Watchable in Inbox > Tests as a preview card.
 - Owner: from 3 Dec web reels only, one a day at 14:00 IST; tech and Turns Out paused until the owner's go. Daily studio run re-enabled as web-only (prompt updated); all other scheduled tasks stay off.
