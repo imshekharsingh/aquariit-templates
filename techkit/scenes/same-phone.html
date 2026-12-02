@@ -246,7 +246,7 @@ function drawCard(c, w, h, title, sub, accent, lit) {
     const a = lit[i]; if (a > 0) { c.save(); c.globalAlpha = a; c.strokeStyle = '#38e1ff'; c.lineWidth = 9; c.lineCap = 'round'; c.lineJoin = 'round'; const x = w - 96, s = .7 + .3 * a;
       c.beginPath(); c.arc(x, y - 18, 34 * s, 0, 7); c.stroke(); c.beginPath(); c.moveTo(x - 15 * s, y - 16); c.lineTo(x - 3 * s, y - 4); c.lineTo(x + 18 * s, y - 30); c.stroke(); c.restore(); } });
 }
-const CARDS = [['Redmi A5', "LAST YEAR'S", '#38e1ff'], ['Redmi A7', 'NEW  +40%', '#ffae3d']].map(([title, sub, acc], i) => {
+const CARDS = [["Last year's", 'YOUR CHECKLIST', '#38e1ff'], ['New model', '+40% PRICE', '#ffae3d']]   // no real names: the source says almost identical, the rows are the viewer's own check.map(([title, sub, acc], i) => {
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 776; const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
   m.position.set((i ? 1 : -1) * CX, 0, 0); m.rotation.y = (i ? -1 : 1) * .14; cards.add(m);
@@ -385,11 +385,11 @@ function typeLayer(t) {
     big('+' + v + '%', 'stamp', HEATC, t, 0, wEnd(1), { size: 262, y: 500, glow: 'rgba(255,150,40,.45)' }); }
   if (sh === 1) { big('ALMOST', 'track', HEATC, t, C.almost, wEnd(2), { size: 100, y: 330 }); big('SAME', 'track', WHITE, t, C.almost + .12, wEnd(2), { size: 230, y: 540 }); }   // never 'same' alone: the report says almost identical
   if (sh === 2) { if (t < C.memory2 - .15) big('WHY?', 'drop', WHITE, t, C.why, C.memory2 - .15, { size: 250, y: 500 });
-    else { const v = Math.round(lerp(20, 54, SHARE(t))); big(v + '%', 'wipe', HEATC, t, C.memory2 - .1, wEnd(3), { size: 270, y: 470, glow: 'rgba(255,150,40,.4)' });
-      small("of a low-end phone's parts cost", t, C.memory2, wEnd(3), 566, 48);
-      small('a year ago: 20%', t, C.fiftyfour + .2, wEnd(3), 628, 40, .6); } }
+    else { const v = Math.round(lerp(20, 54, SHARE(t))); big(v + '%', 'wipe', HEATC, t, C.memory2 - .1, B[3] + .1, { size: 270, y: 470, glow: 'rgba(255,150,40,.4)' });
+      small("of a low-end phone's parts cost", t, C.memory2, B[3] + .1, 566, 48);
+      small('a year ago: 20%', t, C.fiftyfour + .2, B[3] + .1, 628, 40, .6);   // held through the hot push into the hall (look gate 2 Dec) } }
   if (sh === 3) big('AI FIRST', 'slam', HEATC, t, C.ai, wEnd(4), { size: 196, y: 500, glow: 'rgba(255,150,40,.6)' });
-  if (sh === 4) { big('SAME', 'track', WHITE, t, C.samespecs, wEnd(5), { size: 100, y: 330 }); big('SPECS?', 'track', WHITE, t, C.specs, wEnd(5), { size: 196, y: 530 }); }
+  if (sh === 4) { big('SAME', 'track', WHITE, t, C.samespecs, wEnd(5), { size: 100, y: 330 }); big('SPECS?', 'track', WHITE, t, C.samespecs, wEnd(5), { size: 196, y: 530 });   // together, never SAME alone (look gate 2 Dec) }
   if (sh === 5) { big('BUY THE', 'track', WHITE, t, C.buy, TOTAL + 1, { size: 100, y: 330 }); big('CHEAPER', 'rise', SIGC, t, C.cheaper - .05, TOTAL + 1, { size: 170, y: 520, glow: 'rgba(56,225,255,.5)' }); }
 }
 
