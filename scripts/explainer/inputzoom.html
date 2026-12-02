@@ -612,7 +612,7 @@ var KM = (function(){
 /*kithook:end*/
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7ee06a' });   // black look, amber accent, ground hue 195 (last web reel: 300)
   [['--ink', '#04090b'], ['--pg', '#0f1b1f'], ['--frost', '#0c1519'], ['--soft', 'rgba(126,224,106,.16)'], ['--ring', 'rgba(126,224,106,.55)'], ['--on', '#0b1d08']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Why does your page suddenly zoom in, when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.", DUR = 19;
+  var TEXT = "Why does your whole page suddenly zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.", DUR = 19;
   // the rule, from WebKit's own source (WKWebViewIOS.mm, _zoomToFocusRect): zoom = 16 / field text size; skipped when it changes the page by under 10 %
   var ZOOM = 16 / 12, MACRO = 2.6, FS0 = 12 * 1.4, FS1 = 16 * 1.4, QX = 150, QY = 277, OY = 200;   // the phone page is drawn at 1.4 screen px per CSS px; the field centre is (QX, QY) in page px
   var CODE = '<span class="dim">input {</span>\n <b>font-size: 16px;</b>\n<span class="dim">}</span>';
