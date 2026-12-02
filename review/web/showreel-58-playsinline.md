@@ -32,3 +32,5 @@ Owner bar (design/owner-bar.md) on the local stills (review/web/showreel-58-play
 13 PASS (neutral black, violet fix, red bug, violet-magenta video frame; DEMO and HUE pass against 105, 235, 25) | 14 MISS-warn (FULLSCREEN is 68 css px = 136 on 1080, the hook's red line 124: under 180, the width of 472 px does not allow more; owner-bar says even gold misses) | 15 PENDING (draft) | 16 PASS on stills | 17 PENDING (draft sound timing) | 18 PASS (OVERLAP none, SAFE ZONE ok) | 19 PENDING (reviewer) | 20 PASS (the video plays and the page stays through the last 3 s)
 
 PREMIUM: pending the reviewer.
+
+DRAFT GATE: PASS 215909ef (Draft run 46996605814, 3 Dec: all checks PASS; warns FOCUS, FLICKER (10.37 s), N5 (high ticks), N4 (keyword under 180 px); N7 median move 0.35 s; N14 median hit offset -28 ms on the 30 fps draft, level inside the rule). Reviewer sign: PENDING
