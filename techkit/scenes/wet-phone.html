@@ -70,12 +70,13 @@ const wallTex = ctex(512, 1024, (c, w, h) => {
 
 // the phone's screen: a lock screen with the real-life alert (generic card, no brand art) / the same screen charging. 640 x 1400.
 const SW = 640, SH = 1400;
-function drawLock(c) {
+function drawLock(c, min = false) {
   const g = c.createLinearGradient(0, 0, SW, SH); g.addColorStop(0, '#0d1626'); g.addColorStop(.55, '#0a0f19'); g.addColorStop(1, '#05070b'); c.fillStyle = g; c.fillRect(0, 0, SW, SH);
   const a = c.createRadialGradient(470, 260, 10, 470, 260, 520); a.addColorStop(0, 'rgba(70,110,170,.35)'); a.addColorStop(1, 'rgba(70,110,170,0)'); c.fillStyle = a; c.fillRect(0, 0, SW, SH);
-  c.fillStyle = 'rgba(244,246,248,.9)'; c.font = `600 26px ${FONT}`; c.textAlign = 'left'; c.fillText('9:41', 54, 70);
-  c.fillRect(530, 52, 46, 20); c.fillStyle = '#0a0f19'; c.fillRect(533, 55, 40, 14); c.fillStyle = 'rgba(244,246,248,.9)'; c.fillRect(536, 58, 22, 8);
-  c.textAlign = 'center'; c.fillStyle = 'rgba(244,246,248,.78)'; c.font = `600 30px ${FONT}`; c.fillText('Wednesday, 2 December', SW / 2, 190);
+  if (!min) { c.fillStyle = 'rgba(244,246,248,.9)'; c.font = `600 26px ${FONT}`; c.textAlign = 'left'; c.fillText('9:41', 54, 70);
+    c.fillRect(530, 52, 46, 20); c.fillStyle = '#0a0f19'; c.fillRect(533, 55, 40, 14); c.fillStyle = 'rgba(244,246,248,.9)'; c.fillRect(536, 58, 22, 8);
+    c.textAlign = 'center'; c.fillStyle = 'rgba(244,246,248,.78)'; c.font = `600 30px ${FONT}`; c.fillText('Wednesday, 2 December', SW / 2, 190); }
+  c.textAlign = 'center';
   c.fillStyle = '#f4f6f8'; c.font = `700 150px ${FONT}`; c.fillText('9:41', SW / 2, 335);
 }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -89,6 +90,14 @@ const alertTex = ctex(SW, SH, (c) => {
   c.fillStyle = 'rgba(244,246,248,.62)'; c.font = `500 28px ${FONT}`; c.fillText('in the charging port', 186, 528);
   c.fillStyle = 'rgba(244,246,248,.78)'; c.font = `500 29px ${FONT}`; c.fillText('Unplug the cable. Charging is', 80, 610); c.fillText('not available until it dries.', 80, 650);
 });
+// shot A: only the time and the alert's title (the first second carries 12 words or fewer, rule A7 / F5)
+const alertMinTex = ctex(SW, SH, (c) => {
+  drawLock(c, true);
+  c.fillStyle = 'rgba(30,36,48,.92)'; rr(c, 40, 420, SW - 80, 190, 40); c.fill(); c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 2; c.stroke();
+  const rg = c.createRadialGradient(124, 515, 0, 124, 515, 56); rg.addColorStop(0, 'rgba(255,74,74,.95)'); rg.addColorStop(1, 'rgba(255,74,74,.7)'); c.fillStyle = rg; c.beginPath(); c.arc(124, 515, 50, 0, 7); c.fill();
+  drop(c, 124, 513, 1.15, '#ffffff');
+  c.textAlign = 'left'; c.fillStyle = '#f4f6f8'; c.font = `700 54px ${FONT}`; c.fillText('Liquid detected', 196, 534);
+});
 const chargeTex = ctex(SW, SH, (c) => {
   drawLock(c);
   c.fillStyle = 'rgba(30,36,48,.92)'; rr(c, 40, 410, SW - 80, 300, 40); c.fill(); c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 2; c.stroke();
@@ -96,14 +105,13 @@ const chargeTex = ctex(SW, SH, (c) => {
   c.fillStyle = 'rgba(244,246,248,.92)'; rr(c, 102, 482, 78, 68, 12); c.fill();
   c.fillStyle = '#0d1420'; c.beginPath(); c.moveTo(196, 476); c.lineTo(160, 524); c.lineTo(184, 524); c.lineTo(170, 560); c.lineTo(212, 506); c.lineTo(188, 506); c.lineTo(204, 476); c.closePath(); c.fill();
   c.fillStyle = '#f4f6f8'; c.beginPath(); c.moveTo(194, 482); c.lineTo(166, 520); c.lineTo(188, 520); c.lineTo(176, 552); c.lineTo(206, 510); c.lineTo(184, 510); c.lineTo(198, 482); c.closePath(); c.fill();
-  c.textAlign = 'left'; c.fillStyle = '#f4f6f8'; c.font = `700 46px ${FONT}`; c.fillText('Charging', 318, 518);
-  c.fillStyle = 'rgba(244,246,248,.62)'; c.font = `500 28px ${FONT}`; c.fillText('Connector is dry', 318, 560);
-  c.fillStyle = 'rgba(244,246,248,.78)'; c.font = `500 29px ${FONT}`; c.fillText('Charging is available again.', 80, 650);
+  c.textAlign = 'left'; c.fillStyle = '#f4f6f8'; c.font = `800 66px ${FONT}`; c.fillText('Charging', 306, 528);
+  c.fillStyle = 'rgba(244,246,248,.7)'; c.font = `600 34px ${FONT}`; c.fillText('Connector is dry', 80, 652);
 });
 // one screen canvas that mixes the two states (redrawn only when the mix changes)
-const mixTex = ctex(SW, SH, (c) => c.drawImage(alertTex.userData.c, 0, 0)); let mixNow = 0;
-function setMix(m) { m = Math.round(clamp(m) * 24) / 24; if (m === mixNow) return; mixNow = m; const c = mixTex.userData.c.getContext('2d');
-  c.globalAlpha = 1; c.drawImage(alertTex.userData.c, 0, 0); c.globalAlpha = m; c.drawImage(chargeTex.userData.c, 0, 0); c.globalAlpha = 1; mixTex.needsUpdate = true; }
+const mixTex = ctex(SW, SH, (c) => c.drawImage(alertMinTex.userData.c, 0, 0)); let mixNow = '0|1';
+function setMix(m, base = alertTex) { m = Math.round(clamp(m) * 24) / 24; const key = m + '|' + (base === alertMinTex ? 1 : 0); if (key === mixNow) return; mixNow = key; const c = mixTex.userData.c.getContext('2d');
+  c.globalAlpha = 1; c.drawImage(base.userData.c, 0, 0); c.globalAlpha = m; c.drawImage(chargeTex.userData.c, 0, 0); c.globalAlpha = 1; mixTex.needsUpdate = true; }
 
 // ---------- materials ----------
 const M = {
@@ -116,12 +124,15 @@ const M = {
   tongue: new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: .6, metalness: .1, envMapIntensity: .2 }),
   screw: new THREE.MeshPhysicalMaterial({ color: 0x9aa1aa, metalness: 1, roughness: .35 }),
   water: new THREE.MeshPhysicalMaterial({ color: 0xeaf4ff, metalness: 0, roughness: .02, clearcoat: 1, clearcoatRoughness: 0, transparent: true, opacity: .32, envMapIntensity: 2.2, depthWrite: false }),
-  rice: new THREE.MeshPhysicalMaterial({ color: 0xf2ece0, roughness: .42, metalness: 0, clearcoat: .35, clearcoatRoughness: .4, emissive: 0x2a251c, emissiveIntensity: .3, sheen: .5, sheenColor: new THREE.Color(0xffffff) }),
+  rice: new THREE.MeshPhysicalMaterial({ color: 0xfffaf0, roughness: .36, metalness: 0, clearcoat: .45, clearcoatRoughness: .35, emissive: 0x6d6556, emissiveIntensity: .6, sheen: .5, sheenColor: new THREE.Color(0xffffff) }),
   skin: new THREE.MeshStandardMaterial({ color: new THREE.Color(0x9a6448).convertSRGBToLinear(), roughness: .6, metalness: 0, envMapIntensity: .45 }),
   wall: new THREE.MeshBasicMaterial({ map: wallTex, fog: false }),
   floor: new THREE.MeshPhysicalMaterial({ color: 0x0c0e12, metalness: .6, roughness: .22, clearcoat: .7, clearcoatRoughness: .15 }),
   plug: new THREE.MeshPhysicalMaterial({ color: 0xb9c0c9, metalness: 1, roughness: .22, clearcoat: .5 }),
-  cable: new THREE.MeshPhysicalMaterial({ color: 0xe9ebee, metalness: 0, roughness: .5, clearcoat: .3 }),
+  cable: new THREE.MeshPhysicalMaterial({ color: 0x0e1012, metalness: 0, roughness: .4, clearcoat: .7, clearcoatRoughness: .2, envMapIntensity: .45 }),
+  boot: new THREE.MeshPhysicalMaterial({ color: 0x030304, metalness: 0, roughness: .22, specularIntensity: .5, clearcoat: .4, clearcoatRoughness: .1, envMapIntensity: .6 }),
+  waterBig: new THREE.MeshPhysicalMaterial({ color: 0xeef6ff, metalness: 0, roughness: .01, clearcoat: 1, clearcoatRoughness: 0, transparent: true, opacity: .58, emissive: 0x1c2836, emissiveIntensity: 1, envMapIntensity: 2.8, depthWrite: false }),
+  glint: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .92, depthWrite: false }),
   redGlow: new THREE.SpriteMaterial({ map: glowTex, color: RED, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
 };
 
@@ -151,7 +162,9 @@ const phone = new THREE.Group();
 }
 // water beads on the glass (fixed spots, each shrinks as it dries)
 const BEADS = []; { const R = rng(7); const geo = new THREE.SphereGeometry(1, 20, 12);
-  for (let i = 0; i < 46; i++) { const big = i < 12, m = new THREE.Mesh(geo, M.water), s = big ? .07 + .07 * R() : .025 + .035 * R(); m.position.set((R() - .5) * (PW - .5), (R() - .5) * (PH - .6), PD / 2 + .006); m.scale.set(s, s * (1 + .5 * R()), s * .45); phone.add(m); BEADS.push({ m, s, k: 0.6 + .4 * R(), y0: m.position.y, run: big && R() < .5 ? .3 + .5 * R() : 0 }); } }
+  const SPOTS = [[-.95, -1.9], [.85, -1.25], [-.6, -.55], [1.0, 2.35], [-1.0, 1.95], [.35, -2.45], [-.2, 2.6], [.95, .2]];
+  for (let i = 0; i < 46; i++) { const big = i < 8, m = new THREE.Mesh(geo, big ? M.waterBig : M.water), s = big ? .13 + .07 * R() : .025 + .035 * R();
+    if (big) { const gl = new THREE.Mesh(geo, M.glint); gl.position.set(-.38, .4, .75); gl.scale.setScalar(.2); m.add(gl); } m.position.set(big ? SPOTS[i][0] : (R() - .5) * (PW - .5), big ? SPOTS[i][1] : (R() - .5) * (PH - .6), PD / 2 + .006); m.scale.set(s, s * (1 + .3 * R()), s * .45); phone.add(m); BEADS.push({ m, s, k: 0.6 + .4 * R(), y0: m.position.y, run: big && R() < .5 ? .3 + .5 * R() : 0 }); } }
 function setBeads(t, dry, runT = 0) { BEADS.forEach((b, i) => { const k = clamp(1 - dry * (1.15 - .5 * b.k)); b.m.visible = k > .02; b.m.scale.set(b.s * k, b.s * k * 1.25, b.s * .45 * k); b.m.position.y = b.y0 - b.run * runT; }); }
 scene.add(phone);
 
@@ -164,35 +177,38 @@ const RG = []; { const R = rng(31); for (let i = 0; i < RICE_N; i++) RG.push({ x
 // air: thin streaks of light that run past the phone
 const AIR = []; { const R = rng(55); for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })); scene.add(m); AIR.push({ m, y: (R() - .5) * 9, z: lerp(-1.5, 2.6, R()), sp: 9 + 7 * R(), off: R(), len: 2.2 + 3 * R(), th: .018 + .02 * R(), a: .25 + .35 * R() }); } }
 // starch dust and the lodged grain in the port (shot B)
-const lodged = new THREE.Mesh(riceGeo, M.rice); scene.add(lodged);
+const lodged = new THREE.Mesh(riceGeo, new THREE.MeshPhysicalMaterial({ color: 0xfff8ec, roughness: .3, clearcoat: .6, clearcoatRoughness: .25, emissive: 0x7a7060, emissiveIntensity: .7, transparent: true, opacity: .93 })); scene.add(lodged);
+{ const notch = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xbfb39a, roughness: .7 })); notch.position.set(.92, .25, 0); notch.scale.set(.18, .3, .45); lodged.add(notch); }
 const DUST = []; { const R = rng(77); const mat = new THREE.SpriteMaterial({ map: glowTex, color: 0xfff6e6, transparent: true, opacity: .5, depthWrite: false, fog: false }); for (let i = 0; i < 40; i++) { const s = new THREE.Sprite(mat.clone()); scene.add(s); DUST.push({ s, a: R() * 6.28, r: .05 + .5 * R(), y: (R() - .3) * .5, sp: .3 + .6 * R(), sz: .012 + .02 * R() }); } }
 const portGlow = new THREE.Sprite(M.redGlow); scene.add(portGlow);
 // the palm (shot C): a palm pad and four fingers, soft skin, out of focus at the frame foot
-const hand = new THREE.Group(); { const pad = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), M.skin); pad.scale.set(2.3, .55, 1.8); hand.add(pad);
+const hand = new THREE.Group(); hand.visible = false; { const pad = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), M.skin); pad.scale.set(2.3, .55, 1.8); hand.add(pad);
   for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(new THREE.CapsuleGeometry(.34 - i * .03, 2.0 - i * .25, 6, 16), M.skin); f.rotation.z = Math.PI / 2; f.position.set(2.9 + .3 * (1 - i / 3) - i * .2, .06, -1.25 + i * .82); f.rotation.y = -.08 * (i - 1.5); hand.add(f); }
   const th = new THREE.Mesh(new THREE.CapsuleGeometry(.4, 1.5, 6, 16), M.skin); th.position.set(-.6, .15, 2.05); th.rotation.set(Math.PI / 2, 0, .9); hand.add(th);
   scene.add(hand); }
 // spray from the port at each tap (shot C)
-const SPRAY_N = 60, spray = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshPhysicalMaterial({ color: 0xf2f8ff, roughness: .02, clearcoat: 1, transparent: true, opacity: .78, emissive: 0x9fb8d0, emissiveIntensity: .35, envMapIntensity: 2.4, depthWrite: false }), SPRAY_N); spray.frustumCulled = false; scene.add(spray);
+const SPRAY_N = 24, spray = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xf4f9ff, roughness: .01, clearcoat: 1, transparent: true, opacity: .9, emissive: 0x9fbcd8, emissiveIntensity: .7, envMapIntensity: 3, depthWrite: false }), SPRAY_N); spray.frustumCulled = false; scene.add(spray);
 // the cable (shot D): a metal plug, a white overmould and the cable
-const plug = new THREE.Group(); { const shell = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(.33, .1, .05), { depth: .34, bevelEnabled: false, curveSegments: 12 }), M.plug); shell.position.z = -.34; plug.add(shell);
-  const mould = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(.52, .24, .11), { depth: .62, bevelEnabled: true, bevelThickness: .04, bevelSize: .04, bevelSegments: 4, curveSegments: 16 }), M.cable); mould.position.z = 0; plug.add(mould);
-  const curve = new THREE.CatmullRomCurve3([V(0, 0, .6), V(0, -.05, 2.5), V(.4, -.3, 5), V(1.2, -.4, 9)]); plug.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .085, 12, false), M.cable));
+const plug = new THREE.Group(); { const shell = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(.33, .1, .05), { depth: .3, bevelEnabled: true, bevelThickness: .008, bevelSize: .006, bevelSegments: 2, curveSegments: 12 }), M.plug); shell.position.z = -.31; plug.add(shell);
+  const mouth = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(.29, .065, .032), 12), M.hole); mouth.position.z = -.32; mouth.rotation.y = Math.PI; plug.add(mouth);
+  const boot = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(.46, .2, .1), { depth: .62, bevelEnabled: true, bevelThickness: .05, bevelSize: .03, bevelSegments: 6, curveSegments: 18 }), M.boot); boot.position.z = .02; plug.add(boot);
+  const relief = new THREE.Mesh(new THREE.CylinderGeometry(.075, .1, .32, 20), M.boot); relief.rotation.x = Math.PI / 2; relief.position.z = .84; plug.add(relief);
+  const curve = new THREE.CatmullRomCurve3([V(0, 0, .95), V(0, -.02, 2.2), V(.3, -.12, 4), V(1.4, -.2, 7.5)]); plug.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 64, .062, 14, false), M.cable));
   scene.add(plug); }
 
 const LIT = KIT.light(THREE, scene), keyL = LIT.key, rimL = LIT.rim, rim2L = LIT.rim2;
 
 // ---------- shot timing (from the voice) ----------
 const S = SC.map((s) => s.start);
-const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, TOTAL];   // shot k runs B[k]..B[k+1]
+const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, TOTAL];   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
 const shotAt = (t) => { for (let k = B.length - 2; k >= 0; k--) if (t >= B[k]) return k; return 0; };
-const CUTS = [null, { kind: 'push', color: '255,74,74', depth: .82, flash: .3 }, { kind: 'whip', dir: 1, yaw: .32 }, { kind: 'rack', blur: 18 }];
-const cutAt = (t) => { for (let k = 1; k <= 3; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
+const CUTS = [null, { kind: 'push', color: '255,74,74', depth: .82, flash: .3 }, { kind: 'whip', dir: 1, yaw: .32 }, { kind: 'rack', blur: 18 }, { kind: 'push', color: '244,246,248', depth: .7, flash: .12 }];
+const cutAt = (t) => { for (let k = 1; k <= 4; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
 const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;
 const G = KIT.glide;
 const T_RQ = 0, T_NO = .36, GUST0 = .5, GUST1 = 1.5;          // first second: RICE? -> NO RICE, the gust of air blows the rice away
 const TAP1 = () => C.tap + .04, TAP2 = () => C.hand + .02;    // the two taps land on their words
-const CNT0 = () => C.thirty - .05, CNT1 = () => C.charge - .45, PLUG = () => C.charge - .1;
+const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .3, PLUG = () => B[4] + .68, TILT0 = () => TOTAL - 1.9, TILT1 = () => TOTAL - 1.2;   // the plug clicks in at PLUG; the camera rises to the screen by TILT1
 
 // ---------- poses per shot ----------
 const _d = new THREE.Object3D();
@@ -203,7 +219,7 @@ function setAir(t, k, yc, zc, spread, dir = 1, tilt = 0) {   // k: strength 0..1
     a.m.material.opacity = a.a * k * Math.sin(Math.PI * p); });
 }
 function poseA(t) {   // the hook
-  hideAll(); setMix(0);
+  hideAll(); setMix(0, alertMinTex);
   phone.position.set(0, 0, 0); phone.rotation.set(-.32, .22 + .05 * t, .06);
   setBeads(t, 0, 0);
   wall.position.set(0, 4, -14); wall.rotation.set(0, 0, 0);
@@ -223,7 +239,7 @@ function poseB(t) {   // the proof: macro on the port
   setBeads(t, 1, 0);   // the macro looks along the edge: beads on the glass would read as blurred domes
   wall.position.set(0, 2, -16); floor.visible = true; floor.position.y = -PD / 2 - .002;
   const port = V(0, 0, PH / 2 + .002);
-  lodged.visible = true; const ins = eout(prog(t, B[1] - .3, B[1] + .6)); lodged.position.set(.06, .0, port.z + lerp(.5, .06, ins)); lodged.rotation.set(.1, -1.05, .15); lodged.scale.set(.036, .03, .11);
+  lodged.visible = true; const ins = eout(prog(t, B[1] - .3, B[1] + .6)); lodged.position.set(.05, .004, port.z + lerp(.5, .075, ins)); lodged.rotation.set(-.42, -.4, .15); lodged.scale.set(.032, .03, .11);
   DUST.forEach((d, i) => { const a = d.a + t * d.sp, r = d.r * (.6 + .4 * Math.sin(t * .7 + i)); d.s.visible = true; d.s.position.set(Math.cos(a) * r * .9, d.y * .3 + .12 * Math.sin(t * d.sp + i), port.z + .12 + Math.abs(Math.sin(a)) * r * .6); d.s.scale.setScalar(d.sz); d.s.material.opacity = .45 * clamp(prog(t, B[1], B[1] + .5)); });
   portGlow.visible = true; portGlow.position.set(0, 0, port.z + .02); portGlow.scale.set(.7, .35, 1); portGlow.material.opacity = (.35 + .45 * eout(prog(t, C.dmg - .1, C.dmg + .3))) * (.85 + .15 * Math.sin(t * 6));
 }
@@ -236,37 +252,46 @@ function poseC(t) {   // the fix: port down, two taps on the palm
   phone.position.set(CX, y, 0); phone.rotation.set(.08 + .04 * Math.sin(t * 1.7), -.6 + .1 * Math.sin((t - B[2]) * 1.1), -.05 + .05 * dip);
   setBeads(t, .25, .6 * prog(t, TAP1(), TAP2() + .5));
   wall.position.set(0, 2, -14);
-  hand.visible = true; hand.position.set(CX + 1.1, HAND_Y - .1, .4); hand.rotation.set(.08, -.45, 0);
   spray.visible = true; const portY = y - PH / 2;
   for (let i = 0; i < SPRAY_N; i++) { const R = rng(900 + i), tt = i < SPRAY_N / 2 ? TAP1() : TAP2(), dt = t - tt - (i % 30) * .006;
     if (dt < 0 || dt > .7) { _d.position.set(0, -99, 0); _d.scale.setScalar(.0001); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); continue; }
-    const vx = (R() < .5 ? -1 : 1) * (1.6 + 3.4 * R()), vz = (R() - .3) * 3, vy = 1.4 + 2.4 * R(), s = (.07 + .1 * R()) * clamp(dt / .06) * (1 - prog(dt, .5, .75));
-    _d.position.set(CX + vx * dt, portY + vy * dt - 7 * dt * dt + .05, vz * dt); _d.scale.set(s, s * 1.2, s); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); }
+    const vx = (R() < .5 ? -1 : 1) * (1.4 + 2.6 * R()), vz = (R() - .3) * 2, vy = .9 + 2.0 * R(), s = (.042 + .026 * R()) * clamp(dt / .05) * (1 - prog(dt, .5, .7));
+    _d.position.set(CX + vx * dt, portY + vy * dt - 9 * dt * dt + .02, vz * dt); _d.scale.set(s, s * 1.2, s); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); }
   spray.instanceMatrix.needsUpdate = true;
 }
 function poseD(t) {   // the wait: flat in moving air, count down, plug in
   hideAll();
-  const dry = prog(t, CNT0(), CNT1()), pin = eout(prog(t, PLUG() - .45, PLUG()));
-  setMix(smooth(prog(t, PLUG(), PLUG() + .5)));
-  phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, lerp(.1, .02, prog(t, B[3], TOTAL)));
-  setBeads(t, .25 + .75 * ease(dry), 0);
+  setMix(0);
+  phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, lerp(.1, .04, prog(t, B[3], B[4])));
+  setBeads(t, .25 + .75 * ease(prog(t, CNT0(), B[4] + .1)), 0);   // the beads dry while the 30 MIN ring sweeps
   wall.position.set(0, 3, -18); floor.visible = true; floor.position.y = -PD / 2 - .002;
-  setAir(t, 1.0 * (1 - .5 * prog(t, PLUG(), PLUG() + .6)), .7, -.4, .35, 1, -.5);
-  plug.visible = t > PLUG() - .5; plug.position.set(0, 0, PH / 2 + lerp(3.2, .02, pin)); plug.rotation.set(0, 0, 0);
-  M.screen.emissiveIntensity = .95;
+  setAir(t, 1.0, .7, -.4, .35, 1, -.5);
+}
+function poseE(t) {   // the payoff: the plug clicks into the port, the screen turns to Charging, the camera rises to it
+  hideAll();
+  setMix(smooth(prog(t, PLUG() + .02, PLUG() + .42)));
+  phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, .04);
+  setBeads(t, 1, 0);
+  wall.position.set(0, 3, -18); floor.visible = false;   // ink behind the macro: a glancing floor reads as a pale wash
+  setAir(t, .45 * (1 - prog(t, PLUG(), TILT1())), .7, -.4, .35, 1, -.5);
+  const pin = eout(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(1.3, .02, pin) - .006 * Math.exp(-Math.max(0, t - PLUG()) * 20) * (t > PLUG() ? 1 : 0));
 }
 
 // ---------- camera per shot (every shot keeps moving; the phone is large and the top band stays empty for the word) ----------
 function shotCam(t, sh) {
   const u = prog(t, B[sh], B[sh + 1]), k = G(u);
   if (sh === 0) return { pos: V(lerp(-1.3, -.5, k), lerp(-1.2, -1.5, k), lerp(13.2, 11.6, k)), look: V(.05, lerp(1.95, 2.0, k), 0), fov: 30 };
-  if (sh === 1) { const pz = PH / 2; return { pos: V(lerp(.8, .35, k), lerp(.62, .48, k), pz + lerp(2.4, 1.75, k)), look: V(lerp(.12, .04, k), lerp(.2, .17, k), pz), fov: 30, ap: .01, focus: V(0, 0, pz) }; }
+  if (sh === 1) { const pz = PH / 2; return { pos: V(lerp(.42, .2, k), lerp(.2, .16, k), pz + lerp(1.42, 1.2, k)), look: V(lerp(.08, .03, k), lerp(.052, .045, k), pz), fov: 30, ap: .006, focus: V(0, 0, pz) }; }
   if (sh === 2) return { pos: V(lerp(-3.4, -2.6, k), lerp(-.4, -.7, k), lerp(20.5, 19.2, k)), look: V(lerp(-.1, 0, k), lerp(-1.15, -1.25, k), 0), fov: 30 };
-  const kk = G(prog(t, B[3], TOTAL - .05), .45);
-  return { pos: V(lerp(3.4, 2.6, kk), lerp(5.0, 4.5, kk), lerp(11.2, 10.2, kk)), look: V(lerp(.1, .05, kk), lerp(1.15, 1.05, kk), lerp(2.3, 2.5, kk)), fov: 30 };
+  if (sh === 3) { const kk = G(prog(t, B[3], B[4]), .45);
+    return { pos: V(lerp(3.4, 2.7, kk), lerp(5.0, 4.6, kk), lerp(11.2, 10.3, kk)), look: V(lerp(.1, .05, kk), lerp(1.15, 1.05, kk), lerp(2.3, 2.45, kk)), fov: 30 }; }
+  const pz = PH / 2, km = G(prog(t, B[4], TILT0())), kt = ease(prog(t, TILT0(), TILT1())), kh = prog(t, TILT1(), TOTAL);
+  const mac = { pos: V(lerp(2.75, 2.45, km), lerp(.78, .7, km), pz + lerp(1.05, .95, km)), look: V(lerp(.25, .3, km), lerp(.06, .08, km), pz + .22) };
+  const top = { pos: V(0, lerp(9.7, 9.4, kh), lerp(.55, .45, kh)), look: V(0, 0, -.62) };
+  return { pos: mac.pos.clone().lerp(top.pos, kt), look: mac.look.clone().lerp(top.look, kt), fov: 30 };
 }
-const SHAKES = () => [[T_NO, .07], [TAP1(), .07], [TAP2(), .07], [PLUG(), .04]];
-const pushTarget = (k) => k === 1 ? V(0, -PH / 2 * Math.cos(.32), PH / 2 * Math.sin(.32) + .2) : V(0, 0, 0);
+const SHAKES = () => [[T_NO, .07], [TAP1(), .07], [TAP2(), .07], [PLUG(), .015]];
+const pushTarget = (k) => k === 1 ? V(0, -PH / 2 * Math.cos(.32), PH / 2 * Math.sin(.32) + .2) : k === 4 ? V(0, 0, PH / 2) : V(0, 0, 0);
 function cutMod(t, k, side) { const d = KIT.DUR[CUTS[k].kind], u = (t - (B[k] - d / 2)) / d; return { ...KIT.cut(CUTS[k].kind, clamp(u), CUTS[k])[side], k, side }; }
 function camAt(t, sh, mod) {
   const c = shotCam(t, sh), pos = c.pos.clone(), look = c.look.clone(); let yaw = 0;
@@ -284,8 +309,9 @@ function pose(cm, c) { cm.fov = c.fov; cm.updateProjectionMatrix(); cm.position.
 function apply(t, sh = shotAt(t), mod = null) {
   const c = camAt(t, sh, mod);
   scene.fog = sh === 1 ? BFOG : FOG;
-  keyL.intensity = sh === 1 ? 1.3 : sh === 2 ? 1.6 : 2.6; rimL.intensity = sh === 3 ? 2.2 : 3.0; rim2L.intensity = sh === 2 ? 2.0 : 1.5;
-  if (sh === 0) poseA(t); if (sh === 1) poseB(t); if (sh === 2) poseC(t); if (sh === 3) poseD(t);
+  keyL.intensity = sh === 1 ? 1.3 : sh === 2 ? 1.6 : sh === 4 ? 1.5 : 2.6; rimL.intensity = sh === 4 ? 2.0 : sh === 3 ? 2.4 : 3.0; rim2L.intensity = sh === 2 ? 2.0 : sh === 4 ? .5 : 1.5;
+  M.wall.color.setScalar(sh === 1 ? .4 : sh === 4 ? .3 : sh === 3 ? .7 : 1); M.floor.envMapIntensity = sh === 4 ? .15 : 1; M.floor.clearcoat = sh === 4 ? 0 : .7; M.floor.roughness = sh === 4 ? .6 : .22;   // the macro's wall darker; D and E 30 % dimmer than the hook
+  if (sh === 0) poseA(t); if (sh === 1) poseB(t); if (sh === 2) poseC(t); if (sh === 3) poseD(t); if (sh === 4) poseE(t);
   wall.lookAt(c.pos);
   scene.updateMatrixWorld(true);
   pose(cam, c);
@@ -307,13 +333,16 @@ function quoteCard(t) {   // Apple's own sentence (support.apple.com/102643), th
   const hl = eout(prog(t, C.particles - .1, C.particles + .3)); if (hl > 0) { o.fillStyle = REDC; o.fillRect(118, y + 322, wR * hl, 7); }
   o.restore(); BOXES.push(['quote', 72, 952, y + 4, y + 330]);
 }
-function countdown(t) {   // a giant 30 that counts down to 0 while the phone dries (time-lapse), then CHARGE
-  if (t < CNT0() - .05) return;
-  if (t < PLUG() - .02) { const p = ease(prog(t, CNT0() + .1, CNT1())), n = Math.round(30 * (1 - p)), a = eout(prog(t, CNT0() - .05, CNT0() + .25)) * (1 - prog(t, PLUG() - .2, PLUG() - .02));
-    o.save(); o.globalAlpha = a; o.textAlign = 'center'; o.fillStyle = WHITE; o.shadowColor = 'rgba(244,246,248,.3)'; o.shadowBlur = 50; o.font = `900 290px ${FONT}`; const nw = o.measureText(String(n)).width; o.fillText(String(n), 470, 560);
-    o.shadowBlur = 0; o.font = `800 84px ${FONT}`; o.textAlign = 'left'; o.fillStyle = 'rgba(244,246,248,.75)'; o.fillText('MIN', 470 + nw / 2 + 18, 556); o.restore();
-    if (a > .3) BOXES.push([String(n), 260, 900, 340, 566]); return; }
-  big('CHARGE', 'rise', WHITE, t, PLUG(), TOTAL + 1, { size: 180, x: 510, y: 530, fade: .3, glow: 'rgba(244,246,248,.35)' });
+function waitRing(t) {   // "30 MIN" slams on "thirty" and holds; a ring beside it sweeps once while the beads dry (time passing, no counter that parks on 0)
+  const t0 = C.thirty - .08, t1 = wEnd(4); if (t < t0 - .05 || t > t1) return;
+  big('30 MIN', 'slam', WHITE, t, t0, t1, { size: 190, x: 600, y: 540, fade: .15, glow: 'rgba(244,246,248,.3)' });
+  const a = eout(prog(t, t0, t0 + .25)) * (1 - prog(t, t1 - .16, t1)), sw = ease(prog(t, t0 + .1, B[4] - .1)), cx = 168, cy = 474, r = 92;
+  o.save(); o.globalAlpha = a; o.lineCap = 'round';
+  o.strokeStyle = 'rgba(244,246,248,.18)'; o.lineWidth = 16; o.beginPath(); o.arc(cx, cy, r, 0, Math.PI * 2); o.stroke();
+  o.strokeStyle = WHITE; o.shadowColor = 'rgba(244,246,248,.45)'; o.shadowBlur = 24; o.beginPath(); o.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.002, sw)); o.stroke();
+  const ha = -Math.PI / 2 + Math.PI * 2 * sw; o.shadowBlur = 0; o.lineWidth = 9; o.beginPath(); o.moveTo(cx, cy); o.lineTo(cx + Math.cos(ha) * (r - 34), cy + Math.sin(ha) * (r - 34)); o.stroke();
+  o.fillStyle = WHITE; o.beginPath(); o.arc(cx, cy, 9, 0, 7); o.fill(); o.restore();
+  if (a > .3) BOXES.push(['ring', cx - r - 8, cx + r + 8, cy - r - 8, cy + r + 8]);
 }
 function typeLayer(t) {
   BOXES = [];
@@ -325,7 +354,7 @@ function typeLayer(t) {
   if (sh === 1) quoteCard(t);
   if (sh === 2) { big('TAP', 'slam', WHITE, t, TAP1() - .1, wEnd(3), { size: 180, y: 470, x: 255, fade: .2 });
     big('TAP', 'slam', WHITE, t, TAP2() - .1, wEnd(3), { size: 180, y: 660, x: 255, fade: .2 }); }
-  if (sh === 3) countdown(t);
+  if (sh === 3) waitRing(t);
 }
 
 // ---------- captions (stable phrases, bottom third; gold) ----------
@@ -348,6 +377,18 @@ function subjectBox() {
   SUBJ = [clamp(l, 0, W), clamp(tp, 0, H), clamp(r, 0, W), clamp(b, 0, H)];
 }
 
+// ---------- foreground grains (shot A): a few big, out-of-focus grains close to the lens, falling, then blown away with the gust ----------
+const FG = [[90, -260, 150, .2, 1], [960, -120, 170, .9, .9], [170, -620, 120, 2.1, 1.2], [1000, -560, 140, 1.4, 1.1], [60, 1100, 130, .6, .95], [1010, 900, 160, 2.6, 1.05], [140, 300, 110, 1.1, 1.2], [930, 420, 125, 3.0, 1.0]];
+function fgRice(t) {
+  if (shotAt(t) !== 0) return; const g = Math.max(0, t - GUST0);
+  o.save(); o.filter = 'blur(10px)';
+  FG.forEach(([x0, y0, len, rot, sp]) => { const y = y0 + 1500 * sp * t, x = x0 + 2600 * g * g + 700 * g; if (y > 2100 || x > 1300) return;
+    o.save(); o.translate(x, y % 2300); o.rotate(rot + t * 1.5 * sp); o.globalAlpha = .78;
+    const gr = o.createLinearGradient(-len / 2, 0, len / 2, 0); gr.addColorStop(0, 'rgba(236,230,214,.9)'); gr.addColorStop(.5, 'rgba(255,252,244,1)'); gr.addColorStop(1, 'rgba(214,206,188,.9)');
+    o.fillStyle = gr; o.beginPath(); o.ellipse(0, 0, len / 2, len * .18, 0, 0, Math.PI * 2); o.fill(); o.restore(); });
+  o.restore(); o.filter = 'none';
+}
+
 // ---------- frame (gold) ----------
 function post() {
   const vg = o.createRadialGradient(540, 980, 560, 540, 980, 1340); vg.addColorStop(0, 'rgba(7,8,12,0)'); vg.addColorStop(1, 'rgba(7,8,12,.5)'); o.fillStyle = vg; o.fillRect(0, 0, W, H);
@@ -361,7 +402,7 @@ function refs(cHere, cThere) {
   pose(cam2, cHere); const up = new THREE.Vector3().setFromMatrixColumn(cam2.matrixWorld, 1), P1 = cHere.look.clone(), P2 = P1.clone().add(up.multiplyScalar(cHere.pos.distanceTo(cHere.look) * .2));
   const a = [...scr2(P1.clone()), ...scr2(P2.clone())]; pose(cam2, cThere); return [a, [...scr2(P1.clone()), ...scr2(P2.clone())]];
 }
-const busy = (t, sh) => (sh === 0 && t < GUST1 + .5) || (sh === 2 && (Math.abs(t - TAP1()) < .35 || Math.abs(t - TAP2()) < .35));
+const busy = (t, sh) => (sh === 0 && t < GUST1 + .5) || (sh === 4 && t > TILT0() - .05 && t < TILT1() + .05) || (sh === 2 && (Math.abs(t - TAP1()) < .35 || Math.abs(t - TAP2()) < .35));
 function accumulate(ctx, t, sh, side, k) {
   const modAt = (ts) => side ? cutMod(ts, k, side) : null, at = (ts) => camAt(ts, sh, modAt(ts));
   const [a0, b0] = refs(at(t - SHUT / 2), at(t + SHUT / 2)), la = Math.hypot(a0[2] - a0[0], a0[3] - a0[1]) || 1;
@@ -389,9 +430,9 @@ window.render = (t) => {
     KIT.compose(o, ACC[0].canvas, ACC[1].canvas, st, W, H, { color: cu.color, fy: .5 });
   }
   o.globalAlpha = 1; apply(t, shotAt(t), cu ? cutMod(t, cu.k, t >= B[cu.k] ? 'in' : 'out') : null); subjectBox();
-  post(); typeLayer(t); captions(t);
+  fgRice(t); post(); typeLayer(t); captions(t);
 };
-window.TRANSITIONS = [...[1, 2, 3].map((k) => { const d = KIT.DUR[CUTS[k].kind]; return [+(B[k] - d / 2 - .1).toFixed(2), +(B[k] + d / 2 + .15).toFixed(2), 'camera']; }), ...SHAKES().map(([t0]) => [+(t0 - .1).toFixed(2), +(t0 + .5).toFixed(2), 'jolt'])];
+window.TRANSITIONS = [[+(TILT0() - .05).toFixed(2), +(TILT1() + .1).toFixed(2), 'camera'], ...[1, 2, 3, 4].map((k) => { const d = KIT.DUR[CUTS[k].kind]; return [+(B[k] - d / 2 - .1).toFixed(2), +(B[k] + d / 2 + .15).toFixed(2), 'camera']; }), ...SHAKES().map(([t0]) => [+(t0 - .1).toFixed(2), +(t0 + .5).toFixed(2), 'jolt'])];
 window.HOLDS = [[+(TOTAL - 1.2).toFixed(2), +TOTAL.toFixed(2)]];
 window.seek = window.render;
 window.DUR = TOTAL;
