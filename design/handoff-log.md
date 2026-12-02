@@ -1792,3 +1792,7 @@ Format (at most 6 lines):
 - Done: about 10 candidate facts for a "news that hits your wallet" tech reel listed in scripts/showreel/research/tech-2dec-sources.json, fetched by the Sources workflow because the session network blocks counterpointresearch.com, idc.com and digitimes.com.
 - Lesson: the Sources workflow takes any JSON with a "sources" list, so research facts can be checked before a reel config exists.
 - Left: pick + storyline to the owner chat; build only after GO.
+## 2026-12-02 · claude/tech-wet-phone-drop · Tech showreel-tech-wet-phone dropped by the owner (render 1 only)
+- Done: the rebuild passed the outside look gate (YES after two REDOs) and PREFLIGHT-ALL; render 1 (run 46826657329) passed every Output QA check except FLICKER (falling rice, the plug entering); local 30 fps window tests traced it to camera jolts at 83 rad/s, fast near-lens grains and a plug entering from off frame, all fixed in the scene, never rendered. The owner dropped the reel ("tip list with no stakes, far below ai-memory"): postOn 2099-01-01, hidden.
+- Lesson: (1) any shake or oscillation faster than about 15 rad/s flips every frame at 30 fps and fails FLICKER: use one smooth dip or none; (2) particles near the lens and objects entering from off frame need a local 30 fps window test before render 1; (3) a polished look does not rescue a topic with no stakes: judge the topic against ai-memory before the build.
+- Left: nothing on this reel.
