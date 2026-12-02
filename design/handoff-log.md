@@ -1898,3 +1898,7 @@ Format (at most 6 lines):
 - Done: fresh reviewer on the final MP4 at 60 fps: fixes 1, 2, 3, 5, 6, 8 and the typing cursor fixed; still smudged at 15.6-15.8 s (code card over the page text, STAYS ghost beside 0%), N14 FAIL +36 ms; PREMIUM 7.5 / 7 / 7; the exact fix is in review/web/showreel-57-inputzoom.md.
 - Lesson: N14 read +15 ms on the 30 fps draft and +36 ms on the 60 fps final; judge sound timing on the final frame rate.
 - Left: the owner's yes for render 3 (fixes 1-3, with 4-5 riding along) or an N14 waiver.
+## 2026-12-02 · claude/web-inputzoom-fix7 · Web showreel-57-inputzoom: render 3 changes (owner yes, cap $22)
+- Done: after reviewer 2 (NOT READY: payoff smudge, YS ghost of STAYS beside 0%, sound +36 ms late on the 60 fps final, doubled page letters at 4.9 s, a sweeping light band) and the owner's yes to one more render with small fixes: cues 75 ms before their frame and ticks 1.6x louder; word swaps no longer overlap (the old word is out before the new one is fully in); the macro zoom ends 0.4 s before the ruler card starts, so the card never meets zoomed text; the page fades to 55% before the payoff card appears; the sweeping band removed; shutter 0.25 (motion blur).
+- Lesson: the 60 fps final measures sound about 20 ms later than the 30 fps draft; aim the draft at -20 ms.
+- Left: Draft run, render 3, Output QA, reviewer 3; if render 3 fails: stop and report.
