@@ -3877,5 +3877,48 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-tech-same-phone": {
+  "channel": "tech",
+  "postOn": "2026-12-02",
+  "postAt": "17:00",
+  "format": "xray",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "News that hits your wallet, told as a story with a why (the gold ai-memory formula), rebuild 2 after the owner dropped wet-phone: Counterpoint (11 Nov 2026) says the Redmi A7 launched 40% dearer than the Redmi A5 with almost identical hardware; memory is now 54% of a low-end phone's parts cost (from 20%), AI servers buy it first. About 17 s, 6 shots in 5 worlds: twin phones on a store plinth with +40% counting from frame 0, the same phones in x-ray with a scan ticking matching parts (ALMOST SAME), a board macro where the memory chips swell and heat 20 -> 54%, the AI server hall, two spec cards ticking four rows, and back to the plinth where last year's phone comes forward. Action: same specs as last year's? Buy the cheaper one.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8), rebuild 2 after the owner dropped wet-phone: news that hits your wallet told as a story with a why (the gold ai-memory formula), twin real models with the price gap readable at frame 0, six different worlds (store plinth, x-ray scan, board macro, AI hall, spec cards, plinth payoff); first-second checklist A7",
+   "vs": "median"
+  },
+  "caption": "Same phone? 40% MORE 📈📱\n\nCounterpoint Research (11 Nov 2026): the Xiaomi Redmi A7 launched 40% more expensive than the Redmi A5, despite almost identical hardware.\n\nWhy? In a low-end phone, memory is now 54% of the parts cost (bill of materials), up from 20% in Q3 2025. AI data centres are buying the newest memory first, and phone retail prices are up about 20% worldwide in 2026.\n\nBefore you buy: compare the new model with last year's. Same RAM, storage, chip and camera? Buy the cheaper one.\n\nSource: Counterpoint Research, \"Memory Price Crisis: Greatest Ever Threat to Smartphone Affordability\" (11 Nov 2026). Brands and model names are used only to identify the products; no endorsement.\n\nFollow @techin20sec for the tech news that hits your wallet.",
+  "keywords": [
+   "phone prices",
+   "memory shortage",
+   "budget phone",
+   "Redmi",
+   "RAM",
+   "buying guide"
+  ],
+  "hashtags": [
+   "#smartphone",
+   "#technews",
+   "#phoneprices",
+   "#budgetphone",
+   "#ram",
+   "#ai",
+   "#buyingguide",
+   "#xiaomi"
+  ],
+  "style": {
+   "lengthS": 17.3,
+   "wordsPerS": 2.3,
+   "shotChanges": 5,
+   "hookType": "price-gap",
+   "look": "dark",
+   "hero": "twin real phones (Redmi A5 / A7) on a plinth"
+  },
+  "hidden": true,
+  "hold": "Held until CRITIC: READY (tech rebuild 2, 2 Dec 2026)."
  }
 }
