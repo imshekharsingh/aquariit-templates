@@ -202,7 +202,7 @@ const LIT = KIT.light(THREE, scene), keyL = LIT.key, rimL = LIT.rim, rim2L = LIT
 const S = SC.map((s) => s.start);
 const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, TOTAL];   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
 const shotAt = (t) => { for (let k = B.length - 2; k >= 0; k--) if (t >= B[k]) return k; return 0; };
-const CUTS = [null, { kind: 'push', color: '255,74,74', depth: .82, flash: .3 }, { kind: 'whip', dir: 1, yaw: .32 }, { kind: 'rack', blur: 18 }, { kind: 'push', color: '244,246,248', depth: .7, flash: .12 }];
+const CUTS = [null, { kind: 'rack', blur: 16 }, { kind: 'whip', dir: 1, yaw: .32 }, { kind: 'rack', blur: 22 }, { kind: 'rack', blur: 14 }];   // rack dissolves, not push-throughs: a push mixes in about 3 frames (FLICKER, local 30 fps check)
 const cutAt = (t) => { for (let k = 1; k <= 4; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
 const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;
 const G = KIT.glide;
@@ -229,7 +229,7 @@ function poseA(t) {   // the hook
     const gt = Math.max(0, t - GUST0 - .05 * (r.x + 3) / 6), push = 8 * r.gust * gt * gt + 1.5 * r.gust * gt;   // the air takes them sideways and up
     x += push * 1.0; y += push * .22;
     const s = r.s * (tt < 0 ? 0 : 1);
-    _d.position.set(x, y, z); _d.rotation.set(r.ax + t * (2 + 3 * g) + r.sp, r.sp * 2, r.ax); _d.scale.set(.17 * s, .058 * s, .058 * s); _d.updateMatrix(); rice.setMatrixAt(i, _d.matrix); });
+    _d.position.set(x, y, z); _d.rotation.set(r.ax + t * (.7 + 1.2 * g) + r.sp, r.sp * 2, r.ax); _d.scale.set(.17 * s, .058 * s, .058 * s); _d.updateMatrix(); rice.setMatrixAt(i, _d.matrix); });
   rice.instanceMatrix.needsUpdate = true;
   setAir(t, Math.sin(Math.PI * prog(t, GUST0 - .05, GUST1 + .8)) * 1.0, 0, 0, 1);
 }
@@ -255,7 +255,7 @@ function poseC(t) {   // the fix: port down, two taps on the palm
   spray.visible = true; const portY = y - PH / 2;
   for (let i = 0; i < SPRAY_N; i++) { const R = rng(900 + i), tt = i < SPRAY_N / 2 ? TAP1() : TAP2(), dt = t - tt - (i % 30) * .006;
     if (dt < 0 || dt > .7) { _d.position.set(0, -99, 0); _d.scale.setScalar(.0001); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); continue; }
-    const vx = (R() < .5 ? -1 : 1) * (1.4 + 2.6 * R()), vz = (R() - .3) * 2, vy = .9 + 2.0 * R(), s = (.042 + .026 * R()) * clamp(dt / .05) * (1 - prog(dt, .5, .7));
+    const vx = (R() < .5 ? -1 : 1) * (1.4 + 2.6 * R()), vz = (R() - .3) * 2, vy = .9 + 2.0 * R(), s = (.042 + .026 * R()) * clamp(dt / .12) * (1 - prog(dt, .42, .7));
     _d.position.set(CX + vx * dt, portY + vy * dt - 9 * dt * dt + .02, vz * dt); _d.scale.set(s, s * 1.2, s); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); }
   spray.instanceMatrix.needsUpdate = true;
 }
@@ -407,7 +407,7 @@ function accumulate(ctx, t, sh, side, k) {
   const modAt = (ts) => side ? cutMod(ts, k, side) : null, at = (ts) => camAt(ts, sh, modAt(ts));
   const [a0, b0] = refs(at(t - SHUT / 2), at(t + SHUT / 2)), la = Math.hypot(a0[2] - a0[0], a0[3] - a0[1]) || 1;
   const px = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]) + Math.abs(Math.hypot(b0[2] - b0[0], b0[3] - b0[1]) / la - 1) * 1100;
-  const c0 = at(t), K = Math.max(2, Math.round(KIT.plan(px, c0.ap > 0, busy(t, sh)) * Q));
+  const c0 = at(t), K = Math.max(2, Math.round(Math.max(KIT.plan(px, c0.ap > 0, busy(t, sh)), busy(t, sh) ? 10 : 0) * Q));   // parts flying: 10 time samples, so a grain or a drop is a streak, not a pop
   for (let i = 0; i < K; i++) { const ts = clamp(t + SHUT * ((i + .5) / K - .5), 0, TOTAL), c = apply(ts, sh, modAt(ts)), [jx, jy] = KIT.jitter(i);
     if (c.ap > 0) { const r = c.ap * Math.sqrt((i + .5) / K), th = i * 2.39996, rx = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), uy = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
       const fw = new THREE.Vector3(); cam.getWorldDirection(fw); const dl = c.look.clone().sub(cam.position).dot(fw), df = Math.max(.3, c.focus.clone().sub(cam.position).dot(fw));
