@@ -29,7 +29,7 @@
    "source": 0
   },
   {
-   "text": "Then leave it in moving air. Wait at least thirty minutes.",
+   "text": "Then leave it in moving air. Wait thirty minutes before charging.",
    "beat": "step",
    "source": 0
   }
@@ -94,6 +94,10 @@
   "minutes": [
    3,
    "minutes"
+  ],
+  "charging": [
+   3,
+   "charging"
   ]
  },
  "sfx": [
@@ -171,7 +175,7 @@
    0
   ],
   [
-   "minutes",
+   "charging",
    "chime",
    0.4,
    0,
@@ -184,7 +188,7 @@
   ]
  ],
  "cutsound": {
-  "payoff": "minutes",
+  "payoff": "charging",
   "rise": 1.8
  },
  "post": {

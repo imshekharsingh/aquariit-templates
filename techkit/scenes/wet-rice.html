@@ -114,7 +114,7 @@ function makePhone(tex, seed, nDrops) {
   for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) { const h = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .04, 10), new THREE.MeshBasicMaterial({ color: 0x050607 })); h.position.set(sx * (.85 + i * .14), -PBOT + .004, 0); P.add(h); }
   // water on the screen: flattened beads
   const drops = [], dg = new THREE.SphereGeometry(1, 14, 10);
-  for (let i = 0; i < nDrops; i++) { const m = new THREE.Mesh(dg, dropMat), r = .05 + .12 * Math.pow(R(), 1.6); m.userData = { x: (R() - .5) * (PW - .6), y: (R() - .5) * (PHh - 1.6) + .2, r, ph: R() * 6.28, lag: R() }; P.add(m); drops.push(m); }
+  for (let i = 0; i < nDrops; i++) { const m = new THREE.Mesh(dg, dropMat), r = .05 + .12 * Math.pow(R(), 1.6); m.userData = { x: (R() - .5) * (PW - .6), y: (R() < .5 ? .85 + R() * 1.9 : -.95 - R() * 1.8), r, ph: R() * 6.28, lag: R() }; P.add(m); drops.push(m); }
   P.userData = { scrMat, ringM, pg, drops, scr };
   return P;
 }
@@ -147,7 +147,7 @@ function updateAir(mesh, t, x0, x1, y0, y1, zc, zr, t0 = 0) {
 // ---------- the worlds (each in its own place, shown only in its shot) ----------
 const LIT = KIT.light(THREE, scene), keyL = LIT.key, rimL = LIT.rim, rim2L = LIT.rim2;
 const FLOORY = -3.6;
-const floorMesh = () => { const fl = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), M.floor); fl.rotation.x = -Math.PI / 2; fl.position.y = FLOORY; return fl; };
+const floorMesh = () => { const fl = new THREE.Mesh(new THREE.PlaneGeometry(300, 240), M.floor); fl.rotation.x = -Math.PI / 2; fl.position.y = FLOORY; return fl; };
 
 // A: the wet phone over a bowl of rice (left), the same phone dry in moving air (right)
 const worldA = new THREE.Group(); scene.add(worldA); worldA.add(floorMesh());
@@ -173,44 +173,45 @@ const worldB = new THREE.Group(); worldB.position.set(0, 0, -60); scene.add(worl
 const TB = -.38;   // the phone leans back so its connector faces the camera and the body runs away from it
 const phoneB = makePhone(wetTex, 7, 14); worldB.add(phoneB); const gB = new THREE.Group(); gB.rotation.x = TB; worldB.add(gB);
 const GRAIN_N = 22, grains = new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 7, 5), M.rice, GRAIN_N); grains.frustumCulled = false; gB.add(grains);
-const GR = []; { const R = rng(31); for (let i = 0; i < GRAIN_N; i++) GR.push({ a: V((R() - .5) * 4.2, -PBOT - 1.0 - R() * 2.0, (R() - .5) * 2.6), off: R(), sp: .5 + .35 * R(), tw: R() * 6, s: .8 + .6 * R() }); }
+const GR = []; { const R = rng(31); for (let i = 0; i < GRAIN_N; i++) GR.push({ a: V((R() - .5) * 3.2, -PBOT - 1.0 - R() * 1.8, (R() - .5) * 1.8), off: R(), sp: .5 + .35 * R(), tw: R() * 6, s: .8 + .6 * R() }); }
 const glowB = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: RED, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); glowB.scale.set(7, 4, 1); glowB.position.set(0, -PBOT - .4, 0); gB.add(glowB);
 
 // C: the tap on a hand
 const worldC = new THREE.Group(); worldC.position.set(0, 0, -120); scene.add(worldC);
 const phoneC = makePhone(wetTex, 8, 16); phoneC.rotation.y = Math.PI; phoneC.scale.setScalar(PSC * .85); worldC.add(phoneC); worldC.add(floorMesh());
 const hand = new THREE.Group(); worldC.add(hand); const HAND_Y = -2.2, HAND_TOP = HAND_Y + .5;
-{ const ex = (s, d) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: .08, bevelSize: .08, bevelSegments: 4, curveSegments: 16 });
+{ const ex = (s, d, bv = .08) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 4, curveSegments: 16 });
   const flat = (geo, x, z, ry = 0) => { const m = new THREE.Mesh(geo, M.skin); m.rotation.x = -Math.PI / 2; m.position.set(x, HAND_Y, z); if (ry) { m.rotation.order = 'YXZ'; m.rotation.y = ry; } hand.add(m); return m; };
-  flat(ex(rrShape(3.0, 3.2, .95), .34), 0, 0);
-  [[-1.0, 2.2], [-.35, 2.5], [.3, 2.35], [.9, 1.95]].forEach(([z, l]) => { const g = ex(rrShape(l, .64, .32), .3); flat(g, 1.5 + l / 2 - .2, z); });
-  flat(ex(rrShape(1.7, .72, .36), .3), -.55, 1.95, .62); }
+  flat(ex(rrShape(3.0, 3.0, .95), .34), 0, 0);
+  [[-1.05, 2.1], [-.36, 2.5], [.33, 2.35], [1.0, 1.9]].forEach(([z, l]) => { const g = ex(rrShape(l, .46, .23), .3, .025); flat(g, 1.65 + l / 2 - .2, z); });   // four separate fingers with gaps between them
+  flat(ex(rrShape(1.9, .6, .3), .3, .03), -.9, 2.1, .85); }
+{ const sh = new THREE.Mesh(new THREE.PlaneGeometry(9, 6), new THREE.MeshBasicMaterial({ map: ctex(128, 128, (c, w, h) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(.6, FLOORY + .02, .3); worldC.add(sh); }
 const dropsC = []; { const g = new THREE.SphereGeometry(1, 12, 8); for (let i = 0; i < 30; i++) { const m = new THREE.Mesh(g, dropMat); m.visible = false; worldC.add(m); dropsC.push(m); } }
 const glowC = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); glowC.scale.set(3.4, 2.2, 1); worldC.add(glowC);
 
 // D: dry in moving air, thirty minutes on a dial around the stand
 const worldD = new THREE.Group(); worldD.position.set(0, 0, -180); scene.add(worldD); worldD.add(floorMesh());
-const D_TOP = -2.5;
-const phoneD = makePhone(wetTex, 9, 22); phoneD.scale.setScalar(PSC); phoneD.position.set(0, D_TOP + PBOT * PSC, 0); worldD.add(phoneD);
+const D_TOP = -2.4;
+const phoneD = makePhone(wetTex, 9, 22); phoneD.scale.setScalar(PSC * .85); phoneD.position.set(0, D_TOP + PBOT * PSC * .85, 0); worldD.add(phoneD);
 worldD.add(makeStand(D_TOP, FLOORY));
 const airD = makeAir(34, 12); worldD.add(airD);
 const TICKS = 60, dial = new THREE.InstancedMesh(new THREE.BoxGeometry(.12, .03, .46), new THREE.MeshBasicMaterial({ color: 0xffffff }), TICKS); dial.frustumCulled = false; worldD.add(dial);
-const dialPos = []; for (let i = 0; i < TICKS; i++) { const a = i / TICKS * Math.PI * 2; dialPos.push([Math.sin(a) * 3.5, FLOORY + .03, -Math.cos(a) * 3.5 * .9, a]); }
-const dialGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false })); dialGlow.scale.set(11, 4, 1); dialGlow.position.set(0, FLOORY + .2, 0); worldD.add(dialGlow);
+const dialPos = []; for (let i = 0; i < TICKS; i++) { const a = i / TICKS * Math.PI * 2; dialPos.push([Math.sin(a) * 3.0, FLOORY + .03, -Math.cos(a) * 3.0 * .9, a]); }
+const dialGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false })); dialGlow.scale.set(9, 3.4, 1); dialGlow.position.set(0, FLOORY + .2, 0); worldD.add(dialGlow);
 
 // ---------- shot timing (from the voice) ----------
 const S = SC.map((s) => s.start);
-const B = [0, S[1] - .2, S[2] - .2, S[3] - .2, TOTAL];   // shot k runs B[k]..B[k+1]
+const B = [0, S[1] - .5, S[2] - .2, S[3] - .2, TOTAL];   // shot k runs B[k]..B[k+1]
 const shotAt = (t) => { for (let k = B.length - 2; k >= 0; k--) if (t >= B[k]) return k; return 0; };
 // three shot changes, each a different kind: a focus dissolve into the connector, a light wipe to the hand, a push through the connector into the dry phone
-const CUTS = [null, { kind: 'rack' }, { kind: 'wipe', dir: 1 }, { kind: 'push', color: '244,246,248', depth: .8, flash: .6 }];
+const CUTS = [null, { kind: 'rack', blur: 14 }, { kind: 'wipe', dir: 1 }, { kind: 'push', color: '244,246,248', depth: .8, flash: .6 }];
 const cutAt = (t) => { for (let k = 1; k <= 3; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
 const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;   // a bold word is gone before its shot starts to change
 const G = KIT.glide;
 // the story clocks
 const T_NO = .1, T_DRY = .42;                  // the verdict words (first second)
 const TAP1 = () => C.tap + .08, TAP2 = () => C.gently + .02;   // the two taps land on their words
-const FILL0 = () => C.thirty - .05, FILL1 = () => TOTAL - 1.55;   // the dial fills while the line is spoken, then the phone is dry
+const FILL0 = () => C.thirty - .05, FILL1 = () => C.charging + .6;   // the dial fills while the line is spoken, then the phone is dry
 const EVAP0 = () => C.air + .1, EVAP1 = () => FILL1() - .1;
 // ---------- the phones, per shot ----------
 function posePhoneA(t) {
@@ -229,7 +230,7 @@ function poseB(t) {
     pos.x += .22 * Math.sin(g.tw + p * 7) * (1 - e); pos.z += .22 * Math.cos(g.tw + p * 5) * (1 - e);
     const sc = g.s * (1 - clamp((p - .86) / .14)) * clamp(p * 8); d.position.copy(pos); d.rotation.set(g.tw + p * 9, g.tw * 2 + p * 6, p * 7); d.scale.set(.1 * sc, .1 * sc, .28 * sc); d.updateMatrix(); grains.setMatrixAt(i, d.matrix); });
   grains.instanceMatrix.needsUpdate = true;
-  const h = eout(prog(t, hit - .05, hit + .35)); phoneB.userData.pg.material.opacity = .85 * h * (.88 + .12 * Math.sin(t * 9)); glowB.material.opacity = .4 * h;
+  const h = Math.max(.35, eout(prog(t, hit - .05, hit + .35))); phoneB.userData.pg.material.opacity = .85 * h * (.88 + .12 * Math.sin(t * 9)); glowB.material.opacity = .4 * h;
   phoneB.userData.ringM.emissive.setHex(RED); phoneB.userData.ringM.emissiveIntensity = .7 * h;
 }
 function poseC(t) {
@@ -263,10 +264,10 @@ function shotCam(t, sh) {
   const u = prog(t, B[sh], B[sh + 1]), k = G(u);
   if (sh === 0) { const d = lerp(31.2, 29.2, k); return { pos: V(lerp(-.6, .4, k), lerp(1.9, 1.2, k), d), look: V(0, .55, 0), fov: 31 }; }
   if (sh === 1) { const k2 = G(prog(t, B[1], B[2] + .1)), pw = V(0, -PBOT * Math.cos(TB), PBOT * Math.sin(-TB)).add(worldB.position), nn = V(0, -Math.cos(TB), -Math.sin(TB)), up = V(0, Math.cos(TB), Math.sin(TB));   // the view runs along the phone's body: the edge face with the connector, the body fading away behind it
-    return { pos: pw.clone().add(nn.clone().multiplyScalar(lerp(9.2, 7.0, k2))).add(V(lerp(2.2, .5, k2), lerp(-.3, .2, k2), 0)), look: pw.clone().add(up.clone().multiplyScalar(lerp(.2, .6, k2))), fov: 36, ap: .1, focus: pw }; }
-  if (sh === 2) { const z = -120; return { pos: V(lerp(-3.8, 3.4, k), lerp(6.2, 7.6, k), z + lerp(27, 23.5, k)), look: V(0, lerp(.7, .5, k), z), fov: 31 }; }
+    return { pos: pw.clone().add(nn.clone().multiplyScalar(lerp(9.2, 7.0, k2))).add(V(lerp(2.2, .5, k2), lerp(-.3, .2, k2), 0)), look: pw.clone().add(up.clone().multiplyScalar(lerp(.9, 1.2, k2))), fov: 36, ap: .1, focus: pw }; }
+  if (sh === 2) { const z = -120; return { pos: V(lerp(-3.8, 3.4, k), lerp(8.2, 9.4, k), z + lerp(27, 23.5, k)), look: V(0, lerp(.7, .5, k), z), fov: 31 }; }
   const z = -180, kk = G(prog(t, B[3], TOTAL - .05), .45);
-  return { pos: V(lerp(2.4, -.6, kk), lerp(3.0, 3.6, kk), z + lerp(28, 25.5, kk)), look: V(0, lerp(-.2, -.35, kk), z), fov: 31 };
+  return { pos: V(lerp(2.4, -.6, kk), lerp(3.0, 3.6, kk), z + lerp(28, 25.5, kk)), look: V(0, lerp(-.8, -.95, kk), z), fov: 31 };
 }
 const SHAKES = () => [[C.dmg, .1], [TAP1(), .08], [TAP2(), .08]];
 // what a cut asks of one side's camera (KIT.cut): a push toward a part, a truck
@@ -284,14 +285,14 @@ function camAt(t, sh, mod) {
   return { ...c, pos: pos.add(sk), look: look.add(sk.clone().multiplyScalar(.5)), fov, yaw, sh, rot };
 }
 
-const BFOG = new THREE.FogExp2(0x07080c, .1), WFOG = new THREE.FogExp2(0x07080c, .02);
+const BFOG = new THREE.FogExp2(0x07080c, .1), WFOG = new THREE.FogExp2(0x07080c, .028);
 // ---------- apply state at t (sh and mod let a cut draw the outgoing and the incoming shot at the same moment) ----------
 function pose(cm, c) { cm.fov = c.fov; cm.updateProjectionMatrix(); cm.position.copy(c.pos); cm.lookAt(c.look); if (c.yaw) cm.rotateY(c.yaw); cm.updateMatrixWorld(true); }
 function apply(t, sh = shotAt(t), mod = null) {
   const c = camAt(t, sh, mod);
   worldA.visible = sh === 0; worldB.visible = sh === 1; worldC.visible = sh === 2; worldD.visible = sh === 3;
   scene.fog = sh === 1 ? BFOG : WFOG;
-  keyL.intensity = sh === 1 ? 1.6 : 2.5; rimL.intensity = 2.9; rim2L.intensity = sh === 1 ? .9 : 1.5;
+  keyL.intensity = sh === 1 ? 2.3 : 2.5; rimL.intensity = 2.9; rim2L.intensity = sh === 1 ? .9 : 1.5;
   if (sh === 0) posePhoneA(t); if (sh === 1) poseB(t); if (sh === 2) poseC(t); if (sh === 3) poseD(t);
   scene.updateMatrixWorld(true);
   pose(cam, c);
@@ -304,11 +305,11 @@ const big = (text, kind, color, t, t0, t1, opt = {}) => { const bx = KIT.word(o,
 function typeLayer(t) {
   BOXES = [];
   const sh = shotAt(t);
-  if (sh === 0) { big('NO', 'stamp', REDC, t, T_NO, wEnd(1), { size: 190, y: 540, x: 270, glow: 'rgba(255,74,74,.55)' }); big('DRY', 'stamp', WHITE, t, T_DRY, wEnd(1), { size: 190, y: 540, x: 755 }); }
+  if (sh === 0) { big('NO', 'stamp', REDC, t, T_NO, wEnd(1), { size: 190, y: 510, x: 270, glow: 'rgba(255,74,74,.55)' }); big('DRY', 'stamp', WHITE, t, T_DRY, wEnd(1), { size: 190, y: 510, x: 755 }); }
   if (sh === 1) big('DAMAGE', 'wipe', REDC, t, C.dmg, wEnd(2), { size: 170, y: 520, glow: 'rgba(255,74,74,.45)' });
-  if (sh === 2) big('TAP', 'slam', WHITE, t, C.tap, wEnd(3), { size: 300, y: 540 });
-  if (sh === 3) { if (t < C.minutes + .75) big('30 MIN', 'track', WHITE, t, C.thirty, C.minutes + .75, { size: 220, y: 520, glow: 'rgba(244,246,248,.35)' });
-    else big('DRY', 'rise', WHITE, t, C.minutes + .78, TOTAL + 1, { size: 300, y: 540, glow: 'rgba(244,246,248,.4)' }); }
+  if (sh === 2) big('TAP', 'slam', WHITE, t, C.tap, wEnd(3), { size: 220, y: 500 });
+  if (sh === 3) { if (t < FILL1() - .05) big('30 MIN', 'track', WHITE, t, C.thirty, FILL1() - .05, { size: 220, y: 520, glow: 'rgba(244,246,248,.35)' });
+    else big('DRY', 'rise', WHITE, t, FILL1(), TOTAL + 1, { size: 300, y: 510, glow: 'rgba(244,246,248,.4)' }); }
 }
 
 
