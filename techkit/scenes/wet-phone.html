@@ -281,7 +281,7 @@ function poseE(t) {   // the payoff: the plug clicks into the port, the screen t
 function shotCam(t, sh) {
   const u = prog(t, B[sh], B[sh + 1]), k = G(u);
   if (sh === 0) return { pos: V(lerp(-1.3, -.5, k), lerp(-1.2, -1.5, k), lerp(13.2, 11.6, k)), look: V(.05, lerp(1.95, 2.0, k), 0), fov: 30 };
-  if (sh === 1) { const pz = PH / 2; return { pos: V(lerp(.42, .2, k), lerp(.2, .16, k), pz + lerp(1.42, 1.2, k)), look: V(lerp(.08, .03, k), lerp(.052, .045, k), pz), fov: 30, ap: .006, focus: V(0, 0, pz) }; }
+  if (sh === 1) { const pz = PH / 2; return { pos: V(lerp(.42, .2, k), lerp(.2, .16, k), pz + lerp(1.42, 1.2, k)), look: V(lerp(.08, .03, k), lerp(.06, .053, k), pz), fov: 30, ap: .006, focus: V(0, 0, pz) }; }
   if (sh === 2) return { pos: V(lerp(-2.4, -1.8, k), lerp(-.7, -.9, k), lerp(14.0, 13.2, k)), look: V(lerp(-.17, -.1, k), lerp(-1.5, -1.57, k), 0), fov: 30 };
   if (sh === 3) { const kk = G(prog(t, B[3], B[4]), .45);
     return { pos: V(lerp(3.4, 2.7, kk), lerp(5.0, 4.6, kk), lerp(11.2, 10.3, kk)), look: V(lerp(.1, .05, kk), lerp(1.15, 1.05, kk), lerp(2.3, 2.45, kk)), fov: 30 }; }
