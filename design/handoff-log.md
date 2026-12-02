@@ -1746,3 +1746,7 @@ Format (at most 6 lines):
 - Done: the 9 direction-card lines judged against the 13-frame sheet, 7 seeks (0.6, 7.2-8.2, 10.4-11.6 s) and measured element boxes; verdict line written in review/c3/showreel-c3-phone-number.direction.md. Two fixes: the opening BEFORE/AFTER tags read swapped (BEFORE sits on the grouped AFTER thumbnail), and the thumbnail sits below the safe zone (down to y 1792 of 1920). Nothing in the scene was changed.
 - Lesson: stills.mjs SAFE ZONE passed while #mini sat outside it; measure the thumbnail and tag boxes (getBoundingClientRect) at 0.6 s and at the end until the safe-zone scan covers #mini and the proof thumbnail.
 - Left: the builder applies both fixes, re-runs the stills, then the one render, Output QA and the reviewer.
+## 2026-12-02 · claude/stills-check-c3-phone-2dec-v2 · Outside stills re-check, Turns Out showreel-c3-phone-number: APPROVED
+- Done: the builder's fix commit (4bacaba, claude/c3-2dec) re-checked on 6 frames plus measured element boxes; both REDO items fixed (tags on their own pictures, thumbnail inside the safe zone); the REDO line replaced by the APPROVED line in review/c3/showreel-c3-phone-number.direction.md. Nothing in the scene was changed.
+- Lesson: a tilted thumbnail's corner can sit past the side margin while its content is inside; judge the content box, not the rotated corner.
+- Left: the builder's one render, Output QA and the reviewer.
