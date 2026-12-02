@@ -1800,3 +1800,7 @@ Format (at most 6 lines):
 - Done: owner GO on "Same phone? 40% more" (Counterpoint, 11 Nov 2026: Redmi A7 40% dearer than A5 with almost identical hardware; memory 54% of a low-end phone's parts cost); scene from the gold starter (plinth with twin named phones, x-ray scan, board macro, AI hall, spec cards, plinth payoff), config, captions entry (hidden, held, postAt 17:00), direction card, review file, stills sheet.
 - Lesson: (1) spotlights in front of a glass screen wash it grey at any material setting; light the plinth from the top-back; (2) the kit's Inter Display runs about 0.68 x the size per capital, so two-word bold lines over 130 px do not fit 900 px: put a small qualifier line over one giant word.
 - Left: outside look gate, PREFLIGHT-ALL, one render, Output QA, the reviewer; post 17:00 IST only if READY.
+## 2026-12-02 · claude/lookgate-tech-same-phone-2dec · Outside look gate: showreel-tech-same-phone (REDO, three text fixes)
+- Done: judged the 20-frame sheet plus 8 fresh frames against the real ai-memory reel; the look matches gold and the hook passes A7 sound-off; verdict written in review/tech/showreel-tech-same-phone.direction.md and sent to the builder.
+- Lesson: a two-step title ("SAME" then "SPECS?") can leave a banned word alone for a few frames; check the frames between the two cues, not only the settled one.
+- Left: the builder makes the three text fixes (SAME with SPECS? together, generic card headers, hold 54% to 8.4 s), then PREFLIGHT-ALL, one render, Output QA, the reviewer.
