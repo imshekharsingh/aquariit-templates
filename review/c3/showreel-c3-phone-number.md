@@ -15,7 +15,7 @@ Scene scripts/channel3/design/phone-number.js (copy for the tools: scripts/chann
 10. Facts: PASS: NN/g chunking article (read 2 Dec, Sources runs 46778990305 and 46780522209; Miller 1956 page fetched too): "a chunked phone number (+1-919-555-2743) is easier to remember (and scan) than a long string of unchunked digits (19195552743)"; "chunking" is dividing information into clearly distinct groups; telephone numbers are shown in chunked formats that differ by country (it lists +65-5555-5555, (01) 55 1234 5678, (919)-555-5555); Miller (1956) found people remember about 7 chunks and the chunk size did not seem to matter; the reel claims only "we remember in small groups"
 11. Post data: PASS: captions.json entry (c3, engine design, concept, postOn 2026-12-02, postAt 14:00, hidden with a hold until the reviewer's READY); caption: the dare, the fix, one reason, a save ask and one question; 6 keywords, 5 hashtags; 1 source
 12. Review file: PASS: this file, items 1-12 and 14-20 before the one render; ALIGN: ok (1 groups); PREFLIGHT-ALL below
-13. After the render: PENDING (render, Output QA and reviewer to come)
+13. After the render: PASS: render 2 (Showreel run 46787392912, merged to main via the pipeline) passed Output QA (render 1 had failed PACE and ELEMENTS); reviewer judged the real MP4: 16.4 s, -13.9 LUFS integrated
 14. Cuts: PASS: FLOW: cuts 0
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 96% (median step 1.0, 0 declared transitions)
@@ -28,5 +28,15 @@ Scene scripts/channel3/design/phone-number.js (copy for the tools: scripts/chann
 Known: A7 item 4 (one giant number 130 px or more at 1080 wide): the number is 108 px at 1080 (116 with the push); the flyer is 408 px wide in the safe zone, so ten digits cannot be bigger in one row; the reviewer scores A7.
 PREMIUM: animation 7/10 (t 0-1 digit roll and thumbnail drop, 7.3-8.2 the split slide), cleanliness 7/10 (t 4.3-4.5 tags brief), premium 7/10 (t 12-15 calm flyer, green frame, both tags); weakest: t 13-16.4, the tail is calm.
 STILLS CHECK: PENDING (outside session)
-Critic: PENDING (an independent session writes CRITIC: READY or NOT READY).
+Critic: see the verdict below.
 PREFLIGHT-ALL: PASS de072006 (showreel-c3-phone-number, 27 s)
+
+FIRST SECOND (real MP4, frames 0 / 0.5 / 1 / 2 / 3 s): F1 yes (digits roll 0-0.9 s, the AFTER thumbnail drops in by 0.5 s); F2 yes (the row is still rolling under a red ring at 0.5 s); F3 yes (muted: the long row under red BEFORE beside the grouped 555 014 2387 under green AFTER reads at once); F4 no (the number is about 108 px at 1080, under 130); F5 yes (one flyer, about 9 words at 1 s); F6 yes ("Try to remember this number" over the number); F7 yes (the grouped proof is on screen from 0.3 s). 6 of 7, F1-F3 yes.
+GOLD: matches (sheet against grey-text: brightness 0.370 vs 0.352, dark share 32% both, one lit hero, one accent family; the number is bolder than gold's menu text; weaker only at 13-16 s, where gold still adds ticks and its tail is equally calm).
+STOP: 7/10 (0-1 s: the dare and a number rolling in, with the grouped answer already beside it; held back by the 108 px number)
+REWATCH: 7/10 (7.3-8.2 s: the ten digits slide apart into 3 + 3 + 4 with the three bars drawing under them)
+PREMIUM: animation 7/10 (t 0-1 roll and thumbnail drop, 3.2-3.6 grey drain, 7.3-8.2 split), cleanliness 7.5/10 (t 0-16 one focus, tags clear of every text, nothing clipped), premium 7/10 (t 12-16 green frame, ticks, both tags); weakest: t 13.6-16.4, nearly still for about 2.8 s after the last tick; fix next time with one late move (the BEFORE thumbnail lifting toward the camera, or the three groups pulsing once on "sticks").
+Checked: safety (invented 555 number, no brand, no person), aiLabel false is right (flat drawn graphics), voice against subtitles (all 5 lines shown and finished, 29 words), one sound per beat at -13.9 LUFS, caption and box likeness (our phrase treatment, no selection box), question 47 (no text touches another text or ring at 0.5, 4, 8, 10, 15 s). Minor: 4.4-5.6 s the title still reads "Ten digits. One blur." while "Turns out, we remember in" plays; 9.6-10.6 s the proof flash shows the broken row under "Same number. Sticks." (the BEFORE tag carries it).
+UPGRADES: HIGH: the number 130 px+ by setting the flyer number in a condensed face or dropping "ROOM TO LET" to one smaller line so ten digits fit at 130 px (A7 item 4); MED: 13.6-16.4 s one last move on the payoff (BEFORE thumbnail lifts and tilts toward camera, or the three groups pulse once in sequence on the tick sounds); LOW: change the title on "Turns out" at 4.4 s, not 5.6 s.
+ENHANCE: the next Turns Out reel puts its one giant number or word at 130 px+ in frame 0 (the only A7 miss here).
+CRITIC: READY
