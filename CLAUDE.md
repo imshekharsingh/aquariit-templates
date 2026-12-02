@@ -7,6 +7,7 @@ The goal of every change is reach and followers; a change that does not serve th
 the detail lives in the files indexed below. Read only the parts your task needs.
 
 ## Index (where the detail lives)
+- Owner bar (read first at every gate): **design/owner-bar.md**; owner input tracker (web): design/owner-inputs-web.md
 - Reels, the app, render, post text, tips, scheduling, archiving, gates, preflight: **design/runbook-reels.md**
 - Daily run, improvement loop, audit card, post check, owner questions: **design/runbook-daily.md**
 - Spare usage night: **design/runbook-spare.md**
@@ -57,6 +58,7 @@ The "Spare usage night" scheduled task (Tue ~22:44 IST) follows **design/runbook
 - Stage updates without asking (owner, 25 Nov 2026): every build session messages the owner chat at each stage; the owner chat tells the owner in one line, unasked
   (design/runbook-studio.md). Turns Out stills are checked by a separate session too (design/runbook-daily.md).
 - Draft gate (owner, 2 Dec 2026; web reels posting from 3 Dec): after the full check and before render 1, run the Draft workflow (Actions -> Draft; design/runbook-reels.md "Draft gate"), fix every FAIL, commit its review/web/<name>.draft.md; the render refuses without a PASS.
+- 3-GATE RULE (owner, 2 Dec 2026; design/runbook-reels.md, bar = design/owner-bar.md): every reel passes STORY (topic, full voice script, shot list, Lab line 10, Owner bar; the owner gives the go), then STILLS (side by side with gold; the outside check approves), then DRAFT (a fast low-res whole reel with the real voice, every motion and sound check clean), then ONE real render; the reviewer signs the stills and the draft too.
 - Preflight: settle everything first, then ONE render on GitHub; never render whole videos in the session; re-render only for a real defect; at most 2 renders per reel, then stop and report (owner, 18 Nov 2026).
 - Every reel feels premium, nothing looks broken, every spoken line is shown and finished, every reel teaches one concrete, useful thing.
 
