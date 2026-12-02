@@ -35,7 +35,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
 #pill{left:34px;top:128px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #pre{left:34px;top:152px;font:500 24px/1 var(--m);letter-spacing:.08em;color:var(--dim);white-space:nowrap}
-#big{left:34px;top:206px;height:128px;font:800 118px/128px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;text-shadow:0 4px 26px rgba(4,9,11,.65)}
+#big{left:54px;top:206px;height:128px;font:800 118px/128px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;text-shadow:0 4px 26px rgba(4,9,11,.65)}
 #cap{left:32px;top:738px;width:448px;min-height:30px;font:600 26px/1.1 var(--f);letter-spacing:-.025em}
 #cap span{display:inline-block;margin-right:.24em}
 #card{left:18px;top:186px;width:504px;height:540px;border-radius:28px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
@@ -57,10 +57,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="win" class="a" data-subject>
     <div id="pgc">
-      <div class="bn"><i style="left:300px;top:-60px;width:220px;height:220px"></i><i style="left:360px;top:40px;width:140px;height:140px"></i><i style="left:-40px;top:70px;width:120px;height:120px"></i></div>
+      <div class="bn"><i style="left:300px;top:-60px;width:220px;height:220px"></i><i style="left:360px;top:40px;width:140px;height:140px"></i></div>
       <div class="ti">Sign in</div>
-      <div class="lb" style="top:232px">Email</div><div class="fd" style="top:250px"><span id="t1">maya@lumo.app</span></div><div id="fgl"></div>
-      <div class="lb" style="top:320px">Password</div><div class="fd" style="top:338px"><span id="t2">••••••••••</span></div>
+      <div class="lb" style="top:226px">Email</div><div class="fd" style="top:250px"><span id="t1">maya@lumo.app</span></div><div id="fgl"></div>
+      <div class="lb" style="top:314px">Password</div><div class="fd" style="top:338px"><span id="t2">••••••••••</span></div>
       <div class="bt">Sign in</div><div class="lk">Forgot your password?</div><div class="fp">By signing in you agree to the Terms of Lumo.</div>
       <div id="cal"><i id="c1"></i><i id="c2"></i><i id="c3"></i><i id="c4"></i><i id="c5"></i></div>
     </div>
@@ -612,7 +612,7 @@ var KM = (function(){
 /*kithook:end*/
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7ee06a' });   // black look, amber accent, ground hue 195 (last web reel: 300)
   [['--ink', '#04090b'], ['--pg', '#0f1b1f'], ['--frost', '#0c1519'], ['--soft', 'rgba(126,224,106,.16)'], ['--ring', 'rgba(126,224,106,.55)'], ['--on', '#0b1d08']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Why does your whole page suddenly zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.", DUR = 19;
+  var TEXT = "Why does your whole page suddenly zoom in when you tap a box? On an iPhone, a text field with text smaller than sixteen pixels can make the browser zoom in so you can read it. Give the text box a font size of at least sixteen pixels, and the page stays still. Follow for one fix a day.", DUR = 18;
   // the rule, from WebKit's own source (WKWebViewIOS.mm, _zoomToFocusRect): zoom = 16 / field text size; skipped when it changes the page by under 10 %
   var ZOOM = 16 / 12, MACRO = 2.6, FS0 = 12 * 1.4, FS1 = 16 * 1.4, QX = 150, QY = 277, OY = 200;   // the phone page is drawn at 1.4 screen px per CSS px; the field centre is (QX, QY) in page px
   var CODE = '<span class="dim">input {</span>\n <b>font-size: 16px;</b>\n<span class="dim">}</span>';
