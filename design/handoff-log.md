@@ -1894,3 +1894,7 @@ Format (at most 6 lines):
 ## 2026-12-02 · claude/web-inputzoom-fix6 · Web showreel-57-inputzoom: N14 sound offset
 - Done: with the bed nearer the voice N14's level passed (+4.8 dB, bed -11 dB under the voice) but the median hit offset moved from -25 to +23 ms (rule -60 to +20): every cue 40 ms before its frame (was 15).
 - Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-critic2 · Web showreel-57-inputzoom: reviewer 2 on render 2, NOT READY
+- Done: fresh reviewer on the final MP4 at 60 fps: fixes 1, 2, 3, 5, 6, 8 and the typing cursor fixed; still smudged at 15.6-15.8 s (code card over the page text, STAYS ghost beside 0%), N14 FAIL +36 ms; PREMIUM 7.5 / 7 / 7; the exact fix is in review/web/showreel-57-inputzoom.md.
+- Lesson: N14 read +15 ms on the 30 fps draft and +36 ms on the 60 fps final; judge sound timing on the final frame rate.
+- Left: the owner's yes for render 3 (fixes 1-3, with 4-5 riding along) or an N14 waiver.
