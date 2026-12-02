@@ -187,7 +187,7 @@ const hand = new THREE.Group(); hand.visible = false; { const pad = new THREE.Me
   const th = new THREE.Mesh(new THREE.CapsuleGeometry(.4, 1.5, 6, 16), M.skin); th.position.set(-.6, .15, 2.05); th.rotation.set(Math.PI / 2, 0, .9); hand.add(th);
   scene.add(hand); }
 // spray from the port at each tap (shot C)
-const SPRAY_N = 24, spray = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xf4f9ff, roughness: .01, clearcoat: 1, transparent: true, opacity: .9, emissive: 0x9fbcd8, emissiveIntensity: .7, envMapIntensity: 3, depthWrite: false }), SPRAY_N); spray.frustumCulled = false; scene.add(spray);
+const SPRAY_N = 32, spray = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xf4f9ff, roughness: .01, clearcoat: 1, transparent: true, opacity: .92, emissive: 0xb4cde6, emissiveIntensity: .9, envMapIntensity: 3, depthWrite: false }), SPRAY_N); spray.frustumCulled = false; scene.add(spray);
 // the cable (shot D): a metal plug, a white overmould and the cable
 const plug = new THREE.Group(); { const shell = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(.33, .1, .05), { depth: .3, bevelEnabled: true, bevelThickness: .008, bevelSize: .006, bevelSegments: 2, curveSegments: 12 }), M.plug); shell.position.z = -.31; plug.add(shell);
   const mouth = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(.29, .065, .032), 12), M.hole); mouth.position.z = -.32; mouth.rotation.y = Math.PI; plug.add(mouth);
@@ -200,15 +200,15 @@ const LIT = KIT.light(THREE, scene), keyL = LIT.key, rimL = LIT.rim, rim2L = LIT
 
 // ---------- shot timing (from the voice) ----------
 const S = SC.map((s) => s.start);
-const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, TOTAL];   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
+const B = [0, S[1] - .3, S[2] - .25, S[3] - .25, C.charge - .16, C.charge + .92, TOTAL];   // F (k 5): the screen, from just after the snap   // shot k runs B[k]..B[k+1]; E (k 4) starts as the voice says "charge"
 const shotAt = (t) => { for (let k = B.length - 2; k >= 0; k--) if (t >= B[k]) return k; return 0; };
-const CUTS = [null, { kind: 'rack', blur: 16 }, { kind: 'whip', dir: 1, yaw: .32 }, { kind: 'rack', blur: 22 }, { kind: 'rack', blur: 14 }];   // rack dissolves, not push-throughs: a push mixes in about 3 frames (FLICKER, local 30 fps check)
-const cutAt = (t) => { for (let k = 1; k <= 4; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
+const CUTS = [null, { kind: 'rack', blur: 16 }, { kind: 'whip', dir: 1, yaw: .32 }, { kind: 'rack', blur: 22 }, { kind: 'rack', blur: 14 }, { kind: 'rack', blur: 18 }];   // rack dissolves, not push-throughs: a push mixes in about 3 frames (FLICKER, local 30 fps check)
+const cutAt = (t) => { for (let k = 1; k <= 5; k++) { const d = KIT.DUR[CUTS[k].kind]; if (t > B[k] - d / 2 && t < B[k] + d / 2) return { k, u: (t - (B[k] - d / 2)) / d, ...CUTS[k] }; } return null; };
 const wEnd = (k) => B[k] - KIT.DUR[CUTS[k].kind] / 2 - .02;
 const G = KIT.glide;
 const T_RQ = 0, T_NO = .36, GUST0 = .5, GUST1 = 1.5;          // first second: RICE? -> NO RICE, the gust of air blows the rice away
 const TAP1 = () => C.tap + .04, TAP2 = () => C.hand + .02;    // the two taps land on their words
-const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .3, PLUG = () => B[4] + .68, TILT0 = () => TOTAL - 1.9, TILT1 = () => TOTAL - 1.2;   // the plug clicks in at PLUG; the camera rises to the screen by TILT1
+const CNT0 = () => C.thirty - .05, PLUG0 = () => B[4] + .3, PLUG = () => B[4] + .68;   // the plug clicks in at PLUG; F (the screen) starts about 0.4 s later
 
 // ---------- poses per shot ----------
 const _d = new THREE.Object3D();
@@ -253,9 +253,9 @@ function poseC(t) {   // the fix: port down, two taps on the palm
   setBeads(t, .25, .6 * prog(t, TAP1(), TAP2() + .5));
   wall.position.set(0, 2, -14);
   spray.visible = true; const portY = y - PH / 2;
-  for (let i = 0; i < SPRAY_N; i++) { const R = rng(900 + i), tt = i < SPRAY_N / 2 ? TAP1() : TAP2(), dt = t - tt - (i % 30) * .006;
+  for (let i = 0; i < SPRAY_N; i++) { const R = rng(900 + i), tt = i < SPRAY_N / 2 ? TAP1() : TAP2(), dt = t - tt - (i % 16) * .008;
     if (dt < 0 || dt > .7) { _d.position.set(0, -99, 0); _d.scale.setScalar(.0001); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); continue; }
-    const vx = (R() < .5 ? -1 : 1) * (1.4 + 2.6 * R()), vz = (R() - .3) * 2, vy = .9 + 2.0 * R(), s = (.042 + .026 * R()) * clamp(dt / .12) * (1 - prog(dt, .42, .7));
+    const vx = (R() < .5 ? -1 : 1) * (.5 + 1.9 * R()), vz = 1.6 + 2.6 * R(), vy = .5 + 1.5 * R(), s = (.06 + .026 * R()) * clamp(dt / .12) * (1 - prog(dt, .45, .7));
     _d.position.set(CX + vx * dt, portY + vy * dt - 9 * dt * dt + .02, vz * dt); _d.scale.set(s, s * 1.2, s); _d.updateMatrix(); spray.setMatrixAt(i, _d.matrix); }
   spray.instanceMatrix.needsUpdate = true;
 }
@@ -273,7 +273,7 @@ function poseE(t) {   // the payoff: the plug clicks into the port, the screen t
   phone.position.set(0, 0, 0); phone.rotation.set(-Math.PI / 2, 0, .04);
   setBeads(t, 1, 0);
   wall.position.set(0, 3, -18); floor.visible = false;   // ink behind the macro: a glancing floor reads as a pale wash
-  setAir(t, .45 * (1 - prog(t, PLUG(), TILT1())), .7, -.4, .35, 1, -.5);
+  setAir(t, .45 * (1 - prog(t, PLUG(), PLUG() + 1.2)), .7, -.4, .35, 1, -.5);
   const pin = eout(prog(t, PLUG0(), PLUG())); plug.visible = true; plug.position.set(0, 0, PH / 2 + lerp(1.3, .02, pin) - .006 * Math.exp(-Math.max(0, t - PLUG()) * 20) * (t > PLUG() ? 1 : 0));
 }
 
@@ -282,13 +282,14 @@ function shotCam(t, sh) {
   const u = prog(t, B[sh], B[sh + 1]), k = G(u);
   if (sh === 0) return { pos: V(lerp(-1.3, -.5, k), lerp(-1.2, -1.5, k), lerp(13.2, 11.6, k)), look: V(.05, lerp(1.95, 2.0, k), 0), fov: 30 };
   if (sh === 1) { const pz = PH / 2; return { pos: V(lerp(.42, .2, k), lerp(.2, .16, k), pz + lerp(1.42, 1.2, k)), look: V(lerp(.08, .03, k), lerp(.052, .045, k), pz), fov: 30, ap: .006, focus: V(0, 0, pz) }; }
-  if (sh === 2) return { pos: V(lerp(-3.4, -2.6, k), lerp(-.4, -.7, k), lerp(20.5, 19.2, k)), look: V(lerp(-.1, 0, k), lerp(-1.15, -1.25, k), 0), fov: 30 };
+  if (sh === 2) return { pos: V(lerp(-2.4, -1.8, k), lerp(-1.25, -1.45, k), lerp(14.0, 13.2, k)), look: V(lerp(-.17, -.1, k), lerp(-2.05, -2.12, k), 0), fov: 30 };
   if (sh === 3) { const kk = G(prog(t, B[3], B[4]), .45);
     return { pos: V(lerp(3.4, 2.7, kk), lerp(5.0, 4.6, kk), lerp(11.2, 10.3, kk)), look: V(lerp(.1, .05, kk), lerp(1.15, 1.05, kk), lerp(2.3, 2.45, kk)), fov: 30 }; }
-  const pz = PH / 2, km = G(prog(t, B[4], TILT0())), kt = ease(prog(t, TILT0(), TILT1())), kh = prog(t, TILT1(), TOTAL);
+  const pz = PH / 2;
+  if (sh === 5) { const kh = G(prog(t, B[5], TOTAL), .4); return { pos: V(lerp(.25, 0, kh), lerp(10.1, 9.5, kh), lerp(.75, .5, kh)), look: V(0, 0, lerp(-.55, -.62, kh)), fov: 30 }; }
+  const km = G(prog(t, B[4], B[5] + .4));
   const mac = { pos: V(lerp(2.75, 2.45, km), lerp(.78, .7, km), pz + lerp(1.05, .95, km)), look: V(lerp(.25, .3, km), lerp(.06, .08, km), pz + .22) };
-  const top = { pos: V(0, lerp(9.7, 9.4, kh), lerp(.55, .45, kh)), look: V(0, 0, -.62) };
-  return { pos: mac.pos.clone().lerp(top.pos, kt), look: mac.look.clone().lerp(top.look, kt), fov: 30 };
+  return { pos: mac.pos, look: mac.look, fov: 30 };
 }
 const SHAKES = () => [[T_NO, .07], [TAP1(), .07], [TAP2(), .07], [PLUG(), .015]];
 const pushTarget = (k) => k === 1 ? V(0, -PH / 2 * Math.cos(.32), PH / 2 * Math.sin(.32) + .2) : k === 4 ? V(0, 0, PH / 2) : V(0, 0, 0);
@@ -309,9 +310,9 @@ function pose(cm, c) { cm.fov = c.fov; cm.updateProjectionMatrix(); cm.position.
 function apply(t, sh = shotAt(t), mod = null) {
   const c = camAt(t, sh, mod);
   scene.fog = sh === 1 ? BFOG : FOG;
-  keyL.intensity = sh === 1 ? 1.3 : sh === 2 ? 1.6 : sh === 4 ? 1.5 : 2.6; rimL.intensity = sh === 4 ? 2.0 : sh === 3 ? 2.4 : 3.0; rim2L.intensity = sh === 2 ? 2.0 : sh === 4 ? .5 : 1.5;
-  M.wall.color.setScalar(sh === 1 ? .4 : sh === 4 ? .3 : sh === 3 ? .7 : 1); M.floor.envMapIntensity = sh === 4 ? .15 : 1; M.floor.clearcoat = sh === 4 ? 0 : .7; M.floor.roughness = sh === 4 ? .6 : .22;   // the macro's wall darker; D and E 30 % dimmer than the hook
-  if (sh === 0) poseA(t); if (sh === 1) poseB(t); if (sh === 2) poseC(t); if (sh === 3) poseD(t); if (sh === 4) poseE(t);
+  keyL.intensity = sh === 1 ? 1.3 : sh === 2 ? 1.6 : sh >= 4 ? 1.5 : 2.6; rimL.intensity = sh >= 4 ? 2.0 : sh === 3 ? 2.4 : 3.0; rim2L.intensity = sh === 2 ? 2.0 : sh >= 4 ? .5 : 1.5;
+  M.wall.color.setScalar(sh === 1 ? .4 : sh >= 4 ? .3 : sh === 3 ? .7 : 1); M.floor.envMapIntensity = sh >= 4 ? .15 : 1; M.floor.clearcoat = sh >= 4 ? 0 : .7; M.floor.roughness = sh >= 4 ? .6 : .22;   // the macro's wall darker; D and E 30 % dimmer than the hook
+  if (sh === 0) poseA(t); if (sh === 1) poseB(t); if (sh === 2) poseC(t); if (sh === 3) poseD(t); if (sh >= 4) poseE(t);
   wall.lookAt(c.pos);
   scene.updateMatrixWorld(true);
   pose(cam, c);
@@ -352,8 +353,8 @@ function typeLayer(t) {
     else { big('NO RICE', 'slam', REDC, t, T_NO, wEnd(1), { size: 200, y: 520, fade: .12, glow: 'rgba(255,74,74,.5)' }); }
   }
   if (sh === 1) quoteCard(t);
-  if (sh === 2) { big('TAP', 'slam', WHITE, t, TAP1() - .1, wEnd(3), { size: 180, y: 470, x: 255, fade: .2 });
-    big('TAP', 'slam', WHITE, t, TAP2() - .1, wEnd(3), { size: 180, y: 660, x: 255, fade: .2 }); }
+  if (sh === 2) { big('TAP', 'slam', WHITE, t, TAP1() - .1, wEnd(3), { size: 140, y: 470, x: 215, fade: .2 });
+    big('TAP', 'slam', WHITE, t, TAP2() - .1, wEnd(3), { size: 140, y: 620, x: 215, fade: .2 }); }
   if (sh === 3) waitRing(t);
 }
 
@@ -402,7 +403,7 @@ function refs(cHere, cThere) {
   pose(cam2, cHere); const up = new THREE.Vector3().setFromMatrixColumn(cam2.matrixWorld, 1), P1 = cHere.look.clone(), P2 = P1.clone().add(up.multiplyScalar(cHere.pos.distanceTo(cHere.look) * .2));
   const a = [...scr2(P1.clone()), ...scr2(P2.clone())]; pose(cam2, cThere); return [a, [...scr2(P1.clone()), ...scr2(P2.clone())]];
 }
-const busy = (t, sh) => (sh === 0 && t < GUST1 + .5) || (sh === 4 && t > TILT0() - .05 && t < TILT1() + .05) || (sh === 2 && (Math.abs(t - TAP1()) < .35 || Math.abs(t - TAP2()) < .35));
+const busy = (t, sh) => (sh === 0 && t < GUST1 + .5) || (sh === 2 && (Math.abs(t - TAP1()) < .35 || Math.abs(t - TAP2()) < .35));
 function accumulate(ctx, t, sh, side, k) {
   const modAt = (ts) => side ? cutMod(ts, k, side) : null, at = (ts) => camAt(ts, sh, modAt(ts));
   const [a0, b0] = refs(at(t - SHUT / 2), at(t + SHUT / 2)), la = Math.hypot(a0[2] - a0[0], a0[3] - a0[1]) || 1;
@@ -432,7 +433,7 @@ window.render = (t) => {
   o.globalAlpha = 1; apply(t, shotAt(t), cu ? cutMod(t, cu.k, t >= B[cu.k] ? 'in' : 'out') : null); subjectBox();
   fgRice(t); post(); typeLayer(t); captions(t);
 };
-window.TRANSITIONS = [[+(TILT0() - .05).toFixed(2), +(TILT1() + .1).toFixed(2), 'camera'], ...[1, 2, 3, 4].map((k) => { const d = KIT.DUR[CUTS[k].kind]; return [+(B[k] - d / 2 - .1).toFixed(2), +(B[k] + d / 2 + .15).toFixed(2), 'camera']; }), ...SHAKES().map(([t0]) => [+(t0 - .1).toFixed(2), +(t0 + .5).toFixed(2), 'jolt'])];
+window.TRANSITIONS = [...[1, 2, 3, 4, 5].map((k) => { const d = KIT.DUR[CUTS[k].kind]; return [+(B[k] - d / 2 - .1).toFixed(2), +(B[k] + d / 2 + .15).toFixed(2), 'camera']; }), ...SHAKES().map(([t0]) => [+(t0 - .1).toFixed(2), +(t0 + .5).toFixed(2), 'jolt'])];
 window.HOLDS = [[+(TOTAL - 1.2).toFixed(2), +TOTAL.toFixed(2)]];
 window.seek = window.render;
 window.DUR = TOTAL;
