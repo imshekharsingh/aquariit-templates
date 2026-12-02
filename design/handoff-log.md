@@ -1852,3 +1852,7 @@ Format (at most 6 lines):
 - Done: the first two Showreel dispatches stopped at the review gate (no render spent): the review file lacked the numbered Mandatory Gate items 1-18 and the PREFLIGHT-ALL line. Added the items and a PREMIUM line, ran preflight-all (PASS), made the reel 18 s at natural speed 1.0 (the 1 Dec LENGTH limit of scripts/preflight-all.mjs is still 18 s although the owner bar of 2 Dec allows 20 s), moved the huge word inside the banner's edge (it crossed the banner border), more room between label and field, two TEXT CLEAR waivers for the tap rings and the cut zoomed page (the bug itself).
 - Lesson: read the review gate's item list (scripts/review-gate.mjs) before writing a review file; a dispatch that stops there costs minutes, not a render.
 - Left: Draft run on the 18 s version, one render, Output QA, the reviewer.
+## 2026-12-02 · claude/web-inputzoom-speed · Web showreel-57-inputzoom: voice at 1.03 so the 18 s reel keeps its 0.8 s tail
+- Done: the fourth Draft run (18 s, natural speed 1.0) failed ENDING only: the voice ended 17.5 s, 0.5 s before the end, 0.8 s is needed; the LENGTH limit of preflight-all is 18 s, so the voice runs at 1.03 (sentence 1 about 4.4 words/s, under 4.5) instead of the reel growing.
+- Lesson: when the voice and the cap leave no tail, a 3% faster voice is cheaper than a tooling change.
+- Left: Draft run on the new speed, one render, Output QA, the reviewer.
