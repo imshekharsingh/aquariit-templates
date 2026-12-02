@@ -1772,3 +1772,7 @@ Format (at most 6 lines):
 - Done: reviewer READY on render 2 (merged in #2008), item 13 PASS; hidden and hold removed, postOn 2026-12-02, postAt 14:00.
 - Lesson: upgrades for the next Turns Out reel are in the review file (a 130 px+ number, one last move after 13.6 s, the title changing on "Turns out").
 - Left: the 14:00 post and its check.
+## 2026-12-02 · claude/tech-wet-phone-v2 · Tech rebuild showreel-tech-wet-phone (wet iPhone, skip the rice) after the owner rejected v1
+- Done: v1 (showreel-tech-wet-rice) studied against its stills and the gold reel; the "why v1 failed / what top tech creators do" note and 3 reference patterns written in the direction card; a new scene from the gold starter (techkit/scenes/wet-phone.html): one real-looking phone large in every shot, its lock-screen alert, a USB-C port macro with a lodged grain, Apple's sentence as a card, two taps on a palm, a 30-to-0 counter and the plug; config, captions entry (hidden, held), review file; Apple's page re-read.
+- Lesson: v1's checks passed because they measure text and timing, not scale or material; judge the stills first on "how much of the frame is the object and does it look like a real one".
+- Left: the outside look gate (stills vs gold and v1), then one render, Output QA, the full reviewer; not posted unless READY by 13:30 IST.
