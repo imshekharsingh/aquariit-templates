@@ -40,4 +40,4 @@ References used (design/references.md): R-ref 27 Nov 2026: focus (one subject li
 v3 (outside stills check REDO, 2 Dec): the caliper is a short bracket left of the text, inside the ring; the 16 PX code is 43 px, centred below the word on an opaque card; the payoff card is opaque, aligned to the page edges with an even lime green border, the whole address in the box; the caption key word is lime green only after the fix.
 
 PREMIUM: animation 7.5/10 (builder, on the stills: t 0.3-1.5 the zoom jump with its ring, t 3.9 the macro close-up with the caliper bracket, t 8 the ruler slide, t 10.9 the typed line, t 13.5 the tapped page that stays still), cleanliness 8/10 (nothing cut, no text over text, the page and the card line up), premium 7.5/10 (one huge word a beat, lime on a teal-black ground, the page itself is the hero; the outside reviewer scores it next)
-PREFLIGHT-ALL: PASS 027136b1 (showreel-57-inputzoom, 18 s)
+PREFLIGHT-ALL: PASS 83c02bf7 (showreel-57-inputzoom, 17 s)
