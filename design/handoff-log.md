@@ -1788,3 +1788,7 @@ Format (at most 6 lines):
 - Done: re-check 3 on frames captured from the builder's head (c6abaa2): 30 MIN held 12.2-12.9 s with a full ring, exit inside the dissolve; the last open item from re-check 2 is fixed. LOOK GATE: YES and STILLS CHECK: APPROVED written in the direction card; nothing in the scene was changed.
 - Lesson: three rounds were needed because each sheet was a handful of single frames; for the gate, capture every 0.1-0.2 s across each key word and each transition from the branch head.
 - Left: the builder's one render, Output QA, then the full reviewer (sound, pacing, beads and port grain noted).
+## 2026-12-02 · claude/tech-research-2dec · Tech rebuild 2 (after wet-phone was dropped): topic research sources
+- Done: about 10 candidate facts for a "news that hits your wallet" tech reel listed in scripts/showreel/research/tech-2dec-sources.json, fetched by the Sources workflow because the session network blocks counterpointresearch.com, idc.com and digitimes.com.
+- Lesson: the Sources workflow takes any JSON with a "sources" list, so research facts can be checked before a reel config exists.
+- Left: pick + storyline to the owner chat; build only after GO.
