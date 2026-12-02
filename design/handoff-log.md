@@ -1734,3 +1734,7 @@ Format (at most 6 lines):
 - Done: the 9 direction-card lines judged against the sheet and 16 fresh frames at phone size (scripts/showreel/stills.mjs re-run: text fit, safe zone, overlap, band, hook, flow all ok; no page errors). BEFORE (stamp, red 6) against AFTER (readable, aqua 16) is clear at frame 0 with the sound off; counters 132 px; code card readable; not gold's hero. Verdict line written in review/web/showreel-56-viewport.direction.md. Nothing in the scene was changed.
 - Lesson: the evenly spaced sheet misses the hand-over between two top pictures; seek 3-4 frames around each declared transition (here 5.6-6.8 s showed the code card empty for about 0.5 s).
 - Left: the builder's PREFLIGHT-ALL, one render, Output QA, the reviewer session; two non-blocking notes are in the verdict line (empty code card near 6.0 s; the aqua "so tiny?").
+## 2026-12-02 · claude/critic-3d-kit-v7 · Reviewer, 3D kit v7 render 9 on the real MP4: NOT READY, frozen as the kit
+- Done: fetched study/showreel-tech-gold3d-v7-r9-preview.mp4 through the reel host (works again), judged a 2 fps phone-size sheet, 7 full frames and a 30 fps strip over the 12.33 s FLICKER moment. Verdict CRITIC: NOT READY, not STABLE (PREMIUM 7.0 / 6.5 / 7.0); FLICKER waived (smooth dissolve). v7 frozen as the kit; projects.json 3d-kit-v7 marked done.
+- Lesson: a dissolve between very different framings reads as two pictures at once on phone (step pills stacked at 12.3 s); cut on motion instead.
+- Left: nothing on v7; tech reels in the 3D look take the parts listed in the review file.

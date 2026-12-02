@@ -5,21 +5,11 @@
       "id": "3d-kit-v7",
       "name": "3D kit v7: the last sample",
       "account": "other",
-      "stage": "critic",
-      "line": "Render 9 (the last) is done: every check passes except one flicker moment at 12.3 s (a small jump at the cut to the hub). The cuts are now smooth dissolves, the new-tool shot shows the cable plugging in, the captions sit in the top band. The actions a second on the real video are 2.05 (goal 2.5, render 8 had 2.53). A reviewer is judging whether to freeze v7 as the kit.",
-      "pct": 99,
-      "updatedAt": "2026-11-29T20:35:00Z",
+      "stage": "done",
+      "line": "Reviewer on the real video: render 9 is not ready and not stable (scores 7.0, 6.5, 7.0; the shot changes show two pictures at once and the ending is blurred), so v7 is frozen as the kit at render 9 and tech reels build from its parts. No more v7 renders.",
+      "pct": 100,
+      "updatedAt": "2026-12-02T00:34:00Z",
       "history": [
-        {
-          "at": "2026-11-26T13:12:00Z",
-          "stage": "stills",
-          "line": "The v7 scene is built to the critic's faults and the owner's notes; one stills sheet."
-        },
-        {
-          "at": "2026-11-26T13:12:00Z",
-          "stage": "critic",
-          "line": "The plan and one stills sheet are ready. Main account's critic checks them before any render."
-        },
         {
           "at": "2026-11-26T16:18:00Z",
           "stage": "building",
@@ -114,6 +104,11 @@
           "at": "2026-11-29T20:35:00Z",
           "stage": "critic",
           "line": "Render 9 (the last) is done: every check passes except one flicker moment at 12.3 s (a small jump at the cut to the hub). The cuts are now smooth dissolves, the new-tool shot shows the cable plugging in, the captions sit in the top band. The actions a second on the real video are 2.05 (goal 2.5, render 8 had 2.53). A reviewer is judging whether to freeze v7 as the kit."
+        },
+        {
+          "at": "2026-12-02T00:34:00Z",
+          "stage": "done",
+          "line": "Reviewer on the real video: render 9 is not ready and not stable (scores 7.0, 6.5, 7.0; the shot changes show two pictures at once and the ending is blurred), so v7 is frozen as the kit at render 9 and tech reels build from its parts. No more v7 renders."
         }
       ],
       "steps": [
@@ -139,18 +134,22 @@
         },
         {
           "name": "Critic",
-          "state": "next"
+          "state": "done"
         },
         {
           "name": "Kit final",
-          "state": "next"
+          "state": "done"
         },
         {
           "name": "Done",
-          "state": "next"
+          "state": "done"
         }
       ],
-      "next": null
+      "next": {
+        "who": "owner",
+        "action": "nothing needed: v7 is frozen as the kit",
+        "eta": null
+      }
     },
     {
       "id": "3d-kit-v6",
