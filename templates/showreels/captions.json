@@ -3751,7 +3751,7 @@
  },
  "showreel-tech-wet-phone": {
   "channel": "tech",
-  "postOn": "2026-12-02",
+  "postOn": "2026-12-04",
   "postAt": "14:00",
   "format": "quickmyth",
   "device": "phone",
@@ -3796,7 +3796,7 @@
    "R-ref 28 Nov: 15"
   ],
   "hidden": true,
-  "hold": "Rebuild of showreel-tech-wet-rice after the owner rejected v1 (2 Dec 2026). Held until the look gate says YES, Output QA passes and the reviewer writes READY; not posted unless READY by 13:30 IST."
+  "hold": "Not READY by 13:30 IST on 2 Dec (render 1 failed Output QA FLICKER only); moved to the next tech slot, Fri 4 Dec 14:00 IST. Held and hidden until the fix render passes Output QA and the reviewer writes READY."
  },
  "showreel-56-viewport": {
   "postOn": "2026-12-02",
