@@ -654,7 +654,7 @@ var KM = (function(){
     KM.sfx($('card'), A.sm - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('rl'), 'tree', 'the ruler ticks'); KM.mark($('cd'), 'tree', 'the typing ticks'); KM.mark($('sw'), 'self', 'a light sweep, quiet');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 }); KM.sfx($('card'), A.cardIn, 'enter', { size: 'medium', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .015); if (c.g) c.g = +(c.g * .9).toFixed(3); }); if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .4;   // hits at most 6 dB over the bed (owner lab (d)): cues 10% softer, the bed 2.5 dB louder   // every cue 15 ms before its frame (reviewer, 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .015); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .4; window.CUES.mix = Object.assign({}, window.CUES.mix, { fx_db: -20 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the effects level 3 dB under the default (sound.py detail bus), the bed 2.5 dB louder   // every cue 15 ms before its frame (reviewer, 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   var CL = ['input {', ' font-size: 16px;', '}'], CLEN = CL.join('\n').length;

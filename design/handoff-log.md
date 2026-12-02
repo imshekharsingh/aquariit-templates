@@ -1883,3 +1883,7 @@ Format (at most 6 lines):
 ## 2026-12-02 · claude/web-inputzoom-fix3 · Web showreel-57-inputzoom: N14 (hits over the bed) failed the second Draft run
 - Done: the second Draft run (all reviewer fixes) passed PACE, ENDING, EDGES, SPREAD and HUE (105 deg) and failed only the new N14 check from PR 2087 (hits +7.1 dB over the bed, at most 6.5): cues 10% softer, the music bed gain .3 to .4 (also nearer its 8-14 dB under the voice).
 - Left: Draft run, render 2, Output QA, the fresh reviewer.
+## 2026-12-02 · claude/web-inputzoom-fix4 · Web showreel-57-inputzoom: N14 needs the effects level, not the cue gains
+- Done: cue gains do not set the hit level (sound.py levels the detail bus against the voice, window.CUES.mix.fx_db, default -17): the 10% softer cues moved N14 only 0.4 dB (+7.1 to +6.7, rule 6.5) and removed the high ticks (0.00 a second); cue gains back, fx_db -20 and the bed .4 set in the scene.
+- Lesson: set the hit level through mix.fx_db.
+- Left: Draft run, render 2, Output QA, the fresh reviewer.
