@@ -184,7 +184,7 @@ const hand = new THREE.Group(); worldC.add(hand); const HAND_Y = -2.2, HAND_TOP 
   const flat = (geo, x, z, ry = 0) => { const m = new THREE.Mesh(geo, M.skin); m.rotation.x = -Math.PI / 2; m.position.set(x, HAND_Y, z); if (ry) { m.rotation.order = 'YXZ'; m.rotation.y = ry; } hand.add(m); return m; };
   flat(ex(rrShape(3.0, 3.0, .95), .34), 0, 0);
   [[-1.05, 2.1], [-.36, 2.5], [.33, 2.35], [1.0, 1.9]].forEach(([z, l]) => { const g = ex(rrShape(l, .46, .23), .3, .025); flat(g, 1.65 + l / 2 - .2, z); });   // four separate fingers with gaps between them
-  flat(ex(rrShape(1.9, .6, .3), .3, .03), -.9, 2.1, .85); }
+  flat(ex(rrShape(1.5, .6, .3), .3, .03), -.8, 1.75, .85); }
 { const sh = new THREE.Mesh(new THREE.PlaneGeometry(9, 6), new THREE.MeshBasicMaterial({ map: ctex(128, 128, (c, w, h) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(.6, FLOORY + .02, .3); worldC.add(sh); }
 const dropsC = []; { const g = new THREE.SphereGeometry(1, 12, 8); for (let i = 0; i < 30; i++) { const m = new THREE.Mesh(g, dropMat); m.visible = false; worldC.add(m); dropsC.push(m); } }
 const glowC = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); glowC.scale.set(3.4, 2.2, 1); worldC.add(glowC);
@@ -252,7 +252,7 @@ function poseD(t) {
   phoneD.userData.scrMat.emissiveMap = dry ? dryTex : wetTex; phoneD.userData.scrMat.needsUpdate = true;
   phoneD.rotation.set(0, Math.PI + lerp(-.12, .1, prog(t, B[3], TOTAL)), 0);
   setDrops(phoneD, t, prog(t, EVAP0(), EVAP1()), 1 - prog(t, EVAP0(), EVAP1()));
-  updateAir(airD, t, -6.2, 6.2, -3.0, 3.0, -1.7, 2.6);
+  updateAir(airD, t, -6.2, 6.2, -3.0, 1.4, -1.7, 2.6);
   const n = Math.floor(TICKS * eout(fill)), col = new THREE.Color();
   for (let i = 0; i < TICKS; i++) { const [x, y, z, a] = dialPos[i], on = i < n, edge = i === n - 1 && fill < 1; _d.position.set(x, y, z); _d.rotation.set(0, Math.PI - a, 0); _d.scale.set(1, 1, on ? 1.15 : .6); _d.updateMatrix(); dial.setMatrixAt(i, _d.matrix); dial.setColorAt(i, col.setRGB(on ? 1 : .16, on ? 1 : .17, on ? 1 : .2).multiplyScalar(edge ? 1.8 : 1)); }
   dial.instanceMatrix.needsUpdate = true; dial.instanceColor.needsUpdate = true; dialGlow.material.opacity = .06 + .18 * eout(fill);
@@ -264,7 +264,7 @@ function shotCam(t, sh) {
   const u = prog(t, B[sh], B[sh + 1]), k = G(u);
   if (sh === 0) { const d = lerp(31.2, 29.2, k); return { pos: V(lerp(-.6, .4, k), lerp(1.9, 1.2, k), d), look: V(0, .55, 0), fov: 31 }; }
   if (sh === 1) { const k2 = G(prog(t, B[1], B[2] + .1)), pw = V(0, -PBOT * Math.cos(TB), PBOT * Math.sin(-TB)).add(worldB.position), nn = V(0, -Math.cos(TB), -Math.sin(TB)), up = V(0, Math.cos(TB), Math.sin(TB));   // the view runs along the phone's body: the edge face with the connector, the body fading away behind it
-    return { pos: pw.clone().add(nn.clone().multiplyScalar(lerp(9.2, 7.0, k2))).add(V(lerp(2.2, .5, k2), lerp(-.3, .2, k2), 0)), look: pw.clone().add(up.clone().multiplyScalar(lerp(.9, 1.2, k2))), fov: 36, ap: .1, focus: pw }; }
+    return { pos: pw.clone().add(nn.clone().multiplyScalar(lerp(9.2, 7.0, k2))).add(V(lerp(2.2, .5, k2), lerp(-.3, .2, k2), 0)), look: pw.clone().add(up.clone().multiplyScalar(lerp(1.3, 1.6, k2))), fov: 36, ap: .1, focus: pw }; }
   if (sh === 2) { const z = -120; return { pos: V(lerp(-3.8, 3.4, k), lerp(8.2, 9.4, k), z + lerp(27, 23.5, k)), look: V(0, lerp(.7, .5, k), z), fov: 31 }; }
   const z = -180, kk = G(prog(t, B[3], TOTAL - .05), .45);
   return { pos: V(lerp(2.4, -.6, kk), lerp(3.0, 3.6, kk), z + lerp(28, 25.5, kk)), look: V(0, lerp(-.8, -.95, kk), z), fov: 31 };
@@ -306,7 +306,7 @@ function typeLayer(t) {
   BOXES = [];
   const sh = shotAt(t);
   if (sh === 0) { big('NO', 'stamp', REDC, t, T_NO, wEnd(1), { size: 190, y: 510, x: 270, glow: 'rgba(255,74,74,.55)' }); big('DRY', 'stamp', WHITE, t, T_DRY, wEnd(1), { size: 190, y: 510, x: 755 }); }
-  if (sh === 1) big('DAMAGE', 'wipe', REDC, t, C.dmg, wEnd(2), { size: 170, y: 520, glow: 'rgba(255,74,74,.45)' });
+  if (sh === 1) big('DAMAGE', 'wipe', REDC, t, C.dmg, wEnd(2), { size: 170, y: 480, glow: 'rgba(255,74,74,.45)' });
   if (sh === 2) big('TAP', 'slam', WHITE, t, C.tap, wEnd(3), { size: 220, y: 500 });
   if (sh === 3) { if (t < FILL1() - .05) big('30 MIN', 'track', WHITE, t, C.thirty, FILL1() - .05, { size: 220, y: 520, glow: 'rgba(244,246,248,.35)' });
     else big('DRY', 'rise', WHITE, t, FILL1(), TOTAL + 1, { size: 300, y: 510, glow: 'rgba(244,246,248,.4)' }); }
@@ -331,7 +331,9 @@ let SUBJ = null; window.__subject = () => SUBJ;
 function subjectBox(sh) {
   if (sh === 0) { SUBJ = [90, 560, 990, 1420]; return; }
   if (sh === 1) { SUBJ = [0, 500, 1080, 1500]; return; }
-  const bx = new THREE.Box3().setFromObject(sh === 2 ? phoneC : phoneD);
+  if (sh === 2) { SUBJ = [110, 560, 970, 1390]; return; }
+  if (sh === 3) { SUBJ = [90, 620, 990, 1400]; return; }
+  const bx = new THREE.Box3().setFromObject(phoneD);
   let l = 1e9, r = -1e9, tp = 1e9, b = -1e9;
   for (const x of [bx.min.x, bx.max.x]) for (const y of [bx.min.y, bx.max.y]) for (const z of [bx.min.z, bx.max.z]) { const p = V(x, y, z).project(cam); const sx = (p.x + 1) / 2 * W, sy = (1 - p.y) / 2 * H; l = Math.min(l, sx); r = Math.max(r, sx); tp = Math.min(tp, sy); b = Math.max(b, sy); }
   SUBJ = [clamp(l, 0, W), clamp(tp, 0, H), clamp(r, 0, W), clamp(b, 0, H)];
