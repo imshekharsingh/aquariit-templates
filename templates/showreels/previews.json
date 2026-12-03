@@ -1,7 +1,18 @@
 {
  "note": "Only items that need you are here. Listen or look, then tap Like or Reject: the preview leaves this list and Claude reads your answer. Everything else is in the Studio log below.",
  "items": [
- {
+  {
+   "name": "showreel-pv-web-playsinline-r1",
+   "channel": "web",
+   "title": "Video jumps to full screen, render 1 (preview, not postable yet)",
+   "about": "Render 1 of the 3 Dec web reel: tapping play throws the video full screen and the page vanishes, then one word (playsinline) lets it play in its card with the page staying. Output quality check passed; the reviewer is looking at it now. It is not postable until the reviewer says ready.",
+   "techniques": "",
+   "src": "/reels/study/showreel-58-playsinline-r1.mp4",
+   "added": "2026-12-03",
+   "needsOwner": false,
+   "ask": "Nothing to check yet: watch it if you like (not postable until the reviewer says ready)."
+  },
+  {
    "name": "showreel-pv-web-inputzoom-r3",
    "channel": "web",
    "title": "iPhone zoom, render 3 (preview only, not postable)",
