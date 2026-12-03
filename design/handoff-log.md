@@ -1922,3 +1922,17 @@ Format (at most 6 lines):
 - Done: new web reel from gold: a feed page with a video card; every tap on play throws the video full screen (TAKEOVERS counted red) against the same tap after playsinline playing in the card with the page staying; violet fix on neutral black, violet-magenta video frame (HUE and DEMO pass); every cue 120 ms before its frame and ticks 1.6x (2 Dec owner line); hidden until the reviewer's READY.
 - Lesson: a code-drawn video frame in warm browns failed DEMO (grey) and HUE (too close to the red bug and glide's 25); the frame decides the demo hue, not the accent.
 - Left: Draft run, render 1, Output QA, the fresh reviewer.
+
+## 2026-12-03 · claude/critic-58 · Web showreel-58-playsinline: reviewer verdict NOT READY
+- Done: judged render 1 on the real MP4 (frames, first second, glide, last 3.5 s); owner bar 1-20, A7, PREMIUM 7.5 / 6.5 / 7; verdict and EXACT FIX in review/web/showreel-58-playsinline.md.
+- Lesson: a pan inside a clipped card must stay within the scale slack (pan px <= (scale-1) x (1-origin) x width); neither the stills check nor the draft caught a strip that only grows late in the reel.
+- Left: the builder applies fixes 1-2 (art pan, say.json "playsinline"), re-runs Draft, render 2, a fresh reviewer.
+## 2026-12-03 · claude/web-playsinline · Web showreel-58-playsinline: render 1 NOT READY, render 2 fixes ready, stopped at the cost cap
+- Done: render 1 (Output QA PASS, N14 -43 ms, N7 0.33 s) in the app as a Tests card; reviewer NOT READY (dark strip from 15 s: the pan ran out of room; "playsinline" heard as "place in line"). Fixed: pan origin at the LEFT edge (the reviewer's right-edge advice pulls the edge in), say.json entry for playsinline, hook red line in Bebas Neue 92 px; Draft run 47009921390 PASS 521a0168.
+- Lesson: the full pre-render check on the fixed scene fails OQA VARIETY 11 of 18 frames (61%, limit 60%): the after-fix beat is one page and one card for 6 s; add a visible change there (e.g. PAGE STAYS as a big top-zone word, or a camera push on the video) before render 2. The draft needs a rerun after any scene change.
+- Left: the owner's yes and a raised cap (about $3 more) for render 2 and a fresh reviewer; spend so far about $14 (builder $11.2, reviewer $1.5, stills checks $0.9).
+## 2026-12-03 · claude/web-playsinline · Web showreel-58-playsinline: render 2 fails N7, stopped over the cost cap
+- Done: render 2 (strip fixed with the pan origin at the left edge, say.json playsinline, hook red line in Bebas Neue 184 px, PAGE STAYS top-zone word for the last 4 s; shot variety 61% fixed): Output QA PASS, N14 -5 ms PASS, LAB keyword 164 px, but OWNERCHECK N7 FAIL on the final MP4: median move 0.50 s (draft 0.33 s; render 1 0.33 s). No reviewer run (any Output QA FAIL = NOT READY).
+- Lesson: N7 on the 60 fps final can differ from the 30 fps draft by 0.17 s; the likely causes are the 6 s continuous pan of the playing video and the new PAGE STAYS pop/fade moves counted as long moves; read the LAB moves list in the render log (lab-full.txt) before changing anything.
+- Left: the owner's yes and a new cap for render 3 (this session's real cost was $20.25 at 04:40 UTC, over the $18 cap; reviewer 1 $1.5, stills checks $0.9); the reel stays hidden.
+

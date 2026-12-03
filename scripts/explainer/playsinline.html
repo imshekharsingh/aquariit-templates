@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
 <title>Why does your video jump to full screen?</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* @webin20sec Nº 58, "Why does your video jump to full screen?" (from the gold reel Nº 46; rules-web.md rule 19). The black look, violet accent. Top zone: the hook,
    then the tag with its missing word and the red word FULLSCREEN, then the code card. Band: subtitles. Hero: a feed page with a video card;
@@ -43,16 +43,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
-#wide{left:34px;top:132px;width:472px;height:156px;opacity:0}
+#wide{left:34px;top:138px;width:446px;height:152px;opacity:0}
 #ww{position:absolute;left:0;top:6px;font:400 56px/1.1 var(--t);letter-spacing:-.02em;white-space:nowrap}
 #wb{position:absolute;left:0;top:86px;height:8px;border-radius:4px;background:#6b665d}
 #wx{position:absolute;top:86px;height:8px;border-radius:0 4px 4px 0;background:var(--red)}
 #wt{position:absolute;top:78px;width:2px;height:24px;background:var(--paper);opacity:.7}
-#ws{position:absolute;left:0;top:112px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+
 #wl{position:absolute;top:104px;font:800 34px/1 var(--f);font-style:normal;letter-spacing:-.04em;color:var(--red);white-space:nowrap;transform-origin:0 60%;opacity:0}
 #code{left:30px;top:124px;width:450px;height:164px;border-radius:20px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
 #cd{position:absolute;left:22px;top:13px;font:500 19px/1.42 var(--m);white-space:pre;color:var(--paper)}
-#cd b{font-weight:500;color:var(--acc);border-radius:4px}#cd .dim{color:var(--dim)}
+#cd2{position:absolute;left:22px;top:99px;font:700 34px/1.1 var(--m);white-space:pre;color:var(--acc)}#cd2 b{font-weight:700;color:var(--acc);border-radius:6px}#cd b{font-weight:500;color:var(--acc);border-radius:4px}#cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:3px;height:21px;margin-left:2px;vertical-align:-4px;background:var(--acc)}
 #lead{left:0;top:0;width:540px;height:960px;overflow:visible}
 #lead line{stroke:var(--acc);stroke-width:2.5;stroke-linecap:round}
@@ -72,12 +72,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #msr{position:absolute;left:-2000px;top:0;white-space:nowrap;font-family:var(--t);visibility:hidden}
 
 .bar{position:absolute;left:20px;top:8px;width:444px;height:32px}
-.bar b{position:absolute;left:0;top:3px;font:800 22px/26px var(--f);letter-spacing:-.04em}
-.bar small{position:absolute;left:74px;top:12px;font:500 12px/1 var(--m);letter-spacing:.14em;color:var(--dim)}
+.bar b{position:absolute;left:0;top:1px;font:800 28px/30px var(--f);letter-spacing:-.04em}
+.bar small{position:absolute;left:96px;top:12px;font:500 14px/1 var(--m);letter-spacing:.14em;color:var(--dim)}
 .av{position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#b78bff,#6a3fc0)}
 .vc{position:absolute;left:20px;top:46px;width:444px;height:130px;border-radius:18px;overflow:hidden;background:#1d0840;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .art{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
-.art svg{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:70% 40%}
+.art svg{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0% 40%}
 .pb{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(8,6,5,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.88)}
 .pb i{position:absolute;left:21px;top:15px;width:0;height:0;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .pb u{position:absolute;top:16px;width:6px;height:20px;border-radius:2px;background:#fff;opacity:0}
@@ -85,17 +85,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .pl{position:absolute;left:10px;top:10px;font:500 12px/1 var(--m);letter-spacing:.12em;background:var(--acc);color:var(--on);padding:6px 9px;border-radius:7px;opacity:0}
 .prog{position:absolute;left:0;bottom:0;width:100%;height:4px;background:rgba(255,255,255,.2)}
 .prog i{display:block;height:100%;width:0;background:var(--acc)}
-.cp{position:absolute;left:20px;top:186px;font:700 18px/1 var(--f);letter-spacing:-.03em;color:var(--paper);white-space:nowrap}
+.cp{position:absolute;left:20px;top:186px;font:700 26px/1 var(--f);letter-spacing:-.03em;color:var(--paper);white-space:nowrap}
 .mt{position:absolute;left:20px;top:208px;font:500 12px/1 var(--m);letter-spacing:.12em;color:var(--dim);white-space:nowrap}
 #fs{position:absolute;left:20px;top:90px;width:444px;height:130px;border-radius:18px;overflow:hidden;background:#000;z-index:3;opacity:0}
 #fsu{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
 #fsu b{position:absolute;left:16px;top:12px;font:600 16px/1 var(--t);color:#fff;background:rgba(30,26,24,.78);padding:9px 14px;border-radius:15px}
 #fsp{position:absolute;left:16px;right:16px;bottom:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
 #fsp i{display:block;height:100%;width:34%;background:#fff;border-radius:3px}
-#hook .bug{color:var(--red);font-size:62px}
-#wt1{position:absolute;left:0;top:2px;font:500 16px/1 var(--m);color:var(--dim);white-space:nowrap}
-#wgap{display:inline-block;width:122px;height:22px;vertical-align:-6px;border:2px dashed var(--red);border-radius:6px;opacity:0}
-#wk{position:absolute;left:0;top:34px;font:800 68px/1 var(--f);letter-spacing:-.045em;color:var(--red);white-space:nowrap;transform-origin:0 60%;opacity:0}
+#pay{left:34px;top:148px;font:400 100px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em;color:var(--acc);white-space:nowrap;opacity:0;transform-origin:0 60%}
+#hook .bug{color:var(--red);font:400 92px/.95 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em}
+#wt1{position:absolute;left:0;top:101px;font:500 20px/28px var(--m);color:var(--dim);white-space:nowrap}
+#wgap{display:inline-block;width:96px;height:18px;vertical-align:-3px;border:2px dashed var(--red);border-radius:6px;opacity:0}
+#wk{position:absolute;left:0;top:0;font:400 92px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em;color:var(--red);white-space:nowrap;transform-origin:0 60%;opacity:0}
 #ws{position:absolute;left:0;top:118px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 </style>
 </head>
@@ -112,12 +113,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       <div class="pg bad" id="bad">
         <div class="bar"><b>Lumo</b><small>FEED</small><i class="av"></i></div>
         <div class="vc" id="vcB"><div class="art"></div><div class="pb"><i></i><u style="left:17px"></u><u style="left:29px"></u></div><span class="pl">PLAYING</span><div class="prog"><i></i></div></div>
-        <div class="cp">Harbour Bridge, 4 am</div><div class="mt">LUMO · 2.1K VIEWS</div>
+        <div class="cp">Harbour Bridge, 4 am</div>
       </div>
       <div class="pg good" id="good">
         <div class="bar"><b>Lumo</b><small>FEED</small><i class="av"></i></div>
         <div class="vc" id="vcG"><div class="art"></div><div class="pb"><i></i><u style="left:17px"></u><u style="left:29px"></u></div><span class="pl">PLAYING</span><div class="prog"><i></i></div></div>
-        <div class="cp">Harbour Bridge, 4 am</div><div class="mt">LUMO · 2.1K VIEWS</div>
+        <div class="cp">Harbour Bridge, 4 am</div>
       </div>
       <div id="fs"><div class="art"></div><div id="fsu"><b>Done</b><div id="fsp"><i></i></div></div></div>
       <div id="hud"><div id="meter"></div><div id="mtag">AFTER THE FIX</div><i id="pill"></i></div>
@@ -129,10 +130,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="ghost" class="a" aria-hidden="true">playsinline</div>
 <div id="lbl" class="a">Nº 58 · VIDEO</div>
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>video</span> <span>jump</span> <span>to</span></span><span class="ln bugln"><span class="bug">full</span> <span class="bug">screen?</span></span></div>
-<div id="wide" class="a"><div id="wt1">&lt;video src="clip.mp4" controls <i id="wgap"></i>&gt;</div><div id="wk">FULLSCREEN</div><small id="ws">ON IPHONE</small></div>
-<div id="code" class="a"><div id="cd"></div></div>
+<div id="wide" class="a"><div id="wk">FULL SCREEN</div><div id="wt1">&lt;video src="clip.mp4"<br>controls <i id="wgap"></i>&gt;</div></div>
+<div id="code" class="a"><div id="cd"></div><div id="cd2"></div></div>
+<div id="pay" class="a">PAGE STAYS</div>
 <svg id="lead" class="a" aria-hidden="true"><line id="ll" x1="0" y1="0" x2="0" y2="0"/></svg>
-<div id="lab" class="a">PAGE STAYS</div>
+<div id="lab" class="a">TAKEOVERS 0</div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
 <div id="cap" class="a" data-subs></div>
@@ -675,9 +677,9 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#a98bff' });   // the black look (rules-web.md rule 19) with a mint accent: violet this time, one accent a reel, a new one each time (rule 17, Output QA HUE)
   [['--soft', 'rgba(169,139,255,.18)'], ['--ring', 'rgba(169,139,255,.6)'], ['--on', '#140a30']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // TEXT = the config's voice.text, word for word.
-  var TEXT = "Why does your video jump to full screen? On an iPhone, a video without one special word plays full screen. So your whole page disappears. The fix: add playsinline to the tag. Now it plays in place, and the page stays. Follow for one fix a day.", DUR = 18, HOOK_N = 8, FIX_S = 3;
+  var TEXT = "Why does your video jump to full screen? On an iPhone, a video without one special word plays full screen. So your whole page disappears. The fix: add playsinline to the tag. Now it plays in place. Your page stays right there. Follow for one fix a day.", DUR = 18, HOOK_N = 8, FIX_S = 3;
   // the fix: one word in the video tag (the one lit line)
-  var CODE = '<span class="dim">&lt;video</span>\n<span class="dim">  src="clip.mp4"</span>\n<span class="dim">  controls</span>\n<b>  playsinline</b><span class="dim">&gt;</span>';
+  var CODE = '<b>playsinline</b><span class="dim">&gt;</span>', CODE0 = '<span class="dim">&lt;video</span>\n<span class="dim">  src="clip.mp4"</span>\n<span class="dim">  controls</span>';   // the first three lines are already in the card; only the one word is typed
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [];
   var BOX = { x: 30, y: 150, w: 450, h: 110, r: 20 }, CARD = { x: 30, y: 124, w: 450, h: 164, r: 20 };
   var CX = 242, CY = 155;   // the play button, in phone-screen coordinates
@@ -695,7 +697,7 @@ var KM = (function(){
     A.hookIn = (W[HOOK_N - 1] ? W[HOOK_N - 1].s - V.lead : 2) + .3; A.leave = Math.max(S[1] - .1, A.hookIn + .45);
     A.fix = S[FIX_S]; A.typeEnd = Math.min(A.fix + 1.7, (S[FIX_S + 1] || A.fix + 2.4) - .3); A.pay = S[S.length - 1]; A.end = V.end;
     A.wideIn = Math.max(A.leave + .15, at('iphone', 1, S[1] + .5) - .3); A.gap = at('without', 1, S[1] + 1.4) - .1; A.fk = at('full', 2, S[1] + 2.4) - .2;
-    A.wipe = A.typeEnd + .7;
+    A.wipe = A.typeEnd + .7; A.payW = Math.max(A.wipe + 1.2, S[5] != null ? S[5] + .3 : A.pay - 1.5);
     CAM = KM.rig({ x: 270, y: 480, z: 1, drift: 0 });
     T.morph = KM.transition('morph', A.fix - .1, .5);
     T.glide = KM.transition('sharedElement', A.typeEnd + .1, .7);
@@ -721,16 +723,19 @@ var KM = (function(){
     KM.sfx($('lbl'), A.leave - .2, 'exit', { size: 'small' }); KM.sfx($('band'), A.leave - .1, 'enter', { size: 'medium', g: .6 });
     KM.mark($('meter'), 'tree', 'each number steps on its tap and bug cue'); KM.sfx($('mtag'), A.wipe + .5, 'enter', { size: 'small', g: .5 });
     KM.sfx($('wide'), A.wideIn, 'enter', { size: 'medium', g: .6 }); KM.sfx($('wk'), A.fk, 'change', { size: 'medium', g: .7 }); KM.sfx($('wgap'), A.gap, 'enter', { size: 'small', g: .8, deg: 2 });
-    KM.mark($('wt1'), 'self', 'with the picture'); KM.mark($('ws'), 'self', 'with the picture');
-    KM.sfx($('code'), A.fix - .1, 'enter', { size: 'medium' }); KM.mark($('cd'), 'tree', 'the typing ticks');
+    KM.mark($('wt1'), 'self', 'with the picture');
+    KM.sfx($('code'), A.fix - .1, 'enter', { size: 'medium' }); KM.mark($('cd'), 'tree', 'the typing ticks'); KM.mark($('cd2'), 'tree', 'the typing ticks');
     KM.sfx($('ghost'), A.typeEnd + .1, 'enter', { size: 'small', g: .7 }); KM.sfx($('ghost'), A.typeEnd + .78, 'land', { size: 'small', g: .6 });
     KM.sfx($('good'), A.wipe, 'change', { size: 'large', g: .6 }); KM.sfx(cG, A.wipe + .1, 'land', { size: 'small' });
+    KM.sfx($('pay'), A.payW, 'enter', { size: 'medium', g: .7 });
     KM.sfx($('lab'), A.lab, 'enter', { size: 'small', deg: 1 }); KM.mark($('ll'), 'self', 'drawn with its label');
     KM.mark(fsE, 'tree', 'the bug hit and swish on each takeover'); KM.mark(cB, 'tree', 'the takeover cues'); KM.mark(cG, 'tree', 'the play and pause cues');
     var hs = $('hook').querySelectorAll('.ln > span'); for (var h = 0; h < hs.length; h++) KM.sfx(hs[h], h === 0 ? 0 : V.words[h].s - V.lead, 'enter', { size: 'small', g: .6, deg: h % 3 });
     KM.publish();
     // every cue 120 ms before its frame (the final 60 fps render lands sound about 50 ms later than the draft measures, 2 Dec owner line; the 75 ms of showreel-57 still measured +36 ms) and the ticks 1.6x louder
     if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(q){ q.t = Math.max(0, q.t - .12); if (q.k === 'tick' && q.g) q.g = +(q.g * 1.6).toFixed(3); });
+    window.HOLDS = [[(TG[TG.length - 1] || A.pay) + .6, DUR]];   // the payoff holds: the video plays on, the page stays
+    if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // N14: the bed nearer the voice (showreel-57 lesson: hits are measured over the bed, speech syllables count)
   }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
@@ -756,7 +761,7 @@ var KM = (function(){
     pbG.style.transform = 'scale(' + (1 - .12 * (tl > 0 ? Math.sin(P(t, tl - .1, tl + .12) * Math.PI) : 0)).toFixed(3) + ')';
     cG.querySelector('.pl').style.opacity = now ? E.out3(P(t, tl + .1, tl + .35)).toFixed(3) : (1 - E.out3(P(t, tl, tl + .2))).toFixed(3) * (tl > 0 ? 1 : 0);
     cG.querySelector('.prog i').style.width = Math.min(100, tot / 8 * 100).toFixed(2) + '%';
-    cG.querySelector('.art svg').style.transform = 'translateX(' + (-20 * Math.min(tot, 8)).toFixed(2) + 'px) scale(1.3)';
+    cG.querySelector('.art svg').style.transform = 'translateX(' + (-15 * Math.min(tot, 8)).toFixed(2) + 'px) scale(1.3)';
     TG.forEach(function(x, q){ KM.ripple($('rp' + q), t, x, CX, CY); });
     // the finger: comes in, presses play, lifts (phone-screen coordinates; the camera holds still)
     var fx = 300, fy = 300, fo = 0, taps = [];
@@ -780,11 +785,13 @@ var KM = (function(){
     $('wk').style.opacity = cl(wp * 4).toFixed(3); $('wk').style.transform = 'scale(' + mix(.5, 1, E.back(wp, 2.2)).toFixed(4) + ')';
     // ---- the fix: the picture's place becomes the code card; the missing word is typed and swept ----
     var mk = T.morph(t), cd = $('code');
-    KM.morph(cd, BOX, CARD, mk); cd.style.opacity = P(t, A.fix - .1, A.fix + .1).toFixed(3);
-    KM.type($('cd'), CODE, t, A.fix + .35, A.typeEnd); $('cd').style.opacity = P(mk, .6, 1).toFixed(3);
-    [].forEach.call($('cd').querySelectorAll('b'), function(b, q){ KM.sweep(b, t, A.typeEnd + .05 + q * .12, .4, 'var(--soft)'); });
+    KM.morph(cd, BOX, CARD, mk); cd.style.opacity = (P(t, A.fix - .1, A.fix + .1) * (1 - P(t, A.payW - .05, A.payW + .2))).toFixed(3);
+    var pk = P(t, A.payW, A.payW + .3); $('pay').style.opacity = cl(pk * 4).toFixed(3); $('pay').style.transform = 'scale(' + mix(.6, 1, E.back(pk, 2.2)).toFixed(4) + ')';
+    if ($('cd').__c !== 1) { $('cd').innerHTML = CODE0; $('cd').__c = 1; }
+    KM.type($('cd2'), CODE, t, A.fix + .35, A.typeEnd); $('cd').style.opacity = P(mk, 0, .35).toFixed(3); $('cd2').style.opacity = P(mk, 0, .35).toFixed(3);
+    [].forEach.call($('cd2').querySelectorAll('b'), function(b, q){ KM.sweep(b, t, A.typeEnd + .05 + q * .12, .4, 'var(--soft)'); });
     // the word glides from the code card onto the video (a copy: the card keeps it on screen for the save)
-    var g = T.glide(t), gh = $('ghost'), a = { x: 62, y: 214, w: 150, h: 32, r: 12 }, b = { x: 70, y: 508, w: 130, h: 30, r: 8 };
+    var g = T.glide(t), gh = $('ghost'), a = { x: 56, y: 228, w: 190, h: 36, r: 12 }, b = { x: 70, y: 508, w: 130, h: 30, r: 8 };
     KM.shared(gh, a, b, g); gh.style.opacity = (t >= A.typeEnd + .1 && g < 1 ? 1 - P(g, .8, 1) : 0).toFixed(3);
     // ---- payoff: a leader line from the video to its label ----
     var lp = CAM.toScreen(c, 340, 644), lk = P(t, A.lab, A.lab + .7);
@@ -798,7 +805,7 @@ var KM = (function(){
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR;
-  document.fonts.load("680 50px 'Sora'").then(function(){ return document.fonts.load("400 30px 'Sora'"); }).then(function(){ return document.fonts.load("800 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
+  document.fonts.load("680 50px 'Sora'").then(function(){ return document.fonts.load("400 30px 'Sora'"); }).then(function(){ return document.fonts.load("800 30px 'Sora'"); }).then(function(){ return document.fonts.load("400 100px 'Bebas Neue'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
     .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 </script>
