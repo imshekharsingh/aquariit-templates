@@ -92,6 +92,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #fsu b{position:absolute;left:16px;top:12px;font:600 16px/1 var(--t);color:#fff;background:rgba(30,26,24,.78);padding:9px 14px;border-radius:15px}
 #fsp{position:absolute;left:16px;right:16px;bottom:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
 #fsp i{display:block;height:100%;width:34%;background:#fff;border-radius:3px}
+#pay{left:34px;top:148px;font:400 100px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em;color:var(--acc);white-space:nowrap;opacity:0;transform-origin:0 60%}
 #hook .bug{color:var(--red);font:400 92px/.95 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em}
 #wt1{position:absolute;left:0;top:101px;font:500 20px/28px var(--m);color:var(--dim);white-space:nowrap}
 #wgap{display:inline-block;width:96px;height:18px;vertical-align:-3px;border:2px dashed var(--red);border-radius:6px;opacity:0}
@@ -131,8 +132,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>video</span> <span>jump</span> <span>to</span></span><span class="ln bugln"><span class="bug">full</span> <span class="bug">screen?</span></span></div>
 <div id="wide" class="a"><div id="wk">FULL SCREEN</div><div id="wt1">&lt;video src="clip.mp4"<br>controls <i id="wgap"></i>&gt;</div></div>
 <div id="code" class="a"><div id="cd"></div><div id="cd2"></div></div>
+<div id="pay" class="a">PAGE STAYS</div>
 <svg id="lead" class="a" aria-hidden="true"><line id="ll" x1="0" y1="0" x2="0" y2="0"/></svg>
-<div id="lab" class="a">PAGE STAYS</div>
+<div id="lab" class="a">TAKEOVERS 0</div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
 <div id="cap" class="a" data-subs></div>
@@ -695,7 +697,7 @@ var KM = (function(){
     A.hookIn = (W[HOOK_N - 1] ? W[HOOK_N - 1].s - V.lead : 2) + .3; A.leave = Math.max(S[1] - .1, A.hookIn + .45);
     A.fix = S[FIX_S]; A.typeEnd = Math.min(A.fix + 1.7, (S[FIX_S + 1] || A.fix + 2.4) - .3); A.pay = S[S.length - 1]; A.end = V.end;
     A.wideIn = Math.max(A.leave + .15, at('iphone', 1, S[1] + .5) - .3); A.gap = at('without', 1, S[1] + 1.4) - .1; A.fk = at('full', 2, S[1] + 2.4) - .2;
-    A.wipe = A.typeEnd + .7;
+    A.wipe = A.typeEnd + .7; A.payW = Math.max(A.wipe + 1.2, S[5] != null ? S[5] + .3 : A.pay - 1.5);
     CAM = KM.rig({ x: 270, y: 480, z: 1, drift: 0 });
     T.morph = KM.transition('morph', A.fix - .1, .5);
     T.glide = KM.transition('sharedElement', A.typeEnd + .1, .7);
@@ -725,6 +727,7 @@ var KM = (function(){
     KM.sfx($('code'), A.fix - .1, 'enter', { size: 'medium' }); KM.mark($('cd'), 'tree', 'the typing ticks'); KM.mark($('cd2'), 'tree', 'the typing ticks');
     KM.sfx($('ghost'), A.typeEnd + .1, 'enter', { size: 'small', g: .7 }); KM.sfx($('ghost'), A.typeEnd + .78, 'land', { size: 'small', g: .6 });
     KM.sfx($('good'), A.wipe, 'change', { size: 'large', g: .6 }); KM.sfx(cG, A.wipe + .1, 'land', { size: 'small' });
+    KM.sfx($('pay'), A.payW, 'enter', { size: 'medium', g: .7 });
     KM.sfx($('lab'), A.lab, 'enter', { size: 'small', deg: 1 }); KM.mark($('ll'), 'self', 'drawn with its label');
     KM.mark(fsE, 'tree', 'the bug hit and swish on each takeover'); KM.mark(cB, 'tree', 'the takeover cues'); KM.mark(cG, 'tree', 'the play and pause cues');
     var hs = $('hook').querySelectorAll('.ln > span'); for (var h = 0; h < hs.length; h++) KM.sfx(hs[h], h === 0 ? 0 : V.words[h].s - V.lead, 'enter', { size: 'small', g: .6, deg: h % 3 });
@@ -782,7 +785,8 @@ var KM = (function(){
     $('wk').style.opacity = cl(wp * 4).toFixed(3); $('wk').style.transform = 'scale(' + mix(.5, 1, E.back(wp, 2.2)).toFixed(4) + ')';
     // ---- the fix: the picture's place becomes the code card; the missing word is typed and swept ----
     var mk = T.morph(t), cd = $('code');
-    KM.morph(cd, BOX, CARD, mk); cd.style.opacity = P(t, A.fix - .1, A.fix + .1).toFixed(3);
+    KM.morph(cd, BOX, CARD, mk); cd.style.opacity = (P(t, A.fix - .1, A.fix + .1) * (1 - P(t, A.payW - .05, A.payW + .2))).toFixed(3);
+    var pk = P(t, A.payW, A.payW + .3); $('pay').style.opacity = cl(pk * 4).toFixed(3); $('pay').style.transform = 'scale(' + mix(.6, 1, E.back(pk, 2.2)).toFixed(4) + ')';
     if ($('cd').__c !== 1) { $('cd').innerHTML = CODE0; $('cd').__c = 1; }
     KM.type($('cd2'), CODE, t, A.fix + .35, A.typeEnd); $('cd').style.opacity = P(mk, 0, .35).toFixed(3); $('cd2').style.opacity = P(mk, 0, .35).toFixed(3);
     [].forEach.call($('cd2').querySelectorAll('b'), function(b, q){ KM.sweep(b, t, A.typeEnd + .05 + q * .12, .4, 'var(--soft)'); });
