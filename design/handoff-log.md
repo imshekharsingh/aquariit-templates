@@ -1922,3 +1922,8 @@ Format (at most 6 lines):
 - Done: new web reel from gold: a feed page with a video card; every tap on play throws the video full screen (TAKEOVERS counted red) against the same tap after playsinline playing in the card with the page staying; violet fix on neutral black, violet-magenta video frame (HUE and DEMO pass); every cue 120 ms before its frame and ticks 1.6x (2 Dec owner line); hidden until the reviewer's READY.
 - Lesson: a code-drawn video frame in warm browns failed DEMO (grey) and HUE (too close to the red bug and glide's 25); the frame decides the demo hue, not the accent.
 - Left: Draft run, render 1, Output QA, the fresh reviewer.
+
+## 2026-12-03 · claude/critic-58 · Web showreel-58-playsinline: reviewer verdict NOT READY
+- Done: judged render 1 on the real MP4 (frames, first second, glide, last 3.5 s); owner bar 1-20, A7, PREMIUM 7.5 / 6.5 / 7; verdict and EXACT FIX in review/web/showreel-58-playsinline.md.
+- Lesson: a pan inside a clipped card must stay within the scale slack (pan px <= (scale-1) x (1-origin) x width); neither the stills check nor the draft caught a strip that only grows late in the reel.
+- Left: the builder applies fixes 1-2 (art pan, say.json "playsinline"), re-runs Draft, render 2, a fresh reviewer.
