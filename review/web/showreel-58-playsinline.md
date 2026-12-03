@@ -21,15 +21,17 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run an
 15. Dead runs: PASS: FLOW: dead runs none (the closing hold is declared in window.HOLDS: the video plays on and the page stays); Draft DEAD: none
 16. Continuity: PASS: FLOW: continuity 46% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
-18. Element sound (web): PASS: ELEMENT SOUND: 58 of 58 animated elements have a cue (100%): ok
+18. Element sound (web): PASS: ELEMENT SOUND: 56 of 56 animated elements have a cue (100%): ok
 
 References used (design/references.md): R-ref 27 Nov 2026: focus, structure, reason (one lit subject per beat, every swap on a spoken word).
 
 STORY GATE: owner's standing go 2 Dec 2026 (topic, full voice script and storyline sent to the owner chat 3 Dec, the builder carries on).
 Owner bar (design/owner-bar.md) on the local stills (review/web/showreel-58-playsinline.stills.png, our own frames at 12 moments):
 1 PASS (standing go) | 2 PASS (direction card line 10) | 3 PASS (full plain sentences) | 4 PENDING (real voice length, at the draft) | 5 PENDING (listen: "playsinline", "iPhone") | 6 PASS (FULLSCREEN on screen with "full screen", playsinline typed as it is said)
-7 PASS (the takeover at 0.25 s, "full screen?" in red at 124 px on 1080) | 8 PASS (one fix, 17-18 s) | 9 PASS (one thing changes per beat on its spoken word) | 10 PASS (page gone against page staying, TAKEOVERS red against violet 0) | 11 PASS (a feed page with a real video frame, a player with Done and a progress bar) | 12 MISS-in-part (the phone is the gold 504 x 446 frame, the same as the gold reel)
-13 PASS (neutral black, violet fix, red bug, violet-magenta video frame; DEMO and HUE pass against 105, 235, 25) | 14 MISS-warn (FULLSCREEN is 68 css px = 136 on 1080, the hook's red line 124: under 180, the width of 472 px does not allow more; owner-bar says even gold misses) | 15 PENDING (draft) | 16 PASS on stills | 17 PENDING (draft sound timing) | 18 PASS (OVERLAP none, SAFE ZONE ok) | 19 PENDING (reviewer) | 20 PASS (the video plays and the page stays through the last 3 s)
+7 PASS (the takeover at 0.25 s, "full screen?" in red at 124 px on 1080) | 8 PASS (one fix, 17-18 s) | 9 PASS (one thing changes per beat on its spoken word) | 10 PASS (page gone against page staying, TAKEOVERS red against violet 0) | 11 PASS (a feed page with a real video frame, a player with Done and a progress bar) | 12 PASS-in-part (the phone is the gold 504 x 446 frame; the top zone is now filled by the 208 px keyword and the tag; the page type was raised to 26-28 px)
+13 PASS (neutral black, violet fix, red bug, violet-magenta video frame; DEMO and HUE pass against 105, 235, 25) | 14 PASS-in-part (after the outside check's REDO: FULL SCREEN is one line of 104 css px Bebas Neue = 208 on 1080, red, on its spoken cue; the hook's red line stays 124 on 1080) | 15 PENDING (draft) | 16 PASS on stills | 17 PENDING (draft sound timing) | 18 PASS (OVERLAP none, SAFE ZONE ok) | 19 PENDING (reviewer) | 20 PASS (the video plays and the page stays through the last 3 s)
 
 PREMIUM: pending the reviewer.
 
+
+REDO 1 (outside stills check session_01AYvWRho3DPmWD6FMiazUrt, 3 Dec): fixed the empty code card (its first three lines are already in the card when "The fix" is said, only playsinline is typed, at 34 px), the keyword (FULL SCREEN 208 px on 1080, the tag beside it at 17 px), the page type (title 26 px, bar 28 px, the tiny views line removed). A new sheet is review/web/showreel-58-playsinline.stills.png.
