@@ -43,7 +43,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
-#wide{left:34px;top:140px;width:446px;height:150px;opacity:0}
+#wide{left:34px;top:138px;width:446px;height:152px;opacity:0}
 #ww{position:absolute;left:0;top:6px;font:400 56px/1.1 var(--t);letter-spacing:-.02em;white-space:nowrap}
 #wb{position:absolute;left:0;top:86px;height:8px;border-radius:4px;background:#6b665d}
 #wx{position:absolute;top:86px;height:8px;border-radius:0 4px 4px 0;background:var(--red)}
@@ -93,9 +93,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #fsp{position:absolute;left:16px;right:16px;bottom:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
 #fsp i{display:block;height:100%;width:34%;background:#fff;border-radius:3px}
 #hook .bug{color:var(--red);font-size:62px}
-#wt1{position:absolute;left:0;top:112px;font:500 17px/24px var(--m);color:var(--dim);white-space:nowrap}
-#wgap{display:inline-block;width:80px;height:17px;vertical-align:-3px;border:2px dashed var(--red);border-radius:6px;opacity:0}
-#wk{position:absolute;left:0;top:0;font:400 104px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em;color:var(--red);white-space:nowrap;transform-origin:0 60%;opacity:0}
+#wt1{position:absolute;left:0;top:104px;font:500 20px/24px var(--m);color:var(--dim);white-space:nowrap}
+#wgap{display:inline-block;width:96px;height:22px;vertical-align:-5px;border:2px dashed var(--red);border-radius:6px;opacity:0}
+#wk{position:absolute;left:0;top:0;font:400 92px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.005em;color:var(--red);white-space:nowrap;transform-origin:0 60%;opacity:0}
 #ws{position:absolute;left:0;top:118px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 </style>
 </head>
@@ -784,7 +784,7 @@ var KM = (function(){
     var mk = T.morph(t), cd = $('code');
     KM.morph(cd, BOX, CARD, mk); cd.style.opacity = P(t, A.fix - .1, A.fix + .1).toFixed(3);
     if ($('cd').__c !== 1) { $('cd').innerHTML = CODE0; $('cd').__c = 1; }
-    KM.type($('cd2'), CODE, t, A.fix + .35, A.typeEnd); $('cd').style.opacity = P(mk, .2, .7).toFixed(3); $('cd2').style.opacity = P(mk, .2, .7).toFixed(3);
+    KM.type($('cd2'), CODE, t, A.fix + .35, A.typeEnd); $('cd').style.opacity = P(mk, 0, .35).toFixed(3); $('cd2').style.opacity = P(mk, 0, .35).toFixed(3);
     [].forEach.call($('cd2').querySelectorAll('b'), function(b, q){ KM.sweep(b, t, A.typeEnd + .05 + q * .12, .4, 'var(--soft)'); });
     // the word glides from the code card onto the video (a copy: the card keeps it on screen for the save)
     var g = T.glide(t), gh = $('ghost'), a = { x: 56, y: 228, w: 190, h: 36, r: 12 }, b = { x: 70, y: 508, w: 130, h: 30, r: 8 };
