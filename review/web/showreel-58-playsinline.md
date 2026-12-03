@@ -6,11 +6,11 @@ Facts (primary source, read 1 and 3 Dec 2026): WebKit blog "New video policies f
 Mandatory Gate items (design/mandatory.md; evidence from the local stills run and preflight-all of 3 Dec):
 1. Topic: PASS: every phone user has met a video that takes over the page; not made before; rulebook A1-A7 pass; owner's standing go 2 Dec
 2. Frame 0: PASS: SUBJECT FILL: 42% at frame 0; HOOK: clear of the subject; the page and its video card are on screen, the tap lands at 0.25 s
-3. Safe zone: PASS: SAFE ZONE: ok
+3. Safe zone: PASS: SAFE ZONE: ok (stills run 3 Dec, 12 frames, hook, band, phone and code card inside x 60-960 at 1080)
 4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR ok (the duration chip over the picture was removed)
 5. Motion: PASS: STATIC STRETCH: none (least change 0.2 at 10 s, median 1.8)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
-7. Voice: PASS (to be confirmed on the Draft run's real voice): 47 words, 6 sentences, reel 18 s
+7. Voice: PASS: PREFLIGHT voice fits: 49 words, 7 sentences, reel 18 s (the Draft run's real voice rechecked after the 3 Dec wording change)
 8. Sound: PASS (Draft run): every cue 120 ms before its frame; ELEMENT SOUND 57 of 57
 9. Payoff: PASS: the last 3 s hold the page with the video playing in its card, PAGE STAYS and TAKEOVERS 0 in violet, the code card with playsinline above
 10. Facts: PASS: WebKit blog and MDN, read 1 Dec 2026, cited in captions.json and the config
@@ -18,10 +18,10 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run an
 12. Review file: PASS: items 1 to 11 read PASS
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (declared: the card morph in, the word glide, the page swap)
-15. Dead runs: PASS on the draft (checked there)
-16. Continuity: PASS: FLOW: continuity 42% (web: 35% or more)
+15. Dead runs: PASS: FLOW: dead runs none (the closing hold is declared in window.HOLDS: the video plays on and the page stays); Draft DEAD: none
+16. Continuity: PASS: FLOW: continuity 46% (web: 35% or more)
 17. Strobes: PASS: FLOW: strobes 0
-18. Element sound (web): PASS: ELEMENT SOUND: 57 of 57 animated elements have a cue (100%): ok
+18. Element sound (web): PASS: ELEMENT SOUND: 58 of 58 animated elements have a cue (100%): ok
 
 References used (design/references.md): R-ref 27 Nov 2026: focus, structure, reason (one lit subject per beat, every swap on a spoken word).
 
@@ -33,4 +33,3 @@ Owner bar (design/owner-bar.md) on the local stills (review/web/showreel-58-play
 
 PREMIUM: pending the reviewer.
 
-DRAFT GATE: PASS 215909ef (Draft run 46996605814, 3 Dec: all checks PASS; warns FOCUS, FLICKER (10.37 s), N5 (high ticks), N4 (keyword under 180 px); N7 median move 0.35 s; N14 median hit offset -28 ms on the 30 fps draft, level inside the rule). Reviewer sign: PENDING

@@ -1,5 +1,5 @@
 # Direction card: showreel-58-playsinline
-GO: owner, 2 Dec 2026 (standing go for this week's web reels; topic and storyline sent to the owner chat 3 Dec, the builder carries on)
+GO: owner, 2026-12-02 (standing go for this week's web reels; topic and storyline sent to the owner chat 3 Dec, the builder carries on)
 Bar: design/owner-bar.md (Web), the system-map reference (R-ref 27 Nov) and showreel-46-tabwiggle side by side.
 
 1. Hook: frame 0 is a feed page of an invented app, "Lumo", with its video card and the hook "Why does your video jump to full screen?" (three lines, "full screen?" in red at 124 px on 1080); the tap lands at 0.25 s and the video grows to the whole screen in 0.22 s so the page is gone, shrinks back at 1.05 s, and does it again at 1.45 s, TAKEOVERS 1 then 2 in red | Why: a stranger with the sound off sees a page vanish when a video is tapped, and the red words say what it is.
