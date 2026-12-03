@@ -36,4 +36,6 @@ PREMIUM: animation 7/10 (builder, on the stills: t 0.25 the takeover with its ri
 
 REDO 1 (outside stills check session_01AYvWRho3DPmWD6FMiazUrt, 3 Dec): fixed the empty code card (its first three lines are already in the card when "The fix" is said, only playsinline is typed, at 34 px), the keyword (FULL SCREEN 184 px on 1080, the tag under it at 20 px with a 96 px dashed gap), the page type (title 26 px, bar 28 px, the tiny views line removed). A new sheet is review/web/showreel-58-playsinline.stills.png.
 
-PREFLIGHT-ALL: FAIL TEXT-CLEAR 3.75s <video src="clip.mp4" touches or sits over something at x 424-480, y 532-574 (+1 more)
+
+DRAFT GATE: PASS 3877ecd7 (Draft run 47003650600, 3 Dec, commit 998a9c9: all checks PASS; warns FOCUS, FLICKER (10.4 s), N5 (high ticks), N4 (hook under 180 px; FULL SCREEN 184 px); N7 median move 0.38 s; N14 median hit offset -9 ms on the 30 fps draft, level inside the rule). Reviewer sign: PENDING
+PREFLIGHT-ALL: PASS 3877ecd7 (showreel-58-playsinline, 24 s)
