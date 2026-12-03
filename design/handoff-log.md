@@ -1936,3 +1936,7 @@ Format (at most 6 lines):
 - Lesson: N7 on the 60 fps final can differ from the 30 fps draft by 0.17 s; the likely causes are the 6 s continuous pan of the playing video and the new PAGE STAYS pop/fade moves counted as long moves; read the LAB moves list in the render log (lab-full.txt) before changing anything.
 - Left: the owner's yes and a new cap for render 3 (this session's real cost was $20.25 at 04:40 UTC, over the $18 cap; reviewer 1 $1.5, stills checks $0.9); the reel stays hidden.
 
+## 2026-12-03 · claude/owner-override · App: owner override line (owner go, 3 Dec)
+- Done: `OWNER OVERRIDE: post render <n> (<date>)` in a review file makes the reel Ready to post in the app with an "Owner override" label and lets Post now work (also for a hidden reel); the video must exist. New test scripts/qa/override-test.mjs in npm run check; rule in design/runbook-reels.md "Post now". No override applied to showreel-58 (posted by hand).
+- Note: the branch claude/owner-override-58 was not on the remote, and PR 2104 is the web-playsinline build, so nothing was carried over and no PR was closed.
+- Left: App probe after deploy.

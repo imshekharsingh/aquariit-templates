@@ -1269,12 +1269,15 @@ async function postApi(request, env, p) {
     if (!token) return no('not-switched-on', 'Post now is not switched on yet. It needs a GitHub key and Instagram access added first.', 503);
     let caps = {}; try { caps = await captionsOf(env); } catch { /* handled below */ }
     const m = caps[reel];
-    if (!m || m.hidden || m.sample) return no('not-found', 'This reel is not on the posting list.', 404);
+    if (!m || m.sample) return no('not-found', 'This reel is not on the posting list.', 404);
+    let ovr = false;   // 3 Dec 2026: a held reel posts only with the owner's override line in its review file
     if (await db.prepare('SELECT id FROM reel_uploaded WHERE id = ?1').bind(reel).first()) return no('posted', 'This reel is already marked as posted.');
     if (!env.REELS || !(await env.REELS.head('v/' + reel + '.mp4'))) return no('no-video', 'The video file is not available any more (it is removed 15 days after it is made).');
     try { const j = await (await journeyFast(env, null)).json(), r = ((j && j.reels) || []).find((x) => x.name === reel);   // the second look must have said READY (when the journey can be read)
+      ovr = !!(r && r.override);
       if (j && j.stale) return no('status-old', 'The reel status is out of date, so it cannot be checked. Try again in a minute.');   // 26 Nov 2026
       if (r && !(r.stages && r.stages.ready && r.stages.ready.s === 'done')) return no('not-ready', 'This reel is not ready to post yet.'); } catch { /* the journey is optional */ }
+    if (m.hidden && !ovr) return no('not-found', 'This reel is not on the posting list.', 404);
     const ch = chOfReel(reel, m);
     const claim = await db.prepare('INSERT INTO ig_publish (reel, ch, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, \'queued\', \'Starting\', NULL, NULL, NULL, ?3, ?3) ON CONFLICT(reel) DO UPDATE SET state = \'queued\', line = \'Starting\', error = NULL, media_id = NULL, permalink = NULL, at = ?3, started = ?3 WHERE ig_publish.state = \'failed\' OR (ig_publish.state <> \'posted\' AND ig_publish.at < ?4)')
       .bind(reel, ch, now, new Date(Date.now() - POST_STALE_MS).toISOString()).run();
