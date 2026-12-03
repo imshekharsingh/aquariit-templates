@@ -3977,7 +3977,7 @@
   "postOn": "2026-12-03",
   "postAt": "14:00",
   "hidden": true,
-  "hold": "Render 1 reviewer: NOT READY (dark strip in the payoff, 'playsinline' may sound like 'place in line'). Fixes are in and the draft check passed; render 2 waits for the owner's yes (cost cap reached, about $14 of $15). Hidden until a reviewer says ready.",
+  "hold": "Render 2: quality check failed one rule (N7, moves 0.50 s against 0.45 s). Waiting for the owner's yes for render 3 (cost cap reached). Hidden until a reviewer says ready.",
   "caption": "Why does your video jump to full screen when you tap play? 📱 On an iPhone, a video that is missing one attribute has to play full screen, so the whole page disappears behind it.\n\nThe fix is one word on the video tag:\n\n<video src=\"clip.mp4\" controls playsinline></video>\n\nWith playsinline, the video plays right where it is and your page stays. (WebKit: video elements without playsinline require fullscreen on iPhone.) Autoplaying muted clips are a separate rule.\n\n💾 Save this for your next video block, and send it to the friend whose page keeps vanishing.\n\nFollow for one web fix a day.",
   "keywords": [
    "playsinline attribute",
