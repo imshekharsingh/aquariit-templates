@@ -1927,3 +1927,8 @@ Format (at most 6 lines):
 - Done: judged render 1 on the real MP4 (frames, first second, glide, last 3.5 s); owner bar 1-20, A7, PREMIUM 7.5 / 6.5 / 7; verdict and EXACT FIX in review/web/showreel-58-playsinline.md.
 - Lesson: a pan inside a clipped card must stay within the scale slack (pan px <= (scale-1) x (1-origin) x width); neither the stills check nor the draft caught a strip that only grows late in the reel.
 - Left: the builder applies fixes 1-2 (art pan, say.json "playsinline"), re-runs Draft, render 2, a fresh reviewer.
+## 2026-12-03 · claude/web-playsinline · Web showreel-58-playsinline: render 1 NOT READY, render 2 fixes ready, stopped at the cost cap
+- Done: render 1 (Output QA PASS, N14 -43 ms, N7 0.33 s) in the app as a Tests card; reviewer NOT READY (dark strip from 15 s: the pan ran out of room; "playsinline" heard as "place in line"). Fixed: pan origin at the LEFT edge (the reviewer's right-edge advice pulls the edge in), say.json entry for playsinline, hook red line in Bebas Neue 92 px; Draft run 47009921390 PASS 521a0168.
+- Lesson: the full pre-render check on the fixed scene fails OQA VARIETY 11 of 18 frames (61%, limit 60%): the after-fix beat is one page and one card for 6 s; add a visible change there (e.g. PAGE STAYS as a big top-zone word, or a camera push on the video) before render 2. The draft needs a rerun after any scene change.
+- Left: the owner's yes and a raised cap (about $3 more) for render 2 and a fresh reviewer; spend so far about $14 (builder $11.2, reviewer $1.5, stills checks $0.9).
+

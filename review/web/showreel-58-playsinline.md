@@ -37,8 +37,7 @@ PREMIUM: animation 7/10 (builder, on the stills: t 0.25 the takeover with its ri
 REDO 1 (outside stills check session_01AYvWRho3DPmWD6FMiazUrt, 3 Dec): fixed the empty code card (its first three lines are already in the card when "The fix" is said, only playsinline is typed, at 34 px), the keyword (FULL SCREEN 184 px on 1080, the tag under it at 20 px with a 96 px dashed gap), the page type (title 26 px, bar 28 px, the tiny views line removed). A new sheet is review/web/showreel-58-playsinline.stills.png.
 
 
-DRAFT GATE: PASS 3877ecd7 (Draft run 47003650600, 3 Dec, commit 998a9c9: all checks PASS; warns FOCUS, FLICKER (10.4 s), N5 (high ticks), N4 (hook under 180 px; FULL SCREEN 184 px); N7 median move 0.38 s; N14 median hit offset -9 ms on the 30 fps draft, level inside the rule). Reviewer sign: PENDING
-PREFLIGHT-ALL: PASS 3877ecd7 (showreel-58-playsinline, 24 s)
+DRAFT GATE: PASS 521a0168 (Draft run 47009921390, 3 Dec, commit 32f901a, the render-2 version: all checks PASS; warns FOCUS, FLICKER, N5 (high ticks), N4; N7 median move 0.33 s; N14 median hit offset -16 ms on the 30 fps draft, level inside the rule). Reviewer sign: PENDING (reviewer 2 after render 2)
 
 ## Reviewer (session_01AYvWRgbvTsdPG7c6Z2Eixs, 3 Dec 2026)
 Judged on the FINAL MP4 (render 1, fetched from the app: 18.0 s, 1080x1920, 60 fps): frames every 0.5 s at phone size, the first second every 0.1 s, the glide at 10.2-10.6 s every 0.1 s, the last 3.5 s every 0.5 s (video card crop), Output QA and LAB lines from the render job, the draft file. No speech recogniser in this session, so "playsinline" was not judged by ear (rule 5 below).
@@ -64,3 +63,4 @@ REVIEWER STILLS: not signed (the strip at 15-18 s is a scene fault the stills sh
 REVIEWER DRAFT: not signed (same fault was in the draft)
 
 CRITIC: NOT READY: from 15 s to the end the playing video slides out of its card and a dark strip grows on its right edge, right in the payoff. Detail: owner bar 15 and 20, question 2. EXACT FIX (one render): 1) scripts/explainer/playsinline.html line 761: the art pans -20 px a second for up to 8 s (160 px) at scale 1.3 with transform-origin 70 % 40 % (only ~40 px of slack on the right of a 444 px card). Change it to `cG.querySelector('.art svg').style.transform = 'translateX(' + (-15 * Math.min(tot, 8)).toFixed(2) + 'px) scale(1.3)'; cG.querySelector('.art svg').style.transformOrigin = '100% 40%';` (slack 133 px, pan at most 120 px); check the frame at 17.9 s shows no strip. 2) scripts/voice/say.json "words": add "playsinline": "[playsinline](/plˈAzɪnlˌIn/)" (plays-in-line), check it with scripts/voice/say.py and listen to 9.3-10.0 s on the draft. 3) (MED, same render if the stills check passes) the hook line and glide upgrades above. Re-run Draft, then render 2.
+PREFLIGHT-ALL: FAIL OQA-VARIETY - 11 of 18 one-second frames look like frame 9 (61%; at most 60%, same shot = SSIM 0.65+): one subject fills the reel; change the subject or the view every few seconds
