@@ -97,13 +97,16 @@ export function waiversOf(text) {
   const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m && m[1] !== 'ENDING') w.add(m[1]); }   // 29 Nov 2026: a cut ending can never be waived (showreel-53-formfixes: a waived PACE hid it)
   return [...w];
 }
+// 3 Dec 2026: the owner's own line in a review file, 'OWNER OVERRIDE: post render <n> (<date>)': that reel shows as Ready to post (and Post now works) without CRITIC: READY.
+// Only the owner decides it; no script or session writes it on its own. The video must exist (render done); a machine check or reviewer verdict does not block it.
+export function overrideOf(text) { for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?OWNER OVERRIDE:\s*post render\s+(\d+)\s*\((\d{1,2} [A-Za-z]+ \d{4}|\d{4}-\d{2}-\d{2})\)/.exec(l); if (m) return { render: +m[1], date: m[2] }; } return null; }
 // the review file: CRITIC: READY / NOT READY on the critic line (item 20), and item 13 (the render's Output QA line) as a fallback for checks
 async function review(ch, name, warns) {
   return cached(`review-${name}`, REVIEW_TTL, async () => {
     try {
       const r = await fetch(RAW + `review/${ch}/${name}.md`, { cf: { cacheTtl: REVIEW_TTL, cacheEverything: true } });
       if (!r.ok) { if (warns && r.status !== 404 && warns.length < 12) warns.push('review ' + name + ': HTTP ' + r.status); return { exists: false }; }
-      const t = await r.text(), out = { exists: true, critic: null, qa: null, waivers: waiversOf(t), qaNames: [] };
+      const t = await r.text(), out = { exists: true, critic: null, qa: null, waivers: waiversOf(t), qaNames: [], override: overrideOf(t) };
       for (const l of t.split('\n')) {
         const qn = /^\s*(?:\d+\.\s*)?QA CHECKS FAILED:\s*([A-Z][A-Z, ]*[A-Z])\b/.exec(l); if (qn) out.qaNames = qn[1].split(',').map((x) => x.trim()).filter(Boolean);   // 29 Nov 2026: the checks that failed, named in the review file, for when the run's own failure lines could not be read (GitHub subrequest cap)
         const c = /^\s*(?:\d+\.\s*)?(?:Critic\b.*?\b)?CRITIC:\s*(NOT READY|READY)\b(.*)$/i.exec(l);   // any item number (27 Nov: a fix verdict as item 22 was missed, so a READY web reel showed as not ready); both "20. CRITIC: READY" and "Critic ... CRITIC: READY" (25 Nov: the first form was missed, so READY reels stayed on Checking)
@@ -196,8 +199,8 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
     st.critic = rv.critic ? (rv.critic.ready ? { s: 'done', t: 'READY' } : { s: 'fail', t: 'Not ready', why: rv.critic.why || 'See the review file.', more: rv.critic.more || '' })
       : { s: 'wait', t: st.checks.s === 'done' ? 'Waiting for the critic' : 'After the checks' };
     const postedAt = uploaded[name] || (media[name] && media[name].posted_at) || null;
-    const ok = st.render.s === 'done' && st.checks.s === 'done' && st.critic.s === 'done';
-    const held = !!m.hidden && !postedAt;
+    const override = !!rv.override && st.render.s === 'done', ok = override || (st.render.s === 'done' && st.checks.s === 'done' && st.critic.s === 'done');
+    const held = !!m.hidden && !postedAt && !override;
     st.ready = held ? { s: 'wait', t: 'Held until its reviewer passes' } : postedAt || ok ? { s: 'done', t: 'Post at ' + slot + (m.postOn === today ? ' today' : '') } : now > due ? { s: 'fail', t: 'Slot ' + slot + ' passed', why: 'Not every step above is green.' } : { s: 'wait', t: slot + ' slot' };
     st.posted = held ? { s: 'wait', t: 'Not yet' } : postedAt ? { s: 'done', t: 'Posted ' + istTime(postedAt), at: postedAt, link: (media[name] && media[name].permalink) || null }
       : now > due + 6 * 3600e3 ? { s: 'fail', t: 'Not marked posted', why: 'The ' + slot + ' slot passed. If it went out, tap Mark posted in Reels (the nightly collect also finds it).' }
@@ -205,7 +208,7 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
     for (const k of Object.keys(st)) if (st[k].at) st[k].at = when(st[k].at);
     const cap = hook(m.caption || capR2[name]), con = / · /.test(m.concept || '') ? String(m.concept).split(' · ').pop().split(':')[0].trim() : '';
     const title = (cap || con || short.replace(/-/g, ' ')).slice(0, 90);
-    return { name, ch, day: m.postOn, slot, title, held, score: rv.score == null ? null : rv.score, stages: st, live: !!(st.render.live || st.checks.live) };
+    return { name, ch, day: m.postOn, slot, title, held, override, score: rv.score == null ? null : rv.score, stages: st, live: !!(st.render.live || st.checks.live) };
   }).sort((a, b) => (a.day === b.day ? ['web', 'tech', 'c3'].indexOf(a.ch) - ['web', 'tech', 'c3'].indexOf(b.ch) : a.day < b.day ? 1 : -1));
   return { now: new Date(now).toISOString(), today, github: g.state, warn: warns, reels: out };
 }

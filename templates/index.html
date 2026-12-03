@@ -1157,12 +1157,12 @@
   // and the same three buttons, so every due slot can be copied, saved and marked without opening it
   function reelCard(s, meta, compact){
     var w = when(s, meta), card = el('article', 'reel' + (compact ? ' compact' : '')), b = el('div', 'body'); card.setAttribute('data-reel', s.name);
-    var nm = el('div', 'name', label(s));   // the post's first line once it loads (21 Nov 2026: the build note read as jargon)
+    var nm = el('div', 'name', label(s)), ovl = overrideOn(s.name) ? el('div', 'ai ovr', 'Owner override') : null;   // the post's first line once it loads (21 Nov 2026: the build note read as jargon)
     if (compact) { var t2 = el('div', 'top2'), pl = el('button', 'play'), tx = el('div'); pl.type = 'button'; pl.setAttribute('aria-label', 'Play ' + label(s));
       if (s.cover) pl.style.backgroundImage = 'url(' + s.cover + ')'; pl.addEventListener('click', function(){ openReel(s.name, false); });
-      tx.appendChild(el('div', 'when' + w[1], w[0])); tx.appendChild(nm); t2.appendChild(pl); t2.appendChild(tx); b.appendChild(t2); }
+      tx.appendChild(el('div', 'when' + w[1], w[0])); tx.appendChild(nm); if (ovl) tx.appendChild(ovl); t2.appendChild(pl); t2.appendChild(tx); b.appendChild(t2); }
     else { card.appendChild(player(s));
-      b.appendChild(el('div', 'when' + w[1], w[0])); b.appendChild(nm);
+      b.appendChild(el('div', 'when' + w[1], w[0])); b.appendChild(nm); if (ovl) b.appendChild(ovl);
       if (meta.about) b.appendChild(el('p', 'about', meta.about));   // a reel's one-line description
       b.appendChild(el('div', 'ai' + (meta.aiLabel === true ? ' on' : ''), meta.aiLabel === true ? 'AI label: yes. Turn on AI info for this reel on Instagram (Post now does it for you).' : meta.aiLabel === false ? 'AI label: no. Nothing here passes as real footage.' : 'AI label: not decided yet.'));
       b.appendChild(el('div', 'meta', 'Rendered ' + new Date(s.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · ' + mb(s.size))); }
@@ -1326,10 +1326,11 @@
   // Today = the workflow board only (owner, 26 Nov 2026); the ready reels live at the top of the reels menu. A reel counts only when its journey
   // status is ready (critic READY on main); no data or old data = none, with a plain line saying why.
   function jOld(j){ return !!j && (!!j.stale || Date.now() - Date.parse(j.now) > 15 * 60e3); }   // marked stale by the server, or older than 15 minutes (a copy kept on this phone)
+  function overrideOn(n){ var r = jLast && (jLast.reels || []).filter(function(y){ return y.name === n; })[0]; return !!(r && r.override); }   // the owner's own line in the review file (3 Dec 2026)
   function readyReels(){ var j = jLast, out = [];
     if (!j || jOld(j) || !DATA) return out;
     var c = DATA.c, end = Date.parse(j.today + 'T00:00:00+05:30') + DAY, reels = j.reels || [];
-    ((DATA.d && DATA.d.showreels) || []).filter(function(x){ var m = c[x.name] || {}; if (ticks[x.name] || !x.video || m.hidden || m.sample || dueOf(x, m) >= end) return false;
+    ((DATA.d && DATA.d.showreels) || []).filter(function(x){ var m = c[x.name] || {}; if (ticks[x.name] || !x.video || (m.hidden && !overrideOn(x.name)) || m.sample || dueOf(x, m) >= end) return false;
       var r = reels.filter(function(y){ return y.name === x.name; })[0]; return !!r && status(r).k === 'ready'; })
       .sort(function(x, y){ return dueOf(x, c[x.name] || {}) - dueOf(y, c[y.name] || {}); }).forEach(function(x){ out.push(x); });
     return out; }
