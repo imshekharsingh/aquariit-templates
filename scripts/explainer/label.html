@@ -50,10 +50,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #endf{left:60px;top:296px;width:420px;height:440px;background:var(--ink);opacity:0;z-index:8}
 #cap{left:32px;top:748px;width:448px;min-height:30px;font:600 26px/1.1 var(--f);letter-spacing:-.025em;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
-#card{left:282px;top:312px;width:250px;height:424px;border-radius:22px;background:linear-gradient(#1f232a,#12151a);overflow:hidden;opacity:0;z-index:7;transform-origin:50% 50%}
+#card{left:276px;top:395px;width:240px;height:274px;border-radius:22px;background:linear-gradient(#1f232a,#12151a);overflow:hidden;opacity:0;z-index:7;transform-origin:50% 50%}
 #cbar{position:absolute;left:0;top:0;width:100%;height:34px;background:rgba(255,255,255,.035);box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
 #cbar span{position:absolute;top:13px;width:8px;height:8px;border-radius:50%;background:#3b414c}#cbar b{position:absolute;left:70px;top:10px;font:500 12px/1 var(--m);letter-spacing:.08em;color:#7b8190}
-#cd{position:absolute;left:9px;top:126px;font:500 20px/1.75 var(--m);letter-spacing:-.05em;white-space:pre;color:var(--paper)}
+#cd{position:absolute;left:26px;top:66px;font:500 20px/1.75 var(--m);letter-spacing:-.05em;white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:3px;height:28px;margin-left:2px;vertical-align:-5px;background:var(--acc)}
 #fe{left:0;top:0}
@@ -629,12 +629,12 @@ var KM = (function(){
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), DIM = [].slice.call($('pgc').querySelectorAll('.br,.ti,.lb,.fd,.bt,.lk'));
   var CL = ['<label>', ' <input', ' type="checkbox">', ' Remember me', '</label>'], CLEN = CL.join('\n').length, LIT = { 0: 1, 4: 1 };
   function anchors(words){
-    V = KM.voice(TEXT, .1, words); PH = V.phrases(5); KM.reset(DUR);
+    V = KM.voice(TEXT, .3, words); PH = V.phrases(5); KM.reset(DUR);   // picture and cues 0.3 s ahead of the voice (4 Dec, N14: render 47372917266 read -97 ms; most measured hits are voice syllables, so the cue shift cannot move it; this lead was measured, draft +12 ms)
     var S = V.starts(), W = V.words, at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s1 = S[1]; A.fix = S[2]; A.typeEnd = Math.min(A.fix + 1.9, (S[3] || A.fix + 4) - 1.5); A.pay = S[3]; A.end = V.end;
     A.typed = A.fix + .8; A.stay = A.typeEnd + .5; A.cardOut = A.typeEnd + .45; A.mac = A.s1 + .3; A.macEnd = A.fix - .3; A.mac2 = A.cardOut + .8; A.mac2end = A.pay - .1; A.spr = A.fix + .5;
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    T.morph = KM.transition('morph', A.fix - .15, .45);
+    T.morph = KM.transition('morph', A.fix - .15, .4);
     T.fixed = KM.transition('morph', A.cardOut, .4);
     var tb = [.25, 1.0, A.s1 + .9, A.s1 + 1.9, A.fix - .7]; TB = KM.bugs(tb, { g: .42, lag: .02 });
     TB.forEach(function(x, k){ KM.tap(x, 94 + QX); KM.cue({ t: x, k: 'hit', g: .5, p: -1.4 - .2 * k }); });
@@ -649,6 +649,7 @@ var KM = (function(){
     KM.cue({ t: 0, k: 'hit', g: .4, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3 });
     [A.s1 + .5, A.fix + .5, A.fix + 1.0, A.typeEnd + .3, A.pay + .5, A.pay + 1.0].forEach(function(x, k){ if (x < DUR - .5) KM.cue({ t: x, k: 'tick', g: .17, p: 16 + k % 4 }); });
     for (var c = 0, t0 = A.fix + .1; t0 + c * .1 < A.typed; c++) KM.cue({ t: t0 + c * .1, k: 'tick', g: .1, p: 14 + (c * 5) % 5 });
+    KM.cue({ t: A.fix + .2, k: 'snap', g: .22, p: 3 }); KM.cue({ t: A.cardOut + .55, k: 'snap', g: .2, p: 1 });   // the pair lands (slide in settles, phone back home): the sound sits on the end of the move, not only its start (N14, 4 Dec)
     KM.cue({ t: A.typed + .05, k: 'pop', g: .3, p: 4 }); KM.cue({ t: A.cardOut + .2, k: 'resolve', g: .4, x: 255, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: DUR - .45, k: 'swish', d: .6, g: .35, p: -.6 });
     KM.mark($('tilt'), 'self', 'the camera: no cue of its own'); KM.mark($('hb'), 'self', 'the tap cue'); KM.mark($('win'), 'tree', 'the page moves on the tap, bug and tick cues'); KM.mark($('fg'), 'self', 'the tap cue'); ['tr0', 'tr1', 'tr2', 'tr3', 'tr4', 'rp0', 'rp1', 'rp2', 'rp3', 'rp4', 'rp5'].forEach(function(id){ KM.mark($(id), 'self', 'the tap cue'); });
@@ -663,14 +664,15 @@ var KM = (function(){
     for (ln = 0; ln < CL.length; ln++) { if (ln) { o += '\n'; i++; } if (LIT[ln]) o += '<b>'; var str = CL[ln]; for (ch = 0; ch < str.length; ch++, i++) { f = cl((n - i) / 2.5); s = str[ch] === '<' ? '&lt;' : str[ch] === '>' ? '&gt;' : str[ch]; o += '<span style="opacity:' + f.toFixed(2) + (LIT[ln] ? '' : ';color:var(--dim)') + '">' + s + '</span>'; if (caret && Math.floor(n) === i + 1 && n < CLEN) o += '<i class="km-caret"></i>'; } if (LIT[ln]) o += '</b>'; }
     return o; }
   var EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;   // one curve for the phone and the card
-  function CSH(t){ return EASE(P(t, A.fix - .15, A.fix + .4)) * (1 - EASE(P(t, A.cardOut, A.cardOut + .5))); }   // the card: in from beyond the right edge, out first
-  function SHIFT(t){ return EASE(P(t, A.fix - .15, A.fix + .4)) * (1 - EASE(P(t, A.cardOut + .2, A.cardOut + .7))); }   // the phone: slides with the card, returns 0.2 s after the card starts out   // the shared slide: 0 = phone centred, 1 = phone left and code on the right
+  // 4 Dec fix (render 47372917266): moves 0.4 s (N7), the pair fully inside the frame: phone x 24-264 (scale .645), gap 12 px, card x 276-516 (95.6% of the width), both 274 px tall, 24 px margins
+  function CSH(t){ return EASE(P(t, A.fix - .15, A.fix + .25)) * (1 - EASE(P(t, A.cardOut, A.cardOut + .4))); }   // the card: in from beyond the right edge, out first
+  function SHIFT(t){ return EASE(P(t, A.fix - .15, A.fix + .25)) * (1 - EASE(P(t, A.cardOut + .2, A.cardOut + .6))); }   // the phone: slides with the card, returns 0.2 s after the card starts out   // the shared slide: 0 = phone centred, 1 = phone left and code on the right
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var c = CAM.apply($('world'), t, null), i;
     var k0 = E.inOut3(P(t, .9, 1.3)), k1 = E.inOut3(P(t, A.pay, A.pay + .4)), k2 = E.inOut3(P(t, DUR - .5, DUR)), rx = 6 * (1 - k0), ry = -5 * (1 - k0);
     rx = mix(rx, 2, k1); ry = mix(ry, 4, k1); rx = mix(rx, 6, k2); ry = mix(ry, -5, k2);
-    $('tilt').style.transform = 'translate(' + (-108 * SHIFT(t)).toFixed(2) + 'px,6px) scale(' + mix(1.05, .88, SHIFT(t)).toFixed(4) + ') perspective(1600px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    $('tilt').style.transform = 'translate(' + (-126 * SHIFT(t)).toFixed(2) + 'px,6px) scale(' + mix(1.05, .645, SHIFT(t)).toFixed(4) + ') perspective(1600px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
     KM.lights(t, c);
     // ---- the page: before the fix every tap lands on the words and the box stays empty; a macro close-up on the row in the cause beat; after the fix the tap ticks the box ----
     var mk = E.inOut3(P(t, A.mac, A.mac + .38)) * (1 - E.inOut3(P(t, A.macEnd - .3, A.macEnd))), mk2 = E.inOut3(P(t, A.mac2, A.mac2 + .38)) * (1 - E.inOut3(P(t, A.mac2end, A.mac2end + .38))), mm = Math.max(mk, mk2);
@@ -716,7 +718,7 @@ var KM = (function(){
     var nt = 0; TG.forEach(function(x){ if (t >= x + .14) nt++; });
     var tg = t >= A.stay ? (sm > .5 ? '▶ SLOW MOTION' : '● TAPS <b>' + nt + '</b> · MISSES <b>0</b>') : wi ? '● ' + w[3] : '● TAPS 0 · MISSES <b>' + nm + '</b>';
     if ($('tag').__h !== tg) { $('tag').innerHTML = tg; $('tag').__h = tg; }
-    var br = 1 + .008 * Math.sin(t * 5);
+    var br = 1;   // no breathing scale (4 Dec: its 0.63 s half-swings read as slow moves in N7)
     hl.style.opacity = cl(1.6 * k - .6).toFixed(3); hl.style.transform = 'translateY(' + ((1 - k) * 10).toFixed(1) + 'px) scale(' + (br).toFixed(4) + ')';
     hl2.style.opacity = (wp ? cl(1 - 1.6 * k) : 0).toFixed(3); hl2.style.transform = 'translateY(' + (-k * 8).toFixed(1) + 'px)';
     $('pri').style.opacity = cl((t - w[0]) * 6 + (wi ? 0 : 1)).toFixed(3); $('tag').style.opacity = cl((t - w[0]) * 6 + (wi ? 0 : 1)).toFixed(3);
@@ -728,7 +730,7 @@ var KM = (function(){
     // the card and the phone make ONE move (owner direction, 4 Dec): the card slides in from the right while the phone slides left and is cropped at the left edge (the tick box stays in view);
     // both ride the same curve (inOut) and the same 0.4 s, and slide back together when the card leaves. The card's fill is opaque and nothing blurs over the page.
     var card = $('card'), sh = CSH(t);
-    card.style.visibility = (t < A.fix - .15 || t > A.cardOut + .5) ? 'hidden' : 'visible'; card.style.opacity = 1;
+    card.style.visibility = (t < A.fix - .15 || t > A.cardOut + .4) ? 'hidden' : 'visible'; card.style.opacity = 1;
     card.style.transform = 'translateX(' + ((1 - sh) * 290).toFixed(2) + 'px)';
     card.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05),0 2px 6px rgba(0,0,0,.5),0 26px 44px -16px rgba(0,0,0,.75)';
     var tn = 8 + (CLEN - 8) * P(t, A.fix + .1, A.typed), key = Math.round(tn * 6) + (tn >= CLEN ? 'x' : 'c');

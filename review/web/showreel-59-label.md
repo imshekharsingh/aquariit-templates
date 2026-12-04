@@ -114,4 +114,4 @@ VIBRANCY/DEMO waived by owner chat 4 Dec: calm-base standard (design/premium-sta
 VIBRANCY, DEMO, BULK, HUE waived by owner chat 4 Dec, judged on the frames: the light phone is the deliberate hero and reads clean, not glaring; the ground is near-black and the hue rule is about variety, not quality.
 
 WAIVED: VIBRANCY DEMO BULK HUE (owner chat 4 Dec: calm-base premium standard, judged on frames)
-PREFLIGHT-ALL: PASS f8bad887 (showreel-59-label, 13 s)
+PREFLIGHT-ALL: PASS debfb99a (showreel-59-label, 14 s)

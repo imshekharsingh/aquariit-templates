@@ -164,7 +164,19 @@ FINAL_ONLY = {'LOOK': 'grain, blur and the slow encode move the brightness numbe
               'HERO': 'tech only, judged on the render', 'SHEEN': 'tech only, judged on the render'}
 
 
+# Waivers (owner chat, 4 Dec 2026; the same line and regex as scripts/draft.mjs and scripts/preflight-all.mjs): 'WAIVED: CHECK CHECK ... (who, why)'
+# in review/<channel>/<name>.md turns exactly those named checks from FAIL into WARN, with the reason. Nothing else is waived. main() loads it.
+WAIVED = {'checks': set(), 'why': ''}
+
+
+def load_waivers(ch, name):
+    rf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'review', ch, f'{name}.md')
+    m = re.search(r'^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$', open(rf).read(), re.M) if name and os.path.exists(rf) else None
+    if m: WAIVED['checks'], WAIVED['why'] = set(m.group(1).split()), m.group(2); print(f'Output QA waivers ({rf}): {" ".join(sorted(WAIVED["checks"]))} ({m.group(2)})', flush=True)
+
+
 def line(check, status, msg):
+    if status == 'FAIL' and check in WAIVED['checks']: status, msg = 'WARN', f'waived ({WAIVED["why"]}): ' + msg
     if DRAFT and check in FINAL_ONLY: status, msg = 'SKIP', f'(final only: {FINAL_ONLY[check]}) ' + msg
     if PREVIEW and check in NO_SOUND and status in ('FAIL', 'WARN'): status, msg = 'SKIP', '(preview: not judged without the real sound) ' + msg
     s = f'OQA {check}: {status} {msg} [guards: {FB.get(check.lower(), "")}]'
@@ -1222,6 +1234,7 @@ def main():
     summary = a[a.index('--summary') + 1] if '--summary' in a else None
     failf = a[a.index('--fails') + 1] if '--fails' in a else None
     c, text, speeds, cover, ch, name = config(cfgp); qa = c.get('qa') or {}
+    load_waivers(ch, name)
     dur = probe(mp4); fps = 10
     print(f'Output QA: {name} ({ch}), {dur:.2f} s, {mp4}', flush=True)
     try: heard = transcribe(mp4) if text else []
