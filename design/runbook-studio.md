@@ -14,7 +14,7 @@ Moved from CLAUDE.md on 14 Nov 2026.
 ## Owner decisions of 25 Nov 2026 (replace anything below that says otherwise)
 - Ask before anything costly: any job over about $5, any render past 2, any new side job or tooling job: the owner chat asks in chat with a plain cost estimate and moves only on a yes (still no taste or preview questions). A session that would pass its stated cap stops and messages the owner chat.
 - Stage updates: every build session sends the owner chat session a one-line message at each stage (build pushed, stills approved, render started, Output QA result, critic verdict). The owner chat tells the owner each stage in one line, unasked, and sets a wake-up (send_later) so it never waits for the owner to ask. If a builder cannot start the critic, the owner chat starts it at once (create_session, tag critic, model claude-opus-5-5).
-- No skip days (design/runbook-daily.md): a NOT READY reel is fixed and posted the same day; the owner chat asks the owner to approve the fix render with its cost.
+- Schedule (4 Dec 2026): see design/runbook-daily.md; a reel not clear by 21:00 IST is held and reported. The owner chat checks the frames itself before telling the client a reel is ready; a 3rd render needs the client's yes with its cost.
 
 ## Projects on the board (owner, 26 Nov 2026)
 Any running work that is not a channel reel (the 3D kit, an app or tooling fix) is a project on the app's Today board, so its progress and status show without asking.
@@ -86,3 +86,14 @@ Any running work that is not a channel reel (the 3D kit, an app or tooling fix) 
   large files; one stills sheet and one contact sheet per reel; no subagents; no polling (one check-in per GitHub job); text checks (Output
   QA, reel-status, voice check, qa.txt) instead of viewing frames where a check exists; fix a reel with ONE re-render, never several; stop
   and report instead of retrying a failing approach more than twice; a reply to the owner is short.
+
+## Operating notes moved from CLAUDE.md (4 Dec 2026)
+- Accounts: @webin20sec (web), @techin20sec (tech; Mon/Wed/Fri until a tech reel reaches 1,000+), Turns Out @itturns.out (`c3`). This week (from 2 Dec) only web posts, 14:00 IST (slots in design/slots.json); tech and Turns Out are paused until the client's go. Each reel 15-18 s, the fix on screen in the first second, one fix (audit rules A1-A6 at the top of each design/rules-*.md).
+- Every reel needs its entry in templates/showreels/captions.json ("channel", "postOn", "postAt", "concept"; npm run check fails without it). previews.json needsOwner is always false.
+- Scheduled tasks: Daily owner chat 04:43 IST, Daily studio run 04:47, Spare usage night Tue 22:44, Studio probe hourly 06:00-21:00 (design/probe.md), Turns Out task 05:11 (paused with the channel).
+- Models: Fable only for daily reel builds and their reviewers, lean; side jobs, owner chat, tooling and status checks on sonnet or haiku; a session that starts a child passes the model. One session = one task, one branch; one heavy session at a time. No subagents, no polling (send_later for a wake-up). Say a task's size first; M or bigger waits for a go unless approved.
+- App, tooling and kit work goes to the other account's queue (design/handoff.md) only when the client says so; it is stopped now. No app change is called fixed until the App probe passes.
+- Talk to the client in plain words: the answer in one line, then short bullets, no tool names or run numbers; anything that needs them last as one action. The reviewer is called "reviewer" in everything the client reads; in the repo the marker "CRITIC: READY", the critic tag and design/critic.md keep their names (scripts read them).
+- Output QA: every client complaint becomes a check in scripts/qa/ the same day and a line in design/owner-feedback.md. Shot variety fails a reel over 60% of one shot. Verify the rendered MP4, never only the input.
+- Facts on screen are checked against a primary source. Images are code only (tech may use free real media with a licence per file, design/safety.md). Scenes are single files; external origins only fonts.googleapis.com and fonts.gstatic.com.
+- Owner-override line "OWNER OVERRIDE: post render <n> (<date>)" in a review file makes a reel postable (design/runbook-reels.md "Post now").

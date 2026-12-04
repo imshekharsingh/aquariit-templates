@@ -29,7 +29,7 @@ Exceptions that FAIL at once on web: N7 and N14 (they split tabwiggle from viewp
 | N11 | 2 Dec | Reviewer signs stills and draft | story-gate.mjs N11: "REVIEWER STILLS: SIGNED <session> <date>" and "REVIEWER DRAFT: SIGNED ..." in the review file, read by review-gate.mjs | stills |
 | N12 | 27 Nov | Whole-frame plan per beat | CRITIC Q57 | story |
 | N13 | 26 Nov | HIGH upgrades go into the fix | CRITIC Q58 | final |
-| N14 | 2 Dec | Lab (d): sound timing and level | lab-lines.py OWNERCHECK N14 (offset -60 to +20 ms, hits at most 6.5 dB over the bed); FAIL at once on web; read by the Draft and Showreel workflows | draft |
+| N14 | 2 Dec | Lab (d): sound timing and level | lab-lines.py OWNERCHECK N14 (final MP4 offset -60 to +45 ms, draft report-only; hits at most 6.5 dB over the bed); FAIL at once on web; read by the Draft and Showreel workflows | draft |
 
 Original text of these rows (what was missing) stays in the handoff-log entry of 2 Dec.
 

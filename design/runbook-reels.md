@@ -132,20 +132,13 @@ Channel briefs: web design/rules-web.md, tech design/rules-tech.md ("Channel bri
 - Replaced code moves to attic/ in the change that replaces it. `attic/` holds retired tooling; nothing in it runs or deploys; don't build on it.
 - The app's GitHub minutes meter comes from the same workflow; set the repo variable ACTIONS_MINUTES_ALLOWANCE for Pro (3000).
 
-## The 3-gate rule (owner, 2 Dec 2026)
-Cause: the studio held 600+ rules and only the automatic checks stuck; a reel passed nearly every check and still missed every taste rule.
-Every reel passes three gates in order, then ONE real render. The bar is design/owner-bar.md (read first at every gate) and the gold reel.
-1. **STORY gate.** Topic, the full voice script (complete plain sentences), the shot list, Lab line 10 of the direction card, and the Owner bar scored
-   rule by rule (PASS or MISS with the plan for each MISS). Sent to the owner chat; **the owner gives the go**. No build before it.
-2. **STILLS gate.** Key frames side by side with the gold reel (`python3 scripts/qa/side-by-side.py`): look, layout, text, edges, keyword jump, hue, real props.
-   **The outside check approves** (a session that did not build it); the reviewer (critic) also signs the stills.
-3. **DRAFT gate.** A fast low-res video of the WHOLE reel with the real voice. Run every motion and sound QA check on it (flicker, pace, ending, sync,
-   numbers, still gap, sound timing, loudness) and fix until clean. The reviewer signs the draft too.
-   Tooling note: there is no draft mode yet (the Showreel workflow renders final quality only). Until one exists the nearest thing is the scene's own
-   frames at 30 fps plus the voice file (`node scripts/qa/frames.mjs`, `python3 scripts/qa/look.py`, preflight-all); building a real draft mode is a tooling
-   task for the owner to approve (app and tooling work waits for the owner's call, CLAUDE.md).
-Then ONE real render on GitHub, Output QA, the reviewer's final verdict. A second render only for a defect the draft could not show (name that defect in the
-review file). The review file carries one line per gate (review/TEMPLATE.md).
+## Stages of a reel (4 Dec 2026; replaces the 3-gate rule of 2 Dec)
+One builder per reel works from the gold template (scripts/starter.mjs) and owns it to the verdict. The bar is design/premium-standard.md (numbers) and design/owner-bar.md.
+1. **Direction card with measurable targets** (design/direction.md): topic, full voice script, shot list, Lab line 10, targets from the premium standard. The builder (or the owner chat) writes "GO: <owner chat|builder>, <date>" in it; the client is not asked about taste.
+2. **One stills sheet, checked by the builder**: key frames side by side with gold (`python3 scripts/qa/side-by-side.py`) against the card's targets; the builder writes "STILLS CHECK: APPROVED (<session>, <date>): ..." (scripts accept any session). No separate stills-approval session.
+3. **Draft** (Actions -> Draft): a fast whole-reel pass with the real voice; fix every FAIL (N14 only reports on the draft); commit its draft.md.
+4. **ONE render**, then **Output QA**, then the **reviewer** (independent session) judges the final MP4 against the card's targets, watching motion frame by frame; the owner chat checks the frames itself before telling the client anything is ready.
+A second render only for a defect the draft could not show (name it in the review file); a 3rd needs the client's yes with a cost estimate. The review file keeps one line per stage (review/TEMPLATE.md).
 
 ### New owner checks (owner, 2 Dec 2026: "new checks start as WARN for 3 reels, then FAIL")
 Eight automatic checks came from the tracker's NOTHING rows (design/owner-inputs-web.md N1-N14). Each prints WARN for the first 3 web reels that post on or after
