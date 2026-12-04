@@ -657,7 +657,7 @@ var KM = (function(){
     KM.sfx($('card'), A.fix - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('cd'), 'tree', 'the typing ticks');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .135); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .085); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   function codeHtml(n, caret){ var o = '', i = 0, ln, ch, f, s;
