@@ -17,7 +17,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
 #tilt{left:0;top:0;width:540px;height:960px;transform-origin:270px 540px}
 #ph{left:84px;top:306px;width:372px;height:424px;border-radius:48px;background:linear-gradient(#17181b,#0d0e10);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1.5px #2b2d31,0 36px 70px -20px rgba(0,0,0,.8)}
-#win{left:94px;top:316px;width:352px;height:404px;border-radius:38px;overflow:hidden;background:#7fdfc9}
+#win{left:94px;top:316px;width:352px;height:404px;border-radius:38px;overflow:hidden;background:#6fcbb5}
 #lite{position:absolute;left:0;top:0;width:352px;height:520px;z-index:4;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(0,0,0,.05) 100%)}
 #shine{position:absolute;left:-352px;top:0;width:352px;height:520px;z-index:5;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 62%);opacity:0}
 .isl{position:absolute;left:128px;top:10px;width:96px;height:26px;border-radius:13px;background:#0c0c0e;z-index:3}
@@ -26,7 +26,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .br i{display:block;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#2b2d31,#0d0e10)}
 .ti{position:absolute;left:20px;top:86px;font:700 30px/1 var(--t);letter-spacing:-.02em;color:#15171a}
 .lb{position:absolute;left:22px;font:600 13px/1 var(--t);color:#2f6b5c}
-.fd{position:absolute;left:20px;width:312px;height:46px;border-radius:12px;background:#b4f0df;box-shadow:inset 0 0 0 1.5px #5fc2aa;overflow:hidden}
+.fd{position:absolute;left:20px;width:312px;height:46px;border-radius:12px;background:#a8e7d6;box-shadow:inset 0 0 0 1.5px #4fae97;overflow:hidden}
 .fd span::after{content:'';position:absolute;right:-5px;top:16%;width:2px;height:68%;background:#15171a;opacity:var(--caret,0)}
 .fd span{position:absolute;left:16px;top:0;line-height:46px;font-family:var(--t);font-size:17px;font-weight:400;white-space:nowrap;color:#15171a}
 .rm{position:absolute;left:20px;top:296px;width:312px;height:52px}
@@ -50,8 +50,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #endf{left:60px;top:296px;width:420px;height:440px;background:var(--ink);opacity:0;z-index:8}
 #cap{left:32px;top:738px;width:448px;min-height:30px;font:600 26px/1.1 var(--f);letter-spacing:-.025em;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
-#card{left:34px;top:360px;width:472px;height:196px;border-radius:24px;background:linear-gradient(#1a1b1f,#0f1013);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 0 #050506,0 34px 60px -18px rgba(0,0,0,.8);overflow:hidden;opacity:0;z-index:7}
-#cd{position:absolute;left:18px;top:24px;font:500 24px/1.45 var(--m);white-space:pre;color:var(--paper)}
+#card{left:34px;top:346px;width:472px;height:214px;border-radius:24px;background:linear-gradient(#1f232a,#12151a);overflow:hidden;opacity:0;z-index:7;transform-origin:50% 100%}
+#cbar{position:absolute;left:0;top:0;width:100%;height:34px;background:rgba(255,255,255,.035);box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
+#cbar span{position:absolute;top:13px;width:8px;height:8px;border-radius:50%;background:#3b414c}#cbar b{position:absolute;right:20px;top:10px;font:500 12px/1 var(--m);letter-spacing:.08em;color:#7b8190}
+#cd{position:absolute;left:20px;top:50px;font:500 24px/1.45 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:3px;height:28px;margin-left:2px;vertical-align:-5px;background:var(--acc)}
 #fe{left:0;top:0}
@@ -79,7 +81,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <div id="pri" class="a"></div>
 <div id="tag" class="a" data-hook></div>
 <div id="tz" class="a"></div>
-<div id="card" class="a"><div id="cd"></div></div>
+<div id="card" class="a"><div id="cbar"><span style="left:18px"></span><span style="left:33px"></span><span style="left:48px"></span><b>login.html</b></div><div id="cd"></div></div>
 <div id="fadeb" class="a"></div><div id="endf" class="a"></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
@@ -654,7 +656,7 @@ var KM = (function(){
     KM.sfx($('card'), A.fix - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('cd'), 'tree', 'the typing ticks');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .14); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .098); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   function codeHtml(n, caret){ var o = '', i = 0, ln, ch, f, s;
@@ -670,7 +672,8 @@ var KM = (function(){
     // ---- the page: before the fix every tap lands on the words and the box stays empty; a macro close-up on the row in the cause beat; after the fix the tap ticks the box ----
     var mk = E.inOut3(P(t, A.mac, A.mac + .38)) * (1 - E.inOut3(P(t, A.macEnd - .3, A.macEnd))), mk2 = E.inOut3(P(t, A.mac2, A.mac2 + .38)) * (1 - E.inOut3(P(t, A.mac2end, A.mac2end + .38))), mm = Math.max(mk, mk2);
     var zz = 1 + (MACRO - 1) * mk + (MAC2 - 1) * mk2, tx = mk * (176 - QX * MACRO) + mk2 * (176 - 176 * MAC2), ty = mk * (200 - QY * MACRO) + mk2 * (190 - QY * MAC2);
-    DIM.forEach(function(el){ el.style.opacity = (1 - .8 * mm).toFixed(3); });
+    var cdim = E.inOut3(P(t, A.fix - .15, A.fix + .15)) * (1 - E.inOut3(P(t, A.cardOut, A.cardOut + .3)));   // the page dims behind the code card
+    DIM.forEach(function(el){ el.style.opacity = (1 - .8 * Math.max(mm, .6 * cdim)).toFixed(3); });
     var PX = function(x){ return tx + zz * x; }, PY = function(y){ return ty + zz * y; };   // page px to window px
     $('pgc').style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + zz.toFixed(4) + ')';
     t1.style.setProperty('--caret', (t > A.s1 + .3 && t < A.macEnd - .3 && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0);
@@ -719,9 +722,13 @@ var KM = (function(){
     if ($('tz').__e !== endt) { $('tz').textContent = endt ? 'TAP · WRAP · TICK' : 'FIX: WRAP IT IN A LABEL'; $('tz').__e = endt; }
     $('tz').style.opacity = endt ? (P(t, DUR - 3.4, DUR - 3.1) * (1 - P(t, DUR - .5, DUR - .25))).toFixed(3) : (P(t, .05, .25) * (1 - P(t, A.s1 - .1, A.s1 + .1))).toFixed(3);
     // ---- the code card over the phone (the one line typed large, solid from its first frame); leaves for the taps ----
-    var card = $('card'), cOut = P(t, A.cardOut, A.cardOut + .1);
-    var cOn = (t >= A.fix - .15 && cOut < 1 ? 1 : 0), ent = E.out3(P(t, A.fix - .15, A.fix + .12));
-    card.style.opacity = cOn; card.style.transform = 'translateY(' + ((1 - ent) * 26).toFixed(1) + 'px) scale(' + mix(.96, 1, ent).toFixed(4) + ')';
+    // the card flows in (owner, 4 Dec: "the code tile just pops in like a black patch"): opacity 0.3 s, rise + scale + blur + soft shadow over 0.38 s, the page behind dims with it;
+    // it flows out the same way (0.3 s). Its fill stays opaque; the page behind is already dimmed while its opacity climbs, so no text shows through a half-faded card.
+    var card = $('card'), s0 = A.fix - .15, ei = E.inOut3(P(t, s0, s0 + .38)), eop = E.out3(P(t, s0, s0 + .3)), eo = E.inOut3(P(t, A.cardOut, A.cardOut + .3)), live = ei * (1 - eo);
+    card.style.opacity = (eop * (1 - eo)).toFixed(3); card.style.visibility = (t < s0 || eo >= 1) ? 'hidden' : 'visible';
+    card.style.transform = 'translateY(' + ((1 - ei) * 30 + eo * 14).toFixed(1) + 'px) scale(' + (mix(.94, 1, ei) - .02 * eo).toFixed(4) + ')';
+    card.style.filter = 'blur(' + ((1 - ei) * 7 + eo * 4).toFixed(2) + 'px)';
+    card.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.16 * live).toFixed(3) + '),inset 0 0 0 1px rgba(255,255,255,' + (.05 * live).toFixed(3) + '),0 2px 6px rgba(0,0,0,' + (.55 * live).toFixed(3) + '),0 8px 0 rgba(5,6,8,' + live.toFixed(3) + '),0 34px 60px -18px rgba(0,0,0,' + (.8 * live).toFixed(3) + ')';
     var tn = CLEN * P(t, A.fix + .35, A.typeEnd), key = Math.round(tn * 6) + (tn >= CLEN ? 'x' : 'c');
     if (key !== cdKey) { $('cd').innerHTML = codeHtml(tn, tn < CLEN); cdKey = key; }
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typeEnd + .05, .4, 'var(--soft)'); });
