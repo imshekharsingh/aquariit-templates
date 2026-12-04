@@ -1953,3 +1953,4 @@ Format (at most 6 lines):
 ## 2026-12-04 · claude/web-label-premium · Web showreel-59-label: premium look rebuild (render 3 pending draft)
 - Done: label.html rebuilt in the R-premium look (lit slab card with side, shadow and light pool; tilted wide, macro, pull-back framings; dashed tap area that springs from the box to the whole row; embossed box, drawn tick, dip; TAPS and MISSES tiles; one sheen), same story and voice, reviewer render-1 fixes kept. Local stills clean, preflight-all PASS, build note in review/web/showreel-59-label.md. Hidden until the reviewer writes CRITIC: READY.
 - Left: Draft workflow (move median, sound timing), draft.md, the ONE render, Output QA, Tests card, the fresh reviewer (cap $3).
+- 2026-12-04 premium rebuild: Draft run 47281006616 PASS 02c8b60f on the first try (N7 0.37 s, N14 -39 ms, N5 warns 0.13); draft.md committed; ONE render next.
