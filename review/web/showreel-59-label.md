@@ -32,7 +32,6 @@ PREMIUM: animation 7/10 (builder: t 0.25 and 1.0 the missed taps, t 8.5 the box 
 
 REVIEWER STILLS: SIGNED session_01AYvWRkDZuqNYopGnFZP7bc 2026-12-04
 REVIEWER DRAFT: SIGNED session_01AYvWRkDZuqNYopGnFZP7bc 2026-12-04 (the stills check session also read the draft contact sheet; the reviewer session re-checks both on the final MP4)
-PREFLIGHT-ALL: PASS 88f05c9b (showreel-59-label, 15 s)
 
 ## Reviewer, render 1 (study/showreel-59-label-r1; 4 Dec 2026; fresh session, did not build it)
 Looked at: the real MP4 (15.0 s, 60 fps) at phone size every 0.5 s, the gold side-by-side sheet (tabwiggle at 6/19/31/44/56/69/81/94 %), loudness -13.9 LUFS.
@@ -62,3 +61,8 @@ Shot list (15 s, 540x960 scene px; camera = KM.rig with drift 0, every move 0.35
 
 Checks the rebuild must still pass: owner bar 1-20 (design/owner-bar.md), first-second checklist F1-F7 (F7 was "no" on render 1: the outline springing out by 3 s is NOT allowed to give the answer early, so F7 stays the known miss unless the builder finds an honest proof by 3 s), rules-web rule 12 (no backdrop-filter, no live blur on big layers: the dim is opacity, depth is shadow and scale), N7 median move 0.3-0.4 s, sound at most 4 onsets in any second, critic.md question 50 (the R-premium 6 rows).
 Cost and renders: render 1 is used and render 2 was the reviewer fix; this rebuild needs a new Draft run and one real render, which is render 3 for this reel and needs the owner's yes with its cost (the owner chat asks). No render was started by this brief.
+PREFLIGHT-ALL: PASS 02c8b60f (showreel-59-label, 16 s)
+
+## Premium rebuild build note (4 Dec 2026, render 3 for this reel, owner go in the brief)
+Built on the R-premium card: (1) lit object: one key light top-left, a bright top edge, a visible dark side slab under the sign-in card, long contact shadow, a teal light pool behind it, embossed box (inner shadow when empty, gradient fill and top highlight when ticked), one specular sheen across the card on the first fixed tap; the code card is a lit slab above the row (solid from its first frame). (2) three framings: tilted 3/4 wide (rotateX 10, rotateY -8) easing flat 0.9-1.3 s, macro on the row with the rest dimmed to 22 %, pull-back with a slight reverse 3/4 (rotateY +6) for the payoff, tilting back to the first frame's 3/4 at the end; every move 0.3-0.45 s then held. (3) the tap area is a dashed outline: tight on the 26 px box in the bug (red), springs (8 % overshoot, 0.32 s) out to the whole row on the word "label" and turns accent; the tick draws as an SVG stroke in 0.18 s, the box dips to 0.94 and springs back, one soft click per tick, a muted thud per miss, no sound for the camera. Reviewer fixes kept: the box stays ticked from the first fixed tap, readout TAPS n · MISSES 0 live, plus TAPS and MISSES as two big tiles in the lower third. Voice, beats and hue 175 unchanged; email-field typing removed (it was invisible and cost sound onsets).
+Stills: builder-only for the new look (one stills sheet; no outside stills check was run, the old APPROVED line on the direction card is for the render-1 look); the reviewer signs the stills and the draft and answers critic.md question 50. Local stills: EMPTY none, SAFE ZONE ok, OVERLAP none, FLOW continuity 72 %, ELEMENT SOUND 99 %. Known: F7 (proof by 3 s) stays the known miss.

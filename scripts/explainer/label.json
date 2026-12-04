@@ -47,6 +47,16 @@
     6.0,
     10.5,
     "the typed line's highlight sweep sits on its own bracket on purpose: the code card is the subject"
+   ],
+   [
+    1.0,
+    1.5,
+    "the tap ring of a missed tap is drawn over the words it taps, on purpose (the bug is a tap on text)"
+   ],
+   [
+    13.5,
+    14.0,
+    "the tap ring is drawn over the words it taps, on purpose"
    ]
   ]
  },
