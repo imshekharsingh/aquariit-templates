@@ -109,7 +109,9 @@ N14 ONLY BLOCKER?: YES.
 
 ## Finish rebuild, 4 Dec 2026 (owner: "not even close ... the code tile just pops in like a black patch")
 BUILD NOTE: the code card now flows in (opacity 0.3 s, rise + scale .94 -> 1 + blur 7 -> 0 over 0.38 s, soft shadow and lit rim growing with it, the page dims behind it) and flows out the same way (0.3 s) instead of cutting; it gets a title bar (three dots, login.html) so it is a designed tile, not an empty slab; the page tones calmer (deeper teal, one amber accent); cues c.t - .098 (aim the draft at about +30 ms; the final lands about 50 ms earlier, owner-feedback 2 Dec corrected). Output QA POP (scripts/qa/pop.py) measured on render 1: the card pops at 5.57 s (flat dark block, no soft shadow) and its exit at 8.17 s; on the gold reel: nothing. New design/critic.md FINISH section applies to this reel's reviewer.
-PREFLIGHT-ALL: PASS 43fe1dc7 (showreel-59-label, 14 s)
 
 VIBRANCY/DEMO waived by owner chat 4 Dec: calm-base standard (design/premium-standard.md)
 VIBRANCY, DEMO, BULK, HUE waived by owner chat 4 Dec, judged on the frames: the light phone is the deliberate hero and reads clean, not glaring; the ground is near-black and the hue rule is about variety, not quality.
+
+WAIVED: VIBRANCY DEMO BULK HUE (owner chat 4 Dec: calm-base premium standard, judged on frames)
+PREFLIGHT-ALL: FAIL OQA-BULK 0.5s solid near-white shapes (a 7x7 core at 270x480: a finger, a white blob; text strokes do not count) over 150 px for 0.5 s+: 0.0-14.5 s (largest 24719 px at 3.0 s) (+5 more)
