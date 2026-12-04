@@ -4024,5 +4024,56 @@
    ],
    "accent": 1
   }
+ },
+ "showreel-59-label": {
+  "postOn": "2026-12-04",
+  "postAt": "14:00",
+  "caption": "Why is that tiny box so hard to tap? ☑️ The words beside a checkbox are just text, so a tap on them does nothing and you have to hit the small box.\n\nThe fix is one wrapper: put the box and its words inside a label.\n\n<label>\n  <input type=\"checkbox\">\n  Remember me\n</label>\n\nA tap on the label passes to its input, so the whole line becomes the tap target (MDN). In the reel the same taps on the words miss before, and tick the box after.\n\n💾 Save this for your next form, and send it to the friend whose checkbox is hard to hit.\n\nFollow for one web fix a day.",
+  "keywords": [
+   "html label checkbox",
+   "label for input",
+   "checkbox tap target",
+   "bigger tap area",
+   "mobile form UX",
+   "html form tips",
+   "CSS tips"
+  ],
+  "hashtags": [
+   "#html",
+   "#csstips",
+   "#uxdesign",
+   "#webdevelopment",
+   "#frontenddev"
+  ],
+  "channel": "web",
+  "concept": "a sign-in page of an invented brand with a Remember me row: taps on the words miss and the tiny box stays empty (MISSES counts up, red) against the same taps after wrapping box and words in a label, the whole line ticks the box (sky blue); one huge word a beat (MISS, TEXT, LABEL, TAP, 0), step pill, one typed line in an opaque card; navy-black ground",
+  "about": "4 Dec web reel: topic from design/topic-bank.md (label wraps a checkbox and its words, so the whole line is the tap target); MDN label page read 4 Dec; the fix shown in the first second (owner audit rule A2), counter of missed taps from frame 0",
+  "aiLabel": false,
+  "experiment": {
+   "id": "web-miss-counter",
+   "change": "a MISSES counter climbing from the first tap, the fixed result teased in the first second as a small chip, one huge word a beat, new ground hue (215)",
+   "vs": "median"
+  },
+  "palette": "black",
+  "style": {
+   "lengthS": 16,
+   "wordsPerS": 2.6,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "one sign-in page with a Remember me row: taps on the words miss, then the label makes them tick the box",
+   "firstSecondTension": "yes",
+   "payoff": "number",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 0.8,
+   "lines": [
+    "Tiny box,",
+    "hard to tap?"
+   ],
+   "accent": 1
+  },
+  "hidden": true
  }
 }
