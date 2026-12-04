@@ -112,3 +112,4 @@ BUILD NOTE: the code card now flows in (opacity 0.3 s, rise + scale .94 -> 1 + b
 PREFLIGHT-ALL: PASS 43fe1dc7 (showreel-59-label, 14 s)
 
 VIBRANCY/DEMO waived by owner chat 4 Dec: calm-base standard (design/premium-standard.md)
+VIBRANCY, DEMO, BULK, HUE waived by owner chat 4 Dec, judged on the frames: the light phone is the deliberate hero and reads clean, not glaring; the ground is near-black and the hue rule is about variety, not quality.

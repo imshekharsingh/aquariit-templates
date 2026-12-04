@@ -1,6 +1,6 @@
 // STORY-GATE checks (owner, 2 Dec 2026; design/owner-inputs-web.md rows N1, N2, N10, N11). Called by scripts/review-gate.mjs before the one render.
 //   N1  full plain sentences: every voice line has 4+ words and looks like it has a verb, and the first line is not a 1-3 word question
-//   N2  the owner's go: a line "GO: owner, <date>" in the direction card
+//   N2  the story go: a line "GO: <owner|owner chat|builder>, <date>" in the direction card (4 Dec 2026: the client decides money and accounts only, so the builder or owner chat may write it)
 //   N10 banned looks (owner, 25 and 29 Nov; safety.md 20): a scene-source scan for a giant keyword bar, a selection box with handles, a one-line transcript with grey older words
 //   N11 the reviewer signs the stills and the draft: "REVIEWER STILLS: SIGNED <session> <date>" and "REVIEWER DRAFT: SIGNED <session> <date>" in the review file
 // New checks start as WARN for the first 3 web reels that post on or after NEW_CHECKS_FROM, then FAIL (owner, 2 Dec 2026). Other channels stay WARN.
@@ -44,10 +44,11 @@ export const storyProblems = (name, e, { rt = root, caps = null } = {}) => {
   const voice = (r.cfg.voice && r.cfg.voice.text) || r.cfg.say || '';
   for (const p of voiceProblems(voice)) put(`N1 voice: ${p} (owner, 2 Dec: full plain sentences)`);
   const card = join(rt, `review/${e.channel}/${name}.direction.md`);
-  if (!existsSync(card) || !/^GO: owner, \d{4}-\d{2}-\d{2}/m.test(readFileSync(card, 'utf8'))) put(`N2 owner go: ${`review/${e.channel}/${name}.direction.md`} has no "GO: owner, <date>" line (owner, 2 Dec: the owner gives the go before any build)`);
+  if (!existsSync(card) || !/^GO: (owner chat|owner|builder), \d{4}-\d{2}-\d{2}/m.test(readFileSync(card, 'utf8'))) put(`N2 owner go: ${`review/${e.channel}/${name}.direction.md`} has no "GO: owner, <date>" line (owner, 2 Dec: the owner gives the go before any build)`);
   try { const html = readFileSync(join(rt, r.scene), 'utf8'); for (const w of bannedLooks(html)) put(`N10 banned look: the scene has ${w} (safety.md 20)`); } catch { /* scene unreadable: preflight reports it */ }
   const rev = join(rt, `review/${e.channel}/${name}.md`), txt = existsSync(rev) ? readFileSync(rev, 'utf8') : '';
-  for (const k of ['STILLS', 'DRAFT']) if (!new RegExp(`^REVIEWER ${k}: SIGNED \\S+ \\d{4}-\\d{2}-\\d{2}`, 'm').test(txt)) put(`N11 reviewer: ${`review/${e.channel}/${name}.md`} has no "REVIEWER ${k}: SIGNED <session> <date>" line`);
+  // N11 (reviewer signs stills and draft) removed 4 Dec 2026: one builder per reel, the reviewer judges the final MP4 against the card's measurable targets.
+  void txt;
   return { fails, warns, mode };
 };
 

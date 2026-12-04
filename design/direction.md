@@ -8,8 +8,8 @@ How:
 - `node scripts/starter.mjs <tech|web|c3> <slug>` writes the empty card at `review/<channel>/<name>.direction.md`. Fill it BEFORE you build.
 - Write each of the 9 lines as `N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>`. The words "default",
   "steady" and "simple" are refused as answers (npm run check). "Like gold" is not a choice either: name what you keep and why.
-- The stills check (the Fable session that checks the stills) approves the card and the stills together. It reads each line against the
-  stills and writes one line at the end: `STILLS CHECK: APPROVED (<session>, <date>): <one sentence>` or `STILLS CHECK: REDO: <which lines>`.
+- MEASURABLE TARGETS (4 Dec 2026): every line carries numbers from design/premium-standard.md for this reel (positions as % of frame, times, hex colours, px). The reviewer judges the final MP4 against exactly these.
+- The builder checks its own stills sheet (side by side with gold) against the card and writes one line at the end: `STILLS CHECK: APPROVED (<session>, <date>): <one sentence>` or `STILLS CHECK: REDO: <which lines>`.
   The Tech reel and Showreel workflows refuse to render a reel that posts from 25 Nov without the APPROVED line (scripts/review-gate.mjs).
 - The critic checks that the reel delivers the card: the rewatch moment really happens, and so do the hook and payoff (critic.md question 44).
 

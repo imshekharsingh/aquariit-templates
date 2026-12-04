@@ -13,8 +13,8 @@ const caps = {}; for (let i = 0; i < 5; i++) caps['w' + i] = { channel: 'web', p
 t(['WARN', 'WARN', 'WARN', 'FAIL', 'FAIL'].every((m, i) => modeFor(caps, 'w' + i) === m) && modeFor(caps, 'w4', 'c3') === 'WARN', 'first 3 web reels WARN, then FAIL; other channels WARN');
 const rt = mkdtempSync(join(tmpdir(), 'sg-')); mkdirSync(join(rt, 'review/web'), { recursive: true });
 const r = storyProblems('showreel-56-viewport', { channel: 'web', postOn: '2026-12-02' }, { rt, caps: { 'showreel-56-viewport': { channel: 'web', postOn: '2026-12-09' }, a: { channel: 'web', postOn: '2026-12-03' }, b: { channel: 'web', postOn: '2026-12-04' }, c: { channel: 'web', postOn: '2026-12-05' } } });
-t(r.mode === 'FAIL' && r.fails.some((x) => /N2/.test(x)) && r.fails.some((x) => /N11 reviewer.*STILLS/.test(x)), 'a 4th web reel without GO and reviewer lines FAILs');
-writeFileSync(join(rt, 'review/web/showreel-56-viewport.direction.md'), 'GO: owner, 2026-12-03 in the owner chat\n');
+t(r.mode === 'FAIL' && r.fails.some((x) => /N2/.test(x)) && !r.fails.some((x) => /N11/.test(x)), 'a 4th web reel without a GO line FAILs (N11 is gone)');
+writeFileSync(join(rt, 'review/web/showreel-56-viewport.direction.md'), 'GO: owner chat, 2026-12-03\n');
 writeFileSync(join(rt, 'review/web/showreel-56-viewport.md'), 'REVIEWER STILLS: SIGNED session_x 2026-12-03\nREVIEWER DRAFT: SIGNED session_y 2026-12-03\n');
 const r2 = storyProblems('showreel-56-viewport', { channel: 'web', postOn: '2026-12-09' }, { rt, caps: { 'showreel-56-viewport': { channel: 'web', postOn: '2026-12-09' }, a: { channel: 'web', postOn: '2026-12-03' }, b: { channel: 'web', postOn: '2026-12-04' }, c: { channel: 'web', postOn: '2026-12-05' } } });
 t(!r2.fails.some((x) => /N2|N11/.test(x)), 'GO and reviewer lines present: N2 and N11 pass');

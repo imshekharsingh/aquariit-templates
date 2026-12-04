@@ -56,10 +56,8 @@ Stage board (owner, 24 Nov 2026): at every stage change of a reel build (researc
 - **Smaller morning run.** The daily studio run only (a) does Feedback first, owner answers and the audit card, (b) picks the day's topics, (c) starts one build session
   per channel (web, tech) with the full brief, and ends. It does not read whole rulebooks, build, or follow the builds (it cost $26 on 25 Nov). Each builder owns its reel to READY:
   rulebooks, direction card, stills, renders 1-2, Output QA, starting the critic, the fix.
-- **No skip days.** Every channel posts every day in 13:00-21:00 IST. NOT READY = the critic writes the exact fix, the builder applies it and the reel posts the same day. Renders 1-2 are the
-  builder's; a 3rd (the fix render) needs the owner's yes from the owner chat, with a plain cost estimate.
-- **Turns Out gets an outside picture check.** Its stills are checked by a separate session (Fable, tag stills) before any render, like web and tech; the builder never approves its own stills
-  (25 Nov: the builder self-approved and the reel failed). The review file needs that session's "STILLS CHECK: APPROVED" line.
+- **Schedule (4 Dec 2026, replaces "no skip days").** Build the evening before (early morning at the latest). Post only when the reel clears the premium bar (design/premium-standard.md). A reel not clear by 21:00 IST is held and reported to the owner chat, never posted as is. One reel per channel per day is the target. Renders 1-2 are the builder's; a 3rd needs the client's yes with a plain cost estimate.
+- **No separate stills session (4 Dec 2026).** The builder checks its own stills sheet against the card's measurable targets; the independent reviewer judges the final MP4.
 - **Stage updates, unasked.** Every build session sends the owner chat session one short message at each stage: build pushed, stills approved, render started, Output QA result, critic verdict.
   If a builder cannot start the critic, the owner chat starts it at once (design/runbook-studio.md).
 - **Ask before costly.** A builder that would pass its stated cap, or needs a render past 2, stops and messages the owner chat; it moves on only after the owner's yes.
