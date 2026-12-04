@@ -2,7 +2,7 @@
  "name": "showreel-59-label",
  "seek": "scripts/explainer/label.html",
  "style": "Reference 27 grammar (4 Dec 2026): near-black ground, ONE amber accent, a huge two-word headline top-left that changes per beat (Tap. Miss. / Just text. / Wrap it. / Tap. Tick. / No misses.), a grey number before one principle line, a tiny mono tag row (live TAPS n · MISSES n, SLOW MOTION on the key tap), ONE phone with a calm light mint sign-in page of an invented brand, one amber tap dot, a dashed tap area that hugs the tiny box and springs out to the whole line on the fix, the box stays ticked, the phone fades to dark at the end.",
- "dur": 15,
+ "dur": 12.5,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,
@@ -60,7 +60,7 @@
    ],
    [
     8.2,
-    14.8,
+    12.4,
     "the tap dot, its ring and the dashed outline sit on the words and the box on purpose (the fixed tap)"
    ]
   ]

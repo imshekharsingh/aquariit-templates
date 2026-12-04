@@ -133,4 +133,4 @@ EXACT FIX (scripts/explainer/label.html only; one Draft, then one render; this r
 1) line 709, the dot: fade it in where it is visible. Start it inside the page and tie the fade to the glide: `a1 = E.inOut3(P(t, x - .3, x - .04))`, `o = cl((t - x + .3) / .18) * (1 - l1)`, and `fx = PX(mix(QX + 110, QX, a1) + l1 * 60)`. Check on the draft frames: the dot's opacity rises over 9+ frames (0.15 s) at 2.4, 3.4 and 4.9 s, visible from its first faint frame.
 2) line 743, subtitles follow the voice: pass the subtitles their own lead so the word lights at its audible start, keeping the 0.1 s picture lead for everything else: `KM.subs($('cap'), t, Object.assign({}, V, { lead: -.04 }), PH, ...)` (rest of the call unchanged). Check on the draft: each word reaches half brightness 0-40 ms after its audible onset ("The" 1.79, "Wrap" 5.85, "Follow" 9.86 s).
 Nothing else changes; the slide geometry and timings above must still hold.
-PREFLIGHT-ALL: PASS 16cc1131 (showreel-59-label, 13 s)
+PREFLIGHT-ALL: FAIL OQA-SPREAD 0.0s the lower third of the safe zone (y 59%-82% of the height) is 19% empty on average (at most 10%; the squeezed 13 Nov list reel 34%), worst 38% at 0.0 s
