@@ -22,7 +22,7 @@ Frames named below: "good" and "bad" are real frames. tabwiggle = reel-files/sho
 1. **The owner sees topic and story first.** "Show the owner the topic and storyline before any build starts; the owner gives the go."
    (owner, 2 Dec). The topic, the full voice script, the shot list and Lab line 10 go to the owner chat; no build until the go.
 2. **Lab line 10 on every card.** "make a rule to correctly refer labs learnings starting now" (owner, 2 Dec): (a) key word 180+ px, 4-10x the body
-   text; (b) nothing still for over 1.5 s; (c) a high tick on every small change; (d) sound on the frame or up to ~20 ms before, at most ~6 dB over
+   text; (b) nothing still for over 1.5 s; (c) a high tick on every small change; (d) sound on the frame or up to ~20 ms before (final window -60..+45 ms), at most ~6 dB over
    the bed; (e) ground hue 40+ degrees from the channel's last reel.
    Good: tabwiggle, no gap over 1 s, ticks 0.27 a second (high band). Bad: viewport, 3.7-5.1 s and 11.4-13.3 s with nothing new in the picture, 0.07 high ticks a second, sound 45 ms late.
 
