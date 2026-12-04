@@ -657,7 +657,7 @@ var KM = (function(){
     KM.sfx($('card'), A.fix - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('cd'), 'tree', 'the typing ticks');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .16); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .135); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   function codeHtml(n, caret){ var o = '', i = 0, ln, ch, f, s;
@@ -680,7 +680,7 @@ var KM = (function(){
     var tyS = A.stay + .4, TYT = 'maya@lumo.app', tyx = TYT; t1.style.setProperty('--caret', (t > A.s1 + .3 && t < A.macEnd - .3 && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0);
     if (t1.__ty !== tyx) { t1.textContent = tyx; t1.__ty = tyx; }
     // the box: ticked and cleared by every tap after the fix; empty for the whole bug
-    var ck = 0, last = -9, on2 = 0; TG.forEach(function(x, k){ if (t >= x + .1) { last = x + .1; on2 = 1; } });
+    var ck = 0, last = -9, on2 = 0; TG.forEach(function(x, k){ if (t >= x + .1 && last < 0) { last = x + .1; on2 = 1; } });
     var cp = last < 0 ? 0 : E.out3(P(t, last, last + .18));
     $('ck').style.strokeDashoffset = (24 * (1 - cp)).toFixed(2);
     var cb = $('cb'), dip = 0; TG.forEach(function(x){ var q = P(t, x, x + .3); if (q > 0 && q < 1) dip = Math.max(dip, q < .3 ? q / .3 : 1 - E.settle((q - .3) / .7, 1.2)); });
