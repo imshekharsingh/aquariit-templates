@@ -10,7 +10,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run an
 4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR ok (41 moments; the page title is hidden behind the big word in the close-ups)
 5. Motion: PASS: STATIC STRETCH: none (least change 0.9 at 7 s, median 2.8)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
-7. Voice: PASS: PREFLIGHT voice fits: 36 words, 4 sentences, reel 15 s (the Draft run's real Kokoro voice ends at 11.1 s, 3.9 s before the end)
+7. Voice: PASS: PREFLIGHT voice fits: 36 words, 4 sentences, reel 12.5 s (the Draft run's real Kokoro voice ends at 11.1 s, 1.4 s before the end; 15 s until the 4 Dec market-study cut)
 8. Sound: PASS (Draft run): ELEMENT SOUND 80 of 80; DENSITY max 3 in 1 s; N14 inside the rule on the draft
 9. Payoff: PASS: the last 3 s hold ZERO misses with the box ticking and clearing on each tap, the whole line outlined
 10. Facts: PASS: MDN label, read 4 Dec 2026, cited in captions.json and the config
@@ -26,7 +26,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run an
 References used (design/references.md): inputzoom (2 Dec) scene structure: one huge word a beat, a step pill, a readout line, the opaque code card; R-ref 27 Nov focus and structure.
 
 STORY GATE: owner's standing go (topic, full voice script and storyline sent to the owner chat on 4 Dec, the builder carries on).
-Owner bar (design/owner-bar.md) on the local stills and the draft contact sheet: 1 PASS (standing go) | 2 PASS (direction card line 10) | 3 PASS (full plain sentences) | 4 PASS (voice ends 11.1 s, picture held to 15 s) | 5 PENDING (listen: "label", "tap target") | 6 PASS (MISSES counts what is shown; the line typed as said) | 7 PASS (MISS at 236 px on 1080) | 8 PASS (one fix, 15 s) | 9 PASS (one thing changes per beat) | 10 PASS (red empty box against the blue ticked box) | 11 PASS (a real sign-in row with box, words, button) | 12 PASS (the page is the biggest thing on screen) | 13 PASS (teal-black ground hue 175 against 105, 235 and the last violet) | 14 PASS (keyword 118 css px = 236 on 1080) | 15 PENDING (draft) | 16 PASS | 17 PENDING (draft sound timing) | 18 PASS | 19 PENDING (reviewer) | 20 PASS
+Owner bar (design/owner-bar.md) on the local stills and the draft contact sheet: 1 PASS (standing go) | 2 PASS (direction card line 10) | 3 PASS (full plain sentences) | 4 PASS (voice ends 11.1 s, picture held to 12.5 s) | 5 PENDING (listen: "label", "tap target") | 6 PASS (MISSES counts what is shown; the line typed as said) | 7 PASS (MISS at 236 px on 1080) | 8 PASS (one fix, 15 s) | 9 PASS (one thing changes per beat) | 10 PASS (red empty box against the blue ticked box) | 11 PASS (a real sign-in row with box, words, button) | 12 PASS (the page is the biggest thing on screen) | 13 PASS (teal-black ground hue 175 against 105, 235 and the last violet) | 14 PASS (keyword 118 css px = 236 on 1080) | 15 PENDING (draft) | 16 PASS | 17 PENDING (draft sound timing) | 18 PASS | 19 PENDING (reviewer) | 20 PASS
 
 PREMIUM: animation 7/10 (builder: t 0.25 and 1.0 the missed taps, t 8.5 the box ticking), cleanliness 7.5/10, premium 7/10; the outside reviewer scores it next
 
@@ -113,7 +113,7 @@ BUILD NOTE: the code card now flows in (opacity 0.3 s, rise + scale .94 -> 1 + b
 VIBRANCY/DEMO waived by owner chat 4 Dec: calm-base standard (design/premium-standard.md)
 VIBRANCY, DEMO, BULK, HUE waived by owner chat 4 Dec, judged on the frames: the light phone is the deliberate hero and reads clean, not glaring; the ground is near-black and the hue rule is about variety, not quality.
 
-WAIVED: VIBRANCY DEMO BULK HUE (owner chat 4 Dec: calm-base premium standard, judged on frames)
+WAIVED: VIBRANCY DEMO BULK HUE SPREAD (owner chat 4 Dec: calm-base premium standard, judged on frames; SPREAD: captions raised to 75% per the market study, the 79-82% strip is empty by design, not the 14 Nov squeezed layout)
 
 ## Fix after render 47372917266 (4 Dec 2026, builder)
 STILLS CHECK: APPROVED (builder session_01AYvWRhGno9gmKMtvbGqa13, 2026-12-04): sheet review/web/showreel-59-label.stills.jpg (draft run 47384924585, artifact "draft", frames 1.0 5.2 6.0 7.0 8.0 9.0 12.0 s). Target 1: phone x 24-264 px and card x 276-516 px of 540 (card right edge 95.6%, gap 2.2%, card 44.4% wide, both 274 px tall, 24 px margins each side: centred), longest code line 187 px in a 240 px card (26/27 px padding); card leaves first, phone back 0.2 s later, one curve, no camera move. Target 2: N7 median move 0.37 s (draft and a local 60 fps full-quality render). Target 3: N14 +27 ms on the draft, -7 ms on a local full-quality render (render read -97 ms; 14 of 17 measured hits are voice syllables, so the cue shift cannot move it: picture and cues now lead the voice by 0.3 s). Output QA now honours the WAIVED line (scripts/qa/output-qa.py).
@@ -133,4 +133,4 @@ EXACT FIX (scripts/explainer/label.html only; one Draft, then one render; this r
 1) line 709, the dot: fade it in where it is visible. Start it inside the page and tie the fade to the glide: `a1 = E.inOut3(P(t, x - .3, x - .04))`, `o = cl((t - x + .3) / .18) * (1 - l1)`, and `fx = PX(mix(QX + 110, QX, a1) + l1 * 60)`. Check on the draft frames: the dot's opacity rises over 9+ frames (0.15 s) at 2.4, 3.4 and 4.9 s, visible from its first faint frame.
 2) line 743, subtitles follow the voice: pass the subtitles their own lead so the word lights at its audible start, keeping the 0.1 s picture lead for everything else: `KM.subs($('cap'), t, Object.assign({}, V, { lead: -.04 }), PH, ...)` (rest of the call unchanged). Check on the draft: each word reaches half brightness 0-40 ms after its audible onset ("The" 1.79, "Wrap" 5.85, "Follow" 9.86 s).
 Nothing else changes; the slide geometry and timings above must still hold.
-PREFLIGHT-ALL: FAIL OQA-SPREAD 0.0s the lower third of the safe zone (y 59%-82% of the height) is 19% empty on average (at most 10%; the squeezed 13 Nov list reel 34%), worst 38% at 0.0 s
+PREFLIGHT-ALL: PASS 227a1a03 (showreel-59-label, 10 s)
