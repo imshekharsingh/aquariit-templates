@@ -5,6 +5,8 @@ One page. The owner's own rules, merged, newest wins. Every builder, stills chec
 older line elsewhere overrides it. Every rule is scored PASS or MISS on every reel (the gap sheet format: review/web/showreel-56-viewport.gap.md).
 A rule missed twice becomes an automatic check in scripts/qa/ (design/owner-inputs-web.md says which rules have one today).
 
+OWNER IS NOT A DESIGNER (owner, 4 Dec 2026; primary rule). Claude makes every design choice and must get better at it on a regular basis. The owner's comments are reactions to the result ("this doesn't feel premium"), not design specs: never turn a passing remark into a fixed rule or a reference to match. Judge design by premium craft and by the post numbers. Owner decisions stay only for money, accounts and posting.
+
 Sections: Web (below), Turns Out (to do), Tech (to do).
 
 ## How the bar is set

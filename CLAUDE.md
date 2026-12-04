@@ -6,6 +6,8 @@ design, tooling, process (owner, 22 Oct and 4 Nov 2026). The owner only posts an
 The goal of every change is reach and followers; a change that does not serve that waits. Keep this file to what every session needs;
 the detail lives in the files indexed below. Read only the parts your task needs.
 
+OWNER IS NOT A DESIGNER (owner, 4 Dec 2026; primary rule). Claude makes every design choice and must get better at it on a regular basis. The owner's comments are reactions to the result ("this doesn't feel premium"), not design specs: never turn a passing remark into a fixed rule or a reference to match. Judge design by premium craft and by the post numbers. Owner decisions stay only for money, accounts and posting.
+
 ## Index (where the detail lives)
 - Owner bar (read first at every gate): **design/owner-bar.md**; owner input tracker (web): design/owner-inputs-web.md
 - Reels, the app, render, post text, tips, scheduling, archiving, gates, preflight: **design/runbook-reels.md**
