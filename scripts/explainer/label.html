@@ -40,15 +40,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
 #pill{left:34px;top:128px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #pre{left:34px;top:152px;font:500 24px/1 var(--m);letter-spacing:.08em;color:var(--dim);white-space:nowrap}
-#tz{right:30px;top:120px;height:32px;padding:0 12px 0 40px;border-radius:16px;background:rgba(61,230,193,.16);box-shadow:inset 0 0 0 1.5px rgba(61,230,193,.6);font:500 14px/32px var(--m);letter-spacing:.1em;color:var(--acc);white-space:nowrap;opacity:0}
-#tz i{position:absolute;left:9px;top:7px;width:18px;height:18px;border-radius:5px;background:var(--acc)}
-#tz svg{position:absolute;left:9px;top:7px;width:18px;height:18px}
+#tz{right:60px;top:126px;height:26px;padding:0 10px 0 32px;border-radius:13px;background:rgba(61,230,193,.16);box-shadow:inset 0 0 0 1.5px rgba(61,230,193,.6);font:500 12px/26px var(--m);letter-spacing:.06em;color:var(--acc);white-space:nowrap;opacity:0}
+#tz i{position:absolute;left:8px;top:4px;width:18px;height:18px;border-radius:5px;background:var(--acc)}
+#tz svg{position:absolute;left:8px;top:4px;width:18px;height:18px}
 #tz path{fill:none;stroke:#03130f;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 #big,#big2{left:54px;top:206px;height:128px;font:800 118px/128px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;text-shadow:0 4px 26px rgba(4,9,11,.65)}
 #cap{left:32px;top:738px;width:448px;min-height:30px;font:600 26px/1.1 var(--f);letter-spacing:-.025em}
 #cap span{display:inline-block;margin-right:.24em}
 #card{left:18px;top:186px;width:504px;height:540px;border-radius:28px;background:var(--frost);box-shadow:var(--edge),var(--lift);overflow:hidden;opacity:0}
-#cd{position:absolute;left:14px;top:172px;font:500 30px/1.6 var(--m);white-space:pre;color:var(--paper)}
+#cd{position:absolute;left:14px;top:172px;font:500 27px/1.6 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:3px;height:30px;margin-left:2px;vertical-align:-5px;background:var(--acc)}
 #fe{left:0;top:0}
@@ -616,7 +616,7 @@ var KM = (function(){
   [['--ink', '#041110'], ['--pg', '#0c1d1e'], ['--frost', '#08191a'], ['--soft', 'rgba(61,230,193,.16)'], ['--ring', 'rgba(61,230,193,.55)'], ['--on', '#03130f']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   var TEXT = "Why won't this box tick? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day.", DUR = 15;
   // the rule, from MDN: a label passes a tap on itself to its input; the text beside a bare checkbox is not part of its tap target
-  var MACRO = 2.1, MAC2 = 1.45, QX = 150, QY = 358, BX = 47;   // the words' centre (QX, QY) and the box's centre x in page px
+  var MACRO = 1.8, MAC2 = 1.45, QX = 150, QY = 358, BX = 47;   // the words' centre (QX, QY) and the box's centre x in page px
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), DIM = [].slice.call($('pgc').querySelectorAll('.bn,.ti,.lb,.fd,.bt,.lk,.fp'));
   var CL = ['<label>', '  <input type="checkbox">', '  Remember me', '</label>'], CLEN = CL.join('\n').length, LIT = { 0: 1, 3: 1 };
   function anchors(words){
@@ -627,7 +627,7 @@ var KM = (function(){
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
     T.morph = KM.transition('morph', A.fix - .15, .45);
     T.fixed = KM.transition('morph', A.cardOut, .4);
-    var tb = [.25, 1.2, 2.15].filter(function(x){ return x < A.s1 - .55; }); TB = KM.bugs(tb, { g: .42, lag: .02 });
+    var tb = [.25, 1.0]; TB = KM.bugs(tb, { g: .42, lag: .02 });
     TB.forEach(function(x, k){ KM.tap(x, 18 + QX); KM.cue({ t: x + .03, k: 'swish', d: .3, g: .36, p: k % 2 ? .3 : -.3 }); KM.cue({ t: x, k: 'hit', g: .5, p: -1.4 - .2 * k }); KM.cue({ t: x + .01, k: 'tick', g: .16, p: 16 }); KM.cue({ t: x + .33, k: 'tick', g: .14, p: 17 }); });
     KM.cue({ t: A.s1 + .2, k: 'swish', d: .3, g: .3, p: .6 }); KM.cue({ t: A.s1 + .73, k: 'tick', g: .14, p: 16 });
     window.COVER = +(TB[1] ? TB[1] + .45 : TB[0] + .5).toFixed(2);
@@ -690,7 +690,7 @@ var KM = (function(){
     if (wi !== lastWord) { big.textContent = w[1]; $('pill').textContent = w[4]; big.style.color = w[2] === 'r' ? 'var(--red)' : 'var(--acc)'; $('pre').style.color = w[2] === 'r' ? 'var(--dim)' : 'var(--acc)'; lastWord = wi; }
     if (wi !== lastWord2) { if (wp) { big2.textContent = wp[1]; big2.style.color = wp[2] === 'r' ? 'var(--red)' : 'var(--acc)'; } lastWord2 = wi; }
     var nm = 0; TB.forEach(function(x){ if (t >= x) nm++; });
-    var pz = wi ? w[3] : 'MISSES ' + nm + ' · BOX EMPTY'; if ($('pre').textContent !== pz) $('pre').textContent = pz;
+    var pz = wi ? w[3] : 'MISSES ' + nm; if ($('pre').textContent !== pz) $('pre').textContent = pz;
     var br = 1 + .012 * Math.sin(t * 5);
     big.style.opacity = cl(1.6 * k - .6).toFixed(3); big.style.transform = 'scale(' + (mix(.95, 1, k) * br).toFixed(4) + ')';
     big2.style.opacity = (wp ? cl(1 - 1.6 * k) : 0).toFixed(3); big2.style.transform = 'scale(' + (mix(1, 1.04, k) * br).toFixed(4) + ')';
@@ -706,7 +706,7 @@ var KM = (function(){
     if (key !== cdKey) { $('cd').innerHTML = codeHtml(tn, tn < CLEN); cdKey = key; }
     $('cd').style.opacity = (cardIn2 ? 1 : 1).toFixed(3);
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typeEnd + .05, .4, 'var(--soft)'); });
-    $('cd').style.top = '210px'; $('cd').style.left = '22px'; $('cd').style.fontSize = '30px'; $('cd').style.lineHeight = '1.8';
+    $('cd').style.top = '210px'; $('cd').style.left = '22px'; $('cd').style.fontSize = '27px'; $('cd').style.lineHeight = '1.8';
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bk = P(t, 0, .12) * (1 - P(t, A.end + 1, A.end + 1.4)); $('band').style.opacity = bk.toFixed(3);
     KM.subs($('cap'), t, V, PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd2, j2){ return V.words[j2].s - V.lead >= A.fix - .1 && /^(label|tap|whole|fix)/i.test(wd2) ? 'var(--acc)' : null; });
