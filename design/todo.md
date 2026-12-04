@@ -5,6 +5,7 @@ night") works this list top-down, one item per push, and updates it: done items 
 Sources: design/webin20sec.md "Automation roadmap", design/channel3.md, the Results log (design/experiments.md) and the owner's brief of 1 Nov 2026.
 
 ## P1
+- [ ] 4 Dec 2026 (R-premium card, design/references.md; study rule 2 kit piece): **KM.lit(el, opts)** in scripts/explainer/kitmotion.js: one key light from the top-left for a scene: top-edge highlight, a darker side slab (thickness), long soft contact shadow, embossed empty / filled controls, one specular sheen pass at a given time; shadows and gradients only (rules-web rule 12). App and kit work goes to the other account's queue when the owner says go; until then scenes write it inline (showreel-59-label rebuild brief). Also: the owner adds 2-3 clips of the R-premium creators to the app's references so the lab can measure them.
 - [ ] **CRITICAL** 2 Dec 2026 (owner: "add it to to-do"): **Owner bar + input tracker.** 600+ rules sit across owner-feedback.md (104),
   critic.md (66), references.md (187), playbook, direction, improvements and mandatory; builders and critics cannot hold them, so only
   what is an automatic check sticks (wet-phone passed nearly every QA check and still missed every taste rule). (1) One page

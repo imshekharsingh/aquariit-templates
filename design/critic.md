@@ -121,6 +121,7 @@ Under 7 on either = CRITIC: NOT READY. **A reel that is clean but safe is NOT RE
 58. (26 Nov, owner, N13; when we know what is missing, fix it) Does the EXACT FIX list contain every HIGH upgrade as well as the faults? Compare the UPGRADES block with the fix list line by line; a HIGH item missing from the fix list = the verdict is incomplete. Earliest gate: final.
 
 ## Premium check (owner, 23 Nov 2026): before any verdict
+50. (4 Dec, owner: "our reels do not look premium yet"; design/references.md "R-premium 4 Dec 2026", study rule 2) Does it match or beat the R-premium references on the 6 rows: (1) light and depth (a key light, lit edges, a contact shadow, not flat on black), (2) type (few sizes, restrained, the key word big), (3) colour (colour from light, one accent), (4) camera and framing (at least wide, macro and payoff framings, each move 0.35-0.45 s then held), (5) the UI object (a crafted, lit object with thickness and a physical press, not a flat mock-up), (6) sound (one soft, real-sounding click per UI response, nothing for the camera)? One line per row with the frame time; two or more rows below the references = NOT READY with an EXACT FIX.
 Load the skills frontend-design and hyperframes (.claude/skills/; Skill tool) and read hyperframes/references/motion.md and review.md, plus
 types/vertical.md. Then score the reel on its stills and the render (frame times for every point), each out of 10:
 - Animation: arrivals land on a long tail, exits shorter, overlap and stagger, one hero move at a time, eases by role, cuts with a cause,
