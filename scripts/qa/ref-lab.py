@@ -435,9 +435,30 @@ def actions30(path, crop):
 
 
 # ---------------------------------------------------------------- 7. sound sync
-def sound_sync(onset_frames, hit_times):
+SLOW_CUES = {'swell', 'whoosh', 'resolve', 'swish'}   # slow attacks: no sharp onset to time against a frame
+
+
+def effect_hits(path, sd):
+    """Effect-sound onsets from the reel's cue file (<name>.cues.json next to the MP4), each matched to the mix: the spectral-flux peak within +-80 ms
+    of the cue (plus HIT_LAG, as for every hit), else the cue time itself (an effect masked by the voice still starts when it was placed). None without a cue file."""
+    cf = re.sub(r'(\.silent)?\.mp4$', '', path) + '.cues.json'
+    if not os.path.exists(cf): return None
+    try: cues = json.load(open(cf)).get('cues', [])
+    except (ValueError, OSError): return None
+    mag, step = sd['mag'], sd['step']; logm = np.log1p(mag); flux = np.concatenate([[0], np.maximum(logm[1:] - logm[:-1], 0).sum(axis=1)])
+    med_f = float(np.median(flux)); mad = float(np.median(np.abs(flux - med_f))) or 1e-6; out = []
+    for c in cues:
+        if c.get('k') in SLOW_CUES or not isinstance(c.get('t'), (int, float)): continue
+        t = float(c['t']); i0, i1 = max(0, int((t - .08) / step)), min(len(flux), int((t + .08) / step) + 1)
+        if i1 <= i0: continue
+        i = i0 + int(np.argmax(flux[i0:i1]))
+        out.append(i * step + HIT_LAG if flux[i] > med_f + 4 * mad else t)
+    return sorted(set(round(x, 4) for x in out)) or None
+
+
+def sound_sync(onset_frames, hit_times, lag=None):
     """Per distinct action onset (time = middle of the frame pair that changed): the nearest sound hit. Returns share within 40 / 80 ms, median offset (ms, + = sound late), actions with a hit within 250 ms."""
-    acts = sorted({(f - 0.5) / 30.0 for f in onset_frames}); ht = np.array(sorted(hit_times)) + HIT_LAG if hit_times else np.array([])
+    acts = sorted({(f - 0.5) / 30.0 for f in onset_frames}); ht = np.array(sorted(hit_times)) + (HIT_LAG if lag is None else lag) if hit_times else np.array([])
     if not len(acts) or not len(ht):
         return None
     offs = np.array([float(ht[int(np.abs(ht - t).argmin())] - t) for t in acts])
@@ -597,11 +618,16 @@ def study(label, path, strips, tmp):
     m.update(raw30_s=a30['raw_s'], comp_s=a30['comp_s'], cam_raw=a30['cam_raw'], cam_comp=a30['cam_comp'])
     print(f'CAMERA {label}: actions a second at 30 fps without compensation {a30["raw_s"]:.2f}, with the camera subtracted {a30["comp_s"]:.2f}; camera frames {a30["cam_raw"] * 100:.0f} % -> {a30["cam_comp"] * 100:.0f} % '
           f'(translation found in {a30["panned"] * 100:.0f} % of frames; zoom and rotation are not removed)')
-    ss = sound_sync(a30['comp'], [h['t'] for h in hits]) if hits else None
+    # N14 on EFFECT sounds only (owner chat, 4 Dec 2026: 14 of 17 detected hits on the 59-label render were voice syllables, so the old median measured
+    # the picture against the voice). Our own reels have <name>.cues.json next to the MP4 (seek.mjs writes it; the draft and the Showreel workflow keep it):
+    # each effect cue is matched to its onset in the final mix; a reference video without a cue file keeps the old measure (every hit, syllables included).
+    fx = effect_hits(path, sd) if sd is not None else None
+    if fx is not None: print(f'SYNC {label}: effect cues only ({len(fx)} cue onsets from the cue file; voice syllables left out)')
+    ss = sound_sync(a30['comp'], fx, lag=0.0) if fx else (sound_sync(a30['comp'], [h['t'] for h in hits]) if hits else None)
     if ss:
         m.update(sync40=ss['s40'], sync80=ss['s80'], sync_ms=ss['median_ms'], sync_with=ss['with_hit'])
         print(f'SYNC {label}: {ss["n"]} action onsets; a sound hit within 40 ms {ss["s40"]:.0f} %, within 80 ms {ss["s80"]:.0f} %, any hit within 250 ms {ss["with_hit"]:.0f} %; median offset {ss["median_ms"]:+.0f} ms '
-              f'({"sound late" if ss["median_ms"] > 5 else "sound early" if ss["median_ms"] < -5 else "on the frame"}; voice syllables count as hits)')
+              f'({"sound late" if ss["median_ms"] > 5 else "sound early" if ss["median_ms"] < -5 else "on the frame"}; {"effect cues only" if fx else "voice syllables count as hits"})')
     else:
         print(f'SYNC {label}: ' + ('no audio track' if sd is None else 'no hits or no actions to compare'))
     if sd is not None:

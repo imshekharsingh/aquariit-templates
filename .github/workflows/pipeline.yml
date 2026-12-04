@@ -25,6 +25,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6   # scripts/qa tests (pop, ref-lab, mixer) import numpy; owner chat 5 Dec
       - run: npm ci
       - run: npm run check
 
@@ -93,6 +97,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6   # scripts/qa tests (pop, ref-lab, mixer) import numpy; owner chat 5 Dec
       - run: npm ci
       - run: npm run check
       - name: Require basic-auth secrets

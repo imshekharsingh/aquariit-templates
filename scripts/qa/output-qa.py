@@ -17,6 +17,8 @@ import json, os, re, subprocess, sys, tempfile
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'showreel'))
+from pop import pop_check
+from oqa_waivers import WAIVED, load_waivers, waive
 from voicecheck import words as vwords, plain   # the same word split as the voice check (digits spelled as Kokoro says them)
 
 FB = {   # the owner-feedback.md lines each check guards
@@ -50,6 +52,7 @@ FB = {   # the owner-feedback.md lines each check guards
     'elements': '16 Nov Turns Out Liberty arm "elements are few and are spread ... through the whole video. We should design it such that there are more elements to show on screen as the storyline moves forward"',
     'reuse': '16 Nov Turns Out Liberty arm (one photo used 3 times; "elements are few")',
     'cover': '16 Nov Turns Out "I used to have reel cover element in video itself ... we should have that back so that people understand what is it about from profile grid, no add-on cover"',
+    'pop': '4 Dec web showreel-59-label "the code tile just pops in like a black patch, it doesn\'t flow in or animate well" (a card, tile or panel must ease in, with a soft shadow)',
     'flicker': '27 Nov tech 2.5D test "cards glitched at many moments" (flicker, pop, jump between frames; zero tolerance)',
     'licence': '14 Nov "yes to free real images" (design/safety.md: PD / CC0 / CC BY only, licence and source per file, CC BY credited)',
 }
@@ -162,7 +165,11 @@ FINAL_ONLY = {'LOOK': 'grain, blur and the slow encode move the brightness numbe
               'HERO': 'tech only, judged on the render', 'SHEEN': 'tech only, judged on the render'}
 
 
+# Waivers: scripts/qa/oqa_waivers.py (numpy-free, so its test runs in the pipeline). main() calls load_waivers(ch, name).
+
+
 def line(check, status, msg):
+    status, msg = waive(check, status, msg)
     if DRAFT and check in FINAL_ONLY: status, msg = 'SKIP', f'(final only: {FINAL_ONLY[check]}) ' + msg
     if PREVIEW and check in NO_SOUND and status in ('FAIL', 'WARN'): status, msg = 'SKIP', '(preview: not judged without the real sound) ' + msg
     s = f'OQA {check}: {status} {msg} [guards: {FB.get(check.lower(), "")}]'
@@ -1220,6 +1227,7 @@ def main():
     summary = a[a.index('--summary') + 1] if '--summary' in a else None
     failf = a[a.index('--fails') + 1] if '--fails' in a else None
     c, text, speeds, cover, ch, name = config(cfgp); qa = c.get('qa') or {}
+    load_waivers(ch, name)
     dur = probe(mp4); fps = 10
     print(f'Output QA: {name} ({ch}), {dur:.2f} s, {mp4}', flush=True)
     try: heard = transcribe(mp4) if text else []
@@ -1246,6 +1254,7 @@ def main():
     elif ch == 'tech': hero_check(F, fps, mp4)
     else: line('HERO', 'SKIP', 'tech only')
     G = frames(mp4, fps, 135, 240, gray=True); del F
+    pop_check(frames(mp4, 30, 135, 240, gray=True), 30, line)   # POP: 30 fps, every channel (the owner's "flows in": 80%+ of an element's change in 2 frames is a pop)
     variety_check(mp4, qa.get('subs') or T['subs'][ch])
     look_check(mp4, 'tech3d' if look3d else ch, name)
     numbers_check(mp4, text, heard, qa.get('subs') or T['subs'][ch])
