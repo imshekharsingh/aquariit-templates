@@ -575,6 +575,14 @@
   .stepl .on{color:var(--ink)}.stepl .on.a{color:var(--act)}
   .rstat{margin:0 0 14px}
   .rwhy{margin-top:8px;font-size:.9rem}
+  .rnext{margin-top:6px;font-size:.9rem;font-weight:600}
+  .stl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0;font-size:.82rem;color:var(--mute)}
+  .stl .pill2{white-space:normal;line-height:1.25;padding:4px 10px}
+  .rver{margin:0 0 8px;font-size:.85rem;color:var(--mute)}
+  .vlist{list-style:none;margin:0 0 14px;padding:0}
+  .vlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:.88rem}
+  .vlist em{color:var(--mute);font-style:normal}
+  .rstat .pill2,.trow .pill2{white-space:normal;max-width:52%;text-align:center;line-height:1.25;padding:4px 10px}
   #reel-page .reel{margin-top:8px}
   #reel-page .reel .vwrap{max-width:420px;margin:0 auto}
   #reel-page>.btn{margin-top:12px}
@@ -1083,8 +1091,9 @@
   Array.prototype.forEach.call(document.querySelectorAll('#g-seg button'), function(b){ b.addEventListener('click', function(){ gPick(b.getAttribute('data-g')); }); });
   function render(){
     readyRender();   // the Ready to post box always matches the tab being drawn (owner, 27 Nov 2026: the tech tab said "Nothing is ready to post for @webin20sec" after Open to post)
-    var d = DATA.d, c = DATA.c, all = ((d && d.showreels) || []).filter(function(s){ return !(c[s.name] && c[s.name].hidden); }), counts = { web: 0, tech: 0, c3: 0 };
-    all.forEach(function(s){ var k = chOf(s, c); if (!ticks[s.name] && !(c[s.name] && c[s.name].sample)) counts[k]++; });   // sample (6 Nov 2026, temporary): not counted
+    // a held-back (hidden) reel with a status is listed too, so a reel whose checks failed can still be watched (4 Dec 2026); it is not counted and has no Post now
+    var d = DATA.d, c = DATA.c, all = ((d && d.showreels) || []).filter(function(s){ return !(c[s.name] && c[s.name].hidden) || !!(jReel(s.name) && jReel(s.name).state); }), counts = { web: 0, tech: 0, c3: 0 };
+    all.forEach(function(s){ var k = chOf(s, c); if (!ticks[s.name] && !(c[s.name] && (c[s.name].sample || c[s.name].hidden))) counts[k]++; });   // sample (6 Nov 2026, temporary): not counted
     paint(counts);
     var items = all.filter(function(s){ return chOf(s, c) === ch; }); list.textContent = '';
     if (!items.length) { list.appendChild(el('p', 'empty', d && d.error ? 'Could not load the list right now. Try again in a minute.' : 'No reels for ' + CH[ch].name + ' yet.')); return; }
@@ -1155,9 +1164,14 @@
   function postNowBtn(s, meta, cap){ var b = el('button', 'btn tick post postnow', 'Post now'); b.type = 'button'; b.disabled = true;
     b.addEventListener('click', function(){ postSheet(s, cap.textContent); }); return b; }
   // and the same three buttons, so every due slot can be copied, saved and marked without opening it
+  // one status line for a reel in a list (4 Dec 2026): pill, version and the next action, from /api/journey
+  function jReel(n){ return jLast ? (jLast.reels || []).filter(function(y){ return y.name === n; })[0] || null : null; }
+  function stLine(n){ var r = jReel(n); if (!r || !r.state) return null; var stt = status(r), d = el('div', 'stl'); d.appendChild(pill(stt));
+    d.appendChild(el('span', null, (r.ver ? r.ver + '. ' : '') + (stt.why ? stt.why + '. ' : '') + 'Next: ' + stt.next)); return d; }
   function reelCard(s, meta, compact){
     var w = when(s, meta), card = el('article', 'reel' + (compact ? ' compact' : '')), b = el('div', 'body'); card.setAttribute('data-reel', s.name);
-    var nm = el('div', 'name', label(s)), ovl = overrideOn(s.name) ? el('div', 'ai ovr', 'Owner override') : null;   // the post's first line once it loads (21 Nov 2026: the build note read as jargon)
+    var nm = el('div', 'name', label(s)), ovl = overrideOn(s.name) ? el('div', 'ai ovr', 'Owner override') : null, sx = sec !== 'reel' ? stLine(s.name) : null;
+    if (sx) { ovl = ovl ? (function(){ var f = document.createDocumentFragment(); f.appendChild(ovl); f.appendChild(sx); return f; })() : sx; }   // the reel's one status (4 Dec 2026)   // the post's first line once it loads (21 Nov 2026: the build note read as jargon)
     if (compact) { var t2 = el('div', 'top2'), pl = el('button', 'play'), tx = el('div'); pl.type = 'button'; pl.setAttribute('aria-label', 'Play ' + label(s));
       if (s.cover) pl.style.backgroundImage = 'url(' + s.cover + ')'; pl.addEventListener('click', function(){ openReel(s.name, false); });
       tx.appendChild(el('div', 'when' + w[1], w[0])); tx.appendChild(nm); if (ovl) tx.appendChild(ovl); t2.appendChild(pl); t2.appendChild(tx); b.appendChild(t2); }
@@ -1165,7 +1179,7 @@
       b.appendChild(el('div', 'when' + w[1], w[0])); b.appendChild(nm); if (ovl) b.appendChild(ovl);
       if (meta.about) b.appendChild(el('p', 'about', meta.about));   // a reel's one-line description
       b.appendChild(el('div', 'ai' + (meta.aiLabel === true ? ' on' : ''), meta.aiLabel === true ? 'AI label: yes. Turn on AI info for this reel on Instagram (Post now does it for you).' : meta.aiLabel === false ? 'AI label: no. Nothing here passes as real footage.' : 'AI label: not decided yet.'));
-      b.appendChild(el('div', 'meta', 'Rendered ' + new Date(s.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · ' + mb(s.size))); }
+      b.appendChild(el('div', 'meta', (s.ver ? s.ver + ' (newest)' : 'Rendered ' + new Date(s.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST') + ' · ' + mb(s.size))); }
     var cap = el('div', 'cap'), row = el('div', 'row'), copy = el('button', 'btn', 'Copy post text'), dl = el('button', 'btn g', 'Save video'), cv = s.cover ? el('button', 'btn g', 'Save cover') : null, tick = el('button', 'btn tick post', 'I posted it');
     copy.type = 'button'; copy.disabled = true; dl.type = 'button'; tick.type = 'button'; tick.disabled = !trackOk; if (!trackOk) tick.title = 'Upload tracking is unavailable right now';
     dl.addEventListener('click', function(){ save(s, dl); });
@@ -1282,7 +1296,11 @@
   // ---- one status in plain words per reel (owner, 22 Nov 2026: "no stage jargon"), from the seven stages /api/journey gives:
   // Planned -> Building -> Making the video (n%) -> Checking -> Ready to post -> Posted; Fixing (with the reason) when a check or the second
   // look found a problem. Amber = needs the owner, green = ready, grey = Claude is on it.
+  // 4 Dec 2026 (owner: "say the precise next action"): the server's ONE status per reel (src/journey.js reelState) wins once the reel has a video:
+  // Checks failed — being fixed (top 3 reasons) / Checks running / Waiting for review / Ready to post at 14:00 IST / Held — not posting / Posted
+  var KST = { posted: ['ok', 5], ready: ['ok', 3], fixing: ['', 2], checking: ['run', 2], review: ['run', 2], held: ['act', 3] };
   function status(r){ var st = r.stages || {}, g = function(k){ return st[k] || { s: 'wait' }; }, today = jLast ? jLast.today : istToday();
+    var x = r.state; if (x && KST[x.k]) return { k: x.k, t: x.t, c: KST[x.k][0], step: KST[x.k][1], why: (x.why || []).map(pw).join(' · '), more: pw(x.more || ''), next: x.next || '', ver: r.ver || '' };
     if (g('posted').s === 'done') return { k: 'posted', t: 'Posted', c: 'ok', step: 5 };
     if (g('ready').s === 'done') return { k: 'ready', t: 'Ready to post', c: 'ok', step: 3, why: g('posted').s === 'fail' ? 'The slot passed. If it went out, tap I posted it.' : '' };
     if (g('render').s === 'now') return { k: 'making', t: 'Making the video' + (g('render').pct != null ? ' · ' + g('render').pct + '%' : ''), c: 'run', step: 1, pct: g('render').pct };
@@ -1295,7 +1313,7 @@
     return { k: 'building', t: g('built').s === 'done' ? 'Built, video next' : 'Building', c: 'run', step: 1 }; }
   var STEPS = ['Planned', 'Made', 'Checked', 'Ready', 'Posted'];
   function stepBar(stt){ var w = el('div', 'stepw'), bar = el('div', 'steps5'), lb = el('div', 'stepl');
-    STEPS.forEach(function(n, i){ var bad = stt.c === 'act' || stt.k === 'fixing';
+    STEPS.forEach(function(n, i){ var bad = stt.c === 'act' || stt.k === 'fixing' || stt.k === 'held';
       bar.appendChild(el('span', i < stt.step ? 'y' : i === stt.step ? (bad ? 'a' : stt.k === 'ready' ? 'g' : 'n') : null));
       lb.appendChild(el('span', i === stt.step ? 'on' + (bad ? ' a' : '') : null, n)); });
     bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', 'Step ' + Math.min(5, stt.step + 1) + ' of 5: ' + stt.t);
@@ -1311,7 +1329,7 @@
     return pw(t.replace(/ IST$/, '')); }
   function chDot(k){ return el('i', 'dot d-' + k); }
   function trow(r){ var stt = status(r), b = el('button', 'trow'), m = el('span', 'm'); b.type = 'button';
-    b.appendChild(chDot(r.ch)); m.appendChild(el('span', 'n', headline(r.title))); m.appendChild(el('span', 's', CH[r.ch].name + (stt.why && stt.k !== 'planned' ? ' · ' + stt.why : stt.why ? ' · ' + stt.why : '')));
+    b.appendChild(chDot(r.ch)); m.appendChild(el('span', 'n', headline(r.title))); m.appendChild(el('span', 's', CH[r.ch].name + (r.ver ? ' · ' + r.ver : '') + (stt.why ? ' · ' + stt.why : '')));
     if (stt.pct != null) { var pb = el('span', 'pbar2'), pi = el('i'); pi.style.width = Math.max(3, Math.min(100, stt.pct)) + '%'; pb.appendChild(pi); m.appendChild(pb); }
     b.appendChild(m); b.appendChild(pill(stt)); b.addEventListener('click', function(){ openReel(r.name); }); return b; }
   function tEmpty(k, text){ var d = el('div', 'trow off'), m = el('span', 'm'); d.appendChild(chDot(k)); m.appendChild(el('span', 'n', text)); m.appendChild(el('span', 's', CH[k].name)); d.appendChild(m); return d; }
@@ -1392,7 +1410,9 @@
     var pb = o.fin === 'posted' ? null : bProblem(row, r, Date.now(), BST);
     if (pb) { o.prob = pb; if (pb.idx < BST.length) o.idx = pb.idx; o.line = (pb.stalled ? 'Stuck: ' : 'Being fixed: ') + pw(pb.why).slice(0, 110);
       o.fail = 'Reel ' + (o.name || k) + ', step: ' + (pb.idx < BST.length ? BST[pb.idx][1] : 'Post') + (pb.stalled ? ' (stalled)' : '') + ', why: ' + String(pb.why).slice(0, 400); }
-    if (r && r.held && !o.fin && !o.prob) o.line = 'Held until its reviewer passes' + (o.line ? ' · ' + o.line : '');   // hidden reels are on the board too (owner, 28 Nov 2026)
+    if (r && r.held && !o.fin && !o.prob) o.line = 'Held until its reviewer passes' + (o.line ? ' · ' + o.line : '');
+    if (r && r.state && stt && stt.next) { o.line = stt.t + (stt.why ? ': ' + stt.why : '') + '. Next: ' + stt.next; if (stt.k === 'held') o.fin = 'skipped'; }   // 4 Dec 2026: one status + next action
+    o.ver = r && r.ver ? r.ver : '';   // hidden reels are on the board too (owner, 28 Nov 2026)
     if (!o.line && !o.fin && o.idx < 0) { var sl = (r && r.slot) || SLOTS[k], due = Date.parse(istToday() + 'T' + sl + ':00+05:30'); o.late = !isNaN(due) && Date.now() > due - 4 * 36e5;
       o.line = o.late ? 'Late: no news from the builder, posts at ' + sl : 'No news yet, posts at ' + sl; }
     if (!o.line) o.line = o.fin ? BFIN[o.fin] : o.idx >= 0 ? BST[o.idx][1] : 'No news yet';
@@ -1436,7 +1456,7 @@
     c.ei.style.width = (o.making && o.pct != null ? Math.max(3, o.pct) : 0) + '%';
     var sm = o.name && DATA && DATA.c ? DATA.c[o.name] : null, slot = sm && /^\d{2}:\d{2}$/.test(sm.postAt || '') ? sm.postAt : SLOTS[c.k],
         mm = '';   // owner, 28 Nov 2026: no model names on the board
-    c.meta.textContent = (o.fin === 'posted' ? 'Posted' : 'Posts at ' + slot + ' IST') + (mm ? ' · ' + mm : '');   // the slot comes from design/slots.json
+    c.meta.textContent = (o.fin === 'posted' ? 'Posted' : 'Posts at ' + slot + ' IST') + (o.ver ? ' · ' + o.ver : '') + (mm ? ' · ' + mm : '');   // the slot comes from design/slots.json
     var want = o.thumb ? o.thumb + '?v=' + encodeURIComponent((SROWS.filter(function(x){ return x.ch === c.k; })[0] || {}).at || '') : null;
     if (want !== c.img) { c.img = want; c.th.textContent = ''; if (want) { var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = want; im.onerror = function(){ im.remove(); c.th.appendChild(chDot(c.k)); }; c.th.appendChild(im); } else c.th.appendChild(chDot(c.k)); }
     // Fix (owner, 26 Nov 2026): a red step sends its failure line (reel, step, why) as a top-priority Feedback item
@@ -1505,8 +1525,15 @@
       if (stt.why) { var w = el('p', 'rwhy', stt.why); sl.appendChild(w);
         if (stt.more) { var mb = el('button', 'jmore', 'More'), mt = el('p', 'jdet', stt.more); mt.hidden = true; mb.type = 'button'; mb.setAttribute('aria-expanded', 'false');
           mb.addEventListener('click', function(){ mt.hidden = !mt.hidden; mb.textContent = mt.hidden ? 'More' : 'Less'; mb.setAttribute('aria-expanded', String(!mt.hidden)); }); sl.appendChild(mb); sl.appendChild(mt); } }
+      if (stt.next) sl.appendChild(el('p', 'rnext', 'Next: ' + stt.next));
       box.appendChild(sl); }
+    if (s && (s.ver || (r && r.ver))) box.appendChild(el('p', 'rver', 'Playing ' + (s.ver || r.ver) + ' (newest)'));
     if (s && (s.video || s.play)) box.appendChild(ticks[name] ? postedDetail(s, m) : reelCard(s, m, false));
+    var olds = s && s.versions ? s.versions.filter(function(v){ return !v.latest; }) : [];   // older renders of this name, marked replaced (4 Dec 2026)
+    if (olds.length) { box.appendChild(el('h2', 'lbl', 'Older versions')); var ul = el('ul', 'vlist');
+      olds.forEach(function(v){ var li = el('li'); li.appendChild(el('span', null, v.label + ' · replaced' + (v.checks === 'failed' ? ' · checks failed' : '')));
+        if (v.video) { var a = el('a', null, 'Play'); a.href = v.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); } else li.appendChild(el('em', null, 'video removed'));
+        ul.appendChild(li); }); box.appendChild(ul); }
     else if (s && s.cover) box.appendChild(postedDetail(s, m));
     else box.appendChild(el('p', 'empty', stt && stt.k === 'planned' ? 'The video is made on the day it posts.' : 'No video yet.'));
     if (ticks[name] && Date.now() - Date.parse(ticks[name]) < DAY) { var u = el('button', 'btn g', 'Not posted yet? Undo'); u.type = 'button';

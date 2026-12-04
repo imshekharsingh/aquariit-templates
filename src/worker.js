@@ -3,7 +3,7 @@
 // BASIC_AUTH_USER_2 / BASIC_AUTH_PASS_2 (either account can sign in). Fails closed if no account is configured.
 // HTTP Basic headers are still accepted so scripts/CI can authenticate with curl --user.
 import { sendPush, PUSH_HOST } from './push.js';
-import { journeyApi } from './journey.js';
+import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
 import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };   // the one notification plan (task 6)
@@ -1140,7 +1140,7 @@ async function journey(env) {
 // The repo is public, so nothing goes to the GitHub releases any more. v/<name> = MP4 and review PNG (an R2 lifecycle rule deletes them
 // 15 days after upload), c/<name> = cover, config json and the minutes meter (kept). Range requests are answered so phones can seek.
 // /api/showreels lists a reel while its MP4 or its cover is there: after 15 days only the cover (and the post text) remain.
-const REEL = /^\/reels\/((?:study\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link
+const REEL = /^\/reels\/((?:study\/|ver\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026)
 const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg', json: 'application/json; charset=utf-8', png: 'image/png' };
 const reelKey = (name) => (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
 async function listAll(bucket, prefix) {
@@ -1189,6 +1189,12 @@ async function showreelList(env) {
     return { name: n, video: url(mp4), play: url(play), cover: url(byName.get(n + '-cover.jpg')), info: byName.has(n + '.json') ? `/reels/${n}.json` : null,
       size: mp4 ? mp4.size : 0, playSize: play ? play.size : 0, uploaded: main.uploaded.toISOString(), at: first[n] || main.uploaded.toISOString() }; })
     .sort((x, y) => String(y.at).localeCompare(String(x.at)));
+  // render versions (owner, 4 Dec 2026): every render's number and exact time; the newest plays, older ones are listed as replaced and play
+  // from v/ver/<name>-v<N>.mp4 while R2 keeps them (15 days). Only reels whose video is still there are read (a few small files).
+  const ver = new Map((await listAll(env.REELS, 'v/ver/').catch(() => [])).map((o) => [o.key.slice(6), o]));
+  await Promise.all(list.filter((x) => x.video).map(async (x) => { const vl = await versionsOf(env, x.name); if (!vl) return;
+    x.ver = verLabel(vl[0].v, vl[0].at);
+    x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); }));
   return jres({ showreels: list });
 }
 async function reelFile(request, env, name) {

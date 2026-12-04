@@ -1,7 +1,7 @@
 name: Repo cleanup
 
 # Owner, 22 Nov 2026: keep the repo tidy as we go. Sessions cannot delete remote branches, so they name them here.
-# Daily (03:05 IST): closes the bot's notice issues ("Showreel ready", "Output QA NOT READY", "Pipeline failed") older than 3 days.
+# Daily (03:05 IST): closes the bot's notice issues ("Showreel ready", "Showreel rendered", "Output QA NOT READY", "Pipeline failed") older than 3 days.
 # By hand: also deletes the named stale branches, closing their open pull request first. It never touches main or other prefixes,
 # and prints each deleted branch's last commit so it can be restored (git push origin <sha>:refs/heads/<name>).
 on:
@@ -46,7 +46,7 @@ jobs:
         run: |
           cutoff=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
           gh issue list --repo "$REPO" --state open --limit 1000 --json number,title,createdAt \
-            -q ".[] | select(.createdAt < \"$cutoff\") | select(.title | test(\"^(Showreel ready|Output QA NOT READY|Pipeline failed|Voice check|Render failed)\")) | .number" |
+            -q ".[] | select(.createdAt < \"$cutoff\") | select(.title | test(\"^(Showreel ready|Showreel rendered|Output QA NOT READY|Pipeline failed|Voice check|Render failed)\")) | .number" |
           while read -r n; do
             gh issue close "$n" --repo "$REPO" --reason "not planned" >/dev/null && echo "closed #$n"
           done

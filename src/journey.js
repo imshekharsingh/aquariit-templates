@@ -18,6 +18,33 @@ const QA_WORDS = { ENDING: 'the ending is cut', PACE: 'voice too fast or slow', 
 const STEP_WORDS = [[/mandatory gate/i, 'gate check'], [/narration/i, 'voice'], [/voice model/i, 'voice'], [/capture/i, 'frames'], [/^render$/i, 'voice + frames'],
   [/join/i, 'joining'], [/sound/i, 'sound'], [/voice check/i, 'voice check'], [/real media/i, 'media'], [/keep|r2/i, 'saving'], [/contact sheet/i, 'contact sheet'],
   [/output qa/i, 'checks'], [/tools|setup|checkout|npm|set up|cache|post /i, 'setting up']];
+// owner checks (design/owner-inputs-web.md) in plain words: the "Owner checks" step of the render run
+const N_WORDS = { N5: 'too few sounds on the actions', N7: 'moves too slow', N14: 'sound out of step with the picture' };
+const cap1 = (t) => String(t).replace(/^([a-z])/, (c) => c.toUpperCase());
+// the top 3 failing checks in plain words, from Output QA lines ("PACE: ...") and owner-check lines ("OWNERCHECK N7 FAIL: median move 0.50 s (...)")
+export function plainFails(lines) {
+  const out = [];
+  for (const raw of lines || []) { const l = String(raw).replace(/^[-*\s]+/, '').trim(); let m, t;
+    if (!l) continue;
+    if ((m = /^OWNERCHECK (N\d+) FAIL:?\s*([^(;]*)/.exec(l))) t = cap1(N_WORDS[m[1]] || 'owner check ' + m[1]) + (m[2].trim() ? ': ' + m[2].trim() : '');
+    else if ((m = /^([A-Z]{3,10}): /.exec(l))) t = cap1(QA_WORDS[m[1]] || m[1].toLowerCase());
+    else t = l.slice(0, 100);
+    if (!out.includes(t)) out.push(t); }
+  return out.slice(0, 3);
+}
+// render versions (owner, 4 Dec 2026: "which version am I looking at?"): the Showreel workflow keeps c/versions/<name>.json in R2,
+// { name, versions: [{ v, at, run, checks: 'pending'|'passed'|'failed', fails: [plain words] }] } (scripts/showreel/versions.mjs)
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export function verLabel(v, iso) {   // "v3 · 5 Dec, 06:40 IST"
+  const t = Date.parse(iso); if (!v || isNaN(t)) return v ? 'v' + v : '';
+  const d = new Date(t + IST_MS); return `v${v} · ${d.getUTCDate()} ${MON[d.getUTCMonth()]}, ${d.toISOString().slice(11, 16)} IST`;
+}
+export async function versionsOf(env, name) {
+  if (!env.REELS) return null;
+  try { const o = await env.REELS.get('c/versions/' + name + '.json'); if (!o) return null; const j = await o.json();
+    const list = (Array.isArray(j && j.versions) ? j.versions : []).filter((x) => x && Number.isInteger(x.v) && x.v > 0).sort((a, b) => b.v - a.v);
+    return list.length ? list : null; } catch { return null; }
+}
 const stepWord = (n) => { for (const [re, w] of STEP_WORDS) if (re.test(n || '')) return w; return String(n || '').toLowerCase().slice(0, 30); };
 
 async function cached(key, ttl, make) {
@@ -79,7 +106,11 @@ async function github(env, names, reels, warns, live) {
       if (!first) return { none: true };
       const pr = /\(#(\d+)\)\s*$/m.exec(String(first.commit.message).split('\n')[0]);
       return { pr: pr ? +pr[1] : null, at: first.commit.committer.date }; }); } catch (e) { warn('built ' + n, e); /* fall back */ } }));
-    return { state: 'ok', runs, built };
+    // the review file's last change (owner, 4 Dec 2026): a verdict without "(vN)" counts for the newest version only when the file changed after that render
+    const reviewAt = {};
+    await Promise.all(reels.filter(([n]) => !live || live.has(n)).map(async ([n, ch]) => { try { reviewAt[n] = await cached('rvat-' + n, REVIEW_TTL, async () => {
+      const c = await get(`/commits?path=${encodeURIComponent(`review/${ch}/${n}.md`)}&per_page=1`); return Array.isArray(c) && c.length ? c[0].commit.committer.date : ''; }); } catch (e) { warn('review time ' + n, e); } }));
+    return { state: 'ok', runs, built, reviewAt };
   } catch (e) { warn('github lists', e); return { state: 'error', note: String(e.message || e).slice(0, 80) }; }
 }
 // the critic's reason: the first plain sentence (up to "Detail:" or the first ". " after 20 chars), ~220 chars, never cut at ")"; the full text (~1200 chars) is kept for "More"
@@ -110,7 +141,7 @@ async function review(ch, name, warns) {
       for (const l of t.split('\n')) {
         const qn = /^\s*(?:\d+\.\s*)?QA CHECKS FAILED:\s*([A-Z][A-Z, ]*[A-Z])\b/.exec(l); if (qn) out.qaNames = qn[1].split(',').map((x) => x.trim()).filter(Boolean);   // 29 Nov 2026: the checks that failed, named in the review file, for when the run's own failure lines could not be read (GitHub subrequest cap)
         const c = /^\s*(?:\d+\.\s*)?(?:Critic\b.*?\b)?CRITIC:\s*(NOT READY|READY)\b(.*)$/i.exec(l);   // any item number (27 Nov: a fix verdict as item 22 was missed, so a READY web reel showed as not ready); both "20. CRITIC: READY" and "Critic ... CRITIC: READY" (25 Nov: the first form was missed, so READY reels stayed on Checking)
-        if (c) out.critic = criticOf(c[1], c[2]);
+        if (c) { out.critic = criticOf(c[1], c[2]); const cv = /\bv(\d{1,3})\b/.exec(c[2]); out.critic.v = cv ? +cv[1] : null; }   // "CRITIC: READY (v3)": the version it judged
         const pm = /\bPREMIUM\s+(\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)*)/i.exec(l);   // "PREMIUM 7.5 / 8 / 7.5": the critic's craft scores (0-10); the average goes on the weekly scorecard
         if (pm) { const v = pm[1].split('/').map(Number).filter((x) => x >= 0 && x <= 10); if (v.length) out.score = Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10; }
         if (/^\s*13\.\s/.test(l)) { const p = l.lastIndexOf('OUTPUT QA: PASS'), f = Math.max(l.lastIndexOf('OUTPUT QA: FAIL'), l.search(/Output QA[^.]{0,40}fail/i));
@@ -140,7 +171,7 @@ function renderStage(run, mp4At, rv) {
   if (run.conclusion === 'success') return { s: 'done', t: 'Rendered', at: mp4At || run.updated_at };
   if (run.conclusion === 'cancelled') return { s: 'fail', t: 'Stopped', at, why: 'The run was cancelled.' };
   const bad = jobs.find((j) => j.conclusion === 'failure'), st = bad && bad.steps.find((s) => s.conclusion === 'failure');
-  if (st && /output qa/i.test(st.name)) return { s: 'done', t: 'Rendered', at: mp4At || run.updated_at, qaFailed: bad.errors || [] };   // the video is fine; the checks failed
+  if (st && /output qa|owner checks/i.test(st.name)) return { s: 'done', t: 'Rendered', at: mp4At || run.updated_at, qaFailed: bad.errors || [] };   // the video is fine; the checks failed
   return { s: 'fail', t: 'Failed: ' + (st ? stepWord(st.name) : 'render'), at, why: (bad && bad.errors && bad.errors[0]) || (st ? 'The "' + st.name + '" step failed.' : 'The run failed.') };
 }
 function qaReason(lines) {
@@ -170,11 +201,38 @@ export function qaStage(render, qaRun, rv, rStage) {
   return { s: 'wait', t: rStage.s === 'done' ? 'No result yet' : 'After the render' };
 }
 
+// ONE status per reel in plain words, with the next action (owner, 4 Dec 2026). null = before the first video (the app shows Planned / Building /
+// Making the video from the stages). ver = the newest version from the R2 manifest (or null for reels made before it); criticAt = the review file's
+// last change; due = the post slot (ms); now (ms). Held: not clear by 21:00 IST on its post day.
+export function reelState({ st, ver, critic, criticAt, posted, hidden, slot, day, today, due, now }) {
+  const n = ver ? ver.v : null, nextV = n ? 'v' + (n + 1) : 'a new version', thisV = n ? 'v' + n : 'the video';
+  if (posted) return { k: 'posted', t: 'Posted', next: 'Nothing to do.' };
+  const ready = st.ready && st.ready.s === 'done';
+  if (!ready && now > Date.parse(`${day}T21:00:00+05:30`)) return { k: 'held', t: 'Held — not posting', why: ver && ver.checks === 'failed' ? ver.fails || [] : [], next: 'Not clear by 21:00 IST, so it does not post. The studio reports why and picks a new day.' };
+  if (st.render.s === 'now') return null;
+  if (!ver && st.render.s !== 'done' && st.render.s !== 'fail') return null;
+  if (st.render.s === 'fail' && !ver) return { k: 'fixing', t: 'Checks failed — being fixed', why: ['The video did not finish: ' + String(st.render.why || st.render.t || '').slice(0, 120)], next: 'The builder fixes it and renders again.' };
+  // the newest version's checks: the manifest, unless the run's own result says more (a check the reviewer waived, or a manifest left on pending)
+  let checks = ver ? ver.checks : st.checks.s === 'done' ? 'passed' : st.checks.s === 'fail' ? 'failed' : 'pending';
+  if (ver && checks === 'failed' && /waived/i.test(st.checks.t || '')) checks = 'passed';
+  if (ver && checks === 'pending' && (st.checks.s === 'done' || st.checks.s === 'fail') && !st.checks.live) checks = st.checks.s === 'done' ? 'passed' : 'failed';
+  if (checks === 'failed') { const why = ver && ver.fails && ver.fails.length ? ver.fails.slice(0, 3) : plainFails([st.checks.why || String(st.checks.t || '').replace(/^Failed:\s*/, '')]);
+    return { k: 'fixing', t: 'Checks failed — being fixed', why, next: `The builder fixes it and renders ${nextV}; the checks run again.` }; }
+  if (checks !== 'passed') return { k: 'checking', t: 'Checks running', next: `Wait a few minutes: the checks on ${thisV} are running.` };
+  // the reviewer's verdict counts for this version when it names it ("(v3)"), or, naming none, when the review file changed after the render
+  const fits = critic && (!ver || (critic.v != null ? critic.v === n : !criticAt || Date.parse(criticAt) >= Date.parse(ver.at)));
+  if (fits && !critic.ready) return { k: 'fixing', t: 'Checks failed — being fixed', why: [('Reviewer: ' + (critic.why || 'see the review file.')).slice(0, 240)], more: critic.more || '', next: `The builder fixes what the reviewer found and renders ${nextV}.` };
+  if ((fits && critic.ready) || ready) {
+    const d = new Date(Date.parse(`${day}T12:00:00Z`)), when = day === today ? '' : ` on ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;
+    return { k: 'ready', t: `Ready to post at ${slot} IST${when}`, next: !ready && hidden ? 'The builder lifts the hold, then tap Post now.' : now < due ? `Tap Post now at ${slot} IST.` : `The ${slot} IST slot has passed: tap Post now.` }; }
+  return { k: 'review', t: 'Waiting for review', next: `A fresh reviewer watches ${thisV} and writes READY or NOT READY.` };
+}
+
 export async function journeyApi(env, { captions, postSlot, chOf, uploaded, media }) {
   const now = Date.now(), today = istDay(new Date(now).toISOString());
   const from = istDay(new Date(now - 3 * DAY_MS).toISOString()), to = istDay(new Date(now + 3 * DAY_MS).toISOString());
-  // a hidden reel dated today is on the board too, as held (owner, 28 Nov 2026: Turns Out showed "Not started" while on its 3rd render); it is never ready or due while held
-  const reels = Object.entries(captions).filter(([, m]) => m && (!m.hidden || m.postOn === today) && !m.sample && /^\d{4}-\d{2}-\d{2}$/.test(m.postOn || '') && m.postOn >= from && m.postOn <= to);
+  // a hidden reel dated today or later is on the board too (4 Dec 2026: reels are built the evening before), as held (owner, 28 Nov 2026: Turns Out showed "Not started" while on its 3rd render); it is never ready or due while held
+  const reels = Object.entries(captions).filter(([, m]) => m && (!m.hidden || m.postOn >= today) && !m.sample && /^\d{4}-\d{2}-\d{2}$/.test(m.postOn || '') && m.postOn >= from && m.postOn <= to);
   const names = Object.keys(captions);
   let r2 = {};
   if (env.REELS) {   // the MP4 (v/, deleted after 15 days) or its cover (c/, kept) shows the render finished
@@ -185,7 +243,7 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
   const capR2 = {};
   if (env.REELS) await Promise.all(reels.filter(([, m]) => !m.caption).map(async ([n]) => { try { const o = await env.REELS.get('c/' + n + '.json'); if (o) capR2[n] = (await o.json()).caption || ''; } catch { /* name instead */ } }));
   const warns = [];   // swallowed failures (GitHub errors, "Too many subrequests"): returned as warn so a stuck board says why
-  const [g, reviews] = await Promise.all([github(env, names, reels.map(([n, m]) => [n, chOf(n, m)]), warns, new Set(reels.filter(([, m]) => m.postOn >= today).map(([n]) => n))), Promise.all(reels.map(([n, m]) => review(chOf(n, m), n, warns)))]);
+  const [g, reviews, vers] = await Promise.all([github(env, names, reels.map(([n, m]) => [n, chOf(n, m)]), warns, new Set(reels.filter(([, m]) => m.postOn >= today).map(([n]) => n))), Promise.all(reels.map(([n, m]) => review(chOf(n, m), n, warns))), Promise.all(reels.map(([n]) => versionsOf(env, n)))]);
   const out = reels.map(([name, m], i) => {
     const ch = chOf(name, m), slot = postSlot(name, m), due = Date.parse(`${m.postOn}T${slot}:00+05:30`), rv = reviews[i] || {};
     const run = g.runs && g.runs[name + '|render'], qaRun = g.runs && g.runs[name + '|qa'];
@@ -205,10 +263,12 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
     st.posted = held ? { s: 'wait', t: 'Not yet' } : postedAt ? { s: 'done', t: 'Posted ' + istTime(postedAt), at: postedAt, link: (media[name] && media[name].permalink) || null }
       : now > due + 6 * 3600e3 ? { s: 'fail', t: 'Not marked posted', why: 'The ' + slot + ' slot passed. If it went out, tap Mark posted in Reels (the nightly collect also finds it).' }
       : ok && now > due ? { s: 'now', t: 'Due now' } : { s: 'wait', t: 'Not yet' };
+    const vl = vers[i], ver = vl ? vl[0] : null;
+    const state = reelState({ st, ver, critic: rv.critic, criticAt: g.reviewAt && g.reviewAt[name], posted: !!postedAt, hidden: !!m.hidden, slot, day: m.postOn, today, due, now });
     for (const k of Object.keys(st)) if (st[k].at) st[k].at = when(st[k].at);
     const cap = hook(m.caption || capR2[name]), con = / · /.test(m.concept || '') ? String(m.concept).split(' · ').pop().split(':')[0].trim() : '';
     const title = (cap || con || short.replace(/-/g, ' ')).slice(0, 90);
-    return { name, ch, day: m.postOn, slot, title, held, override, score: rv.score == null ? null : rv.score, stages: st, live: !!(st.render.live || st.checks.live) };
+    return { name, ch, day: m.postOn, slot, title, held, override, score: rv.score == null ? null : rv.score, stages: st, state, ver: ver ? verLabel(ver.v, ver.at) : null, live: !!(st.render.live || st.checks.live) };
   }).sort((a, b) => (a.day === b.day ? ['web', 'tech', 'c3'].indexOf(a.ch) - ['web', 'tech', 'c3'].indexOf(b.ch) : a.day < b.day ? 1 : -1));
   return { now: new Date(now).toISOString(), today, github: g.state, warn: warns, reels: out };
 }
