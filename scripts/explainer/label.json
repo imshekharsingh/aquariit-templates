@@ -1,0 +1,71 @@
+{
+ "name": "showreel-59-label",
+ "seek": "scripts/explainer/label.html",
+ "style": "Black look with a sky-blue accent, ground hue 215 (navy-black): one huge word a beat at 118 px (236 px at 1080), a fixed step pill, a readout line (MISSES n · BOX EMPTY live), a sign-in page of an invented brand as the hero with a Remember me row, a macro close-up of the row; BEFORE every tap on the words misses and the box stays empty, AFTER the same tap on the words ticks the box (label wraps both); the one line typed in an opaque card; a FIXED: ONE TAP chip in the first second.",
+ "dur": 16,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.8,
+ "palette": "black",
+ "voice": {
+  "text": "Why is that tiny box so hard to tap? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.35
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    18,
+    404,
+    522,
+    724
+   ],
+   "subject": [
+    18,
+    404,
+    522,
+    724
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "tap"
+   },
+   "after": {
+    "say": "line"
+   },
+   "span": 1.5
+  },
+  "textclear_ok": []
+ },
+ "caption": "Why is that tiny box so hard to tap? ☑️ The words beside a checkbox are just text, so a tap on them does nothing and you have to hit the small box.\n\nThe fix is one wrapper: put the box and its words inside a label.\n\n<label>\n  <input type=\"checkbox\">\n  Remember me\n</label>\n\nA tap on the label passes to its input, so the whole line becomes the tap target (MDN). In the reel the same taps on the words miss before, and tick the box after.\n\n💾 Save this for your next form, and send it to the friend whose checkbox is hard to hit.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "html label checkbox",
+  "label for input",
+  "checkbox tap target",
+  "bigger tap area",
+  "mobile form UX",
+  "html form tips",
+  "CSS tips"
+ ],
+ "hashtags": [
+  "#html",
+  "#csstips",
+  "#uxdesign",
+  "#webdevelopment",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+   "note": "MDN label (page source mdn/content, read 4 Dec 2026): when a user clicks or touches/taps a label, the browser passes the focus to its associated input; that increased hit area helps anyone activating it, including on touch screens. Nesting the input inside the label needs no for/id. BCD: label supported since Chrome 1, Firefox 1, Safari 4 or earlier."
+  }
+ ],
+ "max_len": 18
+}
