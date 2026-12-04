@@ -2012,3 +2012,6 @@ Format (at most 6 lines):
 - Edge: the first word "Why" lights +40..+45 ms after its audible onset (limit 40). ENHANCE: light the first caption word with its phrase in the kit (next reel, no re-render).
 - Measuring tip: separate the voice from the mix (narration.wav at +4.9 ms, gain 1.25, subtract) and take the onset where the voice clears the rest; the opening tap hit masks the start of "Why", and /f/ words are masked by the bed.
 - Left: the owner chat decides the post (14:00 IST slot); FINISH side-by-side against app ref 27 not re-run (layout unchanged since render 47389420275).
+## 2026-12-05 · claude/critic-59-label-final · Pipeline fix: Output QA waiver test without numpy
+- Done: pipeline run 47412717191 failed in npm run check because scripts/qa/oqa-waiver-test.py imported output-qa.py (import numpy) and the runner has no numpy. Waiver parsing (WAIVED, load_waivers, new waive()) moved to numpy-free scripts/qa/oqa_waivers.py; output-qa.py imports it and line() calls waive(); the test imports only the helper. Same behaviour; no reel or review files touched. Test passes with numpy blocked; npm run check passes locally up to html-validate (not installed in this session).
+- Left: other check steps (pop-test, ref-lab tests, mixer-test) also import numpy; if the pipeline stops at one, that is a separate fix.
