@@ -11,7 +11,7 @@
  "cover": 0.8,
  "palette": "black",
  "voice": {
-  "text": "Why is that box so hard to tap? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day.",
+  "text": "Why won't this tiny box tick? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.35
