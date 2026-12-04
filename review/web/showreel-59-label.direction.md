@@ -1,5 +1,5 @@
 # Direction card: showreel-59-label
-GO: owner, 3 Dec 2026 (standing go for this week's web reels: "start tomorrow's web reel in the morning with a new session"; topic, voice script and storyline sent to the owner chat on 4 Dec before the build)
+GO: owner, 2026-12-03 (standing go for this week's web reels: "start tomorrow's web reel in the morning with a new session"; topic, voice script and storyline sent to the owner chat on 4 Dec before the build)
 Bar: design/owner-bar.md (Web), the system-map reference (R-ref 27 Nov) and showreel-46-tabwiggle side by side.
 
 1. Hook: frame 0 is the Lumo sign-in page at 100% (the biggest thing on screen) with MISS at 118 px (236 px at 1080) in red over its banner, the live readout MISSES 0 then 1, 2, 3 above it, a finger tapping the words "Remember me" at 0.25 s, 1.2 s and 2.15 s while the tiny box stays empty, and a small chip FIXED: ONE TAP from 0.05 s | Why: a stranger with the sound off sees a finger tap and nothing happen, and the chip already promises the fix in the first second.
