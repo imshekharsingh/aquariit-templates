@@ -620,7 +620,7 @@ var KM = (function(){
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), DIM = [].slice.call($('pgc').querySelectorAll('.bn,.ti,.lb,.fd,.bt,.lk,.fp'));
   var CL = ['<label>', '  <input type="checkbox">', '  Remember me', '</label>'], CLEN = CL.join('\n').length, LIT = { 0: 1, 3: 1 };
   function anchors(words){
-    V = KM.voice(TEXT, .15, words); PH = V.phrases(5); KM.reset(DUR);
+    V = KM.voice(TEXT, .08, words); PH = V.phrases(5); KM.reset(DUR);
     var S = V.starts(), W = V.words, at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s1 = S[1]; A.fix = S[2]; A.typeEnd = Math.min(A.fix + 1.9, (S[3] || A.fix + 4) - 1.5); A.pay = S[3]; A.end = V.end;
     A.stay = A.typeEnd + .5; A.cardOut = A.typeEnd + .45; A.mac = A.s1 + .3; A.macEnd = A.fix - .3; A.mac2 = A.pay - .1;
@@ -648,7 +648,7 @@ var KM = (function(){
     KM.sfx($('card'), A.fix - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('cd'), 'tree', 'the typing ticks');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .19); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 115 ms earlier on top of the 75 ms shift (final render lands about 50 ms late, owner 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .12); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 45 ms earlier on top of the 75 ms shift; the voice lead 80 ms so the picture lands about 70 ms after the voice (final render lands about 50 ms late, owner 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   function codeHtml(n, caret){ var o = '', i = 0, ln, ch, f, s;
@@ -659,7 +659,7 @@ var KM = (function(){
     var c = CAM.apply($('world'), t, $('win')), i;
     KM.lights(t, c);
     // ---- the page: before the fix every tap lands on the words and the box stays empty; a macro close-up on the row in the cause beat; after the fix the tap ticks the box ----
-    var mk = E.inOut3(P(t, A.mac, A.mac + .5)) * (1 - E.inOut3(P(t, A.macEnd - .35, A.macEnd))), mk2 = E.inOut3(P(t, A.mac2, A.mac2 + .55)), mm = Math.max(mk, mk2);
+    var mk = E.inOut3(P(t, A.mac, A.mac + .38)) * (1 - E.inOut3(P(t, A.macEnd - .3, A.macEnd))), mk2 = E.inOut3(P(t, A.mac2, A.mac2 + .38)), mm = Math.max(mk, mk2);
     var zz = 1 + (MACRO - 1) * mk + (MAC2 - 1) * mk2, tx = mk * (252 - 140 * MACRO) + mk2 * (252 - 200 * MAC2), ty = mk * (400 - QY * MACRO) + mk2 * (380 - QY * MAC2), bob = 4 * Math.sin(t * 1.7);
     DIM.forEach(function(el){ el.style.opacity = (1 - .78 * mm).toFixed(3); });
     var PX = function(x){ return tx + zz * x; }, PY = function(y){ return ty + bob * 0 + zz * y; };   // page px to window px
@@ -669,7 +669,7 @@ var KM = (function(){
     if (t1.__ty !== tyx) { t1.textContent = tyx; t1.__ty = tyx; }
     // the box: ticked and cleared by every tap after the fix; empty for the whole bug
     var ck = 0, last = -9, on2 = 0; TG.forEach(function(x, k){ if (t >= x + .1) { last = x + .1; on2 = (k % 2 === 0) ? 1 : 0; } });
-    var cp = last < 0 ? 0 : (on2 ? E.out3(P(t, last, last + .22)) : 1 - E.out3(P(t, last, last + .18)));
+    var cp = last < 0 ? 0 : (on2 ? E.out3(P(t, last, last + .16)) : 1 - E.out3(P(t, last, last + .14)));
     $('ck').style.strokeDashoffset = (24 * (1 - cp)).toFixed(2); $('cb').style.background = 'rgb(' + Math.round(mix(15, 61, cp)) + ',' + Math.round(mix(37, 230, cp)) + ',' + Math.round(mix(39, 193, cp)) + ')'; $('cb').style.boxShadow = 'inset 0 0 0 2px rgba(255,255,255,' + mix(.4, 0, cp).toFixed(2) + ')';
     // the red dashed outline: the only target before the fix (pulses on every miss, holds in the macro); the blue outline round the whole line after
     var mp = 0; TB.forEach(function(x){ mp = Math.max(mp, P(t, x + .02, x + .12) * (1 - P(t, x + .2, x + .5))); });
@@ -678,9 +678,10 @@ var KM = (function(){
     var okb = E.out3(P(t, A.typeEnd + .1, A.typeEnd + .5)); var bt0 = document.querySelector('.bt'); bt0.style.background = 'rgb(' + Math.round(mix(52, 61, okb)) + ',' + Math.round(mix(73, 230, okb)) + ',' + Math.round(mix(75, 193, okb)) + ')'; bt0.style.color = okb > .5 ? '#03130f' : '#e6eef7';
     var bp = E.inOut3(P(t, A.fix - .2, A.fix + .35)), bc = function(a, b){ return 'rgb(' + [0, 1, 2].map(function(q){ return Math.round(mix(a[q], b[q], bp)); }).join(',') + ')'; };
     document.querySelector('.bn').style.background = 'linear-gradient(120deg,' + bc([23, 52, 54], [18, 76, 64]) + ',' + bc([38, 73, 76], [26, 108, 90]) + ' 60%,' + bc([29, 61, 64], [22, 92, 78]) + ')';
-    TB.forEach(function(x, k){ KM.ripple($('tr' + k), t, x, PX(QX), PY(QY - 4)); });
-    for (var e = 0; e < 6; e++) { var mine = TG.filter(function(x, ix){ return ix % 6 === e; }), cur = mine[0]; mine.forEach(function(x){ if (t >= x - .01) cur = x; }); KM.ripple($('rp' + e), t, cur == null ? 99 : cur, PX(QX), PY(QY - 4)); }
-    var taps = TB.concat(TG), fo = 0, fx = 300, fy = 400; taps.forEach(function(x){ var a1 = E.inOut3(P(t, x - .35, x - .04)), l1 = E.inOut3(P(t, x + .12, x + .45)), o = cl((t - x + .35) * 5) * (1 - l1);
+    var RP = function(el, tap, x, y){ var k = P(t, tap, tap + .36); el.style.left = (x - 32) + 'px'; el.style.top = (y - 32) + 'px'; el.style.opacity = (k > 0 && k < 1 ? 1 - k : 0).toFixed(3); el.style.transform = 'scale(' + mix(.5, 2.6, E.out3(k)).toFixed(3) + ')'; };
+    TB.forEach(function(x, k){ RP($('tr' + k), x, PX(QX), PY(QY - 4)); });
+    for (var e = 0; e < 6; e++) { var mine = TG.filter(function(x, ix){ return ix % 6 === e; }), cur = mine[0]; mine.forEach(function(x){ if (t >= x - .01) cur = x; }); RP($('rp' + e), cur == null ? 99 : cur, PX(QX), PY(QY - 4)); }
+    var taps = TB.concat(TG), fo = 0, fx = 300, fy = 400; taps.forEach(function(x){ var a1 = E.inOut3(P(t, x - .26, x - .04)), l1 = E.inOut3(P(t, x + .1, x + .34)), o = cl((t - x + .35) * 5) * (1 - l1);
       if (o > fo) { fo = o; fx = PX(mix(QX + 90, QX, a1) + l1 * 30); fy = PY(mix(QY + 130, QY + 16, a1) + l1 * 60); } });
     $('fg').style.left = (fx - 23).toFixed(1) + 'px'; $('fg').style.top = (fy - 23).toFixed(1) + 'px'; $('fg').style.opacity = (fo * (1 - mk)).toFixed(3);
     // ---- the huge word over the banner, the pre-line and the pill: one a beat ----
