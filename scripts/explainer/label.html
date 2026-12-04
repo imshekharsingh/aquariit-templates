@@ -707,7 +707,7 @@ var KM = (function(){
     for (var e = 0; e < 6; e++) { var mine = TG.filter(function(x, ix){ return ix % 6 === e; }), cur = mine[0]; mine.forEach(function(x){ if (t >= x - .01) cur = x; }); RP($('rp' + e), cur == null ? 99 : cur, PX(QX), PY(QY - 4)); }
     // the one amber dot: comes in from the right, lands on the words, lifts away
     var taps = TB.concat(TG), fo = 0, fx = 300, fy = 400; taps.forEach(function(x){ var a1 = E.inOut3(P(t, x - .3, x - .04)), l1 = E.inOut3(P(t, x + .1, x + .34)), o = cl((t - x + .3) / .18) * (1 - l1);
-      if (o > fo) { fo = o; fx = PX(mix(QX + 110, QX, a1) + l1 * 60); fy = PY(mix(QY + 18, QY + 2, a1)); } });
+      if (o > fo) { fo = o; fx = PX(mix(QX + 80, QX, a1) + l1 * 60); fy = PY(mix(QY + 18, QY + 2, a1)); } });
     $('fg').style.left = (fx - 11).toFixed(1) + 'px'; $('fg').style.top = (fy - 11).toFixed(1) + 'px'; $('fg').style.opacity = (fo * (1 - mk * .0)).toFixed(3);
     // ---- the huge headline (two words a beat), the grey-number principle line and the mono tag ----
     var wi = 0; for (i = 0; i < WORDS.length; i++) if (t >= WORDS[i][0]) wi = i;
