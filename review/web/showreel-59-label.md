@@ -109,4 +109,4 @@ N14 ONLY BLOCKER?: YES.
 
 ## Finish rebuild, 4 Dec 2026 (owner: "not even close ... the code tile just pops in like a black patch")
 BUILD NOTE: the code card now flows in (opacity 0.3 s, rise + scale .94 -> 1 + blur 7 -> 0 over 0.38 s, soft shadow and lit rim growing with it, the page dims behind it) and flows out the same way (0.3 s) instead of cutting; it gets a title bar (three dots, login.html) so it is a designed tile, not an empty slab; the page tones calmer (deeper teal, one amber accent); cues c.t - .098 (aim the draft at about +30 ms; the final lands about 50 ms earlier, owner-feedback 2 Dec corrected). Output QA POP (scripts/qa/pop.py) measured on render 1: the card pops at 5.57 s (flat dark block, no soft shadow) and its exit at 8.17 s; on the gold reel: nothing. New design/critic.md FINISH section applies to this reel's reviewer.
-PREFLIGHT-ALL: PASS 43fe1dc7 (showreel-59-label, 12 s)
+PREFLIGHT-ALL: PASS 4d20c67d (showreel-59-label, 12 s)
