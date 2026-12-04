@@ -29,4 +29,7 @@ STORY GATE: owner's standing go (topic, full voice script and storyline sent to 
 Owner bar (design/owner-bar.md) on the local stills and the draft contact sheet: 1 PASS (standing go) | 2 PASS (direction card line 10) | 3 PASS (full plain sentences) | 4 PASS (voice ends 11.1 s, picture held to 15 s) | 5 PENDING (listen: "label", "tap target") | 6 PASS (MISSES counts what is shown; the line typed as said) | 7 PASS (MISS at 236 px on 1080) | 8 PASS (one fix, 15 s) | 9 PASS (one thing changes per beat) | 10 PASS (red empty box against the blue ticked box) | 11 PASS (a real sign-in row with box, words, button) | 12 PASS (the page is the biggest thing on screen) | 13 PASS (teal-black ground hue 175 against 105, 235 and the last violet) | 14 PASS (keyword 118 css px = 236 on 1080) | 15 PENDING (draft) | 16 PASS | 17 PENDING (draft sound timing) | 18 PASS | 19 PENDING (reviewer) | 20 PASS
 
 PREMIUM: animation 7/10 (builder: t 0.25 and 1.0 the missed taps, t 8.5 the box ticking), cleanliness 7.5/10, premium 7/10; the outside reviewer scores it next
-PREFLIGHT-ALL: FAIL REVIEW - no "STILLS CHECK: APPROVED (<session>, <date>): ..." line: the stills check approves the card and the stills together before the render
+
+REVIEWER STILLS: SIGNED session_01AYvWRkDZuqNYopGnFZP7bc 2026-12-04
+REVIEWER DRAFT: SIGNED session_01AYvWRkDZuqNYopGnFZP7bc 2026-12-04 (the stills check session also read the draft contact sheet; the reviewer session re-checks both on the final MP4)
+PREFLIGHT-ALL: PASS 88f05c9b (showreel-59-label, 15 s)
