@@ -661,7 +661,7 @@ var KM = (function(){
     // ---- the page: before the fix every tap lands on the words and the box stays empty; a macro close-up on the row in the cause beat; after the fix the tap ticks the box ----
     var mk = E.inOut3(P(t, A.mac, A.mac + .38)) * (1 - E.inOut3(P(t, A.macEnd - .3, A.macEnd))), mk2 = E.inOut3(P(t, A.mac2, A.mac2 + .38)), mm = Math.max(mk, mk2);
     var zz = 1 + (MACRO - 1) * mk + (MAC2 - 1) * mk2, tx = mk * (252 - 140 * MACRO) + mk2 * (252 - 200 * MAC2), ty = mk * (400 - QY * MACRO) + mk2 * (380 - QY * MAC2), bob = 4 * Math.sin(t * 1.7);
-    DIM.forEach(function(el){ el.style.opacity = (1 - .78 * mm).toFixed(3); });
+    DIM.forEach(function(el){ var hide = el.classList.contains('ti') || el.classList.contains('lb'); el.style.opacity = (hide ? 1 - Math.min(1, mm * 1.6) : 1 - .78 * mm).toFixed(3); });
     var PX = function(x){ return tx + zz * x; }, PY = function(y){ return ty + bob * 0 + zz * y; };   // page px to window px
     $('pgc').style.transform = 'translate(' + tx.toFixed(2) + 'px,' + (ty + bob).toFixed(2) + 'px) scale(' + zz.toFixed(4) + ')';
     var tyS = A.stay + .4, TYT = 'maya@lumo.app', tyx = TYT; t1.style.setProperty('--caret', (t > A.s1 + .3 && t < A.macEnd - .3 && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0);
