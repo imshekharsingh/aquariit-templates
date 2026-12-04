@@ -668,7 +668,7 @@ var KM = (function(){
     if (t >= tyS && t < A.mac2 - .2) { var ph = (t - tyS) % 3.4, nn = Math.min(TYT.length, Math.floor(ph / .15)); tyx = TYT.slice(0, nn) + (Math.floor(t * 3) % 2 ? '' : '|'); }
     if (t1.__ty !== tyx) { t1.textContent = tyx; t1.__ty = tyx; }
     // the box: ticked and cleared by every tap after the fix; empty for the whole bug
-    var ck = 0, last = -9, on2 = 0; TG.forEach(function(x, k){ if (t >= x + .1) { last = x + .1; on2 = (k % 2 === 0) ? 1 : 0; } });
+    var ck = 0, last = -9, on2 = 0; TG.forEach(function(x, k){ if (t >= x + .1) { last = x + .1; on2 = 1; } });
     var cp = last < 0 ? 0 : (on2 ? E.out3(P(t, last, last + .16)) : 1 - E.out3(P(t, last, last + .14)));
     $('ck').style.strokeDashoffset = (24 * (1 - cp)).toFixed(2); $('cb').style.background = 'rgb(' + Math.round(mix(15, 61, cp)) + ',' + Math.round(mix(37, 230, cp)) + ',' + Math.round(mix(39, 193, cp)) + ')'; $('cb').style.boxShadow = 'inset 0 0 0 2px rgba(255,255,255,' + mix(.4, 0, cp).toFixed(2) + ')';
     // the red dashed outline: the only target before the fix (pulses on every miss, holds in the macro); the blue outline round the whole line after
@@ -690,7 +690,8 @@ var KM = (function(){
     if (wi !== lastWord) { big.textContent = w[1]; $('pill').textContent = w[4]; big.style.color = w[2] === 'r' ? 'var(--red)' : 'var(--acc)'; $('pre').style.color = w[2] === 'r' ? 'var(--dim)' : 'var(--acc)'; lastWord = wi; }
     if (wi !== lastWord2) { if (wp) { big2.textContent = wp[1]; big2.style.color = wp[2] === 'r' ? 'var(--red)' : 'var(--acc)'; } lastWord2 = wi; }
     var nm = 0; TB.forEach(function(x){ if (t >= x) nm++; });
-    var pz = wi ? w[3] : 'MISSES ' + nm; if ($('pre').textContent !== pz) $('pre').textContent = pz;
+    var nt = 0; TG.forEach(function(x){ if (t >= x + .14) nt++; });
+    var pz = t >= A.stay ? 'TAPS ' + nt + ' \u00b7 MISSES 0' : wi ? w[3] : 'MISSES ' + nm; if ($('pre').textContent !== pz) $('pre').textContent = pz;
     var br = 1 + .012 * Math.sin(t * 5);
     big.style.opacity = cl(1.6 * k - .6).toFixed(3); big.style.transform = 'scale(' + (mix(.95, 1, k) * br).toFixed(4) + ')';
     big2.style.opacity = (wp ? cl(1 - 1.6 * k) : 0).toFixed(3); big2.style.transform = 'scale(' + (mix(1, 1.04, k) * br).toFixed(4) + ')';
