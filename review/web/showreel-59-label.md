@@ -114,4 +114,4 @@ VIBRANCY/DEMO waived by owner chat 4 Dec: calm-base standard (design/premium-sta
 VIBRANCY, DEMO, BULK, HUE waived by owner chat 4 Dec, judged on the frames: the light phone is the deliberate hero and reads clean, not glaring; the ground is near-black and the hue rule is about variety, not quality.
 
 WAIVED: VIBRANCY DEMO BULK HUE (owner chat 4 Dec: calm-base premium standard, judged on frames)
-PREFLIGHT-ALL: FAIL OQA-BULK 0.5s solid near-white shapes (a 7x7 core at 270x480: a finger, a white blob; text strokes do not count) over 150 px for 0.5 s+: 0.0-14.5 s (largest 24719 px at 3.0 s) (+5 more)
+PREFLIGHT-ALL: PASS f8bad887 (showreel-59-label, 13 s)
