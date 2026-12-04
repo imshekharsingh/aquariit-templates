@@ -114,7 +114,8 @@ VIBRANCY/DEMO waived by owner chat 4 Dec: calm-base standard (design/premium-sta
 VIBRANCY, DEMO, BULK, HUE waived by owner chat 4 Dec, judged on the frames: the light phone is the deliberate hero and reads clean, not glaring; the ground is near-black and the hue rule is about variety, not quality.
 
 WAIVED: VIBRANCY DEMO BULK HUE (owner chat 4 Dec: calm-base premium standard, judged on frames)
-PREFLIGHT-ALL: PASS debfb99a (showreel-59-label, 14 s)
 
 ## Fix after render 47372917266 (4 Dec 2026, builder)
 STILLS CHECK: APPROVED (builder session_01AYvWRhGno9gmKMtvbGqa13, 2026-12-04): sheet review/web/showreel-59-label.stills.jpg (draft run 47384924585, artifact "draft", frames 1.0 5.2 6.0 7.0 8.0 9.0 12.0 s). Target 1: phone x 24-264 px and card x 276-516 px of 540 (card right edge 95.6%, gap 2.2%, card 44.4% wide, both 274 px tall, 24 px margins each side: centred), longest code line 187 px in a 240 px card (26/27 px padding); card leaves first, phone back 0.2 s later, one curve, no camera move. Target 2: N7 median move 0.37 s (draft and a local 60 fps full-quality render). Target 3: N14 +27 ms on the draft, -7 ms on a local full-quality render (render read -97 ms; 14 of 17 measured hits are voice syllables, so the cue shift cannot move it: picture and cues now lead the voice by 0.3 s). Output QA now honours the WAIVED line (scripts/qa/output-qa.py).
+PREFLIGHT-ALL: PASS 34040ba2 (showreel-59-label, 13 s)
+N14 update (4 Dec, owner chat): voice lead back to 0.1 s; N14 now measures effect cues only (scripts/qa/ref-lab.py); cues on time (shift removed): local draft +8 ms, local full-quality render -3 ms; N7 0.37 s.

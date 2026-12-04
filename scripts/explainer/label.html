@@ -629,7 +629,7 @@ var KM = (function(){
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), DIM = [].slice.call($('pgc').querySelectorAll('.br,.ti,.lb,.fd,.bt,.lk'));
   var CL = ['<label>', ' <input', ' type="checkbox">', ' Remember me', '</label>'], CLEN = CL.join('\n').length, LIT = { 0: 1, 4: 1 };
   function anchors(words){
-    V = KM.voice(TEXT, .3, words); PH = V.phrases(5); KM.reset(DUR);   // picture and cues 0.3 s ahead of the voice (4 Dec, N14: render 47372917266 read -97 ms; most measured hits are voice syllables, so the cue shift cannot move it; this lead was measured, draft +12 ms)
+    V = KM.voice(TEXT, .1, words); PH = V.phrases(5); KM.reset(DUR);
     var S = V.starts(), W = V.words, at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s1 = S[1]; A.fix = S[2]; A.typeEnd = Math.min(A.fix + 1.9, (S[3] || A.fix + 4) - 1.5); A.pay = S[3]; A.end = V.end;
     A.typed = A.fix + .8; A.stay = A.typeEnd + .5; A.cardOut = A.typeEnd + .45; A.mac = A.s1 + .3; A.macEnd = A.fix - .3; A.mac2 = A.cardOut + .8; A.mac2end = A.pay - .1; A.spr = A.fix + .5;
@@ -657,7 +657,7 @@ var KM = (function(){
     KM.sfx($('card'), A.fix - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('cd'), 'tree', 'the typing ticks');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .032); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   function codeHtml(n, caret){ var o = '', i = 0, ln, ch, f, s;

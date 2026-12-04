@@ -109,7 +109,7 @@ def owner_checks(m, channel, mode):
         bad = []
         if not -60 <= m['sync_ms'] <= 45: bad.append(f'hit offset {m["sync_ms"]:+.0f} ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice)')
         if m.get('loud_db') is not None and m['loud_db'] > 6.5: bad.append(f'hits {m["loud_db"]:+.1f} dB over the bed (rule at most 6.5)')
-        L.append(f'OWNERCHECK N14 {hard if bad else "PASS"}: ' + ('; '.join(bad) if bad else f'median hit offset {m["sync_ms"]:+.0f} ms, level inside the rule') + ' (owner 2 Dec, lab line 10 d; speech syllables count as hits in this measure)')
+        L.append(f'OWNERCHECK N14 {hard if bad else "PASS"}: ' + ('; '.join(bad) if bad else f'median hit offset {m["sync_ms"]:+.0f} ms, level inside the rule') + ' (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)')
     else:
         L.append('OWNERCHECK N14 not measured: no audio hits or no actions')
     if m.get('sync80') is not None and m.get('high_s') is not None:
