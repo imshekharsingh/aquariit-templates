@@ -32,8 +32,7 @@ Evidence = the Instagram collect run of 5 Nov 2026 (lifetime reach and avg watch
 2. **The bug is moving in frame 0** (the hook frame already shows the broken thing in motion; no static title card, no setup).
    Evidence: hold 74% (Nº 09, the wiggle running from frame 0) and 70% (Nº 04) vs 28% for squashed photos (5.5 s, the box changes shape
    only after the hook) and 13-26% for the old cover-card openers (2.7-5.0 s).
-3. **The fix is on screen by ~8 s**, as one line of code typed under the live picture, then the same picture fixed.
-   Evidence: Results log 03 Nov (watch share decides reach; the reels that show the fixed picture early hold longest, see rule 4).
+3. (MERGED 4 Dec 2026 into A2: the fixed thing is on screen in the first second, then the same picture again under the code line; the old ~8 s line is retired.)
 4. **Aim for a 60%+ hold (12 s of 20).** The 3 reels at 60%+ have a median reach of 5,722 (Nº 09 74% → 100,928, Nº 04 70% → 5,722,
    Nº 06 63% → 1,664); the 8 under 60% have a median of ~1,370 (28-55%: 281 to 4,235).
    In the stills review: is there a reason to keep watching at 4 s, 8 s and 12 s (a new reveal at each)?
@@ -41,12 +40,7 @@ Evidence = the Instagram collect run of 5 Nov 2026 (lifetime reach and avg watch
    Evidence: stutter (invisible on a phone) 2,645 and a 1.8% save rate vs list 5,722 and 4.4%; INP 258.
 6. **Hook = "Why does your X …?" in at most 8 words, over the broken thing.** Evidence: all 8 web reels past 1,300 reach open this way;
    every reel that opened another way (claims, "built in 20 s", "6 ways", "why did I…", service pitches) reached 26-330.
-7. **Post at 13:00 IST** (one reel a day; E13, the 19:00 second slot, ended 8 Nov; owner, 8 Nov 2026: 13:00 for all three channels). Evidence (AUDIT_SIGNALS, 30 days): 13:00 median reach 2,313
-   (6 reels) vs 12:00 899, 17:00 712, 23:00 103. E13 first reading (6 Nov): 19:00 reel (sticky) 1,198 at 4 h vs the 13:00 reel (keyboard)
-   1,159 at 11 h, 24 h pending; followers are most online 18:30-23:30 IST (peak 21:30). Decide on 14 Nov, not before.
-   7 Nov: the 12:27-13:21 posts are one slot (AUDIT_SIGNALS splits them: 12:00 median 1,221 over 9 reels, 13:00 1,172); 24 h readings on the
-   first two-reel day: 13:00 keyboard 1,221, 19:00 sticky 1,430 (x1.2 from 4 h). 6 Nov: 13:00 anchor 1,172 at 13 h, 19:00 thumb 910 at 5 h.
-   Followers now most online 16:30-21:30 IST (18:30 peak, 196), so 19:00 sits inside the peak.
+7. (RETIRED 4 Dec 2026: posting time is A4, 14:00 IST from design/slots.json; the 13:00 evidence and E13 are in design/experiments.md and the handoff log. Owner lines kept: 8 Nov 2026 "13:00 for all three channels", replaced by owner 1 Dec 2026 "all channels post at 14:00".)
 8. **One concrete thing to copy, checked on MDN + BCD**, kept on screen 3 s+; the caption invites a save or a send.
    Evidence: save rate 2.9-4.4% on the reels that end on one copyable line (Nº 04, 08, 09, 13) vs 0.4% on squashed photos.
 9. **Tech terms and years are said the way people say them** (one shared lexicon for every channel, scripts/voice/say.json): the preflight
@@ -77,14 +71,7 @@ Evidence = the Instagram collect run of 5 Nov 2026 (lifetime reach and avg watch
    captions and labels on rendered frames over the brightest light (starters, 11 Nov: aurora 4.7, ember 4.8, lagoon 4.6, orchid 5.1, glacier 4.9;
    the old dim labels read 2.9). A new palette passes CONTRAST on both starters and a phone-size palettesheet.mjs review first (citrus failed it).
 
-13. **A details reel is calm: 3 details, one beat of ~5.5 s each (never under 4.5 s), 24-26 s in all, the voice at most 2.4 words/s overall
-   (PROMOTED 18 Nov 2026, re-confirmed 30 Nov audit, details-format: 3 WINs, 1 LOSE: showreel-30-alive, 32-waiting and 40-expensive won (waiting 2,144, +47%, 4.1% saves; alive 1,536, +5%); showreel-31-menus lost (1,216, -17%); the format to switch to on a web ESCALATE after a run of single fixes.)
-   with 0.6 s+ of breath between sentences** (owner, 8 Nov 2026: "The web reel seems to have too much in 20 s ... It feels rushed."). Each beat:
-   the motion once at real speed, once in slow motion with its curve (the curve only then), a settle hold; one chip at a time (the speed chip);
-   the hook ~2-2.6 s, the recap grid 3 s+ with a real hold. `newweb.mjs --details` writes it (default 3 beats of 5.5 s, sentences timed with
-   voice.at, config "format": "details"); preflight's PACE line fails a beat under 4.5 s, over 2.5 words/s, a breath under 0.6 s or a recap
-   under 3 s. Why: the slow-mo format needs time per motion; the first cut (showreel-30-alive, 4 details in 20 s: beats of ~2.6-3.2 s,
-   2.15 words/s with no breaths) gave no single motion time to land. Reworked the same morning: beats 5.9 s, 1.58 words/s, breaths 0.71 s+.
+13. **A details reel (format kept, lengths retired 4 Dec 2026).** The 3-detail, 24-26 s format conflicts with A1 (15-18 s, one fix) and is not used for web reels now; keep its calm rules only if it is ever brought back (the full text is in git history before 4 Dec). Owner line kept: 8 Nov 2026 "The web reel seems to have too much in 20 s ... It feels rushed." Result kept: details-format 3 WINs, 1 LOSE (waiting 2,144, alive 1,536, expensive won; menus 1,216 lost).
 14. **The motion leads the eye to what is being said (owner, 11 Nov 2026: "have the animation flow across the frame with the right position, so
    the eye can follow it easily and understand what is being said").** One focus at a time: the thing the voice names is the thing that moves,
    lights up or comes closer at that moment (within ~0.2 s of the word), and nothing else competes with it. Each new element enters from where
