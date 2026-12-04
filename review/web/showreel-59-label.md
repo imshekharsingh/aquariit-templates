@@ -33,3 +33,16 @@ PREMIUM: animation 7/10 (builder: t 0.25 and 1.0 the missed taps, t 8.5 the box 
 REVIEWER STILLS: SIGNED session_01AYvWRkDZuqNYopGnFZP7bc 2026-12-04
 REVIEWER DRAFT: SIGNED session_01AYvWRkDZuqNYopGnFZP7bc 2026-12-04 (the stills check session also read the draft contact sheet; the reviewer session re-checks both on the final MP4)
 PREFLIGHT-ALL: PASS 88f05c9b (showreel-59-label, 15 s)
+
+## Reviewer, render 1 (study/showreel-59-label-r1; 4 Dec 2026; fresh session, did not build it)
+Looked at: the real MP4 (15.0 s, 60 fps) at phone size every 0.5 s, the gold side-by-side sheet (tabwiggle at 6/19/31/44/56/69/81/94 %), loudness -13.9 LUFS.
+First second: F1 yes (0.25 s tap ring, MISSES 0 -> 1 by 0.5 s) | F2 yes (taps on the words, box stays empty) | F3 yes, weakly (the box is small at phone size; the red MISS carries it) | F4 yes (MISS ~236 px at 1080) | F5 yes (one page, ~10 words) | F6 yes ("Why won't this box tick?") | F7 no (the ticked box first shows at 8.5 s). 6 of 7.
+Questions: 0 safety ok (invented Lumo brand, MDN cited) | 0b aiLabel false is right (flat drawn UI) | 1 yes | 2 yes (5.0 s the "Sign in" button peeks cut at the macro's bottom edge, minor) | 3 yes | 5 yes, voice ends 11.1 s, every line shown | 6 yes (-13.9 LUFS) | 11 mute test: before 1.0 s clear; AFTER FAILS at 10.3 s and 12.2 s | 12 / 23 / owner bar 12: the lower ~30 % of the frame under the captions is empty in every frame | 45 / owner bar 16 and 20: 11.5-15 s is one ZERO picture, only the box changes.
+Main defect (owner bar 10 and 20, question 11): after the fix every second tap CLEARS the box (label.html line 671, on2 = k % 2), so the payoff shows ZERO over an EMPTY box at about 9.5-10.4 s and 12.0-12.9 s; a still there reads exactly like the bug, and the readout says "MISSES" with no number. The payoff never proves the fix in one still.
+GOLD: below (14.1 s: gold holds a live TAPS 3 / WIGGLES 0 pair filling the lower half; ours holds ZERO over a box that blinks on and off with the lower third empty).
+PREMIUM: animation 6.5/10, cleanliness 7.5/10, premium 6.5/10.
+STOP: 7/10 (red MISS and a tap ring at 0.25 s on a real sign-in page).
+REWATCH: 6/10 (the 10.2 s first fixed tick is the moment, but the payoff that follows un-ticks it).
+CRITIC: NOT READY: the payoff shows ZERO over an empty checkbox for almost 2 s (every second fixed tap clears the box), so the last 5 s never prove the fix and read as one still picture.
+EXACT FIX (one render, render 2): 1) scripts/explainer/label.html line 671: make every fixed tap tick the box and keep it ticked (on2 = 1 for every TG tap, so from the first fixed tap at A.stay + 0.2 s to 15 s the box stays ticked; each later tap keeps its ring and line-outline pulse); 2) same file, line 93: from A.stay onward the readout counts the taps live, "TAPS n · MISSES 0" (n = fixed taps so far, steps on each tap with the existing tick cue), so the payoff holds a number that rises every 1.1 s under ZERO. Nothing else changes; re-run Output QA on the render.
+ENHANCE: put the live TAPS n · MISSES 0 pair as two big tiles in the empty lower third for the payoff (gold's TAPS/WIGGLES pattern), so the last frame is the number the viewer keeps.
