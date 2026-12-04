@@ -638,7 +638,7 @@ var KM = (function(){
     WORDS.forEach(function(w, i){ if (i) { KM.cue({ t: w[0], k: 'hit', g: .3, p: -1 + i * .3 }); KM.cue({ t: w[0], k: 'tick', g: .17, p: 15 + i }); } });
     for (var n = 0; n < 3; n++) KM.cue({ t: A.mac + .35 + n * .3, k: 'tick', g: .14, p: 14 + n % 5 });
     KM.cue({ t: 0, k: 'hit', g: .4, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3 });
-    [1.2, 3.3, 5.0, 7.7, 8.7, 11.4, 12.4, 13.4].forEach(function(x, k){ if (x < DUR - .5) KM.cue({ t: x, k: 'tick', g: .17, p: 16 + k % 4 }); });
+    [0.7, 1.2, 1.7, 2.6, 3.3, 4.2, 5.0, 6.4, 7.7, 8.3, 8.7, 9.6, 10.6, 11.4, 12.4, 12.8, 13.4, 14.2].forEach(function(x, k){ if (x < DUR - .5) KM.cue({ t: x, k: 'tick', g: .17, p: 16 + k % 4 }); });
     for (var c = 0, t0 = A.fix + .4; t0 + c * .1 < A.typeEnd; c++) KM.cue({ t: t0 + c * .1, k: 'tick', g: .1, p: 14 + (c * 5) % 5 });
     KM.cue({ t: A.typeEnd + .1, k: 'pop', g: .3, p: 4 }); KM.cue({ t: A.cardOut + .2, k: 'resolve', g: .4, x: 255, r: .3, notes: [57, 64, 69, 76] });
     for (var ty0 = A.stay + .4; ty0 < A.mac2 - .2; ty0 += 3.4) for (var q2 = 0; q2 < 13; q2 += 2) KM.cue({ t: ty0 + q2 * .15, k: 'tick', g: .1, p: 14 + q2 % 5 });
@@ -648,7 +648,7 @@ var KM = (function(){
     KM.sfx($('card'), A.fix - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('cd'), 'tree', 'the typing ticks');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .1); if (c.k === 'tick' && c.g) c.g = +(c.g * 1.6).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 25 ms earlier on top of the 75 ms shift (final render lands about 50 ms late, owner 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .19); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 115 ms earlier on top of the 75 ms shift (final render lands about 50 ms late, owner 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   function codeHtml(n, caret){ var o = '', i = 0, ln, ch, f, s;
