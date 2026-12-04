@@ -2015,3 +2015,6 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/critic-59-label-final · Pipeline fix: Output QA waiver test without numpy
 - Done: pipeline run 47412717191 failed in npm run check because scripts/qa/oqa-waiver-test.py imported output-qa.py (import numpy) and the runner has no numpy. Waiver parsing (WAIVED, load_waivers, new waive()) moved to numpy-free scripts/qa/oqa_waivers.py; output-qa.py imports it and line() calls waive(); the test imports only the helper. Same behaviour; no reel or review files touched. Test passes with numpy blocked; npm run check passes locally up to html-validate (not installed in this session).
 - Left: other check steps (pop-test, ref-lab tests, mixer-test) also import numpy; if the pipeline stops at one, that is a separate fix.
+## 2026-12-05 · claude/critic-59-label-final · Owner chat: reel visible in the app, pipeline installs numpy
+- Done: pipeline.yml check jobs now set up Python 3.11 and pip install numpy==2.2.6 (pop, ref-lab and mixer tests import numpy; every branch failed here since 4 Dec). captions.json showreel-59-label: hidden removed (CRITIC: READY), postOn 2026-12-05, style.lengthS 12.5, style.payoff tip (check.mjs allows tip/fact only once visible).
+- Lesson: a READY reel is not done until the branch merges and captions.json shows it; check both before telling the owner.
