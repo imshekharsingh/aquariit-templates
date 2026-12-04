@@ -117,7 +117,6 @@ WAIVED: VIBRANCY DEMO BULK HUE (owner chat 4 Dec: calm-base premium standard, ju
 
 ## Fix after render 47372917266 (4 Dec 2026, builder)
 STILLS CHECK: APPROVED (builder session_01AYvWRhGno9gmKMtvbGqa13, 2026-12-04): sheet review/web/showreel-59-label.stills.jpg (draft run 47384924585, artifact "draft", frames 1.0 5.2 6.0 7.0 8.0 9.0 12.0 s). Target 1: phone x 24-264 px and card x 276-516 px of 540 (card right edge 95.6%, gap 2.2%, card 44.4% wide, both 274 px tall, 24 px margins each side: centred), longest code line 187 px in a 240 px card (26/27 px padding); card leaves first, phone back 0.2 s later, one curve, no camera move. Target 2: N7 median move 0.37 s (draft and a local 60 fps full-quality render). Target 3: N14 +27 ms on the draft, -7 ms on a local full-quality render (render read -97 ms; 14 of 17 measured hits are voice syllables, so the cue shift cannot move it: picture and cues now lead the voice by 0.3 s). Output QA now honours the WAIVED line (scripts/qa/output-qa.py).
-PREFLIGHT-ALL: PASS 34040ba2 (showreel-59-label, 13 s)
 N14 update (4 Dec, owner chat): voice lead back to 0.1 s; N14 now measures effect cues only (scripts/qa/ref-lab.py); cues on time (shift removed): local draft +8 ms, local full-quality render -3 ms; N7 0.37 s.
 
 ## Reviewer, final render 47389420275 (head 3433967, claude/web-label-slide; 4 Dec 2026; fresh session, did not build it)
@@ -134,3 +133,4 @@ EXACT FIX (scripts/explainer/label.html only; one Draft, then one render; this r
 1) line 709, the dot: fade it in where it is visible. Start it inside the page and tie the fade to the glide: `a1 = E.inOut3(P(t, x - .3, x - .04))`, `o = cl((t - x + .3) / .18) * (1 - l1)`, and `fx = PX(mix(QX + 110, QX, a1) + l1 * 60)`. Check on the draft frames: the dot's opacity rises over 9+ frames (0.15 s) at 2.4, 3.4 and 4.9 s, visible from its first faint frame.
 2) line 743, subtitles follow the voice: pass the subtitles their own lead so the word lights at its audible start, keeping the 0.1 s picture lead for everything else: `KM.subs($('cap'), t, Object.assign({}, V, { lead: -.04 }), PH, ...)` (rest of the call unchanged). Check on the draft: each word reaches half brightness 0-40 ms after its audible onset ("The" 1.79, "Wrap" 5.85, "Follow" 9.86 s).
 Nothing else changes; the slide geometry and timings above must still hold.
+PREFLIGHT-ALL: PASS b1cb8aac (showreel-59-label, 13 s)
