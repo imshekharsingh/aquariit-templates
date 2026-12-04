@@ -4,86 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
 <title>Why won't this box tick?</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec label, "Why won't this box tick?" (4 Dec 2026; owner bar rules 7, 9, 12, 14, 15, 16, 17; from the inputzoom scene). The sign-in page is the hero (504 x 540 px), the huge word (118 px = 236 px at 1080) lies over its banner;
-   five frames: the missed taps on the words, a macro close-up of the row with the box as the only target, the one line typed large over the dimmed page, the page tapped (the whole line ticks the box), the payoff. Ground hue 215, sky-blue accent. Every frame a pure function of t. */
+/* @webin20sec label, "Why won't this box tick?" (4 Dec 2026, in the grammar of app reference 27: design/references.md "R-ref 4 Dec 2026"): near-black ground, a huge two-word headline top-left that changes per beat,
+   a grey number before one principle line, a tiny mono tag row, ONE phone with a calm light sign-in page of an invented brand, ONE amber tap dot, a dashed outline for the tap area, a slow-motion tag on the key tap, the phone fades to dark at the end.
+   Every frame is a pure function of t. */
 :root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
-#tilt{left:0;top:0;width:540px;height:960px;transform-origin:270px 456px}
-#pool{left:0;top:150px;width:540px;height:640px;background:radial-gradient(58% 44% at 36% 40%,rgba(61,230,193,.14),rgba(61,230,193,0) 72%)}
-#slab{left:18px;top:196px;width:504px;height:540px;border-radius:28px;background:linear-gradient(#0a1c1c,#030a0a);box-shadow:0 40px 80px -24px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.06)}
-#win{left:18px;top:186px;width:504px;height:540px;border-radius:28px;overflow:hidden;background:var(--pg);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba(255,255,255,.05)}
-#lite{position:absolute;left:0;top:0;width:504px;height:540px;z-index:4;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.18) 100%)}
-#shine{position:absolute;left:-504px;top:0;width:504px;height:540px;z-index:5;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 62%);opacity:0}
-.tile{position:absolute;top:408px;width:224px;height:112px;border-radius:18px;background:linear-gradient(#153334,#0c2123);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 0 #04100f;opacity:0;font-family:var(--f)}
-.tile small{position:absolute;left:20px;top:16px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim)}
-.tile b{position:absolute;left:18px;top:38px;font:800 64px/68px var(--f);letter-spacing:-.04em;transform-origin:0 0}
-#pgc{position:absolute;left:0;top:0;width:504px;height:540px;transform-origin:0 0}
-.br{position:absolute;left:22px;top:6px;font:700 20px/26px var(--t);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
-.br i{display:block;width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#dfeaf5,#8fa6bd)}
-.bn{position:absolute;left:20px;top:14px;width:464px;height:150px;border-radius:20px;background:linear-gradient(120deg,#173436,#26494c 60%,#1d3d40)}
-.bn i{position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
-.ti{position:absolute;left:22px;top:184px;font:700 30px/1 var(--t);letter-spacing:-.02em}
-.lb{position:absolute;left:22px;font:600 15px/1 var(--t);color:var(--dim)}
-.fd{position:absolute;left:20px;width:464px;height:54px;border-radius:14px;background:#0f2527;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
-.fd span::after{content:'';position:absolute;right:-5px;top:16%;width:2px;height:68%;background:var(--acc);opacity:var(--caret,0)}
-.fd span{position:absolute;left:18px;top:0;line-height:54px;font-family:var(--t);font-size:20px;font-weight:400;white-space:nowrap;color:#e6eef7}
-.rm{position:absolute;left:20px;top:330px;width:464px;height:56px}
-.cb{position:absolute;left:14px;top:15px;width:26px;height:26px;border-radius:7px;background:#0b1c1e;box-shadow:inset 0 2px 4px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.3),0 1px 0 rgba(255,255,255,.12)}
-.cb svg{position:absolute;left:2px;top:2px;width:22px;height:22px}
-.cb path{fill:none;stroke:#03130f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
-.rt{position:absolute;left:56px;top:0;line-height:56px;font:600 25px/56px var(--t);letter-spacing:-.01em;white-space:nowrap;color:#e6eef7}
-#hb{position:absolute;left:29px;top:340px;width:36px;height:36px;border-radius:10px;border:2.5px dashed var(--red);opacity:0;z-index:3}
-#hw{display:none}
-.bt{position:absolute;left:20px;top:420px;width:464px;height:50px;border-radius:14px;background:#34494b;font:700 19px/50px var(--t);text-align:center;color:#e6eef7}
-.lk{position:absolute;left:22px;top:486px;font:600 15px/1 var(--t);color:#9db3c9}
-.fp{position:absolute;left:22px;top:512px;font:400 13px/1 var(--t);color:#6a7f95}
-#fg{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.75);z-index:6;opacity:0}
-.tr{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--red);z-index:6;opacity:0}
-.rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
-#pill{left:34px;top:128px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
-#pre{left:34px;top:152px;font:500 24px/1 var(--m);letter-spacing:.08em;color:var(--dim);white-space:nowrap}
-#tz{right:60px;top:126px;height:26px;padding:0 10px 0 32px;border-radius:13px;background:rgba(61,230,193,.16);box-shadow:inset 0 0 0 1.5px rgba(61,230,193,.6);font:500 12px/26px var(--m);letter-spacing:.06em;color:var(--acc);white-space:nowrap;opacity:0}
-#tz i{position:absolute;left:8px;top:4px;width:18px;height:18px;border-radius:5px;background:var(--acc)}
-#tz svg{position:absolute;left:8px;top:4px;width:18px;height:18px}
-#tz path{fill:none;stroke:#03130f;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-#big,#big2{left:54px;top:206px;height:128px;font:800 118px/128px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;text-shadow:0 4px 26px rgba(4,9,11,.65)}
-#cap{left:32px;top:738px;width:448px;min-height:30px;font:600 26px/1.1 var(--f);letter-spacing:-.025em}
+#tilt{left:0;top:0;width:540px;height:960px;transform-origin:270px 540px}
+#ph{left:84px;top:306px;width:372px;height:424px;border-radius:48px;background:linear-gradient(#17181b,#0d0e10);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1.5px #2b2d31,0 36px 70px -20px rgba(0,0,0,.8)}
+#win{left:94px;top:316px;width:352px;height:404px;border-radius:38px;overflow:hidden;background:#7fdfc9}
+#lite{position:absolute;left:0;top:0;width:352px;height:520px;z-index:4;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(0,0,0,.05) 100%)}
+#shine{position:absolute;left:-352px;top:0;width:352px;height:520px;z-index:5;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 62%);opacity:0}
+.isl{position:absolute;left:128px;top:10px;width:96px;height:26px;border-radius:13px;background:#0c0c0e;z-index:3}
+#pgc{position:absolute;left:0;top:0;width:352px;height:520px;transform-origin:0 0}
+.br{position:absolute;left:20px;top:50px;font:700 18px/24px var(--t);color:#15171a;display:flex;align-items:center;gap:8px}
+.br i{display:block;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#2b2d31,#0d0e10)}
+.ti{position:absolute;left:20px;top:86px;font:700 30px/1 var(--t);letter-spacing:-.02em;color:#15171a}
+.lb{position:absolute;left:22px;font:600 13px/1 var(--t);color:#2f6b5c}
+.fd{position:absolute;left:20px;width:312px;height:46px;border-radius:12px;background:#b4f0df;box-shadow:inset 0 0 0 1.5px #5fc2aa;overflow:hidden}
+.fd span::after{content:'';position:absolute;right:-5px;top:16%;width:2px;height:68%;background:#15171a;opacity:var(--caret,0)}
+.fd span{position:absolute;left:16px;top:0;line-height:46px;font-family:var(--t);font-size:17px;font-weight:400;white-space:nowrap;color:#15171a}
+.rm{position:absolute;left:20px;top:296px;width:312px;height:52px}
+.cb{position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:7px;background:#b4f0df}
+.cb svg{position:absolute;left:2px;top:2px;width:20px;height:20px}
+.cb path{fill:none;stroke:#15171a;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.rt{position:absolute;left:54px;top:0;font:600 20px/52px var(--t);letter-spacing:-.01em;white-space:nowrap;color:#15171a}
+#hb{position:absolute;left:28px;top:304px;width:36px;height:36px;border-radius:10px;border:2.5px dashed #15171a;opacity:0;z-index:3}
+.bt{position:absolute;left:20px;top:366px;width:312px;height:48px;border-radius:24px;background:#0d0e10;font:700 17px/48px var(--t);text-align:center;color:#fff}
+.lk{position:absolute;left:22px;top:432px;font:600 14px/1 var(--t);color:#6b7078}
+#fg{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,255,255,.85),0 5px 14px rgba(0,0,0,.35);z-index:6;opacity:0}
+.tr,.rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
+#hl{left:34px;top:138px;height:88px;font:800 80px/88px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;color:var(--paper)}
+#hl2{left:34px;top:138px;height:88px;font:800 80px/88px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;color:var(--paper)}
+#pri{left:34px;top:234px;font:600 20px/28px var(--t);letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+#pri i{font-style:normal;color:#85878d;margin-right:8px}
+#tag{left:34px;top:272px;font:500 14px/1 var(--m);letter-spacing:.1em;color:#9a9ca2;white-space:nowrap}
+#tag b{font-weight:500;color:var(--acc)}
+#tz{right:62px;top:272px;font:500 13px/1 var(--m);letter-spacing:.1em;color:var(--acc);white-space:nowrap;opacity:0}
+#fadeb{left:0;top:662px;width:540px;height:74px;background:linear-gradient(rgba(8,9,11,0),var(--ink) 92%);z-index:7}
+#endf{left:60px;top:296px;width:420px;height:440px;background:var(--ink);opacity:0;z-index:8}
+#cap{left:32px;top:738px;width:448px;min-height:30px;font:600 26px/1.1 var(--f);letter-spacing:-.025em;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
-#card{left:18px;top:186px;width:504px;height:322px;border-radius:28px;background:linear-gradient(#112b2c,#0a1d1f);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 0 #03100f,0 34px 60px -18px rgba(0,0,0,.8);overflow:hidden;opacity:0}
-#cd{position:absolute;left:14px;top:160px;font:500 25px/1.45 var(--m);white-space:pre;color:var(--paper)}
+#card{left:34px;top:360px;width:472px;height:196px;border-radius:24px;background:linear-gradient(#1a1b1f,#0f1013);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 0 #050506,0 34px 60px -18px rgba(0,0,0,.8);overflow:hidden;opacity:0;z-index:7}
+#cd{position:absolute;left:18px;top:24px;font:500 24px/1.45 var(--m);white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
-.km-caret{display:inline-block;width:3px;height:30px;margin-left:2px;vertical-align:-5px;background:var(--acc)}
+.km-caret{display:inline-block;width:3px;height:28px;margin-left:2px;vertical-align:-5px;background:var(--acc)}
 #fe{left:0;top:0}
 #band{left:0;top:734px;width:540px;height:44px;background:transparent}
 </style>
 </head>
 <body>
-<div id="vp" class="a" data-fit="free"><div id="pool" class="a"></div><div id="world" class="a" data-fit="free"><div id="tilt" class="a" data-fit="free"><div id="slab" class="a"></div>
+<div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free"><div id="tilt" class="a" data-fit="free"><div id="ph" class="a"></div>
   <div id="win" class="a" data-subject>
+    <div class="isl"></div>
     <div id="pgc">
-      <div class="bn"></div>
+      <div class="br"><i></i>Lumo</div>
       <div class="ti">Sign in</div>
-      <div class="lb" style="top:226px">Email</div><div class="fd" style="top:250px"><span id="t1">maya@lumo.app</span></div>
-      <div class="rm"><div class="cb" id="cb"><svg viewBox="0 0 22 22"><path id="ck" d="M4 11.5 L9 16.5 L18 5.5"/></svg></div><div class="rt">Remember me</div></div><div id="hb"></div><div id="hw"></div>
-      <div class="bt">Sign in</div><div class="lk">Forgot your password?</div><div class="fp">By signing in you agree to the Terms of Lumo.</div>
-      <div class="tile" id="tl1" style="left:20px"><small>TAPS</small><b id="tn1">0</b></div><div class="tile" id="tl2" style="left:260px"><small>MISSES</small><b style="color:var(--acc)">0</b></div>
+      <div class="lb" style="top:136px">Email</div><div class="fd" style="top:156px"><span id="t1">maya@lumo.app</span></div>
+      <div class="lb" style="top:214px">Password</div><div class="fd" style="top:234px"><span>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>
+      <div class="rm"><div class="cb" id="cb"><svg viewBox="0 0 22 22"><path id="ck" d="M4 11.5 L9 16.5 L18 5.5"/></svg></div><div class="rt">Remember me</div></div><div id="hb"></div>
+      <div class="bt">Sign in</div>
     </div>
-    <div class="tr" id="tr0"></div><div class="tr" id="tr1"></div><div class="tr" id="tr2"></div>
+    <div class="tr" id="tr0"></div><div class="tr" id="tr1"></div><div class="tr" id="tr2"></div><div class="tr" id="tr3"></div><div class="tr" id="tr4"></div>
     <div class="rp" id="rp0"></div><div class="rp" id="rp1"></div><div class="rp" id="rp2"></div><div class="rp" id="rp3"></div><div class="rp" id="rp4"></div><div class="rp" id="rp5"></div><div id="fg"></div>
     <div id="lite"></div><div id="shine"></div>
   </div>
 </div></div></div>
-<div id="pill" class="a">01 / 05 · THE BUG</div>
-<div id="pre" class="a" data-hook></div>
-<div id="tz" class="a"><i></i><svg viewBox="0 0 18 18"><path d="M3.5 9.5 L7.5 13.5 L14.5 4.5"/></svg>FIXED: ONE TAP</div>
+<div id="hl" class="a"></div><div id="hl2" class="a"></div>
+<div id="pri" class="a"></div>
+<div id="tag" class="a" data-hook></div>
+<div id="tz" class="a"></div>
 <div id="card" class="a"><div id="cd"></div></div>
-<div id="big" class="a"></div><div id="big2" class="a"></div>
+<div id="fadeb" class="a"></div><div id="endf" class="a"></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
 <div id="cap" class="a" data-subs></div>
@@ -622,12 +619,12 @@ var KM = (function(){
     if (el.__km !== html) { el.innerHTML = html; el.__km = html; } };
 })(KM);
 /*kithook:end*/
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#3de6c1' });   // black look, sky-blue accent, ground hue 175 (last web reel: violet)
-  [['--ink', '#041110'], ['--pg', '#0c1d1e'], ['--frost', '#08191a'], ['--soft', 'rgba(61,230,193,.16)'], ['--ring', 'rgba(61,230,193,.55)'], ['--on', '#03130f']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ffb224' });   // near-black ground, ONE amber accent (reference 27 uses blue; ours is amber)
+  [['--ink', '#08090b'], ['--pg', '#7fdfc9'], ['--frost', '#0d0e10'], ['--soft', 'rgba(255,178,36,.2)'], ['--ring', 'rgba(255,178,36,.6)'], ['--on', '#1a1204'], ['--dim', '#9a9ca2']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   var TEXT = "Why won't this box tick? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day.", DUR = 15;
   // the rule, from MDN: a label passes a tap on itself to its input; the text beside a bare checkbox is not part of its tap target
-  var MACRO = 1.8, MAC2 = 1.45, QX = 150, QY = 358, BX = 47;   // the words' centre (QX, QY) and the box's centre x in page px
-  var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), DIM = [].slice.call($('pgc').querySelectorAll('.bn,.ti,.lb,.fd,.bt,.lk,.fp'));
+  var MACRO = 1.7, MAC2 = 1.06, QX = 133, QY = 322, BX = 46;   // the words' centre (QX, QY) and the box's centre x in page px
+  var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), DIM = [].slice.call($('pgc').querySelectorAll('.br,.ti,.lb,.fd,.bt,.lk'));
   var CL = ['<label>', '  <input type="checkbox">', '  Remember me', '</label>'], CLEN = CL.join('\n').length, LIT = { 0: 1, 3: 1 };
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(5); KM.reset(DUR);
@@ -637,14 +634,14 @@ var KM = (function(){
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
     T.morph = KM.transition('morph', A.fix - .15, .45);
     T.fixed = KM.transition('morph', A.cardOut, .4);
-    var tb = [.25, 1.0]; TB = KM.bugs(tb, { g: .42, lag: .02 });
-    TB.forEach(function(x, k){ KM.tap(x, 18 + QX); KM.cue({ t: x, k: 'hit', g: .5, p: -1.4 - .2 * k }); });
+    var tb = [.25, 1.0, A.s1 + .9, A.s1 + 1.9, A.fix - .7]; TB = KM.bugs(tb, { g: .42, lag: .02 });
+    TB.forEach(function(x, k){ KM.tap(x, 94 + QX); KM.cue({ t: x, k: 'hit', g: .5, p: -1.4 - .2 * k }); });
     KM.cue({ t: A.s1 + .2, k: 'swish', d: .3, g: .3, p: .6 }); KM.cue({ t: A.s1 + .73, k: 'tick', g: .14, p: 16 });
     window.COVER = +(TB[1] ? TB[1] + .45 : TB[0] + .5).toFixed(2);
     TG = []; for (var q = A.stay + .2; q < DUR - 1.2 && TG.length < 10; q += 1.1) TG.push(+q.toFixed(2));
-    TG.forEach(function(x, k){ KM.cue({ t: x + .1, k: 'touch', g: .3, x: 18 + QX }); KM.cue({ t: x + .1, k: 'pop', g: .16, p: -1 }); });
-    WORDS = [[0, 'MISS', 'r', '', '01 / 05 · THE BUG'], [A.s1, 'TEXT', 'r', 'THE WORDS ARE TEXT', '02 / 05 · THE CAUSE'],
-      [A.fix, 'LABEL', 'a', 'THE FIX', '03 / 05 · THE ONE LINE'], [A.stay, 'TAP', 'a', 'THE WHOLE LINE TAPS', '04 / 05 · THE RESULT'], [A.pay, 'ZERO', 'a', 'MISSES', '05 / 05 · THE PAYOFF']];
+    TG.forEach(function(x, k){ KM.cue({ t: x + .1, k: 'touch', g: .3, x: 94 + QX }); KM.cue({ t: x + .1, k: 'pop', g: .16, p: -1 }); });
+    WORDS = [[0, 'Tap. Miss.', 'The words are not the box.', ''], [A.s1, 'Just text.', 'Only the tiny box takes the tap.', 'THE WORDS DO NOTHING'],
+      [A.fix, 'Wrap it.', 'One label around both.', 'ONE LINE OF HTML'], [A.stay, 'Tap. Tick.', 'The whole line is the target.', ''], [A.pay, 'No misses.', 'Same tap, every time.', '']];
     WORDS.forEach(function(w, i){ if (i) { KM.cue({ t: w[0], k: 'hit', g: .3, p: -1 + i * .3 }); KM.cue({ t: w[0], k: 'tick', g: .17, p: 15 + i }); } });
     for (var n = 0; n < 3; n++) KM.cue({ t: A.mac + .35 + n * .3, k: 'tick', g: .14, p: 14 + n % 5 });
     KM.cue({ t: 0, k: 'hit', g: .4, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3 });
@@ -652,12 +649,12 @@ var KM = (function(){
     for (var c = 0, t0 = A.fix + .4; t0 + c * .1 < A.typeEnd; c++) KM.cue({ t: t0 + c * .1, k: 'tick', g: .1, p: 14 + (c * 5) % 5 });
     KM.cue({ t: A.typeEnd + .1, k: 'pop', g: .3, p: 4 }); KM.cue({ t: A.cardOut + .2, k: 'resolve', g: .4, x: 255, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: DUR - .45, k: 'swish', d: .6, g: .35, p: -.6 });
-    KM.mark($('tilt'), 'self', 'the camera: no cue of its own'); KM.mark($('tl1'), 'self', 'the tap click'); KM.mark($('tl2'), 'self', 'the tap click'); KM.mark($('win'), 'tree', 'the page moves on the tap, bug and tick cues'); KM.mark($('fg'), 'self', 'the tap cue'); ['tr0', 'tr1', 'tr2', 'rp0', 'rp1', 'rp2', 'rp3', 'rp4', 'rp5'].forEach(function(id){ KM.mark($(id), 'self', 'the tap cue'); });
-    KM.mark($('big'), 'tree', 'a hit and a tick on every word swap'); KM.mark($('big2'), 'self', 'the old word fades out with the new one'); KM.mark($('pre'), 'self', 'with the big word'); KM.mark($('pill'), 'self', 'with the big word'); KM.mark($('tz'), 'self', 'with the first hit');
+    KM.mark($('tilt'), 'self', 'the camera: no cue of its own'); KM.mark($('hb'), 'self', 'the tap cue'); KM.mark($('win'), 'tree', 'the page moves on the tap, bug and tick cues'); KM.mark($('fg'), 'self', 'the tap cue'); ['tr0', 'tr1', 'tr2', 'tr3', 'tr4', 'rp0', 'rp1', 'rp2', 'rp3', 'rp4', 'rp5'].forEach(function(id){ KM.mark($(id), 'self', 'the tap cue'); });
+    KM.mark($('hl'), 'tree', 'a hit and a tick on every word swap'); KM.mark($('hl2'), 'self', 'the old word fades out with the new one'); KM.mark($('tag'), 'self', 'with the headline'); KM.mark($('pri'), 'self', 'with the headline'); KM.mark($('endf'), 'self', 'the end fade, the last swish'); KM.mark($('fadeb'), 'self', 'static fade'); KM.mark($('tz'), 'self', 'with the first hit');
     KM.sfx($('card'), A.fix - .1, 'enter', { size: 'large', g: .6 }); KM.mark($('cd'), 'tree', 'the typing ticks');
     KM.sfx($('card'), A.cardOut, 'exit', { size: 'large', g: .5 });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .135); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
+    KM.publish(); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t - .14); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // hits at most 6 dB over the bed (owner lab (d), N14): the bed louder (gain .5) and ducked 4 dB; cues 85 ms earlier on top of the 75 ms shift; the voice lead 100 ms (final render lands about 50 ms late, owner 2 Dec)
   }
   var lastWord = -1, lastWord2 = -1, cdKey = '';
   function codeHtml(n, caret){ var o = '', i = 0, ln, ch, f, s;
@@ -666,71 +663,70 @@ var KM = (function(){
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var c = CAM.apply($('world'), t, null), i;
-    var k0 = E.inOut3(P(t, .9, 1.3)), k1 = E.inOut3(P(t, A.pay, A.pay + .4)), k2 = E.inOut3(P(t, DUR - .5, DUR)), rx = 10 * (1 - k0), ry = -8 * (1 - k0);
-    rx = mix(rx, 3, k1); ry = mix(ry, 6, k1); rx = mix(rx, 10, k2); ry = mix(ry, -8, k2);
+    var k0 = E.inOut3(P(t, .9, 1.3)), k1 = E.inOut3(P(t, A.pay, A.pay + .4)), k2 = E.inOut3(P(t, DUR - .5, DUR)), rx = 6 * (1 - k0), ry = -5 * (1 - k0);
+    rx = mix(rx, 2, k1); ry = mix(ry, 4, k1); rx = mix(rx, 6, k2); ry = mix(ry, -5, k2);
     $('tilt').style.transform = 'perspective(1600px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
     KM.lights(t, c);
     // ---- the page: before the fix every tap lands on the words and the box stays empty; a macro close-up on the row in the cause beat; after the fix the tap ticks the box ----
     var mk = E.inOut3(P(t, A.mac, A.mac + .38)) * (1 - E.inOut3(P(t, A.macEnd - .3, A.macEnd))), mk2 = E.inOut3(P(t, A.mac2, A.mac2 + .38)) * (1 - E.inOut3(P(t, A.mac2end, A.mac2end + .38))), mm = Math.max(mk, mk2);
-    var zz = 1 + (MACRO - 1) * mk + (MAC2 - 1) * mk2, tx = mk * (252 - 140 * MACRO) + mk2 * (252 - 200 * MAC2), ty = mk * (400 - QY * MACRO) + mk2 * (380 - QY * MAC2), bob = 4 * Math.sin(t * 1.7);
-    var pk = E.inOut3(P(t, A.mac2end, A.mac2end + .3));
-    DIM.forEach(function(el){ var hide = el.classList.contains('ti') || el.classList.contains('lb'), lo = el.classList.contains('bt') || el.classList.contains('lk') || el.classList.contains('fp'); el.style.opacity = ((hide ? (t >= A.mac2end ? P(t, A.mac2end + .35, A.mac2end + .65) : 1 - Math.min(1, mm * 1.6)) : 1 - .78 * mm) * (lo ? 1 - pk : 1)).toFixed(3); });
-    var PX = function(x){ return tx + zz * x; }, PY = function(y){ return ty + bob * 0 + zz * y; };   // page px to window px
-    $('pgc').style.transform = 'translate(' + tx.toFixed(2) + 'px,' + (ty + bob).toFixed(2) + 'px) scale(' + zz.toFixed(4) + ')';
-    var tyS = A.stay + .4, TYT = 'maya@lumo.app', tyx = TYT; t1.style.setProperty('--caret', (t > A.s1 + .3 && t < A.macEnd - .3 && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0);
-    if (t1.__ty !== tyx) { t1.textContent = tyx; t1.__ty = tyx; }
-    // the box: ticked and cleared by every tap after the fix; empty for the whole bug
-    var ck = 0, last = -9, on2 = 0; TG.forEach(function(x, k){ if (t >= x + .1 && last < 0) { last = x + .1; on2 = 1; } });
-    var cp = last < 0 ? 0 : E.out3(P(t, last, last + .18));
+    var zz = 1 + (MACRO - 1) * mk + (MAC2 - 1) * mk2, tx = mk * (176 - QX * MACRO) + mk2 * (176 - 176 * MAC2), ty = mk * (200 - QY * MACRO) + mk2 * (190 - QY * MAC2);
+    DIM.forEach(function(el){ el.style.opacity = (1 - .8 * mm).toFixed(3); });
+    var PX = function(x){ return tx + zz * x; }, PY = function(y){ return ty + zz * y; };   // page px to window px
+    $('pgc').style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + zz.toFixed(4) + ')';
+    t1.style.setProperty('--caret', (t > A.s1 + .3 && t < A.macEnd - .3 && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0);
+    if (t1.__ty !== 'maya@lumo.app') { t1.textContent = 'maya@lumo.app'; t1.__ty = 'maya@lumo.app'; }
+    // slow motion on the key tap: the first fixed tap plays at 0.3x for 0.8 s of reel time (tick draw, dip and outline spring stretch)
+    var g0 = TG[0] || A.stay, SM0 = g0 - .05, SM1 = g0 + 1.0, sm = E.inOut3(P(t, SM0, SM0 + .15)) * (1 - E.inOut3(P(t, SM1 - .2, SM1)));
+    // the box: ticked by the first fixed tap and held ticked to the end
+    var last = -9; TG.forEach(function(x){ if (t >= x + .1 && last < 0) last = x + .1; });
+    var cp = last < 0 ? 0 : E.out3(P(t, last, last + .55));
     $('ck').style.strokeDashoffset = (24 * (1 - cp)).toFixed(2);
-    var cb = $('cb'), dip = 0; TG.forEach(function(x){ var q = P(t, x, x + .3); if (q > 0 && q < 1) dip = Math.max(dip, q < .3 ? q / .3 : 1 - E.settle((q - .3) / .7, 1.2)); });
-    cb.style.background = 'linear-gradient(rgb(' + Math.round(mix(11, 118, cp)) + ',' + Math.round(mix(28, 246, cp)) + ',' + Math.round(mix(30, 220, cp)) + '),rgb(' + Math.round(mix(11, 40, cp)) + ',' + Math.round(mix(28, 198, cp)) + ',' + Math.round(mix(30, 165, cp)) + '))';
-    cb.style.boxShadow = 'inset 0 ' + mix(2, 0, cp).toFixed(1) + 'px ' + mix(4, 0, cp).toFixed(1) + 'px rgba(0,0,0,' + mix(.65, 0, cp).toFixed(2) + '),inset 0 ' + cp.toFixed(1) + 'px 0 rgba(255,255,255,' + (cp * .55).toFixed(2) + '),inset 0 0 0 2px rgba(255,255,255,' + mix(.3, 0, cp).toFixed(2) + '),0 1px 0 rgba(255,255,255,.12)';
+    var cb = $('cb'), dip = 0; TG.forEach(function(x, ix){ var d = ix ? .3 : .8, q = P(t, x, x + d); if (q > 0 && q < 1) dip = Math.max(dip, q < .3 ? q / .3 : 1 - E.settle((q - .3) / .7, 1.2)); });
+    cb.style.background = 'rgb(255,' + Math.round(mix(240, 178, cp)) + ',' + Math.round(mix(223, 36, cp)) + ')';
+    cb.style.boxShadow = 'inset 0 ' + mix(2, 0, cp).toFixed(1) + 'px ' + mix(3, 0, cp).toFixed(1) + 'px rgba(0,0,0,' + mix(.22, 0, cp).toFixed(2) + '),inset 0 0 0 2px rgba(60,150,128,' + (1 - cp).toFixed(2) + '),0 1px 0 rgba(255,255,255,.8),0 3px 8px rgba(0,0,0,' + mix(.06, .2, cp).toFixed(2) + ')';
     cb.style.transform = 'scale(' + (1 - .06 * dip).toFixed(4) + ')';
-    // the red dashed outline: the only target before the fix (pulses on every miss, holds in the macro); the blue outline round the whole line after
+    // the dashed outline: hugs the tiny box before the fix (pulses on every miss); on the fix it springs out to the whole line and turns amber
     var mp = 0; TB.forEach(function(x){ mp = Math.max(mp, P(t, x + .02, x + .12) * (1 - P(t, x + .2, x + .5))); });
-    var pre = Math.max(mp * .9, .5 * P(t, TB[0] || .25, (TB[0] || .25) + .3), mk * .95), sp = P(t, A.spr, A.spr + .32), se = E.back(sp, 1.3), tpl = 0;
+    var pre = Math.max(mp * .9, .6 * P(t, TB[0] || .25, (TB[0] || .25) + .3), mk * .95), sp = P(t, A.spr, A.spr + .32), se = E.back(sp, 1.3), tpl = 0;
     TG.forEach(function(x){ tpl = Math.max(tpl, P(t, x, x + .1) * (1 - P(t, x + .1, x + .6))); });
-    var hb = $('hb'), hbx = mix(29, 16, se), hby = mix(340, 326, se), hbw = mix(36, 472, se), hbh = mix(36, 64, se), cc = E.out3(sp);
+    var hb = $('hb'), hbx = mix(28, 10, se), hby = mix(304, 292, se), hbw = mix(36, 332, se), hbh = mix(36, 60, se), cc = E.out3(sp);
     hb.style.left = hbx.toFixed(2) + 'px'; hb.style.top = hby.toFixed(2) + 'px'; hb.style.width = hbw.toFixed(2) + 'px'; hb.style.height = hbh.toFixed(2) + 'px'; hb.style.borderRadius = mix(10, 18, se).toFixed(2) + 'px';
-    hb.style.borderColor = 'rgb(' + Math.round(mix(255, 61, cc)) + ',' + Math.round(mix(95, 230, cc)) + ',' + Math.round(mix(109, 193, cc)) + ')';
-    hb.style.opacity = (sp > 0 ? Math.max(pre, .72 + .28 * tpl) * (t < A.stay - .1 ? 1 : 1) : pre).toFixed(3); hb.style.transform = 'scale(' + (1 + .012 * tpl).toFixed(4) + ')';
-    var shk = P(t, (TG[0] || A.stay) + .1, (TG[0] || A.stay) + .6); $('shine').style.transform = 'translateX(' + (E.inOut3(shk) * 1008).toFixed(1) + 'px)'; $('shine').style.opacity = shk > 0 && shk < 1 ? 1 : 0;
-    var okb = E.out3(P(t, A.typeEnd + .1, A.typeEnd + .5)); var bt0 = document.querySelector('.bt'); bt0.style.background = 'rgb(' + Math.round(mix(52, 61, okb)) + ',' + Math.round(mix(73, 230, okb)) + ',' + Math.round(mix(75, 193, okb)) + ')'; bt0.style.color = okb > .5 ? '#03130f' : '#e6eef7';
-    var bp = E.inOut3(P(t, A.fix - .2, A.fix + .35)), bc = function(a, b){ return 'rgb(' + [0, 1, 2].map(function(q){ return Math.round(mix(a[q], b[q], bp)); }).join(',') + ')'; };
-    document.querySelector('.bn').style.background = 'linear-gradient(120deg,' + bc([23, 52, 54], [18, 76, 64]) + ',' + bc([38, 73, 76], [26, 108, 90]) + ' 60%,' + bc([29, 61, 64], [22, 92, 78]) + ')';
+    hb.style.borderColor = 'rgb(' + Math.round(mix(21, 255, cc)) + ',' + Math.round(mix(23, 150, cc)) + ',' + Math.round(mix(26, 10, cc)) + ')';
+    hb.style.opacity = (sp > 0 ? Math.max(pre, .75 + .25 * tpl) : pre).toFixed(3); hb.style.transform = 'scale(' + (1 + .012 * tpl).toFixed(4) + ')';
+    var shk = P(t, g0 + .1, g0 + .6); $('shine').style.transform = 'translateX(' + (E.inOut3(shk) * 704).toFixed(1) + 'px)'; $('shine').style.opacity = shk > 0 && shk < 1 ? 1 : 0;
     var RP = function(el, tap, x, y){ var k = P(t, tap, tap + .36); el.style.left = (x - 32) + 'px'; el.style.top = (y - 32) + 'px'; el.style.opacity = (k > 0 && k < 1 ? 1 - k : 0).toFixed(3); el.style.transform = 'scale(' + mix(.5, 2.6, E.out3(k)).toFixed(3) + ')'; };
     TB.forEach(function(x, k){ RP($('tr' + k), x, PX(QX), PY(QY - 4)); });
     for (var e = 0; e < 6; e++) { var mine = TG.filter(function(x, ix){ return ix % 6 === e; }), cur = mine[0]; mine.forEach(function(x){ if (t >= x - .01) cur = x; }); RP($('rp' + e), cur == null ? 99 : cur, PX(QX), PY(QY - 4)); }
+    // the one amber dot: comes in from the right, lands on the words, lifts away
     var taps = TB.concat(TG), fo = 0, fx = 300, fy = 400; taps.forEach(function(x){ var a1 = E.inOut3(P(t, x - .26, x - .04)), l1 = E.inOut3(P(t, x + .1, x + .34)), o = cl((t - x + .35) * 5) * (1 - l1);
-      if (o > fo) { fo = o; fx = PX(mix(QX + 230, QX, a1) + l1 * 70); fy = PY(mix(QY + 18, QY + 16, a1)); } });
-    $('fg').style.left = (fx - 23).toFixed(1) + 'px'; $('fg').style.top = (fy - 23).toFixed(1) + 'px'; $('fg').style.opacity = (fo * (1 - mk)).toFixed(3);
-    // ---- the huge word over the banner, the pre-line and the pill: one a beat ----
+      if (o > fo) { fo = o; fx = PX(mix(QX + 190, QX, a1) + l1 * 60); fy = PY(mix(QY + 18, QY + 2, a1)); } });
+    $('fg').style.left = (fx - 11).toFixed(1) + 'px'; $('fg').style.top = (fy - 11).toFixed(1) + 'px'; $('fg').style.opacity = (fo * (1 - mk * .0)).toFixed(3);
+    // ---- the huge headline (two words a beat), the grey-number principle line and the mono tag ----
     var wi = 0; for (i = 0; i < WORDS.length; i++) if (t >= WORDS[i][0]) wi = i;
-    var w = WORDS[wi], k = wi ? E.out3(P(t, w[0], w[0] + .12)) : 1, big = $('big'), big2 = $('big2'), wp = wi ? WORDS[wi - 1] : null;
-    if (wi !== lastWord) { big.textContent = w[1]; $('pill').textContent = w[4]; big.style.color = w[2] === 'r' ? 'var(--red)' : 'var(--acc)'; $('pre').style.color = w[2] === 'r' ? 'var(--dim)' : 'var(--acc)'; lastWord = wi; }
-    if (wi !== lastWord2) { if (wp) { big2.textContent = wp[1]; big2.style.color = wp[2] === 'r' ? 'var(--red)' : 'var(--acc)'; } lastWord2 = wi; }
+    var w = WORDS[wi], k = wi ? E.out3(P(t, w[0], w[0] + .12)) : 1, hl = $('hl'), hl2 = $('hl2'), wp = wi ? WORDS[wi - 1] : null;
+    if (wi !== lastWord) { hl.textContent = w[1]; $('pri').innerHTML = '<i>' + (wi + 1) + '.</i>' + w[2]; lastWord = wi; }
+    if (wi !== lastWord2) { if (wp) hl2.textContent = wp[1]; lastWord2 = wi; }
     var nm = 0; TB.forEach(function(x){ if (t >= x) nm++; });
     var nt = 0; TG.forEach(function(x){ if (t >= x + .14) nt++; });
-    var tl = -9; TG.forEach(function(x){ if (t >= x + .14) tl = x + .14; });
-    var tp = E.out3(P(t, A.mac2end + .3, A.mac2end + .65)); $('tl1').style.opacity = tp.toFixed(3); $('tl2').style.opacity = tp.toFixed(3);
-    if ($('tn1').textContent !== String(nt)) $('tn1').textContent = nt; $('tn1').style.transform = 'scale(' + (1 + .1 * (1 - E.out3(P(t, tl, tl + .3)))).toFixed(3) + ')';
-    var pz = t >= A.stay ? 'TAPS ' + nt + ' \u00b7 MISSES 0' : wi ? w[3] : 'MISSES ' + nm; if ($('pre').textContent !== pz) $('pre').textContent = pz;
-    var br = 1 + .012 * Math.sin(t * 5);
-    big.style.opacity = cl(1.6 * k - .6).toFixed(3); big.style.transform = 'scale(' + (mix(.95, 1, k) * br).toFixed(4) + ')';
-    big2.style.opacity = (wp ? cl(1 - 1.6 * k) : 0).toFixed(3); big2.style.transform = 'scale(' + (mix(1, 1.04, k) * br).toFixed(4) + ')';
-    $('pre').style.opacity = cl((t - w[0]) * 6 + (wi ? 0 : 1)).toFixed(3);
-    // the fix on screen from the first second, next to the bug: a small chip that leaves with the cause beat
-    $('tz').style.opacity = (P(t, .05, .25) * (1 - P(t, A.s1 - .1, A.s1 + .1))).toFixed(3);
-    // ---- the card over the page: the one line typed large (solid from its first frame); it leaves for the taps and returns small for the payoff ----
-    var card = $('card'), cOut = P(t, A.cardOut, A.cardOut + .1), cardIn2 = false;
+    var tg = t >= A.stay ? (sm > .5 ? '▶ SLOW MOTION' : '● TAPS <b>' + nt + '</b> · MISSES <b>0</b>') : wi ? '● ' + w[3] : '● TAPS 0 · MISSES <b>' + nm + '</b>';
+    if ($('tag').__h !== tg) { $('tag').innerHTML = tg; $('tag').__h = tg; }
+    var br = 1 + .008 * Math.sin(t * 5);
+    hl.style.opacity = cl(1.6 * k - .6).toFixed(3); hl.style.transform = 'translateY(' + ((1 - k) * 10).toFixed(1) + 'px) scale(' + (br).toFixed(4) + ')';
+    hl2.style.opacity = (wp ? cl(1 - 1.6 * k) : 0).toFixed(3); hl2.style.transform = 'translateY(' + (-k * 8).toFixed(1) + 'px)';
+    $('pri').style.opacity = cl((t - w[0]) * 6 + (wi ? 0 : 1)).toFixed(3); $('tag').style.opacity = cl((t - w[0]) * 6 + (wi ? 0 : 1)).toFixed(3);
+    // the fix on screen in the first second (a tag top right), and the breadcrumb at the end
+    var endt = t > DUR - 3.4;
+    if ($('tz').__e !== endt) { $('tz').textContent = endt ? 'TAP · WRAP · TICK' : 'FIX: WRAP IT IN A LABEL'; $('tz').__e = endt; }
+    $('tz').style.opacity = endt ? (P(t, DUR - 3.4, DUR - 3.1) * (1 - P(t, DUR - .5, DUR - .25))).toFixed(3) : (P(t, .05, .25) * (1 - P(t, A.s1 - .1, A.s1 + .1))).toFixed(3);
+    // ---- the code card over the phone (the one line typed large, solid from its first frame); leaves for the taps ----
+    var card = $('card'), cOut = P(t, A.cardOut, A.cardOut + .1);
     var cOn = (t >= A.fix - .15 && cOut < 1 ? 1 : 0), ent = E.out3(P(t, A.fix - .15, A.fix + .12));
     card.style.opacity = cOn; card.style.transform = 'translateY(' + ((1 - ent) * 26).toFixed(1) + 'px) scale(' + mix(.96, 1, ent).toFixed(4) + ')';
     var tn = CLEN * P(t, A.fix + .35, A.typeEnd), key = Math.round(tn * 6) + (tn >= CLEN ? 'x' : 'c');
     if (key !== cdKey) { $('cd').innerHTML = codeHtml(tn, tn < CLEN); cdKey = key; }
-    $('cd').style.opacity = (cardIn2 ? 1 : 1).toFixed(3);
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typeEnd + .05, .4, 'var(--soft)'); });
-    
+    // the end: the phone fades to dark
+    $('endf').style.opacity = (.97 * E.inOut3(P(t, DUR - .9, DUR - .2))).toFixed(3);
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bk = P(t, 0, .12) * (1 - P(t, A.end + 1, A.end + 1.4)); $('band').style.opacity = bk.toFixed(3);
     KM.subs($('cap'), t, V, PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd2, j2){ return V.words[j2].s - V.lead >= A.fix - .1 && /^(label|tap|whole|fix)/i.test(wd2) ? 'var(--acc)' : null; });

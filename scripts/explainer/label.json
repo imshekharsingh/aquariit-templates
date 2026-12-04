@@ -1,7 +1,7 @@
 {
  "name": "showreel-59-label",
  "seek": "scripts/explainer/label.html",
- "style": "Black look with a teal-mint accent, ground hue 175 (teal-black): one huge word a beat at 118 px (236 px at 1080), a fixed step pill, a readout line (MISSES n · BOX EMPTY live), a sign-in page of an invented brand as the hero with a Remember me row, a macro close-up of the row; BEFORE every tap on the words misses and the box stays empty, AFTER the same tap on the words ticks the box (label wraps both); the one line typed in an opaque card; a FIXED: ONE TAP chip in the first second.",
+ "style": "Reference 27 grammar (4 Dec 2026): near-black ground, ONE amber accent, a huge two-word headline top-left that changes per beat (Tap. Miss. / Just text. / Wrap it. / Tap. Tick. / No misses.), a grey number before one principle line, a tiny mono tag row (live TAPS n · MISSES n, SLOW MOTION on the key tap), ONE phone with a calm light mint sign-in page of an invented brand, one amber tap dot, a dashed tap area that hugs the tiny box and springs out to the whole line on the fix, the box stays ticked, the phone fades to dark at the end.",
  "dur": 15,
  "fps": 60,
  "blur": 3,
@@ -19,16 +19,16 @@
  "qa": {
   "focus": {
    "demo": [
-    18,
-    404,
-    522,
-    724
+    84,
+    288,
+    456,
+    735
    ],
    "subject": [
-    18,
-    404,
-    522,
-    724
+    84,
+    288,
+    456,
+    735
    ],
    "from": 0.3,
    "to": 2.3
@@ -44,19 +44,24 @@
   },
   "textclear_ok": [
    [
-    6.0,
-    10.5,
-    "the typed line's highlight sweep sits on its own bracket on purpose: the code card is the subject"
+    0.2,
+    1.6,
+    "the tap dot and its ring sit on the words on purpose (the bug is a tap on the words, beside the box)"
    ],
    [
-    1.0,
-    1.5,
-    "the tap ring of a missed tap is drawn over the words it taps, on purpose (the bug is a tap on text)"
+    2.3,
+    5.4,
+    "the dashed tap area hugs the tiny box beside the words, and the tap dot lands on the words, on purpose"
    ],
    [
-    13.5,
-    14.0,
-    "the tap ring is drawn over the words it taps, on purpose"
+    5.9,
+    7.6,
+    "the code card is a lit slab over the dimmed page on purpose, its highlight sweep sits on its own text"
+   ],
+   [
+    8.2,
+    14.8,
+    "the tap dot, its ring and the dashed outline sit on the words and the box on purpose (the fixed tap)"
    ]
   ]
  },
