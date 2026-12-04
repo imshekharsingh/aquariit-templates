@@ -49,6 +49,7 @@ ENHANCE: put the live TAPS n · MISSES 0 pair as two big tiles in the empty lowe
 
 ## Premium rebuild brief (4 Dec 2026; owner go: "find the premium reel for me and let's get this ready for today"; design/references.md "R-premium 4 Dec 2026")
 Same topic, same story, same voice (label.json voice text unchanged, af_heart, 1.0): "Why won't this box tick? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day." Same beats and anchors in label.html (A.s1, A.fix, A.typeEnd, A.stay, A.pay; times below are from render 1 and move with the voice). Same ground hue 175 and accent. What changes is the look: the three R-premium moves (lit object, three framings, the invisible made physical).
+Starting scene: scripts/explainer/label.html on main as of PR #2146 (branch claude/web-label-r2, merged 4 Dec; the reviewer's two render-1 fixes are already in it). Build the new look on top of that file, not on the render-1 version.
 Kept from the reviewer's render-1 fix (both stay, non-negotiable): 1) every fixed tap ticks the box and it STAYS ticked from the first fixed tap to 15 s (label.html line 671: on2 = 1 for every TG tap); 2) from A.stay the readout counts live "TAPS n · MISSES 0", stepping on each tap (line 93). Plus the reviewer's ENHANCE: TAPS n and MISSES 0 as two big tiles in the lower third for the payoff.
 
 Shot list (15 s, 540x960 scene px; camera = KM.rig with drift 0, every move 0.35-0.45 s ease-out then held):
