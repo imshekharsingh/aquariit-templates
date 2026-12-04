@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
-<title>Why is that tiny box so hard to tap?</title>
+<title>Why is this tiny box hard to tap?</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec label, "Why is that tiny box so hard to tap?" (4 Dec 2026; owner bar rules 7, 9, 12, 14, 15, 16, 17; from the inputzoom scene). The sign-in page is the hero (504 x 540 px), the huge word (118 px = 236 px at 1080) lies over its banner;
+/* @webin20sec label, "Why is this tiny box hard to tap?" (4 Dec 2026; owner bar rules 7, 9, 12, 14, 15, 16, 17; from the inputzoom scene). The sign-in page is the hero (504 x 540 px), the huge word (118 px = 236 px at 1080) lies over its banner;
    five frames: the missed taps on the words, a macro close-up of the row with the box as the only target, the one line typed large over the dimmed page, the page tapped (the whole line ticks the box), the payoff. Ground hue 215, sky-blue accent. Every frame a pure function of t. */
 :root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
@@ -18,21 +18,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #pgc{position:absolute;left:0;top:0;width:504px;height:540px;transform-origin:0 0}
 .br{position:absolute;left:22px;top:6px;font:700 20px/26px var(--t);letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
 .br i{display:block;width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#dfeaf5,#8fa6bd)}
-.bn{position:absolute;left:20px;top:14px;width:464px;height:150px;border-radius:20px;background:linear-gradient(120deg,#1f2c3d,#2f4560 60%,#243650)}
+.bn{position:absolute;left:20px;top:14px;width:464px;height:150px;border-radius:20px;background:linear-gradient(120deg,#173436,#26494c 60%,#1d3d40)}
 .bn i{position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
 .ti{position:absolute;left:22px;top:184px;font:700 30px/1 var(--t);letter-spacing:-.02em}
 .lb{position:absolute;left:22px;font:600 15px/1 var(--t);color:var(--dim)}
-.fd{position:absolute;left:20px;width:464px;height:54px;border-radius:14px;background:#122030;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
+.fd{position:absolute;left:20px;width:464px;height:54px;border-radius:14px;background:#0f2527;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
 .fd span::after{content:'';position:absolute;right:-5px;top:16%;width:2px;height:68%;background:var(--acc);opacity:var(--caret,0)}
 .fd span{position:absolute;left:18px;top:0;line-height:54px;font-family:var(--t);font-size:20px;font-weight:400;white-space:nowrap;color:#e6eef7}
 .rm{position:absolute;left:20px;top:330px;width:464px;height:56px}
-.cb{position:absolute;left:14px;top:15px;width:26px;height:26px;border-radius:7px;background:#122030;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.cb{position:absolute;left:14px;top:15px;width:26px;height:26px;border-radius:7px;background:#0f2527;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
 .cb svg{position:absolute;left:2px;top:2px;width:22px;height:22px}
-.cb path{fill:none;stroke:#04101a;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.cb path{fill:none;stroke:#03130f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
 .rt{position:absolute;left:56px;top:0;line-height:56px;font:600 25px/56px var(--t);letter-spacing:-.01em;white-space:nowrap;color:#e6eef7}
 #hb{position:absolute;left:28px;top:339px;width:38px;height:38px;border-radius:11px;border:2.5px dashed var(--red);opacity:0}
 #hw{position:absolute;left:16px;top:326px;width:472px;height:64px;border-radius:18px;box-shadow:0 0 0 3px var(--acc);opacity:0}
-.bt{position:absolute;left:20px;top:420px;width:464px;height:50px;border-radius:14px;background:#3d4a5a;font:700 19px/50px var(--t);text-align:center;color:#e6eef7}
+.bt{position:absolute;left:20px;top:420px;width:464px;height:50px;border-radius:14px;background:#34494b;font:700 19px/50px var(--t);text-align:center;color:#e6eef7}
 .lk{position:absolute;left:22px;top:486px;font:600 15px/1 var(--t);color:#9db3c9}
 .fp{position:absolute;left:22px;top:512px;font:400 13px/1 var(--t);color:#6a7f95}
 #fg{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.75);z-index:6;opacity:0}
@@ -40,10 +40,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
 #pill{left:34px;top:128px;font:500 15px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 #pre{left:34px;top:152px;font:500 24px/1 var(--m);letter-spacing:.08em;color:var(--dim);white-space:nowrap}
-#tz{right:30px;top:120px;height:32px;padding:0 12px 0 40px;border-radius:16px;background:rgba(77,184,255,.16);box-shadow:inset 0 0 0 1.5px rgba(77,184,255,.6);font:500 14px/32px var(--m);letter-spacing:.1em;color:var(--acc);white-space:nowrap;opacity:0}
+#tz{right:30px;top:120px;height:32px;padding:0 12px 0 40px;border-radius:16px;background:rgba(61,230,193,.16);box-shadow:inset 0 0 0 1.5px rgba(61,230,193,.6);font:500 14px/32px var(--m);letter-spacing:.1em;color:var(--acc);white-space:nowrap;opacity:0}
 #tz i{position:absolute;left:9px;top:7px;width:18px;height:18px;border-radius:5px;background:var(--acc)}
 #tz svg{position:absolute;left:9px;top:7px;width:18px;height:18px}
-#tz path{fill:none;stroke:#04101a;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#tz path{fill:none;stroke:#03130f;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 #big,#big2{left:54px;top:206px;height:128px;font:800 118px/128px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;text-shadow:0 4px 26px rgba(4,9,11,.65)}
 #cap{left:32px;top:738px;width:448px;min-height:30px;font:600 26px/1.1 var(--f);letter-spacing:-.025em}
 #cap span{display:inline-block;margin-right:.24em}
@@ -612,9 +612,9 @@ var KM = (function(){
     if (el.__km !== html) { el.innerHTML = html; el.__km = html; } };
 })(KM);
 /*kithook:end*/
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#4db8ff' });   // black look, sky-blue accent, ground hue 215 (last web reel: violet)
-  [['--ink', '#050a12'], ['--pg', '#0e1722'], ['--frost', '#0a121b'], ['--soft', 'rgba(77,184,255,.16)'], ['--ring', 'rgba(77,184,255,.55)'], ['--on', '#04101a']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Why is that tiny box so hard to tap? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day.", DUR = 16;
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#3de6c1' });   // black look, sky-blue accent, ground hue 175 (last web reel: violet)
+  [['--ink', '#041110'], ['--pg', '#0c1d1e'], ['--frost', '#08191a'], ['--soft', 'rgba(61,230,193,.16)'], ['--ring', 'rgba(61,230,193,.55)'], ['--on', '#03130f']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
+  var TEXT = "Why is this tiny box hard to tap? The words beside it are only text, so tapping them does nothing. Wrap both in a label, and the whole line becomes the tap target. Follow for one fix a day.", DUR = 15;
   // the rule, from MDN: a label passes a tap on itself to its input; the text beside a bare checkbox is not part of its tap target
   var MACRO = 2.1, MAC2 = 1.45, QX = 150, QY = 358, BX = 47;   // the words' centre (QX, QY) and the box's centre x in page px
   var V, PH, A = {}, CAM, T = {}, TB = [], TG = [], WORDS = [], t1 = $('t1'), DIM = [].slice.call($('pgc').querySelectorAll('.bn,.ti,.lb,.fd,.bt,.lk,.fp'));
@@ -634,10 +634,11 @@ var KM = (function(){
     TG = []; for (var q = A.stay + .2; q < DUR - 1.2 && TG.length < 10; q += 1.1) TG.push(+q.toFixed(2));
     TG.forEach(function(x, k){ KM.tap(x, 18 + QX); KM.cue({ t: x + .01, k: 'pop', g: .2, p: 4 + 2 * k }); KM.cue({ t: x + .14, k: 'tick', g: .16, p: 15 + (k % 3) }); });
     WORDS = [[0, 'MISS', 'r', '', '01 / 05 · THE BUG'], [A.s1, 'TEXT', 'r', 'THE WORDS ARE TEXT', '02 / 05 · THE CAUSE'],
-      [A.fix, 'LABEL', 'a', 'THE FIX', '03 / 05 · THE ONE LINE'], [A.stay, 'TAP', 'a', 'THE WHOLE LINE TAPS', '04 / 05 · THE RESULT'], [A.pay, '0', 'a', 'MISSES', '05 / 05 · THE PAYOFF']];
+      [A.fix, 'LABEL', 'a', 'THE FIX', '03 / 05 · THE ONE LINE'], [A.stay, 'TAP', 'a', 'THE WHOLE LINE TAPS', '04 / 05 · THE RESULT'], [A.pay, 'ZERO', 'a', 'MISSES', '05 / 05 · THE PAYOFF']];
     WORDS.forEach(function(w, i){ if (i) { KM.cue({ t: w[0], k: 'hit', g: .3, p: -1 + i * .3 }); KM.cue({ t: w[0], k: 'tick', g: .17, p: 15 + i }); } });
     for (var n = 0; n < 3; n++) KM.cue({ t: A.mac + .35 + n * .3, k: 'tick', g: .14, p: 14 + n % 5 });
     KM.cue({ t: 0, k: 'hit', g: .4, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3 });
+    [1.2, 3.3, 5.0, 7.7, 8.7, 11.4, 12.4, 13.4].forEach(function(x, k){ if (x < DUR - .5) KM.cue({ t: x, k: 'tick', g: .17, p: 16 + k % 4 }); });
     for (var c = 0, t0 = A.fix + .4; t0 + c * .1 < A.typeEnd; c++) KM.cue({ t: t0 + c * .1, k: 'tick', g: .1, p: 14 + (c * 5) % 5 });
     KM.cue({ t: A.typeEnd + .1, k: 'pop', g: .3, p: 4 }); KM.cue({ t: A.cardOut + .2, k: 'resolve', g: .4, x: 255, r: .3, notes: [57, 64, 69, 76] });
     for (var ty0 = A.stay + .4; ty0 < A.mac2 - .2; ty0 += 3.4) for (var q2 = 0; q2 < 13; q2 += 2) KM.cue({ t: ty0 + q2 * .15, k: 'tick', g: .1, p: 14 + q2 % 5 });
@@ -669,14 +670,14 @@ var KM = (function(){
     // the box: ticked and cleared by every tap after the fix; empty for the whole bug
     var ck = 0, last = -9, on2 = 0; TG.forEach(function(x, k){ if (t >= x + .1) { last = x + .1; on2 = (k % 2 === 0) ? 1 : 0; } });
     var cp = last < 0 ? 0 : (on2 ? E.out3(P(t, last, last + .22)) : 1 - E.out3(P(t, last, last + .18)));
-    $('ck').style.strokeDashoffset = (24 * (1 - cp)).toFixed(2); $('cb').style.background = 'rgb(' + Math.round(mix(18, 77, cp)) + ',' + Math.round(mix(32, 184, cp)) + ',' + Math.round(mix(48, 255, cp)) + ')'; $('cb').style.boxShadow = 'inset 0 0 0 2px rgba(255,255,255,' + mix(.4, 0, cp).toFixed(2) + ')';
+    $('ck').style.strokeDashoffset = (24 * (1 - cp)).toFixed(2); $('cb').style.background = 'rgb(' + Math.round(mix(15, 61, cp)) + ',' + Math.round(mix(37, 230, cp)) + ',' + Math.round(mix(39, 193, cp)) + ')'; $('cb').style.boxShadow = 'inset 0 0 0 2px rgba(255,255,255,' + mix(.4, 0, cp).toFixed(2) + ')';
     // the red dashed outline: the only target before the fix (pulses on every miss, holds in the macro); the blue outline round the whole line after
     var mp = 0; TB.forEach(function(x){ mp = Math.max(mp, P(t, x + .02, x + .12) * (1 - P(t, x + .2, x + .5))); });
     var hbo = Math.max(mp * .9, .5 * P(t, TB[0] || .25, (TB[0] || .25) + .3) * (1 - P(t, A.fix - .1, A.fix + .2)), mk * .95) * (1 - P(t, A.fix - .15, A.fix + .1)); $('hb').style.opacity = hbo.toFixed(3);
     var hw = E.out3(P(t, A.stay - .1, A.stay + .3)); TG.forEach(function(x){ hw = Math.max(hw, .5 + .5 * P(t, x, x + .1) * (1 - P(t, x + .1, x + .7))); }); $('hw').style.opacity = (P(t, A.stay - .1, A.stay + .3) * Math.min(1, .55 + .45 * (hw - .55) / .45)).toFixed(3);
-    var okb = E.out3(P(t, A.typeEnd + .1, A.typeEnd + .5)); var bt0 = document.querySelector('.bt'); bt0.style.background = 'rgb(' + Math.round(mix(61, 77, okb)) + ',' + Math.round(mix(74, 184, okb)) + ',' + Math.round(mix(90, 255, okb)) + ')'; bt0.style.color = okb > .5 ? '#04101a' : '#e6eef7';
+    var okb = E.out3(P(t, A.typeEnd + .1, A.typeEnd + .5)); var bt0 = document.querySelector('.bt'); bt0.style.background = 'rgb(' + Math.round(mix(52, 61, okb)) + ',' + Math.round(mix(73, 230, okb)) + ',' + Math.round(mix(75, 193, okb)) + ')'; bt0.style.color = okb > .5 ? '#03130f' : '#e6eef7';
     var bp = E.inOut3(P(t, A.fix - .2, A.fix + .35)), bc = function(a, b){ return 'rgb(' + [0, 1, 2].map(function(q){ return Math.round(mix(a[q], b[q], bp)); }).join(',') + ')'; };
-    document.querySelector('.bn').style.background = 'linear-gradient(120deg,' + bc([31, 44, 61], [22, 62, 96]) + ',' + bc([47, 69, 96], [33, 92, 140]) + ' 60%,' + bc([36, 54, 80], [28, 78, 120]) + ')';
+    document.querySelector('.bn').style.background = 'linear-gradient(120deg,' + bc([23, 52, 54], [18, 76, 64]) + ',' + bc([38, 73, 76], [26, 108, 90]) + ' 60%,' + bc([29, 61, 64], [22, 92, 78]) + ')';
     TB.forEach(function(x, k){ KM.ripple($('tr' + k), t, x, PX(QX), PY(QY - 4)); });
     for (var e = 0; e < 6; e++) { var mine = TG.filter(function(x, ix){ return ix % 6 === e; }), cur = mine[0]; mine.forEach(function(x){ if (t >= x - .01) cur = x; }); KM.ripple($('rp' + e), t, cur == null ? 99 : cur, PX(QX), PY(QY - 4)); }
     var taps = TB.concat(TG), fo = 0, fx = 300, fy = 400; taps.forEach(function(x){ var a1 = E.inOut3(P(t, x - .35, x - .04)), l1 = E.inOut3(P(t, x + .12, x + .45)), o = cl((t - x + .35) * 5) * (1 - l1);
