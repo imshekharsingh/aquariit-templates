@@ -4046,7 +4046,7 @@
    "#frontenddev"
   ],
   "channel": "web",
-  "concept": "a sign-in page of an invented brand with a Remember me row: taps on the words miss and the tiny box stays empty (MISSES counts up, red) against the same taps after wrapping box and words in a label, the whole line ticks the box (sky blue); one huge word a beat (MISS, TEXT, LABEL, TAP, 0), step pill, one typed line in an opaque card; navy-black ground",
+  "concept": "a sign-in page of an invented brand with a Remember me row: taps on the words miss and the tiny box stays empty (MISSES counts up, red) against the same taps after wrapping box and words in a label, the whole line ticks the box (teal-mint); one huge word a beat (MISS, TEXT, LABEL, TAP, ZERO), step pill, one typed line in an opaque card; teal-black ground",
   "about": "4 Dec web reel: topic from design/topic-bank.md (label wraps a checkbox and its words, so the whole line is the tap target); MDN label page read 4 Dec; the fix shown in the first second (owner audit rule A2), counter of missed taps from frame 0",
   "aiLabel": false,
   "experiment": {
