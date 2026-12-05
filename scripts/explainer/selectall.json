@@ -1,0 +1,93 @@
+{
+ "name": "showreel-61-selectall",
+ "seek": "scripts/explainer/selectall.html",
+ "style": "From the 57-inputzoom / 59-label / 60-sharp template, rebuilt whole-frame on the owner chat's notes (5 Dec 2026): near-black ground, ONE mint accent (hue 156), the phone filling the frame with the camera moving through it, one word plate per beat riding with the action (TRY 1 / 2 / 3, 1 WORD, 3 WORDS, ALL, 1 TRY), captions on a dark pill; three failed long presses in 3 s, each paste flying back into the code; the close-up pushes in from the third press and follows the selection; the code card grows out of the coupon box and shrinks back into it; one press grabs the whole code, the price drops; loop to frame 0.",
+ "dur": 17.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 3.37,
+ "palette": "black",
+ "voice": {
+  "text": "Why does copying this code fail? When you press and hold, your phone selects one word at a time, and every dash in the code starts a new word. Add user select all to the code box. Now one long press grabs the whole code, every single time. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.3,
+  "at": [
+   0.1,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "say": {},
+ "qa": {
+  "focus": {
+   "demo": [
+    84,
+    288,
+    456,
+    735
+   ],
+   "subject": [
+    84,
+    288,
+    456,
+    735
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "tries"
+   },
+   "after": {
+    "say": "whole"
+   },
+   "span": 1.5
+  },
+  "textclear_ok": [
+   [
+    0.0,
+    17.4,
+    "whole-frame layout (owner chat 5 Dec): the word plate and the captions ride over the page on dark panes on purpose; the dot, ring, bubble and flying chip sit on the coupon and field (the copy is the bug)"
+   ]
+  ]
+ },
+ "caption": "Why does copying a code take three tries? 🎟️ Press and hold, and your phone selects one word. The dashes split SAVE-20-TODAY into three words, so you paste 20, then TODAY, then SAVE.\n\nThe fix is one property on the code:\n\n.code {\n  user-select: all;\n  -webkit-user-select: all;\n}\n\nWith user-select: all, a selection that touches part of the element takes the whole element (MDN). Safari on iPhone still reads the -webkit- line, so keep both.\n\n💾 Save this for your next checkout, and send it to the friend whose coupon codes never paste.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "user-select all",
+  "copy coupon code",
+  "css user-select",
+  "select all text on tap",
+  "mobile copy paste UX",
+  "css tips",
+  "web dev tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdev",
+  "#frontenddev",
+  "#webdevelopment"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/user-select",
+   "note": "MDN user-select (page source mdn/content, read 5 Dec 2026): all: 'The content of the element shall be selected atomically: If a selection would contain part of the element, then the selection must contain the entire element including all its descendants.'"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/properties/user-select.json",
+   "note": "browser-compat-data css.properties.user-select (read 5 Dec 2026): Chrome 54 (prefixed from 1), Firefox 69; Safari on iOS only with the -webkit- prefix (from 3); the value all: Chrome 53, Firefox 1, Safari 16 (iOS mirrors). So the card shows both lines."
+  },
+  {
+   "url": "https://www.unicode.org/reports/tr29/",
+   "note": "Unicode UAX #29 Text Segmentation, word boundaries: a hyphen-minus is not MidLetter, MidNum or MidNumLet, so the default rules break a word on both sides of it (WB999); SAVE-20-TODAY segments as SAVE | - | 20 | - | TODAY, and a long press selects one of those words."
+  }
+ ],
+ "max_len": 19.5
+}

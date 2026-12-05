@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/push-door.html",
  "engine": "design",
  "dt": 2,
- "dur": 17.4,
+ "dur": 18.3,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -11,21 +11,22 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "You pulled, but it says push. Now try the flat plate. It opens at a touch. A handle is a shape that says pull. Your hand reads it before you read the sign. Turns out, a push door needs nothing to grab. Flat plate means push, and a handle means pull.",
+  "text": "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Swap the bar for a flat plate. Turns out, the handle told you to pull. Flat means push.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
    0.32,
    0.3,
    0.35,
-   0.3,
    0.35,
-   0.35
+   0.32,
+   0.35,
+   0.3
   ]
  },
  "experiment": {
   "id": "c3-design-series",
-  "change": "back to the working format (one object, fault + fix in the first second), hero door fills ~80% of the frame, real materials",
+  "change": "v2 redo: no hands; the door is the stage, bold type and glow marks tell the story (price-list r2 strategy); HOLD question on the glass answered at ~12 s; whole-frame camera",
   "vs": "median"
  },
  "caption": "You pulled. The sign said push. It's not your fault, it's the door. 🚪\n\nTurns out, a handle is a shape that says \"pull\", and your hand reads that shape before your eyes read the sign. Designers call it a signifier: a flat plate gives you nothing to grab, so the only thing your hand can do is push.\n\nThe fix: a flat plate on the push side, a handle only where you pull. Then the door needs no sign at all.\n\nSend this to the friend who always pulls the push door. Which door near you gets it wrong?",
@@ -58,7 +59,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 17.4,
+    "to": 18.3,
     "sides": [
      "left",
      "right",
@@ -69,16 +70,16 @@
    }
   ],
   "subject": [
-   30,
-   104,
-   510,
-   560
+   6,
+   38,
+   534,
+   778
   ],
   "textclear_ok": [
    [
     0,
-    17.4,
-    "the PUSH sticker and the outlined PULL word are printed on the door's own glass, the hand passes over the hardware by design"
+    18.3,
+    "the question, the PUSH sticker, PULL? and the answer are printed on the door's own glass; the tags and BEFORE/AFTER ride with the hardware"
    ]
   ]
  },
