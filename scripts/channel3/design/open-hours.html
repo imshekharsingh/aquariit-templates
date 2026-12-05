@@ -941,7 +941,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; KM.theme('dark', 'turnsout'); DT.ctx(); DT.tint('#a99bff', '#7c68f0');
   // six spoken sentences with a breath after each (rules-c3.md V1-V3, audit A1-A3: one fix, 15-18 s, voice 77-85 % of the runtime)
-  var TEXT = "Is this bakery open on Sunday? To find out, you read the whole line. The days and the hours run together. Turns out, opening hours belong in a table. Days go on the left. Times line up on the right. Now Sunday takes one glance.";
+  var TEXT = "Is this bakery open on Sunday? Finding out means reading everything. The days and the hours run together. Turns out, opening hours belong in a table. Days go on the left. Times line up on the right. Now Sunday takes one glance.";
   var DUR = 15.6, BX = 40, BY = 312, V, PH, A = {}, CAM, HOOK = '<i>Open</i> <i>on</i> <em class="big"><i>Sunday?</i></em>';
   var TX = ['Mon–Fri', '7am–6pm', 'Sat', '8am–12pm', 'Sun', '9am–1pm'], TK = [], W = [], B0 = [], B1 = [], B2 = [];
   var VIO = '#7c68f0', RED = '#ff5f5f';
@@ -957,7 +957,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function at(w, k){ return V.at(w, k); }
   function anchors(words){
     V = KM.voice(TEXT, .12, words); PH = V.phrases(4); KM.reset(DUR);
-    A.hook = at('Is') - .1; A.hout = at('To') - .05; A.whole = at('whole'); A.days = at('days'); A.hours = at('hours'); A.together = at('together');
+    A.hook = at('Is') - .1; A.hout = at('Finding') - .05; A.whole = at('everything'); A.days = at('days'); A.hours = at('hours'); A.together = at('together');
     A.turns = at('Turns'); A.belong = at('belong'); A.table = at('table'); A.left = at('left'); A.times = at('Times'); A.right = at('right');
     A.now = at('Now'); A.sun = at('Sunday', 2); A.glance = at('glance'); A.e1 = A.glance + .45; A.back = DUR - .62; A.end = Math.min(A.back - .1, A.glance + 1.1);
     window.COVER = .6;
@@ -1030,7 +1030,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     $('ob').style.opacity = mo.toFixed(3); $('ob').style.transform = 'translate(52px,324px)';
     DT.dial(t, [{ t: 0, sym: '1', label: '1 FIX' }, { t: A.table, n: 1 }, { t: A.sun, end: 1, sym: '✓', label: 'ONE GLANCE' }]); if (t >= A.back) $('dial').style.opacity = (1 - P(t, A.back, A.back + .3)).toFixed(3);
     DT.title(t, [{ t: A.hout, html: 'All on <em>one line</em>' }, { t: A.turns, html: 'The fix · <em>a table</em>' }, { t: A.now, html: 'Sunday: <em>found.</em>', until: A.back }]);
-    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), A.end, function(w){ return /^(sunday|whole|together|table|left|right|glance)/i.test(w) ? 'var(--tint)' : null; });
+    KM.subs($('cap'), t, V, PH, Math.max(0, V.words.findIndex(function(w){ return w.s - V.lead >= A.hook - .25; })), A.end, function(w){ return /^(sunday|everything|together|table|left|right|glance)/i.test(w) ? 'var(--tint)' : null; });
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
