@@ -165,4 +165,4 @@ EXACT FIX v2 (scripts/channel3/design/stretched-photo.js and scripts/channel3/st
 Render 3 is cleared by the client (orchestrator, 5 Dec). After it, the reviewer re-checks the strips at 0-3, 9-11, 11.5-14.5 and 16.8-17.4 s and the PACE table.
 
 CRITIC: NOT READY (v2): much better (even wipes, clean loop, a clearly broken cat), but the peek at 1.5 s stops before the cat's face so the answer is not shown by 3 s, the voice fills only 69 % of a 19 s reel with a 1.7 s tail, and two 1.6 s stretches have nothing new (8.4-10.0 and 12.4-14.0 s). Detail: ledger 15 of 36 missed (C-TOP-1, 2, 3, 10, 11 and their PL / TT copies, TT-10); first-second 6 of 7; EXACT FIX v2 1-5.
-PREFLIGHT-ALL: PASS f88c911e (showreel-c3-stretched-photo, 16 s)
+PREFLIGHT-ALL: PASS 2c02085b (showreel-c3-stretched-photo, 16 s)

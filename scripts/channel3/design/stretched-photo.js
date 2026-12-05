@@ -29,7 +29,7 @@
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
   // eight spoken sentences, a breath after each (rules-c3.md V1-V3; A1 17-19 s; the first sentence names what is visible, 5 words)
   var TEXT = "This lost cat photo got stretched. But the poster's box was wide. So the whole photo was pulled sideways. Now poor Miso looks twice as wide. Turns out, photos should be cropped. Fill the box, then trim the edges. You should never stretch a photo. Same box, and Miso looks like Miso.";
-  var DUR = 17.4, PX = 38, PY = 372, PW = 434, PHH = 269, BOX = { x: PX + 6, y: PY + 52, w: 422, h: 211 }, V, PH, A = {}, CX = PX + PW / 2;
+  var DUR = 17.8, PX = 38, PY = 372, PW = 434, PHH = 269, BOX = { x: PX + 6, y: PY + 52, w: 422, h: 211 }, V, PH, A = {}, CX = PX + PW / 2;
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', INK2 = '#5C564B';
   // the photo: a square (1:1) picture of Miso, a grey tabby on a sofa, drawn in code. BEFORE = squeezed into the 2:1 box (twice as wide),
   // AFTER = the same picture scaled evenly to the box width and cropped top and bottom (viewBox 0 45 400 200)

@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/stretched-photo.html",
  "engine": "design",
  "dt": 2,
- "dur": 17.4,
+ "dur": 17.8,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -17,11 +17,11 @@
   "gap": [
    0.32,
    0.36,
-   0.04,
-   0.18,
+   0.2,
+   0.2,
    0.22,
    0.24,
-   0.18
+   0.2
   ]
  },
  "experiment": {
