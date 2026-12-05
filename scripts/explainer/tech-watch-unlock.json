@@ -1,0 +1,83 @@
+{
+ "name": "showreel-tech-watch-unlock",
+ "seek": "scripts/explainer/tech-watch-unlock.html",
+ "style": "Tech look v2 (design/rules-tech.md L2, learned from app ref 29, patterns only): one graphite set (#131414-#252727) with a soft light patch, ONE matte laptop lit from above (57% of the width, centre y 52.7%), three fixed zones (hook or UI panel top 0-45%, product 45-62%, phrase caption 64-72% from x 4%, nothing in the lower 25%), 0 cuts and no camera move: the watch slides in, a green link arc draws watch to Mac, a drawn System Settings panel slides over the top zone with a cursor that clicks a row and a toggle, an amber caveat line, the lid closes and lifts. Accents: link green #5fe36a, caveat amber #f2a65a.",
+ "dur": 15.8,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "Still typing your Mac password? Your Apple Watch can unlock it. Open System Settings, Touch ID and Password, and switch on your watch. Same Apple Account on both, Wi-Fi and Bluetooth on. Then just lift the lid.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.25,
+  "at": [
+   1.0,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "say": {
+  "ID": "[ID](/ˌIdˈi/)"
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    150,
+    410,
+    462,
+    602
+   ],
+   "subject": [
+    150,
+    410,
+    462,
+    602
+   ],
+   "from": 0.0,
+   "to": 3.0
+  },
+  "textclear_ok": [
+   [
+    4.0,
+    9.5,
+    "the cursor and its click ring sit on the settings panel's row and toggle on purpose (the click is the step)"
+   ],
+   [
+    2.3,
+    5.0,
+    "the strike bar crosses the hook word 'Typing' on purpose (rules-tech T5: the wrong word is struck through on the voice)"
+   ]
+  ]
+ },
+ "caption": "Still typing your Mac password? ⌚ Your Apple Watch can unlock it for you.\n\nTurn it on once: on your Mac, open System Settings › Touch ID & Password, go to Apple Watch and switch on the option next to your watch.\n\nThen wear your watch and lift the lid (or press any key): your Mac unlocks by itself. The same switch lets you approve requests, like viewing a password, with a double-click of the watch's side button.\n\nThe catch: both need the same Apple Account, your Mac needs Wi-Fi, Bluetooth and two-factor authentication on, and your watch needs a passcode.\n\nSource: Apple, Mac User Guide (macOS 27), \"Unlock your Mac and approve requests with Apple Watch\", read 5 Dec 2026. The Mac, watch and settings panel are drawn by us as an example.\n\nDo you still type yours? 👇 Send this to the friend who types their password ten times a day.",
+ "keywords": [
+  "unlock mac with apple watch",
+  "apple watch unlock mac",
+  "mac tips",
+  "macbook tips",
+  "apple watch tips",
+  "auto unlock mac",
+  "mac settings"
+ ],
+ "hashtags": [
+  "#mac",
+  "#applewatch",
+  "#macbook",
+  "#techtips",
+  "#gadgets"
+ ],
+ "sources": [
+  {
+   "url": "https://support.apple.com/guide/mac-help/unlock-your-mac-with-apple-watch-mchl4f800a42/mac",
+   "note": "Apple Mac User Guide (macOS 27), 'Unlock your Mac and approve requests with Apple Watch', read 5 Dec 2026: same Apple Account on watch and Mac; Mac has Wi-Fi, Bluetooth and two-factor authentication on; wearing the watch with the Mac nearby; a passcode on the watch; System Settings > Touch ID & Password > Apple Watch, turn on the option next to the name of your watch; 'press any key on the keyboard or lift the lid on a laptop. Your Mac automatically unlocks'; the setting also allows approving requests (double-click the side button)."
+  }
+ ],
+ "max_len": 18
+}
