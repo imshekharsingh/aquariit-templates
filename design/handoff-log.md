@@ -2080,3 +2080,5 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/tech-watch-unlock-r2 · Tech showreel-tech-watch-unlock: reviewer's three text fixes (render 2, cap $4)
 - Done: applied only the EXACT FIX in scripts/explainer/tech-watch-unlock.html: .grp 184 -> 196, #tg left 132 -> 146, #wn 17 -> 15 px, TOG x 403 -> 417; .row 18 -> 16 px; #cav 17 -> 18 px, icons 24x20 and 16x22, margin 8 px. No motion or timing change. Local frames at 7.2, 9.1, 11.4 s: "Alex's Watch" clear of the toggle, sidebar labels inside the pane edge, caveat icons readable. PREFLIGHT-ALL PASS 1ee1e11f (written to the review file).
 - Left: merge, Draft run (draft.md), ONE Showreel render, Output QA, merge check of captions.json (postOn 2026-12-05 if done by ~19:30 IST, else 2026-12-06), owner chat message.
+## 2026-12-05 · claude/tech-watch-unlock-r2-draft · Tech showreel-tech-watch-unlock: draft for render 2 PASS
+- Fix merged as #2231. Draft run 47508241381 on main: DRAFT: PASS 1ee1e11f, 15.5 s, ENDING 1.4 s, LOUD -13.9 LUFS; draft.md committed. Next: ONE Showreel render, Output QA, merge check, owner chat message.
