@@ -31,7 +31,6 @@ Owner bar (design/owner-bar.md): 1 PASS (owner go 5 Dec) | 2 PASS (direction car
 PREMIUM: animation 7.5/10 (builder: t 0.55-1.65 the drag, the wipe to sharp beside the code), cleanliness 7.5/10, premium 7.5/10; the outside reviewer scores it next
 
 WAIVED: VIBRANCY DEMO BULK SPREAD (owner chat 5 Dec: the 59-label template look, judged on frames; SPREAD: captions at 75%, the strip under them is empty by design)
-PREFLIGHT-ALL: PASS c5c106a6 (showreel-60-sharp, 10 s)
 
 ## Reviewer, 5 Dec 2026: final render run 47484980674 (real MP4 from reel-fetch, 1080x1920, 60 fps, 792 frames, 13.2 s)
 Measured on the MP4 (every frame of the caption band by script, 60 fps strips of every flagged window; voice onsets from the run's narration.wav and the MP4 audio):
@@ -52,3 +51,4 @@ EXACT FIX: (one more render, render 2 of this reel; no owner yes needed)
 2. Make the four late phrases switch on time: in the frames job log `PH.map(function(p){ return V.words[p[0]].s; })` after setVoice and compare with words.json; the page must use the final words.json starts (This 3.045, so 5.42, Add 7.552, Follow 10.45). On the next MP4 each phrase must appear within +-40 ms of its first word being heard (heard onsets above).
 3. Re-judge on the new MP4: only target c (caption band, frames at 0.85-1.0, 3.0-3.3, 5.4-5.7, 7.5-7.8, 10.4-10.7 s); everything else is unchanged.
 CRITIC: NOT READY: the captions stutter at every phrase start (the first word blurs out and back for 3 frames, e.g. 0.93 s, 3.22 s, 7.72 s), and four phrases show up 47-90 ms after the word is heard (3.17, 5.55, 7.67, 10.57 s). Detail: target c fails; a, b, d-h pass; flicker windows 2.95, 7.32 and 9.87-10.07 s are clean. EXACT FIX above (sharp.html line 748 and the page's phrase start times), one re-render, then re-judge the caption band only.
+PREFLIGHT-ALL: PASS 74e0a71d (showreel-60-sharp, 10 s)
