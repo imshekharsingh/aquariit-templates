@@ -2172,3 +2172,6 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/tech-stolen-device-d6 · Tech showreel-tech-stolen-device: draft 5 fix, paused at the cap
 - Draft 5 (run 47551456002): only FLICKER 13.83 s at 4.4 (limit 4.0). Change: the phone's Face ID text leaves over 0.42 s and the hour text enters 0.2 s later. PREFLIGHT-ALL PASS b090bc9d. Draft 6 dispatched on this branch.
 - Paused at about $22 (builder cap; estimate, the session record is not readable from here). Left: draft 6 result; if PASS, its draft.md into review/tech/ (the artifact's blob host is blocked here, so the orchestrator decides how), then ONE Showreel render, Output QA.
+## 2026-12-05 · claude/tech-stolen-device-draft6 · Tech showreel-tech-stolen-device: draft 6 PASS (orchestrator took over at the builder's cap)
+- Done: Draft run 47552089968 (d6 fix, #2270): DRAFT: PASS b090bc9d, 17.6 s, FLICKER none (13.83 s cleared by the slower Face ID text exit); WARN N5 0.06 high ticks/s, N4 17 % of windows (188 px 2.9-3.0x). draft.md written from the run log (artifact host blocked); PREFLIGHT-ALL PASS b090bc9d re-written to match.
+- Left: ONE Showreel render on main, Output QA, independent reviewer on every tech ledger row.
