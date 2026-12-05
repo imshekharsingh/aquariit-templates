@@ -47,4 +47,4 @@ Builder's phone-size verdict vs price-list: the door fills about 80 % of every f
 PREMIUM: animation 7/10 (t 8.6-12.1 the bar shrinks into the BEFORE card and the flat plate falls edge-on and turns face-on into its spot), cleanliness 7/10 (t 0-1.5 three words and one red object; t 16.7 BEFORE and AFTER side by side), premium 7/10 (t 0 the question on a real door at dusk; t 16-17 the door swings into the lit cafe); weakest: t 3.5-7.5, the push-in loses the question and leans on the cafe for the top third. (builder self-score before the draft; the reviewer scores the MP4)
 WAIVED: LOOK GRADE COLOUR (builder, 6 Dec 2026, told to the owner chat: v2 is a full-frame door at dusk by the client's brief (P3 suspended, the hero fills 88 %); LOOK compares light with the dark grey-text gold, GRADE wants a subject lit against dark surroundings but the subject IS the frame, COLOUR's one "hard background cut" at 3.0 s is the camera push from the green shopfront into the amber cafe, a move, not a cut; judged on the frames instead)
 Critic: PENDING
-PREFLIGHT-ALL: PASS 3dded273 (showreel-c3-push-door, 20 s)
+PREFLIGHT-ALL: PASS 67869171 (showreel-c3-push-door, 21 s)
