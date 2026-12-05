@@ -4132,7 +4132,7 @@
   "format": "quickmyth",
   "device": "laptop",
   "aiLabel": false,
-  "concept": "Tech look v2 (rules-tech L2, first reel in it; patterns learned from app ref 29): one graphite set, one matte laptop lit from above with its lock screen, the password being typed (keycaps rise, a wrong-password shake) under a giant \"Typing\" that is struck through on the voice; an Apple Watch slides in, a green link arc draws watch to Mac and the Mac unlocks by 3 s; a drawn System Settings panel slides over the top zone, a cursor clicks Touch ID & Password and switches on the watch (1/3 -> 3/3); two account chips link (same Apple Account), an amber caveat line (Wi-Fi + Bluetooth on, passcode on the watch); the lid closes and lifts and the Mac unlocks itself; loops to frame 0. About 16 s, 0 cuts. Source: Apple Mac User Guide (macOS 27), read 5 Dec 2026.",
+  "concept": "Tech look v2 (rules-tech L2, first reel in it; patterns learned from app ref 29): one graphite set, one matte laptop lit from above with its lock screen, the password being typed (keycaps rise, a wrong-password shake) under a giant \"Typing\" that is struck through on the voice; an Apple Watch slides in, a green link arc draws watch to Mac and the Mac unlocks by 3 s; a drawn System Settings panel slides over the top zone, a cursor clicks Touch ID & Password and switches on the watch (1/3 -> 3/3); two account chips link (same Apple Account), an amber caveat line (Wi-Fi + Bluetooth on, passcode on the watch); the lid closes and lifts and the Mac unlocks itself; loops to frame 0. About 15.5 s, 0 cuts. Source: Apple Mac User Guide (macOS 27), read 5 Dec 2026.",
   "experiment": {
    "id": "tech-lab-test",
    "change": "E33 (rule A8) with the Tech look v2 (L2, T1-T5): graphite set, one lit product, three fixed zones, 0 cuts, a drawn settings panel with a cursor and toggle, the hook word struck through on the voice; first-second checklist A7",
@@ -4156,7 +4156,7 @@
    "#gadgets"
   ],
   "style": {
-   "lengthS": 15.8,
+   "lengthS": 15.5,
    "wordsPerS": 2.3,
    "shotChanges": 0,
    "hookType": "question",
