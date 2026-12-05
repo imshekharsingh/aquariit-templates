@@ -16,7 +16,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 10. Facts: PASS: MDN user-select, browser-compat-data, Unicode UAX #29 in the config sources
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-06, postAt 14:00, concept, cover 2.95 s, experiment web-hold, hidden until CRITIC: READY); 7 keywords, 5 hashtags, three sources
 12. Review file: PASS: items 1-11 PASS, 13 waits for the render
-13. After the render: PENDING
+13. After the render: PASS: Showreel run 47575756143 (main), 17.4 s, 60 fps; OUTPUT QA: PASS (waived checks print WARN: LOOK BLACKBG BULK DEMO SPREAD EDGES CALM; WARN FOCUS, FLICKER: 1.08-1.18, 1.87-1.98, 2.30-2.38, 3.55-3.62, 4.43-4.48, 4.68-4.70 s); LOUD -14.0 LUFS, true peak -2.7 dBTP; ENDING 1.2 s; PACE 3.34 words/s; HUE 155 against 105, 235, 25; POP, DEAD, MUTE (6.0%), VIBRANCY, COLOUR pass. OWNERCHECK N7 0.40 s PASS, N14 -1 ms PASS, N5 WARN (0.00 high ticks a second). LAB keyword 258 px (5.3x) inside the rule; still gap 2.9 s OVER the 1.5 s rule; hits +4.2 dB over the bed. Builder on the MP4 (reel-fetch, 60 fps strips): 4.38-4.53 s is the selection gliding SAVE -> 20 with the lit word swapping in one step (no A-B-A); 2.26-2.41 s is the red TODAY chip flying back into its slot, smooth. Reviewer next.
 14. Cuts: PASS: FLOW: cuts 0 (declared: 7 camera match moves, the card growing out of and back into the coupon)
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 69% (9 declared moves: camera match moves and the card morphs)
