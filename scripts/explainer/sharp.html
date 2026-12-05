@@ -46,11 +46,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .bt{position:absolute;left:20px;top:386px;width:312px;height:48px;border-radius:24px;background:#1d3a2c;font:700 17px/48px var(--t);text-align:center;color:#f3f1ec}
 #fg{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,255,255,.85),0 5px 14px rgba(0,0,0,.35);z-index:6;opacity:0}
 .rp{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid var(--acc);z-index:6;opacity:0}
-#hl,#hl2{left:34px;top:138px;height:88px;font:800 80px/88px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;color:var(--paper)}
+#hl,#hl2{left:34px;top:139px;height:104px;font:800 100px/100px var(--f);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 70%;color:var(--paper)}
 #hl b,#hl2 b{font-weight:800;color:var(--acc)}
-#pri{left:34px;top:234px;font:600 20px/28px var(--t);letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+#pri{left:34px;top:258px;font:600 20px/28px var(--t);letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
 #pri i{font-style:normal;color:#85878d;margin-right:8px}
-#tag{left:34px;top:272px;font:500 14px/1 var(--m);letter-spacing:.1em;color:#9a9ca2;white-space:nowrap}
+#tag{left:34px;top:290px;font:500 14px/1 var(--m);letter-spacing:.1em;color:#9a9ca2;white-space:nowrap}
 #tag b{font-weight:500;color:var(--acc)}
 #fadeb{left:0;top:662px;width:540px;height:86px;background:linear-gradient(rgba(8,9,11,0),var(--ink) 60%);z-index:7}
 #cap{left:32px;top:720px;width:448px;min-height:33px;font:600 30px/1.1 var(--f);letter-spacing:-.025em;z-index:9}
@@ -634,7 +634,7 @@ var KM = (function(){
 /*kithook:end*/
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#d97cff' });   // near-black ground, ONE orchid accent (hue 283, 59-label's amber was 39; 48+ degrees from the last web reels 235, 105, 25)
   [['--ink', '#08090c'], ['--pg', '#4a4c52'], ['--frost', '#0d0e10'], ['--soft', 'rgba(217,124,255,.22)'], ['--ring', 'rgba(217,124,255,.6)'], ['--on', '#06122a'], ['--dim', '#9a9ca2']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Why is your logo blurry on phones? This screen draws two pixels for every one, so a normal image gets stretched. Add a sharper file, twice the size, with srcset 2x. Follow for one fix a day.", DUR = 13.2;
+  var TEXT = "Why is your logo blurry on phones? This screen draws two pixels for every one, so a normal image gets stretched. Add a file twice the size with srcset 2x. Follow for one fix a day.", DUR = 13.2;
   // the rule, from MDN img srcset: a pixel density descriptor 2x names the file for a screen of double the standard density; src counts as 1x (devicePixelRatio 2 = two screen pixels per CSS pixel each way)
   var MACRO = 1.42, MAC2 = 1.1, LX = 176, LY = 230;   // the lens centre in page px
   var V, PH, A = {}, CAM, T = {}, WORDS = [], HOPS = [], DIM = [].slice.call($('pgc').querySelectorAll('.nv,.pn,.ps,.pr,.bt'));
@@ -654,7 +654,7 @@ var KM = (function(){
     KM.tap(DP, 94 + LX); KM.cue({ t: D0, k: 'blip', g: .12, p: 8, x: 94 + LX });
     KM.cue({ t: DA, k: 'swish', d: .4, g: .26, p: .4 }); KM.cue({ t: DB, k: 'swish', d: .4, g: .26, p: -.2 }); KM.cue({ t: DA + .4, k: 'tick', g: .14, p: 16 }); KM.cue({ t: DB + .4, k: 'tick', g: .14, p: 12 }); KM.cue({ t: DR, k: 'blip', g: .1, p: 4 });
     window.COVER = 0.7;
-    WORDS = [[0, '1x vs <b>2x</b>.', 'Same logo, two files.', '1x FILE · 2x SCREEN', 1], [A.s1, 'Stretched.', 'One image pixel, four screen pixels.', '1 PX = 2 × 2 SCREEN PX', 2],
+    WORDS = [[0, '1x vs <b>2x</b>.', 'Same logo, two files.', '1x FILE · 2x SCREEN', 1], [A.s1, 'Blurry.', 'One image pixel, four screen pixels.', '1 PX = 2 × 2 SCREEN PX', 2],
       [A.fix, 'Add <b>2x</b>.', 'A second file, twice the size.', 'ONE ATTRIBUTE', 3], [A.pay, '<b>Sharp.</b>', 'The phone picks the 2x file.', '2x FILE · 2x SCREEN', 4], [A.loop, '1x vs <b>2x</b>.', 'Same logo, two files.', '1x FILE · 2x SCREEN', 1]];
     WORDS.forEach(function(w, i){ if (i && i < 4) { KM.cue({ t: w[0], k: 'hit', g: .3, p: -1 + i * .3 }); KM.cue({ t: w[0], k: 'tick', g: .17, p: 15 + i }); } });
     for (var n = 0; n < 4; n++) KM.cue({ t: A.mac + .3 + n * .12, k: 'tick', g: .12, p: 14 + n % 5 });   // the pixel grid draws in
