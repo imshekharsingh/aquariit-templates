@@ -30,4 +30,4 @@ PREMIUM: animation 7/10 (t 0.08-0.8 the pencil ring and arrow, 5-6.5 the photo s
 WAIVED: LOOK GRADE (builder, 5 Dec 2026: Turns Out look v2 is a light paper desk by rule, rules-c3 L2 C1, which retires the dark gold look; LOOK and GRADE measure brightness against the dark gold reel grey-text and a lifted black point, so a paper ground fails them by design; the reviewer judges the look on the L2 targets and ledger rows C-TOP-7 and C-TOP-8 instead)
 
 References used (design/references.md): design/refs-report-c3-2026-12-05.md (Turns Out look v2: paper, serif hook, red pencil line; patterns only); R-ref 1 Dec first-second checklist (A7).
-PREFLIGHT-ALL: PASS fea37cb3 (showreel-c3-stretched-photo, 11 s)
+PREFLIGHT-ALL: PASS a8299f6d (showreel-c3-stretched-photo, 11 s)
