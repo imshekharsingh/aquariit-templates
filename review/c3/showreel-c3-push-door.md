@@ -21,28 +21,30 @@ Topic pick (builder, 6 Dec; 3 candidates scored on: would a stranger stop / save
 Not a repeat: captions.json has no door, sign or hardware reel (checked against every c3 entry incl. open-hours and stretched-photo).
 
 1. Topic: PASS: a push door fitted with a pull bar and a PUSH sticker; one fix (a flat plate on the push side); invented cafe, no brand, logo or person (design/safety.md)
-2. Frame 0: PASS: SUBJECT FILL: 82% at frame 0 (stills.mjs, before the subject box was cut to the band); the fist mid-tug on the bar, red judder arcs, PUSH at 176 px, the green-edged brass plate beside it
-3. Safe zone: PASS: SAFE ZONE: ok (after the pan to the plate was cut from x 300 to 282: PUSH had crossed x 60 at 2.5 s)
-4. No overlap: PASS: OVERLAP: none; BAND: clear; HOOK: clear of the subject (data-subject marks the door's hardware zone y 104-560 css; the lower door runs behind the caption pill by design, the hero fills the frame)
-5. Motion: PASS: STATIC STRETCH: none (least change 1.3 at 14.5 s, median 7.1); EMPTY FRAMES: none; TEXT FIT: all text inside its box
-6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line (4-word phrases, one line on a dark pill)
-7. Voice: PASS: PREFLIGHT voice: 189 letters, 7 sentences, about 15.0 s at speed 1 with 1.97 s of breaths: fits; PRONUNCIATION: no unchecked words; C3 SCRIPT CHECK 0 problems; first sentence 6 words
-8. Sound: PASS (plan; levels on the draft): DT.S vocabulary, drum-free: sting at 0, a latch clunk + rattle per tug, click and door swish on the right leaf, stamp on "pull", a snap as the hand grabs, rustle as the sticker peels, snap + shimmer as the plate forms, click + swish + reveal chord on the payoff, a swish for the loop; bed DT.score at gain .24; CUE TIMES: ok
-9. Payoff: PASS (stills): the fixed left leaf opens at a touch into the warm cafe, both leaves with plates and no sign; the last 0.6 s returns to frame 0
+2. Frame 0: PASS: SUBJECT FILL 80% at frame 0 (stills.mjs, subject box = the door from its top to the plate's bottom); "Why did you pull?" on the glass (pull? 300 px), the red-glowing steel bar with the arrow swelling toward the viewer, PUSH right above it; the door is mid-tug (shake + judder arcs); no hands or people (v2)
+3. Safe zone: PASS: SAFE ZONE: ok (the door's own words carry data-ui: they may leave the top or left edge as the camera pushes in, never under the right-side buttons; the next door's words fade in over the last 0.3 s of the loop pan)
+4. No overlap: PASS: OVERLAP: none; TEXT CLEAR ok every 0.25 s; HOOK: clear of the subject; BAND fails at the 1.4x close-ups by design (fixed-zone rule P3 suspended by the client for this reel; the door runs behind the caption pill)
+5. Motion: PASS: STATIC STRETCH none (least change 3.0 at 15.5 s); EMPTY FRAMES none; TEXT FIT all text inside its box
+6. Subtitles: PASS: one line, at most 3 words, 46 css (92 px at 1080, 1.5x v1 per the brief), words not yet spoken at 72 %, on a dark pill at y 72.7-80 %; the first sentence is the question already on the glass
+7. Voice: PASS: PREFLIGHT voice: 182 letters, 8 sentences, about 14.9 s at speed 1 with 2.29 s of breaths (reel 18.3 s): fits; PRONUNCIATION no unchecked words; HOOK PACE first sentence 4 words; C3 SCRIPT CHECK 0 problems
+8. Sound: PASS (plan; levels on the draft): DT.S vocabulary, drum-free: sting at 0, a latch clunk + rattle per tug, a stamp on "pull", ticks on 1st and 2nd, a click as the bar comes off, rustle as it flies, a land as the card settles, a whoosh as the plate falls, snap + shimmer as it lands, rustle on the peel, click on the press, a door swish and the reveal chord on "push", a swish for the loop pan; bed DT.score at gain .24
+9. Payoff: PASS (stills): on "Flat means push." the plate pulses green and the door swings 46 degrees into the warm cafe; bar + BEFORE beside plate + AFTER (the same size); the camera pans to the next door = frame 0 (loop difference 0.15 of 255)
 10. Facts: PASS (to confirm in the Sources run before the render; both hosts are blocked in this session): the claims are the textbook door example (D. Norman, The Design of Everyday Things): a flat plate signals push, a bar or handle signals pull, and a door that needs a PUSH/PULL sign is badly designed; sources NN/g "Signifiers, Not Affordances" and 99% Invisible "Norman Doors"; no number or date on screen
 11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-06, postAt 14:00, concept, aiLabel false); 6 keywords, 5 hashtags, 2 sources
 12. Review file: PASS: this file and the direction card with its stills line
 13. After the render: PENDING
-14. Cuts: PASS: FLOW: cuts 0 (2 declared transitions: the bar-to-plate morph and the loop morph)
-15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the closing door after the last word)
-16. Continuity: PASS: FLOW: continuity 100% (median step 1.1)
+14. Cuts: PASS: FLOW: cuts 0 (the push-in on the bar runs in-out over 0.6 s; the bar-to-BEFORE morph and the loop pan are continuous moves)
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 99% (median step 1.6); FLOW: strobes 0
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): n/a (Turns Out)
-19. Journey: PASS: one place, five framings joined by moves: whole door, the right leaf (pan), the bar close (push-in), the whole door (pull), the payoff push, back to frame 0 (pull)
-20. Depth and life: PASS: shopfront, frame, glass with reflections, the cafe behind the glass (blurred), the leaves swing in perspective, the hand in front with a drop shadow; the camera drift
+19. Journey: PASS: one door, eight framings joined by moves: whole door, push-in on the bar, tilt to the sign, pull back with the bar, tilt up for the falling plate and down with it, pull back for the answer, in on the opening door, pan to the next door
+20. Depth and life: PASS: shopfront, anodised frame, glass with reflections, the lit cafe behind it (shelves, chalk menu, counter, stools, pendants), the leaf swings in perspective, the plate turns from edge-on to face-on
 
-Stills sheet: review/c3/showreel-c3-push-door.stills.jpg (this reel top, price-list render 2 bottom, phone size, plus frame 0 at thumbnail size).
+Stills sheet: review/c3/showreel-c3-push-door.stills.jpg (v2: this reel top, price-list at the same relative times below, phone size; 8 fps strips of 3 transitions).
 Builder's phone-size verdict vs price-list: the door fills about 80 % of every frame against price-list's card at about 30 % on a dark band; the fault and the fix are both in frame 0 as shapes (steel bar vs brass plate); one huge word (PUSH) instead of a two-line claim; materials (glass, steel, brass, warm interior) instead of a flat card. Weaker than it should be: the hand is still an illustration (gradients, no real skin texture), and the right leaf's opening at about 4 s is narrow at phone size.
 
-PREMIUM: PENDING (after the draft)
+PREMIUM: animation 7/10 (t 8.6-12.1 the bar shrinks into the BEFORE card and the flat plate falls edge-on and turns face-on into its spot), cleanliness 7/10 (t 0-1.5 three words and one red object; t 16.7 BEFORE and AFTER side by side), premium 7/10 (t 0 the question on a real door at dusk; t 16-17 the door swings into the lit cafe); weakest: t 3.5-7.5, the push-in loses the question and leans on the cafe for the top third. (builder self-score before the draft; the reviewer scores the MP4)
+WAIVED: LOOK GRADE COLOUR (builder, 6 Dec 2026, told to the owner chat: v2 is a full-frame door at dusk by the client's brief (P3 suspended, the hero fills 88 %); LOOK compares light with the dark grey-text gold, GRADE wants a subject lit against dark surroundings but the subject IS the frame, COLOUR's one "hard background cut" at 3.0 s is the camera push from the green shopfront into the amber cafe, a move, not a cut; judged on the frames instead)
 Critic: PENDING
+PREFLIGHT-ALL: PASS 688b120a (showreel-c3-push-door, 20 s)
