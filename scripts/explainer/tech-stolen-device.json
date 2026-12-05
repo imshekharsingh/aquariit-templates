@@ -1,0 +1,89 @@
+{
+ "name": "showreel-tech-stolen-device",
+ "seek": "scripts/explainer/tech-stolen-device.html",
+ "style": "Tech look v2 (design/rules-tech.md L2, T1-T6; learned from app ref 29, patterns only) with the topic's cool security grade (T6): one graphite set tinted cool (#131517-#22262b) under ONE cool-blue key light #5b9cff, ONE matte iPhone on a stand lit from above (57% of the width, centre y 52.7%) with a blue rim and floor pool, three fixed zones (hook or UI panel top 0-45%, product 45-62%, phrase caption 64-72% from x 5.6%, nothing in the lower 25%), 0 cuts and one slow push: every scene change is a move (panels slide in from the right edge with an overshoot, objects drop in or pull away, the headline rolls through its mask, a blue link arc draws), never a cross-fade. Accents: key blue #5b9cff (protection) and threat amber #f2a65a.",
+ "dur": 18.0,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "Someone saw your iPhone passcode? Turn on Stolen Device Protection. Settings, Face ID and Passcode, switch it on. Away from home, the passcode isn't enough. Changing your Apple Account password needs Face ID. Then an hour's wait, and Face ID again.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.25,
+  "at": [
+   0.9,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "say": {
+  "ID": "[ID](/ˌIdˈi/)"
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    116,
+    432,
+    424,
+    580
+   ],
+   "subject": [
+    116,
+    432,
+    424,
+    580
+   ],
+   "from": 0.0,
+   "to": 3.0
+  },
+  "textclear_ok": [
+   [
+    0.0,
+    1.9,
+    "the watcher's dashed sight line ends on the passcode dots on purpose (the hook: someone sees the passcode)"
+   ],
+   [
+    2.8,
+    5.4,
+    "the strike bar crosses the hook word 'Passcode' on purpose (rules-tech T5: the wrong word is struck through on the voice)"
+   ],
+   [
+    5.0,
+    8.6,
+    "the touch pointer and its tap ring sit on the settings row and toggle on purpose (the tap is the step)"
+   ]
+  ]
+ },
+ "caption": "Someone watched you type your iPhone passcode? 👀 That alone can be enough to take over your Apple Account. One switch stops it.\n\nTurn it on: Settings › Face ID & Passcode (enter your passcode) › Stolen Device Protection › on.\n\nWhat changes: when your iPhone is away from familiar places like home or work, some actions need Face ID or Touch ID, with no passcode fallback. Changing your Apple Account password also needs a security delay: Face ID, wait an hour, then Face ID again.\n\nThe catch: it needs two-factor authentication, a passcode, Face ID or Touch ID, Find My and Significant Locations on.\n\nSource: Apple Support, \"About Stolen Device Protection for iPhone\", read 6 Dec 2026. The iPhone and settings panel are drawn by us as an example.\n\nIs yours on? 👇 Send this to the friend who types their passcode in public.",
+ "keywords": [
+  "stolen device protection",
+  "iphone security",
+  "iphone settings",
+  "iphone tips",
+  "apple account",
+  "face id",
+  "iphone stolen"
+ ],
+ "hashtags": [
+  "#iphone",
+  "#iphonetips",
+  "#ios",
+  "#techtips",
+  "#cybersecurity"
+ ],
+ "sources": [
+  {
+   "url": "https://support.apple.com/en-us/120340",
+   "note": "Apple Support, 'About Stolen Device Protection for iPhone': away from familiar locations some actions need Face ID/Touch ID with no passcode fallback; a Security Delay (biometrics, wait one hour, biometrics again) for changing the Apple Account password; turn on in Settings > Face ID & Passcode > Stolen Device Protection; requirements."
+  }
+ ],
+ "max_len": 19.5
+}

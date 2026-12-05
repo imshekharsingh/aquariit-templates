@@ -1,0 +1,36 @@
+# Review: showreel-tech-stolen-device (tech, postOn 2026-12-07 postAt 14:00 IST)
+
+Topic: iPhone Stolen Device Protection (phone class, quickmyth length 17-19 s, A1-A8, L2 "Tech look v2" T1-T6 and T3b, learning-ledger tech rows). One fix: Settings > Face ID & Passcode > Stolen Device Protection, switch it on. Not made before (no Stolen Device Protection reel in captions.json; design/topics.md line 87 planned it only inside a 3-settings list, which A3 rules out).
+Facts (primary source): Apple Support, "About Stolen Device Protection for iPhone" (support.apple.com/en-us/120340), read through the Sources workflow before the draft (the session's network cannot reach support.apple.com): run and quotes below. The voice says only: someone saw your passcode; turn it on in Settings > Face ID & Passcode; away from home (familiar locations) the passcode alone is not enough; changing the Apple Account password needs Face ID, an hour's wait, and Face ID again. The caption adds the requirements.
+
+Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 5 Dec, simulated voice):
+1. Topic: PASS: anyone with an iPhone types the passcode in public; not made before; A1 (18.0 s simulated, re-cut on the draft) pass, A2 (the threat by 2.6 s, the shield on screen from 3.1 s as the voice names it) pass, A3 (one fix) pass, A6 (real product) pass, A7 first second 6 of 7 (dots typing and an eye watching at 0 s; readable sound-off; one object and about 7 words at 1 s; "Passcode" 188 px; the first line names what is visible; the takeover by 2.6 s), L2 T1-T6 pass on the sheet
+2. Frame 0: PASS: SUBJECT FILL: 20% at frame 0 (by design: L2 sets one product at 55-60 % of the width in the 45-62 % band, so a fill of 40 % does not apply); HOOK: clear of the subject; frame 0 is the passcode screen being typed under a giant "Passcode" with its caret and the watching eye
+3. Safe zone: PASS: SAFE ZONE: ok at rest (stills run 5 Dec; the only outside hits are the Settings panel sliding in at 5.0 s and the HOME pin pulling away at 9.5 s, moving out of or into frame on purpose)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR ok in PREFLIGHT-ALL (mask rolls start the incoming word 0.12 s after the outgoing one)
+5. Motion: PASS: STATIC STRETCH: none (least change 0.5 at 16.5 s, median 2.7)
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; 32 css = 64 px words, one line of at most 22 characters, top at 64.8 %; TEXT FIT: all text inside its box
+7. Voice: PASS: PREFLIGHT voice fits: 41 words, 6 sentences of 4-8 words, af_heart 1.0, first sentence placed at 0.9 s; "ID" has its own reading in the config's say block; the draft confirms the real length
+8. Sound: PASS: our audio kit unchanged: a tick on every dot, keycap, word, tap, toggle, chip and ring step; hits on "Password changed", the shield, the knob landing and "again"; two resolve chords; bed .5 ducked 4 dB (as watch-unlock); ELEMENT SOUND 82 of 84 (98 %)
+9. Payoff: PASS: "1 hour / then Face ID again" with the phone's timer ring and a blue tick held about 1.0 s, then the loop to frame 0
+10. Facts: PASS: Apple Support page cited in the config's sources and the caption; Sources run before the draft; npm run check runs before the push
+11. Post data: PASS: captions.json entry (tech, postOn 2026-12-07, postAt 14:00, format quickmyth, device phone, aiLabel false, concept, experiment tech-lab-test, style); 7 keywords, 5 hashtags
+12. Review file: PASS: this file, items 1-11 PASS with their evidence from the 5 Dec stills run
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0 (one set; no declared transitions)
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 61% (median step 0.7, 0 declared transitions; tech needs 55 %+)
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): PASS: ELEMENT SOUND: 82 of 84 animated elements have a cue (98%): ok
+
+References used (design/references.md): R-ref 5 Dec 2026, app ref 29 (Tech look v2: graphite set, one lit product, three zones, link arc, drawn settings panel with a pointer and toggle, struck hook word, move-only scene changes), and every tech row of design/learning-ledger.md (copied in the direction card). Patterns only: no footage, renders, copy or wallpaper of theirs; the product, panel and copy are ours. Check: a still of ours next to ref 29 would not be taken for theirs (our landscape iPhone on a stand, our passcode / shield / Face ID screens, our cool blue grade, our type).
+
+Safety (design/safety.md): 1 pass (patterns only); 2-4 pass (no politics, no mocking; Apple at its strength); 7 pass (no logo shown, the phone drawn generically by us, names as text); 9 pass (maker page); 10-11 pass (a protection feature, no bypass shown: the thief only changes a password in the setup, nothing is taught); 15 pass (an honest question, a send to a friend); 17-18 pass (dated, sourced).
+
+Scene changes (T3b): the 11 moves listed in the direction card (times on the simulated voice; the page publishes them as window.SCENE_CHANGES with the real-voice times). Fast moves carry a directional motion blur sized from their own speed; local FLICKER probe (output-qa math) on a 30 fps draft capture and a 60 fps capture: none.
+
+STORY GATE: GO: builder, 2026-12-05 in the direction card (client's go for the Mon 7 Dec tech reel via the orchestrator).
+Owner bar (design/owner-bar.md): one fix, 18.0 s, real product, the answer by 3.5 s, the hook word 188 px, every spoken line shown, loops to frame 0; voice and sound timing PENDING (draft).
+
+PREMIUM: animation 8/10 (builder: 0-3.5 s typing, takeover and the shield; 5-8.5 s the panel, two taps and the knob flight; 8.1-10.1 s pin, arc and pull; 14.4-16 s the hour ring), cleanliness 8/10, premium 7.5/10; the outside reviewer scores it next
+PREFLIGHT-ALL: PASS 3629da21 (showreel-tech-stolen-device, 14 s)
