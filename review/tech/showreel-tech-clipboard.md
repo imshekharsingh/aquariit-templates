@@ -48,3 +48,24 @@ PREMIUM: animation 8/10 (builder: every scene change a move, the copy-arc-paste 
 ## Builder, draft 2 (run 47575058519, 6 Dec): DRAFT: FAIL FLICKER only (2.13, 5.93, 8.63, 11.03, 16.30, 18.13 s; jumps 0.27-18.23 s). Real voice: last word 17.2 s of 18.4 s (1.2 s tail), PACE, LOUD -13.9, N14 -1 ms, EDGES, POP, DEAD PASS. Fixed (local 30 fps probe with the output-qa method, tile by tile): no blur on the whole world or the scaling Settings window; held shots hold still (a slow sub-pixel drift snapped sharp text a pixel at a time); pages slide 120-160 px with blur; Notes minimizes into the Dock before Settings grows (the dark window no longer sweeps over the bright note); Settings' content fades before the empty window shrinks; the Dock sits above windows; the flying line has the Notes line's type and lands exactly on it, waits hidden at its start point (a stale position gave a one-frame smear), the bubble's words leave before it lifts; the arc fades as it retracts; caption band declared (qa.subs 0.735-0.795). Local probe: FLICKER none, PREFLIGHT-ALL PASS, FLOW cuts 0, continuity 57 %.
 ## Builder, draft 1 (run 47574658706, 6 Dec): DRAFT: FAIL VOICE only: the config kept watch-unlock's "say" entry for ID, a word this voice does not have. Removed; draft 2.
 PREFLIGHT-ALL: PASS b65e55e5 (showreel-tech-clipboard, 15 s)
+
+## Critic v1 (independent reviewer, 6 Dec, render 1 = Showreel run 47579328205, 18.7 s, 1080x1920 60 fps)
+Judged on the real MP4 (reel-fetch): 0.25 s sheets at 270x480, 60 fps strip 2.45-2.70 s, 8 fps strips 5.75-7.0, 10.75-12.0, 17.4-18.7 s; actual-size 270x480 crops at 2.0, 10.75, 13.0, 17.0 s; ebur128.
+Passes:
+- (1) JUMP 2.58 s: not visible at normal speed. The 60 fps strip shows "Gate B12 · 14:05" settle from the flying bubble into the Notes line in one smooth step; no fix needed.
+- (5) Loop: last frame vs frame 0 PSNR 50.1 dB (same picture); hook, phone and mail sheet in place.
+- (6) Facts: Apple Mac User Guide (macOS 27), both pages re-read 6 Dec: System Settings > General > AirDrop & Continuity > "Allow Handoff between this Mac and your iCloud devices"; same Apple Account; Wi-Fi, Bluetooth and Handoff on; within 10 m; Command-V. Voice and screen match.
+- First second: the mail sheet moves by 0.5 s, the Copy pill by 1.25 s, the hook struck at 1.5 s, the line in Notes with the tick by 2.75 s (F1-F7 pass). Sound -14.0 LUFS. One continuous shot, no cuts; the 2.0-2.6 s flight with the camera following is the best moment.
+Misses:
+- (2) 5.9-6.9 s and 11.0-11.75 s: Settings grows out of the Dock as an EMPTY dark slab (rows appear only at 6.9 s) and, on the way back, its rows fade out at 11.0 s and an empty slab shrinks into the Dock. About 0.8 s of blank dark rectangle each time, readable in motion as a blank beat (same miss as selectall v1 on 6 Dec).
+- (3) iPhone: after the Copy tap the copied bubble is an empty green tile (1.9-5.9 s) and an empty grey tile (11.8-15.4 s); at 270x480 it reads as a blank block, not as the message that was copied.
+- (4) 13.0-14.4 s: the caveat "ON · WITHIN 10 M" is about 26 px, grey-blue monospace on navy: unreadable at 270x480 (card target f: amber #f2a65a, 36 px). Every other word reads at 270x480 (Settings rows, Notes lines, chips, captions).
+- Loop 17.95-18.15 s: the mail sheet cross-fades over the old phone lines (doubled "Gate B12 14:05" at 18.1 s) while the frame dims near black: a fade, not a move (T3b).
+
+CRITIC: NOT READY (v1): blank Settings slab on the push-in (5.9-6.9 s) and pull-out (11.0-11.75 s), the copied bubble shows no text, the 10 m caveat is unreadable, and the loop cross-fades. Jump at 2.58 s, loop match, facts, sound and first second pass.
+EXACT FIX (v1 -> render 2):
+1. 5.9-6.9 s, Settings window grow: draw its full content (title bar, "System Settings", the four rows) at full opacity from the first frame of the grow and scale the filled window; no empty dark rect at any frame. 11.0-11.75 s, the shrink: keep the "AirDrop & Continuity" page with the green tick drawn while it shrinks into the Dock; no fade of the contents before the shrink.
+2. iPhone copied bubble, 1.9-5.9 s and 11.8-15.4 s: keep its text "Gate B12 · 14:05" (white, 18 css bold, as before the copy) on the green / grey bubble; copying does not remove the text.
+3. 12.9-14.4 s caveat: "ON · WITHIN 10 M" in amber #f2a65a, bold sans, 18 css (36 px at the wide shot) or more, on a dark pill; must read at 270x480.
+4. 17.9-18.2 s loop: no cross-fade and no dim: the old phone lines slide up out, then the mail sheet slides in from below (never overlapping), the hook drops back; the frame stays lit.
+Then draft, ONE render (render 2), Output QA, re-judge.
