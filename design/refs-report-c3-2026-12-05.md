@@ -34,7 +34,7 @@ Add these to the direction card (length 17-19 s). The reviewer reads each one on
 1. **Paper, object big:** ground #ECE7DD at every frame; the object 72-82 % of the width, centre y 51-53 %, at 1.0, 6.0 and 15.0 s.
 2. **BEFORE broken:** at 1/8 scale, the BEFORE object (0.5 s) differs from the AFTER (fix done) by 18 % or more, and the red pencil mark is on the fault by 0.5 s.
 3. **Pencil fix and proof:** the fix lands as one red line wiping left to right in 0.40-0.50 s within 0.3 s of the word that names it. The line holds at x 50 % (half before, half after) for 1.0 s or more, then wipes back for the loop.
-4. **Type:** the fault word in serif italic at 200 px or more by 1.0 s, keyword-to-body 4.5 or more, and the caption at 62 px with its top edge at y 75 %.
+4. **Type:** the fault word in serif italic at 200 px or more by 1.0 s, keyword 3.6x or more against the 62 px caption (restated 5 Dec in design/learning-ledger.md C-TOP-6: 4.5x cannot be reached under the 240 px cap), and the caption at 62 px with its top edge at y 75 %.
 5. **Pace:** no stretch with nothing new over 1.2 s, and 2.5 or more things moving at once (lab).
 
 ## Reviewer questions
