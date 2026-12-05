@@ -15,14 +15,14 @@
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
-#vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
+#vp{left:0;top:0;width:540px;height:960px;overflow:hidden;background:#f4f2ed}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
 #tilt{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
-#ph{left:84px;top:306px;width:372px;height:540px;border-radius:48px;background:linear-gradient(#17181b,#0d0e10);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1.5px #2b2d31,0 36px 70px -20px rgba(0,0,0,.8)}
-#win{left:94px;top:316px;width:352px;height:520px;border-radius:38px;overflow:hidden;background:#f4f2ed}
+#ph{display:none;left:84px;top:306px;width:372px;height:540px;border-radius:48px;background:linear-gradient(#17181b,#0d0e10);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1.5px #2b2d31,0 36px 70px -20px rgba(0,0,0,.8)}
+#win{left:94px;top:316px;width:352px;height:640px;overflow:hidden;background:#f4f2ed}
 #lite{position:absolute;left:0;top:0;width:352px;height:520px;z-index:4;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(0,0,0,.05) 100%)}
-.isl{position:absolute;left:128px;top:10px;width:96px;height:26px;border-radius:13px;background:#0c0c0e;z-index:3}
-#pgc{position:absolute;left:0;top:0;width:352px;height:520px;transform-origin:0 0}
+.isl{display:none;position:absolute;left:128px;top:10px;width:96px;height:26px;border-radius:13px;background:#0c0c0e;z-index:3}
+#pgc{position:absolute;left:0;top:0;width:352px;height:640px;transform-origin:0 0}
 .nv{position:absolute;top:56px;font:600 13px/1 var(--t);color:#6b7078}
 .ttl{position:absolute;left:0;width:352px;top:54px;text-align:center;font:700 15px/1 var(--t);color:#1b1f24;letter-spacing:.01em}
 #cpn{position:absolute;left:20px;top:88px;width:312px;height:116px;border-radius:16px;background:#fbf1dc;border:2px dashed #d9b76e}
@@ -42,12 +42,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #ft{position:absolute;left:14px;top:0;font:500 23px/46px var(--m);color:#1b1f24;white-space:nowrap}
 #fph{position:absolute;left:14px;top:0;font:500 17px/46px var(--t);color:#a9a49a;white-space:nowrap}
 .ap{position:absolute;left:244px;top:240px;width:88px;height:46px;border-radius:12px;background:#24272d;font:700 15px/46px var(--t);text-align:center;color:#f4f2ed}
-#stb,#stg{position:absolute;left:22px;top:296px;font:700 17px/1 var(--t);white-space:nowrap;opacity:0}
-#stb{color:#d93a3a}#stg{color:#128a5c}
-.tl{position:absolute;left:22px;top:328px;font:600 17px/1 var(--t);color:#5b6068}
-#pr0,#pr1{position:absolute;right:22px;top:322px;font:700 24px/1 var(--t);color:#1b1f24;white-space:nowrap}
+#stb{position:absolute;left:126px;top:256px;width:100px;text-align:right;font:700 14px/14px var(--t);white-space:nowrap;opacity:0;color:#d93a3a}
+#stg{position:absolute;left:244px;top:240px;width:88px;height:46px;border-radius:12px;background:#1f9a6a;font:700 15px/46px var(--t);text-align:center;color:#fff;white-space:nowrap;opacity:0}
+.tl{position:absolute;left:22px;top:408px;font:600 17px/1 var(--t);color:#5b6068}
+#pr0,#pr1{position:absolute;right:22px;top:402px;font:700 24px/1 var(--t);color:#1b1f24;white-space:nowrap}
 #pr1{color:#128a5c;opacity:0}
-#stk{position:absolute;right:20px;top:334px;height:2px;width:0;background:#1b1f24}
+#stk{position:absolute;right:20px;top:414px;height:2px;width:0;background:#1b1f24}
 .bt{position:absolute;left:20px;top:458px;width:312px;height:44px;border-radius:22px;background:#24272d;font:700 16px/44px var(--t);text-align:center;color:#f4f2ed}
 #chip{position:absolute;left:0;top:0;padding:4px 9px;border-radius:7px;background:rgba(56,170,240,.92);color:#fff;font:500 20px/1.2 var(--m);white-space:nowrap;z-index:6;opacity:0;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 #fg{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,255,255,.85),0 5px 14px rgba(0,0,0,.35);z-index:7;opacity:0}
@@ -56,10 +56,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #cap span{display:inline-block;margin-right:.24em}
 .km-caret{display:inline-block;width:3px;height:24px;margin-left:2px;vertical-align:-5px;background:var(--acc)}
 #fe{left:0;top:0}
-.it{position:absolute;left:20px;top:364px;width:312px;height:70px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #e4dfd5}
+.it{position:absolute;left:20px;top:444px;width:312px;height:70px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #e4dfd5}
 .it i{position:absolute;left:12px;top:11px;width:48px;height:48px;border-radius:10px;background:linear-gradient(150deg,#b9c9b4,#8fa58a)}
 .it b{position:absolute;left:72px;top:18px;width:150px;height:12px;border-radius:6px;background:#dcd6ca}.it span{position:absolute;left:72px;top:40px;width:96px;height:10px;border-radius:5px;background:#e8e3d9}
-#plate{left:24px;top:560px;padding:12px 14px 14px 12px;border-radius:18px;background:rgba(10,9,8,.94);box-shadow:0 14px 30px -10px rgba(0,0,0,.6);z-index:8;white-space:nowrap}
+#plate{left:24px;top:560px;padding:12px 14px 14px 12px;border-radius:18px;background:#0a0908;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);z-index:8;white-space:nowrap}
 #ptag{font:500 13px/1 var(--m);letter-spacing:.1em;color:#a3a6ad;height:15px}
 #ptag r{color:var(--red)}#ptag b{font-weight:500;color:var(--acc)}
 #pwb{position:relative;height:92px}
@@ -77,8 +77,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 </style>
 </head>
 <body>
-<div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free"><div id="tilt" class="a" data-fit="free"><div id="ph" class="a"></div>
-  <div id="win" class="a" data-subject>
+<div id="vp" class="a" data-fit="free" data-subject><div id="world" class="a" data-fit="free"><div id="tilt" class="a" data-fit="free"><div id="ph" class="a"></div>
+  <div id="win" class="a">
     <div class="isl"></div>
     <div id="pgc">
       <div class="nv" style="left:30px">&#8249; Bag</div><div class="ttl">Checkout</div><div class="nv" style="right:30px">2 of 3</div>
@@ -88,15 +88,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       <div id="bub">Copy<i>Look Up</i></div>
       
       <div id="fld"><div id="fph">Paste your code</div><div id="ft"></div></div><div class="ap">Apply</div>
-      <div id="stb">&#10005;&nbsp; Code not valid</div><div id="stg">&#10003;&nbsp; 20% off applied</div>
+      <div id="stb">&#10005;&nbsp;Not valid</div><div id="stg">Applied &#10003;</div>
       <div class="tl">Total</div><div id="pr0">$48.00</div><div id="pr1">$38.40</div><div id="stk"></div>
-      <div class="it"><i></i><b></b><span></span></div>
+      <div class="it"><i></i><b></b><span></span></div><div class="it" style="top:526px"><i style="background:linear-gradient(150deg,#d8c3a5,#b89a74)"></i><b></b><span></span></div>
       <div id="chip"></div>
     </div>
     <div class="rp" id="rp0"></div><div class="rp" id="rp1"></div>
     <svg id="hold" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" style="fill:none;stroke:rgba(255,255,255,.55);stroke-width:4"/><circle id="hc" cx="27" cy="27" r="22" style="fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round" transform="rotate(-90 27 27)" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg>
     <div id="fg"></div>
-    <div id="lite"></div>
+    
   </div>
 </div></div></div>
 <div id="card" class="a" data-fit="free"><div id="cin"><div id="cbar"><span style="left:18px"></span><span style="left:33px"></span><span style="left:48px"></span><b>styles.css</b></div><div id="cd"></div></div></div>
@@ -658,7 +658,7 @@ var KM = (function(){
   var CX = 22, FX = 34, FY = 263;   // the code box x in page px (coupon 20 + border 2); the field text start and middle
   function kf(list, t){ if (t <= list[0][0]) return list[0].slice(1); for (var i = 0; i < list.length - 1; i++) if (t < list[i + 1][0]) { var a = list[i], b = list[i + 1], k = EASE(P(t, a[0], b[0])); return a.slice(1).map(function(v, j){ return mix(v, b[j + 1], k); }); } return list[list.length - 1].slice(1); }
   // the camera: [t, scale, page x, page y, screen x, screen y]: that page point sits at that screen point (the phone fills the frame at 1.45)
-  var HOME = [1.3, 176, 205, 270, 400];
+  var HOME = [1.38, 188, 215, 270, 400];
   function cam(t){ var c = kf(CK, t); return { s: c[0], tx: c[3] - (94 + c[1]) * c[0], ty: c[4] - (316 + c[2]) * c[0] }; }
   function anchors(words){
     geo();
@@ -673,10 +673,10 @@ var KM = (function(){
     A.p0 = Math.max(A.pay + .1, A.cardOut + .5); A.p2 = A.p0 + 2.0; A.p3 = A.p2 + 1.4; A.loop = DUR - .55;
     var W = function(i){ return CX + gc(i); };
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    CK = [[0].concat(HOME), [A.mac - .05, 1.34, 176, 205, 270, 400],
-      [A.mac + .45, 1.5, W(0), 148, 166, 390], [A.hops[0] || A.mac + .8, 1.5, W(0), 148, 166, 390], [(A.hops[0] || A.mac + .8) + .45, 1.5, W(2), 148, 258, 390],
-      [(A.hops[1] || A.mac + 1.45), 1.5, W(2), 148, 258, 390], [(A.hops[1] || A.mac + 1.45) + .45, 1.5, W(4), 148, 338, 390], [A.dash - .05, 1.5, W(4), 148, 338, 390], [A.dash + .45, 1.44, 176, 148, 268, 380],
-      [A.fix - .4, 1.46, 176, 148, 268, 380], [A.fix + .1, 1.25, 176, 146, 270, 332], [A.cardOut + .2, 1.25, 176, 146, 270, 332], [A.cardOut + .65].concat(HOME),
+    CK = [[0].concat(HOME), [A.mac - .05, 1.42, 180, 215, 270, 400],
+      [A.mac + .45, 2.2, W(0), 148, 200, 400], [A.hops[0] || A.mac + .8, 2.2, W(0), 148, 200, 400], [(A.hops[0] || A.mac + .8) + .45, 2.2, W(2), 148, 200, 400],
+      [(A.hops[1] || A.mac + 1.45), 2.2, W(2), 148, 200, 400], [(A.hops[1] || A.mac + 1.45) + .45, 2.2, W(4), 148, 200, 400], [A.dash - .05, 2.2, W(4), 148, 200, 400], [A.dash + .45, 1.68, 168, 148, 258, 400],
+      [A.fix - .4, 1.7, 168, 148, 258, 400], [A.fix + .1, 1.25, 176, 146, 270, 332], [A.cardOut + .2, 1.25, 176, 146, 270, 332], [A.cardOut + .65].concat(HOME),
       [A.p0 + 1.0].concat(HOME), [A.p0 + 1.4, 1.35, 186, 210, 262, 400], [A.loop].concat([1.37, 186, 210, 262, 400]), [A.loop + .45].concat(HOME), [DUR].concat(HOME)];
     [[A.mac, .45], [A.hops[0], .45], [A.hops[1], .45], [A.dash - .05, .5], [A.fix - .4, .5], [A.cardOut + .2, .45], [A.loop, .45]].forEach(function(m){ if (m[0] != null) KM.transition('matchMove', m[0], m[1], false); });   // the camera moves through the page, each one declared (it follows the object)
     T.card = KM.transition('morph', A.fix - .15, .45);
@@ -707,9 +707,9 @@ var KM = (function(){
     KS = KS.concat(sel(A.p2 + .3, 0, 4, 4)); KS.push([A.p2 + .9, gl(0) - 3, gr(4) + 3, 1], [A.p2 + 1.05, gl(0) - 3, gr(4) + 3, 0]); KS = KS.concat(sel(A.p3 + .3, 0, 4, 0)); KS.push([A.loop, gl(0) - 3, gr(4) + 3, 1], [A.loop + .25, gl(0) - 3, gr(4) + 3, 0], [DUR, gc(2) - 4, gc(2) + 4, 0]);
     window.COVER = +(TT[2] + .85).toFixed(2); window.ANCHORS = A;   // the beat times, read by the stills sheet's transition strips
     // the word plate: [t, words, tag, where it rides] (low = on the page under the field, top = above the code in the close-up, card = under the code card)
-    WORDS = [[0, 'TRY <r>1</r>', '01 / 04 · THE <r>BUG</r>', 'low'], [TT[1] + .3, 'TRY <r>2</r>', '01 / 04 · THE <r>BUG</r>', 'low'], [TT[2] + .3, 'TRY <r>3</r>', '01 / 04 · THE <r>BUG</r>', 'low'],
-      [A.mac + .3, '<r>1</r> WORD', '02 / 04 · THE CAUSE', 'top'], [A.dash, '<r>3</r> WORDS', '02 / 04 · THE CAUSE', 'top'],
-      [A.fix, '<b>ALL</b>', '03 / 04 · THE <b>FIX</b>', 'top'], [A.p0 + .3, '<b>1</b> TRY', '04 / 04 · <b>FIXED</b>', 'low'], [A.loop, 'TRY <r>1</r>', '01 / 04 · THE <r>BUG</r>', 'low']];
+    WORDS = [[0, 'TRY <r>1</r>', '01 / 04 · THE <r>BUG</r>', 'field'], [TT[1] + .3, 'TRY <r>2</r>', '01 / 04 · THE <r>BUG</r>', 'field'], [TT[2] + .3, 'TRY <r>3</r>', '01 / 04 · THE <r>BUG</r>', 'field'],
+      [A.mac + .3, '<r>1</r> WORD', '02 / 04 · THE CAUSE', 'word'], [A.dash, '<r>3</r> WORDS', '02 / 04 · THE CAUSE', 'code'],
+      [A.fix, '<b>ALL</b>', '03 / 04 · THE <b>FIX</b>', 'code'], [A.p0 + .3, '<b>1</b> TRY', '04 / 04 · <b>FIXED</b>', 'field'], [A.loop, 'TRY <r>1</r>', '01 / 04 · THE <r>BUG</r>', 'field']];
     WORDS.forEach(function(w, i){ if (i && i < WORDS.length - 1) { KM.cue({ t: w[0], k: 'hit', g: .28, p: -1 + i * .2 }); KM.cue({ t: w[0], k: 'tick', g: .17, p: 15 + i % 4 }); } });
     // ---- sound: the long press (a soft touch), the selection (a high tick), the Copy tap (a blip), each flight (a swish), the paste (a pop), the fail (a low hit), the fix (a resolve) ----
     PRESS.forEach(function(p){ KM.tap(p[0], 270); });
@@ -743,7 +743,7 @@ var KM = (function(){
     KM.lights(t, c);
     // ---- focus: everything but the coupon dims to 22% in the close-up and while the code card is up ----
     var foc = Math.max(E.inOut3(P(t, A.mac, A.mac + .4)) * (1 - E.inOut3(P(t, A.cardOut + .2, A.cardOut + .6))), 0);
-    var topk = 0; WORDS.forEach(function(w, j){ if (j && w[3] !== WORDS[j - 1][3]) topk = w[3] === 'top' ? Math.max(topk, E.inOut3(P(t, w[0] - .3, w[0]))) : topk * (1 - E.inOut3(P(t, w[0] + .3, w[0] + .6))); });   // the nav under the plate stays dimmed while the plate rides above the code
+    var topk = 0; WORDS.forEach(function(w, j){ if (j && w[3] !== WORDS[j - 1][3]) topk = w[3] !== 'field' ? Math.max(topk, E.inOut3(P(t, w[0] - .3, w[0]))) : topk * (1 - E.inOut3(P(t, w[0] + .3, w[0] + .6))); });   // the nav under the plate stays dimmed while the plate rides above the code
     DIM.forEach(function(el){ var nv = /nv|ttl/.test(el.className); el.style.opacity = (1 - .78 * (nv ? Math.max(foc, topk) : foc)).toFixed(3); });
     // ---- the code: the dashes light red and the three words slide apart on "dash"; a returning word blinks red as it lands; the box takes the mint edge when the card shrinks back into it ----
     var sp = E.out3(P(t, A.dash + .05, A.dash + .45)) * (1 - E.inOut3(P(t, A.fix - .5, A.fix - .1))), dp = P(t, A.dash - .05, A.dash + .1) * (1 - P(t, A.fix - .5, A.fix - .2));
@@ -773,7 +773,8 @@ var KM = (function(){
     var ft = '', fo = 0; FLY.forEach(function(f){ if (f.land === 'field' && t >= f.b) { ft = f.txt; fo = P(t, f.b, f.b + .12); } if (f.land === 'code' && t >= f.a - .04 && f.txt === ft) fo = Math.min(fo, 1 - P(t, f.a - .04, f.a + .06)); });
     fo *= 1 - P(t, A.loop, A.loop + .3);
     if ($('ft').__t !== ft) { $('ft').textContent = ft; $('ft').__t = ft; } $('ft').style.opacity = fo.toFixed(3); $('ft').style.visibility = fo > .005 ? 'visible' : 'hidden';
-    var fpo = 1 - cl(fo * 1.5); FLY.forEach(function(f){ if (f.land === 'code' && t >= f.a - .05) fpo = Math.min(fpo, P(t, f.b - .02, f.b + .14) * 1 + (t > f.b + .14 ? 1 : 0)); }); if (ch && ch.land === 'field') fpo = Math.min(fpo, 1 - P(t, ch.b - .3, ch.b - .1)); $('fph').style.opacity = fpo.toFixed(3); $('fph').style.visibility = fpo > .005 ? 'visible' : 'hidden';
+    // the placeholder hides while 'Not valid' shows
+    var red0 = t >= TT[0] + .8 ? P(t, TT[0] + .8, TT[0] + .95) * (1 - P(t, A.fix - .4, A.fix - .1)) : 0, fpo = (1 - cl(fo * 1.5)) * (1 - cl(red0 * 3)); FLY.forEach(function(f){ if (f.land === 'code' && t >= f.a - .05) fpo = Math.min(fpo, P(t, f.b - .02, f.b + .14) * 1 + (t > f.b + .14 ? 1 : 0)); }); if (ch && ch.land === 'field') fpo = Math.min(fpo, 1 - P(t, ch.b - .3, ch.b - .1)); $('fph').style.opacity = fpo.toFixed(3); $('fph').style.visibility = fpo > .005 ? 'visible' : 'hidden';
     $('ft').style.color = t >= A.p0 + .75 ? '#1b1f24' : '#c33';
     var fails = TT.map(function(x){ return x + .8; }), lf = -9; fails.forEach(function(x){ if (t >= x) lf = x; });
     var shk = t - lf < .45 ? 7 * Math.sin((t - lf) * 44) * Math.exp(-(t - lf) * 7) : 0;
@@ -781,7 +782,7 @@ var KM = (function(){
     var red = t >= fails[0] ? P(t, fails[0], fails[0] + .15) * (1 - P(t, A.fix - .4, A.fix - .1)) : 0;
     $('fld').style.boxShadow = 'inset 0 0 0 ' + (1.5 + .8 * red).toFixed(2) + 'px ' + (red > .5 ? '#d93a3a' : t >= A.p0 + .75 && t < A.loop + .2 ? '#28aa78' : '#cfc9bd');
     $('stb').style.opacity = red.toFixed(3); $('stb').style.transform = 'translateY(' + ((1 - E.out3(P(t, lf, lf + .2))) * -4).toFixed(2) + 'px)';
-    var gk = P(t, A.p0 + .8, A.p0 + .95) * (1 - P(t, A.loop, A.loop + .3)); $('stg').style.opacity = gk.toFixed(3); $('stg').style.transform = 'translateY(' + ((1 - E.out3(gk)) * 6).toFixed(2) + 'px)';
+    var gk = P(t, A.p0 + .8, A.p0 + .95) * (1 - P(t, A.loop, A.loop + .3)); $('stg').style.opacity = gk.toFixed(3); $('stg').style.transform = 'scale(' + mix(.92, 1, E.out3(gk)).toFixed(3) + ')';
     var pk = E.out3(P(t, A.p0 + .95, A.p0 + 1.3)) * (1 - E.inOut3(P(t, A.loop, A.loop + .4))), sk = E.out3(P(t, A.p0 + .9, A.p0 + 1.1)) * (1 - E.inOut3(P(t, A.loop, A.loop + .3)));
     $('pr0').style.transform = 'translateX(' + (-92 * pk).toFixed(2) + 'px) scale(' + mix(1, .78, pk).toFixed(3) + ')'; $('pr0').style.color = 'rgb(' + Math.round(mix(27, 140, pk)) + ',' + Math.round(mix(31, 140, pk)) + ',' + Math.round(mix(36, 145, pk)) + ')';
     $('stk').style.right = (22 + 92 * pk + 6).toFixed(2) + 'px'; $('stk').style.width = (56 * sk).toFixed(2) + 'px';
@@ -808,13 +809,14 @@ var KM = (function(){
     [].forEach.call($('cd').querySelectorAll('b'), function(b){ KM.sweep(b, t, A.typed + .05, .4, 'var(--soft)'); });
     // ---- the word plate: rides with the action (under the field on the page, above the code in the close-up, under the code card) ----
     var wi = 0; for (i = 0; i < WORDS.length; i++) if (t >= WORDS[i][0]) wi = i;
-    var w = WORDS[wi], wp = wi ? WORDS[wi - 1] : null, pl = $('plate'), pw = pl.offsetWidth, ph = pl.offsetHeight;
-    var place = function(mode){ var p; if (mode === 'top') { var a = scr(CX + 4, 84); p = [a[0], a[1] - ph - 14]; } else if (mode === 'card') p = [CARD.x, CARD.y + CARD.h + 12]; else { var b = scr(20, 356); p = [b[0], b[1]]; }
+    var w = WORDS[wi], wp = wi ? WORDS[wi - 1] : null, pl = $('plate');
+    if (plKey !== w[1] + w[2]) { $('pw').innerHTML = w[1]; $('ptag').innerHTML = w[2]; plKey = w[1] + w[2]; }
+    var pw = pl.offsetWidth, ph = pl.offsetHeight;   // measured after the words change
+    var place = function(mode){ var p; if (mode === 'word' || mode === 'code') { var a = scr(mode === 'word' ? CX + (S[0] + S[1]) / 2 : 176, 98); p = [a[0] - pw / 2, a[1] - ph - 10]; } else { var b = scr(20, 292); p = [b[0], b[1]]; }   // TRY n under the field that failed; 1 WORD on the selected word; 3 WORDS and ALL on the code
       return [cl(p[0], 22, 478 - pw), cl(p[1], 120, 724 - ph)]; };
     var mk = wi && wp[3] !== w[3] ? E.inOut3(P(t, w[0], w[0] + .45)) : 1, pa = place(w[3]), pb = wp ? place(wp[3]) : pa;
-    pl.style.left = mix(pb[0], pa[0], mk).toFixed(2) + 'px'; pl.style.top = mix(pb[1], pa[1], mk).toFixed(2) + 'px'; pl.style.opacity = (1 - Math.sin(Math.PI * mk)).toFixed(3);   // a plate that changes place dips out mid-way so it never crosses the page's own text
+    pl.style.left = mix(pb[0], pa[0], mk).toFixed(2) + 'px'; pl.style.top = mix(pb[1], pa[1], mk).toFixed(2) + 'px'; pl.style.opacity = cl(1 - 3 * Math.sin(Math.PI * mk)).toFixed(3);   // a plate that changes place dips out mid-way so it never crosses the page's own text
     var k2 = wi ? E.out3(P(t, w[0], w[0] + .14)) : 1; if (wi === WORDS.length - 1) k2 = E.out3(P(t, w[0], w[0] + .3));
-    if (plKey !== w[1] + w[2]) { $('pw').innerHTML = w[1]; $('ptag').innerHTML = w[2]; plKey = w[1] + w[2]; }
     if (plKey2 !== (wp ? wp[1] : '')) { $('pw2').innerHTML = wp ? wp[1] : ''; plKey2 = wp ? wp[1] : ''; }
     $('pw').style.opacity = cl(1.6 * k2 - .6).toFixed(3); $('pw').style.transform = 'translateY(' + ((1 - k2) * 10).toFixed(1) + 'px)';
     $('pw2').style.opacity = (wp ? cl(1 - 1.6 * k2) : 0).toFixed(3); $('pw2').style.transform = 'translateY(' + (-k2 * 8).toFixed(1) + 'px)';
