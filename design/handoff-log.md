@@ -2074,3 +2074,6 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/tech-watch-unlock-render · Tech showreel-tech-watch-unlock: ONE render, Output QA PASS
 - Done: Showreel run 47505201867 (main 3b95b701), 15.50 s, OUTPUT QA PASS: -13.9 LUFS, FLICKER none, ENDING 1.4 s; N7 0.53 s (WARN), N14 -2 ms, LAB still gap 1.1 s, N4 182 px 4.1x. captions.json on main: tech, not hidden, postOn 2026-12-05 20:30 (kept: reviewer can clear it before 20:00 IST; else move to 6 Dec).
 - Left: reviewer on the MP4 (CRITIC line); LOOK contrast WARN 0.103 vs gold 0.172 (graphite ground, Tech look v2) for the reviewer to judge.
+## 2026-12-05 · claude/review-tech-watch-unlock · Reviewer: showreel-tech-watch-unlock v1 NOT READY (cap $4, about $2)
+- Done: judged the served MP4 (Showreel run 47505201867) against card targets a-l: zones, ground (sat 12 %), 0 cuts, voice 82.6 % ending 1.4 s, loop 0.14 diff all pass; unlock tick at 3.2 s (card 2.95, accepted). NOT READY on clipped panel text: "Alex's Watc" under the toggle 6.8-9.3 s, "Touch ID & Password" touching the pane, amber caveat 34 px. EXACT FIX (3 CSS lines) in review/tech/showreel-tech-watch-unlock.md. N7 0.53 s, LOOK contrast 0.103 and N5 judged acceptable under L2.
+- Left: builder applies the fix, one draft, render 2, Output QA, reviewer re-checks 7.2, 9.1, 11.4 s; post today if clear before 21:00 IST (captions.json postAt 20:30).
