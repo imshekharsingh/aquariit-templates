@@ -2134,3 +2134,6 @@ Format (at most 6 lines):
 - Spend so far about $11 (session record). Left: Draft until PASS, ONE render, Output QA.
 ## 2026-12-05 · claude/c3-stretched-photo-render · Turns Out showreel-c3-stretched-photo: draft 3 PASS, render dispatched
 - Done: Draft run 47527031288 on main 54d0bda: DRAFT: PASS a8299f6d (17.4 s, ending 1.1 s, pace 2.88 w/s; WARN N14 +7.1 dB, FLICKER 6.77 s / 10.0 s, N4 2.0x). draft.md written from the run log (artifact host blocked in the session). Next: ONE Showreel render, Output QA.
+## 2026-12-05 · claude/tech-stolen-device-sources · Tech showreel-tech-stolen-device: facts read (Sources run 47528005119)
+- Done: Apple Support "About Stolen Device Protection for iPhone" (published 1 Dec 2026) confirms every spoken line (the passcode-thief case, Face ID with no passcode fallback, the hour's Security Delay for the Apple Account password, Settings > Face ID & Passcode > Stolen Device Protection, home and work as familiar locations). The page says it "might be turned on by default", so the post text now says "Check it's on". Quotes in the review file; PREFLIGHT-ALL PASS 9ad63890.
+- Left: Draft on the real voice, ONE render, Output QA.
