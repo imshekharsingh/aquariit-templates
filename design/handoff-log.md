@@ -2156,3 +2156,6 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/tech-stolen-device-d4 · Tech showreel-tech-stolen-device: draft 3 fix (FLICKER 13.83 s)
 - Draft 3 (run 47532492479): only FLICKER 13.83 s: the settle curve's overshoot drove the Face ID glyph's scale below 0 for a frame. Fixed with sine curves. PREFLIGHT-ALL PASS a4e13ddd. Left: draft 4, draft.md, ONE render.
 - Lesson: never put a settle (overshoot) curve on a scale that goes to 0: it crosses zero and mirrors the element for a frame.
+## 2026-12-05 · claude/ledger-c3-fixes · Ledger: three Turns Out rows restated (reviewer's rule conflicts on stretched-photo v1)
+- Done: C-TOP-6 keyword 3.6x+ against the 62 px caption, read on frames (4.5x cannot be reached under C4's 240 px cap; lab ratio reported only); C-TOP-7 hook band y 15-32 %; C-TT-10 breaths 0.4-0.6 s (Draft PACE floor). refs-report-c3 target 4 points at the ledger.
+- Left: the builder applies the reviewer's 10 exact fixes, draft, render 2; the reviewer re-judges (no 3rd-render yes needed this time, client 5 Dec).
