@@ -21,6 +21,7 @@
 .poster .tb{position:absolute;top:0;width:53px;height:57px;border-left:1.5px dashed rgba(29,26,22,.35);transform-origin:50% 0;background:#FFFDF8}
 .poster .tb:first-child{border-left:0}
 .poster .tb b{position:absolute;left:0;right:0;top:4px;bottom:4px;display:flex;align-items:center;justify-content:center;font:600 12px/1 var(--sans);color:#2c2820;letter-spacing:.06em;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
+.poster .rl{position:absolute;left:24px;right:24px;top:312px;height:0;border-top:3px dotted rgba(29,26,22,.45)}
 .poster .cut{position:absolute;left:0;right:0;top:334px;height:0;border-top:1.5px dashed rgba(29,26,22,.35)}
 #pA{z-index:3}#pB{z-index:4}
 #hook .tick{position:absolute;top:26px;width:56px;height:46px;overflow:visible}
@@ -66,7 +67,7 @@
     var vb = after ? '0 45 400 200' : '0 0 400 400';
     $(id).innerHTML = '<div class="tt">LOST CAT</div>' + (after ? '<div class="gh"><svg viewBox="0 0 400 400">' + cat('g') + '</svg></div>' : '') +
       '<div class="ph"><div class="hx"></div><svg viewBox="' + vb + '" preserveAspectRatio="none">' + cat(id) + '</svg></div>' +
-      '<div class="nm">MISO</div><div class="cut"></div><div class="tabs">' + tabs + '</div>'; }
+      '<div class="nm">MISO</div><div class="rl"></div><div class="cut"></div><div class="tabs">' + tabs + '</div>'; }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(5); KM.reset(DUR);

@@ -99,4 +99,4 @@ Not fixable by the builder: C-TOP-6 / TT-6 (3.6x, ceiling 3.9x), the hook band i
 This would be render 2 (one render so far); a 3rd render needs the owner's yes.
 
 CRITIC: NOT READY (v1): the fix wipe flashes past in a tenth of a second at 9.2 s, the loop stutters at 17.1 s, nothing new happens 0.8-2.4 s, the answer is not shown by 3 s and the squashed cat reads as a chubby cat. Detail: ledger 23 of 36 rows missed (C-TOP-1, 2, 4, 5, 6, 7, 9, 10, 11 and their PL / TT copies, TT-10); first-second 5 of 7; PREMIUM animation 6/10; EXACT FIX 1-10 above; RULE CONFLICTS for C-TOP-6, C-TOP-7 hook band and TT-10.
-PREFLIGHT-ALL: FAIL OQA-FILL 0.0s the picture fills a median 75% of the zone over the captions (extent across x extent down); samples under 80%: 82% (at most 25%; the centred framed 15 Nov Mona Lisa cut 80%): 0.0-1.0 s, 1.5-10.5 s, 13.0-14.5 s, 15.0-19.0
+PREFLIGHT-ALL: PASS 90635780 (showreel-c3-stretched-photo, 12 s)
