@@ -82,3 +82,11 @@ PREMIUM (reviewer): animation 8/10 (dense honest hook, unlock by 3.2 s, the lid 
 ENHANCE: show the unlocked desktop tick at 2.9 s (pull the unlock 0.3 s earlier) so the answer lands inside the first 3 s on the next tech reel's first unlock.
 Cost: about $2 of the $4 cap.
 PREFLIGHT-ALL: PASS 1ee1e11f (showreel-tech-watch-unlock, 12 s)
+
+## Reviewer re-check v2 (Showreel run 47508692656, 5 Dec 16:20 IST): served MP4 (reel-fetch), 15.50 s, differs from v1; the HTML diff since v1 is exactly the three fixes
+1. 7.2, 8.6, 9.1 s: "Alex's Watch" whole, with clear space before the toggle; the cursor clicks the toggle centre: FIXED.
+2. 7.2, 9.1 s: "Touch ID & Password" ends well inside the sidebar edge: FIXED.
+3. 11.4 s: caveat 18 css = 36 px, reads at 390 px: FIXED. The Bluetooth rune is still only about 8 px wide (a speck at phone size); the voice, the caption and the panel's Bluetooth toggle carry it, so it is a note for the next reel, not a fix.
+Regressions: none. The contact sheet (0.25 s) matches v1 frame for frame; saturation max 13.1 %, lower 25 % ground only, loop difference 0.14 of 255, -14.0 LUFS. N7 now 0.47 s (Output QA).
+CRITIC: READY (v2)
+Cost: about $3 of the $4 cap in total (v1 review + this re-check).
