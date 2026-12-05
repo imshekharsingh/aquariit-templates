@@ -16,7 +16,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 10. Facts: PASS: MDN img and devicePixelRatio, read 5 Dec 2026, cited in the config and the caption
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-05, postAt 14:00, concept, cover, experiment, style with payoff tip and lengthS); 7 keywords, 5 hashtags, two sources
 12. Review file: PASS: items 1 to 11 read PASS
-13. After the render: PENDING
+13. After the render: PASS: Showreel run 47484980674 (main 4ac4248), 13.20 s, 60 fps; OUTPUT QA: PASS (BULK VIBRANCY SPREAD DEMO waived by the owner chat; WARN FOCUS, LOOK, FLICKER: one-frame jumps 2.95, 7.32, 9.87-10.07 s are the template shared slide starting on its out curve, as 59-label); SOUND GATE -13.9 LUFS, true peak -2.8 dBTP; OWNERCHECK N7 0.33 s, N14 +0 ms, N5 PASS; LAB keyword 198 px (5.5x). Builder measures on the MP4: captions top 75.4% (y 1448 of 1920), 48+ px clear of the phone; code card x 552-1031 (right edge 95.5%), gap to the phone 3.5%; voice 0.5-11.7 s = 84.8% of 13.2 s, tail 1.5 s; frame 0 vs last frame mean difference 0.42 of 255. Reviewer next.
 14. Cuts: PASS: FLOW: cuts 0 (declared: the two morphs of the shared slide)
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 50% (web: 35% or more)
