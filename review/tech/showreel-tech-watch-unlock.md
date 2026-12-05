@@ -19,9 +19,9 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (one set; no declared transitions)
 15. Dead runs: PASS: FLOW: dead runs none
-16. Continuity: PASS: FLOW: continuity 58% (median step 0.6, 0 declared transitions; tech needs 55 %+)
+16. Continuity: PASS: FLOW: continuity 57% (median step 0.6, 0 declared transitions; tech needs 55 %+)
 17. Strobes: PASS: FLOW: strobes 0
-18. Element sound (web): PASS: ELEMENT SOUND: 105 of 105 animated elements have a cue (100%): ok
+18. Element sound (web): PASS: ELEMENT SOUND: 104 of 104 animated elements have a cue (100%): ok
 
 References used (design/references.md): R-ref 5 Dec 2026, app ref 29 (Tech look v2: graphite set, one lit product, three zones, link arc, drawn settings panel with cursor and toggle, struck hook word). Patterns only: no footage, renders, copy or wallpaper of theirs; the product, panel and copy are ours. Check: a still of ours next to ref 29 would not be taken for theirs (our laptop lock-screen scene, our panel rows, our type).
 
@@ -34,4 +34,7 @@ PREMIUM: animation 7.5/10 (builder: 0-3 s typing, shake, watch, arc and unlock; 
 
 ## Builder, draft 1 (run 47500581150, 5 Dec): DRAFT: FAIL 5bcbfd3d
 FLICKER at 4.63, 5.30, 6.27, 9.27 s (+ more): the panel's 520 px slide, the lid's perspective close and settle bounce, the fast keycaps; ENDING tail 2.0 s. Fixed: the panel slides 140 px with a fade (exit 40 px), the lid squashes from the hinge on a sine ease over 0.7 s each way with a short closed hold, keycaps rise 70 px in 0.75 s, the hook swap gap at the loop; voice at 1.3 s, 15.5 s. Local 30 fps A-B-A probe: none. N14 -10 ms, PACE, LOUD -14.0, POP, DEAD, VARIETY passed; WARN N7 0.53 s, N5, N4 67 %.
-PREFLIGHT-ALL: PASS 81358721 (showreel-tech-watch-unlock, 14 s)
+PREFLIGHT-ALL: PASS 96f2db3c (showreel-tech-watch-unlock, 15 s)
+
+## Builder, draft 2 (run 47501601462, 5 Dec): DRAFT: FAIL 81358721
+ENDING PASS (last word 14.1 s of 15.5 s, tail 1.4 s), N14 -10 ms, LOUD -14.0, PACE, POP, DEAD PASS; FLICKER 5.60 s (the cursor crossing the pane at about 140 px a frame) and 6.57 s (the step title swapped and dimmed in one frame). Fixed: the cursor enters 150 px from the row and travels on a sine ease, no hover highlight, the step title dips and returns around the swap and the disc grows over 0.08 s. Local 30 fps probe: none. WARN N7 0.67 s, N4 33 %, N5 (report).
