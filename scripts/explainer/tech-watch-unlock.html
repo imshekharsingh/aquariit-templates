@@ -713,7 +713,7 @@ var KM = (function(){
   // System Settings > Touch ID & Password > Apple Watch > the option next to your watch; same Apple Account on both; Wi-Fi and Bluetooth on;
   // a passcode on the watch; "press any key on the keyboard or lift the lid on a laptop. Your Mac automatically unlocks."
   var TEXT = "Still typing your Mac password? Your Apple Watch can unlock it. Open System Settings, Touch ID and Password, and switch on your watch. Same Apple Account on both, Wi-Fi and Bluetooth on. Then just lift the lid.", DUR = 15.5;
-  var GRN = '#5fe36a', AMB = '#f2a65a', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ return k * k * k; }, TAU = Math.PI * 2;
+  var GRN = '#5fe36a', AMB = '#f2a65a', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, TAU = Math.PI * 2;
   var V, PH, A = {}, DOTS = [], WORDS1 = [], WORDS2 = [], LEN = 0, AP = $('ap');
   var SELY = [8, 128], TOG = { x: 403, y: 125 }, ROW = { x: 150, y: 174 }, C0 = { x: 296, y: 214 };   // panel px: the sidebar rows (Wi-Fi, Touch ID & Password), the toggle, where the cursor enters
   var DUST = []; (function(){ var s = 11; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; for (var i = 0; i < 16; i++) DUST.push({ x: 168 + r() * 290, y: 236 + r() * 200, a: .1 + r() * .22, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .8 }); })();
@@ -784,7 +784,7 @@ var KM = (function(){
     var lk = LOCK(t); $('lock').style.opacity = lk.toFixed(3); $('desk').style.opacity = (1 - lk).toFixed(3);
     $('lock').style.transform = 'translateY(' + (-22 * (1 - lk)).toFixed(2) + 'px) scale(' + mix(1.06, 1, lk).toFixed(4) + ')'; $('desk').style.transform = 'scale(' + mix(1, 1.1, lk).toFixed(4) + ')';
     var cci = EASE(P(t, A.same + .3, A.same + .65)), cco = EIN(P(t, A.lc0 - .3, A.lc0)); $('cc').style.opacity = (cci * (1 - cco)).toFixed(3); $('cc').style.transform = 'translateX(' + (40 * (1 - cci)).toFixed(2) + 'px)';
-    [['cw', A.cav], ['cb', A.bt]].forEach(function(q){ var g = E.settle(P(t, q[1] + .05, q[1] + .3), 1.2); $(q[0]).style.background = g > .5 ? GRN : '#4a4d52'; $(q[0]).firstChild.style.left = mix(2, 12, g).toFixed(2) + 'px'; });
+    [['cw', A.cav], ['cb', A.bt]].forEach(function(q){ var g = E.settle(P(t, q[1] + .05, q[1] + .3), 1.2); $(q[0]).style.background = KM.mixCol ? KM.mixCol('#4a4d52', GRN, cl(g)) : (g > .5 ? GRN : '#4a4d52'); $(q[0]).firstChild.style.left = mix(2, 12, g).toFixed(2) + 'px'; });
     var nt = EASE(P(t, A.unl2 + .55, A.unl2 + .9)) * (1 - EIN(P(t, A.loop - .3, A.loop))); $('note').style.opacity = nt.toFixed(3); $('note').style.transform = 'translateX(' + (30 * (1 - EASE(P(t, A.unl2 + .55, A.unl2 + .9)))).toFixed(2) + 'px)';
     var nd = 3, base = 3, clr = 1 - cl((t - A.shk - .12) / .15), d0 = 0; DOTS.forEach(function(d, j){ if (j < 5) { if (t >= d && t < A.shk + .27) nd++; } else if (t >= d) nd++; }); if (t >= A.shk + .27) { base = 0; d0 = 5; } if (t > A.unl + .3) { nd = 3; base = 3; }
     var dh = ''; for (i = 0; i < nd; i++) { var dk = i < base ? 1 : cl((t - DOTS[d0 + i - base]) / .15); if (t > A.shk + .1 && t < A.shk + .27) dk *= clr; dh += '<i style="opacity:' + dk.toFixed(2) + ';transform:scale(' + mix(.3, 1, dk).toFixed(2) + ')"></i>'; }
@@ -808,9 +808,9 @@ var KM = (function(){
     // ---- the link arc: draws from the watch to the Mac (0.35 s, bright head), a light pulse rides it, it flashes on the toggle and dims while the lid is shut ----
     var ak = EASE(P(t, A.arc, A.arc + .35)), af = 1 - P(t, A.loop - .2, A.loop);
     AP.style.strokeDasharray = LEN.toFixed(1); AP.style.strokeDashoffset = (LEN * (1 - ak)).toFixed(1);
-    var flash = Math.max(1 - P(t, A.c2 + .1, A.c2 + .6), 0) * (t > A.c2 + .1 ? 1 : 0) + Math.max(0, 1 - P(t, A.unl2, A.unl2 + .5)) * (t > A.unl2 ? 1 : 0);
-    var aop = (ak > 0 ? 1 : 0) * af * (1 - .6 * closed); AP.style.opacity = aop.toFixed(3); AP.style.strokeWidth = (3 + 1.5 * flash).toFixed(2);
-    var hp = AP.getPointAtLength(LEN * ak), ho = (ak > 0 ? 1 : 0) * Math.max(1 - P(t, A.arc + .35, A.arc + .6), flash) * af;
+    var flash = Math.sin(Math.PI * P(t, A.c2 + .05, A.c2 + .65)) + Math.sin(Math.PI * P(t, A.unl2 - .05, A.unl2 + .55));
+    var aop = cl(P(t, A.arc, A.arc + .08)) * af * (1 - .6 * closed); AP.style.opacity = aop.toFixed(3); AP.style.strokeWidth = (3 + 1.5 * flash).toFixed(2);
+    var hp = AP.getPointAtLength(LEN * ak), ho = cl(P(t, A.arc, A.arc + .08)) * Math.max(1 - E.inOut3(P(t, A.arc + .35, A.arc + .65)), flash) * af;
     $('ah').setAttribute('cx', hp.x.toFixed(2)); $('ah').setAttribute('cy', hp.y.toFixed(2)); $('ahg').setAttribute('cx', hp.x.toFixed(2)); $('ahg').setAttribute('cy', hp.y.toFixed(2));
     $('ah').style.opacity = ho.toFixed(3); $('ahg').style.opacity = ho.toFixed(3);
     var per = t < A.c2 ? 1.3 : .7, pf = t < A.c2 ? ((t - A.arc - .5) / 1.3) % 1 : ((t - A.c2) / .7) % 1, pk = t > A.arc + .5 ? Math.sin(Math.PI * cl(pf)) : 0, pp = AP.getPointAtLength(LEN * cl(pf));
@@ -827,12 +827,12 @@ var KM = (function(){
     if (hState === 1) { var s1 = EASE(P(t, A.same, A.same + .35)), s1o = EIN(P(t, A.lift - .3, A.lift - .02)); hko = s1 * (1 - s1o); hky = 14 * (1 - s1) - 10 * s1o; }
     if (hState === 2) { var s2 = E.settle(P(t, A.lift, A.lift + .45), 1.3), s2o = EIN(P(t, A.loop - .3, A.loop - .02)); hko = cl(P(t, A.lift, A.lift + .2)) * (1 - s2o); hky = 18 * (1 - s2) - 10 * s2o; }
     $('hk').style.opacity = hko.toFixed(3); $('hk').style.transform = 'translateY(' + hky.toFixed(2) + 'px)';
-    if ($('hkc')) $('hkc').style.opacity = t < A.stk || t >= A.loop ? 1 : 0;
-    var sk = EASE(P(t, A.stk, A.stk + .3)); $('stk').style.width = (236 * sk).toFixed(1) + 'px'; $('stk').style.opacity = (sk > 0 ? 1 : 0) * (1 - out1) * (t < A.loop ? 1 : 0);
+    if ($('hkc')) $('hkc').style.opacity = (t < A.loop ? 1 - P(t, A.stk - .15, A.stk + .05) : 1).toFixed(3);
+    var sk = E.inOut3(P(t, A.stk, A.stk + .3)); $('stk').style.width = (236 * sk).toFixed(1) + 'px'; $('stk').style.opacity = cl(P(t, A.stk, A.stk + .08)) * (1 - out1) * (t < A.loop ? 1 : 0);
     if (hState === 0 && t < A.loop) $('hk').style.color = mix(1, .38, P(t, A.stk + .1, A.stk + .35)) < 1 ? 'rgba(242,242,240,' + mix(1, .38, P(t, A.stk + .1, A.stk + .35)).toFixed(3) + ')' : '#f2f2f0'; else $('hk').style.color = '#f2f2f0';
     // line 2 under the big word, one phrase per state, each word arriving on its spoken word
     var h2 = '', h2o = 1, wl2 = [];
-    if (t < A.stk) { wl2 = ['your', 'Mac', 'password?']; h2 = wl2.map(function(w, j){ var k2 = cl((t - WORDS1[j]) / .18); return '<span style="opacity:' + k2.toFixed(2) + ';transform:translateY(' + ((1 - E.out3(k2)) * 6).toFixed(1) + 'px)">' + w + '</span>'; }).join(''); }
+    if (t < A.stk) { wl2 = ['your', 'Mac', 'password?']; h2 = wl2.map(function(w, j){ var k2 = cl((t - WORDS1[j]) / .18); return '<span style="opacity:' + k2.toFixed(2) + ';transform:translateY(' + ((1 - E.out3(k2)) * 6).toFixed(1) + 'px)">' + w + '</span>'; }).join(''); h2o = 1 - E.inOut3(P(t, A.stk - .18, A.stk - .02)); }
     else if (t < A.pIn + .25) { wl2 = ['Your', '<b>watch</b>', 'unlocks', 'it.']; h2 = wl2.map(function(w, j){ var k2 = cl((t - Math.max(WORDS2[j], A.stk + .02)) / .18); return '<span style="opacity:' + k2.toFixed(2) + ';transform:translateY(' + ((1 - E.out3(k2)) * 6).toFixed(1) + 'px)">' + w + '</span>'; }).join(''); h2o = 1 - EIN(P(t, A.pIn - .2, A.pIn + .1)); }
     else if (t >= A.same && t < A.lift) { h2 = '<span>Apple Account on both</span>'; var s3 = EASE(P(t, A.same + .1, A.same + .45)); h2o = s3 * (1 - EIN(P(t, A.lift - .45, A.lift - .15))); }
     else if (t >= A.lift && t < A.loop) { h2 = '<span>the lid.</span>'; h2o = cl(P(t, A.lift + .12, A.lift + .4)) * (1 - EIN(P(t, A.loop - .4, A.loop - .15))); }
@@ -859,7 +859,7 @@ var KM = (function(){
     var sel = E.inOut3(P(t, A.c1 + .02, A.c1 + .3)); $('sel').style.top = mix(SELY[0], SELY[1], sel).toFixed(2) + 'px';
     var pb = EASE(P(t, A.c1 + .05, A.c1 + .4)); $('pA').style.opacity = (1 - pb).toFixed(3); $('pA').style.transform = 'translateX(' + (-40 * pb).toFixed(2) + 'px)'; $('pB').style.opacity = pb.toFixed(3); $('pB').style.transform = 'translateX(' + (60 * (1 - pb)).toFixed(2) + 'px)';
     [].forEach.call($('pB').children, function(el, j){ var bq = EASE(P(t, A.c1 + .1 + j * .09, A.c1 + .42 + j * .09)); el.style.opacity = bq.toFixed(3); el.style.transform = 'translateY(' + (10 * (1 - bq)).toFixed(2) + 'px)'; });
-    var tgk = E.settle(P(t, A.c2 + .02, A.c2 + .3), 1.2); $('tk').style.left = mix(2, 20, tgk).toFixed(2) + 'px'; $('tg').style.background = tgk > .5 ? GRN : '#4a4d52'; $('tg').style.opacity = 1;
+    var tgk = E.settle(P(t, A.c2 + .02, A.c2 + .3), 1.2); $('tk').style.left = mix(2, 20, tgk).toFixed(2) + 'px'; $('tg').style.background = KM.mixCol ? KM.mixCol('#4a4d52', GRN, cl(tgk)) : (tgk > .5 ? GRN : '#4a4d52'); $('tg').style.opacity = 1;
     // the cursor (panel px): fades in at the lower right, travels to the row (0.45 s), clicks, travels to the toggle, clicks, fades as the panel leaves
     var SN = function(k){ return .5 - .5 * Math.cos(Math.PI * k); }, m1 = SN(P(t, Math.max(A.pIn + .5, A.c1 - .9), A.c1 - .05)), m2 = SN(P(t, A.c1 + .3, A.c2 - .05)), cx = mix(mix(C0.x, ROW.x, m1), TOG.x, m2), cy = mix(mix(C0.y, ROW.y, m1), TOG.y, m2) - 24 * Math.sin(Math.PI * m2);
     var press = Math.max(P(t, A.c1 - .06, A.c1) * (1 - P(t, A.c1 + .04, A.c1 + .14)), P(t, A.c2 - .06, A.c2) * (1 - P(t, A.c2 + .04, A.c2 + .14)));
