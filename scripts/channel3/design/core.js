@@ -183,7 +183,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 //   DT.pencil.mark(id, pts, k, o)   a hand-drawn mark through pts [[x, y], ...] (k 0..1 = how much is drawn; o.close joins the ends, o.w width)
 //   DT.pencil.ring(cx, cy, rx, ry)  -> pts for a loose oval mark (1.12 turns, so the pen overshoots its start like a real circle)
 //   DT.pencil.arrow(x1, y, x2)      -> [shaft, headL, headR] point lists for a two-headed measuring arrow drawn by hand
-//   DT.pencil.at(t, moves, x0)      the line's x at t: moves [{t, x, d, e}] in order (e: 'expo' the fix wipe, out-quart after a 2-frame ramp; default in-out)
+//   DT.pencil.at(t, moves, x0)      the line's x at t: moves [{t, x, d, e}] in order (e: 'sine' half-cosine, the wipes from 6 Dec; 'expo' out-quart after a 2-frame ramp; default in-out)
 //   DT.pencil.line(t, x, box, up, xp) the standing line at x over box {y, h} (+ 18 px overhang each end); up 0..1 = how far it has stood up;
 //                                   xp = its x about 0.08 s earlier (a fading smear fills the gap, so a fast sweep never reads as a one-frame flicker)
 //   DT.pencil.split(after, before, x, box) the wipe itself: the AFTER layer shows left of x, the BEFORE layer right of x (box = their {x, w})
@@ -200,7 +200,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function arrow(x1, y, x2){ var sh = [], n = 16; for (var i = 0; i <= n; i++) sh.push([mix(x1, x2, i / n), y + Math.sin(i * .8) * .6]);
     return [sh, [[x1 + 16, y - 11], [x1, y], [x1 + 16, y + 11]], [[x2 - 16, y - 11], [x2, y], [x2 - 16, y + 11]]]; }
   function at(t, moves, x0){ var x = x0; moves.forEach(function(m){ var k = P(t, m.t, m.t + m.d); if (k <= 0) return;
-      var e = m.e === 'expo' ? pen(k) : E.inOut3(k); x = mix(x, m.x, e); }); return x; }
+      var e = m.e === 'expo' ? pen(k) : m.e === 'sine' ? .5 - .5 * Math.cos(Math.PI * k) : E.inOut3(k); x = mix(x, m.x, e); }); return x; }
   // the fix wipe's ease: out-expo in feel (most of the way in the first third) after a 2-frame ramp, so the line never jumps from rest
   function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
   function line(t, x, box, up, xp){ var e = DT.svg('pencil-line', 'line'), y0 = box.y - 18, y1 = box.y + box.h + 18, u = E.out3(cl(up));
@@ -216,7 +216,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     sm.style.opacity = w > 4 && u > .005 ? 1 : 0; return e; }
   function split(after, before, x, box){ var l = cl(x - box.x, 0, box.w);   // inset in px from the layer's own box (left edge box.x, width box.w)
     after.style.clipPath = 'inset(-40px ' + (box.w - l).toFixed(2) + 'px -40px -40px)'; before.style.clipPath = 'inset(-40px -40px -40px ' + l.toFixed(2) + 'px)'; }
-  var S = { scratch: function(t, d, x){ d = d || .35; var n = Math.max(3, Math.round(d / .06)); for (var i = 0; i < n; i++) KM.cue({ t: t + d * i / n, k: 'rustle', d: .07, g: .07, p: (i * 3) % 5, x: x || 270 });
+  var S = { scratch: function(t, d, x){ d = d || .35; var n = Math.max(3, Math.round(d / .06)); for (var i = 0; i < n; i++) KM.cue({ t: t + d * i / n, k: 'rustle', d: .07, g: .13, p: (i * 3) % 5, x: x || 270 });
       KM.cue({ t: t, k: 'swish', d: Math.max(.25, d), g: .09, x: x || 270, r: .2 }); } };
   DT.pencil = { mark: mark, ring: ring, arrow: arrow, at: at, line: line, split: split, S: S, RED: RED };
 })();

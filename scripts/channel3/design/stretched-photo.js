@@ -7,8 +7,8 @@
    right to left in the last 0.5 s, so the last frame is frame 0. */
 
 /*css:begin*/
-#shadow{left:46px;top:312px;width:424px;height:392px;border-radius:2px;background:#FFFDF8;box-shadow:0 7px 20px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.14)}
-.poster{position:absolute;left:46px;top:312px;width:424px;height:392px;background:#FFFDF8;overflow:visible;transform-origin:50% 50%}
+#shadow{left:42px;top:312px;width:424px;height:392px;border-radius:2px;background:#FFFDF8;box-shadow:0 7px 20px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.14)}
+.poster{position:absolute;left:42px;top:312px;width:424px;height:392px;background:#FFFDF8;overflow:visible;transform-origin:50% 50%}
 .poster .tt{position:absolute;left:0;right:0;top:10px;text-align:center;font:400 46px/1 'Archivo Black',var(--sans);letter-spacing:.01em;color:#1d1a16;white-space:nowrap}
 .poster .ph{position:absolute;left:10px;top:64px;width:404px;height:202px;overflow:hidden;background:#efe6d6 repeating-linear-gradient(45deg,rgba(92,86,75,.0) 0 9px,rgba(92,86,75,.0) 9px 18px)}
 .poster .ph .hx{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(45deg,rgba(92,86,75,.55) 0 3px,transparent 3px 12px)}
@@ -26,7 +26,7 @@
 #hook .tick{position:absolute;top:26px;width:56px;height:46px;overflow:visible}
 /*css:end*/
 /*board:begin*/
-<div id="sbox" data-subject style="position:absolute;left:46px;top:312px;width:424px;height:392px"></div>
+<div id="sbox" data-subject style="position:absolute;left:42px;top:312px;width:424px;height:392px"></div>
 <div id="shadow" class="a"></div>
 <div id="pA" class="poster" aria-hidden="true"></div>
 <div id="pB" class="poster"></div>
@@ -35,8 +35,8 @@
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
   // eight spoken sentences, a breath after each (rules-c3.md V1-V3; A1 17-19 s; the first sentence names what is visible, 5 words)
-  var TEXT = "This cat photo got stretched. The poster's box was wide. So the photo was pulled sideways. Now Miso looks twice as wide. Turns out, photos should be cropped. Fill the box, then trim the edges. You never stretch a photo. Same box, and Miso looks like Miso.";
-  var DUR = 17.4, PX = 46, PY = 312, PW = 424, PHH = 392, BOX = { x: PX + 10, y: PY + 64, w: 404, h: 202 }, V, PH, A = {}, CX = PX + PW / 2;
+  var TEXT = "This lost cat photo got stretched. But the poster's box was wide. So the whole photo was pulled sideways. Now poor Miso looks twice as wide. Turns out, photos should be cropped. Fill the box, then trim the edges. You should never stretch a photo. Same box, and Miso looks like Miso.";
+  var DUR = 19.0, PX = 42, PY = 312, PW = 424, PHH = 392, BOX = { x: PX + 10, y: PY + 64, w: 404, h: 202 }, V, PH, A = {}, CX = PX + PW / 2;
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', INK2 = '#5C564B';
   // the photo: a square (1:1) picture of Miso, a grey tabby on a sofa, drawn in code. BEFORE = squeezed into the 2:1 box (twice as wide),
   // AFTER = the same picture scaled evenly to the box width and cropped top and bottom (viewBox 0 45 400 200)
@@ -44,8 +44,8 @@
       '<radialGradient id="' + p + 'lt" cx=".28" cy=".2" r=".7"><stop offset="0" stop-color="#fff3dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff3dc" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="' + p + 'fur" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#5f6168"/><stop offset="1" stop-color="#36383d"/></radialGradient>' +
       '<radialGradient id="' + p + 'vg" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>' +
-      '<rect width="400" height="400" fill="url(#' + p + 'bg)"/>' + (function(){ var w = ''; for (var y = 0; y < 300; y += 44) w += '<rect x="0" y="' + y + '" width="400" height="22" fill="#b98a52" opacity=".55"/>'; return w; })() + '<rect x="0" y="0" width="150" height="400" fill="#fff8ea" opacity=".3"/>' +
-      '<circle cx="338" cy="92" r="34" fill="#f6efe2" stroke="#5a4632" stroke-width="6"/><path d="M338 92 V70 M338 92 L354 100" stroke="#3a2d22" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect width="400" height="400" fill="url(#' + p + 'bg)"/>' + (function(){ var w = ''; for (var x = 0; x < 400; x += 44) w += '<rect x="' + x + '" y="0" width="22" height="400" fill="#b98a52" opacity=".55"/>'; return w; })() + '<rect x="0" y="0" width="150" height="400" fill="#fff8ea" opacity=".3"/>' +
+      '<circle cx="326" cy="100" r="48" fill="#f6efe2" stroke="#5a4632" stroke-width="6"/><path d="M326 100 V70 M326 100 L348 112" stroke="#3a2d22" stroke-width="4" stroke-linecap="round"/>' +
       '<circle cx="62" cy="318" r="36" fill="#3f6fb0"/><path d="M34 300 q28 10 56 0 M30 322 q32 12 64 -2 M40 342 q24 8 46 -4" stroke="#2c5490" stroke-width="4" fill="none"/>' +
       '<ellipse cx="320" cy="380" rx="150" ry="60" fill="#c7a77d"/><ellipse cx="60" cy="395" rx="120" ry="50" fill="#bd9c70"/>' +
       '<ellipse cx="200" cy="340" rx="132" ry="98" fill="url(#' + p + 'fur)"/><ellipse cx="200" cy="300" rx="58" ry="72" fill="#d3cfc8"/>' +
@@ -66,15 +66,15 @@
     var vb = after ? '0 45 400 200' : '0 0 400 400';
     $(id).innerHTML = '<div class="tt">LOST CAT</div>' + (after ? '<div class="gh"><svg viewBox="0 0 400 400">' + cat('g') + '</svg></div>' : '') +
       '<div class="ph"><div class="hx"></div><svg viewBox="' + vb + '" preserveAspectRatio="none">' + cat(id) + '</svg></div>' +
-      '<div class="nm">MISO</div><div class="ds">Grey tabby · very shy</div><div class="cut"></div><div class="tabs">' + tabs + '</div>'; }
+      '<div class="nm">MISO</div><div class="cut"></div><div class="tabs">' + tabs + '</div>'; }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(5); KM.reset(DUR);
     A.this = Math.max(0, at('This')); A.st = at('stretched'); A.box = at('box'); A.wide = at('wide'); A.photo = at('photo', 2); A.pulled = at('pulled'); A.side = at('sideways');
     A.now = at('Now'); A.twice = at('twice'); A.turns = at('Turns'); A.crop = at('cropped'); A.fill = at('Fill'); A.trim = at('trim'); A.edges = at('edges');
     A.never = at('never'); A.stretch = at('stretch'); A.same = at('Same'); A.miso3 = at('Miso', 3); A.like = at('like'); A.photos = at('photos'); A.end = V.end - V.lead;
-    A.peek = Math.min(A.st + .3, 1.9);   // the promise: a 0.3 s pencil peek at the AFTER, back by 2.9 s at the latest
-    A.wipe = A.crop - .02; A.wend = A.wipe + .45; A.proof = A.stretch - .05; A.back = DUR - .5;
+    A.peek = 1.15;   // the promise (reviewer fix 4): a pencil peek at the AFTER 1.15-2.2 s
+    A.wipe = A.crop - .02; A.wend = A.wipe + .5; A.proof = A.stretch - .05; A.back = DUR - .5;
     window.COVER = 0;
     var S = DT.S, PS = PEN.S;
     S.sting(0); PS.scratch(.08, .36, 270); PS.scratch(.5, .25, 270);                         // the fault ring, then the two-headed arrow
@@ -83,11 +83,10 @@
     S.stamp(A.wend + .02, 200); S.done(A.wend + .15, 300, 0);
     S.land(A.fill, 270, 3); S.land(A.trim, 200, 5); S.tint(A.trim + .1, 300);
     PS.scratch(A.proof, .5, 400); S.land(A.proof + .5, 270, 2); S.land(A.same, 140, 4); S.land(A.like, 160, 5); S.resolve(A.miso3 + .1);
-    PS.scratch(A.back, .45, 270); PS.scratch(A.peek, .3, 200); S.land(A.peek + .3, 230, 3); PS.scratch(A.peek + .65, .3, 180);
-    KM.declare(A.peek, A.peek + .95, 'pencilWipe');
+    PS.scratch(A.back, .45, 270); PS.scratch(1.15, .35, 230); PS.scratch(1.85, .35, 230); KM.declare(1.15, 2.2, 'pencilWipe');
     KM.declare(A.wipe, A.wend, 'pencilWipe'); KM.declare(A.proof, A.proof + .5, 'pencilWipe'); KM.declare(A.back, DUR, 'pencilWipe');
     window.HOLDS = []; window.ALIGN = [];
-    var SC = DT.score(A.same, A.crop); SC.bed.gain = .78; KM.publish(SC);   // the bed 3.9 dB over the mixer default .5: render 1 (.58) read the hits +7.1 dB over it (limit 6.5) and the bed 15 dB under the voice (rule 8-14)
+    var SC = DT.score(A.same, A.crop); SC.bed.gain = .66; KM.publish(SC);   // reviewer fix 9: hits about +6.0 dB over the bed, the bed about 14 dB under the voice
   }
   // captions: one line of at most 5 words, Inter Tight 600 (31 css = 62 px), the current word underlined in cobalt 0-40 ms after it is heard
   function caps(t){ var W = V.words, L = V.lead, ph = null, html = '';
@@ -103,10 +102,10 @@
     var sw = E.out3(P(t, A.wend - .05, A.wend + .25)) * (1 - E.inOut3(P(t, A.back, A.back + .4)));   // red out, cobalt in, with the wipe; back on the loop
     // "photos": the pencil strikes through the fault word (gone with it when the fix lands; never on the loop)
     var ks = t < A.wend + .4 ? E.out3(P(t, A.photos, A.photos + .3)) : 0; $('hst').style.transform = 'scaleX(' + ks.toFixed(4) + ') rotate(-2deg)'; $('hst').style.opacity = (ks > .002 ? 1 - P(sw, 0, .45) : 0).toFixed(3);
-    var hs = 1 + .12 * Math.sin(Math.PI * P(t, A.now - .05, A.now + .45)) + .2 * Math.sin(Math.PI * P(t, A.twice - .05, A.twice + .55));   // on "Now" and again on "twice" the fault word itself is pulled wide and lets go
-    $('hr').style.opacity = (1 - P(sw, 0, .45)).toFixed(3); $('hr').style.transformOrigin = '0 70%'; $('hr').style.transform = 'translateY(' + (sw * 18).toFixed(2) + 'px) scaleX(' + hs.toFixed(4) + ')';
-    $('hb').style.opacity = P(sw, .55, 1).toFixed(3); $('hb').style.transform = 'translateY(' + ((1 - sw) * -14).toFixed(2) + 'px)';
-    var tk = E.out3(P(t, A.wend + .05, A.wend + .3)) * (1 - P(t, A.back, A.back + .25)); $('htkp').style.strokeDasharray = '1 1'; $('htkp').style.strokeDashoffset = (1 - tk).toFixed(4); $('htk').style.opacity = tk > .01 ? 1 : 0; }
+    var hs = 1 + .12 * Math.sin(Math.PI * P(t, A.now - .05, A.now + .45)) + .2 * E.inOut3(P(t, A.twice - .05, A.twice + .25)) * (1 - E.inOut3(P(t, A.twice + .9, A.twice + 1.2)));   // on "Now" and again on "twice" the fault word itself is pulled wide and lets go
+    $('hr').style.opacity = (1 - P(sw, .35, .65)).toFixed(3); $('hr').style.transformOrigin = '0 70%'; $('hr').style.transform = 'translateY(' + (sw * 18).toFixed(2) + 'px) scaleX(' + hs.toFixed(4) + ')';
+    $('hb').style.opacity = P(sw, .35, .65).toFixed(3); $('hb').style.transform = 'translateY(' + ((1 - sw) * -14).toFixed(2) + 'px)';
+    var tk = E.out3(P(t, A.wend + .05, A.wend + .3)); $('htkp').style.strokeDasharray = '1 1'; $('htkp').style.strokeDashoffset = (1 - tk).toFixed(4); $('htk').style.opacity = tk > .01 ? (1 - P(t, A.back, A.back + .15)).toFixed(3) : 0; }
   function label(id, x, y, txt, k, col, anchor){ var e = DT.svg(id, 'text'); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('fill', col || INK); e.setAttribute('font-family', 'JetBrains Mono'); e.setAttribute('font-weight', 500);
     e.setAttribute('font-size', 18); e.setAttribute('letter-spacing', '1.45'); e.setAttribute('text-anchor', anchor || 'start'); e.setAttribute('stroke', '#FFFDF8'); e.setAttribute('stroke-width', 5); e.setAttribute('paint-order', 'stroke'); e.setAttribute('stroke-linejoin', 'round');
     if (e.textContent !== txt) e.textContent = txt; k = cl(k); e.style.opacity = k.toFixed(3); e.setAttribute('transform', 'translate(0 ' + ((1 - E.out3(k)) * 6).toFixed(2) + ')'); return e; }
@@ -118,12 +117,12 @@
     $('world').style.transform = 'translate(' + (cx * (1 - z) + dx - 6 * Math.sin(3 * w2 * 0) - 2 * Math.sin(2)).toFixed(2) + 'px,' + (cy * (1 - z) + dy - 5 * Math.sin(1)).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
     // the pencil line: hidden at the left edge at frame 0; the fix wipe left to right on "crop"; it lies down past the right edge; it stands up
     // again on "stretch" and comes back to x 50 % (the proof); the last 0.5 s it wipes right to left, back to frame 0
-    var MV = [{ t: A.peek, d: .3, x: PX + PW * .42, e: 'expo' }, { t: A.peek + .65, d: .3, x: PX - 26 }, { t: A.wipe, d: .45, x: PX + PW + 26, e: 'expo' }, { t: A.proof, d: .5, x: CX }, { t: A.back, d: .45, x: PX - 26 }], x = PEN.at(t, MV, PX - 26), xp = PEN.at(t - .08, MV, PX - 26);
-    var up = P(t, A.peek - .14, A.peek) * (1 - P(t, A.peek + .95, A.peek + 1.1)) + P(t, A.wipe - .16, A.wipe) * (1 - P(t, A.wend + .25, A.wend + .5)) + P(t, A.proof - .2, A.proof) * (1 - P(t, DUR - .12, DUR));
+    var MV = [{ t: 1.15, d: .35, x: PX + .3 * PW, e: 'sine' }, { t: 1.85, d: .35, x: PX - 26, e: 'sine' }, { t: A.wipe, d: .5, x: PX + PW + 26, e: 'sine' }, { t: A.proof, d: .5, x: CX, e: 'sine' }, { t: A.back, d: .45, x: PX - 26, e: 'sine' }], x = PEN.at(t, MV, PX - 26), xp = PEN.at(t - .08, MV, PX - 26);
+    var up = P(t, .98, 1.15) * (1 - P(t, 2.2, 2.35)) + P(t, A.wipe - .16, A.wipe) * (1 - P(t, A.wend + .25, A.wend + .5)) + P(t, A.proof - .2, A.proof) * (1 - P(t, DUR - .3, DUR - .1));
     PEN.line(t, x, { y: PY + 24, h: PHH - 24 }, up, xp);   // the top end starts 6 px inside the poster, clear of the hook's descenders
     PEN.split($('pA'), $('pB'), x, { x: PX, w: PW });
     // the fault: a pencil ring round the squashed face by 0.45 s, a two-headed arrow under it by 0.75 s; they go when the fix starts
-    var fo = 1 - P(t, A.peek - .3, A.peek - .05);
+    var fo = 1 - P(t, A.box - .3, A.box);
     PEN.mark('ring', PEN.ring(CX, BOX.y + 88, 120, 68), E.inOut3(P(t, .08, .44)), { o: fo });
     var ar = PEN.arrow(BOX.x + 14, BOX.y + 172, BOX.x + BOX.w - 14); PEN.mark('ar0', ar[0], E.out3(P(t, .48, .7)), { o: fo, w: 4 }); PEN.mark('ar1', ar[1], P(t, .66, .76), { o: fo, w: 4 }); PEN.mark('ar2', ar[2], P(t, .7, .8), { o: fo, w: 4 });
     // measure marks (ink, mono), one per beat while the photo is still wrong: the wide box, the square photo inside it, the pull, "x2"
