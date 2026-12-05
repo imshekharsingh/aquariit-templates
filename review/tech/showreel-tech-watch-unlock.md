@@ -40,7 +40,6 @@ ENDING PASS (last word 14.1 s of 15.5 s, tail 1.4 s), N14 -10 ms, LOUD -14.0, PA
 
 ## Builder, draft 3 (run 47502164200, 5 Dec): DRAFT: FAIL 96f2db3c
 Only FLICKER 6.57 s (the first click's ring appeared at 90 % in one frame); ENDING 1.4 s, N14 -5 ms PASS; WARN N7 0.57 s. Fixed: the click rings fade in and out over 0.45 s (peak 55 %), the row selection on an in-out ease.
-PREFLIGHT-ALL: PASS be23a40f (showreel-tech-watch-unlock, 15 s)
 
 ## Builder, draft 4 (run 47502661344, 5 Dec): DRAFT: FAIL 0e09176b (paused at the cap)
 A-B-A flicker: none. Only fail: a one-frame jump at 3.17 s (line 2 "your Mac password?" vanished in one frame at the strike). ENDING 1.4 s, N14 -1 ms PASS; WARN N7 0.67 s, N4 33 %, N5. Fixed on this branch, NOT yet drafted: line 2 and the caret fade out over 0.16 s before the strike; exits on an in-out ease (no hard stop), the strike bar fades in, the toggles blend to green, the arc head and flash ramp. Local 30 fps probe (16x9 tiles, outside the caption band): no A-B-A; one-frame jumps left at 5-13 (6.47 s panel sidebar 13.0, 15.17 s watch exit 10.3, others 5-7), so draft 5 may still list a jump. Paused at the $13 cap by the owner chat: no draft 5, no render.
@@ -50,3 +49,44 @@ No flicker, no one-frame jump (16x9 tiles), ENDING 1.4 s, N14 -3 ms, LOUD -14.0,
 
 ## Builder, render (Showreel run 47505201867 on main 3b95b701, 5 Dec): OUTPUT QA PASS
 15.50 s, -13.9 LUFS / -2.8 dBTP, ENDING 1.4 s, FLICKER none at 60 fps, POP, DEAD, VARIETY, SOUND, EDGES, COLOUR PASS; WARN LOOK contrast 0.103 (gold 0.172), LICENCE, N5 0.00. N7 0.53 s (WARN, limit 0.45), N14 -2 ms PASS, LAB still gap 1.1 s PASS, N4 keyword 182 px at 1080 (4.1x) inside the rule. Left: independent reviewer (owner chat starts it).
+
+## Reviewer (independent session, 5 Dec 15:35-16:05 IST): served MP4 (reel-fetch), 1080x1920, 60 fps, 15.50 s; frames at 390 px every 0.25 s, 20-60 fps around 2.5-3.4 s, 9.1 s, 10.9-11.7 s and 14.3 s
+Targets (direction card a-l), measured on the MP4:
+- a. Payoff by 3 s: watch in by 1.5 s, green arc drawn by 2.4 s, "Unlocking with Apple Watch" on the lock screen from 2.55 s, desktop + green tick at 3.2 s (card 2.95 s, 0.25 s late). Premium "answer shown by 3 s" met (watch + arc + unlock ring). Acceptable; not a fix.
+- b. 15.50 s; voice 1.3-14.1 s = 82.6 % of the runtime, ends 1.4 s before the end: PASS. -13.9 LUFS.
+- c. Ground graphite (corner RGB 17,19,18 = #111312, within 2 levels of #131414); mean frame saturation 12.0 %, max 13.1 %: PASS. Accents green + amber only: PASS.
+- d/e. Laptop about 55 % of the width, centre y 52.6 % (0, 3.2, 9.1, 14.3 s); hook/panel in the top 45 %, caption top about 65 %; lower 25 % never above RGB 37 (ground only): PASS in every contact-sheet frame. Panel bottom (42.5 %) sits on the lid's top edge with no gap at 4.5-9.2 s: tight but inside the zones.
+- f. One set, 0 cuts; longest near-still run 0.6 s, median frame change 0.71: PASS.
+- g. "Typing" about 192 px at frame 0, struck at 3.2 s on "Your", dims: PASS.
+- h. Panel, cursor, row click, toggle all drawn in code: PASS, but see FIX 1-2 (text clipped).
+- i. PASS. j. Last frame vs frame 0 mean difference 0.14 of 255: PASS. k. One curve; see N7 below. l. N14 -2 ms (Output QA): PASS.
+- Caption swap at 3.18 s: the two lines overlap for one 60 fps frame only: not visible at speed.
+- Facts: matches Apple's Mac User Guide page (same Apple Account, Wi-Fi and Bluetooth on, passcode on the watch, System Settings > Touch ID & Password > Apple Watch, lift the lid). Safety: Apple named as text, no logo, products drawn generically: PASS.
+Builder WARNs:
+- N7 median move 0.53 s (card 0.30-0.45): acceptable under L2. Moves read calm, not slow, on the graphite set; shortening them is what failed drafts 1-4 on flicker. Not viewer-visible as a fault.
+- LOOK contrast 0.103 vs gold 0.172: acceptable; graphite ground by design (L2), the gold is the old near-black look. Text contrast on graphite is high.
+- N5 0 ticks/s: report only; the sound is the unchanged kit and lands on picture (N14 -2 ms).
+Defects (critic Q35, premium-standard "nothing clipped", type minimum):
+1. 6.8-9.3 s (the toggle close-up, the instruction frame): "Alex's Watch" runs under the toggle and reads "Alex's Watc". 
+2. 4.5-9.3 s: the sidebar label "Touch ID & Password" (18 css, 180 px box) runs to the sidebar edge and touches the pane at x 236 css; at 7.2 s it reads "Touch ID & Passw|ord" under the cursor.
+3. 10.9-11.9 s: the amber caveat line is 17 css = 34 px (labels 36 px or more); at phone size the Bluetooth icon reads as a dot.
+
+CRITIC: NOT READY: fix the clipped panel text (1-2) and the caveat size (3), one draft, render 2.
+EXACT FIX (scripts/explainer/tech-watch-unlock.html; no motion or timing changes):
+1. Line 89/91/92: .grp width 184 -> 196 px; #tg left 132 -> 146 px; #wn font 17 -> 15 px. Measured target: "Alex's Watch" ends 8 css px or more left of the toggle at every frame 6.5-9.3 s. Move TOG (line 718) x by the same +14 px so the cursor still clicks the toggle centre.
+2. Line 82: .row font 18 -> 16 px (all five rows, same size). Target: every sidebar label ends 8 css px or more left of the sidebar edge (x 228 css).
+3. Line 72: #cav font 17 -> 18 px (36 px at 1080), icons 22x18 -> 24x20 and 14x20 -> 16x22, margin-right 8 px. Target: the Bluetooth rune reads as a rune at 390 px wide.
+Then: one draft (FLICKER none expected: static text), ONE render (render 2, no owner yes needed), Output QA, then a reviewer re-check of 7.2 s, 9.1 s and 11.4 s only; the rest of this review stands.
+
+PREMIUM (reviewer): animation 8/10 (dense honest hook, unlock by 3.2 s, the lid beat), cleanliness 6.5/10 (the clipped panel text above), premium 7.5/10 after the fixes.
+ENHANCE: show the unlocked desktop tick at 2.9 s (pull the unlock 0.3 s earlier) so the answer lands inside the first 3 s on the next tech reel's first unlock.
+Cost: about $2 of the $4 cap.
+PREFLIGHT-ALL: PASS 1ee1e11f (showreel-tech-watch-unlock, 12 s)
+
+## Reviewer re-check v2 (Showreel run 47508692656, 5 Dec 16:20 IST): served MP4 (reel-fetch), 15.50 s, differs from v1; the HTML diff since v1 is exactly the three fixes
+1. 7.2, 8.6, 9.1 s: "Alex's Watch" whole, with clear space before the toggle; the cursor clicks the toggle centre: FIXED.
+2. 7.2, 9.1 s: "Touch ID & Password" ends well inside the sidebar edge: FIXED.
+3. 11.4 s: caveat 18 css = 36 px, reads at 390 px: FIXED. The Bluetooth rune is still only about 8 px wide (a speck at phone size); the voice, the caption and the panel's Bluetooth toggle carry it, so it is a note for the next reel, not a fix.
+Regressions: none. The contact sheet (0.25 s) matches v1 frame for frame; saturation max 13.1 %, lower 25 % ground only, loop difference 0.14 of 255, -14.0 LUFS. N7 now 0.47 s (Output QA).
+CRITIC: READY (v2)
+Cost: about $3 of the $4 cap in total (v1 review + this re-check).
