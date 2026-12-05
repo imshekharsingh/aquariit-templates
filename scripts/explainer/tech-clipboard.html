@@ -20,12 +20,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151616;color:#f2f
 .a{position:absolute}
 #bg{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 260px 210px at 300px 480px,#252728 0%,#1d1e1f 42%,#161717 70%,#131414 100%)}
 #lp{left:-270px;top:-180px;width:540px;height:960px;background:radial-gradient(ellipse 220px 170px at 270px 480px,rgba(214,226,255,.11),rgba(214,226,255,0) 100%)}
-#flr{left:-40px;top:560px;width:620px;height:240px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(214,226,255,.055),rgba(214,226,255,0) 70%)}
+#flr{left:-40px;top:596px;width:620px;height:240px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(214,226,255,.055),rgba(214,226,255,0) 70%)}
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#d8d8d2}
-#shd{left:104px;top:594px;width:400px;height:36px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.62),rgba(0,0,0,0) 70%)}
-#pshd{left:18px;top:600px;width:140px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.6),rgba(0,0,0,0) 70%)}
-#mac{left:120px;top:388px;width:312px;height:192px;transform:scale(1.15);transform-origin:0 0;-webkit-box-reflect:below 3px linear-gradient(transparent 74%,rgba(255,255,255,.10))}
+#shd{left:90px;top:628px;width:420px;height:36px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.62),rgba(0,0,0,0) 70%)}
+#pshd{left:20px;top:634px;width:140px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.6),rgba(0,0,0,0) 70%)}
+#mac{left:108px;top:410px;width:312px;height:192px;transform:scale(1.22);transform-origin:0 0;-webkit-box-reflect:below 3px linear-gradient(transparent 74%,rgba(255,255,255,.10))}
 #lid{left:13px;top:0;width:286px;height:182px}
 #lidf{left:0;top:0;width:286px;height:182px;border-radius:11px 11px 3px 3px;background:linear-gradient(#383b3f,#232527 14%,#1c1e20);box-shadow:inset 0 1px 0 rgba(225,233,255,.32),inset 0 0 0 1px #3a3d40}
 #disp{left:8px;top:8px;width:270px;height:164px;border-radius:5px;overflow:hidden;background:#0c0d0e}
@@ -46,7 +46,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151616;color:#f2f
 #nok svg{position:absolute;left:6px;top:7px}
 #base{left:0;top:180px;width:312px;height:12px;border-radius:2px 2px 9px 9px;background:linear-gradient(#5a5d61,#3b3e41 35%,#26282a);box-shadow:inset 0 1px 0 rgba(225,233,255,.4)}
 #scoop{left:128px;top:0;width:56px;height:4px;border-radius:0 0 5px 5px;background:linear-gradient(#202224,#2e3133)}
-#ph{left:30px;top:392px;width:112px;height:220px;-webkit-box-reflect:below 3px linear-gradient(transparent 80%,rgba(255,255,255,.08));border-radius:21px;background:linear-gradient(#44474b,#2a2c2f 30%,#232527);box-shadow:inset 0 1px 0 rgba(225,233,255,.42),inset 0 0 0 1.5px #4c4f53,0 14px 22px -8px rgba(0,0,0,.75)}
+#ph{left:32px;top:410px;width:112px;height:220px;transform-origin:0 0;-webkit-box-reflect:below 3px linear-gradient(transparent 80%,rgba(255,255,255,.08));border-radius:21px;background:linear-gradient(#44474b,#2a2c2f 30%,#232527);box-shadow:inset 0 1px 0 rgba(225,233,255,.42),inset 0 0 0 1.5px #4c4f53,0 14px 22px -8px rgba(0,0,0,.75)}
 #psc{left:5px;top:5px;width:102px;height:210px;border-radius:17px;overflow:hidden;background:#0e0f11}
 #pis{left:36px;top:7px;width:30px;height:9px;border-radius:5px;background:#000}
 .bub{position:absolute;left:8px;border-radius:13px;background:#2c2f34;padding:6px 0 0 9px;font:700 18px/22px var(--t);color:#f2f2f0;white-space:nowrap;overflow:hidden}
@@ -63,16 +63,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151616;color:#f2f
 .tr{position:absolute;width:34px;height:34px;border-radius:50%;border:2.5px solid #f2f2f0;opacity:0;z-index:4}
 #arc{left:0;top:0;width:540px;height:960px;overflow:visible}
 .kc{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:10px;background:linear-gradient(#f4f4f1,#d4d5d2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 8px 14px rgba(0,0,0,.6);font:700 26px/44px var(--t);text-align:center;color:#1c1e20}
-#hk{left:30px;top:136px;font:800 96px/100px var(--f);letter-spacing:-.045em;white-space:nowrap;color:#f2f2f0}
+#hk3{left:32px;top:324px;font:700 32px/1.15 var(--f);letter-spacing:-.02em;white-space:nowrap;color:#5fe36a}
+#hk{left:30px;top:174px;font:800 96px/92px var(--f);letter-spacing:-.045em;white-space:nowrap;color:#f2f2f0}
 #hk b{font-weight:800;color:var(--grn)}
 #hkc{display:inline-block;width:7px;height:74px;margin-left:6px;vertical-align:-6px;background:#f2f2f0}
-#stk{left:26px;top:192px;height:8px;border-radius:4px;background:#f2f2f0;transform-origin:0 50%}
-#hk2{left:32px;top:250px;font:700 32px/1.15 var(--f);letter-spacing:-.02em;white-space:nowrap;color:#f2f2f0}
+#stk{left:26px;top:226px;height:8px;border-radius:4px;background:#f2f2f0;transform-origin:0 50%}
+#hk2{left:32px;top:282px;font:700 32px/1.15 var(--f);letter-spacing:-.02em;white-space:nowrap;color:#f2f2f0}
 #hk2 span{display:inline-block;margin-right:.26em}
 #hk2 b{font-weight:700;color:var(--grn)}
-.acc{position:absolute;top:298px;height:40px;padding:0 14px 0 6px;border-radius:20px;background:#26292d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 10px 20px -8px rgba(0,0,0,.7);font:600 18px/40px var(--t);color:#e9ebee;white-space:nowrap}
+.acc{position:absolute;top:326px;height:40px;padding:0 14px 0 6px;border-radius:20px;background:#26292d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 10px 20px -8px rgba(0,0,0,.7);font:600 18px/40px var(--t);color:#e9ebee;white-space:nowrap}
 .acc i{display:inline-block;width:28px;height:28px;margin:6px 8px 0 0;vertical-align:top;border-radius:50%;background:linear-gradient(#7b828b,#5a6068);font:700 15px/28px var(--t);font-style:normal;text-align:center;color:#eef0f2}
-#cav{left:32px;top:346px;height:24px;font:500 18px/24px var(--m);letter-spacing:.04em;color:var(--amb);white-space:nowrap}
+#cav{left:32px;top:372px;height:22px;font:500 18px/22px var(--m);letter-spacing:.04em;color:var(--amb);white-space:nowrap}
 #cav svg{vertical-align:-5px;margin-right:10px}
 #step{left:30px;top:126px;width:448px;height:32px;overflow:hidden}
 #sd{left:0;top:0;width:32px;height:32px;border-radius:50%;background:#f2f2f0;font:800 18px/32px var(--f);text-align:center;color:#151616}
@@ -98,13 +99,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151616;color:#f2f
 .sk{position:absolute;left:14px;height:9px;border-radius:5px;background:#2e3135}
 #cur{left:0;top:0;width:22px;height:30px;z-index:8}
 .rp{position:absolute;width:40px;height:40px;border-radius:50%;border:2.5px solid #f2f2f0;opacity:0;z-index:7}
-#cap{left:30px;top:622px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
+#cap{left:30px;top:676px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
-#band{left:0;top:612px;width:540px;height:56px;background:transparent}
+#band{left:0;top:666px;width:540px;height:56px;background:transparent}
 </style>
 </head>
 <body>
-<div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px;transform-origin:300px 600px">
+<div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px;transform-origin:300px 500px">
 <div id="bg" class="a"></div>
 <div id="lp" class="a"></div>
 <div id="dust" class="a" aria-hidden="true"></div>
@@ -133,11 +134,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151616;color:#f2f
   </div>
 </div>
 <div class="kc" id="kc1">⌘</div><div class="kc" id="kc2">V</div>
-<svg id="arc" class="a" viewBox="0 0 540 960"><path id="ap" d="M 124 452 C 150 372, 262 352, 318 462" fill="none" stroke="#5fe36a" stroke-width="3.2" stroke-linecap="round"/><circle id="ahg" r="12" fill="rgba(95,227,106,.28)"/><circle id="ah" r="5.5" fill="#eaffec"/><circle id="apl" r="3.4" fill="#c9ffce"/></svg>
+<svg id="arc" class="a" viewBox="0 0 540 960"><path id="ap" d="M 128 472 C 152 392, 270 372, 324 486" fill="none" stroke="#5fe36a" stroke-width="3.2" stroke-linecap="round"/><circle id="ahg" r="12" fill="rgba(95,227,106,.28)"/><circle id="ah" r="5.5" fill="#eaffec"/><circle id="apl" r="3.4" fill="#c9ffce"/></svg>
 </div>
 <div id="ac1" class="acc"><i>A</i>Alex</div><div id="ac2" class="acc"><i>A</i>Alex</div>
-<svg id="cl" class="a" style="left:0;top:0" width="540" height="960" viewBox="0 0 540 960"><path id="clp" d="M 140 318 C 200 300, 270 300, 324 318" fill="none" stroke="#5fe36a" stroke-width="3" stroke-linecap="round"/><circle id="clc" cx="232" cy="307" r="15" fill="#151616" stroke="#5fe36a" stroke-width="2.5"/><path id="clk2" d="M 225 307 L 230 312 L 239 302" fill="none" stroke="#5fe36a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg>
-<div id="hk" class="a" data-hook></div><div id="stk" class="a"></div>
+<svg id="cl" class="a" style="left:0;top:0" width="540" height="960" viewBox="0 0 540 960"><path id="clp" d="M 140 346 C 200 328, 270 328, 324 346" fill="none" stroke="#5fe36a" stroke-width="3" stroke-linecap="round"/><circle id="clc" cx="232" cy="335" r="15" fill="#151616" stroke="#5fe36a" stroke-width="2.5"/><path id="clk2" d="M 225 335 L 230 340 L 239 330" fill="none" stroke="#5fe36a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg>
+<div id="hk" class="a" data-hook></div><div id="hk3" class="a">1 switch makes it work.</div><div id="stk" class="a"></div>
 <div id="hk2" class="a"></div>
 <div id="cav" class="a"><svg width="30" height="26" viewBox="0 0 22 18"><path d="M2 7 Q11 -1 20 7 M5.5 10.5 Q11 5.5 16.5 10.5 M9 14 Q11 12.5 13 14" fill="none" stroke="#f2a65a" stroke-width="2.2" stroke-linecap="round"/></svg><svg width="20" height="28" viewBox="0 0 14 20"><path d="M3 5.5 L11 13 L7 17 L7 3 L11 7 L3 14.5" fill="none" stroke="#f2a65a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ON · WITHIN 10 M</div>
 <div id="step" class="a"><div id="sd" class="a">1</div><div class="st" id="st0">Open System Settings</div><div class="st" id="st1">Click General</div><div class="st" id="st2">Turn on Handoff</div><div id="sn" class="a">1/3</div></div>
@@ -719,7 +720,7 @@ var KM = (function(){
     // the hook (picture runs ahead of the voice so the answer is shown by 2.7 s): the mail to yourself is sent, then the copy, the link, Command V, the paste
     A.send = .5; A.sel1 = .98; A.cp1 = 1.08; A.tap1 = 1.48; A.arc1 = 1.6; A.k1 = 2.06; A.k2 = 2.2; A.pst1 = 2.36; A.ok1 = 2.6;
     A.stk = S[1] + .05;
-    A.pIn = S[2] - .15; A.ret1 = A.pIn + .05; A.c1 = Math.max(at('General', 1, A.pIn + 1.3), A.pIn + 1.0); A.c2 = Math.max(at('AirDrop', 1, A.c1 + 1), A.c1 + .75);
+    A.prom = 3.6; A.pIn = Math.max(S[2] - .65, A.prom + 1.6); A.ret1 = A.pIn + .05; A.c1 = Math.max(at('General', 1, A.pIn + 1.3), A.pIn + 1.0); A.c2 = Math.max(at('AirDrop', 1, A.c1 + 1), A.c1 + .75);
     A.tg = Math.max(at('Continuity', 1, A.c2 + 1) + .25, A.c2 + .8); A.tck = A.tg + .35; A.pOut = Math.max(S[3] - .2, A.tck + .4);
     A.same = Math.max(S[3] + .02, A.pOut + .25); A.cav = Math.max(at('Wi-Fi', 1, A.same + 1) - .05, A.same + .9); A.bt = Math.max(at('Bluetooth', 1, A.cav + .4) - .05, A.cav + .3);
     A.thn = S[4] - .05; var c2w = at('copy', 2, A.thn + .3);
@@ -732,7 +733,6 @@ var KM = (function(){
     // ---- sound: our kit as it is (bed, hits, ticks, swishes); each picture event has its cue on its frame ----
     KM.cue({ t: 0, k: 'hit', g: .32, p: -.3 });
     KM.tap(A.send, 120); KM.cue({ t: A.send + .05, k: 'swish', d: .35, g: .2, p: 1.4 }); KM.cue({ t: A.send + .38, k: 'tick', g: .1, p: 12 });
-    WORDS1.forEach(function(x, k){ KM.cue({ t: x, k: 'tick', g: .1, p: 17 + k }); });
     [[A.sel1, A.cp1, A.tap1, A.arc1, A.k1, A.k2, A.pst1, A.ok1], [A.sel2, A.cp2, A.tap2, A.arc2, A.k1b, A.k2b, A.pst2, A.ok2]].forEach(function(q, r){
       KM.cue({ t: q[0], k: 'tick', g: .12, p: 15 }); KM.cue({ t: q[1], k: 'blip', g: .14, p: 6 }); KM.tap(q[2], 90); KM.cue({ t: q[2] + .03, k: 'tick', g: .16, p: 19 });
       KM.cue({ t: q[3], k: 'swish', d: .4, g: .22, p: 1 }); KM.cue({ t: q[3] + .4, k: 'tick', g: .16, p: 20 });
@@ -740,7 +740,7 @@ var KM = (function(){
       KM.cue({ t: q[6], k: 'hit', g: .3, p: .6 }); KM.cue({ t: q[6] + .02, k: 'pop', g: .22, p: 4 }); KM.cue({ t: q[7], k: 'resolve', g: .34, x: 300, r: .3, notes: r ? [60, 67, 72, 79] : [57, 64, 69, 76] }); KM.cue({ t: q[7] + .1, k: 'tick', g: .14, p: 21 });
       KM.cue({ t: q[4] + .85, k: 'tick', g: .08, p: 11 }); });
     KM.cue({ t: A.ret1, k: 'swish', d: .3, g: .12, p: 1.6 });
-    KM.cue({ t: A.stk, k: 'swish', d: .3, g: .18, p: 1.4 }); KM.cue({ t: A.stk + .3, k: 'tick', g: .14, p: 12 });
+    KM.cue({ t: A.prom, k: 'blip', g: .16, p: 6 }); KM.cue({ t: A.prom + .3, k: 'tick', g: .14, p: 19 }); KM.cue({ t: A.stk, k: 'swish', d: .3, g: .18, p: 1.4 }); KM.cue({ t: A.stk + .3, k: 'tick', g: .14, p: 12 });
     WORDS2.forEach(function(x, k){ KM.cue({ t: x, k: 'tick', g: .08, p: 15 + k % 3 }); });
     KM.sfx($('pan'), A.pIn, 'enter', { size: 'large', g: .55 }); KM.cue({ t: A.pIn + .3, k: 'tick', g: .14, p: 16 });
     [A.c1, A.c2].forEach(function(c, j){ KM.tap(c, 230); KM.cue({ t: c + .05, k: 'tick', g: .16, p: 14 + 2 * j }); KM.cue({ t: c + .06, k: 'swish', d: .32, g: .16, p: 1.2 }); KM.cue({ t: c + .36, k: 'tick', g: .12, p: 18 }); });
@@ -752,7 +752,7 @@ var KM = (function(){
     KM.cue({ t: A.cav, k: 'blip', g: .14, p: 5 }); KM.cue({ t: A.cav + .1, k: 'tick', g: .14, p: 18 }); KM.cue({ t: A.bt, k: 'tick', g: .14, p: 17 });
     KM.cue({ t: A.thn, k: 'hit', g: .28, p: .3 }); KM.cue({ t: A.thn + .05, k: 'swish', d: .3, g: .14, p: 1.5 });
     KM.cue({ t: A.loop, k: 'swish', d: .45, g: .28, p: -.6 }); KM.cue({ t: A.loop + .45, k: 'tick', g: .1, p: 12 });
-    ['mac', 'ph', 'arc', 'cap', 'cav', 'hk', 'hk2', 'cl', 'step', 'pan'].forEach(function(id){ KM.mark($(id), 'tree', 'its moves carry the ticks, taps, snaps, swishes and hits listed above'); });
+    ['mac', 'ph', 'arc', 'cap', 'cav', 'hk', 'hk3', 'hk2', 'cl', 'step', 'pan'].forEach(function(id){ KM.mark($(id), 'tree', 'its moves carry the ticks, taps, snaps, swishes and hits listed above'); });
     ['bg', 'stk', 'ac1', 'ac2', 'kc1', 'kc2', 'cur', 'rp0', 'rp1', 'rp2', 'lp', 'shd', 'pshd'].forEach(function(id){ KM.mark($(id), 'self', 'its tick, tap, snap or swish above'); });
     KM.mark($('dust'), 'tree', 'ambient dust in the light, no cue'); KM.mark($('cam'), 'self', 'the camera: no cue of its own');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
@@ -790,7 +790,7 @@ var KM = (function(){
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     $('bl1').style.transform = 'translate(' + (60 + 70 * Math.sin(TAU * u)).toFixed(2) + 'px,' + (-40 + 30 * Math.cos(TAU * u * 2)).toFixed(2) + 'px)';
     // ---- the iPhone: floats a little; the mail to yourself is sent (the sheet PULLS away up), the bubble is selected, "Copy" DROPS in and is tapped ----
-    var fy = 3 * Math.sin(TAU * u * 3); $('ph').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('pshd').style.transform = 'scaleX(' + (1 - .02 * Math.sin(TAU * u * 3)).toFixed(4) + ')';
+    var fy = 3 * Math.sin(TAU * u * 3); $('ph').style.transform = 'translateY(' + fy.toFixed(2) + 'px) scale(1.07)'; $('pshd').style.transform = 'scaleX(' + (1 - .02 * Math.sin(TAU * u * 3)).toFixed(4) + ')';
     var my = t < A.loop ? -230 * EIN(P(t, A.send + .06, A.send + .4)) : 230 * (1 - EASE(P(t, A.loop, A.loop + .45)));
     $('pml').style.transform = 'translateY(' + my.toFixed(2) + 'px)';
     var pr = function(el, tap, x, y){ var q = P(t, tap, tap + .4); el.style.left = (x - 17) + 'px'; el.style.top = (y - 17) + 'px'; el.style.opacity = (.6 * Math.sin(Math.PI * q)).toFixed(3); el.style.transform = 'scale(' + mix(.4, 1.5, E.out3(q)).toFixed(3) + ')'; };
@@ -808,8 +808,8 @@ var KM = (function(){
     var pf = ((t - A.arc1) / .9) % 1, pp = AP.getPointAtLength(mix(a, b, cl(pf))), pk = vis > LEN * .9 && !drawing ? Math.sin(Math.PI * cl(pf)) : 0;
     $('apl').setAttribute('cx', pp.x.toFixed(2)); $('apl').setAttribute('cy', pp.y.toFixed(2)); $('apl').style.opacity = (pk * .9).toFixed(3);
     // ---- Command and V keycaps: RISE from the keyboard, press, PULL away down ----
-    [['kc1', 282, A.k1, A.k1b], ['kc2', 338, A.k2, A.k2b]].forEach(function(q){ var tk = t < q[3] - .4 ? q[2] : q[3], r = BACK(P(t, tk - .3, tk - .04), 1.0), o = Math.max(EIN(P(t, tk + .8, tk + 1.1)), EIN(P(t, A.loop - .15, A.loop + .15))), pz = Math.sin(Math.PI * P(t, tk - .04, tk + .14));
-      var el = $(q[0]); el.style.opacity = (cl(P(t, tk - .3, tk - .18)) * (1 - cl(Math.max(P(t, tk + .85, tk + 1.1), P(t, A.loop - .1, A.loop + .15))))).toFixed(3); el.style.transform = 'translate(' + q[1] + 'px,' + (552 + 60 * (1 - r) + 3 * pz + 50 * o).toFixed(2) + 'px) scale(' + (1 - .08 * pz).toFixed(4) + ')'; });
+    [['kc1', 290, A.k1, A.k1b], ['kc2', 346, A.k2, A.k2b]].forEach(function(q){ var tk = t < q[3] - .4 ? q[2] : q[3], r = BACK(P(t, tk - .3, tk - .04), 1.0), o = Math.max(EIN(P(t, tk + .8, tk + 1.1)), EIN(P(t, A.loop - .15, A.loop + .15))), pz = Math.sin(Math.PI * P(t, tk - .04, tk + .14));
+      var el = $(q[0]); el.style.opacity = (cl(P(t, tk - .3, tk - .18)) * (1 - cl(Math.max(P(t, tk + .85, tk + 1.1), P(t, A.loop - .1, A.loop + .15))))).toFixed(3); el.style.transform = 'translate(' + q[1] + 'px,' + (580 + 60 * (1 - r) + 3 * pz + 50 * o).toFixed(2) + 'px) scale(' + (1 - .08 * pz).toFixed(4) + ')'; });
     // ---- the Mac's Notes window: the copied line DROPS in on the paste, a green tick; at the loop the lines slide out to the left ----
     var lo1 = EIN(P(t, A.loop - .05, A.loop + .3)), lo2 = EIN(P(t, A.loop + .1, A.loop + .45));
     var d1 = BACK(P(t, A.pst1, A.pst1 + .3)), d2 = BACK(P(t, A.pst2, A.pst2 + .3));
@@ -835,15 +835,18 @@ var KM = (function(){
     var hw = $('hkw') ? $('hkw').offsetWidth + 10 : 420, sk = IO(P(t, A.stk, A.stk + .3));
     $('stk').style.width = (hw * sk).toFixed(1) + 'px'; $('stk').style.opacity = (hState === 0 && t < A.loop ? cl(P(t, A.stk, A.stk + .08)) * hko : 0).toFixed(3); $('stk').style.transform = 'translateY(' + hky.toFixed(2) + 'px)';
     $('hk').style.color = hState === 0 && t < A.loop ? 'rgba(242,242,240,' + mix(1, .38, P(t, A.stk + .1, A.stk + .35)).toFixed(3) + ')' : '#f2f2f0';
+    // frame 0 reads as the whole question: "Emailing / yourself, still?"
+    // the promise (3.6 s): "1 switch makes it work." DROPS in under the struck hook and PULLS away with it; answered by the panel's toggle
+    var pq = dropPull(t, A.prom, A.pIn - .28, 30, -6); $('hk3').style.opacity = (t < A.loop ? pq.o : 0).toFixed(3); $('hk3').style.transform = 'translateY(' + pq.y.toFixed(2) + 'px)';
     // line 2 under the big word, each word arriving on its spoken word
     var h2 = '', h2o = 1, h2y = hky, wl2;
     var wspan = function(list, starts, from){ return list.map(function(w, j){ var k2 = cl((t - Math.max(starts[j], from)) / .18); return '<span style="opacity:' + k2.toFixed(2) + ';transform:translateY(' + ((1 - E.out3(k2)) * 8).toFixed(1) + 'px)">' + w + '</span>'; }).join(''); };
-    if (t < A.stk) { h2 = wspan(['yourself', 'from', 'your', 'phone?'], WORDS1, 0); h2o = 1 - IO(P(t, A.stk - .18, A.stk - .02)); h2y = 0; }
+    if (t < A.stk) { h2 = '<span>yourself,</span><span>still?</span>'; h2o = 1 - IO(P(t, A.stk - .18, A.stk - .02)); h2y = 0; }
     else if (t < A.pIn + .3) { h2 = wspan(['<b>Copy</b>', 'there,', '<b>paste</b>', 'here.'], WORDS2, A.stk + .02); h2o = hko; }
     else if (hState === 1) { h2 = '<span>Apple Account</span>'; h2o = hko * cl(P(t, A.same + .12, A.same + .3)); }
     else if (hState === 2) { h2 = '<span>to paste on your Mac</span>'; h2o = hko * cl(P(t, A.thn + .42, A.thn + .6)); }
     else h2o = 0;
-    if (t >= A.loop) h2o = 0;
+    if (t >= A.loop) { h2 = '<span>yourself,</span><span>still?</span>'; h2o = hko; h2y = hky; }
     if (h2 !== lastH2) { $('hk2').innerHTML = h2; lastH2 = h2; }
     $('hk2').style.opacity = h2o.toFixed(3); $('hk2').style.transform = 'translateY(' + h2y.toFixed(2) + 'px)';
     // ---- "Same": the two account chips DROP onto the iPhone and the Mac, the account link draws, the amber caveat slides in; all PULL away on "Then" ----

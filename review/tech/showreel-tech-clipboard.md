@@ -6,11 +6,11 @@ Base: showreel-tech-watch-unlock (5 Dec, CRITIC: READY v2, judged good by the cl
 
 Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 6 Dec, simulated voice):
 1. Topic: PASS: anyone with an iPhone and a Mac moves text between them (mailing or messaging themselves); not made before; A1 (17.4 s) pass, A2 (copy, arc, paste and tick by 2.6 s) pass, A3 (one fix) pass, A6 (real product) pass, A7 (the chore moving at 0 s: the mail sheet sent at 0.5 s; "Emailing" 192 px; proof by 3 s), L2 T1-T6 pass on the sheet
-2. Frame 0: PASS: SUBJECT FILL: 33% at frame 0 (by design: L2 keeps one product in the 45-62 % band with the hook and caption zones, so a fill of 40 % does not apply; the laptop is 66.5 % of the width, bigger than watch-unlock's 55 %); HOOK: clear of the subject; frame 0 is a mail to yourself on the iPhone ("To: Me", "Gate B12 14:05") beside the Mac with an empty Notes window, under "Emailing" with its caret
+2. Frame 0: PASS: SUBJECT FILL: 33% at frame 0 (by design: L2 keeps one product in the 45-62 % band with the hook and caption zones, so a fill of 40 % does not apply; the laptop is 70.6 % of the width, bigger than watch-unlock's 55 %); HOOK: clear of the subject; frame 0 is a mail to yourself on the iPhone ("To: Me", "Gate B12 14:05") beside the Mac with an empty Notes window, under "Emailing" with its caret and "yourself, still?"
 3. Safe zone: PASS: SAFE ZONE: ok at rest (stills run 6 Dec; the only outside hits are moves on purpose: the step header sliding in from the right edge at 6.5 s, "Same" dropping in from above and the step header sliding out at 11.0 s, "Emailing" dropping back at 17.0 s; T3b makes these slides and drops); TEXT CLEAR ok in PREFLIGHT-ALL (one waiver: the iPhone stands in front of the laptop corner)
 4. No overlap: PASS: OVERLAP: none; BAND: clear (the camera push is anchored at y 600 css so the laptop base stays above the caption band)
 5. Motion: PASS: STATIC STRETCH: none (least change 0.5 at 0 s, median 2.8)
-6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; 32 css = 64 px words, one line of at most 22 characters, top at 64.8 %; TEXT FIT: all text inside its box
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; 32 css = 64 px words, one line of at most 22 characters, top at 70.4 %; TEXT FIT: all text inside its box
 7. Voice: PASS: PREFLIGHT voice fits: 44 words, 5 sentences, af_heart 1.0, first sentence at 1.3 s; DUR 17.4 s set from the simulated voice (span about 14.6 s), the draft confirms the real length and the tail
 8. Sound: PASS: our audio kit unchanged (as watch-unlock): a tick on every word, tap, click, key, chip, icon and tick; swishes on the send, arcs and slides; snaps on the keys; hits and resolve chords on both pastes; bed .5 ducked 4 dB; ELEMENT SOUND 63 of 63 (100 %)
 9. Payoff: PASS: "⌘V" in green, the second line "Seat 14C" lands in Notes with the green tick, held about 1 s, then the loop to frame 0
@@ -34,4 +34,6 @@ Owner bar (design/owner-bar.md): one fix, 17.4 s, real product, the answer by 2.
 PREMIUM: animation 8/10 (builder: every scene change a move, the copy-arc-paste in 1.3 s, the row-to-header and toggle-to-tick morphs), cleanliness 8/10, premium 7.5/10; the outside reviewer scores it next
 
 ## Builder, stills (6 Dec): STILLS CHECK APPROVED in the direction card; sheet review/tech/showreel-tech-clipboard.stills.jpg (each frame next to watch-unlock at the same beat). Waiting for the owner chat's go before the draft.
-PREFLIGHT-ALL: PASS f05847af (showreel-tech-clipboard, 15 s)
+
+## Builder, stills v2 (6 Dec): the owner chat's three changes (whole question at frame 0, the promise "1 switch makes it work." at 3.6 s with the panel 0.5 s earlier, devices lower and larger: laptop 70.6 % wide, base at 67 %, caption at 70.4 %); SAFE ZONE ok at rest, OVERLAP none, BAND clear, TEXT CLEAR ok, continuity 59 %, ELEMENT SOUND 63/63, last frame = frame 0. Waiting for the go before the draft.
+PREFLIGHT-ALL: PASS 64a0fa1b (showreel-tech-clipboard, 15 s)
