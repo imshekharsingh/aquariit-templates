@@ -47,3 +47,6 @@ A-B-A flicker: none. Only fail: a one-frame jump at 3.17 s (line 2 "your Mac pas
 
 ## Builder, draft 5 (run 47504712114, 5 Dec, on main with the d4 fixes): DRAFT: PASS be23a40f
 No flicker, no one-frame jump (16x9 tiles), ENDING 1.4 s, N14 -3 ms, LOUD -14.0, POP, DEAD, VARIETY PASS; WARN N7 0.67 s, N5 0.00, N4 33 % (192 px words at 0, 3, 15 s), LAB still gap 1.6 s (rule 1.5 s, report only). N7 left as is: shorter moves would raise the px a frame (the draft fails fast moves on contrasty UI over about 10 px a frame) and need another draft. Next: ONE Showreel render.
+
+## Builder, render (Showreel run 47505201867 on main 3b95b701, 5 Dec): OUTPUT QA PASS
+15.50 s, -13.9 LUFS / -2.8 dBTP, ENDING 1.4 s, FLICKER none at 60 fps, POP, DEAD, VARIETY, SOUND, EDGES, COLOUR PASS; WARN LOOK contrast 0.103 (gold 0.172), LICENCE, N5 0.00. N7 0.53 s (WARN, limit 0.45), N14 -2 ms PASS, LAB still gap 1.1 s PASS, N4 keyword 182 px at 1080 (4.1x) inside the rule. Left: independent reviewer (owner chat starts it).
