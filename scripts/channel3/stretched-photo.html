@@ -27,7 +27,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--paper);color
 #warm{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:0;background:radial-gradient(80% 55% at 35% 45%,rgba(255,196,120,.13),rgba(255,196,120,0) 75%)}
 #vig{left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:60;background:radial-gradient(120% 90% at 50% 48%,rgba(0,0,0,0) 58%,rgba(40,30,15,.10) 100%)}
 #ov{left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:20}
-#folio{left:32px;top:130px;font:500 17px/1 var(--mono);letter-spacing:.08em;color:var(--ink2);z-index:40;white-space:nowrap}
+#folio{left:32px;top:130px;font:500 18px/1 var(--mono);letter-spacing:.08em;color:var(--ink2);z-index:40;white-space:nowrap}
 #hook{left:32px;top:149px;width:450px;z-index:40;font-family:var(--serif);color:var(--ink);pointer-events:none}
 #hook .l1{display:block;font:400 68px/.96 var(--serif);letter-spacing:-.01em;white-space:nowrap}
 #hook .l2{display:block;position:relative;height:104px;margin-top:-4px}
@@ -36,24 +36,24 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--paper);color
 #cap{left:32px;top:720px;width:420px;height:42px;font:600 31px/1.25 var(--sans);letter-spacing:-.01em;color:var(--ink);white-space:nowrap;z-index:40}
 #cap span{display:inline-block;margin-right:.26em;position:relative}
 #cap span i{position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--blue);transform-origin:0 50%;font-style:normal}
-.mm{position:absolute;font:500 17px/1 var(--mono);letter-spacing:.08em;color:var(--ink2);white-space:nowrap;z-index:22;opacity:0}
+.mm{position:absolute;font:500 18px/1 var(--mono);letter-spacing:.08em;color:var(--ink2);white-space:nowrap;z-index:22;opacity:0}
 #shadow{left:46px;top:312px;width:424px;height:392px;border-radius:2px;background:#FFFDF8;box-shadow:0 7px 20px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.14)}
 .poster{position:absolute;left:46px;top:312px;width:424px;height:392px;background:#FFFDF8;overflow:visible;transform-origin:50% 50%}
 .poster .tt{position:absolute;left:0;right:0;top:10px;text-align:center;font:400 46px/1 'Archivo Black',var(--sans);letter-spacing:.01em;color:#1d1a16;white-space:nowrap}
 .poster .ph{position:absolute;left:10px;top:64px;width:404px;height:202px;overflow:hidden;background:#efe6d6 repeating-linear-gradient(45deg,rgba(92,86,75,.0) 0 9px,rgba(92,86,75,.0) 9px 18px)}
 .poster .ph .hx{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(45deg,rgba(92,86,75,.55) 0 3px,transparent 3px 12px)}
 .poster .ph svg{position:absolute;left:0;top:0;width:404px;height:202px;display:block}
-.poster .gh{position:absolute;left:10px;top:18.55px;width:404px;height:404px;opacity:0;z-index:0}
+.poster .gh{position:absolute;left:10px;top:18.55px;width:404px;height:404px;opacity:0;z-index:0;clip-path:inset(0 0 30.5px 0)}
 .poster .gh svg{width:404px;height:404px;display:block}
 .poster .nm{position:absolute;left:0;right:0;top:276px;text-align:center;font:400 27px/1 'Archivo Black',var(--sans);color:#1d1a16;white-space:nowrap}
-.poster .ds{position:absolute;left:0;right:0;top:308px;text-align:center;font:500 15px/1 var(--sans);color:#4a443a;letter-spacing:.02em;white-space:nowrap}
+.poster .ds{position:absolute;left:0;right:0;top:304px;text-align:center;font:500 18px/1 var(--sans);color:#4a443a;letter-spacing:.02em;white-space:nowrap}
 .poster .tabs{position:absolute;left:0;top:335px;width:424px;height:57px}
 .poster .tb{position:absolute;top:0;width:53px;height:57px;border-left:1.5px dashed rgba(29,26,22,.35);transform-origin:50% 0;background:#FFFDF8}
 .poster .tb:first-child{border-left:0}
 .poster .tb b{position:absolute;left:0;right:0;top:4px;bottom:4px;display:flex;align-items:center;justify-content:center;font:600 12px/1 var(--sans);color:#2c2820;letter-spacing:.06em;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
 .poster .cut{position:absolute;left:0;right:0;top:334px;height:0;border-top:1.5px dashed rgba(29,26,22,.35)}
 #pA{z-index:3}#pB{z-index:4}
-#hook .tick{position:absolute;top:30px;width:56px;height:46px;overflow:visible}
+#hook .tick{position:absolute;top:26px;width:56px;height:46px;overflow:visible}
 </style>
 </head>
 <body>
@@ -741,11 +741,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<path d="M170 222 L100 212 M170 228 L98 232 M230 222 L300 212 M230 228 L302 232" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round"/>' +
       '<rect width="400" height="400" fill="url(#' + p + 'lt)"/><rect width="400" height="400" fill="url(#' + p + 'vg)"/>'; }
   function poster(id, after){
-    var tabs = ''; for (var i = 0; i < 8; i++) tabs += '<div class="tb" style="left:' + (i * 53) + 'px"><b>MISO</b></div>';
+    var tabs = ''; for (var i = 0; i < 8; i++) tabs += '<div class="tb" style="left:' + (i * 53) + 'px"></div>';   // plain tear-off strips: no per-tab text (labels stay 36 px+ or none)
     var vb = after ? '0 45 400 200' : '0 0 400 400';
     $(id).innerHTML = '<div class="tt">LOST CAT</div>' + (after ? '<div class="gh"><svg viewBox="0 0 400 400">' + cat('g') + '</svg></div>' : '') +
       '<div class="ph"><div class="hx"></div><svg viewBox="' + vb + '" preserveAspectRatio="none">' + cat(id) + '</svg></div>' +
-      '<div class="nm">MISO</div><div class="ds">Grey tabby · very shy · answers to her name</div><div class="cut"></div><div class="tabs">' + tabs + '</div>'; }
+      '<div class="nm">MISO</div><div class="ds">Grey tabby · very shy</div><div class="cut"></div><div class="tabs">' + tabs + '</div>'; }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(5); KM.reset(DUR);
@@ -775,7 +775,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       html += '<span style="opacity:' + (on ? 1 : .38).toFixed(2) + '">' + w.d.replace(/</g, '') + (cur ? '<i style="transform:scaleX(' + k.toFixed(3) + ')"></i>' : '') + '</span>'; });
     var c = $('cap'); if (c.dataset.h !== html) { c.innerHTML = html; c.dataset.h = html; } c.style.opacity = html ? 1 : 0; }
   function hook(t){ var h = $('hook');
-    if (!h._b) { h.innerHTML = '<span class="l1">This photo got</span><span class="l2"><span class="w" id="hr" style="color:' + RED + '">stretched.</span><span class="w" id="hb" style="color:' + BLUE + ';font-size:80px;top:14px">cropped.</span>' +
+    if (!h._b) { h.innerHTML = '<span class="l1">This photo got</span><span class="l2"><span class="w" id="hr" style="color:' + RED + '">stretched.</span><span class="w" id="hb" style="color:' + BLUE + ';font-size:92px;top:-6px">cropped.</span>' +
         '<i id="hst" style="position:absolute;left:-6px;top:58px;height:5px;border-radius:3px;background:' + RED + ';transform-origin:0 50%;transform:scaleX(0) rotate(-2deg);box-shadow:0 1px 1.5px rgba(80,20,10,.28)"></i>' +
         '<svg class="tick" id="htk" viewBox="0 0 56 46"><path id="htkp" d="M4 24 L20 40 L52 6" fill="none" stroke="' + BLUE + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>'; h._b = 1;
       $('htk').style.left = ($('hb').offsetWidth + 14) + 'px'; $('hst').style.width = ($('hr').offsetWidth + 10) + 'px'; }
@@ -787,19 +787,20 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     $('hb').style.opacity = P(sw, .55, 1).toFixed(3); $('hb').style.transform = 'translateY(' + ((1 - sw) * -14).toFixed(2) + 'px)';
     var tk = E.out3(P(t, A.wend + .05, A.wend + .3)) * (1 - P(t, A.back, A.back + .25)); $('htkp').style.strokeDasharray = '1 1'; $('htkp').style.strokeDashoffset = (1 - tk).toFixed(4); $('htk').style.opacity = tk > .01 ? 1 : 0; }
   function label(id, x, y, txt, k, col, anchor){ var e = DT.svg(id, 'text'); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('fill', col || INK); e.setAttribute('font-family', 'JetBrains Mono'); e.setAttribute('font-weight', 500);
-    e.setAttribute('font-size', 17); e.setAttribute('letter-spacing', '1.4'); e.setAttribute('text-anchor', anchor || 'start'); e.setAttribute('stroke', '#FFFDF8'); e.setAttribute('stroke-width', 5); e.setAttribute('paint-order', 'stroke'); e.setAttribute('stroke-linejoin', 'round');
+    e.setAttribute('font-size', 18); e.setAttribute('letter-spacing', '1.45'); e.setAttribute('text-anchor', anchor || 'start'); e.setAttribute('stroke', '#FFFDF8'); e.setAttribute('stroke-width', 5); e.setAttribute('paint-order', 'stroke'); e.setAttribute('stroke-linejoin', 'round');
     if (e.textContent !== txt) e.textContent = txt; k = cl(k); e.style.opacity = k.toFixed(3); e.setAttribute('transform', 'translate(0 ' + ((1 - E.out3(k)) * 6).toFixed(2) + ')'); return e; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     // the camera: one slow push 1.00 -> 1.05 on the poster's centre over the reel, eased back to 1.00 under the loop wipe (frame 0 = last frame)
-    var z = 1 + .045 * E.inOut3(P(t, 0, A.back)) * (1 - E.inOut3(P(t, A.back - .3, DUR))), cx = CX, cy = PY + PHH / 2;
+    var z = 1 + .045 * E.inOut3(P(t, 0, A.back)) * (1 - E.inOut3(P(t, A.back - .3, DUR))), cx = CX, cy = PY + PHH / 2;   // anchored a little above centre: the poster grows more down than up, clear of the hook
     var w2 = 2 * Math.PI / DUR, dx = 6 * Math.sin(3 * w2 * t) + 2 * Math.sin(7 * w2 * t + 2), dy = 5 * Math.sin(4 * w2 * t + 1) + 1.5 * Math.sin(9 * w2 * t);   // a hand-held drift, whole cycles over the reel (frame 0 = last frame)
     $('world').style.transform = 'translate(' + (cx * (1 - z) + dx - 6 * Math.sin(3 * w2 * 0) - 2 * Math.sin(2)).toFixed(2) + 'px,' + (cy * (1 - z) + dy - 5 * Math.sin(1)).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
     // the pencil line: hidden at the left edge at frame 0; the fix wipe left to right on "crop"; it lies down past the right edge; it stands up
     // again on "stretch" and comes back to x 50 % (the proof); the last 0.5 s it wipes right to left, back to frame 0
     var MV = [{ t: A.peek, d: .3, x: PX + PW * .42, e: 'expo' }, { t: A.peek + .65, d: .3, x: PX - 26 }, { t: A.wipe, d: .45, x: PX + PW + 26, e: 'expo' }, { t: A.proof, d: .5, x: CX }, { t: A.back, d: .45, x: PX - 26 }], x = PEN.at(t, MV, PX - 26), xp = PEN.at(t - .08, MV, PX - 26);
     var up = P(t, A.peek - .14, A.peek) * (1 - P(t, A.peek + .95, A.peek + 1.1)) + P(t, A.wipe - .16, A.wipe) * (1 - P(t, A.wend + .25, A.wend + .5)) + P(t, A.proof - .2, A.proof) * (1 - P(t, DUR - .12, DUR));
-    PEN.line(t, x, { y: PY, h: PHH }, up, xp); PEN.split($('pA'), $('pB'), x, { x: PX, w: PW });
+    PEN.line(t, x, { y: PY + 24, h: PHH - 24 }, up, xp);   // the top end starts 6 px inside the poster, clear of the hook's descenders
+    PEN.split($('pA'), $('pB'), x, { x: PX, w: PW });
     // the fault: a pencil ring round the squashed face by 0.45 s, a two-headed arrow under it by 0.75 s; they go when the fix starts
     var fo = 1 - P(t, A.peek - .3, A.peek - .05);
     PEN.mark('ring', PEN.ring(CX, BOX.y + 88, 120, 68), E.inOut3(P(t, .08, .44)), { o: fo });
@@ -824,11 +825,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     $('warm').style.opacity = (E.out3(P(t, A.wipe, A.wipe + .6)) * (1 - P(t, A.back, A.back + .45))).toFixed(3);
     var bump = 1 + .02 * Math.sin(Math.PI * P(t, A.wend, A.wend + .3));
     $('pA').style.transform = $('pB').style.transform = $('shadow').style.transform = 'scale(' + bump.toFixed(4) + ')';
-    var gh = $('pA').querySelector('.gh'); gh.style.opacity = (.42 * P(t, A.fill - .05, A.fill + .25) * (1 - P(t, A.trim, A.trim + .4))).toFixed(3);
-    gh.style.transform = 'scaleY(' + (1 - .06 * E.inOut3(P(t, A.trim, A.trim + .4))).toFixed(4) + ')';
-    var kc = P(t, A.trim, A.trim + .25) * (1 - P(t, A.proof - .3, A.proof));   // cobalt crop corners mark the box the photo now fills
+    var gh = $('pA').querySelector('.gh'); gh.style.opacity = (.62 * P(t, A.fill - .05, A.fill + .2) * (1 - P(t, A.trim + .15, A.trim + .3))).toFixed(3);
+    gh.style.transform = 'scaleY(' + (1 - .5 * E.inOut3(P(t, A.trim, A.trim + .25))).toFixed(4) + ')';   // "trim": the spill snaps back to the box
+    var kc = P(t, A.fill, A.fill + .25) * (1 - P(t, A.proof - .3, A.proof));   // cobalt crop corners land with the spill on "Fill"   // cobalt crop corners mark the box the photo now fills
     [[0, 0, 1, 1], [1, 0, -1, 1], [0, 1, 1, -1], [1, 1, -1, -1]].forEach(function(c, i){ var x0 = BOX.x + c[0] * BOX.w, y0 = BOX.y + c[1] * BOX.h;
-      DT.line('cc' + i + 'a', x0, y0, x0 + c[2] * 26, y0, kc, BLUE, 4); DT.line('cc' + i + 'b', x0, y0, x0, y0 + c[3] * 26, kc, BLUE, 4); });
+      DT.line('cc' + i + 'a', x0, y0, x0 + c[2] * 34, y0, kc, BLUE, 6); DT.line('cc' + i + 'b', x0, y0, x0, y0 + c[3] * 34, kc, BLUE, 6); });
     // the proof: the line parked at x 50 %, a mono word on each half
     var kp = P(t, A.proof + .45, A.proof + .7) * (1 - P(t, A.back - .25, A.back));
     label('pl', BOX.x + 10, BOX.y + BOX.h - 12, 'CROPPED', kp, BLUE); label('pr', BOX.x + BOX.w - 10, BOX.y + BOX.h - 12, 'STRETCHED', kp, RED, 'end');
