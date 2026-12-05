@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-06 · claude/hold-rebuilds-6dec · owner chat: both rebuilds held
+- Client 01:00 IST 6 Dec: Turns Out stretched-photo and tech stolen-device judged not good enough; both hidden with hold notes (design/rebuild-report-2026-12-06.md). No Turns Out on 6 Dec, no tech on 7 Dec. Turns Out and tech builds paused until the client reads the method change. Web posts as normal on the proven web method.
+
 ## 2026-12-05 · claude/hold-c3-open-hours · owner chat: Turns Out open-hours held
 - Client 5 Dec: hold showreel-c3-open-hours (CRITIC: READY v1 but "not matching the expectations"); hidden with a hold note. The other account rebuilds Turns Out for 6 Dec in look v2 and tech for 7 Dec (brief "Rebuild 6-7 Dec", $30 cap per reel); this account's 6 Dec Turns Out and 7 Dec tech builds are skipped.
 
