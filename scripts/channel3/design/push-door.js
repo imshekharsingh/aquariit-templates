@@ -112,7 +112,7 @@
     var q = function(s){ return d.querySelector(s); };
     return { d: d, qq: q('.qq'), lf: q('.lf'), sh: q('.shade'), sp: q('.spill'), inn: q('.in'), q2: q('.q2'), ans: d.querySelectorAll('.ans span'), stk: q('.stk'), plt: q('.plt'), pg: q('.pglow'), ring: q('.ring'),
       hw: q('.hw'), bg: q('.bglow'), so: d.querySelectorAll('.so'), pq: q('.pq'), arr: q('.arr'), rat: q('.rat'), bef: q('.bef'), path: q('.path'), t1: q('.t1'), t2: q('.t2'),
-      bp: q('.bpill'), ap: q('.apill'), pd: d.querySelectorAll('.pd') };
+      bk: q('.in .bk'), bp: q('.bpill'), ap: q('.apill'), pd: d.querySelectorAll('.pd') };
   }
   var DA, DB;
   function at(w, n){ return V.at(w, n); }
@@ -251,6 +251,11 @@
     t = Math.max(0, Math.min(DUR, t));
     var c = cam(t), w = $('world'); w.style.transformOrigin = '0 0';
     w.style.transform = 'translate(' + (270 - c[0] * c[2]).toFixed(2) + 'px,' + (480 - c[1] * c[2]).toFixed(2) + 'px) scale(' + c[2].toFixed(4) + ')';
+    // the cafe behind the glass blurs with the camera's speed (a depth-of-field motion blur, a pure function of t): fine repeating shelves
+    // moving fast would otherwise alias frame to frame (A B A flicker at 30 and 60 fps)
+    var c0 = cam(t - 1 / 60), c1 = cam(t + 1 / 60), sp = (Math.abs(c1[0] - c0[0]) + Math.abs(c1[1] - c0[1])) * c[2] * 30 + Math.abs(c1[2] - c0[2]) * 30 * 700;
+    var bl = (2.4 + Math.min(7, sp * .012)).toFixed(2) + 'px';
+    [DA, DB].forEach(function(D){ D.bk.style.filter = 'blur(' + bl + ')'; });
     draw(DA, t, true); draw(DB, t - DUR, false);
     subs(t);
   }
