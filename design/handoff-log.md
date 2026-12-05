@@ -2068,3 +2068,6 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/tech-watch-unlock-d2..d5 · Tech showreel-tech-watch-unlock: drafts 1-4, paused at the cap
 - Drafts 1-4 failed only on FLICKER (fast panel slide, perspective lid close, cursor at about 140 px a frame, step title swap, click ring, then a one-frame jump at 3.17 s); each fixed; ENDING 1.4 s, N14 -1..-10 ms, LOUD -14.0 pass from draft 2. Branch -d5 has the 3.17 s fix and smoother exits, not drafted. Paused at the $13 cap (owner chat): left = draft 5, its draft.md, ONE render, Output QA, merge check, render message.
 - Lesson: probe flicker locally at 30 fps with the tile A-B-A and one-frame-jump tests before each draft (tool idea: scripts/qa local flicker probe); motion faster than about 10 px a frame on contrasty UI fails the draft. Track real spend, not an estimate.
+## 2026-12-05 · claude/tech-watch-unlock-d6 · Tech showreel-tech-watch-unlock: draft 5 PASS (cap $4)
+- Done: the d5 fixes were already on main (#2226). Draft run 47504712114 on main: DRAFT: PASS be23a40f, 15.5 s, FLICKER none (no one-frame jump), ENDING 1.4 s, N14 -3 ms; WARN N7 0.67 s (not changed: shorter moves risk new flicker fails), N5 0.00, N4 33 %, LAB still gap 1.6 s. draft.md committed; review-gate passes.
+- Left: ONE Showreel render, Output QA, merge check, captions.json postOn, owner chat message.
