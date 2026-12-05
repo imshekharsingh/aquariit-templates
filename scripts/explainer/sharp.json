@@ -1,0 +1,101 @@
+{
+ "name": "showreel-60-sharp",
+ "seek": "scripts/explainer/sharp.html",
+ "style": "From the showreel-59-label template (5 Dec 2026): near-black ground, ONE orchid accent (hue 283), a huge two-word headline top-left per beat (1x vs 2x. / Stretched. / Add 2x. / Sharp.), a grey number before one principle line, a tiny mono tag row, ONE phone with a light shop page of an invented coffee brand (Fernway), a compare lens on its fine-line logo (1x blurry | 2x sharp) dragged by one fading tap dot, the shared slide of phone and code card (0.4 s, one curve), and a loop back to the frame-0 split.",
+ "dur": 13.2,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.7,
+ "palette": "black",
+ "voice": {
+  "text": "Why is your logo blurry on phones? This screen draws two pixels for every one, so a normal image gets stretched. Add a sharper file, twice the size, with srcset 2x. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.35,
+  "at": [
+   0.85,
+   null,
+   null,
+   null
+  ]
+ },
+ "say": {
+  "srcset": "[srcset](/sˈɔɹsˌɛt/)",
+  "2x": "[2x](/tˈuˌɛks/)"
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    84,
+    288,
+    456,
+    735
+   ],
+   "subject": [
+    84,
+    288,
+    456,
+    735
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "blurry"
+   },
+   "after": {
+    "say": "follow"
+   },
+   "span": 1.5
+  },
+  "textclear_ok": [
+   [
+    0.2,
+    2.0,
+    "the tap dot and the lens knob sit on the lens on purpose (the dot drags the compare divider)"
+   ],
+   [
+    3.0,
+    7.4,
+    "the pixel grid and the lens sit over the page between the logo and the product on purpose (the lens is the magnifier)"
+   ],
+   [
+    7.0,
+    10.6,
+    "the code card sits beside the phone on purpose (the shared slide), its highlight sweep sits on its own text"
+   ]
+  ]
+ },
+ "caption": "Why is your logo blurry on phones? 🔍 Many phone screens draw two (or more) screen pixels for every CSS pixel, so a normal 1x image gets stretched and goes soft.\n\nThe fix is one attribute: give the browser a second file, twice the size, with srcset and the 2x descriptor.\n\n<img src=\"logo.png\"\n  srcset=\"logo@2x.png 2x\">\n\nThe src file counts as 1x; on a screen of double density the browser picks the 2x file (MDN). In the reel the same logo is soft at 1x and sharp at 2x.\n\n💾 Save this for your next header, and send it to the friend whose logo looks fuzzy.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "srcset 2x",
+  "blurry logo on phone",
+  "retina images html",
+  "responsive images",
+  "device pixel ratio",
+  "html img tips",
+  "web dev tips"
+ ],
+ "hashtags": [
+  "#html",
+  "#webdev",
+  "#frontenddev",
+  "#webdevelopment",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+   "note": "MDN img (page source mdn/content, read 5 Dec 2026): a pixel density descriptor: to provide an image resource to be used when the pixel density is double the standard density, use the pixel density descriptor 2x; with x descriptors the src image counts as 1x; the example adds a high-resolution version of a logo with srcset 2x, loaded instead of the src image on high-resolution devices."
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio",
+   "note": "MDN devicePixelRatio (page source, read 5 Dec 2026): the ratio of the resolution in physical pixels to the resolution in CSS pixels; 2 is expected for HiDPI/Retina displays. The reel's phone is drawn at 2 and the voice says 'this screen'."
+  }
+ ],
+ "max_len": 18
+}

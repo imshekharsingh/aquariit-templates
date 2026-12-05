@@ -4074,5 +4074,55 @@
    ],
    "accent": 1
   }
+ },
+ "showreel-60-sharp": {
+  "about": "5 Dec web reel: next topic in design/topic-bank.md (srcset 2x, the logo that is blurry on a phone); MDN img and devicePixelRatio read 5 Dec; built from the showreel-59-label template (CRITIC: READY 4 Dec); the fix shown by 1 s (the compare lens dragged to 2x)",
+  "aiLabel": false,
+  "caption": "Why is your logo blurry on phones? 🔍 Many phone screens draw two (or more) screen pixels for every CSS pixel, so a normal 1x image gets stretched and goes soft.\n\nThe fix is one attribute: give the browser a second file, twice the size, with srcset and the 2x descriptor.\n\n<img src=\"logo.png\"\n  srcset=\"logo@2x.png 2x\">\n\nThe src file counts as 1x; on a screen of double density the browser picks the 2x file (MDN). In the reel the same logo is soft at 1x and sharp at 2x.\n\n💾 Save this for your next header, and send it to the friend whose logo looks fuzzy.\n\nFollow for one web fix a day.",
+  "channel": "web",
+  "concept": "a coffee shop page of an invented brand (Fernway) whose fine-line logo is soft on a phone: a compare lens splits it 1x blurry | 2x sharp from frame 0, one orchid tap dot drags the divider; the pixel grid shows one image pixel spread over 2 x 2 screen pixels; the code card slides in beside the phone (img src + srcset 2x) and the logo wipes sharp; loops back to the frame-0 split",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Blurry logo",
+    "on phones?"
+   ],
+   "t": 0.7
+  },
+  "experiment": {
+   "change": "a compare lens (1x | 2x) on the hero from frame 0, the payoff shown by 1 s, voice 82% of the runtime starting at 0.85 s, a seamless loop to frame 0",
+   "id": "web-compare-lens",
+   "vs": "median"
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontenddev",
+   "#webdevelopment",
+   "#csstips"
+  ],
+  "keywords": [
+   "srcset 2x",
+   "blurry logo on phone",
+   "retina images html",
+   "responsive images",
+   "device pixel ratio",
+   "html img tips",
+   "web dev tips"
+  ],
+  "palette": "black",
+  "postAt": "14:00",
+  "postOn": "2026-12-05",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "one shop page whose logo is split 1x blurry | 2x sharp under a compare lens",
+   "hookType": "question",
+   "lengthS": 13.2,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
  }
 }
