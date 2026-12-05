@@ -40,4 +40,6 @@ PREMIUM: animation 8/10 (builder: every scene change a move, the copy-arc-paste 
 ## Builder, stills v3 = v2 redo (6 Dec, client: "no connected movement, old layout"; T2 zones suspended for this reel): one continuous shot through one desk (the Mac display as the stage edge to edge, iPhone and keyboard under it), framed on ref 29 studied at 8 fps (refs-study runs 47567089550, 47567276709; strips on the sheet). Items 2-5 and 14-18 re-run on v2: SUBJECT FILL 52% at frame 0 (the Notes window is the subject); SAFE ZONE: ok at rest ("Emailing" dropping back at 18.0 s only); OVERLAP: none; BAND: clear; STATIC STRETCH: none (median 3.9); FLOW: cuts 0, dead runs none, continuity 80% (1 declared transition: the loop's camera return), strobes 0; ELEMENT SOUND: 182 of 182 (100%): ok; TEXT CLEAR ok. Waiting for the owner chat's go before the draft.
 
 ## Builder, owner chat's GO on v2 (6 Dec, client delegated): the Notes window now waits until Settings has shrunk into the Dock (11.3-11.8 s), then drops back; caption entry hidden until CRITIC: READY. Next: Draft, ONE render, Output QA.
-PREFLIGHT-ALL: PASS adac475d (showreel-tech-clipboard, 18 s)
+
+## Builder, draft 1 (run 47574658706, 6 Dec): DRAFT: FAIL VOICE only: the config kept watch-unlock's "say" entry for ID, a word this voice does not have. Removed; draft 2.
+PREFLIGHT-ALL: PASS 170682c2 (showreel-tech-clipboard, 18 s)
