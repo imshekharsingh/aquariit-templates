@@ -856,7 +856,7 @@ var KM = (function(){
     var stn = t < A.c1 ? 1 : t < A.c2 ? 2 : 3, stt = ['Open System Settings', 'Touch ID & Password', 'Switch on your watch'][stn - 1];
     if (stt !== lastSt) { $('st').textContent = stt; $('sd').textContent = stn; $('sn').textContent = stn + '/3'; lastSt = stt; }
     var tri = function(c, w){ return Math.max(0, 1 - Math.abs(t - c) / w); }, sbump = Math.min(1, E.inOut3(tri(A.c1 + .06, .2)) + E.inOut3(tri(A.c2 + .06, .2))), sdip = Math.min(1, E.inOut3(tri(A.c1, .15)) + E.inOut3(tri(A.c2, .15))); $('sd').style.transform = 'scale(' + (1 + .14 * sbump).toFixed(3) + ')'; $('st').style.opacity = (1 - .85 * sdip).toFixed(3);
-    var sel = EASE(P(t, A.c1 + .02, A.c1 + .27)); $('sel').style.top = mix(SELY[0], SELY[1], sel).toFixed(2) + 'px';
+    var sel = E.inOut3(P(t, A.c1 + .02, A.c1 + .3)); $('sel').style.top = mix(SELY[0], SELY[1], sel).toFixed(2) + 'px';
     var pb = EASE(P(t, A.c1 + .05, A.c1 + .4)); $('pA').style.opacity = (1 - pb).toFixed(3); $('pA').style.transform = 'translateX(' + (-40 * pb).toFixed(2) + 'px)'; $('pB').style.opacity = pb.toFixed(3); $('pB').style.transform = 'translateX(' + (60 * (1 - pb)).toFixed(2) + 'px)';
     [].forEach.call($('pB').children, function(el, j){ var bq = EASE(P(t, A.c1 + .1 + j * .09, A.c1 + .42 + j * .09)); el.style.opacity = bq.toFixed(3); el.style.transform = 'translateY(' + (10 * (1 - bq)).toFixed(2) + 'px)'; });
     var tgk = E.settle(P(t, A.c2 + .02, A.c2 + .3), 1.2); $('tk').style.left = mix(2, 20, tgk).toFixed(2) + 'px'; $('tg').style.background = tgk > .5 ? GRN : '#4a4d52'; $('tg').style.opacity = 1;
@@ -864,7 +864,7 @@ var KM = (function(){
     var SN = function(k){ return .5 - .5 * Math.cos(Math.PI * k); }, m1 = SN(P(t, Math.max(A.pIn + .5, A.c1 - .9), A.c1 - .05)), m2 = SN(P(t, A.c1 + .3, A.c2 - .05)), cx = mix(mix(C0.x, ROW.x, m1), TOG.x, m2), cy = mix(mix(C0.y, ROW.y, m1), TOG.y, m2) - 24 * Math.sin(Math.PI * m2);
     var press = Math.max(P(t, A.c1 - .06, A.c1) * (1 - P(t, A.c1 + .04, A.c1 + .14)), P(t, A.c2 - .06, A.c2) * (1 - P(t, A.c2 + .04, A.c2 + .14)));
     $('cur').style.transform = 'translate(' + (cx - 2).toFixed(2) + 'px,' + (cy - 2).toFixed(2) + 'px) scale(' + (1 - .14 * press).toFixed(3) + ')'; $('cur').style.opacity = (cl(P(t, A.pIn + .45, A.pIn + .65)) * (1 - P(t, A.pOut - .2, A.pOut))).toFixed(3);
-        var RP = function(el, tap, x, y){ var q = P(t, tap, tap + .34); el.style.left = (x - 20) + 'px'; el.style.top = (y - 20) + 'px'; el.style.opacity = (q > 0 && q < 1 ? .9 * (1 - q) : 0).toFixed(3); el.style.transform = 'scale(' + mix(.4, 1.6, E.out3(q)).toFixed(3) + ')'; };
+        var RP = function(el, tap, x, y){ var q = P(t, tap, tap + .45); el.style.left = (x - 20) + 'px'; el.style.top = (y - 20) + 'px'; el.style.opacity = (.55 * Math.sin(Math.PI * q)).toFixed(3); el.style.transform = 'scale(' + mix(.4, 1.6, E.out3(q)).toFixed(3) + ')'; };
     RP($('rp0'), A.c1, ROW.x, ROW.y); RP($('rp1'), A.c2, TOG.x, TOG.y);
     // ---- the phrase caption (64-72 % zone, left from x 4 %): the phrase shows, spoken words white, the current word lifted in link green ----
     var Wd = V.words, L = -.04, ph = null, html = '';
