@@ -37,7 +37,10 @@ FLICKER at 4.63, 5.30, 6.27, 9.27 s (+ more): the panel's 520 px slide, the lid'
 
 ## Builder, draft 2 (run 47501601462, 5 Dec): DRAFT: FAIL 81358721
 ENDING PASS (last word 14.1 s of 15.5 s, tail 1.4 s), N14 -10 ms, LOUD -14.0, PACE, POP, DEAD PASS; FLICKER 5.60 s (the cursor crossing the pane at about 140 px a frame) and 6.57 s (the step title swapped and dimmed in one frame). Fixed: the cursor enters 150 px from the row and travels on a sine ease, no hover highlight, the step title dips and returns around the swap and the disc grows over 0.08 s. Local 30 fps probe: none. WARN N7 0.67 s, N4 33 %, N5 (report).
-PREFLIGHT-ALL: PASS 0e09176b (showreel-tech-watch-unlock, 16 s)
 
 ## Builder, draft 3 (run 47502164200, 5 Dec): DRAFT: FAIL 96f2db3c
 Only FLICKER 6.57 s (the first click's ring appeared at 90 % in one frame); ENDING 1.4 s, N14 -5 ms PASS; WARN N7 0.57 s. Fixed: the click rings fade in and out over 0.45 s (peak 55 %), the row selection on an in-out ease.
+PREFLIGHT-ALL: PASS be23a40f (showreel-tech-watch-unlock, 15 s)
+
+## Builder, draft 4 (run 47502661344, 5 Dec): DRAFT: FAIL 0e09176b (paused at the cap)
+A-B-A flicker: none. Only fail: a one-frame jump at 3.17 s (line 2 "your Mac password?" vanished in one frame at the strike). ENDING 1.4 s, N14 -1 ms PASS; WARN N7 0.67 s, N4 33 %, N5. Fixed on this branch, NOT yet drafted: line 2 and the caret fade out over 0.16 s before the strike; exits on an in-out ease (no hard stop), the strike bar fades in, the toggles blend to green, the arc head and flash ramp. Local 30 fps probe (16x9 tiles, outside the caption band): no A-B-A; one-frame jumps left at 5-13 (6.47 s panel sidebar 13.0, 15.17 s watch exit 10.3, others 5-7), so draft 5 may still list a jump. Paused at the $13 cap by the owner chat: no draft 5, no render.
