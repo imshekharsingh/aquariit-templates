@@ -817,7 +817,7 @@ var KM = (function(){
     // ---- the word plate: rides with the action (under the field on the page, above the code in the close-up, under the code card) ----
     var wi = 0; for (i = 0; i < WORDS.length; i++) if (t >= WORDS[i][0]) wi = i;
     var w = WORDS[wi], wp = wi ? WORDS[wi - 1] : null, pl = $('plate');
-    var swap = !!wp, kOut = swap ? E.out3(P(t, w[0], w[0] + .10)) : 1, old = swap && t < w[0] + .14, cur = old ? wp : w;   // reviewer v1 fix 2: never two plates at once
+    var swap = !!wp, kOut = swap ? P(t, w[0], w[0] + .14) : 1, old = swap && t < w[0] + .14, cur = old ? wp : w;   // reviewer v1 fix 2: never two plates at once
     var slow = tr >= A.slow && tr < A.slow + .8, tag = slow && cur[3] === 'field' && cur === w ? '04 / 04 · <b>SLOW · 0.5x</b>' : cur[2];
     if (plKey !== cur[1] + tag) { $('pw').innerHTML = cur[1]; $('ptag').innerHTML = tag; plKey = cur[1] + tag; }
     var pw = pl.offsetWidth, ph = pl.offsetHeight;   // measured after the words change
