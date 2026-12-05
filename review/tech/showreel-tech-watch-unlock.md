@@ -40,7 +40,6 @@ ENDING PASS (last word 14.1 s of 15.5 s, tail 1.4 s), N14 -10 ms, LOUD -14.0, PA
 
 ## Builder, draft 3 (run 47502164200, 5 Dec): DRAFT: FAIL 96f2db3c
 Only FLICKER 6.57 s (the first click's ring appeared at 90 % in one frame); ENDING 1.4 s, N14 -5 ms PASS; WARN N7 0.57 s. Fixed: the click rings fade in and out over 0.45 s (peak 55 %), the row selection on an in-out ease.
-PREFLIGHT-ALL: PASS be23a40f (showreel-tech-watch-unlock, 15 s)
 
 ## Builder, draft 4 (run 47502661344, 5 Dec): DRAFT: FAIL 0e09176b (paused at the cap)
 A-B-A flicker: none. Only fail: a one-frame jump at 3.17 s (line 2 "your Mac password?" vanished in one frame at the strike). ENDING 1.4 s, N14 -1 ms PASS; WARN N7 0.67 s, N4 33 %, N5. Fixed on this branch, NOT yet drafted: line 2 and the caret fade out over 0.16 s before the strike; exits on an in-out ease (no hard stop), the strike bar fades in, the toggles blend to green, the arc head and flash ramp. Local 30 fps probe (16x9 tiles, outside the caption band): no A-B-A; one-frame jumps left at 5-13 (6.47 s panel sidebar 13.0, 15.17 s watch exit 10.3, others 5-7), so draft 5 may still list a jump. Paused at the $13 cap by the owner chat: no draft 5, no render.
@@ -82,3 +81,4 @@ Then: one draft (FLICKER none expected: static text), ONE render (render 2, no o
 PREMIUM (reviewer): animation 8/10 (dense honest hook, unlock by 3.2 s, the lid beat), cleanliness 6.5/10 (the clipped panel text above), premium 7.5/10 after the fixes.
 ENHANCE: show the unlocked desktop tick at 2.9 s (pull the unlock 0.3 s earlier) so the answer lands inside the first 3 s on the next tech reel's first unlock.
 Cost: about $2 of the $4 cap.
+PREFLIGHT-ALL: PASS 1ee1e11f (showreel-tech-watch-unlock, 12 s)
