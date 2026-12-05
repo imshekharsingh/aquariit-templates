@@ -2088,3 +2088,6 @@ Format (at most 6 lines):
 - Left: merge, Draft run (draft.md), ONE Showreel render, Output QA, merge check of captions.json (postOn 2026-12-05 if done by ~19:30 IST, else 2026-12-06), owner chat message.
 ## 2026-12-05 · claude/tech-watch-unlock-r2-draft · Tech showreel-tech-watch-unlock: draft for render 2 PASS
 - Fix merged as #2231. Draft run 47508241381 on main: DRAFT: PASS 1ee1e11f, 15.5 s, ENDING 1.4 s, LOUD -13.9 LUFS; draft.md committed. Next: ONE Showreel render, Output QA, merge check, owner chat message.
+## 2026-12-05 · claude/tech-watch-unlock-r2-render · Tech showreel-tech-watch-unlock: render 2, Output QA PASS (v2)
+- Done: Showreel run 47508692656 (main, after #2231 and #2233), 15.50 s, v2 in R2, issue #2239 "checks passed". OUTPUT QA PASS: -14.0 LUFS / -2.9 dBTP, ENDING 1.4 s, FLICKER none at 60 fps; N14 -4 ms PASS, N7 0.47 s WARN (limit 0.45, was 0.53). Only the reviewer's three text fixes changed; no motion or timing edits. captions.json on main: tech, not hidden, postOn 2026-12-05 postAt 20:30 (render done about 16:15 IST, before 19:30, so kept).
+- Left: reviewer re-check at 7.2, 9.1 and 11.4 s (CRITIC line naming v2); post at 20:30 IST only if READY before 21:00. Cost about $2 of the $4 cap.
