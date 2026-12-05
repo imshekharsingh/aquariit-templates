@@ -11,7 +11,7 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "This cat photo got stretched. The box on the poster was wide. So the photo was pulled sideways. Now Miso looks twice as wide. Turns out, you crop it to fit. Fill the box, then trim the edges. You never stretch a photo. Same box, and Miso looks like Miso.",
+  "text": "This cat photo got stretched. The poster's box was wide. So the photo was pulled sideways. Now Miso looks twice as wide. Turns out, photos should be cropped. Fill the box, then trim the edges. You never stretch a photo. Same box, and Miso looks like Miso.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
@@ -74,6 +74,13 @@
    312,
    480,
    704
+  ],
+  "textclear_ok": [
+   [
+    0,
+    17.4,
+    "the tear-off tabs' vertical MISO · ANA text sits inside its own dashed tab by design (the poster's texture)"
+   ]
   ]
  },
  "before": {

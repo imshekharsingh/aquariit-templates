@@ -7,26 +7,26 @@
    right to left in the last 0.5 s, so the last frame is frame 0. */
 
 /*css:begin*/
-#shadow{left:40px;top:312px;width:440px;height:392px;border-radius:2px;background:#FFFDF8;box-shadow:0 7px 20px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.14)}
-.poster{position:absolute;left:40px;top:312px;width:440px;height:392px;background:#FFFDF8;overflow:visible;transform-origin:50% 50%}
+#shadow{left:46px;top:312px;width:424px;height:392px;border-radius:2px;background:#FFFDF8;box-shadow:0 7px 20px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.14)}
+.poster{position:absolute;left:46px;top:312px;width:424px;height:392px;background:#FFFDF8;overflow:visible;transform-origin:50% 50%}
 .poster .tt{position:absolute;left:0;right:0;top:10px;text-align:center;font:400 46px/1 'Archivo Black',var(--sans);letter-spacing:.01em;color:#1d1a16;white-space:nowrap}
-.poster .ph{position:absolute;left:10px;top:64px;width:420px;height:210px;overflow:hidden;background:#efe6d6 repeating-linear-gradient(45deg,rgba(92,86,75,.0) 0 9px,rgba(92,86,75,.0) 9px 18px)}
+.poster .ph{position:absolute;left:10px;top:64px;width:404px;height:202px;overflow:hidden;background:#efe6d6 repeating-linear-gradient(45deg,rgba(92,86,75,.0) 0 9px,rgba(92,86,75,.0) 9px 18px)}
 .poster .ph .hx{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(45deg,rgba(92,86,75,.55) 0 3px,transparent 3px 12px)}
-.poster .ph svg{position:absolute;left:0;top:0;width:420px;height:210px;display:block}
-.poster .gh{position:absolute;left:10px;top:16.75px;width:420px;height:420px;opacity:0;z-index:0}
-.poster .gh svg{width:420px;height:420px;display:block}
-.poster .nm{position:absolute;left:0;right:0;top:282px;text-align:center;font:400 27px/1 'Archivo Black',var(--sans);color:#1d1a16;white-space:nowrap}
-.poster .ds{position:absolute;left:0;right:0;top:313px;text-align:center;font:500 15px/1 var(--sans);color:#4a443a;letter-spacing:.02em;white-space:nowrap}
-.poster .tabs{position:absolute;left:0;top:337px;width:440px;height:55px}
-.poster .tb{position:absolute;top:0;width:55px;height:55px;border-left:1.5px dashed rgba(29,26,22,.35);transform-origin:50% 0;background:#FFFDF8}
+.poster .ph svg{position:absolute;left:0;top:0;width:404px;height:202px;display:block}
+.poster .gh{position:absolute;left:10px;top:18.55px;width:404px;height:404px;opacity:0;z-index:0}
+.poster .gh svg{width:404px;height:404px;display:block}
+.poster .nm{position:absolute;left:0;right:0;top:276px;text-align:center;font:400 27px/1 'Archivo Black',var(--sans);color:#1d1a16;white-space:nowrap}
+.poster .ds{position:absolute;left:0;right:0;top:308px;text-align:center;font:500 15px/1 var(--sans);color:#4a443a;letter-spacing:.02em;white-space:nowrap}
+.poster .tabs{position:absolute;left:0;top:335px;width:424px;height:57px}
+.poster .tb{position:absolute;top:0;width:53px;height:57px;border-left:1.5px dashed rgba(29,26,22,.35);transform-origin:50% 0;background:#FFFDF8}
 .poster .tb:first-child{border-left:0}
 .poster .tb b{position:absolute;left:50%;top:50%;font:600 10px/1 var(--sans);color:#2c2820;letter-spacing:.04em;white-space:nowrap;transform:translate(-50%,-50%) rotate(-90deg)}
-.poster .cut{position:absolute;left:0;right:0;top:336px;height:0;border-top:1.5px dashed rgba(29,26,22,.35)}
+.poster .cut{position:absolute;left:0;right:0;top:334px;height:0;border-top:1.5px dashed rgba(29,26,22,.35)}
 #pA{z-index:3}#pB{z-index:4}
 #hook .tick{position:absolute;top:30px;width:56px;height:46px;overflow:visible}
 /*css:end*/
 /*board:begin*/
-<div id="sbox" data-subject style="position:absolute;left:40px;top:312px;width:440px;height:392px"></div>
+<div id="sbox" data-subject style="position:absolute;left:46px;top:312px;width:424px;height:392px"></div>
 <div id="shadow" class="a"></div>
 <div id="pA" class="poster" aria-hidden="true"></div>
 <div id="pB" class="poster"></div>
@@ -35,8 +35,8 @@
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
   // eight spoken sentences, a breath after each (rules-c3.md V1-V3; A1 17-19 s; the first sentence names what is visible, 5 words)
-  var TEXT = "This cat photo got stretched. The box on the poster was wide. So the photo was pulled sideways. Now Miso looks twice as wide. Turns out, you crop it to fit. Fill the box, then trim the edges. You never stretch a photo. Same box, and Miso looks like Miso.";
-  var DUR = 17.4, PX = 40, PY = 312, PW = 440, PHH = 392, BOX = { x: PX + 10, y: PY + 64, w: 420, h: 210 }, V, PH, A = {}, CX = PX + PW / 2;
+  var TEXT = "This cat photo got stretched. The poster's box was wide. So the photo was pulled sideways. Now Miso looks twice as wide. Turns out, photos should be cropped. Fill the box, then trim the edges. You never stretch a photo. Same box, and Miso looks like Miso.";
+  var DUR = 17.4, PX = 46, PY = 312, PW = 424, PHH = 392, BOX = { x: PX + 10, y: PY + 64, w: 404, h: 202 }, V, PH, A = {}, CX = PX + PW / 2;
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', INK2 = '#5C564B';
   // the photo: a square (1:1) picture of Miso, a grey tabby on a sofa, drawn in code. BEFORE = squeezed into the 2:1 box (twice as wide),
   // AFTER = the same picture scaled evenly to the box width and cropped top and bottom (viewBox 0 45 400 200)
@@ -62,7 +62,7 @@
       '<path d="M170 222 L100 212 M170 228 L98 232 M230 222 L300 212 M230 228 L302 232" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round"/>' +
       '<rect width="400" height="400" fill="url(#' + p + 'lt)"/><rect width="400" height="400" fill="url(#' + p + 'vg)"/>'; }
   function poster(id, after){
-    var tabs = ''; for (var i = 0; i < 8; i++) tabs += '<div class="tb" style="left:' + (i * 55) + 'px"><b>MISO · ANA</b></div>';
+    var tabs = ''; for (var i = 0; i < 8; i++) tabs += '<div class="tb" style="left:' + (i * 53) + 'px"><b>MISO · ANA</b></div>';
     var vb = after ? '0 45 400 200' : '0 0 400 400';
     $(id).innerHTML = '<div class="tt">LOST CAT</div>' + (after ? '<div class="gh"><svg viewBox="0 0 400 400">' + cat('g') + '</svg></div>' : '') +
       '<div class="ph"><div class="hx"></div><svg viewBox="' + vb + '" preserveAspectRatio="none">' + cat(id) + '</svg></div>' +
@@ -71,7 +71,7 @@
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(5); KM.reset(DUR);
     A.this = Math.max(0, at('This')); A.st = at('stretched'); A.box = at('box'); A.wide = at('wide'); A.photo = at('photo', 2); A.pulled = at('pulled'); A.side = at('sideways');
-    A.now = at('Now'); A.twice = at('twice'); A.turns = at('Turns'); A.crop = at('crop'); A.fill = at('Fill'); A.trim = at('trim'); A.edges = at('edges');
+    A.now = at('Now'); A.twice = at('twice'); A.turns = at('Turns'); A.crop = at('cropped'); A.fill = at('Fill'); A.trim = at('trim'); A.edges = at('edges');
     A.never = at('never'); A.stretch = at('stretch'); A.same = at('Same'); A.miso3 = at('Miso', 3); A.end = V.end - V.lead;
     A.wipe = A.crop - .02; A.wend = A.wipe + .45; A.proof = A.stretch - .05; A.back = DUR - .5;
     window.COVER = 0;
@@ -85,7 +85,7 @@
     PS.scratch(A.back, .45, 270);
     KM.declare(A.wipe, A.wend, 'pencilWipe'); KM.declare(A.proof, A.proof + .5, 'pencilWipe'); KM.declare(A.back, DUR, 'pencilWipe');
     window.HOLDS = []; window.ALIGN = [];
-    KM.publish(DT.score(A.same, A.crop));
+    var SC = DT.score(A.same, A.crop); SC.bed.gain = .36; KM.publish(SC);   // the bed a little up: the draft read the hits +6.7 dB over it (limit 6.5)
   }
   // captions: one line of at most 5 words, Inter Tight 600 (31 css = 62 px), the current word underlined in cobalt 0-40 ms after it is heard
   function caps(t){ var W = V.words, L = V.lead, ph = null, html = '';
@@ -108,7 +108,7 @@
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     // the camera: one slow push 1.00 -> 1.05 on the poster's centre over the reel, eased back to 1.00 under the loop wipe (frame 0 = last frame)
-    var z = 1 + .05 * E.inOut3(P(t, 0, A.back)) * (1 - E.inOut3(P(t, A.back - .3, DUR))), cx = CX, cy = PY + PHH / 2;
+    var z = 1 + .045 * E.inOut3(P(t, 0, A.back)) * (1 - E.inOut3(P(t, A.back - .3, DUR))), cx = CX, cy = PY + PHH / 2;
     var w2 = 2 * Math.PI / DUR, dx = 6 * Math.sin(3 * w2 * t) + 2 * Math.sin(7 * w2 * t + 2), dy = 5 * Math.sin(4 * w2 * t + 1) + 1.5 * Math.sin(9 * w2 * t);   // a hand-held drift, whole cycles over the reel (frame 0 = last frame)
     $('world').style.transform = 'translate(' + (cx * (1 - z) + dx - 6 * Math.sin(3 * w2 * 0) - 2 * Math.sin(2)).toFixed(2) + 'px,' + (cy * (1 - z) + dy - 5 * Math.sin(1)).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
     // the pencil line: hidden at the left edge at frame 0; the fix wipe left to right on "crop"; it lies down past the right edge; it stands up
@@ -131,7 +131,7 @@
     // the cause, acted out on the photo itself: on "photo" the picture springs back to its true square (the box's empty sides hatched),
     // on "pulled" it is dragged back out to the box edges, twice as wide; mono marks name both
     var un = E.inOut3(P(t, A.photo - .05, A.photo + .4)) * (1 - E.inOut3(P(t, A.pulled, A.pulled + .5))), bph = $('pB').querySelector('.ph svg');
-    bph.style.left = (un * 105).toFixed(2) + 'px'; bph.style.width = (420 - un * 210).toFixed(2) + 'px';
+    bph.style.left = (un * 101).toFixed(2) + 'px'; bph.style.width = (404 - un * 202).toFixed(2) + 'px';
     $('pB').querySelector('.hx').style.opacity = (un * mo).toFixed(3);
     label('lsq', CX, BOX.y + BOX.h - 14, 'PHOTO 1 : 1', P(t, A.photo, A.photo + .2) * (1 - P(t, A.pulled, A.pulled + .2)), INK, 'middle');
     label('lpl', CX, BOX.y + BOX.h - 14, 'PULLED TO 2 : 1', P(t, A.pulled + .2, A.pulled + .4) * mo, INK, 'middle');
