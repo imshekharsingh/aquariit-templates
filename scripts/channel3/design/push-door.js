@@ -71,7 +71,7 @@
   var RED = '#ff5a45', GRN = '#5ee0a0', OFFB = 560;
   // eight spoken sentences; the first is the question printed on the glass, answered by sentence seven
   var TEXT = "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Instead, fit a flat, smooth plate. Turns out, the handle was telling you to pull. Flat means push.";
-  var DUR = 18.3, V, PH, A = {}, MOVES = [], TUG = [0, .62, 1.24];
+  var DUR = 19.0, V, PH, A = {}, MOVES = [], TUG = [0, .62, 1.24];
   // ---- the door, built twice: door A plays the story, door B (the next shop along) holds frame 0 for the loop ----
   // the cafe behind the glass: a dark room with lit points and crisp-ish shapes (shelves of jars, a chalk menu, a counter with slats, stools,
   // a tiled floor) under a light depth-of-field blur, so the frame has detail and contrast where the camera goes close
@@ -129,7 +129,7 @@
     A.drop = A.swap + .05;                  // the plate falls from above into the bar's spot
     A.land = A.plate - .02;
     A.peel = A.land + .15;                  // the sticker is not needed any more: it peels and falls
-    A.press = A.flat2 - .05; A.open = A.means - .02;
+    A.press = A.flat2 - .15; A.open = A.flat2 + .05;   // the door swings on "Flat", so it holds open about 1.5 s before the loop pan
     A.pan = DUR - .85;                         // the last move: to the next shop door, which is frame 0
     window.COVER = 0;
     var S = DT.S, c = function(o){ KM.cue(o); };
@@ -253,7 +253,7 @@
     // the cafe behind the glass blurs with the camera's speed (a depth-of-field motion blur, a pure function of t): fine repeating shelves
     // moving fast would otherwise alias frame to frame (A B A flicker at 30 and 60 fps)
     var c0 = cam(t - 1 / 60), c1 = cam(t + 1 / 60), sp = (Math.abs(c1[0] - c0[0]) + Math.abs(c1[1] - c0[1])) * c[2] * 30 + Math.abs(c1[2] - c0[2]) * 30 * 700;
-    var bl = (2.4 + Math.min(7, sp * .012)).toFixed(2) + 'px';
+    var bl = (2.4 + Math.min(3, sp * .006)).toFixed(2) + 'px';   // capped low: with the render's own motion blur a stronger one smeared the loop pan
     [DA, DB].forEach(function(D){ D.bk.style.filter = 'blur(' + bl + ')'; });
     draw(DA, t, true); draw(DB, t - DUR, false);
     subs(t);
