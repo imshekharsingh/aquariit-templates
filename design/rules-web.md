@@ -6,7 +6,7 @@ live in **design/premium-standard.md**; this file keeps only what is specific to
 ## FIRST: the 1 Dec 2026 audit rules (owner, 1 Dec 2026; these override any older line below)
 Evidence, last 7 reels per channel: reels that kept more than half the viewers past 3 s and ran 15-19 s reached about 1,000+;
 reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's first test (about 125).
-- **A1. 15-18 s, never over 18 s** (scripts/preflight-all.mjs LENGTH fails anything longer; tech kit reels check it by hand). Cut words, not pace.
+- **A1. 17-19 s, never over 19.5 s** (owner, 5 Dec 2026: a little longer, up to 20 s; 19.5 s keeps under the 20 s line where the 1 Dec audit saw reach stop; one-week test from 6 Dec, compare reach and 3 s hold) (scripts/preflight-all.mjs LENGTH fails anything longer; tech kit reels check it by hand). Cut words, not pace.
 - **A2. The answer (the fixed thing) is on screen in the first second**, next to the broken thing; no build-up before it.
 - **A3. One fix per reel. No lists** (the 29 Nov five-fixes web reel, 20.8 s, reached 253 against about 1,150 usual).
 - **A4. Post at 14:00 IST** (design/slots.json; all three channels).
