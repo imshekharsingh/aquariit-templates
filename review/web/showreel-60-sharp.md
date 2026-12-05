@@ -29,3 +29,5 @@ STORY GATE: GO: owner chat, 2026-12-05 in the direction card.
 Owner bar (design/owner-bar.md): 1 PASS (owner go 5 Dec) | 2 PASS (direction card line 10) | 3 PASS (full plain sentences) | 4 PENDING (draft: voice ends 1.2-1.5 s before the end) | 5 PENDING (listen: "srcset", "2x") | 6 PASS (1x and 2x shown as said) | 7 PASS ("1x vs 2x." 160 px at 1080 at frame 0) | 8 PASS (one fix, 13.2 s) | 9 PASS (one thing changes per beat) | 10 PASS (soft against sharp in one still, frame 0 and the last frame) | 11 PASS (a real shop header with nav, logo, product row and button) | 12 PASS (the phone is the biggest thing) | 13 PASS (orchid hue 283 against amber 39) | 14 PASS (160 px headline) | 15 PENDING (draft) | 16 PASS | 17 PENDING (draft sound timing) | 18 PASS | 19 PENDING (reviewer) | 20 PASS (loops to frame 0)
 
 PREMIUM: animation 7.5/10 (builder: t 0.55-1.65 the drag, the wipe to sharp beside the code), cleanliness 7.5/10, premium 7.5/10; the outside reviewer scores it next
+
+WAIVED: VIBRANCY DEMO BULK SPREAD (owner chat 5 Dec: the 59-label template look, judged on frames; SPREAD: captions at 75%, the strip under them is empty by design)
