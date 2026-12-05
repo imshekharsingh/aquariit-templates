@@ -34,7 +34,10 @@ PREMIUM: animation 7.5/10 (builder: 0-3 s typing, shake, watch, arc and unlock; 
 
 ## Builder, draft 1 (run 47500581150, 5 Dec): DRAFT: FAIL 5bcbfd3d
 FLICKER at 4.63, 5.30, 6.27, 9.27 s (+ more): the panel's 520 px slide, the lid's perspective close and settle bounce, the fast keycaps; ENDING tail 2.0 s. Fixed: the panel slides 140 px with a fade (exit 40 px), the lid squashes from the hinge on a sine ease over 0.7 s each way with a short closed hold, keycaps rise 70 px in 0.75 s, the hook swap gap at the loop; voice at 1.3 s, 15.5 s. Local 30 fps A-B-A probe: none. N14 -10 ms, PACE, LOUD -14.0, POP, DEAD, VARIETY passed; WARN N7 0.53 s, N5, N4 67 %.
-PREFLIGHT-ALL: PASS 96f2db3c (showreel-tech-watch-unlock, 15 s)
 
 ## Builder, draft 2 (run 47501601462, 5 Dec): DRAFT: FAIL 81358721
 ENDING PASS (last word 14.1 s of 15.5 s, tail 1.4 s), N14 -10 ms, LOUD -14.0, PACE, POP, DEAD PASS; FLICKER 5.60 s (the cursor crossing the pane at about 140 px a frame) and 6.57 s (the step title swapped and dimmed in one frame). Fixed: the cursor enters 150 px from the row and travels on a sine ease, no hover highlight, the step title dips and returns around the swap and the disc grows over 0.08 s. Local 30 fps probe: none. WARN N7 0.67 s, N4 33 %, N5 (report).
+PREFLIGHT-ALL: PASS 0e09176b (showreel-tech-watch-unlock, 16 s)
+
+## Builder, draft 3 (run 47502164200, 5 Dec): DRAFT: FAIL 96f2db3c
+Only FLICKER 6.57 s (the first click's ring appeared at 90 % in one frame); ENDING 1.4 s, N14 -5 ms PASS; WARN N7 0.57 s. Fixed: the click rings fade in and out over 0.45 s (peak 55 %), the row selection on an in-out ease.
