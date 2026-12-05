@@ -62,7 +62,7 @@
    ]
   ]
  },
- "caption": "Someone watched you type your iPhone passcode? 👀 That alone can be enough to take over your Apple Account. One switch stops it.\n\nTurn it on: Settings › Face ID & Passcode (enter your passcode) › Stolen Device Protection › on.\n\nWhat changes: when your iPhone is away from familiar places like home or work, some actions need Face ID or Touch ID, with no passcode fallback. Changing your Apple Account password also needs a security delay: Face ID, wait an hour, then Face ID again.\n\nThe catch: it needs two-factor authentication, a passcode, Face ID or Touch ID, Find My and Significant Locations on.\n\nSource: Apple Support, \"About Stolen Device Protection for iPhone\", read 6 Dec 2026. The iPhone and settings panel are drawn by us as an example.\n\nIs yours on? 👇 Send this to the friend who types their passcode in public.",
+ "caption": "Someone watched you type your iPhone passcode? 👀 That alone can be enough to take over your Apple Account. One switch stops it.\n\nCheck it's on (on newer iPhones it may already be): Settings › Face ID & Passcode (enter your passcode) › Stolen Device Protection › on.\n\nWhat changes: when your iPhone is away from familiar places like home or work, some actions need Face ID or Touch ID, with no passcode fallback. Changing your Apple Account password also needs a security delay: Face ID, wait an hour, then Face ID again.\n\nThe catch: it needs two-factor authentication, a passcode, Face ID or Touch ID, Find My and Significant Locations on.\n\nSource: Apple Support, \"About Stolen Device Protection for iPhone\", read 5 Dec 2026 (published 1 Dec 2026). The iPhone and settings panel are drawn by us as an example.\n\nIs yours on? 👇 Send this to the friend who types their passcode in public.",
  "keywords": [
   "stolen device protection",
   "iphone security",
@@ -82,7 +82,7 @@
  "sources": [
   {
    "url": "https://support.apple.com/en-us/120340",
-   "note": "Apple Support, 'About Stolen Device Protection for iPhone': away from familiar locations some actions need Face ID/Touch ID with no passcode fallback; a Security Delay (biometrics, wait one hour, biometrics again) for changing the Apple Account password; turn on in Settings > Face ID & Passcode > Stolen Device Protection; requirements."
+   "note": "Apple Support, 'About Stolen Device Protection for iPhone' (published 1 Dec 2026), read 5 Dec 2026 via the Sources workflow (run 47528005119): extra security away from familiar locations such as home or work; helps prevent someone who has stolen your iPhone and knows your passcode from making critical changes; Face ID or Touch ID with no passcode fallback for some actions; Security Delay: changing your Apple Account password requires Face ID or Touch ID, waiting an hour, then Face ID or Touch ID again; Settings > Face ID & Passcode > enter passcode > Stolen Device Protection on; needs two-factor authentication, a passcode, Face ID or Touch ID, Significant Locations and Find My; might be on by default."
   }
  ],
  "max_len": 19.5
