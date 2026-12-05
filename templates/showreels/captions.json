@@ -4348,14 +4348,14 @@
   "aiLabel": false,
   "caption": "Why does copying a code take three tries? 🎟️ Press and hold, and your phone selects one word. The dashes split SAVE-20-TODAY into three words, so you paste 20, then TODAY, then SAVE.\n\nThe fix is one property on the code:\n\n.code {\n  user-select: all;\n  -webkit-user-select: all;\n}\n\nWith user-select: all, a selection that touches part of the element takes the whole element (MDN). Safari on iPhone still reads the -webkit- line, so keep both.\n\n💾 Save this for your next checkout, and send it to the friend whose coupon codes never paste.\n\nFollow for one web fix a day.",
   "channel": "web",
-  "concept": "a checkout page of an invented shop with the coupon code SAVE-20-TODAY: one mint dot long-presses it three times in the first 3 s and each time grabs one word (20, TODAY, SAVE), the paste fails in red (TRY 1, 2, 3); a macro shows each dash starting a new word (the words slide apart); the code card types user-select: all; one press then grabs the whole code, the price drops to $38.40, two more presses anywhere grab it all again; loops to frame 0",
+  "concept": "a checkout page of an invented shop fills the frame with the coupon code SAVE-20-TODAY: one mint dot long-presses it three times in the first 3 s and grabs one word each time (20, TODAY, SAVE); each paste fails red and the word flies back into the code (plate TRY 1, 2, 3); the camera pushes in from the third press and follows the selection word to word, the dashes split the words; the code card grows out of the coupon box and types user-select: all, then shrinks back into it; one press grabs the whole code, the price drops to $38.40, two more presses anywhere grab it all; loops to frame 0",
   "cover": {
    "accent": 1,
    "lines": [
     "Copying a code",
     "takes 3 tries?"
    ],
-   "t": 2.95
+   "t": 3.37
   },
   "experiment": {
    "change": "HOLD: a question and a visible failing copy in the first second, the answer held back to about 70% of the runtime, a new picture every ~1.5 s, a seamless loop to frame 0",
@@ -4384,7 +4384,7 @@
   "hidden": true,
   "style": {
    "firstSecondTension": "yes",
-   "hero": "one checkout page whose coupon code is grabbed one word at a time",
+   "hero": "one checkout page filling the frame whose coupon code is grabbed one word at a time",
    "hookType": "question",
    "lengthS": 17.4,
    "look": "dark",
