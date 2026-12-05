@@ -719,7 +719,7 @@ var KM = (function(){
   // the voice, 44 words; facts from Apple's Mac User Guide (macOS 27), read 6 Dec 2026: "Copy and paste between your Mac and other Apple devices" (both
   // devices have Wi-Fi, Bluetooth and Handoff turned on; the same Apple Account; within 30 feet (10 meters); paste with Command-V) and "Hand off tasks
   // between Apple devices" (System Settings > General > AirDrop & Continuity > "Allow Handoff between this Mac and your iCloud devices").
-  var TEXT = "Still emailing yourself from your phone? Just copy on your iPhone and paste on your Mac. Turn on Handoff: System Settings, General, AirDrop and Continuity. Same Apple Account, Wi-Fi and Bluetooth on, both close by. Then copy on your iPhone, and press Command V.", DUR = 18.4;
+  var TEXT = "Still emailing yourself from your phone? Just copy on your iPhone and paste on your Mac. Turn on Handoff: System Settings, General, AirDrop and Continuity. Same Apple Account, Wi-Fi and Bluetooth on, both close by. Then copy on your iPhone, and press Command V.", DUR = 18.7;
   var GRN = '#5fe36a', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ k = cl(k); return k * k * k; }, IO = E.inOut3, TAU = Math.PI * 2;
   var BACK = function(k, s){ k = cl(k); s = s == null ? 1.2 : s; var q = k - 1; return 1 + (s + 1) * q * q * q + s * q * q; };
   var SN = function(k){ k = cl(k); return .5 - .5 * Math.cos(Math.PI * k); };
@@ -746,7 +746,7 @@ var KM = (function(){
     A.same = Math.max(S[3] + .02, A.pOut + 1.15); A.cav = Math.max(at('Wi-Fi', 1, A.same + 1) - .05, A.same + .9); A.bt = Math.max(at('Bluetooth', 1, A.cav + .4) - .05, A.cav + .3);
     A.thn = S[4] - .1; var c2w = at('copy', 2, A.thn + .3);
     A.sel2 = Math.max(A.thn + .45, c2w - .1); A.cp2 = A.sel2 + .1; A.tap2 = Math.max(c2w + .3, A.cp2 + .35); A.land2 = Math.max(A.tap2 + 1.09, at('V', 1, A.tap2 + 1.09) + .05); A.fly2 = Math.max(A.tap2 + .14, A.land2 - 1.0);
-    A.k1b = A.land2 - .3; A.k2b = A.land2 - .14; A.ok2 = A.land2 + .22; A.loop = Math.max(DUR - 1.25, A.ok2 + .4);
+    A.k1b = A.land2 - .3; A.k2b = A.land2 - .14; A.ok2 = A.land2 + .22; A.loop = Math.max(DUR - 1.25, A.ok2 + .2);
     window.ANCH = A;   // the scene-change times, read by the stills check and the reviewer
     // the camera: one continuous move, eased segment by segment, each starting where the last one ended
     CAMK = [[0, CLOSE], [A.fly1, CLOSE], [A.land1, WIDE], [A.pIn, WIDE], [A.pIn + 1.2, SET], [A.pOut + .4, SET], [A.pOut + 1.4, WIDE], [A.thn - .25, WIDE], [A.sel2 + .25, CLOSE2], [A.fly2 + .1, CLOSE2], [A.land2, WIDE], [A.loop, WIDE], [DUR - .05, CLOSE], [DUR, CLOSE]];
@@ -808,7 +808,7 @@ var KM = (function(){
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     $('rid').style.transform = 'translateX(' + (-10 * Math.sin(TAU * u)).toFixed(2) + 'px)';
     // the display sleeps at frame 0 (dark glass behind the hook) and wakes as the first line flies up to it; it sleeps again for the loop (light only)
-    var awake = IO(P(t, A.fly1 + .2, A.fly1 + .7)) - IO(P(t, A.loop + .1, A.loop + .6)); $('slp').style.opacity = (1 - awake).toFixed(3); $('wal').style.opacity = $('rid').style.opacity = $('dock').style.opacity = $('mbar').style.opacity = awake.toFixed(3);
+    var awake = IO(P(t, A.fly1 + .2, A.fly1 + .7)) - IO(P(t, A.loop + .3, A.loop + .8)); $('slp').style.opacity = (1 - awake).toFixed(3); $('wal').style.opacity = $('rid').style.opacity = $('dock').style.opacity = $('mbar').style.opacity = awake.toFixed(3);
     // ---- the iPhone: the mail to yourself is sent (the sheet PULLS away up), the bubble is selected, "Copy" DROPS in and is tapped ----
     $('ph').style.transform = ''; $('psc').style.opacity = (1 - .85 * IO(P(t, A.pIn + .1, A.pIn + .5)) * (1 - IO(P(t, A.pOut + 1.0, A.pOut + 1.4)))).toFixed(3);   // the iPhone auto-dims while we are inside the Mac
     // the mail sheet is sent: it LIFTS 60 px and clears; for the loop it rises 60 px back into place (a short move, no glyphs racing across the screen)
@@ -908,7 +908,7 @@ var KM = (function(){
     var bState = t >= A.same - .02 && t < A.thn + .3 ? 1 : t >= A.land2 - .1 && t < A.loop + .35 ? 2 : 0, bwh = bState === 1 ? 'Same' : bState === 2 ? '<b>⌘V</b>' : '';
     if ($('bw').__h !== bwh) { $('bw').innerHTML = bwh; $('bw').__h = bwh; }
     var wordIn = function(t0, t1){ var i = IO(P(t, t0, t0 + .42)), o = EIN(P(t, t1, t1 + .32)); return { y: -40 * (1 - i) - 40 * o, o: cl(P(t, t0, t0 + .2)) * (1 - cl(P(t, t1 + .05, t1 + .32))) }; };   // big words land with no overshoot (a slow sub-pixel settle snaps sharp text)
-    var bq = bState === 1 ? wordIn(A.same, A.thn) : bState === 2 ? wordIn(A.land2 - .1, A.loop - .35) : { y: 0, o: 0 };
+    var bq = bState === 1 ? wordIn(A.same, A.thn) : bState === 2 ? wordIn(A.land2 - .1, A.loop - .05) : { y: 0, o: 0 };
     $('bw').style.opacity = bq.o.toFixed(3); $('bw').style.transform = 'translateY(' + bq.y.toFixed(2) + 'px)'; $('bw2').style.opacity = 0;
     // ---- the phrase caption (fixed, left, 74.6 % down; clear of the button column and Instagram's bottom strip) ----
     var Wd = V.words, L = -.04, ph = null, html = '';
