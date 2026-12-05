@@ -1,0 +1,108 @@
+{
+ "name": "showreel-61-selectall",
+ "seek": "scripts/explainer/selectall.html",
+ "style": "From the 57-inputzoom / 59-label / 60-sharp template (6 Dec 2026): near-black warm ground, ONE mint accent (hue 156), a huge headline top-left per beat (TRY 1 / TRY 2 / TRY 3 / 1 WORD. / 3 WORDS. / ALL. / 1 TRY.), a grey number before one principle line, a step tag (01 / 04 · THE BUG), ONE phone with a light checkout page of an invented shop, one mint tap dot that long-presses the coupon code SAVE-20-TODAY; three broken tries in the first 3 s (a long press grabs one word, the paste fails), the cause in a macro (each dash starts a new word, the words slide apart), the fix in a code card over the phone, the payoff (one press grabs the whole code, the price drops) and a loop back to frame 0.",
+ "dur": 17.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 2.95,
+ "palette": "black",
+ "voice": {
+  "text": "Why does copying this code fail? When you press and hold, your phone selects only one word, and every dash in the code starts a new word. Add user select all to the code box. Now one long press grabs the whole code, every single time. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.3,
+  "at": [
+   0.1,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "say": {},
+ "qa": {
+  "focus": {
+   "demo": [
+    84,
+    288,
+    456,
+    735
+   ],
+   "subject": [
+    84,
+    288,
+    456,
+    735
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "tries"
+   },
+   "after": {
+    "say": "whole"
+   },
+   "span": 1.5
+  },
+  "textclear_ok": [
+   [
+    0.1,
+    3.5,
+    "the tap dot, the long-press ring, the Copy bubble and the flying chip sit on the coupon and the field on purpose (the copy is the bug)"
+   ],
+   [
+    3.5,
+    8.0,
+    "the dot and the selection sit on the code in the macro on purpose"
+   ],
+   [
+    7.5,
+    13.5,
+    "the code card covers the lower phone on purpose (the page is dimmed behind it)"
+   ],
+   [
+    12.5,
+    18.0,
+    "the dot, the bubble and the chip sit on the coupon and the field on purpose (the payoff tap)"
+   ]
+  ]
+ },
+ "caption": "Why does copying a code take three tries? 🎟️ Press and hold, and your phone selects one word. The dashes split SAVE-20-TODAY into three words, so you paste 20, then TODAY, then SAVE.\n\nThe fix is one property on the code:\n\n.code {\n  user-select: all;\n  -webkit-user-select: all;\n}\n\nWith user-select: all, a selection that touches part of the element takes the whole element (MDN). Safari on iPhone still reads the -webkit- line, so keep both.\n\n💾 Save this for your next checkout, and send it to the friend whose coupon codes never paste.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "user-select all",
+  "copy coupon code",
+  "css user-select",
+  "select all text on tap",
+  "mobile copy paste UX",
+  "css tips",
+  "web dev tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdev",
+  "#frontenddev",
+  "#webdevelopment"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/user-select",
+   "note": "MDN user-select (page source mdn/content, read 5 Dec 2026): all: 'The content of the element shall be selected atomically: If a selection would contain part of the element, then the selection must contain the entire element including all its descendants.'"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/properties/user-select.json",
+   "note": "browser-compat-data css.properties.user-select (read 5 Dec 2026): Chrome 54 (prefixed from 1), Firefox 69; Safari on iOS only with the -webkit- prefix (from 3); the value all: Chrome 53, Firefox 1, Safari 16 (iOS mirrors). So the card shows both lines."
+  },
+  {
+   "url": "https://www.unicode.org/reports/tr29/",
+   "note": "Unicode UAX #29 Text Segmentation, word boundaries: a hyphen-minus is not MidLetter, MidNum or MidNumLet, so the default rules break a word on both sides of it (WB999); SAVE-20-TODAY segments as SAVE | - | 20 | - | TODAY, and a long press selects one of those words."
+  }
+ ],
+ "max_len": 19.5
+}

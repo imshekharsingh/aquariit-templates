@@ -4342,5 +4342,56 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-61-selectall": {
+  "about": "6 Dec web reel: next topic in design/topic-bank.md (user-select: all, the coupon code that takes three tries to copy); MDN user-select, browser-compat-data and Unicode UAX #29 read 5 Dec; built from the 57-inputzoom / 59-label / 60-sharp template; today's one improvement is HOLD (a question and a visible problem in the first second, the answer near the end, something new every ~1.5 s, a loop to frame 0)",
+  "aiLabel": false,
+  "caption": "Why does copying a code take three tries? 🎟️ Press and hold, and your phone selects one word. The dashes split SAVE-20-TODAY into three words, so you paste 20, then TODAY, then SAVE.\n\nThe fix is one property on the code:\n\n.code {\n  user-select: all;\n  -webkit-user-select: all;\n}\n\nWith user-select: all, a selection that touches part of the element takes the whole element (MDN). Safari on iPhone still reads the -webkit- line, so keep both.\n\n💾 Save this for your next checkout, and send it to the friend whose coupon codes never paste.\n\nFollow for one web fix a day.",
+  "channel": "web",
+  "concept": "a checkout page of an invented shop with the coupon code SAVE-20-TODAY: one mint dot long-presses it three times in the first 3 s and each time grabs one word (20, TODAY, SAVE), the paste fails in red (TRY 1, 2, 3); a macro shows each dash starting a new word (the words slide apart); the code card types user-select: all; one press then grabs the whole code, the price drops to $38.40, two more presses anywhere grab it all again; loops to frame 0",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Copying a code",
+    "takes 3 tries?"
+   ],
+   "t": 2.95
+  },
+  "experiment": {
+   "change": "HOLD: a question and a visible failing copy in the first second, the answer held back to about 70% of the runtime, a new picture every ~1.5 s, a seamless loop to frame 0",
+   "id": "web-hold",
+   "vs": "median"
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontenddev",
+   "#webdevelopment"
+  ],
+  "keywords": [
+   "user-select all",
+   "copy coupon code",
+   "css user-select",
+   "select all text on tap",
+   "mobile copy paste UX",
+   "css tips",
+   "web dev tips"
+  ],
+  "palette": "black",
+  "postAt": "14:00",
+  "postOn": "2026-12-06",
+  "hidden": true,
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "one checkout page whose coupon code is grabbed one word at a time",
+   "hookType": "question",
+   "lengthS": 17.4,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 3.1
+  }
  }
 }
