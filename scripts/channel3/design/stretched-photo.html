@@ -764,7 +764,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     PS.scratch(A.back, .45, 270);
     KM.declare(A.wipe, A.wend, 'pencilWipe'); KM.declare(A.proof, A.proof + .5, 'pencilWipe'); KM.declare(A.back, DUR, 'pencilWipe');
     window.HOLDS = []; window.ALIGN = [];
-    var SC = DT.score(A.same, A.crop); SC.bed.gain = .36; KM.publish(SC);   // the bed a little up: the draft read the hits +6.7 dB over it (limit 6.5)
+    var SC = DT.score(A.same, A.crop); SC.bed.gain = .58; KM.publish(SC);   // the bed 1.3 dB over the mixer default .5: draft 1 read the hits +6.7 dB over it, draft 2 (.36) +8.2 (limit 6.5)
   }
   // captions: one line of at most 5 words, Inter Tight 600 (31 css = 62 px), the current word underlined in cobalt 0-40 ms after it is heard
   function caps(t){ var W = V.words, L = V.lead, ph = null, html = '';
