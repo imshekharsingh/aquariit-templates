@@ -4173,7 +4173,7 @@
  "showreel-tech-stolen-device": {
   "channel": "tech",
   "hidden": true,
-  "hold": "Held by the client 6 Dec 2026 01:00 IST ("horrible"): not posting; see design/rebuild-report-2026-12-06.md.",
+  "hold": "Held by the client 6 Dec 2026 01:00 IST (\"horrible\"): not posting; see design/rebuild-report-2026-12-06.md.",
   "postOn": "2026-12-07",
   "postAt": "14:00",
   "format": "quickmyth",
@@ -4263,7 +4263,7 @@
   "concept": "Turns Out look v2 · This photo got stretched (a LOST CAT poster whose square photo was squeezed into a wide 2:1 box, so the cat looks twice as wide; ONE fix: crop it to fill, never stretch; the red pencil line marks the fault, wipes in the fix and parks at 50 % for the proof; loops to frame 0; about 18 s)",
   "note": "Built 5 Dec 2026 for 6 Dec in Turns Out look v2 (rules-c3 L2: paper desk, serif hook, red pencil line DT.pencil). Invented poster (Miso, Ana); everything drawn in code. Sources: Microsoft Support 'Crop a picture to fit in a shape' (Fill covers the shape, outer edges may be cropped) and 'Crop a picture in Publisher' (Fill keeps the aspect ratio, overflow cropped).",
   "hidden": true,
-  "hold": "Held by the client 6 Dec 2026 01:00 IST ("horrible"): not posting; see design/rebuild-report-2026-12-06.md.",
+  "hold": "Held by the client 6 Dec 2026 01:00 IST (\"horrible\"): not posting; see design/rebuild-report-2026-12-06.md.",
   "postOn": "2026-12-06",
   "postAt": "14:00",
   "aiLabel": false,
