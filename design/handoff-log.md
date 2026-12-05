@@ -2141,3 +2141,7 @@ Format (at most 6 lines):
 - Done: ledger rows rewritten as one `L-<id>:` line each (36, design/direction.md "Ledger rows"). Showreel run 47527951389 on main 89e1c81: OUTPUT QA PASS, 17.4 s, -13.9 LUFS, ENDING 1.1 s, FILL 83 %, ELEMENTS gap 2.3 s; WARN LOOK / GRADE (waived, paper look), FLICKER jumps at the fix wipe 9.30-9.37 s and the loop wipe 17.13 s, N14 hits +7.1 dB over the bed (timing +4 ms), LAB keyword 2.4x, still gap 2.5 s. captions.json: c3, not hidden, postOn 2026-12-06 14:00.
 - For the reviewer: the proof's sides (left cropped, right stretched; the side the line passed is fixed), A2 / F7 (no AFTER before "cropped" at about 8.6 s), keyword/body 2.0-2.4x, push 1.045 not 1.06 (C-TOP-7), the 8 fps strips over the two wipes.
 - Spend: about $14 (session record, Opus 5.5 rates), under the $22 share.
+## 2026-12-05 · claude/tech-stolen-device-d2 · Tech showreel-tech-stolen-device: draft 1 fix (FLICKER 8.40 s)
+- Draft 1 (run 47528177901): only FLICKER 8.40 s on the real voice (the knob flew while the panel slid out). Fixed: panel leaves after the knob lifts off, the flying knob is a soft glow, DUR 17.6 s. Local probe on the real sentence times at 30 and 60 fps: none. PREFLIGHT-ALL PASS 5c489874.
+- Lesson: probe flicker on the real sentence times (the Draft log's PACE line gives them; put them in a temp config's voice.at), not only the simulated voice: anchors move.
+- Left: draft 2, then ONE render. The draft artifact host (productionresultssa11) is blocked in this session.

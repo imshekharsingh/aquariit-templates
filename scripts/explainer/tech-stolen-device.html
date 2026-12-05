@@ -60,7 +60,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#111213;color:#f1f
 #pin{left:36px;top:420px;width:80px;height:104px}
 #pinl{left:0;top:82px;width:80px;text-align:center;font:500 18px/20px var(--m);letter-spacing:.06em;color:#a9b4c4}
 #arc{left:0;top:0;width:540px;height:960px;overflow:visible}
-#kn{left:0;top:0;width:26px;height:26px;border-radius:50%;background:#f4f6fa;box-shadow:0 0 0 0 rgba(91,156,255,.6),0 2px 6px rgba(0,0,0,.5);transform:scale(0)}
+#kn{left:0;top:0;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,rgba(200,225,255,.9) 0,rgba(120,175,255,.55) 22%,rgba(91,156,255,.18) 50%,rgba(91,156,255,0) 70%);transform:scale(0)}
 #hm{left:26px;top:132px;width:500px;height:118px;overflow:hidden}
 #hm>div{position:absolute;left:4px;top:4px;font:800 94px/104px var(--f);letter-spacing:-.055em;white-space:nowrap;color:#f1f3f6}
 #hm b{font-weight:800;color:var(--key)}
@@ -689,7 +689,7 @@ var KM = (function(){
   // the voice, 41 words in 6 sentences; facts from Apple Support "About Stolen Device Protection for iPhone": Settings > Face ID & Passcode >
   // Stolen Device Protection; away from familiar locations (home, work) some actions need Face ID or Touch ID with no passcode alternative, and
   // changing the Apple Account password needs a security delay (Face ID, wait an hour, Face ID again).
-  var TEXT = "Someone saw your iPhone passcode? Turn on Stolen Device Protection. Settings, Face ID and Passcode, switch it on. Away from home, the passcode isn't enough. Changing your Apple Account password needs Face ID. Then an hour's wait, and Face ID again.", DUR = 18.0;
+  var TEXT = "Someone saw your iPhone passcode? Turn on Stolen Device Protection. Settings, Face ID and Passcode, switch it on. Away from home, the passcode isn't enough. Changing your Apple Account password needs Face ID. Then an hour's wait, and Face ID again.", DUR = 17.6;
   var KEY = '#5b9cff', AMB = '#f2a65a', WHT = '#f1f3f6', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, IN3 = function(k){ k = cl(k); return 1 - Math.cos(Math.PI * k / 2); }, TAU = Math.PI * 2;
   var SN = function(k){ k = cl(k); return .5 - .5 * Math.cos(Math.PI * k); }, ST = function(k){ return E.settle(cl(k), 1.25); }, OV = function(k, o){ k = cl(k); o = o == null ? .05 : o; return k < .72 ? (1 + o) * SN(k / .72) : 1 + o - o * SN((k - .72) / .28); };
   var V, PH, A = {}, DOTS = [], FD = [], L1 = [], L2W = [], LEN = 0, SLEN = 0, AP = $('ap'), SP = $('sp');
@@ -708,8 +708,8 @@ var KM = (function(){
     A.acct = Math.max(1.75, ws(3, 1.7) + .05);           // "iPhone": the passcode is in, the thief's Apple Account sheet slides in on the phone
     A.chg = A.acct + .75;                                // "Password changed" lands (about 2.6 s)
     A.stk = S[1] + .02; A.shield = Math.max(A.chg + .4, S[1] + .12);   // strike on "Turn"; the shield screen slides in and the eye pulls away on "Turn on" (the answer on screen by about 3.2 s)
-    A.pIn = S[2] - .37; A.c1 = Math.max(ws(11, A.pIn + 1.2), A.pIn + 1.0); A.c2 = Math.max(ws(15, A.c1 + 1.2) + .08, A.c1 + 1.0); A.kn = A.c2 + .4;
-    A.pOut = S[3] - .3; A.away = S[3] - .02; A.pin = A.away + .1; A.arc = A.pin + .42; A.pull = Math.max(ws(22, A.arc + 1) - .05, A.arc + .8);
+    A.pIn = S[2] - .37; A.c1 = Math.max(ws(11, A.pIn + 1.2), A.pIn + 1.0); A.c2 = Math.max(ws(15, A.c1 + 1.2) + .08, A.c1 + 1.0); A.kn = A.c2 + .34;
+    A.pOut = Math.max(S[3] - .3, A.kn + .35); A.away = Math.max(S[3] - .02, A.pOut + .3); A.pin = A.away + .1; A.arc = A.pin + .42; A.pull = Math.max(ws(22, A.arc + 1) - .05, A.arc + .8);
     A.face = S[4] - .08; A.hour = S[5] - .06; A.again = Math.max(ws(38, A.hour + 1.6) - .05, A.hour + 1.4); A.loop = DUR - .7;
     DOTS = [-1, -1]; for (var k = 0, tt = .12; k < 4; k++) { DOTS.push(tt); tt += A.acct > 1.4 ? (A.acct - .45) / 4 : .3; }
     FD = []; for (k = 0; k < 6; k++) FD.push(A.acct + .32 + k * .06);
@@ -718,7 +718,7 @@ var KM = (function(){
     $('keys').innerHTML = DOTS.slice(2).map(function(d, j){ return '<i>' + [7, 3, 9, 1][j] + '</i>'; }).join('');
     window.COVER = 0.4;
     // the scene changes, each a move (rules-tech T3b), written for the FLOW gate and the reviewer
-    window.SCENE_CHANGES_LIST = [[A.acct, .4, 'slide (a): the lock screen slides out left, the Apple Account sheet slides in from the screen edge (2.5 % overshoot)'], [A.shield, .4, 'slide (a): the shield screen in, the account sheet out; pull (b): the eye pulls away left'], [A.pIn, .78, 'roll (c): the struck hook and its line roll up out of the mask (0.36 s); slide (a): from +0.26 s the Settings panel in from the right edge (0.50 s, 2 % overshoot) with its step header'], , [A.c1 + .05, .45, 'slide (a): pane B pushes pane A out to the left, edge to edge (the tap)'], [A.kn, .8, 'morph (c): the toggle knob lifts off and flies into the phone shield, which pulses'], [A.pOut, .4, 'slide (a): the panel out right (ease-in); roll (c): Away; drop (b): the home pin falls in'], [A.arc, .34, 'arc (d): the blue link arc draws home to phone'], [A.pull, .38, 'pull (b): the home pin pulls away left, the arc snaps back'], [A.face, .4, 'roll (c): Away to Face ID; slide (a): the Face ID screen in'], [A.hour, .4, 'roll (c): Face ID to 1 hour; morph (c): the face glyph shrinks into the timer ring and hand'], [A.loop, .5, 'roll (c): 1 hour to Passcode; slide (a): the lock screen in; pull (b) reversed: the eye slides back in']].map(function(q){ return [+q[0].toFixed(2), q[1], q[2]]; }); window.SCENE_CHANGES = window.SCENE_CHANGES_LIST;
+    window.SCENE_CHANGES_LIST = [[A.acct, .4, 'slide (a): the lock screen slides out left, the Apple Account sheet slides in from the screen edge (2.5 % overshoot)'], [A.shield, .4, 'slide (a): the shield screen in, the account sheet out; pull (b): the eye pulls away left'], [A.pIn, .78, 'roll (c): the struck hook and its line roll up out of the mask (0.36 s); slide (a): from +0.26 s the Settings panel in from the right edge (0.50 s, 2 % overshoot) with its step header'], , [A.c1 + .05, .45, 'slide (a): pane B pushes pane A out to the left, edge to edge (the tap)'], [A.kn, 1.0, 'morph (c): the switched toggle glows and its light lifts off and flies into the phone shield, which pulses'], [A.pOut, .4, 'slide (a): the panel out right (ease-in); roll (c): Away; drop (b): the home pin falls in'], [A.arc, .34, 'arc (d): the blue link arc draws home to phone'], [A.pull, .38, 'pull (b): the home pin pulls away left, the arc snaps back'], [A.face, .4, 'roll (c): Away to Face ID; slide (a): the Face ID screen in'], [A.hour, .4, 'roll (c): Face ID to 1 hour; morph (c): the face glyph shrinks into the timer ring and hand'], [A.loop, .5, 'roll (c): 1 hour to Passcode; slide (a): the lock screen in; pull (b) reversed: the eye slides back in']].map(function(q){ return [+q[0].toFixed(2), q[1], q[2]]; }); window.SCENE_CHANGES = window.SCENE_CHANGES_LIST;
     // ---- sound: our kit as it is (bed, hits, ticks, swishes); each picture event has its cue on its frame ----
     KM.cue({ t: 0, k: 'hit', g: .3, p: -.3 });
     DOTS.forEach(function(d, k){ if (d >= 0) KM.cue({ t: d, k: 'tick', g: .09, p: 15 + (k * 3) % 5 }); });
@@ -731,7 +731,7 @@ var KM = (function(){
     KM.sfx($('pan'), A.pIn + .3, 'enter', { size: 'large', g: .55 }); KM.cue({ t: A.pIn + .74, k: 'tick', g: .14, p: 16 });
     KM.tap(A.c1, 30 + ROW.x); KM.cue({ t: A.c1 + .05, k: 'swish', d: .3, g: .14, p: 1 }); KM.cue({ t: A.c1 + .36, k: 'tick', g: .14, p: 18 });
     KM.tap(A.c2, 30 + TOG.x); KM.cue({ t: A.c2 + .04, k: 'pop', g: .3, p: 6 }); KM.cue({ t: A.c2 + .1, k: 'tick', g: .16, p: 20 });
-    KM.cue({ t: A.kn, k: 'swish', d: .6, g: .2, p: 1.6 }); KM.cue({ t: A.kn + .78, k: 'hit', g: .28, p: .8 }); KM.cue({ t: A.kn + .8, k: 'tick', g: .16, p: 21 });
+    KM.cue({ t: A.kn, k: 'swish', d: .8, g: .2, p: 1.6 }); KM.cue({ t: A.kn + .98, k: 'hit', g: .28, p: .8 }); KM.cue({ t: A.kn + 1.0, k: 'tick', g: .16, p: 21 });
     KM.sfx($('pan'), A.pOut, 'exit', { size: 'large', g: .45 }); KM.cue({ t: A.away + .05, k: 'tick', g: .15, p: 14 });
     KM.cue({ t: A.pin + .32, k: 'snap', g: .26, p: 1 }); KM.cue({ t: A.arc, k: 'swish', d: .34, g: .2, p: 1 }); KM.cue({ t: A.arc + .34, k: 'tick', g: .16, p: 19 });
     KM.cue({ t: A.pull, k: 'swish', d: .34, g: .22, p: -.4 }); KM.cue({ t: A.pull + .2, k: 'snap', g: .24, p: -1 });
@@ -770,7 +770,7 @@ var KM = (function(){
     KM.lights(t, null, true);
     var cz = 1 + .045 * (1 - Math.cos(TAU * u)); $('cam').style.transform = 'scale(' + cz.toFixed(5) + ')';   // one slow push in and back out over the reel (max 9 %): the phone is 57 % of the width at frame 0
     // ---- the set's own life (periodic, so the last frame is frame 0): the key light breathing, dust in the light ----
-    var prot = cl(ST(P(t, A.kn + .76, A.kn + 1.1))) * (1 - IN3(P(t, A.loop, A.loop + .4)));   // protection on: the key light and rim lift
+    var prot = cl(ST(P(t, A.kn + .96, A.kn + 1.3))) * (1 - IN3(P(t, A.loop, A.loop + .4)));   // protection on: the key light and rim lift
     $('bg').style.transform = 'translateX(' + (16 * Math.sin(TAU * u * 2 + .4)).toFixed(2) + 'px)';
     var fl = 2.5 * Math.sin(TAU * u * 5), fr = .5 * Math.sin(TAU * u * 3 + .7); $('ph').style.transform = 'translateY(' + fl.toFixed(2) + 'px) rotate(' + fr.toFixed(3) + 'deg)'; $('shd').style.transform = 'scaleX(' + (1 - .02 * fl / 2.5).toFixed(4) + ')';
     $('lp').style.opacity = (.75 + .25 * Math.sin(TAU * u * 2)).toFixed(3); var LPX = [[0, 230, 470], [A.pIn, 270, 300], [A.pOut + .1, 200, 420], [A.face, 270, 460], [A.loop, 230, 470]], lx = LPX[0][1], ly = LPX[0][2]; for (i = 1; i < LPX.length; i++) { var lq = E.inOut3(P(t, LPX[i][0], LPX[i][0] + .6)); lx = mix(lx, LPX[i][1], lq); ly = mix(ly, LPX[i][2], lq); } $('lp').style.transform = 'translate(' + (lx + 24 * Math.sin(TAU * u * 2)).toFixed(1) + 'px,' + (ly + 16 * Math.sin(TAU * u * 3)).toFixed(1) + 'px)';
@@ -794,7 +794,7 @@ var KM = (function(){
     $('fcar').style.transform = 'translateX(' + (nf * 17) + 'px)';
     var cg = ST(P(t, A.chg, A.chg + .32)); $('chg').style.transform = 'translateY(' + R(-14 * (1 - cg)) + 'px) scale(' + mix(.6, 1, cg).toFixed(3) + ')'; $('chg').style.visibility = cg > 0 ? 'visible' : 'hidden';
     // the shield screen: the check draws, the shield pulses when the knob lands
-    var sk = EASE(P(t, A.shield + .25, A.shield + .55)), sp = Math.sin(Math.PI * P(t, A.kn + .76, A.kn + 1.1));
+    var sk = EASE(P(t, A.shield + .25, A.shield + .55)), sp = Math.sin(Math.PI * P(t, A.kn + .96, A.kn + 1.3));
     $('shk').setAttribute('stroke-dashoffset', (40 * (1 - sk)).toFixed(2)); $('shs').style.transform = 'scale(' + (1 + .14 * sp).toFixed(3) + ')';
     $('shp').setAttribute('fill', 'rgba(91,156,255,' + (.16 + .34 * prot).toFixed(3) + ')');
     // the Face ID screen: scan, then the glyph morphs into a timer ring (the hour), then the face again and a tick
@@ -853,10 +853,10 @@ var KM = (function(){
     $('cur').style.transform = 'translate(' + R(cx - 15) + 'px,' + R(cy - 15) + 'px) scale(' + (1 - .18 * press).toFixed(3) + ')';
     var RPf = function(el, tap, x, y){ var q = P(t, tap, tap + .45); el.style.left = (x - 20) + 'px'; el.style.top = (y - 20) + 'px'; el.style.opacity = (.55 * Math.sin(Math.PI * q)).toFixed(3); el.style.transform = 'scale(' + mix(.4, 1.6, E.out3(q)).toFixed(3) + ')'; };
     RPf($('rp0'), A.c1, ROW.x, ROW.y); RPf($('rp1'), A.c2, TOG.x, TOG.y);
-    // ---- the knob morph (c): a copy of the toggle's knob lifts off and flies on an arc into the phone's shield, shrinking into it ----
-    var kq = P(t, A.kn, A.kn + .8), ke = E.inOut3(kq), k0 = { x: 30 + px + TOG.x + 11, y: 172 + TOG.y }, sc0 = 116 + 7 + 26 + 31, k1 = { x: 270 + (sc0 - 270) * cz, y: 506 + (433 + 7 + 30 + 36 - 506) * cz };
+    // ---- the knob morph (c): the switched toggle's blue light lifts off as a soft glow and flies on an arc into the phone's shield, shrinking into it (a soft glow, not a hard dot: a small hard dot strobes at 30 fps) ----
+    var kq = P(t, A.kn, A.kn + 1.0), ke = E.inOut3(kq), k0 = { x: 30 + TOG.x + 11, y: 172 + TOG.y }, sc0 = 116 + 7 + 26 + 31, k1 = { x: 270 + (sc0 - 270) * cz, y: 506 + (433 + 7 + 30 + 36 - 506) * cz };
     ke = SN(kq); var kx = mix(k0.x, k1.x, ke), ky = mix(k0.y, k1.y, ke) - 90 * Math.sin(Math.PI * ke), ks = kq <= 0 || kq >= 1 ? 0 : mix(1, .35, ke) * Math.min(1, kq * 8);
-    $('kn').style.transform = 'translate(' + R(kx - 13) + 'px,' + R(ky - 13) + 'px) scale(' + ks.toFixed(3) + ')';
+    $('kn').style.transform = 'translate(' + (kx - 36).toFixed(1) + 'px,' + (ky - 36).toFixed(1) + 'px) scale(' + ks.toFixed(3) + ')';   
     // ---- the phrase caption (64-72 % zone, left from x 5.6 %): the phrase shows, spoken words white, the current word lifted in key blue ----
     var Wd = V.words, L = -.04, ph = null, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - L - .04 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - L - .04)) ph = PH[i];
