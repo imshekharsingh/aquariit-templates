@@ -42,4 +42,7 @@ Only FLICKER: one-frame jump 4.17 s (10.8) on "Device" in line 2: the word's 2 p
 
 ## Builder, draft 3 (run 47532492479, 5 Dec): DRAFT: FAIL d1b17758
 Only FLICKER 13.83 s (4.8) at the hour morph: the face glyph's scale ran on the settle curve, whose overshoot pushed the scale below 0 (a one-frame mirror flip) on the real word times. Fixed: sine curves for the glyph and hand. The 4.17 s jump is gone; ENDING 1.4 s, N14 +30 ms PASS; WARN N7 0.47 s, N5 0.06, N4 17 %. Local probe on two shifted sets of real sentence times: none.
-PREFLIGHT-ALL: PASS a4e13ddd (showreel-tech-stolen-device, 13 s)
+
+## Builder, draft 4 (run 47533015807, 5 Dec): DRAFT: FAIL a4e13ddd
+The same FLICKER 13.83 s (4.8): the cause was the Face ID scan line, which reset its position to the top on the hour while still fading out (a one-frame jump). Fixed: the scan line keeps its path while it fades. Everything else as draft 3.
+PREFLIGHT-ALL: FAIL TEXT-CLEAR 17.25s text touches or sits over something at x 392-484, y 1002-1018

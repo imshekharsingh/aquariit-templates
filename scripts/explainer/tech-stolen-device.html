@@ -797,8 +797,8 @@ var KM = (function(){
     var sk = EASE(P(t, A.shield + .25, A.shield + .55)), sp = Math.sin(Math.PI * P(t, A.kn + .96, A.kn + 1.3));
     $('shk').setAttribute('stroke-dashoffset', (40 * (1 - sk)).toFixed(2)); $('shs').style.transform = 'scale(' + (1 + .14 * sp).toFixed(3) + ')';
     $('shp').setAttribute('fill', 'rgba(91,156,255,' + (.16 + .34 * prot).toFixed(3) + ')');
-    // the Face ID screen: scan, then the glyph morphs into a timer ring (the hour), then the face again and a tick (sine curves: a settle curve's overshoot drove the glyph's scale below 0 for a frame, draft 3 13.83 s)
-    var scan = t < A.hour ? (t - A.face) * 1.6 % 1 : 0; $('fsc').setAttribute('y', (20 + 30 * SN(scan < .5 ? scan * 2 : 2 - scan * 2)).toFixed(2)); $('fsc').style.opacity = (.9 * cl(P(t, A.face + .2, A.face + .4)) * (1 - cl(P(t, A.hour - .1, A.hour + .1)))).toFixed(3);
+    // the Face ID screen: scan, then the glyph morphs into a timer ring (the hour), then the face again and a tick (the scan line keeps its own path while it fades: resetting it on the hour made a one-frame jump, drafts 3-4 at 13.83 s)
+    var scan = Math.max(0, t - A.face) * 1.6 % 1; $('fsc').setAttribute('y', (20 + 30 * SN(scan < .5 ? scan * 2 : 2 - scan * 2)).toFixed(2)); $('fsc').style.opacity = (.9 * cl(P(t, A.face + .2, A.face + .4)) * (1 - cl(P(t, A.hour - .1, A.hour + .1)))).toFixed(3);
     var rg = EIN(P(t, A.hour + .3, A.again - .05)); $('fr').setAttribute('stroke-dashoffset', (207.3 * (1 - rg)).toFixed(2));
     var gq = SN(P(t, A.hour, A.hour + .4)) * (1 - SN(P(t, A.again, A.again + .4))); $('fg').style.transform = 'scale(' + mix(1, .0, gq).toFixed(3) + ')'; $('fg').style.transformOrigin = '36px 36px';
     $('fh').style.transform = 'rotate(' + (360 * rg).toFixed(1) + 'deg) scale(' + gq.toFixed(3) + ')'; $('fh').style.transformOrigin = '36px 36px';
