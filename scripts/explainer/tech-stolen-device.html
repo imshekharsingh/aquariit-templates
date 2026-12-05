@@ -746,7 +746,7 @@ var KM = (function(){
     KM.publish({ bed: { bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // our audio kit unchanged (as watch-unlock)
   }
   var lastP = '', lastF = '', lastFD = '', lastL = [], lastC = '';
-  var R = function(v){ return Math.round(v); };   // whole-pixel positions for moving UI (T3b: fix flicker inside the move)
+  var R = function(v){ return +v.toFixed(2); };   // sub-pixel positions: a whole-pixel snap of sharp text at the end of a settle reads as a one-frame jump (draft 2, 4.17 s)
   // a slide-in / slide-out life: in from +dx (settle) at a, out to -dx2 (ease-in) at b; returns px
   function life(t, a, b, dx, dx2, din, dout){ din = din || .4; dout = dout || .36; return dx * (1 - OV(P(t, a, a + din), .025)) - dx2 * IN3(P(t, b, b + dout)); }
   // a mask roll (c): the word rises in from below its mask (settle) and leaves upward (ease-in): returns translateY px
@@ -833,7 +833,7 @@ var KM = (function(){
       { id: 'l4', a: A.face + .22, b: A.hour, w: ['to', 'change', 'your', 'password'] },
       { id: 'l5', a: A.hour + .22, b: A.loop - .1, w: ['then', '<b>Face ID</b>', 'again'] }];
     LN.forEach(function(ln, j){ var el = $(ln.id), on = t >= ln.a - .05 && t < ln.b + .46 && !(j === 0 && t >= A.loop);
-      var h = on ? ln.w.map(function(w, m){ var s = ln.at ? ln.at[m] : ln.a + m * .07, y = 48 * (1 - OV(P(t, s, s + .4))), y0 = 48 * (1 - OV(P(t - 1 / 60, s, s + .4))), bl = Math.min(8, Math.max(0, Math.abs(y - y0) * .8 - 1)); return '<span style="transform:translateY(' + R(y) + 'px)' + (bl > .3 ? ';filter:blur(' + bl.toFixed(1) + 'px)' : '') + '">' + w + '</span>'; }).join('') : '';
+      var h = on ? ln.w.map(function(w, m){ var s = ln.at ? ln.at[m] : ln.a + m * .07, y = 48 * (1 - OV(P(t, s, s + .4), 0)), y0 = 48 * (1 - OV(P(t - 1 / 60, s, s + .4), 0)), bl = Math.min(8, Math.max(0, Math.abs(y - y0) * .8 - 1)); return '<span style="transform:translateY(' + R(y) + 'px)' + (bl > .3 ? ';filter:blur(' + bl.toFixed(1) + 'px)' : '') + '">' + w + '</span>'; }).join('') : '';
       if (h !== lastL[j]) { el.innerHTML = h; lastL[j] = h; }
       var y = -46 * IN3(P(t, ln.b, ln.b + .42)), x = 0; if (j === 0) y = -46 * IN3(P(t, ln.b - .2, ln.b + .08));
       el.style.transform = 'translate(' + R(x) + 'px,' + R(y) + 'px)'; });

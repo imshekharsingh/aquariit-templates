@@ -2145,3 +2145,7 @@ Format (at most 6 lines):
 - Draft 1 (run 47528177901): only FLICKER 8.40 s on the real voice (the knob flew while the panel slid out). Fixed: panel leaves after the knob lifts off, the flying knob is a soft glow, DUR 17.6 s. Local probe on the real sentence times at 30 and 60 fps: none. PREFLIGHT-ALL PASS 5c489874.
 - Lesson: probe flicker on the real sentence times (the Draft log's PACE line gives them; put them in a temp config's voice.at), not only the simulated voice: anchors move.
 - Left: draft 2, then ONE render. The draft artifact host (productionresultssa11) is blocked in this session.
+## 2026-12-05 · claude/tech-stolen-device-d3 · Tech showreel-tech-stolen-device: draft 2 fix (one-frame jump 4.17 s)
+- Draft 2 (run 47529477443): only a one-frame JUMP at 4.17 s: the word "Device" settled its 2 px overshoot in whole-pixel steps. Fixed: sub-pixel positions, no overshoot on rising words. Local probe clean (real and simulated times, 30 and 60 fps). PREFLIGHT-ALL PASS d1b17758.
+- Lesson: whole-pixel rounding is a flicker fix for fast moves only; on a slow settle each 1 px snap of sharp text is a one-frame jump. Environment: artifact hosts productionresultssa11 and sa12 added (approved); GitHub picks the host per run, so a later run may need another.
+- Left: draft 3, commit its draft.md, ONE render, Output QA.
