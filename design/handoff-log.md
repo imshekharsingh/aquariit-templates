@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-05 · claude/owner-ground-rules-5dec · owner chat: tech restarted, ground rules
+- Client 5 Dec: tech look = ref 29 (rules-tech.md L2, yes); tech reel built today (post today if ready, else 6 Dec), then Mon/Wed/Fri 14:00 IST (scheduled task 04:23 IST). Web stays daily (04:47 IST task).
+- Reference report-backs go in design/refs-report-<date>.md so both accounts read the same learnings; app shows "Ref NN" on each reference (#2220).
+- 4th channel (ref 28, wordless story reel) on hold until web and tech grow. Hourly stall check runs from the owner chat.
+
 ## 2026-12-02 · claude/inputzoom-postdate-2dec · owner chat: inputzoom dated 2 Dec
 - showreel-57-inputzoom postOn moved 3 Dec -> 2 Dec (owner posts render 3 by hand from the Inbox > Tests preview); still hidden because the reviewer said NOT READY. 3 Dec is free for a new web reel.
 
