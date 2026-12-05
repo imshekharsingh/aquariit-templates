@@ -1,0 +1,71 @@
+{
+ "name": "showreel-c3-open-hours",
+ "seek": "scripts/channel3/open-hours.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 16.8,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.6,
+ "voice": {
+  "text": "Is this bakery open on Sunday? You have to read the whole line to find out. The days and the hours all run together. Turns out, opening hours belong in a table. Days on the left, times lined up on the right. Now Sunday takes one glance.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   0.3,
+   0.3,
+   0.4,
+   0.3,
+   0.35
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "design-tutorial format, 1 Dec fit (one fix, 15-18 s)",
+  "vs": "median"
+ },
+ "caption": "Is this bakery open on Sunday? You have to read the whole line to find out. 🥐\n\nTurns out, opening hours belong in a table. When days and times run on in one sentence, every day blurs into the next. Put the days in a column on the left and the times on one right edge, and any day is found at a glance. Typographer Matthew Butterick calls tables the best tool for anything that sits side by side, and they don't need visible lines.\n\nThe fix: on your door sign, menu board or flyer, give each day its own row.\n\nSave this for your next shop sign or flyer. What sign have you had to read twice?",
+ "keywords": [
+  "opening hours sign",
+  "shop sign design",
+  "how to write opening hours",
+  "table layout design",
+  "graphic design for beginners",
+  "small business design tips"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#graphicdesign",
+  "#signdesign",
+  "#smallbusiness",
+  "#typography"
+ ],
+ "sources": [
+  {
+   "title": "Tables (Butterick's Practical Typography)",
+   "url": "https://practicaltypography.com/tables.html"
+  },
+  {
+   "title": "Alternate figures (Butterick's Practical Typography)",
+   "url": "https://practicaltypography.com/alternate-figures.html"
+  }
+ ],
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 16.8,
+    "sides": ["left", "right", "top", "bottom"],
+    "why": "the design-tutorial stage (a sign taped inside a bakery door) fills the frame by design"
+   }
+  ],
+  "subject": [66, 318, 474, 690]
+ },
+ "before": {
+  "mistake": "a door sign with the opening hours run on as one centred sentence, wrapped wherever the box ends, so days and times blur together",
+  "source": "https://practicaltypography.com/tables.html"
+ }
+}
