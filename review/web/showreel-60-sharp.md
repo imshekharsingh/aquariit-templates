@@ -53,6 +53,9 @@ EXACT FIX: (one more render, render 2 of this reel; no owner yes needed)
 CRITIC: NOT READY: the captions stutter at every phrase start (the first word blurs out and back for 3 frames, e.g. 0.93 s, 3.22 s, 7.72 s), and four phrases show up 47-90 ms after the word is heard (3.17, 5.55, 7.67, 10.57 s). Detail: target c fails; a, b, d-h pass; flicker windows 2.95, 7.32 and 9.87-10.07 s are clean. EXACT FIX above (sharp.html line 748 and the page's phrase start times), one re-render, then re-judge the caption band only.
 PREFLIGHT-ALL: PASS 74e0a71d (showreel-60-sharp, 10 s)
 
+## Builder, render 2 (5 Dec 2026, reviewer EXACT FIX)
+Showreel run 47487778511 (main 0b0ca43, DRAFT and PREFLIGHT-ALL PASS 74e0a71d): OUTPUT QA PASS, -14.0 LUFS, true peak -2.7 dBTP, N7 0.32 s, N14 +0 ms. Caption band, all 792 frames: the first word is above 215 brightness in every caption frame (no blur stutter). Phrase appears vs the reviewer heard onset: Why -22 ms, This -18, so -27, Add -28, Follow -53 (the /f/ starts 10.44 s, the vowel 10.52 s, the caption 10.467 s); split starts words.json start + 0.01-0.02 s. Reviewer re-judges target c.
+
 ## Reviewer re-judge, 5 Dec 2026: render 2, Showreel run 47487778511 (main 0b0ca43), caption band only (target c)
 New file confirmed: reel-fetch MD5 4958ef43 (render 1 was a3dd3494), 13.2 s, 792 frames; sharp.html line 748 now reads `if (f1)`. Output QA PASS (ENDING 1.5 s, -14.0 LUFS, POP PASS); FLICKER lists the same windows with the same values as render 1 (2.95, 7.32, 9.87-10.07 s), already judged clean. Loop: last frame against frame 0, mean difference 0.42 of 255.
 Measured: the caption band on every frame by script; heard onsets from this run's narration.wav (5 ms bands: voiced energy under 1 kHz, hiss over 3 kHz) and from the MP4 audio for the /f/ words.
