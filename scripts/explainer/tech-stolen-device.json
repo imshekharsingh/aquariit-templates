@@ -2,7 +2,7 @@
  "name": "showreel-tech-stolen-device",
  "seek": "scripts/explainer/tech-stolen-device.html",
  "style": "Tech look v2 (design/rules-tech.md L2, T1-T6; learned from app ref 29, patterns only) with the topic's cool security grade (T6): one graphite set tinted cool (#131517-#22262b) under ONE cool-blue key light #5b9cff, ONE matte iPhone on a stand lit from above (57% of the width, centre y 52.7%) with a blue rim and floor pool, three fixed zones (hook or UI panel top 0-45%, product 45-62%, phrase caption 64-72% from x 5.6%, nothing in the lower 25%), 0 cuts and one slow push: every scene change is a move (panels slide in from the right edge with an overshoot, objects drop in or pull away, the headline rolls through its mask, a blue link arc draws), never a cross-fade. Accents: key blue #5b9cff (protection) and threat amber #f2a65a.",
- "dur": 18.0,
+ "dur": 17.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,

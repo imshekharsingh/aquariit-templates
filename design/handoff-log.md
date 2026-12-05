@@ -2137,3 +2137,7 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/tech-stolen-device-sources · Tech showreel-tech-stolen-device: facts read (Sources run 47528005119)
 - Done: Apple Support "About Stolen Device Protection for iPhone" (published 1 Dec 2026) confirms every spoken line (the passcode-thief case, Face ID with no passcode fallback, the hour's Security Delay for the Apple Account password, Settings > Face ID & Passcode > Stolen Device Protection, home and work as familiar locations). The page says it "might be turned on by default", so the post text now says "Check it's on". Quotes in the review file; PREFLIGHT-ALL PASS 9ad63890.
 - Left: Draft on the real voice, ONE render, Output QA.
+## 2026-12-05 · claude/tech-stolen-device-d2 · Tech showreel-tech-stolen-device: draft 1 fix (FLICKER 8.40 s)
+- Draft 1 (run 47528177901): only FLICKER 8.40 s on the real voice (the knob flew while the panel slid out). Fixed: panel leaves after the knob lifts off, the flying knob is a soft glow, DUR 17.6 s. Local probe on the real sentence times at 30 and 60 fps: none. PREFLIGHT-ALL PASS 5c489874.
+- Lesson: probe flicker on the real sentence times (the Draft log's PACE line gives them; put them in a temp config's voice.at), not only the simulated voice: anchors move.
+- Left: draft 2, then ONE render. The draft artifact host (productionresultssa11) is blocked in this session.
