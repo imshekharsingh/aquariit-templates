@@ -1,0 +1,36 @@
+# Review: showreel-c3-push-door (c3, postOn 2026-12-06 postAt 14:00 IST)
+
+Turns Out, built 6 Dec 2026 by one builder (CLAUDE.md "How a reel is made") on the format of the reels that worked (price-list ~1,078, text-on-photo ~1,018, tap-targets ~1,112: one everyday object, a fault visible in the first second, the fix beside it), with the design raised (client 6 Dec: "way average, up your game"). Scene scripts/channel3/design/push-door.js (built to scripts/channel3/push-door.html), config scripts/channel3/push-door.json. What NOT to repeat: design/rebuild-report-2026-12-06.md (empty paper, thin strip, clip-art, before/after alike, gadgets, a topic nobody has).
+
+Topic pick (builder, 6 Dec; 3 candidates scored on: would a stranger stop / save or send / fault visible with sound off at thumbnail size):
+- A. The push door with a pull handle (picked): stop yes (everyone has pulled a PUSH door, a small public embarrassment), send yes (the friend who always does it), thumbnail yes (a fist on a bar under a giant PUSH). Aha: it is the door's fault: a handle's shape says pull and the hand reads it before the eye reads the sign; fix: a flat plate, no sign needed. The door is tall, so it fills a 9:16 frame naturally.
+- B. The stove whose four knobs sit in a row under four burners in a square (you turn on the wrong one): stop yes, send medium, thumbnail weaker (which burner is wrong needs a second look); fix (knobs laid out like the burners) is for makers, not viewers.
+- C. The Wi-Fi password card where O/0 and l/I look alike: stop medium, save yes (viewers print these), thumbnail weak (two similar glyphs at 135 px wide read as nothing).
+Not a repeat: captions.json has no door, sign or hardware reel (checked against every c3 entry incl. open-hours and stretched-photo).
+
+1. Topic: PASS: a push door fitted with a pull bar and a PUSH sticker; one fix (a flat plate on the push side); invented cafe, no brand, logo or person (design/safety.md)
+2. Frame 0: PASS: SUBJECT FILL: 82% at frame 0 (stills.mjs, before the subject box was cut to the band); the fist mid-tug on the bar, red judder arcs, PUSH at 176 px, the green-edged brass plate beside it
+3. Safe zone: PASS: SAFE ZONE: ok (after the pan to the plate was cut from x 300 to 282: PUSH had crossed x 60 at 2.5 s)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; HOOK: clear of the subject (data-subject marks the door's hardware zone y 104-560 css; the lower door runs behind the caption pill by design, the hero fills the frame)
+5. Motion: PASS: STATIC STRETCH: none (least change 1.3 at 14.5 s, median 7.1); EMPTY FRAMES: none; TEXT FIT: all text inside its box
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line (4-word phrases, one line on a dark pill)
+7. Voice: PASS: PREFLIGHT voice: 189 letters, 7 sentences, about 15.0 s at speed 1 with 1.97 s of breaths: fits; PRONUNCIATION: no unchecked words; C3 SCRIPT CHECK 0 problems; first sentence 6 words
+8. Sound: PASS (plan; levels on the draft): DT.S vocabulary, drum-free: sting at 0, a latch clunk + rattle per tug, click and door swish on the right leaf, stamp on "pull", a snap as the hand grabs, rustle as the sticker peels, snap + shimmer as the plate forms, click + swish + reveal chord on the payoff, a swish for the loop; bed DT.score at gain .24; CUE TIMES: ok
+9. Payoff: PASS (stills): the fixed left leaf opens at a touch into the warm cafe, both leaves with plates and no sign; the last 0.6 s returns to frame 0
+10. Facts: PASS (to confirm in the Sources run before the render; both hosts are blocked in this session): the claims are the textbook door example (D. Norman, The Design of Everyday Things): a flat plate signals push, a bar or handle signals pull, and a door that needs a PUSH/PULL sign is badly designed; sources NN/g "Signifiers, Not Affordances" and 99% Invisible "Norman Doors"; no number or date on screen
+11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-06, postAt 14:00, concept, aiLabel false); 6 keywords, 5 hashtags, 2 sources
+12. Review file: PASS: this file and the direction card with its stills line
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0 (2 declared transitions: the bar-to-plate morph and the loop morph)
+15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the closing door after the last word)
+16. Continuity: PASS: FLOW: continuity 100% (median step 1.1)
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): n/a (Turns Out)
+19. Journey: PASS: one place, five framings joined by moves: whole door, the right leaf (pan), the bar close (push-in), the whole door (pull), the payoff push, back to frame 0 (pull)
+20. Depth and life: PASS: shopfront, frame, glass with reflections, the cafe behind the glass (blurred), the leaves swing in perspective, the hand in front with a drop shadow; the camera drift
+
+Stills sheet: review/c3/showreel-c3-push-door.stills.jpg (this reel top, price-list render 2 bottom, phone size, plus frame 0 at thumbnail size).
+Builder's phone-size verdict vs price-list: the door fills about 80 % of every frame against price-list's card at about 30 % on a dark band; the fault and the fix are both in frame 0 as shapes (steel bar vs brass plate); one huge word (PUSH) instead of a two-line claim; materials (glass, steel, brass, warm interior) instead of a flat card. Weaker than it should be: the hand is still an illustration (gradients, no real skin texture), and the right leaf's opening at about 4 s is narrow at phone size.
+
+PREMIUM: PENDING (after the draft)
+Critic: PENDING

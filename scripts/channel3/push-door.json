@@ -1,0 +1,89 @@
+{
+ "name": "showreel-c3-push-door",
+ "seek": "scripts/channel3/push-door.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 17.4,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0,
+ "voice": {
+  "text": "You pulled, but it says push. Now try the flat plate. It opens at a touch. A handle is a shape that says pull. Your hand reads it before you read the sign. Turns out, a push door needs nothing to grab. Flat plate means push, and a handle means pull.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   0.32,
+   0.3,
+   0.35,
+   0.3,
+   0.35,
+   0.35
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "back to the working format (one object, fault + fix in the first second), hero door fills ~80% of the frame, real materials",
+  "vs": "median"
+ },
+ "caption": "You pulled. The sign said push. It's not your fault, it's the door. 🚪\n\nTurns out, a handle is a shape that says \"pull\", and your hand reads that shape before your eyes read the sign. Designers call it a signifier: a flat plate gives you nothing to grab, so the only thing your hand can do is push.\n\nThe fix: a flat plate on the push side, a handle only where you pull. Then the door needs no sign at all.\n\nSend this to the friend who always pulls the push door. Which door near you gets it wrong?",
+ "keywords": [
+  "push or pull door",
+  "norman door",
+  "door design",
+  "everyday design fails",
+  "ux design examples",
+  "design psychology"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#uxdesign",
+  "#productdesign",
+  "#designthinking",
+  "#designfail"
+ ],
+ "sources": [
+  {
+   "title": "Signifiers, Not Affordances (Nielsen Norman Group)",
+   "url": "https://www.nngroup.com/articles/affordance-signifier/"
+  },
+  {
+   "title": "Norman Doors: Don't Know Whether to Push or Pull? Blame Design (99% Invisible)",
+   "url": "https://99percentinvisible.org/article/norman-doors-dont-know-whether-push-pull-blame-design/"
+  }
+ ],
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 17.4,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the shop door fills the frame by design (the hero is the object, about 80 % of the frame)"
+   }
+  ],
+  "subject": [
+   30,
+   104,
+   510,
+   560
+  ],
+  "textclear_ok": [
+   [
+    0,
+    17.4,
+    "the PUSH sticker and the outlined PULL word are printed on the door's own glass, the hand passes over the hardware by design"
+   ]
+  ]
+ },
+ "before": {
+  "mistake": "a push door fitted with a pull handle (a grab bar), so people pull it, and a PUSH sign stuck on the glass to correct the hardware",
+  "source": "https://99percentinvisible.org/article/norman-doors-dont-know-whether-push-pull-blame-design/"
+ }
+}

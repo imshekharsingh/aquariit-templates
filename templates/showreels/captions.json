@@ -4297,5 +4297,50 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-c3-push-door": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Turns Out · You pulled, but it says push (a glass shop door with a pull bar AND a PUSH sticker beside a leaf with a flat brass plate; why: a handle is a shape that says pull, the hand reads it before the eye reads the sign; ONE fix: a flat plate on the push side, no sign needed; the door fills ~80 % of the frame; loops to frame 0; about 17.4 s)",
+  "note": "Built 6 Dec 2026 for 6 Dec. Back to the working format (price-list, text-on-photo, tap-targets) with the hero object filling the frame. Invented cafe, no brand, logo or person; everything drawn in code. Sources: NN/g 'Signifiers, Not Affordances' and 99% Invisible 'Norman Doors' (to be read in full in the Sources run before the render).",
+  "postOn": "2026-12-06",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "You pulled. The sign said push. It's not your fault, it's the door. 🚪\n\nTurns out, a handle is a shape that says \"pull\", and your hand reads that shape before your eyes read the sign. Designers call it a signifier: a flat plate gives you nothing to grab, so the only thing your hand can do is push.\n\nThe fix: a flat plate on the push side, a handle only where you pull. Then the door needs no sign at all.\n\nSend this to the friend who always pulls the push door. Which door near you gets it wrong?",
+  "keywords": [
+   "push or pull door",
+   "norman door",
+   "door design",
+   "everyday design fails",
+   "ux design examples",
+   "design psychology"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#uxdesign",
+   "#productdesign",
+   "#designthinking",
+   "#designfail"
+  ],
+  "sources": [
+   {
+    "title": "Signifiers, Not Affordances (Nielsen Norman Group)",
+    "url": "https://www.nngroup.com/articles/affordance-signifier/"
+   },
+   {
+    "title": "Norman Doors: Don't Know Whether to Push or Pull? Blame Design (99% Invisible)",
+    "url": "https://99percentinvisible.org/article/norman-doors-dont-know-whether-push-pull-blame-design/"
+   }
+  ],
+  "style": {
+   "lengthS": 17.4,
+   "wordsPerS": 2.9,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "a glass shop door with a pull bar and a PUSH sticker, filling the frame",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  }
  }
 }
