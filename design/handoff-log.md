@@ -2071,3 +2071,6 @@ Format (at most 6 lines):
 ## 2026-12-05 · claude/tech-watch-unlock-d6 · Tech showreel-tech-watch-unlock: draft 5 PASS (cap $4)
 - Done: the d5 fixes were already on main (#2226). Draft run 47504712114 on main: DRAFT: PASS be23a40f, 15.5 s, FLICKER none (no one-frame jump), ENDING 1.4 s, N14 -3 ms; WARN N7 0.67 s (not changed: shorter moves risk new flicker fails), N5 0.00, N4 33 %, LAB still gap 1.6 s. draft.md committed; review-gate passes.
 - Left: ONE Showreel render, Output QA, merge check, captions.json postOn, owner chat message.
+## 2026-12-05 · claude/tech-watch-unlock-render · Tech showreel-tech-watch-unlock: ONE render, Output QA PASS
+- Done: Showreel run 47505201867 (main 3b95b701), 15.50 s, OUTPUT QA PASS: -13.9 LUFS, FLICKER none, ENDING 1.4 s; N7 0.53 s (WARN), N14 -2 ms, LAB still gap 1.1 s, N4 182 px 4.1x. captions.json on main: tech, not hidden, postOn 2026-12-05 20:30 (kept: reviewer can clear it before 20:00 IST; else move to 6 Dec).
+- Left: reviewer on the MP4 (CRITIC line); LOOK contrast WARN 0.103 vs gold 0.172 (graphite ground, Tech look v2) for the reviewer to judge.
