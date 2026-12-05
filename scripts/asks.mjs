@@ -93,6 +93,14 @@ if (ACTION === 'refs-study') {   // owner, 28 Nov 2026: count actions per second
       let n = 0; for (const s of readdirSync(td).filter((x) => x.startsWith(`${j.label}-s`) && x.endsWith('.jpg')).sort()) { console.error(`B64 ${s} ${readFileSync(join(td, s)).toString('base64')}`); n++; }
       console.log(`  ${j.label}: ${n} sheets (2 frames a second, 20 s a sheet)`);
     }
+    // strips (6 Dec 2026, owner chat: judge a reference's transitions frame by frame): ASKS "strips": [[t0, t1], ...] at "fps" (default 8),
+    // one row of frames per stretch, each frame stamped with its time; printed as B64 lines like the sheets
+    for (const [k, st] of (Array.isArray(q.strips) ? q.strips : []).slice(0, 6).entries()) {
+      const t0 = +st[0], t1 = +st[1], fps = Math.min(15, Math.max(2, +q.fps || 8)); if (!(t1 > t0) || t1 - t0 > 3) { console.log(`  strip ${k}: needs [t0, t1] with t1 - t0 up to 3 s`); continue; }
+      const n = Math.round((t1 - t0) * fps), out = join(td, `${j.label}-strip${k + 1}.jpg`);
+      try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t0), '-t', String(t1 - t0), '-i', src, '-vf', `fps=${fps},scale=180:-2,drawtext=text='%{pts\\:hms}':x=3:y=3:fontsize=14:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=${n}x1`, '-frames:v', '1', '-q:v', '5', out], { stdio: 'ignore', timeout: 120000 });
+        console.error(`B64 ${j.label}-strip${k + 1}-${t0}-${t1}.jpg ${readFileSync(out).toString('base64')}`); console.log(`  ${j.label}: strip ${k + 1} ${t0}-${t1} s at ${fps} fps (${n} frames)`); } catch (e) { console.log(`  (strip ${k + 1} ${j.label} failed)`); }
+    }
   }
   if (q.lab && got.length) {   // one run for all videos: the scorecard and GAP lines compare them; the key-moment strips go to stderr as B64 lines
     // lab v2 (28 Nov 2026): the channel's last 3 reels before each of ours (captions.json, postOn order, newest first), fetched the same way, for the colour SAMENESS score
