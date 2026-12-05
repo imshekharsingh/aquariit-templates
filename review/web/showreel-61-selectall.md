@@ -74,3 +74,24 @@ Then Draft, render 2, Output QA, re-judge (render 2 needs no extra yes; a render
 Local: SAFE ZONE ok, OVERLAP none, STATIC STRETCH none, FLOW cuts 0, PREFLIGHT-ALL PASS.
 Draft for render 2: runs 47580255870 and 47580776897 FAILED POP at 11.70 s (the old ALL plate fading out on a front-loaded curve inside the slowed moment: dark plate on the light page in about 2 frames); fixed with a linear 0.14 s fade-out (the new plate starts the frame the old reaches 0). Run 47581310795: DRAFT: PASS 71815f1c (17.4 s, N7 0.42 s, N14 +3 ms; waived checks WARN; WARN FOCUS, FLICKER, N4, N5); draft.md written from the run log (artifact host blocked).
 PREFLIGHT-ALL: PASS 71815f1c (showreel-61-selectall, 15 s)
+
+## Reviewer pass 2 (independent session, 6 Dec 2026 05:10 IST) on render 2 (Showreel run 47581820440, 17.4 s, 60 fps)
+Method as pass 1: reel-fetch of render 2; frames every 0.25 s at 270x480; 30 fps strips 7.85-8.35 s (card grow), 10.6-11.2 s (card shrink), 11.55-12.15 s (plate swap in the slow moment), 12.3-12.7 s (price), 16.85-17.35 s (loop); 60 fps strip 11.02-11.17 s; frame difference every 0.1 s; ebur128 -14.0 LUFS.
+
+EXACT FIX v1, checked on the frames:
+1. Card: met. 8.0 s the card starts as the coupon's cream box with the window dots and `.code {` already drawn, then darkens with its text; no empty or grey slab on any frame (v1: 8.53-8.80 s). Shrink 10.6-11.05 s keeps both lit lines to the coupon's size.
+2. Plates: met. One plate at a time on every frame: 1 WORD leaves alone at 5.25 s, 3 WORDS at 8.0 s, ALL at 11.6-11.95 s (inside the 0.5x moment, so 0.28 s of real time), each new plate rises in after (v1: "3 WORDS"/"ALL" printed over each other at 8.50 s).
+3. Dot: met. The dot and ring sit under the word; "20" is readable on every frame 4.0-4.75 s and at every other press.
+4. Slow moment: met. 11.3-12.1 s the grab runs at 0.5x with "04 / 04 · SLOW · 0.5x" on the plate; DUR 17.4 s kept.
+
+The owner chat's two questions:
+- 11.6-11.95 s old plate fade: reads as an exit, not a cross-fade: ALL fades alone (the faint "Checkout" header behind it is the page, not a second plate) and 1 TRY rises in at its own place after it is gone. Pass.
+- 11.05-11.10 s card onto the coupon: the card has already shrunk to the coupon's exact box, then its dark fill dissolves to cream in 4 frames at 60 fps (0.07 s); on those 4 frames the code lines show through SAVE-20-TODAY. At phone speed it reads as the card landing and turning back into the coupon (one object), not as two panels cross-fading. Pass, with upgrade 1 below.
+
+Re-checked: loop clean (last vs frame 0 0.9 of 255); longest still 1.2 s (15.6-16.8 s, the payoff hold before the loop); captions readable at 270x480; first second F1-F6 yes, F7 no by design (HOLD); facts as pass 1; LOUD -14.0 LUFS.
+FINISH (a): every entrance eases with a soft shadow; no pop, no flat patch (card fixed). FINISH (b) against gold tabwiggle and 57-inputzoom: COLOUR COMBINATION match, FINISH AND CLEANLINESS match, TYPE stronger (258 px plate, 5.3x), ENTRANCES match.
+Ledger (web): as pass 1, with W30-4 now met (card morphs out of and back into the coupon; plates hand over one at a time) and W27-11 met (11.3-12.1 s at 0.5x with its tag); W30-3 missed by design and W30-7 waived (the owner chat's full-bleed page and camera, 5 Dec).
+PREMIUM: animation 7.5/10 (0.9-2.5 s the chips fly back; 3.6-4.2 s the push; 8.0 s and 10.8 s the card grows out of and back into the coupon), cleanliness 7.5/10 (one plate at a time; "20" readable at 4.0-4.6 s), premium 7.5/10 (a real checkout, one mint accent, the 0.5x grab and $38.40 are a payoff worth sending); weakest: 12.43-12.6 s, the struck $48.00 slides across the fading-in $38.40 (text over text for about 0.15 s).
+UPGRADES: HIGH none blocking. MED: 11.05 s finish the card's colour change before it reaches the coupon's size, so the last 4 frames are cream only. MED: 12.43 s let $48.00 finish its slide left and strike before $38.40 fades in (start it 0.12 s later). LOW: the next web reel keeps one camera push per beat (W30-3).
+
+CRITIC: READY (v2)
