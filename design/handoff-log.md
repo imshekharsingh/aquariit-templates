@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-05 · claude/hold-c3-open-hours · owner chat: Turns Out open-hours held
+- Client 5 Dec: hold showreel-c3-open-hours (CRITIC: READY v1 but "not matching the expectations"); hidden with a hold note. The other account rebuilds Turns Out for 6 Dec in look v2 and tech for 7 Dec (brief "Rebuild 6-7 Dec", $30 cap per reel); this account's 6 Dec Turns Out and 7 Dec tech builds are skipped.
+
 ## 2026-12-05 · claude/tech-transitions-5dec · owner chat: tech transitions are moves, not fades
 - Client feedback on showreel-tech-watch-unlock: we copied ref 29's animation, not its transitions. Checked: scene changes at 4.6-5.0 s and 9.4-9.8 s are cross-fades; ref 29 slides panels in from the right, drops/pulls objects, morphs and follows the link arc.
 - Causes: the 5 Dec report and L2 cut transitions down to "0 cuts"; the builder brief and the direction card had no per-transition target, so the reviewer had nothing to check; the builder fixed flicker fails by turning moves into fades.
