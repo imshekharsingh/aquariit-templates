@@ -107,3 +107,62 @@ CRITIC: NOT READY (v1): the fix wipe flashes past in a tenth of a second at 9.2 
 - FILL: local draft PASS 84 % (0 % of samples under 80 %; was FAIL 75 %). Local draft (fake voice): POP, VARIETY, DEAD, FILL, ELEMENTS (longest 1.7 s), LOUD PASS; WARN FLICKER 7.63 s / 8.57 s, N4 3.6x. PREFLIGHT-ALL PASS 59553ccf.
 - Draft workflow run 47552752161 on main 34e46b1: DRAFT: PASS 59553ccf (PACE 3.00 words/s, ENDING 1.6 s against DUR 19.0 s, FILL 84 %, ELEMENTS longest 1.6 s, N14 +3 ms; WARN FLICKER, N5, N4). Render 2: Showreel run 47553352958 on main 34e46b1: OUTPUT QA: PASS, 19.0 s, -14.0 LUFS / -2.9 dBTP, ENDING 1.7 s (last word 17.3 s), PACE 3.00 words/s, FILL 84 % (0 % of samples under 80 %), ELEMENTS longest gap 1.6 s at 12.4-14.0 s; WARN FLICKER one-frame jumps 0.30, 1.00, 2.37, 10.00 s (6.8-7.3) and A-B-A 6.67 s (5.9), LOOK/GRADE (waived, paper look); LAB hits +6.2 dB over the bed, bed -14 dB under the voice, timing -3 ms, still gap 1.6 s, keyword 1.5x OCR (78 px; the 224 px word is not read by OCR, as v1); OWNERCHECK N7 PASS 0.42 s, N14 PASS, N5 WARN. Next: the independent reviewer on the render 2 MP4 (measure the thumbnail difference on the 1080 frames).
 PREFLIGHT-ALL: PASS 59553ccf (showreel-c3-stretched-photo, 18 s)
+
+## Reviewer, 6 Dec 2026 (same independent session as v1): v2, Showreel run 47553352958 on main 34e46b1, 19.0 s
+How judged: as v1 (the MP4 cannot be downloaded in this session): the real MP4 through refs-study lab + sheets run 47558202120 (2 fps sheet, key strips, GAPS, MOVES, HITLIST, CAPTIONS, SAMENESS) and the render's Output QA / LAB log; 8 and 30 fps strips from a local capture at render settings on render 2's own sentence times (PACE table), matched to the real sheet at every 0.5 s. Thumbnail difference measured on the 1080 capture, the builder's box (x 76-944, y 744-1282), greyscale, 1/8 bilinear.
+Fixed since v1 (checked on frames): wipes are even sweeps (fix wipe 10.18-10.68 s, about 12 % of the poster a frame; FLICKER 27.5 at 10.33-10.50 s is the 3 blur samples of that sweep, read as one moving line at play speed: accepted, as for open-hours 9.13 s); the loop no longer drops the hook word; the last frame equals frame 0 (no red pixels, mean difference 2.4); 12 words at 1 s; BEFORE/AFTER 20.7-21.1 % mean (0.5 s and 1.0 s against 13.0-13.3 s; 55 % of pixels change by over 10 %); hits +6.2 dB over the bed, bed 14 dB under the voice, N14 -3 ms.
+
+LEDGER (36 rows; C-TOP-6, C-TOP-7 and C-TT-10 as restated 5 Dec):
+L-C-TOP-1: missed: 3.03 moving at once (met), but nothing new 12.4-14.0 s (1.6 s, Output QA ELEMENTS; frames: crop corners land 11.9 s, the next change is the line standing up at 13.8 s) and 8.4-10.0 s (1.6 s, lab GAPS; the 10 px strike on "photos" at 9.5 s is too thin to count); target 1.2 s.
+L-C-TOP-2: missed: median move 0.42 s (met); overshoot share 29 % (lab MOVES, 22 of 76 "overshoot + settle", mostly the hand-held drift's reversals; 17.63 s 47 %), target 15-25 %.
+L-C-TOP-3: missed: 0 cuts (met), but the push is now 1.00 -> 1.02 over 18.5 s (2 %, not seen; lab camera 0 %); target one slow push to 1.06 (the poster can start smaller: fix 3).
+L-C-TOP-4: met: ring drawn 0.08-0.44 s; peek 1.15-2.2 s; fix wipe 10.18-10.68 s (0.5 s, starts 0.02 s before "cropped"); proof parked 14.0-18.5 s; loop wipe 18.55-19.0 s back to frame 0.
+L-C-TOP-5: met: one line of 3 words, 62 px, top edge y 75.7 %, cobalt underline; 12 words at 1.0 s (folio 2, hook 4, LOST CAT · MISO 3, caption 3); lab 6.1 words on screen.
+L-C-TOP-6: met: "stretched." italic vermilion 224 px (ink rows 442-609), "This photo got" 136 px, 224/62 = 3.6x the caption; mono marks and folio 34 px.
+L-C-TOP-7: met: folio y 13.8 %; hook y 15.0-31.7 %; poster 80.3-81.7 % wide, centre y 52.7 %; caption y 75.7-78.8 %; below y 80 % paper only; 137 px clear at the right.
+L-C-TOP-8: met: palette #e6e1d7 56 % (paper), four colours round the poster, light warms on the fix; SAMENESS 56 against open-hours.
+L-C-TOP-9: met: N14 -3 ms; a pencil-scratch cue on all seven pencil moves (cue file); hits +6.2 dB over the bed. (v1 note corrected: the lab's HITLIST does not count the noise-like scratch as a hit, so it was the wrong test for this row; the lands at a similar level do register.)
+L-C-TOP-10: missed: voice 13.1 s of speech in 19.0 s = 69 % (target 75-85 %); last word 17.3 s, 1.7 s before the end (target 1.5 s or less); 8 sentences of 7 words or fewer (met).
+L-C-TOP-11: missed: shape fault 20.7-21.1 % at 1/8 scale (met), viewer-made poster (met), last frame = frame 0 (met), but the answer is not shown by 3 s: the peek parks at x 30 % of the poster (1.5-1.85 s) and the strip it uncovers is wallpaper and a sliver of fur; the cat's face, the fault, stays stretched (local frame 1.6 s against 0.9 s; real sheet 1.5 s).
+L-C-TOP-12: met (n/a).
+L-C-PL-1: missed: as C-TOP-1 (1.6 s at 12.4-14.0 s).
+L-C-PL-2: missed: as C-TOP-2 (29 %).
+L-C-PL-3: missed: as C-TOP-3 (push 2 %).
+L-C-PL-4: met: loose 10 px ring round the stretched face 0.08-0.44 s, two-headed arrow by 0.8 s.
+L-C-PL-5: met: 12 words at 1.0 s.
+L-C-PL-6: met: not taken.
+L-C-PL-7: met: no card-on-wall set, chips, rulers, ledge, dial or corner thumbnail.
+L-C-PL-8: met: SAMENESS 56 / 47 / 49 (threshold 70).
+L-C-PL-9: met: as C-TOP-9.
+L-C-PL-10: missed: as C-TOP-10 (69 %, ending 1.7 s).
+L-C-PL-11: missed: as C-TOP-11 (no answer by 3 s).
+L-C-PL-12: met (n/a).
+L-C-TT-1: missed: as C-TOP-1.
+L-C-TT-2: missed: as C-TOP-2.
+L-C-TT-3: missed: as C-TOP-3.
+L-C-TT-4: met: as C-TOP-4; CROPPED / STRETCHED sit inside the photo, none crosses the poster edge.
+L-C-TT-5: met: as C-TOP-5.
+L-C-TT-6: met: as C-TOP-6.
+L-C-TT-7: met: no corner thumbnail.
+L-C-TT-8: met: cobalt fix ("cropped." 184 px, tick, corners, CROPPED), vermilion fault.
+L-C-TT-9: met: as C-TOP-9.
+L-C-TT-10: missed: breaths 0.50, 0.46, 0.78, 0.64, 0.60, 0.58, 0.64 s (render PACE table); 0.78 s after sentence 3 and 0.64 s after sentences 4 and 7 are over 0.6 s.
+L-C-TT-11: missed: as C-TOP-11.
+L-C-TT-12: met (n/a).
+LEDGER SCORE: 21 met, 15 missed (C-TOP-1, 2, 3, 10, 11 and their PL / TT copies; TT-10).
+
+First-second (real sheet + local strip): F1 yes (ring 0.08 s, arrow 0.5 s, peek 1.15 s); F2 yes; F3 yes (wide oval eyes, oval clock, ring and arrow); F4 yes (224 px, 3.6x); F5 yes (12 words); F6 yes ("This lost cat photo got stretched."); F7 no (the peek shows wallpaper). 6 of 7.
+Look v2: (1) "cat stretched wide": yes, 21 % at 1/8 scale; (2) ring by 0.44 s, fix wipe 0.5 s on "cropped", proof 4.5 s, wipe back: yes; (3) against open-hours 4.0 s a different channel at a glance: yes.
+FINISH (a): ENTRANCE ring t 0.08 ease 11 frames soft; arrow t 0.5 ease; peek line t 1.0 stands up 5 frames; box outline t 2.6 fade; labels BOX / PHOTO / PULLED / ×2 ease 6-7 frames with paper halo; square photo t 4.4 ease 0.45 s; strike t 9.5 draws 0.3 s; "cropped." t 10.7 ease 0.3 s; tick 0.25 s; ghost and corners fade 0.25-0.3 s; proof labels ease 0.25 s. OQA POP PASS. (b) against open-hours: COLOUR stronger, FINISH AND CLEANLINESS match (the even wipes and the clean loop; two frames of "cropped." over "stretched." at 18.70-18.74 s noted LOW), TYPE stronger, ENTRANCES match.
+PREMIUM: animation 7/10 (t 10.18 the even wipe, t 1.15 the peek; gaps 8.4-10.0 and 12.4-14.0 s), cleanliness 8/10 (t 1.0 twelve words, one object), premium 7/10 (t 14.5-18.5 the half-and-half proof with round eyes against wide eyes); weakest: t 1.5, the peek stops before the face, so it shows nothing; fix 1.
+UPGRADES: HIGH the peek to x 50 % (fix 1). MED a filled beat on "photos" and on "edges" (fix 4). LOW the loop hook as a swap (red rises 0.1 s after cobalt leaves) instead of a cross at the same spot (18.70-18.74 s).
+
+EXACT FIX v2 (scripts/channel3/design/stretched-photo.js and scripts/channel3/stretched-photo.json):
+1. Answer by 3 s (C-TOP-11, F7): the peek parks on the face: in seek(), MV[0] `x: PX + .3 * PW` -> `x: CX`. Accept: at 1.5-1.85 s the left half of the face is round-eyed (AFTER), the right half wide (BEFORE).
+2. Voice share, ending, breaths (C-TOP-10, TT-10): json voice.gap `[0.3 x7]` -> `[0.32, 0.36, 0.04, 0.18, 0.22, 0.24, 0.18]` (render 2's trailing silence after each sentence was 0.20, 0.16, 0.48, 0.34, 0.30, 0.28, 0.34 s, so every breath becomes about 0.52 s); json "dur" 19.0 -> 17.4 and js `var DUR = 19.0` -> `17.4`. Expect the last word about 16.8 s, ending about 0.6 s, speech 13.1 / 17.4 = 75.5 %. Accept on the draft's PACE table: every pause 0.4-0.6 s, last word 16.9 s or earlier.
+3. Push (C-TOP-3): start the poster smaller and push 6 %: `var z = .962 * (1 + .06 * E.inOut3(P(t, 0, A.back)) * (1 - E.inOut3(P(t, A.back - .3, DUR))))` (poster 77.3 % of the width at frames 0 and last, 82.0 % at the top of the push). Accept: FILL 80 %+ on the draft; right clear 120 px+.
+4. Gaps (C-TOP-1): (a) on "photos" the struck word steps back: `$('hr').style.opacity = ((1 - P(sw, .35, .65)) * (1 - .55 * ks)).toFixed(3)` (the 224 px word dims to 45 % as the strike draws, about 9.5 s); (b) a cobalt mono mark on "edges": `label('lfit', CX, BOX.y + BOX.h - 12, 'FILLS THE BOX', P(t, A.edges, A.edges + .25) * (1 - P(t, A.proof - .3, A.proof)), BLUE, 'middle')`; (c) the line stands up at the right edge on "never" instead of just before "stretch": in `up`, `P(t, A.proof - .2, A.proof)` -> `P(t, A.never - .1, A.never + .1)`. Accept: Output QA ELEMENTS and lab GAPS longest 1.2 s or less.
+5. Overshoot (C-TOP-2): halve the hand-held drift: dx = 3 sin(3 w2 t) + 1 sin(7 w2 t + 2), dy = 2.5 sin(4 w2 t + 1) + .75 sin(9 w2 t), and halve the frame-0 corrections on the transform line (`6 * Math.sin(3 * w2 * 0)` -> `3 * ...`, `2 * Math.sin(2)` -> `1 * Math.sin(2)`, `5 * Math.sin(1)` -> `2.5 * Math.sin(1)`). Accept: lab overshoot share 25 % or less.
+Render 3 is cleared by the client (orchestrator, 5 Dec). After it, the reviewer re-checks the strips at 0-3, 9-11, 11.5-14.5 and 16.8-17.4 s and the PACE table.
+
+CRITIC: NOT READY (v2): much better (even wipes, clean loop, a clearly broken cat), but the peek at 1.5 s stops before the cat's face so the answer is not shown by 3 s, the voice fills only 69 % of a 19 s reel with a 1.7 s tail, and two 1.6 s stretches have nothing new (8.4-10.0 and 12.4-14.0 s). Detail: ledger 15 of 36 missed (C-TOP-1, 2, 3, 10, 11 and their PL / TT copies, TT-10); first-second 6 of 7; EXACT FIX v2 1-5.
