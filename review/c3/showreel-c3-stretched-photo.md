@@ -32,4 +32,4 @@ WAIVED: LOOK GRADE (builder, 5 Dec 2026: Turns Out look v2 is a light paper desk
 Drafts: 1 (run 47525043239) FAIL PACE only (two sentences over 4.5 words/s); 2 (run 47526168771) PASS fea37cb3 but hits +8.2 dB over the bed (the bed gain was set under the mixer default); 3 (run 47527031288) DRAFT: PASS a8299f6d: PACE 2.88 words/s, ENDING 1.1 s (last word 16.3 s of 17.4), FILL 82 %, ELEMENTS longest gap 2.3 s, N7 0.40 s; WARN N14 +7.1 dB over the bed (report-only on the draft), FLICKER one-frame reads at 6.77 s (9.7) and 10.0 s (4.9) (the photo pull and the fix wipe; the render adds motion blur), N4 2.0x. Next: ONE render on main.
 
 References used (design/references.md): design/refs-report-c3-2026-12-05.md (Turns Out look v2: paper, serif hook, red pencil line; patterns only); R-ref 1 Dec first-second checklist (A7).
-PREFLIGHT-ALL: PASS a8299f6d (showreel-c3-stretched-photo, 11 s)
+PREFLIGHT-ALL: PASS d008556e (showreel-c3-stretched-photo, 10 s)
