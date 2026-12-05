@@ -2169,3 +2169,6 @@ Format (at most 6 lines):
 - Lesson: anything fading out keeps moving on its own path to the end; never reset a position on the frame a fade starts or ends.
 - Cost: about $20 so far (estimate; session record not readable from here).
 - 2026-12-05 (builder, resumed): FILL restored with a dotted rule where the description line was (no words); pushed for the draft.
+## 2026-12-05 · claude/tech-stolen-device-d6 · Tech showreel-tech-stolen-device: draft 5 fix, paused at the cap
+- Draft 5 (run 47551456002): only FLICKER 13.83 s at 4.4 (limit 4.0). Change: the phone's Face ID text leaves over 0.42 s and the hour text enters 0.2 s later. PREFLIGHT-ALL PASS b090bc9d. Draft 6 dispatched on this branch.
+- Paused at about $22 (builder cap; estimate, the session record is not readable from here). Left: draft 6 result; if PASS, its draft.md into review/tech/ (the artifact's blob host is blocked here, so the orchestrator decides how), then ONE Showreel render, Output QA.

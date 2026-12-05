@@ -804,7 +804,7 @@ var KM = (function(){
     $('fh').style.transform = 'rotate(' + (360 * rg).toFixed(1) + 'deg) scale(' + gq.toFixed(3) + ')'; $('fh').style.transformOrigin = '36px 36px';
     var fk = EASE(P(t, A.again + .25, A.again + .55)); $('fk').setAttribute('stroke-dashoffset', (44 * (1 - fk)).toFixed(2)); $('fg').style.opacity = 1;
     $('fg').style.transform = 'scale(' + (mix(1, 0, gq) * mix(1, .72, EASE(P(t, A.again + .1, A.again + .4)))).toFixed(3) + ')';
-    var fy = [-66 * IN3(P(t, A.hour, A.hour + .28)), t < A.hour ? 66 : roll(t, A.hour, A.again, 66), t < A.again ? 66 : roll(t, A.again, 999, 66)];
+    var fy = [-66 * IN3(P(t, A.hour, A.hour + .42)), t < A.hour + .2 ? 66 : roll(t, A.hour + .2, A.again, 66), t < A.again ? 66 : roll(t, A.again, 999, 66)];
     ['mF0', 'mF1', 'mF2'].forEach(function(id, j){ $(id).style.transform = 'translateY(' + R(fy[j]) + 'px)'; });
     // ---- the eye (the watcher): there at frame 0, blinks, pulls away up on "Protection", drops back in for the loop ----
     var eo = IN3(P(t, A.shield, A.shield + .4)), ei = 1 - OV(P(t, A.loop + .05, A.loop + .5)), ew = t < A.loop ? eo : ei, eyX = -170 * ew, eyY = -46 * ew;
