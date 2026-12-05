@@ -1,0 +1,83 @@
+{
+ "name": "showreel-c3-stretched-photo",
+ "seek": "scripts/channel3/stretched-photo.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 17.4,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0,
+ "voice": {
+  "text": "This cat photo got stretched. The box on the poster was wide. So the photo was pulled sideways. Now Miso looks twice as wide. Turns out, you crop it to fit. Fill the box, then trim the edges. You never stretch a photo. Same box, and Miso looks like Miso.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   0.3,
+   0.3,
+   0.3,
+   0.4,
+   0.3,
+   0.3,
+   0.35
+  ]
+ },
+ "experiment": {
+  "id": "c3-look-v2",
+  "change": "Turns Out look v2: paper, serif hook, red pencil line (rules-c3 L2)",
+  "vs": "median"
+ },
+ "caption": "This cat photo got stretched. The box was wide, so the photo was pulled to fit, and now Miso looks twice as wide. 🐈\n\nTurns out, you crop a photo to fit, you never stretch it. Scale it evenly until it fills the box, then trim what spills over the edges. Microsoft's own guide to cropping in Office says the same: Fill covers the whole shape and some outer edges may be cropped away, so there's no empty space and no squashing.\n\nThe fix: on your poster, flyer, slide or profile banner, fill the box and trim the edges.\n\nSave this for your next poster. Which squashed photo have you spotted lately?",
+ "keywords": [
+  "stretched photo fix",
+  "how to crop a photo to fit",
+  "poster design tips",
+  "lost pet poster",
+  "graphic design for beginners",
+  "canva tips for beginners"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#graphicdesign",
+  "#posterdesign",
+  "#photoediting",
+  "#designfail"
+ ],
+ "sources": [
+  {
+   "title": "Crop a picture to fit in a shape (Microsoft Support)",
+   "url": "https://support.microsoft.com/office/crop-a-picture-to-fit-in-a-shape-1ce8cf89-6a19-4ee4-82ca-4f8e81469590"
+  },
+  {
+   "title": "Crop a picture in Publisher (Microsoft Support)",
+   "url": "https://support.microsoft.com/en-us/topic/c0faf47f-2828-4af5-8e95-30ef193dc4bc"
+  }
+ ],
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 17.4,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "look v2: full-bleed paper desk by design (rules-c3 L2 C1)"
+   }
+  ],
+  "subject": [
+   40,
+   312,
+   480,
+   704
+  ]
+ },
+ "before": {
+  "mistake": "a square photo dropped into a wide 2:1 box on a lost-cat poster and stretched to fill it, so the cat looks twice as wide (the default when a side handle is dragged)",
+  "source": "https://support.microsoft.com/office/crop-a-picture-to-fit-in-a-shape-1ce8cf89-6a19-4ee4-82ca-4f8e81469590"
+ }
+}
