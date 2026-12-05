@@ -4,7 +4,7 @@
 ## FIRST: the 1 Dec 2026 audit rules (owner, 1 Dec 2026; these override any older line below)
 Evidence, last 7 reels per channel: reels that kept more than half the viewers past 3 s and ran 15-19 s reached about 1,000+;
 reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's first test (about 125).
-- **A1. 15-18 s, never over 18 s** (scripts/preflight-all.mjs LENGTH fails anything longer; tech kit reels check it by hand). Cut words, not pace.
+- **A1. 17-19 s, never over 19.5 s** (owner, 5 Dec 2026: a little longer, up to 20 s; 19.5 s keeps under the 20 s line where the 1 Dec audit saw reach stop; one-week test from 6 Dec, compare reach and 3 s hold) (scripts/preflight-all.mjs LENGTH fails anything longer; tech kit reels check it by hand). Cut words, not pace.
 - **A2. The answer (the fixed thing) is on screen in the first second**, next to the broken thing; no build-up before it.
 - **A3. One fix per reel. No lists** (the 29 Nov five-fixes web reel, 20.8 s, reached 253 against about 1,150 usual).
 - **A4. Post at 14:00 IST** (design/slots.json; all three channels).
@@ -183,7 +183,7 @@ ZONE, OVERLAP, SUBTITLES, CAPTIONS, FLOW (techkit/preflight.mjs), PREFLIGHT voic
 **25 Nov audit:** tech OK (median reach 1,199 over the last 7). PROMOTE: tech-kit-engine (4 WINs, 0 LOSEs, +312% to +1,104%) and tech-myth-verdict (3 WINs, 0 LOSEs) stay as the way tech reels are built. ai-memory (the gold) reached 1,199 at 24 h, level with the median (-1%): the look is not the lever, the topic and the first second are. Today: a new device type (battery cycles), the 500 to 1000 number changing on the spoken word.
 
 ## L2. Tech look v2 (owner, 5 Dec 2026, on app reference 29: "This is exactly how I expect our Tech channel to look like, our audio kit is good we don't need that"; study: design/references.md "R-ref 5 Dec 2026", targets: design/refs-report-2026-12-05.md "Ref 29")
-Where this contradicts L (colour world), L0's look or the per-reel ground hue change, THIS wins for the look; A1-A8 (length 15-18 s, real product, one fix, first second) stay. Sound: our audio kit stays as it is.
+Where this contradicts L (colour world), L0's look or the per-reel ground hue change, THIS wins for the look; A1-A8 (length 17-19 s, real product, one fix, first second) stay. Sound: our audio kit stays as it is.
 - **T1. Graphite set, one lit product.** Ground #131414 to #252727 with a soft lighter area behind the product (saturation 15 % or less over the frame); ONE product, matte, lit from above, 55-60 % of the frame width, its centre at y 52-55 %. Colour comes from light and from at most two small accents (a link green, an amber caveat), not from coloured tiles. Sameness against the last tech reel is read on the accent and the product, not the ground.
 - **T2. Three fixed zones in every frame.** Top 0-45 %: the hook headline or a UI panel; 45-62 %: the product; 64-72 %: the caption line (left-aligned from x 4 %, our KREF.caption "phrase", 60-70 px words, never the white-chip look). Nothing in the lower 25 %.
 - **T3. One set, no cuts.** Change comes from objects entering and leaving the same set (each with its own entrance, D10), a link arc drawing between devices (0.3-0.5 s, bright head) and UI panels sliding over the top zone (0.3-0.5 s); 0 cuts, camera at most one slow push. Aim: 2.5+ things moving at once, still share 0.05 or less, no picture gap over 1.2 s.

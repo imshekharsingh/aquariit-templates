@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-05 · claude/length-19s-5dec · owner chat: reels 17-19 s
+- Client 5 Dec: reels a little longer, up to 20 s. Rule A1 (web, tech, Turns Out) is now 17-19 s, hard limit 19.5 s (preflight LENGTH default 19.5; per-reel max_len still up to 20). Extra seconds go to story, not slower pace.
+- One-week test from 6 Dec: the 13 Dec week check compares reach and 3 s hold against the 15-18 s reels.
+
 ## 2026-12-05 · claude/owner-ground-rules-5dec · owner chat: tech restarted, ground rules
 - Client 5 Dec: tech look = ref 29 (rules-tech.md L2, yes); tech reel built today (post today if ready, else 6 Dec), then Mon/Wed/Fri 14:00 IST (scheduled task 04:23 IST). Web stays daily (04:47 IST task).
 - Reference report-backs go in design/refs-report-<date>.md so both accounts read the same learnings; app shows "Ref NN" on each reference (#2220).
