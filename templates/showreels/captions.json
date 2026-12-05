@@ -4173,7 +4173,7 @@
  "showreel-c3-open-hours": {
   "channel": "c3",
   "engine": "design",
-  "concept": "Design series · Is this bakery open on Sunday? (a bakery door sign with the opening hours run on as one centred line; ONE fix: the hours become a table, days left, times on one right edge; AFTER thumbnail from frame 0; loops to frame 0; about 16.8 s)",
+  "concept": "Design series · Is this bakery open on Sunday? (a bakery door sign with the opening hours run on as one centred line; ONE fix: the hours become a table, days left, times on one right edge; AFTER thumbnail from frame 0; loops to frame 0; about 15.6 s)",
   "note": "Built 5 Dec 2026 (Turns Out restart, client's go) on the 1 Dec fit of the gold, from the phone-number reel's layout. Sources read in the Sources workflow (run 47507634077): Butterick 'Tables' (tables are the best tool for gridded layouts and for text positioned side by side; table outline and gridlines can be switched off) and 'Alternate figures' (tabular figures for vertical alignment).",
   "postOn": "2026-12-05",
   "postAt": "20:30",
@@ -4198,8 +4198,8 @@
    "R-ref 1 Dec: first-second checklist A7"
   ],
   "style": {
-   "lengthS": 16.8,
-   "wordsPerS": 2.7,
+   "lengthS": 15.6,
+   "wordsPerS": 2.8,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
