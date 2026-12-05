@@ -5,7 +5,7 @@
    Story: frame 0 = the question "Why did you pull?" big on the glass, the steel pull bar glowing red with a PULL? mark and an arrow toward
    the viewer; the door shakes and stays shut (three tugs); the camera pushes in on the glow ("the handle says pull"), reads 1st the shape,
    2nd the sign; the bar comes off and shrinks into the BEFORE card; a flat plate drops into the same spot and glows green; the sticker
-   falls; "Turns out, the handle told you to pull." answers the question on the glass; the plate pulses, the door swings wide open (AFTER);
+   falls; "Turns out, the handle was telling you to pull." answers the question on the glass; the plate pulses, the door swings wide open (AFTER);
    the camera pans right to the next shop door, which is frame 0 again (the loop: the last frame equals frame 0). Every move starts where
    the last one ended; no cuts, no cross-fades. */
 
@@ -70,7 +70,7 @@
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb = document.getElementById("sbox"); if (tb) tb.remove();   // the template's card-sized subject box: the door is the subject here
   var RED = '#ff5a45', GRN = '#5ee0a0', OFFB = 560;
   // eight spoken sentences; the first is the question printed on the glass, answered by sentence seven
-  var TEXT = "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Replace the bar with a flat plate. Turns out, the handle told you to pull. Flat means push.";
+  var TEXT = "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Instead, fit a flat, smooth plate. Turns out, the handle was telling you to pull. Flat means push.";
   var DUR = 18.3, V, PH, A = {}, MOVES = [], TUG = [0, .62, 1.24];
   // ---- the door, built twice: door A plays the story, door B (the next shop along) holds frame 0 for the loop ----
   // the cafe behind the glass: a dark room with lit points and crisp-ish shapes (shelves of jars, a chalk menu, a counter with slats, stools,
@@ -121,8 +121,8 @@
     A.says = at('says'); A.push1 = at('push'); A.but = at('But'); A.handle = at('handle'); A.pull1 = at('pull', 2);
     A.your = at('Your'); A.shape = at('shape'); A.read = at('read'); A.sign = at('sign', 2);
     A.a = at('A'); A.needs = at('needs'); A.nothing = at('nothing'); A.grab = at('grab');
-    A.swap = at('Replace'); A.bar = at('bar'); A.flat = at('flat'); A.plate = at('plate');
-    A.turns = at('Turns'); A.handle2 = at('handle', 2); A.told = at('told'); A.you2 = at('you', 3); A.to = at('to', 2);
+    A.swap = at('Instead'); A.bar = at('bar'); A.flat = at('flat'); A.plate = at('plate');
+    A.turns = at('Turns'); A.handle2 = at('handle', 2); A.told = at('telling'); A.you2 = at('you', 3); A.to = at('to', 2);
     A.flat2 = at('Flat', 2); A.means = at('means'); A.push3 = at('push', 3); A.end = V.end - V.lead;
     A.lift = A.needs - .05;                 // the bar comes off the glass toward the viewer
     A.fly = A.nothing + .05;                // ... and shrinks into the BEFORE card (0.55 s)
