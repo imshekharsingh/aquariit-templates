@@ -32,3 +32,23 @@ PREMIUM: animation 7.5/10 (builder: t 0.55-1.65 the drag, the wipe to sharp besi
 
 WAIVED: VIBRANCY DEMO BULK SPREAD (owner chat 5 Dec: the 59-label template look, judged on frames; SPREAD: captions at 75%, the strip under them is empty by design)
 PREFLIGHT-ALL: PASS c5c106a6 (showreel-60-sharp, 10 s)
+
+## Reviewer, 5 Dec 2026: final render run 47484980674 (real MP4 from reel-fetch, 1080x1920, 60 fps, 792 frames, 13.2 s)
+Measured on the MP4 (every frame of the caption band by script, 60 fps strips of every flagged window; voice onsets from the run's narration.wav and the MP4 audio):
+- a. Proof by 3.0 s: PASS. Frame 0 already shows the logo split 1x soft | 2x sharp under the lens; the drag shows both by 0.95 s.
+- b. Voice: PASS. Heard 0.905-11.70 s = 10.8 s, 82% of 13.2 s; the last word ends 1.50 s before the end (Output QA ENDING; narration energy ends 11.77 s = 1.43 s). -13.9 LUFS, true peak -2.8 dBTP.
+- c. Captions: FAIL. Size, place and line are on target: glyphs y 1446-1507 of 1920 (top 75.3%), 60 px, one line, right edge at most x 708 (65.6%), clear of the phone. Two faults:
+  (1) At EVERY phrase start the first word lights with its phrase, then blurs out (4 px, no glyph over 215 brightness) for 3 frames, then sharpens again, a visible A-B-A stutter: 0.93-0.97, 1.65, 3.22, 3.90, 4.67, 5.60, 6.13, 7.72, 8.65, 10.62 and 11.17 s. Cause: sharp.html line 748 forces the first word lit only while its opacity is not '1'; when KM.subs starts the word's own ramp (opacity 1, blur 4 px) the override stops.
+  (2) Four phrases switch late against the heard word (limit +-40 ms): "This" heard 3.085, lit 3.167 (+82 ms); "so" heard 5.46, lit 5.55 (+90 ms); "Add" heard 7.595, lit 7.667 (+72 ms); "Follow" heard 10.52, lit 10.567 (+47 ms). "Why" -22 ms, "for" +32 ms, the split-phrase starts (two, image, size, fix) +10..+17 ms after the aligner start. The code switches a phrase at its first word's start + 0.01 s, so the page's start times for these four sit about 0.11 s after words.json (This 3.045, so 5.42, Add 7.552, Follow 10.45).
+- d. Loop: PASS. Last frame against frame 0: mean difference 0.42 of 255, 0.004% of pixels over 20.
+- e. Motion and sound: PASS. Median move 0.33 s (N7), effect offset median +0 ms (N14, lab sound timing +0 ms), hits +3.4 dB over the bed. The tap dot fades in 0.25-0.42 s while it travels. POP PASS; no element arrives in 2 frames on the strips.
+- f. Code card: PASS. Right edge x 1031 = 95.5%, gap 4.5%; the longest line '"logo@2x.png 2x">' ends inside the card at 9.2 s; nothing clipped.
+- g. Colour: PASS. Only orchid (demo hue 285), saturated fill 0% (COLOUR), ground median 6/255 (BLACKBG). The phone page is off-white, median rgb 239,238,232, p99 245: bright but not glaring. LOOK WARN (brightness 0.265 against gold 0.098) is the waived template look.
+- h. Facts and safety: PASS. MDN img (x descriptors, src counts as 1x, 2x for double density) and devicePixelRatio (2 on HiDPI) match the voice and caption; Fernway is an invented brand; no real logo, person or footage.
+- FLICKER windows: no glitch. 2.95-3.00 s is the headline crossfade "1x vs 2x." to "Blurry." (3 frames); 7.32 s is the start of the 0.4 s shared slide (phone shrinks left, card slides in from the right edge, smooth); 9.87-10.07 s is the card sliding out right and the phone growing back from 10.05 s, smooth, nothing pops.
+- WAIVED: VIBRANCY DEMO BULK SPREAD accepted as written.
+EXACT FIX: (one more render, render 2 of this reel; no owner yes needed)
+1. scripts/explainer/sharp.html line 748: change `if (f1 && f1.style.opacity !== '1')` to `if (f1)`, so the first word stays lit and sharp from its phrase's first frame (removes the blur stutter at all 11 phrase starts).
+2. Make the four late phrases switch on time: in the frames job log `PH.map(function(p){ return V.words[p[0]].s; })` after setVoice and compare with words.json; the page must use the final words.json starts (This 3.045, so 5.42, Add 7.552, Follow 10.45). On the next MP4 each phrase must appear within +-40 ms of its first word being heard (heard onsets above).
+3. Re-judge on the new MP4: only target c (caption band, frames at 0.85-1.0, 3.0-3.3, 5.4-5.7, 7.5-7.8, 10.4-10.7 s); everything else is unchanged.
+CRITIC: NOT READY: the captions stutter at every phrase start (the first word blurs out and back for 3 frames, e.g. 0.93 s, 3.22 s, 7.72 s), and four phrases show up 47-90 ms after the word is heard (3.17, 5.55, 7.67, 10.57 s). Detail: target c fails; a, b, d-h pass; flicker windows 2.95, 7.32 and 9.87-10.07 s are clean. EXACT FIX above (sharp.html line 748 and the page's phrase start times), one re-render, then re-judge the caption band only.
