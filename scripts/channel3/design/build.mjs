@@ -6,7 +6,8 @@ const D = new URL('./', import.meta.url).pathname;
 const COPIES = { spacing: 'menu-spacing.html', optical: 'optical-centre.html', myth: 'stop-centring.html', fixit: 'fix-invite.html', photo: 'text-on-photo.html', thumb: 'tap-targets.html', resume: 'resume.html', measure: 'line-length.html', group: 'event-poster.html', caps: 'all-caps.html', leading: 'line-spacing.html', contrast: [], prices: 'price-list.html', card: 'card-margins.html', resume2: '../previews/c3-resume2.html', contrast2: ['../previews/c3-greytext2.html', 'grey-text.html'] };   // scene -> scripts/channel3/<copy> (showreel-c3-menu-spacing, the reference cut)
 for (const slug of process.argv.slice(2)) {
   const src = readFileSync(D + slug + '.js', 'utf8'), part = (k) => { const m = src.match(new RegExp('/\\*' + k + ':begin\\*/([\\s\\S]*?)/\\*' + k + ':end\\*/')); return m ? m[1].trim() : ''; };
-  let h = readFileSync(D + 'template.html', 'utf8').replace('/*CSS*/', () => part('css')).replace('<!--BOARD-->', () => part('board')).replace('<!--STAGE-->', () => part('stage')).replace('/*CORE*/', () => readFileSync(D + 'core.js', 'utf8')).replace('/*CONCEPT*/', () => part('script'));
+  let h = readFileSync(D + (/template:v2/.test(src) ? 'template-v2.html' : 'template.html'), 'utf8')   // look v2 (5 Dec 2026): a concept with the marker template:v2 builds on the paper template
+   .replace('/*CSS*/', () => part('css')).replace('<!--BOARD-->', () => part('board')).replace('<!--STAGE-->', () => part('stage')).replace('/*CORE*/', () => readFileSync(D + 'core.js', 'utf8')).replace('/*CONCEPT*/', () => part('script'));
   writeFileSync(D + slug + '.html', h);
   execFileSync('node', [D + '../kit-inline.mjs', D + slug + '.html'], { stdio: 'inherit' });
   // a finished reel made from this scene keeps a copy next to its config (the stills and gate tools read the scene beside the config)

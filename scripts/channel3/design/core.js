@@ -176,3 +176,47 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // (the zoom is anchored on the design's top edge, so the design grows down into the stage and never up into the words; slow enough to be a move, not a jump)
   DT.close = function(CAM, t0, z, top){ z = z || 1.1; top = top == null ? 396 : top; return CAM.pushIn(t0 - .9, .8, 270, top + (480 - top) / z, z).pull(t0 + .7, .7, 270, 490, 1); };
 })();
+
+// ---- look v2 (5 Dec 2026; design/rules-c3.md L2): DT.pencil, the red pencil line, the channel's signature and its ONLY transition ----
+// One colour (#D93A22), one width (10 px at 1080 = 5 css px), round caps, a slight hand wobble, the same speed and the same scratch sound in
+// every reel, so a viewer who has seen two reels knows the third by the line. Coordinates are world px (the #ov layer).
+//   DT.pencil.mark(id, pts, k, o)   a hand-drawn mark through pts [[x, y], ...] (k 0..1 = how much is drawn; o.close joins the ends, o.w width)
+//   DT.pencil.ring(cx, cy, rx, ry)  -> pts for a loose oval mark (1.12 turns, so the pen overshoots its start like a real circle)
+//   DT.pencil.arrow(x1, y, x2)      -> [shaft, headL, headR] point lists for a two-headed measuring arrow drawn by hand
+//   DT.pencil.at(t, moves, x0)      the line's x at t: moves [{t, x, d, e}] in order (e: 'expo' the fix wipe, out-quart after a 2-frame ramp; default in-out)
+//   DT.pencil.line(t, x, box, up, xp) the standing line at x over box {y, h} (+ 18 px overhang each end); up 0..1 = how far it has stood up;
+//                                   xp = its x about 0.08 s earlier (a fading smear fills the gap, so a fast sweep never reads as a one-frame flicker)
+//   DT.pencil.split(after, before, x, box) the wipe itself: the AFTER layer shows left of x, the BEFORE layer right of x (box = their {x, w})
+//   DT.pencil.S.scratch(t, d, x)    the pencil-scratch sound (paper grain + a short air) for every mark and every wipe
+(function(){
+  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, RED = '#D93A22';
+  var wob = function(i, s){ return Math.sin(i * 1.7 + s) * .9 + Math.sin(i * .63 + s * 2.1) * .7; };
+  function path(pts, s){ var d = ''; pts.forEach(function(p, i){ var x = p[0] + wob(i, s), y = p[1] + wob(i + 9, s);
+      d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }); return d; }
+  function mark(id, pts, k, o){ o = o || {}; var e = DT.svg(id, 'path'); if (!e._d) { e._d = path(pts, o.seed || id.length); e.setAttribute('d', e._d); e.setAttribute('pathLength', 1); }
+    e.setAttribute('fill', 'none'); e.setAttribute('stroke', o.col || RED); e.setAttribute('stroke-width', o.w || 5); e.setAttribute('stroke-linecap', 'round'); e.setAttribute('stroke-linejoin', 'round');
+    k = cl(k); e.style.strokeDasharray = '1 1'; e.style.strokeDashoffset = (1 - k).toFixed(4); e.style.opacity = k > .002 ? (o.o == null ? 1 : o.o) : 0; return e; }
+  function ring(cx, cy, rx, ry){ var o = []; for (var i = 0; i <= 48; i++) { var a = -2.4 + i / 48 * Math.PI * 2 * 1.12, r = 1 + .035 * Math.sin(i * .5); o.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]); } return o; }
+  function arrow(x1, y, x2){ var sh = [], n = 16; for (var i = 0; i <= n; i++) sh.push([mix(x1, x2, i / n), y + Math.sin(i * .8) * .6]);
+    return [sh, [[x1 + 16, y - 11], [x1, y], [x1 + 16, y + 11]], [[x2 - 16, y - 11], [x2, y], [x2 - 16, y + 11]]]; }
+  function at(t, moves, x0){ var x = x0; moves.forEach(function(m){ var k = P(t, m.t, m.t + m.d); if (k <= 0) return;
+      var e = m.e === 'expo' ? pen(k) : E.inOut3(k); x = mix(x, m.x, e); }); return x; }
+  // the fix wipe's ease: out-expo in feel (most of the way in the first third) after a 2-frame ramp, so the line never jumps from rest
+  function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
+  function line(t, x, box, up, xp){ var e = DT.svg('pencil-line', 'line'), y0 = box.y - 18, y1 = box.y + box.h + 18, u = E.out3(cl(up));
+    e.setAttribute('x1', x.toFixed(2)); e.setAttribute('x2', (x + .6).toFixed(2)); e.setAttribute('y1', mix((y0 + y1) / 2, y0, u).toFixed(2)); e.setAttribute('y2', mix((y0 + y1) / 2, y1, u).toFixed(2));
+    e.setAttribute('stroke', RED); e.setAttribute('stroke-width', 5); e.setAttribute('stroke-linecap', 'round'); e.style.opacity = u > .005 ? 1 : 0;
+    e.style.filter = 'drop-shadow(0 2px 1.5px rgba(80,20,10,.28))';
+    // a fast line leaves a soft smear back to where it was about 0.08 s ago (xp), so a sweep reads as motion, never as a one-frame flicker
+    var sm = DT.svg('pencil-smear', 'rect'), dx = xp == null ? 0 : x - xp, w = Math.abs(dx);
+    if (!sm._g) { var NS = 'http://www.w3.org/2000/svg', defs = DT.svg('pencil-defs', 'defs'), g = document.createElementNS(NS, 'linearGradient'); g.setAttribute('id', 'pencil-smear-g');
+      [[0, 0], [1, .18]].forEach(function(s){ var st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', s[0]); st.setAttribute('stop-color', RED); st.setAttribute('stop-opacity', s[1]); g.appendChild(st); }); defs.appendChild(g); sm._g = 1; sm.setAttribute('fill', 'url(#pencil-smear-g)'); }
+    sm.setAttribute('x', Math.min(x, x - dx).toFixed(2)); sm.setAttribute('width', w > 4 ? w.toFixed(2) : 0); sm.setAttribute('y', mix((y0 + y1) / 2, y0, u).toFixed(2)); sm.setAttribute('height', Math.max(0, (y1 - y0) * u).toFixed(2));
+    sm.setAttribute('transform', dx < 0 ? 'translate(' + (2 * x).toFixed(2) + ' 0) scale(-1 1)' : ''); if (dx < 0) sm.setAttribute('x', (x - w).toFixed(2));   // mirrored about the line: the smear trails behind it, opaque at the line
+    sm.style.opacity = w > 4 && u > .005 ? 1 : 0; return e; }
+  function split(after, before, x, box){ var l = cl(x - box.x, 0, box.w);   // inset in px from the layer's own box (left edge box.x, width box.w)
+    after.style.clipPath = 'inset(-40px ' + (box.w - l).toFixed(2) + 'px -40px -40px)'; before.style.clipPath = 'inset(-40px -40px -40px ' + l.toFixed(2) + 'px)'; }
+  var S = { scratch: function(t, d, x){ d = d || .35; var n = Math.max(3, Math.round(d / .06)); for (var i = 0; i < n; i++) KM.cue({ t: t + d * i / n, k: 'rustle', d: .07, g: .07, p: (i * 3) % 5, x: x || 270 });
+      KM.cue({ t: t, k: 'swish', d: Math.max(.25, d), g: .09, x: x || 270, r: .2 }); } };
+  DT.pencil = { mark: mark, ring: ring, arrow: arrow, at: at, line: line, split: split, S: S, RED: RED };
+})();

@@ -4209,5 +4209,44 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-c3-stretched-photo": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Turns Out look v2 · This photo got stretched (a LOST CAT poster whose square photo was squeezed into a wide 2:1 box, so the cat looks twice as wide; ONE fix: crop it to fill, never stretch; the red pencil line marks the fault, wipes in the fix and parks at 50 % for the proof; loops to frame 0; about 18 s)",
+  "note": "Built 5 Dec 2026 for 6 Dec in Turns Out look v2 (rules-c3 L2: paper desk, serif hook, red pencil line DT.pencil). Invented poster (Miso, Ana); everything drawn in code. Sources: Microsoft Support 'Crop a picture to fit in a shape' (Fill covers the shape, outer edges may be cropped) and 'Crop a picture in Publisher' (Fill keeps the aspect ratio, overflow cropped).",
+  "postOn": "2026-12-06",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "This cat photo got stretched. The box was wide, so the photo was pulled to fit, and now Miso looks twice as wide. 🐈\n\nTurns out, you crop a photo to fit, you never stretch it. Scale it evenly until it fills the box, then trim what spills over the edges. Microsoft's own guide to cropping in Office says the same: Fill covers the whole shape and some outer edges may be cropped away, so there's no empty space and no squashing.\n\nThe fix: on your poster, flyer, slide or profile banner, fill the box and trim the edges.\n\nSave this for your next poster. Which squashed photo have you spotted lately?",
+  "keywords": [
+   "stretched photo fix",
+   "how to crop a photo to fit",
+   "poster design tips",
+   "lost pet poster",
+   "graphic design for beginners",
+   "canva tips for beginners"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#graphicdesign",
+   "#posterdesign",
+   "#photoediting",
+   "#designfail"
+  ],
+  "refs": [
+   "design/refs-report-c3-2026-12-05.md (Turns Out look v2)",
+   "R-ref 1 Dec: first-second checklist A7"
+  ],
+  "style": {
+   "lengthS": 17.4,
+   "wordsPerS": 2.7,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "a lost-cat poster with a stretched photo",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  }
  }
 }
