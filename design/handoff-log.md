@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-05 · claude/tech-transitions-5dec · owner chat: tech transitions are moves, not fades
+- Client feedback on showreel-tech-watch-unlock: we copied ref 29's animation, not its transitions. Checked: scene changes at 4.6-5.0 s and 9.4-9.8 s are cross-fades; ref 29 slides panels in from the right, drops/pulls objects, morphs and follows the link arc.
+- Causes: the 5 Dec report and L2 cut transitions down to "0 cuts"; the builder brief and the direction card had no per-transition target, so the reviewer had nothing to check; the builder fixed flicker fails by turning moves into fades.
+- Fix: rules-tech.md T3b (every scene change is a slide, drop/pull, morph or arc-follow; fades only for caption words and glow; flicker is fixed in the move); critic.md reviewer question.
+
 ## 2026-12-05 · claude/length-19s-5dec · owner chat: reels 17-19 s
 - Client 5 Dec: reels a little longer, up to 20 s. Rule A1 (web, tech, Turns Out) is now 17-19 s, hard limit 19.5 s (preflight LENGTH default 19.5; per-reel max_len still up to 20). Extra seconds go to story, not slower pace.
 - One-week test from 6 Dec: the 13 Dec week check compares reach and 3 s hold against the 15-18 s reels.
