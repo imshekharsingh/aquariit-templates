@@ -11,10 +11,10 @@
  "cover": 0.7,
  "palette": "black",
  "voice": {
-  "text": "Why is your logo blurry on phones? This screen draws two pixels for every one, so a normal image gets stretched. Add a sharper file, twice the size, with srcset 2x. Follow for one fix a day.",
+  "text": "Why is your logo blurry on phones? This screen draws two pixels for every one, so a normal image gets stretched. Add a file twice the size with srcset 2x. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1,
-  "gap": 0.35,
+  "gap": 0.25,
   "at": [
    0.85,
    null,
