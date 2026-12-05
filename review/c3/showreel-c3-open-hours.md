@@ -15,7 +15,7 @@ Scene scripts/channel3/design/open-hours.js (copy for the tools: scripts/channel
 10. Facts: PASS: Butterick's Practical Typography, read in the Sources workflow (run 47507634077, 5 Dec): "Tables: the best tool for gridded or complex layouts", for "layouts where text needs to be positioned side-by-side", and table outline and gridlines can be switched off (our table has none); "Alternate figures": tabular figures line up vertically (the scene sets font-variant-numeric: tabular-nums). The reel claims only that opening hours belong in a table, days left and times right; the bakery and hours are invented
 11. Post data: PASS: captions.json entry (c3, engine design, concept, postOn 2026-12-05, postAt 20:30, not hidden; the client posts by hand tonight if READY by 20:00 IST); caption: the question, the fix, one reason with the source, a save ask and one question; 6 keywords, 5 hashtags; 2 sources
 12. Review file: PASS: this file; ALIGN: ok (1 groups)
-13. After the render: PENDING
+13. After the render: PASS: Showreel run 47512951484 on main 3288744 (one render), OUTPUT QA: PASS, 15.6 s; OWNERCHECK N14 PASS +7 ms; WARN N7 0.50 s, N5 0.13 ticks a second. Next: the independent reviewer on the MP4 (CRITIC line).
 14. Cuts: PASS: FLOW: cuts 0
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 100% (median step 1.0, 0 declared transitions)
