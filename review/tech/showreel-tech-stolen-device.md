@@ -39,4 +39,7 @@ Only FLICKER 8.40 s (5.6): on the real voice "switch" came later than on the sim
 
 ## Builder, draft 2 (run 47529477443, 5 Dec): DRAFT: FAIL 5c489874
 Only FLICKER: one-frame jump 4.17 s (10.8) on "Device" in line 2: the word's 2 px overshoot settled in whole-pixel steps, and a 1 px snap of sharp 64 px text reads as a jump. Fixed: sub-pixel positions everywhere, no overshoot on rising words. ENDING 1.4 s, N7 0.40 s, N14 +3 ms PASS; WARN N5 0.06, N4 17 %. Local probe (real sentence times, 30 and 60 fps; simulated voice, 30 fps): none.
-PREFLIGHT-ALL: PASS d1b17758 (showreel-tech-stolen-device, 14 s)
+
+## Builder, draft 3 (run 47532492479, 5 Dec): DRAFT: FAIL d1b17758
+Only FLICKER 13.83 s (4.8) at the hour morph: the face glyph's scale ran on the settle curve, whose overshoot pushed the scale below 0 (a one-frame mirror flip) on the real word times. Fixed: sine curves for the glyph and hand. The 4.17 s jump is gone; ENDING 1.4 s, N14 +30 ms PASS; WARN N7 0.47 s, N5 0.06, N4 17 %. Local probe on two shifted sets of real sentence times: none.
+PREFLIGHT-ALL: PASS a4e13ddd (showreel-tech-stolen-device, 13 s)

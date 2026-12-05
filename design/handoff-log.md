@@ -2149,3 +2149,6 @@ Format (at most 6 lines):
 - Draft 2 (run 47529477443): only a one-frame JUMP at 4.17 s: the word "Device" settled its 2 px overshoot in whole-pixel steps. Fixed: sub-pixel positions, no overshoot on rising words. Local probe clean (real and simulated times, 30 and 60 fps). PREFLIGHT-ALL PASS d1b17758.
 - Lesson: whole-pixel rounding is a flicker fix for fast moves only; on a slow settle each 1 px snap of sharp text is a one-frame jump. Environment: artifact hosts productionresultssa11 and sa12 added (approved); GitHub picks the host per run, so a later run may need another.
 - Left: draft 3, commit its draft.md, ONE render, Output QA.
+## 2026-12-05 · claude/tech-stolen-device-d4 · Tech showreel-tech-stolen-device: draft 3 fix (FLICKER 13.83 s)
+- Draft 3 (run 47532492479): only FLICKER 13.83 s: the settle curve's overshoot drove the Face ID glyph's scale below 0 for a frame. Fixed with sine curves. PREFLIGHT-ALL PASS a4e13ddd. Left: draft 4, draft.md, ONE render.
+- Lesson: never put a settle (overshoot) curve on a scale that goes to 0: it crosses zero and mirrors the element for a frame.
