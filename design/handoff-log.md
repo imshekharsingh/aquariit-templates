@@ -2168,3 +2168,4 @@ Format (at most 6 lines):
 - Draft 4 (run 47533015807): FLICKER 13.83 s again; the real cause was the Face ID scan line resetting to the top on the hour while still fading. Fixed. Local probe at the real sentence times (30 and 60 fps): none.
 - Lesson: anything fading out keeps moving on its own path to the end; never reset a position on the frame a fade starts or ends.
 - Cost: about $20 so far (estimate; session record not readable from here).
+- 2026-12-05 (builder, resumed): FILL restored with a dotted rule where the description line was (no words); pushed for the draft.
