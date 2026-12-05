@@ -44,3 +44,6 @@ PREFLIGHT-ALL: PASS be23a40f (showreel-tech-watch-unlock, 15 s)
 
 ## Builder, draft 4 (run 47502661344, 5 Dec): DRAFT: FAIL 0e09176b (paused at the cap)
 A-B-A flicker: none. Only fail: a one-frame jump at 3.17 s (line 2 "your Mac password?" vanished in one frame at the strike). ENDING 1.4 s, N14 -1 ms PASS; WARN N7 0.67 s, N4 33 %, N5. Fixed on this branch, NOT yet drafted: line 2 and the caret fade out over 0.16 s before the strike; exits on an in-out ease (no hard stop), the strike bar fades in, the toggles blend to green, the arc head and flash ramp. Local 30 fps probe (16x9 tiles, outside the caption band): no A-B-A; one-frame jumps left at 5-13 (6.47 s panel sidebar 13.0, 15.17 s watch exit 10.3, others 5-7), so draft 5 may still list a jump. Paused at the $13 cap by the owner chat: no draft 5, no render.
+
+## Builder, draft 5 (run 47504712114, 5 Dec, on main with the d4 fixes): DRAFT: PASS be23a40f
+No flicker, no one-frame jump (16x9 tiles), ENDING 1.4 s, N14 -3 ms, LOUD -14.0, POP, DEAD, VARIETY PASS; WARN N7 0.67 s, N5 0.00, N4 33 % (192 px words at 0, 3, 15 s), LAB still gap 1.6 s (rule 1.5 s, report only). N7 left as is: shorter moves would raise the px a frame (the draft fails fast moves on contrasty UI over about 10 px a frame) and need another draft. Next: ONE Showreel render.
