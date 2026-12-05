@@ -11,10 +11,11 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "You pulled, but it says push. Now try the flat plate. It opens at a touch. A handle is a shape that says pull. Your hand reads it before you read the sign. Turns out, a push door needs nothing to grab. Flat plate means push, and a handle means pull.",
+  "text": "Why did you pull this door? It says push. Now try the flat plate. It opens at a touch. A handle is a shape that says pull. Your hand reads it before you read the sign. Turns out, a push door needs nothing to grab. Flat plate means push, and a handle means pull.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
+   0.3,
    0.32,
    0.3,
    0.35,

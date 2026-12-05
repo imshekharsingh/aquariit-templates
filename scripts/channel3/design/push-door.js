@@ -10,10 +10,10 @@
 
 /*css:begin*/
 #dial,#ttl,#topband,#hook{display:none!important}
-#band{left:0;top:708px;width:540px;height:64px}
-#cap{left:0;top:714px;width:540px;min-height:52px;text-align:center;font:700 31px/1.2 var(--f);letter-spacing:-.01em;color:#fff;z-index:40}
+#band{left:0;top:694px;width:540px;height:84px}
+#cap{left:0;top:704px;width:540px;min-height:58px;text-align:center;font:700 47px/1.2 var(--f);letter-spacing:-.01em;color:#fff;z-index:40}
 #cap span{margin:0 .12em}
-#capbg{left:0;top:708px;height:56px;border-radius:28px;background:rgba(10,12,14,.78);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:39;opacity:0;pointer-events:none}
+#capbg{left:0;top:698px;height:70px;border-radius:35px;background:rgba(10,12,14,.78);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:39;opacity:0;pointer-events:none}
 /* the shopfront: a deep green painted timber front, a dark pavement */
 #front{left:-60px;top:-80px;width:660px;height:1120px;background:linear-gradient(180deg,#1d3a34 0%,#17302b 55%,#10221f 100%)}
 #front::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 44px),radial-gradient(70% 50% at 30% 30%,rgba(255,240,210,.10),transparent 70%)}
@@ -116,18 +116,18 @@
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb = document.getElementById("sbox"); if (tb) tb.remove();   // the template's card-sized subject box: the door is the subject here
   var RED = '#ff5a45', GRN = '#5ee0a0';
-  // seven spoken sentences, a breath after each (rules-c3.md V1-V3); the first names what is already on screen (6 words)
-  var TEXT = "You pulled, but it says push. Now try the flat plate. It opens at a touch. A handle is a shape that says pull. Your hand reads it before you read the sign. Turns out, a push door needs nothing to grab. Flat plate means push, and a handle means pull.";
+  // eight spoken sentences, a breath after each (rules-c3.md V1-V3); the first asks about what is already on screen (6 words, owner chat 6 Dec: open with the question)
+  var TEXT = "Why did you pull this door? It says push. Now try the flat plate. It opens at a touch. A handle is a shape that says pull. Your hand reads it before you read the sign. Turns out, a push door needs nothing to grab. Flat plate means push, and a handle means pull.";
   var DUR = 17.4, V, PH, A = {}, CAM, TUG = [], MORPH, PEEL, BACK;
   var LX = 44, TOP = 118;                         // the left leaf's origin in the world; bar centre x = LX + 200
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
-    V = KM.voice(TEXT, .1, words); PH = V.phrases(4); KM.reset(DUR);
+    V = KM.voice(TEXT, .1, words); PH = V.phrases(3); KM.reset(DUR);
     A.push1 = at('push'); A.now = at('Now'); A.flat = at('flat'); A.plate = at('plate');
-    A.handle = at('handle'); A.says = at('says', 2); A.pull = at('pull');
+    A.handle = at('handle'); A.says = at('says', 2); A.pull = at('pull', 2);
     A.your = at('Your'); A.reads = at('reads'); A.sign = at('sign');
     A.turns = at('Turns'); A.nothing = at('nothing'); A.grab = at('grab'); A.needs = at('needs');
-    A.flat2 = at('flat', 2); A.push2 = at('push', 3); A.handle2 = at('handle', 2); A.pull2 = at('pull', 2); A.end = V.end - V.lead;
+    A.flat2 = at('flat', 2); A.push2 = at('push', 3); A.handle2 = at('handle', 2); A.pull2 = at('pull', 3); A.end = V.end - V.lead;
     TUG = [-.2, .5, 1.12, DUR - .2];                                         // three tugs: the door rattles and stays shut
     A.press = A.plate - .05; A.openR = A.press + .12;             // the answer by 3 s: a flat hand on the plate, the right leaf swings in
     A.closeR = Math.max(A.openR + 1.1, A.handle - .5);
@@ -201,8 +201,8 @@
     var jit = 0; TUG.forEach(function(t0){ var u = P(t, t0, t0 + .35); if (u > 0 && u < 1) jit += Math.sin(u * Math.PI * 5) * (1 - u) * 3; });
     var oL = E.out3(P(t, A.openL, A.openL + .6)) * (1 - E.inOut3(P(t, A.closeL, A.closeL + .5)));
     $('lfL').style.transform = 'perspective(1100px) translateX(' + jit.toFixed(2) + 'px) rotateY(' + (62 * oL).toFixed(2) + 'deg)';
-    var oR = E.out3(P(t, A.openR, A.openR + .5)) * (1 - E.inOut3(P(t, A.closeR, A.closeR + .45)));
-    $('lfR').style.transform = 'perspective(1100px) rotateY(' + (-58 * oR).toFixed(2) + 'deg)';
+    var oR = E.out3(P(t, A.openR, A.openR + .55)) * (1 - E.inOut3(P(t, A.closeR, A.closeR + .45)));
+    $('lfR').style.transform = 'perspective(1100px) rotateY(' + (-76 * oR).toFixed(2) + 'deg)';
     $('spill').style.opacity = Math.max(oL, oR).toFixed(3);
     $('inside').style.filter = 'brightness(' + (1 + .35 * Math.max(oL, oR)).toFixed(3) + ')';
     $('shade').style.opacity = (.35 * oL).toFixed(3);
@@ -232,12 +232,13 @@
     // captions: one line, at most 4 words, on a dark pill; problem words red, answer words green
     KM.subs($('cap'), t, V, PH, 0, Math.min(DUR - .7, V.end + .5), function(w){ return /^pull/i.test(w) || /^handle/i.test(w) ? RED : /^(push|plate|flat)/i.test(w) ? GRN : null; });
     var cw = capWidth(), cb = $('capbg') || (function(){ var d = document.createElement('div'); d.id = 'capbg'; d.className = 'a'; document.body.appendChild(d); return d; })();
-    cb.style.opacity = $('cap').style.opacity; cb.style.width = (cw + 44) + 'px'; cb.style.left = (270 - (cw + 44) / 2) + 'px';
+    cb.style.opacity = $('cap').style.opacity; [].forEach.call($('cap').children, function(sp){ if (+sp.style.opacity < 1) { sp.style.opacity = .74; sp.style.filter = 'none'; } });   // owner chat 6 Dec: the coming words readable at phone size (74 %), no blur
+    cb.style.width = (cw + 52) + 'px'; cb.style.left = (270 - (cw + 52) / 2) + 'px';
   }
   function capWidth(){ var s = $('cap').children; if (!s.length) return 0; return s[s.length - 1].offsetLeft + s[s.length - 1].offsetWidth - s[0].offsetLeft; }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
-  Promise.all(["400 88px 'Anton'", "700 31px 'Space Grotesk'"].map(function(f){ return document.fonts.load(f); }))
+  Promise.all(["400 88px 'Anton'", "700 47px 'Space Grotesk'"].map(function(f){ return document.fonts.load(f); }))
       .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 /*script:end*/
