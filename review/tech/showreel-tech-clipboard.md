@@ -1,0 +1,37 @@
+# Review: showreel-tech-clipboard (tech, postOn 2026-12-06 postAt 14:00 IST)
+
+Topic: copy on your iPhone, paste on your Mac (Universal Clipboard; laptop class, quickmyth length 17-19 s, A1-A8, L2 "Tech look v2" + T3b). One fix: System Settings > General > AirDrop & Continuity > "Allow Handoff between this Mac and your iCloud devices"; then copy and press Command-V. Not made before (no clipboard, Handoff or Continuity topic in captions.json or design/topics.md).
+Facts (primary source, read 6 Dec 2026): Apple Mac User Guide (macOS 27) "Copy and paste between your Mac and other Apple devices": both devices have Wi-Fi, Bluetooth and Handoff turned on; signed in to the same Apple Account; paste on the Mac with Command-V or Edit > Paste; the copy stays on the Clipboard for a short time; devices within 30 feet (10 meters); best for small selections of text or images. "Hand off tasks between Apple devices": Apple menu > System Settings > General > AirDrop & Continuity > "Allow Handoff between this Mac and your iCloud devices"; iPhone: Settings > General > AirPlay & Continuity > Handoff. The voice says only these; the caption adds the iPhone path and the short-time note.
+Base: showreel-tech-watch-unlock (5 Dec, CRITIC: READY v2, judged good by the client); look kept, movement changed (T3b), hero bigger, labels 36 px+.
+
+Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 6 Dec, simulated voice):
+1. Topic: PASS: anyone with an iPhone and a Mac moves text between them (mailing or messaging themselves); not made before; A1 (17.4 s) pass, A2 (copy, arc, paste and tick by 2.6 s) pass, A3 (one fix) pass, A6 (real product) pass, A7 (the chore moving at 0 s: the mail sheet sent at 0.5 s; "Emailing" 192 px; proof by 3 s), L2 T1-T6 pass on the sheet
+2. Frame 0: PASS: SUBJECT FILL: 33% at frame 0 (by design: L2 keeps one product in the 45-62 % band with the hook and caption zones, so a fill of 40 % does not apply; the laptop is 66.5 % of the width, bigger than watch-unlock's 55 %); HOOK: clear of the subject; frame 0 is a mail to yourself on the iPhone ("To: Me", "Gate B12 14:05") beside the Mac with an empty Notes window, under "Emailing" with its caret
+3. Safe zone: PASS: SAFE ZONE: ok at rest (stills run 6 Dec; the only outside hits are moves on purpose: the step header sliding in from the right edge at 6.5 s, "Same" dropping in from above and the step header sliding out at 11.0 s, "Emailing" dropping back at 17.0 s; T3b makes these slides and drops); TEXT CLEAR ok in PREFLIGHT-ALL (one waiver: the iPhone stands in front of the laptop corner)
+4. No overlap: PASS: OVERLAP: none; BAND: clear (the camera push is anchored at y 600 css so the laptop base stays above the caption band)
+5. Motion: PASS: STATIC STRETCH: none (least change 0.5 at 0 s, median 2.8)
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; 32 css = 64 px words, one line of at most 22 characters, top at 64.8 %; TEXT FIT: all text inside its box
+7. Voice: PASS: PREFLIGHT voice fits: 44 words, 5 sentences, af_heart 1.0, first sentence at 1.3 s; DUR 17.4 s set from the simulated voice (span about 14.6 s), the draft confirms the real length and the tail
+8. Sound: PASS: our audio kit unchanged (as watch-unlock): a tick on every word, tap, click, key, chip, icon and tick; swishes on the send, arcs and slides; snaps on the keys; hits and resolve chords on both pastes; bed .5 ducked 4 dB; ELEMENT SOUND 63 of 63 (100 %)
+9. Payoff: PASS: "⌘V" in green, the second line "Seat 14C" lands in Notes with the green tick, held about 1 s, then the loop to frame 0
+10. Facts: PASS: the two Apple Mac User Guide pages read 6 Dec 2026, cited in the config's sources and the caption; npm run check runs before the push
+11. Post data: PASS: captions.json entry (tech, postOn 2026-12-06, postAt 14:00, format showdown (emailing yourself vs copy-paste; the rotation check refuses quickmyth the day after watch-unlock), device phone (the copy starts on the iPhone), aiLabel false, concept, experiment, style, cover); 7 keywords, 5 hashtags
+12. Review file: PASS: this file, items 1-11 PASS with their evidence from the 6 Dec stills run
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0 (one set)
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 59% (median step 0.6; tech needs 55 %+)
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): PASS: ELEMENT SOUND: 63 of 63 animated elements have a cue (100%): ok
+
+References used (design/references.md): R-ref 5 Dec 2026, app ref 29 (Tech look v2 and its movement: panels slide in from the right with a small overshoot, objects drop in and pull away, a row becomes the next header, the arc draws and the frame follows). Patterns only: no footage, renders, copy or wallpaper of theirs; the products, panel and copy are ours. A still of ours next to ref 29 would not be taken for theirs (our laptop with Notes, our iPhone chat, our panel rows, our type).
+
+Safety (design/safety.md): 1 pass (patterns only); 2-4 pass (no politics, no mocking); 7 pass (no logo shown, the products drawn generically by us, Apple names as text); 9 pass (maker pages); 10-11 pass (the maker's own feature); 15 pass (an honest question, a send to a friend); 17-18 pass (dated, sourced). The note text "Gate B12 · 14:05" and "Seat 14C" is invented.
+
+STORY GATE: GO: owner, 2026-12-06 in the direction card (client's go for today's tech reel via the owner chat).
+Owner bar (design/owner-bar.md): one fix, 17.4 s, real product, the answer by 2.6 s, the hook word 192 px, every spoken line shown, loops to frame 0; voice and sound timing PENDING (draft).
+
+PREMIUM: animation 8/10 (builder: every scene change a move, the copy-arc-paste in 1.3 s, the row-to-header and toggle-to-tick morphs), cleanliness 8/10, premium 7.5/10; the outside reviewer scores it next
+
+## Builder, stills (6 Dec): STILLS CHECK APPROVED in the direction card; sheet review/tech/showreel-tech-clipboard.stills.jpg (each frame next to watch-unlock at the same beat). Waiting for the owner chat's go before the draft.
+PREFLIGHT-ALL: PASS f05847af (showreel-tech-clipboard, 15 s)
