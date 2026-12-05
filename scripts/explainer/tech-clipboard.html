@@ -845,6 +845,10 @@ var KM = (function(){
     var ok = Math.max(BACK(P(t, A.ok1, A.ok1 + .3), 1.4) * (1 - IO(P(t, A.pIn, A.pIn + .25))), BACK(P(t, A.ok2, A.ok2 + .3), 1.4) * (1 - IO(P(t, A.loop - .2, A.loop + .05))));
     $('nok').style.opacity = cl(ok * 1.6).toFixed(3); $('nok').style.transform = 'scale(' + mix(.5, 1, ok).toFixed(4) + ')';
     var ckd = Math.max(P(t, A.ok1 + .1, A.ok1 + .35) * (1 - P(t, A.pIn, A.pIn + .2)), P(t, A.ok2 + .1, A.ok2 + .35)); $('nokp').setAttribute('stroke-dashoffset', (30 * (1 - ckd)).toFixed(2));
+    // the Notes window steps aside while Settings is open and DROPS back only once Settings has shrunk into the Dock (owner chat, 6 Dec)
+    var nwBack = BACK(P(t, A.pOut + .5, A.pOut + .82), 1.0), nwAway = t >= A.pIn + .6 && t < A.pOut + .5;
+    $('nw').style.visibility = nwAway ? 'hidden' : 'visible'; $('nw').style.transform = t >= A.pOut + .5 && t < A.pOut + .9 ? 'translateY(' + (-26 * (1 - nwBack)).toFixed(2) + 'px)' : '';
+    $('nw').style.opacity = t >= A.pOut + .5 ? cl(P(t, A.pOut + .5, A.pOut + .62)).toFixed(3) : '1';
     // ---- the hook (frame 0, next to the iPhone): "Emailing" over "yourself, still?", struck on the Copy tap, PULLED up as the camera pulls back ----
     var hOn = t < A.land1 + .3 || t >= DUR - .5, hh = hOn ? '<span id="hkw">Emailing</span><i id="hkc"></i>' : '';
     if (hh !== lastH) { $('hk').innerHTML = hh; lastH = hh; }
