@@ -673,12 +673,12 @@ var KM = (function(){
     A.p0 = Math.max(A.pay + .1, A.cardOut + .5); A.p2 = A.p0 + 2.0; A.p3 = A.p2 + 1.4; A.loop = DUR - .55;
     var W = function(i){ return CX + gc(i); };
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    CK = [[0].concat(HOME), [A.mac - .05, 1.42, 180, 215, 270, 400],
-      [A.mac + .45, 2.2, W(0), 148, 200, 400], [A.hops[0] || A.mac + .8, 2.2, W(0), 148, 200, 400], [(A.hops[0] || A.mac + .8) + .45, 2.2, W(2), 148, 200, 400],
-      [(A.hops[1] || A.mac + 1.45), 2.2, W(2), 148, 200, 400], [(A.hops[1] || A.mac + 1.45) + .45, 2.2, W(4), 148, 200, 400], [A.dash - .05, 2.2, W(4), 148, 200, 400], [A.dash + .45, 1.68, 168, 148, 258, 400],
-      [A.fix - .4, 1.7, 168, 148, 258, 400], [A.fix + .1, 1.25, 176, 146, 270, 332], [A.cardOut + .2, 1.25, 176, 146, 270, 332], [A.cardOut + .65].concat(HOME),
-      [A.p0 + 1.0].concat(HOME), [A.p0 + 1.4, 1.35, 186, 210, 262, 400], [A.loop].concat([1.37, 186, 210, 262, 400]), [A.loop + .45].concat(HOME), [DUR].concat(HOME)];
-    [[A.mac, .45], [A.hops[0], .45], [A.hops[1], .45], [A.dash - .05, .5], [A.fix - .4, .5], [A.cardOut + .2, .45], [A.loop, .45]].forEach(function(m){ if (m[0] != null) KM.transition('matchMove', m[0], m[1], false); });   // the camera moves through the page, each one declared (it follows the object)
+    CK = [[0].concat(HOME), [A.mac - .05, 1.4, 192, 215, 270, 400],
+      [A.mac + .55, 2.2, (W(0) + W(2)) / 2, 148, 200, 400],
+      [(A.hops[1] || A.mac + 1.45), 2.2, (W(0) + W(2)) / 2, 148, 200, 400], [(A.hops[1] || A.mac + 1.45) + .6, 2.2, W(4), 148, 200, 400], [A.dash - .05, 2.2, W(4), 148, 200, 400], [A.dash + .55, 1.62, 172, 148, 250, 400],
+      [A.fix - .5, 1.64, 172, 148, 250, 400], [A.fix + .1, 1.25, 176, 146, 270, 332], [A.cardOut + .2, 1.25, 176, 146, 270, 332], [A.cardOut + .8].concat(HOME),
+      [A.p0 + 1.0].concat(HOME), [A.loop].concat(HOME), [DUR].concat(HOME)];
+    [[A.mac, .55], [A.hops[1], .6], [A.dash - .05, .6], [A.fix - .5, .6], [A.cardOut + .2, .6]].forEach(function(m){ if (m[0] != null) KM.transition('matchMove', m[0], m[1], false); });   // the camera moves through the page, each one declared (it follows the object)
     T.card = KM.transition('morph', A.fix - .15, .45);
     T.back = KM.transition('morph', A.cardOut, .45);
     KM.bugs([TT[0] + .3, TT[1] + .3], { g: .3, lag: .02 });
@@ -747,10 +747,13 @@ var KM = (function(){
     DIM.forEach(function(el){ var nv = /nv|ttl/.test(el.className); el.style.opacity = (1 - .78 * (nv ? Math.max(foc, topk) : foc)).toFixed(3); });
     // ---- the code: the dashes light red and the three words slide apart on "dash"; a returning word blinks red as it lands; the box takes the mint edge when the card shrinks back into it ----
     var sp = E.out3(P(t, A.dash + .05, A.dash + .45)) * (1 - E.inOut3(P(t, A.fix - .5, A.fix - .1))), dp = P(t, A.dash - .05, A.dash + .1) * (1 - P(t, A.fix - .5, A.fix - .2));
+    var Ssel = kf(KS, t), sc = (Ssel[0] + Ssel[1]) / 2, litW = 0; for (i = 0; i < 5; i++) if (sc >= gl(i) - 2) litW = i;
+    var dimK = foc * (1 - E.inOut3(P(t, A.dash - .1, A.dash + .3)));   // focus: in the close-up only the selected word stays lit, the rest of the code dims to 22%
+    $('cpl').style.opacity = (1 - .78 * dimK).toFixed(3);
     for (i = 0; i < 5; i++) { var s = $('s' + i), rb = 0; FLY.forEach(function(f){ if (f.land === 'code' && f.w === i) rb = Math.max(rb, P(t, f.b - .02, f.b + .05) * (1 - P(t, f.b + .25, f.b + .45))); });
       s.style.transform = 'translateX(' + ((i - 2) * SPL * sp).toFixed(2) + 'px)' + (i % 2 ? ' scale(' + (1 + .25 * dp * (1 - P(t, A.dash + .15, A.dash + .5) * .6)).toFixed(3) + ')' : '');
       var rr = i % 2 ? dp : rb; s.style.color = rr > 0 ? 'rgb(' + Math.round(mix(27, 225, rr)) + ',' + Math.round(mix(31, 55, rr)) + ',' + Math.round(mix(36, 60, rr)) + ')' : '';
-      s.style.opacity = 1; }
+      s.style.opacity = (i === litW ? 1 : 1 - .78 * dimK).toFixed(3); }
     FLY.forEach(function(f){ if (f.land === 'code') { var inFlight = t >= f.a - .02 && t < f.b; if (inFlight) $('s' + f.w).style.opacity = 0; } });   // the slot is empty while its word flies home
     var ek = E.out3(P(t, A.cardOut + .35, A.cardOut + .55)) * (1 - E.inOut3(P(t, A.loop, A.loop + .35)));
     $('cpn').style.borderColor = 'rgb(' + Math.round(mix(217, 40, ek)) + ',' + Math.round(mix(183, 170, ek)) + ',' + Math.round(mix(110, 120, ek)) + ')'; $('cpn').style.borderStyle = ek > .5 ? 'solid' : 'dashed';
@@ -772,7 +775,7 @@ var KM = (function(){
     // ---- the field, the fail and the fix ----
     var ft = '', fo = 0; FLY.forEach(function(f){ if (f.land === 'field' && t >= f.b) { ft = f.txt; fo = P(t, f.b, f.b + .12); } if (f.land === 'code' && t >= f.a - .04 && f.txt === ft) fo = Math.min(fo, 1 - P(t, f.a - .04, f.a + .06)); });
     fo *= 1 - P(t, A.loop, A.loop + .3);
-    if ($('ft').__t !== ft) { $('ft').textContent = ft; $('ft').__t = ft; } $('ft').style.opacity = fo.toFixed(3); $('ft').style.visibility = fo > .005 ? 'visible' : 'hidden';
+    if ($('ft').__t !== ft) { $('ft').textContent = ft; $('ft').__t = ft; } $('ft').style.opacity = (fo * (1 - .78 * foc)).toFixed(3); $('ft').style.visibility = fo > .005 ? 'visible' : 'hidden';
     // the placeholder hides while 'Not valid' shows
     var red0 = t >= TT[0] + .8 ? P(t, TT[0] + .8, TT[0] + .95) * (1 - P(t, A.fix - .4, A.fix - .1)) : 0, fpo = (1 - cl(fo * 1.5)) * (1 - cl(red0 * 3)); FLY.forEach(function(f){ if (f.land === 'code' && t >= f.a - .05) fpo = Math.min(fpo, P(t, f.b - .02, f.b + .14) * 1 + (t > f.b + .14 ? 1 : 0)); }); if (ch && ch.land === 'field') fpo = Math.min(fpo, 1 - P(t, ch.b - .3, ch.b - .1)); $('fph').style.opacity = fpo.toFixed(3); $('fph').style.visibility = fpo > .005 ? 'visible' : 'hidden';
     $('ft').style.color = t >= A.p0 + .75 ? '#1b1f24' : '#c33';
@@ -781,7 +784,7 @@ var KM = (function(){
     $('fld').style.transform = 'translateX(' + shk.toFixed(2) + 'px)'; $('ft').style.transform = 'translateX(' + shk.toFixed(2) + 'px)';
     var red = t >= fails[0] ? P(t, fails[0], fails[0] + .15) * (1 - P(t, A.fix - .4, A.fix - .1)) : 0;
     $('fld').style.boxShadow = 'inset 0 0 0 ' + (1.5 + .8 * red).toFixed(2) + 'px ' + (red > .5 ? '#d93a3a' : t >= A.p0 + .75 && t < A.loop + .2 ? '#28aa78' : '#cfc9bd');
-    $('stb').style.opacity = red.toFixed(3); $('stb').style.transform = 'translateY(' + ((1 - E.out3(P(t, lf, lf + .2))) * -4).toFixed(2) + 'px)';
+    $('stb').style.opacity = (red * (1 - .78 * foc)).toFixed(3); $('stb').style.transform = 'translateY(' + ((1 - E.out3(P(t, lf, lf + .2))) * -4).toFixed(2) + 'px)';
     var gk = P(t, A.p0 + .8, A.p0 + .95) * (1 - P(t, A.loop, A.loop + .3)); $('stg').style.opacity = gk.toFixed(3); $('stg').style.transform = 'scale(' + mix(.92, 1, E.out3(gk)).toFixed(3) + ')';
     var pk = E.out3(P(t, A.p0 + .95, A.p0 + 1.3)) * (1 - E.inOut3(P(t, A.loop, A.loop + .4))), sk = E.out3(P(t, A.p0 + .9, A.p0 + 1.1)) * (1 - E.inOut3(P(t, A.loop, A.loop + .3)));
     $('pr0').style.transform = 'translateX(' + (-92 * pk).toFixed(2) + 'px) scale(' + mix(1, .78, pk).toFixed(3) + ')'; $('pr0').style.color = 'rgb(' + Math.round(mix(27, 140, pk)) + ',' + Math.round(mix(31, 140, pk)) + ',' + Math.round(mix(36, 145, pk)) + ')';
