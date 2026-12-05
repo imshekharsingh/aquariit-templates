@@ -67,10 +67,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #pw2{position:absolute}#pw{position:relative}
 #pw r,#pw2 r{color:var(--red)}#pw b,#pw2 b{font-weight:800;color:var(--acc)}
 #card{left:30px;top:392px;width:480px;height:186px;border-radius:22px;overflow:hidden;z-index:9;visibility:hidden}
-#cin{position:absolute;left:0;top:0;width:480px;height:186px}
+#cin{position:absolute;left:0;top:0;width:480px;height:206px}
 #cbar{position:absolute;left:0;top:0;width:100%;height:32px;background:rgba(255,255,255,.035);box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
 #cbar span{position:absolute;top:12px;width:8px;height:8px;border-radius:50%;background:#3b414c}#cbar b{position:absolute;left:70px;top:10px;font:500 12px/1 var(--m);letter-spacing:.08em;color:#a3a9b6}
-#cd{position:absolute;left:22px;top:44px;font:500 22px/1.45 var(--m);letter-spacing:-.03em;white-space:pre;color:var(--paper)}
+#cd{position:absolute;left:22px;top:48px;font:500 23px/1.5 var(--m);letter-spacing:-.03em;white-space:pre;color:var(--paper)}
 #cd b{font-weight:500;color:var(--acc)}
 #cap{left:28px;top:736px;max-width:452px;padding:6px 14px 5px;border-radius:14px;background:rgba(10,9,8,.92);font:600 30px/1.1 var(--f);letter-spacing:-.025em;z-index:10;white-space:nowrap}
 #band{left:0;top:730px;width:540px;height:48px;background:transparent}
@@ -651,7 +651,7 @@ var KM = (function(){
   var CL = ['.code {', '  user-select: all;', '  -webkit-user-select: all;', '}'], CLEN = CL.join('\n').length, LIT = { 1: 1, 2: 1 };
   var TT = [.12, 1.32, 2.52], TW = [2, 4, 0];   // the three broken tries: start of each long press, and the word it grabs (span 2 = 20, 4 = TODAY, 0 = SAVE)
   var NAMES = ['SAVE', '-', '20', '-', 'TODAY'];
-  var KD = [], KS = [], FLY = [], PRESS = [], TAPS = [], CK = [], CARD = { x: 30, y: 414, w: 480, h: 186 };
+  var KD = [], KS = [], FLY = [], PRESS = [], TAPS = [], CK = [], CARD = { x: 30, y: 470, w: 480, h: 206 };
   var EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;   // one curve for every move (as 59-label and 60-sharp)
   function geo(){ G = []; for (var i = 0; i < 5; i++) { var s = $('s' + i); G.push({ l: s.offsetLeft, w: s.offsetWidth }); } }
   var gl = function(i){ return G[i].l; }, gr = function(i){ return G[i].l + G[i].w; }, gc = function(i){ return G[i].l + G[i].w / 2; };
@@ -801,7 +801,7 @@ var KM = (function(){
     // ---- the code card: it grows out of the coupon box, types the fix, then shrinks back into the box ----
     var card = $('card'), g1 = E.inOut3(P(t, A.fix - .15, A.fix + .3)), g2 = E.inOut3(P(t, A.cardOut, A.cardOut + .45)), g = g1 * (1 - g2);
     if (g > .001) { var r = $('cpn').getBoundingClientRect(), bx = { x: mix(r.left, CARD.x, g), y: mix(r.top, CARD.y, g), w: mix(r.width, CARD.w, g), h: mix(r.height, CARD.h, g) };
-      card.style.visibility = 'visible'; card.style.opacity = cl(g * 5).toFixed(3); card.style.left = bx.x.toFixed(2) + 'px'; card.style.top = bx.y.toFixed(2) + 'px'; card.style.width = bx.w.toFixed(2) + 'px'; card.style.height = bx.h.toFixed(2) + 'px';
+      card.style.visibility = 'visible'; card.style.opacity = (E.inOut3(P(t, A.fix - .15, A.fix + .2)) * (1 - E.inOut3(P(t, A.cardOut + .1, A.cardOut + .45)))).toFixed(3); card.style.left = bx.x.toFixed(2) + 'px'; card.style.top = bx.y.toFixed(2) + 'px'; card.style.width = bx.w.toFixed(2) + 'px'; card.style.height = bx.h.toFixed(2) + 'px';
       card.style.borderRadius = mix(16 * C.s, 22, g).toFixed(2) + 'px';
       card.style.background = 'rgb(' + Math.round(mix(251, 24, g)) + ',' + Math.round(mix(241, 27, g)) + ',' + Math.round(mix(220, 33, g)) + ')';
       card.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.14 * g).toFixed(3) + '),0 2px 6px rgba(0,0,0,' + (.5 * g).toFixed(3) + '),0 26px 44px -16px rgba(0,0,0,' + (.75 * g).toFixed(3) + ')';
