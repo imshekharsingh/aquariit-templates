@@ -760,7 +760,8 @@ var KM = (function(){
   function centre(id){ var r = $(id).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   var lastT = null;
   function seek(t){
-    var h = lastT != null && t > lastT && t - lastT < .06 ? t - lastT : 1 / 60; lastT = t; if (t > h) { draw(t - h); var c0 = MB.map(function(m){ var a = centre(m[0]); if (m[1]) { var b = centre(m[1]); a = [a[0] - b[0], a[1] - b[1]]; } return a; }); }
+    // the blur's step is one whole frame (1/60 s, or the draft's 1/30): the render's sub-frames sit 0.002 s apart, and a blur sized from that step left two of three sub-frames sharp, so the keypad and dot rows (36 css pitch) aliased into one-frame A-B-A flicker mid-slide (render 1: 1.85, 3.1, 11.0, 17.2 s) if (t > h) { draw(t - h); var c0 = MB.map(function(m){ var a = centre(m[0]); if (m[1]) { var b = centre(m[1]); a = [a[0] - b[0], a[1] - b[1]]; } return a; }); }
+    var h = lastT != null && t - lastT > .02 && t - lastT < .06 ? t - lastT : 1 / 60; lastT = t; if (t > h) { draw(t - h); var c0 = MB.map(function(m){ var a = centre(m[0]); if (m[1]) { var b = centre(m[1]); a = [a[0] - b[0], a[1] - b[1]]; } return a; }); }
     draw(t);
     MB.forEach(function(m, i){ var sx = 0, sy = 0; if (c0) { var a = centre(m[0]); if (m[1]) { var b = centre(m[1]); a = [a[0] - b[0], a[1] - b[1]]; } sx = Math.min(60, Math.max(0, Math.abs(a[0] - c0[i][0]) * .55 - .2)); sy = Math.min(60, Math.max(0, Math.abs(a[1] - c0[i][1]) * .55 - .2)); }
       if (sx < .35) sx = 0; if (sy < .35) sy = 0; var el = $(m[0]); if (sx || sy) { MBF[i].setAttribute('stdDeviation', sx.toFixed(2) + ' ' + sy.toFixed(2)); el.style.filter = 'url(#mb' + i + ')'; } else el.style.filter = ''; });
