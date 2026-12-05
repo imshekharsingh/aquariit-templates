@@ -2211,3 +2211,4 @@ Format (at most 6 lines):
 - stills.mjs: FILL 88 %, EMPTY/STATIC none; BAND fails by design (fixed zone, suspended), SAFE ZONE edge cases and Anton box OVERLAP reported to the owner chat; ELEMENT SOUND 0 % (draft fix).
 - Left: the owner chat's go, then Draft (real voice), ONE render, Output QA, reviewer.
 - Lesson: for a pan-to-an-identical-copy loop, every periodic thing (glows, light flicker, sway, wall stripes) must repeat exactly over the duration and the pan offset; the shopfront stripe pitch (46 px vs a 560 px pan) was the only loop mismatch.
+- Owner chat notes 1 applied on the same branch: a wide flat brass plate that falls edge-on and turns face-on as it lands (no longer reads as a second bar); AFTER the size of BEFORE beside the plate, door 46 deg, the BEFORE card steps left so the plate is not hidden; PULL? held back to the 3.7 s push-in (three text items at 0 s). Waiting for the go again.

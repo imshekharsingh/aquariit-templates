@@ -36,9 +36,9 @@
 .door .ans{position:absolute;left:26px;top:304px;font:700 40px/1.06 'Space Grotesk',var(--f);letter-spacing:-.02em;color:#f7f5f0;text-shadow:0 2px 10px rgba(0,0,0,.5);white-space:nowrap}
 .door .ans span{display:inline-block;margin-right:.22em}
 .door .stk{position:absolute;left:232px;top:330px;font:400 66px/1 'Anton',var(--f);letter-spacing:.07em;color:#f7f5f0;text-shadow:0 1px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.3);transform-origin:50% 0;white-space:nowrap}
-.door .plt{position:absolute;left:346px;top:404px;width:64px;height:214px;border-radius:7px;background:linear-gradient(90deg,#5d6267 0%,#9aa1a7 16%,#eef1f3 38%,#c2c8cc 56%,#80878c 80%,#4c5156 100%);box-shadow:6px 10px 14px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.35)}
-.door .plt::after{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.32;background:repeating-linear-gradient(180deg,rgba(255,255,255,.45) 0 1px,transparent 1px 3px)}
-.door .plt b{position:absolute;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#6d747a 70%)}
+.door .plt{position:absolute;left:333px;top:444px;width:90px;height:150px;border-radius:5px;background:linear-gradient(125deg,#5d461c 0%,#a88436 18%,#f3d996 38%,#d3ad5c 55%,#9a7631 78%,#6c5221 100%);box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,236,190,.45),inset 0 -2px 0 rgba(0,0,0,.25)}
+.door .plt::after{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.32;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 1px,transparent 1px 3px)}
+.door .plt b{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d8,#7a5c22 70%)}
 .door .pglow{position:absolute;border-radius:12px;pointer-events:none;opacity:0}
 .door .ring{position:absolute;border-radius:14px;border:4px solid #5ee0a0;pointer-events:none;opacity:0}
 .door .hw{position:absolute;left:0;top:0;width:540px;height:1040px;transform-origin:0 0;pointer-events:none}
@@ -88,7 +88,7 @@
         '<div class="qq"><div class="q1">Why did you</div><div class="q2">pull?</div></div>' +
         '<div class="ans"><span>The</span><span style="color:' + RED + '">handle</span><br><span>told</span><span>you</span><span>to.</span></div>' +
         '<div class="stk">PUSH</div></div><div class="st"></div><div class="kick"></div>' +
-        '<div class="pglow"></div><div class="ring"></div><div class="plt"><b style="top:12px"></b><b style="bottom:12px"></b></div><div class="shade"></div></div>' +
+        '<div class="pglow"></div><div class="ring"></div><div class="plt"><b style="left:8px;top:8px"></b><b style="right:8px;top:8px"></b><b style="left:8px;bottom:8px"></b><b style="right:8px;bottom:8px"></b></div><div class="shade"></div></div>' +
       '<div class="bef"></div>' +
       '<div class="hw"><div class="bglow"></div><div class="bsh"></div><div class="so" style="top:470px"></div><div class="so" style="top:660px"></div><div class="bar"></div>' +
         '<div class="pq">PULL?</div><svg class="arr" viewBox="0 0 540 1040"></svg><svg class="rat" viewBox="0 0 540 1040"></svg></div>' +
@@ -158,7 +158,7 @@
   function draw(D, t, live){
     var g = tug(t), ref = live ? 1 : 0;
     // the leaf: shakes on each tug (pulled toward you, stopped by the latch), swings wide on the plate
-    var op = live ? E.out3(P(t, A.open, A.open + .6)) : 0, deg = 54 * op;
+    var op = live ? E.out3(P(t, A.open, A.open + .6)) : 0, deg = 46 * op;
     D.lf.style.transform = 'translateX(' + g.j.toFixed(2) + 'px) perspective(1400px) rotateY(' + deg.toFixed(2) + 'deg) scale(' + (1 + .006 * g.k).toFixed(4) + ')';
     D.sh.style.opacity = (.3 * op).toFixed(3); D.sp.style.opacity = op.toFixed(3);
     D.inn.style.filter = 'brightness(' + (1 + .4 * op).toFixed(3) + ')';
@@ -177,14 +177,16 @@
     var lift = live ? E.out3(P(t, A.lift, A.lift + .3)) : 0, fl = live ? E.inOut3(P(t, A.fly, A.fly + .55)) : 0;
     var BX = 96, BY = 470, BW = 150, BH = 170, sc = mix(1, .42, fl), ls = 1 + .1 * lift * (1 - fl);
     var ox = 170, oy = 440;   // the group's box top-left (PULL? to the bar)
-    var tx = mix(g.j, BX + 12 - ox * .42, fl), ty = mix(0, BY + 14 - oy * .42, fl);
+    var shx = live ? -80 * E.inOut3(P(t, A.open - .1, A.open + .5)) : 0;   // the card steps left as the door swings, so the plate stays in view
+    var tx = mix(g.j, BX + 12 - ox * .42, fl) + shx, ty = mix(0, BY + 14 - oy * .42, fl);
     D.hw.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ') ' + (ls !== 1 ? 'translate(400px,575px) scale(' + ls.toFixed(4) + ') translate(-400px,-575px)' : '');
     for (var q = 0; q < D.so.length; q++) D.so[q].style.opacity = (1 - lift * .6).toFixed(3);
     var gl = live ? (.75 + .25 * Math.sin(2 * Math.PI * t / (DUR / 15))) * (1 + .3 * P(t, A.handle - .1, A.handle + .2)) : .75 + .25 * Math.sin(2 * Math.PI * t / (DUR / 15));
     D.bg.style.boxShadow = '0 0 0 3px ' + RED + ',0 0 ' + (24 + 16 * gl).toFixed(0) + 'px ' + (6 + 6 * gl).toFixed(0) + 'px rgba(255,90,69,' + cl(.55 * gl).toFixed(3) + ')';
     D.bg.style.opacity = cl(gl).toFixed(3);
     var pg = live ? E.back(P(t, A.pull1 - .08, A.pull1 + .3), 1.4) : 0;
-    D.pq.style.transform = 'scale(' + (1 + .18 * Math.sin(Math.PI * P(t, A.pull1 - .08, A.pull1 + .4)) * (live ? 1 : 0)).toFixed(4) + ')';
+    var pin = live ? E.out3(P(t, A.handle - .25, A.handle + .15)) : 0; D.pq.style.opacity = pin.toFixed(3);
+    D.pq.style.transform = 'translateX(' + ((1 - pin) * 30).toFixed(1) + 'px) scale(' + (.7 + .3 * pin) + ') scale(' + (1 + .18 * Math.sin(Math.PI * P(t, A.pull1 - .08, A.pull1 + .4)) * (live ? 1 : 0)).toFixed(4) + ')';
     // the arrow toward you: a red curve off the bar, its head swelling out of the glass on each tug and in a slow beat between
     var ab = .5 + .5 * Math.sin(2 * Math.PI * t / (DUR / 15) - 1.2), ak = Math.max(g.k, ab * .6), r = 1 + .22 * ak;
     D.arr.innerHTML = '<g transform="translate(384 610) scale(' + r.toFixed(3) + ') translate(-384 -610)" fill="' + RED + '"><path d="M386 604 Q356 640 318 650 L322 676 Q366 660 394 614 Z"/>' +
@@ -196,10 +198,10 @@
     D.rat.innerHTML = h;
     // BEFORE card: grows around the shrinking bar (a morph from the group's box to the card)
     var bb = [mix(ox - 6, BX, fl), mix(oy - 6, BY, fl), mix(260, BW, fl), mix(280, BH, fl)];
-    D.bef.style.left = bb[0].toFixed(1) + 'px'; D.bef.style.top = bb[1].toFixed(1) + 'px'; D.bef.style.width = bb[2].toFixed(1) + 'px'; D.bef.style.height = bb[3].toFixed(1) + 'px';
+    D.bef.style.left = (bb[0] + shx).toFixed(1) + 'px'; D.bef.style.top = bb[1].toFixed(1) + 'px'; D.bef.style.width = bb[2].toFixed(1) + 'px'; D.bef.style.height = bb[3].toFixed(1) + 'px';
     D.bef.style.opacity = P(fl, .15, .7).toFixed(3);
     var bp = live ? E.out3(P(t, A.fly + .4, A.fly + .75)) : 0;
-    D.bp.style.left = (BX + 18) + 'px'; D.bp.style.top = (BY + BH - 20 + 12 * (1 - bp)).toFixed(1) + 'px'; D.bp.style.opacity = bp.toFixed(3);
+    D.bp.style.left = (BX + 18 + shx).toFixed(1) + 'px'; D.bp.style.top = (BY + BH - 20 + 12 * (1 - bp)).toFixed(1) + 'px'; D.bp.style.opacity = bp.toFixed(3);
     // reading order: 1 SHAPE at the bar on "shape", a dotted line climbs to the sticker, 2 SIGN on "sign"
     var k1 = live ? E.out3(P(t, A.shape - .1, A.shape + .2)) * (1 - P(t, A.lift - .2, A.lift)) : 0, k2 = live ? E.out3(P(t, A.sign - .1, A.sign + .2)) * (1 - P(t, A.lift - .2, A.lift)) : 0;
     D.t1.style.opacity = k1.toFixed(3); D.t1.style.transform = 'scale(' + (.7 + .3 * k1).toFixed(3) + ')';
@@ -210,16 +212,18 @@
     // the plate: drops from above into the bar's spot, settles, glows green; pulses on "Flat" and the door swings open
     var dk = live ? P(t, A.drop, A.land) : 0, dy = live ? mix(-560, 0, dk * dk) : -560;
     var settle = live ? -10 * Math.sin(Math.PI * P(t, A.land, A.land + .22)) * (1 - P(t, A.land, A.land + .22)) : 0;
-    D.plt.style.transform = 'translateY(' + (dy - settle).toFixed(1) + 'px)'; D.plt.style.opacity = dk > 0 ? 1 : 0;
+    // edge-on while it falls (a thin brass line: it is flat), it turns face-on over the last quarter of the fall and lands flush on the glass
+    var ang = live ? 84 * (1 - E.inOut3(P(dk, .72, 1))) : 84;
+    D.plt.style.transform = 'translateY(' + (dy - settle).toFixed(1) + 'px) perspective(520px) rotateX(' + ang.toFixed(2) + 'deg)'; D.plt.style.opacity = dk > 0 ? 1 : 0;
     var gk = live ? E.out3(P(t, A.land, A.land + .3)) : 0, gp = live ? 1 + .6 * Math.sin(Math.PI * P(t, A.press, A.press + .5)) : 1;
-    D.pg.style.left = '340px'; D.pg.style.top = '398px'; D.pg.style.width = '76px'; D.pg.style.height = '226px';
+    D.pg.style.left = '327px'; D.pg.style.top = '438px'; D.pg.style.width = '102px'; D.pg.style.height = '162px'; D.pg.style.borderRadius = '9px';
     D.pg.style.boxShadow = '0 0 0 3px ' + GRN + ',0 0 ' + (26 * gp).toFixed(0) + 'px ' + (7 * gp).toFixed(0) + 'px rgba(94,224,160,.6)'; D.pg.style.opacity = gk.toFixed(3);
-    var rk = live ? P(t, A.press, A.press + .55) : 0; D.ring.style.left = (340 - 30 * rk).toFixed(1) + 'px'; D.ring.style.top = (398 - 30 * rk).toFixed(1) + 'px';
-    D.ring.style.width = (76 + 60 * rk).toFixed(1) + 'px'; D.ring.style.height = (226 + 60 * rk).toFixed(1) + 'px'; D.ring.style.opacity = (rk > 0 && rk < 1 ? 1 - rk : 0).toFixed(3);
+    var rk = live ? P(t, A.press, A.press + .55) : 0; D.ring.style.left = (327 - 30 * rk).toFixed(1) + 'px'; D.ring.style.top = (438 - 30 * rk).toFixed(1) + 'px';
+    D.ring.style.width = (102 + 60 * rk).toFixed(1) + 'px'; D.ring.style.height = (162 + 60 * rk).toFixed(1) + 'px'; D.ring.style.opacity = (rk > 0 && rk < 1 ? 1 - rk : 0).toFixed(3);
     // AFTER rides beside the plate as the door swings (placed on the turned leaf's projection)
-    var ak2 = live ? E.out3(P(t, A.push3 - .1, A.push3 + .25)) : 0, pp = onLeaf(22 + 346 + 74, 56 + 404 + 214 + 14, deg);
-    D.ap.style.left = pp[0].toFixed(1) + 'px'; D.ap.style.top = pp[1].toFixed(1) + 'px'; D.ap.style.opacity = ak2.toFixed(3);
-    D.ap.style.transform = 'translateY(' + ((1 - ak2) * 14).toFixed(1) + 'px) scale(' + pp[2].toFixed(3) + ')';
+    var ak2 = live ? E.out3(P(t, A.push3 - .1, A.push3 + .25)) : 0, pp = onLeaf(22 + 333 + 90 + 14, 56 + 444 + 75, deg);   // right of the plate, its middle
+    D.ap.style.left = (pp[0] + 16).toFixed(1) + 'px'; D.ap.style.top = (pp[1] - 20).toFixed(1) + 'px'; D.ap.style.opacity = ak2.toFixed(3);
+    D.ap.style.transform = 'translateX(' + ((1 - ak2) * -14).toFixed(1) + 'px)';   // the same size as BEFORE
     // with the plate in place the leaf's latch side is plain: AFTER sits outside the right button column (x < 480 on screen is checked on the sheet)
   }
   function seek(t){
