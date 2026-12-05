@@ -29,10 +29,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131414;color:#f2f
 #scr{left:10px;top:10px;width:600px;height:372px;border-radius:7px;overflow:hidden;background:#07080a}
 #wal{left:0;top:0;width:600px;height:372px;background:radial-gradient(ellipse 520px 220px at 300px 430px,rgba(126,150,255,.55),rgba(126,150,255,0) 70%),radial-gradient(ellipse 300px 160px at 470px 60px,rgba(96,214,196,.22),rgba(96,214,196,0) 70%),linear-gradient(170deg,#1a2233,#10131c 55%,#0b0d12)}
 #rid{left:-20px;top:262px;width:640px;height:140px}
-#slp{left:0;top:0;width:600px;height:372px;background:#060708}
+#slp{z-index:6;left:0;top:0;width:600px;height:372px;background:#060708}
 #mbar{left:0;top:0;width:600px;height:16px;background:rgba(8,9,12,.5)}
 #mbar i{position:absolute;top:5.5px;height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
-#dock{left:170px;top:338px;width:260px;height:28px;border-radius:9px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+#dock{z-index:5;left:170px;top:338px;width:260px;height:28px;border-radius:9px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
 #dock i{position:absolute;top:4px;width:20px;height:20px;border-radius:5px;background:linear-gradient(#8a9098,#5e646c)}
 #dock #gear{background:linear-gradient(#a7acb3,#6d727a)}
 #gear svg{position:absolute;left:3px;top:3px}
@@ -48,7 +48,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131414;color:#f2f
 #hk3{left:100px;top:236px;font:800 26px/1.1 var(--f);letter-spacing:-.02em;color:var(--grn);white-space:nowrap}
 #hk3 span{color:#f2f2f0}
 /* System Settings: grows out of its Dock icon, inside the screen */
-#sw{left:80px;top:28px;width:440px;height:300px;border-radius:12px;background:#1f2124;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -10px rgba(0,0,0,.85);transform-origin:210px 324px}
+#sw{z-index:4;left:80px;top:28px;width:440px;height:300px;border-radius:12px;background:#1f2124;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -10px rgba(0,0,0,.85);transform-origin:210px 324px}
 #sbar{left:0;top:0;width:440px;height:40px;background:#26292d}
 #sbar i{position:absolute;top:15px;width:10px;height:10px;border-radius:50%;background:#45484d}
 #sd{left:66px;top:8px;width:24px;height:24px;border-radius:50%;background:#f2f2f0;font:800 15px/24px var(--f);text-align:center;color:#151616}
@@ -83,7 +83,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131414;color:#f2f
 #psc{left:6px;top:6px;width:108px;height:224px;border-radius:17px;overflow:hidden;background:#0e0f11}
 #pis{left:39px;top:8px;width:30px;height:9px;border-radius:5px;background:#000}
 .bub{position:absolute;left:6px;width:96px;border-radius:13px;background:#2c2f34;padding:6px 0 0 9px;font:700 18px/22px var(--t);color:#f2f2f0;white-space:nowrap;overflow:hidden}
-#b1{top:54px;height:54px}#b2{top:154px;height:33px}
+#b1{top:52px;height:60px}#b2{top:152px;height:38px}
 .sl{position:absolute;left:4px;top:4px;height:calc(100% - 8px);border-radius:9px;background:rgba(95,227,106,.34)}
 .bub span{position:relative}
 #pml{left:0;top:0;width:108px;height:224px;background:#1c1e21}
@@ -95,7 +95,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131414;color:#f2f
 #cp:after{content:'';position:absolute;left:27px;top:28px;border:6px solid transparent;border-top-color:#f2f2f0}
 .tr{position:absolute;width:32px;height:32px;border-radius:50%;border:2.5px solid #f2f2f0;opacity:0;z-index:4}
 /* the travelling line: lifts off the iPhone, rides the arc, becomes the Notes line */
-.fly{position:absolute;left:0;top:0;height:32px;padding:0 12px;border-radius:10px;background:#f2f2f0;font:700 18px/32px var(--t);color:#1c1d1f;white-space:nowrap;box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 0 2px rgba(95,227,106,.85);z-index:6}
+.fly{position:absolute;left:0;top:0;height:34px;padding:0 12px;border-radius:10px;background:#f2f2f0;font:700 22px/34px var(--t);color:#1c1d1f;white-space:nowrap;box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 0 2px rgba(95,227,106,.85);z-index:6}
 #arc{left:0;top:0;width:540px;height:960px;overflow:visible}
 .acc{position:absolute;height:38px;padding:0 14px 0 6px;border-radius:19px;background:#26292d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 10px 20px -8px rgba(0,0,0,.7);font:600 18px/38px var(--t);color:#e9ebee;white-space:nowrap}
 .acc i{display:inline-block;width:26px;height:26px;margin:6px 8px 0 0;vertical-align:top;border-radius:50%;background:linear-gradient(#7b828b,#5a6068);font:700 14px/26px var(--t);font-style:normal;text-align:center;color:#eef0f2}
@@ -725,9 +725,9 @@ var KM = (function(){
   var SN = function(k){ k = cl(k); return .5 - .5 * Math.cos(Math.PI * k); };
   var V, PH, A = {}, AP = $('ap'), CLP = $('clp'), N1W = 180, N2W = 100, CAMK = [];
   // world points: the two iPhone bubbles, the two Notes lines (where the travelling lines land), the camera's three framings
-  var B1 = { x: 382, y: 558 }, B2 = { x: 382, y: 646 }, L1 = { x: 96, y: 134 }, L2 = { x: 96, y: 166 };
+  var B1 = { x: 382, y: 555 }, B2 = { x: 382, y: 638 }, L1 = { x: 96, y: 134 }, L2 = { x: 96, y: 166 };
   var CLOSE = { x: 400, y: 550, z: 1.5 }, CLOSE2 = { x: 300, y: 540, z: 1.1 }, WIDE = { x: 270, y: 430, z: 1 }, SET = { x: 270, y: 228, z: 1.1 };
-  var PATH1 = 'M 374 540 C 382 400, 250 300, 186 150', PATH2 = 'M 382 640 C 580 560, 320 300, 150 182';
+  var PATH1 = 'M 382 556 C 392 400, 250 300, 186 150', PATH2 = 'M 382 640 C 640 650, 380 250, 150 182';
   var DUST = []; (function(){ var s = 11; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; for (var i = 0; i < 22; i++) DUST.push({ x: 100 + r() * 540, y: 420 + r() * 300, a: .1 + r() * .22, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .8 }); })();
   DUST.forEach(function(){ $('dust').appendChild(document.createElement('i')); });
   (function(){ var h = ''; for (var r = 0; r < 4; r++) for (var c = 0; c < 11; c++) h += '<i style="left:' + (12 + c * 23.5) + 'px;top:' + (8 + r * 11) + 'px;width:' + (c === 10 ? 14 : 18) + 'px"></i>'; $('kb').innerHTML = h; })();
@@ -739,17 +739,17 @@ var KM = (function(){
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s = S; A.end = V.end;
     // the hook: the mail to yourself is sent, the text is selected, "Copy" tapped; the line lifts off and flies to the Mac (the camera follows), Command V lands it
-    A.send = .5; A.sel1 = .98; A.cp1 = 1.08; A.tap1 = 1.48; A.fly1 = A.tap1 + .14; A.land1 = A.fly1 + .8; A.k1 = A.land1 - .3; A.k2 = A.land1 - .14; A.ok1 = A.land1 + .22;
+    A.send = .5; A.sel1 = .98; A.cp1 = 1.08; A.tap1 = 1.48; A.fly1 = A.tap1 + .14; A.land1 = A.fly1 + .95; A.k1 = A.land1 - .3; A.k2 = A.land1 - .14; A.ok1 = A.land1 + .22;
     A.prom = Math.max(3.6, A.land1 + .9);
-    A.pIn = Math.max(S[2] - .65, A.prom + 1.4); A.c1 = Math.max(at('General', 1, A.pIn + 1.5), A.pIn + 1.2); A.c2 = Math.max(at('AirDrop', 1, A.c1 + 1), A.c1 + .75);
+    A.pIn = Math.max(S[2] - .65, A.prom + 1.4); A.c1 = Math.max(at('General', 1, A.pIn + 1.6), A.pIn + 1.4); A.c2 = Math.max(at('AirDrop', 1, A.c1 + 1), A.c1 + .75);
     A.tg = Math.max(at('Continuity', 1, A.c2 + 1) + .25, A.c2 + .8); A.tck = A.tg + .35; A.pOut = Math.max(S[3] - .45, A.tck + .45);
-    A.same = Math.max(S[3] + .02, A.pOut + .55); A.cav = Math.max(at('Wi-Fi', 1, A.same + 1) - .05, A.same + .9); A.bt = Math.max(at('Bluetooth', 1, A.cav + .4) - .05, A.cav + .3);
+    A.same = Math.max(S[3] + .02, A.pOut + 1.15); A.cav = Math.max(at('Wi-Fi', 1, A.same + 1) - .05, A.same + .9); A.bt = Math.max(at('Bluetooth', 1, A.cav + .4) - .05, A.cav + .3);
     A.thn = S[4] - .1; var c2w = at('copy', 2, A.thn + .3);
-    A.sel2 = Math.max(A.thn + .45, c2w - .1); A.cp2 = A.sel2 + .1; A.tap2 = Math.max(c2w + .3, A.cp2 + .35); A.land2 = Math.max(A.tap2 + .94, at('V', 1, A.tap2 + .94) + .05); A.fly2 = Math.max(A.tap2 + .14, A.land2 - .9);
+    A.sel2 = Math.max(A.thn + .45, c2w - .1); A.cp2 = A.sel2 + .1; A.tap2 = Math.max(c2w + .3, A.cp2 + .35); A.land2 = Math.max(A.tap2 + 1.09, at('V', 1, A.tap2 + 1.09) + .05); A.fly2 = Math.max(A.tap2 + .14, A.land2 - 1.0);
     A.k1b = A.land2 - .3; A.k2b = A.land2 - .14; A.ok2 = A.land2 + .22; A.loop = Math.max(DUR - 1.25, A.ok2 + .4);
     window.ANCH = A;   // the scene-change times, read by the stills check and the reviewer
     // the camera: one continuous move, eased segment by segment, each starting where the last one ended
-    CAMK = [[0, CLOSE], [A.fly1, CLOSE], [A.land1, WIDE], [A.pIn, WIDE], [A.pIn + .7, SET], [A.pOut + .2, SET], [A.pOut + 1.0, WIDE], [A.thn - .25, WIDE], [A.sel2 + .25, CLOSE2], [A.fly2 + .1, CLOSE2], [A.land2, WIDE], [A.loop, WIDE], [DUR - .05, CLOSE], [DUR, CLOSE]];
+    CAMK = [[0, CLOSE], [A.fly1, CLOSE], [A.land1, WIDE], [A.pIn, WIDE], [A.pIn + 1.2, SET], [A.pOut + .4, SET], [A.pOut + 1.4, WIDE], [A.thn - .25, WIDE], [A.sel2 + .25, CLOSE2], [A.fly2 + .1, CLOSE2], [A.land2, WIDE], [A.loop, WIDE], [DUR - .05, CLOSE], [DUR, CLOSE]];
     for (var ck = 1; ck < CAMK.length; ck++) CAMK[ck][0] = Math.max(CAMK[ck][0], CAMK[ck - 1][0] + .05);   // keys always in order, whatever the voice
     N1W = $('n1').offsetWidth; N2W = $('n2').offsetWidth;
     window.COVER = 0.4;
@@ -783,7 +783,7 @@ var KM = (function(){
   var lastPath = '', lastH = '', lastH2 = '';
   // motion blur on the travelling things and the camera: sized from the screen speed over ONE WHOLE FRAME (1/60 s, the draft's 1/30), so every
   // render sub-frame smears a move (the #2276 fix), never a one-frame strobe
-  var MB = [['w'], ['fl1'], ['fl2'], ['sw', 'w'], ['pg0', 'sw'], ['pg1', 'sw'], ['pg2', 'sw'], ['mrph', 'sw'], ['pml', 'ph'], ['cp', 'ph'], ['kc1', 'w'], ['kc2', 'w'], ['n1', 'nw'], ['n2', 'nw']], MBF = [];
+  var MB = [['fl1'], ['fl2'], ['kc1', 'w'], ['kc2', 'w'], ['pml', 'ph'], ['pg0', 'sw'], ['pg1', 'sw'], ['pg2', 'sw'], ['mrph', 'sw']], MBF = [];
   (function(){ var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'); sv.setAttribute('width', 0); sv.setAttribute('height', 0); sv.style.position = 'absolute';
     MB.forEach(function(m, i){ var f = document.createElementNS(ns, 'filter'), g = document.createElementNS(ns, 'feGaussianBlur'); f.id = 'mb' + i; f.setAttribute('filterUnits', 'userSpaceOnUse'); ['x', 'y', 'width', 'height'].forEach(function(a, j){ f.setAttribute(a, [-600, -600, 2000, 2200][j]); }); g.setAttribute('stdDeviation', '0 0'); f.appendChild(g); sv.appendChild(f); MBF.push(g); });
     document.body.appendChild(sv); })();
@@ -798,42 +798,43 @@ var KM = (function(){
       if (sx < .35) sx = 0; if (sy < .35) sy = 0; if (sx || sy) { MBF[i].setAttribute('stdDeviation', sx.toFixed(2) + ' ' + sy.toFixed(2)); el.style.filter = 'url(#mb' + i + ')'; } else el.style.filter = ''; });
   }
   // a drop-in / pull-away envelope: { y, o, k } for an element that drops in at t0 (from dy above, small overshoot) and pulls away at t1 (ease-in)
-  function dropPull(t, t0, t1, dy, dyOut){ var i = BACK(P(t, t0, t0 + .34)), o = EIN(P(t, t1, t1 + .3)); return { y: -dy * (1 - i) + dyOut * o, o: cl(P(t, t0, t0 + .12)) * (1 - cl(P(t, t1 + .05, t1 + .3))), k: i }; }
+  function dropPull(t, t0, t1, dy, dyOut){ var i = BACK(P(t, t0, t0 + .38), .9), o = EIN(P(t, t1, t1 + .32)); return { y: -dy * (1 - i) + dyOut * o, o: cl(P(t, t0, t0 + .18)) * (1 - cl(P(t, t1 + .05, t1 + .32))), k: i }; }
   function draw(t){
     t = Math.max(0, Math.min(DUR, t)); var i, k, u = t / DUR, q;
     KM.lights(t, null, true);
-    var c = cam(t); c.z *= 1 + .025 * (1 - Math.cos(TAU * u)); c.x += 6 * Math.sin(TAU * u * 2); $('w').style.transform = 'translate(' + (270 - c.x * c.z).toFixed(2) + 'px,' + (480 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(5) + ')';
+    var c = cam(t); $('w').style.transform = 'translate(' + (270 - c.x * c.z).toFixed(2) + 'px,' + (480 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(5) + ')';
     // ---- the set's own life (periodic over the reel, so the last frame is frame 0) ----
     $('flr').style.opacity = (.8 + .2 * Math.sin(TAU * u * 2)).toFixed(3);
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     $('rid').style.transform = 'translateX(' + (-10 * Math.sin(TAU * u)).toFixed(2) + 'px)';
     // the display sleeps at frame 0 (dark glass behind the hook) and wakes as the first line flies up to it; it sleeps again for the loop (light only)
-    var awake = IO(P(t, A.fly1 + .25, A.fly1 + .6)) - IO(P(t, DUR - .5, DUR - .1)); $('slp').style.opacity = (1 - awake).toFixed(3); $('wal').style.opacity = $('rid').style.opacity = $('dock').style.opacity = $('mbar').style.opacity = awake.toFixed(3);
+    var awake = IO(P(t, A.fly1 + .2, A.fly1 + .7)) - IO(P(t, A.loop + .1, A.loop + .6)); $('slp').style.opacity = (1 - awake).toFixed(3); $('wal').style.opacity = $('rid').style.opacity = $('dock').style.opacity = $('mbar').style.opacity = awake.toFixed(3);
     // ---- the iPhone: the mail to yourself is sent (the sheet PULLS away up), the bubble is selected, "Copy" DROPS in and is tapped ----
-    $('ph').style.transform = 'translateY(' + (3 * Math.sin(TAU * u * 3)).toFixed(2) + 'px)'; $('psc').style.opacity = (1 - .85 * IO(P(t, A.pIn + .1, A.pIn + .5)) * (1 - IO(P(t, A.pOut + .2, A.pOut + .6)))).toFixed(3);   // the iPhone auto-dims while we are inside the Mac
-    var my = t < A.loop ? -240 * EIN(P(t, A.send + .06, A.send + .4)) : 240 * (1 - SN(P(t, DUR - .6, DUR - .1)));
+    $('ph').style.transform = ''; $('psc').style.opacity = (1 - .85 * IO(P(t, A.pIn + .1, A.pIn + .5)) * (1 - IO(P(t, A.pOut + 1.0, A.pOut + 1.4)))).toFixed(3);   // the iPhone auto-dims while we are inside the Mac
+    var my = t < A.loop ? -240 * IO(P(t, A.send + .02, A.send + .6)) : 240 * (1 - SN(P(t, DUR - .9, DUR - .1)));
     $('pml').style.transform = 'translateY(' + my.toFixed(2) + 'px)';
-    var pr = function(el, tap, x, y){ var q2 = P(t, tap, tap + .4); el.style.left = (x - 16) + 'px'; el.style.top = (y - 16) + 'px'; el.style.opacity = (.6 * Math.sin(Math.PI * q2)).toFixed(3); el.style.transform = 'scale(' + mix(.4, 1.5, E.out3(q2)).toFixed(3) + ')'; };
+    var pr = function(el, tap, x, y){ var q2 = P(t, tap, tap + .55); el.style.left = (x - 16) + 'px'; el.style.top = (y - 16) + 'px'; el.style.opacity = (.45 * Math.sin(Math.PI * q2)).toFixed(3); el.style.transform = 'scale(' + mix(.4, 1.5, E.out3(q2)).toFixed(3) + ')'; };
     pr($('tr0'), A.send, 84, 200); pr($('tr1'), A.tap1, 53, 31); pr($('tr2'), A.tap2, 53, 135);
     var s1 = 88 * (EASE(P(t, A.sel1, A.sel1 + .25)) - EIN(P(t, A.pIn, A.pIn + .25))), s2 = 88 * (EASE(P(t, A.sel2, A.sel2 + .25)) - EIN(P(t, A.loop, A.loop + .25)));
+    $('b1').lastChild.style.opacity = (1 - IO(P(t, A.fly1 - .32, A.fly1 - .16)) + IO(P(t, A.loop, A.loop + .4))).toFixed(3); $('b2').lastChild.style.opacity = (1 - IO(P(t, A.fly2 - .32, A.fly2 - .16)) + IO(P(t, A.loop, A.loop + .4))).toFixed(3);
     $('sl1').style.width = Math.max(0, s1).toFixed(2) + 'px'; $('sl2').style.width = Math.max(0, s2).toFixed(2) + 'px';
-    var second = t >= A.cp2 - .05, cpT0 = second ? A.cp2 : A.cp1, cpT1 = second ? A.tap2 + .08 : A.tap1 + .08, cq = dropPull(t, cpT0, cpT1, 24, -8), cpress = Math.sin(Math.PI * P(t, cpT1 - .14, cpT1 - .02));
+    var second = t >= A.cp2 - .05, cpT0 = second ? A.cp2 : A.cp1, cpT1 = second ? A.tap2 + .02 : A.tap1 + .02, cq = dropPull(t, cpT0, cpT1, 24, -8), cpress = Math.sin(Math.PI * P(t, cpT1 - .3, cpT1 + .02));
     $('cp').style.top = (second ? 120 : 16) + 'px'; $('cp').style.opacity = cq.o.toFixed(3); $('cp').style.transform = 'translateY(' + cq.y.toFixed(2) + 'px) scale(' + (mix(.8, 1, cl(cq.k)) * (1 - .08 * cpress)).toFixed(4) + ')';
     // ---- the travelling line: LIFTS off the bubble, rides the link arc (the camera follows it), and becomes the Notes line ----
     var fl = [['fl1', A.fly1, A.land1, PATH1, B1, L1, 'n1'], ['fl2', A.fly2, A.land2, PATH2, B2, L2, 'n2']], ptxt = t < A.fly2 - .2 ? PATH1 : PATH2;
     if (ptxt !== lastPath) { AP.setAttribute('d', ptxt); lastPath = ptxt; } var LEN = AP.getTotalLength();
-    fl.forEach(function(f){ var el = $(f[0]), lift = SN(P(t, f[1] - .16, f[1] + .14)), tr = SN(P(t, f[1], f[2])), on = t >= f[1] - .12 && t < f[2];
-      if (!on) { el.style.opacity = 0; return; }
-      var pt = f[3] === ptxt ? AP.getPointAtLength(LEN * tr) : { x: f[4].x, y: f[4].y }, w = el.offsetWidth, sc = mix(.85, 1.08, Math.sin(Math.PI * tr)) * mix(.9, 1, lift);
-      var x = tr < 1 ? pt.x - w / 2 : f[5].x - 12, y = tr < 1 ? pt.y - 16 - 8 * lift : f[5].y - 2;
-      el.style.opacity = (cl(P(t, f[1] - .12, f[1])) * (t >= f[2] ? 0 : 1)).toFixed(3); el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; });
+    fl.forEach(function(f){ var el = $(f[0]), lift = SN(P(t, f[1] - .2, f[1] + .16)), tr = SN(P(t, f[1], f[2])), on = t >= f[1] - .12 && t < f[2];
+      if (!on && t >= f[2]) { el.style.opacity = 0; return; }   // before the lift it waits, hidden, at its start point (so the blur never measures a stale jump)
+      var pt = f[3] === ptxt ? AP.getPointAtLength(LEN * tr) : { x: f[4].x, y: f[4].y }, w = el.offsetWidth, sc = mix(1, 1.06, Math.sin(Math.PI * tr)) * mix(.82, 1, lift);
+      var land = IO(P(t, f[2] - .2, f[2])), x = mix(pt.x - w / 2, f[5].x - 12, land), y = mix(pt.y - 17 - 10 * lift, f[5].y - 3, land);
+      el.style.opacity = (on ? cl(P(t, f[1] - .15, f[1] + .05)) * (t >= f[2] ? 0 : 1) : 0).toFixed(3); var card = 1 - P(t, f[2] - .22, f[2] - .02); el.style.background = 'rgba(242,242,240,' + card.toFixed(3) + ')'; el.style.boxShadow = '0 10px 22px rgba(0,0,0,' + (.6 * card).toFixed(3) + '),0 0 0 2px rgba(95,227,106,' + (.85 * card).toFixed(3) + ')'; el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; });
     // the arc draws behind the line (bright head = the line), retracts into the Mac after the landing
-    var bk = t < A.fly2 - .2 ? [A.fly1, A.land1] : [A.fly2, A.land2], b = LEN * SN(P(t, bk[0], bk[1])), a = LEN * IO(P(t, bk[1] - .05, bk[1] + .3));   // the arc follows the line in, so nothing is left over the pasted text if (t < bk[0]) b = 0;
-    var vis = Math.max(0, b - a); AP.style.strokeDasharray = vis.toFixed(2) + ' ' + (LEN + 10).toFixed(1); AP.style.strokeDashoffset = (-a).toFixed(2); AP.style.opacity = vis > .5 ? 1 : 0;
-    var hp = AP.getPointAtLength(Math.max(0, b - .1)), ho = vis > .5 && t < bk[1] + .1 ? 1 : 0; ['ah', 'ahg'].forEach(function(id){ $(id).setAttribute('cx', hp.x.toFixed(2)); $(id).setAttribute('cy', hp.y.toFixed(2)); $(id).style.opacity = (ho * .9).toFixed(3); });
+    var bk = t < A.fly2 - .2 ? [A.fly1, A.land1] : [A.fly2, A.land2], b = LEN * SN(P(t, bk[0], bk[1])), a = LEN * IO(P(t, bk[1] - .05, bk[1] + .65));   // the arc follows the line in, so nothing is left over the pasted text if (t < bk[0]) b = 0;
+    var vis = Math.max(0, b - a); AP.style.strokeDasharray = vis.toFixed(2) + ' ' + (LEN + 10).toFixed(1); AP.style.strokeDashoffset = (-a).toFixed(2); AP.style.opacity = (cl(vis / 60) * (1 - .9 * P(t, bk[1], bk[1] + .6))).toFixed(3);
+    var hp = AP.getPointAtLength(Math.max(0, b - .1)), ho = vis > .5 && t < bk[1] + .1 ? 1 : 0; ['ah', 'ahg'].forEach(function(id){ $(id).style.opacity = 0; });   // the travelling line is the arc's head (a separate bright dot strobed at 30 fps)
     $('apl').style.opacity = 0;
     // ---- Command and V keycaps: RISE from the keyboard as the line arrives, press, PULL away down ----
-    [['kc1', 176, A.k1, A.k1b], ['kc2', 240, A.k2, A.k2b]].forEach(function(q2){ var tk = t < q2[3] - .5 ? q2[2] : q2[3], r = BACK(P(t, tk - .3, tk - .04), 1.0), o = Math.max(EIN(P(t, tk + .8, tk + 1.1)), EIN(P(t, A.loop - .15, A.loop + .15))), pz = Math.sin(Math.PI * P(t, tk - .04, tk + .14));
+    [['kc1', 176, A.k1, A.k1b], ['kc2', 240, A.k2, A.k2b]].forEach(function(q2){ var tk = t < q2[3] - .5 ? q2[2] : q2[3], r = BACK(P(t, tk - .3, tk - .04), 1.0), o = Math.max(EIN(P(t, tk + .8, tk + 1.1)), EIN(P(t, A.loop - .15, A.loop + .15))), pz = Math.sin(Math.PI * P(t, tk - .1, tk + .22));
       var el = $(q2[0]); el.style.opacity = (cl(P(t, tk - .3, tk - .18)) * (1 - cl(Math.max(P(t, tk + .85, tk + 1.1), P(t, A.loop - .1, A.loop + .15))))).toFixed(3); el.style.transform = 'translate(' + q2[1] + 'px,' + (404 + 50 * (1 - r) + 3 * pz + 40 * o).toFixed(2) + 'px) scale(' + (1 - .08 * pz).toFixed(4) + ')'; });
     // ---- the Notes window: each line appears where its travelling line lands (the hand-over), a green tick; at the loop the lines slide out left ----
     var lo1 = EIN(P(t, A.loop, A.loop + .25)), lo2 = EIN(P(t, A.loop + .06, A.loop + .31));
@@ -842,19 +843,21 @@ var KM = (function(){
     var m1 = IO(P(t, A.land1, A.land1 + .12)), m2 = IO(P(t, A.land2 - .3, A.land2 - .18)), m3 = IO(P(t, A.land2, A.land2 + .12)), m4 = IO(P(t, A.loop + .15, A.loop + .45));
     var cxp = mix(mix(mix(mix(16, 20 + N1W, m1), 16, m2), 20 + N2W, m3), 16, m4), cyp = mix(mix(37, 69, m2), 37, m4);
     $('ncar').style.transform = 'translate(' + (cxp - 16).toFixed(2) + 'px,' + (cyp - 37).toFixed(2) + 'px)'; $('ncar').style.opacity = (.55 + .45 * Math.cos(TAU * u * 14)).toFixed(3);
-    var ok = Math.max(BACK(P(t, A.ok1, A.ok1 + .3), 1.4) * (1 - IO(P(t, A.pIn, A.pIn + .25))), BACK(P(t, A.ok2, A.ok2 + .3), 1.4) * (1 - IO(P(t, A.loop - .2, A.loop + .05))));
-    $('nok').style.opacity = cl(ok * 1.6).toFixed(3); $('nok').style.transform = 'scale(' + mix(.5, 1, ok).toFixed(4) + ')';
+    var ok = Math.max(BACK(P(t, A.ok1, A.ok1 + .4), .8) * (1 - IO(P(t, A.pIn, A.pIn + .25))), BACK(P(t, A.ok2, A.ok2 + .4), .8) * (1 - IO(P(t, A.loop - .2, A.loop + .05))));
+    $('nok').style.opacity = cl(Math.max(P(t, A.ok1, A.ok1 + .22) * (1 - IO(P(t, A.pIn, A.pIn + .25))), P(t, A.ok2, A.ok2 + .22) * (1 - IO(P(t, A.loop - .2, A.loop + .05))))).toFixed(3); $('nok').style.transform = 'scale(' + mix(.5, 1, ok).toFixed(4) + ')';
     var ckd = Math.max(P(t, A.ok1 + .1, A.ok1 + .35) * (1 - P(t, A.pIn, A.pIn + .2)), P(t, A.ok2 + .1, A.ok2 + .35)); $('nokp').setAttribute('stroke-dashoffset', (30 * (1 - ckd)).toFixed(2));
     // the Notes window steps aside while Settings is open and DROPS back only once Settings has shrunk into the Dock (owner chat, 6 Dec)
-    var nwBack = BACK(P(t, A.pOut + .5, A.pOut + .82), 1.0), nwAway = t >= A.pIn + .6 && t < A.pOut + .5;
-    $('nw').style.visibility = nwAway ? 'hidden' : 'visible'; $('nw').style.transform = t >= A.pOut + .5 && t < A.pOut + .9 ? 'translateY(' + (-26 * (1 - nwBack)).toFixed(2) + 'px)' : '';
-    $('nw').style.opacity = t >= A.pOut + .5 ? cl(P(t, A.pOut + .5, A.pOut + .62)).toFixed(3) : '1';
+    // (it MINIMIZES into the Dock as the camera starts to push, so the dark Settings window never sweeps over the bright note)
+    var nwBack = BACK(P(t, A.pOut + 1.1, A.pOut + 1.45), 1.0), nwMin = IO(P(t, A.pIn - .25, A.pIn + .3)), nwAway = t >= A.pIn + .3 && t < A.pOut + 1.1;
+    $('nw').style.visibility = nwAway ? 'hidden' : 'visible'; $('nw').style.transformOrigin = '170px 300px';
+    $('nw').style.transform = t >= A.pOut + 1.1 ? (t < A.pOut + 1.5 ? 'translateY(' + (-26 * (1 - nwBack)).toFixed(2) + 'px)' : '') : (nwMin > 0 ? 'scale(' + (1 - .85 * nwMin).toFixed(4) + ')' : '');
+    $('nw').style.opacity = t >= A.pOut + 1.1 ? cl(P(t, A.pOut + 1.1, A.pOut + 1.3)).toFixed(3) : (1 - nwMin).toFixed(3);
     // ---- the hook (frame 0, next to the iPhone): "Emailing" over "yourself, still?", struck on the Copy tap, PULLED up as the camera pulls back ----
     var hOn = t < A.land1 + .3 || t >= DUR - .5, hh = hOn ? '<span id="hkw">Emailing</span><i id="hkc"></i>' : '';
     if (hh !== lastH) { $('hk').innerHTML = hh; lastH = hh; }
     var hko = 1, hky = 0;
     if (t < A.loop) { q = EIN(P(t, A.fly1, A.fly1 + .35)); hko = 1 - q; hky = -70 * q; }
-    else { q = BACK(P(t, DUR - .5, DUR - .12)); hko = cl(P(t, DUR - .5, DUR - .38)); hky = -30 * (1 - q); }
+    else { q = IO(P(t, DUR - .6, DUR - .08)); hko = IO(P(t, DUR - .6, DUR - .3)); hky = -16 * (1 - q); }
     $('hk').style.opacity = hko.toFixed(3); $('hk').style.transform = 'translateY(' + hky.toFixed(2) + 'px)';
     if ($('hkc')) $('hkc').style.opacity = (t < A.loop ? 1 - P(t, A.tap1 - .2, A.tap1) : 1).toFixed(3);
     var hw = $('hkw') ? $('hkw').offsetWidth + 10 : 420, skk = IO(P(t, A.tap1 - .02, A.tap1 + .26));
@@ -866,16 +869,17 @@ var KM = (function(){
     var pq = dropPull(t, A.prom, A.pIn - .1, 26, -20); $('hk3').style.opacity = pq.o.toFixed(3); $('hk3').style.transform = 'translateY(' + pq.y.toFixed(2) + 'px)';
     // ---- System Settings: GROWS out of its Dock icon as the camera pushes into the screen; pages slide; the clicked row MORPHS into the header;
     // the toggle flips and MORPHS into a tick; the window shrinks back into the Dock as the camera pulls out ----
-    var gin = BACK(P(t, A.pIn + .1, A.pIn + .6), .9), gout = SN(P(t, A.pOut, A.pOut + .5)), gs = mix(.06, 1, gin) * mix(1, .06, gout), sv = t > A.pIn + .1 && gout < 1;
-    $('sw').style.visibility = sv ? 'visible' : 'hidden'; $('sw').style.transform = 'scale(' + gs.toFixed(4) + ')'; $('sw').style.opacity = (cl(P(t, A.pIn + .1, A.pIn + .2)) * (1 - cl(P(t, A.pOut + .3, A.pOut + .4)))).toFixed(3);
+    var gin = IO(P(t, A.pIn + .1, A.pIn + 1.0)), gout = IO(P(t, A.pOut + .2, A.pOut + 1.1)), gs = mix(.12, 1, gin) * mix(1, .12, gout), sv = t > A.pIn + .1 && gout < 1;
+    $('sw').style.visibility = sv ? 'visible' : 'hidden'; $('sw').style.transform = 'scale(' + gs.toFixed(4) + ')'; $('sw').style.opacity = (IO(P(t, A.pIn + .1, A.pIn + .7)) * (1 - IO(P(t, A.pOut + .5, A.pOut + 1.1)))).toFixed(3);
+    var swc = IO(P(t, A.pIn + .95, A.pIn + 1.3)) * (1 - IO(P(t, A.pOut - .05, A.pOut + .2))); ['sbar', 'pg0', 'pg1', 'pg2', 'hi', 'mrph', 'cur'].forEach(function(id){ $(id).style.visibility = swc > .01 ? 'visible' : 'hidden'; }); $('sbar').style.opacity = swc.toFixed(3);
     $('gear').style.transform = 'scale(' + (1 + .25 * Math.sin(Math.PI * P(t, A.pIn, A.pIn + .25)) + .25 * Math.sin(Math.PI * P(t, A.pOut + .3, A.pOut + .55))).toFixed(3) + ')';
-    var g1 = EASE(P(t, A.c1 + .05, A.c1 + .4)), g2 = EASE(P(t, A.c2 + .05, A.c2 + .4));
-    $('pg0').style.transform = 'translateX(' + (-440 * g1).toFixed(2) + 'px)'; $('pg1').style.transform = 'translateX(' + (440 * (1 - g1) - 440 * g2).toFixed(2) + 'px)'; $('pg2').style.transform = 'translateX(' + (440 * (1 - g2)).toFixed(2) + 'px)';
-    var hiq = cl(P(t, A.c1 - .03, A.c1 + .05)); $('hi').style.top = '174px'; $('hi').style.opacity = (hiq * (1 - g1)).toFixed(3); $('hi').style.transform = 'translateX(' + (-440 * g1).toFixed(2) + 'px)';
+    var g1 = IO(P(t, A.c1 + .03, A.c1 + .48)), g2 = IO(P(t, A.c2 + .03, A.c2 + .48));
+    $('pg0').style.transform = 'translateX(' + (-120 * g1).toFixed(2) + 'px)'; $('pg0').style.opacity = ((1 - g1) * swc).toFixed(3); $('pg1').style.transform = 'translateX(' + (160 * (1 - g1) - 120 * g2).toFixed(2) + 'px)'; $('pg1').style.opacity = (g1 * (1 - g2) * swc).toFixed(3); $('pg2').style.transform = 'translateX(' + (160 * (1 - g2)).toFixed(2) + 'px)'; $('pg2').style.opacity = (g2 * swc).toFixed(3);
+    var hiq = cl(P(t, A.c1 - .08, A.c1 + .08)); $('hi').style.top = '174px'; $('hi').style.opacity = (hiq * (1 - g1)).toFixed(3); $('hi').style.transform = 'translateX(' + (-120 * g1).toFixed(2) + 'px)';
     var mk = IO(P(t, A.c2 + .05, A.c2 + .45)), mOn = t >= A.c2 - .02;
-    $('mrph').style.visibility = mOn && sv ? 'visible' : 'hidden'; $('rAD').style.visibility = mOn ? 'hidden' : 'visible';
+    $('mrph').style.visibility = mOn && sv && swc > .01 ? 'visible' : 'hidden'; $('mrph').style.opacity = swc.toFixed(3); $('rAD').style.visibility = mOn ? 'hidden' : 'visible';
     $('mrph').style.top = mix(174, 46, mk).toFixed(2) + 'px'; $('mrph').style.paddingLeft = mix(46, 18, mk).toFixed(2) + 'px'; $('mrph').style.fontSize = mix(17, 18, mk).toFixed(2) + 'px';
-    $('mrph').style.background = 'rgba(58,95,156,' + (cl(P(t, A.c2 - .02, A.c2 + .04)) * (1 - mk)).toFixed(3) + ')';
+    $('mrph').style.background = 'rgba(58,95,156,' + (cl(P(t, A.c2 - .08, A.c2 + .08)) * (1 - IO(P(t, A.c2 + .2, A.c2 + .5)))).toFixed(3) + ')';
     var tgk = cl(E.settle(P(t, A.tg + .02, A.tg + .3), 1.2)), mt = IO(P(t, A.tck, A.tck + .3)), tw = mix(54, 32, mt);
     $('tg').style.width = tw.toFixed(2) + 'px'; $('tg').style.left = (350 + (54 - tw) / 2).toFixed(2) + 'px'; $('tg').style.background = KM.mixCol ? KM.mixCol('#4a4d52', GRN, tgk) : (tgk > .5 ? GRN : '#4a4d52');
     $('tk').style.left = mix(3, 25, tgk).toFixed(2) + 'px'; $('tk').style.transform = 'translateX(' + (-14 * mt).toFixed(2) + 'px) scale(' + (1 - .9 * mt).toFixed(3) + ')';
@@ -887,7 +891,7 @@ var KM = (function(){
     var P0 = { x: 220, y: 280 }, PR = { x: 180, y: 195 }, PR2 = { x: 230, y: 195 }, PT = { x: 387, y: 134 };
     var c1m = SN(P(t, A.pIn + .6, A.c1 - .05)), c2m = SN(P(t, A.c1 + .4, A.c2 - .05)), c3m = SN(P(t, A.c2 + .45, A.tg - .05));
     var cx = mix(mix(mix(P0.x, PR.x, c1m), PR2.x, c2m), PT.x, c3m), cy = mix(mix(mix(P0.y, PR.y, c1m), PR2.y, c2m), PT.y, c3m) - 18 * Math.sin(Math.PI * c3m);
-    var press = Math.max(Math.sin(Math.PI * P(t, A.c1 - .06, A.c1 + .1)), Math.sin(Math.PI * P(t, A.c2 - .06, A.c2 + .1)), Math.sin(Math.PI * P(t, A.tg - .06, A.tg + .1)));
+    var press = Math.max(Math.sin(Math.PI * P(t, A.c1 - .12, A.c1 + .18)), Math.sin(Math.PI * P(t, A.c2 - .12, A.c2 + .18)), Math.sin(Math.PI * P(t, A.tg - .12, A.tg + .18)));
     $('cur').style.transform = 'translate(' + (cx - 2).toFixed(2) + 'px,' + (cy - 2).toFixed(2) + 'px) scale(' + (1 - .14 * press).toFixed(3) + ')'; $('cur').style.opacity = (cl(P(t, A.pIn + .55, A.pIn + .7)) * (1 - P(t, A.tck + .3, A.tck + .5))).toFixed(3);
     var RP = function(el, tap, x, y){ var q2 = P(t, tap, tap + .45); el.style.left = (x - 18) + 'px'; el.style.top = (y - 18) + 'px'; el.style.opacity = (.55 * Math.sin(Math.PI * q2)).toFixed(3); el.style.transform = 'scale(' + mix(.4, 1.6, E.out3(q2)).toFixed(3) + ')'; };
     RP($('rp0'), A.c1, PR.x, PR.y); RP($('rp1'), A.c2, PR2.x, PR2.y); RP($('rp2'), A.tg, PT.x, PT.y);
