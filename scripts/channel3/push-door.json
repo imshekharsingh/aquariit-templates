@@ -11,17 +11,17 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Swap the bar for a flat plate. Turns out, the handle told you to pull. Flat means push.",
+  "text": "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Replace the bar with a flat plate. Turns out, the handle told you to pull. Flat means push.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   0.32,
-   0.3,
-   0.35,
-   0.35,
-   0.32,
-   0.35,
-   0.3
+   0.5,
+   0.55,
+   0.55,
+   0.6,
+   0.55,
+   0.6,
+   0.5
   ]
  },
  "experiment": {

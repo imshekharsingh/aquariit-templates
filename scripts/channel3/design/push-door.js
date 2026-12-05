@@ -70,7 +70,7 @@
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb = document.getElementById("sbox"); if (tb) tb.remove();   // the template's card-sized subject box: the door is the subject here
   var RED = '#ff5a45', GRN = '#5ee0a0', OFFB = 560;
   // eight spoken sentences; the first is the question printed on the glass, answered by sentence seven
-  var TEXT = "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Swap the bar for a flat plate. Turns out, the handle told you to pull. Flat means push.";
+  var TEXT = "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Replace the bar with a flat plate. Turns out, the handle told you to pull. Flat means push.";
   var DUR = 18.3, V, PH, A = {}, MOVES = [], TUG = [0, .62, 1.24];
   // ---- the door, built twice: door A plays the story, door B (the next shop along) holds frame 0 for the loop ----
   // the cafe behind the glass: a dark room with lit points and crisp-ish shapes (shelves of jars, a chalk menu, a counter with slats, stools,
@@ -121,7 +121,7 @@
     A.says = at('says'); A.push1 = at('push'); A.but = at('But'); A.handle = at('handle'); A.pull1 = at('pull', 2);
     A.your = at('Your'); A.shape = at('shape'); A.read = at('read'); A.sign = at('sign', 2);
     A.a = at('A'); A.needs = at('needs'); A.nothing = at('nothing'); A.grab = at('grab');
-    A.swap = at('Swap'); A.bar = at('bar'); A.flat = at('flat'); A.plate = at('plate');
+    A.swap = at('Replace'); A.bar = at('bar'); A.flat = at('flat'); A.plate = at('plate');
     A.turns = at('Turns'); A.handle2 = at('handle', 2); A.told = at('told'); A.you2 = at('you', 3); A.to = at('to', 2);
     A.flat2 = at('Flat', 2); A.means = at('means'); A.push3 = at('push', 3); A.end = V.end - V.lead;
     A.lift = A.needs - .05;                 // the bar comes off the glass toward the viewer
@@ -158,14 +158,14 @@
       [A.pan, .85, 270 + OFFB, 480, 1.0, 'inOut3'] ];
     window.HOLDS = [];
     window.TRANSITIONS = [[A.fly, A.fly + .55, 'morph'], [A.pan, DUR, 'matchMove']];
-    var SCORE = DT.score(A.swap, A.turns); SCORE.bed.gain = .24; KM.publish(SCORE);
+    var SCORE = DT.score(A.swap, A.turns); SCORE.bed.gain = .3; KM.publish(SCORE);
   }
   function cam(t){ var c = [270, 480, 1];
     MOVES.forEach(function(m){ var k = P(t, m[0], m[0] + m[1]), e = m[5] === 'settle' ? E.settle(k, 1.1) : E[m[5]](k); if (k > 0) c = [mix(c[0], m[2], e), mix(c[1], m[3], e), mix(c[2], m[4], e)]; });
     var w = 2 * Math.PI * t / DUR;     // a breathing sway that is the same at 0 and DUR (the loop)
     c[0] += 3 * Math.sin(w * 3); c[1] += 4 * Math.sin(w * 2); c[2] *= 1 + .008 * Math.sin(w * 4);
     return c; }
-  function tug(t){ var j = 0, k = 0; TUG.forEach(function(t0){ var u = P(t, t0, t0 + .4); if (u > 0 && u < 1) { j += Math.sin(u * Math.PI * 6) * (1 - u) * 3.2; k = Math.max(k, Math.sin(Math.PI * P(t, t0, t0 + .16)) * (u < .4 ? 1 : 0)); } }); return { j: j, k: k }; }
+  function tug(t){ var j = 0, k = 0; TUG.forEach(function(t0){ var u = P(t, t0, t0 + .4); if (u > 0 && u < 1) { j += Math.sin(u * Math.PI * 3) * (1 - u) * 2.6; k = Math.max(k, Math.sin(Math.PI * P(t, t0, t0 + .16)) * (u < .4 ? 1 : 0)); } }); return { j: j, k: k }; }
   // a point on the leaf (door-local x, y) after the leaf turns by deg on its hinge (perspective 1400 at the hinge line's middle)
   function onLeaf(x, y, deg){ var a = deg * Math.PI / 180, lx = x - 22, X = lx * Math.cos(a), Z = lx * Math.sin(a), s = 1400 / (1400 + Z), yc = 56 + 492;
     return [22 + X * s, yc + (y - yc) * s, s]; }
