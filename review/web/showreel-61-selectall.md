@@ -6,16 +6,16 @@ Facts (primary sources, read 5 Dec 2026): MDN user-select (mdn/content page sour
 Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 5 Dec, simulated voice):
 1. Topic: PASS: everyone has fought a coupon code that pastes in pieces; not made before (no user-select in captions.json); one fix; rulebook A1-A7
 2. Frame 0: PASS: SUBJECT FILL: 42% at frame 0 (the full-bleed page); HOOK BUG at 0.42 and 1.62 s; frame 0 = the page filling the frame, the code, plate TRY 1, the dot arriving. HOOK: OVER THE SUBJECT: WAIVED by the owner chat for this reel (5 Dec; the plate is anchored to what it names)
-3. Safe zone: PASS: no overlay text under the right-side buttons or in the bottom strip; SAFE ZONE lists the page's own code and field text under the buttons at 4.0 s, in the 2.2x close-up, as the owner chat asked (5 Dec: pan so the selected word sits centre-left; the whole code need not be visible)
+3. Safe zone: PASS: SAFE ZONE: ok (in the 2.2x close-up only the selected word stays lit; the rest of the code dims to 22%)
 4. No overlap: PASS: OVERLAP: none; BAND: SUBJECT IN THE SUBTITLE BAND: WAIVED by the owner chat for this reel (5 Dec; full-bleed page, captions on a dark pill)
 5. Motion: PASS: STATIC STRETCH: none (least change 0.1 at 16 s, median 5.8)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
-7. Voice: PENDING (draft): PREFLIGHT voice fits: 54 words, 5 sentences, ends about 15.9 s of 17.4 s; HOOK PACE 6 words ok; PRONUNCIATION no unchecked words
+7. Voice: PASS: PREFLIGHT voice: 54 words, 5 sentences: fits; Draft run 47574280193 (real Kokoro voice): PACE 54 words in 16.2 s = 3.34 words/s, sentence 1 at 3.80/s, the last six-word line quick (warning); ENDING the last word ends 16.2 s, 1.2 s before the end (17.4 s); voice 0.1-16.2 s = 93% of the runtime; HOOK PACE 6 words; PRONUNCIATION no unchecked words
 8. Sound: PASS: cues on every press, selection, Copy tap, paste, fail, headline swap, typing group, resolve and the loop; bed .5 ducked 4 dB as 59/60
 9. Payoff: PASS: 1 TRY with the whole code selected, $38.40, the copyable line; the last 0.55 s returns to frame 0
 10. Facts: PASS: MDN user-select, browser-compat-data, Unicode UAX #29 in the config sources
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-06, postAt 14:00, concept, cover 2.95 s, experiment web-hold, hidden until CRITIC: READY); 7 keywords, 5 hashtags, three sources
-12. Review file: PENDING (draft, items 7 and 13)
+12. Review file: PASS: items 1-11 PASS, 13 waits for the render
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (declared: 7 camera match moves, the card growing out of and back into the coupon)
 15. Dead runs: PASS: FLOW: dead runs none
@@ -25,4 +25,11 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 
 References used (design/references.md): the 57-inputzoom / 59-label / 60-sharp template (headline per beat, grey number line, step tag, one phone, one dot, the card slide); 57-inputzoom's first 2 s and last 3 s for HOLD.
 
-STORY GATE: GO pending (owner chat, stills gate).
+STORY GATE: GO: owner chat, 2026-12-05 in the direction card.
+
+WAIVED: LOOK BLACKBG BULK DEMO SPREAD EDGES CALM (owner chat 5 Dec: full-bleed light page and the 2.2x close-up)
+Note on the waiver (owner chat 5 Dec, 22:01-22:02 UTC): LOOK, BLACKBG, BULK, DEMO and SPREAD come from the light full-bleed checkout page the owner chat chose (no device frame, cream page to every edge); EDGES (the dimmed code past the right edge, 3.6-5.1 s) and CALM (5.2-5.4% average against 5%) come from the 2.2x close-up it asked for. Guard asked for SPREAD: at the code card beat the card is 89% of the width and sits lower (y 49-70%), so the lower third is not a flat dimmed sheet.
+First draft (run 47574280193, the earlier scene on main): every FAIL was one of the waived checks; WARN N4 (17% of 3 s windows have a 180+ px word at 4-10x: the plate word is 184 px at 3.1x against the 60 px captions), N5 (high ticks 0.00 a second), FLICKER one-frame windows at the tap, chip and camera moves, FOCUS (no coloured demo).
+
+PREMIUM: animation 7.5/10 (builder: 0.9-1.2 s the failed paste flies back into its slot; 3.6-4.2 s the push from the press to 2.2x; 8.4-8.9 s the card grows out of the coupon), cleanliness 7/10 (the light page is calm but plain in its lower part), premium 7/10 (a real checkout, one bold mint accent, the plate rides with the action); the outside reviewer scores it next
+PREFLIGHT-ALL: PASS f786e07a (showreel-61-selectall, 15 s)
