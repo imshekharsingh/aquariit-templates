@@ -27,7 +27,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151616;color:#f2f
 #mac{left:150px;top:410px;width:312px;height:192px;transform:scale(.952);transform-origin:50% 50%}
 #lid{left:13px;top:0;width:286px;height:182px;transform-origin:50% 100%}
 #lidf{left:0;top:0;width:286px;height:182px;border-radius:11px 11px 3px 3px;background:linear-gradient(#34373a,#232527 14%,#1c1e20);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px #3a3d40}
-#lidb{left:0;top:0;width:286px;height:182px;border-radius:11px 11px 3px 3px;background:linear-gradient(#4a4d50,#3a3c3f 40%,#2f3133);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);opacity:0}
+#lidb{left:0;top:0;width:286px;height:182px;border-radius:11px 11px 3px 3px;background:linear-gradient(#36383b,#2b2d30 40%,#232527);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);opacity:0}
 #disp{left:8px;top:8px;width:270px;height:164px;border-radius:5px;overflow:hidden;background:#0c0d0e}
 .wall{position:absolute;left:0;top:0;width:270px;height:164px;background:linear-gradient(160deg,#2e343b,#1d2025 55%,#15171a)}
 .blob{position:absolute;left:0;top:0;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(120,134,150,.34),rgba(120,134,150,0) 68%)}
@@ -94,6 +94,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151616;color:#f2f
 #cur{left:0;top:0;width:22px;height:30px;z-index:8}
 #hov{left:8px;width:220px;height:36px;border-radius:8px;background:rgba(255,255,255,.07)}
 #keys{left:0;top:0;width:540px;height:960px}
+#keys i b{position:absolute;left:15px;top:15px;width:8px;height:8px;border-radius:50%;background:#1c1e20}
 #keys i{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:8px;background:linear-gradient(#f4f4f1,#d4d5d2);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 6px 12px rgba(0,0,0,.55);font:700 20px/34px var(--t);font-style:normal;text-align:center;color:#1c1e20;opacity:0}
 #note{left:150px;top:16px;width:112px;height:30px;border-radius:7px;background:rgba(40,43,47,.92);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.15);font:600 7.5px/1.25 var(--t);color:#e9ebee;padding:6px 7px 0 28px;opacity:0}
 #note b{color:var(--grn)}
@@ -711,7 +712,7 @@ var KM = (function(){
   // the voice, 37 words; facts from Apple's Mac User Guide (macOS 27) "Unlock your Mac and approve requests with Apple Watch", read 5 Dec 2026:
   // System Settings > Touch ID & Password > Apple Watch > the option next to your watch; same Apple Account on both; Wi-Fi and Bluetooth on;
   // a passcode on the watch; "press any key on the keyboard or lift the lid on a laptop. Your Mac automatically unlocks."
-  var TEXT = "Still typing your Mac password? Your Apple Watch can unlock it. Open System Settings, Touch ID and Password, and switch on your watch. Same Apple Account on both, Wi-Fi and Bluetooth on. Then just lift the lid.", DUR = 15.8;
+  var TEXT = "Still typing your Mac password? Your Apple Watch can unlock it. Open System Settings, Touch ID and Password, and switch on your watch. Same Apple Account on both, Wi-Fi and Bluetooth on. Then just lift the lid.", DUR = 15.5;
   var GRN = '#5fe36a', AMB = '#f2a65a', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ return k * k * k; }, TAU = Math.PI * 2;
   var V, PH, A = {}, DOTS = [], WORDS1 = [], WORDS2 = [], LEN = 0, AP = $('ap');
   var SELY = [8, 128], TOG = { x: 403, y: 125 }, ROW = { x: 150, y: 174 }, C0 = { x: 404, y: 236 };   // panel px: the sidebar rows (Wi-Fi, Touch ID & Password), the toggle, where the cursor enters
@@ -726,14 +727,14 @@ var KM = (function(){
     A.s = S; A.end = V.end;
     A.wIn = Math.max(1.1, S[0] + .3); A.arc = A.wIn + .7; A.unl = Math.min(2.95, Math.max(A.arc + .5, at('unlock', 1, 2.9))); A.stk = S[1] + .05;
     A.pIn = S[2] - .2; A.c1 = Math.max(at('Touch', 1, A.pIn + 1.2), A.pIn + 1.1); A.c2 = Math.max(at('switch', 1, A.c1 + 1.2) + .1, A.c1 + 1.0); A.pOut = S[3] - .3;
-    A.same = S[3] + .02; A.cav = Math.max(at('Wi-Fi', 1, A.same + 1.2) - .05, A.same + 1.2); A.bt = Math.max(at('Bluetooth', 1, A.cav + .4) - .05, A.cav + .3); A.lift = S[4] - .02; A.lc0 = S[4] - .05; A.lo = Math.max(at('lift', 1, A.lc0 + .8) - .05, A.lc0 + .6);
-    A.unl2 = A.lo + .55; A.loop = DUR - .6;
+    A.same = S[3] + .02; A.cav = Math.max(at('Wi-Fi', 1, A.same + 1.2) - .05, A.same + 1.2); A.bt = Math.max(at('Bluetooth', 1, A.cav + .4) - .05, A.cav + .3); A.lift = S[4] - .02; A.lc0 = S[4] - .5; A.lo = Math.max(at('lift', 1, A.lc0 + 1) - .1, A.lc0 + .95);
+    A.unl2 = A.lo + .6; A.loop = DUR - .6;
     // dots typed into the password field from frame 0 (3 at frame 0, one more every 0.16-0.30 s) until the watch takes over
     DOTS = [.06, .15, .24, .33, .43]; A.shk = .56; for (var k = 0, tt = .86; tt < A.unl - .45 && k < 11; k++) { DOTS.push(tt); tt += .12 + ((k * 37) % 5) * .02; }
     // the hook builds word by word on the voice: "Typing" at frame 0, then "your Mac password?"; the strike on "Your" (V2); line 2 becomes V2's words
     WORDS1 = [2, 3, 4].map(function(j){ return W[j] ? W[j].s - .06 : 2; }); WORDS2 = [5, 7, 9, 10].map(function(j){ return W[j] ? W[j].s - .06 : 3; });
     LEN = AP.getTotalLength();
-    $('keys').innerHTML = DOTS.map(function(d, j){ return '<i>' + '•'+ '</i>'; }).join('');
+    $('keys').innerHTML = DOTS.map(function(d, j){ return '<i><b></b></i>'; }).join('');
     window.COVER = 0.4;
     // ---- sound: our kit as it is (bed, hits, ticks, swishes); each picture event has its cue on its frame ----
     KM.cue({ t: 0, k: 'hit', g: .32, p: -.3 }); KM.cue({ t: .6, k: 'hit', g: .22, p: -1.6 }); KM.cue({ t: .62, k: 'tick', g: .12, p: 9 });
@@ -750,7 +751,7 @@ var KM = (function(){
     KM.sfx($('pan'), A.pOut, 'exit', { size: 'large', g: .45 });
     KM.cue({ t: A.same + .05, k: 'hit', g: .28, p: -.1 }); KM.cue({ t: A.same + .05, k: 'tick', g: .15, p: 16 });
     KM.cue({ t: A.same + .3, k: 'tick', g: .14, p: 15 }); KM.cue({ t: A.same + .55, k: 'tick', g: .14, p: 17 }); KM.cue({ t: A.same + .75, k: 'swish', d: .35, g: .16, p: 1.2 }); KM.cue({ t: A.same + 1.1, k: 'tick', g: .15, p: 19 }); KM.cue({ t: A.bt, k: 'tick', g: .14, p: 17 }); KM.cue({ t: A.cav, k: 'blip', g: .14, p: 5 }); KM.cue({ t: A.cav + .1, k: 'tick', g: .14, p: 18 });
-    KM.cue({ t: A.lc0 + .4, k: 'snap', g: .28, p: -2 }); KM.cue({ t: A.lift + .05, k: 'hit', g: .3, p: .3 }); KM.cue({ t: A.lift + .05, k: 'tick', g: .15, p: 17 });
+    KM.cue({ t: A.lc0 + .7, k: 'snap', g: .28, p: -2 }); KM.cue({ t: A.lift + .05, k: 'hit', g: .3, p: .3 }); KM.cue({ t: A.lift + .05, k: 'tick', g: .15, p: 17 });
     KM.cue({ t: A.lo, k: 'swish', d: .45, g: .24, p: .6 }); KM.cue({ t: A.unl2, k: 'resolve', g: .34, x: 300, r: .3, notes: [60, 67, 72, 79] }); KM.cue({ t: A.unl2 + .1, k: 'pop', g: .24, p: 5 });
     KM.cue({ t: A.loop, k: 'swish', d: .45, g: .28, p: -.6 }); KM.cue({ t: A.loop + .5, k: 'tick', g: .1, p: 12 });
     KM.mark($('mac'), 'tree', 'the screen and lid move on the typing ticks, the unlock hits and the lid snap'); KM.mark($('arc'), 'tree', 'the arc swish and ticks'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('cav'), 'tree', 'the caveat blip and ticks'); KM.mark($('wl'), 'self', 'with the watch');
@@ -761,9 +762,9 @@ var KM = (function(){
   }
   var lastH = '', lastH2 = '', lastSt = '', lastU = '';
   // the lock screen's share (1 = lock screen, 0 = desktop): unlocks at A.unl, goes back under the closed lid, unlocks again after the lift, returns for the loop
-  function LOCK(t){ var k = 1; k = mix(k, 0, E.inOut3(P(t, A.unl, A.unl + .3))); k = mix(k, 1, P(t, A.lc0 + .35, A.lc0 + .4)); k = mix(k, 0, E.inOut3(P(t, A.unl2, A.unl2 + .3))); k = mix(k, 1, E.inOut3(P(t, A.loop, A.loop + .4))); return k; }
+  function LOCK(t){ var k = 1; k = mix(k, 0, E.inOut3(P(t, A.unl, A.unl + .3))); k = mix(k, 1, E.inOut3(P(t, A.lc0 + .45, A.lc0 + .7))); k = mix(k, 0, E.inOut3(P(t, A.unl2, A.unl2 + .3))); k = mix(k, 1, E.inOut3(P(t, A.loop, A.loop + .4))); return k; }
   // the lid angle (degrees, 0 = open): closes on "Then", lifts on "lift" with a small overshoot
-  function LID(t){ var c = E.inOut3(P(t, A.lc0, A.lc0 + .4)), o = E.settle(P(t, A.lo, A.lo + .5), 1.2); return -84 * c * (1 - o); }
+  function LID(t){ var SN = function(k){ return .5 - .5 * Math.cos(Math.PI * k); }, c = SN(P(t, A.lc0, A.lc0 + .7)), o = SN(P(t, A.lo, A.lo + .7)); return -84 * c * (1 - o); }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, k, u = t / DUR;
     KM.lights(t, null, true);
@@ -777,8 +778,8 @@ var KM = (function(){
     ['bl1', 'bl2'].forEach(function(id, j){ $(id).style.transform = 'translate(' + (60 + 70 * Math.sin(TAU * u + j)).toFixed(2) + 'px,' + (-40 + 30 * Math.cos(TAU * u * 2 + j)).toFixed(2) + 'px)'; });
     // ---- the laptop: lid, lock screen and desktop ----
     var ang = LID(t), closed = cl(-ang / 84);
-    $('lid').style.transform = 'perspective(900px) rotateX(' + ang.toFixed(2) + 'deg)';
-    $('lidb').style.opacity = cl((closed - .55) / .3).toFixed(3); $('disp').style.filter = 'brightness(' + (1 - .85 * cl(closed / .6)).toFixed(3) + ')';
+    $('lid').style.transform = 'scaleY(' + (1 - .93 * cl(-ang / 84, -.05, 1)).toFixed(4) + ')';
+    $('lidb').style.opacity = E.inOut3(cl((closed - .25) / .7)).toFixed(3); $('disp').style.filter = 'brightness(' + (1 - .85 * E.inOut3(cl(closed / .8))).toFixed(3) + ')';
     $('shd').style.opacity = (1 - .25 * closed).toFixed(3);
     var lk = LOCK(t); $('lock').style.opacity = lk.toFixed(3); $('desk').style.opacity = (1 - lk).toFixed(3);
     $('lock').style.transform = 'translateY(' + (-22 * (1 - lk)).toFixed(2) + 'px) scale(' + mix(1.06, 1, lk).toFixed(4) + ')'; $('desk').style.transform = 'scale(' + mix(1, 1.1, lk).toFixed(4) + ')';
@@ -787,13 +788,13 @@ var KM = (function(){
     var nt = EASE(P(t, A.unl2 + .55, A.unl2 + .9)) * (1 - EIN(P(t, A.loop - .3, A.loop))); $('note').style.opacity = nt.toFixed(3); $('note').style.transform = 'translateX(' + (30 * (1 - EASE(P(t, A.unl2 + .55, A.unl2 + .9)))).toFixed(2) + 'px)';
     var nd = 3, base = 3, clr = 1 - cl((t - A.shk - .12) / .15), d0 = 0; DOTS.forEach(function(d, j){ if (j < 5) { if (t >= d && t < A.shk + .27) nd++; } else if (t >= d) nd++; }); if (t >= A.shk + .27) { base = 0; d0 = 5; } if (t > A.unl + .3) { nd = 3; base = 3; }
     var dh = ''; for (i = 0; i < nd; i++) { var dk = i < base ? 1 : cl((t - DOTS[d0 + i - base]) / .15); if (t > A.shk + .1 && t < A.shk + .27) dk *= clr; dh += '<i style="opacity:' + dk.toFixed(2) + ';transform:scale(' + mix(.3, 1, dk).toFixed(2) + ')"></i>'; }
-    [].forEach.call($('keys').children, function(el, j){ var q = P(t, DOTS[j], DOTS[j] + .6), x0 = 186 + ((j * 53) % 9) * 26, r = ((j * 29) % 7 - 3) * 4; el.style.opacity = (q > 0 && q < 1 ? Math.min(1, q * 6) * (1 - q) : 0).toFixed(3); el.style.transform = 'translate(' + (x0 + (j % 2 ? 8 : -8) * q).toFixed(1) + 'px,' + (578 - 110 * E.out3(q)).toFixed(1) + 'px) rotate(' + (r * q).toFixed(1) + 'deg) scale(' + mix(.7, 1, E.out3(Math.min(1, q * 3))).toFixed(3) + ')'; });
+    [].forEach.call($('keys').children, function(el, j){ var q = P(t, DOTS[j], DOTS[j] + .75), x0 = 186 + ((j * 53) % 9) * 26, r = ((j * 29) % 7 - 3) * 4; el.style.opacity = (q > 0 && q < 1 ? Math.min(1, q * 6) * (1 - q) : 0).toFixed(3); el.style.transform = 'translate(' + (x0 + (j % 2 ? 8 : -8) * q).toFixed(1) + 'px,' + (578 - 70 * E.inOut3(q)).toFixed(1) + 'px) rotate(' + (r * q).toFixed(1) + 'deg) scale(' + mix(.7, 1, E.out3(Math.min(1, q * 3))).toFixed(3) + ')'; });
     var shk = P(t, A.shk, A.shk + .4); $('pw').style.transform = 'translateX(' + (shk > 0 && shk < 1 ? 7 * Math.sin(shk * Math.PI * 6) * (1 - shk) : 0).toFixed(2) + 'px)';
     if ($('dots').__h !== dh) { $('dots').innerHTML = dh; $('dots').__h = dh; }
     $('car').style.left = (9 + nd * 7).toFixed(1) + 'px'; $('car').style.opacity = cl(1 - P(t, A.unl - .4, A.unl - .25) + P(t, A.loop, A.loop + .2)).toFixed(3);
     var uk = Math.max(P(t, A.unl - .4, A.unl - .25) * (1 - P(t, A.unl + .3, A.unl + .45)), P(t, A.lo + .2, A.lo + .35) * (1 - P(t, A.unl2 + .3, A.unl2 + .45)));
     var ut = uk > 0 ? 'Unlocking with <b>Apple Watch</b>' : ''; if (ut !== lastU) { $('unl').innerHTML = ut; lastU = ut; } $('unl').style.opacity = uk.toFixed(3);
-    [['win1', 0], ['win2', .12], ['dock', .24]].forEach(function(q){ var b1 = EASE(P(t, A.unl + .15 + q[1], A.unl + .5 + q[1])), b2 = EASE(P(t, A.unl2 + .15 + q[1], A.unl2 + .5 + q[1])), bb = t < A.lc0 ? b1 : b2; $(q[0]).style.opacity = bb.toFixed(3); $(q[0]).style.transform = 'translateY(' + (14 * (1 - bb)).toFixed(2) + 'px) scale(' + mix(.94, 1, bb).toFixed(3) + ')'; });
+    [['win1', 0], ['win2', .12], ['dock', .24]].forEach(function(q){ var b1 = EASE(P(t, A.unl + .15 + q[1], A.unl + .5 + q[1])), b2 = EASE(P(t, A.unl2 + .15 + q[1], A.unl2 + .5 + q[1])), bb = t < A.lc0 + .65 ? b1 : b2; $(q[0]).style.opacity = bb.toFixed(3); $(q[0]).style.transform = 'translateY(' + (14 * (1 - bb)).toFixed(2) + 'px) scale(' + mix(.94, 1, bb).toFixed(3) + ')'; });
     var ck = Math.max(E.settle(P(t, A.unl + .1, A.unl + .45), 1.3) * (1 - P(t, A.unl + 1.3, A.unl + 1.6)), E.settle(P(t, A.unl2 + .1, A.unl2 + .45), 1.3) * (1 - P(t, A.loop - .2, A.loop + .1)));
     $('chk').style.opacity = cl(ck * 1.5).toFixed(3); $('chk').style.transform = 'scale(' + mix(.6, 1, ck).toFixed(3) + ')';
     var cd = Math.max(P(t, A.unl + .2, A.unl + .45) * (1 - P(t, A.unl + 1.3, A.unl + 1.6)), P(t, A.unl2 + .2, A.unl2 + .45)); $('chkp').setAttribute('stroke-dashoffset', (30 * (1 - cd)).toFixed(2));
@@ -824,7 +825,7 @@ var KM = (function(){
     if (hState === 0 && t < A.loop) { hko = 1 - out1; hky = -10 * out1; }
     if (hState === 0 && t >= A.loop) { hko = back; hky = 10 * (1 - back); }
     if (hState === 1) { var s1 = EASE(P(t, A.same, A.same + .35)), s1o = EIN(P(t, A.lift - .3, A.lift - .02)); hko = s1 * (1 - s1o); hky = 14 * (1 - s1) - 10 * s1o; }
-    if (hState === 2) { var s2 = E.settle(P(t, A.lift, A.lift + .45), 1.3), s2o = EIN(P(t, A.loop - .25, A.loop + .05)); hko = cl(P(t, A.lift, A.lift + .2)) * (1 - s2o); hky = 18 * (1 - s2) - 10 * s2o; }
+    if (hState === 2) { var s2 = E.settle(P(t, A.lift, A.lift + .45), 1.3), s2o = EIN(P(t, A.loop - .3, A.loop - .02)); hko = cl(P(t, A.lift, A.lift + .2)) * (1 - s2o); hky = 18 * (1 - s2) - 10 * s2o; }
     $('hk').style.opacity = hko.toFixed(3); $('hk').style.transform = 'translateY(' + hky.toFixed(2) + 'px)';
     if ($('hkc')) $('hkc').style.opacity = t < A.stk || t >= A.loop ? 1 : 0;
     var sk = EASE(P(t, A.stk, A.stk + .3)); $('stk').style.width = (236 * sk).toFixed(1) + 'px'; $('stk').style.opacity = (sk > 0 ? 1 : 0) * (1 - out1) * (t < A.loop ? 1 : 0);
@@ -849,7 +850,7 @@ var KM = (function(){
     $('cav').style.opacity = cv.toFixed(3); $('cav').style.transform = 'translateX(' + (-16 * (1 - EASE(P(t, A.cav, A.cav + .35)))).toFixed(2) + 'px)';
     // ---- the System Settings panel: slides in over the top zone, a cursor clicks the row and the toggle, the step header counts 1/3 -> 3/3, the panel leaves (ease-in) ----
     var pin = EASE(P(t, A.pIn, A.pIn + .45)), pout = EIN(P(t, A.pOut, A.pOut + .35)), pv = pin > 0 && pout < 1;
-    $('pan').style.visibility = pv ? 'visible' : 'hidden'; $('pan').style.transform = 'translateX(' + (520 * (1 - pin) + 540 * pout).toFixed(2) + 'px)';
+    $('pan').style.visibility = pv ? 'visible' : 'hidden'; $('pan').style.transform = 'translateX(' + (140 * (1 - pin) + 40 * pout).toFixed(2) + 'px)'; $('pan').style.opacity = (cl(P(t, A.pIn, A.pIn + .3)) * (1 - cl(P(t, A.pOut + .05, A.pOut + .35)))).toFixed(3);
     var sin = EASE(P(t, A.pIn + .08, A.pIn + .45)), sout = EIN(P(t, A.pOut - .15, A.pOut + .15));
     $('step').style.opacity = (sin * (1 - sout)).toFixed(3); $('step').style.transform = 'translateY(' + (8 * (1 - sin) - 8 * sout).toFixed(2) + 'px)';
     var stn = t < A.c1 ? 1 : t < A.c2 ? 2 : 3, stt = ['Open System Settings', 'Touch ID & Password', 'Switch on your watch'][stn - 1];

@@ -7,9 +7,9 @@ Voice (36 words): "Still typing your Mac password? Your Apple Watch can unlock i
 
 MEASURABLE TARGETS (the draft and the render must meet all; % of the 1080 x 1920 frame, top = 0 %):
 a. Payoff by 3.0 s: the watch is in by 1.6 s, the green link arc draws by 2.4 s, the Mac shows "Unlocking with Apple Watch" and unlocks to the desktop with a green tick by 2.95 s.
-b. Length 15-18 s (scene 15.8 s, re-cut to the real voice after draft 1); voice span (first onset to last word end) 77-85 % of the runtime, ending 1.2-1.5 s before the end.
+b. Length 15-18 s (scene 15.5 s after draft 1, voice placed at 1.3 s); voice span (first onset to last word end) 77-85 % of the runtime, ending 1.2-1.5 s before the end.
 c. Ground: graphite, every ground pixel between #131414 and #252727 (radial light patch #252727 behind the product, #141515 at the edges); frame saturation 15 % or less (mean HSV saturation of the frame).
-d. Product: ONE laptop, base 297 px wide at frame 0 = 55.0 % of the width, 60.0 % at the camera's widest (the one slow push, max +9 % at 7.9 s, back to 1.00 at the end); centre at y 52.7 % (1012 px).
+d. Product: ONE laptop, base 297 px wide at frame 0 = 55.0 % of the width, 60.0 % at the camera's widest (the one slow push, max +9 % at 7.75 s, back to 1.00 at the end); centre at y 52.7 % (1012 px).
 e. Zones: top 0-45 % hook or UI panel (hook y 13-29 %, panel y 16.5-41.9 %, step header y 12.3-15.4 %); product 45-62 %; caption line top at 64.8 % (y 1244), 64 px words (32 css), one line of at most 22 characters, left-aligned at x 5.6 % (60 px: the nearest to ref 29's 4 % that the SAFE ZONE gate allows), current word lifted 4 px (8 px at 1080) in link green; nothing in the lower 25 % (y > 1440).
 f. One set, 0 cuts (FLOW: cuts 0); 2.5+ things moving at once on average, still share 0.05 or less, no picture gap over 1.2 s (FLOW dead runs none, continuity 55 %+).
 g. Hook: "Typing" 96 css = 192 px at 1080 (box 180 px or more), top-left at frame 0; struck through by a white bar drawn in 0.3 s on the voice's "Your" (V2, about 2.6 s), the word dims to 38 %.
