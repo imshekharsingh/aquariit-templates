@@ -20,7 +20,7 @@
 .door{position:absolute;top:0;width:540px;height:1040px}
 .door .fr{position:absolute;left:6px;top:38px;width:528px;height:1004px;border-radius:3px;background:linear-gradient(90deg,#0d0f11,#262a2e 50%,#0d0f11);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 60px rgba(0,0,0,.55)}
 .door .in{position:absolute;left:22px;top:56px;width:496px;height:984px;overflow:hidden;background:linear-gradient(180deg,#2b1a10 0%,#4a2c17 45%,#6e4322 70%,#3a2414 100%)}
-.door .in .bk{position:absolute;inset:0;filter:blur(6px)}
+.door .in .bk{position:absolute;inset:0;filter:blur(2.4px)}
 .door .in i{position:absolute;display:block}
 .door .lf{position:absolute;left:22px;top:56px;width:496px;height:984px;transform-origin:0 50%}
 .door .gl{position:absolute;left:14px;top:14px;width:468px;height:832px;overflow:hidden;background:linear-gradient(180deg,rgba(28,52,48,.26),rgba(18,34,32,.36))}
@@ -31,14 +31,14 @@
 .door .kick::after{content:'';position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 1px,transparent 1px 3px)}
 .door .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 .door .qq{position:absolute;left:0;top:0}
-.door .q1{position:absolute;left:26px;top:74px;font:700 54px/1 'Space Grotesk',var(--f);letter-spacing:-.02em;color:#f7f5f0;text-shadow:0 2px 10px rgba(0,0,0,.45);white-space:nowrap}
-.door .q2{position:absolute;left:20px;top:134px;font:400 150px/1 'Anton',var(--f);letter-spacing:.01em;color:#ff5a45;text-shadow:0 4px 18px rgba(0,0,0,.5);white-space:nowrap}
-.door .ans{position:absolute;left:26px;top:304px;font:700 40px/1.06 'Space Grotesk',var(--f);letter-spacing:-.02em;color:#f7f5f0;text-shadow:0 2px 10px rgba(0,0,0,.5);white-space:nowrap}
+.door .q1{position:relative;left:26px;top:82px;font:700 54px/1 'Space Grotesk',var(--f);letter-spacing:-.02em;color:#f7f5f0;text-shadow:0 2px 10px rgba(0,0,0,.45);white-space:nowrap}
+.door .q2{position:relative;left:20px;top:88px;display:inline-block;font:400 140px/1 'Anton',var(--f);letter-spacing:.01em;color:#ff5a45;text-shadow:0 4px 18px rgba(0,0,0,.5);white-space:nowrap}
+.door .ans{position:relative;left:26px;top:104px;font:700 40px/1.06 'Space Grotesk',var(--f);letter-spacing:-.02em;color:#f7f5f0;text-shadow:0 2px 10px rgba(0,0,0,.5);white-space:nowrap}
 .door .ans span{display:inline-block;margin-right:.22em}
-.door .stk{position:absolute;left:232px;top:330px;font:400 66px/1 'Anton',var(--f);letter-spacing:.07em;color:#f7f5f0;text-shadow:0 1px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.3);transform-origin:50% 0;white-space:nowrap}
-.door .plt{position:absolute;left:346px;top:404px;width:64px;height:214px;border-radius:7px;background:linear-gradient(90deg,#5d6267 0%,#9aa1a7 16%,#eef1f3 38%,#c2c8cc 56%,#80878c 80%,#4c5156 100%);box-shadow:6px 10px 14px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.35)}
-.door .plt::after{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.32;background:repeating-linear-gradient(180deg,rgba(255,255,255,.45) 0 1px,transparent 1px 3px)}
-.door .plt b{position:absolute;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#6d747a 70%)}
+.door .stk{position:absolute;left:196px;top:336px;font:400 66px/1 'Anton',var(--f);letter-spacing:.07em;color:#f7f5f0;text-shadow:0 1px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.3);transform-origin:50% 0;white-space:nowrap}
+.door .plt{position:absolute;left:333px;top:444px;width:90px;height:150px;border-radius:5px;background:linear-gradient(125deg,#5d461c 0%,#a88436 18%,#f3d996 38%,#d3ad5c 55%,#9a7631 78%,#6c5221 100%);box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,236,190,.45),inset 0 -2px 0 rgba(0,0,0,.25)}
+.door .plt::after{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.32;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 1px,transparent 1px 3px)}
+.door .plt b{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d8,#7a5c22 70%)}
 .door .pglow{position:absolute;border-radius:12px;pointer-events:none;opacity:0}
 .door .ring{position:absolute;border-radius:14px;border:4px solid #5ee0a0;pointer-events:none;opacity:0}
 .door .hw{position:absolute;left:0;top:0;width:540px;height:1040px;transform-origin:0 0;pointer-events:none}
@@ -56,12 +56,12 @@
 .door .apill{background:#5ee0a0;opacity:0;z-index:6;transform-origin:0 50%}
 .door .tag{position:absolute;width:56px;height:56px;border-radius:50%;font:700 22px/56px 'Space Grotesk',var(--f);text-align:center;opacity:0;z-index:6;white-space:nowrap}
 .door .t1{left:290px;top:580px;background:#ff5a45;color:#0b0d0e;box-shadow:0 6px 16px rgba(0,0,0,.45)}
-.door .t2{left:188px;top:404px;background:#f7f5f0;color:#0b0d0e;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.door .t2{left:150px;top:404px;background:#f7f5f0;color:#0b0d0e;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 .door .path{position:absolute;left:0;top:0;width:540px;height:1040px;overflow:visible;z-index:5}
 .door .spill{position:absolute;left:22px;top:880px;width:496px;height:160px;opacity:0;pointer-events:none;background:radial-gradient(60% 100% at 30% 0%,rgba(255,196,120,.55),transparent 75%)}
 /*css:end*/
 /*board:begin*/
-<div id="doorbox" data-subject style="position:absolute;left:6px;top:38px;width:528px;height:740px"></div>
+<div id="doorbox" data-subject style="position:absolute;left:6px;top:38px;width:528px;height:640px"></div>
 <div id="doorA" class="door" style="left:0"></div>
 <div id="doorB" class="door" style="left:560px"></div>
 /*board:end*/
@@ -73,28 +73,42 @@
   var TEXT = "Why did you pull? The sign says push. But the handle says pull. Your hand reads its shape before you read the sign. A push door needs nothing to grab. Swap the bar for a flat plate. Turns out, the handle told you to pull. Flat means push.";
   var DUR = 18.3, V, PH, A = {}, MOVES = [], TUG = [0, .62, 1.24];
   // ---- the door, built twice: door A plays the story, door B (the next shop along) holds frame 0 for the loop ----
-  function cafe(){ var h = '<div class="bk">';
-    h += '<i style="left:0;top:0;width:496px;height:330px;background:linear-gradient(180deg,#1e130b,#3d2513)"></i>';
-    h += '<i style="left:40px;top:250px;width:420px;height:10px;background:#2a180c"></i><i style="left:40px;top:350px;width:420px;height:10px;background:#2a180c"></i>';
-    [[60, 205, 32, 45, '#c98d4a'], [104, 216, 26, 34, '#e3c08a'], [320, 200, 36, 50, '#8c5a30'], [262, 306, 44, 44, '#d9a35e'], [372, 300, 28, 50, '#f0d9a8'], [150, 310, 30, 40, '#b77a45']].forEach(function(b){ h += '<i style="left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px;border-radius:6px;background:' + b[4] + '"></i>'; });
-    h += '<i style="left:0;top:600px;width:496px;height:384px;background:linear-gradient(180deg,#5b371c,#2e1c0f)"></i><i style="left:0;top:578px;width:496px;height:30px;background:linear-gradient(180deg,#a8774a,#6d4526)"></i>';
-    h += '<i class="pd" style="left:80px;top:40px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff1c9,#ffbe66 40%,rgba(255,170,80,0) 70%)"></i>';
-    h += '<i class="pd" style="left:300px;top:70px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#fff1c9,#ffbe66 40%,rgba(255,170,80,0) 70%)"></i>';
-    h += '<i style="left:190px;top:440px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.6),rgba(255,170,80,0) 70%)"></i>';
+  // the cafe behind the glass: a dark room with lit points and crisp-ish shapes (shelves of jars, a chalk menu, a counter with slats, stools,
+  // a tiled floor) under a light depth-of-field blur, so the frame has detail and contrast where the camera goes close
+  function cafe(){ var h = '<div class="bk">', R = 7, rnd = function(){ R = (R * 9301 + 49297) % 233280; return R / 233280; };
+    var I = function(x, y, w, hh, st, cls){ h += '<i' + (cls ? ' class="' + cls + '"' : '') + ' style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + hh + 'px;' + st + '"></i>'; };
+    I(0, 0, 496, 984, 'background:linear-gradient(180deg,#120b06 0%,#1d120a 40%,#24160c 60%,#0e0905 100%)');
+    I(0, 0, 496, 560, 'background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 62px)');
+    [[70, 0, 120], [250, 0, 96], [420, 0, 130]].forEach(function(l){ I(l[0], 0, 2, l[2], 'background:#3a2a1c'); I(l[0] - 22, l[2], 46, 22, 'border-radius:23px 23px 4px 4px;background:linear-gradient(180deg,#3b2c1e,#16100a)');
+      I(l[0] - 60, l[2] - 30, 122, 122, 'border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95) 0,#ffc46e 14%,rgba(255,170,80,.35) 36%,rgba(255,170,80,0) 70%)', 'pd'); });
+    I(300, 150, 150, 92, 'border-radius:4px;background:#141a17;box-shadow:0 0 0 4px #5b3b22');
+    [0, 1, 2, 3].forEach(function(k){ I(316, 166 + k * 18, 70 + (k % 2) * 40, 4, 'background:rgba(240,236,220,.75)'); I(424, 166 + k * 18, 14, 4, 'background:rgba(240,236,220,.75)'); });
+    [270, 360, 450].forEach(function(y, r){ I(0, y, 496, 9, 'background:linear-gradient(180deg,#a8774a,#4a2c16);box-shadow:0 6px 10px rgba(0,0,0,.6)');
+      for (var x = 14; x < 470; ) { var w = 14 + rnd() * 22, hh = 26 + rnd() * 40; if (r === 0 && x > 280 && x < 460) { x += 30; continue; }
+        var c = ['#c98d4a', '#e3c08a', '#8c5a30', '#d9a35e', '#f0d9a8', '#6b6a4a', '#7a5060', '#e8e2cf'][Math.floor(rnd() * 8)];
+        I(Math.round(x), Math.round(y - hh), Math.round(w), Math.round(hh), 'border-radius:' + (rnd() > .5 ? '5px 5px 2px 2px' : '2px') + ';background:linear-gradient(90deg,rgba(0,0,0,.35),' + c + ' 35%,' + c + ' 60%,rgba(0,0,0,.4))');
+        x += w + 4 + rnd() * 10; } });
+    I(0, 590, 496, 26, 'background:linear-gradient(180deg,#c48a52,#6d4526);box-shadow:0 10px 18px rgba(0,0,0,.6)');
+    I(0, 616, 496, 230, 'background:repeating-linear-gradient(90deg,#3a2414 0 20px,#24160c 20px 23px)');
+    I(40, 520, 60, 70, 'border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#5e6467,#d7dcde 40%,#7c8285)');
+    I(150, 548, 34, 42, 'border-radius:4px;background:#e8e2cf'); I(200, 556, 30, 34, 'border-radius:4px;background:#7a5060');
+    [90, 250, 400].forEach(function(x){ I(x - 34, 760, 68, 12, 'border-radius:6px;background:#5a3a20'); I(x - 4, 772, 8, 110, 'background:#2b1b0e'); I(x - 26, 870, 52, 6, 'background:#2b1b0e'); });
+    I(0, 846, 496, 138, 'background:repeating-conic-gradient(#2a1d13 0 25%,#170f09 0 50%) 0 0/48px 48px');
+    I(150, 420, 200, 200, 'border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.22),rgba(255,170,80,0) 70%)');
     return h + '</div>'; }
   function build(id){ var d = $(id);
     d.innerHTML = '<div class="fr"></div><div class="in">' + cafe() + '</div><div class="spill"></div>' +
       '<div class="lf"><div class="gl"><div class="rf1"></div><div class="rf2"></div>' +
-        '<div class="qq"><div class="q1">Why did you</div><div class="q2">pull?</div></div>' +
-        '<div class="ans"><span>The</span><span style="color:' + RED + '">handle</span><br><span>told</span><span>you</span><span>to.</span></div>' +
-        '<div class="stk">PUSH</div></div><div class="st"></div><div class="kick"></div>' +
-        '<div class="pglow"></div><div class="ring"></div><div class="plt"><b style="top:12px"></b><b style="bottom:12px"></b></div><div class="shade"></div></div>' +
+        '<div class="qq" data-ui><div class="q1">Why did you</div><div class="q2">pull?</div>' +
+        '<div class="ans"><span>The</span><span style="color:' + RED + '">handle</span><br><span>told</span><span>you</span><span>to.</span></div></div>' +
+        '<div class="stk" data-ui>PUSH</div></div><div class="st"></div><div class="kick"></div>' +
+        '<div class="pglow"></div><div class="ring"></div><div class="plt"><b style="left:8px;top:8px"></b><b style="right:8px;top:8px"></b><b style="left:8px;bottom:8px"></b><b style="right:8px;bottom:8px"></b></div><div class="shade"></div></div>' +
       '<div class="bef"></div>' +
       '<div class="hw"><div class="bglow"></div><div class="bsh"></div><div class="so" style="top:470px"></div><div class="so" style="top:660px"></div><div class="bar"></div>' +
-        '<div class="pq">PULL?</div><svg class="arr" viewBox="0 0 540 1040"></svg><svg class="rat" viewBox="0 0 540 1040"></svg></div>' +
+        '<div class="pq" data-ui>PULL?</div><svg class="arr" viewBox="0 0 540 1040"></svg><svg class="rat" viewBox="0 0 540 1040"></svg></div>' +
       '<svg class="path" viewBox="0 0 540 1040"></svg>' +
-      '<div class="tag t1">1st</div><div class="tag t2">2nd</div>' +
-      '<div class="pill bpill">BEFORE</div><div class="pill apill">AFTER</div>';
+      '<div class="tag t1" data-ui>1st</div><div class="tag t2" data-ui>2nd</div>' +
+      '<div class="pill bpill" data-ui>BEFORE</div><div class="pill apill" data-ui>AFTER</div>';
     var q = function(s){ return d.querySelector(s); };
     return { d: d, qq: q('.qq'), lf: q('.lf'), sh: q('.shade'), sp: q('.spill'), inn: q('.in'), q2: q('.q2'), ans: d.querySelectorAll('.ans span'), stk: q('.stk'), plt: q('.plt'), pg: q('.pglow'), ring: q('.ring'),
       hw: q('.hw'), bg: q('.bglow'), so: d.querySelectorAll('.so'), pq: q('.pq'), arr: q('.arr'), rat: q('.rat'), bef: q('.bef'), path: q('.path'), t1: q('.t1'), t2: q('.t2'),
@@ -114,7 +128,7 @@
     A.fly = A.nothing + .05;                // ... and shrinks into the BEFORE card (0.55 s)
     A.drop = A.swap + .05;                  // the plate falls from above into the bar's spot
     A.land = A.plate - .02;
-    A.peel = A.land + .42;                  // the sticker is not needed any more: it peels and falls
+    A.peel = A.land + .15;                  // the sticker is not needed any more: it peels and falls
     A.press = A.flat2 - .05; A.open = A.means - .02;
     A.pan = DUR - .85;                      // the last move: to the next shop door, which is frame 0
     window.COVER = 0;
@@ -133,7 +147,7 @@
     // the camera follows the glow: in on the red bar, up to the sign, out with the bar to the BEFORE card, up for the falling plate and down
     // with it, out for the answer, in a little as the door swings, then right to the next door (frame 0). Each move starts where the last ended.
     MOVES = [
-      [A.handle - .25, .5, 322, 532, 1.4, 'settle'],
+      [A.handle - .3, .6, 322, 532, 1.4, 'inOut3'],
       [A.read - .15, .45, 322, 500, 1.4, 'inOut3'],
       [A.fly - .05, .6, 272, 482, 1.02, 'inOut3'],
       [A.drop - .05, .4, 300, 490, 1.1, 'inOut3'],
@@ -158,37 +172,46 @@
   function draw(D, t, live){
     var g = tug(t), ref = live ? 1 : 0;
     // the leaf: shakes on each tug (pulled toward you, stopped by the latch), swings wide on the plate
-    var op = live ? E.out3(P(t, A.open, A.open + .6)) : 0, deg = 54 * op;
+    var op = live ? E.out3(P(t, A.open, A.open + .6)) : 0, deg = 46 * op;
     D.lf.style.transform = 'translateX(' + g.j.toFixed(2) + 'px) perspective(1400px) rotateY(' + deg.toFixed(2) + 'deg) scale(' + (1 + .006 * g.k).toFixed(4) + ')';
     D.sh.style.opacity = (.3 * op).toFixed(3); D.sp.style.opacity = op.toFixed(3);
     D.inn.style.filter = 'brightness(' + (1 + .4 * op).toFixed(3) + ')';
     for (var i = 0; i < D.pd.length; i++) D.pd[i].style.opacity = (.85 + .15 * Math.sin(2 * Math.PI * t / DUR * 6 + i * 1.7)).toFixed(3);
-    var zq = live ? P(cam(t)[2], 1.03, 1.09) : 0; D.qq.style.opacity = (1 - zq).toFixed(3); D.qq.style.transform = 'translateY(' + (-40 * zq).toFixed(1) + 'px)';
+    // hidden while the camera is close (the frame edge would cut it)
+    var zq = live ? Math.max(P(t, A.handle - .3, A.handle + .1) * (1 - P(t, A.fly, A.fly + .45)), P(t, A.drop - .05, A.drop + .3) * (1 - P(t, A.turns - .15, A.turns + .3))) : 0;
+    D.qq.style.opacity = ((live ? 1 : P(t, -.3, 0)) * (1 - zq)).toFixed(3); D.qq.style.transform = 'translateY(' + (-40 * zq).toFixed(1) + 'px)';
     // the question: "pull?" flares on each tug; struck through and answered on the glass later
     D.q2.style.transform = 'scale(' + (1 + .03 * g.k).toFixed(4) + ')';
     var an = live ? [A.handle2 - .05, A.handle2 + .1, A.told, A.you2, A.to] : [99, 99, 99, 99, 99];
     for (var s = 0; s < D.ans.length; s++) { var u = E.out3(P(t, an[s] - .05, an[s] + .25)); D.ans[s].style.opacity = u.toFixed(3); D.ans[s].style.transform = 'translateY(' + ((1 - u) * 26).toFixed(1) + 'px)'; }
     // the PUSH sticker: pulses on "push", dims once it is read second, peels off and falls once the plate is there
-    var pk = live ? P(t, A.peel, A.peel + .75) : 0, pulse = live ? 1 + .08 * Math.sin(Math.PI * P(t, A.push1 - .05, A.push1 + .3)) : 1;
+    var pk = live ? P(t, A.peel, A.peel + .6) : 0, pulse = live ? 1 + .08 * Math.sin(Math.PI * P(t, A.push1 - .05, A.push1 + .3)) : 1;
     var dim = live ? 1 - .45 * P(t, A.sign + .2, A.sign + .5) * (1 - P(t, A.swap - .2, A.swap)) : 1;
-    D.stk.style.opacity = (dim * (1 - P(pk, .6, 1))).toFixed(3);
-    D.stk.style.transform = 'translate(' + (30 * pk).toFixed(1) + 'px,' + (520 * pk * pk).toFixed(1) + 'px) rotate(' + (24 * E.out3(pk)).toFixed(2) + 'deg) scale(' + pulse.toFixed(3) + ')';
+    var nx = live ? 1 : P(t, -.3, 0);   // door B (t < 0): its words fade in over the last 0.3 s of the pan
+    D.stk.style.opacity = (nx * dim * (1 - P(pk, .35, .75))).toFixed(3);
+    D.stk.style.transform = 'translate(' + (-50 * pk).toFixed(1) + 'px,' + (260 * pk * pk).toFixed(1) + 'px) rotate(' + (24 * E.out3(pk)).toFixed(2) + 'deg) scale(' + pulse.toFixed(3) + ')';
     // the hardware group: bar, stand-offs, glow, PULL?, arrow. It shakes with the leaf, lifts toward you, then flies into the BEFORE card
     var lift = live ? E.out3(P(t, A.lift, A.lift + .3)) : 0, fl = live ? E.inOut3(P(t, A.fly, A.fly + .55)) : 0;
     var BX = 96, BY = 470, BW = 150, BH = 170, sc = mix(1, .42, fl), ls = 1 + .1 * lift * (1 - fl);
     var ox = 170, oy = 440;   // the group's box top-left (PULL? to the bar)
-    var tx = mix(g.j, BX + 12 - ox * .42, fl), ty = mix(0, BY + 14 - oy * .42, fl);
+    var shx = live ? -80 * E.inOut3(P(t, A.open - .1, A.open + .5)) : 0;   // the card steps left as the door swings, so the plate stays in view
+    var tx = mix(g.j, BX + 12 - ox * .42, fl) + shx, ty = mix(0, BY + 14 - oy * .42, fl);
     D.hw.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ') ' + (ls !== 1 ? 'translate(400px,575px) scale(' + ls.toFixed(4) + ') translate(-400px,-575px)' : '');
     for (var q = 0; q < D.so.length; q++) D.so[q].style.opacity = (1 - lift * .6).toFixed(3);
     var gl = live ? (.75 + .25 * Math.sin(2 * Math.PI * t / (DUR / 15))) * (1 + .3 * P(t, A.handle - .1, A.handle + .2)) : .75 + .25 * Math.sin(2 * Math.PI * t / (DUR / 15));
     D.bg.style.boxShadow = '0 0 0 3px ' + RED + ',0 0 ' + (24 + 16 * gl).toFixed(0) + 'px ' + (6 + 6 * gl).toFixed(0) + 'px rgba(255,90,69,' + cl(.55 * gl).toFixed(3) + ')';
     D.bg.style.opacity = cl(gl).toFixed(3);
     var pg = live ? E.back(P(t, A.pull1 - .08, A.pull1 + .3), 1.4) : 0;
-    D.pq.style.transform = 'scale(' + (1 + .18 * Math.sin(Math.PI * P(t, A.pull1 - .08, A.pull1 + .4)) * (live ? 1 : 0)).toFixed(4) + ')';
+    var pin = live ? E.out3(P(t, A.handle - .25, A.handle + .15)) : 0; D.pq.style.opacity = pin.toFixed(3);
+    D.pq.style.transform = 'translateX(' + ((1 - pin) * 30).toFixed(1) + 'px) scale(' + (.7 + .3 * pin) + ') scale(' + (1 + .18 * Math.sin(Math.PI * P(t, A.pull1 - .08, A.pull1 + .4)) * (live ? 1 : 0)).toFixed(4) + ')';
     // the arrow toward you: a red curve off the bar, its head swelling out of the glass on each tug and in a slow beat between
-    var ab = .5 + .5 * Math.sin(2 * Math.PI * t / (DUR / 15) - 1.2), ak = Math.max(g.k, ab * .6), r = 1 + .22 * ak;
-    D.arr.innerHTML = '<g transform="translate(384 610) scale(' + r.toFixed(3) + ') translate(-384 -610)" fill="' + RED + '"><path d="M386 604 Q356 640 318 650 L322 676 Q366 660 394 614 Z"/>' +
-      '<path d="M330 628 L270 668 L338 700 Z" stroke="' + RED + '" stroke-width="8" stroke-linejoin="round"/></g>';
+    // the arrow toward you: a red arrow curving out of the bar and down at the viewer; it swells and its shadow drops away (it leaves the glass),
+    // and a ghost copy keeps flying out past it (bigger, fading), so it reads as coming at you, not as "left"
+    var cyc = (((t / (DUR / 15)) % 1) + 1) % 1, ak = Math.max(g.k, .5 + .5 * Math.sin(2 * Math.PI * t / (DUR / 15) - 1.2)), r = 1 + .16 * ak;
+    var AR = function(sc, op, sh){ return '<g transform="translate(386 606) scale(' + sc.toFixed(3) + ') translate(-386 -606)" opacity="' + op.toFixed(3) + '">' +
+      (sh ? '<g transform="translate(' + (6 + 10 * ak).toFixed(1) + ' ' + (8 + 12 * ak).toFixed(1) + ')" fill="rgba(0,0,0,.35)"><path d="M384 604 C380 636 362 660 334 680 L348 698 C378 674 396 646 397 612 Z"/><path d="M326 662 L300 716 L360 708 Z"/></g>' : '') +
+      '<g fill="' + RED + '"><path d="M384 604 C380 636 362 660 334 680 L348 698 C378 674 396 646 397 612 Z"/><path d="M326 662 L300 716 L360 708 Z" stroke="' + RED + '" stroke-width="8" stroke-linejoin="round"/></g></g>'; };
+    D.arr.innerHTML = AR(1.05 + .6 * cyc, .5 * (1 - cyc) * (cyc > .02 ? 1 : 0), false) + AR(r, 1, true);
     D.arr.style.opacity = live ? (1 - P(t, A.your - .2, A.your + .1)).toFixed(3) : 1;
     var h = ''; TUG.forEach(function(t0){ var u = P(t, t0 + .02, t0 + .45); if (u <= 0 || u >= 1) return; var o = Math.sin(Math.PI * u);
       [0, 1, 2].forEach(function(jx){ var rr = 22 + jx * 14 + 10 * u, x = 428 + 8 * E.out3(u), y = 540;
@@ -196,30 +219,32 @@
     D.rat.innerHTML = h;
     // BEFORE card: grows around the shrinking bar (a morph from the group's box to the card)
     var bb = [mix(ox - 6, BX, fl), mix(oy - 6, BY, fl), mix(260, BW, fl), mix(280, BH, fl)];
-    D.bef.style.left = bb[0].toFixed(1) + 'px'; D.bef.style.top = bb[1].toFixed(1) + 'px'; D.bef.style.width = bb[2].toFixed(1) + 'px'; D.bef.style.height = bb[3].toFixed(1) + 'px';
+    D.bef.style.left = (bb[0] + shx).toFixed(1) + 'px'; D.bef.style.top = bb[1].toFixed(1) + 'px'; D.bef.style.width = bb[2].toFixed(1) + 'px'; D.bef.style.height = bb[3].toFixed(1) + 'px';
     D.bef.style.opacity = P(fl, .15, .7).toFixed(3);
     var bp = live ? E.out3(P(t, A.fly + .4, A.fly + .75)) : 0;
-    D.bp.style.left = (BX + 18) + 'px'; D.bp.style.top = (BY + BH - 20 + 12 * (1 - bp)).toFixed(1) + 'px'; D.bp.style.opacity = bp.toFixed(3);
+    D.bp.style.left = (BX + 18 + shx).toFixed(1) + 'px'; D.bp.style.top = (BY + BH - 20 + 12 * (1 - bp)).toFixed(1) + 'px'; D.bp.style.opacity = bp.toFixed(3);
     // reading order: 1 SHAPE at the bar on "shape", a dotted line climbs to the sticker, 2 SIGN on "sign"
     var k1 = live ? E.out3(P(t, A.shape - .1, A.shape + .2)) * (1 - P(t, A.lift - .2, A.lift)) : 0, k2 = live ? E.out3(P(t, A.sign - .1, A.sign + .2)) * (1 - P(t, A.lift - .2, A.lift)) : 0;
     D.t1.style.opacity = k1.toFixed(3); D.t1.style.transform = 'scale(' + (.7 + .3 * k1).toFixed(3) + ')';
     D.t2.style.opacity = k2.toFixed(3); D.t2.style.transform = 'scale(' + (.7 + .3 * k2).toFixed(3) + ')';
     var pl = live ? P(t, A.read - .15, A.sign) * (1 - P(t, A.lift - .2, A.lift)) : 0;
-    D.path.innerHTML = pl > 0 ? '<path d="M300 604 C200 610 160 520 214 462" stroke="#f7f5f0" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none" pathLength="1" style="stroke-dasharray:' + (pl * 1).toFixed(3) + ' 1"/>' : '';
-    if (pl > 0) D.path.innerHTML = '<path d="M300 604 C200 610 160 520 214 462" stroke="#f7f5f0" stroke-width="4" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="' + (100 * pl).toFixed(1) + ' 200" opacity="' + (1 - P(t, A.lift - .2, A.lift)).toFixed(3) + '"/>';
+    D.path.innerHTML = pl > 0 ? '<path d="M346 596 C384 560 384 500 344 488 C300 478 240 474 206 450" stroke="#f7f5f0" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none" pathLength="1" style="stroke-dasharray:' + (pl * 1).toFixed(3) + ' 1"/>' : '';
+    if (pl > 0) D.path.innerHTML = '<path d="M346 596 C384 560 384 500 344 488 C300 478 240 474 206 450" stroke="#f7f5f0" stroke-width="4" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="' + (100 * pl).toFixed(1) + ' 200" opacity="' + (1 - P(t, A.lift - .2, A.lift)).toFixed(3) + '"/>';
     // the plate: drops from above into the bar's spot, settles, glows green; pulses on "Flat" and the door swings open
     var dk = live ? P(t, A.drop, A.land) : 0, dy = live ? mix(-560, 0, dk * dk) : -560;
     var settle = live ? -10 * Math.sin(Math.PI * P(t, A.land, A.land + .22)) * (1 - P(t, A.land, A.land + .22)) : 0;
-    D.plt.style.transform = 'translateY(' + (dy - settle).toFixed(1) + 'px)'; D.plt.style.opacity = dk > 0 ? 1 : 0;
+    // edge-on while it falls (a thin brass line: it is flat), it turns face-on over the last quarter of the fall and lands flush on the glass
+    var ang = live ? 84 * (1 - E.inOut3(P(dk, .72, 1))) : 84;
+    D.plt.style.transform = 'translateY(' + (dy - settle).toFixed(1) + 'px) perspective(520px) rotateX(' + ang.toFixed(2) + 'deg)'; D.plt.style.opacity = dk > 0 ? 1 : 0;
     var gk = live ? E.out3(P(t, A.land, A.land + .3)) : 0, gp = live ? 1 + .6 * Math.sin(Math.PI * P(t, A.press, A.press + .5)) : 1;
-    D.pg.style.left = '340px'; D.pg.style.top = '398px'; D.pg.style.width = '76px'; D.pg.style.height = '226px';
+    D.pg.style.left = '327px'; D.pg.style.top = '438px'; D.pg.style.width = '102px'; D.pg.style.height = '162px'; D.pg.style.borderRadius = '9px';
     D.pg.style.boxShadow = '0 0 0 3px ' + GRN + ',0 0 ' + (26 * gp).toFixed(0) + 'px ' + (7 * gp).toFixed(0) + 'px rgba(94,224,160,.6)'; D.pg.style.opacity = gk.toFixed(3);
-    var rk = live ? P(t, A.press, A.press + .55) : 0; D.ring.style.left = (340 - 30 * rk).toFixed(1) + 'px'; D.ring.style.top = (398 - 30 * rk).toFixed(1) + 'px';
-    D.ring.style.width = (76 + 60 * rk).toFixed(1) + 'px'; D.ring.style.height = (226 + 60 * rk).toFixed(1) + 'px'; D.ring.style.opacity = (rk > 0 && rk < 1 ? 1 - rk : 0).toFixed(3);
+    var rk = live ? P(t, A.press, A.press + .55) : 0; D.ring.style.left = (327 - 30 * rk).toFixed(1) + 'px'; D.ring.style.top = (438 - 30 * rk).toFixed(1) + 'px';
+    D.ring.style.width = (102 + 60 * rk).toFixed(1) + 'px'; D.ring.style.height = (162 + 60 * rk).toFixed(1) + 'px'; D.ring.style.opacity = (rk > 0 && rk < 1 ? 1 - rk : 0).toFixed(3);
     // AFTER rides beside the plate as the door swings (placed on the turned leaf's projection)
-    var ak2 = live ? E.out3(P(t, A.push3 - .1, A.push3 + .25)) : 0, pp = onLeaf(22 + 346 + 74, 56 + 404 + 214 + 14, deg);
-    D.ap.style.left = pp[0].toFixed(1) + 'px'; D.ap.style.top = pp[1].toFixed(1) + 'px'; D.ap.style.opacity = ak2.toFixed(3);
-    D.ap.style.transform = 'translateY(' + ((1 - ak2) * 14).toFixed(1) + 'px) scale(' + pp[2].toFixed(3) + ')';
+    var ak2 = live ? E.out3(P(t, A.push3 - .1, A.push3 + .25)) : 0, pp = onLeaf(22 + 333 + 90 + 14, 56 + 444 + 75, deg);   // right of the plate, its middle
+    D.ap.style.left = (pp[0] + 16).toFixed(1) + 'px'; D.ap.style.top = (pp[1] - 20).toFixed(1) + 'px'; D.ap.style.opacity = ak2.toFixed(3);
+    D.ap.style.transform = 'translateX(' + ((1 - ak2) * -14).toFixed(1) + 'px)';   // the same size as BEFORE
     // with the plate in place the leaf's latch side is plain: AFTER sits outside the right button column (x < 480 on screen is checked on the sheet)
   }
   function seek(t){
