@@ -48,4 +48,4 @@ The same FLICKER 13.83 s (4.8): the cause was the Face ID scan line, which reset
 
 ## Builder, draft 5 (run 47551456002, 5 Dec): DRAFT: FAIL dd807c46
 FLICKER 13.83 s down to 4.4 (limit 4.0), the only fail; ENDING 1.4 s, N7 0.43 s, N14 +3 ms PASS. Not reproducible locally on the real sentence starts (the draft MP4 is only in the artifact, whose blob host is blocked). Change for draft 6: the phone's "Face ID required" text leaves over 0.42 s (was 0.28 s, about 12 px a frame at 30 fps) and "Then wait 1 hour" enters 0.2 s later, so the two small lines never cross at speed.
-PREFLIGHT-ALL: PASS b090bc9d (showreel-tech-stolen-device, 14 s)
+PREFLIGHT-ALL: PASS b090bc9d (showreel-tech-stolen-device, 18 s)
