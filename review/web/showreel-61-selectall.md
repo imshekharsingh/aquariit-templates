@@ -34,7 +34,6 @@ First draft (run 47574280193, the earlier scene on main): every FAIL was one of 
 DRAFT: Draft run 47575050405 on main: DRAFT: PASS f786e07a (17.4 s, PACE 3.34 words/s, ENDING 1.2 s, -14.0 LUFS, N7 0.40 s, N14 +3 ms); the waived checks print WARN; WARN N4 (17% of windows, the plate word 184 px at 3.1x), N5 (0.00 high ticks a second), FLICKER one-frame windows at the taps, chip flights and camera moves (judge on the 60 fps render), FOCUS.
 
 PREMIUM: animation 7.5/10 (builder: 0.9-1.2 s the failed paste flies back into its slot; 3.6-4.2 s the push from the press to 2.2x; 8.4-8.9 s the card grows out of the coupon), cleanliness 7/10 (the light page is calm but plain in its lower part), premium 7/10 (a real checkout, one bold mint accent, the plate rides with the action); the outside reviewer scores it next
-PREFLIGHT-ALL: PASS f786e07a (showreel-61-selectall, 15 s)
 
 ## Reviewer pass 1 (independent session, 6 Dec 2026 04:00 IST) on render 1 (Showreel run 47575756143, 17.4 s, 1080x1920 60 fps)
 Method: `node scripts/reel-fetch.mjs showreel-61-selectall`; frames every 0.25 s at 270x480; 60 fps strips 3.95-4.65 s (code band, full res) and 4.36-4.48 s; 30 fps strips 8.15-8.80 s (card grow) and 10.55-11.05 s (card shrink); frame difference every 0.1 s over the top 75 % of the frame; first vs last frame; ebur128. Waivers respected (LOOK BLACKBG BULK DEMO SPREAD EDGES CALM; HOLD answer at about 11.4 s).
@@ -66,3 +65,11 @@ EXACT FIX (v1 -> render 2):
 3. 3.95-4.60 s: offset the dot and its press ring so their top edge sits at the word's lower edge (dot centre about 0.9 em below the baseline of "20"); "20" fully readable on every frame from 4.0 s. Same rule for the presses at 0.12, 1.32, 2.52 and 11.8 s.
 4. Ledger W27-11 (slowed key moment): the payoff grab at about 11.8 s runs at 0.5x for 0.8 s with a mono tag "SLOW · 0.5x" in the plate's step row (36 px+), taken out of the 12.5-13.4 s hold so DUR stays 17.4 s.
 Then Draft, render 2, Output QA, re-judge (render 2 needs no extra yes; a render 3 does).
+
+## Builder, render 2 fixes (reviewer v1 EXACT FIX 1-4)
+1. Card morph: the window bar and the code are drawn on every frame (scaled with the card); the fill turns cream -> #18-1b-21 in the first 0.14 s on the reel's curve and back in the last 0.14 s; on the shrink the code stays at 60% and fades in the last 0.08 s, then the card fades off over 0.12 s so the coupon's own code is under it (no empty slab, no pop).
+2. Plates: never two at once: the old plate moves up and fades in 0.10 s, the new one rises in from 0.14 s (0.22 s, the reel's curve) at its own place; the ALL -> 1 TRY hand-over now happens before the camera returns home, so the plate never sits on the card.
+3. The dot centre sits 0.9 em under the baseline (page y 187), the ring's top at the word's lower edge; the Copy bubble sits under it; "20" readable at 4.0-4.6 s and at every press.
+4. Slowed key moment: the payoff grab runs at 0.5x for 0.8 s from about 11.3 s with "04 / 04 · SLOW · 0.5x" in the plate's step row (18 css = 36 px at 1080); the payoff hold gives the 0.4 s back (DUR 17.4 s); sound cues and declared moves map to the reel's clock.
+Local: SAFE ZONE ok, OVERLAP none, STATIC STRETCH none, FLOW cuts 0, PREFLIGHT-ALL PASS.
+PREFLIGHT-ALL: PASS f05212a2 (showreel-61-selectall, 14 s)
