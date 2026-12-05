@@ -36,4 +36,10 @@ PREMIUM: animation 8/10 (builder: 0-3.5 s typing, takeover and the shield; 5-8.5
 
 ## Builder, draft 1 (run 47528177901, 5 Dec): DRAFT: FAIL 9ad63890
 Only FLICKER 8.40 s (5.6): on the real voice "switch" came later than on the simulated one, so the toggle's knob flew while the panel slid out. Fixed: the panel leaves 0.35 s after the knob lifts off, "Away" and the HOME pin wait for the panel; the flying knob is a soft blue glow (a 26 px white dot strobed at 30 fps whatever its blur or streak), 1.0 s flight; DUR 18.0 -> 17.6 (last word 16.2 s). Local probe on the real sentence times (0.9, 3.1, 5.6, 8.3, 11.0, 13.7 s), 30 and 60 fps: none. PACE, ENDING (1.8 s), LOUD -14.0, POP, DEAD, VARIETY, EDGES pass; N7 0.43 s PASS, N14 +4 ms PASS; WARN N5 0.06, N4 17 %.
-PREFLIGHT-ALL: PASS 5c489874 (showreel-tech-stolen-device, 14 s)
+
+## Builder, draft 2 (run 47529477443, 5 Dec): DRAFT: FAIL 5c489874
+Only FLICKER: one-frame jump 4.17 s (10.8) on "Device" in line 2: the word's 2 px overshoot settled in whole-pixel steps, and a 1 px snap of sharp 64 px text reads as a jump. Fixed: sub-pixel positions everywhere, no overshoot on rising words. ENDING 1.4 s, N7 0.40 s, N14 +3 ms PASS; WARN N5 0.06, N4 17 %. Local probe (real sentence times, 30 and 60 fps; simulated voice, 30 fps): none.
+
+## Builder, draft 3 (run 47532492479, 5 Dec): DRAFT: FAIL d1b17758
+Only FLICKER 13.83 s (4.8) at the hour morph: the face glyph's scale ran on the settle curve, whose overshoot pushed the scale below 0 (a one-frame mirror flip) on the real word times. Fixed: sine curves for the glyph and hand. The 4.17 s jump is gone; ENDING 1.4 s, N14 +30 ms PASS; WARN N7 0.47 s, N5 0.06, N4 17 %. Local probe on two shifted sets of real sentence times: none.
+PREFLIGHT-ALL: PASS a4e13ddd (showreel-tech-stolen-device, 13 s)
