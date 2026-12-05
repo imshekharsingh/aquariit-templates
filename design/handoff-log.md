@@ -2164,3 +2164,14 @@ Format (at most 6 lines):
 - Done: C-TOP-6 keyword 3.6x+ against the 62 px caption, read on frames (4.5x cannot be reached under C4's 240 px cap; lab ratio reported only); C-TOP-7 hook band y 15-32 %; C-TT-10 breaths 0.4-0.6 s (Draft PACE floor). refs-report-c3 target 4 points at the ledger.
 - Left: the builder applies the reviewer's 10 exact fixes, draft, render 2; the reviewer re-judges (no 3rd-render yes needed this time, client 5 Dec).
 - 2026-12-05 (builder, budget stop at $23.94): reviewer fixes 1-10 applied on claude/c3-stretched-photo-fixes (breaths 0.3 s, DUR 19.0); fix 5 measures 12.3 % (reviewer's method; tighter crops 12.6-12.9 %, not 18 %); PREFLIGHT-ALL FAIL FILL 75 % (0-1 s after deleting the .ds line). Next: restore FILL, preflight, push, Draft, render 2.
+## 2026-12-05 · claude/tech-stolen-device-d5 · Tech showreel-tech-stolen-device: draft 4 fix (scan line, 13.83 s)
+- Draft 4 (run 47533015807): FLICKER 13.83 s again; the real cause was the Face ID scan line resetting to the top on the hour while still fading. Fixed. Local probe at the real sentence times (30 and 60 fps): none.
+- Lesson: anything fading out keeps moving on its own path to the end; never reset a position on the frame a fade starts or ends.
+- Cost: about $20 so far (estimate; session record not readable from here).
+- 2026-12-05 (builder, resumed): FILL restored with a dotted rule where the description line was (no words); pushed for the draft.
+## 2026-12-05 · claude/tech-stolen-device-d6 · Tech showreel-tech-stolen-device: draft 5 fix, paused at the cap
+- Draft 5 (run 47551456002): only FLICKER 13.83 s at 4.4 (limit 4.0). Change: the phone's Face ID text leaves over 0.42 s and the hour text enters 0.2 s later. PREFLIGHT-ALL PASS b090bc9d. Draft 6 dispatched on this branch.
+- Paused at about $22 (builder cap; estimate, the session record is not readable from here). Left: draft 6 result; if PASS, its draft.md into review/tech/ (the artifact's blob host is blocked here, so the orchestrator decides how), then ONE Showreel render, Output QA.
+## 2026-12-05 · claude/tech-stolen-device-draft6 · Tech showreel-tech-stolen-device: draft 6 PASS (orchestrator took over at the builder's cap)
+- Done: Draft run 47552089968 (d6 fix, #2270): DRAFT: PASS b090bc9d, 17.6 s, FLICKER none (13.83 s cleared by the slower Face ID text exit); WARN N5 0.06 high ticks/s, N4 17 % of windows (188 px 2.9-3.0x). draft.md written from the run log (artifact host blocked); PREFLIGHT-ALL PASS b090bc9d re-written to match.
+- Left: ONE Showreel render on main, Output QA, independent reviewer on every tech ledger row.

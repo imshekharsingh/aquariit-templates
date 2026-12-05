@@ -42,4 +42,10 @@ Only FLICKER: one-frame jump 4.17 s (10.8) on "Device" in line 2: the word's 2 p
 
 ## Builder, draft 3 (run 47532492479, 5 Dec): DRAFT: FAIL d1b17758
 Only FLICKER 13.83 s (4.8) at the hour morph: the face glyph's scale ran on the settle curve, whose overshoot pushed the scale below 0 (a one-frame mirror flip) on the real word times. Fixed: sine curves for the glyph and hand. The 4.17 s jump is gone; ENDING 1.4 s, N14 +30 ms PASS; WARN N7 0.47 s, N5 0.06, N4 17 %. Local probe on two shifted sets of real sentence times: none.
-PREFLIGHT-ALL: PASS a4e13ddd (showreel-tech-stolen-device, 13 s)
+
+## Builder, draft 4 (run 47533015807, 5 Dec): DRAFT: FAIL a4e13ddd
+The same FLICKER 13.83 s (4.8): the cause was the Face ID scan line, which reset its position to the top on the hour while still fading out (a one-frame jump). Fixed: the scan line keeps its path while it fades. Everything else as draft 3.
+
+## Builder, draft 5 (run 47551456002, 5 Dec): DRAFT: FAIL dd807c46
+FLICKER 13.83 s down to 4.4 (limit 4.0), the only fail; ENDING 1.4 s, N7 0.43 s, N14 +3 ms PASS. Not reproducible locally on the real sentence starts (the draft MP4 is only in the artifact, whose blob host is blocked). Change for draft 6: the phone's "Face ID required" text leaves over 0.42 s (was 0.28 s, about 12 px a frame at 30 fps) and "Then wait 1 hour" enters 0.2 s later, so the two small lines never cross at speed.
+PREFLIGHT-ALL: PASS b090bc9d (showreel-tech-stolen-device, 18 s)
