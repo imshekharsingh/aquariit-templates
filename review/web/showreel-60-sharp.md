@@ -52,3 +52,6 @@ EXACT FIX: (one more render, render 2 of this reel; no owner yes needed)
 3. Re-judge on the new MP4: only target c (caption band, frames at 0.85-1.0, 3.0-3.3, 5.4-5.7, 7.5-7.8, 10.4-10.7 s); everything else is unchanged.
 CRITIC: NOT READY: the captions stutter at every phrase start (the first word blurs out and back for 3 frames, e.g. 0.93 s, 3.22 s, 7.72 s), and four phrases show up 47-90 ms after the word is heard (3.17, 5.55, 7.67, 10.57 s). Detail: target c fails; a, b, d-h pass; flicker windows 2.95, 7.32 and 9.87-10.07 s are clean. EXACT FIX above (sharp.html line 748 and the page's phrase start times), one re-render, then re-judge the caption band only.
 PREFLIGHT-ALL: PASS 74e0a71d (showreel-60-sharp, 10 s)
+
+## Builder, render 2 (5 Dec 2026, reviewer EXACT FIX)
+Showreel run 47487778511 (main 0b0ca43, DRAFT and PREFLIGHT-ALL PASS 74e0a71d): OUTPUT QA PASS, -14.0 LUFS, true peak -2.7 dBTP, N7 0.32 s, N14 +0 ms. Caption band, all 792 frames: the first word is above 215 brightness in every caption frame (no blur stutter). Phrase appears vs the reviewer heard onset: Why -22 ms, This -18, so -27, Add -28, Follow -53 (the /f/ starts 10.44 s, the vowel 10.52 s, the caption 10.467 s); split starts words.json start + 0.01-0.02 s. Reviewer re-judges target c.
