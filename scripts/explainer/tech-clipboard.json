@@ -2,7 +2,7 @@
  "name": "showreel-tech-clipboard",
  "seek": "scripts/explainer/tech-clipboard.html",
  "style": "Tech look v2 (design/rules-tech.md L2 + T3b, learned from app ref 29, patterns only), base showreel-tech-watch-unlock: one graphite set (#131414-#252727) with a soft cool light patch, ONE matte laptop lit from above (57.8% of the width, centre y 52.7%) with an iPhone beside it, three fixed zones (hook or UI panel top 0-45%, product 45-62%, phrase caption 64-72% from x 5.6%, nothing in the lower 25%), 0 cuts; every scene change is a move: the settings panel slides in from the right with a small overshoot and out ease-in, pages slide inside it, the clicked row morphs into the next header, the toggle morphs into the tick, hook words, chips and keycaps drop in and pull away, the link arc draws iPhone to Mac and the frame follows it. Accents: link green #5fe36a, caveat amber #f2a65a.",
- "dur": 18.4,
+ "dur": 18.7,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,
