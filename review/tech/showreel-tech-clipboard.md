@@ -55,3 +55,4 @@ PREMIUM: animation 8/10 (builder: every scene change a move, the copy-arc-paste 
 4. The loop stays lit and moves: the Mac no longer sleeps (frame 0 shows the lit wallpaper; the Dock auto-hides in the close-up, the Notes window sits just above the frame); the phone's lines slide up out, then the mail sheet slides in from below (never overlapping); the hook drops back.
 Plus the 2.58 s hand-over: the card melts earlier and the words cross-fade into the Notes line over 0.12 s. Local 30 fps probe: FLICKER none; PREFLIGHT-ALL PASS 1e200908; FLOW cuts 0, continuity 57 %, OVERLAP none.
 PREFLIGHT-ALL: PASS 1e200908 (showreel-tech-clipboard, 16 s)
+## Builder, draft for render 2 (run 47584186281, 6 Dec): DRAFT: PASS 1e200908 (18.7 s, real voice, FLICKER none); WARN N14 hits +6.8 dB (rule 6.5), N5, N4 43 %, LICENCE. Next: render 2.
