@@ -69,8 +69,13 @@ Channel briefs: web design/rules-web.md, tech design/rules-tech.md ("Channel bri
 - Always on GitHub (Actions, "Showreel" workflow, config = the json). Never render whole videos in the session.
 - The MP4, cover and contact sheet go to the PRIVATE Cloudflare R2 bucket "aquarii-reels" (owner, 3 Nov 2026: the repo is public, so nothing
   goes to the GitHub releases, which stay empty; scripts/r2.sh, Worker binding REELS, only the signed-in app serves it). The Showreels page
-  lists them; the public "Showreel ready" issue only names the reel (no links, no post text: the app has it). The contact sheet is also the
-  run's "review" artifact for 2 days (scripts/reel-status.mjs reads it).
+  lists them. The contact sheet is also the run's "review" artifact for 2 days (scripts/reel-status.mjs reads it).
+- Versions and status (owner, 4 Dec 2026): every full render of a name is the next version (c/versions/<name>.json in R2, scripts/showreel/versions.mjs;
+  older MP4s stay playable at v/ver/<name>-v<N>.mp4 for 15 days). The app shows "v3 · 5 Dec, 06:40 IST", plays the newest and lists older ones
+  as replaced. Each reel has ONE status with its next action (src/journey.js reelState): Checks failed — being fixed (top 3 reasons), Checks
+  running, Waiting for review, Ready to post at 14:00 IST, Held — not posting (not clear by 21:00 IST), Posted. The public issue is
+  "Showreel rendered: <name> vN (checks pending)", retitled "(checks passed)" or "(checks failed)" when Output QA and the owner checks finish;
+  name and status only, never "ready". The reviewer writes `CRITIC: READY (vN)` (design/critic.md).
 - Cover (owner, 23 Nov 2026: an automatic cover caught "7 GB" mid-count): give each reel a designed cover in its captions.json entry, `"cover": {"t": seconds, "lines": ["one or two lines"], "accent": 1}`; pick a frame where the hook number or word is complete, never mid-count. The render builds it (scripts/cover.mjs; no "cover" = the old automatic frame); for a reel already in the app: Actions -> R2 -> cover (dst = the reel's name).
 - Sound: reels carry their own sound (owner, 23 Oct: audio supports the hook): effects, bed and hook voice made in code from the scene's
   window.CUES (scripts/showreel/sound.py, on GitHub); the owner may add an Instagram track under it.
