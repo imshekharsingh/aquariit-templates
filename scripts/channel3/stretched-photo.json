@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/stretched-photo.html",
  "engine": "design",
  "dt": 2,
- "dur": 17.4,
+ "dur": 19.0,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -11,17 +11,17 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "This cat photo got stretched. The poster's box was wide. So the photo was pulled sideways. Now Miso looks twice as wide. Turns out, photos should be cropped. Fill the box, then trim the edges. You never stretch a photo. Same box, and Miso looks like Miso.",
+  "text": "This lost cat photo got stretched. But the poster's box was wide. So the whole photo was pulled sideways. Now poor Miso looks twice as wide. Turns out, photos should be cropped. Fill the box, then trim the edges. You should never stretch a photo. Same box, and Miso looks like Miso.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
    0.3,
    0.3,
    0.3,
-   0.4,
    0.3,
    0.3,
-   0.35
+   0.3,
+   0.3
   ]
  },
  "experiment": {
@@ -59,7 +59,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 17.4,
+    "to": 19.0,
     "sides": [
      "left",
      "right",
@@ -70,16 +70,36 @@
    }
   ],
   "subject": [
-   40,
+   42,
    312,
-   480,
+   466,
    704
   ],
   "textclear_ok": [
    [
-    0,
-    17.4,
-    "the tear-off tabs' vertical MISO · ANA text sits inside its own dashed tab by design (the poster's texture)"
+    1.0,
+    2.4,
+    "the pencil peek (the AFTER promised by 3 s) crosses the poster's title and name by design"
+   ],
+   [
+    2.0,
+    9.0,
+    "the mono measure marks are written on the photo (with a paper halo) by design"
+   ],
+   [
+    8.4,
+    11.0,
+    "the pencil fix wipe crosses the poster by design (rules-c3 C3)"
+   ],
+   [
+    10.2,
+    13.6,
+    "the ghost of the cropped-off spill shows over the poster's own title on \"Fill\" and goes on \"trim\" by design"
+   ],
+   [
+    13.0,
+    19.0,
+    "the pencil line parked at x 50 % for the proof, its CROPPED / STRETCHED marks and the loop wipe cross the poster by design"
    ]
   ]
  },
