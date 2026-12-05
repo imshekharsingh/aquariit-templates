@@ -52,10 +52,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #pri i{font-style:normal;color:#85878d;margin-right:8px}
 #tag{left:34px;top:290px;font:500 14px/1 var(--m);letter-spacing:.1em;color:#9a9ca2;white-space:nowrap}
 #tag b{font-weight:500;color:var(--acc)}
-#fadeb{left:0;top:662px;width:540px;height:86px;background:linear-gradient(rgba(8,9,11,0),var(--ink) 60%);z-index:7}
+#fadeb{left:0;top:662px;width:540px;height:100px;background:linear-gradient(rgba(8,9,11,0),var(--ink) 60%);z-index:7}
 #cap{left:32px;top:720px;width:448px;min-height:33px;font:600 30px/1.1 var(--f);letter-spacing:-.025em;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
-#card{left:276px;top:395px;width:240px;height:274px;border-radius:22px;background:linear-gradient(#1f232a,#12151a);overflow:hidden;opacity:0;z-index:7;transform-origin:50% 50%}
+#card{left:276px;top:403px;width:240px;height:274px;border-radius:22px;background:linear-gradient(#1f232a,#12151a);overflow:hidden;opacity:0;z-index:7;transform-origin:50% 50%}
 #cbar{position:absolute;left:0;top:0;width:100%;height:34px;background:rgba(255,255,255,.035);box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
 #cbar span{position:absolute;top:13px;width:8px;height:8px;border-radius:50%;background:#3b414c}#cbar b{position:absolute;left:70px;top:10px;font:500 12px/1 var(--m);letter-spacing:.08em;color:#7b8190}
 #cd{position:absolute;left:16px;top:58px;font:500 17px/1.95 var(--m);letter-spacing:-.05em;white-space:pre;color:var(--paper)}
@@ -690,7 +690,7 @@ var KM = (function(){
     var c = CAM.apply($('world'), t, null), i;
     var k0 = E.inOut3(P(t, .9, 1.3)), k1 = E.inOut3(P(t, A.pay, A.pay + .4)), k2 = E.inOut3(P(t, A.loop, A.loop + .4)), rx = 6 * (1 - k0), ry = -5 * (1 - k0);
     rx = mix(rx, 2, k1); ry = mix(ry, 4, k1); rx = mix(rx, 6, k2); ry = mix(ry, -5, k2);
-    $('tilt').style.transform = 'translate(' + (-126 * SHIFT(t)).toFixed(2) + 'px,6px) scale(' + mix(1.05, .645, SHIFT(t)).toFixed(4) + ') perspective(1600px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    $('tilt').style.transform = 'translate(' + (-126 * SHIFT(t)).toFixed(2) + 'px,14px) scale(' + mix(1.05, .645, SHIFT(t)).toFixed(4) + ') perspective(1600px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
     KM.lights(t, c);
     // ---- the page: a macro on the lens in the cause beat (the pixel grid), a second gentle one on the sharp logo in the payoff ----
     var mk = E.inOut3(P(t, A.mac, A.mac + .38)) * (1 - E.inOut3(P(t, A.macEnd - .38, A.macEnd))), mk2 = E.inOut3(P(t, A.mac2, A.mac2 + .38)) * (1 - E.inOut3(P(t, A.mac2end, A.mac2end + .38))), mm = Math.max(mk, mk2);
