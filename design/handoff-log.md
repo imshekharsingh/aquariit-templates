@@ -2164,3 +2164,7 @@ Format (at most 6 lines):
 - Done: C-TOP-6 keyword 3.6x+ against the 62 px caption, read on frames (4.5x cannot be reached under C4's 240 px cap; lab ratio reported only); C-TOP-7 hook band y 15-32 %; C-TT-10 breaths 0.4-0.6 s (Draft PACE floor). refs-report-c3 target 4 points at the ledger.
 - Left: the builder applies the reviewer's 10 exact fixes, draft, render 2; the reviewer re-judges (no 3rd-render yes needed this time, client 5 Dec).
 - 2026-12-05 (builder, budget stop at $23.94): reviewer fixes 1-10 applied on claude/c3-stretched-photo-fixes (breaths 0.3 s, DUR 19.0); fix 5 measures 12.3 % (reviewer's method; tighter crops 12.6-12.9 %, not 18 %); PREFLIGHT-ALL FAIL FILL 75 % (0-1 s after deleting the .ds line). Next: restore FILL, preflight, push, Draft, render 2.
+## 2026-12-05 · claude/tech-stolen-device-d5 · Tech showreel-tech-stolen-device: draft 4 fix (scan line, 13.83 s)
+- Draft 4 (run 47533015807): FLICKER 13.83 s again; the real cause was the Face ID scan line resetting to the top on the hour while still fading. Fixed. Local probe at the real sentence times (30 and 60 fps): none.
+- Lesson: anything fading out keeps moving on its own path to the end; never reset a position on the frame a fade starts or ends.
+- Cost: about $20 so far (estimate; session record not readable from here).
