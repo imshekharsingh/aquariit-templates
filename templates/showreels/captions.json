@@ -4124,5 +4124,50 @@
    "source": "plan",
    "wordsPerS": 2.7
   }
+ },
+ "showreel-tech-watch-unlock": {
+  "channel": "tech",
+  "postOn": "2026-12-05",
+  "postAt": "20:30",
+  "format": "quickmyth",
+  "device": "laptop",
+  "aiLabel": false,
+  "concept": "Tech look v2 (rules-tech L2, first reel in it; patterns learned from app ref 29): one graphite set, one matte laptop lit from above with its lock screen, the password being typed (keycaps rise, a wrong-password shake) under a giant \"Typing\" that is struck through on the voice; an Apple Watch slides in, a green link arc draws watch to Mac and the Mac unlocks by 3 s; a drawn System Settings panel slides over the top zone, a cursor clicks Touch ID & Password and switches on the watch (1/3 -> 3/3); two account chips link (same Apple Account), an amber caveat line (Wi-Fi + Bluetooth on, passcode on the watch); the lid closes and lifts and the Mac unlocks itself; loops to frame 0. About 16 s, 0 cuts. Source: Apple Mac User Guide (macOS 27), read 5 Dec 2026.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "E33 (rule A8) with the Tech look v2 (L2, T1-T5): graphite set, one lit product, three fixed zones, 0 cuts, a drawn settings panel with a cursor and toggle, the hook word struck through on the voice; first-second checklist A7",
+   "vs": "median"
+  },
+  "caption": "Still typing your Mac password? ⌚ Your Apple Watch can unlock it for you.\n\nTurn it on once: on your Mac, open System Settings › Touch ID & Password, go to Apple Watch and switch on the option next to your watch.\n\nThen wear your watch and lift the lid (or press any key): your Mac unlocks by itself. The same switch lets you approve requests, like viewing a password, with a double-click of the watch's side button.\n\nThe catch: both need the same Apple Account, your Mac needs Wi-Fi, Bluetooth and two-factor authentication on, and your watch needs a passcode.\n\nSource: Apple, Mac User Guide (macOS 27), \"Unlock your Mac and approve requests with Apple Watch\", read 5 Dec 2026. The Mac, watch and settings panel are drawn by us as an example.\n\nDo you still type yours? 👇 Send this to the friend who types their password ten times a day.",
+  "keywords": [
+   "unlock mac with apple watch",
+   "apple watch unlock mac",
+   "mac tips",
+   "macbook tips",
+   "apple watch tips",
+   "auto unlock mac",
+   "mac settings"
+  ],
+  "hashtags": [
+   "#mac",
+   "#applewatch",
+   "#macbook",
+   "#techtips",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 15.8,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "laptop lock screen and a watch",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "refs": [
+   "R-ref 5 Dec 2026: ref 29 (Tech look v2)"
+  ]
  }
 }
