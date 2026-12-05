@@ -4393,5 +4393,59 @@
    "source": "plan",
    "wordsPerS": 3.1
   }
+ },
+ "showreel-tech-clipboard": {
+  "channel": "tech",
+  "postOn": "2026-12-06",
+  "postAt": "14:00",
+  "format": "showdown",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "One continuous shot through one desk, framed on app ref 29 (patterns only): the Mac's display is the stage edge to edge across the top, the iPhone and keyboard under it. Frame 0 is the iPhone close-up with a mail to yourself under \"Emailing / yourself, still?\"; the copied line lifts off the iPhone, rides the green link arc and the camera follows it up into the Mac, where Command-V lands it in Notes by 2.4 s; the camera pushes into the screen while System Settings grows out of its Dock icon (General, AirDrop & Continuity, the Handoff toggle turns into a tick); Settings shrinks back and the camera pulls out to the desk; \"Same\" Apple Account chips drop in with the Wi-Fi + Bluetooth caveat; a second copy-paste lands under a green \"⌘V\"; loops to frame 0. About 18.4 s, 0 cuts. Source: Apple Mac User Guide (macOS 27), read 6 Dec 2026.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "T3b moves instead of cross-fades (slide in/out with overshoot, drop/pull, morph row->header and toggle->tick, arc draw with the frame following) on the watch-unlock base; hero laptop bigger (about 67 % wide) with a floor reflection; labels 36 px+",
+   "vs": "showreel-tech-watch-unlock"
+  },
+  "caption": "Still emailing yourself from your phone? 📱➡️💻 Just copy on your iPhone and paste on your Mac.\n\nTurn it on once: on your Mac, open System Settings › General › AirDrop & Continuity and turn on \"Allow Handoff between this Mac and your iCloud devices\". On your iPhone: Settings › General › AirPlay & Continuity › Handoff.\n\nThen copy on one device and paste on the other (Command-V on the Mac). It works for text and images; what you copy stays on the clipboard only for a short time.\n\nThe catch: the same Apple Account on both, Wi-Fi and Bluetooth on, and the devices within about 10 metres (30 feet).\n\nSource: Apple, Mac User Guide (macOS 27), \"Copy and paste between your Mac and other Apple devices\" and \"Hand off tasks between Apple devices\", read 6 Dec 2026. The Mac, iPhone and settings panel are drawn by us as an example.\n\nStill emailing yourself? 👇 Send this to the friend who does.",
+  "keywords": [
+   "universal clipboard",
+   "copy iphone paste mac",
+   "mac tips",
+   "iphone tips",
+   "handoff mac",
+   "copy paste between devices",
+   "apple continuity"
+  ],
+  "hashtags": [
+   "#mac",
+   "#iphone",
+   "#macbook",
+   "#techtips",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 18.4,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "laptop with Notes and an iPhone",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "Still emailing",
+    "yourself?"
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "R-ref 5 Dec 2026: ref 29 (Tech look v2, movement)"
+  ],
+  "hidden": true
  }
 }
