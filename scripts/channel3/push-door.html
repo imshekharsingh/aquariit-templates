@@ -1058,7 +1058,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.land = A.plate - .02;
     A.peel = A.land + .15;                  // the sticker is not needed any more: it peels and falls
     A.press = A.flat2 - .05; A.open = A.means - .02;
-    A.pan = DUR - .85;                      // the last move: to the next shop door, which is frame 0
+    A.pan = DUR - .85;                         // the last move: to the next shop door, which is frame 0
     window.COVER = 0;
     var S = DT.S, c = function(o){ KM.cue(o); };
     S.sting(0);
@@ -1071,7 +1071,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     c({ t: A.peel, k: 'rustle', d: .35, g: .12, x: 330 });
     S.rise(A.turns - .4, .4); S.land(A.handle2, 120, 3);
     S.click(A.press, 380); c({ t: A.open, k: 'swish', d: .6, g: .18, x: 300, r: .4 }); S.reveal(A.push3 + .05); S.done(A.push3 + .1, 420, 5);
-    c({ t: A.pan, k: 'swish', d: .6, g: .14, x: 400, r: .5 });
+    c({ t: A.pan, k: 'swish', d: .45, g: .14, x: 400, r: .5 });
     // the camera follows the glow: in on the red bar, up to the sign, out with the bar to the BEFORE card, up for the falling plate and down
     // with it, out for the answer, in a little as the door swings, then right to the next door (frame 0). Each move starts where the last ended.
     MOVES = [
@@ -1083,9 +1083,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.turns - .15, .55, 272, 482, 1.0, 'inOut3'],
       [A.open - .05, .6, 250, 500, 1.08, 'inOut3'],
       [A.open + .7, A.pan - A.open - .7, 250, 490, 1.13, 'linear'],
-      [A.pan, .85, 270 + OFFB, 480, 1.0, 'inOut3'] ];
+      [A.pan, .5, 270 + OFFB, 480, 1.0, 'inOut3'] ];   // a 0.5 s move; the next door (= frame 0) holds for the last 0.35 s
     window.HOLDS = [];
-    window.TRANSITIONS = [[A.fly, A.fly + .55, 'morph'], [A.pan, DUR, 'matchMove']];
+    window.TRANSITIONS = [[A.fly, A.fly + .55, 'morph'], [A.pan, A.pan + .5, 'matchMove']];
     var SCORE = DT.score(A.swap, A.turns); SCORE.bed.gain = .3; KM.publish(SCORE);
   }
   function cam(t){ var c = [270, 480, 1];
@@ -1105,9 +1105,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     D.sh.style.opacity = (.3 * op).toFixed(3); D.sp.style.opacity = op.toFixed(3);
     D.inn.style.filter = 'brightness(' + (1 + .4 * op).toFixed(3) + ')';
     for (var i = 0; i < D.pd.length; i++) D.pd[i].style.opacity = (.85 + .15 * Math.sin(2 * Math.PI * t / DUR * 6 + i * 1.7)).toFixed(3);
-    // hidden while the camera is close (the frame edge would cut it)
-    var zq = live ? Math.max(P(t, A.handle - .3, A.handle + .1) * (1 - P(t, A.fly, A.fly + .45)), P(t, A.drop - .05, A.drop + .3) * (1 - P(t, A.turns - .15, A.turns + .3))) : 0;
-    D.qq.style.opacity = ((live ? 1 : P(t, -.3, 0)) * (1 - zq)).toFixed(3); D.qq.style.transform = 'translateY(' + (-40 * zq).toFixed(1) + 'px)';
+    // the question rides: no fades; it slides off the top while the camera is close (data-ui lets the door's own words leave the frame edge)
+    var zq = live ? E.inOut3(P(t, A.handle - .3, A.handle + .2)) * (1 - E.inOut3(P(t, A.turns - .2, A.turns + .3))) : 0;
+    D.qq.style.opacity = 1; D.qq.style.transform = 'translateY(' + (-320 * zq).toFixed(1) + 'px)';   // while the camera is close the question slides up off the glass, and back down on the pull-backs
     // the question: "pull?" flares on each tug; struck through and answered on the glass later
     D.q2.style.transform = 'scale(' + (1 + .03 * g.k).toFixed(4) + ')';
     var an = live ? [A.handle2 - .05, A.handle2 + .1, A.told, A.you2, A.to] : [99, 99, 99, 99, 99];
@@ -1115,8 +1115,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the PUSH sticker: pulses on "push", dims once it is read second, peels off and falls once the plate is there
     var pk = live ? P(t, A.peel, A.peel + .6) : 0, pulse = live ? 1 + .08 * Math.sin(Math.PI * P(t, A.push1 - .05, A.push1 + .3)) : 1;
     var dim = live ? 1 - .45 * P(t, A.sign + .2, A.sign + .5) * (1 - P(t, A.swap - .2, A.swap)) : 1;
-    var nx = live ? 1 : P(t, -.3, 0);   // door B (t < 0): its words fade in over the last 0.3 s of the pan
-    D.stk.style.opacity = (nx * dim * (1 - P(pk, .35, .75))).toFixed(3);
+    D.stk.style.opacity = (dim * (1 - P(pk, .35, .75))).toFixed(3);
     D.stk.style.transform = 'translate(' + (-50 * pk).toFixed(1) + 'px,' + (260 * pk * pk).toFixed(1) + 'px) rotate(' + (24 * E.out3(pk)).toFixed(2) + 'deg) scale(' + pulse.toFixed(3) + ')';
     // the hardware group: bar, stand-offs, glow, PULL?, arrow. It shakes with the leaf, lifts toward you, then flies into the BEFORE card
     var lift = live ? E.out3(P(t, A.lift, A.lift + .3)) : 0, fl = live ? E.inOut3(P(t, A.fly, A.fly + .55)) : 0;
