@@ -72,4 +72,5 @@ Then Draft, render 2, Output QA, re-judge (render 2 needs no extra yes; a render
 3. The dot centre sits 0.9 em under the baseline (page y 187), the ring's top at the word's lower edge; the Copy bubble sits under it; "20" readable at 4.0-4.6 s and at every press.
 4. Slowed key moment: the payoff grab runs at 0.5x for 0.8 s from about 11.3 s with "04 / 04 · SLOW · 0.5x" in the plate's step row (18 css = 36 px at 1080); the payoff hold gives the 0.4 s back (DUR 17.4 s); sound cues and declared moves map to the reel's clock.
 Local: SAFE ZONE ok, OVERLAP none, STATIC STRETCH none, FLOW cuts 0, PREFLIGHT-ALL PASS.
+Draft for render 2: runs 47580255870 and 47580776897 FAILED POP at 11.70 s (the old ALL plate fading out on a front-loaded curve inside the slowed moment: dark plate on the light page in about 2 frames); fixed with a linear 0.14 s fade-out (the new plate starts the frame the old reaches 0). Run 47581310795: DRAFT: PASS 71815f1c (17.4 s, N7 0.42 s, N14 +3 ms; waived checks WARN; WARN FOCUS, FLICKER, N4, N5); draft.md written from the run log (artifact host blocked).
 PREFLIGHT-ALL: PASS 71815f1c (showreel-61-selectall, 15 s)
