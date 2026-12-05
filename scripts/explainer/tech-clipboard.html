@@ -824,11 +824,11 @@ var KM = (function(){
     // ---- the travelling line: LIFTS off the bubble, rides the link arc (the camera follows it), and becomes the Notes line ----
     var fl = [['fl1', A.fly1, A.land1, PATH1, B1, L1, 'n1'], ['fl2', A.fly2, A.land2, PATH2, B2, L2, 'n2']], ptxt = t < A.fly2 - .2 ? PATH1 : PATH2;
     if (ptxt !== lastPath) { AP.setAttribute('d', ptxt); lastPath = ptxt; } var LEN = AP.getTotalLength();
-    fl.forEach(function(f){ var el = $(f[0]), lift = SN(P(t, f[1] - .2, f[1] + .16)), tr = SN(P(t, f[1], f[2])), on = t >= f[1] - .12 && t < f[2];
-      if (!on && t >= f[2]) { el.style.opacity = 0; return; }   // before the lift it waits, hidden, at its start point (so the blur never measures a stale jump)
+    fl.forEach(function(f){ var el = $(f[0]), lift = SN(P(t, f[1] - .2, f[1] + .16)), tr = SN(P(t, f[1], f[2])), on = t >= f[1] - .12 && t < f[2] + .06;
+      if (!on && t >= f[2] + .06) { el.style.opacity = 0; return; }   // before the lift it waits, hidden, at its start point (so the blur never measures a stale jump)
       var pt = f[3] === ptxt ? AP.getPointAtLength(LEN * tr) : { x: f[4].x, y: f[4].y }, w = el.offsetWidth, sc = mix(1, 1.06, Math.sin(Math.PI * tr)) * mix(.82, 1, lift);
       var land = IO(P(t, f[2] - .2, f[2])), x = mix(pt.x - w / 2, f[5].x - 12, land), y = mix(pt.y - 17 - 10 * lift, f[5].y - 3, land);
-      el.style.opacity = (on ? cl(P(t, f[1] - .15, f[1] + .05)) * (t >= f[2] ? 0 : 1) : 0).toFixed(3); var card = 1 - P(t, f[2] - .22, f[2] - .02); el.style.background = 'rgba(242,242,240,' + card.toFixed(3) + ')'; el.style.boxShadow = '0 10px 22px rgba(0,0,0,' + (.6 * card).toFixed(3) + '),0 0 0 2px rgba(95,227,106,' + (.85 * card).toFixed(3) + ')'; el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; });
+      el.style.opacity = (on ? cl(P(t, f[1] - .15, f[1] + .05)) * (1 - IO(P(t, f[2] - .06, f[2] + .06))) : 0).toFixed(3); var card = 1 - IO(P(t, f[2] - .4, f[2] - .12)); el.style.background = 'rgba(242,242,240,' + card.toFixed(3) + ')'; el.style.boxShadow = '0 10px 22px rgba(0,0,0,' + (.6 * card).toFixed(3) + '),0 0 0 2px rgba(95,227,106,' + (.85 * card).toFixed(3) + ')'; el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; });
     // the arc draws behind the line (bright head = the line), retracts into the Mac after the landing
     var bk = t < A.fly2 - .2 ? [A.fly1, A.land1] : [A.fly2, A.land2], b = LEN * SN(P(t, bk[0], bk[1])), a = LEN * IO(P(t, bk[1] - .05, bk[1] + .65));   // the arc follows the line in, so nothing is left over the pasted text if (t < bk[0]) b = 0;
     var vis = Math.max(0, b - a); AP.style.strokeDasharray = vis.toFixed(2) + ' ' + (LEN + 10).toFixed(1); AP.style.strokeDashoffset = (-a).toFixed(2); AP.style.opacity = (cl(vis / 60) * (1 - .9 * P(t, bk[1], bk[1] + .6))).toFixed(3);
@@ -839,8 +839,8 @@ var KM = (function(){
       var el = $(q2[0]); el.style.opacity = (cl(P(t, tk - .3, tk - .18)) * (1 - cl(Math.max(P(t, tk + .85, tk + 1.1), P(t, A.loop - .1, A.loop + .15))))).toFixed(3); el.style.transform = 'translate(' + q2[1] + 'px,' + (404 + 50 * (1 - r) + 3 * pz + 40 * o).toFixed(2) + 'px) scale(' + (1 - .08 * pz).toFixed(4) + ')'; });
     // ---- the Notes window: each line appears where its travelling line lands (the hand-over), a green tick; at the loop the lines slide out left ----
     var lo1 = EIN(P(t, A.loop, A.loop + .25)), lo2 = EIN(P(t, A.loop + .06, A.loop + .31));
-    $('n1').style.opacity = ((t >= A.land1 ? 1 : 0) * (t >= A.loop + .25 ? 0 : 1)).toFixed(3); $('n1').style.transform = 'translateX(' + (-320 * lo1).toFixed(2) + 'px)';
-    $('n2').style.opacity = ((t >= A.land2 ? 1 : 0) * (t >= A.loop + .31 ? 0 : 1)).toFixed(3); $('n2').style.transform = 'translateX(' + (-320 * lo2).toFixed(2) + 'px)';
+    $('n1').style.opacity = (IO(P(t, A.land1 - .06, A.land1 + .06)) * (t >= A.loop + .25 ? 0 : 1)).toFixed(3); $('n1').style.transform = 'translateX(' + (-320 * lo1).toFixed(2) + 'px)';
+    $('n2').style.opacity = (IO(P(t, A.land2 - .06, A.land2 + .06)) * (t >= A.loop + .31 ? 0 : 1)).toFixed(3); $('n2').style.transform = 'translateX(' + (-320 * lo2).toFixed(2) + 'px)';
     var m1 = IO(P(t, A.land1, A.land1 + .12)), m2 = IO(P(t, A.land2 - .3, A.land2 - .18)), m3 = IO(P(t, A.land2, A.land2 + .12)), m4 = IO(P(t, A.loop + .15, A.loop + .45));
     var cxp = mix(mix(mix(mix(16, 20 + N1W, m1), 16, m2), 20 + N2W, m3), 16, m4), cyp = mix(mix(37, 69, m2), 37, m4);
     $('ncar').style.transform = 'translate(' + (cxp - 16).toFixed(2) + 'px,' + (cyp - 37).toFixed(2) + 'px)'; $('ncar').style.opacity = (.55 + .45 * Math.cos(TAU * u * 14)).toFixed(3);
