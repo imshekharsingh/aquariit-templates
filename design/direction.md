@@ -13,6 +13,9 @@ How:
   The Tech reel and Showreel workflows refuse to render a reel that posts from 25 Nov without the APPROVED line (scripts/review-gate.mjs).
 - The critic checks that the reel delivers the card: the rewatch moment really happens, and so do the hook and payoff (critic.md question 44).
 
+## Ledger rows (client's go, 5 Dec 2026: "our designs read generic"), every channel, from 6 Dec
+Every direction card copies ALL rows of its channel's table in design/learning-ledger.md as targets, one line each: `L-<id>: <this reel's number and frame time>` (e.g. `L-T29-7: product 57 % wide, centre y 53 % at 1.0, 6.0, 15.0 s`). A "not taken" row is copied with one line saying the reel does not drift into it. A card missing a row cannot start: the builder's stills check writes REDO, not APPROVED, and no draft or render is dispatched. Where a ledger row and an older line below disagree, the ledger row wins.
+
 ## 10. Lab line (owner, 2 Dec 2026: "make a rule to correctly refer labs learnings starting now"), every channel
 Every direction card adds `10. Lab: ...` answering all five with times or numbers (sources: design/references.md "Lab v3 results",
 design/critic.md "Motion density"). The stills check refuses a card without it; the critic checks each in the MP4 and names misses.
