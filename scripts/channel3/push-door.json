@@ -22,6 +22,16 @@
    0.55,
    0.6,
    0.5
+  ],
+  "speeds": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   0.82,
+   null,
+   null
   ]
  },
  "experiment": {
