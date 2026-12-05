@@ -31,3 +31,4 @@ Owner bar (design/owner-bar.md): 1 PASS (owner go 5 Dec) | 2 PASS (direction car
 PREMIUM: animation 7.5/10 (builder: t 0.55-1.65 the drag, the wipe to sharp beside the code), cleanliness 7.5/10, premium 7.5/10; the outside reviewer scores it next
 
 WAIVED: VIBRANCY DEMO BULK SPREAD (owner chat 5 Dec: the 59-label template look, judged on frames; SPREAD: captions at 75%, the strip under them is empty by design)
+PREFLIGHT-ALL: PASS c5c106a6 (showreel-60-sharp, 10 s)
