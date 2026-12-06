@@ -12,10 +12,12 @@ Voice (7 sentences, 47 words): "This play button is centred. That's the mistake.
 
 ## Targets (measured on the MP4; stills times are the simulated voice, the draft moves them to the real voice)
 - Length 18.3 s (17-19, limit 19.5); voice 77-85 % of the runtime, last word 1.2-1.5 s before the end; payoff said by 3 s ("That's the mistake." about 2.2 s); last frame = frame 0.
-- Hero: tablet 441 px of 540 css = 81.7 % of the width (camera push 1.00 -> 1.02), centre y 47-48 %; SUBJECT FILL 41 %. No people, hands or limbs.
-- Beam: the red pencil line #D93A22, 7 css thick, x 35-505, fixed on the pivot at y 612 css = 63.75 % the whole reel; it only rotates.
-- Beam angles: frame 0 -4 deg (left down); 0.2-0.6 s dip to -5.5; on "Three" -9 (0.4 s, out-expo, one 8 % settle); on "right" level 0 (0.45 s); last 0.55 s back to -4 (in-out 0.45 s, done 0.1 s before the end).
-- Readout (JetBrains Mono 25 css = 50 px, centre y 682 css = 71 %): "BOX 50 % | 50 %" ink -> "WEIGHT 75 % | 25 %" vermilion on "Three" -> "+1/6 WIDTH · LEVEL" cobalt #2348E0 on "right" -> back to "BOX 50 % | 50 %" with the loop. Each change a 0.3 s slide in its slot.
+Stills v2 (owner chat's fixes, 6 Dec): bigger and lower stage, fix seen at phone size, more tip. The owner chat's numbers replace the brief's 72-82 % hero and 62-66 % beam.
+- Hero: tablet 486 css = 90 % of the width (camera push 1.00 -> 1.015), centre y about 50 %; SUBJECT FILL 49 %. No people, hands or limbs. A red pencil lies on the paper in the bottom band (decor only, under the Instagram UI band, static).
+- Beam: the red pencil line #D93A22, 7 css thick, x 22-518, fixed on the pivot at y 664 css = 69.2 % the whole reel; it only rotates.
+- Beam angles: frame 0 -6.5 deg (left down); 0.2-0.6 s dip to -7.5; on "Three" -9 (0.4 s, out-expo, one 8 % settle); on "right" level 0 (0.45 s); last 0.55 s back to -6.5 (in-out 0.45 s, done 0.1 s before the end).
+- Beat 3 push-in: on "slide" the screen content pushes in 1.6x on the button (0.45 s, in-out) and holds through the proof; on "right" the triangle slides 1/6 of its width (58 px at 1080 on the zoom), a dashed red ghost stays at the old spot and a cobalt arrow "+1/6" grows between them; the push pulls out 1.1 s before the end (0.45 s), then the loop move.
+- Readout (JetBrains Mono 33 css = 66 px, centre y 716 css = 74.6 %), caption right under it (top edge 77.5 %): "BOX 50 % | 50 %" ink -> "WEIGHT 75 % | 25 %" vermilion on "Three" -> "+1/6 WIDTH · LEVEL" cobalt #2348E0 on "right" -> back to "BOX 50 % | 50 %" with the loop. Each change: the old line slides out, then the new one rises (0.36 s, never both at once).
 - Hook: one line, Instrument Serif "Centred, yet" 120 px + fault word "off." italic vermilion 208 px; on the fix it slides out and "level." cobalt 208 px slides in; swaps back 1.05 s before the end.
 - Calm: 3 story beats, each holds >= 1.5 s with nothing but the drift and the glass reflection; at most 2 elements moving at once (beam + triangle on the fix and the loop; beam + red fill on beat 2); moves, no fades.
 - Captions: Inter Tight 600 62 px, one line, at most 4 words, top edge y 75 %, current word underlined cobalt.
