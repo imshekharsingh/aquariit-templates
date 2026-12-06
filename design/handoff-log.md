@@ -2535,3 +2535,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: render 2 run 47664282425 (parts=3) OUTPUT QA: PASS (warns: FLICKER small at 0.70 s, LOOK waived, LICENCE); item 13 in the review file. Still hidden until the reviewer's CRITIC: READY.
 - Left: the reviewer (independent session) on the final MP4; the owner chat unhides on READY.
 - Lesson: `gh run download` can be refused by the session proxy (artifact blob host); read the lines from the run log instead and say so in the review file.
+
+## 2026-12-06 · claude/tech-ear-seal-fix6 · Builder: showreel-tech-ear-seal word lifts in after the panel
+- Done: owner chat's yes: LEAK and the hook stay hidden while the panel shrinks into Play, then lift back in (0.35 s); tip grows after that. WAIVED: FLICKER line added (owner chat's wording, 13.4-14.3 s).
+- Left: ONE Draft; PASS (FLICKER as WARN) -> render 2, Output QA, "render done"; any other fail -> stop and report.
