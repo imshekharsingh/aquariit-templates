@@ -2510,3 +2510,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 7 (run 47665616127) FAIL 5e9697c3 only POP; best read: the sheet's leading edge enters the frame mid-curve over a flat still strip. Not rendered; v1 is still the only MP4. Spend this round: drafts 4-7 and no render.
 - Left: the owner chat's call (start offset 470 px + ease-out, a peeking strip, or a POP waiver), then a Draft and render 2.
 - Lesson: an element sliding in from off-frame starts its on-screen life when its edge crosses the frame line, not when the move starts; with an in-out curve that moment is fast. Start such slides with the edge on the frame line, and when pop.py cannot be reproduced locally, ask for the frames before spending another draft.
+
+## 2026-12-06 · claude/web-tel-popwaiver2 · Builder: showreel-63-tel POP waiver; render gate still needs a passing draft
+- Done: POP folded into the one WAIVED line (owner chat option c). Render 2 not dispatched: the review gate needs DRAFT: PASS for the scene's fingerprint (5e9697c3) and the only draft of it failed; a waiver does not change that.
+- Left: the owner chat's call: one Draft (it should now PASS with POP as WARN), then render 2, Output QA, "render done".
+- Lesson: scripts read only the first WAIVED line (re.search / match), so new waivers go into that line, never a second one; and a waiver never stands in for the render gate's DRAFT: PASS.
