@@ -11,14 +11,14 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "These five ports look the same. They're not. The front two on a Mac mini top out at ten gigabits. The back three are Thunderbolt: at least forty, and they run displays. So plug fast drives and screens in the back.",
+  "text": "These five ports look identical. They're not. On a Mac mini, both front ports top out at ten gigabits. The back three are Thunderbolt: at least forty, and they run displays. Fast drives and displays belong in the back.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.25,
   "at": [
    1.5,
    null,
-   4.95,
+   5.05,
    9.05,
    13.35
   ]
