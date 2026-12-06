@@ -2426,3 +2426,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/web-tel-draft3-pass · Builder: showreel-63-tel draft 3 PASS, render next
 - Done: Draft 3 (run 47654247424) DRAFT: PASS e0e6e3d9; N14 PASS (+5.6 dB, bed 13 dB under the voice); draft.md rebuilt from the run log (the artifact zip host was refused this time; draft 2's was allowed); review gate PASS.
 - Left: ONE render (Showreel on main), Output QA, "render done" to the owner chat.
+
+## 2026-12-06 · claude/tech-mini-ports-fix1 · Builder: showreel-tech-mini-ports fixes after the reviewer's NOT READY (v1)
+- Done: render 1 (Showreel run 47646891396) Output QA PASS; reviewer v1 NOT READY on 3 items, all fixed on the client's go: slot rims light one by one 0.3-1.05 s (F1), the loop seam splits into the cards while the grid rows are readable (no blank slab), the grid rows fade in as the grid unfolds. PREFLIGHT-ALL PASS c9ef50ac. Earlier this session: topic, scene, stills v1/v2, drafts 1-3 (draft 3 PASS d035ec89), render 1.
+- Lesson: a still frame 0 fails F1 (motion by 0.5 s); a z-index inside a non-stacking parent (the row's cover) can sit above a later sibling (the grid); a child's own visibility:visible shows through a hidden parent.
+- Left: ONE Draft, then render 2 and Output QA if it passes; reviewer v2 via the owner chat.

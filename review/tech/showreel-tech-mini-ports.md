@@ -21,9 +21,9 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (4 declared morph transitions: row to top face, the turn, top face to grid, grid to row)
 15. Dead runs: PASS: FLOW: dead runs none (holds declared)
-16. Continuity: PASS: FLOW: continuity 58% (median step 0.6, 4 declared transitions; tech needs 55 %+): one slow set push (1.00 -> 1.16 -> 1.00) between the first fold and the loop, none during frame 0's beat
+16. Continuity: PASS: FLOW: continuity 68% (median step 0.6, 4 declared transitions; tech needs 55 %+)
 17. Strobes: PASS: FLOW: strobes 0
-18. Element sound (web): PASS: ELEMENT SOUND: 119 of 124 animated elements have a cue (96%): ok
+18. Element sound (web): PASS: ELEMENT SOUND: 130 of 138 animated elements have a cue (94%): ok
 
 References used (design/references.md): R-ref 6 Dec 2026 (b): app ref 32 (look-alike cards with one big word, chapter rail with a sliding pill and the name in place, hero panel, compare table back to frame 0); craft from showreel-tech-watch-unlock. Patterns only.
 
@@ -39,7 +39,6 @@ STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 
 ## Builder, draft 1 (run 47638573739, 6 Dec): DRAFT: FAIL EDGES (the push moved the left card into the border before 4.4 s) and FLICKER (the 200 px title rolls, the turn, the grid wipe, the BACK plate wipe); real voice ends 15.6 s, 2.2 s before the end. Fixed: length 17.1 s; the push only runs between the first fold and the loop (peak 1.16), composited (will-change) so text does not snap a pixel at a time; titles lift 16 px out and in (as watch-unlock's hook), a colour-only change crosses in place; the turn 0.7 s, never to zero width, faces cross over the middle; the grid rows and the BACK plate rise and fade (no wipes); the mini stays under the grid until the fold ends; the pools no longer jump. Local draft (fake voice): PARTIAL, every motion check PASS (FLICKER none). PREFLIGHT-ALL PASS 894c7b72. Next: draft 2.
 ## Builder, draft 2 (run 47639887972, 6 Dec): DRAFT: PASS 894c7b72 (17.1 s, real voice 1.2-15.6 s = 84 %, tail 1.5 s, LOUD -14.0, FLICKER none). WARN N7 median move 0.48 s (limit 0.45) and N14 hits +6.8 dB over the bed (rule 6.5): both are judged again on the final MP4, so fixed before the render: the plates, title change, grid rows, BACK plate and grid exit are 0.35-0.45 s (the turn stays 0.7 s: shorter flickers), hits and chords 10 % lower. Local draft PARTIAL (motion checks all PASS). Next: draft 3.
-PREFLIGHT-ALL: PASS d035ec89 (showreel-tech-mini-ports, 17 s)
 ## Builder, draft 3 (run 47640648812, 6 Dec): DRAFT: PASS d035ec89 (17.1 s, last word 15.6 s, tail 1.5 s; N14 PASS: median hit offset -36 ms, level inside the rule; FLICKER none). WARN N7 median move 0.50 s (tech: WARN only; the tracker counts the slow set push), N5 ticks, N4 67 % (one 200 px word per beat, by the card), LICENCE. Ready for the ONE render; held until the owner chat's "go".
 
 BUILDER-SESSION: session_01AYvWRkDrmzXc5kUXBw1Bd2
@@ -71,3 +70,6 @@ EXACT FIX (builder, then re-judge; render 2 is within budget, render 3 needs the
 4. Nothing else changes (length 17.1 s, voice, plates, chapters, sound).
 
 ENHANCE: open on a first move: the five slot rims light one by one under "Same?" in the first second, so the hook is seen moving before it is explained.
+
+## Builder, fixes for the reviewer's NOT READY (v1) (client go via the owner chat, 6 Dec ~19:00 IST): (1) F1: the five slot rims light one by one at 0.3-1.05 s (pale rim and card glow, each card lifts 14 px and settles, a tick each); local frame change 1.9-4.4 per 0.25 s from 0.25 s (was 0.03-0.07). (2) Loop seam: the row of cards takes over under the grid at 16.15 s and the grid turns see-through, so the slots open (16.3-16.5 s) while the rows are still readable (they fade 16.3-16.5 s); no blank slab; the title change starts at 16.25 s. (3) The grid rows fade in from the moment the grid unfolds (about 13.6-14.0 s real, was 13.9-14.3). Nothing else changed. Local: FLOW continuity 68 %, SAFE ZONE ok, OVERLAP none, local draft PARTIAL (every motion check PASS). Next: ONE Draft, then render 2 if it passes.
+PREFLIGHT-ALL: PASS c9ef50ac (showreel-tech-mini-ports, 21 s)
