@@ -7,7 +7,7 @@ Voice (38 words, at 1.5 / 5.05 / 9.05 / 13.35 s; preflight 6 Dec: hook 6 words o
 
 MEASURABLE TARGETS (% of the 1080 x 1920 frame, top = 0 %):
 a. Payoff by 3 s: the five speed plates (10, 10, 40+, 40+, 40+) rise at 2.45 s and settle by 2.9 s.
-b. Length 17.8 s (17-19, limit 19.5); voice span 77-85 % of the runtime, last word 1.2-1.5 s before the end (simulated: 1.5-16.4 s = 84 %, tail 1.4 s; the draft confirms with the real voice and DUR is set from it).
+b. Length 17.1 s (17-19, limit 19.5; draft 1's real voice ended at 15.6 s); voice span 77-85 % of the runtime, last word 1.2-1.5 s before the end (simulated: 1.5-16.4 s = 84 %, tail 1.4 s; the draft confirms with the real voice and DUR is set from it).
 c. Three beats, each held still and readable 1.5 s or more: HOOK 0-4.25 s (still 0-2.45, 2.9-4.25), CHAPTERS 4.25-13.2 s (chapter 01 still 5.1-8.6, chapter 02 still 9.5-13.2), GRID 13.2-16.95 s (still 14.1-15.35 and 15.8-16.95); frame 0 still again 17.4-17.8 s.
 d. At most one move per beat (the plates rise; the chapter turn; the BACK plate rise) plus the three folds between beats; at most 2 elements moving at once (title roll + fold; pill + title roll, then the Mac mini turns 0.36 s later); every change a move, no scene cross-fade.
 e. Hook: "Same?" 100 css = 200 px top-left (x 5.9 %, y 17.1-27.9 %); the five cards side by side across x 4.4-88.9 % (edge to edge inside the safe zone: the right 120 px stay clear for the button column), y 33.1-69.6 %.
@@ -21,7 +21,7 @@ l. Last frame = frame 0 (five cards, "Same?", no rail, no caption).
 
 1. Hook: five identical silver USB-C port cards edge to edge under a giant "Same?"; the speeds rise into them at 2.45 s | Why: with the sound off a stranger sees "same holes, different numbers" by 3 s.
 2. Pacing curve: three beats only, each with one move then a long hold (2.45 s still at frame 0; 3.5 s per chapter; 3.7 s on the grid) | Why: the client asked for fewer, calmer beats; each frame stays readable on a phone.
-3. Camera: one slow push in and out over the whole reel on the set only (title, rail and caption stay fixed): scale 1.00 -> 1.13 at 8.9 s -> 1.00, a cosine, origin x 74 % y 52 % (the Mac mini reaches about 68 % of the width at the middle); 0 cuts | Why: watch-unlock's breathing set; it keeps the long holds alive (FLOW continuity 66 %, tech gate 55 %) without adding a mover.
+3. Camera: one slow push on the set only (title, rail and caption stay fixed), between the first fold and the loop: scale 1.00 at 4.1 s -> 1.16 at about 10.5 s -> 1.00 at 17.0 s (sin2), origin x 74 % y 67 %; frame 0's beat holds still; 0 cuts | Why: watch-unlock's breathing set keeps the long holds alive (FLOW continuity 58 %, tech gate 55 %) without adding a mover.
 4. Light and mood: graphite with a warm key from above; the silver product is the brightest thing; dust in the light, the LED breathing, the pool under the product | Why: watch-unlock's polish, colour from light not tiles.
 5. Type motion: one title slot that rolls in place line by line (0.35 s): "Same?" -> "Front." -> "Back." -> amber "Back." -> "Same?" | Why: ref 32's name in place, the viewer always knows where they are.
 6. Transitions: the row of cards folds into the Mac mini's top face (gaps close, 0.5 s) and the front face unfolds down; the Mac mini turns round for chapter 02; its top face unfolds into the grid; the grid folds back into the five cards | Why: one silver object carries the whole reel (morphs, T3b c).
