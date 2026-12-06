@@ -1213,17 +1213,19 @@ async function stillsApi(request, env, p) {
   const h = { 'User-Agent': 'studio-app', Accept: 'application/vnd.github+json', ...(env.GH_READ_TOKEN ? { Authorization: 'Bearer ' + env.GH_READ_TOKEN } : {}) };
   const api = async (path) => { const r = await fetch('https://api.github.com/repos/' + STILLS_REPO + path, { headers: h }); if (!r.ok) throw new Error('github ' + r.status); return r.json(); };
   let caps = {}; try { caps = await captionsOf(env); } catch { /* topics fall back to the name */ }
-  const out = [];
+  const out = [], today = new Date(Date.now() + 19800000).toISOString().slice(0, 10), soon = new Date(Date.now() + 19800000 + 864e5).toISOString().slice(0, 10);   // today and tomorrow in IST
   try {
     const lists = await Promise.all(['web', 'tech', 'c3'].map((ch) => api('/contents/review/' + ch).then((l) => (Array.isArray(l) ? l : []).filter((f) => /^showreel-[a-z0-9-]+\.stills\.jpg$/.test(f.name)).map((f) => ({ ch, name: f.name.slice(0, -11) })), () => [])));
     await Promise.all(lists.flat().map(async (x) => {
       try {
+        const e = caps[x.name];   // only a live reel: captions.json entry posting today or tomorrow (IST), not held or superseded (6 Dec 2026: an abandoned sheet showed on the phone)
+        if (!e || e.hold || e.superseded || !/^\d{4}-\d{2}-\d{2}$/.test(e.postOn || '') || e.postOn < today || e.postOn > soon) return;
         if (env.REELS && await env.REELS.head('v/' + x.name + '.mp4')) return;   // already rendered
         const r = await fetch(`https://raw.githubusercontent.com/${STILLS_REPO}/main/review/${x.ch}/${x.name}.md`, { cf: { cacheTtl: 120, cacheEverything: true } });
         if (r.ok && /CRITIC:\s*READY/i.test(await r.text())) return;
         const c = await api('/commits?per_page=1&path=' + encodeURIComponent(`review/${x.ch}/${x.name}.stills.jpg`)), at = Array.isArray(c) && c[0] ? c[0].commit.committer.date : '';
         if (!at || Date.now() - Date.parse(at) > STILLS_DAYS * 864e5) return;
-        const cap = caps[x.name] && caps[x.name].caption ? String(caps[x.name].caption).split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim() : '';
+        const cap = e.caption ? String(e.caption).split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim() : '';
         out.push({ name: x.name, ch: x.ch, topic: cap || x.name.replace(/^showreel-(?:c3-|tech-)?(?:\d+-)?/, '').replace(/-/g, ' '), at, img: `/api/stills/img/${x.ch}/${x.name}` });
       } catch { /* skip this sheet */ }
     }));
