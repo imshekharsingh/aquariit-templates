@@ -2464,3 +2464,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/web-tel-fix2 · Builder: showreel-63-tel reviewer fixes (v1 NOT READY -> v2)
 - Done: the reviewer's fixes 1-4 (owner chat, client go ~20:10 IST): the call dials in the sheet (tap ring on the pill, Calling... timer, pulse), bigger sheet number and pill (content to the caption line), the loop one move at a time with headlines out-then-in and shutter 0.1, a slow caret in the 3.4-8.8 s hold. Restored the sheet's visibility line that a comment had swallowed. PREFLIGHT-ALL PASS c10af63f; local SPREAD 1.5 %.
 - Left: ONE Draft (a second only if it fails), render 2, Output QA, "render done".
+
+## 2026-12-06 · claude/c3-road-words-bake · Builder: showreel-c3-road-words render 1 timed out, (b)-lite fixes
+- Render 1 (run 47653247115): the frames job hit its 100-minute limit at about frame 300-450 of 525 (about 19 s a frame), so no MP4 and no Output QA. Cause: live SVG feTurbulence filters on the 1400 x 1800 road plane under a 3D tilt, times 3 blur sub-frames.
+- Done (owner chat "(b)-lite"): static road baked once into scripts/channel3/road-words-road.jpg (1.5x, 1 MB) and the AHEAD paint wear into a mask road-words-wear.png (only AHEAD and the measures are live); chips scale in with out3 (no overshoot: the draft FLICKER warning); breaths 0.5-0.6 s and DUR 17.6 so the last word lands about 1.4 s before the end; PREFLIGHT-ALL PASS 14641b02. A local seek now takes well under 0.5 s a frame.
+- Left: ONE draft; on PASS render 2 with parts=3, Output QA, "render done".
+- Lesson: keep SVG noise filters (feTurbulence) out of anything large or 3D-transformed in a reel scene; bake them into an image once. The draft (540 px, no blur) does not show the render's cost.
