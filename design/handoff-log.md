@@ -2397,3 +2397,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: owner chat's yes to one more draft: the panel slides 140 px with a settle (in 0.45 s, out 0.4 s ease-in) instead of 560 px; sentence 2 "Maybe it's just the ear tip." (6 words: a short line, warning only) at voice speed 0.95, sentences at 1.1 / 2.8 / 5.2 / 9.5 / 14.0 s, 17.3 s; the fix lands as the panel clears (SEAL held 1.5 s+); hits and the chord 10 % lower. Review file has the 18 gate items and PREMIUM; PREFLIGHT-ALL PASS a51e89bd.
 - Left: Draft 2 on main; PASS -> ONE render, Output QA, "render done"; FAIL -> stop for good.
 - Lesson: PACE fails only a FULL sentence (7+ words) over 4.5 words/s; Kokoro reads short lines at about 6 words/s, so a short line of 6 words or fewer is the fix, not a slower speed.
+
+## 2026-12-06 · claude/web-tel-draft1 · Builder: showreel-63-tel draft 1 FAIL (SPREAD only), stopped
+- Done: ONE Draft (run 47652331975) on main: FAIL 84ed841a only SPREAD (lower third 11 % empty vs 10 %; worst 38 % at 6.0 s, the gap under the pushed-in card). Everything else PASS or waived/WARN (ENDING 1.9 s, PACE 3.0 w/s, LOUD -14.0, N14 +7.4 dB WARN). Not rendered.
+- Left: the owner chat's call: either add SPREAD to the waiver (61-selectall had it) or a fix (raise the listing under the pushed card so the gap closes; DUR 16.6 s for a 1.5 s ending) plus a second draft, which needs their yes.
