@@ -39,4 +39,7 @@ References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one com
 
 BUILDER-SESSION: session_01AYvWRimFLfvqEe5dgLx9VL
 STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec)
-HOLD: draft and render wait for the client's app approval or the owner chat's go (owner chat, 6 Dec)
+GO: client via the owner chat (session_01AYvWRiv7tmZ9knZ21bUX4x, 6 Dec ~18:20 IST): ONE draft, ONE render, Output QA
+WAIVED: LOOK BLACKBG BULK DEMO EDGES VARIETY (owner chat 6 Dec: light day, rules-web 8; white card and call sheet on a cream ground; the push-in on the number runs the card to the edges; calm holds)
+DUR 17.0 s (from 17.8) before the one draft: the voice estimate ends about 15.4-15.9 s (sim span 13.5 s; 62-clamp's real voice ran about 3 % longer than its sim), so ENDING keeps 1.1-1.6 s and the span about 82 %.
+PREFLIGHT-ALL: PASS 84ed841a (showreel-63-tel, 17 s)
