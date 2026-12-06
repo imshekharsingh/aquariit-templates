@@ -1222,7 +1222,7 @@ async function stillsApi(request, env, p) {
         if (!e || e.hold || e.superseded || !/^\d{4}-\d{2}-\d{2}$/.test(e.postOn || '') || e.postOn < today || e.postOn > soon) return;
         if (env.REELS && await env.REELS.head('v/' + x.name + '.mp4')) return;   // already rendered
         const r = await fetch(`https://raw.githubusercontent.com/${STILLS_REPO}/main/review/${x.ch}/${x.name}.md`, { cf: { cacheTtl: 120, cacheEverything: true } });
-        if (r.ok && /CRITIC:\s*READY/i.test(await r.text())) return;
+        if (r.ok && /^[ \t>*_-]*CRITIC:\s*READY\b/m.test(await r.text())) return;   // 6 Dec 2026: only a verdict line counts; a title saying "hidden until CRITIC: READY" hid the tech sheet
         const c = await api('/commits?per_page=1&path=' + encodeURIComponent(`review/${x.ch}/${x.name}.stills.jpg`)), at = Array.isArray(c) && c[0] ? c[0].commit.committer.date : '';
         if (!at || Date.now() - Date.parse(at) > STILLS_DAYS * 864e5) return;
         const cap = e.caption ? String(e.caption).split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim() : '';
