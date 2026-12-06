@@ -91,6 +91,14 @@
   "showreel-61-selectall": {
    "hue": 156,
    "world": "black, mint accent"
+  },
+  "showreel-62-clamp": {
+   "hue": 42,
+   "world": "black, gold accent"
+  },
+  "showreel-63-tel": {
+   "hue": 224,
+   "world": "light, link-blue accent"
   }
  }
 }

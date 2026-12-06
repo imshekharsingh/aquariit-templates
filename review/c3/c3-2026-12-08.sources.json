@@ -1,0 +1,18 @@
+{
+ "note": "Candidate topic sources for the Tue 8 Dec Turns Out reel, read through the Sources workflow before the pick (the session cannot reach these hosts).",
+ "sources": [
+  {
+   "note": "mat: bottom border wider (read in round 1)",
+   "url": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/matting-works-paper.html"
+  },
+  {
+   "note": "road words elongated (MUTCD 2009 Part 3B, 3B.20)",
+   "url": "https://mutcd.fhwa.dot.gov/htm/2009/part3/part3b.htm"
+  },
+  {
+   "note": "kerning: space adjusted between specific letter pairs",
+   "url": "https://helpx.adobe.com/indesign/using/kerning-tracking.html"
+  }
+ ],
+ "round1": "Run 47644024415: CCI Note 11/5 readable (bottom margin slightly larger for a balanced visual effect); NPS 13/1 PDF redirects to a menu page; Material and Google Fonts pages are JS-only (empty)."
+}

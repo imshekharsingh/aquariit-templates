@@ -1,0 +1,88 @@
+{
+ "name": "showreel-c3-road-words",
+ "seek": "scripts/channel3/road-words.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 18.0,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0,
+ "voice": {
+  "text": "These road letters look stretched. That's on purpose. US road rules ask for letters six feet or more tall, drawn long. From the driver's seat, the stretch disappears. Paint them normal, and they squash flat. Turns out, they're drawn for your angle.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": [
+   0.3,
+   0.4,
+   0.35,
+   0.35,
+   0.3
+  ]
+ },
+ "experiment": {
+  "id": "c3-look-v2",
+  "change": "ref 29 pattern: one lit object alone in a fixed set, change from the object itself (a tilt to the driver's angle), 3 calm beats",
+  "vs": "median"
+ },
+ "caption": "These road letters are painted stretched. On purpose. 🛣️\n\nTurns out, road words are drawn long because you read them at a shallow angle from the driver's seat. US road rules (MUTCD 3B.20) ask for letters six feet or more tall, elongated, and a two-line message reads in the direction of travel: STOP nearest, AHEAD beyond.\n\nPaint them in plain proportions and they squash flat from the car.\n\nSend this to the friend who notices every road sign. Which road word do you see most?",
+ "keywords": [
+  "why are road letters stretched",
+  "road markings elongated letters",
+  "stop ahead road marking",
+  "anamorphic typography",
+  "perspective design",
+  "design explained"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#typography",
+  "#roaddesign",
+  "#graphicdesign",
+  "#didyouknow"
+ ],
+ "sources": [
+  {
+   "title": "MUTCD 2009 (FHWA), Section 3B.20 Pavement Word, Symbol, and Arrow Markings: Figure 3B-23 Example of Elongated Letters; letters and numerals should be 6 feet or more in height; first word nearest the road user; route shields elongated for proper proportioning when viewed as a marking",
+   "url": "https://mutcd.fhwa.dot.gov/htm/2009/part3/part3b.htm"
+  },
+  {
+   "title": "MUTCD 2009 (FHWA), Section 1A.11: the \"Standard Highway Signs and Markings\" book, where 3B.20 says the pavement letter designs are detailed",
+   "url": "https://mutcd.fhwa.dot.gov/htm/2009/part1/part1a.htm"
+  }
+ ],
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 19.0,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "look v2: full-bleed paper desk by design (rules-c3 L2 C1)"
+   }
+  ],
+  "subject": [
+   21,
+   310,
+   519,
+   738
+  ],
+  "textclear_ok": [
+   [
+    0,
+    19.0,
+    "the painted words and the red measure sit on the road tile by design (they are the subject)"
+   ]
+  ]
+ },
+ "before": {
+  "mistake": "road words painted in plain proportions squash flat when read at the driver's shallow angle, so the standard draws them elongated",
+  "source": "https://mutcd.fhwa.dot.gov/htm/2009/part3/part3b.htm"
+ }
+}

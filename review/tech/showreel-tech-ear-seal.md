@@ -9,9 +9,15 @@ Safety (design/safety.md): 1 pass (patterns only: our word, our drawn earbud and
 Stills evidence (local stills run 6 Dec, simulated voice; scripts/showreel/stills.mjs):
 - EMPTY FRAMES: none (least detail 51.6 at 11.5 s); STATIC STRETCH: none (least change 1.4, median 2.4); SUBJECT FILL: 43 % at frame 0
 - SAFE ZONE: ok; OVERLAP: none; BAND: clear; HOOK: clear of the subject; TEXT FIT: all text inside its box; SUBTITLES: at least 52 px, at most 6 words a line
-- FLOW: cuts 0, dead runs none, continuity 62 % (tech 55 %+), strobes 0 (5 declared morphs: tag, panel in, panel out, tip grow, loop)
+- FLOW: cuts 0, dead runs none, continuity 69 % in v2 (tech 55 %+), strobes 0 (5 declared morphs: tag, panel in, panel out, tip grow, loop)
 - Rotation: 7 Dec laptop / showdown, 8 Dec audio / quickmyth
 
 STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 
 ## Builder, stills (6 Dec): one sheet, review/tech/showreel-tech-ear-seal.stills.jpg (ref 36 frame next to ours per beat, 270 px wide; ref times about ±4 s from the 8-frame sheet: ~33 s, ~0 s, ~50 s). Waiting for the owner chat's go or exact fixes before the draft.
+
+## Builder, stills v2 (6 Dec, owner chat session_01AYvWRiRctjzHvAhcUUzPv6 fixes 1-3): the lower third filled (product 82 % wide, centre about 49 %, reflection to about 72 %, caption 76 %, pool to about 90 %); the tip drawn as soft translucent silicone, M then visibly L; the collar became a clear glass fit gauge in cut-away, so the leak is seen without words (amber streaks through the gap, the tube lit amber; sealed: streaks stop at the mouth, blue inside). Kept: the word swap, the panel, the tags, the loop. Sheet replaced (same path). Waiting for the go.
+
+## Builder, stills v3 (6 Dec, owner chat additions 5-6): LEAK/SEAL moved BEHIND the earbud (it covers the word's lower third, ref 36), product centred lower (about 52 %), caption 76.9 %; panel text enlarged (title 80 px, results 56 px) at 84.4 % width (the widest clear of the button column). Sheet replaced (same path). Waiting for the go.
+
+## Builder, stills v4 (6 Dec, owner chat round 2 items 5-9): earbud + gauge 82.6 % of the width; word behind it; one clear glass tube round the tip with a visible gap (amber particles through it) closing with a blue glow; sensor and vent ovals toned down. Sheet replaced (same path). Waiting for the go.

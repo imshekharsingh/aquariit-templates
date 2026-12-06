@@ -36,3 +36,5 @@ Stills v2 (owner chat's fixes, 6 Dec): bigger and lower stage, fix seen at phone
 9. Payoff: "+1/6 WIDTH · LEVEL" in cobalt under a level beam, "Centred, yet level.", the blue dot on the cross; then it tips back to frame 0 | Why: the viewer leaves with "centre the weight, not the box" and checks their own screen
 
 STILLS CHECK: APPROVED (builder session_01AYvWRkcnfMYdTFb3Y5njmY, 2026-12-06): stills v2 sheet review/c3/showreel-c3-play-button.stills.jpg next to ref 35 at phone size, after owner chat round 1 (session_01AYvWRiRctjzHvAhcUUzPv6) and the owner chat's acceptance (session_01AYvWRiv7tmZ9knZ21bUX4x: 90 % tablet and 69 % beam accepted, reviewer judges against v2); no people or hands; the fix reads at phone size (1.6x push, ghost, +1/6); loop frame = frame 0.
+
+GO: owner, 2026-12-06 (owner chat session_01AYvWRiRctjzHvAhcUUzPv6 at 17:30 IST, fallback go, the client did not answer; on condition of a draft PASS on the geometry-only line; ONE render)

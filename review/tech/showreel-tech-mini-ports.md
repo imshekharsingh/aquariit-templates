@@ -41,3 +41,6 @@ STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 ## Builder, draft 2 (run 47639887972, 6 Dec): DRAFT: PASS 894c7b72 (17.1 s, real voice 1.2-15.6 s = 84 %, tail 1.5 s, LOUD -14.0, FLICKER none). WARN N7 median move 0.48 s (limit 0.45) and N14 hits +6.8 dB over the bed (rule 6.5): both are judged again on the final MP4, so fixed before the render: the plates, title change, grid rows, BACK plate and grid exit are 0.35-0.45 s (the turn stays 0.7 s: shorter flickers), hits and chords 10 % lower. Local draft PARTIAL (motion checks all PASS). Next: draft 3.
 PREFLIGHT-ALL: PASS d035ec89 (showreel-tech-mini-ports, 17 s)
 ## Builder, draft 3 (run 47640648812, 6 Dec): DRAFT: PASS d035ec89 (17.1 s, last word 15.6 s, tail 1.5 s; N14 PASS: median hit offset -36 ms, level inside the rule; FLICKER none). WARN N7 median move 0.50 s (tech: WARN only; the tracker counts the slow set push), N5 ticks, N4 67 % (one 200 px word per beat, by the card), LICENCE. Ready for the ONE render; held until the owner chat's "go".
+
+BUILDER-SESSION: session_01AYvWRkDrmzXc5kUXBw1Bd2
+STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec)
