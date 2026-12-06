@@ -720,34 +720,24 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
   // seven short sentences (A1 17-19 s; the first names what is visible, the turn is said by 3 s)
   var TEXT = "These road letters look stretched. That's on purpose. American road rules ask for letters six feet or more tall, drawn long. From the driver's seat, the stretch disappears. Paint them normal, and they squash flat. Turns out, they're drawn for your angle.";
-  var DUR = 17.5, V, PH, A = {};
+  var DUR = 17.6, V, PH, A = {};
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', PAINT = '#F3F0E8';
   var SY = 3.0;                         // the stretch: letters drawn 3x taller than plain
   var TILT = 77, TS = 1.6;                        // the driver's angle: the road plane tips back about the window's near edge; its far end runs to a horizon
   var O = 1372;                         // the plane is 1800 long; the window (498 x 428) shows its last 428 from above
   // the road plane: asphalt, a yellow double centre line at the left, a white edge line at the right, STOP AHEAD near the driver
-  function road(){ var g = '';
-    g += '<defs><filter id="asf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.35"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
-      '<filter id="wear" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>' +
-      '<linearGradient id="asl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34322f"/><stop offset=".5" stop-color="#46443f"/><stop offset="1" stop-color="#34322f"/></linearGradient>' +
-      '<radialGradient id="kl" cx=".3" cy=".83" r=".35"><stop offset="0" stop-color="#fff6e6" stop-opacity=".14"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient></defs>';
-    g += '<rect width="1400" height="1800" fill="#9d968a"/><rect width="1400" height="1800" fill="#5a554c" filter="url(#asf)" opacity=".6"/>';   // gravel verges
-    g += '<g transform="translate(451 0)"><rect x="-420" width="990" height="1800" fill="url(#asl)"/><rect x="-420" width="990" height="1800" fill="#bdb8ae" filter="url(#asf)" opacity=".55"/>' +
-      '<rect x="-404" width="9" height="1800" fill="' + PAINT + '" filter="url(#wear)"/>';   // the opposite lane and its edge line
-    // wear: a sealed crack, darker patches and tyre tracks along the lane
-    g += '<path d="M336 ' + O + ' C328 ' + (O + 40) + ' 346 ' + (O + 70) + ' 332 ' + (O + 110) + ' S324 ' + (O + 170) + ' 338 ' + (O + 210) + '" stroke="#1d1c1a" stroke-width="3" fill="none" opacity=".55"/><path d="M200 700 C206 900 196 1100 204 1300" stroke="#1d1c1a" stroke-width="2.5" fill="none" opacity=".4"/>' +
-      '<ellipse cx="120" cy="' + (O + 300) + '" rx="70" ry="26" fill="#000" opacity=".08"/><ellipse cx="330" cy="900" rx="90" ry="40" fill="#000" opacity=".07"/>' +
-      '<rect x="128" y="0" width="54" height="1800" fill="#000" opacity=".05"/><rect x="330" y="0" width="54" height="1800" fill="#000" opacity=".05"/>';
-    g += '<g filter="url(#wear)"><rect x="40" y="0" width="7" height="1800" fill="#E8B321"/><rect x="53" y="0" width="7" height="1800" fill="#E8B321"/><rect x="446" y="0" width="9" height="1800" fill="' + PAINT + '"/></g>';
-    g += '<g filter="url(#wear)"><text id="tAhead" x="252" y="' + (O + 186) + '" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="62" letter-spacing="2" fill="' + PAINT + '">AHEAD</text></g>';
-    g += '<g filter="url(#wear)"><text x="252" y="' + (O + 398) + '" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="62" letter-spacing="2" fill="' + PAINT + '" transform="translate(0 ' + (O + 398) + ') scale(1 ' + SY + ') translate(0 ' + (-(O + 398)) + ')">STOP</text></g>';
-    // the red pencil measure up the side of STOP and its label
+  // the road plane: baked once into road-words-road.jpg (asphalt grain, worn paint, verges, crack, the stretched STOP; render cost, 6 Dec 2026:
+  // live SVG noise filters on this 1400 x 1800 plane took about 19 s a frame) with the moving parts drawn live on top: AHEAD (worn through the
+  // baked mask road-words-wear.png) and the red pencil measures
+  function road(){ var g = '<defs><mask id="wm" maskUnits="userSpaceOnUse" x="0" y="' + O + '" width="498" height="260"><image href="road-words-wear.png" x="0" y="' + O + '" width="498" height="260" preserveAspectRatio="none"/></mask></defs>';
+    g += '<image href="road-words-road.jpg" x="0" y="0" width="1400" height="1800" preserveAspectRatio="none"/><g transform="translate(451 0)">';
+    g += '<g mask="url(#wm)"><text id="tAhead" x="252" y="' + (O + 186) + '" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="62" letter-spacing="2" fill="' + PAINT + '">AHEAD</text></g>';
     g += '<path id="measU" d="M126 ' + (O + 396) + ' V' + (O + 264) + ' M118 ' + (O + 396) + ' h16 M118 ' + (O + 264) + ' h16" stroke="#FBF8F2" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
     g += '<path id="meas2U" d="M112 ' + (O + 184) + ' V' + (O + 52) + ' M104 ' + (O + 184) + ' h16 M104 ' + (O + 52) + ' h16" stroke="#FBF8F2" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
       '<path id="meas2" d="M112 ' + (O + 184) + ' V' + (O + 52) + ' M104 ' + (O + 184) + ' h16 M104 ' + (O + 52) + ' h16" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';   // the second measure, up AHEAD, on "purpose"
     g += '<path id="meas" d="M126 ' + (O + 396) + ' V' + (O + 264) + ' M118 ' + (O + 396) + ' h16 M118 ' + (O + 264) + ' h16" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
     g += '<text id="mlab" x="110" y="' + (O + 338) + '" text-anchor="end" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="' + PAINT + '" stroke="' + RED + '" stroke-width="6" paint-order="stroke" stroke-linejoin="round" opacity="0">6 FT+</text>';
-    g += '<rect width="498" height="1800" fill="url(#kl)"/></g>';
+    g += '</g>';
     return g; }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
@@ -802,7 +792,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // small landings on their words (Output QA ELEMENTS: something new at least every 3 s), each with a light underlay so it reads on asphalt:
     // the hook word underlined red on "purpose"; "6 FT+" on "six" and "LONG" on "long" (chips, gone before the tilt); after the tilt a red
     // underline under the squashed AHEAD on "flat", a cobalt tick by STOP on "Turns", the hook word underlined cobalt on the second "drawn"
-    function pop(id, t0, t1){ var k = E.back(P(t, t0 - .05, t0 + .3), 1.6) * (1 - E.inOut3(P(t, t1, t1 + .3))); var el = $(id), b = el.getBBox ? null : null;
+    function pop(id, t0, t1){ var k = E.out3(P(t, t0 - .05, t0 + .3)) * (1 - E.inOut3(P(t, t1, t1 + .3))); var el = $(id), b = el.getBBox ? null : null;
       el.setAttribute('opacity', k > .01 ? 1 : 0); el.setAttribute('transform', 'translate(94 ' + ({chip0: 429, chip1: 643}[id] || 683) + ') scale(' + Math.max(0, k).toFixed(3) + ') translate(-94 ' + (-({chip0: 429, chip1: 643}[id] || 683)) + ')'); }
     pop('chip0', A.purpose, A.now - .1); pop('chip1', A.six, A.now - .1); pop('chip2', A.long, A.now - .1);
     function draw(ids, t0, t1){ var v = (1 - E.inOut3(P(t, t0 - .1, t0 + .35)) * (1 - E.inOut3(P(t, t1, t1 + .3)))).toFixed(4); ids.forEach(function(i){ $(i).style.strokeDashoffset = v; }); }
