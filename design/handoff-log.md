@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-06 · claude/app-stills-ready-line · Owner chat: tech stills missing from "Stills to check"
+- The app hid a sheet when its review file contained "CRITIC: READY" anywhere; the tech review title says "hidden until CRITIC: READY", so showreel-tech-mini-ports never showed. Now only a verdict line starting with CRITIC: READY counts (src/worker.js stillsApi).
+
 ## 2026-12-06 · claude/web-dark-light-alternate · owner chat: web alternates dark and light
 - Client 6 Dec: web follows dark - light - dark. rules-web.md item 8: 7 Dec dark, 8 Dec light, and on; the builder takes the opposite of the previous web reel's look.
 - 6 Dec: all three reels READY and visible for 14:00 IST (web 61-selectall v2, tech clipboard v2, Turns Out push-door v3 after a 3rd render the client approved up to $5; real Turns Out cost about $2.71 builder plus the reviewer session at $7.19 lifetime, over the $5).
@@ -2309,7 +2312,8 @@ Format (at most 6 lines):
 - Done: stills v2 accepted by the owner chat (merged #2374). Local fake-voice draft clean (PARTIAL 679f7e8b): ELEMENTS fixed with one small landing per phrase inside the screen, N4 fixed (fault word 248 px, readout 58 px). Stray branch claude/c3-play-button (v2 pushed onto a merged name by mistake; its delete was refused) is to be ignored.
 - Draft run 47639988228 (real voice): FAIL PACE ("So slide it right, a sixth of its width." 4.55 w/s, "Now its weight sits on the centre." 6.48 w/s) and the voice ended 2.2 s early. Fix: that sentence is now "Now the weight lines up.", voice speed 0.95.
 - Draft re-run 47640779288: PASS 2c178259; then length 17.6 s (voice ends 1.4 s before the end) and a 1.25x screen push on beat 2 (VARIETY).
-- Left: Draft on main for the 17.6 s version, commit its draft.md, then wait for the owner chat's "go" before ONE render.
+- Draft run 47641839813 (17.6 s): DRAFT PASS 0b8310c6, draft.md committed; review items 1-20, PREMIUM, WAIVED LOOK GRADE (paper look), STILLS CHECK line; PREFLIGHT-ALL PASS 2cbe0bde; review-gate passes (N2 GO line still to add). Sources run 47642652342 showed the Proffitt paper is about symmetry, not the centre of mass: the perception line now cites Anstis, Gregory & Heard 2009 (record read by the next Sources run).
+- Left: Sources run on the Anstis record; on the owner chat's "go": GO line, ONE render, Output QA, "render done".
 - Lesson: Output QA ELEMENTS reads grey frames with the caption band cut out: a red mark on a dark screen or anything in the band does not count; give marks a light underlay and keep them out of the band. Check a merged-or-not state (git log origin/main) before pushing a second round to the same branch.
 
 ## 2026-12-06 · claude/tech-ear-seal · Builder: showreel-tech-ear-seal stills (Tue 8 Dec tech reel)
