@@ -39,3 +39,6 @@ Draft run 47639988228 (real voice): FAIL PACE on 2 sentences, last word 2.2 s be
 Draft run 47640779288 (real voice): DRAFT PASS 2c178259, 15 pass, 0 fail, 3 warn (LICENCE n/a, FLICKER A-B-A 5.4 at 10.3 s and 7.3 at 17.4 s at draft size, N5 high ticks 0.00); last word 16.2 s, 2.1 s before the end. To meet the card's 1.2-1.5 s: length 17.6 s (hook back at DUR-1.3, after the last word; zoom out DUR-0.95; loop move DUR-0.5). That tipped VARIETY to 61 % on the fake voice, so beat 2 now pushes the screen in to 1.25x after the tip (then 1.6x on the fix): VARIETY 39 %. Draft re-run next.
 Draft run 47641839813 (real voice, 17.6 s): DRAFT: PASS 0b8310c6 (PACE 2.84 w/s, ENDING 1.4 s, VARIETY 44 %, ELEMENTS longest 1.8 s; WARN LICENCE n/a, FLICKER jumps only, N5 high ticks 0.00); draft.md committed.
 PREFLIGHT-ALL: PASS 2cbe0bde (showreel-c3-play-button, 16 s)
+
+BUILDER-SESSION: session_01AYvWRkcnfMYdTFb3Y5njmY
+STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec)
