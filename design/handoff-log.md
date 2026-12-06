@@ -2382,3 +2382,14 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: STILLS CHECK: APPROVED in the card; "US" -> "American" (PRONUNCIATION); DUR 17.5 (voice estimate 16.2 s); small on-word landings with light underlays for ELEMENTS (a second measure + "TALL" on "purpose", "6 FT+", "LONG", a red underline under the squashed AHEAD on "flat", a cobalt tick by STOP on "Turns", the hook underline); config qa.subs [0.77, 0.83] (our captions sit at 78-82 %, below the Turns Out default band 66-80 %, which hid the chips); review items 5, 7, 14-20, PREMIUM, WAIVED LOOK GRADE; PREFLIGHT-ALL PASS cf79f731.
 - Left: ONE Draft (real voice), ONE render, Output QA, "render done" to the owner chat.
 - Lesson: OQA ELEMENTS skips the default subtitle band (c3: 66-80 % of the height); a reel whose captions sit lower must declare qa.subs or its landings above the captions are not seen. A thin 5 px pencil line on asphalt does not register; a cream chip does.
+## 2026-12-06 · claude/tech-ear-seal-draft1 · Builder: showreel-tech-ear-seal draft 1 FAIL, held
+- Done: client's go via the owner chat; ONE Draft (run 47651698036): FAIL 8a833544 on PACE ("It may just be the ear tip." at 6.25 words/s) and FLICKER (the panel's 560 px slide in and out, 7.6 s and 11.9 s). No render (owner chat: one draft, one render, stop on a fail). draft.md committed; review file carries BUILDER-SESSION and the owner chat's stills pass (the earlier branch claude/tech-ear-seal-stills-pass conflicted and is superseded by this one).
+- Left: the owner chat's yes to a second draft with the fix (panel travel about 140 px, sentence 2 slower, hits 10 % lower), then ONE render.
+- Lesson: a full-width panel slide (560 px in 0.4 s) jumps at 30 fps in the draft; slide UI panels a short distance (100-150 px) with a settle instead.
+## 2026-12-06 · claude/web-tel-draft · Builder: showreel-63-tel review items before the draft
+- Done: client go via the owner chat (6 Dec ~18:20 IST): review items 1-18, PREMIUM line, STILLS CHECK: APPROVED line (review file + direction card), voice AUTO line. preflight-all now fails only the dark-look Output QA checks of a light reel (LOOK, BLACKBG, BULK, DEMO) and EDGES from the push-in; waiver asked of the owner chat (as 61-selectall's).
+- Left: the waiver line, then ONE Draft, ONE render, Output QA, "render done". No draft dispatched yet.
+
+## 2026-12-06 · claude/web-tel-draft-go · Builder: showreel-63-tel waiver and DUR before the one draft
+- Done: owner chat waiver line (LOOK BLACKBG BULK DEMO EDGES VARIETY: light day, push-in to the edges, calm holds); DUR 17.0 s (voice estimate ends about 15.4-15.9 s); GO line; PREFLIGHT-ALL PASS 84ed841a.
+- Left: ONE Draft on main, ONE render, Output QA, "render done" to the owner chat (anything else failing: report and stop).

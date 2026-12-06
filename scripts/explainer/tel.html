@@ -622,7 +622,7 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#2f6bff' });   // the kit's tokens; the ground is painted off-white below (light day); ONE link-blue accent (hue 224: 40+ degrees from the last web reels 42, 156, 105)
   [['--ink', '#f2efe9'], ['--acc', '#2f6bff'], ['--red', '#d93a46'], ['--soft', 'rgba(47,107,255,.18)'], ['--dim', '#6b6e76']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   document.documentElement.style.background = document.body.style.background = '#f2efe9';
-  var TEXT = "Why won't this number call? Make it a link: tel, colon, then the number. Plain text only gets selected. With the link, one tap opens the call screen, number filled in. No copying, no typing. Follow for one fix a day.", DUR = 17.8;
+  var TEXT = "Why won't this number call? Make it a link: tel, colon, then the number. Plain text only gets selected. With the link, one tap opens the call screen, number filled in. No copying, no typing. Follow for one fix a day.", DUR = 17.0;
   // the fact, MDN <a> (mdn/content, read 6 Dec 2026): href "can use any URL scheme supported by browsers: Telephone numbers with tel: URLs" (example <a href="tel:+49.157.0156">);
   // "Cellular devices autodial the number"; browser-compat-data html.elements.a.href: Chrome 1, Firefox 1, Safari 1. The number is a UK drama number (Ofcom 020 7946 0xxx), the firm invented.
   var ACC = '#2f6bff', INK = '#17181c', Z = 1.4, SC = [270, 385], FOLD = 234;   // the push: the number grows to 425 css px (79 % of the width, x 30-455: clear of the right 120 px column), its centre at y 385; FOLD = the photo's height, folded away under the push
