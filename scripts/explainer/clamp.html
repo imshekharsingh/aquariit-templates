@@ -26,12 +26,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f3f
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.4),0 40px 80px -24px rgba(0,0,0,.85)}
 .media{position:absolute;left:14px;top:14px;width:447px;height:240px;border-radius:16px;overflow:hidden;background:#141519}
 .img,.pan{position:absolute;left:0;top:0;width:447px;height:240px}
-.img{background:linear-gradient(160deg,#e9dcc6 0%,#d8c6a8 100%)}
+.img{background:linear-gradient(160deg,#f3b46a 0%,#e0894a 100%)}
 .img svg{position:absolute;left:0;top:0}
 .pan{background:linear-gradient(160deg,#15171d,#0f1014)}
 .tag{position:absolute;left:14px;top:14px;height:30px;padding:0 11px;border-radius:8px;font:500 18px/30px var(--m);letter-spacing:.08em;white-space:nowrap}
 .tag.bad{background:rgba(20,10,12,.82);color:#ff6b78}
-.tag.ok{background:rgba(124,196,255,.14);color:var(--acc)}
+.tag.ok{background:rgba(255,194,74,.14);color:var(--acc)}
 .cnt{position:absolute;right:14px;top:14px;height:30px;padding:0 11px;border-radius:8px;background:rgba(20,18,16,.78);font:500 18px/30px var(--m);letter-spacing:.06em;color:#d8d4cc;white-space:nowrap}
 .pan .cnt{background:rgba(255,255,255,.06);right:auto;left:112px}
 .big{position:absolute;right:30px;top:40px;font:800 136px/108px var(--f);letter-spacing:-.06em;color:var(--acc)}
@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f3f
 .prow{position:absolute;left:22px;width:431px;height:34px}
 .price{position:absolute;left:0;top:0;font:800 28px/34px var(--t);color:#1b1d22}
 .stars{position:absolute;right:0;top:0;font:600 18px/34px var(--t);color:#6d6a63;white-space:nowrap}
-.btn{position:absolute;left:22px;width:431px;height:64px;border-radius:14px;background:#1d1f25;font:700 24px/64px var(--t);text-align:center;color:#f4f1ea}
+.btn{position:absolute;left:22px;width:431px;height:64px;border-radius:14px;background:var(--acc);font:700 24px/64px var(--t);text-align:center;color:#1b1406}
 .lb{position:absolute;font:500 20px/1 var(--m);letter-spacing:.1em;white-space:nowrap;z-index:5}
 #cap span{display:inline-block;margin-right:.24em}
 #fe{left:0;top:0}
@@ -609,9 +609,9 @@ var KM = (function(){
     if (el.__km !== html) { el.innerHTML = html; el.__km = html; } };
 })(KM);
 /*kithook:end*/
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7cc4ff' });   // near-black ground, ONE sky-blue accent (hue 205: 49 degrees from 61-selectall's mint 156, 78 from 60-sharp's orchid 283)
-  [['--ink', '#09090b'], ['--acc', '#7cc4ff'], ['--red', '#ff5f6d'], ['--soft', 'rgba(124,196,255,.22)'], ['--dim', '#a7acb8']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Where did the button go? Add line clamp two. Now every title stops at two lines, with three dots, and the button stays in the card. Even an enormous product name stays at two. Side by side, the clamped card keeps its button. Follow for one fix a day.", DUR = 17.6;
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ffc24a' });   // near-black ground, ONE gold accent (hue 42: 54+ degrees from the last web reels 156, 105, 235; Draft 1 HUE failed blue 205 against 56's 235)
+  [['--ink', '#09090b'], ['--acc', '#ffc24a'], ['--red', '#ff5f6d'], ['--soft', 'rgba(255,194,74,.22)'], ['--dim', '#a7acb8']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
+  var TEXT = "Where did the button go? Add line clamp two. Now every title stops at two lines, with three dots, and the button stays in the card. Even an enormous product name stays at two. Side by side, the clamped card keeps its button. Follow for one fix a day.", DUR = 18.15;
   // the fact, MDN line-clamp (mdn/content, read 6 Dec 2026): "allows limiting of the contents of a block to the specified number of lines"; browser-compat-data: every engine
   // ships it as -webkit-line-clamp (Chrome 6, Firefox 68, Safari 5), used with display: -webkit-box, -webkit-box-orient: vertical and overflow: hidden (the post text carries all four lines).
   var T1 = 'Fenwick &amp; Moss Speckled Stoneware Pour-Over Kettle with Bamboo Handle, Matte Oat Glaze, 1.2 Litre, for Gas and Induction Hobs, Gift Boxed';
@@ -632,13 +632,13 @@ var KM = (function(){
   $('imgA').innerHTML = KET + tagBits();
   $('tLong').innerHTML = T1; $('tClamp').innerHTML = T1; $('tTwo').innerHTML = T2; $('tB').innerHTML = T1;
   function body(pre, h, top){ top = top == null ? TOP : top; $('tb' + pre).style.top = top.toFixed(2) + 'px'; $('tb' + pre).style.height = h.toFixed(2) + 'px'; $('pr' + pre).style.top = (top + h + 14).toFixed(2) + 'px'; $('bt' + pre).style.top = (top + h + 62).toFixed(2) + 'px'; }
-  body('B', H5, 18); $('cardB').style.height = CROP + 'px';   // the broken copy for the proof, cropped to title, price and button: five lines push the price and the button out of the same box
+  body('B', H5, 18);   // the broken copy for the proof, cropped to title, price and button: five lines push the price and the button out of the same box
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = []; V.phrases(5).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 26) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });   // 30 px captions (60 px at 1080): a phrase over 26 characters splits
     KM.reset(DUR);
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.grow = [.1, .7];                                    // beat 1: the long title grows to five lines and pushes the price and the button out (one move, 0.6 s)
-    A.m1 = Math.max(2.2, (S[1] || 2.9) - .6);             // beat 2, state 1: the headline swaps first (0.35 s)
+    A.m1 = 2.2;                                           // beat 2, state 1: the headline swaps first (0.35 s); fixed in time so the fix is on screen by 3 s whatever the voice
     A.c1 = A.m1 + .4;                                     //   then ONE morph of the card: the photo slides up for the code panel while the title collapses to two lines, the 240 px number counts 5 -> 2 (0.45 s)
     A.m2 = Math.max(A.c1 + 2.2, (S[3] || 9.9) - .5);      // beat 2, state 2: the headline, then the title roll (a name twice as long, still two lines), 0.45 s
     A.h3 = Math.max(A.m2 + 2.0, (S[4] || 12.2) - .45);    // beat 3: the headline (0.35 s), then the fixed card shrinks right while the broken copy slides in from the left (0.5 s)
@@ -678,8 +678,8 @@ var KM = (function(){
     if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = hk < 1 ? prev : ''; hlKey = key; }
     $('h0').style.transform = 'translateY(' + ((1 - hk) * 50).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 50).toFixed(2) + 'px)';
     // ---- the fixed card's body: grows to five lines (beat 1), collapses to two (state 1), and stays ----
-    var g = EASE(P(t, A.grow[0], A.grow[1])), c = EASE(P(t, A.c1, A.c1 + .45)), h = mix(H2, mix(H5, H2, c), g);
-    var cp = EASE(P(t, A.pf, A.pf + .5)) * (1 - EASE(P(t, A.loop, A.loop + .45)));   // the proof crop: the photo or panel slides up out of the card and the card closes to title, price and button
+    var g = EASE(P(t, A.grow[0], A.grow[1])), c = E.inOut3(P(t, A.c1, A.c1 + .45)), h = mix(H2, mix(H5, H2, c), g);
+    var cp = E.inOut3(P(t, A.pf, A.pf + .5)) * (1 - E.inOut3(P(t, A.loop, A.loop + .45)));   // the proof crop: the photo or panel slides up out of the card and the card closes to title, price and button
     body('A', h, mix(TOP, 18, cp));
     var clamped = t >= A.c1 + .45 && t < DUR - .25;   // the real line-clamp once the collapse lands (the three dots); frame 0 and the last frame show the same unclamped first two lines
     var r2 = EASE(P(t, A.m2 + .4, A.m2 + .85)) * (1 - EASE(P(t, A.loop2, A.loop2 + .4)));   // the title roll: the long name leaves upward, the longer one rises in (and back on the loop)
@@ -687,21 +687,21 @@ var KM = (function(){
     $('tClamp').style.transform = $('tLong').style.transform = 'translateY(' + (-r2 * H2 * 1.1).toFixed(2) + 'px)';
     $('tTwo').style.transform = 'translateY(' + ((1 - r2) * H2 * 1.1).toFixed(2) + 'px)'; $('tTwo').style.visibility = r2 > 0 && r2 < 1 || r2 >= 1 ? 'visible' : 'hidden';
     // ---- the media: the photo slides up out and the code panel rises in (state 1); back on the loop ----
-    var mk = EASE(P(t, A.c1, A.c1 + .45)) * (1 - EASE(P(t, A.loop2, A.loop2 + .4)));
+    var mk = E.inOut3(P(t, A.c1, A.c1 + .45)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));   // in-out (Draft 1 POP: the front-loaded curve put 92 % of the panel's arrival in 2 frames)
     $('mdA').style.transform = 'translateY(' + (-cp * 270).toFixed(2) + 'px)'; $('imgA').style.transform = 'translateY(' + (-mk * 240).toFixed(2) + 'px)'; $('panA').style.transform = 'translateY(' + ((1 - mk) * 240).toFixed(2) + 'px)';
     var lines = Math.max(2, Math.min(5, Math.ceil(h / LH - .02))); if ($('num').textContent !== String(lines)) $('num').textContent = String(lines);
     // ---- the proof (owner chat fix 2, 6 Dec): stacked full width, BROKEN on top (slides in from the left), FIXED below (the hero closes to title, price and button and moves down), both 0.5 s ----
     var ay = mix(230, 486, cp), by = mix(300, 212, cp);   // the broken copy rises out from behind the hero as the hero closes and moves down (no text crosses the frame edge)
     $('cardA').style.top = ay.toFixed(2) + 'px'; $('cardA').style.height = mix(CH, CROP, cp).toFixed(2) + 'px';
-    $('cardB').style.top = by.toFixed(2) + 'px'; $('cardB').style.visibility = cp > 0 ? 'visible' : 'hidden';
-    $('lbA').style.left = '32px'; $('lbA').style.top = (ay - 28).toFixed(2) + 'px'; $('lbA').style.visibility = cp > .6 ? 'visible' : 'hidden';
-    $('lbB').style.left = '32px'; $('lbB').style.top = (by - 28).toFixed(2) + 'px'; $('lbB').style.visibility = cp > .6 ? 'visible' : 'hidden';
+    var bh = cl(ay - by - 26, 0, CROP); $('cardB').style.top = by.toFixed(2) + 'px'; $('cardB').style.height = bh.toFixed(2) + 'px'; $('cardB').style.visibility = bh > .5 ? 'visible' : 'hidden';   // clipped to the gap above the hero: it grows out of it, never sits under it
+    $('lbA').style.left = '32px'; $('lbA').style.top = (ay - 28).toFixed(2) + 'px'; $('lbA').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
+    $('lbB').style.left = '32px'; $('lbB').style.top = (by - 28).toFixed(2) + 'px'; $('lbB').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
     // ---- the light: a slow soft sheen across the card (life inside the held beats; not a move) ----
     var gx = 50 + 22 * Math.sin(t * 1.3), gy = 44 + 10 * Math.sin(t * .9 + 1);   // a soft spotlight drifting behind the card (light, not a move)
     $('vp').style.background = 'radial-gradient(62% 40% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,#30303a 0%,#141418 60%,#09090b 100%)';
     var sh = ((t * .6) % 1.6) - .3; $('cardA').style.backgroundImage = 'linear-gradient(115deg,rgba(255,255,255,0) ' + ((sh - .18) * 100).toFixed(1) + '%,rgba(255,255,255,.7) ' + (sh * 100).toFixed(1) + '%,rgba(255,255,255,0) ' + ((sh + .18) * 100).toFixed(1) + '%)';
     window.HOLDS = [[A.grow[1], A.m1], [A.c1 + .45, A.m2], [A.m2 + .85, A.h3], [A.pf + .5, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
-    var ps = ((t * .5 + .8) % 1.6) - .3; $('panA').style.backgroundImage = 'linear-gradient(115deg,rgba(124,196,255,0) ' + ((ps - .2) * 100).toFixed(1) + '%,rgba(124,196,255,.16) ' + (ps * 100).toFixed(1) + '%,rgba(124,196,255,0) ' + ((ps + .2) * 100).toFixed(1) + '%),linear-gradient(160deg,#15171d,#0f1014)';
+    var ps = ((t * .5 + .8) % 1.6) - .3; $('panA').style.backgroundImage = 'linear-gradient(115deg,rgba(255,194,74,0) ' + ((ps - .2) * 100).toFixed(1) + '%,rgba(255,194,74,.14) ' + (ps * 100).toFixed(1) + '%,rgba(255,194,74,0) ' + ((ps + .2) * 100).toFixed(1) + '%),linear-gradient(160deg,#15171d,#0f1014)';
     $('cardB').style.backgroundImage = $('cardA').style.backgroundImage;
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bk = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bk.toFixed(3);

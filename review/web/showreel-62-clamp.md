@@ -33,3 +33,11 @@ References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one com
 ## Builder, stills (6 Dec): one sheet, review/web/showreel-62-clamp.stills.jpg (ref 37 frame next to ours per beat, 270 px; ref times about ±4 s from the 8-frame sheet). Waiting for the owner chat's go or exact fixes before the draft.
 
 ## Builder, stills v2 (6 Dec): owner chat (session_01AYvWRiRctjzHvAhcUUzPv6) exact fixes 1-3 done on the sheet: card 88 % wide centred at 49.5 % with the caption right under it; proof stacked full width (BROKEN on top rising from behind, FIXED below, both cropped to title, price and button, words readable at 270 px); the rest kept. Waiting for the go.
+
+## Draft 1 (run 47642676238): FAIL 1d4288f8. Real voice 49 words in 15.4 s, ENDING 1.2 s, N14 -3 ms (PASS). Fails and what changed:
+- HUE: blue 205 sat 30 degrees from 56's 235 (no hue between 156 and 235 clears both by 40) -> ONE gold accent #ffc24a (hue 42), the Add to bag button in gold (the thing that vanishes now pops); demo-hues.json line added.
+- VIBRANCY 1.2 % (1.4 %): the product photo backdrop warmer (apricot) and the gold button.
+- POP 2.67 s / 16.37 s: the panel slide and the proof crop were front-loaded (92 % in 2 frames) -> in-out curve.
+- MUTE: the window was on "stops" (after the fix) -> qa.mute.after = [2.6, 4.1] (the morph).
+- BULK, DEMO: the subject is one warm-white card on black (ref 37's one lit component); asked the owner chat for the same waiver 61-selectall had.
+- Voice span 88 % -> voice starts at 1.5 s, DUR 18.15 s (target 77-85 %, ending 1.2-1.5 s); the payoff morph stays at 2.6 s.
