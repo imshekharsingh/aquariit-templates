@@ -2531,6 +2531,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Left (owner chat's call): the exit would pass with an ease that slows to a stop (out or inOut, 0.5 s) at about 12 % size before it hides, so the last step is tiny.
 - Lesson: kill a background watcher before starting another one for the same event (TaskStop), or it fires a duplicate run; and never end a move at full speed into a hide: the draft FLICKER gate reads the last step as a jump.
 
+## 2026-12-06 · claude/review-c3-road-words · Reviewer: showreel-c3-road-words render 2 NOT READY (v2)
+- Done: judged the MP4 (run 47664282425) frame by frame; all measurable targets pass; three small glitches: grey bar over the hook at 0.70 s (1 frame), caption double-exposure at 8.63 s (1 frame), hook-word swap ghosting at 16.37-16.50 s. EXACT FIX in review/c3/showreel-c3-road-words.md. captions.json unchanged (hidden).
+- Left: owner chat's call: render 3 (needs the client's yes and a cost estimate) or post v2 as is. MUTCD 3B.20 lines 05/07 not re-read by me (host blocked in this session); needs a session with access.
 ## 2026-12-06 · claude/c3-road-words-oqa · Builder: showreel-c3-road-words render 2 Output QA PASS
 - Done: render 2 run 47664282425 (parts=3) OUTPUT QA: PASS (warns: FLICKER small at 0.70 s, LOOK waived, LICENCE); item 13 in the review file. Still hidden until the reviewer's CRITIC: READY.
 - Left: the reviewer (independent session) on the final MP4; the owner chat unhides on READY.
@@ -2539,3 +2542,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/tech-ear-seal-fix6 · Builder: showreel-tech-ear-seal word lifts in after the panel
 - Done: owner chat's yes: LEAK and the hook stay hidden while the panel shrinks into Play, then lift back in (0.35 s); tip grows after that. WAIVED: FLICKER line added (owner chat's wording, 13.4-14.3 s).
 - Left: ONE Draft; PASS (FLICKER as WARN) -> render 2, Output QA, "render done"; any other fail -> stop and report.
+## 2026-12-06 · claude/tech-ear-seal-draft6-fail · Builder: showreel-tech-ear-seal draft 6 FAIL, stopped
+- Done: Draft 6 (run 47668180659) FAIL on FLICKER only: one jump 13.60-13.70 s (22.0) mid-shrink, where the panel uncovers the bright LEAK word and hook in about 3 frames. Frame strip committed (review/tech/showreel-tech-ear-seal.draft6-flicker.jpg). Stopped as agreed; render 1 (NOT READY v1) stays the only MP4.
+- Lesson: the draft's FLICKER "jump" reads a large bright area being uncovered quickly (here 316 px white type) as a jump, whatever moves; keep the word hidden under the panel and bring it in with its own move after the panel has gone, or exit the panel over a dim area.
