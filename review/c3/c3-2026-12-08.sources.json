@@ -1,0 +1,11 @@
+{
+ "note": "Candidate topic sources for the Tue 8 Dec Turns Out reel, read through the Sources workflow before the pick (the session cannot reach these hosts).",
+ "sources": [
+  {"note": "mat: bottom border wider", "url": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/matting-works-paper.html"},
+  {"note": "mat: bottom border wider", "url": "https://www.nps.gov/museum/publications/conserveogram/13-01.pdf"},
+  {"note": "circle drawn bigger than a square (keylines)", "url": "https://m2.material.io/design/iconography/product-icons.html"},
+  {"note": "circle drawn bigger than a square (keylines)", "url": "https://m2.material.io/design/iconography/system-icons.html"},
+  {"note": "equal letter spacing looks uneven (kerning)", "url": "https://fonts.google.com/knowledge/glossary/kerning"},
+  {"note": "round letters overshoot", "url": "https://fonts.google.com/knowledge/glossary/overshoot"}
+ ]
+}
