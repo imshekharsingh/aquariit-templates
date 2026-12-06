@@ -4502,5 +4502,41 @@
    "R-ref 6 Dec 2026 (b): ref 32 (cards, chapter rail, compare table)"
   ],
   "hidden": true
+ },
+ "showreel-c3-play-button": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Turns Out · Centred, yet off. (ref 35 pattern: a tablet's play button, centred by its box, tips the red pencil beam left; three quarters of the triangle sits left of centre; slide it right a sixth of its width and the beam levels)",
+  "note": "7 Dec 2026, look v2 + the pencil line as a beam on a pivot (refs-report-2026-12-06b). Everything drawn in code; no brand, logo or person.",
+  "postOn": "2026-12-07",
+  "hidden": true,
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "This play button is perfectly centred. That's why it looks wrong. ▶️\n\nTurns out, your eye centres a shape by its weight, not by the box around it. Three quarters of a play triangle sits on its flat side, so a box-centred triangle looks shoved left.\n\nThe fix: slide it right until its centre of weight sits on the circle's centre, about a sixth of its width.\n\nSend this to the friend who centres everything by the numbers. Did you see it lean left before the beam did?",
+  "keywords": [
+   "optical centre play button",
+   "play button not centered",
+   "optical alignment",
+   "visual weight design",
+   "ui design tips",
+   "icon design tips"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#uidesign",
+   "#icondesign",
+   "#graphicdesign",
+   "#visualdesign"
+  ],
+  "sources": [
+   {
+    "title": "Triangle Centroid (Wolfram MathWorld): the centroid lies one third of the way from a side to the opposite vertex",
+    "url": "https://mathworld.wolfram.com/TriangleCentroid.html"
+   },
+   {
+    "title": "The role of symmetry in determining perceived centers within shapes (Proffitt et al., Perception & Psychophysics; listing at UVA)",
+    "url": "https://uva.theopenscholar.com/dennis-proffitt/publications/role-symmetry-determining-perceived-centers-within-shapes"
+   }
+  ]
  }
 }
