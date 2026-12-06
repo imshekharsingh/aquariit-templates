@@ -16,26 +16,24 @@
 #hook .l1{font:400 54px/1 var(--serif)}
 #hook .l2{height:112px;margin-top:2px;overflow:hidden}
 #hook .w{font:italic 400 108px/1 var(--serif);top:2px}
-#set{left:0;top:0;width:540px;height:960px;perspective:820px;perspective-origin:270px 300px}
-#tsh{left:34px;top:326px;width:472px;height:380px;border-radius:10px;background:rgba(40,30,15,.0);box-shadow:0 26px 40px rgba(40,30,15,.34),0 5px 10px rgba(40,30,15,.24);transform-origin:50% 100%}
-#tile{left:27px;top:312px;width:486px;height:392px;transform-origin:50% 50%;transform-style:preserve-3d}
-#tile svg{position:absolute;left:0;top:0;width:486px;height:392px;display:block;border-radius:6px;overflow:hidden}
-#band{top:738px}
+#tsh{left:28px;top:322px;width:484px;height:416px;border-radius:10px;box-shadow:0 26px 40px rgba(40,30,15,.34),0 5px 10px rgba(40,30,15,.24)}
+#tile{left:21px;top:310px;width:498px;height:428px;border-radius:8px;overflow:hidden;perspective:560px;perspective-origin:249px 70px;background:linear-gradient(#efe9de 0%,#e3dccf 14%,#c9c2b5 17%,#b9b2a6 100%)}
+#plane{position:absolute;left:-451px;top:-1372px;width:1400px;height:1800px;transform-origin:700px 100%}
+#plane svg{position:absolute;left:0;top:0;width:1400px;height:1800px;display:block}
+#haze{position:absolute;left:0;top:0;width:498px;height:428px;pointer-events:none;opacity:0;background:linear-gradient(rgba(228,221,208,1) 0%,rgba(228,221,208,.95) 15%,rgba(205,198,186,.55) 22%,rgba(205,198,186,0) 46%)}
+#band{top:740px}
 #cap{top:748px;left:32px;width:476px;text-align:center}
-#ro{left:40px;top:706px;width:460px;height:40px;overflow:hidden;text-align:center;z-index:30}
-#ro .r{position:absolute;left:0;right:0;top:0;font:500 27px/40px var(--mono);letter-spacing:.06em;white-space:nowrap}
 /*css:end*/
 /*stage:begin*/
 /*stage:end*/
 /*board:begin*/
-<div id="sbox" data-subject style="position:absolute;left:27px;top:312px;width:486px;height:392px"></div>
-<div id="set" class="a"><div id="tsh" class="a"></div><div id="tile" class="a"><svg id="road" viewBox="0 0 486 392"></svg></div></div>
+<div id="sbox" data-subject style="position:absolute;left:21px;top:310px;width:498px;height:428px"></div>
+<div id="tsh" class="a"></div><div id="tile" class="a"><div id="plane"><svg id="road" viewBox="0 0 1400 1800"></svg></div><div id="haze"></div></div>
 <svg id="pen" class="a" viewBox="0 0 540 960" style="left:0;top:0;width:540px;height:960px;pointer-events:none"><defs><linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2553b"/><stop offset=".5" stop-color="#c63a22"/><stop offset="1" stop-color="#8f2614"/></linearGradient><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d6b0"/><stop offset="1" stop-color="#c79c6c"/></linearGradient><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4da"/><stop offset=".5" stop-color="#a9a399"/><stop offset="1" stop-color="#77716a"/></linearGradient></defs>
 <g transform="rotate(-7 300 880)"><rect x="150" y="887" width="300" height="16" rx="3" fill="rgba(40,30,15,.18)" style="filter:blur(4px)"/>
 <rect x="160" y="872" width="250" height="18" fill="url(#pw)"/><rect x="160" y="877" width="250" height="2" fill="rgba(255,255,255,.25)"/><rect x="160" y="884" width="250" height="1.5" fill="rgba(0,0,0,.18)"/>
 <rect x="140" y="872" width="22" height="18" fill="url(#pf)"/><rect x="122" y="873" width="20" height="16" rx="5" fill="#d98a8a"/>
 <path d="M410 872 L452 881 L410 890 Z" fill="url(#pc)"/><path d="M442 879 L452 881 L442 883 Z" fill="#3a2c22"/></g></svg>
-<div id="ro" class="a"><div class="r" id="ro0"></div><div class="r" id="ro1"></div></div>
 /*board:end*/
 /*script:begin*/
 (function(){
@@ -44,24 +42,29 @@
   var TEXT = "These road letters look stretched. That's on purpose. US road rules ask for letters six feet or more tall, drawn long. From the driver's seat, the stretch disappears. Paint them normal, and they squash flat. Turns out, they're drawn for your angle.";
   var DUR = 18.0, V, PH, A = {};
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', PAINT = '#F3F0E8';
-  var SY = 3.0;                         // the stretch: letters drawn 2.6x taller than plain
-  var TILT = 66, TS = 1.4;             // the driver's angle: the tile tips back 64 deg about its near edge (and the camera comes a little closer)
-  // the road tile, 486 x 392: asphalt, a yellow double centre line at the left, a white edge line at the right, STOP AHEAD between
+  var SY = 3.0;                         // the stretch: letters drawn 3x taller than plain
+  var TILT = 77, TS = 1.6;                        // the driver's angle: the road plane tips back about the window's near edge; its far end runs to a horizon
+  var O = 1372;                         // the plane is 1800 long; the window (498 x 428) shows its last 428 from above
+  // the road plane: asphalt, a yellow double centre line at the left, a white edge line at the right, STOP AHEAD near the driver
   function road(){ var g = '';
     g += '<defs><filter id="asf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.35"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
       '<filter id="wear" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>' +
-      '<linearGradient id="asl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4844"/><stop offset=".5" stop-color="#3a3835"/><stop offset="1" stop-color="#2c2a28"/></linearGradient>' +
-      '<radialGradient id="kl" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff6e6" stop-opacity=".16"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient></defs>';
-    g += '<rect width="486" height="392" fill="url(#asl)"/><rect width="486" height="392" fill="#bdb8ae" filter="url(#asf)" opacity=".55"/>';
-    // a sealed crack and a few darker patches (wear), and glass-bead sparkle in the paint
-    g += '<path d="M330 0 C322 40 340 70 326 110 S318 170 332 210" stroke="#1d1c1a" stroke-width="3" fill="none" opacity=".55"/><ellipse cx="120" cy="300" rx="70" ry="26" fill="#000" opacity=".08"/>';
-    g += '<g filter="url(#wear)"><rect x="40" y="0" width="7" height="392" fill="#E8B321"/><rect x="53" y="0" width="7" height="392" fill="#E8B321"/><rect x="444" y="0" width="9" height="392" fill="' + PAINT + '"/></g>';
-    g += '<g id="wAhead" filter="url(#wear)"><text id="tAhead" x="252" y="166" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="60" letter-spacing="2" fill="' + PAINT + '">AHEAD</text></g>';
-    g += '<g id="wStop" filter="url(#wear)"><text x="252" y="356" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="60" letter-spacing="2" fill="' + PAINT + '" transform="translate(0 356) scale(1 ' + SY + ') translate(0 -356)">STOP</text></g>';
-    // the red pencil measure up the side of STOP, its label, the cobalt tick and the red cross for beat 3
-    g += '<path id="meas" d="M128 354 V227 M120 354 h16 M120 227 h16" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
-    g += '<text id="mlab" x="112" y="298" text-anchor="end" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="' + PAINT + '" stroke="' + RED + '" stroke-width="6" paint-order="stroke" stroke-linejoin="round" opacity="0">6 FT+</text>';
-    g += '<rect width="486" height="392" fill="url(#kl)"/>';
+      '<linearGradient id="asl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34322f"/><stop offset=".5" stop-color="#46443f"/><stop offset="1" stop-color="#34322f"/></linearGradient>' +
+      '<radialGradient id="kl" cx=".3" cy=".83" r=".35"><stop offset="0" stop-color="#fff6e6" stop-opacity=".14"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient></defs>';
+    g += '<rect width="1400" height="1800" fill="#9d968a"/><rect width="1400" height="1800" fill="#5a554c" filter="url(#asf)" opacity=".6"/>';   // gravel verges
+    g += '<g transform="translate(451 0)"><rect x="-420" width="990" height="1800" fill="url(#asl)"/><rect x="-420" width="990" height="1800" fill="#bdb8ae" filter="url(#asf)" opacity=".55"/>' +
+      '<rect x="-404" width="9" height="1800" fill="' + PAINT + '" filter="url(#wear)"/>';   // the opposite lane and its edge line
+    // wear: a sealed crack, darker patches and tyre tracks along the lane
+    g += '<path d="M336 ' + O + ' C328 ' + (O + 40) + ' 346 ' + (O + 70) + ' 332 ' + (O + 110) + ' S324 ' + (O + 170) + ' 338 ' + (O + 210) + '" stroke="#1d1c1a" stroke-width="3" fill="none" opacity=".55"/><path d="M200 700 C206 900 196 1100 204 1300" stroke="#1d1c1a" stroke-width="2.5" fill="none" opacity=".4"/>' +
+      '<ellipse cx="120" cy="' + (O + 300) + '" rx="70" ry="26" fill="#000" opacity=".08"/><ellipse cx="330" cy="900" rx="90" ry="40" fill="#000" opacity=".07"/>' +
+      '<rect x="128" y="0" width="54" height="1800" fill="#000" opacity=".05"/><rect x="330" y="0" width="54" height="1800" fill="#000" opacity=".05"/>';
+    g += '<g filter="url(#wear)"><rect x="40" y="0" width="7" height="1800" fill="#E8B321"/><rect x="53" y="0" width="7" height="1800" fill="#E8B321"/><rect x="446" y="0" width="9" height="1800" fill="' + PAINT + '"/></g>';
+    g += '<g filter="url(#wear)"><text id="tAhead" x="252" y="' + (O + 186) + '" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="62" letter-spacing="2" fill="' + PAINT + '">AHEAD</text></g>';
+    g += '<g filter="url(#wear)"><text x="252" y="' + (O + 398) + '" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="62" letter-spacing="2" fill="' + PAINT + '" transform="translate(0 ' + (O + 398) + ') scale(1 ' + SY + ') translate(0 ' + (-(O + 398)) + ')">STOP</text></g>';
+    // the red pencil measure up the side of STOP and its label
+    g += '<path id="meas" d="M126 ' + (O + 396) + ' V' + (O + 264) + ' M118 ' + (O + 396) + ' h16 M118 ' + (O + 264) + ' h16" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
+    g += '<text id="mlab" x="110" y="' + (O + 338) + '" text-anchor="end" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="' + PAINT + '" stroke="' + RED + '" stroke-width="6" paint-order="stroke" stroke-linejoin="round" opacity="0">6 FT+</text>';
+    g += '<rect width="498" height="1800" fill="url(#kl)"/></g>';
     return g; }
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
@@ -93,41 +96,33 @@
     if (!h._b) { h.innerHTML = '<span class="l1">Road words, painted</span><span class="l2"><span class="w" id="hr" style="color:' + RED + '">stretched.</span><span class="w" id="hb" style="color:' + BLUE + '">normal.</span></span>'; h._b = 1; }
     var sw = E.out3(P(t, A.dis - .1, A.dis + .25)) * (1 - E.inOut3(P(t, A.hb, A.hb + .3)));
     $('hr').style.transform = 'translateY(' + (-116 * sw).toFixed(2) + 'px)'; $('hb').style.transform = 'translateY(' + (116 * (1 - sw)).toFixed(2) + 'px)'; }
-  // the readout under the tile: the old line slides up out of its slot, then the new one rises (0.36 s)
-  var RO = [[0, 'TOP VIEW · 6 FT+ TALL', INK], [0, "DRIVER'S VIEW", BLUE], [0, 'PLAIN · SQUASHED', RED], [0, 'TOP VIEW · 6 FT+ TALL', INK]];
-  function readout(t){ RO[1][0] = A.dis - .1; RO[2][0] = A.sq + .3; RO[3][0] = A.back;
-    var cur = 0; for (var i = 1; i < RO.length; i++) if (t >= RO[i][0]) cur = i;
-    var k = cur ? P(t, RO[cur][0], RO[cur][0] + .36) : 1, ko = E.inOut3(cl(k * 2)), kn = E.out3(cl(k * 2 - 1)), a = $('ro0'), b = $('ro1'), prev = RO[Math.max(0, cur - 1)], now = RO[cur];
-    b.textContent = now[1]; b.style.color = now[2]; b.style.transform = 'translateY(' + ((1 - kn) * 40).toFixed(2) + 'px)'; b.style.visibility = k >= .5 ? 'visible' : 'hidden';
-    a.textContent = prev[1]; a.style.color = prev[2]; a.style.transform = 'translateY(' + (-ko * 40).toFixed(2) + 'px)'; a.style.visibility = cur && k < .5 ? 'visible' : 'hidden'; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     // the camera: one slow push 1.00 -> 1.015 and a whole-cycle hand-held drift, eased back under the loop move (frame 0 = last frame)
     var z = 1 + .015 * E.out3(P(t, 0, 10)) * (1 - E.inOut3(P(t, A.back - .3, DUR))), cx = 270, cy = 520;
     var w2 = 2 * Math.PI / DUR, dx = 2 * Math.sin(3 * w2 * t) + .8 * Math.sin(7 * w2 * t + 2) - .8 * Math.sin(2), dy = 1.6 * Math.sin(4 * w2 * t + 1) + .5 * Math.sin(9 * w2 * t) - 1.6 * Math.sin(1);
     $('world').style.transform = 'translate(' + (cx * (1 - z) + dx).toFixed(2) + 'px,' + (cy * (1 - z) + dy).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
-    // the tilt: flat (top view) -> the driver's angle on "seat" (0.6 s, in-out) -> flat again on the loop
+    // the tilt: top view -> the driver's angle on "seat" (0.6 s, in-out): the plane tips back about the window's near edge, the lane lines
+    // run to a horizon and the far road fades into haze; flat again on the loop
     var k = E.inOut3(P(t, A.tilt, A.tilt + .6)) * (1 - E.inOut3(P(t, A.back, A.back + .5)));
-    var ang = TILT * k, s = 1 + (TS - 1) * k, ty = -34 * k;
-    $('tile').style.transform = 'translateY(' + ty.toFixed(2) + 'px) rotateX(' + ang.toFixed(3) + 'deg) scale(' + s.toFixed(4) + ')';
-    $('tsh').style.transform = 'translateY(' + ty.toFixed(2) + 'px) rotateX(' + ang.toFixed(3) + 'deg) scale(' + s.toFixed(4) + ')';
-    $('tsh').style.opacity = (1 - k).toFixed(3);
+    $('plane').style.transform = 'scale(' + (1 + (TS - 1) * k).toFixed(4) + ') rotateX(' + (TILT * k).toFixed(3) + 'deg)';
+    $('haze').style.opacity = cl(k * 1.4).toFixed(3);
     // beat 3: AHEAD shrinks to plain proportions (stretch SY -> 1) and its paint warms to vermilion; back to stretched on the loop
     var q = E.inOut3(P(t, A.sq, A.sq + .45)) * (1 - E.inOut3(P(t, A.back, A.back + .5))), sy = mix(SY, 1, q);
-    $('tAhead').setAttribute('transform', 'translate(0 166) scale(1 ' + sy.toFixed(4) + ') translate(0 -166)');
+    $('tAhead').setAttribute('transform', 'translate(0 ' + (O + 186) + ') scale(1 ' + sy.toFixed(4) + ') translate(0 ' + (-(O + 186)) + ')');
     $('tAhead').setAttribute('fill', 'rgb(' + [mix(243, 217, q), mix(240, 58, q), mix(232, 34, q)].map(Math.round).join(',') + ')');
     // beat 1 landings: the red measure runs up STOP (by 0.6 s), "6 FT+" lands on "six"; both leave before the tilt
     var mo = E.inOut3(P(t, A.now - .1, A.now + .3));
     $('meas').style.strokeDashoffset = (1 - E.out3(P(t, A.mark, A.mark + .4)) * (1 - mo)).toFixed(4);
     var lk = E.back(P(t, A.six - .05, A.six + .3), 1.6) * (1 - mo);
-    $('mlab').setAttribute('opacity', lk > .01 ? 1 : 0); $('mlab').setAttribute('transform', 'translate(112 298) scale(' + Math.max(0, lk).toFixed(3) + ') translate(-112 -298)');
+    $('mlab').setAttribute('opacity', lk > .01 ? 1 : 0); $('mlab').setAttribute('transform', 'translate(110 ' + (O + 338) + ') scale(' + Math.max(0, lk).toFixed(3) + ') translate(-110 ' + (-(O + 338)) + ')');
     $('warm').style.opacity = (E.out3(P(t, A.dis, A.dis + .6)) * (1 - P(t, A.sq, A.sq + .4))).toFixed(3);
-    readout(t); hook(t); caps(t);
+    hook(t); caps(t);
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
   $('road').innerHTML = road(); $('folio').textContent = 'TURNS OUT · Nº 20';
-  Promise.all(["italic 108px 'Instrument Serif'", "54px 'Instrument Serif'", "600 31px 'Inter Tight'", "700 60px 'Inter Tight'", "500 27px 'JetBrains Mono'"].map(function(f){ return document.fonts.load(f); }))
+  Promise.all(["italic 108px 'Instrument Serif'", "54px 'Instrument Serif'", "600 31px 'Inter Tight'", "700 62px 'Inter Tight'", "500 22px 'JetBrains Mono'"].map(function(f){ return document.fonts.load(f); }))
     .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 /*script:end*/
