@@ -2439,3 +2439,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: judged the final MP4 (16.6 s) against the direction card, premium-standard, owner-bar and the studio rules. CRITIC: NOT READY (v1): the 9-15.3 s call-sheet hold is dead and its lower band blank, and the loop return (15.7-16.2 s) ghosts the card and crosses two headlines. Captions entry left hidden. EXACT FIX in review/web/showreel-63-tel.md.
 - Lesson: a calm hold needs one slow thing alive inside the object; a payoff sheet that never dials states the result, it does not show it.
 - Left: the builder applies the fix; render 3 needs the owner chat's yes with a cost estimate.
+
+## 2026-12-06 · claude/review-c3-play-button · Reviewer: showreel-c3-play-button CRITIC: READY (v1)
+- Done: judged the final MP4 frame by frame (ring 0.9-1.2 s and retract 4.0-4.3 s clean; ~10.3 s readout swap garbles for one frame, nit); geometry checked (3/4 left of centre, centroid 1/6 left); captions entry set hidden false and style record added.
+- Left: nits for any later pass: last frame has the ghost outline (not equal to frame 0), readout swap clip at 10.3 s, tablet corner at the frame edge.

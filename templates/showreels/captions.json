@@ -4509,9 +4509,20 @@
   "concept": "Turns Out · Centred, yet off. (ref 35 pattern: a tablet's play button, centred by its box, tips the red pencil beam left; three quarters of the triangle sits left of centre; slide it right a sixth of its width and the beam levels)",
   "note": "7 Dec 2026, look v2 + the pencil line as a beam on a pivot (refs-report-2026-12-06b). Everything drawn in code; no brand, logo or person.",
   "postOn": "2026-12-07",
-  "hidden": true,
+  "hidden": false,
   "postAt": "14:00",
   "aiLabel": false,
+  "style": {
+   "lengthS": 17.4,
+   "wordsPerS": 2.53,
+   "shotChanges": 0,
+   "hookType": "contrast",
+   "look": "light",
+   "hero": "a play-button triangle on a tilting tablet",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "config"
+  },
   "caption": "This play button is perfectly centred. That's why it looks wrong. ▶️\n\nTurns out, a play triangle is heavy on its flat side: three quarters of its area sits left of its box's centre, and its centre of weight is a sixth of its width off to the left.\n\nThe fix: slide it right by that sixth, so its centre of weight sits on the circle's centre.\n\nSend this to the friend who centres everything by the numbers. Did you see it lean left before the beam did?",
   "keywords": [
    "optical centre play button",
