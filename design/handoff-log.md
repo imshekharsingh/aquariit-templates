@@ -2496,3 +2496,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 4 (run 47664279791) FAIL on FLICKER only: A-B-A flicker 13.73-13.93 s while the text-filled panel slides off (0.9 s); every other check passed (N14 PASS since draft 3). Owner chat's limit reached (one draft plus one more): no render 2. draft.md committed.
 - Left (owner chat's call): the reviewer's other three fixes are in the scene (word clear, Apple's wording, hits); only the panel exit blocks. Cheapest exit that avoids sliding text over the frame: the panel's text dims in its first 0.1 s and the slab slides off (an empty slab for about 0.4 s), or the panel shrinks back into the play button (scale, no travel), or it drops behind the earbud (one short move). One more Draft (about $1-2) then render 2.
 - Lesson: the draft FLICKER gate reads text sliding across 16x9 tiles as A-B-A flicker at 30 fps even at 0.9 s; avoid exits that slide text across the frame; shrink, drop behind, or clear the text first.
+
+## 2026-12-06 · claude/web-tel-stop2 · Builder: showreel-63-tel draft 6 FAIL (POP again), stopped
+- Done: Draft 6 (run 47664761027) FAIL 26bd9362 only POP 8.17 s; N14 PASS. My visibility diagnosis was wrong (draft 4 had the line and passed POP; draft 5 changed sound only): POP at the sheet's arrival is at the threshold and flips between runs. Not rendered; v1 stays the only MP4.
+- Left: the owner chat's call (candidate fix: a 0.5 s sheet slide and the tap ring 0.1 s earlier, then a Draft and render 2).
+- Lesson: before blaming a line, check it against the drafts that passed with it; a FAIL that appears on a sound-only change is a borderline measure, so widen the margin (slower arrival), don't toggle code.
