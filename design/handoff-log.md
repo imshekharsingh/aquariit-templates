@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-06 · claude/web-dark-light-alternate · owner chat: web alternates dark and light
+- Client 6 Dec: web follows dark - light - dark. rules-web.md item 8: 7 Dec dark, 8 Dec light, and on; the builder takes the opposite of the previous web reel's look.
+- 6 Dec: all three reels READY and visible for 14:00 IST (web 61-selectall v2, tech clipboard v2, Turns Out push-door v3 after a 3rd render the client approved up to $5; real Turns Out cost about $2.71 builder plus the reviewer session at $7.19 lifetime, over the $5).
+- Lessons: READY alone does not post a reel (captions hidden:false needed); reviewers on a fresh, cheaper session per pass; check a session's real cost before each re-check.
+- Open with the client: per-reel cap to Tuesday ($15, $25 or fewer reels); rule cleanup session (~$2-3). Owner chat moves to a fresh session per day again (client 6 Dec).
+
 ## 2026-12-06 · claude/hold-rebuilds-6dec · owner chat: both rebuilds held
 - Client 01:00 IST 6 Dec: Turns Out stretched-photo and tech stolen-device judged not good enough; both hidden with hold notes (design/rebuild-report-2026-12-06.md). No Turns Out on 6 Dec, no tech on 7 Dec. Turns Out and tech builds paused until the client reads the method change. Web posts as normal on the proven web method.
 
