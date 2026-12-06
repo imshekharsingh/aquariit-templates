@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Weak noise cancelling? Check the tip</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* @techin20sec ear-seal, "LEAK" -> "SEAL" (8 Dec 2026). Tech look v2 (design/rules-tech.md L2) with the craft of watch-unlock (one lit product, a light
+   pool, a floor reflection, dust in the light) and the PATTERN of app ref 36's premium beats (design/refs-report-2026-12-06b.md "Also noted", patterns only):
+   monumental type edge to edge behind ONE lit product that overlaps its foot, a key light from above and a grounded pool, small mono labels. ONE earbud
+   (drawn generically by us, no logo) sits in a machined test collar: at frame 0 a gap round its medium tip leaks noise (amber light and particles); a
+   settings panel slides over the word for the seal test; the tip grows to the next size, the gap closes, the light turns blue and the word becomes SEAL.
+   Facts: Apple Support, "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849), read 6 Dec 2026. Every frame is a pure function of t;
+   the last frame is frame 0. */
+:root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--key:#8fbaff;--amb:#ff9a5a;--ink:#14161a}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#131518;color:#f2f3f5;font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 340px 380px at 430px 650px,#262b31 0%,#1f2328 42%,#17191d 72%,#121417 100%)}
+#lp{left:-270px;top:-240px;width:540px;height:960px;background:radial-gradient(ellipse 230px 190px at 270px 480px,rgba(190,215,255,.10),rgba(190,215,255,0) 100%)}
+#cone{left:70px;top:0;width:400px;height:640px;background:linear-gradient(rgba(170,200,255,.07),rgba(170,200,255,.025) 60%,rgba(170,200,255,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);-webkit-mask-image:linear-gradient(rgba(0,0,0,.2),#000 40%,rgba(0,0,0,.4));mask-image:linear-gradient(rgba(0,0,0,.2),#000 40%,rgba(0,0,0,.4))}
+#pa,#pb{left:-120px;top:546px;width:780px;height:300px}
+#pa{background:radial-gradient(ellipse 250px 70px at 390px 120px,rgba(255,150,90,.26),rgba(255,150,90,0) 100%)}
+#pb{background:radial-gradient(ellipse 270px 76px at 390px 120px,rgba(143,186,255,.34),rgba(143,186,255,0) 100%);opacity:0}
+#floor{left:-60px;top:617px;width:660px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.06) 30%,rgba(255,255,255,.06) 70%,rgba(255,255,255,0))}
+#dust{left:0;top:0;width:540px;height:960px}
+#dust i{position:absolute;width:4px;height:4px;border-radius:50%;background:#dfe6f0}
+/* the monumental word behind the product (ref 36's pattern; our word, our metal) */
+#mw{left:0;top:190px;width:540px;height:172px;overflow:hidden}
+.mw{position:absolute;left:0;top:0;width:510px;text-align:center;white-space:nowrap;font:800 158px/196px var(--f);letter-spacing:-.045em;color:transparent;background:linear-gradient(#ffffff 8%,#dfe4ea 40%,#a3aab3 72%,#5c636c 100%);-webkit-background-clip:text;background-clip:text}
+#hk{left:0;top:134px;width:510px;height:44px;text-align:center;font:600 28px/40px var(--f);letter-spacing:-.02em;color:#c9cdd2}
+/* the product: one earbud in a machined collar, lit from above; its reflection on the floor */
+#prod,#refl{left:-26px;top:382px;width:515px;height:253px;overflow:visible}
+#refl{top:599px;transform:scaleY(-1);transform-origin:50% 50%;opacity:.26;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 62%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 62%)}
+#shd{left:46px;top:598px;width:430px;height:40px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
+#lk{left:-26px;top:382px;width:515px;height:253px;overflow:visible}
+/* the tag on a leader: tip size and seal state */
+#tag{left:0;top:0;width:540px;height:960px;overflow:visible}
+#chip{left:120px;top:634px;width:300px;height:40px;border-radius:20px;background:linear-gradient(#22262b,#191c20);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,255,255,.06),0 10px 24px -10px rgba(0,0,0,.8);overflow:hidden}
+.ct{position:absolute;left:0;top:0;width:300px;height:40px;text-align:center;font:500 18px/40px var(--m);letter-spacing:.05em;white-space:nowrap;color:#c9cdd2}
+.ct i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 10px 1px 0;vertical-align:middle}
+/* the settings panel (our own drawn interface) */
+#pan{left:24px;top:124px;width:456px;height:282px;border-radius:26px;background:linear-gradient(#1f2327,#16191c);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.07),0 30px 50px -20px rgba(0,0,0,.9)}
+#crumb{left:26px;top:24px;width:420px;font:500 18px/22px var(--m);letter-spacing:.04em;color:#7d848c;white-space:nowrap}
+#crumb b{font-weight:500}
+#ptl{left:26px;top:58px;font:700 34px/42px var(--f);letter-spacing:-.03em;color:#f2f3f5;white-space:nowrap}
+#psub{left:26px;top:102px;font:500 18px/22px var(--m);letter-spacing:.04em;color:#7d848c;white-space:nowrap}
+#play{left:364px;top:52px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#a9c9ff,#6f9ff0);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 0 22px rgba(143,186,255,.45)}
+#play b{position:absolute;left:25px;top:20px;width:0;height:0;border-left:20px solid #10233f;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.prow{position:absolute;left:18px;width:420px;height:56px;border-radius:16px;background:rgba(255,255,255,.035)}
+.prow small{position:absolute;left:16px;top:17px;font:500 18px/22px var(--m);letter-spacing:.06em;color:#8e949b}
+.prow strong{position:absolute;left:112px;top:12px;font:600 25px/32px var(--f);letter-spacing:-.02em;white-space:nowrap}
+.prow i{position:absolute;right:18px;top:20px;width:16px;height:16px;border-radius:50%}
+#cap{left:30px;top:690px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
+#cap span{display:inline-block;margin-right:.24em}
+#band{left:0;top:682px;width:540px;height:52px;background:transparent}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="gRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset=".22" stop-color="#c9ced4"/><stop offset=".5" stop-color="#7c838b"/><stop offset=".78" stop-color="#a9afb6"/><stop offset="1" stop-color="#5e646b"/></linearGradient>
+  <linearGradient id="gRingB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0a7"/><stop offset=".5" stop-color="#4c5258"/><stop offset="1" stop-color="#3a3f45"/></linearGradient>
+  <pattern id="gBrush" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="rgba(255,255,255,.08)"/><rect y="1.5" width="3" height=".6" fill="rgba(0,0,0,.06)"/></pattern>
+  <radialGradient id="gHole" cx=".45" cy=".5" r=".6"><stop offset="0" stop-color="#030304"/><stop offset=".8" stop-color="#0b0c0e"/><stop offset="1" stop-color="#23272c"/></radialGradient>
+  <linearGradient id="gTip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f7"/><stop offset=".45" stop-color="#d3d8de"/><stop offset="1" stop-color="#8f969e"/></linearGradient>
+  <radialGradient id="gTipF" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#dde1e6"/><stop offset="1" stop-color="#9aa1a9"/></radialGradient>
+  <radialGradient id="gHead" cx=".38" cy=".26" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f0f2f4"/><stop offset=".75" stop-color="#c2c8cf"/><stop offset="1" stop-color="#8a9199"/></radialGradient>
+  <linearGradient id="gStem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#eef0f2"/><stop offset=".8" stop-color="#b8bec5"/><stop offset="1" stop-color="#8d949b"/></linearGradient>
+  <linearGradient id="gCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e9ec"/><stop offset=".5" stop-color="#8c9298"/><stop offset="1" stop-color="#c4c9ce"/></linearGradient>
+  <pattern id="gMesh" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><rect width="3.2" height="3.2" fill="#30353b"/><circle cx="1.6" cy="1.6" r=".8" fill="#0d0f11"/></pattern>
+  <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="fSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+ </defs>
+</svg>
+<div id="bg" class="a"></div>
+<div id="cone" class="a"></div>
+<div id="lp" class="a"></div>
+<div id="mw" class="a" style="z-index:0"><div class="mw" id="wA"></div><div class="mw" id="wB"></div></div>
+<div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px;will-change:transform">
+<div id="pa" class="a"></div><div id="pb" class="a"></div>
+<div id="floor" class="a"></div>
+<div id="dust" class="a" aria-hidden="true"></div>
+<div id="shd" class="a"></div>
+<svg id="refl" class="a" viewBox="0 14 460 226"></svg>
+<svg id="lk" class="a" viewBox="0 14 460 226"><g id="parts"></g></svg>
+<svg id="prod" class="a" viewBox="0 14 460 226" data-subject></svg>
+<svg id="tag" class="a" viewBox="0 0 540 960"><path id="lead" d="M 0 0" fill="none" stroke="rgba(220,226,232,.55)" stroke-width="1.6"/><circle id="ldot" r="3.5" fill="#e8ecf0"/></svg>
+<div id="chip" class="a"><div class="ct" id="tA"></div><div class="ct" id="tB"></div></div>
+</div>
+<div id="hk" class="a" data-hook>Weak noise cancelling?</div>
+<div id="pan" class="a">
+  <div id="crumb" class="a"><b id="b0">SETTINGS</b> › <b id="b1">BLUETOOTH</b> › <b id="b2">AIRPODS PRO</b></div>
+  <div id="ptl" class="a">Ear Tip Fit Test</div>
+  <div id="psub" class="a">PRO 3: ACOUSTIC SEAL TEST</div>
+  <div id="play" class="a"><b></b></div>
+  <div class="prow" id="rL" style="top:142px"><small>LEFT</small><strong id="vL" style="color:var(--amb)">Try a different size</strong><i style="background:var(--amb);box-shadow:0 0 12px rgba(255,154,90,.8)"></i></div>
+  <div class="prow" id="rR" style="top:206px"><small>RIGHT</small><strong id="vR" style="color:var(--key)">Good Seal</strong><i style="background:var(--key);box-shadow:0 0 12px rgba(143,186,255,.8)"></i></div>
+</div>
+<div id="band" class="a" data-band></div>
+<div id="cap" class="a" data-subs></div>
+<script>
+(function(){
+/*kitmotion:begin*/
+// ---- @webin20sec motion kit (scripts/explainer/kitmotion.js; owner, 7 Nov 2026: "Can we further improve the overall animation and flow?") ----
+// Premium motion by default for every web reel, like kit25d.js for Turns Out. Inlined into a scene's main script between the kitmotion
+// begin and end markers by node scripts/channel3/kit-inline.mjs <scene.html> (npm run check fails on a stale copy); start a reel with
+// node scripts/explainer/newweb.mjs <slug> "Hook?" "Sentence." ... Every frame is a pure function of t: moves, transitions and taps are
+// registered once (in the scene's anchors(), after the voice timings are known), then drawn from t alone in seek(t).
+// Registering a move, transition or tap also writes its sound cue (move / swell / snap / blip / touch, with x) and declares a transition in
+// window.TRANSITIONS, so the FLOW gate (scripts/showreel/flow.mjs: no undeclared cuts, no dead runs, continuity 85%+) knows it was meant.
+//   KM.reset(dur)                         before registering (anchors()); KM.publish(extra) after: window.CUES and window.TRANSITIONS
+//   eases: KM.ease.out3 / inOut3 / expoInOut / back(k, s) / spring(k) (critically damped) / settle(k, f) (overshoot and settle)
+//   KM.rig({ x, y, z, drift })            the camera: a continuous eased drift (never still) + named moves, rig.at(t) -> { x, y, z, vx, vy, vz }
+//     rig.pushIn(t0, d, x, y, z) · rig.pan(t0, d, x, y) · rig.pushThrough(t0, d, x, y, z) (a fast zoom through, declared) ·
+//     rig.matchMove(t0, d, x, y, z) (follows a shared element, declared) · rig.creep(t0, d, dz) (a slow steady push through a held beat) · rig.apply(worldEl, t, tiltEl) · rig.toScreen(c, x, y)
+//   KM.transition(kind, t0, d, cue)       declares [t0, t0 + d, kind], writes its cue, returns k(t) (0 -> 1, eased) for the setters:
+//     KM.shared(el, a, b, k) (sharedElement: a box glides and scales between layouts, a/b = { x, y, w, h, r }) · KM.pushThrough(el, k, dir) ·
+//     KM.morph(el, a, b, k, colA, colB) · KM.wipe(newLayer, k) (wipeRestyle: the new theme comes down top to bottom)
+//   text: KM.rise(spans, t, starts, gone) (blur to sharp, word by word) · KM.type(el, html, t, t0, t1) (typing with a caret) ·
+//     KM.sweep(el, t, t0, d, col) (a highlight sweep) · KM.leader(line, label, from, to, k) (a leader-line label, SVG line + text)
+//   secondary: KM.parallax(el, c, depth) · KM.stagger(els, t, t0, gap, d) · KM.squeeze(el, t, tTap) (press and pop) ·
+//     KM.ripple(el, t, tTap, x, y) · KM.tap(t, x) (the touch cue for a tap at screen x) · KM.touch(host) -> draw(t, s) (the slim ring touch marker, 13 Nov 2026)
+//   details format (8 Nov 2026): KM.curve(spec) · KM.linearCss(f, n) · KM.timeScale(t0, t1, factor) (slow motion; the camera keeps reel time) ·
+//     KM.curveGraph(svg, spec, c0, d, { clock, real }) (the live easing curve with a riding dot) · KM.slowmoBadge(el, ts, label) ·
+//     KM.specChip(el, items, t0, d) (numbers roll in) · KM.partProgress(el, parts) (the segmented top bar); start a reel with newweb.mjs --details N
+//   voice and subtitles: KM.voice(text, lead) -> { words, at(word, nth), phrases(max) } · KM.subs(capEl, t, V, PH, from, until, colour)
+//   look (owner, 8 Nov 2026: "Let's go with C."): KM.theme(name) -> T (hex colours for KM.mixCol) sets the :root tokens (--ink, --paper, --dim,
+//     --acc, --red, --ctl, --raise, --skel, --pg, --card, --on, --glass, --frost, --edge, --lift, --glow, --soft, --ring, --f, --m, --hw, --ht) and lays a
+//     light canvas behind everything; KM.lights(t, c) paints it every frame: the blooms drifting (with the camera c, at depth) and the grade; KM.cutBelow(vp, fe, y, k) ends the world
+//     at y (an overflow cut under a soft feather: a mask costs ~75 ms a frame); KM.depth(el, c, cx, cy, d) (a pane at its own depth: parallax in
+//     the camera's moves); KM.float(t, seed, amp) (a pane's slow sine float). 'glass' (style C, "Glass and light") is the web default from
+//     8 Nov 2026; 'dark' is the old ink-and-mint look. KM.theme('glass', palette) (or window.WEB_PALETTE) swaps the light and the accents:
+//     KM.PALETTES aurora (the original), ember, lagoon, orchid, glacier (owner, 8 Nov 2026: colour variety, reel to reel).
+//     KM.theme('dark', world): KM.WORLDS saffron, berry, jade, the dark look's own colour world per reel (owner, 15 Nov 2026: "similar colour grading");
+//     KM.lights(t, c, true) holds the light still and KM.rig({ drift: 0 }) holds the camera (owner, 15 Nov 2026: "too wiggly").
+//   the whole frame (owner, 14 Nov 2026: "we are squeezing most of it in one place of the screen"; rules-web.md rule 16): KM.ZONES = the
+//     screen bands a web reel fills top to bottom (top: hook, counters, code; hero: the subject of the fix, the biggest thing on screen, down
+//     to the band; band: subtitles), in CSS px of the 540x960 frame inside the safe zone; KM.worldY(c, y) = the world y at screen y under
+//     camera c, so a card's top and bottom edges can be locked to the zones while the camera pushes in (no gap opens, nothing enters the band).
+var KM = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var ease = {
+    linear: function(k){ return k; },
+    out3: function(k){ return 1 - Math.pow(1 - k, 3); },
+    inOut3: function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; },
+    expoInOut: function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2; },
+    back: function(k, s){ s = s == null ? 1.3 : s; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); },
+    // a critically damped spring over the move's length (no overshoot, a fast start and a long soft landing), exactly 1 at the end
+    spring: function(k){ if (k <= 0) return 0; if (k >= 1) return 1; var w = 9; return (1 - (1 + w * k) * Math.exp(-w * k)) / (1 - (1 + w) * Math.exp(-w)); },
+    // overshoot and settle (an underdamped spring): about f wobbles, dying out, exactly 1 at the end
+    settle: function(k, f){ if (k <= 0) return 0; if (k >= 1) return 1; f = f || 1.4; return 1 - Math.exp(-5 * k) * Math.cos(k * Math.PI * f) * (1 - k); }
+  };
+  var Q = [], TR = [], DUR = 20;
+  function reset(dur){ Q = []; TR = []; DUR = dur || DUR; }
+  function cue(c){ Q.push(c); return c; }
+  function declare(t0, t1, kind){ TR.push([+t0.toFixed(2), +t1.toFixed(2), kind]); }
+  // ---- the camera: base framing, a drift that never stops, and named moves folded in order ----
+  function rig(o){
+    var base = [o.x, o.y, o.z], D = o.drift == null ? 1 : o.drift, moves = [], last = base.slice();
+    function add(t0, d, x, y, z, kind, e){ var to = [x, y, z == null ? last[2] : z], m = { t0: t0, d: d, to: to, kind: kind, e: e };
+      moves.push(m); var dz = to[2] - last[2];
+      cue({ t: t0, k: 'move', d: Math.max(.4, d * .8), g: kind === 'pan' ? .26 : .34, dir: dz >= 0 ? 1 : -1, x: 255, x2: cl(255 + (x - last[0]) * 2, 40, 500), r: .25 });
+      if (kind === 'pushThrough') { cue({ t: t0, k: 'swell', d: Math.max(.5, d), g: .4, x: 255 }); cue({ t: t0 + d * .55, k: 'snap', g: .3, p: 5, x: 255, r: .2 }); declare(t0, t0 + d, 'pushThrough'); }
+      if (kind === 'matchMove') declare(t0, t0 + d, 'matchMove');
+      last = to; return R; }
+    var R = {
+      moves: moves,
+      pushIn: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pushIn', 'settle'); },
+      pan: function(t0, d, x, y){ return add(t0, d, x, y, null, 'pan', 'inOut3'); },
+      pushThrough: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pushThrough', 'expoInOut'); },
+      matchMove: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'matchMove', 'inOut3'); },
+      pull: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pull', 'settle'); },
+      // creep: a slow, steady push to the end of a beat (a held shot that still breathes: FLOW dead runs), no cue
+      creep: function(t0, d, dz){ moves.push({ t0: t0, d: d, to: [last[0], last[1], last[2] * (1 + (dz || .08))], kind: 'creep', e: 'linear' }); last = moves[moves.length - 1].to; return R; },
+      at: function(t){ var c = base.slice();
+        moves.forEach(function(m){ var k = P(t, m.t0, m.t0 + m.d), e = m.e === 'settle' ? ease.settle(k, 1.2) : ease[m.e](k); if (k > 0) c = [mix(c[0], m.to[0], e), mix(c[1], m.to[1], e), mix(c[2], m.to[2], e)]; });
+        // the drift: a slow sway and breathing zoom, so no stretch of the reel is ever still (FLOW: dead runs)
+        c[0] += D * (Math.sin(t * .55) * 9 + Math.sin(t * 1.3 + 2) * 2.5); c[1] += D * (Math.sin(t * .41 + 1) * 11 + Math.sin(t * 1.1) * 3); c[2] *= 1 + D * (Math.sin(t * .33) * .012 + Math.sin(t * .9 + 1) * .004);
+        return { x: c[0], y: c[1], z: c[2] }; },
+      vel: function(t){ var a = R.at(t - .05), b = R.at(t + .05); return { vx: (b.x - a.x) * 10, vy: (b.y - a.y) * 10, vz: (b.z - a.z) * 10 }; },
+      // world point -> screen point (the world is laid out at 540x960 and the camera centres (x, y) at (255, 480): the safe zone's middle)
+      toScreen: function(c, x, y){ return [(x - c.x) * c.z + 255, (y - c.y) * c.z + 480]; },
+      apply: function(world, t, tiltEl){ var c = R.at(t); world.style.transform = 'translate(' + (255 - c.x * c.z).toFixed(2) + 'px,' + (480 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(4) + ')';
+        if (tiltEl) { var v = R.vel(t); tiltEl.style.transform = 'perspective(1600px) rotateX(' + cl(v.vy * .02 + v.vz * 3, -5, 5).toFixed(2) + 'deg) rotateY(' + cl(-v.vx * .03, -5, 5).toFixed(2) + 'deg)'; }
+        return c; }
+    };
+    return R;
+  }
+  // ---- transitions: declared once, drawn from k ----
+  var CUE = { sharedElement: 'move', pushThrough: 'swell', morph: 'snap', wipeRestyle: 'swell' };
+  function transition(kind, t0, d, sound){ declare(t0, t0 + d, kind);
+    var s = sound === false ? null : sound || CUE[kind] || 'move';
+    if (s === 'move') cue({ t: t0, k: 'move', d: Math.max(.4, d), g: .3, dir: 1, x: 255, x2: 255, r: .25 });
+    else if (s === 'swell') cue({ t: t0, k: 'swell', d: Math.max(.5, d), g: .42, x: 255 });
+    else if (s) cue({ t: t0, k: s, g: .35, p: 5, x: 255, r: .2 });
+    if (kind !== 'sharedElement') cue({ t: t0 + d, k: 'snap', g: .3, p: 7, x: 255, r: .2 });
+    var e = kind === 'pushThrough' ? ease.expoInOut : kind === 'sharedElement' ? function(k){ return ease.settle(k, 1.1); } : ease.inOut3;
+    return function(t){ return e(P(t, t0, t0 + d)); }; }
+  function box(el, b){ el.style.left = b.x.toFixed(2) + 'px'; el.style.top = b.y.toFixed(2) + 'px'; el.style.width = b.w.toFixed(2) + 'px'; el.style.height = b.h.toFixed(2) + 'px'; if (b.r != null) el.style.borderRadius = b.r.toFixed(2) + 'px'; }
+  function lerpBox(a, b, k){ return { x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), w: mix(a.w, b.w, k), h: mix(a.h, b.h, k), r: mix(a.r || 0, b.r || 0, cl(k)) }; }
+  // sharedElement: the element glides and scales from layout a to layout b; it lifts (a shadow) in the middle of the glide
+  function shared(el, a, b, k){ box(el, lerpBox(a, b, k)); var lift = Math.sin(cl(k) * Math.PI); el.style.boxShadow = '0 ' + (8 + lift * 22).toFixed(1) + 'px ' + (20 + lift * 40).toFixed(1) + 'px rgba(0,0,0,' + (.25 + lift * .2).toFixed(2) + ')'; }
+  // pushThrough: the layer scales up past the camera and blurs out (dir -1: comes in from behind the camera instead)
+  function pushThrough(el, k, dir){ var q = dir === -1 ? 1 - k : k; el.style.transform = 'scale(' + (1 + q * q * 2.4).toFixed(3) + ')'; el.style.opacity = (1 - P(q, .35, .9)).toFixed(3); el.style.filter = 'blur(' + (q * 10).toFixed(2) + 'px)'; }
+  function rgb(h){ var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mixCol(a, b, k){ var x = rgb(a), y = rgb(b); return 'rgb(' + x.map(function(v, i){ return Math.round(mix(v, y[i], k)); }).join(',') + ')'; }
+  // morph: a box becomes another box (position, size, corner radius and colour)
+  function morph(el, a, b, k, colA, colB){ box(el, lerpBox(a, b, k)); if (colA) el.style.background = mixCol(colA, colB, k); }
+  // wipeRestyle: the new-theme copy of a layer is revealed top to bottom (it sits over the old one); clip-path inset in px for the BAND check
+  function wipe(el, k){ var h = el.offsetHeight || 1000; el.style.clipPath = k >= 1 ? 'none' : 'inset(0px 0px ' + ((1 - k) * h).toFixed(1) + 'px 0px)'; el.style.visibility = k > 0 ? 'visible' : 'hidden'; }
+  // ---- text ----
+  // rise: each word comes up from blur to sharp with a little overshoot at its own start time; gone (0 -> 1) blurs the line away, lifting it
+  // only a little (it fades before it can leave the safe zone)
+  function rise(spans, t, starts, gone){ gone = gone || 0;
+    [].forEach.call(spans, function(sp, i){ var s = starts[i], k = ease.back(P(t, s, s + .34), 1.6);
+      sp.style.filter = 'blur(' + ((1 - P(t, s, s + .24)) * 8 + gone * 6).toFixed(2) + 'px)'; sp.style.opacity = (cl((t - s) * 9) * (1 - gone) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 44 - gone * 24).toFixed(2) + 'px)'; }); }
+  // type: html (tags and entities allowed) typed from t0 to t1 with a caret that blinks when idle
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; if (src[i] === '&') { var e2 = src.indexOf(';', i); o += src.slice(i, e2 + 1); i = e2; } else o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function type(el, html, t, t0, t1){ var N = html.replace(/<[^>]+>/g, '').replace(/&\w+;/g, '_').length, n = Math.floor(N * P(t, t0, t1)), busy = t >= t0 && t < t1 + .15;
+    el.innerHTML = typed(html, n) + (t >= t0 - .3 ? '<span class="km-caret" style="opacity:' + (busy || Math.floor((t - t1) * 2.4) % 2 === 0 ? 1 : 0) + '"></span>' : ''); }
+  function sweep(el, t, t0, d, col){ var k = ease.inOut3(P(t, t0, t0 + d)); el.style.backgroundImage = 'linear-gradient(' + col + ',' + col + ')'; el.style.backgroundRepeat = 'no-repeat'; el.style.backgroundSize = (k * 100).toFixed(1) + '% 100%'; }
+  // leader: an SVG line drawn from the thing to its label, then the label fades up at the end of the line
+  function leader(line, label, from, to, k){ var e = ease.out3(cl(k / .7)); line.setAttribute('x1', from[0]); line.setAttribute('y1', from[1]); line.setAttribute('x2', mix(from[0], to[0], e).toFixed(1)); line.setAttribute('y2', mix(from[1], to[1], e).toFixed(1));
+    line.style.opacity = k > 0 ? 1 : 0; label.style.opacity = ease.out3(P(k, .55, 1)).toFixed(3); label.style.transform = 'translateY(' + ((1 - ease.back(P(k, .55, 1), 1.4)) * 10).toFixed(2) + 'px)'; }
+  // ---- secondary motion ----
+  function parallax(el, c, depth){ el.style.transform = 'translate(' + (-(c.x - 270) * depth).toFixed(2) + 'px,' + (-(c.y - 480) * depth).toFixed(2) + 'px) scale(' + (1 + (c.z - 1) * depth).toFixed(4) + ')'; }
+  function stagger(els, t, t0, gap, d){ [].forEach.call(els, function(el, i){ var k = ease.settle(P(t, t0 + i * gap, t0 + i * gap + (d || .6)), 1.2);
+    el.style.opacity = cl(k * 2.5).toFixed(3); el.style.transform = 'translateY(' + ((1 - k) * 44).toFixed(2) + 'px) scale(' + mix(.94, 1, k).toFixed(4) + ')'; }); }
+  // squeeze: pressed in 0.12 s before the tap, popped past full size after it, settled by 0.5 s
+  function squeeze(el, t, tap){ var press = win(t, tap - .12, tap + .06, .1), pop = t > tap ? Math.sin(P(t, tap, tap + .5) * Math.PI) * (1 - P(t, tap, tap + .5)) : 0;
+    el.style.transform = 'scale(' + (1 - press * .07 + pop * .09).toFixed(4) + ')'; }
+  function ripple(el, t, tap, x, y){ var k = P(t, tap, tap + .55); el.style.left = (x - 32) + 'px'; el.style.top = (y - 32) + 'px'; el.style.opacity = (k > 0 && k < 1 ? 1 - k : 0).toFixed(3); el.style.transform = 'scale(' + mix(.5, 2.6, ease.out3(k)).toFixed(3) + ')'; }
+  function tap(t, x){ cue({ t: t, k: 'touch', g: .38, x: cl(x, 30, 510) }); cue({ t: t + .05, k: 'blip', g: .24, x: cl(x, 30, 510) }); }
+  // touch marker (owner, 13 Nov 2026: "the finger looks a bit bulky on screen"): a slim soft-white ring (60 px) around the button it taps,
+  // never over it (the button stays visible inside the ring); it presses in on each tap and sends out one ripple, with a faint shadow.
+  // KM.touch(host) makes the marker in host (the world, so it moves with the camera) and returns draw(t, s), s = { x, y (world centre of the
+  // button), press (0 lifted .. 1 down), tap (time of the last tap, for the ripple), o (opacity), c (the camera: the ring is kept inside the
+  // safe zone, x 30-480 / y 125-785 on screen, by at most 14 px, so the button stays inside it) }. Its sound: KM.tap(t, x) on each tap.
+  // The ring carries data-key, so the SAFE ZONE line checks it on every still; Output QA BULK fails a solid white shape on the final frames.
+  function touch(host, o){ o = o || {}; var D = o.size || 60, el = document.createElement('div'), rp = document.createElement('div'), rg = document.createElement('div');
+    el.className = 'km-touch'; el.setAttribute('data-key', 'touch'); el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;pointer-events:none;z-index:8;opacity:0';
+    rp.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0';
+    rg.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;border-radius:50%;border:2.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.08);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 10px rgba(255,255,255,.12)';
+    el.appendChild(rp); el.appendChild(rg); host.appendChild(el);
+    var draw = function(t, s){ var x = s.x, y = s.y, p = cl(s.press || 0), R = D / 2;
+      if (s.c) { var z = s.c.z, sx = (x - s.c.x) * z + 255, sy = (y - s.c.y) * z + 480, r = R * z + 3;
+        var nx = cl(sx, 30 + r, 480 - r), ny = cl(sy, 125 + r, 785 - r); nx = sx + cl(nx - sx, -14, 14); ny = sy + cl(ny - sy, -14, 14);
+        x += (nx - sx) / z; y += (ny - sy) / z; }
+      el.style.left = (x - R).toFixed(2) + 'px'; el.style.top = (y - R).toFixed(2) + 'px'; el.style.opacity = cl(s.o == null ? 1 : s.o).toFixed(3);
+      rg.style.transform = 'scale(' + mix(1, .84, p).toFixed(4) + ')'; rg.style.background = 'rgba(255,255,255,' + (.08 + .16 * p).toFixed(3) + ')';
+      var k = s.tap == null ? 1 : P(t, s.tap, s.tap + .55);
+      rp.style.opacity = (k > 0 && k < 1 ? .75 * (1 - ease.out3(k)) : 0).toFixed(3); rp.style.transform = 'scale(' + mix(.9, 1.9, ease.out3(k)).toFixed(4) + ')'; };
+    draw.el = el; return draw; }
+  // ---- voice timings and subtitles ----
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function voice(text, lead, words){ lead = lead == null ? .15 : lead; var T = text.split(/\s+/).filter(Boolean), W = [];
+    if (words && words.length) { var j = 0; words.forEach(function(w){ var o = { w: w.w, s: w.s, e: w.e, d: w.w }; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { o.d = T[k]; j = k + 1; break; } W.push(o); }); }
+    else { var t = .2; T.forEach(function(w){ var d = .14 + w.length * .03; W.push({ w: w, d: w, s: t, e: t + d }); t += d + (/[.?:,;!]$/.test(w) ? .32 : .06); }); }
+    return { words: W, lead: lead, end: W.length ? W[W.length - 1].e : 0,
+      at: function(word, nth){ var n = nth || 1; for (var i = 0; i < W.length; i++) if (norm(W[i].w) === norm(word) && --n === 0) return W[i].s - lead; return 99; },
+      // sentence starts (minus the lead), and whole phrases of at most max words, split at a comma where it can
+      starts: function(){ var o = []; W.forEach(function(w, i){ if (i === 0 || /[.?!]$/.test(W[i - 1].d)) o.push(w.s - lead); }); return o; },
+      phrases: function(max){ max = max || 6; var PH = [], cur = [];
+        W.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === W.length - 1) { while (cur.length > max) { var best = -1;
+              cur.forEach(function(q, k){ if (/[,:;]$/.test(W[q].d) && k >= 1 && k < max && (best < 0 || k > best)) best = k; });
+              if (best < 0) best = Math.min(max, Math.ceil(cur.length / 2)) - 1; PH.push(cur.slice(0, best + 1)); cur = cur.slice(best + 1); }
+            if (cur.length) PH.push(cur); cur = []; } });
+        return PH; } };
+  }
+  // subtitles: the phrase being spoken, each word sharpening as it is said; colour(word, i) -> a CSS colour (or null)
+  function subs(capEl, t, V, PH, from, until, colour){ var W = V.words, L = V.lead, ph = null, html = '';
+    for (var i = 0; i < PH.length; i++) if (t >= W[PH[i][0]].s - L - .05 && (i === PH.length - 1 || t < W[PH[i + 1][0]].s - L - .05)) ph = PH[i];
+    if (ph && ph[0] >= from && t < until) ph.forEach(function(j){ var w = W[j], on = t >= w.s - L, k = ease.out3(P(t, w.s - L, w.s - L + .2)), c = colour ? colour(w.d, j) : null;
+      html += '<span style="opacity:' + (on ? 1 : .32) + ';filter:blur(' + (on ? (1 - k) * 4 : 1.2).toFixed(2) + 'px);transform:translateY(' + ((1 - k) * 5).toFixed(2) + 'px)' + (c ? ';color:' + c : '') + '">' + w.d.replace(/</g, '') + '</span>'; });
+    capEl.innerHTML = html; capEl.style.opacity = html ? 1 : 0; }
+  // ---- the details format (owner, 8 Nov 2026: small UI motions in slow motion, each with its live easing curve and its CSS) ----
+  // KM.curve(spec) -> { f(k), css, min, max }: spec = a kit ease name ('settle', 'spring', 'back', 'out3' ...), { bezier: [x1, y1, x2, y2] }
+  //   (CSS cubic-bezier: y may leave 0-1 for an overshoot), { linear: [0, [.62, 18], 1.1, 1] } (CSS linear(): a value, or [value, percent];
+  //   stops without a percent are spread evenly, as the spec does) or { keyframes: [[0, 1], [40, 1.3], [100, 1]] } (percent, value).
+  //   KM.linearCss(f, n) writes any ease (a kit spring included) as a CSS linear() string, so the curve on screen is the curve in the code.
+  function bezier(x1, y1, x2, y2){ var B = function(a, b, s){ return 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s; };
+    return function(k){ if (k <= 0) return 0; if (k >= 1) return 1; var lo = 0, hi = 1, s = k; for (var i = 0; i < 40; i++) { s = (lo + hi) / 2; if (B(x1, x2, s) < k) lo = s; else hi = s; } return B(y1, y2, s); }; }
+  function stops(list){ var S = list.map(function(s){ return Array.isArray(s) ? { v: s[0], p: s[1] / 100 } : { v: s, p: null }; });
+    if (S[0].p == null) S[0].p = 0; if (S[S.length - 1].p == null) S[S.length - 1].p = 1;
+    for (var i = 1; i < S.length; i++) if (S[i].p == null) { var j = i; while (S[j].p == null) j++; for (var q = i; q < j; q++) S[q].p = S[i - 1].p + (S[j].p - S[i - 1].p) * (q - i + 1) / (j - i + 1); }
+    for (var m = 1; m < S.length; m++) S[m].p = Math.max(S[m].p, S[m - 1].p);
+    return function(k){ if (k <= S[0].p) return S[0].v; for (var i = 1; i < S.length; i++) if (k <= S[i].p) return S[i].p === S[i - 1].p ? S[i].v : mix(S[i - 1].v, S[i].v, (k - S[i - 1].p) / (S[i].p - S[i - 1].p)); return S[S.length - 1].v; }; }
+  var num = function(v){ return (+v.toFixed(3)).toString().replace(/^0\./, '.').replace(/^-0\./, '-.'); };
+  function linearCss(f, n){ n = n || 10; var o = []; for (var i = 0; i <= n; i++) o.push(i === 0 || i === n ? num(f(i / n)) : num(f(i / n)) + ' ' + Math.round(i / n * 100) + '%'); return 'linear(' + o.join(', ') + ')'; }
+  function curve(spec){ var f, css;
+    if (typeof spec === 'string') { f = ease[spec]; css = linearCss(f, 10); }
+    else if (spec.bezier) { f = bezier.apply(null, spec.bezier); css = 'cubic-bezier(' + spec.bezier.map(num).join(', ') + ')'; }
+    else if (spec.linear) { f = stops(spec.linear); css = 'linear(' + spec.linear.map(function(s){ return Array.isArray(s) ? num(s[0]) + ' ' + s[1] + '%' : num(s); }).join(', ') + ')'; }
+    else { f = stops(spec.keyframes.map(function(s){ return [s[1], s[0]]; })); css = '@keyframes'; }
+    var lo = 0, hi = 1; for (var i = 0; i <= 80; i++) { var v = f(i / 80); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    return { f: f, css: css, min: lo, max: hi }; }
+  // KM.timeScale(t0, t1, factor, ramp): a slow-motion stretch of the reel. The component's own clock, at(t) (seconds, 0 at t0), runs at
+  //   1x before t0, eases down to factor over ramp, runs at factor, eases back to 1x by t1; the camera keeps reel time, so it never slows.
+  //   on(t) 0 -> 1 (how slow it is, for the badge), real(c) = the reel time the component clock reaches c. Cues: a falling swell into the
+  //   slow motion, a whoosh as it speeds back up.
+  function timeScale(t0, t1, f, ramp){ ramp = ramp == null ? .25 : Math.min(ramp, (t1 - t0) / 2);
+    var a1 = t0 + ramp, b0 = t1 - ramp, A1 = ramp * (1 + f) / 2, B0 = A1 + (b0 - a1) * f, B1 = B0 + ramp * (1 + f) / 2;
+    cue({ t: a1, k: 'swell', d: .55, g: .3, x: 255 }); cue({ t: t1 - .05, k: 'whoosh', d: .4, g: .22 });
+    var at = function(t){ if (t <= t0) return t - t0; if (t <= a1) { var u = t - t0; return u - (1 - f) * u * u / (2 * ramp); }
+      if (t <= b0) return A1 + (t - a1) * f; if (t <= t1) { var w = t - b0; return B0 + f * w + (1 - f) * w * w / (2 * ramp); } return B1 + t - t1; };
+    return { t0: t0, t1: t1, f: f, at: at,
+      speed: function(t){ return t <= t0 || t >= t1 ? 1 : t < a1 ? mix(1, f, (t - t0) / ramp) : t > b0 ? mix(f, 1, (t - b0) / ramp) : f; },
+      on: function(t){ return f >= 1 ? 0 : (1 - this.speed(t)) / (1 - f); },
+      real: function(c){ var lo = t0 - 50, hi = t1 + 50; for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (at(m) < c) lo = m; else hi = m; } return hi; } }; }
+  // KM.curveGraph(svg, spec, c0, d, o): the easing curve drawn live, synced to the element it describes: the curve draws itself behind a dot
+  //   that rides it, on a time axis (0 to d, in the component's own seconds), with dashed guides at 0 and 1 and the dot's value on the left edge.
+  //   o.clock(t) = the component's clock (a timeScale's at, or reel time when left out); o.real(c) = the reel time of clock c (for the cues).
+  //   Returns { k(t), v(t), draw(t, alpha) }. Cues: a soft move while it draws, a snap when the dot lands.
+  function curveGraph(svg, spec, c0, d, o){ o = o || {}; var C = curve(spec), clock = o.clock || function(t){ return t; }, real = o.real || function(c){ return c; };
+    var W = +svg.getAttribute('width'), H = +svg.getAttribute('height'), pl = 6, pr = 10, pt = 10, pb = 22, lo = Math.min(0, C.min) - .06, hi = Math.max(1, C.max) + .06;
+    var X = function(k){ return pl + k * (W - pl - pr); }, Y = function(v){ return pt + (hi - v) / (hi - lo) * (H - pt - pb); }, NS = 'http://www.w3.org/2000/svg';
+    var mk = function(tag, at){ var e = document.createElementNS(NS, tag); for (var a in at) e.setAttribute(a, at[a]); svg.appendChild(e); return e; };
+    svg.innerHTML = '';
+    var g0 = mk('line', { x1: X(0), x2: X(1), y1: Y(0), y2: Y(0), class: 'cg-axis' }), g1 = mk('line', { x1: X(0), x2: X(1), y1: Y(1), y2: Y(1), class: 'cg-guide' });
+    var full = '', N = 72; for (var i = 0; i <= N; i++) full += (i ? 'L' : 'M') + X(i / N).toFixed(1) + ' ' + Y(C.f(i / N)).toFixed(1);
+    var ghost = mk('path', { d: full, class: 'cg-ghost' }), line = mk('path', { d: '', class: 'cg-line' }), hz = mk('line', { class: 'cg-h' }), dot = mk('circle', { r: 5.5, class: 'cg-dot' });
+    var l0 = mk('text', { x: X(0), y: H - 5, class: 'cg-t' }), l1 = mk('text', { x: X(1), y: H - 5, class: 'cg-t', 'text-anchor': 'end' });
+    l0.textContent = '0'; l1.textContent = Math.round(d * 1000) + ' ms';
+    cue({ t: real(c0), k: 'move', d: Math.max(.4, real(c0 + d) - real(c0)), g: .16, dir: 1, x: 120, x2: 230, r: .2 }); cue({ t: real(c0 + d), k: 'snap', g: .22, p: 9, x: 230, r: .2 });
+    var R = { css: C.css, f: C.f, k: function(t){ return cl((clock(t) - c0) / d); }, v: function(t){ return C.f(R.k(t)); },
+      draw: function(t, alpha){ var k = R.k(t), p = '', n = Math.max(1, Math.round(N * k)); for (var i = 0; i <= n; i++) { var q = k * i / n; p += (i ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Y(C.f(q)).toFixed(1); }
+        line.setAttribute('d', p); var x = X(k), y = Y(C.f(k)); dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+        hz.setAttribute('x1', X(0)); hz.setAttribute('x2', x.toFixed(1)); hz.setAttribute('y1', y.toFixed(1)); hz.setAttribute('y2', y.toFixed(1));
+        dot.style.opacity = hz.style.opacity = clock(t) >= c0 - .05 ? 1 : 0; svg.style.opacity = alpha == null ? 1 : alpha; } };
+    return R; }
+  // KM.slowmoBadge(el, ts, label): a pill that pops in as the slow motion starts (a blip) and lets go as it ends; its dot pulses with the speed.
+  function slowmoBadge(el, ts, label){ el.innerHTML = '<i></i><span>' + label + '</span>'; cue({ t: ts.t0 + .05, k: 'blip', g: .2, x: 430 });
+    return function(t){ var on = ts.on(t), k = ease.back(P(t, ts.t0, ts.t0 + .35), 1.8) * (1 - ease.inOut3(P(t, ts.t1 - .2, ts.t1 + .1)));
+      el.style.opacity = cl(k * 1.4).toFixed(3); el.style.transform = 'scale(' + mix(.7, 1, cl(k)).toFixed(3) + ')';
+      el.firstChild.style.transform = 'scale(' + (1 + .35 * on * Math.max(0, Math.sin(t * 7))).toFixed(3) + ')'; }; }
+  // KM.specChip(el, items, t0, d, kf): the numbers roll up from 0 (ticks as they count) and land; items = [{ label, v, unit, dp }];
+  //   kf(t) -> 0-1 (optional) drives the roll instead of t0 + d, e.g. a curveGraph's k: the "ms" counter then is the component's own clock
+  function specChip(el, items, t0, d, kf){ d = d || .55; for (var i = 0; i < 6; i++) cue({ t: t0 + i * d / 6, k: 'tick', g: .07, p: i * 2 }); cue({ t: t0 + d, k: 'pop', g: .22, p: 6 });
+    el.innerHTML = items.map(function(it, i){ return '<div class="sc-r' + i + '">' + (it.label ? '<small>' + it.label + '</small>' : '') + '<b></b>' + (it.unit && it.unit[0] !== '%' ? ' ' : '') + '<span>' + (it.unit || '') + '</span></div>'; }).join('');
+    var B = el.querySelectorAll('b');
+    return function(t){ var k = kf ? kf(t) : P(t, t0, t0 + d);
+      items.forEach(function(it, i){ var q = kf ? (i ? ease.out3(P(t, t0 + d, t0 + d + .4)) : k) : ease.out3(P(k, i * .2, Math.min(1, .7 + i * .2))); B[i].textContent = (it.v * q).toFixed(it.dp || 0); if (kf && i) B[i].parentNode.style.opacity = P(t, t0 + d - .05, t0 + d + .15).toFixed(3); });
+      el.style.opacity = ease.out3(P(t, t0 - .15, t0 + .1)).toFixed(3); el.style.transform = 'translateY(' + ((1 - ease.back(P(t, t0 - .15, t0 + .3), 1.5)) * 10).toFixed(2) + 'px)'; }; }
+  // KM.partProgress(el, parts): a segmented bar, one segment per part ([[t0, t1], ...]); the current one fills as its part plays (a click at each)
+  function partProgress(el, parts){ el.innerHTML = parts.map(function(){ return '<i><b></b></i>'; }).join(''); var S = el.querySelectorAll('b');
+    parts.forEach(function(p){ cue({ t: p[0], k: 'click', g: .08, p: 3 }); });
+    return function(t){ parts.forEach(function(p, i){ var k = P(t, p[0], p[1]); S[i].style.transform = 'scaleX(' + k.toFixed(4) + ')'; S[i].parentNode.style.opacity = t >= p[0] && t < p[1] ? 1 : .6; }); }; }
+  // ---- the look: themes (owner, 8 Nov 2026: "Let's go with C."; scripts/explainer/styles/C.html was the test) ----
+  // Style C, "Glass and light": layered frosted panes over slow coloured light, a soft gradient grade, crisp white type, floating code panes.
+  // The cheap path (render minutes): no backdrop-filter (style C's test took 52 GitHub minutes for 8 s; real backdrop blur roughly doubles the
+  // cost of a frame), no live filter blur on big layers, no full-frame mask. The blooms are soft radial gradients, so blurring them would change
+  // nothing you can see: a translucent gradient pane with a 1 px lit edge over them reads as frosted glass. Each bloom and the grade is its own
+  // The light is painted in a 135x240 canvas scaled up to the frame (soft light needs no resolution: the upscale is the blur), with the grade on
+  // it: four bloom layers and a grade layer at full size cost ~160 ms a frame to composite in the headless capture, the canvas almost nothing.
+  var THEMES = {
+    glass: { name: 'Glass and light',
+      d: { warm: '#ff8a7a', cool: '#8fe6ff' },
+      c: { ink: '#070816', paper: '#f7f8ff', dim: '#9ea4c9', acc: '#8fe6ff', red: '#ff7aa8', ctl: '#272b55', raise: '#1e2148', skel: '#1b1d40', pg: '#0c0d26',
+        card: '#161939', on: '#0b0c1d' },
+      // glass: the pane's frost; 15 Nov 2026 (owner, 14 Nov: the live demo "looks faded grey"): less white (.17 -> .1 at the top, .03 in the middle),
+      // so the coloured light shows through the pane instead of a grey wash
+      v: { glass: 'linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 46%,rgba(255,255,255,.06))',
+        // frost: the opaque pane for glass that sits over other content (a code pane over the phone): what frosted glass shows, an averaged colour
+        frost: 'linear-gradient(155deg,#2c2c66,#17183c 46%,#1f2050)',
+        edge: 'inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.5)', lift: '0 18px 28px rgba(18,8,60,.55)',
+        glow: 'rgba(143,230,255,.6)', soft: 'rgba(143,230,255,.16)', ring: 'rgba(143,230,255,.55)',
+        f: "'Sora',system-ui,sans-serif", m: "'DM Mono',ui-monospace,monospace", hw: '680', ht: '-.04em' },
+      // [rgb, alpha, size, x, y, fx, fy, phase] in a 940x1280 field behind the frame (violet, rose, cyan, amber: light, never fills)
+      blooms: [['122,92,255', .62, 640, 180, 220, .31, .23, 0], ['255,111,207', .42, 580, 460, 640, .27, .35, 1.7], ['63,216,255', .4, 540, 120, 860, .37, .21, 3.1],
+        ['255,180,92', .3, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(90,60,200,.2)'], [.4, 'rgba(7,8,22,0)'], [1, 'rgba(0,150,170,.14)']] },
+    // dark (E18), 13 Nov 2026 (owner: "a little vibrancy in the colour grading, it feels slightly dull"): stronger mint and coral, cards a touch
+    // lighter with a soft top highlight, a faint mint / violet / coral glow behind the subject; KM.JEWELS = the avatar and chip tints
+    dark: { name: 'Ink and mint',
+      d: { warm: '#ff6a5c', cool: '#5ff2b0' },
+      c: { ink: '#101116', paper: '#f4f1ea', dim: '#9a978f', acc: '#5ff2b0', red: '#ff6a5c', ctl: '#3c3e4a', raise: '#363845', skel: '#30323d', pg: '#171820',
+        card: '#262833', on: '#0c0d12' },
+      v: { glass: 'linear-gradient(160deg,#262a63,#191b42 55%,#2a1c4a)', frost: '#1d1e26', edge: 'inset 0 1px 0 rgba(255,255,255,.11)', lift: '0 24px 60px rgba(0,0,0,.45)', glow: 'rgba(95,242,176,.6)', soft: 'rgba(95,242,176,.16)',
+        ring: 'rgba(95,242,176,.55)', f: "'Sora',system-ui,sans-serif", m: "'DM Mono',ui-monospace,monospace", hw: '800', ht: '-.024em' },
+      blooms: [['95,242,176', .17, 460, 140, 200, .2, .17, 0], ['124,108,255', .19, 440, 520, 640, .23, .19, 2], ['255,106,92', .1, 380, 500, 860, .17, .21, 4]], grade: null }
+  };
+  // jewel tones for avatars and chips on the dark look (13 Nov 2026): rich, mid-dark, white text on each at 4.5:1 or more;
+  // 14 Nov 2026 (owner: "main elements colouring can be made a bit more vibrant"): more saturated at the same lightness (white text 4.5:1+)
+  var JEWELS = ['#127a55', '#5a3ee0', '#c02a58', '#2257d6', '#8a3fd0', '#0b7590', '#b8420f'];
+  // ---- palettes (owner, 8 Nov 2026: "introduce more colour combinations, video to video"; rules-web.md rule 12): the glass look keeps its
+  // type, panes and layout; a palette swaps only the light (blooms, grade), the accent pair and the tints that follow them. newweb.mjs rotates
+  // them reel to reel (the next after the last web reel's "palette" in captions.json) and writes the name into the config, so reach reads per
+  // palette; preflight's CONTRAST line measures captions and labels over the light on rendered frames (4.5:1 or it fails).
+  // KM.theme('glass', name) or window.WEB_PALETTE; 'aurora' is the original glass light.
+  var PALETTES = {
+    // aurora: the original light; its labels lifted for CONTRAST (the old --dim read 2.9:1 over the top bloom). A scene with no palette keeps the old tokens.
+    aurora: { d: { warm: '#ff8a7a', cool: '#8fe6ff' }, c: { dim: '#cdd1ee', red: '#ff8ab4' } },
+    ember: { d: { warm: '#ff7a6b', cool: '#6fd8c8' }, c: { ink: '#0d0710', dim: '#e6d2ce', acc: '#ffcf7a', red: '#ff8a7a', ctl: '#3a2630', raise: '#2c1c26', skel: '#28192a', pg: '#150b12', card: '#211520', on: '#140a0c' },
+      v: { frost: 'linear-gradient(155deg,#4a2a3a,#241521 46%,#33202c)', lift: '0 18px 28px rgba(50,10,20,.55)', glow: 'rgba(255,207,122,.6)', soft: 'rgba(255,207,122,.16)', ring: 'rgba(255,207,122,.55)' },
+      blooms: [['255,96,84', .5, 640, 180, 220, .31, .23, 0], ['255,170,60', .4, 580, 460, 640, .27, .35, 1.7], ['214,64,150', .42, 540, 120, 860, .37, .21, 3.1], ['130,60,210', .34, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(160,40,60,.2)'], [.4, 'rgba(13,7,16,0)'], [1, 'rgba(170,90,20,.14)']] },
+    lagoon: { d: { warm: '#ff8a6b', cool: '#8ff7dc' }, c: { ink: '#04101a', dim: '#c4dde2', acc: '#8ff7dc', red: '#ffc27a', ctl: '#1d3a4a', raise: '#16303e', skel: '#142b38', pg: '#081a24', card: '#0f2633', on: '#04121a' },
+      v: { frost: 'linear-gradient(155deg,#1d4a5e,#0f2a38 46%,#173c4c)', lift: '0 18px 28px rgba(0,30,50,.55)', glow: 'rgba(143,247,220,.6)', soft: 'rgba(143,247,220,.16)', ring: 'rgba(143,247,220,.55)' },
+      blooms: [['30,200,180', .38, 640, 180, 220, .31, .23, 0], ['50,120,255', .44, 580, 460, 640, .27, .35, 1.7], ['120,240,160', .32, 540, 120, 860, .37, .21, 3.1], ['20,150,210', .4, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(0,120,140,.2)'], [.4, 'rgba(4,16,26,0)'], [1, 'rgba(30,60,180,.14)']] },
+    orchid: { d: { warm: '#ff8a7a', cool: '#a8b8ff' }, c: { ink: '#0e0718', dim: '#ddd2ea', acc: '#ffb8e4', red: '#c6a8ff', ctl: '#352650', raise: '#2a1d42', skel: '#261a3c', pg: '#140b22', card: '#1f1534', on: '#120818' },
+      v: { frost: 'linear-gradient(155deg,#432a66,#22153a 46%,#30204e)', lift: '0 18px 28px rgba(40,8,60,.55)', glow: 'rgba(255,184,228,.6)', soft: 'rgba(255,184,228,.16)', ring: 'rgba(255,184,228,.55)' },
+      blooms: [['200,80,255', .52, 640, 180, 220, .31, .23, 0], ['255,80,170', .44, 580, 460, 640, .27, .35, 1.7], ['110,100,255', .44, 540, 120, 860, .37, .21, 3.1], ['255,150,200', .26, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(120,40,200,.2)'], [.4, 'rgba(14,7,24,0)'], [1, 'rgba(200,40,140,.14)']] },
+    glacier: { d: { warm: '#ff8a7a', cool: '#a6d8ff' }, c: { ink: '#060b18', dim: '#cdd8ea', acc: '#a6d8ff', red: '#ff9cb4', ctl: '#24314f', raise: '#1c2742', skel: '#18223a', pg: '#0a1222', card: '#141d34', on: '#081020' },
+      v: { frost: 'linear-gradient(155deg,#2a3d66,#141f3a 46%,#1e2c50)', lift: '0 18px 28px rgba(0,15,50,.55)', glow: 'rgba(166,216,255,.6)', soft: 'rgba(166,216,255,.16)', ring: 'rgba(166,216,255,.55)' },
+      blooms: [['80,150,255', .5, 640, 180, 220, .31, .23, 0], ['150,200,255', .34, 580, 460, 640, .27, .35, 1.7], ['70,80,240', .46, 540, 120, 860, .37, .21, 3.1], ['190,150,255', .3, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(40,80,200,.2)'], [.4, 'rgba(6,11,24,0)'], [1, 'rgba(60,140,200,.14)']] }
+  };
+  // ---- vivid demo (owner, 14 Nov 2026: "the actual frame where everything is flowing with animation to show the difference looks faded grey;
+  // it can be made more radiant and vibrant"): the demo's surfaces (--pg, --card, --raise, --ctl, --skel and a hex --glass / --frost) are lifted
+  // to at least VIVID.s saturation in HSL at the same hue (a grey #262833 becomes a deep indigo), cards a touch lighter (VIVID.l) for contrast
+  // with the ink; --tint and --tile are hued washes (accent and second accent) for the rows and panels a scene used to paint with white at
+  // 5-12% (white over dark reads grey); --hi1..--hi4 are full-saturation thumbnail gradients (KM.VIVID.hi). VIVID.light scales the blooms: kept at 1, since 1.22 added nothing inside
+  // the demo box and took the hook's CONTRAST from 4.1 to 3.4:1; the thinner frost on --glass lets the light through the panes instead.
+  // Cheap: token values only, no filter (rules-web.md rule 12). Output QA DEMO measures the result on the final MP4.
+  var VIVID = { s: .55, l: 1.3, light: 1, keys: ['pg', 'card', 'raise', 'ctl', 'skel'], lift: ['card', 'raise', 'ctl'],
+    hi: ['linear-gradient(150deg,#8a6bff,#4b2fe0)', 'linear-gradient(150deg,#ff5fae,#b0279b)', 'linear-gradient(150deg,#2fd2ff,#2466f0)', 'linear-gradient(150deg,#ffbf4a,#ff5a5f)'] };
+  function hsl(hex){ var n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m, h = 0, s = 0;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; } return [h * 60, s, l]; }
+  function hex(h, s, l){ var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60) % 6,
+    v = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][k];
+    return '#' + v.map(function(q){ return ('0' + Math.round(Math.min(1, Math.max(0, q + m)) * 255).toString(16)).slice(-2); }).join(''); }
+  function vivid(col, lift){ if (!/^#[0-9a-f]{6}$/i.test(col)) return col; var q = hsl(col); return hex(q[0], Math.max(q[1], VIVID.s), Math.min(.6, q[2] * (lift ? VIVID.l : 1))); }
+  function rgbOf(col){ var n = parseInt(col.slice(1), 16); return (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
+  function vividTokens(th){ var o = { name: th.name, c: {}, v: {}, blooms: th.blooms, grade: th.grade }, k;
+    for (k in th.c) o.c[k] = VIVID.keys.indexOf(k) < 0 ? th.c[k] : vivid(th.c[k], VIVID.lift.indexOf(k) >= 0);
+    for (k in th.v) o.v[k] = k === 'glass' || k === 'frost' ? vivid(th.v[k]) : th.v[k];
+    var a = rgbOf(o.c.acc), r = rgbOf(o.c.red);
+    o.v.tint = 'rgba(' + a + ',.1)'; o.v.tile = 'linear-gradient(180deg,rgba(' + a + ',.16),rgba(' + r + ',.08))';
+    VIVID.hi.forEach(function(g, i){ o.v['hi' + (i + 1)] = g; }); return o; }
+  function withPalette(th, pal, src){ var p = src || PALETTES[pal], o = { name: th.name, c: {}, v: {}, blooms: p.blooms || th.blooms, grade: p.grade || th.grade }, k;
+    for (k in th.c) o.c[k] = (p.c && p.c[k]) || th.c[k]; for (k in th.v) o.v[k] = (p.v && p.v[k]) || th.v[k]; return o; }
+  // ---- colour worlds for the dark look (owner, 15 Nov 2026: the main frame "seem[s] to show similar colour grading so doesn't look different
+  // from other videos"; rules-web.md rule 17): every web reel gives its demo pane and its background light their own hue family and accent,
+  // so two reels side by side in the grid never look alike; the type, layout, BEFORE red / AFTER green signals and the brand frame stay.
+  // KM.theme('dark', name); the vivid pass then lifts the surfaces at the world's hue. Output QA HUE fails a demo whose main hue sits within
+  // 40 degrees of any of the last 3 web reels (scripts/qa/demo-hues.json). Pick the next with node scripts/explainer/palette.mjs --world.
+  // A new world passes CONTRAST and HUE on a scene before it is used.
+  var WORLDS = {
+    // saffron: warm amber surfaces, a gold accent, tangerine and plum light (measured main hue ~35 deg)
+    saffron: { d: { warm: '#ff6b5a', cool: '#5fd8c8' }, c: { ink: '#140b06', dim: '#d9c9b4', acc: '#ffc247', red: '#ff5f6d', ctl: '#4e2e12', raise: '#44280e', skel: '#38210c', pg: '#1e1108', card: '#3e240e', on: '#1d1102' },
+      v: { glass: 'linear-gradient(160deg,#723e12,#42220c 55%,#521a2e)', frost: '#2a180a', glow: 'rgba(255,194,71,.6)', soft: 'rgba(255,194,71,.16)', ring: 'rgba(255,194,71,.55)' },
+      blooms: [['255,150,40', .4, 540, 140, 220, .2, .17, 0], ['255,90,50', .26, 480, 520, 660, .23, .19, 2], ['190,50,120', .28, 440, 480, 900, .17, .21, 4]] },
+    // berry: magenta-rose surfaces, a pink accent, raspberry and violet light (measured main hue ~325 deg)
+    berry: { d: { warm: '#ff7a4a', cool: '#7fd8ff' }, c: { ink: '#13060f', dim: '#e0c8d8', acc: '#ff8fd0', red: '#ff7a4a', ctl: '#4a1a3c', raise: '#3e1632', skel: '#36132c', pg: '#1d0a17', card: '#3a1230', on: '#22041a' },
+      v: { glass: 'linear-gradient(160deg,#6a1650,#3c0c30 55%,#2c1250)', frost: '#26101f', glow: 'rgba(255,143,208,.6)', soft: 'rgba(255,143,208,.16)', ring: 'rgba(255,143,208,.55)' },
+      blooms: [['255,60,170', .38, 540, 140, 220, .2, .17, 0], ['150,60,255', .3, 480, 520, 660, .23, .19, 2], ['255,90,120', .26, 440, 480, 900, .17, .21, 4]] },
+    // jade: emerald surfaces, a mint accent, emerald, teal and leaf light (18 Nov 2026: saffron's ~35 deg sits within 40 of the form reel's 25;
+    // jade's ~155 deg is clear of the last three web reels, 25 / 225 / 325)
+    jade: { d: { warm: '#ff7a6b', cool: '#62f0bf' }, c: { ink: '#04120d', dim: '#c2ded1', acc: '#62f0bf', red: '#ff7a6b', ctl: '#11402f', raise: '#0f3828', skel: '#0c3022', pg: '#071a13', card: '#0f3626', on: '#03140d' },
+      v: { glass: 'linear-gradient(160deg,#0f5a40,#093626 55%,#0b3a44)', frost: '#0a2219', glow: 'rgba(98,240,191,.6)', soft: 'rgba(98,240,191,.16)', ring: 'rgba(98,240,191,.55)' },
+      blooms: [['40,220,150', .38, 540, 140, 220, .2, .17, 0], ['30,170,190', .3, 480, 520, 660, .23, .19, 2], ['120,230,120', .22, 440, 480, 900, .17, .21, 4]] }
+  };
+  // demo tokens (owner, 20 Nov 2026: "the colour combination doesn't give a feeling that any thought was put into it"; rules-web.md rule 18).
+  // Every demo's colours come from here, never hard-coded: ONE base hue in 3 tonal steps for content (--d1 mid, --d2 lighter, --d3 darker: tiles,
+  // cards, dots, rows), ONE accent (--dacc) for the subject, and the fixed pair (--dwarm = broken / before, --dcool = fixed / after). The steps
+  // follow the surface hue (c.card) at low saturation; a palette or world may list d: { warm, cool }, otherwise warm = c.red and cool = c.acc.
+  // KM.demo() reads them in JS, KM.demoFill(i) is the i-th content step as a CSS value (rows and tiles rotate through the 3 steps).
+  var DEMO = null;
+  function demoTokens(th, src){ var d = (src && src.d) || {}, q = hsl(th.c.card);
+    return { s: [hex(q[0], .42, .22), hex(q[0], .42, .29), hex(q[0], .4, .16)], acc: th.c.acc, warm: d.warm || th.c.red, cool: d.cool || th.c.acc }; }
+  function demo(){ return DEMO; }
+  function demoFill(i){ return 'var(--d' + (1 + ((i % 3) + 3) % 3) + ')'; }
+  var LT = {};
+  function theme(name, pal){ var th = THEMES[name] || THEMES.glass, R = document.documentElement, k;
+    pal = pal || window.WEB_PALETTE; if (th === THEMES.glass && PALETTES[pal]) { th = withPalette(th, pal); R.dataset.palette = pal; }
+    if (th === THEMES.dark && WORLDS[pal]) { var w = WORLDS[pal]; th = withPalette(th, pal, w); th.grade = w.grade || null; R.dataset.palette = pal; }
+    var dsrc = (th === THEMES.dark && WORLDS[pal]) ? WORLDS[pal] : (th === THEMES.glass && PALETTES[pal]) ? PALETTES[pal] : th;
+    th = vividTokens(th); DEMO = demoTokens(th, dsrc);
+    R.style.setProperty('--d1', DEMO.s[0]); R.style.setProperty('--d2', DEMO.s[1]); R.style.setProperty('--d3', DEMO.s[2]);
+    R.style.setProperty('--dacc', DEMO.acc); R.style.setProperty('--dwarm', DEMO.warm); R.style.setProperty('--dcool', DEMO.cool);
+    for (k in th.c) R.style.setProperty('--' + k, th.c[k]); for (k in th.v) R.style.setProperty('--' + k, th.v[k]);
+    R.style.background = document.body.style.background = th.c.ink; R.dataset.theme = name in THEMES ? name : 'glass';
+    // the light and the grade in one tiny canvas (135x240, a quarter of the frame) scaled up to the frame: the upscale is the blur, for free
+    var L = document.createElement('canvas'); L.id = 'km-lights'; L.className = 'a'; L.width = 135; L.height = 240; L.setAttribute('data-fit', 'free'); L.setAttribute('aria-hidden', 'true');
+    L.style.cssText = 'position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none';
+    document.body.insertBefore(L, document.body.firstChild); LT = { cx: L.getContext('2d'), th: th };
+    var T = {}; for (k in th.c) T[k] = th.c[k]; T.name = th.name; T.palette = R.dataset.palette || null; return T; }
+  // the blooms drift on slow Lissajous paths (a pure function of t), breathe a little, and follow the camera at a shallow depth
+  // (x .05: the camera crosses 560 px a part in the details format; y .2; zoom .25), so the light is never still; the grade is painted over them
+  // still (owner, 15 Nov 2026: web reels "too wiggly"): KM.lights(t, c, true) holds the light where it is at t 0 and ignores the camera,
+  // so only the broken element moves (Output QA CALM)
+  function lights(t, c, still){ if (!LT.cx) return; if (still) { t = 0; c = null; } c = c || { x: 270, y: 480, z: 1 }; var g = LT.cx, th = LT.th, q = .25, zs = 1 + (c.z - 1) * .25;
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = th.c.ink; g.fillRect(0, 0, 135, 240); g.globalCompositeOperation = 'lighter';
+    th.blooms.forEach(function(b, i){ var r = b[2] / 2 * zs * (1 + .08 * Math.sin(t * .5 + i)), a = Math.min(.85, b[1] * VIVID.light) * (.82 + .18 * Math.sin(t * .7 + i * 2.1));
+      var x = (b[3] - 200 + Math.sin(t * b[5] + b[7]) * 90 - (c.x - 270) * .05 - 270) * zs + 270, y = (b[4] - 160 + Math.sin(t * b[6] + b[7] * 1.3) * 110 - (c.y - 480) * .2 - 480) * zs + 480;
+      var gr = g.createRadialGradient(x * q, y * q, 0, x * q, y * q, r * q); gr.addColorStop(0, 'rgba(' + b[0] + ',' + a.toFixed(3) + ')'); gr.addColorStop(.5, 'rgba(' + b[0] + ',' + (a * .5).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + b[0] + ',0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 135, 240); });
+    if (th.grade) { g.globalCompositeOperation = 'source-over'; var gd = g.createLinearGradient(0, 0, 0, 240);
+      th.grade.forEach(function(s){ gd.addColorStop(s[0], s[1]); }); g.fillStyle = gd; g.fillRect(0, 0, 135, 240); } }
+  // the world ends at y (viewport px) by k (0: the full frame, 1: cut at y): an overflow cut (cheap, and the BAND check reads it) under a soft
+  // feather (fe: a gradient from transparent to the ink, 28 px tall, ending at the cut) that fades the panes and the light into the band
+  function cutBelow(vp, fe, y, k){ var e = mix(960, y, k); vp.style.height = e.toFixed(1) + 'px';
+    if (fe) { fe.style.cssText = 'position:absolute;left:0;top:' + (e - 28).toFixed(1) + 'px;width:540px;height:28px;pointer-events:none;background:linear-gradient(transparent,var(--ink));opacity:' + k.toFixed(3); } }
+  // a pane at its own depth: it slides against the camera's moves (d > 0: nearer than the world, so it moves more), measured from (cx, cy),
+  // the camera's centre when the pane is framed; extra = a transform to add (a float)
+  var ZONES = { top: [125, 300], hero: [300, 672], band: [680, 784] };
+  function worldY(c, y){ return c.y + (y - 480) / c.z; }
+  function depth(el, c, cx, cy, d, extra){ el.style.transform = 'translate(' + (-(c.x - cx) * d).toFixed(2) + 'px,' + (-(c.y - cy) * d).toFixed(2) + 'px)' + (extra || ''); }
+  function float(t, seed, amp){ return (amp == null ? 3 : amp) * Math.sin(t * (4.4 + seed % 1.2) / 1.2 + seed * 2.3); }
+  function publish(extra){ extra = extra || {}; window.TRANSITIONS = TR.slice().sort(function(a, b){ return a[0] - b[0]; });
+    window.CUES = { dur: DUR, cues: Q.slice().sort(function(a, b){ return a.t - b.t; }), mix: extra.mix || { duck: 8 }, bed: extra.bed || { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }; }
+  return { cl: cl, P: P, mix: mix, win: win, ease: ease, reset: reset, cue: cue, declare: declare, rig: rig, transition: transition, shared: shared, pushThrough: pushThrough, morph: morph, wipe: wipe, mixCol: mixCol,
+    rise: rise, type: type, typed: typed, sweep: sweep, leader: leader, parallax: parallax, stagger: stagger, squeeze: squeeze, ripple: ripple, tap: tap, touch: touch, voice: voice, subs: subs, publish: publish,
+    curve: curve, linearCss: linearCss, timeScale: timeScale, curveGraph: curveGraph, slowmoBadge: slowmoBadge, specChip: specChip, partProgress: partProgress,
+    THEMES: THEMES, PALETTES: PALETTES, WORLDS: WORLDS, JEWELS: JEWELS, VIVID: VIVID, vivid: vivid, demo: demo, demoFill: demoFill, theme: theme, lights: lights, cutBelow: cutBelow, depth: depth, float: float, ZONES: ZONES, worldY: worldY };
+})();
+/*kitmotion:end*/
+/*kitsfx:begin*/
+// ---- @webin20sec element sound + entrance variants (scripts/explainer/kitsfx.js; owner, 8 Nov 2026: "Each element should have a flow,
+// whether it's a small, medium or large element on the screen. Every element's flow should have a compatible sound, low, medium or high
+// pitch based on the need.") Part of the motion kit: inlined after kitmotion.js between the kitsfx begin and end markers (the starters
+// carry both markers; node scripts/channel3/kit-inline.mjs <scene> fills them; npm run check fails on a stale copy). It extends KM:
+//   KM.sfx(el, t, verb, o)     the element's sound, picked by its rendered size (layout box, transform-free): small (chips, icons, dots,
+//                              under 4,000 px²) = a high blip; medium (buttons, cards, rows, under 45,000 px²) = a mid snap (enter, land) or
+//                              touch (change, tap); large (panels, screens) = a low move with reverb. Panned by the element's x in its frame
+//                              (the nearest [data-sfx-frame], else the page), pitched to the bed's chord at t (at publish). verb: enter |
+//                              land | change | exit. o: { g (gain x), x, size: 'small'|'medium'|'large', sizeEl, mode: 'tree'|'self' }.
+//   KM.sfxRun(els, t0, gap, verb, o)  a stagger as ONE pitched run (rising chord tones, gain falling, at most 6 notes), not a click storm
+//   KM.mark(el, mode, why)     an animated element whose sound another kit piece already writes (the camera, the voice, a curve graph)
+//   KM.enter(variant, k) / KM.leave(variant, k) -> { o, tf } (k 0..1 raw; eased inside): 'pop' (scale-pop) · 'slide' (slide-settle) ·
+//     'unfold' · 'flip' · 'morph' (stretch out of a pill) · 'drop' (fall and settle); KM.VARIANTS; KM.variant(i) rotates them so neighbours
+//     never move alike; KM.cascade(els, t, t0, gap, d, variant) (stagger-cascade: each element its own entrance, offset by gap)
+//   KM.el(el, { t0, d, variant, t1, d1, out, verb, g }) -> h(t) = { o, tf }, h.apply(t, base): an entrance (and an exit at t1) with its sound
+// Every registration marks the element (data-sfx = tree: it and its children; self: it alone), so the stills run can print
+// "ELEMENT SOUND: n of m animated elements have a cue" (scripts/showreel/elsound.mjs; pass at 90%). Cues stay sparse: two sound cues of one
+// kind closer than 70 ms merge into one (the element still counts), gains stay under the voice (the mix ducks them by 8 dB).
+(function(KM){
+  if (!KM || KM.sfx) return;
+  var cl = KM.cl, P = KM.P, mix = KM.mix, E = KM.ease, REG = [], LAST = {}, PEND = [];
+  var oReset = KM.reset, oPublish = KM.publish, oRig = KM.rig, oDepth = KM.depth, oSubs = KM.subs, oCut = KM.cutBelow, oBar = KM.partProgress, oCG = KM.curveGraph, oBadge = KM.slowmoBadge;
+  KM.reset = function(d){ REG = []; LAST = {}; PEND = []; return oReset(d); };
+  function mark(el, mode, why){ if (!el || !el.setAttribute) return el; if (el.getAttribute('data-sfx') !== 'tree') el.setAttribute('data-sfx', mode || 'tree'); if (REG.indexOf(el) < 0) REG.push(el); return el; }
+  // the layout box (offset chain, transform-free) up to the element's frame (a panel the width of the screen) or the page
+  function box(el){ var w, h, x = 0, y = 0, e = el;
+    if (el instanceof SVGElement && !(el instanceof SVGSVGElement) && el.getBBox) { var bb; try { bb = el.getBBox(); } catch (er) { bb = { x: 0, y: 0, width: 20, height: 20 }; } w = bb.width; h = bb.height; x = bb.x; y = bb.y; e = el.ownerSVGElement; }
+    else { w = el.offsetWidth || (el.getBoundingClientRect ? el.getBoundingClientRect().width : 0); h = el.offsetHeight || (el.getBoundingClientRect ? el.getBoundingClientRect().height : 0); }
+    for (; e && e !== document.body && !(e.hasAttribute && e.hasAttribute('data-sfx-frame')); e = e.offsetParent) { x += e.offsetLeft || 0; y += e.offsetTop || 0; }
+    return { x: x, y: y, w: w, h: h }; }
+  function sizeOf(el){ var b = box(el), a = b.w * b.h; return a < 4000 ? 'small' : a < 45000 ? 'medium' : 'large'; }
+  // a cue whose pitch is set at publish from the bed's chord at its time: reg = 'hi' (small, blip around A5-A6), 'blo' (a small exit, a blip an octave down), 'mid' (snap around A4-A5),
+  // 'low' (touch around A3-A4); deg = which chord tone (a run climbs it)
+  function tuned(c, reg, deg){ var k = c.k + (reg || ''); if (LAST[k] != null && Math.abs(LAST[k] - c.t) < .07) return null; LAST[k] = c.t;
+    c._reg = reg; c._deg = deg || 0; KM.cue(c); if (reg) PEND.push(c); return c; }
+  function sfx(el, t, verb, o){ o = o || {}; verb = verb || 'enter'; if (!el) return null; mark(el, o.mode || 'tree');
+    var b = box(o.sizeEl || el), size = o.size || sizeOf(o.sizeEl || el), g = o.g == null ? 1 : o.g, x = o.x != null ? o.x : cl(b.x + b.w / 2, 30, 510), deg = o.deg || 0;
+    if (size === 'small') return verb === 'exit' ? tuned({ t: t, k: 'blip', g: .07 * g, x: x, r: .15 }, 'blo', deg) : tuned({ t: t, k: 'blip', g: .13 * g, x: x, r: .12 }, 'hi', deg);
+    if (size === 'medium') { if (verb === 'exit') return tuned({ t: t, k: 'move', d: .32, g: .1 * g, dir: -1, p: -.3, x: x, r: .2 });
+      return verb === 'change' ? tuned({ t: t, k: 'touch', g: .26 * g, x: x, r: .15 }, 'low', deg) : tuned({ t: t, k: 'snap', g: .17 * g, x: x, r: .2 }, 'mid', deg); }
+    return tuned({ t: t, k: 'move', d: verb === 'exit' ? .45 : .6, g: (verb === 'exit' ? .12 : .18) * g, dir: verb === 'exit' ? -1 : 1, p: -1, x: x, r: .38 }); }
+  function sfxRun(els, t0, gap, verb, o){ o = o || {}; els = [].slice.call(els || []); if (!els.length) return;
+    var size = o.size || sizeOf(els[0]), step = Math.max(1, Math.ceil(els.length / 6)), n = 0;
+    els.forEach(function(el, i){ mark(el, o.mode || 'tree'); if (i % step) return;
+      var t = t0 + i * gap, g = (o.g == null ? 1 : o.g) * Math.pow(.84, n), x = o.x != null ? o.x : null;
+      sfx(el, t, verb, { g: g, x: x, size: size === 'large' ? 'medium' : size, deg: n, mode: o.mode }); n++; }); }
+  // ---- entrance and exit variants (k raw 0..1, the ease is inside; tf = a transform to append) ----
+  var V = {
+    pop: function(k){ var e = E.back(k, 1.9); return { o: cl(k * 3.5), tf: ' scale(' + mix(.55, 1, e).toFixed(4) + ')' }; },
+    slide: function(k){ var e = E.settle(k, 1.3); return { o: cl(k * 3), tf: ' translateY(' + ((1 - e) * 30).toFixed(2) + 'px)' }; },
+    unfold: function(k){ var e = E.out3(k); return { o: cl(k * 2.5), tf: ' perspective(700px) rotateX(' + ((1 - e) * -78).toFixed(2) + 'deg) scaleY(' + mix(.6, 1, e).toFixed(4) + ')' }; },
+    flip: function(k){ var e = E.settle(k, 1.1); return { o: cl(k * 4), tf: ' perspective(700px) rotateY(' + ((1 - e) * 84).toFixed(2) + 'deg)' }; },
+    morph: function(k){ var e = E.spring(k), sx = mix(.18, 1, E.out3(cl(k * 1.4))), sy = mix(.08, 1, e); return { o: cl(k * 4), tf: ' scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' }; },
+    drop: function(k){ var e = E.settle(k, 1.6); return { o: cl(k * 3), tf: ' translateY(' + ((1 - e) * -34).toFixed(2) + 'px) rotate(' + ((1 - e) * -3).toFixed(2) + 'deg)' }; }
+  };
+  var VARIANTS = ['pop', 'slide', 'unfold', 'flip', 'morph', 'drop'];
+  function enter(v, k){ k = cl(k); if (k >= 1) return { o: 1, tf: '' }; return (V[v] || V.slide)(k); }
+  function leave(v, k){ k = cl(k); if (k <= 0) return { o: 1, tf: '' }; var r = (V[v] || V.slide)(1 - E.inOut3(k)); return { o: Math.min(r.o, 1 - k), tf: r.tf }; }
+  function variant(i){ return VARIANTS[((i % VARIANTS.length) + VARIANTS.length) % VARIANTS.length]; }
+  function cascade(els, t, t0, gap, d, v){ [].forEach.call(els, function(el, i){ var r = enter(v || 'pop', P(t, t0 + i * gap, t0 + i * gap + d)); el.style.opacity = r.o.toFixed(3); el.style.transform = r.tf; }); }
+  function el(node, o){ var d = o.d || .5, d1 = o.d1 || .35, v = o.variant || 'slide', out = o.out || v;
+    if (o.sound !== false) { sfx(node, o.t0, o.verb || 'enter', { g: o.g, mode: o.mode }); if (o.t1 != null) sfx(node, o.t1, 'exit', { g: o.g, mode: o.mode }); } else mark(node, o.mode);
+    var h = function(t){ var a = enter(v, P(t, o.t0, o.t0 + d)); if (o.t1 == null) return a; var b = leave(out, P(t, o.t1, o.t1 + d1)); return t < o.t1 ? a : { o: Math.min(a.o, b.o), tf: b.tf }; };
+    h.apply = function(t, base){ var r = h(t); node.style.opacity = r.o.toFixed(3); node.style.transform = (base || '') + r.tf; return r; };
+    return h; }
+  // ---- the kit pieces that already write a cue mark their element ----
+  KM.rig = function(o){ var R = oRig(o), ap = R.apply; R.apply = function(w, t, tilt){ mark(w, 'self', 'camera'); if (tilt) mark(tilt, 'self', 'camera'); return ap.apply(R, arguments); }; return R; };
+  KM.depth = function(node){ mark(node, 'self', 'camera'); return oDepth.apply(KM, arguments); };
+  KM.subs = function(cap){ mark(cap, 'tree', 'voice'); return oSubs.apply(KM, arguments); };
+  KM.cutBelow = function(vp, fe){ mark(vp, 'self', 'band'); if (fe) mark(fe, 'self', 'band'); return oCut.apply(KM, arguments); };
+  if (oBar) KM.partProgress = function(node){ mark(node, 'tree', 'clicks'); return oBar.apply(KM, arguments); };
+  if (oCG) KM.curveGraph = function(svg){ mark(svg, 'tree', 'move + snap'); return oCG.apply(KM, arguments); };
+  if (oBadge) KM.slowmoBadge = function(node){ mark(node, 'tree', 'blip'); return oBadge.apply(KM, arguments); };
+  // at publish: every tuned cue takes a chord tone of the bed at its time, in its register
+  KM.publish = function(extra){ var r = oPublish(extra), C = window.CUES, bd = C && C.bed;
+    if (bd && bd.chords) { var bar = 240 / bd.bpm, org = bd.origin || 0, RG = { hi: [79, 81, 92], blo: [67, 81, 79], mid: [69, 76, 81], low: [57, 62, 69] };
+      PEND.forEach(function(c){ var ch = bd.chords[((Math.floor((c.t - org) / bar) % bd.chords.length) + bd.chords.length) % bd.chords.length], rg = RG[c._reg], ns = [];
+        ch.forEach(function(m){ for (var q = m - 48; q <= rg[2]; q += 12) if (q >= rg[0] && ns.indexOf(q) < 0) ns.push(q); }); ns.sort(function(a, b){ return a - b; });
+        var note = ns.length ? ns[c._deg % ns.length] : rg[1]; c.p = note - rg[1]; delete c._reg; delete c._deg; }); }
+    window.ELEMENT_SOUND = { marked: REG.length }; return r; };
+  KM.sfx = sfx; KM.sfxRun = sfxRun; KM.mark = mark; KM.enter = enter; KM.leave = leave; KM.VARIANTS = VARIANTS; KM.variant = variant; KM.cascade = cascade; KM.el = el; KM.sizeOf = sizeOf;
+})(KM);
+/*kitsfx:end*/
+/*kithook:begin*/
+// ---- @webin20sec hook kit (scripts/explainer/kithook.js; premium program, 24 Nov 2026) ----
+// Why: showreel-45-homebar (black look) lost 64% of viewers in 3 s and held 36%; the top web reels (numbers 165K, list 10K, popup 6.2K)
+// hold because the bug HAPPENS in the first half second, happens again before 2 s, is named on the spot by a short reaction word, and is
+// then measured by a big number that takes the hook's place. This kit makes that the default (rules-web.md rule 20):
+//   KM.black()                      the black look (rule 19) as one call: near-black ink, no blooms, neutral surfaces, one accent
+//   KM.bugs([t1, t2, ...], o)       declares when the bug happens; the first must be at or before 0.6 s, the second before 2.0 s
+//                                   (window.HOOK for the preflight); each gets a low hit so the ear catches it too
+//   KM.react(el, t, t0, o)          a short reaction word ("gone!", "again?!") that pops in at the place of the bug, tilted, in the bug
+//                                   colour, and leaves by itself (o.hold, default 0.85 s)
+//   KM.meter(el, t, items)          the measurement that replaces the hook: [{ label, at: [times], tone: 'bad' | 'good' | null }];
+//                                   each number steps on its event with a small pop, never counts past it
+//   KM.away(el, t, t0, o)           0..1..0 envelope for "the thing goes wrong and comes back" (out fast, held, back), for transforms
+// Inlined after the kitsfx block between the kithook markers (scripts/channel3/kit-inline.mjs); scenes without the markers are untouched.
+(function(KM){
+  var P = KM.P, E = KM.ease, cl = KM.cl, mix = KM.mix;
+  KM.black = function(o){ o = o || {}; KM.VIVID.s = 0;
+    KM.WORLDS.black = { d: { warm: '#ff5f6d', cool: '#5fd8c8' }, c: { ink: '#060608', dim: '#c9c5bd', acc: o.acc || '#ffc247', red: '#ff5f6d', ctl: '#34302a', raise: '#2c2822', skel: '#1f1d19', pg: '#141416', card: '#2a2418', on: '#1d1102' },
+      v: { glass: '#17171b', frost: '#17171b', glow: 'rgba(255,194,71,.0)', soft: 'rgba(255,194,71,.1)', ring: 'rgba(255,194,71,.55)' }, blooms: [] };
+    return KM.theme('dark', 'black'); };
+  KM.bugs = function(times, o){ o = o || {}; times = times.slice().sort(function(a, b){ return a - b; });
+    window.HOOK = { first: times[0], second: times[1] == null ? null : times[1], ok: times[0] <= .6 && times[1] != null && times[1] <= 2 };
+    times.forEach(function(t, i){ KM.cue({ t: t + (o.lag || .1), k: 'hit', g: (o.g || .34) * Math.pow(.85, i), p: -.5 - .1 * i }); });
+    return times; };
+  KM.away = function(t, t0, o){ o = o || {}; var out = o.out || .28, hold = o.hold || .55, back = o.back || .4;
+    return E.out3(P(t, t0, t0 + out)) * (1 - E.inOut3(P(t, t0 + out + hold, t0 + out + hold + back))); };
+  KM.react = function(el, t, t0, o){ o = o || {}; var hold = o.hold || .85, k = P(t, t0, t0 + .22), g = P(t, t0 + hold, t0 + hold + .2), e = E.back(k, 2.2);
+    el.style.opacity = (cl(k * 4) * (1 - g)).toFixed(3);
+    el.style.transform = 'rotate(' + (o.rot == null ? -7 : o.rot) + 'deg) scale(' + mix(.5, 1, e).toFixed(4) + ') translateY(' + (-10 * g).toFixed(2) + 'px)'; };
+  KM.meter = function(el, t, items){ var html = '';
+    items.forEach(function(it){ var n = (it.from || 0), last = -9; it.at.forEach(function(x){ if (t >= x) { n += (it.step == null ? 1 : it.step); last = x; } });
+      var pop = 1 + .22 * (1 - E.out3(P(t, last, last + .3)));
+      html += '<div class="km-m' + (it.tone ? ' km-' + it.tone : '') + '"><small>' + it.label + '</small><b style="transform:scale(' + pop.toFixed(3) + ')">' + n + (it.unit || '') + '</b></div>'; });
+    if (el.__km !== html) { el.innerHTML = html; el.__km = html; } };
+})(KM);
+/*kithook:end*/
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#8fbaff' });   // graphite ground with a faint cool key (T1, T6: cool blue for audio), the leak amber a small caveat accent
+  [['--ink', '#131518'], ['--dim', '#a3a8ae'], ['--acc', '#8fbaff']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
+  // the voice, 34 words; facts from Apple Support, "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849), read 6 Dec 2026: the ear tips should
+  // make a good seal; when the fit is right you get better noise cancellation and a rich bass; Settings > Bluetooth > More Info next to your AirPods >
+  // Ear Tip Fit Test (Pro 1, Pro 2) or Acoustic Seal Test (Pro 3); "You might need different sizes for your left and right ears."
+  var TEXT = "Weak noise cancelling? It may just be the ear tip. A gap breaks the seal: less quiet, less bass. Run the seal test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.", DUR = 17.4;
+  var AT = [0.8, 2.0, 4.4, 8.2, 12.3];   // sentence starts (the config's voice.at)
+  var KEY = '#8fbaff', AMB = '#ff9a5a', IO = E.inOut3, TAU = Math.PI * 2;
+  var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .07);
+  var WORDS = ['LEAK', 'SEAL'], RM = 56, RL = 80;   // the tip's radius: medium (attached) and the next size up, against the collar's hole (82)
+  var TAGS = ['<i style="background:#ff9a5a;box-shadow:0 0 8px #ff9a5a"></i>TIP M · LEAK', '<i style="background:#8fbaff;box-shadow:0 0 8px #8fbaff"></i>TIP L · GOOD SEAL'];
+  var DUST = []; (function(){ var s = 23; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; for (var i = 0; i < 18; i++) DUST.push({ x: 50 + r() * 440, y: 200 + r() * 420, a: .08 + r() * .2, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .8 }); })();
+  DUST.forEach(function(){ $('dust').appendChild(document.createElement('i')); });
+  // ---- the product, drawn by us: a machined test collar and one generic earbud (no logo); the same drawing makes the floor reflection ----
+  var PROD = '<ellipse cx="108" cy="120" rx="40" ry="104" fill="url(#gRingB)"/>' +
+    '<ellipse cx="96" cy="120" rx="24" ry="82" fill="url(#gHole)"/>' +
+    '<ellipse class="gg" cx="98" cy="120" rx="20" ry="74" fill="none" stroke="#ff9a5a" stroke-width="12" filter="url(#fGlow)"/>' +
+    '<ellipse class="gl" cx="98" cy="120" rx="19" ry="72" fill="none" stroke="#ffc49a" stroke-width="2"/>' +
+    '<path class="tb" fill="url(#gTip)"/>' +
+    '<ellipse class="tf" cx="100" cy="120" rx="15" fill="url(#gTipF)"/>' +
+    '<ellipse class="tm" cx="97" cy="120" rx="7" fill="url(#gMesh)" opacity=".8"/>' +
+    '<path fill="url(#gRing)" fill-rule="evenodd" d="M 52 120 a 40 104 0 1 0 80 0 a 40 104 0 1 0 -80 0 Z M 72 120 a 24 82 0 1 0 48 0 a 24 82 0 1 0 -48 0 Z"/>' +
+    '<path fill="url(#gBrush)" fill-rule="evenodd" d="M 52 120 a 40 104 0 1 0 80 0 a 40 104 0 1 0 -80 0 Z M 72 120 a 24 82 0 1 0 48 0 a 24 82 0 1 0 -48 0 Z"/>' +
+    '<path d="M 60 58 C 66 30 82 17 94 17" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>' +
+    '<ellipse class="kr" cx="92" cy="120" rx="40" ry="104" fill="none" stroke="#8fbaff" stroke-width="5" filter="url(#fGlow)" opacity="0"/>' +
+    '<path class="tn" fill="url(#gTip)"/>' +
+    '<path d="M 176 72 C 186 36 236 26 270 36 C 306 46 320 90 308 132 C 298 170 252 192 216 184 C 186 178 170 150 172 118 Z" fill="url(#gHead)"/>' +
+    '<path d="M 186 56 C 204 34 246 28 272 38" fill="none" stroke="rgba(190,215,255,.75)" stroke-width="2.4" stroke-linecap="round" filter="url(#fSoft)"/>' +
+    '<ellipse cx="226" cy="62" rx="30" ry="11" fill="rgba(255,255,255,.75)" filter="url(#fSoft)"/>' +
+    '<ellipse cx="270" cy="74" rx="15" ry="8" fill="url(#gMesh)" stroke="rgba(0,0,0,.25)" stroke-width="1"/>' +
+    '<circle cx="208" cy="152" r="5" fill="#15181b"/><circle cx="208" cy="151" r="1.6" fill="rgba(255,255,255,.35)"/>' +
+    '<g transform="rotate(7 290 150)"><rect x="268" y="130" width="160" height="40" rx="20" fill="url(#gStem)"/>' +
+    '<path d="M 318 139 L 380 139" stroke="rgba(0,0,0,.16)" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M 284 133 L 412 133" stroke="rgba(255,255,255,.9)" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<rect x="412" y="131" width="16" height="38" rx="8" fill="url(#gCap)"/></g>';
+  $('prod').innerHTML = PROD; $('refl').innerHTML = PROD;
+  var NP = 20; for (var pi = 0; pi < NP; pi++) { var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.setAttribute('stroke-width', '4'); ln.setAttribute('stroke-linecap', 'round'); $('parts').appendChild(ln); }
+  function tipPath(R){ return 'M 100 ' + (120 - R).toFixed(2) + ' C 136 ' + (120 - R).toFixed(2) + ' 156 94 178 94 L 178 146 C 156 146 136 ' + (120 + R).toFixed(2) + ' 100 ' + (120 + R).toFixed(2) + ' Z'; }
+  function neckPath(R){ var h = Math.min(R, 66); return 'M 120 ' + (120 - h * .86).toFixed(2) + ' C 144 ' + (120 - h * .8).toFixed(2) + ' 158 94 178 94 L 178 146 C 158 146 144 ' + (120 + h * .8).toFixed(2) + ' 120 ' + (120 + h * .86).toFixed(2) + ' Z'; }
+  function fakeWords(){ var T = TEXT.split(/\s+/), t = AT[0], o = [], sn = 0; T.forEach(function(w, i){ if (i > 0 && /[.?]$/.test(T[i - 1])) { sn++; if (AT[sn] != null) t = Math.max(t, AT[sn]); } var d = .12 + w.length * .035; o.push({ w: w.replace(/[^\w'-]/g, ''), s: t, e: t + d }); t += d + (/[.?]$/.test(w) ? .38 : /[,:]$/.test(w) ? .14 : .05); }); return o; }
+  function anchors(words){
+    V = KM.voice(TEXT, .1, words && words.length ? words : fakeWords()); PH = [];
+    V.phrases(5).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 22) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });   // 32 css captions (64 px at 1080), one line of at most 22 characters
+    KM.reset(DUR);
+    var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
+    A.s = S; A.end = V.end;
+    A.tag = Math.min(2.6, Math.max(1.7, at('ear', 1, 2.6) - .15));   // beat 1's one move: the tag draws to the tip on "ear tip" (the answer promised by 3 s)
+    A.pin = (S[3] || 8.2) - .55;    // beat 2: the settings panel slides in over the word
+    A.press = Math.max(A.pin + .8, at('test', 1, A.pin + 1.2) - .05);   // Play pressed on "test"; the results rise 0.3 s later
+    A.cr = [at('settings', 1, A.press + .5), at('bluetooth', 1, A.press + 1.1), at('airpods', 1, A.press + 1.7)];
+    A.pout = (S[4] || 12.3) - .55;  // beat 3: the panel slides out
+    A.fix = Math.max(A.pout + .45, Math.min(at('different', 1, A.pout + 1.6) - .2, A.pout + 1.8));   // the tip grows a size, the gap closes, LEAK -> SEAL
+    A.loop = DUR - .85;             // back to frame 0: the tip shrinks to M, SEAL -> LEAK, the tag retracts
+    window.COVER = 0.4; window.ANCH = A;
+    // deliberate calm holds (owner chat, 6 Dec: fewer, calmer beats, each held still and readable 1.5 s+); dust, light breathing and the leak particles keep them alive
+    window.HOLDS = [[0, A.tag], [A.tag + .5, A.pin], [A.pin + .6, A.press], [A.press + .75, A.pout], [A.fix + .6, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
+    // ---- sound: our audio kit as it is; each picture event has its cue on its frame ----
+    KM.cue({ t: 0, k: 'hit', g: 0.27, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
+    KM.cue({ t: A.tag, k: 'swish', d: .35, g: .2, p: .4 }); KM.cue({ t: A.tag + .3, k: 'tick', g: .12, p: 16 }); KM.cue({ t: A.tag + .4, k: 'pop', g: .22, p: 5 });
+    KM.cue({ t: A.pin, k: 'move', d: .45, g: .3, dir: 1, x: 420, x2: 255, r: .25 }); KM.cue({ t: A.pin + .42, k: 'snap', g: .26, p: 6 });
+    KM.cue({ t: A.press, k: 'tick', g: .16, p: 18 }); KM.cue({ t: A.press + .3, k: 'pop', g: .22, p: 6 }); KM.cue({ t: A.press + .34, k: 'tick', g: .1, p: 14 }); KM.cue({ t: A.press + .42, k: 'tick', g: .1, p: 17 });
+    A.cr.forEach(function(c, i){ KM.cue({ t: c, k: 'tick', g: .1, p: 13 + i * 2 }); });
+    KM.cue({ t: A.pout, k: 'swish', d: .4, g: .24, p: .7 });
+    KM.cue({ t: A.fix, k: 'hit', g: 0.27, p: .6 }); KM.cue({ t: A.fix + .02, k: 'resolve', g: 0.306, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.fix + .3, k: 'pop', g: .22, p: 5 });
+    KM.cue({ t: A.loop - .3, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.loop, k: 'swish', d: .5, g: .26, p: -.6 }); KM.cue({ t: A.loop + .5, k: 'tick', g: .1, p: 12 });
+    KM.declare(A.tag, A.tag + .45, 'morph'); KM.declare(A.pin, A.pin + .45, 'morph'); KM.declare(A.pout, A.pout + .4, 'morph'); KM.declare(A.fix, A.fix + .5, 'morph'); KM.declare(A.loop, A.loop + .5, 'morph');
+    KM.mark($('prod'), 'tree', 'the tip grow hit and chord; the loop swish'); KM.mark($('mw'), 'tree', 'the word changes with the hit and the loop swish'); KM.mark($('pan'), 'tree', 'the slide move and snap, press tick and pop, a tick per step');
+    KM.mark($('tag'), 'tree', 'the leader swish'); KM.mark($('chip'), 'tree', 'the tag tick and pop'); KM.mark($('lk'), 'tree', 'leak particles: ambient, no cue'); KM.mark($('refl'), 'tree', 'reflection of the product');
+    KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('lp'), 'self', 'ambient light'); KM.mark($('cone'), 'self', 'ambient light'); KM.mark($('pa'), 'self', 'ambient light'); KM.mark($('pb'), 'self', 'ambient light'); KM.mark($('dust'), 'tree', 'ambient dust in the light, no cue'); KM.mark($('cam'), 'self', 'slow set push, no cue'); KM.mark($('hk'), 'self', 'static hook line');
+    KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
+    KM.publish({ bed: { bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // our audio kit unchanged (as watch-unlock)
+  }
+  function all(sel){ return document.querySelectorAll(sel); }
+  function setA(sel, k, v){ [].forEach.call(all(sel), function(el){ el.setAttribute(k, v); }); }
+  function roll(pre, list, k, ns, prev){ var a = list[ns], b = list[prev], same = a === b; if (same) k = 1; var A1 = $(pre + 'A'), B1 = $(pre + 'B'), hb = k < 1 ? b : '';
+    if (LAST[pre + 'A'] !== a) { A1.innerHTML = a; LAST[pre + 'A'] = a; } if (LAST[pre + 'B'] !== hb) { B1.innerHTML = hb; LAST[pre + 'B'] = hb; }
+    var ko = IO(cl(k / .4)), ki = IO(cl((k - .4) / .6)); if (same) { ko = 1; ki = 1; }
+    A1.style.transform = 'translateY(' + (16 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = ki.toFixed(3); A1.style.visibility = ki > 0 ? 'visible' : 'hidden';
+    B1.style.transform = 'translateY(' + (-16 * ko).toFixed(2) + 'px)'; B1.style.opacity = (1 - ko).toFixed(3); B1.style.visibility = k < 1 && ko < 1 ? 'visible' : 'hidden'; }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
+    // the slow set push breathes over the whole reel (still at both ends, so the loop is seamless); the hook, the word and the panel sit outside it
+    var pz = Math.sin(Math.PI * u), cz = 1 + 2 * BR * pz * pz; $('cam').style.transformOrigin = '244px 610px'; $('cam').style.transform = 'scale(' + cz.toFixed(5) + ')';
+    // ---- the set's own life (periodic over the reel, so the last frame is frame 0): light breathing, dust in the light ----
+    $('lp').style.opacity = (.7 + .3 * Math.sin(TAU * u * 4)).toFixed(3); $('lp').style.transform = 'translate(270px,420px)';
+    [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
+    // the product floats a few px in its light (periodic, 4 rises a reel), its reflection and the streaks with it
+    var fy = 3.5 * Math.sin(TAU * u * 4); $('prod').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('lk').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('refl').style.transform = 'translateY(' + (-fy).toFixed(2) + 'px) scaleY(-1)'; $('shd').style.opacity = (.85 - .15 * Math.sin(TAU * u * 4)).toFixed(3);
+    // ---- the seal: the tip grows from M to L on the fix (overshoot and settle), shrinks back for the loop ----
+    var gin = E.settle(P(t, A.fix, A.fix + .5), 1.1), gout = IO(P(t, A.loop, A.loop + .5)), sk = t < A.loop ? gin : 1 - gout, R = mix(RM, RL, sk), sc = cl(sk);
+    setA('.tb', 'd', tipPath(R)); setA('.tn', 'd', neckPath(R)); setA('.tf', 'ry', R.toFixed(2)); setA('.tm', 'ry', (R * .36).toFixed(2));
+    var pulse = .62 + .38 * Math.sin(TAU * u * 8), leak = 1 - sc;
+    setA('.gg', 'opacity', (leak * pulse).toFixed(3)); setA('.gl', 'opacity', (leak * .9).toFixed(3)); setA('.kr', 'opacity', (sc * (.55 + .1 * Math.sin(TAU * u * 4))).toFixed(3));
+    var br = .6 + .4 * Math.sin(TAU * u * 6); $('pa').style.opacity = ((.25 + .75 * leak) * br).toFixed(3); $('pb').style.opacity = (sc * br).toFixed(3); $('cone').style.opacity = (.75 + .25 * Math.sin(TAU * u * 3 + 1)).toFixed(3);
+    // the leak, seen: amber noise streaks run in through the gap round the tip; once sealed they stop at the collar's face (periodic: 9 trips a reel)
+    var xstop = mix(250, 58, sc);
+    [].forEach.call($('parts').children, function(ln, j){ var s = ((u * 9 + j / NP) % 1 + 1) % 1, top = j % 2 === 0, x = -40 + s * 300, xe = Math.min(x, xstop), xs = Math.min(x - 24, xstop - 2), g = 120 + (top ? -1 : 1) * (70 + (j % 3) * 4 - (x > 80 ? Math.min(20, (x - 80) * .25) : 0));
+      var o = Math.sin(Math.PI * s) * (x > xstop ? cl(1 - (x - xstop) / 30) : 1);
+      ln.setAttribute('x1', xs.toFixed(2)); ln.setAttribute('x2', xe.toFixed(2)); ln.setAttribute('y1', g.toFixed(2)); ln.setAttribute('y2', g.toFixed(2)); ln.setAttribute('stroke', sc > .5 ? KEY : AMB); ln.style.opacity = (o * .85).toFixed(3); ln.style.filter = 'drop-shadow(0 0 4px ' + (sc > .5 ? 'rgba(143,186,255,.9)' : 'rgba(255,154,90,.95)') + ')'; });
+    // ---- the monumental word: LEAK -> SEAL on the fix -> LEAK on the loop, each a lift in place; its light follows the seal ----
+    var ns = t >= A.fix && t < A.loop ? 1 : 0, sw = ns === 1 ? A.fix : A.loop, rk = t < A.fix ? 1 : P(t, sw, sw + .42);
+    roll('w', WORDS, rk, ns, 1 - ns);
+    $('mw').style.filter = 'drop-shadow(0 6px 26px ' + (sc > .5 ? 'rgba(143,186,255,' + (.35 * sc).toFixed(3) + ')' : 'rgba(255,154,90,' + (.22 * leak).toFixed(3) + ')') + ')';
+    // ---- the tag: a leader draws from the tip down to a chip (beat 1's move), its text changes on the fix, it retracts for the loop ----
+    var ty = 366 + (120 + R * .8) * 1.12 + fy, tx = 142, ld = IO(P(t, A.tag, A.tag + .4)) * (1 - IO(P(t, A.loop - .1, A.loop + .3))), cy0 = 634;
+    $('lead').setAttribute('d', 'M ' + tx + ' ' + ty.toFixed(2) + ' L ' + tx + ' ' + mix(ty, cy0, ld).toFixed(2)); $('ldot').setAttribute('cx', tx); $('ldot').setAttribute('cy', ty.toFixed(2)); $('ldot').style.opacity = cl(ld * 4).toFixed(3); $('lead').style.opacity = ld > 0 ? 1 : 0;
+    var ck = IO(P(t, A.tag + .2, A.tag + .55)) * (1 - IO(P(t, A.loop - .25, A.loop + .1)));
+    $('chip').style.opacity = ck.toFixed(3); $('chip').style.transform = 'translateY(' + (14 * (1 - ck)).toFixed(2) + 'px)'; $('chip').style.visibility = ck > 0 ? 'visible' : 'hidden';
+    roll('t', TAGS, t < A.fix ? 1 : P(t, A.fix, A.fix + .42), ns, 1 - ns);
+    // ---- the settings panel (beat 2): slides in from the right with a small overshoot, Play is pressed, the results rise, it slides out to the right ----
+    var pk = E.back(P(t, A.pin, A.pin + .42), .9), po = P(t, A.pout, A.pout + .36), pov = po * po * po, panOn = t >= A.pin && t < A.pout + .36;
+    $('pan').style.visibility = panOn ? 'visible' : 'hidden'; $('pan').style.transform = 'translateX(' + (560 * (1 - pk) + 560 * pov).toFixed(2) + 'px)';
+    var pp = P(t, A.press, A.press + .22), sq = 1 - .1 * Math.sin(Math.PI * pp); $('play').style.transform = 'scale(' + sq.toFixed(4) + ')';
+    $('play').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.6),0 0 ' + (22 + 26 * Math.sin(Math.PI * pp)).toFixed(1) + 'px rgba(143,186,255,.55)';
+    [['rL', .3], ['rR', .38]].forEach(function(q){ var k = IO(P(t, A.press + q[1], A.press + q[1] + .35)), el = $(q[0]).querySelector('strong'), dot = $(q[0]).querySelector('i'); el.style.opacity = k.toFixed(3); el.style.transform = 'translateY(' + (10 * (1 - k)).toFixed(2) + 'px)'; dot.style.opacity = k.toFixed(3); });
+    A.cr.forEach(function(c, j){ $('b' + j).style.color = KM.mixCol('#7d848c', '#f2f3f5', cl(P(t, c - .04, c + .12))); });
+    // ---- the phrase caption (71-75 % zone, left from x 5.6 %): spoken words white, the current word lifted in the key blue ----
+    var Wd = V.words, Lw = -.04, ph = null, html = '';
+    for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - Lw - .04 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - Lw - .04)) ph = PH[i];
+    if (ph && t < Math.min(A.loop, V.end + 1.0)) { var cur = -1; ph.forEach(function(j){ if (t >= Wd[j].s - Lw) cur = j; }); if (cur < 0) cur = ph[0];
+      ph.forEach(function(j){ var w = Wd[j], on = j === ph[0] || t >= w.s - Lw, isc = j === cur, kk = E.out3(P(t, w.s - Lw, w.s - Lw + .16));
+        html += '<span style="opacity:' + (on ? 1 : .34) + ';transform:translateY(' + (isc ? -4 * (j === ph[0] ? 1 : kk) : 0).toFixed(2) + 'px);color:' + (isc ? KEY : '#f2f3f5') + '">' + w.d.replace(/</g, '') + '</span>'; }); }
+    $('cap').innerHTML = html; $('cap').style.opacity = html ? 1 : 0;
+    var bk = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bk.toFixed(3);
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
+  window.seek = seek; window.DURATION = DUR;
+  document.fonts.load("800 50px 'Sora'").then(function(){ return document.fonts.load("700 32px 'Sora'"); }).then(function(){ return document.fonts.load("500 17px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
