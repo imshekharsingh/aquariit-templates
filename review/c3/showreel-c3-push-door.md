@@ -48,7 +48,6 @@ Draft: DRAFT: PASS 41eb3a2f (run 47577948223, real voice 16.9 s of 18.3 s, ENDIN
 PREMIUM: animation 7/10 (t 8.6-12.1 the bar shrinks into the BEFORE card and the flat plate falls edge-on and turns face-on into its spot), cleanliness 7/10 (t 0-1.5 three words and one red object; t 16.7 BEFORE and AFTER side by side), premium 7/10 (t 0 the question on a real door at dusk; t 16-17 the door swings into the lit cafe); weakest: t 3.5-7.5, the push-in loses the question and leans on the cafe for the top third. (builder self-score before the draft; the reviewer scores the MP4)
 WAIVED: LOOK GRADE COLOUR (builder, 6 Dec 2026, told to the owner chat: v2 is a full-frame door at dusk by the client's brief (P3 suspended, the hero fills 88 %); LOOK compares light with the dark grey-text gold, GRADE wants a subject lit against dark surroundings but the subject IS the frame, COLOUR's one "hard background cut" at 3.0 s is the camera push from the green shopfront into the amber cafe, a move, not a cut; judged on the frames instead)
 Critic: PENDING
-PREFLIGHT-ALL: PASS 9fcff2da (showreel-c3-push-door, 18 s)
 
 ## Reviewer, render 1 (6 Dec 2026, independent session, design/critic.md)
 Judged on the real MP4 (reel-fetch, 1080x1920, 30 fps, 18.3 s): 0.25 s sheets at 270x480 (73 frames), 8 fps strips over 2.8-3.8, 6.2-7.2, 8.4-9.6, 10.5-11.5, 12.5-13.5, 15.0-16.0, 17.3-18.3 s, 30 fps crops of the caption pill at 6.55-6.8 and 11.1-11.35 s, full frames at 12.4 and 16.6 s; ebur128 -14.0 LUFS, true peak -2.8 dBFS; loop = first vs last frame.
@@ -68,4 +67,4 @@ CRITIC: NOT READY (v1): the question, PULL? and the step marks fade in and out i
 5. 13.25-14.6 s: the answer "The handle told you to." to at least 120 px glyph line (now about 60 px against the question's 300 px), "handle" in #ff5a45 on a dark local scrim so it reads 3:1 on the shelves; each word arrives by sliding up 24 px on its spoken word, solid from its first frame.
 6. 11.75-15.3 s: drop the offset rounded green frame; the green glow sits on the plate's own edge; add a 2 px lit top edge, a tight 2-3 px contact shadow on the glass and one raking light sweep across the brushed brass on landing (0.4 s, 11.75 s), so it reads as metal flush on glass.
 After the fixes: Draft, render 2 (counts as the 2nd render, no extra yes needed), Output QA, re-judge.
-PREFLIGHT-ALL: PASS de15c60c (showreel-c3-push-door, 20 s)
+PREFLIGHT-ALL: PASS 240031bc (showreel-c3-push-door, 17 s)
