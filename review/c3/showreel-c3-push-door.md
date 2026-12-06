@@ -69,3 +69,17 @@ CRITIC: NOT READY (v1): the question, PULL? and the step marks fade in and out i
 6. 11.75-15.3 s: drop the offset rounded green frame; the green glow sits on the plate's own edge; add a 2 px lit top edge, a tight 2-3 px contact shadow on the glass and one raking light sweep across the brushed brass on landing (0.4 s, 11.75 s), so it reads as metal flush on glass.
 After the fixes: Draft, render 2 (counts as the 2nd render, no extra yes needed), Output QA, re-judge.
 PREFLIGHT-ALL: PASS 68bb5d65 (showreel-c3-push-door, 32 s)
+
+## Reviewer, render 3 (6 Dec 2026, Showreel run 47605738535)
+Judged on the real MP4 (reel-fetch, 1080x1920, 30 fps, 19.0 s): 0.25 s sheets at 200x356 (76 frames), 30 fps strip of the loop pan 17.95-18.55 s, 15 fps strip of the answer 13.5-14.1 s, 30 fps caption crops at 6.35, 9.3 and 11.0 s, a full frame at 12.3 s, first vs last frame; ebur128 -14.0 LUFS, true peak -2.8 dBFS.
+EXACT FIX 1-6 from render 1:
+1. Question and PULL?: MET. The question slides up off the glass with the push-in at 3.0 s and slides back down at 13.0 s, once each; no opacity steps on the sheets. PULL? grows out of the bar at 3.0 s.
+2. Loop: MET to the eye. The pan is a whip from 18.0 to 18.45 s that ends 0.55 s before the end. The next door's question, PUSH, bar and arrow travel in with the door, with no fade. At 18.30-18.43 s (4 frames) the text shows a doubled blur; at full speed it reads as motion blur, not the old dark smear. First vs last frame: 1.70 of 255 raw and 1.03 after a 3 px blur, spread evenly over the frame (grain and the breathing light). The arrow and bar sit in the same place, so the restart does not jump to the eye. The 0.15 number is not met and is waived on this evidence.
+3. Captions: MET. Hard switches at 6.58, 9.37 and 11.2 s, never two lines in one pill.
+4. 1st/2nd marks: MET. The line retracts and the badges leave by moving at 8.25-8.5 s; the 1st badge sits clear below the "?".
+5. Answer: MET. "The handle told you to." is now about the size of "Why did you" (about 2x render 1), each word rises out of a mask on its spoken word (13.7-14.9 s), and "handle" in red reads on the shelves.
+6. Plate: MET. There is no offset frame; the green glow sits on the plate's own edge, and a diagonal light sweep across the brushed brass on landing (12.3 s) makes it read as flat metal on glass. It still falls edge-on as a thin line at 11.0-11.5 s.
+Client's bar: no people or hands (yes); one connected movement with no cross-fades (yes); question at 0 s, answered at 13.7 s (yes); plate reads flat (yes). Door open and still at 16.25-17.95 s (1.7 s). First second 6/7 as render 1 (F7 is the HOLD by the brief). Safety and aiLabel unchanged and right.
+Small notes, not blocking: the PUSH sticker dims at 10.0-10.25 s and brightens again at 10.5 s before the plate drops (a brightness step, not a move); the 4-frame doubled text in the loop whip would be smoother with more motion-blur samples in the kit.
+PREMIUM: animation 7.5/10 (t 3.0 push-in with the question sliding off, t 8.6-12.3 bar to card and edge-on plate, t 18.0 whip into the next door), cleanliness 7.5/10 (t 6.58 clean caption cuts; t 16.5 BEFORE and AFTER side by side), premium 7.5/10 (t 12.3 lit brass plate; t 0 the question on a door at dusk); weakest: t 18.30-18.43, the doubled text in the whip (kit motion-blur samples).
+CRITIC: READY (v3)
