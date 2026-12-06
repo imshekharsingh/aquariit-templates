@@ -2553,3 +2553,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/web-tel-render2 · Builder: showreel-63-tel render 2 (v2), Output QA PASS
 - Done: render 2 (Showreel run 47667213606) on the reviewer's fixes: OUTPUT QA PASS, OWNERCHECK N7/N14 PASS, POP PASS, LOUD -14.0, ENDING 1.5 s; FLICKER WARN 15.88-15.93 s on the loop pull. This round: drafts 4-8, one render.
 - Left: the reviewer on v2 for CRITIC: READY (look at the loop pull at 60 fps, the 4.3 s still gap, N5 0.00 ticks); hidden until then.
+
+## 2026-12-06 · claude/tech-ear-seal-draft7-pass · Builder: showreel-tech-ear-seal draft 7 PASS
+- Done: Draft 7 (run 47669329711) PASS 776d5566 with FLICKER as a waived WARN; draft.md committed.
+- Left: render 2, Output QA, "render done" to the owner chat.
