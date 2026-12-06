@@ -2452,3 +2452,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: ONE render (Showreel run 47653393813, about 72 min: the capture took 68 min, blur filters and drop-shadows in the SVG). OUTPUT QA: PASS; owner checks N7 PASS, N14 WARN +6.6 dB, N5 WARN; voice heard clean. captions.json untouched (still hidden). "render done" sent to the owner chat.
 - Left: the reviewer (critic) on the MP4 via the owner chat; no further render without the client's yes.
 - Lesson: SVG feGaussianBlur and CSS drop-shadow on many elements make the capture slow (about 4 s a frame at 60 fps); a lighter glow (pre-blurred gradients) would halve it.
+
+## 2026-12-06 · claude/review-tech-mini-ports-v2 · Reviewer: showreel-tech-mini-ports render 2
+- Done: judged the final MP4 (Showreel run 47657831396). v1 items 1-3 fixed (motion from 0.3 s, no empty slab at the seam, slab empty about 0.1 s at 13.3 s). CRITIC: READY (v2); captions hidden false; format showdown -> quickmyth to pass the rotation check.
+- Left: post Mon 7 Dec 14:00 IST. Notes: per-frame change in 0-0.5 s is 0.28 at 20 fps (1.1 on the 0.25 s step); about 0.1 s without a solid title at 16.35 s; N14 judged from levels only (audio not heard).

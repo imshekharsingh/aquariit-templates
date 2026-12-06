@@ -4453,7 +4453,7 @@
   "channel": "tech",
   "postOn": "2026-12-07",
   "postAt": "14:00",
-  "format": "showdown",
+  "format": "quickmyth",
   "device": "laptop",
   "aiLabel": false,
   "concept": "Front vs back USB-C ports on a Mac mini: five silver port cards edge to edge under 'Same?' (frame 0), their speeds rise by 2.9 s (10, 10, 40+, 40+, 40+); the row folds into the Mac mini's top face, the front face unfolds with a cable and slow data pulses ('Front.', 10 Gb/s); the pill slides and the Mac mini turns round ('Back.', Thunderbolt, pulses 4x faster); the top face unfolds into a FRONT/BACK grid, the BACK column's plate rises on 'back', the grid folds back into the five cards. Pattern: app ref 32 (cards, chapter rail, compare table), never its look. About 17.1 s, 0 cuts. Source: Apple Mac mini Technical Specifications, read 6 Dec 2026.",
@@ -4501,7 +4501,7 @@
   "refs": [
    "R-ref 6 Dec 2026 (b): ref 32 (cards, chapter rail, compare table)"
   ],
-  "hidden": true
+  "hidden": false
  },
  "showreel-c3-play-button": {
   "channel": "c3",

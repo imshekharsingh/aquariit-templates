@@ -74,3 +74,19 @@ ENHANCE: open on a first move: the five slot rims light one by one under "Same?"
 ## Builder, fixes for the reviewer's NOT READY (v1) (client go via the owner chat, 6 Dec ~19:00 IST): (1) F1: the five slot rims light one by one at 0.3-1.05 s (pale rim and card glow, each card lifts 14 px and settles, a tick each); local frame change 1.9-4.4 per 0.25 s from 0.25 s (was 0.03-0.07). (2) Loop seam: the row of cards takes over under the grid at 16.15 s and the grid turns see-through, so the slots open (16.3-16.5 s) while the rows are still readable (they fade 16.3-16.5 s); no blank slab; the title change starts at 16.25 s. (3) The grid rows fade in from the moment the grid unfolds (about 13.6-14.0 s real, was 13.9-14.3). Nothing else changed. Local: FLOW continuity 68 %, SAFE ZONE ok, OVERLAP none, local draft PARTIAL (every motion check PASS). Next: ONE Draft, then render 2 if it passes.
 PREFLIGHT-ALL: PASS c9ef50ac (showreel-tech-mini-ports, 21 s)
 ## Builder, draft 4 (run 47657162994, 6 Dec): DRAFT: PASS c9ef50ac (17.1 s; WARN N7 0.47 s, N14 +6.6 dB, N5, N4, LICENCE: warnings only for tech). Next: render 2.
+
+## Reviewer v2 (independent, 6 Dec 2026): render 2 final MP4 judged
+render 2: Showreel run 47657831396. Watched reel-files/showreel-tech-mini-ports.mp4 (17.1 s, 1080x1920, 60 fps): frames every 0.25 s at 270 px, 20 fps frame diffs, 0.05 s tiles at 13.2-13.7 s and 16.0-16.5 s. Audio: -13.9 LUFS integrated, LRA 1.4 LU, true peak -2.6 dBFS (PASS, no clipping). I cannot listen to audio here: N14 (+6.6 dB hits, tech warning only) is judged from the levels only; the true peak is clean and the bed is steady, nothing suggests a harsh hit.
+
+v1 NOT READY list, on the final MP4:
+1. Motion 0-1.5 s: FIXED. The five slot rims light one by one from 0.3 s with a small card lift. Change per 0.25 s step (the critic's frames): 0-0.5 s mean 1.1, 0.5-1.0 s 4.0, 1.0-1.5 s 1.8 (v1: 0.03-0.07). Strictly per frame at 20 fps the means are 0.28 / 1.06 / 0.51: the first 0.25 s is still, motion starts at 0.25 s, so the 0-0.5 s window is under 0.5 on that stricter count. Judged met: the picture visibly changes before 0.5 s and again by 1 s (F1 yes), and the hook "Same?" stays still.
+2. Loop seam 16.0-17.1 s: FIXED. No empty slab: the grid stays readable while the five cards take over (16.3-16.5 s), the grid turns see-through and fades. Titles never overlap. One small gap: "Back." has faded out by about 16.35 s and "Same?" is faint until about 16.5 s, so about 0.1 s with no solid title. The loop return reads fine; not a block.
+3. Grid at about 13.3 s: FIXED. The mini lifts to a slab at 13.3 s with the grid rows already ghosting in from 13.45 s: the slab is empty about 0.1 s (limit 0.2 s).
+
+Whole reel vs direction card, premium-standard, owner-bar: beats (hook 2.9-4.25 s, chapter 01, chapter 02, grid 14.1-15.35 s) at most 3 held 1.5 s+; at most 2 movers; no empty lower band (the caption and reflection fill it); amber on graphite; the BACK column lit at 15.35 s; last frame = frame 0; first-second F1-F7 all yes now. Plates by 2.9 s, safe zone clear, text 36 px+. Sheet at phone size reads clean; the chapter rail, Mac mini and grid are legible.
+Facts: unchanged from v1 (Apple, Mac mini Technical Specifications, read 6 Dec 2026), PASS. Safety: unchanged, PASS.
+
+ENHANCE: close the gap at the seam: start "Same?" at 16.3 s so the loop has a title in every frame.
+
+Reviewer note: captions "format" changed showdown -> quickmyth (the reel busts the "five ports are the same" myth in 17 s; showdown is 35-45 s and clashed with the 6 Dec showreel-tech-clipboard under the rotation rule); no other captions field changed except "hidden": false.
+CRITIC: READY (v2)
