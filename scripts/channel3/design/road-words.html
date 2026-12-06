@@ -46,6 +46,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--paper);color
 #plane{position:absolute;left:-451px;top:-1372px;width:1400px;height:1800px;transform-origin:700px 100%}
 #plane svg{position:absolute;left:0;top:0;width:1400px;height:1800px;display:block}
 #haze{position:absolute;left:0;top:0;width:498px;height:428px;pointer-events:none;opacity:0;background:linear-gradient(rgba(228,221,208,1) 0%,rgba(228,221,208,.95) 15%,rgba(205,198,186,.55) 22%,rgba(205,198,186,0) 46%)}
+#lip{position:absolute;left:0;top:0;width:498px;height:4px;background:rgb(228,221,208);opacity:0;pointer-events:none}
 #band{top:740px}
 #cap{top:748px;left:32px;width:476px;text-align:center}
 </style>
@@ -56,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--paper);color
   <div id="grain" class="a" data-fit="free"></div>
   <div id="fibre" class="a" data-fit="free"></div>
   <div id="sbox" data-subject style="position:absolute;left:21px;top:310px;width:498px;height:428px"></div>
-<div id="tsh" class="a"></div><div id="tile" class="a"><div id="plane"><svg id="road" viewBox="0 0 1400 1800"></svg></div><div id="haze"></div></div>
+<div id="tsh" class="a"></div><div id="tile" class="a"><div id="plane"><svg id="road" viewBox="0 0 1400 1800"></svg></div><div id="haze"></div><i id="lip"></i></div>
 <svg id="mk" class="a" viewBox="0 0 540 960" style="left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:41;overflow:visible">
 <path id="hulU" d="M32 304 H352" stroke="#FBF8F2" stroke-width="12" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hul" d="M32 304 H352" stroke="#D93A22" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
 <g id="chip0" opacity="0"><rect x="52" y="412" width="84" height="34" rx="6" fill="#FBF8F2" stroke="#D93A22" stroke-width="2.5"/><text x="94" y="436" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="21" fill="#D93A22">TALL</text></g>
@@ -760,15 +761,23 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   }
   // captions: one line of at most 4 words, Inter Tight 600 (31 css = 62 px), the current word underlined in cobalt 0-40 ms after it is heard
   function caps(t){ var W = V.words, L = V.lead, ph = null, html = '';
-    for (var i = 0; i < PH.length; i++) if (t >= W[PH[i][0]].s - L - .05 && (i === PH.length - 1 || t < W[PH[i + 1][0]].s - L - .05)) ph = PH[i];
+    for (var i = 0; i < PH.length; i++) if (t >= W[PH[i][0]].s - L - .05 && (i === PH.length - 1 || t < W[PH[i + 1][0]].s - L - .11)) ph = PH[i];   // a 0.06 s gap between lines (reviewer v2: 8.63 s showed two lines at once)
     if (ph && t < A.end + .35) ph.forEach(function(j){ var w = W[j], s = w.s - L + .02, on = t >= s, cur = on && (t < w.e - L + .06 || j === ph[ph.length - 1] && t < s + .5), k = E.out3(P(t, s, s + .12));
       html += '<span style="opacity:' + (on ? 1 : .38).toFixed(2) + '">' + w.d.replace(/</g, '') + (cur ? '<i style="transform:scaleX(' + k.toFixed(3) + ')"></i>' : '') + '</span>'; });
     var c = $('cap'); if (c.dataset.h !== html) { c.innerHTML = html; c.dataset.h = html; } c.style.opacity = html ? 1 : 0; }
   // the hook: "Road words, painted" + the fault word "stretched." italic vermilion (216 px); at the driver's angle it slides up and "normal." in cobalt rises
   function hook(t){ var h = $('hook');
     if (!h._b) { h.innerHTML = '<span class="l1">Road words, painted</span><span class="l2"><span class="w" id="hr" style="color:' + RED + '">stretched.</span><span class="w" id="hb" style="color:' + BLUE + '">normal.</span></span>'; h._b = 1; }
-    var sw = E.out3(P(t, A.dis - .1, A.dis + .25)) * (1 - E.inOut3(P(t, A.hb, A.hb + .3)));
-    $('hr').style.transform = 'translateY(' + (-116 * sw).toFixed(2) + 'px)'; $('hb').style.transform = 'translateY(' + (116 * (1 - sw)).toFixed(2) + 'px)'; }
+    // one word in the slot at a time (reviewer v2, loop at 16.4 s): the old word drops out through the clipped slot's lower edge, then the new
+    // one rises from it; on the loop "normal." drops out, then "stretched." rises (never near the line above, never both at once)
+    var a1 = E.inOut3(P(t, A.dis - .12, A.dis + .06)), b1 = E.out3(P(t, A.dis + .06, A.dis + .3));
+    var a2 = E.inOut3(P(t, A.hb, A.hb + .16)), b2 = E.out3(P(t, A.hb + .16, A.hb + .4));
+    var yr = t < A.hb ? 116 * a1 : 116 * (1 - b2), yb = t < A.hb ? 116 * (1 - b1) : 116 * a2;   // both through the slot's lower edge, away from the line above
+    st($('hr'), 'transform', 'translateY(' + yr.toFixed(1) + 'px)'); st($('hb'), 'transform', 'translateY(' + yb.toFixed(1) + 'px)'); }
+  // set a style or an attribute only when it changes (reviewer v2: a one-frame grey bar at 0.70 s, an unpainted tile of a layer that was
+  // rewritten every frame; nothing is touched now unless its value moves)
+  function st(el, k, v){ var c = el._c || (el._c = {}); if (c[k] !== v) { el.style[k] = v; c[k] = v; } }
+  function sa(el, k, v){ var c = el._a || (el._a = {}); v = String(v); if (c[k] !== v) { el.setAttribute(k, v); c[k] = v; } }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     // the camera: one slow push 1.00 -> 1.015 and a whole-cycle hand-held drift, eased back under the loop move (frame 0 = last frame)
@@ -779,25 +788,25 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // run to a horizon and the far road fades into haze; flat again on the loop
     var k = E.inOut3(P(t, A.tilt, A.tilt + .6)) * (1 - E.inOut3(P(t, A.back, A.back + .5)));
     $('plane').style.transform = 'scale(' + (1 + (TS - 1) * k).toFixed(4) + ') rotateX(' + (TILT * k).toFixed(3) + 'deg)';
-    $('haze').style.opacity = cl(k * 1.4).toFixed(3);
+    $('haze').style.opacity = cl(k * 1.4).toFixed(3); st($('lip'), 'opacity', cl(k * 1.4).toFixed(3));   // reviewer v2: a thin dark line on the road's top edge at 16.40 s
     // beat 3: AHEAD shrinks to plain proportions (stretch SY -> 1) and its paint warms to vermilion; back to stretched on the loop
     var q = E.inOut3(P(t, A.sq, A.sq + .45)) * (1 - E.inOut3(P(t, A.back, A.back + .5))), sy = mix(SY, 1, q);
-    $('tAhead').setAttribute('transform', 'translate(0 ' + (O + 186) + ') scale(1 ' + sy.toFixed(4) + ') translate(0 ' + (-(O + 186)) + ')');
-    $('tAhead').setAttribute('fill', 'rgb(' + [mix(243, 246, q), mix(240, 84, q), mix(232, 56, q)].map(Math.round).join(',') + ')');
+    sa($('tAhead'), 'transform', 'translate(0 ' + (O + 186) + ') scale(1 ' + sy.toFixed(4) + ') translate(0 ' + (-(O + 186)) + ')');
+    sa($('tAhead'), 'fill', 'rgb(' + [mix(243, 246, q), mix(240, 84, q), mix(232, 56, q)].map(Math.round).join(',') + ')');
     // beat 1 landings: the red measure runs up STOP (by 0.6 s), "6 FT+" lands on "six"; both leave before the tilt
     var mo = E.inOut3(P(t, A.now - .1, A.now + .3));
-    $('meas2').style.strokeDashoffset = $('meas2U').style.strokeDashoffset = (1 - E.out3(P(t, A.purpose - .1, A.purpose + .3)) * (1 - mo)).toFixed(4);
-    $('meas').style.strokeDashoffset = $('measU').style.strokeDashoffset = (1 - E.out3(P(t, A.mark, A.mark + .4)) * (1 - mo)).toFixed(4);
-    $('mlab').setAttribute('opacity', 0);
+    var v_meas2 = (1 - E.out3(P(t, A.purpose - .1, A.purpose + .3)) * (1 - mo)).toFixed(4); st($('meas2'), 'strokeDashoffset', v_meas2); st($('meas2U'), 'strokeDashoffset', v_meas2);
+    var v_meas = (1 - E.out3(P(t, A.mark, A.mark + .4)) * (1 - mo)).toFixed(4); st($('meas'), 'strokeDashoffset', v_meas); st($('measU'), 'strokeDashoffset', v_meas);
+    sa($('mlab'), 'opacity', 0);
     // small landings on their words (Output QA ELEMENTS: something new at least every 3 s), each with a light underlay so it reads on asphalt:
     // the hook word underlined red on "purpose"; "6 FT+" on "six" and "LONG" on "long" (chips, gone before the tilt); after the tilt a red
     // underline under the squashed AHEAD on "flat", a cobalt tick by STOP on "Turns", the hook word underlined cobalt on the second "drawn"
     function pop(id, t0, t1){ var k = E.out3(P(t, t0 - .05, t0 + .3)) * (1 - E.inOut3(P(t, t1, t1 + .3))); var el = $(id), b = el.getBBox ? null : null;
-      el.setAttribute('opacity', k > .01 ? 1 : 0); el.setAttribute('transform', 'translate(94 ' + ({chip0: 429, chip1: 643}[id] || 683) + ') scale(' + Math.max(0, k).toFixed(3) + ') translate(-94 ' + (-({chip0: 429, chip1: 643}[id] || 683)) + ')'); }
+      sa(el, 'opacity', k > .01 ? 1 : 0); sa(el, 'transform', 'translate(94 ' + ({chip0: 429, chip1: 643}[id] || 683) + ') scale(' + Math.max(0, k).toFixed(3) + ') translate(-94 ' + (-({chip0: 429, chip1: 643}[id] || 683)) + ')'); }
     pop('chip0', A.purpose, A.now - .1); pop('chip1', A.six, A.now - .1); pop('chip2', A.long, A.now - .1);
-    function draw(ids, t0, t1){ var v = (1 - E.inOut3(P(t, t0 - .1, t0 + .35)) * (1 - E.inOut3(P(t, t1, t1 + .3)))).toFixed(4); ids.forEach(function(i){ $(i).style.strokeDashoffset = v; }); }
+    function draw(ids, t0, t1){ var v = (1 - E.inOut3(P(t, t0 - .1, t0 + .35)) * (1 - E.inOut3(P(t, t1, t1 + .3)))).toFixed(4); ids.forEach(function(i){ st($(i), 'strokeDashoffset', v); }); }
     hook(t); var hw = $('hr').offsetWidth || 330, cw = $('hb').offsetWidth || 280, blue = t > A.dis;
-    var hp = 'M34 306 H' + (34 + (blue ? cw : hw) - 12).toFixed(1); $('hul').setAttribute('d', hp); $('hulU').setAttribute('d', hp); $('hul').setAttribute('stroke', blue ? BLUE : RED);
+    var hp = 'M34 306 H' + (34 + (blue ? cw : hw) - 12).toFixed(1); sa($('hul'), 'd', hp); sa($('hulU'), 'd', hp); sa($('hul'), 'stroke', blue ? BLUE : RED);
     if (!blue) draw(['hul', 'hulU'], A.purpose, A.tilt - .4); else draw(['hul', 'hulU'], at('drawn', 2), A.hb - .35);
     draw(['sul', 'sulU'], A.flat, A.back - .35); draw(['tik', 'tikU'], A.turns, A.back - .35);
     $('warm').style.opacity = (E.out3(P(t, A.dis, A.dis + .6)) * (1 - P(t, A.sq, A.sq + .4))).toFixed(3);
