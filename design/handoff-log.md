@@ -2377,3 +2377,8 @@ Format (at most 6 lines):
 
 ## 2026-12-06 reviewer, showreel-tech-mini-ports
 Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-1.5 s), blank slab at the loop seam 16.2-16.7 s, short one at 13.3-13.5 s; facts and safety pass. EXACT FIX in review/tech/showreel-tech-mini-ports.md. Captions entry unchanged (hidden).
+
+## 2026-12-06 · claude/tech-ear-seal-draft2 · Builder: showreel-tech-ear-seal draft-1 fixes
+- Done: owner chat's yes to one more draft: the panel slides 140 px with a settle (in 0.45 s, out 0.4 s ease-in) instead of 560 px; sentence 2 "Maybe it's just the ear tip." (6 words: a short line, warning only) at voice speed 0.95, sentences at 1.1 / 2.8 / 5.2 / 9.5 / 14.0 s, 17.3 s; the fix lands as the panel clears (SEAL held 1.5 s+); hits and the chord 10 % lower. Review file has the 18 gate items and PREMIUM; PREFLIGHT-ALL PASS a51e89bd.
+- Left: Draft 2 on main; PASS -> ONE render, Output QA, "render done"; FAIL -> stop for good.
+- Lesson: PACE fails only a FULL sentence (7+ words) over 4.5 words/s; Kokoro reads short lines at about 6 words/s, so a short line of 6 words or fewer is the fix, not a slower speed.

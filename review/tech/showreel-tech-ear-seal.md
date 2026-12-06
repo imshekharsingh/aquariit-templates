@@ -12,6 +12,28 @@ Stills evidence (local stills run 6 Dec, simulated voice; scripts/showreel/still
 - FLOW: cuts 0, dead runs none, continuity 69 % in v2 (tech 55 %+), strobes 0 (5 declared morphs: tag, panel in, panel out, tip grow, loop)
 - Rotation: 7 Dec laptop / showdown, 8 Dec audio / quickmyth
 
+Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 6 Dec, v4 scene with the draft-1 fixes, simulated voice):
+1. Topic: PASS: anyone with AirPods Pro whose noise cancelling feels weak; not made before (no audio reel since 21 Nov); A1 (17.3 s) pass, A2 (the leaking gap and LEAK at frame 0, the tag on the tip by 2.95 s) pass, A3 (one fix: test the seal, swap the tip size) pass, A6 (real product, drawn generically) pass, A7 (the problem moving at 0 s, LEAK 316 px, 4 words at 1 s) pass; L2 T1, T3b, T6 pass
+2. Frame 0: PASS: SUBJECT FILL: 44% at frame 0; HOOK: clear of the subject; LEAK behind one lit earbud in a glass fit gauge, amber particles slipping through the gap
+3. Safe zone: PASS: SAFE ZONE: ok (product and panel end at x 960 px; caption bottom inside 82 %)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR: ok
+5. Motion: PASS: STATIC STRETCH: none (least change 1.1, median 2.8)
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; 64 px words, one line of at most 22 characters; TEXT FIT: all text inside its box
+7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, 33 words, voice ends about 16.5 s (reel 17.3 s, must end by 16.7 s): fits; HOOK PACE 3 words ok; SENTENCE PACE ok (sentence 2 is 6 words: a short-line warning only); sentences at 1.1 / 2.8 / 5.2 / 9.5 / 14.0 s, speed 0.95; draft 1's PACE fail fixed (sentence 2 now "Maybe it's just the ear tip.", slower voice)
+8. Sound: PASS: our audio kit unchanged: swish, tick and pop on the tag; move and snap on the panel; ticks on Play and each step; swish on the panel out; hit and resolve chord on the seal (hits 10 % lower after draft 1's N14 +6.7 dB); ELEMENT SOUND ok
+9. Payoff: PASS: SEAL over the earbud, gap closed, blue glow, tag "TIP L · GOOD SEAL" held about 2.5 s; last frame = frame 0
+10. Facts: PASS: Apple Support, "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849), read 6 Dec 2026, in the config's sources and the caption; npm run check passes
+11. Post data: PASS: captions.json entry (tech, postOn 2026-12-08, postAt 14:00, format quickmyth, device audio, aiLabel false, concept, experiment, style, cover at 2.95 s, hidden true); 7 keywords, 5 hashtags
+12. Review file: PASS: this file, items 1-11 PASS with their evidence
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0 (5 declared morphs: tag, panel in, panel out, tip grow, loop)
+15. Dead runs: PASS: FLOW: dead runs none (holds declared)
+16. Continuity: PASS: FLOW: continuity 77% (tech needs 55 %+): slow set push, the product's 5 px float, pool breathing, particles
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): PASS: ELEMENT SOUND ok (no cue: ambient light, dust, particles, the reflection)
+
+PREMIUM: animation 7/10 (builder: three calm beats, the tip morph and the streaks stopping at the mouth), cleanliness 8/10 (one block in the middle, 3 text layers at most), premium 7/10 (lit earbud, glass gauge, colour as light; still code-drawn, not rendered 3D); the outside reviewer scores it next
+
 STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 
 ## Builder, stills (6 Dec): one sheet, review/tech/showreel-tech-ear-seal.stills.jpg (ref 36 frame next to ours per beat, 270 px wide; ref times about ±4 s from the 8-frame sheet: ~33 s, ~0 s, ~50 s). Waiting for the owner chat's go or exact fixes before the draft.
@@ -21,3 +43,4 @@ STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 ## Builder, stills v3 (6 Dec, owner chat additions 5-6): LEAK/SEAL moved BEHIND the earbud (it covers the word's lower third, ref 36), product centred lower (about 52 %), caption 76.9 %; panel text enlarged (title 80 px, results 56 px) at 84.4 % width (the widest clear of the button column). Sheet replaced (same path). Waiting for the go.
 
 ## Builder, stills v4 (6 Dec, owner chat round 2 items 5-9): earbud + gauge 82.6 % of the width; word behind it; one clear glass tube round the tip with a visible gap (amber particles through it) closing with a blue glow; sensor and vent ovals toned down. Sheet replaced (same path). Waiting for the go.
+PREFLIGHT-ALL: PASS a51e89bd (showreel-tech-ear-seal, 16 s)
