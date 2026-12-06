@@ -15,14 +15,14 @@ Stills evidence (local stills run 6 Dec, simulated voice; scripts/showreel/still
 Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 6 Dec, v4 scene with the draft-1 fixes, simulated voice):
 1. Topic: PASS: anyone with AirPods Pro whose noise cancelling feels weak; not made before (no audio reel since 21 Nov); A1 (17.3 s) pass, A2 (the leaking gap and LEAK at frame 0, the tag on the tip by 2.95 s) pass, A3 (one fix: test the seal, swap the tip size) pass, A6 (real product, drawn generically) pass, A7 (the problem moving at 0 s, LEAK 316 px, 4 words at 1 s) pass; L2 T1, T3b, T6 pass
 2. Frame 0: PASS: SUBJECT FILL: 44% at frame 0; HOOK: clear of the subject; LEAK behind one lit earbud in a glass fit gauge, amber particles slipping through the gap
-3. Safe zone: PASS: SAFE ZONE: ok (product and panel end at x 960 px; caption bottom inside 82 %)
+3. Safe zone: PASS: SAFE ZONE: ok at every hold (product and panel end at x 960 px; caption bottom inside 82 %); the only line is the panel's exit slide (13.35-13.9 s), the panel leaving the frame on purpose (reviewer v1 fix 2), under the right column for about 0.3 s while it moves out
 4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR: ok
 5. Motion: PASS: STATIC STRETCH: none (least change 1.1, median 2.8)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; 64 px words, one line of at most 22 characters; TEXT FIT: all text inside its box
 7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, 33 words, voice ends about 16.5 s (reel 17.3 s, must end by 16.7 s): fits; HOOK PACE 3 words ok; SENTENCE PACE ok (sentence 2 is 6 words: a short-line warning only); sentences at 1.1 / 2.8 / 5.2 / 9.5 / 14.0 s, speed 0.95; draft 1's PACE fail fixed (sentence 2 now "Maybe it's just the ear tip.", slower voice)
 8. Sound: PASS: our audio kit unchanged: swish, tick and pop on the tag; move and snap on the panel; ticks on Play and each step; swish on the panel out; hit and resolve chord on the seal (hits 10 % lower after draft 1's N14 +6.7 dB); ELEMENT SOUND ok
 9. Payoff: PASS: SEAL over the earbud, gap closed, blue glow, tag "TIP L · GOOD SEAL" held about 2.5 s; last frame = frame 0
-10. Facts: PASS: Apple Support, "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849), read 6 Dec 2026, in the config's sources and the caption; npm run check passes
+10. Facts: PASS: Apple Support, "Choose your AirPods Pro ear tips" (https://support.apple.com/en-us/119849), read 6 Dec 2026, in the config's sources and the caption. On-screen result wording (reviewer v1 fix 4) taken from that page: "If the test suggests adjusting or trying a different ear tip, try adjusting your AirPods Pro and testing again" and "Choose a comfortable fit with a good seal", so the rows read LEFT "Adjust or try a different ear tip" and RIGHT "Good Seal" ("Try a different size" removed: not Apple's wording). Apple's AirPods user guide page could not be read from here on 6 Dec (HTTP 429); npm run check passes
 11. Post data: PASS: captions.json entry (tech, postOn 2026-12-08, postAt 14:00, format quickmyth, device audio, aiLabel false, concept, experiment, style, cover at 2.95 s, hidden true); 7 keywords, 5 hashtags
 12. Review file: PASS: this file, items 1-11 PASS with their evidence
 13. After the render: PENDING
@@ -47,6 +47,8 @@ STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 BUILDER-SESSION: session_01AYvWRiUWn8gT2ag7omWhu3
 STILLS CHECK: OWNER CHAT PASS (v4, 6 Dec)
 ## Builder, draft 1 (run 47651698036, 6 Dec): DRAFT: FAIL 8a833544: PACE (sentence 2 heard at 6.25 words/s), FLICKER at the panel slide in and out (7.63-7.70 s, 11.87-12.03 s: 560 px in about 0.4 s); WARN N14 +6.7 dB, N5, LICENCE. Not rendered; reported to the owner chat with the fix (panel travel about 140 px, sentence 2 slower, hits 10 % lower); waiting for its yes to a second draft.
-PREFLIGHT-ALL: PASS a51e89bd (showreel-tech-ear-seal, 16 s)
 ## Builder, draft 2 (run 47652727019, 6 Dec): DRAFT: PASS a51e89bd (17.3 s, real voice 0.8-15.8 s, tail 1.5 s, PACE ok with sentence 2 a short-line warning at 4.92 w/s, FLICKER none). WARN N5 ticks, LICENCE. Next: the ONE render.
 ## Builder, render 1 (Showreel run 47653393813, 6 Dec): OUTPUT QA: PASS (LOUD -14.0 LUFS, true peak -2.9; COLOUR, EDGES, FLICKER none at 60 fps; WARN LICENCE, LOOK vs gold). Owner checks: N7 PASS 0.40 s; N14 WARN +6.6 dB; N5 WARN ticks. Voice heard clean, 33 words, 0.74-15.8 s, 0 sentences flagged (sentence 2 a quick short line). Next: the reviewer (critic) via the owner chat.
+
+## Builder, fixes after reviewer v1 (6 Dec, owner chat: client go 20:10 IST): (1) the panel now SLIDES off the right edge (560 px, 0.55 s inOut, no fade); the word and hook are revealed by the opaque panel leaving, so no frame shows two layers of text. (2) LEAK/SEAL raised to y 27-39 % (hook 20.4 %), clear of the earbud: no letter is covered (E and F differ at 270 px); the tag text swaps in one move (never an empty plate). (3) Result rows in Apple's wording (item 10). (4) Hits, the seal chord and the pops about 1.5 dB lower (x0.84) for N14. The tip grows 0.6 s after the panel starts leaving (after it has cleared).
+PREFLIGHT-ALL: PASS be609c1d (showreel-tech-ear-seal, 12 s)

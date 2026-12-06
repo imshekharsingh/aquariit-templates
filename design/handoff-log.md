@@ -2457,6 +2457,10 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: judged the final MP4 (Showreel run 47657831396). v1 items 1-3 fixed (motion from 0.3 s, no empty slab at the seam, slab empty about 0.1 s at 13.3 s). CRITIC: READY (v2); captions hidden false; format showdown -> quickmyth to pass the rotation check.
 - Left: post Mon 7 Dec 14:00 IST. Notes: per-frame change in 0-0.5 s is 0.28 at 20 fps (1.1 on the 0.25 s step); about 0.1 s without a solid title at 16.35 s; N14 judged from levels only (audio not heard).
 
+## 2026-12-06 · claude/tech-ear-seal-fix2 · Builder: showreel-tech-ear-seal fixes after reviewer v1
+- Done: client's go via the owner chat (20:10 IST); reviewer v1 fixes: the panel slides off the right edge (560 px, 0.55 s inOut, no fade); LEAK/SEAL raised clear of the earbud (no letter covered); the tag's text swaps in one move (no empty plate); result rows in Apple's wording ("Adjust or try a different ear tip", "Good Seal"; support.apple.com/en-us/119849); hits, chord and pops about 1.5 dB lower. PREFLIGHT-ALL PASS be609c1d.
+- Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> at most one more draft, then stop.
+- Lesson: the stills SAFE ZONE line flags any text on a panel that slides off the frame; there is no exemption for an exit move, so note it in item 3 rather than hiding the text (an empty sliding slab is the empty-plate defect the reviewer flags).
 ## 2026-12-06 · claude/web-tel-fix2 · Builder: showreel-63-tel reviewer fixes (v1 NOT READY -> v2)
 - Done: the reviewer's fixes 1-4 (owner chat, client go ~20:10 IST): the call dials in the sheet (tap ring on the pill, Calling... timer, pulse), bigger sheet number and pill (content to the caption line), the loop one move at a time with headlines out-then-in and shutter 0.1, a slow caret in the 3.4-8.8 s hold. Restored the sheet's visibility line that a comment had swallowed. PREFLIGHT-ALL PASS c10af63f; local SPREAD 1.5 %.
 - Left: ONE Draft (a second only if it fails), render 2, Output QA, "render done".

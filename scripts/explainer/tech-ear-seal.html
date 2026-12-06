@@ -27,9 +27,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131518;color:#f2f
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:4px;height:4px;border-radius:50%;background:#dfe6f0}
 /* the monumental word behind the product (ref 36's pattern; our word, our metal) */
-#mw{left:0;top:298px;width:540px;height:172px;overflow:hidden}
+#mw{left:0;top:252px;width:540px;height:172px;overflow:hidden}
 .mw{position:absolute;left:0;top:0;width:510px;text-align:center;white-space:nowrap;font:800 158px/196px var(--f);letter-spacing:-.045em;color:transparent;background:linear-gradient(#ffffff 8%,#dfe4ea 40%,#a3aab3 72%,#5c636c 100%);-webkit-background-clip:text;background-clip:text}
-#hk{left:0;top:236px;width:510px;height:44px;text-align:center;font:600 28px/40px var(--f);letter-spacing:-.02em;color:#c9cdd2}
+#hk{left:0;top:196px;width:510px;height:44px;text-align:center;font:600 28px/40px var(--f);letter-spacing:-.02em;color:#c9cdd2}
 /* the product: one earbud in a machined collar, lit from above; its reflection on the floor */
 #prod,#refl{left:-18.8px;top:374.9px;width:542.8px;height:266.7px;overflow:visible}
 #refl{top:561.4px;transform:scaleY(-1);transform-origin:50% 50%;opacity:.26;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 55%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
@@ -48,10 +48,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131518;color:#f2f
 #psub{left:24px;top:110px;font:500 18px/22px var(--m);letter-spacing:.04em;color:#7d848c;white-space:nowrap}
 #play{left:356px;top:56px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#a9c9ff,#6f9ff0);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 0 22px rgba(143,186,255,.45)}
 #play b{position:absolute;left:28px;top:22px;width:0;height:0;border-left:23px solid #10233f;border-top:14px solid transparent;border-bottom:14px solid transparent}
-.prow{position:absolute;left:14px;width:428px;height:64px;border-radius:16px;background:rgba(255,255,255,.035)}
-.prow small{position:absolute;left:16px;top:21px;font:500 20px/22px var(--m);letter-spacing:.06em;color:#8e949b}
-.prow strong{position:absolute;left:100px;top:14px;font:600 28px/36px var(--f);letter-spacing:-.02em;white-space:nowrap}
-.prow i{position:absolute;right:16px;top:24px;width:16px;height:16px;border-radius:50%}
+.prow{position:absolute;left:14px;width:428px;height:68px;border-radius:16px;background:rgba(255,255,255,.035)}
+.prow small{position:absolute;left:16px;top:8px;font:500 18px/20px var(--m);letter-spacing:.06em;color:#8e949b}
+.prow strong{position:absolute;left:16px;top:30px;font:600 23px/30px var(--f);letter-spacing:-.02em;white-space:nowrap}
+.prow i{position:absolute;right:16px;top:26px;width:16px;height:16px;border-radius:50%}
 #cap{left:30px;top:738px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
 #band{left:0;top:730px;width:540px;height:52px;background:transparent}
@@ -101,8 +101,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131518;color:#f2f
   <div id="ptl" class="a">Ear Tip Fit Test</div>
   <div id="psub" class="a">PRO 3: ACOUSTIC SEAL TEST</div>
   <div id="play" class="a"><b></b></div>
-  <div class="prow" id="rL" style="top:160px"><small>LEFT</small><strong id="vL" style="color:var(--amb)">Try a different size</strong><i style="background:var(--amb);box-shadow:0 0 12px rgba(255,154,90,.8)"></i></div>
-  <div class="prow" id="rR" style="top:242px"><small>RIGHT</small><strong id="vR" style="color:var(--key)">Good Seal</strong><i style="background:var(--key);box-shadow:0 0 12px rgba(143,186,255,.8)"></i></div>
+  <div class="prow" id="rL" style="top:160px"><small>LEFT</small><strong id="vL" style="color:var(--amb)">Adjust or try a different ear tip</strong><i style="background:var(--amb);box-shadow:0 0 12px rgba(255,154,90,.8)"></i></div>
+  <div class="prow" id="rR" style="top:240px"><small>RIGHT</small><strong id="vR" style="color:var(--key)">Good Seal</strong><i style="background:var(--key);box-shadow:0 0 12px rgba(143,186,255,.8)"></i></div>
 </div>
 <div id="band" class="a" data-band></div>
 <div id="cap" class="a" data-subs></div>
@@ -694,21 +694,21 @@ var KM = (function(){
     A.press = Math.max(A.pin + .8, at('test', 1, A.pin + 1.2) - .05);   // Play pressed on "test"; the results rise 0.3 s later
     A.cr = [at('settings', 1, A.press + .5), at('bluetooth', 1, A.press + 1.1), at('airpods', 1, A.press + 1.7)];
     A.pout = (S[4] || 12.3) - .55;  // beat 3: the panel slides out
-    A.fix = A.pout + .5;   // the tip grows a size as the panel clears (on "Left and right"), the gap closes, LEAK -> SEAL; held 1.5 s+ before the loop
+    A.fix = A.pout + .6;   // the tip grows a size as the panel clears (on "Left and right"), the gap closes, LEAK -> SEAL; held 1.5 s+ before the loop
     A.loop = DUR - .85;             // back to frame 0: the tip shrinks to M, SEAL -> LEAK, the tag retracts
     window.COVER = 0.4; window.ANCH = A;
     // deliberate calm holds (owner chat, 6 Dec: fewer, calmer beats, each held still and readable 1.5 s+); dust, light breathing and the leak particles keep them alive
     window.HOLDS = [[0, A.tag], [A.tag + .5, A.pin], [A.pin + .6, A.press], [A.press + .75, A.pout], [A.fix + .6, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
     // ---- sound: our audio kit as it is; each picture event has its cue on its frame ----
-    KM.cue({ t: 0, k: 'hit', g: 0.243, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
-    KM.cue({ t: A.tag, k: 'swish', d: .35, g: .2, p: .4 }); KM.cue({ t: A.tag + .3, k: 'tick', g: .12, p: 16 }); KM.cue({ t: A.tag + .4, k: 'pop', g: .22, p: 5 });
+    KM.cue({ t: 0, k: 'hit', g: 0.204, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
+    KM.cue({ t: A.tag, k: 'swish', d: .35, g: .2, p: .4 }); KM.cue({ t: A.tag + .3, k: 'tick', g: .12, p: 16 }); KM.cue({ t: A.tag + .4, k: 'pop', g: .185, p: 5 });
     KM.cue({ t: A.pin, k: 'move', d: .45, g: .3, dir: 1, x: 420, x2: 255, r: .25 }); KM.cue({ t: A.pin + .42, k: 'snap', g: .26, p: 6 });
-    KM.cue({ t: A.press, k: 'tick', g: .16, p: 18 }); KM.cue({ t: A.press + .3, k: 'pop', g: .22, p: 6 }); KM.cue({ t: A.press + .34, k: 'tick', g: .1, p: 14 }); KM.cue({ t: A.press + .42, k: 'tick', g: .1, p: 17 });
+    KM.cue({ t: A.press, k: 'tick', g: .134, p: 18 }); KM.cue({ t: A.press + .3, k: 'pop', g: .185, p: 6 }); KM.cue({ t: A.press + .34, k: 'tick', g: .1, p: 14 }); KM.cue({ t: A.press + .42, k: 'tick', g: .1, p: 17 });
     A.cr.forEach(function(c, i){ KM.cue({ t: c, k: 'tick', g: .1, p: 13 + i * 2 }); });
     KM.cue({ t: A.pout, k: 'swish', d: .4, g: .24, p: .7 });
-    KM.cue({ t: A.fix, k: 'hit', g: 0.243, p: .6 }); KM.cue({ t: A.fix + .02, k: 'resolve', g: 0.275, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.fix + .3, k: 'pop', g: .22, p: 5 });
+    KM.cue({ t: A.fix, k: 'hit', g: 0.204, p: .6 }); KM.cue({ t: A.fix + .02, k: 'resolve', g: 0.231, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.fix + .3, k: 'pop', g: .185, p: 5 });
     KM.cue({ t: A.loop - .3, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.loop, k: 'swish', d: .5, g: .26, p: -.6 }); KM.cue({ t: A.loop + .5, k: 'tick', g: .1, p: 12 });
-    KM.declare(A.tag, A.tag + .45, 'morph'); KM.declare(A.pin, A.pin + .45, 'morph'); KM.declare(A.pout, A.pout + .4, 'morph'); KM.declare(A.fix, A.fix + .5, 'morph'); KM.declare(A.loop, A.loop + .5, 'morph');
+    KM.declare(A.tag, A.tag + .45, 'morph'); KM.declare(A.pin, A.pin + .45, 'morph'); KM.declare(A.pout, A.pout + .55, 'morph'); KM.declare(A.fix, A.fix + .5, 'morph'); KM.declare(A.loop, A.loop + .5, 'morph');
     KM.mark($('prod'), 'tree', 'the tip grow hit and chord; the loop swish'); KM.mark($('mw'), 'tree', 'the word changes with the hit and the loop swish'); KM.mark($('pan'), 'tree', 'the slide move and snap, press tick and pop, a tick per step');
     KM.mark($('tag'), 'tree', 'the leader swish'); KM.mark($('chip'), 'tree', 'the tag tick and pop'); KM.mark($('lk'), 'tree', 'leak particles: ambient, no cue'); KM.mark($('refl'), 'tree', 'reflection of the product');
     KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('lp'), 'self', 'ambient light'); KM.mark($('cone'), 'self', 'ambient light'); KM.mark($('pa'), 'self', 'ambient light'); KM.mark($('pb'), 'self', 'ambient light'); KM.mark($('dust'), 'tree', 'ambient dust in the light, no cue'); KM.mark($('cam'), 'self', 'slow set push, no cue'); KM.mark($('hk'), 'self', 'static hook line');
@@ -722,6 +722,10 @@ var KM = (function(){
     var ko = IO(cl(k / .4)), ki = IO(cl((k - .4) / .6)); if (same) { ko = 1; ki = 1; }
     A1.style.transform = 'translateY(' + (16 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = ki.toFixed(3); A1.style.visibility = ki > 0 ? 'visible' : 'hidden';
     B1.style.transform = 'translateY(' + (-16 * ko).toFixed(2) + 'px)'; B1.style.opacity = (1 - ko).toFixed(3); B1.style.visibility = k < 1 && ko < 1 ? 'visible' : 'hidden'; }
+  function rollX(pre, list, k, ns, prev){ var a = list[ns], b = list[prev], same = a === b; if (same) k = 1; var A1 = $(pre + 'A'), B1 = $(pre + 'B'), hb = k < 1 ? b : '';
+    if (LAST[pre + 'A'] !== a) { A1.innerHTML = a; LAST[pre + 'A'] = a; } if (LAST[pre + 'B'] !== hb) { B1.innerHTML = hb; LAST[pre + 'B'] = hb; }
+    var q = IO(k); A1.style.transform = 'translateY(' + (16 * (1 - q)).toFixed(2) + 'px)'; A1.style.opacity = q.toFixed(3); A1.style.visibility = 'visible';
+    B1.style.transform = 'translateY(' + (-16 * q).toFixed(2) + 'px)'; B1.style.opacity = (1 - q).toFixed(3); B1.style.visibility = k < 1 ? 'visible' : 'hidden'; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // the slow set push breathes over the whole reel (still at both ends, so the loop is seamless); the hook, the word and the panel sit outside it
@@ -752,10 +756,10 @@ var KM = (function(){
     $('lead').setAttribute('d', 'M ' + tx + ' ' + ty.toFixed(2) + ' L ' + tx + ' ' + mix(ty, cy0, ld).toFixed(2)); $('ldot').setAttribute('cx', tx); $('ldot').setAttribute('cy', ty.toFixed(2)); $('ldot').style.opacity = cl(ld * 4).toFixed(3); $('lead').style.opacity = ld > 0 ? 1 : 0;
     var ck = IO(P(t, A.tag + .2, A.tag + .55)) * (1 - IO(P(t, A.loop - .25, A.loop + .1)));
     $('chip').style.opacity = ck.toFixed(3); $('chip').style.transform = 'translateY(' + (14 * (1 - ck)).toFixed(2) + 'px)'; $('chip').style.visibility = ck > 0 ? 'visible' : 'hidden';
-    roll('t', TAGS, t < A.fix ? 1 : P(t, A.fix, A.fix + .42), ns, 1 - ns);
+    rollX('t', TAGS, t < A.fix ? 1 : P(t, A.fix, A.fix + .36), ns, 1 - ns);   // the tag's text swaps in one move (old up and out while the new rises in): never an empty plate (reviewer v1)
     // ---- the settings panel (beat 2): slides in from the right with a small overshoot, Play is pressed, the results rise, it slides out to the right ----
-    var pk = E.back(P(t, A.pin, A.pin + .45), .9), po = P(t, A.pout, A.pout + .4), pov = po * po * po, panOn = t >= A.pin && t < A.pout + .4;
-    $('pan').style.visibility = panOn ? 'visible' : 'hidden'; $('pan').style.transform = 'translateX(' + (140 * (1 - pk) + 140 * pov).toFixed(2) + 'px)'; $('pan').style.opacity = (cl(P(t, A.pin, A.pin + .2)) * (1 - cl(P(t, A.pout + .16, A.pout + .36)))).toFixed(3);   // a short slide (140 px) with a settle: a full-width slide jumps at 30 fps (draft 1)
+    var pk = E.back(P(t, A.pin, A.pin + .45), .9), po = IO(P(t, A.pout, A.pout + .55)), panOn = t >= A.pin && t < A.pout + .55;
+    $('pan').style.visibility = panOn ? 'visible' : 'hidden'; $('pan').style.transform = 'translateX(' + (140 * (1 - pk) + 560 * po).toFixed(2) + 'px)'; $('pan').style.opacity = cl(P(t, A.pin, A.pin + .2)).toFixed(3);   // in: a short slide (140 px) with a settle; out: a full slide off the right edge, 0.55 s inOut, no fade (reviewer v1: no fade in place); the word behind is revealed by the opaque panel leaving
     var pp = P(t, A.press, A.press + .22), sq = 1 - .1 * Math.sin(Math.PI * pp); $('play').style.transform = 'scale(' + sq.toFixed(4) + ')';
     $('play').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.6),0 0 ' + (22 + 26 * Math.sin(Math.PI * pp)).toFixed(1) + 'px rgba(143,186,255,.55)';
     [['rL', .3], ['rR', .38]].forEach(function(q){ var k = IO(P(t, A.press + q[1], A.press + q[1] + .35)), el = $(q[0]).querySelector('strong'), dot = $(q[0]).querySelector('i'); el.style.opacity = k.toFixed(3); el.style.transform = 'translateY(' + (10 * (1 - k)).toFixed(2) + 'px)'; dot.style.opacity = k.toFixed(3); });
