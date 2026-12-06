@@ -32,7 +32,7 @@ Not a repeat: captions.json has no door, sign or hardware reel (checked against 
 10. Facts: PASS (to confirm in the Sources run before the render; both hosts are blocked in this session): the claims are the textbook door example (D. Norman, The Design of Everyday Things): a flat plate signals push, a bar or handle signals pull, and a door that needs a PUSH/PULL sign is badly designed; sources NN/g "Signifiers, Not Affordances" and 99% Invisible "Norman Doors"; no number or date on screen
 11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-06, postAt 14:00, concept, aiLabel false); 6 keywords, 5 hashtags, 2 sources
 12. Review file: PASS: this file and the direction card with its stills line
-13. After the render: PENDING
+13. After the render: PASS (render 1, Showreel run 47578820327 on main): OUTPUT QA: PASS, 18.3 s, -14.0 LUFS, true peak -2.8 dBTP, N7 0.42 s; WARN FLICKER 0.07/1.43/3.37/9.33 s and 17.60-18.07 s (the loop pan: speed blur + motion blur smear the cafe), N14 +8.2 dB, N5 0.11/s, N4 (92 px captions). Builder checked the MP4 (1 fps sheet, 30 fps strips of the card morph and the loop): story reads in order; weak: the fades (fixed for render 2), the pan smear, a short open-door beat.
 14. Cuts: PASS: FLOW: cuts 0 (the push-in on the bar runs in-out over 0.6 s; the bar-to-BEFORE morph and the loop pan are continuous moves)
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 99% (median step 1.6); FLOW: strobes 0
@@ -68,3 +68,4 @@ CRITIC: NOT READY (v1): the question, PULL? and the step marks fade in and out i
 5. 13.25-14.6 s: the answer "The handle told you to." to at least 120 px glyph line (now about 60 px against the question's 300 px), "handle" in #ff5a45 on a dark local scrim so it reads 3:1 on the shelves; each word arrives by sliding up 24 px on its spoken word, solid from its first frame.
 6. 11.75-15.3 s: drop the offset rounded green frame; the green glow sits on the plate's own edge; add a 2 px lit top edge, a tight 2-3 px contact shadow on the glass and one raking light sweep across the brushed brass on landing (0.4 s, 11.75 s), so it reads as metal flush on glass.
 After the fixes: Draft, render 2 (counts as the 2nd render, no extra yes needed), Output QA, re-judge.
+PREFLIGHT-ALL: PASS de15c60c (showreel-c3-push-door, 20 s)
