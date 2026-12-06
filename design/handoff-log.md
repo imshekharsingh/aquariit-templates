@@ -2530,3 +2530,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: the shrink-into-Play exit (owner chat's pick a); Draft 5 (run 47667087685) FAIL on FLICKER only: one jump at 13.80 s (24.2), the last frame of the shrink (ease-in ends at full speed, then the panel is gone). Stopped as agreed. Waste: an earlier watcher of mine was still waiting for the same merge and dispatched a second, identical Draft (run 47667087655).
 - Left (owner chat's call): the exit would pass with an ease that slows to a stop (out or inOut, 0.5 s) at about 12 % size before it hides, so the last step is tiny.
 - Lesson: kill a background watcher before starting another one for the same event (TaskStop), or it fires a duplicate run; and never end a move at full speed into a hide: the draft FLICKER gate reads the last step as a jump.
+
+## 2026-12-06 · claude/c3-road-words-oqa · Builder: showreel-c3-road-words render 2 Output QA PASS
+- Done: render 2 run 47664282425 (parts=3) OUTPUT QA: PASS (warns: FLICKER small at 0.70 s, LOOK waived, LICENCE); item 13 in the review file. Still hidden until the reviewer's CRITIC: READY.
+- Left: the reviewer (independent session) on the final MP4; the owner chat unhides on READY.
+- Lesson: `gh run download` can be refused by the session proxy (artifact blob host); read the lines from the run log instead and say so in the review file.
