@@ -4456,7 +4456,7 @@
   "format": "showdown",
   "device": "laptop",
   "aiLabel": false,
-  "concept": "Front vs back USB-C ports on a Mac mini: five silver port cards edge to edge under 'Same?' (frame 0), their speeds rise by 2.9 s (10, 10, 40+, 40+, 40+); the row folds into the Mac mini's top face, the front face unfolds with a cable and slow data pulses ('Front.', 10 Gb/s); the pill slides and the Mac mini turns round ('Back.', Thunderbolt, pulses 4x faster); the top face unfolds into a FRONT/BACK grid, the BACK column's plate rises on 'back', the grid folds back into the five cards. Pattern: app ref 32 (cards, chapter rail, compare table), never its look. About 17.8 s, 0 cuts. Source: Apple Mac mini Technical Specifications, read 6 Dec 2026.",
+  "concept": "Front vs back USB-C ports on a Mac mini: five silver port cards edge to edge under 'Same?' (frame 0), their speeds rise by 2.9 s (10, 10, 40+, 40+, 40+); the row folds into the Mac mini's top face, the front face unfolds with a cable and slow data pulses ('Front.', 10 Gb/s); the pill slides and the Mac mini turns round ('Back.', Thunderbolt, pulses 4x faster); the top face unfolds into a FRONT/BACK grid, the BACK column's plate rises on 'back', the grid folds back into the five cards. Pattern: app ref 32 (cards, chapter rail, compare table), never its look. About 17.1 s, 0 cuts. Source: Apple Mac mini Technical Specifications, read 6 Dec 2026.",
   "experiment": {
    "id": "tech-lab-test",
    "change": "one ref as the pattern (ref 32: look-alike cards, chapter rail, compare grid), fewer and calmer beats (3 beats, 1 move each, at most 2 movers), watch-unlock's single lit product",
@@ -4480,7 +4480,7 @@
    "#gadgets"
   ],
   "style": {
-   "lengthS": 17.8,
+   "lengthS": 17.1,
    "wordsPerS": 2.3,
    "shotChanges": 0,
    "hookType": "question",
@@ -4500,6 +4500,100 @@
   },
   "refs": [
    "R-ref 6 Dec 2026 (b): ref 32 (cards, chapter rail, compare table)"
+  ],
+  "hidden": true
+ },
+ "showreel-c3-play-button": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Turns Out · Centred, yet off. (ref 35 pattern: a tablet's play button, centred by its box, tips the red pencil beam left; three quarters of the triangle sits left of centre; slide it right a sixth of its width and the beam levels)",
+  "note": "7 Dec 2026, look v2 + the pencil line as a beam on a pivot (refs-report-2026-12-06b). Everything drawn in code; no brand, logo or person.",
+  "postOn": "2026-12-07",
+  "hidden": true,
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "This play button is perfectly centred. That's why it looks wrong. ▶️\n\nTurns out, your eye centres a shape by its weight, not by the box around it. Three quarters of a play triangle sits on its flat side, so a box-centred triangle looks shoved left.\n\nThe fix: slide it right until its centre of weight sits on the circle's centre, about a sixth of its width.\n\nSend this to the friend who centres everything by the numbers. Did you see it lean left before the beam did?",
+  "keywords": [
+   "optical centre play button",
+   "play button not centered",
+   "optical alignment",
+   "visual weight design",
+   "ui design tips",
+   "icon design tips"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#uidesign",
+   "#icondesign",
+   "#graphicdesign",
+   "#visualdesign"
+  ],
+  "sources": [
+   {
+    "title": "Triangle Centroid (Wolfram MathWorld): the centroid lies one third of the way from a side to the opposite vertex",
+    "url": "https://mathworld.wolfram.com/TriangleCentroid.html"
+   },
+   {
+    "title": "Anstis, Gregory & Heard (2009), The triangle bisection illusion, Perception 38 (UWE repository record): observers judge a triangle by its centre of area or gravity",
+    "url": "https://uwe-repository.worktribe.com/output/1000535"
+   },
+   {
+    "title": "Davi, Doyle & Proffitt (1992), The role of symmetry in determining perceived centers within shapes, Perception & Psychophysics 52 (perceived centres of flat figures)",
+    "url": "https://uva.theopenscholar.com/dennis-proffitt/publications/role-symmetry-determining-perceived-centers-within-shapes"
+   }
+  ]
+ },
+ "showreel-tech-ear-seal": {
+  "channel": "tech",
+  "postOn": "2026-12-08",
+  "postAt": "14:00",
+  "format": "quickmyth",
+  "device": "audio",
+  "aiLabel": false,
+  "concept": "Weak noise cancelling is often the ear tip's seal: a monumental 'LEAK' behind one lit earbud in a machined collar, an amber gap round its medium tip with noise streaks running in (frame 0); the leader and tag 'TIP M · LEAK' by 3 s; a drawn settings panel slides over the word for the seal test (Settings > Bluetooth > AirPods, LEFT 'Try a different size', RIGHT 'Good Seal'); the tip grows to L, the gap closes, the light turns blue and the word becomes 'SEAL'; back to frame 0. Pattern: app ref 36 (monumental type + one lit product), never its look. About 17.4 s, 0 cuts. Source: Apple Support, Choose your AirPods Pro ear tips, read 6 Dec 2026.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "one ref as the pattern (ref 36: monumental type behind one lit product), 3 beats with 1 move each, colour as light (leak amber, seal blue), machined collar",
+   "vs": "showreel-tech-mini-ports"
+  },
+  "caption": "Weak noise cancelling on your AirPods Pro? 🎧 Check the ear tip before anything else.\n\nApple says the tips should make a good seal: when the fit is right you get better noise cancellation and a rich bass. A gap round the tip lets the outside in.\n\nTest it: Settings > Bluetooth > the ⓘ next to your AirPods > Ear Tip Fit Test (AirPods Pro 1 and 2) or Acoustic Seal Test (AirPods Pro 3, iOS 26 or later). Tap Continue, then Play.\n\nIf it says adjust or try a different size, swap the tip. Your left and right ears might need different sizes.\n\nSource: Apple Support, \"Choose your AirPods Pro ear tips\" (support.apple.com/en-us/119849), read 6 Dec 2026. The earbud is drawn by us as an example.\n\nWhich size are you wearing right now? 👇 Send this to the friend whose AirPods \"stopped cancelling\".",
+  "keywords": [
+   "airpods pro ear tips",
+   "ear tip fit test",
+   "acoustic seal test",
+   "airpods noise cancelling",
+   "airpods pro tips",
+   "airpods settings",
+   "airpods bass"
+  ],
+  "hashtags": [
+   "#airpodspro",
+   "#airpods",
+   "#techtips",
+   "#iphonetips",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 17.4,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "earbud",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 2.95,
+   "lines": [
+    "Weak noise cancelling?",
+    "Check the tip."
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "R-ref 6 Dec 2026 (b): ref 36 (monumental type + one lit product)"
   ],
   "hidden": true
  },

@@ -1,0 +1,79 @@
+{
+ "name": "showreel-tech-ear-seal",
+ "seek": "scripts/explainer/tech-ear-seal.html",
+ "style": "Tech look v2 (rules-tech L2) with watch-unlock's craft (one lit product, light pool, floor reflection, dust) and app ref 36's pattern (patterns only): monumental type edge to edge behind ONE lit product that overlaps its foot, a key light from above, a grounded pool, small mono labels. One generic earbud (no logo) in a machined test collar: LEAK (amber gap, noise streaks) -> a drawn settings panel slides over the word for the seal test -> the tip grows a size, the gap closes, blue light, SEAL -> back to frame 0. Key light cool blue #8fbaff; leak amber #ff9a5a a small caveat accent.",
+ "dur": 17.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "Weak noise cancelling? It may just be the ear tip. A gap breaks the seal: less quiet, less bass. Run the seal test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.25,
+  "at": [
+   0.8,
+   2.0,
+   4.4,
+   8.2,
+   12.3
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    5,
+    190,
+    505,
+    625
+   ],
+   "subject": [
+    5,
+    190,
+    505,
+    625
+   ],
+   "from": 0.0,
+   "to": 3.0
+  },
+  "textclear_ok": [
+   [
+    1.7,
+    17.4,
+    "the tag chip sits on the product's floor reflection on purpose (it labels the tip)"
+   ]
+  ],
+  "subs": [
+   0.765,
+   0.82
+  ]
+ },
+ "caption": "Weak noise cancelling on your AirPods Pro? 🎧 Check the ear tip before anything else.\n\nApple says the tips should make a good seal: when the fit is right you get better noise cancellation and a rich bass. A gap round the tip lets the outside in.\n\nTest it: Settings > Bluetooth > the ⓘ next to your AirPods > Ear Tip Fit Test (AirPods Pro 1 and 2) or Acoustic Seal Test (AirPods Pro 3, iOS 26 or later). Tap Continue, then Play.\n\nIf it says adjust or try a different size, swap the tip. Your left and right ears might need different sizes.\n\nSource: Apple Support, \"Choose your AirPods Pro ear tips\" (support.apple.com/en-us/119849), read 6 Dec 2026. The earbud is drawn by us as an example.\n\nWhich size are you wearing right now? 👇 Send this to the friend whose AirPods \"stopped cancelling\".",
+ "keywords": [
+  "airpods pro ear tips",
+  "ear tip fit test",
+  "acoustic seal test",
+  "airpods noise cancelling",
+  "airpods pro tips",
+  "airpods settings",
+  "airpods bass"
+ ],
+ "hashtags": [
+  "#airpodspro",
+  "#airpods",
+  "#techtips",
+  "#iphonetips",
+  "#gadgets"
+ ],
+ "sources": [
+  {
+   "url": "https://support.apple.com/en-us/119849",
+   "note": "Apple Support, Choose your AirPods Pro ear tips, read 6 Dec 2026: 'Your ear tips should make a good seal with your ear canal. When the fit is right, you experience better noise cancellation, and music has a rich bass sound.' AirPods Pro come with three to five sizes; medium comes attached. Settings > Bluetooth > More Info next to your AirPods > Ear Tip Fit Test (Pro 1, Pro 2) or Acoustic Seal Test (Pro 3, iOS 26 or later) > Continue > Play. 'You might need different sizes for your left and right ears.'"
+  }
+ ],
+ "max_len": 19.5
+}

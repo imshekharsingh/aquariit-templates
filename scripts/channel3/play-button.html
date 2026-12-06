@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Turns Out · look v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Archivo+Black&display=block" rel="stylesheet">
+<style>
+/* Turns Out look v2 (5 Dec 2026; design/rules-c3.md L2, design/refs-report-c3-2026-12-05.md). One template for every look-v2 reel:
+   full-bleed warm paper #ECE7DD (3 % grain, 2 px fibre, 8 % darker corners, a soft key light from the upper left), the object big on it with a
+   contact shadow, an editorial serif hook, one-line captions with the current word underlined in cobalt, mono only for measure marks and the
+   folio, and the red pencil line (DT.pencil in core.js) as the signature and the only transition. A concept file opts in with the marker
+   template:v2 in a comment (scripts/channel3/design/build.mjs). Zones in CSS px of the 540 x 960 frame (x2 for 1080 x 1920):
+   0-115 paper only · 125-135 folio · 144-288 hook · 307-701 the object (72-82 % of the width, centre y 490-509) · 720-760 captions · 768-960 paper. */
+:root{--paper:#ECE7DD;--ink:#17150F;--ink2:#5C564B;--red:#D93A22;--blue:#2348E0;--serif:'Instrument Serif','Playfair Display',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
+#world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+/* the desk: larger than the frame so the camera push never shows an edge */
+#desk{left:-80px;top:-120px;width:700px;height:1200px;background:var(--paper)}
+#grain{left:-80px;top:-120px;width:700px;height:1200px;opacity:.55;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .32  0 0 0 0 .26  0 0 0 .09 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+#fibre{left:-80px;top:-120px;width:700px;height:1200px;opacity:.5;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .36  0 0 0 0 .3  0 0 0 .07 0'/></filter><rect width='300' height='300' filter='url(%23f)'/></svg>")}
+/* the key light (+6 % at x 30 %, y 35 %), the warm-up when the fix lands (#warm, +4 %), the corner vignette (8 % darker) */
+#key{left:0;top:0;width:540px;height:960px;pointer-events:none;background:radial-gradient(70% 45% at 30% 35%,rgba(255,252,244,.30),rgba(255,252,244,0) 70%)}
+#warm{left:0;top:0;width:540px;height:960px;pointer-events:none;opacity:0;background:radial-gradient(80% 55% at 35% 45%,rgba(255,196,120,.13),rgba(255,196,120,0) 75%)}
+#vig{left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:60;background:radial-gradient(120% 90% at 50% 48%,rgba(0,0,0,0) 58%,rgba(40,30,15,.10) 100%)}
+#ov{left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:20}
+#folio{left:32px;top:130px;font:500 18px/1 var(--mono);letter-spacing:.08em;color:var(--ink2);z-index:40;white-space:nowrap}
+#hook{left:32px;top:149px;width:450px;z-index:40;font-family:var(--serif);color:var(--ink);pointer-events:none}
+#hook .l1{display:block;font:400 68px/.96 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+#hook .l2{display:block;position:relative;height:104px;margin-top:-4px}
+#hook .w{position:absolute;left:0;top:0;font:italic 400 112px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+#band{left:0;top:712px;width:540px;height:56px}
+#cap{left:32px;top:720px;width:420px;height:42px;font:600 31px/1.25 var(--sans);letter-spacing:-.01em;color:var(--ink);white-space:nowrap;z-index:40}
+#cap span{display:inline-block;margin-right:.26em;position:relative}
+#cap span i{position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--blue);transform-origin:0 50%;font-style:normal}
+.mm{position:absolute;font:500 18px/1 var(--mono);letter-spacing:.08em;color:var(--ink2);white-space:nowrap;z-index:22;opacity:0}
+#hook{top:150px}
+#hook .h{display:flex;align-items:flex-end;gap:14px;white-space:nowrap}
+#hook .l1{display:inline-block;font:400 52px/1 var(--serif);letter-spacing:-.01em}
+#hook .wc{display:inline-block;position:relative;height:124px;width:214px;overflow:hidden;vertical-align:baseline}
+#hook .w{position:absolute;left:0;bottom:-9px;font:italic 400 124px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+#rig{left:0;top:0;width:540px;height:960px;transform-origin:270px 664px}
+#tabsh{transform:scale(1.146);transform-origin:50% 100%;left:62px;top:382px;width:416px;height:282px;border-radius:28px;background:rgba(40,30,15,.0);box-shadow:0 22px 34px rgba(40,30,15,.30),0 4px 8px rgba(40,30,15,.22)}
+#tab{transform:scale(1.146);transform-origin:50% 100%;left:58px;top:372px;width:424px;height:292px;border-radius:30px;background:linear-gradient(160deg,#3a3936 0%,#1d1c1a 38%,#121110 70%,#262522 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5)}
+#tab::before{content:'';position:absolute;left:3px;top:3px;right:3px;bottom:3px;border-radius:27px;border:1px solid rgba(255,255,255,.07);pointer-events:none}
+#cam{position:absolute;left:207px;top:7px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3c4a5a,#0b0d10 60%);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+#scr{position:absolute;left:14px;top:19px;width:396px;height:259px;border-radius:14px;overflow:hidden;background:#20141c}
+#scr svg{position:absolute;left:0;top:0;width:396px;height:259px;display:block}
+#sheen{position:absolute;left:0;top:0;width:396px;height:259px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 42%,rgba(255,255,255,.03) 50%,rgba(255,255,255,0) 60%);background-size:220% 100%}
+#beam{left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none}
+#piv{left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none}
+#band{top:738px}
+#cap{top:744px;left:32px;width:476px;text-align:center}
+#ro{left:40px;top:694px;width:460px;height:44px;overflow:hidden;text-align:center;z-index:30}
+#ro .r{position:absolute;left:0;right:0;top:0;font:500 29px/44px var(--mono);letter-spacing:.06em;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
+  <div id="desk" class="a" data-fit="free"></div>
+  <div id="grain" class="a" data-fit="free"></div>
+  <div id="fibre" class="a" data-fit="free"></div>
+  <div id="sbox" data-subject style="position:absolute;left:49px;top:329px;width:486px;height:362px"></div>
+<svg id="piv" class="a" viewBox="0 0 540 960"><defs><linearGradient id="pvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4640"/><stop offset=".55" stop-color="#211f1b"/><stop offset="1" stop-color="#0f0e0c"/></linearGradient><radialGradient id="pvs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a1e0c" stop-opacity=".32"/><stop offset="1" stop-color="#2a1e0c" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="272" cy="691" rx="56" ry="8" fill="url(#pvs)"/><path d="M270 663 L247 689 L293 689 Z" fill="url(#pvg)" stroke="#0f0e0c" stroke-width="1.5" stroke-linejoin="round"/><path d="M270 665 L251 686" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/></svg>
+<div id="rig" class="a">
+  <div id="tabsh" class="a"></div>
+  <div id="tab" class="a"><i id="cam"></i><div id="scr"><div id="zm" style="position:absolute;inset:0;transform-origin:50% 47%"><svg id="vid" viewBox="0 0 396 245" preserveAspectRatio="xMidYMid slice"></svg><svg id="btn" viewBox="0 0 396 245" preserveAspectRatio="xMidYMid slice"></svg></div><div id="sheen"></div></div></div>
+  <svg id="beam" class="a" viewBox="0 0 540 960"></svg>
+</div>
+<svg id="pen" class="a" viewBox="0 0 540 960" style="left:0;top:0;width:540px;height:960px;pointer-events:none"><defs><linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2553b"/><stop offset=".5" stop-color="#c63a22"/><stop offset="1" stop-color="#8f2614"/></linearGradient><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d6b0"/><stop offset="1" stop-color="#c79c6c"/></linearGradient><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4da"/><stop offset=".5" stop-color="#a9a399"/><stop offset="1" stop-color="#77716a"/></linearGradient></defs>
+<g transform="rotate(-7 300 880)"><rect x="150" y="887" width="300" height="16" rx="3" fill="rgba(40,30,15,.18)" style="filter:blur(4px)"/>
+<rect x="160" y="872" width="250" height="18" fill="url(#pw)"/><rect x="160" y="877" width="250" height="2" fill="rgba(255,255,255,.25)"/><rect x="160" y="884" width="250" height="1.5" fill="rgba(0,0,0,.18)"/>
+<rect x="140" y="872" width="22" height="18" fill="url(#pf)"/><rect x="122" y="873" width="20" height="16" rx="5" fill="#d98a8a"/>
+<path d="M410 872 L452 881 L410 890 Z" fill="url(#pc)"/><path d="M442 879 L452 881 L442 883 Z" fill="#3a2c22"/></g></svg>
+<div id="ro" class="a"><div class="r" id="ro0"></div><div class="r" id="ro1"></div></div><i id="rul" class="a" style="left:244px;top:735px;width:72px;height:8px;border-radius:4px;background:#D93A22;transform-origin:0 50%;transform:scaleX(0)"></i>
+  <svg id="ov" class="a" viewBox="0 0 540 960"></svg>
+</div></div>
+<div id="key" class="a"></div>
+<div id="warm" class="a"></div>
+<div id="vig" class="a"></div>
+<div id="folio" class="a"></div>
+<div id="hook" class="a" data-hook></div>
+<div id="band" class="a" data-band></div>
+<div id="cap" class="a" data-subs></div>
+<script>
+/*kitmotion:begin*/
+// ---- @webin20sec motion kit (scripts/explainer/kitmotion.js; owner, 7 Nov 2026: "Can we further improve the overall animation and flow?") ----
+// Premium motion by default for every web reel, like kit25d.js for Turns Out. Inlined into a scene's main script between the kitmotion
+// begin and end markers by node scripts/channel3/kit-inline.mjs <scene.html> (npm run check fails on a stale copy); start a reel with
+// node scripts/explainer/newweb.mjs <slug> "Hook?" "Sentence." ... Every frame is a pure function of t: moves, transitions and taps are
+// registered once (in the scene's anchors(), after the voice timings are known), then drawn from t alone in seek(t).
+// Registering a move, transition or tap also writes its sound cue (move / swell / snap / blip / touch, with x) and declares a transition in
+// window.TRANSITIONS, so the FLOW gate (scripts/showreel/flow.mjs: no undeclared cuts, no dead runs, continuity 85%+) knows it was meant.
+//   KM.reset(dur)                         before registering (anchors()); KM.publish(extra) after: window.CUES and window.TRANSITIONS
+//   eases: KM.ease.out3 / inOut3 / expoInOut / back(k, s) / spring(k) (critically damped) / settle(k, f) (overshoot and settle)
+//   KM.rig({ x, y, z, drift })            the camera: a continuous eased drift (never still) + named moves, rig.at(t) -> { x, y, z, vx, vy, vz }
+//     rig.pushIn(t0, d, x, y, z) · rig.pan(t0, d, x, y) · rig.pushThrough(t0, d, x, y, z) (a fast zoom through, declared) ·
+//     rig.matchMove(t0, d, x, y, z) (follows a shared element, declared) · rig.creep(t0, d, dz) (a slow steady push through a held beat) · rig.apply(worldEl, t, tiltEl) · rig.toScreen(c, x, y)
+//   KM.transition(kind, t0, d, cue)       declares [t0, t0 + d, kind], writes its cue, returns k(t) (0 -> 1, eased) for the setters:
+//     KM.shared(el, a, b, k) (sharedElement: a box glides and scales between layouts, a/b = { x, y, w, h, r }) · KM.pushThrough(el, k, dir) ·
+//     KM.morph(el, a, b, k, colA, colB) · KM.wipe(newLayer, k) (wipeRestyle: the new theme comes down top to bottom)
+//   text: KM.rise(spans, t, starts, gone) (blur to sharp, word by word) · KM.type(el, html, t, t0, t1) (typing with a caret) ·
+//     KM.sweep(el, t, t0, d, col) (a highlight sweep) · KM.leader(line, label, from, to, k) (a leader-line label, SVG line + text)
+//   secondary: KM.parallax(el, c, depth) · KM.stagger(els, t, t0, gap, d) · KM.squeeze(el, t, tTap) (press and pop) ·
+//     KM.ripple(el, t, tTap, x, y) · KM.tap(t, x) (the touch cue for a tap at screen x) · KM.touch(host) -> draw(t, s) (the slim ring touch marker, 13 Nov 2026)
+//   details format (8 Nov 2026): KM.curve(spec) · KM.linearCss(f, n) · KM.timeScale(t0, t1, factor) (slow motion; the camera keeps reel time) ·
+//     KM.curveGraph(svg, spec, c0, d, { clock, real }) (the live easing curve with a riding dot) · KM.slowmoBadge(el, ts, label) ·
+//     KM.specChip(el, items, t0, d) (numbers roll in) · KM.partProgress(el, parts) (the segmented top bar); start a reel with newweb.mjs --details N
+//   voice and subtitles: KM.voice(text, lead) -> { words, at(word, nth), phrases(max) } · KM.subs(capEl, t, V, PH, from, until, colour)
+//   look (owner, 8 Nov 2026: "Let's go with C."): KM.theme(name) -> T (hex colours for KM.mixCol) sets the :root tokens (--ink, --paper, --dim,
+//     --acc, --red, --ctl, --raise, --skel, --pg, --card, --on, --glass, --frost, --edge, --lift, --glow, --soft, --ring, --f, --m, --hw, --ht) and lays a
+//     light canvas behind everything; KM.lights(t, c) paints it every frame: the blooms drifting (with the camera c, at depth) and the grade; KM.cutBelow(vp, fe, y, k) ends the world
+//     at y (an overflow cut under a soft feather: a mask costs ~75 ms a frame); KM.depth(el, c, cx, cy, d) (a pane at its own depth: parallax in
+//     the camera's moves); KM.float(t, seed, amp) (a pane's slow sine float). 'glass' (style C, "Glass and light") is the web default from
+//     8 Nov 2026; 'dark' is the old ink-and-mint look. KM.theme('glass', palette) (or window.WEB_PALETTE) swaps the light and the accents:
+//     KM.PALETTES aurora (the original), ember, lagoon, orchid, glacier (owner, 8 Nov 2026: colour variety, reel to reel).
+//     KM.theme('dark', world): KM.WORLDS saffron, berry, jade, the dark look's own colour world per reel (owner, 15 Nov 2026: "similar colour grading");
+//     KM.lights(t, c, true) holds the light still and KM.rig({ drift: 0 }) holds the camera (owner, 15 Nov 2026: "too wiggly").
+//   the whole frame (owner, 14 Nov 2026: "we are squeezing most of it in one place of the screen"; rules-web.md rule 16): KM.ZONES = the
+//     screen bands a web reel fills top to bottom (top: hook, counters, code; hero: the subject of the fix, the biggest thing on screen, down
+//     to the band; band: subtitles), in CSS px of the 540x960 frame inside the safe zone; KM.worldY(c, y) = the world y at screen y under
+//     camera c, so a card's top and bottom edges can be locked to the zones while the camera pushes in (no gap opens, nothing enters the band).
+var KM = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var ease = {
+    linear: function(k){ return k; },
+    out3: function(k){ return 1 - Math.pow(1 - k, 3); },
+    inOut3: function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; },
+    expoInOut: function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2; },
+    back: function(k, s){ s = s == null ? 1.3 : s; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); },
+    // a critically damped spring over the move's length (no overshoot, a fast start and a long soft landing), exactly 1 at the end
+    spring: function(k){ if (k <= 0) return 0; if (k >= 1) return 1; var w = 9; return (1 - (1 + w * k) * Math.exp(-w * k)) / (1 - (1 + w) * Math.exp(-w)); },
+    // overshoot and settle (an underdamped spring): about f wobbles, dying out, exactly 1 at the end
+    settle: function(k, f){ if (k <= 0) return 0; if (k >= 1) return 1; f = f || 1.4; return 1 - Math.exp(-5 * k) * Math.cos(k * Math.PI * f) * (1 - k); }
+  };
+  var Q = [], TR = [], DUR = 20;
+  function reset(dur){ Q = []; TR = []; DUR = dur || DUR; }
+  function cue(c){ Q.push(c); return c; }
+  function declare(t0, t1, kind){ TR.push([+t0.toFixed(2), +t1.toFixed(2), kind]); }
+  // ---- the camera: base framing, a drift that never stops, and named moves folded in order ----
+  function rig(o){
+    var base = [o.x, o.y, o.z], D = o.drift == null ? 1 : o.drift, moves = [], last = base.slice();
+    function add(t0, d, x, y, z, kind, e){ var to = [x, y, z == null ? last[2] : z], m = { t0: t0, d: d, to: to, kind: kind, e: e };
+      moves.push(m); var dz = to[2] - last[2];
+      cue({ t: t0, k: 'move', d: Math.max(.4, d * .8), g: kind === 'pan' ? .26 : .34, dir: dz >= 0 ? 1 : -1, x: 255, x2: cl(255 + (x - last[0]) * 2, 40, 500), r: .25 });
+      if (kind === 'pushThrough') { cue({ t: t0, k: 'swell', d: Math.max(.5, d), g: .4, x: 255 }); cue({ t: t0 + d * .55, k: 'snap', g: .3, p: 5, x: 255, r: .2 }); declare(t0, t0 + d, 'pushThrough'); }
+      if (kind === 'matchMove') declare(t0, t0 + d, 'matchMove');
+      last = to; return R; }
+    var R = {
+      moves: moves,
+      pushIn: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pushIn', 'settle'); },
+      pan: function(t0, d, x, y){ return add(t0, d, x, y, null, 'pan', 'inOut3'); },
+      pushThrough: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pushThrough', 'expoInOut'); },
+      matchMove: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'matchMove', 'inOut3'); },
+      pull: function(t0, d, x, y, z){ return add(t0, d, x, y, z, 'pull', 'settle'); },
+      // creep: a slow, steady push to the end of a beat (a held shot that still breathes: FLOW dead runs), no cue
+      creep: function(t0, d, dz){ moves.push({ t0: t0, d: d, to: [last[0], last[1], last[2] * (1 + (dz || .08))], kind: 'creep', e: 'linear' }); last = moves[moves.length - 1].to; return R; },
+      at: function(t){ var c = base.slice();
+        moves.forEach(function(m){ var k = P(t, m.t0, m.t0 + m.d), e = m.e === 'settle' ? ease.settle(k, 1.2) : ease[m.e](k); if (k > 0) c = [mix(c[0], m.to[0], e), mix(c[1], m.to[1], e), mix(c[2], m.to[2], e)]; });
+        // the drift: a slow sway and breathing zoom, so no stretch of the reel is ever still (FLOW: dead runs)
+        c[0] += D * (Math.sin(t * .55) * 9 + Math.sin(t * 1.3 + 2) * 2.5); c[1] += D * (Math.sin(t * .41 + 1) * 11 + Math.sin(t * 1.1) * 3); c[2] *= 1 + D * (Math.sin(t * .33) * .012 + Math.sin(t * .9 + 1) * .004);
+        return { x: c[0], y: c[1], z: c[2] }; },
+      vel: function(t){ var a = R.at(t - .05), b = R.at(t + .05); return { vx: (b.x - a.x) * 10, vy: (b.y - a.y) * 10, vz: (b.z - a.z) * 10 }; },
+      // world point -> screen point (the world is laid out at 540x960 and the camera centres (x, y) at (255, 480): the safe zone's middle)
+      toScreen: function(c, x, y){ return [(x - c.x) * c.z + 255, (y - c.y) * c.z + 480]; },
+      apply: function(world, t, tiltEl){ var c = R.at(t); world.style.transform = 'translate(' + (255 - c.x * c.z).toFixed(2) + 'px,' + (480 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(4) + ')';
+        if (tiltEl) { var v = R.vel(t); tiltEl.style.transform = 'perspective(1600px) rotateX(' + cl(v.vy * .02 + v.vz * 3, -5, 5).toFixed(2) + 'deg) rotateY(' + cl(-v.vx * .03, -5, 5).toFixed(2) + 'deg)'; }
+        return c; }
+    };
+    return R;
+  }
+  // ---- transitions: declared once, drawn from k ----
+  var CUE = { sharedElement: 'move', pushThrough: 'swell', morph: 'snap', wipeRestyle: 'swell' };
+  function transition(kind, t0, d, sound){ declare(t0, t0 + d, kind);
+    var s = sound === false ? null : sound || CUE[kind] || 'move';
+    if (s === 'move') cue({ t: t0, k: 'move', d: Math.max(.4, d), g: .3, dir: 1, x: 255, x2: 255, r: .25 });
+    else if (s === 'swell') cue({ t: t0, k: 'swell', d: Math.max(.5, d), g: .42, x: 255 });
+    else if (s) cue({ t: t0, k: s, g: .35, p: 5, x: 255, r: .2 });
+    if (kind !== 'sharedElement') cue({ t: t0 + d, k: 'snap', g: .3, p: 7, x: 255, r: .2 });
+    var e = kind === 'pushThrough' ? ease.expoInOut : kind === 'sharedElement' ? function(k){ return ease.settle(k, 1.1); } : ease.inOut3;
+    return function(t){ return e(P(t, t0, t0 + d)); }; }
+  function box(el, b){ el.style.left = b.x.toFixed(2) + 'px'; el.style.top = b.y.toFixed(2) + 'px'; el.style.width = b.w.toFixed(2) + 'px'; el.style.height = b.h.toFixed(2) + 'px'; if (b.r != null) el.style.borderRadius = b.r.toFixed(2) + 'px'; }
+  function lerpBox(a, b, k){ return { x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), w: mix(a.w, b.w, k), h: mix(a.h, b.h, k), r: mix(a.r || 0, b.r || 0, cl(k)) }; }
+  // sharedElement: the element glides and scales from layout a to layout b; it lifts (a shadow) in the middle of the glide
+  function shared(el, a, b, k){ box(el, lerpBox(a, b, k)); var lift = Math.sin(cl(k) * Math.PI); el.style.boxShadow = '0 ' + (8 + lift * 22).toFixed(1) + 'px ' + (20 + lift * 40).toFixed(1) + 'px rgba(0,0,0,' + (.25 + lift * .2).toFixed(2) + ')'; }
+  // pushThrough: the layer scales up past the camera and blurs out (dir -1: comes in from behind the camera instead)
+  function pushThrough(el, k, dir){ var q = dir === -1 ? 1 - k : k; el.style.transform = 'scale(' + (1 + q * q * 2.4).toFixed(3) + ')'; el.style.opacity = (1 - P(q, .35, .9)).toFixed(3); el.style.filter = 'blur(' + (q * 10).toFixed(2) + 'px)'; }
+  function rgb(h){ var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mixCol(a, b, k){ var x = rgb(a), y = rgb(b); return 'rgb(' + x.map(function(v, i){ return Math.round(mix(v, y[i], k)); }).join(',') + ')'; }
+  // morph: a box becomes another box (position, size, corner radius and colour)
+  function morph(el, a, b, k, colA, colB){ box(el, lerpBox(a, b, k)); if (colA) el.style.background = mixCol(colA, colB, k); }
+  // wipeRestyle: the new-theme copy of a layer is revealed top to bottom (it sits over the old one); clip-path inset in px for the BAND check
+  function wipe(el, k){ var h = el.offsetHeight || 1000; el.style.clipPath = k >= 1 ? 'none' : 'inset(0px 0px ' + ((1 - k) * h).toFixed(1) + 'px 0px)'; el.style.visibility = k > 0 ? 'visible' : 'hidden'; }
+  // ---- text ----
+  // rise: each word comes up from blur to sharp with a little overshoot at its own start time; gone (0 -> 1) blurs the line away, lifting it
+  // only a little (it fades before it can leave the safe zone)
+  function rise(spans, t, starts, gone){ gone = gone || 0;
+    [].forEach.call(spans, function(sp, i){ var s = starts[i], k = ease.back(P(t, s, s + .34), 1.6);
+      sp.style.filter = 'blur(' + ((1 - P(t, s, s + .24)) * 8 + gone * 6).toFixed(2) + 'px)'; sp.style.opacity = (cl((t - s) * 9) * (1 - gone) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 44 - gone * 24).toFixed(2) + 'px)'; }); }
+  // type: html (tags and entities allowed) typed from t0 to t1 with a caret that blinks when idle
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; if (src[i] === '&') { var e2 = src.indexOf(';', i); o += src.slice(i, e2 + 1); i = e2; } else o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function type(el, html, t, t0, t1){ var N = html.replace(/<[^>]+>/g, '').replace(/&\w+;/g, '_').length, n = Math.floor(N * P(t, t0, t1)), busy = t >= t0 && t < t1 + .15;
+    el.innerHTML = typed(html, n) + (t >= t0 - .3 ? '<span class="km-caret" style="opacity:' + (busy || Math.floor((t - t1) * 2.4) % 2 === 0 ? 1 : 0) + '"></span>' : ''); }
+  function sweep(el, t, t0, d, col){ var k = ease.inOut3(P(t, t0, t0 + d)); el.style.backgroundImage = 'linear-gradient(' + col + ',' + col + ')'; el.style.backgroundRepeat = 'no-repeat'; el.style.backgroundSize = (k * 100).toFixed(1) + '% 100%'; }
+  // leader: an SVG line drawn from the thing to its label, then the label fades up at the end of the line
+  function leader(line, label, from, to, k){ var e = ease.out3(cl(k / .7)); line.setAttribute('x1', from[0]); line.setAttribute('y1', from[1]); line.setAttribute('x2', mix(from[0], to[0], e).toFixed(1)); line.setAttribute('y2', mix(from[1], to[1], e).toFixed(1));
+    line.style.opacity = k > 0 ? 1 : 0; label.style.opacity = ease.out3(P(k, .55, 1)).toFixed(3); label.style.transform = 'translateY(' + ((1 - ease.back(P(k, .55, 1), 1.4)) * 10).toFixed(2) + 'px)'; }
+  // ---- secondary motion ----
+  function parallax(el, c, depth){ el.style.transform = 'translate(' + (-(c.x - 270) * depth).toFixed(2) + 'px,' + (-(c.y - 480) * depth).toFixed(2) + 'px) scale(' + (1 + (c.z - 1) * depth).toFixed(4) + ')'; }
+  function stagger(els, t, t0, gap, d){ [].forEach.call(els, function(el, i){ var k = ease.settle(P(t, t0 + i * gap, t0 + i * gap + (d || .6)), 1.2);
+    el.style.opacity = cl(k * 2.5).toFixed(3); el.style.transform = 'translateY(' + ((1 - k) * 44).toFixed(2) + 'px) scale(' + mix(.94, 1, k).toFixed(4) + ')'; }); }
+  // squeeze: pressed in 0.12 s before the tap, popped past full size after it, settled by 0.5 s
+  function squeeze(el, t, tap){ var press = win(t, tap - .12, tap + .06, .1), pop = t > tap ? Math.sin(P(t, tap, tap + .5) * Math.PI) * (1 - P(t, tap, tap + .5)) : 0;
+    el.style.transform = 'scale(' + (1 - press * .07 + pop * .09).toFixed(4) + ')'; }
+  function ripple(el, t, tap, x, y){ var k = P(t, tap, tap + .55); el.style.left = (x - 32) + 'px'; el.style.top = (y - 32) + 'px'; el.style.opacity = (k > 0 && k < 1 ? 1 - k : 0).toFixed(3); el.style.transform = 'scale(' + mix(.5, 2.6, ease.out3(k)).toFixed(3) + ')'; }
+  function tap(t, x){ cue({ t: t, k: 'touch', g: .38, x: cl(x, 30, 510) }); cue({ t: t + .05, k: 'blip', g: .24, x: cl(x, 30, 510) }); }
+  // touch marker (owner, 13 Nov 2026: "the finger looks a bit bulky on screen"): a slim soft-white ring (60 px) around the button it taps,
+  // never over it (the button stays visible inside the ring); it presses in on each tap and sends out one ripple, with a faint shadow.
+  // KM.touch(host) makes the marker in host (the world, so it moves with the camera) and returns draw(t, s), s = { x, y (world centre of the
+  // button), press (0 lifted .. 1 down), tap (time of the last tap, for the ripple), o (opacity), c (the camera: the ring is kept inside the
+  // safe zone, x 30-480 / y 125-785 on screen, by at most 14 px, so the button stays inside it) }. Its sound: KM.tap(t, x) on each tap.
+  // The ring carries data-key, so the SAFE ZONE line checks it on every still; Output QA BULK fails a solid white shape on the final frames.
+  function touch(host, o){ o = o || {}; var D = o.size || 60, el = document.createElement('div'), rp = document.createElement('div'), rg = document.createElement('div');
+    el.className = 'km-touch'; el.setAttribute('data-key', 'touch'); el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;pointer-events:none;z-index:8;opacity:0';
+    rp.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0';
+    rg.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;border-radius:50%;border:2.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.08);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 10px rgba(255,255,255,.12)';
+    el.appendChild(rp); el.appendChild(rg); host.appendChild(el);
+    var draw = function(t, s){ var x = s.x, y = s.y, p = cl(s.press || 0), R = D / 2;
+      if (s.c) { var z = s.c.z, sx = (x - s.c.x) * z + 255, sy = (y - s.c.y) * z + 480, r = R * z + 3;
+        var nx = cl(sx, 30 + r, 480 - r), ny = cl(sy, 125 + r, 785 - r); nx = sx + cl(nx - sx, -14, 14); ny = sy + cl(ny - sy, -14, 14);
+        x += (nx - sx) / z; y += (ny - sy) / z; }
+      el.style.left = (x - R).toFixed(2) + 'px'; el.style.top = (y - R).toFixed(2) + 'px'; el.style.opacity = cl(s.o == null ? 1 : s.o).toFixed(3);
+      rg.style.transform = 'scale(' + mix(1, .84, p).toFixed(4) + ')'; rg.style.background = 'rgba(255,255,255,' + (.08 + .16 * p).toFixed(3) + ')';
+      var k = s.tap == null ? 1 : P(t, s.tap, s.tap + .55);
+      rp.style.opacity = (k > 0 && k < 1 ? .75 * (1 - ease.out3(k)) : 0).toFixed(3); rp.style.transform = 'scale(' + mix(.9, 1.9, ease.out3(k)).toFixed(4) + ')'; };
+    draw.el = el; return draw; }
+  // ---- voice timings and subtitles ----
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function voice(text, lead, words){ lead = lead == null ? .15 : lead; var T = text.split(/\s+/).filter(Boolean), W = [];
+    if (words && words.length) { var j = 0; words.forEach(function(w){ var o = { w: w.w, s: w.s, e: w.e, d: w.w }; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { o.d = T[k]; j = k + 1; break; } W.push(o); }); }
+    else { var t = .2; T.forEach(function(w){ var d = .14 + w.length * .03; W.push({ w: w, d: w, s: t, e: t + d }); t += d + (/[.?:,;!]$/.test(w) ? .32 : .06); }); }
+    return { words: W, lead: lead, end: W.length ? W[W.length - 1].e : 0,
+      at: function(word, nth){ var n = nth || 1; for (var i = 0; i < W.length; i++) if (norm(W[i].w) === norm(word) && --n === 0) return W[i].s - lead; return 99; },
+      // sentence starts (minus the lead), and whole phrases of at most max words, split at a comma where it can
+      starts: function(){ var o = []; W.forEach(function(w, i){ if (i === 0 || /[.?!]$/.test(W[i - 1].d)) o.push(w.s - lead); }); return o; },
+      phrases: function(max){ max = max || 6; var PH = [], cur = [];
+        W.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === W.length - 1) { while (cur.length > max) { var best = -1;
+              cur.forEach(function(q, k){ if (/[,:;]$/.test(W[q].d) && k >= 1 && k < max && (best < 0 || k > best)) best = k; });
+              if (best < 0) best = Math.min(max, Math.ceil(cur.length / 2)) - 1; PH.push(cur.slice(0, best + 1)); cur = cur.slice(best + 1); }
+            if (cur.length) PH.push(cur); cur = []; } });
+        return PH; } };
+  }
+  // subtitles: the phrase being spoken, each word sharpening as it is said; colour(word, i) -> a CSS colour (or null)
+  function subs(capEl, t, V, PH, from, until, colour){ var W = V.words, L = V.lead, ph = null, html = '';
+    for (var i = 0; i < PH.length; i++) if (t >= W[PH[i][0]].s - L - .05 && (i === PH.length - 1 || t < W[PH[i + 1][0]].s - L - .05)) ph = PH[i];
+    if (ph && ph[0] >= from && t < until) ph.forEach(function(j){ var w = W[j], on = t >= w.s - L, k = ease.out3(P(t, w.s - L, w.s - L + .2)), c = colour ? colour(w.d, j) : null;
+      html += '<span style="opacity:' + (on ? 1 : .32) + ';filter:blur(' + (on ? (1 - k) * 4 : 1.2).toFixed(2) + 'px);transform:translateY(' + ((1 - k) * 5).toFixed(2) + 'px)' + (c ? ';color:' + c : '') + '">' + w.d.replace(/</g, '') + '</span>'; });
+    capEl.innerHTML = html; capEl.style.opacity = html ? 1 : 0; }
+  // ---- the details format (owner, 8 Nov 2026: small UI motions in slow motion, each with its live easing curve and its CSS) ----
+  // KM.curve(spec) -> { f(k), css, min, max }: spec = a kit ease name ('settle', 'spring', 'back', 'out3' ...), { bezier: [x1, y1, x2, y2] }
+  //   (CSS cubic-bezier: y may leave 0-1 for an overshoot), { linear: [0, [.62, 18], 1.1, 1] } (CSS linear(): a value, or [value, percent];
+  //   stops without a percent are spread evenly, as the spec does) or { keyframes: [[0, 1], [40, 1.3], [100, 1]] } (percent, value).
+  //   KM.linearCss(f, n) writes any ease (a kit spring included) as a CSS linear() string, so the curve on screen is the curve in the code.
+  function bezier(x1, y1, x2, y2){ var B = function(a, b, s){ return 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s; };
+    return function(k){ if (k <= 0) return 0; if (k >= 1) return 1; var lo = 0, hi = 1, s = k; for (var i = 0; i < 40; i++) { s = (lo + hi) / 2; if (B(x1, x2, s) < k) lo = s; else hi = s; } return B(y1, y2, s); }; }
+  function stops(list){ var S = list.map(function(s){ return Array.isArray(s) ? { v: s[0], p: s[1] / 100 } : { v: s, p: null }; });
+    if (S[0].p == null) S[0].p = 0; if (S[S.length - 1].p == null) S[S.length - 1].p = 1;
+    for (var i = 1; i < S.length; i++) if (S[i].p == null) { var j = i; while (S[j].p == null) j++; for (var q = i; q < j; q++) S[q].p = S[i - 1].p + (S[j].p - S[i - 1].p) * (q - i + 1) / (j - i + 1); }
+    for (var m = 1; m < S.length; m++) S[m].p = Math.max(S[m].p, S[m - 1].p);
+    return function(k){ if (k <= S[0].p) return S[0].v; for (var i = 1; i < S.length; i++) if (k <= S[i].p) return S[i].p === S[i - 1].p ? S[i].v : mix(S[i - 1].v, S[i].v, (k - S[i - 1].p) / (S[i].p - S[i - 1].p)); return S[S.length - 1].v; }; }
+  var num = function(v){ return (+v.toFixed(3)).toString().replace(/^0\./, '.').replace(/^-0\./, '-.'); };
+  function linearCss(f, n){ n = n || 10; var o = []; for (var i = 0; i <= n; i++) o.push(i === 0 || i === n ? num(f(i / n)) : num(f(i / n)) + ' ' + Math.round(i / n * 100) + '%'); return 'linear(' + o.join(', ') + ')'; }
+  function curve(spec){ var f, css;
+    if (typeof spec === 'string') { f = ease[spec]; css = linearCss(f, 10); }
+    else if (spec.bezier) { f = bezier.apply(null, spec.bezier); css = 'cubic-bezier(' + spec.bezier.map(num).join(', ') + ')'; }
+    else if (spec.linear) { f = stops(spec.linear); css = 'linear(' + spec.linear.map(function(s){ return Array.isArray(s) ? num(s[0]) + ' ' + s[1] + '%' : num(s); }).join(', ') + ')'; }
+    else { f = stops(spec.keyframes.map(function(s){ return [s[1], s[0]]; })); css = '@keyframes'; }
+    var lo = 0, hi = 1; for (var i = 0; i <= 80; i++) { var v = f(i / 80); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    return { f: f, css: css, min: lo, max: hi }; }
+  // KM.timeScale(t0, t1, factor, ramp): a slow-motion stretch of the reel. The component's own clock, at(t) (seconds, 0 at t0), runs at
+  //   1x before t0, eases down to factor over ramp, runs at factor, eases back to 1x by t1; the camera keeps reel time, so it never slows.
+  //   on(t) 0 -> 1 (how slow it is, for the badge), real(c) = the reel time the component clock reaches c. Cues: a falling swell into the
+  //   slow motion, a whoosh as it speeds back up.
+  function timeScale(t0, t1, f, ramp){ ramp = ramp == null ? .25 : Math.min(ramp, (t1 - t0) / 2);
+    var a1 = t0 + ramp, b0 = t1 - ramp, A1 = ramp * (1 + f) / 2, B0 = A1 + (b0 - a1) * f, B1 = B0 + ramp * (1 + f) / 2;
+    cue({ t: a1, k: 'swell', d: .55, g: .3, x: 255 }); cue({ t: t1 - .05, k: 'whoosh', d: .4, g: .22 });
+    var at = function(t){ if (t <= t0) return t - t0; if (t <= a1) { var u = t - t0; return u - (1 - f) * u * u / (2 * ramp); }
+      if (t <= b0) return A1 + (t - a1) * f; if (t <= t1) { var w = t - b0; return B0 + f * w + (1 - f) * w * w / (2 * ramp); } return B1 + t - t1; };
+    return { t0: t0, t1: t1, f: f, at: at,
+      speed: function(t){ return t <= t0 || t >= t1 ? 1 : t < a1 ? mix(1, f, (t - t0) / ramp) : t > b0 ? mix(f, 1, (t - b0) / ramp) : f; },
+      on: function(t){ return f >= 1 ? 0 : (1 - this.speed(t)) / (1 - f); },
+      real: function(c){ var lo = t0 - 50, hi = t1 + 50; for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (at(m) < c) lo = m; else hi = m; } return hi; } }; }
+  // KM.curveGraph(svg, spec, c0, d, o): the easing curve drawn live, synced to the element it describes: the curve draws itself behind a dot
+  //   that rides it, on a time axis (0 to d, in the component's own seconds), with dashed guides at 0 and 1 and the dot's value on the left edge.
+  //   o.clock(t) = the component's clock (a timeScale's at, or reel time when left out); o.real(c) = the reel time of clock c (for the cues).
+  //   Returns { k(t), v(t), draw(t, alpha) }. Cues: a soft move while it draws, a snap when the dot lands.
+  function curveGraph(svg, spec, c0, d, o){ o = o || {}; var C = curve(spec), clock = o.clock || function(t){ return t; }, real = o.real || function(c){ return c; };
+    var W = +svg.getAttribute('width'), H = +svg.getAttribute('height'), pl = 6, pr = 10, pt = 10, pb = 22, lo = Math.min(0, C.min) - .06, hi = Math.max(1, C.max) + .06;
+    var X = function(k){ return pl + k * (W - pl - pr); }, Y = function(v){ return pt + (hi - v) / (hi - lo) * (H - pt - pb); }, NS = 'http://www.w3.org/2000/svg';
+    var mk = function(tag, at){ var e = document.createElementNS(NS, tag); for (var a in at) e.setAttribute(a, at[a]); svg.appendChild(e); return e; };
+    svg.innerHTML = '';
+    var g0 = mk('line', { x1: X(0), x2: X(1), y1: Y(0), y2: Y(0), class: 'cg-axis' }), g1 = mk('line', { x1: X(0), x2: X(1), y1: Y(1), y2: Y(1), class: 'cg-guide' });
+    var full = '', N = 72; for (var i = 0; i <= N; i++) full += (i ? 'L' : 'M') + X(i / N).toFixed(1) + ' ' + Y(C.f(i / N)).toFixed(1);
+    var ghost = mk('path', { d: full, class: 'cg-ghost' }), line = mk('path', { d: '', class: 'cg-line' }), hz = mk('line', { class: 'cg-h' }), dot = mk('circle', { r: 5.5, class: 'cg-dot' });
+    var l0 = mk('text', { x: X(0), y: H - 5, class: 'cg-t' }), l1 = mk('text', { x: X(1), y: H - 5, class: 'cg-t', 'text-anchor': 'end' });
+    l0.textContent = '0'; l1.textContent = Math.round(d * 1000) + ' ms';
+    cue({ t: real(c0), k: 'move', d: Math.max(.4, real(c0 + d) - real(c0)), g: .16, dir: 1, x: 120, x2: 230, r: .2 }); cue({ t: real(c0 + d), k: 'snap', g: .22, p: 9, x: 230, r: .2 });
+    var R = { css: C.css, f: C.f, k: function(t){ return cl((clock(t) - c0) / d); }, v: function(t){ return C.f(R.k(t)); },
+      draw: function(t, alpha){ var k = R.k(t), p = '', n = Math.max(1, Math.round(N * k)); for (var i = 0; i <= n; i++) { var q = k * i / n; p += (i ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Y(C.f(q)).toFixed(1); }
+        line.setAttribute('d', p); var x = X(k), y = Y(C.f(k)); dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+        hz.setAttribute('x1', X(0)); hz.setAttribute('x2', x.toFixed(1)); hz.setAttribute('y1', y.toFixed(1)); hz.setAttribute('y2', y.toFixed(1));
+        dot.style.opacity = hz.style.opacity = clock(t) >= c0 - .05 ? 1 : 0; svg.style.opacity = alpha == null ? 1 : alpha; } };
+    return R; }
+  // KM.slowmoBadge(el, ts, label): a pill that pops in as the slow motion starts (a blip) and lets go as it ends; its dot pulses with the speed.
+  function slowmoBadge(el, ts, label){ el.innerHTML = '<i></i><span>' + label + '</span>'; cue({ t: ts.t0 + .05, k: 'blip', g: .2, x: 430 });
+    return function(t){ var on = ts.on(t), k = ease.back(P(t, ts.t0, ts.t0 + .35), 1.8) * (1 - ease.inOut3(P(t, ts.t1 - .2, ts.t1 + .1)));
+      el.style.opacity = cl(k * 1.4).toFixed(3); el.style.transform = 'scale(' + mix(.7, 1, cl(k)).toFixed(3) + ')';
+      el.firstChild.style.transform = 'scale(' + (1 + .35 * on * Math.max(0, Math.sin(t * 7))).toFixed(3) + ')'; }; }
+  // KM.specChip(el, items, t0, d, kf): the numbers roll up from 0 (ticks as they count) and land; items = [{ label, v, unit, dp }];
+  //   kf(t) -> 0-1 (optional) drives the roll instead of t0 + d, e.g. a curveGraph's k: the "ms" counter then is the component's own clock
+  function specChip(el, items, t0, d, kf){ d = d || .55; for (var i = 0; i < 6; i++) cue({ t: t0 + i * d / 6, k: 'tick', g: .07, p: i * 2 }); cue({ t: t0 + d, k: 'pop', g: .22, p: 6 });
+    el.innerHTML = items.map(function(it, i){ return '<div class="sc-r' + i + '">' + (it.label ? '<small>' + it.label + '</small>' : '') + '<b></b>' + (it.unit && it.unit[0] !== '%' ? ' ' : '') + '<span>' + (it.unit || '') + '</span></div>'; }).join('');
+    var B = el.querySelectorAll('b');
+    return function(t){ var k = kf ? kf(t) : P(t, t0, t0 + d);
+      items.forEach(function(it, i){ var q = kf ? (i ? ease.out3(P(t, t0 + d, t0 + d + .4)) : k) : ease.out3(P(k, i * .2, Math.min(1, .7 + i * .2))); B[i].textContent = (it.v * q).toFixed(it.dp || 0); if (kf && i) B[i].parentNode.style.opacity = P(t, t0 + d - .05, t0 + d + .15).toFixed(3); });
+      el.style.opacity = ease.out3(P(t, t0 - .15, t0 + .1)).toFixed(3); el.style.transform = 'translateY(' + ((1 - ease.back(P(t, t0 - .15, t0 + .3), 1.5)) * 10).toFixed(2) + 'px)'; }; }
+  // KM.partProgress(el, parts): a segmented bar, one segment per part ([[t0, t1], ...]); the current one fills as its part plays (a click at each)
+  function partProgress(el, parts){ el.innerHTML = parts.map(function(){ return '<i><b></b></i>'; }).join(''); var S = el.querySelectorAll('b');
+    parts.forEach(function(p){ cue({ t: p[0], k: 'click', g: .08, p: 3 }); });
+    return function(t){ parts.forEach(function(p, i){ var k = P(t, p[0], p[1]); S[i].style.transform = 'scaleX(' + k.toFixed(4) + ')'; S[i].parentNode.style.opacity = t >= p[0] && t < p[1] ? 1 : .6; }); }; }
+  // ---- the look: themes (owner, 8 Nov 2026: "Let's go with C."; scripts/explainer/styles/C.html was the test) ----
+  // Style C, "Glass and light": layered frosted panes over slow coloured light, a soft gradient grade, crisp white type, floating code panes.
+  // The cheap path (render minutes): no backdrop-filter (style C's test took 52 GitHub minutes for 8 s; real backdrop blur roughly doubles the
+  // cost of a frame), no live filter blur on big layers, no full-frame mask. The blooms are soft radial gradients, so blurring them would change
+  // nothing you can see: a translucent gradient pane with a 1 px lit edge over them reads as frosted glass. Each bloom and the grade is its own
+  // The light is painted in a 135x240 canvas scaled up to the frame (soft light needs no resolution: the upscale is the blur), with the grade on
+  // it: four bloom layers and a grade layer at full size cost ~160 ms a frame to composite in the headless capture, the canvas almost nothing.
+  var THEMES = {
+    glass: { name: 'Glass and light',
+      d: { warm: '#ff8a7a', cool: '#8fe6ff' },
+      c: { ink: '#070816', paper: '#f7f8ff', dim: '#9ea4c9', acc: '#8fe6ff', red: '#ff7aa8', ctl: '#272b55', raise: '#1e2148', skel: '#1b1d40', pg: '#0c0d26',
+        card: '#161939', on: '#0b0c1d' },
+      // glass: the pane's frost; 15 Nov 2026 (owner, 14 Nov: the live demo "looks faded grey"): less white (.17 -> .1 at the top, .03 in the middle),
+      // so the coloured light shows through the pane instead of a grey wash
+      v: { glass: 'linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 46%,rgba(255,255,255,.06))',
+        // frost: the opaque pane for glass that sits over other content (a code pane over the phone): what frosted glass shows, an averaged colour
+        frost: 'linear-gradient(155deg,#2c2c66,#17183c 46%,#1f2050)',
+        edge: 'inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.5)', lift: '0 18px 28px rgba(18,8,60,.55)',
+        glow: 'rgba(143,230,255,.6)', soft: 'rgba(143,230,255,.16)', ring: 'rgba(143,230,255,.55)',
+        f: "'Sora',system-ui,sans-serif", m: "'DM Mono',ui-monospace,monospace", hw: '680', ht: '-.04em' },
+      // [rgb, alpha, size, x, y, fx, fy, phase] in a 940x1280 field behind the frame (violet, rose, cyan, amber: light, never fills)
+      blooms: [['122,92,255', .62, 640, 180, 220, .31, .23, 0], ['255,111,207', .42, 580, 460, 640, .27, .35, 1.7], ['63,216,255', .4, 540, 120, 860, .37, .21, 3.1],
+        ['255,180,92', .3, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(90,60,200,.2)'], [.4, 'rgba(7,8,22,0)'], [1, 'rgba(0,150,170,.14)']] },
+    // dark (E18), 13 Nov 2026 (owner: "a little vibrancy in the colour grading, it feels slightly dull"): stronger mint and coral, cards a touch
+    // lighter with a soft top highlight, a faint mint / violet / coral glow behind the subject; KM.JEWELS = the avatar and chip tints
+    dark: { name: 'Ink and mint',
+      d: { warm: '#ff6a5c', cool: '#5ff2b0' },
+      c: { ink: '#101116', paper: '#f4f1ea', dim: '#9a978f', acc: '#5ff2b0', red: '#ff6a5c', ctl: '#3c3e4a', raise: '#363845', skel: '#30323d', pg: '#171820',
+        card: '#262833', on: '#0c0d12' },
+      v: { glass: 'linear-gradient(160deg,#262a63,#191b42 55%,#2a1c4a)', frost: '#1d1e26', edge: 'inset 0 1px 0 rgba(255,255,255,.11)', lift: '0 24px 60px rgba(0,0,0,.45)', glow: 'rgba(95,242,176,.6)', soft: 'rgba(95,242,176,.16)',
+        ring: 'rgba(95,242,176,.55)', f: "'Sora',system-ui,sans-serif", m: "'DM Mono',ui-monospace,monospace", hw: '800', ht: '-.024em' },
+      blooms: [['95,242,176', .17, 460, 140, 200, .2, .17, 0], ['124,108,255', .19, 440, 520, 640, .23, .19, 2], ['255,106,92', .1, 380, 500, 860, .17, .21, 4]], grade: null }
+  };
+  // jewel tones for avatars and chips on the dark look (13 Nov 2026): rich, mid-dark, white text on each at 4.5:1 or more;
+  // 14 Nov 2026 (owner: "main elements colouring can be made a bit more vibrant"): more saturated at the same lightness (white text 4.5:1+)
+  var JEWELS = ['#127a55', '#5a3ee0', '#c02a58', '#2257d6', '#8a3fd0', '#0b7590', '#b8420f'];
+  // ---- palettes (owner, 8 Nov 2026: "introduce more colour combinations, video to video"; rules-web.md rule 12): the glass look keeps its
+  // type, panes and layout; a palette swaps only the light (blooms, grade), the accent pair and the tints that follow them. newweb.mjs rotates
+  // them reel to reel (the next after the last web reel's "palette" in captions.json) and writes the name into the config, so reach reads per
+  // palette; preflight's CONTRAST line measures captions and labels over the light on rendered frames (4.5:1 or it fails).
+  // KM.theme('glass', name) or window.WEB_PALETTE; 'aurora' is the original glass light.
+  var PALETTES = {
+    // aurora: the original light; its labels lifted for CONTRAST (the old --dim read 2.9:1 over the top bloom). A scene with no palette keeps the old tokens.
+    aurora: { d: { warm: '#ff8a7a', cool: '#8fe6ff' }, c: { dim: '#cdd1ee', red: '#ff8ab4' } },
+    ember: { d: { warm: '#ff7a6b', cool: '#6fd8c8' }, c: { ink: '#0d0710', dim: '#e6d2ce', acc: '#ffcf7a', red: '#ff8a7a', ctl: '#3a2630', raise: '#2c1c26', skel: '#28192a', pg: '#150b12', card: '#211520', on: '#140a0c' },
+      v: { frost: 'linear-gradient(155deg,#4a2a3a,#241521 46%,#33202c)', lift: '0 18px 28px rgba(50,10,20,.55)', glow: 'rgba(255,207,122,.6)', soft: 'rgba(255,207,122,.16)', ring: 'rgba(255,207,122,.55)' },
+      blooms: [['255,96,84', .5, 640, 180, 220, .31, .23, 0], ['255,170,60', .4, 580, 460, 640, .27, .35, 1.7], ['214,64,150', .42, 540, 120, 860, .37, .21, 3.1], ['130,60,210', .34, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(160,40,60,.2)'], [.4, 'rgba(13,7,16,0)'], [1, 'rgba(170,90,20,.14)']] },
+    lagoon: { d: { warm: '#ff8a6b', cool: '#8ff7dc' }, c: { ink: '#04101a', dim: '#c4dde2', acc: '#8ff7dc', red: '#ffc27a', ctl: '#1d3a4a', raise: '#16303e', skel: '#142b38', pg: '#081a24', card: '#0f2633', on: '#04121a' },
+      v: { frost: 'linear-gradient(155deg,#1d4a5e,#0f2a38 46%,#173c4c)', lift: '0 18px 28px rgba(0,30,50,.55)', glow: 'rgba(143,247,220,.6)', soft: 'rgba(143,247,220,.16)', ring: 'rgba(143,247,220,.55)' },
+      blooms: [['30,200,180', .38, 640, 180, 220, .31, .23, 0], ['50,120,255', .44, 580, 460, 640, .27, .35, 1.7], ['120,240,160', .32, 540, 120, 860, .37, .21, 3.1], ['20,150,210', .4, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(0,120,140,.2)'], [.4, 'rgba(4,16,26,0)'], [1, 'rgba(30,60,180,.14)']] },
+    orchid: { d: { warm: '#ff8a7a', cool: '#a8b8ff' }, c: { ink: '#0e0718', dim: '#ddd2ea', acc: '#ffb8e4', red: '#c6a8ff', ctl: '#352650', raise: '#2a1d42', skel: '#261a3c', pg: '#140b22', card: '#1f1534', on: '#120818' },
+      v: { frost: 'linear-gradient(155deg,#432a66,#22153a 46%,#30204e)', lift: '0 18px 28px rgba(40,8,60,.55)', glow: 'rgba(255,184,228,.6)', soft: 'rgba(255,184,228,.16)', ring: 'rgba(255,184,228,.55)' },
+      blooms: [['200,80,255', .52, 640, 180, 220, .31, .23, 0], ['255,80,170', .44, 580, 460, 640, .27, .35, 1.7], ['110,100,255', .44, 540, 120, 860, .37, .21, 3.1], ['255,150,200', .26, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(120,40,200,.2)'], [.4, 'rgba(14,7,24,0)'], [1, 'rgba(200,40,140,.14)']] },
+    glacier: { d: { warm: '#ff8a7a', cool: '#a6d8ff' }, c: { ink: '#060b18', dim: '#cdd8ea', acc: '#a6d8ff', red: '#ff9cb4', ctl: '#24314f', raise: '#1c2742', skel: '#18223a', pg: '#0a1222', card: '#141d34', on: '#081020' },
+      v: { frost: 'linear-gradient(155deg,#2a3d66,#141f3a 46%,#1e2c50)', lift: '0 18px 28px rgba(0,15,50,.55)', glow: 'rgba(166,216,255,.6)', soft: 'rgba(166,216,255,.16)', ring: 'rgba(166,216,255,.55)' },
+      blooms: [['80,150,255', .5, 640, 180, 220, .31, .23, 0], ['150,200,255', .34, 580, 460, 640, .27, .35, 1.7], ['70,80,240', .46, 540, 120, 860, .37, .21, 3.1], ['190,150,255', .3, 480, 520, 260, .22, .29, 4.4]],
+      grade: [[0, 'rgba(40,80,200,.2)'], [.4, 'rgba(6,11,24,0)'], [1, 'rgba(60,140,200,.14)']] }
+  };
+  // ---- vivid demo (owner, 14 Nov 2026: "the actual frame where everything is flowing with animation to show the difference looks faded grey;
+  // it can be made more radiant and vibrant"): the demo's surfaces (--pg, --card, --raise, --ctl, --skel and a hex --glass / --frost) are lifted
+  // to at least VIVID.s saturation in HSL at the same hue (a grey #262833 becomes a deep indigo), cards a touch lighter (VIVID.l) for contrast
+  // with the ink; --tint and --tile are hued washes (accent and second accent) for the rows and panels a scene used to paint with white at
+  // 5-12% (white over dark reads grey); --hi1..--hi4 are full-saturation thumbnail gradients (KM.VIVID.hi). VIVID.light scales the blooms: kept at 1, since 1.22 added nothing inside
+  // the demo box and took the hook's CONTRAST from 4.1 to 3.4:1; the thinner frost on --glass lets the light through the panes instead.
+  // Cheap: token values only, no filter (rules-web.md rule 12). Output QA DEMO measures the result on the final MP4.
+  var VIVID = { s: .55, l: 1.3, light: 1, keys: ['pg', 'card', 'raise', 'ctl', 'skel'], lift: ['card', 'raise', 'ctl'],
+    hi: ['linear-gradient(150deg,#8a6bff,#4b2fe0)', 'linear-gradient(150deg,#ff5fae,#b0279b)', 'linear-gradient(150deg,#2fd2ff,#2466f0)', 'linear-gradient(150deg,#ffbf4a,#ff5a5f)'] };
+  function hsl(hex){ var n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m, h = 0, s = 0;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; } return [h * 60, s, l]; }
+  function hex(h, s, l){ var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60) % 6,
+    v = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][k];
+    return '#' + v.map(function(q){ return ('0' + Math.round(Math.min(1, Math.max(0, q + m)) * 255).toString(16)).slice(-2); }).join(''); }
+  function vivid(col, lift){ if (!/^#[0-9a-f]{6}$/i.test(col)) return col; var q = hsl(col); return hex(q[0], Math.max(q[1], VIVID.s), Math.min(.6, q[2] * (lift ? VIVID.l : 1))); }
+  function rgbOf(col){ var n = parseInt(col.slice(1), 16); return (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
+  function vividTokens(th){ var o = { name: th.name, c: {}, v: {}, blooms: th.blooms, grade: th.grade }, k;
+    for (k in th.c) o.c[k] = VIVID.keys.indexOf(k) < 0 ? th.c[k] : vivid(th.c[k], VIVID.lift.indexOf(k) >= 0);
+    for (k in th.v) o.v[k] = k === 'glass' || k === 'frost' ? vivid(th.v[k]) : th.v[k];
+    var a = rgbOf(o.c.acc), r = rgbOf(o.c.red);
+    o.v.tint = 'rgba(' + a + ',.1)'; o.v.tile = 'linear-gradient(180deg,rgba(' + a + ',.16),rgba(' + r + ',.08))';
+    VIVID.hi.forEach(function(g, i){ o.v['hi' + (i + 1)] = g; }); return o; }
+  function withPalette(th, pal, src){ var p = src || PALETTES[pal], o = { name: th.name, c: {}, v: {}, blooms: p.blooms || th.blooms, grade: p.grade || th.grade }, k;
+    for (k in th.c) o.c[k] = (p.c && p.c[k]) || th.c[k]; for (k in th.v) o.v[k] = (p.v && p.v[k]) || th.v[k]; return o; }
+  // ---- colour worlds for the dark look (owner, 15 Nov 2026: the main frame "seem[s] to show similar colour grading so doesn't look different
+  // from other videos"; rules-web.md rule 17): every web reel gives its demo pane and its background light their own hue family and accent,
+  // so two reels side by side in the grid never look alike; the type, layout, BEFORE red / AFTER green signals and the brand frame stay.
+  // KM.theme('dark', name); the vivid pass then lifts the surfaces at the world's hue. Output QA HUE fails a demo whose main hue sits within
+  // 40 degrees of any of the last 3 web reels (scripts/qa/demo-hues.json). Pick the next with node scripts/explainer/palette.mjs --world.
+  // A new world passes CONTRAST and HUE on a scene before it is used.
+  var WORLDS = {
+    // saffron: warm amber surfaces, a gold accent, tangerine and plum light (measured main hue ~35 deg)
+    saffron: { d: { warm: '#ff6b5a', cool: '#5fd8c8' }, c: { ink: '#140b06', dim: '#d9c9b4', acc: '#ffc247', red: '#ff5f6d', ctl: '#4e2e12', raise: '#44280e', skel: '#38210c', pg: '#1e1108', card: '#3e240e', on: '#1d1102' },
+      v: { glass: 'linear-gradient(160deg,#723e12,#42220c 55%,#521a2e)', frost: '#2a180a', glow: 'rgba(255,194,71,.6)', soft: 'rgba(255,194,71,.16)', ring: 'rgba(255,194,71,.55)' },
+      blooms: [['255,150,40', .4, 540, 140, 220, .2, .17, 0], ['255,90,50', .26, 480, 520, 660, .23, .19, 2], ['190,50,120', .28, 440, 480, 900, .17, .21, 4]] },
+    // berry: magenta-rose surfaces, a pink accent, raspberry and violet light (measured main hue ~325 deg)
+    berry: { d: { warm: '#ff7a4a', cool: '#7fd8ff' }, c: { ink: '#13060f', dim: '#e0c8d8', acc: '#ff8fd0', red: '#ff7a4a', ctl: '#4a1a3c', raise: '#3e1632', skel: '#36132c', pg: '#1d0a17', card: '#3a1230', on: '#22041a' },
+      v: { glass: 'linear-gradient(160deg,#6a1650,#3c0c30 55%,#2c1250)', frost: '#26101f', glow: 'rgba(255,143,208,.6)', soft: 'rgba(255,143,208,.16)', ring: 'rgba(255,143,208,.55)' },
+      blooms: [['255,60,170', .38, 540, 140, 220, .2, .17, 0], ['150,60,255', .3, 480, 520, 660, .23, .19, 2], ['255,90,120', .26, 440, 480, 900, .17, .21, 4]] },
+    // jade: emerald surfaces, a mint accent, emerald, teal and leaf light (18 Nov 2026: saffron's ~35 deg sits within 40 of the form reel's 25;
+    // jade's ~155 deg is clear of the last three web reels, 25 / 225 / 325)
+    jade: { d: { warm: '#ff7a6b', cool: '#62f0bf' }, c: { ink: '#04120d', dim: '#c2ded1', acc: '#62f0bf', red: '#ff7a6b', ctl: '#11402f', raise: '#0f3828', skel: '#0c3022', pg: '#071a13', card: '#0f3626', on: '#03140d' },
+      v: { glass: 'linear-gradient(160deg,#0f5a40,#093626 55%,#0b3a44)', frost: '#0a2219', glow: 'rgba(98,240,191,.6)', soft: 'rgba(98,240,191,.16)', ring: 'rgba(98,240,191,.55)' },
+      blooms: [['40,220,150', .38, 540, 140, 220, .2, .17, 0], ['30,170,190', .3, 480, 520, 660, .23, .19, 2], ['120,230,120', .22, 440, 480, 900, .17, .21, 4]] }
+  };
+  // demo tokens (owner, 20 Nov 2026: "the colour combination doesn't give a feeling that any thought was put into it"; rules-web.md rule 18).
+  // Every demo's colours come from here, never hard-coded: ONE base hue in 3 tonal steps for content (--d1 mid, --d2 lighter, --d3 darker: tiles,
+  // cards, dots, rows), ONE accent (--dacc) for the subject, and the fixed pair (--dwarm = broken / before, --dcool = fixed / after). The steps
+  // follow the surface hue (c.card) at low saturation; a palette or world may list d: { warm, cool }, otherwise warm = c.red and cool = c.acc.
+  // KM.demo() reads them in JS, KM.demoFill(i) is the i-th content step as a CSS value (rows and tiles rotate through the 3 steps).
+  var DEMO = null;
+  function demoTokens(th, src){ var d = (src && src.d) || {}, q = hsl(th.c.card);
+    return { s: [hex(q[0], .42, .22), hex(q[0], .42, .29), hex(q[0], .4, .16)], acc: th.c.acc, warm: d.warm || th.c.red, cool: d.cool || th.c.acc }; }
+  function demo(){ return DEMO; }
+  function demoFill(i){ return 'var(--d' + (1 + ((i % 3) + 3) % 3) + ')'; }
+  var LT = {};
+  function theme(name, pal){ var th = THEMES[name] || THEMES.glass, R = document.documentElement, k;
+    pal = pal || window.WEB_PALETTE; if (th === THEMES.glass && PALETTES[pal]) { th = withPalette(th, pal); R.dataset.palette = pal; }
+    if (th === THEMES.dark && WORLDS[pal]) { var w = WORLDS[pal]; th = withPalette(th, pal, w); th.grade = w.grade || null; R.dataset.palette = pal; }
+    var dsrc = (th === THEMES.dark && WORLDS[pal]) ? WORLDS[pal] : (th === THEMES.glass && PALETTES[pal]) ? PALETTES[pal] : th;
+    th = vividTokens(th); DEMO = demoTokens(th, dsrc);
+    R.style.setProperty('--d1', DEMO.s[0]); R.style.setProperty('--d2', DEMO.s[1]); R.style.setProperty('--d3', DEMO.s[2]);
+    R.style.setProperty('--dacc', DEMO.acc); R.style.setProperty('--dwarm', DEMO.warm); R.style.setProperty('--dcool', DEMO.cool);
+    for (k in th.c) R.style.setProperty('--' + k, th.c[k]); for (k in th.v) R.style.setProperty('--' + k, th.v[k]);
+    R.style.background = document.body.style.background = th.c.ink; R.dataset.theme = name in THEMES ? name : 'glass';
+    // the light and the grade in one tiny canvas (135x240, a quarter of the frame) scaled up to the frame: the upscale is the blur, for free
+    var L = document.createElement('canvas'); L.id = 'km-lights'; L.className = 'a'; L.width = 135; L.height = 240; L.setAttribute('data-fit', 'free'); L.setAttribute('aria-hidden', 'true');
+    L.style.cssText = 'position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none';
+    document.body.insertBefore(L, document.body.firstChild); LT = { cx: L.getContext('2d'), th: th };
+    var T = {}; for (k in th.c) T[k] = th.c[k]; T.name = th.name; T.palette = R.dataset.palette || null; return T; }
+  // the blooms drift on slow Lissajous paths (a pure function of t), breathe a little, and follow the camera at a shallow depth
+  // (x .05: the camera crosses 560 px a part in the details format; y .2; zoom .25), so the light is never still; the grade is painted over them
+  // still (owner, 15 Nov 2026: web reels "too wiggly"): KM.lights(t, c, true) holds the light where it is at t 0 and ignores the camera,
+  // so only the broken element moves (Output QA CALM)
+  function lights(t, c, still){ if (!LT.cx) return; if (still) { t = 0; c = null; } c = c || { x: 270, y: 480, z: 1 }; var g = LT.cx, th = LT.th, q = .25, zs = 1 + (c.z - 1) * .25;
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = th.c.ink; g.fillRect(0, 0, 135, 240); g.globalCompositeOperation = 'lighter';
+    th.blooms.forEach(function(b, i){ var r = b[2] / 2 * zs * (1 + .08 * Math.sin(t * .5 + i)), a = Math.min(.85, b[1] * VIVID.light) * (.82 + .18 * Math.sin(t * .7 + i * 2.1));
+      var x = (b[3] - 200 + Math.sin(t * b[5] + b[7]) * 90 - (c.x - 270) * .05 - 270) * zs + 270, y = (b[4] - 160 + Math.sin(t * b[6] + b[7] * 1.3) * 110 - (c.y - 480) * .2 - 480) * zs + 480;
+      var gr = g.createRadialGradient(x * q, y * q, 0, x * q, y * q, r * q); gr.addColorStop(0, 'rgba(' + b[0] + ',' + a.toFixed(3) + ')'); gr.addColorStop(.5, 'rgba(' + b[0] + ',' + (a * .5).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + b[0] + ',0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 135, 240); });
+    if (th.grade) { g.globalCompositeOperation = 'source-over'; var gd = g.createLinearGradient(0, 0, 0, 240);
+      th.grade.forEach(function(s){ gd.addColorStop(s[0], s[1]); }); g.fillStyle = gd; g.fillRect(0, 0, 135, 240); } }
+  // the world ends at y (viewport px) by k (0: the full frame, 1: cut at y): an overflow cut (cheap, and the BAND check reads it) under a soft
+  // feather (fe: a gradient from transparent to the ink, 28 px tall, ending at the cut) that fades the panes and the light into the band
+  function cutBelow(vp, fe, y, k){ var e = mix(960, y, k); vp.style.height = e.toFixed(1) + 'px';
+    if (fe) { fe.style.cssText = 'position:absolute;left:0;top:' + (e - 28).toFixed(1) + 'px;width:540px;height:28px;pointer-events:none;background:linear-gradient(transparent,var(--ink));opacity:' + k.toFixed(3); } }
+  // a pane at its own depth: it slides against the camera's moves (d > 0: nearer than the world, so it moves more), measured from (cx, cy),
+  // the camera's centre when the pane is framed; extra = a transform to add (a float)
+  var ZONES = { top: [125, 300], hero: [300, 672], band: [680, 784] };
+  function worldY(c, y){ return c.y + (y - 480) / c.z; }
+  function depth(el, c, cx, cy, d, extra){ el.style.transform = 'translate(' + (-(c.x - cx) * d).toFixed(2) + 'px,' + (-(c.y - cy) * d).toFixed(2) + 'px)' + (extra || ''); }
+  function float(t, seed, amp){ return (amp == null ? 3 : amp) * Math.sin(t * (4.4 + seed % 1.2) / 1.2 + seed * 2.3); }
+  function publish(extra){ extra = extra || {}; window.TRANSITIONS = TR.slice().sort(function(a, b){ return a[0] - b[0]; });
+    window.CUES = { dur: DUR, cues: Q.slice().sort(function(a, b){ return a.t - b.t; }), mix: extra.mix || { duck: 8 }, bed: extra.bed || { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }; }
+  return { cl: cl, P: P, mix: mix, win: win, ease: ease, reset: reset, cue: cue, declare: declare, rig: rig, transition: transition, shared: shared, pushThrough: pushThrough, morph: morph, wipe: wipe, mixCol: mixCol,
+    rise: rise, type: type, typed: typed, sweep: sweep, leader: leader, parallax: parallax, stagger: stagger, squeeze: squeeze, ripple: ripple, tap: tap, touch: touch, voice: voice, subs: subs, publish: publish,
+    curve: curve, linearCss: linearCss, timeScale: timeScale, curveGraph: curveGraph, slowmoBadge: slowmoBadge, specChip: specChip, partProgress: partProgress,
+    THEMES: THEMES, PALETTES: PALETTES, WORLDS: WORLDS, JEWELS: JEWELS, VIVID: VIVID, vivid: vivid, demo: demo, demoFill: demoFill, theme: theme, lights: lights, cutBelow: cutBelow, depth: depth, float: float, ZONES: ZONES, worldY: worldY };
+})();
+/*kitmotion:end*/
+// ---- Turns Out design-tutorial layer (scripts/channel3/design/core.js, 21 Nov 2026), on the web motion kit (KM) ----
+//   DT.dial(t, steps)              the brand dial: steps [{t, n (0 = intro), label}] -> the ring fills fix by fix, "FIX n OF N"
+//   DT.title(t, list)              the step title in the top zone: list [{t, html}] (each rises in, the old one leaves)
+//   DT.cursor(t, keys)             a design-tool cursor: keys [[t, x, y, press 0/1], ...] (smooth between keys); returns {x, y, p}
+//   DT.line(id, x1, y1, x2, y2, k, col, w, dash)   a line that draws from its start (k 0..1); DT.box(id, b, k, col, dash) a drawn rectangle
+//   DT.sel(id, b, k)               a selection box with corner handles (the design app's own mark)
+//   DT.measure(id, x, y1, y2, k, label, side)      a vertical bracket with a live label; DT.hmeasure(id, x1, x2, y, k, label)
+//   DT.chip(id, html, x, y, k, cls) a property chip that pops in (k 0..1, 1..0 to leave)
+//   DT.spring(t, t0, d) -> 0..1 with a small overshoot (KM.ease.settle); DT.go(t, t0, d) -> 0..1 eased in-out; DT.roll(a, b, k) -> rounded number
+var DT = (function(){
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, NS = 'http://www.w3.org/2000/svg', OV = null, MADE = {};
+  function svg(id, tag){ OV = OV || $('ov'); if (MADE[id]) return MADE[id]; var e = document.createElementNS(NS, tag); e.setAttribute('id', 'dt-' + id); OV.appendChild(e); MADE[id] = e; return e; }
+  function spring(t, t0, d){ return E.settle(P(t, t0, t0 + (d || .7)), 1.3); }
+  function go(t, t0, d){ return E.inOut3(P(t, t0, t0 + (d || .5))); }
+  function roll(a, b, k){ return Math.round(mix(a, b, cl(k))); }
+  function decor(t){ var r = $('ringarc'); if (r) r.setAttribute('transform', 'rotate(' + (t * 9).toFixed(2) + ')'); var sp = $('spot'); if (sp) sp.style.opacity = (.85 + .15 * Math.sin(t * 1.3)).toFixed(3); }
+  function tint(a, b){ var R = document.documentElement.style; R.setProperty('--tint', a); R.setProperty('--tint2', b || a); }
+  function dial(t, steps){ decor(t); var f1 = steps.filter(function(s){ return s.n; })[0]; $('dial').style.opacity = f1 ? P(t, f1.t - .4, f1.t).toFixed(3) : 1; /* the dial waits for the first step (frame 0 says one thing) */ var cur = steps[0], N = steps.filter(function(s){ return s.n; }).length; steps.forEach(function(s){ if (t >= s.t) cur = s; });
+    var i = steps.indexOf(cur), nx = steps[i + 1], f = nx ? cl((t - cur.t) / Math.max(.1, nx.t - cur.t)) : 1, done = steps.slice(0, i).filter(function(s){ return s.n; }).length;
+    var frac = cur.n ? (done + E.out3(P(t, cur.t, cur.t + .6))) / N : (cur.end ? 1 : done / N);
+    var a = -Math.PI / 2 + Math.max(.0001, frac) * Math.PI * 2 * .999, R = 28, arc = document.querySelector('#dial .arc');
+    arc.setAttribute('d', 'M0 ' + -R + ' A' + R + ' ' + R + ' 0 ' + (frac > .5 ? 1 : 0) + ' 1 ' + (R * Math.cos(a)).toFixed(2) + ' ' + (R * Math.sin(a)).toFixed(2)); arc.style.opacity = frac > .001 ? 1 : 0;
+    document.querySelector('#dial .n').textContent = cur.n ? cur.n : (cur.sym || '');
+    var lb = document.querySelector('#dial .lb'), tx = cur.n ? (cur.word || 'FIX') + ' ' + cur.n + ' OF ' + N : (cur.label || ''); if (lb.textContent !== tx) lb.textContent = tx;
+    var pop = E.back(P(t, cur.t, cur.t + .45), 2); document.querySelector('#dial svg').style.transform = 'scale(' + (i === 0 ? 1 : .8 + .2 * pop).toFixed(3) + ') rotate(' + ((1 - (i === 0 ? 1 : E.out3(P(t, cur.t, cur.t + .5)))) * -60).toFixed(1) + 'deg)'; }
+  function title(t, list){ var el = $('ttl'), cur = null, nx = null; list.forEach(function(s, i){ if (t >= s.t) { cur = s; nx = list[i + 1] || null; } });
+    if (!cur) { el.style.opacity = 0; return; } if (el.dataset.h !== cur.html) { el.innerHTML = cur.html; el.dataset.h = cur.html; }
+    var k = E.out3(P(t, cur.t, cur.t + .4)), o = nx ? 1 - P(t, nx.t - .18, nx.t) : (cur.until ? 1 - P(t, cur.until - .2, cur.until) : 1);
+    el.style.opacity = (k * o).toFixed(3); el.style.transform = 'translateY(' + ((1 - k) * 18).toFixed(2) + 'px)'; el.style.filter = 'blur(' + ((1 - k) * 4).toFixed(2) + 'px)'; }
+  function cursor(t, keys){ var c = $('cur'); if (!keys.length || t < keys[0][0] - .3) { c.style.opacity = 0; return null; }
+    var a = keys[0], b = keys[0]; for (var i = 0; i < keys.length; i++) { if (keys[i][0] <= t) { a = keys[i]; b = keys[i + 1] || keys[i]; } }
+    var k = b === a ? 1 : E.inOut3(P(t, a[0], b[0])), x = mix(a[1], b[1], k), y = mix(a[2], b[2], k), p = b === a ? a[3] : (k < .5 ? a[3] : b[3]);
+    var last = keys[keys.length - 1], o = P(t, keys[0][0] - .3, keys[0][0]) * (1 - P(t, last[0] + .4, last[0] + .7));
+    c.style.opacity = o.toFixed(3); c.style.transform = 'translate(' + (x - 4).toFixed(2) + 'px,' + (y - 2).toFixed(2) + 'px) scale(' + (p ? .86 : 1) + ')'; return { x: x, y: y, p: p }; }
+  function line(id, x1, y1, x2, y2, k, col, w, dash){ var e = svg(id, 'line'); k = cl(k); e.setAttribute('x1', x1); e.setAttribute('y1', y1); e.setAttribute('x2', mix(x1, x2, E.out3(k))); e.setAttribute('y2', mix(y1, y2, E.out3(k)));
+    e.setAttribute('stroke', col || '#ffb35a'); e.setAttribute('stroke-width', w || 2); e.setAttribute('stroke-linecap', 'round'); if (dash) e.setAttribute('stroke-dasharray', dash); e.style.opacity = k > .001 ? 1 : 0; return e; }
+  function box(id, b, k, col, dash, fill){ var e = svg(id, 'rect'); e.setAttribute('x', b.x); e.setAttribute('y', b.y); e.setAttribute('width', Math.max(0, b.w)); e.setAttribute('height', Math.max(0, b.h)); e.setAttribute('rx', b.r || 0);
+    e.setAttribute('fill', fill || 'none'); e.setAttribute('stroke', col || '#ffb35a'); e.setAttribute('stroke-width', 2); if (dash) e.setAttribute('stroke-dasharray', dash); e.setAttribute('pathLength', 1);
+    if (!dash) { e.style.strokeDasharray = '1 1'; e.style.strokeDashoffset = (1 - E.out3(cl(k))).toFixed(4); } e.style.opacity = k > .001 ? (dash ? cl(k) : 1) : 0; return e; }
+  function sel(id, b, k){ box(id + '-r', b, k, '#7aa2ff'); var hs = [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]];
+    hs.forEach(function(h, i){ var e = svg(id + '-h' + i, 'rect'), s = 9 * E.back(cl((k - .4) / .6), 2); e.setAttribute('x', h[0] - s / 2); e.setAttribute('y', h[1] - s / 2); e.setAttribute('width', Math.max(0, s)); e.setAttribute('height', Math.max(0, s)); e.setAttribute('fill', '#fff'); e.setAttribute('stroke', '#7aa2ff'); e.setAttribute('stroke-width', 2); e.style.opacity = k > .4 ? 1 : 0; }); }
+  // measurement labels sit in small dark pills (premium pass, 21 Nov 2026)
+  function label(id, x, y, txt, k, col, anchor){ var bg = svg(id + '-bg', 'rect'), e = svg(id, 'text'); if (bg.nextSibling !== e) OV.insertBefore(bg, e); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('fill', col || '#ffb35a'); e.setAttribute('font-family', 'Space Grotesk'); e.setAttribute('font-weight', 700); e.setAttribute('font-size', 19);
+    e.setAttribute('text-anchor', anchor || 'start'); e.textContent = txt; e.style.opacity = cl(k).toFixed(3);
+    var w = txt.length * 11 + 18, x0 = (anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w + 7 : x - 7); bg.setAttribute('x', x0); bg.setAttribute('y', y - 19); bg.setAttribute('width', w); bg.setAttribute('height', 28); bg.setAttribute('rx', 14);
+    bg.setAttribute('fill', 'rgba(14,17,28,.88)'); bg.setAttribute('stroke', 'rgba(255,179,90,.45)'); bg.setAttribute('stroke-width', 1); bg.style.opacity = cl(k).toFixed(3); return e; }
+  function measure(id, x, y1, y2, k, txt, side){ var s = side || 1, kk = E.out3(cl(k)), ym = (y1 + y2) / 2, h = (y2 - y1) / 2 * kk;
+    line(id + 'm', x, ym, x, ym - h, k > .01 ? 1 : 0, '#ffb35a', 2); line(id + 'n', x, ym, x, ym + h, k > .01 ? 1 : 0, '#ffb35a', 2);
+    line(id + 't', x - 6, ym - h, x + 6, ym - h, k > .01 ? 1 : 0, '#ffb35a', 2); line(id + 'b', x - 6, ym + h, x + 6, ym + h, k > .01 ? 1 : 0, '#ffb35a', 2);
+    label(id + 'l', x + 12 * s, ym + 5, txt, P(k, .5, 1), '#ffb35a', s > 0 ? 'start' : 'end'); }
+  function hmeasure(id, x1, x2, y, k, txt){ var kk = E.out3(cl(k)), xm = (x1 + x2) / 2, w = (x2 - x1) / 2 * kk;
+    line(id + 'm', xm, y, xm - w, y, k > .01 ? 1 : 0, '#ffb35a', 2); line(id + 'n', xm, y, xm + w, y, k > .01 ? 1 : 0, '#ffb35a', 2);
+    line(id + 'l', xm - w, y - 6, xm - w, y + 6, k > .01 ? 1 : 0, '#ffb35a', 2); line(id + 'r', xm + w, y - 6, xm + w, y + 6, k > .01 ? 1 : 0, '#ffb35a', 2);
+    if (txt) label(id + 't', xm, y - 10, txt, P(k, .5, 1), '#ffb35a', 'middle'); }   // an empty text draws no label pill (29 Nov: the chip already names it)
+  var CH = {};
+  function chip(id, html, x, y, k, cls){ var e = CH[id]; if (!e) { e = document.createElement('div'); e.className = 'chip' + (cls ? ' ' + cls : ''); $('world').appendChild(e); CH[id] = e; }
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; } k = cl(k); var s = E.back(k, 2.2);
+    if (y >= 380 && y <= 420) y = 374;   // round 6: chips sit just above the design, never on its first line
+    x = Math.max(36, Math.min(x, 464 - e.offsetWidth));   // and inside the safe zone whatever their width
+    e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.opacity = k.toFixed(3); e.style.transform = 'translateY(' + ((1 - k) * 10).toFixed(2) + 'px) scale(' + (.7 + .3 * s).toFixed(3) + ')'; return e; }
+  // a sound for a chip / a guide / a snap / a measure, all from the kit's cue list (so every element that lands is heard)
+  function snd(t, kind, x, g, p){ KM.cue({ t: t, k: kind, g: g || .16, p: p || 0, x: x || 270 }); }
+  return { tint: tint, decor: decor, $: $, svg: svg, spring: spring, go: go, roll: roll, dial: dial, title: title, cursor: cursor, line: line, box: box, sel: sel, label: label, measure: measure, hmeasure: hmeasure, chip: chip, snd: snd };
+})();
+// the Turns Out colour world on the kit's dark theme: ink, amber light, a cool fill (so every reel shares the brand look)
+KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red: '#ff6b6b', ctl: '#1f2538', raise: '#1a1f30', skel: '#151a28', pg: '#0b0d16', card: '#141827', on: '#0b0d16' },
+  v: { glass: 'linear-gradient(160deg,#1a2036,#0e1120 60%,#1a1630)', frost: '#10131f', glow: 'rgba(255,179,90,.5)', soft: 'rgba(255,179,90,.16)', ring: 'rgba(255,179,90,.5)' },
+  blooms: [['255,140,70', .30, 520, 160, 200, .18, .15, 0], ['90,110,255', .20, 480, 520, 640, .21, .17, 2], ['255,120,90', .16, 420, 460, 900, .15, .2, 4]] };
+// ---- final-cut layer (owner, 21 Nov 2026: "amazingly defined animation, motion, flow, switch other elements ... with range of sound elements") ----
+//   DT.KEY: the bed's chords (A minor family); DT.note(i) a pitch step from the scale so element sounds play in key
+//   DT.S.*: one sound per design action, the same in every reel (the channel's sound vocabulary):
+//     click(t, x) cursor press · drag(t, d, x, x2) a stereo move · snap(t, x, i) lands on a guide (pitched, rising with i) · land(t, x, i) an element arrives
+//     swap(t, d, x, n) letters flip into a new font (paper flicks) · roll(t, d, x, n) numbers count (accelerating ticks) · tint(t, x) a colour change (shimmer)
+//     stamp(t, x) a slam · rise(t, d) a swell into a fix · done(t, x) a fix lands (snap + blip chord + shimmer) · whoosh(t, x, r) · resolve(t) the payoff chord
+//   DT.burst(id, x, y, t, t0, col) a spark burst where a fix lands · DT.flipChars(el, t, t0, d, A, B) letter-by-letter font switch (A/B = {f, c, ls})
+//   DT.intro(board, t, d) the cold open: the design drops in, tilted, and settles; its children cascade in (opacity)
+//   DT.bed(extra) -> the publish block: a soft pad in the channel's key, lifting into the payoff, ducking under the voice
+(function(){
+  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
+  var SC = [0, 2, 3, 5, 7, 9, 10, 12, 14, 15];   // A natural minor steps from the bed's root
+  DT.note = function(i){ return SC[((i % SC.length) + SC.length) % SC.length]; };
+  var c = function(o){ KM.cue(o); };
+  // no drums (owner, 21 Nov 2026: "few sound elements are too much like drum sound ... chose better sound variations"): on the runner's sample pack
+  // blip / pop are soft toms, hit / boom a bass drum, tap / touch / tick a hi-hat pedal, so the tuned and ticking parts stay synthesized (synth: true)
+  // and the only recorded effects are the finger snap (snap, click), paper (rustle) and air (move, swish)
+  var pl = function(t, x, i, g){ c({ t: t, k: 'blip', g: g || .13, p: DT.note(i || 0), x: x, synth: true }); };
+  DT.S = {
+    click: function(t, x){ c({ t: t, k: 'click', g: .12, x: x }); },
+    drag: function(t, d, x, x2){ c({ t: t, k: 'move', d: d, g: .15, x: x, x2: x2 == null ? x : x2 }); },
+    snap: function(t, x, i){ c({ t: t, k: 'snap', g: .16, x: x }); pl(t + .02, x, (i || 0) + 2, .12); },
+    land: function(t, x, i){ pl(t, x, i || 0, .13); c({ t: t + .01, k: 'click', g: .05, x: x }); },
+    swap: function(t, d, x, n){ n = n || 8; for (var i = 0; i < n; i++) c({ t: t + d * i / n, k: 'rustle', d: .06, g: .05, p: i % 5, x: x }); pl(t + d, x, 4, .11); },
+    roll: function(t, d, x, n){ n = n || 10; for (var i = 0; i < n; i++) { var u = 1 - Math.pow(1 - i / n, 1.8); c({ t: t + d * u, k: 'tick', g: .06, p: i % 7, x: x, synth: true }); } },
+    tint: function(t, x){ c({ t: t, k: 'shimmer', g: .14, x: x, r: .4 }); },
+    stamp: function(t, x){ c({ t: t, k: 'snap', g: .24, x: x }); c({ t: t + .01, k: 'rustle', d: .12, g: .1, x: x }); pl(t + .03, x, 0, .1); pl(t + .03, x, 4, .08); },
+    rise: function(t, d){ c({ t: t, k: 'swell', d: d || .6, g: .12 }); },
+    done: function(t, x, i){ c({ t: t, k: 'snap', g: .14, x: x }); [0, 2, 4].forEach(function(s, j){ pl(t + .03 + j * .05, x, (i || 0) + s, .1); }); c({ t: t + .05, k: 'shimmer', g: .1, x: x, r: .5 }); },
+    whoosh: function(t, x, r){ c({ t: t, k: 'swish', d: .35, g: .15, x: x || 270, r: r == null ? .3 : r }); },
+    resolve: function(t){ c({ t: t - .5, k: 'swell', d: .5, g: .1 }); [0, 4, 7, 9, 11].forEach(function(s, j){ pl(t + j * .07, 200 + j * 40, s, .12); }); c({ t: t + .1, k: 'shimmer', g: .16, x: 270, r: .7 }); }
+  };
+  var BU = {};
+  DT.burst = function(id, x, y, t, t0, col){ var host = DT.$('world'), b = BU[id]; if (!b) { b = []; for (var i = 0; i < 12; i++) { var e = document.createElement('i'); e.style.cssText = 'position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px;border-radius:50%;pointer-events:none;z-index:29;opacity:0'; host.appendChild(e); b.push(e); } BU[id] = b; }
+    var p = P(t, t0, t0 + .7); b.forEach(function(e, i){ var a = i / 12 * Math.PI * 2 + (i % 2) * .2, r = (i % 3 ? 54 : 78) * E.out3(p); e.style.background = col || '#ffb35a';
+      e.style.transform = 'translate(' + (x + Math.cos(a) * r).toFixed(1) + 'px,' + (y + Math.sin(a) * r).toFixed(1) + 'px) scale(' + (1 - p * .6).toFixed(3) + ')'; e.style.opacity = (p > 0 && p < 1 ? 1 - p : 0).toFixed(3); }); };
+  DT.flipChars = function(el, t, t0, d, A, B){ if (!el._ch) { var tx = el._txt || el.textContent; el._txt = tx; el.textContent = ''; el._ch = [];
+      for (var i = 0; i < tx.length; i++) { var s = document.createElement('span'); s.textContent = tx[i]; s.style.display = 'inline-block'; s.style.whiteSpace = 'pre'; s.style.transformOrigin = '50% 60%'; el.appendChild(s); el._ch.push(s); } }
+    var n = el._ch.length; el._ch.forEach(function(s, i){ var a = t0 + d * .65 * i / Math.max(1, n - 1), k = P(t, a, a + d * .35), on = k >= .5, st = on ? B : A;   // every letter finishes by t0 + d (owner, 21 Nov: the last letters froze mid-flip, raised off the line)
+      s.style.font = st.f; s.style.color = st.c; s.style.letterSpacing = st.ls || 'normal';
+      s.style.transform = k > 0 && k < 1 ? 'rotateX(' + (on ? (1 - k) * 2 * 90 : k * 2 * 90).toFixed(1) + 'deg) translateY(' + (Math.sin(Math.PI * k) * -4).toFixed(2) + 'px)' : 'none'; });
+    return P(t, t0, t0 + d); };
+  DT.intro = function(board, t, d){ d = d || .55; var k = E.settle(P(t, 0, d), 1.1), o = E.out3(P(t, 0, d * .6));
+    board.style.transform = (board._tf || '') + ' perspective(1200px) rotateX(' + ((1 - k) * 18).toFixed(2) + 'deg) translateY(' + ((1 - k) * 60).toFixed(1) + 'px) scale(' + (.92 + .08 * k).toFixed(4) + ')';
+    board.style.opacity = o.toFixed(3); var ch = board.children; for (var i = 0; i < ch.length; i++) { var q = P(t, .12 + i * .05, .4 + i * .05); if (q < 1) { ch[i].style.opacity = q.toFixed(3); ch[i]._io = 1; } else if (ch[i]._io) { ch[i].style.opacity = ''; ch[i]._io = 0; } } };
+  DT.bed = function(lift){ return { bed: { bpm: 96, origin: 0, gain: .3, soft: true, lift: lift, chords: [[45, 57, 64, 69, 72], [41, 57, 60, 65, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] }, mix: { duck: 8, room: .5 } }; };
+})();
+
+// ---- round 6: the context stage, the hook, the dramatic score ----
+//   DT.ctx()                 marks the scene as staged (hides the dark stage; the dark band holds the brand)
+//   DT.mood(t, k)            the place: k 0 = problem (dim, grey, a little cold), 1 = lit (warm, full colour); #ctx .lit layers fade in with k
+//   DT.sweep(t, t0)          a light sweep across the design as a fix lands
+//   DT.hook(t, html, out)    frame 0: the claim slams in word by word over the problem (scale, blur, a small shake), leaves at out
+//   DT.score(lift, fix)      the bed: tense minor chords until fix (s), then bright major ones, lifting into the payoff
+//   DT.S.sting(t), DT.S.reveal(t) the opening sting (air + a tense plucked cluster) and the reveal (a riser ending on t, then a bright chord)
+(function(){
+  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
+  DT.ctx = function(){ document.body.classList.add('ctx'); };
+  DT.mood = function(t, k, subj){ var e = DT.$('ctx'); if (!e) return; k = cl(k);
+    (subj || []).forEach(function(b){ if (b) b.style.filter = 'grayscale(' + (.55 * (1 - k)).toFixed(3) + ') brightness(' + (.82 + .18 * k).toFixed(3) + ')'; });   // the design itself shares the mood
+    e.style.filter = 'grayscale(' + (.75 * (1 - k)).toFixed(3) + ') brightness(' + (.55 + .45 * k).toFixed(3) + ') contrast(' + (.9 + .1 * k).toFixed(3) + ') hue-rotate(' + (-12 * (1 - k)).toFixed(1) + 'deg)';
+    var L = e.querySelectorAll('.lit'); for (var i = 0; i < L.length; i++) L[i].style.opacity = k.toFixed(3); };
+  DT.sweep = function(t, list){ var e = DT.$('sweep'), on = null; list.forEach(function(t0){ if (t >= t0 && t < t0 + .7) on = t0; });
+    if (on == null) { e.style.opacity = 0; return; } var u = E.inOut3(P(t, on, on + .7)); e.style.opacity = Math.sin(Math.PI * u).toFixed(3); e.style.transform = 'translateX(' + (u * 900).toFixed(1) + 'px) skewX(-12deg)'; };
+  DT.hook = function(t, html, out){ var e = DT.$('hook'); if (!e._w) { e.innerHTML = html; e._w = [].slice.call(e.querySelectorAll('i')); }
+    var o = 1 - P(t, out - .25, out); e.style.opacity = o.toFixed(3); var sh = (1 - P(t, 0, .45)) * 3;
+    e.style.transform = 'translate(' + (Math.sin(t * 61) * sh).toFixed(2) + 'px,' + (Math.cos(t * 47) * sh - 30 * P(t, out - .25, out)).toFixed(2) + 'px)';
+    e._w.forEach(function(w, i){ var a = -.22 + i * .07, k = P(t, a, a + .22),   // the first word is fully there at frame 0 (owner, 21 Nov: frame 0 must already say it)
+      s = E.back(k, 2.4); w.style.opacity = cl(k * 2).toFixed(3); w.style.visibility = k > 0 ? 'visible' : 'hidden'; w.style.transformOrigin = '0 70%'; w.style.transform = 'scale(' + (1.5 - .5 * s).toFixed(3) + ')'; w.style.filter = 'blur(' + ((1 - k) * 8).toFixed(2) + 'px)'; }); };
+  DT.score = function(lift, fix){ var n = Math.ceil(fix / 2.5); var tense = [[45, 57, 60, 64], [41, 53, 60, 65], [44, 56, 59, 64], [45, 57, 60, 64]], bright = [[48, 60, 64, 67, 72], [43, 55, 62, 67, 71], [45, 57, 64, 69, 72], [41, 57, 60, 65, 69], [48, 60, 64, 67, 76]];
+    var ch = []; for (var i = 0; i < n; i++) ch.push(tense[i % tense.length]); for (i = 0; i < 6; i++) ch.push(bright[i % bright.length]);
+    return { bed: { bpm: 96, origin: 0, soft: true, lift: lift, chords: ch }, mix: { duck: 7, room: .6 } }; };
+  var c = function(o){ KM.cue(o); }, pl = function(t, x, n, g){ c({ t: t, k: 'blip', g: g || .12, p: n, x: x, synth: true }); };
+  DT.S.sting = function(t){ c({ t: t, k: 'swish', d: .4, g: .2, x: 270, r: .6 }); c({ t: t + .05, k: 'snap', g: .22, x: 270 }); [0, 1, 6, 7].forEach(function(n, j){ pl(t + .05 + j * .015, 200 + j * 50, n - 5, .13); }); c({ t: t + .1, k: 'shimmer', g: .08, x: 270, r: .7 }); };
+  DT.S.reveal = function(t){ c({ t: t, k: 'riser', d: .9, g: .14 }); c({ t: t, k: 'snap', g: .2, x: 270 }); [0, 4, 7, 12].forEach(function(n, j){ pl(t + .02 + j * .03, 180 + j * 60, n, .13); }); c({ t: t + .05, k: 'shimmer', g: .16, x: 270, r: .6 }); };
+})();
+
+// ---- premium program, 24 Nov 2026: the before/after proof and the fix seen close ----
+// Why: on resume and card-margins the fixed design is the only thing on the last frame; a viewer who joins late or sends the frame on
+// cannot see what changed, and each fix is a small change on a small page. So:
+//   DT.keep(board)             call once when the design is in its "before" state (after fonts, e.g. after a first seek): keeps a still copy
+//   DT.proof(t, t0, o)         the payoff: at t0 the kept "before" flashes back over the design for o.flash (0.5 s) under a red BEFORE tag,
+//                              then shrinks to a tilted thumbnail at the design's lower corner (o.x, o.y, o.s; its tag beside it, inside the safe zone) and stays, while
+//                              the design itself is tagged AFTER: the last frame shows both. Returns 0..1 (the thumbnail's way down).
+//   DT.S.flip(t)               its sound: paper back, paper forward, a bright snap
+//   DT.close(CAM, t0, z, top)  a fix seen close: the camera goes in (z, default 1.1) before the fix lands and comes back after
+(function(){
+  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, WAS = null, TAG = null, TAG2 = null;
+  DT.keep = function(board){ if (WAS) WAS.remove(); var cs = getComputedStyle(board), c = board.cloneNode(true); c.removeAttribute('id'); c.id = 'dt-was';
+    // the copy carries its look inline and drops ids and classes, so no rule, selector or check (ALIGN, OVERLAP) takes it for the live design
+    var src = board.querySelectorAll('*'), dst = c.querySelectorAll('*'), KEEP = ['position', 'left', 'top', 'right', 'bottom', 'width', 'height', 'display', 'whiteSpace', 'font', 'color', 'letterSpacing', 'lineHeight', 'textAlign',
+      'background', 'border', 'borderRadius', 'padding', 'margin', 'boxSizing', 'transform', 'transformOrigin', 'boxShadow', 'opacity'];
+    for (var i = 0; i < src.length; i++) { var q = getComputedStyle(src[i]), d = dst[i]; KEEP.forEach(function(k){ d.style[k] = q[k]; }); d.removeAttribute('class'); if (src[i].parentNode === board) d.style.opacity = src[i].id === 'stamp' ? '0' : '1'; d.removeAttribute('id'); }
+    c.style.cssText = 'position:absolute;left:' + board.offsetLeft + 'px;top:' + board.offsetTop + 'px;width:' + board.offsetWidth + 'px;height:' + board.offsetHeight + 'px;background:' + cs.backgroundColor + ';background-image:' + cs.backgroundImage +
+      ';border-radius:' + cs.borderRadius + ';overflow:hidden;transform-origin:0 0;opacity:0;z-index:27;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.5)';
+    c.setAttribute('aria-hidden', 'true'); board.parentNode.appendChild(c); WAS = c; WAS._b = { x: board.offsetLeft, y: board.offsetTop, w: board.offsetWidth, h: board.offsetHeight };
+    var mk = function(txt, col){ var e = document.createElement('div'); e.textContent = txt; e.style.cssText = 'position:absolute;left:0;top:0;padding:7px 12px;border-radius:9px;font:900 15px/1 var(--d);letter-spacing:.1em;color:#0b0d16;background:' + col + ';opacity:0;z-index:28;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.4)'; board.parentNode.appendChild(e); return e; };
+    if (!TAG) { TAG = mk('BEFORE', '#ff6b6b'); TAG2 = mk('AFTER', '#5ee0a0'); } };
+  DT.proof = function(t, t0, o){ if (!WAS) return 0; o = o || {}; var b = WAS._b, fl = o.flash || .5, sx = o.x == null ? 44 : o.x, sy = o.y == null ? b.y + b.h + 26 : o.y, sc = o.s || .36, fs = o.fs || 1, fx = o.fx || 0, fy = o.fy || 0;   // fs/fx/fy: the flash can start smaller and lower (all optional; default = over the whole design)
+    var on = P(t, t0, t0 + .07), k = E.inOut3(P(t, t0 + fl, t0 + fl + .55)), sh = (1 - P(t, t0, t0 + .25)) * 4 * (t >= t0 ? 1 : 0);
+    WAS.style.opacity = on.toFixed(3); WAS.style.filter = 'grayscale(' + (.5 * k).toFixed(3) + ') brightness(' + (1 - .14 * k).toFixed(3) + ')';
+    WAS.style.transform = 'translate(' + (mix(fx, sx - b.x, k) + Math.sin(t * 70) * sh).toFixed(2) + 'px,' + mix(fy, sy - b.y, k).toFixed(2) + 'px) rotate(' + (-5 * k).toFixed(2) + 'deg) scale(' + mix(fs, sc, k).toFixed(4) + ')';
+    var bx = mix(b.x + 14 + fx, o.tx == null ? sx + b.w * sc + 10 : o.tx, k), by = mix(b.y + fy + b.h * fs - 18, o.ty == null ? sy + 10 : o.ty, k);   // the tags sit on the design's lower edge: the chips own its top edge
+    TAG.style.opacity = on.toFixed(3); TAG.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px) scale(' + (1 + .5 * (1 - E.out3(P(t, t0, t0 + .3)))).toFixed(3) + ')';
+    var a = E.back(P(t, t0 + fl + .1, t0 + fl + .5), 2.2); TAG2.style.opacity = cl(a * 3).toFixed(3); TAG2.style.transform = 'translate(' + (b.x + b.w - 96).toFixed(1) + 'px,' + (b.y + b.h - 18).toFixed(1) + 'px) scale(' + (.6 + .4 * a).toFixed(3) + ')';
+    return k; };
+  DT.S.flip = function(t, fl){ fl = fl || .5; KM.cue({ t: t, k: 'rustle', d: .12, g: .14, x: 270 }); KM.cue({ t: t + .02, k: 'snap', g: .16, x: 200 }); KM.cue({ t: t + fl, k: 'rustle', d: .14, g: .12, x: 270 }); KM.cue({ t: t + fl + .05, k: 'swish', d: .4, g: .14, x: 160, r: .3 }); KM.cue({ t: t + fl + .5, k: 'click', g: .1, x: 120 }); };
+  // (the zoom is anchored on the design's top edge, so the design grows down into the stage and never up into the words; slow enough to be a move, not a jump)
+  DT.close = function(CAM, t0, z, top){ z = z || 1.1; top = top == null ? 396 : top; return CAM.pushIn(t0 - .9, .8, 270, top + (480 - top) / z, z).pull(t0 + .7, .7, 270, 490, 1); };
+})();
+
+// ---- look v2 (5 Dec 2026; design/rules-c3.md L2): DT.pencil, the red pencil line, the channel's signature and its ONLY transition ----
+// One colour (#D93A22), one width (10 px at 1080 = 5 css px), round caps, a slight hand wobble, the same speed and the same scratch sound in
+// every reel, so a viewer who has seen two reels knows the third by the line. Coordinates are world px (the #ov layer).
+//   DT.pencil.mark(id, pts, k, o)   a hand-drawn mark through pts [[x, y], ...] (k 0..1 = how much is drawn; o.close joins the ends, o.w width)
+//   DT.pencil.ring(cx, cy, rx, ry)  -> pts for a loose oval mark (1.12 turns, so the pen overshoots its start like a real circle)
+//   DT.pencil.arrow(x1, y, x2)      -> [shaft, headL, headR] point lists for a two-headed measuring arrow drawn by hand
+//   DT.pencil.at(t, moves, x0)      the line's x at t: moves [{t, x, d, e}] in order (e: 'sine' half-cosine, the wipes from 6 Dec; 'expo' out-quart after a 2-frame ramp; default in-out)
+//   DT.pencil.line(t, x, box, up, xp) the standing line at x over box {y, h} (+ 18 px overhang each end); up 0..1 = how far it has stood up;
+//                                   xp = its x about 0.08 s earlier (a fading smear fills the gap, so a fast sweep never reads as a one-frame flicker)
+//   DT.pencil.split(after, before, x, box) the wipe itself: the AFTER layer shows left of x, the BEFORE layer right of x (box = their {x, w})
+//   DT.pencil.S.scratch(t, d, x)    the pencil-scratch sound (paper grain + a short air) for every mark and every wipe
+(function(){
+  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, RED = '#D93A22';
+  var wob = function(i, s){ return Math.sin(i * 1.7 + s) * .9 + Math.sin(i * .63 + s * 2.1) * .7; };
+  function path(pts, s){ var d = ''; pts.forEach(function(p, i){ var x = p[0] + wob(i, s), y = p[1] + wob(i + 9, s);
+      d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }); return d; }
+  function mark(id, pts, k, o){ o = o || {}; var e = DT.svg(id, 'path'); if (!e._d) { e._d = path(pts, o.seed || id.length); e.setAttribute('d', e._d); e.setAttribute('pathLength', 1); }
+    e.setAttribute('fill', 'none'); e.setAttribute('stroke', o.col || RED); e.setAttribute('stroke-width', o.w || 5); e.setAttribute('stroke-linecap', 'round'); e.setAttribute('stroke-linejoin', 'round');
+    k = cl(k); e.style.strokeDasharray = '1 1'; e.style.strokeDashoffset = (1 - k).toFixed(4); e.style.opacity = k > .002 ? (o.o == null ? 1 : o.o) : 0; return e; }
+  function ring(cx, cy, rx, ry){ var o = []; for (var i = 0; i <= 48; i++) { var a = -2.4 + i / 48 * Math.PI * 2 * 1.12, r = 1 + .035 * Math.sin(i * .5); o.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]); } return o; }
+  function arrow(x1, y, x2){ var sh = [], n = 16; for (var i = 0; i <= n; i++) sh.push([mix(x1, x2, i / n), y + Math.sin(i * .8) * .6]);
+    return [sh, [[x1 + 16, y - 11], [x1, y], [x1 + 16, y + 11]], [[x2 - 16, y - 11], [x2, y], [x2 - 16, y + 11]]]; }
+  function at(t, moves, x0){ var x = x0; moves.forEach(function(m){ var k = P(t, m.t, m.t + m.d); if (k <= 0) return;
+      var e = m.e === 'expo' ? pen(k) : m.e === 'sine' ? .5 - .5 * Math.cos(Math.PI * k) : E.inOut3(k); x = mix(x, m.x, e); }); return x; }
+  // the fix wipe's ease: out-expo in feel (most of the way in the first third) after a 2-frame ramp, so the line never jumps from rest
+  function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
+  function line(t, x, box, up, xp){ var e = DT.svg('pencil-line', 'line'), y0 = box.y - 18, y1 = box.y + box.h + 18, u = E.out3(cl(up));
+    e.setAttribute('x1', x.toFixed(2)); e.setAttribute('x2', (x + .6).toFixed(2)); e.setAttribute('y1', mix((y0 + y1) / 2, y0, u).toFixed(2)); e.setAttribute('y2', mix((y0 + y1) / 2, y1, u).toFixed(2));
+    e.setAttribute('stroke', RED); e.setAttribute('stroke-width', 5); e.setAttribute('stroke-linecap', 'round'); e.style.opacity = u > .005 ? 1 : 0;
+    e.style.filter = 'drop-shadow(0 2px 1.5px rgba(80,20,10,.28))';
+    // a fast line leaves a soft smear back to where it was about 0.08 s ago (xp), so a sweep reads as motion, never as a one-frame flicker
+    var sm = DT.svg('pencil-smear', 'rect'), dx = xp == null ? 0 : x - xp, w = Math.abs(dx);
+    if (!sm._g) { var NS = 'http://www.w3.org/2000/svg', defs = DT.svg('pencil-defs', 'defs'), g = document.createElementNS(NS, 'linearGradient'); g.setAttribute('id', 'pencil-smear-g');
+      [[0, 0], [1, .18]].forEach(function(s){ var st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', s[0]); st.setAttribute('stop-color', RED); st.setAttribute('stop-opacity', s[1]); g.appendChild(st); }); defs.appendChild(g); sm._g = 1; sm.setAttribute('fill', 'url(#pencil-smear-g)'); }
+    sm.setAttribute('x', Math.min(x, x - dx).toFixed(2)); sm.setAttribute('width', w > 4 ? w.toFixed(2) : 0); sm.setAttribute('y', mix((y0 + y1) / 2, y0, u).toFixed(2)); sm.setAttribute('height', Math.max(0, (y1 - y0) * u).toFixed(2));
+    sm.setAttribute('transform', dx < 0 ? 'translate(' + (2 * x).toFixed(2) + ' 0) scale(-1 1)' : ''); if (dx < 0) sm.setAttribute('x', (x - w).toFixed(2));   // mirrored about the line: the smear trails behind it, opaque at the line
+    sm.style.opacity = w > 4 && u > .005 ? 1 : 0; return e; }
+  function split(after, before, x, box){ var l = cl(x - box.x, 0, box.w);   // inset in px from the layer's own box (left edge box.x, width box.w)
+    after.style.clipPath = 'inset(-40px ' + (box.w - l).toFixed(2) + 'px -40px -40px)'; before.style.clipPath = 'inset(-40px -40px -40px ' + l.toFixed(2) + 'px)'; }
+  var S = { scratch: function(t, d, x){ d = d || .35; var n = Math.max(3, Math.round(d / .06)); for (var i = 0; i < n; i++) KM.cue({ t: t + d * i / n, k: 'rustle', d: .07, g: .13, p: (i * 3) % 5, x: x || 270 });
+      KM.cue({ t: t, k: 'swish', d: Math.max(.25, d), g: .09, x: x || 270, r: .2 }); } };
+  DT.pencil = { mark: mark, ring: ring, arrow: arrow, at: at, line: line, split: split, S: S, RED: RED };
+})();
+
+(function(){
+  var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
+  // five spoken sentences (A1 17-19 s; the first names what is visible and says the turn by 3 s)
+  var TEXT = "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.";
+  var DUR = 17.6, V, PH, A = {};
+  var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', INK2 = '#5C564B', CREAM = '#FBF8F2';
+  // the play button, in screen coordinates (396 x 245): the disc at the screen centre, the triangle 95 wide x 110 high, centred by its box
+  var CX = 198, CY = 122, TW = 95, TH = 110, SHIFT = TW / 6;
+  // beam angles (deg, negative = left end down): frame 0 tipped, the beat-1 dip, the beat-2 tip, level on the fix
+  var ANG0 = -6.5, ANG1 = -7.5, ANG2 = -9;
+  function video(){ return '<defs><linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f52"/><stop offset=".45" stop-color="#b35f5a"/><stop offset=".7" stop-color="#eaa36a"/><stop offset="1" stop-color="#f1c27e"/></linearGradient>' +
+      '<radialGradient id="vsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c9"/><stop offset=".35" stop-color="#ffd58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb36a" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="vlake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d48a66"/><stop offset="1" stop-color="#3a2533"/></linearGradient>' +
+      '<radialGradient id="vvig" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>' +
+      '<rect width="396" height="245" fill="url(#vsky)"/><circle cx="292" cy="150" r="64" fill="url(#vsun)"/>' +
+      '<path d="M0 150 L40 128 L82 140 L130 108 L176 134 L214 118 L262 142 L300 126 L348 140 L396 120 V245 H0 Z" fill="#7a4458"/>' +
+      '<path d="M0 168 L52 150 L104 162 L160 140 L222 160 L280 148 L340 166 L396 152 V245 H0 Z" fill="#4f2f45"/>' +
+      '<rect y="176" width="396" height="69" fill="url(#vlake)"/>' +
+      '<path d="M262 182 h60 M270 190 h44 M280 198 h26 M286 205 h14" stroke="#ffd9a0" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M0 214 L60 200 L120 212 L176 198 L240 214 L300 204 L396 218 V245 H0 Z" fill="#241826"/>' +
+      '<rect width="396" height="245" fill="#0a0608" opacity=".34"/><rect width="396" height="245" fill="url(#vvig)"/>' +   // paused: the frame dims
+      '<rect x="18" y="226" width="360" height="4" rx="2" fill="rgba(255,255,255,.28)"/><rect x="18" y="226" width="139" height="4" rx="2" fill="#fbf8f2"/><circle cx="157" cy="228" r="7" fill="#fbf8f2"/>'; }
+  function ring(cx, cy, rx, ry, seed){ var d = ''; for (var i = 0; i <= 40; i++) { var a = -2.2 + i / 40 * Math.PI * 2 * 1.1, r = 1 + .03 * Math.sin(i * .55 + seed); d += (i ? ' L' : 'M') + (cx + Math.cos(a) * rx * r).toFixed(1) + ' ' + (cy + Math.sin(a) * ry * r).toFixed(1); } return d; }
+  function tri(x){ return 'M' + x + ' ' + (CY - TH / 2) + ' L' + x + ' ' + (CY + TH / 2) + ' L' + (x + TW) + ' ' + CY + ' Z'; }
+  function button(){ var L = CX - TW / 2;
+    return '<defs><clipPath id="tcl"><path id="tclp" d="' + tri(L) + '"/></clipPath><filter id="tsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity=".45"/></filter></defs>' +
+      '<circle cx="' + CX + '" cy="' + CY + '" r="100" fill="rgba(14,12,14,.58)"/><circle id="dring" cx="' + CX + '" cy="' + CY + '" r="98.5" fill="none" stroke="rgba(251,248,242,.88)" stroke-width="3"/>' +
+      '<g id="tg"><path d="' + tri(L) + '" fill="' + CREAM + '" stroke="' + CREAM + '" stroke-width="9" stroke-linejoin="round" filter="url(#tsh)"/>' +
+      '<rect id="ttint" x="' + (L - 6) + '" y="' + (CY - TH / 2 - 8) + '" width="0" height="' + (TH + 16) + '" fill="' + RED + '" clip-path="url(#tcl)"/>' +
+      '<text id="q34" x="' + (L + 20) + '" y="' + (CY + 10) + '" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="25" fill="' + CREAM + '" opacity="0">3/4</text>' +
+      '<rect id="tbox" x="' + L + '" y="' + (CY - TH / 2) + '" width="' + TW + '" height="' + TH + '" fill="none" stroke="rgba(251,248,242,.75)" stroke-width="2" stroke-dasharray="7 6"/>' +
+      '<path id="cring" d="' + ring(L + TW / 3, CY, 15, 15, 7) + '" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
+      '<circle id="tcen" cx="' + (L + TW / 3) + '" cy="' + CY + '" r="6" fill="' + BLUE + '" stroke="' + CREAM + '" stroke-width="2.5" opacity="0"/></g>' +
+      '<path d="M' + (CX - 9) + ' ' + CY + ' h18 M' + CX + ' ' + (CY - 9) + ' v18" stroke="rgba(251,248,242,.9)" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path id="tgh" d="' + tri(L) + '" fill="none" stroke="' + RED + '" stroke-width="2.6" stroke-dasharray="6 4.5" stroke-linejoin="round" opacity="0"/>' +
+      '<g id="arw" opacity="0"><path d="M' + L + ' ' + CY + ' h' + SHIFT + '" stroke="' + BLUE + '" stroke-width="3.4" stroke-linecap="round"/><path d="M' + (L + SHIFT - 5) + ' ' + (CY - 5) + ' l5.5 5 l-5.5 5" stroke="' + BLUE + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</g><text id="arl" x="' + (L - 7) + '" y="' + (CY + 5.5) + '" text-anchor="end" font-family="JetBrains Mono" font-weight="500" font-size="15" fill="' + CREAM + '" stroke="' + BLUE + '" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0">+1/6</text>' +
+      '<path id="mringU" d="' + ring(CX - 4, CY, 70, 72, 3) + '" fill="none" stroke="' + CREAM + '" stroke-width="11" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
+      '<path id="marrU" d="M' + (CX - 108) + ' ' + CY + ' L' + (CX - 168) + ' ' + CY + ' M' + (CX - 154) + ' ' + (CY - 13) + ' L' + (CX - 168) + ' ' + CY + ' L' + (CX - 154) + ' ' + (CY + 13) + '" fill="none" stroke="' + CREAM + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
+      '<path id="mring" d="' + ring(CX - 4, CY, 70, 72, 3) + '" fill="none" stroke="' + RED + '" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 1.5px rgba(251,248,242,.9))"/>' +
+      '<path id="marr" d="M' + (CX - 108) + ' ' + CY + ' L' + (CX - 168) + ' ' + CY + ' M' + (CX - 154) + ' ' + (CY - 13) + ' L' + (CX - 168) + ' ' + CY + ' L' + (CX - 154) + ' ' + (CY + 13) + '" fill="none" stroke="' + RED + '" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 1.5px rgba(251,248,242,.9))"/>'; }   // the ghost of the old spot and the cobalt +1/6 arrow, seen on the zoom   // the disc's true centre: a small cross
+  // the beam: the red pencil line, drawn by hand (a slight wobble), 470 css long, on the pivot's tip at (270, 612)
+  function beam(){ var d = '', n = 24; for (var i = 0; i <= n; i++) { var x = mix(22, 518, i / n), y = 664 + Math.sin(i * 1.7) * .5 + Math.sin(i * .63 + 1) * .4; d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    return '<path d="' + d + '" stroke="' + RED + '" stroke-width="7" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 2px 1.5px rgba(80,20,10,.3))"/>' +
+      '<path d="M36 661.6 L504 661.6" stroke="rgba(255,220,200,.35)" stroke-width="1.2" stroke-linecap="round"/>' +   // the pencil's waxy sheen on its upper edge
+      [70, 170, 370, 470].map(function(x){ return '<path d="M' + x + ' 668 v7" stroke="' + RED + '" stroke-width="3" stroke-linecap="round" opacity=".8"/>'; }).join(''); }   // small ticks along the beam (a lever's scale)
+  // the beam's tips: out-expo over 0.4 s with one small settle (8 % past, back)
+  function tipE(k){ if (k <= 0) return 0; if (k >= 1) return 1; var e = 1 - Math.pow(2, -10 * k); return e + .08 * Math.sin(Math.PI * cl((k - .3) / .7)); }
+  function at(w, n){ return V.at(w, n); }
+  function anchors(words){
+    V = KM.voice(TEXT, .1, words); PH = V.phrases(4); KM.reset(DUR);
+    A.mistake = at('mistake'); A.eye = at('eye'); A.box = at('box'); A.three = at('Three'); A.left = at('left'); A.slide = at('slide'); A.right = at('right');
+    A.sixth = at('sixth'); A.centred = at('centred'); A.centred2 = at('centred', 2); A.boxw = at('box'); A.weight = at('weight'); A.turns = at('Turns'); A.bal = at('balanced'); A.end = V.end - V.lead;
+    A.dip = .2;                       // beat 1: the beam dips a little further (the problem is happening by 0.6 s)
+    A.tip = A.three - .05;            // beat 2: tips to 75 | 25
+    A.zi = at('So') - .05;              // beat 3: the camera pushes in on the button (0.45 s) ...
+    A.fix = Math.max(A.right - .05, A.zi + .5);   // ... then the triangle slides a sixth and the beam levels (0.45 s)
+    A.hb = DUR - 1.3; A.zo = DUR - .95;   // zoom out 0.45 s before the loop move                // the hook's word swaps back first (0.3 s) ...
+    A.back = DUR - .5;               // ... then the beam and the triangle go back to frame 0 together (0.45 s), done 0.1 s before the end
+    window.COVER = 0;
+    var S = DT.S, PS = PEN.S;
+    S.sting(0); S.land(A.dip + .1, 150, 0); PS.scratch(A.dip, .3, 150);
+    S.land(A.tip + .12, 120, 2); PS.scratch(A.tip, .4, 140); S.roll(A.tip + .02, .3, 270, 6);
+    PS.scratch(A.centred, .35, 270); PS.scratch(A.mistake, .3, 120); S.snap(A.boxw, 270, 1); PS.scratch(A.left, .3, 280); S.land(A.sixth + .02, 230, 5); PS.scratch(A.weight, .3, 280); PS.scratch(A.centred2, .3, 380);
+    S.whoosh(A.zi, 270, .2); S.drag(A.fix, .45, 250, 290); S.done(A.fix + .45, 270, 0); S.tint(A.fix + .5, 270); S.roll(A.fix + .4, .25, 270, 5);
+    S.resolve(A.bal + .1); S.land(A.sixth, 290, 4); S.snap(A.weight, 280, 3);
+    S.whoosh(A.zo, 270, .2); S.whoosh(A.back, 200, .3); S.land(A.back + .42, 150, 0);
+    KM.declare(A.dip, A.dip + .4, 'beamTip'); KM.declare(A.tip, A.tip + .4, 'beamTip'); KM.declare(A.tip + .45, A.tip + .9, 'pushIn'); KM.declare(A.zi, A.zi + .45, 'pushIn'); KM.declare(A.fix, A.fix + .45, 'beamLevel'); KM.declare(A.zo, A.zo + .45, 'pullOut'); KM.declare(A.back, A.back + .45, 'beamTip');
+    window.HOLDS = []; window.ALIGN = [];
+    var SC = DT.score(A.turns, A.right); SC.bed.gain = .66; KM.publish(SC);
+  }
+  // captions: one line of at most 5 words, Inter Tight 600 (31 css = 62 px), the current word underlined in cobalt 0-40 ms after it is heard
+  function caps(t){ var W = V.words, L = V.lead, ph = null, html = '';
+    for (var i = 0; i < PH.length; i++) if (t >= W[PH[i][0]].s - L - .05 && (i === PH.length - 1 || t < W[PH[i + 1][0]].s - L - .05)) ph = PH[i];
+    if (ph && t < A.end + .35) ph.forEach(function(j){ var w = W[j], s = w.s - L + .02, on = t >= s, cur = on && (t < w.e - L + .06 || j === ph[ph.length - 1] && t < s + .5), k = E.out3(P(t, s, s + .12));
+      html += '<span style="opacity:' + (on ? 1 : .38).toFixed(2) + '">' + w.d.replace(/</g, '') + (cur ? '<i style="transform:scaleX(' + k.toFixed(3) + ')"></i>' : '') + '</span>'; });
+    var c = $('cap'); if (c.dataset.h !== html) { c.innerHTML = html; c.dataset.h = html; } c.style.opacity = html ? 1 : 0; }
+  // the hook: one line, "Centred, yet off." with the fault word italic vermilion (224 px); on the fix "off." slides up and "level." in cobalt rises
+  function hook(t){ var h = $('hook');
+    if (!h._b) { h.innerHTML = '<span class="h"><span class="l1">Centred, yet</span><span class="wc"><span class="w" id="hr" style="color:' + RED + '">off.</span><span class="w" id="hb" style="color:' + BLUE + '">level.</span></span></span>'; h._b = 1; }
+    var sw = E.out3(P(t, A.fix + .4, A.fix + .7)) * (1 - E.inOut3(P(t, A.hb, A.hb + .3)));
+    $('hr').style.transform = 'translateY(' + (-132 * sw).toFixed(2) + 'px)'; $('hb').style.transform = 'translateY(' + (132 * (1 - sw)).toFixed(2) + 'px)'; }
+  // the readout under the beam: the old line slides up out of its slot as the new one rises (0.3 s), on the beam's own move
+  var RO = [[0, 'BOX  50 % | 50 %', INK], [0, 'WEIGHT  75 % | 25 %', RED], [0, '+1/6 WIDTH · LEVEL', BLUE], [0, 'BOX  50 % | 50 %', INK]];
+  function readout(t){ RO[1][0] = A.tip; RO[2][0] = A.fix + .15; RO[3][0] = A.back;
+    var cur = 0; for (var i = 1; i < RO.length; i++) if (t >= RO[i][0]) cur = i;
+    var k = cur ? P(t, RO[cur][0], RO[cur][0] + .36) : 1, ko = E.inOut3(cl(k * 2)), kn = E.out3(cl(k * 2 - 1)), a = $('ro0'), b = $('ro1'), prev = RO[Math.max(0, cur - 1)], now = RO[cur];
+    b.textContent = now[1]; b.style.color = now[2]; b.style.transform = 'translateY(' + ((1 - kn) * 44).toFixed(2) + 'px)'; b.style.visibility = k >= .5 ? 'visible' : 'hidden';
+    a.textContent = prev[1]; a.style.color = prev[2]; a.style.transform = 'translateY(' + (-ko * 44).toFixed(2) + 'px)'; a.style.visibility = cur && k < .5 ? 'visible' : 'hidden'; }   // one after the other: the old line leaves, then the new one rises
+  function seek(t){
+    t = Math.max(0, Math.min(DUR, t));
+    // the camera: one slow push 1.00 -> 1.02 on the tablet, eased back under the loop move (frame 0 = last frame), and a whole-cycle drift
+    var z = 1 + .015 * E.out3(P(t, 0, 10)) * (1 - E.inOut3(P(t, A.back - .3, DUR))), cx = 270, cy = 560;
+    var w2 = 2 * Math.PI / DUR, dx = 2 * Math.sin(3 * w2 * t) + .8 * Math.sin(7 * w2 * t + 2) - .8 * Math.sin(2), dy = 1.6 * Math.sin(4 * w2 * t + 1) + .5 * Math.sin(9 * w2 * t) - 1.6 * Math.sin(1);
+    $('world').style.transform = 'translate(' + (cx * (1 - z) + dx).toFixed(2) + 'px,' + (cy * (1 - z) + dy).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
+    // the beam (with the tablet on it): frame 0 tipped; a small dip; the beat-2 tip; level on the fix; back to frame 0
+    var a = ANG0;
+    a = mix(a, ANG1, tipE(P(t, A.dip, A.dip + .4)));
+    a = mix(a, ANG2, tipE(P(t, A.tip, A.tip + .4)));
+    a = mix(a, 0, tipE(P(t, A.fix, A.fix + .45)));
+    a = mix(a, ANG0, E.inOut3(P(t, A.back, A.back + .45)));
+    $('rig').style.transform = 'rotate(' + a.toFixed(3) + 'deg)';
+    $('tabsh').style.transform = 'translateY(' + (a * .6).toFixed(2) + 'px)';
+    // the triangle: slides right a sixth of its width on "right" (with the beam), back on the loop; its red left part wipes in on the beat-2 tip
+    var sx = SHIFT * E.inOut3(P(t, A.fix, A.fix + .45)) * (1 - E.inOut3(P(t, A.back, A.back + .45)));
+    $('tg').setAttribute('transform', 'translate(' + sx.toFixed(2) + ' 0)');
+    var tk = E.out3(P(t, A.tip, A.tip + .4)) * (1 - E.inOut3(P(t, A.fix, A.fix + .3)));
+    $('ttint').setAttribute('width', ((TW / 2 + 6) * tk).toFixed(2));   // fills from the flat side to the box's centre line: 3/4 of the triangle
+    $('tcen').setAttribute('opacity', P(t, A.fix + .35, A.fix + .5) * (1 - P(t, A.back - .15, A.back)));
+    var wp = Math.sin(Math.PI * P(t, A.weight - .05, A.weight + .35)); $('tcen').setAttribute('r', (6 + 4 * wp).toFixed(2));   // "weight": the dot on the cross swells once   // the centre of weight lands on the cross
+    var zk = E.inOut3(P(t, A.zi, A.zi + .45)) * (1 - E.inOut3(P(t, A.zo, A.zo + .45))); var zout = E.inOut3(P(t, A.zo, A.zo + .45)), zsc = 1 + (.25 * E.inOut3(P(t, A.tip + .45, A.tip + .9)) + .35 * E.inOut3(P(t, A.zi, A.zi + .45))) * (1 - zout); $('zm').style.transform = 'scale(' + zsc.toFixed(4) + ')';   // beat 2: a first push to 1.25x once the beam has tipped; beat 3: on to 1.6x   // the push in on the button: 1.6x, held for the proof
+    var gk = P(t, A.fix, A.fix + .05) * (t < A.back + .45 ? 1 : 0); $('tgh').setAttribute('opacity', gk);   // the ghost is left behind where the triangle was (it is under it until it slides)
+    var ak = E.out3(P(t, A.fix, A.fix + .45)) * (1 - E.inOut3(P(t, A.back, A.back + .45)));
+    $('arw').setAttribute('opacity', ak > .02 ? 1 : 0); $('arw').setAttribute('transform', 'translate(' + (CX - TW / 2) + ' 0) scale(' + ak.toFixed(3) + ' 1) translate(' + (-(CX - TW / 2)) + ' 0)');   // the arrow grows with the slide, shrinks with the way back
+    // small landings, one per phrase (Output QA ELEMENTS: something new at least every 3 s): ring on "centred", lean arrow on "mistake"
+    // (both retract on "eye"), the box outline firms on "box", "75 %" underlined on "left", "+1/6" lands on "sixth", a cobalt ring on "weight"
+    var rx = E.inOut3(P(t, A.eye - .2, A.eye + .45));
+    $('mring').style.strokeDashoffset = $('mringU').style.strokeDashoffset = (1 - E.inOut3(P(t, A.centred - .15, A.centred + .5)) * (1 - rx)).toFixed(4);
+    $('marr').style.strokeDashoffset = $('marrU').style.strokeDashoffset = (1 - E.inOut3(P(t, A.mistake - .1, A.mistake + .4)) * (1 - rx)).toFixed(4);
+    var bf = Math.sin(Math.PI * P(t, A.boxw - .05, A.boxw + .5)); $('tbox').setAttribute('stroke-width', (2 + 2.5 * bf).toFixed(2)); $('tbox').setAttribute('stroke-dasharray', bf > .5 ? 'none' : '7 6');
+    $('rul').style.transform = 'scaleX(' + (E.out3(P(t, A.left - .05, A.left + .3)) * (1 - E.inOut3(P(t, A.fix, A.fix + .2)))).toFixed(4) + ')';
+    var lk = E.back(P(t, A.sixth - .05, A.sixth + .3), 1.6) * (1 - E.inOut3(P(t, A.zo, A.zo + .3)));
+    $('arl').setAttribute('opacity', lk > .01 ? 1 : 0); $('arl').setAttribute('transform', 'translate(' + (CX - TW / 2 - 20) + ' ' + CY + ') scale(' + Math.max(0, lk).toFixed(3) + ') translate(' + (-(CX - TW / 2 - 20)) + ' ' + (-CY) + ')');
+    $('cring').style.strokeDashoffset = (1 - E.out3(P(t, A.weight - .05, A.weight + .35)) * (1 - E.inOut3(P(t, A.zo, A.zo + .3)))).toFixed(4);
+    var qk = E.back(P(t, A.left - .05, A.left + .3), 1.6) * (1 - E.inOut3(P(t, A.fix, A.fix + .25)));   // "left": 3/4 lands in the red part
+    $('q34').setAttribute('opacity', qk > .01 ? 1 : 0); $('q34').setAttribute('transform', 'translate(' + (CX - TW / 2 + 22) + ' ' + CY + ') scale(' + Math.max(0, qk).toFixed(3) + ') translate(' + (-(CX - TW / 2 + 22)) + ' ' + (-CY) + ')');
+    var dk = E.inOut3(P(t, A.centred2 - .1, A.centred2 + .3)) * (1 - E.inOut3(P(t, A.back - .3, A.back))), dw = 1.5 * Math.sin(Math.PI * P(t, A.centred2, A.centred2 + .5));   // "centred" (the second): the button's ring turns cobalt, with one pulse
+    $('dring').setAttribute('stroke', KM.mix ? 'rgb(' + [mix(251, 35, dk), mix(248, 72, dk), mix(242, 224, dk)].map(Math.round).join(',') + ')' : BLUE); $('dring').setAttribute('stroke-width', (3 + 1.5 * dk + dw).toFixed(2));
+    var sh = ((t * .07) % 1 + 1) % 1; $('sheen').style.backgroundPosition = (120 - 140 * sh).toFixed(1) + '% 0';   // a slow reflection across the glass (never still)
+    $('warm').style.opacity = (E.out3(P(t, A.fix, A.fix + .6)) * (1 - P(t, A.back - .3, A.back + .2))).toFixed(3);
+    readout(t); hook(t); caps(t);
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
+  window.seek = seek; window.DURATION = DUR; window.__A = A;
+  $('vid').innerHTML = video(); $('btn').innerHTML = button(); $('beam').innerHTML = beam(); $('folio').textContent = 'TURNS OUT · Nº 19';
+  Promise.all(["italic 124px 'Instrument Serif'", "52px 'Instrument Serif'", "600 31px 'Inter Tight'", "500 29px 'JetBrains Mono'"].map(function(f){ return document.fonts.load(f); }))
+    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

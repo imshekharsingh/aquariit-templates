@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-06 · claude/app-stills-ready-line · Owner chat: tech stills missing from "Stills to check"
+- The app hid a sheet when its review file contained "CRITIC: READY" anywhere; the tech review title says "hidden until CRITIC: READY", so showreel-tech-mini-ports never showed. Now only a verdict line starting with CRITIC: READY counts (src/worker.js stillsApi).
+
 ## 2026-12-06 · claude/web-dark-light-alternate · owner chat: web alternates dark and light
 - Client 6 Dec: web follows dark - light - dark. rules-web.md item 8: 7 Dec dark, 8 Dec light, and on; the builder takes the opposite of the previous web reel's look.
 - 6 Dec: all three reels READY and visible for 14:00 IST (web 61-selectall v2, tech clipboard v2, Turns Out push-door v3 after a 3rd render the client approved up to $5; real Turns Out cost about $2.71 builder plus the reviewer session at $7.19 lifetime, over the $5).
@@ -2305,3 +2308,30 @@ Format (at most 6 lines):
 - Stills v2 (owner chat's exact fixes): card 88 % wide, centre 49.5 %, caption under it; proof stacked full width (broken rises from behind the hero, both cropped to title, price and button). Gates unchanged (SAFE ZONE ok, OVERLAP none, continuity 63 %, calm PASS).
 - Left: the owner chat's go or exact fixes, then Draft (the real voice sets DUR; re-run calm-check --write), ONE render, Output QA, "render done" to the owner chat.
 
+## 2026-12-06 · claude/c3-play-button · Builder: showreel-c3-play-button stills (7 Dec Turns Out reel)
+- Done: 3 candidate topics in the direction card (play button / O overshoot / bottom-weighted mat), picked the play button: a box-centred play triangle has 3/4 of its area left of centre and its centroid 1/6 of its width left, so it looks shoved left; the fix slides it right until its weight sits on the centre. Scene scripts/channel3/design/play-button.js (look v2 template) + json, 18.3 s, ref 35's pattern: the red pencil line is a beam on a pivot at y 63.75 %, tipped at frame 0, tips on "Three" (WEIGHT 75 % | 25 %), levels on "right" (+1/6 WIDTH · LEVEL in cobalt), tips back to frame 0. Direction card, review file, captions.json entry (postOn 2026-12-07, hidden). ONE stills sheet review/c3/showreel-c3-play-button.stills.jpg (ref 35 next to ours per beat, 270 px; ref frames from the refs run log via scripts/media/from-log.mjs 47633251742).
+- Stills v2 after the owner chat's round 1: tablet 90 % width, beam at 69.2 %, 1.6x push-in on the button with a ghost and a "+1/6" arrow, tips of 6.5-9 deg.
+- Left: the owner chat's go or exact fixes, then Draft (real voice), ONE render, Output QA, "render done" to the owner chat.
+- Lesson: the ref frames of a refs run come back as files with `node scripts/media/from-log.mjs <refs run id> <dir>` (the app's /api/refs needs the sign-in a session does not have).
+
+## 2026-12-06 · claude/c3-play-button-draft · Builder: showreel-c3-play-button draft prep
+- Done: stills v2 accepted by the owner chat (merged #2374). Local fake-voice draft clean (PARTIAL 679f7e8b): ELEMENTS fixed with one small landing per phrase inside the screen, N4 fixed (fault word 248 px, readout 58 px). Stray branch claude/c3-play-button (v2 pushed onto a merged name by mistake; its delete was refused) is to be ignored.
+- Draft run 47639988228 (real voice): FAIL PACE ("So slide it right, a sixth of its width." 4.55 w/s, "Now its weight sits on the centre." 6.48 w/s) and the voice ended 2.2 s early. Fix: that sentence is now "Now the weight lines up.", voice speed 0.95.
+- Draft re-run 47640779288: PASS 2c178259; then length 17.6 s (voice ends 1.4 s before the end) and a 1.25x screen push on beat 2 (VARIETY).
+- Draft run 47641839813 (17.6 s): DRAFT PASS 0b8310c6, draft.md committed; review items 1-20, PREMIUM, WAIVED LOOK GRADE (paper look), STILLS CHECK line; PREFLIGHT-ALL PASS 2cbe0bde; review-gate passes (N2 GO line still to add). Sources run 47642652342 showed the Proffitt paper is about symmetry, not the centre of mass: the perception line now cites Anstis, Gregory & Heard 2009 (Sources run 47643045593: HTTP 403, not readable from the runner or the session; the owner chat decides keep or soften).
+- Left: the owner chat's call on the perception line; on the owner chat's "go": GO line, ONE render, Output QA, "render done".
+- Lesson: Output QA ELEMENTS reads grey frames with the caption band cut out: a red mark on a dark screen or anything in the band does not count; give marks a light underlay and keep them out of the band. Check a merged-or-not state (git log origin/main) before pushing a second round to the same branch.
+
+## 2026-12-06 · claude/tech-ear-seal · Builder: showreel-tech-ear-seal stills (Tue 8 Dec tech reel)
+- Done: topic from Apple Support "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849, read 6 Dec): a good seal gives the noise cancelling and the bass; Ear Tip Fit Test (Pro 1/2) or Acoustic Seal Test (Pro 3) under Settings > Bluetooth > (i); left and right may need different sizes. Audio / quickmyth (7 Dec was laptop / showdown). Scene scripts/explainer/tech-ear-seal.html (mini-ports' kit inlined unchanged) + json, 17.4 s, 34 words, 3 beats on app ref 36's pattern (monumental type behind one lit product): LEAK over one earbud in a machined collar with an amber gap and noise streaks -> a drawn seal-test panel slides over the word -> the tip grows M -> L, the light turns blue, SEAL -> back to frame 0. Direction card, review file, captions.json entry (postOn 2026-12-08, hidden). ONE stills sheet review/tech/showreel-tech-ear-seal.stills.jpg (ref 36 next to ours per beat, 270 px). Local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 62 %.
+- Left: the owner chat's go or exact fixes, then Draft (real voice sets DUR), ONE render, Output QA, "render done" to the owner chat.
+- Lesson: in this kit, moving the word and the hook out of the camera group (to keep them out of the push and the safe-zone edge) cuts FLOW continuity by about 15 points; a 3.5 px periodic float on the product brought it back (39 % -> 62 %).
+
+## 2026-12-06 · claude/tech-ear-seal-v2 · Builder: showreel-tech-ear-seal stills v2
+- Done: owner chat round 1 (fixes 1-3) on the sheet: lower third filled (product 82 % wide, centre about 49 %, reflection to about 72 %, caption at 76 %, pool to about 90 %); a soft translucent silicone tip (M, then visibly L); the collar became a clear glass fit gauge in cut-away so the leak reads without words (amber streaks through the gap, sealed: stopped at the mouth, blue inside). Sheet review/tech/showreel-tech-ear-seal.stills.jpg replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 69 %.
+- Left: the go or exact fixes from the owner chat, then Draft, ONE render, Output QA, "render done".
+- Lesson: the first push of a stills branch is merged by the pipeline within minutes; a second round needs a fresh branch (checked with git ls-remote before pushing).
+
+## 2026-12-06 · claude/tech-ear-seal-v3 · Builder: showreel-tech-ear-seal stills v3
+- Done: owner chat additions 5-6: the monumental word behind the earbud (the product covers its lower third), product centred lower (about 52 %), caption at 76.9 %; panel text enlarged (title 80 px, results 56 px) at 84.4 % width. Sheet replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 67 %.
+- Left: the go, then Draft, ONE render, Output QA, "render done".
