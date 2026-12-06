@@ -8,8 +8,8 @@ Safety (design/safety.md): 1 pass (pattern only; our card, our drawn kettle, our
 Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 6 Dec, simulated voice):
 1. Topic: PASS: everyone has met a product card whose button or price is pushed out by a long name; line-clamp not in captions.json before; one fix; A1-A7
 2. Frame 0: PASS: SUBJECT FILL: 52% at frame 0; HOOK BUG first at 0.40 s, second at 0.70 s: ok; HOOK: clear of the subject; frame 0 = the card under "Where's the button?" with the title starting to grow
-3. Safe zone: PASS: SAFE ZONE: ok
-4. No overlap: PASS: OVERLAP: none; BAND: clear
+3. Safe zone: PASS: SAFE ZONE: ok (stills v3, every 0.5 s: headline from y 13.3 %, card x 5-93 %, captions top 76.7 %, labels from x 32 css; nothing in the right 120 px column)
+4. No overlap: PASS: OVERLAP: none; BAND: clear (stills v3, 37 moments incl. the proof crop and the loop, the broken copy clipped above the hero)
 5. Motion: PASS: STATIC STRETCH: none (least change 0.9 at 0.5 s, median 2.8); window.HOLDS = the client's calm holds
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
 7. Voice: PASS: PREFLIGHT voice: 6 timed sentences, 49 words, voice ends about 16.8 s (reel 17.6 s): fits; PRONUNCIATION: no unchecked words; SENTENCE PACE ok (short lines quick: warning); the draft's real voice sets DUR
@@ -17,7 +17,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 9. Payoff: PASS: "Clamp it to 2 lines" with -webkit-line-clamp: 2 on the card by 3.05 s; broken above fixed at about 12 s; the last frame = frame 0
 10. Facts: PASS: MDN line-clamp and browser-compat-data in the config sources
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-07, postAt 14:00, concept, cover, experiment web-calm-ref37, hidden until CRITIC: READY); 7 keywords, 5 hashtags, two sources
-12. Review file: PASS: this file, items 1-11 PASS
+12. Review file: PASS: this file, items 1-11 and 14-18 PASS on stills v3 and Draft 4 (run 47644888583, DRAFT: PASS 5b8dcf54); 13 waits for the render
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (declared: 2 morphs and 2 shared-element moves)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the four calm holds)
@@ -25,6 +25,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 22 of 22 animated elements have a cue (100%): ok
 
+PREMIUM: animation 7/10 (builder: 0.1-0.7 s the title grows and the button leaves the card; 2.6-3.05 s the photo slides away for the code panel while the title collapses and 5 counts to 2; 12.5-13.0 s the hero closes and the broken copy rises above it; weak: the 6 s hold after the fix moves only by light), cleanliness 7.5/10 (one card, one headline, captions right under the card; nothing overlaps on the 0.5 s scan), premium 7/10 (one lit card on black, one gold accent, the vanishing button reads at once; weak: the kettle is a simple drawing); the outside reviewer scores it next
 CALM PLAN (scripts/qa/calm-check.mjs): BEATS 3 (broken, fix, proof) | AT ONCE at most 2 | HOLD 1.5, 5.85, 1.83, 3.82 s (loop exempt) | MOVES PER STEP 1, 1, 1, 1, loop 2 | PASS
 CONTRAST: 6.0:1 (black)
 
@@ -48,3 +49,4 @@ Draft 3 (run 47644047913): FAIL 5b8dcf54 only VARIETY (61 % vs 60 %, the calm on
 
 BUILDER-SESSION: session_01AYvWRgdKYfGScstpLCkaSC
 STILLS CHECK: OWNER CHAT PASS (v2 layout, gold v3, 6 Dec)
+PREFLIGHT-ALL: PASS 5b8dcf54 (showreel-62-clamp, 17 s)
