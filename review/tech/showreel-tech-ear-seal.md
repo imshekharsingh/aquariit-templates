@@ -21,3 +21,7 @@ STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 ## Builder, stills v3 (6 Dec, owner chat additions 5-6): LEAK/SEAL moved BEHIND the earbud (it covers the word's lower third, ref 36), product centred lower (about 52 %), caption 76.9 %; panel text enlarged (title 80 px, results 56 px) at 84.4 % width (the widest clear of the button column). Sheet replaced (same path). Waiting for the go.
 
 ## Builder, stills v4 (6 Dec, owner chat round 2 items 5-9): earbud + gauge 82.6 % of the width; word behind it; one clear glass tube round the tip with a visible gap (amber particles through it) closing with a blue glow; sensor and vent ovals toned down. Sheet replaced (same path). Waiting for the go.
+
+BUILDER-SESSION: session_01AYvWRiUWn8gT2ag7omWhu3
+STILLS CHECK: OWNER CHAT PASS (v4, 6 Dec)
+The client approves in the app; the draft and the render are held until then.
