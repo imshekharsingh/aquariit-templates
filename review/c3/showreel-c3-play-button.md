@@ -45,3 +45,4 @@ STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec)
 Draft run 47647081140 (geometry-only line): DRAFT PASS 603939f1, PACE 2.77 w/s, but ENDING 1.7 s (card: 1.2-1.5 s), so voice speed 0.93 (about +0.3 s). Sources run 47647083428 read Wikipedia "Centroid" (the medians meet at the centroid, the triangle's centre of gravity); the 1/3 position is past the reader's 7,000-character cut on both pages and follows from the medians meeting at the centre of mass (each median is split 2:1).
 Draft run 47647894636: FAIL PACE (speed 0.93 is under the 0.95 floor). Client's yes to about $5 more (owner chat, cap $21 all in): speed back to 0.95, length 17.4 s (the last word at about 15.9 s ends 1.5 s before the end).
 PREFLIGHT-ALL: PASS 4f50f4aa (showreel-c3-play-button, 17 s)
+Draft run 47651478947 (speed 0.95, 17.4 s): DRAFT: PASS 4f50f4aa (PACE 2.77 w/s, ENDING 1.5 s; WARN LICENCE n/a, FLICKER jumps only, N5 0.06); draft.md committed. Next: ONE render.
