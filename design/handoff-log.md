@@ -2440,6 +2440,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Lesson: a calm hold needs one slow thing alive inside the object; a payoff sheet that never dials states the result, it does not show it.
 - Left: the builder applies the fix; render 3 needs the owner chat's yes with a cost estimate.
 
+## 2026-12-06 · claude/review-c3-play-button · Reviewer: showreel-c3-play-button CRITIC: READY (v1)
+- Done: judged the final MP4 frame by frame (ring 0.9-1.2 s and retract 4.0-4.3 s clean; ~10.3 s readout swap garbles for one frame, nit); geometry checked (3/4 left of centre, centroid 1/6 left); captions entry set hidden false and style record added.
+- Left: nits for any later pass: last frame has the ghost outline (not equal to frame 0), readout swap clip at 10.3 s, tablet corner at the frame edge.
 ## 2026-12-06 · claude/c3-play-button-rendered · Builder: showreel-c3-play-button render 1
 - Done: client's yes to about $5 more (cap $21 all in). Speed back to 0.95 and 17.4 s; Draft run 47651478947 PASS 4f50f4aa (ENDING 1.5 s), draft.md committed; ONE render, Showreel run 47652231167: OUTPUT QA PASS (-14.0 LUFS, ENDING 1.5 s, ELEMENTS longest gap 1.8 s; WARN FLICKER one-frame jumps at 1.0-1.1 s and 4.1-4.2 s, the pencil ring drawing and retracting). captions.json still hidden.
 - Left: the reviewer (critic) on the MP4, started by the owner chat; unhide only on CRITIC: READY. Stray branch claude/c3-play-button (#2372) to close, not merge.
