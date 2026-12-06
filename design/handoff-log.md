@@ -2444,3 +2444,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: client's yes to about $5 more (cap $21 all in). Speed back to 0.95 and 17.4 s; Draft run 47651478947 PASS 4f50f4aa (ENDING 1.5 s), draft.md committed; ONE render, Showreel run 47652231167: OUTPUT QA PASS (-14.0 LUFS, ENDING 1.5 s, ELEMENTS longest gap 1.8 s; WARN FLICKER one-frame jumps at 1.0-1.1 s and 4.1-4.2 s, the pencil ring drawing and retracting). captions.json still hidden.
 - Left: the reviewer (critic) on the MP4, started by the owner chat; unhide only on CRITIC: READY. Stray branch claude/c3-play-button (#2372) to close, not merge.
 - Lesson: voice speed under 0.95 fails PACE outright; fix a long tail with DUR or gaps. The frames job took 59 min with other renders queued, so a one-hour watcher is too short.
+
+## 2026-12-06 · claude/tech-ear-seal-render1 · Builder: showreel-tech-ear-seal render 1, Output QA PASS
+- Done: ONE render (Showreel run 47653393813, about 72 min: the capture took 68 min, blur filters and drop-shadows in the SVG). OUTPUT QA: PASS; owner checks N7 PASS, N14 WARN +6.6 dB, N5 WARN; voice heard clean. captions.json untouched (still hidden). "render done" sent to the owner chat.
+- Left: the reviewer (critic) on the MP4 via the owner chat; no further render without the client's yes.
+- Lesson: SVG feGaussianBlur and CSS drop-shadow on many elements make the capture slow (about 4 s a frame at 60 fps); a lighter glow (pre-blurred gradients) would halve it.
