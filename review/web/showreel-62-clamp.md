@@ -43,3 +43,4 @@ References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one com
 - Voice span 88 % -> voice starts at 1.5 s, DUR 18.15 s (target 77-85 %, ending 1.2-1.5 s); the payoff morph stays at 2.6 s.
 
 WAIVED: BULK DEMO (owner chat session_01AYvWRiv7tmZ9knZ21bUX4x, 6 Dec: one warm-white product card on black is the subject, app ref 37 single lit component, as 61-selectall)
+Draft 2 (run 47643493617): FAIL f9759826 only BULK and DEMO (waived since, line above); PACE ok, ENDING 1.4 s, voice 1.2-16.7 s = 85.6 % -> voice from 1.7 s, DUR 18.35 s. WARN FLICKER (title roll 9.5 s, draft-size, unblurred), N4, N5.

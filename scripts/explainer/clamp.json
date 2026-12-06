@@ -2,7 +2,7 @@
  "name": "showreel-62-clamp",
  "seek": "scripts/explainer/clamp.html",
  "style": "App ref 37's pattern on the 59-label / 60-sharp / 61-selectall craft (client, 6 Dec 2026: 'too rushed and scattered'): ONE invented shop's product card at 83 % width on an empty near-black ground, ONE gold accent (hue 42), red only on the fault; three beats: BROKEN (a long title grows to five lines and pushes the button out of the card), FIX in two morphs of the same card (the photo slides away for a code panel with a 240 px line count that counts 5 -> 2 while the title collapses; then a title twice as long rolls in and still stops at two), PROOF (broken and fixed side by side), then the fixed card grows back into frame 0. One headline per beat, each beat held 1.5 s or more, at most two things moving at once; 60 px captions low.",
- "dur": 18.15,
+ "dur": 18.35,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,
@@ -16,7 +16,7 @@
   "speed": 1,
   "gap": 0.3,
   "at": [
-   1.5,
+   1.7,
    null,
    null,
    null,
@@ -89,7 +89,7 @@
  ],
  "max_len": 19.5,
  "calm": {
-  "dur": 18.15,
+  "dur": 18.35,
   "beats": [
    [
     0,
@@ -98,12 +98,12 @@
    ],
    [
     2.2,
-    11.880479999999999,
+    12.080479999999998,
     "fix"
    ],
    [
-    11.880479999999999,
-    18.15,
+    12.080479999999998,
+    18.35,
     "proof"
    ]
   ],
@@ -114,19 +114,19 @@
    ],
    [
     2.2,
-    9.20043
+    9.40043
    ],
    [
-    9.20043,
-    11.880479999999999
+    9.40043,
+    12.080479999999998
    ],
    [
-    11.880479999999999,
-    16.849999999999998
+    12.080479999999998,
+    17.05
    ],
    [
-    16.849999999999998,
-    18.15,
+    17.05,
+    18.35,
     "loop"
    ]
   ],
@@ -152,53 +152,53 @@
     "card body"
    ],
    [
-    9.20043,
-    9.55043,
+    9.40043,
+    9.75043,
     "headline"
    ],
    [
-    9.600430000000001,
-    10.05043,
+    9.80043,
+    10.25043,
     "title"
    ],
    [
-    11.880479999999999,
-    12.230479999999998,
+    12.080479999999998,
+    12.430479999999998,
     "headline"
    ],
    [
-    12.280479999999999,
-    12.780479999999999,
+    12.480479999999998,
+    12.980479999999998,
     "fixed card"
    ],
    [
-    12.280479999999999,
-    12.780479999999999,
+    12.480479999999998,
+    12.980479999999998,
     "broken card"
    ],
    [
-    16.849999999999998,
-    17.299999999999997,
+    17.05,
+    17.5,
     "fixed card"
    ],
    [
-    16.849999999999998,
-    17.299999999999997,
+    17.05,
+    17.5,
     "broken card"
    ],
    [
-    17.349999999999998,
-    17.749999999999996,
+    17.55,
+    17.95,
     "media"
    ],
    [
-    17.349999999999998,
-    17.749999999999996,
+    17.55,
+    17.95,
     "title"
    ],
    [
-    17.75,
-    18.1,
+    17.950000000000003,
+    18.300000000000004,
     "headline"
    ]
   ]
