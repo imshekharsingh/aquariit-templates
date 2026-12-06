@@ -1,0 +1,205 @@
+{
+ "name": "showreel-62-clamp",
+ "seek": "scripts/explainer/clamp.html",
+ "style": "App ref 37's pattern on the 59-label / 60-sharp / 61-selectall craft (client, 6 Dec 2026: 'too rushed and scattered'): ONE invented shop's product card at 83 % width on an empty near-black ground, ONE sky-blue accent (hue 205), red only on the fault; three beats: BROKEN (a long title grows to five lines and pushes the button out of the card), FIX in two morphs of the same card (the photo slides away for a code panel with a 240 px line count that counts 5 -> 2 while the title collapses; then a title twice as long rolls in and still stops at two), PROOF (broken and fixed side by side), then the fixed card grows back into frame 0. One headline per beat, each beat held 1.5 s or more, at most two things moving at once; 60 px captions low.",
+ "dur": 17.6,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 4.4,
+ "palette": "black",
+ "voice": {
+  "text": "Where did the button go? Add line clamp two. Now every title stops at two lines, with three dots, and the button stays in the card. Even an enormous product name stays at two. Side by side, the clamped card keeps its button. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.3,
+  "at": [
+   1.2,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "say": {},
+ "qa": {
+  "focus": {
+   "demo": [
+    45,
+    186,
+    495,
+    626
+   ],
+   "subject": [
+    45,
+    186,
+    495,
+    626
+   ],
+   "from": 0.3,
+   "to": 2.2
+  },
+  "mute": {
+   "before": {
+    "say": "button"
+   },
+   "after": {
+    "say": "stops"
+   },
+   "span": 1.5
+  },
+  "textclear_ok": [
+   [
+    0,
+    17.6,
+    "one component on purpose (app ref 37's pattern): the card's title is clipped by its own box in the broken state (the bug) and the proof shows the broken copy with its button cut off below the card's edge"
+   ]
+  ]
+ },
+ "caption": "Where did the button go? 🛒 A long product name wraps onto five lines and pushes the price and the button out of the card.\n\nThe fix is one rule on the title:\n\n.title {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow: hidden;\n}\n\nline-clamp limits a block to the number of lines you give it and ends the last line with three dots (MDN). Every browser ships it with the -webkit- prefix today, so keep all four lines.\n\n💾 Save this for your next product grid, and send it to the friend whose cards never line up.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "line-clamp",
+  "css line clamp",
+  "truncate text two lines",
+  "css ellipsis multiline",
+  "product card css",
+  "css tips",
+  "web dev tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webdev",
+  "#frontenddev",
+  "#webdevelopment"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp",
+   "note": "MDN line-clamp (page source mdn/content, read 6 Dec 2026): 'The line-clamp CSS property allows limiting of the contents of a block to the specified number of lines. Optionally, it also allows inserting content into the last line to indicate that content was truncated.' and 'In most cases you will also want to set overflow to hidden'."
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/properties/line-clamp.json",
+   "note": "browser-compat-data css.properties.line-clamp (read 6 Dec 2026): Chrome 6, Firefox 68 and Safari 5 with the -webkit- prefix; unprefixed only in previews (Safari 18.2-18.4 by accident). So the card and the post show the -webkit- form with display: -webkit-box and -webkit-box-orient: vertical."
+  }
+ ],
+ "max_len": 19.5,
+ "calm": {
+  "dur": 17.6,
+  "beats": [
+   [
+    0,
+    2.2,
+    "broken"
+   ],
+   [
+    2.2,
+    11.580479999999998,
+    "fix"
+   ],
+   [
+    11.580479999999998,
+    17.6,
+    "proof"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.2
+   ],
+   [
+    2.2,
+    8.90043
+   ],
+   [
+    8.90043,
+    11.580479999999998
+   ],
+   [
+    11.580479999999998,
+    16.3
+   ],
+   [
+    16.3,
+    17.6,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.1,
+    0.7,
+    "card body"
+   ],
+   [
+    2.2,
+    2.5500000000000003,
+    "headline"
+   ],
+   [
+    2.6,
+    3.0500000000000003,
+    "media"
+   ],
+   [
+    2.6,
+    3.0500000000000003,
+    "card body"
+   ],
+   [
+    8.90043,
+    9.25043,
+    "headline"
+   ],
+   [
+    9.30043,
+    9.75043,
+    "title"
+   ],
+   [
+    11.580479999999998,
+    11.930479999999998,
+    "headline"
+   ],
+   [
+    11.980479999999998,
+    12.480479999999998,
+    "fixed card"
+   ],
+   [
+    11.980479999999998,
+    12.480479999999998,
+    "broken card"
+   ],
+   [
+    16.3,
+    16.75,
+    "fixed card"
+   ],
+   [
+    16.3,
+    16.75,
+    "broken card"
+   ],
+   [
+    16.8,
+    17.2,
+    "media"
+   ],
+   [
+    16.8,
+    17.2,
+    "title"
+   ],
+   [
+    17.200000000000003,
+    17.550000000000004,
+    "headline"
+   ]
+  ]
+ }
+}

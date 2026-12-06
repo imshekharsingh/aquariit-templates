@@ -4502,5 +4502,56 @@
    "R-ref 6 Dec 2026 (b): ref 32 (cards, chapter rail, compare table)"
   ],
   "hidden": true
+ },
+ "showreel-62-clamp": {
+  "channel": "web",
+  "postOn": "2026-12-07",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "about": "7 Dec web reel (dark day, rules-web 8): topic-bank Mon 7 Dec (line-clamp, renamed 62: 61 went to selectall); MDN line-clamp and browser-compat-data read 6 Dec; app ref 37's pattern (one component, broken -> states of the fix as morphs of the same card -> side by side -> back to frame 0) on the 59/60/61 craft; client 6 Dec 'too rushed and scattered': 3 beats, holds of 1.5 s+, at most 2 things moving",
+  "caption": "Where did the button go? 🛒 A long product name wraps onto five lines and pushes the price and the button out of the card.\n\nThe fix is one rule on the title:\n\n.title {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow: hidden;\n}\n\nline-clamp limits a block to the number of lines you give it and ends the last line with three dots (MDN). Every browser ships it with the -webkit- prefix today, so keep all four lines.\n\n💾 Save this for your next product grid, and send it to the friend whose cards never line up.\n\nFollow for one web fix a day.",
+  "concept": "one invented shop's product card (a stoneware kettle) at 83 % width on an empty near-black ground under 'Where's the button?': its long title grows to five lines and pushes the price and the Add to bag button out of the card in 0.7 s; the photo slides up for a code panel (-webkit-line-clamp: 2) with a 240 px line count that counts 5 -> 2 while the title collapses to two lines with three dots and the button comes back; a title twice as long rolls in and still stops at two; broken and fixed side by side; the fixed card grows back into frame 0",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Where's the",
+    "button?"
+   ],
+   "t": 4.4
+  },
+  "experiment": {
+   "id": "web-calm-ref37",
+   "change": "one ref as the pattern (ref 37: one component, states as morphs of the same card, side by side proof), fewer and calmer beats (3 beats, holds 1.5 s+, 1 move a step, at most 2 movers; scripts/qa/calm-check.mjs)",
+   "vs": "showreel-61-selectall"
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webdev",
+   "#frontenddev",
+   "#webdevelopment"
+  ],
+  "keywords": [
+   "line-clamp",
+   "css line clamp",
+   "truncate text two lines",
+   "css ellipsis multiline",
+   "product card css",
+   "css tips",
+   "web dev tips"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "one product card whose long title pushes its button out",
+   "hookType": "question",
+   "lengthS": 17.6,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.8
+  },
+  "hidden": true
  }
 }
