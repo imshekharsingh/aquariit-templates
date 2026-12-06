@@ -2564,3 +2564,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/review-c3-road-words-v3 · Reviewer: showreel-c3-road-words render 3 READY (v3)
 - Done: judged run 47670388162 frame by frame (0.25 s plus every frame of 0.55-0.85, 8.5-8.7, 10.1-10.3 and 16.2-16.7 s; the MP4 is 30 fps); all three v2 fixes pass (no grey bar at 0.70 s, one caption at a time at 8.6 s, clean one-slot hook swap and no dark road edge at 16.4 s); MUTCD 3B.20 lines 05 and 07 cited and match the screen; "CRITIC: READY (v3)" written, captions.json hidden:false plus style record.
 - Left: the owner chat posts Tue 8 Dec 14:00 IST; optional later: one small landing between 3 and 8.5 s.
+## 2026-12-06 · claude/c3-road-words-oqa3 · Builder: showreel-c3-road-words render 3 Output QA PASS
+- Done: draft 3 PASS 78148307 (run 47669742417), MUTCD 3B.20 lines 05 and 07 re-read (Sources run 47669740536), render 3 run 47670388162 (parts=3) OUTPUT QA: PASS; the three reviewer v2 points checked on the final MP4 frames. Item 13 updated. Still hidden until the reviewer's CRITIC: READY.
+- Left: the reviewer's pass on render 3; the owner chat unhides on READY.
