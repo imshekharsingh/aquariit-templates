@@ -2368,3 +2368,9 @@ Format (at most 6 lines):
 - Done: owner chat round 1 (it read as a 62-clamp template): beat 2 is now a camera push onto the number (79 % of the width, the right 120 px column kept clear) while the photo folds away and <a href="tel:..."> types under it; the payoff is our drawn call sheet sliding up over the lower half; the next listing (bars, no text) fills the bottom. Sheet review/web/showreel-63-tel.stills.jpg replaced (v2); direction card targets rewritten; calm-check PASS (3 beats, holds 1.5 / 4.7 / 7.8 s); local stills SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW cuts 0.
 - Left: owner chat PASS on v2 (STILLS CHECK line); draft and render held for the client's app approval or the owner chat's go, then Draft, ONE render, Output QA, "render done".
 - Lesson: text in a sheet that slides up from the bottom sits in the Instagram UI zone mid-move; a clip box ending at y 785 css (the zone line) lets the words rise out of that line, and SAFE ZONE / OVERLAP stay clean.
+
+## 2026-12-06 · claude/web-clamp-render1 · Builder: showreel-62-clamp render 1 (stopped on cost)
+- Done: owner chat GO (17:30 IST); ONE render, Showreel run 47646874897 on main: OUTPUT QA PASS, -14.0 LUFS, ENDING 1.5 s; WARN FLICKER 33.4 at 17.72-17.77 s (the loop return) and the waived BULK/DEMO/VARIETY. MP4 in R2 v1. "render done" sent to the owner chat; caption stays hidden until CRITIC: READY.
+- Cost: owner chat COST STOP at $18.26 real session cost against the $15 all-in cap; no fixes, drafts or second render without its go.
+- Lesson (cost): four drafts and five merge cycles (each change merged and deleted the branch) cost more than the build; batch review-file lines into one push, and settle hue and voice span against the QA lists before Draft 1.
+- Left: the fresh reviewer (critic) on the MP4 via the owner chat; any fix or render 2 needs the owner chat's go.

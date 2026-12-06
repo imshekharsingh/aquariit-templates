@@ -18,7 +18,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 10. Facts: PASS: MDN line-clamp and browser-compat-data in the config sources
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-07, postAt 14:00, concept, cover, experiment web-calm-ref37, hidden until CRITIC: READY); 7 keywords, 5 hashtags, two sources
 12. Review file: PASS: this file, items 1-11 and 14-18 PASS on stills v3 and Draft 4 (run 47644888583, DRAFT: PASS 5b8dcf54); 13 waits for the render
-13. After the render: PENDING
+13. After the render: PASS: Showreel run 47646874897 (main, after the owner chat's go 17:30 IST), 18.4 s, 60 fps; OUTPUT QA: PASS; LOUD -14.0 LUFS, true peak -2.9 dBTP; PACE 3.17 words/s; ENDING 1.5 s; STRAY none; WARN BULK DEMO VARIETY (waived), FOCUS, LOOK (brighter than gold: the lit card), FLICKER 2.87 s (8.1) and 17.72-17.77 s (33.4, the loop return), jump 0.13 s (15.8); MP4 in R2 (v/showreel-62-clamp.mp4, v1). Caption entry stays hidden until CRITIC: READY.
 14. Cuts: PASS: FLOW: cuts 0 (declared: 2 morphs and 2 shared-element moves)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the four calm holds)
 16. Continuity: PASS: FLOW: continuity 63% (web 35%+)
