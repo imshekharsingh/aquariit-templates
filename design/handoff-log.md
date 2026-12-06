@@ -2363,3 +2363,8 @@ Format (at most 6 lines):
 ## 2026-12-06 · claude/c3-road-words-pass · Builder: showreel-c3-road-words stills pass
 - Done: owner chat pass on stills v2 (merged #2406), STILLS CHECK line in the review file; the squashed AHEAD's red raised to #F65438 for the draft (owner chat's note).
 - Left: HOLD until the client's approval in the app or the owner chat's go; then Draft (real voice sets DUR), ONE render, Output QA, "render done" to the owner chat.
+
+## 2026-12-06 · claude/web-tel-stills-v2 · Builder: showreel-63-tel stills v2
+- Done: owner chat round 1 (it read as a 62-clamp template): beat 2 is now a camera push onto the number (79 % of the width, the right 120 px column kept clear) while the photo folds away and <a href="tel:..."> types under it; the payoff is our drawn call sheet sliding up over the lower half; the next listing (bars, no text) fills the bottom. Sheet review/web/showreel-63-tel.stills.jpg replaced (v2); direction card targets rewritten; calm-check PASS (3 beats, holds 1.5 / 4.7 / 7.8 s); local stills SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW cuts 0.
+- Left: the go or exact fixes, then Draft, ONE render, Output QA, "render done".
+- Lesson: text in a sheet that slides up from the bottom sits in the Instagram UI zone mid-move; a clip box ending at y 785 css (the zone line) lets the words rise out of that line, and SAFE ZONE / OVERLAP stay clean.

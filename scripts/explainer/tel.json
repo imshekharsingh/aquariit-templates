@@ -1,7 +1,7 @@
 {
  "name": "showreel-63-tel",
  "seek": "scripts/explainer/tel.html",
- "style": "App ref 37's pattern on the 62-clamp calm template, light day (rules-web 8): ONE invented plumber's contact card at 88 % width on an empty off-white ground, ONE link-blue accent (hue 224), red only on the fault; three beats: BROKEN (a tap on the phone number only selects '7946' and pops a Copy bubble), FIX in two morphs of the same card (the photo slides away for a code panel with <a href=\"tel:...\"> and a big 1 TAP while the number turns into a blue underlined link; then one tap and the Call bar rises out of the card's bottom edge), PROOF (plain text above the link, stacked), then the card grows back into frame 0. One headline per beat, each beat held 1.5 s or more, at most two things moving at once; 60 px captions low.",
+ "style": "App ref 37's single-component pattern, light day (rules-web 8), owner chat round 1 (6 Dec): ONE invented plumber's contact card at 88 % width on an off-white ground (the next listing peeking below), ONE link-blue accent (hue 224), red only on the fault; three beats: BROKEN (a tap on the phone number only selects '7946' and pops a Copy bubble), FIX (the camera pushes in on the number until it fills about 90 % of the width while <a href=\"tel:...\"> types under it and the digits turn into a blue underlined link), PAYOFF (one tap and our drawn call sheet slides up over the lower half with the number in it), then the sheet drops and the camera pulls back to frame 0. One headline per beat, each beat held 1.5 s or more, at most two things moving at once; 60 px captions low.",
  "dur": 17.8,
  "fps": 60,
  "blur": 3,
@@ -11,7 +11,7 @@
  "cover": 3.8,
  "palette": "black",
  "voice": {
-  "text": "Why won't this number call? Make it a link: tel, colon, then the number. Plain text only gets selected. With the link, one tap opens the dialler, ready to call. Side by side, only the link calls. Follow for one fix a day.",
+  "text": "Why won't this number call? Make it a link: tel, colon, then the number. Plain text only gets selected. With the link, one tap opens the call screen, number filled in. No copying, no typing. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.3,
@@ -29,13 +29,13 @@
   "focus": {
    "demo": [
     27,
-    230,
+    220,
     502,
     720
    ],
    "subject": [
     27,
-    230,
+    220,
     502,
     720
    ],
@@ -56,7 +56,7 @@
    [
     0,
     17.8,
-    "one component on purpose (app ref 37's pattern): the Copy bubble of the broken tap sits over the card's second line as the real selection menu does, and the proof crops both cards to name, number and Call bar"
+    "one component on purpose: the Copy bubble of the broken tap sits over the card's second line as the real selection menu does; the call sheet covers the card's lower half in the payoff"
    ]
   ]
  },
@@ -98,13 +98,13 @@
    ],
    [
     2.2,
-    11.609029999999999,
+    7.88954,
     "fix"
    ],
    [
-    11.609029999999999,
+    7.88954,
     17.8,
-    "proof"
+    "payoff"
    ]
   ],
   "steps": [
@@ -118,10 +118,6 @@
    ],
    [
     7.88954,
-    11.609029999999999
-   ],
-   [
-    11.609029999999999,
     16.5
    ],
    [
@@ -143,13 +139,13 @@
    ],
    [
     2.6,
-    3.0500000000000003,
-    "media"
+    3.2,
+    "camera"
    ],
    [
     2.6,
-    3.0500000000000003,
-    "number"
+    3.2,
+    "card: the photo folds, the number becomes the link, the code types"
    ],
    [
     7.88954,
@@ -159,42 +155,22 @@
    [
     8.28954,
     8.73954,
-    "call bar"
-   ],
-   [
-    11.609029999999999,
-    11.959029999999998,
-    "headline"
-   ],
-   [
-    12.00903,
-    12.50903,
-    "fixed card"
-   ],
-   [
-    12.00903,
-    12.50903,
-    "broken card"
+    "call sheet"
    ],
    [
     16.5,
     16.95,
-    "fixed card"
-   ],
-   [
-    16.5,
-    16.95,
-    "broken card"
+    "call sheet"
    ],
    [
     17,
     17.4,
-    "media"
+    "camera"
    ],
    [
     17,
     17.4,
-    "call bar"
+    "card: back to frame 0"
    ],
    [
     17.400000000000002,

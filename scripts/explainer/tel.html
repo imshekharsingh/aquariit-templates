@@ -8,10 +8,10 @@
 <style>
 /* @webin20sec tel, "Why won't it call?" (8 Dec 2026, light day, rules-web 8). Craft base: the 62-clamp calm template (Sora headline, DM Mono tags,
    one curve for every move, 60 px captions low, the inlined motion kit). Pattern: app ref 37 (design/refs-report-2026-12-06b.md), pattern only:
-   ONE component (an invented plumber's contact card, 88 % of the width) on an empty off-white ground; three beats: BROKEN (a tap on the phone
-   number only selects "7946" and pops a Copy bubble), FIX in two states that are morphs of the SAME card (the photo slides away for the code
-   panel with one big number, the number turns into a blue underlined link; then one tap and the Call bar rises out of the card's bottom edge),
-   PROOF (text above link, stacked full width), and the fixed card grows back into frame 0. Client, 6 Dec: "too rushed and scattered" -> at most
+   ONE component (an invented plumber's contact card, 88 % of the width, the next listing peeking below) on an off-white ground; three beats:
+   BROKEN (a tap on the phone number only selects "7946" and pops a Copy bubble), FIX (owner chat round 1, 6 Dec: the camera pushes in on the
+   number until it fills about 90 % of the width while the code types under it and the digits turn into a blue underlined link), PAYOFF (one tap
+   and our drawn call sheet slides up over the lower half with the number in it), then the sheet drops and the camera pulls back to frame 0. Client, 6 Dec: "too rushed and scattered" -> at most
    3 beats, each holds 1.5 s or more, one move per step, at most 2 things moving at once, one headline per beat, moves not fades, no drawn hands
    (the tap is a thin ring that ripples out). Every frame is a pure function of t. */
 :root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
@@ -23,24 +23,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
 #hl{left:30px;top:128px;width:450px;height:50px;overflow:hidden;z-index:6}
 #hl div{position:absolute;left:0;top:0;width:450px;text-align:center;font:800 40px/50px var(--f);letter-spacing:-.045em;color:#17181c;white-space:nowrap}
 #hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}
-.card{position:absolute;left:27px;top:230px;width:475px;height:490px;border-radius:26px;background:#ffffff;overflow:hidden;transform-origin:0 0;
+.card{position:absolute;left:27px;top:220px;width:475px;height:500px;border-radius:26px;background:#ffffff;overflow:hidden;transform-origin:0 0;
   box-shadow:inset 0 0 0 1px rgba(23,24,28,.06),0 2px 6px rgba(40,32,20,.08),0 34px 70px -26px rgba(40,32,20,.38)}
-.media{position:absolute;left:14px;top:14px;width:447px;height:220px;border-radius:16px;overflow:hidden;background:#141519}
-.img,.pan{position:absolute;left:0;top:0;width:447px;height:220px}
-.img{background:linear-gradient(170deg,#e9edf1 0%,#d5dce3 100%)}
+.media{position:absolute;left:14px;top:14px;width:447px;height:220px;border-radius:16px;overflow:hidden;background:#e3e8ee}
+.img{position:absolute;left:0;top:0;width:447px;height:220px;background:linear-gradient(170deg,#e9edf1 0%,#d5dce3 100%)}
 .img svg{position:absolute;left:0;top:0}
-.pan{background:linear-gradient(160deg,#16181e,#0f1014)}
 .tag{position:absolute;left:14px;top:14px;height:30px;padding:0 11px;border-radius:8px;font:500 18px/30px var(--m);letter-spacing:.08em;white-space:nowrap}
 .tag.bad{background:rgba(255,255,255,.88);color:#c9303c}
-.tag.ok{background:rgba(74,128,255,.18);color:#8fb0ff}
 .cnt{position:absolute;right:14px;top:14px;height:30px;padding:0 11px;border-radius:8px;background:rgba(255,255,255,.82);font:500 18px/30px var(--m);letter-spacing:.06em;color:#3b3f47;white-space:nowrap}
-.pan .cnt{background:rgba(255,255,255,.07);color:#c9ccd4;right:auto;left:112px}
-.big{position:absolute;right:30px;top:30px;font:800 136px/108px var(--f);letter-spacing:-.06em;color:#6f9bff}
-.bigl{position:absolute;left:22px;top:104px;font:500 18px/1 var(--m);letter-spacing:.1em;color:#a7acb8}
-.code{position:absolute;left:22px;top:170px;font:500 22px/1 var(--m);letter-spacing:-.03em;color:#e9e7e2;white-space:nowrap}
-.code b{font-weight:500;color:#8fb0ff}.code i{font-style:normal;color:#8d93a0}
-.body{position:absolute;left:0;top:0;width:475px;height:490px}
-.nm{position:absolute;left:22px;top:252px;font:800 30px/36px var(--t);letter-spacing:-.015em;color:#17181c;white-space:nowrap}
+.body{position:absolute;left:0;top:0;width:475px;height:500px}
+.code{position:absolute;left:22px;top:402px;height:28px;font:500 18px/28px var(--m);letter-spacing:-.02em;color:#4a4e57;white-space:nowrap}
+.code b{font-weight:500;color:var(--acc)}
+.km-caret{display:inline-block;width:2px;height:18px;margin-left:1px;vertical-align:-3px;background:var(--acc)}
+.nm{position:absolute;left:22px;top:252px;font:800 28px/36px var(--t);letter-spacing:-.015em;color:#17181c;white-space:nowrap}
 .sub{position:absolute;left:22px;top:292px;font:600 20px/26px var(--t);color:#6b6e76;white-space:nowrap}
 .num{position:absolute;left:22px;top:336px;height:58px;font:800 46px/58px var(--t);letter-spacing:-.01em;color:#17181c;white-space:nowrap}
 .num span{position:relative;z-index:2}
@@ -51,13 +46,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
 .hd.l::after{top:-8px}.hd.r::after{bottom:-8px}
 .bub{position:absolute;top:-50px;height:40px;padding:0 4px;border-radius:10px;background:#1d1e22;color:#f4f2ed;font:600 18px/40px var(--t);white-space:nowrap;z-index:4;box-shadow:0 8px 18px rgba(0,0,0,.25);transform-origin:50% 100%}
 .bub span{display:inline-block;padding:0 13px}.bub span+span{border-left:1px solid #44464d}
-.rate{position:absolute;left:22px;top:426px;font:600 20px/26px var(--t);color:#6b6e76;white-space:nowrap}
+.rate{position:absolute;left:22px;top:452px;font:600 20px/26px var(--t);color:#6b6e76;white-space:nowrap}
 .rate b{color:#17181c;font-weight:800}
-.bar{position:absolute;left:0;bottom:0;width:475px;height:76px;background:#f3f4f7;box-shadow:0 -1px 0 rgba(23,24,28,.07)}
-.cb{position:absolute;left:14px;top:9px;width:447px;height:58px;border-radius:14px;background:var(--acc);color:#fff;font:700 24px/58px var(--t);text-align:center;white-space:nowrap}
-.cb svg{display:inline-block;vertical-align:-4px;margin-right:10px}
+#nx{left:27px;top:792px;width:475px;height:230px;border-radius:26px;background:#fbfaf8;box-shadow:inset 0 0 0 1px rgba(23,24,28,.06),0 20px 40px -24px rgba(40,32,20,.25)}
+#nx i{position:absolute;left:14px;top:14px;width:120px;height:96px;border-radius:14px;background:linear-gradient(160deg,#e8e2d6,#d6cfc1)}
+#nx u{position:absolute;left:150px;height:14px;border-radius:7px;background:#e6e2da}
+#sh{left:0;top:490px;width:540px;height:520px;border-radius:30px 30px 0 0;background:#ffffff;z-index:8;box-shadow:0 -1px 0 rgba(23,24,28,.06),0 -30px 60px -20px rgba(40,32,20,.3)}
+#sh .gr{position:absolute;left:246px;top:12px;width:48px;height:6px;border-radius:3px;background:#d6d8dd}
+#sh .k{position:absolute;left:0;top:22px;width:540px;text-align:center;font:500 18px/1 var(--m);letter-spacing:.06em;color:#8b8e95}
+#sh .n{position:absolute;left:0;top:54px;width:540px;text-align:center;font:800 48px/56px var(--t);letter-spacing:-.01em;color:#17181c}
+#sh .w{position:absolute;left:0;top:118px;width:540px;text-align:center;font:600 20px/26px var(--t);color:#6b6e76}
+#sh .cb{position:absolute;left:47px;top:150px;width:446px;height:76px;border-radius:38px;background:var(--acc);color:#fff;font:700 30px/76px var(--t);text-align:center}
+#sh .cb svg{display:inline-block;vertical-align:-4px;margin-right:12px}
 .ring{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid rgba(23,24,28,.55);z-index:6;opacity:0;pointer-events:none}
-.lb{position:absolute;font:500 20px/1 var(--m);letter-spacing:.1em;white-space:nowrap;z-index:5}
 #cap span{display:inline-block;margin-right:.24em}
 #fe{left:0;top:0}
 #cap{left:28px;top:736px;max-width:452px;padding:6px 14px 5px;border-radius:14px;background:rgba(18,17,16,.92);color:#f4f2ed;font:600 30px/1.1 var(--f);letter-spacing:-.025em;z-index:10;white-space:nowrap}
@@ -67,27 +68,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="cardA" class="card" style="z-index:2" data-subject data-fit="free">
-    <div class="media" id="mdA" data-fit="free">
-      <div class="img" id="imgA"></div>
-      <div class="pan" id="panA"><div class="tag ok">FIXED</div><div class="cnt">02 / 03</div><div class="big">1</div><div class="bigl">TAP TO CALL</div><div class="code"><i>&lt;a</i> href=&quot;<b>tel:</b>+442079460321&quot;<i>&gt;</i></div></div>
-    </div>
+    <div class="media" id="mdA" data-fit="free"><div class="img" id="imgA"></div></div>
     <div class="body" id="bdA" data-fit="free">
       <div class="nm">Brightwater Plumbing</div><div class="sub">Emergency call-out &middot; open 24/7</div>
       <div class="num" id="nuA"><div class="sel" id="seA"></div><div class="hd l" id="h1A"></div><div class="hd r" id="h2A"></div><span id="ntA">020 7946 0321</span><div class="ul" id="ulA"></div><div class="bub" id="buA"><span>Copy</span><span>Look Up</span><span>Share</span></div></div>
+      <div class="code" id="cdA"></div>
       <div class="rate"><b>&#9733; 4.9</b> &middot; 318 reviews &middot; Leeds</div>
     </div>
-    <div class="bar" id="brA"><div class="cb"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg>Call 020 7946 0321</div></div>
     <div class="ring" id="rgA"></div>
   </div>
-  <div id="cardB" class="card" data-fit="free" data-contrast="skip">
-    <div class="body" id="bdB" data-fit="free">
-      <div class="nm">Brightwater Plumbing</div><div class="sub">Emergency call-out &middot; open 24/7</div>
-      <div class="num" id="nuB"><div class="sel" id="seB"></div><div class="hd l" id="h1B"></div><div class="hd r" id="h2B"></div><span>020 7946 0321</span><div class="bub" id="buB"><span>Copy</span><span>Look Up</span><span>Share</span></div></div>
-      <div class="rate"><b>&#9733; 4.9</b> &middot; 318 reviews &middot; Leeds</div>
-    </div>
-  </div>
-  <div class="lb" data-contrast="skip" id="lbB" style="color:#c9303c">TEXT</div><div class="lb" id="lbA" style="color:var(--acc)">LINK</div>
+  <div id="nx" class="a" data-contrast="skip"><i></i><u style="top:26px;width:220px;height:20px"></u><u style="top:60px;width:160px"></u><u style="top:88px;width:190px;height:20px"></u></div>
 </div></div>
+<div id="sh" class="a" data-fit="free"><div id="shc" style="position:absolute;left:0;top:0;width:540px;height:300px;overflow:hidden"><div class="gr"></div><div class="k">tel:+442079460321</div><div class="n">020 7946 0321</div><div class="w">Brightwater Plumbing</div><div class="cb"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg>Call</div></div></div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
@@ -630,10 +622,11 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#2f6bff' });   // the kit's tokens; the ground is painted off-white below (light day); ONE link-blue accent (hue 224: 40+ degrees from the last web reels 42, 156, 105)
   [['--ink', '#f2efe9'], ['--acc', '#2f6bff'], ['--red', '#d93a46'], ['--soft', 'rgba(47,107,255,.18)'], ['--dim', '#6b6e76']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   document.documentElement.style.background = document.body.style.background = '#f2efe9';
-  var TEXT = "Why won't this number call? Make it a link: tel, colon, then the number. Plain text only gets selected. With the link, one tap opens the dialler, ready to call. Side by side, only the link calls. Follow for one fix a day.", DUR = 17.8;
+  var TEXT = "Why won't this number call? Make it a link: tel, colon, then the number. Plain text only gets selected. With the link, one tap opens the call screen, number filled in. No copying, no typing. Follow for one fix a day.", DUR = 17.8;
   // the fact, MDN <a> (mdn/content, read 6 Dec 2026): href "can use any URL scheme supported by browsers: Telephone numbers with tel: URLs" (example <a href="tel:+49.157.0156">);
   // "Cellular devices autodial the number"; browser-compat-data html.elements.a.href: Chrome 1, Firefox 1, Safari 1. The number is a UK drama number (Ofcom 020 7946 0xxx), the firm invented.
-  var CH = 490, CROP = 234, SHIFT = 238, ACC = '#2f6bff', INK = '#17181c';   // the card's height; the cropped proof card (name, number, call bar); how far the body rises in the crop
+  var ACC = '#2f6bff', INK = '#17181c', Z = 1.4, SC = [270, 385], FOLD = 234;   // the push: the number grows to 425 css px (79 % of the width, x 30-455: clear of the right 120 px column), its centre at y 385; FOLD = the photo's height, folded away under the push
+  var CODE = '&lt;a href=&quot;<b>tel:</b>+442079460321&quot;&gt;', CODEN = 28;   // the one line typed under the number (28 characters)
   var EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;   // one curve for every move (as 59-label ... 62-clamp)
   var V, PH, A = {}, CAM, HL = [], SEL = { x: 0, w: 0, cx: 0 };
   // the photo: an invented chrome wall tap over pale tiles with one drip (inline SVG, our own drawing; no people, no hands)
@@ -649,88 +642,79 @@ var KM = (function(){
     '<path d="M292 140 C286 152 284 158 284 164 C284 172 290 176 292 176 C294 176 300 172 300 164 C300 158 298 152 292 140 Z" fill="url(#dr)" opacity=".95"/>' +
     '<ellipse cx="292" cy="198" rx="22" ry="4" fill="rgba(143,176,216,.55)"/></svg>';
   $('imgA').innerHTML = TAP + '<div class="tag bad">BROKEN</div><div class="cnt">01 / 03</div>';
-  $('bdB').style.transform = 'translateY(' + (-SHIFT) + 'px)';
-  // the selection box over "7946" (characters 4-8 of the number), measured once on the laid-out text
+  // the selection box over "7946" (characters 4-8 of the number), measured once on the laid-out text; WC = the number's centre in the world
+  var WC = [0, 0];
   function measure(){ var n = $('ntA').firstChild, r = document.createRange(); r.setStart(n, 4); r.setEnd(n, 8); var b = r.getBoundingClientRect(), o = $('nuA').getBoundingClientRect();
-    SEL = { x: b.left - o.left - 3, w: b.width + 6, full: $('ntA').getBoundingClientRect().width }; SEL.cx = SEL.x + SEL.w / 2; }
-  function selDraw(pre, k, bub){   // k 0..1 the selection grows out of the tap point; bub 0..1 the bubble rises (a scale from its foot, not a fade)
-    var w = SEL.w * k, x = SEL.cx - w / 2; $('se' + pre).style.left = x.toFixed(2) + 'px'; $('se' + pre).style.width = w.toFixed(2) + 'px';
-    $('h1' + pre).style.left = (x - 2).toFixed(2) + 'px'; $('h2' + pre).style.left = (x + w - 1).toFixed(2) + 'px'; $('h1' + pre).style.opacity = $('h2' + pre).style.opacity = k > .4 ? 1 : 0;
-    var bu = $('bu' + pre); bu.style.left = (SEL.cx - bu.offsetWidth / 2).toFixed(2) + 'px'; bu.style.transform = 'scale(' + mix(.0001, 1, bub).toFixed(4) + ')'; bu.style.visibility = bub > .001 ? 'visible' : 'hidden'; }
+    SEL = { x: b.left - o.left - 3, w: b.width + 6, full: $('ntA').getBoundingClientRect().width }; SEL.cx = SEL.x + SEL.w / 2; Z = 425 / SEL.full; WC = [27 + 22 + SEL.full / 2, 220 + 336 - FOLD + 29]; SC = [30 + 212.5, 385]; }
+  function selDraw(k, bub){   // k 0..1 the selection grows out of the tap point; bub 0..1 the bubble rises (a scale from its foot, not a fade)
+    var w = SEL.w * k, x = SEL.cx - w / 2; $('seA').style.left = x.toFixed(2) + 'px'; $('seA').style.width = w.toFixed(2) + 'px';
+    $('h1A').style.left = (x - 2).toFixed(2) + 'px'; $('h2A').style.left = (x + w - 1).toFixed(2) + 'px'; $('h1A').style.opacity = $('h2A').style.opacity = k > .4 ? 1 : 0;
+    var bu = $('buA'); bu.style.left = (SEL.cx - bu.offsetWidth / 2).toFixed(2) + 'px'; bu.style.transform = 'scale(' + mix(.0001, 1, bub).toFixed(4) + ')'; bu.style.visibility = bub > .001 ? 'visible' : 'hidden'; }
+  function typed(n){ var o = '', k = 0, src = CODE; for (var i = 0; i < src.length && k < n; i++) { if (src[i] === '<') { var e = src.indexOf('>', i); o += src.slice(i, e + 1); i = e; continue; }
+      if (src[i] === '&') { var e2 = src.indexOf(';', i); o += src.slice(i, e2 + 1); i = e2; } else o += src[i]; k++; }
+    if (o.indexOf('<b>') >= 0 && o.lastIndexOf('</b>') < o.lastIndexOf('<b>')) o += '</b>'; return o; }
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = []; V.phrases(5).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 26) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });   // 30 px captions (60 px at 1080): a phrase over 26 characters splits
     KM.reset(DUR);
     var S = V.starts();
     A.tap = .25;                                          // beat 1: the tap on the number only selects "7946" and pops the Copy bubble (one move, 0.25-0.7 s)
-    A.m1 = 2.2;                                           // beat 2, state 1: the headline swaps first (0.35 s); fixed in time so the fix is on screen by 3 s whatever the voice
-    A.c1 = A.m1 + .4;                                     //   then ONE morph of the card: the photo slides up for the code panel while the number turns into a blue underlined link (0.45 s)
-    A.m2 = Math.max(A.c1 + 2.2, (S[3] || 9.9) - .5);      // beat 2, state 2: the headline, then one tap on the link and the Call bar rises out of the card's bottom edge (0.45 s)
-    A.h3 = Math.max(A.m2 + 2.0, (S[4] || 12.2) - .45);    // beat 3: the headline (0.35 s), then the card closes to name, number and Call bar while the plain-text copy rises above it (0.5 s)
-    A.pf = A.h3 + .4;
-    A.loop = DUR - 1.3;                                   // the loop: the copy sinks back, the card grows back (0.45 s); the photo slides back and the Call bar drops, the number turns plain (0.4 s); the headline returns (0.35 s)
+    A.m1 = 2.2;                                           // beat 2: the headline swaps first (0.35 s); fixed in time so the fix is on screen by 3.2 s whatever the voice
+    A.c1 = A.m1 + .4;                                     //   then ONE move (0.6 s): the camera pushes in on the number (90 % of the width) while the code types under it and the digits turn into the link
+    A.m2 = Math.max(A.c1 + 2.4, (S[3] || 9.9) - .5);      // beat 3: the headline, then one tap on the link and the call sheet slides up over the lower half (0.45 s)
+    A.loop = DUR - 1.3;                                   // the loop: the sheet drops (0.45 s); the camera pulls back and the number turns plain, the code erased (0.4 s); the headline returns (0.35 s)
     A.loop2 = DUR - .8; A.loop3 = DUR - .4; A.end = V.end;
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    HL = [[0, 'Why won&rsquo;t it <r>call</r>?'], [A.m1, 'Make it a <b>tel:</b> link'], [A.m2, 'One tap, it <b>calls</b>'], [A.h3, '<r>Text</r> vs <b>link</b>'], [A.loop3, 'Why won&rsquo;t it <r>call</r>?']];
-    KM.bugs([.3, .7], { g: .32, lag: .02 });             // the tap grabs "7946" at 0.3 s, the Copy bubble (no call) at 0.7 s
-    KM.tap(A.tap, 27 + 22 + SEL.cx); KM.tap(A.m2 + .4, 27 + 22 + SEL.cx);
-    KM.transition('morph', A.c1, .45); KM.transition('morph', A.m2 + .4, .45);
-    KM.transition('sharedElement', A.pf, .5); KM.transition('sharedElement', A.loop, .45); KM.transition('morph', A.loop2, .4, false);
-    // sound: a low hit on each bug, a touch on each tap, a tick and a swish on every headline swap, a resolve when the Call bar lands, a snap on the proof, a swish on the loop
+    HL = [[0, 'Why won&rsquo;t it <r>call</r>?'], [A.m1, 'Make it a <b>tel:</b> link'], [A.m2, 'One tap, it <b>calls</b>'], [A.loop3, 'Why won&rsquo;t it <r>call</r>?']];
+    KM.bugs([.3, .7], { g: .32, lag: .02 });              // the tap grabs "7946" at 0.3 s, the Copy bubble (no call) at 0.7 s
+    KM.tap(A.tap, 27 + 22 + SEL.cx); KM.tap(A.m2 + .4, 270);
+    KM.rig({ x: 255, y: 480, z: 1, drift: 0 }).pushIn(A.c1, .6, 255, 480, Z);   // the push's move cue (the camera is drawn by hand in seek: it must centre the number)
+    KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .45); KM.transition('sharedElement', A.loop, .45); KM.transition('morph', A.loop2, .4, false);
+    // sound: a low hit on each bug, a touch on each tap, a tick and a swish on every headline swap, typing ticks, a resolve when the sheet lands, a swish on the loop
     HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0], k: 'tick', g: .17, p: 15 + i % 3 }); KM.cue({ t: h[0], k: 'swish', d: .35, g: .16, p: .4 }); } });
-    KM.cue({ t: A.c1 + .3, k: 'tick', g: .15, p: 18 });
+    [0, 1, 2, 3, 4].forEach(function(j){ KM.cue({ t: A.c1 + .05 + j * .12, k: 'tick', g: .12, p: 14 + j }); });
     KM.cue({ t: A.m2 + .85, k: 'resolve', g: .38, x: 270, r: .3, notes: [57, 64, 69, 76] });
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 });
-    KM.cue({ t: A.pf + .45, k: 'snap', g: .24, p: 3 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .3, p: -.6 }); KM.cue({ t: A.loop3 + .3, k: 'tick', g: .15, p: 16 });
-    KM.mark($('cardA'), 'tree', 'the taps, the morph cues and the resolve'); KM.mark($('cardB'), 'tree', 'the proof and loop swish'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap');
-    ['lbA', 'lbB'].forEach(function(id){ KM.mark($(id), 'self', 'rides with its card: the proof and loop cues'); });
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .3, p: -.6 }); KM.cue({ t: A.loop3 + .3, k: 'tick', g: .15, p: 16 });
+    KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move and the resolve'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
     KM.publish({ bed: { bpm: 240 * 9 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     window.COVER = +(A.c1 + 1.2).toFixed(2); window.ANCHORS = A;
     // the calm plan (client, 6 Dec 2026: "too rushed and scattered"): beats, and every move with the element it moves; scripts/qa/calm-check.mjs measures it
-    window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.h3, 'fix'], [A.h3, DUR, 'proof']],
-      steps: [[0, A.m1], [A.m1, A.m2], [A.m2, A.h3], [A.h3, A.loop], [A.loop, DUR, 'loop']],
-      moves: [[A.tap, A.tap + .45, 'number'], [A.m1, A.m1 + .35, 'headline'], [A.c1, A.c1 + .45, 'media'], [A.c1, A.c1 + .45, 'number'],
-        [A.m2, A.m2 + .35, 'headline'], [A.m2 + .4, A.m2 + .85, 'call bar'], [A.h3, A.h3 + .35, 'headline'], [A.pf, A.pf + .5, 'fixed card'], [A.pf, A.pf + .5, 'broken card'],
-        [A.loop, A.loop + .45, 'fixed card'], [A.loop, A.loop + .45, 'broken card'], [A.loop2, A.loop2 + .4, 'media'], [A.loop2, A.loop2 + .4, 'call bar'], [A.loop3, A.loop3 + .35, 'headline']] };
+    window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.m2, 'fix'], [A.m2, DUR, 'payoff']],
+      steps: [[0, A.m1], [A.m1, A.m2], [A.m2, A.loop], [A.loop, DUR, 'loop']],
+      moves: [[A.tap, A.tap + .45, 'number'], [A.m1, A.m1 + .35, 'headline'], [A.c1, A.c1 + .6, 'camera'], [A.c1, A.c1 + .6, 'card: the photo folds, the number becomes the link, the code types'],
+        [A.m2, A.m2 + .35, 'headline'], [A.m2 + .4, A.m2 + .85, 'call sheet'],
+        [A.loop, A.loop + .45, 'call sheet'], [A.loop2, A.loop2 + .4, 'camera'], [A.loop2, A.loop2 + .4, 'card: back to frame 0'], [A.loop3, A.loop3 + .35, 'headline']] };
   }
-  var hlKey = '';
-  function ring(t, t0){ var k = P(t, t0, t0 + .45), g = $('rgA'); g.style.left = (22 + SEL.cx - 32).toFixed(2) + 'px';   // the tap: a thin ring that ripples out from the number (no finger)
-    g.style.opacity = (k > 0 && k < 1 ? 1 - E.out3(k) : 0).toFixed(3); g.style.transform = 'scale(' + mix(.45, 1.5, E.out3(k)).toFixed(4) + ')'; }
+  var hlKey = '', cdKey = '';
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     KM.lights(t, CAM.at(t), true);
-    // ---- the headline: one per beat; the old one slides up out of its line, the new one slides up in (0.35 s, no fade) ----
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
     var hk = hi ? EASE(P(t, HL[hi][0], HL[hi][0] + .35)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (hk < 1 ? 1 : 0);
     if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = hk < 1 ? prev : ''; hlKey = key; }
     $('h0').style.transform = 'translateY(' + ((1 - hk) * 50).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 50).toFixed(2) + 'px)';
-    // ---- beat 1: the tap selects "7946" and the Copy bubble rises; state 1 collapses both while the number becomes the link (and back on the loop) ----
-    var fx = E.inOut3(P(t, A.c1, A.c1 + .45)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));   // 0 plain text .. 1 the link
-    var sk = EASE(P(t, A.tap, A.tap + .2)) * (1 - fx), bk = E.back(P(t, A.tap + .25, A.tap + .45), 1.4) * (1 - fx);
-    if (t >= A.loop2) { sk = 0; bk = 0; }                 // the loop lands on frame 0: plain number, nothing selected yet
-    selDraw('A', sk, bk); selDraw('B', 1, 1);
+    // ---- the push (beat 2) and the pull back (loop): one affine move from frame 0 to the number at 90 % of the width; the camera follows the number ----
+    var pk = E.inOut3(P(t, A.c1, A.c1 + .6)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4))), z = 1 - pk + pk * Z;
+    $('world').style.transform = 'translate(' + (pk * (SC[0] - WC[0] * Z)).toFixed(2) + 'px,' + (pk * (SC[1] - WC[1] * Z)).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
+    // ---- the number: selected (beat 1), then the link as the code types under it (beat 2); plain again on the loop ----
+    // the photo folds up out of the card and the listing below reflows up with it (the card's own change inside the push; the headline stays clear of the card)
+    $('mdA').style.transform = 'translateY(' + (-pk * FOLD).toFixed(2) + 'px)'; $('bdA').style.transform = 'translateY(' + (-pk * FOLD).toFixed(2) + 'px)';
+    $('cardA').style.height = mix(500, 500 - FOLD + 4, pk).toFixed(2) + 'px'; $('nx').style.top = mix(792, 792 - FOLD + 4, pk).toFixed(2) + 'px';
+    var fx = pk, sk = EASE(P(t, A.tap, A.tap + .2)) * (1 - E.inOut3(P(t, A.c1, A.c1 + .3))), bk = E.back(P(t, A.tap + .25, A.tap + .45), 1.4) * (1 - E.inOut3(P(t, A.c1, A.c1 + .3)));
+    if (t >= A.loop2) { sk = 0; bk = 0; }
+    selDraw(sk, bk);
     $('ntA').style.color = KM.mixCol(INK, ACC, fx); $('ulA').style.width = (SEL.full * fx).toFixed(2) + 'px';
-    // ---- the media: the photo slides up out and the code panel rises in (state 1); back on the loop ----
-    var cp = E.inOut3(P(t, A.pf, A.pf + .5)) * (1 - E.inOut3(P(t, A.loop, A.loop + .45)));   // the proof crop: the media slides up out of the card and the card closes to name, number and Call bar
-    $('mdA').style.transform = 'translateY(' + (-cp * 260).toFixed(2) + 'px)'; $('imgA').style.transform = 'translateY(' + (-fx * 220).toFixed(2) + 'px)'; $('panA').style.transform = 'translateY(' + ((1 - fx) * 220).toFixed(2) + 'px)';
-    $('bdA').style.transform = 'translateY(' + (-cp * SHIFT).toFixed(2) + 'px)';
-    // ---- state 2: one tap on the link, the Call bar rises out of the card's bottom edge (0.45 s); it drops on the loop ----
-    var bar = E.inOut3(P(t, A.m2 + .4, A.m2 + .85)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));
-    $('brA').style.transform = 'translateY(' + ((1 - bar) * 80).toFixed(2) + 'px)';
-    ring(t, t < A.c1 ? A.tap : A.m2 + .4); $('rgA').style.top = (336 - cp * SHIFT + 29 - 32).toFixed(2) + 'px';
-    // ---- the proof (as 62-clamp): stacked full width, TEXT on top (rises out from behind), LINK below (the hero closes and moves down), both 0.5 s ----
-    var ay = mix(230, 486, cp), by = mix(300, 212, cp);
-    $('cardA').style.top = ay.toFixed(2) + 'px'; $('cardA').style.height = mix(CH, CROP, cp).toFixed(2) + 'px';
-    var bh = cl(ay - by - 26, 0, CROP); $('cardB').style.top = by.toFixed(2) + 'px'; $('cardB').style.height = bh.toFixed(2) + 'px'; $('cardB').style.visibility = bh > .5 ? 'visible' : 'hidden';
-    $('lbA').style.left = '32px'; $('lbA').style.top = (ay - 28).toFixed(2) + 'px'; $('lbA').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
-    $('lbB').style.left = '32px'; $('lbB').style.top = (by - 28).toFixed(2) + 'px'; $('lbB').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
-    // ---- the light: a soft warm spot drifting behind the card and a slow sheen across it (life inside the held beats; not a move) ----
+    var n = Math.round(CODEN * fx), ck = n + ':' + (t > A.c1 && t < A.loop2 ? 1 : 0); if (ck !== cdKey) { $('cdA').innerHTML = typed(n) + (n > 0 && n < CODEN ? '<span class="km-caret"></span>' : ''); cdKey = ck; }
+    // ---- beat 3: one tap on the link (a ring ripples out), our drawn call sheet slides up over the lower half; it drops on the loop ----
+    var sv = E.inOut3(P(t, A.m2 + .4, A.m2 + .85)) * (1 - E.inOut3(P(t, A.loop, A.loop + .45)));
+    $('sh').style.transform = 'translateY(' + ((1 - sv) * 520).toFixed(2) + 'px)'; $('shc').style.height = cl(785 - 490 - (1 - sv) * 520, 0, 300).toFixed(2) + 'px';   // the sheet's words rise out of the Instagram UI line (y 785), never drawn under it $('sh').style.visibility = sv > .001 ? 'visible' : 'hidden';
+    var k = P(t, t < A.c1 ? A.tap : A.m2 + .4, (t < A.c1 ? A.tap : A.m2 + .4) + .45), g = $('rgA'); g.style.left = (22 + (t < A.c1 ? SEL.cx : SEL.full / 2) - 32).toFixed(2) + 'px'; g.style.top = (336 + 29 - 32 - pk * FOLD).toFixed(2) + 'px';
+    g.style.opacity = (k > 0 && k < 1 ? 1 - E.out3(k) : 0).toFixed(3); g.style.transform = 'scale(' + mix(.45, 1.5, E.out3(k)).toFixed(4) + ')';
+    // ---- the light: a soft warm spot drifting and a slow cool sheen across the card (life inside the held beats; not a move) ----
     var gx = 50 + 22 * Math.sin(t * 1.3), gy = 44 + 10 * Math.sin(t * .9 + 1);
     $('vp').style.background = 'radial-gradient(62% 40% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,#fbfaf7 0%,#f2efe9 60%,#e9e5dd 100%)';
     var sh = ((t * .6) % 1.6) - .3; $('cardA').style.backgroundImage = 'linear-gradient(115deg,rgba(235,240,250,0) ' + ((sh - .18) * 100).toFixed(1) + '%,rgba(225,233,248,.55) ' + (sh * 100).toFixed(1) + '%,rgba(235,240,250,0) ' + ((sh + .18) * 100).toFixed(1) + '%)';
-    window.HOLDS = [[A.tap + .45, A.m1], [A.c1 + .45, A.m2], [A.m2 + .85, A.h3], [A.pf + .5, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
-    var ps = ((t * .5 + .8) % 1.6) - .3; $('panA').style.backgroundImage = 'linear-gradient(115deg,rgba(74,128,255,0) ' + ((ps - .2) * 100).toFixed(1) + '%,rgba(74,128,255,.14) ' + (ps * 100).toFixed(1) + '%,rgba(74,128,255,0) ' + ((ps + .2) * 100).toFixed(1) + '%),linear-gradient(160deg,#16181e,#0f1014)';
-    $('cardB').style.backgroundImage = $('cardA').style.backgroundImage;
+    window.HOLDS = [[A.tap + .45, A.m1], [A.c1 + .6, A.m2], [A.m2 + .85, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
     KM.subs($('cap'), t, Object.assign({}, V, { lead: -.06 }), PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd){ return /^(tel|link)/i.test(wd) ? '#8fb0ff' : null; });
