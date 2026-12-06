@@ -2266,3 +2266,6 @@ Format (at most 6 lines):
 ## 2026-12-06 · claude/app-stills-to-check · App: "Stills to check" at the top of Today
 - Done: GET /api/stills (src/worker.js stillsApi, signed in) lists review/<channel>/<name>.stills.jpg from the public repo (GH_READ_TOKEN as the journey does, cached 2 min), dropping reels with an MP4 in R2 or CRITIC: READY, sheets older than 10 days; newest first; /api/stills/img/<ch>/<name> serves the sheet. Today shows channel + topic (first line of the caption, else the name) and the sheet at phone width, tap opens full size; hidden when empty. No new secret or service. Tested at 390x844 with a fixture (real tech-clipboard sheet).
 - Left: nothing; the owner's yes/no still goes through the owner chat.
+## 2026-12-06 · claude/app-stills-filter-fix · App: Stills to check shows only live reels
+- Done: /api/stills lists a sheet only when its reel has a captions.json entry with postOn today or tomorrow (IST), no hold or superseded mark, no MP4 in R2 and no CRITIC: READY. The abandoned 51/52 web sheets (postOn 20/21 Dec) are hidden by the window; captions.json untouched (an earlier attempt to add hold marks was dropped: it would have changed their post schedule).
+- Left: a new reel needs a captions.json entry (hidden is fine) with postOn today or tomorrow before its sheet shows.
