@@ -7,27 +7,29 @@ Safety (design/safety.md): 1 pass (pattern only; our card, our drawn kettle, our
 
 Mandatory Gate items (design/mandatory.md; evidence from the local stills run of 6 Dec, simulated voice):
 1. Topic: PASS: everyone has met a product card whose button or price is pushed out by a long name; line-clamp not in captions.json before; one fix; A1-A7
-2. Frame 0: PASS: SUBJECT FILL: 48% at frame 0; HOOK BUG first at 0.40 s, second at 0.70 s: ok; HOOK: clear of the subject; frame 0 = the card under "Where's the button?" with the title starting to grow
+2. Frame 0: PASS: SUBJECT FILL: 52% at frame 0; HOOK BUG first at 0.40 s, second at 0.70 s: ok; HOOK: clear of the subject; frame 0 = the card under "Where's the button?" with the title starting to grow
 3. Safe zone: PASS: SAFE ZONE: ok
 4. No overlap: PASS: OVERLAP: none; BAND: clear
-5. Motion: PASS: STATIC STRETCH: none (least change 1.0 at 10.5 s, median 2.8); window.HOLDS = the client's calm holds
+5. Motion: PASS: STATIC STRETCH: none (least change 0.9 at 0.5 s, median 2.8); window.HOLDS = the client's calm holds
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
 7. Voice: PASS: PREFLIGHT voice: 6 timed sentences, 49 words, voice ends about 16.8 s (reel 17.6 s): fits; PRONUNCIATION: no unchecked words; SENTENCE PACE ok (short lines quick: warning); the draft's real voice sets DUR
-8. Sound: PASS: cues on both bugs, every headline swap, each number step, the resolve, the roll, the proof and the loop; ELEMENT SOUND 39 of 39 (100%)
-9. Payoff: PASS: "Clamp it to 2 lines" with -webkit-line-clamp: 2 on the card by 3.05 s; side by side at about 12 s; the last frame = frame 0
+8. Sound: PASS: cues on both bugs, every headline swap, each number step, the resolve, the roll, the proof and the loop; ELEMENT SOUND 22 of 22 (100%)
+9. Payoff: PASS: "Clamp it to 2 lines" with -webkit-line-clamp: 2 on the card by 3.05 s; broken above fixed at about 12 s; the last frame = frame 0
 10. Facts: PASS: MDN line-clamp and browser-compat-data in the config sources
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-07, postAt 14:00, concept, cover, experiment web-calm-ref37, hidden until CRITIC: READY); 7 keywords, 5 hashtags, two sources
 12. Review file: PASS: this file, items 1-11 PASS
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (declared: 2 morphs and 2 shared-element moves)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the four calm holds)
-16. Continuity: PASS: FLOW: continuity 65% (web 35%+)
+16. Continuity: PASS: FLOW: continuity 63% (web 35%+)
 17. Strobes: PASS: FLOW: strobes 0
-18. Element sound (web): PASS: ELEMENT SOUND: 39 of 39 animated elements have a cue (100%): ok
+18. Element sound (web): PASS: ELEMENT SOUND: 22 of 22 animated elements have a cue (100%): ok
 
 CALM PLAN (scripts/qa/calm-check.mjs): BEATS 3 (broken, fix, proof) | AT ONCE at most 2 | HOLD 1.5, 5.85, 1.83, 3.82 s (loop exempt) | MOVES PER STEP 1, 1, 1, 1, loop 2 | PASS
-CONTRAST: 6.1:1 (black)
+CONTRAST: 6.0:1 (black)
 
 References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one component, its states as morphs of the same card, a mono counter, one big number in the card, broken vs fixed side by side.
 
 ## Builder, stills (6 Dec): one sheet, review/web/showreel-62-clamp.stills.jpg (ref 37 frame next to ours per beat, 270 px; ref times about ±4 s from the 8-frame sheet). Waiting for the owner chat's go or exact fixes before the draft.
+
+## Builder, stills v2 (6 Dec): owner chat (session_01AYvWRiRctjzHvAhcUUzPv6) exact fixes 1-3 done on the sheet: card 88 % wide centred at 49.5 % with the caption right under it; proof stacked full width (BROKEN on top rising from behind, FIXED below, both cropped to title, price and button, words readable at 270 px); the rest kept. Waiting for the go.
