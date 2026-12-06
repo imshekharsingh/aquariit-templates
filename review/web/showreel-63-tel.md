@@ -21,7 +21,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run v2
 10. Facts: PASS: MDN <a> and browser-compat-data in the config sources
 11. Post data: PASS: captions.json entry (web, postOn 2026-12-08, postAt 14:00, concept, cover, experiment web-calm-ref37, hidden until CRITIC: READY); 7 keywords, 5 hashtags, two sources
 12. Review file: PASS: this file, items 1-11 and 14-18 PASS on stills v2; 13 waits for the render
-13. After the render: PENDING
+13. After the render: PASS: Showreel run 47654963216 (main, render 1, v1), 16.6 s, 60 fps; OUTPUT QA: PASS (waived checks WARN: LOOK BLACKBG BULK DEMO; WARN FOCUS, FLICKER 15.98-16.00 s at 18.2 and a jump at 15.47 s at 9.3, the loop's sheet drop and pull back); LOUD -14.0 LUFS, true peak -2.9 dBTP; ENDING 1.5 s; PACE 3.0 words/s; HUE 225 against 42, 156, 105; SPREAD 2 %, EDGES, POP, DEAD, CALM, MUTE (44 %), VARIETY 41 %, VIBRANCY 2.8 %, COLOUR pass. OWNERCHECK N7 0.33 s PASS, N14 -17 ms PASS (hits +6.2 dB), N5 WARN (0.06 high ticks a second). LAB keyword 108 px (1.8x), under the 180 px rule; still gap 4.3 s, OVER the 1.5 s rule (the calm holds); bed 13 dB under the voice. Reviewer next.
 14. Cuts: PASS: FLOW: cuts 0 (declared: the push, the sheet up, the sheet down, the pull back)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS: the three calm holds)
 16. Continuity: PASS: FLOW: continuity 47% (web 35%+)
