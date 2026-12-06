@@ -1,0 +1,17 @@
+# Review: showreel-tech-ear-seal (tech, postOn 2026-12-08 postAt 14:00 IST, hidden until CRITIC: READY)
+
+Topic: weak noise cancelling on AirPods Pro is often the ear tip's seal (audio class, quickmyth, about 17.4 s, A1-A8, L2). One fix: run the seal test and swap the tip size (left and right may differ). Not made before (no audio-class tech reel since 21 Nov).
+Facts (primary source, read 6 Dec 2026): Apple Support, "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849): "Your ear tips should make a good seal with your ear canal. When the fit is right, you experience better noise cancellation, and music has a rich bass sound."; three to five sizes, medium attached; Settings > Bluetooth > More Info next to your AirPods > Ear Tip Fit Test (Pro 1, Pro 2) or Acoustic Seal Test (Pro 3, iOS 26 or later) > Continue > Play; "You might need different sizes for your left and right ears." The voice says "It may just be the ear tip" (no overclaim: other causes exist).
+Pattern: app ref 36 only (monumental type + one lit product); craft base watch-unlock; the owner chat's mini-ports fixes (machined materials, colour as light, filled lower third).
+
+Safety (design/safety.md): 1 pass (patterns only: our word, our drawn earbud and collar, our graphite set; a still of ours next to ref 36 on the sheet is not mistaken for theirs: no frame card, no headphones, no brand word); 2-4 pass; 7 pass (no logo, Apple and AirPods named as text; the earbud is a generic drawing); 9 pass (maker page); 10 pass (no health claim: the Pro 3 heart-rate part of the page is not used); 11 pass; 13 pass (no people, no drawn ears or hands); 15 pass (an honest question, a send).
+
+Stills evidence (local stills run 6 Dec, simulated voice; scripts/showreel/stills.mjs):
+- EMPTY FRAMES: none (least detail 51.6 at 11.5 s); STATIC STRETCH: none (least change 1.4, median 2.4); SUBJECT FILL: 43 % at frame 0
+- SAFE ZONE: ok; OVERLAP: none; BAND: clear; HOOK: clear of the subject; TEXT FIT: all text inside its box; SUBTITLES: at least 52 px, at most 6 words a line
+- FLOW: cuts 0, dead runs none, continuity 62 % (tech 55 %+), strobes 0 (5 declared morphs: tag, panel in, panel out, tip grow, loop)
+- Rotation: 7 Dec laptop / showdown, 8 Dec audio / quickmyth
+
+STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
+
+## Builder, stills (6 Dec): one sheet, review/tech/showreel-tech-ear-seal.stills.jpg (ref 36 frame next to ours per beat, 270 px wide; ref times about ±4 s from the 8-frame sheet: ~33 s, ~0 s, ~50 s). Waiting for the owner chat's go or exact fixes before the draft.
