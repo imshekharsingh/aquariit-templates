@@ -17,26 +17,37 @@
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f2f0;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
-#bg{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 300px 260px at 270px 500px,#2a2725 0%,#201f1e 45%,#171716 74%,#131313 100%)}
+#bg{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 330px 360px at 270px 540px,#2c2926 0%,#23211f 42%,#191817 72%,#131313 100%)}
 #lp{left:-270px;top:-180px;width:540px;height:960px;background:radial-gradient(ellipse 210px 150px at 270px 480px,rgba(255,236,205,.085),rgba(255,236,205,0) 100%)}
-#pool{left:60px;top:560px;width:420px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,226,190,.10),rgba(255,226,190,0) 70%)}
+#pool{left:20px;top:600px;width:500px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,226,190,.16),rgba(255,226,190,0) 70%)}
+#pc,#pw{left:0;top:600px;width:540px;height:160px;opacity:0}
+#pc{background:radial-gradient(ellipse 200px 70px at 120px 50px,rgba(190,220,255,.30),rgba(190,220,255,0) 100%)}
+#pw{background:radial-gradient(ellipse 260px 80px at 360px 50px,rgba(245,180,80,.42),rgba(245,180,80,0) 100%)}
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e2ddd4}
 /* frame 0: five look-alike port cards edge to edge (ref 32's cards, our object) */
-#row{left:4px;top:318px;width:532px;height:290px;border-radius:16px;overflow:hidden}
+#row{left:4px;top:306px;width:532px;height:362px;border-radius:16px;overflow:hidden}
 #rowbg{left:0;top:0;width:100%;height:100%;border-radius:inherit;background:linear-gradient(#e3e5e7,#c4c7cb 50%,#a7abb0);opacity:0}
-.card{position:absolute;top:0;height:290px;border-radius:14px;background:linear-gradient(#e6e8ea,#c8cbcf 46%,#a4a8ad);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.18),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.12)}
+.card{position:absolute;top:0;height:362px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 3px),linear-gradient(#eceef0,#cfd2d6 38%,#aeb2b7 78%,#9a9ea3);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(0,0,0,.22),inset 2px 0 0 rgba(255,255,255,.55),inset -2px 0 0 rgba(0,0,0,.16),inset 0 0 0 4px rgba(255,255,255,.08)}
+.card .sp{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.38) 42%,rgba(255,255,255,0) 54%)}
+.card .gl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;opacity:0}
+.card.f .gl{background:radial-gradient(ellipse 90% 60% at 50% 22%,rgba(200,228,255,.45),rgba(200,228,255,0) 70%)}
+.card.b .gl{background:radial-gradient(ellipse 90% 60% at 50% 22%,rgba(255,190,95,.55),rgba(255,190,95,0) 70%)}
 .card .sh{position:absolute;left:0;top:0;width:100%;height:120px;border-radius:14px 14px 0 0;background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
-.port{position:absolute;left:50%;top:104px;width:56px;height:21px;margin-left:-28px;border-radius:11px;background:linear-gradient(#050506,#121315);box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.25)}
-.port b{position:absolute;left:11px;top:7.5px;width:34px;height:6px;border-radius:3px;background:linear-gradient(#4a4e53,#2c2f33);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-#plates{left:0;top:0;width:532px;height:290px}
-.plate{position:absolute;top:168px;height:122px;border-radius:0 0 14px 14px;background:linear-gradient(#1d1f22,#141517);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);text-align:center}
+.port{position:absolute;left:50%;top:96px;width:78px;height:30px;margin-left:-39px;border-radius:15px;background:linear-gradient(#030304,#101113);box-shadow:inset 0 3px 4px rgba(0,0,0,.95),0 0 0 2.5px #8e9297,0 0 0 3.5px rgba(255,255,255,.85),0 2px 0 3.5px rgba(255,255,255,.6),0 -1px 0 3.5px rgba(0,0,0,.25)}
+.port b{position:absolute;left:15px;top:11px;width:48px;height:8px;border-radius:4px;background:linear-gradient(#5a5f65,#2c2f33);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.port i{position:absolute;left:-3px;top:-3px;width:84px;height:36px;border-radius:18px;opacity:0}
+.card.f .port i{box-shadow:0 0 10px 2px rgba(200,228,255,.8)}
+.card.b .port i{box-shadow:0 0 12px 3px rgba(255,180,80,.95)}
+#plates{left:0;top:0;width:532px;height:362px}
+.plate{position:absolute;top:240px;height:122px;border-radius:0 0 14px 14px;background:linear-gradient(#1f262d,#14181c);box-shadow:inset 0 2px 0 rgba(200,228,255,.55),inset 0 14px 18px -14px rgba(200,228,255,.4);text-align:center}
+.plate.hot{background:linear-gradient(#33261a,#1b1510);box-shadow:inset 0 2px 0 rgba(255,190,95,.9),inset 0 16px 22px -14px rgba(255,180,80,.55)}
 .plate small{display:block;margin-top:12px;font:500 18px/20px var(--m);letter-spacing:.06em;color:#9da0a4}
-.plate strong{display:block;margin-top:6px;font:800 46px/50px var(--f);letter-spacing:-.04em;color:#d9dbde}
+.plate strong{display:block;margin-top:6px;font:800 46px/50px var(--f);letter-spacing:-.04em;color:#e6f0fa}
 .plate.hot strong{color:var(--amb)}
 .plate em{display:block;font:500 18px/20px var(--m);font-style:normal;color:#9da0a4}
-#rrefl{left:4px;top:612px;width:532px;height:64px;-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 80%);mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 80%)}
-#rrefl i{position:absolute;top:0;width:104px;height:64px;border-radius:14px 14px 0 0;background:linear-gradient(#a4a8ad,#c8cbcf);opacity:.22}
+#rrefl{left:4px;top:672px;width:532px;height:110px;-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 80%);mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 80%)}
+#rrefl i{position:absolute;top:0;width:104px;height:110px;border-radius:14px 14px 0 0;background:linear-gradient(#9a9ea3,#c8cbcf);opacity:.3}
 /* the hook word and the chapter name share one slot (the title changes in place, ref 32) */
 #nm{left:22px;top:146px;width:510px;height:160px}
 #nh{left:0;top:0;width:510px;height:114px;overflow:hidden}
@@ -52,23 +63,23 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 #pill{left:0;top:0;height:36px;border-radius:18px;background:#f2f2f0}
 .ri{position:absolute;top:0;height:36px;font:500 18px/36px var(--m);letter-spacing:.06em;white-space:nowrap;color:#8f9296;text-align:center}
 /* the hero: one Mac mini, 58 % of the width, lit from above, a floor reflection and one cable with data pulses */
-#mini{left:113px;top:380px;width:314px;height:290px}
+#mini{left:113px;top:404px;width:314px;height:330px;transform:scale(1.032);transform-origin:157px 0}
 #body{left:0;top:0;width:314px;height:290px;transform-origin:157px 120px}
-#top{left:0;top:0;width:314px;height:132px;border-radius:40px/17px;background:radial-gradient(ellipse 60% 85% at 38% 30%,#f1f2f3 0%,#dfe1e3 40%,#c9ccd0 80%,#bfc2c6 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.08)}
+#top{left:0;top:0;width:314px;height:132px;border-radius:40px/17px;background:radial-gradient(ellipse 34% 30% at 34% 34%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),radial-gradient(ellipse 60% 85% at 38% 30%,#eef0f2 0%,#d9dce0 40%,#c3c7cb 80%,#b3b7bc 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.14),inset 0 -10px 14px -10px rgba(0,0,0,.25)}
 #face{left:0;top:118px;width:314px;height:118px;transform-origin:50% 0;border-radius:0 0 40px 40px/0 0 17px 17px;overflow:hidden}
-.fc{position:absolute;left:0;top:0;width:314px;height:118px;background:linear-gradient(#b7bbbf,#9fa3a8 40%,#878b90);box-shadow:inset 0 14px 10px -12px rgba(255,255,255,.55)}
-.fc .p{position:absolute;top:52px;width:26px;height:10px;border-radius:5px;background:#060607;box-shadow:inset 0 1.5px 2px rgba(0,0,0,.9),0 .8px 0 rgba(255,255,255,.55)}
-.fc .p b{position:absolute;left:5px;top:3.5px;width:16px;height:3px;border-radius:2px;background:#3a3e42}
+.fc{position:absolute;left:0;top:0;width:314px;height:118px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,rgba(0,0,0,.3)),linear-gradient(#bcc0c4,#a2a6ab 40%,#83878c);box-shadow:inset 0 14px 10px -12px rgba(255,255,255,.6)}
+.fc .p{position:absolute;top:50px;width:30px;height:12px;border-radius:6px;background:#060607;box-shadow:inset 0 1.5px 2px rgba(0,0,0,.9),0 0 0 1.2px #7d8186,0 1.2px 0 1.2px rgba(255,255,255,.6)}
+.fc .p b{position:absolute;left:6px;top:4.5px;width:18px;height:3px;border-radius:2px;background:#4a4e53}
 #led{left:282px;top:54px;width:5px;height:5px;border-radius:50%;background:#f7f4ea;box-shadow:0 0 6px 2px rgba(255,246,220,.55)}
 #foot{left:24px;top:232px;width:266px;height:9px;border-radius:0 0 30px 30px/0 0 9px 9px;background:linear-gradient(#2c2e31,#1a1b1d)}
-#refl{left:0;top:242px;width:314px;height:70px;transform:scaleY(-1);transform-origin:50% 0;opacity:.3;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 75%);mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 75%)}
-#refl div{position:absolute;left:0;top:-48px;width:314px;height:118px;border-radius:0 0 40px 40px/0 0 17px 17px;background:linear-gradient(#b7bbbf,#878b90)}
+#refl{left:0;top:242px;width:314px;height:100px;transform:scaleY(-1);transform-origin:50% 0;opacity:.4;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 75%);mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 75%)}
+#refl div{position:absolute;left:0;top:-18px;width:314px;height:118px;border-radius:0 0 40px 40px/0 0 17px 17px;background:linear-gradient(#b7bbbf,#878b90)}
 #shd{left:-10px;top:226px;width:334px;height:34px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.7),rgba(0,0,0,0) 70%)}
 #cab{left:0;top:0;width:540px;height:960px;overflow:visible}
 /* the compare grid the top face unfolds into */
-#grid{left:30px;top:316px;width:480px;height:330px;border-radius:18px;background:linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,.8);overflow:hidden}
+#grid{left:30px;top:312px;width:480px;height:330px;border-radius:18px;background:linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,.8);overflow:hidden}
 #gin{left:0;top:0;width:480px;height:330px}
-#hot{left:304px;top:10px;width:166px;height:310px;border-radius:13px;background:linear-gradient(#1f2124,#141517);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px -10px rgba(0,0,0,.6)}
+#hot{left:304px;top:10px;width:166px;height:310px;border-radius:13px;background:radial-gradient(ellipse 80% 45% at 50% 30%,rgba(245,180,80,.30),rgba(245,180,80,0) 100%),linear-gradient(#2a2117,#141210);box-shadow:inset 0 2px 0 rgba(255,190,95,.85),inset 0 0 30px rgba(245,180,80,.22),0 0 34px rgba(245,180,80,.35)}
 .gh{position:absolute;top:22px;font:500 18px/20px var(--m);letter-spacing:.08em;color:#55595f;text-align:center;width:150px}
 .gl{position:absolute;left:22px;font:500 18px/20px var(--m);letter-spacing:.06em;color:#55595f}
 .gv{position:absolute;width:150px;text-align:center;font:800 44px/48px var(--f);letter-spacing:-.04em;color:#2b2e32;white-space:nowrap}
@@ -76,25 +87,25 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 .gv.s{font:700 23px/48px var(--f);letter-spacing:-.025em}
 .gv.h{color:var(--amb)}.gv.h small{color:#c9a46a}.gv.w{color:#f2f2f0}
 .gk{position:absolute;left:22px;width:436px;height:1px;background:rgba(0,0,0,.12)}
-#cap{left:30px;top:684px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
+#cap{left:30px;top:690px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
-#band{left:0;top:676px;width:540px;height:52px;background:transparent}
+#band{left:0;top:682px;width:540px;height:52px;background:transparent}
 </style>
 </head>
 <body>
 <div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px">
 <div id="bg" class="a"></div>
 <div id="lp" class="a"></div>
-<div id="pool" class="a"></div>
+<div id="pool" class="a"></div><div id="pc" class="a"></div><div id="pw" class="a"></div>
 <div id="dust" class="a" aria-hidden="true"></div>
 <div id="rrefl" class="a"><i style="left:0"></i><i style="left:107px"></i><i style="left:214px"></i><i style="left:321px"></i><i style="left:428px"></i></div>
 <div id="row" class="a" data-subject>
   <div id="rowbg" class="a"></div>
-  <div class="card" id="c0"><div class="sh"></div><div class="port"><b></b></div></div>
-  <div class="card" id="c1"><div class="sh"></div><div class="port"><b></b></div></div>
-  <div class="card" id="c2"><div class="sh"></div><div class="port"><b></b></div></div>
-  <div class="card" id="c3"><div class="sh"></div><div class="port"><b></b></div></div>
-  <div class="card" id="c4"><div class="sh"></div><div class="port"><b></b></div></div>
+  <div class="card f" id="c0"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
+  <div class="card f" id="c1"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
+  <div class="card b" id="c2"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
+  <div class="card b" id="c3"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
+  <div class="card b" id="c4"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
   <div id="plates" class="a">
     <div class="plate" id="q0"><small>FRONT</small><strong>10</strong><em>Gb/s</em></div>
     <div class="plate" id="q1"><small>FRONT</small><strong>10</strong><em>Gb/s</em></div>
@@ -120,7 +131,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
     <div id="top" class="a"></div>
   </div>
 </div>
-<svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M 0 0" fill="none" stroke="#2b2d30" stroke-width="7" stroke-linecap="round"/><path id="cph" d="M 0 0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-2)"/><g id="pl"></g><rect id="boot" x="-17" y="-8" width="34" height="16" rx="5" fill="#2e3034" stroke="rgba(255,255,255,.22)" stroke-width="1"/></svg>
+<svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M 0 0" fill="none" stroke="#2b2d30" stroke-width="9" stroke-linecap="round"/><path id="cph" d="M 0 0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-2)"/><g id="pl"></g><rect id="boot" x="-17" y="-8" width="34" height="16" rx="5" fill="#2e3034" stroke="rgba(255,255,255,.22)" stroke-width="1"/></svg>
 <div id="grid" class="a">
   <div id="gin" class="a">
     <div id="hot" class="a"></div>
@@ -681,14 +692,14 @@ var KM = (function(){
   var AT = [1.5, null, 4.95, 9.05, 13.35];   // sentence starts (the config's voice.at): the voice waits for each beat's move to settle
   var AMB = '#f5b450', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {};
-  var ROW = { x: 4, y: 318, w: 532, h: 290, r: 16 }, TOPF = { x: 113, y: 380, w: 314, h: 132, r: 17 }, GRID = { x: 30, y: 316, w: 480, h: 330, r: 18 };
+  var ROW = { x: 4, y: 306, w: 532, h: 362, r: 16 }, TOPF = { x: 108, y: 404, w: 324, h: 136, r: 18 }, GRID = { x: 30, y: 312, w: 480, h: 330, r: 18 };
   var NAMES = [
     ['Same?', 'Five USB-C ports. One Mac.'],
     ['Front.', 'USB 3 · up to <b>10 Gb/s</b>'],
     ['Back.', 'Thunderbolt · <i>40+ Gb/s</i>'],
     ['<b>Back.</b>', 'Fast drives and screens go here.']];
   var RI = [{ x: 0, w: 132 }, { x: 150, w: 118 }, { x: 286, w: 118 }];
-  var PORTF = { x: 160, y: 555 }, PORTB = { x: 274, y: 555 };   // the cable's port on the front view (first USB-C) and the back view (first Thunderbolt), screen px
+  var PORTF = { x: 158, y: 585 }, PORTB = { x: 275, y: 585 };   // the cable's port on the front view (first USB-C) and the back view (first Thunderbolt), screen px
   var DUST = []; (function(){ var s = 17; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; for (var i = 0; i < 18; i++) DUST.push({ x: 60 + r() * 420, y: 250 + r() * 380, a: .08 + r() * .2, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .8 }); })();
   DUST.forEach(function(){ $('dust').appendChild(document.createElement('i')); });
   var NP = 5; for (var pi = 0; pi < NP; pi++) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', '3'); $('pl').appendChild(c); }
@@ -752,6 +763,12 @@ var KM = (function(){
     var rv = E.settle(P(t, A.rev, A.rev + .45), 1.15), rvOn = t >= A.rev && t < A.loop;
     $('plates').style.transform = 'translateY(' + (rvOn ? 124 * (1 - rv) : 124).toFixed(2) + 'px)';
     for (i = 0; i < 5; i++) { var q = $('q' + i); q.style.left = (i * (cw + gap)).toFixed(2) + 'px'; q.style.width = cw.toFixed(2) + 'px'; q.style.top = (rh - 122).toFixed(2) + 'px'; }
+    // the speed shows as LIGHT with the rise: front ports and their floor go cool white, back ports and their floor Thunderbolt amber (glow only)
+    var lit = rvOn ? cl(P(t, A.rev + .1, A.rev + .5)) * (1 - cl(g1 * 3)) : 0; lit = inLoop ? 0 : lit;
+    [].forEach.call($('row').querySelectorAll('.gl,.port i'), function(el){ el.style.opacity = lit.toFixed(3); });
+    var chap = t >= A.ch1 + .5 && t < A.loop ? (t < A.ch2 + .6 ? 'f' : 'b') : '', cpo = Math.max(lit, chap === 'f' ? cl(P(t, A.ch1 + .6, A.ch1 + .95)) * (1 - cl(P(t, A.ch2 + .4, A.ch2 + .6))) : 0), cwo = Math.max(lit, chap === 'b' ? cl(P(t, A.ch2 + .6, A.ch2 + .9)) * (1 - cl(P(t, A.loop - .3, A.loop))) : 0);
+    $('pc').style.opacity = cpo.toFixed(3); $('pw').style.opacity = cwo.toFixed(3);
+    $('pc').style.transform = chap === 'f' ? 'translateX(60px)' : ''; $('pw').style.transform = chap === 'b' ? 'translateX(-90px)' : '';
     // ---- the Mac mini (beat 2): top face where the row landed, the front face unfolds down, turns round for chapter 02, folds up into the grid ----
     var un = E.settle(P(t, A.ch1 + .48, A.ch1 + .85), 1.1), fo = IO(P(t, A.ch3 + .36, A.ch3 + .76)), miniOn = t >= A.ch1 + .5 && t < A.ch3 + .38;
     $('mini').style.visibility = miniOn ? 'visible' : 'hidden';
@@ -771,8 +788,8 @@ var KM = (function(){
     $('boot').setAttribute('transform', 'translate(' + port.x + ',' + (port.y + 4) + ')'); $('boot').style.opacity = cl(cd * 3).toFixed(3);
     var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1 && sx > .5;
     [].forEach.call($('pl').children, function(cn, j){ var s = 1 - (((t - A.ch1) / trip + j / NP) % 1 + 1) % 1, pt = $('cp').getPointAtLength(L * s);
-      cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '3.4' : '2.8');
-      cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 4px rgba(245,180,80,.9))' : 'drop-shadow(0 0 3px rgba(220,230,240,.6))'; });
+      cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '5' : '4.2');
+      cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; });
     // ---- the compare grid (beat 3): unfolds out of the top face, its BACK plate rises on "back", folds into the five cards for the loop ----
     var gf = IO(P(t, A.ch3 + .36, A.ch3 + .86)), gridOn = t >= A.ch3 + .36 && t < A.loop + .05;
     $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), lerpB(TOPF, GRID, gf));
