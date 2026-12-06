@@ -2431,3 +2431,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: render 1 (Showreel run 47646891396) Output QA PASS; reviewer v1 NOT READY on 3 items, all fixed on the client's go: slot rims light one by one 0.3-1.05 s (F1), the loop seam splits into the cards while the grid rows are readable (no blank slab), the grid rows fade in as the grid unfolds. PREFLIGHT-ALL PASS c9ef50ac. Earlier this session: topic, scene, stills v1/v2, drafts 1-3 (draft 3 PASS d035ec89), render 1.
 - Lesson: a still frame 0 fails F1 (motion by 0.5 s); a z-index inside a non-stacking parent (the row's cover) can sit above a later sibling (the grid); a child's own visibility:visible shows through a hidden parent.
 - Left: ONE Draft, then render 2 and Output QA if it passes; reviewer v2 via the owner chat.
+
+## 2026-12-07 · claude/review-web-63-tel · Reviewer: showreel-63-tel v1
+- Done: judged the final MP4 (16.6 s) against the direction card, premium-standard, owner-bar and the studio rules. CRITIC: NOT READY (v1): the 9-15.3 s call-sheet hold is dead and its lower band blank, and the loop return (15.7-16.2 s) ghosts the card and crosses two headlines. Captions entry left hidden. EXACT FIX in review/web/showreel-63-tel.md.
+- Lesson: a calm hold needs one slow thing alive inside the object; a payoff sheet that never dials states the result, it does not show it.
+- Left: the builder applies the fix; render 3 needs the owner chat's yes with a cost estimate.
