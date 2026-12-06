@@ -2567,3 +2567,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/c3-road-words-oqa3 · Builder: showreel-c3-road-words render 3 Output QA PASS
 - Done: draft 3 PASS 78148307 (run 47669742417), MUTCD 3B.20 lines 05 and 07 re-read (Sources run 47669740536), render 3 run 47670388162 (parts=3) OUTPUT QA: PASS; the three reviewer v2 points checked on the final MP4 frames. Item 13 updated. Still hidden until the reviewer's CRITIC: READY.
 - Left: the reviewer's pass on render 3; the owner chat unhides on READY.
+## 2026-12-06 · claude/review-tech-ear-seal-v2 · Reviewer: showreel-tech-ear-seal render 2 READY (v2)
+- Done: judged run 47670046977 (0.25 s plus 60 fps at 13.2-14.7 and 15.8-17.3 s): no panel cross-fade or text overlap, LEAK and SEAL clear, SEAL held about 2 s, loop returns to frame 0; LUFS -13.9, N14 +6.6 dB (WARN, hits level with the voice). "CRITIC: READY (v2)" written, style record from the MP4. captions.json stays hidden:true: the visible entry fails check (quickmyth the day after mini-ports, rules-tech.md Rotation).
+- Left: the owner chat picks a different posting day or an honest format, sets hidden:false, posts at 14:00 IST. Note: support.apple.com/en-us/119849 does not carry "Good Seal" / "Adjust or try a different ear tip" as labels (it has them as prose); the rows are a paraphrase. Optional: 0.08 s empty tag plate at 14.5 s.
+- Lesson: check an "Apple's wording" claim against the page itself; a page that says "a good seal" does not contain a label "Good Seal".
