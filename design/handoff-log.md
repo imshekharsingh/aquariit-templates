@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2026-12-06 · claude/app-stills-ready-line · Owner chat: tech stills missing from "Stills to check"
+- The app hid a sheet when its review file contained "CRITIC: READY" anywhere; the tech review title says "hidden until CRITIC: READY", so showreel-tech-mini-ports never showed. Now only a verdict line starting with CRITIC: READY counts (src/worker.js stillsApi).
+
 ## 2026-12-06 · claude/web-dark-light-alternate · owner chat: web alternates dark and light
 - Client 6 Dec: web follows dark - light - dark. rules-web.md item 8: 7 Dec dark, 8 Dec light, and on; the builder takes the opposite of the previous web reel's look.
 - 6 Dec: all three reels READY and visible for 14:00 IST (web 61-selectall v2, tech clipboard v2, Turns Out push-door v3 after a 3rd render the client approved up to $5; real Turns Out cost about $2.71 builder plus the reviewer session at $7.19 lifetime, over the $5).
