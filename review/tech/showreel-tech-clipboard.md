@@ -47,7 +47,6 @@ PREMIUM: animation 8/10 (builder: every scene change a move, the copy-arc-paste 
 ## Builder, draft 3 (run 47577274767, 6 Dec): DRAFT: FAIL FLICKER only (12.33 s "Same" settling with an overshoot, 18.00 s the mail sheet returning; jump 9.33 s the row icon vanishing at the morph); N7 0.43 s and N14 +19 ms now PASS. Fixed: big words land with no overshoot, the mail sheet lifts 60 px and clears (no long slide), the row fades under its moving copy, the highlight shows before it fades in. Local probe clean, PREFLIGHT-ALL PASS 6c980703.
 ## Builder, draft 2 (run 47575058519, 6 Dec): DRAFT: FAIL FLICKER only (2.13, 5.93, 8.63, 11.03, 16.30, 18.13 s; jumps 0.27-18.23 s). Real voice: last word 17.2 s of 18.4 s (1.2 s tail), PACE, LOUD -13.9, N14 -1 ms, EDGES, POP, DEAD PASS. Fixed (local 30 fps probe with the output-qa method, tile by tile): no blur on the whole world or the scaling Settings window; held shots hold still (a slow sub-pixel drift snapped sharp text a pixel at a time); pages slide 120-160 px with blur; Notes minimizes into the Dock before Settings grows (the dark window no longer sweeps over the bright note); Settings' content fades before the empty window shrinks; the Dock sits above windows; the flying line has the Notes line's type and lands exactly on it, waits hidden at its start point (a stale position gave a one-frame smear), the bubble's words leave before it lifts; the arc fades as it retracts; caption band declared (qa.subs 0.735-0.795). Local probe: FLICKER none, PREFLIGHT-ALL PASS, FLOW cuts 0, continuity 57 %.
 ## Builder, draft 1 (run 47574658706, 6 Dec): DRAFT: FAIL VOICE only: the config kept watch-unlock's "say" entry for ID, a word this voice does not have. Removed; draft 2.
-PREFLIGHT-ALL: PASS b65e55e5 (showreel-tech-clipboard, 15 s)
 
 ## Critic v1 (independent reviewer, 6 Dec, render 1 = Showreel run 47579328205, 18.7 s, 1080x1920 60 fps)
 Judged on the real MP4 (reel-fetch): 0.25 s sheets at 270x480, 60 fps strip 2.45-2.70 s, 8 fps strips 5.75-7.0, 10.75-12.0, 17.4-18.7 s; actual-size 270x480 crops at 2.0, 10.75, 13.0, 17.0 s; ebur128.
@@ -69,3 +68,12 @@ EXACT FIX (v1 -> render 2):
 3. 12.9-14.4 s caveat: "ON · WITHIN 10 M" in amber #f2a65a, bold sans, 18 css (36 px at the wide shot) or more, on a dark pill; must read at 270x480.
 4. 17.9-18.2 s loop: no cross-fade and no dim: the old phone lines slide up out, then the mail sheet slides in from below (never overlapping), the hook drops back; the frame stays lit.
 Then draft, ONE render (render 2), Output QA, re-judge.
+
+## Builder, critic v1 fixes for render 2 (6 Dec, owner chat: render 2 approved, cap $3)
+1. Settings grows out of the Dock and shrinks back WITH its content drawn (title bar, rows, the tick): no empty slab at any frame; it scales as one cached layer with a blur from its scale speed (pure function of t), so the glyphs do not alias.
+2. The iPhone bubbles keep their words after the copy; the "Copy" pill becomes the travelling line (it starts where the pill was).
+3. The caveat is a dark pill with amber bold sans "ON · WITHIN 10 M", 20 css (40 px at the wide shot).
+4. The loop stays lit and moves: the Mac no longer sleeps (frame 0 shows the lit wallpaper; the Dock auto-hides in the close-up, the Notes window sits just above the frame); the phone's lines slide up out, then the mail sheet slides in from below (never overlapping); the hook drops back.
+Plus the 2.58 s hand-over: the card melts earlier and the words cross-fade into the Notes line over 0.12 s. Local 30 fps probe: FLICKER none; PREFLIGHT-ALL PASS 1e200908; FLOW cuts 0, continuity 57 %, OVERLAP none.
+## Builder, draft for render 2 (run 47584186281, 6 Dec): DRAFT: PASS 1e200908 (18.7 s, real voice, FLICKER none); WARN N14 hits +6.8 dB (rule 6.5), N5, N4 43 %, LICENCE. Next: render 2.
+PREFLIGHT-ALL: PASS 1e200908 (showreel-tech-clipboard, 16 s)
