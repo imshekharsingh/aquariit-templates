@@ -2,7 +2,7 @@
  "name": "showreel-63-tel",
  "seek": "scripts/explainer/tel.html",
  "style": "App ref 37's single-component pattern, light day (rules-web 8), owner chat round 1 (6 Dec): ONE invented plumber's contact card at 88 % width on an off-white ground (the next listing peeking below), ONE link-blue accent (hue 224), red only on the fault; three beats: BROKEN (a tap on the phone number only selects '7946' and pops a Copy bubble), FIX (the camera pushes in on the number until it fills about 90 % of the width while <a href=\"tel:...\"> types under it and the digits turn into a blue underlined link), PAYOFF (one tap and our drawn call sheet slides up over the lower half with the number in it), then the sheet drops and the camera pulls back to frame 0. One headline per beat, each beat held 1.5 s or more, at most two things moving at once; 60 px captions low.",
- "dur": 17,
+ "dur": 16.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,
@@ -55,7 +55,7 @@
   "textclear_ok": [
    [
     0,
-    17,
+    16.6,
     "one component on purpose: the Copy bubble of the broken tap sits over the card's second line as the real selection menu does; the call sheet covers the card's lower half in the payoff"
    ]
   ]
@@ -89,7 +89,7 @@
  ],
  "max_len": 19.5,
  "calm": {
-  "dur": 17,
+  "dur": 16.6,
   "beats": [
    [
     0,
@@ -103,7 +103,7 @@
    ],
    [
     7.88954,
-    17,
+    16.6,
     "payoff"
    ]
   ],
@@ -118,11 +118,11 @@
    ],
    [
     7.88954,
-    15.7
+    15.3
    ],
    [
-    15.7,
-    17,
+    15.3,
+    16.6,
     "loop"
    ]
   ],
@@ -158,23 +158,23 @@
     "call sheet"
    ],
    [
-    15.7,
-    16.15,
+    15.3,
+    15.75,
     "call sheet"
    ],
    [
+    15.8,
     16.2,
-    16.599999999999998,
     "camera"
    ],
    [
+    15.8,
     16.2,
-    16.599999999999998,
     "card: back to frame 0"
    ],
    [
-    16.6,
-    16.950000000000003,
+    16.200000000000003,
+    16.550000000000004,
     "headline"
    ]
   ]
