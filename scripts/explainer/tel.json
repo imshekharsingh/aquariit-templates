@@ -1,0 +1,206 @@
+{
+ "name": "showreel-63-tel",
+ "seek": "scripts/explainer/tel.html",
+ "style": "App ref 37's pattern on the 62-clamp calm template, light day (rules-web 8): ONE invented plumber's contact card at 88 % width on an empty off-white ground, ONE link-blue accent (hue 224), red only on the fault; three beats: BROKEN (a tap on the phone number only selects '7946' and pops a Copy bubble), FIX in two morphs of the same card (the photo slides away for a code panel with <a href=\"tel:...\"> and a big 1 TAP while the number turns into a blue underlined link; then one tap and the Call bar rises out of the card's bottom edge), PROOF (plain text above the link, stacked), then the card grows back into frame 0. One headline per beat, each beat held 1.5 s or more, at most two things moving at once; 60 px captions low.",
+ "dur": 17.8,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.25,
+ "grain": 2,
+ "vignette": false,
+ "cover": 3.8,
+ "palette": "black",
+ "voice": {
+  "text": "Why won't this number call? Make it a link: tel, colon, then the number. Plain text only gets selected. With the link, one tap opens the dialler, ready to call. Side by side, only the link calls. Follow for one fix a day.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.3,
+  "at": [
+   1.7,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "say": {},
+ "qa": {
+  "focus": {
+   "demo": [
+    27,
+    230,
+    502,
+    720
+   ],
+   "subject": [
+    27,
+    230,
+    502,
+    720
+   ],
+   "from": 0.3,
+   "to": 2.2
+  },
+  "mute": {
+   "before": {
+    "say": "call"
+   },
+   "after": [
+    2.6,
+    4.1
+   ],
+   "span": 1.5
+  },
+  "textclear_ok": [
+   [
+    0,
+    17.8,
+    "one component on purpose (app ref 37's pattern): the Copy bubble of the broken tap sits over the card's second line as the real selection menu does, and the proof crops both cards to name, number and Call bar"
+   ]
+  ]
+ },
+ "caption": "Why won't this number call? 📞 On a phone, a number in plain text is just text: a tap selects it, it doesn't dial.\n\nThe fix is one link:\n\n<a href=\"tel:+442079460321\">020 7946 0321</a>\n\nLinks can use any URL scheme browsers support, including tel: for phone numbers (MDN), and phones dial it in one tap. Write the number in full international form after tel:, no spaces.\n\n💾 Save this for your next contact page, and send it to the friend whose shop site has a number nobody can tap.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "tel link",
+  "href tel",
+  "click to call html",
+  "phone number link",
+  "html a tag",
+  "web dev tips",
+  "contact page"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#html",
+  "#webdev",
+  "#frontenddev",
+  "#webdevelopment"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+   "note": "MDN <a> (page source mdn/content, read 6 Dec 2026): href: 'Links are not restricted to HTTP-based URLs — they can use any URL scheme supported by browsers: Telephone numbers with tel: URLs'; example <a href=\"tel:+49.157.0156\">; 'tel: link behavior varies with device capabilities: Cellular devices autodial the number.'"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/html/elements/a.json",
+   "note": "browser-compat-data html.elements.a.href (read 6 Dec 2026): Chrome 1, Edge 12, Firefox 1, Safari 1, mirrored on Android and iOS."
+  }
+ ],
+ "max_len": 19.5,
+ "calm": {
+  "dur": 17.8,
+  "beats": [
+   [
+    0,
+    2.2,
+    "broken"
+   ],
+   [
+    2.2,
+    11.609029999999999,
+    "fix"
+   ],
+   [
+    11.609029999999999,
+    17.8,
+    "proof"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.2
+   ],
+   [
+    2.2,
+    7.88954
+   ],
+   [
+    7.88954,
+    11.609029999999999
+   ],
+   [
+    11.609029999999999,
+    16.5
+   ],
+   [
+    16.5,
+    17.8,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.25,
+    0.7,
+    "number"
+   ],
+   [
+    2.2,
+    2.5500000000000003,
+    "headline"
+   ],
+   [
+    2.6,
+    3.0500000000000003,
+    "media"
+   ],
+   [
+    2.6,
+    3.0500000000000003,
+    "number"
+   ],
+   [
+    7.88954,
+    8.23954,
+    "headline"
+   ],
+   [
+    8.28954,
+    8.73954,
+    "call bar"
+   ],
+   [
+    11.609029999999999,
+    11.959029999999998,
+    "headline"
+   ],
+   [
+    12.00903,
+    12.50903,
+    "fixed card"
+   ],
+   [
+    12.00903,
+    12.50903,
+    "broken card"
+   ],
+   [
+    16.5,
+    16.95,
+    "fixed card"
+   ],
+   [
+    16.5,
+    16.95,
+    "broken card"
+   ],
+   [
+    17,
+    17.4,
+    "media"
+   ],
+   [
+    17,
+    17.4,
+    "call bar"
+   ],
+   [
+    17.400000000000002,
+    17.750000000000004,
+    "headline"
+   ]
+  ]
+ }
+}
