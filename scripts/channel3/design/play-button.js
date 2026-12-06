@@ -7,7 +7,7 @@
    (+1/6 WIDTH · LEVEL), a proof hold, then both tip back to frame 0 (the last frame is frame 0).
    Facts (geometry, checked by hand): for a triangle with a flat side and the opposite point, the width at x falls linearly, so 3/4 of its
    area lies on the flat side of its box's centre line; its centroid sits 1/3 of the width from the flat side, 1/6 left of the box centre.
-   Perception: the seen centre of a shape sits near its centre of area (perception studies, sources in the config). */
+   The voice says only the geometry (owner chat, 6 Dec: facts on screen and in voice checked on a source we can read). */
 
 /*css:begin*/
 #hook{top:150px}
@@ -52,7 +52,7 @@
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
   // five spoken sentences (A1 17-19 s; the first names what is visible and says the turn by 3 s)
-  var TEXT = "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.";
+  var TEXT = "This play button is centred. That's the mistake. The triangle's weight sits left, not its box. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.";
   var DUR = 17.6, V, PH, A = {};
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', INK2 = '#5C564B', CREAM = '#FBF8F2';
   // the play button, in screen coordinates (396 x 245): the disc at the screen centre, the triangle 95 wide x 110 high, centred by its box
@@ -100,8 +100,8 @@
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(4); KM.reset(DUR);
-    A.mistake = at('mistake'); A.eye = at('eye'); A.box = at('box'); A.three = at('Three'); A.left = at('left'); A.slide = at('slide'); A.right = at('right');
-    A.sixth = at('sixth'); A.centred = at('centred'); A.centred2 = at('centred', 2); A.boxw = at('box'); A.weight = at('weight'); A.turns = at('Turns'); A.bal = at('balanced'); A.end = V.end - V.lead;
+    A.mistake = at('mistake'); A.eye = at('weight'); A.box = at('box'); A.three = at('Three'); A.left = at('left', 2); A.slide = at('slide'); A.right = at('right');
+    A.sixth = at('sixth'); A.centred = at('centred'); A.centred2 = at('centred', 2); A.boxw = at('box'); A.weight = at('weight', 2); A.turns = at('Turns'); A.bal = at('balanced'); A.end = V.end - V.lead;
     A.dip = .2;                       // beat 1: the beam dips a little further (the problem is happening by 0.6 s)
     A.tip = A.three - .05;            // beat 2: tips to 75 | 25
     A.zi = at('So') - .05;              // beat 3: the camera pushes in on the button (0.45 s) ...

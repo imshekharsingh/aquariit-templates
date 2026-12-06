@@ -11,7 +11,7 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.",
+  "text": "This play button is centred. That's the mistake. The triangle's weight sits left, not its box. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.",
   "voice": "af_heart",
   "speed": 0.95,
   "gap": [
@@ -28,7 +28,7 @@
   "change": "ref 35 pattern: the red pencil line as a beam on a pivot, one readout a beat, 3 calm beats (refs-report-2026-12-06b)",
   "vs": "median"
  },
- "caption": "This play button is perfectly centred. That's why it looks wrong. ▶️\n\nTurns out, your eye centres a shape by its weight, not by the box around it. Three quarters of a play triangle sits on its flat side, so a box-centred triangle looks shoved left.\n\nThe fix: slide it right until its centre of weight sits on the circle's centre, about a sixth of its width.\n\nSend this to the friend who centres everything by the numbers. Did you see it lean left before the beam did?",
+ "caption": "This play button is perfectly centred. That's why it looks wrong. ▶️\n\nTurns out, a play triangle is heavy on its flat side: three quarters of its area sits left of its box's centre, and its centre of weight is a sixth of its width off to the left.\n\nThe fix: slide it right by that sixth, so its centre of weight sits on the circle's centre.\n\nSend this to the friend who centres everything by the numbers. Did you see it lean left before the beam did?",
  "keywords": [
   "optical centre play button",
   "play button not centered",
@@ -50,12 +50,8 @@
    "url": "https://mathworld.wolfram.com/TriangleCentroid.html"
   },
   {
-   "title": "Anstis, Gregory & Heard (2009), The triangle bisection illusion, Perception 38 (UWE repository record): observers judge a triangle by its centre of area or gravity",
-   "url": "https://uwe-repository.worktribe.com/output/1000535"
-  },
-  {
-   "title": "Davi, Doyle & Proffitt (1992), The role of symmetry in determining perceived centers within shapes, Perception & Psychophysics 52 (perceived centres of flat figures)",
-   "url": "https://uva.theopenscholar.com/dennis-proffitt/publications/role-symmetry-determining-perceived-centers-within-shapes"
+   "title": "Centroid (Wikipedia), section Of a triangle: the centroid is one third of the way from each side to the opposite vertex",
+   "url": "https://en.wikipedia.org/wiki/Centroid"
   }
  ],
  "qa": {
