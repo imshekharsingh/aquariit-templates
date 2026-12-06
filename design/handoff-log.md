@@ -2470,3 +2470,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done (owner chat "(b)-lite"): static road baked once into scripts/channel3/road-words-road.jpg (1.5x, 1 MB) and the AHEAD paint wear into a mask road-words-wear.png (only AHEAD and the measures are live); chips scale in with out3 (no overshoot: the draft FLICKER warning); breaths 0.5-0.6 s and DUR 17.6 so the last word lands about 1.4 s before the end; PREFLIGHT-ALL PASS 14641b02. A local seek now takes well under 0.5 s a frame.
 - Left: ONE draft; on PASS render 2 with parts=3, Output QA, "render done".
 - Lesson: keep SVG noise filters (feTurbulence) out of anything large or 3D-transformed in a reel scene; bake them into an image once. The draft (540 px, no blur) does not show the render's cost.
+
+## 2026-12-06 · claude/web-tel-fix2-n14 · Builder: showreel-63-tel last draft for N14
+- Done: Draft 4 PASS c10af63f but N14 +6.8 dB (the call tap); the call tap now a soft touch, bed .56; PREFLIGHT-ALL PASS aa0ba818.
+- Left: the last Draft; N14 <= 6.5 and PASS -> render 2, Output QA, "render done"; else stop and report.
