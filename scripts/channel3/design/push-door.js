@@ -207,8 +207,8 @@
     D.bg.style.boxShadow = '0 0 0 3px ' + RED + ',0 0 ' + (24 + 16 * gl).toFixed(0) + 'px ' + (6 + 6 * gl).toFixed(0) + 'px rgba(255,90,69,' + cl(.55 * gl).toFixed(3) + ')';
     D.bg.style.opacity = cl(gl).toFixed(3);
     var pg = live ? E.back(P(t, A.pull1 - .08, A.pull1 + .3), 1.4) : 0;
-    var pin = live ? (1 - Math.cos(Math.PI * P(t, A.handle - .4, A.handle + .4))) / 2 : 0;   // PULL? slides out from behind the bar (clipped at its edge), solid from its first frame
-    D.pq.style.transform = 'translateX(' + ((1 - pin) * 230).toFixed(1) + 'px) scale(' + (1 + .18 * Math.sin(Math.PI * P(t, A.pull1 - .08, A.pull1 + .4)) * (live ? 1 : 0)).toFixed(4) + ')';
+    var pin = live ? E.out3(P(t, A.handle - .3, A.handle + .25)) : 0;   // PULL? grows out of the bar's edge (origin at its right end), solid; a sideways slide stepped its repeating capitals a letter pitch every 2 frames (A-B-A)   // PULL? slides out from behind the bar (clipped at its edge), solid from its first frame
+    D.pq.style.transform = 'scale(' + (.04 + .96 * pin).toFixed(4) + ') scale(' + (1 + .18 * Math.sin(Math.PI * P(t, A.pull1 - .08, A.pull1 + .4)) * (live ? 1 : 0)).toFixed(4) + ')';
     // the arrow toward you: a red curve off the bar, its head swelling out of the glass on each tug and in a slow beat between
     // the arrow toward you: a red arrow curving out of the bar and down at the viewer; it swells and its shadow drops away (it leaves the glass),
     // and a ghost copy keeps flying out past it (bigger, fading), so it reads as coming at you, not as "left"
