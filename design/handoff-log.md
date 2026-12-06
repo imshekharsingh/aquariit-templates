@@ -2406,3 +2406,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: ONE draft, run 47652298770: DRAFT PASS cf79f731 (14 pass, 4 warn); draft.md committed. Misses reported, not fixed (no second draft per the owner chat): last word 2.3 s before the end (target 1.2-1.5); WARN FLICKER at the "6 FT+" chip's overshoot pop (about 5.7 s).
 - Left: ONE render, Output QA, "render done" to the owner chat, reviewer.
 - Lesson: an E.back (overshoot) scale-in on a small text chip reads as a one-frame A-B-A flicker in the draft (no motion blur); use out3 for chips with text.
+## 2026-12-06 · claude/web-tel-draft2b · Builder: showreel-63-tel fixes for draft 2 (owner chat option b)
+- Done: the listing reflows up under the pushed-in card (no empty lower band), hits 1.2 dB lower (N14), DUR 16.6 s, the sheet's words clipped at the caption line. SPREAD measured locally with Output QA's formula on frames every 0.5 s: draft-1 scene 10.7 % (the draft said 11 %, worst 38 %: the method matches), fixed scene 1.5 %. PREFLIGHT-ALL PASS 6df3b1b3.
+- Left: ONE Draft 2; PASS -> ONE render, Output QA, "render done"; FAIL -> stop for good and report.
+- Lesson: SPREAD is not in the local preflight; the 15-line numpy copy of spread_check on 0.5 s screenshots reproduces the draft's number, so measure it before spending a draft.
