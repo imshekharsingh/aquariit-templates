@@ -110,7 +110,7 @@
     // beat 3: AHEAD shrinks to plain proportions (stretch SY -> 1) and its paint warms to vermilion; back to stretched on the loop
     var q = E.inOut3(P(t, A.sq, A.sq + .45)) * (1 - E.inOut3(P(t, A.back, A.back + .5))), sy = mix(SY, 1, q);
     $('tAhead').setAttribute('transform', 'translate(0 ' + (O + 186) + ') scale(1 ' + sy.toFixed(4) + ') translate(0 ' + (-(O + 186)) + ')');
-    $('tAhead').setAttribute('fill', 'rgb(' + [mix(243, 217, q), mix(240, 58, q), mix(232, 34, q)].map(Math.round).join(',') + ')');
+    $('tAhead').setAttribute('fill', 'rgb(' + [mix(243, 246, q), mix(240, 84, q), mix(232, 56, q)].map(Math.round).join(',') + ')');
     // beat 1 landings: the red measure runs up STOP (by 0.6 s), "6 FT+" lands on "six"; both leave before the tilt
     var mo = E.inOut3(P(t, A.now - .1, A.now + .3));
     $('meas').style.strokeDashoffset = (1 - E.out3(P(t, A.mark, A.mark + .4)) * (1 - mo)).toFixed(4);
