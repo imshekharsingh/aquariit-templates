@@ -20,4 +20,4 @@ Safety (design/safety.md): all copy original; no brand, logo, person, hand, limb
 12. Review file: PASS: this file.
 13. After the render: PENDING
 
-STILLS CHECK: pending the owner chat's pass on sheet v2 (builder session_01AYvWRjsRTQJ4EYVrgtLqkq, 6 Dec 2026).
+STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec) (session_01AYvWRiRctjzHvAhcUUzPv6: the driver's view reads as a real road; draft note: the red squashed AHEAD a touch brighter, done: #F65438). Draft and render held until the client's approval in the app or the owner chat's go.

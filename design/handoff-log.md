@@ -2356,3 +2356,7 @@ Format (at most 6 lines):
 - Done: owner chat round 1 fixes 1-3 on the sheet: the road fills 92 % of the width down to 76.9 % with the caption right under it (readout line dropped; SUBJECT FILL 61 %); beat 2 is a true driver's view (a 1800-long, two-lane road plane with gravel verges tips back 77 deg about the window's near edge and comes 1.6x closer, so the lane lines run to a hazy horizon and the tall letters read normal); beat 3 plain AHEAD is a thin red sliver beside STOP. Hook, red/blue words, measure mark and loop kept. Sheet review/c3/showreel-c3-road-words.stills.jpg replaced (v2); BUILDER-SESSION line in the review file. Local stills: SAFE ZONE ok, OVERLAP none, HOOK clear.
 - Left: the owner chat's pass (STILLS CHECK line) or exact fixes, then Draft, ONE render, Output QA, "render done".
 - Lesson: for a perspective reveal, make the object a window onto a long plane (CSS perspective on the window, rotateX on the plane about the window's near edge): the top view shows only the last part, and the tilt brings in the rest up to a horizon, with no second scene.
+
+## 2026-12-06 · claude/c3-road-words-pass · Builder: showreel-c3-road-words stills pass
+- Done: owner chat pass on stills v2 (merged #2406), STILLS CHECK line in the review file; the squashed AHEAD's red raised to #F65438 for the draft (owner chat's note).
+- Left: HOLD until the client's approval in the app or the owner chat's go; then Draft (real voice sets DUR), ONE render, Output QA, "render done" to the owner chat.
