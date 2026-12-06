@@ -2444,3 +2444,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: client's yes to about $5 more (cap $21 all in). Speed back to 0.95 and 17.4 s; Draft run 47651478947 PASS 4f50f4aa (ENDING 1.5 s), draft.md committed; ONE render, Showreel run 47652231167: OUTPUT QA PASS (-14.0 LUFS, ENDING 1.5 s, ELEMENTS longest gap 1.8 s; WARN FLICKER one-frame jumps at 1.0-1.1 s and 4.1-4.2 s, the pencil ring drawing and retracting). captions.json still hidden.
 - Left: the reviewer (critic) on the MP4, started by the owner chat; unhide only on CRITIC: READY. Stray branch claude/c3-play-button (#2372) to close, not merge.
 - Lesson: voice speed under 0.95 fails PACE outright; fix a long tail with DUR or gaps. The frames job took 59 min with other renders queued, so a one-hour watcher is too short.
+
+## 2026-12-07 · claude/review-tech-ear-seal · Reviewer: showreel-tech-ear-seal v1
+- Done: judged the final MP4 (17.3 s). CRITIC: NOT READY (v1): LEAK/SEAL's E reads as F (earbud covers the bottom arm), the panel fades out in place and ghosts over the hook line and word (13.4-13.9 s), an empty tag plate at 14.0-14.2 s, result strings "Good Seal"/"Try a different size" not found on Apple's pages, N14 +6.6 dB. Captions entry left hidden. EXACT FIX in review/tech/showreel-tech-ear-seal.md.
+- Lesson: a monumental word behind the product must keep each letter's distinguishing strokes (E's bottom arm, A's crossbar) visible; cover at most about 20 %.
+- Left: the builder applies the fix; a new draft and render need the owner chat's yes with a cost estimate.
