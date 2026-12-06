@@ -2492,6 +2492,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: the sheet's visibility toggle removed (owner chat yes); PREFLIGHT-ALL PASS 26bd9362.
 - Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
 
+## 2026-12-06 · claude/tech-ear-seal-fix4 · Builder: showreel-tech-ear-seal panel exit = shrink into Play
+- Done: owner chat's pick (a): the panel leaves by shrinking back into its Play button (0.5 s ease-in, no travel); nothing else changed.
+- Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
 ## 2026-12-06 · claude/tech-ear-seal-draft4-fail · Builder: showreel-tech-ear-seal stopped (draft 4 FAIL)
 - Done: Draft 4 (run 47664279791) FAIL on FLICKER only: A-B-A flicker 13.73-13.93 s while the text-filled panel slides off (0.9 s); every other check passed (N14 PASS since draft 3). Owner chat's limit reached (one draft plus one more): no render 2. draft.md committed.
 - Left (owner chat's call): the reviewer's other three fixes are in the scene (word clear, Apple's wording, hits); only the panel exit blocks. Cheapest exit that avoids sliding text over the frame: the panel's text dims in its first 0.1 s and the slab slides off (an empty slab for about 0.4 s), or the panel shrinks back into the play button (scale, no travel), or it drops behind the earbud (one short move). One more Draft (about $1-2) then render 2.
