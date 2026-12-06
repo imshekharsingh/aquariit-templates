@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/play-button.html",
  "engine": "design",
  "dt": 2,
- "dur": 17.6,
+ "dur": 17.4,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -13,7 +13,7 @@
  "voice": {
   "text": "This play button is centred. That's the mistake. The triangle's weight sits left, not its box. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.",
   "voice": "af_heart",
-  "speed": 0.93,
+  "speed": 0.95,
   "gap": [
    0.3,
    0.4,
