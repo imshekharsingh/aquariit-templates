@@ -2422,3 +2422,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/web-tel-draft3 · Builder: showreel-63-tel bed .5 for the last draft
 - Done: bed gain .3 -> .5 (owner chat option b, N14); PREFLIGHT-ALL PASS e0e6e3d9.
 - Left: Draft 3 (the last); PASS -> ONE render, Output QA, "render done"; FAIL -> stop for good.
+
+## 2026-12-06 · claude/web-tel-draft3-pass · Builder: showreel-63-tel draft 3 PASS, render next
+- Done: Draft 3 (run 47654247424) DRAFT: PASS e0e6e3d9; N14 PASS (+5.6 dB, bed 13 dB under the voice); draft.md rebuilt from the run log (the artifact zip host was refused this time; draft 2's was allowed); review gate PASS.
+- Left: ONE render (Showreel on main), Output QA, "render done" to the owner chat.
