@@ -694,7 +694,7 @@ var KM = (function(){
     A.press = Math.max(A.pin + .8, at('test', 1, A.pin + 1.2) - .05);   // Play pressed on "test"; the results rise 0.3 s later
     A.cr = [at('settings', 1, A.press + .5), at('bluetooth', 1, A.press + 1.1), at('airpods', 1, A.press + 1.7)];
     A.pout = (S[4] || 12.3) - .55;  // beat 3: the panel slides out
-    A.fix = A.pout + .6;   // the tip grows a size as the panel clears (on "Left and right"), the gap closes, LEAK -> SEAL; held 1.5 s+ before the loop
+    A.fix = A.pout + .9;   // the tip grows a size as the panel clears (on "Left and right"), the gap closes, LEAK -> SEAL; held 1.5 s+ before the loop
     A.loop = DUR - .85;             // back to frame 0: the tip shrinks to M, SEAL -> LEAK, the tag retracts
     window.COVER = 0.4; window.ANCH = A;
     // deliberate calm holds (owner chat, 6 Dec: fewer, calmer beats, each held still and readable 1.5 s+); dust, light breathing and the leak particles keep them alive
@@ -750,7 +750,8 @@ var KM = (function(){
       ln.setAttribute('x1', xs.toFixed(2)); ln.setAttribute('x2', xe.toFixed(2)); ln.setAttribute('y1', g.toFixed(2)); ln.setAttribute('y2', g.toFixed(2)); ln.setAttribute('stroke', sc > .5 ? KEY : AMB); ln.style.opacity = (o * .9).toFixed(3); ln.style.filter = 'drop-shadow(0 0 4px ' + (sc > .5 ? 'rgba(143,186,255,.9)' : 'rgba(255,154,90,.95)') + ')'; }); });
     // ---- the monumental word: LEAK -> SEAL on the fix -> LEAK on the loop, each a lift in place; its light follows the seal ----
     var ns = t >= A.fix && t < A.loop ? 1 : 0, sw = ns === 1 ? A.fix : A.loop, rk = t < A.fix ? 1 : P(t, sw, sw + .42);
-    roll('w', WORDS, rk, ns, 1 - ns); $('mw').style.opacity = t >= A.pin + .45 && t < A.pout ? 0 : 1;   // fully under the panel: hidden (no change seen)
+    roll('w', WORDS, rk, ns, 1 - ns); var hid = t >= A.pin + .45 && t < A.pout + .5, lf = t >= A.pout + .5 && t < A.pout + .85 ? IO(P(t, A.pout + .5, A.pout + .85)) : 1; lf = hid ? 0 : lf;
+    ['mw', 'hk'].forEach(function(id){ $(id).style.opacity = lf.toFixed(3); $(id).style.transform = 'translateY(' + (16 * (1 - lf)).toFixed(2) + 'px)'; });   // hidden under the panel and while it shrinks; then they lift back in (0.35 s, 16 px) once it is gone (owner chat 6 Dec: a reveal by uncovering read as a jump in draft 6)
     $('mw').style.filter = 'drop-shadow(0 6px 26px ' + (sc > .5 ? 'rgba(143,186,255,' + (.35 * sc).toFixed(3) + ')' : 'rgba(255,154,90,' + (.22 * leak).toFixed(3) + ')') + ')';
     // ---- the tag: a leader draws from the tip down to a chip (beat 1's move), its text changes on the fix, it retracts for the loop ----
     var ty = 358.4 + (120 + R * .55) * 1.18 + fy, tx = 146, ld = IO(P(t, A.tag, A.tag + .4)) * (1 - IO(P(t, A.loop - .1, A.loop + .3))), cy0 = 650;
