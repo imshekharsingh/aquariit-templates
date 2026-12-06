@@ -2252,3 +2252,8 @@ Format (at most 6 lines):
 - Lesson: READY alone does not make a reel Ready to post; the builder's "hidden until READY" entry needs this flip. Next: the reviewer or the builder flips it in the same branch as the READY line.
 - Draft 6 (run 47585422245): DRAFT: PASS de15c60c, but FLICKER WARN 3.17-3.43 s at 42.7 (the question sliding off at 57 px a frame, and PULL?'s repeating capitals stepping a letter pitch every 2 frames, the A-B-A trap). Both slides are now sine eases over 0.8 s (about half the speed). The unblurred 30 fps draft overstates this: render 1 read 4.5 where draft 1 read 16.7.
 - Draft 7 (run 47586472049): PASS 240031bc but FLICKER 53.9 at 3.30-3.57 s: PULL? sliding sideways steps its capitals a letter pitch every 2 frames. PULL? now grows out of the bar's edge (scale from its right end, solid); local A-B-A probe back to the camera-push baseline (about 29, which rendered at 4.5 in render 1).
+
+## 2026-12-06 · claude/tech-clipboard-r2 · Builder: showreel-tech-clipboard render 2
+- Done: critic v1 EXACT FIX 1-4 plus the 2.58 s hand-over jump, drafted (run 47584186281, PASS 1e200908), ONE render 2 (Showreel run 47587649135): OUTPUT QA PASS, 18.7 s, FLICKER none; WARN N14 +6.7 dB, N5, LICENCE. MP4 in R2 (v2). Caption entry stays hidden until CRITIC: READY.
+- Lesson: drawing a scaling window's content from the first frame needs a scale-speed blur (pure function of t) or its glyphs alias; a window that closes during a camera zoom reads as a one-frame JUMP: keep it open and out of frame instead. My merge wait used merge-base --is-ancestor, which never sees a squash merge: check the file on origin/main instead.
+- Next: the reviewer (critic v2) via the owner chat; a 3rd render needs the client.
