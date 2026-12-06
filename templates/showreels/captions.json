@@ -4382,7 +4382,7 @@
   "palette": "black",
   "postAt": "14:00",
   "postOn": "2026-12-06",
-  "hidden": true,
+  "hidden": false,
   "style": {
    "firstSecondTension": "yes",
    "hero": "one checkout page filling the frame whose coupon code is grabbed one word at a time",
