@@ -2535,3 +2535,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: render 2 run 47664282425 (parts=3) OUTPUT QA: PASS (warns: FLICKER small at 0.70 s, LOOK waived, LICENCE); item 13 in the review file. Still hidden until the reviewer's CRITIC: READY.
 - Left: the reviewer (independent session) on the final MP4; the owner chat unhides on READY.
 - Lesson: `gh run download` can be refused by the session proxy (artifact blob host); read the lines from the run log instead and say so in the review file.
+
+## 2026-12-06 · claude/tech-ear-seal-draft6-fail · Builder: showreel-tech-ear-seal draft 6 FAIL, stopped
+- Done: Draft 6 (run 47668180659) FAIL on FLICKER only: one jump 13.60-13.70 s (22.0) mid-shrink, where the panel uncovers the bright LEAK word and hook in about 3 frames. Frame strip committed (review/tech/showreel-tech-ear-seal.draft6-flicker.jpg). Stopped as agreed; render 1 (NOT READY v1) stays the only MP4.
+- Lesson: the draft's FLICKER "jump" reads a large bright area being uncovered quickly (here 316 px white type) as a jump, whatever moves; keep the word hidden under the panel and bring it in with its own move after the panel has gone, or exit the panel over a dim area.
