@@ -2560,3 +2560,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/tech-ear-seal-draft7-pass · Builder: showreel-tech-ear-seal draft 7 PASS
 - Done: Draft 7 (run 47669329711) PASS 776d5566 with FLICKER as a waived WARN; draft.md committed.
 - Left: render 2, Output QA, "render done" to the owner chat.
+
+## 2026-12-06 · claude/review-c3-road-words-v3 · Reviewer: showreel-c3-road-words render 3 READY (v3)
+- Done: judged run 47670388162 frame by frame (0.25 s plus every frame of 0.55-0.85, 8.5-8.7, 10.1-10.3 and 16.2-16.7 s; the MP4 is 30 fps); all three v2 fixes pass (no grey bar at 0.70 s, one caption at a time at 8.6 s, clean one-slot hook swap and no dark road edge at 16.4 s); MUTCD 3B.20 lines 05 and 07 cited and match the screen; "CRITIC: READY (v3)" written, captions.json hidden:false plus style record.
+- Left: the owner chat posts Tue 8 Dec 14:00 IST; optional later: one small landing between 3 and 8.5 s.

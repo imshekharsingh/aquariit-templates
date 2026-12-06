@@ -74,3 +74,34 @@ Found on the render 2 MP4 (reel-fetch, frames at 0.667-0.733, 8.60-8.67, 16.37-1
 PREFLIGHT-ALL PASS 78148307.
 Facts re-read (owner chat): MUTCD 2009 Section 3B.20, Sources runs 47644175988 and 47644965426 (6 Dec) and run 47669740536 (re-read for render 3): "05 Letters and numerals should be 6 feet or more in height." and "07 If a pavement marking word message consists of more than one line of information, it should read in the direction of travel. The first word of the message should be nearest to the road user." Also "Figure 3B-23 Example of Elongated Letters for Word Pavement Markings" and "13 ... elongated for proper proportioning when viewed as a marking".
 Draft 3 run 47669742417: DRAFT PASS 78148307 (14 pass, 4 warn: FLICKER, N4, N5, LICENCE); ENDING 1.4 s; ELEMENTS longest gap 2.0 s. Render 3 dispatched with parts=3.
+
+## REVIEWER VERDICT (v3, independent session, 6 Dec 2026, render 3 = run 47670388162, 1080x1920 30 fps, 17.6 s)
+Frames at phone size every 0.25 s (70 frames) plus every frame of 0.55-0.85, 8.5-8.7, 10.1-10.3 and 16.2-16.7 s. The MP4 is 30 fps, so no 60 fps frames exist; I looked at every real frame. Audio by ebur128: -14.0 LUFS, LRA 1.9. I did not listen to the words (no playback here); D1/D2 timing rests on the draft's PACE 2.59 w/s and ENDING 1.4 s PASS.
+
+v2 NOT READY items on the final MP4:
+1. No grey bar at 0.67-0.70 s: PASS. Frames 0.55-0.85 s show "stretched." clean, with no bar and no change on the hook.
+2. Never two captions at once at 8.6 s: PASS. "drawn long." fades out, then "From the driver's seat," fades in. The 8.5-8.7 s frames show one line at a time, with no frame holding both.
+3. Clean one-slot hook-word swap on the loop, no dark line on the road edge at 16.4 s: PASS. "normal." drops out through the slot's lower edge (16.35-16.5 s), the slot is empty for about 2 frames, then "stretched." rises in (16.5-16.65 s). Only one word is in the slot at a time and neither touches the line above. The road's top edge carries only the soft haze lip, with no dark line.
+Also checked: 10.1-10.3 s (FLICKER warn): "stretched." leaves downward behind the tipping road while the tilt finishes. It is a short, readable exit with no stray bar, so I accept it. The same swap in the other direction at about 12.25 s is clean.
+
+Direction card, premium-standard and owner-bar: all PASS.
+- 3 beats, each held 1.5 s or more: top view 0-9 s, driver's view 10.3-13 s, squash 13.4-16.2 s.
+- Small subject made big: road 92 % wide, letters 3x tall.
+- At most 2 movers at once.
+- Lower band filled (caption + pencil).
+- Real surprise: STOP turns normal in 0.6 s at 9.7-10.3 s.
+- The last frame matches frame 0, so the loop is clean.
+- First second: F1-F7 all yes (measure draws 0.2-0.6 s, fault word 216 px, payoff by 2.9 s).
+- Weakest part is still 3-8.5 s: chips only (TALL, 6 FT+, LONG), but something small lands at least every 2 s.
+- LOOK waived.
+
+Facts: the builder's section, "Facts re-read (owner chat)", cites MUTCD 2009 Section 3B.20 line 05 ("Letters and numerals should be 6 feet or more in height."), line 07 ("The first word of the message should be nearest to the road user."), Figure 3B-23 and line 13. On screen, "6 FT+" matches line 05 and "LONG" matches Figure 3B-23 and line 13. STOP sits nearest the viewer (lower) and AHEAD beyond, which matches line 07. The voice says "American road rules ask for letters six feet or more tall," and the caption says "US road rules (MUTCD 3B.20)", so both match. I could not read mutcd.fhwa.dot.gov myself (blocked in v2, not retried); I accept the quoted lines from three Sources runs (47644175988, 47644965426, 47669740536). The 11th-edition section number is unchecked (no claim depends on it).
+
+Sits next to the ref: yes. Same grammar as ref 29: one lit object alone on the ground, hook above, caption below, change from the object itself, no cuts. The differences (paper, serif, pencil, road) are ours.
+
+Safety (design/safety.md): PASS. All copy original; drawn road with no brand, logo, person, hand or vehicle; facts from a primary source; aiLabel false is right (flat drawn graphics).
+
+PREMIUM (v3): animation 7/10, cleanliness 9/10, premium 7/10.
+
+CRITIC: READY (v3)
+captions.json "hidden": false set in this branch (templates/showreels/captions.json).
