@@ -2523,6 +2523,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 8 (run 47666483527) DRAFT: PASS 5e9697c3 on the draft-7 scene with the POP waiver; POP itself passed (it flips between runs); draft.md from the run log; review gate PASS.
 - Left: render 2, Output QA, "render done".
 
+## 2026-12-06 · claude/tech-ear-seal-fix5 · Builder: showreel-tech-ear-seal shrink eased to a stop
+- Done: owner chat's yes: the panel's shrink into Play is inOut over 0.5 s, slowing to 12 % before it hides. Nothing else changed.
+- Left: ONE Draft (one watcher only); PASS -> render 2, Output QA, "render done"; FAIL on FLICKER -> stop and send the exact frames.
 ## 2026-12-06 · claude/tech-ear-seal-draft5-fail · Builder: showreel-tech-ear-seal draft 5 FAIL, stopped
 - Done: the shrink-into-Play exit (owner chat's pick a); Draft 5 (run 47667087685) FAIL on FLICKER only: one jump at 13.80 s (24.2), the last frame of the shrink (ease-in ends at full speed, then the panel is gone). Stopped as agreed. Waste: an earlier watcher of mine was still waiting for the same merge and dispatched a second, identical Draft (run 47667087655).
 - Left (owner chat's call): the exit would pass with an ease that slows to a stop (out or inOut, 0.5 s) at about 12 % size before it hides, so the last step is tiny.
