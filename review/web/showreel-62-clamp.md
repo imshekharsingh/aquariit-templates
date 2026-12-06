@@ -41,3 +41,5 @@ References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one com
 - MUTE: the window was on "stops" (after the fix) -> qa.mute.after = [2.6, 4.1] (the morph).
 - BULK, DEMO: the subject is one warm-white card on black (ref 37's one lit component); asked the owner chat for the same waiver 61-selectall had.
 - Voice span 88 % -> voice starts at 1.5 s, DUR 18.15 s (target 77-85 %, ending 1.2-1.5 s); the payoff morph stays at 2.6 s.
+
+WAIVED: BULK DEMO (owner chat session_01AYvWRiv7tmZ9knZ21bUX4x, 6 Dec: one warm-white product card on black is the subject, app ref 37 single lit component, as 61-selectall)
