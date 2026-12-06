@@ -182,7 +182,8 @@
     D.inn.style.filter = 'brightness(' + (1 + .4 * op).toFixed(3) + ')';
     for (var i = 0; i < D.pd.length; i++) D.pd[i].style.opacity = (.85 + .15 * Math.sin(2 * Math.PI * t / DUR * 6 + i * 1.7)).toFixed(3);
     // the question rides: no fades; it slides off the top while the camera is close (data-ui lets the door's own words leave the frame edge)
-    var zq = live ? E.inOut3(P(t, A.handle - .3, A.handle + .2)) * (1 - E.inOut3(P(t, A.turns - .2, A.turns + .3))) : 0;
+    var sine = function(k){ return (1 - Math.cos(Math.PI * k)) / 2; };   // a sine ease over 0.8 s: the 300 px word moves about 29 px a frame at its fastest (draft 6: 57 px with in-out cubic over 0.5 s flickered)
+    var zq = live ? sine(P(t, A.handle - .5, A.handle + .3)) * (1 - sine(P(t, A.turns - .45, A.turns + .35))) : 0;
     D.qq.style.opacity = 1; D.qq.style.transform = 'translateY(' + (-320 * zq).toFixed(1) + 'px)';   // while the camera is close the question slides up off the glass, and back down on the pull-backs
     // the question: "pull?" flares on each tug; struck through and answered on the glass later
     D.q2.style.transform = 'scale(' + (1 + .03 * g.k).toFixed(4) + ')';
@@ -206,7 +207,7 @@
     D.bg.style.boxShadow = '0 0 0 3px ' + RED + ',0 0 ' + (24 + 16 * gl).toFixed(0) + 'px ' + (6 + 6 * gl).toFixed(0) + 'px rgba(255,90,69,' + cl(.55 * gl).toFixed(3) + ')';
     D.bg.style.opacity = cl(gl).toFixed(3);
     var pg = live ? E.back(P(t, A.pull1 - .08, A.pull1 + .3), 1.4) : 0;
-    var pin = live ? E.inOut3(P(t, A.handle - .3, A.handle + .2)) : 0;   // PULL? slides out from behind the bar (clipped at its edge), solid from its first frame
+    var pin = live ? (1 - Math.cos(Math.PI * P(t, A.handle - .4, A.handle + .4))) / 2 : 0;   // PULL? slides out from behind the bar (clipped at its edge), solid from its first frame
     D.pq.style.transform = 'translateX(' + ((1 - pin) * 230).toFixed(1) + 'px) scale(' + (1 + .18 * Math.sin(Math.PI * P(t, A.pull1 - .08, A.pull1 + .4)) * (live ? 1 : 0)).toFixed(4) + ')';
     // the arrow toward you: a red curve off the bar, its head swelling out of the glass on each tug and in a slow beat between
     // the arrow toward you: a red arrow curving out of the bar and down at the viewer; it swells and its shadow drops away (it leaves the glass),
