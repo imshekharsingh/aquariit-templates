@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/road-words.html",
  "engine": "design",
  "dt": 2,
- "dur": 18.0,
+ "dur": 17.5,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -11,7 +11,7 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "These road letters look stretched. That's on purpose. US road rules ask for letters six feet or more tall, drawn long. From the driver's seat, the stretch disappears. Paint them normal, and they squash flat. Turns out, they're drawn for your angle.",
+  "text": "These road letters look stretched. That's on purpose. American road rules ask for letters six feet or more tall, drawn long. From the driver's seat, the stretch disappears. Paint them normal, and they squash flat. Turns out, they're drawn for your angle.",
   "voice": "af_heart",
   "speed": 0.95,
   "gap": [
@@ -79,6 +79,10 @@
     19.0,
     "the painted words and the red measure sit on the road tile by design (they are the subject)"
    ]
+  ],
+  "subs": [
+   0.77,
+   0.83
   ]
  },
  "before": {
