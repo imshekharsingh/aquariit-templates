@@ -50,3 +50,17 @@ Draft 3 (run 47644047913): FAIL 5b8dcf54 only VARIETY (61 % vs 60 %, the calm on
 BUILDER-SESSION: session_01AYvWRgdKYfGScstpLCkaSC
 STILLS CHECK: OWNER CHAT PASS (v2 layout, gold v3, 6 Dec)
 PREFLIGHT-ALL: PASS 5b8dcf54 (showreel-62-clamp, 17 s)
+
+## CRITIC (independent reviewer, 6 Dec 2026): final MP4 v1, 18.35 s, 1080x1920, 60 fps
+Looked at: frames every 0.25 s (73 frames, phone size), 60 fps strip 16.8-18.4 s, audio levels (-14.0 LUFS, true peak -2.9 dBFS, no silence over 0.5 s).
+- Measurable targets: a PASS (card x 5-93 %, y 24-75 %, caption under it at ~77 %, headline one line top, "button" red). b PASS (title 2 -> 5 lines and button gone by 0.25-0.5 s, price cut). c PASS (headline "Clamp it to 2 lines" ~2.2 s; morph 2.6-3.05 s, count 5-4-3-2, code line on the card, button back). d PASS (about 9 s, title rolls to a longer name, still 2 lines). e PASS (about 12-13 s: broken above, fixed below, stacked full width, held ~3.8 s, text readable at 390 px). f PASS (3 beats, holds 1.5 s+, at most 2 movers, no cross-fade of the subject, no hands). g PASS (voice ~1.4-16.9 s, last frame = frame 0: card home, photo, 2 unclamped lines, BROKEN 01 / 03, first headline). h PASS (captions one line, at most 6 words, accent words).
+- Accent is gold #ffc24a, not the card's #7cc4ff: changed at Draft 1 for the HUE gate and recorded in this file (Draft 1 notes); one accent, red only on the fault. Accepted. Direction card colour line (i) is stale; note only.
+- 60 fps look 16.8-18.4 s: the card morphs back to the photo cleanly (16.8-17.3 s, no jump, 0.13 s change is the photo sliding in as the code panel leaves, 2 elements at once). The FLICKER at 17.72-17.77 s is the headline swap "Broken vs fixed" -> "Where's the button?": the two headlines are both half-visible for 4 frames (about 0.07 s), masked in their line, no overlap with the card or caption. Visible only frame by frame, reads as the slide; not a fix item.
+- First-second checklist (0, 0.5, 1, 2, 3 s): F1 yes (title grows from 0.1 s), F2 yes (button leaves the card by 0.4 s), F3 yes (a stranger sees the button vanish), F4 no (largest word 80 px headline; the "2" is 240 px but only from 2.6 s), F5 no (card title has more than 12 words, it is the bug itself), F6 yes ("Where did the button go?" names what is visible), F7 yes (fix and count on screen by 3.05 s). 5 of 7, F1-F3 yes: pass.
+- Safe zone: headline from y 13 %, card inside, captions at 77 %, nothing in the right 120 px. Lower band: card + caption end at about 80 %; the rest is the Instagram bottom zone (18 %), so no empty band inside the usable frame.
+- Sound: -14.0 LUFS, peak -2.9 dBFS, calm, voice 3.2 words/s, ending 1.5 s.
+- Sits next to the ref (ref 37): yes, same pattern (one lit component, its states as morphs of the same card, mono counter, one big number in the card, broken vs fixed side by side); our own colours, shop and kettle drawing, not their look. Weaker than the ref on the product art (a simple flat kettle).
+- Safety (design/safety.md): pass, invented shop "Fenwick & Moss", no real brand, Google Fonts, no people. aiLabel false is right (flat drawing).
+- Weak points (not blocking): kettle drawing is simple; a 6 s hold in state 2 moves only by light; F4 (hook word under 130 px).
+
+CRITIC: READY (v1)

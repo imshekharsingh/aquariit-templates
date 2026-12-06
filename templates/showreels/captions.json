@@ -4678,7 +4678,7 @@
    "source": "plan",
    "wordsPerS": 2.8
   },
-  "hidden": true
+  "hidden": false
  },
  "showreel-63-tel": {
   "channel": "web",
