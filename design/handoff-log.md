@@ -2586,3 +2586,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Paused (not deleted) until the client restarts them: evening build, refs + market study, refs check, week check, hourly stall check, and the 04:43 daily owner chat. Not built: the stills approve screen (push refused, session archived, no probe).
 - Lessons: this chat was at lineage depth 8 (no sessions or tasks); yesterday's chat acted as hands. Child pushes were refused by the permission check several times; never work around it, the client approves in that session. Show the client stills only after an owner-chat side-by-side check; run renders only with a go. Don't start work the client didn't ask for in this chat (8 Dec builds were started on a request made in another chat).
 - Waiting on client: whether to switch the 04:43 morning chat back on; who checks the 7 and 8 Dec posts at 14:05.
+
+## 2026-12-06 · claude/handoff-brief-6dec · owner chat (hands): handoff to the handoff account until Tue 8 Dec night
+- All six Mon/Tue reels READY and unhidden on main. All Owner scheduled tasks disabled; no sessions running.
+- design/handoff-tuesday.md: status, costs, paused items, how to work, and a "Report back" section the handoff session fills in. No scheduled tasks in the handoff account; act only on the client's asks (reel feedback, app placement fixes, named asks).
