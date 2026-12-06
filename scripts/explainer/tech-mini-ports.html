@@ -93,7 +93,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 </style>
 </head>
 <body>
-<div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px">
+<div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px;will-change:transform">
 <div id="bg" class="a"></div>
 <div id="lp" class="a"></div>
 <div id="pool" class="a"></div><div id="pc" class="a"></div><div id="pw" class="a"></div>
@@ -133,6 +133,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 </div>
 <svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M 0 0" fill="none" stroke="#2b2d30" stroke-width="9" stroke-linecap="round"/><path id="cph" d="M 0 0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-2)"/><g id="pl"></g><rect id="boot" x="-17" y="-8" width="34" height="16" rx="5" fill="#2e3034" stroke="rgba(255,255,255,.22)" stroke-width="1"/></svg>
 <div id="grid" class="a">
+  <div id="gtop" class="a" style="left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse 34% 30% at 34% 34%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),radial-gradient(ellipse 60% 85% at 38% 30%,#eef0f2 0%,#d9dce0 40%,#c3c7cb 80%,#b3b7bc 100%)"></div>
   <div id="gin" class="a">
     <div id="hot" class="a"></div>
     <div class="gh" style="left:124px">FRONT</div><div class="gh" style="left:290px;color:#b7babd">BACK</div>
@@ -688,10 +689,10 @@ var KM = (function(){
   [['--ink', '#141414'], ['--dim', '#a3a6a8'], ['--acc', '#f5b450']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice, 38 words; facts from Apple's Mac mini Technical Specifications (apple.com/mac-mini/specs), read 6 Dec 2026: front, two USB-C ports with
   // USB 3 (up to 10Gb/s); back, three Thunderbolt 4 (up to 40Gb/s, M6) or Thunderbolt 5 (up to 120Gb/s, M5 Pro) ports; displays over Thunderbolt and HDMI
-  var TEXT = "These five ports look identical. They're not. On a Mac mini, both front ports top out at ten gigabits. The back three are Thunderbolt: at least forty, and they run displays. Fast drives and displays belong in the back.", DUR = 17.8;
+  var TEXT = "These five ports look identical. They're not. On a Mac mini, both front ports top out at ten gigabits. The back three are Thunderbolt: at least forty, and they run displays. Fast drives and displays belong in the back.", DUR = 17.1;
   var AT = [1.5, null, 5.05, 9.05, 13.35];   // sentence starts (the config's voice.at): the voice waits for each beat's move to settle
   var AMB = '#f5b450', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, IO = E.inOut3, TAU = Math.PI * 2;
-  var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .065);
+  var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .08);
   var ROW = { x: 24, y: 318, w: 456, h: 350, r: 16 }, TOPF = { x: 108, y: 404, w: 324, h: 136, r: 18 }, GRID = { x: 24, y: 318, w: 456, h: 330, r: 18 };
   var NAMES = [
     ['Same?', 'Five USB-C ports. One Mac.'],
@@ -744,14 +745,14 @@ var KM = (function(){
   function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.loop ? 3 : 0; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, k, u = t / DUR;
-    var cz = 1 + BR * (1 - Math.cos(TAU * u)); $('cam').style.transformOrigin = '400px 640px'; $('cam').style.transform = 'scale(' + cz.toFixed(5) + ')';
+    var pz = Math.sin(Math.PI * P(t, A.ch1 - .3, A.loop + .45)), cz = 1 + 2 * BR * pz * pz;   /* the push lives between the first fold and the loop, so frame 0's cards never move toward the edges */ $('cam').style.transformOrigin = '400px 640px'; $('cam').style.transform = 'scale(' + cz.toFixed(5) + ')';
     // ---- the set's own life (periodic over the reel, so the last frame is frame 0): light breathing, dust in the light ----
     var LPX = [[0, 270, 440], [A.ch1, 270, 470], [A.ch3, 270, 450], [A.loop, 270, 440]], lx = LPX[0][1], ly = LPX[0][2];
     for (i = 1; i < LPX.length; i++) { var lq = IO(P(t, LPX[i][0], LPX[i][0] + .6)); lx = mix(lx, LPX[i][1], lq); ly = mix(ly, LPX[i][2], lq); }
     $('lp').style.opacity = (.78 + .22 * Math.sin(TAU * u * 2)).toFixed(3); $('lp').style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px)';
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     // ---- the five cards (beat 1) and the two folds that use them: row -> top face (ch1), grid -> row (loop) ----
-    var f1 = IO(P(t, A.ch1, A.ch1 + .5)), g1 = P(t, A.ch1, A.ch1 + .18), lb = IO(P(t, A.loop + .05, A.loop + .5)), lg = P(t, A.loop + .42, A.loop + .62);
+    var f1 = IO(P(t, A.ch1, A.ch1 + .5)), g1 = IO(P(t, A.ch1, A.ch1 + .3)), lb = IO(P(t, A.loop + .05, A.loop + .5)), lg = P(t, A.loop + .42, A.loop + .62);
     var inLoop = t >= A.loop + .05, rowOn = t < A.ch1 + .5 || inLoop;
     var gap = 3 * (inLoop ? lg : 1 - g1), cover = inLoop ? 1 - lg : g1;
     $('row').style.visibility = rowOn ? 'visible' : 'hidden';
@@ -761,7 +762,7 @@ var KM = (function(){
     $('rowbg').style.opacity = cl(cover * 1.4).toFixed(3); $('rowbg').style.zIndex = 3;
     var rr = !inLoop && t < A.ch1 + .2 ? 1 - cl(g1 * 3) : inLoop ? cl(lg) : 0; $('rrefl').style.opacity = rr.toFixed(3); $('rrefl').style.transform = 'translateY(' + (12 * (1 - rr)).toFixed(2) + 'px)';
     [].forEach.call($('rrefl').children, function(el, j){ el.style.left = (j * (cw + gap)).toFixed(2) + 'px'; el.style.width = cw.toFixed(2) + 'px'; });
-    $('rowbg').style.background = inLoop ? 'linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1)' : 'linear-gradient(#e3e5e7,#c4c7cb 50%,#a7abb0)';
+    $('rowbg').style.background = inLoop ? 'linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1)' : 'radial-gradient(ellipse 34% 30% at 34% 34%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),radial-gradient(ellipse 60% 85% at 38% 30%,#eef0f2 0%,#d9dce0 40%,#c3c7cb 80%,#b3b7bc 100%)';
     // beat 1's one move: the five speed plates rise together into the cards (one strip), gone under the fold
     var rv = IO(P(t, A.rev, A.rev + .55)), rvOn = t >= A.rev && t < A.loop;
     $('plates').style.transform = 'translateY(' + (rvOn ? 124 * (1 - rv) : 124).toFixed(2) + 'px)';
@@ -771,34 +772,35 @@ var KM = (function(){
     [].forEach.call($('row').querySelectorAll('.gl,.port i'), function(el){ el.style.opacity = lit.toFixed(3); });
     var chap = t >= A.ch1 + .5 && t < A.loop ? (t < A.ch2 + .6 ? 'f' : 'b') : '', cpo = Math.max(lit, chap === 'f' ? cl(P(t, A.ch1 + .6, A.ch1 + .95)) * (1 - cl(P(t, A.ch2 + .4, A.ch2 + .6))) : 0), cwo = Math.max(lit, chap === 'b' ? cl(P(t, A.ch2 + .6, A.ch2 + .9)) * (1 - cl(P(t, A.loop - .3, A.loop))) : 0);
     $('pc').style.opacity = cpo.toFixed(3); $('pw').style.opacity = cwo.toFixed(3);
-    $('pc').style.transform = chap === 'f' ? 'translateX(60px)' : ''; $('pw').style.transform = chap === 'b' ? 'translateX(-90px)' : '';
+    $('pc').style.transform = 'translateX(30px)'; $('pw').style.transform = 'translateX(-50px)';
     // ---- the Mac mini (beat 2): top face where the row landed, the front face unfolds down, turns round for chapter 02, folds up into the grid ----
-    var un = E.settle(P(t, A.ch1 + .48, A.ch1 + .85), 1.1), fo = IO(P(t, A.ch3 + .36, A.ch3 + .76)), miniOn = t >= A.ch1 + .5 && t < A.ch3 + .38;
+    var un = E.settle(P(t, A.ch1 + .48, A.ch1 + .85), 1.1), fo = IO(P(t, A.ch3 + .36, A.ch3 + .76)), miniOn = t >= A.ch1 + .5 && t < A.ch3 + .8;
     $('mini').style.visibility = miniOn ? 'visible' : 'hidden';
     var faceK = t < A.ch3 ? un : 1 - fo; $('face').style.transform = 'scaleY(' + Math.max(.001, faceK).toFixed(4) + ')';
     $('refl').style.opacity = (.17 * cl(faceK)).toFixed(3); $('shd').style.opacity = cl(.35 + .65 * faceK).toFixed(3); $('foot').style.opacity = cl(faceK * 1.5).toFixed(3);
-    var tk = P(t, A.ch2 + .36, A.ch2 + .86), sx = Math.abs(Math.cos(Math.PI * IO(tk))), back = IO(tk) >= .5;
+    var tk = IO(P(t, A.ch2 + .36, A.ch2 + 1.06)), sx = 1 - .58 * Math.sin(Math.PI * tk), back = tk >= .5, fx = cl((tk - .38) / .24), cvis = cl(Math.abs(tk - .5) / .22);
     $('body').style.transform = 'scaleX(' + Math.max(.02, sx).toFixed(4) + ')'; $('refl').style.transform = 'scaleY(-1) scaleX(' + Math.max(.02, sx).toFixed(4) + ')';
-    $('fF').style.visibility = back ? 'hidden' : 'visible'; $('fB').style.visibility = back ? 'visible' : 'hidden';
+    $('fF').style.opacity = (1 - fx).toFixed(3); $('fB').style.opacity = fx.toFixed(3); $('fF').style.visibility = fx < 1 ? 'visible' : 'hidden'; $('fB').style.visibility = fx > 0 ? 'visible' : 'hidden';
     $('top').style.filter = 'brightness(' + (1 - .12 * Math.sin(Math.PI * cl(tk))).toFixed(3) + ')';
     $('led').style.opacity = (.75 + .25 * Math.sin(TAU * u * 3)).toFixed(3);
     // the cable: draws into the port as the face unfolds, turns with the body, data pulses run along it (front: 1.6 s a trip; back: 0.4 s, 4x faster), leaves with the fold
     var port = back ? PORTB : PORTF, dp = cablePath(port);
     if ($('cp').getAttribute('d') !== dp) { $('cp').setAttribute('d', dp); $('cph').setAttribute('d', dp); }
     var L = $('cp').getTotalLength(), cd = EASE(P(t, A.ch1 + .6, A.ch1 + .95)) * (t < A.ch3 ? 1 : 1 - fo);
-    $('cab').style.visibility = miniOn && cd > 0 ? 'visible' : 'hidden'; $('cab').style.transformOrigin = '270px 0'; $('cab').style.transform = 'scaleX(' + Math.max(.02, sx).toFixed(4) + ')';
+    $('cab').style.visibility = miniOn && cd > 0 ? 'visible' : 'hidden'; $('cab').style.opacity = cvis.toFixed(3); $('cab').style.transformOrigin = '270px 0'; $('cab').style.transform = 'scaleX(' + Math.max(.02, sx).toFixed(4) + ')';
     $('cp').style.strokeDasharray = L.toFixed(1); $('cp').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1); $('cph').style.strokeDasharray = L.toFixed(1); $('cph').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1);
     $('boot').setAttribute('transform', 'translate(' + port.x + ',' + (port.y + 4) + ')'); $('boot').style.opacity = cl(cd * 3).toFixed(3);
-    var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1 && sx > .5;
+    var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1;
     [].forEach.call($('pl').children, function(cn, j){ var s = 1 - (((t - A.ch1) / trip + j / NP) % 1 + 1) % 1, pt = $('cp').getPointAtLength(L * s);
       cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '5' : '4.2');
-      cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; });
+      cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 * cvis : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; });
     // ---- the compare grid (beat 3): unfolds out of the top face, its BACK plate rises on "back", folds into the five cards for the loop ----
     var gf = IO(P(t, A.ch3 + .36, A.ch3 + .86)), gridOn = t >= A.ch3 + .36 && t < A.loop + .05;
-    $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), lerpB(TOPF, GRID, gf));
-    var gw = EASE(P(t, A.ch3 + .7, A.ch3 + 1.05)), gx = IO(P(t, A.loop - .45, A.loop + .05));
-    $('gin').style.clipPath = 'inset(0px 0px ' + ((1 - gw) * 330).toFixed(1) + 'px 0px)'; $('gin').style.transform = 'scale(' + mix(.94, 1, gw).toFixed(4) + ',' + (mix(.94, 1, gw) * (1 - .35 * gx)).toFixed(4) + ')'; $('gin').style.opacity = (1 - gx).toFixed(3);   // the rows fold up and fade as the grid folds into the cards (no wipe: a wipe pops) $('gin').style.transformOrigin = '50% 0';
-    var hk = IO(P(t, A.hot, A.hot + .5)), hr = IO(P(t, A.hot, A.hot + .5)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.clipPath = 'inset(' + (310 * (1 - hr)).toFixed(1) + 'px 0px 0px 0px round 13px)';
+    $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), lerpB(TOPF, GRID, gf)); $('grid').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,' + (.8 * gf).toFixed(3) + ')';
+    $('gtop').style.opacity = (1 - cl(P(t, A.ch3 + .36, A.ch3 + .86))).toFixed(3);
+    var gw = IO(P(t, A.ch3 + .66, A.ch3 + 1.16)), gx = IO(P(t, A.loop - .45, A.loop + .05));
+    $('gin').style.clipPath = 'none'; $('gin').style.transform = 'translateY(' + (18 * (1 - gw)).toFixed(2) + 'px) scale(1,' + (1 - .35 * gx).toFixed(4) + ')'; $('gin').style.opacity = (gw * (1 - gx)).toFixed(3);   // the rows rise in and fold out (no wipe: a wipe jumps)   // the rows fold up and fade as the grid folds into the cards (no wipe: a wipe pops) $('gin').style.transformOrigin = '50% 0';
+    var hk = IO(P(t, A.hot, A.hot + .5)), hr = IO(P(t, A.hot, A.hot + .5)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hr.toFixed(3);
     [].forEach.call($('gin').querySelectorAll('.gh,.gv'), function(el){ var L2 = parseFloat(el.style.left); if (L2 > 280) { var on = cl(hr * 1.3); if (el.classList.contains('gh')) el.style.color = KM.mixCol('#55595f', '#b7babd', on); else if (el.classList.contains('h')) el.style.color = KM.mixCol('#8a5a10', AMB, on); else el.style.color = KM.mixCol('#2b2e32', '#f2f2f0', on); } });
     // ---- the chapter rail: drops in after the first fold, the pill slides to each chapter (0.35 s), lifts out before the loop ----
     var ri = E.settle(P(t, A.ch1 + .5, A.ch1 + .85), 1.1), ro = IO(P(t, A.loop - .5, A.loop - .1)), railOn = t >= A.ch1 + .5 && t < A.loop - .1;
@@ -807,11 +809,11 @@ var KM = (function(){
     $('pill').style.left = px.toFixed(2) + 'px'; $('pill').style.width = pw.toFixed(2) + 'px';
     RI.forEach(function(r, j){ var el = $('r' + j); el.style.left = r.x + 'px'; el.style.width = r.w + 'px'; var ov = cl(1 - Math.abs(px - r.x) / 60); el.style.color = KM.mixCol('#8f9296', '#17191b', ov); });
     // ---- the title slot: "Same?" -> "Front." -> "Back." -> "Back." (amber) -> "Same?", each a 0.35 s roll in place ----
-    var ns = nameState(t), sw = [0, A.ch1, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 4 : ns], rk = ns === 0 && t < A.loop ? 1 : P(t, sw, sw + .45), prev = ns === 0 ? 3 : ns - 1;
+    var ns = nameState(t), sw = [0, A.ch1, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 4 : ns], rk = ns === 0 && t < A.loop ? 1 : P(t, sw, sw + .5), prev = ns === 0 ? 3 : ns - 1;
     // each line rolls in its own clip by its own height (old up and out, new up from below); a line that does not change stays still
     [['h', 114, 0], ['p', 40, 1]].forEach(function(q){ var a = NAMES[ns][q[2]], b = NAMES[prev][q[2]], same = a === b, k = same ? 1 : rk, A1 = $(q[0] + 'A'), B1 = $(q[0] + 'B'), hb = k < 1 ? b : '';
       if (LAST[q[0] + 'A'] !== a) { A1.innerHTML = a; LAST[q[0] + 'A'] = a; } if (LAST[q[0] + 'B'] !== hb) { B1.innerHTML = hb; LAST[q[0] + 'B'] = hb; }
-      var ko = IO(cl(k / .45)), ki = IO(cl((k - .45) / .55)); A1.style.transform = 'translateY(' + (q[1] * (1 - ki)).toFixed(2) + 'px)'; A1.style.visibility = same || ki > 0 ? 'visible' : 'hidden'; B1.style.transform = 'translateY(' + (-q[1] * ko).toFixed(2) + 'px)'; B1.style.visibility = k < 1 && ko < 1 ? 'visible' : 'hidden'; });
+      var ko = IO(cl(k / .4)), ki = IO(cl((k - .4) / .6)); var strip = function(x){ return x.replace(/<[^>]+>/g, ''); }; if (same) { ko = 1; ki = 1; } var mv = 1; if (!same && strip(a) === strip(b)) { ko = IO(k); ki = 1; mv = 0; } A1.style.transform = 'translateY(' + (16 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = ki.toFixed(3); A1.style.visibility = ki > 0 ? 'visible' : 'hidden'; B1.style.transform = 'translateY(' + (-16 * ko * mv).toFixed(2) + 'px)'; B1.style.opacity = (1 - ko).toFixed(3); B1.style.visibility = k < 1 && ko < 1 ? 'visible' : 'hidden';   /* the title lifts out, then the next lifts in (16 px, as watch-unlock's hook): a long roll of 200 px type flickers */ });
     // ---- the phrase caption (71-75 % zone, left from x 5.6 %): spoken words white, the current word lifted in amber ----
     var Wd = V.words, Lw = -.04, ph = null, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - Lw - .04 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - Lw - .04)) ph = PH[i];
