@@ -2491,3 +2491,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/web-tel-pop2 · Builder: showreel-63-tel POP fix (one line)
 - Done: the sheet's visibility toggle removed (owner chat yes); PREFLIGHT-ALL PASS 26bd9362.
 - Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
+
+## 2026-12-06 · claude/tech-ear-seal-fix4 · Builder: showreel-tech-ear-seal panel exit = shrink into Play
+- Done: owner chat's pick (a): the panel leaves by shrinking back into its Play button (0.5 s ease-in, no travel); nothing else changed.
+- Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
