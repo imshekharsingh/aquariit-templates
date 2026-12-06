@@ -37,6 +37,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 .port{position:absolute;left:50%;top:96px;width:66px;height:28px;margin-left:-33px;border-radius:15px;background:linear-gradient(#030304,#101113);box-shadow:inset 0 3px 4px rgba(0,0,0,.95),0 0 0 2.5px #8e9297,0 0 0 3.5px rgba(255,255,255,.85),0 2px 0 3.5px rgba(255,255,255,.6),0 -1px 0 3.5px rgba(0,0,0,.25)}
 .port b{position:absolute;left:12px;top:10px;width:42px;height:8px;border-radius:4px;background:linear-gradient(#5a5f65,#2c2f33);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .port i{position:absolute;left:-3px;top:-3px;width:72px;height:34px;border-radius:18px;opacity:0}
+.port u{position:absolute;left:-6px;top:-6px;width:78px;height:40px;border-radius:20px;box-shadow:0 0 0 2.5px rgba(255,255,255,.95),0 0 22px 8px rgba(232,240,255,.8);opacity:0}
+.card .rl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;background:radial-gradient(ellipse 85% 45% at 50% 31%,rgba(255,255,255,.75),rgba(255,255,255,0) 72%);opacity:0}
 .card.f .port i{box-shadow:0 0 10px 2px rgba(200,228,255,.8)}
 .card.b .port i{box-shadow:0 0 12px 3px rgba(255,180,80,.95)}
 #plates{left:0;top:0;width:456px;height:350px}
@@ -101,11 +103,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 <div id="rrefl" class="a"><i style="left:0"></i><i style="left:107px"></i><i style="left:214px"></i><i style="left:321px"></i><i style="left:428px"></i></div>
 <div id="row" class="a" data-subject>
   <div id="rowbg" class="a"></div>
-  <div class="card f" id="c0"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
-  <div class="card f" id="c1"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
-  <div class="card b" id="c2"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
-  <div class="card b" id="c3"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
-  <div class="card b" id="c4"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="port"><i></i><b></b></div></div>
+  <div class="card f" id="c0"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="rl"></div><div class="port"><i></i><u></u><b></b></div></div>
+  <div class="card f" id="c1"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="rl"></div><div class="port"><i></i><u></u><b></b></div></div>
+  <div class="card b" id="c2"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="rl"></div><div class="port"><i></i><u></u><b></b></div></div>
+  <div class="card b" id="c3"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="rl"></div><div class="port"><i></i><u></u><b></b></div></div>
+  <div class="card b" id="c4"><div class="sh"></div><div class="gl"></div><div class="sp"></div><div class="rl"></div><div class="port"><i></i><u></u><b></b></div></div>
   <div id="plates" class="a">
     <div class="plate" id="q0"><small>FRONT</small><strong>10</strong><em>Gb/s</em></div>
     <div class="plate" id="q1"><small>FRONT</small><strong>10</strong><em>Gb/s</em></div>
@@ -721,9 +723,9 @@ var KM = (function(){
     A.loop = DUR - .85;             // back to frame 0: the grid folds into the five cards, the title rolls to "Same?"
     window.COVER = 0.4; window.ANCH = A;
     // deliberate calm holds (owner chat, 6 Dec: fewer, calmer beats, each held still and readable 1.5 s+); dust, light, LED and cable pulses keep them alive
-    window.HOLDS = [[0, A.rev], [A.rev + .6, A.ch1], [A.ch1 + 1, A.ch2], [A.ch2 + .9, A.ch3], [A.ch3 + 1.1, A.hot], [A.hot + .55, A.loop - .45]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
+    window.HOLDS = [[1.2, A.rev], [A.rev + .6, A.ch1], [A.ch1 + 1, A.ch2], [A.ch2 + .9, A.ch3], [A.ch3 + 1.1, A.hot], [A.hot + .55, A.loop - .45]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
     // ---- sound: our audio kit as it is; each picture event has its cue on its frame ----
-    KM.cue({ t: 0, k: 'hit', g: 0.27, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
+    KM.cue({ t: 0, k: 'hit', g: 0.27, p: -.3 }); [0, 1, 2, 3, 4].forEach(function(i){ KM.cue({ t: .3 + .15 * i, k: 'tick', g: .08, p: 14 + i }); });   // the five rims light one by one KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
     KM.cue({ t: A.rev, k: 'swish', d: .4, g: .22, p: .4 }); [0, 1, 2, 3, 4].forEach(function(i){ KM.cue({ t: A.rev + .3 + i * .03, k: 'tick', g: .1, p: i < 2 ? 12 + i : 17 + i }); }); KM.cue({ t: A.rev + .42, k: 'pop', g: .24, p: 5 });
     KM.cue({ t: A.ch1, k: 'move', d: .5, g: .3, dir: 1, x: 255, x2: 255, r: .25 }); KM.cue({ t: A.ch1 + .05, k: 'tick', g: .12, p: 15 }); KM.cue({ t: A.ch1 + .5, k: 'snap', g: .26, p: 6 });
     KM.cue({ t: A.ch1 + .48, k: 'swish', d: .32, g: .18, p: 1 }); KM.cue({ t: A.ch1 + .8, k: 'tick', g: .14, p: 18 }); KM.cue({ t: A.ch1 + .85, k: 'tick', g: .12, p: 16 });
@@ -752,13 +754,14 @@ var KM = (function(){
     $('lp').style.opacity = (.78 + .22 * Math.sin(TAU * u * 2)).toFixed(3); $('lp').style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px)';
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     // ---- the five cards (beat 1) and the two folds that use them: row -> top face (ch1), grid -> row (loop) ----
-    var f1 = IO(P(t, A.ch1, A.ch1 + .5)), g1 = IO(P(t, A.ch1, A.ch1 + .3)), lb = IO(P(t, A.loop + .05, A.loop + .5)), lg = P(t, A.loop + .42, A.loop + .62);
-    var inLoop = t >= A.loop + .05, rowOn = t < A.ch1 + .5 || inLoop;
+    var f1 = IO(P(t, A.ch1, A.ch1 + .5)), g1 = IO(P(t, A.ch1, A.ch1 + .3)), lb = IO(P(t, A.loop - .1, A.loop + .35)), lg = IO(P(t, A.loop + .05, A.loop + .25));
+    var inLoop = t >= A.loop - .1, rowOn = t < A.ch1 + .5 || inLoop;
     var gap = 3 * (inLoop ? lg : 1 - g1), cover = inLoop ? 1 - lg : g1;
     $('row').style.visibility = rowOn ? 'visible' : 'hidden';
     box($('row'), inLoop ? lerpB(GRID, ROW, lb) : lerpB(ROW, TOPF, f1));
     var rw = parseFloat($('row').style.width), rh = parseFloat($('row').style.height), cw = (rw - 4 * gap) / 5;
     for (i = 0; i < 5; i++) { var c = $('c' + i); c.style.left = (i * (cw + gap)).toFixed(2) + 'px'; c.style.width = cw.toFixed(2) + 'px'; c.style.height = rh.toFixed(2) + 'px'; }
+    for (i = 0; i < 5; i++) { var rk = inLoop ? 0 : IO(P(t, .3 + .15 * i, .6 + .15 * i)) * (1 - cl(g1 * 3)); var cc = $('c' + i); cc.querySelector('u').style.opacity = rk.toFixed(3); cc.querySelector('.rl').style.opacity = (.85 * rk).toFixed(3); var lift = inLoop ? 0 : Math.sin(Math.PI * P(t, .3 + .15 * i, .75 + .15 * i)) * (1 - cl(g1 * 3)); cc.style.transform = 'translateY(' + (-14 * lift).toFixed(2) + 'px)'; }
     $('rowbg').style.opacity = cl(cover * 1.4).toFixed(3); $('rowbg').style.zIndex = 3;
     var rr = !inLoop && t < A.ch1 + .2 ? 1 - cl(g1 * 3) : inLoop ? cl(lg) : 0; $('rrefl').style.opacity = rr.toFixed(3); $('rrefl').style.transform = 'translateY(' + (12 * (1 - rr)).toFixed(2) + 'px)';
     [].forEach.call($('rrefl').children, function(el, j){ el.style.left = (j * (cw + gap)).toFixed(2) + 'px'; el.style.width = cw.toFixed(2) + 'px'; });
@@ -795,10 +798,10 @@ var KM = (function(){
       cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '5' : '4.2');
       cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 * cvis : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; });
     // ---- the compare grid (beat 3): unfolds out of the top face, its BACK plate rises on "back", folds into the five cards for the loop ----
-    var gf = IO(P(t, A.ch3 + .36, A.ch3 + .86)), gridOn = t >= A.ch3 + .36 && t < A.loop + .05;
-    $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), lerpB(TOPF, GRID, gf)); $('grid').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,' + (.8 * gf).toFixed(3) + ')';
+    var gf = IO(P(t, A.ch3 + .36, A.ch3 + .86)), gridOn = t >= A.ch3 + .36 && t < A.loop + .3, gclear = t >= A.loop - .1;
+    $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), gclear ? lerpB(GRID, ROW, lb) : lerpB(TOPF, GRID, gf)); $('grid').style.background = gclear ? 'transparent' : ''; $('grid').style.zIndex = 4; $('gtop').style.visibility = gridOn && !gclear ? 'visible' : 'hidden'; $('grid').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,' + (.8 * gf * (gclear ? 0 : 1)).toFixed(3) + ')';
     $('gtop').style.opacity = (1 - cl(P(t, A.ch3 + .36, A.ch3 + .86))).toFixed(3);
-    var gw = IO(P(t, A.ch3 + .66, A.ch3 + 1.06)), gx = IO(P(t, A.loop - .35, A.loop + .05));
+    var gw = IO(P(t, A.ch3 + .48, A.ch3 + .86)), gx = IO(P(t, A.loop + .05, A.loop + .25));
     $('gin').style.clipPath = 'none'; $('gin').style.transform = 'translateY(' + (18 * (1 - gw)).toFixed(2) + 'px) scale(1,' + (1 - .35 * gx).toFixed(4) + ')'; $('gin').style.opacity = (gw * (1 - gx)).toFixed(3);   // the rows rise in and fold out (no wipe: a wipe jumps)   // the rows fold up and fade as the grid folds into the cards (no wipe: a wipe pops) $('gin').style.transformOrigin = '50% 0';
     var hk = IO(P(t, A.hot, A.hot + .4)), hr = IO(P(t, A.hot, A.hot + .4)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hr.toFixed(3);
     [].forEach.call($('gin').querySelectorAll('.gh,.gv'), function(el){ var L2 = parseFloat(el.style.left); if (L2 > 280) { var on = cl(hr * 1.3); if (el.classList.contains('gh')) el.style.color = KM.mixCol('#55595f', '#b7babd', on); else if (el.classList.contains('h')) el.style.color = KM.mixCol('#8a5a10', AMB, on); else el.style.color = KM.mixCol('#2b2e32', '#f2f2f0', on); } });
