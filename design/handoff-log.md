@@ -2377,3 +2377,8 @@ Format (at most 6 lines):
 
 ## 2026-12-06 reviewer, showreel-tech-mini-ports
 Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-1.5 s), blank slab at the loop seam 16.2-16.7 s, short one at 13.3-13.5 s; facts and safety pass. EXACT FIX in review/tech/showreel-tech-mini-ports.md. Captions entry unchanged (hidden).
+
+## 2026-12-06 · claude/tech-ear-seal-draft1 · Builder: showreel-tech-ear-seal draft 1 FAIL, held
+- Done: client's go via the owner chat; ONE Draft (run 47651698036): FAIL 8a833544 on PACE ("It may just be the ear tip." at 6.25 words/s) and FLICKER (the panel's 560 px slide in and out, 7.6 s and 11.9 s). No render (owner chat: one draft, one render, stop on a fail). draft.md committed; review file carries BUILDER-SESSION and the owner chat's stills pass (the earlier branch claude/tech-ear-seal-stills-pass conflicted and is superseded by this one).
+- Left: the owner chat's yes to a second draft with the fix (panel travel about 140 px, sentence 2 slower, hits 10 % lower), then ONE render.
+- Lesson: a full-width panel slide (560 px in 0.4 s) jumps at 30 fps in the draft; slide UI panels a short distance (100-150 px) with a settle instead.
