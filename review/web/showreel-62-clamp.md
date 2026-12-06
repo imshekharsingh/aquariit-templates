@@ -42,5 +42,9 @@ References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one com
 - BULK, DEMO: the subject is one warm-white card on black (ref 37's one lit component); asked the owner chat for the same waiver 61-selectall had.
 - Voice span 88 % -> voice starts at 1.5 s, DUR 18.15 s (target 77-85 %, ending 1.2-1.5 s); the payoff morph stays at 2.6 s.
 
-WAIVED: BULK DEMO (owner chat session_01AYvWRiv7tmZ9knZ21bUX4x, 6 Dec: one warm-white product card on black is the subject, app ref 37 single lit component, as 61-selectall)
+WAIVED: BULK DEMO VARIETY (owner chat session_01AYvWRiv7tmZ9knZ21bUX4x, 6 Dec: one warm-white product card on black held calm is the subject, the client's 6 Dec brief and app ref 37's single lit component, as 61-selectall; VARIETY 61 % vs 60 %)
 Draft 2 (run 47643493617): FAIL f9759826 only BULK and DEMO (waived since, line above); PACE ok, ENDING 1.4 s, voice 1.2-16.7 s = 85.6 % -> voice from 1.7 s, DUR 18.35 s. WARN FLICKER (title roll 9.5 s, draft-size, unblurred), N4, N5.
+Draft 3 (run 47644047913): FAIL 5b8dcf54 only VARIETY (61 % vs 60 %, the calm one-hero hold), waived by the owner chat; PACE ok, ENDING 1.5 s, voice 1.4-16.9 s = 84 %, BULK/DEMO waived.
+
+BUILDER-SESSION: session_01AYvWRgdKYfGScstpLCkaSC
+STILLS CHECK: OWNER CHAT PASS (v2 layout, gold v3, 6 Dec)
