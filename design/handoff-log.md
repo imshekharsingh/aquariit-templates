@@ -2515,3 +2515,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: POP folded into the one WAIVED line (owner chat option c). Render 2 not dispatched: the review gate needs DRAFT: PASS for the scene's fingerprint (5e9697c3) and the only draft of it failed; a waiver does not change that.
 - Left: the owner chat's call: one Draft (it should now PASS with POP as WARN), then render 2, Output QA, "render done".
 - Lesson: scripts read only the first WAIVED line (re.search / match), so new waivers go into that line, never a second one; and a waiver never stands in for the render gate's DRAFT: PASS.
+
+## 2026-12-06 · claude/web-tel-draft8 · Builder: showreel-63-tel draft 8 PASS, render 2 next
+- Done: Draft 8 (run 47666483527) DRAFT: PASS 5e9697c3 on the draft-7 scene with the POP waiver; POP itself passed (it flips between runs); draft.md from the run log; review gate PASS.
+- Left: render 2, Output QA, "render done".
