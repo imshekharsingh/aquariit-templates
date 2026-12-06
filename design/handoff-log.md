@@ -2501,3 +2501,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 6 (run 47664761027) FAIL 26bd9362 only POP 8.17 s; N14 PASS. My visibility diagnosis was wrong (draft 4 had the line and passed POP; draft 5 changed sound only): POP at the sheet's arrival is at the threshold and flips between runs. Not rendered; v1 stays the only MP4.
 - Left: the owner chat's call (candidate fix: a 0.5 s sheet slide and the tap ring 0.1 s earlier, then a Draft and render 2).
 - Lesson: before blaming a line, check it against the drafts that passed with it; a FAIL that appears on a sound-only change is a borderline measure, so widen the margin (slower arrival), don't toggle code.
+
+## 2026-12-06 · claude/web-tel-sheet55 · Builder: showreel-63-tel sheet over 0.55 s, ring 0.1 s earlier
+- Done: the owner chat's candidate fix only; calm-check PASS; local pop_events none (on a draft-size clip with the real sentence starts); PREFLIGHT-ALL PASS 5e9697c3.
+- Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
