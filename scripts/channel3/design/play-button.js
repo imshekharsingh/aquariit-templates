@@ -52,7 +52,7 @@
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
   // five spoken sentences (A1 17-19 s; the first names what is visible and says the turn by 3 s)
-  var TEXT = "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now its weight sits on the centre. Turns out, centred means balanced.";
+  var TEXT = "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.";
   var DUR = 18.3, V, PH, A = {};
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', INK2 = '#5C564B', CREAM = '#FBF8F2';
   // the play button, in screen coordinates (396 x 245): the disc at the screen centre, the triangle 95 wide x 110 high, centred by its box
