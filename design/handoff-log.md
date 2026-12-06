@@ -2495,3 +2495,26 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/tech-ear-seal-fix4 · Builder: showreel-tech-ear-seal panel exit = shrink into Play
 - Done: owner chat's pick (a): the panel leaves by shrinking back into its Play button (0.5 s ease-in, no travel); nothing else changed.
 - Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
+## 2026-12-06 · claude/tech-ear-seal-draft4-fail · Builder: showreel-tech-ear-seal stopped (draft 4 FAIL)
+- Done: Draft 4 (run 47664279791) FAIL on FLICKER only: A-B-A flicker 13.73-13.93 s while the text-filled panel slides off (0.9 s); every other check passed (N14 PASS since draft 3). Owner chat's limit reached (one draft plus one more): no render 2. draft.md committed.
+- Left (owner chat's call): the reviewer's other three fixes are in the scene (word clear, Apple's wording, hits); only the panel exit blocks. Cheapest exit that avoids sliding text over the frame: the panel's text dims in its first 0.1 s and the slab slides off (an empty slab for about 0.4 s), or the panel shrinks back into the play button (scale, no travel), or it drops behind the earbud (one short move). One more Draft (about $1-2) then render 2.
+- Lesson: the draft FLICKER gate reads text sliding across 16x9 tiles as A-B-A flicker at 30 fps even at 0.9 s; avoid exits that slide text across the frame; shrink, drop behind, or clear the text first.
+
+## 2026-12-06 · claude/web-tel-stop2 · Builder: showreel-63-tel draft 6 FAIL (POP again), stopped
+- Done: Draft 6 (run 47664761027) FAIL 26bd9362 only POP 8.17 s; N14 PASS. My visibility diagnosis was wrong (draft 4 had the line and passed POP; draft 5 changed sound only): POP at the sheet's arrival is at the threshold and flips between runs. Not rendered; v1 stays the only MP4.
+- Left: the owner chat's call (candidate fix: a 0.5 s sheet slide and the tap ring 0.1 s earlier, then a Draft and render 2).
+- Lesson: before blaming a line, check it against the drafts that passed with it; a FAIL that appears on a sound-only change is a borderline measure, so widen the margin (slower arrival), don't toggle code.
+
+## 2026-12-06 · claude/web-tel-sheet55 · Builder: showreel-63-tel sheet over 0.55 s, ring 0.1 s earlier
+- Done: the owner chat's candidate fix only; calm-check PASS; local pop_events none (on a draft-size clip with the real sentence starts); PREFLIGHT-ALL PASS 5e9697c3.
+- Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
+
+## 2026-12-06 · claude/web-tel-stop3 · Builder: showreel-63-tel draft 7 FAIL (POP 8.20 s), stopped
+- Done: Draft 7 (run 47665616127) FAIL 5e9697c3 only POP; best read: the sheet's leading edge enters the frame mid-curve over a flat still strip. Not rendered; v1 is still the only MP4. Spend this round: drafts 4-7 and no render.
+- Left: the owner chat's call (start offset 470 px + ease-out, a peeking strip, or a POP waiver), then a Draft and render 2.
+- Lesson: an element sliding in from off-frame starts its on-screen life when its edge crosses the frame line, not when the move starts; with an in-out curve that moment is fast. Start such slides with the edge on the frame line, and when pop.py cannot be reproduced locally, ask for the frames before spending another draft.
+
+## 2026-12-06 · claude/web-tel-popwaiver2 · Builder: showreel-63-tel POP waiver; render gate still needs a passing draft
+- Done: POP folded into the one WAIVED line (owner chat option c). Render 2 not dispatched: the review gate needs DRAFT: PASS for the scene's fingerprint (5e9697c3) and the only draft of it failed; a waiver does not change that.
+- Left: the owner chat's call: one Draft (it should now PASS with POP as WARN), then render 2, Output QA, "render done".
+- Lesson: scripts read only the first WAIVED line (re.search / match), so new waivers go into that line, never a second one; and a waiver never stands in for the render gate's DRAFT: PASS.
