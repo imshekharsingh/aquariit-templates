@@ -2545,3 +2545,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/tech-ear-seal-draft6-fail · Builder: showreel-tech-ear-seal draft 6 FAIL, stopped
 - Done: Draft 6 (run 47668180659) FAIL on FLICKER only: one jump 13.60-13.70 s (22.0) mid-shrink, where the panel uncovers the bright LEAK word and hook in about 3 frames. Frame strip committed (review/tech/showreel-tech-ear-seal.draft6-flicker.jpg). Stopped as agreed; render 1 (NOT READY v1) stays the only MP4.
 - Lesson: the draft's FLICKER "jump" reads a large bright area being uncovered quickly (here 316 px white type) as a jump, whatever moves; keep the word hidden under the panel and bring it in with its own move after the panel has gone, or exit the panel over a dim area.
+## 2026-12-06 · claude/review-web-63-tel-v2 · Reviewer: showreel-63-tel render 2 READY (v2)
+- Done: judged run 47667213606 frame by frame (0.25 s plus 60 fps at 8.0-8.4 and 15.6-16.6 s); all three v1 fixes pass (Call pressed and Calling 00:01-00:05 ticks, lower band filled to about 80 %, loop one move at a time with no headline overlap); "CRITIC: READY (v2)" written, captions.json hidden:false.
+- Left: the owner chat posts Tue 8 Dec 14:00 IST; optional later: hook headline 80 -> 104 px.
