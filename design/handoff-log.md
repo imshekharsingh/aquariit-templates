@@ -2339,3 +2339,7 @@ Format (at most 6 lines):
 ## 2026-12-06 · claude/tech-ear-seal-v4 · Builder: showreel-tech-ear-seal stills v4
 - Done: owner chat round 2 (items 5-9): earbud + glass gauge 82.6 % of the width, word behind it, one clear glass tube round the tip (gap with amber particles; sealed with a blue glow), sensor/vent ovals toned down (no face). Sheet replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 78 %.
 - Left: the go, then Draft, ONE render, Output QA, "render done".
+
+## 2026-12-06 · claude/web-clamp-stills-v3 · Builder: showreel-62-clamp stills v3 (gold) for the client
+- Done: review/web/showreel-62-clamp.stills.jpg rebuilt from the current scene (gold accent #ffc24a after Draft 1's HUE gate, gold Add to bag button; layout = v2), ref 37 per beat, 270 px, 18.35 s timing; owner chat asked that the client judge what will render. Drafts so far: 1 FAIL (HUE, VIBRANCY, POP, MUTE, BULK, DEMO; fixed or waived), 2 FAIL only BULK/DEMO before the waiver line (owner chat), 3 running.
+- Left: the client's yes or the owner chat's go, then ONE render, Output QA, "render done" to the owner chat.
