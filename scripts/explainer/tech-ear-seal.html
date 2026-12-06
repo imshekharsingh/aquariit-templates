@@ -646,8 +646,8 @@ var KM = (function(){
   // the voice, 34 words; facts from Apple Support, "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849), read 6 Dec 2026: the ear tips should
   // make a good seal; when the fit is right you get better noise cancellation and a rich bass; Settings > Bluetooth > More Info next to your AirPods >
   // Ear Tip Fit Test (Pro 1, Pro 2) or Acoustic Seal Test (Pro 3); "You might need different sizes for your left and right ears."
-  var TEXT = "Weak noise cancelling? It may just be the ear tip. A gap breaks the seal: less quiet, less bass. Run the seal test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.", DUR = 17.4;
-  var AT = [0.8, 2.0, 4.4, 8.2, 12.3];   // sentence starts (the config's voice.at)
+  var TEXT = "Weak noise cancelling? Maybe it's just the ear tip. A gap breaks the seal: less quiet, less bass. Run the seal test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.", DUR = 17.3;
+  var AT = [1.1, 2.8, 5.2, 9.5, 14.0];   // sentence starts (the config's voice.at)
   var KEY = '#8fbaff', AMB = '#ff9a5a', IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .02);
   var WORDS = ['LEAK', 'SEAL'], RM = 54, RL = 70;   // the tip's radius: medium (attached) and the next size up (= the gauge's inner wall, 70)
@@ -694,19 +694,19 @@ var KM = (function(){
     A.press = Math.max(A.pin + .8, at('test', 1, A.pin + 1.2) - .05);   // Play pressed on "test"; the results rise 0.3 s later
     A.cr = [at('settings', 1, A.press + .5), at('bluetooth', 1, A.press + 1.1), at('airpods', 1, A.press + 1.7)];
     A.pout = (S[4] || 12.3) - .55;  // beat 3: the panel slides out
-    A.fix = Math.max(A.pout + .45, Math.min(at('different', 1, A.pout + 1.6) - .2, A.pout + 1.8));   // the tip grows a size, the gap closes, LEAK -> SEAL
+    A.fix = A.pout + .5;   // the tip grows a size as the panel clears (on "Left and right"), the gap closes, LEAK -> SEAL; held 1.5 s+ before the loop
     A.loop = DUR - .85;             // back to frame 0: the tip shrinks to M, SEAL -> LEAK, the tag retracts
     window.COVER = 0.4; window.ANCH = A;
     // deliberate calm holds (owner chat, 6 Dec: fewer, calmer beats, each held still and readable 1.5 s+); dust, light breathing and the leak particles keep them alive
     window.HOLDS = [[0, A.tag], [A.tag + .5, A.pin], [A.pin + .6, A.press], [A.press + .75, A.pout], [A.fix + .6, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
     // ---- sound: our audio kit as it is; each picture event has its cue on its frame ----
-    KM.cue({ t: 0, k: 'hit', g: 0.27, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
+    KM.cue({ t: 0, k: 'hit', g: 0.243, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
     KM.cue({ t: A.tag, k: 'swish', d: .35, g: .2, p: .4 }); KM.cue({ t: A.tag + .3, k: 'tick', g: .12, p: 16 }); KM.cue({ t: A.tag + .4, k: 'pop', g: .22, p: 5 });
     KM.cue({ t: A.pin, k: 'move', d: .45, g: .3, dir: 1, x: 420, x2: 255, r: .25 }); KM.cue({ t: A.pin + .42, k: 'snap', g: .26, p: 6 });
     KM.cue({ t: A.press, k: 'tick', g: .16, p: 18 }); KM.cue({ t: A.press + .3, k: 'pop', g: .22, p: 6 }); KM.cue({ t: A.press + .34, k: 'tick', g: .1, p: 14 }); KM.cue({ t: A.press + .42, k: 'tick', g: .1, p: 17 });
     A.cr.forEach(function(c, i){ KM.cue({ t: c, k: 'tick', g: .1, p: 13 + i * 2 }); });
     KM.cue({ t: A.pout, k: 'swish', d: .4, g: .24, p: .7 });
-    KM.cue({ t: A.fix, k: 'hit', g: 0.27, p: .6 }); KM.cue({ t: A.fix + .02, k: 'resolve', g: 0.306, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.fix + .3, k: 'pop', g: .22, p: 5 });
+    KM.cue({ t: A.fix, k: 'hit', g: 0.243, p: .6 }); KM.cue({ t: A.fix + .02, k: 'resolve', g: 0.275, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.fix + .3, k: 'pop', g: .22, p: 5 });
     KM.cue({ t: A.loop - .3, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.loop, k: 'swish', d: .5, g: .26, p: -.6 }); KM.cue({ t: A.loop + .5, k: 'tick', g: .1, p: 12 });
     KM.declare(A.tag, A.tag + .45, 'morph'); KM.declare(A.pin, A.pin + .45, 'morph'); KM.declare(A.pout, A.pout + .4, 'morph'); KM.declare(A.fix, A.fix + .5, 'morph'); KM.declare(A.loop, A.loop + .5, 'morph');
     KM.mark($('prod'), 'tree', 'the tip grow hit and chord; the loop swish'); KM.mark($('mw'), 'tree', 'the word changes with the hit and the loop swish'); KM.mark($('pan'), 'tree', 'the slide move and snap, press tick and pop, a tick per step');
@@ -754,8 +754,8 @@ var KM = (function(){
     $('chip').style.opacity = ck.toFixed(3); $('chip').style.transform = 'translateY(' + (14 * (1 - ck)).toFixed(2) + 'px)'; $('chip').style.visibility = ck > 0 ? 'visible' : 'hidden';
     roll('t', TAGS, t < A.fix ? 1 : P(t, A.fix, A.fix + .42), ns, 1 - ns);
     // ---- the settings panel (beat 2): slides in from the right with a small overshoot, Play is pressed, the results rise, it slides out to the right ----
-    var pk = E.back(P(t, A.pin, A.pin + .42), .9), po = P(t, A.pout, A.pout + .36), pov = po * po * po, panOn = t >= A.pin && t < A.pout + .36;
-    $('pan').style.visibility = panOn ? 'visible' : 'hidden'; $('pan').style.transform = 'translateX(' + (560 * (1 - pk) + 560 * pov).toFixed(2) + 'px)';
+    var pk = E.back(P(t, A.pin, A.pin + .45), .9), po = P(t, A.pout, A.pout + .4), pov = po * po * po, panOn = t >= A.pin && t < A.pout + .4;
+    $('pan').style.visibility = panOn ? 'visible' : 'hidden'; $('pan').style.transform = 'translateX(' + (140 * (1 - pk) + 140 * pov).toFixed(2) + 'px)'; $('pan').style.opacity = (cl(P(t, A.pin, A.pin + .2)) * (1 - cl(P(t, A.pout + .16, A.pout + .36)))).toFixed(3);   // a short slide (140 px) with a settle: a full-width slide jumps at 30 fps (draft 1)
     var pp = P(t, A.press, A.press + .22), sq = 1 - .1 * Math.sin(Math.PI * pp); $('play').style.transform = 'scale(' + sq.toFixed(4) + ')';
     $('play').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.6),0 0 ' + (22 + 26 * Math.sin(Math.PI * pp)).toFixed(1) + 'px rgba(143,186,255,.55)';
     [['rL', .3], ['rR', .38]].forEach(function(q){ var k = IO(P(t, A.press + q[1], A.press + q[1] + .35)), el = $(q[0]).querySelector('strong'), dot = $(q[0]).querySelector('i'); el.style.opacity = k.toFixed(3); el.style.transform = 'translateY(' + (10 * (1 - k)).toFixed(2) + 'px)'; dot.style.opacity = k.toFixed(3); });
