@@ -723,14 +723,14 @@ var KM = (function(){
     // deliberate calm holds (owner chat, 6 Dec: fewer, calmer beats, each held still and readable 1.5 s+); dust, light, LED and cable pulses keep them alive
     window.HOLDS = [[0, A.rev], [A.rev + .6, A.ch1], [A.ch1 + 1, A.ch2], [A.ch2 + .9, A.ch3], [A.ch3 + 1.1, A.hot], [A.hot + .55, A.loop - .45]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
     // ---- sound: our audio kit as it is; each picture event has its cue on its frame ----
-    KM.cue({ t: 0, k: 'hit', g: .3, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
+    KM.cue({ t: 0, k: 'hit', g: 0.27, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
     KM.cue({ t: A.rev, k: 'swish', d: .4, g: .22, p: .4 }); [0, 1, 2, 3, 4].forEach(function(i){ KM.cue({ t: A.rev + .3 + i * .03, k: 'tick', g: .1, p: i < 2 ? 12 + i : 17 + i }); }); KM.cue({ t: A.rev + .42, k: 'pop', g: .24, p: 5 });
     KM.cue({ t: A.ch1, k: 'move', d: .5, g: .3, dir: 1, x: 255, x2: 255, r: .25 }); KM.cue({ t: A.ch1 + .05, k: 'tick', g: .12, p: 15 }); KM.cue({ t: A.ch1 + .5, k: 'snap', g: .26, p: 6 });
     KM.cue({ t: A.ch1 + .48, k: 'swish', d: .32, g: .18, p: 1 }); KM.cue({ t: A.ch1 + .8, k: 'tick', g: .14, p: 18 }); KM.cue({ t: A.ch1 + .85, k: 'tick', g: .12, p: 16 });
-    KM.cue({ t: A.ch2, k: 'tick', g: .14, p: 17 }); KM.cue({ t: A.ch2 + .05, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.ch2 + .36, k: 'swish', d: .45, g: .24, p: .7 }); KM.cue({ t: A.ch2 + .8, k: 'hit', g: .26, p: .4 });
+    KM.cue({ t: A.ch2, k: 'tick', g: .14, p: 17 }); KM.cue({ t: A.ch2 + .05, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.ch2 + .36, k: 'swish', d: .45, g: .24, p: .7 }); KM.cue({ t: A.ch2 + .8, k: 'hit', g: 0.234, p: .4 });
     KM.cue({ t: A.ch3, k: 'tick', g: .14, p: 19 }); KM.cue({ t: A.ch3 + .05, k: 'tick', g: .1, p: 15 }); KM.cue({ t: A.ch3 + .36, k: 'move', d: .5, g: .3, dir: 1, x: 255, x2: 255, r: .25 }); KM.cue({ t: A.ch3 + .86, k: 'snap', g: .26, p: 7 });
     [0, 1, 2].forEach(function(i){ KM.cue({ t: A.ch3 + .8 + i * .08, k: 'tick', g: .1, p: 15 + i }); });
-    KM.cue({ t: A.hot, k: 'hit', g: .3, p: .6 }); KM.cue({ t: A.hot + .02, k: 'resolve', g: .34, x: 300, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .22, p: 5 });
+    KM.cue({ t: A.hot, k: 'hit', g: 0.27, p: .6 }); KM.cue({ t: A.hot + .02, k: 'resolve', g: 0.306, x: 300, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .22, p: 5 });
     KM.cue({ t: A.loop - .35, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.loop, k: 'swish', d: .5, g: .26, p: -.6 }); KM.cue({ t: A.loop + .55, k: 'tick', g: .1, p: 12 });
     KM.declare(A.ch1, A.ch1 + .85, 'morph'); KM.declare(A.ch2, A.ch2 + .85, 'morph'); KM.declare(A.ch3, A.ch3 + .9, 'morph'); KM.declare(A.loop, A.loop + .6, 'morph');
     KM.mark($('row'), 'tree', 'the rise swish, ticks and pop; the fold move and snap'); KM.mark($('mini'), 'tree', 'the unfold swish, the turn swish and hit'); KM.mark($('grid'), 'tree', 'the fold move, snap and row ticks; the plate hit and chord');
@@ -764,7 +764,7 @@ var KM = (function(){
     [].forEach.call($('rrefl').children, function(el, j){ el.style.left = (j * (cw + gap)).toFixed(2) + 'px'; el.style.width = cw.toFixed(2) + 'px'; });
     $('rowbg').style.background = inLoop ? 'linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1)' : 'radial-gradient(ellipse 34% 30% at 34% 34%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),radial-gradient(ellipse 60% 85% at 38% 30%,#eef0f2 0%,#d9dce0 40%,#c3c7cb 80%,#b3b7bc 100%)';
     // beat 1's one move: the five speed plates rise together into the cards (one strip), gone under the fold
-    var rv = IO(P(t, A.rev, A.rev + .55)), rvOn = t >= A.rev && t < A.loop;
+    var rv = IO(P(t, A.rev, A.rev + .45)), rvOn = t >= A.rev && t < A.loop;
     $('plates').style.transform = 'translateY(' + (rvOn ? 124 * (1 - rv) : 124).toFixed(2) + 'px)';
     for (i = 0; i < 5; i++) { var q = $('q' + i); q.style.left = (i * (cw + gap)).toFixed(2) + 'px'; q.style.width = cw.toFixed(2) + 'px'; q.style.top = (rh - 122).toFixed(2) + 'px'; }
     // the speed shows as LIGHT with the rise: front ports and their floor go cool white, back ports and their floor Thunderbolt amber (glow only)
@@ -798,9 +798,9 @@ var KM = (function(){
     var gf = IO(P(t, A.ch3 + .36, A.ch3 + .86)), gridOn = t >= A.ch3 + .36 && t < A.loop + .05;
     $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), lerpB(TOPF, GRID, gf)); $('grid').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,' + (.8 * gf).toFixed(3) + ')';
     $('gtop').style.opacity = (1 - cl(P(t, A.ch3 + .36, A.ch3 + .86))).toFixed(3);
-    var gw = IO(P(t, A.ch3 + .66, A.ch3 + 1.16)), gx = IO(P(t, A.loop - .45, A.loop + .05));
+    var gw = IO(P(t, A.ch3 + .66, A.ch3 + 1.06)), gx = IO(P(t, A.loop - .35, A.loop + .05));
     $('gin').style.clipPath = 'none'; $('gin').style.transform = 'translateY(' + (18 * (1 - gw)).toFixed(2) + 'px) scale(1,' + (1 - .35 * gx).toFixed(4) + ')'; $('gin').style.opacity = (gw * (1 - gx)).toFixed(3);   // the rows rise in and fold out (no wipe: a wipe jumps)   // the rows fold up and fade as the grid folds into the cards (no wipe: a wipe pops) $('gin').style.transformOrigin = '50% 0';
-    var hk = IO(P(t, A.hot, A.hot + .5)), hr = IO(P(t, A.hot, A.hot + .5)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hr.toFixed(3);
+    var hk = IO(P(t, A.hot, A.hot + .4)), hr = IO(P(t, A.hot, A.hot + .4)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hr.toFixed(3);
     [].forEach.call($('gin').querySelectorAll('.gh,.gv'), function(el){ var L2 = parseFloat(el.style.left); if (L2 > 280) { var on = cl(hr * 1.3); if (el.classList.contains('gh')) el.style.color = KM.mixCol('#55595f', '#b7babd', on); else if (el.classList.contains('h')) el.style.color = KM.mixCol('#8a5a10', AMB, on); else el.style.color = KM.mixCol('#2b2e32', '#f2f2f0', on); } });
     // ---- the chapter rail: drops in after the first fold, the pill slides to each chapter (0.35 s), lifts out before the loop ----
     var ri = E.settle(P(t, A.ch1 + .5, A.ch1 + .85), 1.1), ro = IO(P(t, A.loop - .5, A.loop - .1)), railOn = t >= A.ch1 + .5 && t < A.loop - .1;
@@ -809,7 +809,7 @@ var KM = (function(){
     $('pill').style.left = px.toFixed(2) + 'px'; $('pill').style.width = pw.toFixed(2) + 'px';
     RI.forEach(function(r, j){ var el = $('r' + j); el.style.left = r.x + 'px'; el.style.width = r.w + 'px'; var ov = cl(1 - Math.abs(px - r.x) / 60); el.style.color = KM.mixCol('#8f9296', '#17191b', ov); });
     // ---- the title slot: "Same?" -> "Front." -> "Back." -> "Back." (amber) -> "Same?", each a 0.35 s roll in place ----
-    var ns = nameState(t), sw = [0, A.ch1, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 4 : ns], rk = ns === 0 && t < A.loop ? 1 : P(t, sw, sw + .5), prev = ns === 0 ? 3 : ns - 1;
+    var ns = nameState(t), sw = [0, A.ch1, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 4 : ns], rk = ns === 0 && t < A.loop ? 1 : P(t, sw, sw + .42), prev = ns === 0 ? 3 : ns - 1;
     // each line rolls in its own clip by its own height (old up and out, new up from below); a line that does not change stays still
     [['h', 114, 0], ['p', 40, 1]].forEach(function(q){ var a = NAMES[ns][q[2]], b = NAMES[prev][q[2]], same = a === b, k = same ? 1 : rk, A1 = $(q[0] + 'A'), B1 = $(q[0] + 'B'), hb = k < 1 ? b : '';
       if (LAST[q[0] + 'A'] !== a) { A1.innerHTML = a; LAST[q[0] + 'A'] = a; } if (LAST[q[0] + 'B'] !== hb) { B1.innerHTML = hb; LAST[q[0] + 'B'] = hb; }
