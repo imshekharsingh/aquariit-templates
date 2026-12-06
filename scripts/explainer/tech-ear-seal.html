@@ -23,21 +23,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131518;color:#f2f
 #pa,#pb{left:-120px;top:505px;width:780px;height:440px}
 #pa{background:radial-gradient(ellipse 320px 270px at 390px 130px,rgba(255,150,90,.26),rgba(255,150,90,0) 100%)}
 #pb{background:radial-gradient(ellipse 340px 280px at 390px 130px,rgba(143,186,255,.34),rgba(143,186,255,0) 100%);opacity:0}
-#floor{left:-60px;top:606px;width:660px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.06) 30%,rgba(255,255,255,.06) 70%,rgba(255,255,255,0))}
+#floor{left:-60px;top:601px;width:660px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.06) 30%,rgba(255,255,255,.06) 70%,rgba(255,255,255,0))}
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:4px;height:4px;border-radius:50%;background:#dfe6f0}
 /* the monumental word behind the product (ref 36's pattern; our word, our metal) */
-#mw{left:0;top:315px;width:540px;height:172px;overflow:hidden}
+#mw{left:0;top:298px;width:540px;height:172px;overflow:hidden}
 .mw{position:absolute;left:0;top:0;width:510px;text-align:center;white-space:nowrap;font:800 158px/196px var(--f);letter-spacing:-.045em;color:transparent;background:linear-gradient(#ffffff 8%,#dfe4ea 40%,#a3aab3 72%,#5c636c 100%);-webkit-background-clip:text;background-clip:text}
-#hk{left:0;top:252px;width:510px;height:44px;text-align:center;font:600 28px/40px var(--f);letter-spacing:-.02em;color:#c9cdd2}
+#hk{left:0;top:236px;width:510px;height:44px;text-align:center;font:600 28px/40px var(--f);letter-spacing:-.02em;color:#c9cdd2}
 /* the product: one earbud in a machined collar, lit from above; its reflection on the floor */
-#prod,#refl{left:20px;top:390.5px;width:496.8px;height:244px;overflow:visible}
-#refl{top:607px;transform:scaleY(-1);transform-origin:50% 50%;opacity:.26;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 55%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
-#shd{left:20px;top:587px;width:470px;height:40px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
-#lk{left:20px;top:390.5px;width:496.8px;height:244px;overflow:visible}
+#prod,#refl{left:-18.8px;top:374.9px;width:542.8px;height:266.7px;overflow:visible}
+#refl{top:561.4px;transform:scaleY(-1);transform-origin:50% 50%;opacity:.26;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 55%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
+#shd{left:20px;top:580px;width:470px;height:40px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
+#lk{left:-18.8px;top:374.9px;width:542.8px;height:266.7px;overflow:visible}
 /* the tag on a leader: tip size and seal state */
 #tag{left:0;top:0;width:540px;height:960px;overflow:visible}
-#chip{left:120px;top:666px;width:300px;height:40px;border-radius:20px;background:linear-gradient(#22262b,#191c20);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,255,255,.06),0 10px 24px -10px rgba(0,0,0,.8);overflow:hidden}
+#chip{left:120px;top:650px;width:300px;height:40px;border-radius:20px;background:linear-gradient(#22262b,#191c20);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,255,255,.06),0 10px 24px -10px rgba(0,0,0,.8);overflow:hidden}
 .ct{position:absolute;left:0;top:0;width:300px;height:40px;text-align:center;font:500 18px/40px var(--m);letter-spacing:.05em;white-space:nowrap;color:#c9cdd2}
 .ct i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 10px 1px 0;vertical-align:middle}
 /* the settings panel (our own drawn interface) */
@@ -649,36 +649,36 @@ var KM = (function(){
   var TEXT = "Weak noise cancelling? It may just be the ear tip. A gap breaks the seal: less quiet, less bass. Run the seal test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.", DUR = 17.4;
   var AT = [0.8, 2.0, 4.4, 8.2, 12.3];   // sentence starts (the config's voice.at)
   var KEY = '#8fbaff', AMB = '#ff9a5a', IO = E.inOut3, TAU = Math.PI * 2;
-  var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .04);
+  var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .02);
   var WORDS = ['LEAK', 'SEAL'], RM = 54, RL = 70;   // the tip's radius: medium (attached) and the next size up (= the gauge's inner wall, 70)
   var TAGS = ['<i style="background:#ff9a5a;box-shadow:0 0 8px #ff9a5a"></i>TIP M · LEAK', '<i style="background:#8fbaff;box-shadow:0 0 8px #8fbaff"></i>TIP L · GOOD SEAL'];
   var DUST = []; (function(){ var s = 23; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; for (var i = 0; i < 18; i++) DUST.push({ x: 50 + r() * 440, y: 200 + r() * 420, a: .08 + r() * .2, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .8 }); })();
   DUST.forEach(function(){ $('dust').appendChild(document.createElement('i')); });
   // the product, drawn by us: a clear glass fit gauge (a tube in cut-away, no drawn ear) and one generic earbud (no logo) whose soft silicone tip sits
   // in the gauge's mouth; the same drawing makes the floor reflection. LEAK: a gap between the tip and the wall, amber light and noise slip through it.
-  var PROD = '<g mask="url(#mTube)"><rect x="0" y="50" width="160" height="140" fill="rgba(8,10,13,.72)"/>' +
-    '<rect class="ia" x="0" y="50" width="160" height="140" fill="url(#gInA)"/><rect class="ib" x="0" y="50" width="160" height="140" fill="url(#gInB)" opacity="0"/>' +
+  var PROD = '<rect x="60" y="50" width="100" height="140" fill="rgba(8,10,13,.55)"/>' +
+    '<rect class="ia" x="60" y="50" width="100" height="140" fill="url(#gInA)"/><rect class="ib" x="60" y="50" width="100" height="140" fill="url(#gInB)" opacity="0"/>' +
+    '<ellipse cx="60" cy="120" rx="14" ry="78" fill="none" stroke="rgba(210,225,245,.26)" stroke-width="16"/><ellipse cx="60" cy="120" rx="22" ry="86" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.3"/><ellipse cx="60" cy="120" rx="6" ry="70" fill="none" stroke="rgba(190,215,255,.45)" stroke-width="1"/>' +
     '<g class="parts"></g>' +
-    '<rect x="0" y="31" width="160" height="19" rx="2" fill="url(#gGlass)" stroke="rgba(255,255,255,.5)" stroke-width="1"/><path d="M 0 34 L 158 34" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><path d="M 0 49.5 L 158 49.5" stroke="rgba(190,215,255,.55)" stroke-width="1"/>' +
-    '<rect x="0" y="190" width="160" height="19" rx="2" fill="url(#gGlass)" stroke="rgba(255,255,255,.4)" stroke-width="1"/><path d="M 0 190.5 L 158 190.5" stroke="rgba(190,215,255,.45)" stroke-width="1"/></g>' +
-    '<rect x="150" y="24" width="16" height="33" rx="3" fill="url(#gRing)"/><rect x="150" y="24" width="16" height="33" rx="3" fill="url(#gBrush)"/><rect x="150" y="183" width="16" height="33" rx="3" fill="url(#gRing)"/><rect x="150" y="183" width="16" height="33" rx="3" fill="url(#gBrush)"/>' +
-    '<path d="M 152 26 L 164 26" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/><path d="M 152 185 L 164 185" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/>' +
+    '<rect x="60" y="34" width="100" height="16" fill="url(#gGlass)"/><path d="M 60 34.5 L 160 34.5" stroke="rgba(255,255,255,.85)" stroke-width="1.4"/><path d="M 60 49.5 L 160 49.5" stroke="rgba(190,215,255,.55)" stroke-width="1"/>' +
+    '<rect x="60" y="190" width="100" height="16" fill="url(#gGlass)"/><path d="M 60 190.5 L 160 190.5" stroke="rgba(190,215,255,.45)" stroke-width="1"/><path d="M 60 205.5 L 160 205.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>' +
+    '<ellipse cx="160" cy="120" rx="14" ry="78" fill="none" stroke="url(#gRing)" stroke-width="14"/><ellipse cx="160" cy="120" rx="21" ry="85" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/>' +
     '<rect x="132" y="108" width="54" height="24" rx="12" fill="url(#gStem)"/>' +
     '<path class="tp" fill="url(#gSil)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>' +
     '<rect x="134" y="110" width="46" height="20" rx="10" fill="rgba(120,128,138,.35)"/><ellipse class="tm" cx="118" cy="120" rx="4" ry="12" fill="rgba(70,76,84,.45)"/>' +
     '<path class="rim" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" filter="url(#fSoft)"/>' +
-    '<path class="kr" fill="none" stroke="#8fbaff" stroke-width="5" filter="url(#fGlow)" opacity="0" d="M 150 40 L 150 52 M 150 188 L 150 200"/>' +
+    '<ellipse class="kr" cx="160" cy="120" rx="18" ry="82" fill="none" stroke="#8fbaff" stroke-width="7" filter="url(#fGlow)" opacity="0"/>' +
     '<path d="M 176 72 C 186 36 236 26 270 36 C 306 46 320 90 308 132 C 298 170 252 192 216 184 C 186 178 170 150 172 118 Z" fill="url(#gHead)"/>' +
     '<path d="M 186 56 C 204 34 246 28 272 38" fill="none" stroke="rgba(190,215,255,.75)" stroke-width="2.4" stroke-linecap="round" filter="url(#fSoft)"/>' +
     '<ellipse cx="226" cy="62" rx="30" ry="11" fill="rgba(255,255,255,.75)" filter="url(#fSoft)"/>' +
-    '<ellipse cx="270" cy="74" rx="15" ry="8" fill="url(#gMesh)" stroke="rgba(0,0,0,.25)" stroke-width="1"/>' +
-    '<circle cx="208" cy="152" r="5" fill="#15181b"/><circle cx="208" cy="151" r="1.6" fill="rgba(255,255,255,.35)"/>' +
+    '<ellipse cx="268" cy="72" rx="12" ry="6" fill="url(#gMesh)" opacity=".35"/>' +
+    '<ellipse cx="210" cy="152" rx="6" ry="3.5" fill="url(#gMesh)" opacity=".3"/>' +
     '<g transform="rotate(7 290 150)"><rect x="268" y="130" width="148" height="40" rx="20" fill="url(#gStem)"/>' +
     '<path d="M 318 139 L 380 139" stroke="rgba(0,0,0,.16)" stroke-width="2" stroke-linecap="round"/>' +
     '<path d="M 284 133 L 400 133" stroke="rgba(255,255,255,.9)" stroke-width="1.6" stroke-linecap="round"/>' +
     '<rect x="400" y="131" width="16" height="38" rx="8" fill="url(#gCap)"/></g>';
   $('prod').innerHTML = PROD; $('refl').innerHTML = PROD;
-  var NP = 20; [].forEach.call(document.querySelectorAll('.parts'), function(g){ for (var pi = 0; pi < NP; pi++) { var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.setAttribute('stroke-width', '5'); ln.setAttribute('stroke-linecap', 'round'); g.appendChild(ln); } });
+  var NP = 26; [].forEach.call(document.querySelectorAll('.parts'), function(g){ for (var pi = 0; pi < NP; pi++) { var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.setAttribute('stroke-width', '5'); ln.setAttribute('stroke-linecap', 'round'); g.appendChild(ln); } });
   // the silicone tip: a soft dome pointing into the gauge (radius R: 54 for M, 70 for L = the gauge's inner wall), a short collar, a neck to the head
   function tipPath(R){ var a = 120 - R, b = 120 + R; return 'M 162 ' + a.toFixed(2) + ' L 146 ' + a.toFixed(2) + ' A 40 ' + R.toFixed(2) + ' 0 0 0 146 ' + b.toFixed(2) + ' L 162 ' + b.toFixed(2) + ' C 170 ' + b.toFixed(2) + ' 172 146 182 146 L 182 94 C 172 94 170 ' + a.toFixed(2) + ' 162 ' + a.toFixed(2) + ' Z'; }
   function rimPath(R){ var r = R - 3, q = Math.PI * .62; return 'M 150 ' + (120 - r).toFixed(2) + ' L 146 ' + (120 - r).toFixed(2) + ' A 37 ' + r.toFixed(2) + ' 0 0 0 ' + (146 - 37 * Math.sin(q)).toFixed(2) + ' ' + (120 - r * Math.cos(q)).toFixed(2); }
@@ -725,22 +725,22 @@ var KM = (function(){
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // the slow set push breathes over the whole reel (still at both ends, so the loop is seamless); the hook, the word and the panel sit outside it
-    var pz = Math.sin(Math.PI * u), cz = 1 + 2 * BR * pz * pz; $('cam').style.transformOrigin = '252px 585px'; $('cam').style.transform = 'scale(' + cz.toFixed(5) + ')';
+    var pz = Math.sin(Math.PI * u), cz = 1 + 2 * BR * pz * pz; $('cam').style.transformOrigin = '249px 580px'; $('cam').style.transform = 'scale(' + cz.toFixed(5) + ')';
     // ---- the set's own life (periodic over the reel, so the last frame is frame 0): light breathing, dust in the light ----
     $('lp').style.opacity = (.7 + .3 * Math.sin(TAU * u * 4)).toFixed(3); $('lp').style.transform = 'translate(270px,420px)';
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     // the product floats a few px in its light (periodic, 4 rises a reel), its reflection and the streaks with it
-    var fy = 3.5 * Math.sin(TAU * u * 4); $('prod').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('lk').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('refl').style.transform = 'translateY(' + (-fy).toFixed(2) + 'px) scaleY(-1)'; $('shd').style.opacity = (.85 - .15 * Math.sin(TAU * u * 4)).toFixed(3);
+    var fy = 5 * Math.sin(TAU * u * 4); $('prod').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('lk').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('refl').style.transform = 'translateY(' + (-fy).toFixed(2) + 'px) scaleY(-1)'; $('shd').style.opacity = (.85 - .15 * Math.sin(TAU * u * 4)).toFixed(3);
     // ---- the seal: the tip grows from M to L on the fix (overshoot and settle), shrinks back for the loop ----
     var gin = E.settle(P(t, A.fix, A.fix + .5), 1.1), gout = IO(P(t, A.loop, A.loop + .5)), sk = t < A.loop ? gin : 1 - gout, R = mix(RM, RL, sk), sc = cl(sk);
     setA('.tp', 'd', tipPath(R)); setA('.rim', 'd', rimPath(R)); setA('.tm', 'ry', (R * .24).toFixed(2));
     var pulse = .62 + .38 * Math.sin(TAU * u * 8), leak = 1 - sc;
     setA('.ia', 'opacity', (leak * (.55 + .45 * pulse)).toFixed(3)); setA('.ib', 'opacity', (sc * (.8 + .2 * Math.sin(TAU * u * 4))).toFixed(3)); setA('.kr', 'opacity', (sc * (.55 + .1 * Math.sin(TAU * u * 4))).toFixed(3));
-    var br = .8 + .2 * Math.sin(TAU * u * 6); $('pa').style.opacity = ((.25 + .75 * leak) * br).toFixed(3); $('pb').style.opacity = (sc * br).toFixed(3); $('cone').style.opacity = (.75 + .25 * Math.sin(TAU * u * 3 + 1)).toFixed(3);
+    var br = .7 + .3 * Math.sin(TAU * u * 6); $('pa').style.opacity = ((.25 + .75 * leak) * br).toFixed(3); $('pb').style.opacity = (sc * br).toFixed(3); $('cone').style.opacity = (.75 + .25 * Math.sin(TAU * u * 3 + 1)).toFixed(3);
     // the leak, seen: amber noise streaks come from outside (behind the head), slip through the gap between the tip and the gauge wall and run down
     // the tube; once sealed they stop dead at the mouth (periodic: 9 trips a reel)
     var xstop = mix(-60, 158, sc), gapY = (R + 70) / 2;
-    [].forEach.call(document.querySelectorAll('.parts'), function(gp){ [].forEach.call(gp.children, function(ln, j){ var s = ((u * 9 + j / NP) % 1 + 1) % 1, top = j % 2 === 0, x = 190 - s * 230, xe = Math.max(x, xstop), xs = Math.max(x + 26, xstop + 2), g = 120 + (top ? -1 : 1) * (gapY + ((j % 3) - 1) * 2.2);
+    [].forEach.call(document.querySelectorAll('.parts'), function(gp){ [].forEach.call(gp.children, function(ln, j){ var s = ((u * 9 + j / NP) % 1 + 1) % 1, top = j % 2 === 0, x = 190 - s * 190, xe = Math.max(x, xstop), xs = Math.max(x + 11, xstop + 2), g = 120 + (top ? -1 : 1) * (gapY + ((j % 3) - 1) * 2.2);
       var o = Math.sin(Math.PI * s) * (x < xstop ? cl(1 - (xstop - x) / 24) : 1);
       ln.setAttribute('x1', xs.toFixed(2)); ln.setAttribute('x2', xe.toFixed(2)); ln.setAttribute('y1', g.toFixed(2)); ln.setAttribute('y2', g.toFixed(2)); ln.setAttribute('stroke', sc > .5 ? KEY : AMB); ln.style.opacity = (o * .9).toFixed(3); ln.style.filter = 'drop-shadow(0 0 4px ' + (sc > .5 ? 'rgba(143,186,255,.9)' : 'rgba(255,154,90,.95)') + ')'; }); });
     // ---- the monumental word: LEAK -> SEAL on the fix -> LEAK on the loop, each a lift in place; its light follows the seal ----
@@ -748,7 +748,7 @@ var KM = (function(){
     roll('w', WORDS, rk, ns, 1 - ns); $('mw').style.opacity = t >= A.pin + .45 && t < A.pout ? 0 : 1;   // fully under the panel: hidden (no change seen)
     $('mw').style.filter = 'drop-shadow(0 6px 26px ' + (sc > .5 ? 'rgba(143,186,255,' + (.35 * sc).toFixed(3) + ')' : 'rgba(255,154,90,' + (.22 * leak).toFixed(3) + ')') + ')';
     // ---- the tag: a leader draws from the tip down to a chip (beat 1's move), its text changes on the fix, it retracts for the loop ----
-    var ty = 375.4 + (120 + R * .55) * 1.08 + fy, tx = 147, ld = IO(P(t, A.tag, A.tag + .4)) * (1 - IO(P(t, A.loop - .1, A.loop + .3))), cy0 = 666;
+    var ty = 358.4 + (120 + R * .55) * 1.18 + fy, tx = 146, ld = IO(P(t, A.tag, A.tag + .4)) * (1 - IO(P(t, A.loop - .1, A.loop + .3))), cy0 = 650;
     $('lead').setAttribute('d', 'M ' + tx + ' ' + ty.toFixed(2) + ' L ' + tx + ' ' + mix(ty, cy0, ld).toFixed(2)); $('ldot').setAttribute('cx', tx); $('ldot').setAttribute('cy', ty.toFixed(2)); $('ldot').style.opacity = cl(ld * 4).toFixed(3); $('lead').style.opacity = ld > 0 ? 1 : 0;
     var ck = IO(P(t, A.tag + .2, A.tag + .55)) * (1 - IO(P(t, A.loop - .25, A.loop + .1)));
     $('chip').style.opacity = ck.toFixed(3); $('chip').style.transform = 'translateY(' + (14 * (1 - ck)).toFixed(2) + 'px)'; $('chip').style.visibility = ck > 0 ? 'visible' : 'hidden';
