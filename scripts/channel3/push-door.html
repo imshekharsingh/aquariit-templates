@@ -1062,7 +1062,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.land = A.plate - .02;
     A.peel = A.land + .15;                  // the sticker is not needed any more: it peels and falls
     A.press = A.flat2 - .15; A.open = A.flat2 + .05;   // the door swings on "Flat", so it holds open about 1.5 s before the loop pan
-    A.pan = DUR - .85;                         // the last move: to the next shop door, which is frame 0
+    A.pan = DUR - 1.15; A.panD = .85;          // the last move (0.85 s: a 0.5 s pan printed a triple ghost under the render's 3 blur sub-frames): to the next shop door, which is frame 0
     window.COVER = 0;
     var S = DT.S, c = function(o){ KM.cue(o); };
     S.sting(0);
@@ -1075,7 +1075,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     c({ t: A.peel, k: 'rustle', d: .35, g: .12, x: 330 });
     S.rise(A.turns - .4, .4); S.land(A.handle2, 120, 3);
     S.click(A.press, 380); c({ t: A.open, k: 'swish', d: .6, g: .18, x: 300, r: .4 }); S.reveal(A.push3 + .05); S.done(A.push3 + .1, 420, 5);
-    c({ t: A.pan, k: 'swish', d: .45, g: .14, x: 400, r: .5 });
+    c({ t: A.pan, k: 'swish', d: .8, g: .14, x: 400, r: .5 });
     // the camera follows the glow: in on the red bar, up to the sign, out with the bar to the BEFORE card, up for the falling plate and down
     // with it, out for the answer, in a little as the door swings, then right to the next door (frame 0). Each move starts where the last ended.
     MOVES = [
@@ -1087,9 +1087,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.turns - .15, .55, 272, 482, 1.0, 'inOut3'],
       [A.open - .05, .6, 250, 500, 1.08, 'inOut3'],
       [A.open + .7, A.pan - A.open - .7, 250, 490, 1.13, 'linear'],
-      [A.pan, .5, 270 + OFFB, 480, 1.0, 'inOut3'] ];   // a 0.5 s move; the next door (= frame 0) holds for the last 0.35 s
+      [A.pan, A.panD, 270 + OFFB, 480, 1.0, 'inOut3'] ];   // a 0.85 s move; the next door (= frame 0) holds for the last 0.3 s
     window.HOLDS = [];
-    window.TRANSITIONS = [[A.fly, A.fly + .55, 'morph'], [A.pan, A.pan + .5, 'matchMove']];
+    window.TRANSITIONS = [[A.fly, A.fly + .55, 'morph'], [A.pan, A.pan + A.panD, 'matchMove']];
     var SCORE = DT.score(A.swap, A.turns); SCORE.bed.gain = .3; KM.publish(SCORE);
   }
   function cam(t){ var c = [270, 480, 1];
