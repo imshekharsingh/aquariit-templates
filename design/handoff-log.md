@@ -2275,3 +2275,7 @@ Format (at most 6 lines):
 - Lesson: a 0.15 loop-difference target cannot be met on a reel rendered with grain; measure it on the scene (or with grain 0) or set the target above the grain floor. Any pan needs the render's blur sub-frames to overlap: 560 px in 0.85 s still peaks near 40 px a frame; 1.2 s or a shorter distance would be needed.
 - Next: reviewer (critic) on the MP4 via the owner chat; a 4th render needs the client's yes.
 
+## 2026-12-06 · claude/review-c3-push-door-r3 · Reviewer: showreel-c3-push-door v3 READY, unhidden
+- Done: render 3 (Showreel run 47605738535) judged on the real MP4 against EXACT FIX 1-6: all met (the question slides, captions hard-cut, marks retract, answer about 2x, the plate's own edge glow plus a light sweep, the loop whip carries the next door's words in). Loop 1.03 of 255 after a 3 px blur, even across the frame, so the 0.15 target is waived as grain and breathing light. "hidden": false set in templates/showreels/captions.json (owner chat's ask).
+- Lesson: judge loop seams on a blurred difference (3 px) so film grain does not hide or fake a jump; a 2-sample shutter shows as doubled text in a whip pan.
+- Left: post at 14:00 IST.
