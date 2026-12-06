@@ -11,7 +11,7 @@ Risk named: the 21 Nov optical-centre reel was withdrawn because the dot "looked
 Voice (owner chat 6 Dec, option b: geometry only): "This play button is centred. That's the mistake. The triangle's weight sits left, not its box. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced."
 
 ## Targets (measured on the MP4; stills times are the simulated voice, the draft moves them to the real voice)
-- Length 17.6 s (17-19, limit 19.5; the real voice ends about 16.2 s); voice 77-85 % of the runtime, last word 1.2-1.5 s before the end; payoff said by 3 s ("That's the mistake." about 2.2 s); last frame = frame 0.
+- Length 17.4 s (17-19, limit 19.5; the real voice ends about 15.9 s); voice 77-85 % of the runtime, last word 1.2-1.5 s before the end; payoff said by 3 s ("That's the mistake." about 2.2 s); last frame = frame 0.
 Stills v2 (owner chat's fixes, 6 Dec): bigger and lower stage, fix seen at phone size, more tip. The owner chat's numbers replace the brief's 72-82 % hero and 62-66 % beam.
 - Hero: tablet 486 css = 90 % of the width (camera push 1.00 -> 1.015), centre y about 50 %; SUBJECT FILL 49 %. No people, hands or limbs. A red pencil lies on the paper in the bottom band (decor only, under the Instagram UI band, static).
 - Beam: the red pencil line #D93A22, 7 css thick, x 22-518, fixed on the pivot at y 664 css = 69.2 % the whole reel; it only rotates.
