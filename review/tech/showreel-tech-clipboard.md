@@ -77,6 +77,7 @@ Then draft, ONE render (render 2), Output QA, re-judge.
 Plus the 2.58 s hand-over: the card melts earlier and the words cross-fade into the Notes line over 0.12 s. Local 30 fps probe: FLICKER none; PREFLIGHT-ALL PASS 1e200908; FLOW cuts 0, continuity 57 %, OVERLAP none.
 ## Builder, draft for render 2 (run 47584186281, 6 Dec): DRAFT: PASS 1e200908 (18.7 s, real voice, FLICKER none); WARN N14 hits +6.8 dB (rule 6.5), N5, N4 43 %, LICENCE. Next: render 2.
 PREFLIGHT-ALL: PASS 1e200908 (showreel-tech-clipboard, 16 s)
+## Builder, render 2 (Showreel run 47587649135, 6 Dec): OUTPUT QA: PASS (18.70 s, 60 fps). FLICKER none, EDGES pass (worst side 5 %), POP none, DEAD none, LOOK pass, LOUD -14.0 LUFS / -2.8 dBTP, ENDING last word 17.2 s (1.5 s before the end), PACE 2.79 words/s. Owner checks: N7 PASS (median move 0.42 s), N14 WARN +6.7 dB (rule 6.5), N5 WARN 0.05 high ticks a second; LICENCE WARN (no real media, all drawn). MP4 in R2: v/showreel-tech-clipboard.mp4 (v2). Ready for the reviewer (critic v2, started by the owner chat).
 
 ## Critic v2 (independent reviewer, 6 Dec, render 2 = Showreel run 47587649135, 18.7 s, 1080x1920 60 fps)
 Judged on the real MP4 (reel-fetch again): 0.25 s sheets at 270x480, 60 fps strip 2.45-2.70 s, 8 fps strips 5.75-7.0, 10.75-12.0, 17.4-18.7 s, 270x480 crops at 3.0, 13.25, 18.05 s, ebur128.

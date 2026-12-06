@@ -2256,3 +2256,8 @@ Format (at most 6 lines):
 - Done: render 2 (Showreel run 47587649135) judged on the real MP4 (0.25 s sheets at 270x480, 60 fps and 8 fps strips, 270x480 crops, -14.0 LUFS, loop PSNR 48 dB). All four v1 fixes hold: Settings filled while it grows and shrinks, the copied bubble keeps its text, the amber caveat reads at 270x480, the loop moves instead of cross-fading. CRITIC: READY (v2); "hidden": false for showreel-tech-clipboard in captions.json.
 - Note: the iPhone screen is empty for about 0.4 s at 17.75-18.15 s while the camera travels to it; fine in motion, worth tightening next time.
 - Left: the 14:00 IST post.
+
+## 2026-12-06 · claude/tech-clipboard-r2 · Builder: showreel-tech-clipboard render 2
+- Done: critic v1 EXACT FIX 1-4 plus the 2.58 s hand-over jump, drafted (run 47584186281, PASS 1e200908), ONE render 2 (Showreel run 47587649135): OUTPUT QA PASS, 18.7 s, FLICKER none; WARN N14 +6.7 dB, N5, LICENCE. MP4 in R2 (v2). Caption entry stays hidden until CRITIC: READY.
+- Lesson: drawing a scaling window's content from the first frame needs a scale-speed blur (pure function of t) or its glyphs alias; a window that closes during a camera zoom reads as a one-frame JUMP: keep it open and out of frame instead. My merge wait used merge-base --is-ancestor, which never sees a squash merge: check the file on origin/main instead.
+- Next: the reviewer (critic v2) via the owner chat; a 3rd render needs the client.
