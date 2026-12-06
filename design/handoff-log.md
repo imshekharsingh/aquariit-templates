@@ -2567,3 +2567,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/c3-road-words-oqa3 · Builder: showreel-c3-road-words render 3 Output QA PASS
 - Done: draft 3 PASS 78148307 (run 47669742417), MUTCD 3B.20 lines 05 and 07 re-read (Sources run 47669740536), render 3 run 47670388162 (parts=3) OUTPUT QA: PASS; the three reviewer v2 points checked on the final MP4 frames. Item 13 updated. Still hidden until the reviewer's CRITIC: READY.
 - Left: the reviewer's pass on render 3; the owner chat unhides on READY.
+
+## 2026-12-06 · claude/tech-ear-seal-render2 · Builder: showreel-tech-ear-seal render 2, Output QA PASS
+- Done: render 2 (Showreel run 47670046977, about 50 min): OUTPUT QA PASS, FLICKER none at 60 fps (the draft's 30 fps reading was the waived one); N7 PASS; N14 still WARN +6.6 dB (the reviewer's 6.5 not met: the hits are 25 % lower than draft 1 but the reading barely moves, so the bed or the voice duck sets it, not the hit gains). captions.json untouched (hidden). "render done" sent.
+- Left: the reviewer on v2 via the owner chat.
+- Lesson: N14 here stayed at +6.6-6.8 dB through three cuts of the hit gains (x0.9, x0.84); look at the bed level and the duck before cutting the hits again.
