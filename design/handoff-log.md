@@ -2475,6 +2475,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 4 PASS c10af63f but N14 +6.8 dB (the call tap); the call tap now a soft touch, bed .56; PREFLIGHT-ALL PASS aa0ba818.
 - Left: the last Draft; N14 <= 6.5 and PASS -> render 2, Output QA, "render done"; else stop and report.
 
+## 2026-12-06 · claude/c3-road-words-render2 · Builder: showreel-c3-road-words draft 2 PASS, render 2
+- Done: draft 2 run 47663556453: DRAFT PASS 14641b02 (ENDING 1.4 s, PACE 2.59 w/s; WARN FLICKER at the chips, N4, N5); draft.md committed; render 2 dispatched with parts=3.
+- Left: Output QA, "render done" to the owner chat, reviewer.
 ## 2026-12-06 · claude/tech-ear-seal-fix3 · Builder: showreel-tech-ear-seal draft 3 FAIL (flicker), last-draft fix
 - Done: Draft 3 (run 47663405280) FAIL on FLICKER only, at the 0.55 s panel exit slide (13.6 s); N14 now PASS. Fix: exit slide 0.9 s with a sine ease, the tip grows after the panel is gone, the tag text crosses without overlap. draft.md (FAIL) committed.
 - Left: the last allowed Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
