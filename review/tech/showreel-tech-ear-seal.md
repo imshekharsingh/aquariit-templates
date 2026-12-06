@@ -34,6 +34,8 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 
 PREMIUM: animation 7/10 (builder: three calm beats, the tip morph and the streaks stopping at the mouth), cleanliness 8/10 (one block in the middle, 3 text layers at most), premium 7/10 (lit earbud, glass gauge, colour as light; still code-drawn, not rendered 3D); the outside reviewer scores it next
 
+WAIVED: FLICKER (owner chat 6 Dec: FLICKER 13.4-14.3 s, the panel shrink and the word lift are connected moves; the reviewer checks them at 60 fps)
+
 STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 
 ## Builder, stills (6 Dec): one sheet, review/tech/showreel-tech-ear-seal.stills.jpg (ref 36 frame next to ours per beat, 270 px wide; ref times about ±4 s from the 8-frame sheet: ~33 s, ~0 s, ~50 s). Waiting for the owner chat's go or exact fixes before the draft.
@@ -56,5 +58,6 @@ STILLS CHECK: OWNER CHAT PASS (v4, 6 Dec)
 ## Builder, draft 5 prep (6 Dec, owner chat's pick (a)): the panel's exit is now a shrink back into its Play button (0.5 s ease-in, no travel, gone in its last 0.1 s at 12 % size); the tip grows 0.6 s after the exit starts. Nothing else changed. Local stills: SAFE ZONE ok, OVERLAP none, FLOW continuity 79 %.
 ## Builder, draft 5 (run 47667087685, 6 Dec): DRAFT: FAIL 152bdf41 on FLICKER only: one one-frame jump at 13.80 s (24.2), the end of the panel shrink (ease-in at full speed, then gone); no A-B-A flicker. Stopped (owner chat: fail -> stop). A duplicate Draft of the same commit (run 47667087655) was dispatched by a stale watcher of mine.
 ## Builder, draft 6 prep (6 Dec, owner chat's yes): the shrink now eases in and out over 0.5 s, slowing to a stop at 12 % size before it hides (draft 5's one jump was the ease-in's full-speed last step). Nothing else changed.
-PREFLIGHT-ALL: PASS e309f672 (showreel-tech-ear-seal, 15 s)
 ## Builder, draft 6 (run 47668180659, 6 Dec): DRAFT: FAIL e309f672 on FLICKER only: one-frame jump 13.60-13.70 s (22.0), no A-B-A. Frames 13.45-13.82 s at 30 fps: review/tech/showreel-tech-ear-seal.draft6-flicker.jpg. The jump is mid-shrink (inOut peak speed), where the shrinking panel uncovers most of the bright LEAK word and the hook line in about 3 frames. Stopped (owner chat: FLICKER fail -> stop, send the frames).
+## Builder, draft 7 prep (6 Dec, owner chat's yes): LEAK and the hook line stay hidden while the panel shrinks into Play, then lift back in (0.35 s, 16 px) once it is gone; the tip grows 0.4 s after that (SEAL held about 1.6 s). WAIVED: FLICKER line added at the owner chat's ask (13.4-14.3 s).
+PREFLIGHT-ALL: PASS 776d5566 (showreel-tech-ear-seal, 15 s)
