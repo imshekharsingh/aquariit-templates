@@ -31,7 +31,6 @@ PREMIUM: animation 7/10 (t 9.1-9.7 the road tips to the horizon in one move, t 1
 WAIVED: LOOK GRADE (builder, 6 Dec 2026: Turns Out look v2 is a light paper desk by rule, rules-c3 L2 C1; LOOK and GRADE compare brightness with the dark gold reel grey-text, so a paper ground fails them by design, as on stretched-photo and play-button; the reviewer judges the look on L2 and the direction card's targets)
 
 STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec) (session_01AYvWRiRctjzHvAhcUUzPv6: the driver's view reads as a real road; draft note: the red squashed AHEAD a touch brighter, done: #F65438). Draft and render held until the client's approval in the app or the owner chat's go.
-PREFLIGHT-ALL: PASS 14641b02 (showreel-c3-road-words, 16 s)
 
 ## REVIEWER VERDICT (v2, independent session, 6 Dec 2026, render 2 = run 47664282425, 1080x1920 30 fps, 17.6 s)
 Frames pulled at phone size every 0.25 s plus every frame of 0.6-0.8, 8.3-8.8 and 16.2-16.65 s; audio by ebur128 (-14.0 LUFS, LRA 1.9). I did not listen to the words (no audio playback here), so D1/D2 voice timing rests on the draft's PACE/ENDING PASS (last word 15.2 s of 17.5 s).
@@ -65,3 +64,12 @@ EXACT FIX (builder applies; one render 3 needs the owner chat's yes with a cost 
 Note for the owner chat: defects 1-3 are each one to four frames, small; if the render cost is not worth it, the owner chat may decide to post v2 as is, but that is its call, not mine. captions.json stays "hidden": true.
 
 ENHANCE: hold the top view's hook for beat 1 with one extra small landing between 3 s and 8.5 s (for example the lane lines' paint wear catching a light pass) so the 5.5 s with only chips has a mid-way move; the next Turns Out applies it.
+PREFLIGHT-ALL: PASS 78148307 (showreel-c3-road-words, 13 s)
+
+## Builder fixes after CRITIC: NOT READY (v2) (6 Dec 2026; client yes for render 3 via the owner chat session_01AYvWRiv7tmZ9knZ21bUX4x)
+Found on the render 2 MP4 (reel-fetch, frames at 0.667-0.733, 8.60-8.67, 16.37-16.47 s), fixed in scripts/channel3/design/road-words.js:
+1. 0.67-0.70 s grey bar over "stretched.": a translucent bar from the left edge to about 270 css, a raster tile left unpainted in a layer the scene rewrote every frame (the full-frame landing overlay #mk and the hook). Fix: every style and attribute of the overlay, the hook and the live road parts is now set only when its value changes (st / sa), so those layers are not repainted each frame. Not reproducible locally (simulated voice); the render decides.
+2. 8.63 s both captions: the render's 3 motion-blur sub-frames straddled an instant caption swap. Fix: the old line leaves 0.06 s before the new one starts (a short blank, never both).
+3. 16.37-16.50 s loop hook swap: both words moved at once and "stretched." entered from above, against the line "Road words, painted". Fix: one word in the slot at a time, both through the slot's lower edge: the old word drops out (0.16 s), then the new one rises (0.24 s); the same on the forward swap. Dark line on the road's top edge at 16.40 s: a 4 px lip in the haze colour now covers the window's top edge whenever the road is tipped.
+PREFLIGHT-ALL PASS 78148307.
+Facts re-read (owner chat): MUTCD 2009 Section 3B.20, Sources runs 47644175988 and 47644965426 (6 Dec) and the new run below: "05 Letters and numerals should be 6 feet or more in height." and "07 If a pavement marking word message consists of more than one line of information, it should read in the direction of travel. The first word of the message should be nearest to the road user." Also "Figure 3B-23 Example of Elongated Letters for Word Pavement Markings" and "13 ... elongated for proper proportioning when viewed as a marking".
