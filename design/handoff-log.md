@@ -2329,3 +2329,7 @@ Format (at most 6 lines):
 ## 2026-12-06 · claude/tech-ear-seal-v3 · Builder: showreel-tech-ear-seal stills v3
 - Done: owner chat additions 5-6: the monumental word behind the earbud (the product covers its lower third), product centred lower (about 52 %), caption at 76.9 %; panel text enlarged (title 80 px, results 56 px) at 84.4 % width. Sheet replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 67 %.
 - Left: the go, then Draft, ONE render, Output QA, "render done".
+
+## 2026-12-06 · claude/tech-ear-seal-v4 · Builder: showreel-tech-ear-seal stills v4
+- Done: owner chat round 2 (items 5-9): earbud + glass gauge 82.6 % of the width, word behind it, one clear glass tube round the tip (gap with amber particles; sealed with a blue glow), sensor/vent ovals toned down (no face). Sheet replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 78 %.
+- Left: the go, then Draft, ONE render, Output QA, "render done".
