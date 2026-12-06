@@ -18,7 +18,7 @@ Safety (design/safety.md): all copy original; no brand, logo, person, hand, limb
 10. Facts: PASS: MUTCD 2009 3B.20 read in Sources run 47644175988, and both config sources (3B.20, 1A.11) in run 47644965426 (elongated letters, Figure 3B-23; 6 feet or more; first word nearest the road user; elongated for proper proportioning when viewed as a marking).
 11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-08, postAt 14:00, hidden until the reviewer passes, aiLabel false); 6 keywords, 5 hashtags, 2 sources.
 12. Review file: PASS: this file.
-13. After the render: PENDING
+13. After the render: REVIEWED (v2): NOT READY, see REVIEWER VERDICT below
 14. Cuts: PASS: FLOW: cuts 0 (declared: markDraw, tiltDriver, squash, tiltBack).
 15. Dead runs: PASS: FLOW: dead runs none; small landings with light underlays on their words (a second red measure up AHEAD and a "TALL" chip on "purpose", the hook underlined red, "6 FT+" on "six", "LONG" on "long", red underline under AHEAD on "flat", cobalt tick by STOP on "Turns", cobalt hook underline on the second "drawn") so nothing new is never more than 3 s away.
 16. Continuity: PASS: FLOW: continuity 99% (median step 0.8, 4 declared transitions).
@@ -32,3 +32,36 @@ WAIVED: LOOK GRADE (builder, 6 Dec 2026: Turns Out look v2 is a light paper desk
 
 STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec) (session_01AYvWRiRctjzHvAhcUUzPv6: the driver's view reads as a real road; draft note: the red squashed AHEAD a touch brighter, done: #F65438). Draft and render held until the client's approval in the app or the owner chat's go.
 PREFLIGHT-ALL: PASS 14641b02 (showreel-c3-road-words, 16 s)
+
+## REVIEWER VERDICT (v2, independent session, 6 Dec 2026, render 2 = run 47664282425, 1080x1920 30 fps, 17.6 s)
+Frames pulled at phone size every 0.25 s plus every frame of 0.6-0.8, 8.3-8.8 and 16.2-16.65 s; audio by ebur128 (-14.0 LUFS, LRA 1.9). I did not listen to the words (no audio playback here), so D1/D2 voice timing rests on the draft's PACE/ENDING PASS (last word 15.2 s of 17.5 s).
+
+CRITIC: NOT READY (v2)
+
+Measurable targets (direction card + premium-standard + owner-bar):
+- Beats: 3, each held 1.5 s+: PASS (top view 0-9 s; driver's view held 10.3-13 s; squash held 13.4-16.2 s). Weakest part stays 3-8.5 s (top view, chips only), as the builder said.
+- Small subject made big: PASS (road 92 % wide, y about 32-77 %; letters 3x tall).
+- Movers: PASS, at most 2 at once (tile + AHEAD only on the loop; the hook word swap also moves at 16.4 s, so 3 for about 0.13 s).
+- Lower band: PASS (caption + pencil; no empty third).
+- Real surprise: PASS (STOP turns normal in 0.6 s at 9.7-10.3 s).
+- People or hands: none. design/safety.md: PASS (original copy, drawn road, no brand/logo/person; aiLabel false is right, flat drawn graphics).
+- LOOK waived (paper look) as agreed.
+- First second: F1 yes (measure draws 0.2-0.6 s), F2 yes (the stretched letters are on screen at 0 s), F3 yes (a stranger sees tall thin letters), F4 yes (fault word 216 px), F5 yes, F6 yes ("These road letters look stretched." names what is seen), F7 yes (payoff by 2.9 s, "That's on purpose").
+- Sits next to the ref: yes. Same grammar as ref 29 (stills sheet, 270 px): one lit object alone, hook on top, caption under, change comes from the object itself, no cuts. Differences are ours (paper, serif, pencil, a road instead of a Mac mini).
+
+Defects found (frame times, 30 fps):
+1. 0.70 s (one frame only; 0.63 and 0.77 s are clean): a grey bar, about 250 px wide, lies over the lower half of the fault word "stretched." This is the FLICKER warning. It is a stray mark on the hook in the first second (critic Q2).
+2. 8.63 s (one frame): the caption change shows "drawn long." and "From the driver's seat," on top of each other ("Fromdrawn long's seat"). Overlap, Q2 and rule 5.
+3. 16.37-16.50 s (about 4 frames): the hook-word swap normal. -> stretched. runs as a blurred vertical slide; "normal." and "stretched." are both on screen and the incoming word's top touches the line "Road words, painted" above it. At 16.40 s a thin dark line also shows on the road's top edge. Not the "stretched./normal. overlap" at the frame 16.5 s as feared: the words never sit in the same place, but the swap reads as a glitch, not a clean change.
+Everything else I looked at is clean: the tilt (9.1-10.3 s) is one smooth move, nothing clipped, letters turn normal on the move; the squash (12.0-12.5 s) is clean; the loop road returns flat with AHEAD stretching back, and the last frame matches frame 0.
+
+Facts (step 4): NOT independently re-verified. mutcd.fhwa.dot.gov is blocked by this session's network rules (proxy 403; WebFetch cannot resolve it), so I could not read Section 3B.20 myself. What a web search did show: in the 2009 MUTCD the pavement word, symbol and arrow section is 3B.20 and the elongated-letters figure is 3B-23 (https://mutcd.fhwa.dot.gov/htm/2009/part3/fig3b_23_longdesc.htm, listed by the search); in the 2003 edition the word section is 3B.19. A Wisconsin study (https://topslab.wisc.edu/research/tse/elongated-pavement-markings) says elongated letters and arrows improve recognition distance over non-elongated ones. The "6 feet or more" and "first word nearest the road user" lines were NOT confirmed by me. They stand on the builder's reads in Sources runs 47644175988 and 47644965426 (quotes in the direction card, 05 and 07 of 3B.20). The 2023 (11th edition) section number was not checked either. Needs: someone with access to the host confirms those two sentences, or the owner chat accepts the builder's reads. The voice's "American road rules ask for six feet or more" and the caption's "(MUTCD 3B.20)" depend on this.
+
+EXACT FIX (builder applies; one render 3 needs the owner chat's yes with a cost estimate, per CLAUDE.md money rule):
+1. 0.70 s: find the element that paints the grey bar over the hook (the pencil measure's draw-in or its shadow at about t 0.67-0.70 s, x 0-250 px of the 540 px frame, y at the fault word's lower half) and hide it or keep it under the road window; the hook must carry nothing but the word.
+2. 8.63 s: the caption swap "drawn long." -> "From the driver's seat," must not show both lines at once: end the old line at least 1 frame before the new one starts (or make the swap a clean cut with no overlap).
+3. 16.37-16.50 s: make the hook-word swap on the loop one clean slide inside its slot (the old word fully out before the new one's top reaches the line above, no vertical blur strips), and remove the dark line at the road's top edge at 16.40 s.
+4. Fact check (any session with the host): confirm MUTCD 2009 3B.20 lines 05 and 07 and the 11th-edition section number; if the section number changed, the caption's "3B.20" gets the new one.
+Note for the owner chat: defects 1-3 are each one to four frames, small; if the render cost is not worth it, the owner chat may decide to post v2 as is, but that is its call, not mine. captions.json stays "hidden": true.
+
+ENHANCE: hold the top view's hook for beat 1 with one extra small landing between 3 s and 8.5 s (for example the lane lines' paint wear catching a light pass) so the 5.5 s with only chips has a mid-way move; the next Turns Out applies it.
