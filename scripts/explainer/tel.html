@@ -673,14 +673,14 @@ var KM = (function(){
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
     HL = [[0, 'Why won&rsquo;t it <r>call</r>?'], [A.m1, 'Make it a <b>tel:</b> link'], [A.m2, 'One tap, it <b>calls</b>'], [A.loop3, 'Why won&rsquo;t it <r>call</r>?']];
     KM.bugs([.3, .7], { g: .28, lag: .02 });   // hits about 1.2 dB lower than draft 1 (N14 +7.4 dB over the bed; rule 6.5)              // the tap grabs "7946" at 0.3 s, the Copy bubble (no call) at 0.7 s
-    KM.tap(A.tap, 27 + 22 + SEL.cx); KM.tap(A.m2 + .4, 270); KM.cue({ t: A.call, k: 'touch', g: .2, x: 255 });   // the call tap: a soft touch only (draft 4 N14 +6.8 dB with the full tap)
+    KM.tap(A.tap, 27 + 22 + SEL.cx); KM.tap(A.m2 + .3, 270); KM.cue({ t: A.call, k: 'touch', g: .2, x: 255 });   // the call tap: a soft touch only (draft 4 N14 +6.8 dB with the full tap)
     [1, 2, 3, 4].forEach(function(j){ if (A.call + j < A.loop) KM.cue({ t: A.call + j, k: 'tick', g: .09, p: 12 }); });   // the call timer: one soft tick a second
     KM.rig({ x: 255, y: 480, z: 1, drift: 0 }).pushIn(A.c1, .6, 255, 480, Z);   // the push's move cue (the camera is drawn by hand in seek: it must centre the number)
-    KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .45); KM.transition('sharedElement', A.loop, .35); KM.transition('morph', A.loop2, .4, false);
+    KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .55); KM.transition('sharedElement', A.loop, .35); KM.transition('morph', A.loop2, .4, false);
     // sound: a low hit on each bug, a touch on each tap, a tick and a swish on every headline swap, typing ticks, a resolve when the sheet lands, a swish on the loop
     HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0], k: 'tick', g: .17, p: 15 + i % 3 }); KM.cue({ t: h[0], k: 'swish', d: .35, g: .16, p: .4 }); } });
     [0, 1, 2, 3, 4].forEach(function(j){ KM.cue({ t: A.c1 + .05 + j * .12, k: 'tick', g: .12, p: 14 + j }); });
-    KM.cue({ t: A.m2 + .85, k: 'resolve', g: .38, x: 270, r: .3, notes: [57, 64, 69, 76] });
+    KM.cue({ t: A.m2 + .95, k: 'resolve', g: .38, x: 270, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .3, p: -.6 }); KM.cue({ t: A.loop3 + .3, k: 'tick', g: .15, p: 16 });
     KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move, the resolve, the call tap and the timer ticks'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
@@ -690,7 +690,7 @@ var KM = (function(){
     window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.m2, 'fix'], [A.m2, DUR, 'payoff']],
       steps: [[0, A.m1], [A.m1, A.m2], [A.m2, A.call], [A.call, A.loop], [A.loop, DUR, 'loop']],
       moves: [[A.tap, A.tap + .45, 'number'], [A.m1, A.m1 + .35, 'headline'], [A.c1, A.c1 + .6, 'camera'], [A.c1, A.c1 + .6, 'card: the photo folds, the number becomes the link, the code types'],
-        [A.m2, A.m2 + .35, 'headline'], [A.m2 + .4, A.m2 + .85, 'call sheet'], [A.call, A.call + .4, 'call pill'],
+        [A.m2, A.m2 + .35, 'headline'], [A.m2 + .4, A.m2 + .95, 'call sheet'], [A.call, A.call + .4, 'call pill'],
         [A.loop, A.loop + .35, 'call sheet'], [A.loop2, A.loop2 + .4, 'camera'], [A.loop2, A.loop2 + .4, 'card: back to frame 0'], [A.loop3, A.loop3 + .38, 'headline']] };
   }
   var hlKey = '', cdKey = '';
@@ -716,7 +716,7 @@ var KM = (function(){
     var n = t >= A.loop2 ? 0 : Math.round(CODEN * fx), live = n >= CODEN && t < A.m2 + .4, blink = live ? (Math.floor((t - A.c1) * 1.6) % 2 === 0 ? 1 : 0) : 0, ck = n + ':' + (n > 0 && n < CODEN ? 1 : 0) + ':' + blink;   // the code line is removed when the pull starts (no untyping); in the 3.4-8.8 s hold a caret blinks after it, slowly (reviewer fix 4)
     if (ck !== cdKey) { $('cdA').innerHTML = typed(n) + (n > 0 && n < CODEN ? '<span class="km-caret"></span>' : live ? '<span class="km-caret" style="opacity:' + blink + '"></span>' : ''); cdKey = ck; }
     // ---- beat 3: one tap on the link (a ring ripples out), our drawn call sheet slides up over the lower half; it drops on the loop ----
-    var sv = E.inOut3(P(t, A.m2 + .4, A.m2 + .85)) * (1 - E.inOut3(P(t, A.loop, A.loop + .35)));
+    var sv = E.inOut3(P(t, A.m2 + .4, A.m2 + .95))   /* 0.55 s (draft 5-6 POP at the arrival) */ * (1 - E.inOut3(P(t, A.loop, A.loop + .35)));
     $('sh').style.transform = 'translateY(' + ((1 - sv) * 520).toFixed(2) + 'px)'; $('shc').style.height = cl(736 - 490 - (1 - sv) * 520, 0, 300).toFixed(2) + 'px';   // the sheet's words rise out of the caption line (y 736), never drawn under the captions or the Instagram UI
     // ---- the call (reviewer fix 1): a tap ring on the pill, the pill presses (0.15 s) and its label rolls to Calling... with a timer; a soft ring pulse round it every 1.5 s ----
     var cp = P(t, A.call, A.call + .45), press = Math.sin(cl(P(t, A.call - .05, A.call + .2)) * Math.PI), roll = E.inOut3(P(t, A.call + .1, A.call + .5));
@@ -724,13 +724,13 @@ var KM = (function(){
     var secs = Math.max(0, Math.floor(t - A.call)); $('tmS').textContent = '00:0' + Math.min(9, secs);
     $('trS').style.opacity = (cp > 0 && cp < 1 ? 1 - E.out3(cp) : 0).toFixed(3); $('trS').style.transform = 'scale(' + mix(.45, 1.5, E.out3(cp)).toFixed(4) + ')';
     var pq = t > A.call + .5 ? ((t - A.call - .5) % 1.5) / 1.2 : 2; $('prS').style.opacity = (pq < 1 ? .5 * (1 - pq) : 0).toFixed(3); $('prS').style.transform = 'scale(' + mix(1, 1.09, Math.min(1, pq)).toFixed(4) + ',' + mix(1, 1.3, Math.min(1, pq)).toFixed(4) + ')';
-    var k = P(t, t < A.c1 ? A.tap : A.m2 + .4, (t < A.c1 ? A.tap : A.m2 + .4) + .45), g = $('rgA'); g.style.left = (22 + (t < A.c1 ? SEL.cx : SEL.full / 2) - 32).toFixed(2) + 'px'; g.style.top = (336 + 29 - 32 - pk * FOLD).toFixed(2) + 'px';
+    var k = P(t, t < A.c1 ? A.tap : A.m2 + .3, (t < A.c1 ? A.tap : A.m2 + .3) + .45), g = $('rgA'); g.style.left = (22 + (t < A.c1 ? SEL.cx : SEL.full / 2) - 32).toFixed(2) + 'px'; g.style.top = (336 + 29 - 32 - pk * FOLD).toFixed(2) + 'px';
     g.style.opacity = (k > 0 && k < 1 ? 1 - E.out3(k) : 0).toFixed(3); g.style.transform = 'scale(' + mix(.45, 1.5, E.out3(k)).toFixed(4) + ')';
     // ---- the light: a soft warm spot drifting and a slow cool sheen across the card (life inside the held beats; not a move) ----
     var gx = 50 + 22 * Math.sin(t * 1.3), gy = 44 + 10 * Math.sin(t * .9 + 1);
     $('vp').style.background = 'radial-gradient(62% 40% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,#fbfaf7 0%,#f2efe9 60%,#e9e5dd 100%)';
     var sh = ((t * .6) % 1.6) - .3; $('cardA').style.backgroundImage = 'linear-gradient(115deg,rgba(235,240,250,0) ' + ((sh - .18) * 100).toFixed(1) + '%,rgba(225,233,248,.55) ' + (sh * 100).toFixed(1) + '%,rgba(235,240,250,0) ' + ((sh + .18) * 100).toFixed(1) + '%)';
-    window.HOLDS = [[A.tap + .45, A.m1], [A.c1 + .6, A.m2], [A.m2 + .85, A.call], [A.call + .5, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
+    window.HOLDS = [[A.tap + .45, A.m1], [A.c1 + .6, A.m2], [A.m2 + .95, A.call], [A.call + .5, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
     KM.subs($('cap'), t, Object.assign({}, V, { lead: -.06 }), PH, 0, Math.min(A.loop2, A.end + 1.1), function(wd){ return /^(tel|link)/i.test(wd) ? '#8fb0ff' : null; });
