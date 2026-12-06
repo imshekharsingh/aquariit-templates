@@ -2374,3 +2374,6 @@ Format (at most 6 lines):
 - Cost: owner chat COST STOP at $18.26 real session cost against the $15 all-in cap; no fixes, drafts or second render without its go.
 - Lesson (cost): four drafts and five merge cycles (each change merged and deleted the branch) cost more than the build; batch review-file lines into one push, and settle hue and voice span against the QA lists before Draft 1.
 - Left: the fresh reviewer (critic) on the MP4 via the owner chat; any fix or render 2 needs the owner chat's go.
+
+## 2026-12-06 reviewer, showreel-tech-mini-ports
+Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-1.5 s), blank slab at the loop seam 16.2-16.7 s, short one at 13.3-13.5 s; facts and safety pass. EXACT FIX in review/tech/showreel-tech-mini-ports.md. Captions entry unchanged (hidden).
