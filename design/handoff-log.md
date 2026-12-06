@@ -2285,3 +2285,7 @@ Format (at most 6 lines):
 - Done: render 3 (Showreel run 47605738535) judged on the real MP4 against EXACT FIX 1-6: all met (the question slides, captions hard-cut, marks retract, answer about 2x, the plate's own edge glow plus a light sweep, the loop whip carries the next door's words in). Loop 1.03 of 255 after a 3 px blur, even across the frame, so the 0.15 target is waived as grain and breathing light. "hidden": false set in templates/showreels/captions.json (owner chat's ask).
 - Lesson: judge loop seams on a blurred difference (3 px) so film grain does not hide or fake a jump; a 2-sample shutter shows as doubled text in a whip pan.
 - Left: post at 14:00 IST.
+
+## 2026-12-06 · claude/today-board-prefer-live-reel · Today card skips held reels
+- Done: bState() in templates/index.html now picks the channel's reel through bPick(): posted, then ready, then any not held; a held reel shows only when it is the only one. Fixes the Turns Out card pointing at the held showreel-c3-stretched-photo instead of showreel-c3-push-door. captions.json untouched. Test added to scripts/qa/app-board-test.mjs (runs in npm run check).
+- Left: nothing.

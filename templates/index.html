@@ -1394,9 +1394,14 @@
   // 28 Nov 2026: the builder's "ready" row must not make a card Ready when the reel's journey says its checks failed (or anything short of ready/posted)
   function bRowReady(row, r, stt){ return !!(row && row.stage === 'ready' && r && stt && stt.k !== 'ready' && stt.k !== 'posted'); }
   // B-READY-END
+  // B-PICK-START
+  // 6 Dec 2026: with several reels for one channel and day, the card follows a live one (posted, then ready, then any not held); a held reel only when it is the only one
+  function bPick(list){ var held = function(x){ return !!(x.held || (x.state && x.state.k === 'held')); }, st = function(x){ return (x.state && x.state.k) || (x.stages && x.stages.posted && x.stages.posted.s === 'done' ? 'posted' : x.stages && x.stages.ready && x.stages.ready.s === 'done' ? 'ready' : ''); };
+    return list.filter(function(x){ return st(x) === 'posted'; })[0] || list.filter(function(x){ return st(x) === 'ready'; })[0] || list.filter(function(x){ return !held(x); })[0] || list[0] || null; }
+  // B-PICK-END
   // what a channel's card says now: { fin, idx, pct (inside the stage), line, model, thumb, name, making }
   function bState(k){
-    var row = SROWS.filter(function(x){ return x.ch === k; })[0] || null, j = jLast && jLast.today, r = jLast ? (jLast.reels || []).filter(function(x){ return x.ch === k && x.day === j; })[0] : null,
+    var row = SROWS.filter(function(x){ return x.ch === k; })[0] || null, j = jLast && jLast.today, r = jLast ? bPick((jLast.reels || []).filter(function(x){ return x.ch === k && x.day === j; })) : null,
         stt = r ? status(r) : null, o = { fin: null, idx: -1, pct: null, line: '', model: row ? modelName(row.model) : '', thumb: row && row.thumb, name: r ? r.name : (row && /^showreel-/.test(row.reel) ? row.reel : null), making: false };
     var rowOver = bRowReady(row, r, stt);   // the journey wins over a stage row that says ready
     if (row && !rowOver) { if (BFIN[row.stage]) o.fin = row.stage; else o.idx = bIndex(row.stage); o.pct = row.pct; o.line = row.line || ''; }

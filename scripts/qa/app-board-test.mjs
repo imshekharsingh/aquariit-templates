@@ -42,4 +42,15 @@ ok('a ready reel has no problem', P(null, { stages: { render: { s: 'done' }, che
 ok('a posted reel with an old failed morning row has no Fix (27 Nov, all three channels)', P({ stage: 'failed', line: 'building: no access', at: ago(400) }, { stages: { render: { s: 'done', at: ago(200) }, ready: { s: 'done' }, posted: { s: 'done' } } }) === null);
 ok('a ready reel with a stale building row has no Fix', P({ stage: 'building', at: ago(500) }, { stages: { render: { s: 'done', at: ago(100) }, checks: { s: 'done', at: ago(90) }, critic: { s: 'done' }, ready: { s: 'done' }, posted: { s: 'wait' } } }) === null);
 ok('a redone reel ignores the old failed row and judges the new render', P({ stage: 'failed', line: 'building: no access', at: ago(300) }, { stages: { render: { s: 'now', at: ago(20) } } }) === null);
+
+// 6 Dec 2026: the Today card must not point at a held reel when a live one exists for the same channel and day
+const pa = html.indexOf('// B-PICK-START'), pb = html.indexOf('// B-PICK-END');
+if (pa < 0 || pb < 0) { console.log('FAIL bPick() not found in templates/index.html'); process.exit(1); }
+const bPick = new Function(html.slice(pa, pb) + '; return bPick;')();
+const HELD = { name: 'showreel-c3-stretched-photo', hidden: true, held: true, state: { k: 'held' } }, LIVE = { name: 'showreel-c3-push-door', state: { k: 'ready' } };
+ok('a held reel listed first does not win over a ready one', bPick([HELD, LIVE]) === LIVE);
+ok('a held reel is shown when it is the only one', bPick([HELD]) === HELD);
+ok('a posted reel wins over a ready one', bPick([LIVE, { name: 'p', state: { k: 'posted' } }]).name === 'p');
+ok('a building reel wins over a held one', bPick([HELD, { name: 'b', state: { k: 'building' } }]).name === 'b');
+ok('no reels gives null', bPick([]) === null);
 console.log(bad ? `APP BOARD TEST: ${bad} FAILED` : 'APP BOARD TEST: all passed'); process.exit(bad ? 1 : 0);
