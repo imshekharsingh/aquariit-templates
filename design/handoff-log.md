@@ -2576,3 +2576,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Reviewer v2 wrote CRITIC: READY (v2) but left captions hidden: format quickmyth the day after showreel-tech-mini-ports (quickmyth) breaks the tech rotation, and the reel has no MYTH/TRUE stamp, so quickmyth was the wrong label anyway.
 - Owner chat decision: format xray. The reel is a cut-through of the ear canal showing the leak and the seal (the xray look), device audio (mini-ports is laptop). Length (17 s) is under the xray guide, as mini-ports is for quickmyth; noted, not blocking.
 - All six reels for Mon 7 and Tue 8 Dec are READY and unhidden. Lessons: review-file merge conflicts blocked two merges today (builder and reviewer branches both edit the review file); reviewers now merge main before pushing.
+
+## 2026-12-06 · claude/tech-ear-seal-render2 · Builder: showreel-tech-ear-seal render 2, Output QA PASS
+- Done: render 2 (Showreel run 47670046977, about 50 min): OUTPUT QA PASS, FLICKER none at 60 fps (the draft's 30 fps reading was the waived one); N7 PASS; N14 still WARN +6.6 dB (the reviewer's 6.5 not met: the hits are 25 % lower than draft 1 but the reading barely moves, so the bed or the voice duck sets it, not the hit gains). captions.json untouched (hidden). "render done" sent.
+- Left: the reviewer on v2 via the owner chat.
+- Lesson: N14 here stayed at +6.6-6.8 dB through three cuts of the hit gains (x0.9, x0.84); look at the bed level and the duck before cutting the hits again.

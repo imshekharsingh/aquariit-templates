@@ -62,6 +62,7 @@ STILLS CHECK: OWNER CHAT PASS (v4, 6 Dec)
 ## Builder, draft 7 prep (6 Dec, owner chat's yes): LEAK and the hook line stay hidden while the panel shrinks into Play, then lift back in (0.35 s, 16 px) once it is gone; the tip grows 0.4 s after that (SEAL held about 1.6 s). WAIVED: FLICKER line added at the owner chat's ask (13.4-14.3 s).
 PREFLIGHT-ALL: PASS 776d5566 (showreel-tech-ear-seal, 15 s)
 ## Builder, draft 7 (run 47669329711, 6 Dec): DRAFT: PASS 776d5566; FLICKER WARN (waived: A-B-A 7.7 at 13.63 s); N14 WARN +6.8 dB (judged on the final MP4); N5, LICENCE WARN. Next: render 2.
+## Builder, render 2 (Showreel run 47670046977, 6 Dec): OUTPUT QA: PASS (FLICKER none at 60 fps, POP, VARIETY, DEAD, SHEEN, EDGES, COLOUR PASS; LOUD -13.9 LUFS, true peak -2.9; ENDING 1.5 s; WARN LICENCE, LOOK vs gold). Owner checks: N7 PASS 0.38 s; N14 WARN +6.6 dB (rule 6.5, not met); N5 WARN. Next: the reviewer on v2.
 
 ## Reviewer, render 2 (v2), 6 Dec 2026: run 47670046977, final MP4 17.3 s, 1080x1920, 60 fps
 Looked at: frames every 0.25 s at 270 px (whole reel); every frame at 60 fps for 13.2-14.5 s (panel shrink, word lift), 14.2-14.7 s (word and tag swap) and 15.8-17.3 s (loop return); levels with ebur128 and RMS per 0.1 s.
@@ -89,3 +90,4 @@ CRITIC: READY (v2)
 Notes for the owner chat (none blocks posting): (a) item 3 and the item 10 line above; the source line in the caption may stay as "Apple Support: Choose your AirPods Pro ear tips". (b) the 0.08 s empty tag plate. (c) voice speed 0.95 to 1.0 on a later reel. captions.json: hidden false; style record updated to the real MP4 (17.3 s, 1.91 words/s, source mp4); the concept line now says LEFT 'Adjust or try a different ear tip'.
 
 HIDDEN LEFT TRUE (reviewer, 6 Dec): the verdict above is READY, but captions.json could not be unhidden. `npm run check` fails the moment this entry is visible: format "quickmyth" again the day after showreel-tech-mini-ports (7 Dec, quickmyth, laptop); design/rules-tech.md "Rotation" forbids it. I did not relabel the reel to get around the gate. The owner chat's call: give one of the two reels a different posting day, or change the format honestly (this reel has no MYTH/TRUE stamp, so xray and showdown fit it worse); then set "hidden": false.
+OWNER CHAT (6 Dec): format set to xray (the reel is a cut-through of the ear canal: leak, then seal), device audio; captions unhidden. Source line: Apple Support "Choose your AirPods Pro ear tips" (paraphrased).
