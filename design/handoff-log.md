@@ -2348,6 +2348,10 @@ Format (at most 6 lines):
 - Left: the owner chat's go or exact fixes, then Draft (real voice sets DUR), ONE render, Output QA, "render done".
 - Lesson: sources.py takes "--chars N" through the Sources workflow's configs input ("<file> --chars 400000"), so a long standard page (MUTCD part 3B) can be read to the needed section; JS-only doc sites (material.io, fonts.google.com/knowledge) print empty and cannot back a claim.
 
+## 2026-12-06 · claude/web-clamp-gate · Builder: showreel-62-clamp ready for its one render (waiting for the go)
+- Done: Draft 4 (run 47644888583) DRAFT: PASS 5b8dcf54 (BULK, DEMO, VARIETY waived by the owner chat); review/web/showreel-62-clamp.draft.md rebuilt from that run's log (sessions cannot download artifacts; first line and checks as the run printed them, details cut at 150 characters). PREFLIGHT-ALL: PASS 5b8dcf54; review gate items 1-12 and 14-17 PASS; PREMIUM line (7 / 7.5 / 7).
+- Lesson: a merged branch is gone within minutes (the pipeline merges and deletes it); every follow-up push needs a new claude/ branch from main, so batch the review-file lines into one push.
+- Left: the owner chat's go, then ONE render, Output QA, "render done" to the owner chat.
 ## 2026-12-06 · claude/c3-road-words-v2 · Builder: showreel-c3-road-words stills v2
 - Done: owner chat round 1 fixes 1-3 on the sheet: the road fills 92 % of the width down to 76.9 % with the caption right under it (readout line dropped; SUBJECT FILL 61 %); beat 2 is a true driver's view (a 1800-long, two-lane road plane with gravel verges tips back 77 deg about the window's near edge and comes 1.6x closer, so the lane lines run to a hazy horizon and the tall letters read normal); beat 3 plain AHEAD is a thin red sliver beside STOP. Hook, red/blue words, measure mark and loop kept. Sheet review/c3/showreel-c3-road-words.stills.jpg replaced (v2); BUILDER-SESSION line in the review file. Local stills: SAFE ZONE ok, OVERLAP none, HOOK clear.
 - Left: the owner chat's pass (STILLS CHECK line) or exact fixes, then Draft, ONE render, Output QA, "render done".
