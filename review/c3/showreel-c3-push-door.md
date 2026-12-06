@@ -67,4 +67,4 @@ CRITIC: NOT READY (v1): the question, PULL? and the step marks fade in and out i
 5. 13.25-14.6 s: the answer "The handle told you to." to at least 120 px glyph line (now about 60 px against the question's 300 px), "handle" in #ff5a45 on a dark local scrim so it reads 3:1 on the shelves; each word arrives by sliding up 24 px on its spoken word, solid from its first frame.
 6. 11.75-15.3 s: drop the offset rounded green frame; the green glow sits on the plate's own edge; add a 2 px lit top edge, a tight 2-3 px contact shadow on the glass and one raking light sweep across the brushed brass on landing (0.4 s, 11.75 s), so it reads as metal flush on glass.
 After the fixes: Draft, render 2 (counts as the 2nd render, no extra yes needed), Output QA, re-judge.
-PREFLIGHT-ALL: PASS 17d30a4c (showreel-c3-push-door, 20 s)
+PREFLIGHT-ALL: PASS 68bb5d65 (showreel-c3-push-door, 32 s)
