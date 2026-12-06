@@ -8,7 +8,7 @@ Pattern: app ref 35 only (design/refs-report-2026-12-06b.md "Turns Out · patter
 **Why 1:** it is the only one where the beam IS the explanation: a seesaw balances at the centre of weight, and that is exactly the fix (the beam levels when the triangle's centroid sits on the pivot). Everyone taps a play button daily; the lean is visible with the sound off at 1 s and checkable on their own phone. 2 is a 1-3 % difference (too small to see at phone size, the 21 Nov optical-centre withdrawal lesson); 3 is a vertical imbalance, which a left-right beam cannot show honestly.
 Risk named: the 21 Nov optical-centre reel was withdrawn because the dot "looked centred". Here the offset is a sixth of the triangle's width (32 px at 1080), the dashed box and the centre cross show the measurement, and the beam shows the weight, so the claim is shown, not just said.
 
-Voice (7 sentences, 47 words): "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now its weight sits on the centre. Turns out, centred means balanced."
+Voice (owner chat 6 Dec, option b: geometry only): "This play button is centred. That's the mistake. The triangle's weight sits left, not its box. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced."
 
 ## Targets (measured on the MP4; stills times are the simulated voice, the draft moves them to the real voice)
 - Length 17.6 s (17-19, limit 19.5; the real voice ends about 16.2 s); voice 77-85 % of the runtime, last word 1.2-1.5 s before the end; payoff said by 3 s ("That's the mistake." about 2.2 s); last frame = frame 0.
@@ -36,3 +36,5 @@ Stills v2 (owner chat's fixes, 6 Dec): bigger and lower stage, fix seen at phone
 9. Payoff: "+1/6 WIDTH · LEVEL" in cobalt under a level beam, "Centred, yet level.", the blue dot on the cross; then it tips back to frame 0 | Why: the viewer leaves with "centre the weight, not the box" and checks their own screen
 
 STILLS CHECK: APPROVED (builder session_01AYvWRkcnfMYdTFb3Y5njmY, 2026-12-06): stills v2 sheet review/c3/showreel-c3-play-button.stills.jpg next to ref 35 at phone size, after owner chat round 1 (session_01AYvWRiRctjzHvAhcUUzPv6) and the owner chat's acceptance (session_01AYvWRiv7tmZ9knZ21bUX4x: 90 % tablet and 69 % beam accepted, reviewer judges against v2); no people or hands; the fix reads at phone size (1.6x push, ghost, +1/6); loop frame = frame 0.
+
+GO: owner, 2026-12-06 (owner chat session_01AYvWRiRctjzHvAhcUUzPv6 at 17:30 IST, fallback go, the client did not answer; on condition of a draft PASS on the geometry-only line; ONE render)
