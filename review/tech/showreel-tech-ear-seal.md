@@ -48,3 +48,4 @@ BUILDER-SESSION: session_01AYvWRiUWn8gT2ag7omWhu3
 STILLS CHECK: OWNER CHAT PASS (v4, 6 Dec)
 ## Builder, draft 1 (run 47651698036, 6 Dec): DRAFT: FAIL 8a833544: PACE (sentence 2 heard at 6.25 words/s), FLICKER at the panel slide in and out (7.63-7.70 s, 11.87-12.03 s: 560 px in about 0.4 s); WARN N14 +6.7 dB, N5, LICENCE. Not rendered; reported to the owner chat with the fix (panel travel about 140 px, sentence 2 slower, hits 10 % lower); waiting for its yes to a second draft.
 PREFLIGHT-ALL: PASS a51e89bd (showreel-tech-ear-seal, 16 s)
+## Builder, draft 2 (run 47652727019, 6 Dec): DRAFT: PASS a51e89bd (17.3 s, real voice 0.8-15.8 s, tail 1.5 s, PACE ok with sentence 2 a short-line warning at 4.92 w/s, FLICKER none). WARN N5 ticks, LICENCE. Next: the ONE render.
