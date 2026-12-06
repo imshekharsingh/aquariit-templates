@@ -2418,3 +2418,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 2 (run 47653291185) DRAFT: PASS 6df3b1b3, SPREAD 2 %, ENDING 1.5 s; draft.md committed from the run's artifact (gh api .../artifacts/<id>/zip works in a session); review gate PASS; GO line in the direction card. N14 hits +7.8 dB over the median level (WARN on the draft, a FAIL on the final MP4 fails the render run): asked the owner chat whether to render as is or raise the bed with a third draft.
 - Left: the owner chat's answer, then ONE render, Output QA, "render done".
 - Lesson: N14's "hits over the bed" is every onset (voice included) against the mix's median level; lowering effect hits barely moves it (7.4 -> 7.8 dB), a bed 16 dB under the voice keeps the median low. Set the bed about 10-12 dB under the voice before the first draft.
+
+## 2026-12-06 · claude/web-tel-draft3 · Builder: showreel-63-tel bed .5 for the last draft
+- Done: bed gain .3 -> .5 (owner chat option b, N14); PREFLIGHT-ALL PASS e0e6e3d9.
+- Left: Draft 3 (the last); PASS -> ONE render, Output QA, "render done"; FAIL -> stop for good.
