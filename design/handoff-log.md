@@ -2482,3 +2482,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 3 (run 47663405280) FAIL on FLICKER only, at the 0.55 s panel exit slide (13.6 s); N14 now PASS. Fix: exit slide 0.9 s with a sine ease, the tip grows after the panel is gone, the tag text crosses without overlap. draft.md (FAIL) committed.
 - Left: the last allowed Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
 - Lesson: at 30 fps the draft's FLICKER gate catches a text-heavy panel moving faster than about 30 css px a frame; plan exits at 0.8-1 s or move a short distance.
+
+## 2026-12-06 · claude/web-tel-stop · Builder: showreel-63-tel last draft FAIL (POP), stopped
+- Done: Draft 5 (run 47663912646) FAIL aa0ba818 only POP 8.17 s; N14 fixed (+5.4 dB). Cause: the restored sheet visibility toggle makes its shadow pop in. Not rendered; render 1 (v1) stays the only MP4.
+- Left: the owner chat's call. The fix is one line (remove `$('sh').style.visibility = ...` in scripts/explainer/tel.html), then a Draft and render 2, which need their yes.
+- Lesson: restoring "dead" code late is a change like any other: a line that never ran in drafts 1-4 changed what the shadow does; diff behaviour, not just intent, before the last draft.
