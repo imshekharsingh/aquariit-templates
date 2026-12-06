@@ -2590,3 +2590,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/handoff-brief-6dec · owner chat (hands): handoff to the handoff account until Tue 8 Dec night
 - All six Mon/Tue reels READY and unhidden on main. All Owner scheduled tasks disabled; no sessions running.
 - design/handoff-tuesday.md: status, costs, paused items, how to work, and a "Report back" section the handoff session fills in. No scheduled tasks in the handoff account; act only on the client's asks (reel feedback, app placement fixes, named asks).
+
+## 2026-12-06 · claude/lucid-cerf-7nlbqk · handoff owner chat: app queue, stills on the reel page, Previous / Next, Needs you rows
+- Client: "inconvenient to check stills ... more than one reel for each account but I cannot get to those easily". Built all four (client's yes, estimate $6-10): Today Queue (every reel from the journey by day, each its own row), stills sheet on each reel page with Looks good / Change this (a STILLS Feedback note, never a gate), Previous / Next plus swipe on a reel page, and Needs you rows for reels ready today with a badge that also counts stills without a reaction. Board kept below as "Being made today". No server change was needed (/api/stills/img serves any committed sheet).
+- Checked in headless Chromium with mocked data (10 reels, 1 sheet): rows, nav 4 of 10 -> 5 -> swipe back, Change this posts the Feedback item and the sheet leaves Stills to check; no page errors. New test scripts/qa/app-queue-test.mjs is in npm run check. Rule: design/runbook-reels.md "Queue and stills".
+- Left: nothing on the reels; Mon 7 / Tue 8 posts unchanged.

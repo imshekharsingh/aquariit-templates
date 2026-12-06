@@ -57,4 +57,4 @@ They cannot fire in the handoff account. No builder or reviewer sessions are run
 - **Tech rotation.** No two consecutive days with the same format (xray, showdown, quickmyth) or the same device class. `npm run check` enforces it when an entry is unhidden.
 
 ## Report back (handoff session fills this in, newest first)
-- (nothing yet)
+- **6 Dec night, app UX (client ask).** Today now has a Queue (every reel by day, each its own row), each reel page shows its stills sheet with Looks good / Change this and has Previous / Next (swipe too), and Needs you lists the reels to post today. Change this / Looks good are Feedback items "STILLS <name>: ..."; builders read them first, they never block (design/runbook-reels.md). Branch claude/lucid-cerf-7nlbqk, merged by the pipeline. Spent: this session only, about $6-10, no renders. Open: none from this change.

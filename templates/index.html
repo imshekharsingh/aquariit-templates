@@ -202,6 +202,14 @@
   .ref .msg{color:var(--mute);font-size:.78rem;margin-top:6px;min-height:1em}
   /* Previews (owner, 21 Nov 2026: "put these 5 in app somewhere"): short concept videos to review, from templates/showreels/previews.json */
   [hidden]{display:none!important}   /* owner, 28 Nov 2026: display rules were overriding hidden (Fix on a ready card, a stray Inbox line) */
+  /* queue, stills rows, reel-page nav and stills (owner, 6 Dec 2026) */
+  .qday{font:650 .8rem system-ui,sans-serif;color:var(--mute);margin:14px 0 6px;text-transform:none}
+  .qrow .qth{flex:none;width:36px;aspect-ratio:9/16;border-radius:7px;background:var(--well) center/cover no-repeat;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .qrow .sth{width:54px;aspect-ratio:3/2;background-position:center top}
+  #needs-post{margin-top:10px}
+  .rnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px}.rnav .btn{min-width:0;flex:none}.rpos{color:var(--mute);font-size:.82rem}
+  .rst{margin-top:14px}.rst img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.rreact{margin-top:10px}.rreact textarea{display:block;width:100%;min-height:72px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:400 16px/1.4 system-ui,sans-serif;resize:vertical}.rreact>.btn{margin-top:8px}
+  .rsaid{margin:0;color:var(--mute);font-size:.88rem}.rsaid .jmore{margin-left:8px}
   .stc{margin:0 0 12px}.stt{font:650 .88rem system-ui,sans-serif;margin:0 0 6px}.stc img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
   .chk{margin:0 0 12px;font:650 .95rem system-ui,sans-serif;color:var(--mute)}
   .chk.on{color:var(--act)}
@@ -638,8 +646,10 @@
     <p class="lede" id="t-sub">Loading…</p>
     <button type="button" class="chk on" id="t-chk" hidden></button>
     <section class="tsec" id="stills" hidden><h2 class="lbl">Stills to check <span id="stills-n"></span></h2><div id="stills-list"></div></section>
-    <section class="tsec needs" id="needs" hidden><h2 class="lbl" id="needs-h">Needs you</h2><div id="needs-list"></div></section>
+    <section class="tsec needs" id="needs" hidden><h2 class="lbl" id="needs-h">Needs you</h2><div id="needs-list"></div><div class="tlist" id="needs-post" hidden></div></section>
+    <section class="tsec" id="queue" hidden><h2 class="lbl">Queue <span id="queue-n"></span></h2><div id="q-list"></div></section>
     <section class="board" id="board" aria-label="Studio board">
+      <h2 class="lbl">Being made today</h2>
       <div class="bhead"><div class="ring" id="b-ring" role="img" aria-label="0 of 3 reels ready"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rf" id="b-arc" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="0 100"/></svg><b id="b-n">0</b></div>
         <div class="bt"><b id="b-t">0 of 3 ready</b><span id="b-s">Waiting for the studio</span></div></div>
       <div id="b-cards"></div>
@@ -1275,8 +1285,10 @@
     b.textContent = n; b.hidden = !n; document.getElementById('inbox-empty').hidden = !!(n || c); document.getElementById('cards-h').hidden = !c;
     top.textContent = say; top.className = 'chk' + (n ? ' on' : ''); tc.hidden = !n; tc.textContent = say + ' in Inbox'; tc.className = 'chk on'; }
   document.getElementById('t-chk').addEventListener('click', function(){ go('inbox'); });
-  function syncNeeds(){ var q = needsList.children.length, rd = (typeof readyReels === 'function' ? readyReels().length : 0), n = q + rd, b = document.getElementById('today-n');   // questions + reels that are ready
-    needs.hidden = !q; document.getElementById('needs-h').textContent = q > 1 ? 'Needs you · ' + q : 'Needs you'; b.textContent = n; b.hidden = !n; tSubQ = q; tSubR = rd; tSub(n); }
+  // 6 Dec 2026: the badge counts real asks only: questions, stills sheets without a reaction, and reels ready to post today; each ready reel is a row that opens it
+  function syncNeeds(){ var q = needsList.children.length, rl = (typeof readyReels === 'function' ? readyReels() : []), rd = rl.length, sp = (typeof stPending === 'function' ? stPending().length : 0), n = q + rd + sp, b = document.getElementById('today-n'), np = document.getElementById('needs-post');
+    np.textContent = ''; rl.forEach(function(x){ var r = jReel(x.name); if (r) np.appendChild(qRow(r)); }); np.hidden = !np.children.length;
+    needs.hidden = !q && !np.children.length; document.getElementById('needs-h').textContent = q + rd > 1 ? 'Needs you · ' + (q + rd) : 'Needs you'; b.textContent = n; b.hidden = !n; tSubQ = q; tSubR = rd; tSubS = sp; tSub(n); }
   // ---- the reel journey (owner, 15 Nov 2026: "cover the whole flow of reel making in the app"): GET /api/journey, one card per reel, its seven
   // stages in order. The Worker caches GitHub for a minute; this page asks again every minute only while a reel is rendering and Journey is open.
   var STAGES = [['planned', 'Planned'], ['built', 'Built'], ['render', 'Rendering'], ['checks', 'Checks'], ['critic', 'Critic'], ['ready', 'Ready to post'], ['posted', 'Posted']];
@@ -1335,13 +1347,48 @@
     b.appendChild(chDot(r.ch)); m.appendChild(el('span', 'n', headline(r.title))); m.appendChild(el('span', 's', CH[r.ch].name + (r.ver ? ' · ' + r.ver : '') + (stt.why ? ' · ' + stt.why : '')));
     if (stt.pct != null) { var pb = el('span', 'pbar2'), pi = el('i'); pi.style.width = Math.max(3, Math.min(100, stt.pct)) + '%'; pb.appendChild(pi); m.appendChild(pb); }
     b.appendChild(m); b.appendChild(pill(stt)); b.addEventListener('click', function(){ openReel(r.name); }); return b; }
+  // ---- the queue (owner, 6 Dec 2026: "more than one reel for each account but I cannot get to those easily"): every reel from the journey, today and the
+  // next days (plus any earlier one not posted yet), grouped by day, every reel its own row. A tap opens its page; the page's Previous / Next walk this order.
+  // QUEUE-START (scripts/qa/app-queue-test.mjs runs these functions)
+  function qGroups(reels, today){ var ORD = { web: 0, tech: 1, c3: 2 }, tm = new Date(Date.parse(today + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10), by = {};
+    (reels || []).forEach(function(r){ if (!r || !r.day) return; var posted = r.stages && r.stages.posted && r.stages.posted.s === 'done', held = r.held || (r.state && r.state.k === 'held');
+      if (r.day < today && (posted || held)) return;   // an older reel that went out or was held is history, not queue
+      var key = r.day < today ? 'late' : r.day; (by[key] = by[key] || []).push(r); });
+    return Object.keys(by).sort(function(a, b){ return a === 'late' ? -1 : b === 'late' ? 1 : a < b ? -1 : a > b ? 1 : 0; }).map(function(k){
+      var items = by[k].slice().sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : (ORD[a.ch] - ORD[b.ch]) || String(a.slot || '').localeCompare(String(b.slot || '')) || (a.name < b.name ? -1 : 1); });
+      return { day: k, label: k === 'late' ? 'Not posted yet' : k === today ? 'Today' : k === tm ? 'Tomorrow' : null, items: items }; }); }
+  function qOrder(groups){ var out = []; (groups || []).forEach(function(g){ g.items.forEach(function(r){ out.push(r.name); }); }); return out; }
+  // a reaction to a stills sheet is a Feedback item "STILLS <name>: Looks good ..." or "STILLS <name>: Change this: ..."; the newest one per reel counts
+  function stillsReacts(items){ var out = {};
+    (items || []).slice().sort(function(a, b){ return String(a.created || '') < String(b.created || '') ? -1 : 1; }).forEach(function(f){
+      var m = /^STILLS (showreel-[a-z0-9-]{1,70}): (Looks good|Change this)/.exec(String(f.text || '')); if (m) out[m[1]] = { v: m[2] === 'Looks good' ? 'good' : 'change', at: f.created || '' }; });
+    return out; }
+  // QUEUE-END
+  var QORDER = [], REACT = {};
+  try { REACT = JSON.parse(localStorage.getItem('studio-stills-react') || '{}') || {}; } catch (e) { REACT = {}; }
+  function reactOf(name){ return REACT[name] || null; }
+  function setReact(name, v){ REACT[name] = { v: v, at: new Date().toISOString() }; try { localStorage.setItem('studio-stills-react', JSON.stringify(REACT)); } catch (e) {} }
+  function coverOf(name){ var s = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null; return s && s.cover || null; }
+  function qRow(r){ var stt = status(r), b = el('button', 'trow qrow'), th = el('span', 'qth'), m = el('span', 'm'), cv = coverOf(r.name); b.type = 'button'; b.setAttribute('data-reel', r.name);
+    if (cv) th.style.backgroundImage = 'url("' + cv + '")'; else th.appendChild(chDot(r.ch));
+    b.appendChild(th); m.appendChild(el('span', 'n', TITLES[r.name] || headline(r.title) || label({ name: r.name })));
+    m.appendChild(el('span', 's', CH[r.ch].name + (r.slot ? ' · ' + r.slot + ' IST' : '') + (r.ver ? ' · ' + r.ver.split(' · ')[0] : '')));
+    var QW = { posted: 'Posted', ready: 'Ready', review: 'In review', fixing: 'Fixing', checking: 'Checking', making: 'Rendering', held: 'Held', planned: 'Planned', building: 'Building' };   // short: the slot is on the line below
+    b.appendChild(m); b.appendChild(pill(ticks[r.name] ? { k: 'posted', t: 'Posted', c: 'ok' } : { k: stt.k, t: QW[stt.k] || stt.t, c: stt.c })); b.appendChild(el('span', 'chev', '›'));
+    b.addEventListener('click', function(){ openReel(r.name); }); return b; }
+  function qRender(){ var box = document.getElementById('q-list'), sec2 = document.getElementById('queue'), j = jLast; box.textContent = '';
+    var groups = j ? qGroups(j.reels, j.today) : []; QORDER = qOrder(groups);
+    sec2.hidden = !groups.length; document.getElementById('queue-n').textContent = QORDER.length ? '· ' + QORDER.length + (QORDER.length === 1 ? ' reel' : ' reels') : '';
+    groups.forEach(function(g){ box.appendChild(el('h3', 'qday', (g.label ? g.label + (g.day !== 'late' ? ' · ' + nice(g.day) : '') : nice(g.day)) + (jOld(j) ? ' (old status)' : '')));
+      var l = el('div', 'tlist'); g.items.forEach(function(r){ l.appendChild(qRow(r)); }); box.appendChild(l); }); }
   function tEmpty(k, text){ var d = el('div', 'trow off'), m = el('span', 'm'); d.appendChild(chDot(k)); m.appendChild(el('span', 'n', text)); m.appendChild(el('span', 's', CH[k].name)); d.appendChild(m); return d; }
   function onGoCount(k){ if (!DATA) return 0; var c = DATA.c; return ((DATA.d && DATA.d.showreels) || []).filter(function(x){ var m = c[x.name] || {}; return chOf(x, c) === k && !ticks[x.name] && x.video && !m.hidden && !m.sample && !m.postOn && m.onGo; }).length; }
-  var tSubN = 0, tSubQ = 0, tSubR = 0;
+  var tSubN = 0, tSubQ = 0, tSubR = 0, tSubS = 0;
   // owner, 28 Nov 2026: "1 needs you" did not say what. Name it: questions to answer, reels to post.
   function tSub(n){ if (n != null) tSubN = n; var d = jLast ? jLast.today : istToday(), say = [];
     if (tSubQ) say.push(tSubQ + (tSubQ === 1 ? ' question' : ' questions') + ' for you');
     if (tSubR) say.push(tSubR + (tSubR === 1 ? ' reel' : ' reels') + ' to post');
+    if (tSubS) say.push(tSubS + (tSubS === 1 ? ' stills sheet' : ' stills sheets') + ' to look at');
     if (!say.length && tSubN) say.push(tSubN + ' need' + (tSubN === 1 ? 's' : '') + ' you');
     document.getElementById('t-sub').textContent = nice(d) + ' · ' + (say.length ? say.join(', ') : 'nothing needs you right now'); }
   // Today = the workflow board only (owner, 26 Nov 2026); the ready reels live at the top of the reels menu. A reel counts only when its journey
@@ -1364,7 +1411,7 @@
     if (j) { var t = new Date(j.now).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
       jNote.textContent = (jOld(j) ? 'Status is old (last update ' + t + ' IST); it is being rebuilt. ' : 'Updated ' + t + ' IST') + (jOld(j) ? '' : j.github === 'ok' ? '.' : j.github === 'no-token' ? '. Live video progress needs a GitHub key.' : '. GitHub did not answer; finished steps still show.'); }
     else jNote.textContent = 'Status not loaded yet.';
-    readyRender(); }
+    readyRender(); qRender(); }
   // ---- the live studio board (owner, 24 Nov 2026): one card per channel's reel today. Stages come from GET /api/stage (sessions and workflows call
   // scripts/stage.mjs); the render % and the final Ready / Posted come from the journey data above. Cards are built once and updated in place.
   var BST = [['researching', 'Researching'], ['topic', 'Topic picked'], ['building', 'Building'], ['stills', 'Stills check'], ['video', 'Making the video'], ['checking', 'Machine checks'], ['critic', 'Second look']],
@@ -1518,23 +1565,61 @@
   function pLoad(){ return fetch('/api/projects', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(j){ PROWS = (j && j.projects) || []; pRender(); }, function(){}); }
   // ---- Stills to check: sheets waiting for the owner's yes/no (no MP4, no CRITIC: READY yet); hidden when none
+  // 6 Dec 2026 (owner: "inconvenient to check stills"): each sheet is a row that opens its reel page, where the sheet sits beside the video with
+  // Looks good / Change this. A reel leaves this list once the owner reacted to its newest sheet. It never stops the builder: a reaction is a note, not a gate.
+  var ST = [];
+  function stPending(){ return ST.filter(function(x){ var r = reactOf(x.name); return !r || (x.at && r.at < x.at); }); }
+  function stRender(){ var L = stPending(), box = document.getElementById('stills-list'); box.textContent = '';
+    document.getElementById('stills').hidden = !L.length; document.getElementById('stills-n').textContent = L.length ? '(' + L.length + ')' : '';
+    if (L.length) { var l = el('div', 'tlist'); L.forEach(function(x){ var b = el('button', 'trow qrow'), th = el('span', 'qth sth'), m = el('span', 'm'); b.type = 'button';
+      th.style.backgroundImage = 'url("' + x.img + '")'; b.appendChild(th);
+      m.appendChild(el('span', 'n', x.topic)); m.appendChild(el('span', 's', (CH[x.ch] ? CH[x.ch].name : x.ch) + ' · look and react, the builder keeps going')); b.appendChild(m);
+      b.appendChild(el('span', 'pill2 act', 'Stills')); b.appendChild(el('span', 'chev', '›'));
+      b.addEventListener('click', function(){ openReel(x.name); }); l.appendChild(b); }); box.appendChild(l); }
+    if (typeof syncNeeds === 'function') syncNeeds(); }
   function stLoad(){ return fetch('/api/stills', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-      var L = (j && j.stills) || [], box = document.getElementById('stills-list'); box.textContent = '';
-      document.getElementById('stills').hidden = !L.length; document.getElementById('stills-n').textContent = L.length ? '(' + L.length + ')' : '';
-      L.forEach(function(x){ var c = el('div', 'stc'), a = document.createElement('a'), im = document.createElement('img');
-        c.appendChild(el('div', 'stt', (CH[x.ch] ? CH[x.ch].name : x.ch) + ' · ' + x.topic));
-        a.href = x.img; a.target = '_blank'; a.rel = 'noopener'; im.src = x.img; im.alt = 'Stills sheet: ' + x.topic; im.loading = 'lazy'; a.appendChild(im); c.appendChild(a); box.appendChild(c); });
-    }, function(){}); }
+      ST = (j && j.stills) || []; stRender(); }, function(){}); }
   function sLoad(){ clearTimeout(sTimer); pLoad(); stLoad();
     return fetch('/api/stage', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(j){ SROWS = j.rows || []; }, function(){}).then(function(){ bRender();
         if (sec === 'today' && !document.hidden) { var live = SROWS.some(function(x){ return !BFIN[x.stage]; }); sTimer = setTimeout(sLoad, live ? 20000 : 120000); } }); }
+  // ---- Previous / Next on a reel's page (owner, 6 Dec 2026): walk the queue's order (day, then channel) without going back; a swipe does the same
+  function rNav(name){ var i = QORDER.indexOf(name), nav = el('div', 'rnav'); if (i < 0 || QORDER.length < 2) { nav.hidden = true; return nav; }
+    var pv = el('button', 'btn g', '‹ Previous'), nx = el('button', 'btn g', 'Next ›'); pv.type = nx.type = 'button'; pv.disabled = i === 0; nx.disabled = i === QORDER.length - 1;
+    pv.addEventListener('click', function(){ rStep(-1); }); nx.addEventListener('click', function(){ rStep(1); });
+    nav.appendChild(pv); nav.appendChild(el('span', 'rpos', (i + 1) + ' of ' + QORDER.length)); nav.appendChild(nx); return nav; }
+  function rStep(d){ var i = QORDER.indexOf(reelName), n = QORDER[i + d]; if (i < 0 || !n) return; openReel(n); }
+  (function(){ var pg = document.getElementById('reel-page'), x0 = null, y0 = 0;
+    pg.addEventListener('touchstart', function(e){ var t = e.target; x0 = e.touches.length === 1 && !(t.closest && t.closest('video,textarea,input,.rst img')) ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    pg.addEventListener('touchend', function(e){ if (x0 == null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 80 && Math.abs(dy) < 50) rStep(dx < 0 ? 1 : -1); }, { passive: true }); })();
+  // ---- the stills sheet on a reel's page (owner, 6 Dec 2026): it stays after the video is made, so plan and result sit together. Looks good / Change this
+  // send a Feedback item the builder reads first; neither one stops the reel (CLAUDE.md: the builder checks its own stills and keeps going).
+  function rStills(name){ var b = document.getElementById('r-stills'); if (!b || b.getAttribute('data-reel') !== name) return;
+    var k = b.getAttribute('data-ch'), src = '/api/stills/img/' + k + '/' + name;
+    if (!b.querySelector('img')) { b.textContent = ''; b.appendChild(el('h2', 'lbl', 'Stills (the plan)')); var a = document.createElement('a'), im = document.createElement('img');
+      a.href = src; a.target = '_blank'; a.rel = 'noopener'; im.alt = 'Stills sheet'; im.loading = 'lazy'; im.src = src;
+      im.onload = function(){ b.hidden = false; }; im.onerror = function(){ b.hidden = true; b.textContent = ''; };
+      a.appendChild(im); b.appendChild(a); b.appendChild(el('div', 'rreact')); }
+    var box = b.querySelector('.rreact'); if (!box) return; box.textContent = '';
+    var rx = reactOf(name);
+    if (rx) { var p = el('p', 'rsaid', rx.v === 'good' ? 'You said: looks good.' : 'You asked for a change. The builder reads it first.'), ch2 = el('button', 'jmore', 'Change my answer'); ch2.type = 'button';
+      ch2.addEventListener('click', function(){ delete REACT[name]; rStills(name); }); p.appendChild(ch2); box.appendChild(p); return; }
+    var row = el('div', 'row'), ok2 = el('button', 'btn', 'Looks good'), no = el('button', 'btn g', 'Change this'), ta = document.createElement('textarea'), send = el('button', 'btn', 'Send'), msg = el('p', 'msg');
+    ok2.type = no.type = send.type = 'button'; ta.hidden = send.hidden = true; ta.placeholder = 'What should change? (the builder reads this first)'; ta.setAttribute('aria-label', 'What should change');
+    function post(v, text, btn){ btn.disabled = true;
+      fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ channel: k, text: text }) })
+        .then(function(r){ if (!r.ok) throw 0; setReact(name, v); rStills(name); stRender(); }).catch(function(){ btn.disabled = false; btn.textContent = 'Try again'; }); }
+    ok2.addEventListener('click', function(){ post('good', 'STILLS ' + name + ': Looks good. Keep going.', ok2); });
+    no.addEventListener('click', function(){ ta.hidden = send.hidden = false; no.hidden = true; ta.focus(); });
+    send.addEventListener('click', function(){ var v = ta.value.trim(); if (!v) { ta.focus(); return; } post('change', 'STILLS ' + name + ': Change this: ' + v, send); });
+    row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); box.appendChild(msg); }
   // ---- a reel's own page: the video, its status in plain words, post text and buttons, sources, and how it was made
   function rPage(name){ var box = document.getElementById('reel-page'); box.textContent = '';
     var c = DATA ? DATA.c : {}, m = c[name] || {}, s = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null;
     var r = jLast ? (jLast.reels || []).filter(function(x){ return x.name === name; })[0] : null, k = r ? r.ch : s ? chOf(s, c) : CH[m.channel] ? m.channel : 'web';
     var hd = el('div', 'rhead'); hd.appendChild(chDot(k)); hd.appendChild(el('span', null, CH[k].name + (m.postOn ? ' · ' + nice(m.postOn) + ' · ' + slotOf(s || { name: name }, m) : m.onGo ? ' · post when you choose' : '')));
-    box.appendChild(hd);
+    box.appendChild(hd); box.appendChild(rNav(name));
     var title = TITLES[name] || (r && headline(r.title)) || label({ name: name }); box.appendChild(el('h1', 'rtitle', title));
     var stt = r ? status(r) : ticks[name] ? { k: 'posted', t: 'Posted', c: 'ok', step: 5 } : s && s.video ? { k: 'ready', t: 'Video ready', c: 'ok', step: 3 } : null;
     if (stt) { box.appendChild(stepBar(stt)); var sl = el('div', 'rstat'); sl.appendChild(pill(stt));
@@ -1554,6 +1639,7 @@
     else box.appendChild(el('p', 'empty', stt && stt.k === 'planned' ? 'The video is made on the day it posts.' : 'No video yet.'));
     if (ticks[name] && Date.now() - Date.parse(ticks[name]) < DAY) { var u = el('button', 'btn g', 'Not posted yet? Undo'); u.type = 'button';
       u.addEventListener('click', function(){ u.disabled = true; mark(name, false).then(rerender, function(){ u.disabled = false; u.textContent = 'Try again'; }); }); box.appendChild(u); }
+    var stb = el('section', 'rst'); stb.id = 'r-stills'; stb.hidden = true; stb.setAttribute('data-reel', name); stb.setAttribute('data-ch', k); box.appendChild(stb); rStills(name);
     if (r) { box.appendChild(el('h2', 'lbl', 'How it was made')); var ol = el('ol', 'jlist');
       STAGES.forEach(function(q){ var x = r.stages[q[0]] || { s: 'wait', t: '' }, li = el('li', x.s), top = el('div', 'st'); li.appendChild(ico(x.s));
         top.appendChild(el('b', null, STAGE[q[0]])); top.appendChild(el('span', null, x.at ? (x.at.slice(0, 10) === jLast.today ? x.at.slice(11) : nice(x.at.slice(0, 10)) + ' ' + x.at.slice(11)) : SAY[x.s])); li.appendChild(top);
@@ -1565,7 +1651,10 @@
     var live = jLast && (jLast.reels || []).some(function(r){ return r.live; }); jTimer = setTimeout(jLoad, live ? 60000 : 300000); }
   // the last journey shows at once from this device (21 Nov 2026: "Journey takes time in populating"); the fresh one replaces it when it lands
   try { var jc = JSON.parse(localStorage.getItem('studio-journey') || 'null'); if (jc && jc.reels) { jLast = jc; } } catch (e) {}
-  function jShow(){ tRender(); bRender(); if (sec === 'reels' && DATA) render(); if (sec === 'reel' && reelName) rPage(reelName); }
+  // a refresh does not redraw an open reel page while its video plays or a note is being typed (6 Dec 2026: the stills note box was wiped)
+  function rBusy(){ var pg = document.getElementById('reel-page'), v = pg.querySelector('video'), t = pg.querySelector('textarea');
+    return !!((v && !v.paused && !v.ended) || (t && !t.hidden && t.value.trim())); }
+  function jShow(){ tRender(); bRender(); if (sec === 'reels' && DATA) render(); if (sec === 'reel' && reelName && !rBusy()) rPage(reelName); }
   function jLoad(){ clearTimeout(jTimer); if (jLast && !jAt) jShow();
     return fetch('/api/journey', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(j){ jLast = j; jAt = Date.now(); jShow(); try { localStorage.setItem('studio-journey', JSON.stringify(j)); } catch (e) {} }, function(){ if (!jLast) jNote.textContent = 'Could not load the status right now. Try again in a minute.'; else tRender(); })
@@ -1634,7 +1723,8 @@
   function fbLoad(){ fetch('/api/feedback', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
     .then(function(j){ var a = j.feedback || [], n = a.filter(function(f){ return f.flag !== 'done' && f.state !== 'done'; }).length; fbList.textContent = ''; a.forEach(function(f){ fbList.appendChild(fbItem(f)); });
       fbN.textContent = n ? n + ' new' : a.length ? 'All done' : 'Write to Claude';
-      REPLIES = a.filter(function(f){ return f.state === 'done' && f.note && !f.read_at; }); replies(); }).catch(function(){ replyBox.textContent = ''; replyBox.appendChild(el('p', 'mute', 'Replies could not load.')); }); }
+      REPLIES = a.filter(function(f){ return f.state === 'done' && f.note && !f.read_at; }); replies();
+      var sr = stillsReacts(a); Object.keys(sr).forEach(function(n){ if (!REACT[n] || REACT[n].at < sr[n].at) REACT[n] = sr[n]; }); stRender(); if (sec === 'reel' && reelName) rStills(reelName); }).catch(function(){ replyBox.textContent = ''; replyBox.appendChild(el('p', 'mute', 'Replies could not load.')); }); }
   fbSend.addEventListener('click', function(){ var v = fbText.value.trim(); if (!v) { fbText.focus(); return; } fbSend.disabled = true;
     fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ text: v, channel: fbCh || null }) })
       .then(function(r){ if (!r.ok) throw 0; fbText.value = ''; fbSend.disabled = false; fbSend.textContent = 'Send'; fbLoad(); }).catch(function(){ fbSend.disabled = false; fbSend.textContent = 'Try again'; }); });
