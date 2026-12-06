@@ -42,4 +42,5 @@ Owner chats 6 Dec: option (b) taken: voice line 3 is now "The triangle's weight 
 
 BUILDER-SESSION: session_01AYvWRkcnfMYdTFb3Y5njmY
 STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec)
-PREFLIGHT-ALL: PASS 603939f1 (showreel-c3-play-button, 16 s)
+Draft run 47647081140 (geometry-only line): DRAFT PASS 603939f1, PACE 2.77 w/s, but ENDING 1.7 s (card: 1.2-1.5 s), so voice speed 0.93 (about +0.3 s). Sources run 47647083428 read Wikipedia "Centroid" (the medians meet at the centroid, the triangle's centre of gravity); the 1/3 position is past the reader's 7,000-character cut on both pages and follows from the medians meeting at the centre of mass (each median is split 2:1).
+PREFLIGHT-ALL: PASS d6f08315 (showreel-c3-play-button, 15 s)
