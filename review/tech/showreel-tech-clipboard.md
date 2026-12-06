@@ -77,3 +77,15 @@ Then draft, ONE render (render 2), Output QA, re-judge.
 Plus the 2.58 s hand-over: the card melts earlier and the words cross-fade into the Notes line over 0.12 s. Local 30 fps probe: FLICKER none; PREFLIGHT-ALL PASS 1e200908; FLOW cuts 0, continuity 57 %, OVERLAP none.
 ## Builder, draft for render 2 (run 47584186281, 6 Dec): DRAFT: PASS 1e200908 (18.7 s, real voice, FLICKER none); WARN N14 hits +6.8 dB (rule 6.5), N5, N4 43 %, LICENCE. Next: render 2.
 PREFLIGHT-ALL: PASS 1e200908 (showreel-tech-clipboard, 16 s)
+
+## Critic v2 (independent reviewer, 6 Dec, render 2 = Showreel run 47587649135, 18.7 s, 1080x1920 60 fps)
+Judged on the real MP4 (reel-fetch again): 0.25 s sheets at 270x480, 60 fps strip 2.45-2.70 s, 8 fps strips 5.75-7.0, 10.75-12.0, 17.4-18.7 s, 270x480 crops at 3.0, 13.25, 18.05 s, ebur128.
+v1 fixes:
+1. PASS: Settings grows out of the Dock with its title and four rows drawn from the first frame (6.25 s small but filled, 6.375 s readable), and shrinks back carrying the AirDrop & Continuity page and the green tick (11.25-11.875 s). No empty slab on any frame.
+2. PASS: the copied bubble keeps "Gate B12 14:05" on green (2.0-5.75 s) and on grey (11.9-16.5 s); it reads as the message.
+3. PASS: the caveat is an amber "ON · WITHIN 10 M" on a dark pill with the Wi-Fi and Bluetooth icons (12.9-14.4 s); it reads at 270x480.
+4. PASS: the loop no longer cross-fades or dims: the Notes window rides up out of frame, the camera eases down to the iPhone, the hook drops in, the mail sheet slides up into the phone (18.15-18.4 s, a fast blurred move) and settles. Small note, not a block: the iPhone screen is empty for about 0.4 s (17.75-18.15 s) while the camera moves to it.
+Full bar again: the 2.58 s hand-over into Notes is smooth at 60 fps (no visible jump); last frame vs frame 0 PSNR 48.4 dB; -14.0 LUFS; first second F1-F7 as v1; one continuous shot, every move starting where the last ended; every word readable at 270x480; facts as v1 (Apple Mac User Guide, macOS 27, re-read 6 Dec).
+
+CRITIC: READY (v2)
+Caption entry set to "hidden": false in templates/showreels/captions.json for the 14:00 IST post.
