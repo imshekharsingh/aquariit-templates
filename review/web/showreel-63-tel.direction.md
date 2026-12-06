@@ -39,3 +39,7 @@ L-W30-8: ground #f2efe9, ONE accent #2f6bff; the card lit (hairline, contact sha
 L-W30-9: cues on their picture events (draft N14 reports; the final MP4 -60..+45 ms)
 L-W30-10: voice span 77-85 %, last word 1.2-1.5 s before the end (set after the draft)
 L-W30-11: one fix; broken in action at 0.3 s, the answer by 3.2 s; 17.8 s; last frame = frame 0
+
+STILLS CHECK: APPROVED (session_01AYvWRiRctjzHvAhcUUzPv6, 2026-12-06): review/web/showreel-63-tel.stills.jpg v2: ref 37 next to ours per beat at 270 px; card 88 %, broken by 0.7 s (a, b), fix by 3.2 s (c), call sheet payoff (d), fill (e), calm plan PASS (f), last frame = frame 0 (g); SAFE ZONE ok, OVERLAP none, TEXT FIT ok, STATIC STRETCH none, FLOW cuts 0 / dead runs none / continuity 47 %
+
+GO: owner chat, 2026-12-06 (client go relayed by session_01AYvWRiv7tmZ9knZ21bUX4x, ~18:20 IST: render for Tuesday)

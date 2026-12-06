@@ -2,7 +2,7 @@
  "name": "showreel-tech-ear-seal",
  "seek": "scripts/explainer/tech-ear-seal.html",
  "style": "Tech look v2 (rules-tech L2) with watch-unlock's craft (one lit product, light pool, floor reflection, dust) and app ref 36's pattern (patterns only): monumental type edge to edge behind ONE lit product that overlaps its foot, a key light from above, a grounded pool, small mono labels. One generic earbud (no logo) in a machined test collar: LEAK (amber gap, noise streaks) -> a drawn settings panel slides over the word for the seal test -> the tip grows a size, the gap closes, blue light, SEAL -> back to frame 0. Key light cool blue #8fbaff; leak amber #ff9a5a a small caveat accent.",
- "dur": 17.4,
+ "dur": 17.3,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,
@@ -11,16 +11,16 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "Weak noise cancelling? It may just be the ear tip. A gap breaks the seal: less quiet, less bass. Run the seal test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.",
+  "text": "Weak noise cancelling? Maybe it's just the ear tip. A gap breaks the seal: less quiet, less bass. Run the seal test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.",
   "voice": "af_heart",
-  "speed": 1,
+  "speed": 0.95,
   "gap": 0.25,
   "at": [
-   0.8,
-   2.0,
-   4.4,
-   8.2,
-   12.3
+   1.1,
+   2.8,
+   5.2,
+   9.5,
+   14.0
   ]
  },
  "qa": {

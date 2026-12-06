@@ -44,3 +44,30 @@ PREFLIGHT-ALL: PASS d035ec89 (showreel-tech-mini-ports, 17 s)
 
 BUILDER-SESSION: session_01AYvWRkDrmzXc5kUXBw1Bd2
 STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec)
+
+## Reviewer (independent, 6 Dec 2026): final MP4 judged
+render 1: Showreel run 47646891396, Output QA PASS
+Watched: reel-files/showreel-tech-mini-ports.mp4 (17.1 s), frames every 0.25 s at phone size, 10 fps frame diffs, 0.1 s steps at 12.5-13.8 s and 16.0-17.1 s. Audio: -14.0 LUFS integrated, LRA 1.4 LU (PASS).
+
+First-second checklist (frames 0, 0.5, 1, 2, 3 s): F1 NO (mean frame change 0.03-0.07 on a 0-255 scale from 0 to 1.4 s: five static cards; the first visible change is the caption word at 1.5 s, the plates at 2.5 s); F2 yes (five identical ports + "Same?" is the problem); F3 yes (a stranger sees "same holes, same?"); F4 yes ("Same?" 200 px, 3.1x the caption); F5 yes (6 words); F6 yes; F7 yes (plates 2.5-2.9 s). F1 must be yes, so NOT READY.
+
+Empty slabs (asked for):
+- 12.8-13.4 s (Mac mini top face -> grid): the mini lifts into a light slab from 13.0 s, the slab is empty 13.3-13.5 s (about 0.3 s, 4-5 frames at 10 fps), the grid rows appear from 13.6 s. It is the declared morph, short, and the caption "Fast drives" is on screen: does NOT break the bar on its own, but it is the same blank card, so fix with item 3.
+- 16.2-16.7 s (grid -> five cards, the loop return): the grid contents are gone by 16.2 s, the slab is empty 16.2-16.7 s (about 0.5-0.6 s, about 30 % of the frame area, the brightest object on screen) while "Back." leaves and "Same?" has not arrived (16.4 s: no title, no rail, no caption, only the slab); the cards split at 16.8 s. That breaks "nothing empty for more than 2 frames" and the dead-zone line (premium-standard) in spirit, and it is the seam every loop viewer sees. Fix with item 2.
+
+Targets (direction card): a (plates 2.45-2.9 s) PASS; b length 17.1 s, voice 1.2-15.6 s PASS; c beats: hook still 2.9-4.25 s, chapter 01 5.1-8.6 s, chapter 02 9.5-13.0 s, grid 14.1-15.35 s all PASS; d at most 2 movers PASS; e hook "Same?" x 5.9 %, y 18-27 %, cards x 4.6-88.9 % PASS; f rail y 13 %, names 200 px PASS; g one Mac mini about 60 % wide (target 58 %, brief cap 60 %) PASS; h grid 88.9 % wide PASS, BACK plate lit 15.35 s PASS; i amber on graphite PASS; j caption at 71 %, one line, current word amber, nothing under it but the floor PASS; l last frame = frame 0 PASS. Lower band: the lower 24 % holds the caption and the reflection only (as the card plans), so no empty band beyond the plan.
+Design: lit silver product, light pool, reflection, cable pulses (front vs back speed) read well at phone size; owner-bar 12, 16, 17, 20 PASS. The one weak spot is the static opening (F1) and the blank slab at the seam.
+
+Facts: PASS. Source: Apple, Mac mini Technical Specifications (apple.com/mac-mini/specs, fetched 6 Dec 2026): front two USB-C with USB 3 (up to 10Gb/s); back (M6) three Thunderbolt 4 (up to 40Gb/s) with DisplayPort, (M5 Pro) three Thunderbolt 5 (up to 120Gb/s); "at least forty" is true for both. "10, 10, 40+, 40+, 40+" plates and the grid (10 | 40+, Screen Yes, USB 3 | Thunderbolt) match; the front ports show no display claim (Apple lists DisplayPort for the back only; the grid says "—", fine).
+Safety (design/safety.md): PASS (no logo, brands as text, drawn product, original copy, no look-alike of ref 32). aiLabel false: OK (flat drawn graphics).
+Sits next to the ref (ref 32): yes in structure (look-alike things edge to edge, one big word, chapter rail with a sliding pill, hero panel, grid fold back to frame 0), not in finish: ref 32 moves from frame 0, ours sits still 1.5 s and has one blank slab at the loop seam.
+
+CRITIC: NOT READY (v1)
+
+EXACT FIX (builder, then re-judge; render 2 is within budget, render 3 needs the owner's yes):
+1. F1, 0-1.5 s: make the picture change by 0.5 s and again by 1.0 s while "Same?" stays still: light the five USB-C slot rims one after another 0.15 s apart (0.3-1.05 s, a soft tick each, pale rim glow in, no sweep) or let the five cards settle in with a 0.4 s rise at 0-0.4 s. Target: mean frame change at 270 px of at least 0.5 in each of the windows 0-0.5 s, 0.5-1.0 s, 1.0-1.5 s (today 0.03-0.07). Update the direction card line c ("still 0-2.45 s") to match. The plates stay at 2.45 s.
+2. Loop seam, 16.2-16.9 s: never an empty slab. Start the split into five cards while the grid rows are still readable (fold the rows into the card slots, rows fade only after the slots show), the slab holds blank at most 0.2 s (6 frames at 30 fps), the "Same?" roll starts by 16.3 s together with the "Back." roll out so no frame has no title. Target: from 16.0 to 17.0 s no frame with the empty slab over 0.25 s and at no time a frame without a title.
+3. Grid unfold, 13.3-13.6 s: start the grid rows fading in at 13.3 s (not 13.6 s) so the empty slab is 0.2 s or less; the BACK plate time (15.35 s) and the hold 14.1-15.35 s stay.
+4. Nothing else changes (length 17.1 s, voice, plates, chapters, sound).
+
+ENHANCE: open on a first move: the five slot rims light one by one under "Same?" in the first second, so the hook is seen moving before it is explained.

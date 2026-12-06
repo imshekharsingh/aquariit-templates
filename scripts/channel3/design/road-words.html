@@ -57,6 +57,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--paper);color
   <div id="fibre" class="a" data-fit="free"></div>
   <div id="sbox" data-subject style="position:absolute;left:21px;top:310px;width:498px;height:428px"></div>
 <div id="tsh" class="a"></div><div id="tile" class="a"><div id="plane"><svg id="road" viewBox="0 0 1400 1800"></svg></div><div id="haze"></div></div>
+<svg id="mk" class="a" viewBox="0 0 540 960" style="left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:41;overflow:visible">
+<path id="hulU" d="M32 304 H352" stroke="#FBF8F2" stroke-width="12" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hul" d="M32 304 H352" stroke="#D93A22" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+<g id="chip0" opacity="0"><rect x="52" y="412" width="84" height="34" rx="6" fill="#FBF8F2" stroke="#D93A22" stroke-width="2.5"/><text x="94" y="436" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="21" fill="#D93A22">TALL</text></g>
+<g id="chip1" opacity="0"><rect x="52" y="626" width="84" height="34" rx="6" fill="#FBF8F2" stroke="#D93A22" stroke-width="2.5"/><text x="94" y="650" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="21" fill="#D93A22">6 FT+</text></g>
+<g id="chip2" opacity="0"><rect x="52" y="666" width="84" height="34" rx="6" fill="#FBF8F2" stroke="#D93A22" stroke-width="2.5"/><text x="94" y="690" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="21" fill="#D93A22">LONG</text></g>
+<path id="sulU" d="M150 586 H392" stroke="#FBF8F2" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="sul" d="M150 586 H392" stroke="#D93A22" stroke-width="5" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+<path id="tikU" d="M402 664 L416 680 L444 640" stroke="#FBF8F2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="tik" d="M402 664 L416 680 L444 640" stroke="#2348E0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+</svg>
 <svg id="pen" class="a" viewBox="0 0 540 960" style="left:0;top:0;width:540px;height:960px;pointer-events:none"><defs><linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2553b"/><stop offset=".5" stop-color="#c63a22"/><stop offset="1" stop-color="#8f2614"/></linearGradient><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d6b0"/><stop offset="1" stop-color="#c79c6c"/></linearGradient><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4da"/><stop offset=".5" stop-color="#a9a399"/><stop offset="1" stop-color="#77716a"/></linearGradient></defs>
 <g transform="rotate(-7 300 880)"><rect x="150" y="887" width="300" height="16" rx="3" fill="rgba(40,30,15,.18)" style="filter:blur(4px)"/>
 <rect x="160" y="872" width="250" height="18" fill="url(#pw)"/><rect x="160" y="877" width="250" height="2" fill="rgba(255,255,255,.25)"/><rect x="160" y="884" width="250" height="1.5" fill="rgba(0,0,0,.18)"/>
@@ -711,8 +719,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, PEN = DT.pencil;
   // seven short sentences (A1 17-19 s; the first names what is visible, the turn is said by 3 s)
-  var TEXT = "These road letters look stretched. That's on purpose. US road rules ask for letters six feet or more tall, drawn long. From the driver's seat, the stretch disappears. Paint them normal, and they squash flat. Turns out, they're drawn for your angle.";
-  var DUR = 18.0, V, PH, A = {};
+  var TEXT = "These road letters look stretched. That's on purpose. American road rules ask for letters six feet or more tall, drawn long. From the driver's seat, the stretch disappears. Paint them normal, and they squash flat. Turns out, they're drawn for your angle.";
+  var DUR = 17.5, V, PH, A = {};
   var RED = '#D93A22', BLUE = '#2348E0', INK = '#17150F', PAINT = '#F3F0E8';
   var SY = 3.0;                         // the stretch: letters drawn 3x taller than plain
   var TILT = 77, TS = 1.6;                        // the driver's angle: the road plane tips back about the window's near edge; its far end runs to a horizon
@@ -734,6 +742,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<g filter="url(#wear)"><text id="tAhead" x="252" y="' + (O + 186) + '" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="62" letter-spacing="2" fill="' + PAINT + '">AHEAD</text></g>';
     g += '<g filter="url(#wear)"><text x="252" y="' + (O + 398) + '" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="62" letter-spacing="2" fill="' + PAINT + '" transform="translate(0 ' + (O + 398) + ') scale(1 ' + SY + ') translate(0 ' + (-(O + 398)) + ')">STOP</text></g>';
     // the red pencil measure up the side of STOP and its label
+    g += '<path id="measU" d="M126 ' + (O + 396) + ' V' + (O + 264) + ' M118 ' + (O + 396) + ' h16 M118 ' + (O + 264) + ' h16" stroke="#FBF8F2" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
+    g += '<path id="meas2U" d="M112 ' + (O + 184) + ' V' + (O + 52) + ' M104 ' + (O + 184) + ' h16 M104 ' + (O + 52) + ' h16" stroke="#FBF8F2" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
+      '<path id="meas2" d="M112 ' + (O + 184) + ' V' + (O + 52) + ' M104 ' + (O + 184) + ' h16 M104 ' + (O + 52) + ' h16" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';   // the second measure, up AHEAD, on "purpose"
     g += '<path id="meas" d="M126 ' + (O + 396) + ' V' + (O + 264) + ' M118 ' + (O + 396) + ' h16 M118 ' + (O + 264) + ' h16" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
     g += '<text id="mlab" x="110" y="' + (O + 338) + '" text-anchor="end" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="' + PAINT + '" stroke="' + RED + '" stroke-width="6" paint-order="stroke" stroke-linejoin="round" opacity="0">6 FT+</text>';
     g += '<rect width="498" height="1800" fill="url(#kl)"/></g>';
@@ -742,7 +753,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(4); KM.reset(DUR);
     A.str = at('stretched'); A.purpose = at('purpose'); A.six = at('six'); A.long = at('long'); A.now = at('From'); A.seat = at('seat'); A.dis = at('disappears');
-    A.normal = at('normal'); A.squash = at('squash'); A.turns = at('Turns'); A.angle = at('angle'); A.end = V.end - V.lead;
+    A.normal = at('normal'); A.squash = at('squash'); A.turns = at('Turns'); A.flat = at('flat'); A.angle = at('angle'); A.end = V.end - V.lead;
     A.mark = .2;                               // beat 1: the red measure runs up STOP by 0.6 s
     A.tilt = A.seat - .25;                     // beat 2: the tile tips to the driver's angle (0.6 s)
     A.sq = A.normal - .05;                     // beat 3: AHEAD shrinks to plain letters (0.45 s), and squashes flat at this angle
@@ -785,9 +796,20 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     $('tAhead').setAttribute('fill', 'rgb(' + [mix(243, 246, q), mix(240, 84, q), mix(232, 56, q)].map(Math.round).join(',') + ')');
     // beat 1 landings: the red measure runs up STOP (by 0.6 s), "6 FT+" lands on "six"; both leave before the tilt
     var mo = E.inOut3(P(t, A.now - .1, A.now + .3));
-    $('meas').style.strokeDashoffset = (1 - E.out3(P(t, A.mark, A.mark + .4)) * (1 - mo)).toFixed(4);
-    var lk = E.back(P(t, A.six - .05, A.six + .3), 1.6) * (1 - mo);
-    $('mlab').setAttribute('opacity', lk > .01 ? 1 : 0); $('mlab').setAttribute('transform', 'translate(110 ' + (O + 338) + ') scale(' + Math.max(0, lk).toFixed(3) + ') translate(-110 ' + (-(O + 338)) + ')');
+    $('meas2').style.strokeDashoffset = $('meas2U').style.strokeDashoffset = (1 - E.out3(P(t, A.purpose - .1, A.purpose + .3)) * (1 - mo)).toFixed(4);
+    $('meas').style.strokeDashoffset = $('measU').style.strokeDashoffset = (1 - E.out3(P(t, A.mark, A.mark + .4)) * (1 - mo)).toFixed(4);
+    $('mlab').setAttribute('opacity', 0);
+    // small landings on their words (Output QA ELEMENTS: something new at least every 3 s), each with a light underlay so it reads on asphalt:
+    // the hook word underlined red on "purpose"; "6 FT+" on "six" and "LONG" on "long" (chips, gone before the tilt); after the tilt a red
+    // underline under the squashed AHEAD on "flat", a cobalt tick by STOP on "Turns", the hook word underlined cobalt on the second "drawn"
+    function pop(id, t0, t1){ var k = E.back(P(t, t0 - .05, t0 + .3), 1.6) * (1 - E.inOut3(P(t, t1, t1 + .3))); var el = $(id), b = el.getBBox ? null : null;
+      el.setAttribute('opacity', k > .01 ? 1 : 0); el.setAttribute('transform', 'translate(94 ' + ({chip0: 429, chip1: 643}[id] || 683) + ') scale(' + Math.max(0, k).toFixed(3) + ') translate(-94 ' + (-({chip0: 429, chip1: 643}[id] || 683)) + ')'); }
+    pop('chip0', A.purpose, A.now - .1); pop('chip1', A.six, A.now - .1); pop('chip2', A.long, A.now - .1);
+    function draw(ids, t0, t1){ var v = (1 - E.inOut3(P(t, t0 - .1, t0 + .35)) * (1 - E.inOut3(P(t, t1, t1 + .3)))).toFixed(4); ids.forEach(function(i){ $(i).style.strokeDashoffset = v; }); }
+    hook(t); var hw = $('hr').offsetWidth || 330, cw = $('hb').offsetWidth || 280, blue = t > A.dis;
+    var hp = 'M34 306 H' + (34 + (blue ? cw : hw) - 12).toFixed(1); $('hul').setAttribute('d', hp); $('hulU').setAttribute('d', hp); $('hul').setAttribute('stroke', blue ? BLUE : RED);
+    if (!blue) draw(['hul', 'hulU'], A.purpose, A.tilt - .4); else draw(['hul', 'hulU'], at('drawn', 2), A.hb - .35);
+    draw(['sul', 'sulU'], A.flat, A.back - .35); draw(['tik', 'tikU'], A.turns, A.back - .35);
     $('warm').style.opacity = (E.out3(P(t, A.dis, A.dis + .6)) * (1 - P(t, A.sq, A.sq + .4))).toFixed(3);
     hook(t); caps(t);
   }
