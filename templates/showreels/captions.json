@@ -4556,7 +4556,7 @@
   "concept": "Turns Out · Road words, painted stretched. (ref 29 pattern: one lit road tile alone on the paper; STOP AHEAD painted tall; the tile tips to the driver's angle and the letters read normal; AHEAD shrunk to plain letters squashes flat)",
   "note": "8 Dec 2026, look v2, pattern ref 29 (one object, change from the object itself). Everything drawn in code; no brand, logo, person or vehicle. Facts: MUTCD 2009 3B.20 (Sources run 47644175988).",
   "postOn": "2026-12-08",
-  "hidden": true,
+  "hidden": false,
   "postAt": "14:00",
   "aiLabel": false,
   "caption": "These road letters are painted stretched. On purpose. 🛣️\n\nTurns out, road words are drawn long because you read them at a shallow angle from the driver's seat. US road rules (MUTCD 3B.20) ask for letters six feet or more tall, elongated, and a two-line message reads in the direction of travel: STOP nearest, AHEAD beyond.\n\nPaint them in plain proportions and they squash flat from the car.\n\nSend this to the friend who notices every road sign. Which road word do you see most?",
@@ -4575,6 +4575,17 @@
    "#graphicdesign",
    "#didyouknow"
   ],
+  "style": {
+   "lengthS": 17.6,
+   "wordsPerS": 2.59,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "light",
+   "hero": "road tile with STOP AHEAD painted tall",
+   "firstSecondTension": "yes",
+   "payoff": "fact",
+   "source": "mp4"
+  },
   "sources": [
    {
     "title": "MUTCD 2009 (FHWA), Section 3B.20 Pavement Word, Symbol, and Arrow Markings: Figure 3B-23 Example of Elongated Letters; letters and numerals should be 6 feet or more in height; first word nearest the road user; route shields elongated for proper proportioning when viewed as a marking",
