@@ -53,10 +53,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
 #nx u{position:absolute;left:150px;height:14px;border-radius:7px;background:#e6e2da}
 #sh{left:0;top:490px;width:540px;height:520px;border-radius:30px 30px 0 0;background:#ffffff;z-index:8;box-shadow:0 -1px 0 rgba(23,24,28,.06),0 -30px 60px -20px rgba(40,32,20,.3)}
 #sh .gr{position:absolute;left:246px;top:12px;width:48px;height:6px;border-radius:3px;background:#d6d8dd}
-#sh .k{position:absolute;left:0;top:22px;width:540px;text-align:center;font:500 18px/1 var(--m);letter-spacing:.06em;color:#8b8e95}
-#sh .n{position:absolute;left:0;top:54px;width:540px;text-align:center;font:800 48px/56px var(--t);letter-spacing:-.01em;color:#17181c}
-#sh .w{position:absolute;left:0;top:118px;width:540px;text-align:center;font:600 20px/26px var(--t);color:#6b6e76}
-#sh .cb{position:absolute;left:47px;top:150px;width:446px;height:76px;border-radius:38px;background:var(--acc);color:#fff;font:700 30px/76px var(--t);text-align:center}
+#sh .k{position:absolute;left:0;top:12px;width:510px;text-align:center;font:500 18px/1 var(--m);letter-spacing:.06em;color:#8b8e95}
+#sh .n{position:absolute;left:0;top:44px;width:510px;text-align:center;font:800 58px/62px var(--t);letter-spacing:-.025em;color:#17181c}
+#sh .w{position:absolute;left:0;top:118px;width:510px;text-align:center;font:600 20px/26px var(--t);color:#6b6e76}
+#sh .cb{position:absolute;left:40px;top:150px;width:430px;height:90px;border-radius:45px;background:var(--acc);color:#fff;text-align:center;overflow:hidden;transform-origin:50% 50%}
+#sh .cs{position:absolute;left:0;top:0;width:430px;height:90px;font:700 32px/90px var(--t)}
+#sh .cc{position:absolute;left:0;top:0;width:430px;height:90px}
+#sh .cc b{position:absolute;left:0;top:12px;width:430px;font:700 28px/34px var(--t)}
+#sh .cc i{position:absolute;left:0;top:48px;width:430px;font:500 22px/28px var(--m);font-style:normal;letter-spacing:.08em;color:#dbe6ff}
+#sh .pr{position:absolute;left:40px;top:150px;width:430px;height:90px;border-radius:45px;border:3px solid var(--acc);opacity:0;pointer-events:none}
+#sh .tr{position:absolute;left:223px;top:163px;width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.85);opacity:0;pointer-events:none;z-index:3}
 #sh .cb svg{display:inline-block;vertical-align:-4px;margin-right:12px}
 .ring{position:absolute;width:64px;height:64px;border-radius:50%;border:3px solid rgba(23,24,28,.55);z-index:6;opacity:0;pointer-events:none}
 #cap span{display:inline-block;margin-right:.24em}
@@ -79,7 +85,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
   </div>
   <div id="nx" class="a" data-contrast="skip"><i></i><u style="top:26px;width:220px;height:20px"></u><u style="top:60px;width:160px"></u><u style="top:88px;width:190px;height:20px"></u></div>
 </div></div>
-<div id="sh" class="a" data-fit="free"><div id="shc" style="position:absolute;left:0;top:0;width:540px;height:300px;overflow:hidden"><div class="gr"></div><div class="k">tel:+442079460321</div><div class="n">020 7946 0321</div><div class="w">Brightwater Plumbing</div><div class="cb"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg>Call</div></div></div>
+<div id="sh" class="a" data-fit="free"><div id="shc" style="position:absolute;left:0;top:0;width:540px;height:300px;overflow:hidden"><div class="gr"></div><div class="k">tel:+442079460321</div><div class="n">020 7946 0321</div><div class="w">Brightwater Plumbing</div><div class="pr" id="prS"></div><div class="cb" id="cbS"><div class="cs" id="csS"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg>Call</div><div class="cc" id="ccS"><b>Calling&hellip;</b><i id="tmS">00:00</i></div></div><div class="tr" id="trS"></div></div></div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
@@ -661,38 +667,41 @@ var KM = (function(){
     A.m1 = 2.2;                                           // beat 2: the headline swaps first (0.35 s); fixed in time so the fix is on screen by 3.2 s whatever the voice
     A.c1 = A.m1 + .4;                                     //   then ONE move (0.6 s): the camera pushes in on the number (90 % of the width) while the code types under it and the digits turn into the link
     A.m2 = Math.max(A.c1 + 2.4, (S[3] || 9.9) - .5);      // beat 3: the headline, then one tap on the link and the call sheet slides up over the lower half (0.45 s)
-    A.loop = DUR - 1.3;                                   // the loop: the sheet drops (0.45 s); the camera pulls back and the number turns plain, the code erased (0.4 s); the headline returns (0.35 s)
-    A.loop2 = DUR - .8; A.loop3 = DUR - .4; A.end = V.end;
+    A.call = A.m2 + 2.6;                                  // beat 3, second step (reviewer fix 1): a tap ring presses the Call pill, it turns to Calling... and the timer ticks 00:01, 00:02, 00:03
+    A.loop = DUR - 1.3;                                   // the loop, one move at a time (reviewer fix 3): the sheet drops (0.35 s); THEN the camera pulls back and the photo returns, the code line removed (0.4 s);
+    A.loop2 = DUR - .9; A.loop3 = DUR - .48; A.end = V.end;   // THEN the headline: the old one leaves (0.18 s) before the new one enters (0.2 s)
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
     HL = [[0, 'Why won&rsquo;t it <r>call</r>?'], [A.m1, 'Make it a <b>tel:</b> link'], [A.m2, 'One tap, it <b>calls</b>'], [A.loop3, 'Why won&rsquo;t it <r>call</r>?']];
     KM.bugs([.3, .7], { g: .28, lag: .02 });   // hits about 1.2 dB lower than draft 1 (N14 +7.4 dB over the bed; rule 6.5)              // the tap grabs "7946" at 0.3 s, the Copy bubble (no call) at 0.7 s
-    KM.tap(A.tap, 27 + 22 + SEL.cx); KM.tap(A.m2 + .4, 270);
+    KM.tap(A.tap, 27 + 22 + SEL.cx); KM.tap(A.m2 + .4, 270); KM.tap(A.call, 255);
+    [1, 2, 3, 4].forEach(function(j){ if (A.call + j < A.loop) KM.cue({ t: A.call + j, k: 'tick', g: .09, p: 12 }); });   // the call timer: one soft tick a second
     KM.rig({ x: 255, y: 480, z: 1, drift: 0 }).pushIn(A.c1, .6, 255, 480, Z);   // the push's move cue (the camera is drawn by hand in seek: it must centre the number)
-    KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .45); KM.transition('sharedElement', A.loop, .45); KM.transition('morph', A.loop2, .4, false);
+    KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .45); KM.transition('sharedElement', A.loop, .35); KM.transition('morph', A.loop2, .4, false);
     // sound: a low hit on each bug, a touch on each tap, a tick and a swish on every headline swap, typing ticks, a resolve when the sheet lands, a swish on the loop
     HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0], k: 'tick', g: .17, p: 15 + i % 3 }); KM.cue({ t: h[0], k: 'swish', d: .35, g: .16, p: .4 }); } });
     [0, 1, 2, 3, 4].forEach(function(j){ KM.cue({ t: A.c1 + .05 + j * .12, k: 'tick', g: .12, p: 14 + j }); });
     KM.cue({ t: A.m2 + .85, k: 'resolve', g: .38, x: 270, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .3, p: -.6 }); KM.cue({ t: A.loop3 + .3, k: 'tick', g: .15, p: 16 });
-    KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move and the resolve'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push');
+    KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move, the resolve, the call tap and the timer ticks'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
     KM.publish({ bed: { bpm: 240 * 9 / DUR, origin: 0, gain: .5,   /* bed .5 (owner chat 6 Dec, draft 2 N14 +7.8 dB: the bed sat 16 dB under the voice, rule 8-14) */ chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     window.COVER = +(A.c1 + 1.2).toFixed(2); window.ANCHORS = A;
     // the calm plan (client, 6 Dec 2026: "too rushed and scattered"): beats, and every move with the element it moves; scripts/qa/calm-check.mjs measures it
     window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.m2, 'fix'], [A.m2, DUR, 'payoff']],
-      steps: [[0, A.m1], [A.m1, A.m2], [A.m2, A.loop], [A.loop, DUR, 'loop']],
+      steps: [[0, A.m1], [A.m1, A.m2], [A.m2, A.call], [A.call, A.loop], [A.loop, DUR, 'loop']],
       moves: [[A.tap, A.tap + .45, 'number'], [A.m1, A.m1 + .35, 'headline'], [A.c1, A.c1 + .6, 'camera'], [A.c1, A.c1 + .6, 'card: the photo folds, the number becomes the link, the code types'],
-        [A.m2, A.m2 + .35, 'headline'], [A.m2 + .4, A.m2 + .85, 'call sheet'],
-        [A.loop, A.loop + .45, 'call sheet'], [A.loop2, A.loop2 + .4, 'camera'], [A.loop2, A.loop2 + .4, 'card: back to frame 0'], [A.loop3, A.loop3 + .35, 'headline']] };
+        [A.m2, A.m2 + .35, 'headline'], [A.m2 + .4, A.m2 + .85, 'call sheet'], [A.call, A.call + .4, 'call pill'],
+        [A.loop, A.loop + .35, 'call sheet'], [A.loop2, A.loop2 + .4, 'camera'], [A.loop2, A.loop2 + .4, 'card: back to frame 0'], [A.loop3, A.loop3 + .38, 'headline']] };
   }
   var hlKey = '', cdKey = '';
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     KM.lights(t, CAM.at(t), true);
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
-    var hk = hi ? EASE(P(t, HL[hi][0], HL[hi][0] + .35)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (hk < 1 ? 1 : 0);
-    if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = hk < 1 ? prev : ''; hlKey = key; }
-    $('h0').style.transform = 'translateY(' + ((1 - hk) * 50).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 50).toFixed(2) + 'px)';
+    // the old headline slides up out (0.18 s) BEFORE the new one rises in (0.2 s): never two headlines on screen (reviewer fix 3)
+    var t0h = hi ? HL[hi][0] : -1, ko = hi ? E.inOut3(P(t, t0h, t0h + .18)) : 1, kin = hi ? EASE(P(t, t0h + .18, t0h + .38)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (ko < 1 ? 1 : 0);
+    if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = ko < 1 ? prev : ''; hlKey = key; }
+    $('h0').style.transform = 'translateY(' + ((1 - kin) * 50).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-ko * 50).toFixed(2) + 'px)';
     // ---- the push (beat 2) and the pull back (loop): one affine move from frame 0 to the number at 90 % of the width; the camera follows the number ----
     var pk = E.inOut3(P(t, A.c1, A.c1 + .6)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4))), z = 1 - pk + pk * Z;
     $('world').style.transform = 'translate(' + (pk * (SC[0] - WC[0] * Z)).toFixed(2) + 'px,' + (pk * (SC[1] - WC[1] * Z)).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
@@ -704,20 +713,27 @@ var KM = (function(){
     if (t >= A.loop2) { sk = 0; bk = 0; }
     selDraw(sk, bk);
     $('ntA').style.color = KM.mixCol(INK, ACC, fx); $('ulA').style.width = (SEL.full * fx).toFixed(2) + 'px';
-    var n = Math.round(CODEN * fx), ck = n + ':' + (t > A.c1 && t < A.loop2 ? 1 : 0); if (ck !== cdKey) { $('cdA').innerHTML = typed(n) + (n > 0 && n < CODEN ? '<span class="km-caret"></span>' : ''); cdKey = ck; }
+    var n = t >= A.loop2 ? 0 : Math.round(CODEN * fx), live = n >= CODEN && t < A.m2 + .4, blink = live ? (Math.floor((t - A.c1) * 1.6) % 2 === 0 ? 1 : 0) : 0, ck = n + ':' + (n > 0 && n < CODEN ? 1 : 0) + ':' + blink;   // the code line is removed when the pull starts (no untyping); in the 3.4-8.8 s hold a caret blinks after it, slowly (reviewer fix 4)
+    if (ck !== cdKey) { $('cdA').innerHTML = typed(n) + (n > 0 && n < CODEN ? '<span class="km-caret"></span>' : live ? '<span class="km-caret" style="opacity:' + blink + '"></span>' : ''); cdKey = ck; }
     // ---- beat 3: one tap on the link (a ring ripples out), our drawn call sheet slides up over the lower half; it drops on the loop ----
-    var sv = E.inOut3(P(t, A.m2 + .4, A.m2 + .85)) * (1 - E.inOut3(P(t, A.loop, A.loop + .45)));
-    $('sh').style.transform = 'translateY(' + ((1 - sv) * 520).toFixed(2) + 'px)'; $('shc').style.height = cl(730 - 490 - (1 - sv) * 520, 0, 300).toFixed(2) + 'px';   // the sheet's words rise out of the caption line (y 730), never drawn under the captions or the Instagram UI $('sh').style.visibility = sv > .001 ? 'visible' : 'hidden';
+    var sv = E.inOut3(P(t, A.m2 + .4, A.m2 + .85)) * (1 - E.inOut3(P(t, A.loop, A.loop + .35)));
+    $('sh').style.transform = 'translateY(' + ((1 - sv) * 520).toFixed(2) + 'px)'; $('shc').style.height = cl(736 - 490 - (1 - sv) * 520, 0, 300).toFixed(2) + 'px'; $('sh').style.visibility = sv > .001 ? 'visible' : 'hidden';   // the sheet's words rise out of the caption line (y 736), never drawn under the captions or the Instagram UI
+    // ---- the call (reviewer fix 1): a tap ring on the pill, the pill presses (0.15 s) and its label rolls to Calling... with a timer; a soft ring pulse round it every 1.5 s ----
+    var cp = P(t, A.call, A.call + .45), press = Math.sin(cl(P(t, A.call - .05, A.call + .2)) * Math.PI), roll = E.inOut3(P(t, A.call + .1, A.call + .5));
+    $('cbS').style.transform = 'scale(' + (1 - press * .05).toFixed(4) + ')'; $('csS').style.transform = 'translateY(' + (-roll * 90).toFixed(2) + 'px)'; $('ccS').style.transform = 'translateY(' + ((1 - roll) * 90).toFixed(2) + 'px)';
+    var secs = Math.max(0, Math.floor(t - A.call)); $('tmS').textContent = '00:0' + Math.min(9, secs);
+    $('trS').style.opacity = (cp > 0 && cp < 1 ? 1 - E.out3(cp) : 0).toFixed(3); $('trS').style.transform = 'scale(' + mix(.45, 1.5, E.out3(cp)).toFixed(4) + ')';
+    var pq = t > A.call + .5 ? ((t - A.call - .5) % 1.5) / 1.2 : 2; $('prS').style.opacity = (pq < 1 ? .5 * (1 - pq) : 0).toFixed(3); $('prS').style.transform = 'scale(' + mix(1, 1.09, Math.min(1, pq)).toFixed(4) + ',' + mix(1, 1.3, Math.min(1, pq)).toFixed(4) + ')';
     var k = P(t, t < A.c1 ? A.tap : A.m2 + .4, (t < A.c1 ? A.tap : A.m2 + .4) + .45), g = $('rgA'); g.style.left = (22 + (t < A.c1 ? SEL.cx : SEL.full / 2) - 32).toFixed(2) + 'px'; g.style.top = (336 + 29 - 32 - pk * FOLD).toFixed(2) + 'px';
     g.style.opacity = (k > 0 && k < 1 ? 1 - E.out3(k) : 0).toFixed(3); g.style.transform = 'scale(' + mix(.45, 1.5, E.out3(k)).toFixed(4) + ')';
     // ---- the light: a soft warm spot drifting and a slow cool sheen across the card (life inside the held beats; not a move) ----
     var gx = 50 + 22 * Math.sin(t * 1.3), gy = 44 + 10 * Math.sin(t * .9 + 1);
     $('vp').style.background = 'radial-gradient(62% 40% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,#fbfaf7 0%,#f2efe9 60%,#e9e5dd 100%)';
     var sh = ((t * .6) % 1.6) - .3; $('cardA').style.backgroundImage = 'linear-gradient(115deg,rgba(235,240,250,0) ' + ((sh - .18) * 100).toFixed(1) + '%,rgba(225,233,248,.55) ' + (sh * 100).toFixed(1) + '%,rgba(235,240,250,0) ' + ((sh + .18) * 100).toFixed(1) + '%)';
-    window.HOLDS = [[A.tap + .45, A.m1], [A.c1 + .6, A.m2], [A.m2 + .85, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
+    window.HOLDS = [[A.tap + .45, A.m1], [A.c1 + .6, A.m2], [A.m2 + .85, A.call], [A.call + .5, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
-    KM.subs($('cap'), t, Object.assign({}, V, { lead: -.06 }), PH, 0, Math.min(DUR - .6, A.end + 1.1), function(wd){ return /^(tel|link)/i.test(wd) ? '#8fb0ff' : null; });
+    KM.subs($('cap'), t, Object.assign({}, V, { lead: -.06 }), PH, 0, Math.min(A.loop2, A.end + 1.1), function(wd){ return /^(tel|link)/i.test(wd) ? '#8fb0ff' : null; });
     var f1 = $('cap').firstChild; if (f1) { f1.style.opacity = 1; f1.style.filter = 'blur(0px)'; f1.style.transform = 'translateY(0px)'; }
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
