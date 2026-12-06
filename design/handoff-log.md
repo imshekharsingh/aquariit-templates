@@ -2548,3 +2548,11 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/review-web-63-tel-v2 · Reviewer: showreel-63-tel render 2 READY (v2)
 - Done: judged run 47667213606 frame by frame (0.25 s plus 60 fps at 8.0-8.4 and 15.6-16.6 s); all three v1 fixes pass (Call pressed and Calling 00:01-00:05 ticks, lower band filled to about 80 %, loop one move at a time with no headline overlap); "CRITIC: READY (v2)" written, captions.json hidden:false.
 - Left: the owner chat posts Tue 8 Dec 14:00 IST; optional later: hook headline 80 -> 104 px.
+
+## 2026-12-06 · claude/c3-road-words-v3fix · Builder: showreel-c3-road-words reviewer v2 fixes (render 3, client yes)
+- Done: the reviewer's three fixes (review file "Builder fixes after CRITIC: NOT READY (v2)"): change-only style/attribute writes for the overlay, hook and live road parts (the 0.70 s grey bar, an unpainted raster tile); a 0.06 s blank between caption lines (blur sub-frames showed two lines at 8.63 s); one-word-at-a-time hook swaps through the slot's lower edge and a lip over the road window's top edge (16.4 s). PREFLIGHT-ALL PASS 78148307. MUTCD 3B.20 lines 05 and 07 cited in the review file.
+- Left: ONE draft; on PASS render 3 with parts=3, Output QA, "render done".
+- Lesson: under the render's motion blur, any instant swap (a caption line, a word) shows as a blend of both states; leave a short blank or move one thing at a time. Fetch the final MP4 with scripts/reel-fetch.mjs to see a reviewer's frame before fixing.
+## 2026-12-06 · claude/web-tel-render2 · Builder: showreel-63-tel render 2 (v2), Output QA PASS
+- Done: render 2 (Showreel run 47667213606) on the reviewer's fixes: OUTPUT QA PASS, OWNERCHECK N7/N14 PASS, POP PASS, LOUD -14.0, ENDING 1.5 s; FLICKER WARN 15.88-15.93 s on the loop pull. This round: drafts 4-8, one render.
+- Left: the reviewer on v2 for CRITIC: READY (look at the loop pull at 60 fps, the 4.3 s still gap, N5 0.00 ticks); hidden until then.

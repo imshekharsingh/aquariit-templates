@@ -110,3 +110,4 @@ PREMIUM: animation 7.5/10, cleanliness 8/10, premium 7.5/10; weakest: the 3.4-8.
 Optional later (not required): hook headline 80 -> 104 px; a small hold-time motion on the link underline.
 
 CRITIC: READY (v2)
+Render 2 (Showreel run 47667213606, main, v2, DRAFT PASS 5e9697c3): OUTPUT QA: PASS; 16.6 s, 60 fps; LOUD -14.0 LUFS, true peak -2.9 dBTP; ENDING 1.5 s; PACE 3.0 words/s; POP PASS; SPREAD 3 %; EDGES, DEAD, CALM, MUTE 44.7 %, VARIETY 35 %, VIBRANCY 2.8 %, COLOUR, HUE 225, STRAY, SOUND pass; WARN: the waived LOOK BLACKBG BULK DEMO, FOCUS, FLICKER 2.92 s (6.0) and 15.88-15.93 s (17.8, the loop pull). OWNERCHECK N7 PASS 0.37 s, N14 PASS -8 ms (hits +5.6 dB), N5 WARN 0.00 high ticks a second. LAB keyword 162 px (2.8x), under the 180 px rule; still gap 4.3 s, over 1.5 s; bed 12 dB under the voice. Reviewer next (v2).
