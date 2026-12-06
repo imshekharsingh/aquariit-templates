@@ -2307,5 +2307,6 @@ Format (at most 6 lines):
 
 ## 2026-12-06 · claude/c3-play-button-draft · Builder: showreel-c3-play-button draft prep
 - Done: stills v2 accepted by the owner chat (merged #2374). Local fake-voice draft clean (PARTIAL 679f7e8b): ELEMENTS fixed with one small landing per phrase inside the screen, N4 fixed (fault word 248 px, readout 58 px). Stray branch claude/c3-play-button (v2 pushed onto a merged name by mistake; its delete was refused) is to be ignored.
-- Left: the Draft workflow on main (real voice), then wait for the owner chat's "go" before ONE render.
+- Draft run 47639988228 (real voice): FAIL PACE ("So slide it right, a sixth of its width." 4.55 w/s, "Now its weight sits on the centre." 6.48 w/s) and the voice ended 2.2 s early. Fix: that sentence is now "Now the weight lines up.", voice speed 0.95.
+- Left: re-run the Draft on main, then wait for the owner chat's "go" before ONE render.
 - Lesson: Output QA ELEMENTS reads grey frames with the caption band cut out: a red mark on a dark screen or anything in the band does not count; give marks a light underlay and keep them out of the band. Check a merged-or-not state (git log origin/main) before pushing a second round to the same branch.

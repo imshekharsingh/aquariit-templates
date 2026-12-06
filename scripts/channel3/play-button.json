@@ -11,9 +11,9 @@
  "vignette": false,
  "cover": 0,
  "voice": {
-  "text": "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now its weight sits on the centre. Turns out, centred means balanced.",
+  "text": "This play button is centred. That's the mistake. Your eye weighs the triangle, not the box around it. Three quarters of the triangle sits left of centre. So slide it right, a sixth of its width. Now the weight lines up. Turns out, centred means balanced.",
   "voice": "af_heart",
-  "speed": 1,
+  "speed": 0.95,
   "gap": [
    0.3,
    0.4,
