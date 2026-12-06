@@ -2339,3 +2339,7 @@ Format (at most 6 lines):
 ## 2026-12-06 · claude/tech-ear-seal-v4 · Builder: showreel-tech-ear-seal stills v4
 - Done: owner chat round 2 (items 5-9): earbud + glass gauge 82.6 % of the width, word behind it, one clear glass tube round the tip (gap with amber particles; sealed with a blue glow), sensor/vent ovals toned down (no face). Sheet replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 78 %.
 - Left: the go, then Draft, ONE render, Output QA, "render done".
+
+## 2026-12-06 · claude/tech-ear-seal-stills-pass · Builder: showreel-tech-ear-seal stills pass marked
+- Done: review file carries BUILDER-SESSION and "STILLS CHECK: OWNER CHAT PASS (v4, 6 Dec)" (owner chat's ask; v4 merged in #2397).
+- Left: the client's approval in the app, then Draft, ONE render, Output QA, "render done".
