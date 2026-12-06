@@ -2531,6 +2531,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Left (owner chat's call): the exit would pass with an ease that slows to a stop (out or inOut, 0.5 s) at about 12 % size before it hides, so the last step is tiny.
 - Lesson: kill a background watcher before starting another one for the same event (TaskStop), or it fires a duplicate run; and never end a move at full speed into a hide: the draft FLICKER gate reads the last step as a jump.
 
+## 2026-12-06 · claude/review-c3-road-words · Reviewer: showreel-c3-road-words render 2 NOT READY (v2)
+- Done: judged the MP4 (run 47664282425) frame by frame; all measurable targets pass; three small glitches: grey bar over the hook at 0.70 s (1 frame), caption double-exposure at 8.63 s (1 frame), hook-word swap ghosting at 16.37-16.50 s. EXACT FIX in review/c3/showreel-c3-road-words.md. captions.json unchanged (hidden).
+- Left: owner chat's call: render 3 (needs the client's yes and a cost estimate) or post v2 as is. MUTCD 3B.20 lines 05/07 not re-read by me (host blocked in this session); needs a session with access.
 ## 2026-12-06 · claude/c3-road-words-oqa · Builder: showreel-c3-road-words render 2 Output QA PASS
 - Done: render 2 run 47664282425 (parts=3) OUTPUT QA: PASS (warns: FLICKER small at 0.70 s, LOOK waived, LICENCE); item 13 in the review file. Still hidden until the reviewer's CRITIC: READY.
 - Left: the reviewer (independent session) on the final MP4; the owner chat unhides on READY.
