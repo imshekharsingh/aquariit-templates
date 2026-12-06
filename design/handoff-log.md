@@ -2505,3 +2505,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/web-tel-sheet55 · Builder: showreel-63-tel sheet over 0.55 s, ring 0.1 s earlier
 - Done: the owner chat's candidate fix only; calm-check PASS; local pop_events none (on a draft-size clip with the real sentence starts); PREFLIGHT-ALL PASS 5e9697c3.
 - Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
+
+## 2026-12-06 · claude/web-tel-stop3 · Builder: showreel-63-tel draft 7 FAIL (POP 8.20 s), stopped
+- Done: Draft 7 (run 47665616127) FAIL 5e9697c3 only POP; best read: the sheet's leading edge enters the frame mid-curve over a flat still strip. Not rendered; v1 is still the only MP4. Spend this round: drafts 4-7 and no render.
+- Left: the owner chat's call (start offset 470 px + ease-out, a peeking strip, or a POP waiver), then a Draft and render 2.
+- Lesson: an element sliding in from off-frame starts its on-screen life when its edge crosses the frame line, not when the move starts; with an in-out curve that moment is fast. Start such slides with the edge on the frame line, and when pop.py cannot be reproduced locally, ask for the frames before spending another draft.
