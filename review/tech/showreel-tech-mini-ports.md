@@ -8,3 +8,5 @@ Safety (design/safety.md): 1 pass (patterns only: our silver cards, our drawn Ma
 STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 
 ## Builder, stills (6 Dec): one sheet, review/tech/showreel-tech-mini-ports.stills.jpg (ref 32 frame next to ours per beat, 270 px wide; ref times about ±4 s from the 8-frame sheet; the chapter 02 ref frame is about 30 s). Waiting for the owner chat's go or exact fixes before the draft.
+
+## Builder, stills v2 (6 Dec, owner chat session_01AYvWRiRctjzHvAhcUUzPv6 fixes 1-5): cards taller (y 15.9-34.0 %... 306-668 css = 31.9-69.6 %) and machined (brushed gradient, chamfer, big USB-C slot with a lit rim, a STATIC diagonal specular: a moving sweep is banned by K1 / Output QA SHEEN); the speed shows as light with the rise (front cards and floor cool white, back cards and floor Thunderbolt amber); Mac mini 60 % wide (the brief's 55-60 % cap, not 70 %), centre y about 55 %, top specular, side falloff, bigger ports, reflection 40 %, chapter-coloured light pool to about 75 %, caption on the reflection; pulses bigger and glowing; the grid's BACK plate glows amber. Waiting for the go.
