@@ -4448,5 +4448,59 @@
    "R-ref 5 Dec 2026: ref 29 (Tech look v2, movement)"
   ],
   "hidden": false
+ },
+ "showreel-tech-mini-ports": {
+  "channel": "tech",
+  "postOn": "2026-12-07",
+  "postAt": "14:00",
+  "format": "showdown",
+  "device": "laptop",
+  "aiLabel": false,
+  "concept": "Front vs back USB-C ports on a Mac mini: five silver port cards edge to edge under 'Same?' (frame 0), their speeds rise by 2.9 s (10, 10, 40+, 40+, 40+); the row folds into the Mac mini's top face, the front face unfolds with a cable and slow data pulses ('Front.', 10 Gb/s); the pill slides and the Mac mini turns round ('Back.', Thunderbolt, pulses 4x faster); the top face unfolds into a FRONT/BACK grid, the BACK column's plate rises on 'back', the grid folds back into the five cards. Pattern: app ref 32 (cards, chapter rail, compare table), never its look. About 17.8 s, 0 cuts. Source: Apple Mac mini Technical Specifications, read 6 Dec 2026.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "one ref as the pattern (ref 32: look-alike cards, chapter rail, compare grid), fewer and calmer beats (3 beats, 1 move each, at most 2 movers), watch-unlock's single lit product",
+   "vs": "showreel-tech-clipboard"
+  },
+  "caption": "Five USB-C ports on a Mac mini look the same. They're not. 🔌\n\nThe two on the front: USB 3, up to 10Gb/s.\nThe three on the back: Thunderbolt 4, up to 40Gb/s (Thunderbolt 5, up to 120Gb/s on the M5 Pro model), and external displays connect over Thunderbolt and HDMI.\n\nSo plug your fast SSD and your display into the back; the front ports are fine for a keyboard, a mouse or a stick.\n\nSource: Apple, Mac mini Technical Specifications (apple.com/mac-mini/specs), Connections and Expansion and Display Support, read 6 Dec 2026. The Mac mini is drawn by us as an example.\n\nWhich port is your drive in right now? 👇 Send this to the friend with a Mac mini.",
+  "keywords": [
+   "mac mini ports",
+   "mac mini thunderbolt",
+   "usb c vs thunderbolt",
+   "mac tips",
+   "mac mini setup",
+   "thunderbolt 4",
+   "external ssd mac"
+  ],
+  "hashtags": [
+   "#macmini",
+   "#mac",
+   "#thunderbolt",
+   "#techtips",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 17.8,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "Mac mini",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 2.95,
+   "lines": [
+    "Same port?",
+    "Not the same speed."
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "R-ref 6 Dec 2026 (b): ref 32 (cards, chapter rail, compare table)"
+  ],
+  "hidden": true
  }
 }
