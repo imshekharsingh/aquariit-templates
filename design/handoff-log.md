@@ -2325,3 +2325,7 @@ Format (at most 6 lines):
 - Done: owner chat round 1 (fixes 1-3) on the sheet: lower third filled (product 82 % wide, centre about 49 %, reflection to about 72 %, caption at 76 %, pool to about 90 %); a soft translucent silicone tip (M, then visibly L); the collar became a clear glass fit gauge in cut-away so the leak reads without words (amber streaks through the gap, sealed: stopped at the mouth, blue inside). Sheet review/tech/showreel-tech-ear-seal.stills.jpg replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 69 %.
 - Left: the go or exact fixes from the owner chat, then Draft, ONE render, Output QA, "render done".
 - Lesson: the first push of a stills branch is merged by the pipeline within minutes; a second round needs a fresh branch (checked with git ls-remote before pushing).
+
+## 2026-12-06 · claude/tech-ear-seal-v3 · Builder: showreel-tech-ear-seal stills v3
+- Done: owner chat additions 5-6: the monumental word behind the earbud (the product covers its lower third), product centred lower (about 52 %), caption at 76.9 %; panel text enlarged (title 80 px, results 56 px) at 84.4 % width. Sheet replaced; local stills: SAFE ZONE ok, OVERLAP none, HOOK clear, FLOW continuity 67 %.
+- Left: the go, then Draft, ONE render, Output QA, "render done".

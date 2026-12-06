@@ -27,15 +27,15 @@
   "focus": {
    "demo": [
     5,
-    170,
+    190,
     505,
-    600
+    625
    ],
    "subject": [
     5,
-    170,
+    190,
     505,
-    600
+    625
    ],
    "from": 0.0,
    "to": 3.0
@@ -48,8 +48,8 @@
    ]
   ],
   "subs": [
-   0.755,
-   0.81
+   0.765,
+   0.82
   ]
  },
  "caption": "Weak noise cancelling on your AirPods Pro? 🎧 Check the ear tip before anything else.\n\nApple says the tips should make a good seal: when the fit is right you get better noise cancellation and a rich bass. A gap round the tip lets the outside in.\n\nTest it: Settings > Bluetooth > the ⓘ next to your AirPods > Ear Tip Fit Test (AirPods Pro 1 and 2) or Acoustic Seal Test (AirPods Pro 3, iOS 26 or later). Tap Continue, then Play.\n\nIf it says adjust or try a different size, swap the tip. Your left and right ears might need different sizes.\n\nSource: Apple Support, \"Choose your AirPods Pro ear tips\" (support.apple.com/en-us/119849), read 6 Dec 2026. The earbud is drawn by us as an example.\n\nWhich size are you wearing right now? 👇 Send this to the friend whose AirPods \"stopped cancelling\".",
