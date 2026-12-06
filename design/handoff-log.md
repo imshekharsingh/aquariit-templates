@@ -2402,6 +2402,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: ONE Draft (run 47652331975) on main: FAIL 84ed841a only SPREAD (lower third 11 % empty vs 10 %; worst 38 % at 6.0 s, the gap under the pushed-in card). Everything else PASS or waived/WARN (ENDING 1.9 s, PACE 3.0 w/s, LOUD -14.0, N14 +7.4 dB WARN). Not rendered.
 - Left: the owner chat's call: either add SPREAD to the waiver (61-selectall had it) or a fix (raise the listing under the pushed card so the gap closes; DUR 16.6 s for a 1.5 s ending) plus a second draft, which needs their yes.
 
+## 2026-12-06 · claude/tech-ear-seal-draft-pass · Builder: showreel-tech-ear-seal draft 2 PASS
+- Done: Draft 2 (run 47652727019): PASS a51e89bd, 17.3 s, last word 15.8 s (tail 1.5 s), FLICKER none, PACE ok. draft.md committed.
+- Left: ONE render (Showreel workflow on main), Output QA, "render done" to the owner chat.
 ## 2026-12-06 · claude/c3-road-words-render · Builder: showreel-c3-road-words draft PASS, render
 - Done: ONE draft, run 47652298770: DRAFT PASS cf79f731 (14 pass, 4 warn); draft.md committed. Misses reported, not fixed (no second draft per the owner chat): last word 2.3 s before the end (target 1.2-1.5); WARN FLICKER at the "6 FT+" chip's overshoot pop (about 5.7 s).
 - Left: ONE render, Output QA, "render done" to the owner chat, reviewer.
