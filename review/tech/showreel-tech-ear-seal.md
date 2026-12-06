@@ -62,3 +62,4 @@ STILLS CHECK: OWNER CHAT PASS (v4, 6 Dec)
 ## Builder, draft 7 prep (6 Dec, owner chat's yes): LEAK and the hook line stay hidden while the panel shrinks into Play, then lift back in (0.35 s, 16 px) once it is gone; the tip grows 0.4 s after that (SEAL held about 1.6 s). WAIVED: FLICKER line added at the owner chat's ask (13.4-14.3 s).
 PREFLIGHT-ALL: PASS 776d5566 (showreel-tech-ear-seal, 15 s)
 ## Builder, draft 7 (run 47669329711, 6 Dec): DRAFT: PASS 776d5566; FLICKER WARN (waived: A-B-A 7.7 at 13.63 s); N14 WARN +6.8 dB (judged on the final MP4); N5, LICENCE WARN. Next: render 2.
+## Builder, render 2 (Showreel run 47670046977, 6 Dec): OUTPUT QA: PASS (FLICKER none at 60 fps, POP, VARIETY, DEAD, SHEEN, EDGES, COLOUR PASS; LOUD -13.9 LUFS, true peak -2.9; ENDING 1.5 s; WARN LICENCE, LOOK vs gold). Owner checks: N7 PASS 0.38 s; N14 WARN +6.6 dB (rule 6.5, not met); N5 WARN. Next: the reviewer on v2.
