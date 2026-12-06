@@ -2487,3 +2487,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Done: Draft 5 (run 47663912646) FAIL aa0ba818 only POP 8.17 s; N14 fixed (+5.4 dB). Cause: the restored sheet visibility toggle makes its shadow pop in. Not rendered; render 1 (v1) stays the only MP4.
 - Left: the owner chat's call. The fix is one line (remove `$('sh').style.visibility = ...` in scripts/explainer/tel.html), then a Draft and render 2, which need their yes.
 - Lesson: restoring "dead" code late is a change like any other: a line that never ran in drafts 1-4 changed what the shadow does; diff behaviour, not just intent, before the last draft.
+
+## 2026-12-06 · claude/web-tel-pop2 · Builder: showreel-63-tel POP fix (one line)
+- Done: the sheet's visibility toggle removed (owner chat yes); PREFLIGHT-ALL PASS 26bd9362.
+- Left: ONE Draft; PASS -> render 2, Output QA, "render done"; FAIL -> stop and report.
