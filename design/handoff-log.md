@@ -2304,3 +2304,8 @@ Format (at most 6 lines):
 - Stills v2 after the owner chat's round 1: tablet 90 % width, beam at 69.2 %, 1.6x push-in on the button with a ghost and a "+1/6" arrow, tips of 6.5-9 deg.
 - Left: the owner chat's go or exact fixes, then Draft (real voice), ONE render, Output QA, "render done" to the owner chat.
 - Lesson: the ref frames of a refs run come back as files with `node scripts/media/from-log.mjs <refs run id> <dir>` (the app's /api/refs needs the sign-in a session does not have).
+
+## 2026-12-06 · claude/c3-play-button-draft · Builder: showreel-c3-play-button draft prep
+- Done: stills v2 accepted by the owner chat (merged #2374). Local fake-voice draft clean (PARTIAL 679f7e8b): ELEMENTS fixed with one small landing per phrase inside the screen, N4 fixed (fault word 248 px, readout 58 px). Stray branch claude/c3-play-button (v2 pushed onto a merged name by mistake; its delete was refused) is to be ignored.
+- Left: the Draft workflow on main (real voice), then wait for the owner chat's "go" before ONE render.
+- Lesson: Output QA ELEMENTS reads grey frames with the caption band cut out: a red mark on a dark screen or anything in the band does not count; give marks a light underlay and keep them out of the band. Check a merged-or-not state (git log origin/main) before pushing a second round to the same branch.

@@ -12,9 +12,9 @@
 /*css:begin*/
 #hook{top:150px}
 #hook .h{display:flex;align-items:flex-end;gap:14px;white-space:nowrap}
-#hook .l1{display:inline-block;font:400 60px/1 var(--serif);letter-spacing:-.01em}
-#hook .wc{display:inline-block;position:relative;height:104px;width:176px;overflow:hidden;vertical-align:baseline}
-#hook .w{position:absolute;left:0;bottom:-7px;font:italic 400 104px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+#hook .l1{display:inline-block;font:400 52px/1 var(--serif);letter-spacing:-.01em}
+#hook .wc{display:inline-block;position:relative;height:124px;width:214px;overflow:hidden;vertical-align:baseline}
+#hook .w{position:absolute;left:0;bottom:-9px;font:italic 400 124px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
 #rig{left:0;top:0;width:540px;height:960px;transform-origin:270px 664px}
 #tabsh{transform:scale(1.146);transform-origin:50% 100%;left:62px;top:382px;width:416px;height:282px;border-radius:28px;background:rgba(40,30,15,.0);box-shadow:0 22px 34px rgba(40,30,15,.30),0 4px 8px rgba(40,30,15,.22)}
 #tab{transform:scale(1.146);transform-origin:50% 100%;left:58px;top:372px;width:424px;height:292px;border-radius:30px;background:linear-gradient(160deg,#3a3936 0%,#1d1c1a 38%,#121110 70%,#262522 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5)}
@@ -28,7 +28,7 @@
 #band{top:738px}
 #cap{top:744px;left:32px;width:476px;text-align:center}
 #ro{left:40px;top:694px;width:460px;height:44px;overflow:hidden;text-align:center;z-index:30}
-#ro .r{position:absolute;left:0;right:0;top:0;font:500 33px/44px var(--mono);letter-spacing:.06em;white-space:nowrap}
+#ro .r{position:absolute;left:0;right:0;top:0;font:500 29px/44px var(--mono);letter-spacing:.06em;white-space:nowrap}
 /*css:end*/
 /*stage:begin*/
 /*stage:end*/
@@ -46,7 +46,7 @@
 <rect x="160" y="872" width="250" height="18" fill="url(#pw)"/><rect x="160" y="877" width="250" height="2" fill="rgba(255,255,255,.25)"/><rect x="160" y="884" width="250" height="1.5" fill="rgba(0,0,0,.18)"/>
 <rect x="140" y="872" width="22" height="18" fill="url(#pf)"/><rect x="122" y="873" width="20" height="16" rx="5" fill="#d98a8a"/>
 <path d="M410 872 L452 881 L410 890 Z" fill="url(#pc)"/><path d="M442 879 L452 881 L442 883 Z" fill="#3a2c22"/></g></svg>
-<div id="ro" class="a"><div class="r" id="ro0"></div><div class="r" id="ro1"></div></div>
+<div id="ro" class="a"><div class="r" id="ro0"></div><div class="r" id="ro1"></div></div><i id="rul" class="a" style="left:244px;top:735px;width:72px;height:8px;border-radius:4px;background:#D93A22;transform-origin:0 50%;transform:scaleX(0)"></i>
 /*board:end*/
 /*script:begin*/
 (function(){
@@ -71,18 +71,25 @@
       '<path d="M0 214 L60 200 L120 212 L176 198 L240 214 L300 204 L396 218 V245 H0 Z" fill="#241826"/>' +
       '<rect width="396" height="245" fill="#0a0608" opacity=".34"/><rect width="396" height="245" fill="url(#vvig)"/>' +   // paused: the frame dims
       '<rect x="18" y="226" width="360" height="4" rx="2" fill="rgba(255,255,255,.28)"/><rect x="18" y="226" width="139" height="4" rx="2" fill="#fbf8f2"/><circle cx="157" cy="228" r="7" fill="#fbf8f2"/>'; }
+  function ring(cx, cy, rx, ry, seed){ var d = ''; for (var i = 0; i <= 40; i++) { var a = -2.2 + i / 40 * Math.PI * 2 * 1.1, r = 1 + .03 * Math.sin(i * .55 + seed); d += (i ? ' L' : 'M') + (cx + Math.cos(a) * rx * r).toFixed(1) + ' ' + (cy + Math.sin(a) * ry * r).toFixed(1); } return d; }
   function tri(x){ return 'M' + x + ' ' + (CY - TH / 2) + ' L' + x + ' ' + (CY + TH / 2) + ' L' + (x + TW) + ' ' + CY + ' Z'; }
   function button(){ var L = CX - TW / 2;
     return '<defs><clipPath id="tcl"><path id="tclp" d="' + tri(L) + '"/></clipPath><filter id="tsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity=".45"/></filter></defs>' +
-      '<circle cx="' + CX + '" cy="' + CY + '" r="100" fill="rgba(14,12,14,.58)"/><circle cx="' + CX + '" cy="' + CY + '" r="98.5" fill="none" stroke="rgba(251,248,242,.88)" stroke-width="3"/>' +
+      '<circle cx="' + CX + '" cy="' + CY + '" r="100" fill="rgba(14,12,14,.58)"/><circle id="dring" cx="' + CX + '" cy="' + CY + '" r="98.5" fill="none" stroke="rgba(251,248,242,.88)" stroke-width="3"/>' +
       '<g id="tg"><path d="' + tri(L) + '" fill="' + CREAM + '" stroke="' + CREAM + '" stroke-width="9" stroke-linejoin="round" filter="url(#tsh)"/>' +
       '<rect id="ttint" x="' + (L - 6) + '" y="' + (CY - TH / 2 - 8) + '" width="0" height="' + (TH + 16) + '" fill="' + RED + '" clip-path="url(#tcl)"/>' +
+      '<text id="q34" x="' + (L + 22) + '" y="' + (CY + 10) + '" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="' + CREAM + '" opacity="0">3/4</text>' +
       '<rect id="tbox" x="' + L + '" y="' + (CY - TH / 2) + '" width="' + TW + '" height="' + TH + '" fill="none" stroke="rgba(251,248,242,.75)" stroke-width="2" stroke-dasharray="7 6"/>' +
+      '<path id="cring" d="' + ring(L + TW / 3, CY, 15, 15, 7) + '" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
       '<circle id="tcen" cx="' + (L + TW / 3) + '" cy="' + CY + '" r="6" fill="' + BLUE + '" stroke="' + CREAM + '" stroke-width="2.5" opacity="0"/></g>' +
       '<path d="M' + (CX - 9) + ' ' + CY + ' h18 M' + CX + ' ' + (CY - 9) + ' v18" stroke="rgba(251,248,242,.9)" stroke-width="2.4" stroke-linecap="round"/>' +
       '<path id="tgh" d="' + tri(L) + '" fill="none" stroke="' + RED + '" stroke-width="2.6" stroke-dasharray="6 4.5" stroke-linejoin="round" opacity="0"/>' +
       '<g id="arw" opacity="0"><path d="M' + L + ' ' + CY + ' h' + SHIFT + '" stroke="' + BLUE + '" stroke-width="3.4" stroke-linecap="round"/><path d="M' + (L + SHIFT - 5) + ' ' + (CY - 5) + ' l5.5 5 l-5.5 5" stroke="' + BLUE + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<text x="' + (L - 7) + '" y="' + (CY + 5.5) + '" text-anchor="end" font-family="JetBrains Mono" font-weight="500" font-size="15" fill="' + CREAM + '" stroke="' + BLUE + '" stroke-width="5" paint-order="stroke" stroke-linejoin="round">+1/6</text></g>'; }   // the ghost of the old spot and the cobalt +1/6 arrow, seen on the zoom   // the disc's true centre: a small cross
+      '</g><text id="arl" x="' + (L - 7) + '" y="' + (CY + 5.5) + '" text-anchor="end" font-family="JetBrains Mono" font-weight="500" font-size="15" fill="' + CREAM + '" stroke="' + BLUE + '" stroke-width="5" paint-order="stroke" stroke-linejoin="round" opacity="0">+1/6</text>' +
+      '<path id="mringU" d="' + ring(CX - 4, CY, 70, 72, 3) + '" fill="none" stroke="' + CREAM + '" stroke-width="11" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
+      '<path id="marrU" d="M' + (CX - 108) + ' ' + CY + ' L' + (CX - 168) + ' ' + CY + ' M' + (CX - 154) + ' ' + (CY - 13) + ' L' + (CX - 168) + ' ' + CY + ' L' + (CX - 154) + ' ' + (CY + 13) + '" fill="none" stroke="' + CREAM + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>' +
+      '<path id="mring" d="' + ring(CX - 4, CY, 70, 72, 3) + '" fill="none" stroke="' + RED + '" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 1.5px rgba(251,248,242,.9))"/>' +
+      '<path id="marr" d="M' + (CX - 108) + ' ' + CY + ' L' + (CX - 168) + ' ' + CY + ' M' + (CX - 154) + ' ' + (CY - 13) + ' L' + (CX - 168) + ' ' + CY + ' L' + (CX - 154) + ' ' + (CY + 13) + '" fill="none" stroke="' + RED + '" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 1.5px rgba(251,248,242,.9))"/>'; }   // the ghost of the old spot and the cobalt +1/6 arrow, seen on the zoom   // the disc's true centre: a small cross
   // the beam: the red pencil line, drawn by hand (a slight wobble), 470 css long, on the pivot's tip at (270, 612)
   function beam(){ var d = '', n = 24; for (var i = 0; i <= n; i++) { var x = mix(22, 518, i / n), y = 664 + Math.sin(i * 1.7) * .5 + Math.sin(i * .63 + 1) * .4; d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
     return '<path d="' + d + '" stroke="' + RED + '" stroke-width="7" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 2px 1.5px rgba(80,20,10,.3))"/>' +
@@ -94,7 +101,7 @@
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(4); KM.reset(DUR);
     A.mistake = at('mistake'); A.eye = at('eye'); A.box = at('box'); A.three = at('Three'); A.left = at('left'); A.slide = at('slide'); A.right = at('right');
-    A.sixth = at('sixth'); A.weight = at('weight'); A.turns = at('Turns'); A.bal = at('balanced'); A.end = V.end - V.lead;
+    A.sixth = at('sixth'); A.centred = at('centred'); A.centred2 = at('centred', 2); A.boxw = at('box'); A.weight = at('weight'); A.turns = at('Turns'); A.bal = at('balanced'); A.end = V.end - V.lead;
     A.dip = .2;                       // beat 1: the beam dips a little further (the problem is happening by 0.6 s)
     A.tip = A.three - .05;            // beat 2: tips to 75 | 25
     A.zi = A.slide - .1;              // beat 3: the camera pushes in on the button (0.45 s) ...
@@ -105,6 +112,7 @@
     var S = DT.S, PS = PEN.S;
     S.sting(0); S.land(A.dip + .1, 150, 0); PS.scratch(A.dip, .3, 150);
     S.land(A.tip + .12, 120, 2); PS.scratch(A.tip, .4, 140); S.roll(A.tip + .02, .3, 270, 6);
+    PS.scratch(A.centred, .35, 270); PS.scratch(A.mistake, .3, 120); S.snap(A.boxw, 270, 1); PS.scratch(A.left, .3, 280); S.land(A.sixth + .02, 230, 5); PS.scratch(A.weight, .3, 280); PS.scratch(A.centred2, .3, 380);
     S.whoosh(A.zi, 270, .2); S.drag(A.fix, .45, 250, 290); S.done(A.fix + .45, 270, 0); S.tint(A.fix + .5, 270); S.roll(A.fix + .4, .25, 270, 5);
     S.resolve(A.bal + .1); S.land(A.sixth, 290, 4); S.snap(A.weight, 280, 3);
     S.whoosh(A.zo, 270, .2); S.whoosh(A.back, 200, .3); S.land(A.back + .42, 150, 0);
@@ -122,7 +130,7 @@
   function hook(t){ var h = $('hook');
     if (!h._b) { h.innerHTML = '<span class="h"><span class="l1">Centred, yet</span><span class="wc"><span class="w" id="hr" style="color:' + RED + '">off.</span><span class="w" id="hb" style="color:' + BLUE + '">level.</span></span></span>'; h._b = 1; }
     var sw = E.out3(P(t, A.fix + .4, A.fix + .7)) * (1 - E.inOut3(P(t, A.hb, A.hb + .3)));
-    $('hr').style.transform = 'translateY(' + (-112 * sw).toFixed(2) + 'px)'; $('hb').style.transform = 'translateY(' + (112 * (1 - sw)).toFixed(2) + 'px)'; }
+    $('hr').style.transform = 'translateY(' + (-132 * sw).toFixed(2) + 'px)'; $('hb').style.transform = 'translateY(' + (132 * (1 - sw)).toFixed(2) + 'px)'; }
   // the readout under the beam: the old line slides up out of its slot as the new one rises (0.3 s), on the beam's own move
   var RO = [[0, 'BOX  50 % | 50 %', INK], [0, 'WEIGHT  75 % | 25 %', RED], [0, '+1/6 WIDTH · LEVEL', BLUE], [0, 'BOX  50 % | 50 %', INK]];
   function readout(t){ RO[1][0] = A.tip; RO[2][0] = A.fix + .15; RO[3][0] = A.back;
@@ -155,6 +163,20 @@
     var gk = P(t, A.fix, A.fix + .05) * (t < A.back + .45 ? 1 : 0); $('tgh').setAttribute('opacity', gk);   // the ghost is left behind where the triangle was (it is under it until it slides)
     var ak = E.out3(P(t, A.fix, A.fix + .45)) * (1 - E.inOut3(P(t, A.back, A.back + .45)));
     $('arw').setAttribute('opacity', ak > .02 ? 1 : 0); $('arw').setAttribute('transform', 'translate(' + (CX - TW / 2) + ' 0) scale(' + ak.toFixed(3) + ' 1) translate(' + (-(CX - TW / 2)) + ' 0)');   // the arrow grows with the slide, shrinks with the way back
+    // small landings, one per phrase (Output QA ELEMENTS: something new at least every 3 s): ring on "centred", lean arrow on "mistake"
+    // (both retract on "eye"), the box outline firms on "box", "75 %" underlined on "left", "+1/6" lands on "sixth", a cobalt ring on "weight"
+    var rx = E.inOut3(P(t, A.eye - .2, A.eye + .45));
+    $('mring').style.strokeDashoffset = $('mringU').style.strokeDashoffset = (1 - E.inOut3(P(t, A.centred - .15, A.centred + .5)) * (1 - rx)).toFixed(4);
+    $('marr').style.strokeDashoffset = $('marrU').style.strokeDashoffset = (1 - E.inOut3(P(t, A.mistake - .1, A.mistake + .4)) * (1 - rx)).toFixed(4);
+    var bf = Math.sin(Math.PI * P(t, A.boxw - .05, A.boxw + .5)); $('tbox').setAttribute('stroke-width', (2 + 2.5 * bf).toFixed(2)); $('tbox').setAttribute('stroke-dasharray', bf > .5 ? 'none' : '7 6');
+    $('rul').style.transform = 'scaleX(' + (E.out3(P(t, A.left - .05, A.left + .3)) * (1 - E.inOut3(P(t, A.fix, A.fix + .2)))).toFixed(4) + ')';
+    var lk = E.back(P(t, A.sixth - .05, A.sixth + .3), 1.6) * (1 - E.inOut3(P(t, A.zo, A.zo + .3)));
+    $('arl').setAttribute('opacity', lk > .01 ? 1 : 0); $('arl').setAttribute('transform', 'translate(' + (CX - TW / 2 - 20) + ' ' + CY + ') scale(' + Math.max(0, lk).toFixed(3) + ') translate(' + (-(CX - TW / 2 - 20)) + ' ' + (-CY) + ')');
+    $('cring').style.strokeDashoffset = (1 - E.out3(P(t, A.weight - .05, A.weight + .35)) * (1 - E.inOut3(P(t, A.zo, A.zo + .3)))).toFixed(4);
+    var qk = E.back(P(t, A.left - .05, A.left + .3), 1.6) * (1 - E.inOut3(P(t, A.fix, A.fix + .25)));   // "left": 3/4 lands in the red part
+    $('q34').setAttribute('opacity', qk > .01 ? 1 : 0); $('q34').setAttribute('transform', 'translate(' + (CX - TW / 2 + 22) + ' ' + CY + ') scale(' + Math.max(0, qk).toFixed(3) + ') translate(' + (-(CX - TW / 2 + 22)) + ' ' + (-CY) + ')');
+    var dk = E.inOut3(P(t, A.centred2 - .1, A.centred2 + .3)) * (1 - E.inOut3(P(t, A.back - .3, A.back))), dw = 1.5 * Math.sin(Math.PI * P(t, A.centred2, A.centred2 + .5));   // "centred" (the second): the button's ring turns cobalt, with one pulse
+    $('dring').setAttribute('stroke', KM.mix ? 'rgb(' + [mix(251, 35, dk), mix(248, 72, dk), mix(242, 224, dk)].map(Math.round).join(',') + ')' : BLUE); $('dring').setAttribute('stroke-width', (3 + 1.5 * dk + dw).toFixed(2));
     var sh = ((t * .07) % 1 + 1) % 1; $('sheen').style.backgroundPosition = (120 - 140 * sh).toFixed(1) + '% 0';   // a slow reflection across the glass (never still)
     $('warm').style.opacity = (E.out3(P(t, A.fix, A.fix + .6)) * (1 - P(t, A.back - .3, A.back + .2))).toFixed(3);
     readout(t); hook(t); caps(t);
@@ -162,7 +184,7 @@
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
   $('vid').innerHTML = video(); $('btn').innerHTML = button(); $('beam').innerHTML = beam(); $('folio').textContent = 'TURNS OUT · Nº 19';
-  Promise.all(["italic 104px 'Instrument Serif'", "60px 'Instrument Serif'", "600 31px 'Inter Tight'", "500 33px 'JetBrains Mono'"].map(function(f){ return document.fonts.load(f); }))
+  Promise.all(["italic 124px 'Instrument Serif'", "52px 'Instrument Serif'", "600 31px 'Inter Tight'", "500 29px 'JetBrains Mono'"].map(function(f){ return document.fonts.load(f); }))
     .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 /*script:end*/
