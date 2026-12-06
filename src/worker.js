@@ -1197,6 +1197,42 @@ async function showreelList(env) {
     x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); }));
   return jres({ showreels: list });
 }
+// ---- Stills to check (owner, 6 Dec 2026): stills sheets the builders commit at review/<channel>/<name>.stills.jpg whose reel has no MP4 yet and no CRITIC: READY.
+// GET /api/stills (signed in): { stills: [{ name, ch, topic, at, img }] } newest first; GET /api/stills/img/<ch>/<name>: the sheet. Reads the public repo the way the journey does
+// (GH_READ_TOKEN when set, never returned), cached 2 minutes; no new secret or service.
+const STILLS_REPO = 'imshekharsingh/aquariit-templates', STILLS_DAYS = 10;
+async function stillsApi(request, env, p) {
+  const m = /^\/api\/stills\/img\/(web|tech|c3)\/(showreel-[a-z0-9-]{1,70})$/.exec(p);
+  if (m) {
+    const r = await fetch(`https://raw.githubusercontent.com/${STILLS_REPO}/main/review/${m[1]}/${m[2]}.stills.jpg`, { cf: { cacheTtl: 300, cacheEverything: true } });
+    return r.ok ? new Response(r.body, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=300' } }) : new Response('Not found', { status: 404, headers: noStore });
+  }
+  if (p !== '/api/stills' || request.method !== 'GET') return jres({ error: 'not-found' }, 404);
+  const cache = typeof caches !== 'undefined' ? caches.default : null, ck = new Request('https://stills.cache/list');
+  if (cache) { try { const hit = await cache.match(ck); if (hit) return jres(await hit.json()); } catch { /* build it */ } }
+  const h = { 'User-Agent': 'studio-app', Accept: 'application/vnd.github+json', ...(env.GH_READ_TOKEN ? { Authorization: 'Bearer ' + env.GH_READ_TOKEN } : {}) };
+  const api = async (path) => { const r = await fetch('https://api.github.com/repos/' + STILLS_REPO + path, { headers: h }); if (!r.ok) throw new Error('github ' + r.status); return r.json(); };
+  let caps = {}; try { caps = await captionsOf(env); } catch { /* topics fall back to the name */ }
+  const out = [];
+  try {
+    const lists = await Promise.all(['web', 'tech', 'c3'].map((ch) => api('/contents/review/' + ch).then((l) => (Array.isArray(l) ? l : []).filter((f) => /^showreel-[a-z0-9-]+\.stills\.jpg$/.test(f.name)).map((f) => ({ ch, name: f.name.slice(0, -11) })), () => [])));
+    await Promise.all(lists.flat().map(async (x) => {
+      try {
+        if (env.REELS && await env.REELS.head('v/' + x.name + '.mp4')) return;   // already rendered
+        const r = await fetch(`https://raw.githubusercontent.com/${STILLS_REPO}/main/review/${x.ch}/${x.name}.md`, { cf: { cacheTtl: 120, cacheEverything: true } });
+        if (r.ok && /CRITIC:\s*READY/i.test(await r.text())) return;
+        const c = await api('/commits?per_page=1&path=' + encodeURIComponent(`review/${x.ch}/${x.name}.stills.jpg`)), at = Array.isArray(c) && c[0] ? c[0].commit.committer.date : '';
+        if (!at || Date.now() - Date.parse(at) > STILLS_DAYS * 864e5) return;
+        const cap = caps[x.name] && caps[x.name].caption ? String(caps[x.name].caption).split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim() : '';
+        out.push({ name: x.name, ch: x.ch, topic: cap || x.name.replace(/^showreel-(?:c3-|tech-)?(?:\d+-)?/, '').replace(/-/g, ' '), at, img: `/api/stills/img/${x.ch}/${x.name}` });
+      } catch { /* skip this sheet */ }
+    }));
+  } catch { /* an empty list hides the section */ }
+  out.sort((a, b) => (a.at < b.at ? 1 : -1));
+  const body = { stills: out };
+  if (cache) { try { await cache.put(ck, new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=120' } })); } catch { /* no cache */ } }
+  return jres(body);
+}
 async function reelFile(request, env, name) {
   if (!env.REELS) return null;
   const key = reelKey(name), head = request.method === 'HEAD', range = request.headers.get('Range');
@@ -1357,7 +1393,7 @@ export default {
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {

@@ -26,5 +26,6 @@ ok('ask about a preview: its title and its test video', r3 && r3.title === 'Tech
 ok('a plain ask has no reel row', askAbout({ question: 'x' }, shows, {}, []) === null);
 const today = cut('<section class="pg" id="s-today"', '<section class="pg" id="s-reel"');
 ok('Needs you sits at the top of Today, above the studio board', today.indexOf('id="needs"') > 0 && today.indexOf('id="needs"') < today.indexOf('id="board"'));
+ok('Stills to check sits at the top of Today, above Needs you, hidden until it has items', today.indexOf('id="stills"') > 0 && today.indexOf('id="stills"') < today.indexOf('id="needs"') && /id="stills" hidden/.test(today));
 ok('the Today tab has its badge', /data-sec="today"[\s\S]{0,400}id="today-n"/.test(html));
 console.log(bad ? `APP TODAY TEST: ${bad} FAILED` : 'APP TODAY TEST: all passed'); process.exit(bad ? 1 : 0);

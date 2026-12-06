@@ -202,6 +202,7 @@
   .ref .msg{color:var(--mute);font-size:.78rem;margin-top:6px;min-height:1em}
   /* Previews (owner, 21 Nov 2026: "put these 5 in app somewhere"): short concept videos to review, from templates/showreels/previews.json */
   [hidden]{display:none!important}   /* owner, 28 Nov 2026: display rules were overriding hidden (Fix on a ready card, a stray Inbox line) */
+  .stc{margin:0 0 12px}.stt{font:650 .88rem system-ui,sans-serif;margin:0 0 6px}.stc img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
   .chk{margin:0 0 12px;font:650 .95rem system-ui,sans-serif;color:var(--mute)}
   .chk.on{color:var(--act)}
   button.chk{display:block;background:none;border:0;padding:0;text-align:left;cursor:pointer}
@@ -636,6 +637,7 @@
     <h1 id="t-title">Today</h1>
     <p class="lede" id="t-sub">Loading…</p>
     <button type="button" class="chk on" id="t-chk" hidden></button>
+    <section class="tsec" id="stills" hidden><h2 class="lbl">Stills to check <span id="stills-n"></span></h2><div id="stills-list"></div></section>
     <section class="tsec needs" id="needs" hidden><h2 class="lbl" id="needs-h">Needs you</h2><div id="needs-list"></div></section>
     <section class="board" id="board" aria-label="Studio board">
       <div class="bhead"><div class="ring" id="b-ring" role="img" aria-label="0 of 3 reels ready"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rf" id="b-arc" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="0 100"/></svg><b id="b-n">0</b></div>
@@ -1510,7 +1512,15 @@
       if (fail) { if (c.fail !== fail) { c.fail = fail; c.sent = null; } c.fixb.disabled = c.sent === c.fail; c.fixb.textContent = c.sent === c.fail ? 'Sent to the studio' : 'Fix'; } else c.fail = null; }); }
   function pLoad(){ return fetch('/api/projects', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(j){ PROWS = (j && j.projects) || []; pRender(); }, function(){}); }
-  function sLoad(){ clearTimeout(sTimer); pLoad();
+  // ---- Stills to check: sheets waiting for the owner's yes/no (no MP4, no CRITIC: READY yet); hidden when none
+  function stLoad(){ return fetch('/api/stills', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      var L = (j && j.stills) || [], box = document.getElementById('stills-list'); box.textContent = '';
+      document.getElementById('stills').hidden = !L.length; document.getElementById('stills-n').textContent = L.length ? '(' + L.length + ')' : '';
+      L.forEach(function(x){ var c = el('div', 'stc'), a = document.createElement('a'), im = document.createElement('img');
+        c.appendChild(el('div', 'stt', (CH[x.ch] ? CH[x.ch].name : x.ch) + ' · ' + x.topic));
+        a.href = x.img; a.target = '_blank'; a.rel = 'noopener'; im.src = x.img; im.alt = 'Stills sheet: ' + x.topic; im.loading = 'lazy'; a.appendChild(im); c.appendChild(a); box.appendChild(c); });
+    }, function(){}); }
+  function sLoad(){ clearTimeout(sTimer); pLoad(); stLoad();
     return fetch('/api/stage', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(j){ SROWS = j.rows || []; }, function(){}).then(function(){ bRender();
         if (sec === 'today' && !document.hidden) { var live = SROWS.some(function(x){ return !BFIN[x.stage]; }); sTimer = setTimeout(sLoad, live ? 20000 : 120000); } }); }
