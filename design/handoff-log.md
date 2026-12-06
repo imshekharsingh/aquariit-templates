@@ -2377,3 +2377,7 @@ Format (at most 6 lines):
 
 ## 2026-12-06 reviewer, showreel-tech-mini-ports
 Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-1.5 s), blank slab at the loop seam 16.2-16.7 s, short one at 13.3-13.5 s; facts and safety pass. EXACT FIX in review/tech/showreel-tech-mini-ports.md. Captions entry unchanged (hidden).
+
+## 2026-12-06 · claude/web-tel-draft · Builder: showreel-63-tel review items before the draft
+- Done: client go via the owner chat (6 Dec ~18:20 IST): review items 1-18, PREMIUM line, STILLS CHECK: APPROVED line (review file + direction card), voice AUTO line. preflight-all now fails only the dark-look Output QA checks of a light reel (LOOK, BLACKBG, BULK, DEMO) and EDGES from the push-in; waiver asked of the owner chat (as 61-selectall's).
+- Left: the waiver line, then ONE Draft, ONE render, Output QA, "render done". No draft dispatched yet.
