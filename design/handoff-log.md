@@ -2474,3 +2474,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-06 · claude/web-tel-fix2-n14 · Builder: showreel-63-tel last draft for N14
 - Done: Draft 4 PASS c10af63f but N14 +6.8 dB (the call tap); the call tap now a soft touch, bed .56; PREFLIGHT-ALL PASS aa0ba818.
 - Left: the last Draft; N14 <= 6.5 and PASS -> render 2, Output QA, "render done"; else stop and report.
+
+## 2026-12-06 · claude/c3-road-words-render2 · Builder: showreel-c3-road-words draft 2 PASS, render 2
+- Done: draft 2 run 47663556453: DRAFT PASS 14641b02 (ENDING 1.4 s, PACE 2.59 w/s; WARN FLICKER at the chips, N4, N5); draft.md committed; render 2 dispatched with parts=3.
+- Left: Output QA, "render done" to the owner chat, reviewer.
