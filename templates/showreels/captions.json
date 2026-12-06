@@ -4601,7 +4601,7 @@
   "channel": "tech",
   "postOn": "2026-12-08",
   "postAt": "14:00",
-  "format": "quickmyth",
+  "format": "xray",
   "device": "audio",
   "aiLabel": false,
   "concept": "Weak noise cancelling is often the ear tip's seal: a monumental 'LEAK' behind one lit earbud in a machined collar, an amber gap round its medium tip with noise streaks running in (frame 0); the leader and tag 'TIP M · LEAK' by 3 s; a drawn settings panel slides over the word for the seal test (Settings > Bluetooth > AirPods, LEFT 'Adjust or try a different ear tip', RIGHT 'Good Seal'); the tip grows to L, the gap closes, the light turns blue and the word becomes 'SEAL'; back to frame 0. Pattern: app ref 36 (monumental type + one lit product), never its look. About 17.4 s, 0 cuts. Source: Apple Support, Choose your AirPods Pro ear tips, read 6 Dec 2026.",
@@ -4649,7 +4649,7 @@
   "refs": [
    "R-ref 6 Dec 2026 (b): ref 36 (monumental type + one lit product)"
   ],
-  "hidden": true
+  "hidden": false
  },
  "showreel-62-clamp": {
   "channel": "web",
