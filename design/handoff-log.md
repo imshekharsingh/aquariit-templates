@@ -2289,3 +2289,8 @@ Format (at most 6 lines):
 ## 2026-12-06 · claude/today-board-prefer-live-reel · Today card skips held reels
 - Done: bState() in templates/index.html now picks the channel's reel through bPick(): posted, then ready, then any not held; a held reel shows only when it is the only one. Fixes the Turns Out card pointing at the held showreel-c3-stretched-photo instead of showreel-c3-push-door. captions.json untouched. Test added to scripts/qa/app-board-test.mjs (runs in npm run check).
 - Left: nothing.
+
+## 2026-12-06 · claude/refs-report-2026-12-06b · Refs + market for the 7 Dec reels (study only, cap $8)
+- Done: asks refs (run 47633251742): 7 new refs (31, 32, 34-38; no 33), none in references.md. Fit by theme: web 31/34/36/37/38, tech 32, Turns Out 35. Every channel had a new ref, so no market study ran. Pattern refs: web 37, tech 32, Turns Out 35, each set side by side with our 6 Dec reel (reel-fetch MP4s, 180 px sheets vs the 240 px ref sheets) and 3 beats. Report design/refs-report-2026-12-06b.md; one R-ref line in design/references.md.
+- Left: refs-done for 31-38 in the app (owner chat); refs-study (lab) on 32, 35, 37 if the builders want measured numbers; ref times are ±4 s from the 8-frame sheet.
+- Lesson: the refs sheet takes one frame every clip/8 s, so a frame's time is about k x length/8; ask for {"full":[ids]} when exact times matter.
