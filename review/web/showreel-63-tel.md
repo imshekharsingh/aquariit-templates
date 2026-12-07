@@ -177,3 +177,5 @@ EXACT FIX (apply, one render, then the reviewer):
 2. Optional: pull the first hero reaction from about 4.8 s to 4.4 s on "Make it a link".
 3. Keep N14 PASS, true peak -1 dBTP or lower, and everything else as in v4 (no picture change needed).
 Note: v2's READY predates the bottom-edge rule (its bottom 19 % is plain white), so v2 no longer clears the standard either. If render 5 is not clear by 21:00 IST the reel is held and reported.
+
+OWNER OVERRIDE: post render 4 (7 Dec 2026). Client chose option 1 in the owner chat: reviewer v4 failed only W3 pans on the 2.2 s / 7.7 s headline swaps and the 8.2 s sheet rise; these are vertical moves, and premium-standard Sound asks for a panned swoosh on sideways moves only (the sideways loop pull measures +7.6 / -6.4 dB). The 6 dB-on-every-swish bar was the owner chat's own brief, not the standard. Everything else in v4 passes, including the new bottom-edge rule.
