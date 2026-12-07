@@ -1,7 +1,7 @@
 // Reel status and versions test (owner, 4 Dec 2026: "which version am I looking at" and "say the precise next action"): src/journey.js reelState,
 // plainFails, verLabel, and scripts/showreel/versions.mjs (the manifest the Showreel workflow keeps in R2).
 // Run: node scripts/qa/reel-state-test.mjs
-import { reelState, plainFails, verLabel } from '../../src/journey.js';
+import { reelState, plainFails, verLabel, criticStale } from '../../src/journey.js';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -55,4 +55,10 @@ writeFileSync(fails, 'PACE: 3.9 words/s\nOWNERCHECK N14 FAIL: median hit offset 
 run('done', f, '2', 'failed', fails, join(dir, 'missing.txt'));
 const m = JSON.parse(readFileSync(f, 'utf8'));
 ok('checks result kept on v2 only, in plain words', m.versions[0].checks === 'pending' && m.versions[1].checks === 'failed' && m.versions[1].fails[1] === 'Sound out of step with the picture: median hit offset -68 ms');
+const V2 = { v: 2, at: '2026-12-07T06:00:00Z' };
+ok('a READY naming v1 does not count for a new v2 (7 Dec: Post now on an unreviewed re-render)', criticStale({ ready: true, v: 1 }, V2, null) === true);
+ok('a READY naming v2 counts for v2', criticStale({ ready: true, v: 2 }, V2, null) === false);
+ok('a verdict naming no version, written before the v2 render, is stale', criticStale({ ready: true, v: null }, V2, '2026-12-06T10:00:00Z') === true);
+ok('a verdict naming no version, written after it, counts', criticStale({ ready: true, v: null }, V2, '2026-12-07T07:00:00Z') === false);
+ok('no manifest or no verdict: nothing is stale', criticStale({ ready: true, v: 1 }, null, null) === false && criticStale(null, V2, null) === false);
 console.log(bad ? `REEL STATE TEST: ${bad} FAILED` : 'REEL STATE TEST: all passed'); process.exit(bad ? 1 : 0);

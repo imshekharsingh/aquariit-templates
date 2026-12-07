@@ -204,6 +204,12 @@ export function qaStage(render, qaRun, rv, rStage) {
 // ONE status per reel in plain words, with the next action (owner, 4 Dec 2026). null = before the first video (the app shows Planned / Building /
 // Making the video from the stages). ver = the newest version from the R2 manifest (or null for reels made before it); criticAt = the review file's
 // last change; due = the post slot (ms); now (ms). Held: not clear by 21:00 IST on its post day.
+// true when the review file's verdict is about an older render than the newest one (7 Dec 2026)
+export function criticStale(critic, ver, reviewAt) {
+  if (!critic || !ver) return false;
+  if (critic.v != null) return critic.v !== ver.v;
+  return !!(reviewAt && Date.parse(reviewAt) < Date.parse(ver.at));
+}
 export function reelState({ st, ver, critic, criticAt, posted, hidden, slot, day, today, due, now }) {
   const n = ver ? ver.v : null, nextV = n ? 'v' + (n + 1) : 'a new version', thisV = n ? 'v' + n : 'the video';
   if (posted) return { k: 'posted', t: 'Posted', next: 'Nothing to do.' };
@@ -254,7 +260,11 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
     st.built = b && b.at ? { s: 'done', t: b.pr ? 'PR #' + b.pr + ' merged' : 'Merged', at: b.at } : rv.exists || r2[name] || run ? { s: 'done', t: 'On main' } : { s: 'wait', t: 'Not built yet' };
     st.render = renderStage(run, r2[name], rv);
     st.checks = qaStage(run, qaRun, rv, st.render);
-    st.critic = rv.critic ? (rv.critic.ready ? { s: 'done', t: 'READY' } : { s: 'fail', t: 'Not ready', why: rv.critic.why || 'See the review file.', more: rv.critic.more || '' })
+    // 7 Dec 2026: a verdict naming an older version (or older than the newest render, when it names none) does not count for a new render, so a re-render
+    // is never "Ready to post" on the last version's READY; it waits for its own reviewer (the old READY showed Post now on an unreviewed v2)
+    const vl0 = vers[i], ver0 = vl0 ? vl0[0] : null, rvAt = g.reviewAt && g.reviewAt[name];
+    const staleCritic = criticStale(rv.critic, ver0, rvAt);
+    st.critic = staleCritic ? { s: 'wait', t: 'Waiting for the critic on v' + ver0.v } : rv.critic ? (rv.critic.ready ? { s: 'done', t: 'READY' } : { s: 'fail', t: 'Not ready', why: rv.critic.why || 'See the review file.', more: rv.critic.more || '' })
       : { s: 'wait', t: st.checks.s === 'done' ? 'Waiting for the critic' : 'After the checks' };
     const postedAt = uploaded[name] || (media[name] && media[name].posted_at) || null;
     const override = !!rv.override && st.render.s === 'done', ok = override || (st.render.s === 'done' && st.checks.s === 'done' && st.critic.s === 'done');
@@ -264,7 +274,7 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
       : now > due + 6 * 3600e3 ? { s: 'fail', t: 'Not marked posted', why: 'The ' + slot + ' slot passed. If it went out, tap Mark posted in Reels (the nightly collect also finds it).' }
       : ok && now > due ? { s: 'now', t: 'Due now' } : { s: 'wait', t: 'Not yet' };
     const vl = vers[i], ver = vl ? vl[0] : null;
-    const state = reelState({ st, ver, critic: rv.critic, criticAt: g.reviewAt && g.reviewAt[name], posted: !!postedAt, hidden: !!m.hidden, slot, day: m.postOn, today, due, now });
+    const state = reelState({ st, ver, critic: staleCritic ? null : rv.critic, criticAt: g.reviewAt && g.reviewAt[name], posted: !!postedAt, hidden: !!m.hidden, slot, day: m.postOn, today, due, now });
     for (const k of Object.keys(st)) if (st[k].at) st[k].at = when(st[k].at);
     const cap = hook(m.caption || capR2[name]), con = / · /.test(m.concept || '') ? String(m.concept).split(' · ').pop().split(':')[0].trim() : '';
     const title = (cap || con || short.replace(/-/g, ' ')).slice(0, 90);
