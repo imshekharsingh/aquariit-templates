@@ -89,7 +89,6 @@ ENHANCE: close the gap at the seam: start "Same?" at 16.3 s so the loop has a ti
 
 Reviewer note: captions "format" changed showdown -> quickmyth (the reel busts the "five ports are the same" myth in 17 s; showdown is 35-45 s and clashed with the 6 Dec showreel-tech-clipboard under the rotation rule); no other captions field changed except "hidden": false.
 CRITIC: READY (v2)
-PREFLIGHT-ALL: PASS 6d1b68e2 (showreel-tech-mini-ports, 23 s)
 
 ## Builder, render 3 (7 Dec): changes and stills (client feedback on v2, render 3 approved by the client)
 Changes (scene only; topic, voice, facts, beats and length 17.1 s kept; captions.json untouched):
@@ -101,3 +100,4 @@ Changes (scene only; topic, voice, facts, beats and length 17.1 s kept; captions
 6. Owner chat rule (7 Dec): cards and grid start at y 334 (48 px+ of air under the title); the device stays the largest area.
 Local checks: PREFLIGHT-ALL PASS 6d1b68e2; local draft (fake voice) DRAFT: PARTIAL 6d1b68e2, every motion check PASS (FLICKER none, POP, EDGES, DEAD, VARIETY); WARN N4 50 % and LICENCE as v1/v2.
 Stills: review/tech/showreel-tech-mini-ports.stills.jpg (10 frames at 270 px, checked at phone size). Waiting for the owner chat's VISUAL GRADE before the render.
+PREFLIGHT-ALL: PASS 11889623 (showreel-tech-mini-ports, 21 s)
