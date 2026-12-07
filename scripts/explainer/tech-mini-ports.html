@@ -26,9 +26,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e2ddd4}
 /* frame 0: five look-alike port cards edge to edge (ref 32's cards, our object) */
-#row{left:24px;top:318px;width:456px;height:350px;border-radius:16px;overflow:hidden}
+#row{left:24px;top:334px;width:456px;height:334px;border-radius:16px;overflow:hidden}
 #rowbg{left:0;top:0;width:100%;height:100%;border-radius:inherit;background:linear-gradient(#e3e5e7,#c4c7cb 50%,#a7abb0);opacity:0}
-.card{position:absolute;top:0;height:350px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 3px),linear-gradient(#eceef0,#cfd2d6 38%,#aeb2b7 78%,#9a9ea3);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(0,0,0,.22),inset 2px 0 0 rgba(255,255,255,.55),inset -2px 0 0 rgba(0,0,0,.16),inset 0 0 0 4px rgba(255,255,255,.08)}
+.card{position:absolute;top:0;height:334px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 3px),linear-gradient(#eceef0,#cfd2d6 38%,#aeb2b7 78%,#9a9ea3);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(0,0,0,.22),inset 2px 0 0 rgba(255,255,255,.55),inset -2px 0 0 rgba(0,0,0,.16),inset 0 0 0 4px rgba(255,255,255,.08)}
 .card .sp{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.38) 42%,rgba(255,255,255,0) 54%)}
 .card .gl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;opacity:0}
 .card.f .gl{background:radial-gradient(ellipse 90% 60% at 50% 22%,rgba(200,228,255,.45),rgba(200,228,255,0) 70%)}
@@ -41,7 +41,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 .card .rl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;background:radial-gradient(ellipse 85% 45% at 50% 31%,rgba(255,255,255,.75),rgba(255,255,255,0) 72%);opacity:0}
 .card.f .port i{box-shadow:0 0 10px 2px rgba(200,228,255,.8)}
 .card.b .port i{box-shadow:0 0 12px 3px rgba(255,180,80,.95)}
-#plates{left:0;top:0;width:456px;height:350px}
+#plates{left:0;top:0;width:456px;height:334px}
 .plate{position:absolute;top:240px;height:122px;border-radius:0 0 14px 14px;background:linear-gradient(#1f262d,#14181c);box-shadow:inset 0 2px 0 rgba(200,228,255,.55),inset 0 14px 18px -14px rgba(200,228,255,.4);text-align:center}
 .plate.hot{background:linear-gradient(#33261a,#1b1510);box-shadow:inset 0 2px 0 rgba(255,190,95,.9),inset 0 16px 22px -14px rgba(255,180,80,.55)}
 .plate small{display:block;margin-top:12px;font:500 18px/20px var(--m);letter-spacing:.06em;color:#9da0a4}
@@ -68,7 +68,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
    from its angle to a fixed key light, a moving specular spot on the top, a mirrored box under it as the floor reflection, a contact shadow */
 #mini{left:0;top:0;width:540px;height:960px}
 #m3,#m3s{left:0;top:0;width:540px;height:960px;perspective:900px;perspective-origin:270px 330px}
-#msc,#msc2{left:270px;top:500px;width:0;height:0;transform-style:preserve-3d}
+#msc,#msc2{left:270px;top:514px;width:0;height:0;transform-style:preserve-3d}
 #mmir{left:0;top:0;width:0;height:0;transform-style:preserve-3d}
 .mf{position:absolute;background:linear-gradient(#c9ccd0,#a9adb2 45%,#8c9095);box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
 .mf.k{background:linear-gradient(#cdd0d4,#aeb2b7 50%,#93979c);box-shadow:none}
@@ -89,11 +89,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 #floor{left:-60px;top:545px;width:660px;height:190px;opacity:.85;background-image:linear-gradient(90deg,rgba(255,236,205,.07) 1px,transparent 1px),linear-gradient(rgba(255,236,205,.05) 1px,transparent 1px);background-size:60px 60px,60px 30px;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);transform-origin:50% 0;transform:perspective(500px) rotateX(58deg)}
 #bok{left:0;top:0;width:540px;height:960px}
 #bok i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,232,200,.55),rgba(255,232,200,0) 70%)}
-#chip{left:0;top:0;height:64px;padding:6px 16px 0 14px;border-radius:14px;background:rgba(20,22,24,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.45);white-space:nowrap;font:800 36px/50px var(--f);letter-spacing:-.03em;color:#e6f0fa}
+#chip{left:0;top:0;height:58px;padding:4px 16px 0 14px;border-radius:14px;background:rgba(20,22,24,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.45);white-space:nowrap;font:800 36px/50px var(--f);letter-spacing:-.03em;color:#e6f0fa}
 #chip small{font:500 18px/20px var(--m);letter-spacing:.04em;color:#9da0a4;margin-left:6px}
 #chip em{font:600 18px/20px var(--m);font-style:normal;color:var(--amb);margin-left:10px}
 /* the compare grid the top face unfolds into */
-#grid{left:24px;top:318px;width:456px;height:330px;border-radius:18px;background:linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,.8);overflow:hidden}
+#grid{left:24px;top:334px;width:456px;height:330px;border-radius:18px;background:linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,.8);overflow:hidden}
 #gin{left:0;top:0;width:456px;height:330px}
 #hot{left:284px;top:10px;width:162px;height:310px;border-radius:13px;background:radial-gradient(ellipse 80% 45% at 50% 30%,rgba(245,180,80,.30),rgba(245,180,80,0) 100%),linear-gradient(#2a2117,#141210);box-shadow:inset 0 2px 0 rgba(255,190,95,.85),inset 0 0 30px rgba(245,180,80,.22),0 0 34px rgba(245,180,80,.35)}
 .gh{position:absolute;top:22px;font:500 18px/20px var(--m);letter-spacing:.08em;color:#55595f;text-align:center;width:150px}
@@ -706,7 +706,7 @@ var KM = (function(){
   var AT = [1.5, null, 5.05, 9.05, 13.35];   // sentence starts (the config's voice.at)
   var AMB = '#f5b450', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {};
-  var ROW = { x: 24, y: 318, w: 456, h: 350 }, GRID = { x: 24, y: 318, w: 456, h: 330, r: 18 };
+  var ROW = { x: 24, y: 334, w: 456, h: 334 }, GRID = { x: 24, y: 334, w: 456, h: 330, r: 18 };
   var NAMES = [
     ['Same?', 'Five USB-C ports. One Mac.'],
     ['Front.', 'USB 3 · up to <b>10 Gb/s</b>'],
@@ -830,7 +830,7 @@ var KM = (function(){
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + wrap(d.x + offF + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     [].forEach.call($('bok').children, function(el, j){ var b = BOK[j]; el.style.transform = 'translate(' + wrap(b.x + offF).toFixed(2) + 'px,' + (b.y + 10 * Math.sin(TAU * u + b.ph)).toFixed(2) + 'px)'; el.style.opacity = (b.a * (.6 + .4 * Math.sin(TAU * u * 2 + b.ph))).toFixed(3); });
     // ---- the five cards (beat 1): rims light one by one from 0.12 s, pulse on "five", the speeds rise on "identical"; they slide out left and come back from the right ----
-    var rowX = ((S < 1.5 ? 0 : 3) - S) * SH, rowOn = Math.abs(rowX) < SH - 4;
+    var lk3 = P(t, A.loop, A.loop + .6), rowX = S < 1.5 ? -S * SH : Math.max((2 - S) * SH + 460, SH * Math.pow(1 - lk3, 3)), rowOn = Math.abs(rowX) < SH - 4;
     $('row').style.visibility = $('rrefl').style.visibility = rowOn ? 'visible' : 'hidden';
     $('row').style.transform = $('rrefl').style.transform = 'translateX(' + rowX.toFixed(2) + 'px)'; $('rrefl').style.opacity = 1;
     var gap = 3, cw = (ROW.w - 4 * gap) / 5, first = S < 1.5;
@@ -884,7 +884,7 @@ var KM = (function(){
       if (LAST.chn !== txt) { $('chn').textContent = txt; LAST.chn = txt; } if (LAST.chd !== dsp) { $('chd').textContent = dsp; LAST.chd = dsp; }
       $('chn').style.color = isB ? AMB : '#e6f0fa'; $('chd').style.opacity = cl(P(t, A.disp, A.disp + .2)).toFixed(3);
       var cwid = chipEl.offsetWidth || 180, cxp = cl(port.x - 40, 40, 476 - cwid) + (1 - S) * 180, pop = 1 + .06 * bump(t, isB ? A.forty + .3 : A.ten + .3, .3) + .05 * bump(t, A.disp, .3) * (isB ? 1 : 0);
-      chipEl.style.left = cxp.toFixed(2) + 'px'; chipEl.style.top = '322px'; chipEl.style.opacity = cho.toFixed(3); chipEl.style.transform = 'translateY(' + (10 * (1 - EASE(cho))).toFixed(2) + 'px) scale(' + pop.toFixed(4) + ')';
+      chipEl.style.left = cxp.toFixed(2) + 'px'; chipEl.style.top = '330px'; chipEl.style.opacity = cho.toFixed(3); chipEl.style.transform = 'translateY(' + (10 * (1 - EASE(cho))).toFixed(2) + 'px) scale(' + pop.toFixed(4) + ')';
       $('ld').setAttribute('d', 'M ' + (cxp + 26).toFixed(1) + ' 388 L ' + port.x.toFixed(1) + ' ' + (port.y - 8).toFixed(1)); $('ld').style.opacity = (.9 * cho).toFixed(3); } else $('ld').style.opacity = 0;
     // ---- the compare grid (beat 3): slides in from the right fully formed (no empty slab); SPEED and SCREEN lift on their words; the BACK plate rises on "back" ----
     var gx = (2 - S) * SH, gridOn = Math.abs(gx) < SH - 4;
