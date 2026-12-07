@@ -8,6 +8,7 @@ t(voiceProblems('Wet iPhone? Same phone, 40 percent more.').length >= 1, 'shorth
 t(voiceProblems('Why is your page so tiny? A phone lays the page out in a wide window, then shrinks it to fit. Follow for one fix a day.').length === 0, 'viewport voice passes');
 t(voiceProblems('Why do your tabs wiggle? The one you tap turns bold, and bold letters are wider.').length === 0, 'tabwiggle voice passes');
 t(voiceProblems('Big. Bold. Fast.').length === 3, 'three one-word lines flagged');
+t(voiceProblems("Why won't this number call? One tap, it calls.").length === 0 && voiceProblems('Blue sky over town.').length === 1, 'contractions (won\'t, can\'t) count as verbs; a verbless line is still flagged (7 Dec 2026)');
 t(bannedLooks('<div class="keybar">x</div><div class="selbox">').length === 2 && bannedLooks('<div class="hero">').length === 0, 'banned looks scan');
 const caps = {}; for (let i = 0; i < 5; i++) caps['w' + i] = { channel: 'web', postOn: `2026-12-0${3 + i}` };
 t(['WARN', 'WARN', 'WARN', 'FAIL', 'FAIL'].every((m, i) => modeFor(caps, 'w' + i) === m) && modeFor(caps, 'w4', 'c3') === 'WARN', 'first 3 web reels WARN, then FAIL; other channels WARN');
