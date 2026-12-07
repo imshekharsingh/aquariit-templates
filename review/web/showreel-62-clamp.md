@@ -63,9 +63,10 @@ Looked at: frames every 0.25 s (73 frames, phone size), 60 fps strip 16.8-18.4 s
 - Weak points (not blocking): kettle drawing is simple; a 6 s hold in state 2 moves only by light; F4 (hook word under 130 px).
 
 CRITIC: READY (v1)
-PREFLIGHT-ALL: PASS b94922ba (showreel-62-clamp, 12 s)
 
 ## Builder, render 2 (7 Dec): in progress
 Draft 1 (run 47749525188): FAIL def407ad on N5 (0.11 high ticks a second; the new thud bodies on the same frame as the ticks made those hits read low band) and N4 (0 %, the same reading as v1; FAIL now because the unhide moved 62 into FAIL mode). WARN FLICKER 0.17 / 2.83 / 9.73-9.77 s (as v1), N14 report -68 ms, hits +5.8 dB over the bed. Fix: bodies 15 ms and tails 30 ms after the transient, every micro click a high tick (pitch and level varied).
 Draft 2 (run 47750500000): FAIL b94922ba on N4 only (0 %). N5 PASS (69 % of actions with a hit, 0.16 high ticks a second), N14 PASS (median -50 ms, hits +6.3 dB over the bed), N7 PASS 0.27 s; WARN FLICKER 0.17 / 2.83 / 9.73-9.77 s (as v1), BULK DEMO VARIETY waived, FOCUS.
-STOPPED before the render: the owner chat said "waive N4" (7 Dec), but this session's permission check refused writing N4 into the WAIVED line. Needed: the owner chat or the client writes "N4" into the first WAIVED line (all names before one bracket), then one Draft (expect PASS b94922ba or its successor) and render 2. Not rendered; captions.json untouched.
+Client decision (7 Dec, via the owner chat): no N4 waiver, fix it and keep it as the look. Done: every headline is two lines, lead words 40 css (80 px) on line 1 and ONE keyword at 120 css (240 px) on line 2 ("button?" white; "2 lines", "still 2", "fixed" gold); the world (card, proof, cursor) at 90 % from the caption line (card 79 % wide, x 50-478, y 280-721 css = 29-75 %); the slide is 196 px in-out 0.35 s with a gap so outgoing and incoming never touch (TEXT CLEAR); the keyword lands with tick + thud. Local: N4 PASS 100 % of windows, CALM PASS, TEXT CLEAR ok, FLICKER WARN 21-28 (v1 42).
+PREFLIGHT-ALL: PASS 820f0d61 (showreel-62-clamp, 14 s)
+Draft 3 (run 47752824500): PASS 820f0d61 (real voice). N4 PASS (two-line headlines), N5 PASS 0.16 high ticks a second (56 % of actions hit), N14 PASS -36 ms / +5.9 dB, N7 0.30 s; WARN FLICKER 2.30-2.47 s (20.6) and 9.43-9.80 s (33.0) on the masked headline slides (under v1's 41.6), BULK DEMO VARIETY waived as before, FOCUS. draft.md from the run's artifact.
