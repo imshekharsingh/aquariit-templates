@@ -794,7 +794,7 @@ var KM = (function(){
     push(A.ch3, 470, 70); micro(A.ch3, 420, 19, .07); micro(A.ch3 + .05, 420, 15, .05); hero(A.ch3 + .6, { tk: 'click', tg: .15, bg: .15, bp: -2, x: 280 });
     micro(A.drives, 250, 18, .07); micro(A.disp2, 250, 20, .07);                                                                                // the SPEED and SCREEN rows lift on their words
     KM.cue({ t: A.hot + .06, k: 'hit', g: 0.21, p: .6 }); micro(A.hot, 360, 21, .09); KM.cue({ t: A.hot + .02, k: 'resolve', g: 0.28, x: 360, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .2, p: 5, x: 360 });
-    micro(A.loop - .3, 300, 19, .1); push(A.loop, 470, 70); [0, 1, 2].forEach(function(i){ micro(A.loop + .62 + .1 * i, 120 + 150 * i, 18 + 2 * i, .09); });   // the cards land: three bare high ticks (no voice here)
+    micro(A.loop - .15, 300, 19, .1); if (A.end + .15 < A.loop - .45) micro(A.end + .15, 240, 17, .1); micro(1.0, 270, 20, .1);   // bare high ticks in the voice gaps (the lab hears ticks only where the voice is quiet) push(A.loop, 470, 70); [0, 1, 2].forEach(function(i){ micro(A.loop + .62 + .1 * i, 120 + 150 * i, 18 + 2 * i, .09); });   // the cards land: three bare high ticks (no voice here)
     KM.declare(A.ch1, A.ch1 + .65, 'push'); KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
     KM.mark($('row'), 'tree', 'the rim ticks, the rise swish, ticks and pop; the push swoosh'); KM.mark($('mini'), 'tree', 'the push swoosh, the port ticks, the plug snaps, the turn whoosh and hit');
     KM.mark($('grid'), 'tree', 'the push swoosh and landing; the row ticks; the plate hit and chord'); KM.mark($('chip'), 'tree', 'micro ticks on the count, a blip on its last number');
@@ -897,7 +897,7 @@ var KM = (function(){
     var hk = IO(P(t, A.hot, A.hot + .4)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hk.toFixed(3);
     var bS = Math.pow(bump(t, A.drives, .55), 2), bD = Math.pow(bump(t, A.disp2, .55), 2);
     [].forEach.call($('gin').querySelectorAll('.gh,.gv,.gl'), function(el){ var L2 = parseFloat(el.style.left) || 0, tp = parseFloat(el.style.top), on = cl(hk * 1.3), b = tp < 120 && tp > 60 ? bS : tp > 140 && tp < 200 ? bD : 0;
-      el.style.transform = 'translateY(' + (-4 * b).toFixed(2) + 'px) scale(' + (1 + .07 * b).toFixed(4) + ')';   // always a transform: switching back to none re-rasters the text in one frame
+      el.style.transform = 'none'; el.style.textShadow = b > .005 ? '0 0 ' + (14 * b).toFixed(1) + 'px rgba(245,180,80,' + (.85 * b).toFixed(3) + ')' : 'none';   // the row glows on its word (a scaled text snaps to pixels every other frame)
       if (el.classList.contains('gl')) { el.style.color = KM.mixCol('#55595f', '#a8681a', b); return; }
       if (L2 > 280) { if (el.classList.contains('gh')) el.style.color = KM.mixCol('#55595f', '#b7babd', on); else if (el.classList.contains('h')) el.style.color = KM.mixCol('#8a5a10', AMB, on); else el.style.color = KM.mixCol('#2b2e32', '#f2f2f0', on); } });
     // ---- the chapter rail: drops in after the first push, the pill slides to each chapter (0.35 s), lifts out before the loop ----
