@@ -158,7 +158,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 </div>
 </div>
 <svg id="cab" class="a" viewBox="0 0 540 960"><defs><filter id="mb" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur id="mbs" stdDeviation="0 0"/></filter><filter id="mb2" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur id="mbs2" stdDeviation="0 0"/></filter></defs><path id="ld" d="M 0 0" fill="none" stroke="rgba(242,242,240,.55)" stroke-width="1.5" stroke-dasharray="3 4"/><path id="cp" d="M 0 0" fill="none" stroke="#2b2d30" stroke-width="9" stroke-linecap="round"/><path id="cph" d="M 0 0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-2)"/><g id="pl"></g><rect id="boot" x="-17" y="-8" width="34" height="16" rx="5" fill="#2e3034" stroke="rgba(255,255,255,.22)" stroke-width="1"/></svg>
-<div id="chip" class="a" data-key="chip"><span id="chn">10</span><small id="chu">Gb/s</small><em id="chd"></em></div>
+<div id="chip" class="a" data-key="chip"><span id="chw" style="position:relative;display:inline-block;min-width:68px"><span id="chn">10</span><span id="chp" style="position:absolute;left:0;top:0"></span></span><small id="chu">Gb/s</small><em id="chd"></em></div>
 <div id="rail" class="a"><div id="pill" class="a"></div><div class="ri" id="r0">01 FRONT</div><div class="ri" id="r1">02 BACK</div><div class="ri" id="r2">03 PLUG</div></div>
 <div id="nm" class="a" data-hook><div id="nh" class="a"><div class="nm" id="hA"></div><div class="nm" id="hB"></div></div><div id="np" class="a"><div class="nm" id="pA"></div><div class="nm" id="pB"></div></div></div>
 <div id="band" class="a" data-band></div>
@@ -769,12 +769,12 @@ var KM = (function(){
     var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
     function hero(t, o){ o = o || {}; var x = o.x || 270;
       KM.cue({ t: t, k: o.tk || 'tick', g: vg(o.tg || .11), p: vp(o.tp == null ? 15 : o.tp), x: x });                                          // transient (2-8 kHz)
-      KM.cue({ t: t + .015, k: 'thud', g: vg(o.bg || .14), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: x });                                       // body (80-400 Hz)
-      KM.cue({ t: t + .03, k: 'swish', d: o.td || .26, g: vg(o.ag || .07), p: .2, x: x, x2: o.x2 || x, r: .3 }); }                          // tail (air into the room)
+      KM.cue({ t: t + .06, k: 'thud', g: vg(.8 * (o.bg || .14)), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: x });                                       // body (80-400 Hz)
+      KM.cue({ t: t + .07, k: 'swish', d: o.td || .26, g: vg(o.ag || .07), p: .2, x: x, x2: o.x2 || x, r: .3 }); }                          // tail (air into the room)
     function micro(t, x, p, g){ KM.cue({ t: t, k: 'tick', g: vg(g || .045), p: vp(p), x: x }); }
     function push(t0, x0, x1){ KM.cue({ t: t0, k: 'move', d: .6, g: .26, dir: 1, x: x0, x2: x1, r: .22 }); KM.cue({ t: t0 + .3, k: 'swish', d: .42, g: vg(.19), p: .5, x: x0, x2: x1 }); }
-    KM.cue({ t: 0, k: 'hit', g: 0.25, p: -.3 });
-    [0, 1, 2, 3, 4].forEach(function(i){ micro(.12 + .12 * i, 68 + 91 * i, 14 + i, .07); });                                                     // the five rims light one by one from 0.12 s
+    KM.cue({ t: 0, k: 'swish', d: .4, g: .12, p: -.3 });   // the loop seam: air, so the rim ticks right after read as high ticks
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(.12 + .12 * i, 68 + 91 * i, 14 + 2 * i, .1); });                                                     // the five rims light one by one from 0.12 s
     [0, 1, 2, 3, 4].forEach(function(i){ micro(A.five + .06 * i, 68 + 91 * i, 17 + i, .04); });                                                  // "five": the rims pulse again
     KM.cue({ t: A.rev, k: 'swish', d: .4, g: .2, p: .4, x: 60, x2: 480 }); [0, 1, 2, 3, 4].forEach(function(i){ micro(A.rev + .3 + i * .03, 68 + 91 * i, i < 2 ? 12 + i : 17 + i, .08); }); hero(A.rev + .42, { tk: 'pop', tg: .2, tp: 5, bg: .12 });
     [2, 3, 4].forEach(function(i){ micro(A.not + .05 * (i - 2), 68 + 91 * i, 19 + i, .05); });                                                   // "not": the three back rims flash amber
@@ -782,19 +782,19 @@ var KM = (function(){
     micro(A.ch1 + .6, 120, 18, .07); micro(A.ch1 + .68, 140, 16, .06);                                                                            // the rail drops in, the title rolls
     micro(A.front, 190, 19, .07); micro(A.front + .09, 210, 21, .06);                                                                            // "front": the two front ports light
     hero(A.plugF, { tk: 'snap', tg: .2, tp: 6, bg: .16, bp: -2, x: 200, x2: 240 }); micro(A.plugF + .02, 200, 22, .05);                          // the cable plugs in: snap + thud + click
-    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.ten + .07 * i, 330, 15 + 2 * i, .04); }); KM.cue({ t: A.ten + .36, k: 'blip', g: .12, p: 3, x: 330 });   // "ten": the chip counts 2-4-6-8-10
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.ten + .12 * i, 330, 15 + 2 * i, .04); }); KM.cue({ t: A.ten + .6, k: 'blip', g: .12, p: 3, x: 330 });   // "ten": the chip counts 2-4-6-8-10
     KM.cue({ t: A.ch2 - .3, k: 'riser', d: .55, g: .15, p: -.2 });                                                                               // riser, then near silence (the bed dips 10 dB)
     micro(A.ch2, 300, 17, .07); micro(A.ch2 + .05, 300, 13, .05);                                                                                // the pill slides
     KM.cue({ t: A.ch2, k: 'move', d: 1, g: .3, dir: 1, x: 400, x2: 140, r: .25 }); KM.cue({ t: A.ch2 + .5, k: 'whoosh', d: .6, g: .2, p: .3, x: 380, x2: 160 });   // the turn, panned with it
-    hero(A.ch2 + 1, { tk: 'click', tg: .15, bg: .2, bp: -4, td: .32, ag: .09, x: 270 }); KM.cue({ t: A.ch2 + 1, k: 'hit', g: .17, p: .4 });          // the back lands
+    hero(A.ch2 + 1, { tk: 'click', tg: .15, bg: .2, bp: -4, td: .32, ag: .09, x: 270 }); KM.cue({ t: A.ch2 + 1.06, k: 'hit', g: .15, p: .4 });          // the back lands
     [0, 1, 2].forEach(function(i){ micro(A.three + .12 * i, 250 + 26 * i, 16 + 2 * i, .06); });                                                  // "three": the three Thunderbolt rims light
     hero(A.tb, { tk: 'snap', tg: .22, tp: 7, bg: .17, bp: -1, x: 300, x2: 330 }); micro(A.tb + .02, 300, 21, .05);                               // "Thunderbolt": the cable plugs into the back
-    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.forty + .07 * i, 330, 16 + 2 * i, .04); }); KM.cue({ t: A.forty + .36, k: 'blip', g: .12, p: 5, x: 330 });   // "forty": 8-16-24-32-40+
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.forty + .12 * i, 330, 16 + 2 * i, .04); }); KM.cue({ t: A.forty + .6, k: 'blip', g: .12, p: 5, x: 330 });   // "forty": 8-16-24-32-40+
     micro(A.disp, 380, 20, .07); KM.cue({ t: A.disp + .03, k: 'blip', g: .1, p: 7, x: 380 });                                                  // "displays"
     push(A.ch3, 470, 70); micro(A.ch3, 420, 19, .07); micro(A.ch3 + .05, 420, 15, .05); hero(A.ch3 + .6, { tk: 'click', tg: .15, bg: .15, bp: -2, x: 280 });
     micro(A.drives, 250, 18, .07); micro(A.disp2, 250, 20, .07);                                                                                // the SPEED and SCREEN rows lift on their words
-    KM.cue({ t: A.hot, k: 'hit', g: 0.24, p: .6 }); KM.cue({ t: A.hot + .02, k: 'resolve', g: 0.28, x: 360, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .2, p: 5, x: 360 });
-    micro(A.loop - .3, 300, 13, .06); push(A.loop, 470, 70); hero(A.loop + .6, { tk: 'tick', tg: .09, tp: 12, bg: .1, bp: -5, x: 270 });
+    KM.cue({ t: A.hot + .06, k: 'hit', g: 0.21, p: .6 }); micro(A.hot, 360, 21, .09); KM.cue({ t: A.hot + .02, k: 'resolve', g: 0.28, x: 360, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .2, p: 5, x: 360 });
+    micro(A.loop - .3, 300, 19, .1); push(A.loop, 470, 70); [0, 1, 2].forEach(function(i){ micro(A.loop + .62 + .1 * i, 120 + 150 * i, 18 + 2 * i, .09); });   // the cards land: three bare high ticks (no voice here)
     KM.declare(A.ch1, A.ch1 + .65, 'push'); KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
     KM.mark($('row'), 'tree', 'the rim ticks, the rise swish, ticks and pop; the push swoosh'); KM.mark($('mini'), 'tree', 'the push swoosh, the port ticks, the plug snaps, the turn whoosh and hit');
     KM.mark($('grid'), 'tree', 'the push swoosh and landing; the row ticks; the plate hit and chord'); KM.mark($('chip'), 'tree', 'micro ticks on the count, a blip on its last number');
@@ -803,7 +803,7 @@ var KM = (function(){
     KM.mark($('bok'), 'tree', 'front layer: rides the push swoosh'); KM.mark($('floor'), 'self', 'back layer: rides the push swoosh'); KM.mark($('cam'), 'self', 'the layers ride the push swooshes');
     ['Lb', 'Lh', 'Lf'].forEach(function(id){ KM.mark($(id), 'self', 'camera layer'); });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish({ bed: { dips: [[A.ch2 - .32, A.ch2 + .02, 10]], bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .46; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }
+    KM.publish({ bed: { dips: [[A.ch2 - .32, A.ch2 + .02, 10]], bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }
   }
   function box(el, b){ el.style.left = b.x.toFixed(2) + 'px'; el.style.top = b.y.toFixed(2) + 'px'; el.style.width = b.w.toFixed(2) + 'px'; el.style.height = b.h.toFixed(2) + 'px'; el.style.borderRadius = b.r.toFixed(2) + 'px'; }
   // the title slot: which state
@@ -865,7 +865,7 @@ var KM = (function(){
     var cpo = Math.max(lit * (1 - P(t, A.ch1, A.ch1 + .4)), cl(P(t, A.ch1 + .4, A.ch1 + .8)) * (1 - O) * (1 - cl(S - 1))), cwo = Math.max(lit * (1 - P(t, A.ch1, A.ch1 + .4)), O * (1 - cl((S - 1) * 2)));
     $('pc').style.opacity = cpo.toFixed(3); $('pw').style.opacity = cwo.toFixed(3); $('pc').style.transform = 'translateX(30px)'; $('pw').style.transform = 'translateX(-30px)';
     // ---- the cable: plugs into the first front port on "front" (snap), leaves before the turn, plugs into the first Thunderbolt port on "Thunderbolt" ----
-    var cdF = IO(P(t, A.plugF - .45, A.plugF)) * (1 - P(t, A.ch2 - .5, A.ch2 - .05)), cdB = IO(P(t, A.tb - .45, A.tb)) * (1 - IO(P(t, A.ch3, A.ch3 + .25)));
+    var cdF = SE(P(t, A.plugF - .8, A.plugF)) * (1 - P(t, A.ch2 - .5, A.ch2 - .05)), cdB = SE(P(t, Math.max(A.tb - .8, A.ch2 + .95), A.tb)) * (1 - IO(P(t, A.ch3, A.ch3 + .25)));
     var back = t >= A.ch2, cd = back ? cdB : cdF, tplug = back ? A.tb : A.plugF, port = null;
     if (miniOn && cd > 0) { var pp = screenOf($(back ? 'mkB' : 'mkF')); port = { x: pp.x, y: pp.y }; }
     $('cab').style.visibility = port ? 'visible' : 'hidden';
@@ -874,19 +874,20 @@ var KM = (function(){
       var seat = 9 * (1 - E.back(P(t, tplug - .06, tplug + .12), 2));   // the boot slides the last 9 px into the port and seats with a small overshoot
       $('boot').setAttribute('x', '-8'); $('boot').setAttribute('y', '-4'); $('boot').setAttribute('width', '16'); $('boot').setAttribute('height', '24');
       $('boot').setAttribute('transform', 'translate(' + port.x.toFixed(2) + ',' + (port.y + seat).toFixed(2) + ')'); $('boot').style.opacity = cl(P(cd, .45, 1)).toFixed(3);
-      var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1;
+      var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1 ? IO(P(t, tplug + .05, tplug + .45)) : 0;   // the pulses fade in after the plug seats
       [].forEach.call($('pl').children, function(cn, j){ var s = 1 - (((t - A.ch1) / trip + j / NP) % 1 + 1) % 1, pt = $('cp').getPointAtLength(L * s);
         cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '5' : '4.2');
-        cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; }); }
+        cn.style.opacity = (live * Math.sin(Math.PI * s) * .95).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; }); }
     // ---- the speed chip (front layer, 2x): counts to 10 on "ten", to 40+ on "forty", adds "+ displays" on "displays"; a dashed leader to the port ----
     var chF = cl(P(t, A.ten - .15, A.ten + .05)) * (1 - cl(P(t, A.ch2 - .3, A.ch2 - .1))), chB = cl(P(t, A.forty - .15, A.forty + .05)) * (1 - cl(P(t, A.ch3, A.ch3 + .2))), cho = Math.max(chF, chB);
     var chipEl = $('chip'); chipEl.style.visibility = cho > 0 && port ? 'visible' : 'hidden';
-    if (cho > 0 && port) { var isB = chB > 0, t0c = isB ? A.forty : A.ten, qk = P(t, t0c, t0c + .36) * 5, step = Math.min(5, 1 + Math.floor(qk + 1e-6)), n = step * (isB ? 8 : 2);
-      var txt = n + (isB && n === 40 ? '+' : ''), dsp = isB ? '+ displays' : '', rk = qk >= 5 ? 1 : cl(qk % 1 * 1.6);   // each step rolls up in about 0.03 s (no one-frame swap); the "+ displays" room is kept from the start
-      $('chn').style.display = 'inline-block'; $('chn').style.transform = 'translateY(' + (8 * (1 - E.out3(rk))).toFixed(2) + 'px)'; $('chn').style.opacity = (.45 + .55 * rk).toFixed(3);
+    if (cho > 0 && port) { var isB = chB > 0, t0c = isB ? A.forty : A.ten, qk = P(t, t0c, t0c + .6) * 5, step = Math.min(5, 1 + Math.floor(qk + 1e-6)), n = step * (isB ? 8 : 2);
+      var pn = (step - 1) * (isB ? 8 : 2), ptx = step > 1 ? String(pn) : '', txt = n + (isB && n === 40 ? '+' : ''), dsp = isB ? '+ displays' : '', rk = qk >= 5 ? 1 : cl(qk % 1 * 1.25);   // each step rolls up in about 0.03 s (no one-frame swap); the "+ displays" room is kept from the start
+      $('chn').style.display = 'inline-block'; $('chn').style.display = 'inline-block'; $('chn').style.transform = 'translateY(' + (5 * (1 - E.out3(rk))).toFixed(2) + 'px)'; $('chn').style.opacity = (step > 1 ? rk : 1).toFixed(3);
+      if (LAST.chp !== ptx) { $('chp').textContent = ptx; LAST.chp = ptx; } $('chp').style.opacity = (step > 1 ? 1 - rk : 0).toFixed(3); $('chp').style.color = isB ? AMB : '#e6f0fa';   // the old number fades out under the new one (no one-frame swap)
       if (LAST.chn !== txt) { $('chn').textContent = txt; LAST.chn = txt; } if (LAST.chd !== dsp) { $('chd').textContent = dsp; LAST.chd = dsp; }
       $('chn').style.color = isB ? AMB : '#e6f0fa'; $('chd').style.opacity = IO(P(t, A.disp, A.disp + .3)).toFixed(3);
-      var cwid = 292, cxp = cl(port.x - 40, 40, 476 - cwid) + (1 - S) * 180, pop = 1 + .06 * bump(t, isB ? A.forty + .3 : A.ten + .3, .3) + .05 * bump(t, A.disp, .3) * (isB ? 1 : 0);
+      var cwid = 292, cxp = cl(port.x - 40, 40, 476 - cwid) + (1 - S) * 180, pop = 1 + .06 * bump(t, isB ? A.forty + .55 : A.ten + .55, .35) + .05 * bump(t, A.disp, .3) * (isB ? 1 : 0);
       chipEl.style.left = cxp.toFixed(2) + 'px'; chipEl.style.top = '330px'; chipEl.style.opacity = cho.toFixed(3); chipEl.style.transform = 'translateY(' + (10 * (1 - EASE(cho))).toFixed(2) + 'px) scale(' + pop.toFixed(4) + ')';
       $('ld').setAttribute('d', 'M ' + (cxp + 26).toFixed(1) + ' 388 L ' + port.x.toFixed(1) + ' ' + (port.y - 8).toFixed(1)); $('ld').style.opacity = (.9 * cho).toFixed(3); } else $('ld').style.opacity = 0;
     // ---- the compare grid (beat 3): slides in from the right fully formed (no empty slab); SPEED and SCREEN lift on their words; the BACK plate rises on "back" ----
@@ -896,12 +897,12 @@ var KM = (function(){
     var hk = IO(P(t, A.hot, A.hot + .4)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hk.toFixed(3);
     var bS = Math.pow(bump(t, A.drives, .55), 2), bD = Math.pow(bump(t, A.disp2, .55), 2);
     [].forEach.call($('gin').querySelectorAll('.gh,.gv,.gl'), function(el){ var L2 = parseFloat(el.style.left) || 0, tp = parseFloat(el.style.top), on = cl(hk * 1.3), b = tp < 120 && tp > 60 ? bS : tp > 140 && tp < 200 ? bD : 0;
-      el.style.transform = b ? 'translateY(' + (-4 * b).toFixed(2) + 'px) scale(' + (1 + .07 * b).toFixed(4) + ')' : '';
+      el.style.transform = 'translateY(' + (-4 * b).toFixed(2) + 'px) scale(' + (1 + .07 * b).toFixed(4) + ')';   // always a transform: switching back to none re-rasters the text in one frame
       if (el.classList.contains('gl')) { el.style.color = KM.mixCol('#55595f', '#a8681a', b); return; }
       if (L2 > 280) { if (el.classList.contains('gh')) el.style.color = KM.mixCol('#55595f', '#b7babd', on); else if (el.classList.contains('h')) el.style.color = KM.mixCol('#8a5a10', AMB, on); else el.style.color = KM.mixCol('#2b2e32', '#f2f2f0', on); } });
     // ---- the chapter rail: drops in after the first push, the pill slides to each chapter (0.35 s), lifts out before the loop ----
-    var ri = E.settle(P(t, A.ch1 + .5, A.ch1 + .85), 1.1), ro = IO(P(t, A.loop - .5, A.loop - .1)), railOn = t >= A.ch1 + .5 && t < A.loop - .1;
-    $('rail').style.visibility = railOn ? 'visible' : 'hidden'; $('rail').style.transform = 'translateY(' + (-22 * (1 - ri) - 22 * ro).toFixed(2) + 'px)'; $('rail').style.opacity = (cl(P(t, A.ch1 + .5, A.ch1 + .62)) * (1 - ro)).toFixed(3);
+    var ri = IO(P(t, A.ch1 + .5, A.ch1 + .9)), ro = IO(P(t, A.loop - .5, A.loop - .1)), railOn = t >= A.ch1 + .5 && t < A.loop - .1;
+    $('rail').style.visibility = railOn ? 'visible' : 'hidden'; $('rail').style.transform = 'translateY(' + (-22 * (1 - ri) - 22 * ro).toFixed(2) + 'px)'; $('rail').style.opacity = (IO(P(t, A.ch1 + .5, A.ch1 + .85)) * (1 - ro)).toFixed(3);
     var p2 = IO(P(t, A.ch2, A.ch2 + .35)), p3 = IO(P(t, A.ch3, A.ch3 + .35)), px = mix(mix(RI[0].x, RI[1].x, p2), RI[2].x, p3), pw = mix(mix(RI[0].w, RI[1].w, p2), RI[2].w, p3);
     $('pill').style.left = px.toFixed(2) + 'px'; $('pill').style.width = pw.toFixed(2) + 'px';
     RI.forEach(function(r, j){ var el = $('r' + j); el.style.left = r.x + 'px'; el.style.width = r.w + 'px'; var ov = cl(1 - Math.abs(px - r.x) / 60); el.style.color = KM.mixCol('#8f9296', '#17191b', ov); });
