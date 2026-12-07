@@ -658,7 +658,7 @@ var KM = (function(){
     A.loop = DUR - 1.3;                                   // the loop: the broken copy slides out, the fixed card grows back (0.45 s); the media slides back to the photo and the title rolls back (0.4 s); the headline returns (0.35 s)
     A.loop2 = DUR - .8; A.loop3 = DUR - .4; A.end = V.end;
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    HL = [[0, 'Button <r>gone?</r>'], [A.m1, 'Clamp to <b>2</b>'], [A.m2, 'Any title, still <b>2</b>'], [A.h3, '<r>Broken</r> vs <b>fixed</b>'], [A.loop3, 'Button <r>gone?</r>']];   // one line each, the accent only on the key word
+    HL = [[0, 'Button gone?'], [A.m1, 'Clamp to 2'], [A.m2, 'Any title, still 2'], [A.h3, 'Broken vs fixed'], [A.loop3, 'Button gone?']];   // one line each, all white: one colour focus per beat lives on the card (owner chat 7 Dec)
     KM.bugs([.4, .72], { g: .3, lag: .02 });              // the button leaves the card at 0.4 s, the price is cut at 0.72 s (the bodies of the two bug cues)
     KM.transition('morph', A.c1, .45, false); KM.transition('morph', A.m2 + .4, .45);   // the fix morph: no start cue, so the riser and the near silence lead into it
     KM.transition('sharedElement', A.pf, .5); KM.transition('sharedElement', A.loop, .45); KM.transition('morph', A.loop2, .4, false);
@@ -675,7 +675,7 @@ var KM = (function(){
     hero(.42, { tg: .26, bg: .2, bp: -3, x: 270, x2: 270, td: .25 }); hero(.74, { tk: 'click', tg: .22, bg: .17, bp: -5, td: .22 });   // the two bugs: hit (kit) + transient + body + tail
     KM.cue({ t: A.c1, k: 'riser', d: .5, g: .2, p: -.2 });
     [.19, .26, .39].forEach(function(d, j){ KM.cue({ t: A.c1 + d, k: 'tick', g: vg(.14 - j * .02), p: 10 + j * 8, x: 400 }); });   // the count rolls 5-4-3-2 (after 0.19 s of near silence)
-    KM.cue({ t: A.loop2 + .2, k: 'tick', g: .1, p: -10, x: 400 });   // the count returns to 5 on the loop                                                                                 // riser 2.1-2.6 s into the fix
+    [3, 4, 5].forEach(function(n, j){ var tt = A.grow[0]; while (tt < A.grow[1] && Math.ceil(mix(H2, H5, EASE(P(tt, A.grow[0], A.grow[1]))) / LH - .02) < n) tt += .005; KM.cue({ t: tt, k: 'tick', g: vg(.1 + j * .02), p: -4 + j * 6, x: 400 }); });   // the count rolls 2-3-4-5 with the growth                                                                                 // riser 2.1-2.6 s into the fix
     hero(A.c1 + .45, { tk: 'snap', tg: .34, bg: .26, td: .4 }); KM.cue({ t: A.c1 + .45, k: 'resolve', g: .34, x: 270, r: .3, notes: [57, 64, 69, 76] });   // the fix lands
     hero(A.m2 + .85, { tk: 'pop', tg: .22, bg: .16, bp: 2, td: .3 }); KM.cue({ t: A.m2 + .4, k: 'move', d: .45, g: .12, dir: 1, x: 270, x2: 270, r: .2 });   // the title roll
     hero(A.pf + .5, { tk: 'snap', tg: .26, bg: .2, bp: -2, td: .35 });                                                                     // the proof settles
@@ -736,13 +736,15 @@ var KM = (function(){
     // ---- the media: the photo slides up out and the code panel rises in (state 1); back on the loop ----
     var mk = E.inOut3(P(t, A.c1, A.c1 + .45)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));   // in-out (Draft 1 POP: the front-loaded curve put 92 % of the panel's arrival in 2 frames)
     $('mdA').style.transform = 'translateY(' + (-cp * 270).toFixed(2) + 'px)'; $('imgA').style.transform = 'translateY(' + (-mk * 240).toFixed(2) + 'px)'; $('panA').style.transform = 'translateY(' + ((1 - mk) * 240).toFixed(2) + 'px)';
-    var lines = t < A.c1 || t >= A.loop2 + .2 ? 5 : Math.max(2, Math.min(5, Math.ceil(h / LH - .02))); if ($('num').textContent !== String(lines)) $('num').textContent = String(lines);   // the count is the keyword: the title's 5 lines (broken, and the last frame = frame 0), rolling 5-4-3-2 with the collapse
-    var numK = E.inOut3(P(t, A.c1 + .15, A.c1 + .45)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));   // red (the fault) -> gold as it rolls down to 2
-    $('num').style.color = KM.mixCol('#e0606a', '#ffc24a', numK); $('num').style.textShadow = numK < .99 ? '0 2px 18px rgba(40,10,12,' + (.55 * (1 - numK)).toFixed(3) + ')' : 'none';
+    var lines = Math.max(2, Math.min(5, Math.ceil(h / LH - .02))); if ($('num').textContent !== String(lines)) $('num').textContent = String(lines);   // the count is the keyword and always matches the title: 2 (neutral) at frame 0, 2-3-4-5 into red as it grows, 5-4-3-2 into gold with the collapse, back to a neutral 2 on the loop
+    var numK = E.inOut3(P(t, A.c1 + .15, A.c1 + .45)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));   // red (the fault) -> gold as it rolls down to 2; gold -> neutral on the loop
+    var hx = function(a, b, k){ var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); return '#' + [16, 8, 0].map(function(sh){ var v = Math.round(mix(x >> sh & 255, y >> sh & 255, k)); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); };
+    var nBase = t < A.loop2 ? hx('#f1ede6', '#e0606a', g) : '#f1ede6';   // neutral -> red with the growth (g); neutral again on the loop
+    $('num').style.color = hx(nBase, '#ffc24a', numK); $('num').style.textShadow = numK < .99 ? '0 2px 18px rgba(30,14,10,' + (.55 * (1 - numK)).toFixed(3) + ')' : 'none';
     // ---- the proof (owner chat fix 2, 6 Dec): stacked full width, BROKEN on top (slides in from the left), FIXED below (the hero closes to title, price and button and moves down), both 0.5 s ----
-    var pk = mix(1, .78, cp), PH2 = CROP * .78, ay = mix(230, 720 - PH2, cp), by = mix(300, 720 - PH2 - 34 - PH2, cp);   // proof: both cards at 78 % so each carries its count at the right   // the broken copy rises out from behind the hero as the hero closes and moves down (no text crosses the frame edge)
+    var pk = mix(1, .78, cp), PH2 = CROP * .78, ay = mix(230, 720 - PH2, cp), by = mix(300, 720 - PH2 - 52 - PH2, cp);   // a 52 px gap (the FIXED label sits in it): the broken card's cut price is clearly its own   // proof: both cards at 78 % so each carries its count at the right   // the broken copy rises out from behind the hero as the hero closes and moves down (no text crosses the frame edge)
     $('cardA').style.top = ay.toFixed(2) + 'px'; $('cardA').style.height = mix(CH, CROP, cp).toFixed(2) + 'px'; $('cardA').style.transform = cp > 0 ? 'scale(' + pk.toFixed(4) + ')' : '';
-    var bh = cl((ay - by - 34) / pk, 0, CROP); $('cardB').style.top = by.toFixed(2) + 'px'; $('cardB').style.height = bh.toFixed(2) + 'px'; $('cardB').style.transform = 'scale(' + pk.toFixed(4) + ')'; $('cardB').style.visibility = bh > .5 ? 'visible' : 'hidden';   // clipped to the gap above the hero: it grows out of it, never sits under it
+    var bh = cl((ay - by - 52) / pk, 0, CROP); $('cardB').style.top = by.toFixed(2) + 'px'; $('cardB').style.height = bh.toFixed(2) + 'px'; $('cardB').style.transform = 'scale(' + pk.toFixed(4) + ')'; $('cardB').style.visibility = bh > .5 ? 'visible' : 'hidden';   // clipped to the gap above the hero: it grows out of it, never sits under it
     $('lbA').style.left = '32px'; $('lbA').style.top = (ay - 27).toFixed(2) + 'px'; $('lbA').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
     $('lbB').style.left = '32px'; $('lbB').style.top = (by - 28).toFixed(2) + 'px'; $('lbB').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
     var no = E.inOut3(P(cp, .55, 1)), nx = 27 + 475 * pk + 14;   // the proof counts ride with their cards: 5 (red) on BROKEN, 2 (gold) on FIXED, 208 px
