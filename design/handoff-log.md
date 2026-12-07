@@ -2660,3 +2660,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-07 · claude/review-web-63-tel-v3 · Reviewer: showreel-63-tel v3 NOT READY (v3)
 - Verdict in review/web/showreel-63-tel.md (Reviewer v3). v2 stays READY and posts. W1, headline swaps, loop, safety, peak -1.5 dBTP PASS.
 - Fails: W2 (hero static about 4.3-7.25 s, only the caret) and W3 pans (left-right gap at most 1.7 dB, swishes centred). EXACT FIX has 3 numbered items; render 4 needs the client's yes.
+
+## 2026-12-07 · claude/lower-band-rule · owner chat: the picture runs to the bottom edge
+- Client 7 Dec: 63-tel v3 (and v2) cleared with the bottom fifth empty; reviewers and the owner chat excused it as the Instagram UI zone. Rule now in premium-standard Layout + visual grade 4b + critic.md item 23: the safe area keeps TEXT out, the picture still fills the bottom 20% in every beat; a plain band over 10% height for over 1 s fails.
+- 63-tel render 4 approved by the client (about $8-10): fill the bottom band, life at 4.3-7.25 s, audible pans (6 dB+), keep the rest.

@@ -45,7 +45,7 @@ D4. Does the last frame show both the before (thumbnail, tagged) and the after, 
 ## @webin20sec
 11. Mute test: 1 s of "before" and 1 s of "after" at phone size: is it obvious which is broken (rules-web.md rule 15; 12 Nov: a 4% press dip was invisible)?
 12. Is the fixed state big in the frame at the end, not a list or empty space?
-23. (14 Nov) Is the frame used top to bottom (top zone, subtitles, hero, list; no empty lower third, Output QA SPREAD) and is the thing being fixed the biggest thing on screen, its key part (a line, a button) thick and bright enough to read at thumbnail size? Is a before/after two full-width cards filling the hero?
+23. (14 Nov) Is the frame used top to bottom (top zone, subtitles, hero, list; no empty lower third, Output QA SPREAD; client 7 Dec 2026: the picture reaches the bottom edge in every beat, and the Instagram safe area is never an excuse for an empty band: premium-standard Layout) and is the thing being fixed the biggest thing on screen, its key part (a line, a button) thick and bright enough to read at thumbnail size? Is a before/after two full-width cards filling the hero?
 18. (13 Nov) Is every touch a slim ring that leaves the button visible (no finger or blob, Output QA BULK), inside the safe zone? Is the subject never cut at the bottom and the lower third (above the subtitles) used? Does the grid have colour (jewel avatars, accents; Output QA VIBRANCY) without loud fills?
 
 ## @techin20sec
