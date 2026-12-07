@@ -19,11 +19,13 @@ Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target
 - No camera move while something exits.
 - Nothing empty on screen for more than 2 frames; no pops (an element appears with a move or a fade of 0.15 s or more; cards are solid from frame one).
 - No stretch over 1.5 s where nothing moves inside an object on screen.
+- **Alive and deep (client, 7 Dec 2026, on the 7 Dec posts).** Every element reacts to what the voice names, on its word (lights, presses, lifts, turns). Every reel has 3 depth layers (back, hero, front) that move at different speeds on any camera move (parallax 1 : 1.5 : 2), and a contact shadow under the hero that moves with it. No hold over 2 s where only the camera drifts: something inside the hero changes at least every 1.5 s, also after the fix (62-clamp held 6 s with almost no change).
 
 ## Colour
 - Calm base (near-black or a single soft ground), ONE accent. No saturated teal, no neon.
 - Text contrast WCAG AA: 4.5:1 for body, 3:1 for text of 24 px or more.
 - Ground hue 40 degrees or more from the channel's previous reel.
+- **Colour tells the story (client, 7 Dec 2026).** Plan the palette in the direction card for each beat: broken state (desaturated or the fault colour), fix (the accent arrives), proof (accent plus one tint of it). The ground is lit, never flat: a soft light pool behind the hero (10-20 % brighter than the edges) and a vignette. The accent covers 5-15 % of the frame at the fix. Check: the three beat stills side by side at 270 px read as three different moods of one palette.
 
 ## Type
 - Sizes in px on 1080 width: body 44 px or more, labels 36 px or more, hook 120 px or more. Readable at phone size (a 360 px wide frame): check the stills at that size.
@@ -34,6 +36,7 @@ Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target
 - Cue offset against its picture event on the FINAL MP4: median -60 to +45 ms (check N14). The draft reading jitters about 90 ms, so on the draft N14 only reports.
 - Voice covers 75% or more of the runtime; the last word lands 1.5 s or less before the end (market study 5 Dec: references 77-85%).
 - Hits at most 6.5 dB over the bed (market study 5 Dec: references +3 to +6 dB); effects level with the voice; loudness -14 LUFS +-1, true peak -1 dBTP or lower.
+- **Sound detail (client, 7 Dec 2026: "more ticks, snaps, swooshes, clicks"). Detail = layering and variety, not more cues.** Every cue on a hero action is 3 layers: a transient (click, tick, snap: 2-8 kHz, under 30 ms), a body (thump or tap, 80-400 Hz) and a short tail (air or room, 150-400 ms). Repeats of the same cue vary in pitch by +-1 to 3 semitones and in level by +-2 dB (no machine-gun ticks). Sideways moves get a swoosh panned with the object (left to right follows the move); a move into depth gets a soft whoosh that rises in pitch. Before the reveal: a 0.4-0.8 s riser, then 0.2-0.4 s of near silence (bed ducked 8 dB or more), then the hit. Small UI touches (toggles, cursor, typing, counters) get micro clicks at -24 to -18 dB under the voice. Bed under the voice: ducked 4-6 dB. Check N5 must show high ticks above 0 (play-button read 0.00), and N14 stays at 6.5 dB or under: if a cue is too loud, lower it, never drop it.
 
 ## Where it is measured
 Output QA and the lab lines (scripts/qa) measure what a script can; the reviewer measures the rest on frames. A reel is posted only when it clears this page.

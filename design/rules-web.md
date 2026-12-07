@@ -33,6 +33,11 @@ remains. Fill the direction card (design/direction.md) with measurable targets b
 10. **Details reels** (format "details"): 3 details, about 5.5 s each (never under 4.5 s), 24-26 s, voice at most 2.4 words/s (scripts/showreel/preflight.mjs PACE).
 11. **Before / after side by side** (KM.split pair) when the fix is easiest to see by comparison.
 
+## Premium colour and life (client, 7 Dec 2026, on 62-clamp)
+- **W1. Palette per beat** (premium-standard Colour): the broken card in muted tones, the fix brings the accent, the proof shows accent plus one tint. The dark ground has a light pool behind the card and a vignette; the card casts a soft shadow that moves when it moves.
+- **W2. No dead time after the fix.** After the fix lands, the hero keeps changing every 1.5 s at most (another title swaps in, the button presses, a count ticks, a second card slides in at depth), until the proof.
+- **W3. Sound**: every UI change (text clamp, button press, cursor, swap) gets its micro click; layers and variation as premium-standard Sound.
+
 ## Channel brief
 - How a web reel is made: design/runbook-reels.md; plan, series and craft bar: design/webin20sec.md. Benchmark: @techin20sec; the daily audit compares both (design/experiments.md "Results log").
 - One reel a day at 14:00 IST (design/slots.json), built the evening before; held if not clear by 21:00 IST (CLAUDE.md).
