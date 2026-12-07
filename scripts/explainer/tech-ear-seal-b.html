@@ -33,10 +33,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131518;color:#f2f
 .mw{position:absolute;left:0;top:0;width:510px;text-align:center;white-space:nowrap;font:800 158px/196px var(--f);letter-spacing:-.045em;color:transparent;background:linear-gradient(#ffffff 8%,#dfe4ea 40%,#a3aab3 72%,#5c636c 100%);-webkit-background-clip:text;background-clip:text}
 #hk{left:0;top:184px;width:510px;height:44px;text-align:center;font:600 28px/40px var(--f);letter-spacing:-.02em;color:#c9cdd2}
 /* the product: one earbud in a machined collar, lit from above; its reflection on the floor */
-#prod,#refl{left:-21.2px;top:392.8px;width:552px;height:271.2px;overflow:visible}
+#prod,#refl{left:-18.2px;top:392.8px;width:552px;height:271.2px;overflow:visible}
 #refl{top:582.4px;transform:scaleY(-1);transform-origin:50% 50%;opacity:.26;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 55%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0) 62%)}
 #shd{left:16px;top:606px;width:480px;height:44px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
-#lk{left:-21.2px;top:392.8px;width:552px;height:271.2px;overflow:visible}
+#lk{left:-18.2px;top:392.8px;width:552px;height:271.2px;overflow:visible}
 /* the tag on a leader: tip size and seal state */
 #tag{left:0;top:0;width:540px;height:960px;overflow:visible}
 #chip{left:120px;top:676px;width:300px;height:40px;border-radius:20px;background:linear-gradient(#22262b,#191c20);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,255,255,.06),0 10px 24px -10px rgba(0,0,0,.8);overflow:hidden}
@@ -698,7 +698,8 @@ var KM = (function(){
   // the front layer: spare tips S and L lie on the floor, M's place is empty (M is on the earbud); on the fix L leaves for the earbud and M comes back
   function trayTip(id, x, r){ var b = 118, ry = r * .78; return '<g id="' + id + '"><ellipse cx="' + x + '" cy="' + (b + 4) + '" rx="' + (r * 1.25).toFixed(1) + '" ry="' + (r * .22).toFixed(1) + '" fill="rgba(0,0,0,.55)" filter="url(#fSoft)"/>' +
       '<ellipse class="tgw" cx="' + x + '" cy="' + (b + 2) + '" rx="' + (r * 1.5).toFixed(1) + '" ry="' + (r * .4).toFixed(1) + '" fill="#8fbaff" filter="url(#fGlow)" opacity="0"/>' +
-      '<path d="M ' + (x - r) + ' ' + b + ' A ' + r + ' ' + ry.toFixed(1) + ' 0 0 1 ' + (x + r) + ' ' + b + ' Z" fill="url(#gSil)" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>' +
+      '<path d="M ' + (x - r) + ' ' + b + ' A ' + r + ' ' + ry.toFixed(1) + ' 0 0 1 ' + (x + r) + ' ' + b + ' Z" fill="url(#gSil)" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/>' +
+      '<path d="M ' + (x - r * .96) + ' ' + (b - ry * .3).toFixed(1) + ' A ' + r + ' ' + ry.toFixed(1) + ' 0 0 1 ' + (x + r * .96) + ' ' + (b - ry * .3).toFixed(1) + '" fill="none" stroke="rgba(190,215,255,.75)" stroke-width="2.2" filter="url(#fSoft)"/>' +
       '<ellipse cx="' + x + '" cy="' + b + '" rx="' + (r * .42).toFixed(1) + '" ry="' + (r * .12).toFixed(1) + '" fill="rgba(60,66,74,.7)"/>' +
       '<path d="M ' + (x - r * .62) + ' ' + (b - ry * .55).toFixed(1) + ' Q ' + (x - r * .2) + ' ' + (b - ry * 1.02).toFixed(1) + ' ' + (x + r * .3) + ' ' + (b - ry * .9).toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.4" stroke-linecap="round" filter="url(#fSoft)"/>' +
       '<path d="M ' + (x - r) + ' ' + (b + 2) + ' A ' + r + ' ' + (ry * .6).toFixed(1) + ' 0 0 0 ' + (x + r) + ' ' + (b + 2) + ' Z" fill="rgba(222,228,235,.10)"/></g>'; }
@@ -765,9 +766,9 @@ var KM = (function(){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // the slow set push breathes over the whole reel (still at both ends, so the loop is seamless); the hook, the word and the panel sit outside it
     // -b (client 7 Dec, depth): a slow truck left and right plus the push, at 1 : 1.5 : 2 for the back (ground, light, word), the hero set and the front tips
-    var pz = Math.sin(Math.PI * u), dz = 2 * BR * pz * pz, sx = 6 * Math.sin(TAU * u * 2), cz = 1 + 1.5 * dz; $('cam').style.transformOrigin = '249px 600px'; $('cam').style.transform = 'translateX(' + (1.5 * sx).toFixed(2) + 'px) scale(' + cz.toFixed(5) + ')';
-    ['bg', 'cone'].forEach(function(id){ $(id).style.transform = 'translateX(' + sx.toFixed(2) + 'px) scale(' + (1 + dz).toFixed(5) + ')'; });
-    $('tray').style.transformOrigin = '310px 118px'; $('tray').style.transform = 'translateX(' + (2 * sx).toFixed(2) + 'px) scale(' + (1 + 2 * dz).toFixed(5) + ')';
+    var pz = Math.sin(Math.PI * u), dz = 2 * BR * pz * pz, sx = 4 * Math.sin(TAU * u * 2), cz = 1 + dz; $('cam').style.transformOrigin = '160px 600px';   /* owner chat nit (a): the gauge keeps 3 % clear of the left edge */ $('cam').style.transform = 'translateX(' + (1.5 * sx).toFixed(2) + 'px) scale(' + cz.toFixed(5) + ')';
+    ['bg', 'cone'].forEach(function(id){ $(id).style.transform = 'translateX(' + sx.toFixed(2) + 'px) scale(' + (1 + dz / 1.5).toFixed(5) + ')'; });
+    $('tray').style.transformOrigin = '310px 118px'; $('tray').style.transform = 'translateX(' + (2 * sx).toFixed(2) + 'px) scale(' + (1 + dz * 4 / 3).toFixed(5) + ')';
     // ---- the set's own life (periodic over the reel, so the last frame is frame 0): light breathing, dust in the light ----
     $('lp').style.opacity = (.7 + .3 * Math.sin(TAU * u * 4)).toFixed(3); $('lp').style.transform = 'translate(' + (270 + sx).toFixed(2) + 'px,440px)';
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
@@ -804,7 +805,7 @@ var KM = (function(){
     ['mw', 'hk'].forEach(function(id){ $(id).style.opacity = lf.toFixed(3); $(id).style.transform = (id === 'mw' ? 'translateX(' + sx.toFixed(2) + 'px) ' : '') + 'translateY(' + (16 * (1 - lf)).toFixed(2) + 'px)'; });   // hidden under the panel and while it shrinks; then they lift back in (0.35 s, 16 px) once it is gone (owner chat 6 Dec: a reveal by uncovering read as a jump in draft 6)
     $('mw').style.filter = 'drop-shadow(0 6px 26px ' + (sc > .5 ? 'rgba(143,186,255,' + (.35 * sc).toFixed(3) + ')' : 'rgba(255,154,90,' + (.22 * leak).toFixed(3) + ')') + ')';
     // ---- the tag: a leader draws from the tip down to a chip (beat 1's move), its text changes on the fix, it retracts for the loop ----
-    var ty = 376 + (120 + R * .55) * 1.2 + fy, tx = 146, ld = IO(P(t, A.tag, A.tag + .4)) * (1 - IO(P(t, A.loop - .1, A.loop + .3))), cy0 = 676;
+    var ty = 376 + (120 + R * .55) * 1.2 + fy, tx = 149, ld = IO(P(t, A.tag, A.tag + .4)) * (1 - IO(P(t, A.loop - .1, A.loop + .3))), cy0 = 676;
     $('lead').setAttribute('d', 'M ' + tx + ' ' + ty.toFixed(2) + ' L ' + tx + ' ' + mix(ty, cy0, ld).toFixed(2)); $('ldot').setAttribute('cx', tx); $('ldot').setAttribute('cy', ty.toFixed(2)); $('ldot').style.opacity = cl(ld * 4).toFixed(3); $('lead').style.opacity = ld > 0 ? 1 : 0;
     var ck = IO(P(t, A.tag + .2, A.tag + .55)) * (1 - IO(P(t, A.loop - .25, A.loop + .1)));
     $('chip').style.opacity = ck.toFixed(3); $('chip').style.transform = 'translateY(' + (14 * (1 - ck)).toFixed(2) + 'px)'; $('chip').style.visibility = ck > 0 ? 'visible' : 'hidden';
