@@ -693,14 +693,14 @@ var KM = (function(){
     layer(.7, { tk: 'pop', tg: .2, bg: .1, bp: 3, x: XR, td: .22, x2: XRR });                            // the Copy bubble rises (right)
     KM.tap(A.m2 + .3, XL); KM.cue({ t: A.m2 + .315, k: 'thud', g: .1, p: 1, x: XL });                   // the tap on the link
     layer(A.call, { tk: 'click', tg: .2, bg: .08, bp: 4, x: XR });                                       // the Call pill presses (soft: draft 4 N14 +6.8 dB with the full tap)
-    [1, 2, 3, 4, 5].forEach(function(j){ if (A.call + j < A.loop - .1) KM.cue({ t: A.call + j, k: 'tick', g: vg(.2), p: [12, 14, 11, 13, 12][j - 1], x: j % 2 ? XRR : XLL }); });   // draft 1 N5 0.00: a thud body under a micro tick makes the lab read the onset as low band, so the micro ticks stay bare (transient + room tail only); bodies only on hero hits   // the call timer: one tick a second, ping-pong left and right
+    [1, 2, 3, 4, 5].forEach(function(j){ if (A.call + j < A.loop - .1) KM.cue({ t: A.call + j, k: 'tick', g: vg(.2), p: [2, 4, 1, 3, 2][j - 1], x: j % 2 ? XRR : XLL, synth: true }); });   // draft 1 N5 0.00: a thud body under a micro tick makes the lab read the onset as low band, so the micro ticks stay bare (transient + room tail only); bodies only on hero hits   // the call timer: one tick a second, ping-pong left and right
     KM.rig({ x: 255, y: 480, z: 1, drift: 0 }).pushIn(A.c1, .6, 255, 480, Z);   // the push's move cue (the camera is drawn by hand in seek: it must centre the number)
     KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .55); KM.transition('sharedElement', A.loop, .35); KM.transition('morph', A.loop2, .4, false);
     // headlines: the air travels right to left with the swap, then the keyword lands (tick + body)
-    HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: vg(.14), p: .4, x: XR, x2: XL }); KM.cue({ t: h[0] + .38, k: 'tick', g: vg(.16), p: vp(), x: 270 }); KM.cue({ t: h[0] + .395, k: 'thud', g: .1, p: 2 }); } });
+    HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: vg(.14), p: .4, x: XR, x2: XL }); KM.cue({ t: h[0] + .38, k: 'tick', g: vg(.16), p: [1, 5, 3][i % 3], x: 270, synth: true }); KM.cue({ t: h[0] + .395, k: 'thud', g: .1, p: 2 }); } });
     // into the fix: a riser, near silence (the bed dips 9 dB), then the hit as the push lands; the typing ticks travel left to right with the code
     KM.cue({ t: A.c1, k: 'riser', d: .45, g: .18, p: -.2 });
-    [0, 1, 2].forEach(function(j){ KM.cue({ t: A.c1 + .06 + j * .16, k: 'tick', g: vg(.1), p: 14 + j * 2, x: XL + j * 150 }); });
+    [0, 1, 2].forEach(function(j){ KM.cue({ t: A.c1 + .06 + j * .16, k: 'tick', g: vg(.1), p: 3 + j, x: XL + j * 150, synth: true }); });
     layer(A.c1 + .62, { tk: 'snap', tg: .3, bg: .2, td: .4, x: 270 }); KM.cue({ t: A.c1 + .62, k: 'resolve', g: .3, x: 270, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: A.m2 + .95, k: 'resolve', g: .34, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.m2 + .965, k: 'thud', g: .14, p: -3 });   // the sheet lands
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .26, p: -.6, x: 270, x2: 270 }); KM.cue({ t: A.loop + .36, k: 'thud', g: .1, p: -4 });
@@ -715,11 +715,16 @@ var KM = (function(){
     var last = e3, kinds = ['focus', 'shine'], q = 0;
     while (tapL - last > 1.4) { last = Math.min(last + 1.3, last + (tapL - last) / 2 + .1); if (tapL - last < .35) break; LIFE.push({ t: last, k: kinds[q % 2], x: q % 2 ? XR : XL }); q++; }   // fill: the link readies for the tap
     LIFE.push({ t: cw('filled', 1, A.m2 + 1.35, A.call - .35), k: 'fill', x: XR });                     // "number filled in": the sheet's number lights blue
-    LIFE.forEach(function(L, i){ KM.cue({ t: L.t, k: 'tick', g: vg(.22), p: 18 + (i % 4) * 4 - (i % 2) * 10, x: L.x, r: .2 }); });   // bare high ticks (N5), each 0.3 s clear of other detail cues where the words allow
+    // draft 3 (owner chat go, 7 Dec; drafts 1-2 N5 0.00): (b) each life tick 0.3 s clear of every hero detail cue (the detail bus folds cues within 0.3 s into the first)
+    var HD = [A.tap, A.tap + .05, .7, A.c1 + .06, A.c1 + .62, A.m2 + .3, A.m2 + .35, A.call].concat(HL.slice(1).map(function(h){ return h[0] + .38; })), tc = [1, 2, 3, 4, 5].map(function(j){ return A.call + j; });
+    LIFE.forEach(function(L){ for (var n = 0; n < 4; n++) { var hit = HD.concat(L.k === 'fill' ? [] : tc).filter(function(h){ return Math.abs(h - L.t) < .3; }); if (!hit.length) break; L.t = Math.max.apply(null, hit) + .31; } });
+    LIFE.sort(function(a, b){ return a.t - b.t; });
+    // (a) synthesized ticks (the recorded hi-hat samples read as no high tick) at p 0-6: 2.4-3.4 kHz, above the lab's 2 kHz high band and under the detail bus's 4.5 kHz low-pass
+    LIFE.forEach(function(L, i){ KM.cue({ t: L.t, k: 'tick', g: vg(.22), p: (i % 4) * 2, x: L.x, r: .2, synth: true }); });   // bare high ticks (N5), each 0.3 s clear of other detail cues where the words allow
     KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks, the life ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move, the resolve, the call tap and the timer ticks'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push; its selection tick');
     KM.mark($('bk'), 'tree', 'the back light: rides the push cue'); KM.mark($('fr'), 'tree', 'front motes: ride the push cue');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish({ bed: { dips: [[A.c1, A.c1 + .5, 9]], bpm: 240 * 9 / DUR, origin: 0, gain: .56,   /* bed .5 (owner chat 6 Dec, draft 2 N14 +7.8 dB: the bed sat 16 dB under the voice, rule 8-14) */ chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
+    KM.publish({ bed: { dips: [[A.c1, A.c1 + .5, 9]], bpm: 240 * 9 / DUR, origin: 0, gain: .40,   /* draft 3 (c): .56 -> .40, the ticks clear of the bed (62-clamp .30) */   /* bed .5 (owner chat 6 Dec, draft 2 N14 +7.8 dB: the bed sat 16 dB under the voice, rule 8-14) */ chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     window.COVER = +(A.c1 + 1.2).toFixed(2); window.ANCHORS = A;
     // the calm plan (client, 6 Dec 2026: "too rushed and scattered"): beats, and every move with the element it moves; scripts/qa/calm-check.mjs measures it
     window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.m2, 'fix'], [A.m2, DUR, 'payoff']],
