@@ -724,7 +724,7 @@ var KM = (function(){
     KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks, the life ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move, the resolve, the call tap and the timer ticks'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push; its selection tick');
     KM.mark($('bk'), 'tree', 'the back light: rides the push cue'); KM.mark($('fr'), 'tree', 'front motes: ride the push cue');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish({ bed: { dips: [[A.c1, A.c1 + .5, 9]], bpm: 240 * 9 / DUR, origin: 0, gain: .40,   /* draft 3 (c): .56 -> .40, the ticks clear of the bed (62-clamp .30) */   /* bed .5 (owner chat 6 Dec, draft 2 N14 +7.8 dB: the bed sat 16 dB under the voice, rule 8-14) */ chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
+    KM.publish({ bed: { dips: [[A.c1, A.c1 + .5, 9]], bpm: 240 * 9 / DUR, origin: 0, gain: .56,   /* draft 4 (owner chat 7 Dec, client yes with N5 waived): back to .56 (draft 3 at .40 pushed N14 to +6.5 dB); synth ticks and 0.3 s spacing kept */   /* bed .5 (owner chat 6 Dec, draft 2 N14 +7.8 dB: the bed sat 16 dB under the voice, rule 8-14) */ chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     window.COVER = +(A.c1 + 1.2).toFixed(2); window.ANCHORS = A;
     // the calm plan (client, 6 Dec 2026: "too rushed and scattered"): beats, and every move with the element it moves; scripts/qa/calm-check.mjs measures it
     window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.m2, 'fix'], [A.m2, DUR, 'payoff']],
