@@ -674,7 +674,7 @@ var KM = (function(){
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: .1, k: 'swish', d: .55, g: .2, p: -.3 });
     hero(.42, { tg: .26, bg: .2, bp: -3, x: 270, x2: 270, td: .25 }); hero(.74, { tk: 'click', tg: .22, bg: .17, bp: -5, td: .22 });   // the two bugs: hit (kit) + transient + body + tail
     KM.cue({ t: A.c1, k: 'riser', d: .5, g: .2, p: -.2 });
-    [.19, .26, .39].forEach(function(d, j){ KM.cue({ t: A.c1 + d, k: 'tick', g: vg(.14 - j * .02), p: 10 + j * 8, x: 400 }); });   // the count rolls 5-4-3-2 (after 0.19 s of near silence)
+    KM.cue({ t: A.c1 + .15, k: 'tick', g: vg(.12), p: 12, x: 400 });   // the count starts rolling 5-4-3-2 (one tick 0.3 s clear of the fix snap at 3.05 s, so the detail bus keeps both; Draft 5 N5)
     [3, 4, 5].forEach(function(n, j){ var tt = A.grow[0]; while (tt < A.grow[1] && Math.ceil(mix(H2, H5, EASE(P(tt, A.grow[0], A.grow[1]))) / LH - .02) < n) tt += .005; KM.cue({ t: tt, k: 'tick', g: vg(.1 + j * .02), p: -4 + j * 6, x: 400 }); });   // the count rolls 2-3-4-5 with the growth                                                                                 // riser 2.1-2.6 s into the fix
     hero(A.c1 + .45, { tk: 'snap', tg: .34, bg: .26, td: .4 }); KM.cue({ t: A.c1 + .45, k: 'resolve', g: .34, x: 270, r: .3, notes: [57, 64, 69, 76] });   // the fix lands
     hero(A.m2 + .85, { tk: 'pop', tg: .22, bg: .16, bp: 2, td: .3 }); KM.cue({ t: A.m2 + .4, k: 'move', d: .45, g: .12, dir: 1, x: 270, x2: 270, r: .2 });   // the title roll
