@@ -26,9 +26,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e2ddd4}
 /* frame 0: five look-alike port cards edge to edge (ref 32's cards, our object) */
-#row{left:24px;top:318px;width:456px;height:350px;border-radius:16px;overflow:hidden}
+#row{left:24px;top:334px;width:456px;height:334px;border-radius:16px;overflow:hidden}
 #rowbg{left:0;top:0;width:100%;height:100%;border-radius:inherit;background:linear-gradient(#e3e5e7,#c4c7cb 50%,#a7abb0);opacity:0}
-.card{position:absolute;top:0;height:350px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 3px),linear-gradient(#eceef0,#cfd2d6 38%,#aeb2b7 78%,#9a9ea3);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(0,0,0,.22),inset 2px 0 0 rgba(255,255,255,.55),inset -2px 0 0 rgba(0,0,0,.16),inset 0 0 0 4px rgba(255,255,255,.08)}
+.card{position:absolute;top:0;height:334px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 3px),linear-gradient(#eceef0,#cfd2d6 38%,#aeb2b7 78%,#9a9ea3);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(0,0,0,.22),inset 2px 0 0 rgba(255,255,255,.55),inset -2px 0 0 rgba(0,0,0,.16),inset 0 0 0 4px rgba(255,255,255,.08)}
 .card .sp{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.38) 42%,rgba(255,255,255,0) 54%)}
 .card .gl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;opacity:0}
 .card.f .gl{background:radial-gradient(ellipse 90% 60% at 50% 22%,rgba(200,228,255,.45),rgba(200,228,255,0) 70%)}
@@ -41,14 +41,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 .card .rl{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:14px;background:radial-gradient(ellipse 85% 45% at 50% 31%,rgba(255,255,255,.75),rgba(255,255,255,0) 72%);opacity:0}
 .card.f .port i{box-shadow:0 0 10px 2px rgba(200,228,255,.8)}
 .card.b .port i{box-shadow:0 0 12px 3px rgba(255,180,80,.95)}
-#plates{left:0;top:0;width:456px;height:350px}
+#plates{left:0;top:0;width:456px;height:334px}
 .plate{position:absolute;top:240px;height:122px;border-radius:0 0 14px 14px;background:linear-gradient(#1f262d,#14181c);box-shadow:inset 0 2px 0 rgba(200,228,255,.55),inset 0 14px 18px -14px rgba(200,228,255,.4);text-align:center}
 .plate.hot{background:linear-gradient(#33261a,#1b1510);box-shadow:inset 0 2px 0 rgba(255,190,95,.9),inset 0 16px 22px -14px rgba(255,180,80,.55)}
 .plate small{display:block;margin-top:12px;font:500 18px/20px var(--m);letter-spacing:.06em;color:#9da0a4}
 .plate strong{display:inline-block;margin-top:6px;font:800 38px/50px var(--f);letter-spacing:-.04em;color:#e6f0fa}
 .plate.hot strong{color:var(--amb)}
 .plate em{display:block;font:500 18px/20px var(--m);font-style:normal;color:#9da0a4}
-#rrefl{left:24px;top:672px;width:456px;height:110px;-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 80%);mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 80%)}
+#rrefl{left:24px;top:672px;width:456px;height:18px;-webkit-mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 100%);mask-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,0) 100%)}
 #rrefl i{position:absolute;top:0;width:88px;height:110px;border-radius:14px 14px 0 0;background:linear-gradient(#9a9ea3,#c8cbcf);opacity:.3}
 /* the hook word and the chapter name share one slot (the title changes in place, ref 32) */
 #nm{left:26px;top:164px;width:500px;height:150px}
@@ -64,22 +64,36 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 #rail{left:32px;top:126px;width:484px;height:36px}
 #pill{left:0;top:0;height:36px;border-radius:18px;background:#f2f2f0}
 .ri{position:absolute;top:0;height:36px;font:500 18px/36px var(--m);letter-spacing:.06em;white-space:nowrap;color:#8f9296;text-align:center}
-/* the hero: one Mac mini, 58 % of the width, lit from above, a floor reflection and one cable with data pulses */
-#mini{left:113px;top:404px;width:314px;height:330px;transform:scale(1.032);transform-origin:157px 0}
-#body{left:0;top:0;width:314px;height:290px;transform-origin:157px 120px}
-#top{left:0;top:0;width:314px;height:132px;border-radius:40px/17px;background:radial-gradient(ellipse 34% 30% at 34% 34%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),radial-gradient(ellipse 60% 85% at 38% 30%,#eef0f2 0%,#d9dce0 40%,#c3c7cb 80%,#b3b7bc 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.14),inset 0 -10px 14px -10px rgba(0,0,0,.25)}
-#face{left:0;top:118px;width:314px;height:118px;transform-origin:50% 0;border-radius:0 0 40px 40px/0 0 17px 17px;overflow:hidden}
-.fc{position:absolute;left:0;top:0;width:314px;height:118px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,rgba(0,0,0,.3)),linear-gradient(#bcc0c4,#a2a6ab 40%,#83878c);box-shadow:inset 0 14px 10px -12px rgba(255,255,255,.6)}
-.fc .p{position:absolute;top:50px;width:30px;height:12px;border-radius:6px;background:#060607;box-shadow:inset 0 1.5px 2px rgba(0,0,0,.9),0 0 0 1.2px #7d8186,0 1.2px 0 1.2px rgba(255,255,255,.6)}
-.fc .p b{position:absolute;left:6px;top:4.5px;width:18px;height:3px;border-radius:2px;background:#4a4e53}
-#led{left:282px;top:54px;width:5px;height:5px;border-radius:50%;background:#f7f4ea;box-shadow:0 0 6px 2px rgba(255,246,220,.55)}
-#foot{left:24px;top:232px;width:266px;height:9px;border-radius:0 0 30px 30px/0 0 9px 9px;background:linear-gradient(#2c2e31,#1a1b1d)}
-#refl{left:0;top:242px;width:314px;height:100px;transform:scaleY(-1);transform-origin:50% 0;opacity:.4;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 75%);mask-image:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 75%)}
-#refl div{position:absolute;left:0;top:-18px;width:314px;height:118px;border-radius:0 0 40px 40px/0 0 17px 17px;background:linear-gradient(#b7bbbf,#878b90)}
-#shd{left:-10px;top:226px;width:334px;height:34px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.7),rgba(0,0,0,0) 70%)}
+/* the hero: one Mac mini as a real 3D box (CSS 3D, render 3, client 7 Dec: "object depth ... angles"): rounded corners from strips, each face shaded
+   from its angle to a fixed key light, a moving specular spot on the top, a mirrored box under it as the floor reflection, a contact shadow */
+#mini{left:0;top:0;width:540px;height:960px}
+#m3,#m3s{left:0;top:0;width:540px;height:960px;perspective:900px;perspective-origin:270px 330px}
+#msc,#msc2{left:270px;top:514px;width:0;height:0;transform-style:preserve-3d}
+#mmir{left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.mf{position:absolute;background:linear-gradient(#c9ccd0,#a9adb2 45%,#8c9095);box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+.mf.k{background:linear-gradient(#cdd0d4,#aeb2b7 50%,#93979c);box-shadow:none}
+.mf .sd{position:absolute;left:0;top:0;width:100%;height:100%;background:#0d0e10;opacity:0}
+.mf.r{background:linear-gradient(to top,rgba(160,164,170,.34),rgba(160,164,170,.08) 55%,rgba(160,164,170,0) 85%);box-shadow:none}
+.mf.r .sd{background:#141414}
+#mtop{position:absolute;border-radius:22px;background-image:radial-gradient(ellipse 95px 75px,rgba(255,255,255,.55),rgba(255,255,255,0) 100%),radial-gradient(ellipse 70% 90% at 38% 30%,#dfe2e5 0%,#c9ccd0 45%,#b2b6bb 80%,#9fa3a8 100%);background-repeat:no-repeat;background-size:190px 150px,100% 100%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 0 14px rgba(0,0,0,.12)}
+#mspec{position:absolute;width:190px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 68%)}
+.mf .p{position:absolute;top:44px;width:28px;height:11px;border-radius:6px;background:#060607;box-shadow:inset 0 1.5px 2px rgba(0,0,0,.9),0 0 0 1.2px #7d8186,0 1.2px 0 1.2px rgba(255,255,255,.6)}
+.mf .p b{position:absolute;left:6px;top:4px;width:16px;height:3px;border-radius:2px;background:#4a4e53}
+.mf .p i{position:absolute;left:-4px;top:-4px;width:36px;height:19px;border-radius:10px;opacity:0;box-shadow:0 0 0 2px rgba(225,238,255,.95),0 0 14px 4px rgba(200,228,255,.85)}
+.mf .p.t i{box-shadow:0 0 0 2px rgba(255,205,130,.95),0 0 16px 5px rgba(245,180,80,.95)}
+.mk{position:absolute;left:14px;top:6px;width:1px;height:1px}
+#led{left:188px;top:48px;width:5px;height:5px;border-radius:50%;background:#f7f4ea;box-shadow:0 0 6px 2px rgba(255,246,220,.55)}
+#shd{display:none;left:0;top:0;width:340px;height:60px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
 #cab{left:0;top:0;width:540px;height:960px;overflow:visible}
+/* the three depth layers (L3c): back (floor grid, glow) 1x, hero 1.5x, front (bokeh, the speed chip) 2x on every sideways move */
+#floor{left:-60px;top:545px;width:660px;height:190px;opacity:.85;background-image:linear-gradient(90deg,rgba(255,236,205,.07) 1px,transparent 1px),linear-gradient(rgba(255,236,205,.05) 1px,transparent 1px);background-size:60px 60px,60px 30px;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);transform-origin:50% 0;transform:perspective(500px) rotateX(58deg)}
+#bok{left:0;top:0;width:540px;height:960px}
+#bok i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,232,200,.55),rgba(255,232,200,0) 70%)}
+#chip{left:0;top:0;width:292px;height:58px;padding:4px 16px 0 14px;border-radius:14px;background:rgba(20,22,24,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.45);white-space:nowrap;font:800 36px/50px var(--f);letter-spacing:-.03em;color:#e6f0fa}
+#chip small{font:500 18px/20px var(--m);letter-spacing:.04em;color:#9da0a4;margin-left:6px}
+#chip em{font:600 18px/20px var(--m);font-style:normal;color:var(--amb);margin-left:10px}
 /* the compare grid the top face unfolds into */
-#grid{left:24px;top:318px;width:456px;height:330px;border-radius:18px;background:linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,.8);overflow:hidden}
+#grid{left:24px;top:334px;width:456px;height:330px;border-radius:18px;background:linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,.8);overflow:hidden}
 #gin{left:0;top:0;width:456px;height:330px}
 #hot{left:284px;top:10px;width:162px;height:310px;border-radius:13px;background:radial-gradient(ellipse 80% 45% at 50% 30%,rgba(245,180,80,.30),rgba(245,180,80,0) 100%),linear-gradient(#2a2117,#141210);box-shadow:inset 0 2px 0 rgba(255,190,95,.85),inset 0 0 30px rgba(245,180,80,.22),0 0 34px rgba(245,180,80,.35)}
 .gh{position:absolute;top:22px;font:500 18px/20px var(--m);letter-spacing:.08em;color:#55595f;text-align:center;width:150px}
@@ -95,11 +109,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 </style>
 </head>
 <body>
-<div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px;will-change:transform">
+<div id="cam" class="a" data-fit="free" style="left:0;top:0;width:540px;height:960px">
+<div id="Lb" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
 <div id="bg" class="a"></div>
+<div id="floor" class="a"></div>
 <div id="lp" class="a"></div>
 <div id="pool" class="a"></div><div id="pc" class="a"></div><div id="pw" class="a"></div>
-<div id="dust" class="a" aria-hidden="true"></div>
+</div>
+<div id="Lh" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
 <div id="rrefl" class="a"><i style="left:0"></i><i style="left:107px"></i><i style="left:214px"></i><i style="left:321px"></i><i style="left:428px"></i></div>
 <div id="row" class="a" data-subject>
   <div id="rowbg" class="a"></div>
@@ -118,22 +135,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
 </div>
 <div id="mini" class="a">
   <div id="shd" class="a"></div>
-  <div id="refl" class="a"><div></div></div>
-  <div id="body" class="a">
-    <div id="foot" class="a"></div>
-    <div id="face" class="a">
-      <div class="fc" id="fF"><div class="p" style="left:34px"><b></b></div><div class="p" style="left:70px"><b></b></div>
-        <div class="a" style="left:106px;top:52px;width:10px;height:10px;border-radius:50%;background:#060607;box-shadow:inset 0 1.5px 2px rgba(0,0,0,.9),0 .8px 0 rgba(255,255,255,.55)"></div><div id="led" class="a"></div></div>
-      <div class="fc" id="fB"><div class="a" style="left:24px;top:47px;width:20px;height:20px;border-radius:50%;background:#0b0b0c;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 .8px 0 rgba(255,255,255,.5)"><i class="a" style="left:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#2e3135"></i></div>
-        <div class="a" style="left:56px;top:46px;width:28px;height:20px;border-radius:3px;background:#0b0b0c;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 .8px 0 rgba(255,255,255,.5)"></div>
-        <div class="a" style="left:94px;top:51px;width:36px;height:12px;background:#0b0b0c;clip-path:polygon(0 0,100% 0,100% 55%,88% 100%,12% 100%,0 55%)"></div>
-        <div class="p" style="left:148px"><b></b></div><div class="p" style="left:186px"><b></b></div><div class="p" style="left:224px"><b></b></div>
-        <div class="a" style="left:264px;top:40px;width:34px;height:34px;border-radius:50%;background:repeating-radial-gradient(circle,#7f8388 0 1.2px,#8d9196 1.2px 3px);opacity:.55"></div></div>
-    </div>
-    <div id="top" class="a"></div>
-  </div>
+  <div id="m3s" class="a"><div id="msc2" class="a"><div id="mmir" class="a"></div></div></div>
+  <div id="m3" class="a"><div id="msc" class="a"></div></div>
 </div>
-<svg id="cab" class="a" viewBox="0 0 540 960"><path id="cp" d="M 0 0" fill="none" stroke="#2b2d30" stroke-width="9" stroke-linecap="round"/><path id="cph" d="M 0 0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-2)"/><g id="pl"></g><rect id="boot" x="-17" y="-8" width="34" height="16" rx="5" fill="#2e3034" stroke="rgba(255,255,255,.22)" stroke-width="1"/></svg>
 <div id="grid" class="a">
   <div id="gtop" class="a" style="left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse 34% 30% at 34% 34%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),radial-gradient(ellipse 60% 85% at 38% 30%,#eef0f2 0%,#d9dce0 40%,#c3c7cb 80%,#b3b7bc 100%)"></div>
   <div id="gin" class="a">
@@ -148,6 +152,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
   </div>
 </div>
 </div>
+<div id="Lf" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
+<div id="dust" class="a" aria-hidden="true"></div>
+<div id="bok" class="a" aria-hidden="true"></div>
+</div>
+</div>
+<svg id="cab" class="a" viewBox="0 0 540 960"><defs><filter id="mb" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur id="mbs" stdDeviation="0 0"/></filter><filter id="mb2" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur id="mbs2" stdDeviation="0 0"/></filter></defs><path id="ld" d="M 0 0" fill="none" stroke="rgba(242,242,240,.55)" stroke-width="1.5" stroke-dasharray="3 4"/><path id="cp" d="M 0 0" fill="none" stroke="#2b2d30" stroke-width="9" stroke-linecap="round"/><path id="cph" d="M 0 0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-2)"/><g id="pl"></g><rect id="boot" x="-17" y="-8" width="34" height="16" rx="5" fill="#2e3034" stroke="rgba(255,255,255,.22)" stroke-width="1"/></svg>
+<div id="chip" class="a" data-key="chip"><span id="chn">10</span><small id="chu">Gb/s</small><em id="chd"></em></div>
 <div id="rail" class="a"><div id="pill" class="a"></div><div class="ri" id="r0">01 FRONT</div><div class="ri" id="r1">02 BACK</div><div class="ri" id="r2">03 PLUG</div></div>
 <div id="nm" class="a" data-hook><div id="nh" class="a"><div class="nm" id="hA"></div><div class="nm" id="hB"></div></div><div id="np" class="a"><div class="nm" id="pA"></div><div class="nm" id="pB"></div></div></div>
 <div id="band" class="a" data-band></div>
@@ -692,22 +703,48 @@ var KM = (function(){
   // the voice, 38 words; facts from Apple's Mac mini Technical Specifications (apple.com/mac-mini/specs), read 6 Dec 2026: front, two USB-C ports with
   // USB 3 (up to 10Gb/s); back, three Thunderbolt 4 (up to 40Gb/s, M6) or Thunderbolt 5 (up to 120Gb/s, M5 Pro) ports; displays over Thunderbolt and HDMI
   var TEXT = "These five ports look identical. They're not. On a Mac mini, both front ports top out at ten gigabits. The back three are Thunderbolt: at least forty, and they run displays. Fast drives and displays belong in the back.", DUR = 17.1;
-  var AT = [1.5, null, 5.05, 9.05, 13.35];   // sentence starts (the config's voice.at): the voice waits for each beat's move to settle
-  var AMB = '#f5b450', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, EIN = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }, IO = E.inOut3, TAU = Math.PI * 2;
-  var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .08);
-  var ROW = { x: 24, y: 318, w: 456, h: 350, r: 16 }, TOPF = { x: 108, y: 404, w: 324, h: 136, r: 18 }, GRID = { x: 24, y: 318, w: 456, h: 330, r: 18 };
+  var AT = [1.5, null, 5.05, 9.05, 13.35];   // sentence starts (the config's voice.at)
+  var AMB = '#f5b450', EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f, IO = E.inOut3, TAU = Math.PI * 2;
+  var V, PH, A = {}, LAST = {};
+  var ROW = { x: 24, y: 334, w: 456, h: 334 }, GRID = { x: 24, y: 334, w: 456, h: 330, r: 18 };
   var NAMES = [
     ['Same?', 'Five USB-C ports. One Mac.'],
     ['Front.', 'USB 3 · up to <b>10 Gb/s</b>'],
     ['Back.', 'Thunderbolt · <i>40+ Gb/s</i>'],
     ['<b>Back.</b>', 'Fast drives and screens go here.']];
   var RI = [{ x: 0, w: 132 }, { x: 150, w: 118 }, { x: 286, w: 118 }];
-  var PORTF = { x: 158, y: 585 }, PORTB = { x: 275, y: 585 };   // the cable's port on the front view (first USB-C) and the back view (first Thunderbolt), screen px
-  var DUST = []; (function(){ var s = 17; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; for (var i = 0; i < 18; i++) DUST.push({ x: 60 + r() * 420, y: 250 + r() * 380, a: .08 + r() * .2, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .8 }); })();
+  // render 3 (client 7 Dec: depth, angles, sideways moves): the set slides sideways between chapters; back, hero and front layers travel 360, 540 and
+  // 720 px a chapter (parallax 1 : 1.5 : 2). Every offset comes back to a whole tile at the end, so the last frame is frame 0.
+  var SH = 540, MW = 240, MD = 240, MH = 96, MR = 22, LY = -40;   // the Mac mini box (css px), corner radius, the key light's direction (deg, from the left front)
+  var DUST = [], BOK = []; (function(){ var s = 17; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    for (var i = 0; i < 18; i++) DUST.push({ x: r() * 675, y: 250 + r() * 360, a: .1 + r() * .22, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .9 });
+    for (var j = 0; j < 7; j++) BOK.push({ x: r() * 675, y: 200 + r() * 380, d: 18 + r() * 34, a: .18 + r() * .22, ph: r() * TAU }); })();
   DUST.forEach(function(){ $('dust').appendChild(document.createElement('i')); });
+  BOK.forEach(function(b){ var e = document.createElement('i'); e.style.width = e.style.height = b.d.toFixed(1) + 'px'; $('bok').appendChild(e); });
   var NP = 5; for (var pi = 0; pi < NP; pi++) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', '3'); $('pl').appendChild(c); }
+  // ---- the Mac mini as a 3D box: 4 flat sides + 3 strips per rounded corner, the top, a contact shadow on the floor, and the mirrored sides (reflection) ----
+  var PIECES = [], FW = MW - 2 * MR, FD = MD - 2 * MR;
+  var FRONT = '<div class="p" style="left:18px"><b></b><i></i><span class="mk" id="mkF"></span></div><div class="p" style="left:50px"><b></b><i></i></div>' +
+    '<div class="a" style="left:88px;top:45px;width:10px;height:10px;border-radius:50%;background:#060607;box-shadow:inset 0 1.5px 2px rgba(0,0,0,.9),0 .8px 0 rgba(255,255,255,.55)"></div><div id="led" class="a"></div>';
+  var BACK = '<div class="a" style="left:8px;top:40px;width:18px;height:18px;border-radius:50%;background:#0b0b0c;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 .8px 0 rgba(255,255,255,.5)"><i class="a" style="left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#2e3135"></i></div>' +
+    '<div class="a" style="left:34px;top:41px;width:24px;height:17px;border-radius:3px;background:#0b0b0c;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 .8px 0 rgba(255,255,255,.5)"></div>' +
+    '<div class="a" style="left:64px;top:45px;width:30px;height:10px;background:#0b0b0c;clip-path:polygon(0 0,100% 0,100% 55%,88% 100%,12% 100%,0 55%)"></div>' +
+    '<div class="p t" style="left:102px"><b></b><i></i><span class="mk" id="mkB"></span></div><div class="p t" style="left:132px"><b></b><i></i></div><div class="p t" style="left:162px"><b></b><i></i></div>';
+  function piece(host, w, cx, cz, th, cls, html, mir){ var el = document.createElement('div'); el.className = 'mf ' + cls + (mir ? ' r' : '');
+    el.style.cssText = 'left:' + (-w / 2).toFixed(2) + 'px;top:' + (-MH / 2) + 'px;width:' + w.toFixed(2) + 'px;height:' + MH + 'px;transform:translate3d(' + cx + 'px,0,' + cz + 'px) rotateY(' + th + 'deg) translateZ(' + (cls === 'k' ? MR : 0) + 'px)';
+    el.innerHTML = (mir ? '' : html || '') + '<div class="sd"></div>'; host.appendChild(el); PIECES.push({ el: el, sd: el.lastChild, th: th, mir: mir }); return el; }
+  function sides(host, mir){
+    piece(host, FW, 0, MD / 2, 0, 'f', FRONT, mir); piece(host, FD, MW / 2, 0, 90, 'f', '', mir); piece(host, FW, 0, -MD / 2, 180, 'f', BACK, mir); piece(host, FD, -MW / 2, 0, -90, 'f', '', mir);
+    var sw = 2 * MR * Math.tan(Math.PI / 12) * 1.12;
+    [[1, 1, 0], [1, -1, 90], [-1, -1, 180], [-1, 1, 270]].forEach(function(q){ [15, 45, 75].forEach(function(a){ piece(host, sw, q[0] * (MW / 2 - MR), q[1] * (MD / 2 - MR), q[2] + a, 'k', '', mir); }); }); }
+  (function(){ var sc = $('msc'), mm = $('mmir');
+    var fl = document.createElement('div'); fl.className = 'a'; fl.id = 'mflr'; fl.style.cssText = 'left:' + (-(MW + 70) / 2) + 'px;top:' + (-(MD + 70) / 2) + 'px;width:' + (MW + 70) + 'px;height:' + (MD + 70) + 'px;border-radius:60px;background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,.42) 62%,rgba(0,0,0,0) 100%);transform:translateY(' + (MH / 2 + 1) + 'px) rotateX(90deg)';
+    mm.style.transform = 'translateY(' + MH + 'px) scaleY(-1)'; sides(mm, true); $('msc2').appendChild(fl); sides(sc, false);
+    var tp = document.createElement('div'); tp.id = 'mtop'; tp.style.cssText = 'left:' + (-MW / 2) + 'px;top:' + (-MD / 2) + 'px;width:' + MW + 'px;height:' + MD + 'px;transform:rotateX(90deg) translateZ(' + (MH / 2) + 'px)';
+    sc.appendChild(tp); })();
+  var PF = $('msc').querySelectorAll('.mf.f:not(.r)'), FPORTS = PF[0].querySelectorAll('.p'), BPORTS = PF[2].querySelectorAll('.p');
   function fakeWords(){ var T = TEXT.split(/\s+/), t = AT[0], o = [], sn = 0; T.forEach(function(w, i){ if (i > 0 && /[.?]$/.test(T[i - 1])) { sn++; if (AT[sn] != null) t = Math.max(t, AT[sn]); } var d = .12 + w.length * .035; o.push({ w: w.replace(/[^\w'-]/g, ''), s: t, e: t + d }); t += d + (/[.?]$/.test(w) ? .38 : /[,:]$/.test(w) ? .14 : .05); }); return o; }
-  function cablePath(p){ return 'M ' + p.x + ' ' + p.y + ' C ' + p.x + ' ' + (p.y + 48) + ', ' + (p.x + 14) + ' ' + (p.y + 76) + ', ' + (p.x + 72) + ' ' + (p.y + 79) + ' L 580 ' + (p.y + 81); }
+  function cablePath(p){ return 'M ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' C ' + p.x.toFixed(1) + ' ' + (p.y + 48).toFixed(1) + ', ' + (p.x + 14).toFixed(1) + ' ' + (p.y + 76).toFixed(1) + ', ' + (p.x + 72).toFixed(1) + ' ' + (p.y + 79).toFixed(1) + ' L 556 ' + (p.y + 81).toFixed(1); }
   function anchors(words){
     V = KM.voice(TEXT, .1, words && words.length ? words : fakeWords()); PH = [];
     V.phrases(5).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 22) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });   // 32 css captions (64 px at 1080), one line of at most 22 characters
@@ -715,99 +752,156 @@ var KM = (function(){
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s = S; A.end = V.end;
     A.rev = Math.min(2.45, Math.max(1.6, at('identical', 1, 2.4) - .15));   // beat 1's one move: the speeds rise into the cards (payoff by 2.9 s)
-    A.ch1 = (S[2] || 4.95) - .6;    // beat 2: the row folds into the Mac mini's top face, the title rolls to "Front."
-    A.ch2 = (S[3] || 9.05) - .35;   // chapter 02: the pill slides, the title rolls, the Mac mini turns round
-    A.ch3 = (S[4] || 13.35) - .4;   // beat 3: the pill slides, the top face unfolds into the grid
-    A.loop = DUR - .85;
-    A.hot = Math.min(A.loop - 1.6, Math.max(A.ch3 + 1.3, at('back', 2, A.ch3 + 2) - .08));   // held 1.6 s or more before the loop   // the BACK column's dark plate rises on the last word
-    A.loop = DUR - .85;             // back to frame 0: the grid folds into the five cards, the title rolls to "Same?"
+    A.ch1 = (S[2] || 4.95) - .6;    // sideways push 1: the cards slide out left, the Mac mini slides in from the right, turning to face us
+    A.ch2 = (S[3] || 9.05) - .35;   // chapter 02: the camera orbits, the Mac mini turns 132 deg to its back (after a riser and a near-silent beat)
+    A.ch3 = (S[4] || 13.35) - .4;   // sideways push 2: the Mac mini slides out left, the grid slides in
+    A.loop = DUR - .85;             // sideways push 3: the grid slides out, the five cards slide back in (the last frame is frame 0)
+    A.hot = Math.min(A.loop - 1.6, Math.max(A.ch3 + 1.3, at('back', 2, A.ch3 + 2) - .08));   // the BACK column's dark plate rises on the last word
+    // what the voice names reacts on its word (L3a)
+    A.five = at('five', 1, 1.6); A.not = at('not', 1, 3); A.front = Math.max(A.ch1 + .7, at('front', 1, A.ch1 + 1.3)); A.ten = Math.max(A.front + .6, at('ten', 1, A.front + 1.3));
+    A.three = Math.max(A.ch2 + .7, at('three', 1, A.ch2 + .7)); A.tb = Math.max(A.three + .3, at('thunderbolt', 1, A.three + .4)); A.forty = Math.max(A.tb + .5, at('forty', 1, A.tb + .9));
+    A.disp = Math.max(A.forty + .4, at('displays', 1, A.forty + .7)); A.drives = Math.max(A.ch3 + .6, at('drives', 1, A.ch3 + .7)); A.disp2 = Math.max(A.drives + .35, at('displays', 2, A.drives + .5));
+    A.plugF = A.front + .3;
     window.COVER = 0.4; window.ANCH = A;
-    // deliberate calm holds (owner chat, 6 Dec: fewer, calmer beats, each held still and readable 1.5 s+); dust, light, LED and cable pulses keep them alive
-    window.HOLDS = [[1.2, A.rev], [A.rev + .6, A.ch1], [A.ch1 + 1, A.ch2], [A.ch2 + .9, A.ch3], [A.ch3 + 1.1, A.hot], [A.hot + .55, A.loop - .45]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
-    // ---- sound: our audio kit as it is; each picture event has its cue on its frame ----
-    KM.cue({ t: 0, k: 'hit', g: 0.27, p: -.3 }); [0, 1, 2, 3, 4].forEach(function(i){ KM.cue({ t: .3 + .15 * i, k: 'tick', g: .08, p: 14 + i }); });   // the five rims light one by one KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
-    KM.cue({ t: A.rev, k: 'swish', d: .4, g: .22, p: .4 }); [0, 1, 2, 3, 4].forEach(function(i){ KM.cue({ t: A.rev + .3 + i * .03, k: 'tick', g: .1, p: i < 2 ? 12 + i : 17 + i }); }); KM.cue({ t: A.rev + .42, k: 'pop', g: .24, p: 5 });
-    KM.cue({ t: A.ch1, k: 'move', d: .5, g: .3, dir: 1, x: 255, x2: 255, r: .25 }); KM.cue({ t: A.ch1 + .05, k: 'tick', g: .12, p: 15 }); KM.cue({ t: A.ch1 + .5, k: 'snap', g: .26, p: 6 });
-    KM.cue({ t: A.ch1 + .48, k: 'swish', d: .32, g: .18, p: 1 }); KM.cue({ t: A.ch1 + .8, k: 'tick', g: .14, p: 18 }); KM.cue({ t: A.ch1 + .85, k: 'tick', g: .12, p: 16 });
-    KM.cue({ t: A.ch2, k: 'tick', g: .14, p: 17 }); KM.cue({ t: A.ch2 + .05, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.ch2 + .36, k: 'swish', d: .45, g: .24, p: .7 }); KM.cue({ t: A.ch2 + .8, k: 'hit', g: 0.234, p: .4 });
-    KM.cue({ t: A.ch3, k: 'tick', g: .14, p: 19 }); KM.cue({ t: A.ch3 + .05, k: 'tick', g: .1, p: 15 }); KM.cue({ t: A.ch3 + .36, k: 'move', d: .5, g: .3, dir: 1, x: 255, x2: 255, r: .25 }); KM.cue({ t: A.ch3 + .86, k: 'snap', g: .26, p: 7 });
-    [0, 1, 2].forEach(function(i){ KM.cue({ t: A.ch3 + .8 + i * .08, k: 'tick', g: .1, p: 15 + i }); });
-    KM.cue({ t: A.hot, k: 'hit', g: 0.27, p: .6 }); KM.cue({ t: A.hot + .02, k: 'resolve', g: 0.306, x: 300, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .22, p: 5 });
-    KM.cue({ t: A.loop - .35, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.loop, k: 'swish', d: .5, g: .26, p: -.6 }); KM.cue({ t: A.loop + .55, k: 'tick', g: .1, p: 12 });
-    KM.declare(A.ch1, A.ch1 + .85, 'morph'); KM.declare(A.ch2, A.ch2 + .85, 'morph'); KM.declare(A.ch3, A.ch3 + .9, 'morph'); KM.declare(A.loop, A.loop + .6, 'morph');
-    KM.mark($('row'), 'tree', 'the rise swish, ticks and pop; the fold move and snap'); KM.mark($('mini'), 'tree', 'the unfold swish, the turn swish and hit'); KM.mark($('grid'), 'tree', 'the fold move, snap and row ticks; the plate hit and chord');
-    KM.mark($('rail'), 'tree', 'a tick on each pill slide'); KM.mark($('nm'), 'tree', 'a tick on each title roll'); KM.mark($('cab'), 'tree', 'data pulses: ambient, no cue; the cable draws with the unfold swish');
-    KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('lp'), 'self', 'ambient light'); KM.mark($('pool'), 'self', 'ambient light'); KM.mark($('dust'), 'tree', 'ambient dust in the light, no cue'); KM.mark($('cam'), 'self', 'no camera move');
+    window.HOLDS = [[1.2, A.rev], [A.rev + .6, A.ch1], [A.ch1 + .9, A.ch2 - .3], [A.ch2 + 1, A.ch3], [A.ch3 + .7, A.hot], [A.hot + .55, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
+    // ---- sound (client 7 Dec: "more ticks, snaps, swooshes, clicks"; premium-standard Sound detail): hero cues in 3 layers (transient + body 15 ms later +
+    // a short tail), pitch and level varied on repeats, swooshes panned with the set, micro ticks on counts, a riser and a near-silent beat before the back ----
+    var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
+    function hero(t, o){ o = o || {}; var x = o.x || 270;
+      KM.cue({ t: t, k: o.tk || 'tick', g: vg(o.tg || .11), p: vp(o.tp == null ? 15 : o.tp), x: x });                                          // transient (2-8 kHz)
+      KM.cue({ t: t + .015, k: 'thud', g: vg(o.bg || .14), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: x });                                       // body (80-400 Hz)
+      KM.cue({ t: t + .03, k: 'swish', d: o.td || .26, g: vg(o.ag || .07), p: .2, x: x, x2: o.x2 || x, r: .3 }); }                          // tail (air into the room)
+    function micro(t, x, p, g){ KM.cue({ t: t, k: 'tick', g: vg(g || .045), p: vp(p), x: x }); }
+    function push(t0, x0, x1){ KM.cue({ t: t0, k: 'move', d: .6, g: .26, dir: 1, x: x0, x2: x1, r: .22 }); KM.cue({ t: t0 + .3, k: 'swish', d: .42, g: vg(.19), p: .5, x: x0, x2: x1 }); }
+    KM.cue({ t: 0, k: 'hit', g: 0.25, p: -.3 });
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(.12 + .12 * i, 68 + 91 * i, 14 + i, .07); });                                                     // the five rims light one by one from 0.12 s
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.five + .06 * i, 68 + 91 * i, 17 + i, .04); });                                                  // "five": the rims pulse again
+    KM.cue({ t: A.rev, k: 'swish', d: .4, g: .2, p: .4, x: 60, x2: 480 }); [0, 1, 2, 3, 4].forEach(function(i){ micro(A.rev + .3 + i * .03, 68 + 91 * i, i < 2 ? 12 + i : 17 + i, .08); }); hero(A.rev + .42, { tk: 'pop', tg: .2, tp: 5, bg: .12 });
+    [2, 3, 4].forEach(function(i){ micro(A.not + .05 * (i - 2), 68 + 91 * i, 19 + i, .05); });                                                   // "not": the three back rims flash amber
+    push(A.ch1, 470, 70); hero(A.ch1 + .6, { tk: 'click', tg: .16, bg: .15, bp: -3, x: 300 }); micro(A.ch1 + .05, 300, 15, .06);
+    micro(A.ch1 + .6, 120, 18, .07); micro(A.ch1 + .68, 140, 16, .06);                                                                            // the rail drops in, the title rolls
+    micro(A.front, 190, 19, .07); micro(A.front + .09, 210, 21, .06);                                                                            // "front": the two front ports light
+    hero(A.plugF, { tk: 'snap', tg: .2, tp: 6, bg: .16, bp: -2, x: 200, x2: 240 }); micro(A.plugF + .02, 200, 22, .05);                          // the cable plugs in: snap + thud + click
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.ten + .07 * i, 330, 15 + 2 * i, .04); }); KM.cue({ t: A.ten + .36, k: 'blip', g: .12, p: 3, x: 330 });   // "ten": the chip counts 2-4-6-8-10
+    KM.cue({ t: A.ch2 - .3, k: 'riser', d: .55, g: .15, p: -.2 });                                                                               // riser, then near silence (the bed dips 10 dB)
+    micro(A.ch2, 300, 17, .07); micro(A.ch2 + .05, 300, 13, .05);                                                                                // the pill slides
+    KM.cue({ t: A.ch2, k: 'move', d: 1, g: .3, dir: 1, x: 400, x2: 140, r: .25 }); KM.cue({ t: A.ch2 + .5, k: 'whoosh', d: .6, g: .2, p: .3, x: 380, x2: 160 });   // the turn, panned with it
+    hero(A.ch2 + 1, { tk: 'click', tg: .15, bg: .2, bp: -4, td: .32, ag: .09, x: 270 }); KM.cue({ t: A.ch2 + 1, k: 'hit', g: .17, p: .4 });          // the back lands
+    [0, 1, 2].forEach(function(i){ micro(A.three + .12 * i, 250 + 26 * i, 16 + 2 * i, .06); });                                                  // "three": the three Thunderbolt rims light
+    hero(A.tb, { tk: 'snap', tg: .22, tp: 7, bg: .17, bp: -1, x: 300, x2: 330 }); micro(A.tb + .02, 300, 21, .05);                               // "Thunderbolt": the cable plugs into the back
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.forty + .07 * i, 330, 16 + 2 * i, .04); }); KM.cue({ t: A.forty + .36, k: 'blip', g: .12, p: 5, x: 330 });   // "forty": 8-16-24-32-40+
+    micro(A.disp, 380, 20, .07); KM.cue({ t: A.disp + .03, k: 'blip', g: .1, p: 7, x: 380 });                                                  // "displays"
+    push(A.ch3, 470, 70); micro(A.ch3, 420, 19, .07); micro(A.ch3 + .05, 420, 15, .05); hero(A.ch3 + .6, { tk: 'click', tg: .15, bg: .15, bp: -2, x: 280 });
+    micro(A.drives, 250, 18, .07); micro(A.disp2, 250, 20, .07);                                                                                // the SPEED and SCREEN rows lift on their words
+    KM.cue({ t: A.hot, k: 'hit', g: 0.24, p: .6 }); KM.cue({ t: A.hot + .02, k: 'resolve', g: 0.28, x: 360, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .2, p: 5, x: 360 });
+    micro(A.loop - .3, 300, 13, .06); push(A.loop, 470, 70); hero(A.loop + .6, { tk: 'tick', tg: .09, tp: 12, bg: .1, bp: -5, x: 270 });
+    KM.declare(A.ch1, A.ch1 + .65, 'push'); KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
+    KM.mark($('row'), 'tree', 'the rim ticks, the rise swish, ticks and pop; the push swoosh'); KM.mark($('mini'), 'tree', 'the push swoosh, the port ticks, the plug snaps, the turn whoosh and hit');
+    KM.mark($('grid'), 'tree', 'the push swoosh and landing; the row ticks; the plate hit and chord'); KM.mark($('chip'), 'tree', 'micro ticks on the count, a blip on its last number');
+    KM.mark($('rail'), 'tree', 'a tick on each pill slide'); KM.mark($('nm'), 'tree', 'a tick on each title roll'); KM.mark($('cab'), 'tree', 'the plug snaps; data pulses ambient');
+    KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('lp'), 'self', 'ambient light'); KM.mark($('pool'), 'self', 'ambient light'); KM.mark($('dust'), 'tree', 'front layer: rides the push swoosh');
+    KM.mark($('bok'), 'tree', 'front layer: rides the push swoosh'); KM.mark($('floor'), 'self', 'back layer: rides the push swoosh'); KM.mark($('cam'), 'self', 'the layers ride the push swooshes');
+    ['Lb', 'Lh', 'Lf'].forEach(function(id){ KM.mark($(id), 'self', 'camera layer'); });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish({ bed: { bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }   // our audio kit unchanged (as watch-unlock)
+    KM.publish({ bed: { dips: [[A.ch2 - .32, A.ch2 + .02, 10]], bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .46; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }
   }
   function box(el, b){ el.style.left = b.x.toFixed(2) + 'px'; el.style.top = b.y.toFixed(2) + 'px'; el.style.width = b.w.toFixed(2) + 'px'; el.style.height = b.h.toFixed(2) + 'px'; el.style.borderRadius = b.r.toFixed(2) + 'px'; }
-  function lerpB(a, b, k){ return { x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), w: mix(a.w, b.w, k), h: mix(a.h, b.h, k), r: mix(a.r, b.r, k) }; }
-  // the title slot: which state, and the roll (old block up and out, new block up from below, 0.35 s, inside the slot's clip)
+  // the title slot: which state
   function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.loop ? 3 : 0; }
+  function bump(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + (d || .4))); }
+  function screenOf(el){ var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   function seek(t){
-    t = Math.max(0, Math.min(DUR, t)); var i, k, u = t / DUR;
-    var pz = Math.sin(Math.PI * P(t, A.ch1 - .3, A.loop + .45)), cz = 1 + 2 * BR * pz * pz;   /* the push lives between the first fold and the loop, so frame 0's cards never move toward the edges */ $('cam').style.transformOrigin = '400px 640px'; $('cam').style.transform = 'scale(' + cz.toFixed(5) + ')';
-    // ---- the set's own life (periodic over the reel, so the last frame is frame 0): light breathing, dust in the light ----
-    var LPX = [[0, 270, 440], [A.ch1, 270, 470], [A.ch3, 270, 450], [A.loop, 270, 440]], lx = LPX[0][1], ly = LPX[0][2];
-    for (i = 1; i < LPX.length; i++) { var lq = IO(P(t, LPX[i][0], LPX[i][0] + .6)); lx = mix(lx, LPX[i][1], lq); ly = mix(ly, LPX[i][2], lq); }
-    $('lp').style.opacity = (.78 + .22 * Math.sin(TAU * u * 2)).toFixed(3); $('lp').style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px)';
-    [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
-    // ---- the five cards (beat 1) and the two folds that use them: row -> top face (ch1), grid -> row (loop) ----
-    var f1 = IO(P(t, A.ch1, A.ch1 + .5)), g1 = IO(P(t, A.ch1, A.ch1 + .3)), lb = IO(P(t, A.loop - .1, A.loop + .35)), lg = IO(P(t, A.loop + .05, A.loop + .25));
-    var inLoop = t >= A.loop - .1, rowOn = t < A.ch1 + .5 || inLoop;
-    var gap = 3 * (inLoop ? lg : 1 - g1), cover = inLoop ? 1 - lg : g1;
-    $('row').style.visibility = rowOn ? 'visible' : 'hidden';
-    box($('row'), inLoop ? lerpB(GRID, ROW, lb) : lerpB(ROW, TOPF, f1));
-    var rw = parseFloat($('row').style.width), rh = parseFloat($('row').style.height), cw = (rw - 4 * gap) / 5;
-    for (i = 0; i < 5; i++) { var c = $('c' + i); c.style.left = (i * (cw + gap)).toFixed(2) + 'px'; c.style.width = cw.toFixed(2) + 'px'; c.style.height = rh.toFixed(2) + 'px'; }
-    for (i = 0; i < 5; i++) { var rk = inLoop ? 0 : IO(P(t, .3 + .15 * i, .6 + .15 * i)) * (1 - cl(g1 * 3)); var cc = $('c' + i); cc.querySelector('u').style.opacity = rk.toFixed(3); cc.querySelector('.rl').style.opacity = (.85 * rk).toFixed(3); var lift = inLoop ? 0 : Math.sin(Math.PI * P(t, .3 + .15 * i, .75 + .15 * i)) * (1 - cl(g1 * 3)); cc.style.transform = 'translateY(' + (-14 * lift).toFixed(2) + 'px)'; }
-    $('rowbg').style.opacity = cl(cover * 1.4).toFixed(3); $('rowbg').style.zIndex = 3;
-    var rr = !inLoop && t < A.ch1 + .2 ? 1 - cl(g1 * 3) : inLoop ? cl(lg) : 0; $('rrefl').style.opacity = rr.toFixed(3); $('rrefl').style.transform = 'translateY(' + (12 * (1 - rr)).toFixed(2) + 'px)';
+    t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
+    // ---- the set position: 0 hook, 1 Mac mini, 2 grid, 3 = frame 0 again; O = the orbit around the Mac mini at chapter 02 ----
+    var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * k); }, SP = function(x){ return SE(P(x, A.ch1, A.ch1 + .6)) + SE(P(x, A.ch3, A.ch3 + .6)) + SE(P(x, A.loop, A.loop + .6)); };   // sine ease: half the peak speed of a cubic, so no frame jumps
+    var OE = function(x){ var k = P(x, A.ch2, A.ch2 + 1); return .5 - .5 * Math.cos(Math.PI * k); }, S = SP(t), O = OE(t);   // the turn: 1.0 s, sine ease (a gentler peak spin)
+    // motion blur along the push (L3d: blur on the in-between frames): a horizontal blur set from the set's speed
+    var vpx = Math.abs(SP(t + .01) - SP(t - .01)) / .02 * SH, mbd = Math.min(40, vpx / 30 * .8), mbf = mbd > .3 ? 'url(#mb)' : 'none';
+    $('mbs').setAttribute('stdDeviation', mbd.toFixed(2) + ' 0'); ['row', 'rrefl', 'grid'].forEach(function(id){ $(id).style.filter = mbf; });
+    var ayOf = function(x){ var s2 = SP(x); return -24 - 40 * cl(1 - s2) - 132 * OE(x) + 30 * cl(s2 - 1); }, ayv = Math.abs(ayOf(t + .01) - ayOf(t - .01)) / .02, mb2 = Math.max(mbd, Math.min(9, ayv * .03));
+    $('mbs2').setAttribute('stdDeviation', mb2.toFixed(2) + ' ' + (mb2 * .25).toFixed(2)); $('mini').style.filter = mb2 > .3 && Math.abs(1 - S) < .99 ? 'url(#mb2)' : 'none';   // never a filter on a hidden element (it painted a black patch)
+    // a slow push through the Mac mini chapters (L3c), handed back during the sideways push; each layer scales by its depth
+    var z = .045 * E.inOut3(P(t, A.ch1 + .3, A.ch3)) * (1 - IO(P(t, A.ch3, A.ch3 + .55)));
+    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 520px'; el.style.transform = 'scale(' + (1 + z * q[1]).toFixed(5) + ')'; });
+    var offB = -S * 360 + O * 240, offF = -S * 720 - O * 540;
+    $('floor').style.backgroundPosition = offB.toFixed(2) + 'px 0,' + offB.toFixed(2) + 'px 0';
+    // ---- light: rises in the first 0.32 s (and settles back at the end, so the last frame is frame 0), breathes; dust and bokeh in the front layer ----
+    var lk = .7 + .3 * IO(P(t, 0, .32)) * (1 - IO(P(t, DUR - .32, DUR)));
+    $('lp').style.opacity = ((.78 + .22 * Math.sin(TAU * u * 2)) * lk).toFixed(3); $('lp').style.transform = 'translate(270px,' + (440 + 30 * Math.sin(Math.PI * cl(S / 2))).toFixed(1) + 'px)'; $('pool').style.opacity = (.55 + .45 * lk).toFixed(3);
+    var wrap = function(x){ return ((x % 675) + 675) % 675 - 68; };
+    [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + wrap(d.x + offF + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
+    [].forEach.call($('bok').children, function(el, j){ var b = BOK[j]; el.style.transform = 'translate(' + wrap(b.x + offF).toFixed(2) + 'px,' + (b.y + 10 * Math.sin(TAU * u + b.ph)).toFixed(2) + 'px)'; el.style.opacity = (b.a * (.6 + .4 * Math.sin(TAU * u * 2 + b.ph))).toFixed(3); });
+    // ---- the five cards (beat 1): rims light one by one from 0.12 s, pulse on "five", the speeds rise on "identical"; they slide out left and come back from the right ----
+    var rowX = ((S < 1.5 ? 0 : 3) - S) * SH, rowOn = Math.abs(rowX) < SH - 4;
+    $('row').style.visibility = $('rrefl').style.visibility = rowOn ? 'visible' : 'hidden';
+    $('row').style.transform = $('rrefl').style.transform = 'translateX(' + rowX.toFixed(2) + 'px)'; $('rrefl').style.opacity = 1;
+    var gap = 3, cw = (ROW.w - 4 * gap) / 5, first = S < 1.5;
+    for (i = 0; i < 5; i++) { var cc = $('c' + i); cc.style.left = (i * (cw + gap)).toFixed(2) + 'px'; cc.style.width = cw.toFixed(2) + 'px'; cc.style.height = ROW.h + 'px';
+      var rk = first ? IO(P(t, .12 + .12 * i, .4 + .12 * i)) : 0, pulse = first ? .8 * bump(t, A.five + .06 * i, .32) + (i > 1 ? .9 * bump(t, A.not + .05 * (i - 2), .4) : 0) : 0;
+      cc.querySelector('u').style.opacity = cl(Math.max(rk * (1 - .35 * cl(P(t, A.rev, A.rev + .4))), pulse)).toFixed(3); cc.querySelector('.rl').style.opacity = (.85 * rk).toFixed(3);
+      var lift = first ? Math.sin(Math.PI * P(t, .12 + .12 * i, .57 + .12 * i)) + .4 * bump(t, A.five + .06 * i, .32) : 0; cc.style.transform = 'translateY(' + (-14 * lift).toFixed(2) + 'px)'; }
+    $('rowbg').style.opacity = 0;
     [].forEach.call($('rrefl').children, function(el, j){ el.style.left = (j * (cw + gap)).toFixed(2) + 'px'; el.style.width = cw.toFixed(2) + 'px'; });
-    $('rowbg').style.background = inLoop ? 'linear-gradient(#e7e9eb,#cdd0d4 55%,#b9bdc1)' : 'radial-gradient(ellipse 34% 30% at 34% 34%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),radial-gradient(ellipse 60% 85% at 38% 30%,#eef0f2 0%,#d9dce0 40%,#c3c7cb 80%,#b3b7bc 100%)';
-    // beat 1's one move: the five speed plates rise together into the cards (one strip), gone under the fold
-    var rv = IO(P(t, A.rev, A.rev + .45)), rvOn = t >= A.rev && t < A.loop;
+    var rv = IO(P(t, A.rev, A.rev + .45)), rvOn = t >= A.rev && first;
     $('plates').style.transform = 'translateY(' + (rvOn ? 124 * (1 - rv) : 124).toFixed(2) + 'px)';
-    for (i = 0; i < 5; i++) { var q = $('q' + i); q.style.left = (i * (cw + gap)).toFixed(2) + 'px'; q.style.width = cw.toFixed(2) + 'px'; q.style.top = (rh - 122).toFixed(2) + 'px'; }
-    // the speed shows as LIGHT with the rise: front ports and their floor go cool white, back ports and their floor Thunderbolt amber (glow only)
-    var lit = rvOn ? cl(P(t, A.rev + .1, A.rev + .5)) * (1 - cl(g1 * 3)) : 0; lit = inLoop ? 0 : lit;
+    for (i = 0; i < 5; i++) { var q = $('q' + i); q.style.left = (i * (cw + gap)).toFixed(2) + 'px'; q.style.width = cw.toFixed(2) + 'px'; q.style.top = (ROW.h - 122).toFixed(2) + 'px'; }
+    var lit = rvOn ? cl(P(t, A.rev + .1, A.rev + .5)) : 0;
     [].forEach.call($('row').querySelectorAll('.gl,.port i'), function(el){ el.style.opacity = lit.toFixed(3); });
-    var chap = t >= A.ch1 + .5 && t < A.loop ? (t < A.ch2 + .6 ? 'f' : 'b') : '', cpo = Math.max(lit, chap === 'f' ? cl(P(t, A.ch1 + .6, A.ch1 + .95)) * (1 - cl(P(t, A.ch2 + .4, A.ch2 + .6))) : 0), cwo = Math.max(lit, chap === 'b' ? cl(P(t, A.ch2 + .6, A.ch2 + .9)) * (1 - cl(P(t, A.loop - .3, A.loop))) : 0);
-    $('pc').style.opacity = cpo.toFixed(3); $('pw').style.opacity = cwo.toFixed(3);
-    $('pc').style.transform = 'translateX(30px)'; $('pw').style.transform = 'translateX(-50px)';
-    // ---- the Mac mini (beat 2): top face where the row landed, the front face unfolds down, turns round for chapter 02, folds up into the grid ----
-    var un = E.settle(P(t, A.ch1 + .48, A.ch1 + .85), 1.1), fo = IO(P(t, A.ch3 + .36, A.ch3 + .76)), miniOn = t >= A.ch1 + .5 && t < A.ch3 + .8;
-    $('mini').style.visibility = miniOn ? 'visible' : 'hidden';
-    var faceK = t < A.ch3 ? un : 1 - fo; $('face').style.transform = 'scaleY(' + Math.max(.001, faceK).toFixed(4) + ')';
-    $('refl').style.opacity = (.17 * cl(faceK)).toFixed(3); $('shd').style.opacity = cl(.35 + .65 * faceK).toFixed(3); $('foot').style.opacity = cl(faceK * 1.5).toFixed(3);
-    var tk = IO(P(t, A.ch2 + .36, A.ch2 + 1.06)), sx = 1 - .58 * Math.sin(Math.PI * tk), back = tk >= .5, fx = cl((tk - .38) / .24), cvis = cl(Math.abs(tk - .5) / .22);
-    $('body').style.transform = 'scaleX(' + Math.max(.02, sx).toFixed(4) + ')'; $('refl').style.transform = 'scaleY(-1) scaleX(' + Math.max(.02, sx).toFixed(4) + ')';
-    $('fF').style.opacity = (1 - fx).toFixed(3); $('fB').style.opacity = fx.toFixed(3); $('fF').style.visibility = fx < 1 ? 'visible' : 'hidden'; $('fB').style.visibility = fx > 0 ? 'visible' : 'hidden';
-    $('top').style.filter = 'brightness(' + (1 - .12 * Math.sin(Math.PI * cl(tk))).toFixed(3) + ')';
+    // ---- the Mac mini (chapters 01 and 02): slides in turning to face us, idles, turns 132 deg to its back with the orbit, slides out left ----
+    var mx = (1 - S) * SH, miniOn = Math.abs(mx) < SH - 4;
+    $('mini').style.visibility = miniOn ? 'visible' : 'hidden'; $('mini').style.transform = 'none';   // the slide runs inside the 3D scene: the box is seen in true perspective as it passes, and Chromium paints all of it
+    var ay = -24 - 40 * cl(1 - S) - 132 * O + 30 * cl(S - 1) + 2.2 * Math.sin(TAU * (t - A.ch1) / 5);
+    $('msc').style.transform = $('msc2').style.transform = 'translateX(' + mx.toFixed(2) + 'px) rotateX(-22deg) rotateY(' + ay.toFixed(3) + 'deg)';
+    if (miniOn) PIECES.forEach(function(pc){ var ph = (pc.th + ay) * Math.PI / 180, vis = Math.cos(ph) > -.03, b = .3 + .7 * Math.max(0, Math.cos(ph - LY * Math.PI / 180));
+      pc.el.style.visibility = vis ? 'visible' : 'hidden'; if (vis) pc.sd.style.opacity = ((1 - b) * (pc.mir ? .5 : .78)).toFixed(3); });
+    // the specular spot on the top stays where the light is (the box turns under it): no band sweeps across the picture (K1 / SHEEN)
+    var ar = ay * Math.PI / 180, wx = -38, wz = -30, lxp = wx * Math.cos(ar) - wz * Math.sin(ar), lzp = wx * Math.sin(ar) + wz * Math.cos(ar);
+    $('mtop').style.backgroundPosition = (MW / 2 + lxp - 95).toFixed(2) + 'px ' + (MD / 2 + lzp - 75).toFixed(2) + 'px,0 0';
     $('led').style.opacity = (.75 + .25 * Math.sin(TAU * u * 3)).toFixed(3);
-    // the cable: draws into the port as the face unfolds, turns with the body, data pulses run along it (front: 1.6 s a trip; back: 0.4 s, 4x faster), leaves with the fold
-    var port = back ? PORTB : PORTF, dp = cablePath(port);
-    if ($('cp').getAttribute('d') !== dp) { $('cp').setAttribute('d', dp); $('cph').setAttribute('d', dp); }
-    var L = $('cp').getTotalLength(), cd = EASE(P(t, A.ch1 + .6, A.ch1 + .95)) * (t < A.ch3 ? 1 : 1 - fo);
-    $('cab').style.visibility = miniOn && cd > 0 ? 'visible' : 'hidden'; $('cab').style.opacity = cvis.toFixed(3); $('cab').style.transformOrigin = '270px 0'; $('cab').style.transform = 'scaleX(' + Math.max(.02, sx).toFixed(4) + ')';
-    $('cp').style.strokeDasharray = L.toFixed(1); $('cp').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1); $('cph').style.strokeDasharray = L.toFixed(1); $('cph').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1);
-    $('boot').setAttribute('transform', 'translate(' + port.x + ',' + (port.y + 4) + ')'); $('boot').style.opacity = cl(cd * 3).toFixed(3);
-    var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1;
-    [].forEach.call($('pl').children, function(cn, j){ var s = 1 - (((t - A.ch1) / trip + j / NP) % 1 + 1) % 1, pt = $('cp').getPointAtLength(L * s);
-      cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '5' : '4.2');
-      cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 * cvis : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; });
-    // ---- the compare grid (beat 3): unfolds out of the top face, its BACK plate rises on "back", folds into the five cards for the loop ----
-    var gf = IO(P(t, A.ch3 + .36, A.ch3 + .86)), gridOn = t >= A.ch3 + .36 && t < A.loop + .3, gclear = t >= A.loop - .1;
-    $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), gclear ? lerpB(GRID, ROW, lb) : lerpB(TOPF, GRID, gf)); $('grid').style.background = gclear ? 'transparent' : ''; $('grid').style.zIndex = 4; $('gtop').style.visibility = gridOn && !gclear ? 'visible' : 'hidden'; $('grid').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 40px -18px rgba(0,0,0,' + (.8 * gf * (gclear ? 0 : 1)).toFixed(3) + ')';
-    $('gtop').style.opacity = (1 - cl(P(t, A.ch3 + .36, A.ch3 + .86))).toFixed(3);
-    var gw = IO(P(t, A.ch3 + .48, A.ch3 + .86)), gx = IO(P(t, A.loop + .05, A.loop + .25));
-    $('gin').style.clipPath = 'none'; $('gin').style.transform = 'translateY(' + (18 * (1 - gw)).toFixed(2) + 'px) scale(1,' + (1 - .35 * gx).toFixed(4) + ')'; $('gin').style.opacity = (gw * (1 - gx)).toFixed(3);   // the rows rise in and fold out (no wipe: a wipe jumps)   // the rows fold up and fade as the grid folds into the cards (no wipe: a wipe pops) $('gin').style.transformOrigin = '50% 0';
-    var hk = IO(P(t, A.hot, A.hot + .4)), hr = IO(P(t, A.hot, A.hot + .4)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hr.toFixed(3);
-    [].forEach.call($('gin').querySelectorAll('.gh,.gv'), function(el){ var L2 = parseFloat(el.style.left); if (L2 > 280) { var on = cl(hr * 1.3); if (el.classList.contains('gh')) el.style.color = KM.mixCol('#55595f', '#b7babd', on); else if (el.classList.contains('h')) el.style.color = KM.mixCol('#8a5a10', AMB, on); else el.style.color = KM.mixCol('#2b2e32', '#f2f2f0', on); } });
-    // ---- the chapter rail: drops in after the first fold, the pill slides to each chapter (0.35 s), lifts out before the loop ----
+    // the ports react on their words: the two front rims on "front", the three Thunderbolt rims one by one on "three"
+    [].forEach.call(FPORTS, function(p, j){ p.querySelector('i').style.opacity = (cl(P(t, A.front + .09 * j, A.front + .09 * j + .2)) * (1 - .55 * cl(P(t, A.front + .6, A.front + 1.2)))).toFixed(3); });
+    [].forEach.call(BPORTS, function(p, j){ p.querySelector('i').style.opacity = (cl(P(t, A.three + .12 * j, A.three + .12 * j + .2)) * (1 - .4 * cl(P(t, A.three + .8, A.three + 1.4)))).toFixed(3); });
+    // the pools under it: cool for the front, Thunderbolt amber once the back shows
+    var cpo = Math.max(lit * (1 - P(t, A.ch1, A.ch1 + .4)), cl(P(t, A.ch1 + .4, A.ch1 + .8)) * (1 - O) * (1 - cl(S - 1))), cwo = Math.max(lit * (1 - P(t, A.ch1, A.ch1 + .4)), O * (1 - cl((S - 1) * 2)));
+    $('pc').style.opacity = cpo.toFixed(3); $('pw').style.opacity = cwo.toFixed(3); $('pc').style.transform = 'translateX(30px)'; $('pw').style.transform = 'translateX(-30px)';
+    // ---- the cable: plugs into the first front port on "front" (snap), leaves before the turn, plugs into the first Thunderbolt port on "Thunderbolt" ----
+    var cdF = IO(P(t, A.plugF - .45, A.plugF)) * (1 - P(t, A.ch2 - .5, A.ch2 - .05)), cdB = IO(P(t, A.tb - .45, A.tb)) * (1 - IO(P(t, A.ch3, A.ch3 + .25)));
+    var back = t >= A.ch2, cd = back ? cdB : cdF, tplug = back ? A.tb : A.plugF, port = null;
+    if (miniOn && cd > 0) { var pp = screenOf($(back ? 'mkB' : 'mkF')); port = { x: pp.x, y: pp.y }; }
+    $('cab').style.visibility = port ? 'visible' : 'hidden';
+    if (port) { var dp = cablePath(port); $('cp').setAttribute('d', dp); $('cph').setAttribute('d', dp);
+      var L = $('cp').getTotalLength(); $('cp').style.strokeDasharray = L.toFixed(1); $('cp').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1); $('cph').style.strokeDasharray = L.toFixed(1); $('cph').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1);
+      var seat = 9 * (1 - E.back(P(t, tplug - .06, tplug + .12), 2));   // the boot slides the last 9 px into the port and seats with a small overshoot
+      $('boot').setAttribute('x', '-8'); $('boot').setAttribute('y', '-4'); $('boot').setAttribute('width', '16'); $('boot').setAttribute('height', '24');
+      $('boot').setAttribute('transform', 'translate(' + port.x.toFixed(2) + ',' + (port.y + seat).toFixed(2) + ')'); $('boot').style.opacity = cl(P(cd, .45, 1)).toFixed(3);
+      var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1;
+      [].forEach.call($('pl').children, function(cn, j){ var s = 1 - (((t - A.ch1) / trip + j / NP) % 1 + 1) % 1, pt = $('cp').getPointAtLength(L * s);
+        cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '5' : '4.2');
+        cn.style.opacity = (live ? Math.sin(Math.PI * s) * .95 : 0).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; }); }
+    // ---- the speed chip (front layer, 2x): counts to 10 on "ten", to 40+ on "forty", adds "+ displays" on "displays"; a dashed leader to the port ----
+    var chF = cl(P(t, A.ten - .15, A.ten + .05)) * (1 - cl(P(t, A.ch2 - .3, A.ch2 - .1))), chB = cl(P(t, A.forty - .15, A.forty + .05)) * (1 - cl(P(t, A.ch3, A.ch3 + .2))), cho = Math.max(chF, chB);
+    var chipEl = $('chip'); chipEl.style.visibility = cho > 0 && port ? 'visible' : 'hidden';
+    if (cho > 0 && port) { var isB = chB > 0, t0c = isB ? A.forty : A.ten, qk = P(t, t0c, t0c + .36) * 5, step = Math.min(5, 1 + Math.floor(qk + 1e-6)), n = step * (isB ? 8 : 2);
+      var txt = n + (isB && n === 40 ? '+' : ''), dsp = isB ? '+ displays' : '', rk = qk >= 5 ? 1 : cl(qk % 1 * 1.6);   // each step rolls up in about 0.03 s (no one-frame swap); the "+ displays" room is kept from the start
+      $('chn').style.display = 'inline-block'; $('chn').style.transform = 'translateY(' + (8 * (1 - E.out3(rk))).toFixed(2) + 'px)'; $('chn').style.opacity = (.45 + .55 * rk).toFixed(3);
+      if (LAST.chn !== txt) { $('chn').textContent = txt; LAST.chn = txt; } if (LAST.chd !== dsp) { $('chd').textContent = dsp; LAST.chd = dsp; }
+      $('chn').style.color = isB ? AMB : '#e6f0fa'; $('chd').style.opacity = IO(P(t, A.disp, A.disp + .3)).toFixed(3);
+      var cwid = 292, cxp = cl(port.x - 40, 40, 476 - cwid) + (1 - S) * 180, pop = 1 + .06 * bump(t, isB ? A.forty + .3 : A.ten + .3, .3) + .05 * bump(t, A.disp, .3) * (isB ? 1 : 0);
+      chipEl.style.left = cxp.toFixed(2) + 'px'; chipEl.style.top = '330px'; chipEl.style.opacity = cho.toFixed(3); chipEl.style.transform = 'translateY(' + (10 * (1 - EASE(cho))).toFixed(2) + 'px) scale(' + pop.toFixed(4) + ')';
+      $('ld').setAttribute('d', 'M ' + (cxp + 26).toFixed(1) + ' 388 L ' + port.x.toFixed(1) + ' ' + (port.y - 8).toFixed(1)); $('ld').style.opacity = (.9 * cho).toFixed(3); } else $('ld').style.opacity = 0;
+    // ---- the compare grid (beat 3): slides in from the right fully formed (no empty slab); SPEED and SCREEN lift on their words; the BACK plate rises on "back" ----
+    var gx = (2 - S) * SH, gridOn = Math.abs(gx) < SH - 4;
+    $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), GRID); $('grid').style.transform = 'translateX(' + gx.toFixed(2) + 'px)'; $('gtop').style.visibility = 'hidden'; $('grid').style.zIndex = 4;
+    $('gin').style.opacity = 1; $('gin').style.transform = 'none';
+    var hk = IO(P(t, A.hot, A.hot + .4)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hk.toFixed(3);
+    var bS = Math.pow(bump(t, A.drives, .55), 2), bD = Math.pow(bump(t, A.disp2, .55), 2);
+    [].forEach.call($('gin').querySelectorAll('.gh,.gv,.gl'), function(el){ var L2 = parseFloat(el.style.left) || 0, tp = parseFloat(el.style.top), on = cl(hk * 1.3), b = tp < 120 && tp > 60 ? bS : tp > 140 && tp < 200 ? bD : 0;
+      el.style.transform = b ? 'translateY(' + (-4 * b).toFixed(2) + 'px) scale(' + (1 + .07 * b).toFixed(4) + ')' : '';
+      if (el.classList.contains('gl')) { el.style.color = KM.mixCol('#55595f', '#a8681a', b); return; }
+      if (L2 > 280) { if (el.classList.contains('gh')) el.style.color = KM.mixCol('#55595f', '#b7babd', on); else if (el.classList.contains('h')) el.style.color = KM.mixCol('#8a5a10', AMB, on); else el.style.color = KM.mixCol('#2b2e32', '#f2f2f0', on); } });
+    // ---- the chapter rail: drops in after the first push, the pill slides to each chapter (0.35 s), lifts out before the loop ----
     var ri = E.settle(P(t, A.ch1 + .5, A.ch1 + .85), 1.1), ro = IO(P(t, A.loop - .5, A.loop - .1)), railOn = t >= A.ch1 + .5 && t < A.loop - .1;
-    $('rail').style.visibility = railOn ? 'visible' : 'hidden'; $('rail').style.transform = 'translateY(' + (-22 * (1 - ri) - 22 * ro).toFixed(2) + 'px)'; $('rail').style.opacity = (cl(P(t, A.ch1 + .5, A.ch1 + .62)) * (1 - IO(P(t, A.loop - .5, A.loop - .1)))).toFixed(3);
+    $('rail').style.visibility = railOn ? 'visible' : 'hidden'; $('rail').style.transform = 'translateY(' + (-22 * (1 - ri) - 22 * ro).toFixed(2) + 'px)'; $('rail').style.opacity = (cl(P(t, A.ch1 + .5, A.ch1 + .62)) * (1 - ro)).toFixed(3);
     var p2 = IO(P(t, A.ch2, A.ch2 + .35)), p3 = IO(P(t, A.ch3, A.ch3 + .35)), px = mix(mix(RI[0].x, RI[1].x, p2), RI[2].x, p3), pw = mix(mix(RI[0].w, RI[1].w, p2), RI[2].w, p3);
     $('pill').style.left = px.toFixed(2) + 'px'; $('pill').style.width = pw.toFixed(2) + 'px';
     RI.forEach(function(r, j){ var el = $('r' + j); el.style.left = r.x + 'px'; el.style.width = r.w + 'px'; var ov = cl(1 - Math.abs(px - r.x) / 60); el.style.color = KM.mixCol('#8f9296', '#17191b', ov); });

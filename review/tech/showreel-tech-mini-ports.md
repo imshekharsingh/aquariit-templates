@@ -72,7 +72,6 @@ EXACT FIX (builder, then re-judge; render 2 is within budget, render 3 needs the
 ENHANCE: open on a first move: the five slot rims light one by one under "Same?" in the first second, so the hook is seen moving before it is explained.
 
 ## Builder, fixes for the reviewer's NOT READY (v1) (client go via the owner chat, 6 Dec ~19:00 IST): (1) F1: the five slot rims light one by one at 0.3-1.05 s (pale rim and card glow, each card lifts 14 px and settles, a tick each); local frame change 1.9-4.4 per 0.25 s from 0.25 s (was 0.03-0.07). (2) Loop seam: the row of cards takes over under the grid at 16.15 s and the grid turns see-through, so the slots open (16.3-16.5 s) while the rows are still readable (they fade 16.3-16.5 s); no blank slab; the title change starts at 16.25 s. (3) The grid rows fade in from the moment the grid unfolds (about 13.6-14.0 s real, was 13.9-14.3). Nothing else changed. Local: FLOW continuity 68 %, SAFE ZONE ok, OVERLAP none, local draft PARTIAL (every motion check PASS). Next: ONE Draft, then render 2 if it passes.
-PREFLIGHT-ALL: PASS c9ef50ac (showreel-tech-mini-ports, 21 s)
 ## Builder, draft 4 (run 47657162994, 6 Dec): DRAFT: PASS c9ef50ac (17.1 s; WARN N7 0.47 s, N14 +6.6 dB, N5, N4, LICENCE: warnings only for tech). Next: render 2.
 
 ## Reviewer v2 (independent, 6 Dec 2026): render 2 final MP4 judged
@@ -90,3 +89,15 @@ ENHANCE: close the gap at the seam: start "Same?" at 16.3 s so the loop has a ti
 
 Reviewer note: captions "format" changed showdown -> quickmyth (the reel busts the "five ports are the same" myth in 17 s; showdown is 35-45 s and clashed with the 6 Dec showreel-tech-clipboard under the rotation rule); no other captions field changed except "hidden": false.
 CRITIC: READY (v2)
+PREFLIGHT-ALL: PASS 6d1b68e2 (showreel-tech-mini-ports, 23 s)
+
+## Builder, render 3 (7 Dec): changes and stills (client feedback on v2, render 3 approved by the client)
+Changes (scene only; topic, voice, facts, beats and length 17.1 s kept; captions.json untouched):
+1. Alive from frame 0 (L3a): the key light rises 0-0.32 s and the five rims light one by one from 0.12 s; the rims pulse on "five", the three back rims flash on "not"; the two front ports light on "front", the cable plugs in with a seated snap after it, a speed chip counts 2-4-6-8-10 on "ten"; the three Thunderbolt rims light on "three", the cable plugs into the back on "Thunderbolt", the chip counts 8-40+ on "forty" and adds "+ displays" on "displays"; the SPEED and SCREEN rows lift on "drives" and "displays", the BACK plate rises on "back".
+2. Angles (L3b): the Mac mini is a real CSS 3D box (rounded corners from strips, each face shaded from its angle to a fixed key light, a specular spot that stays with the light while the box turns, a mirrored box as the floor reflection, a floor shadow that turns with it). It enters at about -64 deg turning to -24 deg, idles about 2 deg, and turns 132 deg to its back (1.0 s, sine ease) while the camera orbits (back layer and front layer slide in opposite directions). No light band sweeps (K1 / SHEEN).
+3. Sideways transitions (L3d): hook -> Mac mini, Mac mini -> grid and grid -> frame 0 are 0.6 s sideways pushes of the whole set (sine ease, a horizontal motion blur set from the push speed); the chapter turn is the device turn. No fades; the grid arrives fully formed (no empty slab).
+4. Depth (L3c): three layers: back (floor grid and light) 360 px a push, hero 540 px, front (bokeh, dust, the speed chip) 720 px (1 : 1.5 : 2); a slow push (hero 1.00 -> 1.07) through the Mac mini chapters, each layer scaled by its depth. All offsets return to whole tiles, so the last frame is frame 0.
+5. Sound (premium-standard Sound detail, L3f): hero cues in 3 layers (transient tick/click/snap, thud body 15 ms later, a short swish tail into the room), pitch +-1-3 semitones and level varied on repeats, push swooshes panned right to left with the set, the turn whoosh panned with the turn, micro ticks on the counts, rims and pill slides, a riser and a 10 dB bed dip (0.34 s near silence) before the back reveal. Bed .46 (was .5), duck 4 dB.
+6. Owner chat rule (7 Dec): cards and grid start at y 334 (48 px+ of air under the title); the device stays the largest area.
+Local checks: PREFLIGHT-ALL PASS 6d1b68e2; local draft (fake voice) DRAFT: PARTIAL 6d1b68e2, every motion check PASS (FLICKER none, POP, EDGES, DEAD, VARIETY); WARN N4 50 % and LICENCE as v1/v2.
+Stills: review/tech/showreel-tech-mini-ports.stills.jpg (10 frames at 270 px, checked at phone size). Waiting for the owner chat's VISUAL GRADE before the render.
