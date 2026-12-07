@@ -154,3 +154,26 @@ Builder, after the grade (owner chat's one change, no new sheet): the lower list
 PREFLIGHT-ALL: PASS 59e1150f (showreel-63-tel, 15 s)
 Draft 5 (run 47827399153, main, render 4 scene): DRAFT: PASS 59e1150f. LOUD -14.0 LUFS / -2.9 dBTP; N7 PASS 0.33 s; N14 PASS -23 ms (the louder one-side swishes and the 24 dB bed ducks kept it inside); N5 0.06 (waived); FLICKER WARN only (draft size). draft.md from the run's artifact; PREFLIGHT-ALL PASS 59e1150f; review gate items 1-12 and 14-17 PASS. Render 4 next (the owner chat dispatches it).
 Render 4 (Showreel run 47828724065, main, v4, DRAFT PASS 59e1150f; dispatched by the owner chat on the client's yes): OUTPUT QA: PASS; 16.6 s, 60 fps; LOUD -14.0 LUFS, true peak -2.8 dBTP; ENDING 1.5 s; PACE 3.0 words/s; POP PASS; SPREAD 4 %; DEAD, CALM, MUTE 45.5 %, VARIETY 35 %, VIBRANCY 6.8 %, COLOUR, HUE 225, NUMBERS, STRAY, SOUND pass; WARN: the waived LOOK BLACKBG BULK DEMO EDGES, FOCUS, FLICKER 2.90-2.92 s (8.4), 7.87 s (5.8), loop pull. OWNERCHECK N7 PASS 0.37 s, N14 PASS -12 ms; N5 0.00 (waived; the "Owner checks" step does not read the WAIVED line, so the run shows red after the MP4 was kept in R2). Builder pan check on the final MP4 (L/R per 0.1 s): loop swishes 7.6 dB left at 15.2 s and 6.4 dB right at 15.7 s; the payoff swishes at 7.8-8.2 s about 1 dB (under the voice). Reviewer next (v4).
+
+## Reviewer v4 (7 Dec 2026, independent session; render 4 of Showreel run 47828724065; 16.6 s, 1080x1920, 60 fps; frames every 0.25 s at 270 px, 10 fps strip 14.6-16.4 s, per-channel levels every 0.1 s, hero-crop frame difference every 0.05 s)
+Not done by me: the audio was not listened to by ear (levels only); ref 37 not pulled (review cap).
+Audio: -14.0 LUFS, peak -2.8 dBFS (sample peak; Output QA reports -2.8 dBTP): inside the -1 dBTP standard.
+
+CRITIC: NOT READY (v4)
+
+Why: the picture work is done and clean; one item is left, the pans on three of the four swishes (W3). Everything else passes. One cheap fix, one more render needs the client's yes.
+
+Checks
+- NEW RULE (bottom edge, premium-standard 4b / item 23) PASS: bottom 20 % holds picture on every sampled frame, 0-16.6 s. Broken beat: listing stack with thumbnails and stars to the edge. Fix beat: same, white ground only inside the card. Proof 8.5-15.2 s: lit blue lower half of the sheet with the three action circles to the edge. 14.8-16.2 s: the sheet slides down at about 15.0-15.2 s and the listing stack (thumbnails, bars, stars) is already under it (15.25 s); no plain white band at any frame (strip at 0.1 s steps). The pull at 15.8-16.0 s keeps the listing in the bottom fifth. Caption pill sits at about 79-82 %, over picture, not over a plain band.
+- W1 PASS: broken = grey card and ground, red only on the "call" and selection; fix = white card, blue number, blue "tel:"; proof = blue plus one pale-blue glow.
+- W2 PASS (v3 item 1): hero-crop change per 0.25 s: 4.1 s 0.19 (typing end), then 0.05-0.08 until 4.6, then 1.8 at 4.85, 5.6 at 5.1, 4.7 at 5.35, 4.5 at 5.6, 3.0 at 5.85, 1.3-1.9 at 6.1-6.35, a short 0.04 at 6.6, 2.5 at 6.85, 1.4-1.5 at 7.1-7.35. Reactions land at about 4.8, 5.1, 5.9 and 6.85 s. The first is about 0.4 s later than the asked 4.4 s (small: the quiet stretch is about 0.7 s, far under 1.5 s). No caret-only stretch over 1.5 s.
+- W3 FAIL (v3 item 2), pans: left-right gap per 0.1 s: 15.2 s +7.6 dB (L), 15.7 s -6.4 dB (R), 15.1 s +3.2 dB: those two loop swishes are panned as the builder measured. But the headline swish at 2.2 s is 0.0 dB (L = R to 0.1 dB over 2.0-2.7 s), the headline swish at 7.7 s is 0.3-0.4 dB, and the sheet's slide at 8.2 s is 0.0-0.2 dB. Nothing else in the reel reaches 3 dB. Overall the mix reads centred; only the very end moves sideways. v3 item 2 named 2.2, 7.7, 8.5 and 15.7 s; one of four is done.
+- Headline swaps PASS: out then in, never two headlines at once (2.25 s, 7.5-7.9 s, 15.75-16.1 s). At 15.75 s the old headline is clipped at the top of its lane as it exits: same as v3, not a blocker.
+- Loop PASS: the 16.4 s frame is BROKEN 01/03, the plain number, nothing selected, the first headline; matches frame 0 (v3's PSNR 48 dB build; this render shows the same picture).
+- Waived checks (LOOK BLACKBG BULK DEMO EDGES VARIETY POP N4 N5) not counted. Safety (design/safety.md) PASS: invented Brightwater Plumbing, 020 7946 0321 in Ofcom's drama range, no people or real brand; aiLabel false is right (flat drawn UI).
+
+EXACT FIX (apply, one render, then the reviewer):
+1. W3: pan the headline swishes at 2.2 s and 7.7 s and the sheet slide at 8.2 s to one side each, 6 dB or more left-right on the swish layer (same recipe the loop swishes use: held on one side, g .6-.7, bed ducked about 24 dB for 0.5 s). 7.7-8.2 s sits under the voice: raise the swish for the pan to read, or hold the pan on the sheet slide at 8.2-8.5 s where the bed is lowest (L/R levels there are -26 dB, so a one-sided swish is audible). Check offline with sound.py on window.CUES before the draft.
+2. Optional: pull the first hero reaction from about 4.8 s to 4.4 s on "Make it a link".
+3. Keep N14 PASS, true peak -1 dBTP or lower, and everything else as in v4 (no picture change needed).
+Note: v2's READY predates the bottom-edge rule (its bottom 19 % is plain white), so v2 no longer clears the standard either. If render 5 is not clear by 21:00 IST the reel is held and reported.
