@@ -16,7 +16,7 @@ for (let t = 0.25; t < END; t += 0.5) {
   samples.push(await p.evaluate(() => {
     const out = [];
     for (const e of document.querySelectorAll('body *')) {
-      const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1); if (!own) continue;
+      const own = [...e.childNodes].some((n) => { if (n.nodeType !== 3) return false; const t = n.textContent.trim(); return t.length > 1 || /^\d$/.test(t); }); if (!own) continue;   // 7 Dec 2026: a single digit counts (premium-standard: "keyword or number of the beat"; 62-clamp's 272 px "2" was skipped, which pushed a heavy headline over the card)
       let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) o *= +getComputedStyle(n).opacity;
       const r = e.getBoundingClientRect(), cs = getComputedStyle(e); if (o < 0.5 || cs.visibility === 'hidden' || r.width < 4 || r.right < 0 || r.left > 540 || r.bottom < 0 || r.top > 960) continue;
       const sc = e.offsetHeight ? r.height / e.offsetHeight : 1; out.push(parseFloat(cs.fontSize) * (sc || 1) * 2);
