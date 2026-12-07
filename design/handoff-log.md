@@ -2664,3 +2664,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-07 · claude/lower-band-rule · owner chat: the picture runs to the bottom edge
 - Client 7 Dec: 63-tel v3 (and v2) cleared with the bottom fifth empty; reviewers and the owner chat excused it as the Instagram UI zone. Rule now in premium-standard Layout + visual grade 4b + critic.md item 23: the safe area keeps TEXT out, the picture still fills the bottom 20% in every beat; a plain band over 10% height for over 1 s fails.
 - 63-tel render 4 approved by the client (about $8-10): fill the bottom band, life at 4.3-7.25 s, audible pans (6 dB+), keep the rest.
+
+## 2026-12-07 · claude/web-tel-render3 · Builder: showreel-63-tel render 4 done (v4), Output QA PASS
+- Done (client yes, owner chat round): the bottom 20 % holds picture in every beat (the listing stack off the edge with warm thumbnails and stars, the call sheet's lit half with three action shapes); hero reactions on their words 4.3-6.8 s; swishes outside the voice held on one side with 24 dB bed ducks. Owner chat VISUAL GRADE PASS (r4). Draft 5 (run 47827399153) DRAFT: PASS 59e1150f, N14 -23 ms. Render 4 (run 47828724065, dispatched by the owner chat): OUTPUT QA PASS, LOUD -14.0 / -2.8 dBTP, N7 0.37 s, N14 -12 ms, N5 0.00 waived (the run shows red: the "Owner checks" step ignores WAIVED).
+- Left: the reviewer on v4. Pans on the MP4: the loop swishes 7.6 / 6.4 dB L/R; the payoff swishes under the voice about 1 dB.
+- Spend this round: about $8-10 (1 draft + render 4).
+- Lessons: pan() reaches the mix (one swish alone 8.3 dB), but swishes written at g .14 sit about 30 dB under the bed and a travel x->x2 through the centre puts the peak in the middle. For audible pans: hold the swish on one side, g .6-.7, duck the bed about 24 dB for 0.5 s, and place it where the voice is silent. Check pans offline with sound.py on the scene's window.CUES before spending a draft.
