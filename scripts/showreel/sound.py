@@ -4,6 +4,7 @@
 # (window.CUES, written next to the MP4 by seek.mjs), so sound and picture share one timeline.
 # Usage: python3 scripts/showreel/sound.py <cues.json> <out.wav> [narration.wav]
 #   cues.json: { dur, bed: { bpm, origin, chords, soft?, lift? }, cues: [ { t, k, g?, p?, d?, text?, voice?, speed? } ] }
+#   bed.dips: [[t0, t1, dB]] (optional): the bed drops dB over t0-t1 (the near silence before a reveal; 7 Dec 2026)
 #   k: whoosh (d = length), swish (d; soft, for narrated reels), hit, boom, pop (p = pitch step), tap, thud, tick, click, shimmer, riser (d), voice (text; Kokoro, Apache-2.0, runs on the runner)
 # Seeded noise only, so the same cues always give the same sound. The workflow levels the mix to -14 LUFS when it muxes.
 # Sound follows the motion (sample 2, 6 Nov 2026). New cue kinds, each with its own seeded noise so the kinds above sound exactly as before:
@@ -379,6 +380,8 @@ def main(cues_path, out_path, narration=None):
     b = bed(dur, B['bpm'], B['origin'], B['chords'], B.get('soft', False)) if B else np.zeros((2, n))
     if B and B.get('lift') is not None:   # the bed lifts into the payoff (Turns Out quality bar, point 7): +5 dB over 1.5 s from 'lift'
         k = np.clip((np.arange(n) / SR - float(B['lift'])) / 1.5, 0, 1); b = b * (1 + .78 * k * k * (3 - 2 * k))
+    for d0, d1, db in (B or {}).get('dips') or []:   # a dip (7 Dec 2026, premium-standard Sound): the bed drops db from d0 to d1 with 60 ms ramps, the near silence before a reveal
+        tt = np.arange(n) / SR; k = np.clip(np.minimum((tt - float(d0)) / .06, (float(d1) - tt) / .06), 0, 1); b = b * (1 - (1 - 10 ** (-float(db) / 20)) * k)
     M = C.get('mix')
     if M:   # sample 2: sidechain-style ducking (attack / release) instead of the smoothed level below
         duck = sidechain(vox, n, M.get('duck', 9), M.get('attack', .02), M.get('release', .3))
