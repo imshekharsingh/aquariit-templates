@@ -693,7 +693,7 @@ var KM = (function(){
     layer(.7, { tk: 'pop', tg: .2, bg: .1, bp: 3, x: XR, td: .22, x2: XRR });                            // the Copy bubble rises (right)
     KM.tap(A.m2 + .3, XL); KM.cue({ t: A.m2 + .315, k: 'thud', g: .1, p: 1, x: XL });                   // the tap on the link
     layer(A.call, { tk: 'click', tg: .2, bg: .08, bp: 4, x: XR });                                       // the Call pill presses (soft: draft 4 N14 +6.8 dB with the full tap)
-    [1, 2, 3, 4, 5].forEach(function(j){ if (A.call + j < A.loop - .1) layer(A.call + j, { tk: 'tick', tg: .14, bg: .05, p: [12, 14, 11, 13, 12][j - 1], x: j % 2 ? XRR : XLL }); });   // the call timer: one tick a second, ping-pong left and right
+    [1, 2, 3, 4, 5].forEach(function(j){ if (A.call + j < A.loop - .1) KM.cue({ t: A.call + j, k: 'tick', g: vg(.2), p: [12, 14, 11, 13, 12][j - 1], x: j % 2 ? XRR : XLL }); });   // draft 1 N5 0.00: a thud body under a micro tick makes the lab read the onset as low band, so the micro ticks stay bare (transient + room tail only); bodies only on hero hits   // the call timer: one tick a second, ping-pong left and right
     KM.rig({ x: 255, y: 480, z: 1, drift: 0 }).pushIn(A.c1, .6, 255, 480, Z);   // the push's move cue (the camera is drawn by hand in seek: it must centre the number)
     KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .55); KM.transition('sharedElement', A.loop, .35); KM.transition('morph', A.loop2, .4, false);
     // headlines: the air travels right to left with the swap, then the keyword lands (tick + body)
@@ -715,7 +715,7 @@ var KM = (function(){
     var last = e3, kinds = ['focus', 'shine'], q = 0;
     while (tapL - last > 1.4) { last = Math.min(last + 1.3, last + (tapL - last) / 2 + .1); if (tapL - last < .35) break; LIFE.push({ t: last, k: kinds[q % 2], x: q % 2 ? XR : XL }); q++; }   // fill: the link readies for the tap
     LIFE.push({ t: cw('filled', 1, A.m2 + 1.35, A.call - .35), k: 'fill', x: XR });                     // "number filled in": the sheet's number lights blue
-    LIFE.forEach(function(L, i){ layer(L.t, { tk: 'tick', tg: .19, bg: .06, p: 18 + (i % 4) * 4 - (i % 2) * 10, x: L.x }); });
+    LIFE.forEach(function(L, i){ KM.cue({ t: L.t, k: 'tick', g: vg(.22), p: 18 + (i % 4) * 4 - (i % 2) * 10, x: L.x, r: .2 }); });   // bare high ticks (N5), each 0.3 s clear of other detail cues where the words allow
     KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks, the life ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move, the resolve, the call tap and the timer ticks'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push; its selection tick');
     KM.mark($('bk'), 'tree', 'the back light: rides the push cue'); KM.mark($('fr'), 'tree', 'front motes: ride the push cue');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
