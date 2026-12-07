@@ -1,5 +1,7 @@
 # Review: showreel-tech-ear-seal-b (tech, postOn 2026-12-08 postAt 14:00 IST, hidden until CRITIC: READY)
 
+WAIVED: LOOK (owner chat 8 Dec 2026: the lit floor fills the bottom 20 % under the client's bottom-edge rule of 7 Dec, so the dark share reads 14 % against 28 % and brightness 0.246 against 0.244; the frames stay dark and premium on the stills sheet; v2 was a LOOK WARN)
+
 Topic: weak noise cancelling on AirPods Pro is often the ear tip's seal (audio class, quickmyth, about 17.4 s, A1-A8, L2). One fix: run the seal test and swap the tip size (left and right may differ). Not made before (no audio-class tech reel since 21 Nov).
 Facts (primary source, read 6 Dec 2026): Apple Support, "Choose your AirPods Pro ear tips" (support.apple.com/en-us/119849): "Your ear tips should make a good seal with your ear canal. When the fit is right, you experience better noise cancellation, and music has a rich bass sound."; three to five sizes, medium attached; Settings > Bluetooth > More Info next to your AirPods > Ear Tip Fit Test (Pro 1, Pro 2) or Acoustic Seal Test (Pro 3, iOS 26 or later) > Continue > Play; "You might need different sizes for your left and right ears." The voice says "It may just be the ear tip" (no overclaim: other causes exist).
 Pattern: app ref 36 only (monumental type + one lit product); craft base watch-unlock; the owner chat's mini-ports fixes (machined materials, colour as light, filled lower third).
