@@ -2670,3 +2670,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Left: the reviewer on v4. Pans on the MP4: the loop swishes 7.6 / 6.4 dB L/R; the payoff swishes under the voice about 1 dB.
 - Spend this round: about $8-10 (1 draft + render 4).
 - Lessons: pan() reaches the mix (one swish alone 8.3 dB), but swishes written at g .14 sit about 30 dB under the bed and a travel x->x2 through the centre puts the peak in the middle. For audible pans: hold the swish on one side, g .6-.7, duck the bed about 24 dB for 0.5 s, and place it where the voice is silent. Check pans offline with sound.py on the scene's window.CUES before spending a draft.
+
+## 2026-12-07 · claude/review-web-63-tel-v4 · Reviewer: showreel-63-tel v4 NOT READY (v4)
+- Verdict in review/web/showreel-63-tel.md (Reviewer v4). Bottom-edge rule, W1, W2, headline swaps, loop, safety, loudness (-14.0 LUFS, -2.8 dB) PASS; the bottom 20 % holds picture in every frame, including 14.8-16.2 s.
+- One fail, W3 pans: only the loop swishes are panned (7.6 / 6.4 dB at 15.2 / 15.7 s); headline swishes at 2.2 and 7.7 s and the sheet slide at 8.2 s are at 0.0-0.4 dB. EXACT FIX has 2 items (pan those three; optionally pull the first hero reaction 4.8 -> 4.4 s). v2 no longer clears the bottom-edge rule, so a render 5 needs the client's yes or the reel is held.
