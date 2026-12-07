@@ -2641,3 +2641,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Fixed on the way: journey criticStale (a re-render waits for its own READY); N4 counts a single digit; GitHub artifact hosts sa0-sa19 allowed in the handoff environment; REELS_READ_KEY set as a network secret here.
 - Open: tech mix is not really panned (L/R correlation 0.999, reviewer v3): check scripts/showreel sound mixdown before the next tech build. mini-ports nits: chip count digits cross-fade (8/16 for a frame), push-ins crop the box at the edge.
 - Lessons: a gate number is not a design decision (the headline patch); grade stills by eye before every render. Paused builders cannot resume on a peer session's message: the client has to type the resume in that session. Pushing a WIP branch merges it (the pipeline auto-merges): pause means commit locally only.
+
+## 2026-12-07 · claude/handoff-7dec-latest · handoff owner chat: latest state for the main owner chat
+- Tech mini-ports v3 READY, client to post. Turns Out paused with 2 unpushed commits in session_01YGjqKJgWCn3EsgMyMtnnTP (claude/c3-play-button-render2). Panning: place() works; the moves were too narrow (about ±0.1). Use ±0.4-0.6. Detail in handoff-tuesday.md "Report back" (7 Dec latest).
