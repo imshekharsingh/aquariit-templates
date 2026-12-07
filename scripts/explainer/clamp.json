@@ -11,7 +11,7 @@
  "cover": 4.4,
  "palette": "black",
  "voice": {
-  "text": "Where did the button go? Add line clamp two. Now every title stops at two lines, with three dots, and the button stays in the card. Even an enormous product name stays at two. Side by side, the clamped card keeps its button. Follow for one fix a day.",
+  "text": "Where did the button go? Add line clamp two. Now every title stops at two lines, with three dots, and the button stays in the card. Even an enormous product name fits in two. Side by side, the clamped card keeps its button. Follow for one fix a day.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.3,
@@ -28,16 +28,16 @@
  "qa": {
   "focus": {
    "demo": [
-    26,
-    255,
-    478,
-    721
+    27,
+    230,
+    502,
+    720
    ],
    "subject": [
-    26,
-    255,
-    478,
-    721
+    27,
+    230,
+    502,
+    720
    ],
    "from": 0.3,
    "to": 2.2
@@ -98,11 +98,11 @@
    ],
    [
     2.2,
-    12.080479999999998,
+    12.033049999999998,
     "fix"
    ],
    [
-    12.080479999999998,
+    12.033049999999998,
     18.35,
     "proof"
    ]
@@ -118,10 +118,10 @@
    ],
    [
     9.40043,
-    12.080479999999998
+    12.033049999999998
    ],
    [
-    12.080479999999998,
+    12.033049999999998,
     17.05
    ],
    [
@@ -162,18 +162,18 @@
     "title"
    ],
    [
-    12.080479999999998,
-    12.430479999999998,
+    12.033049999999998,
+    12.383049999999997,
     "headline"
    ],
    [
-    12.480479999999998,
-    12.980479999999998,
+    12.433049999999998,
+    12.933049999999998,
     "fixed card"
    ],
    [
-    12.480479999999998,
-    12.980479999999998,
+    12.433049999999998,
+    12.933049999999998,
     "broken card"
    ],
    [
