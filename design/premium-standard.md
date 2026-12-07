@@ -8,6 +8,7 @@ Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target
 - Hero element (the thing being fixed): 45-80% of frame width, centre inside x 10-90% and y 25-70%. It is the biggest object on screen.
 - Dead zones: no empty rectangle over 15% of the frame area for more than 1 s.
 - Keyword or number of the beat: 180 px or more, 4-10x body text (market study 5 Dec: references 152-262 px, median about 165 px at 4.8x).
+- **The big type serves the hero, never sits on it (client, 7 Dec 2026: a 230 px headline over the 62-clamp card read as "a big patch on the screen above the main object").** Prefer the number or word that IS the story, placed on or beside the hero (a line count, a speed, a price), over a bigger headline. The hero keeps the largest area on screen; at least 48 px of air between any headline and the hero; one gold (accent) focus per beat. A single digit counts as the keyword for N4.
 - Answer shown or promised by 3 s (market study 5 Dec: the references show the payoff inside 3 s).
 - Safe area: nothing important in the top 12% or bottom 18% (Instagram UI), and 120 px clear at the right for the button column (market study 5 Dec).
 
