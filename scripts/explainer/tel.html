@@ -51,7 +51,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
 #nx{left:27px;top:792px;width:475px;height:230px;border-radius:26px;background:#fbfaf8;box-shadow:inset 0 0 0 1px rgba(23,24,28,.06),0 20px 40px -24px rgba(40,32,20,.25)}
 #nx i{position:absolute;left:14px;top:14px;width:120px;height:96px;border-radius:14px;background:linear-gradient(160deg,#e8e2d6,#d6cfc1)}
 #nx u{position:absolute;left:150px;height:14px;border-radius:7px;background:#e6e2da}
-#sh{left:0;top:490px;width:540px;height:520px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#ffffff 0,#ffffff 236px,#eef3ff 300px,#dfe8ff 520px);z-index:8;box-shadow:0 -1px 0 rgba(23,24,28,.06),0 -30px 60px -20px rgba(40,32,20,.3)}
+#sh{left:0;top:490px;width:540px;height:520px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#ffffff 0,#ffffff 226px,#e2ebff 284px,#c6d7ff 520px);z-index:8;box-shadow:0 -1px 0 rgba(23,24,28,.06),0 -30px 60px -20px rgba(40,32,20,.3)}
 #sh .gr{position:absolute;left:246px;top:12px;width:48px;height:6px;border-radius:3px;background:#d6d8dd}
 #sh .k{position:absolute;left:0;top:12px;width:510px;text-align:center;font:500 18px/1 var(--m);letter-spacing:.06em;color:#8b8e95}
 #sh .n{position:absolute;left:0;top:44px;width:510px;text-align:center;font:800 58px/62px var(--t);letter-spacing:-.025em;color:#17181c}
@@ -74,7 +74,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
 #bk i,#fr i{position:absolute;border-radius:50%}
 .fc{position:absolute;left:-12px;top:-4px;height:72px;border-radius:14px;background:#dbe6ff;opacity:0;z-index:0}
 #nxs{position:absolute;left:144px;top:54px;width:172px;height:26px;border-radius:5px;background:rgba(217,58,70,.24);box-shadow:inset 3px 0 0 #d93a46,inset -3px 0 0 #d93a46;opacity:0;transform-origin:50% 50%}
-#glS{position:absolute;left:0;top:236px;width:540px;height:290px;background:radial-gradient(46% 62% at 50% 0%,rgba(47,107,255,.34) 0%,rgba(47,107,255,.10) 55%,rgba(47,107,255,0) 100%);opacity:0;pointer-events:none}
+#glS{position:absolute;left:0;top:236px;width:540px;height:290px;background:radial-gradient(46% 62% at 50% 0%,rgba(47,107,255,.55) 0%,rgba(47,107,255,.2) 55%,rgba(47,107,255,0) 100%);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -676,7 +676,7 @@ var KM = (function(){
     A.m2 = Math.max(A.c1 + 2.4, (S[3] || 9.9) - .5);      // beat 3: the headline, then one tap on the link and the call sheet slides up over the lower half (0.45 s)
     A.call = A.m2 + 2.6;                                  // beat 3, second step (reviewer fix 1): a tap ring presses the Call pill, it turns to Calling... and the timer ticks 00:01, 00:02, 00:03
     A.loop = DUR - 1.3;                                   // the loop, one move at a time (reviewer fix 3): the sheet drops (0.35 s); THEN the camera pulls back and the photo returns, the code line removed (0.4 s);
-    A.loop2 = DUR - .9; A.loop3 = DUR - .48; A.end = V.end;   // THEN the headline: the old one leaves (0.18 s) before the new one enters (0.2 s)
+    A.loop2 = DUR - .9; A.loop3 = A.loop2; A.end = V.end;   // render 3 (owner chat VISUAL GRADE FIX 7 Dec): the headline swaps WITH the card's return, not after it   // THEN the headline: the old one leaves (0.18 s) before the new one enters (0.2 s)
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
     HL = [[0, 'Why won&rsquo;t it <r>call</r>?'], [A.m1, 'Make it a <b>tel:</b> link'], [A.m2, 'One tap, it <b>calls</b>'], [A.loop3, 'Why won&rsquo;t it <r>call</r>?']];
     KM.bugs([.3, .7], { g: .28, lag: .02 });   // the tap grabs "7946" at 0.3 s, the Copy bubble (no call) at 0.7 s
@@ -697,13 +697,13 @@ var KM = (function(){
     KM.rig({ x: 255, y: 480, z: 1, drift: 0 }).pushIn(A.c1, .6, 255, 480, Z);   // the push's move cue (the camera is drawn by hand in seek: it must centre the number)
     KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .55); KM.transition('sharedElement', A.loop, .35); KM.transition('morph', A.loop2, .4, false);
     // headlines: the air travels right to left with the swap, then the keyword lands (tick + body)
-    HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: vg(.14), p: .4, x: XR, x2: XL }); KM.cue({ t: h[0] + .33, k: 'tick', g: vg(.16), p: vp(), x: 270 }); KM.cue({ t: h[0] + .345, k: 'thud', g: .1, p: 2 }); } });
+    HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: vg(.14), p: .4, x: XR, x2: XL }); KM.cue({ t: h[0] + .38, k: 'tick', g: vg(.16), p: vp(), x: 270 }); KM.cue({ t: h[0] + .395, k: 'thud', g: .1, p: 2 }); } });
     // into the fix: a riser, near silence (the bed dips 9 dB), then the hit as the push lands; the typing ticks travel left to right with the code
     KM.cue({ t: A.c1, k: 'riser', d: .45, g: .18, p: -.2 });
     [0, 1, 2].forEach(function(j){ KM.cue({ t: A.c1 + .06 + j * .16, k: 'tick', g: vg(.1), p: 14 + j * 2, x: XL + j * 150 }); });
     layer(A.c1 + .62, { tk: 'snap', tg: .3, bg: .2, td: .4, x: 270 }); KM.cue({ t: A.c1 + .62, k: 'resolve', g: .3, x: 270, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: A.m2 + .95, k: 'resolve', g: .34, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.m2 + .965, k: 'thud', g: .14, p: -3 });   // the sheet lands
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .26, p: -.6, x: 270, x2: 270 }); KM.cue({ t: A.loop + .36, k: 'thud', g: .1, p: -4 }); KM.cue({ t: A.loop3 + .33, k: 'tick', g: .15, p: 16 });
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .26, p: -.6, x: 270, x2: 270 }); KM.cue({ t: A.loop + .36, k: 'thud', g: .1, p: -4 });
     // ---- W2 (render 3): no dead time after the fix. Until the proof something inside the hero changes at least every 1.5 s, on its word where it can; each a UI
     // response under 0.3 s (not a hero move: window.CALM keeps the calm plan), each with its micro click ----
     var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; }, cw = function(w, n, lo, hi){ return Math.max(lo, Math.min(hi, at(w, n, (lo + hi) / 2))); };
@@ -726,18 +726,18 @@ var KM = (function(){
       steps: [[0, A.m1], [A.m1, A.m2], [A.m2, A.call], [A.call, A.loop], [A.loop, DUR, 'loop']],
       moves: [[A.tap, A.tap + .45, 'number'], [A.m1, A.m1 + .35, 'headline'], [A.c1, A.c1 + .6, 'camera'], [A.c1, A.c1 + .6, 'card: the photo folds, the number becomes the link, the code types'],
         [A.m2, A.m2 + .35, 'headline'], [A.m2 + .4, A.m2 + .95, 'call sheet'], [A.call, A.call + .4, 'call pill'],
-        [A.loop, A.loop + .35, 'call sheet'], [A.loop2, A.loop2 + .4, 'camera'], [A.loop2, A.loop2 + .4, 'card: back to frame 0'], [A.loop3, A.loop3 + .38, 'headline']] };
+        [A.loop, A.loop + .35, 'call sheet'], [A.loop2, A.loop2 + .4, 'camera pull and the card back to frame 0 (one move: one curve drives both)'], [A.loop3, A.loop3 + .4, 'headline']] };
   }
   var hlKey = '', cdKey = '';
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     KM.lights(t, CAM.at(t), true);
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
-    // render 3 (v2 nit: the slot sat empty 0.08 s in the loop swap): the old headline and the new one travel up together through the slot (0.35 s, one move,
-    // the slot's own height), so the slot is never empty and never shows two whole headlines
-    var t0h = hi ? HL[hi][0] : -1, hk = hi ? E.inOut3(P(t, t0h, t0h + .35)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (hk < 1 ? 1 : 0);
-    if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = hk < 1 ? prev : ''; hlKey = key; }
-    $('h0').style.transform = 'translateY(' + ((1 - hk) * 58).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 58).toFixed(2) + 'px)';
+    // render 3 (owner chat VISUAL GRADE FIX 7 Dec: never two headlines in the slot): the old headline slides up out (0.18 s), THEN the new one rises in (0.2 s);
+    // the slot is empty for 0.02 s at most (v2 had 0.08 s)
+    var t0h = hi ? HL[hi][0] : -1, ko = hi ? E.inOut3(P(t, t0h, t0h + .18)) : 1, kin = hi ? EASE(P(t, t0h + .2, t0h + .4)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (ko < 1 ? 1 : 0);
+    if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = ko < 1 ? prev : ''; hlKey = key; }
+    $('h0').style.transform = 'translateY(' + ((1 - kin) * 58).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-ko * 58).toFixed(2) + 'px)';
     // ---- the push (beat 2) and the pull back (loop): one affine move from frame 0 to the number at 90 % of the width; the camera follows the number ----
     var pk = E.inOut3(P(t, A.c1, A.c1 + .6)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4))), z = 1 - pk + pk * Z;
     $('world').style.transform = 'translate(' + (pk * (SC[0] - WC[0] * Z)).toFixed(2) + 'px,' + (pk * (SC[1] - WC[1] * Z)).toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
@@ -773,10 +773,10 @@ var KM = (function(){
     LIFE.forEach(function(L){ if (L.k !== 'copy') br = Math.max(br, Math.sin(Math.PI * P(t, L.t, L.t + .8))); });   // each life event lifts the light once
     var gx = 50 + 14 * cyc(t, 2), gy = 45 + 5 * cyc(t, 3, 1), pool = 1 + .05 * lift + .08 * br;
     var hx = function(x, y, k){ var a = parseInt(x.slice(1), 16), c = parseInt(y.slice(1), 16); return '#' + [16, 8, 0].map(function(q){ var v = Math.round(mix(a >> q & 255, c >> q & 255, k)); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); };   // hex in, hex out (KM.mixCol returns rgb(), so it cannot be nested)
-    var c0 = hx(hx('#eceef1', '#fbfcff', wm), '#f7f9ff', pf), c1 = hx(hx('#e0e2e6', '#eaedf4', wm), '#e8edf8', pf), c2 = hx(hx('#cdd0d6', '#d6d9e2', wm), '#d3d9e8', pf);
+    var c0 = hx(hx('#dfe3e9', '#fbfcff', wm), '#f5f8ff', pf), c1 = hx(hx('#d2d7de', '#eaedf4', wm), '#e3eafa', pf), c2 = hx(hx('#bcc2cb', '#d6d9e2', wm), '#c9d4ee', pf);
     $('vp').style.background = 'radial-gradient(125% 88% at 50% 47%,rgba(0,0,0,0) 56%,rgba(24,30,48,.13) 100%),radial-gradient(' + (66 * pool).toFixed(1) + '% ' + (44 * pool).toFixed(1) + '% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,' + c0 + ' 0%,' + c1 + ' 60%,' + c2 + ' 100%)';
-    $('cardA').style.backgroundColor = KM.mixCol('#eff0f2', '#ffffff', wm); $('cardA').style.backgroundImage = 'none';
-    $('imgA').style.filter = 'saturate(' + mix(.35, 1, wm).toFixed(3) + ') brightness(' + mix(.94, 1, wm).toFixed(3) + ')';
+    $('cardA').style.backgroundColor = KM.mixCol('#dde1e7', '#ffffff', wm); $('bdA').style.filter = wm < .999 ? 'brightness(' + mix(.9, 1, wm).toFixed(3) + ')' : 'none'; $('nx').style.backgroundColor = KM.mixCol('#e1e4e9', '#fbfaf8', wm); $('cardA').style.backgroundImage = 'none';
+    $('imgA').style.filter = 'saturate(' + mix(.25, 1, wm).toFixed(3) + ') brightness(' + mix(.86, 1, wm).toFixed(3) + ') hue-rotate(' + mix(8, 0, wm).toFixed(1) + 'deg)';
     var sx = -(gx - 50) * .7, sd = .32 + .08 * lift + .06 * br;   // the shadow sits opposite the light and breathes (it moves with the card: box-shadow)
     $('cardA').style.boxShadow = 'inset 0 0 0 1px rgba(23,24,28,.06),0 2px 6px rgba(30,36,56,.09),' + sx.toFixed(1) + 'px ' + (34 + 6 * lift).toFixed(1) + 'px ' + (70 + 14 * lift).toFixed(1) + 'px -26px rgba(26,34,64,' + sd.toFixed(3) + ')';
     $('nx').style.boxShadow = 'inset 0 0 0 1px rgba(23,24,28,.06),' + (sx * .6).toFixed(1) + 'px 20px 40px -24px rgba(26,34,64,' + (.22 + .05 * lift).toFixed(3) + ')';
@@ -806,7 +806,7 @@ var KM = (function(){
     $('shN').style.color = KM.mixCol(INK, ACC, lv.fill); $('shN').style.transform = 'scale(' + (1 + .06 * lv.fill).toFixed(4) + ')';
     // the ringing call's glow: rises with the press, then breathes with each ring pulse (every 1.5 s), into the sheet's lit lower half (no blank white band; v2 nit)
     var gl = P(t, A.call, A.call + .4) * (1 - P(t, A.loop, A.loop + .3)), gp = t > A.call + .5 ? Math.sin(Math.PI * Math.min(1, ((t - A.call - .5) % 1.5) / 1.2)) : 0;
-    $('glS').style.opacity = (gl * (.55 + .45 * gp)).toFixed(3); $('sh').style.boxShadow = '0 -1px 0 rgba(23,24,28,.06),0 -30px 60px -20px rgba(26,34,64,.28),inset 0 1px 0 rgba(219,230,255,' + (.9 * pf).toFixed(3) + ')';
+    $('glS').style.opacity = (gl * (.7 + .3 * gp)).toFixed(3); $('sh').style.boxShadow = '0 -1px 0 rgba(23,24,28,.06),0 -30px 60px -20px rgba(26,34,64,.28),inset 0 1px 0 rgba(219,230,255,' + (.9 * pf).toFixed(3) + ')';
     window.HOLDS = [[A.tap + .45, A.m1], [A.c1 + .6, A.m2], [A.m2 + .95, A.call], [A.call + .5, A.loop]];   // the client's calm holds (6 Dec): each beat held still and readable
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
