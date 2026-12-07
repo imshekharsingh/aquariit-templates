@@ -2613,6 +2613,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 2026-12-07 · claude/visual-grade-rule (+ n4-counts-numbers, 62-clamp-go-7dec) · handoff owner chat: visual grade before every render
 - 62-clamp render 2: a 230 px headline passed N4 but read as "a big patch above the main object" (client). Lesson: we chased the gate number. Direction changed to the line count (5 -> 2) as the keyword on the card, one-line 120-140 px headline; N4 now counts a single digit (scripts/qa/keyword-size.mjs), premium-standard "big type serves the hero".
 - New rule (client): the owner chat looks at every stills sheet before any render and writes VISUAL GRADE: PASS|FIX in the review file (design/premium-standard.md). Cost about 1-2 cents a look; it saves renders.
+## 2026-12-07 · claude/review-62-clamp-v2 · Reviewer: showreel-62-clamp render 2 judged
+- CRITIC: READY (v2). Count matches the title except a 0.1 s lead at 2.92-3.02 s; holds 1.9-2.1 s at 0.5-2.6 s and 4.3-6.2 s are nits. Sound -14.1 LUFS, peak -2.9. Review section added; captions.json untouched.
 
 ## 2026-12-07 · claude/62-clamp-render2 · Builder: showreel-62-clamp render 2 (v2), Output QA PASS
 - Done: render 2 (Showreel run 47758772541) OUTPUT QA PASS; N5 0.16 PASS, N14 -23 ms / +5.7 dB PASS, N7 0.30 s. Design after two client/owner rounds: the line count is the keyword on the card (2 neutral -> 5 red -> 2 gold), one-line white headlines, colour per beat, life in the holds, layered sound. Drafts 1-6 (3 and 6 PASS), one render. FLICKER WARN jump 2.87-3.00 s (58.4) at the collapse.
