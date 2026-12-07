@@ -68,7 +68,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#141414;color:#f2f
    from its angle to a fixed key light, a moving specular spot on the top, a mirrored box under it as the floor reflection, a contact shadow */
 #mini{left:0;top:0;width:540px;height:960px}
 #m3,#m3s{left:0;top:0;width:540px;height:960px;perspective:900px;perspective-origin:270px 330px}
-#msc,#msc2{left:270px;top:514px;width:0;height:0;transform-style:preserve-3d}
+#msc,#msc2{left:245px;top:514px;width:0;height:0;transform-style:preserve-3d}
 #mmir{left:0;top:0;width:0;height:0;transform-style:preserve-3d}
 .mf{position:absolute;background:linear-gradient(#c9ccd0,#a9adb2 45%,#8c9095);box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
 .mf.k{background:linear-gradient(#cdd0d4,#aeb2b7 50%,#93979c);box-shadow:none}
@@ -768,10 +768,10 @@ var KM = (function(){
     // a short tail), pitch and level varied on repeats, swooshes panned with the set, micro ticks on counts, a riser and a near-silent beat before the back ----
     var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
     function hero(t, o){ o = o || {}; var x = o.x || 270;
-      KM.cue({ t: t, k: o.tk || 'tick', g: vg(o.tg || .11), p: vp(o.tp == null ? 15 : o.tp), x: x });                                          // transient (2-8 kHz)
-      KM.cue({ t: t + .06, k: 'thud', g: vg(.8 * (o.bg || .14)), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: x });                                       // body (80-400 Hz)
+      KM.cue({ t: t, k: o.tk || 'tick', g: vg(o.tg || .11), p: vp(o.tp == null ? 15 : o.tp), x: x, synth: (o.tk || 'tick') === 'tick' });                                          // transient (2-8 kHz)
+      KM.cue({ t: t + .06, k: 'thud', g: vg(.65 * (o.bg || .14)), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: x });                                       // body (80-400 Hz)
       KM.cue({ t: t + .07, k: 'swish', d: o.td || .26, g: vg(o.ag || .07), p: .2, x: x, x2: o.x2 || x, r: .3 }); }                          // tail (air into the room)
-    function micro(t, x, p, g){ KM.cue({ t: t, k: 'tick', g: vg(g || .045), p: vp(p), x: x }); }
+    function micro(t, x, p, g){ KM.cue({ t: t, k: 'tick', g: vg(g || .045), p: vp(p), x: x, synth: true }); }   // synth: the tuned high tick (2-8 kHz), not the recorded sample (N5 read 0.00 with samples)
     function push(t0, x0, x1){ KM.cue({ t: t0, k: 'move', d: .6, g: .26, dir: 1, x: x0, x2: x1, r: .22 }); KM.cue({ t: t0 + .3, k: 'swish', d: .42, g: vg(.19), p: .5, x: x0, x2: x1 }); }
     KM.cue({ t: 0, k: 'swish', d: .4, g: .12, p: -.3 });   // the loop seam: air, so the rim ticks right after read as high ticks
     [0, 1, 2, 3, 4].forEach(function(i){ micro(.12 + .12 * i, 68 + 91 * i, 14 + 2 * i, .1); });                                                     // the five rims light one by one from 0.12 s
@@ -803,7 +803,7 @@ var KM = (function(){
     KM.mark($('bok'), 'tree', 'front layer: rides the push swoosh'); KM.mark($('floor'), 'self', 'back layer: rides the push swoosh'); KM.mark($('cam'), 'self', 'the layers ride the push swooshes');
     ['Lb', 'Lh', 'Lf'].forEach(function(id){ KM.mark($(id), 'self', 'camera layer'); });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish({ bed: { dips: [[A.ch2 - .32, A.ch2 + .02, 10]], bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .5; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }
+    KM.publish({ bed: { dips: [[A.ch2 - .32, A.ch2 + .02, 10]], bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } }); if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); }); if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .54; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4 }); }
   }
   function box(el, b){ el.style.left = b.x.toFixed(2) + 'px'; el.style.top = b.y.toFixed(2) + 'px'; el.style.width = b.w.toFixed(2) + 'px'; el.style.height = b.h.toFixed(2) + 'px'; el.style.borderRadius = b.r.toFixed(2) + 'px'; }
   // the title slot: which state
@@ -816,10 +816,10 @@ var KM = (function(){
     var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * k); }, SP = function(x){ return SE(P(x, A.ch1, A.ch1 + .6)) + SE(P(x, A.ch3, A.ch3 + .6)) + SE(P(x, A.loop, A.loop + .6)); };   // sine ease: half the peak speed of a cubic, so no frame jumps
     var OE = function(x){ var k = P(x, A.ch2, A.ch2 + 1); return .5 - .5 * Math.cos(Math.PI * k); }, S = SP(t), O = OE(t);   // the turn: 1.0 s, sine ease (a gentler peak spin)
     // motion blur along the push (L3d: blur on the in-between frames): a horizontal blur set from the set's speed
-    var vpx = Math.abs(SP(t + .01) - SP(t - .01)) / .02 * SH, mbd = Math.min(40, vpx / 30 * .8), mbf = mbd > .3 ? 'url(#mb)' : 'none';
+    var vpx = Math.abs(SP(t + .01) - SP(t - .01)) / .02 * SH, mbd = Math.min(40, vpx / 30 * .8) * Math.pow(cl(vpx / 1000), 2), mbf = 'url(#mb)';
     $('mbs').setAttribute('stdDeviation', mbd.toFixed(2) + ' 0'); ['row', 'rrefl', 'grid'].forEach(function(id){ $(id).style.filter = mbf; });
     var ayOf = function(x){ var s2 = SP(x); return -24 - 40 * cl(1 - s2) - 132 * OE(x) + 30 * cl(s2 - 1); }, ayv = Math.abs(ayOf(t + .01) - ayOf(t - .01)) / .02, mb2 = Math.max(mbd, Math.min(9, ayv * .03));
-    $('mbs2').setAttribute('stdDeviation', mb2.toFixed(2) + ' ' + (mb2 * .25).toFixed(2)); $('mini').style.filter = mb2 > .3 && Math.abs(1 - S) < .99 ? 'url(#mb2)' : 'none';   // never a filter on a hidden element (it painted a black patch)
+    $('mbs2').setAttribute('stdDeviation', mb2.toFixed(2) + ' ' + (mb2 * .25).toFixed(2)); $('m3').style.filter = Math.abs(1 - S) * SH < SH + 2 ? 'url(#mb2)' : 'none';   // on whenever the box shows (at 0 it is still on: switching a filter off re-paints the 3D in one frame)   // the box only: a filter over the reflection layer changes how its 3D paints   // never a filter on a hidden element (it painted a black patch)
     // a slow push through the Mac mini chapters (L3c), handed back during the sideways push; each layer scales by its depth
     var z = .045 * E.inOut3(P(t, A.ch1 + .3, A.ch3)) * (1 - IO(P(t, A.ch3, A.ch3 + .55)));
     [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 520px'; el.style.transform = 'scale(' + (1 + z * q[1]).toFixed(5) + ')'; });
@@ -832,7 +832,7 @@ var KM = (function(){
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + wrap(d.x + offF + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     [].forEach.call($('bok').children, function(el, j){ var b = BOK[j]; el.style.transform = 'translate(' + wrap(b.x + offF).toFixed(2) + 'px,' + (b.y + 10 * Math.sin(TAU * u + b.ph)).toFixed(2) + 'px)'; el.style.opacity = (b.a * (.6 + .4 * Math.sin(TAU * u * 2 + b.ph))).toFixed(3); });
     // ---- the five cards (beat 1): rims light one by one from 0.12 s, pulse on "five", the speeds rise on "identical"; they slide out left and come back from the right ----
-    var rowX = ((S < 1.5 ? 0 : 3) - S) * SH, rowOn = Math.abs(rowX) < SH - 4;
+    var rowX = ((S < 1.5 ? 0 : 3) - S) * SH, rowOn = Math.abs(rowX) < SH + 2;   // until fully past the edge with its blur halo
     $('row').style.visibility = $('rrefl').style.visibility = rowOn ? 'visible' : 'hidden';
     $('row').style.transform = $('rrefl').style.transform = 'translateX(' + rowX.toFixed(2) + 'px)'; $('rrefl').style.opacity = 1;
     var gap = 3, cw = (ROW.w - 4 * gap) / 5, first = S < 1.5;
@@ -848,12 +848,12 @@ var KM = (function(){
     var lit = rvOn ? cl(P(t, A.rev + .1, A.rev + .5)) : 0;
     [].forEach.call($('row').querySelectorAll('.gl,.port i'), function(el){ el.style.opacity = lit.toFixed(3); });
     // ---- the Mac mini (chapters 01 and 02): slides in turning to face us, idles, turns 132 deg to its back with the orbit, slides out left ----
-    var mx = (1 - S) * SH, miniOn = Math.abs(mx) < SH - 4;
+    var mx = (1 - S) * SH, miniOn = Math.abs(mx) < SH + 2;
     $('mini').style.visibility = miniOn ? 'visible' : 'hidden'; $('mini').style.transform = 'none';   // the slide runs inside the 3D scene: the box is seen in true perspective as it passes, and Chromium paints all of it
     var ay = -24 - 40 * cl(1 - S) - 132 * O + 30 * cl(S - 1) + 2.2 * Math.sin(TAU * (t - A.ch1) / 5);
     $('msc').style.transform = $('msc2').style.transform = 'translateX(' + mx.toFixed(2) + 'px) rotateX(-22deg) rotateY(' + ay.toFixed(3) + 'deg)';
-    if (miniOn) PIECES.forEach(function(pc){ var ph = (pc.th + ay) * Math.PI / 180, vis = Math.cos(ph) > -.03, b = .3 + .7 * Math.max(0, Math.cos(ph - LY * Math.PI / 180));
-      pc.el.style.visibility = vis ? 'visible' : 'hidden'; if (vis) pc.sd.style.opacity = ((1 - b) * (pc.mir ? .5 : .78)).toFixed(3); });
+    if (miniOn) PIECES.forEach(function(pc){ var ph = (pc.th + ay) * Math.PI / 180, fo = cl((Math.cos(ph) + .12) / .16), vis = fo > 0, b = .3 + .7 * Math.max(0, Math.cos(ph - LY * Math.PI / 180));   // a piece fades in and out as it turns to and from us (no one-frame pop)
+      pc.el.style.visibility = vis ? 'visible' : 'hidden'; pc.el.style.opacity = fo.toFixed(3); if (vis) pc.sd.style.opacity = ((1 - b) * (pc.mir ? .5 : .78)).toFixed(3); });
     // the specular spot on the top stays where the light is (the box turns under it): no band sweeps across the picture (K1 / SHEEN)
     var ar = ay * Math.PI / 180, wx = -38, wz = -30, lxp = wx * Math.cos(ar) - wz * Math.sin(ar), lzp = wx * Math.sin(ar) + wz * Math.cos(ar);
     $('mtop').style.backgroundPosition = (MW / 2 + lxp - 95).toFixed(2) + 'px ' + (MD / 2 + lzp - 75).toFixed(2) + 'px,0 0';
@@ -891,7 +891,7 @@ var KM = (function(){
       chipEl.style.left = cxp.toFixed(2) + 'px'; chipEl.style.top = '330px'; chipEl.style.opacity = cho.toFixed(3); chipEl.style.transform = 'translateY(' + (10 * (1 - EASE(cho))).toFixed(2) + 'px) scale(' + pop.toFixed(4) + ')';
       $('ld').setAttribute('d', 'M ' + (cxp + 26).toFixed(1) + ' 388 L ' + port.x.toFixed(1) + ' ' + (port.y - 8).toFixed(1)); $('ld').style.opacity = (.9 * cho).toFixed(3); } else $('ld').style.opacity = 0;
     // ---- the compare grid (beat 3): slides in from the right fully formed (no empty slab); SPEED and SCREEN lift on their words; the BACK plate rises on "back" ----
-    var gx = (2 - S) * SH, gridOn = Math.abs(gx) < SH - 4;
+    var gx = (2 - S) * SH, gridOn = Math.abs(gx) < SH + 2;
     $('grid').style.visibility = gridOn ? 'visible' : 'hidden'; box($('grid'), GRID); $('grid').style.transform = 'translateX(' + gx.toFixed(2) + 'px)'; $('gtop').style.visibility = 'hidden'; $('grid').style.zIndex = 4;
     $('gin').style.opacity = 1; $('gin').style.transform = 'none';
     var hk = IO(P(t, A.hot, A.hot + .4)); $('hot').style.transform = 'translateY(' + (40 * (1 - hk)).toFixed(2) + 'px)'; $('hot').style.opacity = hk.toFixed(3);
