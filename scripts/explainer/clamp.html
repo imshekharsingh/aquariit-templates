@@ -18,11 +18,9 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f3f1ec;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #vp{left:0;top:0;width:540px;height:960px;overflow:hidden;background:radial-gradient(70% 46% at 50% 44%,#17171c 0%,#0d0d10 55%,#09090b 100%)}
-#world{left:0;top:0;width:540px;height:960px;transform-origin:14px 736px;transform:scale(.95)}   /* render 2 (7 Dec): the card at 95 % (84 % of the width, x 26-478), its bottom kept over the caption, to make room for the two-line headline */
-#hl{left:30px;top:116px;width:450px;height:131px;overflow:hidden;z-index:6}
-#hl>div{position:absolute;left:0;top:0;width:450px;height:131px;text-align:center;color:#f3f1ec;white-space:nowrap}
-#hl .l1{font:800 46px/52px var(--f);letter-spacing:-.045em}
-#hl .kw{margin-top:5px;font:800 80px/74px var(--f);letter-spacing:-.05em}   /* the keyword: 160 px at 1080 (owner, 7 Dec: 240 px looked way off), 1.75x the 92 px lead line */
+#world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#hl{left:30px;top:128px;width:450px;height:68px;overflow:hidden;z-index:6}
+#hl>div{position:absolute;left:0;top:0;width:450px;height:68px;text-align:center;color:#f3f1ec;white-space:nowrap;font:600 62px/68px var(--f);letter-spacing:-.04em}   /* one line, 124 px at 1080, medium weight (owner chat 7 Dec: the card is the hero, the line count is the keyword) */
 #hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}
 .card{position:absolute;left:27px;top:230px;width:475px;height:490px;border-radius:26px;background:#f4f1ea;overflow:hidden;transform-origin:0 0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.4),0 40px 80px -24px rgba(0,0,0,.85)}
@@ -52,6 +50,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f3f
 #cur{left:0;top:0;width:26px;height:34px;z-index:7;opacity:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 .lb{position:absolute;font:500 20px/1 var(--m);letter-spacing:.1em;white-space:nowrap;z-index:5}
 #cap span{display:inline-block;margin-right:.24em}
+.pn{position:absolute;left:0;top:0;font:800 104px/104px var(--f);letter-spacing:-.06em;z-index:5;visibility:hidden}   /* the proof counts: 5 on BROKEN, 2 on FIXED (208 px) */
 #fe{left:0;top:0}
 #cap{left:28px;top:736px;max-width:452px;padding:6px 14px 5px;border-radius:14px;background:rgba(10,9,8,.92);font:600 30px/1.1 var(--f);letter-spacing:-.025em;z-index:10;white-space:nowrap}
 #band{left:0;top:730px;width:540px;height:48px;background:transparent}
@@ -62,7 +61,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f3f
   <div id="cardA" class="card" style="z-index:2" data-subject data-fit="free">
     <div class="media" id="mdA" data-fit="free">
       <div class="img" id="imgA"></div>
-      <div class="pan" id="panA"><div class="tag ok">FIXED</div><div class="cnt">02 / 03</div><div class="big" id="num">5</div><div class="bigl">LINES</div><div class="code">-webkit-line-clamp: <b id="c2">2</b>;</div></div>
+      <div class="big" id="num" style="z-index:3">5</div><div class="pan" id="panA"><div class="tag ok">FIXED</div><div class="cnt">02 / 03</div><div class="bigl">LINES</div><div class="code">-webkit-line-clamp: <b id="c2">2</b>;</div></div>
     </div>
     <div class="tbox" id="tbA" data-fit="free"><div class="tt" id="tLong"></div><div class="tt tc" id="tClamp"></div><div class="tt tc" id="tTwo"></div></div>
     <div class="prow" id="prA"><div class="price">$64.00</div><div class="stars">&#9733; 4.8 (212)</div></div>
@@ -74,6 +73,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f3f
     <div class="btn" id="btB">Add to bag</div>
   </div>
   <svg id="cur" class="a" viewBox="0 0 26 34" aria-hidden="true" data-fit="free"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fbf8f1" stroke="#16161a" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div class="pn" id="nB" data-contrast="skip">5</div><div class="pn" id="nA">2</div>
   <div class="lb" data-contrast="skip" id="lbB" style="color:#ff6b78">BROKEN</div><div class="lb" id="lbA" style="color:var(--acc)">FIXED</div>
 </div></div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
@@ -617,7 +617,7 @@ var KM = (function(){
 /*kithook:end*/
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ffc24a' });   // near-black ground, ONE gold accent (hue 42: 54+ degrees from the last web reels 156, 105, 235; Draft 1 HUE failed blue 205 against 56's 235)
   [['--ink', '#09090b'], ['--acc', '#ffc24a'], ['--red', '#ff5f6d'], ['--soft', 'rgba(255,194,74,.22)'], ['--dim', '#a7acb8']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  var TEXT = "Where did the button go? Add line clamp two. Now every title stops at two lines, with three dots, and the button stays in the card. Even an enormous product name stays at two. Side by side, the clamped card keeps its button. Follow for one fix a day.", DUR = 18.35;
+  var TEXT = "Where did the button go? Add line clamp two. Now every title stops at two lines, with three dots, and the button stays in the card. Even an enormous product name fits in two. Side by side, the clamped card keeps its button. Follow for one fix a day.", DUR = 18.35;
   // the fact, MDN line-clamp (mdn/content, read 6 Dec 2026): "allows limiting of the contents of a block to the specified number of lines"; browser-compat-data: every engine
   // ships it as -webkit-line-clamp (Chrome 6, Firefox 68, Safari 5), used with display: -webkit-box, -webkit-box-orient: vertical and overflow: hidden (the post text carries all four lines).
   var T1 = 'Fenwick &amp; Moss Speckled Stoneware Pour-Over Kettle with Bamboo Handle, Matte Oat Glaze, 1.2 Litre, for Gas and Induction Hobs, Gift Boxed';
@@ -634,7 +634,7 @@ var KM = (function(){
     '<path d="M156 68 C170 30 258 30 272 68" fill="none" stroke="url(#bh)" stroke-width="11" stroke-linecap="round"/>' +
     '<ellipse cx="214" cy="68" rx="52" ry="9" fill="#d6cab5"/><circle cx="214" cy="58" r="7" fill="#b99569"/>' +
     [[170, 110], [192, 140], [236, 98], [258, 132], [214, 160], [182, 88], [248, 156], [266, 104], [160, 140], [228, 124]].map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.6" fill="#7d6f5c" opacity=".7"/>'; }).join('') + '</svg>';
-  function tagBits(){ return '<div class="tag bad">BROKEN</div><div class="cnt">01 / 03</div>'; }
+  function tagBits(){ return '<div class="tag bad">BROKEN</div><div class="cnt" style="right:auto;left:126px">01 / 03</div>'; }   // the counter sits by the tag: the count 5 owns the right
   $('imgA').innerHTML = KET + tagBits();
   $('tLong').innerHTML = T1; $('tClamp').innerHTML = T1; $('tTwo').innerHTML = T2; $('tB').innerHTML = T1;
   function body(pre, h, top){ top = top == null ? TOP : top; $('tb' + pre).style.top = top.toFixed(2) + 'px'; $('tb' + pre).style.height = h.toFixed(2) + 'px'; $('pr' + pre).style.top = (top + h + 14).toFixed(2) + 'px'; $('bt' + pre).style.top = (top + h + 62).toFixed(2) + 'px'; }
@@ -658,8 +658,7 @@ var KM = (function(){
     A.loop = DUR - 1.3;                                   // the loop: the broken copy slides out, the fixed card grows back (0.45 s); the media slides back to the photo and the title rolls back (0.4 s); the headline returns (0.35 s)
     A.loop2 = DUR - .8; A.loop3 = DUR - .4; A.end = V.end;
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    var hd = function(lead, kw, gold){ return '<div class="l1">' + lead + '</div><div class="kw"' + (gold ? ' style="color:var(--acc)"' : '') + '>' + kw + '</div>'; };   // client, 7 Dec: lead words small on line 1, ONE keyword at 160 px on line 2
-    HL = [[0, hd('Where&rsquo;s the', 'button?')], [A.m1, hd('Clamp it to', '2 lines', 1)], [A.m2, hd('Any title,', 'still 2', 1)], [A.h3, hd('<r>Broken</r> vs', 'fixed', 1)], [A.loop3, hd('Where&rsquo;s the', 'button?')]];
+    HL = [[0, 'Button <r>gone?</r>'], [A.m1, 'Clamp to <b>2</b>'], [A.m2, 'Any title, still <b>2</b>'], [A.h3, '<r>Broken</r> vs <b>fixed</b>'], [A.loop3, 'Button <r>gone?</r>']];   // one line each, the accent only on the key word
     KM.bugs([.4, .72], { g: .3, lag: .02 });              // the button leaves the card at 0.4 s, the price is cut at 0.72 s (the bodies of the two bug cues)
     KM.transition('morph', A.c1, .45, false); KM.transition('morph', A.m2 + .4, .45);   // the fix morph: no start cue, so the riser and the near silence lead into it
     KM.transition('sharedElement', A.pf, .5); KM.transition('sharedElement', A.loop, .45); KM.transition('morph', A.loop2, .4, false);
@@ -674,7 +673,9 @@ var KM = (function(){
     HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .17, k: 'swish', d: .35, g: vg(.15), p: .4, x: 300, x2: 220 }); KM.cue({ t: h[0] + .33, k: 'tick', g: vg(.17), p: vp() }); KM.cue({ t: h[0] + .345, k: 'thud', g: vg(.15), p: 2 }); } });   // the keyword lands: tick + thump   // the headline slides up: its air travels across
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: .1, k: 'swish', d: .55, g: .2, p: -.3 });
     hero(.42, { tg: .26, bg: .2, bp: -3, x: 270, x2: 270, td: .25 }); hero(.74, { tk: 'click', tg: .22, bg: .17, bp: -5, td: .22 });   // the two bugs: hit (kit) + transient + body + tail
-    KM.cue({ t: A.c1, k: 'riser', d: .5, g: .2, p: -.2 });                                                                                 // riser 2.1-2.6 s into the fix
+    KM.cue({ t: A.c1, k: 'riser', d: .5, g: .2, p: -.2 });
+    [.19, .26, .39].forEach(function(d, j){ KM.cue({ t: A.c1 + d, k: 'tick', g: vg(.14 - j * .02), p: 10 + j * 8, x: 400 }); });   // the count rolls 5-4-3-2 (after 0.19 s of near silence)
+    KM.cue({ t: A.loop2 + .2, k: 'tick', g: .1, p: -10, x: 400 });   // the count returns to 5 on the loop                                                                                 // riser 2.1-2.6 s into the fix
     hero(A.c1 + .45, { tk: 'snap', tg: .34, bg: .26, td: .4 }); KM.cue({ t: A.c1 + .45, k: 'resolve', g: .34, x: 270, r: .3, notes: [57, 64, 69, 76] });   // the fix lands
     hero(A.m2 + .85, { tk: 'pop', tg: .22, bg: .16, bp: 2, td: .3 }); KM.cue({ t: A.m2 + .4, k: 'move', d: .45, g: .12, dir: 1, x: 270, x2: 270, r: .2 });   // the title roll
     hero(A.pf + .5, { tk: 'snap', tg: .26, bg: .2, bp: -2, td: .35 });                                                                     // the proof settles
@@ -691,7 +692,7 @@ var KM = (function(){
       { t: w('button', 2, H1 + 4.9, H1 + 4.8, H2e - 1.1), k: 'tap' },              // "the button stays": the cursor taps, the button presses and springs back
       { t: w('card', 1, H2e - .5, H2e - .75, H2e - .45), k: 'breath' },            // "in the card": the cursor leaves as the light breathes in
       { t: w('name', 1, H3 + .6, H3 + .5, A.h3 - .9), k: 'dots', i: 1 },          // state 2: the new title's dots blink
-      { t: w('two', 3, A.h3 - .45, H3 + 1.1, A.h3 - .35), k: 'num' },              // "stays at two": the 2 settles
+      { t: w('two', 3, A.h3 - .45, H3 + 1.1, A.h3 - .35), k: 'num' },              // "fits in two": the 2 settles
       { t: w('clamped', 1, PR + .5, PR + .4, PR + 1.0), k: 'dots', i: 1 },         // proof: "the clamped card": the fixed card's dots blink
       { t: w('button', 3, PR + 1.5, PR + 1.4, PR + 2.0), k: 'press' },             // "keeps its button": the fixed button presses and springs back
       { t: w('follow', 1, PR + 2.6, PR + 2.5, PR + 3.0), k: 'tag' },               // "Follow": the FIXED label ticks
@@ -703,7 +704,7 @@ var KM = (function(){
       else KM.cue({ t: L.t, k: 'tick', g: g, p: 18 + (i % 4) * 4 - (i % 2) * 10, x: x }); });   // micro clicks: high ticks (2-8 kHz), pitch and level varied
     KM.mark($('cur'), 'self', 'the cursor glide swish and the tap');
     KM.mark($('cardA'), 'tree', 'the morph cues, the number ticks and the resolve'); KM.mark($('cardB'), 'tree', 'the proof and loop swish'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap');
-    ['lbA', 'lbB'].forEach(function(id){ KM.mark($(id), 'self', 'rides with its card: the proof and loop cues'); });
+    ['lbA', 'lbB', 'nA', 'nB'].forEach(function(id){ KM.mark($(id), 'self', 'rides with its card: the proof and loop cues'); });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
     KM.publish({ bed: { dips: [[A.c1, A.c1 + .38, 9]], bpm: 240 * 9 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     window.COVER = +(A.c1 + 1.2).toFixed(2); window.ANCHORS = A;
@@ -722,7 +723,7 @@ var KM = (function(){
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
     var hk = hi ? E.inOut3(P(t, HL[hi][0], HL[hi][0] + .35)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (hk < 1 ? 1 : 0);
     if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = hk < 1 ? prev : ''; hlKey = key; }
-    $('h0').style.transform = 'translateY(' + ((1 - hk) * 171).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 171).toFixed(2) + 'px)';
+    $('h0').style.transform = 'translateY(' + ((1 - hk) * 100).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 100).toFixed(2) + 'px)';
     // ---- the fixed card's body: grows to five lines (beat 1), collapses to two (state 1), and stays ----
     var g = EASE(P(t, A.grow[0], A.grow[1])), c = E.inOut3(P(t, A.c1, A.c1 + .45)), h = mix(H2, mix(H5, H2, c), g);
     var cp = E.inOut3(P(t, A.pf, A.pf + .5)) * (1 - E.inOut3(P(t, A.loop, A.loop + .45)));   // the proof crop: the photo or panel slides up out of the card and the card closes to title, price and button
@@ -735,13 +736,17 @@ var KM = (function(){
     // ---- the media: the photo slides up out and the code panel rises in (state 1); back on the loop ----
     var mk = E.inOut3(P(t, A.c1, A.c1 + .45)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));   // in-out (Draft 1 POP: the front-loaded curve put 92 % of the panel's arrival in 2 frames)
     $('mdA').style.transform = 'translateY(' + (-cp * 270).toFixed(2) + 'px)'; $('imgA').style.transform = 'translateY(' + (-mk * 240).toFixed(2) + 'px)'; $('panA').style.transform = 'translateY(' + ((1 - mk) * 240).toFixed(2) + 'px)';
-    var lines = Math.max(2, Math.min(5, Math.ceil(h / LH - .02))); if ($('num').textContent !== String(lines)) $('num').textContent = String(lines);
+    var lines = t < A.c1 || t >= A.loop2 + .2 ? 5 : Math.max(2, Math.min(5, Math.ceil(h / LH - .02))); if ($('num').textContent !== String(lines)) $('num').textContent = String(lines);   // the count is the keyword: the title's 5 lines (broken, and the last frame = frame 0), rolling 5-4-3-2 with the collapse
+    var numK = E.inOut3(P(t, A.c1 + .15, A.c1 + .45)) * (1 - E.inOut3(P(t, A.loop2, A.loop2 + .4)));   // red (the fault) -> gold as it rolls down to 2
+    $('num').style.color = KM.mixCol('#e0606a', '#ffc24a', numK); $('num').style.textShadow = numK < .99 ? '0 2px 18px rgba(40,10,12,' + (.55 * (1 - numK)).toFixed(3) + ')' : 'none';
     // ---- the proof (owner chat fix 2, 6 Dec): stacked full width, BROKEN on top (slides in from the left), FIXED below (the hero closes to title, price and button and moves down), both 0.5 s ----
-    var ay = mix(230, 486, cp), by = mix(300, 256, cp);   // the broken copy rises out from behind the hero as the hero closes and moves down (no text crosses the frame edge)
-    $('cardA').style.top = ay.toFixed(2) + 'px'; $('cardA').style.height = mix(CH, CROP, cp).toFixed(2) + 'px';
-    var bh = cl(ay - by - 26, 0, CROP); $('cardB').style.top = by.toFixed(2) + 'px'; $('cardB').style.height = bh.toFixed(2) + 'px'; $('cardB').style.visibility = bh > .5 ? 'visible' : 'hidden';   // clipped to the gap above the hero: it grows out of it, never sits under it
-    $('lbA').style.left = '32px'; $('lbA').style.top = (ay - 28).toFixed(2) + 'px'; $('lbA').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
+    var pk = mix(1, .78, cp), PH2 = CROP * .78, ay = mix(230, 720 - PH2, cp), by = mix(300, 720 - PH2 - 34 - PH2, cp);   // proof: both cards at 78 % so each carries its count at the right   // the broken copy rises out from behind the hero as the hero closes and moves down (no text crosses the frame edge)
+    $('cardA').style.top = ay.toFixed(2) + 'px'; $('cardA').style.height = mix(CH, CROP, cp).toFixed(2) + 'px'; $('cardA').style.transform = cp > 0 ? 'scale(' + pk.toFixed(4) + ')' : '';
+    var bh = cl((ay - by - 34) / pk, 0, CROP); $('cardB').style.top = by.toFixed(2) + 'px'; $('cardB').style.height = bh.toFixed(2) + 'px'; $('cardB').style.transform = 'scale(' + pk.toFixed(4) + ')'; $('cardB').style.visibility = bh > .5 ? 'visible' : 'hidden';   // clipped to the gap above the hero: it grows out of it, never sits under it
+    $('lbA').style.left = '32px'; $('lbA').style.top = (ay - 27).toFixed(2) + 'px'; $('lbA').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
     $('lbB').style.left = '32px'; $('lbB').style.top = (by - 28).toFixed(2) + 'px'; $('lbB').style.visibility = cp > .6 && t < A.loop ? 'visible' : 'hidden';
+    var no = E.inOut3(P(cp, .55, 1)), nx = 27 + 475 * pk + 14;   // the proof counts ride with their cards: 5 (red) on BROKEN, 2 (gold) on FIXED, 208 px
+    [['nA', ay, '#ffc24a'], ['nB', by, '#ff6b78']].forEach(function(q){ var e = $(q[0]); e.style.left = nx.toFixed(2) + 'px'; e.style.top = (q[1] + PH2 / 2 - 52).toFixed(2) + 'px'; e.style.color = q[2]; e.style.opacity = no.toFixed(3); e.style.visibility = no > .01 ? 'visible' : 'hidden'; });
     // ---- W1 colour per beat (render 2, client 7 Dec: "colour combinations ... premium output after the fix"): BROKEN muted (a greyer card, a desaturated photo, a dull button, the
     // fault in red, a cool dim light pool); the FIX brings the gold in (the button, the 2, the code) and the light warms at 2.6-3.05 s; the PROOF = gold plus one tint (#ffe2a6:
     // the fixed card's rim and glow), the broken copy stays muted. No light sweep (K1 stays): the light pool behind the card breathes and changes colour; vignette at the edges.
