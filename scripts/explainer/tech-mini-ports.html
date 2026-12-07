@@ -744,7 +744,7 @@ var KM = (function(){
     sc.appendChild(tp); })();
   var PF = $('msc').querySelectorAll('.mf.f:not(.r)'), FPORTS = PF[0].querySelectorAll('.p'), BPORTS = PF[2].querySelectorAll('.p');
   function fakeWords(){ var T = TEXT.split(/\s+/), t = AT[0], o = [], sn = 0; T.forEach(function(w, i){ if (i > 0 && /[.?]$/.test(T[i - 1])) { sn++; if (AT[sn] != null) t = Math.max(t, AT[sn]); } var d = .12 + w.length * .035; o.push({ w: w.replace(/[^\w'-]/g, ''), s: t, e: t + d }); t += d + (/[.?]$/.test(w) ? .38 : /[,:]$/.test(w) ? .14 : .05); }); return o; }
-  function cablePath(p){ return 'M ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' C ' + p.x.toFixed(1) + ' ' + (p.y + 48).toFixed(1) + ', ' + (p.x + 14).toFixed(1) + ' ' + (p.y + 76).toFixed(1) + ', ' + (p.x + 72).toFixed(1) + ' ' + (p.y + 79).toFixed(1) + ' L 556 ' + (p.y + 81).toFixed(1); }
+  function cablePath(p, k){ k = k || 1; return 'M ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' C ' + p.x.toFixed(1) + ' ' + (p.y + 48 * k).toFixed(1) + ', ' + (p.x + 14).toFixed(1) + ' ' + (p.y + 76 * k).toFixed(1) + ', ' + (p.x + 72).toFixed(1) + ' ' + (p.y + 79 * k).toFixed(1) + ' L 556 ' + (p.y + 81 * k).toFixed(1); }
   function anchors(words){
     V = KM.voice(TEXT, .1, words && words.length ? words : fakeWords()); PH = [];
     V.phrases(5).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 22) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });   // 32 css captions (64 px at 1080), one line of at most 22 characters
@@ -761,7 +761,11 @@ var KM = (function(){
     A.five = at('five', 1, 1.6); A.not = at('not', 1, 3); A.front = Math.max(A.ch1 + .7, at('front', 1, A.ch1 + 1.3)); A.ten = Math.max(A.front + .6, at('ten', 1, A.front + 1.3));
     A.three = Math.max(A.ch2 + .7, at('three', 1, A.ch2 + .7)); A.tb = Math.max(A.three + .3, at('thunderbolt', 1, A.three + .4)); A.forty = Math.max(A.tb + .5, at('forty', 1, A.tb + .9));
     A.disp = Math.max(A.forty + .4, at('displays', 1, A.forty + .7)); A.drives = Math.max(A.ch3 + .6, at('drives', 1, A.ch3 + .7)); A.disp2 = Math.max(A.drives + .35, at('displays', 2, A.drives + .5));
-    A.plugF = A.front + .3;
+    A.plugF = A.front + .25; A.plugB = A.tb;
+    // owner chat VISUAL GRADE FIX (7 Dec): on each plug the camera pushes in 1.6x toward the ports (0.5 s), holds, eases out (0.45 s) before the chip shows
+    A.chF0 = A.ten - .15; A.chB0 = A.forty - .15;
+    A.zF = [A.plugF - .45, Math.max(A.plugF + .55, A.chF0 - .5)]; A.chF0 = Math.max(A.chF0, A.zF[1] + .45);
+    A.zB = [Math.max(A.plugB - .45, A.ch2 + 1), Math.max(A.plugB + .55, A.chB0 - .5)]; A.chB0 = Math.max(A.chB0, A.zB[1] + .45);
     window.COVER = 0.4; window.ANCH = A;
     window.HOLDS = [[1.2, A.rev], [A.rev + .6, A.ch1], [A.ch1 + .9, A.ch2 - .3], [A.ch2 + 1, A.ch3], [A.ch3 + .7, A.hot], [A.hot + .55, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
     // ---- sound (client 7 Dec: "more ticks, snaps, swooshes, clicks"; premium-standard Sound detail): hero cues in 3 layers (transient + body 15 ms later +
@@ -782,20 +786,21 @@ var KM = (function(){
     micro(A.ch1 + .6, 120, 18, .07); micro(A.ch1 + .68, 140, 16, .06);                                                                            // the rail drops in, the title rolls
     micro(A.front, 190, 19, .07); micro(A.front + .09, 210, 21, .06);                                                                            // "front": the two front ports light
     hero(A.plugF, { tk: 'snap', tg: .2, tp: 6, bg: .16, bp: -2, x: 200, x2: 240 }); micro(A.plugF + .02, 200, 22, .05);                          // the cable plugs in: snap + thud + click
-    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.ten + .12 * i, 330, 15 + 2 * i, .04); }); KM.cue({ t: A.ten + .6, k: 'blip', g: .12, p: 3, x: 330 });   // "ten": the chip counts 2-4-6-8-10
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.chF0 + .15 + .12 * i, 330, 15 + 2 * i, .04); }); KM.cue({ t: A.chF0 + .75, k: 'blip', g: .12, p: 3, x: 330 });   // "ten": the chip counts 2-4-6-8-10
+    [A.zF, A.zB].forEach(function(z){ KM.cue({ t: z[0] + .45, k: 'whoosh', d: .5, g: .12, p: .4, x: 240 }); KM.cue({ t: z[1] + .22, k: 'swish', d: .4, g: .1, p: -.3, x: 300 }); });   // the push in rises, the ease out falls
     KM.cue({ t: A.ch2 - .3, k: 'riser', d: .55, g: .15, p: -.2 });                                                                               // riser, then near silence (the bed dips 10 dB)
     micro(A.ch2, 300, 17, .07); micro(A.ch2 + .05, 300, 13, .05);                                                                                // the pill slides
     KM.cue({ t: A.ch2, k: 'move', d: 1, g: .3, dir: 1, x: 400, x2: 140, r: .25 }); KM.cue({ t: A.ch2 + .5, k: 'whoosh', d: .6, g: .2, p: .3, x: 380, x2: 160 });   // the turn, panned with it
     hero(A.ch2 + 1, { tk: 'click', tg: .15, bg: .2, bp: -4, td: .32, ag: .09, x: 270 }); KM.cue({ t: A.ch2 + 1.06, k: 'hit', g: .15, p: .4 });          // the back lands
     [0, 1, 2].forEach(function(i){ micro(A.three + .12 * i, 250 + 26 * i, 16 + 2 * i, .06); });                                                  // "three": the three Thunderbolt rims light
-    hero(A.tb, { tk: 'snap', tg: .22, tp: 7, bg: .17, bp: -1, x: 300, x2: 330 }); micro(A.tb + .02, 300, 21, .05);                               // "Thunderbolt": the cable plugs into the back
-    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.forty + .12 * i, 330, 16 + 2 * i, .04); }); KM.cue({ t: A.forty + .6, k: 'blip', g: .12, p: 5, x: 330 });   // "forty": 8-16-24-32-40+
+    hero(A.plugB, { tk: 'snap', tg: .22, tp: 7, bg: .17, bp: -1, x: 300, x2: 330 }); micro(A.plugB + .02, 300, 21, .05);                               // "Thunderbolt": the cable plugs into the back
+    [0, 1, 2, 3, 4].forEach(function(i){ micro(A.chB0 + .15 + .12 * i, 330, 16 + 2 * i, .04); }); KM.cue({ t: A.chB0 + .75, k: 'blip', g: .12, p: 5, x: 330 });   // "forty": 8-16-24-32-40+
     micro(A.disp, 380, 20, .07); KM.cue({ t: A.disp + .03, k: 'blip', g: .1, p: 7, x: 380 });                                                  // "displays"
     push(A.ch3, 470, 70); micro(A.ch3, 420, 19, .07); micro(A.ch3 + .05, 420, 15, .05); hero(A.ch3 + .6, { tk: 'click', tg: .15, bg: .15, bp: -2, x: 280 });
     micro(A.drives, 250, 18, .07); micro(A.disp2, 250, 20, .07);                                                                                // the SPEED and SCREEN rows lift on their words
     KM.cue({ t: A.hot + .06, k: 'hit', g: 0.21, p: .6 }); micro(A.hot, 360, 21, .09); KM.cue({ t: A.hot + .02, k: 'resolve', g: 0.28, x: 360, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.hot + .3, k: 'pop', g: .2, p: 5, x: 360 });
     micro(A.loop - .15, 300, 19, .1); if (A.end + .15 < A.loop - .45) micro(A.end + .15, 240, 17, .1); micro(1.0, 270, 20, .1);   // bare high ticks in the voice gaps (the lab hears ticks only where the voice is quiet) push(A.loop, 470, 70); [0, 1, 2].forEach(function(i){ micro(A.loop + .62 + .1 * i, 120 + 150 * i, 18 + 2 * i, .09); });   // the cards land: three bare high ticks (no voice here)
-    KM.declare(A.ch1, A.ch1 + .65, 'push'); KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
+    KM.declare(A.ch1, A.ch1 + .65, 'push'); KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.zF[0], A.zF[1] + .45, 'pushIn'); KM.declare(A.zB[0], A.zB[1] + .45, 'pushIn'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
     KM.mark($('row'), 'tree', 'the rim ticks, the rise swish, ticks and pop; the push swoosh'); KM.mark($('mini'), 'tree', 'the push swoosh, the port ticks, the plug snaps, the turn whoosh and hit');
     KM.mark($('grid'), 'tree', 'the push swoosh and landing; the row ticks; the plate hit and chord'); KM.mark($('chip'), 'tree', 'micro ticks on the count, a blip on its last number');
     KM.mark($('rail'), 'tree', 'a tick on each pill slide'); KM.mark($('nm'), 'tree', 'a tick on each title roll'); KM.mark($('cab'), 'tree', 'the plug snaps; data pulses ambient');
@@ -848,10 +853,11 @@ var KM = (function(){
     var lit = rvOn ? cl(P(t, A.rev + .1, A.rev + .5)) : 0;
     [].forEach.call($('row').querySelectorAll('.gl,.port i'), function(el){ el.style.opacity = lit.toFixed(3); });
     // ---- the Mac mini (chapters 01 and 02): slides in turning to face us, idles, turns 132 deg to its back with the orbit, slides out left ----
+    var zw0 = t >= A.ch2 ? A.zB : A.zF, zq0 = SE(P(t, zw0[0], zw0[0] + .5)) * (1 - SE(P(t, zw0[1], zw0[1] + .45)));   // the plug push-in, also used for the camera's drop toward the ports
     var mx = (1 - S) * SH, miniOn = Math.abs(mx) < SH + 2;
     $('mini').style.visibility = miniOn ? 'visible' : 'hidden'; $('mini').style.transform = 'none';   // the slide runs inside the 3D scene: the box is seen in true perspective as it passes, and Chromium paints all of it
     var ay = -24 - 40 * cl(1 - S) - 132 * O + 30 * cl(S - 1) + 2.2 * Math.sin(TAU * (t - A.ch1) / 5);
-    $('msc').style.transform = $('msc2').style.transform = 'translateX(' + mx.toFixed(2) + 'px) rotateX(-22deg) rotateY(' + ay.toFixed(3) + 'deg)';
+    $('msc').style.transform = $('msc2').style.transform = 'translateX(' + mx.toFixed(2) + 'px) rotateX(' + (-22 + 11 * zq0).toFixed(3) + 'deg) rotateY(' + ay.toFixed(3) + 'deg)';
     if (miniOn) PIECES.forEach(function(pc){ var ph = (pc.th + ay) * Math.PI / 180, fo = cl((Math.cos(ph) + .12) / .16), vis = fo > 0, b = .3 + .7 * Math.max(0, Math.cos(ph - LY * Math.PI / 180));   // a piece fades in and out as it turns to and from us (no one-frame pop)
       pc.el.style.visibility = vis ? 'visible' : 'hidden'; pc.el.style.opacity = fo.toFixed(3); if (vis) pc.sd.style.opacity = ((1 - b) * (pc.mir ? .5 : .78)).toFixed(3); });
     // the specular spot on the top stays where the light is (the box turns under it): no band sweeps across the picture (K1 / SHEEN)
@@ -865,29 +871,35 @@ var KM = (function(){
     var cpo = Math.max(lit * (1 - P(t, A.ch1, A.ch1 + .4)), cl(P(t, A.ch1 + .4, A.ch1 + .8)) * (1 - O) * (1 - cl(S - 1))), cwo = Math.max(lit * (1 - P(t, A.ch1, A.ch1 + .4)), O * (1 - cl((S - 1) * 2)));
     $('pc').style.opacity = cpo.toFixed(3); $('pw').style.opacity = cwo.toFixed(3); $('pc').style.transform = 'translateX(30px)'; $('pw').style.transform = 'translateX(-30px)';
     // ---- the cable: plugs into the first front port on "front" (snap), leaves before the turn, plugs into the first Thunderbolt port on "Thunderbolt" ----
-    var cdF = SE(P(t, A.plugF - .8, A.plugF)) * (1 - P(t, A.ch2 - .5, A.ch2 - .05)), cdB = SE(P(t, Math.max(A.tb - .8, A.ch2 + .95), A.tb)) * (1 - IO(P(t, A.ch3, A.ch3 + .25)));
-    var back = t >= A.ch2, cd = back ? cdB : cdF, tplug = back ? A.tb : A.plugF, port = null;
-    if (miniOn && cd > 0) { var pp = screenOf($(back ? 'mkB' : 'mkF')); port = { x: pp.x, y: pp.y }; }
+    var cdF = SE(P(t, A.plugF - .8, A.plugF)) * (1 - P(t, A.ch2 - .5, A.ch2 - .05)), cdB = SE(P(t, Math.max(A.plugB - .8, A.ch2 + .95), A.plugB)) * (1 - IO(P(t, A.ch3, A.ch3 + .25)));
+    var back = t >= A.ch2, cd = back ? cdB : cdF, tplug = back ? A.plugB : A.plugF, port = null;
+    var zw = back ? A.zB : A.zF, zq = SE(P(t, zw[0], zw[0] + .5)) * (1 - SE(P(t, zw[1], zw[1] + .45))), Z = 1 + .5 * zq;   // 1.5x, with the camera dropping toward the ports (tilt 22 -> 11 deg) so the box fits between the title and the caption
+    $('cam').style.transform = 'none';
+    if (miniOn && (cd > 0 || zq > 0)) { var pp = screenOf($(back ? 'mkB' : 'mkF')); port = { x: pp.x, y: pp.y };
+      if (zq > 0) { var tt = $('mtop').getBoundingClientRect().top, dy = Math.max(0, 336 - (pp.y - (pp.y - tt) * Z));   // keep the box top 48 px+ under the title (the push must not reach the type)
+        $('cam').style.transformOrigin = pp.x.toFixed(2) + 'px ' + pp.y.toFixed(2) + 'px'; $('cam').style.transform = 'translateY(' + dy.toFixed(2) + 'px) scale(' + Z.toFixed(5) + ')'; port.y += dy; } }
+    $('m3s').style.opacity = (1 - .85 * zq).toFixed(3); $('Lf').style.opacity = (1 - zq).toFixed(3);   // the front bokeh and dust fall out of focus while the camera is close (they would drift over the title)   // the floor reflection fades while the camera is close (it would reach the caption)
+    if (port && cd <= 0) port = null;
     $('cab').style.visibility = port ? 'visible' : 'hidden';
-    if (port) { var dp = cablePath(port); $('cp').setAttribute('d', dp); $('cph').setAttribute('d', dp);
+    if (port) { var dp = cablePath(port, 1 - .3 * zq); $('cp').setAttribute('d', dp); $('cph').setAttribute('d', dp);
       var L = $('cp').getTotalLength(); $('cp').style.strokeDasharray = L.toFixed(1); $('cp').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1); $('cph').style.strokeDasharray = L.toFixed(1); $('cph').style.strokeDashoffset = (-L * (1 - cd)).toFixed(1);
       var seat = 9 * (1 - E.back(P(t, tplug - .06, tplug + .12), 2));   // the boot slides the last 9 px into the port and seats with a small overshoot
-      $('boot').setAttribute('x', '-8'); $('boot').setAttribute('y', '-4'); $('boot').setAttribute('width', '16'); $('boot').setAttribute('height', '24');
-      $('boot').setAttribute('transform', 'translate(' + port.x.toFixed(2) + ',' + (port.y + seat).toFixed(2) + ')'); $('boot').style.opacity = cl(P(cd, .45, 1)).toFixed(3);
+      $('boot').setAttribute('x', (-8 * Z).toFixed(2)); $('boot').setAttribute('y', (-4 * Z).toFixed(2)); $('boot').setAttribute('width', (16 * Z).toFixed(2)); $('boot').setAttribute('height', (24 * Z).toFixed(2)); $('cp').setAttribute('stroke-width', (9 * Z).toFixed(2));
+      $('boot').setAttribute('transform', 'translate(' + port.x.toFixed(2) + ',' + (port.y + seat * Z).toFixed(2) + ')'); $('boot').style.opacity = cl(P(cd, .45, 1)).toFixed(3);
       var trip = back ? .4 : 1.6, col = back ? AMB : '#dfe6ee', live = cd >= 1 ? IO(P(t, tplug + .05, tplug + .45)) : 0;   // the pulses fade in after the plug seats
       [].forEach.call($('pl').children, function(cn, j){ var s = 1 - (((t - A.ch1) / trip + j / NP) % 1 + 1) % 1, pt = $('cp').getPointAtLength(L * s);
         cn.setAttribute('cx', pt.x.toFixed(2)); cn.setAttribute('cy', (pt.y - 1).toFixed(2)); cn.setAttribute('fill', col); cn.setAttribute('r', back ? '5' : '4.2');
         cn.style.opacity = (live * Math.sin(Math.PI * s) * .95).toFixed(3); cn.style.filter = back ? 'drop-shadow(0 0 6px rgba(245,180,80,1))' : 'drop-shadow(0 0 5px rgba(210,230,255,.9))'; }); }
     // ---- the speed chip (front layer, 2x): counts to 10 on "ten", to 40+ on "forty", adds "+ displays" on "displays"; a dashed leader to the port ----
-    var chF = cl(P(t, A.ten - .15, A.ten + .05)) * (1 - cl(P(t, A.ch2 - .3, A.ch2 - .1))), chB = cl(P(t, A.forty - .15, A.forty + .05)) * (1 - cl(P(t, A.ch3, A.ch3 + .2))), cho = Math.max(chF, chB);
+    var chF = cl(P(t, A.chF0, A.chF0 + .2)) * (1 - cl(P(t, A.ch2 - .3, A.ch2 - .1))), chB = cl(P(t, A.chB0, A.chB0 + .2)) * (1 - cl(P(t, A.ch3, A.ch3 + .2))), cho = Math.max(chF, chB);
     var chipEl = $('chip'); chipEl.style.visibility = cho > 0 && port ? 'visible' : 'hidden';
-    if (cho > 0 && port) { var isB = chB > 0, t0c = isB ? A.forty : A.ten, qk = P(t, t0c, t0c + .6) * 5, step = Math.min(5, 1 + Math.floor(qk + 1e-6)), n = step * (isB ? 8 : 2);
+    if (cho > 0 && port) { var isB = chB > 0, t0c = isB ? A.chB0 + .15 : A.chF0 + .15, qk = P(t, t0c, t0c + .6) * 5, step = Math.min(5, 1 + Math.floor(qk + 1e-6)), n = step * (isB ? 8 : 2);
       var pn = (step - 1) * (isB ? 8 : 2), ptx = step > 1 ? String(pn) : '', txt = n + (isB && n === 40 ? '+' : ''), dsp = isB ? '+ displays' : '', rk = qk >= 5 ? 1 : cl(qk % 1 * 1.25);   // each step rolls up in about 0.03 s (no one-frame swap); the "+ displays" room is kept from the start
       $('chn').style.display = 'inline-block'; $('chn').style.display = 'inline-block'; $('chn').style.transform = 'translateY(' + (5 * (1 - E.out3(rk))).toFixed(2) + 'px)'; $('chn').style.opacity = (step > 1 ? rk : 1).toFixed(3);
       if (LAST.chp !== ptx) { $('chp').textContent = ptx; LAST.chp = ptx; } $('chp').style.opacity = (step > 1 ? 1 - rk : 0).toFixed(3); $('chp').style.color = isB ? AMB : '#e6f0fa';   // the old number fades out under the new one (no one-frame swap)
       if (LAST.chn !== txt) { $('chn').textContent = txt; LAST.chn = txt; } if (LAST.chd !== dsp) { $('chd').textContent = dsp; LAST.chd = dsp; }
-      $('chn').style.color = isB ? AMB : '#e6f0fa'; $('chd').style.opacity = IO(P(t, A.disp, A.disp + .3)).toFixed(3);
-      var cwid = 292, cxp = cl(port.x - 40, 40, 476 - cwid) + (1 - S) * 180, pop = 1 + .06 * bump(t, isB ? A.forty + .55 : A.ten + .55, .35) + .05 * bump(t, A.disp, .3) * (isB ? 1 : 0);
+      $('chn').style.color = isB ? AMB : '#e6f0fa'; $('chd').style.opacity = IO(P(t, Math.max(A.disp, A.chB0 + .3), Math.max(A.disp, A.chB0 + .3) + .3)).toFixed(3);
+      var cwid = 292, cxp = cl(port.x - 40, 40, 476 - cwid) + (1 - S) * 180, pop = 1 + .06 * bump(t, isB ? A.chB0 + .7 : A.chF0 + .7, .35) + .05 * bump(t, A.disp, .3) * (isB ? 1 : 0);
       chipEl.style.left = cxp.toFixed(2) + 'px'; chipEl.style.top = '330px'; chipEl.style.opacity = cho.toFixed(3); chipEl.style.transform = 'translateY(' + (10 * (1 - EASE(cho))).toFixed(2) + 'px) scale(' + pop.toFixed(4) + ')';
       $('ld').setAttribute('d', 'M ' + (cxp + 26).toFixed(1) + ' 388 L ' + port.x.toFixed(1) + ' ' + (port.y - 8).toFixed(1)); $('ld').style.opacity = (.9 * cho).toFixed(3); } else $('ld').style.opacity = 0;
     // ---- the compare grid (beat 3): slides in from the right fully formed (no empty slab); SPEED and SCREEN lift on their words; the BACK plate rises on "back" ----
