@@ -100,4 +100,4 @@ Changes (scene only; topic, voice, facts, beats and length 17.1 s kept; captions
 6. Owner chat rule (7 Dec): cards and grid start at y 334 (48 px+ of air under the title); the device stays the largest area.
 Local checks: PREFLIGHT-ALL PASS 6d1b68e2; local draft (fake voice) DRAFT: PARTIAL 6d1b68e2, every motion check PASS (FLICKER none, POP, EDGES, DEAD, VARIETY); WARN N4 50 % and LICENCE as v1/v2.
 Stills: review/tech/showreel-tech-mini-ports.stills.jpg (10 frames at 270 px, checked at phone size). Waiting for the owner chat's VISUAL GRADE before the render.
-PREFLIGHT-ALL: PASS 11889623 (showreel-tech-mini-ports, 21 s)
+PREFLIGHT-ALL: PASS a98cef43 (showreel-tech-mini-ports, 24 s)
