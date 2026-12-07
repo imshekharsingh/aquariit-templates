@@ -2656,3 +2656,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Left: the reviewer on v3 (CRITIC: READY (v3)) before Post now; the run shows red only because the "Owner checks (N5, N7, N14)" step ignores the WAIVED line (fix candidate: make that step read the waivers like Output QA does).
 - Spend this round: about $3-4 (draft 4) plus the render; session total about $22-25.
 - Lessons: a builder session cannot dispatch a paid render on a relayed yes (refused like waivers): plan for the owner chat or the client to dispatch it. When unhiding flips N1/N4/N5 to FAIL, check the review gate locally (node scripts/review-gate.mjs --config ...) before the first draft, not after the last.
+
+## 2026-12-07 · claude/review-web-63-tel-v3 · Reviewer: showreel-63-tel v3 NOT READY (v3)
+- Verdict in review/web/showreel-63-tel.md (Reviewer v3). v2 stays READY and posts. W1, headline swaps, loop, safety, peak -1.5 dBTP PASS.
+- Fails: W2 (hero static about 4.3-7.25 s, only the caret) and W3 pans (left-right gap at most 1.7 dB, swishes centred). EXACT FIX has 3 numbered items; render 4 needs the client's yes.

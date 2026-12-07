@@ -125,3 +125,27 @@ Builder, FIX applied (7 Dec): headline out 0.18 s then in 0.2 s (slot empty 0.02
 VISUAL GRADE: PASS 7 Dec 2026 render 3 stills r3b (owner chat at 270 px: broken card clearly grey and cool, fix lifts to white + blue, proof blue glow; headline swaps out-then-in with no overlap, loop headline swaps with the card; hero number leads every beat; earlier FIX on sheet r3: overlap at 2.4 s, beat colours too close)
 PREFLIGHT-ALL: PASS ace1f1b7 (showreel-63-tel, 13 s)
 Render 3 (Showreel run 47816086750, main, v3, DRAFT PASS ace1f1b7; dispatched by the owner chat on the client's yes): OUTPUT QA: PASS; 16.6 s, 60 fps; LOUD -14.0 LUFS, true peak -1.5 dBTP; ENDING 1.5 s; PACE 3.0 words/s; SPREAD 4 %; EDGES, DEAD, CALM, MUTE 47.3 %, VARIETY 35 %, VIBRANCY 2.8 %, HUE 225 pass; WARN: the waived LOOK BLACKBG BULK DEMO POP, FLICKER 2.92 s (8.3), 7.87 s (5.8), 15.88-15.93 s (14.6, the loop pull). OWNERCHECK N7 PASS 0.32 s, N14 PASS -25 ms; N5 0.00 high ticks a second (waived by the client 7 Dec), but the workflow's "Owner checks" step does not read the WAIVED line and marked the run red after the MP4 was kept in R2. Reviewer next (v3): check the colour per beat, the life after the fix (3.2-8.8 s), the headline swaps (2.2, about 8.8, 15.7 s), the loop = frame 0, and listen for the panned ticks.
+
+## Reviewer v3 (7 Dec 2026, independent session; render 3 of Showreel run 47816086750; 16.6 s, 1080x1920, 60 fps; frames every 0.25 s at 270 px, 60 fps strips (every 4th frame) at 2.2-3.2, 7.7-8.5 and 15.6-16.6 s)
+Not done by me: the audio was not listened to by ear (levels, per-channel levels and the voice script only); ref 37's clip was not pulled (review cap).
+Audio: -14.0 LUFS, LRA 1.3, true peak -1.5 dBTP: INSIDE the standard (-1 dBTP or lower).
+
+CRITIC: NOT READY (v3)
+
+Why: two of the three W-rules the client asked for on 7 Dec are not met on the real MP4, and both are cheap to fix. v2 stays READY and posts.
+
+Checks
+- W1 PASS: 0-2.0 s the card is grey (grey photo, grey ground, red only on the tag, the "call" and the selection); from 3.0 s white card, blue number, blue "tel:", blue Call pill; proof 8.5-15.5 s is blue plus one pale-blue tint under the sheet.
+- W2 FAIL: after the fix lands (3.2 s) the hero changes at 3.2-3.7 (typing), a small "tel" pulse at about 4.25 s, then from about 4.3 s to 7.25 s (about 3 s) only the caret blinks. Crop of number plus code line, frame-to-frame change: 0.10-0.18 grey levels in every half second from 4.6 to 7.1 s (typing at 3.6-4.1 s reads 0.4). The only other motion is a red selection on the grey listing bar at 6.5-7.3 s, which is not the hero. The number lights up at 7.25 s and the tap ring at 7.5 s. Limit is 1.5 s.
+- W3 PARTLY FAIL: clicks present on every UI change (ELEMENT SOUND 50 of 50 in the stills run, tap/hit/push/typing cues on their frames); hero hits layered per N14 PASS. But the pans are not audible: left-right level gap per 0.1 s never passes 1.7 dB, and only at 2.9 s; the swishes at 2.2 s (0.0 dB), 7.7 s (1.6 dB) and 15.7 s (1.3 dB) sit in the middle. The standard wants the swoosh panned with the object.
+- Headline swaps PASS: 2.2-2.5 s, 7.5-7.9 s and 15.7-16.0 s the old line leaves before the new rises; never two headlines at once (at 15.75 s the old one is cut at the top of its lane as it exits, the new one is not yet there).
+- Loop PASS: last frame vs frame 0 PSNR 48 dB (same picture: BROKEN 01 / 03, plain number, first headline, nothing selected). 60 fps strip 15.6-16.6: sheet already down at 15.5 s, card and camera pull back in one move; no smear seen at the frames I viewed. FLICKER warns at 2.92 s and 15.6-16 s: not visible on my strips (headline swap and push at 2.2-3.2 s; the pull at 15.7-16.0 s); I did not step through every one of the 60 frames a second.
+- 7.7-8.5 s: the sheet comes up from under the frame at 8.2-8.7 s as one move, the call sheet's words clipped at the caption line; no pop seen.
+- Other premium bars: hierarchy, one accent, lit ground, light-pool PASS; waived checks not counted.
+- Safety (design/safety.md) PASS: invented firm Brightwater Plumbing; 020 7946 0321 is in Ofcom's drama range; no people, no real brand; MDN + browser-compat-data sources; aiLabel as in the captions entry (flat drawn graphics).
+- Sits next to the ref: same pattern as app ref 37 (one component, its states as morphs, a mono counter, one big number); ours is calmer and cleaner in colour, but the 3 s hold in the middle is the part that reads less alive than the ref and than the client's 7 Dec "alive" line.
+
+EXACT FIX (apply, one render, then the reviewer):
+1. W2: give the hero a change every 1.5 s at most from 4.1 to 7.25 s. Suggested: on "Make it a link" a blue underline sweep left to right across the number at about 4.4 s; on "tel, colon" the word tel in the code lit for 0.3 s at about 5.0 s; on "then the number" the number's digits lift or a soft blue glow runs across it at about 5.9 s (on its word, with a click). Keep the camera still; no new element.
+2. W3: pan the swishes with the object: headline swaps (2.2, 7.7, 15.7 s) and the sheet's slide at 8.5 s, at least 6 dB left-right gap on the swish layer (left to right with the move), the clicks of the new hero reactions in item 1 panned slightly (3 dB) to the side they sit on.
+3. After the render, Output QA: N14 must stay PASS (do not raise hit level), true peak stays at -1 dBTP or lower.
