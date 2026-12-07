@@ -49,7 +49,6 @@ Draft 3 (run 47644047913): FAIL 5b8dcf54 only VARIETY (61 % vs 60 %, the calm on
 
 BUILDER-SESSION: session_01AYvWRgdKYfGScstpLCkaSC
 STILLS CHECK: OWNER CHAT PASS (v2 layout, gold v3, 6 Dec)
-PREFLIGHT-ALL: PASS 5b8dcf54 (showreel-62-clamp, 17 s)
 
 ## CRITIC (independent reviewer, 6 Dec 2026): final MP4 v1, 18.35 s, 1080x1920, 60 fps
 Looked at: frames every 0.25 s (73 frames, phone size), 60 fps strip 16.8-18.4 s, audio levels (-14.0 LUFS, true peak -2.9 dBFS, no silence over 0.5 s).
@@ -64,3 +63,4 @@ Looked at: frames every 0.25 s (73 frames, phone size), 60 fps strip 16.8-18.4 s
 - Weak points (not blocking): kettle drawing is simple; a 6 s hold in state 2 moves only by light; F4 (hook word under 130 px).
 
 CRITIC: READY (v1)
+PREFLIGHT-ALL: PASS def407ad (showreel-62-clamp, 14 s)
