@@ -39,5 +39,14 @@ Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target
 - Hits at most 6.5 dB over the bed (market study 5 Dec: references +3 to +6 dB); effects level with the voice; loudness -14 LUFS +-1, true peak -1 dBTP or lower.
 - **Sound detail (client, 7 Dec 2026: "more ticks, snaps, swooshes, clicks"). Detail = layering and variety, not more cues.** Every cue on a hero action is 3 layers: a transient (click, tick, snap: 2-8 kHz, under 30 ms), a body (thump or tap, 80-400 Hz) and a short tail (air or room, 150-400 ms). Repeats of the same cue vary in pitch by +-1 to 3 semitones and in level by +-2 dB (no machine-gun ticks). Sideways moves get a swoosh panned with the object (left to right follows the move); a move into depth gets a soft whoosh that rises in pitch. Before the reveal: a 0.4-0.8 s riser, then 0.2-0.4 s of near silence (bed ducked 8 dB or more), then the hit. Small UI touches (toggles, cursor, typing, counters) get micro clicks at -24 to -18 dB under the voice. Bed under the voice: ducked 4-6 dB. Check N5 must show high ticks above 0 (play-button read 0.00), and N14 stays at 6.5 dB or under: if a cue is too loud, lower it, never drop it.
 
+## Visual grade before every render (client, 7 Dec 2026: "I don't want such misses")
+Gates measure numbers; they cannot see premium. Before ANY render (first or re-render) the builder sends its stills sheet path to the owner chat, and the owner chat looks at it itself at 270 px and writes one line in the review file: `VISUAL GRADE: PASS|FIX <date> <what>`. It grades, in this order:
+1. Hierarchy: the hero is the first thing the eye lands on and the largest area; type supports it and never sits on it (48 px+ of air).
+2. One focus per beat: one accent spot, no two loud things competing.
+3. Colour mood: the beats read as broken -> fix -> proof moods of one palette, on a lit ground.
+4. Life: each beat's still shows what moves next; nothing sits as a prop for the whole reel.
+5. Would a design-literate viewer stop and save it? If unsure, FIX.
+A FIX names the exact change; the builder re-checks with a new sheet before the render. It is a look by the owner chat inside the builder's flow, not a separate session or stage. After the render the owner chat checks the final frames as before (CLAUDE.md).
+
 ## Where it is measured
 Output QA and the lab lines (scripts/qa) measure what a script can; the reviewer measures the rest on frames. A reel is posted only when it clears this page.
