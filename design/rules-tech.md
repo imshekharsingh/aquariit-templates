@@ -75,7 +75,7 @@ last 8 were phone, charger or battery topics. The two richest early kit reels ar
 |---|---|---|
 | **xray**: X-ray / teardown | the gadget opens up: the case goes clear, layers lift, parts get labels on leaders; the camera dives in and pulls out | 30-40 s, 6-7 lines, a new part every 2-3 s |
 | **showdown**: head-to-head | the frame split in two (two products or two settings), rounds with a scoreboard that fills on each word, both at their strengths (F3) | 35-45 s, 3 rounds + a verdict |
-| **quickmyth**: quick myth-bust | MYTH / TRUE stamp in frame 0 (F5), one demo on the object, the verdict stamped | 15-20 s, 3-4 lines, 45-60 words |
+| **quickmyth**: quick myth-bust | MYTH / TRUE stamp in frame 0 (F5), one demo on the object, the verdict stamped | 15-20 s, 3-4 lines, 32-42 words (premium-standard voice pace, 7 Dec) |
 Each format has its own chapter chips and its own colour world (xray: cool clear blues with one warm accent; showdown: two hues, one per
 side; quickmyth: stamp red / green on dark). The indiapick format is retired (owner, 25 Nov 2026: all global). The 7-beat arc of K0 is now one option inside a format,
 not the default.
