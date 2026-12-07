@@ -2615,3 +2615,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - New rule (client): the owner chat looks at every stills sheet before any render and writes VISUAL GRADE: PASS|FIX in the review file (design/premium-standard.md). Cost about 1-2 cents a look; it saves renders.
 ## 2026-12-07 · claude/review-62-clamp-v2 · Reviewer: showreel-62-clamp render 2 judged
 - CRITIC: READY (v2). Count matches the title except a 0.1 s lead at 2.92-3.02 s; holds 1.9-2.1 s at 0.5-2.6 s and 4.3-6.2 s are nits. Sound -14.1 LUFS, peak -2.9. Review section added; captions.json untouched.
+
+## 2026-12-07 · claude/62-clamp-render2 · Builder: showreel-62-clamp render 2 (v2), Output QA PASS
+- Done: render 2 (Showreel run 47758772541) OUTPUT QA PASS; N5 0.16 PASS, N14 -23 ms / +5.7 dB PASS, N7 0.30 s. Design after two client/owner rounds: the line count is the keyword on the card (2 neutral -> 5 red -> 2 gold), one-line white headlines, colour per beat, life in the holds, layered sound. Drafts 1-6 (3 and 6 PASS), one render. FLICKER WARN jump 2.87-3.00 s (58.4) at the collapse.
+- Left: the reviewer on v2 (look at 2.8-3.1 s and 12.6-12.8 s at 60 fps); captions.json untouched (the v1 entry was already unhidden and posted).
+- Lessons: a big headline word chased to pass N4 read as a heavy patch; the number of the beat on the hero is the better keyword (N4 now counts digits, #2501). Detail cues within 0.3 s merge, so a tick just before a hero snap swallows it (N5 fell to 0.11 twice). Draft artifacts land on a different GitHub storage host each run; plan for the owner chat to commit draft.md when the session cannot download it.
