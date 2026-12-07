@@ -30,7 +30,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#131518;color:#f2f
 #dust i{position:absolute;width:4px;height:4px;border-radius:50%;background:#dfe6f0}
 /* the monumental word behind the product (ref 36's pattern; our word, our metal) */
 #mw{left:0;top:240px;width:540px;height:172px;overflow:hidden}
-.mw{position:absolute;left:0;top:0;width:510px;text-align:center;white-space:nowrap;font:800 158px/196px var(--f);letter-spacing:-.045em;color:transparent;background:linear-gradient(#ffffff 8%,#dfe4ea 40%,#a3aab3 72%,#5c636c 100%);-webkit-background-clip:text;background-clip:text}
+#mw{display:grid}
+.mw{position:static;grid-area:1/1;width:510px;text-align:center;white-space:nowrap;font:800 158px/196px var(--f);letter-spacing:-.045em;color:transparent;background:linear-gradient(#ffffff 8%,#dfe4ea 40%,#a3aab3 72%,#5c636c 100%);-webkit-background-clip:text;background-clip:text}
 #hk{left:0;top:184px;width:510px;height:44px;text-align:center;font:600 28px/40px var(--f);letter-spacing:-.02em;color:#c9cdd2}
 /* the product: one earbud in a machined collar, lit from above; its reflection on the floor */
 #prod,#refl{left:-18.2px;top:392.8px;width:552px;height:271.2px;overflow:visible}
@@ -732,15 +733,15 @@ var KM = (function(){
     KM.cue({ t: 0, k: 'hit', g: 0.204, p: -.3 }); KM.cue({ t: .02, k: 'tick', g: .1, p: 14 });
     var SWD = [], XL = 30, XR = 510;   // -b (client 7 Dec, sound detail): sideways moves outside the voice held on one side (pan = (x / 540 x 2 - 1) x .6: x 30 = -0.53, x 510 = +0.53), bed dipped 24 dB for 0.5 s
     KM.cue({ t: A.tag, k: 'swish', d: .35, g: .2, p: .4, x: 90 }); KM.cue({ t: A.tag + .3, k: 'tick', g: .12, p: 16 }); KM.cue({ t: A.tag + .4, k: 'pop', g: .185, p: 5 });
-    KM.cue({ t: A.pin, k: 'move', d: .45, g: .6, dir: 1, x: XR, x2: 495, r: .25 }); SWD.push(A.pin + .1); KM.cue({ t: A.pin + .42, k: 'snap', g: .26, p: 6, x: 470 }); KM.cue({ t: A.pin + .435, k: 'thud', g: .12, p: -2, x: 470 });   // the panel arrives from the right: held right; snap + body (hero hit, layered)
+    KM.cue({ t: A.pin, k: 'move', d: .45, g: .6, dir: 1, x: XR, x2: 495, r: .25 }); SWD.push(A.pin + .1); KM.cue({ t: A.pin + .4, k: 'snap', g: .23, p: 6, x: 470 }); KM.cue({ t: A.pin + .415, k: 'thud', g: .107, p: -2, x: 470 });   // the panel arrives from the right: held right; snap + body (hero hit, layered)
     KM.cue({ t: A.press, k: 'tick', g: .134, p: 18 }); KM.cue({ t: A.press + .3, k: 'pop', g: .185, p: 6 }); KM.cue({ t: A.press + .34, k: 'tick', g: .1, p: 14 }); KM.cue({ t: A.press + .42, k: 'tick', g: .1, p: 17 });
     A.cr.forEach(function(c, i){ KM.cue({ t: c, k: 'tick', g: .1, p: 13 + i * 2 }); });
-    KM.cue({ t: A.pout, k: 'swish', d: .45, g: .6, p: .7, x: XR, x2: 495 }); SWD.push(A.pout + .05);   // the panel shrinks into its Play button (top right): held right
-    KM.cue({ t: A.fix, k: 'hit', g: 0.204, p: .6 }); KM.cue({ t: A.fix + .015, k: 'thud', g: .14, p: -3 });   // the seal: transient + body + the chord's tail KM.cue({ t: A.fix + .02, k: 'resolve', g: 0.231, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.fix + .3, k: 'pop', g: .185, p: 5 });
-    KM.cue({ t: A.loop - .3, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.loop, k: 'swish', d: .5, g: .7, p: -.6, x: XL, x2: 60 }); SWD.push(A.loop + .05);   // the loop: held left KM.cue({ t: A.loop + .5, k: 'tick', g: .1, p: 12 });
+    KM.cue({ t: A.pout, k: 'swish', d: .45, g: .24, p: .7, x: 270 });   // the panel shrinks into its Play button (top right): held right
+    KM.cue({ t: A.fix, k: 'hit', g: 0.182, p: .6 }); KM.cue({ t: A.fix + .015, k: 'thud', g: .125, p: -3 });   // the seal: transient + body + the chord's tail KM.cue({ t: A.fix + .02, k: 'resolve', g: 0.231, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.fix + .3, k: 'pop', g: .185, p: 5 });
+    KM.cue({ t: A.loop - .3, k: 'tick', g: .1, p: 13 }); KM.cue({ t: A.loop, k: 'swish', d: .5, g: .26, p: -.6, x: 270 });   // the loop: held left KM.cue({ t: A.loop + .5, k: 'tick', g: .1, p: 12 });
     // word reactions: bare micro ticks (synth, no body), each 0.3 s or more clear of other cues, pitch and level varied; the bass word gets a low body alone
     [[A.gap, 4, 150, .2], [A.tip, 2, 170, .18], [A.seal, 5, 200, .22], [A.diff, 3, 130, .2], [A.sizes, 1, 270, .18]].forEach(function(q){ KM.cue({ t: q[0], k: 'tick', g: q[3], p: q[1], x: q[2], synth: true }); });
-    KM.cue({ t: A.bass, k: 'thud', g: .12, p: -6, x: 300 });
+    KM.cue({ t: A.quiet, k: 'thud', g: .1, p: -3, x: 240 }); KM.cue({ t: A.bass, k: 'thud', g: .12, p: -6, x: 300 });   // the ring pulses on both words (reviewer v1 fix 5)
     KM.cue({ t: A.sizes + .7, k: 'tick', g: .16, p: 3, x: 200, synth: true });
     KM.cue({ t: A.fix + .3, k: 'tick', g: .16, p: 2, x: 450, synth: true });   // the L tip leaves the tray (right)
     KM.mark($('tray'), 'tree', 'the spare tips: the L leaves on the fix hit, S and M light on their words with a tick'); KM.mark($('fl'), 'self', 'floor plane, moves with the camera');
@@ -755,12 +756,13 @@ var KM = (function(){
   function setA(sel, k, v){ [].forEach.call(all(sel), function(el){ el.setAttribute(k, v); }); }
   function roll(pre, list, k, ns, prev){ var a = list[ns], b = list[prev], same = a === b; if (same) k = 1; var A1 = $(pre + 'A'), B1 = $(pre + 'B'), hb = k < 1 ? b : '';
     if (LAST[pre + 'A'] !== a) { A1.innerHTML = a; LAST[pre + 'A'] = a; } if (LAST[pre + 'B'] !== hb) { B1.innerHTML = hb; LAST[pre + 'B'] = hb; }
-    var ko = IO(cl(k / .4)), ki = IO(cl((k - .4) / .6)); if (same) { ko = 1; ki = 1; }
-    A1.style.transform = 'translateY(' + (16 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = ki.toFixed(3); A1.style.visibility = ki > 0 ? 'visible' : 'hidden';
-    B1.style.transform = 'translateY(' + (-16 * ko).toFixed(2) + 'px)'; B1.style.opacity = (1 - ko).toFixed(3); B1.style.visibility = k < 1 && ko < 1 ? 'visible' : 'hidden'; }
+    // reviewer v1 fix 2: one mask, no fades: an edge rises through the word box; above it the old word drops 20 px, below it the new word rises 20 px into place
+    var e = IO(cl(k)), ey = 196 * (1 - e);
+    A1.style.opacity = 1; A1.style.visibility = 'visible'; A1.style.transform = 'translateY(' + (20 * (1 - e)).toFixed(2) + 'px)'; A1.style.clipPath = k >= 1 ? 'none' : 'inset(' + (ey - 20 * (1 - e)).toFixed(1) + 'px 0px -40px 0px)';
+    B1.style.opacity = 1; B1.style.visibility = k < 1 ? 'visible' : 'hidden'; B1.style.transform = 'translateY(' + (20 * e).toFixed(2) + 'px)'; B1.style.clipPath = 'inset(-40px 0px ' + (196 - ey + 20 * e).toFixed(1) + 'px 0px)'; }
   function rollX(pre, list, k, ns, prev){ var a = list[ns], b = list[prev], same = a === b; if (same) k = 1; var A1 = $(pre + 'A'), B1 = $(pre + 'B'), hb = k < 1 ? b : '';
     if (LAST[pre + 'A'] !== a) { A1.innerHTML = a; LAST[pre + 'A'] = a; } if (LAST[pre + 'B'] !== hb) { B1.innerHTML = hb; LAST[pre + 'B'] = hb; }
-    var qi = IO(cl((k - .3) / .6)), qo = IO(cl(k / .5)); A1.style.transform = 'translateY(' + (16 * (1 - qi)).toFixed(2) + 'px)'; A1.style.opacity = qi.toFixed(3); A1.style.visibility = 'visible';
+    var qi = IO(cl(k / .7)), qo = IO(cl(k / .7));   // the two texts cross on the same clock: the plate is never empty A1.style.transform = 'translateY(' + (16 * (1 - qi)).toFixed(2) + 'px)'; A1.style.opacity = qi.toFixed(3); A1.style.visibility = 'visible';
     B1.style.transform = 'translateY(' + (-16 * qo).toFixed(2) + 'px)'; B1.style.opacity = (1 - qo).toFixed(3); B1.style.visibility = k < 1 ? 'visible' : 'hidden'; }
   function SIO(k){ return k <= 0 ? 0 : k >= 1 ? 1 : .5 - .5 * Math.cos(Math.PI * k); }
   function seek(t){
@@ -786,8 +788,8 @@ var KM = (function(){
     // word reactions (each about 0.5 s, on its word)
     var bump = function(tw, d){ d = d || .5; return t < tw || t > tw + d ? 0 : Math.sin(Math.PI * Math.pow((t - tw) / d, .6)); };
     setA('.gr', 'opacity', (leak * Math.max(bump(A.gap, .6), .7 * bump(A.tip, .5))).toFixed(3)); setA('.tg', 'opacity', (leak * .9 * bump(A.seal, .7)).toFixed(3));
-    var wk = P(t, A.bass, A.bass + .6); setA('.wv', 'r', (50 + 90 * E.out3(wk)).toFixed(2)); setA('.wv', 'opacity', (wk > 0 && wk < 1 ? .55 * (1 - wk) : 0).toFixed(3));
-    var sb = 1 + .7 * Math.max(bump(A.noise, .6), bump(A.quiet, .6));
+    var wk = t >= A.bass ? P(t, A.bass, A.bass + .6) : P(t, A.quiet, A.quiet + .6); setA('.wv', 'r', (50 + 90 * E.out3(wk)).toFixed(2)); setA('.wv', 'opacity', (wk > 0 && wk < 1 ? .55 * (1 - wk) : 0).toFixed(3));
+    var sb = 1 + .7 * bump(A.noise, .6), thin = IO(P(t, A.quiet, A.quiet + .35)) * (1 - IO(P(t, A.pout, A.pout + .5)));   // reviewer v1 fix 5: from "quiet" the streaks run thin until the test ends
     // the tray: L leaves for the earbud on the fix (up and out), M comes back to its place; S and M light on "different sizes"; reversed on the loop
     var lo = t < A.loop ? IO(P(t, A.fix + .05, A.fix + .5)) : 1 - IO(P(t, A.loop, A.loop + .45));
     $('tL').style.transform = 'translateY(' + (-30 * lo).toFixed(2) + 'px)'; $('tL').style.opacity = (1 - lo).toFixed(3);
@@ -799,11 +801,11 @@ var KM = (function(){
     var xstop = mix(-60, 158, sc), gapY = (R + 70) / 2;
     [].forEach.call(document.querySelectorAll('.parts'), function(gp){ [].forEach.call(gp.children, function(ln, j){ var s = ((u * 9 + j / NP) % 1 + 1) % 1, top = j % 2 === 0, x = 190 - s * 190, xe = Math.max(x, xstop), xs = Math.max(x + 11, xstop + 2), g = 120 + (top ? -1 : 1) * (gapY + ((j % 3) - 1) * 2.2);
       var o = Math.sin(Math.PI * s) * (x < xstop ? cl(1 - (xstop - x) / 24) : 1);
-      ln.setAttribute('x1', xs.toFixed(2)); ln.setAttribute('x2', xe.toFixed(2)); ln.setAttribute('y1', g.toFixed(2)); ln.setAttribute('y2', g.toFixed(2)); ln.setAttribute('stroke', sc > .5 ? KEY : AMB); ln.style.opacity = Math.min(1, o * .9 * sb * (1 - .45 * tk)).toFixed(3); ln.style.filter = 'drop-shadow(0 0 4px ' + (sc > .5 ? 'rgba(143,186,255,.9)' : 'rgba(255,154,90,.95)') + ')'; }); });
+      ln.setAttribute('x1', xs.toFixed(2)); ln.setAttribute('x2', xe.toFixed(2)); ln.setAttribute('y1', g.toFixed(2)); ln.setAttribute('y2', g.toFixed(2)); ln.setAttribute('stroke', sc > .5 ? KEY : AMB); ln.style.opacity = Math.min(1, o * .9 * sb * (1 - .45 * tk) * (1 - .45 * thin)).toFixed(3); ln.setAttribute('stroke-width', (5 - 2.8 * thin).toFixed(2)); ln.style.filter = 'drop-shadow(0 0 4px ' + (sc > .5 ? 'rgba(143,186,255,.9)' : 'rgba(255,154,90,.95)') + ')'; }); });
     // ---- the monumental word: LEAK -> SEAL on the fix -> LEAK on the loop, each a lift in place; its light follows the seal ----
-    var ns = t >= A.fix && t < A.loop ? 1 : 0, sw = ns === 1 ? A.fix : A.loop, rk = t < A.fix ? 1 : P(t, sw, sw + .42);
-    roll('w', WORDS, rk, ns, 1 - ns); var hid = t >= A.pin + .45 && t < A.pout + .5, lf = t >= A.pout + .5 && t < A.pout + .85 ? IO(P(t, A.pout + .5, A.pout + .85)) : 1; lf = hid ? 0 : lf;
-    ['mw', 'hk'].forEach(function(id){ $(id).style.opacity = lf.toFixed(3); $(id).style.transform = (id === 'mw' ? 'translateX(' + sx.toFixed(2) + 'px) ' : '') + 'translateY(' + (16 * (1 - lf)).toFixed(2) + 'px)'; });   // hidden under the panel and while it shrinks; then they lift back in (0.35 s, 16 px) once it is gone (owner chat 6 Dec: a reveal by uncovering read as a jump in draft 6)
+    var ns = t >= A.fix && t < A.loop ? 1 : 0, sw = ns === 1 ? A.fix : A.loop, rk = t < A.fix ? 1 : P(t, sw, sw + .36);
+    roll('w', WORDS, rk, ns, 1 - ns); var hid = t >= A.pin && t < A.pout + .5, hOut = IO(P(t, A.pin - .44, A.pin - .26)), wOut = IO(P(t, A.pin - .3, A.pin - .12)), lf = t >= A.pout + .5 && t < A.pout + .85 ? IO(P(t, A.pout + .5, A.pout + .85)) : 1; lf = hid ? 0 : lf;
+    ['mw', 'hk'].forEach(function(id){ var out = t < A.pin ? (id === 'hk' ? hOut : wOut) : 0, o = t < A.pin ? 1 - out : lf, ty = t < A.pin ? 20 * out : 16 * (1 - lf); $(id).style.opacity = o.toFixed(3); $(id).style.transform = (id === 'mw' ? 'translateX(' + sx.toFixed(2) + 'px) ' : '') + 'translateY(' + ty.toFixed(2) + 'px)'; });   // reviewer v1 fix 1: before the panel, the hook then the word drop out   // hidden under the panel and while it shrinks; then they lift back in (0.35 s, 16 px) once it is gone (owner chat 6 Dec: a reveal by uncovering read as a jump in draft 6)
     $('mw').style.filter = 'drop-shadow(0 6px 26px ' + (sc > .5 ? 'rgba(143,186,255,' + (.35 * sc).toFixed(3) + ')' : 'rgba(255,154,90,' + (.22 * leak).toFixed(3) + ')') + ')';
     // ---- the tag: a leader draws from the tip down to a chip (beat 1's move), its text changes on the fix, it retracts for the loop ----
     var ty = 376 + (120 + R * .55) * 1.2 + fy, tx = 149, ld = IO(P(t, A.tag, A.tag + .4)) * (1 - IO(P(t, A.loop - .1, A.loop + .3))), cy0 = 676;
@@ -812,8 +814,8 @@ var KM = (function(){
     $('chip').style.opacity = ck.toFixed(3); $('chip').style.transform = 'translateY(' + (14 * (1 - ck)).toFixed(2) + 'px)'; $('chip').style.visibility = ck > 0 ? 'visible' : 'hidden';
     rollX('t', TAGS, t < A.fix ? 1 : P(t, A.fix, A.fix + .36), ns, 1 - ns);   // the tag's text swaps in one move (old up and out while the new rises in): never an empty plate (reviewer v1)
     // ---- the settings panel (beat 2): slides in from the right with a small overshoot, Play is pressed, the results rise, it slides out to the right ----
-    var pk = E.back(P(t, A.pin, A.pin + .45), .9), pr = P(t, A.pout, A.pout + .5), po = IO(pr), panOn = t >= A.pin && t < A.pout + .5;
-    $('pan').style.visibility = panOn ? 'visible' : 'hidden'; $('pan').style.transformOrigin = '392px 92px'; $('pan').style.transform = 'translateX(' + (140 * (1 - pk)).toFixed(2) + 'px) scale(' + (1 - .88 * po).toFixed(4) + ')'; $('pan').style.opacity = (cl(P(t, A.pin, A.pin + .2)) * (1 - cl(P(t, A.pout + .42, A.pout + .5)))).toFixed(3);   // in: a short slide (140 px) with a settle; out: the panel shrinks back into its Play button (0.5 s inOut, slowing to a stop at 12 % before it hides; no travel: a slide carrying text flickered in drafts 3 and 4), gone in its last 0.1 s at 12 % size
+    var pk = E.back(P(t, A.pin, A.pin + .4), .9), pr = P(t, A.pout, A.pout + .5), po = IO(pr), panOn = t >= A.pin && t < A.pout + .5;
+    $('pan').style.visibility = panOn ? 'visible' : 'hidden'; $('pan').style.transformOrigin = '392px 92px'; $('pan').style.transform = 'translateX(' + (520 * (1 - pk)).toFixed(2) + 'px) scale(' + (1 - .88 * po).toFixed(4) + ')'; $('pan').style.opacity = (1 - cl(P(t, A.pout + .42, A.pout + .5))).toFixed(3);   // opaque from its first frame (reviewer v1 fix 1)   // in: a short slide (140 px) with a settle; out: the panel shrinks back into its Play button (0.5 s inOut, slowing to a stop at 12 % before it hides; no travel: a slide carrying text flickered in drafts 3 and 4), gone in its last 0.1 s at 12 % size
     var pp = P(t, A.press, A.press + .22), sq = 1 - .1 * Math.sin(Math.PI * pp); $('play').style.transform = 'scale(' + sq.toFixed(4) + ')';
     $('play').style.boxShadow = 'inset 0 1.5px 0 rgba(255,255,255,.6),0 0 ' + (22 + 26 * Math.sin(Math.PI * pp)).toFixed(1) + 'px rgba(143,186,255,.55)';
     [['rL', .3], ['rR', .38]].forEach(function(q){ var k = IO(P(t, A.press + q[1], A.press + q[1] + .35)), el = $(q[0]).querySelector('strong'), dot = $(q[0]).querySelector('i'); el.style.opacity = k.toFixed(3); el.style.transform = 'translateY(' + (10 * (1 - k)).toFixed(2) + 'px)'; dot.style.opacity = k.toFixed(3); });
