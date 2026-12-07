@@ -19,6 +19,12 @@ Where this contradicts "Start from gold" (the grey-text look: card on a dark wal
 - **C4. Type.** Hook in Instrument Serif, fault word italic vermilion 200 px or more; captions Inter Tight 600 at 62 px, one line, top edge y 75 %, current word underlined cobalt; mono (JetBrains Mono) only for measure marks and the folio.
 - **C5. Pace.** 2.5+ things moving at once, no gap with nothing new over 1.2 s, median move 0.33-0.45 s, one slow camera push, 0 cuts. Length 17-19 s.
 
+## L3. The object acts, the desk lives (client, 7 Dec 2026, on play-button: "object sitting more static ... working with rest of the objects/elements on the screen")
+- **L3a. The object moves as itself.** The hero never just drifts: it slides, tips, rocks, presses or turns as the story says (a triangle slides over with a 1-2 frame wobble as if it has weight; a button presses 3-5 % in and springs back). At least one such move per beat.
+- **L3b. Props do the work.** The pencil draws the marks live (the line grows from its tip), a ruler or set square slides in to measure, a sticky note or tag lands with a shadow. Every prop enters on the word that needs it, casts a contact shadow and leaves when done. No prop sits still for the whole reel (the pencil sat at the bottom of play-button for 18 s).
+- **L3c. Desk depth.** A back layer (paper texture with soft blur, a second sheet), the object, and a front layer (the pencil or a ruler edge slightly blurred) moving at different speeds on the camera push (premium-standard Motion).
+- **L3d. Sound**: pencil scratch follows the line's length, each prop lands with a soft paper tap, the slide gets a short drag; layers and variation as premium-standard Sound.
+
 ## Start from gold (owner chat, 24 Nov 2026; design/gold.md)
 Every new Turns Out reel starts as a copy of the gold reel showreel-c3-grey-text (render 3): `node scripts/starter.mjs c3 <slug>` copies scripts/channel3/design/contrast2.js and scripts/channel3/grey-text.json, then `node scripts/channel3/design/build.mjs <slug>` and marks the only places to
 change with "CHANGE:" (the board's design, the before mistake, the three fixes, the check chip, the voice text). Keep the rest as gold (light, framing, type sizes, shot rhythm, motion, sound) unless the review file says
