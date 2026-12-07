@@ -666,8 +666,8 @@ var KM = (function(){
     // and a riser into the fix, then near silence (the bed dips 9 dB), then the resolve
     var VAR = [0, 14, -12, 22, -20, 8, -6, 18], vi = 0, vg = function(g){ return +(g * [1, .82, 1.18, .9, 1.1, .86][vi % 6]).toFixed(3); }, vp = function(){ return VAR[vi++ % VAR.length]; };
     function hero(t, o){ o = o || {}; KM.cue({ t: t, k: o.tk || 'tick', g: vg(o.tg || .3), p: vp(), x: o.x || 270 });                 // transient
-      KM.cue({ t: t, k: 'thud', g: vg(o.bg || .22), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: o.x || 270 });                                  // body
-      KM.cue({ t: t + .01, k: 'swish', d: o.td || .3, g: vg(o.ag || .1), p: .2, x: o.x || 270, x2: o.x2 || o.x || 270, r: .35 }); }        // tail (air into the room)
+      KM.cue({ t: t + .015, k: 'thud', g: vg(o.bg || .18), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: o.x || 270 });                                  // body
+      KM.cue({ t: t + .03, k: 'swish', d: o.td || .3, g: vg(o.ag || .1), p: .2, x: o.x || 270, x2: o.x2 || o.x || 270, r: .35 }); }        // tail (air into the room)
     HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0], k: 'tick', g: vg(.16), p: vp() }); KM.cue({ t: h[0] + .17, k: 'swish', d: .35, g: vg(.15), p: .4, x: 300, x2: 220 }); } });   // the headline slides up: its air travels across
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: .1, k: 'swish', d: .55, g: .2, p: -.3 });
     hero(.42, { tg: .26, bg: .2, bp: -3, x: 270, x2: 270, td: .25 }); hero(.74, { tk: 'click', tg: .22, bg: .17, bp: -5, td: .22 });   // the two bugs: hit (kit) + transient + body + tail
@@ -694,11 +694,10 @@ var KM = (function(){
       { t: w('follow', 1, PR + 2.6, PR + 2.5, PR + 3.0), k: 'tag' },               // "Follow": the FIXED label ticks
       { t: Math.min(A.loop - .35, w('day', 1, PR + 3.6, PR + 3.5, A.loop - .35)), k: 'breath' }   // "a day": the light breathes before the loop
     ];
-    LIFE.forEach(function(L, i){ var x = L.k === 'tap' || L.k === 'press' || L.k === 'curIn' ? 330 : L.k === 'tag' ? 90 : L.k === 'dots' ? 300 : 360, g = vg(.08);
-      if (L.k === 'tap') { KM.cue({ t: L.t, k: 'touch', g: vg(.16), p: vp(), x: x }); KM.cue({ t: L.t, k: 'thud', g: .1, p: 3, x: x }); KM.cue({ t: L.t + .01, k: 'swish', d: .2, g: .05, x: x, r: .3 }); }   // a tap on the hero button: 3 layers
+    LIFE.forEach(function(L, i){ var x = L.k === 'tap' || L.k === 'press' || L.k === 'curIn' ? 330 : L.k === 'tag' ? 90 : L.k === 'dots' ? 300 : 360, g = +(.08 * [1, .82, 1.18, .9, 1.1][i % 5]).toFixed(3);
+      if (L.k === 'tap') { KM.cue({ t: L.t, k: 'tick', g: vg(.16), p: 20, x: x }); KM.cue({ t: L.t + .015, k: 'thud', g: .1, p: 3, x: x }); KM.cue({ t: L.t + .03, k: 'swish', d: .2, g: .05, x: x, r: .3 }); }   // a tap on the hero button: 3 layers
       else if (L.k === 'curIn') KM.cue({ t: L.t + .15, k: 'swish', d: .35, g: .1, p: .5, x: 450, x2: 340 });   // the cursor's glide, panned right to left with it
-      else if (L.k === 'breath') KM.cue({ t: L.t, k: 'blip', g: g, p: vp(), x: 270, synth: true });
-      else KM.cue({ t: L.t, k: L.k === 'press' ? 'touch' : L.k === 'dots' ? 'click' : 'tick', g: g, p: vp(), x: x }); });
+      else KM.cue({ t: L.t, k: 'tick', g: g, p: 18 + (i % 4) * 4 - (i % 2) * 10, x: x }); });   // micro clicks: high ticks (2-8 kHz), pitch and level varied
     KM.mark($('cur'), 'self', 'the cursor glide swish and the tap');
     KM.mark($('cardA'), 'tree', 'the morph cues, the number ticks and the resolve'); KM.mark($('cardB'), 'tree', 'the proof and loop swish'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap');
     ['lbA', 'lbB'].forEach(function(id){ KM.mark($(id), 'self', 'rides with its card: the proof and loop cues'); });

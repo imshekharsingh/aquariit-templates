@@ -63,4 +63,7 @@ Looked at: frames every 0.25 s (73 frames, phone size), 60 fps strip 16.8-18.4 s
 - Weak points (not blocking): kettle drawing is simple; a 6 s hold in state 2 moves only by light; F4 (hook word under 130 px).
 
 CRITIC: READY (v1)
-PREFLIGHT-ALL: PASS def407ad (showreel-62-clamp, 14 s)
+PREFLIGHT-ALL: PASS b94922ba (showreel-62-clamp, 12 s)
+
+## Builder, render 2 (7 Dec): in progress
+Draft 1 (run 47749525188): FAIL def407ad on N5 (0.11 high ticks a second; the new thud bodies on the same frame as the ticks made those hits read low band) and N4 (0 %, the same reading as v1; FAIL now because the unhide moved 62 into FAIL mode). WARN FLICKER 0.17 / 2.83 / 9.73-9.77 s (as v1), N14 report -68 ms, hits +5.8 dB over the bed. Fix: bodies 15 ms and tails 30 ms after the transient, every micro click a high tick (pitch and level varied).
