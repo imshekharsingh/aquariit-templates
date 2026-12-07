@@ -44,7 +44,6 @@ BUILDER-SESSION: session_01AYvWRkcnfMYdTFb3Y5njmY
 STILLS CHECK: OWNER CHAT PASS (v2, 6 Dec)
 Draft run 47647081140 (geometry-only line): DRAFT PASS 603939f1, PACE 2.77 w/s, but ENDING 1.7 s (card: 1.2-1.5 s), so voice speed 0.93 (about +0.3 s). Sources run 47647083428 read Wikipedia "Centroid" (the medians meet at the centroid, the triangle's centre of gravity); the 1/3 position is past the reader's 7,000-character cut on both pages and follows from the medians meeting at the centre of mass (each median is split 2:1).
 Draft run 47647894636: FAIL PACE (speed 0.93 is under the 0.95 floor). Client's yes to about $5 more (owner chat, cap $21 all in): speed back to 0.95, length 17.4 s (the last word at about 15.9 s ends 1.5 s before the end).
-PREFLIGHT-ALL: PASS 4f50f4aa (showreel-c3-play-button, 17 s)
 Draft run 47651478947 (speed 0.95, 17.4 s): DRAFT: PASS 4f50f4aa (PACE 2.77 w/s, ENDING 1.5 s; WARN LICENCE n/a, FLICKER jumps only, N5 0.06); draft.md committed. Next: ONE render.
 
 ## Reviewer (independent session, 6 Dec 2026): final MP4 showreel-c3-play-button.mp4 (1080x1920, 30 fps, 17.33 s video / 17.4 s audio)
@@ -67,3 +66,15 @@ Top points for the builder if there is ever a re-render (none needed to post): 1
 
 CRITIC: READY (v1)
 first-second tension: yes
+PREFLIGHT-ALL: PASS 92de3fa3 (showreel-c3-play-button, 19 s)
+
+## Builder, render 2 (7 Dec)
+Client on v1 (7 Dec, a reaction): the object sits too static, use the other elements on screen; more sound detail. Fixes in scripts/channel3/design/play-button.js (topic, voice, facts, beats, look v2 and 17.4 s kept):
+- L3a the object acts: the tablet slides down the tipped beam and catches with a settle (3 px on the dip, 7 px on "Three"), squashes 1.2 % as it lands and slides back level on the fix; the triangle slides a sixth with weight (4 % past, back) and a 2.6 deg wobble about its centre of weight as it stops; the play button presses 4.5 % and springs back on "button", when the triangle lands and on "Turns".
+- L3b props do the work: the red pencil lifts off the desk and draws the ring ("centred"), the lean arrow ("mistake"), firms the box ("box") and traces the dashed ghost after the slide, its tip on the line's growing end, then goes back to its place each time, with a contact shadow that opens as it lifts; a clear ruler slides in on beat 2 (0 over the flat side, "1/2" where the red 3/4 stops) and leaves before "So", and again on the proof ("1/6" over the slid flat side) and leaves before "Turns"; a paper tag with a tape strip drops on the readout with its shadow tightening and carries "+1/6 WIDTH · LEVEL"; it slides off with the pull-out.
+- L3c desk depth: a graph-paper sheet behind the tablet (soft blur, 0.6x the camera move), the tablet (1x), a blurred eraser in front (1.6x); the camera push is now three steps (desk, beat-2 push, fix: 1.00 -> 1.034) plus a whole-cycle lateral drift, so the layers part.
+- v1 nits: the readout swap leaves the slot empty between lines and the slot fades at its edges (no clipped glyphs at 10.3 s; the proof line is on the tag); the last frame equals frame 0 (the ghost goes when the triangle is back over it, the loop move ends 0.2 s before the end, the last 0.2 s show the first caption unlit as frame 0 does); the tablet is 1 % smaller (scale 1.135) so its corner clears the edge.
+- Sound (premium-standard Sound detail, L3d): hero cues in 3 layers (transient, body 15 ms later, air tail into the room) with pitch and level varied; the pencil scratch lasts as long as each line; every prop lands with a paper tap and lifts with an air move panned with it; drags under the tablet slide, the ruler and the triangle slide (panned); a riser into the fix and the bed dipped 9 dB for 0.34 s just before it; high micro clicks (recorded ticks, not synth) on the small changes for N5.
+Stills: review/c3/showreel-c3-play-button.stills.jpg overwritten (8 frames at 270 px: frame 0, pencil ring, pencil arrow, pencil box, tip + ruler, slide + tag + ghost trace, ruler 1/6, last frame). Checked at phone size: pencil, ruler and tag read; hook, readout and captions stay clear; the last frame matches frame 0.
+STILLS CHECK: APPROVED (builder, render 2, 2026-12-07): the 8-frame sheet against the card's targets and L3a-c; tablet about 89 % width, beam 69.2 %, readout 74.6 %, captions 77.5 %; no people or hands.
+Local: PREFLIGHT-ALL PASS 92de3fa3 (TEXT CLEAR ok); local draft PARTIAL 92de3fa3, no FAIL (ELEMENTS longest 1.2 s, VARIETY 35 %, POP pass, N4 83 %); WARN FLICKER on the pencil flights and the ruler slides at draft size (thin fast objects, no motion blur at draft).
