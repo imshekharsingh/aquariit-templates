@@ -34,7 +34,6 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 
 PREMIUM: animation 7/10 (builder: three calm beats, the tip morph and the streaks stopping at the mouth), cleanliness 8/10 (one block in the middle, 3 text layers at most), premium 7/10 (lit earbud, glass gauge, colour as light; still code-drawn, not rendered 3D); the outside reviewer scores it next
 
-WAIVED: FLICKER (owner chat 6 Dec: FLICKER 13.4-14.3 s, the panel shrink and the word lift are connected moves; the reviewer checks them at 60 fps)
 
 STORY GATE: GO: owner, 2026-12-06 in the direction card (owner chat's task).
 
@@ -47,3 +46,4 @@ BUILDER-SESSION: session_01AYvWRjVemMpoveaEYawcFv
 ## Builder, draft 1 (run 47919440583, 7 Dec): DRAFT: FAIL 0bf2714b on PACE only: sentence 2 "It may be a gap round the ear tip." (all one-syllable words) read 5.84 w/s, and the pause after it was 1.72 s. WARN N5 0.06, N7 0.55 s, N14 -72 ms / +7.4 dB (judged on the final MP4), LICENCE. Fix: sentence 2 "Check the ear tip: a small gap breaks the seal.", sentence 3 "You lose quiet, and you lose bass." (35 words); sentences after the first chained 0.7 s apart (voice.at 0.9 then null, gap 0.7), so no pause can stretch; the seal ring checks once more in the hold. Draft 2 is the one retry.
 ## Builder, draft 2 (run 47921220866, 7 Dec): DRAFT: FAIL 6e1ad9a9 on PACE only: sentence 3 "You lose quiet, and you lose bass." 4.67 w/s (limit 4.5) and one pause 1.74 s (limit 1.2, payoff 1.6). Everything else PASS or WARN: N5 PASS 0.29, N4 PASS 83 %, LOUD -14.0 / -2.9 dBTP, ENDING 2.7 s, DEAD, POP, EDGES, VARIETY PASS; WARN N7 0.55 s, N14 +7.3 dB, LICENCE, FLICKER (8.67 s, 12.40 s: read as waived only because the WAIVED line above was copied from v2; that waiver is v2's, the owner chat decides for -b). Two drafts failed: STOPPED as agreed, no render. v2 stays READY and posts Tue 8 Dec; -b stays hidden.
 Likely cause of the long pause in both drafts: the colon in "Run the fit test: Settings, ..." (both scripts had it; Kokoro holds a colon long). Next try, if the owner chat wants one: commas instead of colons, sentence 3 "Without a good seal, you lose quiet and bass."
+## Builder, draft 3 prep (7 Dec, owner chat; HELD until the client's yes): commas instead of colons; S2 "Check the ear tip, a small gap breaks the seal.", S3 "Without a good seal, you lose quiet and bass." (36 words). FLICKER waiver removed: v2's waiver does not carry over; the owner chat judges 8.67 s and 12.40 s on draft 3's frames. Nothing else changed.

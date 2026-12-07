@@ -653,7 +653,7 @@ var KM = (function(){
   // make a good seal; when the fit is right you get better noise cancellation and a rich bass; Settings > Bluetooth > More Info next to your AirPods >
   // Ear Tip Fit Test (Pro 1, Pro 2) or Acoustic Seal Test (Pro 3); "You might need different sizes for your left and right ears."
   // -b (7 Dec, voice pace rule): 35 words for 17.3 s (2.02 words/s; draft 1 PACE: sentence 2 of monosyllables read 5.84 w/s, rewritten with a colon), voice speed 1.0, no short rushed line
-  var TEXT = "Weak noise cancelling? Check the ear tip: a small gap breaks the seal. You lose quiet, and you lose bass. Run the fit test: Settings, Bluetooth, your AirPods. Left and right may need different sizes.", DUR = 17.3;
+  var TEXT = "Weak noise cancelling? Check the ear tip, a small gap breaks the seal. Without a good seal, you lose quiet and bass. Run the fit test, Settings, Bluetooth, your AirPods. Left and right may need different sizes.", DUR = 17.3;
   var AT = [0.9, 2.8, 6.5, 9.1, 12.8];   // draft 2: sentences chained 0.7 s apart (config voice.at 0.9 then null, gap 0.7); these are only the stills simulation   // sentence starts (the config's voice.at)
   var KEY = '#8fbaff', AMB = '#ff9a5a', IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .02);
