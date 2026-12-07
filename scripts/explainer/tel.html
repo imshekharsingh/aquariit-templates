@@ -48,9 +48,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
 .bub span{display:inline-block;padding:0 13px}.bub span+span{border-left:1px solid #44464d}
 .rate{position:absolute;left:22px;top:460px;font:600 20px/26px var(--t);color:#6b6e76;white-space:nowrap}
 .rate b{color:#17181c;font-weight:800}
-#nx{left:27px;top:792px;width:475px;height:230px;border-radius:26px;background:#fbfaf8;box-shadow:inset 0 0 0 1px rgba(23,24,28,.06),0 20px 40px -24px rgba(40,32,20,.25)}
-#nx i{position:absolute;left:14px;top:14px;width:120px;height:96px;border-radius:14px;background:linear-gradient(160deg,#e8e2d6,#d6cfc1)}
-#nx u{position:absolute;left:150px;height:14px;border-radius:7px;background:#e6e2da}
+#nx{left:27px;top:792px;width:475px;height:500px;border-radius:26px;background:#fbfaf8;box-shadow:inset 0 0 0 1px rgba(23,24,28,.06),0 20px 40px -24px rgba(40,32,20,.25)}
+#nx i{position:absolute;left:14px;top:14px;width:120px;height:96px;border-radius:14px;background:radial-gradient(60% 55% at 38% 40%,rgba(255,244,226,.9),rgba(255,244,226,0) 70%),linear-gradient(160deg,#e9c9a3 0%,#d3a678 55%,#b98a5e 100%);box-shadow:inset 0 -18px 24px -14px rgba(90,60,30,.35)}
+#nx u{position:absolute;left:150px;height:14px;border-radius:7px;background:#d3cdc1}
+#nx svg{position:absolute;left:150px}
+#nx .nxl{position:absolute;left:14px;top:126px;width:447px;height:1px;background:rgba(23,24,28,.07)}
+/* render 4 (client 7 Dec + owner chat: the bottom 20 % holds picture in every beat): the call sheet's lower half carries a row of call actions, shapes only (no text in the Instagram zone) */
+#shA{position:absolute;left:0;top:300px;width:540px;height:140px;pointer-events:none}
+#shA i{position:absolute;top:0;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1.5px rgba(47,107,255,.28),0 8px 18px -8px rgba(26,34,64,.25)}
+#shA i::after{content:'';position:absolute;left:30px;top:30px;width:24px;height:24px;border-radius:7px;background:rgba(47,107,255,.55)}
+#shA i.r::after{border-radius:50%}
+#shA s{position:absolute;top:112px;height:12px;width:70px;border-radius:6px;background:rgba(47,107,255,.18)}
 #sh{left:0;top:490px;width:540px;height:520px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#ffffff 0,#ffffff 226px,#e2ebff 284px,#c6d7ff 520px);z-index:8;box-shadow:0 -1px 0 rgba(23,24,28,.06),0 -30px 60px -20px rgba(40,32,20,.3)}
 #sh .gr{position:absolute;left:246px;top:12px;width:48px;height:6px;border-radius:3px;background:#d6d8dd}
 #sh .k{position:absolute;left:0;top:12px;width:510px;text-align:center;font:500 18px/1 var(--m);letter-spacing:.06em;color:#8b8e95}
@@ -89,9 +97,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#f2efe9;color:#171
     </div>
     <div class="ring" id="rgA"></div>
   </div>
-  <div id="nx" class="a" data-contrast="skip"><div id="nxs"></div><i></i><u style="top:26px;width:220px;height:20px"></u><u style="top:60px;width:160px"></u><u style="top:88px;width:190px;height:20px"></u></div>
+  <div id="nx" class="a" data-contrast="skip"><div id="nxs"></div><i></i><u style="top:26px;width:220px;height:20px"></u><u style="top:60px;width:160px"></u><u style="top:88px;width:190px;height:20px"></u><b class="nxl"></b><i style="top:140px"></i><u style="top:152px;width:200px;height:20px"></u><u style="top:186px;width:140px"></u><u style="top:214px;width:170px;height:20px"></u><b class="nxl" style="top:252px"></b><i style="top:266px"></i><u style="top:278px;width:230px;height:20px"></u><u style="top:312px;width:150px"></u><svg width="92" height="16" viewBox="0 0 92 16" style="top:109px"><g transform="translate(0,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(19,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(38,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(57,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(76,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g></svg><svg width="92" height="16" viewBox="0 0 92 16" style="top:235px"><g transform="translate(0,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(19,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(38,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(57,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(76,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g></svg><svg width="92" height="16" viewBox="0 0 92 16" style="top:334px"><g transform="translate(0,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(19,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(38,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(57,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g><g transform="translate(76,0)"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z" fill="#cdb48a"/></g></svg></div>
 </div><div id="fr" class="a" aria-hidden="true" style="z-index:5"><i id="fr1"></i><i id="fr2"></i><i id="fr3"></i></div></div>
-<div id="sh" class="a" data-fit="free"><div id="glS"></div><div id="shc" style="position:absolute;left:0;top:0;width:540px;height:300px;overflow:hidden"><div class="gr"></div><div class="k">tel:+442079460321</div><div class="n" id="shN">020 7946 0321</div><div class="w">Brightwater Plumbing</div><div class="pr" id="prS"></div><div class="cb" id="cbS"><div class="cs" id="csS"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg>Call</div><div class="cc" id="ccS"><b>Calling&hellip;</b><i id="tmS">00:00</i></div></div><div class="tr" id="trS"></div></div></div>
+<div id="sh" class="a" data-fit="free"><div id="glS"></div><div id="shA"><i style="left:84px"></i><i class="r" style="left:228px"></i><i style="left:372px"></i><s style="left:91px"></s><s style="left:235px"></s><s style="left:379px"></s></div><div id="shc" style="position:absolute;left:0;top:0;width:540px;height:300px;overflow:hidden"><div class="gr"></div><div class="k">tel:+442079460321</div><div class="n" id="shN">020 7946 0321</div><div class="w">Brightwater Plumbing</div><div class="pr" id="prS"></div><div class="cb" id="cbS"><div class="cs" id="csS"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg>Call</div><div class="cc" id="ccS"><b>Calling&hellip;</b><i id="tmS">00:00</i></div></div><div class="tr" id="trS"></div></div></div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
@@ -684,7 +692,7 @@ var KM = (function(){
     // the detail bus), a body 15 ms later (thud, 80-400 Hz), a short tail on the bigger ones; pitch and level vary on repeats; pans about +-0.4-0.5
     // (place(): pan = (x / 540 x 2 - 1) x .6, so x 90 = -0.4, x 450 = +0.4; the 7 Dec lesson: +-0.1 sounds centred). Detail cues 0.3 s apart (the bus folds closer ones). ----
     var VAR = [0, 14, -12, 22, -20, 8, -6, 18], vi = 0, vg = function(g){ return +(g * [1, .82, 1.18, .9, 1.1, .86][vi % 6]).toFixed(3); }, vp = function(){ return VAR[vi++ % VAR.length]; };
-    var XL = 90, XR = 450, XLL = 60, XRR = 480;
+    var XL = 90, XR = 450, XLL = 60, XRR = 480, SWD = [];   // render 4 (reviewer v3 W3): swishes outside the voice held on one side at g .6-.7 with the bed ducked 24 dB for 0.5 s (offline mix: 6-7.8 dB L/R at the peak; at g .14 they sat 30 dB under the bed)
     function layer(t, o){ KM.cue({ t: t, k: o.tk || 'tick', g: vg(o.tg || .2), p: o.p != null ? o.p : vp(), x: o.x });
       KM.cue({ t: t + .015, k: 'thud', g: vg(o.bg || .08), p: (o.bp || 0) + (vi % 3 - 1) * 2, x: o.x });
       if (o.td) KM.cue({ t: t + .03, k: 'swish', d: o.td, g: vg(o.ag || .08), p: .2, x: o.x, x2: o.x2 == null ? o.x : o.x2, r: .35 }); }
@@ -697,23 +705,26 @@ var KM = (function(){
     KM.rig({ x: 255, y: 480, z: 1, drift: 0 }).pushIn(A.c1, .6, 255, 480, Z);   // the push's move cue (the camera is drawn by hand in seek: it must centre the number)
     KM.transition('morph', A.c1, .6, false); KM.transition('sharedElement', A.m2 + .4, .55); KM.transition('sharedElement', A.loop, .35); KM.transition('morph', A.loop2, .4, false);
     // headlines: the air travels right to left with the swap, then the keyword lands (tick + body)
-    HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: vg(.14), p: .4, x: XR, x2: XL }); KM.cue({ t: h[0] + .38, k: 'tick', g: vg(.16), p: [1, 5, 3][i % 3], x: 270, synth: true }); KM.cue({ t: h[0] + .395, k: 'thud', g: .1, p: 2 }); } });
+    HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: i === 1 ? .3 : .7, p: .4, x: i % 2 ? 540 : 0, x2: i % 2 ? 470 : 70 }); if (i > 1) SWD.push(h[0] + .05); /* render 4: held on one side, alternating (pan .45-.6, 7-10 dB) */ KM.cue({ t: h[0] + .38, k: 'tick', g: vg(.16), p: [1, 5, 3][i % 3], x: 270, synth: true }); KM.cue({ t: h[0] + .395, k: 'thud', g: .1, p: 2 }); } });
     // into the fix: a riser, near silence (the bed dips 9 dB), then the hit as the push lands; the typing ticks travel left to right with the code
     KM.cue({ t: A.c1, k: 'riser', d: .45, g: .18, p: -.2 });
     [0, 1, 2].forEach(function(j){ KM.cue({ t: A.c1 + .06 + j * .16, k: 'tick', g: vg(.1), p: 3 + j, x: XL + j * 150, synth: true }); });
     layer(A.c1 + .62, { tk: 'snap', tg: .3, bg: .2, td: .4, x: 270 }); KM.cue({ t: A.c1 + .62, k: 'resolve', g: .3, x: 270, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: A.m2 + .95, k: 'resolve', g: .34, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.m2 + .965, k: 'thud', g: .14, p: -3 });   // the sheet lands
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .26, p: -.6, x: 270, x2: 270 }); KM.cue({ t: A.loop + .36, k: 'thud', g: .1, p: -4 });
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .7, p: -.6, x: 0, x2: 60 }); KM.cue({ t: A.m2 + .7, k: 'swish', d: .5, g: .6, p: -.3, x: 540, x2: 470 }); SWD.push(A.loop, A.m2 + .7);   // render 4: the loop swish left, the sheet's rise right KM.cue({ t: A.loop + .36, k: 'thud', g: .1, p: -4 });
     // ---- W2 (render 3): no dead time after the fix. Until the proof something inside the hero changes at least every 1.5 s, on its word where it can; each a UI
     // response under 0.3 s (not a hero move: window.CALM keeps the calm plan), each with its micro click ----
     var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; }, cw = function(w, n, lo, hi){ return Math.max(lo, Math.min(hi, at(w, n, (lo + hi) / 2))); };
     var H1 = A.c1 + .6, tapL = A.m2 + .3;
     LIFE = [{ t: 1.45, k: 'copy', x: XR }];                                                              // broken beat: "Copy" lights under a second look (still no call)
-    var e1 = cw('tel', 1, H1 + .4, H1 + 1.3); LIFE.push({ t: e1, k: 'code', x: XL });                    // "tel": the tel: in the code lifts and glows
-    var e2 = cw('number', 2, e1 + .6, e1 + 1.4); LIFE.push({ t: e2, k: 'shine', x: XR });                // "the number": a light runs along the link's underline, the link lifts
-    var e3 = cw('selected', 1, e2 + .6, e2 + 1.4); LIFE.push({ t: e3, k: 'sel2', x: XLL });              // "only gets selected": the next listing's plain number gets the red selection
-    var last = e3, kinds = ['focus', 'shine'], q = 0;
-    while (tapL - last > 1.4) { last = Math.min(last + 1.3, last + (tapL - last) / 2 + .1); if (tapL - last < .35) break; LIFE.push({ t: last, k: kinds[q % 2], x: q % 2 ? XR : XL }); q++; }   // fill: the link readies for the tap
+    // render 4 (reviewer v3 W2 FAIL: 4.3-7.25 s only the caret): hero reactions on their words, each clearly visible, one at a time; the listing's selection is extra, not counted
+    var e1 = cw('tel', 1, H1 + .4, H1 + 1.2); LIFE.push({ t: e1, k: 'code', x: 150, hero: 1 });          // "tel": tel: in the code lights in a blue pill and lifts
+    var e2 = cw('then', 1, e1 + .5, e1 + 1.2); LIFE.push({ t: e2, k: 'sweep', x: 390, hero: 1 });       // "then the": a bright blue sweep runs along the link's underline, left to right
+    var e3 = cw('number', 2, e2 + .4, e2 + 1.2); LIFE.push({ t: e3, k: 'glow', x: 150, hero: 1 });      // "the number": the digits lift with a blue glow
+    var e4 = cw('plain', 1, e3 + .6, e3 + 1.3); LIFE.push({ t: e4, k: 'focus', x: 390, hero: 1 });      // "Plain text": the link shows its pressed tint (a link, not text)
+    LIFE.push({ t: cw('selected', 1, e4 + .5, e4 + 1.3), k: 'sel2', x: XLL });                         // "only gets selected": the next listing's plain number gets the red selection
+    var last = e4, kinds = ['sweep', 'glow'], q = 0;
+    while (tapL - last > 1.3) { last = Math.min(last + 1.2, last + (tapL - last) / 2 + .1); if (tapL - last < .35) break; LIFE.push({ t: last, k: kinds[q % 2], x: q % 2 ? 150 : 390, hero: 1 }); q++; }   // fill: no hero gap over 1.3 s up to the tap
     LIFE.push({ t: cw('filled', 1, A.m2 + 1.35, A.call - .35), k: 'fill', x: XR });                     // "number filled in": the sheet's number lights blue
     // draft 3 (owner chat go, 7 Dec; drafts 1-2 N5 0.00): (b) each life tick 0.3 s clear of every hero detail cue (the detail bus folds cues within 0.3 s into the first)
     var HD = [A.tap, A.tap + .05, .7, A.c1 + .06, A.c1 + .62, A.m2 + .3, A.m2 + .35, A.call].concat(HL.slice(1).map(function(h){ return h[0] + .38; })), tc = [1, 2, 3, 4, 5].map(function(j){ return A.call + j; });
@@ -724,7 +735,7 @@ var KM = (function(){
     KM.mark($('cardA'), 'tree', 'the taps, the push, the typing ticks, the life ticks'); KM.mark($('world'), 'self', 'the push'); KM.mark($('sh'), 'tree', 'the sheet move, the resolve, the call tap and the timer ticks'); KM.mark($('hl'), 'tree', 'a tick and a swish on every headline swap'); KM.mark($('nx'), 'tree', 'rides with the push; its selection tick');
     KM.mark($('bk'), 'tree', 'the back light: rides the push cue'); KM.mark($('fr'), 'tree', 'front motes: ride the push cue');
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
-    KM.publish({ bed: { dips: [[A.c1, A.c1 + .5, 9]], bpm: 240 * 9 / DUR, origin: 0, gain: .56,   /* draft 4 (owner chat 7 Dec, client yes with N5 waived): back to .56 (draft 3 at .40 pushed N14 to +6.5 dB); synth ticks and 0.3 s spacing kept */   /* bed .5 (owner chat 6 Dec, draft 2 N14 +7.8 dB: the bed sat 16 dB under the voice, rule 8-14) */ chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
+    KM.publish({ bed: { dips: [[A.c1, A.c1 + .5, 9]].concat(SWD.map(function(t){ return [+(t - .25).toFixed(2), +(t + .25).toFixed(2), 24]; })), bpm: 240 * 9 / DUR, origin: 0, gain: .56,   /* draft 4 (owner chat 7 Dec, client yes with N5 waived): back to .56 (draft 3 at .40 pushed N14 to +6.5 dB); synth ticks and 0.3 s spacing kept */   /* bed .5 (owner chat 6 Dec, draft 2 N14 +7.8 dB: the bed sat 16 dB under the voice, rule 8-14) */ chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     window.COVER = +(A.c1 + 1.2).toFixed(2); window.ANCHORS = A;
     // the calm plan (client, 6 Dec 2026: "too rushed and scattered"): beats, and every move with the element it moves; scripts/qa/calm-check.mjs measures it
     window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.m2, 'fix'], [A.m2, DUR, 'payoff']],
@@ -780,7 +791,7 @@ var KM = (function(){
     var hx = function(x, y, k){ var a = parseInt(x.slice(1), 16), c = parseInt(y.slice(1), 16); return '#' + [16, 8, 0].map(function(q){ var v = Math.round(mix(a >> q & 255, c >> q & 255, k)); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); };   // hex in, hex out (KM.mixCol returns rgb(), so it cannot be nested)
     var c0 = hx(hx('#dfe3e9', '#fbfcff', wm), '#f5f8ff', pf), c1 = hx(hx('#d2d7de', '#eaedf4', wm), '#e3eafa', pf), c2 = hx(hx('#bcc2cb', '#d6d9e2', wm), '#c9d4ee', pf);
     $('vp').style.background = 'radial-gradient(125% 88% at 50% 47%,rgba(0,0,0,0) 56%,rgba(24,30,48,.13) 100%),radial-gradient(' + (66 * pool).toFixed(1) + '% ' + (44 * pool).toFixed(1) + '% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,' + c0 + ' 0%,' + c1 + ' 60%,' + c2 + ' 100%)';
-    $('cardA').style.backgroundColor = KM.mixCol('#dde1e7', '#ffffff', wm); $('bdA').style.filter = wm < .999 ? 'brightness(' + mix(.9, 1, wm).toFixed(3) + ')' : 'none'; $('nx').style.backgroundColor = KM.mixCol('#e1e4e9', '#fbfaf8', wm); $('cardA').style.backgroundImage = 'none';
+    $('cardA').style.backgroundColor = KM.mixCol('#dde1e7', '#ffffff', wm); $('bdA').style.filter = wm < .999 ? 'brightness(' + mix(.9, 1, wm).toFixed(3) + ')' : 'none'; $('nx').style.backgroundColor = KM.mixCol('#e1e4e9', '#fbfaf8', wm); $('nx').style.filter = wm < .999 ? 'saturate(' + mix(.45, 1, wm).toFixed(3) + ')' : 'none'; $('cardA').style.backgroundImage = 'none';
     $('imgA').style.filter = 'saturate(' + mix(.25, 1, wm).toFixed(3) + ') brightness(' + mix(.86, 1, wm).toFixed(3) + ') hue-rotate(' + mix(8, 0, wm).toFixed(1) + 'deg)';
     var sx = -(gx - 50) * .7, sd = .32 + .08 * lift + .06 * br;   // the shadow sits opposite the light and breathes (it moves with the card: box-shadow)
     $('cardA').style.boxShadow = 'inset 0 0 0 1px rgba(23,24,28,.06),0 2px 6px rgba(30,36,56,.09),' + sx.toFixed(1) + 'px ' + (34 + 6 * lift).toFixed(1) + 'px ' + (70 + 14 * lift).toFixed(1) + 'px -26px rgba(26,34,64,' + sd.toFixed(3) + ')';
@@ -794,17 +805,19 @@ var KM = (function(){
     D('fr2', 462 + 8 * cyc(t, 3, 1), 250 + 22 * cyc(t, 1, 2), 15, 'rgba(214,226,255,.85)');
     D('fr3', 36 + 8 * cyc(t, 1, 3), 640 + 20 * cyc(t, 2, 2), 17, 'rgba(255,255,255,.8)');
     // ---- W2 life (render 3): one small change at a time inside the hero, each a UI response under 0.3 s ----
-    var pop = function(k, amp){ return k > 0 && k < 1 ? Math.sin(Math.PI * k) * (1 - k * .4) * amp : 0; }, lv = { copy: 0, code: 0, shine: -1, sel2: 0, focus: 0, fill: 0 };
+    var pop = function(k, amp){ return k > 0 && k < 1 ? Math.sin(Math.PI * k) * (1 - k * .4) * amp : 0; }, lv = { copy: 0, code: 0, shine: -1, sel2: 0, focus: 0, fill: 0, glow: 0 };
     LIFE.forEach(function(L){ var k = P(t, L.t, L.t + .28);
-      if (L.k === 'shine') { var ks = P(t, L.t, L.t + .45); if (ks > 0 && ks < 1) lv.shine = ks; lv.focus = Math.max(lv.focus, pop(k, .5)); }
+      if (L.k === 'shine' || L.k === 'sweep') { var ks = P(t, L.t, L.t + .45); if (ks > 0 && ks < 1) lv.shine = ks; lv.focus = Math.max(lv.focus, pop(P(t, L.t, L.t + .45), .6)); }
+      else if (L.k === 'code' || L.k === 'glow') lv[L.k] = Math.max(lv[L.k], pop(P(t, L.t, L.t + .45), 1));
+      else if (L.k === 'focus') lv.focus = Math.max(lv.focus, pop(P(t, L.t, L.t + .5), 1));
       else if (L.k === 'sel2') lv.sel2 = Math.max(lv.sel2, E.out3(P(t, L.t, L.t + .22)) * (1 - E.inOut3(P(t, L.t + 1.0, L.t + 1.25))));
       else if (L.k === 'copy') lv.copy = Math.max(lv.copy, Math.sin(Math.PI * P(t, L.t, L.t + .5)));
       else lv[L.k] = Math.max(lv[L.k], pop(k, 1)); });
     if (t >= A.loop2) { lv.copy = 0; }
-    var cb = $('cdA').querySelector('b'); if (cb) { cb.style.display = 'inline-block'; cb.style.transformOrigin = '50% 80%'; cb.style.transform = 'translateY(' + (-5 * lv.code).toFixed(2) + 'px) scale(' + (1 + .24 * lv.code).toFixed(4) + ')'; cb.style.textShadow = lv.code > .01 ? '0 0 10px rgba(47,107,255,' + (.6 * lv.code).toFixed(3) + ')' : 'none'; }
-    $('ulA').style.backgroundImage = lv.shine >= 0 ? 'linear-gradient(90deg,rgba(255,255,255,0) ' + (lv.shine * 130 - 30).toFixed(1) + '%,rgba(255,255,255,.95) ' + (lv.shine * 130 - 15).toFixed(1) + '%,rgba(255,255,255,0) ' + (lv.shine * 130).toFixed(1) + '%)' : 'none';
-    $('ulA').style.height = (4 + 2 * lv.focus).toFixed(2) + 'px';
-    var nl = (lv.focus > 0 ? lv.focus * .5 : 0); $('ntA').style.display = 'inline-block'; $('ntA').style.transform = 'translateY(' + (-3 * nl).toFixed(2) + 'px)';
+    var cb = $('cdA').querySelector('b'); if (cb) { cb.style.display = 'inline-block'; cb.style.transformOrigin = '50% 80%'; cb.style.transform = 'translateY(' + (-6 * lv.code).toFixed(2) + 'px) scale(' + (1 + .35 * lv.code).toFixed(4) + ')'; cb.style.textShadow = lv.code > .01 ? '0 0 10px rgba(47,107,255,' + (.7 * lv.code).toFixed(3) + ')' : 'none'; cb.style.background = lv.code > .01 ? 'rgba(219,230,255,' + lv.code.toFixed(3) + ')' : ''; cb.style.borderRadius = '5px'; cb.style.padding = '0 2px'; }
+    $('ulA').style.backgroundImage = lv.shine >= 0 ? 'linear-gradient(90deg,rgba(255,255,255,0) ' + (lv.shine * 130 - 30).toFixed(1) + '%,rgba(160,190,255,1) ' + (lv.shine * 130 - 15).toFixed(1) + '%,rgba(255,255,255,0) ' + (lv.shine * 130).toFixed(1) + '%)' : 'none';
+    $('ulA').style.height = (4 + 4 * Math.max(lv.focus, lv.shine >= 0 ? Math.sin(Math.PI * lv.shine) : 0)).toFixed(2) + 'px';
+    var nl = Math.max(lv.focus * .5, lv.glow); $('ntA').style.display = 'inline-block'; $('ntA').style.transformOrigin = '50% 70%'; $('ntA').style.transform = 'translateY(' + (-5 * nl).toFixed(2) + 'px) scale(' + (1 + .07 * lv.glow).toFixed(4) + ')'; $('ntA').style.textShadow = lv.glow > .01 ? '0 0 16px rgba(47,107,255,' + (.75 * lv.glow).toFixed(3) + ')' : 'none';
     $('fcA').style.width = (SEL.full + 24).toFixed(2) + 'px'; $('fcA').style.opacity = (Math.min(1, lv.focus * 1.6) * fx).toFixed(3);
     $('nxs').style.opacity = lv.sel2.toFixed(3); $('nxs').style.transform = 'scaleX(' + mix(.2, 1, lv.sel2).toFixed(4) + ')';
     var bs = $('buA').firstChild; bs.style.background = lv.copy > .01 ? 'rgba(255,255,255,' + (.2 * lv.copy).toFixed(3) + ')' : ''; bs.style.borderRadius = '8px';
