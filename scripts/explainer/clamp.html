@@ -18,11 +18,11 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f3f1ec;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #vp{left:0;top:0;width:540px;height:960px;overflow:hidden;background:radial-gradient(70% 46% at 50% 44%,#17171c 0%,#0d0d10 55%,#09090b 100%)}
-#world{left:0;top:0;width:540px;height:960px;transform-origin:265px 736px;transform:scale(.9)}   /* render 2 (client 7 Dec, N4): the card at 90 % (79 % of the width), its bottom kept over the caption, to make room for the two-line headline */
-#hl{left:30px;top:116px;width:450px;height:156px;overflow:hidden;z-index:6}
-#hl>div{position:absolute;left:0;top:0;width:450px;height:156px;text-align:center;color:#f3f1ec;white-space:nowrap}
-#hl .l1{font:800 40px/44px var(--f);letter-spacing:-.045em}
-#hl .kw{margin-top:10px;font:800 120px/102px var(--f);letter-spacing:-.06em}   /* the keyword: 240 px at 1080 (N4), one word of 2+ letters, white or gold */
+#world{left:0;top:0;width:540px;height:960px;transform-origin:14px 736px;transform:scale(.95)}   /* render 2 (7 Dec): the card at 95 % (84 % of the width, x 26-478), its bottom kept over the caption, to make room for the two-line headline */
+#hl{left:30px;top:116px;width:450px;height:131px;overflow:hidden;z-index:6}
+#hl>div{position:absolute;left:0;top:0;width:450px;height:131px;text-align:center;color:#f3f1ec;white-space:nowrap}
+#hl .l1{font:800 46px/52px var(--f);letter-spacing:-.045em}
+#hl .kw{margin-top:5px;font:800 80px/74px var(--f);letter-spacing:-.05em}   /* the keyword: 160 px at 1080 (owner, 7 Dec: 240 px looked way off), 1.75x the 92 px lead line */
 #hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}
 .card{position:absolute;left:27px;top:230px;width:475px;height:490px;border-radius:26px;background:#f4f1ea;overflow:hidden;transform-origin:0 0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.4),0 40px 80px -24px rgba(0,0,0,.85)}
@@ -658,7 +658,7 @@ var KM = (function(){
     A.loop = DUR - 1.3;                                   // the loop: the broken copy slides out, the fixed card grows back (0.45 s); the media slides back to the photo and the title rolls back (0.4 s); the headline returns (0.35 s)
     A.loop2 = DUR - .8; A.loop3 = DUR - .4; A.end = V.end;
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    var hd = function(lead, kw, gold){ return '<div class="l1">' + lead + '</div><div class="kw"' + (gold ? ' style="color:var(--acc)"' : '') + '>' + kw + '</div>'; };   // client, 7 Dec: lead words small on line 1, ONE keyword at 240 px on line 2
+    var hd = function(lead, kw, gold){ return '<div class="l1">' + lead + '</div><div class="kw"' + (gold ? ' style="color:var(--acc)"' : '') + '>' + kw + '</div>'; };   // client, 7 Dec: lead words small on line 1, ONE keyword at 160 px on line 2
     HL = [[0, hd('Where&rsquo;s the', 'button?')], [A.m1, hd('Clamp it to', '2 lines', 1)], [A.m2, hd('Any title,', 'still 2', 1)], [A.h3, hd('<r>Broken</r> vs', 'fixed', 1)], [A.loop3, hd('Where&rsquo;s the', 'button?')]];
     KM.bugs([.4, .72], { g: .3, lag: .02 });              // the button leaves the card at 0.4 s, the price is cut at 0.72 s (the bodies of the two bug cues)
     KM.transition('morph', A.c1, .45, false); KM.transition('morph', A.m2 + .4, .45);   // the fix morph: no start cue, so the riser and the near silence lead into it
@@ -722,7 +722,7 @@ var KM = (function(){
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
     var hk = hi ? E.inOut3(P(t, HL[hi][0], HL[hi][0] + .35)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (hk < 1 ? 1 : 0);
     if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = hk < 1 ? prev : ''; hlKey = key; }
-    $('h0').style.transform = 'translateY(' + ((1 - hk) * 196).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 196).toFixed(2) + 'px)';
+    $('h0').style.transform = 'translateY(' + ((1 - hk) * 171).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-hk * 171).toFixed(2) + 'px)';
     // ---- the fixed card's body: grows to five lines (beat 1), collapses to two (state 1), and stays ----
     var g = EASE(P(t, A.grow[0], A.grow[1])), c = E.inOut3(P(t, A.c1, A.c1 + .45)), h = mix(H2, mix(H5, H2, c), g);
     var cp = E.inOut3(P(t, A.pf, A.pf + .5)) * (1 - E.inOut3(P(t, A.loop, A.loop + .45)));   // the proof crop: the photo or panel slides up out of the card and the card closes to title, price and button
