@@ -655,7 +655,7 @@ var KM = (function(){
   // Ear Tip Fit Test (Pro 1, Pro 2) or Acoustic Seal Test (Pro 3); "You might need different sizes for your left and right ears."
   // -b (7 Dec, voice pace rule): 35 words for 17.3 s (2.02 words/s; draft 1 PACE: sentence 2 of monosyllables read 5.84 w/s, rewritten with a colon), voice speed 1.0, no short rushed line
   var TEXT = "Weak noise cancelling? Check the ear tip, a small gap breaks the seal. Without a good seal, you lose quiet and bass. Run the fit test, Settings, Bluetooth, your AirPods. Left and right may need different sizes.", DUR = 17.3;
-  var AT = [0.9, 2.8, 6.5, 9.1, 12.8];   // draft 2: sentences chained 0.7 s apart (config voice.at 0.9 then null, gap 0.7); these are only the stills simulation   // sentence starts (the config's voice.at)
+  var AT = [0.9, 2.3, 5.9, 8.9, 12.8];   // draft 2: sentences chained 0.7 s apart (config voice.at 0.9 then null, gap 0.7); these are only the stills simulation   // sentence starts (the config's voice.at)
   var KEY = '#8fbaff', AMB = '#ff9a5a', IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {}, BR = +(new URLSearchParams(location.search).get('br') || .02);
   var WORDS = ['LEAK', 'SEAL'], RM = 54, RL = 70;   // the tip's radius: medium (attached) and the next size up (= the gauge's inner wall, 70)
@@ -778,7 +778,7 @@ var KM = (function(){
     // the product floats a few px in its light (periodic, 4 rises a reel), its reflection and the streaks with it
     var fy = 5 * Math.sin(TAU * u * 4); $('prod').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('lk').style.transform = 'translateY(' + fy.toFixed(2) + 'px)'; $('refl').style.transform = 'translateY(' + (-fy).toFixed(2) + 'px) scaleY(-1)'; $('shd').style.opacity = (.85 - .15 * Math.sin(TAU * u * 4)).toFixed(3);
     // ---- the seal: the tip grows from M to L on the fix (overshoot and settle), shrinks back for the loop ----
-    var gin = E.settle(P(t, A.fix, A.fix + .5), 1.1), gout = IO(P(t, A.loop, A.loop + .5)), sk = t < A.loop ? gin : 1 - gout, R = mix(RM, RL, sk), sc = cl(sk);
+    var gin = E.settle(P(t, A.fix, A.fix + .5), 1.1), gout = IO(P(t, A.loop + .42, A.loop + .82))   /* draft 5 jump 16.63-16.70 s: the tip shrinks after the word swap (A.loop to +0.4), not on its frames */, sk = t < A.loop ? gin : 1 - gout, R = mix(RM, RL, sk), sc = cl(sk);
     setA('.tp', 'd', tipPath(R)); setA('.rim', 'd', rimPath(R)); setA('.tm', 'ry', (R * .24).toFixed(2));
     var pulse = .62 + .38 * Math.sin(TAU * u * 8), leak = 1 - sc;
     setA('.ia', 'opacity', (leak * (.55 + .45 * pulse)).toFixed(3)); setA('.ib', 'opacity', (sc * (.8 + .2 * Math.sin(TAU * u * 4))).toFixed(3)); setA('.kr', 'opacity', (sc * (.55 + .1 * Math.sin(TAU * u * 4) + .4 * (t < A.sizes + .7 ? 0 : Math.sin(Math.PI * cl((t - A.sizes - .7) / .6))))).toFixed(3));   // the seal ring checks once more in the hold (life every 1.5 s)
