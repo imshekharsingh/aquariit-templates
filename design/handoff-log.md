@@ -2745,3 +2745,18 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - The knobs slide into a square matching the burners; the lines untangle.
   - The right burner lights under the pan.
   - The natural-mapping principle is drawn in our own art.
+
+## 8 Dec 2026 - owner chat, Wed 9 Dec plan facts (checked 8 Dec)
+- **Web one-time-code:**
+  - `autocomplete="one-time-code"` makes Safari on iOS 14+ / iPadOS / macOS suggest an SMS code above the keyboard (Chrome guidance: developer.chrome.com/docs/modern-web-guidance/guides/forms/sms-otp-form; web.dev/articles/sms-otp-form).
+  - Chrome on Android fills codes through the WebOTP API, not this attribute (developer.mozilla.org/en-US/docs/Web/API/WebOTP_API).
+  - So the on-screen claim is about iPhone / Safari. Show the SMS ending with the origin-bound line "@shop.example #482913" (invented domain).
+  - Builder: confirm the MDN autocomplete compat table before the stills.
+- **Tech three cameras (Apple iPhone 16 Pro spec page, apple.com/<region>/iphone-16-pro/specs):**
+  - 0.5x Ultra Wide 48MP, 13 mm.
+  - 1x Fusion 48MP, 24 mm.
+  - 5x Telephoto 12MP, 120 mm, f/2.8, 20 degree field of view, tetraprism design (the light folds four times inside the body).
+  - Builder: read the US spec page and add one Android maker's periscope phone if you show "any brand".
+- **Turns Out stove knobs:**
+  - Natural mapping: knobs laid out like the burners need no labels (Nielsen Norman Group, nngroup.com/articles/natural-mappings/; Don Norman, The Design of Everyday Things).
+  - Do not say "every stove is wrong": many still put the knobs in a row; matching layouts exist but are rare.
