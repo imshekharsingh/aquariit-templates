@@ -2719,3 +2719,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - showreel-tech-ear-seal-b is now hidden; the old showreel-tech-ear-seal stays hidden.
 - Only web (63-tel) posts today.
 - From Wed 9 Dec, every reel starts with an action definition the owner chat confirms with the client: what moves on screen, beat by beat.
+
+## 8 Dec 2026 - owner chat, Turns Out confirmed; web slot test not started
+- The client confirmed Turns Out keeps posting (CLAUDE.md and runbook-studio updated).
+- The owner chat had proposed a 20:00 IST web test based on 2 reels, and missed design/slots.json: the 1 Dec slot test found 14:00 beat 19:00 (about 2,100 vs 1,150).
+- Web stays at 14:00 until the client decides again with that fact in hand.
+- From 9 Dec, each reel starts with an action definition (what moves on screen, beat by beat) that the client confirms first.

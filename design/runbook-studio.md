@@ -88,7 +88,7 @@ Any running work that is not a channel reel (the 3D kit, an app or tooling fix) 
   and report instead of retrying a failing approach more than twice; a reply to the owner is short.
 
 ## Operating notes moved from CLAUDE.md (4 Dec 2026)
-- Accounts: @webin20sec (web), @techin20sec (tech; Mon/Wed/Fri until a tech reel reaches 1,000+), Turns Out @itturns.out (`c3`). This week (from 2 Dec) only web posts, 14:00 IST (slots in design/slots.json); tech and Turns Out are paused until the client's go. Each reel 15-18 s, the fix on screen in the first second, one fix (audit rules A1-A6 at the top of each design/rules-*.md).
+- Accounts: @webin20sec (web), @techin20sec (tech; Mon/Wed/Fri until a tech reel reaches 1,000+), Turns Out @itturns.out (`c3`). Web and Turns Out post daily, tech Mon/Wed/Fri, all at 14:00 IST (slots in design/slots.json; client 8 Dec: Turns Out keeps posting). Each reel 15-18 s, the fix on screen in the first second, one fix (audit rules A1-A6 at the top of each design/rules-*.md).
 - Every reel needs its entry in templates/showreels/captions.json ("channel", "postOn", "postAt", "concept"; npm run check fails without it). previews.json needsOwner is always false.
 - Scheduled tasks: Daily owner chat 04:43 IST, Daily studio run 04:47, Spare usage night Tue 22:44, Studio probe hourly 06:00-21:00 (design/probe.md), Turns Out task 05:11 (paused with the channel).
 - Models: Fable only for daily reel builds and their reviewers, lean; side jobs, owner chat, tooling and status checks on sonnet or haiku; a session that starts a child passes the model. One session = one task, one branch; one heavy session at a time. No subagents, no polling (send_later for a wake-up). Say a task's size first; M or bigger waits for a go unless approved.
