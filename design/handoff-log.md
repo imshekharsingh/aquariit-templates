@@ -2760,3 +2760,14 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - **Turns Out stove knobs:**
   - Natural mapping: knobs laid out like the burners need no labels (Nielsen Norman Group, nngroup.com/articles/natural-mappings/; Don Norman, The Design of Everyday Things).
   - Do not say "every stove is wrong": many still put the knobs in a row; matching layouts exist but are rare.
+
+## 8 Dec 2026 - owner chat, weekly rhythm and token budget (client yes)
+- New runbook-studio section "Weekly rhythm and token budget" and new design/spend-ledger.md.
+- CLAUDE.md: the reviewer judges the draft before the one render, then confirms the final.
+- The rhythm covers:
+  - the week plan at the reset, approved by the client;
+  - rules frozen mid-week;
+  - caps per reel, with a fallback set in advance;
+  - short sessions;
+  - the known gate conflicts.
+- After the reset: (1) check that review-gate / criticStale accept the draft-review flow; (2) the FLICKER exemption for moves declared in the direction card.

@@ -2,6 +2,31 @@
 
 Moved from CLAUDE.md on 14 Nov 2026.
 
+## Weekly rhythm and token budget (client, 8 Dec 2026; replaces anything below that says otherwise)
+Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the weekly limit ran out by Tuesday. Ear-seal-b alone took 6 drafts, 2 renders and 2 reviews, mostly because our own gates contradicted each other and the problems were found only after the render.
+1. **The week starts at the limit reset (about Wed 04:00 IST).**
+   - In ONE sitting, the owner chat writes the week's action plans: 3 channels x 7 days (tech Mon/Wed/Fri). Each plan is 3-5 lines of what moves on screen, beat by beat.
+   - Each plan also names its fallback if the build fails: "post with override" or "skip".
+   - The client approves them all at once. Nothing is built without an approved plan, and stories are not re-decided mid-week.
+2. **Rules are frozen during the week.**
+   - New or changed rules land only on the plan day.
+   - Each new rule is first run against the last 3 READY reels. If it would fail them, rewrite it.
+   - A client reaction becomes a rule only after the owner chat restates it in one line and the client says "yes, that".
+3. **Caps per reel, set before the build:**
+   - stills -> 1 draft + 1 retry -> reviewer on the draft -> 1 render -> confirm;
+   - target $12-18 per reel;
+   - a fail after the cap goes to the fallback the client picked in step 1, never to an extra draft at night.
+4. **Short sessions.**
+   - One fresh builder per reel, archived when the reel is READY or held.
+   - One reviewer per day reviews all of that day's drafts.
+   - The owner chat starts fresh each day from design/handoff-log.md (last 5 entries) instead of one endless thread.
+   - Builders report in one line per gate, with no long logs.
+5. **Spend ledger.** Every builder and reviewer adds one line per reel to design/spend-ledger.md: reel, stage, cost, date. The weekly audit sums it.
+6. **Known gate conflicts (fix once, then remove from this list):**
+   - (a) A fast deliberate slide trips the draft FLICKER jump check. Declare the move in the direction card and the owner chat waives it up front.
+   - (b) The voice holds a colon about 1.7 s, so write commas, not colons.
+   - (c) The gap after a short hook varies run to run. Pin voice.at for sentence 2.
+
 ## Popularity first (owner, 11 Nov 2026)
 - The goal of every change is reach and followers. A change that does not serve that waits.
 - @techin20sec and Turns Out: "Go all in ... don't bother about the existing pattern, theme or anything." Format, look, topic type, length,
