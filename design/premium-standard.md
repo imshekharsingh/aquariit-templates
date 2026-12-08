@@ -11,7 +11,7 @@ Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target
 - **The big type serves the hero, never sits on it (client, 7 Dec 2026: a 230 px headline over the 62-clamp card read as "a big patch on the screen above the main object").** Prefer the number or word that IS the story, placed on or beside the hero (a line count, a speed, a price), over a bigger headline. The hero keeps the largest area on screen; at least 48 px of air between any headline and the hero; one gold (accent) focus per beat. A single digit counts as the keyword for N4.
 - Answer shown or promised by 3 s (market study 5 Dec: the references show the payoff inside 3 s).
 - Safe area: no TEXT or key detail in the top 12% or bottom 18% (Instagram UI), and 120 px clear at the right for the button column (market study 5 Dec).
-- **The picture runs to the bottom edge (client, 7 Dec 2026: 63-tel v3 cleared with the bottom fifth empty).** The safe area keeps text out; it is never a reason to leave the band empty. In every beat the bottom 20% of the frame holds picture (cards, the sheet, the list running off the edge, light and depth), not plain ground. A plain band over 10% of the frame height for more than 1 s is a FAIL for the owner chat's visual grade and for the reviewer, whatever SPREAD reads.
+- **No gap that looks like something is missing (client, 7 Dec 2026, on 63-tel: the phone sheet left an empty patch that read as a missing piece).** Judge the composition, not a band: if any area of a beat looks unfinished or like content failed to load, fix that composition. This is NOT a rule to fill the bottom of every frame; plain space that is clearly designed (a dark stage, breathing room) is fine. (A 7 Dec "fill the bottom 20 % in every beat" version was the owner chat misreading one reaction as a blanket rule; removed 8 Dec.)
 
 ## Motion
 - One easing family per reel (e.g. out-expo for entrances, in-out for travel). Moves last 0.35-0.6 s; median move 0.33-0.45 s (market study 5 Dec: references 0.33-0.50, median 0.40). UI responses (tick, press) under 0.3 s.
@@ -46,7 +46,7 @@ Gates measure numbers; they cannot see premium. Before ANY render (first or re-r
 2. One focus per beat: one accent spot, no two loud things competing.
 3. Colour mood: the beats read as broken -> fix -> proof moods of one palette, on a lit ground.
 4. Life: each beat's still shows what moves next; nothing sits as a prop for the whole reel.
-4b. Bottom edge: in each beat's still, the bottom 20% holds picture, not plain ground (Layout, client 7 Dec).
+4b. No gap that reads as missing content in any beat (Layout, client 7 Dec, 63-tel).
 4c. Script: it reads at natural pace with a breath between sentences and one payoff pause, about 2.2 words per second of reel at most (Sound, voice pace, 7 Dec).
 5. Would a design-literate viewer stop and save it? If unsure, FIX.
 A FIX names the exact change; the builder re-checks with a new sheet before the render. It is a look by the owner chat inside the builder's flow, not a separate session or stage. After the render the owner chat checks the final frames as before (CLAUDE.md).

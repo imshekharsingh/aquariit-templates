@@ -2706,3 +2706,10 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - The reviewer's fast opaque slide (0.35-0.42 s) always trips the draft jump check, so plan a waiver or a slower move.
   - Preflight-all must pass before render 1. The render gate refuses otherwise, at no cost.
 - Spend: about $40-45 all in.
+
+## 8 Dec 2026 - owner chat, bottom-edge rule corrected
+- The client said they never asked for picture at the bottom of every frame: their 7 Dec comment was about one reel (63-tel), where a patch looked like something was missing.
+- The owner chat had turned that reaction into a blanket rule ("fill the bottom 20 % in every beat"). That broke CLAUDE.md: client comments are reactions, not specs.
+- The rule now reads: no area that looks like missing content; judge the composition (premium-standard Layout, visual grade 4b, critic item 23).
+- Ear-seal-b spent its rebuild on that wrong rule (a lit floor and spare tips) and stayed a flat earbud lying still. The real gap, a static scene with no story in the picture, was never addressed.
+- Process change: before turning any client reaction into a rule or a fix list, the owner chat restates it in one line in chat and waits for the client's "yes, that".
