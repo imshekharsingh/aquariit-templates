@@ -2713,3 +2713,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - The rule now reads: no area that looks like missing content; judge the composition (premium-standard Layout, visual grade 4b, critic item 23).
 - Ear-seal-b spent its rebuild on that wrong rule (a lit floor and spare tips) and stayed a flat earbud lying still. The real gap, a static scene with no story in the picture, was never addressed.
 - Process change: before turning any client reaction into a rule or a fix list, the owner chat restates it in one line in chat and waits for the client's "yes, that".
+
+## 8 Dec 2026 - owner chat, Tue tech skipped
+- The client chose to skip the Tue 8 Dec tech post: ear-seal-b is a flat scene.
+- showreel-tech-ear-seal-b is now hidden; the old showreel-tech-ear-seal stays hidden.
+- Only web (63-tel) posts today.
+- From Wed 9 Dec, every reel starts with an action definition the owner chat confirms with the client: what moves on screen, beat by beat.
