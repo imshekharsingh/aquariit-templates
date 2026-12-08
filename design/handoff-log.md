@@ -2696,3 +2696,13 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - CRITIC: READY (v2) in review/tech/showreel-tech-ear-seal-b.md. v1 items 1, 2, 3 and 5 fixed on the frames (panel in, one-mask word swaps, pans, quiet/bass beat); item 4 hits still +7.0 dB on the lab estimate (non-blocking).
 - captions.json: showreel-tech-ear-seal-b hidden false; showreel-tech-ear-seal hidden true. Non-blocking nits are listed in the review file (tag overprint at 13.1 s, hits, still gap).
 - npm run check: passed up to html-validate (not installed in this container, exit 127).
+
+## 8 Dec 2026 - owner chat, Tue tech ear-seal-b shipped
+- The client asked to "fix tech for Tuesday" and gave two yeses for extra spend. Result: showreel-tech-ear-seal-b READY (v2) replaces the old showreel-tech-ear-seal for Tue 8 Dec 14:00.
+- The owner chat wrote the LOOK waiver (the lit floor for the bottom-edge rule) and the FLICKER waiver (the panel slide-in only), and dispatched both renders.
+- Lessons:
+  - Kokoro holds a colon for about 1.7 s: use commas in scripts.
+  - Pin voice.at for the sentence after a short hook.
+  - The reviewer's fast opaque slide (0.35-0.42 s) always trips the draft jump check, so plan a waiver or a slower move.
+  - Preflight-all must pass before render 1. The render gate refuses otherwise, at no cost.
+- Spend: about $40-45 all in.
