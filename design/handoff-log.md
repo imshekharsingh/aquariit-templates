@@ -2771,3 +2771,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - short sessions;
   - the known gate conflicts.
 - After the reset: (1) check that review-gate / criticStale accept the draft-review flow; (2) the FLICKER exemption for moves declared in the direction card.
+
+## 8 Dec 2026 - owner chat, week plan drafted
+- design/week-plan-2026-12-09.md: action plans for Wed 9 - Tue 15 Dec (web 7, tech 3, Turns Out 7). Fallback is SKIP by default. Waiting for the client's approval.
+- Builders check every topic for repeats and facts before the stills.
