@@ -2775,3 +2775,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 8 Dec 2026 - owner chat, week plan drafted
 - design/week-plan-2026-12-09.md: action plans for Wed 9 - Tue 15 Dec (web 7, tech 3, Turns Out 7). Fallback is SKIP by default. Waiting for the client's approval.
 - Builders check every topic for repeats and facts before the stills.
+
+## 8 Dec 2026 - owner chat, tech goes daily
+- The client confirmed that all three channels post daily. Tech is daily from Wed 9 Dec (CLAUDE.md, runbook-studio).
+- 4 tech rows added to the week plan (news Thu, what's inside Sat, contactless Sun, 1 TB vs 931 GB Mon, car key Tue). The lanes never repeat on consecutive days.
+- Budget warning given to the client: about 21 reels a week at about $15 is about $300. If the weekly limit runs short, the owner chat warns early and asks which channel to pause.

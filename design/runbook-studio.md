@@ -5,7 +5,7 @@ Moved from CLAUDE.md on 14 Nov 2026.
 ## Weekly rhythm and token budget (client, 8 Dec 2026; replaces anything below that says otherwise)
 Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the weekly limit ran out by Tuesday. Ear-seal-b alone took 6 drafts, 2 renders and 2 reviews, mostly because our own gates contradicted each other and the problems were found only after the render.
 1. **The week starts at the limit reset (about Wed 04:00 IST).**
-   - In ONE sitting, the owner chat writes the week's action plans: 3 channels x 7 days (tech Mon/Wed/Fri). Each plan is 3-5 lines of what moves on screen, beat by beat.
+   - In ONE sitting, the owner chat writes the week's action plans: 3 channels x 7 days (all daily from 9 Dec). Each plan is 3-5 lines of what moves on screen, beat by beat.
    - Each plan also names its fallback if the build fails: "post with override" or "skip".
    - The client approves them all at once. Nothing is built without an approved plan, and stories are not re-decided mid-week.
 2. **Rules are frozen during the week.**
@@ -113,7 +113,7 @@ Any running work that is not a channel reel (the 3D kit, an app or tooling fix) 
   and report instead of retrying a failing approach more than twice; a reply to the owner is short.
 
 ## Operating notes moved from CLAUDE.md (4 Dec 2026)
-- Accounts: @webin20sec (web), @techin20sec (tech; Mon/Wed/Fri until a tech reel reaches 1,000+), Turns Out @itturns.out (`c3`). Web and Turns Out post daily, tech Mon/Wed/Fri, all at 14:00 IST (slots in design/slots.json; client 8 Dec: Turns Out keeps posting). Each reel 15-18 s, the fix on screen in the first second, one fix (audit rules A1-A6 at the top of each design/rules-*.md).
+- Accounts: @webin20sec (web), @techin20sec (tech; daily from 9 Dec, client 8 Dec), Turns Out @itturns.out (`c3`). All three channels post daily at 14:00 IST (slots in design/slots.json; client 8 Dec: Turns Out keeps posting). Each reel 15-18 s, the fix on screen in the first second, one fix (audit rules A1-A6 at the top of each design/rules-*.md).
 - Every reel needs its entry in templates/showreels/captions.json ("channel", "postOn", "postAt", "concept"; npm run check fails without it). previews.json needsOwner is always false.
 - Scheduled tasks: Daily owner chat 04:43 IST, Daily studio run 04:47, Spare usage night Tue 22:44, Studio probe hourly 06:00-21:00 (design/probe.md), Turns Out task 05:11 (paused with the channel).
 - Models: Fable only for daily reel builds and their reviewers, lean; side jobs, owner chat, tooling and status checks on sonnet or haiku; a session that starts a child passes the model. One session = one task, one branch; one heavy session at a time. No subagents, no polling (send_later for a wake-up). Say a task's size first; M or bigger waits for a go unless approved.
