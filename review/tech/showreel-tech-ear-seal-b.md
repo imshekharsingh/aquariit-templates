@@ -96,3 +96,25 @@ ENHANCE: put the seal moment on the first frame of the loop's replay hook: a 0.4
 ## Builder, draft 6 prep (8 Dec, client yes for ONE last draft): (a) the panel slide kept as in draft 5; (b) the tip shrinks after the SEAL->LEAK swap (A.loop +0.42 to +0.82 s, done by 17.27 s; last frame = frame 0), the 13.7 s swap unchanged; (c) voice pinned: S1 0.9 s, S2 2.3 s (voice.at), then chained 0.7 s. FLICKER is waived for the panel slide-in only (owner chat); the swap readings are reported for the owner chat's frame check.
 PREFLIGHT-ALL: PASS 81e512b0 (showreel-tech-ear-seal-b, 22 s)
 ## Builder, draft 6 (run 47963444004, 8 Dec, the last draft): DRAFT: PASS 81e512b0. PACE PASS 37 words / 13.8 s = 2.68 w/s, pauses 1.08 / 0.98 / 1.06 / 0.98 s; LOUD -14.0 / -2.9 dBTP; WARN N14 +7.0 dB, N5 0.12, LICENCE; FLICKER WARN (waived). FLICKER readings for the owner chat's frame check (oqa.txt; this run's timings, voice 0.6 s earlier from sentence 2): A-B-A 12.23 s (7.5); jumps 8.47-8.53 s (130.5, the panel slide in, the waived move), 12.23 s (6.9, the panel shrink start), 13.13-13.17 s (50.9, the LEAK->SEAL swap with the tip grow: OVER draft 5's 5.0), 16.63-16.70 s (23.2, the SEAL->LEAK loop swap; draft 5 26.0).
+
+## Reviewer, render 2 (v2), 8 Dec 2026 (independent session; LOOK and the panel-slide FLICKER waived by the owner chat, not re-judged)
+Judged on the real MP4 (reel-fetch, 17.3 s, 60 fps): 4 fps sheets at 270 px for the whole reel, 15 fps strips at the panel in (8.0-9.0 s) and both word swaps (12.9-13.7 s, 16.4-17.3 s), per-channel levels. Not re-done: the Apple page read (v1 checked the wording; the panel text is unchanged: "Adjust or try a different ear tip", "Good Seal", Settings > Bluetooth > AirPods Pro, Pro 3 Acoustic Seal Test).
+CRITIC: READY (v2)
+
+v1 items:
+1. Panel in: FIXED. 8.0 s hook gone, LEAK dimming; 8.2 s both gone; panel slides in from the right opaque (about 8.4-8.7 s), contents rise once it has landed. No frame where panel and hook/LEAK overlap.
+2. Word swaps: FIXED. 13.1-13.3 s and 16.6-16.8 s one mask, old word drops, new word rises, never an empty word area, no cross-fade.
+3. Pans: FIXED. Panel slide in is right-heavy (R about 7.6 dB over L at 8.4 s); the shrink (12.4 s), loop swish (16.3 s) and the 13.9 s hit measure L = R.
+4. Hits: not met on the number (see non-blocking 1); down about 1 dB by the builder's cut, nothing dropped.
+5. 3-9 s: FIXED enough. Tag at 3.0 s, caption words lit, streaks thin and the ring pulses off the gauge on "quiet" (about 7.2 s) and "bass" (about 7.6 s); no longer one state.
+
+Rest: bottom edge PASS at every beat (floor grid, pool, front tips; text out of the bottom 18 %). Voice 37 words / 17.3 s = 2.14 w/s, speed 1.0, no pause over 1.6 s per Output QA (0.98-1.08 s); the sentence order matches captions. Colour LEAK amber, TEST neutral (amber row/dot under the panel is the real leak, acceptable), SEAL blue. LEAK/SEAL 312 px, one accent per beat, captions 1 line, readable at 270 px. Loudness -14.0 LUFS, true peak -2.8 dBTP. Loop: last frame = frame 0. Safety: Apple/AirPods as text, drawn earbud, paraphrase only, no health claim.
+Empty top 12.2-12.8 s (owner chat's question): matters little. The top is empty for about 0.25-0.5 s while the panel shrinks to its Play button and the hook/LEAK return; the hero, tag, caption and floor stay lit and the panel is moving the whole time. Not a dead zone by the 1 s rule. Non-blocking.
+
+NON-BLOCKING nits (not for this post; for the next tech reel):
+1. LAB hits over bed +7.0 dB (v1 +6.9; limit 6.5, N14 WARN; sound timing +47 ms, one over +45; N5 0.06 high ticks/s). The estimator is rough; nothing sounded harsh and loudness is on target. Lower the seal hit and panel snap by a further 1-2 dB next time.
+2. 13.1-13.2 s: the tag "TIP M · LEAK" and "TIP L · GOOD SEAL" print over each other for about 2 frames at 15 fps (about 0.1 s) in a 36 px tag, at the LEAK to SEAL swap. Give the tag a one-frame hand-off.
+3. Panel contents fade in on the opaque card (8.6-8.8 s): fine, one frame of faint "Ear Tip Fit Test" before it lands.
+4. LAB still gap 3.4 s (report only).
+5. LOOK waived; FLICKER waived for the slide-in only. The 13.1 s swap read 50.9 in the Output QA flicker lines: on the frames it is a smooth mask move, not a flicker a viewer would see.
+STOP / REWATCH, GOLD side-by-side and PREMIUM score: not scored (spend cap).
