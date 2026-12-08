@@ -2725,3 +2725,23 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - The owner chat had proposed a 20:00 IST web test based on 2 reels, and missed design/slots.json: the 1 Dec slot test found 14:00 beat 19:00 (about 2,100 vs 1,150).
 - Web stays at 14:00 until the client decides again with that fact in hand.
 - From 9 Dec, each reel starts with an action definition (what moves on screen, beat by beat) that the client confirms first.
+
+## 8 Dec 2026 - owner chat, Wed 9 Dec action plans (client-approved direction)
+- Each reel starts from the action plan below (what moves on screen, beat by beat). Builders turn it into the direction card. Do not swap the story.
+- **Web, "Why won't the login code fill itself?" (one-time-code), ~16 s:**
+  - 0-2 s: six empty code boxes; an SMS with 482 913 slides down.
+  - 2-6 s: typing by hand; a wrong digit shakes red.
+  - 6-10 s: rewind; `autocomplete="one-time-code"` clicks onto the input.
+  - 10-14 s: the same SMS; the code is suggested above the keyboard; one tap ripples it into all six boxes; the button goes green.
+  - 14-16 s: loop.
+- **Tech, lane 1, "Why do phones have three cameras?", ~17 s:**
+  - Built to the Mac mini outcome: a real-looking phone back fills the frame; each lens lights in turn as one street scene zooms through 0.5x / 1x / 5x.
+  - The phone turns to show the lens stack inside: a folded periscope prism for the 5x.
+  - Ends on a three-card compare: ultra-wide / main / tele, field of view and focal length.
+  - Check facts on the maker's spec page; any brand.
+- **Turns Out, "Why do you turn on the wrong burner?", ~16 s:**
+  - Four burners in a square, four knobs in a row.
+  - The wrong burner lights; mapping lines cross like spaghetti.
+  - The knobs slide into a square matching the burners; the lines untangle.
+  - The right burner lights under the pan.
+  - The natural-mapping principle is drawn in our own art.

@@ -234,3 +234,13 @@ The first 3D sample had the right look (neutral dark world, glossy colour, separ
 - **D11. Each connection is a beat.** The first cable is its own beat (it unrolls, the plug clicks in, one short pulse); the rest follow as a fast cascade. A tangle grows beat by beat; then the fix arrives (the hub), the cables collapse into one, the camera pulls back to the clean picture.
 - **D12. Believable, not photoreal.** Cables sag with gravity, have real plugs at both ends, are matte with a soft sheen and cast contact shadows; a cable glows only for the short pulse when it connects. Only screens and lights emit light; number figures are glossy, not glowing. Bloom well below v5: Output QA GLOW fails when the bloom haze below the captions is over 3.5 % of the frame (median) or 8 % in any second (the v5 sample: about 4 %).
 - Do not downgrade: keep v5's colour and materials, clean names, nothing cut at the edges, the hook frame and the loop home.
+
+## Story lanes (client, 8 Dec 2026)
+- Problem: the last six tech reels were all small "why your Apple device does X" explainers, and most stalled at about 115 reach. Only the Mac mini ports reel broke out (1,064 reach, 50 % hold): a real object physically changes on screen (cards fold into the machine, the machine turns round) and two things are compared.
+- The client's target outcome is "like the Mac mini port reel".
+- Rotate four lanes, never the same lane two posts in a row, and any brand:
+  1. **What's inside:** open the device and show the mechanism.
+  2. **Same look, different thing:** a cheap vs a dear version, or two things that look alike.
+  3. **Everyday tech nobody notices:** cars, kitchens, payments, homes, not only phones.
+  4. **This week's news, explained.**
+- No battery or charging topics for now: they feel repeated.
