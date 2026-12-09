@@ -2838,4 +2838,4 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - The builder's conflict resolution (git checkout --ours on the review file) dropped the owner chat's WAIVED: FLICKER line (#2621); draft 3 ran without it. Restored as the first WAIVED line; the same build re-ran: DRAFT: PASS 493e6dd8 (run 48233280119). PREFLIGHT-ALL --write PASS.
 - Lesson: never resolve a conflict on a review file with --ours or --theirs; merge the lines by hand (other sessions write WAIVED and grade lines there).
 - Next: the owner chat starts the reviewer on the draft and dispatches the one render. captions.json stays hidden until CRITIC: READY.
-
+- Close (same builder): render 1 (run 48232489589, dispatched by the owner chat) Output QA PASS; OWNERCHECK N7 FAIL 0.57 s (draft 3 read 0.37 s at 30 fps without blur; the final's 60 fps + blur 3 lengthens the measured moves). Owner chat chose an N7 waiver, no render 2, and writes the waiver and the reviewer verdict. Lesson: N7 can read about 0.2 s longer on the blurred final than on the draft; keep draft moves near 0.3 s.
