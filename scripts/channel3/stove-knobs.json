@@ -1,0 +1,76 @@
+{
+ "name": "showreel-c3-stove-knobs",
+ "seek": "scripts/channel3/stove-knobs.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 16.8,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.45,
+ "grain": 2,
+ "vignette": false,
+ "cover": 1.0,
+ "voice": {
+  "text": "Wait, the wrong burner is on? The knobs, in a row. The burners, in a square. So, every time, you guess. Turns out, place the knobs like the burners. Knobs that match the burners, no labels needed.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   0.7,
+   0.7,
+   0.7,
+   0.75,
+   1.2
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "action plan first (client, 8 Dec): every beat is a physical move on one top-down stove (hand turns, flame lights, lines draw, knobs slide, lines untangle, flame under the pan); look v2 palette on the push-door method",
+  "vs": "median"
+ },
+ "caption": "You turned the knob next to the pan, and the wrong burner lit. 🔥\n\nTurns out, it's the layout, not you. The burners sit in a square, but the knobs sit in a row, so you have to guess which knob drives which burner. Designers call the fix natural mapping: lay the controls out like the things they control, and nobody needs a label.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
+ "keywords": [
+  "stove knobs",
+  "wrong burner",
+  "natural mapping",
+  "don norman",
+  "design of everyday things",
+  "ux design examples"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#uxdesign",
+  "#productdesign",
+  "#designthinking",
+  "#naturalmapping"
+ ],
+ "sources": [
+  {
+   "title": "Natural Mappings (Nielsen Norman Group)",
+   "url": "https://www.nngroup.com/articles/natural-mappings/"
+  },
+  {
+   "title": "Don Norman, The Design of Everyday Things (revised 2013), chapter 3 on mapping: the stove example",
+   "url": "https://jnd.org/books/"
+  }
+ ],
+ "qa": {
+  "edges_ok": [],
+  "subject": [
+   60,
+   320,
+   480,
+   700
+  ],
+  "textclear_ok": [
+   [
+    0,
+    16.8,
+    "the hook and the end line ride with the counter (they slide with the camera); the ? sits on the cold pan; captions on their own pill"
+   ]
+  ]
+ },
+ "before": {
+  "mistake": "four burners in a square controlled by four knobs in a straight row, so the knob-to-burner pairing has to be guessed or read from labels",
+  "source": "https://www.nngroup.com/articles/natural-mappings/"
+ }
+}
