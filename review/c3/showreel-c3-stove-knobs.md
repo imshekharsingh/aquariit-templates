@@ -32,3 +32,4 @@ Draft 3 (run 48231578383): FAIL 9553b661 on PACE overall only: 38 words in 14.0 
 Critic: PENDING
 PREMIUM: animation 7/10 (t 1.6 knob highlight sliding, 8.4 knob slide, 12.4 boil), cleanliness 7/10 (t 0, 6.6, 12.4), premium 7/10 (t 1.6, 3.6, 12.4) (independent reviewer, owner chat 9 Dec, from the lighting-pass stills against push-door; the final MP4 must confirm the sliding highlights read)
 PREFLIGHT-ALL: PASS f84c9455 (showreel-c3-stove-knobs, 18 s)
+CRITIC: READY (v1) showreel-c3-stove-knobs final MP4 16.8 s (run 48237973510): hook by 0.5 s (flame, ring, "?"), F1-F3 and F5-F7 yes, items 0-7 and D1-D4 pass, aiLabel false right, no people or brands; -14.0 LUFS, -2.8 dBTP; knob highlights, light sweep, writhing lines and flame glow read on the MP4; PREMIUM 7/7/7 holds; loop = frame 0. Reviewer (independent, owner chat 9 Dec) and owner chat frame check agree.
