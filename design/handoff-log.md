@@ -2803,3 +2803,14 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Lessons: Kokoro timing is the same run to run, so pauses can be planned from draft 1's readings: aim each pause at 1.0-1.1 s, not 1.15. A digit readout that changes every frame, text on a floating card, and a set that wraps mid-frame all trip FLICKER; a local 30 fps port of the FLICKER check (tiles 12 px on 108x192) found them before the retry.
 - Left: the owner chat decides: waivers for PACE (1.22 s) and FLICKER (two A B A at 5.2 / 5.9), a 3rd draft (fixes are one line each: the last sentence at 13.15 s; a slower readout fade; the push start), or skip. No render dispatched.
 
+
+## 9 Dec 2026 - owner chat, first day of the weekly rhythm slipped
+- The client had to start the day. The owner chat then asked about spend that was already inside the approved per-reel budget, and all three reels hit draft 2 failures by tiny margins.
+- Fixes are in runbook-studio "Weekly rhythm" item 7:
+  - an automatic daily start;
+  - the budget is the approval;
+  - a draft cap of 3;
+  - builders wait for the visual grade before draft 1;
+  - a PACE pre-check of the script;
+  - waivers set at plan time.
+- The daily start as a scheduled task waits for the client's yes.
