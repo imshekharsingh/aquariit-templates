@@ -4861,13 +4861,13 @@
  "showreel-c3-stove-knobs": {
   "channel": "c3",
   "engine": "design",
-  "concept": "Turns Out · Why does the wrong burner light? (a stove from above: four burners in a square, four knobs in a row, a pan on the back-left burner; a hand turns the 2nd knob and the front-right burner lights, the pan stays cold with a red ?; red lines draw from each knob to its burner and cross like spaghetti; the knobs slide into a small square laid out like the burners and the lines untangle into straight cobalt links; the hand turns the matching knob, the flame lights under the pan, steam; end line: Knobs that match.)",
+  "concept": "Turns Out · Ever turned on the wrong burner? (a stove from above builds itself part by part: cooktop, grates, knobs, pan; a mitten hand turns the 2nd knob and the front-right burner lights while the pan sits cold with a red ?; a line runs through the knobs on \"row\", a square through the burners on \"square\"; red lines draw from each knob to its burner and tangle; the knobs slide into a square laid out like the burners and the lines straighten into cobalt links; a pulse runs down each link; the hand turns the knob that sits where the pan sits and the flame catches under the pan, steam; end line: So you never guess.)",
   "note": "9 Dec 2026, built from the client-approved action plan (8 Dec). Natural mapping (NN/g natural-mappings; Don Norman, The Design of Everyday Things). Our own drawing, no brand or logo; the hand is a generic drawn hand, no person.",
   "postOn": "2026-12-09",
   "hidden": true,
   "postAt": "14:00",
   "aiLabel": false,
-  "caption": "You turned the knob next to the pan, and the wrong burner lit. 🔥\n\nTurns out, it's the layout, not you. The burners sit in a square, but the knobs sit in a row, so you have to guess which knob drives which burner. Designers call the fix natural mapping: lay the controls out like the things they control, and nobody needs a label.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
+  "caption": "Ever turned on the wrong burner? 🔥\n\nTurns out, it's the layout, not you. The knobs sit in a row, but the burners make a square, so you have to guess which knob drives which burner. Designers call the fix natural mapping: put the knobs in a square too, so each knob sits where its burner is.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
   "keywords": [
    "stove knobs",
    "wrong burner",
@@ -4894,12 +4894,12 @@
    }
   ],
   "style": {
-   "lengthS": 16.8,
-   "wordsPerS": 2.3,
+   "lengthS": 15.1,
+   "wordsPerS": 2.5,
    "shotChanges": 0,
    "hookType": "question",
    "look": "light",
-   "hero": "a top-down stove whose row of knobs slides into a square matching the burners",
+   "hero": "a top-down stove that builds itself, whose row of knobs slides into a square matching the burners",
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
