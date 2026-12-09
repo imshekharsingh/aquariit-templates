@@ -18,27 +18,27 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
 .a{position:absolute}
 #bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 330px 380px at 415px 760px,#262b31 0%,#1e2227 44%,#16191c 72%,#121417 100%)}
 #lp{left:-270px;top:-180px;width:540px;height:960px;background:radial-gradient(ellipse 220px 160px at 270px 480px,rgba(205,225,255,.08),rgba(205,225,255,0) 100%)}
-#pool{left:10px;top:650px;width:500px;height:120px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(127,184,255,.16),rgba(127,184,255,0) 70%)}
+#pool{left:10px;top:790px;width:500px;height:120px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(127,184,255,.16),rgba(127,184,255,0) 70%)}
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#dfe6ee}
 #bok{left:0;top:0;width:540px;height:960px}
 #bok i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(200,222,255,.5),rgba(200,222,255,0) 70%)}
-#floor{left:-60px;top:600px;width:660px;height:190px;opacity:.8;background-image:linear-gradient(90deg,rgba(205,225,255,.07) 1px,transparent 1px),linear-gradient(rgba(205,225,255,.05) 1px,transparent 1px);background-size:60px 60px,60px 30px;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);transform-origin:50% 0;transform:perspective(500px) rotateX(58deg)}
+#floor{display:none;left:-60px;top:760px;width:660px;height:190px;opacity:.8;background-image:linear-gradient(90deg,rgba(205,225,255,.07) 1px,transparent 1px),linear-gradient(rgba(205,225,255,.05) 1px,transparent 1px);background-size:60px 60px,60px 30px;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 30%,#000,transparent 100%);transform-origin:50% 0;transform:perspective(500px) rotateX(58deg)}
 /* the viewfinder: one street scene, zoomed at the real ratios of the three lenses (13 / 24 / 120 mm = 1 : 1.85 : 9.23) */
-#vf{left:40px;top:292px;width:400px;height:142px;border-radius:18px;overflow:hidden;background:#0b0d10;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 22px 40px -20px rgba(0,0,0,.85)}
-#st{left:0;top:0;width:400px;height:142px}
-#vfx{left:0;top:0;width:400px;height:142px;border-radius:18px;background:#fff;opacity:0}
+#vf{left:12px;top:286px;width:516px;height:436px;border-radius:24px;overflow:hidden;background:#0b0d10;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 22px 40px -20px rgba(0,0,0,.85)}
+#st{left:0;top:0;width:516px;height:436px}
+#vfx{left:0;top:0;width:516px;height:436px;border-radius:24px;background:#fff;opacity:0}
 .br{position:absolute;width:20px;height:20px;border:2px solid rgba(255,255,255,.75)}
-#zp{left:142px;top:102px;width:116px;height:34px;border-radius:17px;background:rgba(10,12,14,.62)}
+#zp{left:200px;top:18px;width:116px;height:34px;border-radius:17px;background:rgba(10,12,14,.62)}
 .zb{position:absolute;top:11px;width:12px;height:12px;border-radius:6px;background:rgba(233,238,243,.55)}
 #zdot{left:0;top:3px;width:28px;height:28px;border-radius:14px;background:rgba(127,184,255,.95)}
 #rd{left:10px;top:8px;height:26px;padding:0 9px;border-radius:13px;background:rgba(10,12,14,.78);font:500 18px/26px var(--m);letter-spacing:.04em;color:#e9eef3;white-space:nowrap}
 /* the hero: the phone's back as a 3D slab (glass on a titanium frame), the camera bump on its glass; the glass hinges open to show the modules */
-#m3{left:0;top:0;width:540px;height:960px;perspective:1000px;perspective-origin:255px 520px}
-#psc{left:255px;top:546px;width:0;height:0;transform-style:preserve-3d}
+#m3{left:0;top:0;width:540px;height:960px;perspective:1000px;perspective-origin:255px 640px}
+#psc{left:255px;top:776px;width:0;height:0;transform-style:preserve-3d}
 #slab{left:-186px;top:-112px;width:372px;height:214px;transform-style:preserve-3d}
-#frame{left:-7px;top:-7px;width:386px;height:228px;border-radius:58px 58px 20px 20px;background:linear-gradient(135deg,#9aa1a9,#5b6168 30%,#7d848c 55%,#4a4f55);transform:translateZ(-2px)}
-#inner{left:0;top:0;width:372px;height:214px;border-radius:52px 52px 16px 16px;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(127,184,255,.06) 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,rgba(127,184,255,.05) 0 1px,transparent 1px 26px),linear-gradient(#141a20,#0c1014);transform:translateZ(-1px)}
+#frame{left:-7px;top:-7px;width:386px;height:228px;border-radius:58px 58px 20px 20px;background:linear-gradient(135deg,#9aa1a9,#5b6168 30%,#7d848c 55%,#4a4f55);transform:translateZ(-8px)}
+#inner{left:0;top:0;width:372px;height:214px;border-radius:52px 52px 16px 16px;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(127,184,255,.06) 0 1px,transparent 1px 22px),repeating-linear-gradient(0deg,rgba(127,184,255,.05) 0 1px,transparent 1px 26px),linear-gradient(#141a20,#0c1014);transform:translateZ(-4px)}
 .md{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a4048,#15181c 70%);box-shadow:0 0 0 3px #2a2f35,0 0 0 4px rgba(255,255,255,.18)}
 .md i{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:4px;background:linear-gradient(135deg,#3b4f6b,#1d2633);box-shadow:inset 0 0 0 1px rgba(127,184,255,.45)}
 #prism{left:0;top:0;width:360px;height:300px}
@@ -53,32 +53,32 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
 .bd b{display:block;font-weight:600}
 #fl{left:134px;top:22px;width:24px;height:24px;border-radius:50%;background:radial-gradient(#f6f1e0,#c9c2ad 60%,#5d5a52)}
 #li{left:135px;top:154px;width:22px;height:22px;border-radius:50%;background:radial-gradient(#15181c 40%,#4b5159 60%,#2a2e33)}
-#fade{left:0;top:640px;width:540px;height:140px;background:linear-gradient(rgba(18,20,23,0),#121417 60%)}
+#fade{display:none;left:0;top:640px;width:540px;height:140px;background:linear-gradient(rgba(18,20,23,0),#121417 60%)}
 #rays{left:0;top:0;width:540px;height:960px;overflow:visible}
 /* the three compare cards */
-#cards{left:30px;top:292px;width:438px;height:380px}
-.cd{position:absolute;top:0;width:140px;height:380px;border-radius:18px;overflow:hidden;background:linear-gradient(#22272d,#181b1f);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.06),0 22px 36px -20px rgba(0,0,0,.85)}
+#cards{left:30px;top:286px;width:438px;height:500px;will-change:transform}
+.cd{position:absolute;top:0;width:140px;height:500px;border-radius:18px;overflow:hidden;background:linear-gradient(#22272d,#181b1f);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.06),0 22px 36px -20px rgba(0,0,0,.85)}
 .cd .on{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:18px;box-shadow:inset 0 0 0 2px rgba(127,184,255,.95),inset 0 0 34px rgba(127,184,255,.25);opacity:0}
-.cd .nn{position:absolute;left:0;top:16px;width:100%;text-align:center;font:500 18px/20px var(--m);letter-spacing:.04em;color:#9aa3ad}
-.cd .zz{position:absolute;left:0;top:40px;width:100%;text-align:center;font:800 50px/56px var(--f);letter-spacing:-.04em;color:#eef1f4}
-.cd svg{position:absolute;left:-3px;top:96px;width:146px;height:150px}
-.cd .fv{position:absolute;left:0;top:250px;width:100%;text-align:center;font:700 30px/34px var(--f);letter-spacing:-.03em;color:var(--acc)}
-.cd .mm{position:absolute;left:0;top:290px;width:100%;text-align:center;font:800 40px/46px var(--f);letter-spacing:-.04em;color:#eef1f4}
+.cd .nn{position:absolute;left:0;top:20px;width:100%;text-align:center;font:500 18px/20px var(--m);letter-spacing:.04em;color:#9aa3ad}
+.cd .zz{position:absolute;left:0;top:46px;width:100%;text-align:center;font:800 60px/64px var(--f);letter-spacing:-.04em;color:#eef1f4}
+.cd svg{position:absolute;left:-3px;top:120px;width:146px;height:200px}
+.cd .fv{position:absolute;left:0;top:330px;width:100%;text-align:center;font:700 34px/38px var(--f);letter-spacing:-.03em;color:var(--acc)}
+.cd .mm{position:absolute;left:0;top:376px;width:100%;text-align:center;font:800 48px/52px var(--f);letter-spacing:-.04em;color:#eef1f4}
 .cd .mm small{font:500 18px/20px var(--m);letter-spacing:0;margin-left:3px;color:#9aa3ad}
-.cd .mp{position:absolute;left:0;top:342px;width:100%;text-align:center;font:500 18px/20px var(--m);color:#7d868f}
+.cd .mp{position:absolute;left:0;top:440px;width:100%;text-align:center;font:500 18px/20px var(--m);color:#7d868f}
 /* title slot */
-#nm{left:26px;top:128px;width:500px;height:156px}
-#nh{left:0;top:0;width:500px;height:108px;overflow:hidden}
-#np{left:0;top:110px;width:500px;height:40px;overflow:hidden}
+#nm{left:26px;top:126px;width:500px;height:108px}
+#nh{left:0;top:0;width:500px;height:104px;overflow:hidden}
+#np{display:none;left:0;top:110px;width:500px;height:40px;overflow:hidden}
 .nm{position:absolute;left:6px;top:0;width:504px;white-space:nowrap}
 #nh .nm{font:800 96px/104px var(--f);letter-spacing:-.05em;color:#eef1f4}
 #nh .nm b{font-weight:800;color:var(--acc)}
 #np .nm{top:2px;font:600 28px/36px var(--f);letter-spacing:-.02em;color:#a7afb8}
 #np .nm b{font-weight:700;color:#eef1f4}
 #np .nm i{font-style:normal;color:var(--acc)}
-#cap{left:30px;top:690px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
+#cap{left:30px;top:238px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
 #cap span{display:inline-block;margin-right:.24em}
-#band{left:0;top:682px;width:540px;height:52px;background:transparent}
+#band{left:0;top:232px;width:540px;height:48px;background:transparent}
 </style>
 </head>
 <body>
@@ -91,27 +91,31 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
 <div id="dust" class="a" aria-hidden="true"></div>
 </div>
 <div id="Lh" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
-<div id="win" class="a" style="left:30px;top:-200px;width:438px;height:1360px;overflow:hidden"><div id="wi" class="a" style="left:-30px;top:200px;width:540px;height:960px">
+<div id="win" class="a" style="left:12px;top:-200px;width:516px;height:1360px;overflow:hidden"><div id="wi" class="a" style="left:-12px;top:200px;width:540px;height:960px">
 <div id="set" class="a" style="left:0;top:0;width:540px;height:960px">
 <div id="vf" class="a">
-  <svg id="st" class="a" viewBox="0 0 380 168" preserveAspectRatio="xMidYMid slice" style="width:400px;height:142px">
+  <svg id="st" class="a" viewBox="0 -130 380 330" preserveAspectRatio="xMidYMid slice" style="width:516px;height:436px">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a73"/><stop offset=".55" stop-color="#6f86a8"/><stop offset="1" stop-color="#c9b9a6"/></linearGradient>
       <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4250"/><stop offset="1" stop-color="#232831"/></linearGradient>
       <filter id="zb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur id="zbs" stdDeviation="0"/></filter>
     </defs>
     <g id="world" filter="url(#zb)">
-      <rect x="-20" y="-20" width="420" height="208" fill="url(#sky)"/>
+      <rect x="-20" y="-150" width="420" height="340" fill="url(#sky)"/>
+      
+      <g fill="#24324a" opacity=".9"><rect x="-10" y="-20" width="44" height="120"/><rect x="40" y="-56" width="30" height="156"/><rect x="300" y="-44" width="36" height="144"/><rect x="340" y="-8" width="50" height="108"/><rect x="118" y="2" width="34" height="100"/></g>
+      <g fill="#f3d79a" opacity=".55"><rect x="48" y="-44" width="3" height="4"/><rect x="58" y="-30" width="3" height="4"/><rect x="48" y="-12" width="3" height="4"/><rect x="310" y="-30" width="3" height="4"/><rect x="322" y="-14" width="3" height="4"/><rect x="2" y="-6" width="3" height="4"/><rect x="16" y="10" width="3" height="4"/><rect x="352" y="6" width="3" height="4"/><rect x="128" y="14" width="3" height="4"/></g>
       <g id="clouds" fill="rgba(255,255,255,.22)"><ellipse cx="60" cy="30" rx="34" ry="7"/><ellipse cx="320" cy="22" rx="40" ry="6"/><ellipse cx="190" cy="40" rx="24" ry="5"/></g>
       <path d="M-20 120 L-20 92 L10 92 L10 80 L34 80 L34 96 L58 96 L58 70 L90 70 L90 100 L120 100 L120 86 L150 86 L150 110 L170 110 L170 120 Z" fill="#2a3240" opacity=".85"/>
       <path d="M300 120 L300 96 L318 96 L318 84 L342 84 L342 100 L366 100 L366 78 L400 78 L400 120 Z" fill="#2a3240" opacity=".85"/>
+      <rect x="-20" y="84" width="420" height="70" fill="#2b3240"/>
       <g fill="url(#bld)">
         <rect x="18" y="88" width="58" height="62"/><rect x="82" y="100" width="44" height="50"/><rect x="132" y="94" width="48" height="56"/>
         <rect x="272" y="98" width="46" height="52"/><rect x="322" y="86" width="64" height="64"/>
         <rect x="180" y="100" width="36" height="50"/><rect x="284" y="104" width="34" height="46"/>
       </g>
-      <g fill="#f3d79a" opacity=".8"><rect x="186" y="108" width="4" height="5"/><rect x="198" y="120" width="4" height="5"/><rect x="206" y="108" width="4" height="5"/><rect x="290" y="112" width="4" height="5"/><rect x="304" y="124" width="4" height="5"/></g>
-      <g fill="#f3d79a" opacity=".85">
+      <g fill="#f3d79a" opacity=".55"><rect x="186" y="108" width="4" height="5"/><rect x="198" y="120" width="4" height="5"/><rect x="206" y="108" width="4" height="5"/><rect x="290" y="112" width="4" height="5"/><rect x="304" y="124" width="4" height="5"/></g>
+      <g fill="#f3d79a" opacity=".55">
         <rect x="26" y="96" width="5" height="6"/><rect x="40" y="96" width="5" height="6"/><rect x="54" y="108" width="5" height="6"/><rect x="26" y="120" width="5" height="6"/><rect x="62" y="96" width="5" height="6"/>
         <rect x="90" y="108" width="5" height="6"/><rect x="110" y="120" width="5" height="6"/><rect x="140" y="102" width="5" height="6"/><rect x="160" y="116" width="5" height="6"/>
         <rect x="280" y="106" width="5" height="6"/><rect x="300" y="118" width="5" height="6"/><rect x="332" y="94" width="5" height="6"/><rect x="352" y="106" width="5" height="6"/><rect x="368" y="120" width="5" height="6"/>
@@ -127,17 +131,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
       <line id="mh" x1="250" y1="76" x2="255.6" y2="76" stroke="#1d222a" stroke-width=".6" stroke-linecap="round"/>
       <circle cx="250" cy="76" r=".8" fill="#1d222a"/>
       <circle id="bird" cx="0" cy="0" r="0"/>
-      <rect x="-20" y="150" width="420" height="40" fill="#1a1e24"/>
+      <rect x="-20" y="150" width="420" height="70" fill="#1a1e24"/><g fill="#e9eef3" opacity=".35"><rect x="-10" y="176" width="40" height="3"/><rect x="60" y="176" width="40" height="3"/><rect x="130" y="176" width="40" height="3"/><rect x="200" y="176" width="40" height="3"/><rect x="270" y="176" width="40" height="3"/><rect x="340" y="176" width="40" height="3"/></g>
       <rect x="-20" y="149" width="420" height="2" fill="#4b5563"/>
-      <g id="tram"><rect x="0" y="130" width="70" height="20" rx="4" fill="#c8553d"/><rect x="5" y="134" width="60" height="7" rx="1.5" fill="#f3d79a" opacity=".9"/><rect x="0" y="146" width="70" height="3" fill="#7a3426"/></g>
-      <g fill="#e9eef3" opacity=".7"><rect x="198" y="128" width="2" height="22"/><circle cx="199" cy="127" r="3"/><rect x="100" y="128" width="2" height="22"/><circle cx="101" cy="127" r="3"/></g>
+      <g id="tram"></g>
+      
     </g>
   </svg>
   <div id="vfx" class="a"></div>
-  <div class="a" style="left:0;top:0;width:400px;height:142px;border-radius:18px;box-shadow:inset 0 0 26px 12px rgba(9,11,14,.72)"></div>
-  <i class="br" style="left:12px;top:36px;border-right:0;border-bottom:0"></i><i class="br" style="right:12px;top:36px;border-left:0;border-bottom:0"></i>
-  <i class="br" style="left:12px;bottom:12px;border-right:0;border-top:0"></i><i class="br" style="right:12px;bottom:12px;border-left:0;border-top:0"></i>
-  <div id="rd" class="a">.5× · 13 mm</div>
+  <div class="a" style="left:0;top:0;width:516px;height:436px;border-radius:24px;box-shadow:inset 0 0 40px 16px rgba(9,11,14,.7)"></div>
+  <i class="br" style="left:22px;top:22px;border-right:0;border-bottom:0"></i><i class="br" style="right:22px;top:22px;border-left:0;border-bottom:0"></i>
+  <i class="br" style="left:22px;bottom:22px;border-right:0;border-top:0"></i><i class="br" style="right:22px;bottom:22px;border-left:0;border-top:0"></i>
+  
   <div id="zp" class="a"><div id="zdot" class="a"></div><div class="zb" style="left:11px"></div><div class="zb" style="left:52px"></div><div class="zb" style="left:93px"></div></div>
 </div>
 <div id="m3" class="a"><div id="psc" class="a"><div id="slab" class="a" data-subject>
@@ -150,8 +154,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
       <path d="M196 92 L292 92 L306 120 L292 148 L196 148 Z" fill="rgba(160,200,255,.16)" stroke="rgba(190,220,255,.7)" stroke-width="1.5"/>
       <rect x="312" y="90" width="12" height="60" rx="2" fill="#1d2633" stroke="rgba(127,184,255,.6)" stroke-width="1.2"/>
       <rect id="sens" x="312" y="90" width="12" height="60" rx="2" fill="#7fb8ff" opacity="0"/>
-      <path id="beam" d="M166 120 L200 120 L218 98 L238 142 L258 98 L278 142 L296 120 L312 120" fill="none" stroke="#bfe0ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(127,184,255,1))"/>
-      <circle id="bhead" r="5" fill="#fff" style="filter:drop-shadow(0 0 6px rgba(127,184,255,1))"/>
+      <path id="beam" d="M166 120 L200 120 L218 98 L238 142 L258 98 L278 142 L296 120 L312 120" fill="none" stroke="#d6ebff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(127,184,255,1))"/>
+      <circle id="bf0" cx="218" cy="98" r="4" fill="#fff" opacity="0" style="filter:drop-shadow(0 0 6px rgba(127,184,255,1))"/><circle id="bf1" cx="238" cy="142" r="4" fill="#fff" opacity="0" style="filter:drop-shadow(0 0 6px rgba(127,184,255,1))"/><circle id="bf2" cx="258" cy="98" r="4" fill="#fff" opacity="0" style="filter:drop-shadow(0 0 6px rgba(127,184,255,1))"/><circle id="bf3" cx="278" cy="142" r="4" fill="#fff" opacity="0" style="filter:drop-shadow(0 0 6px rgba(127,184,255,1))"/>
+      <circle id="bhead" r="7" fill="#fff" style="filter:drop-shadow(0 0 6px rgba(127,184,255,1))"/>
       <text x="200" y="176" fill="#9fc6ff" style="font:500 15px 'DM Mono',monospace;letter-spacing:.05em">TETRAPRISM</text>
       <text x="200" y="198" fill="#8b95a0" style="font:500 15px 'DM Mono',monospace">5× · 120 mm</text>
       <circle id="mkT" cx="166" cy="120" r="1" fill="none"/>
@@ -172,9 +177,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
 </div></div></div>
 </div>
 <div id="cards" class="a">
-  <div class="cd" id="k0" style="left:0"><div class="on"></div><div class="nn">ULTRA WIDE</div><div class="zz">.5×</div><svg viewBox="0 0 146 150"><path class="w" fill="rgba(127,184,255,.22)" stroke="rgba(160,205,255,.9)" stroke-width="1.5"/><circle cx="73" cy="140" r="5" fill="#eef1f4"/></svg><div class="fv">120°</div><div class="mm">13<small>mm</small></div><div class="mp">48MP</div></div>
-  <div class="cd" id="k1" style="left:149px"><div class="on"></div><div class="nn">MAIN</div><div class="zz">1×</div><svg viewBox="0 0 146 150"><path class="w" fill="rgba(127,184,255,.22)" stroke="rgba(160,205,255,.9)" stroke-width="1.5"/><circle cx="73" cy="140" r="5" fill="#eef1f4"/></svg><div class="fv">&nbsp;</div><div class="mm">24<small>mm</small></div><div class="mp">48MP</div></div>
-  <div class="cd" id="k2" style="left:298px"><div class="on"></div><div class="nn">TELEPHOTO</div><div class="zz">5×</div><svg viewBox="0 0 146 150"><path class="w" fill="rgba(127,184,255,.22)" stroke="rgba(160,205,255,.9)" stroke-width="1.5"/><circle cx="73" cy="140" r="5" fill="#eef1f4"/></svg><div class="fv">20°</div><div class="mm">120<small>mm</small></div><div class="mp">12MP</div></div>
+  <div class="cd" id="k0" style="left:0"><div class="on"></div><div class="nn">ULTRA WIDE</div><div class="zz">.5×</div><svg viewBox="0 0 146 200"><path class="w" fill="rgba(127,184,255,.22)" stroke="rgba(160,205,255,.9)" stroke-width="1.5"/><circle cx="73" cy="190" r="5" fill="#eef1f4"/></svg><div class="fv">120°</div><div class="mm">13<small>mm</small></div><div class="mp">48MP</div></div>
+  <div class="cd" id="k1" style="left:149px"><div class="on"></div><div class="nn">MAIN</div><div class="zz">1×</div><svg viewBox="0 0 146 200"><path class="w" fill="rgba(127,184,255,.22)" stroke="rgba(160,205,255,.9)" stroke-width="1.5"/><circle cx="73" cy="190" r="5" fill="#eef1f4"/></svg><div class="fv">&nbsp;</div><div class="mm">24<small>mm</small></div><div class="mp">48MP</div></div>
+  <div class="cd" id="k2" style="left:298px"><div class="on"></div><div class="nn">TELEPHOTO</div><div class="zz">5×</div><svg viewBox="0 0 146 200"><path class="w" fill="rgba(127,184,255,.22)" stroke="rgba(160,205,255,.9)" stroke-width="1.5"/><circle cx="73" cy="190" r="5" fill="#eef1f4"/></svg><div class="fv">20°</div><div class="mm">120<small>mm</small></div><div class="mp">12MP</div></div>
 </div>
 </div></div>
 <div id="fade" class="a"></div>
@@ -726,10 +731,10 @@ var KM = (function(){
   [['--ink', '#121417'], ['--dim', '#a7afb8'], ['--acc', '#7fb8ff']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice, 35 words (about 2.05 words a second of reel); facts: Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031), read 9 Dec 2026
   var TEXT = "Why do phones have three cameras? Each lens can't zoom. So the phone swaps lenses, ultra wide, main, then telephoto. A long lens won't fit, so a prism folds the light. Three lenses, working together as one zoom.", DUR = 17.1;
-  var AT = [0.45, null, 4.3, 9.25, 13.25];   // sentence starts (the config's voice.at)
+  var AT = [0.45, null, 4.3, 9.25, 13.15];   // sentence starts (the config's voice.at)
   var ACC = '#7fb8ff', IO = E.inOut3, TAU = Math.PI * 2, EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;
   var V, PH, A = {}, LAST = {}, SH = 540;
-  var ZF = [1, 24 / 13, 120 / 13], LZ = ZF.map(Math.log), C0 = [250, 76];   // the three lenses' real ratios (13 / 24 / 120 mm), the 5x target (the clock)
+  var BF = [.248, .44, .632, .824], ZF = [1, 24 / 13, 120 / 13], LZ = ZF.map(Math.log), C0 = [250, 76];   // the three lenses' real ratios (13 / 24 / 120 mm), the 5x target (the clock)
   var TAG = ['.5×', '1×', '5×'], MMS = ['13 mm', '24 mm', '120 mm'], FOV = [120, 84, 20];   // 84 deg: the main card's wedge is drawn to scale from 24 mm, no number shown (Apple does not list it)
   var NAMES = [
     ['Why 3?', 'one phone, <b>three</b> lenses'],
@@ -758,12 +763,12 @@ var KM = (function(){
     A.ch1 = (S[2] || 4.3) - .3;                                            // "Swap."
     A.uw = Math.max(A.ch1 + .4, at('ultra', 1, 5.6) - .05); A.main = Math.max(A.uw + .7, at('main', 1, 6.4) - .05); A.tele = Math.max(A.main + .7, at('telephoto', 1, 7.1) - .05);
     A.ch2 = (S[3] || 9.2) - .35;                                           // the phone turns and its back glass hinges open
-    A.prism = Math.max(A.ch2 + 1.2, at('prism', 1, 10.8)); A.light = Math.max(A.prism + .4, at('light', 1, 11.5) - .05);
+    A.rays = Math.max(A.ch2 + 1.5, at('fit', 1, 10.3) - .1); A.bm = Math.max(A.rays + .6, at('prism', 1, 10.9) - .05); A.prism = A.rays; A.light = A.bm;   // the push-in lands, the rays come down, the beam folds four times one after another (1.2 s)
     A.ch3 = (S[4] || 13.75) - .4;                                          // sideways push to the three compare cards
     A.w0 = A.ch3 + .7; A.one = Math.max(A.w0 + .9, at('one', 1, A.ch3 + 1.6) - .05); A.loop = DUR - .85;
-    KF = [[A.pv1, 1.35, 2], [A.uw, .95, 0], [A.main, .6, 1], [A.tele, 1.0, 2], [A.ch3 + .9, .3, 0]];
+    KF = [[A.pv1, 1.35, 2], [A.cant + .2, 1.3, 1], [A.uw, .7, 0], [A.main, .6, 1], [A.tele, 1.0, 2], [A.ch3 + .9, .3, 0]];
     window.COVER = 0.4; window.ANCH = A;
-    window.HOLDS = [[A.pv2 + .3, A.ch1], [A.tele + 1.1, A.ch2], [A.ch2 + 1.1, A.prism], [A.one + .9, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
+    window.HOLDS = [[A.pv2 + .3, A.ch1], [A.tele + 1.1, A.ch2], [A.ch2 + 1.7, A.rays], [A.one + .9, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
     // ---- sound: hero cues in 3 layers (transient + body + tail), pitch and level varied, swooshes panned with the set, micro ticks on small changes ----
     var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
     function hero(t, o){ o = o || {}; var x = o.x || 270;
@@ -779,23 +784,23 @@ var KM = (function(){
     zoomIn(A.pv1, 1.35); hero(A.pv1x, { tk: 'click', tg: .14, bg: .12, x: 180 }); hero(A.pv2, { tk: 'snap', tg: .17, tp: 6, bg: .13, bp: 2, x: 230 });
     [0, 1, 2].forEach(function(i){ micro(A.cant + .08 * i, 380, 18 + 2 * i, .06); });                                // the tags roll to millimetres
     micro(A.ch1, 140, 17, .07); micro(A.ch1 + .07, 160, 14, .05);                                                    // the title rolls
-    KM.cue({ t: A.uw, k: 'swish', d: .95, g: .14, p: -.3, x: 300, x2: 200 }); hero(A.uw + .95, { tk: 'click', tg: .15, bg: .13, x: 160 });   // back out to the ultra wide
+    KM.cue({ t: A.cant + .2, k: 'swish', d: 1.3, g: .1, p: -.4, x: 300, x2: 220 }); KM.cue({ t: A.uw, k: 'swish', d: .7, g: .14, p: -.3, x: 300, x2: 200 }); hero(A.uw + .7, { tk: 'click', tg: .15, bg: .13, x: 160 });   // back out to the ultra wide
     zoomIn(A.main, .6, 220); hero(A.main + .6, { tk: 'click', tg: .14, bg: .13, bp: 1, x: 180 });
     zoomIn(A.tele, 1.0, 260); hero(A.tele + 1.0, { tk: 'snap', tg: .2, tp: 6, bg: .16, x: 250 }); micro(A.tele + 1.02, 250, 22, .05);
     KM.cue({ t: A.ch2 - .4, k: 'riser', d: .5, g: .15, p: -.2 });                                                    // riser, then near silence (the bed dips)
     KM.cue({ t: A.ch2, k: 'move', d: 1, g: .3, dir: 1, x: 380, x2: 160, r: .25 }); KM.cue({ t: A.ch2 + .45, k: 'whoosh', d: .6, g: .2, p: .3, x: 360, x2: 140 });   // the turn, panned with it
     hero(A.ch2 + 1.0, { tk: 'click', tg: .15, bg: .2, bp: -4, td: .32, ag: .09, x: 150 }); KM.cue({ t: A.ch2 + 1.06, k: 'hit', g: .15, p: .4 });   // the glass opens fully
     [0, 1, 2].forEach(function(i){ micro(A.prism - .2 + .1 * i, 220 + 50 * i, 18 + i, .06); });                     // the rays draw in from the street
-    KM.cue({ t: A.light, k: 'swish', d: .7, g: .14, p: .6, x: 200, x2: 380 }); [0, 1, 2, 3].forEach(function(i){ micro(A.light + .2 + .11 * i, 230 + 25 * i, 19 + i, .05); });   // the beam folds: a tick per bounce
-    hero(A.light + .7, { tk: 'pop', tg: .18, tp: 5, bg: .12, x: 400 }); KM.cue({ t: A.light + .72, k: 'blip', g: .12, p: 6, x: 400 });   // the sensor lights
+    KM.cue({ t: A.bm, k: 'swish', d: 1.2, g: .14, p: .6, x: 200, x2: 380 }); BF.forEach(function(f, i){ micro(A.bm + 1.2 * f, 230 + 30 * i, 19 + i, .07); });   // the beam folds: a tick per bounce
+    hero(A.bm + 1.2, { tk: 'pop', tg: .18, tp: 5, bg: .12, x: 400 }); KM.cue({ t: A.bm + 1.22, k: 'blip', g: .12, p: 6, x: 400 });   // the sensor lights
     push(A.ch3, 470, 70); hero(A.ch3 + .6, { tk: 'click', tg: .15, bg: .15, bp: -2, x: 280 });
     [0, 1, 2].forEach(function(i){ micro(A.w0 + .25 * i, 100 + 150 * i, 16 + 2 * i, .07); });                         // the wedges open
     [0, 1, 2].forEach(function(i){ micro(A.one + .22 * i, 100 + 150 * i, 18 + 2 * i, .08); });                       // "one zoom": the cards light in turn
     KM.cue({ t: A.one + .5, k: 'hit', g: .2, p: .6 }); KM.cue({ t: A.one + .48, k: 'resolve', g: .26, x: 300, r: .3, notes: [57, 64, 69, 76] });
     micro(A.loop - .15, 300, 19, .1); if (A.end + .15 < A.loop - .45) micro(A.end + .15, 240, 17, .1); micro(1.0, 270, 20, .1);
     push(A.loop, 470, 70); [0, 1, 2].forEach(function(i){ micro(A.loop + .62 + .1 * i, 120 + 150 * i, 18 + 2 * i, .09); });
-    KM.declare(A.pv1, A.pv1 + 1.35, 'zoom'); KM.declare(A.uw, A.uw + .95, 'zoom'); KM.declare(A.main, A.main + .6, 'zoom'); KM.declare(A.tele, A.tele + 1.0, 'zoom');
-    KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
+    KM.declare(A.pv1, A.pv1 + 1.35, 'zoom'); KM.declare(A.cant + .2, A.cant + 1.5, 'zoom'); KM.declare(A.uw, A.uw + .7, 'zoom'); KM.declare(A.main, A.main + .6, 'zoom'); KM.declare(A.tele, A.tele + 1.0, 'zoom');
+    KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.ch2 + .7, A.ch2 + 1.9, 'pushIn'); KM.declare(A.ch3 - .8, A.ch3 - .05, 'pushOut'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
     KM.mark($('vf'), 'tree', 'the zoom whooshes and lens clicks'); KM.mark($('m3'), 'tree', 'the lens ticks, the turn whoosh, the glass hit, the beam swish and ticks, the sensor pop');
     KM.mark($('cards'), 'tree', 'the push swoosh and landing; the wedge ticks; the hit and chord'); KM.mark($('rays'), 'tree', 'ticks as the rays draw');
     KM.mark($('nm'), 'tree', 'a tick on each title roll'); KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('lp'), 'self', 'ambient light');
@@ -810,14 +815,14 @@ var KM = (function(){
   function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.loop ? 3 : 0; }
   function bump(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + (d || .4))); }
   function screenOf(el){ var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
-  function wedge(deg, k){ var a = deg * k * Math.PI / 360, R = 150, x0 = 73, y0 = 140; if (a < .002) return 'M 73 140 Z';
+  function wedge(deg, k){ var a = deg * k * Math.PI / 360, R = 190, x0 = 73, y0 = 190; if (a < .002) return 'M 73 190 Z';
     return 'M ' + x0 + ' ' + y0 + ' L ' + (x0 - R * Math.sin(a)).toFixed(2) + ' ' + (y0 - R * Math.cos(a)).toFixed(2) + ' A ' + R + ' ' + R + ' 0 0 1 ' + (x0 + R * Math.sin(a)).toFixed(2) + ' ' + (y0 - R * Math.cos(a)).toFixed(2) + ' Z'; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // ---- the set: 0 the phone and its viewfinder, 1 the compare cards, 2 the phone again (= frame 0) ----
     var SP = function(x){ return SE(P(x, A.ch3, A.ch3 + .6)) + SE(P(x, A.loop, A.loop + .6)); }, S = SP(t);
     var vpx = Math.abs(SP(t + .01) - SP(t - .01)) / .02 * SH, mbd = Math.min(44, vpx / 30 * 1.15) * Math.pow(cl(vpx / 1000), 2);
-    $('mbs').setAttribute('stdDeviation', mbd.toFixed(2) + ' 0'); ['vf', 'cards', 'm3'].forEach(function(id){ $(id).style.filter = 'url(#mb)'; });
+    $('mbs').setAttribute('stdDeviation', mbd.toFixed(2) + ' 0'); ['vf', 'cards'].forEach(function(id){ $(id).style.filter = 'url(#mb)'; }); $('m3').style.filter = 'none';
     // a slow push through the phone chapters (L3c), handed back during the sideways push; each layer scales by its depth
     var z = .035 * E.inOut3(P(t, .12, A.ch3)) * (1 - IO(P(t, A.ch3, A.ch3 + .55)));
     [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '255px 470px'; el.style.transform = 'scale(' + (1 + z * q[1]).toFixed(5) + ')'; });
@@ -829,20 +834,19 @@ var KM = (function(){
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + wrap(d.x + offF + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     [].forEach.call($('bok').children, function(el, j){ var b = BOK[j]; el.style.transform = 'translate(' + wrap(b.x + offF + 60 * Math.sin(TAU * u * 2 + b.ph)).toFixed(2) + 'px,' + (b.y + 22 * Math.sin(TAU * u * 3 + b.ph)).toFixed(2) + 'px)'; el.style.opacity = (b.a * (.6 + .4 * Math.sin(TAU * u * 2 + b.ph))).toFixed(3); });
     var setX = (S <= 1 ? -S : 2 - S) * SH, setOn = Math.abs(setX) < SH + 2;
-    $('set').style.visibility = setOn ? 'visible' : 'hidden'; var me = 44 * cl(Math.abs(S - Math.round(S)) * 8), mg = me < .05 ? 'none' : 'linear-gradient(90deg,transparent,#000 ' + me.toFixed(1) + 'px,#000 ' + (438 - me).toFixed(1) + 'px,transparent)'; $('win').style.webkitMaskImage = $('win').style.maskImage = mg; $('fade').style.opacity = (1 - Math.min(Math.abs(S), Math.abs(2 - S), 1)).toFixed(3); $('set').style.transform = 'translateX(' + setX.toFixed(2) + 'px)';
+    $('set').style.visibility = setOn ? 'visible' : 'hidden'; $('fade').style.opacity = (1 - Math.min(Math.abs(S), Math.abs(2 - S), 1)).toFixed(3); $('set').style.transform = 'translateX(' + setX.toFixed(2) + 'px)';
     // ---- the viewfinder: one street, zoomed at the lenses' real ratios; the tram drives, the clock's minute hand turns, the clouds drift ----
     var v = zoomAt(t), Z = Math.exp(v), dv = Math.abs(zoomAt(t + .01) - zoomAt(t - .01)) / .02;
-    var hx = 4.5 * Math.sin(TAU * t / DUR * 5), hy = 2 * Math.sin(TAU * t / DUR * 7 + 1); $('world').setAttribute('transform', 'translate(' + (C0[0] + hx).toFixed(3) + ' ' + (C0[1] + hy).toFixed(3) + ') scale(' + Z.toFixed(4) + ') translate(' + (-C0[0]) + ' ' + (-C0[1]) + ')');
-    $('zbs').setAttribute('stdDeviation', Math.min(1.2, dv * .12 / Z).toFixed(3));
+    var hx = 4.5 * Math.sin(TAU * t / DUR * 5), hy = 2 * Math.sin(TAU * t / DUR * 7 + 1); var kc = (Z - 1) / (ZF[2] - 1), Tx = mix(C0[0], 190, kc) + hx, Ty = mix(C0[1], 35, kc) + hy; $('world').setAttribute('transform', 'translate(' + Tx.toFixed(3) + ' ' + Ty.toFixed(3) + ') scale(' + Z.toFixed(4) + ') translate(' + (-C0[0]) + ' ' + (-C0[1]) + ')');
+    $('zbs').setAttribute('stdDeviation', Math.min(3, dv * .45 / Z).toFixed(3));
     $('tram').setAttribute('transform', 'translate(' + (-80 + 520 * t / DUR).toFixed(2) + ' 0)');
     $('clouds').setAttribute('transform', 'translate(' + (6 * Math.sin(TAU * u)).toFixed(2) + ' 0)');
     var ma = TAU * t / 6; $('mh').setAttribute('x2', (250 + 5.6 * Math.sin(ma)).toFixed(3)); $('mh').setAttribute('y2', (76 - 5.6 * Math.cos(ma)).toFixed(3));
-    var m1 = (LZ[0] + LZ[1]) / 2, m2 = (LZ[1] + LZ[2]) / 2, li = v < m1 ? 0 : v < m2 ? 1 : 2, mmt = TAG[li] + ' · ' + MMS[li]; if (LAST.rd !== mmt) { $('rd').textContent = mmt; LAST.rd = mmt; } $('rd').style.opacity = cl(Math.min(Math.abs(v - m1), Math.abs(v - m2)) / .4).toFixed(3);
-    var zx = v <= LZ[1] ? mix(3, 44, v / LZ[1]) : mix(44, 85, (v - LZ[1]) / (LZ[2] - LZ[1])); $('zdot').style.left = zx.toFixed(2) + 'px';
+        var zx = v <= LZ[1] ? mix(3, 44, v / LZ[1]) : mix(44, 85, (v - LZ[1]) / (LZ[2] - LZ[1])); $('zdot').style.left = zx.toFixed(2) + 'px';
     // ---- the phone: rims light one by one from 0.12 s, the active lens glows, it turns and the back glass hinges open at chapter 02 ----
     var O = SE(P(t, A.ch2, A.ch2 + 1)), open = SE(P(t, A.ch2 + .25, A.ch2 + .95)) * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71)));
     var ay = -14 + 24 * O * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71))) + 5 * Math.sin(TAU * t / DUR * 3), ax = -15 + 1.5 * Math.sin(TAU * t / DUR * 2) - 4 * O * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71)));
-    $('psc').style.transform = 'rotateX(' + ax.toFixed(3) + 'deg) rotateY(' + ay.toFixed(3) + 'deg)';
+    var F = SE(P(t, A.ch2 + .7, A.ch2 + 1.9)) * (1 - SE(P(t, A.ch3 - .8, A.ch3 - .05))); $('psc').style.transform = 'translateY(' + (-250 * F).toFixed(2) + 'px) scale(' + (.88 + .17 * F + .05 * F * SE(P(t, A.ch2 + 1.9, A.ch3 - .8))).toFixed(4) + ') rotateX(' + ax.toFixed(3) + 'deg) rotateY(' + ay.toFixed(3) + 'deg)'; $('vf').style.opacity = (1 - .55 * F).toFixed(3);
     var th = 112 * open; $('glass').style.transform = 'rotateX(' + th.toFixed(3) + 'deg)'; $('glass').style.visibility = th < 89 ? 'visible' : 'hidden'; $('glass').style.opacity = (1 - SE(P(th, 62, 88))).toFixed(3); $('gsh').style.opacity = (.55 * Math.sin(th * Math.PI / 180)).toFixed(3);
     $('frame').style.background = 'linear-gradient(' + (135 + ay * 1.5).toFixed(1) + 'deg,#9aa1a9,#5b6168 30%,#7d848c 55%,#4a4f55)';   // the frame's light moves with the turn
     var first = t < A.ch1;
@@ -852,25 +856,25 @@ var KM = (function(){
       var b = $('B' + i), rc = P(t, A.cant + .08 * i, A.cant + .08 * i + .3), back = t > A.ch3 + .8, txt = back || rc < .5 ? TAG[i] : MMS[i], dk = back ? 1 : rc < .5 ? 1 - rc * 2 : (rc - .5) * 2;
       if (LAST['b' + i] !== txt) { b.firstChild.textContent = txt; LAST['b' + i] = txt; }
       b.firstChild.style.transform = 'translateY(' + ((rc < .5 && !back ? -1 : 1) * 12 * (1 - dk)).toFixed(2) + 'px)'; b.firstChild.style.opacity = (back ? 1 : dk).toFixed(3);
-      b.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.18),0 0 0 ' + (2 * act).toFixed(2) + 'px rgba(127,184,255,' + (.9 * act).toFixed(3) + ')'; b.style.color = KM.mixCol('#eef1f4', '#bfe0ff', act); }
+      var br2 = b.getBoundingClientRect(); b.style.opacity = cl((486 - br2.right) / 24).toFixed(3); b.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.18),0 0 0 ' + (2 * act).toFixed(2) + 'px rgba(127,184,255,' + (.9 * act).toFixed(3) + ')'; b.style.color = KM.mixCol('#eef1f4', '#bfe0ff', act); }
     // ---- inside: the rays from the street come down into the 5x lens; the light folds inside the prism and reaches the sensor lying on its side ----
-    var showIn = t > A.ch2 && t < A.ch3 + .7, bk = showIn ? SE(P(t, A.light, A.light + .7)) : 0, rv = showIn ? SE(P(t, A.prism - .3, A.prism + .3)) * (1 - SE(P(t, A.ch3, A.ch3 + .3))) : 0;
+    var showIn = t > A.ch2 && t < A.ch3 + .7, bk = showIn ? P(t, A.bm, A.bm + 1.2) : 0, rv = showIn ? SE(P(t, A.rays - .3, A.rays + .3)) * (1 - SE(P(t, A.ch3 - .45, A.ch3 - .1))) : 0;
     $('beam').style.strokeDasharray = LB.toFixed(1); $('beam').style.strokeDashoffset = (LB * (1 - bk)).toFixed(1); $('beam').style.opacity = bk > 0 ? 1 : 0;
     var hp = $('beam').getPointAtLength(LB * bk); $('bhead').setAttribute('cx', hp.x.toFixed(2)); $('bhead').setAttribute('cy', hp.y.toFixed(2)); $('bhead').style.opacity = (Math.min(cl(bk * 6), cl((1 - bk) * 6))).toFixed(3);
-    var sl = showIn ? SE(P(t, A.light + .6, A.light + 1.0)) : 0; $('sens').style.opacity = (sl * (.75 + .25 * Math.sin(TAU * t * 1.5))).toFixed(3);
-    $('vfx').style.opacity = (.18 * bump(t, A.light + .65, .6) * (showIn ? 1 : 0)).toFixed(3);
+    var sl = showIn ? SE(P(t, A.bm + 1.1, A.bm + 1.45)) : 0; $('sens').style.opacity = (sl * (.75 + .25 * Math.sin(TAU * t * 1.5))).toFixed(3); BF.forEach(function(f, i){ var q = showIn ? SE(P(bk, f - .02, f + .06)) * (1 - SE(P(t, A.ch3 - .45, A.ch3 - .1))) : 0; $('bf' + i).style.opacity = q.toFixed(3); $('bf' + i).setAttribute('r', (4 + 5 * Math.sin(Math.PI * cl(P(bk, f - .02, f + .12)))).toFixed(2)); });
+    $('vfx').style.opacity = (.18 * bump(t, A.bm + 1.1, .6) * (showIn ? 1 : 0)).toFixed(3);
     $('rays').style.visibility = rv > 0 && setOn ? 'visible' : 'hidden';
     if (rv > 0 && setOn) { var tp = screenOf($('mkT')), vr = $('vf').getBoundingClientRect();
-      [].forEach.call($('rg').children, function(p, j){ var x0 = vr.left + vr.width * (.35 + .15 * j), y0 = vr.bottom - 4, k2 = rv;
+      [].forEach.call($('rg').children, function(p, j){ var x0 = vr.left + vr.width * (.45 + .12 * j), y0 = vr.top + vr.height * .3, k2 = rv;
         p.setAttribute('d', 'M ' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' L ' + mix(x0, tp.x, k2).toFixed(1) + ' ' + mix(y0, tp.y, k2).toFixed(1)); p.style.strokeDashoffset = (-t * 30).toFixed(1); }); }
     // ---- the compare cards: slide in formed; the wedges open to each lens's field of view; "one zoom" lights them in turn ----
     var cx = (1 - S) * SH, cOn = Math.abs(cx) < SH + 2;
-    $('cards').style.visibility = cOn ? 'visible' : 'hidden'; $('cards').style.transform = 'translateX(' + cx.toFixed(2) + 'px)';
+    $('cards').style.visibility = cOn ? 'visible' : 'hidden'; var cz = 1 + .045 * SE(P(t, A.ch3 + .55, A.loop)); $('cards').style.transformOrigin = '219px 250px'; $('cards').style.transform = 'translateX(' + cx.toFixed(2) + 'px) scale(' + cz.toFixed(5) + ')';
     for (i = 0; i < 3; i++) { var cd = $('k' + i), wk = t >= A.loop ? 1 : IO(P(t, A.w0 + .25 * i, A.w0 + .25 * i + .55));
       if (t < A.ch3) wk = 0;
       cd.querySelector('.w').setAttribute('d', wedge(FOV[i], wk)); cd.querySelector('.fv').style.opacity = cl(wk * 1.5 - .5).toFixed(3);
       var lit = Math.max(Math.pow(bump(t, A.one + .22 * i, .8), 2) * .8, i === 2 ? .7 * cl(P(t, A.one + .6, A.one + .9)) : 0);
-      cd.querySelector('.on').style.opacity = lit.toFixed(3); cd.querySelector('.zz').style.color = KM.mixCol('#eef1f4', ACC, lit); }
+      cd.querySelector('.on').style.opacity = lit.toFixed(3); var cr = cd.getBoundingClientRect(), qv = cl((486 - cr.right) / 24) * cl((cr.left - 24) / 24); ['.nn', '.zz', '.fv', '.mm', '.mp'].forEach(function(q){ var e = cd.querySelector(q); e.style.opacity = (q === '.fv' ? cl(wk * 1.5 - .5) * qv : qv).toFixed(3); }); cd.querySelector('.zz').style.color = KM.mixCol('#eef1f4', ACC, lit); }
     // ---- the title slot: "Why 3?" -> "Swap." -> "Fold." -> "One zoom." -> "Why 3?", each a 0.42 s roll in place ----
     var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 4 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .42), prev = ns === 0 ? 3 : ns - 1;
     [['h', 0], ['p', 1]].forEach(function(q){ var a = NAMES[ns][q[1]], b = NAMES[prev][q[1]], same = a === b, k = same ? 1 : rk2, A1 = $(q[0] + 'A'), B1 = $(q[0] + 'B'), hb = k < 1 ? b : '';
