@@ -2827,3 +2827,10 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Draft 3 (owner chat GO): sentences of 7+ words, spoken hook "Wait." (one word: PACE skips it, V3 and V1 allow it). Run 48231578383 FAIL 9553b661 on PACE overall only: 2.72 words/s (limit 2.7); every sentence 3.77-4.38 (ok), pauses ok, all other checks PASS; WARN FLICKER at the loop pan (49.9), N4, N5.
 - Lesson: Kokoro reads 7-8 word lines at 3.8-4.4 words/s, so 38 words fit in only about 14 s of voice: aim at 35-36 words or give the breaths the room (config gap + about 0.3 s = measured).
 - Left: the owner chat decides (waive the 0.02, or a 4th draft with gap 1 raised to 0.6, which needs the client's yes, or skip). No render dispatched; reel hidden. Spend about $14.
+
+## 2026-12-09 · claude/tech-three-cams-d3* · Builder: tech three-cams draft 3
+- The owner chat's VISUAL GRADE (PASS with fixes 1-3) reached the builder only after draft 2. Draft 3 (owner chat GO after the client) carries fixes 1-3 with the owner chat's layout (viewfinder 30-67 %, lenses above 82 %), the pause and A-B-A fixes.
+- Draft 3 (run 48232301703): FAIL on FLICKER only, inside the two declared sideways pushes (12.77-13.10 s, 16.30-16.67 s). PACE passes. The rest pass or warn.
+- Lesson: a sideways push of a set that holds a CSS 3D object (here the phone) trips FLICKER A B A at 30 fps even with motion blur; mini-ports passed with a 60 fps render and its own blur shaping. Next time test the push with the local 30 fps FLICKER port before the first draft.
+- Left: the owner chat decides between a FLICKER waiver for the two declared push windows (rules gap (a)) or skip. No render dispatched.
+
