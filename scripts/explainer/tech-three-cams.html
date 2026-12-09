@@ -254,12 +254,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
       </g>
       <rect x="338" y="74" width="16" height="76" rx="3" fill="#1d2633" stroke="rgba(127,184,255,.7)" stroke-width="1.5"/>
       <g stroke="rgba(127,184,255,.35)" stroke-width="1"><path d="M341 80 V144 M346 80 V144 M351 80 V144"/></g>
-      <rect id="sens" x="338" y="74" width="16" height="76" rx="3" fill="#8cc2ff" opacity="0" style="filter:drop-shadow(0 0 8px rgba(127,184,255,1))"/>
-      <path id="beamg" d="M166 112 L204 112 L228 66 L256 158 L284 66 L308 150 L338 112" fill="none" stroke="rgba(127,184,255,.45)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="filter:blur(4px)"/>
+      <rect id="sens" x="338" y="74" width="16" height="76" rx="3" fill="#8cc2ff" opacity="0" stroke="rgba(127,184,255,.45)" stroke-width="8"/>
+      <path id="beamg" d="M166 112 L204 112 L228 66 L256 158 L284 66 L308 150 L338 112" fill="none" stroke="rgba(127,184,255,.32)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
       <path id="beam" d="M166 112 L204 112 L228 66 L256 158 L284 66 L308 150 L338 112" fill="none" stroke="#e6f3ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path id="pulse" d="M166 112 L204 112 L228 66 L256 158 L284 66 L308 150 L338 112" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0" style="filter:drop-shadow(0 0 6px rgba(160,205,255,1))"/>
+      <path id="pulse" d="M166 112 L204 112 L228 66 L256 158 L284 66 L308 150 L338 112" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
       <g id="bfs"><circle cx="228" cy="66" r="6" fill="#fff" opacity="0"/><circle cx="256" cy="158" r="6" fill="#fff" opacity="0"/><circle cx="284" cy="66" r="6" fill="#fff" opacity="0"/><circle cx="308" cy="150" r="6" fill="#fff" opacity="0"/></g>
-      <circle id="bhead" r="10" fill="#fff" opacity="0" style="filter:drop-shadow(0 0 8px rgba(127,184,255,1))"/>
+      <circle id="bhead" r="10" fill="#fff" opacity="0" stroke="rgba(127,184,255,.5)" stroke-width="8"/>
       <circle id="mkT" cx="166" cy="112" r="1" fill="none"/>
     </svg>
     <div id="plab" class="a" style="left:0;top:0;width:372px;height:214px;opacity:0"><div class="a pl" style="left:196px;top:16px;color:#bcdcff;letter-spacing:.02em">TETRAPRISM</div><div class="a pl" style="left:196px;top:178px;color:#c4ccd5">5× · 120 mm</div></div>
@@ -841,8 +841,8 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7fb8ff' });   // graphite ground with a faint cool key (T1, T6: cool blue for a phone), one accent
   [['--ink', '#121417'], ['--dim', '#a7afb8'], ['--acc', '#7fb8ff']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script, owner chat 9 Dec), 47 words; facts: Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031), read 9 Dec 2026
-  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches lenses as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 17.95;
-  var AT = [0.25, 3.0, 6.65, 9.9, 14.4], GAP = .8;   // the config's voice.at: every sentence pinned (draft runs 48286040733 and 48289986710: breaths about 0.8-1.1 s)   // the config's voice.at and voice.gap: one even breath after every sentence
+  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches lenses as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 17.85;
+  var AT = [0.25, 3.0, 6.65, 9.8, 14.3], GAP = .8;   // the config's voice.at: every sentence pinned (draft runs 48286040733 and 48289986710: breaths about 0.8-1.1 s)   // the config's voice.at and voice.gap: one even breath after every sentence
   var ACC = '#7fb8ff', IO = E.inOut3, TAU = Math.PI * 2, EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;
   var V, PH, A = {}, LAST = {}, SH = 540;
   var ZF = [1, 24 / 13, 120 / 13], LZ = ZF.map(Math.log), C0 = [250, 76];   // the three lenses' real ratios (13 / 24 / 120 mm), the 5x target (the clock)
@@ -947,6 +947,14 @@ var KM = (function(){
     KM.publish({ bed: { dips: [[A.ch2 - .32, A.ch2 + .02, 10]], bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); });
     if (window.CUES) { if (window.CUES.bed) window.CUES.bed.gain = .54; window.CUES.mix = Object.assign({}, window.CUES.mix, { duck: 4, fx_db: -10 }); }
+    // quiet breaths (draft 48291934251: effects filled the pause, so the recogniser heard a 0.18 s breath): no cue in the 0.6 s before a sentence
+    // (moved onto its first word), every other cue inside a pause about 18 dB down and cut short, and the bed dipped 10 dB through each pause
+    if (window.CUES && window.CUES.cues) { var WS = [], WE = []; for (var q = 0; q < S.length; q++) { WS.push(S[q] + V.lead); WE.push(endOf(q)); }
+      window.CUES.cues.forEach(function(c){ for (var k = 1; k < WS.length; k++) { var e0 = WE[k - 1], s1 = WS[k];
+        if (c.t >= s1 - .6 && c.t < s1) { c.t = +s1.toFixed(3); }
+        else if (c.t > e0 && c.t < s1 - .6) { c.g = +((c.g || .1) * .12).toFixed(4); if (c.d) c.d = Math.min(c.d, Math.max(.1, s1 - .6 - c.t)); }
+        else if (c.t <= e0 && c.d && c.t + c.d > e0 + .15) c.d = +Math.max(.1, e0 + .15 - c.t).toFixed(3); } });
+      var bed = window.CUES.bed; if (bed) { bed.dips = (bed.dips || []).concat(WS.slice(1).map(function(s1, k){ return [+(WE[k] + .05).toFixed(2), +s1.toFixed(2), 10]; })); } }
   }
   function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2s ? 1 : t < A.ch2 ? 2 : t < A.ch3 ? 3 : t < A.loop ? 4 : 0; }
   function bump(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + (d || .4))); }
@@ -1032,9 +1040,9 @@ var KM = (function(){
     $('fl').style.opacity = flk.toFixed(3); $('fl').style.transform = 'scale(' + (.5 + .5 * flk).toFixed(4) + ')'; $('mic').style.opacity = mik.toFixed(3);
     // ---- inside: the straight 120 mm tube overflows the body ("won't fit"), folds into the prism ("prism"); the beam bounces 4 times to the sensor ----
     var showIn = t > A.ch2 && t < A.ch3 + .7, fade = 1 - SE(P(t, A.ch3 - .3, A.ch3 - .05));
-    var gx = showIn ? EASE(P(t, A.gl, A.gl + .5)) : 0, col = showIn ? IO(P(t, A.pr, A.pr + .45)) : 0, red = showIn ? cl(P(t, A.fit, A.fit + .15)) * (1 - col) : 0;
-    var tw = mix(264 * gx, 150, col); $('gt').setAttribute('width', Math.max(0, tw).toFixed(2)); $('gt').setAttribute('x', mix(166, 180, col).toFixed(2));
-    $('gt').style.opacity = (gx > 0 ? 1 - col : 0).toFixed(3); $('gt').setAttribute('transform', 'translate(' + (2.5 * Math.sin(TAU * 9 * P(t, A.fit, A.fit + .35)) * bump(t, A.fit, .35)).toFixed(2) + ' 0)');
+    var gx = showIn ? SE(P(t, A.gl, A.gl + .5)) : 0, col = showIn ? IO(P(t, A.pr, A.pr + .45)) : 0, red = showIn ? cl(P(t, A.fit, A.fit + .15)) * (1 - col) : 0;
+    var tw = mix(Math.max(30, 264 * gx), 150, col); $('gt').setAttribute('width', Math.max(0, tw).toFixed(2)); $('gt').setAttribute('x', mix(166, 180, col).toFixed(2));
+    $('gt').style.opacity = (cl(gx * 6) * (1 - col)).toFixed(3); $('gt').setAttribute('transform', 'translate(' + (2.5 * Math.sin(TAU * 9 * P(t, A.fit, A.fit + .35)) * bump(t, A.fit, .35)).toFixed(2) + ' 0)');
     var ov = Math.max(0, 166 + tw - 372); $('gover').setAttribute('width', (ov * red).toFixed(2)); $('gover').style.opacity = red.toFixed(3);
     $('gedge').style.opacity = (red * (.75 + .25 * Math.sin(TAU * t * 2))).toFixed(3); $('glab').style.opacity = (showIn ? cl(gx * 2 - 1) * (1 - col) : 0).toFixed(3); $('glab').style.left = (166 + Math.max(24, tw / 2 - 40)).toFixed(2) + 'px';
     $('ghost').style.visibility = showIn && gx > 0 && col < 1 ? 'visible' : 'hidden';
@@ -1045,7 +1053,7 @@ var KM = (function(){
     var hp = $('beam').getPointAtLength(LB * bk); $('bhead').setAttribute('cx', hp.x.toFixed(2)); $('bhead').setAttribute('cy', hp.y.toFixed(2)); $('bhead').style.opacity = (Math.min(cl(bk * 6), cl((1 - bk) * 6))).toFixed(3);
     // after the fold the light keeps flowing: a bright pulse runs the folded path every 1.1 s (the hold to admire the mechanism)
     var pp = showIn && t > A.bm + A.bd + .05 ? ((t - A.bm - A.bd - .05) % 1.1) / 1.1 : -1, seg = 46;
-    $('pulse').style.strokeDasharray = seg + ' ' + (LB + seg); $('pulse').style.strokeDashoffset = (seg - pp * (LB + seg)).toFixed(1); $('pulse').style.opacity = (pp >= 0 ? .9 * fade * Math.sin(Math.PI * pp) : 0).toFixed(3);
+    $('pulse').style.strokeDasharray = seg + ' ' + (LB + seg); $('pulse').style.strokeDashoffset = (seg - pp * (LB + seg)).toFixed(1); $('pulse').style.opacity = (showIn ? Math.max(.002, pp >= 0 ? .9 * fade * Math.sin(Math.PI * pp) : 0) : 0).toFixed(3);
     var sl = showIn ? SE(P(t, A.bm + A.bd - .1, A.bm + A.bd + .25)) * fade : 0; $('sens').style.opacity = (sl * (.8 + .2 * Math.sin(TAU * t * 1.5))).toFixed(3);
     [].forEach.call($('bfs').children, function(c, k){ var f = BF[k], hit = showIn ? SE(P(bk, f - .04, f + .14)) * fade : 0, pl = pp >= 0 ? bump(pp, f - .14, .28) : 0;
       c.setAttribute('opacity', Math.min(1, hit * .75 + .25 * pl).toFixed(3)); c.setAttribute('r', (6 + 9 * Math.sin(Math.PI * cl(P(bk, f - .04, f + .3))) + 3 * pl).toFixed(2)); });

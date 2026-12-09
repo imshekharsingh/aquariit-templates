@@ -1,6 +1,6 @@
 # Review: showreel-tech-three-cams (tech, postOn 2026-12-09 postAt 14:00 IST, hidden until CRITIC: READY)
 
-WAIVED: FLICKER (owner chat 9 Dec 2026, rework: only the two declared sideways pushes, the cards push-in at 13.86-14.46 s and the loop push at 17.55-18.15 s; every other A-B-A was smoothed and must read clean; the owner chat checks both pushes by eye)
+WAIVED: FLICKER (owner chat 9 Dec 2026, rework: only the two declared sideways pushes, the cards push-in at 13.8-14.5 s and the loop push at 17.2-17.85 s (re-timed after the 17.9 s cut); every other A-B-A was smoothed and must read clean; the owner chat checks both pushes by eye)
 
 Topic: why phones have three cameras (lane 1, what's inside). Each phone lens is fixed, so the phone swaps lenses (0.5x / 1x / 5x); the 120 mm 5x lens is too long for the body, so a tetraprism folds the light. Not made before (captions.json and topic-bank: no three-camera, telephoto or tetraprism reel). Built to the client's target outcome (mini-ports): a real-looking phone back changes on screen (lenses light, the glass hinges open, light folds inside), then three lenses are compared.
 Facts (primary source, read 9 Dec 2026): Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031): 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, f/2.8, 20° field of view, tetraprism design. The US specs URL in the plan (apple.com/iphone-16-pro/specs) now shows the iPhone lineup page. No main-camera field of view on screen (Apple lists none; its wedge is drawn to scale from 24 mm, unlabelled). The voice says "folds the light" with no fold count.
@@ -65,4 +65,7 @@ DETAIL STILLS: APPROVED 2026-12-09 (owner chat: the bump builds by 1.0 s; glass 
 
 ## Builder, PINS2 (9 Dec, after draft run 48289986710)
 - voice.py does place each sentence at its pin (silence up to voice.at, at least 0.12 s), so the measured 6.1 s start of sentence 3 (pin 6.8) is most likely the recogniser pulling "So" back into the silence (the zoom lens's slide-out swish sat in that gap; now softer). Pins now [0.25, 3.0, 6.65, 9.9, 14.4], DUR 17.95 s. The one-frame dark module: the blurred contact shadow is now out of the 3D sort while the phone is open. Local FLICKER: only the declared pushes.
-PREFLIGHT-ALL: PASS dc908a8a (showreel-tech-three-cams, 35 s)
+
+## Builder, QUIET (9 Dec, after draft run 48291934251)
+- Pauses kept clear of effects (no cue in the 0.6 s before a sentence, pause cues about 18 dB down, bed dips 10 dB); pins [0.25, 3.0, 6.65, 9.8, 14.3], DUR 17.85 s; CSS filters removed from the 3D phone (the 13.5 s one-frame dark module, not reproducible locally); the tube's first frame smoothed. Local FLICKER (draft-mode seek.mjs at 30 fps): only the declared 5x zoom and the two pushes.
+PREFLIGHT-ALL: PASS d8ecda43 (showreel-tech-three-cams, 33 s)
