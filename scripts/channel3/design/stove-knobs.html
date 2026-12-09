@@ -57,9 +57,9 @@ body:not(.ctx) #topband{display:none}
 .chip.sm{font-size:15px!important;padding:8px 12px!important}
 #dial,#ttl,#topband,#hook{display:none!important}
 #band{left:0;top:720px;width:540px;height:60px}
-#cap{left:0;top:726px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#fff;z-index:40;white-space:nowrap}
+#cap{left:0;top:736px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#fff;z-index:40;white-space:nowrap}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;border-bottom:3px solid transparent}
-#capbg{left:0;top:718px;height:56px;border-radius:28px;background:rgba(23,21,15,.86);box-shadow:0 8px 22px rgba(40,30,10,.3);z-index:39;opacity:0;pointer-events:none}
+#capbg{left:0;top:728px;height:56px;border-radius:28px;background:rgba(23,21,15,.86);box-shadow:0 8px 22px rgba(40,30,10,.3);z-index:39;opacity:0;pointer-events:none}
 #front{left:-300px;top:-200px;width:1700px;height:1400px;background:#ECE7DD}
 #front::before{content:'';position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .18 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
 #front::after{content:'';position:absolute;inset:0;background:radial-gradient(40% 30% at 22% 34%,rgba(255,252,240,.5),transparent 70%),radial-gradient(70% 60% at 30% 40%,transparent 55%,rgba(60,45,25,.22) 100%)}
@@ -69,7 +69,7 @@ body:not(.ctx) #topband{display:none}
 .stv .h1{font:400 46px/1 'Instrument Serif',Georgia,serif;color:#17150F;letter-spacing:-.005em}
 .stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#17150F}
 .stv .h2 em b.st{position:absolute;left:-4px;right:6px;top:52%;height:7px;border-radius:4px;background:#17150F;transform-origin:0 50%}
-.stv .h2 em{position:relative;font-style:italic;font-size:102px;line-height:.92;color:#D93A22;letter-spacing:-.02em;margin-right:.12em}
+.stv .h2 em{position:relative;font-style:italic;font-size:96px;line-height:.92;color:#D93A22;letter-spacing:-.02em;margin-right:.12em}
 .stv .end{position:absolute;left:30px;top:118px;white-space:nowrap}
 .stv .end .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 4px 8px 0}
 .stv .end .w i{display:inline-block;font-style:normal}
@@ -88,7 +88,7 @@ body:not(.ctx) #topband{display:none}
   <svg id="ring" class="a" viewBox="-320 -320 640 640"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--tint);stop-opacity:0"/><stop offset="1" style="stop-color:var(--tint);stop-opacity:.55"/></linearGradient></defs><circle r="300" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="26"/><g id="ringarc"><path d="M-212 -212 A300 300 0 1 1 -300 0" fill="none" stroke="url(#rg)" stroke-width="26" stroke-linecap="round"/></g></svg>
   <div id="floor" class="a"></div>
   <div id="sbox" data-subject style="position:absolute;left:40px;top:412px;width:460px;height:366px"></div>
-  <div id="stovebox" data-subject style="position:absolute;left:60px;top:320px;width:420px;height:380px"></div>
+  <div id="stovebox" data-subject style="position:absolute;left:60px;top:310px;width:420px;height:410px"></div>
 <div id="stvA" class="stv" style="left:0"></div>
 <div id="stvB" class="stv" style="left:600px"></div>
   <div id="sweep" class="a"></div>
@@ -976,12 +976,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var TEXT = "Why does the wrong burner light? The knobs sit in a row, the burners in a square. So you guess. Turns out, place the knobs like the burners. Knobs that match the burners.";
   var DUR = 17.0, V, PH, A = {}, MOVES = [];
   // the stove (stove-local px of the 540x960 frame): body 60-480 x 320-700, glass top to y 600, steel knob strip below
-  var BUR = { BL: [165, 392], FL: [165, 532], BR: [375, 392], FR: [375, 532] }, BR_R = 56;
-  var ROW = [[120, 650], [220, 650], [320, 650], [420, 650]];          // the knobs in a row
+  var BUR = { BL: [165, 372], FL: [165, 505], BR: [375, 372], FR: [375, 505] }, BR_R = 54;
+  var ROW = [[120, 645], [220, 645], [320, 645], [420, 645]];          // the knobs in a row
   var MAPK = ['BL', 'FR', 'FL', 'BR'];                                   // what each knob in the row really drives (the 2nd lights the front-right)
-  var SQ = { BL: [246, 626], BR: [296, 626], FL: [246, 676], FR: [296, 676] };   // the matched square, laid out like the burners
+  var SQ = { BL: [229, 604], BR: [311, 604], FL: [229, 686], FR: [311, 686] };   // the matched square, laid out like the burners
   // wiggly spaghetti control points for each knob's line (row -> burner), so the four lines cross
-  var WIG = [[[60, 590], [250, 470]], [[150, 470], [470, 610]], [[400, 560], [60, 470]], [[500, 560], [300, 470]]];
+  var WIG = [[[420, 470], [-40, 560]], [[-20, 380], [560, 640]], [[560, 360], [-30, 700]], [[60, 300], [560, 560]]];
   function rnd(s){ var x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); }
   function burner(c){ var x = c[0], y = c[1], h = '';
     h += '<circle cx="' + x + '" cy="' + y + '" r="' + (BR_R + 6) + '" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/>';
@@ -998,25 +998,25 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<radialGradient id="pan' + id + '" cx=".42" cy=".38"><stop offset="0" stop-color="#c9ccd0"/><stop offset=".7" stop-color="#9ea2a8"/><stop offset="1" stop-color="#6f7378"/></radialGradient>' +
       '<radialGradient id="flm' + id + '"><stop offset="0" stop-color="#9fc2ff" stop-opacity=".0"/><stop offset=".45" stop-color="#5b86ff" stop-opacity=".55"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
       '<filter id="bl' + id + '"><feGaussianBlur stdDeviation="10"/></filter><filter id="bs' + id + '"><feGaussianBlur stdDeviation="3"/></filter></defs>';
-    var body = '<rect x="72" y="338" width="420" height="380" rx="24" fill="rgba(60,45,25,.38)" filter="url(#bl' + id + ')"/>' +
-      '<rect x="60" y="320" width="420" height="380" rx="22" fill="url(#steel' + id + ')"/>' +
-      '<rect x="66" y="326" width="408" height="270" rx="17" fill="url(#glass' + id + ')"/>' +
-      '<path d="M90 334 L250 334 L150 590 L80 590 Z" fill="rgba(255,255,255,.045)"/>' +
-      '<rect x="66" y="596" width="408" height="2" fill="rgba(0,0,0,.35)"/>' +
-      '<g opacity=".25">' + Array.apply(null, Array(70)).map(function(_, i){ return '<rect x="64" y="' + (600 + i * 1.4).toFixed(1) + '" width="412" height=".6" fill="#fff"/>'; }).join('') + '</g>';
+    var body = '<rect x="72" y="328" width="420" height="410" rx="24" fill="rgba(60,45,25,.38)" filter="url(#bl' + id + ')"/>' +
+      '<rect x="60" y="310" width="420" height="410" rx="22" fill="url(#steel' + id + ')"/>' +
+      '<rect x="66" y="316" width="408" height="250" rx="17" fill="url(#glass' + id + ')"/>' +
+      '<path d="M90 324 L250 324 L150 560 L80 560 Z" fill="rgba(255,255,255,.045)"/>' +
+      '<rect x="66" y="566" width="408" height="2" fill="rgba(0,0,0,.35)"/>' +
+      '<g opacity=".25">' + Array.apply(null, Array(104)).map(function(_, i){ return '<rect x="64" y="' + (570 + i * 1.4).toFixed(1) + '" width="412" height=".6" fill="#fff"/>'; }).join('') + '</g>';
     var burners = ''; for (var k in BUR) burners += burner(BUR[k]);
     var spoon = '<svg class="spoon" viewBox="0 0 240 60"><ellipse cx="40" cy="30" rx="38" ry="24" fill="#b98a52"/><ellipse cx="42" cy="28" rx="28" ry="16" fill="#a07444"/><rect x="74" y="24" width="170" height="13" rx="6" fill="#c79a62"/></svg>';
     d.innerHTML = '<div class="jar"></div>' +
       '<svg class="s" viewBox="0 0 540 960">' + defs + body +
         '<g class="lines"></g>' + burners +
         '<g class="flames"></g>' +
-        '<g class="pang"><ellipse class="psh" cx="178" cy="406" rx="80" ry="78" fill="rgba(0,0,0,.45)" filter="url(#bl' + id + ')"/>' +
-          '<path d="M100 372 L24 344 Q14 341 12 351 L10 359 Q9 368 18 370 L96 394 Z" fill="#2a2a2d"/><path d="M98 376 L26 350" stroke="#505055" stroke-width="3"/>' +
-          '<circle cx="165" cy="392" r="76" fill="url(#pan' + id + ')"/><circle cx="165" cy="392" r="66" fill="#5b5f64"/><circle class="wat" cx="165" cy="392" r="62" fill="#7a8a96"/>' +
-          '<path d="M118 360 A58 58 0 0 1 200 346" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/><g class="bub"></g></g>' +
+        '<g class="pang"><ellipse class="psh" cx="178" cy="386" rx="76" ry="74" fill="rgba(0,0,0,.45)" filter="url(#bl' + id + ')"/>' +
+          '<path d="M100 352 L24 324 Q14 321 12 331 L10 339 Q9 348 18 350 L96 374 Z" fill="#2a2a2d"/><path d="M98 356 L26 330" stroke="#505055" stroke-width="3"/>' +
+          '<circle cx="165" cy="372" r="72" fill="url(#pan' + id + ')"/><circle cx="165" cy="372" r="62" fill="#5b5f64"/><circle class="wat" cx="165" cy="372" r="58" fill="#7a8a96"/>' +
+          '<path d="M120 342 A54 54 0 0 1 198 328" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/><g class="bub"></g></g>' +
         '<g class="mark"></g><g class="knobs"></g><g class="hand"></g><g class="steam"></g>' +
       '</svg>' +
-      '<div class="qm">?</div>' +
+      '<div class="qm" data-ui>?</div>' +
       '<div class="hk" data-ui><div class="h1">Why does the</div><div class="h2"><em>wrong<b class="st"></b></em>burner light?</div></div>' +
       '<div class="end" data-ui><div class="e1"><span class="w"><i>Knobs</i></span><span class="w"><i>that</i></span></div><div class="e2"><span class="w"><i>match.</i></span></div></div>' +
       spoon;
@@ -1069,9 +1069,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.knobs - .3, .5, 270, 590, 1.22, 'inOut3'],
       [A.burners - .2, .45, 270, 495, 1.12, 'inOut3'],
       [A.so - .25, .5, 270, 480, 1.0, 'inOut3'],
-      [A.slide - .3, .5, 270, 486, 1.0, 'inOut3'],
-      [A.hand2 - .1, .55, 230, 500, 1.14, 'inOut3'],
-      [A.match - .5, .55, 270, 480, 1.0, 'inOut3'],
+      [A.slide - .3, .5, 270, 600, 1.2, 'inOut3'],
+      [A.hand2 - .1, .5, 250, 590, 1.24, 'inOut3'],
+      [A.knobs3 - .45, .55, 270, 480, 1.0, 'inOut3'],
       [A.match + .1, A.pan - A.match - .1, 270, 476, 1.03, 'linear'],
       [A.pan, .5, 270 + OFFB, 480, 1.0, 'inOut3'] ];
     window.HOLDS = [];
@@ -1096,8 +1096,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<g transform="rotate(' + deg.toFixed(1) + ')"><rect x="-4" y="' + (-r + 3) + '" width="8" height="' + (2 * r - 6) + '" rx="4" fill="#e9e6df" stroke="#8a867f" stroke-width="1.5"/><rect x="-2" y="' + (-r + 5) + '" width="4" height="' + (r * .55).toFixed(1) + '" rx="2" fill="' + INK + '"/></g></g>'; }
   var CUR = 'stvA';
   // the hand, seen from above, coming up from the bottom: sleeve, the back of the hand, thumb left of the knob, index finger over its right side
-  function hand(x, y, tw, op){ if (op <= 0) return ''; var SK = '#E6B08B', SD = '#C98E68';
-    return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + tw.toFixed(1) + ')" opacity="' + op.toFixed(2) + '">' +
+  function hand(x, y, tw, op, sc){ if (op <= 0) return ''; sc = sc || 1; var SK = '#E6B08B', SD = '#C98E68';
+    return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + tw.toFixed(1) + ') scale(' + sc + ')" opacity="' + op.toFixed(2) + '">' +
       '<g transform="translate(10 14)" opacity=".35" filter="url(#bs' + CUR + ')"><path d="M-30 40 Q-46 70 -40 130 L-36 330 L48 330 L46 130 Q52 70 32 34 Z" fill="#3b2c1a"/></g>' +
       '<path d="M-38 150 L-40 340 L46 340 L44 150 Z" fill="#2f3a52"/><path d="M-38 150 L46 150 L46 166 L-38 166 Z" fill="#26304a"/>' +
       '<path d="M58 100 Q66 74 60 54" stroke="' + SD + '" stroke-width="21" fill="none" stroke-linecap="round"/><path d="M58 100 Q66 74 60 54" stroke="' + SK + '" stroke-width="18" fill="none" stroke-linecap="round"/>' +
@@ -1114,8 +1114,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var c1 = [mix(WIG[i][0][0], st1[0], u), mix(WIG[i][0][1], st1[1], u)], c2 = [mix(WIG[i][1][0], st2[0], u), mix(WIG[i][1][1], st2[1], u)];
     var en = [mix(e[0], ex[0], u), mix(e[1], ex[1], u)];
     var d = 'M' + s[0].toFixed(1) + ' ' + s[1].toFixed(1) + ' C' + c1[0].toFixed(1) + ' ' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ' ' + c2[1].toFixed(1) + ' ' + en[0].toFixed(1) + ' ' + en[1].toFixed(1);
-    return '<path d="' + d + '" stroke="rgba(0,0,0,.35)" stroke-width="7" fill="none" stroke-linecap="round" transform="translate(2 3)" pathLength="100" stroke-dasharray="' + (100 * g).toFixed(1) + ' 200"/>' +
-      '<path d="' + d + '" stroke="' + col + '" stroke-width="5.5" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * g).toFixed(1) + ' 200"/>' +
+    return '<path d="' + d + '" stroke="rgba(0,0,0,.35)" stroke-width="10" fill="none" stroke-linecap="round" transform="translate(2 3)" pathLength="100" stroke-dasharray="' + (100 * g).toFixed(1) + ' 200"/>' +
+      '<path d="' + d + '" stroke="' + col + '" stroke-width="8" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * g).toFixed(1) + ' 200"/>' +
       (g >= 1 ? '<circle cx="' + en[0].toFixed(1) + '" cy="' + en[1].toFixed(1) + '" r="6" fill="' + col + '"/>' : ''); }
   function mixc(a, b, k){ var p = function(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }, x = p(a), y = p(b);
     return 'rgb(' + x.map(function(v, i){ return Math.round(mix(v, y[i], k)); }).join(',') + ')'; }
@@ -1128,22 +1128,24 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       var on = i === 1 ? E.out3(P(t, A.turn1, A.turn1 + .4)) * (1 - (live ? E.inOut3(P(t, A.slide, A.slide + .4)) : 0)) : i === 0 && live ? E.out3(P(t, A.turn2, A.turn2 + .4)) : 0;
       var pk = live ? Math.max(Math.sin(Math.PI * P(t, A.knobs + .05 + i * .1, A.knobs + .3 + i * .1)), 0) : 0;   // each knob lifts as it is named
       var hi = live && i === 0 && P(t, A.turn2, A.turn2 + .2) > 0 ? COB : null;
-      kh += knob(kp[0], kp[1], mix(26, 20, k) * (1 + .12 * pk), -100 * on, hi); }
+      kh += knob(kp[0], kp[1], mix(26, 32, k) * (1 + .12 * pk), -100 * on, hi); }
     D.knobs.innerHTML = kh;
     // flames: the wrong one (front-right) from 0.42 s until the 2nd knob turns off on the slide; the right one under the pan at the payoff
     var f1 = E.back(P(t, A.ign1, A.ign1 + .25), 1.3) * (1 - (live ? E.inOut3(P(t, A.slide + .05, A.slide + .4)) : 0));
     var f2 = live ? E.back(P(t, A.ign2, A.ign2 + .3), 1.3) : 0;
     D.flames.innerHTML = flame(BUR.FR, f1, t, 18, 50, D.id) + flame(BUR.BL, f2, t, 60, 86, D.id);
     // the pan: cold water still; once lit, bubbles and a shimmer
-    var bh = ''; if (f2 > 0) for (var b = 0; b < 14; b++) { var ph = ((t - A.ign2) * (1.2 + rnd(b) * .8) + rnd(b + 9)) % 1, bx = 165 + (rnd(b + 3) - .5) * 96, by = 392 + (rnd(b + 5) - .5) * 96;
-      if (Math.hypot(bx - 165, by - 392) < 54 && t > A.ign2 + .15 + rnd(b) * .4) bh += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="' + (2 + 5 * ph).toFixed(1) + '" fill="none" stroke="rgba(255,255,255,' + (.7 * (1 - ph)).toFixed(2) + ')" stroke-width="2"/>'; }
+    var bh = ''; if (f2 > 0) for (var b = 0; b < 14; b++) { var ph = ((t - A.ign2) * (1.2 + rnd(b) * .8) + rnd(b + 9)) % 1, bx = 165 + (rnd(b + 3) - .5) * 96, by = 372 + (rnd(b + 5) - .5) * 96;
+      if (Math.hypot(bx - 165, by - 372) < 50 && t > A.ign2 + .15 + rnd(b) * .4) bh += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="' + (2 + 5 * ph).toFixed(1) + '" fill="none" stroke="rgba(255,255,255,' + (.7 * (1 - ph)).toFixed(2) + ')" stroke-width="2"/>'; }
     D.bub.innerHTML = bh; D.wat.setAttribute('fill', mixc('#7a8a96', '#8fa3b5', f2 > 0 ? cl(f2) : 0));
     // the fault ring around the wrong flame (vermilion, drawn in 0.3 s), leaving on the slide; the "?" on the cold pan
     var rg = cl(P(t, A.ring - .2, A.ring + .1)) * (1 - (live ? E.inOut3(P(t, A.spag - .3, A.spag)) : 0)), mh = '';
     if (rg > 0) mh = '<ellipse cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" rx="76" ry="72" stroke="' + RED + '" stroke-width="6" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * rg).toFixed(1) + ' 200" transform="rotate(-100 ' + BUR.FR[0] + ' ' + BUR.FR[1] + ')"/>';
+    var pk2 = live ? E.out3(P(t, A.untangle - .1, A.untangle + .35)) : 0;
+    if (pk2 > 0) mh += '<rect x="' + (186 - 8 * (1 - pk2)).toFixed(1) + '" y="' + (568 - 8 * (1 - pk2)).toFixed(1) + '" width="' + (168 + 16 * (1 - pk2)).toFixed(1) + '" height="' + (154 + 16 * (1 - pk2)).toFixed(1) + '" rx="22" fill="rgba(35,72,224,' + (.1 * pk2).toFixed(3) + ')" stroke="' + COB + '" stroke-width="3" opacity="' + pk2.toFixed(3) + '"/>';
     D.mark.innerHTML = mh;
     var qk = E.back(P(t, A.qm, A.qm + .3), 1.6) * (1 - (live ? E.inOut3(P(t, A.slide - .2, A.slide + .15)) : 0)), wob = Math.sin(t * 5.2) * 6;
-    D.qm.style.left = '146px'; D.qm.style.top = '330px'; D.qm.style.opacity = qk > 0 ? 1 : 0; D.qm.style.transform = 'scale(' + Math.max(qk, 0).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
+    D.qm.style.left = '146px'; D.qm.style.top = '310px'; D.qm.style.opacity = qk > 0 ? 1 : 0; D.qm.style.transform = 'scale(' + Math.max(qk, 0).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the lines: spaghetti draw on "So you guess", straighten on "like", vermilion -> cobalt
     var lh = '';
     if (live) for (var j = 0; j < 4; j++) { var g = E.inOut3(P(t, A.spag + j * .14, A.spag + j * .14 + .45)), u = E.inOut3(P(t, A.untangle, A.untangle + .45));
@@ -1153,21 +1155,21 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var hh = '';
     var h1o = live ? E.inOut3(P(t, A.leave, A.leave + .45)) : 0, tw1 = -14 * E.out3(P(t, A.turn1, A.turn1 + .4));
     if (h1o < 1) hh += hand(ROW[1][0], ROW[1][1] + 420 * h1o, tw1, 1);
-    if (live) { var h2i = E.out3(P(t, A.hand2, A.hand2 + .45)), h2o = E.inOut3(P(t, A.match - .4, A.match + .05)), tw2 = -14 * E.out3(P(t, A.turn2, A.turn2 + .4));
-      if (h2i > 0 && h2o < 1) hh += hand(SQ.BL[0], SQ.BL[1] + 420 * (1 - h2i) + 420 * h2o, tw2, 1); }
+    if (live) { var h2i = E.out3(P(t, A.hand2, A.hand2 + .45)), h2o = E.inOut3(P(t, A.match + .7, A.match + 1.15)), tw2 = -14 * E.out3(P(t, A.turn2, A.turn2 + .4));
+      if (h2i > 0 && h2o < 1) hh += hand(SQ.BL[0], SQ.BL[1] + 420 * (1 - h2i) + 420 * h2o, tw2, 1, .88); }
     D.hand.innerHTML = hh;
     // steam: soft puffs rising off the pan (toward the viewer: they grow and drift up-right, fading)
     var sh = ''; if (live && t > A.steam) for (var s = 0; s < 9; s++) { var ph2 = ((t - A.steam) * .55 + s / 9) % 1, born = t - A.steam > s / 9 / .55 ? 1 : 0;
-      if (!born) continue; var sx = 165 + (rnd(s) - .5) * 60 + 50 * ph2 + 10 * Math.sin(t * 2 + s), sy = 392 - 140 * ph2, sr = 18 + 40 * ph2;
+      if (!born) continue; var sx = 165 + (rnd(s) - .5) * 60 + 50 * ph2 + 10 * Math.sin(t * 2 + s), sy = 372 - 140 * ph2, sr = 18 + 40 * ph2;
       sh += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + sr.toFixed(1) + '" fill="rgba(255,255,255,' + (.42 * Math.sin(Math.PI * ph2)).toFixed(3) + ')" filter="url(#bl' + D.id + ')"/>'; }
     D.steam.innerHTML = sh;
     // the hook rides: up off the counter as the camera goes in on the knobs; the end line rises word by word in its place
-    var zq = live ? E.inOut3(P(t, A.knobs - .45, A.knobs + .15)) * (1 - E.inOut3(P(t, A.so - .45, A.so + .1))) + E.inOut3(P(t, A.hand2 - .1, A.hand2 + .4)) : 0;   // up for the knob close-up, back down over the spaghetti, up again for the end line
+    var zq = live ? E.inOut3(P(t, A.knobs - .45, A.knobs + .15)) * (1 - E.inOut3(P(t, A.so - .45, A.so + .1))) + E.inOut3(P(t, A.slide - .4, A.slide + .1)) : 0;   // up for the knob close-up, back down over the spaghetti, up again for the end line
     D.hk.style.transform = 'translateY(' + (-300 * zq).toFixed(1) + 'px)';
     var hz = 1 + .04 * Math.sin(Math.PI * P(t, A.wrong - .05, A.wrong + .35)); D.hk.querySelector('em').style.display = 'inline-block'; D.hk.querySelector('em').style.transform = 'scale(' + hz.toFixed(3) + ')';
-    var stk = live ? E.inOut3(P(t, A.untangle + .15, A.untangle + .5)) : 0; D.st.style.transform = 'scaleX(' + stk.toFixed(3) + ')'; D.st.style.opacity = stk > 0 ? 1 : 0;
+    var stk = live ? E.inOut3(P(t, A.turns - .05, A.turns + .3)) : 0; D.st.style.transform = 'scaleX(' + stk.toFixed(3) + ')'; D.st.style.opacity = stk > 0 ? 1 : 0;
     var an = live ? [A.knobs3, A.knobs3 + .22, A.match] : [99, 99, 99];
-    for (var w = 0; w < D.end.length; w++) { var ue = E.out3(P(t, an[w] - .05, an[w] + .25)); D.end[w].style.transform = 'translateY(' + ((1 - ue) * 120).toFixed(1) + 'px)'; }
+    for (var w = 0; w < D.end.length; w++) { var ue = E.out3(P(t, an[w] - .05, an[w] + .25)); D.end[w].style.transform = 'translateY(' + ((1 - ue) * 120).toFixed(1) + 'px)'; D.end[w].style.visibility = ue > 0 ? 'visible' : 'hidden'; }
     // depth: the jar (back) and the spoon (front) move against the camera (parallax)
     var c = cam(t), px = (c[0] - 270), py = (c[1] - 480);
     D.jar.style.transform = 'translate(' + (px * .25).toFixed(1) + 'px,' + (py * .25).toFixed(1) + 'px)';
