@@ -10,9 +10,9 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 ## Waiting on the client (decide)
 | # | item | since | review date | owner chat's recommendation |
 |---|---|---|---|---|
-| 1 | Restart the daily chain paused on 6 Dec: refs + market (16:23), refs check (16:53), evening build for tomorrow (17:37), hourly stall check. Paused for the Mon-Tue handoff; nobody asked to resume. | 6 Dec | 10 Dec | Restart, as fresh-session tasks (the old ones are bound to the old owner chat). The Thu 10 owner chat does it. |
-| 2 | Reach audit (our latest Instagram numbers: what got reach this week) + fresh market study, before the next builds. About $8. | 9 Dec | 10 Dec | Yes, before the Fri 11 evening build. |
-| 3 | Week check / weekly reach audit: the 8 Dec one never ran (paused). Make it weekly at the limit reset (Wed). | 8 Dec | 10 Dec | Yes, weekly, about $3. |
+| 1 | CLIENT YES 9 Dec 23:00, Thu 10 owner chat DOES IT FIRST: restart the daily chain paused on 6 Dec: refs + market (16:23), refs check (16:53), evening build for tomorrow (17:37), hourly stall check. Paused for the Mon-Tue handoff; nobody asked to resume. | 6 Dec | 10 Dec | Restart, as fresh-session tasks (the old ones are bound to the old owner chat). The Thu 10 owner chat does it. |
+| 2 | CLIENT YES 9 Dec 23:00, RUNNING tonight: reach audit (our latest Instagram numbers: what got reach this week) + fresh market study, before the next builds. About $8. | 9 Dec | 10 Dec | Yes, before the Fri 11 evening build. |
+| 3 | CLIENT YES 9 Dec 23:00, Thu 10 owner chat creates it: weekly reach audit (Wed after the limit reset, sonnet, about $3; it updates design/what-works.md and feeds the week plan). Week check / weekly reach audit: the 8 Dec one never ran (paused). Make it weekly at the limit reset (Wed). | 8 Dec | 10 Dec | Yes, weekly, about $3. |
 
 ## Running now
 | # | item | started | due | cap |
