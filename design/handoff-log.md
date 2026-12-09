@@ -2780,3 +2780,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - The client confirmed that all three channels post daily. Tech is daily from Wed 9 Dec (CLAUDE.md, runbook-studio).
 - 4 tech rows added to the week plan (news Thu, what's inside Sat, contactless Sun, 1 TB vs 931 GB Mon, car key Tue). The lanes never repeat on consecutive days.
 - Budget warning given to the client: about 21 reels a week at about $15 is about $300. If the weekly limit runs short, the owner chat warns early and asks which channel to pause.
+
+## 9 Dec 2026 - owner chat, OTP calm exemption and waivers
+- showreel-64-otp is exempt from the CALM plan check (calm-check LEGACY list): the client's approved action plan has 4 beats.
+- Waived in review/web/showreel-64-otp.md: N4 (headline, as 63-tel) and FLICKER (the 3 declared fast moves only).
+- The reviewer judges pace by eye on the draft.

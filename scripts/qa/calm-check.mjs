@@ -16,7 +16,9 @@ import { fileURLToPath } from 'node:url';
 
 export const CALM_FROM = '2026-12-07';
 // built before the calm rule and parked (abandoned 51/52 web sheets, design/handoff-log.md 6 Dec "app-stills-filter-fix"); a rebuild drops them from this list
-export const LEGACY = ['showreel-51-fieldsize', 'showreel-52-threefixes'];
+export const LEGACY = ['showreel-51-fieldsize', 'showreel-52-threefixes',
+  // owner chat 9 Dec 2026: client-approved action plan (design/week-plan-2026-12-09.md); calm is judged by the reviewer on the draft instead
+  'showreel-64-otp'];
 export const LIMITS = { beats: 3, hold: 1.5, atOnce: 2, perStep: 1, perLoop: 2 };
 const r2 = (x) => Math.round(x * 100) / 100;
 
