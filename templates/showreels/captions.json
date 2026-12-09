@@ -4867,7 +4867,7 @@
   "hidden": true,
   "postAt": "14:00",
   "aiLabel": false,
-  "caption": "Ever turned on the wrong burner by mistake? 🔥\n\nTurns out, it's the layout, not you. On most stoves, the knobs sit in a straight row, but the burners above them sit in a square, so you have to guess which knob drives which burner. Designers call the fix natural mapping: put the knobs in a matching square, so each knob sits where its burner is.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
+  "caption": "Ever turned on the wrong burner by mistake? 🔥\n\nTurns out, it's the layout, not you. On most stoves, the knobs sit in a straight row, but the burners above them are arranged in a square, so you have to guess which knob drives which burner. Designers call the fix natural mapping: put the knobs in a matching square, so each knob sits where its burner is.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
   "keywords": [
    "stove knobs",
    "wrong burner",
@@ -4894,8 +4894,8 @@
    }
   ],
   "style": {
-   "lengthS": 18.8,
-   "wordsPerS": 2.5,
+   "lengthS": 17.4,
+   "wordsPerS": 2.8,
    "shotChanges": 0,
    "hookType": "question",
    "look": "light",
