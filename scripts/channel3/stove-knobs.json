@@ -11,15 +11,15 @@
  "vignette": false,
  "cover": 1.0,
  "voice": {
-  "text": "Wait, the wrong burner is on? The knobs, in a row. The burners, in a square. So, every time, you guess. Turns out, place the knobs like the burners. Knobs that match the burners, no labels needed.",
+  "text": "Wait. The knobs sit in one straight row. But the burners sit in a square. So every time, you have to guess. Turns out, place the knobs like the burners. Knobs that match the burners need no labels.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   0.7,
-   0.7,
-   0.7,
-   0.75,
-   1.2
+   0.45,
+   0.8,
+   0.8,
+   0.8,
+   1.15
   ]
  },
  "experiment": {
