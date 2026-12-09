@@ -4911,13 +4911,13 @@
   "format": "quickmyth",
   "device": "phone",
   "aiLabel": false,
-  "concept": "Lane 1, what's inside: why phones have three cameras. A drawn phone back in 3D with its camera bump (frame 0, tags .5x / 1x / 5x by the lenses, 'Why 3?'); one street scene above zooms at the lenses' real ratios (13 / 24 / 120 mm) as each lens lights in turn (1x, then 5x by 3 s); the tags turn to 13 / 24 / 120 mm on 'Each lens can't zoom'; 'Swap.' ultra wide, main, telephoto on their words; 'Fold.' the phone turns and its back glass hinges open, rays from the street enter the 5x lens and the light folds inside the tetraprism to a sensor on its side; a sideways push to three compare cards (zoom, field-of-view wedge 120 deg / to scale / 20 deg, 13 / 24 / 120 mm, 48 / 48 / 12MP), 'one zoom' lights them in turn; back to frame 0. About 17.1 s, 0 cuts. Source: Apple, iPhone 16 Pro Tech Specs, read 9 Dec 2026.",
+  "concept": "Lane 1, what's inside: why phones have three cameras (rework 9 Dec, CLEAR script). A drawn phone back in 3D whose camera bump builds itself from 0 s (plate, rings, glass, LiDAR, flash, tags .5x / 1x / 5x) under 'Why 3?'; a light sweep on 'three'; one street scene above zooms 0.5x -> 5x as each lens lights (answer by about 3 s); 'Fixed.' the tags turn to 13 / 24 / 120 mm, the zoom bumps and fails on 'can't zoom', a real zoom lens slides in and telescopes on 'camera'; 'Switch.' each lens takes over on its word with its own sweep (0.5x, 1x, 5x, the clock fills the frame); 'Fold.' the phone turns, its glass hinges open, a straight 120 mm tube overflows the body on 'won't fit' and folds into the tetraprism, a bold beam bounces 4 times to the sensor on 'folds the light inside'; a sideways push to three compare cards (zoom, field-of-view wedge, focal length, MP), 'one smooth zoom' runs a dot across them; back to frame 0. About 20 s, 0 cuts. Source: Apple, iPhone 16 Pro Tech Specs, read 9 Dec 2026.",
   "experiment": {
    "id": "tech-lab-test",
    "change": "the mini-ports outcome on a new lane: one real-looking object that physically changes (lenses light, the glass hinges open, light folds inside), three things compared",
    "vs": "showreel-tech-mini-ports"
   },
-  "caption": "Why does your phone have three cameras? Because none of them can zoom. 📷\n\nA phone lens is fixed, so the phone swaps lenses instead: 0.5x is the 13 mm Ultra Wide, 1x is the 24 mm main camera, and 5x is the 120 mm Telephoto.\n\nA 120 mm lens is far too long for a phone this thin, so the 5x uses a tetraprism: the light is folded inside the body before it reaches the sensor.\n\nSource: Apple, iPhone 16 Pro Tech Specs (support.apple.com/en-us/121031), Camera, read 9 Dec 2026: 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, ƒ/2.8, 20° field of view, tetraprism design. The phone is drawn by us as an example.\n\nWhich lens do you use most? 👇 Send this to the friend who always zooms in.",
+  "caption": "Why does your phone have three cameras? Because a thin phone lens can't zoom like a real camera. 📷\n\nSo the phone switches to a different lens as you zoom: 0.5x is the 13 mm Ultra Wide, 1x is the 24 mm main camera, and 5x is the 120 mm Telephoto.\n\nThe longest lens won't fit in a phone this thin, so the 5x uses a tetraprism: the light is folded inside the body before it reaches the sensor. Together, the three lenses feel like one smooth zoom.\n\nSource: Apple, iPhone 16 Pro Tech Specs (support.apple.com/en-us/121031), Camera, read 9 Dec 2026: 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, ƒ/2.8, 20° field of view, tetraprism design. The phone and the zoom lens are drawn by us as examples.\n\nWhich lens do you use most? 👇 Send this to the friend who always zooms in.",
   "keywords": [
    "iphone camera",
    "three cameras phone",
@@ -4935,8 +4935,8 @@
    "#gadgets"
   ],
   "style": {
-   "lengthS": 17.1,
-   "wordsPerS": 2.2,
+   "lengthS": 20.0,
+   "wordsPerS": 2.35,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
@@ -4946,7 +4946,7 @@
    "source": "plan"
   },
   "cover": {
-   "t": 0.4,
+   "t": 1.2,
    "lines": [
     "Why 3 cameras?",
     "One zoom."
