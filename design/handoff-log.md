@@ -2940,6 +2940,11 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Builders for 10 and 11 Dec: skip gate in the direction card, one fault per reel, a send line at the end. Unsettled (under 24 h) and left out: web otp, tech three-cams, Turns Out stove-knobs; re-read at 24 h.
 - open-items #2 closed. Staged only, not committed.
 
+## 2026-12-09 evening · tech builder · showreel-tech-ear-note to stills (Thu 10 Dec, lane 4 news)
+- Pick: Nothing Ear (note), launched 8 Dec 2026 (us.nothing.tech/products/ear-note): the case has a RECORD button, two mics (Super Mic) record in-person talk from up to 16 ft, the app turns it into text. Other candidates: Motorola Signature 27 India (9 Dec, a phone), Insta360 Ace Pro 3 (1 Dec, outside the window).
+- Built: scripts/explainer/tech-ear-note.html/.json (three-cams kit + premium kit), captions.json entry hidden, direction card, review file with the SCRIPT line, review/tech/showreel-tech-ear-note.stills.jpg and .detail.jpg. Local stills checks clean, preflight voice fits (HOOK PACE flags the 8-word hook the brief asks for), npm run check passes.
+- Lesson: nothing.tech cannot be fetched from a session (DNS refused); facts came from search snippets of the maker's pages (allowed_domains). Chips (flying words) must stay off text panels: above the panel they overlap, so they become dots that enter its edge.
+- Left: owner chat CLEAR, VISUAL GRADE, DETAIL STILLS approval; draft 1 tomorrow morning. Staged only, not committed.
 ## 9 Dec 2026, evening - web builder: showreel-65-lazy (Thu 10 Dec), to stills (staged only)
 - Week plan Thu 10 web, LIGHT day (9 Dec otp was dark). Built from the starter (gold tabwiggle) with the premium kit for every object and move; shutter 0.1, grain 1.
 - Script (CLEAR, waiting for the owner chat): "Why does this page load forty photos you never see? They all download at once, before you scroll. Add loading equals lazy to the photos further down. Now each photo waits until you scroll near it. Every major browser supports it, so send this to your dev." 47 words, DUR 19.4 s, preflight voice ends about 17.4 s, 2.7 words/s overall.

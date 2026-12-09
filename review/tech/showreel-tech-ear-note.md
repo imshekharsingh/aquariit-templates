@@ -1,0 +1,36 @@
+# Review: showreel-tech-ear-note (tech, postOn 2026-12-10 postAt 14:00 IST, hidden until CRITIC: READY)
+
+Lane 4, "This week's tech news, explained" (design/week-plan-2026-12-09.md, Thu 10).
+
+## The pick (builder, 9 Dec evening)
+Window 2-9 Dec 2026, physical product that visibly changes, official maker page. Candidates:
+1. **Nothing Ear (note)** (launched 8 Dec 2026): earbuds whose charging case has a RECORD button and records in-person talk (Super Mic, two mics, up to 16 ft); the app turns it into text. Official: https://us.nothing.tech/products/ear-note. The lid opens, the buds rise, the record light turns on. **PICKED**: frame-0 hook everyone knows (words in a meeting are lost), sendable payoff (send to the colleague who never takes notes).
+2. Motorola Signature 27, India launch 9 Dec 2026 (a phone; little that changes physically on screen; no maker page read).
+3. Insta360 Ace Pro 3 (China, 1 Dec 2026, one day before the window; the PlayStation Portal Player, announced 9 Nov, on sale 10 Dec, is also outside it).
+Not a repeat: captions.json has no Nothing, recorder or meeting-notes reel (8 Dec ear-seal was about AirPods tips).
+Facts (maker's page, read 9 Dec 2026, via search snippets: nothing.tech cannot be fetched from this session's network): case record button "Press and hold, Start / stop recording"; "Press RECORD to use Super Mic when you're in-person"; "Super Mic W/ Dual Microphones Records Up to 16 ft"; "up to 28 hours (Standard)" recording; transcription in the Essential app. Recording light: nothing.tech/essential-privacy. Launch date 8 Dec from launch coverage (Android Authority and others), not on screen.
+
+## 5-beat action plan
+1. 0-3.4 s HOOK "Notes?": the meeting's words fly off speakers A, S, L and dissolve past a metal case that builds itself (body, RECORD and TALK, mics, light, name).
+2. 3.4-7.0 s OPEN "Ear (note)": the lid swings up on its hinge, the buds rise out, "press and hold" points at RECORD; the lid shuts.
+3. 7.0-10.9 s RECORD "16 ft.": a tap ring presses RECORD, the light turns red, both mics wake, voice lines reach them, "up to 16 ft"; the words now fly into the mics.
+4. 10.9-14.2 s TEXT "Text.": a transcript panel slides up out of the case, its live waveform morphs into lines of text.
+5. 14.2-18.35 s WRITTEN "Written.": the hook's words land in the transcript (rows 3 and 4 write themselves), a sweep on "every word", the tick on "written"; the loop returns to frame 0.
+
+SCRIPT (for owner chat CLEAR check): What if your earbuds case could take notes? The new Nothing Ear note case has a record button. Press it, and two mics hear voices sixteen feet away. Then the app turns the recording into text. You just listen, and every word gets written down.
+(45 words, 5 sentences of 8-10 words; voice.at 0.25 / 3.55 / 7.17 / 11.07 / 14.28; estimated end 17.0 s of 18.35 s; about 2.45 words/s of reel.)
+
+## Build (builder, 9 Dec)
+- Scene scripts/explainer/tech-ear-note.html (the mini-ports / three-cams explainer kit plus the premium kit inlined), config scripts/explainer/tech-ear-note.json (dur 18.35, max_len 22, shutter 0.1, grain 1), captions.json entry (postOn 2026-12-10, postAt 14:00, xray, audio, hidden true), direction card review/tech/showreel-tech-ear-note.direction.md.
+- Started from the current tech level (tech-three-cams), not `node scripts/starter.mjs tech` (that copies the retired ai-memory kit scene); the direction card follows the starter's template.
+- Premium kit: every entrance, sweep, pointer, tap ring, pulse and the morph; window.PK_PROBLEMS empty. Hand-driven with PK.EASE: the case rising from its shadow, the lid hinge, the words, the waveform, the loop.
+- Stills: review/tech/showreel-tech-ear-note.stills.jpg (28 frames at 270 px from 1080 x 1920).
+- Detail stills: review/tech/showreel-tech-ear-note.detail.jpg (24 rows, 1:1 crops of 1080 x 1920 frames: every object's entrance at start, middle and end, every title and the caption).
+- Fixed after my own look against tech-mini-ports: the case too small with an empty lower frame (now 73 % of the width, SUBJECT FILL 55 %); the lid read as a flat bar (now it swings up behind the buds); words crossing the caption and the transcript (now they rise less, and become red dots that enter the panel's edge); two words stacking on the way to the mic (half as many); tiny shrunken words on the mic grille (they fade earlier); the pointer arrow under the tap ring (it leaves first); the payoff hold under 0.5 s (now 0.95 s).
+
+## Local checks (9 Dec)
+- stills.mjs: EMPTY FRAMES none, STATIC STRETCH none, SUBJECT FILL 55 %, TEXT FIT ok, SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear, SUBTITLES ok, FLOW cuts 0 / dead runs none / continuity 95 % / strobes 0, ELEMENT SOUND 100 %.
+- preflight voice: fits (45 words, 2.6 overall simulated), SENTENCE PACE ok (4.4), CONTRAST 4.7:1; HOOK PACE flags the 8-word first sentence (the brief asks 8-12 words; the owner chat decides: keep, or "Can your earbuds case take notes?" at 6 words).
+
+Waiting for: owner chat CLEAR on the script, VISUAL GRADE, DETAIL STILLS approval. Draft 1 tomorrow morning.
+SCRIPT: CLEAR (owner chat 9 Dec 2026). DETAIL STILLS: APPROVED 2026-12-09 ON ONE HARD CONDITION (owner chat): every fact (the product name Nothing Ear (note), the 8 Dec launch, the record button on the case, two mics, voices up to 16 ft, the app transcribing to text) must be confirmed on Nothing's official page (us.nothing.tech/products/ear-note) through the Sources workflow BEFORE the draft. Tonight the facts come only from search snippets, because the network blocked nothing.tech. If any fact does not match, fix the script; if the product cannot be confirmed, do not draft: message the owner chat and use the week plan's fallback. The case is drawn as an illustration, not a copy of Nothing's design; make no claim about its look.
