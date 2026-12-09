@@ -11,7 +11,7 @@ ok('the words inside a sentence are not an override', overrideOf('The owner may 
 ok('a line with no render number is not an override', overrideOf('OWNER OVERRIDE: post it') === null);
 // wiring: the journey makes the reel ready from it, the app labels it, the Worker lets a held reel post only with it
 const j = readFileSync('src/journey.js', 'utf8'), w = readFileSync('src/worker.js', 'utf8'), app = readFileSync('templates/index.html', 'utf8');
-ok('journey: ready = override with a finished video, else all three stages green', /const override = !!rv\.override && st\.render\.s === 'done', ok = override \|\| \(st\.render\.s === 'done' && st\.checks\.s === 'done' && st\.critic\.s === 'done'\)/.test(j));
+ok('journey: ready = override with a finished video, else a finished video with a fresh CRITIC: READY (9 Dec 2026: the reviewer decides, not the run)', /const override = !!rv\.override && st\.render\.s === 'done', ok = override \|\| \(st\.render\.s === 'done' && st\.critic\.s === 'done'\)/.test(j));
 ok('journey: the reel carries the override flag', /held, override,/.test(j));
 ok('app: the card shows the "Owner override" label', /'Owner override'/.test(app) && /overrideOn\(s\.name\)/.test(app));
 ok('Worker: a hidden reel posts only with the override', /if \(m\.hidden && !ovr\)/.test(w));

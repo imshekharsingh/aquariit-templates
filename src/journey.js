@@ -125,7 +125,9 @@ export function criticOf(verdict, rest) {
 }
 // 28 Nov 2026: a check the independent critic waived in the review file ("NUMBERS WAIVER (critic, 28 Nov 2026): ..."); a builder's waiver (no "(critic") counts for nothing
 export function waiversOf(text) {
-  const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m && m[1] !== 'ENDING') w.add(m[1]); }   // 29 Nov 2026: a cut ending can never be waived (showreel-53-formfixes: a waived PACE hid it)
+  const w = new Set(); for (const l of String(text || '').split('\n')) { const m = /^\s*(?:\d+\.\s*)?([A-Z]{3,10}) WAIVER \(critic\b/.exec(l); if (m && m[1] !== 'ENDING') w.add(m[1]); }
+  // 9 Dec 2026: the owner chat's line 'WAIVED: CHECK CHECK ... (who, why)' (the same regex as scripts/draft.mjs and preflight-all.mjs); owner checks (N7) too
+  const wl = /^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m.exec(String(text || '')); if (wl) for (const c of wl[1].trim().split(/\s+/)) if (c && c !== 'ENDING') w.add(c);   // 29 Nov 2026: a cut ending can never be waived (showreel-53-formfixes: a waived PACE hid it)
   return [...w];
 }
 // 3 Dec 2026: the owner's own line in a review file, 'OWNER OVERRIDE: post render <n> (<date>)': that reel shows as Ready to post (and Post now works) without CRITIC: READY.
@@ -192,8 +194,9 @@ export function qaStage(render, qaRun, rv, rStage) {
   if (pick && pick.live) return { s: 'now', t: 'Running the checks', at: pick.at, live: true };
   if (pick && pick.ok) return { s: 'done', t: 'Output QA PASS', at: pick.at };
   if (pick && pick.fail) {   // every failing check waived by the critic = done (any unwaived failing check still fails)
-    const lines = pick.fail.map((x) => String(x).replace(/^[-*\s]+/, '')), names = [...new Set(lines.map((x) => (/^([A-Z]{3,10}): /.exec(x) || [])[1]).filter(Boolean))];   // the GitHub annotation reads "- NUMBERS: ..."
-    if (names.length && lines.every((x) => /^[A-Z]{3,10}: /.test(x)) && names.every((n) => rv && (rv.waivers || []).includes(n))) return { s: 'done', t: 'Output QA PASS (waived by the reviewer)', at: pick.at };
+    const nameOf = (x) => (/^([A-Z]{3,10}): /.exec(x) || /^OWNERCHECK (N\d+) FAIL\b/.exec(x) || [])[1];   // an Output QA line or an owner-check line (9 Dec 2026: a waived N7 showed as failing)
+    const lines = pick.fail.map((x) => String(x).replace(/^[-*\s]+/, '')), names = [...new Set(lines.map(nameOf).filter(Boolean))];   // the GitHub annotation reads "- NUMBERS: ..."
+    if (names.length && lines.every((x) => nameOf(x)) && names.every((n) => rv && (rv.waivers || []).includes(n))) return { s: 'done', t: 'Output QA PASS (waived by the reviewer)', at: pick.at };
     if (!lines.length && rv && (rv.qaNames || []).length && rv.qaNames.every((n) => (rv.waivers || []).includes(n))) return { s: 'done', t: 'Output QA PASS (waived by the reviewer)', at: pick.at };   // the run's failure lines were not readable: the review file names the failed checks and the reviewer waived every one
     return { s: 'fail', ...qaReason(pick.fail), at: pick.at }; }
   if (rStage.s === 'now') return { s: 'wait', t: 'After the render' };
@@ -213,24 +216,25 @@ export function criticStale(critic, ver, reviewAt) {
 export function reelState({ st, ver, critic, criticAt, posted, hidden, slot, day, today, due, now }) {
   const n = ver ? ver.v : null, nextV = n ? 'v' + (n + 1) : 'a new version', thisV = n ? 'v' + n : 'the video';
   if (posted) return { k: 'posted', t: 'Posted', next: 'Nothing to do.' };
-  const ready = st.ready && st.ready.s === 'done';
+  // the reviewer's verdict counts for this version when it names it ("(v3)"), or, naming none, when the review file changed after the render
+  const fits = critic && (!ver || (critic.v != null ? critic.v === n : !criticAt || Date.parse(criticAt) >= Date.parse(ver.at)));
+  // 9 Dec 2026: CRITIC: READY on this version decides Ready (the reviewer confirms the final after the checks and the waivers); a failed run no longer wins over it
+  const ready = (st.ready && st.ready.s === 'done') || !!(fits && critic.ready && st.render && st.render.s === 'done');
+  function readyState() { const d = new Date(Date.parse(`${day}T12:00:00Z`)), when = day === today ? '' : ` on ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;
+    return { k: 'ready', t: `Ready to post at ${slot} IST${when}`, next: hidden ? 'The studio lifts the hold, then tap Post now.' : now < due ? `Tap Post now at ${slot} IST.` : `The ${slot} IST slot has passed: tap Post now.` }; }
+  if (ready) return readyState();
   if (!ready && now > Date.parse(`${day}T21:00:00+05:30`)) return { k: 'held', t: 'Held — not posting', why: ver && ver.checks === 'failed' ? ver.fails || [] : [], next: 'Not clear by 21:00 IST, so it does not post. The studio reports why and picks a new day.' };
   if (st.render.s === 'now') return null;
   if (!ver && st.render.s !== 'done' && st.render.s !== 'fail') return null;
-  if (st.render.s === 'fail' && !ver) return { k: 'fixing', t: 'Checks failed — being fixed', why: ['The video did not finish: ' + String(st.render.why || st.render.t || '').slice(0, 120)], next: 'The builder fixes it and renders again.' };
+  if (st.render.s === 'fail' && !ver) return { k: 'fixing', t: 'Checks failed — being fixed', why: ['The video did not finish: ' + String(st.render.why || st.render.t || '').slice(0, 120)], next: 'The studio fixes it and makes it again.' };
   // the newest version's checks: the manifest, unless the run's own result says more (a check the reviewer waived, or a manifest left on pending)
   let checks = ver ? ver.checks : st.checks.s === 'done' ? 'passed' : st.checks.s === 'fail' ? 'failed' : 'pending';
   if (ver && checks === 'failed' && /waived/i.test(st.checks.t || '')) checks = 'passed';
   if (ver && checks === 'pending' && (st.checks.s === 'done' || st.checks.s === 'fail') && !st.checks.live) checks = st.checks.s === 'done' ? 'passed' : 'failed';
   if (checks === 'failed') { const why = ver && ver.fails && ver.fails.length ? ver.fails.slice(0, 3) : plainFails([st.checks.why || String(st.checks.t || '').replace(/^Failed:\s*/, '')]);
-    return { k: 'fixing', t: 'Checks failed — being fixed', why, next: `The builder fixes it and renders ${nextV}; the checks run again.` }; }
+    return { k: 'fixing', t: 'Checks failed — being fixed', why, next: `The studio fixes it and makes ${nextV}.` }; }
   if (checks !== 'passed') return { k: 'checking', t: 'Checks running', next: `Wait a few minutes: the checks on ${thisV} are running.` };
-  // the reviewer's verdict counts for this version when it names it ("(v3)"), or, naming none, when the review file changed after the render
-  const fits = critic && (!ver || (critic.v != null ? critic.v === n : !criticAt || Date.parse(criticAt) >= Date.parse(ver.at)));
-  if (fits && !critic.ready) return { k: 'fixing', t: 'Checks failed — being fixed', why: [('Reviewer: ' + (critic.why || 'see the review file.')).slice(0, 240)], more: critic.more || '', next: `The builder fixes what the reviewer found and renders ${nextV}.` };
-  if ((fits && critic.ready) || ready) {
-    const d = new Date(Date.parse(`${day}T12:00:00Z`)), when = day === today ? '' : ` on ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`;
-    return { k: 'ready', t: `Ready to post at ${slot} IST${when}`, next: !ready && hidden ? 'The builder lifts the hold, then tap Post now.' : now < due ? `Tap Post now at ${slot} IST.` : `The ${slot} IST slot has passed: tap Post now.` }; }
+  if (fits && !critic.ready) return { k: 'fixing', t: 'Checks failed — being fixed', why: [('Reviewer: ' + (critic.why || 'see the review file.')).slice(0, 240)], more: critic.more || '', next: `The studio fixes what the reviewer found and makes ${nextV}.` };
   return { k: 'review', t: 'Waiting for review', next: `A fresh reviewer watches ${thisV} and writes READY or NOT READY.` };
 }
 
@@ -267,7 +271,7 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
     st.critic = staleCritic ? { s: 'wait', t: 'Waiting for the critic on v' + ver0.v } : rv.critic ? (rv.critic.ready ? { s: 'done', t: 'READY' } : { s: 'fail', t: 'Not ready', why: rv.critic.why || 'See the review file.', more: rv.critic.more || '' })
       : { s: 'wait', t: st.checks.s === 'done' ? 'Waiting for the critic' : 'After the checks' };
     const postedAt = uploaded[name] || (media[name] && media[name].posted_at) || null;
-    const override = !!rv.override && st.render.s === 'done', ok = override || (st.render.s === 'done' && st.checks.s === 'done' && st.critic.s === 'done');
+    const override = !!rv.override && st.render.s === 'done', ok = override || (st.render.s === 'done' && st.critic.s === 'done');   // 9 Dec 2026: a fresh CRITIC: READY decides (the reviewer judged the final with the checks and waivers in front of it)
     const held = !!m.hidden && !postedAt && !override;
     st.ready = held ? { s: 'wait', t: 'Held until its reviewer passes' } : postedAt || ok ? { s: 'done', t: 'Post at ' + slot + (m.postOn === today ? ' today' : '') } : now > due ? { s: 'fail', t: 'Slot ' + slot + ' passed', why: 'Not every step above is green.' } : { s: 'wait', t: slot + ' slot' };
     st.posted = held ? { s: 'wait', t: 'Not yet' } : postedAt ? { s: 'done', t: 'Posted ' + istTime(postedAt), at: postedAt, link: (media[name] && media[name].permalink) || null }
