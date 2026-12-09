@@ -13,6 +13,11 @@ Read first, briefly:
 What matters most to the client:
 - The design does justice to the reel: real action on screen, beat by beat, as in the plan. Nothing lying still. The key change is the biggest thing on screen.
 - Tech target: the 7 Dec showreel-tech-mini-ports, where a real-looking object physically changes (folds, turns, opens) and things are compared.
+- Motion direction for all three channels (client, 9 Dec):
+  - Objects flow in, and the active ones stay on screen or come alive. No card just appears and sits.
+  - The hero object builds itself part by part from second 0, so each part gets detail as it arrives. The problem must still read by 1 s.
+  - Web takes this from tech. Turns Out takes it too, inside its look v2.
+- Hands (Turns Out): the 9 Dec stove-knobs hand read as weird fingers. Draw hands simply, as a mitten-like shape with a clear thumb, or crop to a fingertip. Check them at phone size on the stills.
 - Voice about 2.2 words/s of reel. Before draft 1, check the script: every sentence 7+ words except a hook of 3 words or fewer; commas, not colons; the last word 1.2-1.5 s before the end.
 
 Steps:
