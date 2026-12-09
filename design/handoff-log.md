@@ -2877,3 +2877,11 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Lesson: SVG text is NOT exempt from TEXT CLEAR even inside data-subject (only DOM text is); put an object's labels in HTML divs inside the subject, and keep traces 3+ css px from them.
 - Lesson: scripts/showreel/stills.mjs times the scene with the simulated voice (about 1.3x fast); for beat stills at real times, hand the scene measured-rate words via setVoice.
 - Left: owner chat DETAIL STILLS approval, then draft 1; the old WAIVED windows (FLICKER, PACE) no longer match the new timings. Not committed or pushed (staged only).
+
+## 2026-12-09 · claude/c3-stove-knobs-rework · Builder: Turns Out stove-knobs rework (client approved, cap about $15)
+- New CLEAR voice script used exactly (38 words, 4 sentences, gaps 0.9 / 0.9 / 1.25), DUR 13.4 s, voice ends about 11.95 s (estimated from draft 3's Kokoro rate; no local voice).
+- Scene: the stove builds itself from 0 s (cooktop, grates, knobs, pan) and the wrong flame is lit with its ring and "?" by 1.1 s; premium craft (glass, brushed steel, cast iron, stainless, key light, contact shadows, flame glow); one light sweep each on "row", "square too", "never guess"; guides on "row" and "square"; link pulses on "each knob"; a mitten hand with a clear thumb and a knitted cuff; end line "So you / never guess." Sheets: stills.jpg and detail.jpg (1:1 crops at 1080 wide).
+- Checks: stills SAFE ZONE (loop pan only), OVERLAP none, BAND clear; preflight fits; c3-script 0 problems; preflight-all PASS 382f6a50; npm run check passes.
+- Lesson: the C-shaped mitten (finger block leaning over the knob's right side, thumb leaning in from the lower left) reads as a grip at 270 px; two upright shapes read as a V sign. Keep the sleeve inside 250 css of the knob, or EDGES fails on the bottom.
+- Left: the owner chat's DETAIL STILLS approval and its PACE call (38 words in 4 sentences reads about 3.1 words/s overall, limit 2.7; the 6-word hook may read over 4.0); then draft 1. Not committed or pushed (staged only).
+- Pace fix (same session, owner chat): the script split at its commas into 6 sentences, DUR 15.1 s, about 2.7-2.8 words/s; four short lines face the 4.0 short-line limit. Checks pass; staged only.
