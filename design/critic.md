@@ -16,6 +16,7 @@ F6. Does the first spoken line name what the viewer can already see, and not giv
 F7. Is the proof of the point (the result number or picture) visible by 3 s?
 
 ## Every channel
+0e. Premium as a whole frame (client, 9 Dec night): at each beat, does the WHOLE frame read as one premium designed poster (one hero, disciplined palette, one light, shared alignment, one type system, believable scale) and not as good objects that clash? Score COMPOSITION out of 10; under 7 = NOT READY.
 0d. Legible motion and clean edges (client, 9 Dec evening): does every detail the voice names move over 0.6-0.9 s and then hold at least 0.8 s, does every object enter from something on screen (no pop-in), does every object have a spoken reason to be there, and are edges crisp at phone size (no motion-blur smear, no grain fuzz, no hairlines)? Any no = NOT READY.
 0c. Clear script (client, 9 Dec): reading only the voice lines, would a stranger understand the problem, the fix and the result on one listen? Any fragment, comma list or squeezed line = NOT READY.
 0. Does the reel pass every line of design/safety.md (plagiarism, controversy, disrespect, sentiment, licences, Instagram rules, maps, brands)?
