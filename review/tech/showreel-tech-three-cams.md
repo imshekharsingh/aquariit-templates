@@ -65,4 +65,7 @@ DETAIL STILLS: APPROVED 2026-12-09 (owner chat: the bump builds by 1.0 s; glass 
 
 ## Builder, PINS2 (9 Dec, after draft run 48289986710)
 - voice.py does place each sentence at its pin (silence up to voice.at, at least 0.12 s), so the measured 6.1 s start of sentence 3 (pin 6.8) is most likely the recogniser pulling "So" back into the silence (the zoom lens's slide-out swish sat in that gap; now softer). Pins now [0.25, 3.0, 6.65, 9.9, 14.4], DUR 17.95 s. The one-frame dark module: the blurred contact shadow is now out of the 3D sort while the phone is open. Local FLICKER: only the declared pushes.
-PREFLIGHT-ALL: PASS dc908a8a (showreel-tech-three-cams, 35 s)
+
+## Builder, QUIET (9 Dec, after draft run 48291934251)
+- Pauses kept clear of effects (no cue in the 0.6 s before a sentence, pause cues about 18 dB down, bed dips 10 dB); pins [0.25, 3.0, 6.65, 9.8, 14.3], DUR 17.85 s; CSS filters removed from the 3D phone (the 13.5 s one-frame dark module, not reproducible locally); the tube's first frame smoothed. Local FLICKER (draft-mode seek.mjs at 30 fps): only the declared 5x zoom and the two pushes.
+PREFLIGHT-ALL: PASS d8ecda43 (showreel-tech-three-cams, 33 s)
