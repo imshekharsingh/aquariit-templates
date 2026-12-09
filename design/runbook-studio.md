@@ -21,6 +21,13 @@ Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the w
    - One reviewer per day reviews all of that day's drafts.
    - The owner chat starts fresh each day from design/handoff-log.md (last 5 entries) instead of one endless thread.
    - Builders report in one line per gate, with no long logs.
+7. **Fixes after Wed 9 Dec (the first day of this rhythm slipped):**
+   - **Nobody waits for the client to start the day.** The daily start runs by itself at about 04:30 IST and starts that day's builders from the approved week plan. The client is only messaged with results, or for money beyond the approved per-reel budget.
+   - **The per-reel budget IS the approval.** Inside $12-18 a reel, the owner chat decides drafts and renders itself. It asks only above that, or for a 3rd render.
+   - **Draft cap: 3 drafts** (2 was too tight: on 9 Dec all three reels missed draft 2 by 0.02 s or by one short line).
+   - **Builders wait for the visual grade before draft 1.** On 9 Dec, drafts ran without the grade fixes, and one grade reached a builder an hour late.
+   - **Scripts are pre-checked against PACE before draft 1:** no sentence under 7 words except the 3-word hook; commas, not colons; the last word 1.2-1.5 s before the end.
+   - **Known gate conflicts are cleared at plan time.** CALM vs action plans, the DEMO and VARIETY one-screen waivers, and declared fast moves get their waiver lines when the plan is approved, not mid-build.
 5. **Spend ledger.** Every builder and reviewer adds one line per reel to design/spend-ledger.md: reel, stage, cost, date. The weekly audit sums it.
 6. **Known gate conflicts (fix once, then remove from this list):**
    - (a) A fast deliberate slide trips the draft FLICKER jump check. Declare the move in the direction card and the owner chat waives it up front.
