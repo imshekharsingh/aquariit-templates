@@ -1,0 +1,41 @@
+# Open items: the studio's single list (started 9 Dec 2026, client: "I cannot keep myself organized without knowing what you have in your bucket")
+
+Every owner chat reads this FIRST, before anything else, and keeps it true.
+- Anything paused, waiting on the client, or time-limited has a line here, with a REVIEW DATE.
+- On or after its review date, the owner chat ASKS the client in the next message under "Need from you". It never waits to be asked.
+- A pause without a resume date is not allowed: the owner chat asks "until when?" and writes the date.
+- When an item closes, it moves to "Closed" with the date and the outcome.
+- Every client message ends with "Need from you" listing the open decisions here, oldest first.
+
+## Waiting on the client (decide)
+| # | item | since | review date | owner chat's recommendation |
+|---|---|---|---|---|
+| 1 | Restart the daily chain paused on 6 Dec: refs + market (16:23), refs check (16:53), evening build for tomorrow (17:37), hourly stall check. Paused for the Mon-Tue handoff; nobody asked to resume. | 6 Dec | 10 Dec | Restart, as fresh-session tasks (the old ones are bound to the old owner chat). The Thu 10 owner chat does it. |
+| 2 | Reach audit (our latest Instagram numbers: what got reach this week) + fresh market study, before the next builds. About $8. | 9 Dec | 10 Dec | Yes, before the Fri 11 evening build. |
+| 3 | Week check / weekly reach audit: the 8 Dec one never ran (paused). Make it weekly at the limit reset (Wed). | 8 Dec | 10 Dec | Yes, weekly, about $3. |
+
+## Running now
+| # | item | started | due | cap |
+|---|---|---|---|---|
+| 4 | Premium kit (scripts/kit/premium.js): clean-edged materials, entrances, sweeps, indicators instead of hands, crisp render defaults. | 9 Dec 22:00 | 10 Dec 04:00 | $20 |
+| 5 | Daily start "Owner: daily start" 04:11 IST, builds the day's reels from the week plan. | 9 Dec | daily | $12-18 per reel |
+
+## Scheduled changes (who does it, when)
+| # | item | who | when |
+|---|---|---|---|
+| 6 | Move building to the EVENING BEFORE: a new 19:41 "evening build" for the next day's reels; the 04:11 run becomes a morning check and post reminder. (Rule since 4 Dec, never wired.) | Thu 10 owner chat | Thu 10, first task |
+| 7 | Every owner chat checks its own cost every 2 hours and asks before passing an estimate (9 Dec: $115 spent against $54 estimated). | every owner chat | daily |
+
+## Time-limited tests and rules (review on the date)
+| # | item | started | review date | what to decide |
+|---|---|---|---|---|
+| 8 | Tech length test: up to 22 s when the extra time shows design in motion. | 9 Dec | Wed 16 Dec | Compare watch time and reach with the 19.5 s reels; keep or end. |
+| 9 | N7 motion check is report-only. Detail reveals take 0.6-0.9 s with holds (client 9 Dec). | 9 Dec | after 3 new reels (about Fri 11 Dec) | Re-tune the threshold from the new reels. |
+| 10 | Turns Out first sentence up to 9 words (rule V3; was 6). | 9 Dec | Wed 16 Dec | Check pace and reach on the week's Turns Out reels. |
+| 11 | Week plan Wed 9 - Tue 15 Dec. | 8 Dec | Mon 14 Dec | Draft next week's plan with the reach audit; client approves it before Wed 16. |
+| 12 | 4th channel idea (ref 28), on hold. | 8 Dec | Wed 16 Dec | Ask the client: still on hold? |
+
+## Closed
+- 9 Dec: three reels reworked to the new baseline and posted (web otp v3, tech three-cams v2, Turns Out stove-knobs v3).
+- 9 Dec: app Today screen simplified (#2648).
+- 9 Dec: 7 Dec play-button reel dropped (client).

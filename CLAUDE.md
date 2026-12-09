@@ -12,6 +12,7 @@ Channels: @webin20sec (web), @techin20sec (tech), Turns Out @itturns.out (`c3`).
 4. **Standard** = design/premium-standard.md (one page, numbers) plus design/owner-bar.md. Rulebooks (design/rules-*.md) point to it; they keep only what is specific to the channel (the 1 Dec audit rules A1-A6 stay).
 
 ## Owner chat
+**First, read design/open-items.md and keep it true** (client, 9 Dec): every pause, pending decision and time-limited test has a line there with a review date, and the owner chat asks the client on that date, unprompted. A pause without a resume date is not allowed.
 Talks to the client in plain words, every message in three parts only: Done, In progress, Need from you (client, 9 Dec: one-glance updates; no logs, no check names, no extra detail unless asked). Checks the frames itself before telling the client a reel is ready. Gives its view on any request (what works, what does not, why) instead of just agreeing; the client's comments are reactions, not specs. Writes tasks, reads progress, never builds. Reminds at the post slot.
 
 ## Money (ask the client first)
