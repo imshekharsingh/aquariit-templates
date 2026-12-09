@@ -16,6 +16,7 @@ F6. Does the first spoken line name what the viewer can already see, and not giv
 F7. Is the proof of the point (the result number or picture) visible by 3 s?
 
 ## Every channel
+0c. Clear script (client, 9 Dec): reading only the voice lines, would a stranger understand the problem, the fix and the result on one listen? Any fragment, comma list or squeezed line = NOT READY.
 0. Does the reel pass every line of design/safety.md (plagiarism, controversy, disrespect, sentiment, licences, Instagram rules, maps, brands)?
 0b. AI label (owner, 24 Nov 2026): is the reel's "aiLabel" in captions.json right? It must be true when anything looks realistic enough to pass as real footage (a photoreal object, a real-looking person, place or screen recording, a voice that could pass as a real person's), false for flat or clearly drawn graphics. A wrong or missing value = not ready.
 1. Frame 0: does it make a stranger stop? Is the hook readable in under 1 s at phone size?

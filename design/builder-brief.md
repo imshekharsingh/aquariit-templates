@@ -13,6 +13,11 @@ Read first, briefly:
 What matters most to the client:
 - The design does justice to the reel: real action on screen, beat by beat, as in the plan. Nothing lying still. The key change is the biggest thing on screen.
 - Tech target: the 7 Dec showreel-tech-mini-ports, where a real-looking object physically changes (folds, turns, opens) and things are compared.
+- CLEAR SCRIPT (client, 9 Dec; it overrides any word-count squeeze): every line is a full plain sentence that a stranger who has never heard of the topic can follow on one listen. Say the problem, then the fix, then what the viewer gets. No fragments, no comma lists, no code read aloud as a label.
+  - Bad (9 Dec web): "By hand, one slip, start over." "Add autocomplete, one-time-code, to the input." "One tap, all six boxes."
+  - Good: "Typing the code by hand, one wrong digit means starting over." "Add autocomplete equals one-time-code to the input field." "One tap, and all six boxes fill in."
+  - If the clear version is longer, cut an idea or let the reel run a little longer. Never squeeze.
+  - Before the stills, send the script to the owner chat as plain text. The owner chat reads it as a stranger would, and nothing is built until it says CLEAR.
 - Motion direction for all three channels (client, 9 Dec):
   - Objects flow in, and the active ones stay on screen or come alive. No card just appears and sits.
   - The hero object builds itself part by part from second 0, so each part gets detail as it arrives. The problem must still read by 1 s.
