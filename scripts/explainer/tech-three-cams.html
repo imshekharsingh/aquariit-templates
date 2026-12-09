@@ -134,6 +134,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
     </g>
   </svg>
   <div id="vfx" class="a"></div>
+  <div class="a" style="left:0;top:0;width:400px;height:142px;border-radius:18px;box-shadow:inset 0 0 26px 12px rgba(9,11,14,.72)"></div>
   <i class="br" style="left:12px;top:36px;border-right:0;border-bottom:0"></i><i class="br" style="right:12px;top:36px;border-left:0;border-bottom:0"></i>
   <i class="br" style="left:12px;bottom:12px;border-right:0;border-top:0"></i><i class="br" style="right:12px;bottom:12px;border-left:0;border-top:0"></i>
   <div id="rd" class="a">.5× · 13 mm</div>
@@ -724,8 +725,8 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7fb8ff' });   // graphite ground with a faint cool key (T1, T6: cool blue for a phone), one accent
   [['--ink', '#121417'], ['--dim', '#a7afb8'], ['--acc', '#7fb8ff']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice, 35 words (about 2.05 words a second of reel); facts: Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031), read 9 Dec 2026
-  var TEXT = "Why do phones have three cameras? Each lens can't zoom. So the phone swaps lenses, ultra wide, main, then telephoto. A long lens won't fit, so a prism folds the light. Three lenses, one zoom.", DUR = 17.1;
-  var AT = [0.45, null, 4.3, 9.2, 13.75];   // sentence starts (the config's voice.at)
+  var TEXT = "Why do phones have three cameras? Each lens can't zoom. So the phone swaps lenses, ultra wide, main, then telephoto. A long lens won't fit, so a prism folds the light. Three lenses, working together as one zoom.", DUR = 17.1;
+  var AT = [0.45, null, 4.3, 9.25, 13.25];   // sentence starts (the config's voice.at)
   var ACC = '#7fb8ff', IO = E.inOut3, TAU = Math.PI * 2, EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;
   var V, PH, A = {}, LAST = {}, SH = 540;
   var ZF = [1, 24 / 13, 120 / 13], LZ = ZF.map(Math.log), C0 = [250, 76];   // the three lenses' real ratios (13 / 24 / 120 mm), the 5x target (the clock)
@@ -752,7 +753,7 @@ var KM = (function(){
     KM.reset(DUR);
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s = S; A.end = V.end;
-    A.three = at('three', 1, 1.2); A.pv1 = Math.max(1.5, at('cameras', 1, 1.6) + .05); A.pv2 = A.pv1 + .7;   // the payoff by 3 s: the scene zooms 1x, then 5x, each lens lighting in turn
+    A.three = at('three', 1, 1.2); A.pv1 = Math.max(1.5, at('cameras', 1, 1.6) + .05); A.pv2 = A.pv1 + 1.35; A.pv1x = A.pv1 + .47;   // the payoff by 3 s: one continuous zoom 0.5x -> 5x (1.2 s), each lens lighting as it takes over (1x at +0.42 s)
     A.cant = Math.max(A.pv2 + .6, at('lens', 1, 3.2));                     // "Each lens": the tags turn from zoom to fixed focal length
     A.ch1 = (S[2] || 4.3) - .3;                                            // "Swap."
     A.uw = Math.max(A.ch1 + .4, at('ultra', 1, 5.6) - .05); A.main = Math.max(A.uw + .7, at('main', 1, 6.4) - .05); A.tele = Math.max(A.main + .7, at('telephoto', 1, 7.1) - .05);
@@ -760,9 +761,9 @@ var KM = (function(){
     A.prism = Math.max(A.ch2 + 1.2, at('prism', 1, 10.8)); A.light = Math.max(A.prism + .4, at('light', 1, 11.5) - .05);
     A.ch3 = (S[4] || 13.75) - .4;                                          // sideways push to the three compare cards
     A.w0 = A.ch3 + .7; A.one = Math.max(A.w0 + .9, at('one', 1, A.ch3 + 1.6) - .05); A.loop = DUR - .85;
-    KF = [[A.pv1, .4, 1], [A.pv2, .5, 2], [A.uw, .5, 0], [A.main, .45, 1], [A.tele, .6, 2], [A.ch3 + .9, .3, 0]];
+    KF = [[A.pv1, 1.35, 2], [A.uw, .95, 0], [A.main, .6, 1], [A.tele, 1.0, 2], [A.ch3 + .9, .3, 0]];
     window.COVER = 0.4; window.ANCH = A;
-    window.HOLDS = [[A.pv2 + .6, A.ch1], [A.tele + .7, A.ch2], [A.ch2 + 1.1, A.prism], [A.one + .9, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
+    window.HOLDS = [[A.pv2 + .3, A.ch1], [A.tele + 1.1, A.ch2], [A.ch2 + 1.1, A.prism], [A.one + .9, A.loop - .1]].map(function(h){ return [+h[0].toFixed(2), +h[1].toFixed(2)]; });
     // ---- sound: hero cues in 3 layers (transient + body + tail), pitch and level varied, swooshes panned with the set, micro ticks on small changes ----
     var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
     function hero(t, o){ o = o || {}; var x = o.x || 270;
@@ -775,12 +776,12 @@ var KM = (function(){
     KM.cue({ t: 0, k: 'swish', d: .4, g: .12, p: -.3 });
     [1, 2, 0].forEach(function(i, j){ micro(.12 + .16 * j, 150 + 40 * i, 14 + 2 * j, .1); });                       // the three lens rims light one by one from 0.12 s
     [0, 1, 2].forEach(function(i){ micro(A.three + .07 * i, 170 + 40 * i, 17 + i, .05); });                        // "three": the rims pulse
-    zoomIn(A.pv1, .4); hero(A.pv1 + .4, { tk: 'click', tg: .14, bg: .12, x: 180 }); zoomIn(A.pv2, .5); hero(A.pv2 + .5, { tk: 'click', tg: .15, bg: .13, bp: 2, x: 230 });
+    zoomIn(A.pv1, 1.35); hero(A.pv1x, { tk: 'click', tg: .14, bg: .12, x: 180 }); hero(A.pv2, { tk: 'snap', tg: .17, tp: 6, bg: .13, bp: 2, x: 230 });
     [0, 1, 2].forEach(function(i){ micro(A.cant + .08 * i, 380, 18 + 2 * i, .06); });                                // the tags roll to millimetres
     micro(A.ch1, 140, 17, .07); micro(A.ch1 + .07, 160, 14, .05);                                                    // the title rolls
-    KM.cue({ t: A.uw, k: 'swish', d: .5, g: .14, p: -.3, x: 300, x2: 200 }); hero(A.uw + .5, { tk: 'click', tg: .15, bg: .13, x: 160 });   // back out to the ultra wide
-    zoomIn(A.main, .45, 220); hero(A.main + .45, { tk: 'click', tg: .14, bg: .13, bp: 1, x: 180 });
-    zoomIn(A.tele, .6, 260); hero(A.tele + .6, { tk: 'snap', tg: .2, tp: 6, bg: .16, x: 250 }); micro(A.tele + .62, 250, 22, .05);
+    KM.cue({ t: A.uw, k: 'swish', d: .95, g: .14, p: -.3, x: 300, x2: 200 }); hero(A.uw + .95, { tk: 'click', tg: .15, bg: .13, x: 160 });   // back out to the ultra wide
+    zoomIn(A.main, .6, 220); hero(A.main + .6, { tk: 'click', tg: .14, bg: .13, bp: 1, x: 180 });
+    zoomIn(A.tele, 1.0, 260); hero(A.tele + 1.0, { tk: 'snap', tg: .2, tp: 6, bg: .16, x: 250 }); micro(A.tele + 1.02, 250, 22, .05);
     KM.cue({ t: A.ch2 - .4, k: 'riser', d: .5, g: .15, p: -.2 });                                                    // riser, then near silence (the bed dips)
     KM.cue({ t: A.ch2, k: 'move', d: 1, g: .3, dir: 1, x: 380, x2: 160, r: .25 }); KM.cue({ t: A.ch2 + .45, k: 'whoosh', d: .6, g: .2, p: .3, x: 360, x2: 140 });   // the turn, panned with it
     hero(A.ch2 + 1.0, { tk: 'click', tg: .15, bg: .2, bp: -4, td: .32, ag: .09, x: 150 }); KM.cue({ t: A.ch2 + 1.06, k: 'hit', g: .15, p: .4 });   // the glass opens fully
@@ -793,7 +794,7 @@ var KM = (function(){
     KM.cue({ t: A.one + .5, k: 'hit', g: .2, p: .6 }); KM.cue({ t: A.one + .48, k: 'resolve', g: .26, x: 300, r: .3, notes: [57, 64, 69, 76] });
     micro(A.loop - .15, 300, 19, .1); if (A.end + .15 < A.loop - .45) micro(A.end + .15, 240, 17, .1); micro(1.0, 270, 20, .1);
     push(A.loop, 470, 70); [0, 1, 2].forEach(function(i){ micro(A.loop + .62 + .1 * i, 120 + 150 * i, 18 + 2 * i, .09); });
-    KM.declare(A.pv1, A.pv1 + .4, 'zoom'); KM.declare(A.pv2, A.pv2 + .5, 'zoom'); KM.declare(A.uw, A.uw + .5, 'zoom'); KM.declare(A.main, A.main + .45, 'zoom'); KM.declare(A.tele, A.tele + .6, 'zoom');
+    KM.declare(A.pv1, A.pv1 + 1.35, 'zoom'); KM.declare(A.uw, A.uw + .95, 'zoom'); KM.declare(A.main, A.main + .6, 'zoom'); KM.declare(A.tele, A.tele + 1.0, 'zoom');
     KM.declare(A.ch2, A.ch2 + 1.05, 'turn'); KM.declare(A.ch3, A.ch3 + .65, 'push'); KM.declare(A.loop, A.loop + .65, 'push');
     KM.mark($('vf'), 'tree', 'the zoom whooshes and lens clicks'); KM.mark($('m3'), 'tree', 'the lens ticks, the turn whoosh, the glass hit, the beam swish and ticks, the sensor pop');
     KM.mark($('cards'), 'tree', 'the push swoosh and landing; the wedge ticks; the hit and chord'); KM.mark($('rays'), 'tree', 'ticks as the rays draw');
@@ -815,7 +816,7 @@ var KM = (function(){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // ---- the set: 0 the phone and its viewfinder, 1 the compare cards, 2 the phone again (= frame 0) ----
     var SP = function(x){ return SE(P(x, A.ch3, A.ch3 + .6)) + SE(P(x, A.loop, A.loop + .6)); }, S = SP(t);
-    var vpx = Math.abs(SP(t + .01) - SP(t - .01)) / .02 * SH, mbd = Math.min(26, vpx / 30 * 1.0) * Math.pow(cl(vpx / 1000), 2);
+    var vpx = Math.abs(SP(t + .01) - SP(t - .01)) / .02 * SH, mbd = Math.min(44, vpx / 30 * 1.15) * Math.pow(cl(vpx / 1000), 2);
     $('mbs').setAttribute('stdDeviation', mbd.toFixed(2) + ' 0'); ['vf', 'cards', 'm3'].forEach(function(id){ $(id).style.filter = 'url(#mb)'; });
     // a slow push through the phone chapters (L3c), handed back during the sideways push; each layer scales by its depth
     var z = .035 * E.inOut3(P(t, .12, A.ch3)) * (1 - IO(P(t, A.ch3, A.ch3 + .55)));
@@ -827,7 +828,7 @@ var KM = (function(){
     var wrap = function(x){ return ((x % 675) + 675) % 675 - 68; };
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + wrap(d.x + offF + 9 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
     [].forEach.call($('bok').children, function(el, j){ var b = BOK[j]; el.style.transform = 'translate(' + wrap(b.x + offF + 60 * Math.sin(TAU * u * 2 + b.ph)).toFixed(2) + 'px,' + (b.y + 22 * Math.sin(TAU * u * 3 + b.ph)).toFixed(2) + 'px)'; el.style.opacity = (b.a * (.6 + .4 * Math.sin(TAU * u * 2 + b.ph))).toFixed(3); });
-    var setX = ((S < 1.5 ? 0 : 2) - S) * SH, setOn = Math.abs(setX) < SH + 2;
+    var setX = (S <= 1 ? -S : 2 - S) * SH, setOn = Math.abs(setX) < SH + 2;
     $('set').style.visibility = setOn ? 'visible' : 'hidden'; var me = 44 * cl(Math.abs(S - Math.round(S)) * 8), mg = me < .05 ? 'none' : 'linear-gradient(90deg,transparent,#000 ' + me.toFixed(1) + 'px,#000 ' + (438 - me).toFixed(1) + 'px,transparent)'; $('win').style.webkitMaskImage = $('win').style.maskImage = mg; $('fade').style.opacity = (1 - Math.min(Math.abs(S), Math.abs(2 - S), 1)).toFixed(3); $('set').style.transform = 'translateX(' + setX.toFixed(2) + 'px)';
     // ---- the viewfinder: one street, zoomed at the lenses' real ratios; the tram drives, the clock's minute hand turns, the clouds drift ----
     var v = zoomAt(t), Z = Math.exp(v), dv = Math.abs(zoomAt(t + .01) - zoomAt(t - .01)) / .02;
@@ -836,21 +837,21 @@ var KM = (function(){
     $('tram').setAttribute('transform', 'translate(' + (-80 + 520 * t / DUR).toFixed(2) + ' 0)');
     $('clouds').setAttribute('transform', 'translate(' + (6 * Math.sin(TAU * u)).toFixed(2) + ' 0)');
     var ma = TAU * t / 6; $('mh').setAttribute('x2', (250 + 5.6 * Math.sin(ma)).toFixed(3)); $('mh').setAttribute('y2', (76 - 5.6 * Math.cos(ma)).toFixed(3));
-    var mmv = 13 * Z, zl = Z / ZF[1], mmt = (zl < .95 ? zl.toFixed(1).replace(/^0/, '') : zl.toFixed(zl < 4.9 ? 1 : 0).replace(/\.0$/, '')) + '× · ' + (mmv < 99 ? mmv.toFixed(0) : (Math.round(mmv / 5) * 5).toFixed(0)) + ' mm'; if (LAST.rd !== mmt) { $('rd').textContent = mmt; LAST.rd = mmt; }
+    var m1 = (LZ[0] + LZ[1]) / 2, m2 = (LZ[1] + LZ[2]) / 2, li = v < m1 ? 0 : v < m2 ? 1 : 2, mmt = TAG[li] + ' · ' + MMS[li]; if (LAST.rd !== mmt) { $('rd').textContent = mmt; LAST.rd = mmt; } $('rd').style.opacity = cl(Math.min(Math.abs(v - m1), Math.abs(v - m2)) / .4).toFixed(3);
     var zx = v <= LZ[1] ? mix(3, 44, v / LZ[1]) : mix(44, 85, (v - LZ[1]) / (LZ[2] - LZ[1])); $('zdot').style.left = zx.toFixed(2) + 'px';
     // ---- the phone: rims light one by one from 0.12 s, the active lens glows, it turns and the back glass hinges open at chapter 02 ----
     var O = SE(P(t, A.ch2, A.ch2 + 1)), open = SE(P(t, A.ch2 + .25, A.ch2 + .95)) * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71)));
     var ay = -14 + 24 * O * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71))) + 5 * Math.sin(TAU * t / DUR * 3), ax = -15 + 1.5 * Math.sin(TAU * t / DUR * 2) - 4 * O * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71)));
     $('psc').style.transform = 'rotateX(' + ax.toFixed(3) + 'deg) rotateY(' + ay.toFixed(3) + 'deg)';
-    var th = 112 * open; $('glass').style.transform = 'rotateX(' + th.toFixed(3) + 'deg)'; $('glass').style.visibility = th < 89 ? 'visible' : 'hidden'; $('gsh').style.opacity = (.55 * Math.sin(th * Math.PI / 180)).toFixed(3);
+    var th = 112 * open; $('glass').style.transform = 'rotateX(' + th.toFixed(3) + 'deg)'; $('glass').style.visibility = th < 89 ? 'visible' : 'hidden'; $('glass').style.opacity = (1 - SE(P(th, 62, 88))).toFixed(3); $('gsh').style.opacity = (.55 * Math.sin(th * Math.PI / 180)).toFixed(3);
     $('frame').style.background = 'linear-gradient(' + (135 + ay * 1.5).toFixed(1) + 'deg,#9aa1a9,#5b6168 30%,#7d848c 55%,#4a4f55)';   // the frame's light moves with the turn
     var first = t < A.ch1;
-    for (i = 0; i < 3; i++) { var L = $('L' + i), order = [2, 0, 1][i], rk = first ? IO(P(t, .12 + .16 * order, .4 + .16 * order)) * (1 - .6 * cl(P(t, A.pv1 - .3, A.pv1))) : 0;
-      var act = cl(1 - Math.abs(v - LZ[i]) / .45) * (1 - cl(P(t, A.ch3 + .6, A.ch3 + .7))), pulse = .8 * bump(t, A.three + .07 * i, .32);
-      L.querySelector('u').style.opacity = cl(Math.max(rk, act * (t > A.pv1 - .1 ? 1 : 0), pulse)).toFixed(3); L.querySelector('em').style.opacity = (act * (.6 + .35 * Math.sin(TAU * t * 1.1 + i))).toFixed(3);
+    for (i = 0; i < 3; i++) { var L = $('L' + i), order = [2, 0, 1][i], rk = IO(P(t, .12 + .16 * order, .4 + .16 * order)) * (1 - .6 * cl(P(t, A.pv1 - .3, A.pv1))) * (1 - IO(P(t, A.ch1 - .4, A.ch1)));
+      var act = SE(1 - Math.abs(v - LZ[i]) / .6) * (1 - cl(P(t, A.ch3 + .6, A.ch3 + .7))), pulse = .8 * bump(t, A.three + .07 * i, .32);
+      L.querySelector('u').style.opacity = cl(Math.max(rk, act * IO(P(t, A.pv1 - .45, A.pv1 + .05)), pulse)).toFixed(3); L.querySelector('em').style.opacity = (act * (.6 + .35 * Math.sin(TAU * t * 1.1 + i))).toFixed(3);
       var b = $('B' + i), rc = P(t, A.cant + .08 * i, A.cant + .08 * i + .3), back = t > A.ch3 + .8, txt = back || rc < .5 ? TAG[i] : MMS[i], dk = back ? 1 : rc < .5 ? 1 - rc * 2 : (rc - .5) * 2;
       if (LAST['b' + i] !== txt) { b.firstChild.textContent = txt; LAST['b' + i] = txt; }
-      b.firstChild.style.transform = 'translateY(' + ((rc < .5 && !back ? -1 : 1) * 12 * (1 - dk)).toFixed(2) + 'px)'; b.firstChild.style.opacity = (back ? 1 : .2 + .8 * dk).toFixed(3);
+      b.firstChild.style.transform = 'translateY(' + ((rc < .5 && !back ? -1 : 1) * 12 * (1 - dk)).toFixed(2) + 'px)'; b.firstChild.style.opacity = (back ? 1 : dk).toFixed(3);
       b.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.18),0 0 0 ' + (2 * act).toFixed(2) + 'px rgba(127,184,255,' + (.9 * act).toFixed(3) + ')'; b.style.color = KM.mixCol('#eef1f4', '#bfe0ff', act); }
     // ---- inside: the rays from the street come down into the 5x lens; the light folds inside the prism and reaches the sensor lying on its side ----
     var showIn = t > A.ch2 && t < A.ch3 + .7, bk = showIn ? SE(P(t, A.light, A.light + .7)) : 0, rv = showIn ? SE(P(t, A.prism - .3, A.prism + .3)) * (1 - SE(P(t, A.ch3, A.ch3 + .3))) : 0;
@@ -865,11 +866,11 @@ var KM = (function(){
     // ---- the compare cards: slide in formed; the wedges open to each lens's field of view; "one zoom" lights them in turn ----
     var cx = (1 - S) * SH, cOn = Math.abs(cx) < SH + 2;
     $('cards').style.visibility = cOn ? 'visible' : 'hidden'; $('cards').style.transform = 'translateX(' + cx.toFixed(2) + 'px)';
-    for (i = 0; i < 3; i++) { var cd = $('k' + i), wk = t >= A.loop ? 1 : EASE(P(t, A.w0 + .25 * i, A.w0 + .25 * i + .45));
+    for (i = 0; i < 3; i++) { var cd = $('k' + i), wk = t >= A.loop ? 1 : IO(P(t, A.w0 + .25 * i, A.w0 + .25 * i + .55));
       if (t < A.ch3) wk = 0;
       cd.querySelector('.w').setAttribute('d', wedge(FOV[i], wk)); cd.querySelector('.fv').style.opacity = cl(wk * 1.5 - .5).toFixed(3);
-      var lit = Math.max(bump(t, A.one + .22 * i, .5) * .9, i === 2 ? .7 * cl(P(t, A.one + .6, A.one + .9)) : 0);
-      cd.querySelector('.on').style.opacity = lit.toFixed(3); cd.style.transform = 'translateY(' + (4 * Math.sin(TAU * t / DUR * 6 + i * 2.1)).toFixed(2) + 'px)'; cd.querySelector('.zz').style.color = KM.mixCol('#eef1f4', ACC, lit); }
+      var lit = Math.max(Math.pow(bump(t, A.one + .22 * i, .8), 2) * .8, i === 2 ? .7 * cl(P(t, A.one + .6, A.one + .9)) : 0);
+      cd.querySelector('.on').style.opacity = lit.toFixed(3); cd.querySelector('.zz').style.color = KM.mixCol('#eef1f4', ACC, lit); }
     // ---- the title slot: "Why 3?" -> "Swap." -> "Fold." -> "One zoom." -> "Why 3?", each a 0.42 s roll in place ----
     var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 4 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .42), prev = ns === 0 ? 3 : ns - 1;
     [['h', 0], ['p', 1]].forEach(function(q){ var a = NAMES[ns][q[1]], b = NAMES[prev][q[1]], same = a === b, k = same ? 1 : rk2, A1 = $(q[0] + 'A'), B1 = $(q[0] + 'B'), hb = k < 1 ? b : '';
