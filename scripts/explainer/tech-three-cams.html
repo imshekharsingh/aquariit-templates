@@ -841,13 +841,13 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7fb8ff' });   // graphite ground with a faint cool key (T1, T6: cool blue for a phone), one accent
   [['--ink', '#121417'], ['--dim', '#a7afb8'], ['--acc', '#7fb8ff']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script, owner chat 9 Dec), 47 words; facts: Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031), read 9 Dec 2026
-  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches to a different lens as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 20.0;
-  var AT = [0.25, null, null, null, null], GAP = .55;   // the config's voice.at and voice.gap: one even breath after every sentence
+  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches lenses as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 18.35;
+  var AT = [0.25, null, null, null, null], GAP = .8;   // the config's voice.at and voice.gap: one even breath after every sentence
   var ACC = '#7fb8ff', IO = E.inOut3, TAU = Math.PI * 2, EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;
   var V, PH, A = {}, LAST = {}, SH = 540;
   var ZF = [1, 24 / 13, 120 / 13], LZ = ZF.map(Math.log), C0 = [250, 76];   // the three lenses' real ratios (13 / 24 / 120 mm), the 5x target (the clock)
   var TAG = ['.5×', '1×', '5×'], MMS = ['13 mm', '24 mm', '120 mm'], FOV = [120, 84, 20];   // 84 deg: the main card's wedge is drawn to scale from 24 mm, no number shown (Apple does not list it)
-  var NAMES = ['Why 3?', 'Fixed.', 'Switch.', 'Fold.', '<b>1 zoom.</b>'];
+  var NAMES = ['Why 3?', 'No zoom.', 'Switch.', 'Fold.', '<b>1 zoom.</b>'];
   var DUST = [], BOK = []; (function(){ var s = 29; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
     for (var i = 0; i < 18; i++) DUST.push({ x: r() * 675, y: 250 + r() * 400, a: .1 + r() * .22, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .9 });
     for (var j = 0; j < 7; j++) BOK.push({ x: r() * 675, y: 200 + r() * 420, d: 18 + r() * 34, a: .16 + r() * .2, ph: r() * TAU }); })();
@@ -862,9 +862,9 @@ var KM = (function(){
   var BEAM = [[166, 112], [204, 112], [228, 66], [256, 158], [284, 66], [308, 150], [338, 112]], BL = [0];
   for (var bi = 1; bi < BEAM.length; bi++) BL.push(BL[bi - 1] + Math.hypot(BEAM[bi][0] - BEAM[bi - 1][0], BEAM[bi][1] - BEAM[bi - 1][1]));
   var LB = BL[BL.length - 1], BF = [BL[2] / LB, BL[3] / LB, BL[4] / LB, BL[5] / LB];
-  // simulated words when no voice is handed in: the real voice's measured rate (about 0.072 s a letter, a 0.95 s breath between sentences)
+  // simulated words when no voice is handed in: the real voice's measured rate (draft 48279843868: about 0.063 s a letter, a breath of gap + 0.3 s)
   function fakeWords(){ var T = TEXT.split(/\s+/), t = AT[0] + .04, o = [];
-    T.forEach(function(w, i){ if (i > 0 && /[.?!]$/.test(T[i - 1])) t += GAP + .4; var d = Math.max(.12, w.replace(/[^A-Za-z]/g, '').length * .072); o.push({ w: w.replace(/[^\w'-]/g, ''), s: t, e: t + d }); t += d + (/,$/.test(w) ? .15 : 0); });
+    T.forEach(function(w, i){ if (i > 0 && /[.?!]$/.test(T[i - 1])) t += GAP + .3; var d = Math.max(.12, w.replace(/[^A-Za-z]/g, '').length * .063); o.push({ w: w.replace(/[^\w'-]/g, ''), s: t, e: t + d }); t += d + (/,$/.test(w) ? .15 : 0); });
     return o; }
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
   var KF = [];   // zoom keyframes: [t0, duration, target log-zoom]
@@ -884,14 +884,14 @@ var KM = (function(){
     A.zin = Math.max(A.cant + .45, at('like', 1, 5.0) - .1); A.cam = Math.max(A.zin + .5, at('camera', 1, 5.6));
     // SWITCH (S3): the zoom lens slides out; each lens takes over on its word, with its own light sweep
     A.ch2s = (S[2] || 7.1) - .3; A.zout = A.ch2s - .05;
-    A.uw = Math.max(A.zout + .35, at('switches', 1, 7.5)); A.main = Math.max(A.uw + .65, at('different', 1, 8.6)); A.tele = Math.max(A.main + .6, at('zoom', 2, 9.8));
+    A.uw = Math.max(A.zout + .35, at('switches', 1, 7.5)); A.main = Math.max(A.uw + .65, at('lenses', 1, 8.0)); A.tele = Math.max(A.main + .6, at('zoom', 2, 9.8));
     // FOLD (S4): in the breath the phone turns, its glass hinges open and it pushes in; the straight 120 mm tube overflows the body on "longest ... won't fit",
     // collapses into the prism on "prism", the beam folds 4 times on "folds the light" (the prism's sweep), the sensor lights on "inside"
     A.ch2 = Math.max(A.tele + .75, (S[3] || 11.3) - .95);
     A.gl = Math.max(A.ch2 + .95, at('longest', 1, 11.4)); A.fit = Math.max(A.gl + .5, at('fit', 1, 12.4)); A.pr = Math.max(A.fit + .4, at('prism', 1, 12.9));
-    A.bm = Math.max(A.pr + .45, at('folds', 1, 13.4)); A.inside = Math.max(A.bm + 1.2, at('inside', 1, 14.6));
+    A.bm = Math.max(A.pr + .45, at('folds', 1, 13.4)); A.bd = cl(at('inside', 1, A.bm + 1.1) + .15 - A.bm, .8, 1.2); A.inside = A.bm + A.bd;   // the beam reaches the sensor on "inside"
     // ONE ZOOM (S5): a sideways push to the three cards; the wedges open on "three"; the dot runs the track on "one smooth zoom", lighting each card
-    A.ch3 = Math.max(A.bm + 2.1, (S[4] || 15.9) - .3); A.w0 = Math.max(A.ch3 + .65, at('three', 2, A.ch3 + .8)); A.one = Math.max(A.w0 + .8, at('one', 1, A.ch3 + 2.0)); A.loop = DUR - .85;
+    A.ch3 = Math.max(A.inside + .5, (S[4] || 13.9) - .3); A.w0 = Math.max(A.ch3 + .65, at('three', 2, A.ch3 + .8)); A.loop = DUR - .8; A.one = Math.min(A.loop - 1.0, Math.max(A.w0 + .6, at('zoom', 3, A.ch3 + 2.0) - .5));   // the dot arrives at 5x on "zoom"
     A.e3 = endOf(2);
     KF = [[A.pv1, 1.3, LZ[2]], [A.back1, .9, LZ[1]], [A.uw, .6, LZ[0]], [A.main, .55, LZ[1]], [A.tele, .9, LZ[2]], [A.ch3 + .9, .3, LZ[0]]];
     window.COVER = 1.2; window.ANCH = A;
@@ -926,8 +926,8 @@ var KM = (function(){
     KM.cue({ t: A.gl, k: 'swish', d: .5, g: .15, p: .3, x: 200, x2: 460 }); KM.cue({ t: A.fit, k: 'thud', g: .22, p: -4, x: 460 }); KM.cue({ t: A.fit + .04, k: 'blip', g: .1, p: -6, x: 460 });   // the tube overflows: won't fit
     hero(A.pr + .4, { tk: 'snap', tg: .16, tp: 4, bg: .12, x: 300 });                                                // it folds into the prism
     [0, 1, 2].forEach(function(i){ micro(A.bm - .3 + .1 * i, 220 + 50 * i, 18 + i, .06); });                         // the rays draw in from the street
-    KM.cue({ t: A.bm, k: 'swish', d: 1.2, g: .14, p: .6, x: 200, x2: 380 }); BF.forEach(function(f, i){ micro(A.bm + 1.2 * f, 230 + 30 * i, 19 + i, .07); });   // a tick per bounce
-    hero(A.bm + 1.2, { tk: 'pop', tg: .18, tp: 5, bg: .12, x: 400 }); KM.cue({ t: A.bm + 1.22, k: 'blip', g: .12, p: 6, x: 400 });   // the sensor lights
+    KM.cue({ t: A.bm, k: 'swish', d: A.bd, g: .14, p: .6, x: 200, x2: 380 }); BF.forEach(function(f, i){ micro(A.bm + A.bd * f, 230 + 30 * i, 19 + i, .07); });   // a tick per bounce
+    hero(A.bm + A.bd, { tk: 'pop', tg: .18, tp: 5, bg: .12, x: 400 }); KM.cue({ t: A.bm + A.bd + .02, k: 'blip', g: .12, p: 6, x: 400 });   // the sensor lights
     push(A.ch3, 470, 70); hero(A.ch3 + .6, { tk: 'click', tg: .15, bg: .15, bp: -2, x: 280 });
     [0, 1, 2].forEach(function(i){ micro(A.w0 + .25 * i, 100 + 150 * i, 16 + 2 * i, .07); });                         // the wedges open
     KM.cue({ t: A.one, k: 'swish', d: .9, g: .12, p: .4, x: 100, x2: 400 }); [0, 1, 2].forEach(function(i){ micro(A.one + .45 * i, 100 + 150 * i, 18 + 2 * i, .08); });   // the dot runs the track
@@ -1039,16 +1039,16 @@ var KM = (function(){
     $('ghost').style.visibility = showIn && gx > 0 && col < 1 ? 'visible' : 'hidden';
     $('pbody').setAttribute('opacity', (col * fade).toFixed(3)); $('plab').style.opacity = (cl(col * 1.5 - .3) * fade).toFixed(3);
     sweepSvg($('psweep'), t, A.bm, .7, -140, 380);
-    var bk = showIn ? P(t, A.bm, A.bm + 1.2) : 0;
+    var bk = showIn ? P(t, A.bm, A.bm + A.bd) : 0;
     ['beam', 'beamg'].forEach(function(id){ var e = $(id); e.style.strokeDasharray = LB.toFixed(1); e.style.strokeDashoffset = (LB * (1 - bk)).toFixed(1); e.style.opacity = (bk > 0 ? fade : 0).toFixed(3); });
     var hp = $('beam').getPointAtLength(LB * bk); $('bhead').setAttribute('cx', hp.x.toFixed(2)); $('bhead').setAttribute('cy', hp.y.toFixed(2)); $('bhead').style.opacity = (Math.min(cl(bk * 6), cl((1 - bk) * 6))).toFixed(3);
     // after the fold the light keeps flowing: a bright pulse runs the folded path every 1.1 s (the hold to admire the mechanism)
-    var pp = showIn && t > A.bm + 1.25 ? ((t - A.bm - 1.25) % 1.1) / 1.1 : -1, seg = 46;
+    var pp = showIn && t > A.bm + A.bd + .05 ? ((t - A.bm - A.bd - .05) % 1.1) / 1.1 : -1, seg = 46;
     $('pulse').style.strokeDasharray = seg + ' ' + (LB + seg); $('pulse').style.strokeDashoffset = (seg - pp * (LB + seg)).toFixed(1); $('pulse').style.opacity = (pp >= 0 ? .9 * fade * Math.sin(Math.PI * pp) : 0).toFixed(3);
-    var sl = showIn ? SE(P(t, A.bm + 1.1, A.bm + 1.45)) * fade : 0; $('sens').style.opacity = (sl * (.8 + .2 * Math.sin(TAU * t * 1.5))).toFixed(3);
+    var sl = showIn ? SE(P(t, A.bm + A.bd - .1, A.bm + A.bd + .25)) * fade : 0; $('sens').style.opacity = (sl * (.8 + .2 * Math.sin(TAU * t * 1.5))).toFixed(3);
     [].forEach.call($('bfs').children, function(c, k){ var f = BF[k], hit = showIn ? SE(P(bk, f - .02, f + .05)) * fade : 0, pl = pp >= 0 ? bump(pp, f - .08, .16) : 0;
       c.setAttribute('opacity', Math.min(1, hit * .75 + .25 * pl).toFixed(3)); c.setAttribute('r', (6 + 9 * Math.sin(Math.PI * cl(P(bk, f - .02, f + .14))) + 3 * pl).toFixed(2)); });
-    $('vfx').style.opacity = (.16 * bump(t, A.bm + 1.1, .6) * (showIn ? 1 : 0)).toFixed(3);
+    $('vfx').style.opacity = (.16 * bump(t, A.bm + A.bd - .1, .6) * (showIn ? 1 : 0)).toFixed(3);
     var rv = showIn ? SE(P(t, A.bm - .35, A.bm)) * (1 - SE(P(t, A.ch3 - .3, A.ch3 - .05))) : 0;
     $('rays').style.visibility = rv > 0 && setOn ? 'visible' : 'hidden';
     if (rv > 0 && setOn) { var tp = screenOf($('mkT')), vr = $('vf').getBoundingClientRect();
