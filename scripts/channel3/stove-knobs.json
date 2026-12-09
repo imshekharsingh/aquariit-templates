@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/stove-knobs.html",
  "engine": "design",
  "dt": 2,
- "dur": 18.8,
+ "dur": 17.4,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -11,21 +11,21 @@
  "vignette": false,
  "cover": 0.9,
  "voice": {
-  "text": "Ever turned on the wrong burner by mistake? On most stoves, the knobs sit in a straight row. But the burners above them sit in a square. Put the knobs in a matching square instead. Now each knob sits where its burner is, so you never guess.",
+  "text": "Ever turned on the wrong burner by mistake? On most stoves, the knobs sit in a straight row. But the burners above them are arranged in a square. Put the knobs in a matching square instead. Now each knob sits where its burner is, so you never guess.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   1.1,
-   1.1,
-   1.1,
-   1.45
+   1.0,
+   1.0,
+   1.0,
+   1.3
   ],
   "at": [
    0.05,
-   3.25,
-   7.1,
-   10.57,
-   14.12
+   2.96,
+   6.42,
+   9.97,
+   13.04
   ]
  },
  "experiment": {
@@ -33,7 +33,7 @@
   "change": "rework (client 9 Dec): the stove builds itself from 0 s, premium craft (glass, brushed steel, key light, one light sweep per object on its word), a mitten hand, the CLEAR script; every beat a physical move on one top-down stove, look v2 palette on the push-door method",
   "vs": "median"
  },
- "caption": "Ever turned on the wrong burner by mistake? 🔥\n\nTurns out, it's the layout, not you. On most stoves, the knobs sit in a straight row, but the burners above them sit in a square, so you have to guess which knob drives which burner. Designers call the fix natural mapping: put the knobs in a matching square, so each knob sits where its burner is.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
+ "caption": "Ever turned on the wrong burner by mistake? 🔥\n\nTurns out, it's the layout, not you. On most stoves, the knobs sit in a straight row, but the burners above them are arranged in a square, so you have to guess which knob drives which burner. Designers call the fix natural mapping: put the knobs in a matching square, so each knob sits where its burner is.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
  "keywords": [
   "stove knobs",
   "wrong burner",
@@ -70,7 +70,7 @@
   "textclear_ok": [
    [
     0,
-    18.8,
+    17.4,
     "the hook and the end line ride with the counter (they slide with the camera); the ? sits on the cold pan; captions on their own pill"
    ]
   ]
