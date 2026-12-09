@@ -973,9 +973,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb = document.getElementById("sbox"); if (tb) tb.remove();
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 8000); }); document.head.appendChild(l); })();
   var RED = '#D93A22', COB = '#2348E0', INK = '#17150F', OFFB = 600;
-  // the CLEAR script (owner chat, 9 Dec), split at its commas for breaths (owner chat: same words, about 2.7 words/s)
-  var TEXT = "Ever turned on the wrong burner? The knobs sit in a row. But the burners make a square. Put the knobs in a square too. Now each knob sits where its burner is. So you never guess.";
-  var DUR = 15.1, V, PH, A = {}, MOVES = [];
+  // the CLEAR script v2 (owner chat, 9 Dec): five fuller sentences the voice reads unhurried; sentence starts pinned with voice.at
+  var TEXT = "Ever turned on the wrong burner by mistake? On most stoves, the knobs sit in a straight row. But the burners above them sit in a square. Put the knobs in a matching square instead. Now each knob sits where its burner is, so you never guess.";
+  var DUR = 18.8, V, PH, A = {}, MOVES = [];
   // the stove (stove-local px of the 540x960 frame): body 60-480 x 310-720, black glass 66-474 x 316-566, brushed steel knob strip below
   var BUR = { BL: [165, 372], FL: [165, 505], BR: [375, 372], FR: [375, 505] }, BR_R = 54;
   var ROW = [[120, 640], [220, 640], [320, 640], [420, 640]];          // the knobs in a row
@@ -1001,7 +1001,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<radialGradient id="flm' + id + '"><stop offset="0" stop-color="#9fc2ff" stop-opacity="0"/><stop offset=".45" stop-color="#5b86ff" stop-opacity=".5"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="key' + id + '" cx=".12" cy=".05" r=".95"><stop offset="0" stop-color="#ffe9c4" stop-opacity=".24"/><stop offset=".45" stop-color="#ffd9a0" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient>' +
       '<linearGradient id="spec' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e4" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="ray' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8e8" stop-opacity="0"/><stop offset=".42" stop-color="#fff8e8" stop-opacity=".18"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".7"/><stop offset=".58" stop-color="#fff8e8" stop-opacity=".18"/><stop offset="1" stop-color="#fff8e8" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="ray' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8e8" stop-opacity="0"/><stop offset=".5" stop-color="#fffdf6" stop-opacity=".42"/><stop offset="1" stop-color="#fff8e8" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="skin' + id + '" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#F6CDAA"/><stop offset=".55" stop-color="#E9AE86"/><stop offset="1" stop-color="#CF916A"/></linearGradient>' +
       '<linearGradient id="thumb' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7D2B2"/><stop offset=".6" stop-color="#EAB08A"/><stop offset="1" stop-color="#C98A63"/></linearGradient>' +
       '<linearGradient id="slv' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34405c"/><stop offset=".55" stop-color="#2c3650"/><stop offset="1" stop-color="#2c3650" stop-opacity="0"/></linearGradient>' +
@@ -1075,19 +1075,19 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var SA, SB;
   function at(w, n){ return V.at(w, n); }
   function anchors(words){
-    V = KM.voice(TEXT, .1, words); PH = V.phrases(4); KM.reset(DUR);
+    V = KM.voice(TEXT, .1, words); PH = V.phrases(3); KM.reset(DUR);
     // frame 0: the stove builds itself (cooktop, grates, knobs, pan) while the hand turns the 2nd knob; the wrong flame catches at 0.52 s
     A.turn1 = .38; A.ign1 = .52; A.ring = .66; A.qm = .8;
-    A.wrong = at('wrong'); A.knobs = at('knobs'); A.row = at('row'); A.burners = at('burners'); A.square = at('square');
-    A.put = at('Put'); A.square2 = at('square', 2); A.too = at('too');
+    A.wrong = at('wrong'); A.knobs = at('knobs'); A.row = at('straight'); A.burners = at('burners'); A.sitsq = at('sit', 2); A.square = at('square');
+    A.put = at('Put'); A.square2 = at('matching'); A.too = at('instead');
     A.now = at('Now'); A.each = at('each'); A.burner2 = at('burner', 2); A.so = at('so'); A.never = at('never'); A.guess = at('guess'); A.end = V.end - V.lead;
     A.leave = A.knobs - .45;                          // the hand slides away down as the camera goes in on the knobs
-    A.tangle = A.square + .35;                         // after "square": the four red lines draw from each knob to its burner and cross
+    A.tangle = A.square + .45;                         // after "square": the four red lines draw from each knob to its burner and cross
     A.lift = A.put; A.slide = A.square2 - .05;        // the knobs lift on "Put" (the 2nd turns off, the wrong flame dies), slide on "square"
     A.untangle = A.slide + .12;
     A.hand2 = A.so - .42; A.turn2 = A.so - .02; A.ign2 = A.never - .02;   // the hand comes in on "so", turns on "you", the flame catches on "never"
     A.steam = A.ign2 + .3;
-    A.pan = DUR - .8;                                 // to the next stove along the counter (= frame 0)
+    A.pan = DUR - 1.2;                                 // to the next stove along the counter (= frame 0)
     window.COVER = .9;
     var S = DT.S, c = function(o){ KM.cue(o); };
     S.sting(0);
@@ -1110,7 +1110,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.swap(A.slide, .5, 270, 6); S.land(A.slide + .55, 270, 2);
     S.tint(A.untangle, 270); S.snap(A.untangle + .45, 270, 4);
     c({ t: A.square2 + .2, k: 'shimmer', g: .1, x: 270, r: .5 });
-    [0, 1, 2, 3].forEach(function(i){ c({ t: A.each + .25 + i * .22, k: 'tick', g: .06, p: 6 + i, x: 270, synth: true }); });
+    [0, 1, 2, 3].forEach(function(i){ c({ t: A.each + .5 + i * .3, k: 'tick', g: .06, p: 6 + i, x: 270, synth: true }); });
     S.whoosh(A.hand2, 230, .2); turn(A.turn2, 229); whoomp(A.ign2, 165);
     S.rise(A.ign2 - .5, .45); S.reveal(A.ign2 + .02);
     c({ t: A.steam, k: 'rustle', d: .9, g: .07, x: 165 });
@@ -1126,11 +1126,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.now - .3, .5, 270, 560, 1.12, 'inOut3'],
       [A.so - .5, .5, 270, 480, 1.0, 'inOut3'],
       [A.guess + .2, Math.max(.1, A.pan - A.guess - .2), 270, 490, 1.03, 'linear'],
-      [A.pan, .8, 270 + OFFB, 480, 1.0, 'inOut3'] ];
+      [A.pan, 1.2, 270 + OFFB, 480, 1.0, 'inOut3'] ];
     window.HOLDS = [];
     var SCORE = DT.score(A.put, A.guess); SCORE.bed.gain = .42; KM.publish(SCORE);
     // after KM.publish, which sets the list (kit bug: publish overwrites window.TRANSITIONS)
-    window.TRANSITIONS = (window.TRANSITIONS || []).concat([[0, .62, 'build'], [A.slide, A.slide + .6, 'morph'], [A.hand2 - .1, A.hand2 + .45, 'handIn'], [A.ign2 - .1, A.ign2 + .4, 'ignite'], [A.pan, A.pan + .8, 'matchMove']]);
+    window.TRANSITIONS = (window.TRANSITIONS || []).concat([[0, .62, 'build'], [A.slide, A.slide + .6, 'morph'], [A.hand2 - .1, A.hand2 + .45, 'handIn'], [A.ign2 - .1, A.ign2 + .4, 'ignite'], [A.pan, A.pan + 1.2, 'matchMove']]);
   }
   function cam(t){ var c = [270, 480, 1];
     MOVES.forEach(function(m){ var k = P(t, m[0], m[0] + m[1]), e = E[m[5]](k); if (k > 0) c = [mix(c[0], m[2], e), mix(c[1], m[3], e), mix(c[2], m[4], e)]; });
@@ -1178,7 +1178,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<path d="M-48 50 C-50 28 -44 10 -35 -1" stroke="rgba(255,240,225,.7)" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
       '<ellipse cx="-27" cy="-1" rx="5" ry="4" fill="rgba(255,236,222,.8)"/>' +
       '<rect x="-50" y="108" width="106" height="28" rx="11" fill="#3e4a69"/>' +
-      Array.apply(null, Array(14)).map(function(_, i){ return '<rect x="' + (-46 + i * 7.4).toFixed(1) + '" y="111" width="3" height="22" rx="1.5" fill="rgba(255,255,255,.13)"/>'; }).join('') +
+      Array.apply(null, Array(14)).map(function(_, i){ return '<rect x="' + (-46 + i * 7.4).toFixed(1) + '" y="111" width="3.6" height="22" rx="1.8" fill="rgba(255,255,255,.06)" filter="url(#bx' + id + ')"/>'; }).join('') +
       '<rect x="-50" y="108" width="106" height="4" rx="2" fill="rgba(255,255,255,.22)"/>' +
       '</g>'; }
   // the pan: stainless body with a rolled rim, a brushed inner floor, water, and a black handle with steel rivets
@@ -1213,8 +1213,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function mixc(a, b, k){ var p = function(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }, x = p(a), y = p(b);
     return 'rgb(' + x.map(function(v, i){ return Math.round(mix(v, y[i], k)); }).join(',') + ')'; }
   // one light ray: a soft bright band crossing the clip shape left to right in d seconds from t0 (once, on its word)
-  function ray(t, t0, d, clip, x0, x1, y0, h, id){ var k = P(t, t0, t0 + d); if (k <= 0 || k >= 1) return ''; var x = mix(x0, x1, E.inOut3(k)), o = Math.sin(Math.PI * k);
-    return '<g ' + clip + ' opacity="' + o.toFixed(3) + '"><g transform="translate(' + f1(x) + ' ' + y0 + ') skewX(-22)"><rect x="-80" y="0" width="160" height="' + h + '" fill="url(#ray' + id + ')"/><rect x="-5" y="0" width="10" height="' + h + '" fill="rgba(255,255,255,.55)"/></g></g>'; }
+  function ray(t, t0, d, clip, x0, x1, y0, h, id){ var k = P(t, t0, t0 + d); if (k <= 0 || k >= 1) return ''; var x = mix(x0, x1, k), o = Math.sin(Math.PI * k);
+    return '<g ' + clip + ' opacity="' + o.toFixed(3) + '"><g transform="translate(' + f1(x) + ' ' + y0 + ') skewX(-22)"><rect x="-160" y="0" width="320" height="' + h + '" fill="url(#ray' + id + ')"/></g></g>'; }
   function draw(D, t, live){ CUR = D.id; var id = D.id, tb = live ? t : 0, T = t;
     // the build (frame 0 = the bare cooktop rising onto the counter): body, then grates, knobs and the pan
     var bk = E.out3(P(tb, -.14, .3));
@@ -1222,64 +1222,64 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     D.sh1.setAttribute('opacity', (.5 + .5 * bk).toFixed(3)); D.sh2.setAttribute('opacity', (.4 + .6 * bk).toFixed(3));
     var gOrder = ['BL', 'BR', 'FL', 'FR'];
     for (var gi = 0; gi < D.grates.length; gi++) { var gk = D.grates[gi].getAttribute('data-k'), j = gOrder.indexOf(gk), gp = P(tb, .02 + j * .06, .3 + j * .06), b = BUR[gk], sc = 1 + .14 * (1 - E.out3(gp));
-      D.grates[gi].setAttribute('opacity', cl(gp * 2.2).toFixed(3)); D.grates[gi].setAttribute('transform', 'translate(' + b[0] + ' ' + b[1] + ') scale(' + sc.toFixed(4) + ') translate(' + (-b[0]) + ' ' + (-b[1]) + ')'); }
+      D.grates[gi].setAttribute('opacity', cl(gp * 1.6).toFixed(3)); D.grates[gi].setAttribute('transform', 'translate(' + b[0] + ' ' + b[1] + ') scale(' + sc.toFixed(4) + ') translate(' + (-b[0]) + ' ' + (-b[1]) + ')'); }
     var lk0 = live ? E.inOut3(P(t, A.lift, A.lift + .4)) : 0;
     for (var mi = 0; mi < D.marks.length; mi++) D.marks[mi].setAttribute('opacity', (cl(P(tb, .14 + mi * .05, .4 + mi * .05)) * (1 - lk0)).toFixed(3));
     // knobs: pop in along the row, lift and twist in turn on "knobs", lift on "Put" and slide into the square on "square"
     var kh = '', KP = [];
     for (var i = 0; i < 4; i++) { var kin = P(tb, .14 + i * .05, .42 + i * .05), k = live ? E.inOut3(P(t, A.slide + i * .05, A.slide + i * .05 + .5)) : 0, r0 = ROW[i], r1 = SQ[MAPK[i]];
       var arc = Math.sin(Math.PI * k) * (i % 2 ? -18 : 18), kp = [mix(r0[0], r1[0], k), mix(r0[1], r1[1], k) + arc + 22 * (1 - E.out3(kin))]; KP.push(kp);
-      var on = i === 1 ? E.out3(P(tb, A.turn1, A.turn1 + .18)) * (1 - (live ? E.inOut3(P(t, A.lift, A.lift + .3)) : 0)) : i === 0 && live ? E.out3(P(t, A.turn2, A.turn2 + .25)) : 0;
+      var on = i === 1 ? E.inOut3(P(tb, A.turn1, A.turn1 + .32)) * (1 - (live ? E.inOut3(P(t, A.lift, A.lift + .3)) : 0)) : i === 0 && live ? E.inOut3(P(t, A.turn2, A.turn2 + .35)) : 0;
       var la = live ? P(t, A.knobs - .05 + i * .16, A.knobs + .4 + i * .16) : 0, pk = Math.sin(Math.PI * la);   // each knob lifts and twists in turn along the row
       var lift = Math.max(pk, live ? Math.sin(Math.PI * P(t, A.lift, A.slide + .7)) * .8 : 0);
       var wig = 26 * Math.sin(Math.PI * 2 * la) * (la > 0 && la < 1 ? 1 : 0);
       var hi = live && i === 0 && t > A.turn2 ? COB : null;
-      kh += knob(kp[0], kp[1] - 5 * lift, mix(26, 32, k) * (1 + .1 * lift), -100 * on + wig, lift, hi, cl(kin * 2)); }
+      kh += knob(kp[0], kp[1] - 5 * lift, mix(26, 32, k) * (1 + .1 * lift), -100 * on + wig, lift, hi, cl(kin * 1.5)); }
     if (live) {
-      kh += ray(t, A.row - .08, .65, 'clip-path="url(#cstrip' + id + ')"', 0, 600, 560, 170, id);   // the light sweep along the knob row, on "row"
+      kh += ray(t, A.row - .1, 1.4, 'clip-path="url(#cstrip' + id + ')"', -120, 700, 560, 170, id);   // the light sweep along the knob row, on "row"
       var sqk = E.out3(P(t, A.untangle, A.untangle + .4));
       if (sqk > 0) kh = '<rect x="' + f1(186 - 8 * (1 - sqk)) + '" y="' + f1(568 - 8 * (1 - sqk)) + '" width="' + f1(168 + 16 * (1 - sqk)) + '" height="' + f1(154 + 16 * (1 - sqk)) + '" rx="22" fill="rgba(35,72,224,' + (.12 * sqk).toFixed(3) + ')" stroke="' + COB + '" stroke-width="3" opacity="' + sqk.toFixed(3) + '"/>' + kh;
-      var rs = P(t, A.square2 + .12, A.square2 + .82); if (rs > 0 && rs < 1) kh += '<defs><clipPath id="csq' + id + '"><rect x="186" y="568" width="168" height="154" rx="22"/></clipPath></defs>' + ray(t, A.square2 + .12, .7, 'clip-path="url(#csq' + id + ')"', 140, 430, 540, 210, id);   // on "square too"
+      var rs = P(t, A.square2 + .12, A.square2 + 1.52); if (rs > 0 && rs < 1) kh += '<defs><clipPath id="csq' + id + '"><rect x="186" y="568" width="168" height="154" rx="22"/></clipPath></defs>' + ray(t, A.square2 + .12, 1.4, 'clip-path="url(#csq' + id + ')"', 40, 520, 540, 210, id);   // on "square too"
       ['BL', 'BR', 'FR', 'FL'].forEach(function(bk2, j){ var bu = P(t, A.burners - .05 + j * .12, A.burners + .45 + j * .12); if (bu > 0 && bu < 1) kh += '<circle cx="' + BUR[bk2][0] + '" cy="' + BUR[bk2][1] + '" r="' + f1(BR_R + 6 + 20 * E.out3(bu)) + '" fill="none" stroke="rgba(255,255,255,' + (.7 * (1 - bu)).toFixed(3) + ')" stroke-width="4"/>'; }); }
     D.knobs.innerHTML = kh;
     // guides: on "row" a line runs through the knobs; on "square" a square runs through the burners (both leave as the lines draw)
-    var gh = ''; if (live) { var gout = 1 - E.inOut3(P(t, A.tangle + .1, A.tangle + .5)), gr = E.inOut3(P(t, A.row - .05, A.row + .4)), gs = E.inOut3(P(t, A.square - .05, A.square + .45));
+    var gh = ''; if (live) { var gout = 1 - E.inOut3(P(t, A.tangle + .1, A.tangle + .5)), gr = E.inOut3(P(t, A.row - .05, A.row + .4)), gs = E.inOut3(P(t, A.sitsq - .05, A.square + .4)), gd = cl(P(t, A.square + .3, A.square + .5));
       if (gr > 0 && gout > 0) gh += '<defs><clipPath id="cg' + id + '"><rect x="80" y="600" width="' + f1(380 * gr) + '" height="80"/></clipPath></defs><path d="M88 640 L452 640" stroke="' + INK + '" stroke-width="3.5" stroke-dasharray="10 9" stroke-linecap="round" fill="none" opacity="' + (.85 * gout).toFixed(3) + '" clip-path="url(#cg' + id + ')"/>';
       if (gs > 0 && gout > 0) gh += '<path d="M165 372 L375 372 L375 505 L165 505 Z" stroke="#f4efe4" stroke-width="3.5" fill="none" stroke-linejoin="round" pathLength="100" stroke-dasharray="' + (100 * gs).toFixed(1) + ' 200" opacity="' + (.9 * gout).toFixed(3) + '"/>' +
-        (gs >= 1 ? ['BL', 'BR', 'FR', 'FL'].map(function(q){ return '<circle cx="' + BUR[q][0] + '" cy="' + BUR[q][1] + '" r="6" fill="#f4efe4" opacity="' + gout.toFixed(3) + '"/>'; }).join('') : ''); }
+        (gd > 0 ? ['BL', 'BR', 'FR', 'FL'].map(function(q){ return '<circle cx="' + BUR[q][0] + '" cy="' + BUR[q][1] + '" r="6" fill="#f4efe4" opacity="' + (gd * gout).toFixed(3) + '"/>'; }).join('') : ''); }
     D.guide.innerHTML = gh;
     // flames: the wrong one (front-right) from 0.52 s until the 2nd knob turns off on "Put"; the right one under the pan on "never"
-    var fw = E.back(P(tb, A.ign1, A.ign1 + .25), 1.3) * (1 - (live ? E.inOut3(P(t, A.lift + .05, A.lift + .4)) : 0)) * (live && t > A.tangle ? 1 + .05 * Math.sin(t * 9) * Math.sin(t * 4.1) : 1);
-    var fr = live ? E.back(P(t, A.ign2, A.ign2 + .3), 1.3) : 0;
+    var fw = E.out3(P(tb, A.ign1, A.ign1 + .4)) * (1 - (live ? E.inOut3(P(t, A.lift + .05, A.lift + .4)) : 0)) * (live && t > A.tangle ? 1 + .05 * Math.sin(t * 9) * Math.sin(t * 4.1) : 1);
+    var fr = live ? E.out3(P(t, A.ign2, A.ign2 + .45)) : 0;
     D.flames.innerHTML = flame(BUR.FR, fw, t, 24, 50, id);
     D.glow.innerHTML = (fw > 0 ? '<circle cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" r="' + f1(150 * Math.min(1, fw)) + '" fill="url(#flm' + id + ')" opacity=".5"/>' : '') + (fr > 0 ? '<circle cx="' + BUR.BL[0] + '" cy="' + BUR.BL[1] + '" r="' + f1(190 * Math.min(1, fr)) + '" fill="url(#flm' + id + ')" opacity=".55"/>' : '');
     // the pan slides on from the left at 0.2-0.55 s and settles; once lit it boils, the flame rims it blue
-    var pin = P(tb, .2, .56), pe = E.back(pin, 1.2), boil = live ? cl((t - A.ign2) / 1.2) : 0;
-    var ph2 = flame(BUR.BL, fr, t, 60, 88, id) + pan(mix(-150, 165, pe), 372, 4 * (1 - E.out3(pin)), cl(pin * 8), boil, t, id);
+    var pin = P(tb, .16, .6), pe = E.inOut3(pin), boil = live ? cl((t - A.ign2) / 1.2) : 0;
+    var ph2 = flame(BUR.BL, fr, t, 60, 88, id) + pan(mix(-150, 165, pe), 372, 4 * (1 - E.out3(pin)), pin > 0 ? 1 : 0, boil, t, id);
     if (fr > 0) ph2 += '<circle cx="165" cy="372" r="73" fill="none" stroke="rgba(120,160,255,' + (.6 * cl(fr)).toFixed(3) + ')" stroke-width="4" filter="url(#bs' + id + ')"/>';
-    if (live) ph2 += ray(t, A.never - .02, .7, 'clip-path="url(#cpan' + id + ')"', 40, 320, 250, 250, id);   // the light sweep across the pan and the right flame, on "never guess"
+    if (live) ph2 += ray(t, A.never - .02, 1.4, 'clip-path="url(#cpan' + id + ')"', -60, 420, 250, 250, id);   // the light sweep across the pan and the right flame, on "never guess"
     D.pang.innerHTML = ph2;
     // the fault ring round the wrong flame (vermilion, drawn in 0.26 s), leaving as the lines draw; the "?" on the cold pan
-    var rg = cl(P(tb, A.ring - .14, A.ring + .12)) * (1 - (live ? E.inOut3(P(t, A.tangle - .3, A.tangle)) : 0)), mh = '';
+    var rg = E.inOut3(P(tb, A.ring - .14, A.ring + .24)) * (1 - (live ? E.inOut3(P(t, A.tangle - .3, A.tangle)) : 0)), mh = '';
     if (rg > 0) mh = '<ellipse cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" rx="76" ry="72" stroke="rgba(0,0,0,.35)" stroke-width="7" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * rg).toFixed(1) + ' 200" transform="translate(1.5 2.5) rotate(-100 ' + BUR.FR[0] + ' ' + BUR.FR[1] + ')"/>' +
       '<ellipse cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" rx="76" ry="72" stroke="' + RED + '" stroke-width="6" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * rg).toFixed(1) + ' 200" transform="rotate(-100 ' + BUR.FR[0] + ' ' + BUR.FR[1] + ')"/>';
-    if (live) { [0, 1, 2, 3].forEach(function(q){ var pq = P(t, A.each + .2 + q * .22, A.each + .62 + q * .22); if (pq <= 0 || pq >= 1) return;   // "each knob ... burner": a pulse runs down each link in turn
-        var kp2 = KP[q], b2 = BUR[MAPK[q]], e2 = E.inOut3(pq), px = mix(kp2[0], b2[0], e2), py = mix(kp2[1] - 22, b2[1], e2);
-        mh += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="9" fill="#fff" stroke="' + COB + '" stroke-width="4"/>';
-        if (pq > .7) mh += '<circle cx="' + b2[0] + '" cy="' + b2[1] + '" r="' + f1(BR_R + 8 + 14 * (pq - .7) / .3) + '" fill="none" stroke="rgba(111,140,255,' + (1 - (pq - .7) / .3).toFixed(3) + ')" stroke-width="4"/>'; }); }
+    if (live) { [0, 1, 2, 3].forEach(function(q){ var pq = P(t, A.each + .1 + q * .3, A.each + 1.0 + q * .3); if (pq <= 0 || pq >= 1) return;   // "each knob ... burner": light runs down each link in turn
+        var kp2 = KP[q], b2 = BUR[MAPK[q]], gq = E.inOut3(cl(pq / .6)), oq = 1 - E.inOut3(cl((pq - .6) / .4)), x0 = kp2[0], y0 = kp2[1] - 22, x1 = mix(x0, b2[0], gq), y1 = mix(y0, b2[1], gq);
+        mh += '<path d="M' + f1(x0) + ' ' + f1(y0) + ' L' + f1(x1) + ' ' + f1(y1) + '" stroke="rgba(190,205,255,' + (.9 * oq).toFixed(3) + ')" stroke-width="6" stroke-linecap="round" filter="url(#bx' + id + ')"/>';
+        if (pq > .5) mh += '<circle cx="' + b2[0] + '" cy="' + b2[1] + '" r="' + f1(BR_R + 8 + 10 * (pq - .5) / .5) + '" fill="none" stroke="rgba(111,140,255,' + (.9 * Math.sin(Math.PI * (pq - .5) / .5)).toFixed(3) + ')" stroke-width="4"/>'; }); }
     D.mark.innerHTML = mh;
     var qk = E.back(P(tb, A.qm, A.qm + .3), 1.6) * (1 - (live ? E.inOut3(P(t, A.lift - .1, A.lift + .25)) : 0)), wob = live ? Math.sin(t * 5.2) * 5 : 0;
     D.qm.style.left = '146px'; D.qm.style.top = '312px'; D.qm.style.opacity = qk > 0 ? 1 : 0; D.qm.style.transform = 'scale(' + Math.max(qk, 0).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the lines: drawn after "square", straighten and turn cobalt as the knobs slide
     var lh = '';
-    if (live) for (var j2 = 0; j2 < 4; j2++) { var g = E.inOut3(P(t, A.tangle + j2 * .14, A.tangle + j2 * .14 + .45)), u = E.inOut3(P(t, A.untangle, A.untangle + .45));
+    if (live) for (var j2 = 0; j2 < 4; j2++) { var g = E.inOut3(P(t, A.tangle + j2 * .16, A.tangle + j2 * .16 + .65)), u = E.inOut3(P(t, A.untangle, A.untangle + .45));
       lh += link(j2, KP[j2], u, g, mixc(RED, COB, u), T); }
     D.lines.innerHTML = lh;
     // the hand: comes up onto the 2nd knob as it pops in, turns it, slides away on "knobs"; back on the matching knob on "so"
-    var hh = '', h1i = E.out3(P(tb, .17, .4)), h1o = live ? E.inOut3(P(t, A.leave, A.leave + .45)) : 0, tw1 = -14 * E.out3(P(tb, A.turn1, A.turn1 + .18));
-    if (h1i > 0 && h1o < 1) hh += hand(ROW[1][0] - 60 * h1o, ROW[1][1] + 300 * (1 - h1i) + 360 * h1o, 0, tw1, 1 - cl((h1o - .5) / .5), 1);
-    if (live) { var h2i = E.out3(P(t, A.hand2, A.hand2 + .4)), h2o = E.inOut3(P(t, A.guess + .35, A.guess + .75)), tw2 = -14 * E.out3(P(t, A.turn2, A.turn2 + .25));
-      if (h2i > 0 && h2o < 1) hh += hand(SQ.BL[0] + 48 * (1 - h2i) - 110 * h2o, SQ.BL[1] + 360 * (1 - h2i) + 330 * h2o, 16, tw2, 1 - cl((h2o - .45) / .55), 1.18); }
+    var hh = '', h1i = E.inOut3(P(tb, .1, .42)), h1o = live ? E.inOut3(P(t, A.leave, A.leave + .7)) : 0, tw1 = -14 * E.inOut3(P(tb, A.turn1, A.turn1 + .32));
+    if (h1i > 0 && h1o < 1) hh += hand(ROW[1][0] - 60 * h1o, ROW[1][1] + 150 * (1 - h1i) + 360 * h1o, 0, tw1, cl(P(tb, .1, .26)) * (1 - cl(h1o / .55)), 1);
+    if (live) { var h2i = E.inOut3(P(t, A.hand2 - .1, A.hand2 + .45)), h2o = E.inOut3(P(t, A.guess + .35, A.guess + 1.05)), tw2 = -14 * E.inOut3(P(t, A.turn2, A.turn2 + .35));
+      if (h2i > 0 && h2o < 1) hh += hand(SQ.BL[0] + 30 * (1 - h2i) - 110 * h2o, SQ.BL[1] + 170 * (1 - h2i) + 330 * h2o, 16, tw2, cl(P(t, A.hand2 - .1, A.hand2 + .1)) * (1 - cl(h2o / .55)), 1.18); }
     D.hand.innerHTML = hh;
     // steam: soft wisps curling up off the pan, swaying, fading as they rise
     var sh = ''; if (live && t > A.steam) for (var s = 0; s < 7; s++) { var age = (t - A.steam) * .5 + s / 7; if (t - A.steam < s / 7 / .5) continue; var ph3 = age % 1;
@@ -1291,11 +1291,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // it leaves on "so" and "So you / never guess." rises word by word in its place
     var zq = live ? E.inOut3(P(t, A.knobs - .45, A.knobs + .1)) * (1 - E.inOut3(P(t, A.square + .2, A.square + .7))) + E.inOut3(P(t, A.now - .4, A.now + .1)) : 0;
     var hout = live ? E.inOut3(P(t, A.now - .3, A.now + .1)) : 0;   // the hook leaves for good on "Now"; the end line takes its place on "so"
-    D.hk.style.transform = 'translateY(' + f1(-300 * zq - 40 * hout) + 'px)'; D.hk.style.opacity = (1 - hout).toFixed(3);
+    var hq = Math.min(1, zq); D.hk.style.transform = 'translateY(' + f1(-20 * hout) + 'px)'; D.hk.style.opacity = ((1 - hq) * (1 - hout)).toFixed(3);
     var hz = 1 + .05 * Math.sin(Math.PI * P(t, A.wrong - .05, A.wrong + .4)); D.em.style.transform = 'scale(' + hz.toFixed(3) + ')';
     var stk = live ? E.inOut3(P(t, A.too - .05, A.too + .3)) : 0; D.st.style.transform = 'scaleX(' + stk.toFixed(3) + ')'; D.st.style.opacity = stk > 0 ? 1 : 0;
     var an = live ? [A.so, A.never, A.guess] : [99, 99, 99];
-    for (var w = 0; w < D.end.length; w++) { var ue = E.out3(P(t, an[w] - .05, an[w] + .3)); D.end[w].style.transform = 'translateY(' + f1((1 - ue) * 120) + 'px)'; D.end[w].style.visibility = ue > 0 ? 'visible' : 'hidden'; }
+    for (var w = 0; w < D.end.length; w++) { var ue = E.inOut3(P(t, an[w] - .1, an[w] + .4)); D.end[w].style.transform = 'translateY(' + f1((1 - ue) * 110) + 'px)'; D.end[w].style.visibility = ue > 0 ? 'visible' : 'hidden'; }
     // depth: the jar (back) and the spoon and herbs (front) move against the camera (parallax 1 : 2)
     var c = cam(t), px = (c[0] - 270), py = (c[1] - 480);
     D.jar.style.transform = 'translate(' + f1(px * .25) + 'px,' + f1(py * .25) + 'px)';
@@ -1316,10 +1316,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var first = 0; while (first < W.length && !/[.?!]$/.test(W[first].d)) first++;
     if (ph && ph[0] > first && t < sn(Math.min(DUR - .9, V.end + .5))) ph.forEach(function(j){ var w = W[j], on = t >= sn(w.s - L), now = on && t < sn(w.e - L + .05), k = E.out3(P(t, w.s - L, w.s - L + .18)), d = w.d;
       html += '<span style="opacity:' + (on ? 1 : .6) + ';transform:translateY(' + ((1 - k) * 4).toFixed(2) + 'px);border-bottom-color:' + (now ? '#6f8cff' : 'transparent') + '">' + d.replace(/</g, '') + '</span>'; });
-    cap.innerHTML = html; cap.style.opacity = html ? 1 : 0;
+    var c0 = PH.filter(function(q){ return q[0] > first; })[0], ts = c0 ? sn(W[c0[0]].s - L - .05) : 0, te = sn(Math.min(DUR - .9, V.end + .5));
+    var fo = html ? cl((t - ts + 1 / 30) / .17) * (1 - cl((t - te + .2) / .17)) : 0;   // the pill fades in and out (no one-frame pop)
+    cap.innerHTML = html; cap.style.opacity = fo.toFixed(3);
     var cb = $('capbg') || (function(){ var d = document.createElement('div'); d.id = 'capbg'; d.className = 'a'; document.body.appendChild(d); return d; })();
     var s = cap.children, cw = s.length ? s[s.length - 1].offsetLeft + s[s.length - 1].offsetWidth - s[0].offsetLeft : 0;
-    cb.style.opacity = cap.style.opacity; cb.style.width = (cw + 44) + 'px'; cb.style.left = (255 - (cw + 44) / 2) + 'px'; }
+    cb.style.opacity = cap.style.opacity; cb.style.width = '410px'; cb.style.left = '50px'; }   // one fixed pill width: no size jump between phrases
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
   SA = build('stvA'); SB = build('stvB');
