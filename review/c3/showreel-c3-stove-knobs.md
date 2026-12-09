@@ -23,6 +23,6 @@ Built 9 Dec 2026 by one builder from the client-approved action plan (week plan,
 19. Journey: PASS: one stove, framings joined by moves: whole stove, in on the knob row, up to the burners, out for the spaghetti and the slide, toward the pan, out for the end line, along the counter to the next stove
 20. Depth and life: PASS: back (blurred jar, paper grain), hero (stove with contact shadow), front (blurred wooden spoon at 2x parallax, the hand, the steam); flame flicker, bubbles and steam always moving after the payoff
 
-VISUAL GRADE: PENDING (owner chat)
+VISUAL GRADE: PASS 9 Dec stills r1 (owner chat, with fixes 1-3: knob square grown to about 30 % of the width on a cobalt plate with a camera push; the hand comes back and turns the back-left knob before the flame; spaghetti thicker with 3 crossings; applied before the draft retry)
 Draft: PENDING
 Critic: PENDING
