@@ -2822,3 +2822,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - reports results to the client.
 - The client talks to that day's "Owner chat <date>" session.
 - Update (same builder): owner chat go for draft 3 (DUR 19.2 s only): run 48231440473 DRAFT: PASS aa9f2fe5, ENDING 1.4 s; draft.md committed (claude/web-otp-draft3-pass). Reviewer on the draft and the one render are the owner chat's next steps.
+
+## 2026-12-09 · claude/c3-stove-knobs-d3* · Builder: showreel-c3-stove-knobs draft 3 FAIL by 0.02 words/s, held
+- Draft 3 (owner chat GO): sentences of 7+ words, spoken hook "Wait." (one word: PACE skips it, V3 and V1 allow it). Run 48231578383 FAIL 9553b661 on PACE overall only: 2.72 words/s (limit 2.7); every sentence 3.77-4.38 (ok), pauses ok, all other checks PASS; WARN FLICKER at the loop pan (49.9), N4, N5.
+- Lesson: Kokoro reads 7-8 word lines at 3.8-4.4 words/s, so 38 words fit in only about 14 s of voice: aim at 35-36 words or give the breaths the room (config gap + about 0.3 s = measured).
+- Left: the owner chat decides (waive the 0.02, or a 4th draft with gap 1 raised to 0.6, which needs the client's yes, or skip). No render dispatched; reel hidden. Spend about $14.
