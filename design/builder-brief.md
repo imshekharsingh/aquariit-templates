@@ -17,6 +17,13 @@ What matters most to the client:
   - Objects flow in, and the active ones stay on screen or come alive. No card just appears and sits.
   - The hero object builds itself part by part from second 0, so each part gets detail as it arrives. The problem must still read by 1 s.
   - Web takes this from tech. Turns Out takes it too, inside its look v2.
+- Premium craft (client, 9 Dec; tech and Turns Out from 9 Dec, web from 10 Dec):
+  - Refined edges: consistent corner radii, a thin rim or bevel light on every object edge, soft contact shadows, no jagged or hairline strokes.
+  - Materials: give objects a premium finish (glass sheen, brushed metal, a soft key light, depth layers) rather than a flat fill.
+  - A light ray sweeps end to end across an object at its moment, when it comes alive. Use one sweep per object, tied to the word that names it; no constant shimmer.
+  - Every item is detailed, hero or not: labels, small parts, background props. The detail stills sheet covers them all.
+  - Carry the reviewer's notes from the last reel forward (9 Dec tech: the fold beam was thin and its labels about 24 px; make beams bold and labels 40 px+ at 1080).
+- Length (client, 9 Dec): tech may run up to 22 s, as a one-week test, when the extra seconds show design in motion, such as a hold to admire a mechanism. The voice stays at about 2.2 words/s. Turns Out stays under 19.5 s until the tech test reads (the 1 Dec audit saw reach drop past 20 s).
 - Hands (Turns Out): the 9 Dec stove-knobs hand read as weird fingers. Draw hands simply, as a mitten-like shape with a clear thumb, or crop to a fingertip. Check them at phone size on the stills.
 - Voice about 2.2 words/s of reel. Before draft 1, check the script: every sentence 7+ words except a hook of 3 words or fewer; commas, not colons; the last word 1.2-1.5 s before the end.
 
