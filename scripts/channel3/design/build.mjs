@@ -8,6 +8,8 @@ for (const slug of process.argv.slice(2)) {
   const src = readFileSync(D + slug + '.js', 'utf8'), part = (k) => { const m = src.match(new RegExp('/\\*' + k + ':begin\\*/([\\s\\S]*?)/\\*' + k + ':end\\*/')); return m ? m[1].trim() : ''; };
   let h = readFileSync(D + (/template:v2/.test(src) ? 'template-v2.html' : 'template.html'), 'utf8')   // look v2 (5 Dec 2026): a concept with the marker template:v2 builds on the paper template
    .replace('/*CSS*/', () => part('css')).replace('<!--BOARD-->', () => part('board')).replace('<!--STAGE-->', () => part('stage')).replace('/*CORE*/', () => readFileSync(D + 'core.js', 'utf8')).replace('/*CONCEPT*/', () => part('script'));
+  // the premium kit (scripts/kit/premium.js, 9 Dec 2026): a concept that uses PK gets the kit block before the core (kit-inline fills it)
+  if (/\bPK\./.test(src) && !h.includes('/*premium:begin*/')) h = h.replace(/\/\*CORE\*\/|(?=var DT = )/, (m) => '/*premium:begin*/\n/*premium:end*/\n' + m);
   writeFileSync(D + slug + '.html', h);
   execFileSync('node', [D + '../kit-inline.mjs', D + slug + '.html'], { stdio: 'inherit' });
   // a finished reel made from this scene keeps a copy next to its config (the stills and gate tools read the scene beside the config)

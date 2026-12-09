@@ -10,6 +10,11 @@ Everything below is measured on the posted MP4 (`node scripts/reel-fetch.mjs <na
 frame difference at 10 fps; loudness with ebur128) and read from the scene file, 24 Nov 2026. The LOOK numbers are in scripts/qa/gold.json.
 Contact sheets: `python3 scripts/qa/side-by-side.py --contact reel-files/<name>.mp4` (16 frames, times printed).
 
+Premium kit (client, 9 Dec 2026 evening): every new reel from the starter carries scripts/kit/premium.js (design/premium-kit.md) for its objects
+and motion (materials with clean edges, entrances that come from objects on screen, 0.6-0.9 s moves with 0.8 s holds, sweeps, indicators instead
+of hands, the focus rule), and the clean render look: "shutter" 0.1 or less, "grain" 1 or less, "blur" as today. The gold reels below keep
+their posted settings; the starter writes the clean ones into each new config.
+
 Replace a gold reel only when a newer reel beats it on the critic's PREMIUM line and the owner did not dislike it: update gold.json (its
 "look" from `gold_look.measure`), this file and the starter's source files in one push.
 

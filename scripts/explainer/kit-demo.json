@@ -1,0 +1,36 @@
+{
+ "name": "showreel-kit-demo",
+ "seek": "scripts/explainer/kit-demo.html",
+ "sample": true,
+ "style": "Premium kit demo (scripts/kit/premium.js, design/premium-kit.md): a sample for builders, never posted. A paper card, a phone that grows out of it, a glass panel unfolding, a second sliding out from behind, a knob, a camera push, a turn arrow, a pointer callout, a hold, back to frame 0.",
+ "dur": 10.8,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "caption": "Premium kit demo: a sample for the studio's builders, not for posting.",
+ "keywords": [
+  "premium kit",
+  "motion design",
+  "clean edges",
+  "object entrances",
+  "turn arrow",
+  "camera push"
+ ],
+ "hashtags": [
+  "#motiondesign",
+  "#uidesign",
+  "#animation",
+  "#design",
+  "#sample"
+ ],
+ "sources": []
+}
