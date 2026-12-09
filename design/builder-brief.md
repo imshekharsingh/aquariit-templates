@@ -24,6 +24,7 @@ Steps:
 1. Check the topic is not a repeat (templates/showreels/captions.json, design/topic-bank.md). Check every on-screen fact against a primary source. If either fails, STOP and message the owner chat.
 2. Make the direction card with measurable targets (design/direction.md). Declare any deliberate fast move in it, with times.
 3. ONE stills sheet, checked by you. Push it alone on its own branch and send it to the owner chat. WAIT for the VISUAL GRADE before draft 1. While you wait, set up the draft and run the local checks.
+3b. DETAIL STILLS (client, 9 Dec; nothing goes to draft without it): after the grade, send close-up crops of every key object at real phone size (1080 px wide frame, crop around the object, not a tiled sheet): hands, faces, the hero object and every text block, each at its start, middle and end stage. Put them on one sheet, review/<ch>/<name>.detail.jpg, and push it. The owner chat checks it against: anatomy and hands, cut-off edges, text readable, nothing overlapping, nothing lying still, and the motion direction above. Then it writes "DETAIL STILLS: APPROVED <date>" in the review file. No draft before that line.
 4. Up to 3 drafts. On DRAFT: PASS:
    - run `node scripts/preflight-all.mjs <name> --write`;
    - merge origin/main, run `npm run check`, push;
