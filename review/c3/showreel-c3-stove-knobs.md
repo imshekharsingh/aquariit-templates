@@ -24,5 +24,5 @@ Built 9 Dec 2026 by one builder from the client-approved action plan (week plan,
 20. Depth and life: PASS: back (blurred jar, paper grain), hero (stove with contact shadow), front (blurred wooden spoon at 2x parallax, the hand, the steam); flame flicker, bubbles and steam always moving after the payoff
 
 VISUAL GRADE: PASS 9 Dec stills r1 (owner chat, with fixes 1-3: knob square grown to about 30 % of the width on a cobalt plate with a camera push; the hand comes back and turns the back-left knob before the flame; spaghetti thicker with 3 crossings; applied before the draft retry)
-Draft: PENDING
+Draft: draft 1 FAIL 1d6de6b2 (run 48224564893, pre-grade scene): PACE (short lines 4.11-6.00 words/s, payoff pause 1.80 s), EDGES (sleeve at the bottom, 1.24 push past the right edge, pan handle at the left), FILL (close-ups left the top empty), ELEMENTS (voice ended 12.0 s, 5.0 s with nothing new). Retry: script with commas (37 words, 6 sentences, 16.8 s, gaps 0.7 x4 + 1.2 payoff), close-ups at z 1.2-1.22 framed down, sleeve fades out, handle shortened, loop pan 0.8 s, bed gain .42.
 Critic: PENDING
