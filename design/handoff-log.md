@@ -2785,3 +2785,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - showreel-64-otp is exempt from the CALM plan check (calm-check LEGACY list): the client's approved action plan has 4 beats.
 - Waived in review/web/showreel-64-otp.md: N4 (headline, as 63-tel) and FLICKER (the 3 declared fast moves only).
 - The reviewer judges pace by eye on the draft.
+
+## 2026-12-09 · claude/web-otp-stills, claude/web-otp-draft, claude/web-otp-draft2-stop · Builder: showreel-64-otp stopped after draft 2 (ENDING 0.78 s)
+- Done: topic checked (one-time-code only inside the 29 Nov list reel) and facts read (browser-compat-data 8.1.12 Safari iOS 12+; web.dev sms-otp-form: @domain #code from iOS 14, Android uses WebOTP). Scene scripts/explainer/otp.html + json from the 63-tel calm template, dark day, lime accent hue 95, the week plan's beats; direction card, review file, hidden captions entry (postOn 2026-12-09), demo-hues line, stills sheet. Owner chat: VISUAL GRADE PASS with fixes 1-2 (big code card that docks, banner off the clock), calm-check LEGACY exemption, waivers N4 FLICKER DEMO VARIETY.
+- Draft 1 (run 48225253529): FAIL PACE (short last line 5.36 words/s) and VIBRANCY 1.3 %. Draft 2 (run 48226226411): FAIL ENDING only, 0.78 s (need 0.8); PACE, VIBRANCY 2.0 % and the rest PASS. Stopped at the cap.
+- Next (owner chat / client): a 3rd draft with DUR 19.2 s (or 2-3 words cut) would likely clear it; else the week plan fallback, SKIP. Lesson: the simulated voice ran 0.8 s short of Kokoro on a 9-word comma line; leave 0.5 s more DUR than the preflight's ending estimate.
+
