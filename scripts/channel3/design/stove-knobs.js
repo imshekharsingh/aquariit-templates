@@ -151,7 +151,7 @@
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(3); KM.reset(DUR);
     // frame 0: the stove builds itself (cooktop, grates, knobs, pan) while the hand turns the 2nd knob; the wrong flame catches at 0.52 s
-    A.turn1 = .38; A.ign1 = .52; A.ring = .66; A.qm = .8;
+    A.turn1 = .36; A.ign1 = .78; A.ring = .9; A.qm = 1.0;   // the turn arrow draws 0.36-0.80 s on the wrong knob, the flame catches as it completes
     A.wrong = at('wrong'); A.knobs = at('knobs'); A.row = at('straight'); A.burners = at('burners'); A.sitsq = at('arranged'); A.square = at('square');
     A.put = at('Put'); A.square2 = at('matching'); A.too = at('instead');
     A.now = at('Now'); A.each = at('each'); A.burner2 = at('burner', 2); A.so = at('so'); A.never = at('never'); A.guess = at('guess'); A.end = V.end - V.lead;
@@ -162,7 +162,7 @@
     A.hand2 = A.so - .42; A.turn2 = A.so - .02; A.ign2 = A.never - .02;   // the hand comes in on "so", turns on "you", the flame catches on "never"
     A.steam = A.ign2 + .3;
     A.pan = DUR - 1.2;                                 // to the next stove along the counter (= frame 0)
-    window.COVER = .9;
+    window.COVER = 1.2;
     var S = DT.S, c = function(o){ KM.cue(o); };
     S.sting(0);
     // the build: grates clank down, knobs click in, the pan slides on
@@ -173,8 +173,7 @@
     var whoomp = function(t0, x){ c({ t: t0, k: 'swish', d: .35, g: .17, x: x, r: .55 }); c({ t: t0 + .02, k: 'snap', g: .12, x: x }); c({ t: t0 + .06, k: 'rustle', d: .3, g: .08, x: x }); };
     turn(A.turn1, 220); whoomp(A.ign1, 375);
     S.stamp(A.ring, 375); S.land(A.qm, 165, 0);
-    S.drag(A.leave, .45, 220, 220);
-    [0, 1, 2, 3].forEach(function(i){ c({ t: 2.3 + i * .12, k: 'tick', g: .05, p: 3 + i, x: ROW[i][0], synth: true }); });   // the pip chips land
+        [0, 1, 2, 3].forEach(function(i){ c({ t: 2.3 + i * .12, k: 'tick', g: .05, p: 3 + i, x: ROW[i][0], synth: true }); });   // the pip chips land
     ROW.forEach(function(r, i){ KREF.tick(A.knobs + .05 + i * .16, { p: i * 2, x: r[0] }); });
     c({ t: A.row, k: 'shimmer', g: .1, x: 270, r: .5 });
     S.drag(A.row, .4, 90, 450);
@@ -186,7 +185,7 @@
     S.tint(A.untangle, 270); S.snap(A.untangle + .45, 270, 4);
     c({ t: A.square2 + .2, k: 'shimmer', g: .1, x: 270, r: .5 });
     [0, 1, 2, 3].forEach(function(i){ c({ t: A.each + .5 + i * .3, k: 'tick', g: .06, p: 6 + i, x: 270, synth: true }); });
-    S.whoosh(A.hand2, 230, .2); turn(A.turn2, 229); whoomp(A.ign2, 165);
+    turn(A.turn2 - .06, 229); whoomp(A.ign2, 165);
     S.rise(A.ign2 - .5, .45); S.reveal(A.ign2 + .02);
     c({ t: A.steam, k: 'rustle', d: .9, g: .07, x: 165 });
     S.done(A.guess + .05, 165, 5);
@@ -228,11 +227,20 @@
       '<circle r="' + r + '" fill="url(#knob' + id + ')"/>';
     for (var k = 1; k < 6; k++) h += '<circle r="' + f1(r * k / 6) + '" fill="none" stroke="' + (k % 2 ? 'rgba(255,255,255,.22)' : 'rgba(90,85,78,.14)') + '" stroke-width=".8"/>';
     h += '<circle r="' + (r - .6) + '" fill="none" stroke="url(#bevel' + id + ')" stroke-width="1.6"/>' +
-      '<ellipse cx="' + f1(-r * .36 + lift * 3) + '" cy="' + f1(-r * .44 + lift * 2) + '" rx="' + f1(r * .36) + '" ry="' + f1(r * .2) + '" transform="rotate(-35)" fill="rgba(255,252,244,' + (.72 + .22 * lift).toFixed(2) + ')"/>' +
+      '<ellipse cx="' + f1(-r * .36 + lift * 3 - r * .12 * Math.sin(deg * Math.PI / 180)) + '" cy="' + f1(-r * .44 + lift * 2 + r * .06 * (1 - Math.cos(deg * Math.PI / 180))) + '" rx="' + f1(r * .36) + '" ry="' + f1(r * .2) + '" transform="rotate(-35)" fill="rgba(255,252,244,' + (.72 + .22 * lift).toFixed(2) + ')"/>' +
       '<g transform="rotate(' + deg.toFixed(1) + ')"><rect x="-5.5" y="' + f1(-r + 2) + '" width="11" height="' + f1(2 * r - 4) + '" rx="5.5" fill="rgba(0,0,0,.18)" transform="translate(1.5 2)"/>' +
       '<rect x="-5.5" y="' + f1(-r + 2) + '" width="11" height="' + f1(2 * r - 4) + '" rx="5.5" fill="url(#grip' + id + ')" stroke="#8d8981" stroke-width="1"/>' +
       '<rect x="-1.8" y="' + f1(-r + 5) + '" width="3.6" height="' + f1(r * .5) + '" rx="1.8" fill="' + INK + '"/></g></g>';
     return h; }
+  function turnMark(x, y, r, t, t0){ var pr = P(t, t0 - .05, t0 + .45), g = E.inOut3(P(t, t0, t0 + .44)), fo = 1 - E.inOut3(P(t, t0 + .84, t0 + 1.14)), h = '';
+    if (pr > 0 && pr < 1) h += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r + 5 + 12 * E.out3(pr)) + '" fill="none" stroke="rgba(255,255,255,' + (.6 * Math.sin(Math.PI * pr)).toFixed(3) + ')" stroke-width="3" filter="url(#bx' + CUR + ')"/>';
+    if (g <= 0 || fo <= 0) return h;
+    var R2 = r + 13, a0 = -60, a1 = a0 - 120 * g, pt = function(a){ return [x + Math.cos(a * Math.PI / 180) * R2, y + Math.sin(a * Math.PI / 180) * R2]; }, p0 = pt(a0), p1 = pt(a1);
+    var d = 'M' + f1(p0[0]) + ' ' + f1(p0[1]) + ' A' + R2 + ' ' + R2 + ' 0 0 0 ' + f1(p1[0]) + ' ' + f1(p1[1]);
+    var ar = a1 * Math.PI / 180, tx = Math.sin(ar), ty = -Math.cos(ar), nx = Math.cos(ar), ny = Math.sin(ar), hs = 7 * Math.min(1, g * 3);   // the head points along the turn (counter-clockwise)
+    var hd = 'M' + f1(p1[0] + (-tx + nx) * hs) + ' ' + f1(p1[1] + (-ty + ny) * hs) + ' L' + f1(p1[0] + tx * hs * .45) + ' ' + f1(p1[1] + ty * hs * .45) + ' L' + f1(p1[0] + (-tx - nx) * hs) + ' ' + f1(p1[1] + (-ty - ny) * hs);
+    var st = function(c, w, dx, dy, f){ return '<g transform="translate(' + dx + ' ' + dy + ')"' + (f ? ' filter="url(#bx' + CUR + ')"' : '') + '><path d="' + d + '" stroke="' + c + '" stroke-width="' + w + '" fill="none" stroke-linecap="round"/><path d="' + hd + '" stroke="' + c + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; };
+    return h + '<g opacity="' + fo.toFixed(3) + '">' + st('rgba(0,0,0,.5)', 4.6, 1, 1.8, true) + st('#ffffff', 3.4, 0, 0, false) + '</g>'; }
   var CUR = 'stvA';
   // the hand, a simple mitten from above (client 9 Dec: "weird fingers"): one rounded finger block on the knob's right side, a clear thumb on its
   // left, soft shading from the upper left, a knitted cuff and a sleeve that fades off the frame. Local origin = the knob centre.
@@ -304,7 +312,7 @@
     var kh = '', KP = [];
     for (var i = 0; i < 4; i++) { var kin = P(tb, .14 + i * .05, .42 + i * .05), k = live ? E.inOut3(P(t, A.slide + i * .05, A.slide + i * .05 + .5)) : 0, r0 = ROW[i], r1 = SQ[MAPK[i]];
       var arc = Math.sin(Math.PI * k) * (i % 2 ? -18 : 18), kp = [mix(r0[0], r1[0], k), mix(r0[1], r1[1], k) + arc + 22 * (1 - E.out3(kin))]; KP.push(kp);
-      var on = i === 1 ? (E.inOut3(P(tb, A.turn1, A.turn1 + .45)) + (live ? .22 * E.inOut3(P(t, 1.0, 2.6)) : 0)) * (1 - (live ? E.inOut3(P(t, A.lift, A.lift + .55)) : 0)) : i === 0 && live ? E.inOut3(P(t, A.turn2, A.turn2 + .5)) : 0;
+      var on = i === 1 ? (E.inOut3(P(tb, A.turn1, A.turn1 + .44)) + (live ? .22 * E.inOut3(P(t, 1.0, 2.6)) : 0)) * (1 - (live ? E.inOut3(P(t, A.lift, A.lift + .55)) : 0)) : i === 0 && live ? E.inOut3(P(t, A.turn2 - .06, A.turn2 + .34)) : 0;
       var la = live ? P(t, A.knobs - .05 + i * .18, A.knobs + .6 + i * .18) : 0, pk = Math.sin(Math.PI * la);   // each knob lifts and twists in turn along the row
       var lift = Math.max(pk, live ? Math.sin(Math.PI * P(t, A.lift, A.slide + .7)) * .8 : 0);
       var wig = 14 * Math.sin(Math.PI * 2 * la) * (la > 0 && la < 1 ? 1 : 0);
@@ -356,10 +364,11 @@
       lh += link(j2, KP[j2], u, g, mixc(RED, COB, u), T); }
     D.lines.innerHTML = lh;
     // the hand: comes up onto the 2nd knob as it pops in, turns it, slides away on "knobs"; back on the matching knob on "so"
-    var hh = '', h1i = E.inOut3(P(tb, .1, .42)), h1o = live ? E.inOut3(P(t, A.leave, A.leave + .7)) : 0, tw1 = -14 * E.inOut3(P(tb, A.turn1, A.turn1 + .45)) - (live ? 6 * E.inOut3(P(t, 1.0, 2.6)) : 0);
-    if (h1i > 0 && h1o < 1) hh += hand(ROW[1][0] - 40 * h1o, ROW[1][1] + 150 * (1 - h1i) + 200 * h1o, 0, tw1, cl(P(tb, .08, .3)) * (1 - cl(h1o / .45)), 1);
-    if (live) { var h2i = E.inOut3(P(t, A.hand2 - .1, A.hand2 + .45)), h2o = E.inOut3(P(t, A.guess + .35, A.guess + 1.05)), tw2 = -14 * E.inOut3(P(t, A.turn2, A.turn2 + .5));
-      if (h2i > 0 && h2o < 1) hh += hand(SQ.BL[0] + 30 * (1 - h2i) - 60 * h2o, SQ.BL[1] + 170 * (1 - h2i) + 200 * h2o, 16, tw2, cl(P(t, A.hand2 - .1, A.hand2 + .1)) * (1 - cl(h2o / .45)), 1.18); }
+    // the turn indicator (client 9 Dec: no hand): a soft white ring pulses once, a crisp curved arrow draws round the knob in the turn
+    // direction while the knob turns with it, then fades 0.4 s later; the flame answers as the arrow completes
+    var hh = '';
+    if (tb > 0) hh += turnMark(KP[1][0], KP[1][1], 26, tb, A.turn1);
+    if (live && t > A.turn2 - .2) hh += turnMark(KP[0][0], KP[0][1], 32, t, A.turn2 - .06);
     D.hand.innerHTML = hh;
     // steam: soft wisps curling up off the pan, swaying, fading as they rise
     var sh = ''; if (live && t > A.steam) for (var s = 0; s < 7; s++) { var age = (t - A.steam) * .5 + s / 7; if (t - A.steam < s / 7 / .5) continue; var ph3 = age % 1;
