@@ -2977,3 +2977,11 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 10 Dec 2026, night - independent composition reviewer (Thu 10 stills)
 - Added "COMPOSITION REVIEW (independent, 9 Dec night)" to review/web/showreel-65-lazy.md (6/10), review/tech/showreel-tech-ear-note.md (6/10), review/c3/showreel-c3-map-heads-up.md (6.5/10): none premium as a whole yet; each has exact fixes the Thu 10 builder applies before the draft.
 - Lesson: objects can each pass the kit and still fail together; check accents (one plus one alert), one material, one centre axis and the caption band off the art on every stills frame.
+
+## 10 Dec 2026, night - kit session: composition presets in the premium kit (client-approved, about $5, cap $6)
+- scripts/kit/premium.js section 6: PK.preset(channel, look) for web (dark, light), tech (L2) and Turns Out (v2): grid bands in % of the frame, palette (neutrals, one accent, one alert, opacity steps), one light and shadow recipe, radii, 2 type families with a size scale, one caption pill per ground, hierarchy (PK.support), clutter limit 2. Also PK.place, PK.band, PK.tint, PK.fontsReady, PK.audit; PK.surface, labels, glows, sweeps and indicators follow the preset. Without a preset nothing changes.
+- window.PK_PROBLEMS now also runs the palette and clutter audit (seeks every 0.25 s) when a preset is on. Tested: an off-palette pastel, a non-step tint, a stray blue and 3 chips are flagged; data-pk-free is skipped.
+- Values: tech from tech-mini-ports, web dark from otp, web light from 65-lazy plus the composition review, Turns Out from look v2 and push-door. The Turns Out caption stays at 75-81 % (safe area), not the review's 89 %; the art ends above it.
+- Demo scripts/explainer/kit-demo.html runs on a preset (?preset=); review/kit/premium-kit.stills.jpg shows all four with 1:1 crops; PK_PROBLEMS empty for all four. The kit copy was refreshed in lazy, tech-ear-note and both map-heads-up scenes (no visual change: they use no preset).
+- Lesson: a camera push lifts everything above its target; set the camera's focal point on the target's own spot so the hero does not rise into the headline band.
+

@@ -2,7 +2,9 @@
 
 Client, 9 Dec 2026 evening, after three reworked reels: details moved too fast to notice, edges were not clean, and some objects looked placed for no reason. The rules for this are in design/builder-brief.md ("LEGIBLE MOTION AND CLEAN EDGES") and design/critic.md 0d. Rules alone kept failing because each builder hand-made the craft again. This kit gives every reel the same polished base, on all three channels.
 
-Demo: scripts/explainer/kit-demo.html (config kit-demo.json; a hidden sample, never posted). Sheet with 1:1 crops at 1080: review/kit/premium-kit.stills.jpg.
+Demo: scripts/explainer/kit-demo.html (config kit-demo.json; a hidden sample, never posted), on a channel preset (`?preset=tech`, `web-dark`, `web-light`, `c3`). Sheet with all four presets and 1:1 crops at 1080: review/kit/premium-kit.stills.jpg.
+
+**Start every scene with `PK.preset(channel, look)` (section 6).**
 
 ## How to use it
 - The kit is inlined like the other kits. Put `/*premium:begin*/` and `/*premium:end*/` in the scene's main script, before your code, then run `node scripts/channel3/kit-inline.mjs <scene.html>`. `npm run check` fails on a stale copy.
@@ -64,6 +66,71 @@ The client rejected drawn hands twice.
 
 ## 5. Focus rule
 `PK.focus([objects], [[t, [in focus]], ...])`. Group an object with its glow as `[el, glow]`. At most 3 objects are in focus per key; more is flagged. The others dim to 40 % and soften (saturate 0.55, brightness 0.82) over 0.5 s.
+
+## 6. Presets: one frame system per channel (10 Dec 2026)
+Client, 9 Dec night: "each element must look premium in combination, not just individually". The composition review of the Thu 10 stills (review/web/showreel-65-lazy.md, review/tech/showreel-tech-ear-note.md, review/c3/showreel-c3-map-heads-up.md) found objects that each passed the kit but clashed: rainbow stripes, three accents, a dark pill on a light ground, five floating chips, a headline edge that matched nothing. A preset fixes the grid, palette, light, type, caption pill, hierarchy and clutter limit once per channel look, so a builder starts every scene from the same coherent frame.
+
+### How to start a reel
+```js
+// before anchors(): pick the look, wait for its fonts, place the text on the grid
+var P = PK.preset('web', 'light', { accent: '#5b3ef0' });   // web 'dark' | 'light'; 'tech'; 'c3'. accent: the reel's hue (web hue rule, tech T6 key)
+PK.fontsReady().then(function(){
+  PK.place($('hl'), 'headline');                // class pk-t-headline; headline, hero and caption share the preset's axis
+  PK.place($('hero'), 'hero', { fit: true });   // the hero at the preset's width
+  PK.paint($('card'), 'auto', { lift: .6 });    // no kind = the preset's one material, radius and shadow
+  anchors(); seek(0);
+});
+function anchors(){ PK.reset(DUR); PK.support($('chip')); /* entrances ... */ PK.publish(); }
+// caption: <div id="cap" class="pk-cap"><span class="pk-w">said</span><span class="pk-w on">now</span><span class="pk-w off">next</span></div>, then PK.place(cap, 'caption') when its line changes
+// before the stills go to the owner chat: window.PK_PROBLEMS must be [] (motion, grid, hierarchy, palette, clutter)
+```
+The demo (scripts/explainer/kit-demo.html, `?preset=tech` (default), `web-dark`, `web-light`, `c3`) is a full example.
+
+### The API
+| call | what |
+|---|---|
+| `PK.preset(channel, look, o)` | applies one preset and returns it: CSS variables (`--pk-bg`, `--pk-surface`, `--pk-surface2`, `--pk-line`, `--pk-text`, `--pk-text2`, `--pk-acc`, `--pk-alert`, `--pk-f1`, `--pk-f2`, `--pk-r`, `--pk-r-in`, `--pk-r-pill`, `--pk-shadow`), the page ground (lit pool and edge colour; `o.ground: false` keeps the scene's), the type classes and the caption pill, and the Google Fonts link. `o`: `accent`, `alert`, `palette`, `allow` (object colours named in the direction card), `clutter`, `steps` |
+| `PK.place(el, band, align, o)` | puts el on the grid in layout px: band `headline`, `support`, `hero`, `caption`; align `center`, `left`, `right` (default: the preset's); `o.w` (% of width), `o.fit` (hero at the preset's width), `o.v` (`top`, `center`, `bottom` in the band). Flags text outside the safe columns and boxes taller than their band |
+| `PK.band(name)` | the band's box in css px (and `pct`) |
+| `PK.support(el, o)` | a supporting object: at most 30 % of the hero's area, saturation 0.7, a little less light (`o.hero`, `scale`, `from`, `to`). Register it in anchors() after PK.reset and before its entrance |
+| `PK.tint(role, a)` | a palette colour at an allowed step, e.g. `PK.tint('accent', .25)` |
+| `PK.fontsReady()` | resolves when the preset's fonts are in (4 s at most); measure text after it |
+| `PK.audit(o)` | seeks the scene every 0.25 s and scans every visible fill, stroke, text colour, glow and gradient, and counts the chips. Reading `window.PK_PROBLEMS` runs it once per publish |
+| classes | `pk-ground`, `pk-surface`, `pk-t-headline`, `pk-t-label`, `pk-t-caption`, `pk-t-micro`, `pk-acc`, `pk-alert`, `pk-dim`, `pk-cap` with `pk-w`, `pk-w on`, `pk-w off` |
+
+With a preset, `PK.surface` / `PK.paint` with kind `'auto'` (or none) give the preset's matte material. Every kind takes the preset's radius and its one shadow recipe, offset away from its light. Plastic defaults to the accent. Glows default to the accent at 25 %. Sweeps take the preset's alpha (0.6 on paper, where 0.26 is invisible). Arrows, rings and pointers take the text colour, and labels take the preset's label type and surface. Without a preset nothing changes, so the reels already built keep their look.
+
+### What PK_PROBLEMS checks with a preset
+- **Palette:** a colour passes when it is neutral (chroma 22 of 255 or less: the neutrals are a ramp), when it is the accent or alert within 30 of 441 RGB distance at one of its opacity steps (plus or minus 0.06), or when it is one of them mixed into the ground or surface at a step (plus or minus 0.08). Pastel mixes toward white (#ff8a7a for a #ff5a4e alert) fail. Mark a real product logo or licensed photo `data-pk-free`, and list object colours in `allow`. Canvas pixels are not scanned.
+- **Clutter:** at most 2 (`clutter`) floating chips or labels visible at once: `.pk-label` (PK.label, PK.pointer) and every element marked `data-pk-chip`. Mark your own chips.
+- **Grid and hierarchy:** the `PK.place` and `PK.support` flags above.
+- **Motion:** as before.
+
+### The presets (grid in % of the 1080 x 1920 frame)
+Every preset keeps the safe area of premium-standard.md: no text above 12 % or below 82 %, and the right 11 % clear. Where a review asked for a caption lower than 82 % (Turns Out at 89 %), the preset keeps the caption in the safe band and ends the art above it instead, which keeps the review's point (caption off the art).
+
+| | web dark | web light | tech (L2) | Turns Out (v2) |
+|---|---|---|---|---|
+| from | 9 Dec otp | 65-lazy + composition review | tech-mini-ports (7 Dec) | look v2 C1-C4 + push-door + map review |
+| align, margin | centre, 6 % | centre, 6 % | left, 5.6 % | left, 9 % (headline edge = art edge) |
+| headline band | 12.5-19.5 | 12.5-19.5 | 13-28.5 | 12.5-24 |
+| support band | 20.5-26 | 20.5-26 | 28.5-34 | 24.5-29.5 |
+| hero band, width | 27-74, 72 % | 27-74, 72 % | 35-70 (centre 52.5), 78 % | 30-73 (centre 51.5), 82 % |
+| caption band | 75.5-81.5 | 75.5-81.5 | 71.5-77 | 75-81 |
+| ground, pool | #09090b, #1c1e23 | #efece6, #f7f5f1 | #141414, warm #2c2926 | paper #ece7dd, #f4f0e8 upper left |
+| surface, surface2, line | #15171c, #20232a, #31353e | #fbfaf8, #f3efe9, #e3dfd7 | #1f2124, #2b2e32, #55595f | #fbf7ee, #e4ddcf, #d6cfc1 |
+| text, text2 | #f4f5f7, #8d929c | #17181c, #6b6e76 | #f2f2f0, #a9acaf | ink #17150f, #5d574b |
+| accent (steps) | lime #8be04e (1/.6/.4/.25/.12); per reel by the hue rule | violet #5b3ef0 (1/.6/.35/.2/.1) | amber #f5b450 (1/.6/.4/.25/.12); T6 key per topic | fix cobalt #2348e0 (1/.6/.4/.25/.12) |
+| alert (steps) | #ff5f6d (1/.5/.25/.1) | #c0313a (1/.5/.3/.1) | one red #ff5a4e (1/.4/.2) | fault vermilion #d93a22 (1/.5/.25/.1) |
+| light | top; contact 0 2 6 .40, ambient 0 24 60 -18 .75 | top; contact 0 1 3 .14, ambient 0 24 48 -12 .18 (23,24,28) | top; contact 0 2 4 .55, ambient 0 26 40 -18 .80 | upper left; contact 2 2 4 .16, ambient 6 18 36 -8 .18 (23,21,15) |
+| highlight, sweep | 1 px white .12, .2 | 1 px white .95, .5 | 1 px white .18, .22 | 1 px white .75, .6 |
+| radii surface, inner, pill | 24, 14, 14 | 24, 14, 14 | 18, 14, 14 | 24, 16, 28 |
+| families | Sora + DM Mono | Sora + DM Mono | Sora + DM Mono | Instrument Serif + Inter Tight |
+| headline, label, caption, micro (css px, weight) | 50/800, 22/650, 30/600, 18/500 mono | same | 92/800 (the hook word), 28/600, 32/700, 18/500 mono | 72/400 serif, 24/600, 31/600, 18/500 |
+| caption pill | dark rgba(30,32,38,.94), 1 px white .1 edge; current word accent, next words 35 % | light rgba(251,250,248,.92), 1 px #e3dfd7; ink text | dark rgba(20,22,24,.82), top highlight; current word amber | light #fbf7ee, 1 px ink .12; current word underlined cobalt |
+| clutter | 2 | 2 | 2 | 2 |
+
+Shadows are x y blur [spread] alpha at lift 0.6 (css px); `lift` scales them. Opacity steps are the only tints allowed for the accent and the alert.
 
 ## Checks
 - After `PK.publish()`, read `window.PK_PROBLEMS` (also `PK.problems()`). It lists:

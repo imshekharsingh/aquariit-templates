@@ -29,6 +29,7 @@ What matters most to the client:
   - Web takes this from tech. Turns Out takes it too, inside its look v2.
 - Premium craft (client, 9 Dec; tech and Turns Out from 9 Dec, web from 10 Dec):
   - Build objects and motion with scripts/kit/premium.js (design/premium-kit.md); hand-roll only what the kit lacks, and add it to the kit.
+  - Start every scene with PK.preset(channel, look); PK_PROBLEMS must be empty (palette, clutter, motion) before the stills go to the owner chat.
   - Refined edges: consistent corner radii, a thin rim or bevel light on every object edge, soft contact shadows, no jagged or hairline strokes.
   - Materials: give objects a premium finish (glass sheen, brushed metal, a soft key light, depth layers) rather than a flat fill.
   - A light ray sweeps end to end across an object at its moment, when it comes alive. Use one sweep per object, tied to the word that names it; no constant shimmer.
