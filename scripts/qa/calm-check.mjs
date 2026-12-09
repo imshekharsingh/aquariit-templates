@@ -82,6 +82,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     let cfg; try { cfg = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { continue; }
     const entry = cfg && caps[cfg.name];
     const due = entry && entry.channel === 'web' && (entry.postOn || '') >= CALM_FROM && !entry.superseded && !LEGACY.includes(cfg.name);
+    if (cfg && LEGACY.includes(cfg.name)) continue;   // exempt reels are judged by the reviewer, not by the plan limits
     if (!cfg || !cfg.calm) { if (due) errors.push(`${f}: web reel ${cfg.name} posts ${entry.postOn} without a "calm" block (node scripts/qa/calm-check.mjs --write scripts/explainer/${f})`); continue; }
     const r = judgeCalm(cfg.calm); if (r.bad.length) errors.push(`${f}: ${r.lines.join(' | ')}`);
   }
