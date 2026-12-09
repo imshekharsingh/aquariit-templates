@@ -16,7 +16,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 1. Topic: PASS: everyone has copied a sign-in code from a text by hand this week; one fix; not a repeat as its own story; A1 17.4 s, A3 one fix, A5 last line "Follow for one fix a day."
 2. Frame 0: PASS: SUBJECT FILL: 66% at frame 0; HOOK BUG first at 0.55 s, second at 1.65 s: ok; HOOK: clear of the subject; frame 0 = six empty boxes under "Why won't it fill?", the caret blinking
 3. Safe zone: PASS: SAFE ZONE: ok (headline from y 13.3 %, captions top 76.5 %, nothing in the bottom 18 %)
-4. No overlap: PASS: OVERLAP: none; BAND: clear
+4. No overlap: PASS: BAND: clear; OVERLAP: none except the text banner sliding over the screen's title rows (9.0 s), as a real banner does (textclear_ok declared in the config)
 5. Motion: PASS: STATIC STRETCH: none (least change 0.5 at 15 s, median 2.6); window.HOLDS = the payoff hold (life waves inside it)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
 7. Voice: PASS: PREFLIGHT voice: 6 timed sentences, 37 words, voice ends about 15.8 s (reel 17.4 s, must end by 16.8 s), 3.3 words/s while speaking, 2.3 overall: fits; PRONUNCIATION: 2 overrides used: one-time-code (config), iPhone; no unchecked words; HOOK PACE 6 words ok; CONTRAST 5.8:1; commas, no colons
@@ -42,3 +42,4 @@ References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one com
 BUILDER-SESSION: session_01AYvWRkVtS9HU9kvWzL6ZsB
 VISUAL GRADE: PASS 9 Dec stills r1 (owner chat, with fixes 1-2)
 ## Builder, before draft 1 (9 Dec): owner chat fixes in the scene: (1) the code card comes in big (78 % of the width, 48 px mono, held 0.9 s) and shrinks onto the boxes; (2) the text banner fades as it slides, never over the clock; unrushed: taps 0.38 s apart, one slip then straight to the rewind (no clear animation), holds of 1.2 s+ on the hook (0.55-1.75 s), the docked card and the filled result. Captions on a dark pill (local draft BULK). Local stills: SAFE ZONE ok, TEXT FIT ok, BAND clear, FLOW cuts 0, STATIC STRETCH none; OVERLAP 9.0 s: the second text banner sliding over the title rows (a banner over the screen, as the first; textclear_ok declared).
+PREFLIGHT-ALL: PASS e0b9339f (showreel-64-otp, 15 s)
