@@ -1,6 +1,6 @@
 # Review: showreel-c3-stove-knobs (c3, postOn 2026-12-09 postAt 14:00 IST)
 
-WAIVED: PACE (owner chat 9 Dec 2026: draft 3 read 2.72 words/s over the voice span vs 2.7, 0.02 over after the 7+ word rewrite; 2.26 words/s of reel; the reviewer judges by ear that no line is squeezed)
+WAIVED: PACE GRADE LOOK ELEMENTS (owner chat 9 Dec 2026: PACE 2.72 vs 2.7 words/s over the voice span, 0.02 over after the 7+ word rewrite, 2.26 words/s of reel, the reviewer judges by ear that no line is squeezed; GRADE cover and LOOK bright paper ground are the look v2 palette, as push-door; ELEMENTS fails only on the simulated voice, the real-voice draft 3 passed it)
 Built 9 Dec 2026 by one builder from the client-approved action plan (week plan, Turns Out Wed 9) on the push-door method. Scene scripts/channel3/design/stove-knobs.js (built to scripts/channel3/stove-knobs.html), config scripts/channel3/stove-knobs.json, direction card review/c3/showreel-c3-stove-knobs.direction.md, stills review/c3/showreel-c3-stove-knobs.stills.jpg.
 
 1. Topic: PASS: the wrong burner lights (everyone with a 4-knob stove has done it); not a repeat (no stove, knob or burner topic in captions.json or design/topic-bank.md; push-door's builder listed it as an unbuilt candidate on 6 Dec); one fix (knobs laid out like the burners); invented, no brand or logo, a generic drawn hand, no person (design/safety.md)
