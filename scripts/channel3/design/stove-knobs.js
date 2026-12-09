@@ -139,6 +139,7 @@
     // toward the pan for the payoff, out for the end line, then along the counter to the next stove (frame 0)
     MOVES = [
       [A.knobs - .3, .5, 270, 600, 1.22, 'inOut3'],
+      [A.knobs + .2, A.burners - .4 - A.knobs, 270, 604, 1.27, 'linear'],
       [A.burners - .2, .45, 270, 545, 1.2, 'inOut3'],
       [A.so - .25, .5, 270, 480, 1.0, 'inOut3'],
       [A.slide - .3, .5, 270, 600, 1.2, 'inOut3'],
@@ -183,7 +184,8 @@
   function link(i, kp, u, g, col){ if (g <= 0) return ''; var b = BUR[MAPK[i]], s = [kp[0], kp[1] - 20], e = b;
     var dx = e[0] - s[0], dy = e[1] - s[1], L = Math.hypot(dx, dy), ex = [e[0] - dx / L * (BR_R + 6), e[1] - dy / L * (BR_R + 6)];
     var st1 = [s[0] + (ex[0] - s[0]) / 3, s[1] + (ex[1] - s[1]) / 3], st2 = [s[0] + (ex[0] - s[0]) * 2 / 3, s[1] + (ex[1] - s[1]) * 2 / 3];
-    var c1 = [mix(WIG[i][0][0], st1[0], u), mix(WIG[i][0][1], st1[1], u)], c2 = [mix(WIG[i][1][0], st2[0], u), mix(WIG[i][1][1], st2[1], u)];
+    var T = window.__T || 0, wv = (1 - u) * 22 * (1 - P(T, A.slide - .5, A.slide));   // the lines keep writhing while they are tangled (premium fix 2)
+    var c1 = [mix(WIG[i][0][0] + wv * Math.sin(T * 2.2 + i * 1.7), st1[0], u), mix(WIG[i][0][1] + wv * Math.cos(T * 1.9 + i), st1[1], u)], c2 = [mix(WIG[i][1][0] + wv * Math.cos(T * 2.0 + i * 2.3), st2[0], u), mix(WIG[i][1][1] + wv * Math.sin(T * 2.4 + i * .9), st2[1], u)];
     var en = [mix(e[0], ex[0], u), mix(e[1], ex[1], u)];
     var d = 'M' + s[0].toFixed(1) + ' ' + s[1].toFixed(1) + ' C' + c1[0].toFixed(1) + ' ' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ' ' + c2[1].toFixed(1) + ' ' + en[0].toFixed(1) + ' ' + en[1].toFixed(1);
     return '<path d="' + d + '" stroke="rgba(0,0,0,.35)" stroke-width="10" fill="none" stroke-linecap="round" transform="translate(2 3)" pathLength="100" stroke-dasharray="' + (100 * g).toFixed(1) + ' 200"/>' +
@@ -191,19 +193,22 @@
       (g >= 1 ? '<circle cx="' + en[0].toFixed(1) + '" cy="' + en[1].toFixed(1) + '" r="6" fill="' + col + '"/>' : ''); }
   function mixc(a, b, k){ var p = function(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }, x = p(a), y = p(b);
     return 'rgb(' + x.map(function(v, i){ return Math.round(mix(v, y[i], k)); }).join(',') + ')'; }
-  function draw(D, t, live){ CUR = D.id;
+  function draw(D, t, live){ CUR = D.id; window.__T = t;
     var Lv = function(v, d){ return live ? v : d; };
     // knobs: positions (row -> square), rotation (2nd turns on at 0, back off as it slides; BL knob turns on at turn2)
     var sl = Lv(1, 0), kh = '', KP = [];
     for (var i = 0; i < 4; i++) { var k = live ? E.inOut3(P(t, A.slide + i * .05, A.slide + i * .05 + .5)) : 0, r0 = ROW[i], r1 = SQ[MAPK[i]];
       var arc = Math.sin(Math.PI * k) * (i % 2 ? -18 : 18), kp = [mix(r0[0], r1[0], k), mix(r0[1], r1[1], k) + arc]; KP.push(kp);
       var on = i === 1 ? E.out3(P(t, A.turn1, A.turn1 + .4)) * (1 - (live ? E.inOut3(P(t, A.slide, A.slide + .4)) : 0)) : i === 0 && live ? E.out3(P(t, A.turn2, A.turn2 + .4)) : 0;
-      var pk = live ? Math.max(Math.sin(Math.PI * P(t, A.knobs + .05 + i * .1, A.knobs + .3 + i * .1)), 0) : 0;   // each knob lifts as it is named
+      var lk = live ? P(t, A.knobs - .1 + i * .34, A.knobs + .4 + i * .34) : 0, pk = Math.sin(Math.PI * lk) * 2.2;   // each knob lifts and twists in turn along the row (premium fix 1, owner chat 9 Dec)
+      var wig = 28 * Math.sin(Math.PI * 2 * lk) * (lk > 0 && lk < 1 ? 1 : 0);
       var hi = live && i === 0 && P(t, A.turn2, A.turn2 + .2) > 0 ? COB : null;
-      kh += knob(kp[0], kp[1], mix(26, 32, k) * (1 + .12 * pk), -100 * on, hi); }
+      kh += knob(kp[0], kp[1] - 6 * pk, mix(26, 32, k) * (1 + .12 * pk), -100 * on + wig, hi || (pk > .3 ? 'rgba(255,255,255,' + (.5 * pk / 2.2).toFixed(2) + ')' : null)); }
+    if (live) { var sw2 = P(t, A.knobs - .2, A.row + .35); if (sw2 > 0 && sw2 < 1) kh = '<rect x="' + (40 + 440 * E.inOut3(sw2) - 50).toFixed(1) + '" y="582" width="100" height="132" rx="20" fill="rgba(255,255,255,' + (.38 * Math.sin(Math.PI * sw2)).toFixed(3) + ')" filter="url(#bs' + D.id + ')"/>' + kh;
+      ['BL', 'BR', 'FR', 'FL'].forEach(function(bk, j){ var bu = P(t, A.burners - .05 + j * .28, A.burners + .5 + j * .28); if (bu > 0 && bu < 1) kh += '<circle cx="' + BUR[bk][0] + '" cy="' + BUR[bk][1] + '" r="' + (BR_R + 4 + 22 * E.out3(bu)).toFixed(1) + '" fill="none" stroke="rgba(255,255,255,' + (.7 * (1 - bu)).toFixed(3) + ')" stroke-width="5"/>'; }); }
     D.knobs.innerHTML = kh;
     // flames: the wrong one (front-right) from 0.42 s until the 2nd knob turns off on the slide; the right one under the pan at the payoff
-    var f1 = E.back(P(t, A.ign1, A.ign1 + .25), 1.3) * (1 - (live ? E.inOut3(P(t, A.slide + .05, A.slide + .4)) : 0));
+    var f1 = E.back(P(t, A.ign1, A.ign1 + .25), 1.3) * (1 - (live ? E.inOut3(P(t, A.slide + .05, A.slide + .4)) : 0)) * (live && t > A.spag ? 1 + .06 * Math.sin(t * 9) * Math.sin(t * 4.1) : 1);   // the wrong flame flutters while you guess
     var f2 = live ? E.back(P(t, A.ign2, A.ign2 + .3), 1.3) : 0;
     D.flames.innerHTML = flame(BUR.FR, f1, t, 18, 50, D.id) + flame(BUR.BL, f2, t, 60, 86, D.id);
     // the pan: cold water still; once lit, bubbles and a shimmer
