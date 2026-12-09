@@ -2889,3 +2889,26 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Final (claude/c3-stove-knobs-final): sentence 3 lengthened, starts re-pinned from the draft's measured lengths, DUR 17.4 s, pip chips at 2.3 s, slower turns and ramps, loop motion blur. Expected PACE overall about 3.0 (fails 2.7: 48 words would need pauses over 1.2 s to pass). Staged only.
 - Grate fix (claude/c3-stove-knobs-grate): grates clipped to the cooktop and eased; calm life at 1.0-3.5 s (knob turns further, flame grows, ring pulse, ? wobble, sweep on the wrong knob). preflight-all PASS c1218e3e. Staged only.
 - Turn indicator (claude/c3-stove-knobs-indicator): the hand removed; a ring pulse and a curved arrow round the turned knob at both moments; the first ignition moved to 0.78 s to answer the arrow; cover 1.2 s. The unused hand round-3 work is kept in a stash entry named c3-stove-knobs-hand-round3-agent-aebb8cc5. Staged only.
+
+## 9 Dec 2026 evening - owner chat (session_01AYvWRkGPZdSyf884vE9fr4): the three reels reworked to the new baseline, all READY
+- The client held the 14:00 posts and asked for reworks under the new brief. Web, tech, then Turns Out, one at a time. Web and tech are posted; Turns Out is READY.
+  - Web showreel-64-otp: CRITIC: READY (v3), 19.4 s.
+  - Tech showreel-tech-three-cams: READY (v2), 17.85 s.
+  - Turns Out showreel-c3-stove-knobs: READY (v3), 17.4 s.
+- New baseline, in design/builder-brief.md and critic 0c:
+  - CLEAR SCRIPT: full plain sentences a stranger follows, no fragments; the owner chat approves the script before the stills.
+  - Motion: objects flow in, the hero builds from 0 s, nothing lies still.
+  - Premium craft: refined edges, materials, one light sweep per object on its word, every item detailed.
+  - DETAIL STILLS (1:1 crops) approved before draft 1.
+  - Tech may run up to 22 s, as a one-week test.
+- Rule changed: rules-c3 V3, the first sentence may have 9 words (was 6). Short lines read fast in the voice and failed PACE.
+- Lessons, for builders and the owner chat:
+  - (1) Hands drawn in code read badly (two rounds rejected by the client). Use a turn or tap indicator (a ring pulse plus a curved arrow) instead of a hand.
+  - (2) A stale WAIVED line from an earlier version masks the real readings. Delete the waivers when a reel is reworked and write fresh ones after the first draft.
+  - (3) Sound cues inside a sentence pause make PACE read "no breath". Keep the 0.6 s before each sentence free of cues.
+  - (4) The voice reads 8-12 word sentences at 3.2-3.8 words/s, and 6-word lines with short words at 4.4-5.5. Write fuller sentences. The overall 2.7 limit with a 1.2 s pause cap is tight for Turns Out; a waiver was needed.
+  - (5) The local capture without blur misses glitches that the blurred render shows. Check the opening at 20-30 fps on the real stills pipeline.
+  - (6) Downloads of draft artifacts were sometimes refused by the network (a blob storage host); a retry later worked.
+- Money: the session cost about $115, against an estimate of about $54 for the reworks plus the app. The cost was not tracked during the rounds; the client is told. Fix: the daily owner chat checks its own cost every 2 hours and stops to ask before passing an estimate.
+- App: the Today screen is simplified (#2648). The 7 Dec play-button reel is dropped.
+
