@@ -56,6 +56,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#eef
 #cc{position:absolute;left:20px;top:110px;width:400px;height:36px;border-radius:12px;background:#122013;box-shadow:inset 0 0 0 2px var(--acc),0 14px 30px -10px rgba(0,0,0,.8);z-index:4;text-align:center;font:500 19px/36px var(--m);letter-spacing:-.03em;color:#cfd5de;white-space:nowrap;transform-origin:50% 100%}
 #cc b{font-weight:500;color:var(--acc)}
 #cc s{position:absolute;left:191px;top:34px;width:18px;height:10px;text-decoration:none;background:var(--acc);clip-path:polygon(0 0,100% 0,50% 100%)}
+#ccB{left:32px;top:340px;width:420px;height:96px;border-radius:18px;background:#122013;z-index:9;padding:12px 0 0 18px;font:500 24px/36px var(--m);letter-spacing:-.03em;color:#e3e7ee;white-space:nowrap;transform-origin:50% 50%;visibility:hidden}
+#ccB b{font-weight:500;color:var(--acc)}
 #rw{position:absolute;left:0;top:336px;width:440px;text-align:center;font:800 26px/40px var(--m);letter-spacing:.08em;color:#f4f5f7;z-index:6;opacity:0}
 .ring{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.85);z-index:7;opacity:0;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #cap span{display:inline-block;margin-right:.24em}
@@ -85,6 +87,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#eef
     <div class="ring" id="rgA"></div>
   </div>
 </div><div id="fr" class="a" aria-hidden="true" style="z-index:5"><i id="fr1"></i><i id="fr2"></i><i id="fr3"></i></div></div>
+<div id="ccB" class="a">&lt;input<br>autocomplete=&quot;<b>one-time-code</b>&quot;&gt;</div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
@@ -646,20 +649,21 @@ var KM = (function(){
     KM.reset(DUR);
     var at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     // beat 1 (0-2 s): the text slides down with 482913 (0.15-0.55 s); the boxes stay empty (bug 1, 0.55 s: the boxes flash red, 0 of 6); the text slides away (bug 2, 1.6 s: the code is gone)
-    A.sms = .15; A.bug1 = .55; A.out1 = 1.5;
+    A.sms = .15; A.bug1 = .55; A.out1 = 1.75;   // owner chat 9 Dec: a hold of 1.2 s+ on the hook (0.55-1.75 s)
     // beat 2 (about 2-6 s): typed by hand; one wrong digit (3 for 1) shakes the boxes red, then they clear on "start over"
-    A.m1 = Math.max(2.0, at('By', 1, 2.4) - .25);
-    TAPS = []; var tk = A.m1 + .45; ['4', '8', '2', '9', '3'].forEach(function(d, i){ TAPS.push({ t: tk + i * .34, d: d }); });
-    A.shake = TAPS[4].t + .12; A.clear = Math.max(A.shake + .75, at('start', 1, A.shake + 1) );
+    A.m1 = Math.max(2.15, at('By', 1, 2.4) - .25);
+    TAPS = []; var tk = A.m1 + .45; ['4', '8', '2', '9', '3'].forEach(function(d, i){ TAPS.push({ t: tk + i * .38, d: d }); });   // owner chat 9 Dec: digits 0.35 s or more apart
+    A.shake = TAPS[4].t + .12;
     // beat 3 (about 6-10 s): rewind (the clear runs backwards into the empty screen), the code card drops and clicks onto the boxes on "autocomplete"
-    A.m2 = Math.max(A.clear + .9, at('Add', 1, 6.2) - .3); A.rw = A.m2; A.fix = Math.max(A.m2 + .7, at('autocomplete', 1, A.m2 + .8) - .05);
+    A.m2 = Math.max(A.shake + 1.0, at('Add', 1, 6.2) - .3); A.rw = A.m2; A.clear = A.rw + .2;   // owner chat 9 Dec: one slip, then straight to the rewind (the rewind empties the boxes; no separate clear)
+    A.big = Math.max(A.m2 + .5, at('autocomplete', 1, A.m2 + .6) - .1); A.fix = A.big + 1.35;   // owner chat fix 1: the code card comes in big (70 % of the width, 0.45 s), is read (0.9 s), then shrinks and docks onto the boxes (0.45 s, ends at A.fix)
     // beat 4 (about 10-14 s): the same text slides down, the code waits above the keyboard, one tap ripples it into all six boxes, the button goes green and presses
-    A.m3 = Math.max(A.fix + 2.2, at('On', 1, 10) - .25); A.sms2 = A.m3 + .3; A.sug = Math.max(A.sms2 + .5, at('waits', 1, A.sms2 + .9) - .1);
+    A.m3 = Math.max(A.fix + 1.5, at('On', 1, 10) - .25); A.sms2 = A.m3 + .3; A.sug = Math.max(A.sms2 + .5, at('waits', 1, A.sms2 + .9) - .1);
     A.tap = Math.max(A.sug + 1.0, at('tap', 1, A.sug + 1.3)); A.fill = A.tap + .12; A.green = A.fill + .55; A.press = Math.max(A.green + .9, at('Follow', 1, A.green + 1.2) - .2); A.done = A.press + .22;
     A.loop = DUR - 1.3; A.loop2 = DUR - .9; A.end = V.end;
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
     HL = [[0, 'Why won&rsquo;t it <r>fill</r>?'], [A.m1, 'By hand, one <r>slip</r>'], [A.m2, '<b>one-time-code</b>'], [A.m3, 'One tap, <b>filled</b>'], [A.loop2, 'Why won&rsquo;t it <r>fill</r>?']];
-    KM.bugs([A.bug1, 1.65], { g: .28, lag: .02 });
+    KM.bugs([A.bug1, A.out1 + .1], { g: .28, lag: .02 });
     // sound (premium-standard Sound detail, rules-web W3): every UI change a layered micro click (transient, body 15 ms later, a short tail on the bigger ones);
     // pitch and level vary on repeats; pans follow the place on screen (x 90 = -0.4, x 450 = +0.4)
     var VAR = [0, 14, -12, 22, -20, 8, -6, 18], vi = 0, vg = function(g){ return +(g * [1, .82, 1.18, .9, 1.1, .86][vi % 6]).toFixed(3); }, vp = function(){ return VAR[vi++ % VAR.length]; };
@@ -671,9 +675,8 @@ var KM = (function(){
     KM.cue({ t: A.out1, k: 'swish', d: .35, g: .4, p: -.3, x: 270, x2: 270 });                                                                     // ... and leaves
     TAPS.forEach(function(q, i){ var kx = KEYS[q.d].x + 22; KM.tap(q.t, kx); });                                                                   // the taps on the keypad
     KM.cue({ t: A.shake, k: 'hit', g: .3, p: -.8 }); KM.cue({ t: A.shake + .02, k: 'thud', g: .12, p: -4 });                                       // the wrong digit: the boxes shake red
-    layer(A.clear, { tk: 'click', tg: .18, bg: .08, x: XL, td: .3, x2: XR });                                                                       // they clear
     KM.cue({ t: A.rw, k: 'swish', d: .45, g: .6, p: -.6, x: 540, x2: 0 }); SWD.push(A.rw);                                                       // the rewind sweeps right to left
-    KM.cue({ t: A.fix - .45, k: 'riser', d: .45, g: .18, p: -.2 });                                                                                // into the fix: a riser, the bed dips, then the snap as the card clicks on
+    KM.cue({ t: A.big, k: 'swish', d: .4, g: .5, p: .2, x: 0, x2: 270 }); layer(A.big + .45, { tk: 'pop', tg: .2, bg: .1, bp: 2, x: 270 }); KM.cue({ t: A.fix - .45, k: 'riser', d: .45, g: .18, p: -.2 });                                                                                // into the fix: a riser, the bed dips, then the snap as the card clicks on
     layer(A.fix, { tk: 'snap', tg: .3, bg: .2, td: .4, x: 270 }); KM.cue({ t: A.fix, k: 'resolve', g: .3, x: 270, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: A.sms2, k: 'swish', d: .4, g: .5, p: .4, x: 270, x2: 270 }); layer(A.sms2 + .4, { tk: 'pop', tg: .2, bg: .1, bp: 3, x: 270 });     // the same text again
     layer(A.sug, { tk: 'pop', tg: .22, bg: .08, bp: 5, x: 270 });                                                                                   // the code appears above the keyboard
@@ -682,7 +685,7 @@ var KM = (function(){
     KM.cue({ t: A.green, k: 'resolve', g: .34, x: 270, r: .3, notes: [57, 64, 69, 76] }); KM.cue({ t: A.green + .015, k: 'thud', g: .14, p: -3 }); // the button goes green
     layer(A.press, { tk: 'click', tg: .2, bg: .1, bp: 4, x: 270 });                                                                                 // ... and presses
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22 }); KM.cue({ t: A.loop, k: 'swish', d: .45, g: .6, p: -.6, x: 0, x2: 60 }); SWD.push(A.loop);
-    KM.transition('morph', A.rw, .45, false); KM.transition('sharedElement', A.fix - .45, .45); KM.transition('sharedElement', A.sms2, .4); KM.transition('morph', A.loop, .4, false); KM.transition('sharedElement', A.loop2, .4, false);
+    KM.transition('morph', A.rw, .45, false); KM.transition('sharedElement', A.big, .45, false); KM.transition('sharedElement', A.fix - .45, .45); KM.transition('sharedElement', A.sms2, .4); KM.transition('morph', A.loop, .4, false); KM.transition('sharedElement', A.loop2, .4, false);
     HL.forEach(function(h, i){ if (i) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: i === 1 ? .3 : .6, p: .4, x: i % 2 ? 540 : 0, x2: i % 2 ? 470 : 70 }); if (i > 1) SWD.push(h[0] + .05); KM.cue({ t: h[0] + .38, k: 'tick', g: vg(.16), p: [1, 5, 3][i % 3], x: 270, synth: true }); KM.cue({ t: h[0] + .395, k: 'thud', g: .1, p: 2 }); } });
     // W2 life: after the fix lands, something inside the hero changes at least every 1.5 s (a UI response under 0.3 s, each with its micro tick)
     var H1 = A.fix + .5;
@@ -691,7 +694,7 @@ var KM = (function(){
     var e2 = Math.max(e1 + .5, Math.min(A.m3 - .3, at('input', 1, e1 + .9))); LIFE.push({ t: e2, k: 'boxes', x: XL });            // "the input": the box outlines light left to right
     var last = e2; while (A.m3 - last > 1.4) { last += 1.2; LIFE.push({ t: last, k: last % 2 > 1 ? 'token' : 'boxes', x: 270 }); }
     LIFE.push({ t: A.done + 1.1, k: 'wave', x: XR }); if (A.loop - (A.done + 1.1) > 1.5) LIFE.push({ t: A.done + 2.3, k: 'wave', x: XL });          // after the press: a green wave runs through the boxes
-    var HD = [A.sms + .4, A.out1, A.shake, A.clear, A.fix, A.sms2 + .4, A.sug, A.tap, A.green, A.press].concat(TAPS.map(function(q){ return q.t; })).concat(HL.slice(1).map(function(h){ return h[0] + .38; }));
+    var HD = [A.sms + .4, A.out1, A.shake, A.big + .45, A.fix, A.sms2 + .4, A.sug, A.tap, A.green, A.press].concat(TAPS.map(function(q){ return q.t; })).concat(HL.slice(1).map(function(h){ return h[0] + .38; }));
     LIFE.forEach(function(L){ for (var n = 0; n < 4; n++) { var hit = HD.filter(function(h){ return Math.abs(h - L.t) < .3; }); if (!hit.length) break; L.t = Math.max.apply(null, hit) + .31; } });
     LIFE.sort(function(a, b){ return a.t - b.t; });
     LIFE.forEach(function(L, i){ KM.cue({ t: L.t, k: 'tick', g: vg(.22), p: (i % 4) * 2, x: L.x, r: .2, synth: true }); });
@@ -703,8 +706,8 @@ var KM = (function(){
     window.COVER = +(A.fill + .9).toFixed(2); window.ANCHORS = A;
     window.CALM = { dur: DUR, beats: [[0, A.m1, 'broken'], [A.m1, A.m2, 'by hand'], [A.m2, A.m3, 'fix'], [A.m3, DUR, 'payoff']],
       steps: [[0, A.m1], [A.m1, A.m2], [A.m2, A.m3], [A.m3, A.tap], [A.tap, A.loop], [A.loop, DUR, 'loop']],
-      moves: [[A.sms, A.sms + .4, 'text message'], [A.out1, A.out1 + .35, 'text message'], [A.m1, A.m1 + .4, 'headline'], [A.shake, A.shake + .4, 'boxes shake'], [A.clear, A.clear + .3, 'boxes clear'],
-        [A.m2, A.m2 + .4, 'headline'], [A.rw, A.rw + .45, 'rewind tag'], [A.fix - .45, A.fix, 'code card'], 
+      moves: [[A.sms, A.sms + .4, 'text message'], [A.out1, A.out1 + .35, 'text message'], [A.m1, A.m1 + .4, 'headline'], [A.shake, A.shake + .4, 'boxes shake'],
+        [A.m2, A.m2 + .4, 'headline'], [A.rw, A.rw + .45, 'rewind tag'], [A.big, A.big + .45, 'code card (big)'], [A.fix - .45, A.fix, 'code card docks'], 
         [A.m3, A.m3 + .4, 'headline'], [A.sms2, A.sms2 + .4, 'text message'], [A.sug, A.sug + .3, 'suggestion'], [A.fill, A.fill + .6, 'digits'], [A.green, A.green + .3, 'button'], [A.press, A.press + .3, 'button'],
         [A.loop, A.loop + .4, 'card back to frame 0'], [A.loop2, A.loop2 + .4, 'headline']] };
   }
@@ -723,7 +726,7 @@ var KM = (function(){
       $(q[0]).style.transform = 'translate(' + (pk * (SC[0] - WC[0] * Zq)).toFixed(2) + 'px,' + (pk * (SC[1] - WC[1] * Zq)).toFixed(2) + 'px) scale(' + zq.toFixed(4) + ')'; });
     // ---- the text message: slides down from the top of the screen, leaves; again in the payoff ----
     var s1 = EASE(P(t, A.sms, A.sms + .4)) * (1 - E.inOut3(P(t, A.out1, A.out1 + .35))), s2 = EASE(P(t, A.sms2, A.sms2 + .4)) * (1 - E.inOut3(P(t, A.fill + .5, A.fill + .85)));
-    var sv = Math.max(s1, s2); $('sms').style.transform = 'translateY(' + ((sv - 1) * 124).toFixed(2) + 'px)'; $('sms').style.visibility = sv > .001 ? 'visible' : 'hidden';
+    var sv = Math.max(s1, s2); $('sms').style.transform = 'translateY(' + ((sv - 1) * 124).toFixed(2) + 'px)'; $('sms').style.visibility = sv > .001 ? 'visible' : 'hidden'; $('sms').style.opacity = (1 - (t < A.sms2 ? P(t, A.out1, A.out1 + .25) : P(t, A.fill + .5, A.fill + .75))).toFixed(3);   // owner chat fix 2: fades as it slides, never over the clock
     // ---- the boxes: what is in them at t ----
     var dig = ['', '', '', '', '', ''], bad = 0, shakeX = 0;
     if (t < A.clear) TAPS.forEach(function(q, i){ if (t >= q.t + .06) dig[i] = q.d; });
@@ -750,11 +753,15 @@ var KM = (function(){
     // ---- rewind (beat 3 start): a REWIND tag sweeps across and the screen runs back to its empty start ----
     var rk = P(t, A.rw, A.rw + .9); $('rw').style.opacity = (rk > 0 && rk < 1 ? Math.sin(Math.PI * rk) : 0).toFixed(3); $('rw').style.transform = 'translateX(' + mix(60, -60, EASE(rk)).toFixed(2) + 'px)';
     // ---- the code card: drops from above and clicks onto the boxes on "autocomplete"; it stays on the input; it lifts away on the loop ----
-    var ck = EASE(P(t, A.fix - .45, A.fix)), cOut = E.inOut3(P(t, A.loop, A.loop + .4)), cS = t >= A.fix && t < A.fix + .25 ? 1 + .05 * Math.sin(Math.PI * P(t, A.fix, A.fix + .25)) : 1;
-    var cxx = (1 - ck) * -470 + cOut * 470; $('cc').style.transform = 'translateX(' + cxx.toFixed(2) + 'px) scale(' + cS.toFixed(4) + ')'; $('cc').style.visibility = ck > .001 && cOut < .999 ? 'visible' : 'hidden';
+    var ck = EASE(P(t, A.fix - .12, A.fix + .08)), cOut = E.inOut3(P(t, A.loop, A.loop + .4)), cS = t >= A.fix && t < A.fix + .25 ? 1 + .05 * Math.sin(Math.PI * P(t, A.fix, A.fix + .25)) : 1;
+    var cxx = cOut * 470; $('cc').style.transform = 'translateX(' + cxx.toFixed(2) + 'px) scale(' + (cS * mix(.92, 1, ck)).toFixed(4) + ')'; $('cc').style.opacity = ck.toFixed(3);
+    // the big card (owner chat fix 1): slides in from the left at 70 % of the width (two lines, 56 px on screen), held while it is read, then shrinks onto the docked card
+    var bi = EASE(P(t, A.big, A.big + .45)), bd = E.inOut3(P(t, A.fix - .45, A.fix)), B = $('ccB'), bs = mix(1, .45, bd), bx = (1 - bi) * -560, by = -56 * bd;   // docked centre (242, 332) vs the big card's (242, 388)
+    B.style.transform = 'translate(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px) scale(' + bs.toFixed(4) + ')'; B.style.opacity = (1 - P(t, A.fix - .25, A.fix - .12)).toFixed(3); B.style.visibility = bi > .001 && t < A.fix - .12 ? 'visible' : 'hidden';
+    B.style.boxShadow = 'inset 0 0 0 3px ' + ACC + ',0 ' + (30 - 16 * bd).toFixed(1) + 'px 60px -16px rgba(0,0,0,.9)' + (lv.token > .01 ? ',0 0 28px rgba(139,224,78,' + (.4 * lv.token).toFixed(3) + ')' : ''); $('cc').style.visibility = ck > .001 && cOut < .999 ? 'visible' : 'hidden';
     $('cc').style.boxShadow = 'inset 0 0 0 2px ' + ACC + ',0 ' + (14 + 20 * (1 - ck)).toFixed(1) + 'px ' + (30 + 20 * (1 - ck)).toFixed(1) + 'px -10px rgba(0,0,0,.8)' + (lv.token > .01 ? ',0 0 ' + (22 * lv.token).toFixed(1) + 'px rgba(139,224,78,' + (.45 * lv.token).toFixed(3) + ')' : '');
     var cb = $('cc').querySelector('b'); cb.style.textShadow = lv.token > .01 ? '0 0 10px rgba(139,224,78,' + (.8 * lv.token).toFixed(3) + ')' : 'none'; cb.style.color = KM.mixCol(ACC, '#d8ffc0', lv.token);
-    var subK = Math.max(P(t, A.fix - .7, A.fix - .5) * (1 - P(t, A.loop + .2, A.loop + .4)), 0); $('sub').style.opacity = (1 - subK).toFixed(3); $('sub').style.visibility = subK > .999 ? 'hidden' : 'visible';
+    var subK = Math.max(P(t, A.big - .2, A.big) * (1 - P(t, A.loop + .2, A.loop + .4)), 0); $('sub').style.opacity = (1 - subK).toFixed(3); $('sub').style.visibility = subK > .999 ? 'hidden' : 'visible';
     // ---- above the keyboard: the suggestion strip shows "FROM MESSAGES 482913" only once the input carries the code hint; the tap ripples it into the boxes ----
     var sk = EASE(P(t, A.sug, A.sug + .3)) * (1 - E.inOut3(P(t, A.fill + .3, A.fill + .6))), sgPress = Math.sin(cl(P(t, A.tap - .06, A.tap + .18)) * Math.PI);
     $('sgc').style.opacity = sk.toFixed(3); $('sgc').style.transform = 'translateY(' + ((1 - sk) * 14).toFixed(2) + 'px) scale(' + (1 - .06 * sgPress).toFixed(4) + ')';
