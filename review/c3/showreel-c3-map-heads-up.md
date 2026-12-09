@@ -25,3 +25,16 @@ Built 9 Dec 2026 (evening, for Thu 10) by one builder from the client-approved w
 
 BUILDER-SESSION: map-heads-up builder, 9 Dec 2026 evening (to stills and detail stills; drafts and the render on 10 Dec morning in a fresh session from this branch)
 SCRIPT: CLEAR (owner chat 9 Dec 2026). DETAIL STILLS: APPROVED 2026-12-09 WITH 2 FIXES BEFORE THE DRAFT (owner chat): (1) make the location dot and its arrow about 2x bigger (about 7 px at 270 wide now; the whole story rides on it); (2) fetch Levine 1982 and Levine, Marchon and Hanley 1984 through the Sources workflow and confirm the claim before the draft (the network refused the paper hosts tonight). Otherwise clear: the fault in frame 0 (the dot turns left into the hedge), the map board turns 180 degrees with a sweep, the dot reaches the gate, no drawn people or hands.
+
+## COMPOSITION REVIEW (independent, 9 Dec night)
+Judged each stills frame as one poster at phone size, against tech-mini-ports (one hero, one accent, one light).
+Verdict: PREMIUM AS A WHOLE: no (close). COMPOSITION: 6.5/10.
+The serif headline, cream ground and the sign-over-park stack are a clear, warm poster; what breaks the whole is a near-black caption pill sitting on the illustration, three accents (vermilion, cobalt, amber lamps), a heavy black sign bezel next to the soft park plane, and a headline left edge that matches nothing.
+EXACT FIXES (no change to story or script):
+1. Caption band off the art: park plane ends at 84 % y (now about 95 %); caption pill at 89 % y on the cream ground, fill #fbf7ee, 1px rgba(23,21,15,.12), text #17150F, unspoken words at 35 %. The pill no longer covers the pond.
+2. Two accents only: vermilion #D93A22 = wrong, cobalt #2348E0 = right (puck, route, rings). Replace the amber lamp glow #ffb35a with cobalt at 25 % along the route; the compass "N" stays vermilion.
+3. One material: sign bezel 14 -> 8 px in #2e3136, the park plane's corner radius (24 px) and the same shadow on both (0 18px 36px rgba(23,21,15,.18)); post in the same #2e3136.
+4. Grid: headline left edge = sign left edge (about 9 %, now 4.5 %); sign and park plane share both side edges (x 9-91 %).
+5. Push-in frames (4.6 s, 8.55 s): keep 6 % side margins around the sign and keep the headline on screen at 100 %; the sign must not touch the frame edge.
+6. "Facing south" chip (6.9 s): set it 6 % above-right of the puck, clear of the caption pill, so chip and pill never stack in the same band.
+Motion: the board turn with the sweep and the push in/out connect well; the loop blur frame is fine.

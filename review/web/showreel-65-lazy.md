@@ -16,3 +16,17 @@ Expected gate waivers (asked, not written by the builder): N4 (headline 100 px, 
 
 Waiting for the owner chat: CLEAR on the script, VISUAL GRADE, DETAIL STILLS approval; then draft 1 (tomorrow morning session, from this branch).
 SCRIPT: CLEAR (owner chat 9 Dec 2026: problem, cause, fix, result and a sendable payoff, full sentences). DETAIL STILLS: APPROVED 2026-12-09 (owner chat: frame 0 shows the fault happening (photos pour in, the meter races to 12.0 MB), the code card grows out of the phone and morphs into the lazy chip, rows drain to placeholders and fill on scroll, -75 % grows out of the meter, the loop is clean; crisp edges, holds of 0.8 s or more; calm check exempt, see calm-check LEGACY)
+
+## COMPOSITION REVIEW (independent, 9 Dec night)
+Judged each stills frame as one poster at phone size, against tech-mini-ports (one hero, one accent, one light).
+Verdict: PREMIUM AS A WHOLE: no. COMPOSITION: 6/10.
+Each object is clean, but the frame is two equal-weight objects (dark-bezel phone, flat white panel) plus a rainbow photo map, a black caption pill and two headline accents: the eye has no single home and the palette is noisy.
+EXACT FIXES (no change to story or script):
+1. Photo map stripes: drop the 6 rainbow hues. Rows in view #2a2c31 at 70 %; loaded rows below the screen #c0313a at 30 % (the waste, fault beats); placeholder rows #e3dfd7; lazily loaded rows #5b3ef0 at 35 %. The map becomes a 2-colour diagram that repeats the headline accents.
+2. One centre axis: phone+panel group centred on x 50 % and its vertical centre at 50 % (now about 42 %, leaving 18 % empty at the bottom); headline centre 50 %, baseline at 14 % y; caption pill centred on x 50 % at 82 % y (now left-aligned at 4 % while the headline is centred).
+3. Match materials: panel gets the phone's outer radius and shadow (0 24px 48px rgba(23,24,28,.18)) and a 6px #2a2c31 rim, same height and top edge as the phone, so they read as one device pair, not a device and a sticker.
+4. Caption band: replace the near-black #17181c pill with a light pill rgba(251,250,248,.9), 1px #e3dfd7 edge, #17181c text, unspoken words #17181c at 35 % (grey-on-black is muddy).
+5. Product tiles: one warm tint #f3efe9 behind every product (now 6 tinted tiles) and products at -20 % saturation, so violet and red own the colour.
+6. One accent per headline: in the payoff "3.0" stays #5b3ef0, "12" goes to #17181c at 45 % with a 4px strike (now red and violet fight in one line).
+7. Loop frame (19.1 s): no stray dash at the headline; it must equal frame 0's layout exactly.
+Motion: the push to the code card and its morph into the chip connect well; keep the group fixed on the centre axis during scroll steps so the balance holds.

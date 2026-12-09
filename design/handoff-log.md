@@ -2973,3 +2973,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Fixed: the calm check now skips exempt reels even when they carry a calm block.
 - This chat ends here (session-chain limit, long context). The 04:11 owner chat takes over.
 
+
+## 10 Dec 2026, night - independent composition reviewer (Thu 10 stills)
+- Added "COMPOSITION REVIEW (independent, 9 Dec night)" to review/web/showreel-65-lazy.md (6/10), review/tech/showreel-tech-ear-note.md (6/10), review/c3/showreel-c3-map-heads-up.md (6.5/10): none premium as a whole yet; each has exact fixes the Thu 10 builder applies before the draft.
+- Lesson: objects can each pass the kit and still fail together; check accents (one plus one alert), one material, one centre axis and the caption band off the art on every stills frame.
