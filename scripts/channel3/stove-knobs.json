@@ -3,31 +3,31 @@
  "seek": "scripts/channel3/stove-knobs.html",
  "engine": "design",
  "dt": 2,
- "dur": 16.8,
+ "dur": 15.1,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
  "grain": 2,
  "vignette": false,
- "cover": 0.5,
+ "cover": 0.9,
  "voice": {
-  "text": "Wait. The knobs sit in one straight row. But the burners sit in a square. So every time, you have to guess. Turns out, place the knobs like the burners. Knobs that match the burners need no labels.",
+  "text": "Ever turned on the wrong burner? The knobs sit in a row. But the burners make a square. Put the knobs in a square too. Now each knob sits where its burner is. So you never guess.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   0.45,
-   0.8,
-   0.8,
-   0.8,
-   1.15
+   0.9,
+   0.95,
+   1.1,
+   0.9,
+   0.9
   ]
  },
  "experiment": {
   "id": "c3-design-series",
-  "change": "action plan first (client, 8 Dec): every beat is a physical move on one top-down stove (hand turns, flame lights, lines draw, knobs slide, lines untangle, flame under the pan); look v2 palette on the push-door method",
+  "change": "rework (client 9 Dec): the stove builds itself from 0 s, premium craft (glass, brushed steel, key light, one light sweep per object on its word), a mitten hand, the CLEAR script; every beat a physical move on one top-down stove, look v2 palette on the push-door method",
   "vs": "median"
  },
- "caption": "You turned the knob next to the pan, and the wrong burner lit. 🔥\n\nTurns out, it's the layout, not you. The burners sit in a square, but the knobs sit in a row, so you have to guess which knob drives which burner. Designers call the fix natural mapping: lay the controls out like the things they control, and nobody needs a label.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
+ "caption": "Ever turned on the wrong burner? 🔥\n\nTurns out, it's the layout, not you. The knobs sit in a row, but the burners make a square, so you have to guess which knob drives which burner. Designers call the fix natural mapping: put the knobs in a square too, so each knob sits where its burner is.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
  "keywords": [
   "stove knobs",
   "wrong burner",
@@ -64,7 +64,7 @@
   "textclear_ok": [
    [
     0,
-    16.8,
+    15.1,
     "the hook and the end line ride with the counter (they slide with the camera); the ? sits on the cold pan; captions on their own pill"
    ]
   ]
