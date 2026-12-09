@@ -25,6 +25,8 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | 6 | Move building to the EVENING BEFORE: a new 19:41 "evening build" for the next day's reels; the 04:11 run becomes a morning check and post reminder. (Rule since 4 Dec, never wired.) | Thu 10 owner chat | Thu 10, first task |
 | 7 | Every owner chat checks its own cost every 2 hours and asks before passing an estimate (9 Dec: $115 spent against $54 estimated). | every owner chat | daily |
 
+| 6b | CLIENT 9 Dec 23:10: move "Owner: daily start" (trig_01VPT6yKXwaiURcZNUyYqkk8) from 04:11 to 04:45 IST (CRON_TZ=Asia/Kolkata 45 4 * * *), after the 04:30 weekly reset, so a used-up week can't stop the Wednesday start. It is also the morning catch-up for any reel the evening build missed. Schedule the weekly reach audit after the reset too (Wed 04:51). | Thu 10 owner chat | Thu 10, first task |
+
 ## Time-limited tests and rules (review on the date)
 | # | item | started | review date | what to decide |
 |---|---|---|---|---|
