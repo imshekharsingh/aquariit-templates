@@ -62,4 +62,7 @@ DETAIL STILLS: APPROVED 2026-12-09 (owner chat: the bump builds by 1.0 s; glass 
 
 ## Builder, PINS (9 Dec, after draft run 48288195774: PACE failed on a 0.16 s breath)
 - voice.at pinned to the passing run's sentence starts [0.25, 3.0, 6.8, 9.9, 14.6] s; DUR 18.25 s (last word about 16.8 s); card labels fade as the loop push starts (a SAFE ZONE hit at the new loop time). Local stills checks all pass.
-PREFLIGHT-ALL: PASS bb1efb41 (showreel-tech-three-cams, 38 s)
+
+## Builder, PINS2 (9 Dec, after draft run 48289986710)
+- voice.py does place each sentence at its pin (silence up to voice.at, at least 0.12 s), so the measured 6.1 s start of sentence 3 (pin 6.8) is most likely the recogniser pulling "So" back into the silence (the zoom lens's slide-out swish sat in that gap; now softer). Pins now [0.25, 3.0, 6.65, 9.9, 14.4], DUR 17.95 s. The one-frame dark module: the blurred contact shadow is now out of the 3D sort while the phone is open. Local FLICKER: only the declared pushes.
+PREFLIGHT-ALL: PASS dc908a8a (showreel-tech-three-cams, 35 s)
