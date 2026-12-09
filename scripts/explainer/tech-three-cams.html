@@ -28,7 +28,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
 #bok{left:0;top:0;width:540px;height:960px}
 #bok i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(200,222,255,.5),rgba(200,222,255,0) 70%)}
 /* one light sweep per object (client 9 Dec): a soft diagonal band crossing the object once, on its word; no constant shimmer */
-.sw{position:absolute;top:-30%;height:160%;background:linear-gradient(90deg,rgba(235,244,255,0) 0%,rgba(235,244,255,.10) 30%,rgba(245,250,255,.62) 50%,rgba(235,244,255,.10) 70%,rgba(235,244,255,0) 100%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.sw{position:absolute;top:-30%;height:160%;background:linear-gradient(90deg,rgba(235,244,255,0) 0%,rgba(235,244,255,.10) 30%,rgba(245,250,255,.42) 50%,rgba(235,244,255,.10) 70%,rgba(235,244,255,0) 100%);opacity:0;pointer-events:none;mix-blend-mode:screen}
 /* the viewfinder: one street scene, zoomed at the real ratios of the three lenses (13 / 24 / 120 mm = 1 : 1.85 : 9.23) */
 #vf{left:12px;top:286px;width:516px;height:354px;border-radius:24px;overflow:hidden;background:#0b0d10;box-shadow:0 28px 46px -24px rgba(0,0,0,.92),0 3px 6px rgba(0,0,0,.45)}
 #st{left:0;top:0;width:516px;height:354px}
@@ -224,7 +224,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
     <g id="zsc" fill="#e9eef3"></g>
     <path d="M140 4 L146 4 L143 9 Z" fill="#eef1f4"/>
     <rect x="22" y="70" width="4" height="30" rx="2" fill="#d2433a" opacity=".85"/>
-    <g clip-path="url(#zclip)"><rect id="zsw" x="-120" y="0" width="110" height="170" fill="url(#zswg)" opacity="0" transform="skewX(-16)"/></g>
+    <g clip-path="url(#zclip)"><rect id="zsw" x="-220" y="0" width="200" height="170" fill="url(#zswg)" opacity="0" transform="skewX(-16)"/></g>
   </svg>
 </div>
 <div id="m3" class="a"><div id="psc" class="a"><div id="slab" class="a" data-subject>
@@ -250,7 +250,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
         <path d="M196 64 L312 64 L330 112 L312 160 L196 160 Z" fill="url(#pg)" stroke="rgba(220,238,255,.9)" stroke-width="2" stroke-linejoin="round"/>
         <path d="M200 67 L309 67" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
         <g stroke="rgba(220,238,255,.22)" stroke-width="1"><path d="M228 64 V160 M256 64 V160 M284 64 V160"/></g>
-        <g clip-path="url(#pclip)"><rect id="psweep" x="-140" y="40" width="90" height="140" fill="url(#psw)" opacity="0" transform="skewX(-16)"/></g>
+        <g clip-path="url(#pclip)"><rect id="psweep" x="-200" y="40" width="170" height="140" fill="url(#psw)" opacity="0" transform="skewX(-16)"/></g>
       </g>
       <rect x="338" y="74" width="16" height="76" rx="3" fill="#1d2633" stroke="rgba(127,184,255,.7)" stroke-width="1.5"/>
       <g stroke="rgba(127,184,255,.35)" stroke-width="1"><path d="M341 80 V144 M346 80 V144 M351 80 V144"/></g>
@@ -274,11 +274,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
     <div id="well" class="a"></div>
     <div id="bshd" class="a"></div>
     <div id="bump" class="a">
-      <div class="ln" id="L1" style="left:56px;top:56px"><div class="lr"></div><div class="lg"><div class="ct"></div><s></s><div class="sw" style="left:0;width:30px"></div></div><em></em><u></u></div>
-      <div class="ln" id="L0" style="left:56px;top:144px"><div class="lr"></div><div class="lg"><div class="ct"></div><s></s><div class="sw" style="left:0;width:30px"></div></div><em></em><u></u></div>
-      <div class="ln" id="L2" style="left:144px;top:100px"><div class="lr"></div><div class="lg"><div class="ct"></div><s></s><div class="sw" style="left:0;width:30px"></div></div><em></em><u></u></div>
+      <div class="ln" id="L1" style="left:56px;top:56px"><div class="lr"></div><div class="lg"><div class="ct"></div><s></s><div class="sw" style="left:0;width:46px"></div></div><em></em><u></u></div>
+      <div class="ln" id="L0" style="left:56px;top:144px"><div class="lr"></div><div class="lg"><div class="ct"></div><s></s><div class="sw" style="left:0;width:46px"></div></div><em></em><u></u></div>
+      <div class="ln" id="L2" style="left:144px;top:100px"><div class="lr"></div><div class="lg"><div class="ct"></div><s></s><div class="sw" style="left:0;width:46px"></div></div><em></em><u></u></div>
       <div id="fl" class="a"><i></i></div><div id="li" class="a"><i></i></div><div id="mic" class="a"></div>
-      <div class="sw" id="bsw" style="left:0;width:90px"></div>
+      <div class="sw" id="bsw" style="left:0;width:170px"></div>
     </div>
     <div class="bd" id="B0" style="left:234px;top:42px"><b></b></div>
     <div class="bd" id="B1" style="left:234px;top:91px"><b></b></div>
@@ -288,9 +288,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#121417;color:#eef
 </div></div></div>
 </div>
 <div id="cards" class="a">
-  <div class="cd" id="k0" style="left:0"><div class="on"></div><div class="nn">ULTRA WIDE</div><div class="zz">.5×</div><svg viewBox="0 0 146 196"><path class="w" fill="rgba(127,184,255,.2)" stroke="rgba(170,210,255,.95)" stroke-width="2" stroke-linejoin="round"/><path class="ar" fill="none" stroke="rgba(200,226,255,.8)" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/><circle cx="73" cy="184" r="7" fill="#2a3038" stroke="rgba(200,226,255,.9)" stroke-width="2"/><circle cx="73" cy="184" r="3" fill="#cfe4ff"/></svg><div class="fv">120°</div><div class="mm">13<small>mm</small></div><div class="mp">48MP</div><div class="sw" style="left:0;width:70px"></div></div>
-  <div class="cd" id="k1" style="left:149px"><div class="on"></div><div class="nn">MAIN</div><div class="zz">1×</div><svg viewBox="0 0 146 196"><path class="w" fill="rgba(127,184,255,.2)" stroke="rgba(170,210,255,.95)" stroke-width="2" stroke-linejoin="round"/><path class="ar" fill="none" stroke="rgba(200,226,255,.8)" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/><circle cx="73" cy="184" r="7" fill="#2a3038" stroke="rgba(200,226,255,.9)" stroke-width="2"/><circle cx="73" cy="184" r="3" fill="#cfe4ff"/></svg><div class="fv">&nbsp;</div><div class="mm">24<small>mm</small></div><div class="mp">48MP</div><div class="sw" style="left:0;width:70px"></div></div>
-  <div class="cd" id="k2" style="left:298px"><div class="on"></div><div class="nn">TELEPHOTO</div><div class="zz">5×</div><svg viewBox="0 0 146 196"><path class="w" fill="rgba(127,184,255,.2)" stroke="rgba(170,210,255,.95)" stroke-width="2" stroke-linejoin="round"/><path class="ar" fill="none" stroke="rgba(200,226,255,.8)" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/><circle cx="73" cy="184" r="7" fill="#2a3038" stroke="rgba(200,226,255,.9)" stroke-width="2"/><circle cx="73" cy="184" r="3" fill="#cfe4ff"/></svg><div class="fv">20°</div><div class="mm">120<small>mm</small></div><div class="mp">12MP</div><div class="sw" style="left:0;width:70px"></div></div>
+  <div class="cd" id="k0" style="left:0"><div class="on"></div><div class="nn">ULTRA WIDE</div><div class="zz">.5×</div><svg viewBox="0 0 146 196"><path class="w" fill="rgba(127,184,255,.2)" stroke="rgba(170,210,255,.95)" stroke-width="2" stroke-linejoin="round"/><path class="ar" fill="none" stroke="rgba(200,226,255,.8)" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/><circle cx="73" cy="184" r="7" fill="#2a3038" stroke="rgba(200,226,255,.9)" stroke-width="2"/><circle cx="73" cy="184" r="3" fill="#cfe4ff"/></svg><div class="fv">120°</div><div class="mm">13<small>mm</small></div><div class="mp">48MP</div><div class="sw" style="left:0;width:120px"></div></div>
+  <div class="cd" id="k1" style="left:149px"><div class="on"></div><div class="nn">MAIN</div><div class="zz">1×</div><svg viewBox="0 0 146 196"><path class="w" fill="rgba(127,184,255,.2)" stroke="rgba(170,210,255,.95)" stroke-width="2" stroke-linejoin="round"/><path class="ar" fill="none" stroke="rgba(200,226,255,.8)" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/><circle cx="73" cy="184" r="7" fill="#2a3038" stroke="rgba(200,226,255,.9)" stroke-width="2"/><circle cx="73" cy="184" r="3" fill="#cfe4ff"/></svg><div class="fv">&nbsp;</div><div class="mm">24<small>mm</small></div><div class="mp">48MP</div><div class="sw" style="left:0;width:120px"></div></div>
+  <div class="cd" id="k2" style="left:298px"><div class="on"></div><div class="nn">TELEPHOTO</div><div class="zz">5×</div><svg viewBox="0 0 146 196"><path class="w" fill="rgba(127,184,255,.2)" stroke="rgba(170,210,255,.95)" stroke-width="2" stroke-linejoin="round"/><path class="ar" fill="none" stroke="rgba(200,226,255,.8)" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/><circle cx="73" cy="184" r="7" fill="#2a3038" stroke="rgba(200,226,255,.9)" stroke-width="2"/><circle cx="73" cy="184" r="3" fill="#cfe4ff"/></svg><div class="fv">20°</div><div class="mm">120<small>mm</small></div><div class="mp">12MP</div><div class="sw" style="left:0;width:120px"></div></div>
   <div id="trk" class="a"><div class="rl"></div><div class="rf"></div><div class="nd" style="left:0"></div><div class="nd" style="left:149px"></div><div class="nd" style="left:298px"></div><div id="tdot" class="a"></div></div>
 </div>
 </div></div>
@@ -952,10 +952,10 @@ var KM = (function(){
   function bump(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + (d || .4))); }
   function screenOf(el){ var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   // one light sweep across an object: a soft band from left to right once over d seconds, gone before and after
-  function sweep(el, t, t0, d, w){ var k = P(t, t0, t0 + d), on = k > 0 && k < 1, bw = parseFloat(el.style.width) || 40;
-    el.style.opacity = on ? (Math.sin(Math.PI * k) * .95).toFixed(3) : '0'; el.style.transform = 'translateX(' + mix(-bw * 1.3, w + bw * .3, IO(k)).toFixed(2) + 'px) skewX(-18deg)'; }
+  function sweep(el, t, t0, d, w){ var k = P(t, t0, t0 + d), on = k > 0 && k < 1, bw = parseFloat(el.style.width) || 40;   // even speed, at most about a sixth of the band a frame at 30 fps (FLICKER)
+    el.style.opacity = on ? (Math.pow(Math.sin(Math.PI * k), 1.5) * .95).toFixed(3) : '0'; el.style.transform = 'translateX(' + mix(-bw * 1.3, w + bw * .3, k).toFixed(2) + 'px) skewX(-18deg)'; }
   function sweepSvg(el, t, t0, d, x0, x1){ var k = P(t, t0, t0 + d), on = k > 0 && k < 1;
-    el.setAttribute('opacity', on ? (Math.sin(Math.PI * k) * .95).toFixed(3) : '0'); el.setAttribute('x', mix(x0, x1, IO(k)).toFixed(2)); }
+    el.setAttribute('opacity', on ? (Math.pow(Math.sin(Math.PI * k), 1.5) * .8).toFixed(3) : '0'); el.setAttribute('x', mix(x0, x1, k).toFixed(2)); }
   function wedge(deg, k){ var a = deg * k * Math.PI / 360, R = 176, x0 = 73, y0 = 184; if (a < .002) return 'M 73 184 Z';
     return 'M ' + x0 + ' ' + y0 + ' L ' + (x0 - R * Math.sin(a)).toFixed(2) + ' ' + (y0 - R * Math.cos(a)).toFixed(2) + ' A ' + R + ' ' + R + ' 0 0 1 ' + (x0 + R * Math.sin(a)).toFixed(2) + ' ' + (y0 - R * Math.cos(a)).toFixed(2) + ' Z'; }
   function arc(deg, k){ var a = deg * k * Math.PI / 360, R = 164, x0 = 73, y0 = 184; if (a < .002) return 'M 73 20 Z';
@@ -1002,7 +1002,7 @@ var KM = (function(){
     $('ztube').setAttribute('transform', 'translate(' + (62 * ext).toFixed(2) + ' 0)');
     var rot = 46 * ext; $('knurl').setAttribute('patternTransform', 'translate(0 ' + rot.toFixed(2) + ')');
     [].forEach.call($('zsc').children, function(r, j){ var ph = (j / 7) * Math.PI + rot / 60 + .2, y = 85 - 74 * Math.cos(ph), vis = Math.sin(ph); r.setAttribute('y', y.toFixed(2)); r.setAttribute('height', (2.4 * Math.max(.15, vis)).toFixed(2)); r.setAttribute('opacity', cl(vis * 1.3).toFixed(3)); });
-    sweepSvg($('zsw'), t, A.cam + .05, .6, -110, 330);
+    sweepSvg($('zsw'), t, A.cam + .05, 1.0, -210, 340);
     // ---- the phone: builds itself 0-1.0 s; the active lens glows; it turns, its glass hinges open and it pushes in at chapter FOLD ----
     var O = SE(P(t, A.ch2, A.ch2 + 1.1)) * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71))), open = SE(P(t, A.ch2 + .1, A.ch2 + .85)) * (1 - cl(P(t, A.ch3 + .7, A.ch3 + .71)));
     var F = SE(P(t, A.ch2, A.ch2 + 1.1)) * (1 - SE(P(t, A.ch3 - .55, A.ch3 - .05)));
@@ -1014,13 +1014,13 @@ var KM = (function(){
     // the build: the plate rises out of its etched well, the three rings seat, the glass fills each ring, LiDAR and flash click in, the tags slide out
     var pk = EASE(P(bt, 0, .34)); $('bump').style.opacity = cl(pk * 1.6).toFixed(3); $('bump').style.transform = 'scale(' + (.86 + .14 * pk).toFixed(4) + ')';
     $('bshd').style.opacity = pk.toFixed(3); $('bshd').style.transform = 'translate(' + (-4 * (1 - pk)).toFixed(2) + 'px,' + (-8 * (1 - pk)).toFixed(2) + 'px)';
-    sweep($('bsw'), t, A.three, .65, 200);
+    sweep($('bsw'), t, A.three, 1.1, 200);
     for (i = 0; i < 3; i++) { var L = $('L' + i), j3 = [1, 0, 2][i], rgk = EASE(P(bt, .14 + .08 * j3, .44 + .08 * j3)), gk = EASE(P(bt, .3 + .08 * j3, .58 + .08 * j3));
       L.style.opacity = cl(rgk * 1.5).toFixed(3); L.style.transform = 'scale(' + (.55 + .45 * rgk).toFixed(4) + ') rotate(' + (-50 * (1 - rgk)).toFixed(2) + 'deg)';
       var lg = L.querySelector('.lg'); lg.style.opacity = gk.toFixed(3); lg.style.transform = 'scale(' + (.4 + .6 * gk).toFixed(4) + ')';
       var act = SE(1 - Math.abs(v - LZ[i]) / .6) * (1 - cl(P(t, A.ch3 + .6, A.ch3 + .7))) * IO(P(t, A.pv1 - .45, A.pv1 + .05)), land = .85 * bump(bt, .3 + .08 * j3, .4);
       L.querySelector('u').style.opacity = cl(Math.max(act, land)).toFixed(3); L.querySelector('em').style.opacity = (act * (.6 + .3 * Math.sin(TAU * t * 1.1 + i))).toFixed(3);
-      sweep(L.querySelector('.sw'), t, [A.uw, A.main, A.tele][i], .55, 54);
+      sweep(L.querySelector('.sw'), t, [A.uw, A.main, A.tele][i], .8, 54);
       var b = $('B' + i), sk = EASE(P(bt, .66 + .08 * j3, .94 + .08 * j3)), rc = P(t, A.mm + .08 * i, A.mm + .08 * i + .3), back = t > A.ch3 + .8, txt = back || rc < .5 ? TAG[i] : MMS[i], dk = back ? 1 : rc < .5 ? 1 - rc * 2 : (rc - .5) * 2;
       if (LAST['b' + i] !== txt) { b.firstChild.textContent = txt; LAST['b' + i] = txt; }
       b.firstChild.style.transform = 'translateY(' + ((rc < .5 && !back ? -1 : 1) * 14 * (1 - dk)).toFixed(2) + 'px)'; b.firstChild.style.opacity = (back ? 1 : dk).toFixed(3);
@@ -1038,7 +1038,7 @@ var KM = (function(){
     $('gedge').style.opacity = (red * (.75 + .25 * Math.sin(TAU * t * 2))).toFixed(3); $('glab').style.opacity = (showIn ? cl(gx * 2 - 1) * (1 - col) : 0).toFixed(3); $('glab').style.left = (166 + Math.max(24, tw / 2 - 40)).toFixed(2) + 'px';
     $('ghost').style.visibility = showIn && gx > 0 && col < 1 ? 'visible' : 'hidden';
     $('pbody').setAttribute('opacity', (col * fade).toFixed(3)); $('plab').style.opacity = (cl(col * 1.5 - .3) * fade).toFixed(3);
-    sweepSvg($('psweep'), t, A.bm, .7, -140, 380);
+    sweepSvg($('psweep'), t, A.bm, 1.0, -200, 380);
     var bk = showIn ? P(t, A.bm, A.bm + A.bd) : 0;
     ['beam', 'beamg'].forEach(function(id){ var e = $(id); e.style.strokeDasharray = LB.toFixed(1); e.style.strokeDashoffset = (LB * (1 - bk)).toFixed(1); e.style.opacity = (bk > 0 ? fade : 0).toFixed(3); });
     var hp = $('beam').getPointAtLength(LB * bk); $('bhead').setAttribute('cx', hp.x.toFixed(2)); $('bhead').setAttribute('cy', hp.y.toFixed(2)); $('bhead').style.opacity = (Math.min(cl(bk * 6), cl((1 - bk) * 6))).toFixed(3);
@@ -1046,8 +1046,8 @@ var KM = (function(){
     var pp = showIn && t > A.bm + A.bd + .05 ? ((t - A.bm - A.bd - .05) % 1.1) / 1.1 : -1, seg = 46;
     $('pulse').style.strokeDasharray = seg + ' ' + (LB + seg); $('pulse').style.strokeDashoffset = (seg - pp * (LB + seg)).toFixed(1); $('pulse').style.opacity = (pp >= 0 ? .9 * fade * Math.sin(Math.PI * pp) : 0).toFixed(3);
     var sl = showIn ? SE(P(t, A.bm + A.bd - .1, A.bm + A.bd + .25)) * fade : 0; $('sens').style.opacity = (sl * (.8 + .2 * Math.sin(TAU * t * 1.5))).toFixed(3);
-    [].forEach.call($('bfs').children, function(c, k){ var f = BF[k], hit = showIn ? SE(P(bk, f - .02, f + .05)) * fade : 0, pl = pp >= 0 ? bump(pp, f - .08, .16) : 0;
-      c.setAttribute('opacity', Math.min(1, hit * .75 + .25 * pl).toFixed(3)); c.setAttribute('r', (6 + 9 * Math.sin(Math.PI * cl(P(bk, f - .02, f + .14))) + 3 * pl).toFixed(2)); });
+    [].forEach.call($('bfs').children, function(c, k){ var f = BF[k], hit = showIn ? SE(P(bk, f - .04, f + .14)) * fade : 0, pl = pp >= 0 ? bump(pp, f - .14, .28) : 0;
+      c.setAttribute('opacity', Math.min(1, hit * .75 + .25 * pl).toFixed(3)); c.setAttribute('r', (6 + 9 * Math.sin(Math.PI * cl(P(bk, f - .04, f + .3))) + 3 * pl).toFixed(2)); });
     $('vfx').style.opacity = (.16 * bump(t, A.bm + A.bd - .1, .6) * (showIn ? 1 : 0)).toFixed(3);
     var rv = showIn ? SE(P(t, A.bm - .35, A.bm)) * (1 - SE(P(t, A.ch3 - .3, A.ch3 - .05))) : 0;
     $('rays').style.visibility = rv > 0 && setOn ? 'visible' : 'hidden';
@@ -1064,9 +1064,9 @@ var KM = (function(){
     for (i = 0; i < 3; i++) { var cd = $('k' + i), wk = t >= A.loop ? 1 : IO(P(t, A.w0 + .25 * i, A.w0 + .25 * i + .55));
       if (t < A.ch3) wk = 0;
       cd.querySelector('.w').setAttribute('d', wedge(FOV[i], wk)); cd.querySelector('.ar').setAttribute('d', arc(FOV[i], wk));
-      var pass = A.one + .45 * i, lit = t >= A.one - .05 ? .85 * SE(1 - Math.abs(dpos - 149 * i) / 120) : 0;
+      var pass = A.one + .45 * i, lit = .85 * SE(P(t, A.one - .35, A.one + .1)) * SE(1 - Math.abs(dpos - 149 * i) / 120);   // fades in over 0.45 s (no one-frame pop)
       if (t < A.ch3) lit = 0;
-      cd.querySelector('.on').style.opacity = lit.toFixed(3); sweep(cd.querySelector('.sw'), t, pass - .05, .55, 140);
+      cd.querySelector('.on').style.opacity = lit.toFixed(3); sweep(cd.querySelector('.sw'), t, pass - .2, .9, 140);
       var crr = 30 + cx + [0, 149, 298][i] + 140, qv = cl((486 - crr) / 24) * cl((crr - 140 - 6) / 24); ['.nn', '.zz', '.fv', '.mm', '.mp'].forEach(function(q){ var e = cd.querySelector(q); e.style.opacity = (q === '.fv' ? cl(wk * 1.5 - .5) * qv : qv).toFixed(3); }); cd.querySelector('.zz').style.color = KM.mixCol('#eef1f4', ACC, lit); }
     // ---- the title slot: "Why 3?" -> "Fixed." -> "Switch." -> "Fold." -> "1 zoom." -> "Why 3?", each a 0.42 s roll in place ----
     var ns = nameState(t), swt = [0, A.ch1, A.ch2s, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 5 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .42), prev = ns === 0 ? 4 : ns - 1;
