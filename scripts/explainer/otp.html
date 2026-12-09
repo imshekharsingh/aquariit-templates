@@ -60,7 +60,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#eef
 .ring{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.85);z-index:7;opacity:0;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #cap span{display:inline-block;margin-right:.24em}
 #fe{left:0;top:0}
-#cap{left:28px;top:734px;max-width:452px;padding:6px 14px 5px;border-radius:14px;background:rgba(244,245,247,.94);color:#111216;font:600 30px/1.1 var(--f);letter-spacing:-.025em;z-index:10;white-space:nowrap}
+#cap{left:28px;top:734px;max-width:452px;padding:6px 14px 5px;border-radius:14px;background:rgba(30,32,38,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#f4f5f7;font:600 30px/1.1 var(--f);letter-spacing:-.025em;z-index:10;white-space:nowrap}
 #band{left:0;top:728px;width:540px;height:48px;background:transparent}
 #bk,#fr{left:0;top:0;width:540px;height:960px;transform-origin:0 0;pointer-events:none}
 #bk i,#fr i{position:absolute;border-radius:50%}
@@ -795,7 +795,7 @@ var KM = (function(){
     window.HOLDS = [[A.done + .4, A.loop]];   // the payoff hold (the life ticks keep it changing every 1.5 s at most)
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
-    KM.subs($('cap'), t, Object.assign({}, V, { lead: -.06 }), PH, 0, Math.min(A.loop2, A.end + 1.1), function(wd){ return /^(one-time-code|autocomplete)/i.test(wd) ? '#2a6410' : null; });
+    KM.subs($('cap'), t, Object.assign({}, V, { lead: -.06 }), PH, 0, Math.min(A.loop2, A.end + 1.1), function(wd){ return /^(one-time-code|autocomplete)/i.test(wd) ? '#8be04e' : null; });
     var f1 = $('cap').firstChild; if (f1) { f1.style.opacity = 1; f1.style.filter = 'blur(0px)'; f1.style.transform = 'translateY(0px)'; }
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
