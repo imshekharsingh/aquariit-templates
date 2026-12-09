@@ -21,7 +21,13 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { cardTemplate, cardPath } from './direction.mjs';
+// Premium kit (client, 9 Dec 2026 evening; design/premium-kit.md): every new scene carries scripts/kit/premium.js (PK: materials, entrances from
+// objects, life, indicators, focus) and the clean render look: shutter 0.1 frame or less, grain 1 or less, blur as today. Posted reels keep theirs.
+const CLEAN = { shutter: 0.1, grain: 1 };
+const PREMIUM = '\n/*premium:begin*/\n/*premium:end*/\n';
+const inline = (p) => execFileSync('node', [join(root, 'scripts/channel3/kit-inline.mjs'), join(root, p)], { stdio: 'inherit' });
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), force = args.includes('--force');
@@ -61,7 +67,10 @@ if (ch === 'tech') {
 `, F);
   h = mark(h, '// ---------- type: one bold word', `// ${TODO}the words and numbers in typeLayer: one per shot, on its cue word (C.<cue> from the topic's "cues"); sizes 168-320 px, y 470-540.
 `, F);
-  put(`techkit/scenes/${slug}.html`, h);
+  // the clean look: the scene's own motion-blur shutter from 1/50 s (0.6 frame at 30 fps) to 0.1 frame; the premium kit in the main script
+  if (!h.includes('SHUT = 1 / 50')) { console.error('starter: SHUT = 1 / 50 not found in ' + F); process.exit(1); }
+  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM);
+  put(`techkit/scenes/${slug}.html`, h); inline(`techkit/scenes/${slug}.html`);
   const t = JSON.parse(rd('techreel/topics/ai-memory.json')), r4 = JSON.parse(rd('techreel/previews/ai-memory-r4.json'));
   const out = {
     slug, engine: 'kit', scene: `techkit/scenes/${slug}.html`, topic: `${TODO}one line: the topic`,
@@ -121,15 +130,18 @@ if (ch === 'web') {
   h = mark(h, '  // the tabs: real widths', `  // ${TODO}the demo's own logic below (here: tab widths, taps, wiggles). Keep the bug times (KM.bugs: first by 0.6 s, again before 2 s).
 `, F);
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${TODO}hook</title>`);
-  put(`scripts/explainer/${slug}.html`, h);
+  { const ends = ['/*kitmotion:end*/', '/*kitsfx:end*/', '/*kithook:end*/'].map((m) => [m, h.indexOf(m)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]);   // the premium kit after the last kit block
+    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + h.slice(at); }
+  put(`scripts/explainer/${slug}.html`, h); inline(`scripts/explainer/${slug}.html`);
   const c = JSON.parse(rd('scripts/explainer/tabwiggle.json'));
   const keep = ['dur', 'fps', 'blur', 'shutter', 'grain', 'vignette', 'cover', 'palette', 'voice', 'qa', 'caption', 'keywords', 'hashtags', 'sources'];
   const out = { name: `showreel-NN-${slug}`, seek: `scripts/explainer/${slug}.html`,
     _starter: { gold: gold.name, from: ['scripts/explainer/tabwiggle.html', 'scripts/explainer/tabwiggle.json'],
       change: ['name (next Nº)', 'style (one line: this reel)', 'voice.text (= TEXT in the scene)', 'qa.focus boxes if the demo moved', 'qa.mute "say" words', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene', 'scripts/qa/demo-hues.json line after the render'],
-      keep: 'dur near 15 s, fps 60, blur, shutter, grain, palette black, the scene outside its CHANGE: places' },
+      keep: 'dur near 15 s, fps 60, blur, shutter (0.1 or less), grain (1 or less), palette black, PK (scripts/kit/premium.js) for objects and motion, the scene outside its CHANGE: places' },
     style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])) };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}`;
+  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain);
   put(`scripts/explainer/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
 
@@ -144,16 +156,18 @@ if (ch === 'c3') {
 `, F);
   s = mark(s, '/*board:begin*/', `/* ${TODO}the board markup: this topic's design as a believable first draft (rules-c3.md B1-B2). */
 `, F);
-  s = mark(s, '/*script:begin*/', `/* ${TODO}the three fixes: each lands on its spoken sentence (rules-c3.md V1-V3; critic D2). */
+  s = mark(s, '/*script:begin*/', `/* ${TODO}the three fixes: each lands on its spoken sentence (rules-c3.md V1-V3; critic D2). Build objects and motion with
+   the premium kit, PK.growFrom / PK.unfold / PK.sweep / PK.turnArrow ... (scripts/kit/premium.js, design/premium-kit.md); build.mjs inlines it. */
 `, F);
   put(`scripts/channel3/design/${slug}.js`, s);
   const c = JSON.parse(rd('scripts/channel3/grey-text.json'));
   const out = { ...c, name: `showreel-c3-${slug}`, seek: `scripts/channel3/${slug}.html`,
     _starter: { gold: gold.name, from: ['scripts/channel3/design/contrast2.js', 'scripts/channel3/grey-text.json'],
       change: ['voice.text (spoken sentences, a breath after each: rules-c3.md V1-V3)', 'before.mistake and before.source', 'caption, keywords, hashtags, sources', 'qa.subject if the board moved', 'note', 'the CHANGE: places in the concept file'],
-      keep: 'engine design, dt 2, fps, blur, shutter, grain, the stage and the board box' } };
+      keep: 'engine design, dt 2, fps, blur, shutter (0.1 or less), grain (1 or less), the stage and the board box' } };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.before = { mistake: `${TODO}${c.before.mistake}`, source: c.before.source };
   out.caption = `${TODO}${c.caption}`; delete out.note;
+  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain);
   put(`scripts/channel3/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
 // the direction card (owner, 24 Nov 2026; design/direction.md): filled BEFORE the build, approved with the stills

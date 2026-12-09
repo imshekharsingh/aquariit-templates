@@ -1299,6 +1299,14 @@
    "source": "config"
   }
  },
+ "showreel-kit-demo": {
+  "hidden": true,
+  "channel": "web",
+  "sample": true,
+  "concept": "Premium kit demo (scripts/kit/premium.js)",
+  "about": "The premium kit's demo scene for builders (9 Dec 2026): a phone grows out of a card, a panel unfolds, a second slides out from behind it, a knob rises, the camera pushes in, a turn arrow, a pointer callout, a hold, back to frame 0.",
+  "note": "Sample for builders, never posted"
+ },
  "showreel-style-a-studio": {
   "hidden": true,
   "channel": "web",

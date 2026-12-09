@@ -2912,3 +2912,13 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Money: the session cost about $115, against an estimate of about $54 for the reworks plus the app. The cost was not tracked during the rounds; the client is told. Fix: the daily owner chat checks its own cost every 2 hours and stops to ask before passing an estimate.
 - App: the Today screen is simplified (#2648). The 7 Dec play-button reel is dropped.
 
+
+## 2026-12-09 · premium kit (owner chat job, client approved $15-20) · scripts/kit/premium.js for all three channels
+- Why: the client's 9 Dec evening notes (details move too fast to notice, edges not clean, objects placed for no reason). The rules were in builder-brief and critic 0d, but each builder hand-made the craft again.
+- Built: scripts/kit/premium.js (PK), inlined by kit-inline.mjs between the premium markers. It covers materials with 1 px top highlights, 2 px rims at 1080 and 2-layer shadows; entrances from objects (growFrom, unfold, slideOutOf, morph, drawOn, cameraTo) at 0.6-0.9 s with 0.8 s holds; sweep, breathe and pulse; turnArrow, tapRing and pointer instead of hands; the focus rule (at most 3, the rest at 40 %); and a problems list (window.PK_PROBLEMS). Doc: design/premium-kit.md.
+- PK.publish merges window.TRANSITIONS after KM.publish (the known overwrite bug).
+- Seek-safe: the same picture from any seek order at 1080.
+- Demo: scripts/explainer/kit-demo.html/.json, a hidden sample, 10.8 s, no voice. Sheet with 1:1 crops at 1080: review/kit/premium-kit.stills.jpg.
+- Defaults: the starter adds the kit to new web, Turns Out and tech scenes, writes shutter 0.1 and grain 1 into new configs, and sets tech's SHUT to 0.1 frame. build.mjs adds the kit when a Turns Out concept uses PK. Posted reels are untouched.
+- Lesson: a kit's own text must never contain its begin or end marker (kit-inline cuts at the first end marker it finds).
+- Staged only, not committed.

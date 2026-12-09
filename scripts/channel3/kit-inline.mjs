@@ -4,6 +4,7 @@
 // the core's helpers. Run it after any change to a kit, for every scene that uses it; npm run check (scripts/check.mjs) fails while a
 // scene's copy differs from its kit.
 // The web motion kit (scripts/explainer/kitmotion.js, 7 Nov 2026) sits the same way in @webin20sec scenes, /*kitmotion:begin*/ ... /*kitmotion:end*/.
+// The premium kit (scripts/kit/premium.js, 9 Dec 2026; all three channels) sits inside a scene's script, /*premium:begin*/ ... /*premium:end*/.
 // Usage: node scripts/channel3/kit-inline.mjs <scene.html> [more scenes]
 import { readFileSync, writeFileSync } from 'node:fs';
 export const KITS = [{ file: 'kit3d.js', begin: '<script>/*kit:begin*/', end: '/*kit:end*/</script>', skip: 8, name: '3D' }, { file: 'kit25d.js', begin: '/*kit25:begin*/', end: '/*kit25:end*/', skip: 0, name: '2.5D' },
@@ -12,7 +13,8 @@ export const KITS = [{ file: 'kit3d.js', begin: '<script>/*kit:begin*/', end: '/
   { file: '../explainer/kithook.js', begin: '/*kithook:begin*/', end: '/*kithook:end*/', skip: 0, name: 'web hook' },
   { file: '../explainer/kitsplit.js', begin: '/*kitsplit:begin*/', end: '/*kitsplit:end*/', skip: 0, name: 'web before/after split' },
   { file: '../explainer/kitmap.js', begin: '/*kitmap:begin*/', end: '/*kitmap:end*/', skip: 0, name: '2.5D map (depth)' },
-  { file: '../explainer/kitref.js', begin: '/*kitref:begin*/', end: '/*kitref:end*/', skip: 0, name: 'reference pieces' }];   // task 22, 28 Nov 2026   // task 16, 28 Nov 2026   // 8 Nov 2026: size-matched sound + entrance variants
+  { file: '../explainer/kitref.js', begin: '/*kitref:begin*/', end: '/*kitref:end*/', skip: 0, name: 'reference pieces' },
+  { file: '../kit/premium.js', begin: '/*premium:begin*/', end: '/*premium:end*/', skip: 0, name: 'premium (scripts/kit/premium.js, design/premium-kit.md)' }];   // task 22, 28 Nov 2026   // task 16, 28 Nov 2026   // 8 Nov 2026: size-matched sound + entrance variants
 export function kitText(k){ return readFileSync(new URL('./' + k.file, import.meta.url), 'utf8').trim().replace(/<\/script/gi, '<\\/script'); }
 // the kit's copy in a scene (null when the scene has none)
 export function kitCopy(html, k){ const a = html.indexOf(k.begin), b = html.indexOf(k.end); return a < 0 || b < a ? null : html.slice(a + k.begin.length, b).trim(); }
