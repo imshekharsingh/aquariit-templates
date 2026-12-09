@@ -62,7 +62,7 @@ body:not(.ctx) #topband{display:none}
 #capbg{left:0;top:728px;height:56px;border-radius:28px;background:rgba(23,21,15,.86);box-shadow:0 8px 22px rgba(40,30,10,.3);z-index:39;opacity:0;pointer-events:none}
 #front{left:-300px;top:-200px;width:1700px;height:1400px;background:#ECE7DD}
 #front::before{content:'';position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .18 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
-#front::after{content:'';position:absolute;inset:0;background:radial-gradient(40% 30% at 22% 34%,rgba(255,252,240,.5),transparent 70%),radial-gradient(70% 60% at 30% 40%,transparent 55%,rgba(60,45,25,.22) 100%)}
+#front::after{content:'';position:absolute;inset:0;background:radial-gradient(34% 26% at 20% 30%,rgba(255,236,196,.62),transparent 72%),radial-gradient(60% 45% at 28% 36%,rgba(255,226,170,.18),transparent 75%),radial-gradient(70% 60% at 30% 40%,transparent 50%,rgba(60,42,20,.34) 100%)}
 .stv{position:absolute;top:0;width:540px;height:960px}
 .stv svg.s{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
 .stv .hk{position:absolute;left:30px;top:122px;white-space:nowrap}
@@ -998,11 +998,17 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<radialGradient id="pan' + id + '" cx=".42" cy=".38"><stop offset="0" stop-color="#c9ccd0"/><stop offset=".7" stop-color="#9ea2a8"/><stop offset="1" stop-color="#6f7378"/></radialGradient>' +
       '<radialGradient id="flm' + id + '"><stop offset="0" stop-color="#9fc2ff" stop-opacity=".0"/><stop offset=".45" stop-color="#5b86ff" stop-opacity=".55"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
       '<linearGradient id="slv' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a52"/><stop offset=".45" stop-color="#2f3a52"/><stop offset="1" stop-color="#2f3a52" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="key' + id + '" cx=".12" cy=".05" r=".95"><stop offset="0" stop-color="#ffe9c4" stop-opacity=".26"/><stop offset=".45" stop-color="#ffd9a0" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>' +
+      '<linearGradient id="spec' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e4" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
       '<filter id="bl' + id + '"><feGaussianBlur stdDeviation="10"/></filter><filter id="bs' + id + '"><feGaussianBlur stdDeviation="3"/></filter></defs>';
-    var body = '<rect x="72" y="328" width="420" height="410" rx="24" fill="rgba(60,45,25,.38)" filter="url(#bl' + id + ')"/>' +
+    var body = '<rect x="84" y="344" width="424" height="414" rx="30" fill="rgba(55,38,18,.42)" filter="url(#bl' + id + ')"/>' +
+      '<rect x="66" y="318" width="420" height="410" rx="22" fill="rgba(40,28,12,.45)" filter="url(#bs' + id + ')"/>' +
       '<rect x="60" y="310" width="420" height="410" rx="22" fill="url(#steel' + id + ')"/>' +
       '<rect x="66" y="316" width="408" height="250" rx="17" fill="url(#glass' + id + ')"/>' +
       '<path d="M90 324 L250 324 L150 560 L80 560 Z" fill="rgba(255,255,255,.045)"/>' +
+      '<rect x="66" y="316" width="408" height="250" rx="17" fill="url(#key' + id + ')"/>' +
+      '<path d="M70 330 L120 318 L300 318 L96 560 L70 560 Z" fill="url(#spec' + id + ')"/>' +
+      '<rect x="62" y="311" width="416" height="3" rx="1.5" fill="rgba(255,246,225,.75)"/>' +
       '<rect x="66" y="566" width="408" height="2" fill="rgba(0,0,0,.35)"/>' +
       '<g opacity=".25">' + Array.apply(null, Array(104)).map(function(_, i){ return '<rect x="64" y="' + (570 + i * 1.4).toFixed(1) + '" width="412" height=".6" fill="#fff"/>'; }).join('') + '</g>';
     var burners = ''; for (var k in BUR) burners += burner(BUR[k]);
@@ -1043,7 +1049,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.hand2 = A.burners2 + .5; A.turn2 = A.hand2 + .4; A.ign2 = A.turn2 + .28;   // the payoff pause: the right burner lights under the pan
     A.steam = A.ign2 + .25;
     A.pan = DUR - .95;                               // to the next stove along the counter (= frame 0)
-    window.COVER = 1.0;
+    window.COVER = 0.5;
     var S = DT.S, c = function(o){ KM.cue(o); };
     S.sting(0);
     // knob turn: a ratchet of small ticks, then the gas catches (a whoomp)
@@ -1085,7 +1091,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var w = 2 * Math.PI * t / DUR; c[0] += 3 * Math.sin(w * 3); c[1] += 4 * Math.sin(w * 2); c[2] *= 1 + .008 * Math.sin(w * 4);
     return c; }
   // flames: a ring of blue tongues around the cap, flickering (a pure function of t), grown by s (0..1); r0/r1 inner and outer radius
-  function flame(c, s, t, r0, r1, seed){ if (s <= 0) return ''; var x = c[0], y = c[1], h = '<circle cx="' + x + '" cy="' + y + '" r="' + (r1 + 26) * s + '" fill="url(#flm' + seed + ')"/>', n = 16;
+  function flame(c, s, t, r0, r1, seed){ if (s <= 0) return ''; var x = c[0], y = c[1], h = '<circle cx="' + x + '" cy="' + y + '" r="' + ((r1 + 90) * Math.min(1, s / .93)).toFixed(1) + '" fill="url(#flm' + seed + ')" opacity=".55"/><circle cx="' + x + '" cy="' + y + '" r="' + (r1 + 26) * s + '" fill="url(#flm' + seed + ')"/>', n = 16;   // the outer pool is the flame light on the glass
     for (var i = 0; i < n; i++) { var a = i / n * 2 * Math.PI, f = .82 + .18 * Math.sin(t * 23 + i * 2.1) * Math.sin(t * 9 + i), L = r0 + (r1 - r0) * s * f, wv = .13;
       var p = function(rr, aa){ return (x + Math.cos(aa) * rr).toFixed(1) + ' ' + (y + Math.sin(aa) * rr).toFixed(1); };
       h += '<path d="M' + p(r0 - 2, a - wv) + ' Q' + p(L * .8, a - wv * .6) + ' ' + p(L, a + .05 * Math.sin(t * 17 + i)) + ' Q' + p(L * .8, a + wv * .6) + ' ' + p(r0 - 2, a + wv) + ' Z" fill="#4d7bff" opacity="' + (.85 * s).toFixed(2) + '"/>' +
@@ -1095,8 +1101,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<ellipse cx="4" cy="6" rx="' + (r + 2) + '" ry="' + (r + 1) + '" fill="rgba(0,0,0,.35)"/>' +
       (hi ? '<circle r="' + (r + 7) + '" fill="none" stroke="' + hi + '" stroke-width="4"/>' : '') +
       '<circle r="' + r + '" fill="url(#knob' + CUR + ')" stroke="#7d7a73" stroke-width="1.5"/>' +
+      '<ellipse cx="' + (-r * .38 + KLIFT * 4).toFixed(1) + '" cy="' + (-r * .42 + KLIFT * 3).toFixed(1) + '" rx="' + (r * .34).toFixed(1) + '" ry="' + (r * .2).toFixed(1) + '" transform="rotate(-35)" fill="rgba(255,250,238,' + (.7 + .25 * KLIFT).toFixed(2) + ')"/>' +
       '<g transform="rotate(' + deg.toFixed(1) + ')"><rect x="-4" y="' + (-r + 3) + '" width="8" height="' + (2 * r - 6) + '" rx="4" fill="#e9e6df" stroke="#8a867f" stroke-width="1.5"/><rect x="-2" y="' + (-r + 5) + '" width="4" height="' + (r * .55).toFixed(1) + '" rx="2" fill="' + INK + '"/></g></g>'; }
-  var CUR = 'stvA';
+  var CUR = 'stvA', KLIFT = 0;
   // the hand, seen from above, coming up from the bottom: sleeve, the back of the hand, thumb left of the knob, index finger over its right side
   function hand(x, y, tw, op, sc){ if (op <= 0) return ''; sc = sc || 1; var SK = '#E6B08B', SD = '#C98E68';
     return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + tw.toFixed(1) + ') scale(' + sc + ')" opacity="' + op.toFixed(2) + '">' +
@@ -1132,7 +1139,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       var lk = live ? P(t, A.knobs - .1 + i * .34, A.knobs + .4 + i * .34) : 0, pk = Math.sin(Math.PI * lk) * 2.2;   // each knob lifts and twists in turn along the row (premium fix 1, owner chat 9 Dec)
       var wig = 28 * Math.sin(Math.PI * 2 * lk) * (lk > 0 && lk < 1 ? 1 : 0);
       var hi = live && i === 0 && P(t, A.turn2, A.turn2 + .2) > 0 ? COB : null;
-      kh += knob(kp[0], kp[1] - 6 * pk, mix(26, 32, k) * (1 + .12 * pk), -100 * on + wig, hi || (pk > .3 ? 'rgba(255,255,255,' + (.5 * pk / 2.2).toFixed(2) + ')' : null)); }
+      KLIFT = Math.min(1, pk / 2.2); kh += knob(kp[0], kp[1] - 6 * pk, mix(26, 32, k) * (1 + .12 * pk), -100 * on + wig, hi || (pk > .3 ? 'rgba(255,255,255,' + (.5 * pk / 2.2).toFixed(2) + ')' : null)); }
     if (live) { var sw2 = P(t, A.knobs - .2, A.row + .35); if (sw2 > 0 && sw2 < 1) kh = '<rect x="' + (40 + 440 * E.inOut3(sw2) - 50).toFixed(1) + '" y="582" width="100" height="132" rx="20" fill="rgba(255,255,255,' + (.38 * Math.sin(Math.PI * sw2)).toFixed(3) + ')" filter="url(#bs' + D.id + ')"/>' + kh;
       ['BL', 'BR', 'FR', 'FL'].forEach(function(bk, j){ var bu = P(t, A.burners - .05 + j * .28, A.burners + .5 + j * .28); if (bu > 0 && bu < 1) kh += '<circle cx="' + BUR[bk][0] + '" cy="' + BUR[bk][1] + '" r="' + (BR_R + 4 + 22 * E.out3(bu)).toFixed(1) + '" fill="none" stroke="rgba(255,255,255,' + (.7 * (1 - bu)).toFixed(3) + ')" stroke-width="5"/>'; }); }
     D.knobs.innerHTML = kh;
@@ -1168,6 +1175,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var sh = ''; if (live && t > A.steam) for (var s = 0; s < 9; s++) { var ph2 = ((t - A.steam) * .55 + s / 9) % 1, born = t - A.steam > s / 9 / .55 ? 1 : 0;
       if (!born) continue; var sx = 165 + (rnd(s) - .5) * 60 + 50 * ph2 + 10 * Math.sin(t * 2 + s), sy = 372 - 140 * ph2, sr = 18 + 40 * ph2;
       sh += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + sr.toFixed(1) + '" fill="rgba(255,255,255,' + (.42 * Math.sin(Math.PI * ph2)).toFixed(3) + ')" filter="url(#bl' + D.id + ')"/>'; }
+    if (live && f2 > 0) sh = '<circle cx="165" cy="372" r="73" fill="none" stroke="rgba(110,150,255,' + (.55 * cl(f2)).toFixed(3) + ')" stroke-width="5" filter="url(#bs' + D.id + ')"/><circle cx="165" cy="372" r="58" fill="rgba(80,120,255,' + (.14 * cl(f2)).toFixed(3) + ')"/>' + sh;   // the flame lights the pan rim blue and tints the water
     D.steam.innerHTML = sh;
     // the hook rides: up off the counter as the camera goes in on the knobs; the end line rises word by word in its place
     var zq = live ? E.inOut3(P(t, A.knobs - .45, A.knobs + .15)) * (1 - E.inOut3(P(t, A.so - .45, A.so + .1))) + E.inOut3(P(t, A.slide - .4, A.slide + .1)) : 0;   // up for the knob close-up, back down over the spaghetti, up again for the end line
