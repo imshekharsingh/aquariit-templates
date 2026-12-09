@@ -11,7 +11,6 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | # | item | since | review date | owner chat's recommendation |
 |---|---|---|---|---|
 | 1 | Restart the daily chain paused on 6 Dec: refs + market (16:23), refs check (16:53), evening build for tomorrow (17:37), hourly stall check. Paused for the Mon-Tue handoff; nobody asked to resume. | 6 Dec | 10 Dec | Restart, as fresh-session tasks (the old ones are bound to the old owner chat). The Thu 10 owner chat does it. |
-| 2 | Reach audit (our latest Instagram numbers: what got reach this week) + fresh market study, before the next builds. About $8. | 9 Dec | 10 Dec | Yes, before the Fri 11 evening build. |
 | 3 | Week check / weekly reach audit: the 8 Dec one never ran (paused). Make it weekly at the limit reset (Wed). | 8 Dec | 10 Dec | Yes, weekly, about $3. |
 
 ## Running now
@@ -36,6 +35,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | 12 | 4th channel idea (ref 28), on hold. | 8 Dec | Wed 16 Dec | Ask the client: still on hold? |
 
 ## Closed
+- 9 Dec: reach audit + fresh market study done (design/reach-audit-2026-12-09.md, design/market-study-2026-12-09.md). Result: web reach halved since mid-Nov; hits show the fault in frame 0 with skip at or under about 46%; tech and Turns Out are test-batch (about 120) or 1,000+; add a send line, keep reels 13-19 s.
 - 9 Dec: three reels reworked to the new baseline and posted (web otp v3, tech three-cams v2, Turns Out stove-knobs v3).
 - 9 Dec: app Today screen simplified (#2648).
 - 9 Dec: 7 Dec play-button reel dropped (client).

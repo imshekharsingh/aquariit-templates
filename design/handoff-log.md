@@ -2932,3 +2932,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   4. Write the change into design/runbook-studio.md "Weekly rhythm".
 - The first evening build is Thu 10 Dec at 19:41, for the Fri 11 reels.
 
+
+## 9 Dec 2026, night - research session: reach audit + market study (client-approved, about $8, cap $9)
+- Wrote design/reach-audit-2026-12-09.md (collect dry run 48354874622, joined with captions.json) and design/market-study-2026-12-09.md (standard search; page fetches failed, so summaries only, mostly vendor blogs).
+- Findings: web median reach of settled reels 800 (was about 1,500-2,200 in mid-Nov); tech and Turns Out are test-batch (about 120) or 1,000+, with the pass line near skip 3 s at or under 46%; sends are the named ranking signal and our shares are about 0-1 per 1,000.
+- Builders for 10 and 11 Dec: skip gate in the direction card, one fault per reel, a send line at the end. Unsettled (under 24 h) and left out: web otp, tech three-cams, Turns Out stove-knobs; re-read at 24 h.
+- open-items #2 closed. Staged only, not committed.
