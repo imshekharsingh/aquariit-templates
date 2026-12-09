@@ -27,7 +27,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 If a T line says "stills pending", read the branch's review file for where it stopped.
 
 COMPOSITION (independent review, 9 Dec night, in each reel's review file): web 6/10, tech 6/10, Turns Out 6.5/10; none reads as one premium frame yet. Each T builder APPLIES the "COMPOSITION REVIEW" fixes, re-shoots the stills and the owner chat re-scores before any draft: 7+ composition, or no draft.
-Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builder-brief.md; the T1-T3 reels make and get approval for a style frame (8/10+) before re-shooting the stills; (b) per-channel composition presets: being built (PK.preset), cap $6. (c) client uploads 3-5 premium reference reels per channel to the app Inbox for frame-by-frame study (reverse-any-video / style-sampling skills). Review date: Thu 10 Dec.
+Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builder-brief.md; the T1-T3 reels make and get approval for a style frame (8/10+) before re-shooting the stills; (b) per-channel composition presets: DONE and on main (PK.preset for web dark and light, tech, c3; about $4). (c) client uploads 3-5 premium reference reels per channel to the app Inbox for frame-by-frame study (reverse-any-video / style-sampling skills). Review date: Thu 10 Dec.
 
 ## Scheduled changes (who does it, when)
 | # | item | who | when |
@@ -38,6 +38,8 @@ Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builde
 | 6b | CLIENT 9 Dec 23:10: move "Owner: daily start" (trig_01VPT6yKXwaiURcZNUyYqkk8) from 04:11 to 04:45 IST (CRON_TZ=Asia/Kolkata 45 4 * * *), after the 04:30 weekly reset, so a used-up week can't stop the Wednesday start. It is also the morning catch-up for any reel the evening build missed. Schedule the weekly reach audit after the reset too (Wed 04:51). | Thu 10 owner chat | Thu 10, first task |
 
 | 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits |
+
+| 14 | The app's performance API returns HTTP 500 (the deploy smoke test "Smoke test performance API" fails since about 01:20 IST on 10 Dec, on claude/kit-presets and claude/style-frame-step; a re-run failed too). The code merged fine and the reels are not affected; likely the database binding. | Thu 10 owner chat | Thu 10 morning: look at the Worker logs and the database, fix it, and tell the client if the Growth figures are affected |
 
 ## Time-limited tests and rules (review on the date)
 | # | item | started | review date | what to decide |
