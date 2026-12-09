@@ -3,7 +3,7 @@
 | date | channel | reel | stage | cost $ | note |
 |---|---|---|---|---|---|
 | 2026-12-08 | tech | showreel-tech-ear-seal-b | all (6 drafts, 2 renders, 2 reviews) | 40-45 | not posted; the lesson behind the weekly rhythm |
-| 2026-12-09 | web | showreel-64-otp | stills + 3 drafts (builder) | about 12-16 (estimate) | draft 2 FAIL on ENDING only; draft 3 (owner chat go, DUR 19.2 s) PASS aa9f2fe5; render not yet |
+| 2026-12-09 | web | showreel-64-otp | stills + 3 drafts + render 1 (builder) | about 13-17 (estimate) | draft 3 PASS aa9f2fe5; render 1 run 48232489589 Output QA PASS, OWNERCHECK N7 0.57 s waived by the owner chat (motion blur on the final); no render 2 |
 | 2026-12-09 | c3 | showreel-c3-stove-knobs | stills, 3 drafts (cap), no render | about 14 | held: draft 3 failed PACE overall only (2.72 vs 2.7 words/s); reported to the owner chat |
 | 2026-12-09 | tech | showreel-tech-three-cams | stills, 2 drafts (cap), no render | about 14 | held: draft 2 failed PACE (one pause 1.22 s, limit 1.2) and FLICKER (A B A 5.2 and 5.9, limit 4.0); reported to the owner chat |
 | 2026-12-09 | tech | showreel-tech-three-cams | grade fixes + draft 3 (owner chat GO) | about 5 (reel total about 19) | draft 3 FAIL on FLICKER only, inside the two declared sideways pushes; PACE now passes |
