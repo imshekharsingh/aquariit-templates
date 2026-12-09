@@ -1,0 +1,27 @@
+# Review: showreel-c3-map-heads-up (c3, postOn 2026-12-10 postAt 14:00 IST)
+
+SCRIPT (for owner chat CLEAR check): Why does this map send you the wrong way? The map puts north at the top, but you face south. Turn the map so its top points the way you face. Now its left and right match yours, and you reach the gate.
+(4 full sentences, 43 words: 9 / 11 / 11 / 12; problem, cause, fix, result. Commas, no colons. The caption carries the send line and the phone tip.)
+
+Built 9 Dec 2026 (evening, for Thu 10) by one builder from the client-approved week plan row (Turns Out Thu 10). Scene scripts/channel3/design/map-heads-up.js (built to scripts/channel3/map-heads-up.html), config scripts/channel3/map-heads-up.json, direction card review/c3/showreel-c3-map-heads-up.direction.md, stills review/c3/showreel-c3-map-heads-up.stills.jpg, detail stills review/c3/showreel-c3-map-heads-up.detail.jpg.
+
+1. Topic: PASS: a you-are-here map that sends you the wrong way (everyone has stood at a park or mall map and turned the wrong way); not a repeat (no map-orientation or you-are-here topic in captions.json or design/topic-bank.md); one fault, one fix; our own drawing, no brand; no person, figure or hand: the walker is a location puck (design/safety.md)
+2. Frame 0: PASS (local): SUBJECT FILL 95 % at frame 0; the puck is already turning left at 0 s with the vermilion turn arrow while the map's route points left; bump at 1.12 s, ring by 1.5 s, "?" by 2.0 s; HOOK clear of the subject
+3. Safe zone: PASS (local): SAFE ZONE lists only the next sign's hook at 17.0 s during the loop pan
+4. No overlap: PASS (local): OVERLAP none; BAND clear; TEXT FIT all inside
+5. Motion: PASS (local): STATIC STRETCH none (least change 1.5 at 7 s, median 3.4); EMPTY FRAMES none; PK_PROBLEMS empty (every kit entrance 0.6-0.9 s, holds 0.8 s+)
+6. Subtitles: PASS (local): one line, 3 words at most, 68 px Inter Tight 600 on an ink pill at y 75.8 %; sentence 1 is the hook on screen; SUBTITLES ok
+7. Voice: PREFLIGHT voice 4 timed sentences, 43 words, about 15.7 s, 2.7 overall: fits; PRONUNCIATION no unchecked words; C3 SCRIPT CHECK 0 problems. Preflight's simulated rate flags HOOK PACE (9 words, V3 now allows 9) and SENTENCE PACE 4.6-5.4 words/s; the 9 Dec lesson puts 8-12 word sentences at 3.2-3.8 on the real voice: read on draft 1
+8. Sound: plan in the direction card line 7; nothing in the 0.6 s before sentences 2-4; levels on the draft
+9. Payoff: PASS (stills): the puck turns right as the turned map shows, the lamps light, the gate opens; "Turn the map / your way." stays; slide to the next sign = frame 0
+10. Facts: PENDING FETCH: Levine 1982 (Environment and Behavior 14(2) 221-237) and Levine, Marchon and Hanley 1984 (16(2) 139-157, doi 10.1177/0013916584162001); the pages could not be fetched in this session (network), so the claim stays at what their abstracts and citing papers state: an unaligned you-are-here map makes readers go the wrong way; a map aligned with the way you face fixes it. No number or date on screen. Run the Sources workflow on both before the draft.
+11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-10, postAt 14:00, hidden true, concept, aiLabel false); 6 keywords, 5 hashtags, 2 sources; caption ends on a send line
+12. Review file: PASS: this file and the direction card
+13. After the render: PENDING
+14-17. FLOW: read on draft 1 (declared transitions: build, the print's turn as morph, the loop matchMove)
+18. Element sound (web): n/a (Turns Out)
+19. Journey: PASS: one sign and one park, framings joined by moves: whole scene, in on the board, out for both pucks, in while the print turns, out for the payoff, along the paper to the next sign
+20. Depth and life: back (paper grain, light pool), hero (board on its post with a 2-layer shadow, the park tile with its contact shadow), front (the puck, its cone, rings, the caption pill); something moves every 0.6-1.5 s
+
+BUILDER-SESSION: map-heads-up builder, 9 Dec 2026 evening (to stills and detail stills; drafts and the render on 10 Dec morning in a fresh session from this branch)
+SCRIPT: CLEAR (owner chat 9 Dec 2026). DETAIL STILLS: APPROVED 2026-12-09 WITH 2 FIXES BEFORE THE DRAFT (owner chat): (1) make the location dot and its arrow about 2x bigger (about 7 px at 270 wide now; the whole story rides on it); (2) fetch Levine 1982 and Levine, Marchon and Hanley 1984 through the Sources workflow and confirm the claim before the draft (the network refused the paper hosts tonight). Otherwise clear: the fault in frame 0 (the dot turns left into the hedge), the map board turns 180 degrees with a sweep, the dot reaches the gate, no drawn people or hands.

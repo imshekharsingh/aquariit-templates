@@ -1,0 +1,80 @@
+{
+ "name": "showreel-c3-map-heads-up",
+ "seek": "scripts/channel3/map-heads-up.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 17.4,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.25,
+ "voice": {
+  "text": "Why does this map send you the wrong way? The map puts north at the top, but you face south. Turn the map so its top points the way you face. Now its left and right match yours, and you reach the gate.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   1.05,
+   1.05,
+   1.1
+  ],
+  "at": [
+   0.05,
+   3.8,
+   8.1,
+   12.4
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "first Turns Out reel on the premium kit (scripts/kit/premium.js) with a location puck instead of a hand; one fault at frame 0 (the puck turns the map's way and walks into a hedge); one map board, 0 cuts, look v2 palette",
+  "vs": "median"
+ },
+ "caption": "Why does this map send you the wrong way? 🗺️\n\nTurns out, it's the map, not you. A map on a post is often printed north up, but if you stand facing south, its left is your right. Wayfinding research says to align the map instead: turn it so its top points the way you face, and left and right match again. Your phone can do this too: tap the compass button until the map turns with you.\n\nSend this to the friend who always turns the wrong way at the park map. Which way does your local map face?",
+ "keywords": [
+  "you are here map",
+  "map orientation",
+  "heads up map",
+  "wayfinding",
+  "map alignment",
+  "ux design examples"
+ ],
+ "hashtags": [
+  "#wayfinding",
+  "#uxdesign",
+  "#mapdesign",
+  "#designthinking",
+  "#youarehere"
+ ],
+ "sources": [
+  {
+   "title": "Marvin Levine, You-Are-Here Maps: Psychological Considerations, Environment and Behavior 14(2), 221-237 (1982)",
+   "url": "https://doi.org/10.1177/0013916584142006"
+  },
+  {
+   "title": "Levine, Marchon and Hanley, The Placement and Misplacement of You-Are-Here Maps, Environment and Behavior 16(2), 139-157 (1984)",
+   "url": "https://doi.org/10.1177/0013916584162001"
+  }
+ ],
+ "qa": {
+  "edges_ok": [],
+  "subject": [
+   24,
+   282,
+   516,
+   640
+  ],
+  "textclear_ok": [
+   [
+    0,
+    17.4,
+    "the hook and the end line ride with the paper (they move with the camera); map labels sit on the print; the chip grows out of the puck; captions on their own pill"
+   ]
+  ]
+ },
+ "before": {
+  "mistake": "a you-are-here map mounted north up where the reader faces south, so the map's left is the reader's right (contra-aligned)",
+  "source": "https://doi.org/10.1177/0013916584162001"
+ }
+}

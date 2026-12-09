@@ -2940,6 +2940,15 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Builders for 10 and 11 Dec: skip gate in the direction card, one fault per reel, a send line at the end. Unsettled (under 24 h) and left out: web otp, tech three-cams, Turns Out stove-knobs; re-read at 24 h.
 - open-items #2 closed. Staged only, not committed.
 
+
+## 9 Dec 2026, evening - Turns Out builder: showreel-c3-map-heads-up (posts Thu 10 Dec 14:00), to stills only
+- Row: "Why is this 'You are here' map so confusing?" (week plan, Turns Out Thu 10). Not a repeat.
+- Script (for the owner chat's CLEAR check): "Why does this map send you the wrong way? The map puts north at the top, but you face south. Turn the map so its top points the way you face. Now its left and right match yours, and you reach the gate." 43 words, 9 / 11 / 11 / 12; voice.at 0.05 / 3.8 / 8.1 / 12.4; DUR 17.4.
+- Source: Levine 1982 and Levine, Marchon and Hanley 1984 (Environment and Behavior). The pages could not be fetched here (the network refused the hosts): run the Sources workflow before the draft. The claim is kept to "an unaligned map sends you the wrong way; align it with the way you face".
+- Scene scripts/channel3/design/map-heads-up.js on the premium kit (sweeps, chip growFrom, PK.publish; PK_PROBLEMS empty): a graphite map board on a steel post above a park tile; the walker is a location puck (no person or hand). Frame 0: the puck turns left as the map's route says and bumps a hedge; rings on both pucks on "face south"; the print turns 180 deg on "Turn"; the puck turns right, lamps light, the gate opens.
+- Sheets: review/c3/showreel-c3-map-heads-up.stills.jpg (12 beats, 270 px) and .detail.jpg (1:1 crops at 1080). Local: SAFE ZONE only the loop's next sign, OVERLAP none, BAND clear, STATIC STRETCH none, SUBJECT FILL 95 %; preflight fits; c3-script 0 problems.
+- Lesson: a ring round a puck must clear the arrow tip (2x the puck radius) or it hides the heading; a white sweep is invisible on a light print at alpha .26 (use about .6).
+- Left for the 10 Dec morning session: CLEAR, VISUAL GRADE and DETAIL STILLS approval, the Sources fetch, then draft 1. Staged only, not committed.
 ## 2026-12-09 evening · tech builder · showreel-tech-ear-note to stills (Thu 10 Dec, lane 4 news)
 - Pick: Nothing Ear (note), launched 8 Dec 2026 (us.nothing.tech/products/ear-note): the case has a RECORD button, two mics (Super Mic) record in-person talk from up to 16 ft, the app turns it into text. Other candidates: Motorola Signature 27 India (9 Dec, a phone), Insta360 Ace Pro 3 (1 Dec, outside the window).
 - Built: scripts/explainer/tech-ear-note.html/.json (three-cams kit + premium kit), captions.json entry hidden, direction card, review file with the SCRIPT line, review/tech/showreel-tech-ear-note.stills.jpg and .detail.jpg. Local stills checks clean, preflight voice fits (HOOK PACE flags the 8-word hook the brief asks for), npm run check passes.
