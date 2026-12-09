@@ -26,6 +26,9 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | T3 | Turns Out showreel-c3-map-heads-up | ON MAIN: stills approved with 2 fixes before the draft: the dot and arrow about 2x bigger; fetch Levine 1982 and 1984 through the Sources workflow to confirm the claim | same, for Turns Out |
 If a T line says "stills pending", read the branch's review file for where it stopped.
 
+COMPOSITION (independent review, 9 Dec night, in each reel's review file): web 6/10, tech 6/10, Turns Out 6.5/10; none reads as one premium frame yet. Each T builder APPLIES the "COMPOSITION REVIEW" fixes, re-shoots the stills and the owner chat re-scores before any draft: 7+ composition, or no draft.
+Pending client decisions (asked 10 Dec 00:55): (a) add a "style frame first" step to the builder process (no cost); (b) per-channel composition presets in the premium kit (about $5); (c) client uploads 3-5 premium reference reels per channel to the app Inbox for frame-by-frame study (reverse-any-video / style-sampling skills). Review date: Thu 10 Dec.
+
 ## Scheduled changes (who does it, when)
 | # | item | who | when |
 |---|---|---|---|
