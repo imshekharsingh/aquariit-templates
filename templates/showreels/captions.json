@@ -4966,6 +4966,7 @@
   ],
   "hidden": false
  },
+<<<<<<< HEAD
  "showreel-c3-map-heads-up": {
   "channel": "c3",
   "engine": "design",
@@ -5011,5 +5012,111 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+=======
+ "showreel-tech-ear-note": {
+  "channel": "tech",
+  "postOn": "2026-12-10",
+  "postAt": "14:00",
+  "format": "xray",
+  "device": "audio",
+  "aiLabel": false,
+  "concept": "Lane 4, this week's news, explained: Nothing's Ear (note), earbuds whose case records. Frame 0: the meeting's words fly off three speakers and dissolve past a closed case that builds itself part by part under 'Notes?'; the lid swings open and the buds rise out on 'case'; 'press and hold' points at RECORD; a tap ring presses it, the light turns red, both mics wake, voice lines reach them, 'up to 16 ft'; a transcript panel slides out of the case and the live waveform morphs into lines of text; the same words now land in it, the tick draws on 'written'; back to frame 0. About 18.35 s, 0 cuts. Source: Nothing, Ear (note) product page, read 9 Dec 2026.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "the mini-ports outcome on the news lane: one real-looking product that physically changes (lid opens, buds rise, record light, a panel slides out of it), the words before and after it",
+   "vs": "showreel-tech-mini-ports"
+  },
+  "caption": "What if your earbuds case could take notes? 🎧\n\nNothing has just launched the Ear (note). Its charging case has a RECORD button: press and hold it, and the case's Super Mic (two microphones) records an in-person conversation from up to 16 ft away. A light on the case shows while it records. Then the Essential app turns the recording into text.\n\nSo you can just listen in the meeting, and still leave with every word written down.\n\nSource: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026. The case and buds are drawn by us as an example.\n\nWho on your team never takes notes? 👇 Send this to them.",
+  "keywords": [
+   "nothing ear note",
+   "ai earbuds",
+   "earbuds that record",
+   "meeting notes",
+   "voice recorder",
+   "tech news",
+   "nothing earbuds"
+  ],
+  "hashtags": [
+   "#nothing",
+   "#earnote",
+   "#earbuds",
+   "#technews",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 18.35,
+   "wordsPerS": 2.5,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "earbuds case",
+   "firstSecondTension": "yes",
+   "payoff": "fix",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 1.2,
+   "lines": [
+    "Earbuds that",
+    "take notes?"
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "showreel-tech-mini-ports (client's target outcome, 8 Dec story lanes)"
+  ],
+  "hidden": true
+ },
+ "showreel-65-lazy": {
+  "channel": "web",
+  "postOn": "2026-12-10",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "about": "Why does the page load 40 photos you never see? Add loading=\"lazy\" to the images further down: each photo waits until you scroll near it.",
+  "caption": "Why does the page load 40 photos you never see? 📸 A long shop page downloads every image at once, even the ones far below the screen, before you scroll at all.\n\nThe fix is one attribute on the images further down the page:\n\n<img src=\"lamp.jpg\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"Lamp\">\n\nThe browser then waits until each photo is a set distance from the screen before it downloads it. Keep it OFF the photos on the first screen (web.dev: never lazy-load the image people see first), and give every image a width and height so nothing jumps.\n\nSupport (web.dev): every major browser.\n\n💾 Save this for your next product page, and send it to whoever builds your shop.\n\nFollow for one web fix a day.",
+  "concept": "week plan Thu 10 web (client-approved action plan), light day: a phone with a long shop page beside a data panel; frame 0 the photos pour in, the meter races to 12.0 MB, the phone warms red, 34 never seen; the code card <img loading=\"lazy\"> grows out of the phone and becomes a lazy chip; the rows below drain to grey placeholders; two calm scroll steps, each row fills only as it comes near; 3.0 MB, not 12; loop",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why load",
+    "all 40?"
+   ],
+   "t": 1.4
+  },
+  "experiment": {
+   "id": "web-reach-rules",
+   "change": "first web reel under the 9 Dec reach rules (frame-0 fault, a change every 1.5-2 s, a send line) and the premium kit",
+   "vs": "showreel-64-otp"
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#webperformance",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "loading lazy",
+   "lazy loading images",
+   "img loading attribute",
+   "html image performance",
+   "page speed images",
+   "web dev tips",
+   "html tips"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "one phone shop page and its download meter: every photo loads at once, then only as you scroll near",
+   "hookType": "question",
+   "lengthS": 19.4,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "hidden": true
+>>>>>>> origin/main
  }
 }

@@ -1,0 +1,72 @@
+{
+ "name": "showreel-tech-ear-note",
+ "seek": "scripts/explainer/tech-ear-note.html",
+ "style": "Tech look v2 (rules-tech L2, T6 warm record-red key, 150 degrees from three-cams' blue) on the mini-ports outcome, lane 4 'this week's news, explained': one real-looking earbuds case (brushed metal body, smoked-glass lid on a hinge) that builds itself part by part from 0 s while the meeting's words fly off three speakers and dissolve (the fault in frame 0); the lid swings open and the buds rise out; RECORD is pointed out and pressed (tap ring, no hand), its light turns red, both mics wake, voice lines reach them from up to 16 ft; a transcript panel slides out of the case, its live waveform morphs into lines of text and the same words now land in it; the tick draws; back to frame 0. Premium kit (scripts/kit/premium.js) for every entrance, sweep, pointer, tap ring and pulse. One accent: record red #ff5a4e.",
+ "dur": 18.35,
+ "max_len": 22,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.2,
+ "palette": "black",
+ "voice": {
+  "text": "What if your earbuds case could take notes? The new Nothing Ear note case has a record button. Press it, and two mics hear voices sixteen feet away. Then the app turns the recording into text. You just listen, and every word gets written down.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.8,
+  "at": [
+   0.25,
+   3.55,
+   7.17,
+   11.07,
+   14.28
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    84,
+    410,
+    480,
+    740
+   ],
+   "subject": [
+    84,
+    410,
+    480,
+    740
+   ],
+   "from": 0.0,
+   "to": 3.0
+  },
+  "subs": [
+   0.241,
+   0.288
+  ]
+ },
+ "caption": "What if your earbuds case could take notes? 🎧\n\nNothing has just launched the Ear (note). Its charging case has a RECORD button: press and hold it, and the case's Super Mic (two microphones) records an in-person conversation from up to 16 ft away. A light on the case shows while it records. Then the Essential app turns the recording into text.\n\nSo you can just listen in the meeting, and still leave with every word written down.\n\nSource: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026. The case and buds are drawn by us as an example.\n\nWho on your team never takes notes? 👇 Send this to them.",
+ "keywords": [
+  "nothing ear note",
+  "ai earbuds",
+  "earbuds that record",
+  "meeting notes",
+  "voice recorder",
+  "tech news",
+  "nothing earbuds"
+ ],
+ "hashtags": [
+  "#nothing",
+  "#earnote",
+  "#earbuds",
+  "#technews",
+  "#gadgets"
+ ],
+ "sources": [
+  {
+   "url": "https://us.nothing.tech/products/ear-note",
+   "note": "Nothing, Ear (note) product page, read 9 Dec 2026: case record button 'Press and hold, Start / stop recording'; 'Press RECORD to use Super Mic when you're in-person'; 'Super Mic W/ Dual Microphones Records Up to 16 ft'; recording up to 28 hours (Standard); transcription with Essential. Recording light on the case: nothing.tech/essential-privacy ('a visual recording light that cannot be disabled'). The case, the buds and the transcript lines are drawn by us (no logo; the brand as text)."
+  }
+ ]
+}
