@@ -2785,3 +2785,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - showreel-64-otp is exempt from the CALM plan check (calm-check LEGACY list): the client's approved action plan has 4 beats.
 - Waived in review/web/showreel-64-otp.md: N4 (headline, as 63-tel) and FLICKER (the 3 declared fast moves only).
 - The reviewer judges pace by eye on the draft.
+
+## 2026-12-09 · claude/c3-stove-knobs* · Builder: Turns Out showreel-c3-stove-knobs held after the draft cap
+- Done: topic not a repeat; NN/g natural-mappings fact fetched through the Sources workflow (run 48223391154; sessions cannot reach nngroup.com). Scene scripts/channel3/design/stove-knobs.js on the push-door method with the look v2 palette (paper counter, top-down stove, hand, flames, spaghetti lines, knob square on a cobalt plate, steam, loop to the next stove). Direction card with all ledger rows; stills sheet; owner chat VISUAL GRADE PASS with fixes 1-3 (applied, #2606). captions.json entry hidden.
+- Draft 1 (run 48224564893, dispatched before the grade by mistake: it should have waited) FAIL PACE, EDGES, FILL, ELEMENTS. Draft 2 (run 48225519175) FAIL on PACE only: every sentence of 6 words or fewer reads 4.1-5.4 words/s in Kokoro even with commas; 8-word lines read 3.3-3.8. Pauses measure about config + 0.3 s.
+- Lesson for Turns Out scripts: write every sentence at 7+ words (the 4.5 limit), except the first (V3 caps it at 6, so it needs a comma and long words, or a waiver). The draft PACE rule and c3-script V3 conflict for the hook line: add to runbook-studio "Known gate conflicts".
+- Left: the owner chat decides (PACE waiver for the short lines, or a 3rd draft with 7+ word sentences, or skip). No render dispatched. Spend about $12 (spend-ledger).
