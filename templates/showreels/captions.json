@@ -4845,7 +4845,17 @@
    "html forms"
   ],
   "palette": "black",
-  "style": "Client-approved action plan (week plan Wed 9 web), dark day (rules-web 8): ONE phone sign-in screen (81 % of the width) on a near-black lit ground, ONE lime accent (hue about 95), red only on the fault; beats: BROKEN (six empty boxes, a text with 482913 slides down and away), BY HAND (taps on the keypad, a wrong digit shakes the boxes red), FIX (rewind, the code card <input autocomplete=\"one-time-code\"> clicks onto the boxes), PAYOFF (the same text, the code waits above the keyboard, one tap ripples it into all six boxes, Verify goes green and presses: Signed in), then the loop to frame 0.",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "one phone sign-in screen whose six code boxes fill by hand, fail, then fill in one tap",
+   "hookType": "question",
+   "lengthS": 19.2,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.2
+  },
   "hidden": false
  },
  "showreel-c3-stove-knobs": {
