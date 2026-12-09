@@ -34,6 +34,15 @@ What matters most to the client:
   - A light ray sweeps end to end across an object at its moment, when it comes alive. Use one sweep per object, tied to the word that names it; no constant shimmer.
   - Every item is detailed, hero or not: labels, small parts, background props. The detail stills sheet covers them all.
   - Carry the reviewer's notes from the last reel forward (9 Dec tech: the fold beam was thin and its labels about 24 px; make beams bold and labels 40 px+ at 1080).
+- PREMIUM AS A WHOLE FRAME (client, 9 Dec night: "each element must look premium in combination, not just individually"):
+  - Every frame reads as ONE designed poster.
+  - One hero per beat. Supporting objects are clearly secondary in scale, contrast and saturation.
+  - One light direction for every object, with the same shadow softness, highlight style and corner radii; no flat object next to a glossy one.
+  - Palette discipline: one accent plus one alert colour at most, everything else neutral. No rainbow stripes or confetti of colours.
+  - Shared alignment: objects sit on a grid, with common edges and centre lines and consistent margins. Negative space is deliberate. No floating chips scattered around the hero.
+  - Typography is a system: at most 2 families, a clear size scale and consistent weights.
+  - Objects sit in believable proportion to each other.
+  - The stills check scores COMPOSITION out of 10 per frame, as well as the objects. Under 7 means fix before the draft.
 - LEGIBLE MOTION AND CLEAN EDGES (client, 9 Dec evening, after all three reworked reels: "movements of object details are so quick that it's not noticeable", "details do not come with premium finish and clean edge", "few things look unnecessarily placed"):
   - Every detail the viewer should notice moves over 0.6-0.9 s with a soft ease, then HOLDS still and readable for at least 0.8 s before the next change. Only camera pushes, cuts and loop moves may be fast. One change at a time.
   - Every object earns its place. It appears because a spoken word names it, and it leaves when its job is done. At most 3 objects are in focus at once. Cut decoration that no line refers to.
