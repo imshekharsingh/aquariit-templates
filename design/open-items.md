@@ -10,13 +10,12 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 ## Waiting on the client (decide)
 | # | item | since | review date | owner chat's recommendation |
 |---|---|---|---|---|
-| 1 | Restart the daily chain paused on 6 Dec: refs + market (16:23), refs check (16:53), evening build for tomorrow (17:37), hourly stall check. Paused for the Mon-Tue handoff; nobody asked to resume. | 6 Dec | 10 Dec | Restart, as fresh-session tasks (the old ones are bound to the old owner chat). The Thu 10 owner chat does it. |
-| 3 | Week check / weekly reach audit: the 8 Dec one never ran (paused). Make it weekly at the limit reset (Wed). | 8 Dec | 10 Dec | Yes, weekly, about $3. |
+| 1 | CLIENT YES 9 Dec 23:00, Thu 10 owner chat DOES IT FIRST: restart the daily chain paused on 6 Dec: refs + market (16:23), refs check (16:53), evening build for tomorrow (17:37), hourly stall check. Paused for the Mon-Tue handoff; nobody asked to resume. | 6 Dec | 10 Dec | Restart, as fresh-session tasks (the old ones are bound to the old owner chat). The Thu 10 owner chat does it. |
+| 3 | CLIENT YES 9 Dec 23:00, Thu 10 owner chat creates it: weekly reach audit (Wed after the limit reset, sonnet, about $3; it updates design/what-works.md and feeds the week plan). Week check / weekly reach audit: the 8 Dec one never ran (paused). Make it weekly at the limit reset (Wed). | 8 Dec | 10 Dec | Yes, weekly, about $3. |
 
 ## Running now
 | # | item | started | due | cap |
 |---|---|---|---|---|
-| 4 | Premium kit (scripts/kit/premium.js): clean-edged materials, entrances, sweeps, indicators instead of hands, crisp render defaults. | 9 Dec 22:00 | 10 Dec 04:00 | $20 |
 | 5 | Daily start "Owner: daily start" 04:11 IST, builds the day's reels from the week plan. | 9 Dec | daily | $12-18 per reel |
 
 ## Scheduled changes (who does it, when)
@@ -35,7 +34,8 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | 12 | 4th channel idea (ref 28), on hold. | 8 Dec | Wed 16 Dec | Ask the client: still on hold? |
 
 ## Closed
-- 9 Dec: reach audit + fresh market study done (design/reach-audit-2026-12-09.md, design/market-study-2026-12-09.md). Result: web reach halved since mid-Nov; hits show the fault in frame 0 with skip at or under about 46%; tech and Turns Out are test-batch (about 120) or 1,000+; add a send line, keep reels 13-19 s.
+- 9 Dec 23:30: reach audit (design/reach-audit-2026-12-09.md) and market study (design/market-study-2026-12-09.md), about $2. Findings: web reach about halved (median 800 vs 1,500-2,200 mid-Nov; the hits show one fault happening in frame 0, the flops are "N fixes" lists); tech and Turns Out split at skip-in-3s 46 % (under = 1,000+ reach, over = about 120); sends per reach matter most; the market favours a visual change every 1.5-3 s. Next builds use them.
+- 9 Dec: premium kit built and merged (scripts/kit/premium.js, design/premium-kit.md, demo review/kit/premium-kit.stills.jpg), about $10; new reels start from it with shutter 0.1 and grain 1. Limit: tech's three.js scenes use it only for labels and timing.
 - 9 Dec: three reels reworked to the new baseline and posted (web otp v3, tech three-cams v2, Turns Out stove-knobs v3).
 - 9 Dec: app Today screen simplified (#2648).
 - 9 Dec: 7 Dec play-button reel dropped (client).
