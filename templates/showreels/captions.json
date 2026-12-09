@@ -4966,53 +4966,6 @@
   ],
   "hidden": false
  },
-<<<<<<< HEAD
- "showreel-c3-map-heads-up": {
-  "channel": "c3",
-  "engine": "design",
-  "concept": "Turns Out · Why does this map send you the wrong way? (a park map on a metal post above a park tile, the map printed north up while you face south; frame 0: the location puck at the junction turns LEFT, the way the map's route points, and walks into a hedge, bumps, a vermilion ring and a \"?\"; back to the junction; on \"north at the top\" the camera pushes in and the map's compass swells; on \"you face south\" vermilion rings on both pucks (the map's arrow points down, yours up) and a \"Facing south\" chip grows from the puck; on \"Turn the map\" the print turns 180 degrees in its frame with one light sweep across the glass; cobalt rings as both arrows agree, the route turns cobalt; on \"Now\" the puck turns RIGHT, the path lamps light to the gate, the puck walks there and the gate swings open; end line: Turn the map your way.)",
-  "note": "10 Dec 2026, built the evening before (9 Dec) from the client-approved week plan row (Turns Out Thu 10). You-are-here map alignment (Levine 1982; Levine, Marchon and Hanley 1984, Environment and Behavior). Our own drawing, no brand, no person or hand: the walker is a location puck.",
-  "postOn": "2026-12-10",
-  "hidden": true,
-  "postAt": "14:00",
-  "aiLabel": false,
-  "caption": "Why does this map send you the wrong way? 🗺️\n\nTurns out, it's the map, not you. A map on a post is often printed north up, but if you stand facing south, its left is your right. Wayfinding research says to align the map instead: turn it so its top points the way you face, and left and right match again. Your phone can do this too: tap the compass button until the map turns with you.\n\nSend this to the friend who always turns the wrong way at the park map. Which way does your local map face?",
-  "keywords": [
-   "you are here map",
-   "map orientation",
-   "heads up map",
-   "wayfinding",
-   "map alignment",
-   "ux design examples"
-  ],
-  "hashtags": [
-   "#wayfinding",
-   "#uxdesign",
-   "#mapdesign",
-   "#designthinking",
-   "#youarehere"
-  ],
-  "sources": [
-   {
-    "title": "Marvin Levine, You-Are-Here Maps: Psychological Considerations, Environment and Behavior 14(2), 221-237 (1982)",
-    "url": "https://doi.org/10.1177/0013916584142006"
-   },
-   {
-    "title": "Levine, Marchon and Hanley, The Placement and Misplacement of You-Are-Here Maps, Environment and Behavior 16(2), 139-157 (1984)",
-    "url": "https://doi.org/10.1177/0013916584162001"
-   }
-  ],
-  "style": {
-   "lengthS": 17.4,
-   "wordsPerS": 2.5,
-   "shotChanges": 0,
-   "hookType": "question",
-   "look": "light",
-   "hero": "a park map board on a post that turns from north-up to heads-up over a park where a location puck walks",
-   "firstSecondTension": "yes",
-   "payoff": "tip"
-  }
-=======
  "showreel-tech-ear-note": {
   "channel": "tech",
   "postOn": "2026-12-10",
@@ -5117,6 +5070,51 @@
    "wordsPerS": 2.4
   },
   "hidden": true
->>>>>>> origin/main
+ },
+ "showreel-c3-map-heads-up": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Turns Out · Why does this map send you the wrong way? (a park map on a metal post above a park tile, the map printed north up while you face south; frame 0: the location puck at the junction turns LEFT, the way the map's route points, and walks into a hedge, bumps, a vermilion ring and a \"?\"; back to the junction; on \"north at the top\" the camera pushes in and the map's compass swells; on \"you face south\" vermilion rings on both pucks (the map's arrow points down, yours up) and a \"Facing south\" chip grows from the puck; on \"Turn the map\" the print turns 180 degrees in its frame with one light sweep across the glass; cobalt rings as both arrows agree, the route turns cobalt; on \"Now\" the puck turns RIGHT, the path lamps light to the gate, the puck walks there and the gate swings open; end line: Turn the map your way.)",
+  "note": "10 Dec 2026, built the evening before (9 Dec) from the client-approved week plan row (Turns Out Thu 10). You-are-here map alignment (Levine 1982; Levine, Marchon and Hanley 1984, Environment and Behavior). Our own drawing, no brand, no person or hand: the walker is a location puck.",
+  "postOn": "2026-12-10",
+  "hidden": true,
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Why does this map send you the wrong way? 🗺️\n\nTurns out, it's the map, not you. A map on a post is often printed north up, but if you stand facing south, its left is your right. Wayfinding research says to align the map instead: turn it so its top points the way you face, and left and right match again. Your phone can do this too: tap the compass button until the map turns with you.\n\nSend this to the friend who always turns the wrong way at the park map. Which way does your local map face?",
+  "keywords": [
+   "you are here map",
+   "map orientation",
+   "heads up map",
+   "wayfinding",
+   "map alignment",
+   "ux design examples"
+  ],
+  "hashtags": [
+   "#wayfinding",
+   "#uxdesign",
+   "#mapdesign",
+   "#designthinking",
+   "#youarehere"
+  ],
+  "sources": [
+   {
+    "title": "Marvin Levine, You-Are-Here Maps: Psychological Considerations, Environment and Behavior 14(2), 221-237 (1982)",
+    "url": "https://doi.org/10.1177/0013916584142006"
+   },
+   {
+    "title": "Levine, Marchon and Hanley, The Placement and Misplacement of You-Are-Here Maps, Environment and Behavior 16(2), 139-157 (1984)",
+    "url": "https://doi.org/10.1177/0013916584162001"
+   }
+  ],
+  "style": {
+   "lengthS": 17.4,
+   "wordsPerS": 2.5,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a park map board on a post that turns from north-up to heads-up over a park where a location puck walks",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  }
  }
 }
