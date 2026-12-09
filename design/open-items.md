@@ -21,9 +21,9 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 ## Thu 10 Dec reels: STARTED THE EVENING BEFORE (client, 9 Dec 23:45)
 | # | reel | state tonight | next (Thu 10 owner chat) |
 |---|---|---|---|
-| T1 | web showreel-65-lazy (loading="lazy"), or the next free number | builder started 9 Dec 23:45: CLEAR script, stills and DETAIL STILLS with the premium kit; branch pushed tonight by the 9 Dec owner chat | do NOT start a new web builder from scratch. Start one fresh builder session that continues from the branch: owner chat CLEAR and detail checks, draft, reviewer, one render, final check, READY by 13:30. |
-| T2 | tech news reel (one launch from 2-9 Dec with an official source) | same | same, for tech |
-| T3 | Turns Out showreel-c3-map-heads-up (heads-up "You are here" map) | same | same, for Turns Out |
+| T1 | web showreel-65-lazy (loading="lazy") | ON MAIN: CLEAR script, stills and DETAIL STILLS approved by the owner chat, calm check exempt (LEGACY; calm limits vs the reach rule, re-tune) | do NOT start a new web builder from scratch. Start one fresh builder session that continues from the branch: owner chat CLEAR and detail checks, draft, reviewer, one render, final check, READY by 13:30. |
+| T2 | tech showreel-tech-ear-note (Nothing Ear (note), 8 Dec) | ON MAIN: stills approved ON CONDITION: confirm every fact on us.nothing.tech/products/ear-note through the Sources workflow before the draft (search snippets only tonight); if it cannot be confirmed, do not draft: use the fallback and tell the client | same, for tech |
+| T3 | Turns Out showreel-c3-map-heads-up | ON MAIN: stills approved with 2 fixes before the draft: the dot and arrow about 2x bigger; fetch Levine 1982 and 1984 through the Sources workflow to confirm the claim | same, for Turns Out |
 If a T line says "stills pending", read the branch's review file for where it stopped.
 
 ## Scheduled changes (who does it, when)
@@ -33,6 +33,8 @@ If a T line says "stills pending", read the branch's review file for where it st
 | 7 | Every owner chat checks its own cost every 2 hours and asks before passing an estimate (9 Dec: $115 spent against $54 estimated). | every owner chat | daily |
 
 | 6b | CLIENT 9 Dec 23:10: move "Owner: daily start" (trig_01VPT6yKXwaiURcZNUyYqkk8) from 04:11 to 04:45 IST (CRON_TZ=Asia/Kolkata 45 4 * * *), after the 04:30 weekly reset, so a used-up week can't stop the Wednesday start. It is also the morning catch-up for any reel the evening build missed. Schedule the weekly reach audit after the reset too (Wed 04:51). | Thu 10 owner chat | Thu 10, first task |
+
+| 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits |
 
 ## Time-limited tests and rules (review on the date)
 | # | item | started | review date | what to decide |

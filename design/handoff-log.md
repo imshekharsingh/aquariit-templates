@@ -2962,3 +2962,14 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - npm run check FAILS on the calm check only (5 beats, holds under 1.5 s): the calm rule conflicts with the 9 Dec reach rule (a change every 1.5-2 s) and the 5-beat plan; 64-otp was exempted by the owner chat (calm-check LEGACY). Owner chat to decide; the builder did not add the exemption.
 - Plan deviation: the meter ends at a quarter (3.0 of 12 MB), not a third, so each scroll step keeps a 0.8 s hold.
 - Lesson: a lazy row that fills during the scroll reads as already loaded; start the fill after the row is in view (step + 0.45 s) and keep the fill at 0.75 s.
+
+## 10 Dec 2026, 00:45 - owner chat (9 Dec), close: the Thu 10 reels started the evening before
+- Thu 10 reels are on main at the stills stage, each with a CLEAR script, a stills sheet and a DETAIL STILLS sheet built with the premium kit and the 9 Dec rules. See design/open-items.md T1-T3 for each reel's next step and condition.
+  - web showreel-65-lazy;
+  - tech showreel-tech-ear-note (facts must be confirmed on the official page first);
+  - Turns Out showreel-c3-map-heads-up (dot 2x; confirm the source).
+- The Thu 10 owner chat starts ONE fresh builder per reel that CONTINUES from main (not from scratch): draft, reviewer, one render, final check, READY by 13:30.
+- Also first: open-items 1, 3, 6 and 6b (restart the paused chain, the weekly reach audit, the evening build at 19:41, the morning start at 04:45).
+- Fixed: the calm check now skips exempt reels even when they carry a calm block.
+- This chat ends here (session-chain limit, long context). The 04:11 owner chat takes over.
+
