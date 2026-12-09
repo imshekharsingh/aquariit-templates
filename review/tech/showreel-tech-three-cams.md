@@ -1,5 +1,7 @@
 # Review: showreel-tech-three-cams (tech, postOn 2026-12-09 postAt 14:00 IST, hidden until CRITIC: READY)
 
+WAIVED: FLICKER (owner chat 9 Dec 2026: only the three moves declared by the builder, the fold push-in at about 9.9-10.2 s, the sideways push at about 12.7-13.1 s and the loop push at about 16.4-16.7 s; any FLICKER reading outside those windows still counts, and the owner chat checks the three moves on the frames)
+
 Topic: why phones have three cameras (lane 1, what's inside). Each phone lens is fixed, so the phone swaps lenses (0.5x / 1x / 5x); the 120 mm 5x lens is too long for the body, so a tetraprism folds the light. Not made before (captions.json and topic-bank: no three-camera, telephoto or tetraprism reel). Built to the client's target outcome (mini-ports): a real-looking phone back changes on screen (lenses light, the glass hinges open, light folds inside), then three lenses are compared.
 Facts (primary source, read 9 Dec 2026): Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031): 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, f/2.8, 20° field of view, tetraprism design. The US specs URL in the plan (apple.com/iphone-16-pro/specs) now shows the iPhone lineup page. No main-camera field of view on screen (Apple lists none; its wedge is drawn to scale from 24 mm, unlabelled). The voice says "folds the light" with no fold count.
 
