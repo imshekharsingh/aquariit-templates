@@ -2860,6 +2860,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - (3) The render gate needs a draft PASS on web only, so tech and c3 re-runs past the cap are wasted. Tell builders.
   - (4) Builders copied push-door's caption style record into stove-knobs. Check the style record at stills.
   - (5) A builder dropped a WAIVED line while resolving a merge conflict.
-  - (6) The owner chat sits at lineage depth 8 and cannot create sessions. The daily-start task (a fresh session per firing) avoids this.
+  - (6) Kit bug: KM.publish overwrites window.TRANSITIONS, so a scene that declares moves before publish loses them silently (push-door's were empty; stove-knobs declares after publish). Fix it in the kit.
+  - (7) The owner chat sits at lineage depth 8 and cannot create sessions. The daily-start task (a fresh session per firing) avoids this.
 - Archived: all three builders.
 
