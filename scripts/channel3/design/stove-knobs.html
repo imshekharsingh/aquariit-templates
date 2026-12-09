@@ -1059,7 +1059,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var M = ''; for (var i = 0; i < 4; i++) M += '<g class="mk">' + marks(i) + '</g>';
     d.innerHTML = jar +
       '<svg class="s" viewBox="0 0 540 960">' + defs(id) + '<g class="stove">' + body(id) +
-        '<g class="glow"></g><g class="grates">' + G + '</g><g class="marks">' + M + '</g>' +
+        '<g class="glow"></g><clipPath id="cgl' + id + '"><rect x="64" y="314" width="412" height="258" rx="19"/></clipPath><g class="grates" clip-path="url(#cgl' + id + ')">' + G + '</g><g class="marks">' + M + '</g>' +
         '<g class="lines"></g><g class="flames"></g>' +
         '<g class="pang"></g><g class="guide"></g><g class="mark"></g><g class="knobs"></g><g class="sweep"></g><g class="hand"></g><g class="steam"></g>' +
       '</g></svg>' +
@@ -1222,21 +1222,22 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     D.stove.setAttribute('transform', 'translate(0 ' + f1(34 * (1 - bk)) + ')');
     D.sh1.setAttribute('opacity', (.5 + .5 * bk).toFixed(3)); D.sh2.setAttribute('opacity', (.4 + .6 * bk).toFixed(3));
     var gOrder = ['BL', 'BR', 'FL', 'FR'];
-    for (var gi = 0; gi < D.grates.length; gi++) { var gk = D.grates[gi].getAttribute('data-k'), j = gOrder.indexOf(gk), gp = P(tb, .02 + j * .06, .3 + j * .06), b = BUR[gk], sc = 1 + .14 * (1 - E.out3(gp));
-      D.grates[gi].setAttribute('opacity', cl(gp * 1.6).toFixed(3)); D.grates[gi].setAttribute('transform', 'translate(' + b[0] + ' ' + b[1] + ') scale(' + sc.toFixed(4) + ') translate(' + (-b[0]) + ' ' + (-b[1]) + ')'); }
+    for (var gi = 0; gi < D.grates.length; gi++) { var gk = D.grates[gi].getAttribute('data-k'), j = gOrder.indexOf(gk), gp = P(tb, -.04 + j * .06, .32 + j * .06), b = BUR[gk], sc = 1 + .06 * (1 - E.inOut3(gp));   // the grates settle onto the glass only (clipped to the cooktop, under the knobs and the hand)
+      D.grates[gi].setAttribute('opacity', E.inOut3(cl(gp * 1.4)).toFixed(3)); D.grates[gi].setAttribute('transform', 'translate(' + b[0] + ' ' + b[1] + ') scale(' + sc.toFixed(4) + ') translate(' + (-b[0]) + ' ' + (-b[1]) + ')'); }
     var lk0 = live ? E.inOut3(P(t, A.lift, A.lift + .4)) : 0;
     for (var mi = 0; mi < D.marks.length; mi++) D.marks[mi].setAttribute('opacity', (cl(P(tb, .14 + mi * .05, .4 + mi * .05)) * (1 - lk0)).toFixed(3));
     // knobs: pop in along the row, lift and twist in turn on "knobs", lift on "Put" and slide into the square on "square"
     var kh = '', KP = [];
     for (var i = 0; i < 4; i++) { var kin = P(tb, .14 + i * .05, .42 + i * .05), k = live ? E.inOut3(P(t, A.slide + i * .05, A.slide + i * .05 + .5)) : 0, r0 = ROW[i], r1 = SQ[MAPK[i]];
       var arc = Math.sin(Math.PI * k) * (i % 2 ? -18 : 18), kp = [mix(r0[0], r1[0], k), mix(r0[1], r1[1], k) + arc + 22 * (1 - E.out3(kin))]; KP.push(kp);
-      var on = i === 1 ? E.inOut3(P(tb, A.turn1, A.turn1 + .45)) * (1 - (live ? E.inOut3(P(t, A.lift, A.lift + .55)) : 0)) : i === 0 && live ? E.inOut3(P(t, A.turn2, A.turn2 + .5)) : 0;
+      var on = i === 1 ? (E.inOut3(P(tb, A.turn1, A.turn1 + .45)) + (live ? .22 * E.inOut3(P(t, 1.0, 2.6)) : 0)) * (1 - (live ? E.inOut3(P(t, A.lift, A.lift + .55)) : 0)) : i === 0 && live ? E.inOut3(P(t, A.turn2, A.turn2 + .5)) : 0;
       var la = live ? P(t, A.knobs - .05 + i * .18, A.knobs + .6 + i * .18) : 0, pk = Math.sin(Math.PI * la);   // each knob lifts and twists in turn along the row
       var lift = Math.max(pk, live ? Math.sin(Math.PI * P(t, A.lift, A.slide + .7)) * .8 : 0);
       var wig = 14 * Math.sin(Math.PI * 2 * la) * (la > 0 && la < 1 ? 1 : 0);
       var hi = live && i === 0 && t > A.turn2 ? COB : null;
       kh += knob(kp[0], kp[1] - 5 * lift, mix(26, 32, k) * (1 + .1 * lift), -100 * on + wig, lift, hi, cl(kin * 1.5)); }
     if (live) {
+      if (t > 3.1 && t < 4.05) kh += '<defs><clipPath id="ck2' + id + '"><circle cx="' + f1(KP[1][0]) + '" cy="' + f1(KP[1][1]) + '" r="30"/></clipPath></defs>' + ray(t, 3.15, .85, 'clip-path="url(#ck2' + id + ')"', 130, 320, 590, 110, id);   // as the hand lets go
       kh += ray(t, A.row - .1, 1.4, 'clip-path="url(#cstrip' + id + ')"', -120, 700, 560, 170, id);   // the light sweep along the knob row, on "row"
       var sqk = E.inOut3(P(t, A.untangle, A.untangle + .5));
       if (sqk > 0) kh = '<rect x="' + f1(186 - 8 * (1 - sqk)) + '" y="' + f1(568 - 8 * (1 - sqk)) + '" width="' + f1(168 + 16 * (1 - sqk)) + '" height="' + f1(154 + 16 * (1 - sqk)) + '" rx="22" fill="rgba(35,72,224,' + (.12 * sqk).toFixed(3) + ')" stroke="' + COB + '" stroke-width="3" opacity="' + sqk.toFixed(3) + '"/>' + kh;
@@ -1254,7 +1255,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
         (gd > 0 ? ['BL', 'BR', 'FR', 'FL'].map(function(q){ return '<circle cx="' + BUR[q][0] + '" cy="' + BUR[q][1] + '" r="6" fill="#f4efe4" opacity="' + (gd * gout).toFixed(3) + '"/>'; }).join('') : ''); }
     D.guide.innerHTML = gh;
     // flames: the wrong one (front-right) from 0.52 s until the 2nd knob turns off on "Put"; the right one under the pan on "never"
-    var fw = E.out3(P(tb, A.ign1, A.ign1 + .4)) * (1 - (live ? E.inOut3(P(t, A.lift + .05, A.lift + .4)) : 0)) * (live && t > A.tangle ? 1 + .05 * Math.sin(t * 9) * Math.sin(t * 4.1) : 1);
+    var fw = E.out3(P(tb, A.ign1, A.ign1 + .4)) * (1 + (live ? .2 * E.inOut3(P(t, 1.0, 2.6)) : 0)) * (1 - (live ? E.inOut3(P(t, A.lift + .05, A.lift + .4)) : 0)) * (live && t > A.tangle ? 1 + .05 * Math.sin(t * 9) * Math.sin(t * 4.1) : 1);
     var fr = live ? E.out3(P(t, A.ign2, A.ign2 + .45)) : 0;
     D.flames.innerHTML = flame(BUR.FR, fw, t, 24, 50, id);
     D.glow.innerHTML = (fw > 0 ? '<circle cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" r="' + f1(150 * Math.min(1, fw)) + '" fill="url(#flm' + id + ')" opacity=".5"/>' : '') + (fr > 0 ? '<circle cx="' + BUR.BL[0] + '" cy="' + BUR.BL[1] + '" r="' + f1(190 * Math.min(1, fr)) + '" fill="url(#flm' + id + ')" opacity=".55"/>' : '');
@@ -1265,15 +1266,15 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     if (live) ph2 += ray(t, A.never - .02, 1.4, 'clip-path="url(#cpan' + id + ')"', -60, 420, 250, 250, id);   // the light sweep across the pan and the right flame, on "never guess"
     D.pang.innerHTML = ph2;
     // the fault ring round the wrong flame (vermilion, drawn in 0.26 s), leaving as the lines draw; the "?" on the cold pan
-    var rg = E.inOut3(P(tb, A.ring - .14, A.ring + .24)) * (1 - (live ? E.inOut3(P(t, A.tangle - .3, A.tangle)) : 0)), mh = '';
+    var rpu = live ? Math.sin(Math.PI * E.inOut3(P(t, 1.5, 2.2))) : 0, rg = E.inOut3(P(tb, A.ring - .14, A.ring + .24)) * (1 - (live ? E.inOut3(P(t, A.tangle - .3, A.tangle)) : 0)), mh = '';
     if (rg > 0) mh = '<ellipse cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" rx="76" ry="72" stroke="rgba(0,0,0,.35)" stroke-width="7" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * rg).toFixed(1) + ' 200" transform="translate(1.5 2.5) rotate(-100 ' + BUR.FR[0] + ' ' + BUR.FR[1] + ')"/>' +
-      '<ellipse cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" rx="76" ry="72" stroke="' + RED + '" stroke-width="6" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * rg).toFixed(1) + ' 200" transform="rotate(-100 ' + BUR.FR[0] + ' ' + BUR.FR[1] + ')"/>';
+      '<ellipse cx="' + BUR.FR[0] + '" cy="' + BUR.FR[1] + '" rx="76" ry="72" stroke="' + RED + '" stroke-width="' + (6 + 3 * rpu).toFixed(2) + '" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (100 * rg).toFixed(1) + ' 200" transform="translate(' + BUR.FR[0] + ' ' + BUR.FR[1] + ') scale(' + (1 + .07 * rpu).toFixed(4) + ') translate(' + (-BUR.FR[0]) + ' ' + (-BUR.FR[1]) + ') rotate(-100 ' + BUR.FR[0] + ' ' + BUR.FR[1] + ')"/>';
     if (live) { [0, 1, 2, 3].forEach(function(q){ var pq = P(t, A.each + .1 + q * .3, A.each + 1.0 + q * .3); if (pq <= 0 || pq >= 1) return;   // "each knob ... burner": light runs down each link in turn
         var kp2 = KP[q], b2 = BUR[MAPK[q]], gq = E.inOut3(cl(pq / .6)), oq = 1 - E.inOut3(cl((pq - .6) / .4)), x0 = kp2[0], y0 = kp2[1] - 22, x1 = mix(x0, b2[0], gq), y1 = mix(y0, b2[1], gq);
         mh += '<path d="M' + f1(x0) + ' ' + f1(y0) + ' L' + f1(x1) + ' ' + f1(y1) + '" stroke="rgba(190,205,255,' + (.9 * oq).toFixed(3) + ')" stroke-width="6" stroke-linecap="round" filter="url(#bx' + id + ')"/>';
         if (pq > .5) mh += '<circle cx="' + b2[0] + '" cy="' + b2[1] + '" r="' + f1(BR_R + 8 + 10 * (pq - .5) / .5) + '" fill="none" stroke="rgba(111,140,255,' + (.9 * Math.sin(Math.PI * (pq - .5) / .5)).toFixed(3) + ')" stroke-width="4"/>'; }); }
     D.mark.innerHTML = mh;
-    var qk = E.back(P(tb, A.qm, A.qm + .3), 1.6) * (1 - (live ? E.inOut3(P(t, A.lift - .1, A.lift + .25)) : 0)), wob = live ? Math.sin(t * 5.2) * 5 : 0;
+    var qk = E.back(P(tb, A.qm, A.qm + .3), 1.6) * (1 - (live ? E.inOut3(P(t, A.lift - .1, A.lift + .25)) : 0)), wob = live ? Math.sin(t * 4.2) * (5 + 5 * Math.sin(Math.PI * P(t, 1.2, 3.4))) : 0;
     D.qm.style.left = '146px'; D.qm.style.top = '312px'; D.qm.style.opacity = qk > 0 ? 1 : 0; var qp = live ? 1 + .12 * Math.sin(Math.PI * P(t, 2.25, 2.85)) : 1; D.qm.style.transform = 'scale(' + (Math.max(qk, 0) * qp).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the lines: drawn after "square", straighten and turn cobalt as the knobs slide
     var lh = '';
@@ -1281,7 +1282,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       lh += link(j2, KP[j2], u, g, mixc(RED, COB, u), T); }
     D.lines.innerHTML = lh;
     // the hand: comes up onto the 2nd knob as it pops in, turns it, slides away on "knobs"; back on the matching knob on "so"
-    var hh = '', h1i = E.inOut3(P(tb, .1, .42)), h1o = live ? E.inOut3(P(t, A.leave, A.leave + .7)) : 0, tw1 = -14 * E.inOut3(P(tb, A.turn1, A.turn1 + .45));
+    var hh = '', h1i = E.inOut3(P(tb, .1, .42)), h1o = live ? E.inOut3(P(t, A.leave, A.leave + .7)) : 0, tw1 = -14 * E.inOut3(P(tb, A.turn1, A.turn1 + .45)) - (live ? 6 * E.inOut3(P(t, 1.0, 2.6)) : 0);
     if (h1i > 0 && h1o < 1) hh += hand(ROW[1][0] - 40 * h1o, ROW[1][1] + 150 * (1 - h1i) + 200 * h1o, 0, tw1, cl(P(tb, .08, .3)) * (1 - cl(h1o / .45)), 1);
     if (live) { var h2i = E.inOut3(P(t, A.hand2 - .1, A.hand2 + .45)), h2o = E.inOut3(P(t, A.guess + .35, A.guess + 1.05)), tw2 = -14 * E.inOut3(P(t, A.turn2, A.turn2 + .5));
       if (h2i > 0 && h2o < 1) hh += hand(SQ.BL[0] + 30 * (1 - h2i) - 60 * h2o, SQ.BL[1] + 170 * (1 - h2i) + 200 * h2o, 16, tw2, cl(P(t, A.hand2 - .1, A.hand2 + .1)) * (1 - cl(h2o / .45)), 1.18); }
