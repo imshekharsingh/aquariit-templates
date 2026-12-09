@@ -18,6 +18,14 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 |---|---|---|---|---|
 | 5 | Daily start "Owner: daily start" 04:11 IST, builds the day's reels from the week plan. | 9 Dec | daily | $12-18 per reel |
 
+## Thu 10 Dec reels: STARTED THE EVENING BEFORE (client, 9 Dec 23:45)
+| # | reel | state tonight | next (Thu 10 owner chat) |
+|---|---|---|---|
+| T1 | web showreel-65-lazy (loading="lazy"), or the next free number | builder started 9 Dec 23:45: CLEAR script, stills and DETAIL STILLS with the premium kit; branch pushed tonight by the 9 Dec owner chat | do NOT start a new web builder from scratch. Start one fresh builder session that continues from the branch: owner chat CLEAR and detail checks, draft, reviewer, one render, final check, READY by 13:30. |
+| T2 | tech news reel (one launch from 2-9 Dec with an official source) | same | same, for tech |
+| T3 | Turns Out showreel-c3-map-heads-up (heads-up "You are here" map) | same | same, for Turns Out |
+If a T line says "stills pending", read the branch's review file for where it stopped.
+
 ## Scheduled changes (who does it, when)
 | # | item | who | when |
 |---|---|---|---|
