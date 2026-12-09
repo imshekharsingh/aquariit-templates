@@ -2821,3 +2821,4 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - grades stills, writes waivers, dispatches renders, runs one reviewer per day and checks frames;
   - reports results to the client.
 - The client talks to that day's "Owner chat <date>" session.
+- Update (same builder): owner chat go for draft 3 (DUR 19.2 s only): run 48231440473 DRAFT: PASS aa9f2fe5, ENDING 1.4 s; draft.md committed (claude/web-otp-draft3-pass). Reviewer on the draft and the one render are the owner chat's next steps.
