@@ -2,7 +2,7 @@
  "name": "showreel-64-otp",
  "seek": "scripts/explainer/otp.html",
  "style": "Client-approved action plan (week plan Wed 9 web), dark day (rules-web 8): ONE phone sign-in screen (81 % of the width) on a near-black lit ground, ONE lime accent (hue about 95), red only on the fault; beats: BROKEN (six empty boxes, a text with 482913 slides down and away), BY HAND (taps on the keypad, a wrong digit shakes the boxes red), FIX (rewind, the code card <input autocomplete=\"one-time-code\"> clicks onto the boxes, it comes in big and docks), PAYOFF (the same text, the code waits above the keyboard, one tap ripples it into all six boxes, Verify goes green and presses: Signed in), then the loop to frame 0.",
- "dur": 20.3,
+ "dur": 19.4,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -86,6 +86,5 @@
    "url": "https://web.dev/articles/sms-otp-form",
    "note": "web.dev SMS OTP form best practices: autocomplete=\"one-time-code\" lets Safari on iOS and macOS suggest the code from the SMS above the keyboard; origin-bound codes end with \"@example.com #123456\" (Safari 14+); Chrome on Android uses the WebOTP API."
   }
- ],
- "max_len": 20.5
+ ]
 }
