@@ -1076,8 +1076,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.match + .1, A.pan - A.match - .1, 270, 476, 1.03, 'linear'],
       [A.pan, .8, 270 + OFFB, 480, 1.0, 'inOut3'] ];
     window.HOLDS = [];
-    window.TRANSITIONS = [[A.slide, A.slide + .55, 'morph'], [A.pan, A.pan + .8, 'matchMove']];
     var SCORE = DT.score(A.turns, A.match); SCORE.bed.gain = .42; KM.publish(SCORE);
+    window.TRANSITIONS = (window.TRANSITIONS || []).concat([[A.slide, A.slide + .55, 'morph'], [A.hand2 - .1, A.hand2 + .45, 'handIn'], [A.ign2 - .1, A.ign2 + .4, 'ignite'], [A.pan, A.pan + .8, 'matchMove']]);   // after KM.publish, which sets the list; ignite: the gas catches under the pan (owner chat 9 Dec: declared, no visual change)
   }
   function cam(t){ var c = [270, 480, 1];
     MOVES.forEach(function(m){ var k = P(t, m[0], m[0] + m[1]), e = m[5] === 'settle' ? E.settle(k, 1.1) : E[m[5]](k); if (k > 0) c = [mix(c[0], m[2], e), mix(c[1], m[3], e), mix(c[2], m[4], e)]; });
