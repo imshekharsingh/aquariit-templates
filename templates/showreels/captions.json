@@ -4893,5 +4893,59 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-tech-three-cams": {
+  "channel": "tech",
+  "postOn": "2026-12-09",
+  "postAt": "14:00",
+  "format": "quickmyth",
+  "device": "phone",
+  "aiLabel": false,
+  "concept": "Lane 1, what's inside: why phones have three cameras. A drawn phone back in 3D with its camera bump (frame 0, tags .5x / 1x / 5x by the lenses, 'Why 3?'); one street scene above zooms at the lenses' real ratios (13 / 24 / 120 mm) as each lens lights in turn (1x, then 5x by 3 s); the tags turn to 13 / 24 / 120 mm on 'Each lens can't zoom'; 'Swap.' ultra wide, main, telephoto on their words; 'Fold.' the phone turns and its back glass hinges open, rays from the street enter the 5x lens and the light folds inside the tetraprism to a sensor on its side; a sideways push to three compare cards (zoom, field-of-view wedge 120 deg / to scale / 20 deg, 13 / 24 / 120 mm, 48 / 48 / 12MP), 'one zoom' lights them in turn; back to frame 0. About 17.1 s, 0 cuts. Source: Apple, iPhone 16 Pro Tech Specs, read 9 Dec 2026.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "the mini-ports outcome on a new lane: one real-looking object that physically changes (lenses light, the glass hinges open, light folds inside), three things compared",
+   "vs": "showreel-tech-mini-ports"
+  },
+  "caption": "Why does your phone have three cameras? Because none of them can zoom. 📷\n\nA phone lens is fixed, so the phone swaps lenses instead: 0.5x is the 13 mm Ultra Wide, 1x is the 24 mm main camera, and 5x is the 120 mm Telephoto.\n\nA 120 mm lens is far too long for a phone this thin, so the 5x uses a tetraprism: the light is folded inside the body before it reaches the sensor.\n\nSource: Apple, iPhone 16 Pro Tech Specs (support.apple.com/en-us/121031), Camera, read 9 Dec 2026: 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, ƒ/2.8, 20° field of view, tetraprism design. The phone is drawn by us as an example.\n\nWhich lens do you use most? 👇 Send this to the friend who always zooms in.",
+  "keywords": [
+   "iphone camera",
+   "three cameras phone",
+   "telephoto lens",
+   "tetraprism",
+   "periscope zoom",
+   "iphone 16 pro camera",
+   "phone camera explained"
+  ],
+  "hashtags": [
+   "#iphone",
+   "#iphone16pro",
+   "#phonecamera",
+   "#techtips",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 17.1,
+   "wordsPerS": 2.05,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "phone camera bump",
+   "firstSecondTension": "yes",
+   "payoff": "explain",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "Why 3 cameras?",
+    "One zoom."
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "showreel-tech-mini-ports (client's target outcome, 8 Dec story lanes)"
+  ],
+  "hidden": true
  }
 }
