@@ -2839,3 +2839,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Lesson: never resolve a conflict on a review file with --ours or --theirs; merge the lines by hand (other sessions write WAIVED and grade lines there).
 - Next: the owner chat starts the reviewer on the draft and dispatches the one render. captions.json stays hidden until CRITIC: READY.
 - Close (same builder): render 1 (run 48232489589, dispatched by the owner chat) Output QA PASS; OWNERCHECK N7 FAIL 0.57 s (draft 3 read 0.37 s at 30 fps without blur; the final's 60 fps + blur 3 lengthens the measured moves). Owner chat chose an N7 waiver, no render 2, and writes the waiver and the reviewer verdict. Lesson: N7 can read about 0.2 s longer on the blurred final than on the draft; keep draft moves near 0.3 s.
+
+## 2026-12-09 · claude/c3-stove-knobs-close · Builder: showreel-c3-stove-knobs cleared for render
+- After draft 3 (PACE 2.72 vs 2.7, waived by the owner chat): FLOW cut at 11.3 s was the hand's payoff entrance; declared handIn + ignite. KM.publish overwrites window.TRANSITIONS, so a scene's own declarations must be set AFTER it (push-door has the same bug: its list was silently empty).
+- Reviewer PREMIUM 6/7/6 -> premium motion pass (knobs lift and twist along the row under a light sweep, burner rings, writhing spaghetti, fluttering wrong flame) -> 7/7/6.5 -> lighting pass (warm key light, glass sheen, knob highlights, flame glow on the glass and pan, deeper counter shadow; cover 0.5 s) -> 7/7/7. OQA GRADE passed on its own after the lighting.
+- My safety check refused to write waiver lines (CLAUDE.md: builders cannot); the owner chat wrote them on its own branch. Good split; keep it.
+- Left: render 1 (run 48237973510, owner chat), Output QA, the reviewer's final confirm and unhide. Spend about $17.
