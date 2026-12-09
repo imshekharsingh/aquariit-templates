@@ -645,7 +645,7 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#8be04e' });   // near-black ground, ONE lime accent (hue about 95: 40+ degrees from the last web reels 224, 42, 156)
   [['--ink', '#09090b'], ['--acc', '#8be04e'], ['--red', '#ff5f6d'], ['--soft', 'rgba(139,224,78,.2)'], ['--dim', '#a7acb8']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   document.documentElement.style.background = document.body.style.background = '#09090b';
-  var TEXT = "Why won't the code fill itself? By hand, one slip, start over. Add autocomplete, one-time-code, to the input. On iPhone, the code waits above the keyboard. One tap, all six boxes. Follow along, for one web fix, every single day.", DUR = 19.2;   // draft 2 ENDING 0.78 s (real voice 17.8 s): owner chat go for draft 3, DUR 19.2 s   // draft 1 PACE: the short last line read 5.36 words/s (short-line limit 4.0); now 9 words with two commas
+  var TEXT = "Why won't the login code fill itself in? Typing it by hand, one wrong digit means starting over. Give the input field the autocomplete value one-time-code. Now iPhone shows the code from your texts above the keyboard. One tap, and all six boxes fill in.", DUR = 20.3;   // CLEAR SCRIPT voice redo (owner chat, 9 Dec): last word about 1.35 s before the end
   // the fact (MDN browser-compat-data 8.1.12, html.elements.input/form autocomplete one-time-code: Safari iOS 12+; web.dev sms-otp-form: Safari on iOS and macOS
   // suggests the code from a text message above the keyboard; the origin-bound line "@shop.example #482913" is the iOS 14 format). Said as "on iPhone" (week plan).
   var ACC = '#8be04e', RED = '#ff5f6d', CODE = '482913';
@@ -683,22 +683,23 @@ var KM = (function(){
     // beat 1 (0-2.1 s): the screen builds (0-0.9 s), the text slides down with 482913 (0.26-0.62 s); bug 1 at 0.6 s: the six empty boxes flash red; the text slides away (bug 2)
     A.sms = .26; A.bug1 = .6; A.out1 = 1.75;   // owner chat 9 Dec: a hold of 1.2 s+ on the hook
     // beat 2 (about 2-5.5 s): typed by hand; one wrong digit (3 for 1) shakes the boxes red
-    A.m1 = Math.max(2.15, at('By', 1, 2.4) - .25);
-    TAPS = []; var tk = A.m1 + .45; ['4', '8', '2', '9', '3'].forEach(function(d, i){ TAPS.push({ t: tk + i * .38, d: d }); });   // owner chat 9 Dec: digits 0.35 s or more apart
+    A.m1 = Math.max(2.15, at('Typing', 1, 2.4) - .25);
+    A.wrong = at('wrong', 1, A.m1 + 2); TAPS = []; var tk = Math.max(A.m1 + .3, A.wrong - 4 * .36);   ['4', '8', '2', '9', '3'].forEach(function(d, i){ TAPS.push({ t: tk + i * .36, d: d }); });   // owner chat 9 Dec: digits 0.35 s or more apart   // the wrong (5th) digit lands on "wrong"
     A.shake = TAPS[4].t + .12;
     // beat 3: rewind (the five digits drop out right to left), the big code card slides in on "autocomplete", its value types in, it is read, then it docks onto the boxes
-    A.m2 = Math.max(A.shake + 1.0, at('Add', 1, 6.2) - .3); A.rw = A.m2; A.clear = A.rw + .2;
-    A.big = Math.max(A.m2 + .5, at('autocomplete', 1, A.m2 + .6) - .1); A.type = A.big + .3; A.typed = A.big + .78; A.fix = A.big + 1.6;   // in 0.45 s, typed by 0.78 s, read 0.37 s, docks 0.45 s (ends at A.fix)
+    A.m2 = Math.max(A.shake + 1.0, at('Give', 1, 6.2) - .3); A.rw = A.m2; A.clear = A.rw + .2;
+    A.big = Math.max(A.m2 + .5, at('autocomplete', 1, A.m2 + .6) - .55); A.type = Math.max(A.big + .3, at('autocomplete', 1, A.big + .3) - .05); A.typed = A.type + .48; A.fix = A.typed + .82;   // the value types on "autocomplete value"   // in 0.45 s, typed by 0.78 s, read 0.37 s, docks 0.45 s (ends at A.fix)
     // beat 4: the same text slides down, the code waits above the keyboard, one tap ripples it into all six boxes, the button goes green and presses
-    A.m3 = Math.max(A.fix + 1.5, at('On', 1, 10) - .25); A.sms2 = A.m3 + .3; A.sug = Math.max(A.sms2 + .5, at('waits', 1, A.sms2 + .9) - .1);
-    A.tap = Math.max(A.sug + 1.0, at('tap', 1, A.sug + 1.3)); A.fill = A.tap + .12; A.green = A.fill + .55; A.press = Math.max(A.green + .9, at('Follow', 1, A.green + 1.2) - .2); A.done = A.press + .22;
-    A.loop = DUR - 1.3; A.loop2 = DUR - .9; A.end = V.end;
+    A.m3 = Math.max(A.fix + 1.2, at('Now', 1, 10) - .25); A.sms2 = Math.max(A.m3 + .3, at('above', 1, A.m3 + .6) - .36); A.sug = Math.max(A.sms2 + .45, at('keyboard', 1, A.sms2 + .8) - .05);   // the text lands on "above", the code shows on "keyboard"
+    A.tap = Math.max(A.sug + .8, at('tap', 1, A.sug + 1.1)); A.fill = A.tap + .12; A.green = A.fill + .55;
+    A.loop = DUR - 1.05; A.loop2 = DUR - .75; A.end = V.end;
     // the payoff keeps moving (client, 9 Dec: the old 14.5-17.5 s hold was nearly still): the keyboard slides away, a copy panel builds in its place,
     // the chip glides down into it as its middle line, the Copy pill arrives and presses, a lime sweep reads the line; then the un-build into frame 0
-    A.kb = Math.min(A.done + .5, A.loop - 2.2); A.pn = A.kb + .22; A.pl1 = A.kb + .36; A.gl = A.kb + .42; A.pl3 = A.kb + .9; A.cp = A.kb + 1.2; A.cpp = A.kb + 1.85; A.sw = Math.min(A.kb + 2.5, A.loop - .65);
-    var U = A.loop; BO = { pn: [U, .35], dig: [U, .04, .22], bt: [U + .3, .3], box: [U + .5, .04, .3], sub: [U + .7, .28], ttl: [U + .76, .28], site: [U + .82, .28], st: [U + .86, .28], shell: [U + .9, DUR - U - .9] };
+    // (CLEAR voice: the payoff runs while the last line is spoken: Verify presses 0.35 s after the boxes go green, then the keyboard leaves and the panel rises)
+    A.press = A.green + .35; A.done = A.press + .22; A.kb = A.done + .15; A.pn = A.kb + .22; A.pl1 = A.kb + .36; A.gl = A.kb + .42; A.pl3 = A.kb + .9; A.cpp = Math.min(A.kb + 1.6, A.loop - .45); A.cp = Math.min(A.kb + 1.15, A.cpp - .45); A.sw = Math.min(A.cpp + .65, A.loop - .5);
+    var U = A.loop; BO = { pn: [U, .3], dig: [U, .035, .2], bt: [U + .25, .26], box: [U + .4, .035, .26], sub: [U + .56, .25], ttl: [U + .6, .25], site: [U + .65, .25], st: [U + .68, .25], shell: [U + .72, DUR - U - .72] };   // the un-build in 1.05 s
     CAM = KM.rig({ x: 255, y: 480, z: 1, drift: 0 });
-    HL = [[0, 'Why won&rsquo;t it <r>fill</r>?'], [A.m1, 'By hand, one <r>slip</r>'], [A.m2, '<b>one-time-code</b>'], [A.m3, 'One tap, <b>filled</b>'], [A.loop2, 'Why won&rsquo;t it <r>fill</r>?']];
+    HL = [[0, 'Why won&rsquo;t it <r>fill</r>?'], [A.m1, 'One <r>wrong</r> digit'], [A.m2, '<b>one-time-code</b>'], [A.m3, 'One tap, <b>filled</b>'], [A.loop2, 'Why won&rsquo;t it <r>fill</r>?']];
     KM.bugs([A.bug1, A.out1 + .1], { g: .28, lag: .02 });
     // sound (premium-standard Sound detail, rules-web W3): every UI change a layered micro click (transient, body 15 ms later, a short tail on the bigger ones);
     // pitch and level vary on repeats; pans follow the place on screen (x 90 = -0.4, x 450 = +0.4)
@@ -716,7 +717,7 @@ var KM = (function(){
     TAPS.forEach(function(q){ KM.tap(q.t, KEYS[q.d].x + 22); });                                                                                  // the taps on the keypad
     KM.cue({ t: A.shake, k: 'hit', g: .3, p: -.8 }); KM.cue({ t: A.shake + .02, k: 'thud', g: .12, p: -4 });                                       // the wrong digit: the boxes shake red
     KM.cue({ t: A.rw, k: 'swish', d: .45, g: .6, p: -.6, x: 540, x2: 0 }); SWD.push(A.rw);                                                       // the rewind sweeps right to left
-    KM.cue({ t: A.big, k: 'swish', d: .4, g: .5, p: .2, x: 0, x2: 270 }); layer(A.big + .45, { tk: 'pop', tg: .2, bg: .1, bp: 2, x: 270 });       // the big card slides in
+    KM.cue({ t: A.big, k: 'swish', d: .4, g: .5, p: .2, x: 270, x2: 270 }); layer(A.big + .45, { tk: 'pop', tg: .2, bg: .1, bp: 2, x: 270 });       // the big card slides in
     [0, 1, 2, 3].forEach(function(i){ KM.cue({ t: A.type + i * .12, k: 'tick', g: vg(.07), p: 4 + i, x: 200 + i * 40, synth: true }); });          // it types (micro clicks)
     KM.cue({ t: A.fix - .45, k: 'riser', d: .45, g: .18, p: -.2 });                                                                               // a riser, the bed dips, then the snap as it docks
     layer(A.fix, { tk: 'snap', tg: .3, bg: .2, td: .4, x: 270 }); KM.cue({ t: A.fix, k: 'resolve', g: .3, x: 270, r: .3, notes: [57, 64, 69, 76] });
@@ -742,7 +743,7 @@ var KM = (function(){
     var e1 = Math.max(H1 + .5, Math.min(A.m3 - .9, at('one-time-code', 1, H1 + .6))); LIFE.push({ t: e1, k: 'token', x: 300 });       // "one-time-code": the token lights
     var e2 = Math.max(e1 + .5, Math.min(A.m3 - .3, at('input', 1, e1 + .9))); LIFE.push({ t: e2, k: 'boxes', x: XL });                // "the input": the box outlines light left to right
     var last = e2; while (A.m3 - last > 1.2) { last += 1.0; LIFE.push({ t: last, k: last % 2 > 1 ? 'token' : 'boxes', x: 270 }); }
-    var lw = A.sw + .9; while (lw < A.loop - .5) { LIFE.push({ t: lw, k: 'wave', x: lw % 2 > 1 ? XL : XR }); lw += 1.1; }              // after the copy: a lime wave runs through the boxes
+    var lw = A.sw + .75, ln = 0; while (lw < A.loop - .5) { LIFE.push({ t: lw, k: ln % 2 ? 'psweep' : 'wave', x: ln % 2 ? 270 : lw % 2 > 1 ? XL : XR }); lw += .65; ln++; }   // after the copy: a lime wave through the boxes, then a light across the code, in turn
     var HD = [A.sms + .36, A.out1, A.shake, A.big + .45, A.fix, A.sms2 + .36, A.sug, A.tap, A.green, A.press, A.kb, A.gl + .45, A.pl3, A.cp + .2, A.cpp].concat(TAPS.map(function(q){ return q.t; })).concat(HL.slice(1).map(function(h){ return h[0] + .38; }));
     LIFE.forEach(function(L){ for (var n = 0; n < 4; n++) { var hit = HD.filter(function(h){ return Math.abs(h - L.t) < .3; }); if (!hit.length) break; L.t = Math.max.apply(null, hit) + .31; } });
     LIFE = LIFE.filter(function(L){ return L.t < A.loop - .3; }); LIFE.sort(function(a, b){ return a.t - b.t; });
@@ -800,7 +801,7 @@ var KM = (function(){
     var dk = dig.join('|'); if (dk !== dKey) { for (var q = 0; q < 6; q++) $('d' + q).textContent = dig[q]; dKey = dk; }
     var b1 = t >= A.bug1 && t < A.bug1 + .6 ? Math.sin(Math.PI * P(t, A.bug1, A.bug1 + .6)) : 0;   // bug 1: the empty boxes flash red as the code sits in the text above them
     var fixed = P(t, A.fix, A.fix + .3) * (1 - P(t, A.loop, A.loop + .3)), done = P(t, A.green, A.green + .3) * (1 - P(t, A.loop, A.loop + .3));
-    var lv = { token: 0, boxes: -1, wave: -1, caret: 0, sweep: -1 };
+    var lv = { token: 0, boxes: -1, wave: -1, caret: 0, sweep: -1, psweep: -1 };
     LIFE.forEach(function(L){ if (L.k === 'token') lv.token = Math.max(lv.token, Math.sin(Math.PI * P(t, L.t, L.t + .5))); else if (L.k === 'caret') lv.caret = Math.max(lv.caret, Math.sin(Math.PI * P(t, L.t, L.t + .4)));
       else { var kk = P(t, L.t, L.t + .6); if (kk > 0 && kk < 1) lv[L.k] = kk; } });
     BX.forEach(function(el, j){
@@ -831,12 +832,12 @@ var KM = (function(){
     B.style.borderRadius = mix(18, 12, bd).toFixed(2) + 'px'; B.style.fontSize = mix(24, 22, bd).toFixed(3) + 'px'; B.style.paddingTop = mix(12, 0, bd).toFixed(2) + 'px'; B.style.paddingLeft = mix(20, (400 - CCW) / 2, bd).toFixed(2) + 'px';
     $('cb1').style.height = mix(38, 0, bd).toFixed(2) + 'px'; $('cb1').style.opacity = (1 - P(bd, 0, .5)).toFixed(3); $('cb2').style.lineHeight = mix(38, 42, bd).toFixed(2) + 'px'; $('cbg').style.opacity = (1 - P(bd, 0, .4)).toFixed(3);
     B.style.background = mixC('#122013', '#1a3314', bd);
-    B.style.transform = 'translateX(' + ((1 - bi) * -560).toFixed(2) + 'px)';
+    B.style.transform = 'translateY(' + ((1 - bi) * 44).toFixed(2) + 'px) scale(' + mix(.92, 1, bi).toFixed(4) + ')';   // rises into place inside the frame (no text past the safe edge)
     var nT = Math.round(ATT.length * P(t, A.type, A.typed)), caretOn = t >= A.big + .2 && t < A.fix - .45 && (t < A.typed + .1 || Math.floor((t - A.typed) * 3) % 2 === 0), tk2 = nT + ':' + (caretOn ? 1 : 0);
     if (tk2 !== tKey) { $('cbt').innerHTML = attHtml(nT) + (caretOn ? '<u></u>' : ''); tKey = tk2; }
     B.style.visibility = bi > .001 && t < A.fix + .06 ? 'visible' : 'hidden';
     var hand = P(t, A.fix - .04, A.fix + .06);   // the hand-over: the big card (now chip-sized) fades as the chip under it shows
-    B.style.opacity = (1 - hand).toFixed(3);
+    B.style.opacity = (cl(bi * 2.5) * (1 - hand)).toFixed(3);
     B.style.boxShadow = 'inset 0 0 0 ' + mix(3, 2, bd).toFixed(2) + 'px ' + ACC + ',0 ' + (30 - 16 * bd).toFixed(1) + 'px 60px -16px rgba(0,0,0,.9)' + (lv.token > .01 ? ',0 0 28px rgba(139,224,78,' + (.4 * lv.token).toFixed(3) + ')' : '');
     // ---- the docked chip: on the input from A.fix; alive while docked (a light reads along it, the arrow bobs, the token glows on its word);
     //      in the payoff it glides down into the copy panel as its middle line (A.gl), and leaves with the panel on the loop ----
@@ -893,7 +894,7 @@ var KM = (function(){
     var cpk = E.settle(P(t, A.cp, A.cp + .4), 1.2), cpp = Math.sin(cl(P(t, A.cpp - .05, A.cpp + .2)) * Math.PI), cdone = P(t, A.cpp, A.cpp + .25);
     $('cpy').style.opacity = cl(cpk * 2).toFixed(3); $('cpy').style.transform = 'scale(' + (mix(.6, 1, cpk) * (1 - .07 * cpp)).toFixed(4) + ')';
     $('cpy').style.background = mixC('#1f2b1b', ACC, cdone); $('cpy0').style.transform = 'translateY(' + (-cdone * 34).toFixed(2) + 'px)'; $('cpy1').style.transform = 'translateY(' + ((1 - cdone) * 34).toFixed(2) + 'px)';
-    var psk = P(t, A.sw, A.sw + .6); $('psw').style.opacity = (psk > 0 && psk < 1 ? Math.sin(Math.PI * psk) : 0).toFixed(3); $('psw').style.transform = 'translateX(' + mix(-140, 404, E.inOut3(psk)).toFixed(2) + 'px)';
+    var psk = lv.psweep >= 0 ? lv.psweep : P(t, A.sw, A.sw + .6); $('psw').style.opacity = (psk > 0 && psk < 1 ? Math.sin(Math.PI * psk) : 0).toFixed(3); $('psw').style.transform = 'translateX(' + mix(-140, 404, E.inOut3(psk)).toFixed(2) + 'px)';
     // ---- W1 colour per beat (rules-web W1, dark day): BROKEN = a cool muted ground, red on the fault; the FIX brings the lime and the light warms toward it;
     // the PROOF = lime plus one tint (#1a2a16 in the filled boxes, the glow under the button). The ground is lit: a pool behind the hero and a vignette; the card's
     // soft shadow sits opposite the light and breathes with it. Every drift is periodic over the reel: the last frame = frame 0. ----

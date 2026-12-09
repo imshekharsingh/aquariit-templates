@@ -2,7 +2,7 @@
  "name": "showreel-64-otp",
  "seek": "scripts/explainer/otp.html",
  "style": "Client-approved action plan (week plan Wed 9 web), dark day (rules-web 8): ONE phone sign-in screen (81 % of the width) on a near-black lit ground, ONE lime accent (hue about 95), red only on the fault; beats: BROKEN (six empty boxes, a text with 482913 slides down and away), BY HAND (taps on the keypad, a wrong digit shakes the boxes red), FIX (rewind, the code card <input autocomplete=\"one-time-code\"> clicks onto the boxes, it comes in big and docks), PAYOFF (the same text, the code waits above the keyboard, one tap ripples it into all six boxes, Verify goes green and presses: Signed in), then the loop to frame 0.",
- "dur": 19.2,
+ "dur": 20.3,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,13 +11,12 @@
  "cover": 12.6,
  "palette": "black",
  "voice": {
-  "text": "Why won't the code fill itself? By hand, one slip, start over. Add autocomplete, one-time-code, to the input. On iPhone, the code waits above the keyboard. One tap, all six boxes. Follow along, for one web fix, every single day.",
+  "text": "Why won't the login code fill itself in? Typing it by hand, one wrong digit means starting over. Give the input field the autocomplete value one-time-code. Now iPhone shows the code from your texts above the keyboard. One tap, and all six boxes fill in.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.8,
   "at": [
    0.4,
-   null,
    null,
    null,
    null,
@@ -61,7 +60,7 @@
    ]
   ]
  },
- "caption": "Why won't the login code fill itself? 📲 The text arrives, the boxes stay empty, and you copy six digits by hand.\n\nThe fix is one attribute on the input:\n\n<input autocomplete=\"one-time-code\" inputmode=\"numeric\">\n\nOn iPhone, Safari then offers the code from the text right above the keyboard: one tap fills it. End the text with a line like \"@shop.example #482913\" so the code is tied to your site.\n\nSupport (MDN browser-compat-data): Safari on iOS 12+; the @domain line from iOS 14. On Android, Chrome uses the WebOTP API instead.\n\n💾 Save this for your next sign-in form, and send it to whoever builds yours.\n\nFollow for one web fix a day.",
+ "caption": "Why won't the login code fill itself in? 📲 The text arrives, the boxes stay empty, and you copy six digits by hand.\n\nThe fix is one attribute on the input:\n\n<input autocomplete=\"one-time-code\" inputmode=\"numeric\">\n\nOn iPhone, Safari then offers the code from the text right above the keyboard: one tap fills it. End the text with a line like \"@shop.example #482913\" so the code is tied to your site.\n\nSupport (MDN browser-compat-data): Safari on iOS 12+; the @domain line from iOS 14. On Android, Chrome uses the WebOTP API instead.\n\n💾 Save this for your next sign-in form, and send it to whoever builds yours.\n\nFollow for one web fix a day.",
  "keywords": [
   "one-time-code",
   "autocomplete one-time-code",
@@ -88,5 +87,5 @@
    "note": "web.dev SMS OTP form best practices: autocomplete=\"one-time-code\" lets Safari on iOS and macOS suggest the code from the SMS above the keyboard; origin-bound codes end with \"@example.com #123456\" (Safari 14+); Chrome on Android uses the WebOTP API."
   }
  ],
- "max_len": 19.5
+ "max_len": 20.5
 }
