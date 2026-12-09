@@ -2864,3 +2864,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - (7) The owner chat sits at lineage depth 8 and cannot create sessions. The daily-start task (a fresh session per firing) avoids this.
 - Archived: all three builders.
 
+
+## 2026-12-09 · claude/app-today-simple · Builder: simple Today screen (client screen recording 12:44 IST)
+- Today is three blocks, each reel once: Post now (today's reels plus an earlier one still ready, tagged "from <date>"; one big plain state: Ready — tap Post at 14:00 / Still being made / Skipped today + reason / Posted), Coming up (one line each), Done (collapsed). Questions for you stay above when there are any. Stills, the live board and rings, projects (last 2 days only) and the daily report sit in one collapsed "Studio" section. The Today badge = reels ready to tap.
+- Ready now comes from CRITIC: READY: src/journey.js reelState returns ready on a fresh READY with a finished video, even when the run's checks failed; the journey's ready stage needs render + fresh READY (no longer the checks); waiversOf reads the owner chat's 'WAIVED: ...' line (owner checks like N7 too) and qaStage treats OWNERCHECK lines as waivable. The app's status() also lets a READY critic stage win over a cached "being fixed". Server next-action texts say "the studio" instead of "the builder".
+- Tests: app-today-test (failed run + waiver + READY shows Ready; each reel once; projects and reels older than 2 days off the main view; no builder words), app-queue-test (blocks and order), override-test regex updated.
+- Not changed: the reel pipeline, gates, secrets, reel files, /api/projects (the 2-day cut is in the app).
