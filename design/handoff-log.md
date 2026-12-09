@@ -2814,3 +2814,10 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   - a PACE pre-check of the script;
   - waivers set at plan time.
 - The daily start as a scheduled task waits for the client's yes.
+
+## 9 Dec 2026 - owner chat, automatic daily start
+- From Thu 10 Dec, a scheduled task ("Owner: daily start", 04:11 IST) starts a fresh owner chat session every day. That session:
+  - starts the day's 3 builders from the approved week plan with design/builder-brief.md;
+  - grades stills, writes waivers, dispatches renders, runs one reviewer per day and checks frames;
+  - reports results to the client.
+- The client talks to that day's "Owner chat <date>" session.
