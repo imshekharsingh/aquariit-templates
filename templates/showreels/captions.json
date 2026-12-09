@@ -4864,7 +4864,7 @@
   "concept": "Turns Out · Why does the wrong burner light? (a stove from above: four burners in a square, four knobs in a row, a pan on the back-left burner; a hand turns the 2nd knob and the front-right burner lights, the pan stays cold with a red ?; red lines draw from each knob to its burner and cross like spaghetti; the knobs slide into a small square laid out like the burners and the lines untangle into straight cobalt links; the hand turns the matching knob, the flame lights under the pan, steam; end line: Knobs that match.)",
   "note": "9 Dec 2026, built from the client-approved action plan (8 Dec). Natural mapping (NN/g natural-mappings; Don Norman, The Design of Everyday Things). Our own drawing, no brand or logo; the hand is a generic drawn hand, no person.",
   "postOn": "2026-12-09",
-  "hidden": true,
+  "hidden": false,
   "postAt": "14:00",
   "aiLabel": false,
   "caption": "You turned the knob next to the pan, and the wrong burner lit. 🔥\n\nTurns out, it's the layout, not you. The burners sit in a square, but the knobs sit in a row, so you have to guess which knob drives which burner. Designers call the fix natural mapping: lay the controls out like the things they control, and nobody needs a label.\n\nSend this to the friend who always heats the empty burner. Which knob on your stove fools you?",
@@ -4894,12 +4894,12 @@
    }
   ],
   "style": {
-   "lengthS": 17.8,
-   "wordsPerS": 2.9,
+   "lengthS": 16.8,
+   "wordsPerS": 2.3,
    "shotChanges": 0,
    "hookType": "question",
-   "look": "dark",
-   "hero": "a glass shop door with a glowing pull bar and a PUSH sticker, filling the frame",
+   "look": "light",
+   "hero": "a top-down stove whose row of knobs slides into a square matching the burners",
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
@@ -4936,13 +4936,13 @@
   ],
   "style": {
    "lengthS": 17.1,
-   "wordsPerS": 2.05,
+   "wordsPerS": 2.2,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
    "hero": "phone camera bump",
    "firstSecondTension": "yes",
-   "payoff": "explain",
+   "payoff": "fact",
    "source": "plan"
   },
   "cover": {
