@@ -9,7 +9,7 @@
  "shutter": 0.45,
  "grain": 2,
  "vignette": false,
- "cover": 0.9,
+ "cover": 1.2,
  "voice": {
   "text": "Ever turned on the wrong burner by mistake? On most stoves, the knobs sit in a straight row. But the burners above them are arranged in a square. Put the knobs in a matching square instead. Now each knob sits where its burner is, so you never guess.",
   "voice": "af_heart",
