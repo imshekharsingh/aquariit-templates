@@ -2922,3 +2922,13 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Defaults: the starter adds the kit to new web, Turns Out and tech scenes, writes shutter 0.1 and grain 1 into new configs, and sets tech's SHUT to 0.1 frame. build.mjs adds the kit when a Turns Out concept uses PK. Posted reels are untouched.
 - Lesson: a kit's own text must never contain its begin or end marker (kit-inline cuts at the first end marker it finds).
 - Staged only, not committed.
+## 9 Dec 2026, 22:00 - owner chat: FIRST TASK for the Thu 10 Dec owner chat: move building to the evening before
+- CLAUDE.md has said "Build the evening before (early morning at the latest)" since 4 Dec, and the week plan (Wed 9 - Tue 15) is approved. Yet the "Owner: daily start" task (trig_01VPT6yKXwaiURcZNUyYqkk8) runs at 04:11 IST and builds the SAME day's reels. On 9 Dec this left no slack: all three reels were reworked after 14:00. The client asked (9 Dec, 22:00) why we are not starting the day before.
+- The 9 Dec owner chat could not change scheduled tasks: it was at the session-chain limit.
+- THU 10 DEC OWNER CHAT, do this right after starting today's builders:
+  1. create_trigger "Owner: evening build", CRON_TZ=Asia/Kolkata 41 19 * * *, a fresh session per firing. Its prompt is the daily-start prompt, changed to build TOMORROW's rows: start the 3 builders at 19:41, take the scripts (CLEAR), stills and detail stills to approval that evening, and run the drafts, reviews and renders overnight or by early morning, so all three are READY well before 13:30 IST.
+  2. update_trigger trig_01VPT6yKXwaiURcZNUyYqkk8: keep 04:11 as the morning check (status of the evening builds, reminders, 14:00 post call). It starts builders only for any of today's reels that have none.
+  3. Add both prompts' new rules: builders use scripts/kit/premium.js (design/premium-kit.md); the reviewer compares against tech-mini-ports and critic 0c and 0d; the owner chat checks its own cost every 2 hours.
+  4. Write the change into design/runbook-studio.md "Weekly rhythm".
+- The first evening build is Thu 10 Dec at 19:41, for the Fri 11 reels.
+
