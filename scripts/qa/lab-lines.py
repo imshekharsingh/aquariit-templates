@@ -102,7 +102,8 @@ def owner_checks(m, channel, mode):
     web = channel == 'web'; hard = 'FAIL' if web else 'WARN'; soft = mode if web else 'WARN'
     L = []
     if m.get('move_s') is not None:
-        L.append(f'OWNERCHECK N7 {"PASS" if m["move_s"] <= 0.45 else hard}: median move {m["move_s"]:.2f} s (rule 0.3-0.4 s with a crisp ease; limit 0.45 s; owner 28 Nov)')
+        # 9 Dec 2026 (client): detail moves at 0.3-0.4 s were too quick to notice; detail reveals now run 0.6-0.9 s with a hold, so N7 reports only (WARN) until it is re-tuned on the new reels
+        L.append(f'OWNERCHECK N7 {"PASS" if 0.3 <= m["move_s"] <= 0.9 else "WARN"}: median move {m["move_s"]:.2f} s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)')
     else:
         L.append('OWNERCHECK N7 not measured: no moves found')
     if m.get('sync_ms') is not None:
