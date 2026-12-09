@@ -20,29 +20,29 @@
    null,
    4.3,
    9.25,
-   13.25
+   13.15
   ]
  },
  "qa": {
   "focus": {
    "demo": [
-    75,
-    450,
-    435,
-    700
+    24,
+    286,
+    516,
+    864
    ],
    "subject": [
-    75,
-    450,
-    435,
-    700
+    24,
+    286,
+    516,
+    864
    ],
    "from": 0.0,
    "to": 3.0
   },
   "subs": [
-   0.71,
-   0.765
+   0.243,
+   0.29
   ]
  },
  "caption": "Why does your phone have three cameras? Because none of them can zoom. 📷\n\nA phone lens is fixed, so the phone swaps lenses instead: 0.5x is the 13 mm Ultra Wide, 1x is the 24 mm main camera, and 5x is the 120 mm Telephoto.\n\nA 120 mm lens is far too long for a phone this thin, so the 5x uses a tetraprism: the light is folded inside the body before it reaches the sensor.\n\nSource: Apple, iPhone 16 Pro Tech Specs (support.apple.com/en-us/121031), Camera, read 9 Dec 2026: 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, ƒ/2.8, 20° field of view, tetraprism design. The phone is drawn by us as an example.\n\nWhich lens do you use most? 👇 Send this to the friend who always zooms in.",

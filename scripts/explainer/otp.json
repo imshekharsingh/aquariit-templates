@@ -2,7 +2,7 @@
  "name": "showreel-64-otp",
  "seek": "scripts/explainer/otp.html",
  "style": "Client-approved action plan (week plan Wed 9 web), dark day (rules-web 8): ONE phone sign-in screen (81 % of the width) on a near-black lit ground, ONE lime accent (hue about 95), red only on the fault; beats: BROKEN (six empty boxes, a text with 482913 slides down and away), BY HAND (taps on the keypad, a wrong digit shakes the boxes red), FIX (rewind, the code card <input autocomplete=\"one-time-code\"> clicks onto the boxes, it comes in big and docks), PAYOFF (the same text, the code waits above the keyboard, one tap ripples it into all six boxes, Verify goes green and presses: Signed in), then the loop to frame 0.",
- "dur": 18.6,
+ "dur": 19.2,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -56,7 +56,7 @@
   "textclear_ok": [
    [
     0,
-    18.6,
+    19.2,
     "one component on purpose: the text message banner slides over the screen's title rows as the real banner does; the code card sits over the sub line it replaces"
    ]
   ]
