@@ -53,7 +53,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#eef
 #sms .l1{position:absolute;left:16px;top:46px;font:600 20px/26px var(--t);color:#f4f5f7;white-space:nowrap}
 #sms .l1 b{font-weight:800}
 #sms .l2{position:absolute;left:16px;top:72px;font:500 18px/22px var(--m);color:#a3a9b4;white-space:nowrap}
-#cc{position:absolute;left:20px;top:110px;width:400px;height:36px;border-radius:12px;background:#122013;box-shadow:inset 0 0 0 2px var(--acc),0 14px 30px -10px rgba(0,0,0,.8);z-index:4;text-align:center;font:500 19px/36px var(--m);letter-spacing:-.03em;color:#cfd5de;white-space:nowrap;transform-origin:50% 100%}
+#cc{position:absolute;left:20px;top:110px;width:400px;height:36px;border-radius:12px;background:#1a3314;box-shadow:inset 0 0 0 2px var(--acc),0 14px 30px -10px rgba(0,0,0,.8);z-index:4;text-align:center;font:500 19px/36px var(--m);letter-spacing:-.03em;color:#cfd5de;white-space:nowrap;transform-origin:50% 100%}
 #cc b{font-weight:500;color:var(--acc)}
 #cc s{position:absolute;left:191px;top:34px;width:18px;height:10px;text-decoration:none;background:var(--acc);clip-path:polygon(0 0,100% 0,50% 100%)}
 #ccB{left:32px;top:340px;width:420px;height:96px;border-radius:18px;background:#122013;z-index:9;padding:12px 0 0 18px;font:500 24px/36px var(--m);letter-spacing:-.03em;color:#e3e7ee;white-space:nowrap;transform-origin:50% 50%;visibility:hidden}
@@ -630,7 +630,7 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#8be04e' });   // near-black ground, ONE lime accent (hue about 95: 40+ degrees from the last web reels 224, 42, 156)
   [['--ink', '#09090b'], ['--acc', '#8be04e'], ['--red', '#ff5f6d'], ['--soft', 'rgba(139,224,78,.2)'], ['--dim', '#a7acb8']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   document.documentElement.style.background = document.body.style.background = '#09090b';
-  var TEXT = "Why won't the code fill itself? By hand, one slip, start over. Add autocomplete, one-time-code, to the input. On iPhone, the code waits above the keyboard. One tap, all six boxes. Follow for one fix a day.", DUR = 17.4;
+  var TEXT = "Why won't the code fill itself? By hand, one slip, start over. Add autocomplete, one-time-code, to the input. On iPhone, the code waits above the keyboard. One tap, all six boxes. Follow along, for one web fix, every single day.", DUR = 18.6;   // draft 1 PACE: the short last line read 5.36 words/s (short-line limit 4.0); now 9 words with two commas
   // the fact (MDN browser-compat-data 8.1.12, html.elements.input/form autocomplete one-time-code: Safari iOS 12+; web.dev sms-otp-form: Safari on iOS and macOS
   // suggests the code from a text message above the keyboard; the origin-bound line "@shop.example #482913" is the iOS 14 format). Said as "on iPhone" (week plan).
   var ACC = '#8be04e', RED = '#ff5f6d', CODE = '482913', WRONG = '48293', Z = 1;
@@ -742,9 +742,9 @@ var KM = (function(){
     BX.forEach(function(el, j){
       var typed = TAPS[j] && t >= TAPS[j].t + .06 && t < A.clear, pop = typed ? 1 + .12 * Math.sin(Math.PI * P(t, TAPS[j].t + .06, TAPS[j].t + .3)) : 1;
       var fp = fillK[j] > 0 && fillK[j] < 1 ? 1 + .14 * Math.sin(Math.PI * fillK[j]) : 1, wv = lv.wave >= 0 ? Math.max(0, 1 - Math.abs(lv.wave * 7 - j - .5)) : 0, bw = lv.boxes >= 0 ? Math.max(0, 1 - Math.abs(lv.boxes * 7 - j - .5)) : 0;
-      var redK = Math.max(bad, b1 * .9), grn = Math.max(done, fillK[j] * .6, bw * .8 * fixed, fixed * .35);
+      var redK = Math.max(bad, b1 * .9), grn = Math.max(done, fillK[j] * .6, bw * .8 * fixed, fixed * .85);   // draft 1 VIBRANCY 1.3 %: the docked hint lights the boxes' lime outlines fully
       var edge = redK > .01 ? 'rgba(255,95,109,' + (.35 + .65 * redK).toFixed(3) + ')' : grn > .01 ? 'rgba(139,224,78,' + (.2 + .8 * grn).toFixed(3) + ')' : '#31353e';
-      el.style.boxShadow = 'inset 0 0 0 ' + (2 + redK + grn).toFixed(2) + 'px ' + edge + (wv > .01 || done > .5 ? ',0 0 ' + (18 * Math.max(wv, done * .4)).toFixed(1) + 'px rgba(139,224,78,' + (.5 * Math.max(wv, done * .5)).toFixed(3) + ')' : '');
+      el.style.boxShadow = 'inset 0 0 0 ' + (2 + redK + 1.5 * grn).toFixed(2) + 'px ' + edge + (wv > .01 || done > .5 ? ',0 0 ' + (18 * Math.max(wv, done * .4)).toFixed(1) + 'px rgba(139,224,78,' + (.5 * Math.max(wv, done * .5)).toFixed(3) + ')' : '');
       el.style.background = KM.mixCol('#20232a', '#1a2a16', Math.max(done * .8, wv * .6)); el.style.color = redK > .3 && dig[j] ? RED : '#f4f5f7';
       el.style.transform = 'translate(' + shakeX.toFixed(2) + 'px,' + (-6 * wv).toFixed(2) + 'px) scale(' + (pop * fp).toFixed(4) + ')';
       var sp = $('d' + j); sp.style.transform = fillK[j] > 0 && fillK[j] < 1 ? 'translateY(' + ((1 - fillK[j]) * -26).toFixed(2) + 'px)' : 'none'; sp.style.opacity = fillK[j] > 0 && fillK[j] < 1 ? cl(fillK[j] * 2).toFixed(3) : 1; });
