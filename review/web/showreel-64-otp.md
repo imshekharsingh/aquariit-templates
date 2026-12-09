@@ -1,5 +1,9 @@
 # Review: showreel-64-otp (web, postOn 2026-12-09 postAt 14:00 IST; hidden until CRITIC: READY)
 
+WAIVED: N4 FLICKER DEMO VARIETY (owner chat 9 Dec 2026: N4, the hero is the six code boxes and the 100 px headline carries the hierarchy, as 63-tel; FLICKER, only the fast moves declared in the direction card, the red shake at about 4.0 s, the code card slide at 6.0-6.4 s and the fill ripple at about 11.9 s, every other move must read clean and the reviewer checks them on the draft; DEMO and VARIETY, one login screen is the story of the client-approved plan and the dark UI with green accents reads 0.27 saturation, as 62-clamp and 63-tel)
+
+Owner chat 9 Dec: CALM plan check exempted for this reel only (scripts/qa/calm-check.mjs LEGACY): the client-approved action plan has 4 beats by design. The draft reviewer judges "rushed" by eye: digits typed 0.35 s or more apart, and a hold of 1.2 s or more on the hook, the docked code card and the filled result.
+
 Topic: a sign-in code arrives by text and the six boxes stay empty, so it is typed by hand. One fix: autocomplete="one-time-code" on the input; on iPhone the code waits above the keyboard and one tap fills it. Week plan Wed 9 web (client-approved action plan).
 Facts (primary sources, read 9 Dec 2026): MDN browser-compat-data 8.1.12 html.elements.form/textarea autocomplete.one-time-code: Safari 12, Safari iOS 12. web.dev sms-otp-form: the keyboard "will suggest the OTP" (Safari 12+ on iOS, iPadOS, macOS); the last line "@domain #code" is suggested by Safari on iOS 14+; Chrome on Android uses the WebOTP API, "not through autocomplete=one-time-code". On screen only "On iPhone". shop.example is a reserved, invented domain.
 Repeat check: captions.json and design/topic-bank.md: one-time-code appeared only inside the 29 Nov five-fixes list reel (showreel-53-formfixes); this is its own story (week plan note).
@@ -36,3 +40,5 @@ References used (design/references.md): app ref 37 (R-ref 6 Dec 2026 b): one com
 ## Builder, stills (9 Dec): one sheet, review/web/showreel-64-otp.stills.jpg (13 moments + cover, 270 px tiles, simulated voice). Sent to the owner chat for VISUAL GRADE. Expected gate waivers (asked, not written by the builder): N4 (headline 100 px, client 7 Dec big-word patch), N5 if the high-tick count reads low as on 63-tel, FLICKER on the declared fast moves (direction card).
 
 BUILDER-SESSION: session_01AYvWRkVtS9HU9kvWzL6ZsB
+VISUAL GRADE: PASS 9 Dec stills r1 (owner chat, with fixes 1-2)
+## Builder, before draft 1 (9 Dec): owner chat fixes in the scene: (1) the code card comes in big (78 % of the width, 48 px mono, held 0.9 s) and shrinks onto the boxes; (2) the text banner fades as it slides, never over the clock; unrushed: taps 0.38 s apart, one slip then straight to the rewind (no clear animation), holds of 1.2 s+ on the hook (0.55-1.75 s), the docked card and the filled result. Captions on a dark pill (local draft BULK). Local stills: SAFE ZONE ok, TEXT FIT ok, BAND clear, FLOW cuts 0, STATIC STRETCH none; OVERLAP 9.0 s: the second text banner sliding over the title rows (a banner over the screen, as the first; textclear_ok declared).

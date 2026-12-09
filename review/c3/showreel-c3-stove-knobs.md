@@ -1,0 +1,28 @@
+# Review: showreel-c3-stove-knobs (c3, postOn 2026-12-09 postAt 14:00 IST)
+
+Built 9 Dec 2026 by one builder from the client-approved action plan (week plan, Turns Out Wed 9) on the push-door method. Scene scripts/channel3/design/stove-knobs.js (built to scripts/channel3/stove-knobs.html), config scripts/channel3/stove-knobs.json, direction card review/c3/showreel-c3-stove-knobs.direction.md, stills review/c3/showreel-c3-stove-knobs.stills.jpg.
+
+1. Topic: PASS: the wrong burner lights (everyone with a 4-knob stove has done it); not a repeat (no stove, knob or burner topic in captions.json or design/topic-bank.md; push-door's builder listed it as an unbuilt candidate on 6 Dec); one fix (knobs laid out like the burners); invented, no brand or logo, a generic drawn hand, no person (design/safety.md)
+2. Frame 0: PASS: SUBJECT FILL 67 % at frame 0 (stills.mjs, the stove body); HOOK clear of the subject; the hand turns the 2nd knob, the front-right flame lights at 0.42 s, vermilion ring by 0.5 s, "?" on the cold pan by 0.8 s; cover 1.0 s
+3. Safe zone: PASS: SAFE ZONE ok on every beat; one listing at 16.5 s is the next stove's hook sliding in during the 0.5 s loop pan
+4. No overlap: PASS: OVERLAP none; BAND clear
+5. Motion: PASS: STATIC STRETCH none (least change 1.7 at 1 s, median 4.1); EMPTY FRAMES none; TEXT FIT all inside
+6. Subtitles: PASS: one line, 4 words at most, 68 px Inter Tight 600 on an ink pill at y 74.8 %; sentence 1 is the hook on screen; SUBTITLES ok
+7. Voice: PASS: PREFLIGHT voice 131 letters, 5 sentences, about 12.3 s with 3.15 s of breaths, fits 17 s; HOOK PACE 6 words ok; PRONUNCIATION no unchecked words; C3 SCRIPT CHECK 0 problems; 33 words = 1.94 words/s; commas, no colons
+8. Sound: PASS (plan; levels on the draft): sting; 4-tick ratchet + click per knob turn; gas whoomp per ignition; stamp on the ring; land on the ?; rising ticks per named knob and burner; rustle per line draw; swap rustle + land on the slide; shimmer + snap on the untangle; riser + reveal on the right flame; bubbling rustle; done chime on "match"; swish on the loop pan; bed DT.score gain .3
+9. Payoff: PASS (stills): the hand turns the knob where the pan is; flame under the pan, bubbles, steam; "Knobs that match." over it; slide to the next stove = frame 0
+10. Facts: PASS: NN/g "Natural Mappings" fetched by the Sources workflow (run 48223391154): a typical stovetop with a 2x2 grid of burners and one row of knobs makes it difficult to guess which knob controls each burner; controls that mimic the burner layout fix it. No number or date on screen. The script never says every stove is wrong.
+11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-09, postAt 14:00, hidden true, concept, aiLabel false); 6 keywords, 5 hashtags, 2 sources
+12. Review file: PASS: this file and the direction card with its stills line
+13. After the render: PENDING
+14. Cuts: PASS (stills, FLOW on the draft): 0 cuts; declared moves: the knob row -> square morph, the loop matchMove
+15. Dead runs: PENDING (draft)
+16. Continuity: PENDING (draft)
+17. Strobes: PENDING (draft)
+18. Element sound (web): n/a (Turns Out)
+19. Journey: PASS: one stove, framings joined by moves: whole stove, in on the knob row, up to the burners, out for the spaghetti and the slide, toward the pan, out for the end line, along the counter to the next stove
+20. Depth and life: PASS: back (blurred jar, paper grain), hero (stove with contact shadow), front (blurred wooden spoon at 2x parallax, the hand, the steam); flame flicker, bubbles and steam always moving after the payoff
+
+VISUAL GRADE: PENDING (owner chat)
+Draft: PENDING
+Critic: PENDING
