@@ -34,3 +34,17 @@ SCRIPT (for owner chat CLEAR check): What if your earbuds case could take notes?
 
 Waiting for: owner chat CLEAR on the script, VISUAL GRADE, DETAIL STILLS approval. Draft 1 tomorrow morning.
 SCRIPT: CLEAR (owner chat 9 Dec 2026). DETAIL STILLS: APPROVED 2026-12-09 ON ONE HARD CONDITION (owner chat): every fact (the product name Nothing Ear (note), the 8 Dec launch, the record button on the case, two mics, voices up to 16 ft, the app transcribing to text) must be confirmed on Nothing's official page (us.nothing.tech/products/ear-note) through the Sources workflow BEFORE the draft. Tonight the facts come only from search snippets, because the network blocked nothing.tech. If any fact does not match, fix the script; if the product cannot be confirmed, do not draft: message the owner chat and use the week plan's fallback. The case is drawn as an illustration, not a copy of Nothing's design; make no claim about its look.
+
+## COMPOSITION REVIEW (independent, 9 Dec night)
+Judged each stills frame as one poster at phone size, against tech-mini-ports (one hero, one accent, one light).
+Verdict: PREMIUM AS A WHOLE: no. COMPOSITION: 6/10.
+The case is a strong hero (brushed body, glass lid, one light), but up to five floating word chips (several half-faded ghosts), the A/S/L column, a mono "up to 16 ft" chip and the transcript card crowd the top half; the chips share the RECORD/TALK pill style, so they compete with the hero. This is exactly the "fine alone, not together" problem.
+EXACT FIXES (no change to story or script):
+1. Floating word chips: at most 2 visible at once; remove every ghost chip under 50 % opacity; run them on one lane between 34 % and 46 % y, x 30-80 %, never crossing the lid top. Restyle them as outline pills (no fill, 1px rgba(242,239,237,.28), text #f2efed at 80 %) so they read secondary to the solid RECORD/TALK pills.
+2. Hero case: width 72 % -> 78 %, centred on x 50 % (now about 53 %), lid top at 52 % y, body bottom at 80 % y; the bottom 18 % is empty dark today while the top is crowded.
+3. A/S/L column: 44 -> 32 px circles, inactive at 55 % opacity, left edge on the headline's left edge; the active speaker ring is the only #ff5a4e element in the column.
+4. Transcript card: top at 26 % y (4 % below the subline; now it touches it), same width and centre axis as the case (x 11-89 %), the lid's corner radius and shadow, so card and case stack as one object.
+5. Palette: one red. Use #ff5a4e solid and #ff5a4e at 40 % for every glow, mic ring and waveform; remove #ff8a7a, #ff7a6b, #ffb8b0 tints and the amber #ffc247.
+6. 16 ft beat: remove the "up to 16 ft" mono chip (it repeats the headline); the arc stays, 2px #ff5a4e at 50 %.
+7. Headline handovers: no 50 % grey headline states ("Ear (note)", "Text."); swap at 100 % with a 0.2 s slide, so no frame shows a muddy title.
+Motion: lid open, buds and the card rising out of the case are connected moves; the chips drifting in three directions break that, which fix 1 solves.
