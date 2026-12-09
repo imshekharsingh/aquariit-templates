@@ -1,26 +1,26 @@
 {
  "name": "showreel-tech-three-cams",
  "seek": "scripts/explainer/tech-three-cams.html",
- "style": "Tech look v2 (rules-tech L2, T6 cool blue key for a phone) built to the mini-ports outcome: one real-looking phone back in 3D at 67 % of the width, its three lenses light in turn as one street scene above zooms at the real ratios (13 / 24 / 120 mm), the phone turns and its back glass hinges open to show the tetraprism folding the light to a sensor on its side, a sideways push to three compare cards (zoom, field-of-view wedge, focal length), and back to frame 0. One accent: lens blue #7fb8ff.",
- "dur": 17.1,
+ "style": "Tech look v2 (rules-tech L2, T6 cool blue key for a phone) built to the mini-ports outcome, reworked 9 Dec under the builder brief: one real-looking phone back in 3D whose camera bump builds itself part by part from 0 s (plate, rings, glass, LiDAR, flash, tags); its lenses take over in turn (each with one light sweep) as one street scene above zooms at the real ratios (13 / 24 / 120 mm); a real zoom lens telescopes beside it for 'can't zoom like a real camera'; the back glass hinges open, a straight 120 mm tube overflows the body and folds into the tetraprism, a bold beam bounces 4 times to the sensor; a sideways push to three compare cards (zoom, field-of-view wedge, focal length, MP) and one smooth zoom across them; back to frame 0. Premium craft: rim lights, anodised and brushed metal, coated glass, soft contact shadows. One accent: lens blue #7fb8ff.",
+ "dur": 20.0,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,
  "grain": 2,
  "vignette": false,
- "cover": 0.4,
+ "cover": 1.2,
  "palette": "black",
  "voice": {
-  "text": "Why do phones have three cameras? Each lens can't zoom. So the phone swaps lenses, ultra wide, main, then telephoto. A long lens won't fit, so a prism folds the light. Three lenses, working together as one zoom.",
+  "text": "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches to a different lens as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.",
   "voice": "af_heart",
   "speed": 1,
-  "gap": 0.25,
+  "gap": 0.55,
   "at": [
-   0.45,
+   0.25,
    null,
-   4.3,
-   9.25,
-   13.15
+   null,
+   null,
+   null
   ]
  },
  "qa": {
@@ -45,7 +45,7 @@
    0.288
   ]
  },
- "caption": "Why does your phone have three cameras? Because none of them can zoom. 📷\n\nA phone lens is fixed, so the phone swaps lenses instead: 0.5x is the 13 mm Ultra Wide, 1x is the 24 mm main camera, and 5x is the 120 mm Telephoto.\n\nA 120 mm lens is far too long for a phone this thin, so the 5x uses a tetraprism: the light is folded inside the body before it reaches the sensor.\n\nSource: Apple, iPhone 16 Pro Tech Specs (support.apple.com/en-us/121031), Camera, read 9 Dec 2026: 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, ƒ/2.8, 20° field of view, tetraprism design. The phone is drawn by us as an example.\n\nWhich lens do you use most? 👇 Send this to the friend who always zooms in.",
+ "caption": "Why does your phone have three cameras? Because a thin phone lens can't zoom like a real camera. 📷\n\nSo the phone switches to a different lens as you zoom: 0.5x is the 13 mm Ultra Wide, 1x is the 24 mm main camera, and 5x is the 120 mm Telephoto.\n\nThe longest lens won't fit in a phone this thin, so the 5x uses a tetraprism: the light is folded inside the body before it reaches the sensor. Together, the three lenses feel like one smooth zoom.\n\nSource: Apple, iPhone 16 Pro Tech Specs (support.apple.com/en-us/121031), Camera, read 9 Dec 2026: 48MP Fusion 24 mm; 48MP Ultra Wide 13 mm, 120° field of view; 12MP 5x Telephoto 120 mm, ƒ/2.8, 20° field of view, tetraprism design. The phone and the zoom lens are drawn by us as examples.\n\nWhich lens do you use most? 👇 Send this to the friend who always zooms in.",
  "keywords": [
   "iphone camera",
   "three cameras phone",
@@ -68,5 +68,5 @@
    "note": "Apple, iPhone 16 Pro - Tech Specs, Camera, read 9 Dec 2026: '48MP Fusion: 24 mm, ƒ/1.78 aperture'; '48MP Ultra Wide: 13 mm, ƒ/2.2 aperture and 120° field of view'; '12MP 5x Telephoto: 120 mm, ƒ/2.8 aperture and 20° field of view ... tetraprism design'. (The US marketing specs URL apple.com/iphone-16-pro/specs now shows the iPhone lineup page.) The main card's wedge is drawn to scale from 24 mm; no number is shown for it because Apple does not list it."
   }
  ],
- "max_len": 19.5
+ "max_len": 20
 }
