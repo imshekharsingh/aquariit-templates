@@ -4849,14 +4849,14 @@
    "firstSecondTension": "yes",
    "hero": "one phone sign-in screen whose six code boxes fill by hand, fail, then fill in one tap",
    "hookType": "question",
-   "lengthS": 19.2,
+   "lengthS": 19.4,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.2
   },
-  "hidden": true
+  "hidden": false
  },
  "showreel-c3-stove-knobs": {
   "channel": "c3",
