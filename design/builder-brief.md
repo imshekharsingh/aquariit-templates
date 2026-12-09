@@ -13,6 +13,11 @@ Read first, briefly:
 What matters most to the client:
 - The design does justice to the reel: real action on screen, beat by beat, as in the plan. Nothing lying still. The key change is the biggest thing on screen.
 - Tech target: the 7 Dec showreel-tech-mini-ports, where a real-looking object physically changes (folds, turns, opens) and things are compared.
+- REACH RULES (design/reach-audit-2026-12-09.md and design/market-study-2026-12-09.md, 9 Dec):
+  - Frame 0 shows ONE fault already happening, filling the frame. Not a list, and not a fault the viewer has to imagine. Skip in the first 3 s decides reach: reels under 46 % skip reached 1,000+, reels over 49 % about 120.
+  - Make a visible change every 1.5-2 s. A detail reveal (0.6-0.9 s) plus its hold (0.8 s) fits that rhythm; no stretch over 2.5 s without a new change.
+  - End on a payoff people would SEND to someone, such as a fix they can use or a surprising fact. Sends per reach are the signal Instagram names.
+  - No "N fixes" list formats on web.
 - CLEAR SCRIPT (client, 9 Dec; it overrides any word-count squeeze): every line is a full plain sentence that a stranger who has never heard of the topic can follow on one listen. Say the problem, then the fix, then what the viewer gets. No fragments, no comma lists, no code read aloud as a label.
   - Bad (9 Dec web): "By hand, one slip, start over." "Add autocomplete, one-time-code, to the input." "One tap, all six boxes."
   - Good: "Typing the code by hand, one wrong digit means starting over." "Add autocomplete equals one-time-code to the input field." "One tap, and all six boxes fill in."
