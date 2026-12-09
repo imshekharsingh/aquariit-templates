@@ -2834,3 +2834,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Lesson: a sideways push of a set that holds a CSS 3D object (here the phone) trips FLICKER A B A at 30 fps even with motion blur; mini-ports passed with a 60 fps render and its own blur shaping. Next time test the push with the local 30 fps FLICKER port before the first draft.
 - Left: the owner chat decides between a FLICKER waiver for the two declared push windows (rules gap (a)) or skip. No render dispatched.
 
+## 2026-12-09 · claude/three-cams-waiver-restore · Builder: tech three-cams DRAFT PASS
+- The builder's conflict resolution (git checkout --ours on the review file) dropped the owner chat's WAIVED: FLICKER line (#2621); draft 3 ran without it. Restored as the first WAIVED line; the same build re-ran: DRAFT: PASS 493e6dd8 (run 48233280119). PREFLIGHT-ALL --write PASS.
+- Lesson: never resolve a conflict on a review file with --ours or --theirs; merge the lines by hand (other sessions write WAIVED and grade lines there).
+- Next: the owner chat starts the reviewer on the draft and dispatches the one render. captions.json stays hidden until CRITIC: READY.
+
