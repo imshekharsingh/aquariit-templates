@@ -841,8 +841,8 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7fb8ff' });   // graphite ground with a faint cool key (T1, T6: cool blue for a phone), one accent
   [['--ink', '#121417'], ['--dim', '#a7afb8'], ['--acc', '#7fb8ff']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script, owner chat 9 Dec), 47 words; facts: Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031), read 9 Dec 2026
-  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches lenses as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 18.35;
-  var AT = [0.25, null, null, null, null], GAP = .8;   // the config's voice.at and voice.gap: one even breath after every sentence
+  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches lenses as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 18.25;
+  var AT = [0.25, 3.0, 6.8, 9.9, 14.6], GAP = .8;   // the config's voice.at: every sentence pinned to the passing draft (run 48286040733)   // the config's voice.at and voice.gap: one even breath after every sentence
   var ACC = '#7fb8ff', IO = E.inOut3, TAU = Math.PI * 2, EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;
   var V, PH, A = {}, LAST = {}, SH = 540;
   var ZF = [1, 24 / 13, 120 / 13], LZ = ZF.map(Math.log), C0 = [250, 76];   // the three lenses' real ratios (13 / 24 / 120 mm), the 5x target (the clock)
@@ -863,8 +863,8 @@ var KM = (function(){
   for (var bi = 1; bi < BEAM.length; bi++) BL.push(BL[bi - 1] + Math.hypot(BEAM[bi][0] - BEAM[bi - 1][0], BEAM[bi][1] - BEAM[bi - 1][1]));
   var LB = BL[BL.length - 1], BF = [BL[2] / LB, BL[3] / LB, BL[4] / LB, BL[5] / LB];
   // simulated words when no voice is handed in: the real voice's measured rate (draft 48279843868: about 0.063 s a letter, a breath of gap + 0.3 s)
-  function fakeWords(){ var T = TEXT.split(/\s+/), t = AT[0] + .04, o = [];
-    T.forEach(function(w, i){ if (i > 0 && /[.?!]$/.test(T[i - 1])) t += GAP + .3; var d = Math.max(.12, w.replace(/[^A-Za-z]/g, '').length * .063); o.push({ w: w.replace(/[^\w'-]/g, ''), s: t, e: t + d }); t += d + (/,$/.test(w) ? .15 : 0); });
+  function fakeWords(){ var T = TEXT.split(/\s+/), t = AT[0] + .04, o = [], sn = 0;
+    T.forEach(function(w, i){ if (i > 0 && /[.?!]$/.test(T[i - 1])) { sn++; t = Math.max(t + .4, AT[sn] || 0); } var d = Math.max(.12, w.replace(/[^A-Za-z]/g, '').length * .063); o.push({ w: w.replace(/[^\w'-]/g, ''), s: t, e: t + d }); t += d + (/,$/.test(w) ? .15 : 0); });
     return o; }
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
   var KF = [];   // zoom keyframes: [t0, duration, target log-zoom]
@@ -1067,7 +1067,7 @@ var KM = (function(){
       var pass = A.one + .45 * i, lit = .85 * SE(P(t, A.one - .35, A.one + .1)) * SE(1 - Math.abs(dpos - 149 * i) / 120);   // fades in over 0.45 s (no one-frame pop)
       if (t < A.ch3) lit = 0;
       cd.querySelector('.on').style.opacity = lit.toFixed(3); sweep(cd.querySelector('.sw'), t, pass - .2, .9, 140);
-      var crr = 30 + cx + [0, 149, 298][i] + 140, qv = cl((486 - crr) / 24) * cl((crr - 140 - 6) / 24); ['.nn', '.zz', '.fv', '.mm', '.mp'].forEach(function(q){ var e = cd.querySelector(q); e.style.opacity = (q === '.fv' ? cl(wk * 1.5 - .5) * qv : qv).toFixed(3); }); cd.querySelector('.zz').style.color = KM.mixCol('#eef1f4', ACC, lit); }
+      var crr = 30 + cx + [0, 149, 298][i] + 140, qv = cl((486 - crr) / 24) * cl((crr - 140 - 6) / 24) * (1 - SE(P(t, A.loop - .1, A.loop + .15))); ['.nn', '.zz', '.fv', '.mm', '.mp'].forEach(function(q){ var e = cd.querySelector(q); e.style.opacity = (q === '.fv' ? cl(wk * 1.5 - .5) * qv : qv).toFixed(3); }); cd.querySelector('.zz').style.color = KM.mixCol('#eef1f4', ACC, lit); }
     // ---- the title slot: "Why 3?" -> "Fixed." -> "Switch." -> "Fold." -> "1 zoom." -> "Why 3?", each a 0.42 s roll in place ----
     var ns = nameState(t), swt = [0, A.ch1, A.ch2s, A.ch2, A.ch3, A.loop][ns === 0 && t >= A.loop ? 5 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .42), prev = ns === 0 ? 4 : ns - 1;
     (function(){ var a = NAMES[ns], b = NAMES[prev], k = rk2, A1 = $('hA'), B1 = $('hB'), hb = k < 1 ? b : '';

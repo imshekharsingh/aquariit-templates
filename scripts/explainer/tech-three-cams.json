@@ -2,7 +2,7 @@
  "name": "showreel-tech-three-cams",
  "seek": "scripts/explainer/tech-three-cams.html",
  "style": "Tech look v2 (rules-tech L2, T6 cool blue key for a phone) built to the mini-ports outcome, reworked 9 Dec under the builder brief: one real-looking phone back in 3D whose camera bump builds itself part by part from 0 s (plate, rings, glass, LiDAR, flash, tags); its lenses take over in turn (each with one light sweep) as one street scene above zooms at the real ratios (13 / 24 / 120 mm); a real zoom lens telescopes beside it for 'can't zoom like a real camera'; the back glass hinges open, a straight 120 mm tube overflows the body and folds into the tetraprism, a bold beam bounces 4 times to the sensor; a sideways push to three compare cards (zoom, field-of-view wedge, focal length, MP) and one smooth zoom across them; back to frame 0. Premium craft: rim lights, anodised and brushed metal, coated glass, soft contact shadows. One accent: lens blue #7fb8ff.",
- "dur": 18.35,
+ "dur": 18.25,
  "fps": 60,
  "blur": 3,
  "shutter": 0.25,
@@ -17,10 +17,10 @@
   "gap": 0.8,
   "at": [
    0.25,
-   null,
-   null,
-   null,
-   null
+   3.0,
+   6.8,
+   9.9,
+   14.6
   ]
  },
  "qa": {

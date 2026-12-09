@@ -59,4 +59,7 @@ DETAIL STILLS: APPROVED 2026-12-09 (owner chat: the bump builds by 1.0 s; glass 
 
 ## Builder, FLICKER fix (9 Dec, after draft run 48286040733: PACE PASS 2.61, ENDING PASS 1.5 s, FLICKER FAIL at 1.43, 5.63, 9.77, 12.47 s and later)
 - Reproduced locally at 30 fps (the same check, output-qa.py --only flicker): the bump sweep (1.5 s), the zoom-lens sweep (5.4 s), the beam flares (12.4 s), the card sweeps (16.2-17.2 s) and a one-frame pop of the card glow (16.03 s). Fixed by smoothing (direction card "FLICKER 9 Dec"). Local result: clean except the two declared sideways pushes (13.86-14.46 s and 17.55-18.15 s); for the owner chat to judge on the next draft.
-PREFLIGHT-ALL: PASS 2cb60123 (showreel-tech-three-cams, 37 s)
+
+## Builder, PINS (9 Dec, after draft run 48288195774: PACE failed on a 0.16 s breath)
+- voice.at pinned to the passing run's sentence starts [0.25, 3.0, 6.8, 9.9, 14.6] s; DUR 18.25 s (last word about 16.8 s); card labels fade as the loop push starts (a SAFE ZONE hit at the new loop time). Local stills checks all pass.
+PREFLIGHT-ALL: PASS bb1efb41 (showreel-tech-three-cams, 38 s)
