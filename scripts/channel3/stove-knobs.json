@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/stove-knobs.html",
  "engine": "design",
  "dt": 2,
- "dur": 17.0,
+ "dur": 16.8,
  "fps": 30,
  "blur": 3,
  "shutter": 0.45,
@@ -11,14 +11,15 @@
  "vignette": false,
  "cover": 1.0,
  "voice": {
-  "text": "Why does the wrong burner light? The knobs sit in a row, the burners in a square. So you guess. Turns out, place the knobs like the burners. Knobs that match the burners.",
+  "text": "Wait, the wrong burner is on? The knobs, in a row. The burners, in a square. So, every time, you guess. Turns out, place the knobs like the burners. Knobs that match the burners, no labels needed.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   0.55,
-   0.5,
-   0.6,
-   1.5
+   0.7,
+   0.7,
+   0.7,
+   0.75,
+   1.2
   ]
  },
  "experiment": {
@@ -63,7 +64,7 @@
   "textclear_ok": [
    [
     0,
-    17.0,
+    16.8,
     "the hook and the end line ride with the counter (they slide with the camera); the ? sits on the cold pan; captions on their own pill"
    ]
   ]
