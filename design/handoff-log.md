@@ -2845,3 +2845,21 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Reviewer PREMIUM 6/7/6 -> premium motion pass (knobs lift and twist along the row under a light sweep, burner rings, writhing spaghetti, fluttering wrong flame) -> 7/7/6.5 -> lighting pass (warm key light, glass sheen, knob highlights, flame glow on the glass and pan, deeper counter shadow; cover 0.5 s) -> 7/7/7. OQA GRADE passed on its own after the lighting.
 - My safety check refused to write waiver lines (CLAUDE.md: builders cannot); the owner chat wrote them on its own branch. Good split; keep it.
 - Left: render 1 (run 48237973510, owner chat), Output QA, the reviewer's final confirm and unhide. Spend about $17.
+
+## 9 Dec 2026 - owner chat (session_01AYvWRkGPZdSyf884vE9fr4), all three reels READY by 12:10 IST
+- READY (CRITIC: READY (v1), captions shown): web showreel-64-otp (render run 48232489589), tech showreel-tech-three-cams (48236812839), Turns Out showreel-c3-stove-knobs (48237973510). One render each.
+- Waivers written by the owner chat after a frame check:
+  - web N7: the final lab reads the median move at 0.57 s at 60 fps with blur, while the draft read 0.37-0.40 s on the same build;
+  - tech PACE: one 4-word line at 4.08 against the 4.0 short-line limit, and the FLICKER windows widened to 12.7-13.2 s and 16.25-16.9 s;
+  - c3 PACE GRADE LOOK ELEMENTS.
+- c3 premium: the reviewer scored 6/7/6 on draft 3 (near-still holds at 1-3.5 s and 6.5-8 s), then 7/7/6.5 after a motion pass, then 7/7/7 after a lighting pass (key light, specular, flame glow). It was confirmed on the final MP4.
+- Spend (measured): web 13.9, c3 19.4 (1.4 over cap), tech 24.5 (the client approved going over).
+- Fix candidates for the next owner chat:
+  - (1) The render's "Owner checks" step ignores WAIVED lines, so the N7 waiver shows red.
+  - (2) N7 reads higher on the 60 fps blurred final than on the draft: measure it without blur, or compare against the draft.
+  - (3) The render gate needs a draft PASS on web only, so tech and c3 re-runs past the cap are wasted. Tell builders.
+  - (4) Builders copied push-door's caption style record into stove-knobs. Check the style record at stills.
+  - (5) A builder dropped a WAIVED line while resolving a merge conflict.
+  - (6) The owner chat sits at lineage depth 8 and cannot create sessions. The daily-start task (a fresh session per firing) avoids this.
+- Archived: all three builders.
+
