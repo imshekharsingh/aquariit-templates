@@ -1,11 +1,12 @@
 # Review: showreel-c3-stove-knobs (c3, postOn 2026-12-09 postAt 14:00 IST)
 
+WAIVED: PACE (owner chat 9 Dec 2026: draft 3 read 2.72 words/s over the voice span vs 2.7, 0.02 over after the 7+ word rewrite; 2.26 words/s of reel; the reviewer judges by ear that no line is squeezed)
 Built 9 Dec 2026 by one builder from the client-approved action plan (week plan, Turns Out Wed 9) on the push-door method. Scene scripts/channel3/design/stove-knobs.js (built to scripts/channel3/stove-knobs.html), config scripts/channel3/stove-knobs.json, direction card review/c3/showreel-c3-stove-knobs.direction.md, stills review/c3/showreel-c3-stove-knobs.stills.jpg.
 
 1. Topic: PASS: the wrong burner lights (everyone with a 4-knob stove has done it); not a repeat (no stove, knob or burner topic in captions.json or design/topic-bank.md; push-door's builder listed it as an unbuilt candidate on 6 Dec); one fix (knobs laid out like the burners); invented, no brand or logo, a generic drawn hand, no person (design/safety.md)
 2. Frame 0: PASS: SUBJECT FILL 67 % at frame 0 (stills.mjs, the stove body); HOOK clear of the subject; the hand turns the 2nd knob, the front-right flame lights at 0.42 s, vermilion ring by 0.5 s, "?" on the cold pan by 0.8 s; cover 1.0 s
-3. Safe zone: PASS: SAFE ZONE ok on every beat; one listing at 16.5 s is the next stove's hook sliding in during the 0.5 s loop pan
-4. No overlap: PASS: OVERLAP none; BAND clear
+3. Safe zone: PASS: SAFE ZONE: ok on every beat; one listing at 16.5 s is the next stove's hook sliding in during the 0.5 s loop pan
+4. No overlap: PASS: OVERLAP: none (stills.mjs, 34 moments); BAND: clear on the 9 Dec retry sheet; the ? sits on the pan and the hook 50 px above the stove
 5. Motion: PASS: STATIC STRETCH none (least change 1.7 at 1 s, median 4.1); EMPTY FRAMES none; TEXT FIT all inside
 6. Subtitles: PASS: one line, 4 words at most, 68 px Inter Tight 600 on an ink pill at y 74.8 %; sentence 1 is the hook on screen; SUBTITLES ok
 7. Voice: PASS: PREFLIGHT voice 131 letters, 5 sentences, about 12.3 s with 3.15 s of breaths, fits 17 s; HOOK PACE 6 words ok; PRONUNCIATION no unchecked words; C3 SCRIPT CHECK 0 problems; 33 words = 1.94 words/s; commas, no colons
@@ -15,10 +16,10 @@ Built 9 Dec 2026 by one builder from the client-approved action plan (week plan,
 11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-09, postAt 14:00, hidden true, concept, aiLabel false); 6 keywords, 5 hashtags, 2 sources
 12. Review file: PASS: this file and the direction card with its stills line
 13. After the render: PENDING
-14. Cuts: PASS (stills, FLOW on the draft): 0 cuts; declared moves: the knob row -> square morph, the loop matchMove
-15. Dead runs: PENDING (draft)
-16. Continuity: PENDING (draft)
-17. Strobes: PENDING (draft)
+14. Cuts: PASS: FLOW: cuts 1 at the limit (one step of 25 at 11.3 s on the simulated voice, limit over 25): the gas catching under the pan at the payoff; declared moves: the knob row -> square morph and the loop matchMove; draft 3 POP PASS on the real MP4; scene frozen by the owner chat, flagged for the reviewer
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 96% (median step 0.9)
+17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): n/a (Turns Out)
 19. Journey: PASS: one stove, framings joined by moves: whole stove, in on the knob row, up to the burners, out for the spaghetti and the slide, toward the pan, out for the end line, along the counter to the next stove
 20. Depth and life: PASS: back (blurred jar, paper grain), hero (stove with contact shadow), front (blurred wooden spoon at 2x parallax, the hand, the steam); flame flicker, bubbles and steam always moving after the payoff
@@ -28,4 +29,6 @@ Draft: draft 1 FAIL 1d6de6b2 (run 48224564893, pre-grade scene): PACE (short lin
 Draft 2 (retry, run 48225519175): FAIL b33fd4ee on PACE only. Sentences: 0.0 s 6w 4.11/s FAST; 2.4 s 5w 5.43/s FAST; 4.3 s 5w 4.90/s FAST; 6.3 s 5w 4.39/s FAST; 8.5 s 8w 3.81/s ok; 12.0 s 8w 3.31/s ok; pauses 0.92, 0.96, 1.02, 1.06, 1.40 (all in range). Every other draft check passes (EDGES, FILL, ELEMENTS, DEAD, POP, VARIETY, N7, LOUD, SOUND, ENDING); WARN FLICKER (loop pan 16.0-16.5 s 49.9, 8.73-8.80 s 37.6), N4, N5 0.00 high ticks/s, N14 not listed. Cause: Kokoro reads any sentence of 6 words or fewer above the 4.0 short-line limit even with a comma (the 8-word lines read 3.3-3.8). Cap reached (1 draft + 1 retry): HELD and reported to the owner chat; no 3rd draft. The fix that would pass: every sentence 7+ words (the 4.5 limit applies), e.g. "Wait, why is the wrong burner on?" is 7 but V3 caps the first sentence at 6, so the first line needs a PACE waiver or a V3 exception.
 Draft 3 (owner chat GO, 9 Dec, within the approved $12-18): the 4 short lines rewritten as sentences of 7+ words, the spoken hook is one word ("Wait.": PACE does not time one-word lines, V3 caps the first sentence at 6, V1 allows one short sentence) while the full question stays on screen; 38 words, gaps 0.45 / 0.8 x3 / 1.15; nothing else changed.
 Draft 3 (run 48231578383): FAIL 9553b661 on PACE overall only: 38 words in 14.0 s = 2.72 words/s (limit 2.7). Every sentence ok: 1.0 s 7w 4.38; 3.1 s 7w 4.07; 5.6 s 7w 3.93; 8.6 s 8w 3.77; 12.1 s 8w 4.17 (limit 4.5); pauses 0.54, 0.76, 1.18, 1.38 (in range); ENDING 2.8 s before the end. All other checks PASS; WARN FLICKER (loop pan 16.0-16.5 s 49.9, 8.73-8.83 s 41.7), N4, N5 (0.00 high ticks/s). 3-draft cap reached: held, reported. The 0.02 would clear with one word cut (e.g. "Knobs that match the burners need no labels" -> "Matching knobs need no labels" is short; better cut "one" from "in one straight row" -> 6w short; so: a waiver of the 0.02, or gap 1 at 0.6 instead of 0.45).
+PREMIUM: animation 7/10 (t 6.9-8.4 the knobs slide into the square and the crossed red lines snap straight and blue), cleanliness 7/10 (t 0-1 one stove, one question, one red ring), premium 6.5/10 (t 11-13 flame under the pan with steam and the cobalt square); weakest: the drawn hand and the 16.0-16.5 s loop pan (FLICKER WARN 49.9). (builder self-score; the reviewer scores the MP4)
 Critic: PENDING
+PREFLIGHT-ALL: FAIL OQA-GRADE 1.0s cover 1.0 s: subject vs its surroundings 0.05 (at least 0.2; the fogged Taj 0.03); washed-out frames (black point over 0.3) 0 of 34 (0%, at most 20%) (+5 more)
