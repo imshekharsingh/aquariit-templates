@@ -2931,4 +2931,5 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   3. Add both prompts' new rules: builders use scripts/kit/premium.js (design/premium-kit.md); the reviewer compares against tech-mini-ports and critic 0c and 0d; the owner chat checks its own cost every 2 hours.
   4. Write the change into design/runbook-studio.md "Weekly rhythm".
 - The first evening build is Thu 10 Dec at 19:41, for the Fri 11 reels.
+- Addendum (client, 9 Dec 23:10): the morning task moves from 04:11 to 04:45 IST, after the 04:30 weekly reset (open-items 6b). Thu 10 owner chat: do it together with item 6.
 
