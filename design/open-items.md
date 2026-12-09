@@ -17,7 +17,6 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 ## Running now
 | # | item | started | due | cap |
 |---|---|---|---|---|
-| 4 | Premium kit (scripts/kit/premium.js): clean-edged materials, entrances, sweeps, indicators instead of hands, crisp render defaults. | 9 Dec 22:00 | 10 Dec 04:00 | $20 |
 | 5 | Daily start "Owner: daily start" 04:11 IST, builds the day's reels from the week plan. | 9 Dec | daily | $12-18 per reel |
 
 ## Scheduled changes (who does it, when)
@@ -36,6 +35,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | 12 | 4th channel idea (ref 28), on hold. | 8 Dec | Wed 16 Dec | Ask the client: still on hold? |
 
 ## Closed
+- 9 Dec: premium kit built and merged (scripts/kit/premium.js, design/premium-kit.md, demo review/kit/premium-kit.stills.jpg), about $10; new reels start from it with shutter 0.1 and grain 1. Limit: tech's three.js scenes use it only for labels and timing.
 - 9 Dec: three reels reworked to the new baseline and posted (web otp v3, tech three-cams v2, Turns Out stove-knobs v3).
 - 9 Dec: app Today screen simplified (#2648).
 - 9 Dec: 7 Dec play-button reel dropped (client).
