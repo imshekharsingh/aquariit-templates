@@ -11,7 +11,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 4. No overlap: PASS: OVERLAP: none; BAND: clear (the phone's hinged glass opens upward, away from the caption; TEXT CLEAR: ok, 69 moments)
 5. Motion: PASS: STATIC STRETCH: none (least change 2.0 at 4.5 s, median 3.6)
 6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; TEXT FIT: all text inside its box
-7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, fits (simulated end 15.6 s of 17.1 s); 35 words, 2.05 words/s of reel, commas not colons; hook 6 words
+7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, fits (simulated end 16.1 s of 17.1 s); 38 words, 2.2 words/s of reel, commas not colons; hook 6 words (retry: last line 7 words, at 13.25 s)
 8. Sound: PASS: the kit as mini-ports: 3-layer hero cues on every lens switch, the turn, the glass, the sensor and "one zoom"; micro ticks on rims, tags, rolls, beam bounces, wedges; riser and bed dip before the turn; ELEMENT SOUND 147 of 147 (100%)
 9. Payoff: PASS: three cards (.5x 13 mm 120°, 1x 24 mm, 5x 120 mm 20°) with field-of-view wedges, lit in turn on "one zoom" about 14.8-15.4 s; last frame = frame 0
 10. Facts: PASS: Apple iPhone 16 Pro Tech Specs, read 9 Dec 2026 (config sources and caption)
@@ -20,7 +20,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (8 declared: 5 zooms, the turn, 2 sideways pushes)
 15. Dead runs: PASS: FLOW: dead runs none
-16. Continuity: PASS: FLOW: continuity 58% (median step 0.7)
+16. Continuity: PASS: FLOW: continuity 48% (median step 0.6)
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 147 of 147 animated elements have a cue (100%): ok
 
@@ -29,3 +29,6 @@ PREMIUM: animation 7.5/10 (builder: one phone that physically changes: lenses li
 References used (design/references.md): the client's target reel showreel-tech-mini-ports (one object that changes on screen, compare at the end, sideways pushes, three depth layers). Patterns only.
 
 Stills: review/tech/showreel-tech-three-cams.stills.jpg (12 frames, checked at 270 px). Sent to the owner chat for VISUAL GRADE 9 Dec.
+
+Builder, draft 1 (9 Dec, run 48226840041, real voice): DRAFT: FAIL db179811. PACE: one pause 1.70 s (before the last line; limit 1.2 s); sentences 2.91 / 4.00 / 2.87 / 3.85 / 3.08 words/s, pauses 0.62 / 0.70 / 1.32 (payoff) / 1.70. FLICKER: one-frame jumps 5.4-15.3 at the zooms (1.9-2.8, 5.9-7.8 s), the glass (9.5 s), the cards (14.7-15.5 s) and the loop push (16.0 s). N14 PASS -7 ms, N7 PASS 0.37 s, N5 WARN 0.12, N4 WARN 50 %.
+Retry fixes (local 30 fps FLICKER port of output-qa.py: no flicker, no jump after the fixes): the last line 'Three lenses, working together as one zoom.' at 13.25 s (pause about 1.15 s); one continuous 0.5x -> 5x preview zoom (1.35 s) and slower swaps (0.95 / 0.6 / 1.0 s); the viewfinder readout switches per lens with a fade (no digits changing every frame); a lens vignette in the viewfinder; the lens glow gated smoothly; the rims fade out before 'Swap.'; the glass fades past 62 deg; the tag roll hides its swap; the cards no longer float (text snapped to pixels); the set slides in from the right at the loop (it jumped in at mid-frame); the wedges open in-out.

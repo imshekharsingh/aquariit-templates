@@ -11,7 +11,7 @@
  "cover": 0.4,
  "palette": "black",
  "voice": {
-  "text": "Why do phones have three cameras? Each lens can't zoom. So the phone swaps lenses, ultra wide, main, then telephoto. A long lens won't fit, so a prism folds the light. Three lenses, one zoom.",
+  "text": "Why do phones have three cameras? Each lens can't zoom. So the phone swaps lenses, ultra wide, main, then telephoto. A long lens won't fit, so a prism folds the light. Three lenses, working together as one zoom.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.25,
@@ -19,8 +19,8 @@
    0.45,
    null,
    4.3,
-   9.2,
-   13.75
+   9.25,
+   13.25
   ]
  },
  "qa": {
