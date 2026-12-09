@@ -4807,6 +4807,47 @@
   },
   "hidden": false
  },
+ "showreel-64-otp": {
+  "channel": "web",
+  "postOn": "2026-12-09",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "about": "Why won't the login code fill itself? Add autocomplete=\"one-time-code\" to the input: on iPhone, Safari offers the code from the text above the keyboard, one tap fills it.",
+  "caption": "Why won't the login code fill itself? 📲 The text arrives, the boxes stay empty, and you copy six digits by hand.\n\nThe fix is one attribute on the input:\n\n<input autocomplete=\"one-time-code\" inputmode=\"numeric\">\n\nOn iPhone, Safari then offers the code from the text right above the keyboard: one tap fills it. End the text with a line like \"@shop.example #482913\" so the code is tied to your site.\n\nSupport (MDN browser-compat-data): Safari on iOS 12+; the @domain line from iOS 14. On Android, Chrome uses the WebOTP API instead.\n\n💾 Save this for your next sign-in form, and send it to whoever builds yours.\n\nFollow for one web fix a day.",
+  "concept": "week plan Wed 9 web (client-approved action plan), dark day: one phone sign-in screen; six empty boxes as a text with 482913 slides in and away; typed by hand, a wrong digit shakes the boxes red; rewind, the code card <input autocomplete=\"one-time-code\"> clicks onto the boxes; the same text, the code waits above the keyboard, one tap ripples it into all six boxes, Verify goes green and presses; loop",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why won't it",
+    "fill?"
+   ],
+   "t": 12.6
+  },
+  "experiment": {
+   "id": "web-weekplan-action",
+   "change": "first reel built from the client-approved weekly action plan (beat by beat action, caps per reel)",
+   "vs": "showreel-63-tel"
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#frontenddev",
+   "#webdevelopment"
+  ],
+  "keywords": [
+   "one-time-code",
+   "autocomplete one-time-code",
+   "sms code autofill",
+   "otp input html",
+   "login code iphone",
+   "web dev tips",
+   "html forms"
+  ],
+  "palette": "black",
+  "style": "Client-approved action plan (week plan Wed 9 web), dark day (rules-web 8): ONE phone sign-in screen (81 % of the width) on a near-black lit ground, ONE lime accent (hue about 95), red only on the fault; beats: BROKEN (six empty boxes, a text with 482913 slides down and away), BY HAND (taps on the keypad, a wrong digit shakes the boxes red), FIX (rewind, the code card <input autocomplete=\"one-time-code\"> clicks onto the boxes), PAYOFF (the same text, the code waits above the keyboard, one tap ripples it into all six boxes, Verify goes green and presses: Signed in), then the loop to frame 0.",
+  "hidden": true
+ },
  "showreel-c3-stove-knobs": {
   "channel": "c3",
   "engine": "design",
