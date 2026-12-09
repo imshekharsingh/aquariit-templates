@@ -9,7 +9,7 @@
  "shutter": 0.45,
  "grain": 2,
  "vignette": false,
- "cover": 1.0,
+ "cover": 0.5,
  "voice": {
   "text": "Wait. The knobs sit in one straight row. But the burners sit in a square. So every time, you have to guess. Turns out, place the knobs like the burners. Knobs that match the burners need no labels.",
   "voice": "af_heart",
