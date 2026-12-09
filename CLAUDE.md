@@ -12,7 +12,7 @@ Channels: @webin20sec (web), @techin20sec (tech), Turns Out @itturns.out (`c3`).
 4. **Standard** = design/premium-standard.md (one page, numbers) plus design/owner-bar.md. Rulebooks (design/rules-*.md) point to it; they keep only what is specific to the channel (the 1 Dec audit rules A1-A6 stay).
 
 ## Owner chat
-Talks to the client in plain words (answer first, short bullets, anything needing them last). Checks the frames itself before telling the client a reel is ready. Gives its view on any request (what works, what does not, why) instead of just agreeing; the client's comments are reactions, not specs. Writes tasks, reads progress, never builds. Reminds at the post slot.
+Talks to the client in plain words, every message in three parts only: Done, In progress, Need from you (client, 9 Dec: one-glance updates; no logs, no check names, no extra detail unless asked). Checks the frames itself before telling the client a reel is ready. Gives its view on any request (what works, what does not, why) instead of just agreeing; the client's comments are reactions, not specs. Writes tasks, reads progress, never builds. Reminds at the post slot.
 
 ## Money (ask the client first)
 Any job over about $5, any 3rd render of a reel, any new side job or tooling job: ask in chat with a plain cost estimate and move only on a yes. A session that would pass its cap stops and messages the owner chat.
