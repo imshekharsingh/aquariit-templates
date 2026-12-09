@@ -26,7 +26,7 @@ Mandatory Gate items (design/mandatory.md; evidence from the local stills run of
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 147 of 147 animated elements have a cue (100%): ok
 
-PREMIUM: animation 7.5/10 (builder: one phone that physically changes: lenses light in turn as the street zooms at the real ratios, the glass hinges open, light folds to the sensor, then the compare cards), cleanliness 8/10 (4 beats, one move at a time, labels 36 px+), premium 7.5/10 (lit 3D phone back with frame light moving on the turn; still code-drawn, not rendered 3D)
+PREMIUM: animation 7.5/10 (t 0.5 build, 6.0 zoom lens, 12.5 beam), cleanliness 7/10 (t 2.5, 8.0, 15.5), premium 7.5/10 (t 2.5, 12.5, 16.0) (independent reviewer on the rework draft d8ecda43, 9 Dec)
 
 References used (design/references.md): the client's target reel showreel-tech-mini-ports (one object that changes on screen, compare at the end, sideways pushes, three depth layers). Patterns only.
 
@@ -68,4 +68,5 @@ DETAIL STILLS: APPROVED 2026-12-09 (owner chat: the bump builds by 1.0 s; glass 
 
 ## Builder, QUIET (9 Dec, after draft run 48291934251)
 - Pauses kept clear of effects (no cue in the 0.6 s before a sentence, pause cues about 18 dB down, bed dips 10 dB); pins [0.25, 3.0, 6.65, 9.8, 14.3], DUR 17.85 s; CSS filters removed from the 3D phone (the 13.5 s one-frame dark module, not reproducible locally); the tube's first frame smoothed. Local FLICKER (draft-mode seek.mjs at 30 fps): only the declared 5x zoom and the two pushes.
-PREFLIGHT-ALL: PASS d8ecda43 (showreel-tech-three-cams, 33 s)
+REVIEWER DRAFT (v2): GO. Clear script (problem 4.5-7 s, fix 7-13.5 s, result 14.5-17 s); the bump builds from 0 s; the zoom-lens reference, the red too-long bar and the bold prism beam land; the cards sweep and the pushes at 14.0 and 17.2 s read clean; clearly better than v1; weak only on the near-empty frame 0 (cover is 1.2 s, built). Owner chat checked the draft frames and agrees.
+PREFLIGHT-ALL: PASS d8ecda43 (showreel-tech-three-cams, 34 s)
