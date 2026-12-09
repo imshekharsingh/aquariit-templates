@@ -27,7 +27,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 If a T line says "stills pending", read the branch's review file for where it stopped.
 
 COMPOSITION (independent review, 9 Dec night, in each reel's review file): web 6/10, tech 6/10, Turns Out 6.5/10; none reads as one premium frame yet. Each T builder APPLIES the "COMPOSITION REVIEW" fixes, re-shoots the stills and the owner chat re-scores before any draft: 7+ composition, or no draft.
-Pending client decisions (asked 10 Dec 00:55): (a) add a "style frame first" step to the builder process (no cost); (b) per-channel composition presets in the premium kit (about $5); (c) client uploads 3-5 premium reference reels per channel to the app Inbox for frame-by-frame study (reverse-any-video / style-sampling skills). Review date: Thu 10 Dec.
+Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builder-brief.md; the T1-T3 reels make and get approval for a style frame (8/10+) before re-shooting the stills; (b) per-channel composition presets: being built (PK.preset), cap $6. (c) client uploads 3-5 premium reference reels per channel to the app Inbox for frame-by-frame study (reverse-any-video / style-sampling skills). Review date: Thu 10 Dec.
 
 ## Scheduled changes (who does it, when)
 | # | item | who | when |
