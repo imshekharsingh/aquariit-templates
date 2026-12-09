@@ -841,8 +841,8 @@ var KM = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#7fb8ff' });   // graphite ground with a faint cool key (T1, T6: cool blue for a phone), one accent
   [['--ink', '#121417'], ['--dim', '#a7afb8'], ['--acc', '#7fb8ff']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script, owner chat 9 Dec), 47 words; facts: Apple, iPhone 16 Pro - Tech Specs (support.apple.com/en-us/121031), read 9 Dec 2026
-  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches lenses as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 18.25;
-  var AT = [0.25, 3.0, 6.8, 9.9, 14.6], GAP = .8;   // the config's voice.at: every sentence pinned to the passing draft (run 48286040733)   // the config's voice.at and voice.gap: one even breath after every sentence
+  var TEXT = "Why do phones have three cameras? A thin phone lens can't zoom like a real camera. So the phone switches lenses as you zoom. The longest lens won't fit, so a prism folds the light inside. Together, three lenses feel like one smooth zoom.", DUR = 17.95;
+  var AT = [0.25, 3.0, 6.65, 9.9, 14.4], GAP = .8;   // the config's voice.at: every sentence pinned (draft runs 48286040733 and 48289986710: breaths about 0.8-1.1 s)   // the config's voice.at and voice.gap: one even breath after every sentence
   var ACC = '#7fb8ff', IO = E.inOut3, TAU = Math.PI * 2, EASE = KM.curve({ bezier: [.22, 1, .36, 1] }).f;
   var V, PH, A = {}, LAST = {}, SH = 540;
   var ZF = [1, 24 / 13, 120 / 13], LZ = ZF.map(Math.log), C0 = [250, 76];   // the three lenses' real ratios (13 / 24 / 120 mm), the 5x target (the clock)
@@ -916,7 +916,7 @@ var KM = (function(){
     KM.cue({ t: A.cant, k: 'thud', g: .2, p: -3, x: 260 }); KM.cue({ t: A.cant + .05, k: 'blip', g: .09, p: -5, x: 260 });   // the zoom bumps and fails
     KM.cue({ t: A.zin, k: 'swish', d: .45, g: .15, p: .2, x: 470, x2: 300 }); hero(A.zin + .4, { tk: 'click', tg: .12, bg: .14, x: 300 });   // the zoom lens slides in
     KM.cue({ t: A.cam, k: 'move', d: .5, g: .2, dir: 1, x: 300, x2: 400, r: .2 }); micro(A.cam + .5, 400, 19, .08);   // it telescopes
-    micro(A.ch2s, 150, 16, .07); KM.cue({ t: A.zout, k: 'swish', d: .45, g: .14, p: -.2, x: 320, x2: 480 });
+    micro(A.ch2s, 150, 16, .07); KM.cue({ t: A.zout, k: 'swish', d: .45, g: .08, p: -.2, x: 320, x2: 480 });
     KM.cue({ t: A.uw, k: 'swish', d: .6, g: .14, p: -.3, x: 300, x2: 200 }); hero(A.uw + .6, { tk: 'click', tg: .15, bg: .13, x: 160 });
     zoomIn(A.main, .55, 220); hero(A.main + .55, { tk: 'click', tg: .14, bg: .13, bp: 1, x: 180 });
     zoomIn(A.tele, .9, 260); hero(A.tele + .9, { tk: 'snap', tg: .2, tp: 6, bg: .16, x: 250 });
@@ -995,7 +995,7 @@ var KM = (function(){
     var zx = v <= LZ[1] ? mix(4, 48, v / LZ[1]) : mix(48, 92, (v - LZ[1]) / (LZ[2] - LZ[1])); $('zdot').style.left = cl(zx, 4, 92).toFixed(2) + 'px';
     $('vred').style.opacity = (.9 * bump(t, A.cant, .5)).toFixed(3);
     // ---- the real zoom lens: slides in on "like a real camera", telescopes on "camera" (its light sweep), slides out as the phone switches ----
-    var zin = EASE(P(t, A.zin, A.zin + .45)), zo = IO(P(t, A.zout, A.zout + .45)), zon = zin * (1 - zo), ext = EASE(P(t, A.cam, A.cam + .5)) * (1 - zo);
+    var zin = SE(P(t, A.zin, A.zin + .5)), zo = IO(P(t, A.zout, A.zout + .45)), zon = zin * (1 - zo), ext = EASE(P(t, A.cam, A.cam + .5)) * (1 - zo);
     $('zl').style.visibility = zon > .001 ? 'visible' : 'hidden'; $('zl').style.opacity = cl(zon * 1.4).toFixed(3);
     $('zl').style.transform = 'translateX(' + (110 * (1 - zin) + 120 * zo).toFixed(2) + 'px)';
     $('vdim').style.opacity = (zon).toFixed(3);
@@ -1009,6 +1009,7 @@ var KM = (function(){
     var ay = -14 + 20 * O + 4.5 * Math.sin(TAU * t / DUR * 3) * (1 - .6 * F), ax = -15 + 1.5 * Math.sin(TAU * t / DUR * 2) + 8 * O;
     $('psc').style.transform = 'translate(' + (-43 * F).toFixed(2) + 'px,' + (-60 * F).toFixed(2) + 'px) scale(' + (.88 + .17 * F + .025 * F * SE(P(t, A.ch2 + 1.1, A.ch3 - .55))).toFixed(4) + ') rotateX(' + ax.toFixed(3) + 'deg) rotateY(' + ay.toFixed(3) + 'deg)';
     $('vf').style.opacity = (1 - .45 * F).toFixed(3);
+    $('cshd').style.opacity = (1 - SE(P(open, 0, .3))).toFixed(3); $('cshd').style.visibility = open > .3 ? 'hidden' : 'visible';   // the blurred contact shadow sits out of the 3D sort while the phone is open (a one-frame dark module in draft 48289986710)
     var th = 112 * open; $('glass').style.transform = 'rotateX(' + th.toFixed(3) + 'deg)'; $('glass').style.visibility = th < 89 ? 'visible' : 'hidden'; $('glass').style.opacity = (1 - SE(P(th, 62, 88))).toFixed(3); $('gsh').style.opacity = (.55 * Math.sin(th * Math.PI / 180)).toFixed(3);
     $('frame').style.background = 'linear-gradient(' + (135 + ay * 1.5).toFixed(1) + 'deg,#a3aab2,#5b6168 30%,#858c94 55%,#4a4f55)';   // the frame's light moves with the turn
     // the build: the plate rises out of its etched well, the three rings seat, the glass fills each ring, LiDAR and flash click in, the tags slide out
