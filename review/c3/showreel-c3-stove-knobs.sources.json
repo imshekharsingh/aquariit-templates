@@ -1,0 +1,8 @@
+{
+ "name": "showreel-c3-stove-knobs",
+ "note": "Fact sources for the Turns Out stove-knobs reel (9 Dec 2026), fetched by the Sources workflow because sessions cannot reach these hosts.",
+ "sources": [
+  {"title": "Natural Mappings (Nielsen Norman Group)", "url": "https://www.nngroup.com/articles/natural-mappings/", "note": "knobs laid out like the burners need no labels; row layouts cause wrong-burner errors"},
+  {"title": "Natural mapping (interface design), Wikipedia summary of Norman", "url": "https://en.wikipedia.org/wiki/Natural_mapping_(interface_design)", "note": "Norman's stove example in The Design of Everyday Things"}
+ ]
+}
