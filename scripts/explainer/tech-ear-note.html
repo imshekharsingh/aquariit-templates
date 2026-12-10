@@ -1198,7 +1198,7 @@ var PK = (function(){
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
   function bump(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + (d || .4))); }
   // the mode of a chip by the time it leaves its speaker: 0 lost (it flies off and dissolves), 1 into the case mics, 2 into the transcript, -1 none
-  function modeOf(sp){ if (sp < -CPRE - 1e-6) return -1; if (sp < A.ch1 - 1.2) return 0; if (sp < A.rec) return -1; if (sp < A.pan - 1.2) return 1; if (sp < A.pan + .2) return -1; if (sp < A.quiet) return 2; if (sp < DUR - CPRE - 1e-6) return -1; return 0; }
+  function modeOf(sp){ if (sp < -CPRE - 1e-6) return -1; if (sp < A.ch1 - 1.2) return 0; if (sp < A.rec) return -1; if (sp < A.pan - 1.2) return 1; if (sp < A.pan + .2) return -1; if (sp < A.tick - 1.2) return 2; if (sp < DUR - CPRE - 1e-6) return -1; return 0; }
   var WW = {};
   function anchors(words){
     if (!WW.done) { var c0 = $('chips').children[0]; c0.style.visibility = 'hidden'; WORDS.forEach(function(w){ c0.firstChild.textContent = w; WW[w] = c0.offsetWidth; }); c0.firstChild.textContent = ''; WW.done = 1; }
@@ -1233,20 +1233,19 @@ var PK = (function(){
     function micro(t, x, p, g){ KM.cue({ t: t, k: 'tick', g: vg(g || .045), p: vp(p - 12), x: x, synth: true }); }
     // ---- the build (premium kit): the buttons slide up out of the body, the mics and the light grow out of it, the name arrives last ----
     var base = $('base');
-    PK.slideOutOf(base, $('bRec'), { at: A.btn, d: .7, hold: .8, edge: 'bottom', out: DUR - .38, outD: .3, fast: true });
-    PK.slideOutOf(base, $('bTalk'), { at: A.btn + .12, d: .7, hold: .8, edge: 'bottom', out: DUR - .38, outD: .3, fast: true });
+    PK.growFrom(base, $('bRec'), { from: [.35, .7], at: A.btn, d: .7, hold: .8, out: DUR - .38, outD: .3, fast: true });
+    PK.growFrom(base, $('bTalk'), { from: [.74, .7], at: A.btn + .12, d: .7, hold: .8, out: DUR - .38, outD: .3, fast: true });
     PK.growFrom(base, $('m0'), { from: [.12, .25], at: A.mic, d: .65, out: DUR - .32, outD: .26, fast: true });
     PK.growFrom(base, $('m1'), { from: [.88, .25], at: A.mic + .1, d: .65, out: DUR - .32, outD: .26, fast: true });
-    PK.slideOutOf($('seam'), $('nm2'), { at: A.nm2, d: .7, edge: 'bottom', out: DUR - .3, outD: .25, fast: true });
+    PK.growFrom(base, $('nm2'), { from: [.5, .25], at: A.nm2, d: .7, out: DUR - .3, outD: .25, fast: true });
     PK.sweep($('base'), A.caseW, { d: .9, alpha: .34, angle: 108 });
     // ---- open: the buds rise out of the body (from behind its top edge); they sink back as the lid closes before RECORD ----
     PK.slideOutOf(base, $('bu0'), { at: A.bud, d: .75, hold: .9, edge: 'top', out: A.close, outD: .6 });
     PK.slideOutOf(base, $('bu1'), { at: A.bud + .1, d: .75, hold: .9, edge: 'top', out: A.close + .05, outD: .6 });
-    PK.pulse($('bRec'), A.ptr + .2, { color: 'rgba(242,239,237,.6)', width: 2, host: $('base') });
     PK.sweep($('bRec'), A.ptr + .55, { d: .8, alpha: .4 });
     // ---- record: the tap ring on RECORD (no hand), the light and both mics, the voice waves, the 16 ft dimension ----
-    PK.tapRing($('bRec'), { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 20, out: A.tap + 1.6 });
-    PK.pulse($('bRec'), A.rec, { color: '#ff5a4e', width: 2, host: $('base') });
+    PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 13, out: A.tap + 1.6 });
+    PK.pulse($('bRec').firstChild, A.rec, { color: '#ff5a4e', width: 2, host: $('base'), grow: 2.2 });
     PK.pulse($('m0'), A.mics, { color: '#ff5a4e', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: '#ff5a4e', width: 2, host: $('base') });
     PK.drawOn($('wv0'), { at: A.vo, d: .75, out: A.dimOut, outD: .4 }); PK.drawOn($('wv1'), { at: A.vo + .12, d: .75, out: A.dimOut + .05, outD: .4 });
     // ---- text: the panel slides up out of the case; the waveform becomes the transcript lines; rows 3 and 4 write themselves ----
@@ -1294,11 +1293,11 @@ var PK = (function(){
   // a word's path (frame px): it leaves its speaker and runs along the one lane above the lid (x 13-80 %). mode 0: it greys and dissolves (lost);
   // mode 1: its outline turns red, it shrinks to a dot that drops into the right mic; mode 2: a red dot into the transcript card's left edge, on its row
   function chipPath(k, u, mode, w){ var a = ((k % 3) + 3) % 3, y0 = AVY[a], x0 = AVX + 26, yl = mix(y0, LANE, IO(P(u, 0, .3))) + 4 * Math.sin(k * 1.7 + u * 3) * u;
-    if (mode === 0) return { x: mix(x0, 432 - w, E.out3(P(u, 0, .9))), y: yl, s: 1, o: cl(u / .08) * (1 - SE(P(u, .74, .9))), grey: P(u, .45, .72), dust: P(u, .68, 1) };
+    if (mode === 0) return { x: mix(x0, 432 - w, IO(P(u, 0, 1))), y: yl, s: 1, o: cl(u / .08) * (1 - SE(P(u, .74, .9))), grey: P(u, .45, .72), dust: P(u, .68, 1) };
     if (mode === 1) { var xe = 300 - w / 2; if (u < .62) return { x: mix(x0, xe, E.out3(P(u, 0, .55))), y: yl, s: 1 - .3 * P(u, .5, .62), o: cl(u / .08), grey: 0, dust: 0, red: u > .3 };
       var e = IO(P(u, .62, .95)); return { x: mix(300, 428, e), y: mix(LANE, 521, e) - 30 * Math.sin(Math.PI * e), s: 1, o: 1 - SE(P(u, .88, 1)), grey: 0, dust: 0, dot: true }; }
     var ry = CB - (200 - (-162 + 42 + 13 + 26 * (((k % 4) + 4) % 4))) * CS1, e2 = IO(P(u, 0, .5));
-    return { x: mix(x0, CX - 150 * CS1 + 4, e2), y: mix(y0, ry, e2), s: 1, o: cl(u / .08) * (1 - SE(P(u, .42, .52))), grey: 0, dust: 0, dot: true }; }
+    return { x: mix(x0, CX - 150 * CS1 + 34, e2), y: mix(y0, ry, e2), s: 1, o: cl(u / .08) * (1 - SE(P(u, .44, .52))), grey: 0, dust: 0, dot: true }; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // ---- camera: a slow push through the reel (L3c), handed back over the loop; each layer scales by its depth ----
@@ -1348,12 +1347,12 @@ var PK = (function(){
       sp2.style.clipPath = t < A.txt ? '' : 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)'; $('r' + j).querySelector('b').style.opacity = (t < A.txt ? 1 : cl(w * 4)).toFixed(3); });
     
     // ---- the title slot: "Notes?" -> "Ear (note)" -> "16 ft." -> "Text." -> "Written." -> "Notes?", each a 0.42 s roll in place ----
-    var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, A.loop][ns === 0 && t >= A.loop ? 5 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .3), prev = ns === 0 ? 4 : ns - 1;
+    var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, A.loop][ns === 0 && t >= A.loop ? 5 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .26), prev = ns === 0 ? 4 : ns - 1;
     (function(){ var a = NAMES[ns], b = NAMES[prev], k = rk2, A1 = $('hA'), B1 = $('hB'), hb = k < 1 ? b : '';
       if (LAST.hA !== a) { A1.innerHTML = a; LAST.hA = a; } if (LAST.hB !== hb) { B1.innerHTML = hb; LAST.hB = hb; }
-      var kq = IO(cl(k));   // a swap at full strength: the new word slides up into the slot as the old one leaves it (no grey in-between state)
-      A1.style.transform = 'translateY(' + (104 * (1 - kq)).toFixed(2) + 'px)'; A1.style.opacity = 1; A1.style.visibility = 'visible';
-      B1.style.transform = 'translateY(' + (-104 * kq).toFixed(2) + 'px)'; B1.style.opacity = 1; B1.style.visibility = k < 1 ? 'visible' : 'hidden'; })();
+      var ko = IO(cl(k / .45)), ki = IO(cl((k - .45) / .55));   // a swap at full strength: the old word slides up out of the slot, then the new one slides up into it (no grey state)
+      A1.style.transform = 'translateY(' + (104 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = 1; A1.style.visibility = k >= .45 ? 'visible' : 'hidden';
+      B1.style.transform = 'translateY(' + (-104 * ko).toFixed(2) + 'px)'; B1.style.opacity = 1; B1.style.visibility = k < .45 ? 'visible' : 'hidden'; })();
     // ---- the phrase caption (under the title): spoken words white, the current word lifted in the accent ----
     var Wd = V.words, Lw = -.04, ph = null, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - Lw - .04 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - Lw - .04)) ph = PH[i];
