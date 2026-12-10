@@ -22,7 +22,7 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#17181c;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #vp{left:0;top:0;width:540px;height:960px;overflow:hidden;background:#efece6}
-#world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#world{left:0;top:0;width:540px;height:960px;transform-origin:270px 680px}
 #hl{left:60px;top:122px;width:420px;height:64px;overflow:hidden;z-index:6}
 #hl div{position:absolute;left:0;top:0;width:420px;text-align:center;font:800 50px/64px var(--f);letter-spacing:-.045em;color:#17181c;white-space:nowrap}
 #hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}#hl s{color:rgba(23,24,28,.45);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(23,24,28,.45)}
@@ -58,7 +58,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #num small{font:700 18px/22px var(--f);letter-spacing:0;margin-left:3px}
 #bar{position:absolute;left:14px;top:94px;width:120px;height:8px;border-radius:4px;background:#e6e2da;overflow:hidden}
 #barf{position:absolute;left:0;top:0;width:120px;height:8px;border-radius:4px;background:var(--red);transform-origin:0 50%}
-#cnt{position:absolute;left:0;top:110px;width:140px;text-align:center;font:600 18px/24px var(--t);letter-spacing:-.03em;color:#4a4d55;white-space:nowrap}
+#cnt{position:absolute;left:0;top:110px;width:132px;text-align:center;font:600 18px/24px var(--t);letter-spacing:-.03em;color:#4a4d55;white-space:nowrap}
 #chip{position:absolute;left:14px;top:138px;width:120px;height:30px;border-radius:10px;text-align:center;font:500 18px/30px var(--m);white-space:nowrap;z-index:4}
 #chip span{opacity:var(--pk-c,1)}
 #mm{position:absolute;left:14px;top:170px;width:120px;height:326px}
@@ -106,6 +106,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 </div></div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pkih" x="-10%" y="-10%" width="120%" height="120%"><feOffset in="SourceAlpha" dy="1.4" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="e" operator="in" result="h"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="h"/></feMerge></filter></svg>
 <div id="band" class="a" data-band></div>
 <div id="cap" class="a pk-cap" style="padding-top:4px;padding-bottom:4px" data-subs></div>
 <script>
@@ -1153,7 +1154,7 @@ var PK = (function(){
     for (i = 0; i < 14; i++) { var p = PR[pidx(i)], r = Math.floor(i / 2), c = i % 2, x = 8 + c * 130, y = 4 + r * ROW;
       h += '<div class="tl" style="left:' + x + 'px;top:' + y + 'px"><div class="ph"><div class="pp"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="5" fill="none" stroke="#c9c5bd" stroke-width="2.4"/><path d="M7 27l8-9 6 6 4-4 6 7" fill="none" stroke="#c9c5bd" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="13" r="2.6" fill="#c9c5bd"/></svg></div>' +
         '<div class="im" data-pk-free id="im' + i + '" style="background:linear-gradient(180deg,#fbfaf8,#f3efe9 70%)"><svg viewBox="0 0 122 100" aria-hidden="true"><defs><linearGradient id="gA' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .28) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .18) + '"/></linearGradient></defs>' +
-        '<ellipse cx="61" cy="80" rx="30" ry="4.5" fill="rgba(40,30,20,.16)"/>' + p[4].replace(/url\(#gA\)/g, 'url(#gA' + i + ')') + '</svg></div></div>' +
+        '<ellipse cx="61" cy="80" rx="30" ry="4.5" fill="rgba(23,24,28,.10)"/><ellipse cx="61" cy="79.5" rx="17" ry="2.2" fill="rgba(23,24,28,.2)"/><g filter="url(#pkih)">' + p[4].replace(/url\(#gA\)/g, 'url(#gA' + i + ')') + '</g></svg></div></div>' +
         '<div class="nm pk-crisp">' + p[0] + '</div><div class="pr pk-crisp">' + p[1] + '</div></div>'; }
     $('pg').innerHTML = h; for (i = 0; i < 14; i++) TL.push($('im' + i));
     for (i = 0; i < 40; i++) m += '<div class="mt" id="mt' + i + '" style="left:' + (i % 2) * 64 + 'px;top:' + (Math.floor(i / 2) * MMR + 2).toFixed(1) + 'px"></div>';
@@ -1165,6 +1166,7 @@ var PK = (function(){
   PK.paint($('phone'), 'metal', { r: 'xl', tone: 'dark', lift: .9 });
   PK.paint($('scr'), 'screen', { r: 28, flat: true, color: '#fbfaf8' });
   PK.paint($('pnl'), 'metal', { r: 'xl', tone: 'dark', lift: .9 });   // one device pair: the phone's radius, rim metal and shadow
+  ['phone', 'pnl'].forEach(function(id){ var e = $(id); e.style.boxShadow += ',0 44px 90px -30px rgba(23,24,28,.16)'; });   // finish pass: a third, wide shadow layer (contact core, mid, wide)
   PK.paint($('pin'), 'paper', { r: 30, flat: true, color: '#fbfaf8', color2: '#f3efe9' });
   PK.paint($('code'), 'screen', { r: 'l', lift: .9, color: 'linear-gradient(180deg,#22232b,#17181e)' });
   PK.paint($('pu'), 'auto', { r: 'm', lift: .5 }); PK.paint($('pw'), 'auto', { r: 'm', lift: .5 }); PK.paint($('chip'), 'plastic', { r: 10, lift: .35 });
@@ -1284,8 +1286,10 @@ var PK = (function(){
     $('batf').style.width = (20 * bat).toFixed(2) + 'px'; $('batf').style.background = H > .25 ? RED : '#2a2c31';
     // ---- the light (W1 colour per beat, light day): a warm pool behind the hero, a red tint while hot, a violet tint after the fix; a soft vignette ----
     var lift = .5 + .5 * cyc(t, 3, -1.2), gx = 50 + 8 * cyc(t, 2), gy = 46 + 4 * cyc(t, 3, 1), pc = mixC(mixC('#fbfaf7', '#fff1ef', H * .8), '#f6f3ff', fixedK * .9);
-    $('vp').style.background = 'radial-gradient(120% 85% at 50% 48%,rgba(0,0,0,0) 55%,rgba(23,24,28,.12) 100%),' +
+    $('vp').style.background = 'linear-gradient(148deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 42%,rgba(23,24,28,0) 62%,rgba(23,24,28,.06) 100%),' +   // finish pass: one soft light from the top left
+      'radial-gradient(120% 85% at 50% 48%,rgba(0,0,0,0) 55%,rgba(23,24,28,.12) 100%),' +
       'radial-gradient(' + (70 + 4 * lift).toFixed(1) + '% ' + (48 + 3 * lift).toFixed(1) + '% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,' + pc + ' 0%,#efece6 62%,#e6e2da 100%)';
+    $('world').style.transform = 'scale(' + (1.01 - .01 * Math.cos(TAU * 3 * t / DUR)).toFixed(5) + ')';   // finish pass: camera life, a slow 0-2 % drift on a soft curve (3 cycles a reel, frame 0 = last frame), the group on its axis
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
     KM.subs($('cap'), t, Object.assign({}, V, { lead: -.06 }), PH, 0, Math.min(A.loop2, A.end + 1.1), function(wd){ return /^(lazy|loading)/i.test(wd) ? ACC : null; });
