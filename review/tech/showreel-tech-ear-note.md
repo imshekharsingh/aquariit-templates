@@ -55,3 +55,17 @@ FACTS CHECK (10 Dec 06:25, through the Sources workflow, runs 48441236366 and 48
 - Text: "Essential turns conversations into transcripts" (the transcription is done by the Essential app).
 - NOT confirmed: the 8 Dec launch date (a Nothing Community post dated 8 Dec, with sales from 15 Dec, was not read: the host is blocked). Keep any date off screen and out of the voice ("new" is fine).
 
+
+## BUILDER, 10 Dec morning (facts and composition fixes, style frame)
+Facts applied (FACTS CHECK, 5 of 6): the product name on screen is "Ear (note) + Essential" (a mono kicker above the title, every frame: "NOTHING · EAR (NOTE) + ESSENTIAL"); the voice names the Essential app; no date anywhere. Removed what the check did not confirm: the "press and hold" pointer (now a pulse ring on RECORD), the separate recording light (now RECORD's own dot lights), "28 hours" and the light from the post text.
+SCRIPT (revised for the facts, for the owner chat's CLEAR check): What if your earbuds case could take notes? Nothing's new Ear note case has a record button. Press it, and two mics pick up voices up to sixteen feet away. Then the Essential app turns the recording into text. You just listen, and every word gets written down. (46 words: 8 / 9 / 11 / 9 / 9.)
+Composition fixes 1-7 (PK.preset('tech') on, accent = alert = #ff5a4e, PK_PROBLEMS empty):
+1. Word chips: at most 2 at once (one every 1.08 s, alive 2.0 s), outline pills (1px rgba(242,239,237,.28), text at 80 %), one lane at 34-37 % y, x 13-80 %, never over the lid; the dissolve takes 0.3 s (no lingering ghosts); none while the lid opens (one hero per beat).
+2. Case: 1.36 scale = 76 % of the width (78 % left the speaker column touching the lid corner), centred on x 50 %, lid top 39.6 %, body bottom 67.9 % (the tech preset's hero band is 35-70 % and its caption pill sits at 71.5-77 %, so the case ends above the caption, not at 80 %).
+3. Speakers: 32 px circles at 55 %, left edge on the headline's left edge (30 css = 5.6 %); the talking ring is the only red in the column.
+4. Transcript card: same width and centre axis as the case, its 44 px radius and shadow; as the card slides out the case eases to 1.05 (support), so the card is the hero of beats 4-5; card top 28.4 %, 2 % under the title.
+5. One red: #ff5a4e solid and at its steps; removed #ff8a7a, #ff7a6b, #ffb8b0, #ffd0ca, #ffd2cc, #ffe0db; bokeh and light neutral.
+6. "up to 16 ft" chip removed; the arcs are 2 px #ff5a4e at .6.
+7. Title swaps at 100 % with a 0.3 s slide in the slot (no grey state).
+Also: the caption is the preset's pill in its band (71.5-77 %), the transcript rows are Sora 18.5 css (37 px at 1080; two families: Sora + DM Mono).
+STYLE FRAME: review/tech/showreel-tech-ear-note.style.png (t 17.3 s, the payoff: transcript card with the tick above the case, "Written.", caption "gets written down."). Waiting for the owner chat's score.
