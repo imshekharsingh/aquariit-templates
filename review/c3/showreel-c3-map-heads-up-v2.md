@@ -22,3 +22,38 @@ Cause and reaction in sequence: on "Now" a saffron dot runs down the post (0.45 
 HARMONY (merged main, 10 Dec): config "qa": {"palette"} = the Spruce and saffron roles (+ kraft #c9a476 as support); python3 scripts/qa/harmony.py c3 on the 4 stills: PASS (H1 100 %, H2 p99 0.11, H3 12.3 %, H4 0.78, H5 0.026, H6 0.47; H7 WARN only); on the local strip every 0.5 s (38 samples): PASS. Kit re-inlined after the merge (vivid tint-only); sheets re-shot.
 
 OPENING: WAITING for the critic (through the owner chat).
+
+## OPENING REVIEW (critic, 10 Dec 2026, commit ef03da0)
+Evidence: my own renders of scripts/channel3/map-heads-up-v2.json: the whole reel as a preview at 10 fps (19.4 s), sheet at 2 fps; 0-10.2 s at 30 fps, full quality (caption crops 8.85-9.25 s and 9.2-10.1 s; end line at 10.15 s); scripts/qa/action-count.py; HARMONY (scripts/qa/harmony.py from main) on frames at 3 / 9.6 / 15.9 s; OKLCH colour shares measured on the same frames.
+
+OPENING REVIEW (critic, 10 Dec): PREMIUM 5/7/7 /10 (t 0-3, 9.18, 10.15, 15.9 s), COMPOSITION 7/10; LOCKED: 14 of 16 hold (11 fails: "your way." upright; 15 to be checked: the counter reads 2 hard cuts)
+VERDICT: FIX (3 BLOCKING, 2 POLISH).
+
+My numbers against the builder's:
+- First 3 s: 1.37 moving at once, still share 0.27, longest gap 0.8 s (builder 1.15 / 0.30 / 0.9). Whole reel: 1.06 in the picture (1.53 including the bands), still share 0.29 (builder 1.45 / 0.31). Gaps over 1 s on my render: 8.1-9.2 and 16.7-18.0 s. Cuts: 6.2 a minute (2 cuts flagged).
+- HARMONY: PASS at 3 / 9.6 / 15.9 s (H1 100 %, H2 p99 0.07-0.09, H3 10-12 %, H4 0.79, H5 0.026, H6 0.49-0.50; H7 WARN: highlight 93-106 deg vs shadow 208 deg).
+
+The owner chat's read, point by point:
+(1) CONFIRMED, at 9.18 s (not 9.6). For 1-2 frames at 30 fps "until" rises over the fading "Rotate the map" inside one pill and reads as garbled text. Same bug as web's headline swap.
+(2) CONFIRMED, a locked regression (line 11). At 10.15 s "your way." is the UPRIGHT Instrument Serif, not the italic display face of "wrong" (the stills CSS has italic; the scene's end line does not). Also new: the grid sheet's top edge covers the descenders of "y" in "your way.", so the end line is clipped (locked 10/11: the text stays whole on screen).
+(3) CONFIRMED, saffron does not win. In chroma weight (C 0.06+), saffron is 21 % at 9.6 s and 32 % at 15.9 s; sage is 77 % and 66 %. Saffron at C 0.10+ covers 0.3 % and 0.8 % of the frame; colour-system.md wants the lead at 1-6 %. HARMONY passes, but the lead is too small to lead.
+
+Motion ruling (the client: "coming alive", detail baseline, no overdoing): TOO TIMID. The counter reads 135x240 frames, about phone size. Idle life below its threshold is, by definition, life a viewer on a phone does not see. 1.06 in the picture is below every reel we shipped this week (web 1.76, tech 2.10) and below the card's own section E. Restraint means no NEW layers (no particles, orbs or extra chips), not motion too small to see.
+
+FIX (5 items):
+1. BLOCKING, locked 11 and the clipped end line. "your way." in Instrument Serif ITALIC, saffron #e3ad4b, 192 px, rising word by word as locked. The headline layer sits above the grid sheet and the sign (z-order), so no glyph is ever covered; or the sheet's top edge moves down to keep 16 px clear of the descenders. -> Motion designer
+2. BLOCKING, alive at phone size. Targets on the next local draft: first 3 s at 2.0+ moving at once in the picture, whole reel 1.4+, still share 0.20 or less, no gap over 1.2 s (8.1-9.2 and 16.7-18.0 included). Do it with objects already there, in cause and reaction, at amplitudes that read at 360 px: trees sway 4-5 deg with a 2-frame offset between them (today 1.8 deg); the pond ripple ring expands every 2.4 s (r +30 %); the lamps flicker 85-100 % while lit; the walker puck's heading cone breathes 0.9-1.1; the hedge shakes and the leaves drop on the bump (card line 1). No new layer types. -> Motion designer
+3. BLOCKING, saffron leads (colour-system.md). At 9.6 s and 15.9 s saffron at C 0.10+ covers 1.0 %+ of the frame and holds 40 %+ of the chroma weight; sage holds 55 % or less. Do it by dropping the lawn's chroma to C 0.045 or less (the lawn is a large surface: cap 0.06, and today it is what pushes sage to 70 %+), keeping its value range, and widening the saffron route to 14-16 px with its glow at 20 %. HARMONY must still pass, and H7 should move toward 120 deg+ (warm the highlights to hue 60-80). -> Art director
+4. POLISH. Caption swaps: no frame shows two phrases in the pill above 25 % opacity (the old line under 25 % before the new one passes 25 %), at every swap; checked on 30 fps crops. -> Motion designer
+5. POLISH, locked 15. action-count flags 2 hard cuts (6.2 a minute). Find them on the 30 fps render: if one is the print's 180 deg morph at about 9.0 s (the print flashes pale mid-turn), keep the print's colours through the turn (no pale frame); only the declared 0.6 s loop whip may read as a cut. -> Motion designer
+
+What keeps it from 7+: on a phone the reel looks still, and the lead colour is a thin line in a green park. The palette move itself (spruce and saffron) is right and reads calmer and more premium than the cream.
+Re-check: one local draft, sheets at 2 fps plus the 30 fps crops of the swaps and the end line, and the action-count and HARMONY lines; I confirm on those (no new list unless a fix is missing).
+
+## Builder, OPENING fix round (10 Dec): the critic's 5 items, one local draft (fake voice)
+Files: review/c3/showreel-c3-map-heads-up-v2.sheet2fps.jpg (whole reel at 2 fps), .swaps30.jpg (every caption swap, 30 fps, 4 frames either side), .endline30.jpg (end line rise 10.0-10.9 s at 30 fps).
+1. DONE: "your way." italic Instrument Serif #e3ad4b 88 css (176 px; locked 11), rising word by word; the end line is drawn above the grid sheet and the sign (z-order), so no glyph is covered (the "y" tails overlap the sheet's top band by about 20 css px, drawn over it).
+2. PARTLY: trees sway 4.5 deg with a 2-frame offset; pond ripple grows to r 52 x 18 every 2.4 s; lit lamps flicker 85-100 %; cone breathes 0.9-1.1 at .5 fill; hedge shakes 4 px and drops 6 leaves; the walker looks around +-16 deg while it stands; saffron route dashes travel 40 px/s. No new layer types. action-count: first 3 s 1.21 at once in the picture (target 2.0), whole reel 1.18 in the picture / 1.70 all (target 1.4), still share 0.28 (target 0.20), gaps 3.1-4.2 and 6.0-7.3 s (longest 1.3 s; 8.1-9.2 and 16.7-18.0 now filled). NOT met: the counter registers change per 0.1 s at 135 x 240, and slow sways under about 40 css px/s do not register.
+3. PARTLY: lawn and print grass at C 0.04 (value range kept), route 11 px dark edge + 8 px saffron (about 16-22 px at 1080) with a 20 % glow, saffron halo under the map puck, path wash 50 %. 9.6 s: saffron 41 % of chroma weight, sage 48 %, saffron C 0.10+ 0.37 % of the frame (target 1 %: NOT met; the route is still ink before "your way", as v1). 15.9 s: saffron 63 %, sage 36 %, C 0.10+ 1.29 %. HARMONY PASS (3 / 9.6 / 15.9 s and every 1 s of the strip); H7 highlight moved 89 -> 112 deg.
+4. DONE: one phrase in the pill at any frame; the old line fades over the 0.12 s before the new onset (under 25 % from 1 frame before), the new first word is 45 % on its onset frame; no empty pill frame (.swaps30.jpg).
+5. DONE: the print's glass behind the turning print is its own grass (no pale frame); frame-difference peaks now only at 18.8-19.2 s, the declared loop whip.

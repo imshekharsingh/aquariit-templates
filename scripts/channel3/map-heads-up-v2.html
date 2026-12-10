@@ -75,6 +75,7 @@ body:not(.ctx) #topband{display:none}
 .stv .end{position:absolute;left:49px;top:120px;white-space:nowrap}
 .stv .end .w{display:inline-block;vertical-align:bottom;padding:0 4px 10px 0;margin-right:.2em}
 .stv .end .w i{display:inline-block;font-style:normal}
+.stv .end .e2 .w i{font-style:italic}
 .stv .e1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
 .stv .e2{font:italic 400 88px/1 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em;margin-top:-4px}
 .stv .qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#d27255;transform-origin:50% 90%}
@@ -1487,11 +1488,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // overshoot and settle for one landing (4-8 % past, settled by the end)
   function over(k, a){ if (k <= 0) return 0; if (k >= 1) return 1; var e = 1 - Math.pow(1 - k, 3); return e + (a || .08) * Math.sin(Math.PI * Math.min(1, k * 1.35)) * (1 - k); }
   function defs(id){ return '<defs>' +
-      '<linearGradient id="lawn' + id + '" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#bdd0ae"/><stop offset=".5" stop-color="#94af82"/><stop offset="1" stop-color="#6a855b"/></linearGradient>' +
+      '<linearGradient id="lawn' + id + '" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#bfceb4"/><stop offset=".5" stop-color="#9bab91"/><stop offset="1" stop-color="#728169"/></linearGradient>' +
       '<linearGradient id="grav' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2ede3"/><stop offset="1" stop-color="#e5d3b4"/></linearGradient>' +
       '<radialGradient id="lead' + id + '"><stop offset="0" stop-color="' + COB + '" stop-opacity=".55"/><stop offset="1" stop-color="' + COB + '" stop-opacity="0"/></radialGradient>' +
       '<linearGradient id="frame' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#525d5f"/><stop offset=".45" stop-color="#273434"/><stop offset="1" stop-color="#152222"/></linearGradient>' +
-      '<linearGradient id="print' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4e6c3"/><stop offset="1" stop-color="#b8cbaa"/></linearGradient>' +
+      '<linearGradient id="print' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e5c9"/><stop offset="1" stop-color="#bacaaf"/></linearGradient>' +
       '<linearGradient id="sheen' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset=".30" stop-color="#fff" stop-opacity="0"/><stop offset=".40" stop-color="#fff" stop-opacity=".22"/><stop offset=".47" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
       '<radialGradient id="puck' + id + '" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#f0d49b"/><stop offset=".45" stop-color="#cd9130"/><stop offset="1" stop-color="#7a4702"/></radialGradient>' +
       '<radialGradient id="glowW' + id + '"><stop offset="0" stop-color="' + WARM + '" stop-opacity=".5"/><stop offset=".6" stop-color="' + WARM + '" stop-opacity=".16"/><stop offset="1" stop-color="' + WARM + '" stop-opacity="0"/></radialGradient>' +
@@ -1590,7 +1591,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<rect x="51.5" y="270.5" width="437" height="219" rx="22" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>';
     SCREWS.forEach(function(s){ h += '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="4.5" fill="#869394"/><circle cx="' + s[0] + '" cy="' + s[1] + '" r="4.5" fill="none" stroke="#0a1617" stroke-opacity=".6" stroke-width=".8"/>' +
       '<path d="M' + (s[0] - 2.8) + ' ' + (s[1] + 1.2) + ' L' + (s[0] + 2.8) + ' ' + (s[1] - 1.2) + '" stroke="#152222" stroke-width="1.1"/><circle cx="' + (s[0] - 1.4) + '" cy="' + (s[1] - 1.6) + '" r="1.2" fill="#fff" opacity=".55"/>'; });
-    return h + '<rect x="53" y="272" width="434" height="216" rx="20" fill="#faf7f1"/>'; }
+    return h + '<rect x="53" y="272" width="434" height="216" rx="20" fill="#c8d7bc"/>'; }
   // the location puck (the walker; also the map's YOU ARE HERE symbol): heading cone, white rim, saffron glass dot, a heading arrow
   function puck(x, y, ph, r, id, cone, sq){ var a = ph * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a), h = '';
     if (cone) { var R = r * 2.2, w = 30 * Math.PI / 180, p1 = [x + Math.sin(a - w) * R, y - Math.cos(a - w) * R], p2 = [x + Math.sin(a + w) * R, y - Math.cos(a + w) * R];
@@ -1713,17 +1714,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     for (var i = 0; i < D.trees.length; i++) { var tr = TREES[i], kt = over(P(T, -.1 + i * .08, .55 + i * .08), .06), sc = .7 + .3 * kt;
       var fl = i === 2 && live ? 4 * Math.sin(P(t, A.gopen, A.gopen + 1.2) * Math.PI * 5) * (1 - P(t, A.gopen, A.gopen + 1.2)) * (t > A.gopen ? 1 : 0) : 0;
       if (i === 0 && T > A.bump) fl += 3.5 * Math.sin(P(T, A.bump + .04, A.bump + 1.1) * Math.PI * 5) * (1 - P(T, A.bump + .04, A.bump + 1.1));   // the bump shakes the nearest tree
-      var sw = 1.8 * Math.sin(2 * Math.PI * .3 * life + i * 1.7) + fl, br = 1 + .02 * Math.sin(2 * Math.PI * life / 2.6 + i);
+      var sw = 4.5 * Math.sin(2 * Math.PI * .3 * (life - i * .067)) + fl, br = 1 + .02 * Math.sin(2 * Math.PI * life / 2.6 + i);
       D.trees[i].setAttribute('transform', 'translate(' + tr[0] + ' ' + f1(tr[1] + tr[2] * .9) + ') rotate(' + sw.toFixed(2) + ') scale(' + (sc * br).toFixed(4) + ') translate(' + (-tr[0]) + ' ' + f1(-(tr[1] + tr[2] * .9)) + ')'); D.trees[i].setAttribute('opacity', (.35 + .65 * Math.min(1, kt)).toFixed(3)); }
     // the pond: a ripple ring every 2.4 s, the sky reflection drifts 4 px
     var pr = '', rp = (life + .7) / 2.4, rk = rp - Math.floor(rp);
     pr += '<ellipse cx="' + f1(146 + 4 * Math.sin(life * .7)) + '" cy="641" rx="31" ry="6" fill="#fff" opacity=".42"/>';
-    pr += '<ellipse cx="176" cy="656" rx="' + f1(6 + 22 * rk) + '" ry="' + f1(2.4 + 8 * rk) + '" fill="none" stroke="#fff" stroke-width="1.3" opacity="' + (.6 * Math.sin(Math.PI * rk)).toFixed(3) + '"/>';
+    pr += '<ellipse cx="160" cy="653" rx="' + f1(8 + 44 * rk) + '" ry="' + f1(3 + 15 * rk) + '" fill="none" stroke="#fff" stroke-width="' + f1(2.2 - rk) + '" opacity="' + (.8 * Math.sin(Math.PI * Math.min(1, rk * 1.2))).toFixed(3) + '"/>';
     D.pond.innerHTML = pr;
     // the walker, its cone, the turn arrows and the rings
-    var w = walker(T), wx = w[0] + w[3], wy = w[1], sl = live ? still(t) : 1, sqv = w[4], horiz = Math.abs(Math.sin(w[2] * Math.PI / 180)) > .5;
+    var w = walker(T), sl0 = live ? still(t) : 0; w[2] += 16 * sl0 * Math.sin(2 * Math.PI * .45 * life) * cl(life / .6);
+    var wx = w[0] + w[3], wy = w[1], sl = live ? sl0 : 1, sqv = w[4], horiz = Math.abs(Math.sin(w[2] * Math.PI / 180)) > .5;
     var SQ = sqv > 0 ? (horiz ? [1 - .08 * sqv, 1 + .06 * sqv] : [1 + .06 * sqv, 1 - .08 * sqv]) : null;
-    D.cone.innerHTML = puck(wx, wy, w[2], PR, id, .26 + .04 * Math.sin(2 * Math.PI * life / 2.2) * sl);
+    var cb2 = 1 + .1 * Math.sin(2 * Math.PI * life / 2.2) * sl; D.cone.innerHTML = '<g transform="translate(' + f1(wx) + ' ' + f1(wy) + ') scale(' + cb2.toFixed(3) + ') translate(' + f1(-wx) + ' ' + f1(-wy) + ')">' + puck(wx, wy, w[2], PR, id, .5) + '</g>';
     var wh = '';
     if (sl > .02) { var pk = (life / 1.2) - Math.floor(life / 1.2); wh += '<circle cx="' + f1(wx) + '" cy="' + f1(wy) + '" r="' + f1(26 + 6 * pk) + '" fill="none" stroke="' + COB + '" stroke-width="1.6" opacity="' + (.4 * (1 - pk) * sl).toFixed(3) + '"/>'; }
     wh += puck(wx, wy, w[2], PR, id, false, SQ);
@@ -1738,21 +1740,22 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       fs += '<ellipse cx="' + f1(fx) + '" cy="' + (J[1] + (f % 2 ? 4 : -4)) + '" rx="3.5" ry="2" fill="' + COBD + '" opacity="' + (.35 * (1 - P(t, tf, tf + .8))).toFixed(3) + '"/>'; }
     D.steps.innerHTML = fs;
     // leaves knocked off the hedge by the bump
-    var lh = ''; if (T > A.bump) for (var l = 0; l < 4; l++) { var kl = P(T, A.bump + l * .05, A.bump + .9 + l * .05); if (kl <= 0 || kl >= 1) continue;
-      var lx = 98 + 8 * l + 16 * kl, ly = 568 + l * 10 + 24 * kl * kl, la = 60 * kl + l * 40, lo = Math.sin(Math.PI * kl);
-      lh += '<g transform="translate(' + f1(lx) + ' ' + f1(ly) + ') rotate(' + la.toFixed(1) + ')" opacity="' + lo.toFixed(3) + '"><path d="M-5 0 Q0 -4 5 0 Q0 4 -5 0 Z" fill="#6d895e"/><path d="M-4 0 L4 0" stroke="#d2e3c4" stroke-opacity=".7" stroke-width=".7"/></g>'; }
+    var lh = ''; if (T > A.bump) for (var l = 0; l < 6; l++) { var kl = P(T, A.bump + l * .05, A.bump + 1.1 + l * .05); if (kl <= 0 || kl >= 1) continue;
+      var lx = 96 + 7 * l + 22 * kl + 5 * Math.sin(kl * 9 + l), ly = 566 + l * 8 + 34 * kl * kl, la = 60 * kl + l * 40, lo = Math.sin(Math.PI * kl);
+      lh += '<g transform="translate(' + f1(lx) + ' ' + f1(ly) + ') rotate(' + la.toFixed(1) + ')" opacity="' + lo.toFixed(3) + '"><path d="M-6 0 Q0 -5 6 0 Q0 5 -6 0 Z" fill="#6d895e"/><path d="M-4 0 L4 0" stroke="#d2e3c4" stroke-opacity=".7" stroke-width=".7"/></g>'; }
     D.leaves.innerHTML = lh;
-    var hb = P(T, A.bump, A.bump + .6), hx = hb > 0 && hb < 1 ? -2.5 * Math.sin(hb * Math.PI * 6) * (1 - hb) : 0, hbr = 1 + .01 * Math.sin(2 * Math.PI * life / 2.8 + 2);
+    var hb = P(T, A.bump, A.bump + .6), hx = hb > 0 && hb < 1 ? -4 * Math.sin(hb * Math.PI * 6) * (1 - hb) : 0, hbr = 1 + .01 * Math.sin(2 * Math.PI * life / 2.8 + 2);
     D.hedge.setAttribute('transform', 'translate(' + f1(hx + 78) + ' 591) scale(' + hbr.toFixed(4) + ') translate(-78 -591)');
     // the lit path: on "Now" the dot runs down the post and along the path; each lamp lights as the dot reaches it, the wash follows the dot
     var lit = '', fo = live ? 1 - IO(P(t, A.pan + .2, A.pan + .8)) : 0;
     var dk = live ? dotAt(t) : null, dx2 = live && t > A.dot + DOT_DOWN ? Math.min(GPX, J[0] + (t - A.dot - DOT_DOWN) * DOT_V) : J[0];
-    if (live && dx2 > J[0] + 2) lit += '<rect x="281" y="575" width="' + f1(Math.max(0, dx2 - 281)) + '" height="23" fill="' + COB + '" opacity="' + (.3 * fo).toFixed(3) + '"/><path d="M281 575.5 H' + f1(dx2) + ' M281 597.5 H' + f1(dx2) + '" stroke="' + COB + '" stroke-width="1.5" opacity="' + (.7 * fo).toFixed(3) + '"/>';
+    if (live && dx2 > J[0] + 2) lit += '<rect x="281" y="575" width="' + f1(Math.max(0, dx2 - 281)) + '" height="23" fill="' + COB + '" opacity="' + (.5 * fo).toFixed(3) + '"/><path d="M281 575.5 H' + f1(dx2) + ' M281 597.5 H' + f1(dx2) + '" stroke="' + COB + '" stroke-width="1.5" opacity="' + (.7 * fo).toFixed(3) + '"/>';
     if (live && t > A.gopen) lit += '<circle cx="' + (GPX - 8) + '" cy="586" r="26" fill="url(#lead' + id + ')" opacity="' + (.18 / .55 * 1.5 * EZ(P(t, A.gopen, A.gopen + .85)) * fo).toFixed(3) + '"/>';
     LAMPS.forEach(function(lp, j){ var tl = dotReach(lp[0]), kl2 = live ? EZ(P(t, tl, tl + .35)) * fo : 0;
       var pass = live ? .15 * Math.sin(Math.PI * P(t, walkPass(lp[0]) - .2, walkPass(lp[0]) + .4)) : 0, brh = .26 + .06 * Math.sin(2 * Math.PI * .5 * (t - tl));
-      if (kl2 > 0) lit += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="' + f1(14 * Math.min(1, kl2 * 1.1)) + '" fill="url(#lead' + id + ')" opacity="' + Math.min(1, (brh + pass + .12 * Math.sin(Math.PI * P(t, tl, tl + .4))) / .55 * kl2).toFixed(3) + '"/>';
-      lit += lamp(lp[0], lp[1], kl2 > .5, id); });
+      if (kl2 > 0) lit += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="' + f1(14 * Math.min(1, kl2 * 1.1)) + '" fill="url(#lead' + id + ')" opacity="' + Math.min(1, (brh + pass + .12 * Math.sin(Math.PI * P(t, tl, tl + .4))) / .55 * kl2 * (.925 + .075 * (.6 * Math.sin(2 * Math.PI * 1.7 * t + j * 2.1) + .4 * Math.sin(2 * Math.PI * 2.9 * t + j)))).toFixed(3) + '"/>';
+      var fk = .925 + .075 * (.6 * Math.sin(2 * Math.PI * 1.7 * t + j * 2.1) + .4 * Math.sin(2 * Math.PI * 2.9 * t + j));
+      lit += '<g opacity="' + (kl2 > .5 ? fk : 1).toFixed(3) + '">' + lamp(lp[0], lp[1], kl2 > .5, id) + '</g>'; });
     D.lit.innerHTML = lit;
     // the dot itself: a saffron bead with a short trail
     var dh = ''; if (dk && fo > 0) { dh += '<circle cx="' + f1(dk[0]) + '" cy="' + f1(dk[1]) + '" r="9" fill="url(#lead' + id + ')"/><circle cx="' + f1(dk[0]) + '" cy="' + f1(dk[1]) + '" r="3.6" fill="#fbe6b8" stroke="' + COB + '" stroke-width="1.4"/>'; }
@@ -1773,12 +1776,15 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     D.gate.innerHTML = gh;
     // the map's moving parts: the route it shows, its YOU ARE HERE puck, the compass and the rings
     var md = '', rk2 = EZ(P(T, -.35, .3)), rc = live ? EZ(P(t, A.route, A.route + .75)) : 0;
-    var rcol = rc > 0 ? COBD : INK, rg = rc > 0 ? rc : rk2, dsh = rc > 0 ? -20 * (t - A.route) : 0;
-    md += '<path d="M' + (J[0] + 34) + ' ' + J[1] + ' L' + (GPX - 30) + ' ' + J[1] + '" stroke="' + rcol + '" stroke-width="7" stroke-dasharray="14 10" stroke-dashoffset="' + dsh.toFixed(1) + '" stroke-linecap="round" fill="none"/>';
+    var rcol = rc > 0 ? COBD : INK, rg = rc > 0 ? rc : rk2, dsh = rc > 0 ? -40 * (t - A.route) : 0;
+    var rpath = 'M' + (J[0] + 34) + ' ' + J[1] + ' L' + (GPX - 30) + ' ' + J[1];
+    if (rc > 0) md += '<path d="' + rpath + '" stroke="' + COB + '" stroke-width="22" stroke-linecap="round" opacity="' + (.2 * rc).toFixed(3) + '" filter="url(#bs' + id + ')"/>';
+    md += '<path d="' + rpath + '" stroke="' + (rc > 0 ? COBD : INK) + '" stroke-width="' + (rc > 0 ? 11 : 7) + '" stroke-dasharray="14 10" stroke-dashoffset="' + dsh.toFixed(1) + '" stroke-linecap="round" fill="none"/>';
+    if (rc > 0) md += '<path d="' + rpath + '" stroke="' + COB + '" stroke-width="8" stroke-dasharray="14 10" stroke-dashoffset="' + dsh.toFixed(1) + '" stroke-linecap="round" fill="none" opacity="' + rc.toFixed(3) + '"/>';
     var rl = J[0] + 30 + (GPX - 52 - J[0]) * rg; md = '<clipPath id="crt' + id + '"><rect x="' + (J[0] + 26) + '" y="' + (J[1] - 30) + '" width="' + f1(rl - J[0] - 26 + 6) + '" height="60"/></clipPath><g clip-path="url(#crt' + id + ')">' + md + '</g>';
     if (rg > .9) { var ha = cl((rg - .9) / .1); md += '<path d="M' + (GPX - 4) + ' ' + J[1] + ' l-24 -15 l5 15 l-5 15 Z" fill="' + rcol + '" opacity="' + ha.toFixed(3) + '"/>'; }
     var mpk = (life + .6) / 1.2 - Math.floor((life + .6) / 1.2); md += '<circle cx="' + J[0] + '" cy="' + J[1] + '" r="' + f1(MPR + 4 + 9 * mpk) + '" fill="none" stroke="' + COBD + '" stroke-width="2" opacity="' + (.35 * (1 - mpk)).toFixed(3) + '"/>';   // the map's puck breathes a ring (idle life)
-    md += puck(J[0], J[1], 0, MPR, id, false);
+    md += '<circle cx="' + J[0] + '" cy="' + J[1] + '" r="44" fill="url(#lead' + id + ')" opacity=".55"/>' + puck(J[0], J[1], 0, MPR, id, false);
     if (live) { if (t > A.face - .1 && t < A.turn3 + .5) md += ring(J[0], J[1], 74, IO(P(t, A.face, A.face + .35)), 1 - IO(P(t, A.turn3 - .1, A.turn3 + .3)), RED, 6);
       if (t > A.top3 - .1 && t < A.now + .8) md += ring(J[0], J[1], 74, IO(P(t, A.top3, A.top3 + .35)), 1 - IO(P(t, A.now - .1, A.now + .3)), COBD, 6); }
     if (live) { var nb = EZ(P(t, A.north, A.north + .75)), no = 1 - IO(P(t, A.turn3, A.turn3 + .45));
@@ -1837,7 +1843,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var KEYA = { wrong: 1, north: 1, south: 1 }, KEYL = { rotate: 1, top: 1, your: 1, left: 1, right: 1, gate: 1 }, MC2 = document.createElement('canvas').getContext('2d');
   function tw(s){ MC2.font = "600 34px 'Inter Tight', sans-serif"; return MC2.measureText(s).width; }
   function chunkHtml(ph, t, live){ var W = V.words, h = '';
-    ph.forEach(function(j){ var w = W[j], on = Math.ceil(w.s * 30 - 1e-6) / 30, k = live ? OUT(P(t, on, on + .18)) : 1, nm = w.w.replace(/[^a-z]/gi, '').toLowerCase();
+    ph.forEach(function(j){ var w = W[j], on = Math.ceil(w.s * 30 - 1e-6) / 30, k = live ? OUT(P(t, on - 1 / 30, on + .15)) * (t >= on ? 1 : 0) : 1, nm = w.w.replace(/[^a-z]/gi, '').toLowerCase();
       var col = KEYA[nm] ? RED : KEYL[nm] ? COBD : INK, key = KEYA[nm] || KEYL[nm], sc = key ? 1 + .08 * (1 - OUT(P(t, on, on + .3))) * (t >= on ? 1 : 0) : .96 + .04 * k;
       var u = live && t >= on && t < w.e + .05 ? cl((t - on) / Math.max(.12, w.e - w.s)) : 0;
       h += '<span style="opacity:' + (t >= on || !live ? k : 0).toFixed(3) + ';color:' + col + ';transform:translateY(' + ((1 - k) * 4).toFixed(2) + 'px) scale(' + sc.toFixed(3) + ');background-size:' + (u * 100).toFixed(1) + '% 3px">' + w.d.replace(/</g, '') + '</span>'; });
@@ -1850,8 +1856,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var te = Math.min(DUR - .9, V.end + .5), html = '', h2 = '', o2 = 0;
     var fout = 1;
     if (ci >= 0 && t < te) { var ph = list[ci], ts = on0(ph); html = chunkHtml(ph, t, true);
-      if (ci + 1 < list.length) fout = 1 - P(t, on0(list[ci + 1]) - .07, on0(list[ci + 1]) + .05);
-      if (ci > 0 && t < ts + .05) { h2 = chunkHtml(list[ci - 1], t, false); o2 = 1 - P(t, ts - .07, ts + .05); } }
+      if (ci + 1 < list.length) fout = 1 - P(t, on0(list[ci + 1]) - .10, on0(list[ci + 1]) + .02); }
     var br = ci >= 0 ? .94 + .06 * OUT(P(t, on0(list[ci]), on0(list[ci]) + .25)) : 1;
     cap.innerHTML = html; cap.style.transform = 'translateY(' + (-10 * (1 - fout)).toFixed(2) + 'px) scale(' + br.toFixed(3) + ')';
     cap2.innerHTML = h2; cap2.style.opacity = o2.toFixed(3); cap2.style.transform = 'translateY(' + (-10 * (1 - o2)).toFixed(2) + 'px)';
