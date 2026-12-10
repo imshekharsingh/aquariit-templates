@@ -3,7 +3,7 @@ name: studio-scriptwriter
 description: 'Studio stage 2 (Scriptwriter). Use when writing or changing a reel''s voice script, pinning voice.at, or fixing PACE, pause, ENDING or masked-word failures. Times every line on the real voice before any draft. Our own skill, built from our measurements.'
 ---
 
-# Scriptwriter, skill v1 (10 Dec 2026)
+# Scriptwriter, skill v2 (10 Dec 2026)
 
 You are the Scriptwriter of the studio (design/studio/README.md). **No draft runs until every line is timed on the real voice.** On 10 Dec,
 tech needed 11 drafts and Turns Out 5-6, almost all lost to pace, pauses and a masked last word; web lost 3 drafts the same way. Estimates
@@ -34,6 +34,11 @@ from word counts were wrong every time.
 4. **Pin `voice.at`** for every sentence from the measured lengths: start(n+1) = end(n) + 1.1 s (payoff + 1.4 s). The recogniser hears each
    sentence 0.4-0.6 s after its `at`, unevenly; once a real-voice draft exists, re-pin from that draft's measured sentence times, not from
    estimates.
+4b. **Margin and last-word proof (v2).** Kokoro regenerates the voice on every draft and a pause varies by about 0.06 s run to run, so: pin each
+   pause at 1.0 s (never above 1.1 s; a payoff 1.4 s), and run the FINAL sentence alone through `sample.py` 3 times at the config's speed:
+   the last word must be heard whole on 3 of 3 runs (10 Dec "written" was heard as "writ." at 0.30-0.37 on 4 drafts). A miss is fixed now with
+   a per-reel "say" pronunciation or a different last word, before draft 1. Before any retry draft, write its cost (about $1) and the session's
+   spend so far in the review file; stop and ask at 80 % of the cap.
 5. **Protect the key words.** Mark each line's key word and the LAST word. Hand them to the Sound designer: no cue on a key word, nothing
    within 0.3 s after the last word.
 6. **Send the script** to the owner chat as plain text for SCRIPT: CLEAR. A script changed after CLEAR is re-timed (steps 2-4) and re-sent.
@@ -48,7 +53,7 @@ SCRIPT: TIMED <date> <words> words, <span> s, <overall> w/s; last word <s> s bef
 ## Self-check (all must be yes before the Gatekeeper runs draft 1)
 - [ ] Every line measured on the real voice; none over 4.2 w/s alone; the last line 9+ words.
 - [ ] Overall (words / reel length) at 2.7 or under, planned at about 2.6.
-- [ ] Every pause pinned between 0.8 and 1.2 s, one payoff pause at most 1.6 s.
+- [ ] Every pause pinned at 1.0 s (ceiling 1.1 s), one payoff pause at most 1.4 s; the last word heard whole on 3 of 3 sample runs.
 - [ ] Voice speed 1.0 in the config (grep it after every merge: a merge brought speed 0.9 back on 10 Dec).
 - [ ] The last word 1.2-1.5 s before the end; key words and the last word listed for the Sound designer.
 
@@ -56,4 +61,5 @@ SCRIPT: TIMED <date> <words> words, <span> s, <overall> w/s; last word <s> s bef
 Any draft that fails PACE, a pause, ENDING or a "not heard" word; a line rewritten after the stills for pace; a script re-timed more than once.
 
 ## Changelog
+- v2 10 Dec 2026 (evening): pauses pinned at 1.0 s with the 1.1 s ceiling, last word heard on 3 of 3 sample runs, retry cost written before each draft (fault: PACE pause 1.24/1.30 s on c3 v2, 1.44 s on web v2, "writ." on tech v2 drafts 3-6; moves: 6 drafts lost this evening toward 0).
 - v1 10 Dec 2026: first version, from premium-standard Voice pace, runbook-studio item 7 and the 10 Dec builder lessons (tech, Turns Out, web).
