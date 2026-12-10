@@ -78,9 +78,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 #panel{left:0;top:-162px;width:300px;height:156px;border-radius:44px;overflow:hidden;
   background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(255,255,255,.06),rgba(255,255,255,0) 70%),linear-gradient(180deg,#1f1b1a,#121010);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1),0 2px 3px rgba(0,0,0,.5),0 22px 34px -18px rgba(0,0,0,.9)}
-#ph{left:26px;top:10px;height:26px;font:600 19px/26px var(--f);color:#f2efed;white-space:nowrap}
-#ph b{display:inline-block;height:24px;padding:0 9px;margin-right:8px;border-radius:12px;background:rgba(242,239,237,.08);box-shadow:inset 0 0 0 1.5px rgba(242,239,237,.28);font:500 16px/24px var(--m);color:#f2efed;letter-spacing:.04em}
-#ph b i{display:inline-block;width:9px;height:9px;border-radius:5px;background:var(--acc);margin-right:6px;vertical-align:1px}
+#ph{left:26px;top:13px;height:26px;font:600 19px/26px var(--f);color:#f2efed;white-space:nowrap}
+#ph b{display:inline-block;height:26px;padding:0 4px 0 0;margin-right:12px;font:500 16px/26px var(--m);color:#f2efed;letter-spacing:.04em}
+#ph b i{display:inline-block;width:9px;height:9px;border-radius:5px;background:var(--acc);margin-right:10px;vertical-align:1px}
 #tick{left:244px;top:8px;width:30px;height:30px;overflow:visible}
 #wave{left:22px;top:42px;width:256px;height:104px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 #wave i{position:absolute;bottom:46px;width:5px;border-radius:3px;background:#ff5a4e}
@@ -1260,12 +1260,12 @@ var PK = (function(){
     PK.slideOutOf(base, $('bu1'), { at: A.bud + .1, d: .75, hold: .8, edge: 'top', out: A.close, outD: 1.1 });
     PK.sweep($('bRec'), A.ptr + .55, { d: 1.1, alpha: .22 });   // softer: the 0.8 s / .4 band flickered on the RECORD letters (draft 4, near 5 s)
     // ---- record: the tap ring on RECORD (no hand), the light and both mics, the voice waves, the 16 ft dimension ----
-    PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 13, out: A.tap + 1.6 });
+    PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 10, out: A.tap + 1.6 });
     PK.pulse($('bRec').firstChild, A.rec, { color: '#ff5a4e', width: 2, host: $('base'), grow: 2.2 });
     PK.pulse($('m0'), A.mics, { color: '#ff5a4e', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: '#ff5a4e', width: 2, host: $('base') });
     ['wv', 'wh', 'wg'].forEach(function(q, i){ PK.drawOn($(q + '0'), { at: A.vo + .06 * i, d: .9, out: A.dimOut + .7, outD: .3 }); PK.drawOn($(q + '1'), { at: A.vo + .12 + .06 * i, d: .9, out: A.dimOut + .7, outD: .3 }); });   // the arcs fade out (0.6 s) before they retract unseen   // a bold 5 px line (1080) over a soft red glow
     // ---- text: the panel slides up out of the case; the waveform becomes the transcript lines; rows 3 and 4 write themselves ----
-    PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
+    PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan + .45, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
     PK.morph($('wave'), $('rows'), { at: A.txt, d: .8, hold: .9, r0: 16, r1: 16, out: A.loop - .05, outD: .3, fast: true });
     PK.sweep($('panel'), A.every, { d: .9, alpha: .22, angle: 110 });
     PK.drawOn($('tickp'), { at: A.tick, d: .65, hold: .45, out: A.loop - .1, outD: .3, fast: true });

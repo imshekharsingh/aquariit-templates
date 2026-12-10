@@ -24,4 +24,4 @@ Measurable targets (1080 x 1920):
 
 Declared fast moves (window.TRANSITIONS): the loop 17.5-18.35 s (panel back into the case 0.55 s, the build runs back 0.3-0.38 s).
 
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (session_01AYvWRiq348XQsnHwaMWPqF, 2026-12-10): owner chat VISUAL GRADE PASS 8/10 and DETAIL STILLS APPROVED (fixes applied), style frame APPROVED 8/10; text v5 (41 words) and "Up to 16 ft." added after, at the owner chat's request
