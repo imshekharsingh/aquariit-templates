@@ -65,7 +65,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #ftag{left:300px;top:522px;height:24px;font:500 18px/24px var(--m);color:rgba(242,238,230,.62);letter-spacing:.04em;z-index:6}
 #ftl{left:296px;top:533px;width:4px;height:0;border-top:1.5px dashed rgba(170,174,182,.7);z-index:6}
 #more{left:300px;top:690px;height:30px;padding:0 10px;border-radius:9px;font:600 18px/30px var(--t);color:#f2eee6;white-space:nowrap;z-index:6;background:rgba(38,44,53,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-#more b{font-weight:800;color:var(--redq)}
+#more b{font-weight:800;color:var(--redq);display:inline-block;min-width:2.3ch;text-align:right;font-variant-numeric:tabular-nums}
 /* the data dial */
 #dial{left:330px;top:228px;width:144px;height:144px;border-radius:72px;z-index:7}
 #dsv{position:absolute;left:0;top:0;width:144px;height:144px}
@@ -83,7 +83,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 .ck{position:absolute;right:-10px;top:-10px;width:32px;height:32px;border-radius:16px;background:#5d98f0;box-shadow:0 2px 5px rgba(0,0,0,.4)}
 .ck svg{width:32px;height:32px}
 #dev{left:373px;top:629px;width:130px;height:130px;z-index:7;border-radius:65px}
-#dev svg{position:absolute;left:0;top:0;width:130px;height:130px;overflow:visible}
+#dev svg{position:absolute;left:0;top:0;width:130px;height:130px;overflow:visible;filter:brightness(.8)}   /* S3 (pace pass): the dev sits a clear step below the lit dial */
 #devl{left:0;top:0;white-space:nowrap;z-index:7;font:600 10px/14px var(--t);color:#f2eee6;opacity:0}
 #sent{left:318px;top:681px;height:26px;padding:0 9px;border-radius:9px;font:600 18px/26px var(--t);color:#f2eee6;white-space:nowrap;z-index:7;background:rgba(38,44,53,.95)}
 #sent b{color:var(--acc);font-weight:800}
@@ -149,7 +149,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
   <div id="bw0" class="a bw spx"></div><div id="bw1" class="a bw spx"></div><div id="bw2" class="a bw spx"></div><div id="bw3" class="a bw spx"></div>
   <div id="sent" class="a pk-crisp">sent <b>&#10003;&#10003;</b></div><div id="src" class="a pk-crisp">Source: MDN</div><div id="g12" class="a pk-crisp"><i>was</i> <s>12 MB</s></div>
   <div id="dev" class="a"></div><div id="devl" class="a pk-crisp">your dev</div>
-  <svg id="fx" class="a" viewBox="0 0 540 960" aria-hidden="true"><path id="uo" fill="none" stroke="#b35f48" stroke-width="1.5" stroke-linecap="round"/><path id="nz" fill="none" stroke="#5d98f0" stroke-width="1.5" stroke-linecap="round"/><rect id="nzf" x="44" y="532" width="242" height="126" fill="rgba(93,152,240,.07)" opacity="0"/><defs><radialGradient id="phl"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".35" stop-color="#fffaf0" stop-opacity=".45"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient><linearGradient id="rlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ea" stop-opacity="0"/><stop offset=".5" stop-color="#fff6ea" stop-opacity="1"/><stop offset="1" stop-color="#fff6ea" stop-opacity="0"/></linearGradient><linearGradient id="ptg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8db9fa" stop-opacity="0"/><stop offset=".65" stop-color="#8db9fa" stop-opacity=".45"/><stop offset="1" stop-color="#eef4ff" stop-opacity=".95"/></linearGradient></defs><g id="trails"></g><g id="comets"></g><g id="rls"></g><g id="pks"></g><path id="ftr" fill="none" stroke="rgba(242,238,230,.5)" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"/><path id="ttr" fill="none" stroke="#5d98f0" stroke-width="4" stroke-dasharray="0.1 11" stroke-linecap="round"/><path id="ptr" fill="none" stroke="url(#ptg)" stroke-width="4" stroke-linecap="round"/></svg>
+  <svg id="fx" class="a" viewBox="0 0 540 960" aria-hidden="true"><path id="uo" fill="none" stroke="#b35f48" stroke-width="1.5" stroke-linecap="round"/><path id="nz" fill="none" stroke="#5d98f0" stroke-width="1.5" stroke-linecap="round"/><rect id="nzf" x="44" y="532" width="242" height="126" fill="rgba(93,152,240,.07)" opacity="0"/><defs><radialGradient id="phl"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".3" stop-color="#fffaf0" stop-opacity=".85"/><stop offset=".6" stop-color="#fffaf0" stop-opacity=".3"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient><linearGradient id="rlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ea" stop-opacity="0"/><stop offset=".5" stop-color="#fff6ea" stop-opacity="1"/><stop offset="1" stop-color="#fff6ea" stop-opacity="0"/></linearGradient><linearGradient id="ptg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8db9fa" stop-opacity="0"/><stop offset=".65" stop-color="#8db9fa" stop-opacity=".45"/><stop offset="1" stop-color="#eef4ff" stop-opacity=".95"/></linearGradient></defs><g id="trails"></g><g id="comets"></g><g id="rls"></g><g id="pks"></g><path id="ftr" fill="none" stroke="rgba(242,238,230,.5)" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"/><path id="ttr" fill="none" stroke="#5d98f0" stroke-width="4" stroke-dasharray="0.1 11" stroke-linecap="round"/><path id="ptr" fill="none" stroke="url(#ptg)" stroke-width="4" stroke-linecap="round"/></svg>
   <div id="tok" class="a pk-crisp">lazy</div>
   <svg id="plane" class="a" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17L33 4 25 32 17 21z" fill="#e3d2bb"/><path d="M17 21L33 4 13 19z" fill="#caab8d"/><path d="M17 21l-1 9 5-6" fill="#a37a52"/></svg>
   <div id="fring" class="a"></div><div id="fin" class="a"></div>
@@ -1287,13 +1287,13 @@ var PK = (function(){
       else em = '<path d="M0-30L26-20V2C26 17 14 26 0 31-14 26-26 17-26 2V-20z" fill="#caab8d"/><path d="M0-30L26-20V2C26 17 14 26 0 31z" fill="#a37a52"/><path d="M-11 0l8 8 15-16" fill="none" stroke="#f6f1e9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><circle cy="-2" r="8" fill="#f6f1e9"/>';
       $('bw' + i).innerHTML = '<svg viewBox="0 0 ' + w + ' ' + hh + '" preserveAspectRatio="none" aria-hidden="true">' + bar + '<g transform="translate(' + cx + ' ' + cy + ') scale(' + Math.min(1.12, ((hh - 40) / 2 - 3) / 31).toFixed(3) + ')">' + em + '</g></svg><div class="ck"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#0a0c11" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'; }
     // the dev (critic round 2 fix 4): a person, head and shoulders behind a laptop, on a lit disc with a small </> badge
-    $('dev').innerHTML = '<svg viewBox="0 0 130 130" aria-hidden="true"><defs><radialGradient id="dvbg" cx=".3" cy=".24" r=".9"><stop offset="0" stop-color="#dfeafc"/><stop offset=".4" stop-color="#9dbdf0"/><stop offset=".78" stop-color="#4d6fa6"/><stop offset="1" stop-color="#2c426a"/></radialGradient><clipPath id="dvc"><circle cx="65" cy="65" r="61"/></clipPath><linearGradient id="dvh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa6f4"/><stop offset="1" stop-color="#3f73c4"/></linearGradient></defs>' +
+    $('dev').innerHTML = '<svg viewBox="0 0 130 130" aria-hidden="true"><defs><radialGradient id="dvbg" cx=".3" cy=".24" r=".9"><stop offset="0" stop-color="#5d779e"/><stop offset=".4" stop-color="#425a7e"/><stop offset=".78" stop-color="#2a3a56"/><stop offset="1" stop-color="#1b263a"/></radialGradient><clipPath id="dvc"><circle cx="65" cy="65" r="61"/></clipPath><linearGradient id="dvh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa6f4"/><stop offset="1" stop-color="#3f73c4"/></linearGradient></defs>' +
       '<circle cx="65" cy="65" r="64" fill="url(#dvbg)" stroke="rgba(255,255,255,.14)" stroke-width="1"/><g clip-path="url(#dvc)"><path d="M18 132C20 98 40 84 65 84s45 14 47 48z" fill="url(#dvh)"/><path d="M52 84l13 14 13-14" fill="none" stroke="#2c4f86" stroke-width="3" stroke-linejoin="round"/>' +
       '<rect x="58" y="70" width="14" height="16" rx="5" fill="#d4b997"/><circle cx="65" cy="54" r="21" fill="#d9c7ae"/><path d="M44 52c0-14 9-22 21-22s21 8 21 22c-4-7-10-10-21-10s-17 3-21 10z" fill="#5a4433"/><circle cx="58" cy="57" r="2.2" fill="#262c35"/><circle cx="72" cy="57" r="2.2" fill="#262c35"/><path d="M60 65q5 4 10 0" fill="none" stroke="#a37a52" stroke-width="2" stroke-linecap="round"/>' +
       '<path d="M34 98h62l-5 30H39z" fill="rgba(242,238,230,.62)"/><path d="M34 98h62l-1 4H35z" fill="#e6ded1"/><circle cx="65" cy="113" r="4.5" fill="#5d98f0"/><rect x="24" y="126" width="82" height="6" rx="3" fill="#6b6e76"/></g>' +
       '<g transform="translate(86 4)"><rect width="42" height="26" rx="9" fill="#5d98f0" stroke="#0a0c11" stroke-width="2.5"/><text x="21" y="18" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="15" fill="#0a0c11">&lt;/&gt;</text></g></svg>';
     var pk = '', tr = '', rl = '';
-    for (i = 0; i < 46; i++) { tr += '<polyline fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>'; pk += '<g opacity="0"><rect x="-8" y="-6" width="16" height="12" rx="2.6" stroke="rgba(13,15,20,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="0" cy=".6" r="2.4"/><circle cx="5.6" cy="-3.6" r="1"/><circle r="7" fill="url(#phl)"/></g>'; rl += '<rect x="301" width="6" height="44" rx="3" fill="url(#rlg)" opacity="0"/>'; }
+    for (i = 0; i < 46; i++) { tr += '<polyline fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>'; pk += '<g opacity="0"><rect x="-8" y="-6" width="16" height="12" rx="2.6" stroke="rgba(13,15,20,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="0" cy=".6" r="2.4"/><circle cx="5.6" cy="-3.6" r="1"/><circle r="9.5" fill="url(#phl)"/></g>'; rl += '<rect x="301" width="6" height="44" rx="3" fill="url(#rlg)" opacity="0"/>'; }
     $('trails').innerHTML = tr; $('comets').innerHTML = new Array(47).join('<path opacity="0"/>'); $('pks').innerHTML = pk; $('rls').innerHTML = rl; })();
   var TRL = [].slice.call($('trails').children), CML = [].slice.call($('comets').children), PKG = [].slice.call($('pks').children), RLS = [].slice.call($('rls').children);
   // materials: the phone in light titanium, its chin at the fold, the code card on the chip material, the dial's own metal ring (in its SVG)
@@ -1309,11 +1309,11 @@ var PK = (function(){
     for (i = 0; i < W * Hh; i++) { h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; n = ((h & 1023) + ((h >>> 10) & 1023) + ((h >>> 20) & 1023)) / 1535 - 1;
       d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = n > 0 ? 255 : 0; d[i * 4 + 3] = Math.round(Math.abs(n) * 9); }
     cx.putImageData(id, 0, 0); })();
-  var V, PH, A = {}, CAM, HL = [], PKT = [], HOP = {}, LZL = {};
+  var HT = 6, V, PH, A = {}, CAM, HL = [], PKT = [], HOP = {}, LZL = {};
   // ---- geometry (world css px; the camera is 1.0 except one 4 % push) ----
   var rowOf = function(i){ return i >> 1; }, colOf = function(i){ return i & 1; };
   function tileC(i, s){ return { x: 105 + 120 * colOf(i), y: 276 + ROW * rowOf(i) + 46 - s }; }   // centre of tile i's photo at scroll s
-  function scrollAt(t){ if (!A.s1) return 0; var s = ROW * EASE(P(t, A.s1, A.s1 + .7)) + ROW * EASE(P(t, A.s2, A.s2 + .7)); return s * (1 - IO(P(t, A.loop - .5, DUR - .1))); }   // the scroll back starts 0.5 s before the loop (after the last word) so it never jumps a tile in one frame
+  function scrollAt(t){ if (!A.s1) return 0; var s = ROW * EASE(P(t, A.s1, A.s1 + .7)) + ROW * EASE(P(t, A.s2, A.s2 + .7)); return s * (1 - IO(P(t, A.loop, DUR - .1))); }   // pace pass: the page returns with the loop (one move, after the catch settle)   // the scroll back starts 0.5 s before the loop (after the last word) so it never jumps a tile in one frame
   // ---- the load state of photo i at t (0 placeholder .. 1 loaded), one pure function of t ----
   // the opening (client test, 10 Dec): the first 20 photos arrive in volleys on the spoken words (V0 already landing at frame 0, V1 "load",
   // V2 "forty", V3 "photos"), then the volley of 20 on "at once"
@@ -1348,14 +1348,15 @@ var PK = (function(){
   function cam(t){ if (!A.loop || t < A.loop) return camRaw(t); var a = camRaw(A.loop - .001), k = IO(P(t, A.loop, A.loop + .3)); return [mix(a[0], ST.T[0], k), mix(a[1], ST.T[1], k), Math.exp(mix(Math.log(a[2]), Math.log(ST.T[2]), k))]; }   // round 2 fix 7: the phone is back whole within 0.3 s
   function toS(c, x, y){ return { x: 270 + c[2] * (x - c[0]), y: 480 + c[2] * (y - c[1]) }; }
   function toW(c, x, y){ return { x: c[0] + (x - 270) / c[2], y: c[1] + (y - 480) / c[2] }; }
+  function held(t, p){ var c0 = cam(A.peel), s0 = toS(c0, p.x, p.y); return toW(cam(t), s0.x, s0.y); }   // pace pass: a point of the docked card, held on screen while the camera leaves the card (C -> B)
   function bandW(t){ var c = cam(t); return c[1] + 240 / c[2]; }   // the world y behind the caption band's top edge
   function railY(t){ var c = cam(Math.max(0, t - .06)); return c[1] - 180 / c[2]; }   // the dial rides the rail at screen y 300; the 0.09 s lag makes it trail and settle
   // the dial in world space: on the rail, or swung off it to the close-up spot (D) where its number is keyword size; it turns into the code
   // card on "Add" and the card shrinks back into it on the rail at "further"
   function dialG(t){ var c = cam(t), rs = toS(c, DCX, railY(t)), rsz = 144 * DSC * c[2], bk = 0, sz = 1, o = 1, arcY = 0;
-    if (A.h1 && t < A.peel) { var q = P(t, A.h1 + .42, A.h1 + 1.0); bk = BACK(q, 1.1); arcY = -40 * Math.sin(Math.PI * cl(q)); }   // bar 48: the swing starts 0.25 s after the camera
+    if (A.h1 && t < A.peel) { var q = P(t, A.h1 + .5, A.h1 + 1.08); bk = BACK(q, 1.1); arcY = -40 * Math.sin(Math.PI * cl(q)); }   // bar 48: the swing starts 0.25 s after the camera
     if (A.add && t >= A.add && t < A.peel) { var mo = EASE(P(t, A.add, A.add + .45)); o = 1 - mo; sz = 1 - .45 * mo; }
-    if (A.peel && t >= A.peel && t < A.loop) { o = t >= A.peel + .32 ? 1 : 0; sz = 1 + .07 * bump(t, A.peel + .5, .3); }   // fix pass (bar 47): the card shrinks back INTO the dial (shared element), which takes over on the same frame
+    if (A.peel && t >= A.peel && t < A.loop) { o = t >= A.shk + .32 ? 1 : 0; sz = 1 + .07 * bump(t, A.shk + .5, .3); }   // fix pass (bar 47): the card shrinks back INTO the dial (shared element), which takes over on the same frame
     rs.x = Math.min(rs.x, 520 - rsz * sz / 2);   // never past the 16 px gutter, also mid-move
     var pe = 270 + c[2] * (279 - c[0]) + 8, sc0 = scrollAt(t), kB = 0, dy0 = rs.y - rsz * sz / 2 - 8, dy1 = rs.y + rsz * sz / 2 + 8;
     for (var rw = 0; rw < 6; rw++) { var ly0 = 480 + c[2] * (372 - sc0 + 128 * rw - c[1]), ly1 = ly0 + 24 * c[2], gp = Math.max(dy0 - ly1, ly0 - dy1); kB = Math.max(kB, cl(1 - gp / 40)); }   // a label row beside the dial (or within 40 px of it)
@@ -1369,7 +1370,7 @@ var PK = (function(){
       if (t >= A.loop) { var G00 = dialG(0), g3 = IO(P(t, A.loop, A.loop + .28)); X = mix(PD.x, G00.sx, g3); Y = mix(PD.y, G00.sy, g3); Dd = mix(PD.d, G00.ss, g3); bk = 1 - g3; o = 1; }   // back to its frame-0 place on screen before the page slides in under it
       sx = X; sy = Y; ss = Dd; }
     var w = toW(c, sx, sy);
-    if (A.peel && t >= A.peel + .32 && t < A.peel + .5) { var cq2 = IO(P(t, A.peel + .3, A.peel + .5)); w = { x: mix(334, w.x, cq2), y: mix(464, w.y, cq2) }; var wS = toS(c, w.x, w.y); w = toW(c, Math.min(wS.x, 524 - ss / 2), wS.y); }   // round 2 (bar 49): the card, once round, IS the dial: the dial (face and number) rides up the rail from there, so no blank disc
+    if (A.peel && t >= A.shk + .32 && t < A.shk + .5) { var cq2 = IO(P(t, A.shk + .3, A.shk + .5)); var hD = held(t, { x: 334, y: 464 }); w = { x: mix(hD.x, w.x, cq2), y: mix(hD.y, w.y, cq2) }; var wS = toS(c, w.x, w.y); w = toW(c, Math.min(wS.x, 524 - ss / 2), wS.y); }   // round 2 (bar 49): the card, once round, IS the dial: the dial (face and number) rides up the rail from there, so no blank disc
     return { x: w.x, y: w.y, S: ss / c[2] / 144, o: o, big: cl(bk), sx: sx, sy: sy, ss: ss }; }
   function headAt(t){ var v = cl(mbAt(t) / 12), p = dpt(TH0 + 240 * v), D = dialG(t); return { x: D.x + (p.x - 72) * D.S, y: D.y + (p.y - 72) * D.S }; }
   function bez(p0, c, p1, q){ var u = 1 - q; return { x: u * u * p0.x + 2 * u * q * c.x + q * q * p1.x, y: u * u * p0.y + 2 * u * q * c.y + q * q * p1.y }; }
@@ -1391,24 +1392,25 @@ var PK = (function(){
     // L2: the volley on "once", the finger arrives on "before you scroll"
     A.h1 = Math.max(A.never + 1.1, S[1] - .25); A.once = Math.max(A.h1 + .5, W('once')); A.vol = A.once + .16; A.slam = A.vol + .06 + .05 * 19 + .06; A.dbig = A.h1 - .35; A.dback = A.vol + .3; A.fin = Math.max(A.dback + .2, W('before') - .05);
     // L3: the card on "Add", the word on "lazy", the token on "further"
-    A.h2 = Math.max(A.fin + 1.0, S[2] - .2); A.add = A.h2 + .1; A.lz = Math.max(A.add + .8, W('lazy')); A.peel = Math.max(A.lz + .8, W('further') - .1); A.shr = A.peel - .5;
-    var HO = [0, .18, .36, .54, .9, .72];   // full pass (A4): tiles 4-9 each get their own hop (9 before 8, the token goes down the right side), 10-11 follow one at a time
-    for (var i = 4; i < 40; i++) HOP[i] = i < 10 ? A.peel + .3 + HO[i - 4] : i < 12 ? A.peel + .3 + .9 + .16 * (i - 9) : A.peel + .3 + .9 + .32 + .12 + .01 * (i - 12);
+    A.h2 = Math.max(A.fin + 1.0, S[2] - .2); A.add = A.h2 + .25; A.lz = Math.max(A.add + .8, W('lazy')); A.peel = Math.max(A.lz + .8, W('further') - .1); A.shr = A.peel - .5; A.shk = A.peel + .3;   // pace pass (B2): the camera leaves the card first, the card shrinks into the dial 0.3 s later (at B, where the dial has its full size)   // pace pass (B2): the card grows 0.25 s after the headline roll, the camera follows it 0.25 s later
+    // pace pass (B3, owner chat 11 Dec): ONE token hop, onto tile 6 (mid-frame at B) after the camera has landed and the card has settled into the
+    // dial; the other tiles turn lazy quietly (no hop, no trail), a short stagger down the page
+    var QO = { 4: 0, 5: 1, 7: 2, 8: 3, 9: 4 }; for (var i = 4; i < 40; i++) HOP[i] = i === HT ? A.peel + .8 : i < 10 ? A.peel + 1.3 + .08 * QO[i] : A.peel + 1.7 + .008 * (i - 10);   // tile 6 sits mid-frame at B; it lands as the card finishes shrinking into the dial
     A.fixE = HOP[39] + .25; A.pull0 = A.fixE - .3; A.pull1 = A.fixE + .5;   // finish pass: no pull-back to the small stage inside 0-10 s; the camera rides each traveller between two close stations
     // L4: the near zone on "waits", the two scroll steps on "scroll" (one row each); each placeholder loads as it crosses into the zone
     A.h3 = Math.max(A.fixE + .1, S[3] - .25); A.wait = Math.max(A.h3 + .35, W('waits') - .1); A.s1 = Math.max(A.wait + 1.0, W('scroll', 2) - .15); A.s2 = A.s1 + 1.1;
     LZL = { 4: A.wait + .95, 5: A.wait + 1.07, 6: A.s1 + .5, 7: A.s1 + .6, 8: A.s2 + .5, 9: A.s2 + .6 };
     // L5: the browsers on "Every", the send on "send"
     A.h4 = Math.max(A.s2 + .6, S[4] - .25); A.every = Math.max(A.h4 + .1, W('every') - .05); A.so = Math.max(A.every + 1.6, Math.min(W('so') - .1, 90)); A.send = Math.max(A.so + .45, Math.min(W('send'), 90)); A.h5 = A.send - .15;
-    A.pay0 = A.h4 - .45; A.pg0 = A.pay0 + .04; A.cd0 = A.so; A.cd1 = A.cd0 + .35; A.av0 = A.cd1; A.pl0 = Math.max(A.send + .1, A.cd1 + .05); A.pl1 = A.pl0 + .6; A.ck0 = A.every + .65;   // round 2: the plate grows out of the dial as the pan lands (chips on it from its first frame); on "so" it rounds and shrinks into the dial in 0.35 s; a 0.6 s flight
-    A.cat = A.pl1; A.end = V.end; A.dev = W('dev'); A.loop = DUR - .6; A.loop2 = DUR - .65;
+    A.hl4 = A.h4 - .5; A.pay0 = A.hl4 + .25; A.pg0 = A.pay0 + .3; A.ck0 = A.pg0 + .4; A.cd0 = Math.max(A.ck0 + .75, A.so - .77); A.cd1 = A.cd0 + .35; A.n3 = A.cd1 + .27; A.av0 = A.n3 + .5; A.h5 = Math.max(A.h5, A.av0 + .25); A.ps = A.h5 + .25; A.pl0 = A.ps + .05; A.pl1 = A.pl0 + .4;   // pace pass (B1/B2): headline, then the pan (0.25 s), then the plate as the pan lands (0.3 s); checks 0.15 s apart; the fold 0.65 s after the plate lands; 0.5 s settle on the 3.0; the dev, "Send it." and the plane 0.25 s apart; the catch on "dev"   // round 2: the plate grows out of the dial as the pan lands (chips on it from its first frame); on "so" it rounds and shrinks into the dial in 0.35 s; a 0.6 s flight
+    A.cat = A.pl1; A.end = V.end; A.dev = W('dev'); A.loop = DUR - .53; A.loop2 = DUR - .78;   // pace pass: the headline returns 0.5 s after the catch, the loop (camera, dial, dev, page) 0.25 s after it
     // the packets: 40 while broken (16 one by one, 24 in the volley), 6 lazy loads
     PKT = []; for (i = 0; i < 40; i++) { var t1 = landB(i); PKT.push({ i: i, t0: i < NB ? t1 - .62 : A.vol + .05 * (i - NB), t1: i < NB ? t1 : A.vol + .05 * (i - NB) + .45, col: RED, v: i >= NB }); }
     [4, 5, 6, 7, 8, 9].forEach(function(j){ PKT.push({ i: j, t0: LZL[j] - .45, t1: LZL[j], col: ACC }); });
     CAM = KM.rig({ x: 270, y: 480, z: 1, drift: 0 });
     // the camera's beats (full pass): T -> B on the volleys, B -> D (the dial's number) on "They", D -> C (the card) on "Add", C -> B with the token, B -> B2 (near zone), B2 -> T5 (browsers); the loop returns to T
-    MV = [[A.v2 + .15, A.v2 + .8, 'B'], [A.h1 - .15, A.h1 + .5, 'D'], [A.add + .05, A.add + .7, 'C'], [A.peel + .05, A.peel + .5, 'B'], [A.h3 - .3, A.h3 + .3, 'B2'], [A.h4 - .45, A.h4 - .05, 'P']]   // critic round 2 fix 2: the pan to P is 0.4 s and the headline turns to "Every" as it starts;
-    HL = [[0, '<r>40</r> photos.'], [A.h1 + .35, 'All at <r>once.</r>'], [A.h2, 'Add <b>lazy.</b>'], [A.h3, 'Load <b>near.</b>'], [A.h4 - .45, 'Every / <b>browser.</b>'], [A.h5, '<b>Send</b> it.'], [A.loop2, '<r>40</r> photos.']];
+    MV = [[A.v2 + .15, A.v2 + .8, 'B'], [A.h1 - .15, A.h1 + .5, 'D'], [A.add + .25, A.add + .9, 'C'], [A.peel + .05, A.peel + .5, 'B'], [A.h3 - .3, A.h3 + .3, 'B2'], [A.pay0, A.pay0 + .4, 'P']]   // pace pass: each camera move follows its object by 0.25 s+   // critic round 2 fix 2: the pan to P is 0.4 s and the headline turns to "Every" as it starts;
+    HL = [[0, '<r>40</r> photos.'], [A.h1 + .2, 'All at <r>once.</r>'], [A.h2, 'Add <b>lazy.</b>'], [A.h3, 'Load <b>near.</b>'], [A.hl4, 'Every / <b>browser.</b>'], [A.h5, '<b>Send</b> it.'], [A.loop2, '<r>40</r> photos.']];   // pace pass (B2): every headline roll 0.25 s+ from any camera move, hero move or scroll
     KM.bugs([.3, Math.min(1.9, A.v2 + .07)], { g: .3, lag: .02 });   // bug 1: the first photos below the fold land (0.3 s); bug 2: the "forty" volley dives below the page
     KM.cue({ t: A.slam, k: 'tick', g: .05, p: 4, x: 495, synth: true }); KM.cue({ t: A.fixE, k: 'tick', g: .05, p: 4, x: 495, synth: true });   // layout pass: the dial's pulse rings are drawn in seek (#dpr) so they ride the rail with it   // the slam at 12.0 MB
      // the unwind lands at 1.2 MB
@@ -1428,19 +1430,19 @@ var PK = (function(){
     KM.cue({ t: A.add, k: 'swish', d: .5, g: .26, x: 412, x2: 410 }); KM.cue({ t: A.add + .55, k: 'tick', g: .14, p: 3, x: 410, synth: true });
     KM.cue({ t: A.lz + .2, k: 'blip', g: .2, x: 362 }); KM.cue({ t: A.shr, k: 'swish', d: .45, g: .22, p: .3, x: 270, x2: 400 });
     KM.cue({ t: A.peel, k: 'snap', g: .2, x: 456 });
-    for (i = 4; i < 8; i++) KM.cue({ t: +HOP[i].toFixed(2), k: 'snap', g: vg(.15), p: 2 + (i - 4) * 2, x: 105 + 120 * colOf(i) });
-    KM.cue({ t: HOP[8] - .2, k: 'swish', d: .5, g: .22, p: -.4, x: 255, x2: 200 }); KM.cue({ t: A.peel + 1.4, k: 'riser', d: .7, g: .14, p: -.2 }); KM.cue({ t: A.fixE, k: 'resolve', g: .3, x: 412, r: .3, notes: [57, 64, 69, 74] });
+    KM.cue({ t: +HOP[HT].toFixed(2), k: 'snap', g: vg(.15), p: 2, x: 105 });
+    KM.cue({ t: A.peel + 1.4, k: 'riser', d: .7, g: .14, p: -.2 }); KM.cue({ t: A.fixE, k: 'resolve', g: .3, x: 412, r: .3, notes: [57, 64, 69, 74] });
     KM.cue({ t: A.wait, k: 'swish', d: .6, g: .2, p: .3, x: 60, x2: 290 });
     [4, 5, 6, 7, 8, 9].forEach(function(j, k){ KM.cue({ t: +LZL[j].toFixed(2), k: k % 2 ? 'tick' : 'pop', g: vg(k % 2 ? .1 : .16), p: 3 + k, x: 105 + 120 * colOf(j), synth: k % 2 ? true : undefined }); });
     [A.s1, A.s2].forEach(function(st, k){ KM.cue({ t: st - .05, k: 'blip', g: .14, x: 190 }); KM.cue({ t: st + .05, k: 'swish', d: .6, g: .24, p: .2 + .1 * k, x: 190, x2: 190 }); });
     KM.cue({ t: A.every + .05, k: 'swish', d: .5, g: .22, x: 410, x2: 410 });
-    for (i = 0; i < 4; i++) KM.cue({ t: +(A.every + .85 + i * .2).toFixed(2), k: 'tick', g: vg(.12), p: 3 + 2 * i, x: 90 + 113 * i, synth: true });
-    KM.cue({ t: A.so - .05, k: 'swish', d: .45, g: .2, p: .2, x: 270, x2: 400 }); KM.cue({ t: A.so + .35, k: 'blip', g: .16, x: 438 });
-    KM.cue({ t: A.send + .3, k: 'swish', d: .6, g: .26, p: .4, x: 410, x2: 468 }); KM.cue({ t: A.cat, k: 'pop', g: .16, p: 4, x: 468 });
+    for (i = 0; i < 4; i++) KM.cue({ t: +(A.ck0 + i * .15).toFixed(2), k: 'tick', g: vg(.12), p: 3 + 2 * i, x: 90 + 113 * i, synth: true });
+    KM.cue({ t: A.cd0 - .05, k: 'swish', d: .45, g: .2, p: .2, x: 270, x2: 400 }); KM.cue({ t: A.cd0 + .35, k: 'blip', g: .16, x: 438 });
+    KM.cue({ t: A.pl0, k: 'swish', d: .45, g: .26, p: .4, x: 410, x2: 468 }); KM.cue({ t: A.cat, k: 'pop', g: .16, p: 4, x: 468 });
     HL.forEach(function(h, j){ if (j) { KM.cue({ t: h[0] + .05, k: 'swish', d: .35, g: .26, p: .4, x: 0, x2: 70 }); KM.cue({ t: h[0] + .38, k: 'tick', g: vg(.12), p: [1, 5, 3][j % 3], x: 120, synth: true }); } });
     KM.cue({ t: A.loop, k: 'swish', d: .5, g: .4, p: -.6, x: 200, x2: 60 });
     KM.transition('sharedElement', A.vol, 1.0, false);   // the volley: 24 packets leave at once (declared: many small moves at once on purpose)
-    KM.transition('sharedElement', HOP[8] - .1, A.fixE - HOP[8] + .1, false);   // the drain below the frame: the dial unwinds in fast steps
+    KM.transition('sharedElement', HOP[4] - .1, A.fixE - HOP[4] + .1, false);   // the drain below the frame: the dial unwinds in fast steps
     KM.transition('morph', A.loop, DUR - A.loop, false);   // the loop back to frame 0
     ['hero', 'fx', 'dial', 'code', 'hl', 'bw0', 'bw1', 'bw2', 'bw3'].forEach(function(id){ KM.mark($(id), 'tree', 'packets, hops, loads, checks: each lands with its tick, snap or pop'); });
     ['spot', 'nsee', 'shade', 'dc', 'dsh', 'csh', 'dev', 'sent', 'plane', 'fin', 'fring', 'tok', 'more', 'ntag', 'ftag', 'ftl', 'world', 'vp'].forEach(function(id){ KM.mark($(id), 'self', 'rides the cue of the event that moves it'); });
@@ -1504,7 +1506,7 @@ var PK = (function(){
       var wt = lazyNow && f < .02 ? .5 + .5 * Math.sin(TAU * (t - HOP[i]) / 1.2 - i) : 0; T.ph.style.backgroundColor = mixC('#3a414c', '#4a5260', wt);
       var eyK = 0; if (i >= 4 && i < 8) { var ea = A.never + .25 + (i - 4) * .16; eyK = BACK(P(tl, ea, ea + .35), 1.6) * (1 - P(tl, HOP[i] - .2, HOP[i])); }
       T.ey.style.opacity = 0; eyK = 0; T.ey.style.transform = 'scale(' + Math.max(0, eyK).toFixed(3) + ')';
-      var ltK = 0; if (lazyNow) { ltK = BACK(P(t, HOP[i], HOP[i] + .35), 1.6); if (LZL[i] != null) ltK *= 1 - P(t, LZL[i] + .2, LZL[i] + .45); } else if (inLoop && i >= 4 && LZL[i] == null) ltK = 1 - P(t, A.loop, A.loop + .3);
+      var ltK = 0; if (lazyNow) { ltK = i === HT ? BACK(P(t, HOP[i], HOP[i] + .35), 1.6) : EASE(P(t, HOP[i], HOP[i] + .3)); if (LZL[i] != null) ltK *= 1 - P(t, LZL[i] + .2, LZL[i] + .45); } else if (inLoop && i >= 4 && LZL[i] == null) ltK = 1 - P(t, A.loop, A.loop + .3);
       T.lt.style.opacity = cl(ltK).toFixed(3); T.lt.style.transform = 'scale(' + Math.max(0, ltK).toFixed(3) + ')'; }
     // the screen bloom where the last packet landed (light reacts)
     var lc = tileC(lastI, s), bl = lastLand > -9 ? Math.min(1, ((inLoop ? 0 : t) - lastLand) / .08) * (1 - P(inLoop ? 0 : t, lastLand, lastLand + .5)) : 0; $('sbl').style.left = f2(lc.x - 44) + 'px'; $('sbl').style.top = f2(lc.y - 216) + 'px'; $('sbl').style.opacity = 0;   // fix 0: no bloom per landing
@@ -1521,7 +1523,7 @@ var PK = (function(){
         rl.push(f2(a1.x - rdy / rd * wd) + ',' + f2(a1.y + rdx / rd * wd)); rr.unshift(f2(a1.x + rdy / rd * wd) + ',' + f2(a1.y - rdx / rd * wd)); }
       cm.setAttribute('d', 'M' + rl.concat(rr).join('L') + 'Z'); cm.setAttribute('fill', pk.col); cm.setAttribute('opacity', 0); g.setAttribute('transform', 'translate(' + f2(pt.x) + ' ' + f2(pt.y) + ') scale(' + (1.45 * (1 + .2 * bump(tp, pk.t1 - .12, .12))).toFixed(3) + ')');   // fix pass (bar 46): 16 x 1.45 x 1.5 = 35 css, 70 px at its smallest
       var pd = LN(p0, p1, Math.min(1, qq + .02)), pdx = pd.x - pt.x, pdy = pd.y - pt.y, pdl = Math.hypot(pdx, pdy) || 1, hk = 1 - P(tp, pk.t1 - .08, pk.t1);   // light pass (A3): a small light head leads the chip and lights the rail as it passes
-      g.children[3].setAttribute('cx', f2(6 * pdx / pdl)); g.children[3].setAttribute('cy', f2(6 * pdy / pdl)); g.children[3].setAttribute('opacity', hk.toFixed(3));
+      g.children[3].setAttribute('cx', f2(6 * pdx / pdl)); g.children[3].setAttribute('cy', f2(6 * pdy / pdl)); var nx = 99; for (var kN = 0; kN < PKT.length; kN++) if (PKT[kN].t0 > pk.t0 && PKT[kN].t0 < nx) nx = PKT[kN].t0; g.children[3].setAttribute('opacity', (hk * P(tp, pk.t0, pk.t0 + .08) * (1 - P(tp, nx, nx + .08))).toFixed(3));   // S2: one light head at a time (the newest packet's), handed on over 0.08 s
       RLS[k].setAttribute('y', f2(pt.y - 22)); RLS[k].setAttribute('opacity', (.5 * gA * hk * cl(1 - Math.abs(pt.x - RAILX) / 26)).toFixed(3));
       if (g.__c !== pk.col) { g.children[0].setAttribute('fill', SAND[pr[0]][1]); g.children[1].setAttribute('fill', pr[3]); g.children[2].setAttribute('fill', RED); g.children[2].setAttribute('opacity', pk.col === RED ? 1 : 0); g.__c = pk.col; } }
     // ---- the dial: the arc, the head, the number; brick while broken, focus blue after the fix; a brick ghost tick stays at 12 ----
@@ -1554,8 +1556,8 @@ var PK = (function(){
     // "N below": photos loaded under the bottom of the frame, counted as their packets dive out (brick), back to 0 as the token drains them
     // fix pass: in L2 the volley is counted out on a pill under the close-up dial (36 css = 72 px at 1080 on screen), grown out of the rail
     // where the packets run, gone back into it before the camera leaves
-    var mN = 0; for (k = 0; k < PKT.length; k++) if (PKT[k].v && t >= PKT[k].t1 - .1 && !inLoop) mN++; if (String(mN) !== mKey) { $('mv').textContent = '+' + mN; mKey = String(mN); }
-    var CMm = cam(t), moIn = BACK(P(t, A.vol - .06, A.vol + .3), 1.3), moOut = IO(P(t, A.h2 - .55, A.h2 - .2)), moK = cl(moIn) * (1 - moOut), rp0 = toS(CMm, RAILX, bandW(t) - 50), mT = { x: mix(rp0.x, 262, cl(moIn)), y: mix(rp0.y, 652, cl(moIn)) };
+    var mN = 0, tF = Math.round(t * 30) / 30; for (k = 0; k < PKT.length; k++) if (PKT[k].v && tF >= PKT[k].t1 - .1 && !inLoop) mN++;   // S1: counted at the frame time, so every sub-frame of a frame shows one value if (String(mN) !== mKey) { $('mv').textContent = '+' + mN; mKey = String(mN); }
+    var CMm = cam(t), moIn = BACK(P(t, A.vol - .06, A.vol + .3), 1.3), moOut = IO(P(t, A.slam + .5, A.slam + .75)), moK = cl(moIn) * (1 - moOut), rp0 = toS(CMm, RAILX, bandW(t) - 50), mT = { x: mix(rp0.x, 262, cl(moIn)), y: mix(rp0.y, 652, cl(moIn)) };
     mT = { x: mix(mT.x, rp0.x, moOut), y: mix(mT.y, rp0.y, moOut) }; var mW = toW(CMm, mT.x, mT.y), mz = CMm[2];
     $('more').style.left = f2(mW.x) + 'px'; $('more').style.top = f2(mW.y) + 'px'; $('more').style.font = '700 ' + f2(36 / mz) + 'px/' + f2(56 / mz) + 'px Sora'; $('more').style.height = f2(56 / mz) + 'px'; $('more').style.padding = '0 ' + f2(16 / mz) + 'px'; $('more').style.borderRadius = f2(14 / mz) + 'px';
     $('more').style.transformOrigin = '0 50%'; $('more').style.opacity = moK > .01 ? 1 : 0; $('more').style.transform = 'translateY(-50%) scale(' + Math.max(.01, moK * (1 + .06 * bump(t, A.slam - .1, .3))).toFixed(4) + ')';
@@ -1577,12 +1579,13 @@ var PK = (function(){
     // everything below it), at "further" it slides along the dock and down the rail back into the dial (A6: never over a tile); L5 it
     // regrows out of the dial, unfolds into the four browsers (its plate stays as their tray), folds back, and becomes the paper plane
     var DOCK = { x: 165, y: 464 }, cX = DOCK.x, cY = DOCK.y, csc = 0, cOp = 0, cTx = 1, cdip = 4 * bump(t, A.peel, .3), cg = 0, cShr = null;
-    if (!inLoop && t >= A.add && t < A.peel + .8) { var GB = toW(cam(A.add), DBIG.x, DBIG.y); cg = BACK(P(t, A.add, A.add + .6), 1.2); var ce = EASE(P(t, A.add, A.add + .6));
+    if (!inLoop && t >= A.add && t < A.shk + .8) { var GB = toW(cam(A.add), DBIG.x, DBIG.y); cg = BACK(P(t, A.add, A.add + .6), 1.2); var ce = EASE(P(t, A.add, A.add + .6));
       cX = mix(GB.x, DOCK.x, ce); cY = mix(GB.y, DOCK.y, ce); csc = mix(.12, .56, cg); cOp = cl(P(t, A.add, A.add + .15) * 1.5);
       var cC = cam(t), cS = toS(cC, cX, cY), cHalf = 215 * csc * cC[2]; cX = toW(cC, cl(cS.x, 16 + cHalf, 524 - cHalf), cS.y).x;   // round 2 fix 6: the card stays whole in the frame while the camera pans to it
+      if (t >= A.peel) { var hC = held(t, { x: cX, y: cY }); csc *= cam(A.peel)[2] / cam(t)[2]; cX = hC.x; cY = hC.y; }   // pace pass: held on screen while the camera pans to B, then it shrinks into the dial there
       // the card shrinks to the dial's size at the dock's right end (clear of the tiles), then rides up the rail into it
-      if (t >= A.peel + .1) { var cq = IO(P(t, A.peel + .1, A.peel + .32)), cq2 = IO(P(t, A.peel + .3, A.peel + .5)), GT = dialG(t), cDw = 144 * GT.S; var cbw = mix(430, 229, cq); cShr = { k: cq, w: cbw, x: mix(mix(cX, 334, cq), GT.x, cq2), y: mix(cY, GT.y, cq2), sx: mix(csc, cDw / 229, cq) }; cShr.sy = cShr.sx; var kC = cam(t), kS = toS(kC, cShr.x, cShr.y), kH = cbw / 2 * cShr.sx * kC[2]; cShr.x = toW(kC, cl(kS.x, 16 + kH, 524 - kH), kS.y).x; cTx = 1 - P(t, A.peel + .1, A.peel + .2); }
-      if (t >= A.peel + .32) cOp = 0; }   // fix pass (bar 47): the card shrinks back into the dial on the rail (0.4 s), no slide under the shelf   // A6: the card stays docked and leaves under the headline shelf with the camera (never shrinks over a tile); the dial regrows from its rail port
+      if (t >= A.shk + .1) { var cq = IO(P(t, A.shk + .1, A.shk + .32)), cq2 = IO(P(t, A.shk + .3, A.shk + .5)), GT = dialG(t), cDw = 144 * GT.S; var cbw = mix(430, 229, cq); cShr = { k: cq, w: cbw, x: mix(mix(cX, held(t, { x: 334, y: 464 }).x, cq), GT.x, cq2), y: mix(cY, GT.y, cq2), sx: mix(csc, cDw / 229, cq) }; cShr.sy = cShr.sx; var kC = cam(t), kS = toS(kC, cShr.x, cShr.y), kH = cbw / 2 * cShr.sx * kC[2]; cShr.x = toW(kC, cl(kS.x, 16 + kH, 524 - kH), kS.y).x; cTx = 1 - P(t, A.shk + .1, A.shk + .2); }
+      if (t >= A.shk + .32) cOp = 0; }   // fix pass (bar 47): the card shrinks back into the dial on the rail (0.4 s), no slide under the shelf   // A6: the card stays docked and leaves under the headline shelf with the camera (never shrinks over a tile); the dial regrows from its rail port
     var cdx = cX - 270, cdy = cY - 456.5 + cdip;
     $('code').style.opacity = cOp.toFixed(3); [].forEach.call($('code').children, function(d){ d.style.opacity = cl(cTx).toFixed(3); });
     $('code').style.transformOrigin = '50% 50%'; $('code').style.transform = 'translate(' + f2(cdx) + 'px,' + f2(cdy) + 'px) scale(' + Math.max(.01, csc).toFixed(4) + ')'; $('code').style.borderRadius = '36px';
@@ -1597,21 +1600,16 @@ var PK = (function(){
     // the token: from the card's word along hops into tiles 4-7 (each drains on arrival), then dives below the frame; in L5 across the four browsers
     var LZ = { x: 270 + cdx + 92 * Math.max(csc, .3), y: 456.5 + cdy + 34.5 * Math.max(csc, .3) }, hopPts = [LZ], tokX = LZ.x, tokY = LZ.y, tokO = 0, tokS = 1, ttr = '', tokM = 1;
     function hopTo(a, b, k2){ if (b.c1) return bz3(a, b.c1, b.c2, b, k2); var c2 = b.c || { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - 34 }; return bez(a, c2, b, k2); }
-    if (t >= A.peel && t < A.fixE + .3 && !inLoop) { var LZ0 = { x: 216.5, y: 483.3 }, UP = { x: LZ0.x, y: 562, c: { x: LZ0.x, y: 525 } }, tk2 = [LZ0, UP], tt2 = [A.peel + .05, A.peel + .2];   // full pass: hops 4-7, down the right side to 9, across to 8 (each its own beat), then a dive behind the band through 10
-      [4, 5, 6, 7, 9, 8].forEach(function(i){ var tc = tileC(i, 0), tq = { x: tc.x + 26, y: tc.y - 28 }; if (i === 4) tq.c = { x: 171, y: 566 }; if (i === 6) { tq.c1 = { x: 312, y: 570 }; tq.c2 = { x: 300, y: 668 }; } if (i === 9) { tq.c1 = { x: 338, y: 700 }; tq.c2 = { x: 338, y: 800 }; } if (i === 8) tq.c = { x: 191, y: 804 }; tk2.push(tq); tt2.push(HOP[i]); });
-      tk2.push({ x: 131, y: 1060, c1: { x: 131, y: 860 }, c2: { x: 131, y: 960 } }); tt2.push(HOP[11] + .1);
-      var seg = 0; while (seg < tt2.length - 2 && t >= tt2[seg + 1]) seg++; var a0 = seg === 0 ? A.peel + .05 : tt2[seg], k3 = IO(P(t, seg === 0 ? A.peel + .1 : tt2[seg] + .02, tt2[seg + 1])); var tp2 = hopTo(tk2[seg], tk2[seg + 1], k3);
-      tokX = tp2.x; tokY = tp2.y; tokO = cl((bandW(t) + 20 - tokY) / 40); tokS = 1 + .15 * bump(t, tt2[seg + 1] - .1, .2);
-      var lift = EASE(P(t, A.peel, A.peel + .25)); tokM = lift; tokS *= mix(1.29, 1, lift);   // fix pass: it starts as the word itself (its size, its highlight) and lifts out as the token
-      var segs = []; for (var s2 = 0; s2 <= seg; s2++) for (q = 0; q <= 8; q++) { var kk = s2 < seg ? q / 8 : k3 * q / 8, hp = hopTo(tk2[s2], tk2[s2 + 1], kk); segs.push(f2(hp.x) + ',' + f2(hp.y)); }
-      ttr = 'M' + segs.join('L'); }
+    if (t >= A.peel && t < HOP[HT] + .2 && !inLoop) { var LZ0 = held(t, { x: 216.5, y: 483.3 }), T4 = tileC(HT, 0), TQ = { x: T4.x + 26, y: T4.y - 28 }, hk3 = IO(P(t, HOP[HT] - .4, HOP[HT]));   // pace pass (B3): the word lifts out as the token, waits while the card settles into the dial and the camera lands, then ONE hop onto tile 4; no trail
+      var tp2 = bez(LZ0, { x: (LZ0.x + TQ.x) / 2, y: Math.min(LZ0.y, TQ.y) - 40 }, TQ, hk3); tokX = tp2.x; tokY = tp2.y; tokO = cl((bandW(t) + 20 - tokY) / 40) * (1 - P(t, HOP[HT], HOP[HT] + .15)); tokS = 1 + .15 * bump(t, HOP[HT] - .1, .2);
+      var lift = EASE(P(t, A.peel, A.peel + .25)); tokM = lift; tokS *= mix(1.29, 1, lift); }
     var brT = A.every + .55, CXC = [72.6, 134.3, 196, 257.7], CKX = function(j){ return { x: CXC[j], y: 436 }; };
     if (false) { var GD = dialG(brT), H0 = { x: GD.x - 8, y: GD.y + 72 * GD.S + 10 }, C3 = CKX(3); C3.c1 = { x: RAILX + 8, y: H0.y + 60 }; C3.c2 = { x: 300, y: 430 }; var bk = [H0, C3, CKX(2), CKX(1), CKX(0)], bt = [brT, A.every + .85, A.every + 1.05, A.every + 1.25, A.every + 1.45], sg = 0; while (sg < bt.length - 2 && t >= bt[sg + 1]) sg++;
       var k4 = IO(P(t, bt[sg] + .02, bt[sg + 1])), bp = hopTo(bk[sg], bk[sg + 1], k4); tokX = bp.x; tokY = bp.y; tokO = Math.min(1, P(t, brT, brT + .12) * 1.2) * (1 - P(t, A.every + 1.45, A.every + 1.65)); tokS = 1 + .15 * bump(t, bt[sg + 1] - .1, .2);
       var sgs = []; for (var s3 = 0; s3 <= sg; s3++) for (q = 0; q <= 8; q++) { var hp2 = hopTo(bk[s3], bk[s3 + 1], s3 < sg ? q / 8 : k4 * q / 8); sgs.push(f2(hp2.x) + ',' + f2(hp2.y)); } ttr = 'M' + sgs.join('L'); }
     $('tok').style.transform = 'translate(' + f2(tokX) + 'px,' + f2(tokY) + 'px) scale(' + tokS.toFixed(3) + ')'; $('tok').style.opacity = tokO.toFixed(3);
     $('tok').style.background = tokM >= 1 ? '' : 'rgba(93,152,240,' + (.18 + .82 * tokM).toFixed(3) + ')'; $('tok').style.color = tokM >= 1 ? '' : mixC('#9ac0f8', '#0a0c11', tokM);
-    var ttA = ttr ? (t < A.fixE + .3 && t >= A.peel ? .8 * (1 - P(t, Math.min(A.fixE - .1, 10.0), Math.min(A.fixE + .3, 10.4))) : .8 * (1 - P(t, A.every + 1.45, A.every + 1.65))) : 0; $('ttr').setAttribute('d', ttr || 'M0 0'); $('ttr').setAttribute('opacity', ttA.toFixed(3));
+    var ttA = ttr ? (t < A.fixE + .3 && t >= A.peel ? .8 * (1 - P(t, Math.min(A.fixE - .1, 10.0), Math.min(A.fixE + .3, 10.4))) : .8 * (1 - P(t, A.every + 1.45, A.every + 1.65))) : 0; $('ttr').setAttribute('d', 'M0 0'); $('ttr').setAttribute('opacity', 0);   // pace pass (B3): no hop trails
     // ---- L5: four browsers unfold out of the card; each gets its check as the token reaches it; the dev grows out of the last one; the card folds into a plane and flies there ----
     // ---- fix pass, payoff (P station): the card (grown out of the dial) holds four browsers in a 2x2 grid, a check pops on each every 0.25 s
     // (8 % overshoot), "Source: MDN" rises out of its lower edge; on "so" they fold back, the card turns into the big dial (3.0 with the brick
@@ -1634,10 +1632,10 @@ var PK = (function(){
       if (!P5) { bw.style.opacity = 0; continue; }
       var sc5 = P5.s / 330, conv = mix(1, .45, IO(P5.k)) * (1 - tl5), ksz = sc5 * mix(1, .6, IO(P5.k)) * (1 - tl5), kx = P5.x + ((i & 1) ? 80 : -80) * sc5 * conv, ky = P5.y + ((i >> 1) ? 75 : -75) * sc5 * conv;
       setB(bw, WB(kx, ky, bs[0] * ksz, bs[1] * ksz)); bw.style.transform = 'none'; bw.style.borderRadius = f2(bs[2] * ksz / Z) + 'px'; bw.style.opacity = ksz > .01 ? 1 : 0; bw.firstChild.style.width = bw.firstChild.style.height = '100%';
-      var ck = bw.lastChild, cT = A.ck0 + i * .25, ckk = BACK(P(t, cT, cT + .3), 1.45); ck.style.width = ck.style.height = f2(32 * Math.max(.3, Math.min(1, ksz)) / Z) + 'px'; ck.style.right = ck.style.top = f2(-7 * ksz / Z) + 'px'; ck.style.borderRadius = '50%'; ck.firstChild.style.width = ck.firstChild.style.height = '100%';
+      var ck = bw.lastChild, cT = A.ck0 + i * .15, ckk = BACK(P(t, cT, cT + .3), 1.45); ck.style.width = ck.style.height = f2(32 * Math.max(.3, Math.min(1, ksz)) / Z) + 'px'; ck.style.right = ck.style.top = f2(-7 * ksz / Z) + 'px'; ck.style.borderRadius = '50%'; ck.firstChild.style.width = ck.firstChild.style.height = '100%';
       ck.style.opacity = cl(ckk * 3).toFixed(3); ck.style.transform = 'scale(' + Math.max(0, ckk).toFixed(3) + ')';
       bw.style.boxShadow = 'inset 0 ' + f2(.5 / Z) + 'px 0 rgba(255,255,255,.16),inset 0 0 0 ' + f2(.6 / Z) + 'px ' + (bump(t, cT, .4) > .02 ? 'rgba(93,152,240,' + (.12 + .5 * bump(t, cT, .4)).toFixed(3) + ')' : 'rgba(255,255,255,.1)') + ',0 ' + f2(1 / Z) + 'px ' + f2(2 / Z) + 'px rgba(0,0,0,.3),0 ' + f2(8 / Z) + 'px ' + f2(16 / Z) + 'px -' + f2(6 / Z) + 'px rgba(0,0,0,.5)'; }   // fix 0: a hairline, blue only on its check
-    var sr = !inLoop && t >= A.ck0 ? EASE(P(t, A.ck0, A.ck0 + .4)) * (1 - IO(P(t, A.so - .1, A.so + .15))) : 0, srW = toW(CP, 270, mix(650, 694, sr));   // rises out of the card's lower edge, goes back into it
+    var sr = !inLoop && t >= A.ck0 ? EASE(P(t, A.ck0, A.ck0 + .4)) * (1 - IO(P(t, A.cd0 - .25, A.cd0))) : 0, srW = toW(CP, 270, mix(650, 694, sr));   // rises out of the card's lower edge, goes back into it
     $('src').style.font = '600 ' + f2(20 / Z) + 'px/' + f2(26 / Z) + 'px Sora'; $('src').style.left = f2(srW.x) + 'px'; $('src').style.top = f2(srW.y) + 'px'; $('src').style.transform = 'translate(-50%,-50%) scale(' + Math.max(.01, mix(.4, 1, sr)).toFixed(3) + ')'; $('src').style.opacity = sr > .01 ? 1 : 0;
     // the dev grows out of the big dial's rim, catches the plane, goes back into the dial on the loop (round 2 fix 4: a person 130 css = 260 px,
     // "your dev" under it at 20 css = 40 px, "sent" a 32 css = 64 px pill above it)
@@ -1654,10 +1652,10 @@ var PK = (function(){
     $('g12').style.font = '800 ' + f2(48 / Z) + 'px/' + f2(64 / Z) + 'px Sora'; $('g12').style.height = f2(64 / Z) + 'px'; $('g12').style.padding = '0 ' + f2(16 / Z) + 'px'; $('g12').style.borderRadius = f2(16 / Z) + 'px'; $('g12').firstChild.style.fontSize = f2(28 / Z) + 'px'; $('g12').querySelector('s').style.textDecorationThickness = f2(6 / Z) + 'px';
     $('g12').style.left = f2(gW.x) + 'px'; $('g12').style.top = f2(gW.y) + 'px'; $('g12').style.transformOrigin = '50% 50%'; $('g12').style.transform = 'translate(-50%,-50%) scale(' + Math.max(.01, gk2).toFixed(3) + ')'; $('g12').style.opacity = !inLoop && t >= A.cd1 + .1 || inLoop && gk2 > .01 ? 1 : 0;
     // the plane: lifts out from behind the dial's rim, flies a 0.6 s drawn curve at 81 css (162 px) and goes in behind the dev's disc, who squashes 1.1 -> 1.0
-    var PL0 = { x: PD.x + PD.d * .32, y: PD.y - PD.d * .38 }, PC1 = { x: 390, y: 290 }, PC2 = { x: 470, y: 420 }, PL1 = { x: AV.x, y: AV.y + 4 }, pa = !inLoop && t >= A.pl0 - .15 && t < A.pl1 + .02, pk2 = IO(P(t, A.pl0, A.pl1));
+    var PL0 = { x: PD.x + PD.d * .32, y: PD.y - PD.d * .38 }, PC1 = { x: 390, y: 290 }, PC2 = { x: 470, y: 420 }, PL1 = { x: AV.x, y: AV.y + 4 }, pa = !inLoop && t >= A.ps && t < A.pl1 + .02, pk2 = IO(P(t, A.pl0, A.pl1));
     var ppn = bz3(PL0, PC1, PC2, PL1, pk2), ppd = bz3(PL0, PC1, PC2, PL1, Math.min(1, pk2 + .02)), ang = Math.atan2(ppd.y - ppn.y, ppd.x - ppn.x) * 180 / Math.PI + 18, pW = toW(CP, ppn.x, ppn.y);
     $('plane').style.opacity = pa ? 1 : 0;
-    $('plane').style.transform = 'translate(' + f2(pW.x) + 'px,' + f2(pW.y) + 'px) rotate(' + f2(ang) + 'deg) scale(' + (81 / 36 / Z * mix(.5, 1, EASE(P(t, A.pl0 - .15, A.pl0)))).toFixed(3) + ')';
+    $('plane').style.transform = 'translate(' + f2(pW.x) + 'px,' + f2(pW.y) + 'px) rotate(' + f2(ang) + 'deg) scale(' + (81 / 36 / Z * mix(.5, 1, EASE(P(t, A.ps, A.ps + .1)))).toFixed(3) + ')';
     var ptp = [], pq0 = Math.max(0, pk2 - .4) + Math.max(0, P(t, A.pl1, A.pl1 + .3)) * .4; if (pk2 > 0) for (q = 0; q <= 18; q++) { var b3 = bz3(PL0, PC1, PC2, PL1, mix(pq0, pk2, q / 18)), bw3 = toW(CP, b3.x, b3.y); ptp.push(f2(bw3.x) + ',' + f2(bw3.y)); if (q === 0) { $('ptg').setAttribute('x1', f2(bw3.x)); $('ptg').setAttribute('y1', f2(bw3.y)); } if (q === 18) { $('ptg').setAttribute('x2', f2(bw3.x + .01)); $('ptg').setAttribute('y2', f2(bw3.y)); } }   // light pass (A3): the plane draws a light streak (tail 40 % of the flight), not a line
     $('ptr').setAttribute('d', ptp.length ? 'M' + ptp.join('L') : 'M0 0'); $('ptr').setAttribute('stroke-width', 4); $('ptr').setAttribute('stroke-dasharray', 'none'); $('ptr').setAttribute('opacity', (pk2 > 0 && !inLoop ? 1 - P(t, A.pl1, A.pl1 + .3) : 0).toFixed(3));   // round 2 fix 10: gone 0.3 s after the catch
     // ---- light: the phone's rim warms brick with the waste, cools to focus blue after the fix; the stage mood follows ----
@@ -1725,7 +1723,7 @@ var PK = (function(){
 
   // fix pass: the headline shelf is 212 tall for a one-line headline, 296 while the two-line "Every / browser." is up (it grows before
   // the line rolls in and shrinks after "Send it." has rolled in)
-  function shelfH(t){ if (!A.h4) return 212; return 212 + 84 * (IO(P(t, A.h4 - .75, A.h4 - .45)) - IO(P(t, A.h5 + .32, A.h5 + .62))); }
+  function shelfH(t){ if (!A.h4) return 212; return 212 + 84 * (IO(P(t, A.hl4 - .05, A.hl4 + .12)) - IO(P(t, A.h5 + .32, A.h5 + .62))); }   // pace pass: the shelf grows inside the headline roll (one move)
   // (camAt removed in the full pass: cam(t) holds the stations)
   function pullK(){ return 0; }   // no pull-out to a wide shot (layout pass)
   // impulses: each landing (imp) and each launch (launches) is a decaying kick, so the dial and the "40" react to what travels
