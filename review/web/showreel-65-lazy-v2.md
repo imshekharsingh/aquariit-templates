@@ -339,3 +339,10 @@ Owner chat ruling, 10 Dec night (option C): the pair's 3D turn is a direction ta
 
 OWNER CHAT (10 Dec): the pair's turn is dropped; GitHub runners mis-paint any transform on #hero; client approved. (Option E: no transform on #hero at all, a flat pair; the #world camera stays. Direction card line 3's 3D turn is superseded by this ruling; locked lines unchanged.)
 PREFLIGHT-ALL: PASS 6dc69110 (showreel-65-lazy-v2, 40 s)
+
+## Builder, option E result (10 Dec night): glitch gone on the runner
+- Changes: no transform on #hero (flat pair); the #world camera gets a gentle push (1.03-1.04 in the unseen, card, morph and payoff holds) because the flat pair alone failed VARIETY (63 % of frames the same shot, limit 60 %; no waiver written); EDGES and VARIETY pass locally and on the runner.
+- Draft run 48533210253: DRAFT: PASS 6dc69110 (real voice), the same fingerprint as PREFLIGHT-ALL PASS 6dc69110; HARMONY PASS (H1 97 %, H3 2.8 %; H7 report only). 30 fps crops CLEAN at 1.9-2.4, 3.0-3.8, 11.4-12.0 and 13.4-14.2 s (review/web/showreel-65-lazy-v2.final-draft-crop30-*.jpg). FLICKER now lists only 11.63-11.73 s (14.9) and 13.63-13.73 s (16.7), the scroll-step row fills, no stray tiles in the crops.
+- Hook (real voice): picture onsets per second 2 5 3 2 5 4 3 7 2 4 3 0 4 3 10 10 6 2 7 0; no gap in 0-1.5 s; gap 10.9-12.0 s is the first lazy scroll (the page scrolls 0.75 s, then the near row fills: large motion on screen). Second 0 stays at 2 (frame 0 starts mid-burst); second 11 is 0 (the same scroll beat).
+- LOCKED: 13 of 13 hold (11 restored: nothing outside the phone's screen clip). Critic items: 1 fixed (runner-verified), 2 partly (no gap in 0-1.5 s, second 0: 2 of 3, second 1: 5), 3 fixed. Pending for the critic's final: sound by ear, HARMONY on the final.
+GATE: READY TO RENDER 6dc69110
