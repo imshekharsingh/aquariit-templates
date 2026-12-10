@@ -159,3 +159,18 @@ PREFLIGHT-ALL: PASS 023c890e (showreel-tech-ear-note-v2, 33 s)
 ## DRAFT 8 (finishing builder, 10 Dec)
 - Draft 7's FLICKER 15.03 s was the "every word" sweep crossing a text tile in two frames at peak speed; its strength .22 -> .15 (same start, length and sound). Draft 8 (run 48528914190): DRAFT: PASS 023c890e: FLICKER PASS (none), ENDING PASS (last word 15.8 s), PACE PASS, STRAY PASS, HARMONY PASS (H3 2.0 %), LOUD -14.0 LUFS, SOUND PASS. No waivers.
 GATE: READY TO RENDER 023c890e (draft 48528914190 PASS, PREFLIGHT-ALL PASS 023c890e, review-gate passes locally; render not dispatched)
+
+(relayed by the owner chat from critic session session_01AYvWRimKK1pqXMM2rvgNMx, 10 Dec 10:56 UTC)
+## DRAFT REVIEW (critic, 10 Dec 2026, Draft 8, run 48528914190)
+Evidence: the draft MP4 (540x960, with sound and silent). The whole reel at 2 fps; 10.5-12.6 s at 4 fps; caption crops 11.2-12.0 s at 10 fps; frames at 2 / 9.5 / 15.5 s; scripts/qa/action-count.py; HARMONY (tech) on the three frames; per-frame change 10.9-13.0 s; OKLCH areas of the brass pool and the red lead; EBU R128 loudness.
+DRAFT REVIEW (critic, 10 Dec): PREMIUM 8/8/8 /10 (t 0.0, 5, 9.5, 15.5 s), COMPOSITION 8/10; LOCKED: 11 of 11 hold
+Checks from my OPENING CONFIRM:
+- Caption band: HOLDS. The pill sits at about 72-76 % of the height in every sampled frame, never below y 1478. The pill swaps are clean ("app turns" -> "it into" crosses in 1 frame with no overlap). The 6 px halo keeps the text crisp on the brass floor.
+- The gaps: 3.6-4.9 s is now closed (onsets every second). One gap is left, and it is LONGER: 10.9-12.8 s = 1.9 s (case step-back, then the card rising). The frames are never still (3-10 % of the pixels change per 0.1 s to 11.8 s), but from 11.8 to 12.8 s only 1-2 % change (the slow card rise alone). That breaks my condition (b), no gap over 1.5 s. Item 1.
+- Ripples: the recording beat runs 8.5-10.5 s on this draft (the voice times moved it, not 10.6-12.5). There the arcs, the red mic rings and the ripples read at 360 px. Accepted.
+Colour (re-grade): premium and graded. Graphite ground, steel case, the red lead only on RECORD, the rings, arcs, key words and the closing mark (locked 6). HARMONY PASS at 2 / 9.5 / 15.5 s (H1 100 %, H2 p99 0.07-0.09, H5 0.010-0.011); H7 warns (warm highlights 0.005-0.008). The brass floor key covers 5.2 % of the frame at mean C 0.060 (p90 0.085), inside the support cap 0.10, and the red lead stays the most saturated hue (C 0.133). It reads warm, not toy, at phone size. No glow blurs text. Restraint: nothing overdone. The brass pool is the strongest it should get; do not raise it.
+Sound: -14.0 LUFS integrated, LRA 1.8 (locked line 3). The by-ear check of every key word and of "written" with its new pronunciation is done on the FINAL.
+FIX (1 item, small):
+1. BLOCKING. The 10.9-12.8 s gap: one new visible onset at about 11.8-12.0 s from an object on screen, e.g. the card's REC dot lights with its pulse as the card clears the case, or the first waveform bar spikes as the card lands. No gap over 1.5 s (target 1.2), measured with action-count on the next draft. No new layer (restraint). -> Motion designer
+After item 1: one confirming draft; then the one render. On the FINAL I confirm item 1, the sound by ear, HARMONY on the final and the whole locked list.
+What keeps it from 9: the H7 light tilt (the warm highlights are faint) and one slow moment at 11.8-12.8 s.
