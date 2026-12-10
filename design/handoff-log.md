@@ -3063,3 +3063,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 
 ## 10 Dec 2026, evening - art director: c3 map-heads-up v2 LOOK OK TO BUILD
 - Critic's LOOK RE-CHECK block appended word for word to review/c3/showreel-c3-map-heads-up-v2.direction.md; carries A (foliage highlights, scalloped edge), B (lamps as lamps) and C (big tree 24 px clear of the tile edge) written into section C as build targets; one line under ALIVE points to ground-rules rule 3 (cause and reaction in sequence, word-by-word captions). Style frame not re-shot.
+
+## 10 Dec 2026, evening - art director: ground options for showreel-c3-map-heads-up-v2 (client: cream paper reads as an AI-video look)
+- design/style-frames/c3-map-heads-up-v2-grounds.html: the same payoff frame with carries A-C applied (varied foliage highlights + scalloped edge, lamps drawn as lamps, big tree 24 px clear of the tile edge) and four grounds by hash: #cream, #A deep teal night, #B ochre + cobalt, #C dusk sky.
+- Shots review/c3/showreel-c3-map-heads-up-v2.ground-A/B/C.png (1080 x 1920) and the sheet .grounds.jpg (cream, A, B, C at 360 px); card section "GROUND OPTIONS (client pick)" with strategy, hex palette and measured contrast per option. Pick: A.
+- Open for the owner chat: a ruling on LOCKED 4/10/11 (type tints of cobalt and vermilion follow the ground) and rules-c3 L2/C1 (paper ground) once the client picks.
