@@ -39,7 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 #shd{position:absolute;left:0;top:32px;width:268px;height:42px;border-bottom:2px solid #ece9e3}
 #shn{position:absolute;left:14px;top:6px;font:750 20px/28px var(--f);letter-spacing:-.02em;color:#17181c}
 #bag{position:absolute;right:14px;top:7px;width:26px;height:26px}
-#pgw{position:absolute;left:0;top:76px;width:268px;height:380px;overflow:hidden;contain:paint;clip-path:inset(0)}
+#pgw{position:absolute;left:0;top:76px;width:268px;height:380px;overflow:hidden}
 #pg{position:absolute;left:0;top:0;width:268px;height:1100px}
 .tl{position:absolute;width:122px;height:134px}
 .ph{position:absolute;left:0;top:0;width:122px;height:100px;border-radius:12px;overflow:hidden;background:#e7e4de;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
@@ -1408,7 +1408,7 @@ var PK = (function(){
     var TK = [[0, 0, 0], [3.0, 0, 0], [3.8, 8, 2], [A.unseen - .1, 8, 2], [A.unseen + .9, 12, 3], [A.h3 - .2, 12, 3], [A.h3 + .8, 18, -2], [A.h4, 18, -2], [A.h4 + 1.0, 10, 2], [A.loop, 10, 2], [DUR, 0, 0]];   // critic R2 fix 3: the payoff turn (18 -> 10 deg) ends before the scroll back and the pair holds, so each payoff move lands as its own beat (and CALM keeps its margin)   // fix 2: the pair keeps turning through every hold (8 -> 12 -> 18 deg), back to level for frame 0   // v2: the pair turns in 3D on the fix and the scroll beats (the reference's orbit), level again for the payoff
     var tk = 0; while (tk < TK.length - 2 && t >= TK[tk + 1][0]) tk++; var tq = IO(P(t, TK[tk][0], TK[tk + 1][0])), ry = mix(TK[tk][1], TK[tk + 1][1], tq), rx = mix(TK[tk][2], TK[tk + 1][2], tq);
     $('world').style.transformOrigin = '0 0'; $('world').style.transform = 'translate(' + (cfx * (1 - cs2)).toFixed(2) + 'px,' + (cfy * (1 - cs2)).toFixed(2) + 'px) scale(' + cs2.toFixed(5) + ')';
-    $('hero').style.transformOrigin = '50% 50%'; var on3 = t >= 3 - .001 || t > DUR - 3; $('hero').style.willChange = on3 ? 'transform' : ''; $('hero').style.transform = on3 ? 'perspective(1400px) rotateY(' + ry.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)' : '';   // draft-glitch fix (option A): no 3D transform and no will-change before 3 s; the phone screen is clipped (contain: paint + clip-path) so no tile can paint outside it
+    $('hero').style.transformOrigin = '50% 50%'; var on3 = t >= 3 - .001 || t > DUR - 3; $('hero').style.willChange = on3 ? 'transform' : ''; $('hero').style.transform = on3 ? 'perspective(1400px) rotateY(' + (ry + .001).toFixed(3) + 'deg) rotateX(' + (rx + .001).toFixed(3) + 'deg)' : '';   // draft-glitch fix (option A): no 3D transform and no will-change before 3 s; the phone screen is clipped (contain: paint + clip-path) so no tile can paint outside it
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
     var VC = Object.assign({}, V, { lead: -.06 });   // owner chat ruling, 10 Dec: no frame-0 exception; every caption word rises in at its own spoken onset (the headline carries the hook at frame 0)
