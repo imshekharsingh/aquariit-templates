@@ -168,3 +168,7 @@ Second final (run 48480983392): tick drawn 15.7-15.9 s and held whole to about 1
 ENHANCE: open on a first move: the lid hinge ticks and two words are already dissolving at 0.0 s, so the viewer sees the problem before the title is read.
 (Committed by the owner chat for the reviewer session, whose push was blocked. The reel stays HELD (hidden true) for the client-approved v2 rebuild; this READY is the v1 fallback.)
 CRITIC: READY
+
+## CLIENT on v1 (10 Dec, after the READY final) = the v2 brief, adds to everything approved above (ground rules: feedback adds, never overrides)
+"Tech version is better actually but coming alive and detailed drawn approach on objects will help the movements and animations of objects [which] remain static across the video length. Colour choice will help better and edge finishes with glow and depth will make it far better."
+v2 targets (Art director + Motion designer): (1) ALIVE: the case, buds and card never sit still; every hold has idle life (lid settle, buds breathe, light sweep) and 2+ things move at once (alive study numbers); live captions. (2) DETAILED DRAWING: objects drawn with real detail (hinge, mic grilles, bud stems, seams, material texture), not flat slabs; the hook frame shows the fault. (3) COLOUR: a considered palette beyond grey plus one red, with a second accent and warm/cool light. (4) EDGES: rim light, edge glow and depth (contact shadow, AO, depth of field) on every object. Order: web v2 first, then tech v2, then Turns Out v2.
