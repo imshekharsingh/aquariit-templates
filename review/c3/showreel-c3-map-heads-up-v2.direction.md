@@ -118,7 +118,7 @@ detail values are in it; copy them, do not eyeball them).
 - Risk (not a v2 design choice): v1 needed GRADE and LOOK waivers because Output QA measures the light paper ground against the dark gold grey-text. v2 keeps the paper (rules-c3 L2), so the same two would fire again. Proposed: the owner chat makes the c3 v2 paper look the GRADE/LOOK baseline for Turns Out once, instead of a waiver each reel.
 
 STYLE FRAME: review/c3/showreel-c3-map-heads-up-v2.style.png (art director, 10 Dec 2026): waiting for the reviewer's score (aim 8/10).
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (critic, 10 Dec 2026, OPENING RE-CHECK at dddcf8f, "VERDICT: OPENING APPROVED" in review/c3/showreel-c3-map-heads-up-v2.md; written by the owner chat): .sheet2fps.jpg, .swaps30.jpg, .endline30.jpg; item 5 (print washout) and the motion waiver carried to the DRAFT review.
 
 ## LOOK REVIEW (critic, 10 Dec 2026, commit be20847)
 Evidence: .style.png (the payoff, 1080x1920, pixels measured), .before.jpg (v1 at 0.6/5.0/9.6/15.9 s), the direction card sections A-E. A still only: motion is judged at OPENING and DRAFT. GRADE and LOOK are waived for c3 as on v1.
