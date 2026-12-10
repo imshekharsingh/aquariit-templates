@@ -276,5 +276,5 @@ Action count on the draft MP4: picture moving at once 1.82; onsets per second 2 
 review-gate --name showreel-65-lazy-v2 passes locally (exit 0; story-gate warnings only). Render not dispatched by the builder.
 GATE: READY TO RENDER ea3de5fc
 Captions word by word at spoken onsets (client detail baseline, 10 Dec)
-Ruling (owner chat, 10 Dec, ground rule 1): the frame-0 caption exception (critic round-1 polish item 6) is dropped; no caption at 0.0 s, every word, the first two included, rises in at its own spoken onset; the headline "Why load all 40?" carries the hook at frame 0.
+Owner chat 10 Dec: the critic's round-1 polish 6 (caption at frame 0) is dropped; the client's baseline (no word before it is spoken) outranks it; the headline carries frame 0.
 PREFLIGHT-ALL: PASS ea3de5fc (showreel-65-lazy-v2, 33 s)
