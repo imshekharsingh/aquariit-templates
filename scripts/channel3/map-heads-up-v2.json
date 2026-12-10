@@ -1,0 +1,86 @@
+{
+ "name": "showreel-c3-map-heads-up-v2",
+ "seek": "scripts/channel3/map-heads-up-v2.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 19.4,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.25,
+ "voice": {
+  "text": "Ever followed a park map the wrong way? The map is printed with north up. But you are standing there facing south. Rotate the map until its top points your way. Now its left and right match yours. So you walk calmly, straight through the open gate.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   0.75,
+   0.8,
+   0.62,
+   0.9,
+   0.6
+  ],
+  "at": [
+   0.05,
+   3.18,
+   6.04,
+   8.8,
+   12.62,
+   15.42
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "v2 rebuild of the held v1 (ground rules 10 Dec): Spruce and saffron palette on a night-ink ground, detailed drawing (trees, lamps, gate, hedge, screws, paper layers), life in every hold, cause and reaction in sequence (the dot lights the lamps in turn), word-by-word live captions; story, voice, timings and sound kept",
+  "vs": "median"
+ },
+ "caption": "Ever followed a park map the wrong way? 🗺️\n\nTurns out, it's the map, not you. A map on a post is often printed north up, but if you stand facing south, its left is your right. Wayfinding research says to align the map instead: turn it so its top points the way you face, and left and right match again. Your phone can do this too: tap the compass button until the map turns with you.\n\nSend this to the friend who always turns the wrong way at the park map. Which way does your local map face?",
+ "keywords": [
+  "you are here map",
+  "map orientation",
+  "heads up map",
+  "wayfinding",
+  "map alignment",
+  "ux design examples"
+ ],
+ "hashtags": [
+  "#wayfinding",
+  "#uxdesign",
+  "#mapdesign",
+  "#designthinking",
+  "#youarehere"
+ ],
+ "sources": [
+  {
+   "title": "Marvin Levine, You-Are-Here Maps: Psychological Considerations, Environment and Behavior 14(2), 221-237 (1982)",
+   "url": "https://doi.org/10.1177/0013916584142006",
+   "note": "abstract (Crossref record of the publisher, SAGE): neglect of orientation can make the map misleading; recommendation (4) align the map with the terrain"
+  },
+  {
+   "title": "Levine, Marchon and Hanley, The Placement and Misplacement of You-Are-Here Maps, Environment and Behavior 16(2), 139-157 (1984)",
+   "url": "https://doi.org/10.1177/0013916584162001",
+   "note": "abstract: ease of use depends on where the map is placed in relation to the terrain; lab and field experiments confirmed it"
+  }
+ ],
+ "qa": {
+  "edges_ok": [],
+  "subject": [
+   24,
+   282,
+   516,
+   640
+  ],
+  "textclear_ok": [
+   [
+    0,
+    19.4,
+    "the hook and the end line ride with the paper (they move with the camera); map labels sit on the print; the chip grows out of the puck; captions on their own pill"
+   ]
+  ]
+ },
+ "before": {
+  "mistake": "a you-are-here map mounted north up where the reader faces south, so the map's left is the reader's right (contra-aligned)",
+  "source": "https://doi.org/10.1177/0013916584142006"
+ }
+}
