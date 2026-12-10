@@ -1191,7 +1191,7 @@ var PK = (function(){
   [['--ink', '#151312'], ['--dim', '#b3aba7'], ['--acc', '#ff5a4e']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script), 45 words; facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026
   var TEXT = "What if your earbud case took notes? Nothing built a record button into the Ear note case. Press it, and two microphones hear voices sixteen feet away. The Essential app turns it into text. You listen, and every word gets written.", DUR = 17.6;
-  var AT = [0.25,  3.17,  6.65,  10.6,  14.25];   // the config's voice.at (draft 5: 41 words, breaths about 1.15 s, the payoff breath 1.5 s, from the measured sentence rates of drafts 1-4)
+  var AT = [0.25, 2.87, 6.65, 10.6, 14.25];   // the config's voice.at (draft 5: 41 words, breaths about 1.15 s, the payoff breath 1.5 s, from the measured sentence rates of drafts 1-4)
   var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
   var NAMES = ['Notes<b>?</b>', 'Ear (note)', '16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
@@ -1225,8 +1225,8 @@ var PK = (function(){
     // HOOK (0-S2): the case builds itself part by part from 0 s while the meeting's words fly off and dissolve (the fault, already happening)
     A.btn = .45; A.mic = 1.0; A.nm2 = 1.45; A.caseW = Math.max(2.3, at('case', 1, 1.3));
     // OPEN (S2): the lid swings up on its hinge on "Ear note", the buds rise out of the case on "case", RECORD is pointed out on "record button"
-    A.ch1 = (S[1] || 3.55) - .3; A.lid = Math.max(A.ch1 + .15, at('Nothing', 1, 3.3) - .1); A.bud = A.lid + .9;
-    A.ptr = Math.max(A.bud + .5, at('record', 1, 5.2) - .1); A.close = A.bud + .1 + .75 + .8; A.shut = A.close + .3;   // the buds sink first (0.6 s), the lid swings shut behind them (0.9 s)
+    A.ch1 = (S[1] || 3.55) - .3; A.lid = Math.max(A.ch1 + .15, at('Nothing', 1, 3.3) - .1); A.bud = A.lid + .7;
+    A.ptr = Math.max(A.bud + .5, at('record', 1, 5.2) - .1); A.close = A.bud + .1 + .75 + .8; A.shut = A.close + .5;   // the buds sink first (0.6 s), the lid swings shut behind them (0.9 s)
     // RECORD (S3): the tap ring on "Press", the light turns red, both mics wake on "mics", voice waves reach them on "voices", the 16 ft line on "sixteen"
     A.ch2 = (S[2] || 7.17) - .3; A.tap = Math.max(A.shut + 1.05, at('Press', 1, 7.2) - .05); A.rec = A.tap + .6;
     A.mics = Math.max(A.rec + .4, at('microphones', 1, 8.0) - .1); A.vo = Math.max(A.mics + .45, at('voices', 1, 8.6) - .15); A.dim = Math.max(A.vo + .5, at('sixteen', 1, 9.0) - .1);
@@ -1253,8 +1253,8 @@ var PK = (function(){
     PK.growFrom(base, $('nm2'), { from: [.5, .25], at: A.nm2, d: .7, out: DUR - .48, outD: .4, fast: true });
     PK.sweep($('base'), A.caseW, { d: 1.2, alpha: .22, angle: 108 });
     // ---- open: the buds rise out of the body (from behind its top edge); they sink back as the lid closes before RECORD ----
-    PK.slideOutOf(base, $('bu0'), { at: A.bud, d: .75, hold: .8, edge: 'top', out: A.close - .1, outD: .8 });
-    PK.slideOutOf(base, $('bu1'), { at: A.bud + .1, d: .75, hold: .8, edge: 'top', out: A.close, outD: .8 });
+    PK.slideOutOf(base, $('bu0'), { at: A.bud, d: .75, hold: .8, edge: 'top', out: A.close - .1, outD: 1.1 });
+    PK.slideOutOf(base, $('bu1'), { at: A.bud + .1, d: .75, hold: .8, edge: 'top', out: A.close, outD: 1.1 });
     PK.sweep($('bRec'), A.ptr + .55, { d: 1.1, alpha: .22 });   // softer: the 0.8 s / .4 band flickered on the RECORD letters (draft 4, near 5 s)
     // ---- record: the tap ring on RECORD (no hand), the light and both mics, the voice waves, the 16 ft dimension ----
     PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 13, out: A.tap + 1.6 });
