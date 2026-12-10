@@ -3045,11 +3045,37 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - studio-motion-designer v2: no object static across the reel (idle life on every object in every hold, 3+ detail motions on the hero, light follows motion).
 - Scorecard: tech v1 best of 10 Dec; its gaps booked to Art director and Motion designer. Ranking now Scriptwriter 19, Motion designer 13, Art director 12, Producer 11.
 
+## 10 Dec 2026, late morning - web builder session, continued: ground rules, alive study, 65-lazy v2 (money stop)
+- Client asked for rebuilds (web, then tech, then Turns Out) and rules so feedback adds and never overrides: design/ground-rules.md (linked in CLAUDE.md).
+- Web v2 (showreel-65-lazy-v2, branch claude/lazy-v2): dark stage, lit devices, alive from frame 0; design/alive-study-10dec.md (refs 27/30/37: by the counters they move no more than we do; the gap is cause-and-reaction, visible paths, life in holds, text that lands). Critic round 1: FIX, 8 items, all applied in round 2; waiting for the critic's confirm. Handoff in review/web/showreel-65-lazy-v2.md.
+- Money: the session cost about $35.6 (owner chat) against my estimate of about $15; the cause is a 560k-token context re-read on every step. Lesson: long builder sessions must hand off to a fresh session early; estimate cost from context size, not from steps.
+- Tech and Turns Out rebuilds not started; the workflow + app tooling job not started.
+
+## 10 Dec 2026, afternoon - web builder: 65-lazy v2 round-3 fixes (critic round 2), preflight, confirming draft (client-approved $10-15)
+- Critic round-2 FIX list applied: products 1.4x (the round-2 scale never reached the render: the per-frame rise reset the SVG transform) with 3+
+  drawn details each, tiles in each product's own hue (contrast 3.2:1+, DEMO 0.36 with no waiver); contact shadow 23 px, 71-75 % wide, core 0-4;
+  payoff option b (badge settle + bloom, tile lifts, the turn holds); card and text fade together. Also ELEMENT SOUND 81 -> 100 % (marks), the
+  missing v2 direction card and Mandatory Gate list written; PREFLIGHT-ALL PASS.
+- Lessons: (1) action-count only counts an action where its cells were still for 0.3 s: a slow continuous turn or a scroll hides every onset inside
+  it, so a hold's new beat must sit on a still part of the frame; (2) DEMO is the median saturation of every lit pixel in the device box: a light
+  8-12 % tint cannot pass it, the tiles must carry the colour; (3) a scene's inline SVG transform is lost if the per-frame code also writes it.
+
+## 10 Dec 2026, evening - web builder: 65-lazy v2 captions word by word (client detail baseline)
+- Captions only: an unspoken word is invisible (it holds its place, so the pill is the full phrase from the phrase start and never resizes); at its spoken onset (word start + .06 s) it rises in 10 px -> 0 and opacity 0 -> 1 over .28 s with the scene's ease. First two words start before frame 0 (fix 6 kept), key-word lift and colour, phrase grouping and the pill unchanged; the old phrase-start opacity dip was removed (the rise replaces it). Last frame = frame 0 (caption time reset in the last .35 s).
+- Draft run 48502199893 PASS b9c97521; PREFLIGHT-ALL PASS b9c97521; review-gate passes locally; GATE: READY TO RENDER b9c97521. No waiver added (BULK HUE PACE CALM as before). Render not dispatched.
+- Follow-up (same evening): owner chat ruling, ground rule 1: no frame-0 caption exception; the first two words rise at their own onsets (no caption at 0.0 s, "Why" in by 0.5 s). Draft run 48503713328 PASS ea3de5fc, PREFLIGHT-ALL PASS ea3de5fc, review-gate passes locally, GATE: READY TO RENDER ea3de5fc (supersedes b9c97521). Render not dispatched.
+## 10 Dec 2026, evening - art director: LOOK study for showreel-c3-map-heads-up-v2 (Turns Out rebuild)
+- review/c3/showreel-c3-map-heads-up-v2.direction.md: before-sheet notes, LOCKED list (16 v1 points), palette in hex with contrast, detailed-drawing list per object, edge and depth numbers, ALIVE targets (counters, life in every hold, 7 cause-and-reaction beats, live captions), the 9 card lines + Lab 10.
+- review/c3/showreel-c3-map-heads-up-v2.before.jpg (v1 at 0.6 / 5.0 / 9.6 / 15.9 s) and the style frame review/c3/showreel-c3-map-heads-up-v2.style.png (payoff, source .style.html).
+- Open for the owner chat: (1) support colour = moss material ramp + warm key, not a third accent (LOCKED two accents); (2) make the c3 paper look the GRADE/LOOK baseline instead of a waiver each reel.
 ## 10 Dec 2026, evening - Art director LOOK study for tech showreel-tech-ear-note-v2 (no build, no render)
 - review/tech/showreel-tech-ear-note-v2.direction.md: LOCKED list (11 lines from v1: story, script v5, sound, timings, layout, one red, chips, speakers, materials, facts, gates) and measurable targets for the client's 4 notes (colour, detailed drawing, edges, alive), each mapped to the v1 scene ids.
 - Sheets: .before.jpg (v1 at 1.5 / 5.0 / 9.0 / 15.9 s, one line each in the card), .style.png (RECORD beat in the v2 look, from design/style-frames/tech-ear-note-v2.html), .look.jpg (v1 vs v2 at 360 px).
 - Tool: design/style-frames/shoot.mjs shoots a style-frame HTML at 1080 x 1920. Next: critic LOOK verdict, then the motion designer builds v2 on the v1 scene.
 
+## 10 Dec 2026, evening - art director: c3 map-heads-up v2 LOOK round 2 (critic FIX, 3 blocking + 3 polish)
+- Critic's LOOK REVIEW block appended word for word to review/c3/showreel-c3-map-heads-up-v2.direction.md, plus LOCKED 17-18 (owner chat rulings: support colour; payoff caption split "through the" / "open gate.") and a LOOK ROUND 2 table with each fix's target against the measured value.
+- Style frame re-shot (.style.png from .style.html): park trees 144-200 px in 3 tones, gate 86 x 132 px 58 px inside the park edge, grid sheet 0.8 deg with right edge 96.1 %, lamps r 9 / halo r 28, sign hedge and gate drawn; review/c3/showreel-c3-map-heads-up-v2.look.jpg = v1 and v2 at 360 px.
 ## 10 Dec 2026, evening - Art director: tech ear-note v2 style frame round 2 (critic LOOK FIX, 6 items)
 - review/tech/showreel-tech-ear-note-v2.direction.md: the critic's LOOK REVIEW block (verbatim), the 6 fixes folded into the targets, and a "LOOK FIX round 2" section with my readings against the critic's numbers.
 - design/style-frames/tech-ear-note-v2.html: readable grilles (7.5 px holes / 14 px grid), seam, hinge and chamfer highlights, soft lid reflection and graded top rim, brighter lit floor with a working reflection, engraved label at 5.5:1, arcs 15 px clear of the rings. .style.png and .look.jpg re-shot. Label ink is #474d58 (the critic's #5a616d measures 4.1:1 on this body).
@@ -3058,3 +3084,14 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Built scripts/explainer/tech-ear-note-v2.html (+ .json, captions.json hidden entry) on v1's locked story, script, voice.at, sound and timings, in the approved style-frame look; carries A (arcs 13.5 px clear), B (hinge and seam highlights), C (captions word by word, 41/41 within 1 frame), D (arcs, mics, word-dots and the case react in turn on arrival).
 - OPENING sheets in review/tech/showreel-tech-ear-note-v2.{opening,stills,build-look}.jpg; numbers in review/tech/showreel-tech-ear-note-v2.md. First 3 s: 2.63 moving at once, longest gap 0.8 s. Whole reel: 4 gaps over 1.0 s (longest 1.4 s), to fix at Draft.
 - Lessons: (1) word-by-word captions need the pill to grow with the words (a full-width pill reads empty) and a separate background so no word is clipped mid-rise; (2) the kit's palette audit flags mixed solid tints: animate red with opacity on a red layer, or switch in one step; (3) a fine repeating gradient for brushed metal bands at 270 px: keep it under 4 % contrast.
+## 10 Dec 2026, evening - art director: c3 map-heads-up v2 LOOK OK TO BUILD
+- Critic's LOOK RE-CHECK block appended word for word to review/c3/showreel-c3-map-heads-up-v2.direction.md; carries A (foliage highlights, scalloped edge), B (lamps as lamps) and C (big tree 24 px clear of the tile edge) written into section C as build targets; one line under ALIVE points to ground-rules rule 3 (cause and reaction in sequence, word-by-word captions). Style frame not re-shot.
+
+## 10 Dec 2026, evening - art director: ground options for showreel-c3-map-heads-up-v2 (client: cream paper reads as an AI-video look)
+- design/style-frames/c3-map-heads-up-v2-grounds.html: the same payoff frame with carries A-C applied (varied foliage highlights + scalloped edge, lamps drawn as lamps, big tree 24 px clear of the tile edge) and four grounds by hash: #cream, #A deep teal night, #B ochre + cobalt, #C dusk sky.
+- Shots review/c3/showreel-c3-map-heads-up-v2.ground-A/B/C.png (1080 x 1920) and the sheet .grounds.jpg (cream, A, B, C at 360 px); card section "GROUND OPTIONS (client pick)" with strategy, hex palette and measured contrast per option. Pick: A.
+- Open for the owner chat: a ruling on LOCKED 4/10/11 (type tints of cobalt and vermilion follow the ground) and rules-c3 L2/C1 (paper ground) once the client picks.
+
+## 10 Dec 2026, evening - art director: colour study (client: "can't call it premium, not per the stills")
+- design/colour-system.md: reference palettes (stored lab data, refs 20/22/28/29/30) against our 3 v2 frames measured in OKLCH; the owner chat's 5-point diagnosis checked (1 and 2 corrected, 3 confirmed for web and Turns Out only, 4 partly, 5 confirmed and wider: the kit's vividTokens also pushes saturation); rules with numbers; one palette per channel; a hex re-grade list per v2 reel naming the LOCKED lines it touches (owner chat ruling needed); a HARMONY check spec to replace the VIBRANCY / DEMO saturation floors (tooling job, no code changed).
+- Re-grade stills: review/web/showreel-65-lazy-v2.regrade.jpg (design/style-frames/colour-regrade.py), review/tech/showreel-tech-ear-note-v2.regrade.jpg (design/style-frames/tech-ear-note-v2-regrade.html), review/c3/showreel-c3-map-heads-up-v2.regrade.jpg (design/style-frames/c3-map-heads-up-v2-regrade.html#S); sheet design/colour-study-10dec.jpg (before | after at 360 px).

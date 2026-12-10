@@ -1,0 +1,330 @@
+<!doctype html>
+<!-- Ground options, showreel-c3-map-heads-up-v2 (art director, 10 Dec 2026; client: "cream paper is a common AI-video look").
+     The SAME payoff frame as review/c3/showreel-c3-map-heads-up-v2.style.html (layout, objects, text) with carries A-C applied
+     (varied foliage highlights + scalloped lit edge, lamps drawn as lamps, the big park tree 24 px clear of the tile edge).
+     Only the ground and the palette around it change. Pick with the hash: #cream (v2 as approved), #A, #B, #C.
+     Shoot: node design/style-frames/shoot.mjs 'design/style-frames/c3-map-heads-up-v2-grounds.html#A' out.png -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#111}
+svg{display:block}
+.hd{font-family:'Instrument Serif',Georgia,serif}
+.cap{font:600 68px 'Inter Tight',Inter,sans-serif;letter-spacing:-.6px}
+.lbl{font:600 26px 'Inter Tight',Inter,sans-serif}
+</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- PALETTE (card section B): paper #ECE7DD, warm pool #F7EEDC, edge #D6CCB8, ink #17150F, lead cobalt #2348E0, alert vermilion #D93A22,
+       support moss #4F7A3A (ramp #2F4F24 .. #B9D493), water #3F7FA6 .. #A9D3E6, earth #6B4E33 .. #9A7550, warm key #FFD9A8, cool shade #34405E -->
+  <radialGradient id="ground" cx="0.28" cy="0.22" r="0.95">
+    <stop id="g0" offset="0" stop-color="#F7EEDC"/><stop id="g1" offset="0.55" stop-color="#ECE5D6"/><stop id="g2" offset="1" stop-color="#D6CCB8"/>
+  </radialGradient>
+  <linearGradient id="groundV" x1="0" y1="0" x2="0" y2="1"></linearGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop id="vigE" offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop id="halo0" offset="0" stop-color="#FFD9A8" stop-opacity="0"/><stop offset="1" stop-color="#FFD9A8" stop-opacity="0"/></radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/>
+    <feColorMatrix id="grainM" values="0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.09 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="grainP" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/>
+    <feColorMatrix values="0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.09 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="fibre" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.25" numOctaves="2" seed="9"/>
+    <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.17  0 0 0 0.10 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <!-- two-layer shadow, cool-leaning: contact (tight) + cast (soft, down-right, away from the top-left key) -->
+  <filter id="sh2" x="-20%" y="-20%" width="150%" height="160%">
+    <feDropShadow id="sc" dx="3" dy="5" stdDeviation="3" flood-color="#2A2418" flood-opacity="0.34"/>
+    <feDropShadow id="sk" dx="18" dy="30" stdDeviation="22" flood-color="#34405E" flood-opacity="0.22"/>
+  </filter>
+  <filter id="sh1" x="-40%" y="-40%" width="180%" height="200%">
+    <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#2A2418" flood-opacity="0.38"/>
+    <feDropShadow dx="7" dy="10" stdDeviation="6" flood-color="#34405E" flood-opacity="0.18"/>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+  <linearGradient id="frame" x1="0" y1="0" x2="0.35" y2="1">
+    <stop offset="0" stop-color="#565B63"/><stop offset="0.45" stop-color="#2E3136"/><stop offset="1" stop-color="#1D1F23"/>
+  </linearGradient>
+  <linearGradient id="post" x1="0" x2="1"><stop offset="0" stop-color="#5F646C"/><stop offset=".35" stop-color="#8B9098"/><stop offset=".7" stop-color="#2E3136"/><stop offset="1" stop-color="#1D1F23"/></linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#B9D493"/><stop offset="0.5" stop-color="#8DB36A"/><stop offset="1" stop-color="#5F8A45"/>
+  </linearGradient>
+  <linearGradient id="grassMap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D7E6B9"/><stop offset="1" stop-color="#B5CF92"/></linearGradient>
+  <linearGradient id="earthB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A7550"/><stop offset="1" stop-color="#6B4E33"/></linearGradient>
+  <linearGradient id="earthR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5D3E"/><stop offset="1" stop-color="#5A412A"/></linearGradient>
+  <radialGradient id="water" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#A9D3E6"/><stop offset="0.6" stop-color="#6FA7C6"/><stop offset="1" stop-color="#3F7FA6"/></radialGradient>
+  <linearGradient id="gravel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EDD8"/><stop offset="1" stop-color="#E3D4B4"/></linearGradient>
+  <radialGradient id="puck" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#7C97FF"/><stop offset="0.45" stop-color="#2F57F0"/><stop offset="1" stop-color="#16308F"/></radialGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.40" stop-color="#fff" stop-opacity="0.30"/><stop offset="0.47" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="routeLit" x1="0" x2="1"><stop offset="0" stop-color="#2348E0" stop-opacity="0"/><stop offset="0.25" stop-color="#2348E0" stop-opacity="0.38"/><stop offset="1" stop-color="#2348E0" stop-opacity="0.62"/></linearGradient>
+  <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#3A3E45"/><stop offset="0.5" stop-color="#23262B"/><stop offset="1" stop-color="#121417"/></linearGradient>
+  <clipPath id="printClip"><rect x="117" y="595" width="846" height="395" rx="30"/></clipPath>
+  <clipPath id="parkClip"><rect x="97" y="1046" width="886" height="352" rx="40"/></clipPath>
+</defs>
+
+<!-- BACK LAYER: lit paper ground with grain, vignette, a kraft sheet and a faint grid sheet (parallax 1.0) -->
+<rect id="groundRect" width="1080" height="1920" fill="url(#ground)"/>
+<rect width="1080" height="1920" filter="url(#grain)" fill="#000"/>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<g id="back" opacity="1">
+  <g transform="rotate(0.8 540 780)" filter="url(#sh2)">
+    <rect id="sheet" x="44" y="482" width="990" height="600" rx="6" fill="#F3EEE3"/>
+    <g stroke="#17150F" stroke-opacity="0.06" stroke-width="2" id="grid"></g>
+  </g>
+  <g transform="rotate(-2.2 540 1250)" filter="url(#sh2)">
+    <path id="kraft" fill="#D3C4A6"/>
+    <rect x="40" y="1012" width="1000" height="440" fill="#000" filter="url(#fibre)" opacity="1" clip-path="url(#kraftClip)"/>
+  </g>
+</g>
+
+<!-- HEADLINE (locked: end line, top edge y 12 %) -->
+<g class="hd" id="hd">
+  <text id="h1" x="97" y="312" font-size="92" fill="#17150F">Turn the map</text>
+  <text id="h2" x="91" y="478" font-size="192" font-style="italic" fill="#2348E0" letter-spacing="-3">your way.</text>
+</g>
+<!-- edge glow behind the hero group (support colour), off on cream -->
+<ellipse id="heroHalo" cx="540" cy="1180" rx="620" ry="420" fill="url(#halo)"/>
+
+<!-- POST (cylinder) and its cast shadow on the kraft -->
+<ellipse cx="572" cy="1062" rx="40" ry="9" fill="#2A2418" opacity="0.28" filter="url(#soft)"/>
+<rect x="522" y="994" width="36" height="70" fill="url(#post)"/>
+<rect x="514" y="1052" width="52" height="12" rx="4" fill="#2E3136"/>
+
+<!-- HERO: the sign (frame 8 px bezel at 1080 = locked; detail: bevel, screws, inner shadow, glass, sheen) -->
+<rect id="signGlow" x="97" y="575" width="886" height="435" rx="48" fill="#FFD9A8" opacity="0" filter="url(#glow)"/>
+<g filter="url(#sh2)">
+  <rect x="97" y="575" width="886" height="435" rx="48" fill="url(#frame)"/>
+</g>
+<rect id="signRim" x="98.5" y="576.5" width="883" height="432" rx="47" fill="none" stroke="#FFD9A8" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="105" y="583" width="870" height="419" rx="42" fill="none" stroke="#0E0F11" stroke-opacity="0.6" stroke-width="3"/>
+<g id="screws"></g>
+<g clip-path="url(#printClip)">
+  <rect x="117" y="595" width="846" height="395" fill="#FBF7EE"/>
+  <rect x="117" y="595" width="846" height="395" fill="#000" filter="url(#grainP)"/>
+  <g id="map"></g>
+  <!-- inner shadow where the frame meets the print -->
+  <rect x="117" y="595" width="846" height="395" rx="30" fill="none" stroke="#17150F" stroke-opacity="0.22" stroke-width="10" filter="url(#soft)"/>
+  <rect x="117" y="595" width="846" height="395" fill="url(#sheen)"/>
+</g>
+
+<!-- MID LAYER: the park diorama (earth side faces bottom and right, 22 px) -->
+<g filter="url(#sh2)">
+  <path d="M97 1086 a40 40 0 0 1 40 -40 h806 a40 40 0 0 1 40 40 v272 l22 22 v18 a22 22 0 0 1 -22 22 H137 a40 40 0 0 1 -40 -40 z" fill="url(#earthB)"/>
+</g>
+<path d="M983 1086 v272 a40 40 0 0 1 -40 40 h22 a40 40 0 0 0 40 -40 v-250 z" fill="url(#earthR)"/>
+<g id="strata" stroke="#4A3522" stroke-opacity="0.35" stroke-width="2" fill="none">
+  <path d="M140 1407 C 300 1404, 600 1411, 960 1406"/><path d="M150 1413 C 380 1416, 700 1410, 955 1414"/>
+</g>
+<g clip-path="url(#parkClip)">
+  <rect x="97" y="1046" width="886" height="352" fill="url(#grass)"/>
+  <g id="park"></g>
+</g>
+<rect id="parkRim" x="98" y="1047" width="884" height="350" rx="39" fill="none" stroke="#FFD9A8" stroke-opacity="0.5" stroke-width="2"/>
+<g id="parkTrees"></g>
+
+<!-- CAPTION PILL (locked: off the art, paper fill, ink text) + live state -->
+<g filter="url(#sh1)"><rect id="pill" x="150" y="1462" width="780" height="102" rx="51" fill="#FBF7EE" stroke="#17150F" stroke-opacity="0.12" stroke-width="2"/></g>
+<text class="cap" x="540" y="1534" text-anchor="middle"><tspan fill="#17150F">open </tspan><tspan fill="#2348E0" id="kw">gate.</tspan></text>
+<rect id="ul" height="7" rx="3.5" fill="#2348E0"/>
+</svg>
+
+<script>
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+function el(tag, a, parent){ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); (parent||$('s')).appendChild(e); return e; }
+// faint grid on the back sheet
+for(let x=104;x<1034;x+=60) el('line',{x1:x,y1:482,x2:x,y2:1082},$('grid'));
+for(let y=542;y<1082;y+=60) el('line',{x1:44,y1:y,x2:1034,y2:y},$('grid'));
+// kraft sheet with a deckled (torn) edge
+(function(){ let d='M48 1018', x, y; for(x=48;x<=1032;x+=24) d+=` L${x} ${1018+Math.sin(x*.7)*3+Math.cos(x*.31)*2}`;
+  for(y=1018;y<=1452;y+=24) d+=` L${1032+Math.sin(y*.5)*3} ${y}`; for(x=1032;x>=48;x-=24) d+=` L${x} ${1452+Math.sin(x*.9)*3}`;
+  for(y=1452;y>=1018;y-=24) d+=` L${48+Math.cos(y*.6)*3} ${y}`; $('kraft').setAttribute('d',d+'Z');
+  const c=el('clipPath',{id:'kraftClip'},document.querySelector('defs')); el('path',{d:d+'Z'},c); })();
+// screws: slotted, lit top-left
+[[140,618],[940,618],[140,967],[940,967]].forEach(([x,y],i)=>{ const g=el('g',{},$('screws'));
+  el('circle',{cx:x,cy:y,r:9,fill:'#8B9098',stroke:'#17150F','stroke-opacity':.5,'stroke-width':1.5},g);
+  el('circle',{cx:x-2,cy:y-2,r:4,fill:'#D7DADF',opacity:.7},g);
+  el('line',{x1:x-6,y1:y+3-i,x2:x+6,y2:y-3+i,stroke:'#2E3136','stroke-width':2.5},g); });
+// a leaf cluster tree: shade, body, highlight, 3 leaf lumps (drawn as parts so they can sway)
+// tree: park trees 3 tones (shade #2F4F24, mid #5E8F3E, lit #8DBA5E) + highlight + 3 px shade arc + cast ellipse 30 %;
+// sign trees (small) 2 tones + highlight. Lumps are separate parts so the Motion designer can sway them.
+// carry A (critic LOOK RE-CHECK): a seeded layout per tree, so no two trees share one
+let TSEED=11; const trnd=()=> (TSEED=(TSEED*16807)%2147483647)/2147483647;
+function scallop(g,x,y,r,fill,[r0,r1]){ const n=6+Math.floor(trnd()*5);           // 6-10 leaf bumps on the lit top-left side
+  for(let i=0;i<n;i++){ const a=(200+i*(100/(n-1))+(trnd()-.5)*8)*Math.PI/180, R=r*(.86+trnd()*.08);
+    el('circle',{cx:x-r*.08+Math.cos(a)*R*.95,cy:y-r*.1+Math.sin(a)*R,r:r0+trnd()*(r1-r0),fill},g); } }
+function highlights(g,x,y,r,sizes,fill){ const n=2+Math.floor(trnd()*3), used=[0,1,2,3,4].sort(()=>trnd()-.5).slice(0,n);
+  used.forEach((li,i)=>{ const [dx,dy,k]=LUMPS[li]; const a=trnd()*Math.PI*2, d=r*k*(.15+trnd()*.3);
+    el('circle',{cx:x+dx*r-r*.12+Math.cos(a)*d*.6,cy:y+dy*r-r*.16+Math.sin(a)*d*.5,r:sizes[(i+li)%3],fill,opacity:.9},g); }); }
+const LUMPS=[[-.5,.12,.62],[.48,.1,.64],[0,-.42,.68],[-.1,.38,.66],[.3,.42,.55]];
+function tree(p,x,y,r,cast,small){ const g=el('g',{class:'tree'},p);
+  if(cast) el('ellipse',{cx:x+r*.5,cy:y+r*.85,rx:r*1.15,ry:r*.55,fill:'#2F3A2A',opacity:.30,filter:'url(#soft)'},g);
+  if(!small){ LUMPS.forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r+r*.08,cy:y+dy*r+r*.1,r:r*k,fill:'#2F4F24'},g));
+    LUMPS.forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.02,cy:y+dy*r-r*.02,r:r*k*.9,fill:'#5E8F3E'},g));
+    LUMPS.slice(0,3).forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.13,cy:y+dy*r-r*.15,r:r*k*.58,fill:'#8DBA5E'},g));
+    scallop(g,x,y,r,'#8DBA5E',[5,9]);
+    highlights(g,x,y,r,[3,5,8],'#C7DE9E');
+    el('path',{d:`M${x-r*.55} ${y+r*.72} Q ${x+r*.3} ${y+r*1.05} ${x+r*.95} ${y+r*.25}`,stroke:'#22391A','stroke-width':3,fill:'none',opacity:.75},g);
+  } else { LUMPS.slice(0,4).forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r+r*.06,cy:y+dy*r+r*.08,r:r*k,fill:'#4F7A3A'},g));
+    LUMPS.slice(0,3).forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.1,cy:y+dy*r-r*.12,r:r*k*.62,fill:'#9CC47A'},g));
+    scallop(g,x,y,r,'#9CC47A',[2,4]);
+    highlights(g,x,y,r,[1.5,2.5,4],'#E2EEC8'); }
+  return g; }
+
+// ---- THE MAP PRINT (turned: route to the right, compass N pointing down) ----
+(function(){ const m=$('map');
+  el('rect',{x:140,y:615,width:800,height:355,rx:14,fill:'url(#grassMap)'},m);
+  el('rect',{x:140,y:615,width:800,height:355,rx:14,fill:'none',stroke:'#17150F','stroke-opacity':.25,'stroke-width':2,'stroke-dasharray':'2 7'},m);
+  // paths with raised edges
+  el('rect',{x:140,y:744,width:800,height:34,fill:'#FFFDF6',stroke:'#9C8E70','stroke-opacity':.6,'stroke-width':2},m);
+  el('rect',{x:524,y:615,width:34,height:355,fill:'#FFFDF6',stroke:'#9C8E70','stroke-opacity':.6,'stroke-width':2},m);
+  el('rect',{x:524,y:745,width:34,height:32,fill:'#FFFDF6'},m);
+  // pond with shoreline and depth edge
+  el('ellipse',{cx:322,cy:870,rx:118,ry:48,fill:'#E9DDBF'},m);
+  el('ellipse',{cx:322,cy:870,rx:108,ry:41,fill:'url(#water)'},m);
+  el('ellipse',{cx:300,cy:858,rx:48,ry:10,fill:'#fff',opacity:.45},m);
+  // hedge block (left, now on the far side after the turn)
+  el('rect',{x:168,y:640,width:64,height:86,rx:10,fill:'#3E6430'},m);
+  el('rect',{x:168,y:640,width:64,height:62,rx:10,fill:'#5E8F3E'},m);
+  el('rect',{x:168,y:640,width:64,height:20,rx:8,fill:'#8DBA5E'},m);
+  for(let i=0;i<5;i++) el('circle',{cx:175+i*12.5,cy:648,r:6,fill:'#A9CF85'},m);
+  el('ellipse',{cx:212,cy:730,rx:30,ry:6,fill:'#2F3A2A',opacity:.25},m);
+  [[420,680,30],[680,684,28],[700,884,32],[810,858,28],[470,926,28]].forEach(([x,y,r])=>tree(m,x,y,r,false,true));
+  // lamps as small cobalt rings along the route
+  [640,720,800,880].forEach(x=>{ el('circle',{cx:x,cy:732,r:6,fill:'#fff',stroke:'#2348E0','stroke-width':2.5},m); });
+  // cobalt route: travelling dashes to the right, ends in an arrow at the gate
+  el('rect',{x:560,y:744,width:360,height:34,fill:'#2348E0',opacity:.22},m);
+  el('path',{d:'M578 761 H880',stroke:'#2348E0','stroke-width':8,'stroke-dasharray':'26 14','stroke-linecap':'round'},m);
+  el('path',{d:'M874 742 l34 19 l-34 19 z',fill:'#2348E0'},m);
+  // gate mark + label
+  [[910,736],[910,770]].forEach(([x,y])=>el('rect',{x,y,width:7,height:22,rx:2,fill:'#2E3136'},m));
+  el('path',{d:'M917 738 h22 v22 h-22 M917 772 h22 v14 h-22',fill:'none',stroke:'#2E3136','stroke-width':3},m);
+  [924,931].forEach(x=>{el('line',{x1:x,y1:738,x2:x,y2:760,stroke:'#2E3136','stroke-width':2},m);el('line',{x1:x,y1:772,x2:x,y2:786,stroke:'#2E3136','stroke-width':2},m);});
+  const gl=el('g',{},m); el('rect',{x:842,y:664,width:96,height:40,rx:20,fill:'#fff',stroke:'#17150F','stroke-opacity':.2,'stroke-width':2},gl);
+  el('text',{x:890,y:693,'text-anchor':'middle',class:'lbl',fill:'#17150F'},gl).textContent='Gate';
+  // compass, rotated (N down, vermilion), with ticks
+  const c=el('g',{transform:'translate(880 920)'},m);
+  el('circle',{r:30,fill:'#fff',stroke:'#17150F','stroke-opacity':.55,'stroke-width':2.5},c);
+  for(let a=0;a<360;a+=30) el('line',{x1:0,y1:-26,x2:0,y2:-21,stroke:'#17150F','stroke-opacity':.4,'stroke-width':2,transform:`rotate(${a})`},c);
+  el('path',{d:'M0 24 L-8 0 L8 0 Z',fill:'#D93A22'},c); el('path',{d:'M0 -24 L-8 0 L8 0 Z',fill:'#17150F'},c);
+  el('text',{x:0,y:58,'text-anchor':'middle',class:'lbl',fill:'#D93A22','font-size':24},c).textContent='N';
+  // YOU ARE HERE puck: glass, arrow UP (the way you face), cobalt glow behind (edge glow reads on paper as a tinted halo)
+  el('circle',{cx:541,cy:761,r:44,fill:'#2348E0',opacity:.22,filter:'url(#glow)'},m);
+  el('circle',{cx:541,cy:761,r:38,fill:'none',stroke:'#2348E0','stroke-width':4,opacity:.55},m);
+  el('path',{d:'M541 700 l-16 22 h32 z',fill:'#2348E0'},m);
+  el('circle',{cx:541,cy:761,r:26,fill:'#fff'},m); el('circle',{cx:541,cy:761,r:20,fill:'url(#puck)'},m);
+  el('circle',{cx:534,cy:754,r:6,fill:'#fff',opacity:.85},m);
+  const yl=el('g',{},m); el('rect',{x:458,y:806,width:166,height:38,rx:19,fill:'#fff',stroke:'#17150F','stroke-opacity':.2,'stroke-width':2},yl);
+  el('text',{x:541,y:833,'text-anchor':'middle',class:'lbl',fill:'#17150F'},yl).textContent='You are here';
+})();
+
+// ---- THE PARK (diorama top) ----
+(function(){ const p=$('park');
+  // mowing bands: soft light/dark stripes (texture, 6 % value step)
+  for(let i=0;i<8;i++) el('rect',{x:97+i*112,y:1046,width:56,height:352,fill:'#fff',opacity:.05},p);
+  // light falloff: warm pool top-left, cool shade bottom-right
+  el('ellipse',{id:'keyPool',cx:260,cy:1080,rx:420,ry:220,fill:'#FFD9A8',opacity:.18,filter:'url(#glow)'},p);
+  el('rect',{x:97,y:1046,width:886,height:352,fill:'#34405E',opacity:.0},p);
+  // paths: gravel with raised edges (light top edge, dark lower edge)
+  el('rect',{x:97,y:1150,width:826,height:46,fill:'url(#gravel)'},p);
+  el('line',{x1:97,y1:1150,x2:923,y2:1150,stroke:'#FFF8E6','stroke-width':3},p);
+  el('line',{x1:97,y1:1197,x2:923,y2:1197,stroke:'#8C7A55','stroke-width':3,opacity:.7},p);
+  el('rect',{x:518,y:1196,width:44,height:202,fill:'url(#gravel)'},p);
+  el('line',{x1:518,y1:1196,x2:518,y2:1398,stroke:'#FFF8E6','stroke-width':3},p);
+  el('line',{x1:562,y1:1196,x2:562,y2:1398,stroke:'#8C7A55','stroke-width':3,opacity:.7},p);
+  // gravel speckle
+  let s=7; const rnd=()=> (s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<160;i++) el('circle',{cx:100+rnd()*820,cy:1154+rnd()*38,r:1.2+rnd()*1.4,fill:'#B9A882',opacity:.6},p);
+  for(let i=0;i<40;i++) el('circle',{cx:521+rnd()*38,cy:1200+rnd()*196,r:1.2+rnd()*1.4,fill:'#B9A882',opacity:.6},p);
+  // lit route toward the gate (cobalt wash 20-30 %) + footstep trail
+  el('rect',{x:560,y:1150,width:363,height:46,fill:'url(#routeLit)'},p);
+  [580,620,660,700].forEach((x,i)=>el('ellipse',{cx:x,cy:1173+(i%2?6:-6),rx:7,ry:4,fill:'#2348E0',opacity:.12+i*.06},p));
+  // pond: sand rim, water gradient, inner depth edge, sky reflection, ripple
+  el('ellipse',{cx:300,cy:1298,rx:150,ry:62,fill:'#E9DDBF'},p);
+  el('ellipse',{cx:300,cy:1298,rx:138,ry:53,fill:'url(#water)'},p);
+  el('ellipse',{cx:300,cy:1304,rx:132,ry:47,fill:'none',stroke:'#2C5E80','stroke-width':5,opacity:.35},p);
+  el('ellipse',{cx:262,cy:1282,rx:62,ry:12,fill:'#fff',opacity:.42},p);
+  el('ellipse',{cx:352,cy:1314,rx:30,ry:7,fill:'none',stroke:'#fff','stroke-width':2.5,opacity:.6},p);
+  // hedge with a dark side face and a lit top
+  el('rect',{x:120,y:1070,width:78,height:70,rx:12,fill:'#3E6430'},p);
+  el('rect',{x:120,y:1070,width:78,height:24,rx:10,fill:'#7FA85C'},p);
+  for(let i=0;i<6;i++) el('circle',{cx:130+i*13,cy:1080,r:7,fill:'#9CC47A',opacity:.8},p);
+  el('ellipse',{cx:205,cy:1146,rx:40,ry:9,fill:'#2F3A2A',opacity:.28,filter:'url(#soft)'},p);
+  // trees with cast shadows down-right
+  // lamps: posts with a cobalt glow head (lit, payoff)
+  [560,640,720,800].forEach(x=>{ el('ellipse',{cx:x+6,cy:1141,rx:11,ry:3.5,fill:'#2A2418',opacity:.38},p);   // contact shadow
+    el('rect',{x:x-6,y:1136,width:12,height:4,rx:1.5,fill:'#2E3136'},p);                                  // base plate 12 x 4
+    el('rect',{x:x-2,y:1108,width:4,height:28,fill:'#2E3136'},p);                                         // post 4 px
+    el('circle',{cx:x,cy:1098,r:28,fill:'#2348E0',opacity:.28,filter:'url(#glow)'},p);                      // cobalt halo r 28
+    el('circle',{cx:x,cy:1098,r:9,fill:'#C9D6FF',stroke:'#2348E0','stroke-width':2.5},p);                  // glass head r 9
+    el('rect',{x:x-3,y:1106,width:6,height:3,fill:'#2E3136'},p);                                          // neck collar
+    el('rect',{x:x-7,y:1085,width:14,height:4,rx:1.5,fill:'#2E3136'},p);                                  // cap 14 x 4
+    el('rect',{x:x-7,y:1085,width:14,height:1,fill:'#FFD9A8',opacity:.8},p);                              // 1 px warm top rim
+    el('circle',{cx:x-2.5,cy:1095.5,r:3,fill:'#fff'},p); });
+  // cobalt bloom behind the opening (drawn first, so the gate stands in front of it)
+  el('circle',{cx:900,cy:1172,r:52,fill:'#2348E0',opacity:.24,filter:'url(#glow)'},p);
+  // the gate: bbox x 842-924 (82 px), y 1080-1206 (126 px); 59 px inside the park edge (983). Back post on the path's far edge,
+  // front post on its near edge; both leaves stand open at 80 deg, folded back along the path edges toward the walker.
+  const post=(x,top,base)=>{ el('ellipse',{cx:x+14,cy:base,rx:16,ry:4,fill:'#2A2418',opacity:.35},p);
+    el('rect',{x,y:top,width:12,height:base-top,rx:2,fill:'url(#metal)'},p);
+    el('rect',{x,y:top,width:3,height:base-top,fill:'#FFD9A8',opacity:.75},p);
+    el('rect',{x:x-2,y:top-6,width:16,height:7,rx:2,fill:'#3A3E45'},p); };
+  const leaf=(top,base,shade)=>{ const g=el('g',{},p), x0=842, x1=912, sk=6;   // 70 px leaf, 6 px perspective skew
+    el('path',{d:`M${x0+4} ${base+6} h${x1-x0} l-${sk} -4 z`,fill:'#2A2418',opacity:.22},g);                 // shadow on the path
+    el('path',{d:`M${x0} ${top+sk} L${x1} ${top} M${x0} ${base-sk} L${x1} ${base} M${x0} ${top+sk} V${base-sk}`,stroke:shade,'stroke-width':4,'stroke-linecap':'round',fill:'none'},g);
+    for(let k=1;k<4;k++){ const x=x0+(x1-x0)*k/4, d=sk*(1-k/4); el('line',{x1:x,y1:top+d,x2:x,y2:base-d,stroke:shade,'stroke-width':3},g); }
+    el('path',{d:`M${x0} ${top+sk} L${x1} ${top}`,stroke:'#FFD9A8','stroke-width':1.5,opacity:.7},g);          // rim on the top rail
+    [top+10,base-10].forEach(y=>{ el('circle',{cx:x1+2,cy:y,r:6,fill:'#B8BDC4',stroke:'#17150F','stroke-opacity':.5,'stroke-width':1.5},g); }); }; // hinge knuckles
+  post(912,1080,1150); leaf(1088,1146,'#3A3E45');
+  post(912,1130,1206); leaf(1138,1200,'#23262B');
+  // the walking puck: heading cone, contact shadow, glass dot, arrow RIGHT, settle ring
+  el('path',{d:'M772 1173 L836 1146 A70 70 0 0 1 836 1200 Z',fill:'#2348E0',opacity:.30},p);
+  el('ellipse',{cx:766,cy:1196,rx:26,ry:7,fill:'#1D2440',opacity:.35,filter:'url(#soft)'},p);
+  el('circle',{cx:760,cy:1173,r:44,fill:'none',stroke:'#2348E0','stroke-width':3.5,opacity:.4},p);
+  el('circle',{cx:760,cy:1173,r:30,fill:'#fff'},p);
+  el('circle',{cx:760,cy:1173,r:23,fill:'url(#puck)'},p);
+  el('circle',{cx:752,cy:1165,r:7,fill:'#fff',opacity:.85},p);
+  el('circle',{cx:760,cy:1173,r:29,fill:'none',stroke:'#17150F','stroke-opacity':.18,'stroke-width':2},p);
+  el('path',{d:'M800 1157 l22 16 l-22 16 z',fill:'#2348E0'},p);
+})();
+[[370,1096,62],[700,1289,72],[895,1300,62]].forEach(([x,y,r])=>tree($('parkTrees'),x,y,r,true));
+
+// ---- GROUND OPTIONS (only the ground and the palette system around it change) ----
+const THEMES={
+  cream:{ name:'v2 cream paper (approved look)', radial:['#F7EEDC','#ECE5D6','#D6CCB8'], vig:0, grain:[.09,.08,.06,.09],
+    sheet:'#F3EEE3', grid:['#17150F',.06], kraft:'#D3C4A6', h1:'#17150F', h2:'#2348E0', alert:'#D93A22', halo:0, sc:['#2A2418',.34], sk:['#34405E',.22], pool:.18 },
+  // A: deep teal night garden; the park is the warm lit stage, cobalt lamps glow as real lights
+  A:{ name:'A deep teal night', radial:['#174446','#0F3336','#081F21'], vig:.35, grain:[.85,.95,.9,.05],
+    sheet:'#174447', grid:['#CFE7E2',.07], kraft:'#D9BE8E', h1:'#F4ECDC', h2:'#CFD9FF', alert:'#FF8A6E', halo:.30, rim:.95, sglow:.22, sc:['#03100F',.55], sk:['#000A0C',.45], pool:.26 },
+  // B: ochre mid-tone, complementary to the cobalt lead; ink and a deep cobalt carry the type
+  B:{ name:'B ochre, cobalt complement', radial:['#EDBE5C','#D9A23E','#B9802A'], vig:.12, grain:[.2,.12,.02,.10],
+    sheet:'#F1D18A', grid:['#3A2608',.08], kraft:'#6F4A2A', h1:'#17150F', h2:'#0F1A60', alert:'#8C1A08', halo:0, sc:['#3A2208',.42], sk:['#2A2A5A',.28], pool:.18 },
+  // C: dusk sky; deep indigo at the top turns to an apricot horizon behind the park (the warm key becomes the light of the hour)
+  C:{ name:'C dusk sky', linear:[[0,'#1F1A44'],[.30,'#3A2C64'],[.50,'#7A4C78'],[.66,'#E0936A'],[.82,'#F2B884'],[1,'#D88E62']], vig:.18, grain:[.9,.85,.95,.05],
+    sheet:'#2E2558', grid:['#E9DFFF',.08], kraft:'#3A2C64', h1:'#F7EFE3', h2:'#BCCBFF', alert:'#FF8A6E', halo:.0, rim:.9, sglow:.18, sc:['#1A1030',.45], sk:['#1A1236',.32], pool:.24 }
+};
+const T=window.T=THEMES[(location.hash||'#cream').slice(1)]||THEMES.cream;
+if(T.radial){ ['g0','g1','g2'].forEach((id,i)=>$(id).setAttribute('stop-color',T.radial[i])); }
+else { T.linear.forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},$('groundV'))); $('groundRect').setAttribute('fill','url(#groundV)'); }
+$('vigE').setAttribute('stop-opacity',T.vig);
+$('grainM').setAttribute('values',`0 0 0 0 ${T.grain[0]}  0 0 0 0 ${T.grain[1]}  0 0 0 0 ${T.grain[2]}  0 0 0 ${T.grain[3]} 0`);
+$('sheet').setAttribute('fill',T.sheet); $('grid').setAttribute('stroke',T.grid[0]); $('grid').setAttribute('stroke-opacity',T.grid[1]);
+$('kraft').setAttribute('fill',T.kraft); $('h1').setAttribute('fill',T.h1); $('h2').setAttribute('fill',T.h2);
+$('halo0').setAttribute('stop-opacity',T.halo);
+$('sc').setAttribute('flood-color',T.sc[0]); $('sc').setAttribute('flood-opacity',T.sc[1]);
+$('sk').setAttribute('flood-color',T.sk[0]); $('sk').setAttribute('flood-opacity',T.sk[1]);
+$('keyPool').setAttribute('opacity',T.pool);
+if(T.rim){ $('signRim').setAttribute('stroke-opacity',T.rim); $('parkRim').setAttribute('stroke-opacity',T.rim); }
+$('signGlow').setAttribute('opacity',T.sglow||0);
+document.title='c3 map heads-up v2 ground: '+T.name;
+// live caption underline under the current word
+requestAnimationFrame(()=>{ const b=$('kw').getBBox(); const u=$('ul'); u.setAttribute('x',b.x); u.setAttribute('y',b.y+b.height-2); u.setAttribute('width',b.width*0.72);
+  const tb=document.querySelector('.cap').getBBox(), w=Math.round(tb.width+112); $('pill').setAttribute('x',540-w/2); $('pill').setAttribute('width',w); });
+</script>
+</body></html>
