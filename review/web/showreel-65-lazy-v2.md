@@ -323,7 +323,6 @@ What keeps it from 8: the 2-frame glitch and the hook. The colour itself is now 
 3. Caption pill: sized to the spoken words, grows with each one (centred, widens 0.06 s ahead of the word's fade-in, no word before its voice.at); symmetric padding; sheets review/web/showreel-65-lazy-v2.hook6fps-0-3.jpg. Never more than about 20 % empty for 0.1 s.
 DRAFT: PASS 13c25a2d (real voice; HARMONY PASS H1 97 %, H3 2.7 %; DEMO PASS; CALM PASS 2.8 % / 4.8 %; LOUD PASS); PREFLIGHT-ALL: PASS 13c25a2d.
 LOCKED: 12 of 13 hold (11 still breaks for the glitch frames, item 1). Optional H7 warm-key lift not done.
-PREFLIGHT-ALL: PASS cabf7581 (showreel-65-lazy-v2, 38 s)
 
 ## Builder, option A (owner chat go, 10 Dec night): glitch pass, two Drafts
 - Changes: no 3D turn and no will-change before 3 s (the turn now runs 3.0-3.8 s), the phone screen clipped (contain: paint + clip-path), the three post-turn light sweeps moved inside the clipped screen. Draft 1 (run 48523196709, PASS bd11daba): the 2.03-2.33 s glitch is GONE (review/web/showreel-65-lazy-v2.draft-crop30-1.9-2.4.jpg, 15 frames clean), but the same stray page tiles remain at 11.63-11.93 s and 13.63-14.03 s. Draft 2 (run 48524563827, PASS cabf7581, sweeps moved): still there (review/web/showreel-65-lazy-v2.draft-crop30-11.4-11.8.jpg; FLICKER 11.63-11.93 s 152, 13.63-14.03 s 76). So the sweeps are not the cause.
@@ -331,3 +330,6 @@ PREFLIGHT-ALL: PASS cabf7581 (showreel-65-lazy-v2, 38 s)
 - Hook (Draft 2, real voice): picture onsets 2 5 3 7 3 7 6 ... (second 0: 2, second 1: 5), no gap in 0-1.5 s. Five bursts at 0.12 / 0.45 / 0.78 s were tried locally: the bursts merge (0.33 s apart, a burst counts only after 0.3 s of quiet) and second 0 fell to 1, so the 4-burst timing (0.12 / 0.78 / 1.4 / 1.95) stays.
 - The only gap left is 11.1-12.4 s: the first lazy scroll step (the whole page scrolls 0.75 s, then the near row fills), which action-count books as camera-sized motion, not a new action; large motion is on screen the whole time. (9.4-10.9 s showed once in Draft 1, not in Draft 2.)
 - NO "GATE: READY TO RENDER" written: item 1 is open at 11.6 s and 13.6 s. LOCKED: 12 of 13 (11).
+PREFLIGHT-ALL: PASS c7e46ec7 (showreel-65-lazy-v2, 47 s)
+
+Owner chat ruling, 10 Dec night (option C): the pair's 3D turn is a direction target (card line 3), not on the locked list; a flat 2D tilt keeps its meaning (the pair still turns through the holds, 0.1 deg and 0.15 % scale per turn degree, level at frame 0 and at the loop) and restraint favours it. Applied in scripts/explainer/lazy2.html (hero transform). Locked lines unchanged.
