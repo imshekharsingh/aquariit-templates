@@ -218,3 +218,31 @@ Next: the owner chat's ruling on the two asks and the critic on this draft; then
 ## OWNER CHAT (10 Dec, after draft 1)
 - Waiver asks granted: PACE (locked script and voice, as on v1) and CALM, the mean only (the client's alive motion, open item 13). No VIBRANCY waiver (ground rule 4); VIBRANCY passes. The WAIVED line at the top now reads BULK HUE PACE CALM.
 - Next: ONE retry Draft with no scene change, then review-gate, then the GATE line. The critic judges the draft MP4 (run 48495943640, same scene) in parallel, including whether the stronger tile colours read as a rainbow.
+
+## DRAFT REVIEW (critic, 10 Dec 2026, run 48495943640, commits 572d9ea-7614ca1)
+Evidence: the draft MP4 (540x960, 19.4 s; the artifact holds only the silent file, so sound is checked on the final). The whole reel at 2 fps; 0-2 s at 8 and 15 fps; 6.1-6.9 s and 6.85-7.35 s at 10 and 30 fps; a full-size frame at 2.5 s; scripts/qa/action-count.py; the red pixel area of the "40" measured frame by frame.
+
+DRAFT REVIEW (critic, 10 Dec): PREMIUM 7/7/7 /10 (t 0.5, 2.5, 7.2, 15 s), COMPOSITION 7/10 (t 2.5, 8, 15 s); LOCKED: 13 of 13 hold (line 5 under pressure, see 1)
+DRAFT REVIEW: FIX (3 items), small enough for ONE pass; no new design.
+
+Checked against the builder:
+- Products: DONE. They are now about 150 px at 1080; the mug has a body highlight, rim and steam; the fern has a pot band and leaf shading; the vase has a body highlight; the candle has a flame. This is the biggest step this round.
+- Contact shadow: DONE (it reads at 360 px). Payoff badge settle and bloom: DONE. The code card fades with its text: DONE (it now grows in from the vase tile, no empty slab).
+- The "40" reacting: CONFIRMED. Its red area rises 1315 -> 1488 px (+13 %, a scale of about 1.06) at 0.5, 1.1 and 1.8 s, three pulses in step with the arrivals.
+- Gaps: I measure the same three, 0.1-1.5, 7.2-8.5 and 16.6-18.0 s (1.4 / 1.3 / 1.4 s). Whole reel: 1.76 at once, still share 0.17.
+
+Rulings on the gaps:
+- 7.2-8.5 s (code card read): ACCEPT. It is a deliberate reading hold, with the caret blinking.
+- 16.6-18.0 s (scroll back to frame 0): ACCEPT. The scroll is continuous motion, it sets up the loop, and it is under 1.5 s.
+- 0.1-1.5 s (pouring): NOT accepted (fix 2). This is the first 1.5 s, where the scroll stops. Picture onsets are 1 then 2 in seconds 0 and 1 (round 2 had 3 / 6). The dots pour without stopping, but nothing new starts in the picture, and the "40" pulses sit in the headline band.
+
+The tile colours (the owner chat asked: rainbow or rich?): at phone size it reads as a RAINBOW. Eight tile hues (salmon, lime, yellow, mint, lavender, peach, coral, blue) are a candy grid next to a story told in two colours. The lavender clock tile is the lead violet and the salmon and coral tiles sit near the fault red, so the page now speaks the same colour language as the map (locked 5) without meaning anything. Ground rule 4 says no rainbow. The products carry the colour now, so the tiles no longer need to.
+
+FIX (3 items):
+1. BLOCKING. Tiles in ONE warm family: hues 25-50 deg (peach, apricot, sand), saturation 0.30-0.45, each tile can move up to plus or minus 10 deg inside that family. No tile within 25 deg of the fault red (355 deg) or the lead violet (about 250 deg). Products keep their own colours at saturation 0.45+. Product-to-tile contrast stays 3:1+. DEMO and VIBRANCY must still pass with no waiver: the saturated products and the warm tiles should carry it. If DEMO fails, raise the tile saturation inside the family, not the hue spread. -> Art director
+2. BLOCKING. The hook: no gap over 1.0 s in 0-1.5 s; target 3+ picture onsets in second 0 and in second 1. Make the existing reactions bigger rather than adding objects: map rows complete in visible bursts (a row flashes 20 % brighter when it fills, at about 0.4 / 0.8 / 1.2 s), and the phone nudge goes from 1.6 px to 4 px, so the arrivals read in the picture. -> Motion designer
+3. POLISH. Headline swap at 7.22-7.26 s: for 2 frames at 30 fps the old line "All 40, at once" and the new line "loading=..." overlap and read as garbled text. No frame may show both lines above 25 % opacity in the same place: the old line is gone (under 25 %) before the new one passes 25 %. Locked 7's 0.5 s stagger stays. -> Motion designer
+
+Rulings on the waivers: PACE (the script is locked, as on v1) and CALM mean only (5.4 vs 5 %) are fair. BULK and HUE are as I ruled in round 2.
+
+After the one pass, run a new draft. I confirm on the FINAL: fixes 1-3, the sound by ear (every key word and the last word), and the full locked list. What keeps it from 8 once fixed: a viewer would save this for the product craft and the panel, but the layout is still one two-device frame for 19 s with no scene change.
