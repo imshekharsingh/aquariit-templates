@@ -57,8 +57,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #hero .glass{position:absolute;z-index:6;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.06) 34.4%,rgba(255,255,255,.06) 52%,rgba(255,255,255,0) 52.4%)}
 .flr{top:518px;height:30px;pointer-events:none;border-radius:30px 30px 0 0;background:linear-gradient(180deg,rgba(42,44,49,.10),rgba(42,44,49,.04) 20px,rgba(42,44,49,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 #flp{left:6px;width:274px}#fln{left:306px;width:136px}
-.cst{top:508px;height:14px;pointer-events:none;background:radial-gradient(50% 50% at 50% 40%,rgba(23,24,28,.42),rgba(23,24,28,.12) 55%,rgba(23,24,28,0) 100%)}
+.cst{top:508px;height:14px;pointer-events:none;background:radial-gradient(50% 50% at 50% 40%,rgba(23,24,28,.55),rgba(23,24,28,.14) 55%,rgba(23,24,28,0) 100%)}
 #csp{left:24px;width:238px}#csn{left:314px;width:120px}
+#csw{left:-19px;top:496px;width:486px;height:52px;pointer-events:none;background:radial-gradient(50% 50% at 50% 45%,rgba(23,24,28,.16),rgba(23,24,28,0) 100%)}
 #pin{position:absolute;left:6px;top:6px;width:136px;height:504px;border-radius:30px;pointer-events:none}
 #plb{position:absolute;left:0;top:14px;width:148px;text-align:center;font:500 18px/22px var(--m);letter-spacing:.06em;color:#6b6e76}
 #num{position:absolute;left:0;top:38px;width:148px;text-align:center;white-space:nowrap;font:800 30px/50px var(--f);letter-spacing:-.04em;color:#17181c}
@@ -90,7 +91,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="hero" class="a" data-subject data-fit="free">
     <div id="heat" class="a" aria-hidden="true"></div>
-    <div id="flp" class="a flr"></div><div id="fln" class="a flr"></div><div id="csp" class="a cst"></div><div id="csn" class="a cst"></div>
+    <div id="flp" class="a flr"></div><div id="fln" class="a flr"></div><div id="csw" class="a"></div><div id="csp" class="a cst"></div><div id="csn" class="a cst"></div>
     <div id="phone" class="a"><div class="glint"></div><div class="glass" style="left:9px;top:9px;width:268px;height:498px;border-radius:28px"></div><div id="scr">
       <div id="sb"><div id="sbt" class="pk-crisp">9:41</div><div id="bat"><i id="batf"></i></div></div>
       <div id="shd"><div id="shn" class="pk-crisp">Fern &amp; Field</div><svg id="bag" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 9h16l-1.4 13H6.4z" fill="none" stroke="#17181c" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 9V7.5a4 4 0 0 1 8 0V9" fill="none" stroke="#17181c" stroke-width="2.2" stroke-linecap="round"/></svg></div>
@@ -1188,11 +1189,13 @@ var PK = (function(){
   ['phone', 'pnl'].forEach(function(id){ var e = $(id); e.style.boxShadow += ',0 44px 90px -30px rgba(23,24,28,.16)'; });   // finish pass: a third, wide shadow layer (contact core, mid, wide)
   PK.paint($('pin'), 'paper', { r: 30, flat: true, color: '#fbfaf8', color2: '#f3efe9' });
   PK.paint($('code'), 'screen', { r: 'l', lift: .9, color: 'linear-gradient(180deg,#22232b,#17181e)' });
+  $('code').style.background = 'linear-gradient(180deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 46%),linear-gradient(180deg,#2a2b34,#17181e)';   // reviewer fix 2: the chip's material (glossy top band)
+  $('code').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 4px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08),0 2px 4px rgba(23,24,28,.22),0 24px 48px -12px rgba(23,24,28,.32)';
   PK.paint($('pu'), 'auto', { r: 'm', lift: 1.1 }); PK.paint($('pw'), 'auto', { r: 'm', lift: 1.1 }); PK.paint($('chip'), 'plastic', { r: 10, lift: .5 });
   $('chip').style.background = 'linear-gradient(180deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 50%,rgba(23,24,28,.12) 100%),' + ACC; $('chip').style.boxShadow += ',inset 0 -2px 4px rgba(23,24,28,.22)';   // finish pass 2: a glossy chip (top band, soft inner shadow)
   var V, PH, A = {}, CAM, HL = [], LOADK = [];
   // ---- the load state of photo i at t (0 grey placeholder .. 1 loaded): one pure function of t ----
-  var LB = function(i){ return -.15 + i * .05; };   // broken: every photo starts at once, one after another, from before frame 0 (all 40 by about 2.1 s)
+  var LB = function(i){ return -.42 + i * .05; };   // reviewer draft fix 1: frame 0 already racing, about 2 MB in, the first rows red   // broken: every photo starts at once, one after another, from before frame 0 (all 40 by about 2.1 s)
   function broken(i, t){ return EASE(P(t, LB(i), LB(i) + .45)); }
   function lazyK(i, t){ var r = Math.floor(i / 2); if (r < 3) return 1; for (var k = 0; k < LOADK.length; k++) if (LOADK[k].row === r) return IO(P(t, LOADK[k].t, LOADK[k].t + .75)); return 0; }
   function stateK(i, t){
@@ -1200,7 +1203,7 @@ var PK = (function(){
     var r = Math.floor(i / 2), dr = A.fix + (19 - r) * .028;   // the reload: the rows below the screen drain bottom-up to placeholders (0.75 s in all)
     var drain = r < 3 ? 1 : 1 - IO(P(t, dr, dr + .25));
     return Math.max(drain, lazyK(i, t)); }
-  function frac(i, t){ if (t < A.loop) return stateK(i, t); var k = IO(P(t, A.loop, DUR)); return mix(stateK(i, A.loop), broken(i, t - DUR), k); }   // the loop: back to frame 0
+  function frac(i, t){ if (t < A.loop) return stateK(i, t); var k = IO(P(t, A.loop, DUR)); return mix(stateK(i, A.loop), broken(i, 0), k); }   // the loop: back to frame 0
   function scrollAt(t){ var s = 0; A.steps.forEach(function(st, k){ s += ROW * EASE(P(t, st, st + .75)); }); A.pay.forEach(function(q){ s += q[1] * ROW * EASE(P(t, q[0], q[0] + .8)); }); return s * (1 - IO(P(t, A.loop, DUR))); }
   var ATN = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
   function anchors(words){
@@ -1242,7 +1245,7 @@ var PK = (function(){
     PK.pulse($('chip'), A.sw2 + .9 < A.loop - .3 ? A.sw2 + .9 : A.sw2 + .3, { color: 'rgba(91,62,240,.6)', width: 2 });
     var heatF = function(t){ return heat(t); };
     PK.fx($('heat'), function(t){ return { o: heatF(t) }; });
-    PK.focus([[$('phone'), $('heat')], $('pnl'), $('code')], [[0, [[$('phone'), $('heat')], $('pnl')]], [A.card, [$('code')]], [A.mo, [[$('phone'), $('heat')], $('pnl')]]]);
+    PK.focus([[$('phone'), $('heat')], $('pnl'), $('code')], [[0, [[$('phone'), $('heat')], $('pnl')]], [A.card, [$('code')]], [A.mo, [[$('phone'), $('heat')], $('pnl')]]], { dim: .7 });   // reviewer fix 2: the page dims to 70 %, not a grey veil
     // ---- sound (premium-standard Sound detail): the loads tick, the meter rolls, the reload drains, each scroll step swishes, the rows fill ----
     var VAR = [0, 14, -12, 22, -20, 8, -6, 18], vi = 0, vg = function(g){ return +(g * [1, .82, 1.18, .9, 1.1, .86][vi % 6]).toFixed(3); }, vp = function(){ return VAR[vi++ % VAR.length]; };
     KM.cue({ t: 0, k: 'whoosh', d: .6, g: .22 });
@@ -1272,22 +1275,22 @@ var PK = (function(){
   // the heat: rides the meter while broken, cools on the reload, returns with frame 0 on the loop
   function mbAt(t){ var s = 0; for (var i = 0; i < 40; i++) s += frac(i, t); return s * MBP; }
   function heat(t){ var hb = function(tt){ var s = 0; for (var i = 0; i < 40; i++) s += broken(i, tt); return cl((s * MBP - 1.2) / 6); };
-    var h = t < A.fix ? hb(t) : t < A.loop ? hb(A.fix) * (1 - IO(P(t, A.fix, A.fix + .75))) : mix(0, hb(t - DUR), IO(P(t, A.loop, DUR)));
+    var h = t < A.fix ? hb(t) : t < A.loop ? hb(A.fix) * (1 - IO(P(t, A.fix, A.fix + .75))) : mix(0, hb(0), IO(P(t, A.loop, DUR)));
     return cl(h * (.9 + .1 * Math.sin(TAU * t / 1.3)) * (1 + .15 * bump(t, A.bug2, .6)), 0, 1); }
   var hlKey = '', nKey = '', cKey = '';
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     KM.lights(t, CAM.at(t), true);
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
-    var t0h = hi ? HL[hi][0] : -1, ko = hi ? E.inOut3(P(t, t0h, t0h + .25)) : 1, kin = hi ? EASE(P(t, t0h + .1, t0h + .45)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (ko < 1 ? 1 : 0);
+    var t0h = hi ? HL[hi][0] : -1, ko = hi ? E.inOut3(P(t, t0h, t0h + .18)) : 1, kin = hi ? EASE(P(t, t0h + .1, t0h + .45)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (ko < 1 ? 1 : 0);
     if (key !== hlKey) { $('h0').innerHTML = HL[hi][1].split(' ').map(function(w){ return '<span class="hw">' + w + '</span>'; }).join(' '); $('h1').innerHTML = ko < 1 ? prev : ''; hlKey = key; }
     var HW = $('h0').children, nw = HW.length; for (var q = 0; q < nw; q++) { var wk = hi ? EASE(P(t, t0h + .1 + q * (.2 / Math.max(1, nw - 1)), t0h + .4 + q * (.2 / Math.max(1, nw - 1)))) : 1;   // finish pass (d): each word rises 12 px (at 1080) over 0.3 s, the line in 0.5 s
       HW[q].style.transform = 'translateY(' + ((1 - wk) * 6).toFixed(2) + 'px)'; HW[q].style.opacity = wk.toFixed(3); }
-    $('h0').style.transform = 'translateY(0px)'; $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - ko).toFixed(3);   // no descender left at the clip edge
+    $('h0').style.transform = 'translateY(0px)'; $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - P(t, t0h, t0h + .072)).toFixed(3);   // reviewer fix 4: gone within 40 % of the slide   // no descender left at the clip edge
     // ---- the photos (phone and map), the meter, the count ----
     var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = Math.max(IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4))), IO(P(t, A.unseen, A.unseen + .75)) * (1 - IO(P(t, A.fix - .75, A.fix - .25))));   // both cards share one docked slot
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
-      var M = MT[j], col = M.row < 3 ? 'rgba(42,44,49,.7)' : (t < A.fix || t >= A.loop + .3) ? 'rgba(192,49,58,.5)' : 'rgba(91,62,240,.6)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
+      var M = MT[j], col = (t < A.fix || t >= A.loop + .3) ? 'rgba(192,49,58,.5)' : M.row < 3 ? 'rgba(42,44,49,.7)' : 'rgba(91,62,240,.6)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
       M.el.style.opacity = M.row >= 15 ? (1 - pwVis).toFixed(3) : 1;   // the -75 % card docks on the panel's inner bottom: the rows under it step away
       M.el.style.background = k <= .001 ? '#e3dfd7' : k >= .999 ? col : 'linear-gradient(90deg,' + col + ' ' + (k * 100).toFixed(1) + '%,#e3dfd7 ' + (k * 100).toFixed(1) + '%)';
       if (j < 14) { var im = TL[j]; im.style.clipPath = 'inset(0 0 ' + ((1 - k) * 100).toFixed(2) + '% 0)'; im.style.visibility = k <= .001 ? 'hidden' : 'visible'; } }
@@ -1308,9 +1311,11 @@ var PK = (function(){
     $('batf').style.width = (20 * bat).toFixed(2) + 'px'; $('batf').style.background = H > .25 ? RED : '#2a2c31';
     // ---- the light (W1 colour per beat, light day): a warm pool behind the hero, a red tint while hot, a violet tint after the fix; a soft vignette ----
     var lift = .5 + .5 * cyc(t, 3, -1.2), gx = 50 + 8 * cyc(t, 2), gy = 46 + 4 * cyc(t, 3, 1), pc = mixC(mixC('#fbfaf7', '#fff1ef', H * .8), '#f6f3ff', fixedK * .9);
-    $('vp').style.background = 'radial-gradient(48% 34% at 50% 47%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.25) 55%,rgba(255,255,255,0) 100%),' +   // finish pass 2: a studio light behind the device pair
+    var kF = IO(P(t, A.fix, A.fix + .75)), kL = IO(P(t, A.loop, DUR)), mR0 = t < 1.9 ? .06 + .08 * IO(P(t, 0, 1.9)) : .14 - .06 * P(t, 1.9, 6.2), mR = t < A.loop ? mR0 * (1 - kF) : mix(0, .06, kL), mV = t < A.loop ? .08 * kF : .08 * (1 - kL);   // reviewer fix 1: the mood
+    $('vp').style.background = 'radial-gradient(40% 30% at 50% 47%,rgba(192,49,58,' + mR.toFixed(3) + ') 0%,rgba(192,49,58,0) 100%),radial-gradient(40% 30% at 50% 47%,rgba(91,62,240,' + mV.toFixed(3) + ') 0%,rgba(91,62,240,0) 100%),' +
+      'radial-gradient(48% 34% at 50% 47%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.3) 55%,rgba(255,255,255,0) 100%),' +   // finish pass 2: a studio light behind the device pair
       'linear-gradient(148deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 42%,rgba(23,24,28,0) 62%,rgba(23,24,28,.06) 100%),' +   // finish pass: one soft light from the top left
-      'radial-gradient(120% 85% at 50% 48%,rgba(0,0,0,0) 55%,rgba(23,24,28,.12) 100%),' +
+      'radial-gradient(72% 58% at 50% 48%,rgba(23,24,28,0) 45%,rgba(23,24,28,.12) 100%),' +   // reviewer fix 3: the vignette reaches 12 % at the edges
       'radial-gradient(' + (70 + 4 * lift).toFixed(1) + '% ' + (48 + 3 * lift).toFixed(1) + '% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,' + pc + ' 0%,#efece6 62%,#e6e2da 100%)';
     $('world').style.transform = 'scale(' + (1.01 - .01 * Math.cos(TAU * 3 * t / DUR)).toFixed(5) + ')';   // finish pass: camera life, a slow 0-2 % drift on a soft curve (3 cycles a reel, frame 0 = last frame), the group on its axis
     KM.cutBelow($('vp'), $('fe'), 960, 0);
