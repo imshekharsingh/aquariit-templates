@@ -86,4 +86,4 @@ draft 5 approved by the owner chat at the client's request, 10 Dec (skip cancell
 DRAFT 5: FAIL on a pause only (run 48461487599, 1a54fd49; 12 pass 1 fail): sentences 4.00 / 4.22 / 4.02 / 3.72 / 4.27 / 3.91 all ok; 47 words in 17.8 s = 2.64 overall; pauses 1.14, 1.16, 1.20, 1.30 (payoff), 1.24 (two over 1.2, both under 1.6); ENDING 1.6 s, ELEMENTS 2.2 s. Sent to the owner chat for the pause waiver it offered (the builder cannot write waivers).
 
 PREMIUM: animation 7.5/10 (t 0.5 the walker turns into the hedge, 8.1 the print rotates and shrinks to stay whole, 15.5 the gate swings open), cleanliness 7.5/10 (t 4.6 NORTH band, 9.7 end line, 14.5 lit path; 8 px bezel, 2 px+ strokes, no blur on outlines), premium 7.5/10 (t 5.4, 14.3 style frame; owner chat scored the style frame 8/10) (builder's own check, 10 Dec)
-PREFLIGHT-ALL: FAIL OQA-GRADE 1.2s cover 1.2 s: subject vs its surroundings 0.05 (at least 0.2; the fogged Taj 0.03); washed-out frames (black point over 0.3) 39 of 39 (100%, at most 20%) (+1 more)
+PREFLIGHT-ALL: PASS ce0f775a (showreel-c3-map-heads-up, 20 s)
