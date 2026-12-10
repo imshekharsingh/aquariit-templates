@@ -46,3 +46,5 @@ UPDATE 10 Dec (builder, after the composition review and the approved style fram
 - Camera: pushes to z 1.04 with the focal point on the sign (6 %+ side margins, headline and park stay clear of the safe zone and caption band).
 - The print shrinks while it turns so the whole park stays inside the frame (fit at every angle); map labels fade to 10 % mid-turn.
 - "Facing south" chip above-right of the puck (x 62-88 %, y 52-56 %), off the caption band.
+- DECLARED FAST MOVE (loop whip): DUR-0.7 to DUR-0.1 s (16.7-17.3 s at DUR 17.4) the camera pans to the next sign (frame 0) in 0.6 s; sideways motion smear only from 16.85 to 17.15 s (0.3 s). No other frame shows smear. The bump shake 1.12-1.62 s stays declared.
+- Headline always on: the hook holds until the end line arrives (swap 0.35 s), the end line words rise 12 px each in a 0.5 s stagger.
