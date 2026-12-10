@@ -1556,7 +1556,7 @@ var PK = (function(){
     // "N below": photos loaded under the bottom of the frame, counted as their packets dive out (brick), back to 0 as the token drains them
     // fix pass: in L2 the volley is counted out on a pill under the close-up dial (36 css = 72 px at 1080 on screen), grown out of the rail
     // where the packets run, gone back into it before the camera leaves
-    var mN = 0, tF = Math.round(t * 30) / 30; for (k = 0; k < PKT.length; k++) if (PKT[k].v && tF >= PKT[k].t1 - .1 && !inLoop) mN++;   // S1: counted at the frame time, so every sub-frame of a frame shows one value if (String(mN) !== mKey) { $('mv').textContent = '+' + mN; mKey = String(mN); }
+    var mN = 0, tF = Math.round(t * 30) / 30; for (k = 0; k < PKT.length; k++) if (PKT[k].v && tF >= PKT[k].t1 - .1 && !inLoop) mN++; if (String(mN) !== mKey) { $('mv').textContent = '+' + mN; mKey = String(mN); }   // S1: counted at the frame time, so every sub-frame of a frame shows one value
     var CMm = cam(t), moIn = BACK(P(t, A.vol - .06, A.vol + .3), 1.3), moOut = IO(P(t, A.slam + .5, A.slam + .75)), moK = cl(moIn) * (1 - moOut), rp0 = toS(CMm, RAILX, bandW(t) - 50), mT = { x: mix(rp0.x, 262, cl(moIn)), y: mix(rp0.y, 652, cl(moIn)) };
     mT = { x: mix(mT.x, rp0.x, moOut), y: mix(mT.y, rp0.y, moOut) }; var mW = toW(CMm, mT.x, mT.y), mz = CMm[2];
     $('more').style.left = f2(mW.x) + 'px'; $('more').style.top = f2(mW.y) + 'px'; $('more').style.font = '700 ' + f2(36 / mz) + 'px/' + f2(56 / mz) + 'px Sora'; $('more').style.height = f2(56 / mz) + 'px'; $('more').style.padding = '0 ' + f2(16 / mz) + 'px'; $('more').style.borderRadius = f2(14 / mz) + 'px';
