@@ -52,7 +52,7 @@
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 8000); }); document.head.appendChild(l); })();
   var RED = '#D93A22', COB = '#2348E0', INK = '#17150F', OFFB = 600;
   // the CLEAR script (4 full sentences: problem, cause, fix, result); sentence starts pinned with voice.at in the config
-  var TEXT = "Ever followed a park map the wrong way? The map is printed with north up. But you are standing there facing south. Rotate the map until its top points your way. Now its left and right match yours. So you walk calmly, straight through the open gateway.";
+  var TEXT = "Ever followed a park map the wrong way? The map is printed with north up. But you are standing there facing south. Rotate the map until its top points your way. Now its left and right match yours. So you walk calmly, straight through the open gate.";
   var DUR = 19.4, V, PH, A = {}, MOVES = [];
   // the park (world px of the 540x960 frame; screen up = SOUTH, the way the walker faces): a tile lying on the paper, a T junction J,
   // the left branch ends in a hedge, the right branch runs to a gate in the fence, the stem runs back the way you came
@@ -205,7 +205,7 @@
     A.map2 = at('map', 2); A.north = at('north'); A.top = at('up'); A.but = at('but'); A.face = at('facing'); A.south = at('south');
     A.turn3 = at('Rotate'); A.map3 = at('map', 3); A.top3 = at('top'); A.face2 = at('your');
     A.way2 = at('way', 2); A.route = Math.min(wEnd('way', 2) + .2, st[4] - .8);
-    A.now = at('Now'); A.right = at('right'); A.reach = at('walk'); A.gate = at('gateway');
+    A.now = at('Now'); A.right = at('right'); A.reach = at('walk'); A.gate = at('gate');
     A.pan = DUR - .7;   // the loop whip: a 0.6 s pan to the next sign, smear only 0.15-0.45 s into it (declared)
     window.COVER = 1.25;
     // the camera: in on the board for "north at the top", out for "you face south" (both pucks in frame), a slow creep while the map turns,
@@ -233,7 +233,7 @@
     [0, .1, .2, .3].forEach(function(dt, i){ c({ t: A.now + .05 + dt, k: 'tick', g: .06, p: 4 + i, x: 270, synth: true }); });
     LAMPS.forEach(function(l, i){ c({ t: A.right + .2 + i * .2, k: 'tick', g: .05, p: 7 + i * 2, x: l[0], synth: true }); });
     c({ t: A.right, k: 'shimmer', g: .1, x: 380, r: .5 });
-    S.done(wEnd('gateway') + .15, 500, 5);   // after the last word, so nothing masks "the gate" for the voice check
+    S.done(wEnd('gate') + .15, 500, 5);   // after the last word, so nothing masks "the gate" for the voice check
     c({ t: A.pan, k: 'swish', d: .35, g: .14, x: 400, r: .5 });
     // the premium kit: one light sweep across the map's glass on "map" (sentence 3), one across the gate on "gate"; the "Facing south"
     // chip grows out of the puck on "south" and goes back into it as the map turns
