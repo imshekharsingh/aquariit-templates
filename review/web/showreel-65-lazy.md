@@ -38,3 +38,11 @@ Also: Open Sans dropped (2 families: Sora + DM Mono); meter, bar and battery col
 Local stills checks after the fixes: SAFE ZONE ok, OVERLAP none, TEXT FIT ok, SUBJECT FILL 62 %, FLOW cuts 0 / dead runs none / strobes 0, ELEMENT SOUND 44 of 44, page errors none.
 Round 2 (owner chat 7.5/10): panel "3.0 MB" ink at 70 % size (the headline 3.0 is the one violet number); the -75 % card docked on the panel's inner bottom (8 css / 16 px inset, inner width) with the rows under it stepping away as it grows; lamp shade warm grey, product art at saturation 0.75; group and pill 18 css / 36 px lower: group centre 49.2 % y, pill centre 79.3 % y (its bottom edge 81.6 %: 82 % centre would put the caption in the bottom 18 % and fail SAFE ZONE). Local: SAFE ZONE ok, OVERLAP none, BAND clear, PK_PROBLEMS empty.
 Waiting for the owner chat: "STYLE FRAME: APPROVED <date>" (8/10+).
+STYLE FRAME: APPROVED 2026-12-10 (owner chat, 8/10: one violet hero, device pair, light pill)
+
+## Builder, 10 Dec morning: stills + DETAIL STILLS (matching the approved style frame)
+Carry-forward applied: device bottoms to the caption pill 32 px at 1080 (group raised 10 px; group centre 48.7 % y).
+Stills: review/web/showreel-65-lazy.stills.jpg (cover + 11 beats on the simulated voice). DETAIL STILLS: review/web/showreel-65-lazy.detail.jpg, 1:1 crops at 1080, start / middle / end of: pouring photos, meter + map bugs, "34 never seen" growFrom, code card growFrom, card-to-chip morph, reload drain, scroll step, row fill and hold, -75 % card docking (rows step away), both headline swaps, caption pill, loop.
+Builder composition score per frame: 7.5-8 on beat frames (one violet hero number, two-colour map, device pair, light pill on one axis); mid-swap frames (headline out/in, 0.45 s) and the declared loop are transitions, not posters.
+Local: EMPTY FRAMES none, STATIC STRETCH none, SUBJECT FILL 63 %, HOOK BUG 0.55 / 1.90 s ok, TEXT FIT ok, SAFE ZONE ok, OVERLAP none, BAND clear, FLOW cuts 0 / dead runs none / strobes 0, ELEMENT SOUND 54 of 54, PK_PROBLEMS empty, page errors none.
+STILLS CHECK: APPROVED (builder, 2026-12-10): stills and detail stills match the approved style frame and targets a-j with the composition review's fixes. Waiting for the owner chat's VISUAL GRADE and "DETAIL STILLS: APPROVED".
