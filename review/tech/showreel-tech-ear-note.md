@@ -48,3 +48,10 @@ EXACT FIXES (no change to story or script):
 6. 16 ft beat: remove the "up to 16 ft" mono chip (it repeats the headline); the arc stays, 2px #ff5a4e at 50 %.
 7. Headline handovers: no 50 % grey headline states ("Ear (note)", "Text."); swap at 100 % with a 0.2 s slide, so no frame shows a muddy title.
 Motion: lid open, buds and the card rising out of the case are connected moves; the chips drifting in three directions break that, which fix 1 solves.
+FACTS CHECK (10 Dec 06:25, through the Sources workflow, runs 48441236366 and 48441161262, from us.nothing.tech/products/ear-note): 5 of 6 confirmed.
+- Product name on the page: "Ear (note) + Essential". Use that exact name on screen and in the voice, or "Nothing's new Ear (note)".
+- Record button: "Case record button: Start / stop recording" and "Press RECORD to use Super Mic when you're in-person".
+- Two mics and 16 ft: "Super Mic W/ Dual Microphones Records Up to 16 ft", "dual-mic system", "Speak from up to 16 feet away".
+- Text: "Essential turns conversations into transcripts" (the transcription is done by the Essential app).
+- NOT confirmed: the 8 Dec launch date (a Nothing Community post dated 8 Dec, with sales from 15 Dec, was not read: the host is blocked). Keep any date off screen and out of the voice ("new" is fine).
+

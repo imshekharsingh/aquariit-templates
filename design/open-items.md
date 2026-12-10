@@ -17,7 +17,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
   - draft, reviewer on the draft, ONE render, the reviewer confirms the final, CRITIC: READY, captions hidden false.
   Use PK.preset and the premium kit; follow design/builder-brief.md in full.
   - web showreel-65-lazy: composition fixes only.
-  - tech showreel-tech-ear-note: HARD GATE: confirm every fact on Nothing's official page (or a press release) first. The network blocked nothing.tech last night, so try the Sources workflow or another host. If it cannot be confirmed, skip it and tell the client.
+  - tech showreel-tech-ear-note: facts are now CONFIRMED (5 of 6) through the Sources workflow; see FACTS CHECK in its review file. The product name on screen is "Ear (note) + Essential", the transcripts come from the Essential app, and no launch date goes on screen.
   - Turns Out showreel-c3-map-heads-up: the dot 2x, and confirm Levine 1982 and 1984.
 - The client's rules from 9 Dec: replies in Done / In progress / Need from you only; check cost every 2 hours; ask before passing any estimate; read this file first and ask on review dates.
 - Performance API HTTP 500 (item 14): check it this morning.
