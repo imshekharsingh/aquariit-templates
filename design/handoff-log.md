@@ -3044,3 +3044,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - studio-art-director v2: colour with intent (support accent = ground rule 4's support colour, warm key / cool fill), detailed drawing (hero 6+ drawn details, support 3+), edge finish (rim, edge glow, contact shadow, AO, depth) with numbers.
 - studio-motion-designer v2: no object static across the reel (idle life on every object in every hold, 3+ detail motions on the hero, light follows motion).
 - Scorecard: tech v1 best of 10 Dec; its gaps booked to Art director and Motion designer. Ranking now Scriptwriter 19, Motion designer 13, Art director 12, Producer 11.
+
+## 10 Dec 2026, evening - Art director LOOK study for tech showreel-tech-ear-note-v2 (no build, no render)
+- review/tech/showreel-tech-ear-note-v2.direction.md: LOCKED list (11 lines from v1: story, script v5, sound, timings, layout, one red, chips, speakers, materials, facts, gates) and measurable targets for the client's 4 notes (colour, detailed drawing, edges, alive), each mapped to the v1 scene ids.
+- Sheets: .before.jpg (v1 at 1.5 / 5.0 / 9.0 / 15.9 s, one line each in the card), .style.png (RECORD beat in the v2 look, from design/style-frames/tech-ear-note-v2.html), .look.jpg (v1 vs v2 at 360 px).
+- Tool: design/style-frames/shoot.mjs shoots a style-frame HTML at 1080 x 1920. Next: critic LOOK verdict, then the motion designer builds v2 on the v1 scene.
