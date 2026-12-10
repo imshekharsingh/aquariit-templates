@@ -81,3 +81,14 @@ Local: EMPTY FRAMES none, STATIC STRETCH none, SUBJECT FILL 57 %, TEXT FIT ok, S
 COMPOSITION (builder, per beat, as one poster): hook 7.5 (case hero, one word lane, title, pill); open 8 (lid and buds the only motion, no words); record 7.5 (red dot, rings, two arcs; one word in the lane); text 8 (card hero over the smaller case); payoff 8 (style frame). Weakest: the record beat, where a red-outlined word crosses the long arc for about 0.5 s.
 Waiting for: DETAIL STILLS approval, then draft 1.
 Motion fixes after a local draft (fake voice, motion checks), sheets re-shot: the lid swings 1.1 s open / 1.0 s shut and passes edge-on slowly (it popped in one frame); the dark inside fades in through the smoked lid (it showed as a block); the buds rise 0.9 s into the opening and sink before the lid shuts; the title swaps by fading the old word in place, then the new one rises 28 px at full strength (0.7 s; the slot no longer clips); the case sweep is softer (1.2 s, .22); the transcript lines fade before the card folds back; the loop's un-build starts 0.6 s before the end. Local draft: DRAFT PARTIAL (all motion checks pass: FLICKER, POP, DEAD, VARIETY, EDGES, LOUD). Stills: all checks clean, PK_PROBLEMS empty. Tap on RECORD now at 7.38 s (about 0.2 s after "Press").
+VISUAL GRADE: PASS 2026-12-10 (owner chat, 8/10)
+DETAIL STILLS: APPROVED 2026-12-10 (owner chat), with fixes for draft 1 (applied below)
+
+## FINISH PASS (owner chat and client, 10 Dec, mandatory) and the DETAIL STILLS fixes
+1. Depth: a key light from the upper left falls off across the ground; the case sits on a 3-layer contact shadow (wide ambient, mid, tight dark core).
+2. Camera life: a slow 1.3 % pan and up to 1.6 % breathing scale on a sine through every hold, on top of the slow push, back to rest at the loop (camera origin on the frame centre, so the card never rises into the headline).
+3. Material: brushed body (as before), a thin specular line along the lid's front edge, and the smoked lid catches one soft reflection of the card while the card is above it.
+4. Type motion: the headline rises 12 px letter by letter (a 0.2 s stagger, each letter 0.45 s, about 0.65 s in all) after the old word fades in place; "Written." holds at 100 % until the swap back to "Notes?".
+5. Earbuds: a glossy shell with one specular highlight, a translucent stem with an inner detail line, a soft contact shadow in each cradle.
+Fixes: the buds sink over 0.8 s before the lid shuts (lid shut starts 0.3 s after); the voice arcs are 5 px at 1080 over a 12 px soft red glow (.4 and .12 steps), butt ends (no dot pops); the speaker column also steps out while the lid is open. A word caught by the mics now shrinks and fades as its red dot fades in (it jumped).
+Local draft after the pass: DRAFT PARTIAL, every motion check PASS. Stills: clean, PK_PROBLEMS empty. New style frame: review/tech/showreel-tech-ear-note.style.png (t 17.1 s).

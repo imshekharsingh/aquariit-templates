@@ -22,7 +22,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2efed;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
-#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 420px 520px at 450px 690px,#2d2625 0%,#251f1e 50%,#1a1716 80%,#151312 100%)}
+#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 520px 640px at 250px 300px,rgba(255,255,255,.08),rgba(255,255,255,.025) 45%,rgba(255,255,255,0) 75%),radial-gradient(ellipse 420px 520px at 450px 690px,#2d2625 0%,#251f1e 50%,#1a1716 80%,#151312 100%)}
 #pool{left:70px;top:610px;width:400px;height:110px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,90,78,.12),rgba(255,90,78,0) 70%)}
 #lp{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 260px 200px at 290px 520px,rgba(255,255,255,.05),rgba(255,255,255,0) 100%)}
 #dust{left:0;top:0;width:540px;height:960px}
@@ -30,7 +30,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 #bok{left:0;top:0;width:540px;height:960px}
 #bok i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(240,236,232,.3),rgba(240,236,232,0) 70%)}
 /* the speakers: three people in the meeting (initials, invented), a ring when one talks */
-.av{position:absolute;left:30px;width:32px;height:32px;border-radius:16px;opacity:.55;background:radial-gradient(circle at 38% 30%,#4a4240,#2a2524 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.5),0 10px 18px -8px rgba(0,0,0,.8);font:700 15px/32px var(--f);text-align:center;color:#f2efed}
+.av{position:absolute;left:36px;width:32px;height:32px;border-radius:16px;opacity:.55;background:radial-gradient(circle at 38% 30%,#4a4240,#2a2524 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.5),0 10px 18px -8px rgba(0,0,0,.8);font:700 15px/32px var(--f);text-align:center;color:#f2efed}
 .av u{position:absolute;left:-6px;top:-6px;width:44px;height:44px;border-radius:22px;border:2px solid #ff5a4e;opacity:0}
 /* the words of the meeting, flying off the speakers */
 .ch{position:absolute;left:0;top:0;height:40px;padding:0 15px;border-radius:20px;white-space:nowrap;font:600 22px/40px var(--f);letter-spacing:-.01em;color:rgba(242,239,237,.8);
@@ -40,12 +40,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 #case{left:120px;top:452px;width:300px;height:200px;perspective:760px;perspective-origin:150px -260px;transform:scale(1.36);transform-origin:150px 200px}
 #cmove{left:0;top:0;width:300px;height:200px;transform-style:preserve-3d}
 #cshd{left:-6px;top:170px;width:312px;height:56px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.72),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 72%)}
+#cshd0{left:-40px;top:160px;width:380px;height:90px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.32),rgba(0,0,0,.12) 50%,rgba(0,0,0,0) 74%)}
+#cshd2{left:26px;top:191px;width:248px;height:16px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.92),rgba(0,0,0,.55) 50%,rgba(0,0,0,0) 76%)}
 #shellbox{left:0;top:0;width:300px;height:200px}
 #tray{left:12px;top:4px;width:276px;height:74px;border-radius:38px 38px 4px 4px;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 50% 100%,#2c2726,#151211 70%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.10),inset 0 10px 18px rgba(0,0,0,.7)}
 #tray i{position:absolute;top:30px;width:80px;height:40px;border-radius:40px 40px 6px 6px;background:radial-gradient(ellipse at 50% 30%,#0c0a0a,#1d1918 80%);box-shadow:inset 0 2px 5px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.06)}
 .bud{position:absolute;top:-40px;width:78px;height:98px}
 .bud .hd{position:absolute;left:4px;top:0;width:52px;height:50px;border-radius:26px 26px 24px 24px;background:radial-gradient(circle at 34% 28%,#ffffff,#eceae8 34%,#c9c5c2 70%,#a9a4a0);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 5px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.25),0 6px 10px -4px rgba(0,0,0,.6)}
 .bud .tp{position:absolute;left:2px;top:14px;width:18px;height:24px;border-radius:9px 4px 4px 9px;background:linear-gradient(90deg,#d7d2ce,#f4f2f0 60%,#bdb7b2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.bud .hd::after{content:'';position:absolute;left:11px;top:6px;width:16px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,1),rgba(255,255,255,.6) 35%,rgba(255,255,255,0) 72%)}
+.bud .st::after{content:'';position:absolute;left:4px;top:6px;width:2px;height:46px;border-radius:1px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.2))}
+#tray i::after{content:'';position:absolute;left:14px;bottom:3px;width:52px;height:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),rgba(0,0,0,0) 72%)}
 .bud .gr{position:absolute;left:26px;top:13px;width:18px;height:18px;border-radius:9px;background:repeating-radial-gradient(circle,#6d6762 0 1px,#d9d5d1 1px 3px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
 .bud .st{position:absolute;left:36px;top:34px;width:24px;height:62px;border-radius:9px 9px 12px 12px;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 40%,rgba(255,255,255,.06) 70%,rgba(255,255,255,.2)),rgba(190,200,210,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),inset 0 1px 0 rgba(255,255,255,.7)}
 .bud .st i{position:absolute;left:9px;top:8px;width:6px;height:38px;border-radius:3px;background:linear-gradient(90deg,#8f8a86,#e9e6e3 50%,#8f8a86)}
@@ -66,6 +71,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
   background:radial-gradient(ellipse 60% 80% at 26% 6%,rgba(255,255,255,.32),rgba(255,255,255,0) 66%),linear-gradient(180deg,rgba(214,210,206,.36),rgba(120,114,110,.42) 60%,rgba(70,65,62,.55)),rgba(34,30,29,.72);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.4)}
 #lid i{position:absolute;left:24px;top:18px;width:252px;height:44px;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+#lspec{left:30px;bottom:8px;width:240px;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7) 30%,rgba(255,255,255,.85) 55%,rgba(255,255,255,0))}
+#lrefl{left:40px;top:10px;width:220px;height:40px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));opacity:0}
 #hinge{left:56px;top:-3px;width:188px;height:6px;border-radius:3px;background:linear-gradient(180deg,#f6f4f2,#9b9692);box-shadow:0 1px 2px rgba(0,0,0,.5)}
 /* the transcript panel: slides out of the case top; a live waveform that becomes lines of text */
 #panel{left:0;top:-162px;width:300px;height:156px;border-radius:44px;overflow:hidden;
@@ -112,7 +119,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 </div>
 <div id="case" class="a" data-subject>
  <div id="cmove" class="a">
+  <div id="cshd0" class="a"></div>
   <div id="cshd" class="a"></div>
+  <div id="cshd2" class="a"></div>
   <div id="shellbox" class="a">
    <div id="panel" class="a" data-ui>
     <div id="ph" class="a"><b><i></i>REC</b>Team meeting</div>
@@ -126,7 +135,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
     </div>
    </div>
    <div id="tray" class="a"><i style="left:34px"></i><i style="left:160px"></i></div>
-   <div id="lid" class="a"><i></i><div id="hinge" class="a"></div></div>
+   <div id="lid" class="a"><i></i><div id="lrefl" class="a"></div><div id="lspec" class="a"></div><div id="hinge" class="a"></div></div>
    <div class="bud" id="bu0" style="left:38px"><div class="st"><i></i><s></s></div><div class="hd"><div class="tp"></div><div class="gr"></div></div></div>
    <div class="bud" id="bu1" style="left:164px"><div class="st"><i></i><s></s><em></em></div><div class="hd"><div class="tp"></div><div class="gr"></div></div></div>
    <div id="base" class="a">
@@ -141,8 +150,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
  </div>
 </div>
 <svg id="ov" class="a" viewBox="0 0 540 960">
-  <path id="wv0" d="" fill="none" stroke="rgba(255,90,78,.6)" stroke-width="2" stroke-linecap="round"/>
-  <path id="wv1" d="" fill="none" stroke="rgba(255,90,78,.6)" stroke-width="2" stroke-linecap="round"/>
+  <path id="wg0" d="" fill="none" stroke="rgba(255,90,78,.12)" stroke-width="12" stroke-linecap="butt"/>
+  <path id="wg1" d="" fill="none" stroke="rgba(255,90,78,.12)" stroke-width="12" stroke-linecap="butt"/>
+  <path id="wh0" d="" fill="none" stroke="rgba(255,90,78,.4)" stroke-width="6" stroke-linecap="butt"/>
+  <path id="wh1" d="" fill="none" stroke="rgba(255,90,78,.4)" stroke-width="6" stroke-linecap="butt"/>
+  <path id="wv0" d="" fill="none" stroke="#ff5a4e" stroke-width="2.5" stroke-linecap="butt"/>
+  <path id="wv1" d="" fill="none" stroke="#ff5a4e" stroke-width="2.5" stroke-linecap="butt"/>
 </svg>
 <div id="chips" class="a" style="left:0;top:0;width:540px;height:960px"></div>
 </div>
@@ -1183,7 +1196,7 @@ var PK = (function(){
   var V, PH, A = {}, LAST = {};
   var NAMES = ['Notes<b>?</b>', 'Ear (note)', '16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
   var WORDS = ['Friday', 'the deck', 'tonight', 'budget', 'review at 3', 'launch'], NCH = 3, CP, CLIFE = 2.0, CPRE = 1.6;   // the chips: one every CP s, each alive CLIFE s
-  var AVY = [306, 348, 390], AVX = 46, LANE = 342, CS0 = 1.36, CS1 = 1.05, CX = 270, CB = 652;   // speakers; the word lane (35.6 % y); the case scale (hook to record, then transcript) about its bottom centre   // the speakers' centres
+  var AVY = [306, 348, 390], AVX = 52, LANE = 342, CS0 = 1.36, CS1 = 1.05, CX = 270, CB = 652;   // speakers; the word lane (35.6 % y); the case scale (hook to record, then transcript) about its bottom centre   // the speakers' centres
   var DUST = [], BOK = []; (function(){ var s = 41; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
     for (var i = 0; i < 18; i++) DUST.push({ x: r() * 540, y: 260 + r() * 470, a: .1 + r() * .2, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .9 });
     for (var j = 0; j < 6; j++) BOK.push({ x: r() * 540, y: 240 + r() * 480, d: 18 + r() * 30, a: .14 + r() * .18, ph: r() * TAU }); })();
@@ -1247,7 +1260,7 @@ var PK = (function(){
     PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 13, out: A.tap + 1.6 });
     PK.pulse($('bRec').firstChild, A.rec, { color: '#ff5a4e', width: 2, host: $('base'), grow: 2.2 });
     PK.pulse($('m0'), A.mics, { color: '#ff5a4e', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: '#ff5a4e', width: 2, host: $('base') });
-    PK.drawOn($('wv0'), { at: A.vo, d: .75, out: A.dimOut, outD: .4 }); PK.drawOn($('wv1'), { at: A.vo + .12, d: .75, out: A.dimOut + .05, outD: .4 });
+    ['wg', 'wh', 'wv'].forEach(function(q){ PK.drawOn($(q + '0'), { at: A.vo, d: .75, out: A.dimOut, outD: .75 }); PK.drawOn($(q + '1'), { at: A.vo + .12, d: .75, out: A.dimOut + .05, outD: .75 }); });   // a bold 5 px line (1080) over a soft red glow
     // ---- text: the panel slides up out of the case; the waveform becomes the transcript lines; rows 3 and 4 write themselves ----
     PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
     PK.morph($('wave'), $('rows'), { at: A.txt, d: .8, hold: .9, r0: 16, r1: 16, out: A.loop - .05, outD: .3, fast: true });
@@ -1288,21 +1301,23 @@ var PK = (function(){
         else if (c.t <= e0 && c.d && c.t + c.d > e0 + .15) c.d = +Math.max(.1, e0 + .15 - c.t).toFixed(3); } });
       var bed = window.CUES.bed; if (bed) { bed.dips = (bed.dips || []).concat(WS.slice(1).map(function(s1, k3){ return [+(WE[k3] + .05).toFixed(2), +s1.toFixed(2), 10]; })); } }
   }
-  function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.ch4 ? 3 : t < A.loop - .3 ? 4 : 0; }
+  function letters(h){ return h.replace(/(<[^>]+>)|([^<])/g, function(m, tag, ch){ return tag || '<span class="lt" style="display:inline-block;white-space:pre">' + ch + '</span>'; }); }
+  function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.ch4 ? 3 : t < A.loop - .45 ? 4 : 0; }
   // the target point of each mode (frame px): mic 0 / 1 on the case front, the transcript rows
   // a word's path (frame px): it leaves its speaker and runs along the one lane above the lid (x 13-80 %). mode 0: it greys and dissolves (lost);
   // mode 1: its outline turns red, it shrinks to a dot that drops into the right mic; mode 2: a red dot into the transcript card's left edge, on its row
   function chipPath(k, u, mode, w){ var a = ((k % 3) + 3) % 3, y0 = AVY[a], x0 = AVX + 26, yl = mix(y0, LANE, IO(P(u, 0, .3))) + 4 * Math.sin(k * 1.7 + u * 3) * u;
     if (mode === 0) return { x: mix(x0, 432 - w, IO(P(u, 0, 1))), y: yl, s: 1, o: cl(u / .08) * (1 - SE(P(u, .74, .9))), grey: P(u, .45, .72), dust: P(u, .68, 1) };
-    if (mode === 1) { var xe = 300 - w / 2; if (u < .62) return { x: mix(x0, xe, E.out3(P(u, 0, .55))), y: yl, s: 1 - .3 * P(u, .5, .62), o: cl(u / .08), grey: 0, dust: 0, red: u > .3 };
-      var e = IO(P(u, .62, .95)); return { x: mix(300, 428, e), y: mix(LANE, 521, e) - 30 * Math.sin(Math.PI * e), s: 1, o: 1 - SE(P(u, .88, 1)), grey: 0, dust: 0, dot: true }; }
+    if (mode === 1) { var xe = 300 - w / 2; if (u < .62) return { x: mix(x0, xe, E.out3(P(u, 0, .55))) + w * .35 * SE(P(u, .45, .62)), y: yl, s: 1 - .7 * SE(P(u, .45, .62)), o: cl(u / .08) * (1 - SE(P(u, .5, .62))), grey: 0, dust: 0, red: u > .3 };
+      var e = IO(P(u, .62, .95)); return { x: mix(300, 428, e), y: mix(LANE, 521, e) - 30 * Math.sin(Math.PI * e), s: 1, o: SE(P(u, .62, .7)) * (1 - SE(P(u, .88, 1))), grey: 0, dust: 0, dot: true }; }
     var ry = CB - (200 - (-162 + 42 + 13 + 26 * (((k % 4) + 4) % 4))) * CS1, e2 = IO(P(u, 0, .5));
     return { x: mix(x0, CX - 150 * CS1 + 34, e2), y: mix(y0, ry, e2), s: 1, o: cl(u / .08) * (1 - SE(P(u, .44, .52))), grey: 0, dust: 0, dot: true }; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // ---- camera: a slow push through the reel (L3c), handed back over the loop; each layer scales by its depth ----
-    var z = .03 * E.inOut3(P(t, .1, A.loop)) * (1 - IO(P(t, A.loop, DUR)));
-    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 600px'; el.style.transform = 'scale(' + (1 + z * q[1]).toFixed(5) + ')'; });
+    var z = .022 * E.inOut3(P(t, .1, A.loop)) * (1 - IO(P(t, A.loop, DUR)));
+    var dx = 7 * Math.sin(TAU * u * 2) * SE(P(t, .3, 1.2)) * (1 - SE(P(t, DUR - .9, DUR))), dy = 4 * Math.sin(TAU * u * 3 + 1) * SE(P(t, .3, 1.2)) * (1 - SE(P(t, DUR - .9, DUR))), dz = .007 * (1 - Math.cos(TAU * u * 2));   // camera life: a slow 1.3 % pan and up to 2.4 % breathing scale through every hold (soft sine, back to rest at the loop)
+    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 480px'; el.style.transform = 'translate(' + (dx * q[1] * .6).toFixed(2) + 'px,' + (dy * q[1] * .6).toFixed(2) + 'px) scale(' + (1 + (z + dz) * q[1]).toFixed(5) + ')'; });
     var lk = .75 + .25 * Math.sin(TAU * u * 3);
     $('lp').style.opacity = lk.toFixed(3); $('pool').style.opacity = (.55 + .45 * SE(P(t, A.rec, A.rec + .6)) * (1 - SE(P(t, A.loop, A.loop + .6)))).toFixed(3);
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 10 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
@@ -1317,6 +1332,7 @@ var PK = (function(){
     var lo = SE(P(t, A.lid, A.lid + 1.1)) * (1 - SE(P(t, A.shut, A.shut + 1.0))), th = 150 * (lo - .8 * (Math.sin(TAU * (lo - .6)) - Math.sin(TAU * -.6)) / TAU);   // slow through edge-on (90 deg), so the lid's face never pops in
     $('lid').style.transform = 'perspective(520px) rotateX(' + th.toFixed(3) + 'deg)';
     $('lid').style.background = 'radial-gradient(ellipse 60% 80% at 26% 6%,rgba(255,255,255,' + (.32 - .2 * lo).toFixed(3) + '),rgba(255,255,255,0) 66%),linear-gradient(180deg,rgba(214,210,206,.36),rgba(120,114,110,.42) 60%,rgba(70,65,62,.55)),rgba(34,30,29,.72)';
+    $('lrefl').style.opacity = (SE(P(t, A.pan + .2, A.pan + 1.0)) * (1 - SE(P(t, A.loop, A.loop + .4)))).toFixed(3);   // the smoked lid catches one soft reflection of the card above it
     $('tray').style.visibility = lo > .002 ? 'visible' : 'hidden'; $('tray').style.opacity = SE(cl(lo / .45)).toFixed(3);   // the dark inside shows through the smoked lid gradually, never as a block
     // the record light and the mics' rings while recording
     var on = SE(P(t, A.rec - .1, A.rec + .25)) * (1 - SE(P(t, A.loop, A.loop + .3)));
@@ -1324,7 +1340,7 @@ var PK = (function(){
     var mk = SE(P(t, A.mics, A.mics + .6)) * (1 - SE(P(t, A.txt + .2, A.txt + .8)));   // red only while recording: off once the text is written
     [0, 1].forEach(function(j){ $('m' + j).querySelector('u').style.opacity = (mk * (.7 + .3 * Math.sin(TAU * t * .9 + j * 1.3))).toFixed(3); });
     // ---- the speakers: a ring as each word leaves one; the column shrinks away in place in the payoff beat (the card's badges carry the speakers) and back for the loop ----
-    var ag = IO(P(t, A.ch4 - .2, A.ch4 + .5)) * (1 - IO(P(t, A.loop, A.loop + .5))); [0, 1, 2].forEach(function(j){ var av = $('av' + j); av.style.opacity = (.55 * (1 - ag)).toFixed(3); av.style.transform = 'scale(' + (1 - .4 * ag).toFixed(4) + ')'; av.style.visibility = ag > .995 ? 'hidden' : 'visible'; });
+    var ag = Math.max(IO(P(t, A.ch4 - .2, A.ch4 + .5)) * (1 - IO(P(t, A.loop, A.loop + .5))), IO(P(t, A.lid - .3, A.lid + .3)) * (1 - IO(P(t, A.shut + .6, A.shut + 1.1))));   // also out of the way while the lid is open (no words fly then) [0, 1, 2].forEach(function(j){ var av = $('av' + j); av.style.opacity = (.55 * (1 - ag)).toFixed(3); av.style.transform = 'scale(' + (1 - .4 * ag).toFixed(4) + ')'; av.style.visibility = ag > .995 ? 'hidden' : 'visible'; });
     for (i = 0; i < 3; i++) { var ring = 0; for (var k = Math.ceil(-CPRE / CP) - 3; k * CP <= t + .01; k++) { if (((k % 3) + 3) % 3 !== i || modeOf(k * CP) < 0) continue; ring = Math.max(ring, bump(t, k * CP - .15, .7)); }
       var avu = $('av' + i).querySelector('u'); avu.style.opacity = (.85 * ring).toFixed(3); avu.style.transform = 'scale(' + (.92 + .16 * ring).toFixed(4) + ')'; }
     // ---- the words: they leave a speaker every CP s; before RECORD they dissolve (lost), then they fly into the mics, then into the transcript ----
@@ -1349,12 +1365,14 @@ var PK = (function(){
     
     var rf = (1 - SE(P(t, A.loop - .4, A.loop))).toFixed(3); [0, 1, 2, 3].forEach(function(j){ $('r' + j).style.opacity = rf; });   // the lines fade before the card folds back (no one-frame vanish)
     // ---- the title slot: "Notes?" -> "Ear (note)" -> "16 ft." -> "Text." -> "Written." -> "Notes?", each a 0.42 s roll in place ----
-    var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, A.loop - .3][ns === 0 && t >= A.loop - .3 ? 5 : ns], rk2 = ns === 0 && t < A.loop - .3 ? 1 : P(t, swt, swt + .7), prev = ns === 0 ? 4 : ns - 1;
-    (function(){ var a = NAMES[ns], b = NAMES[prev], k = rk2, A1 = $('hA'), B1 = $('hB'), hb = k < 1 ? b : '';
-      if (LAST.hA !== a) { A1.innerHTML = a; LAST.hA = a; } if (LAST.hB !== hb) { B1.innerHTML = hb; LAST.hB = hb; }
-      var ko = IO(cl(k / .4)), ki = SE(cl((k - .45) / .55));   // the old word lifts 28 px and goes in 0.18 s, then the new one rises 28 px into place at full strength in 0.2 s (never held grey; no overlap)
-      A1.style.transform = 'translateY(' + (28 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = ki.toFixed(3); A1.style.visibility = ki > 0 ? 'visible' : 'hidden';
-      B1.style.transform = 'none'; B1.style.opacity = (1 - ko).toFixed(3); B1.style.visibility = k < .4 ? 'visible' : 'hidden'; })();
+    var ns = nameState(t), LS = A.loop - .45, swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, LS][ns === 0 && t >= LS ? 5 : ns], full = ns === 0 && t < LS, prev = ns === 0 ? 4 : ns - 1;
+    (function(){ var a = NAMES[ns], b = NAMES[prev], A1 = $('hA'), B1 = $('hB'), out = full ? 1 : SE(P(t, swt, swt + .25)), hb = out < 1 ? b : '';
+      // the old word holds at 100 % until its swap, then fades in place in 0.25 s; the new one rises 12 px letter by letter (a 0.5 s stagger, each letter 0.35 s), at full strength
+      if (LAST.hA !== a) { A1.innerHTML = letters(a); LAST.hA = a; LAST.hL = A1.querySelectorAll('.lt'); } if (LAST.hB !== hb) { B1.innerHTML = letters(hb); LAST.hB = hb; }
+      var L = LAST.hL, n = L.length, g = n > 1 ? .2 / (n - 1) : 0;
+      [].forEach.call(L, function(sp, j){ var kj = full ? 1 : SE(P(t, swt + .25 + j * g, swt + .7 + j * g)); sp.style.opacity = kj.toFixed(3); sp.style.transform = 'translateY(' + (12 * (1 - kj)).toFixed(2) + 'px)'; });
+      A1.style.transform = 'none'; A1.style.opacity = 1; A1.style.visibility = full || t >= swt + .25 ? 'visible' : 'hidden';
+      B1.style.transform = 'none'; B1.style.opacity = (1 - out).toFixed(3); B1.style.visibility = out < 1 ? 'visible' : 'hidden'; })();
     // ---- the phrase caption (under the title): spoken words white, the current word lifted in the accent ----
     var Wd = V.words, Lw = -.04, ph = null, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - Lw - .04 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - Lw - .04)) ph = PH[i];
@@ -1368,7 +1386,7 @@ var PK = (function(){
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR;
   document.fonts.load("800 50px 'Sora'").then(function(){ return document.fonts.load("700 32px 'Sora'"); }).then(function(){ return document.fonts.load("500 17px 'DM Mono'"); }).then(function(){ return document.fonts.load("500 20px 'Open Sans'"); }).then(function(){ return document.fonts.ready; })
-    .then(function(){ $('nm2').style.left = (150 - $('nm2').offsetWidth / 2).toFixed(1) + 'px'; $('wv0').setAttribute('d', 'M 64 352 Q 84 450 108 510'); $('wv1').setAttribute('d', 'M 64 342 C 180 262 430 270 428 506'); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+    .then(function(){ $('nm2').style.left = (150 - $('nm2').offsetWidth / 2).toFixed(1) + 'px'; ['wg', 'wh', 'wv'].forEach(function(q){ $(q + '0').setAttribute('d', 'M 64 352 Q 84 450 108 510'); $(q + '1').setAttribute('d', 'M 64 342 C 180 262 430 270 428 506'); }); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 </script>
 </body>

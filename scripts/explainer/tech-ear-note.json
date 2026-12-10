@@ -42,8 +42,15 @@
    "to": 3.0
   },
   "subs": [
-   0.712,
-   0.774
+   0.7,
+   0.78
+  ],
+  "flicker_ok": [
+   [
+    17.45,
+    18.35,
+    "the loop: the transcript card folds back into the case and the build runs back (declared fast move, direction card)"
+   ]
   ]
  },
  "caption": "What if your earbud case could take notes? 🎧\n\nThe new Ear (note) + Essential from Nothing has a RECORD button on its charging case. Press RECORD in person, and the Super Mic (two microphones) picks up voices from up to 16 ft away. Then the Essential app turns the conversation into a transcript.\n\nSo you can just listen in the meeting, and still leave with every word written down.\n\nSource: Nothing, Ear (note) + Essential product page (us.nothing.tech/products/ear-note), checked 10 Dec 2026. The case, the buds and the transcript are drawn by us as an example.\n\nWho on your team never takes notes? 👇 Send this to them.",
