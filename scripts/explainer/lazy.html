@@ -46,7 +46,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 .pp{position:absolute;left:0;top:0;width:122px;height:100px}
 .pp svg{position:absolute;left:43px;top:32px;width:36px;height:36px}
 .im{position:absolute;left:0;top:0;width:122px;height:100px}
-.im svg{position:absolute;left:0;top:0;width:122px;height:100px;filter:saturate(.75)}
+.im svg{position:absolute;left:0;top:0;width:122px;height:100px;filter:saturate(1)}
 .nm{position:absolute;left:2px;top:106px;font:600 18px/24px var(--t);color:#1c1d21;white-space:nowrap}
 .pr{position:absolute;right:2px;top:106px;font:700 18px/24px var(--t);color:#1c1d21;white-space:nowrap}
 #ftr{position:absolute;left:0;top:456px;width:268px;height:42px;border-top:2px solid #ece9e3;background:#fbfaf8}
@@ -1232,7 +1232,7 @@ var PK = (function(){
     A.pu = PK.growFrom($('mm'), $('pu'), { at: A.unseen, d: .75, from: [.5, .62], s0: .1, out: A.fix - .75, outD: .5 });   // "34 never seen" grows out of the unseen part of the map
     A.cd = PK.growFrom($('phone'), $('code'), { at: A.card, d: .8, from: [.6, .5], s0: .08 });           // the code card grows out of the phone
     PK.sweep($('code'), A.lz - .1, { d: .8, alpha: .14 });                                                  // "lazy": one light across the card
-    A.ch = PK.morph($('code'), $('chip'), { at: A.mo, d: .75, r0: 24, r1: 10 });   // the card becomes the chip on the panel
+    A.ch = PK.morph($('code'), $('chip'), { at: A.mo, d: .75, r0: 24, r1: 10, ease: IO });   // in-out: the card's crossfade starts gently (draft 1 POP at the morph's first frames)   // the card becomes the chip on the panel
     PK.fx($('chip'), function(t){ return t < A.loop ? null : { o: 1 - IO(P(t, A.loop, A.loop + .45)) }; });   // the chip leaves on the loop
     PK.pulse($('chip'), A.fix + .05, { color: 'rgba(91,62,240,.6)', width: 2 });
     PK.sweep($('phone'), A.steps[0] - .05, { d: .8, alpha: .12 });                                         // "each photo": one light across the phone
@@ -1287,7 +1287,7 @@ var PK = (function(){
     // ---- the photos (phone and map), the meter, the count ----
     var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = Math.max(IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4))), IO(P(t, A.unseen, A.unseen + .75)) * (1 - IO(P(t, A.fix - .75, A.fix - .25))));   // both cards share one docked slot
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
-      var M = MT[j], col = M.row < 3 ? 'rgba(42,44,49,.7)' : (t < A.fix || t >= A.loop + .3) ? 'rgba(192,49,58,.3)' : 'rgba(91,62,240,.35)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
+      var M = MT[j], col = M.row < 3 ? 'rgba(42,44,49,.7)' : (t < A.fix || t >= A.loop + .3) ? 'rgba(192,49,58,.5)' : 'rgba(91,62,240,.6)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
       M.el.style.opacity = M.row >= 15 ? (1 - pwVis).toFixed(3) : 1;   // the -75 % card docks on the panel's inner bottom: the rows under it step away
       M.el.style.background = k <= .001 ? '#e3dfd7' : k >= .999 ? col : 'linear-gradient(90deg,' + col + ' ' + (k * 100).toFixed(1) + '%,#e3dfd7 ' + (k * 100).toFixed(1) + '%)';
       if (j < 14) { var im = TL[j]; im.style.clipPath = 'inset(0 0 ' + ((1 - k) * 100).toFixed(2) + '% 0)'; im.style.visibility = k <= .001 ? 'hidden' : 'visible'; } }
