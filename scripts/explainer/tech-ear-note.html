@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=540, initial-scale=1">
 <title>Earbuds case that takes notes</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Open+Sans:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* @techin20sec ear-note, "Notes?" (Thu 10 Dec 2026, lane 4 "this week's tech news, explained"; builder brief of 9 Dec: CLEAR script, motion direction,
    premium craft, legible motion and clean edges, detail stills). The news: Nothing launched the Ear (note) on 8 Dec 2026, earbuds whose charging case
@@ -18,27 +18,26 @@
    Facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026: case record button "Press and hold, Start / stop
    recording"; "Press RECORD to use Super Mic when you're in-person"; "Super Mic W/ Dual Microphones Records Up to 16 ft"; a recording light on the case.
    The case and buds are drawn by us as an example (no logo; the name as text). Every frame is a pure function of t; the last frame is frame 0. */
-:root{--f:'Sora',system-ui,sans-serif;--t:'Open Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#ff5a4e;--ink:#151312}
+:root{--f:'Sora',system-ui,sans-serif;--t:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#ff5a4e;--ink:#151312}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2efed;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 420px 520px at 450px 690px,#2d2625 0%,#251f1e 50%,#1a1716 80%,#151312 100%)}
-#pool{left:110px;top:640px;width:360px;height:110px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,90,78,.16),rgba(255,90,78,0) 70%)}
-#lp{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 260px 200px at 290px 520px,rgba(255,226,214,.07),rgba(255,226,214,0) 100%)}
+#pool{left:70px;top:610px;width:400px;height:110px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(255,90,78,.12),rgba(255,90,78,0) 70%)}
+#lp{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 260px 200px at 290px 520px,rgba(255,255,255,.05),rgba(255,255,255,0) 100%)}
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#efe6e2}
 #bok{left:0;top:0;width:540px;height:960px}
-#bok i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,200,.42),rgba(255,214,200,0) 70%)}
+#bok i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(240,236,232,.3),rgba(240,236,232,0) 70%)}
 /* the speakers: three people in the meeting (initials, invented), a ring when one talks */
-.av{position:absolute;left:30px;width:48px;height:48px;border-radius:24px;background:radial-gradient(circle at 38% 30%,#4a4240,#2a2524 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.5),0 10px 18px -8px rgba(0,0,0,.8);font:700 21px/48px var(--f);text-align:center;color:#f2efed}
-.av u{position:absolute;left:-7px;top:-7px;width:62px;height:62px;border-radius:31px;border:2px solid rgba(255,236,228,.85);opacity:0}
+.av{position:absolute;left:30px;width:32px;height:32px;border-radius:16px;opacity:.55;background:radial-gradient(circle at 38% 30%,#4a4240,#2a2524 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.5),0 10px 18px -8px rgba(0,0,0,.8);font:700 15px/32px var(--f);text-align:center;color:#f2efed}
+.av u{position:absolute;left:-6px;top:-6px;width:44px;height:44px;border-radius:22px;border:2px solid #ff5a4e;opacity:0}
 /* the words of the meeting, flying off the speakers */
-.ch{position:absolute;left:0;top:0;height:40px;padding:0 15px;border-radius:20px;white-space:nowrap;font:600 22px/40px var(--f);letter-spacing:-.01em;color:#f2efed;
-  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 45%,rgba(255,255,255,.03)),rgba(40,35,34,.82);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.45),0 12px 20px -10px rgba(0,0,0,.8);visibility:hidden}
+.ch{position:absolute;left:0;top:0;height:40px;padding:0 15px;border-radius:20px;white-space:nowrap;font:600 22px/40px var(--f);letter-spacing:-.01em;color:rgba(242,239,237,.8);
+  background:transparent;box-shadow:inset 0 0 0 1px rgba(242,239,237,.28);visibility:hidden}
 .ch b{position:absolute;width:4px;height:4px;border-radius:2px;background:#efe6e2;opacity:0}
 /* the hero: the charging case, front view, a little from above; metal body, smoked-glass lid on a hinge at its top edge */
-#case{left:132px;top:470px;width:300px;height:200px;perspective:760px;perspective-origin:150px -260px;transform:scale(1.32);transform-origin:150px 0}
+#case{left:120px;top:452px;width:300px;height:200px;perspective:760px;perspective-origin:150px -260px;transform:scale(1.36);transform-origin:150px 200px}
 #cmove{left:0;top:0;width:300px;height:200px;transform-style:preserve-3d}
 #cshd{left:-6px;top:170px;width:312px;height:56px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.72),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 72%)}
 #shellbox{left:0;top:0;width:300px;height:200px}
@@ -57,9 +56,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
   box-shadow:inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.28),inset 0 -14px 22px -10px rgba(0,0,0,.35)}
 #seam{left:6px;top:0;width:288px;height:2px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.35) 10%,rgba(0,0,0,.35) 90%,rgba(0,0,0,0))}
 .mic{position:absolute;top:20px;width:24px;height:24px;border-radius:12px;background:radial-gradient(circle,#2b2725 0 1.2px,transparent 1.6px) 0 0/6px 6px,radial-gradient(circle at 40% 30%,#8d8884,#5e5956);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(0,0,0,.18)}
-.mic u{position:absolute;left:-6px;top:-6px;width:36px;height:36px;border-radius:18px;border:2px solid rgba(255,90,78,.95);box-shadow:0 0 12px rgba(255,90,78,.55);opacity:0}
-#led{left:94px;top:26px;width:14px;height:14px;border-radius:7px;background:radial-gradient(circle at 40% 35%,#7c7672,#45403d);box-shadow:inset 0 1px 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.65)}
-#ledon{left:0;top:0;width:14px;height:14px;border-radius:7px;background:radial-gradient(circle at 40% 35%,#ffd2cc,#ff5a4e 55%,#c8261c);box-shadow:0 0 10px 3px rgba(255,90,78,.75);opacity:0}
+.mic u{position:absolute;left:-6px;top:-6px;width:36px;height:36px;border-radius:18px;border:2px solid #ff5a4e;box-shadow:0 0 12px rgba(255,90,78,.4);opacity:0}
 #nm2{left:116px;top:22px;font:600 20px/22px var(--m);letter-spacing:.02em;color:#4a4542;white-space:nowrap}
 .btn{position:absolute;top:70px;height:36px;border-radius:18px;background:linear-gradient(180deg,#5a5552,#3a3634 55%,#2d2a28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.7),0 3px 5px rgba(0,0,0,.45);font:500 20px/36px var(--m);letter-spacing:.06em;color:#efe9e6;text-align:center;white-space:nowrap}
 .btn i{display:inline-block;width:12px;height:12px;border-radius:6px;background:var(--acc);margin-right:8px;vertical-align:-1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
@@ -71,35 +68,31 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 #lid i{position:absolute;left:24px;top:18px;width:252px;height:44px;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 #hinge{left:56px;top:-3px;width:188px;height:6px;border-radius:3px;background:linear-gradient(180deg,#f6f4f2,#9b9692);box-shadow:0 1px 2px rgba(0,0,0,.5)}
 /* the transcript panel: slides out of the case top; a live waveform that becomes lines of text */
-#panel{left:24px;top:-144px;width:276px;height:140px;border-radius:24px;overflow:hidden;
-  background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(255,236,228,.08),rgba(255,236,228,0) 70%),linear-gradient(180deg,#1f1b1a,#121010);
+#panel{left:0;top:-162px;width:300px;height:156px;border-radius:44px;overflow:hidden;
+  background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(255,255,255,.06),rgba(255,255,255,0) 70%),linear-gradient(180deg,#1f1b1a,#121010);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1),0 2px 3px rgba(0,0,0,.5),0 22px 34px -18px rgba(0,0,0,.9)}
-#ph{left:14px;top:8px;height:26px;font:600 17px/26px var(--f);color:#f2efed;white-space:nowrap}
-#ph b{display:inline-block;height:24px;padding:0 9px;margin-right:8px;border-radius:12px;background:rgba(255,90,78,.16);box-shadow:inset 0 0 0 1.5px rgba(255,90,78,.8);font:500 16px/24px var(--m);color:#ffb8b0;letter-spacing:.04em}
+#ph{left:26px;top:10px;height:26px;font:600 19px/26px var(--f);color:#f2efed;white-space:nowrap}
+#ph b{display:inline-block;height:24px;padding:0 9px;margin-right:8px;border-radius:12px;background:rgba(255,90,78,.12);box-shadow:inset 0 0 0 1.5px #ff5a4e;font:500 16px/24px var(--m);color:#f2efed;letter-spacing:.04em}
 #ph b i{display:inline-block;width:9px;height:9px;border-radius:5px;background:var(--acc);margin-right:6px;vertical-align:1px}
-#tick{left:234px;top:6px;width:30px;height:30px;overflow:visible}
-#wave{left:14px;top:40px;width:248px;height:92px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-#wave i{position:absolute;bottom:46px;width:5px;border-radius:3px;background:linear-gradient(180deg,#ffd0ca,#ff5a4e)}
-#rows{left:14px;top:40px;width:248px;height:96px;border-radius:16px}
-.rw{position:absolute;left:0;height:24px;width:248px;font:500 16px/24px var(--t);color:#e9e4e1;white-space:nowrap;opacity:var(--pk-c,1)}
+#tick{left:244px;top:8px;width:30px;height:30px;overflow:visible}
+#wave{left:22px;top:42px;width:256px;height:104px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+#wave i{position:absolute;bottom:46px;width:5px;border-radius:3px;background:#ff5a4e}
+#rows{left:26px;top:42px;width:252px;height:104px;border-radius:16px}
+.rw{position:absolute;left:0;height:26px;width:252px;font:500 18.5px/26px var(--t);letter-spacing:-.02em;color:#e9e4e1;white-space:nowrap;opacity:var(--pk-c,1)}
 .rw b{display:inline-block;width:20px;height:20px;margin:2px 8px 0 0;border-radius:10px;vertical-align:top;background:#3a3331;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);font:700 11px/20px var(--f);text-align:center;color:#f2efed}
-.rw em{font-style:normal;color:#ffb8b0}
+.rw em{font-style:normal;color:#ff5a4e}
 .rw span{display:inline-block;vertical-align:top}
 /* the overlay: voice waves to the mics, the 16 ft dimension line */
 #ov{left:0;top:0;width:540px;height:960px;overflow:visible}
-#dlab{left:0;top:0;height:40px;padding:0 16px;border-radius:20px;white-space:nowrap;font:500 24px/40px var(--m);color:#f2efed;letter-spacing:.01em;
-  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(36,31,30,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.12),0 10px 18px -8px rgba(0,0,0,.8)}
-#dlab b{color:#ffb8b0;font-weight:500}
-#dmid{left:330px;top:318px;width:4px;height:4px}
 /* title slot and the phrase caption */
-#nm{left:26px;top:126px;width:500px;height:108px}
+#kick{left:30px;top:126px;font:500 18px/22px var(--m);letter-spacing:.06em;color:#a9acaf;white-space:nowrap}
+#nm{left:24px;top:150px;width:500px;height:108px}
 #nh{left:0;top:0;width:500px;height:104px;overflow:hidden}
 .nm{position:absolute;left:6px;top:0;width:504px;white-space:nowrap}
 #nh .nm{font:800 92px/104px var(--f);letter-spacing:-.05em;color:#f2efed}
 #nh .nm b{font-weight:800;color:var(--acc)}
-#cap{left:30px;top:236px;min-height:40px;font:700 32px/1.15 var(--f);letter-spacing:-.025em;white-space:nowrap;z-index:9}
-#cap span{display:inline-block;margin-right:.24em}
-#band{left:0;top:230px;width:540px;height:48px;background:transparent}
+#cap{left:30px;top:688px;z-index:9}
+#band{left:0;top:684px;width:540px;height:56px;background:transparent}
 </style>
 </head>
 <body>
@@ -113,9 +106,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 <div id="Lh" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
 <div id="set" class="a" style="left:0;top:0;width:540px;height:960px">
 <div id="avs" class="a" style="left:0;top:0;width:540px;height:960px">
-  <div class="av" id="av0" style="top:316px">A<u></u></div>
-  <div class="av" id="av1" style="top:386px">S<u></u></div>
-  <div class="av" id="av2" style="top:456px">L<u></u></div>
+  <div class="av" id="av0" style="top:290px">A<u></u></div>
+  <div class="av" id="av1" style="top:332px">S<u></u></div>
+  <div class="av" id="av2" style="top:374px">L<u></u></div>
 </div>
 <div id="case" class="a" data-subject>
  <div id="cmove" class="a">
@@ -123,13 +116,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
   <div id="shellbox" class="a">
    <div id="panel" class="a" data-ui>
     <div id="ph" class="a"><b><i></i>REC</b>Team meeting</div>
-    <svg id="tick" class="a" viewBox="0 0 36 36" width="30" height="30"><circle cx="18" cy="18" r="16" fill="rgba(255,90,78,.16)" stroke="rgba(255,90,78,.9)" stroke-width="2"/><path id="tickp" d="M10 18.5 L15.5 24 L26 12.5" fill="none" stroke="#ffd0ca" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg id="tick" class="a" viewBox="0 0 36 36" width="30" height="30"><circle cx="18" cy="18" r="16" fill="rgba(255,90,78,.12)" stroke="#ff5a4e" stroke-width="2"/><path id="tickp" d="M10 18.5 L15.5 24 L26 12.5" fill="none" stroke="#f2efed" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div id="wave" class="a"></div>
     <div id="rows" class="a">
       <div class="rw" id="r0" style="top:0"><b>A</b><span>Launch moves to <em>Friday</em>.</span></div>
-      <div class="rw" id="r1" style="top:24px"><b>S</b><span>I'll send <em>the deck</em> tonight.</span></div>
-      <div class="rw" id="r2" style="top:48px"><b>L</b><span>The <em>budget</em> review is at 3.</span></div>
-      <div class="rw" id="r3" style="top:72px"><b>A</b><span>Great, see you <em>Friday</em>.</span></div>
+      <div class="rw" id="r1" style="top:26px"><b>S</b><span>I'll send <em>the deck</em> tonight.</span></div>
+      <div class="rw" id="r2" style="top:52px"><b>L</b><span>The <em>budget</em> review is at 3.</span></div>
+      <div class="rw" id="r3" style="top:78px"><b>A</b><span>Great, see you <em>Friday</em>.</span></div>
     </div>
    </div>
    <div id="tray" class="a"><i style="left:34px"></i><i style="left:160px"></i></div>
@@ -140,7 +133,6 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
      <div id="seam" class="a"></div>
      <div class="mic" id="m0" style="left:24px"><u></u></div>
      <div class="mic" id="m1" style="left:252px"><u></u></div>
-     <div id="led" class="a"><div id="ledon" class="a"></div></div>
      <div id="nm2" class="a">Ear (note)</div>
      <div class="btn" id="bRec"><i></i>RECORD</div>
      <div class="btn" id="bTalk">TALK</div>
@@ -149,21 +141,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
  </div>
 </div>
 <svg id="ov" class="a" viewBox="0 0 540 960">
-  <path id="wv0" d="" fill="none" stroke="rgba(255,196,186,.9)" stroke-width="3" stroke-linecap="round"/>
-  <path id="wv1" d="" fill="none" stroke="rgba(255,196,186,.9)" stroke-width="3" stroke-linecap="round"/>
+  <path id="wv0" d="" fill="none" stroke="rgba(255,90,78,.6)" stroke-width="2" stroke-linecap="round"/>
+  <path id="wv1" d="" fill="none" stroke="rgba(255,90,78,.6)" stroke-width="2" stroke-linecap="round"/>
 </svg>
 <div id="chips" class="a" style="left:0;top:0;width:540px;height:960px"></div>
-<div id="dmid" class="a"></div>
-<div id="dlab" class="a">up to <b>16 ft</b></div>
 </div>
 </div>
 <div id="Lf" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
 <div id="bok" class="a" aria-hidden="true"></div>
 </div>
 </div>
+<div id="kick" class="a">NOTHING · EAR (NOTE) + ESSENTIAL</div>
 <div id="nm" class="a" data-hook><div id="nh" class="a"><div class="nm" id="hA"></div><div class="nm" id="hB"></div></div></div>
 <div id="band" class="a" data-band></div>
-<div id="cap" class="a" data-subs></div>
+<div id="cap" class="a pk-cap" data-subs></div>
 <script>
 (function(){
 /*kitmotion:begin*/
@@ -1182,22 +1173,23 @@ var PK = (function(){
     preset: preset, place: place, support: support, band: band, tint: tint, audit: audit, fontsReady: fontsReady, presets: PRESETS, current: function(){ return PRE; } };
 })();
 /*premium:end*/
+  var PRE = PK.preset('tech', null, { accent: '#ff5a4e', alert: '#ff5a4e', ground: false });   // the L2 frame system; T6 key: record red (one accent, also the alert)
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ff5a4e' });   // graphite ground with a faint warm key (T1, T6: record red, 150 deg from the last tech key)
   [['--ink', '#151312'], ['--dim', '#b3aba7'], ['--acc', '#ff5a4e']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script), 45 words; facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026
-  var TEXT = "What if your earbuds case could take notes? The new Nothing Ear note case has a record button. Press it, and two mics hear voices sixteen feet away. Then the app turns the recording into text. You just listen, and every word gets written down.", DUR = 18.35;
+  var TEXT = "What if your earbuds case could take notes? Nothing's new Ear note case has a record button. Press it, and two mics pick up voices up to sixteen feet away. Then the Essential app turns the recording into text. You just listen, and every word gets written down.", DUR = 18.35;
   var AT = [0.25, 3.55, 7.17, 11.07, 14.28];   // the config's voice.at: every sentence pinned, breaths about 1.0-1.1 s, the payoff breath about 1.45 s
   var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
   var NAMES = ['Notes?', 'Ear (note)', '<b>16 ft.</b>', 'Text.', 'Written<b>.</b>'];
-  var WORDS = ['Friday', 'the deck', 'tonight', 'budget', 'review at 3', 'launch'], NCH = 8, CP, CLIFE = 2.2, CPRE = 1.6;   // the chips: one every CP s, each alive CLIFE s
-  var AVY = [340, 410, 480], AVX = 54;   // the speakers' centres
+  var WORDS = ['Friday', 'the deck', 'tonight', 'budget', 'review at 3', 'launch'], NCH = 3, CP, CLIFE = 2.0, CPRE = 1.6;   // the chips: one every CP s, each alive CLIFE s
+  var AVY = [306, 348, 390], AVX = 46, LANE = 342, CS0 = 1.36, CS1 = 1.05, CX = 270, CB = 652;   // speakers; the word lane (35.6 % y); the case scale (hook to record, then transcript) about its bottom centre   // the speakers' centres
   var DUST = [], BOK = []; (function(){ var s = 41; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
     for (var i = 0; i < 18; i++) DUST.push({ x: r() * 540, y: 260 + r() * 470, a: .1 + r() * .2, m: 1 + Math.floor(r() * 2), ph: r() * TAU, s: .6 + r() * .9 });
     for (var j = 0; j < 6; j++) BOK.push({ x: r() * 540, y: 240 + r() * 480, d: 18 + r() * 30, a: .14 + r() * .18, ph: r() * TAU }); })();
   DUST.forEach(function(){ $('dust').appendChild(document.createElement('i')); });
   BOK.forEach(function(b){ var e = document.createElement('i'); e.style.width = e.style.height = b.d.toFixed(1) + 'px'; $('bok').appendChild(e); });
-  for (var ci = 0; ci < NCH; ci++) { var c = document.createElement('div'); c.className = 'ch'; c.innerHTML = '<span></span><b></b><b></b><b></b>'; $('chips').appendChild(c); }
+  for (var ci = 0; ci < NCH; ci++) { var c = document.createElement('div'); c.className = 'ch'; c.setAttribute('data-pk-chip', ''); c.innerHTML = '<span></span><b></b><b></b><b></b>'; $('chips').appendChild(c); }
   var WB = [9, 16, 26, 14, 30, 22, 12, 34, 20, 28, 15, 24, 32, 18, 10, 27, 21, 13, 29, 17, 25, 11, 31, 19, 23, 14, 28, 16, 33, 12, 22, 18, 26, 15, 30, 20, 13, 24, 17, 27, 11, 21, 29, 16, 25, 19, 12, 23];
   WB.forEach(function(h, i){ var b = document.createElement('i'); b.style.left = (10 + i * 4.85).toFixed(1) + 'px'; $('wave').appendChild(b); });
   function fakeWords(){ var T = TEXT.split(/\s+/), t = AT[0] + .04, o = [], sn = 0;   // the real voice's measured rate (tech drafts: about 0.063 s a letter)
@@ -1206,17 +1198,19 @@ var PK = (function(){
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
   function bump(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + (d || .4))); }
   // the mode of a chip by the time it leaves its speaker: 0 lost (it flies off and dissolves), 1 into the case mics, 2 into the transcript, -1 none
-  function modeOf(sp){ if (sp < -CPRE - 1e-6) return -1; if (sp < A.rec) return 0; if (sp < A.pan - .6) return 1; if (sp < A.quiet) return 2; if (sp < DUR - CPRE - 1e-6) return -1; return 0; }
+  function modeOf(sp){ if (sp < -CPRE - 1e-6) return -1; if (sp < A.ch1 - 1.2) return 0; if (sp < A.rec) return -1; if (sp < A.pan - 1.2) return 1; if (sp < A.pan + .2) return -1; if (sp < A.quiet) return 2; if (sp < DUR - CPRE - 1e-6) return -1; return 0; }
+  var WW = {};
   function anchors(words){
+    if (!WW.done) { var c0 = $('chips').children[0]; c0.style.visibility = 'hidden'; WORDS.forEach(function(w){ c0.firstChild.textContent = w; WW[w] = c0.offsetWidth; }); c0.firstChild.textContent = ''; WW.done = 1; }
     V = KM.voice(TEXT, .1, words && words.length ? words : fakeWords()); PH = [];
     V.phrases(5).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 22) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });
     KM.reset(DUR); PK.reset(DUR);
     ['cmove', 'shellbox'].forEach(function(id){ $(id).style.transform = ''; });
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     var endOf = function(k){ var c = -1, e = 0; V.words.forEach(function(w, i){ if (i === 0 || /[.?!]$/.test(V.words[i - 1].d)) c++; if (c === k) e = w.e; }); return e; };
-    A.s = S; A.end = V.end; CP = DUR / Math.round(DUR / .51);
+    A.s = S; A.end = V.end; CP = DUR / Math.round(DUR / 1.1);
     // HOOK (0-S2): the case builds itself part by part from 0 s while the meeting's words fly off and dissolve (the fault, already happening)
-    A.btn = .45; A.mic = 1.0; A.nm2 = 1.55; A.caseW = Math.max(2.3, at('case', 1, 1.3));
+    A.btn = .45; A.mic = 1.0; A.nm2 = 1.45; A.caseW = Math.max(2.3, at('case', 1, 1.3));
     // OPEN (S2): the lid swings up on its hinge on "Ear note", the buds rise out of the case on "case", RECORD is pointed out on "record button"
     A.ch1 = (S[1] || 3.55) - .3; A.lid = Math.max(A.ch1 + .15, at('Ear', 1, 4.3) - .35); A.bud = Math.max(A.lid + .85, at('case', 2, 4.8) - .2);
     A.ptr = Math.max(A.bud + .5, at('record', 1, 5.2) - .1); A.close = Math.max(A.ptr + .95, endOf(1) + .1);
@@ -1243,20 +1237,18 @@ var PK = (function(){
     PK.slideOutOf(base, $('bTalk'), { at: A.btn + .12, d: .7, hold: .8, edge: 'bottom', out: DUR - .38, outD: .3, fast: true });
     PK.growFrom(base, $('m0'), { from: [.12, .25], at: A.mic, d: .65, out: DUR - .32, outD: .26, fast: true });
     PK.growFrom(base, $('m1'), { from: [.88, .25], at: A.mic + .1, d: .65, out: DUR - .32, outD: .26, fast: true });
-    PK.growFrom(base, $('led'), { from: [.36, .25], at: A.nm2 - .25, d: .65, out: DUR - .3, outD: .25, fast: true });
     PK.slideOutOf($('seam'), $('nm2'), { at: A.nm2, d: .7, edge: 'bottom', out: DUR - .3, outD: .25, fast: true });
     PK.sweep($('base'), A.caseW, { d: .9, alpha: .34, angle: 108 });
     // ---- open: the buds rise out of the body (from behind its top edge); they sink back as the lid closes before RECORD ----
     PK.slideOutOf(base, $('bu0'), { at: A.bud, d: .75, hold: .9, edge: 'top', out: A.close, outD: .6 });
     PK.slideOutOf(base, $('bu1'), { at: A.bud + .1, d: .75, hold: .9, edge: 'top', out: A.close + .05, outD: .6 });
-    PK.pointer($('bRec'), { text: '<span style="font:600 18px/1 var(--f);color:#f2efed">press and hold</span>', at: A.ptr, d: .8, hold: .9, x: 182, y: 216, size: 18, host: $('case'), color: '#ffd0ca', out: A.tap - .15, outD: .5 });
+    PK.pulse($('bRec'), A.ptr + .2, { color: 'rgba(242,239,237,.6)', width: 2, host: $('base') });
     PK.sweep($('bRec'), A.ptr + .55, { d: .8, alpha: .4 });
     // ---- record: the tap ring on RECORD (no hand), the light and both mics, the voice waves, the 16 ft dimension ----
     PK.tapRing($('bRec'), { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 20, out: A.tap + 1.6 });
-    PK.pulse($('led'), A.rec, { color: 'rgba(255,90,78,.95)', width: 2, host: $('base') });
-    PK.pulse($('m0'), A.mics, { color: 'rgba(255,90,78,.95)', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: 'rgba(255,90,78,.95)', width: 2, host: $('base') });
+    PK.pulse($('bRec'), A.rec, { color: '#ff5a4e', width: 2, host: $('base') });
+    PK.pulse($('m0'), A.mics, { color: '#ff5a4e', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: '#ff5a4e', width: 2, host: $('base') });
     PK.drawOn($('wv0'), { at: A.vo, d: .75, out: A.dimOut, outD: .4 }); PK.drawOn($('wv1'), { at: A.vo + .12, d: .75, out: A.dimOut + .05, outD: .4 });
-    PK.growFrom($('dmid'), $('dlab'), { at: A.dim, d: .7, hold: 1.0, out: A.dimOut - .05, outD: .4 });
     // ---- text: the panel slides up out of the case; the waveform becomes the transcript lines; rows 3 and 4 write themselves ----
     PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
     PK.morph($('wave'), $('rows'), { at: A.txt, d: .8, hold: .9, r0: 16, r1: 16, out: A.loop - .05, outD: .3, fast: true });
@@ -1279,12 +1271,12 @@ var PK = (function(){
     KM.declare(0, 1.6, 'build'); KM.declare(A.lid, A.lid + .8, 'turn'); KM.declare(A.close, A.close + .8, 'turn'); KM.declare(A.dimOut, A.dimOut + .4, 'drawOut'); KM.declare(A.loop, DUR, 'loop');
     KM.mark($('case'), 'tree', 'the build clicks, the hinge, the buds snap, the press, the light blip, the mic ticks, the panel move and click, the morph snap, the tick hit');
     KM.mark($('chips'), 'tree', 'a tick as each word leaves a speaker'); KM.mark($('avs'), 'tree', 'the talking rings ride the word ticks'); KM.mark($('ov'), 'tree', 'the wave swish, the dimension draw');
-    KM.mark($('dlab'), 'tree', 'the dimension label tick'); KM.mark($('dmid'), 'self', 'an anchor');
+    KM.mark($('kick'), 'self', 'the product name, static');
     KM.mark($('nm'), 'tree', 'a tick on each title roll'); KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('lp'), 'self', 'ambient light');
     KM.mark($('pool'), 'self', 'ambient light'); KM.mark($('dust'), 'tree', 'back layer'); KM.mark($('bok'), 'tree', 'front layer');
     KM.mark($('cam'), 'self', 'the camera layers'); KM.mark($('set'), 'self', 'the set'); ['Lb', 'Lh', 'Lf'].forEach(function(id){ KM.mark($(id), 'self', 'camera layer'); });
     [A.ch1, A.ch2, A.ch3, A.ch4].forEach(function(t, i){ micro(t, 140, 17 + i, .06); });
-    for (var k = Math.ceil(-CPRE / CP); k * CP < DUR; k++) { var sp = k * CP; if (sp >= 0 && modeOf(sp) >= 0 && !(modeOf(sp) === 1 && k % 2)) micro(sp + .05, 60, 15 + (k % 4), .035); }
+    for (var k = Math.ceil(-CPRE / CP); k * CP < DUR; k++) { var sp = k * CP; if (sp >= 0 && modeOf(sp) >= 0 && true) micro(sp + .05, 60, 15 + (k % 4), .035); }
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
     PK.publish({ bed: { dips: [[A.pan - .32, A.pan + .02, 10]], bpm: 240 * 8 / DUR, origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(c){ c.t = Math.max(0, c.t); if (c.k === 'tick' && c.g) c.g = +(c.g * 2).toFixed(3); });
@@ -1299,15 +1291,19 @@ var PK = (function(){
   }
   function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.ch4 ? 3 : t < A.loop ? 4 : 0; }
   // the target point of each mode (frame px): mic 0 / 1 on the case front, the transcript rows
-  function chipPath(k, u, mode){ var a = ((k % 3) + 3) % 3, y0 = AVY[a], x0 = AVX + 34, wobble = 8 * Math.sin(k * 1.7 + u * 3);
-    if (mode === 0) return { x: mix(x0, 360, u) + 30 * u * u, y: y0 - 40 * Math.sin(Math.PI * .5 * u) + wobble * u, s: 1 - .25 * P(u, .6, 1), o: cl(u / .1) * (1 - SE(P(u, .55, .95))), grey: P(u, .45, .8), dust: P(u, .6, 1) };
-    if (mode === 1) { var mx = 150, my = 600, e = IO(u); return { x: mix(x0, mx - 40, e), y: mix(y0, my, e) - 60 * Math.sin(Math.PI * e), s: 1 - .5 * P(u, .5, .8), o: cl(u / .1) * (1 - SE(P(u, .5, .75))), grey: 0, dust: 0 }; }
-    var ry = 470 + (-144 + 40 + 12 + 24 * (k % 4)) * 1.32, e2 = IO(P(u, 0, .5)); return { x: mix(x0 - 4, 110, e2), y: mix(y0, ry, e2) + 13, s: 1, o: cl(u / .08) * (1 - SE(P(u, .38, .5))), grey: 0, dust: 0 }; }
+  // a word's path (frame px): it leaves its speaker and runs along the one lane above the lid (x 13-80 %). mode 0: it greys and dissolves (lost);
+  // mode 1: its outline turns red, it shrinks to a dot that drops into the right mic; mode 2: a red dot into the transcript card's left edge, on its row
+  function chipPath(k, u, mode, w){ var a = ((k % 3) + 3) % 3, y0 = AVY[a], x0 = AVX + 26, yl = mix(y0, LANE, IO(P(u, 0, .3))) + 4 * Math.sin(k * 1.7 + u * 3) * u;
+    if (mode === 0) return { x: mix(x0, 432 - w, E.out3(P(u, 0, .9))), y: yl, s: 1, o: cl(u / .08) * (1 - SE(P(u, .74, .9))), grey: P(u, .45, .72), dust: P(u, .68, 1) };
+    if (mode === 1) { var xe = 300 - w / 2; if (u < .62) return { x: mix(x0, xe, E.out3(P(u, 0, .55))), y: yl, s: 1 - .3 * P(u, .5, .62), o: cl(u / .08), grey: 0, dust: 0, red: u > .3 };
+      var e = IO(P(u, .62, .95)); return { x: mix(300, 428, e), y: mix(LANE, 521, e) - 30 * Math.sin(Math.PI * e), s: 1, o: 1 - SE(P(u, .88, 1)), grey: 0, dust: 0, dot: true }; }
+    var ry = CB - (200 - (-162 + 42 + 13 + 26 * (((k % 4) + 4) % 4))) * CS1, e2 = IO(P(u, 0, .5));
+    return { x: mix(x0, CX - 150 * CS1 + 4, e2), y: mix(y0, ry, e2), s: 1, o: cl(u / .08) * (1 - SE(P(u, .42, .52))), grey: 0, dust: 0, dot: true }; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR;
     // ---- camera: a slow push through the reel (L3c), handed back over the loop; each layer scales by its depth ----
     var z = .03 * E.inOut3(P(t, .1, A.loop)) * (1 - IO(P(t, A.loop, DUR)));
-    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '290px 520px'; el.style.transform = 'scale(' + (1 + z * q[1]).toFixed(5) + ')'; });
+    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 600px'; el.style.transform = 'scale(' + (1 + z * q[1]).toFixed(5) + ')'; });
     var lk = .75 + .25 * Math.sin(TAU * u * 3);
     $('lp').style.opacity = lk.toFixed(3); $('pool').style.opacity = (.55 + .45 * SE(P(t, A.rec, A.rec + .6)) * (1 - SE(P(t, A.loop, A.loop + .6)))).toFixed(3);
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j]; el.style.transform = 'translate(' + (d.x + 10 * Math.sin(TAU * u * d.m + d.ph)).toFixed(2) + 'px,' + (d.y + 14 * Math.sin(TAU * u * (d.m + 1) + d.ph * 1.7)).toFixed(2) + 'px) scale(' + d.s.toFixed(2) + ')'; el.style.opacity = (d.a * (.55 + .45 * Math.sin(TAU * u * 3 + d.ph))).toFixed(3); });
@@ -1315,7 +1311,8 @@ var PK = (function(){
     // ---- the case: it rises out of its own shadow from before frame 0 (60 % there at 0 s, whole by 0.5 s); breathes 1 % while it waits; the loop runs it back ----
     var bt = t < DUR - .5 ? t : mix(.55, 0, P(t, DUR - .5, DUR)), sk = EZ(P(bt, -.55, .55));
     var br = 1 + .008 * Math.sin(TAU * t / 2.6) * SE(P(t, .6, 1.4)) * (1 - SE(P(t, DUR - .9, DUR - .5)));
-    $('cmove').style.transform = 'translateY(' + (26 * (1 - sk)).toFixed(2) + 'px) scale(' + ((.9 + .1 * sk) * br).toFixed(5) + ')'; $('cmove').style.transformOrigin = '150px 200px';
+    var cs = mix(CS0, CS1, EZ(P(t, A.pan - .05, A.pan + .75)) * (1 - EZ(P(t, A.loop, A.loop + .55)))); 
+    $('cmove').style.transform = 'translateY(' + (26 * (1 - sk)).toFixed(2) + 'px) scale(' + ((.9 + .1 * sk) * br * cs / CS0).toFixed(5) + ')'; $('cmove').style.transformOrigin = '150px 200px';
     $('shellbox').style.opacity = cl(.25 + sk).toFixed(3); $('cshd').style.opacity = (.5 + .5 * sk).toFixed(3); $('cshd').style.transform = 'scaleX(' + (.8 + .2 * sk).toFixed(4) + ')';
     // the lid: swings up on its top hinge (0.8 s) and closes again before RECORD
     var lo = EZ(P(t, A.lid, A.lid + .8)) * (1 - EZ(P(t, A.close, A.close + .8))), th = 150 * lo;
@@ -1324,22 +1321,21 @@ var PK = (function(){
     $('tray').style.visibility = lo > .002 ? 'visible' : 'hidden';
     // the record light and the mics' rings while recording
     var on = SE(P(t, A.rec - .1, A.rec + .25)) * (1 - SE(P(t, A.loop, A.loop + .3)));
-    $('ledon').style.opacity = (on * (.85 + .15 * Math.sin(TAU * t * 1.2))).toFixed(3);
+    var rd = $('bRec').firstChild; rd.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.4),0 0 ' + (10 * on).toFixed(1) + 'px ' + (3 * on).toFixed(1) + 'px rgba(255,90,78,' + (.4 * on).toFixed(3) + ')';
     var mk = SE(P(t, A.mics, A.mics + .6)) * (1 - SE(P(t, A.loop, A.loop + .3)));
     [0, 1].forEach(function(j){ $('m' + j).querySelector('u').style.opacity = (mk * (.7 + .3 * Math.sin(TAU * t * .9 + j * 1.3))).toFixed(3); });
-    var bc = on > .5 ? '#ffe0db' : '#efe9e6'; if (LAST.bc !== bc) { $('bRec').style.color = bc; LAST.bc = bc; }
     // ---- the speakers: a ring as each word leaves one ----
-    for (i = 0; i < 3; i++) { var ring = 0; for (var k = Math.ceil(-CPRE / CP) - 3; k * CP <= t + .01; k++) { if (((k % 3) + 3) % 3 !== i || modeOf(k * CP) < 0 || (modeOf(k * CP) === 1 && k % 2)) continue; ring = Math.max(ring, bump(t, k * CP - .15, .7)); }
+    for (i = 0; i < 3; i++) { var ring = 0; for (var k = Math.ceil(-CPRE / CP) - 3; k * CP <= t + .01; k++) { if (((k % 3) + 3) % 3 !== i || modeOf(k * CP) < 0) continue; ring = Math.max(ring, bump(t, k * CP - .15, .7)); }
       var avu = $('av' + i).querySelector('u'); avu.style.opacity = (.85 * ring).toFixed(3); avu.style.transform = 'scale(' + (.92 + .16 * ring).toFixed(4) + ')'; }
     // ---- the words: they leave a speaker every CP s; before RECORD they dissolve (lost), then they fly into the mics, then into the transcript ----
     var used = 0, kids = $('chips').children;
-    for (var kk = Math.ceil((t - CLIFE) / CP); kk * CP <= t && used < NCH; kk++) { var sp = kk * CP, md = modeOf(sp); if (md < 0 || (md === 1 && kk % 2)) continue; var uu = (t - sp) / CLIFE; if (uu < 0 || uu > 1) continue;
-      var pth = chipPath(kk, uu, md), ch = kids[used++]; if (md === 0 && sp > A.quiet) pth.o *= SE(P(t, A.loop, A.loop + .35)); var _u, wd = WORDS[((kk % WORDS.length) + WORDS.length) % WORDS.length];
-      if (md === 2) wd = ''; if (ch.firstChild.textContent !== wd) ch.firstChild.textContent = wd; var dot = md === 2;
-      if (LAST['cd' + used] !== dot) { LAST['cd' + used] = dot; ch.style.padding = dot ? '0' : ''; ch.style.width = dot ? '14px' : ''; ch.style.height = dot ? '14px' : ''; ch.style.borderRadius = dot ? '7px' : ''; ch.style.background = dot ? 'radial-gradient(circle at 40% 35%,#ffd2cc,#ff5a4e 60%)' : ''; ch.style.boxShadow = dot ? '0 0 8px rgba(255,90,78,.7)' : ''; }
+    for (var kk = Math.ceil((t - CLIFE) / CP); kk * CP <= t && used < NCH; kk++) { var sp = kk * CP, md = modeOf(sp); if (md < 0) continue; var uu = (t - sp) / CLIFE; if (uu < 0 || uu > 1) continue;
+      var ch = kids[used++], wd = WORDS[((kk % WORDS.length) + WORDS.length) % WORDS.length], pth = chipPath(kk, uu, md, WW[wd] || 120); if (md === 0 && sp > A.quiet) pth.o *= SE(P(t, A.loop, A.loop + .35));
+      var dot = !!pth.dot; if (dot) wd = ''; if (ch.firstChild.textContent !== wd) ch.firstChild.textContent = wd;
+      if (LAST['cd' + used] !== dot) { LAST['cd' + used] = dot; ch.style.padding = dot ? '0' : ''; ch.style.width = dot ? '14px' : ''; ch.style.height = dot ? '14px' : ''; ch.style.borderRadius = dot ? '7px' : ''; ch.style.background = dot ? '#ff5a4e' : ''; ch.style.boxShadow = dot ? '0 0 8px rgba(255,90,78,.4)' : ''; }
       ch.style.visibility = pth.o > .002 ? 'visible' : 'hidden'; ch.style.opacity = pth.o.toFixed(3);
       ch.style.transform = 'translate(' + (pth.x - (dot ? 7 : 10)).toFixed(2) + 'px,' + (pth.y - (dot ? 7 : 20)).toFixed(2) + 'px) scale(' + pth.s.toFixed(4) + ')'; ch.style.transformOrigin = '0 50%';
-      ch.style.color = KM.mixCol('#f2efed', '#8f8783', pth.grey);
+      ch.style.color = 'rgba(' + KM.mixCol('#f2efed', '#8f8783', pth.grey).slice(4, -1) + ',.8)'; ch.style.boxShadow = dot ? ch.style.boxShadow : 'inset 0 0 0 1px ' + (pth.red ? '#ff5a4e' : 'rgba(242,239,237,.28)');
       [].forEach.call(ch.querySelectorAll('b'), function(b, j){ var dd = pth.dust; b.style.opacity = (dd > 0 ? .8 * Math.sin(Math.PI * dd) : 0).toFixed(3); b.style.left = (ch.offsetWidth * (.3 + .25 * j) + 26 * dd * (j - 1)).toFixed(1) + 'px'; b.style.top = (18 - 30 * dd * (1 + .3 * j)).toFixed(1) + 'px'; }); }
     for (; used < NCH; used++) kids[used].style.visibility = 'hidden';
     // ---- the voice waves to the mics (their dashes flow while they are drawn), the 16 ft line's ends ----
@@ -1347,31 +1343,31 @@ var PK = (function(){
     if (0) $('wv0').setAttribute('d', 'M ' + src[0] + ' ' + src[1] + ' Q ' + (src[0] + 60) + ' ' + (src[1] + 110) + ' ' + (m0[0] - 14) + ' ' + (m0[1] - 6));
     if (0) $('wv1').setAttribute('d', 'M ' + src[0] + ' ' + src[1] + ' C ' + (src[0] + 140) + ' ' + (src[1] - 40) + ' ' + (m1[0] - 40) + ' ' + (m1[1] - 140) + ' ' + (m1[0]) + ' ' + (m1[1] - 16));
     // ---- the transcript: the waveform runs while it records; rows 3 and 4 write themselves as the words land (a soft wipe, then the key word in red) ----
-    [].forEach.call($('wave').children, function(b, j){ var h = .8 * WB[j] * (.55 + .45 * Math.sin(TAU * t * 1.6 + j * .7)) * (j / WB.length < P(t, A.pan + .3, A.txt) * 1.05 ? 1 : .12); b.style.height = (2 * h).toFixed(2) + 'px'; b.style.bottom = (46 - h).toFixed(2) + 'px'; });
+    [].forEach.call($('wave').children, function(b, j){ var h = .8 * WB[j] * (.55 + .45 * Math.sin(TAU * t * 1.6 + j * .7)) * (j / WB.length < P(t, A.pan + .3, A.txt) * 1.05 ? 1 : .12); b.style.height = (2 * h).toFixed(2) + 'px'; b.style.bottom = (52 - h).toFixed(2) + 'px'; });
     [2, 3].forEach(function(j){ var t0 = j === 2 ? A.r2 : A.r3, w = EZ(P(t, t0, t0 + .8)), sp2 = $('r' + j).querySelector('span');
       sp2.style.clipPath = t < A.txt ? '' : 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)'; $('r' + j).querySelector('b').style.opacity = (t < A.txt ? 1 : cl(w * 4)).toFixed(3); });
-    var em = SE(P(t, A.every, A.every + .6)); [].forEach.call($('rows').querySelectorAll('em'), function(e){ e.style.color = KM.mixCol('#ffb8b0', '#ff7a6e', em); });
+    
     // ---- the title slot: "Notes?" -> "Ear (note)" -> "16 ft." -> "Text." -> "Written." -> "Notes?", each a 0.42 s roll in place ----
-    var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, A.loop][ns === 0 && t >= A.loop ? 5 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .42), prev = ns === 0 ? 4 : ns - 1;
+    var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, A.loop][ns === 0 && t >= A.loop ? 5 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .3), prev = ns === 0 ? 4 : ns - 1;
     (function(){ var a = NAMES[ns], b = NAMES[prev], k = rk2, A1 = $('hA'), B1 = $('hB'), hb = k < 1 ? b : '';
       if (LAST.hA !== a) { A1.innerHTML = a; LAST.hA = a; } if (LAST.hB !== hb) { B1.innerHTML = hb; LAST.hB = hb; }
-      var ko = IO(cl(k / .5)), ki = IO(cl((k - .3) / .7));
-      A1.style.transform = 'translateY(' + (16 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = ki.toFixed(3); A1.style.visibility = ki > 0 ? 'visible' : 'hidden';
-      B1.style.transform = 'translateY(' + (-16 * ko).toFixed(2) + 'px)'; B1.style.opacity = (1 - ko).toFixed(3); B1.style.visibility = k < 1 && ko < 1 ? 'visible' : 'hidden'; })();
+      var kq = IO(cl(k));   // a swap at full strength: the new word slides up into the slot as the old one leaves it (no grey in-between state)
+      A1.style.transform = 'translateY(' + (104 * (1 - kq)).toFixed(2) + 'px)'; A1.style.opacity = 1; A1.style.visibility = 'visible';
+      B1.style.transform = 'translateY(' + (-104 * kq).toFixed(2) + 'px)'; B1.style.opacity = 1; B1.style.visibility = k < 1 ? 'visible' : 'hidden'; })();
     // ---- the phrase caption (under the title): spoken words white, the current word lifted in the accent ----
     var Wd = V.words, Lw = -.04, ph = null, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - Lw - .04 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - Lw - .04)) ph = PH[i];
     if (ph && t < Math.min(A.loop, V.end + 1.0)) { var cur = -1; ph.forEach(function(j){ if (t >= Wd[j].s - Lw) cur = j; }); if (cur < 0) cur = ph[0];
       ph.forEach(function(j){ var w = Wd[j], onw = j === ph[0] || t >= w.s - Lw, isc = j === cur, kk2 = E.out3(P(t, w.s - Lw, w.s - Lw + .16));
-        html += '<span style="opacity:' + (onw ? 1 : .34) + ';transform:translateY(' + (isc ? -4 * (j === ph[0] ? 1 : kk2) : 0).toFixed(2) + 'px);color:' + (isc ? ACC : '#f2efed') + '">' + w.d.replace(/</g, '') + '</span>'; }); }
-    $('cap').innerHTML = html; $('cap').style.opacity = html ? 1 : 0;
+        html += '<span class="pk-w' + (isc ? ' on' : onw ? '' : ' off') + '">' + w.d.replace(/</g, '') + '</span>'; }); }
+    if (LAST.cap !== html) { $('cap').innerHTML = html; LAST.cap = html; if (html) $('cap').style.left = (270 - $('cap').offsetWidth / 2).toFixed(1) + 'px'; } $('cap').style.opacity = html ? 1 : 0;
     var bk2 = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bk2.toFixed(3);
     PK.apply(t);
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = seek; window.DURATION = DUR;
   document.fonts.load("800 50px 'Sora'").then(function(){ return document.fonts.load("700 32px 'Sora'"); }).then(function(){ return document.fonts.load("500 17px 'DM Mono'"); }).then(function(){ return document.fonts.load("500 20px 'Open Sans'"); }).then(function(){ return document.fonts.ready; })
-    .then(function(){ $('dlab').style.left = (332 - $('dlab').offsetWidth / 2).toFixed(1) + 'px'; $('dlab').style.top = '296px'; $('wv0').setAttribute('d', 'M 82 412 Q 96 520 126 588'); $('wv1').setAttribute('d', 'M 82 402 C 200 300 440 330 432 588'); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+    .then(function(){ $('nm2').style.left = (150 - $('nm2').offsetWidth / 2).toFixed(1) + 'px'; $('wv0').setAttribute('d', 'M 64 352 Q 84 450 108 510'); $('wv1').setAttribute('d', 'M 64 342 C 180 262 430 270 428 506'); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 </script>
 </body>
