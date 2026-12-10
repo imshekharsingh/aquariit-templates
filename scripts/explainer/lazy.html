@@ -30,7 +30,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #heat{left:-30px;top:-20px;width:346px;height:556px;border-radius:60px;background:radial-gradient(closest-side,rgba(192,49,58,.3),rgba(192,49,58,.1) 60%,rgba(192,49,58,0));pointer-events:none}
 #phone{left:0;top:0;width:286px;height:516px;z-index:2}
 #scr{position:absolute;left:9px;top:9px;width:268px;height:498px;overflow:hidden;z-index:1}
-#phone,#pnl{z-index:2}
+#phone{z-index:3}#pnl{z-index:2}
 #sb{position:absolute;left:0;top:0;width:268px;height:30px}
 #sbt{position:absolute;left:26px;top:6px;font:600 18px/22px var(--t);color:#17181c}
 #bat{position:absolute;right:16px;top:10px;width:28px;height:13px;border-radius:4px;box-shadow:inset 0 0 0 2px #2a2c31}
@@ -52,7 +52,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #ftr{position:absolute;left:0;top:456px;width:268px;height:42px;border-top:2px solid #ece9e3;background:#fbfaf8}
 #ftr i{position:absolute;top:13px;width:16px;height:16px;border-radius:5px;background:#cfcbc3}
 #sbar{position:absolute;right:3px;top:80px;width:4px;height:54px;border-radius:2px;background:rgba(23,24,28,.32);z-index:3}
-#pnl{left:300px;top:0;width:148px;height:516px;z-index:2}
+#pnl{left:300px;top:0;width:148px;height:516px}
 #hero .glint{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:36px;pointer-events:none;background:radial-gradient(48px 48px at 22px 22px,rgba(255,255,255,.75),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 100%),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 9px,rgba(255,255,255,0) calc(100% - 9px),rgba(255,255,255,.12))}
 #hero .glass{position:absolute;z-index:6;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.06) 34.4%,rgba(255,255,255,.06) 52%,rgba(255,255,255,0) 52.4%)}
 .flr{top:518px;height:30px;pointer-events:none;border-radius:30px 30px 0 0;background:linear-gradient(180deg,rgba(42,44,49,.10),rgba(42,44,49,.04) 20px,rgba(42,44,49,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
@@ -1181,7 +1181,7 @@ var PK = (function(){
     $('mm').innerHTML = m; for (i = 0; i < 40; i++) MT.push({ el: $('mt' + i), row: Math.floor(i / 2) }); })();
   // materials (premium-kit.md 1): the phone in dark metal, its screen, the panel on paper, the code card on a dark screen surface, the chip and pills
   // composition (review 9 Dec night + client 10 Dec): the web light preset: grid, palette, one light, Sora + DM Mono, the light caption pill
-  PK.preset('web', 'light', { accent: ACC, alert: RED, allow: ['#b7a6ff'], ground: false });   // #b7a6ff: the code card's syntax violet on its dark screen (direction card j)
+  PK.preset('web', 'light', { accent: ACC, alert: RED, allow: ['#b7a6ff', '#f2dfca', '#e3c6aa', '#fbf1e4', '#fde6df', '#f4ecf6'], ground: false });   // #b7a6ff: the code card's syntax violet on its dark screen (direction card j)
   PK.place($('hl'), 'headline'); $('hl').style.top = '126px';   // the headline band, kept 1 px under the 13 % safe line of the layout gate
   PK.paint($('phone'), 'metal', { r: 'xl', tone: 'dark', lift: .9 });
   PK.paint($('scr'), 'screen', { r: 28, flat: true, color: '#fbfaf8' });
@@ -1209,6 +1209,10 @@ var PK = (function(){
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = []; V.phrases(5).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 26) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });
     KM.reset(DUR); PK.reset(DUR);
+    // ---- OPENING BUILD (client, 10 Dec: every object builds itself from the first frame): the panel slides out from behind the phone (already 45 % out at frame 0,
+    //      settled by 0.45 s); the loop slides it back to the same frame-0 state ----
+    var slideK = function(t){ var k0 = EASE(P(0, -.35, .45)), k = EASE(P(t, -.35, .45)); return t < DUR - .6 ? k : mix(1, k0, IO(P(t, DUR - .6, DUR))); };
+    [$('pnl'), $('csn'), $('fln')].forEach(function(e){ PK.fx(e, function(t){ var k = slideK(t); return k >= 1 ? null : { tx: -232 * (1 - k), o: .35 + .65 * k }; }); });
     var S = V.starts();
     // beat 1 (0-3.6 s): broken in frame 0; bug 1 at 0.55 s (the first photos below the screen fill: the unseen part of the map flashes red); bug 2 at 1.9 s (40 of 40, 12 MB, the phone at its hottest)
     A.bug1 = .55; A.bug2 = 1.9;
@@ -1291,9 +1295,11 @@ var PK = (function(){
     var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = Math.max(IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4))), IO(P(t, A.unseen, A.unseen + .75)) * (1 - IO(P(t, A.fix - .75, A.fix - .25))));   // both cards share one docked slot
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
       var M = MT[j], col = (t < A.fix || t >= A.loop + .3) ? 'rgba(192,49,58,.5)' : M.row < 3 ? 'rgba(42,44,49,.7)' : 'rgba(91,62,240,.6)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
-      M.el.style.opacity = M.row >= 15 ? (1 - pwVis).toFixed(3) : 1;   // the -75 % card docks on the panel's inner bottom: the rows under it step away
+      var ap = function(tt){ return EASE(P(tt, LB(j) - .12, LB(j) + .18)); }, apK = t < A.loop ? ap(t) : mix(1, ap(0), IO(P(t, A.loop, DUR)));   // each map tile drops in as its photo starts (opening build)
+      M.el.style.transform = apK >= 1 ? '' : 'scale(' + (.4 + .6 * apK).toFixed(3) + ')';
+      M.el.style.opacity = ((M.row >= 15 ? 1 - pwVis : 1) * apK).toFixed(3);   // the -75 % card docks on the panel's inner bottom: the rows under it step away
       M.el.style.background = k <= .001 ? '#e3dfd7' : k >= .999 ? col : 'linear-gradient(90deg,' + col + ' ' + (k * 100).toFixed(1) + '%,#e3dfd7 ' + (k * 100).toFixed(1) + '%)';
-      if (j < 14) { var im = TL[j]; im.style.clipPath = 'inset(0 0 ' + ((1 - k) * 100).toFixed(2) + '% 0)'; im.style.visibility = k <= .001 ? 'hidden' : 'visible'; } }
+      if (j < 14) { var im = TL[j]; im.style.clipPath = 'inset(0 0 ' + ((1 - k) * 100).toFixed(2) + '% 0)'; im.style.visibility = k <= .001 ? 'hidden' : 'visible'; var sv = im.lastChild; if (sv) sv.style.transform = k >= .999 ? '' : 'translateY(' + ((1 - k) * 7).toFixed(2) + 'px) scale(' + (.93 + .07 * k).toFixed(4) + ')'; } }   // each product rises onto its tile as its photo arrives
     var fixedK = t < A.fix ? 0 : t < A.loop ? IO(P(t, A.fix, A.fix + .75)) : 1 - IO(P(t, A.loop, DUR));
     var nv = mb.toFixed(1); if (nv !== nKey) { $('nv').textContent = nv; nKey = nv; } if (String(n) !== cKey) { $('cv').textContent = n; cKey = String(n); }
     var numCol = fixedK > .5 ? '#17181c' : H > .25 ? RED : '#17181c';   // palette steps only: ink, then red while hot, violet after the reload
@@ -1310,13 +1316,13 @@ var PK = (function(){
     var bat = .86 - .3 * cl(mb / 12) * (t < A.fix ? 1 : 0) - .3 * (t >= A.fix && t < A.loop ? 1 - fixedK : 0);
     $('batf').style.width = (20 * bat).toFixed(2) + 'px'; $('batf').style.background = H > .25 ? RED : '#2a2c31';
     // ---- the light (W1 colour per beat, light day): a warm pool behind the hero, a red tint while hot, a violet tint after the fix; a soft vignette ----
-    var lift = .5 + .5 * cyc(t, 3, -1.2), gx = 50 + 8 * cyc(t, 2), gy = 46 + 4 * cyc(t, 3, 1), pc = mixC(mixC('#fbfaf7', '#fff1ef', H * .8), '#f6f3ff', fixedK * .9);
+    var lift = .5 + .5 * cyc(t, 3, -1.2), gx = 50 + 8 * cyc(t, 2), gy = 46 + 4 * cyc(t, 3, 1), pc = mixC(mixC('#fbf1e4', '#fde6df', H * .8), '#f4ecf6', fixedK * .9);
     var kF = IO(P(t, A.fix, A.fix + .75)), kL = IO(P(t, A.loop, DUR)), mR0 = t < 1.9 ? .06 + .08 * IO(P(t, 0, 1.9)) : .14 - .06 * P(t, 1.9, 6.2), mR = t < A.loop ? mR0 * (1 - kF) : mix(0, .06, kL), mV = t < A.loop ? .08 * kF : .08 * (1 - kL);   // reviewer fix 1: the mood
     $('vp').style.background = 'radial-gradient(40% 30% at 50% 47%,rgba(192,49,58,' + mR.toFixed(3) + ') 0%,rgba(192,49,58,0) 100%),radial-gradient(40% 30% at 50% 47%,rgba(91,62,240,' + mV.toFixed(3) + ') 0%,rgba(91,62,240,0) 100%),' +
       'radial-gradient(48% 34% at 50% 47%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.3) 55%,rgba(255,255,255,0) 100%),' +   // finish pass 2: a studio light behind the device pair
       'linear-gradient(148deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 42%,rgba(23,24,28,0) 62%,rgba(23,24,28,.06) 100%),' +   // finish pass: one soft light from the top left
       'radial-gradient(72% 58% at 50% 48%,rgba(23,24,28,0) 45%,rgba(23,24,28,.12) 100%),' +   // reviewer fix 3: the vignette reaches 12 % at the edges
-      'radial-gradient(' + (70 + 4 * lift).toFixed(1) + '% ' + (48 + 3 * lift).toFixed(1) + '% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,' + pc + ' 0%,#efece6 62%,#e6e2da 100%)';
+      'radial-gradient(' + (70 + 4 * lift).toFixed(1) + '% ' + (48 + 3 * lift).toFixed(1) + '% at ' + gx.toFixed(2) + '% ' + gy.toFixed(2) + '%,' + pc + ' 0%,#f2dfca 58%,#e3c6aa 100%)';   // warm palette (client 10 Dec: colour, not flat grey): apricot sand, the complement of the violet
     $('world').style.transform = 'scale(' + (1.01 - .01 * Math.cos(TAU * 3 * t / DUR)).toFixed(5) + ')';   // finish pass: camera life, a slow 0-2 % drift on a soft curve (3 cycles a reel, frame 0 = last frame), the group on its axis
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
