@@ -73,3 +73,9 @@ Composition (phone + rail, world 34-362) is centred; gutters measured on every f
 chips, dev and "sent" (the finger enters from the edge for 0.1 s). Headline shelf 0-198 px and caption band 720-786 px are structure (the world
 passes behind both); under the band the page sinks into the ground (A8). Light: key top left (phone and dial cast shadows down right), a sand
 pool behind the phone, a cool rim on the right.
+
+## Fix pass (step 4, 11 Dec): measured targets after the critic's list
+Stations now: T [198, 386, 1.5]; D [321, 431, 1.7] (right column + ground, dial 560 px beside it, 6 px+ clear of every label); P [430, 470, 1.8]
+(payoff: card 660 px with 2x2 chips 292 px, checks 64 px every 0.25 s, "Source: MDN" 40 px; big dial 600 px, "3.0" 196 px beside the brick
+"12 MB" 128 px; dev 200 px; plane 95-148 px on a 0.5 s curve; "sent" 48 px). Headline 164 px (two lines on a 296 shelf for "Every / browser."),
+roll swaps with 0.2 s overlap, zero blank shelf frames. Packets 70 px+, token 78 px+, trails 9.6 px+. L1 dial counts N / 40 (74 px); L2 "+N below" 72 px.
