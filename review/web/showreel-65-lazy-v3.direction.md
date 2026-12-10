@@ -79,3 +79,15 @@ Stations now: T [198, 386, 1.5]; D [321, 431, 1.7] (right column + ground, dial 
 (payoff: card 660 px with 2x2 chips 292 px, checks 64 px every 0.25 s, "Source: MDN" 40 px; big dial 600 px, "3.0" 196 px beside the brick
 "12 MB" 128 px; dev 200 px; plane 95-148 px on a 0.5 s curve; "sent" 48 px). Headline 164 px (two lines on a 296 shelf for "Every / browser."),
 roll swaps with 0.2 s overlap, zero blank shelf frames. Packets 70 px+, token 78 px+, trails 9.6 px+. L1 dial counts N / 40 (74 px); L2 "+N below" 72 px.
+
+## Improvement pass 2 (critic round 2, 11 Dec): measured targets
+Headline swaps: the old line leaves through the shelf's top edge, the new one enters through its bottom edge, one cut frame on a half frame
+(0.30 s in all; one line per frame, never blank). Pan to P 0.4 s with "Every / browser." from its first frame; the plate grows out of the dial
+as the pan lands with four invented browser windows on it (each its own silhouette, tab strip, address bar, emblem 116-147 px: compass, globe,
+orbit ring, shield); on "so" it rounds and shrinks into the dial's exact circle in 0.35 s (6 % overshoot), the windows fold into the dial's face
+(0.14 s); zero crossfade frames. Payoff P: dial 580 px at (178, 440) css; "was 12 MB" struck tag 96 px type, 24 px under the dial; dev a person
+(head, shoulders, laptop, </> badge) 260 px, "your dev" 40 px under it, "sent" pill 66 px above it; plane 165 px+ for the whole 0.6 s flight,
+caught behind the dev's disc (squash 1.1 -> 1.0), trail gone 0.3 s after the catch. Labels fade over the last 12 px before a frame edge (no glyph
+cut in a pan); the code card and the round card/dial stay inside 16-524 css while the camera pans. Loop: camera back to T in 0.3 s, frame 0
+matched by 19.3 s (0.6 % of pixels differ, captions and light). "never seen" 78 px type on the outline's left foot; "+N below" pill from the
+first volley packet; frame-0 packets 94 px apart.
