@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/map-heads-up.html",
  "engine": "design",
  "dt": 2,
- "dur": 18.9,
+ "dur": 19.4,
  "fps": 30,
  "blur": 3,
  "shutter": 0.1,
@@ -11,23 +11,23 @@
  "vignette": false,
  "cover": 1.25,
  "voice": {
-  "text": "Ever followed a park map the wrong way? The map is printed with north up. But you are standing there facing south. Rotate the map until its top points your way. Now its left and right match yours. You walk straight through to the gate.",
+  "text": "Ever followed a park map the wrong way? The map is printed with north up. But you are standing there facing south. Rotate the map until its top points your way. Now its left and right match yours. So you walk calmly, straight through the open gateway.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
    0.75,
-   0.75,
-   0.75,
+   0.8,
+   0.62,
    0.9,
-   0.75
+   0.6
   ],
   "at": [
    0.05,
    3.18,
-   5.99,
-   8.88,
-   12.7,
-   15.65
+   6.04,
+   8.8,
+   12.62,
+   15.42
   ]
  },
  "experiment": {
@@ -74,7 +74,7 @@
   "textclear_ok": [
    [
     0,
-    18.9,
+    19.4,
     "the hook and the end line ride with the paper (they move with the camera); map labels sit on the print; the chip grows out of the puck; captions on their own pill"
    ]
   ]
