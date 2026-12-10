@@ -34,7 +34,14 @@ def main(args):
             print(f'\n===== {u}\n(cited for: {s.get("note", "")})')
             try:
                 req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) sources-check', 'Accept-Language': 'en-US,en'})
-                raw = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+                data = urllib.request.urlopen(req, timeout=60).read()
+                if data[:4] == b'%PDF':
+                    import subprocess; open('/tmp/s.pdf', 'wb').write(data)
+                    t = subprocess.run(['pdftotext', '-layout', '/tmp/s.pdf', '-'], capture_output=True, text=True).stdout.split('\n')
+                    for i, l in enumerate(t):
+                        if re.search(r'nosing|contrast', l, re.I): print(f'[p-line {i}]', ' | '.join(x.strip() for x in t[max(0, i - 1):i + 2]))
+                    continue
+                raw = data.decode('utf-8', 'replace')
             except Exception as e:
                 print(f'FETCH FAILED: {e}'); continue
             p = Text(); p.feed(raw)
