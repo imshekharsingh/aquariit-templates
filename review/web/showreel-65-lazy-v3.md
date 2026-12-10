@@ -172,4 +172,9 @@ CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on
 - Try 2 (11 Dec, owner chat's go): each seek flipped #vp's clip-path between inset(-1px) and inset(-2px) to force a full repaint (locally pixel-identical).
   Draft run 48650625237: DRAFT: PASS 710d25b2, but the ghost plates at 16.0-17.6 s are still there; the CI frames match draft 48633090963 (per-frame
   mean diff median 0.09, max 0.31 of 255 over 15.5-19.4 s). No fix, no downgrade. Reverted (lazy3.html back to 7394167); its draft.md not committed.
+- Try 3 (11 Dec, owner chat's go, capture path, opt-in): seek.mjs capture.forceRaster (viewport +1 px and back, two rAF, before each shot), on for this
+  reel only. Draft run 48652593401: DRAFT: PASS c7cbf608, the ghost plates are still there (frames match draft 48633090963: median diff 0.29 of 255).
+  Reverted (seek.mjs and lazy3.json back to 7394167); its draft.md not committed. A full re-raster keeps them, so they are not stale tiles: CI's Chromium
+  (1.56.1 / 141) DRAWS them. Local Chromium 1.63 with word times rebuilt from the draft's sentence timings is clean, so this is a browser-version
+  rendering difference, not the scene's timing.
 
