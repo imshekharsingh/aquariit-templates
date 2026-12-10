@@ -1323,8 +1323,8 @@ var PK = (function(){
     var rd = $('bRec').firstChild; rd.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.4),0 0 ' + (10 * on).toFixed(1) + 'px ' + (3 * on).toFixed(1) + 'px rgba(255,90,78,' + (.4 * on).toFixed(3) + ')';
     var mk = SE(P(t, A.mics, A.mics + .6)) * (1 - SE(P(t, A.txt + .2, A.txt + .8)));   // red only while recording: off once the text is written
     [0, 1].forEach(function(j){ $('m' + j).querySelector('u').style.opacity = (mk * (.7 + .3 * Math.sin(TAU * t * .9 + j * 1.3))).toFixed(3); });
-    // ---- the speakers: a ring as each word leaves one; the column slides out left in the payoff beat (the card's badges carry the speakers) and back for the loop ----
-    var ag = IO(P(t, A.ch4 - .2, A.ch4 + .5)) * (1 - IO(P(t, A.loop, A.loop + .5))); [0, 1, 2].forEach(function(j){ var av = $('av' + j); av.style.opacity = (.55 * (1 - ag)).toFixed(3); av.style.transform = 'translateX(' + (-24 * ag).toFixed(2) + 'px)'; av.style.visibility = ag > .995 ? 'hidden' : 'visible'; });
+    // ---- the speakers: a ring as each word leaves one; the column shrinks away in place in the payoff beat (the card's badges carry the speakers) and back for the loop ----
+    var ag = IO(P(t, A.ch4 - .2, A.ch4 + .5)) * (1 - IO(P(t, A.loop, A.loop + .5))); [0, 1, 2].forEach(function(j){ var av = $('av' + j); av.style.opacity = (.55 * (1 - ag)).toFixed(3); av.style.transform = 'scale(' + (1 - .4 * ag).toFixed(4) + ')'; av.style.visibility = ag > .995 ? 'hidden' : 'visible'; });
     for (i = 0; i < 3; i++) { var ring = 0; for (var k = Math.ceil(-CPRE / CP) - 3; k * CP <= t + .01; k++) { if (((k % 3) + 3) % 3 !== i || modeOf(k * CP) < 0) continue; ring = Math.max(ring, bump(t, k * CP - .15, .7)); }
       var avu = $('av' + i).querySelector('u'); avu.style.opacity = (.85 * ring).toFixed(3); avu.style.transform = 'scale(' + (.92 + .16 * ring).toFixed(4) + ')'; }
     // ---- the words: they leave a speaker every CP s; before RECORD they dissolve (lost), then they fly into the mics, then into the transcript ----
