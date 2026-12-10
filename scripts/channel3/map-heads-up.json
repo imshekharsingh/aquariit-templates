@@ -50,11 +50,13 @@
  "sources": [
   {
    "title": "Marvin Levine, You-Are-Here Maps: Psychological Considerations, Environment and Behavior 14(2), 221-237 (1982)",
-   "url": "https://doi.org/10.1177/0013916584142006"
+   "url": "https://doi.org/10.1177/0013916584142006",
+   "note": "abstract (Crossref record of the publisher, SAGE): neglect of orientation can make the map misleading; recommendation (4) align the map with the terrain"
   },
   {
    "title": "Levine, Marchon and Hanley, The Placement and Misplacement of You-Are-Here Maps, Environment and Behavior 16(2), 139-157 (1984)",
-   "url": "https://doi.org/10.1177/0013916584162001"
+   "url": "https://doi.org/10.1177/0013916584162001",
+   "note": "abstract: ease of use depends on where the map is placed in relation to the terrain; lab and field experiments confirmed it"
   }
  ],
  "qa": {
@@ -75,6 +77,6 @@
  },
  "before": {
   "mistake": "a you-are-here map mounted north up where the reader faces south, so the map's left is the reader's right (contra-aligned)",
-  "source": "https://doi.org/10.1177/0013916584162001"
+  "source": "https://doi.org/10.1177/0013916584142006"
  }
 }
