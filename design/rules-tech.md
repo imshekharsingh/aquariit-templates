@@ -182,6 +182,12 @@ ZONE, OVERLAP, SUBTITLES, CAPTIONS, FLOW (techkit/preflight.mjs), PREFLIGHT voic
   premium) and found the rest not premium. Every shot needs that level of motion and expression; the critic marks any shot flatter than those as a fix.
 **25 Nov audit:** tech OK (median reach 1,199 over the last 7). PROMOTE: tech-kit-engine (4 WINs, 0 LOSEs, +312% to +1,104%) and tech-myth-verdict (3 WINs, 0 LOSEs) stay as the way tech reels are built. ai-memory (the gold) reached 1,199 at 24 h, level with the median (-1%): the look is not the lever, the topic and the first second are. Today: a new device type (battery cycles), the 500 to 1000 number changing on the spoken word.
 
+## Floor (lazy-v3, 10 Dec)
+- **T-F. Every tech reel meets premium-standard.md "Floor" F1-F11 inside the approved ref 29 look (L2), which stays as it is:** one lit real product on
+  graphite is the one focus; real product media (photo, render, PD / CC0 / CC BY, licence per file) is the real material; the fault and the fix take the
+  channel palette's alert and lead (design/colour-system.md section 4); the light is the product's own top key. The finish layer on tech is the GRADE
+  only (tech grade; the scene draws on a canvas): no dissolves, because T3b (moves, never fades) stays.
+
 ## L2. Tech look v2 (owner, 5 Dec 2026, on app reference 29: "This is exactly how I expect our Tech channel to look like, our audio kit is good we don't need that"; study: design/references.md "R-ref 5 Dec 2026", targets: design/refs-report-2026-12-05.md "Ref 29")
 Where this contradicts L (colour world), L0's look or the per-reel ground hue change, THIS wins for the look; A1-A8 (length 17-19 s, real product, one fix, first second) stay. Sound: our audio kit stays as it is.
 - **T1. Graphite set, one lit product.** Ground #131414 to #252727 with a soft lighter area behind the product (saturation 15 % or less over the frame); ONE product, matte, lit from above, 55-60 % of the frame width, its centre at y 52-55 %. Colour comes from light and from at most two small accents (a link green, an amber caveat), not from coloured tiles. Sameness against the last tech reel is read on the accent and the product, not the ground.

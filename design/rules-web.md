@@ -14,6 +14,11 @@ reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's fi
 - **A7. First-second checklist** (1 Dec study, design/references.md "First second (1 Dec 2026)"; the reviewer scores every reel on it, design/critic.md "First-second checklist"): the problem is already happening on screen by 1 s (a number counting, something moving), a stranger can see what is wrong with the sound off, one object and 12 words or fewer at 1 s, one giant number or word (130 px or more at 1080 wide), the first spoken line names what is already visible, and the proof of the point shows by 3 s. At least 5 of 7 yes, and items 1-3 must be yes.
 
 
+## Floor (lazy-v3, 10 Dec)
+- **W-F. Every web reel meets premium-standard.md "Floor" F1-F11 line by line; lazy-v3 IS the floor, so web takes it as is:** terracotta #b35f48 only on the
+  problem, focus blue #5d98f0 only on the fix, sand material (#e0c6a3 family) carries the light, one lit subject on the slate ground, the finish layer ON
+  (web grade). The grade lifts grey material, never colour: a tinted card (an accent at low opacity) gets lifted too, so check every number on one at 360 px.
+
 ## Start from gold (design/gold.md)
 Every web reel starts as a copy of the gold reel: `node scripts/starter.mjs web <slug>` marks the only places to change with "CHANGE:" (broken and fixed content,
 hook words, measurement, code, reaction words, voice text). Keep the rest as gold unless the review says why. `npm run check` fails while "_starter" or "CHANGE: "
