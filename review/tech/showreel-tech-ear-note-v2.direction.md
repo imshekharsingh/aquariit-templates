@@ -153,3 +153,5 @@ The client, 10 Dec: "Coming alive also applies to transcript as it goes", and th
 C. Captions rise in WORD BY WORD, each word at its own spoken onset (from voice.at word timings, within 1 frame), 0.25-0.3 s rise of 8-12 px with opacity 0 -> 1; the key word lands red with its 3 px rise; a word never shows before it is spoken. Not line by line.
 D. Cause and reaction in sequence: when an action travels (a word-dot along an arc, a press), each object it reaches reacts in turn, on arrival (within 2 frames), never all at once.
 Checked by the critic at OPENING and DRAFT.
+
+STILLS CHECK: APPROVED (critic, 10 Dec): LOOK OK TO BUILD (look re-check, commit 9dfe70d) and OPENING APPROVED (opening confirm, commit 9327c8e); re-grade per design/colour-system.md section 5, HARMONY PASS
