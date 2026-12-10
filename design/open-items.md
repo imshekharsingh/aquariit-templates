@@ -11,8 +11,9 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 - **Web showreel-65-lazy-v3 (THE FLOOR):** render v1 (run 48634703728) has a faint CI-browser ghost (a dot-grid panel blinks behind the dial at
   18.27-18.35 s; ghost chip-panel copies at 16.2-16.5 s; critic NOT READY v1). Cause found 11 Dec night: uncleared GPU memory in CI's Chromium 141 on
   SwiftShader. Fix on main: capture without the GPU (#2963, `"capture": {"noGpu": true}`); PREFLIGHT-ALL PASS 91f1a18c and the gate passes for render v2
-  (#2964). **Decision by 08:00 IST:** render v2 and the critic confirms it (2nd render, inside the money rule), else post v1 as it is, or hold.
-  Post slot 14:00 IST. Nobody else touches scripts/explainer/lazy3.* or seek.mjs.
+  (#2964). Render v2 is done and the critic wrote READY (v2) (#2969). **By 08:00 IST** the owner chat checks the v2 frames itself and confirms the
+  14:00 IST post (else hold and tell the client).
+  Nobody else touches scripts/explainer/lazy3.* or seek.mjs.
 - **Baseline merged tonight (design/premium-standard.md "Floor (lazy-v3, 10 Dec)", F1-F11):** every reel on every channel is scored against it
   ("FLOOR: n of 11" in the review file). One line per channel in rules-web (W-F), rules-tech (T-F), rules-c3 (C-F).
 - **Template upgrade:** new reels from `node scripts/starter.mjs` carry the finish layer (scripts/kit/finish.js: grade, rim, dissolves) ON; reels
