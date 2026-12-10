@@ -113,3 +113,16 @@ PREMIUM: animation 7/10 (t 0-3 s), cleanliness 7/10 (t 9.18 s), premium 7/10 (t 
 PREFLIGHT-ALL: PASS 4c6bbc6c (showreel-c3-map-heads-up-v2, 27 s)
 
 GATE: READY TO RENDER 4c6bbc6c (draft 48522774523 PASS, PREFLIGHT-ALL PASS, review-gate passes locally, PACE waived by the owner chat; render not dispatched)
+
+## DRAFT REVIEW (critic, 10 Dec 2026, run 48522774523, commit 4c48fa4)
+(relayed by the owner chat from critic session session_01AYvWRimKK1pqXMM2rvgNMx, 10 Dec 10:30 UTC)
+Evidence: the draft MP4 (silent; the sound is checked on the final). The whole reel at 2 fps; the turn at 6 fps (7.9-9.5 s); 10.5-18.9 s at 1.25 fps; full frames at 13 and 18 s with crops of the path and the gate; scripts/qa/action-count.py on the whole reel and on 0-3 s; HARMONY on 13 and 18 s.
+DRAFT REVIEW (critic, 10 Dec): PREMIUM 7/8/7 /10 (t 0-3, 8.6, 13, 18 s), COMPOSITION 8/10; LOCKED: 16 of 16 hold
+(1) Print turn: ACCEPT. Detail 75 % (std 38 of 50.7, above the 35 floor) and +8 % brightness: the trees, pond and paths stay legible through the turn (6 fps strip). The 80 % / ±5 % I asked for are a polish target, not a blocker. The flagged cut is the declared loop whip only (3.1 a minute = 1 cut, at 19.0 s); locked 15 holds.
+(2) Saffron: ACCEPT. 46 / 51 at 9.6 s and 61 / 39 at 15.9 s against sage; saffron leads from the turn on, as you ruled.
+(3) The two new light pools:
+- Lamplight under the lit path (10.8-15.6 s): PREMIUM. It is soft, reads as light from the lamps, and is the saffron meaning ("right") made into light.
+- Gate light (15.7-18.8 s): at the edge of overdone. The pool spreads over about a third of the park's width and washes the lawn behind the gate to a pale cream (the lawn loses its texture; the gate bars stay readable). Not a blocker: it lands on "gate", HARMONY passes (H2 p99 0.12, 0.0 % over 0.15), and it sells the payoff. Learning for the next Turns Out reel: a light pool keeps the surface under it legible (radius about 1.5x the object, lawn value up 15 % at most).
+(4) Motion: MET, with no waiver needed. First 3 s 1.73 at once (target 1.2), whole reel 1.53 in the picture (target 1.15), still share 0.29 (target 0.30 or less, just), no gap over 1.0 s (longest 1.0), onsets every second except the loop's last.
+HARMONY: PASS at 13 s and 18 s (H1 100 %, H2 p99 0.11-0.12, H3 6-9 %, H4 0.74-0.76); H7 warns (107-113 deg vs 208 deg).
+DRAFT REVIEW: PASS. READY FOR THE ONE RENDER. On the FINAL I confirm the sound by ear (every key word, the last word, the gate cue clear of the last line), HARMONY on the final, and the whole locked list.
