@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/map-heads-up.html",
  "engine": "design",
  "dt": 2,
- "dur": 17.4,
+ "dur": 17.0,
  "fps": 30,
  "blur": 3,
  "shutter": 0.1,
@@ -11,19 +11,19 @@
  "vignette": false,
  "cover": 1.25,
  "voice": {
-  "text": "Why does this map send you the wrong way? The map puts north at the top, but you face south. Turn the map so its top points the way you face. Now its left and right match yours, and you reach the gate.",
+  "text": "Ever followed a park map the wrong way? This map is printed north up, but you are facing south. Rotate the map until its top points the way you face. Now left and right match yours, and you reach the gate.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   1.05,
-   1.05,
-   1.1
+   1.0,
+   1.0,
+   1.45
   ],
   "at": [
    0.05,
-   3.8,
-   8.1,
-   12.4
+   3.43,
+   7.75,
+   12.47
   ]
  },
  "experiment": {
@@ -31,7 +31,7 @@
   "change": "first Turns Out reel on the premium kit (scripts/kit/premium.js) with a location puck instead of a hand; one fault at frame 0 (the puck turns the map's way and walks into a hedge); one map board, 0 cuts, look v2 palette",
   "vs": "median"
  },
- "caption": "Why does this map send you the wrong way? 🗺️\n\nTurns out, it's the map, not you. A map on a post is often printed north up, but if you stand facing south, its left is your right. Wayfinding research says to align the map instead: turn it so its top points the way you face, and left and right match again. Your phone can do this too: tap the compass button until the map turns with you.\n\nSend this to the friend who always turns the wrong way at the park map. Which way does your local map face?",
+ "caption": "Ever followed a park map the wrong way? 🗺️\n\nTurns out, it's the map, not you. A map on a post is often printed north up, but if you stand facing south, its left is your right. Wayfinding research says to align the map instead: turn it so its top points the way you face, and left and right match again. Your phone can do this too: tap the compass button until the map turns with you.\n\nSend this to the friend who always turns the wrong way at the park map. Which way does your local map face?",
  "keywords": [
   "you are here map",
   "map orientation",
@@ -70,7 +70,7 @@
   "textclear_ok": [
    [
     0,
-    17.4,
+    17.0,
     "the hook and the end line ride with the paper (they move with the camera); map labels sit on the print; the chip grows out of the puck; captions on their own pill"
    ]
   ]
