@@ -18,7 +18,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
   Use PK.preset and the premium kit; follow design/builder-brief.md in full.
   - web showreel-65-lazy: composition fixes only.
   - tech showreel-tech-ear-note: facts are now CONFIRMED (5 of 6) through the Sources workflow; see FACTS CHECK in its review file. The product name on screen is "Ear (note) + Essential", the transcripts come from the Essential app, and no launch date goes on screen.
-  - Turns Out showreel-c3-map-heads-up: the dot 2x, and confirm Levine 1982 and 1984.
+  - Turns Out showreel-c3-map-heads-up: the dot 2x. The source is PARTLY confirmed (see SOURCE CHECK in its review file): fix the wrong 1982 DOI, and add one primary wayfinding source before the draft.
 - The client's rules from 9 Dec: replies in Done / In progress / Need from you only; check cost every 2 hours; ask before passing any estimate; read this file first and ask on review dates.
 - Performance API HTTP 500 (item 14): check it this morning.
 
