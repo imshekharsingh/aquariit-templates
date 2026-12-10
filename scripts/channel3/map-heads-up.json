@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/map-heads-up.html",
  "engine": "design",
  "dt": 2,
- "dur": 18.7,
+ "dur": 18.9,
  "fps": 30,
  "blur": 3,
  "shutter": 0.1,
@@ -15,19 +15,19 @@
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   0.7,
-   0.7,
-   0.7,
-   0.95,
-   0.7
+   0.75,
+   0.75,
+   0.75,
+   0.9,
+   0.75
   ],
   "at": [
    0.05,
-   3.13,
-   5.89,
-   8.73,
-   12.6,
-   15.5
+   3.18,
+   5.99,
+   8.88,
+   12.7,
+   15.65
   ]
  },
  "experiment": {
@@ -74,7 +74,7 @@
   "textclear_ok": [
    [
     0,
-    18.7,
+    18.9,
     "the hook and the end line ride with the paper (they move with the camera); map labels sit on the print; the chip grows out of the puck; captions on their own pill"
    ]
   ]

@@ -110,7 +110,7 @@ const fails = rows.filter((x) => x.st === 'FAIL'), hash = reelHash(r), build = s
 const first = fails[0], tm = (first && (first.msg.match(/(\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?)? ?s\b/) || [])[1]) || '-';
 const verdict = !fails.length && !real ? `DRAFT: PARTIAL ${hash} (${name}: motion checks only, FAKE voice; the gate needs the Draft workflow's real-voice draft)` : fails.length ? `DRAFT: FAIL ${hash} ${first.check} ${tm === '-' ? '-' : tm + 's'} ${first.msg.slice(0, 160)}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `DRAFT: PASS ${hash} (${name}, 540x960 30 fps, ${why}, ${total.toFixed(1)} s, built in ${build} s)`;
 log(''); log(`DRAFT CHECKS for ${name} (${total.toFixed(1)} s, ${why})`);
-for (const x of rows) log(`${x.st.padEnd(4)} ${x.check.padEnd(9)} [${valid(x)}] ${x.msg.slice(0, 150)}`);
+for (const x of rows) log(`${x.st.padEnd(4)} ${x.check.padEnd(9)} [${valid(x)}] ${x.msg.slice(0, x.st === "FAIL" ? 1500 : 150)}`);   // 10 Dec 2026: a FAIL prints in full (the second PACE problem was cut off and could not be fixed)
 for (const l of lab) log(l);
 log(`${rows.filter((x) => x.st === 'PASS').length} pass, ${fails.length} fail, ${rows.filter((x) => x.st === 'WARN').length} warn, ${rows.filter((x) => x.st === 'SKIP').length} skipped; ${timing.join(', ')}; total ${build} s`);
 log(verdict);

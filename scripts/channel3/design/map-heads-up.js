@@ -34,7 +34,7 @@
 .stv .qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#D93A22;transform-origin:50% 90%}
 .stv .chipS{position:absolute;left:336px;top:500px;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
 .stv .chipS b{color:#D93A22;font-weight:700}
-.stv .chipN{position:absolute;left:142px;top:300px;padding:7px 12px 8px;border-radius:14px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
+.stv .chipN{position:absolute;left:70px;top:252px;padding:7px 12px 8px;border-radius:14px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
 .stv .chipN b{color:#D93A22;font-weight:700}
 .stv .cm{position:absolute;left:105px;top:322px;width:20px;height:20px;pointer-events:none}
 .stv .mg{position:absolute;left:53px;top:272px;width:434px;height:216px;border-radius:20px;overflow:hidden;pointer-events:none}
@@ -53,7 +53,7 @@
   var RED = '#D93A22', COB = '#2348E0', INK = '#17150F', OFFB = 600;
   // the CLEAR script (4 full sentences: problem, cause, fix, result); sentence starts pinned with voice.at in the config
   var TEXT = "Ever followed a park map the wrong way? The map is printed with north up. But you are standing there facing south. Rotate the map until its top points your way. Now its left and right match yours. You walk straight through to the gate.";
-  var DUR = 18.7, V, PH, A = {}, MOVES = [];
+  var DUR = 18.9, V, PH, A = {}, MOVES = [];
   // the park (world px of the 540x960 frame; screen up = SOUTH, the way the walker faces): a tile lying on the paper, a T junction J,
   // the left branch ends in a hedge, the right branch runs to a gate in the fence, the stem runs back the way you came
   // 10 Dec composition review: sign and park share the side edges x 9-91 %, the park ends above the caption band (73 %), the walker puck is 2x
@@ -187,12 +187,12 @@
         '<g class="arc"></g><g class="walker"></g>' +
       '</svg>' +
       '<div class="mg" data-ui></div><div class="gb" data-ui></div><div class="jm" data-ui></div>' +
-      '<div class="qm" data-ui>?</div><div class="chipS" data-ui>Facing <b>south</b></div><div class="cm" data-ui></div><div class="chipN" data-ui><b>North</b> up</div>' +
+      '<div class="qm" data-ui>?</div><div class="chipS" data-ui>Facing <b>south</b></div>' +
       '<div class="hk" data-ui><div class="h1">Ever followed a park map</div><div class="h2">the <em>wrong</em> way?</div></div>' +
       '<div class="end" data-ui><div class="e1"><span class="w"><i>Turn</i></span><span class="w"><i>the</i></span><span class="w"><i>map</i></span></div><div class="e2"><span class="w"><i>your</i></span><span class="w"><i>way.</i></span></div></div>';
     var q = function(s){ return d.querySelector(s); };
     return { d: d, id: id, lit: q('.lit'), hedge: q('.hedge'), leaves: q('.leaves'), gate: q('.gate'), cone: q('.cone'), mapc: q('.mapc'), mapd: q('.mapd'), labels: q('.labels'), arc: q('.arc'), walker: q('.walker'),
-      trees: d.querySelectorAll('.tree'), mg: q('.mg'), gb: q('.gb'), jm: q('.jm'), qm: q('.qm'), chip: q('.chipS'), chipN: q('.chipN'), cm: q('.cm'), hk: q('.hk'), em: q('.hk em'), end: d.querySelectorAll('.end .w i') }; }
+      trees: d.querySelectorAll('.tree'), mg: q('.mg'), gb: q('.gb'), jm: q('.jm'), qm: q('.qm'), chip: q('.chipS'),  hk: q('.hk'), em: q('.hk em'), end: d.querySelectorAll('.end .w i') }; }
   var SA, SB;
   function at(w, n){ return V.at(w, n); }
   function wEnd(w, n){ var k = n || 1, L = V.lead; for (var i = 0; i < V.words.length; i++) if (V.words[i].w.replace(/[^a-z]/gi, '').toLowerCase() === w && --k === 0) return V.words[i].e - L; return 99; }
@@ -201,7 +201,7 @@
     var st = V.starts();
     // frame 0: the puck at the junction is already turning LEFT (the way the map's route points); it walks into the hedge and bumps
     A.turn1 = -.3; A.walk1 = .42; A.bump = 1.12; A.ring1 = 1.18; A.qm = A.bump + .45; A.back = Math.min(2.95, st[1] - .85);
-    A.wrong = at('wrong');
+    A.wrong = at('wrong'); A.stand = at('standing');
     A.map2 = at('map', 2); A.north = at('north'); A.top = at('up'); A.but = at('but'); A.face = at('facing'); A.south = at('south');
     A.turn3 = at('Rotate'); A.map3 = at('map', 3); A.top3 = at('top'); A.face2 = at('your');
     A.way2 = at('way', 2); A.route = Math.min(wEnd('way', 2) + .2, st[4] - .8);
@@ -233,16 +233,14 @@
     [0, .1, .2, .3].forEach(function(dt, i){ c({ t: A.now + .05 + dt, k: 'tick', g: .06, p: 4 + i, x: 270, synth: true }); });
     LAMPS.forEach(function(l, i){ c({ t: A.right + .2 + i * .2, k: 'tick', g: .05, p: 7 + i * 2, x: l[0], synth: true }); });
     c({ t: A.right, k: 'shimmer', g: .1, x: 380, r: .5 });
-    for (var s2 = 0; s2 < 5; s2++) c({ t: A.reach - .3 + s2 * .2, k: 'tick', g: .045, p: s2 % 2 ? 2 : 4, x: 300 + s2 * 38, synth: true });
     S.done(wEnd('gate') + .15, 500, 5);   // after the last word, so nothing masks "the gate" for the voice check
     c({ t: A.pan, k: 'swish', d: .35, g: .14, x: 400, r: .5 });
     // the premium kit: one light sweep across the map's glass on "map" (sentence 3), one across the gate on "gate"; the "Facing south"
     // chip grows out of the puck on "south" and goes back into it as the map turns
     PK.sweep(SA.mg, A.turn3, { d: .8, alpha: .45, color: '255,252,240' });
     PK.sweep(SA.gb, A.gate, { d: .7, alpha: .6, color: '255,252,240' });
-    PK.growFrom(SA.jm, SA.chip, { land: at('standing') + .3, d: .75, out: A.turn3 - .1, outD: .6 });
+    PK.growFrom(SA.jm, SA.chip, { land: A.face + .3, d: .75, out: A.turn3 - .1, outD: .6 });
     // "north": a chip grows out of the map's compass (new element between the walk back and the rings) and goes back into it on "facing"
-    PK.growFrom(SA.cm, SA.chipN, { land: A.north + .4, d: .75, out: A.face - .2, outD: .6 });
     window.HOLDS = [];
     window.TRANSITIONS = [[0, .6, 'build'], [A.turn3, A.turn3 + .9, 'morph'], [A.pan, A.pan + .6, 'matchMove']];
     var SCORE = DT.score(A.turn3, A.gate); SCORE.bed.gain = .4; PK.publish(SCORE);
@@ -256,6 +254,7 @@
     x = mix(x, BUMPX, IO(P(t, A.walk1, A.bump)));
     var kb = P(t, A.bump, A.bump + .5); if (kb > 0 && kb < 1) sx = 5 * Math.sin(kb * Math.PI * 2 * 4) * Math.pow(1 - kb, 2);
     var kr = IO(P(t, A.back, A.back + .75)); x = mix(x, J[0], kr); ph = mix(ph, 0, kr);
+    ph += 32 * Math.sin(2 * Math.PI * EZ(P(t, A.stand, A.stand + 1.0)));   // looks left and right on "standing"
     ph += 90 * IO(P(t, A.now, A.now + .75));
     x = mix(x, GATEX, IO(P(t, A.reach - .35, A.reach + .75)));
     return [x, y, ph, sx]; }
@@ -315,8 +314,12 @@
     md += puck(J[0], J[1], 0, MPR, id, false);
     if (live) { if (t > A.face - .1 && t < A.turn3 + .5) md += ring(J[0], J[1], 74, IO(P(t, A.face, A.face + .35)), 1 - IO(P(t, A.turn3 - .1, A.turn3 + .3)), RED, 6);
       if (t > A.top3 - .1 && t < A.now + .8) md += ring(J[0], J[1], 74, IO(P(t, A.top3, A.top3 + .35)), 1 - IO(P(t, A.now - .1, A.now + .3)), COB, 6); }
+    if (live) { var nb = EZ(P(t, A.north, A.north + .75)), no = 1 - IO(P(t, A.turn3, A.turn3 + .45));
+      if (nb > 0 && no > 0) md += '<g opacity="' + no.toFixed(3) + '"><clipPath id="cnb' + id + '"><rect x="49" y="670" width="' + f1(442 * nb) + '" height="40"/></clipPath><g clip-path="url(#cnb' + id + ')">' +
+        '<path d="M49 676 L491 676 L491 678 Q491 702 467 702 L73 702 Q49 702 49 678 Z" fill="' + RED + '" opacity=".9"/>' +
+        '<text x="270" y="689" text-anchor="middle" dominant-baseline="middle" transform="rotate(180 270 689)" font-family="Inter Tight, sans-serif" font-weight="800" font-size="19" letter-spacing="6" fill="#fbf7ee">NORTH</text></g></g>'; }
     // the compass: north is world-down (the map shows it at the top while it hangs north up); it swells on "north"
-    var cs = live ? 1 + .5 * EZ(P(t, A.north - .55, A.north + .2)) * (1 - IO(P(t, A.but + .3, A.but + .9))) : 1, CX = 446, CY = 662;
+    var cs = live ? 1 + .5 * EZ(P(t, A.north, A.north + .75)) * (1 - IO(P(t, A.but + .3, A.but + .9))) : 1, CX = 446, CY = 662;
     md += '<g transform="translate(' + CX + ' ' + CY + ') scale(' + cs.toFixed(3) + ')"><circle r="24" fill="#fbf7ee" stroke="' + INK + '" stroke-width="2.6"/><circle r="19" fill="none" stroke="rgba(23,21,15,.35)" stroke-width="1.2"/>' +
       '<path d="M0 22 L6 0 L0 -2 L-6 0 Z" fill="' + RED + '"/><path d="M0 -22 L6 0 L0 2 L-6 0 Z" fill="' + INK + '"/><circle r="2.6" fill="#fbf7ee" stroke="' + INK + '" stroke-width="1.2"/></g>';
     D.mapd.innerHTML = md;
@@ -362,7 +365,7 @@
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
   SA = build('stvA'); SB = build('stvB');
-  SB.chip.style.display = 'none'; SB.chipN.style.display = 'none';   // the next sign (loop) is frame 0: no chip
+  SB.chip.style.display = 'none';   // the next sign (loop) is frame 0: no chip
   window.__FL.then(function(){ return Promise.all(["400 36px 'Instrument Serif'", "italic 400 88px 'Instrument Serif'", "600 34px 'Inter Tight'", "700 20px 'Inter Tight'"].map(function(f){ return document.fonts.load(f); })); })
     .catch(function(){}).then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
