@@ -3050,3 +3050,12 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Web v2 (showreel-65-lazy-v2, branch claude/lazy-v2): dark stage, lit devices, alive from frame 0; design/alive-study-10dec.md (refs 27/30/37: by the counters they move no more than we do; the gap is cause-and-reaction, visible paths, life in holds, text that lands). Critic round 1: FIX, 8 items, all applied in round 2; waiting for the critic's confirm. Handoff in review/web/showreel-65-lazy-v2.md.
 - Money: the session cost about $35.6 (owner chat) against my estimate of about $15; the cause is a 560k-token context re-read on every step. Lesson: long builder sessions must hand off to a fresh session early; estimate cost from context size, not from steps.
 - Tech and Turns Out rebuilds not started; the workflow + app tooling job not started.
+
+## 10 Dec 2026, afternoon - web builder: 65-lazy v2 round-3 fixes (critic round 2), preflight, confirming draft (client-approved $10-15)
+- Critic round-2 FIX list applied: products 1.4x (the round-2 scale never reached the render: the per-frame rise reset the SVG transform) with 3+
+  drawn details each, tiles in each product's own hue (contrast 3.2:1+, DEMO 0.36 with no waiver); contact shadow 23 px, 71-75 % wide, core 0-4;
+  payoff option b (badge settle + bloom, tile lifts, the turn holds); card and text fade together. Also ELEMENT SOUND 81 -> 100 % (marks), the
+  missing v2 direction card and Mandatory Gate list written; PREFLIGHT-ALL PASS.
+- Lessons: (1) action-count only counts an action where its cells were still for 0.3 s: a slow continuous turn or a scroll hides every onset inside
+  it, so a hold's new beat must sit on a still part of the frame; (2) DEMO is the median saturation of every lit pixel in the device box: a light
+  8-12 % tint cannot pass it, the tiles must carry the colour; (3) a scene's inline SVG transform is lost if the per-frame code also writes it.

@@ -146,3 +146,57 @@ WAIVERS:
 ## OWNER CHAT (10 Dec, after critic round 2)
 - Waivers granted as the critic advised: BULK (0-7.5 s only, the shop page's header and nav strip) and HUE (the red fault, locked line 5). DEMO passes, no waiver. See the WAIVED line at the top.
 - Next session (fresh, small context; starts only on the client's budget yes): apply the critic's FIX list above (fix 1 blocking), then the confirming Draft, the Gatekeeper's "GATE: READY TO RENDER" line, ONE render (parts=3), and the critic confirms the draft and final.
+
+## Builder, round 3 (10 Dec): the critic's round-2 FIX list (1 blocking, 3 polish)
+1. BLOCKING, products: the 1.35x of round 2 never reached the render (the per-frame rise reset the SVG's transform); now 1.4x in the per-frame
+   transform, anchored low in the tile. Measured at 1080 (2.5 s): mug 158 px with steam, the six top products 144-163 px tall. Each product has
+   3+ new drawn details on top of round 2's highlights (DETAIL: mug = shaded side, inner rim, top rim light, base line; lamp = shaded side, top rim,
+   fabric lines, base light; vase = shaded side, neck rim, glaze band, leaf veins; fern = shaded pot side, soil, rim band and rim light; kettle =
+   shaded side, lid knob, base rim, seam; chair = shaded side, stitched seam, seat light; clock = hour ticks, centre pin, bezel shade; candle =
+   shaded side, wax drip, label band and its edge). Each tile is a light studio sweep in its OWN product's hue (the lamp's: its warm light), S 0.38
+   top to 0.50 bottom, not one shared amber; bodies deepened so product body to tile contrast is 3.2-4.3:1 (computed from the body gradient's mean
+   and the tile's mid colour). DEMO PASS 0.36 with no waiver (a light 8-12 % tint alone measured 0.09 and 0.25: DEMO counts every lit pixel of the
+   device box, so the tiles have to carry the colour).
+2. POLISH, contact shadow: denser, wider core. Measured under each device at 2.5 s: 23 px at luminance 6 or less, centre 0-4 (ground 15-19), dark
+   width 75 % of the phone and 71 % of the panel.
+3. POLISH, payoff hold (option b): the -75 % counts up with the pill and lands at pw + 0.75 s with a 1.12 -> 1.0 settle and a bloom pulse; the chair
+   tile lifts as the pill starts; the payoff turn is 18 -> 10 deg over 1.0 s and then holds (a slow continuous turn hid every onset from the counter);
+   the scroll back stays at pw + 1.0 s; the vase and clock tiles lift after it. Option (a), the scroll 0.4 s earlier, was tried: the scroll then ran
+   into the pill and neither registered; a second scroll step pushed CALM over 5 %.
+4. POLISH, code card exit: the text stays with its card and both fade out in the first 0.25 s of the morph (no frame of an empty card); the ring on
+   "lazy" is 3 px (it was 5 px and sat within 6 px of the line above for 0.5 s once the text no longer left early: TEXT CLEAR).
+Also: KM.mark on the hero, the photo dots, the bloom, the floor lights and the contact shadows (ELEMENT SOUND 81 % -> 100 %); the direction card
+review/web/showreel-65-lazy-v2.direction.md written (it was missing; preflight needs it), stills review/web/showreel-65-lazy-v2.stills.jpg.
+MEASURED (local draft, fake voice, scripts/qa/action-count.py): picture moving at once 1.68 (whole reel), first 3 s onsets 1 / 3 / 5 per second;
+payoff onsets 7 / 7 / 3 per second at 14-17 s; gaps over 1 s: 7.4-8.5 s (the code card read, accepted by the critic in round 2) and 16.5-17.9 s
+(1.4 s, during the scroll back: the scrolling page keeps every phone cell busy, so the tile lifts inside it do not count as new; under the 1.5 s
+ALIVE limit). Local draft: VIBRANCY 14 % PASS, DEMO 0.36 PASS, CALM 2.7 % / 4.9 % PASS, BLACKBG, POP, VARIETY, DEAD, LOUD PASS; BULK, HUE waived.
+For the critic to judge on the draft: the own-hue tiles carry more colour than before (mint vase, blue kettle). It is what lets DEMO pass with a
+per-product tint; if it reads as a rainbow, the other road is a DEMO waiver, which the critic advised against in round 1.
+LOCKED: 13 of 13 hold (builder): 1 script unchanged; 2 frame 0 pouring and racing; 3 one axis; 4 the 3.0 in the lead colour; 5 red / violet map;
+6 one docked slot; 7 headline timings unchanged; 8 card in the chip's material, page at 70 %; 9 contact shadow now 23 px, products as studio shots;
+10 last frame = frame 0 (the badge settle and lifts end before the loop); 11 everything builds from something on screen; 12 VIBRANCY passes with no
+waiver; 13 TEXT CLEAR ok (78 moments), SAFE ZONE ok, OVERLAP none.
+
+## Mandatory Gate (builder, 10 Dec, round 3 scene)
+1. Topic: PASS: as showreel-65-lazy (review/web/showreel-65-lazy.md item 1): photos below the first screen downloaded for nothing; one fix, loading="lazy"; v2 is the redesign, same story
+2. Frame 0: PASS: SUBJECT FILL: 68% at frame 0; HOOK BUG: first at 0.55 s, second at 1.90 s: ok; the pair builds (panel 45-50 % behind the phone) while the photos pour and the meter races red
+3. Safe zone: PASS: SAFE ZONE: ok on the 0.5 s scan
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR: ok (78 moments, every 0.25 s); TEXT FIT: all text inside its box
+5. Motion: PASS: STATIC STRETCH: none (least change 0.4 at 3 s); EMPTY FRAMES: none; local draft DEAD pass, CALM pass, POP pass
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; glass pill on the axis, "Why does" lit at frame 0
+7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, 47 words, voice ends about 18.4 s (reel 19.4 s, must end by 18.8 s), 3.2 words/s while speaking, 2.6 overall: fits; PRONUNCIATION: 2 overrides used: photos, photo; no unchecked words; script, voice and voice.at are showreel-65-lazy's
+8. Sound: PASS: cues on every move, headline swap, bug, morph, scroll step and row fill; bed dips under the fix and the loop; local draft LOUD -13.9 LUFS, true peak -2.8 dBTP
+9. Payoff: PASS: "3.0 MB, not 12"; the -75 % grows out of the meter, lands with a settle and bloom; the page scrolls back up with the meter frozen at 3.0 MB; the last frame = frame 0
+10. Facts: PASS: as showreel-65-lazy item 10 (MDN img loading; web.dev browser-level lazy loading, supported in all major browsers); no new fact on screen
+11. Post data: PASS: captions.json entry showreel-65-lazy-v2: channel web, postOn 2026-12-10, postAt 14:00, hidden true; 7 keywords, 5 hashtags
+12. Review file: PASS: this file: items 1-11 and 14-18 PASS with pasted lines; the direction card review/web/showreel-65-lazy-v2.direction.md; waivers only as written by the owner chat
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 82% (median step 1.1, 4 declared transitions)
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): PASS: ELEMENT SOUND: 241 of 242 animated elements have a cue (100%): ok (no cue: #motes.a)
+
+PREMIUM: animation 7/10 (t 0.0 build, 9.2 card read, 15.6-16.6 payoff settle and lifts), cleanliness 7/10 (t 2.5, 9.2, 15.6: one axis, text clear, own-hue tiles), premium 7/10 (t 2.5 detailed products and contact shadow, 15.6 payoff) (builder self-check, round 3; the critic judges the draft)
+PREFLIGHT-ALL: PASS 52d1416e (showreel-65-lazy-v2, 42 s)
