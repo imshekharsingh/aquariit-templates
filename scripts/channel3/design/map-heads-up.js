@@ -205,7 +205,7 @@
     A.map2 = at('map', 2); A.north = at('north'); A.top = at('up'); A.but = at('but'); A.face = at('facing'); A.south = at('south');
     A.turn3 = at('Rotate'); A.map3 = at('map', 3); A.top3 = at('top'); A.face2 = at('your');
     A.way2 = at('way', 2); A.route = Math.min(wEnd('way', 2) + .2, st[4] - .8);
-    A.now = at('Now'); A.right = at('right'); A.reach = at('walk'); A.gate = at('gate');
+    A.now = at('Now'); A.right = at('right'); A.reach = at('walk'); A.gate = at('gateway');
     A.pan = DUR - .7;   // the loop whip: a 0.6 s pan to the next sign, smear only 0.15-0.45 s into it (declared)
     window.COVER = 1.25;
     // the camera: in on the board for "north at the top", out for "you face south" (both pucks in frame), a slow creep while the map turns,
@@ -233,7 +233,7 @@
     [0, .1, .2, .3].forEach(function(dt, i){ c({ t: A.now + .05 + dt, k: 'tick', g: .06, p: 4 + i, x: 270, synth: true }); });
     LAMPS.forEach(function(l, i){ c({ t: A.right + .2 + i * .2, k: 'tick', g: .05, p: 7 + i * 2, x: l[0], synth: true }); });
     c({ t: A.right, k: 'shimmer', g: .1, x: 380, r: .5 });
-    S.done(wEnd('gate') + .15, 500, 5);   // after the last word, so nothing masks "the gate" for the voice check
+    S.done(wEnd('gateway') + .15, 500, 5);   // after the last word, so nothing masks "the gate" for the voice check
     c({ t: A.pan, k: 'swish', d: .35, g: .14, x: 400, r: .5 });
     // the premium kit: one light sweep across the map's glass on "map" (sentence 3), one across the gate on "gate"; the "Facing south"
     // chip grows out of the puck on "south" and goes back into it as the map turns
