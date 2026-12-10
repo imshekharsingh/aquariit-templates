@@ -3049,3 +3049,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - review/tech/showreel-tech-ear-note-v2.direction.md: LOCKED list (11 lines from v1: story, script v5, sound, timings, layout, one red, chips, speakers, materials, facts, gates) and measurable targets for the client's 4 notes (colour, detailed drawing, edges, alive), each mapped to the v1 scene ids.
 - Sheets: .before.jpg (v1 at 1.5 / 5.0 / 9.0 / 15.9 s, one line each in the card), .style.png (RECORD beat in the v2 look, from design/style-frames/tech-ear-note-v2.html), .look.jpg (v1 vs v2 at 360 px).
 - Tool: design/style-frames/shoot.mjs shoots a style-frame HTML at 1080 x 1920. Next: critic LOOK verdict, then the motion designer builds v2 on the v1 scene.
+
+## 10 Dec 2026, evening - Art director: tech ear-note v2 style frame round 2 (critic LOOK FIX, 6 items)
+- review/tech/showreel-tech-ear-note-v2.direction.md: the critic's LOOK REVIEW block (verbatim), the 6 fixes folded into the targets, and a "LOOK FIX round 2" section with my readings against the critic's numbers.
+- design/style-frames/tech-ear-note-v2.html: readable grilles (7.5 px holes / 14 px grid), seam, hinge and chamfer highlights, soft lid reflection and graded top rim, brighter lit floor with a working reflection, engraved label at 5.5:1, arcs 15 px clear of the rings. .style.png and .look.jpg re-shot. Label ink is #474d58 (the critic's #5a616d measures 4.1:1 on this body).
