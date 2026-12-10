@@ -86,3 +86,17 @@ Carry 4, so far: 12.3-13.5 s closed (the REC pill lights and its dot pops as the
 3.6-4.9 s (1.3 s) and 11.0-12.3 s (1.3 s). A deeper bud settle with its cradle shadow (4.5 / 4.6 s) and a sharper talking-ring flash on S
 (11.75 s) were added, but at the counter's 135 px cells they do not register as new onsets: the case and the card move continuously through
 both windows. I did not push them further (restraint, item 5).
+
+## LOCKED
+- Locked 6 (owner chat ruling, ground rule 1, 10 Dec): locked 6 keeps its meaning (red only on the listed parts); only the hex moves: #ff5a4e -> #e5584b (design/colour-system.md section 5).
+
+## TECH RE-GRADE (gatekeeper, 10 Dec): design/colour-system.md section 5, palette and light only (no motion or layout change)
+- Navy -> graphite: ground #0d1016 -> #0d1112, #151820 -> #191c1f, warm pool #3b322a -> #343432; every other navy neutral of the scene to hue 215 at C 0.004-0.010 (same L).
+- Red -> #e5584b everywhere it was #ff5a4e (alpha steps too); #b8261c -> #a42a20. Red stays the lead (section 4: a recording reel), on the same parts only.
+- Cool fill -> steel: #7fb2ff -> #98b5cb, #a8c8ff -> #afcbe2 (blue tints to hue 241, C 0.045 or less); warm key #ffd9a8 -> #fdd9ad.
+- The 5 bokeh orbs removed (banned default). The kit blocks are untouched.
+- Light, for HARMONY H3 (colour on at least 1 % of the frame; the before frames read 0.3-0.8 %): the lit floor pool carries the brass key (#aa804a -> #967244 core, C 0.08-0.09 at h 72, section 4 "brass = the warm key"), so the support is brass. Vignette in the graphite tint (#020708 at 72 %, from 46 % to 92 % of the ellipse) for H4 at 12 s. No grade tint or mono grain change (section 5 lists none; the config keeps grain 1).
+- Config: "qa": {"palette": ...} with the tech roles (ground, product, lead red #e5584b, support brass #c9a476, key #fdd9ad, fill steel #98b5cb, ink).
+- HARMONY on the stills (scripts/qa/harmony.py tech, box = the case's recorded subject box 60,378,478,655): 0.0 s PASS (H3 2.4 %, H4 0.61), 8.6 s PASS (H3 2.8 %, H4 0.65), 12 s PASS (H3 2.7 %, H4 0.60), 15.9 s PASS (H3 1.1 %, H4 0.65); the four together PASS. Whole reel at 2 fps (local seeks, 34 samples, after the vivid-tint-only merge): PASS (H3 1.3 %, H4 0.65, H5 0.009). Before (same stills): FAIL H3 0.6 %.
+- Sheet: review/tech/showreel-tech-ear-note-v2.regrade-sheet.jpg (before | after at 360 px, 0.0 / 8.6 / 12 / 15.9 s). Not .regrade.jpg: that file is the art director's re-grade still and a fixture source of scripts/qa/harmony-test.py.
+- For the reviewer: the brass floor is visibly warmer than the draft-stage floor (the one light change beyond section 5's list); H3 margin is thin at 15.9 s (1.1 %).

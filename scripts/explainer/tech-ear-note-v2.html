@@ -8,34 +8,33 @@
 <style>
 /* @techin20sec ear-note v2, "Notes?" (Thu 10 Dec 2026; the client's v2 brief on the v1 final: alive, detailed drawing, colour, edges with glow and depth).
    v1's story, script v5, voice.at, sound and timings are LOCKED (review/tech/showreel-tech-ear-note-v2.direction.md); v2 changes the look to the
-   approved style frame (design/style-frames/tech-ear-note-v2.html): blue-graphite ground with a warm key pool, a lit warm floor with a 3-layer
+   approved style frame (design/style-frames/tech-ear-note-v2.html), re-graded to the tech palette (design/colour-system.md section 5, 10 Dec): graphite ground with a warm key pool, a lit warm floor with a 3-layer
    contact shadow and a reflection, warm key rims / cool fill rims and a soft edge glow, a brushed body with 10 drawn details, a smoked lid with the
    buds inside, readable grilles; and the motion to the ALIVE table: idle life in every hold, cause then reaction in turn (a word-dot reaches a mic:
    the mic flashes, the case nudges), captions rise in word by word on each spoken onset. Nothing is added without a cause on screen; no CSS blur on
    any outline or text. The case and buds are drawn by us as an example (no logo; the name as text). Every frame is a pure function of t; the last
    frame is frame 0. Facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), checked 10 Dec 2026. */
-:root{--f:'Sora',system-ui,sans-serif;--t:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#ff5a4e;--ink:#0d1016}
+:root{--f:'Sora',system-ui,sans-serif;--t:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#e5584b;--ink:#0d1112}
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2efed;font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{width:540px;height:960px;overflow:hidden;background:#0d1112;color:#f2efed;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
-/* ground: blue-graphite, a warm key pool up-left of the case, cool fill from the right (support #7fb2ff as light) */
-#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 210px 310px at 665px 610px,rgba(127,178,255,.16),rgba(127,178,255,0) 100%),radial-gradient(ellipse 335px 595px at 398px 611px,#3b322a 0%,#1f222b 40%,#151820 70%,#0d1016 100%)}
-#lp{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 230px 200px at 225px 430px,rgba(255,217,168,.06),rgba(255,217,168,0) 100%)}
-#pool{left:-15px;top:537px;width:560px;height:270px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(143,118,96,1) 0%,rgba(62,58,64,.8) 45%,rgba(31,36,48,.5) 80%,rgba(13,16,22,0) 100%)}
-#poolw{left:0;top:0;width:560px;height:270px;border-radius:50%;background:radial-gradient(ellipse 215px 35px at 50% 46%,rgba(255,217,168,.12),rgba(255,217,168,0) 100%)}
-#poolc{left:0;top:0;width:560px;height:270px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(127,178,255,.10),rgba(127,178,255,0) 100%);opacity:0}
-#hz{left:0;top:607px;width:540px;height:1px;background:linear-gradient(90deg,rgba(127,178,255,0),rgba(127,178,255,.10) 20%,rgba(127,178,255,.10) 80%,rgba(127,178,255,0))}
-#dust,#bok{left:0;top:0;width:540px;height:960px}
-#dust i{position:absolute;left:0;top:0;border-radius:50%;background:#ffd9a8}
-#bok i{position:absolute;left:0;top:0;border-radius:50%}
-#vig{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 405px 720px at 270px 451px,rgba(0,0,0,0) 60%,rgba(0,0,0,.5) 100%)}
+/* ground: graphite (h 215), a warm key pool up-left of the case, steel fill from the right (#98b5cb as light); the lit floor carries the brass key (#c9a476 family); vignette in the graphite tint */
+#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 210px 310px at 665px 610px,rgba(152,181,203,.16),rgba(152,181,203,0) 100%),radial-gradient(ellipse 335px 595px at 398px 611px,#343432 0%,#1e2325 40%,#191c1f 70%,#0d1112 100%)}
+#lp{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 230px 200px at 225px 430px,rgba(253,217,173,.06),rgba(253,217,173,0) 100%)}
+#pool{left:-15px;top:537px;width:560px;height:270px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(170,128,74,1) 0%,rgba(150,114,68,1) 42%,rgba(84,72,58,.85) 66%,rgba(31,38,39,.5) 80%,rgba(13,17,18,0) 100%)}
+#poolw{left:0;top:0;width:560px;height:270px;border-radius:50%;background:radial-gradient(ellipse 215px 35px at 50% 46%,rgba(253,217,173,.12),rgba(253,217,173,0) 100%)}
+#poolc{left:0;top:0;width:560px;height:270px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(152,181,203,.10),rgba(152,181,203,0) 100%);opacity:0}
+#hz{left:0;top:607px;width:540px;height:1px;background:linear-gradient(90deg,rgba(152,181,203,0),rgba(152,181,203,.10) 20%,rgba(152,181,203,.10) 80%,rgba(152,181,203,0))}
+#dust{left:0;top:0;width:540px;height:960px}
+#dust i{position:absolute;left:0;top:0;border-radius:50%;background:#fdd9ad}
+#vig{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 405px 720px at 270px 451px,rgba(2,7,8,0) 46%,rgba(2,7,8,.72) 92%)}
 /* the speakers: three people in the meeting (initials, invented); cool rings when quiet, the talking ring the only red in the column */
-.av{position:absolute;left:50px;width:32px;height:32px;border-radius:16px;opacity:.55;background:#1c2029;box-shadow:inset 0 0 0 1px rgba(168,200,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.5);font:500 12px/32px var(--m);text-align:center;color:#f2efed}
-.av u{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:16px;border:1.5px solid #ff5a4e;box-shadow:0 0 6px rgba(255,90,78,.35),inset 0 0 0 1px rgba(255,255,255,.18);opacity:0}
+.av{position:absolute;left:50px;width:32px;height:32px;border-radius:16px;opacity:.55;background:#1b2123;box-shadow:inset 0 0 0 1px rgba(175,203,226,.35),inset 0 0 0 1.5px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.5);font:500 12px/32px var(--m);text-align:center;color:#f2efed}
+.av u{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:16px;border:1.5px solid #e5584b;box-shadow:0 0 6px rgba(229,88,75,.35),inset 0 0 0 1px rgba(255,255,255,.18);opacity:0}
 /* the words of the meeting, flying off the speakers (outline pills); their dust in the key colour */
 .ch{position:absolute;left:0;top:0;height:40px;padding:0 15px;border-radius:20px;white-space:nowrap;font:600 22px/40px var(--f);letter-spacing:-.01em;color:rgba(242,239,237,.8);
   background:transparent;box-shadow:inset 0 0 0 1px rgba(242,239,237,.28);visibility:hidden}
-.ch b{position:absolute;width:3px;height:3px;border-radius:2px;background:#ffd9a8;opacity:0}
+.ch b{position:absolute;width:3px;height:3px;border-radius:2px;background:#fdd9ad;opacity:0}
 /* the hero: the charging case, front view; geometry of the approved style frame (case 130-950 px, lid top 760 px, body bottom 1300-1304 px) */
 #case{left:120px;top:452px;width:300px;height:200px;perspective:760px;perspective-origin:150px -260px;transform:scale(1.36);transform-origin:150px 200px}
 #cmove{left:0;top:0;width:300px;height:200px;transform-style:preserve-3d}
@@ -43,90 +42,90 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2e
 #cshd0{left:-22px;top:186px;width:344px;height:36px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(0,0,0,.45),rgba(0,0,0,.2) 55%,rgba(0,0,0,0) 100%)}
 #cshd{left:-4px;top:193px;width:308px;height:14px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(0,0,0,.6),rgba(0,0,0,.3) 60%,rgba(0,0,0,0) 100%)}
 #cshd2{left:6px;top:195.5px;width:288px;height:4.5px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(0,0,0,.85),rgba(0,0,0,.5) 70%,rgba(0,0,0,0) 100%)}
-#refl{left:0;top:200px;width:300px;height:60px;overflow:hidden;opacity:.22;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0))}
-#refl i{position:absolute;left:6px;top:-1px;width:288px;height:120px;border-radius:33px 33px 6px 6px;background:linear-gradient(0deg,#c9c5c0,#8d93a0);filter:blur(2.2px)}
+#refl{left:0;top:200px;width:300px;height:60px;overflow:hidden;opacity:.22;-webkit-mask-image:linear-gradient(180deg,#000000,rgba(0,0,0,0));mask-image:linear-gradient(180deg,#000000,rgba(0,0,0,0))}
+#refl i{position:absolute;left:6px;top:-1px;width:288px;height:120px;border-radius:33px 33px 6px 6px;background:linear-gradient(0deg,#c9c5c0,#8c9597);filter:blur(2.2px)}
 #shellbox{left:0;top:0;width:300px;height:200px}
 /* edge glow behind the silhouette: support blue on the cool side (offset right / up), warm on the key edge; never over text */
-#eglow{left:0;top:0;width:300px;height:200px;border-radius:26px 26px 33px 33px;box-shadow:3.7px -1.5px 9px 2px rgba(127,178,255,.24),-1.5px -1.5px 8px 1px rgba(255,217,168,.16)}
-#feet i{position:absolute;top:196px;width:33px;height:3.3px;border-radius:1.6px;background:#0c0d10}
-#tray{left:6px;top:3px;width:288px;height:50px;border-radius:24px 24px 3px 3px;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 50% 100%,#2a2f39,#14171d 70%),#14171d;box-shadow:inset 0 0 0 1px rgba(168,200,255,.10),inset 0 8px 14px rgba(0,0,0,.65)}
+#eglow{left:0;top:0;width:300px;height:200px;border-radius:26px 26px 33px 33px;box-shadow:3.7px -1.5px 9px 2px rgba(152,181,203,.24),-1.5px -1.5px 8px 1px rgba(253,217,173,.16)}
+#feet i{position:absolute;top:196px;width:33px;height:3.3px;border-radius:1.6px;background:#0b0e0e}
+#tray{left:6px;top:3px;width:288px;height:50px;border-radius:24px 24px 3px 3px;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 50% 100%,#2a3032,#141819 70%),#141819;box-shadow:inset 0 0 0 1px rgba(175,203,226,.10),inset 0 8px 14px rgba(0,0,0,.65)}
 #tray::before{content:'';position:absolute;left:0;top:0;width:288px;height:50px;background:radial-gradient(circle,rgba(255,255,255,.05) 0 .5px,transparent .8px) 0 0/3px 3px}
-#tray i{position:absolute;top:14px;width:80px;height:38px;border-radius:38px 38px 6px 6px;background:radial-gradient(ellipse at 50% 30%,#0b0d11,#1d212a 80%);box-shadow:inset 0 3px 6px rgba(0,0,0,.85),0 1px 0 rgba(255,227,192,.10)}
-#tray i::before{content:'';position:absolute;left:37px;top:6px;width:6px;height:6px;border-radius:3px;background:radial-gradient(circle at 40% 35%,#9aa1ad,#3a404b);box-shadow:0 0 0 .5px rgba(0,0,0,.5)}
+#tray i{position:absolute;top:14px;width:80px;height:38px;border-radius:38px 38px 6px 6px;background:radial-gradient(ellipse at 50% 30%,#0b0e0e,#1c2224 80%);box-shadow:inset 0 3px 6px rgba(0,0,0,.85),0 1px 0 rgba(255,227,192,.10)}
+#tray i::before{content:'';position:absolute;left:37px;top:6px;width:6px;height:6px;border-radius:3px;background:radial-gradient(circle at 40% 35%,#9aa2a4,#3a4143);box-shadow:0 0 0 .5px rgba(0,0,0,.5)}
 #tray i::after{content:'';position:absolute;left:14px;bottom:3px;width:52px;height:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),rgba(0,0,0,0) 72%);transform:scaleX(var(--cs,1));opacity:var(--co,1)}
 .bud{position:absolute;top:-40px;width:78px;height:98px}
 .bf{position:absolute;left:0;top:0;width:78px;height:98px}
-.bud .hd{position:absolute;left:4px;top:0;width:52px;height:50px;border-radius:26px 26px 24px 24px;background:radial-gradient(circle at 34% 28%,#ffffff,#eef0f2 30%,#c9ccd2 66%,#9aa0ab);box-shadow:inset 0 1px 0 #fff,inset -2px -3px 4px rgba(80,110,160,.25),inset 0 -3px 5px rgba(0,0,0,.16),inset -1px 0 0 rgba(168,200,255,.55),0 0 0 .75px rgba(0,0,0,.3),0 6px 10px -4px rgba(0,0,0,.6)}
-.bud .tp{position:absolute;left:2px;top:14px;width:18px;height:24px;border-radius:9px 4px 4px 9px;background:linear-gradient(90deg,#d6d3d0,#f4f2f0 60%,#b5b8be);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.bud .hd{position:absolute;left:4px;top:0;width:52px;height:50px;border-radius:26px 26px 24px 24px;background:radial-gradient(circle at 34% 28%,#ffffff,#eef0f2 30%,#c9cdce 66%,#9aa1a3);box-shadow:inset 0 1px 0 #ffffff,inset -2px -3px 4px rgba(86,114,134,.25),inset 0 -3px 5px rgba(0,0,0,.16),inset -1px 0 0 rgba(175,203,226,.55),0 0 0 .75px rgba(0,0,0,.3),0 6px 10px -4px rgba(0,0,0,.6)}
+.bud .tp{position:absolute;left:2px;top:14px;width:18px;height:24px;border-radius:9px 4px 4px 9px;background:linear-gradient(90deg,#d6d3d0,#f4f2f0 60%,#b5b9ba);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .bud .hd::after{content:'';position:absolute;left:11px;top:6px;width:16px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,1),rgba(255,255,255,.6) 35%,rgba(255,255,255,0) 72%);transform:translateX(var(--hx,0px))}
-.bud .gr{position:absolute;left:25px;top:14px;width:20px;height:13px;border-radius:50%;background:radial-gradient(circle,#2a2d33 0 .7px,transparent 1px) 0 0/2.6px 2.6px,#4a4f58;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 .5px 0 rgba(255,255,255,.6)}
-.bud .st{position:absolute;left:36px;top:34px;width:24px;height:62px;border-radius:9px 9px 12px 12px;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 40%,rgba(255,255,255,.06) 70%,rgba(168,200,255,.22)),rgba(190,200,215,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),inset 0 1px 0 rgba(255,255,255,.7)}
+.bud .gr{position:absolute;left:25px;top:14px;width:20px;height:13px;border-radius:50%;background:radial-gradient(circle,#2a2e2f 0 .7px,transparent 1px) 0 0/2.6px 2.6px,#4a5052;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 .5px 0 rgba(255,255,255,.6)}
+.bud .st{position:absolute;left:36px;top:34px;width:24px;height:62px;border-radius:9px 9px 12px 12px;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 40%,rgba(255,255,255,.06) 70%,rgba(175,203,226,.22)),rgba(192,201,203,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),inset 0 1px 0 rgba(255,255,255,.7)}
 .bud .st::after{content:'';position:absolute;left:4px;top:6px;width:2px;height:46px;border-radius:1px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.8) 50%,rgba(255,255,255,0));transform:translateY(var(--sy,0px))}
-.bud .st i{position:absolute;left:9px;top:8px;width:6px;height:38px;border-radius:3px;background:linear-gradient(90deg,#868c96,#e9e9eb 50%,#868c96)}
-.bud .st s{position:absolute;left:5px;bottom:5px;width:14px;height:8px;border-radius:4px;background:linear-gradient(#e8e6e2,#9aa0aa)}
-.bud .st s::after{content:'';position:absolute;left:4px;top:3px;width:6px;height:1.6px;border-radius:1px;background:#1a1d24}
+.bud .st i{position:absolute;left:9px;top:8px;width:6px;height:38px;border-radius:3px;background:linear-gradient(90deg,#868d8f,#e9e9eb 50%,#868d8f)}
+.bud .st s{position:absolute;left:5px;bottom:5px;width:14px;height:8px;border-radius:4px;background:linear-gradient(#e8e6e2,#9aa1a3)}
+.bud .st s::after{content:'';position:absolute;left:4px;top:3px;width:6px;height:1.6px;border-radius:1px;background:#191e1f}
 .bud .st em{position:absolute;left:9px;top:50px;width:6px;height:6px;border-radius:3px;background:var(--acc)}
 /* the body: brushed metal, warm key upper left, cool shade right and bottom; drawn details as separate parts */
 #base{left:0;top:54px;width:300px;height:146px;border-radius:6px 6px 33px 33px;overflow:hidden;
-  background:linear-gradient(90deg,rgba(255,217,168,.22),rgba(255,255,255,0) 45%,rgba(74,95,128,.38)),linear-gradient(180deg,#ece6dd,#c9c5c0 35%,#8d93a0 80%,#5a6272);
-  box-shadow:inset .9px 0 0 rgba(255,227,192,.6),inset -.75px 0 0 rgba(168,200,255,.5),inset 0 -.75px 0 rgba(168,200,255,.55)}
+  background:linear-gradient(90deg,rgba(253,217,173,.22),rgba(255,255,255,0) 45%,rgba(71,98,118,.38)),linear-gradient(180deg,#ece6dd,#c9c5c0 35%,#8c9597 80%,#5c6365);
+  box-shadow:inset .9px 0 0 rgba(255,227,192,.6),inset -.75px 0 0 rgba(175,203,226,.5),inset 0 -.75px 0 rgba(175,203,226,.55)}
 #brush{left:-20px;top:0;width:340px;height:146px;opacity:.55;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 .37px,rgba(0,0,0,.02) .37px .74px,rgba(255,255,255,0) .74px 1.1px,rgba(0,0,0,.015) 1.1px 1.47px),radial-gradient(ellipse 50% 60% at 30% 0%,rgba(255,247,234,.35),rgba(255,247,234,0) 100%)}
 #grain{left:0;top:0;width:300px;height:146px;opacity:.5;background:radial-gradient(circle,rgba(0,0,0,.10) 0 .3px,transparent .5px) 0 0/1.7px 1.9px,radial-gradient(circle,rgba(255,255,255,.08) 0 .3px,transparent .5px) .8px .9px/2.3px 2.1px}
-#ao{left:0;top:0;width:300px;height:12px;background:linear-gradient(180deg,rgba(26,29,36,.32),rgba(26,29,36,0))}
-#seam{left:0;top:-1px;width:300px;height:2.2px;background:#0e1015}
+#ao{left:0;top:0;width:300px;height:12px;background:linear-gradient(180deg,rgba(25,30,31,.32),rgba(25,30,31,0))}
+#seam{left:0;top:-1px;width:300px;height:2.2px;background:#0e1112}
 #bhi{left:7px;top:1.6px;width:286px;height:.75px;background:linear-gradient(90deg,rgba(255,247,234,0),rgba(255,247,234,.7) 6%,rgba(255,247,234,.7) 94%,rgba(255,247,234,0))}
-#notch{left:135px;top:1px;width:30px;height:10.5px;border-radius:0 0 15px 15px;background:#2a2e37;box-shadow:inset 0 -.55px 0 rgba(255,255,255,.35)}
-#chf{left:0;top:130.6px;width:300px;height:15.4px;background:linear-gradient(180deg,rgba(62,70,86,.45),rgba(62,70,86,.55));box-shadow:inset 0 .55px 0 rgba(255,255,255,.22)}
+#notch{left:135px;top:1px;width:30px;height:10.5px;border-radius:0 0 15px 15px;background:#292f31;box-shadow:inset 0 -.55px 0 rgba(255,255,255,.35)}
+#chf{left:0;top:130.6px;width:300px;height:15.4px;background:linear-gradient(180deg,rgba(64,71,73,.45),rgba(64,71,73,.55));box-shadow:inset 0 .55px 0 rgba(255,255,255,.22)}
 #chl{left:4px;top:0;width:292px;height:142.5px;border-radius:0 0 30px 30px;border-bottom:.75px solid rgba(255,247,234,.5)}
-#port{left:119.3px;top:134.5px;width:25.7px;height:5.9px;border-radius:3px;background:#0b0c0f;box-shadow:0 .4px 0 rgba(255,255,255,.25)}
-#port::after{content:'';position:absolute;left:4.8px;top:1.8px;width:16px;height:2.2px;border-radius:1.1px;background:#30343c}
-#ledo{left:148.2px;top:17.7px;width:3.6px;height:3.6px;border-radius:50%;background:#3a2a2a;box-shadow:0 0 0 .75px rgba(26,29,36,.6)}
-#led{left:148.2px;top:17.7px;width:3.6px;height:3.6px;border-radius:50%;background:#ff5a4e;opacity:0}
+#port{left:119.3px;top:134.5px;width:25.7px;height:5.9px;border-radius:3px;background:#0a0d0d;box-shadow:0 .4px 0 rgba(255,255,255,.25)}
+#port::after{content:'';position:absolute;left:4.8px;top:1.8px;width:16px;height:2.2px;border-radius:1.1px;background:#303536}
+#ledo{left:148.2px;top:17.7px;width:3.6px;height:3.6px;border-radius:50%;background:#3a2a2a;box-shadow:0 0 0 .75px rgba(25,30,31,.6)}
+#led{left:148.2px;top:17.7px;width:3.6px;height:3.6px;border-radius:50%;background:#e5584b;opacity:0}
 /* the two mic grilles: metal bezel with a warm upper-left highlight, a field of 7.5 px holes on a 14 px grid (1080), the wake ring and ripples */
-.sock{position:absolute;top:16.6px;width:42.6px;height:42.6px;border-radius:50%;background:linear-gradient(135deg,#fff5e8,#9a9da5 50%,#4d5566)}
-.sock::after{content:'';position:absolute;left:2.9px;top:2.9px;width:36.8px;height:36.8px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#5d636e,#3a3f48);box-shadow:inset 1px 1.6px 2.4px rgba(0,0,0,.55),inset 0 0 0 1.1px rgba(0,0,0,.45)}
-.well{position:absolute;top:79.6px;height:31.6px;border-radius:15.8px;background:rgba(32,36,44,.22);box-shadow:inset 0 1.2px 2.2px rgba(0,0,0,.45),inset 0 -.55px 0 rgba(255,247,234,.35)}
-#bdim{left:0;top:0;width:300px;height:146px;background:rgba(52,58,72,.10)}
-.mic{position:absolute;top:16.6px;width:42.6px;height:42.6px;border-radius:50%;background:linear-gradient(135deg,#fff5e8,#9a9da5 50%,#4d5566)}
+.sock{position:absolute;top:16.6px;width:42.6px;height:42.6px;border-radius:50%;background:linear-gradient(135deg,#fff5e8,#999e9f 50%,#4f5658)}
+.sock::after{content:'';position:absolute;left:2.9px;top:2.9px;width:36.8px;height:36.8px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#5d6466,#3a4042);box-shadow:inset 1px 1.6px 2.4px rgba(0,0,0,.55),inset 0 0 0 1.1px rgba(0,0,0,.45)}
+.well{position:absolute;top:79.6px;height:31.6px;border-radius:15.8px;background:rgba(32,37,38,.22);box-shadow:inset 0 1.2px 2.2px rgba(0,0,0,.45),inset 0 -.55px 0 rgba(255,247,234,.35)}
+#bdim{left:0;top:0;width:300px;height:146px;background:rgba(53,60,61,.10)}
+.mic{position:absolute;top:16.6px;width:42.6px;height:42.6px;border-radius:50%;background:linear-gradient(135deg,#fff5e8,#999e9f 50%,#4f5658)}
 .mic::before{content:'';position:absolute;left:-.4px;top:-.4px;width:43.4px;height:43.4px;border-radius:50%;border:.75px solid transparent;border-top-color:rgba(255,243,223,.9);border-left-color:rgba(255,243,223,.5);transform:rotate(-18deg)}
-.mic .g{position:absolute;left:2.9px;top:2.9px;width:36.8px;height:36.8px;border-radius:50%;background:linear-gradient(160deg,rgba(0,0,0,.18),rgba(0,0,0,0) 45%),radial-gradient(circle,#07080b 0 1.35px,rgba(7,8,11,0) 1.55px) 0 0/5.15px 5.15px,#7d828c;box-shadow:inset 0 0 0 1.1px rgba(0,0,0,.5),inset 1px 1.6px 1.6px rgba(0,0,0,.35)}
-.mic u{position:absolute;left:-2.3px;top:-2.3px;width:47.2px;height:47.2px;border-radius:50%;border:1.47px solid #ff5a4e;box-shadow:0 0 9px rgba(255,90,78,.3);opacity:0}
-.mic s{position:absolute;left:0;top:0;width:42.6px;height:42.6px;border-radius:50%;border:1.2px solid #ff5a4e;opacity:0;clip-path:inset(0 0 52% 0)}
-#nm2{left:84px;top:32.4px;font:500 22px/22px var(--m);letter-spacing:.02em;color:#474d58;-webkit-text-stroke:.29px #474d58;text-shadow:0 .37px 0 rgba(255,255,255,.35);white-space:nowrap}
+.mic .g{position:absolute;left:2.9px;top:2.9px;width:36.8px;height:36.8px;border-radius:50%;background:linear-gradient(160deg,rgba(0,0,0,.18),rgba(0,0,0,0) 45%),radial-gradient(circle,#070809 0 1.35px,rgba(7,8,9,0) 1.55px) 0 0/5.15px 5.15px,#7d8385;box-shadow:inset 0 0 0 1.1px rgba(0,0,0,.5),inset 1px 1.6px 1.6px rgba(0,0,0,.35)}
+.mic u{position:absolute;left:-2.3px;top:-2.3px;width:47.2px;height:47.2px;border-radius:50%;border:1.47px solid #e5584b;box-shadow:0 0 9px rgba(229,88,75,.3);opacity:0}
+.mic s{position:absolute;left:0;top:0;width:42.6px;height:42.6px;border-radius:50%;border:1.2px solid #e5584b;opacity:0;clip-path:inset(0 0 52% 0)}
+#nm2{left:84px;top:32.4px;font:500 22px/22px var(--m);letter-spacing:.02em;color:#474e50;-webkit-text-stroke:.29px #474e50;text-shadow:0 .37px 0 rgba(255,255,255,.35);white-space:nowrap}
 /* RECORD (raised until the tap, then pressed 3 px lower with an inset shadow and its LED lit) and TALK (raised) */
-.btn{position:absolute;top:78.8px;height:31.6px;border-radius:15.8px;background:linear-gradient(180deg,#3a3d45,#202329);box-shadow:inset 0 .75px 0 rgba(255,227,192,.55),inset 0 0 0 .55px rgba(168,200,255,.22),0 2.2px 3.5px rgba(0,0,0,.5);font:500 14px/31.6px var(--m);letter-spacing:.04em;color:#f2efed;text-align:center;white-space:nowrap}
-.btn i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:6px;vertical-align:0;background:radial-gradient(circle at 40% 35%,#ffd2cc,#ff5a4e 35%,#b8261c)}
+.btn{position:absolute;top:78.8px;height:31.6px;border-radius:15.8px;background:linear-gradient(180deg,#393e3f,#202425);box-shadow:inset 0 .75px 0 rgba(255,227,192,.55),inset 0 0 0 .55px rgba(175,203,226,.22),0 2.2px 3.5px rgba(0,0,0,.5);font:500 14px/31.6px var(--m);letter-spacing:.04em;color:#f2efed;text-align:center;white-space:nowrap}
+.btn i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:6px;vertical-align:0;background:radial-gradient(circle at 40% 35%,#ffd2cc,#e5584b 35%,#a42a20)}
 #bRec{left:62.5px;width:95px}
 #bTalk{left:172.8px;width:72px}
 /* the lid: smoked glass, the buds seen through it, one diagonal specular, a soft cool reflection, a top rim warm -> cool, cool right edge, warm front edge */
 #lid{left:0;top:0;width:300px;height:53px;border-radius:26px 26px 3px 3px;transform-origin:50% 0;overflow:hidden;
-  background:radial-gradient(ellipse 110px 110px at 86px 7px,rgba(255,233,204,.03),rgba(255,233,204,0)),linear-gradient(180deg,rgba(74,82,98,.96),rgba(43,49,61,.96) 50%,rgba(26,30,38,.96));
-  box-shadow:inset -.75px 0 0 rgba(168,200,255,.45),inset 0 -.75px 0 rgba(255,227,192,.55),0 1.5px 2.5px rgba(0,0,0,.35)}
+  background:radial-gradient(ellipse 110px 110px at 86px 7px,rgba(255,233,204,.03),rgba(255,233,204,0)),linear-gradient(180deg,rgba(76,83,85,.96),rgba(43,50,52,.96) 50%,rgba(26,31,32,.96));
+  box-shadow:inset -.75px 0 0 rgba(175,203,226,.45),inset 0 -.75px 0 rgba(255,227,192,.55),0 1.5px 2.5px rgba(0,0,0,.35)}
 #lid > i{position:absolute;left:17.6px;top:11px;width:264.7px;height:31.6px;border-radius:15.8px;box-shadow:inset 0 0 0 .75px rgba(255,255,255,.12)}
 #lghost i{position:absolute;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05))}
 #lgrain{left:0;top:0;width:300px;height:53px;opacity:.5;background:radial-gradient(circle,rgba(255,255,255,.05) 0 .3px,transparent .5px) 0 0/1.9px 1.7px}
 #lspec{left:0;top:0;width:300px;height:53px;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.13) 50%,rgba(255,255,255,0) 70%) 0 0/420px 53px no-repeat}
-#lcool{left:0;top:0;width:300px;height:53px;background:linear-gradient(200deg,rgba(127,178,255,.11),rgba(127,178,255,.08) 25%,rgba(127,178,255,0) 60%)}
+#lcool{left:0;top:0;width:300px;height:53px;background:linear-gradient(200deg,rgba(152,181,203,.11),rgba(152,181,203,.08) 25%,rgba(152,181,203,0) 60%)}
 #lrimw,#lrimc{left:0;top:0;width:300px;height:30px;border-radius:26px 26px 0 0}
-#lrimw{box-shadow:inset .9px .92px 0 rgba(255,227,192,.75);-webkit-mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,0) 60%);mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,0) 60%)}
-#lrimc{box-shadow:inset -.75px .92px 0 rgba(168,200,255,.45);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 40%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 40%,#000 60%)}
+#lrimw{box-shadow:inset .9px .92px 0 rgba(255,227,192,.75);-webkit-mask-image:linear-gradient(90deg,#000000 40%,rgba(0,0,0,0) 60%);mask-image:linear-gradient(90deg,#000000 40%,rgba(0,0,0,0) 60%)}
+#lrimc{box-shadow:inset -.75px .92px 0 rgba(175,203,226,.45);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 40%,#000000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 40%,#000000 60%)}
 #lrefl{left:40px;top:8px;width:220px;height:34px;border-radius:17px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));opacity:0}
 /* hinge knuckles at both seam ends (2 px warm top highlight, dark base) */
-.kn{position:absolute;top:48.2px;width:12.5px;height:8.1px;border-radius:3px;box-shadow:inset 0 .75px 0 rgba(255,247,234,.7),inset 0 1.9px 0 rgba(255,255,255,.22),inset 0 -.75px 0 rgba(10,11,14,.6)}
+.kn{position:absolute;top:48.2px;width:12.5px;height:8.1px;border-radius:3px;box-shadow:inset 0 .75px 0 rgba(255,247,234,.7),inset 0 1.9px 0 rgba(255,255,255,.22),inset 0 -.75px 0 rgba(9,12,12,.6)}
 /* the transcript card: slides out of the case top; 1 px inner top highlight, REC pill, support-blue rim, 2-layer shadow */
 #panel{left:0;top:-162px;width:300px;height:156px;border-radius:44px;overflow:hidden;
-  background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(255,227,192,.06),rgba(255,227,192,0) 70%),linear-gradient(180deg,#1b1f27,#11141a);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(127,178,255,.22),0 2px 3px rgba(0,0,0,.5),0 22px 34px -18px rgba(0,0,0,.9)}
-#prim{left:0;top:0;width:300px;height:156px;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(168,200,255,.16) 50%,rgba(255,255,255,0) 60%) 0 0/600px 2px no-repeat}
+  background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(255,227,192,.06),rgba(255,227,192,0) 70%),linear-gradient(180deg,#1b2021,#111516);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(152,181,203,.22),0 2px 3px rgba(0,0,0,.5),0 22px 34px -18px rgba(0,0,0,.9)}
+#prim{left:0;top:0;width:300px;height:156px;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(175,203,226,.16) 50%,rgba(255,255,255,0) 60%) 0 0/600px 2px no-repeat}
 #ph{left:22px;top:13px;height:26px;font:600 19px/26px var(--f);color:#f2efed;white-space:nowrap}
 #ph b{display:inline-block;height:22px;margin:2px 10px 0 0;padding:0 8px;border-radius:11px;font:500 14px/22px var(--m);color:#f2efed;letter-spacing:.04em;vertical-align:top;box-shadow:inset 0 0 0 1px rgba(242,239,237,.22)}
 #ph b i{display:inline-block;width:8px;height:8px;border-radius:4px;background:var(--acc);margin-right:6px;vertical-align:0}
 #tick{left:244px;top:8px;width:30px;height:30px;overflow:visible}
 #wave{left:22px;top:42px;width:256px;height:104px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-#wave i{position:absolute;bottom:46px;width:5px;border-radius:3px;background:#ff5a4e}
+#wave i{position:absolute;bottom:46px;width:5px;border-radius:3px;background:#e5584b}
 #rows{left:26px;top:42px;width:252px;height:104px;border-radius:16px}
 .rw{position:absolute;left:0;height:26px;width:252px;font:500 18.5px/26px var(--t);letter-spacing:-.02em;color:rgba(242,239,237,.75);white-space:nowrap;opacity:var(--pk-c,1)}
-.rw b{display:inline-block;width:20px;height:20px;margin:2px 8px 0 0;border-radius:10px;vertical-align:top;background:#2a303b;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);font:700 11px/20px var(--f);text-align:center;color:#f2efed}
+.rw b{display:inline-block;width:20px;height:20px;margin:2px 8px 0 0;border-radius:10px;vertical-align:top;background:#2a3133;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);font:700 11px/20px var(--f);text-align:center;color:#f2efed}
 .rw em{font-style:normal;font-weight:700;color:#f2efed;display:inline-block}
 .rw span{display:inline-block;vertical-align:top}
 #caret{left:0;top:4px;width:2px;height:18px;border-radius:1px;background:#f2efed;opacity:0}
@@ -141,9 +140,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2e
 #nh .nm b{font-weight:800;color:var(--acc)}
 #nh .nm i.up{font-style:normal;font-size:60px;letter-spacing:-.03em}
 #cap{left:30px;top:688px;z-index:9;background:transparent!important;box-shadow:none!important}
-#capbg{left:30px;top:688px;z-index:8;width:34px;background:rgba(18,21,27,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
+#capbg{left:30px;top:688px;z-index:8;width:34px;background:rgba(18,22,23,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
 #cap .pk-w{opacity:0;color:#f2efed}
-#cap .pk-w.key{color:#ff5a4e}
+#cap .pk-w.key{color:#e5584b}
 #band{left:0;top:684px;width:540px;height:56px;background:transparent}
 </style>
 </head>
@@ -207,25 +206,24 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2e
      <div class="btn" id="bRec"><i></i>RECORD</div>
      <div class="btn" id="bTalk">TALK</div>
    </div>
-   <div class="kn" style="left:1.2px;background:#6b717d"></div><div class="kn" style="left:286.3px;background:#555c69"></div>
+   <div class="kn" style="left:1.2px;background:#6b7274"></div><div class="kn" style="left:286.3px;background:#565d5f"></div>
   </div>
  </div>
 </div>
 <svg id="ov" class="a" viewBox="0 0 540 960">
   <g id="arcg">
-  <path id="wg0" d="" fill="none" stroke="rgba(255,90,78,.14)" stroke-width="9" stroke-linecap="butt"/>
-  <path id="wg1" d="" fill="none" stroke="rgba(255,90,78,.14)" stroke-width="9" stroke-linecap="butt"/>
-  <path id="wh0" d="" fill="none" stroke="rgba(255,90,78,.3)" stroke-width="6" stroke-linecap="butt"/>
-  <path id="wh1" d="" fill="none" stroke="rgba(255,90,78,.3)" stroke-width="6" stroke-linecap="butt"/>
-  <path id="wv0" d="" fill="none" stroke="#ff5a4e" stroke-width="2.5" stroke-linecap="butt"/>
-  <path id="wv1" d="" fill="none" stroke="#ff5a4e" stroke-width="2.5" stroke-linecap="butt"/>
+  <path id="wg0" d="" fill="none" stroke="rgba(229,88,75,.14)" stroke-width="9" stroke-linecap="butt"/>
+  <path id="wg1" d="" fill="none" stroke="rgba(229,88,75,.14)" stroke-width="9" stroke-linecap="butt"/>
+  <path id="wh0" d="" fill="none" stroke="rgba(229,88,75,.3)" stroke-width="6" stroke-linecap="butt"/>
+  <path id="wh1" d="" fill="none" stroke="rgba(229,88,75,.3)" stroke-width="6" stroke-linecap="butt"/>
+  <path id="wv0" d="" fill="none" stroke="#e5584b" stroke-width="2.5" stroke-linecap="butt"/>
+  <path id="wv1" d="" fill="none" stroke="#e5584b" stroke-width="2.5" stroke-linecap="butt"/>
   </g>
 </svg>
 <div id="chips" class="a" style="left:0;top:0;width:540px;height:960px"></div>
 </div>
 </div>
 <div id="Lf" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
-<div id="bok" class="a" aria-hidden="true"></div>
 </div>
 <div id="vig" class="a"></div>
 </div>
@@ -556,14 +554,17 @@ var KM = (function(){
   // 5-12% (white over dark reads grey); --hi1..--hi4 are full-saturation thumbnail gradients (KM.VIVID.hi). VIVID.light scales the blooms: kept at 1, since 1.22 added nothing inside
   // the demo box and took the hook's CONTRAST from 4.1 to 3.4:1; the thinner frost on --glass lets the light through the panes instead.
   // Cheap: token values only, no filter (rules-web.md rule 12). Output QA DEMO measures the result on the final MP4.
-  var VIVID = { s: .55, l: 1.3, light: 1, keys: ['pg', 'card', 'raise', 'ctl', 'skel'], lift: ['card', 'raise', 'ctl'],
-    hi: ['linear-gradient(150deg,#8a6bff,#4b2fe0)', 'linear-gradient(150deg,#ff5fae,#b0279b)', 'linear-gradient(150deg,#2fd2ff,#2466f0)', 'linear-gradient(150deg,#ffbf4a,#ff5a5f)'] };
+  // 10 Dec 2026 (design/colour-system.md section 6): tint only. VIVID.s is now a CAP, not a floor: a surface keeps its own hue and lightness and
+  // its HSL saturation is never raised (only held at VIVID.s or less: a dark card about C 0.035 or less in its tint). --hi1..--hi4 are capped at
+  // OKLCH C 0.15 (same hues). Output QA HARMONY judges colour on the final MP4.
+  var VIVID = { s: .3, l: 1.3, light: 1, keys: ['pg', 'card', 'raise', 'ctl', 'skel'], lift: ['card', 'raise', 'ctl'],
+    hi: ['linear-gradient(150deg,#8879dc,#4c4eab)', 'linear-gradient(150deg,#e77aab,#9e478e)', 'linear-gradient(150deg,#2fd2ff,#436fc7)', 'linear-gradient(150deg,#febf4f,#e77371)'] };
   function hsl(hex){ var n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m, h = 0, s = 0;
     if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; } return [h * 60, s, l]; }
   function hex(h, s, l){ var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60) % 6,
     v = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][k];
     return '#' + v.map(function(q){ return ('0' + Math.round(Math.min(1, Math.max(0, q + m)) * 255).toString(16)).slice(-2); }).join(''); }
-  function vivid(col, lift){ if (!/^#[0-9a-f]{6}$/i.test(col)) return col; var q = hsl(col); return hex(q[0], Math.max(q[1], VIVID.s), Math.min(.6, q[2] * (lift ? VIVID.l : 1))); }
+  function vivid(col, lift){ if (!/^#[0-9a-f]{6}$/i.test(col)) return col; var q = hsl(col); return hex(q[0], Math.min(q[1], VIVID.s), Math.min(.6, q[2] * (lift ? VIVID.l : 1))); }   // tint only: saturation held, never raised
   function rgbOf(col){ var n = parseInt(col.slice(1), 16); return (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
   function vividTokens(th){ var o = { name: th.name, c: {}, v: {}, blooms: th.blooms, grade: th.grade }, k;
     for (k in th.c) o.c[k] = VIVID.keys.indexOf(k) < 0 ? th.c[k] : vivid(th.c[k], VIVID.lift.indexOf(k) >= 0);
@@ -1252,25 +1253,24 @@ var PK = (function(){
     preset: preset, place: place, support: support, band: band, tint: tint, audit: audit, fontsReady: fontsReady, presets: PRESETS, current: function(){ return PRE; } };
 })();
 /*premium:end*/
-  var PRE = PK.preset('tech', null, { accent: '#ff5a4e', alert: '#ff5a4e', ground: false,
-    // v2 colour with depth (direction card note 3): support #7fb2ff and the cool fill #a8c8ff, the warm key #ffd9a8 and its rim tints, the lit warm floor, the blue-graphite ground and the drawn materials
-    allow: ['#7fb2ff', '#a8c8ff', '#ffd9a8', '#ffe3c0', '#fff7ea', '#ffe9cc', '#fff5e8', '#fff3df', '#8f7660', '#3b322a', '#3e3a40', '#1f2430', '#4a5f80', '#ece6dd', '#ffd2cc', '#b8261c', '#3a2a2a', '#8f8783', '#4a5262', '#bec8d7', '#506ea0'] });   // the L2 frame system; T6 key: record red (one accent, also the alert)
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ff5a4e' });   // graphite ground with a faint warm key (T1, T6: record red, 150 deg from the last tech key)
-  [['--ink', '#0d1016'], ['--dim', '#b3aba7'], ['--acc', '#ff5a4e']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
+  var PRE = PK.preset('tech', null, { accent: '#e5584b', alert: '#e5584b', ground: false,
+    // v2 colour with depth (direction card note 3): support #98b5cb and the cool fill #afcbe2, the warm key #fdd9ad and its rim tints, the lit warm floor, the blue-graphite ground and the drawn materials
+    allow: ['#98b5cb', '#afcbe2', '#fdd9ad', '#ffe3c0', '#fff7ea', '#ffe9cc', '#fff5e8', '#fff3df', '#8f7660', '#343432', '#3e3a40', '#1f2627', '#476276', '#ece6dd', '#ffd2cc', '#a42a20', '#3a2a2a', '#8f8783', '#4c5355', '#c0c9cb', '#567286'] });   // the L2 frame system; T6 key: record red (one accent, also the alert)
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#e5584b' });   // graphite ground with a faint warm key (T1, T6: record red, 150 deg from the last tech key)
+  [['--ink', '#0d1112'], ['--dim', '#b3aba7'], ['--acc', '#e5584b']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script), 45 words; facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026
   var TEXT = "What if your earbud case took notes? Nothing built a record button into the Ear note case. Press it, and two microphones hear voices sixteen feet away. The Essential app turns it into text. You listen, and every word gets written.", DUR = 17.3;
   var AT = [0.25, 2.87, 6.65, 10.6, 13.85];   // the config's voice.at (draft 5: 41 words, breaths about 1.15 s, the payoff breath 1.5 s, from the measured sentence rates of drafts 1-4)
-  var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
+  var ACC = '#e5584b', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
   var NAMES = ['Notes<b>?</b>', 'Ear (note)', '<i class="up">Up to </i>16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
   var WORDS = ['Friday', 'the deck', 'tonight', 'budget', 'review at 3', 'launch'], NCH = 3, CP, CLIFE = 2.0, CPRE = 1.6;   // the chips: one every CP s, each alive CLIFE s
   var AVY = [280, 320, 360], AVX = 66, LANE = 342, CS0 = 1.36, CS1 = 1.05, CX = 270, CB = 652;   // speakers; the word lane (35.6 % y); the case scale (hook to record, then transcript) about its bottom centre   // the speakers' centres
-  var DUST = [], BOK = []; (function(){ var s = 41; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  var DUST = []; (function(){ var s = 41; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
     // dust in the key light: 6 motes 1.8-3 px (1080) that rise 20-40 px/s, 2 out-of-focus motes 9-14 px; each mote's rise is periodic over the reel (DUR / n), fading to 0 at its wrap
     for (var i = 0; i < 8; i++) { var big = i >= 6; DUST.push({ x: 60 + r() * 420, y: 300 + r() * 380, d: big ? 9 + r() * 5 : 1.8 + r() * 1.2, a: big ? .09 : .3 + r() * .2, n: big ? 2 : 4 + (i % 3), ph: r(), rise: big ? 80 : 170 + r() * 120 }); }
-    [[150, 470, 34, '255,217,168', .10], [930, 560, 46, '127,178,255', .12], [860, 410, 22, '127,178,255', .10], [240, 1520, 40, '127,178,255', .07], [980, 1180, 28, '255,217,168', .08]].forEach(function(q){ BOK.push({ x: q[0] / 2, y: q[1] / 2, d: q[2] + 12, c: q[3], a: q[4], ph: r() * TAU }); }); })();
-  DUST.forEach(function(d){ var e = document.createElement('i'); e.style.width = e.style.height = (d.d / 2).toFixed(2) + 'px'; if (d.d > 5) e.style.background = 'radial-gradient(circle,rgba(255,217,168,1),rgba(255,217,168,0) 70%)'; $('dust').appendChild(e); });
-  BOK.forEach(function(b){ var e = document.createElement('i'); e.style.width = e.style.height = b.d.toFixed(1) + 'px'; e.style.background = 'radial-gradient(circle,rgba(' + b.c + ',1),rgba(' + b.c + ',0) 70%)'; $('bok').appendChild(e); });
+  })();   // the 5 bokeh orbs were removed in the tech re-grade (design/colour-system.md section 5: banned default)
+  DUST.forEach(function(d){ var e = document.createElement('i'); e.style.width = e.style.height = (d.d / 2).toFixed(2) + 'px'; if (d.d > 5) e.style.background = 'radial-gradient(circle,rgba(253,217,173,1),rgba(253,217,173,0) 70%)'; $('dust').appendChild(e); });
   for (var ci = 0; ci < NCH; ci++) { var c = document.createElement('div'); c.className = 'ch'; c.setAttribute('data-pk-chip', ''); c.innerHTML = '<span></span><b></b><b></b><b></b><b></b><b></b>'; $('chips').appendChild(c); }
   var WB = [9, 16, 26, 14, 30, 22, 12, 34, 20, 28, 15, 24, 32, 18, 10, 27, 21, 13, 29, 17, 25, 11, 31, 19, 23, 14, 28, 16, 33, 12, 22, 18, 26, 15, 30, 20, 13, 24, 17, 27, 11, 21, 29, 16, 25, 19, 12, 23];
   WB.forEach(function(h, i){ var b = document.createElement('i'); b.style.left = (10 + i * 4.85).toFixed(1) + 'px'; $('wave').appendChild(b); });
@@ -1327,8 +1327,8 @@ var PK = (function(){
     PK.sweep($('bRec'), A.ptr + .55, { d: 1.1, alpha: .22 });   // softer: the 0.8 s / .4 band flickered on the RECORD letters (draft 4, near 5 s)
     // ---- record: the tap ring on RECORD (no hand), the light and both mics, the voice waves, the 16 ft dimension ----
     PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 10, out: A.tap + 1.6 });
-    PK.pulse($('bRec').firstChild, A.rec, { color: '#ff5a4e', width: 2, host: $('base'), grow: 2.2 });
-    PK.pulse($('m0'), A.mics, { color: '#ff5a4e', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: '#ff5a4e', width: 2, host: $('base') });
+    PK.pulse($('bRec').firstChild, A.rec, { color: '#e5584b', width: 2, host: $('base'), grow: 2.2 });
+    PK.pulse($('m0'), A.mics, { color: '#e5584b', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: '#e5584b', width: 2, host: $('base') });
     ['wv', 'wh', 'wg'].forEach(function(q, i){ PK.drawOn($(q + '0'), { at: A.vo + .06 * i, d: .9, out: A.dimOut + .7, outD: .3 }); PK.drawOn($(q + '1'), { at: A.vo + .12 + .06 * i, d: .9, out: A.dimOut + .7, outD: .3 }); });   // the arcs fade out (0.6 s) before they retract unseen   // a bold 5 px line (1080) over a soft red glow
     // ---- text: the panel slides up out of the case; the waveform becomes the transcript lines; rows 3 and 4 write themselves ----
     PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan + .45, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
@@ -1354,7 +1354,7 @@ var PK = (function(){
     KM.mark($('chips'), 'tree', 'a tick as each word leaves a speaker'); KM.mark($('avs'), 'tree', 'the talking rings ride the word ticks'); KM.mark($('ov'), 'tree', 'the wave swish, the dimension draw');
     KM.mark($('kick'), 'self', 'the product name, static');
     KM.mark($('nm'), 'tree', 'a tick on each title roll'); KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('bg'), 'self', 'static ground'); KM.mark($('lp'), 'self', 'ambient light');
-    KM.mark($('pool'), 'self', 'ambient light'); KM.mark($('dust'), 'tree', 'back layer'); KM.mark($('bok'), 'tree', 'front layer');
+    KM.mark($('pool'), 'self', 'ambient light'); KM.mark($('dust'), 'tree', 'back layer');
     KM.mark($('cam'), 'self', 'the camera layers'); KM.mark($('set'), 'self', 'the set'); ['Lb', 'Lh', 'Lf'].forEach(function(id){ KM.mark($(id), 'self', 'camera layer'); });
     [A.ch1, A.ch2, A.ch3, A.ch4].forEach(function(t, i){ micro(t, 140, 17 + i, .06); });
     for (var k = Math.ceil(-CPRE / CP); k * CP < DUR; k++) { var sp = k * CP; if (sp >= 0 && modeOf(sp) >= 0 && true) micro(sp + .05, 60, 15 + (k % 4), .035); }
@@ -1407,7 +1407,6 @@ var PK = (function(){
     $('pool').style.opacity = (.9 + .1 * recOn).toFixed(3); $('poolw').style.opacity = (.35 + .65 * recOn * (1 - .5 * proof)).toFixed(3); $('poolc').style.opacity = (.5 * proof).toFixed(3);
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j], c = u * d.n + d.ph, f = c - Math.floor(c), rise = (10 + 8 * d.ph) * DUR / d.n;   // rises 20-40 px/s (1080); fades to 0 at its wrap
       el.style.transform = 'translate(' + (d.x + 6 * Math.sin(TAU * c * .5)).toFixed(2) + 'px,' + (d.y - rise * (f - .5)).toFixed(2) + 'px)'; el.style.opacity = (d.a * Math.pow(Math.sin(Math.PI * f), 1.5)).toFixed(3); });
-    [].forEach.call($('bok').children, function(el, j){ var b = BOK[j]; el.style.transform = 'translate(' + (b.x - b.d / 2 + 4 * Math.sin(TAU * u * 2 + b.ph)).toFixed(2) + 'px,' + (b.y - b.d / 2 + 3 * Math.sin(TAU * u * 3 + b.ph)).toFixed(2) + 'px)'; el.style.opacity = (b.a * 1.2 * (.8 + .2 * Math.sin(TAU * u * 2 + b.ph))).toFixed(3); });
     // ---- the case: it rises out of its own shadow from before frame 0; breathes 0.4 % on a 3.2 s sine; each word-dot entering the right mic nudges it 1.6 px / 0.25 deg (0.3 s) ----
     var bt = t < DUR - .5 ? t : mix(.55, 0, P(t, DUR - .5, DUR)), sk = EZ(P(bt, -.55, .55));
     var br = 1 + .004 * Math.sin(TAU * t / 3.2) * live;
@@ -1435,11 +1434,11 @@ var PK = (function(){
     var on = SE(P(t, A.rec - .1, A.rec + .25)) * (1 - SE(P(t, A.loop, A.loop + .3))), pr = SE(P(t, TP, TP + .12)) * (1 - SE(P(t, A.loop, A.loop + .3)));
     var lum = on * (.85 + .15 * (.5 + .5 * Math.cos(TAU * (t - A.rec) / 1.2))), bloom = 1 + .55 * kick(t, TP, .5);
     var rb = $('bRec'); rb.style.top = (78.8 + 1.1 * pr).toFixed(2) + 'px';
-    rb.style.background = 'linear-gradient(180deg,' + KM.mixCol('#3a3d45', '#16181d', pr) + ',' + KM.mixCol('#202329', '#2a2d34', pr) + ')';
-    rb.style.boxShadow = 'inset 0 .75px 0 rgba(255,227,192,' + (.55 * (1 - pr)).toFixed(3) + '),inset 0 0 0 .55px rgba(168,200,255,' + (.22 * (1 - pr)).toFixed(3) + '),inset 0 1.5px 3px rgba(0,0,0,' + (.6 * pr).toFixed(3) + '),inset 0 -.55px 0 rgba(255,255,255,' + (.18 * pr).toFixed(3) + '),0 ' + (2.2 * (1 - pr)).toFixed(2) + 'px 3.5px rgba(0,0,0,.5)';
-    rb.firstChild.style.boxShadow = '0 0 ' + (9.6 * bloom * Math.max(lum, .001)).toFixed(2) + 'px ' + (1.5 * lum).toFixed(2) + 'px rgba(255,90,78,' + (.45 * lum).toFixed(3) + ')';
+    rb.style.background = 'linear-gradient(180deg,' + KM.mixCol('#393e3f', '#16191a', pr) + ',' + KM.mixCol('#202425', '#292e2f', pr) + ')';
+    rb.style.boxShadow = 'inset 0 .75px 0 rgba(255,227,192,' + (.55 * (1 - pr)).toFixed(3) + '),inset 0 0 0 .55px rgba(175,203,226,' + (.22 * (1 - pr)).toFixed(3) + '),inset 0 1.5px 3px rgba(0,0,0,' + (.6 * pr).toFixed(3) + '),inset 0 -.55px 0 rgba(255,255,255,' + (.18 * pr).toFixed(3) + '),0 ' + (2.2 * (1 - pr)).toFixed(2) + 'px 3.5px rgba(0,0,0,.5)';
+    rb.firstChild.style.boxShadow = '0 0 ' + (9.6 * bloom * Math.max(lum, .001)).toFixed(2) + 'px ' + (1.5 * lum).toFixed(2) + 'px rgba(229,88,75,' + (.45 * lum).toFixed(3) + ')';
     // the status LED pinhole: red while recording, same pulse
-    $('led').style.opacity = lum.toFixed(3); $('led').style.boxShadow = '0 0 5px 1.5px rgba(255,90,78,.4)';
+    $('led').style.opacity = lum.toFixed(3); $('led').style.boxShadow = '0 0 5px 1.5px rgba(229,88,75,.4)';
     // ---- the mics: wake in turn (left, then right 0.15 s later); each flashes 1 -> 1.15 as its arc arrives (and the right one as each word-dot arrives); ripples from the arc's arrival while recording ----
     [0, 1].forEach(function(j){ var m = $('m' + j), mk = SE(P(t, A.mics + .15 * j, A.mics + .15 * j + .6)) * (1 - SE(P(t, A.txt + .2, A.txt + .8))), fl = flashAt(t, j ? A.arr1 : A.arr0, .25);
       var wu = m.querySelector('u'); wu.style.opacity = (mk * (.7 + .3 * Math.sin(TAU * t * .9 + j * 1.3))).toFixed(3); wu.style.transform = 'scale(' + (1 + .15 * fl).toFixed(4) + ')';
@@ -1450,17 +1449,17 @@ var PK = (function(){
     var ag = Math.max(IO(P(t, A.ch4 - .2, A.ch4 + .5)) * (1 - IO(P(t, A.loop, A.loop + .5))), IO(P(t, A.lid - .3, A.lid + .3)) * (1 - IO(P(t, A.shut + .6, A.shut + 1.1))));
     for (i = 0; i < 3; i++) { var ring = 0, fl2 = 0; for (var k = Math.ceil(-CPRE / CP) - 3; k * CP <= t + .01; k++) { if (((k % 3) + 3) % 3 !== i || modeOf(k * CP) < 0) continue; ring = Math.max(ring, bump(t, k * CP - .15, .7)); fl2 = Math.max(fl2, kick(t, k * CP - .15, .5)); }
       var av = $('av' + i); av.style.opacity = ((.55 + .05 * Math.sin(TAU * t / 2.6 + i * 2.1) * live + .45 * ring) * (1 - ag)).toFixed(3); av.style.transform = 'scale(' + ((1 - .4 * ag) * (1 + .06 * ring)).toFixed(4) + ')'; av.style.visibility = ag > .995 ? 'hidden' : 'visible';
-      var avu = $('av' + i).querySelector('u'); avu.style.opacity = (.9 * ring).toFixed(3); av.style.background = 'rgba(' + (28 + 52 * fl2).toFixed(0) + ',' + (32 + 22 * fl2).toFixed(0) + ',' + (41 + 18 * fl2).toFixed(0) + ',1)'; }
+      var avu = $('av' + i).querySelector('u'); avu.style.opacity = (.9 * ring).toFixed(3); av.style.background = 'rgba(' + (27 + 53 * fl2).toFixed(0) + ',' + (33 + 21 * fl2).toFixed(0) + ',' + (35 + 24 * fl2).toFixed(0) + ',1)'; }
     // ---- the words: they leave a speaker (from its ring edge) every CP s; before RECORD they dissolve (lost, in key-light dust), then they fly into the right mic, then into the transcript ----
     var used = 0, kids = $('chips').children;
     for (var kk = Math.ceil((t - CLIFE) / CP); kk * CP <= t && used < NCH; kk++) { var sp = kk * CP, md = modeOf(sp); if (md < 0) continue; var uu = (t - sp) / CLIFE; if (uu < 0 || uu > 1) continue;
       var ch = kids[used++], wd = WORDS[((kk % WORDS.length) + WORDS.length) % WORDS.length], pth = chipPath(kk, uu, md, WW[wd] || 120); if (md === 0 && sp > A.quiet) pth.o *= SE(P(t, A.loop, A.loop + .35));
       var dot = !!pth.dot; if (dot) wd = ''; if (ch.firstChild.textContent !== wd) ch.firstChild.textContent = wd;
-      if (LAST['cd' + used] !== dot) { LAST['cd' + used] = dot; ch.style.padding = dot ? '0' : ''; ch.style.width = dot ? '10px' : ''; ch.style.height = dot ? '10px' : ''; ch.style.borderRadius = dot ? '5px' : ''; ch.style.background = dot ? '#ff5a4e' : ''; ch.style.boxShadow = dot ? '0 0 8px rgba(255,90,78,.4)' : ''; }
+      if (LAST['cd' + used] !== dot) { LAST['cd' + used] = dot; ch.style.padding = dot ? '0' : ''; ch.style.width = dot ? '10px' : ''; ch.style.height = dot ? '10px' : ''; ch.style.borderRadius = dot ? '5px' : ''; ch.style.background = dot ? '#e5584b' : ''; ch.style.boxShadow = dot ? '0 0 8px rgba(229,88,75,.4)' : ''; }
       var grow = dot ? 1 : mix(.6, 1, E.out3(P(uu, 0, .12))), drift = dot ? 0 : 3 * Math.sin(kk * 1.3 + uu * 5) * (1 - pth.grey), rot = dot ? 0 : 1.5 * Math.sin(kk * 2.1 + uu * 4);
       ch.style.visibility = pth.o > .002 ? 'visible' : 'hidden'; ch.style.opacity = pth.o.toFixed(3);
       ch.style.transform = 'translate(' + (pth.x - (dot ? 5 : 10) + drift).toFixed(2) + 'px,' + (pth.y - (dot ? 5 : 20)).toFixed(2) + 'px) rotate(' + rot.toFixed(3) + 'deg) scale(' + (pth.s * grow).toFixed(4) + ')'; ch.style.transformOrigin = '0 50%';
-      ch.style.color = 'rgba(' + KM.mixCol('#f2efed', '#8f8783', pth.grey).slice(4, -1) + ',.8)'; ch.style.boxShadow = dot ? ch.style.boxShadow : 'inset 0 0 0 1px ' + (pth.red ? '#ff5a4e' : 'rgba(242,239,237,.28)');
+      ch.style.color = 'rgba(' + KM.mixCol('#f2efed', '#8f8783', pth.grey).slice(4, -1) + ',.8)'; ch.style.boxShadow = dot ? ch.style.boxShadow : 'inset 0 0 0 1px ' + (pth.red ? '#e5584b' : 'rgba(242,239,237,.28)');
       [].forEach.call(ch.querySelectorAll('b'), function(b, j){ var dd = pth.dust; b.style.opacity = (dd > 0 ? .55 * Math.sin(Math.PI * dd) * (1 - dd) : 0).toFixed(3); b.style.left = (ch.offsetWidth * (.18 + .16 * j) + 22 * dd * (j - 2) * .6).toFixed(1) + 'px'; b.style.top = (18 - 28 * dd * (1 + .2 * ((j * 3) % 5))).toFixed(1) + 'px'; }); }
     for (; used < NCH; used++) kids[used].style.visibility = 'hidden';
     // ---- the transcript: the waveform runs while it records; rows 3 and 4 write themselves (a soft wipe with a caret), the rows lift 4 px as each writes, its frame-0 word lands red with a 3 px rise and a 14 % scale settle ----
@@ -1470,7 +1469,7 @@ var PK = (function(){
       sp2.style.clipPath = t < A.txt ? '' : 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)'; $('r' + j).querySelector('b').style.opacity = (t < A.txt ? 1 : cl(w * 4)).toFixed(3);
       if (!LAST['emx' + j]) LAST['emx' + j] = [(em.offsetLeft + em.offsetWidth) / sp2.offsetWidth, sp2.offsetWidth];
       var land = t < A.txt ? 1 : SE(P(w, LAST['emx' + j][0] - .12, LAST['emx' + j][0])), tl = t0 + .8 * LAST['emx' + j][0];
-      em.style.color = t >= A.txt && land >= .5 && t < A.loop - .02 ? '#ff5a4e' : '#f2efed';   // lands red (a solid step: the audit allows no mixed tints)
+      em.style.color = t >= A.txt && land >= .5 && t < A.loop - .02 ? '#e5584b' : '#f2efed';   // lands red (a solid step: the audit allows no mixed tints)
       em.style.transform = 'translateY(' + (1.5 * (1 - land)).toFixed(2) + 'px) scale(' + (1 + .14 * kick(t, tl, .35)).toFixed(4) + ')';
       if (t >= t0 && t < t0 + 1.1 && t >= A.txt) { cw = j; cx = 28 + sp2.offsetWidth * w; cy = 26 * j + 4; } });
     $('caret').style.opacity = cw < 0 ? 0 : (.5 + .5 * Math.cos(TAU * t * 2.2)).toFixed(3); if (cw >= 0) $('caret').style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px)';
