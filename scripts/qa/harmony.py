@@ -137,9 +137,11 @@ def check_frames(F, fps, pal, rows=None, css_w=540):
 
 
 def check_stills(imgs, pal, box=None):
-    from PIL import Image
     hues = palette_hues(pal)
-    F = [np.asarray(Image.open(p).convert('RGB').resize((270, 480), Image.BOX)) for p in imgs] if isinstance(imgs[0], str) else imgs
+    if isinstance(imgs[0], str):   # file paths need Pillow; arrays (the test's fixtures) do not (the pipeline runner has numpy only)
+        from PIL import Image
+        imgs = [np.asarray(Image.open(p).convert('RGB').resize((270, 480), Image.BOX)) for p in imgs]
+    F = imgs
     return judge([measure(f, hues, box) for f in F])
 
 
