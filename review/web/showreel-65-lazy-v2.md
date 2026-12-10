@@ -333,3 +333,7 @@ LOCKED: 12 of 13 hold (11 still breaks for the glitch frames, item 1). Optional 
 
 Owner chat ruling, 10 Dec night (option C): the pair's 3D turn is a direction target (card line 3), not on the locked list; a flat 2D tilt keeps its meaning (the pair still turns through the holds, 0.1 deg and 0.15 % scale per turn degree, level at frame 0 and at the loop) and restraint favours it. Applied in scripts/explainer/lazy2.html (hero transform). Locked lines unchanged.
 PREFLIGHT-ALL: PASS b201f5f1 (showreel-65-lazy-v2, 44 s)
+
+## Builder, option C result (10 Dec night): FAILED, worse
+- Draft runs 48527007695 (2D tilt with scale: EDGES FAIL, my error, scale pushed the pair into the top border) and 48528938873 (2D tilt, rotate only, preflight-all PASS b201f5f1): the real Draft FAILS EDGES (content on the top 2 % border 3.0-7.2 s and 9.8-11.3 s) because from 3.0 s a large stale copy of the whole pair is drawn behind and over the headline for the rest of the reel (review/web/showreel-65-lazy-v2.draft-crop30-11.4-11.8-2dtilt.jpg). So on the runner ANY non-identity transform on #hero corrupts the tile cache, 3D or 2D; before 3 s (no transform) it is clean. The local capture is clean for all variants.
+- Next (untried, needs the owner chat's go): no transform on #hero at all (a flat pair, the turn dropped; the camera on #world is fine, it is clean from 0 s). Branch HEAD currently holds the 2D tilt (worse than 88729c00).
