@@ -158,3 +158,4 @@ VERDICT: READY to render with draft 9's picture. Item 3 (hook) accepted as POLIS
 FACTS/SAFETY: pass. "Up to 16 ft." on screen matches the source; Nothing and "Ear (note) + Essential" are text only, no logo; the case is a generic drawing; no date; transcript lines are invented examples.
 ENHANCE: open on a first move: the lid hinge ticks and two words are already dissolving at 0.0 s, so the viewer sees the problem before the title is read.
 (Committed by the owner chat for the reviewer session, whose push was blocked.)
+DRAFT 10 (run 48475439400): PASS 5de5e2e5 (PACE 2.60 words/s, ENDING: the last word ends at 15.8 s, 1.5 s before the end). review/tech/showreel-tech-ear-note.draft.md committed; PREFLIGHT-ALL: PASS 5de5e2e5 matches.
