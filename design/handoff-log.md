@@ -3027,3 +3027,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 10 Dec 2026 - reviewer, showreel-65-lazy draft pass
 - Judged the draft of run 48456196850 on frames against the direction card and mini-ports: PREMIUM 6/10, COMPOSITION 7/10, DRAFT REVIEW: FIX (5 items) in review/web/showreel-65-lazy.md. Pass 2 (final) waits for the owner chat's message.
 - `npm run check` ran every test green here but ended with `html-validate: not found` (the tool is not installed in this session), so that last step did not run.
+
+## 10 Dec 2026, 11:15 IST - owner chat (Thu 10): today's three reels
+- Web showreel-65-lazy: CRITIC READY (v1), unhidden; second render (3 parts) after the first stalled on the GitHub runner. Turns Out showreel-c3-map-heads-up: CRITIC READY, unhidden (waivers PACE gap rule, GRADE, LOOK by the owner chat). Tech showreel-tech-ear-note: draft 11 PASS ba0dd0f5 (tick pinned), render 2 running; reviewer pass 2 to follow.
+- Mistakes: the owner chat skipped tech and Turns Out before 13:30 without asking; the client overruled both (open-items 15). The first Turns Out render was refused by the gate (PREFLIGHT-ALL FAIL on GRADE before the waiver): check the gate locally before every dispatch.
+- Lessons: open-items 16 (time scripts to the real voice first), 17 (child sessions cannot push), 18 (3-part renders). Commit trailers today carried a model name in the sign-off line; from now on owner-chat commits omit it (CLAUDE.md: no model names in commits).

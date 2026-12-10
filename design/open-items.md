@@ -61,6 +61,10 @@ Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builde
 | 10 | Turns Out first sentence up to 9 words (rule V3; was 6). | 9 Dec | Wed 16 Dec | Check pace and reach on the week's Turns Out reels. |
 | 11 | Week plan Wed 9 - Tue 15 Dec. | 8 Dec | Mon 14 Dec | Draft next week's plan with the reach audit; client approves it before Wed 16. |
 | 12 | 4th channel idea (ref 28), on hold. | 8 Dec | Wed 16 Dec | Ask the client: still on hold? |
+| 15 | Only the client skips a reel before the 13:30 cut-off (client 10 Dec: "Who's giving you authority to skip?"). The owner chat may stop extra drafts at a cap, but it asks the client before calling a skip; the 13:30 rule itself is unchanged. | 10 Dec | Fri 11 Dec (fold into runbook-studio) | Write it into runbook-studio and the builder brief. |
+| 16 | Script timing against the real voice BEFORE the first draft (10 Dec: tech and Turns Out needed 5-11 drafts on PACE, pauses and a masked last word). The evening build runs the voice check on every script line and keeps effect cues off the last word. | 10 Dec | Fri 11 Dec | Check the Thu 10 evening build did it; then add it to builder-brief step 3. |
+| 17 | Reviewer and builder sessions often cannot push (permission refusal), so the owner chat commits their blocks (10 Dec: 4 times, 20-40 min each). | 10 Dec | Fri 11 Dec | Find out why the push is refused and fix it for child sessions. |
+| 18 | GitHub render runner stalls: web lazy's 1-part render hung 100 min on 10 Dec (local capture 13 min). Renders now go as 3 parts by default for reels at 60 fps. | 10 Dec | Wed 16 Dec | Keep the 3-part default if no more stalls. |
 
 ## Closed
 - 10 Dec: open-items 1 (chain restarted: refs + market 16:23, refs check 16:53, stall check now 2-hourly with the cost check), 3 (weekly reach audit Wed 04:51, sonnet, about $3), 6 (19:41 evening build), 6b (morning check 04:45; the 04:11 task disabled because a fresh session per firing has no repo and no session tools; all tasks now bound to the owner chat). 
