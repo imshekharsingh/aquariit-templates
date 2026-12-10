@@ -17,7 +17,7 @@ detail values are in it; copy them, do not eyeball them).
 - 9.6 s (after the turn): the trees, pond, lamps and puck all hold still while the caption swaps; only the text changes: not ALIVE in the hold, caption not live.
 - 15.9 s (payoff): the lamps are tiny dots, the cobalt path is a pale band, the gate is a dark mark with no shadow; the ground is the same flat paper as frame 0: weak COLOUR and DEPTH at the moment that should feel best.
 
-## A. LOCKED (v1 approved points plus owner-chat rulings; a v2 change may not break any; builder and reviewer write "LOCKED: n of 18 hold")
+## A. LOCKED (v1 approved points plus owner-chat rulings; a v2 change may not break any; builder and reviewer write "LOCKED: n of 19 hold")
 1. Story and script: CLEAR v4 + draft-5 last line, 6 sentences, 47 words; voice af_heart, voice.at 0.05 / 3.18 / 6.04 / 8.80 / 12.62 / 15.42, gap 0.75 / 0.8 / 0.62 / 0.9 / 0.6; DUR 19.4 s; the owner chat's PACE pause waiver stands only for these same timings.
 2. Sound: v1's 52 cues and bed 0.4 ducked; nothing in the 0.6 s before sentences 2-6; footsteps and gate riser/chime off the last line. New cues for new motion (section D) are allowed only where they keep that 0.6 s rule.
 3. NO person, figure or hand: the walker is the location puck (design/safety.md 13; v1 card). "Figures" in the v2 brief = the puck, sign, trees, hedge, pond, lamps and gate here.
@@ -36,6 +36,7 @@ detail values are in it; copy them, do not eyeball them).
 16. Facts: Levine 1982 and Levine, Marchon and Hanley 1984 as in the config; no number or date on screen.
 17. Support colour (owner chat ruling, 10 Dec): the moss material ramp plus the warm key light; no third accent hue.
 18. Payoff caption (owner chat ruling on LOOK fix 1, 10 Dec): the spoken line is unchanged; the caption splits at the spoken onsets into "through the" then "open gate." (3 words at most per chunk), "gate" in cobalt with the underline on the second chunk.
+19. Palette (owner chat ruling, 10 Dec, ground rule 1; the colour study's Turns Out "Spruce and saffron", design/colour-system.md section 4, replaces the cream paper and ground options A/B/C): lines 4, 10, 11, 17 and 18 and rules-c3 L2/C1 keep their MEANING (the lead marks the route and the answer, the alert marks "wrong"; two semantic accents only; support = the park's material ramp plus the warm key); only their hexes move: ground #071718 / #142828 / #253d3b; lead saffron #e3ad4b on dark (#8f5d04 on the light pill and the light print; pucks, route, lamps, rings, "your way.", "gate."), lamps glow warm; alert terracotta #c45e3d fills, #d27255 type on dark ("wrong", "?", compass N stays the alert); support sage #89a17c ramp (park greens #334e27 / #6d895e / #98b486 / #bdd0ae, water #5b7e8c); ink cream #f5eee0 on the ground; the pill stays light #faf7f1 with ink #0f1e1d (line 5's layout unchanged). Carries A-C and line 18 stand.
 
 ## B. COLOUR (deliberate palette on the light paper ground; VIBRANCY must pass without a waiver)
 | role | hex | where (scene object) | share / contrast |
