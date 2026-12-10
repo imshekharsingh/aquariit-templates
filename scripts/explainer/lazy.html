@@ -26,7 +26,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #hl{left:60px;top:122px;width:420px;height:64px;overflow:hidden;z-index:6}
 #hl div{position:absolute;left:0;top:0;width:420px;text-align:center;font:800 50px/64px var(--f);letter-spacing:-.045em;color:#17181c;white-space:nowrap}
 #hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}#hl s{color:rgba(23,24,28,.45);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(23,24,28,.45)}
-#hero{left:46px;top:196px;width:448px;height:516px}
+#hero{left:46px;top:214px;width:448px;height:516px}
 #heat{left:-30px;top:-20px;width:346px;height:556px;border-radius:60px;background:radial-gradient(closest-side,rgba(192,49,58,.3),rgba(192,49,58,.1) 60%,rgba(192,49,58,0));pointer-events:none}
 #phone{left:0;top:0;width:286px;height:516px;z-index:2}
 #scr{position:absolute;left:9px;top:9px;width:268px;height:498px;overflow:hidden;z-index:1}
@@ -45,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 .pp{position:absolute;left:0;top:0;width:122px;height:100px}
 .pp svg{position:absolute;left:43px;top:32px;width:36px;height:36px}
 .im{position:absolute;left:0;top:0;width:122px;height:100px}
-.im svg{position:absolute;left:0;top:0;width:122px;height:100px;filter:saturate(.8)}
+.im svg{position:absolute;left:0;top:0;width:122px;height:100px;filter:saturate(.75)}
 .nm{position:absolute;left:2px;top:106px;font:600 18px/24px var(--t);color:#1c1d21;white-space:nowrap}
 .pr{position:absolute;right:2px;top:106px;font:700 18px/24px var(--t);color:#1c1d21;white-space:nowrap}
 #ftr{position:absolute;left:0;top:456px;width:268px;height:42px;border-top:2px solid #ece9e3;background:#fbfaf8}
@@ -54,7 +54,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #pnl{left:300px;top:0;width:148px;height:516px;z-index:2}
 #pin{position:absolute;left:6px;top:6px;width:136px;height:504px;border-radius:30px;pointer-events:none}
 #plb{position:absolute;left:0;top:14px;width:148px;text-align:center;font:500 18px/22px var(--m);letter-spacing:.06em;color:#6b6e76}
-#num{position:absolute;left:0;top:38px;width:148px;text-align:center;white-space:nowrap;font:800 42px/50px var(--f);letter-spacing:-.04em;color:#17181c}
+#num{position:absolute;left:0;top:38px;width:148px;text-align:center;white-space:nowrap;font:800 30px/50px var(--f);letter-spacing:-.04em;color:#17181c}
 #num small{font:700 18px/22px var(--f);letter-spacing:0;margin-left:3px}
 #bar{position:absolute;left:14px;top:94px;width:120px;height:8px;border-radius:4px;background:#e6e2da;overflow:hidden}
 #barf{position:absolute;left:0;top:0;width:120px;height:8px;border-radius:4px;background:var(--red);transform-origin:0 50%}
@@ -69,14 +69,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 .pill b{display:block;margin-top:6px;font:800 32px/38px var(--f);letter-spacing:-.03em}
 .pill em{display:block;font:600 18px/24px var(--t);font-style:normal;color:#4a4d55;white-space:nowrap}
 #pu{top:380px}#pu b{color:var(--red)}
-#pw{top:380px}#pw b{color:var(--acc)}
+#pw{top:424px;left:14px;width:120px}#pw b{color:var(--acc)}
 #code{left:72px;top:440px;width:396px;height:112px;z-index:7;padding:18px 0 0 30px;font:500 24px/38px var(--m);letter-spacing:-.02em;color:#e9ebf0;white-space:nowrap}
 #code i{font-style:normal;color:#9aa0ab}#code b{font-weight:500;color:#b7a6ff}
 #ctag{position:absolute;right:16px;top:12px;font:500 18px/22px var(--m);color:#9aa0ab}
 #cap span{display:inline-block;margin-right:.24em}
 #fe{left:0;top:0}
-#cap{left:28px;top:731px;max-width:452px;z-index:10}
-#band{left:0;top:725px;width:540px;height:58px;background:transparent}
+#cap{left:28px;top:741px;max-width:452px;z-index:10}
+#band{left:0;top:737px;width:540px;height:50px;background:transparent}
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <div id="band" class="a" data-band></div>
-<div id="cap" class="a pk-cap" data-subs></div>
+<div id="cap" class="a pk-cap" style="padding-top:4px;padding-bottom:4px" data-subs></div>
 <script>
 (function(){
 /*kitmotion:begin*/
@@ -1140,7 +1140,7 @@ var PK = (function(){
   // ---- the shop page: our own drawn products (no brand); 7 rows of 2 in the phone, 20 rows of 2 on the map ----
   var PR = [
     ['Mug', '$24', '#f3e3d3', '#c9774a', '<rect x="40" y="34" width="34" height="40" rx="7" fill="url(#gA)"/><path d="M74 44h5a7 7 0 0 1 0 14h-5" fill="none" stroke="#a85f39" stroke-width="5"/><path d="M50 20c-3 5 3 7 0 12M62 20c-3 5 3 7 0 12" fill="none" stroke="#c9b3a2" stroke-width="2.4" stroke-linecap="round"/>'],
-    ['Lamp', '$89', '#e5e9f2', '#3f5f9e', '<path d="M44 22h34l8 26H36z" fill="url(#gA)"/><rect x="58" y="48" width="5" height="26" rx="2" fill="#2f3440"/><rect x="44" y="72" width="34" height="6" rx="3" fill="#2f3440"/>'],
+    ['Lamp', '$89', '#e5e9f2', '#8c857b', '<path d="M44 22h34l8 26H36z" fill="url(#gA)"/><rect x="58" y="48" width="5" height="26" rx="2" fill="#2f3440"/><rect x="44" y="72" width="34" height="6" rx="3" fill="#2f3440"/>'],
     ['Vase', '$36', '#e6efe4', '#5d8f62', '<path d="M52 44c-8 10-8 22 0 30h18c8-8 8-20 0-30z" fill="url(#gA)"/><path d="M61 44c-2-12-10-18-14-24M61 44c2-10 10-16 16-20" fill="none" stroke="#4d7a4f" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="46" cy="20" rx="6" ry="3.5" fill="#6fa073"/><ellipse cx="78" cy="23" rx="6" ry="3.5" fill="#6fa073"/>'],
     ['Fern', '$18', '#eef0e0', '#6f8a3c', '<path d="M46 56h30l-4 20H50z" fill="#c4794f"/><path d="M61 56c-4-14-16-22-22-24M61 56c0-16 2-26 0-34M61 56c4-14 16-22 22-24" fill="none" stroke="url(#gA)" stroke-width="7" stroke-linecap="round"/>'],
     ['Kettle', '$58', '#f1e7dc', '#8a8f99', '<path d="M42 74c-4-20 4-34 19-34s23 14 19 34z" fill="url(#gA)"/><path d="M46 44c4-14 26-14 30 0" fill="none" stroke="#2f3440" stroke-width="4"/><path d="M80 56l10-8" stroke="#6f747d" stroke-width="6" stroke-linecap="round"/>'],
@@ -1261,14 +1261,15 @@ var PK = (function(){
     if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = ko < 1 ? prev : ''; hlKey = key; }
     $('h0').style.transform = 'translateY(' + ((1 - kin) * 64).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - ko).toFixed(3);   // no descender left at the clip edge
     // ---- the photos (phone and map), the meter, the count ----
-    var mb = 0, n = 0, sc = scrollAt(t), H = heat(t);
+    var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4)));
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
       var M = MT[j], col = M.row < 3 ? 'rgba(42,44,49,.7)' : (t < A.fix || t >= A.loop + .3) ? 'rgba(192,49,58,.3)' : 'rgba(91,62,240,.35)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
+      M.el.style.opacity = M.row >= 15 ? (1 - pwVis).toFixed(3) : 1;   // the -75 % card docks on the panel's inner bottom: the rows under it step away
       M.el.style.background = k <= .001 ? '#e3dfd7' : k >= .999 ? col : 'linear-gradient(90deg,' + col + ' ' + (k * 100).toFixed(1) + '%,#e3dfd7 ' + (k * 100).toFixed(1) + '%)';
       if (j < 14) { var im = TL[j]; im.style.clipPath = 'inset(0 0 ' + ((1 - k) * 100).toFixed(2) + '% 0)'; im.style.visibility = k <= .001 ? 'hidden' : 'visible'; } }
     var fixedK = t < A.fix ? 0 : t < A.loop ? IO(P(t, A.fix, A.fix + .75)) : 1 - IO(P(t, A.loop, DUR));
     var nv = mb.toFixed(1); if (nv !== nKey) { $('nv').textContent = nv; nKey = nv; } if (String(n) !== cKey) { $('cv').textContent = n; cKey = String(n); }
-    var numCol = fixedK > .5 ? ACC : H > .25 ? RED : '#17181c';   // palette steps only: ink, then red while hot, violet after the reload
+    var numCol = fixedK > .5 ? '#17181c' : H > .25 ? RED : '#17181c';   // palette steps only: ink, then red while hot, violet after the reload
     $('num').style.color = numCol;
     $('barf').style.transform = 'scaleX(' + cl(mb / 12).toFixed(4) + ')'; $('barf').style.background = fixedK > .5 ? ACC : RED;
     $('pg').style.transform = 'translateY(' + (-sc).toFixed(2) + 'px)';
