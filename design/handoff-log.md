@@ -3153,3 +3153,16 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - design/studio/scorecard.md: evening rows for web 65-lazy-v2, tech ear-note-v2, c3 map-heads-up-v2 and a roll-up (Scriptwriter weakest).
 - .claude/skills/studio-scriptwriter v2 (pauses 1.0 s / 1.1 s ceiling, last word heard on 3 of 3 sample runs, retry cost written first); daily.md upgrade log line.
 - design/refs-report-2026-12-10.md and a design/references.md note: search found no measurable refs (unmeasured candidates only). No renders, no subagents.
+
+## 10 Dec 2026, night - web 65-lazy-v3: the picture rebuilt on cause, travel, reaction (client's direct ask; builder stopped at its $30 cap)
+- New scene scripts/explainer/lazy3.html + config lazy3.json (story, script, voice, voice.at, captions, facts, post text, bed from v2), direction card
+  review/web/showreel-65-lazy-v3.direction.md (per-line cause / travel / reaction against ref 27), review file with LOCKED 1-11, hidden captions.json
+  entry, calm-check exemption (same family as the v2 rebuilds).
+- Drafts: 48545577676 (FAIL PACE, HUE, VARIETY), 48549421163 the retry (FAIL PACE, HUE, VARIETY 63 % on the real voice; 47 % locally on the simulated
+  voice). One dispatch (48548730986) cancelled mid-run when local preflight found TEXT-CLEAR touches. PACE and HUE asked of the owner chat (no waiver
+  written). No GATE line, no render.
+- Next: owner rulings on PACE / HUE; the VARIETY fix timed on the real words.json (review file "Draft 2"); a third draft needs the owner's go.
+- Lessons: (1) run preflight-all before every dispatch (it cost a cancelled run). (2) A 60 fps local capture (seek.mjs with the config's fps, blur 1)
+  + `output-qa.py --only flicker` finds one-frame jumps the 30 fps draft hides: boolean colour switches, objects that vanish on arrival, kicks with no
+  attack. (3) VARIETY measured on the simulated voice reads 10-15 points better than on the real voice: time designed views from the real words.
+

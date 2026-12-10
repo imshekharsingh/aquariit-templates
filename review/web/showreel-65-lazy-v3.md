@@ -29,3 +29,33 @@ Why v3 (client, 10 Dec, on v2): "who says there's good motion in it? where's the
   caption band (BAND) on the first stills, so it was dropped.
 - Products: v2's drawn products (3+ details each) on sand tiles, reused as art; each now reacts on arrival (wipe in top-down, drop with overshoot,
   glint, arrival ring, screen bloom where it lands).
+- Draft 1 fixes: one-frame jumps found on a local 60 fps capture (scripts/showreel/seek.mjs at the config's 60 fps, blur 1, then
+  `output-qa.py --only flicker`): packets vanished on landing, the arc, rim light and stage mood flipped brick -> blue in one frame at the fix,
+  the landing kicks rose in one frame, the finger and the volley flew too fast. Now: packets fade on landing with a comet streak and a softer speed
+  curve, colours blend over 0.7 s, kicks have a 50 ms attack, the finger travels 0.85 s, the scroll back starts 0.5 s before the loop. Peak
+  one-frame flicker on the 60 fps capture 17.2 -> 8.7. The jumps that remain are the counters' digit steps (dial MB, "N / 40", "N below").
+  FLICKER is a WARN on web.
+- VARIETY: two designed views added (the dial comes forward 1.45x for the volley; a spotlight dims the stage round the rows below the fold on
+  "never see" and round the near zone on "waits"), plus the big centre code card and the big browser windows.
+
+## Draft 1 (builder, 10 Dec, run 48545577676, commit b28da65, real voice)
+DRAFT 1: FAIL 1ae55a6b PACE -> Scriptwriter (the locked script's 1.44 s pause, as on v1 and v2: owner ruling asked); HUE -> Art director (the
+colour system's lead blue, 215 deg, 9 deg from 63-tel: owner ruling asked); VARIETY -> Motion designer (63 %, limit 60 %: fixed by design, see above).
+Passed: HARMONY, BULK (dark shop page), LOUD, ENDING, DEAD, POP, CALM, BLACKBG, SPREAD, EDGES. WARN FLICKER (see above), N4, N5, N14, FOCUS.
+
+## Draft 2 (builder, 10 Dec, run 48549421163, commit 0b10efa, real voice; the one retry)
+A dispatch of run 48548730986 (6036e1e) was cancelled by the builder while running: local preflight-all then found TEXT-CLEAR touches (the big
+dial over the count and the fold tag, the arc head's glow on the MB digits, the card over "MB", the windows over the count, the chips over "near");
+fixing them changed the fingerprint, so the retry was spent on the fixed scene (lesson: preflight-all BEFORE the dispatch, as the gatekeeper skill says).
+DRAFT 2: FAIL 41b1cd05 PACE -> Scriptwriter (owner ruling asked); HUE -> Art director (owner ruling asked); VARIETY -> Motion designer: 63 % on the
+real voice (12 of 19 seconds like frame 13) against 47 % on the local simulated voice: the real words are closer together, so the designed views
+(dial forward from "They" to "before", the spotlights) are shorter than on the local timing. Fix for the next session (needs a third draft: owner's go):
+time the big views from the real words.json (dial forward from "They" until the finger lands; the spotlight from "you never" to "They"; the big card
+from "Add" to "photos"), check VARIETY locally with the Draft's words.json, then the draft.
+Local after the fixes: PREFLIGHT-ALL fails only OQA-HUE (TEXT CLEAR ok, SAFE ZONE ok, OVERLAP none, BAND clear, FLOW cuts 0 / dead runs none /
+strobes 0, ELEMENT SOUND 97 %). No GATE line: the gate cannot pass (PACE, HUE, VARIETY). No waiver written by the builder. Render not dispatched.
+Money: the builder stopped at its $30 cap (estimate) after the retry draft; the client's $50 budget for this reel covers the next session.
+LOCKED: 11 of 11 hold (builder): 1 script and voice untouched; 2 frame 0 packets in flight and the dial in brick; 3 captions word by word (v2 code);
+4 the dial's MB is the one hero number; 5 HARMONY passes; 6 last frame = frame 0 (19.35 s still); 7 everything grows out of something on screen;
+8 TEXT CLEAR ok; 9 cause / travel / reaction per line (direction card table); 10 no transform on #pg or #hero (the page moves by top); 11 cues
+in key-word windows lowered to micro level, none from "dev" to 0.3 s after it (scene filter on window.CUES).
