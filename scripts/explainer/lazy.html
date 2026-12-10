@@ -68,7 +68,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 .pill{position:absolute;left:11px;width:126px;height:78px;border-radius:16px;text-align:center;z-index:5}
 .pill b{display:block;margin-top:6px;font:800 32px/38px var(--f);letter-spacing:-.03em}
 .pill em{display:block;font:600 18px/24px var(--t);font-style:normal;color:#4a4d55;white-space:nowrap}
-#pu{top:380px}#pu b{color:var(--red)}
+#pu{top:424px;left:14px;width:120px}#pu b{color:var(--red)}
 #pw{top:424px;left:14px;width:120px}#pw b{color:var(--acc)}
 #code{left:72px;top:440px;width:396px;height:112px;z-index:7;padding:18px 0 0 30px;font:500 24px/38px var(--m);letter-spacing:-.02em;color:#e9ebf0;white-space:nowrap}
 #code i{font-style:normal;color:#9aa0ab}#code b{font-weight:500;color:#b7a6ff}
@@ -1200,7 +1200,7 @@ var PK = (function(){
     // beat 5: the payoff: "3.0 MB, not 12", the -75 % pill grows out of the meter, a sweep on "browser", a pulse on the chip on "send"
     A.h4 = Math.max(LOADK[1].t + .95, S[4] - .25); A.pw = Math.max(A.h4 + .45, ATN('supports', 1, A.h4 + .6) - .2); A.sw2 = Math.max(A.pw + .9, ATN('send', 1, A.pw + 1)); A.end = V.end;
     A.up = Math.min(A.pw + 1.55, DUR - 1.65); A.pay = [[A.up, -2], [A.up + 1.6, 1]].filter(function(q){ return q[0] + .8 < DUR - .8; });   // after the pill: the page scrolls back up and down again; every photo is already there, the meter stays at 3.0 MB   // after the last word the page scrolls back up two rows: the photos are already there, the meter stays at 3.0 MB
-    A.loop = DUR - .6; A.loop2 = DUR - .75;   // the hook headline is back in place by 19.1 s: the loop frame = frame 0 (composition review 7)
+    A.loop = DUR - .6; A.loop2 = DUR - .65;   // the hook headline is back in place by 19.1 s: the loop frame = frame 0 (composition review 7)
     CAM = KM.rig({ x: 270, y: 480, z: 1, drift: 0 });
     HL = [[0, 'Why load all <r>40</r>?'], [A.h1, 'All <r>40</r>, at once'], [A.h2, 'loading=&quot;<b>lazy</b>&quot;'], [A.h3, "Loads when <b>near</b>"], [A.h4, '<b>3.0</b> MB, not <s>12</s>'], [A.loop2, 'Why load all <r>40</r>?']];
     KM.bugs([A.bug1, A.bug2], { g: .3, lag: .02 });
@@ -1257,11 +1257,11 @@ var PK = (function(){
     t = Math.max(0, Math.min(DUR, t));
     KM.lights(t, CAM.at(t), true);
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
-    var t0h = hi ? HL[hi][0] : -1, ko = hi ? E.inOut3(P(t, t0h, t0h + .18)) : 1, kin = hi ? EASE(P(t, t0h + .2, t0h + .45)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (ko < 1 ? 1 : 0);
+    var t0h = hi ? HL[hi][0] : -1, ko = hi ? E.inOut3(P(t, t0h, t0h + .25)) : 1, kin = hi ? EASE(P(t, t0h + .1, t0h + .45)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (ko < 1 ? 1 : 0);
     if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = ko < 1 ? prev : ''; hlKey = key; }
     $('h0').style.transform = 'translateY(' + ((1 - kin) * 64).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - ko).toFixed(3);   // no descender left at the clip edge
     // ---- the photos (phone and map), the meter, the count ----
-    var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4)));
+    var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = Math.max(IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4))), IO(P(t, A.unseen, A.unseen + .75)) * (1 - IO(P(t, A.fix - .75, A.fix - .25))));   // both cards share one docked slot
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
       var M = MT[j], col = M.row < 3 ? 'rgba(42,44,49,.7)' : (t < A.fix || t >= A.loop + .3) ? 'rgba(192,49,58,.3)' : 'rgba(91,62,240,.35)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
       M.el.style.opacity = M.row >= 15 ? (1 - pwVis).toFixed(3) : 1;   // the -75 % card docks on the panel's inner bottom: the rows under it step away

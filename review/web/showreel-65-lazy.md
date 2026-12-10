@@ -46,3 +46,6 @@ Stills: review/web/showreel-65-lazy.stills.jpg (cover + 11 beats on the simulate
 Builder composition score per frame: 7.5-8 on beat frames (one violet hero number, two-colour map, device pair, light pill on one axis); mid-swap frames (headline out/in, 0.45 s) and the declared loop are transitions, not posters.
 Local: EMPTY FRAMES none, STATIC STRETCH none, SUBJECT FILL 63 %, HOOK BUG 0.55 / 1.90 s ok, TEXT FIT ok, SAFE ZONE ok, OVERLAP none, BAND clear, FLOW cuts 0 / dead runs none / strobes 0, ELEMENT SOUND 54 of 54, PK_PROBLEMS empty, page errors none.
 STILLS CHECK: APPROVED (builder, 2026-12-10): stills and detail stills match the approved style frame and targets a-j with the composition review's fixes. Waiting for the owner chat's VISUAL GRADE and "DETAIL STILLS: APPROVED".
+VISUAL GRADE: PASS 2026-12-10 (owner chat, 8/10)
+DETAIL STILLS: APPROVED 2026-12-10 (owner chat), with fixes 1-2 applied in the draft
+Draft fixes applied (builder): 1 headline always on: the swap is now an overlap (old out 0-0.25 s, new in 0.1-0.45 s, so the band is never empty); the loop swap starts at 18.75 s, so "3.0 MB, not 12" holds through 18.8 s; 2 "34 never seen" docks in the same slot as the -75 % card (panel inner bottom, 16 px inset, inner width), the rows under it step away while it shows.
