@@ -1,5 +1,7 @@
 # Review: showreel-65-lazy-v2 (web; the 65-lazy redesign under design/ground-rules.md; post slot set by the owner chat)
 
+WAIVED: BULK HUE (owner chat 10 Dec, on the critic's round-2 advice: BULK = 0-7.5 s only, the shop page's light header and nav strip on the dark stage; HUE = the red fault, locked line 5)
+
 Story, script (CLEAR), facts, voice timings and sound are 65-lazy's (review/web/showreel-65-lazy.md); only the look and motion are redesigned.
 Scene scripts/explainer/lazy2.html, config scripts/explainer/lazy2.json (voice.at from 65-lazy draft 3's measured lines).
 
@@ -105,3 +107,42 @@ LOCKED: 13 of 13 hold (builder): 9 contact shadow now visible on the warm floor;
 - Critic round-1 fixes 1-8: ALL applied in round 2 (see "Builder, round 2" above). Open: (a) the critic's round-2 confirm of LOOK + OPENING (last round under ground rule 5); (b) one 1.1 s gap at 7.4-8.5 s (code card read) against the 0.8 s target: needs a larger visible action there or the critic's ruling; (c) BULK waiver for what still fails 0-7.5 s (owner chat), HUE waiver line (owner chat, granted); (d) then the confirming Draft, preflight-all, reviewer on the draft, ONE render.
 - Commands: local checks `node scripts/showreel/stills.mjs scripts/explainer/lazy2.json <out>`; local draft `npm run draft -- scripts/explainer/lazy2.json --out <dir>`; counts `python3 -I scripts/qa/action-count.py <draft mp4>`; text clear `node scripts/preflight-all.mjs showreel-65-lazy-v2`; real Draft: `gh api -X POST repos/imshekharsingh/aquariit-templates/actions/workflows/draft.yml/dispatches -f ref=claude/lazy-v2 -f 'inputs[config]=scripts/explainer/lazy2.json'`.
 - Lessons: patch the scene with exact-string python replacements and re-run PK_PROBLEMS after each; never end a line with a // comment followed by code; the counters miss small actions (a ring, a caret), so a gap needs an object-sized move.
+
+## LOOK + OPENING REVIEW, ROUND 2 (critic, 10 Dec 2026, commit 6a51170)
+Evidence: my own renders of scripts/explainer/lazy2.json at 6a51170: full quality 0-3 s at 60 fps (frames 0.0 and 2.5 s at 1080x1920) and the whole reel as a preview at 10 fps (19.4 s); strips of 8.6-9.4 s at 10 fps and 14.8-16.6 s at 5 fps; scripts/qa/action-count.py; pixel values read under the devices.
+
+LOOK + OPENING REVIEW R2 (critic, 10 Dec): PREMIUM 7/7/6 /10 (t 0.0, 2.5, 9.2, 15-16.5 s), COMPOSITION 7/10 (t 2.5, 8, 15 s); LOCKED: 13 of 13 hold (line 9 only just, see 2)
+VERDICT: FIX (1 BLOCKING). No third look round is needed: the builder applies the list below and I check it on the DRAFT.
+
+My numbers against the builder's:
+- First 3 s: 3.60 things moving at once (builder 3.47), still share 0.00, no gap over 1 s (longest 0.8 s). Agrees: the opening is now alive.
+- Whole reel: 1.74 at once (builder 1.69). ONE gap over 1 s, but at 14.9-16.5 s (1.6 s, the "3.0 MB, not 12" payoff hold), NOT at 7.4-8.5 s. On my render the code-card read has no gap.
+- So the gap that exists is 1.6 s, over the ALIVE limit of 1.5 s. What fills it is the -0 -> -75 % count in a small part of the panel. That is motion, but the counter does not see a new action, and at phone size the frame reads as a hold.
+
+Fixes from round 1, checked on frames:
+1. Hero builds from frame 0: DONE. At 0.0 s the panel is about 45 % behind the phone and slides out; the dots and the meter react.
+2. No object static across the reel: MOSTLY DONE. The 3D turns, the scroll, the dimmed page and the counter all read now. Left over: the 1.6 s gap above.
+3. Edge finish: MOSTLY DONE. A violet rim on both frames can be seen at phone size; the amber floor pool reads (floor RGB 46,37,20 at y 1640 vs 11,9,7 lower down). The contact shadow is there but thin: luminance 8-9 under the frames vs 15-19 for the ground, about 10 px tall. Locked 9 only just holds.
+4. Detailed drawing: NOT DONE. The tiles are now tinted (DEMO passes), but the products are the same size (mug about 110 px tall at 1080, target 150) and drawn the same. Every tile is the SAME amber (not the 8-12 % mix of each product's own colour I asked for), which also lowers the contrast of the brown mug and the gold candle. This is the client's own note ("detailed drawn approach on objects").
+5. "40/40 photos" clearance: DONE (about 22 px).
+6. Caption at frame 0 and glass pill: DONE ("Why does" lit at 0.0 s).
+7. Violet halo you can see at phone size: PARTLY. The panel screen is now deep violet, which works; the ground behind the pair is still almost black.
+8. The "40" reacting to the dots: I cannot confirm it from the frames. I will check it on the draft.
+
+FIX (4 items):
+1. BLOCKING. Products: 1.4x their size today (mug about 150 px tall at 1080); each gets 3+ drawn details (a specular highlight, a shaded side, a rim or texture line); each tile is tinted with its own product's colour (8-12 % mix) instead of one shared amber. The contrast between a product and its tile must be at least 3:1. DEMO must still pass. -> Art director
+2. POLISH. Contact shadow: 16-24 px tall, 70-90 % of each device's width, centre luminance at most 6 against the ground's 15-19 (today 8-9 over about 10 px). -> Art director
+3. POLISH. Payoff hold 14.9-16.5 s: no gap over 1.2 s. Either start the scroll back to the top 0.4 s earlier (it starts about 16.0 s today) or make the -75 % badge land at 15.6 s with a scale settle (1.12 -> 1.0) and a bloom pulse on the panel. -> Motion designer
+4. POLISH. The code card exit at about 9.1-9.3 s: the code text fades out before the card, so an empty dark card slides over the page for about 0.2 s. The text and the card fade together; no frame shows the card without its text. -> Motion designer
+
+What still keeps it from 8: the products are still simple icons on one-tone tiles, next to mini-ports' lit metal hero.
+
+WAIVERS:
+- BULK (still fails 0-7.5 s): justified now. The page is warmed and the tiles are tinted. What is left is the shop page's header and nav strip, a true design choice for a light shop page on a dark stage. The flatness that is left lives in the products (fix 1), not in the page, so the waiver does not hide it. Grant it, scoped to 0-7.5 s.
+- DEMO: passes (0.36); no waiver needed.
+- HUE: grant, as in round 1 (the red fault is locked line 5).
+- The 1.1 s gap the builder reports at 7.4-8.5 s (code card read): acceptable if it is there on the real-voice draft. A reading hold with the caret blinking is a deliberate pause, and it is under 1.5 s. It does not show on my render. The gap I do see is 1.6 s at 14.9-16.5 s: that one is not acceptable as is (fix 3).
+
+## OWNER CHAT (10 Dec, after critic round 2)
+- Waivers granted as the critic advised: BULK (0-7.5 s only, the shop page's header and nav strip) and HUE (the red fault, locked line 5). DEMO passes, no waiver. See the WAIVED line at the top.
+- Next session (fresh, small context; starts only on the client's budget yes): apply the critic's FIX list above (fix 1 blocking), then the confirming Draft, the Gatekeeper's "GATE: READY TO RENDER" line, ONE render (parts=3), and the critic confirms the draft and final.
