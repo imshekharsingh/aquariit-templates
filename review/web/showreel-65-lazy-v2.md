@@ -268,3 +268,11 @@ MEASURED (local draft, fake voice): onsets per second 3 2 6 1 2 5 5 4 3 2 5 3 3 
 critic); picture moving at once 1.82. DEMO 0.37, CALM 2.7 % / 4.6 % (was 4.8), VIBRANCY PASS. Second 1 has 2 onsets locally (target 3).
 LOCKED: 13 of 13 hold (builder): 2 frame 0 still pouring and racing; 10 last frame = frame 0 (camera 1.0 at both ends); 12 VIBRANCY no waiver.
 PREFLIGHT-ALL: PASS 25d75ac5 (showreel-65-lazy-v2, 40 s)
+
+## Draft 3 (Gatekeeper, 10 Dec, run 48500432399, commit 460d815, real voice; the owner chat's go for this one draft)
+DRAFT: PASS 25d75ac5, the same fingerprint as PREFLIGHT-ALL PASS 25d75ac5. DEMO 0.37, VIBRANCY 14.8 %, LOUD -14.0 LUFS / -2.8 dBTP PASS; PACE,
+CALM, BULK, HUE waived (owner chat); FLICKER WARN (declared fast moves: pouring, drain, scrolls, loop).
+Action count on the draft MP4: picture moving at once 1.82; onsets per second 2 3 6 1 3 6 3 2 2 3 3 4 3 4 7 7 4 0 7 1; gaps over 1 s:
+7.2-8.5 s and 16.6-18.0 s (both accepted by the critic); the hook's 0.1-1.5 s gap is gone (second 0: 2 onsets, second 1: 3).
+review-gate --name showreel-65-lazy-v2 passes locally (exit 0; story-gate warnings only). Render not dispatched by the builder.
+GATE: READY TO RENDER 25d75ac5
