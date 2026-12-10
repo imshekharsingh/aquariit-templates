@@ -199,7 +199,6 @@ waiver; 13 TEXT CLEAR ok (78 moments), SAFE ZONE ok, OVERLAP none.
 18. Element sound (web): PASS: ELEMENT SOUND: 241 of 242 animated elements have a cue (100%): ok (no cue: #motes.a)
 
 PREMIUM: animation 7/10 (t 0.0 build, 9.2 card read, 15.6-16.6 payoff settle and lifts), cleanliness 7/10 (t 2.5, 9.2, 15.6: one axis, text clear, own-hue tiles), premium 7/10 (t 2.5 detailed products and contact shadow, 15.6 payoff) (builder self-check, round 3; the critic judges the draft)
-PREFLIGHT-ALL: PASS 52d1416e (showreel-65-lazy-v2, 42 s)
 
 ## Draft 1 (Gatekeeper, 10 Dec, run 48495943640, commit 572d9ea, real voice)
 DRAFT 1: FAIL 52d1416e PACE -> Scriptwriter (pause 1.44 s, limit 1.2; pauses 1.44, 1.20, 1.04, 1.40; the locked CLEAR script and 65-lazy's voice.at,
@@ -252,4 +251,20 @@ PREFLIGHT-ALL PASS 52d1416e (same fingerprint). node scripts/review-gate.mjs --n
 warnings only). Render not dispatched by the builder: the owner chat dispatches the one render; the critic confirms the draft and the final.
 Note: the critic's DRAFT REVIEW above (FIX, 2 blocking) landed in parallel. The scripted gate passes for 52d1416e, but the critic's fixes come
 before the render; applying them changes the fingerprint and needs a third draft (over the cap: the owner chat's go).
-GATE: READY TO RENDER 52d1416e
+GATE (superseded by the critic draft-review pass below): 52d1416e
+
+## Builder, critic draft-review pass (10 Dec, owner chat's go: one pass, one draft)
+1. BLOCKING tiles: ONE warm family, hue 28-47 deg (mug 28, clock 30, kettle 32, vase 36, chair 40, lamp 44, candle 46, fern 47), S 0.40 top to
+   0.45 bottom; none near the fault red or the lead violet. The grey products got their own colour (lamp navy #2e4a73, kettle teal #2f6f73, vase
+   #3d7f47), every product at S 0.50+. Product body to tile contrast 3.5-6.1:1. DEMO 0.37 PASS (S 0.30-0.38 tiles measured 0.31: raised inside the
+   family, not the hue spread).
+2. BLOCKING hook: the opening camera pull-back (1.03 -> 1.0 over 0.9 s) moved the whole frame, so the counter booked 0-0.9 s as camera time and no
+   reaction read as new; the camera is now held at 1.0 (the loop end matches, last frame = frame 0). Filled map rows flash 20 % brighter in
+   bursts at 0.4 / 0.8 / 1.2 s; the battery drops in 4 steps (0.15-1.35 s). The 4 px phone nudge was tried and taken back: it kept the whole phone
+   active, which dropped the onsets to 0 in second 0 (local).
+3. POLISH headline swap: the old line's opacity goes 1 -> 0 over 0.07 s (40 % of its 0.18 s slide); the new words start at +0.1 s, so no frame
+   has both above 25 %. Locked 7's 0.5 s stagger unchanged.
+MEASURED (local draft, fake voice): onsets per second 3 2 6 1 2 5 5 4 3 2 5 3 3 4 7 7 3 1 6 1; gaps over 1 s: 16.5-17.9 only (accepted by the
+critic); picture moving at once 1.82. DEMO 0.37, CALM 2.7 % / 4.6 % (was 4.8), VIBRANCY PASS. Second 1 has 2 onsets locally (target 3).
+LOCKED: 13 of 13 hold (builder): 2 frame 0 still pouring and racing; 10 last frame = frame 0 (camera 1.0 at both ends); 12 VIBRANCY no waiver.
+PREFLIGHT-ALL: PASS 25d75ac5 (showreel-65-lazy-v2, 40 s)
