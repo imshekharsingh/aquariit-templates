@@ -35,7 +35,7 @@
 .stv .chipS{position:absolute;left:336px;top:500px;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
 .stv .chipS b{color:#D93A22;font-weight:700}
 .stv .mg{position:absolute;left:53px;top:272px;width:434px;height:216px;border-radius:20px;overflow:hidden;pointer-events:none}
-.stv .gb{position:absolute;left:466px;top:530px;width:34px;height:68px;border-radius:6px;overflow:hidden;pointer-events:none}
+.stv .gb{position:absolute;left:441px;top:528px;width:42px;height:54px;border-radius:3px;overflow:hidden;pointer-events:none}
 .stv .jm{position:absolute;left:258px;top:552px;width:24px;height:24px;pointer-events:none}
 /*css:end*/
 /*board:begin*/
@@ -54,7 +54,7 @@
   // the park (world px of the 540x960 frame; screen up = SOUTH, the way the walker faces): a tile lying on the paper, a T junction J,
   // the left branch ends in a hedge, the right branch runs to a gate in the fence, the stem runs back the way you came
   // 10 Dec composition review: sign and park share the side edges x 9-91 %, the park ends above the caption band (73 %), the walker puck is 2x
-  var J = [270, 564], TILE = { x: 49, y: 512, w: 442, h: 190 }, W0 = [270, 607], MS = .88, MC = [270, 380], PR = 22, MPR = 30, BUMPX = 133, GATEX = 416;
+  var J = [270, 564], TILE = { x: 49, y: 512, w: 442, h: 190 }, W0 = [270, 607], MS = .88, MC = [270, 380], PR = 22, MPR = 30, BUMPX = 133, GATEX = 390;
   var LAMPS = [[330, 592], [380, 592], [430, 592]], TREES = [[398, 650, 22], [346, 684, 12], [214, 686, 11], [196, 528, 10], [150, 527, 8]];
   function rnd(s){ var x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); }
   function f1(v){ return (+v).toFixed(1); }
@@ -82,20 +82,32 @@
       '<clipPath id="cprint' + id + '"><rect x="53" y="272" width="434" height="216" rx="20"/></clipPath>' +
       '<filter id="bs' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>' +
       '<filter id="bl' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>' +
-      '<filter id="bx' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>'; }
+      '<filter id="bx' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>' +
+      '<linearGradient id="earth' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7254"/><stop offset="1" stop-color="#5f4d36"/></linearGradient>' +
+      '<linearGradient id="cyl' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f2125"/><stop offset=".3" stop-color="#5a5e65"/><stop offset=".45" stop-color="#6c7078"/><stop offset=".75" stop-color="#2e3136"/><stop offset="1" stop-color="#1a1c1f"/></linearGradient>' +
+      '<radialGradient id="glow' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf6" stop-opacity=".62"/><stop offset=".6" stop-color="#fffdf6" stop-opacity=".22"/><stop offset="1" stop-color="#fffdf6" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="bevel' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>' +
+      '<radialGradient id="water' + id + '" cx=".45" cy=".4" r=".62"><stop offset="0" stop-color="#9cc8de"/><stop offset=".7" stop-color="#6a9fbd"/><stop offset="1" stop-color="#4d7f9e"/></radialGradient>' +
+      '<linearGradient id="sky' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<filter id="ins' + id + '" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter></defs>'; }
   // the park itself, drawn once for the ground (rich) and once for the map print (flat print colours, ink edges)
   function park(id, isMap){ var h = '', T = TILE;
-    if (!isMap) h += mshadow(T.x, T.y, T.w, T.h, 24, id);
+    if (!isMap) h += mshadow(T.x, T.y + 11, T.w + 6, T.h, 24, id) +
+      '<rect x="' + (T.x + 6) + '" y="' + (T.y + 11) + '" width="' + T.w + '" height="' + T.h + '" rx="24" fill="url(#earth' + id + ')"/>' +
+      '<rect x="' + (T.x + 3) + '" y="' + (T.y + 5.5) + '" width="' + T.w + '" height="' + T.h + '" rx="24" fill="#6f5a40"/>' +
+      '<path d="M' + (T.x + 30) + ' ' + (T.y + T.h + 6) + ' L' + (T.x + T.w - 14) + ' ' + (T.y + T.h + 6) + '" stroke="rgba(40,28,14,.35)" stroke-width="1.2" stroke-dasharray="2 7"/>';
     h += '<rect x="' + T.x + '" y="' + T.y + '" width="' + T.w + '" height="' + T.h + '" rx="24" fill="' + (isMap ? '#d6e2b8' : 'url(#lawn' + id + ')') + '"' + (isMap ? ' stroke="' + INK + '" stroke-width="2.6"' : '') + '/>';
     if (!isMap) { h += '<g opacity=".38">'; for (var i = 0; i < 110; i++) { var gx = T.x + 14 + rnd(i) * (T.w - 28), gy = T.y + 12 + rnd(i + 300) * (T.h - 24), ga = (rnd(i + 600) - .5) * .8;
         h += '<path d="M' + f1(gx) + ' ' + f1(gy) + ' l' + f1(Math.sin(ga) * 5) + ' ' + f1(-Math.cos(ga) * 5) + '" stroke="#7f945f" stroke-width="1.2" stroke-linecap="round"/>'; } h += '</g>';
       h += '<rect x="' + (T.x + .75) + '" y="' + (T.y + .75) + '" width="' + (T.w - 1.5) + '" height="' + (T.h - 1.5) + '" rx="23.25" fill="none" stroke="rgba(255,252,236,.7)" stroke-width="1.5"/>';
       h += '<rect x="' + T.x + '" y="' + T.y + '" width="' + T.w + '" height="' + T.h + '" rx="24" fill="url(#fall' + id + ')" pointer-events="none"/>'; }
     // the pond
-    h += '<ellipse cx="150" cy="652" rx="54" ry="26" fill="' + (isMap ? '#a9cde0' : 'url(#pond' + id + ')') + '"' + (isMap ? ' stroke="' + INK + '" stroke-width="1.8"' : ' stroke="rgba(70,110,130,.5)" stroke-width="2"') + '/>';
-    if (!isMap) h += '<path d="M116 642 Q140 633 166 638" stroke="rgba(255,255,255,.7)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M150 662 Q168 659 182 662" stroke="rgba(255,255,255,.4)" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    if (!isMap) h += '<ellipse cx="150" cy="652" rx="58" ry="30" fill="#e7dcc0" stroke="rgba(120,100,70,.45)" stroke-width="1.2"/>';
+    h += '<ellipse cx="150" cy="652" rx="54" ry="26" fill="' + (isMap ? '#a9cde0' : 'url(#water' + id + ')') + '"' + (isMap ? ' stroke="' + INK + '" stroke-width="1.8"' : ' stroke="rgba(70,110,130,.5)" stroke-width="2"') + '/>';
+    if (!isMap) h += '<ellipse cx="150" cy="652" rx="54" ry="26" fill="none" stroke="rgba(30,60,80,.35)" stroke-width="3" filter="url(#bx' + id + ')"/><ellipse cx="146" cy="646" rx="34" ry="9" fill="url(#sky' + id + ')" transform="rotate(-8 146 646)"/><path d="M116 642 Q140 633 166 638" stroke="rgba(255,255,255,.7)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M150 662 Q168 659 182 662" stroke="rgba(255,255,255,.4)" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
     // the gravel paths: the stem back the way you came, the cross branch from the hedge to the gate
     var pf = isMap ? '#fffaf0' : 'url(#grav' + id + ')', pe = isMap ? INK : '#cfc09e', pw = isMap ? 2 : 2;
+    if (!isMap) h += '<path d="M252 702 L252 580 L53 580 L53 548 L487 548 L487 580 L288 580 L288 702 Z" fill="rgba(60,50,25,.28)" transform="translate(1.2 2.2)" filter="url(#bx' + id + ')"/>';
     h += '<path d="M252 702 L252 580 L53 580 L53 548 L487 548 L487 580 L288 580 L288 702 Z" fill="' + pf + '" stroke="' + pe + '" stroke-width="' + pw + '" stroke-linejoin="round"/>';
     if (!isMap) { h += '<g fill="#b9a882" opacity=".55">'; for (var k = 0; k < 120; k++) { var px, py; if (k < 80) { px = 60 + rnd(k + 900) * 424; py = 551 + rnd(k + 950) * 26; } else { px = 256 + rnd(k + 900) * 28; py = 583 + rnd(k + 950) * 116; }
         h += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="' + f1(.7 + rnd(k + 70) * .9) + '"/>'; } h += '</g>';
@@ -105,17 +117,22 @@
       '<circle cx="' + (l[0] + 2) + '" cy="' + (l[1] + 3) + '" r="6.5" fill="rgba(40,30,12,.35)" filter="url(#bx' + id + ')"/><circle cx="' + l[0] + '" cy="' + l[1] + '" r="6" fill="#3a3c40"/><circle cx="' + l[0] + '" cy="' + l[1] + '" r="3.6" fill="#d9d4c6"/><path d="M' + (l[0] - 3.5) + ' ' + (l[1] - 3) + ' A5 5 0 0 1 ' + (l[0] + 2) + ' ' + (l[1] - 5) + '" stroke="rgba(255,255,255,.7)" stroke-width="1.2" fill="none"/>'; });
     // the fence along the right edge, with the gate posts
     if (isMap) h += '<path d="M483 516 L483 546 M483 582 L483 698" stroke="' + INK + '" stroke-width="2.4" stroke-dasharray="6 4"/>';
-    else { h += '<path d="M484 516 L484 545 M484 583 L484 698" stroke="rgba(0,0,0,.25)" stroke-width="3.5" transform="translate(1.5 2)"/><path d="M483 516 L483 545 M483 583 L483 698" stroke="#2e3136" stroke-width="3"/>';
-      for (var q = 0; q < 7; q++) { var fy = 522 + q * 29; if (fy > 538 && fy < 590) continue; h += '<rect x="479.5" y="' + (fy - 3.5) + '" width="7" height="7" rx="2" fill="#2e3136"/><rect x="480" y="' + (fy - 3) + '" width="6" height="1.4" fill="rgba(255,255,255,.35)"/>'; } }
+    else { h += '<path d="M484 586 L484 698" stroke="rgba(0,0,0,.25)" stroke-width="3.5" transform="translate(1.5 2)"/><path d="M483 586 L483 698" stroke="#2e3136" stroke-width="3"/>';
+      for (var q = 0; q < 7; q++) { var fy = 522 + q * 29; if (fy < 590) continue; h += '<rect x="479.5" y="' + (fy - 3.5) + '" width="7" height="7" rx="2" fill="#2e3136"/><rect x="480" y="' + (fy - 3) + '" width="6" height="1.4" fill="rgba(255,255,255,.35)"/>'; } }
     // trees, seen from above
     TREES.forEach(function(tr, i){ var x = tr[0], y = tr[1], r = tr[2];
       h += isMap ? '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#9cbf7e" stroke="' + INK + '" stroke-width="1.8"/>' :
-        '<g class="tree" data-i="' + i + '"><circle cx="' + (x + 5) + '" cy="' + (y + 7) + '" r="' + r + '" fill="rgba(40,50,20,.35)" filter="url(#bs' + id + ')"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#leaf' + id + ')"/>' +
-        '<circle cx="' + f1(x - r * .3) + '" cy="' + f1(y - r * .25) + '" r="' + f1(r * .42) + '" fill="rgba(190,220,150,.35)"/><circle cx="' + x + '" cy="' + y + '" r="' + (r - .75) + '" fill="none" stroke="rgba(230,245,200,.35)" stroke-width="1.2"/></g>'; });
+        tree(x, y, r, i, id); });
     return h; }
+  function tree(x, y, r, i, id){ var h = '<g class="tree" data-i="' + i + '"><ellipse cx="' + f1(x + r * .35) + '" cy="' + f1(y + r * .5) + '" rx="' + f1(r * 1.05) + '" ry="' + f1(r * .95) + '" fill="rgba(30,40,15,.38)" filter="url(#bs' + id + ')"/>';
+    var cl5 = [[0, 0, 1], [-.42, -.3, .6], [.38, -.34, .58], [-.4, .36, .56], [.42, .34, .58], [0, -.02, .62]];
+    cl5.forEach(function(c, k){ var cx = x + c[0] * r, cy = y + c[1] * r, cr = r * c[2]; h += '<circle cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="' + f1(cr) + '" fill="url(#leaf' + id + ')"/>' +
+      (k ? '<circle cx="' + f1(cx - cr * .3) + '" cy="' + f1(cy - cr * .32) + '" r="' + f1(cr * .38) + '" fill="rgba(200,228,160,.4)"/>' : ''); });
+    h += '<path d="M' + f1(x + r * .95) + ' ' + f1(y - r * .2) + ' A' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + f1(x - r * .2) + ' ' + f1(y + r * .95) + '" stroke="rgba(25,45,20,.35)" stroke-width="' + f1(r * .22) + '" fill="none" stroke-linecap="round"/>';
+    return h + '</g>'; }
   // the hedge that blocks the left branch: a clipped box with leaf bumps, a lit top edge and a soft contact shadow
   function hedge(id, isMap){ if (isMap) return '<rect x="57" y="532" width="52" height="64" rx="16" fill="#6e9a5c" stroke="' + INK + '" stroke-width="2"/>';
-    var h = '<rect x="61" y="538" width="52" height="64" rx="16" fill="rgba(30,40,15,.4)" filter="url(#bs' + id + ')"/><rect x="57" y="532" width="52" height="64" rx="16" fill="url(#hedge' + id + ')"/>';
+    var h = '<rect x="63" y="541" width="52" height="64" rx="16" fill="rgba(30,40,15,.4)" filter="url(#bs' + id + ')"/><rect x="59" y="538" width="52" height="64" rx="16" fill="#2c4a2a"/><rect x="57" y="532" width="52" height="64" rx="16" fill="url(#hedge' + id + ')"/>';
     for (var i = 0; i < 18; i++) { var x = 63 + rnd(i + 40) * 40, y = 538 + rnd(i + 80) * 52, r = 4.5 + rnd(i + 120) * 4; h += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="' + (i % 3 ? 'rgba(120,165,95,.45)' : 'rgba(30,55,28,.35)') + '"/>'; }
     return h + '<rect x="57.75" y="532.75" width="50.5" height="62.5" rx="15.25" fill="none" stroke="rgba(210,235,180,.5)" stroke-width="1.5"/>'; }
   // the map board on its post: graphite metal frame with a 1 px top light, screws, the print, a glass sheen
@@ -126,11 +143,11 @@
   // the map board on its post: graphite frame with an 8 px bezel, a 1 px top light, the print and a glass sheen
   function board(id){ return mshadow(49, 268, 442, 224, 24, id) +
       // the post, its collar and base plate (under the board), standing on the park's top strip
-      '<ellipse cx="274" cy="528" rx="13" ry="4.6" fill="rgba(23,21,15,.3)" filter="url(#bx' + id + ')"/><ellipse cx="270" cy="525" rx="12" ry="4.4" fill="#2e3136"/><ellipse cx="270" cy="524" rx="10" ry="3.4" fill="#4a4d53"/>' +
-      '<rect x="264" y="488" width="12" height="37" rx="3" fill="#2e3136"/><rect x="265" y="488" width="1.2" height="37" fill="rgba(255,255,255,.3)"/>' +
+      '<ellipse cx="275" cy="531" rx="17" ry="5.5" fill="rgba(23,21,15,.32)" filter="url(#bs' + id + ')"/><rect x="256" y="521" width="28" height="7" rx="3.5" fill="#2e3136"/><rect x="256" y="521" width="28" height="2.4" rx="1.2" fill="#5a5e65"/>' +
+      '<rect x="263" y="488" width="14" height="35" fill="url(#cyl' + id + ')"/>' +
       '<rect x="49" y="268" width="442" height="224" rx="24" fill="url(#frame' + id + ')"/>' +
-      '<rect x="49.75" y="268.75" width="440.5" height="222.5" rx="23.25" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>' +
-      '<path d="M70 269.4 L470 269.4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<rect x="49" y="268" width="442" height="224" rx="24" fill="url(#bevel' + id + ')"/>' +
+      '<path d="M50 470 L50 292 Q50 269 73 269 L470 269" stroke="rgba(255,255,255,.6)" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
       '<rect x="53" y="272" width="434" height="216" rx="20" fill="url(#print' + id + ')"/>'; }
   // the location puck (the walker; also the map's YOU ARE HERE symbol): heading cone, white rim, cobalt dot, a heading arrow
   function puck(x, y, ph, r, id, cone){ var a = ph * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a), h = '';
@@ -158,8 +175,10 @@
       '<path d="' + d + '" stroke="' + col + '" stroke-width="5" fill="none" stroke-linecap="round"/><path d="' + hd + '" fill="' + col + '" stroke="' + col + '" stroke-width="1.5" stroke-linejoin="round"/></g>'; }
   function build(id){ var d = $(id);
     d.innerHTML = '<svg class="s" viewBox="0 0 540 960">' + defs(id) +
-        '<g class="park">' + park(id, false) + '</g><g class="lit"></g><g class="cone"></g><g class="hedge">' + hedge(id, false) + '</g><g class="leaves"></g><g class="gate"></g>' +
+        '<ellipse cx="270" cy="470" rx="330" ry="330" fill="url(#glow' + id + ')"/><g class="park">' + park(id, false) + '</g><g class="lit"></g><g class="cone"></g><g class="hedge">' + hedge(id, false) + '</g><g class="leaves"></g><g class="gate"></g>' +
         '<g class="board">' + board(id) + '<g clip-path="url(#cprint' + id + ')"><g class="mapc"><g class="mapst">' + park(id, true) + hedge(id, true) + '</g><g class="mapd"></g></g><rect x="53" y="272" width="434" height="216" filter="url(#grain' + id + ')"/><g class="labels"></g>' +
+          '<rect x="53" y="272" width="434" height="216" rx="20" fill="none" stroke="rgba(15,15,20,.45)" stroke-width="7" filter="url(#ins' + id + ')"/>' +
+          '<path d="M180 272 L270 272 L150 488 L60 488 Z" fill="#fff" opacity=".055"/><path d="M300 272 L330 272 L210 488 L180 488 Z" fill="#fff" opacity=".04"/>' +
           '<rect x="53" y="272" width="434" height="216" rx="20" fill="url(#sheen' + id + ')"/><path d="M70 273.2 L470 273.2" stroke="rgba(255,255,255,.75)" stroke-width="1"/></g>' +
           '<rect x="53.5" y="272.5" width="433" height="215" rx="19.5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"/></g>' +
         '<g class="arc"></g><g class="walker"></g>' +
@@ -268,14 +287,17 @@
         lit += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="' + f1(30 * kl2) + '" fill="url(#lamp' + id + ')"/><circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="4.2" fill="' + COB + '" opacity="' + kl2.toFixed(3) + '"/><circle cx="' + (lp[0] - 1) + '" cy="' + (lp[1] - 1) + '" r="1.4" fill="#fff" opacity="' + (.8 * kl2).toFixed(3) + '"/>'; }); }
     D.lit.innerHTML = lit;
     // the gate: two metal leaves swing outward on "gate"
-    var ga = live ? 80 * EZ(P(t, A.gate - .5, A.gate + .35)) : 0, gh = '';
-    [[483, 546, 1], [483, 582, -1]].forEach(function(g){ var leaf = function(dx, dy, sh){ return '<g transform="translate(' + (g[0] + dx) + ' ' + (g[1] + dy) + ') rotate(' + f1(-g[2] * ga) + ') scale(1 ' + g[2] + ')">' + sh + '</g>'; };
-      gh += leaf(1.6, 2.2, '<rect x="-3.4" y="1" width="6.8" height="16.5" rx="1.6" fill="rgba(23,21,15,.28)" filter="url(#bx' + id + ')"/>') +
-        leaf(0, 0, '<rect x="-3" y="1.2" width="6" height="16" rx="1.4" fill="rgba(46,49,54,.18)" stroke="#2e3136" stroke-width="2"/>' +
-          '<path d="M-3 5.6 L3 5.6 M-3 9.6 L3 9.6 M-3 13.6 L3 13.6" stroke="#2e3136" stroke-width="1.6"/>' +
-          '<path d="M-2.3 2 L-2.3 16.6" stroke="rgba(255,255,255,.55)" stroke-width=".9" stroke-linecap="round"/>') +
-        '<circle cx="' + (g[0] + 1) + '" cy="' + (g[1] + 1.5) + '" r="5" fill="rgba(23,21,15,.3)" filter="url(#bx' + id + ')"/><circle cx="' + g[0] + '" cy="' + g[1] + '" r="4.6" fill="#2e3136"/>' +
-        '<circle cx="' + g[0] + '" cy="' + g[1] + '" r="4.1" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/><circle cx="' + (g[0] - 1.3) + '" cy="' + (g[1] - 1.4) + '" r="1.5" fill="rgba(255,255,255,.55)"/>'; });
+    var go = live ? EZ(P(t, A.reach + .15, A.reach + 1.0)) : 0, sx = Math.cos(go * 62 * Math.PI / 180), gh = '', GY0 = 528, GY1 = 580, L0 = 444, L1 = 480, LW = (L1 - L0) / 2 - 2.5;
+    gh += '<ellipse cx="' + ((L0 + L1) / 2 + 4) + '" cy="' + (GY1 + 3) + '" rx="26" ry="5" fill="rgba(23,21,15,.3)" filter="url(#bs' + id + ')"/>';
+    var leafG = function(hx, dir){ var w = LW * sx, x0 = dir > 0 ? hx : hx - w, bars = '';
+      for (var k = 1; k < 4; k++) { var bx = x0 + w * k / 4; bars += '<path d="M' + f1(bx) + ' ' + (GY0 + 8) + ' L' + f1(bx) + ' ' + (GY1 - 4) + '" stroke="#2e3136" stroke-width="1.8"/>'; }
+      return '<rect x="' + f1(x0 + 2) + '" y="' + (GY0 + 9) + '" width="' + f1(Math.max(.5, w)) + '" height="' + (GY1 - GY0 - 10) + '" fill="rgba(23,21,15,.22)" filter="url(#bx' + id + ')"/>' +
+        '<rect x="' + f1(x0) + '" y="' + (GY0 + 6) + '" width="' + f1(Math.max(.5, w)) + '" height="' + (GY1 - GY0 - 9) + '" rx="1.5" fill="rgba(46,49,54,.12)" stroke="#2e3136" stroke-width="2.4"/>' + bars +
+        '<path d="M' + f1(x0 + .8) + ' ' + (GY0 + 7) + ' L' + f1(x0 + w - .8) + ' ' + (GY0 + 7) + '" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-linecap="round"/>' +
+        '<path d="M' + f1(x0) + ' ' + (GY0 + 15) + ' L' + f1(x0 + w) + ' ' + (GY0 + 15) + '" stroke="#2e3136" stroke-width="1.8"/>'; };
+    gh += leafG(L0 + 2.5, 1) + leafG(L1 - 2.5, -1);
+    [L0, L1].forEach(function(px){ gh += '<rect x="' + (px - 3) + '" y="' + (GY0 + 2) + '" width="6" height="' + (GY1 - GY0) + '" rx="1.5" fill="url(#cyl' + id + ')"/>' +
+      '<rect x="' + (px - 4.2) + '" y="' + GY0 + '" width="8.4" height="4.4" rx="2" fill="#2e3136"/><rect x="' + (px - 4.2) + '" y="' + GY0 + '" width="8.4" height="1.5" rx=".75" fill="rgba(255,255,255,.5)"/>'; });
     D.gate.innerHTML = gh;
     // the map's moving parts (world units inside the turning print): the route it shows, its YOU ARE HERE puck, the compass and the rings
     var md = '', rk = EZ(P(T, -.35, .3)), rc = live ? EZ(P(t, A.route, A.route + .75)) : 0;

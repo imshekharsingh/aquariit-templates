@@ -85,9 +85,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 /* the overlay: voice waves to the mics, the 16 ft dimension line */
 #ov{left:0;top:0;width:540px;height:960px;overflow:visible}
 /* title slot and the phrase caption */
-#kick{left:0;width:540px;text-align:center;top:126px;font:500 18px/22px var(--m);letter-spacing:.06em;color:#a9acaf;white-space:nowrap}
-#nm{left:20px;top:150px;width:500px;height:108px}
-#nh{left:0;top:0;width:500px;height:104px;overflow:hidden}
+#kick{left:0;width:540px;text-align:center;top:127px;font:500 18px/22px var(--m);letter-spacing:.06em;color:#a9acaf;white-space:nowrap}
+#nm{left:20px;top:154px;width:500px;height:108px}
+#nh{left:0;top:0;width:500px;height:104px;overflow:visible}
 .nm{position:absolute;left:0;top:0;width:500px;white-space:nowrap;text-align:center}
 #nh .nm{font:800 92px/104px var(--f);letter-spacing:-.05em;color:#f2efed}
 #nh .nm b{font-weight:800;color:var(--acc)}
@@ -1212,10 +1212,10 @@ var PK = (function(){
     // HOOK (0-S2): the case builds itself part by part from 0 s while the meeting's words fly off and dissolve (the fault, already happening)
     A.btn = .45; A.mic = 1.0; A.nm2 = 1.45; A.caseW = Math.max(2.3, at('case', 1, 1.3));
     // OPEN (S2): the lid swings up on its hinge on "Ear note", the buds rise out of the case on "case", RECORD is pointed out on "record button"
-    A.ch1 = (S[1] || 3.55) - .3; A.lid = Math.max(A.ch1 + .15, at('Ear', 1, 4.3) - .35); A.bud = Math.max(A.lid + .85, at('case', 2, 4.8) - .2);
-    A.ptr = Math.max(A.bud + .5, at('record', 1, 5.2) - .1); A.close = Math.max(A.ptr + .95, endOf(1) + .1);
+    A.ch1 = (S[1] || 3.55) - .3; A.lid = Math.max(A.ch1 + .15, at('Ear', 1, 4.3) - .35); A.bud = Math.max(A.lid + .9, at('case', 2, 4.8) - .4);
+    A.ptr = Math.max(A.bud + .5, at('record', 1, 5.2) - .1); A.close = A.bud + .1 + .75 + .8; A.shut = A.close + .3;   // the buds sink first (0.6 s), the lid swings shut behind them (0.9 s)
     // RECORD (S3): the tap ring on "Press", the light turns red, both mics wake on "mics", voice waves reach them on "voices", the 16 ft line on "sixteen"
-    A.ch2 = (S[2] || 7.17) - .3; A.tap = Math.max(A.close + .8, at('Press', 1, 7.2) - .05); A.rec = A.tap + .6;
+    A.ch2 = (S[2] || 7.17) - .3; A.tap = Math.max(A.shut + 1.05, at('Press', 1, 7.2) - .05); A.rec = A.tap + .6;
     A.mics = Math.max(A.rec + .4, at('mics', 1, 8.0) - .1); A.vo = Math.max(A.mics + .45, at('voices', 1, 8.6) - .15); A.dim = Math.max(A.vo + .5, at('sixteen', 1, 9.0) - .1);
     // TEXT (S4): the 16 ft line folds away; the transcript panel slides out of the case top on "app" with the live waveform; it morphs into lines on "text"
     A.ch3 = (S[3] || 11.07) - .3; A.dimOut = Math.max(A.dim + 1.6, A.ch3 - .35); A.pan = Math.max(A.dimOut + .5, at('app', 1, 11.4) - .15);
@@ -1223,7 +1223,7 @@ var PK = (function(){
     // WRITTEN (S5): the words now land in the transcript (rows 3 and 4 write themselves); a sweep on "every word"; the tick draws on "written"
     A.ch4 = (S[4] || 14.28) - .3; A.listen = Math.max(A.txt + .9, A.ch4 - .2); A.r2 = Math.max(A.txt + 1.6, at('listen', 1, 14.6) - .2); A.r3 = A.r2 + .8;
     A.every = Math.max(A.r2 + .2, at('every', 1, 15.2) - .1); A.tick = Math.max(A.r3 + .7, at('written', 1, 16.0) - .1);
-    A.quiet = A.tick - .2; A.loop = Math.max(A.tick + 1.45, DUR - .85);
+    A.quiet = A.tick - .2; A.loop = Math.max(A.tick + 1.15, DUR - .85);
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
     var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
     function hero(t, o){ o = o || {}; var x = o.x || 290;
@@ -1233,15 +1233,15 @@ var PK = (function(){
     function micro(t, x, p, g){ KM.cue({ t: t, k: 'tick', g: vg(g || .045), p: vp(p - 12), x: x, synth: true }); }
     // ---- the build (premium kit): the buttons slide up out of the body, the mics and the light grow out of it, the name arrives last ----
     var base = $('base');
-    PK.growFrom(base, $('bRec'), { from: [.35, .7], at: A.btn, d: .7, hold: .8, out: DUR - .38, outD: .3, fast: true });
-    PK.growFrom(base, $('bTalk'), { from: [.74, .7], at: A.btn + .12, d: .7, hold: .8, out: DUR - .38, outD: .3, fast: true });
-    PK.growFrom(base, $('m0'), { from: [.12, .25], at: A.mic, d: .65, out: DUR - .32, outD: .26, fast: true });
-    PK.growFrom(base, $('m1'), { from: [.88, .25], at: A.mic + .1, d: .65, out: DUR - .32, outD: .26, fast: true });
-    PK.growFrom(base, $('nm2'), { from: [.5, .25], at: A.nm2, d: .7, out: DUR - .3, outD: .25, fast: true });
-    PK.sweep($('base'), A.caseW, { d: .9, alpha: .34, angle: 108 });
+    PK.growFrom(base, $('bRec'), { from: [.35, .7], at: A.btn, d: .7, hold: .8, out: DUR - .6, outD: .45, fast: true });
+    PK.growFrom(base, $('bTalk'), { from: [.74, .7], at: A.btn + .12, d: .7, hold: .8, out: DUR - .6, outD: .45, fast: true });
+    PK.growFrom(base, $('m0'), { from: [.12, .25], at: A.mic, d: .65, out: DUR - .52, outD: .4, fast: true });
+    PK.growFrom(base, $('m1'), { from: [.88, .25], at: A.mic + .1, d: .65, out: DUR - .52, outD: .4, fast: true });
+    PK.growFrom(base, $('nm2'), { from: [.5, .25], at: A.nm2, d: .7, out: DUR - .48, outD: .4, fast: true });
+    PK.sweep($('base'), A.caseW, { d: 1.2, alpha: .22, angle: 108 });
     // ---- open: the buds rise out of the body (from behind its top edge); they sink back as the lid closes before RECORD ----
-    PK.slideOutOf(base, $('bu0'), { at: A.bud, d: .75, hold: .9, edge: 'top', out: A.close, outD: .6 });
-    PK.slideOutOf(base, $('bu1'), { at: A.bud + .1, d: .75, hold: .9, edge: 'top', out: A.close + .05, outD: .6 });
+    PK.slideOutOf(base, $('bu0'), { at: A.bud, d: .75, hold: .8, edge: 'top', out: A.close - .1, outD: .8 });
+    PK.slideOutOf(base, $('bu1'), { at: A.bud + .1, d: .75, hold: .8, edge: 'top', out: A.close, outD: .8 });
     PK.sweep($('bRec'), A.ptr + .55, { d: .8, alpha: .4 });
     // ---- record: the tap ring on RECORD (no hand), the light and both mics, the voice waves, the 16 ft dimension ----
     PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 13, out: A.tap + 1.6 });
@@ -1252,14 +1252,14 @@ var PK = (function(){
     PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
     PK.morph($('wave'), $('rows'), { at: A.txt, d: .8, hold: .9, r0: 16, r1: 16, out: A.loop - .05, outD: .3, fast: true });
     PK.sweep($('panel'), A.every, { d: .9, alpha: .22, angle: 110 });
-    PK.drawOn($('tickp'), { at: A.tick, d: .65, hold: .9, out: A.loop - .1, outD: .3, fast: true });
+    PK.drawOn($('tickp'), { at: A.tick, d: .65, hold: .45, out: A.loop - .1, outD: .3, fast: true });
     PK.focus([[$('avs')], [$('chips')], [$('case')]], [[0, [$('avs'), $('chips'), $('case')]]]);
     // ---- sound: the build clicks, the hinge, the buds, the press, the mics, the waves, the panel, the morph, the tick, the loop ----
     KM.cue({ t: 0, k: 'swish', d: .4, g: .12, p: -.3 }); hero(.05, { tk: 'click', tg: .12, bg: .16, bp: -3, x: 290 });
     [0, 1, 2].forEach(function(i){ micro(.2 + .6 * i, 60, 16 + 2 * i, .05); });   // the first words leave the speakers
-    KM.cue({ t: A.lid, k: 'swish', d: .8, g: .14, p: .3, x: 290, r: .3 }); hero(A.lid + .78, { tk: 'click', tg: .14, bg: .14, bp: -2, x: 290 });   // the hinge opens
+    KM.cue({ t: A.lid, k: 'swish', d: .8, g: .14, p: .3, x: 290, r: .3 }); hero(A.lid + 1.05, { tk: 'click', tg: .14, bg: .14, bp: -2, x: 290 });   // the hinge opens
     hero(A.bud + .72, { tk: 'snap', tg: .14, tp: 6, bg: .1, x: 260 });
-    KM.cue({ t: A.close, k: 'swish', d: .6, g: .1, p: -.3, x: 290 }); hero(A.close + .7, { tk: 'click', tg: .13, bg: .16, bp: -4, x: 290 });   // the lid shuts
+    KM.cue({ t: A.shut, k: 'swish', d: .6, g: .1, p: -.3, x: 290 }); hero(A.shut + .95, { tk: 'click', tg: .13, bg: .16, bp: -4, x: 290 });   // the lid shuts
     hero(A.tap + .42, { tk: 'click', tg: .16, bg: .16, bp: -2, x: 245 }); KM.cue({ t: A.rec, k: 'blip', g: .12, p: 5, x: 245 });   // the press, the light
     KM.cue({ t: A.vo, k: 'swish', d: .75, g: .12, p: .5, x: 60, x2: 200, r: .3 });
     KM.cue({ t: A.pan - .4, k: 'riser', d: .45, g: .13, p: -.2 }); KM.cue({ t: A.pan, k: 'move', d: .8, g: .24, dir: 1, x: 290, x2: 290, r: .22 }); hero(A.pan + .78, { tk: 'click', tg: .14, bg: .15, x: 290 });
@@ -1267,7 +1267,7 @@ var PK = (function(){
     [0, 1].forEach(function(i){ var t0 = [A.r2, A.r3][i]; KM.cue({ t: t0, k: 'swish', d: .7, g: .08, p: .6, x: 160, x2: 400 }); micro(t0 + .7, 380, 18 + i * 2, .07); });
     KM.cue({ t: A.tick + .6, k: 'hit', g: .2, p: .6 }); KM.cue({ t: A.tick + .58, k: 'resolve', g: .24, x: 420, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: A.loop, k: 'move', d: .55, g: .2, dir: -1, x: 290, x2: 290, r: .22 }); micro(A.loop + .55, 290, 16, .07); KM.cue({ t: DUR - .5, k: 'swish', d: .45, g: .1, p: -.3, x: 290 });
-    KM.declare(0, 1.6, 'build'); KM.declare(A.lid, A.lid + .8, 'turn'); KM.declare(A.close, A.close + .8, 'turn'); KM.declare(A.dimOut, A.dimOut + .4, 'drawOut'); KM.declare(A.loop, DUR, 'loop');
+    KM.declare(0, 1.6, 'build'); KM.declare(A.lid, A.lid + 1.1, 'turn'); KM.declare(A.shut, A.shut + 1.0, 'turn'); KM.declare(A.dimOut, A.dimOut + .4, 'drawOut'); KM.declare(A.loop, DUR, 'loop');
     KM.mark($('case'), 'tree', 'the build clicks, the hinge, the buds snap, the press, the light blip, the mic ticks, the panel move and click, the morph snap, the tick hit');
     KM.mark($('chips'), 'tree', 'a tick as each word leaves a speaker'); KM.mark($('avs'), 'tree', 'the talking rings ride the word ticks'); KM.mark($('ov'), 'tree', 'the wave swish, the dimension draw');
     KM.mark($('kick'), 'self', 'the product name, static');
@@ -1288,7 +1288,7 @@ var PK = (function(){
         else if (c.t <= e0 && c.d && c.t + c.d > e0 + .15) c.d = +Math.max(.1, e0 + .15 - c.t).toFixed(3); } });
       var bed = window.CUES.bed; if (bed) { bed.dips = (bed.dips || []).concat(WS.slice(1).map(function(s1, k3){ return [+(WE[k3] + .05).toFixed(2), +s1.toFixed(2), 10]; })); } }
   }
-  function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.ch4 ? 3 : t < A.loop ? 4 : 0; }
+  function nameState(t){ return t < A.ch1 ? 0 : t < A.ch2 ? 1 : t < A.ch3 ? 2 : t < A.ch4 ? 3 : t < A.loop - .3 ? 4 : 0; }
   // the target point of each mode (frame px): mic 0 / 1 on the case front, the transcript rows
   // a word's path (frame px): it leaves its speaker and runs along the one lane above the lid (x 13-80 %). mode 0: it greys and dissolves (lost);
   // mode 1: its outline turns red, it shrinks to a dot that drops into the right mic; mode 2: a red dot into the transcript card's left edge, on its row
@@ -1314,10 +1314,10 @@ var PK = (function(){
     $('cmove').style.transform = 'translateY(' + (26 * (1 - sk)).toFixed(2) + 'px) scale(' + ((.9 + .1 * sk) * br * cs / CS0).toFixed(5) + ')'; $('cmove').style.transformOrigin = '150px 200px';
     $('shellbox').style.opacity = cl(.25 + sk).toFixed(3); $('cshd').style.opacity = (.5 + .5 * sk).toFixed(3); $('cshd').style.transform = 'scaleX(' + (.8 + .2 * sk).toFixed(4) + ')';
     // the lid: swings up on its top hinge (0.8 s) and closes again before RECORD
-    var lo = EZ(P(t, A.lid, A.lid + .8)) * (1 - EZ(P(t, A.close, A.close + .8))), th = 150 * lo;
+    var lo = SE(P(t, A.lid, A.lid + 1.1)) * (1 - SE(P(t, A.shut, A.shut + 1.0))), th = 150 * (lo - .8 * (Math.sin(TAU * (lo - .6)) - Math.sin(TAU * -.6)) / TAU);   // slow through edge-on (90 deg), so the lid's face never pops in
     $('lid').style.transform = 'perspective(520px) rotateX(' + th.toFixed(3) + 'deg)';
     $('lid').style.background = 'radial-gradient(ellipse 60% 80% at 26% 6%,rgba(255,255,255,' + (.32 - .2 * lo).toFixed(3) + '),rgba(255,255,255,0) 66%),linear-gradient(180deg,rgba(214,210,206,.36),rgba(120,114,110,.42) 60%,rgba(70,65,62,.55)),rgba(34,30,29,.72)';
-    $('tray').style.visibility = lo > .002 ? 'visible' : 'hidden';
+    $('tray').style.visibility = lo > .002 ? 'visible' : 'hidden'; $('tray').style.opacity = SE(cl(lo / .45)).toFixed(3);   // the dark inside shows through the smoked lid gradually, never as a block
     // the record light and the mics' rings while recording
     var on = SE(P(t, A.rec - .1, A.rec + .25)) * (1 - SE(P(t, A.loop, A.loop + .3)));
     var rd = $('bRec').firstChild; rd.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.4),0 0 ' + (10 * on).toFixed(1) + 'px ' + (3 * on).toFixed(1) + 'px rgba(255,90,78,' + (.4 * on).toFixed(3) + ')';
@@ -1336,31 +1336,32 @@ var PK = (function(){
       ch.style.visibility = pth.o > .002 ? 'visible' : 'hidden'; ch.style.opacity = pth.o.toFixed(3);
       ch.style.transform = 'translate(' + (pth.x - (dot ? 7 : 10)).toFixed(2) + 'px,' + (pth.y - (dot ? 7 : 20)).toFixed(2) + 'px) scale(' + pth.s.toFixed(4) + ')'; ch.style.transformOrigin = '0 50%';
       ch.style.color = 'rgba(' + KM.mixCol('#f2efed', '#8f8783', pth.grey).slice(4, -1) + ',.8)'; ch.style.boxShadow = dot ? ch.style.boxShadow : 'inset 0 0 0 1px ' + (pth.red ? '#ff5a4e' : 'rgba(242,239,237,.28)');
-      [].forEach.call(ch.querySelectorAll('b'), function(b, j){ var dd = pth.dust; b.style.opacity = (dd > 0 ? .8 * Math.sin(Math.PI * dd) : 0).toFixed(3); b.style.left = (ch.offsetWidth * (.3 + .25 * j) + 26 * dd * (j - 1)).toFixed(1) + 'px'; b.style.top = (18 - 30 * dd * (1 + .3 * j)).toFixed(1) + 'px'; }); }
+      [].forEach.call(ch.querySelectorAll('b'), function(b, j){ var dd = pth.dust; b.style.opacity = (dd > 0 ? .5 * Math.sin(Math.PI * dd) * (1 - dd) : 0).toFixed(3); b.style.left = (ch.offsetWidth * (.3 + .25 * j) + 26 * dd * (j - 1)).toFixed(1) + 'px'; b.style.top = (18 - 30 * dd * (1 + .3 * j)).toFixed(1) + 'px'; }); }
     for (; used < NCH; used++) kids[used].style.visibility = 'hidden';
     // ---- the voice waves to the mics (their dashes flow while they are drawn), the 16 ft line's ends ----
     var a1 = 1, src = [AVX + 26, AVY[a1]], m0 = [140 + 36, 470 + 72 + 32], m1 = [140 + 264, 470 + 72 + 32];
     if (0) $('wv0').setAttribute('d', 'M ' + src[0] + ' ' + src[1] + ' Q ' + (src[0] + 60) + ' ' + (src[1] + 110) + ' ' + (m0[0] - 14) + ' ' + (m0[1] - 6));
     if (0) $('wv1').setAttribute('d', 'M ' + src[0] + ' ' + src[1] + ' C ' + (src[0] + 140) + ' ' + (src[1] - 40) + ' ' + (m1[0] - 40) + ' ' + (m1[1] - 140) + ' ' + (m1[0]) + ' ' + (m1[1] - 16));
     // ---- the transcript: the waveform runs while it records; rows 3 and 4 write themselves as the words land (a soft wipe, then the key word in red) ----
-    [].forEach.call($('wave').children, function(b, j){ var h = .8 * WB[j] * (.55 + .45 * Math.sin(TAU * t * 1.6 + j * .7)) * (j / WB.length < P(t, A.pan + .3, A.txt) * 1.05 ? 1 : .12); b.style.height = (2 * h).toFixed(2) + 'px'; b.style.bottom = (52 - h).toFixed(2) + 'px'; });
+    [].forEach.call($('wave').children, function(b, j){ var h = .8 * WB[j] * (.55 + .45 * Math.sin(TAU * t * 1.6 + j * .7)) * (j / WB.length < P(t, A.pan + .3, A.txt) * 1.05 ? 1 : .12) * (1 - P(t, A.txt + .8, A.txt + 1.2)); b.style.height = (2 * h).toFixed(2) + 'px'; b.style.bottom = (52 - h).toFixed(2) + 'px'; });
     [2, 3].forEach(function(j){ var t0 = j === 2 ? A.r2 : A.r3, w = EZ(P(t, t0, t0 + .8)), sp2 = $('r' + j).querySelector('span');
       sp2.style.clipPath = t < A.txt ? '' : 'inset(0 ' + ((1 - w) * 100).toFixed(2) + '% 0 0)'; $('r' + j).querySelector('b').style.opacity = (t < A.txt ? 1 : cl(w * 4)).toFixed(3); });
     
+    var rf = (1 - SE(P(t, A.loop - .4, A.loop))).toFixed(3); [0, 1, 2, 3].forEach(function(j){ $('r' + j).style.opacity = rf; });   // the lines fade before the card folds back (no one-frame vanish)
     // ---- the title slot: "Notes?" -> "Ear (note)" -> "16 ft." -> "Text." -> "Written." -> "Notes?", each a 0.42 s roll in place ----
-    var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, A.loop][ns === 0 && t >= A.loop ? 5 : ns], rk2 = ns === 0 && t < A.loop ? 1 : P(t, swt, swt + .26), prev = ns === 0 ? 4 : ns - 1;
+    var ns = nameState(t), swt = [0, A.ch1, A.ch2, A.ch3, A.ch4, A.loop - .3][ns === 0 && t >= A.loop - .3 ? 5 : ns], rk2 = ns === 0 && t < A.loop - .3 ? 1 : P(t, swt, swt + .7), prev = ns === 0 ? 4 : ns - 1;
     (function(){ var a = NAMES[ns], b = NAMES[prev], k = rk2, A1 = $('hA'), B1 = $('hB'), hb = k < 1 ? b : '';
       if (LAST.hA !== a) { A1.innerHTML = a; LAST.hA = a; } if (LAST.hB !== hb) { B1.innerHTML = hb; LAST.hB = hb; }
-      var ko = IO(cl(k / .45)), ki = IO(cl((k - .45) / .55));   // a swap at full strength: the old word slides up out of the slot, then the new one slides up into it (no grey state)
-      A1.style.transform = 'translateY(' + (104 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = 1; A1.style.visibility = k >= .45 ? 'visible' : 'hidden';
-      B1.style.transform = 'translateY(' + (-104 * ko).toFixed(2) + 'px)'; B1.style.opacity = 1; B1.style.visibility = k < .45 ? 'visible' : 'hidden'; })();
+      var ko = IO(cl(k / .4)), ki = SE(cl((k - .45) / .55));   // the old word lifts 28 px and goes in 0.18 s, then the new one rises 28 px into place at full strength in 0.2 s (never held grey; no overlap)
+      A1.style.transform = 'translateY(' + (28 * (1 - ki)).toFixed(2) + 'px)'; A1.style.opacity = ki.toFixed(3); A1.style.visibility = ki > 0 ? 'visible' : 'hidden';
+      B1.style.transform = 'none'; B1.style.opacity = (1 - ko).toFixed(3); B1.style.visibility = k < .4 ? 'visible' : 'hidden'; })();
     // ---- the phrase caption (under the title): spoken words white, the current word lifted in the accent ----
     var Wd = V.words, Lw = -.04, ph = null, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - Lw - .04 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - Lw - .04)) ph = PH[i];
     if (ph && t < Math.min(A.loop, V.end + 1.0)) { var cur = -1; ph.forEach(function(j){ if (t >= Wd[j].s - Lw) cur = j; }); if (cur < 0) cur = ph[0];
       ph.forEach(function(j){ var w = Wd[j], onw = j === ph[0] || t >= w.s - Lw, isc = j === cur, kk2 = E.out3(P(t, w.s - Lw, w.s - Lw + .16));
         html += '<span class="pk-w' + (isc ? ' on' : onw ? '' : ' off') + '">' + w.d.replace(/</g, '') + '</span>'; }); }
-    if (LAST.cap !== html) { $('cap').innerHTML = html; LAST.cap = html; if (html) $('cap').style.left = (270 - $('cap').offsetWidth / 2).toFixed(1) + 'px'; } $('cap').style.opacity = html ? 1 : 0;
+    if (LAST.cap !== html) { $('cap').innerHTML = html; LAST.cap = html; if (html) $('cap').style.left = (270 - $('cap').offsetWidth / 2).toFixed(1) + 'px'; } var ce = Math.min(A.loop, V.end + 1.0); $('cap').style.opacity = html ? (P(t, Wd[0].s - .3, Wd[0].s) * (1 - P(t, ce - .3, ce))).toFixed(3) : 0;
     var bk2 = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bk2.toFixed(3);
     PK.apply(t);
   }
