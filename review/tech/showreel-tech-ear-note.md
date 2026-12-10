@@ -134,7 +134,6 @@ DRAFT 7 (run 48472774699): PACE PASS (2.65 words/s overall, all sentences ok, pa
 
 PREMIUM: animation 7.5/10 (t 2.7-4.0 the lid swings slowly through edge-on, t 11.1-12.0 the card rises as the case steps back, letter-by-letter titles), cleanliness 7.5/10 (one red, 1 px rims, 3-layer shadow, no CSS blur on outlines; the word lane crosses the lid corner once near 9 s), premium 8/10 (style frame approved 8/10 by the owner chat; finish pass applied)
 DRAFT 9 (run 48474345720, 782c3862): FAIL on ENDING only (the last word heard as "writ." 0.30). Draft 10: the tick draws 0.3 s after the last word, and no effect starts on the last word or in the 0.3 s after it (any effect running into it is cut short); the payoff hit and chord at tick + 0.6 s.
-PREFLIGHT-ALL: PASS 5de5e2e5 (showreel-tech-ear-note, 22 s)
 
 ## CRITIC PASS 1 (reviewer, 10 Dec)
 Draft 8 reviewed (run 48473622588, DRAFT: PASS 88fbbfcf); draft 9 checked on the 3 changed moments (run 48474345720, 1:1 frames, 5 fps).
@@ -159,3 +158,5 @@ FACTS/SAFETY: pass. "Up to 16 ft." on screen matches the source; Nothing and "Ea
 ENHANCE: open on a first move: the lid hinge ticks and two words are already dissolving at 0.0 s, so the viewer sees the problem before the title is read.
 (Committed by the owner chat for the reviewer session, whose push was blocked.)
 DRAFT 10 (run 48475439400): PASS 5de5e2e5 (PACE 2.60 words/s, ENDING: the last word ends at 15.8 s, 1.5 s before the end). review/tech/showreel-tech-ear-note.draft.md committed; PREFLIGHT-ALL: PASS 5de5e2e5 matches.
+FINAL 1 (reviewer): NOT READY, the payoff tick drew only at about 16.5 s. Fix for draft 11 / render 2: the tick is pinned at 15.75 s, drawn in 0.35 s (whole by 16.1 s), held until the loop at 16.55 s; its sounds stay after "written" (cue pass); nothing else changed.
+PREFLIGHT-ALL: PASS ba0dd0f5 (showreel-tech-ear-note, 22 s)
