@@ -108,4 +108,23 @@ the fix, brick the fault; 5 web palette kept (alert hex muted in the same hue fa
 18. Element sound (web): PASS: ELEMENT SOUND: 567 of 605 animated elements have a cue (94%): ok
 
 PREMIUM: animation 7/10 (t 1.7 packets and dial, 8.7 card, 17.4 dial and dev), cleanliness 7/10 (t 3.4, 12.1, 15.6), premium 7/10 (t 5.2, 13.9, 17.4) (builder's own check, 10 Dec, stills sheet)
+
+## Last-mile builder (10 Dec, b18e512)
+- 17.5 s dim dial: caused by a9a1063. The line setting #grn and #vig top to -(shelf bottom) sat inside a // comment, so the vignette (a child of #vp) slid
+  down with #vp and its dark rim covered the end dial. The line is now live code. Dial crop mean luma at 17.5 s: a99c925 81.9, a9a1063 33.0, fixed 81.5.
+  Crops: review/web/showreel-65-lazy-v3.dial175.jpg (a99c925 | a9a1063 | fixed). No colour, size or timing change.
+- HARMONY H4 0.58 -> 0.64 (preview, 38 samples) from that fix alone; no highlight lift was needed.
+DRAFT 3: FAIL 3e728a03 POP -> Motion designer (run 48628317887, real voice): the code card's opacity on "Add" goes 0 -> 1 in 0.1 s (cOp, A.add to
+A.add + 0.15 x 1.5), 7.53 s, 6 % of the frame. It is the same in the approved f2fd251 MP4, so it was not caused by today's edits. Not fixed: motion is frozen.
+ASK (owner chat): POP 7.53 s. Either a waiver (reading 102 % in 2 frames, 6 % of the frame, one element; safe because the card grows out of the dial in place
+and the approved f2fd251 cut does the same; touches LOCKED 7 "builds in from something on screen", which still holds) or the go for one motion change:
+cOp over 0.3 s (A.add to A.add + 0.3) plus a 4th draft.
+- Real-voice offsets (picture cue minus word onset, onsets read off the draft's word-by-word captions, +-1 frame): once -0.10, finger +0.16 (before),
+  Add -0.05, lazy -0.10, further -0.20, waits +0.36, scroll +0.56, Every +0.03, send +0.02, dev -0.10. The -0.1/-0.2 are the scene's built-in leads.
+  Finger, waits and scroll are held late by order clamps (A.fin >= A.dback + .2, A.wait >= A.h3 + .35, A.s1 >= A.wait + 1.0). Not moved: moving them
+  changes the frozen pacing; it goes with the POP ruling.
+- No-downgrade sheet: review/web/showreel-65-lazy-v3.nodowngrade.jpg (draft above, f2fd251 below; 1, 4, 6.8, 9.9, 12.5, 13.5, 15.2, 17.5, 18.5 s).
+- Flash (270x480 grey A-B-A, 40/40/15): band and foot (y > 1440 at 1080) max 55 px (1.83 s); whole-frame max 5816 px at 19.10 s, in the phone
+  (page scroll); the approved f2fd251 MP4 reads 5795 px at the same time (band max 69).
+
 PREFLIGHT-ALL: PASS 3e728a03 (showreel-65-lazy-v3, 35 s)

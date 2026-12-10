@@ -3319,3 +3319,13 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Blocker found: stills.mjs SAFE ZONE / OVERLAP / HOOK fail on the frozen layout (headline above the 250 line, the dial's "/ 40" under the right
   buttons at 0-2.5 s, page labels behind the shelf, hook over the subject box), so gate items 3 and 4 can't paste "SAFE ZONE: ok" / "OVERLAP: none".
   Asked the owner chat for a ruling. The WAIVED line was left for the owner chat to write. Review items, PREMIUM and STILLS CHECK were not written.
+
+## 10 Dec 2026 - web 65-lazy-v3: last-mile builder (dial fixed, preflight-all PASS, draft FAIL POP only; no GATE line, no waiver written)
+- 17.5 s dim dial: a9a1063's "#grn/#vig top = -shelf bottom" line sat inside a // comment, so the vignette slid down with #vp over the end dial.
+  It is live code now: dial luma 81.5 vs 81.9 in a99c925 (was 33.0). HARMONY H4 0.58 -> 0.64 from that alone (no highlight lift).
+- Review items 1-18, direction lines 1-9, STILLS CHECK, PREMIUM written; PREFLIGHT-ALL: PASS 3e728a03. Draft run 48628317887: FAIL POP 7.53 s only
+  (the code card's 0.1 s opacity ramp on "Add"; also in the approved f2fd251 cut). Not fixed (motion frozen); an ASK is in the review file.
+- Merged origin/main (main had an older squash of v3, #2906): kept this branch's scene, config, review files and captions entry.
+- captions.json: showreel-65-lazy-v3 live for 11 Dec 14:00 IST (npm run check allows it). The render gate still refuses on the Draft POP.
+- Real-voice offsets: waits +0.36 and scroll +0.56 are late, held by the order clamps; not moved (pacing frozen).
+
