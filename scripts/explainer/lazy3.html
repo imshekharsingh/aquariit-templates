@@ -1752,7 +1752,10 @@ var PK = (function(){
     cp.style.left = ((540 - capW) / 2).toFixed(1) + 'px'; cp.style.transformOrigin = '0% 50%'; }
   var capKey = null, capW = 0;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
-  window.seek = function(t){ seek(t); return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); };   // flicker fix (client, 11 Dec): callers that await the seek (seek.mjs evaluates it) screenshot only after two painted frames, so no layer is caught mid-update
+  var RP = 0; window.seek = function(t){ seek(t); RP ^= 1; $('vp').style.clipPath = RP ? 'inset(-1px)' : 'inset(-2px)'; return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); };   // flicker fix (client, 11 Dec): callers that await the seek (seek.mjs evaluates it) screenshot only after two painted frames, so no layer is caught mid-update
+  // repaint fix (11 Dec, final v1 18.27 s ground-tile blink, 16.2-17.7 s ghost plates): CI's Chromium re-rastered too little after a move and kept old pixels.
+  // Each seek flips #vp's clip between two insets outside its box (overflow:hidden still clips at the box, so the picture is the same), which changes the
+  // clip node every frame and makes Chromium repaint everything under #vp.
   window.DURATION = DUR;
   document.fonts.load("800 52px 'Sora'").then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
     .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
