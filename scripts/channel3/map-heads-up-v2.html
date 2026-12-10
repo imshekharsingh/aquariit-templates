@@ -1749,11 +1749,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the lit path: on "Now" the dot runs down the post and along the path; each lamp lights as the dot reaches it, the wash follows the dot
     var lit = '', fo = live ? 1 - IO(P(t, A.pan + .2, A.pan + .8)) : 0;
     var dk = live ? dotAt(t) : null, dx2 = live && t > A.dot + DOT_DOWN ? Math.min(GPX, J[0] + (t - A.dot - DOT_DOWN) * DOT_V) : J[0];
-    if (live && dx2 > J[0] + 2) lit += '<rect x="281" y="575" width="' + f1(Math.max(0, dx2 - 281)) + '" height="23" fill="' + COB + '" opacity="' + (.5 * fo).toFixed(3) + '"/><path d="M281 575.5 H' + f1(dx2) + ' M281 597.5 H' + f1(dx2) + '" stroke="' + COB + '" stroke-width="1.5" opacity="' + (.7 * fo).toFixed(3) + '"/>';
+    if (live && dx2 > J[0] + 2) lit += '<rect x="281" y="556" width="' + f1(Math.max(0, dx2 - 281)) + '" height="60" fill="' + COB + '" opacity="' + (.4 * fo).toFixed(3) + '" filter="url(#bs' + id + ')"/>';   // the lamplight pool under the lit path (soft, wider than the path: it reads at phone size)
+    if (live && dx2 > J[0] + 2) lit += '<rect x="281" y="575" width="' + f1(Math.max(0, dx2 - 281)) + '" height="23" fill="' + COB + '" opacity="' + (.8 * fo).toFixed(3) + '"/><path d="M281 575.5 H' + f1(dx2) + ' M281 597.5 H' + f1(dx2) + '" stroke="' + COB + '" stroke-width="1.5" opacity="' + (.7 * fo).toFixed(3) + '"/>';
     if (live && t > A.gopen) lit += '<circle cx="' + (GPX - 8) + '" cy="586" r="26" fill="url(#lead' + id + ')" opacity="' + (.18 / .55 * 1.5 * EZ(P(t, A.gopen, A.gopen + .85)) * fo).toFixed(3) + '"/>';
     LAMPS.forEach(function(lp, j){ var tl = dotReach(lp[0]), kl2 = live ? EZ(P(t, tl, tl + .35)) * fo : 0;
       var pass = live ? .15 * Math.sin(Math.PI * P(t, walkPass(lp[0]) - .2, walkPass(lp[0]) + .4)) : 0, brh = .26 + .06 * Math.sin(2 * Math.PI * .5 * (t - tl));
-      if (kl2 > 0) lit += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="' + f1(14 * Math.min(1, kl2 * 1.1)) + '" fill="url(#lead' + id + ')" opacity="' + Math.min(1, (brh + pass + .12 * Math.sin(Math.PI * P(t, tl, tl + .4))) / .55 * kl2 * (.925 + .075 * (.6 * Math.sin(2 * Math.PI * 1.7 * t + j * 2.1) + .4 * Math.sin(2 * Math.PI * 2.9 * t + j)))).toFixed(3) + '"/>';
+      if (kl2 > 0) lit += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="' + f1(26 * Math.min(1, kl2 * 1.1)) + '" fill="url(#lead' + id + ')" opacity="' + Math.min(1, (brh + pass + .12 * Math.sin(Math.PI * P(t, tl, tl + .4))) / .55 * kl2 * (.925 + .075 * (.6 * Math.sin(2 * Math.PI * 1.7 * t + j * 2.1) + .4 * Math.sin(2 * Math.PI * 2.9 * t + j)))).toFixed(3) + '"/>';
       var fk = .925 + .075 * (.6 * Math.sin(2 * Math.PI * 1.7 * t + j * 2.1) + .4 * Math.sin(2 * Math.PI * 2.9 * t + j));
       lit += '<g opacity="' + (kl2 > .5 ? fk : 1).toFixed(3) + '">' + lamp(lp[0], lp[1], kl2 > .5, id) + '</g>'; });
     D.lit.innerHTML = lit;
