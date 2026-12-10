@@ -38,3 +38,15 @@ Local draft: VIBRANCY 2.2 % PASS (no waiver), BLACKBG PASS, VARIETY 42 % PASS, P
 fault, as 65-lazy; waivers asked from the owner chat, not written by the builder). LOCKED: 13 of 13 hold (builder).
 
 Waiting for: the independent reviewer on LOOK + OPENING (one consolidated list), the owner chat's waivers, then the confirming draft.
+
+## ALIVE pass (owner chat + client, 10 Dec; study design/alive-study-10dec.md, refs 27, 30, 37)
+Owner chat on the first v2 sheets: "v1's layout re-skinned dark; in the opening only the meter moves". Applied the study's four patterns:
+cause and reaction (every photo travels as a glowing dot from the phone into its map slot; each arrival nudges the phone, pulses the screen bloom and
+bumps the meter; the panel slides out with overshoot and settle), life in every hold (dust motes in the warm key light, the key light wanders, a red
+scan down the unseen rows, a caret while the card is read, the lazy rows pulse), text that lands (key words in the lead colour with a rise and a
+scale settle; each new caption line breathes in, no hard cut).
+MEASURED TARGETS (action-count.py on the local draft) and v2: first 3 s picture moving at once 2.0+ -> 2.83; still share first 3 s 0.2 or less -> 0.17;
+gaps over 1 s none -> none; picture moving at once over the reel 1.4+ -> 1.69 (refs 27 / 30: 1.2 / 1.18). LOOKED targets: every arrival shows a cause
+(a dot) and two reactions; every caption key word lands with colour and weight.
+Sheets refreshed: .look.jpg (v2 alive against mini-ports), .opening.jpg (0-3 s at 8 fps). Local: SAFE ZONE ok, OVERLAP none, TEXT FIT ok, PK_PROBLEMS
+empty; local draft fails only BULK, DEMO, HUE (waivers for the owner chat, as 65-lazy). LOCKED: 13 of 13 hold.
