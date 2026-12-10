@@ -25,12 +25,10 @@ SR = 48000
 # Voice lock (10 Dec 2026, open-items 21). (a) The Kokoro weights are fetched at the revision in scripts/voice/kokoro-revision.txt (env
 # KOKORO_REVISION wins; empty = the repo's main branch, as before, and the log says so). kokoro 0.9.4 calls hf_hub_download without a
 # revision, so it is added here. The revision actually served is printed ("voice: weights revision ..."): copy it into the file.
-# (b) A sentence keeps TAIL_PAD after its last voiced sample (threshold TAIL_THR, lower than the start's) plus a TAIL_FADE fade-out,
-# so a soft last syllable ("written") is not clipped. (c) "voice-hash" covers every input of the voice and is printed and written
+# (b) The tail pad is in the trim below (merged earlier as #2880). (c) "voice-hash" covers every input of the voice and is printed and written
 # to words.json, so a Draft voice and a render voice can be compared.
 HERE = os.path.dirname(os.path.abspath(__file__))
 REV_FILE = os.path.join(HERE, '..', 'voice', 'kokoro-revision.txt')
-TAIL_PAD, TAIL_THR, TAIL_FADE = int(.14 * 24000), .0015, int(.03 * 24000)   # samples at 24 kHz; the start threshold stays .004
 SERVED = {}
 
 
@@ -107,10 +105,11 @@ def main(cfg_path, wav_path, words_path):
         pa = np.concatenate(pa); lead = 0.0
         if gap or at:   # spoken one sentence at a time: trim the model's own silence (40 ms kept before, 90 ms after) so the pause is the gap
             env = np.convolve(np.abs(pa), np.ones(240) / 240, 'same'); nz = np.flatnonzero(env > .004 * env.max())
-            if len(nz):   # the start is found as before (word times unchanged); the end uses the lower TAIL_THR and keeps TAIL_PAD, then fades
-                nt = np.flatnonzero(env > TAIL_THR * env.max()); last = max(nz[-1], nt[-1])
-                i0, i1 = max(0, nz[0] - 960), min(len(pa), last + TAIL_PAD); lead = i0 / 24000; pa = pa[i0:i1].copy()
-                f = min(TAIL_FADE, len(pa)); pa[-f:] *= .5 * (1 + np.cos(np.linspace(0, np.pi, f)))
+            if len(nz):   # 10 Dec 2026 (tech ear-note v2: "written" heard as "writ."): the start is found as before (word times unchanged); the end looks
+                # down to 0.05 % of peak (-66 dB), keeps 150 ms after it and fades the last 40 ms, so a soft "-ten" survives
+                nt = np.flatnonzero(env > .0005 * env.max()); last = max(nz[-1], nt[-1])
+                i0, i1 = max(0, nz[0] - 960), min(len(pa), last + 3600); lead = i0 / 24000; pa = pa[i0:i1].copy()
+                f = min(960, len(pa)); pa[-f:] *= .5 * (1 + np.cos(np.linspace(0, np.pi, f)))
         for w in pw: words.append({'w': w['w'], 's': round(off + max(0, w['s'] - lead), 3), 'e': round(off + max(0, w['e'] - lead), 3)})
         audio.append(pa); off += len(pa) / 24000
         if at: print(f'voice: sentence {n + 1} at {off - len(pa) / 24000:.2f}-{off:.2f} s: {part}')
