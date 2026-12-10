@@ -5268,5 +5268,56 @@
    "wordsPerS": 2.4
   },
   "hidden": true
+ },
+ "showreel-65-lazy-v3": {
+  "channel": "web",
+  "postOn": "2026-12-10",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "about": "Why does the page load 40 photos you never see? Add loading=\"lazy\" to the images further down: each photo waits until you scroll near it.",
+  "caption": "Why does the page load 40 photos you never see? 📸 A long shop page downloads every image at once, even the ones far below the screen, before you scroll at all.\n\nThe fix is one attribute on the images further down the page:\n\n<img src=\"lamp.jpg\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"Lamp\">\n\nThe browser then waits until each photo is a set distance from the screen before it downloads it. Keep it OFF the photos on the first screen (web.dev: never lazy-load the image people see first), and give every image a width and height so nothing jumps.\n\nSupport (web.dev): every major browser.\n\n💾 Save this for your next product page, and send it to whoever builds your shop.\n\nFollow for one web fix a day.",
+  "concept": "v3: the 65-lazy picture rebuilt under ground rule 3 (cause, travel, reaction on every line; ref 27 side by side); story, script, voice, captions, facts and post text are v2's; post slot set by the owner chat",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why load",
+    "all 40?"
+   ],
+   "t": 1.4
+  },
+  "experiment": {
+   "id": "web-reach-rules",
+   "change": "cause-travel-reaction on every spoken line, a huge two-word headline per beat (ref 27 patterns)",
+   "vs": "showreel-65-lazy-v2"
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#webperformance",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "loading lazy",
+   "lazy loading images",
+   "img loading attribute",
+   "html image performance",
+   "page speed images",
+   "web dev tips",
+   "html tips"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "one phone shop page with the fold drawn and a data dial: photo packets fly drawn trails into every tile, then a lazy token turns the photos below the fold into placeholders and each loads as it scrolls near",
+   "hookType": "question",
+   "lengthS": 19.4,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "hidden": true
  }
 }

@@ -23,7 +23,9 @@ export const LEGACY = ['showreel-51-fieldsize', 'showreel-52-threefixes',
   'showreel-65-lazy',
   // owner chat 10 Dec 2026: the client-approved rebuilds of the 10 Dec reels follow the "alive" targets from the reference study
   // (design/alive-study-10dec.md: 2+ things moving at once, life in every hold), the opposite of these calm limits; the reviewer judges calm vs alive
-  'showreel-65-lazy-v2', 'showreel-tech-ear-note-v2', 'showreel-c3-map-heads-up-v2'];
+  'showreel-65-lazy-v2', 'showreel-tech-ear-note-v2', 'showreel-c3-map-heads-up-v2',
+  // client 10 Dec 2026: the v3 rebuild of the web picture follows ground rule 3 (cause, travel, reaction on every line), same family as the v2 rebuilds
+  'showreel-65-lazy-v3'];
 export const LIMITS = { beats: 3, hold: 1.5, atOnce: 2, perStep: 1, perLoop: 2 };
 const r2 = (x) => Math.round(x * 100) / 100;
 
