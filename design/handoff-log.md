@@ -3370,3 +3370,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - review/tech/showreel-tech-hdmi-price.concept.md and review/c3/showreel-c3-last-step.concept.md: facts with primary URLs (read through the Sources workflow, this session cannot reach hdmi.org, access-board.gov or gov.uk), 3 ranked hooks, one reference with numbers, CLEAR script timed on the real voice (Voice check run 48671630194; last word heard 3 of 3).
 - Corrections to the week plan: tech "same copper" and "the cheap one stutters" have no primary source and are dropped (the price tag proves nothing, the label does); Turns Out strip is in Approved Document M (not K), the ADA does not require nosing contrast (recommends 2 in on top and bottom steps).
 - Not read: AD M volume 1 text (log truncated), Approved Document K (page 404 on the guessed URL). Ref 28 numbers for slab width, first change and headline size were not measured and are not used.
+## 11 Dec 2026 - web 65-lazy-v3: motion designer, ghost fix (capture noGpu, opt-in)
+- 12 CI diagnostic drafts on diag/ branches (not merged): no CSS feature causes the ghosts; CI's Chromium 141 on SwiftShader shows uncleared GPU memory.
+- seek.mjs: opt-in "capture": { "noGpu": true } launches Chromium with --disable-gpu; on for lazy3.json only. Draft 48670963946: DRAFT: PASS 91f1a18c,
+  16.0-18.9 s clean, otherwise the same picture as draft 48633090963 (sheet review/web/showreel-65-lazy-v3.ghostfix.jpg). draft.md committed.
+- Next: owner chat dispatches render v2; the critic confirms it at 60 fps (18.27 s tile). Lesson: judge capture faults on a CI draft, never a local capture.
+

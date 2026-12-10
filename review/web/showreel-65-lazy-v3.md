@@ -127,7 +127,6 @@ cOp over 0.3 s (A.add to A.add + 0.3) plus a 4th draft.
 - Flash (270x480 grey A-B-A, 40/40/15): band and foot (y > 1440 at 1080) max 55 px (1.83 s); whole-frame max 5816 px at 19.10 s, in the phone
   (page scroll); the approved f2fd251 MP4 reads 5795 px at the same time (band max 69).
 
-PREFLIGHT-ALL: PASS 3e728a03 (showreel-65-lazy-v3, 35 s)
 
 ## Critic, draft round (independent session, 10 Dec; built no part of this reel)
 DRAFT REVIEW (critic, 10 Dec, run 48628317887 draft MP4 vs f2fd251 full-silent): PREMIUM 7/7/7 /10 (t 0.0 packets in flight + dial in brick, 7.55 card out of the dial, 13.0 near loads, 17.5 dial 3.0 / was 12 MB / dev), COMPOSITION 7/10 (t 3.2, 10.6, 16.4); LOCKED: 11 of 11 hold
@@ -178,3 +177,17 @@ CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on
   (1.56.1 / 141) DRAWS them. Local Chromium 1.63 with word times rebuilt from the draft's sentence timings is clean, so this is a browser-version
   rendering difference, not the scene's timing.
 
+## Motion designer, ghost fix (11 Dec, owner chat's go: bisect, same look)
+- Bisect on CI drafts (diag/ branches, never merged): with the edge highlight (.spx::after), the ground mask, the ground, the soft-light grade, the clip-path,
+  the dial drop-shadow, #vp's noise background, the plate shadows, both canvases, or ALL of them off at once, the right half of #vp still filled with old
+  frames (plate edges, checks, "your dev", headline pieces). A DOM read inside the CI frame at 16.30 s found no element there. Cause: uncleared GPU memory
+  in CI's Chromium 141 on SwiftShader (the capture's software GPU), not a CSS feature. Local Chromium 1.63 never showed it.
+- Fix (capture path, opt-in, this reel only): lazy3.json "capture": { "noGpu": true } makes seek.mjs launch Chromium with --disable-gpu (software
+  compositing). Other reels launch exactly as before (WebGL scenes keep the GPU path). The render's frames job uses the same seek.mjs, so the 60 fps
+  parts get it too (the 18.27 s tile is the same fault; the critic checks it on render v2).
+- Draft run 48670963946: DRAFT: PASS 91f1a18c (built in 100 s, 3x faster). 16.0-18.9 s clean: no ghost plates, no plane copies.
+- No downgrade vs draft 48633090963 (30 fps, 270x480): same picture; a uniform 0.5-1 of 255 darker (software rounding); edge-only diffs of a sub-pixel in the
+  fast slides (2.0 s, 14.7 s); the rest of the difference is the ghosts removed (16.0-17.9 s). LOUD -14.0 LUFS / -2.8 dBTP (same), SOUND same, HARMONY H4 0.65
+  (same), one-frame flicker lower (0.47-2.17 s 70.0 -> 0.47-1.70 s 24.8). Sheet: review/web/showreel-65-lazy-v3.ghostfix.jpg (top: draft 48633090963, bottom:
+  this draft; 16.0-18.2 s, every 0.2 s).
+PREFLIGHT-ALL: PASS 91f1a18c (showreel-65-lazy-v3, 30 s)
