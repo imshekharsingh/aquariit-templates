@@ -63,8 +63,8 @@ svg{display:block}
 <rect width="1080" height="1920" fill="url(#ground)"/>
 <rect width="1080" height="1920" filter="url(#grain)" fill="#000"/>
 <g id="back" opacity="1">
-  <g transform="rotate(1.6 540 800)" filter="url(#sh1)">
-    <rect x="30" y="530" width="1020" height="560" rx="6" fill="#F3EEE3"/>
+  <g transform="rotate(0.8 540 780)" filter="url(#sh2)">
+    <rect x="44" y="482" width="990" height="600" rx="6" fill="#F3EEE3"/>
     <g stroke="#17150F" stroke-opacity="0.06" stroke-width="2" id="grid"></g>
   </g>
   <g transform="rotate(-2.2 540 1250)" filter="url(#sh2)">
@@ -113,10 +113,11 @@ svg{display:block}
   <g id="park"></g>
 </g>
 <rect x="98" y="1047" width="884" height="350" rx="39" fill="none" stroke="#FFD9A8" stroke-opacity="0.5" stroke-width="2"/>
+<g id="parkTrees"></g>
 
 <!-- CAPTION PILL (locked: off the art, paper fill, ink text) + live state -->
-<g filter="url(#sh1)"><rect x="150" y="1462" width="780" height="102" rx="51" fill="#FBF7EE" stroke="#17150F" stroke-opacity="0.12" stroke-width="2"/></g>
-<text class="cap" x="540" y="1534" text-anchor="middle"><tspan fill="#17150F">through the open </tspan><tspan fill="#2348E0" id="kw">gate.</tspan></text>
+<g filter="url(#sh1)"><rect id="pill" x="150" y="1462" width="780" height="102" rx="51" fill="#FBF7EE" stroke="#17150F" stroke-opacity="0.12" stroke-width="2"/></g>
+<text class="cap" x="540" y="1534" text-anchor="middle"><tspan fill="#17150F">open </tspan><tspan fill="#2348E0" id="kw">gate.</tspan></text>
 <rect id="ul" height="7" rx="3.5" fill="#2348E0"/>
 </svg>
 
@@ -124,8 +125,8 @@ svg{display:block}
 const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
 function el(tag, a, parent){ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); (parent||$('s')).appendChild(e); return e; }
 // faint grid on the back sheet
-for(let x=60;x<1050;x+=60) el('line',{x1:x,y1:540,x2:x,y2:1080},$('grid'));
-for(let y=560;y<1080;y+=60) el('line',{x1:40,y1:y,x2:1040,y2:y},$('grid'));
+for(let x=104;x<1034;x+=60) el('line',{x1:x,y1:482,x2:x,y2:1082},$('grid'));
+for(let y=542;y<1082;y+=60) el('line',{x1:44,y1:y,x2:1034,y2:y},$('grid'));
 // kraft sheet with a deckled (torn) edge
 (function(){ let d='M48 1018', x, y; for(x=48;x<=1032;x+=24) d+=` L${x} ${1018+Math.sin(x*.7)*3+Math.cos(x*.31)*2}`;
   for(y=1018;y<=1452;y+=24) d+=` L${1032+Math.sin(y*.5)*3} ${y}`; for(x=1032;x>=48;x-=24) d+=` L${x} ${1452+Math.sin(x*.9)*3}`;
@@ -137,12 +138,19 @@ for(let y=560;y<1080;y+=60) el('line',{x1:40,y1:y,x2:1040,y2:y},$('grid'));
   el('circle',{cx:x-2,cy:y-2,r:4,fill:'#D7DADF',opacity:.7},g);
   el('line',{x1:x-6,y1:y+3-i,x2:x+6,y2:y-3+i,stroke:'#2E3136','stroke-width':2.5},g); });
 // a leaf cluster tree: shade, body, highlight, 3 leaf lumps (drawn as parts so they can sway)
-function tree(p,x,y,r,cast){ const g=el('g',{class:'tree'},p);
-  if(cast) el('ellipse',{cx:x+r*.55,cy:y+r*.75,rx:r*1.05,ry:r*.5,fill:'#2F3A2A',opacity:.30,filter:'url(#soft)'},g);
-  [[-.45,.15,.7],[.4,.1,.72],[0,-.35,.78],[0,.25,.8]].forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r,cy:y+dy*r,r:r*k,fill:'#4F7A3A'},g));
-  [[-.45,.15,.7],[.4,.1,.72],[0,-.35,.78]].forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.14,cy:y+dy*r-r*.16,r:r*k*.62,fill:'#7FA85C'},g));
-  el('circle',{cx:x-r*.32,cy:y-r*.5,r:r*.22,fill:'#C7DE9E',opacity:.8},g);
-  el('path',{d:`M${x-r*.2} ${y+r*.7} a${r} ${r*.55} 0 0 0 ${r*1.05} -${r*.4}`,stroke:'#2F4F24','stroke-width':3,fill:'none',opacity:.6},g);
+// tree: park trees 3 tones (shade #2F4F24, mid #5E8F3E, lit #8DBA5E) + highlight + 3 px shade arc + cast ellipse 30 %;
+// sign trees (small) 2 tones + highlight. Lumps are separate parts so the Motion designer can sway them.
+const LUMPS=[[-.5,.12,.62],[.48,.1,.64],[0,-.42,.68],[-.1,.38,.66],[.3,.42,.55]];
+function tree(p,x,y,r,cast,small){ const g=el('g',{class:'tree'},p);
+  if(cast) el('ellipse',{cx:x+r*.5,cy:y+r*.85,rx:r*1.15,ry:r*.55,fill:'#2F3A2A',opacity:.30,filter:'url(#soft)'},g);
+  if(!small){ LUMPS.forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r+r*.08,cy:y+dy*r+r*.1,r:r*k,fill:'#2F4F24'},g));
+    LUMPS.forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.02,cy:y+dy*r-r*.02,r:r*k*.9,fill:'#5E8F3E'},g));
+    LUMPS.slice(0,3).forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.13,cy:y+dy*r-r*.15,r:r*k*.58,fill:'#8DBA5E'},g));
+    LUMPS.slice(0,3).forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.2,cy:y+dy*r-r*.24,r:r*k*.2,fill:'#C7DE9E',opacity:.85},g));
+    el('path',{d:`M${x-r*.55} ${y+r*.72} Q ${x+r*.3} ${y+r*1.05} ${x+r*.95} ${y+r*.25}`,stroke:'#22391A','stroke-width':3,fill:'none',opacity:.75},g);
+  } else { LUMPS.slice(0,4).forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r+r*.06,cy:y+dy*r+r*.08,r:r*k,fill:'#4F7A3A'},g));
+    LUMPS.slice(0,3).forEach(([dx,dy,k])=>el('circle',{cx:x+dx*r-r*.1,cy:y+dy*r-r*.12,r:r*k*.62,fill:'#9CC47A'},g));
+    el('circle',{cx:x-r*.3,cy:y-r*.5,r:r*.16,fill:'#E2EEC8',opacity:.9},g); }
   return g; }
 
 // ---- THE MAP PRINT (turned: route to the right, compass N pointing down) ----
@@ -158,9 +166,12 @@ function tree(p,x,y,r,cast){ const g=el('g',{class:'tree'},p);
   el('ellipse',{cx:322,cy:870,rx:108,ry:41,fill:'url(#water)'},m);
   el('ellipse',{cx:300,cy:858,rx:48,ry:10,fill:'#fff',opacity:.45},m);
   // hedge block (left, now on the far side after the turn)
-  el('rect',{x:168,y:640,width:64,height:86,rx:10,fill:'#5F8A45'},m);
-  el('rect',{x:168,y:640,width:64,height:18,rx:8,fill:'#8DB36A'},m);
-  [[380,664,15],[440,690,12],[620,668,16],[700,700,11],[820,860,18],[880,800,12],[660,910,14],[460,930,12],[230,930,11]].forEach(([x,y,r])=>tree(m,x,y,r,false));
+  el('rect',{x:168,y:640,width:64,height:86,rx:10,fill:'#3E6430'},m);
+  el('rect',{x:168,y:640,width:64,height:62,rx:10,fill:'#5E8F3E'},m);
+  el('rect',{x:168,y:640,width:64,height:20,rx:8,fill:'#8DBA5E'},m);
+  for(let i=0;i<5;i++) el('circle',{cx:175+i*12.5,cy:648,r:6,fill:'#A9CF85'},m);
+  el('ellipse',{cx:212,cy:730,rx:30,ry:6,fill:'#2F3A2A',opacity:.25},m);
+  [[420,680,30],[680,684,28],[700,884,32],[810,858,28],[470,926,28]].forEach(([x,y,r])=>tree(m,x,y,r,false,true));
   // lamps as small cobalt rings along the route
   [640,720,800,880].forEach(x=>{ el('circle',{cx:x,cy:732,r:6,fill:'#fff',stroke:'#2348E0','stroke-width':2.5},m); });
   // cobalt route: travelling dashes to the right, ends in an arrow at the gate
@@ -168,7 +179,9 @@ function tree(p,x,y,r,cast){ const g=el('g',{class:'tree'},p);
   el('path',{d:'M578 761 H880',stroke:'#2348E0','stroke-width':8,'stroke-dasharray':'26 14','stroke-linecap':'round'},m);
   el('path',{d:'M874 742 l34 19 l-34 19 z',fill:'#2348E0'},m);
   // gate mark + label
-  el('rect',{x:912,y:740,width:12,height:42,rx:3,fill:'#2E3136'},m);
+  [[910,736],[910,770]].forEach(([x,y])=>el('rect',{x,y,width:7,height:22,rx:2,fill:'#2E3136'},m));
+  el('path',{d:'M917 738 h22 v22 h-22 M917 772 h22 v14 h-22',fill:'none',stroke:'#2E3136','stroke-width':3},m);
+  [924,931].forEach(x=>{el('line',{x1:x,y1:738,x2:x,y2:760,stroke:'#2E3136','stroke-width':2},m);el('line',{x1:x,y1:772,x2:x,y2:786,stroke:'#2E3136','stroke-width':2},m);});
   const gl=el('g',{},m); el('rect',{x:842,y:664,width:96,height:40,rx:20,fill:'#fff',stroke:'#17150F','stroke-opacity':.2,'stroke-width':2},gl);
   el('text',{x:890,y:693,'text-anchor':'middle',class:'lbl',fill:'#17150F'},gl).textContent='Gate';
   // compass, rotated (N down, vermilion), with ticks
@@ -195,19 +208,19 @@ function tree(p,x,y,r,cast){ const g=el('g',{class:'tree'},p);
   el('ellipse',{cx:260,cy:1080,rx:420,ry:220,fill:'#FFD9A8',opacity:.18,filter:'url(#glow)'},p);
   el('rect',{x:97,y:1046,width:886,height:352,fill:'#34405E',opacity:.0},p);
   // paths: gravel with raised edges (light top edge, dark lower edge)
-  el('rect',{x:97,y:1150,width:886,height:46,fill:'url(#gravel)'},p);
-  el('line',{x1:97,y1:1150,x2:983,y2:1150,stroke:'#FFF8E6','stroke-width':3},p);
-  el('line',{x1:97,y1:1197,x2:983,y2:1197,stroke:'#8C7A55','stroke-width':3,opacity:.7},p);
+  el('rect',{x:97,y:1150,width:826,height:46,fill:'url(#gravel)'},p);
+  el('line',{x1:97,y1:1150,x2:923,y2:1150,stroke:'#FFF8E6','stroke-width':3},p);
+  el('line',{x1:97,y1:1197,x2:923,y2:1197,stroke:'#8C7A55','stroke-width':3,opacity:.7},p);
   el('rect',{x:518,y:1196,width:44,height:202,fill:'url(#gravel)'},p);
   el('line',{x1:518,y1:1196,x2:518,y2:1398,stroke:'#FFF8E6','stroke-width':3},p);
   el('line',{x1:562,y1:1196,x2:562,y2:1398,stroke:'#8C7A55','stroke-width':3,opacity:.7},p);
   // gravel speckle
   let s=7; const rnd=()=> (s=(s*16807)%2147483647)/2147483647;
-  for(let i=0;i<160;i++) el('circle',{cx:100+rnd()*880,cy:1154+rnd()*38,r:1.2+rnd()*1.4,fill:'#B9A882',opacity:.6},p);
+  for(let i=0;i<160;i++) el('circle',{cx:100+rnd()*820,cy:1154+rnd()*38,r:1.2+rnd()*1.4,fill:'#B9A882',opacity:.6},p);
   for(let i=0;i<40;i++) el('circle',{cx:521+rnd()*38,cy:1200+rnd()*196,r:1.2+rnd()*1.4,fill:'#B9A882',opacity:.6},p);
   // lit route toward the gate (cobalt wash 20-30 %) + footstep trail
-  el('rect',{x:560,y:1150,width:380,height:46,fill:'url(#routeLit)'},p);
-  [600,650,700,750].forEach((x,i)=>el('ellipse',{cx:x,cy:1173+(i%2?6:-6),rx:7,ry:4,fill:'#2348E0',opacity:.12+i*.06},p));
+  el('rect',{x:560,y:1150,width:363,height:46,fill:'url(#routeLit)'},p);
+  [580,620,660,700].forEach((x,i)=>el('ellipse',{cx:x,cy:1173+(i%2?6:-6),rx:7,ry:4,fill:'#2348E0',opacity:.12+i*.06},p));
   // pond: sand rim, water gradient, inner depth edge, sky reflection, ripple
   el('ellipse',{cx:300,cy:1298,rx:150,ry:62,fill:'#E9DDBF'},p);
   el('ellipse',{cx:300,cy:1298,rx:138,ry:53,fill:'url(#water)'},p);
@@ -220,34 +233,41 @@ function tree(p,x,y,r,cast){ const g=el('g',{class:'tree'},p);
   for(let i=0;i<6;i++) el('circle',{cx:130+i*13,cy:1080,r:7,fill:'#9CC47A',opacity:.8},p);
   el('ellipse',{cx:205,cy:1146,rx:40,ry:9,fill:'#2F3A2A',opacity:.28,filter:'url(#soft)'},p);
   // trees with cast shadows down-right
-  [[330,1090,26],[420,1240,22],[700,1088,20],[690,1290,30],[860,1300,24],[620,1360,18],[180,1240,18]].forEach(([x,y,r])=>tree(p,x,y,r,true));
   // lamps: posts with a cobalt glow head (lit, payoff)
-  [640,720,800,880].forEach(x=>{ el('ellipse',{cx:x+6,cy:1140,rx:9,ry:3,fill:'#2A2418',opacity:.35},p);
-    el('rect',{x:x-2,y:1112,width:4,height:28,fill:'#2E3136'},p);
-    el('circle',{cx:x,cy:1110,r:20,fill:'#2348E0',opacity:.28,filter:'url(#glow)'},p);
-    el('circle',{cx:x,cy:1110,r:6,fill:'#C9D6FF',stroke:'#2348E0','stroke-width':2},p); });
-  // the gate: two barred metal leaves swung open (~80 deg), hinge knuckles, rim light, soft shadow
-  el('rect',{x:930,y:1120,width:12,height:96,rx:3,fill:'url(#metal)'},p);
-  el('rect',{x:930,y:1120,width:3,height:96,fill:'#FFD9A8',opacity:.6},p);
-  const leaf=(x,y,dir)=>{ const g=el('g',{},p); const w=dir*16;
-    el('path',{d:`M${x} ${y} l${w} -14 v58 l${-w} 10 z`,fill:'none',stroke:'#23262B','stroke-width':4},g);
-    for(let k=1;k<4;k++) el('line',{x1:x+w*k/4,y1:y-14*k/4,x2:x+w*k/4,y2:y+58-4*k/4+14*0,stroke:'#23262B','stroke-width':3},g);
-    el('circle',{cx:x,cy:y+6,r:3.5,fill:'#8B9098'},g); el('circle',{cx:x,cy:y+44,r:3.5,fill:'#8B9098'},g); };
-  leaf(942,1134,1); leaf(942,1180,1);
-  el('ellipse',{cx:960,cy:1214,rx:22,ry:5,fill:'#2A2418',opacity:.3},p);
-  // cobalt edge glow on the open gateway
-  el('circle',{cx:950,cy:1172,r:36,fill:'#2348E0',opacity:.18,filter:'url(#glow)'},p);
+  [560,640,720,800].forEach(x=>{ el('ellipse',{cx:x+6,cy:1140,rx:9,ry:3,fill:'#2A2418',opacity:.35},p);
+    el('rect',{x:x-2.5,y:1104,width:5,height:36,fill:'#2E3136'},p);
+    el('circle',{cx:x,cy:1100,r:28,fill:'#2348E0',opacity:.28,filter:'url(#glow)'},p);
+    el('circle',{cx:x,cy:1100,r:9,fill:'#C9D6FF',stroke:'#2348E0','stroke-width':2.5},p);
+    el('circle',{cx:x-2.5,cy:1097.5,r:3,fill:'#fff'},p); });
+  // cobalt bloom behind the opening (drawn first, so the gate stands in front of it)
+  el('circle',{cx:900,cy:1172,r:52,fill:'#2348E0',opacity:.24,filter:'url(#glow)'},p);
+  // the gate: bbox x 842-924 (82 px), y 1080-1206 (126 px); 59 px inside the park edge (983). Back post on the path's far edge,
+  // front post on its near edge; both leaves stand open at 80 deg, folded back along the path edges toward the walker.
+  const post=(x,top,base)=>{ el('ellipse',{cx:x+14,cy:base,rx:16,ry:4,fill:'#2A2418',opacity:.35},p);
+    el('rect',{x,y:top,width:12,height:base-top,rx:2,fill:'url(#metal)'},p);
+    el('rect',{x,y:top,width:3,height:base-top,fill:'#FFD9A8',opacity:.75},p);
+    el('rect',{x:x-2,y:top-6,width:16,height:7,rx:2,fill:'#3A3E45'},p); };
+  const leaf=(top,base,shade)=>{ const g=el('g',{},p), x0=842, x1=912, sk=6;   // 70 px leaf, 6 px perspective skew
+    el('path',{d:`M${x0+4} ${base+6} h${x1-x0} l-${sk} -4 z`,fill:'#2A2418',opacity:.22},g);                 // shadow on the path
+    el('path',{d:`M${x0} ${top+sk} L${x1} ${top} M${x0} ${base-sk} L${x1} ${base} M${x0} ${top+sk} V${base-sk}`,stroke:shade,'stroke-width':4,'stroke-linecap':'round',fill:'none'},g);
+    for(let k=1;k<4;k++){ const x=x0+(x1-x0)*k/4, d=sk*(1-k/4); el('line',{x1:x,y1:top+d,x2:x,y2:base-d,stroke:shade,'stroke-width':3},g); }
+    el('path',{d:`M${x0} ${top+sk} L${x1} ${top}`,stroke:'#FFD9A8','stroke-width':1.5,opacity:.7},g);          // rim on the top rail
+    [top+10,base-10].forEach(y=>{ el('circle',{cx:x1+2,cy:y,r:6,fill:'#B8BDC4',stroke:'#17150F','stroke-opacity':.5,'stroke-width':1.5},g); }); }; // hinge knuckles
+  post(912,1080,1150); leaf(1088,1146,'#3A3E45');
+  post(912,1130,1206); leaf(1138,1200,'#23262B');
   // the walking puck: heading cone, contact shadow, glass dot, arrow RIGHT, settle ring
-  el('path',{d:'M812 1173 L900 1138 A96 96 0 0 1 900 1208 Z',fill:'#2348E0',opacity:.30},p);
-  el('ellipse',{cx:806,cy:1196,rx:26,ry:7,fill:'#1D2440',opacity:.35,filter:'url(#soft)'},p);
-  el('circle',{cx:800,cy:1173,r:44,fill:'none',stroke:'#2348E0','stroke-width':3.5,opacity:.4},p);
-  el('circle',{cx:800,cy:1173,r:30,fill:'#fff'},p);
-  el('circle',{cx:800,cy:1173,r:23,fill:'url(#puck)'},p);
-  el('circle',{cx:792,cy:1165,r:7,fill:'#fff',opacity:.85},p);
-  el('circle',{cx:800,cy:1173,r:29,fill:'none',stroke:'#17150F','stroke-opacity':.18,'stroke-width':2},p);
-  el('path',{d:'M840 1157 l22 16 l-22 16 z',fill:'#2348E0'},p);
+  el('path',{d:'M772 1173 L836 1146 A70 70 0 0 1 836 1200 Z',fill:'#2348E0',opacity:.30},p);
+  el('ellipse',{cx:766,cy:1196,rx:26,ry:7,fill:'#1D2440',opacity:.35,filter:'url(#soft)'},p);
+  el('circle',{cx:760,cy:1173,r:44,fill:'none',stroke:'#2348E0','stroke-width':3.5,opacity:.4},p);
+  el('circle',{cx:760,cy:1173,r:30,fill:'#fff'},p);
+  el('circle',{cx:760,cy:1173,r:23,fill:'url(#puck)'},p);
+  el('circle',{cx:752,cy:1165,r:7,fill:'#fff',opacity:.85},p);
+  el('circle',{cx:760,cy:1173,r:29,fill:'none',stroke:'#17150F','stroke-opacity':.18,'stroke-width':2},p);
+  el('path',{d:'M800 1157 l22 16 l-22 16 z',fill:'#2348E0'},p);
 })();
+[[370,1096,62],[700,1296,86],[895,1318,62]].forEach(([x,y,r])=>tree($('parkTrees'),x,y,r,true));
 // live caption underline under the current word
-requestAnimationFrame(()=>{ const b=$('kw').getBBox(); const u=$('ul'); u.setAttribute('x',b.x); u.setAttribute('y',b.y+b.height-2); u.setAttribute('width',b.width*0.72); });
+requestAnimationFrame(()=>{ const b=$('kw').getBBox(); const u=$('ul'); u.setAttribute('x',b.x); u.setAttribute('y',b.y+b.height-2); u.setAttribute('width',b.width*0.72);
+  const tb=document.querySelector('.cap').getBBox(), w=Math.round(tb.width+112); $('pill').setAttribute('x',540-w/2); $('pill').setAttribute('width',w); });
 </script>
 </body></html>
