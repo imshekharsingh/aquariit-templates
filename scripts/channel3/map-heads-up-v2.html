@@ -1483,7 +1483,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function rnd(s){ var x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); }
   function f1(v){ return (+v).toFixed(1); }
   var IO = E.inOut3, OUT = E.out3, EZ = PK.EASE;
-  function fitK(th){ var a = th * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), w = TILE.w * MS + 8, h = TILE.h * MS + 8; return Math.min(1, 426 / (w * c + h * s), 208 / (w * s + h * c)); }
+  function fitK(th){ var a = th * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), w = TILE.w * MS + 8, h = TILE.h * MS + 8; return Math.max(.76, Math.min(1, 426 / (w * c + h * s), 208 / (w * s + h * c))); }   // critic item 5: the print stays large through the turn (its corners pass under the glass edge, clipped) so its trees and pond keep their detail
   function mp(w, th){ var a = th * Math.PI / 180, k = MS * fitK(th), dx = (w[0] - W0[0]) * k, dy = (w[1] - W0[1]) * k; return [MC[0] + dx * Math.cos(a) - dy * Math.sin(a), MC[1] + dx * Math.sin(a) + dy * Math.cos(a)]; }
   // overshoot and settle for one landing (4-8 % past, settled by the end)
   function over(k, a){ if (k <= 0) return 0; if (k >= 1) return 1; var e = 1 - Math.pow(1 - k, 3); return e + (a || .08) * Math.sin(Math.PI * Math.min(1, k * 1.35)) * (1 - k); }
@@ -1648,7 +1648,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.wrong = at('wrong'); A.stand = at('standing');
     A.map2 = at('map', 2); A.north = at('north'); A.top = at('up'); A.but = at('but'); A.face = at('facing'); A.south = at('south');
     A.turn3 = at('Rotate'); A.map3 = at('map', 3); A.top3 = at('top'); A.face2 = at('your');
-    A.way2 = at('way', 2); A.route = Math.min(wEnd('way', 2) + .2, st[4] - .8);
+    A.way2 = at('way', 2); A.route = Math.min(A.turn3 + .65, st[4] - .8);   // owner chat 10 Dec: the route turns saffron at the end of the turn (~9.6 s); the tint cue (S.tint) moves with it
     A.now = at('Now'); A.right = at('right'); A.reach = at('walk'); A.gate = at('gateway');
     A.dot = A.now + .05; A.gword = at('gate'); A.gopen = Math.max(A.reach + .8, A.gword - .15);
     A.pan = DUR - .7;
@@ -1680,7 +1680,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     c({ t: A.right, k: 'shimmer', g: .1, x: 380, r: .5 });
     S.done(wEnd('gateway') + .15, 500, 5);
     c({ t: A.pan, k: 'swish', d: .35, g: .14, x: 400, r: .5 });
-    PK.sweep(SA.mg, A.turn3, { d: .8, alpha: .45, color: '255,252,240' });
+    PK.sweep(SA.mg, A.turn3, { d: .8, alpha: .14, color: '255,252,240' });   // critic item 5: the one glass sweep stays (LOCKED 12) but no longer washes the print out (was .45)
     PK.sweep(SA.gb, A.gate, { d: .7, alpha: .6, color: '255,252,240' });
     PK.growFrom(SA.jm, SA.chip, { land: A.face + .3, d: .75, out: A.turn3 - .1, outD: .6 });
     window.HOLDS = [];
@@ -1775,7 +1775,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     gh += post(540, 575) + leaf(544, 573, 1, '#354041') + post(565, 603) + leaf(569, 600, -1, '#1d2829');
     D.gate.innerHTML = gh;
     // the map's moving parts: the route it shows, its YOU ARE HERE puck, the compass and the rings
-    var md = '', rk2 = EZ(P(T, -.35, .3)), rc = live ? EZ(P(t, A.route, A.route + .75)) : 0;
+    var md = '', rk2 = EZ(P(T, -.35, .3)), rc = live ? EZ(P(t, A.route, A.route + .5)) : 0;
     var rcol = rc > 0 ? COBD : INK, rg = rc > 0 ? rc : rk2, dsh = rc > 0 ? -40 * (t - A.route) : 0;
     var rpath = 'M' + (J[0] + 34) + ' ' + J[1] + ' L' + (GPX - 30) + ' ' + J[1];
     if (rc > 0) md += '<path d="' + rpath + '" stroke="' + COB + '" stroke-width="22" stroke-linecap="round" opacity="' + (.2 * rc).toFixed(3) + '" filter="url(#bs' + id + ')"/>';
