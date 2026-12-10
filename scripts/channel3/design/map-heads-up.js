@@ -49,8 +49,8 @@
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 8000); }); document.head.appendChild(l); })();
   var RED = '#D93A22', COB = '#2348E0', INK = '#17150F', OFFB = 600;
   // the CLEAR script (4 full sentences: problem, cause, fix, result); sentence starts pinned with voice.at in the config
-  var TEXT = "Why does this map send you the wrong way? The map puts north at the top, but you face south. Turn the map so its top points the way you face. Now its left and right match yours, and you reach the gate.";
-  var DUR = 17.4, V, PH, A = {}, MOVES = [];
+  var TEXT = "Ever followed a park map the wrong way? This map is printed north up, but you are facing south. Rotate the map until its top points the way you face. Now left and right match yours, and you reach the gate.";
+  var DUR = 17.0, V, PH, A = {}, MOVES = [];
   // the park (world px of the 540x960 frame; screen up = SOUTH, the way the walker faces): a tile lying on the paper, a T junction J,
   // the left branch ends in a hedge, the right branch runs to a gate in the fence, the stem runs back the way you came
   // 10 Dec composition review: sign and park share the side edges x 9-91 %, the park ends above the caption band (73 %), the walker puck is 2x
@@ -185,7 +185,7 @@
       '</svg>' +
       '<div class="mg" data-ui></div><div class="gb" data-ui></div><div class="jm" data-ui></div>' +
       '<div class="qm" data-ui>?</div><div class="chipS" data-ui>Facing <b>south</b></div>' +
-      '<div class="hk" data-ui><div class="h1">Why does this map send you</div><div class="h2">the <em>wrong</em> way?</div></div>' +
+      '<div class="hk" data-ui><div class="h1">Ever followed a park map</div><div class="h2">the <em>wrong</em> way?</div></div>' +
       '<div class="end" data-ui><div class="e1"><span class="w"><i>Turn</i></span><span class="w"><i>the</i></span><span class="w"><i>map</i></span></div><div class="e2"><span class="w"><i>your</i></span><span class="w"><i>way.</i></span></div></div>';
     var q = function(s){ return d.querySelector(s); };
     return { d: d, id: id, lit: q('.lit'), hedge: q('.hedge'), leaves: q('.leaves'), gate: q('.gate'), cone: q('.cone'), mapc: q('.mapc'), mapd: q('.mapd'), labels: q('.labels'), arc: q('.arc'), walker: q('.walker'),
@@ -199,9 +199,9 @@
     // frame 0: the puck at the junction is already turning LEFT (the way the map's route points); it walks into the hedge and bumps
     A.turn1 = -.3; A.walk1 = .42; A.bump = 1.12; A.ring1 = 1.18; A.qm = A.bump + .45; A.back = Math.min(2.95, st[1] - .85);
     A.wrong = at('wrong');
-    A.map2 = at('map', 2); A.north = at('north'); A.top = at('top'); A.but = at('but'); A.face = at('face'); A.south = at('south');
-    A.turn3 = at('Turn'); A.map3 = at('map', 3); A.top3 = at('top', 2); A.face2 = at('face', 2);
-    A.way2 = at('way', 2); A.route = Math.min(wEnd('face', 2) + .2, st[3] - .8);
+    A.map2 = at('map', 2); A.north = at('north'); A.top = at('up'); A.but = at('but'); A.face = at('facing'); A.south = at('south');
+    A.turn3 = at('Rotate'); A.map3 = at('map', 3); A.top3 = at('top'); A.face2 = at('face');
+    A.way2 = at('way', 2); A.route = Math.min(wEnd('face') + .2, st[3] - .8);
     A.now = at('Now'); A.right = at('right'); A.reach = at('reach'); A.gate = at('gate');
     A.pan = DUR - .7;   // the loop whip: a 0.6 s pan to the next sign, smear only 0.15-0.45 s into it (declared)
     window.COVER = 1.25;
