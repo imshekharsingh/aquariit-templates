@@ -21,9 +21,10 @@ the review file ("FLOOR: n of 11"); one MISS is a FIX, the same as a locked line
 | F9 | No stacked headlines, empty plates, doubled text or ghost digits | 1 headline on screen at a time; no plate or panel empty for over 2 frames; never two copies of a word at once (crossfades included); a number's old and new digits together for 0.2 s at most |
 | F10 | Flash-checked before anyone sees it | every draft and final MP4: the one-frame flash detector (270 x 480 grey, A-B-A over 40 / 40 / under 15): band and foot (bottom 25 %) under 100 px a frame; every frame over 1000 px is looked at and named (camera move, roll, scroll) |
 | F11 | The finish layer | new scenes carry scripts/kit/finish.js ON (node scripts/starter.mjs): the channel grade, a lit-side rim on the hero, 0.3-0.4 s dissolves for anything shown or hidden in one frame; HARMONY H4 0.60+ with no waiver; POP passes with no waiver |
-Browser note (11 Dec): CI's Chromium 141 (Playwright 1.56.1) drew mask-composite edge rims and masked dot-grid grounds as ghost copies in render v1 of
-lazy-v3. New work uses no mask-composite; the finish layer uses one SVG filter, box-shadow, opacity and translate only. Any new kit technique is proved
-on a CI draft before a reel depends on it.
+Capture rule (11 Dec): every new non-WebGL reel (web, Turns Out) captures without the GPU: `"capture": {"noGpu": true}` in its config (the starter sets
+it; scripts/showreel/seek.mjs launches with --disable-gpu, about 3x faster). The lazy-v3 render v1 ghosts were uncleared GPU memory in CI's Chromium 141
+on SwiftShader, not a CSS feature. Tech three.js scenes need WebGL and keep the GPU path. Existing reels keep their configs. The finish layer looks the
+same without the GPU (web starter stills: mean difference 0.0 of 255); any new kit technique is still proved on a CI draft before a reel depends on it.
 
 ## Layout
 - Hero element (the thing being fixed): 45-80% of frame width, centre inside x 10-90% and y 25-70%. It is the biggest object on screen.

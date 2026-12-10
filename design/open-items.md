@@ -8,16 +8,17 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 - Every client message ends with "Need from you" listing the open decisions here, oldest first.
 
 ## >>> TODAY Fri 11 Dec: READ FIRST (written by the baseline session, 11 Dec night; the owner chat keeps it true through the day)
-- **Web showreel-65-lazy-v3 (THE FLOOR):** render v1 (run 48634703728) has a faint CI-browser ghost: a dot-grid panel blinks behind the dial at
-  18.27-18.35 s and the chip panel shows ghost copies at 16.2-16.5 s (critic NOT READY v1). Cause: CI's Chromium 141 (Playwright 1.56.1) misdraws
-  masked layers (mask-composite edge rims, masked dot-grid grounds); three fix tries (#2954, #2956, #2958) did not change it and were reverted. A
-  separate session bisects it. **Decision by 08:00 IST:** post v1 as it is, render v2 with the bisect's fix (needs the client's go: 3rd render rule),
-  or hold. Post slot 14:00 IST. Nobody touches scripts/explainer/lazy3.* or seek.mjs except the bisect session.
+- **Web showreel-65-lazy-v3 (THE FLOOR):** render v1 (run 48634703728) has a faint CI-browser ghost (a dot-grid panel blinks behind the dial at
+  18.27-18.35 s; ghost chip-panel copies at 16.2-16.5 s; critic NOT READY v1). Cause found 11 Dec night: uncleared GPU memory in CI's Chromium 141 on
+  SwiftShader. Fix on main: capture without the GPU (#2963, `"capture": {"noGpu": true}`); PREFLIGHT-ALL PASS 91f1a18c and the gate passes for render v2
+  (#2964). Render v2 is done and the critic wrote READY (v2) (#2969). **By 08:00 IST** the owner chat checks the v2 frames itself and confirms the
+  14:00 IST post (else hold and tell the client).
+  Nobody else touches scripts/explainer/lazy3.* or seek.mjs.
 - **Baseline merged tonight (design/premium-standard.md "Floor (lazy-v3, 10 Dec)", F1-F11):** every reel on every channel is scored against it
   ("FLOOR: n of 11" in the review file). One line per channel in rules-web (W-F), rules-tech (T-F), rules-c3 (C-F).
 - **Template upgrade:** new reels from `node scripts/starter.mjs` carry the finish layer (scripts/kit/finish.js: grade, rim, dissolves) ON; reels
-  built before it are unchanged. Before / after: review/baseline/{web,tech,c3}-before-after.mp4. Its SVG filter has NOT run on CI's Chromium 141
-  yet: the first reel built on it proves it on a CI draft before its one render (item 23).
+  built before it are unchanged. Before / after: review/baseline/{web,tech,c3}-before-after.mp4. New web and Turns Out
+  configs capture without the GPU. The finish filter has NOT run on CI yet: the first reel built on it proves it on a CI draft (item 23).
 - Tech and Turns Out v2 rebuilds: still HELD (item 22); nothing posts on them today unless the client says so.
 - **Due today, Fri 11 Dec (the owner chat asks or acts, unprompted):** 5b (did the 04:45 and 19:41 runs work, or are they still paused by 22?),
   9 (N7 threshold), 13 (calm limits), 15 (skip rule into runbook-studio), 16 (voice check before drafts), 17 (child-session push refusals),

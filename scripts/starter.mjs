@@ -31,6 +31,10 @@ const PREMIUM = '\n/*premium:begin*/\n/*premium:end*/\n';
 // (one tone curve, cool shadows, warm highlights, one key light), a lit-side rim on the hero and 0.35 s dissolves for anything the scene snaps on or
 // off. It is its own kit block (/*finish:begin*/), so reels built before 11 Dec are untouched. FCALL runs it once the scene is ready and again after
 // setVoice (real voice times move the dissolves). Turn a part off in the copy: grade: false, or drop rim / soften.
+// Capture without the GPU (11 Dec 2026; premium-standard.md "Floor", capture rule): CI's Chromium 141 on SwiftShader left uncleared GPU memory (old frames)
+// in masked layers of web 65-lazy-v3; seek.mjs capture.noGpu launches with --disable-gpu (about 3x faster). ON for new web and Turns Out reels; tech
+// scenes draw with three.js (WebGL) and keep the GPU path.
+const CAPTURE = { noGpu: true };
 const FINISH = '\n/*finish:begin*/\n/*finish:end*/\n';
 const FCALL = (ch, o, now) => `
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
@@ -158,7 +162,7 @@ if (ch === 'web') {
       keep: 'dur near 15 s, fps 60, blur, shutter (0.1 or less), grain (1 or less), palette black, PK (scripts/kit/premium.js) for objects and motion, the scene outside its CHANGE: places' },
     style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])) };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}`;
-  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain);
+  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE };
   put(`scripts/explainer/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
 
@@ -185,7 +189,7 @@ if (ch === 'c3') {
       keep: 'engine design, dt 2, fps, blur, shutter (0.1 or less), grain (1 or less), the stage and the board box' } };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.before = { mistake: `${TODO}${c.before.mistake}`, source: c.before.source };
   out.caption = `${TODO}${c.caption}`; delete out.note;
-  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain);
+  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE };
   put(`scripts/channel3/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
 // the direction card (owner, 24 Nov 2026; design/direction.md): filled BEFORE the build, approved with the stills
