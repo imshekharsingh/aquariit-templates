@@ -56,7 +56,7 @@ i. No CSS transform, 3D or will-change on the page layer or #hero; the page move
   fold was tried and dropped: it moved the phone into the headline and the caption band).
 - Sound: the bed from v2 (same chords and dips); cues follow the packets (see h).
 
-STILLS CHECK: pending (builder, after the local draft).
+STILLS CHECK (before the build): pending, superseded below.
 
 ## Full pass (step 2 of the $40 plan, 11 Dec): camera stations and measured targets
 Replaces "Camera: held at 1.0" above. One world, the hero never below 1.5x; a framing per beat (owner chat A1). Stations as [world centre x, y,
@@ -91,3 +91,16 @@ caught behind the dev's disc (squash 1.1 -> 1.0), trail gone 0.3 s after the cat
 cut in a pan); the code card and the round card/dial stay inside 16-524 css while the camera pans. Loop: camera back to T in 0.3 s, frame 0
 matched by 19.3 s (0.6 % of pixels differ, captions and light). "never seen" 78 px type on the outline's left foot; "+N below" pill from the
 first volley packet; frame-0 packets 94 px apart.
+
+## Direction lines (last-mile builder, 10 Dec; what this version does)
+1. Hook: frame 0 is the fault already running: photo packets fly into the phone's page, the dial counts "6 / 40" in brick, "40 photos." top left | Why: with the sound off anyone sees a page loading far more than they look at.
+2. Pacing curve: broken and fast 0-7.4 s (a packet every 0.12 s, then the volley), the fix slow and exact 7.5-11 s (one hop every 0.3 s), lazy calm 11-14 s, payoff 14.5-19 s (browsers, send) | Why: the waste feels rushed, the fix feels calm.
+3. Camera: #world only, stations T, B, D, C, B2, T5, P with slow-in, slow-out and a small settle; no free drift | Why: each move takes the eye to the next cause.
+4. Light and mood: a soft sand key from top left on a slate ground, a brick glow while broken, focus blue growing with the fix, the end dial lit with the rest in shadow | Why: colour tells broken from fixed.
+5. Type motion: a huge two-word headline per beat top left, the shelf growing for the two-line "Every / browser."; captions word by word, key words in the lead | Why: one thing to read at a time.
+6. Transitions: no cuts; the dial becomes the code card, the card shrinks back into the dial, the plate grows out of the dial | Why: one shared object carries the story.
+7. Sound moments: a tick per landing, volley whoosh and slam, a snap per lazy hop, a pop per near load, a tick per browser check, a paper swish for the send; silent from "dev" | Why: every sound is an event you see.
+8. Rewatch moment: about 8.7-10.4 s, the "lazy" token leaves the code and hops into the tiles below the fold, each draining on arrival | Why: the fix is seen working, not told.
+9. Payoff: the dial at "3.0 MB" with "was 12 MB" struck under it, sent to "your dev", then the loop back to frame 0 | Why: one number says the saving.
+
+STILLS CHECK: APPROVED (session_01AYvWRk813DUDUFeuWMGV1A, 2026-12-10): stills.mjs sheet on the fixed scene: SAFE ZONE ok, OVERLAP none, HOOK clear, TEXT CLEAR ok; end dial bright at 17.4 s (17.5 s crop pair review/web/showreel-65-lazy-v3.dial175.jpg); targets a, d, e, g hold on the stills.

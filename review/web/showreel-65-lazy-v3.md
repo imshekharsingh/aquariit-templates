@@ -86,4 +86,26 @@ the fix, brick the fault; 5 web palette kept (alert hex muted in the same hue fa
   OVERLAP (page labels passing behind the opaque headline shelf, e.g. 2.0 s "9:41" x "40"), HOOK over the subject (hook bottom 416 vs subject
   top 402). Clearing them means moving the frozen headline, dial or subject box, so it needs an owner-chat ruling.
 - The WAIVED line was not written by this session: the builder writes asks, never waivers (gatekeeper skill); the owner chat writes it.
-PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.11 / 0.0 %, H3 1.9 %, H4 0.58, H5 0.013, H6 0.17; H7 ok 0.018 at 95 deg / 0.012 at 257 deg (C 0.010+ each, 120+ deg apart; report only); 39 samples: H4 flat values: L p95-p5 0.58 (at least 0.6); palet (+30 more)
+
+## Review items (last-mile builder, 10 Dec; local stills.mjs / preflight on the fixed scene, simulated voice; the draft confirms on the real voice)
+1. Topic: PASS: as showreel-65-lazy item 1: photos below the first screen download for nothing; one fix, loading="lazy"; v3 is the picture rebuild, same story
+2. Frame 0: PASS: SUBJECT FILL: 64% at frame 0; HOOK BUG: first at 0.30 s, second at 1.78 s: ok; HOOK: clear of the subject
+3. Safe zone: PASS: SAFE ZONE: ok (after the owner chat's 10 Dec layout ruling)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR: ok (78 moments); TEXT FIT: all text inside its box
+5. Motion: PASS: STATIC STRETCH: none (least change 0.1 at 3 s, median 11.1); EMPTY FRAMES: none
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
+7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, 47 words, voice ends about 18.4 s (reel 19.4 s, must end by 18.8 s), 3.2 words/s while speaking, 2.6 overall: fits; script, voice and voice.at are v2's
+8. Sound: PASS: CUE TIMES: ok; cues on packets, volley, hops, near loads, browser checks and the send (direction card h); nothing from "dev" to 0.3 s after it (locked 11)
+9. Payoff: PASS: the dial lands at 3.0 MB with "was 12 MB" struck under it and the card sent to "your dev"; dial bright at 17.4 s (sheet); the last frame = frame 0
+10. Facts: PASS: as showreel-65-lazy item 10 (MDN img loading, re-read 11 Dec; web.dev browser-level lazy loading); no new fact on screen
+11. Post data: PASS: captions.json entry showreel-65-lazy-v3: channel web, postOn 2026-12-11, postAt 14:00; 5 hashtags, keywords, cover at 1.4 s
+12. Review file: PASS: this file and review/web/showreel-65-lazy-v3.direction.md (lines 1-9, STILLS CHECK); waivers only as written by the owner chat
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 88% (median step 2.3, 5 declared transitions)
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): PASS: ELEMENT SOUND: 567 of 605 animated elements have a cue (94%): ok
+
+PREMIUM: animation 7/10 (t 1.7 packets and dial, 8.7 card, 17.4 dial and dev), cleanliness 7/10 (t 3.4, 12.1, 15.6), premium 7/10 (t 5.2, 13.9, 17.4) (builder's own check, 10 Dec, stills sheet)
+PREFLIGHT-ALL: PASS 3e728a03 (showreel-65-lazy-v3, 35 s)
