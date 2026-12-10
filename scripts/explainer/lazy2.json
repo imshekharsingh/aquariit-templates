@@ -1,7 +1,7 @@
 {
  "name": "showreel-65-lazy-v2",
  "seek": "scripts/explainer/lazy2.html",
- "style": "Client-approved action plan (week plan Thu 10 web), LIGHT day (rules-web 8; 9 Dec otp was dark): ONE hero, a dark-metal phone with a long shop page of an invented shop (Fern & Field) beside a paper data panel (download meter, a map of all 40 photos with the screen's window), on an off-white lit ground, ONE violet accent (hue about 250), red only on the fault; beats: BROKEN (frame 0: photos pour in, the meter races to 12.0 MB, the phone warms red, 34 never seen), FIX (a code card <img loading=\"lazy\"> grows out of the phone and morphs into a lazy chip on the panel; the rows below the screen drain to grey placeholders, the meter rolls back), LAZY (the page scrolls in two calm steps, each row fills only as it comes near), PAYOFF (3.0 MB, not 12, -75 % less data; the page scrolls back up with no new download), then the loop to frame 0. Premium kit for every object and move.",
+ "style": "Client-approved action plan (week plan Thu 10 web), LIGHT day (rules-web 8; 9 Dec otp was dark): ONE hero, a dark-metal phone with a long shop page of an invented shop (Fern & Field) beside a paper data panel (download meter, a map of all 40 photos with the screen's window), on an off-white lit ground, colour system web \"Slate and focus blue\" (colour re-grade 10 Dec): ONE focus-blue lead #5d98f0, brick #cc624c only on the fault, sand tiles; beats: BROKEN (frame 0: photos pour in, the meter races to 12.0 MB, the phone warms red, 34 never seen), FIX (a code card <img loading=\"lazy\"> grows out of the phone and morphs into a lazy chip on the panel; the rows below the screen drain to grey placeholders, the meter rolls back), LAZY (the page scrolls in two calm steps, each row fills only as it comes near), PAYOFF (3.0 MB, not 12, -75 % less data; the page scrolls back up with no new download), then the loop to frame 0. Premium kit for every object and move.",
  "dur": 19.4,
  "fps": 60,
  "blur": 3,
@@ -48,6 +48,24 @@
     "say": "scroll"
    },
    "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0d0f14",
+    "#1a1d23",
+    "#262c35"
+   ],
+   "lead": "#5d98f0",
+   "support": [
+    "#e0c6a3",
+    "#bf956c",
+    "#f2daba"
+   ],
+   "alert": "#cc624c",
+   "ink": [
+    "#f4f1ed",
+    "#aaaeb6"
+   ]
   }
  },
  "caption": "Why does the page load 40 photos you never see? 📸 A long shop page downloads every image at once, even the ones far below the screen, before you scroll at all.\n\nThe fix is one attribute on the images further down the page:\n\n<img src=\"lamp.jpg\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"Lamp\">\n\nThe browser then waits until each photo is a set distance from the screen before it downloads it. Keep it OFF the photos on the first screen (web.dev: never lazy-load the image people see first), and give every image a width and height so nothing jumps.\n\nSupport (web.dev): every major browser.\n\n💾 Save this for your next product page, and send it to whoever builds your shop.\n\nFollow for one web fix a day.",
