@@ -3352,3 +3352,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   (before vs after mean diff <= 0.25/255). Local 60 fps (seek.mjs part 3/3) and 30 fps clean; sheet review/web/showreel-65-lazy-v3.blinkfix.jpg.
 - Draft on the branch for CI's Chromium; render v2 needs the owner chat's go.
 
+## 11 Dec 2026 - web 65-lazy-v3: motion designer, blink fix reverted
+- Draft run 48648351532 on the fix (#2954, already merged): DRAFT: PASS caedc307, but the picture got worse on CI's Chromium: the ghost plates
+  stayed and stale paper-plane copies covered the payoff hold. lazy3.html reverted to 7394167 (draft 48633090963's scene); its draft.md not committed.
+- The faults are CI-Chromium stale paint (local Chromium 1.63 never shows them): prove any fix on a CI draft before merging. Render v1 faults stand.
+
