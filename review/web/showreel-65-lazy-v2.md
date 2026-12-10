@@ -274,6 +274,7 @@ CALM, BULK, HUE waived (owner chat); FLICKER WARN (declared fast moves: pouring,
 Action count on the draft MP4: picture moving at once 1.82; onsets per second 2 3 6 1 3 6 3 2 2 3 3 4 3 4 7 7 4 0 7 1; gaps over 1 s:
 7.2-8.5 s and 16.6-18.0 s (both accepted by the critic); the hook's 0.1-1.5 s gap is gone (second 0: 2 onsets, second 1: 3).
 review-gate --name showreel-65-lazy-v2 passes locally (exit 0; story-gate warnings only). Render not dispatched by the builder.
-GATE: READY TO RENDER b9c97521
+GATE: READY TO RENDER ea3de5fc
 Captions word by word at spoken onsets (client detail baseline, 10 Dec)
-PREFLIGHT-ALL: PASS b9c97521 (showreel-65-lazy-v2, 31 s)
+Ruling (owner chat, 10 Dec, ground rule 1): the frame-0 caption exception (critic round-1 polish item 6) is dropped; no caption at 0.0 s, every word, the first two included, rises in at its own spoken onset; the headline "Why load all 40?" carries the hook at frame 0.
+PREFLIGHT-ALL: PASS ea3de5fc (showreel-65-lazy-v2, 33 s)
