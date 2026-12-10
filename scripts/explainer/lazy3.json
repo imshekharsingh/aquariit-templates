@@ -4,6 +4,7 @@
  "style": "v3 rebuild of the 65-lazy picture (client 10 Dec: \"who says there's good motion in it? where's the detail?\"), direction card review/web/showreel-65-lazy-v3.direction.md, patterns from ref 27: a huge two-word headline top left per beat; every change delivered by something that travels: photo packets fly drawn trails from a data dial into their tiles (the tile reacts on arrival, the dial steps), the fold drawn with the page running on below it, a \"lazy\" token hops from the code card into each photo below the fold (each drains to a placeholder, the dial unwinds), a finger drags the page through a drawn near zone (each photo loads as it crosses), four browser windows get their checks in turn, the card flies to the dev as a paper plane. Colour system web \"Slate and focus blue\". Same story, script, voice, captions, facts and post text as v2.",
  "dur": 19.4,
  "fps": 60,
+ "capture": { "noGpu": true },
  "blur": 3,
  "shutter": 0.1,
  "grain": 1,
