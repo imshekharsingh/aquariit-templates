@@ -1225,8 +1225,8 @@ var PK = (function(){
     cx.putImageData(id, 0, 0); })();
   var V, PH, A = {}, CAM, HL = [], LOADK = [];
   // ---- the load state of photo i at t (0 grey placeholder .. 1 loaded): one pure function of t ----
-  var LB = function(i){ return -.42 + i * .05; };   // reviewer draft fix 1: frame 0 already racing, about 2 MB in, the first rows red   // broken: every photo starts at once, one after another, from before frame 0 (all 40 by about 2.1 s)
-  function broken(i, t){ return EASE(P(t, LB(i), LB(i) + .45)); }
+  var LGRP = [.12, .78, 1.4, 1.95], LD = .18, LB = function(i){ var g = (i / 10) | 0; return LGRP[g] - LD - .004 * (9 - i % 10); };   // critic re-grade fix 2: the 40 photos land in 4 bursts of 10 (0.6 s apart) (rows fill together, quiet between), so each landing reads as a new action; frame 0 is mid-burst 1   // reviewer draft fix 1: frame 0 already racing, about 2 MB in, the first rows red   // broken: every photo starts at once, one after another, from before frame 0 (all 40 by about 2.1 s)
+  function broken(i, t){ return EASE(P(t, LB(i), LB(i) + LD)); }
   function lazyK(i, t){ var r = Math.floor(i / 2); if (r < 3) return 1; for (var k = 0; k < LOADK.length; k++) if (LOADK[k].row === r) return IO(P(t, LOADK[k].t, LOADK[k].t + .75)); return 0; }
   function stateK(i, t){
     if (t < A.fix) return broken(i, t);
@@ -1242,11 +1242,11 @@ var PK = (function(){
     // ---- OPENING BUILD (client, 10 Dec: every object builds itself from the first frame): the panel slides out from behind the phone (already 45 % out at frame 0,
     //      settled by 0.45 s); the loop slides it back to the same frame-0 state ----
     var BK = function(t){ return EASE(P(t, -.12, .3)) + .055 * Math.sin(Math.PI * P(t, .22, .52)); }; var slideK = function(t){ var k0 = BK(0), k = BK(t); return t < DUR - .6 ? k : mix(1, k0, IO(P(t, DUR - .6, DUR))); };
-    PK.fx($('phone'), function(t){ var im = t < A.loop ? arrivals(t) : arrivals(0) * IO(P(t, A.loop, DUR)); return im > .01 ? { ty: 1.6 * Math.min(1, im), rz: .25 * Math.min(1, im) * Math.sin(t * 23) } : null; });   // alive: each arrival nudges the phone
+    PK.fx($('phone'), function(t){ var im = t < A.loop ? arrivals(t) : arrivals(0) * IO(P(t, A.loop, DUR)); return im > .01 ? { ty: 4 * Math.min(1, im), rz: .25 * Math.min(1, im) * Math.sin(t * 23) } : null; });   // alive: each arrival nudges the phone
     [$('pnl'), $('csn'), $('fln')].forEach(function(e){ PK.fx(e, function(t){ var k = slideK(t); return Math.abs(1 - k) < .001 ? null : { tx: -232 * (1 - k), o: .35 + .65 * Math.min(1, k) }; }); });
     var S = V.starts();
     // beat 1 (0-3.6 s): broken in frame 0; bug 1 at 0.55 s (the first photos below the screen fill: the unseen part of the map flashes red); bug 2 at 1.9 s (40 of 40, 12 MB, the phone at its hottest)
-    A.bug1 = .55; A.bug2 = 1.9;
+    A.bug1 = .55; A.bug2 = 1.95;
     // beat 2: "They all download at once, before you scroll."
     A.h1 = Math.max(2.6, S[1] - .25); A.swp1 = Math.max(A.h1 + .5, ATN('download', 1, A.h1 + .6)); A.unseen = Math.max(A.swp1 + .85, ATN('before', 1, A.swp1 + 1) - .2);
     // beat 3: the code card grows out of the phone on "Add", is read (the sweep on "lazy"), then morphs into the chip on "further"
@@ -1257,7 +1257,7 @@ var PK = (function(){
     // beat 4: "Now each photo waits until you scroll near it.": two calm scroll steps (0.75 s move, 0.8 s hold); each brings one row near, which fills
     A.h3 = Math.max(A.fix + .85, S[3] - .25); var s1 = Math.max(A.h3 + .35, ATN('each', 1, A.h3 + .5) - .1); A.steps = [s1, s1 + 2.0];   // 0.75 s scroll, the near row fills 0.45-1.2 s (top-down, 0.75 s), then 0.8 s still
     LOADK = A.steps.map(function(st, k){ return { row: 3 + k, t: st + .45 }; });
-    ARR = []; for (var ai = 0; ai < 40; ai++) ARR.push(LB(ai) + .47); LOADK.forEach(function(lk){ ARR.push(lk.t, lk.t + .05); });
+    ARR = []; for (var ai = 0; ai < 40; ai++) ARR.push(LB(ai) + LD); LOADK.forEach(function(lk){ ARR.push(lk.t, lk.t + .05); });
     // beat 5: the payoff: "3.0 MB, not 12", the -75 % pill grows out of the meter, a sweep on "browser", a pulse on the chip on "send"
     A.h4 = Math.max(LOADK[1].t + .95, S[4] - .25); A.pw = Math.max(A.h4 + .45, ATN('supports', 1, A.h4 + .6) - .2); A.sw2 = Math.max(A.pw + .9, ATN('send', 1, A.pw + 1)); A.end = V.end;
     A.up = Math.min(A.pw + 1.0, DUR - 1.65);   // critic R2 fix 3 (option b): the -75 % lands first (settle + bloom at pw + 0.75), then the scroll back
@@ -1320,10 +1320,10 @@ var PK = (function(){
   (function(){ var h = '', m = '', i; for (i = 0; i < 46; i++) h += '<i></i>'; $('stream').innerHTML = h; SD = [].slice.call($('stream').children);
     for (i = 0; i < 16; i++) m += '<i></i>'; $('motes').innerHTML = m; MO = [].slice.call($('motes').children); })();
   function trip(i){ var r = Math.floor(i / 2), c = i % 2; return { x0: 60 + c * 130 + (r % 3) * 18, y0: 90 + (r % 3) * 120, x1: 300 + 14 + c * 64 + 28, y1: MM0 + Math.min(r, 19) * MMR + 6 }; }
-  function dotAt(e, i, t, t0, col){ var k = P(t, t0, t0 + .42); if (k <= 0 || k >= 1) { e.style.opacity = 0; return; } var q = IO(k), p = trip(i), cx = (p.x0 + p.x1) / 2, cy = Math.min(p.y0, p.y1) - 70;
+  function dotAt(e, i, t, t0, col, dur){ dur = dur || .42; var k = P(t, t0, t0 + dur); if (k <= 0 || k >= 1) { e.style.opacity = 0; return; } var q = IO(k), p = trip(i), cx = (p.x0 + p.x1) / 2, cy = Math.min(p.y0, p.y1) - 70;
     var x = (1 - q) * (1 - q) * p.x0 + 2 * (1 - q) * q * cx + q * q * p.x1, y = (1 - q) * (1 - q) * p.y0 + 2 * (1 - q) * q * cy + q * q * p.y1;
     e.style.opacity = (Math.min(1, k * 6, (1 - k) * 6)).toFixed(3); e.style.background = col; e.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.6),0 0 14px ' + col + ',0 0 4px ' + col; e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
-  function arrivals(t){ var a = 0, i, tt, d; for (i = 0; i < ARR.length; i++) { d = t - ARR[i]; if (d >= 0 && d < .5) a += Math.exp(-d / .12); } return Math.min(1.6, a); }
+  function arrivals(t){ var a = 0, i, tt, d; for (i = 0; i < ARR.length; i++) { d = t - ARR[i]; if (d >= 0 && d < .4) a += Math.exp(-d / .05); } return Math.min(1.6, a); }
   function heat(t){ var hb = function(tt){ var s = 0; for (var i = 0; i < 40; i++) s += broken(i, tt); return cl((s * MBP - 1.2) / 6); };
     var h = t < A.fix ? hb(t) : t < A.loop ? hb(A.fix) * (1 - IO(P(t, A.fix, A.fix + .75))) : mix(0, hb(0), IO(P(t, A.loop, DUR)));
     return cl(h * (.9 + .1 * Math.sin(TAU * t / 1.3)) * (1 + .15 * bump(t, A.bug2, .6)), 0, 1); }
@@ -1337,22 +1337,22 @@ var PK = (function(){
     var HW = $('h0').children, nw = HW.length; for (var q = 0; q < nw; q++) { var wk = hi ? EASE(P(t, t0h + .1 + q * (.2 / Math.max(1, nw - 1)), t0h + .4 + q * (.2 / Math.max(1, nw - 1)))) : 1;   // finish pass (d): each word rises 12 px (at 1080) over 0.3 s, the line in 0.5 s
       HW[q].style.transform = 'translateY(' + ((1 - wk) * 6).toFixed(2) + 'px)'; HW[q].style.opacity = wk.toFixed(3); }
     $('h1').style.opacity = hi ? (1 - P(t, t0h, t0h + .07)).toFixed(3) : '';   // critic draft fix 3: old line out within 40 % of its 0.18 s slide, before the new words start at +0.1 s
-    $('h0').style.transform = 'translateY(0px)'; var R40 = $('h0').querySelector('r'); if (R40) { R40.style.display = 'inline-block'; var tb = t < A.loop ? t : 0, pz = 0; [.45, 1.05, 1.65].forEach(function(q){ pz = Math.max(pz, Math.sin(Math.PI * P(tb, q, q + .35))); }); R40.style.transform = 'scale(' + (1 + .06 * pz).toFixed(4) + ')'; R40.style.transformOrigin = '50% 70%'; }   // fix 8: the 40 reacts to the arrival bursts $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - P(t, t0h, t0h + .072)).toFixed(3);   // reviewer fix 4: gone within 40 % of the slide   // no descender left at the clip edge
+    $('h0').style.transform = 'translateY(0px)'; var R40 = $('h0').querySelector('r'); if (R40) { R40.style.display = 'inline-block'; var tb = t < A.loop ? t : 0, pz = 0; LGRP.forEach(function(q){ pz = Math.max(pz, Math.sin(Math.PI * P(tb, q, q + .35))); }); R40.style.transform = 'scale(' + (1 + .06 * pz).toFixed(4) + ')'; R40.style.transformOrigin = '50% 70%'; }   // fix 8: the 40 reacts to the arrival bursts $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - P(t, t0h, t0h + .072)).toFixed(3);   // reviewer fix 4: gone within 40 % of the slide   // no descender left at the clip edge
     // ---- the photos (phone and map), the meter, the count ----
     var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = Math.max(IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4))), IO(P(t, A.unseen, A.unseen + .75)) * (1 - IO(P(t, A.fix - .75, A.fix - .25))));   // both cards share one docked slot
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
       var M = MT[j], col = (t < A.fix || t >= A.loop + .3) ? 'rgba(204,98,76,.6)' : M.row < 3 ? 'rgba(244,241,237,.55)' : 'rgba(93,152,240,.6)';   // the map: first screen ink, loaded-unseen brick (the fault), lazily loaded focus blue, placeholders #e3dfd7
-      var ap = function(tt){ return EASE(P(tt, LB(j) - .12, LB(j) + .18)); }, apK = t < A.loop ? ap(t) : mix(1, ap(0), IO(P(t, A.loop, DUR)));   // each map tile drops in as its photo starts (opening build)
+      var ap = function(tt){ return EASE(P(tt, LB(j) - .02, LB(j) + .1)); }, apK = t < A.loop ? ap(t) : mix(1, ap(0), IO(P(t, A.loop, DUR)));   // each map tile drops in as its photo starts (opening build)
       M.el.style.transform = apK >= 1 ? '' : 'scale(' + (.4 + .6 * apK).toFixed(3) + ')';
       M.el.style.opacity = ((M.row >= 15 ? 1 - pwVis : 1) * apK).toFixed(3);   // the -75 % card docks on the panel's inner bottom: the rows under it step away
       if (t > A.fix && t < A.loop && M.row >= 3 && k > .99) { var lp = .5 + .5 * Math.sin(TAU * (t - A.fix) / 1.1 - M.row); col = lp > .5 ? 'rgba(93,152,240,.6)' : ACC; }   // the lazily loaded rows pulse (palette steps only)
       var OV = 'linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.22) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 50%,rgba(0,0,0,.22) 50%),';
-      var hb = 0; if (t < A.fix && k > .999) [.4, .8, 1.2].forEach(function(q){ hb = Math.max(hb, bump(t, q, .25)); }); M.el.style.filter = hb > .001 ? 'brightness(' + (1 + .2 * hb).toFixed(3) + ')' : '';   // critic draft fix 2: the filled rows flash in bursts
+      var hb = 0; if (t < A.fix && k > .999) hb = bump(t, LB(j) + LD, .12); M.el.style.filter = hb > .001 ? 'brightness(' + (1 + .2 * hb).toFixed(3) + ')' : '';   // critic draft fix 2: the filled rows flash in bursts
       M.el.style.background = OV + (k <= .001 ? '#282e39' : k >= .999 ? col : 'linear-gradient(90deg,' + col + ' ' + (k * 100).toFixed(1) + '%,#282e39 ' + (k * 100).toFixed(1) + '%)');
       if (j < 14) { var im = TL[j]; im.style.clipPath = 'inset(0 0 ' + ((1 - k) * 100).toFixed(2) + '% 0)'; im.style.visibility = k <= .001 ? 'hidden' : 'visible'; var sv = im.lastChild; if (sv) sv.style.transform = k >= .999 ? 'scale(' + PSC + ')' : 'translateY(' + ((1 - k) * 7).toFixed(2) + 'px) scale(' + (PSC * (.93 + .07 * k)).toFixed(4) + ')'; } }   // each product rises onto its tile as its photo arrives
     var fixedK = t < A.fix ? 0 : t < A.loop ? IO(P(t, A.fix, A.fix + .75)) : 1 - IO(P(t, A.loop, DUR));
     var tv = t < A.loop ? t : 0, kV = t < A.loop ? 1 : IO(P(t, A.loop, DUR));   // the loop shows frame 0's stream, fading in
-    for (var d = 0; d < 40; d++) { dotAt(SD[d], d, tv, LB(d) + .05, RED); SD[d].style.opacity = (parseFloat(SD[d].style.opacity || 0) * kV).toFixed(3); }
+    for (var d = 0; d < 40; d++) { dotAt(SD[d], d, tv, LB(d), RED, LD); SD[d].style.opacity = (parseFloat(SD[d].style.opacity || 0) * kV).toFixed(3); }
     for (d = 0; d < 6; d++) { var lk = LOADK[d >> 1]; if (lk && d < 4) dotAt(SD[40 + d], 6 + d, t, lk.t - .42, ACC); else SD[40 + d].style.opacity = 0; }
     var im = t < A.loop ? arrivals(t) : arrivals(0) * kV;
     $('bloom').style.opacity = (.12 + .5 * Math.min(1, im + .3 * bump(t, A.pw + .75, .5))).toFixed(3);   // + a bloom pulse as the badge lands
@@ -1408,7 +1408,7 @@ var PK = (function(){
     var TK = [[0, 0, 0], [2.0, 0, 0], [3.0, 8, 2], [A.unseen - .1, 8, 2], [A.unseen + .9, 12, 3], [A.h3 - .2, 12, 3], [A.h3 + .8, 18, -2], [A.h4, 18, -2], [A.h4 + 1.0, 10, 2], [A.loop, 10, 2], [DUR, 0, 0]];   // critic R2 fix 3: the payoff turn (18 -> 10 deg) ends before the scroll back and the pair holds, so each payoff move lands as its own beat (and CALM keeps its margin)   // fix 2: the pair keeps turning through every hold (8 -> 12 -> 18 deg), back to level for frame 0   // v2: the pair turns in 3D on the fix and the scroll beats (the reference's orbit), level again for the payoff
     var tk = 0; while (tk < TK.length - 2 && t >= TK[tk + 1][0]) tk++; var tq = IO(P(t, TK[tk][0], TK[tk + 1][0])), ry = mix(TK[tk][1], TK[tk + 1][1], tq), rx = mix(TK[tk][2], TK[tk + 1][2], tq);
     $('world').style.transformOrigin = '0 0'; $('world').style.transform = 'translate(' + (cfx * (1 - cs2)).toFixed(2) + 'px,' + (cfy * (1 - cs2)).toFixed(2) + 'px) scale(' + cs2.toFixed(5) + ')';
-    $('hero').style.transformOrigin = '50% 50%'; $('hero').style.transform = (ry || rx) ? 'perspective(1400px) rotateY(' + ry.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)' : '';   // finish pass: camera life, a slow 0-2 % drift on a soft curve (3 cycles a reel, frame 0 = last frame), the group on its axis
+    $('hero').style.transformOrigin = '50% 50%'; $('hero').style.willChange = 'transform'; $('hero').style.transform = 'perspective(1400px) rotateY(' + (ry + .001).toFixed(3) + 'deg) rotateX(' + (rx + .001).toFixed(3) + 'deg)';   // critic re-grade fix 1: the 3D transform is always on (it used to switch on at 2.0 s, which re-rastered the page layer and flashed a stray copy of the shop page for 2 frames on the draft renderer)   // finish pass: camera life, a slow 0-2 % drift on a soft curve (3 cycles a reel, frame 0 = last frame), the group on its axis
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
     var VC = Object.assign({}, V, { lead: -.06 });   // owner chat ruling, 10 Dec: no frame-0 exception; every caption word rises in at its own spoken onset (the headline carries the hook at frame 0)
@@ -1417,7 +1417,9 @@ var PK = (function(){
     var cp = $('cap'), cs = cp.children, cph = null, w, spk = [];   // captions word by word: an unspoken word is invisible (it still holds its place, so the pill is the full phrase from the phrase start); at its spoken onset it rises in 10 px -> 0 and 0 -> 1 over .28 s
     for (var pj = 0; pj < PH.length; pj++) if (tcap >= VC.words[PH[pj][0]].s - VC.lead - .05 && (pj === PH.length - 1 || tcap < VC.words[PH[pj + 1][0]].s - VC.lead - .05)) cph = PH[pj];
     for (w = 0; w < cs.length; w++) { var o0 = cph ? VC.words[cph[w]].s - VC.lead : 1e9, rk = EASE(P(tcap, o0, o0 + .28)); spk[w] = tcap >= o0;
-      cs[w].className = 'pk-w ' + (spk[w] ? 'said' : 'off'); cs[w].style.filter = 'none'; cs[w].style.opacity = rk.toFixed(3); cs[w].style.transform = 'translateY(' + ((1 - rk) * 10).toFixed(2) + 'px)'; }
+      cs[w].className = 'pk-w ' + (spk[w] ? 'said' : 'off'); cs[w].style.filter = 'none'; cs[w].style.opacity = rk.toFixed(3); cs[w].style.transform = 'translateY(' + ((1 - rk) * 10).toFixed(2) + 'px)';
+      cs[w].style.display = spk[w] ? '' : 'none'; cs[w].style.marginRight = ''; if (spk[w] && rk < 1) cs[w].style.marginRight = 'calc(.24em - ' + ((1 - rk) * cs[w].offsetWidth).toFixed(2) + 'px)'; }   // critic re-grade fix 3: the pill is as wide as the spoken words and grows with each one (centred below); an unspoken word takes no room
+    cp.style.visibility = spk.indexOf(true) < 0 ? 'hidden' : '';
     var EMW = /^(forty|once|lazy|loading|near|waits|every|send)/i, phS = -1; for (var pi = 0; pi < PH.length; pi++) { var ws = V.words[PH[pi][0]].s + .06; if (t >= ws - .05) phS = ws; }
     for (w = 0; w < cs.length; w++) { var wd = cs[w].textContent, wo = spk[w];
       if (EMW.test(wd) && wo) { var wi = -1; for (var vv = 0; vv < V.words.length; vv++) if (V.words[vv].d.replace(/</g, '') === wd && Math.abs(V.words[vv].s + .06 - t) < 2) wi = vv;

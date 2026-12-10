@@ -299,3 +299,21 @@ H6 0.64; H7 WARN, report only; palette: the config's qa.palette); DEMO PASS (con
 (owner chat); FOCUS, FLICKER, N4, N5 WARN as before. (Run 48514445617 on 59b8bec6 was cancelled before it finished: LOOK failed preflight on that scene.)
 review-gate --name showreel-65-lazy-v2 passes locally (exit 0; story-gate warnings only). Render not dispatched.
 GATE: READY TO RENDER b569a60f
+## DRAFT REVIEW, RE-GRADE (critic, 10 Dec 2026, run 48515218235, commit 117112a)
+Evidence: the draft MP4 (540x960, silent; the sound is checked on the final). The whole reel at 2 fps, 0-3 s at 6 fps, 30 fps crops at 1.55-1.8, 1.93-2.13, 5.0-5.6 and 7.0-7.4 s; full frames at 2.5 / 8 / 15.5 s; scripts/qa/action-count.py; HARMONY (harmony.py from main) on the three frames.
+
+DRAFT REVIEW (critic, 10 Dec): PREMIUM 7/6/8 /10 (t 2.03, 2.5, 7.1, 15.5 s), COMPOSITION 8/10; LOCKED: 12 of 13 hold (11 breaks for 2 frames, item 1)
+DRAFT REVIEW: FIX (2 BLOCKING, 1 POLISH). Small: one pass, then the one render.
+
+Colour (the point of this round): a clear step up. It is graded, there is one lead, and nothing looks toy-saturated. The tiles sit in one warm sand family; the products carry their own muted colour; the focus blue leads ("forty", "once", "lazy", "near", "3.0") with the alert red on the fault only. The glow never blurs text (headline, "12.0 MB", caption all crisp at 30 fps).
+- HARMONY at 2.5 s PASS (H1 100 %, H2 p99 0.09, H3 4.6 %, H4 0.82, H5 0.020, H6 0.64); at 15.5 s PASS (H2 p99 0.11, H3 2.7 %). At 8.0 s (code card, page dimmed to 70 %, locked 8) a single sample FAILS H1/H3 (colour 0.8 %): fine for the gate's 80 % rule and true to the locked dim, but it is the greyest moment of the reel. H7 warns: highlight tilt 0.008 at 71-73 deg (warm key too faint).
+- Earlier draft fixes: the warm tile family HOLDS; the headline swap at 7.1 s HOLDS (no frame with both lines, 30 fps crop); the hook (my draft fix 2) is still NOT met, item 2.
+- Motion: 1.85 at once in the picture, still share 0.14, one gap over 1 s: 0.2-1.5 s (1.3 s). Picture onsets in seconds 0 and 1: 2 and 1.
+
+FIX (3 items):
+1. BLOCKING, a glitch. At about 2.03-2.07 s (2 frames at 30 fps) a copy of the shop page (a white slab with "Candle $16 Vas...") flashes over the top left of the frame, covering "Why" in the headline and the phone's left edge. Locked 11 (every object enters from something on screen) and 13 (no text within 6 px). Probably the page's scroll copy or a tile layer becoming visible before its clip. Target: no frame from 1.9 to 2.2 s shows anything outside the phone's screen clip; check at 30 fps. -> Motion designer
+2. BLOCKING, the hook (unmet from my draft round). 0-1.5 s still has a 1.3 s run with no new picture action. Target as before: 3+ picture onsets in second 0 and second 1, no gap over 1.0 s in 0-1.5 s. Use what is there, sized to read at phone size: the map rows complete in 3 visible bursts (a row flashes 20 % brighter as it fills, at about 0.4 / 0.8 / 1.2 s) and the phone nudge on each arrival is 4 px (today it cannot be seen). No new layers (restraint). Why not the Turns Out waiver: this is the scroll-stop second of a web reel, and the dots that fill it are 10-14 px objects, not one large continuous move. -> Motion designer
+3. POLISH, the caption pill. It is now sized to the full line from the first word, with the spoken words growing left to right, so for about 0.5-1 s each line shows a half-empty pill (5.0-5.5 s "They all download" with the right third empty; 2.5 s "never" in a wide pill). Either size the pill to the spoken words (growing with them, centred, as on tech), or show the unspoken words at 35 % ink. No frame shows a pill more than 30 % empty. -> Motion designer
+
+After items 1-3: one local draft check of 0-2.5 s at 30 fps plus an action-count line; then the one render. On the FINAL I confirm items 1-3, the sound by ear (every key word and the last word), HARMONY on the final and the whole locked list.
+What keeps it from 8: the 2-frame glitch and the hook. The colour itself is now at the premium level the client asked for.
