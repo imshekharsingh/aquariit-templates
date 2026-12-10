@@ -105,7 +105,8 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
 // Waivers (owner chat, 4 Dec 2026): a line 'WAIVED: CHECK CHECK ... (who, why)' in review/<channel>/<name>.md turns exactly those named
 // checks from FAIL into WARN, so a judged, deliberate design choice (e.g. a calm base vs the saturation checks) does not block the draft gate.
 { const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m)) : null;
-  if (wl) { const ws = new Set(wl[1].trim().split(/\s+/)); for (const x of rows) if (x.st === 'FAIL' && ws.has(x.check)) { x.st = 'WARN'; x.msg = `waived (${wl[2]}): ${x.msg}`; } } }
+  // 10 Dec 2026 (ground rule 4): HARMONY cannot be waived; a VIBRANCY waiver maps to nothing (same set as scripts/qa/oqa_waivers.py NO_WAIVER)
+  if (wl) { const ws = new Set(wl[1].trim().split(/\s+/).filter((c) => c !== 'HARMONY' && c !== 'VIBRANCY')); for (const x of rows) if (x.st === 'FAIL' && ws.has(x.check)) { x.st = 'WARN'; x.msg = `waived (${wl[2]}): ${x.msg}`; } } }
 const fails = rows.filter((x) => x.st === 'FAIL'), hash = reelHash(r), build = secs(T0);
 const first = fails[0], tm = (first && (first.msg.match(/(\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?)? ?s\b/) || [])[1]) || '-';
 const verdict = !fails.length && !real ? `DRAFT: PARTIAL ${hash} (${name}: motion checks only, FAKE voice; the gate needs the Draft workflow's real-voice draft)` : fails.length ? `DRAFT: FAIL ${hash} ${first.check} ${tm === '-' ? '-' : tm + 's'} ${first.msg.slice(0, 160)}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `DRAFT: PASS ${hash} (${name}, 540x960 30 fps, ${why}, ${total.toFixed(1)} s, built in ${build} s)`;

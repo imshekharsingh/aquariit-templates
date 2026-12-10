@@ -24,6 +24,7 @@ Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target
 - **Alive and deep (client, 7 Dec 2026, on the 7 Dec posts).** Every element reacts to what the voice names, on its word (lights, presses, lifts, turns). Every reel has 3 depth layers (back, hero, front) that move at different speeds on any camera move (parallax 1 : 1.5 : 2), and a contact shadow under the hero that moves with it. No hold over 2 s where only the camera drifts: something inside the hero changes at least every 1.5 s, also after the fix (62-clamp held 6 s with almost no change).
 
 ## Colour
+- **The numbers live in design/colour-system.md** (10 Dec 2026): the rules (section 3), one palette per channel (section 4) and the HARMONY check (section 6: Output QA, preflight and draft; stills with `python3 scripts/qa/harmony.py <channel> still.png`). HARMONY passes without a waiver. A reel names its palette in its config as `"qa": {"palette": {role: hex}}`, else the channel palette applies.
 - Calm base (near-black or a single soft ground), ONE accent. No saturated teal, no neon.
 - Text contrast WCAG AA: 4.5:1 for body, 3:1 for text of 24 px or more.
 - Ground hue 40 degrees or more from the channel's previous reel.
