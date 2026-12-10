@@ -122,7 +122,8 @@ const secs = Math.round((Date.now() - T0) / 1000), hash = reelHash(r);
 const order = ['PREVIEW', 'OQA', 'TEXT-CLEAR', 'REVIEW'], rank = (c) => { const i = order.findIndex((o) => c.startsWith(o)); return i < 0 ? 9 : i; };
 // Waivers (owner chat, 4 Dec 2026): 'WAIVED: CHECK ... (who, why)' in the review file drops exactly those Output QA checks (OQA-<CHECK>) from the fails.
 { const rf = join(root, 'review', r.kind, `${name}.md`); const wl = existsSync(rf) ? readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m) : null;
-  if (wl) { const ws = new Set(wl[1].trim().split(/\s+/).map((c) => `OQA-${c}`)); for (let i = fails.length - 1; i >= 0; i--) if (ws.has(fails[i].check)) { log(`  WAIVED ${fails[i].check} (${wl[2]})`); fails.splice(i, 1); } } }
+  // 10 Dec 2026 (ground rule 4): HARMONY cannot be waived; a VIBRANCY waiver maps to nothing (scripts/qa/oqa_waivers.py NO_WAIVER)
+  if (wl) { const ws = new Set(wl[1].trim().split(/\s+/).filter((c) => c !== 'HARMONY' && c !== 'VIBRANCY').map((c) => `OQA-${c}`)); for (let i = fails.length - 1; i >= 0; i--) if (ws.has(fails[i].check)) { log(`  WAIVED ${fails[i].check} (${wl[2]})`); fails.splice(i, 1); } } }
 fails.sort((a, b) => rank(a.check) - rank(b.check));
 for (const f of fails) log(`  FAIL ${f.check} ${f.time}: ${f.what}`);
 const verdict = fails.length ? `PREFLIGHT-ALL: FAIL ${fails[0].check} ${fails[0].time} ${fails[0].what}${fails.length > 1 ? ` (+${fails.length - 1} more)` : ''}` : `PREFLIGHT-ALL: PASS ${hash} (${name}, ${secs} s)`;
