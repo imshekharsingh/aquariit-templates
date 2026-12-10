@@ -30,6 +30,16 @@ brief or review note that conflicts with them is changed, not followed.
 - **Restraint (client, 10 Dec, on tech v2):** "make sure we are not overdoing anything which makes things worse than fixing it". More motion, glow
   or detail is not better by itself: every added move has a cause on screen, glow never blurs an outline or the text, and the calm and flicker
   checks still hold. The critic names anything overdone at OPENING and DRAFT as a fix, the same as anything missing.
+- **Cause, travel, reaction, every line (client, 10 Dec, after web and Turns Out v2 were rejected: "who says there's good motion in it? where's
+  the detail?").** Before any build, the motion plan names for EVERY spoken line: the CAUSE (what acts), the TRAVEL (what visibly moves from A to B
+  to show it) and the REACTION (what responds where it lands, and what reacts after that). A line whose answer is "fades in", "slides",
+  "recolours", "scrolls" or "nothing" fails, whatever the counters say. Counters (things moving at once, onsets, still share) are a floor, never
+  a pass.
+- **The bar is the reference, side by side (client, 10 Dec: "the bar you set for grading itself is stupidly low").** Every reel is studied
+  against one named reference element by element (what each object is, how it is built, how it moves, timing and easing, contact, light, texture)
+  and judged on a side-by-side strip, line by line: is our moment as designed as theirs at the same point? A line that is not is a FIX. A pass
+  is 9/10 or more, and a score without its side-by-side strip counts for nothing. Clean (no glitch, no overlap, colours in range) is the entry
+  ticket to a review, never a score. The owner chat checks the strip itself before the client sees anything.
 
 ## 4. Colour has depth
 - No flat grey grounds and no drained objects. One lead colour plus one support colour that suits it, used with a strong value range.
