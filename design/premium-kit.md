@@ -138,11 +138,14 @@ Its own file and markers (finish begin / end, filled by kit-inline.mjs), so the 
 - `PF.grade({ channel })`: ONE SVG filter on the frame, all in sRGB: the key light's falloff (a point light, never brighter than the scene drew it), a
   lift of the luminance on grey material only (a chroma mask keeps accents and the fault colour unwashed; the lift fades to 0 at the knee), black point,
   soft S, split tone (cool shadows, warm highlights), saturation. Channel grades: web lift 2.1, tech 0.9, Turns Out 0 (`PF.grades`).
-  Measured on the starters (11 Dec, 4 stills each): HARMONY H4 web 0.38 -> 0.64, tech 0.44 -> 0.64, Turns Out 0.76 -> 0.78; web H5 0.006 -> 0.030 and H6 0.07 -> 0.17.
-  A lift past that washed tinted cards and the dim caption words on the web starter: the rest of the range comes from light material (Floor F7).
+  The mask is the sum of |colour - luminance| over R, G, B: 0.02 or less lifts, 0.08 or more (a tint, an accent) keeps its chroma (web WIGGLES tile: +5 % / 0 %).
+  Measured on the starters (11 Dec, 4 stills each): HARMONY H4 web 0.38 -> 0.51 (H5 0.006 -> 0.030, H6 0.07 -> 0.17), tech 0.44 -> 0.64, Turns Out 0.76 -> 0.78.
+  The first version reached web 0.64 by lifting tinted cards too (owner chat, 11 Dec: washed); a stronger grey lift (3.4: 0.56) washes the dim caption words.
+  So on web the range to 0.60+ comes from light material (Floor F7), not from the grade.
 - `PF.rim(els)`: a 1 css px hairline on the side facing the key, a soft inner falloff, a 0.5 css px edge all round and a shadow cast away from the key. DOM only.
 - `PF.soften(els, { d, minArea })`: scans the scene (seek every 1/30 s) for elements of 2 %+ of the frame that appear or vanish in one frame and eases
-  each over 0.35 s (in-out) with a 12 px rise; a swap (one out, one in on the same frame) cross-dissolves in place, so text is never doubled. Needs a
+  each over 0.35 s (in-out) with a 12 px rise; a swap (one out, one in on the same frame) stays in place, and a swap that carries text goes out first
+  (0.2 s) and in after (0.2 s), so two copies of a word are never on screen together. Visibility is handed back to the scene when a dissolve ends. Needs a
   synchronous seek. `PF.problems()` lists dissolves under 0.25 s apart and anything it could not soften (display toggles).
 - `PF.apply(t)` last in seek. Before / after videos: review/baseline/<channel>-before-after.mp4.
 

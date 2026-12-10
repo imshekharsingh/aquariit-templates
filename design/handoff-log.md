@@ -3404,3 +3404,12 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 11 Dec 2026 - web 65-lazy-v3: critic, final round v2 (READY v2)
 - Render v2 (run 48672511773, capture noGpu): the 18.27 s blink and the 16.0-17.7 s ghost copies are gone; 15.6-18 s matches f2fd251; no downgrade vs the draft.
 - Band/foot flash max 24 px (60 fps) / 65 (30 fps); sound as the draft; loop 0.94. CRITIC: READY (v2) written in review/web/showreel-65-lazy-v3.md.
+
+## 11 Dec 2026 - baseline fix: text swaps and tinted surfaces in the finish layer (owner chat review of the web before/after)
+- Fault 1 (doubled text, floor F9): soften's out-dissolve set visibility visible and never handed it back, so the old tab row stayed on screen for the
+  rest of the web starter clip, over the new tabs. Fixed (visibility returns to the scene when a dissolve ends), and a swap that carries text now goes
+  out first, in after (0.2 s each). Web clip 2.1-3.5 s checked frame by frame: no doubled text; POP PASS both sides; band/foot 7 / 13 px.
+- Fault 2 (washed WIGGLES tile): the grade's neutral mask was a mean over channels, so tinted cards were half lifted. Now the sum over R, G, B, lifting
+  only 0.02 or less: tile chroma old -> new +5 % / 0 %. Cost: web starter H4 0.64 -> 0.51 (0.38 before the kit); tech and Turns Out unchanged.
+  Lift 3.4 on greys reaches only 0.56 and washes the dim caption words, so it stays 2.1. Asked the owner chat for a ruling on the 0.60 grade target.
+- review/baseline/web-before-after.mp4 re-made. premium-kit.md section 7 and rules-web W-F updated to the new numbers.

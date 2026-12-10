@@ -17,7 +17,7 @@ reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's fi
 ## Floor (lazy-v3, 10 Dec)
 - **W-F. Every web reel meets premium-standard.md "Floor" F1-F11 line by line; lazy-v3 IS the floor, so web takes it as is:** terracotta #b35f48 only on the
   problem, focus blue #5d98f0 only on the fix, sand material (#e0c6a3 family) carries the light, one lit subject on the slate ground, the finish layer ON
-  (web grade). The grade lifts grey material, never colour: a tinted card (an accent at low opacity) gets lifted too, so check every number on one at 360 px.
+  (web grade). The grade lifts grey material only: tinted cards and accents keep their chroma (within 10 %), so the value range (H4 0.60+) comes from the light material, not the grade.
 
 ## Start from gold (design/gold.md)
 Every web reel starts as a copy of the gold reel: `node scripts/starter.mjs web <slug>` marks the only places to change with "CHANGE:" (broken and fixed content,
