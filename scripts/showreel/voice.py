@@ -15,17 +15,57 @@
 #   entry that matches no spoken word stops the run.
 #   speeds (11 Nov 2026: "Lock in your guess." was heard at 7.7 words/s): with at, one speed per sentence (null = speed), so a short
 #   fixed line can be spoken slower than the rest.
-import json, os, re, sys, wave
+import hashlib, json, os, re, sys, wave
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voice'))
 import say   # noqa: E402
 
 SR = 48000
+# Voice lock (10 Dec 2026, open-items 21). (a) The Kokoro weights are fetched at the revision in scripts/voice/kokoro-revision.txt (env
+# KOKORO_REVISION wins; empty = the repo's main branch, as before, and the log says so). kokoro 0.9.4 calls hf_hub_download without a
+# revision, so it is added here. The revision actually served is printed ("voice: weights revision ..."): copy it into the file.
+# (b) The tail pad is in the trim below (merged earlier as #2880). (c) "voice-hash" covers every input of the voice and is printed and written
+# to words.json, so a Draft voice and a render voice can be compared.
+HERE = os.path.dirname(os.path.abspath(__file__))
+REV_FILE = os.path.join(HERE, '..', 'voice', 'kokoro-revision.txt')
+SERVED = {}
+
+
+def revision():
+    r = os.environ.get('KOKORO_REVISION', '').strip()
+    if not r and os.path.exists(REV_FILE):
+        r = ''.join(l.split('#')[0].strip() for l in open(REV_FILE))
+    return r or None
+
+
+def pin_weights(rev):
+    """Add revision= to kokoro's hf_hub_download calls (model.py and pipeline.py) and note which snapshot each file came from."""
+    import kokoro.model, kokoro.pipeline
+    for m in (kokoro.model, kokoro.pipeline):
+        orig = getattr(m, 'hf_hub_download', None)
+        if orig is None: sys.exit(f'voice: {m.__name__} has no hf_hub_download: cannot pin the weights, update voice.py for this kokoro version')
+        def get(*a, _o=orig, **k):
+            if rev: k.setdefault('revision', rev)
+            path = _o(*a, **k); mm = re.search(r'snapshots[/\\]([0-9a-f]{40})', str(path))
+            if mm: SERVED[mm.group(1)] = 1
+            return path
+        setattr(m, 'hf_hub_download', get)
+
+
+def voice_hash(cfg, parts, rev):
+    """One hash over everything that decides the narration: the spoken text per sentence (after the lexicon), voice id, lang, speed(s),
+    gap, at, the lexicon file, the config's own say, the weights revision and this script."""
+    V = cfg['voice']
+    d = {k: V.get(k) for k in ('text', 'voice', 'lang', 'speed', 'speeds', 'gap', 'at')}
+    d.update(parts=parts, say=cfg.get('say'), lex=hashlib.sha1(open(os.path.join(HERE, '..', 'voice', 'say.json'), 'rb').read()).hexdigest(),
+             rev=rev, code=hashlib.sha1(open(os.path.abspath(__file__), 'rb').read()).hexdigest())
+    return hashlib.sha1(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:12]
 
 
 def main(cfg_path, wav_path, words_path):
     cfg = json.load(open(cfg_path)); V = cfg['voice']
+    rev = revision(); pin_weights(rev)
     from kokoro import KPipeline
     # lang (15 Nov 2026, the Echoes engine's British narrator bm_george): Kokoro's 'b' pipeline (British English), 'a' (American) by default
     pipe = KPipeline(lang_code=V.get('lang', 'a'), repo_id='hexgrad/Kokoro-82M')
@@ -42,6 +82,8 @@ def main(cfg_path, wav_path, words_path):
         parts[n], u = say.apply(part, cfg.get('say')); used += [x for x in u if x not in used]
     bad = say.unused(cfg.get('say'), used)
     if bad: sys.exit(f'"say" entries match no spoken word: {", ".join(bad)} (check the spelling as written in voice.text)')
+    vh = voice_hash(cfg, parts, rev)
+    print(f'voice-hash: {vh} (weights revision {rev or "UNPINNED"})')
     print(f'voice: {len(used)} pronunciation overrides: {say.label(used) or "none"}')
     for n, part in enumerate(parts):
         if at:   # placed at its own time: silence up to it (at least 0.12 s after the previous sentence)
@@ -80,7 +122,8 @@ def main(cfg_path, wav_path, words_path):
     pcm = (np.stack([a, a]).T * 32767).astype('<i2')
     with wave.open(wav_path, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    json.dump({'dur': round(off, 3), 'words': words}, open(words_path, 'w'), indent=0)
+    json.dump({'dur': round(off, 3), 'hash': vh, 'revision': sorted(SERVED) or rev, 'words': words}, open(words_path, 'w'), indent=0)
+    print(f'voice: weights revision served {", ".join(sorted(SERVED)) or "unknown"}' + (f' (pinned to {rev})' if rev else ' (UNPINNED: put it in scripts/voice/kokoro-revision.txt)'))
     print(f'narration {off:.2f} s, {len(words)} words; first {words[:3]}; last {words[-1:]}')
 
 
