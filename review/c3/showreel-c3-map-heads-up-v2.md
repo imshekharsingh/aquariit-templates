@@ -1,5 +1,7 @@
 # Review: showreel-c3-map-heads-up-v2 (c3; the client-approved rebuild of showreel-c3-map-heads-up under design/ground-rules.md; post slot set by the owner chat)
 
+WAIVED: PACE (owner chat 10 Dec: one pause of the LOCKED 1 voice.gap / voice.at measures 1.24-1.30 s against the 1.2 s limit; the voice is regenerated each run and varies by 0.1 s; v1 carried the same PACE gap-rule waiver; voice drift is open item 21)
+
 Scene scripts/channel3/map-heads-up-v2.html, config scripts/channel3/map-heads-up-v2.json (story, script, voice, voice.at, gap, dur, sources, post text: v1's, unchanged), hidden captions.json entry, calm-check LEGACY (already listed). Direction card: review/c3/showreel-c3-map-heads-up-v2.direction.md (LOCKED 1-19).
 
 ## LOCKED (builder, OPENING, 10 Dec)
