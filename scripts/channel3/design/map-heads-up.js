@@ -34,7 +34,7 @@
 .stv .qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#D93A22;transform-origin:50% 90%}
 .stv .chipS{position:absolute;left:336px;top:500px;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
 .stv .chipS b{color:#D93A22;font-weight:700}
-.stv .mg{position:absolute;left:57px;top:276px;width:426px;height:208px;border-radius:16px;overflow:hidden;pointer-events:none}
+.stv .mg{position:absolute;left:53px;top:272px;width:434px;height:216px;border-radius:20px;overflow:hidden;pointer-events:none}
 .stv .gb{position:absolute;left:466px;top:530px;width:34px;height:68px;border-radius:6px;overflow:hidden;pointer-events:none}
 .stv .jm{position:absolute;left:258px;top:552px;width:24px;height:24px;pointer-events:none}
 /*css:end*/
@@ -54,14 +54,14 @@
   // the park (world px of the 540x960 frame; screen up = SOUTH, the way the walker faces): a tile lying on the paper, a T junction J,
   // the left branch ends in a hedge, the right branch runs to a gate in the fence, the stem runs back the way you came
   // 10 Dec composition review: sign and park share the side edges x 9-91 %, the park ends above the caption band (73 %), the walker puck is 2x
-  var J = [270, 564], TILE = { x: 49, y: 512, w: 442, h: 190 }, W0 = [270, 607], MS = .88, MC = [270, 380], PR = 22, MPR = 30, BUMPX = 133, GATEX = 440;
+  var J = [270, 564], TILE = { x: 49, y: 512, w: 442, h: 190 }, W0 = [270, 607], MS = .88, MC = [270, 380], PR = 22, MPR = 30, BUMPX = 133, GATEX = 416;
   var LAMPS = [[330, 592], [380, 592], [430, 592]], TREES = [[398, 650, 22], [346, 684, 12], [214, 686, 11], [196, 528, 10], [150, 527, 8]];
   function rnd(s){ var x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); }
   function f1(v){ return (+v).toFixed(1); }
   var IO = E.inOut3, OUT = E.out3, EZ = PK.EASE;
   // a map point: world -> print (rotated by th degrees about the print centre; th 180 = north up, th 0 = heads-up)
   // while the print turns it shrinks just enough to stay whole inside the frame (no corner of the park is cut off mid-turn)
-  function fitK(th){ var a = th * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), w = TILE.w * MS + 8, h = TILE.h * MS + 8; return Math.min(1, 418 / (w * c + h * s), 200 / (w * s + h * c)); }
+  function fitK(th){ var a = th * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), w = TILE.w * MS + 8, h = TILE.h * MS + 8; return Math.min(1, 426 / (w * c + h * s), 208 / (w * s + h * c)); }
   function mp(w, th){ var a = th * Math.PI / 180, k = MS * fitK(th), dx = (w[0] - W0[0]) * k, dy = (w[1] - W0[1]) * k; return [MC[0] + dx * Math.cos(a) - dy * Math.sin(a), MC[1] + dx * Math.sin(a) + dy * Math.cos(a)]; }
   function defs(id){ return '<defs>' +
       '<linearGradient id="lawn' + id + '" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#cdd8ab"/><stop offset=".6" stop-color="#bcc99a"/><stop offset="1" stop-color="#aebd8c"/></linearGradient>' +
@@ -76,7 +76,7 @@
       '<radialGradient id="cone' + id + '" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#2348E0" stop-opacity=".45"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="puck' + id + '" cx=".38" cy=".32"><stop offset="0" stop-color="#6f8cff"/><stop offset=".6" stop-color="#2f55ea"/><stop offset="1" stop-color="#1c3ab8"/></radialGradient>' +
       '<radialGradient id="lamp' + id + '"><stop offset="0" stop-color="#2348E0" stop-opacity=".25"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
-      '<clipPath id="cprint' + id + '"><rect x="57" y="276" width="426" height="208" rx="16"/></clipPath>' +
+      '<clipPath id="cprint' + id + '"><rect x="53" y="272" width="434" height="216" rx="20"/></clipPath>' +
       '<filter id="bs' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>' +
       '<filter id="bl' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>' +
       '<filter id="bx' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>'; }
@@ -126,7 +126,7 @@
       '<rect x="49" y="268" width="442" height="224" rx="24" fill="url(#frame' + id + ')"/>' +
       '<rect x="49.75" y="268.75" width="440.5" height="222.5" rx="23.25" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>' +
       '<path d="M70 269.4 L470 269.4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/>' +
-      '<rect x="57" y="276" width="426" height="208" rx="16" fill="url(#print' + id + ')"/>'; }
+      '<rect x="53" y="272" width="434" height="216" rx="20" fill="url(#print' + id + ')"/>'; }
   // the location puck (the walker; also the map's YOU ARE HERE symbol): heading cone, white rim, cobalt dot, a heading arrow
   function puck(x, y, ph, r, id, cone){ var a = ph * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a), h = '';
     if (cone) { var R = r * 2.2, w = 30 * Math.PI / 180, p1 = [x + Math.sin(a - w) * R, y - Math.cos(a - w) * R], p2 = [x + Math.sin(a + w) * R, y - Math.cos(a + w) * R];
@@ -153,8 +153,8 @@
     d.innerHTML = '<svg class="s" viewBox="0 0 540 960">' + defs(id) +
         '<g class="park">' + park(id, false) + '</g><g class="lit"></g><g class="cone"></g><g class="hedge">' + hedge(id, false) + '</g><g class="leaves"></g><g class="gate"></g>' +
         '<g class="board">' + board(id) + '<g clip-path="url(#cprint' + id + ')"><g class="mapc"><g class="mapst">' + park(id, true) + hedge(id, true) + '</g><g class="mapd"></g></g><g class="labels"></g>' +
-          '<rect x="57" y="276" width="426" height="208" rx="16" fill="url(#sheen' + id + ')"/><path d="M72 277.2 L468 277.2" stroke="rgba(255,255,255,.75)" stroke-width="1"/></g>' +
-          '<rect x="57.5" y="276.5" width="425" height="207" rx="15.5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"/></g>' +
+          '<rect x="53" y="272" width="434" height="216" rx="20" fill="url(#sheen' + id + ')"/><path d="M70 273.2 L470 273.2" stroke="rgba(255,255,255,.75)" stroke-width="1"/></g>' +
+          '<rect x="53.5" y="272.5" width="433" height="215" rx="19.5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"/></g>' +
         '<g class="arc"></g><g class="walker"></g>' +
       '</svg>' +
       '<div class="mg" data-ui></div><div class="gb" data-ui></div><div class="jm" data-ui></div>' +
