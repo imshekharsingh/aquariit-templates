@@ -292,3 +292,10 @@ Sheet: review/web/showreel-65-lazy-v2.regrade.jpg (before | after at 360 px, the
 Waivers: HUE still fires without its waiver (local draft, waiver removed for the test): the demo's main hue is now the focus blue, 215 deg, 9 deg from 63-tel (224), no longer the red fault. The HUE waiver is kept as written (not dropped, no new one added); ASK for the owner chat: does the existing HUE waiver cover the channel lead now, or should HUE give way to the one web palette? BULK, PACE, CALM unchanged.
 LOCKED: 13 of 13 hold (builder): 4, 5, 12 by meaning (ruling above); motion, layout, captions untouched.
 PREFLIGHT-ALL: PASS b569a60f (showreel-65-lazy-v2, 42 s)
+
+## Draft (colour re-grade, 10 Dec, run 48515218235, commit 50e4b8d4, real voice; the one draft for this change)
+DRAFT: PASS b569a60f, the same fingerprint as PREFLIGHT-ALL PASS b569a60f. HARMONY PASS (H1 97 %, H2 p99 0.11 / 0.1 %, H3 2.7 %, H4 0.81, H5 0.017,
+H6 0.64; H7 WARN, report only; palette: the config's qa.palette); DEMO PASS (contrast 216); LOUD -13.9 LUFS / -2.8 dBTP PASS; PACE, BULK, HUE waived
+(owner chat); FOCUS, FLICKER, N4, N5 WARN as before. (Run 48514445617 on 59b8bec6 was cancelled before it finished: LOOK failed preflight on that scene.)
+review-gate --name showreel-65-lazy-v2 passes locally (exit 0; story-gate warnings only). Render not dispatched.
+GATE: READY TO RENDER b569a60f
