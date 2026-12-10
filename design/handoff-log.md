@@ -3059,3 +3059,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Lessons: (1) action-count only counts an action where its cells were still for 0.3 s: a slow continuous turn or a scroll hides every onset inside
   it, so a hold's new beat must sit on a still part of the frame; (2) DEMO is the median saturation of every lit pixel in the device box: a light
   8-12 % tint cannot pass it, the tiles must carry the colour; (3) a scene's inline SVG transform is lost if the per-frame code also writes it.
+
+## 10 Dec 2026, evening - web builder: 65-lazy v2 captions word by word (client detail baseline)
+- Captions only: an unspoken word is invisible (it holds its place, so the pill is the full phrase from the phrase start and never resizes); at its spoken onset (word start + .06 s) it rises in 10 px -> 0 and opacity 0 -> 1 over .28 s with the scene's ease. First two words start before frame 0 (fix 6 kept), key-word lift and colour, phrase grouping and the pill unchanged; the old phrase-start opacity dip was removed (the rise replaces it). Last frame = frame 0 (caption time reset in the last .35 s).
+- Draft run 48502199893 PASS b9c97521; PREFLIGHT-ALL PASS b9c97521; review-gate passes locally; GATE: READY TO RENDER b9c97521. No waiver added (BULK HUE PACE CALM as before). Render not dispatched.
