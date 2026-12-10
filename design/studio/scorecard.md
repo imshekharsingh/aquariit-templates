@@ -59,6 +59,53 @@ and studio-motion-designer v2; tech v2 brief in review/tech/showreel-tech-ear-no
 - Child sessions could not push; the owner chat committed their blocks 4 times (20-40 min each, open-items 17): process, not booked to a reel.
 - Commit sign-off lines carried a model name (CLAUDE.md forbids it); fixed from 11:15.
 
+## Thu 10 Dec 2026, evening: the three v2 rebuilds (added by the 10 Dec studio daily)
+Sources: review/web/showreel-65-lazy-v2.md, review/tech/showreel-tech-ear-note-v2.md, review/c3/showreel-c3-map-heads-up-v2.md, handoff log (10 Dec evening and night). Cost is estimated (about $1 per draft); the tech session ran to about $16 against a $4.5 cap (booked to the Producer and the Gatekeeper: no cost check before each retry).
+
+### web showreel-65-lazy-v2 (colour re-grade of v1)
+| stage | pass | retries | later faults | cost | evidence |
+|---|---|---|---|---|---|
+| Scout | yes | 0 | 0 | 0 | no fact change |
+| Scriptwriter | no | 1 draft | 0 | ~1 | draft 1 FAIL PACE (pause 1.44 s, limit 1.2); voice.at from v1 draft 3 was reused, not re-measured |
+| Art director | yes | 0 | 1 | 0 | HARMONY re-grade added mid-day; HUE still fires (blue lead 9 deg from 63-tel), waiver kept |
+| Motion designer | no | 1 draft | 1 | ~1 | runner-only 3D repaint glitch (stray page tiles at 2.0, 11.6, 13.6 s); fixed by dropping will-change/3D before 3 s, then a flat tilt |
+| Sound designer | yes | 0 | 0 | 0 | none |
+| Gatekeeper | yes | 0 | 0 | 0 | draft 2 PASS with waivers (BULK HUE PACE CALM) |
+| Critic | yes | 0 | 0 | 0 | review file in place |
+
+### tech showreel-tech-ear-note-v2 (7 Drafts)
+| stage | pass | retries | later faults | cost | evidence |
+|---|---|---|---|---|---|
+| Scout | yes | 0 | 0 | 0 | none |
+| Scriptwriter | no | 4 drafts (3-6) | 1 | ~4 | last word "written" heard as "writ." (0.30-0.37) on drafts 3-6, sentence 5 at 4.12 w/s; fixed only by a per-reel "say" pronunciation; voice speed 0.92 in config (draft 5) |
+| Art director | no | 1 draft | 0 | ~1 | draft 2 FAIL HARMONY H3 0.9 % (halo dimmed the floor; checked on 4 stills, not a whole-reel run) |
+| Motion designer | no | 1 draft | 1 | ~1 | FLICKER at 15.03 s (a 60 px tile lit for one frame, 4.2 vs limit 4.0); sweep alpha .22 -> .15 |
+| Sound designer | yes | 0 | 0 | 0 | cues of draft 11 untouched |
+| Gatekeeper | no | 2 drafts | 1 | ~3 | drafts re-run with no check of a draft's cost before each retry; the tech session reached about $16 against $4.5 |
+| Critic | yes | 0 | 0 | 0 | none |
+
+### Turns Out showreel-c3-map-heads-up-v2
+| stage | pass | retries | later faults | cost | evidence |
+|---|---|---|---|---|---|
+| Scout | yes | 0 | 0 | 0 | none |
+| Scriptwriter | no | 1 draft | 0 | ~1 | PACE pause 1.24 s then 1.30 s (limit 1.2) with the same script and voice.gap: Kokoro varies by about 0.06 s per run, so a pause pinned at 1.24 has no margin; waived by the owner chat |
+| Art director | no | 0 | 1 | 0 | opening round BLOCKING: not alive at phone size (targets 2.0+ moving at once in the first 3 s) |
+| Motion designer | no | 2 drafts | 0 | ~2 | ELEMENTS: nothing new 10.8-15.6 s, then 3.1 s at 15.7-18.8 s (gate opening too small to count) |
+| Sound designer | yes | 0 | 0 | 0 | none |
+| Gatekeeper | yes | 0 | 0 | 0 | GATE: READY TO RENDER written after review-gate passed locally |
+| Critic | yes | 0 | 0 | 0 | passed the draft review first time after the opening round |
+
+### Roll-up, evening (3 reels); points = retries + later faults
+| stage | first-time pass | retries | later faults | points | rank (1 = weakest) |
+|---|---|---|---|---|---|
+| Scriptwriter | 0 of 3 | 6 drafts | 1 | 7 | 1 |
+| Motion designer | 0 of 3 | 4 drafts | 2 | 6 | 2 |
+| Gatekeeper | 2 of 3 | 2 drafts | 1 | 3 | 3 |
+| Art director | 1 of 3 | 1 draft | 2 | 3 | 3 |
+| Critic, Sound, Scout | 3 of 3 | 0 | 0 | 0 | 5 |
+
+Weakest this week (day + evening): Scriptwriter, 26 points against Motion designer 19. The Scriptwriter got v1 on the morning and its evening points (7) are down from 19, but the same fault (pace pause with no margin, a last word not heard) still cost 6 drafts. Per daily.md step 2 the SAME line is made stricter (studio-scriptwriter v2). Producer/Gatekeeper cost fault: the tech session ran about $12 past its cap.
+
 ## Roll-up, Thu 10 Dec (3 reels)
 | stage | first-time pass | retries | later faults | points | est. cost of retries | rank (1 = weakest) |
 |---|---|---|---|---|---|---|
