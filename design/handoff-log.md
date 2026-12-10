@@ -3333,3 +3333,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 10 Dec 2026 - web 65-lazy-v3: critic, draft round (READY, no downgrade)
 - Draft run 48628317887 vs f2fd251 full-silent, frame by frame: same picture, 0.1-0.33 s earlier where the real voice leads; light, dial at 17.5 s, band/foot flash, slide speed and loop all match. POP waived by the owner chat.
 - PREMIUM 7/7/7, COMPOSITION 7, LOCKED 11 of 11, FIX 0, CRITIC: READY written in review/web/showreel-65-lazy-v3.md. From 8: late "waits"/"scroll" cues and the 7.53 s card snap (v4).
+
+## 10 Dec 2026 - web 65-lazy-v3: owner chat, waivers and gate before the one render
+- Owner chat waived POP (7.53 s card snap, as in the client-approved cut) and N4 N5 (restraint and pass B calm, client-approved); HARMONY not waived and passes (H4 0.64).
+- Draft run 48633090963: DRAFT: PASS 3e728a03; draft.md committed. GO line added to the direction card (client approvals 10 Dec).
+- story-gate N1: "download/load" added to the verb list (false fragment on "They all download at once, before you scroll.").
+- Local review gate: items 1-12 and 14-17 PASS. Next: the one render on main, Output QA, critic confirms the final.
