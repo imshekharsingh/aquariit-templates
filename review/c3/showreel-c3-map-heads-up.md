@@ -81,3 +81,25 @@ draft 5 approved by the owner chat at the client's request, 10 Dec (skip cancell
 - Re-timed from the draft-4 pauses (1.14, 0.92, 1.32, 1.26, 1.34): voice.at 0.05 / 3.18 / 6.04 / 8.80 / 12.62 / 15.42 (silences 0.75 / 0.8 / 0.62 / 0.9 payoff / 0.6), so the pauses should land about 1.14 / 0.97 / 1.19 / 1.26 / 1.19; about 47 words in 17.9 s = 2.63 overall; DUR 19.4 (under 19.5). Beats: "gateway" replaces "gate" for the gate sweep and chime. postOn left at 2026-12-10 for the owner chat to reschedule. Local fake-voice draft: ELEMENTS PASS (2.5 s), stills clean.
 - Draft 5 last line: "So you walk calmly, straight through the open gate." (owner chat: "gateway" reads stiff); 2.88 s alone (Voice check run 48461159143, 3.12 words/s), about 2.3 s in the mix (about 3.9).
 DRAFT 5: FAIL on a pause only (run 48461487599, 1a54fd49; 12 pass 1 fail): sentences 4.00 / 4.22 / 4.02 / 3.72 / 4.27 / 3.91 all ok; 47 words in 17.8 s = 2.64 overall; pauses 1.14, 1.16, 1.20, 1.30 (payoff), 1.24 (two over 1.2, both under 1.6); ENDING 1.6 s, ELEMENTS 2.2 s. Sent to the owner chat for the pause waiver it offered (the builder cannot write waivers).
+
+## DRAFT REVIEW (independent reviewer, pass 1, 10 Dec 2026): draft PASS ce0f775a, run 48464067789, real voice
+Watched the draft MP4 (540 x 960, 19.37 s) at 4 frames a second (77 frames) plus full-size frames at 0, 0.5, 14.5, 15.5, 16.5 and 17.5 s. Output QA on the draft: PASS (PACE waived by the owner chat, not re-judged; loudness -14.0 LUFS, true peak -2.9; no stray words; last word 1.6 s before the end).
+**PREMIUM 7.5/10 | COMPOSITION 7/10 | DRAFT VERDICT: READY to render (no BLOCKING fix).** The final is confirmed in pass 2; "CRITIC: READY" is not written yet.
+
+Measured against the direction card (UPDATE 10 Dec):
+- Frame 0: puck at the junction already turning left (vermilion arrow), map route points left, hook on screen. By 0.5 s the puck has walked left and the arrow is drawn; the ring and "?" are there by about 1.5 to 2.0 s. A stranger sees the mistake with the sound off. First-second items F1-F3: yes.
+- Sign about 82% of the width, y about 28-51%; park plane y about 53-73%; caption pill y about 75.6-81.5%, on the ground, never over the art. All match the card. Headline top about y 12%, "wrong" in vermilion italic, clear of the sign (about 48 px+ of air).
+- Colour story holds: vermilion = wrong, cobalt = right, lamps/path cobalt at low strength. Three moods read.
+- Motion: the print turn (8.5-9.5 s) rotates and ends with both arrows agreeing and the Gate on the right; the right turn, lit path and walk to the gate follow their words; the headline swap to "Turn the map / your way." is clean; the loop whip at 18.8-19.2 s is the only smear. No pops seen.
+- Facts and safety: no people or hands, invented park, no real brands, no numbers on screen. Claim (a you-are-here map not aligned with the terrain misleads; align it with the way you face) matches Levine 1982 (Environment and Behavior 14(2) 221-237) and Levine, Marchon and Hanley 1984 (16(2) 139-157). The card says the papers were not fetched: the caption should cite them as "research on you-are-here maps", not quote a result. Safety: PASS.
+- Length 19.37 s against the 19.5 s limit (A1): only 0.13 s of margin.
+
+FIX LIST (only what a viewer sees):
+1. WATCH, not a change: the final MP4 must stay at or under 19.5 s (draft 19.37 s); pass 2 re-checks it.
+2. POLISH: the open gate is the payoff and it is small. At 15.5-17.5 s the gate and puck are about 40 px wide at phone size and the swing is barely readable; the last 2 s are the puck walking and one small gate change. Next time: make the gate leaves swing wider (or tint the gap cobalt) and push the camera 4% on "gate".
+3. POLISH: at 8.9-9.3 s the print shrinks to about a third inside the sign while it turns and the sign looks nearly empty for about 0.4 s (2 frames); it can read as missing content. Next time: keep the print at 70% or more during the turn.
+4. POLISH: the gate and the end of the route sit at x 88-91%, inside the 120 px (11%) button column at the right; the layout grid (9-91%) was approved as a style frame, so not changed today. Next time: pull the park plane in to 89% on the right or move the gate left.
+5. POLISH: the bottom 20% of the frame is empty for the whole reel (the caption pill ends at y 81.5%; first 4.5 s have no caption). This is designed breathing room and the Instagram bar, so not a miss; a taller sign or a bigger park would use the space.
+6. POLISH: the hook is not the card's wording ("Ever followed a park map the wrong way?", not "Why does this map send you the wrong way?"). The v2 script was cleared by the owner chat, so only the direction card text is out of date; update it.
+No BLOCKING fixes.
+(Committed by the owner chat for the reviewer session, whose push was blocked.)
