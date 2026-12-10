@@ -85,10 +85,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 /* the overlay: voice waves to the mics, the 16 ft dimension line */
 #ov{left:0;top:0;width:540px;height:960px;overflow:visible}
 /* title slot and the phrase caption */
-#kick{left:30px;top:126px;font:500 18px/22px var(--m);letter-spacing:.06em;color:#a9acaf;white-space:nowrap}
-#nm{left:24px;top:150px;width:500px;height:108px}
+#kick{left:0;width:540px;text-align:center;top:126px;font:500 18px/22px var(--m);letter-spacing:.06em;color:#a9acaf;white-space:nowrap}
+#nm{left:20px;top:150px;width:500px;height:108px}
 #nh{left:0;top:0;width:500px;height:104px;overflow:hidden}
-.nm{position:absolute;left:6px;top:0;width:504px;white-space:nowrap}
+.nm{position:absolute;left:0;top:0;width:500px;white-space:nowrap;text-align:center}
 #nh .nm{font:800 92px/104px var(--f);letter-spacing:-.05em;color:#f2efed}
 #nh .nm b{font-weight:800;color:var(--acc)}
 #cap{left:30px;top:688px;z-index:9}
@@ -1181,7 +1181,7 @@ var PK = (function(){
   var AT = [0.25, 3.55, 7.17, 11.07, 14.28];   // the config's voice.at: every sentence pinned, breaths about 1.0-1.1 s, the payoff breath about 1.45 s
   var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
-  var NAMES = ['Notes?', 'Ear (note)', '<b>16 ft.</b>', 'Text.', 'Written<b>.</b>'];
+  var NAMES = ['Notes<b>?</b>', 'Ear (note)', '16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
   var WORDS = ['Friday', 'the deck', 'tonight', 'budget', 'review at 3', 'launch'], NCH = 3, CP, CLIFE = 2.0, CPRE = 1.6;   // the chips: one every CP s, each alive CLIFE s
   var AVY = [306, 348, 390], AVX = 46, LANE = 342, CS0 = 1.36, CS1 = 1.05, CX = 270, CB = 652;   // speakers; the word lane (35.6 % y); the case scale (hook to record, then transcript) about its bottom centre   // the speakers' centres
   var DUST = [], BOK = []; (function(){ var s = 41; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
