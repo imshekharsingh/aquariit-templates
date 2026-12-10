@@ -3044,3 +3044,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - studio-art-director v2: colour with intent (support accent = ground rule 4's support colour, warm key / cool fill), detailed drawing (hero 6+ drawn details, support 3+), edge finish (rim, edge glow, contact shadow, AO, depth) with numbers.
 - studio-motion-designer v2: no object static across the reel (idle life on every object in every hold, 3+ detail motions on the hero, light follows motion).
 - Scorecard: tech v1 best of 10 Dec; its gaps booked to Art director and Motion designer. Ranking now Scriptwriter 19, Motion designer 13, Art director 12, Producer 11.
+
+## 10 Dec 2026, late morning - web builder session, continued: ground rules, alive study, 65-lazy v2 (money stop)
+- Client asked for rebuilds (web, then tech, then Turns Out) and rules so feedback adds and never overrides: design/ground-rules.md (linked in CLAUDE.md).
+- Web v2 (showreel-65-lazy-v2, branch claude/lazy-v2): dark stage, lit devices, alive from frame 0; design/alive-study-10dec.md (refs 27/30/37: by the counters they move no more than we do; the gap is cause-and-reaction, visible paths, life in holds, text that lands). Critic round 1: FIX, 8 items, all applied in round 2; waiting for the critic's confirm. Handoff in review/web/showreel-65-lazy-v2.md.
+- Money: the session cost about $35.6 (owner chat) against my estimate of about $15; the cause is a 560k-token context re-read on every step. Lesson: long builder sessions must hand off to a fresh session early; estimate cost from context size, not from steps.
+- Tech and Turns Out rebuilds not started; the workflow + app tooling job not started.
