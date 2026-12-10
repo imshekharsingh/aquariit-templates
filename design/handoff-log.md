@@ -3361,3 +3361,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Clip flip on #vp per seek (#2956), Draft run 48650625237: DRAFT: PASS 710d25b2, ghost plates unchanged (same frames as draft 48633090963). Reverted to
   7394167; draft.md not committed. A clip change does not make CI's Chromium re-raster the stale area; render v1 faults stand.
 
+## 11 Dec 2026 - web 65-lazy-v3: motion designer, capture try 3 reverted
+- seek.mjs opt-in capture.forceRaster (#2958), Draft run 48652593401: DRAFT: PASS c7cbf608, ghost plates unchanged. Reverted to 7394167; draft.md
+  not committed. The ghosts survive a full re-raster: CI's Chromium 141 draws them (local 1.63 does not). Render v1 faults stand.
+
