@@ -3311,3 +3311,11 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   owner ruling asked since draft 1), CALM (web calm limits, open item 13), TEXT-CLEAR 6 touches (dial digits vs "/ 40" at 0-2.75 s, "8.5" vs "MB" at
   6.0 s, "12.0" edges at 6.75 s, "12 MB" at 16.5 s), and the review file lacks items 1-18, direction lines 1-9, STILLS CHECK and PREMIUM.
   No draft dispatched (its fingerprint would go stale with the TEXT-CLEAR fixes), no GATE line, no waiver written. Stopped at the cost cap.
+
+## 10 Dec 2026 - web 65-lazy-v3: finishing builder 2 (TEXT-CLEAR fixed; no draft, no GATE line, no waiver written)
+- scripts/explainer/lazy3.html: the 6 TEXT-CLEAR touches cleared with spacing only (sizes, colours, slam and timings unchanged): the close-up MB
+  reading top 33 -> 38 css and 1.5 css right; "MB" 90 -> 95; "/ 40" 72 -> 73.5; both units move with the number's pulse scale; the "12 MB" strike
+  colour is currentColor (same hex, so picture B hides it with the text). Local TEXT CLEAR: ok (78 moments). Crops: review/web/showreel-65-lazy-v3.textclear.jpg.
+- Blocker found: stills.mjs SAFE ZONE / OVERLAP / HOOK fail on the frozen layout (headline above the 250 line, the dial's "/ 40" under the right
+  buttons at 0-2.5 s, page labels behind the shelf, hook over the subject box), so gate items 3 and 4 can't paste "SAFE ZONE: ok" / "OVERLAP: none".
+  Asked the owner chat for a ruling. The WAIVED line was left for the owner chat to write. Review items, PREMIUM and STILLS CHECK were not written.

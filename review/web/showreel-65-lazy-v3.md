@@ -72,3 +72,15 @@ HARMONY (stills, 1080 seek frames): 2 s PASS (H4 0.74); 6.5 s PASS (H4 0.73, H6 
 LOCKED: 10 of 11 hold, 5 open (builder, colour pass): 2 the dial climbs in the brick family (quiet -> full); 3 caption key words stay in the lead (so at 2 s
 the caption's blue "forty" and the climbing brick arc share the frame: kept, the locked line wins over "never both accents bright"); 4 lead marks
 the fix, brick the fault; 5 web palette kept (alert hex muted in the same hue family, 33 -> 36 deg; qa.palette updated) holds for the palette, but HARMONY fails H4 on the 18 s still (0.57), so 5 is OPEN for the owner chat.
+
+## Finishing builder 2 (10 Dec): TEXT-CLEAR fixed; stopped before the paperwork and the draft (see the handoff log)
+- TEXT-CLEAR: ok locally (78 moments). Spacing only; number and unit sizes, colours, timings and the slam are unchanged. On the close-up the MB
+  reading sits 5 css lower (top 38, the same as on the small dial) and 1.5 css right; "MB" 5 css lower; "/ 40" 1.5 css lower; both units ride the
+  number's pulse (imp + slam scale) so the gap holds; the "12 MB" strike line uses currentColor (same #b35f48). Before/after crops:
+  review/web/showreel-65-lazy-v3.textclear.jpg.
+- Not written: items 1-18. They can't truthfully paste the AUTO lines, because stills.mjs fails on this scene. These fails were already there on
+  the 8b4d1da layout; the nudges did not cause them:
+  SAFE ZONE OUTSIDE (the headline top at 232 px is over the 250 line; the dial's "/ 40" reaches x 976, under the right-side buttons, at 0-2.5 s),
+  OVERLAP (page labels passing behind the opaque headline shelf, e.g. 2.0 s "9:41" x "40"), HOOK over the subject (hook bottom 416 vs subject
+  top 402). Clearing them means moving the frozen headline, dial or subject box, so it needs an owner-chat ruling.
+- The WAIVED line was not written by this session: the builder writes asks, never waivers (gatekeeper skill); the owner chat writes it.
