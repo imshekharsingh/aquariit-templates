@@ -35,7 +35,7 @@
 .stv .chipS{position:absolute;left:336px;top:500px;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
 .stv .chipS b{color:#D93A22;font-weight:700}
 .stv .mg{position:absolute;left:53px;top:272px;width:434px;height:216px;border-radius:20px;overflow:hidden;pointer-events:none}
-.stv .gb{position:absolute;left:455px;top:528px;width:42px;height:54px;border-radius:3px;overflow:hidden;pointer-events:none}
+.stv .gb{position:absolute;left:441px;top:528px;width:42px;height:54px;border-radius:3px;overflow:hidden;pointer-events:none}
 .stv .jm{position:absolute;left:258px;top:552px;width:24px;height:24px;pointer-events:none}
 /*css:end*/
 /*board:begin*/
@@ -54,7 +54,7 @@
   // the park (world px of the 540x960 frame; screen up = SOUTH, the way the walker faces): a tile lying on the paper, a T junction J,
   // the left branch ends in a hedge, the right branch runs to a gate in the fence, the stem runs back the way you came
   // 10 Dec composition review: sign and park share the side edges x 9-91 %, the park ends above the caption band (73 %), the walker puck is 2x
-  var J = [270, 564], TILE = { x: 49, y: 512, w: 442, h: 190 }, W0 = [270, 607], MS = .88, MC = [270, 380], PR = 22, MPR = 30, BUMPX = 133, GATEX = 404;
+  var J = [270, 564], TILE = { x: 49, y: 512, w: 442, h: 190 }, W0 = [270, 607], MS = .88, MC = [270, 380], PR = 22, MPR = 30, BUMPX = 133, GATEX = 390;
   var LAMPS = [[330, 592], [380, 592], [430, 592]], TREES = [[398, 650, 22], [346, 684, 12], [214, 686, 11], [196, 528, 10], [150, 527, 8]];
   function rnd(s){ var x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); }
   function f1(v){ return (+v).toFixed(1); }
@@ -287,7 +287,7 @@
         lit += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="' + f1(30 * kl2) + '" fill="url(#lamp' + id + ')"/><circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="4.2" fill="' + COB + '" opacity="' + kl2.toFixed(3) + '"/><circle cx="' + (lp[0] - 1) + '" cy="' + (lp[1] - 1) + '" r="1.4" fill="#fff" opacity="' + (.8 * kl2).toFixed(3) + '"/>'; }); }
     D.lit.innerHTML = lit;
     // the gate: two metal leaves swing outward on "gate"
-    var go = live ? EZ(P(t, A.reach + .15, A.reach + 1.0)) : 0, sx = Math.cos(go * 62 * Math.PI / 180), gh = '', GY0 = 528, GY1 = 580, L0 = 458, L1 = 494, LW = (L1 - L0) / 2 - 2.5;
+    var go = live ? EZ(P(t, A.reach + .15, A.reach + 1.0)) : 0, sx = Math.cos(go * 62 * Math.PI / 180), gh = '', GY0 = 528, GY1 = 580, L0 = 444, L1 = 480, LW = (L1 - L0) / 2 - 2.5;
     gh += '<ellipse cx="' + ((L0 + L1) / 2 + 4) + '" cy="' + (GY1 + 3) + '" rx="26" ry="5" fill="rgba(23,21,15,.3)" filter="url(#bs' + id + ')"/>';
     var leafG = function(hx, dir){ var w = LW * sx, x0 = dir > 0 ? hx : hx - w, bars = '';
       for (var k = 1; k < 4; k++) { var bx = x0 + w * k / 4; bars += '<path d="M' + f1(bx) + ' ' + (GY0 + 8) + ' L' + f1(bx) + ' ' + (GY1 - 4) + '" stroke="#2e3136" stroke-width="1.8"/>'; }
