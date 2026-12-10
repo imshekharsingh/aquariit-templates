@@ -200,3 +200,17 @@ waiver; 13 TEXT CLEAR ok (78 moments), SAFE ZONE ok, OVERLAP none.
 
 PREMIUM: animation 7/10 (t 0.0 build, 9.2 card read, 15.6-16.6 payoff settle and lifts), cleanliness 7/10 (t 2.5, 9.2, 15.6: one axis, text clear, own-hue tiles), premium 7/10 (t 2.5 detailed products and contact shadow, 15.6 payoff) (builder self-check, round 3; the critic judges the draft)
 PREFLIGHT-ALL: PASS 52d1416e (showreel-65-lazy-v2, 42 s)
+
+## Draft 1 (Gatekeeper, 10 Dec, run 48495943640, commit 572d9ea, real voice)
+DRAFT 1: FAIL 52d1416e PACE -> Scriptwriter (pause 1.44 s, limit 1.2; pauses 1.44, 1.20, 1.04, 1.40; the locked CLEAR script and 65-lazy's voice.at,
+the same pauses v1 had, where PACE was waived by the owner chat); CALM -> Motion designer (median 3.0 % passes, mean 5.4 % over 5 %; busy at the
+card, morph, scroll and loop moves; local fake-voice draft 4.9 %).
+Passed: VIBRANCY 14.5 %, DEMO 0.36 (no waiver), ENDING (1.4 s), LOUD -14.0 LUFS / -2.9 dBTP, SOUND (recorded CC0), NUMBERS, MUTE, POP, VARIETY,
+DEAD, BLACKBG, SPREAD, EDGES, STRAY; WARN FLICKER (declared fast moves), N4, N5, FOCUS; BULK and HUE waived.
+Action count on the draft MP4: picture moving at once 1.76; onsets per second 1 2 6 1 3 5 3 2 2 5 2 5 4 4 7 7 5 0 6 0; payoff window 14-17 s
+7 / 7 / 5 (critic fix 3 met); gaps over 1 s: 0.1-1.5 s (1.4 s, the pouring dots keep the whole frame busy as one action), 7.2-8.5 s (card read,
+accepted in round 2), 16.6-18.0 s (1.4 s, the scroll back); all under the 1.5 s ALIVE limit.
+Tried for CALM, not kept: no camera breathing (mean 4.88 -> 4.84 locally), slower 3D turns (4.95, and new gaps). The excess comes from the moves
+the critic and the client asked for (larger detailed products, lifts, turns) against the calm limit: the conflict of open item 13. Under ground
+rule 1 the builder does neither: waiver ASKS (PACE, CALM) sent to the owner chat; no waiver written here. No GATE line: the gate cannot pass yet.
+Next: the owner chat's ruling on the two asks and the critic on this draft; then ONE retry draft (the last under the draft cap), the gate, the GATE line.
