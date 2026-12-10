@@ -1,8 +1,8 @@
-DRAFT: PASS bd11daba (showreel-65-lazy-v2, 540x960 30 fps, real voice (Kokoro here), 19.4 s, built in 273 s)
+DRAFT: PASS cabf7581 (showreel-65-lazy-v2, 540x960 30 fps, real voice (Kokoro here), 19.4 s, built in 270 s)
 
 # Draft gate: showreel-65-lazy-v2
 
-The whole reel at 540x960 and 30 fps with real voice (Kokoro here), then every Output QA check that is valid at that size (scripts/draft.mjs; "final only" checks wait for the render). 2026-12-10T10:22Z.
+The whole reel at 540x960 and 30 fps with real voice (Kokoro here), then every Output QA check that is valid at that size (scripts/draft.mjs; "final only" checks wait for the render). 2026-12-10T10:30Z.
 
 | Check | Result | Valid at | Detail |
 |---|---|---|---|
@@ -11,7 +11,7 @@ The whole reel at 540x960 and 30 fps with real voice (Kokoro here), then every O
 | STRAY | PASS | draft size | nothing heard after the last scripted word |
 | ENDING | PASS | draft size | the last word ends at 18.0 s, 1.4 s before the video ends (19.4 s) |
 | LOUD | PASS | draft size | -13.9 LUFS, true peak -2.9 dBTP on the final MP4 (need -15 to -13, at most -1) |
-| SOUND | PASS | draft size | SOUND SOURCE: recorded CC0 samples (sonic-pi): blip 1x, hit 2x, pop 2x, snap 1x, swish 23x, thud 2x, whoosh 1x / SOUND DETAIL: 17 element sounds (from 27 cues); DENSITY max 3 in 1 s, mean 0.89 a second (limit 4 in 1 s); median -16.2 dB vs voice: ok |
+| SOUND | PASS | draft size | SOUND SOURCE: recorded CC0 samples (sonic-pi): blip 1x, hit 2x, pop 2x, snap 1x, swish 23x, thud 2x, whoosh 1x / SOUND DETAIL: 17 element sounds (from 27 cues); DENSITY max 3 in 1 s, mean 0.89 a second (limit 4 in 1 s); median -16.0 dB vs voice: ok |
 | COLOUR | SKIP | final only | (final only: saturation is measured on the render's colours (grain, blur)) saturated fill (S>0.6, V>0.4) at most 2% of the frame at 10.0 s, over 25% for 0.5 s+: never; cover 1.4 s 0%; hard background colour cuts: none |
 | EDGES | PASS | draft size (OCR on 540 px frames) | big type (glyphs over 8% of the frame tall) in the outer 3% for 0.3 s+: none; content on the outer 2% border over 6% of a side for more than 1.0 s: none (worst side share 29%) |
 | GRADE | SKIP | final only | (final only: the colour grade is measured on the render's colours) Turns Out only |
@@ -31,18 +31,18 @@ The whole reel at 540x960 and 30 fps with real voice (Kokoro here), then every O
 | LOOK | SKIP | final only | (final only: grain, blur and the slow encode move the brightness numbers) vs gold showreel-46-tabwiggle: bright 0.318 (gold 0.098), background 0.098 (0.067), dark 43% (68%), grey 7% (2%), contrast 0.339 (0.144); washed-out frames 0 of 39 (none s): brightness 0 |
 | NUMBERS | PASS | draft size (OCR on 540 px frames) | 1 spoken numbers (40); 0 large numbers read in 10 frames, 0 places, 0 changing (counters); rolled past the voice: none |
 | SYNC | SKIP | n/a for this reel | no "qa": {"sync": [...]} in the config (the words the voice says that name a card or label) |
-| DEAD | PASS | draft size | stretches over 1.5 s with no visible change and no sound onset: none (visual change in 95% of 0.1 s steps, 369 sound onsets) |
+| DEAD | PASS | draft size | stretches over 1.5 s with no visible change and no sound onset: none (visual change in 95% of 0.1 s steps, 361 sound onsets) |
 | SHEEN | SKIP | final only | (final only: tech only, judged on the render) tech only |
 | FILL | SKIP | n/a for this reel | Turns Out only |
 | ELEMENTS | SKIP | n/a for this reel | Turns Out only |
 | REUSE | SKIP | n/a for this reel | Turns Out only |
 | COVER | SKIP | n/a for this reel | Turns Out only |
 | CALM | WARN | draft size | waived (owner chat 10 Dec, on the critic's round-2 advice: BULK = 0-7.5 s only, the shop page's light header and nav strip on the dark stage; HUE = the red fault, locked line 5, and the web channel lead focus blue (215 deg, design/colour-system.md; same hue ac |
-| MUTE | PASS | draft size | the fix moves 32.7% of the frame in 0.2 s at its most (6.1-7.6 s; at least 2%); the broken "before" 9.6% (4.7-6.2 s) |
+| MUTE | PASS | draft size | the fix moves 32.8% of the frame in 0.2 s at its most (6.1-7.6 s; at least 2%); the broken "before" 9.6% (4.7-6.2 s) |
 | SPLIT | SKIP | n/a for this reel | no [data-pane] before / after panes recorded |
-| FLICKER | WARN | draft size | 581 frames at 30 fps, 16x9 tiles outside the subtitle band: one-frame flicker (A B A) over 4.0: 0.73 s (5.5), 1.30-1.33 s (8.1), 1.80-1.90 s (10.0), 8.60-8.63 s (6.0), 10.10 s (4.6), 11.37 s (5.3), 11.63-11.93 s (152.9), 13.37 s (5.9), 13.63-14.03 s (75.7), 15 |
+| FLICKER | WARN | draft size | 581 frames at 30 fps, 16x9 tiles outside the subtitle band: one-frame flicker (A B A) over 4.0: 0.73 s (5.5), 1.30-1.33 s (8.1), 1.80-1.90 s (10.0), 8.60-8.63 s (6.0), 10.10 s (4.6), 11.37 s (5.3), 11.63-11.93 s (152.0), 13.37 s (5.9), 13.63-14.03 s (75.6), 15 |
 | N7 | PASS | draft size | median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only) |
-| N14 | PASS | draft size | median hit offset +8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec) |
+| N14 | PASS | draft size | median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec) |
 | N5 | WARN | draft size | 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3) |
 | N4 | WARN | draft size | 0 % of 3 s windows have a word 180+ px at 1080 wide and 4-10x the median text (rule: 70 % or more); short: 0.0s 106 px 2.9x, 3.0s 100 px 2.6x, 6.0s 100 px 2.5x, 9.0s 100 px 2.5x, 12.0s 100 px 2.5x, 15.0s 100 px 2.6x, 18.0s 100 px 2.6x (owner 2 Dec, lab line 10 |
 
@@ -50,14 +50,14 @@ The whole reel at 540x960 and 30 fps with real voice (Kokoro here), then every O
 
 - LAB keyword jump: largest word 348 px at 1080 wide, 8.7x the median word (40 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 1.5 s - inside the rule (1.5 s); references about 2.3 s; still share 0.07
-- LAB ticks: 0.10 high-band ticks a second against 3.25 picture actions a second; 36 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +8 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB ticks: 0.10 high-band ticks a second against 3.14 picture actions a second; 37 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit +6.2 dB over the median level - inside the rule (at most about 6 dB)
-- LAB effects against voice: -4.3 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB effects against voice: -2.2 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -14 dB (estimate) - inside the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: 36 deg against 213 deg of the previous reel = 177 deg apart - inside the rule (40+ deg); palette sameness is in lab-full.txt
+- LAB ground hue: 219 deg against 213 deg of the previous reel = 5 deg apart - UNDER the rule (40+ deg); palette sameness is in lab-full.txt
 - OWNERCHECK N7 PASS: median move 0.40 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +8 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: 0.10 high ticks a second (rule 0.15 or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-Timing: VOICE (Kokoro) 14 s, FRAMES (540x960, 30 fps) 204 s, SOUND + MUX 5 s, OUTPUT QA 23 s, LAB (report only) 21 s; total 273 s.
+Timing: VOICE (Kokoro) 12 s, FRAMES (540x960, 30 fps) 203 s, SOUND + MUX 4 s, OUTPUT QA 23 s, LAB (report only) 23 s; total 270 s.
