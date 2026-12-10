@@ -3329,3 +3329,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - captions.json: showreel-65-lazy-v3 live for 11 Dec 14:00 IST (npm run check allows it). The render gate still refuses on the Draft POP.
 - Real-voice offsets: waits +0.36 and scroll +0.56 are late, held by the order clamps; not moved (pacing frozen).
 
+
+## 10 Dec 2026 - web 65-lazy-v3: critic, draft round (READY, no downgrade)
+- Draft run 48628317887 vs f2fd251 full-silent, frame by frame: same picture, 0.1-0.33 s earlier where the real voice leads; light, dial at 17.5 s, band/foot flash, slide speed and loop all match. POP waived by the owner chat.
+- PREMIUM 7/7/7, COMPOSITION 7, LOCKED 11 of 11, FIX 0, CRITIC: READY written in review/web/showreel-65-lazy-v3.md. From 8: late "waits"/"scroll" cues and the 7.53 s card snap (v4).

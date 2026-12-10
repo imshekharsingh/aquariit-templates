@@ -128,3 +128,15 @@ cOp over 0.3 s (A.add to A.add + 0.3) plus a 4th draft.
   (page scroll); the approved f2fd251 MP4 reads 5795 px at the same time (band max 69).
 
 PREFLIGHT-ALL: PASS 3e728a03 (showreel-65-lazy-v3, 35 s)
+
+## Critic, draft round (independent session, 10 Dec; built no part of this reel)
+DRAFT REVIEW (critic, 10 Dec, run 48628317887 draft MP4 vs f2fd251 full-silent): PREMIUM 7/7/7 /10 (t 0.0 packets in flight + dial in brick, 7.55 card out of the dial, 13.0 near loads, 17.5 dial 3.0 / was 12 MB / dev), COMPOSITION 7/10 (t 3.2, 10.6, 16.4); LOCKED: 11 of 11 hold
+NO DOWNGRADE vs f2fd251 (30 fps, 54x96 grey, best-lag match per 0.5 s): the picture is the same picture, led 2-10 frames earlier in 0.5-7 s and up to 4 frames in 11.5-15 s, which is the real voice's word onsets driving the A.* times (sound re-timing, allowed); no new element, no changed colour or size.
+- Light: mean luma per 2 s within 2.4 of f2fd251 everywhere (draft 61.9/46.5/52.1/51.3/50.4/38.4/41.4/31.7/37.6/41.6). Dial crop at 17.5 s: 89.3 vs 88.5 (vignette fix holds; nothing dimmer).
+- Caption band and foot (y 720-960): largest frame step 6.89 at 11.13 s (a caption word swap) vs 6.92 in f2fd251; mean 0.241 both: no new flash.
+- Camera slide T -> B (1.9-2.3 s): page speed per frame 0,1,4,7,11,16,23,33,46,59+,59+,59+,51,36,26,18,12 px vs f2fd251 0,0,2,5,9,13,19,27,39,53,59+,59+,59+,44,31,22,15: same ease, 0.23 s earlier. The A-B-A spike 76 at 2.03 s is inside that fast slide (f2fd251 has 59.5 at 19.07 s and 45-53 at 4.3-4.4 s of the same kind); not a new glitch.
+- Loop: last frame vs frame 0 mean diff 0.74 (f2fd251 0.79). Safe zone, TEXT CLEAR, band: gate PASS and seen at full size on 0, 3.2, 5.6, 7.55, 10.6, 13.0, 16.4, 17.5 s: headline, labels and the "never seen" tag clear; edges as crisp as f2fd251.
+- POP 7.53 s: identical in f2fd251, waived by the owner chat (WAIVED ... POP). Sound: LOUD -13.9 LUFS / -2.8 dBTP, cues median -17.2 dB under the voice, CUE TIMES ok, nothing after "dev"; ENDING 1.4 s of tail.
+What keeps it from 8 (not a fix this round, motion frozen): the picture is late on "waits" (+0.36 s) and "scroll" (+0.56 s) by the order clamps, and the code card still snaps in on "Add" (7.53 s); both are for a v4, not this render.
+FIX (0 items)
+CRITIC: READY
