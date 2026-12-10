@@ -3244,3 +3244,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   plain); band unchanged. Ink #f2eee6, ink 2 = the same at 62 %. Tiles C x0.72 and closer in L; products C x0.68, hue 45 % toward 62 deg. Dial face
   lighter, bezel brighter (H6). Flicker fixes untouched (#vp 720 clip, static band/foot layers, two-frame seek).
 - HARMONY stills: 2, 6.5, 12 s PASS; 18 s FAIL H4 0.57 (was 0.51): too little light area in that frame; open for the owner chat (locked 5).
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, shutter 0.04, simulated words +0.12 s). On the clip: HARMONY
+  2 / 6.5 / 12 s PASS (H4 0.75 / 0.74 / 0.66), 18 s FAIL H4 0.58. One-frame-flash detector over all 582 frames: band and foot at most 66 px (frame 236),
+  0 frames over 100; 106 frames over 1000 px in the whole frame, as before (camera moves and scrolls).
