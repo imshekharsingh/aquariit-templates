@@ -3295,3 +3295,19 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Open: the round card shows a blank disc for about 2 frames before the dial takes over (9.85 s); the token and tile 6's lazy tag overlap for
   0.15 s at the landing; the plane's flight is 0.4 s (was 0.6) to keep the catch on "dev"; the fold now runs on "supports it", before "so";
   sound cues are still a later step; over the cost cap (about $6 against $4.5).
+
+## 11 Dec 2026 - web 65-lazy-v3: final builder pass (picture fixes, sound re-timed, post entry; gate NOT passed, no draft dispatched)
+- Scene (scripts/explainer/lazy3.html), look, colours, light and pacing kept. (b) "l lazy": the code word's hide line sat inside a comment, so the
+  word and the token both showed; the word is now hidden from A.peel to A.fixE (one copy). Blank round card at 9.85 s: the dial face fades in
+  through the card as it turns round (shk+.18 -> +.30, on the card's centre), then takes over; 0 blank-disc frames (30 fps check 9.70-10.13).
+  (a) ~14.6-14.9 s empty frame: the plate now grows out of the dial at pay0 + 0.12 (14.72 on simulated words) while the camera arrives; checks keep
+  their times (ck0 = pay0 + 0.7); 0 frames without a hero (30 fps check 14.60-14.97).
+- Sound re-timed to pass B events: dial swing swish at h1+.5 (was 3.81, before the move); camera to B swish, card-shrink swish and dial take-over
+  tick (were one swish at 8.79, before anything moved); plate swish on the plate (pg0); "3.0" drop thud at cd1+.2; plane swish 0.25 s so it ends
+  before "dev". The catch pop stays filtered (locked 11: nothing from "dev" to 0.3 s after). Key-word windows unchanged.
+- captions.json: showreel-65-lazy-v3 postOn 2026-12-11 14:00 IST, web, still "hidden" (npm run check refuses a live reel whose review file lacks items 1-18). MDN re-read 11 Dec: "lazy" defers loading "until it
+  reaches a calculated distance from the viewport"; width/height "especially important" for lazy images. Browser support stays sourced to web.dev.
+- preflight-all (local, simulated voice): FAIL. BULK (white packet heads / finger, 0-2.5, 4.5-9.5, 17-19 s; approved look S2), HUE (215 deg vs 63-tel,
+  owner ruling asked since draft 1), CALM (web calm limits, open item 13), TEXT-CLEAR 6 touches (dial digits vs "/ 40" at 0-2.75 s, "8.5" vs "MB" at
+  6.0 s, "12.0" edges at 6.75 s, "12 MB" at 16.5 s), and the review file lacks items 1-18, direction lines 1-9, STILLS CHECK and PREMIUM.
+  No draft dispatched (its fingerprint would go stale with the TEXT-CLEAR fixes), no GATE line, no waiver written. Stopped at the cost cap.
