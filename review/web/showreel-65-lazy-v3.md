@@ -164,3 +164,9 @@ CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on
 - 60 fps through seek.mjs (part 3/3 as CI, 3 sub-frames): 18.0-18.9 s blink box (x 500-1030, y 440-720) p95 luma 42-43, max frame step 1.0; 16.0-16.8 s
   clean. 30 fps --draft path clean in both windows. Local Chromium did not show the faults before the fix either, so the proof on CI's Chromium is the
   Draft below and the next render. Sheet: review/web/showreel-65-lazy-v3.blinkfix.jpg (CI draft 16.0-16.8 before; after: 60 fps 16.0-16.8, 18.0-18.9; 30 fps both).
+- RESULT ON CI (11 Dec, Draft run 48648351532, DRAFT: PASS caedc307): the fix FAILED and made it worse. CI's Chromium still left the ghost plates at
+  16.2-17.7 s, and with no composited layer at all it left stale copies of the paper plane over the whole payoff hold (17.5-18.9 s). The scene change
+  was reverted on branch claude/lazy-v3-blinkfix-revert (lazy3.html back to 7394167, the scene of draft 48633090963, fingerprint 3e728a03). The
+  draft.md of run 48648351532 was not committed. Learned: the stale paint is in CI's Chromium raster itself (it repaints too little after a move); the
+  local Chromium (1.63) never shows it, so a fix must be proved on a CI draft. Next idea (not tried): force a full repaint per seek in the scene.
+
