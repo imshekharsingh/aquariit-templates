@@ -87,6 +87,17 @@ Carry 4, so far: 12.3-13.5 s closed (the REC pill lights and its dot pops as the
 (11.75 s) were added, but at the counter's 135 px cells they do not register as new onsets: the case and the card move continuously through
 both windows. I did not push them further (restraint, item 5).
 
+## OPENING CONFIRM (critic, 10 Dec 2026, commit 9327c8e)
+(relayed by the owner chat from critic session session_01AYvWRimKK1pqXMM2rvgNMx, 10 Dec 08:20 UTC)
+Read on .fix-0-1s.jpg (0.0-1.0 s at 10 fps) and .fix-8.6s.jpg (1080).
+1. Frame 0 half-built: DONE. At 0.0 s the seam and notch, both hinge knuckles, the LED pinhole, the two empty grille bezels and the RECORD/TALK wells are all on the body; RECORD lands in its well at 0.5-0.7 s, TALK at 0.6-0.8 s. The face is no longer blown out (155 vs 163.5 at 8.6 s, and it reads so). Grilles filling at 1.0-1.75 s on v1's locked cues: accepted, since the bezels hold the place.
+2. Reflection: DONE. It holds the case only, is soft (about 4 px blur) and gone within about 165 px; no buttons read in it.
+   The dim "voices" pill at 8.6 s: accepted as the caption's first rising frame. It sits in the locked caption band (y about 1380-1470 = 72-77 %), and its left edge matches where the centred "voices sixteen" line starts (x about 305). Confirm on the Draft that it never shows below y 1478.
+3. The red chip at 8.6 s: accepted as LOCKED (v1 used the same code on the same frame; locked 6 holds by precedent). No change.
+4. Gaps: 12.3-13.5 s closed. Ruling on 3.6-4.9 and 11.0-12.3 s (1.3 s each): ACCEPT at the Draft, on two conditions: (a) the frames are never still (still share stays at 0.08 or less, and in each run a large object visibly moves the whole time: the lid and buds on their locked 1.1 s / 0.9 s timings, then the card slide and the waveform); (b) no gap goes over 1.5 s (the ALIVE limit). This matches the web ruling (a 1.4 s continuous scroll accepted). Holding back on extras was right (restraint); do not add effects to cut these.
+OPENING CONFIRM (critic, 10 Dec): PREMIUM 8/7/8 /10 (t 0.0, 0.7, 8.6 s), COMPOSITION 8/10; LOCKED: 11 of 11 hold.
+VERDICT: OPENING APPROVED. On to the Draft. The Draft review checks: the caption band edge (item 2), the two gap conditions (item 4), the ripples readable at 360 px between 10.6 and 12.5 s, and the sound by ear.
+
 ## LOCKED
 - Locked 6 (owner chat ruling, ground rule 1, 10 Dec): locked 6 keeps its meaning (red only on the listed parts); only the hex moves: #ff5a4e -> #e5584b (design/colour-system.md section 5).
 
@@ -100,10 +111,36 @@ both windows. I did not push them further (restraint, item 5).
 - HARMONY on the stills (scripts/qa/harmony.py tech, box = the case's recorded subject box 60,378,478,655): 0.0 s PASS (H3 2.4 %, H4 0.61), 8.6 s PASS (H3 2.8 %, H4 0.65), 12 s PASS (H3 2.7 %, H4 0.60), 15.9 s PASS (H3 1.1 %, H4 0.65); the four together PASS. Whole reel at 2 fps (local seeks, 34 samples, after the vivid-tint-only merge): PASS (H3 1.3 %, H4 0.65, H5 0.009). Before (same stills): FAIL H3 0.6 %.
 - Sheet: review/tech/showreel-tech-ear-note-v2.regrade-sheet.jpg (before | after at 360 px, 0.0 / 8.6 / 12 / 15.9 s). Not .regrade.jpg: that file is the art director's re-grade still and a fixture source of scripts/qa/harmony-test.py.
 - For the reviewer: the brass floor is visibly warmer than the draft-stage floor (the one light change beyond section 5's list); H3 margin is thin at 15.9 s (1.1 %).
-PREFLIGHT-ALL: FAIL TEXT-CLEAR 1.75s text touches or sits over something at x 340-488, y 990-1122 (+23 more)
 
 ## GATE (gatekeeper, 10 Dec, after the re-grade; fingerprint 1b450449)
 - Draft run 48514343746: DRAFT: PASS 1b450449 (real voice, 17.3 s). HARMONY: PASS (H1 100 %, H2 p99 0.08 / 0.3 %, H3 1.3 %, H4 0.66, H5 0.011, H6 0.39; H7 WARN, report only). WARN: LICENCE, N4, N5, N14 (as before the re-grade).
 - PREFLIGHT-ALL: FAIL TEXT-CLEAR (6 hits: 1.75 s x2, 3.00, 3.25, 4.50 s on the build of the case face; 7.00 s the caption word "it," mid-rise at the pill edge) + 17 REVIEW items. Before the re-grade: the same 5 build hits plus one at 7.25 s (6), so the re-grade moved one hit, not added one.
 - REVIEW GATE (local): refused. Missing for this reel, owned by other stages: the Mandatory Gate items 1-12 and 14-17 in this file, the PREMIUM line (builder), the STILLS CHECK: APPROVED line (direction card), CRITIC on the Draft.
 - No "GATE: READY TO RENDER" line. Waiver ASK to the owner chat (not a waiver): TEXT-CLEAR at 1.75-4.50 s (parts landing into their sockets on the case face: the label and buttons cross the seam and bezels by design, card line 1) and 7.00 s (a rising caption word at the growing pill's edge, carry C). The REVIEW items cannot be waived: they are stage work still to do.
+
+## TEXT CLEAR FIX and DRAFT 2 (gatekeeper, 10 Dec, owner chat: fix, no waiver)
+- Cause of the 1.75-4.50 s hits: the TEXT CLEAR dumper hides overlay text with -webkit-text-fill-color: transparent on every element outside [data-subject]; the property inherits, so the case's own text (inside #case, the subject) vanished from picture B too, and v2's detailed face (bezels, wells, the engraved stroke) then read as edges under it. Fix in the scene: #case,#case *{-webkit-text-fill-color:currentColor} (no visual change). The checker itself is unchanged (a tooling note for the owner chat).
+- Caption: the pill's width leads each word by 0.1 s (P(t, w.s - .1, w.s + .06)), so a word rises inside it; a 6 px dark halo (0 0 6px rgba(10,13,14,.5)) softens the pill's edge on the lit brass floor. TEXT CLEAR: ok (70 moments).
+- Draft 2, run 48517329534: DRAFT: FAIL 1a03215d HARMONY (H3 0.9 %: the halo dimmed the floor; I had checked the halo on the four stills only, not on a whole-reel run). Not re-drafted (one Draft allowed): the brass floor core was raised in chroma at the same luminance (#ad7f41 -> #9b7037, C 0.098, inside the 0.10 support cap). Local whole-reel HARMONY at 2 fps: PASS (H3 2.0 %, H4 0.65, H5 0.009); stills 0.0 / 8.6 / 12 / 15.9 s PASS (H3 3.3 / 2.9 / 3.4 / 1.9 %); TEXT CLEAR: ok. Needs one more Draft (asked of the owner chat).
+
+## Mandatory Gate (gatekeeper, 10 Dec; local checks on the current scene, Draft 2 log for voice and sound)
+1. Topic: PASS: as showreel-tech-ear-note (review/tech/showreel-tech-ear-note.md item 1): a record button on the earbud case, words lost in a meeting; v2 is the client's rebuild of the same story
+2. Frame 0: PASS: SUBJECT FILL: 77% at frame 0; HOOK: clear of the subject; the case is half-built at 0.0 s (seam, hinges, LED pinhole, empty bezels and wells) and the parts land into it from 0.45 s (OPENING fix 1)
+3. Safe zone: PASS: SAFE ZONE: ok (stills.mjs, 35 moments); EDGES PASS (Draft 2)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR: ok (70 moments, every 0.25 s); TEXT FIT: all text inside its box
+5. Motion: PASS: STATIC STRETCH: none (least change 1.9 at 2 s, median 4.0); EMPTY FRAMES: none; Draft 2 DEAD PASS, POP PASS, FLICKER PASS, VARIETY PASS
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; words rise in at their spoken onsets inside the pill (carry C)
+7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, 41 words, voice ends about 16.2 s (reel 17.3 s, must end by 16.7 s), 3.1 words/s while speaking, 2.5 overall: fits; PRONUNCIATION: 0 overrides used; no unchecked words; Draft 2 PACE PASS (41 words in 15.8 s = 2.60 words/s; every sentence 2.99-3.94 words/s); ENDING PASS (last word 15.8 s of 17.3 s); STRAY PASS; script v5 and voice.at unchanged (LOCKED)
+8. Sound: PASS: Draft 2 SOUND PASS (21 element sounds), LOUD -14.0 LUFS, true peak -2.8 dBTP; ELEMENT SOUND: 185 of 189 animated elements have a cue (98%): ok; cues of draft 11 untouched (LOCKED)
+9. Payoff: PASS: the finished transcript, the tick and "Written." held at about 15.4-15.9 s ("gets written." with the key word red); the last frame = frame 0
+10. Facts: PASS: as showreel-tech-ear-note item 10 (Nothing, Ear (note) + Essential product page, checked 10 Dec 2026: record button on the case, two mics, up to 16 ft, Essential transcripts); no new fact on screen
+11. Post data: PASS: captions.json entry showreel-tech-ear-note-v2: channel tech, postOn 2026-12-10, postAt 14:00, hidden true; concept; 7 keywords, 5 hashtags
+12. Review file: PASS: this file: items 1-11 and 14-17 PASS with pasted lines; direction card review/tech/showreel-tech-ear-note-v2.direction.md; no waivers
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 93% (median step 1.3, 7 declared transitions)
+17. Strobes: PASS: FLOW: strobes 0
+
+PREMIUM: animation 7/10 (t 0.0-1.9 the face builds part by part, t 9.3 arcs and word-dots reach the mics in turn, t 12.3 waveform into rows), cleanliness 7/10 (t 8.6, 12.3, 15.4: one red, one axis, TEXT CLEAR ok; the leading pill shows a short empty tail as a word rises, e.g. 10.8 s), premium 7/10 (t 8.6 detailed case on the brass-lit floor, t 15.4 payoff) (gatekeeper frame check on stills, not the builder's self-check; motion judged by the critic on the draft)
+PREFLIGHT-ALL: PASS 838d7f16 (showreel-tech-ear-note-v2, 24 s)
