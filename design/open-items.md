@@ -7,6 +7,21 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 - When an item closes, it moves to "Closed" with the date and the outcome.
 - Every client message ends with "Need from you" listing the open decisions here, oldest first.
 
+## >>> TODAY Thu 10 Dec: READ FIRST (written 06:20 IST by the 9 Dec owner chat, handing over to a NEW owner chat the client opened)
+- The 04:11 "Owner: daily start" FAILED. Its fresh session had no repository attached and no session tools, so nothing was built. The scheduled task needs the repo as a source. Fix it (or replace it with one that works) before tonight. That includes items 6 and 6b (the 19:41 evening build; the morning start at 04:45) and item 1 (restart the chain).
+- Today's 3 reels are on main at the stills stage. NOT READY. Post 14:00; anything not READY by 13:30 is skipped. Start ONE fresh builder session per reel now, continuing from main. In order, each one:
+  - facts or source first;
+  - applies the "COMPOSITION REVIEW" fixes in its review file;
+  - makes a STYLE FRAME (review/<ch>/<name>.style.png). The owner chat scores it 8/10+ and writes "STYLE FRAME: APPROVED";
+  - re-shoots the stills and DETAIL STILLS (composition 7+);
+  - draft, reviewer on the draft, ONE render, the reviewer confirms the final, CRITIC: READY, captions hidden false.
+  Use PK.preset and the premium kit; follow design/builder-brief.md in full.
+  - web showreel-65-lazy: composition fixes only.
+  - tech showreel-tech-ear-note: HARD GATE: confirm every fact on Nothing's official page (or a press release) first. The network blocked nothing.tech last night, so try the Sources workflow or another host. If it cannot be confirmed, skip it and tell the client.
+  - Turns Out showreel-c3-map-heads-up: the dot 2x, and confirm Levine 1982 and 1984.
+- The client's rules from 9 Dec: replies in Done / In progress / Need from you only; check cost every 2 hours; ask before passing any estimate; read this file first and ask on review dates.
+- Performance API HTTP 500 (item 14): check it this morning.
+
 ## Waiting on the client (decide)
 | # | item | since | review date | owner chat's recommendation |
 |---|---|---|---|---|
