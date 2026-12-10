@@ -86,3 +86,4 @@ the fix, brick the fault; 5 web palette kept (alert hex muted in the same hue fa
   OVERLAP (page labels passing behind the opaque headline shelf, e.g. 2.0 s "9:41" x "40"), HOOK over the subject (hook bottom 416 vs subject
   top 402). Clearing them means moving the frozen headline, dial or subject box, so it needs an owner-chat ruling.
 - The WAIVED line was not written by this session: the builder writes asks, never waivers (gatekeeper skill); the owner chat writes it.
+PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.11 / 0.0 %, H3 1.9 %, H4 0.58, H5 0.013, H6 0.17; H7 ok 0.018 at 95 deg / 0.012 at 257 deg (C 0.010+ each, 120+ deg apart; report only); 39 samples: H4 flat values: L p95-p5 0.58 (at least 0.6); palet (+30 more)
