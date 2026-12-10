@@ -1,5 +1,7 @@
 # Review: showreel-65-lazy-v3 (web; the 65-lazy picture rebuilt under ground rule 3 "cause, travel, reaction, every line"; post slot set by the owner chat)
 
+WAIVED: BULK HUE CALM PACE (owner chat 10 Dec: BULK = the white packet heads and finger approved in pass B S2 (client-approved look); HUE = the web channel lead focus blue 215 deg from design/colour-system.md, the same hue across web reels by design; CALM = this reel is exempt per the 10 Dec ruling, open item 13; PACE = the 1.44 s pause of the locked CLEAR script, locked 1, waived on v1 and v2)
+
 Story, CLEAR script, voice and voice.at (0.4 / 4.39 / 7.48 / 11.09 / 15.08), caption text, facts, post text and sound bed are v2's
 (review/web/showreel-65-lazy-v2.md). The picture and its sound sync are new. Scene scripts/explainer/lazy3.html, config scripts/explainer/lazy3.json,
 direction card review/web/showreel-65-lazy-v3.direction.md (per-line cause / travel / reaction table against ref 27).
