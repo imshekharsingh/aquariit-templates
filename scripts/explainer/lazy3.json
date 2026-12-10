@@ -51,20 +51,20 @@
   },
   "palette": {
    "ground": [
-    "#0d0f14",
-    "#1a1d23",
+    "#040509",
+    "#1b2028",
     "#262c35"
    ],
    "lead": "#5d98f0",
    "support": [
-    "#e0c6a3",
-    "#bf956c",
-    "#f2daba"
+    "#d9c7ae",
+    "#caab8d",
+    "#e3d2bb"
    ],
-   "alert": "#cc624c",
+   "alert": "#b35f48",
    "ink": [
-    "#f4f1ed",
-    "#aaaeb6"
+    "#f2eee6",
+    "#a09f9c"
    ]
   }
  },

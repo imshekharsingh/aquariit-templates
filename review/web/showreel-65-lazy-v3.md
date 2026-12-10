@@ -59,3 +59,16 @@ LOCKED: 11 of 11 hold (builder): 1 script and voice untouched; 2 frame 0 packets
 4 the dial's MB is the one hero number; 5 HARMONY passes; 6 last frame = frame 0 (19.35 s still); 7 everything grows out of something on screen;
 8 TEXT CLEAR ok; 9 cause / travel / reaction per line (direction card table); 10 no transform on #pg or #hero (the page moves by top); 11 cues
 in key-word windows lowered to micro level, none from "dev" to 0.3 s after it (scene filter on window.CUES).
+
+## Colour pass (11 Dec, builder; colours only, no layout, motion or timing change)
+Alert brick #cc624c -> muted terracotta #b35f48 at full strength only on the fault (dial arc nearing 12 MB, "was 12 MB", the broken-brick packet
+dot); elsewhere a quiet terracotta #c88f7d (headline problem words, "+11 below") or a dark terracotta pill #6a4136 ("never seen"). The dial arc runs
+quiet -> full as it climbs, then to focus blue. Lead #5d98f0 kept; the headline fix words take its light tint #8db9fa; the blue stage light grows
+with the fix (0.025 -> 0.085). Ground: deep ink #040509 at the edges, #1b2028 behind the hero, dithered; shelf top #040508; foot #040508 -> #020306,
+plain and static. Ink #f4f1ed -> #f2eee6; ink 2 #aaaeb6 -> #f2eee6 at 62 %. Tiles: C x0.72, L pulled toward 0.835; products C x0.68, hue 45 % toward 62
+deg. Dial face lighter (#4a5361 -> #272c35) and its bezel brighter, so the hero separates (H6).
+HARMONY (stills, 1080 seek frames): 2 s PASS (H4 0.74); 6.5 s PASS (H4 0.73, H6 0.21 on the dial box); 12 s PASS (H4 0.65); 18 s FAIL H4 0.57
+(was 0.51; under 0.60: that frame has under 5 % light pixels; closing it needs more light area, a layout call, or a near-black ground).
+LOCKED: 10 of 11 hold, 5 open (builder, colour pass): 2 the dial climbs in the brick family (quiet -> full); 3 caption key words stay in the lead (so at 2 s
+the caption's blue "forty" and the climbing brick arc share the frame: kept, the locked line wins over "never both accents bright"); 4 lead marks
+the fix, brick the fault; 5 web palette kept (alert hex muted in the same hue family, 33 -> 36 deg; qa.palette updated) holds for the palette, but HARMONY fails H4 on the 18 s still (0.57), so 5 is OPEN for the owner chat.
