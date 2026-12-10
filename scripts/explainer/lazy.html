@@ -53,12 +53,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #sbar{position:absolute;right:3px;top:80px;width:4px;height:54px;border-radius:2px;background:rgba(23,24,28,.32);z-index:3}
 #pnl{left:300px;top:0;width:148px;height:516px;z-index:2}
 #pin{position:absolute;left:6px;top:6px;width:136px;height:504px;border-radius:30px;pointer-events:none}
-#plb{position:absolute;left:0;top:18px;width:148px;text-align:center;font:500 18px/22px var(--m);letter-spacing:.06em;color:#6b6e76}
+#plb{position:absolute;left:0;top:14px;width:148px;text-align:center;font:500 18px/22px var(--m);letter-spacing:.06em;color:#6b6e76}
 #num{position:absolute;left:0;top:38px;width:148px;text-align:center;white-space:nowrap;font:800 42px/50px var(--f);letter-spacing:-.04em;color:#17181c}
 #num small{font:700 18px/22px var(--f);letter-spacing:0;margin-left:3px}
 #bar{position:absolute;left:14px;top:94px;width:120px;height:8px;border-radius:4px;background:#e6e2da;overflow:hidden}
 #barf{position:absolute;left:0;top:0;width:120px;height:8px;border-radius:4px;background:var(--red);transform-origin:0 50%}
-#cnt{position:absolute;left:0;top:110px;width:148px;text-align:center;font:600 18px/24px var(--t);letter-spacing:-.03em;color:#4a4d55;white-space:nowrap}
+#cnt{position:absolute;left:0;top:110px;width:140px;text-align:center;font:600 18px/24px var(--t);letter-spacing:-.03em;color:#4a4d55;white-space:nowrap}
 #chip{position:absolute;left:14px;top:138px;width:120px;height:30px;border-radius:10px;text-align:center;font:500 18px/30px var(--m);white-space:nowrap;z-index:4}
 #chip span{opacity:var(--pk-c,1)}
 #mm{position:absolute;left:14px;top:170px;width:120px;height:326px}
@@ -1161,7 +1161,7 @@ var PK = (function(){
   // materials (premium-kit.md 1): the phone in dark metal, its screen, the panel on paper, the code card on a dark screen surface, the chip and pills
   // composition (review 9 Dec night + client 10 Dec): the web light preset: grid, palette, one light, Sora + DM Mono, the light caption pill
   PK.preset('web', 'light', { accent: ACC, alert: RED, allow: ['#b7a6ff'], ground: false });   // #b7a6ff: the code card's syntax violet on its dark screen (direction card j)
-  PK.place($('hl'), 'headline');
+  PK.place($('hl'), 'headline'); $('hl').style.top = '126px';   // the headline band, kept 1 px under the 13 % safe line of the layout gate
   PK.paint($('phone'), 'metal', { r: 'xl', tone: 'dark', lift: .9 });
   PK.paint($('scr'), 'screen', { r: 28, flat: true, color: '#fbfaf8' });
   PK.paint($('pnl'), 'metal', { r: 'xl', tone: 'dark', lift: .9 });   // one device pair: the phone's radius, rim metal and shadow
