@@ -77,7 +77,35 @@
     19.4,
     "the hook and the end line ride with the paper (they move with the camera); map labels sit on the print; the chip grows out of the puck; captions on their own pill"
    ]
-  ]
+  ],
+  "palette": {
+   "ground": [
+    "#071718",
+    "#142828",
+    "#253d3b"
+   ],
+   "lead": [
+    "#e3ad4b",
+    "#8f5d04",
+    "#e9ce94"
+   ],
+   "alert": [
+    "#c45e3d",
+    "#d27255"
+   ],
+   "support": [
+    "#89a17c",
+    "#546b4f",
+    "#83a5ae",
+    "#7f624c",
+    "#c9a476"
+   ],
+   "ink": [
+    "#f5eee0",
+    "#faf7f1",
+    "#0f1e1d"
+   ]
+  }
  },
  "before": {
   "mistake": "a you-are-here map mounted north up where the reader faces south, so the map's left is the reader's right (contra-aligned)",

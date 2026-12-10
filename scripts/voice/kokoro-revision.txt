@@ -1,0 +1,1 @@
+# Kokoro-82M commit (40 hex) the voice is made with; empty = unpinned (main). Copy it from the "weights revision served" line of a passing Draft.

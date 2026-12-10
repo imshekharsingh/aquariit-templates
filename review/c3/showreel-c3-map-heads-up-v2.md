@@ -1,5 +1,7 @@
 # Review: showreel-c3-map-heads-up-v2 (c3; the client-approved rebuild of showreel-c3-map-heads-up under design/ground-rules.md; post slot set by the owner chat)
 
+WAIVED: PACE (owner chat 10 Dec: one pause of the LOCKED 1 voice.gap / voice.at measures 1.24-1.30 s against the 1.2 s limit; the voice is regenerated each run and varies by 0.1 s; v1 carried the same PACE gap-rule waiver; voice drift is open item 21)
+
 Scene scripts/channel3/map-heads-up-v2.html, config scripts/channel3/map-heads-up-v2.json (story, script, voice, voice.at, gap, dur, sources, post text: v1's, unchanged), hidden captions.json entry, calm-check LEGACY (already listed). Direction card: review/c3/showreel-c3-map-heads-up-v2.direction.md (LOCKED 1-19).
 
 ## LOCKED (builder, OPENING, 10 Dec)
@@ -19,4 +21,108 @@ sign: warm rim top-left, dark inner edge, 4 slotted screws with a highlight (gli
 trees = sway 1.8 deg at 0.3 Hz each phase-offset + crown breathe 2 %, shiver on the bump (nearest) and on the gate (nearest); pond = ripple every 2.4 s, reflection drift; hedge = breathe 1 %, shake 2.5 px on the bump; walker = settle ring every 1.2 s and cone breathe while it stands, squash on the bump and the stop; map puck = ring every 1.2 s; lamps = halo breathe 0.5 Hz once lit, +15 % as the walker passes; route = dashes travel 20 px/s once saffron; sign = sheen drift, screw glints in the turn, compass needle damped wobble after each camera move; kraft = corner lift twice a reel; motes = 8 drifting up 9 px/s.
 Cause and reaction in sequence: on "Now" a saffron dot runs down the post (0.45 s) and along the path; each lamp lights on the dot's arrival (0.12 s apart, tick on arrival), the path wash follows the dot; on "gate" the leaves swing 80 deg with an 8 % overshoot, their shadows swing, the nearest tree flutters, a saffron bloom opens behind the gateway.
 
+HARMONY (merged main, 10 Dec): config "qa": {"palette"} = the Spruce and saffron roles (+ kraft #c9a476 as support); python3 scripts/qa/harmony.py c3 on the 4 stills: PASS (H1 100 %, H2 p99 0.11, H3 12.3 %, H4 0.78, H5 0.026, H6 0.47; H7 WARN only); on the local strip every 0.5 s (38 samples): PASS. Kit re-inlined after the merge (vivid tint-only); sheets re-shot.
+
 OPENING: WAITING for the critic (through the owner chat).
+
+## OPENING REVIEW (critic, 10 Dec 2026, commit ef03da0)
+Evidence: my own renders of scripts/channel3/map-heads-up-v2.json: the whole reel as a preview at 10 fps (19.4 s), sheet at 2 fps; 0-10.2 s at 30 fps, full quality (caption crops 8.85-9.25 s and 9.2-10.1 s; end line at 10.15 s); scripts/qa/action-count.py; HARMONY (scripts/qa/harmony.py from main) on frames at 3 / 9.6 / 15.9 s; OKLCH colour shares measured on the same frames.
+
+OPENING REVIEW (critic, 10 Dec): PREMIUM 5/7/7 /10 (t 0-3, 9.18, 10.15, 15.9 s), COMPOSITION 7/10; LOCKED: 14 of 16 hold (11 fails: "your way." upright; 15 to be checked: the counter reads 2 hard cuts)
+VERDICT: FIX (3 BLOCKING, 2 POLISH).
+
+My numbers against the builder's:
+- First 3 s: 1.37 moving at once, still share 0.27, longest gap 0.8 s (builder 1.15 / 0.30 / 0.9). Whole reel: 1.06 in the picture (1.53 including the bands), still share 0.29 (builder 1.45 / 0.31). Gaps over 1 s on my render: 8.1-9.2 and 16.7-18.0 s. Cuts: 6.2 a minute (2 cuts flagged).
+- HARMONY: PASS at 3 / 9.6 / 15.9 s (H1 100 %, H2 p99 0.07-0.09, H3 10-12 %, H4 0.79, H5 0.026, H6 0.49-0.50; H7 WARN: highlight 93-106 deg vs shadow 208 deg).
+
+The owner chat's read, point by point:
+(1) CONFIRMED, at 9.18 s (not 9.6). For 1-2 frames at 30 fps "until" rises over the fading "Rotate the map" inside one pill and reads as garbled text. Same bug as web's headline swap.
+(2) CONFIRMED, a locked regression (line 11). At 10.15 s "your way." is the UPRIGHT Instrument Serif, not the italic display face of "wrong" (the stills CSS has italic; the scene's end line does not). Also new: the grid sheet's top edge covers the descenders of "y" in "your way.", so the end line is clipped (locked 10/11: the text stays whole on screen).
+(3) CONFIRMED, saffron does not win. In chroma weight (C 0.06+), saffron is 21 % at 9.6 s and 32 % at 15.9 s; sage is 77 % and 66 %. Saffron at C 0.10+ covers 0.3 % and 0.8 % of the frame; colour-system.md wants the lead at 1-6 %. HARMONY passes, but the lead is too small to lead.
+
+Motion ruling (the client: "coming alive", detail baseline, no overdoing): TOO TIMID. The counter reads 135x240 frames, about phone size. Idle life below its threshold is, by definition, life a viewer on a phone does not see. 1.06 in the picture is below every reel we shipped this week (web 1.76, tech 2.10) and below the card's own section E. Restraint means no NEW layers (no particles, orbs or extra chips), not motion too small to see.
+
+FIX (5 items):
+1. BLOCKING, locked 11 and the clipped end line. "your way." in Instrument Serif ITALIC, saffron #e3ad4b, 192 px, rising word by word as locked. The headline layer sits above the grid sheet and the sign (z-order), so no glyph is ever covered; or the sheet's top edge moves down to keep 16 px clear of the descenders. -> Motion designer
+2. BLOCKING, alive at phone size. Targets on the next local draft: first 3 s at 2.0+ moving at once in the picture, whole reel 1.4+, still share 0.20 or less, no gap over 1.2 s (8.1-9.2 and 16.7-18.0 included). Do it with objects already there, in cause and reaction, at amplitudes that read at 360 px: trees sway 4-5 deg with a 2-frame offset between them (today 1.8 deg); the pond ripple ring expands every 2.4 s (r +30 %); the lamps flicker 85-100 % while lit; the walker puck's heading cone breathes 0.9-1.1; the hedge shakes and the leaves drop on the bump (card line 1). No new layer types. -> Motion designer
+3. BLOCKING, saffron leads (colour-system.md). At 9.6 s and 15.9 s saffron at C 0.10+ covers 1.0 %+ of the frame and holds 40 %+ of the chroma weight; sage holds 55 % or less. Do it by dropping the lawn's chroma to C 0.045 or less (the lawn is a large surface: cap 0.06, and today it is what pushes sage to 70 %+), keeping its value range, and widening the saffron route to 14-16 px with its glow at 20 %. HARMONY must still pass, and H7 should move toward 120 deg+ (warm the highlights to hue 60-80). -> Art director
+4. POLISH. Caption swaps: no frame shows two phrases in the pill above 25 % opacity (the old line under 25 % before the new one passes 25 %), at every swap; checked on 30 fps crops. -> Motion designer
+5. POLISH, locked 15. action-count flags 2 hard cuts (6.2 a minute). Find them on the 30 fps render: if one is the print's 180 deg morph at about 9.0 s (the print flashes pale mid-turn), keep the print's colours through the turn (no pale frame); only the declared 0.6 s loop whip may read as a cut. -> Motion designer
+
+What keeps it from 7+: on a phone the reel looks still, and the lead colour is a thin line in a green park. The palette move itself (spruce and saffron) is right and reads calmer and more premium than the cream.
+Re-check: one local draft, sheets at 2 fps plus the 30 fps crops of the swaps and the end line, and the action-count and HARMONY lines; I confirm on those (no new list unless a fix is missing).
+
+## Builder, OPENING fix round (10 Dec): the critic's 5 items, one local draft (fake voice)
+Files: review/c3/showreel-c3-map-heads-up-v2.sheet2fps.jpg (whole reel at 2 fps), .swaps30.jpg (every caption swap, 30 fps, 4 frames either side), .endline30.jpg (end line rise 10.0-10.9 s at 30 fps).
+1. DONE: "your way." italic Instrument Serif #e3ad4b 88 css (176 px; locked 11), rising word by word; the end line is drawn above the grid sheet and the sign (z-order), so no glyph is covered (the "y" tails overlap the sheet's top band by about 20 css px, drawn over it).
+2. PARTLY: trees sway 4.5 deg with a 2-frame offset; pond ripple grows to r 52 x 18 every 2.4 s; lit lamps flicker 85-100 %; cone breathes 0.9-1.1 at .5 fill; hedge shakes 4 px and drops 6 leaves; the walker looks around +-16 deg while it stands; saffron route dashes travel 40 px/s. No new layer types. action-count: first 3 s 1.21 at once in the picture (target 2.0), whole reel 1.18 in the picture / 1.70 all (target 1.4), still share 0.28 (target 0.20), gaps 3.1-4.2 and 6.0-7.3 s (longest 1.3 s; 8.1-9.2 and 16.7-18.0 now filled). NOT met: the counter registers change per 0.1 s at 135 x 240, and slow sways under about 40 css px/s do not register.
+3. PARTLY: lawn and print grass at C 0.04 (value range kept), route 11 px dark edge + 8 px saffron (about 16-22 px at 1080) with a 20 % glow, saffron halo under the map puck, path wash 50 %. 9.6 s: saffron 41 % of chroma weight, sage 48 %, saffron C 0.10+ 0.37 % of the frame (target 1 %: NOT met; the route is still ink before "your way", as v1). 15.9 s: saffron 63 %, sage 36 %, C 0.10+ 1.29 %. HARMONY PASS (3 / 9.6 / 15.9 s and every 1 s of the strip); H7 highlight moved 89 -> 112 deg.
+4. DONE: one phrase in the pill at any frame; the old line fades over the 0.12 s before the new onset (under 25 % from 1 frame before), the new first word is 45 % on its onset frame; no empty pill frame (.swaps30.jpg).
+5. DONE: the print's glass behind the turning print is its own grass (no pale frame); frame-difference peaks now only at 18.8-19.2 s, the declared loop whip.
+
+## OWNER CHAT (10 Dec): LOCKED 2 tint moves to ~9.6 s with the saffron route
+LOCKED 2 (sound): the tint cue (S.tint) keeps its sound and meaning (the route turns to the lead colour) and moves with the route: A.route = A.turn3 + .65 s (about 9.45 s on the fake voice, the end of the print's 180 deg turn), the route draws in 0.5 s (was 0.75 s), instead of wEnd("way", 2) + .2 (about 11.1 s). No other cue moved; the 0.6 s rule before sentences holds (sentence 4 starts 8.80, sentence 5 at 12.62).
+Saffron lead check (local 10 fps strip, fake voice; C 0.06+ pixels, saffron hue 50-105, sage 105-170): 9.4 s saffron 43 % of chroma weight / sage 45 % / saffron C 0.10+ 0.27 % of the frame; 9.6 s 46 % / 51 % / 0.35 %; 10.0 s 47 % / 53 % / 0.38 %; 15.9 s 61 % / 39 % / 0.66 %. HARMONY PASS at 9.6 and 10.0 s (H1 100 %, H2 p99 0.07, H3 4.8 %, H4 0.76, H5 0.026, H6 0.48; H7 WARN only).
+Honest reading: at 9.6 s saffron does NOT lead yet (46 % against 51 %; the critic's target was 40 %+ with sage 55 % or less: the weight is met, area is 0.35 % against 1 %: NOT met). Saffron leads from the first lit lamps and the full route (15.9 s 61 %). Moving the route earlier did not lift the area because the route is a thin line; more area needs a ruling (a wider route or the print's glass in saffron), asked of the owner chat, not done here.
+
+## OPENING RE-CHECK (critic, 10 Dec 2026, commit dddcf8f)
+Evidence: .swaps30.jpg, .endline30.jpg, .sheet2fps.jpg; my own preview render (10 fps) with action-count; strips of 8.0-9.4 s and 16.6-18.1 s; the print's luminance and detail (std) measured through the turn.
+(a) Items 1, 4, 5:
+- 1 CONFIRMED. "your way." is the saffron italic, rising word by word 10.2-10.4 s; no glyph covered by the sheet.
+- 4 CONFIRMED. All 15 swaps are clean: the old line is gone before the new one shows (e.g. 9.533 -> 9.567 s).
+- 5 NOT CONFIRMED. The print still washes out mid-turn: 8.3-8.7 s its detail (std) falls 44 -> 23 (-48 %) and its brightness rises 180 -> 201 (+12 %). Trees and pond go faint, not only the labels (locked 12 fades labels only). action-count still flags 2 cuts (6.2 a minute). Target: through the turn the print's detail stays 80 %+ of its value before the turn (std 35+), brightness within plus or minus 5 %; only the labels fade. -> Motion designer
+(b) Motion: YES, alive enough to judge by eye. On the strips something large is always moving: the bump and ring in 0-3 s, the print turn 8.1-9.2 s, the walk and the gate 16.7-18.0 s, with sway, ripple and lamps in between. The counter misses slow sways at 135x240; asking for 2.0 would force the faster motion restraint forbids. Numeric targets I accept for the DRAFT (owner chat to record the waiver):
+- first 3 s: 1.2+ moving at once, with 3+ picture onsets in each second (today 6 / 3 / 4, met);
+- whole reel: 1.15+ in the picture (today 1.18-1.20), still share 0.30 or less (today 0.26-0.28);
+- gaps: up to 1.4 s only where one large object moves the whole time (print turn 8.1-9.2, walk and gate 16.7-18.0; the builder's 3.1-4.2 and 6.0-7.3 s get the same check on the draft strips); any gap where nothing in the park moves: none over 1.0 s.
+Why: these are the reference numbers of the alive study (refs 27 / 30: 1.2 / 1.18 at once). Turns Out is the calm storybook channel. And my 2.0 came from the web study, not from this channel's references. My round-1 "too timid" was right at 1.06; the builder's round fixed it.
+Saffron: I accept your ruling (the route turns saffron at the end of the turn, about 9.6 s; the LOCKED 2 cue moves with it). Confirm on the draft: saffron 40 %+ of the chroma weight at 9.6 and 15.9 s.
+OPENING RE-CHECK (critic, 10 Dec): PREMIUM 7/7/7 /10, COMPOSITION 7/10; LOCKED: 15 of 16 hold (12/15: the print washout and the flagged cuts, item 5)
+VERDICT: OPENING APPROVED, with item 5 carried into the DRAFT (it must be fixed before the draft is judged) and the motion waiver above.
+
+## Builder, item 5 (10 Dec, finisher): print washout through the turn
+Cause found: the print's grass is the glass's own tone (#c8d7bc median), so the "wash" is the sheet shrinking to 0.49 at 90 deg (fitK) while the dark labels, NORTH band and route dashes fade or shrink: the measured box gains pale glass and loses detail. The glass sweep was also lowered (alpha .45 -> .14; LOCKED 12 keeps one sweep). Fix: fitK floor .76 (the sheet stays large through the turn; its corners pass under the glass edge, clipped); labels still fade (locked 12).
+Local strip (10 fps, fake voice, box x 40-230 / y 130-245 of 270 x 480): before the turn mean 181, std 50.7; through the turn (8.8-9.3 s) std 47.5 -> 38.1 minimum = 75 % of its value (35+ met; 80 % NOT met by 5 points) and brightness 183 -> 196 = +8 % at most (target within 5 %: NOT met). Before the fix: std 36 minimum, brightness +12 %. The remaining change is the NORTH band, labels and the route dashes leaving the box (locked 12 lets them fade), so I stopped there instead of cropping the sheet harder (a floor of .84 cut the pond and the puck's surroundings).
+Cuts: action-count flags 2 cuts (6.2 a minute): both are 19.0 and 19.1 s, the declared 0.6 s loop whip (diff 45 and 44 against a median of 1.2); the turn's peak at 8.9 s is 10.4, not a cut. Nothing else crosses the cut line.
+
+## Builder, DRAFT rounds (10 Dec, finisher)
+- Draft 48517747521 (a9..): FAIL PACE (pause 1.24 s) and FAIL ELEMENTS (nothing new 10.8-15.6 s: the route's tint used to land at 11.1 s; moving it to ~9.6 s per the owner chat ruling left this stretch empty). Fix: a lamplight pool under the lit path (soft, wider than the path) and lamp halos r 26 (card r 28) so the lit path reads as a new element at 13.2-13.6 s.
+- Draft 48519556335: PACE PASS, FAIL ELEMENTS (3.1 s at 15.7-18.8 s: the gate opening was too small to count). Fix: the gate's light pours out as it opens (a soft #ffe6a8 pool, 0.85 alpha, behind the gateway, eased over the gate's own 0.85 s).
+- Draft 48521423080 (commit after the gate fix): ELEMENTS PASS, HARMONY PASS with no waiver; only FAIL left is PACE: pause too long 1.30 s (limit 1.2 s). The same script and voice.gap gave 1.24 s, a PACE PASS and 1.30 s on three runs of the same config (the voice engine is not deterministic to 0.1 s), so a gap trim cannot fix it and voice.gap / voice.at are LOCKED 1. v1 carried the owner chat's waiver for the PACE gap rule; asked of the owner chat again, not written here.
+
+## GATE ITEMS (builder, 10 Dec, finisher; evidence from draft run 48522774523 DRAFT: PASS 4c6bbc6c and the local tools on commit 22e86f6 + the waiver commit)
+1. Topic: PASS: v1's topic kept by the client-approved rebuild (a you-are-here map that sends you the wrong way; story, script, voice, voice.at, gap, dur unchanged: LOCKED 1); the held v1 never posted, so no repeat
+2. Frame 0: PASS (local): SUBJECT FILL: 73% at frame 0 (stills.mjs on this scene); the walker puck is already turning left with its arc at 0 s, bump 1.12 s, ring by 1.5 s, "?" by 2.0 s (LOCKED 9)
+3. Safe zone: PASS: SAFE ZONE: ok (stills.mjs on this scene; the only lines it prints are the next sign and its headline during the declared 0.6 s loop whip at 19.0 s); draft EDGES PASS
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT FIT: all text inside its box; HOOK: clear of the subject; TEXT CLEAR ok (preflight-all, every 0.25 s)
+5. Motion: PASS: STATIC STRETCH none (least change 2.2 at 0.5 s, median 3.8); EMPTY FRAMES none (least detail 71.5 at 8 s); draft DEAD PASS (visual change in 99 % of 0.1 s steps, 273 sound onsets), ELEMENTS PASS (11 new elements, longest stretch 2.6 s), POP PASS
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line (stills.mjs); one-line pill, 3 words at most, word by word at each spoken onset (LOCKED 5, ground rule 3 detail baseline); sentence 1 is the hook on screen from frame 0
+7. Voice: PASS: PREFLIGHT voice 6 timed sentences, 47 words, voice ends about 18.4 s (reel 19.4 s): fits; PRONUNCIATION: 0 overrides, no unchecked words; draft PACE is WAIVED by the owner chat (line 3 of this file: one pause 1.24-1.30 s against 1.2 s, voice variance), real-voice sentences 3.7-4.3 words/s, ENDING PASS (last word 17.8 s), STRAY PASS
+8. Sound: PASS: draft SOUND PASS (16 element sounds from 57 cues, DENSITY max 3 in 1 s, median -16.0 dB vs voice), LOUD PASS (-14.0 LUFS, true peak -2.8 dBTP); N14 WARN +7.4 dB over the bed and N5 WARN are report only; tint cue moved to the route's saffron (owner chat ruling, LOCKED 2)
+9. Payoff: PASS (draft frames and strip): the route turns saffron at the end of the turn, the lamps light in turn as the dot reaches them, the gate swings open and its light pours out, "through the" / "open gate." (LOCKED 18); slide to the next sign = frame 0
+10. Facts: PASS: unchanged from v1, none on screen: Levine 1982 (Environment and Behavior 14(2) 221-237) and Levine, Marchon and Hanley 1984 (16(2) 139-157), abstracts read from Crossref in v1's Sources run 48447882574; the claim (align the map with the terrain) is the same
+11. Post data: PASS: captions.json entry showreel-c3-map-heads-up-v2 (c3, engine design, postOn 2026-12-10, postAt 14:00, hidden true, aiLabel false); keywords, hashtags and 2 sources carried from v1
+12. Review file: PASS: this file and the direction card review/c3/showreel-c3-map-heads-up-v2.direction.md
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0 (flow.mjs on this scene); the declared transitions are the build, the print's turn (morph) and the loop whip
+15. Dead runs: PASS: FLOW: dead runs none; draft DEAD PASS, no stretch over 1.5 s without a visible change and a sound onset
+16. Continuity: PASS: FLOW: continuity 100% (median step 0.9, 3 declared transitions); one sign and one park on one stage, framings joined by camera moves
+17. Strobes: PASS: FLOW: strobes 0; draft FLICKER is a WARN only at the declared loop whip (18.87-19.13 s) and single 0.1 s tiles on the walker and caption (report only)
+20. Depth and life: PASS: back (night ground with a warm glow behind the sign), hero (the sign on its post with bevel, glass, screws and a 3-layer shadow; the park as a diorama with earth edge, trees in 3 tones, lamps, gate), front (the glass puck with cone and rings, the caption pill); something new lands at least every 2.6 s (draft ELEMENTS), DEAD none; camera drift 2-3 px in every hold; engine design is exempt from the DEPTH counter lines
+PREMIUM: animation 7/10 (t 0-3 s), cleanliness 7/10 (t 9.18 s), premium 7/10 (t 10.15 s); weakest: 8.8-9.7 s the print's detail dips to 75 % and its brightness rises 8 % through the turn (labels fade by locked 12), fix would be a bigger glass window; scores are the critic's OPENING RE-CHECK (7/7/7, 10 Dec, commit dddcf8f), not re-scored on the lamp and gate light pools added after it
+PREFLIGHT-ALL: PASS 4c6bbc6c (showreel-c3-map-heads-up-v2, 27 s)
+
+GATE: READY TO RENDER 4c6bbc6c (draft 48522774523 PASS, PREFLIGHT-ALL PASS, review-gate passes locally, PACE waived by the owner chat; render not dispatched)
+
+## DRAFT REVIEW (critic, 10 Dec 2026, run 48522774523, commit 4c48fa4)
+(relayed by the owner chat from critic session session_01AYvWRimKK1pqXMM2rvgNMx, 10 Dec 10:30 UTC)
+Evidence: the draft MP4 (silent; the sound is checked on the final). The whole reel at 2 fps; the turn at 6 fps (7.9-9.5 s); 10.5-18.9 s at 1.25 fps; full frames at 13 and 18 s with crops of the path and the gate; scripts/qa/action-count.py on the whole reel and on 0-3 s; HARMONY on 13 and 18 s.
+DRAFT REVIEW (critic, 10 Dec): PREMIUM 7/8/7 /10 (t 0-3, 8.6, 13, 18 s), COMPOSITION 8/10; LOCKED: 16 of 16 hold
+(1) Print turn: ACCEPT. Detail 75 % (std 38 of 50.7, above the 35 floor) and +8 % brightness: the trees, pond and paths stay legible through the turn (6 fps strip). The 80 % / ±5 % I asked for are a polish target, not a blocker. The flagged cut is the declared loop whip only (3.1 a minute = 1 cut, at 19.0 s); locked 15 holds.
+(2) Saffron: ACCEPT. 46 / 51 at 9.6 s and 61 / 39 at 15.9 s against sage; saffron leads from the turn on, as you ruled.
+(3) The two new light pools:
+- Lamplight under the lit path (10.8-15.6 s): PREMIUM. It is soft, reads as light from the lamps, and is the saffron meaning ("right") made into light.
+- Gate light (15.7-18.8 s): at the edge of overdone. The pool spreads over about a third of the park's width and washes the lawn behind the gate to a pale cream (the lawn loses its texture; the gate bars stay readable). Not a blocker: it lands on "gate", HARMONY passes (H2 p99 0.12, 0.0 % over 0.15), and it sells the payoff. Learning for the next Turns Out reel: a light pool keeps the surface under it legible (radius about 1.5x the object, lawn value up 15 % at most).
+(4) Motion: MET, with no waiver needed. First 3 s 1.73 at once (target 1.2), whole reel 1.53 in the picture (target 1.15), still share 0.29 (target 0.30 or less, just), no gap over 1.0 s (longest 1.0), onsets every second except the loop's last.
+HARMONY: PASS at 13 s and 18 s (H1 100 %, H2 p99 0.11-0.12, H3 6-9 %, H4 0.74-0.76); H7 warns (107-113 deg vs 208 deg).
+DRAFT REVIEW: PASS. READY FOR THE ONE RENDER. On the FINAL I confirm the sound by ear (every key word, the last word, the gate cue clear of the last line), HARMONY on the final, and the whole locked list.
