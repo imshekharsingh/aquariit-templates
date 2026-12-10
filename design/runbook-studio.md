@@ -28,6 +28,13 @@ Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the w
    - **Builders wait for the visual grade before draft 1.** On 9 Dec, drafts ran without the grade fixes, and one grade reached a builder an hour late.
    - **Scripts are pre-checked against PACE before draft 1:** no sentence under 7 words except the 3-word hook; commas, not colons; the last word 1.2-1.5 s before the end.
    - **Known gate conflicts are cleared at plan time.** CALM vs action plans, the DEMO and VARIETY one-screen waivers, and declared fast moves get their waiver lines when the plan is approved, not mid-build.
+8. **Scheduled tasks (10 Dec, replaces the 04:11 fresh-session start that failed: a fresh session per firing gets no repository and no session tools).** All "Owner:" tasks are bound to the owner chat session that has the repo and the session tools (today: session_01AYvWRiq348XQsnHwaMWPqF, "Webin20sec owner chat Dec 10"). A NEW owner chat takes them over: create the same tasks bound to itself, disable the old ones (never delete), never create a "new session on fire" task for work that needs the repo.
+   - 04:45 morning check: status of the evening builds, a builder only for a reel that has none, the day's grading, renders and reviews; Need-from-you items due today.
+   - 13:27 post call: READY or skipped per reel, told to the client before 14:00.
+   - 16:23 refs + market (opus, $8) for tomorrow; 16:53 check it ran.
+   - 19:41 evening build: one fresh builder per reel for TOMORROW; style frames, stills and detail stills approved that evening, drafts, review and the one render overnight or by early morning.
+   - every 2 hours 07:55-23:55: stall and cost check (open-items 7).
+   - Wed 04:51 weekly reach audit (sonnet, $3), after the 04:30 weekly reset.
 5. **Spend ledger.** Every builder and reviewer adds one line per reel to design/spend-ledger.md: reel, stage, cost, date. The weekly audit sums it.
 6. **Known gate conflicts (fix once, then remove from this list):**
    - (a) A fast deliberate slide trips the draft FLICKER jump check. Declare the move in the direction card and the owner chat waives it up front.
