@@ -135,3 +135,26 @@ DRAFT 7 (run 48472774699): PACE PASS (2.65 words/s overall, all sentences ok, pa
 PREMIUM: animation 7.5/10 (t 2.7-4.0 the lid swings slowly through edge-on, t 11.1-12.0 the card rises as the case steps back, letter-by-letter titles), cleanliness 7.5/10 (one red, 1 px rims, 3-layer shadow, no CSS blur on outlines; the word lane crosses the lid corner once near 9 s), premium 8/10 (style frame approved 8/10 by the owner chat; finish pass applied)
 DRAFT 9 (run 48474345720, 782c3862): FAIL on ENDING only (the last word heard as "writ." 0.30). Draft 10: the tick draws 0.3 s after the last word, and no effect starts on the last word or in the 0.3 s after it (any effect running into it is cut short); the payoff hit and chord at tick + 0.6 s.
 PREFLIGHT-ALL: PASS 5de5e2e5 (showreel-tech-ear-note, 22 s)
+
+## CRITIC PASS 1 (reviewer, 10 Dec)
+Draft 8 reviewed (run 48473622588, DRAFT: PASS 88fbbfcf); draft 9 checked on the 3 changed moments (run 48474345720, 1:1 frames, 5 fps).
+DRAFT 9 CHECK:
+- Item 1 card gap: FIXED. The card now rises after the case has stepped back; headline bottom (about y 190 of 960) and card top (about y 315 at 11.4 s) are clear in every frame 10.8-11.6 s; at 12.4 s the gap is about 2.6 % (limit 2 %).
+- Item 2 tap ring: IMPROVED. Smaller ring, "RECORD" fully readable at 7.0-7.8 s; the ring's outer edge still touches the "R" at 7.2-7.6 s, not noticed at phone speed (0.8 s): POLISH.
+- REC pill: no rim at 12.5-16 s. FIXED.
+- GATE: draft 9 is DRAFT: FAIL 782c3862 on ENDING only (a click masks "written"); the owner chat ordered draft 10 with only the sound moved, picture unchanged.
+
+PREMIUM 7.5/10. COMPOSITION 7/10 (mini-ports 7.5: same one-hero, one-red look; a little top-heavy, bottom 20 % empty).
+VERDICT: READY to render with draft 9's picture. Item 3 (hook) accepted as POLISH by the owner chat (hook 7/10).
+1. BLOCKING, resolved on draft 9: card/headline overlap at 11.2 s.
+2. BLOCKING, resolved enough on draft 9: tap ring on "RECORD" (residual touch is item 7).
+3. POLISH (was BLOCKING, owner chat call): hook frame 0 shows one chip and tiny A/S/L; two chips already dissolving and a pulse on the speaker ring would show the fault in the first 0.5 s.
+4. POLISH: chip "tonight" crosses the lid top and arc at 8.6-9.4 s; "L" circle touches the lid corner at 8.8 s.
+5. POLISH: voice "voices sixteen feet away" drops "up to"; the screen says "Up to 16 ft." (matches the maker's page "Records Up to 16 ft").
+6. POLISH: waveform morph overprints text row 2 for about 0.3 s at 12.4-12.8 s; fade the bars 0.1 s earlier.
+7. POLISH: ring edge kisses the "R" of RECORD at 7.2-7.6 s; move it 6 px left or shrink 10 %.
+8. POLISH: no pulse on RECORD at the words "record button" (3.8-4.4 s); the eye is on the lid and buds.
+9. POLISH: update the direction card's measurable targets (case is 40-68 % of the height, not 49-77 %).
+FACTS/SAFETY: pass. "Up to 16 ft." on screen matches the source; Nothing and "Ear (note) + Essential" are text only, no logo; the case is a generic drawing; no date; transcript lines are invented examples.
+ENHANCE: open on a first move: the lid hinge ticks and two words are already dissolving at 0.0 s, so the viewer sees the problem before the title is read.
+(Committed by the owner chat for the reviewer session, whose push was blocked.)
