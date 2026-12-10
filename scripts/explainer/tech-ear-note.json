@@ -12,13 +12,14 @@
  "cover": 1.2,
  "palette": "black",
  "voice": {
-  "text": "What if your earbud case took notes? On the new Ear note, the case has a record button. Press it, and two mics hear voices up to sixteen feet away. Then the Essential app turns it into text. You listen, and every word gets written down.",
+  "text": "What if your earbud case took notes? On the new Ear note... the case has a record button. Press it, and two mics hear voices up to sixteen feet away. Then the Essential app turns it into text. You listen, and every word gets written down.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.8,
   "at": [
    0.25,
    3.12,
+   4.55,
    6.82,
    10.97,
    14.87
