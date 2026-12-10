@@ -1418,12 +1418,13 @@ var PK = (function(){
     for (var pj = 0; pj < PH.length; pj++) if (tcap >= VC.words[PH[pj][0]].s - VC.lead - .05 && (pj === PH.length - 1 || tcap < VC.words[PH[pj + 1][0]].s - VC.lead - .05)) cph = PH[pj];
     for (w = 0; w < cs.length; w++) { var o0 = cph ? VC.words[cph[w]].s - VC.lead : 1e9, rk = EASE(P(tcap, o0, o0 + .28)); spk[w] = tcap >= o0;
       cs[w].className = 'pk-w ' + (spk[w] ? 'said' : 'off'); cs[w].style.filter = 'none'; cs[w].style.opacity = rk.toFixed(3); cs[w].style.transform = 'translateY(' + ((1 - rk) * 10).toFixed(2) + 'px)';
-      cs[w].style.display = (spk[w] || tcap >= o0 - .06) && cph ? '' : 'none'; cs[w].style.marginRight = ''; var wg = EASE(P(tcap, o0 - .06, o0 + .08)); if (spk[w] && wg < 1) cs[w].style.marginRight = 'calc(.24em - ' + ((1 - wg) * cs[w].offsetWidth).toFixed(2) + 'px)'; }   // critic re-grade fix 3: the pill is as wide as the spoken words and grows with each one (centred below); an unspoken word takes no room
-    cp.style.visibility = spk.indexOf(true) < 0 ? 'hidden' : '';
+      cs[w].style.display = (spk[w] || tcap >= o0 - .03) && cph ? '' : 'none'; cs[w].style.marginRight = ''; var wg = EASE(P(tcap, o0 - .03, o0 + .07)); if (spk[w] && wg < 1) cs[w].style.marginRight = 'calc(.24em - ' + ((1 - wg) * cs[w].offsetWidth).toFixed(2) + 'px)'; }   // critic re-grade fix 3: the pill is as wide as the spoken words and grows with each one (centred below); an unspoken word takes no room
+    cp.style.visibility = spk.indexOf(true) < 0 ? 'hidden' : ''; cp.style.paddingRight = '';
+    cp.style.paddingLeft = 'calc(16px + .24em)';   // the last word's trailing gap (.24em) is on the right, so the left padding matches it
     var EMW = /^(forty|once|lazy|loading|near|waits|every|send)/i, phS = -1; for (var pi = 0; pi < PH.length; pi++) { var ws = V.words[PH[pi][0]].s + .06; if (t >= ws - .05) phS = ws; }
     for (w = 0; w < cs.length; w++) { var wd = cs[w].textContent, wo = spk[w];
       if (EMW.test(wd) && wo) { var wi = -1; for (var vv = 0; vv < V.words.length; vv++) if (V.words[vv].d.replace(/</g, '') === wd && Math.abs(V.words[vv].s + .06 - t) < 2) wi = vv;
-        var wk = wi >= 0 ? EASE(P(t, V.words[wi].s + .06, V.words[wi].s + .36)) : 1; cs[w].style.color = ACC; cs[w].style.transform = 'translateY(' + ((1 - parseFloat(cs[w].style.opacity)) * 10 + (1 - wk) * 3).toFixed(2) + 'px) scale(' + (1 + .14 * (1 - wk)).toFixed(3) + ')'; cs[w].style.transformOrigin = '50% 100%'; } }
+        var wk = wi >= 0 ? EASE(P(t, V.words[wi].s + .06, V.words[wi].s + .36)) : 1; cs[w].style.color = ACC; cs[w].style.transform = 'translateY(' + ((1 - parseFloat(cs[w].style.opacity)) * 10 + (1 - wk) * 3).toFixed(2) + 'px) scale(' + (1 + .14 * (1 - wk)).toFixed(3) + ')'; cs[w].style.transformOrigin = '50% 50%'; } }
     var hk = phS < 0 ? 1 : EASE(P(t, phS - .05, phS + .25)); cp.style.transform = 'scale(' + (.94 + .06 * hk).toFixed(4) + ')'; cp.style.transformOrigin = '50% 50%';   // a new line breathes in (soft hand-off)
     cp.style.left = ((540 - cp.offsetWidth) / 2).toFixed(1) + 'px';   // one centre axis with the headline and the hero
     PK.apply(t);

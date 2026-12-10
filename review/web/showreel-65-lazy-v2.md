@@ -291,7 +291,6 @@ HARMONY (stills 0.0 / 7.3 / 9.2 / 15.6 s): PASS (H1 100 %, H2 p99 0.11 / 0.0 %, 
 Sheet: review/web/showreel-65-lazy-v2.regrade.jpg (before | after at 360 px, the same four times).
 Waivers: HUE still fires without its waiver (local draft, waiver removed for the test): the demo's main hue is now the focus blue, 215 deg, 9 deg from 63-tel (224), no longer the red fault. The HUE waiver is kept as written (not dropped, no new one added); ASK for the owner chat: does the existing HUE waiver cover the channel lead now, or should HUE give way to the one web palette? BULK, PACE, CALM unchanged.
 LOCKED: 13 of 13 hold (builder): 4, 5, 12 by meaning (ruling above); motion, layout, captions untouched.
-PREFLIGHT-ALL: PASS b569a60f (showreel-65-lazy-v2, 42 s)
 
 ## Draft (colour re-grade, 10 Dec, run 48515218235, commit 50e4b8d4, real voice; the one draft for this change)
 DRAFT: PASS b569a60f, the same fingerprint as PREFLIGHT-ALL PASS b569a60f. HARMONY PASS (H1 97 %, H2 p99 0.11 / 0.1 %, H3 2.7 %, H4 0.81, H5 0.017,
@@ -317,3 +316,4 @@ FIX (3 items):
 
 After items 1-3: one local draft check of 0-2.5 s at 30 fps plus an action-count line; then the one render. On the FINAL I confirm items 1-3, the sound by ear (every key word and the last word), HARMONY on the final and the whole locked list.
 What keeps it from 8: the 2-frame glitch and the hook. The colour itself is now at the premium level the client asked for.
+PREFLIGHT-ALL: PASS 13c25a2d (showreel-65-lazy-v2, 41 s)
