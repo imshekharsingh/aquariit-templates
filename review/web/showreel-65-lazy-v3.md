@@ -127,7 +127,6 @@ cOp over 0.3 s (A.add to A.add + 0.3) plus a 4th draft.
 - Flash (270x480 grey A-B-A, 40/40/15): band and foot (y > 1440 at 1080) max 55 px (1.83 s); whole-frame max 5816 px at 19.10 s, in the phone
   (page scroll); the approved f2fd251 MP4 reads 5795 px at the same time (band max 69).
 
-PREFLIGHT-ALL: PASS 3e728a03 (showreel-65-lazy-v3, 35 s)
 
 ## Critic, draft round (independent session, 10 Dec; built no part of this reel)
 DRAFT REVIEW (critic, 10 Dec, run 48628317887 draft MP4 vs f2fd251 full-silent): PREMIUM 7/7/7 /10 (t 0.0 packets in flight + dial in brick, 7.55 card out of the dial, 13.0 near loads, 17.5 dial 3.0 / was 12 MB / dev), COMPOSITION 7/10 (t 3.2, 10.6, 16.4); LOCKED: 11 of 11 hold
@@ -191,4 +190,4 @@ CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on
   fast slides (2.0 s, 14.7 s); the rest of the difference is the ghosts removed (16.0-17.9 s). LOUD -14.0 LUFS / -2.8 dBTP (same), SOUND same, HARMONY H4 0.65
   (same), one-frame flicker lower (0.47-2.17 s 70.0 -> 0.47-1.70 s 24.8). Sheet: review/web/showreel-65-lazy-v3.ghostfix.jpg (top: draft 48633090963, bottom:
   this draft; 16.0-18.2 s, every 0.2 s).
-
+PREFLIGHT-ALL: PASS 91f1a18c (showreel-65-lazy-v3, 30 s)
