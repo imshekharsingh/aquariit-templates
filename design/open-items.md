@@ -28,6 +28,8 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 |---|---|---|---|---|
 
 ## Running now
+
+**Client, 10 Dec 11:25 IST: "build better versions because improvements and making them baseline are primary here"; "first we target the right results, we worry about posting time later."** Today's three are HELD (hidden true) and rebuilt under the new ground rules (design/ground-rules.md; web first, then tech, then Turns Out; client-approved about $25-35, web builder session_01AYvWRhoC9i9mHBWoFCXBxz). Each posts in the next free slot once its rebuild is CRITIC READY and becomes the baseline. No time pressure on improvements. Review: daily until all three are posted.
 | # | item | started | due | cap |
 |---|---|---|---|---|
 | 5 | Thu 10 builders (started 06:50 IST, one fresh session each, continuing from main): web session_01AYvWRhoC9i9mHBWoFCXBxz, tech session_01AYvWRidehUxKL7ZptqF22h, Turns Out session_01AYvWRjp14kXwZzcVyfxEyY. Style frame 08:15, stills 09:30, draft 11:00, READY 13:30. | 10 Dec | 13:30 IST | $12-18 per reel |
@@ -50,7 +52,7 @@ Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builde
 | 7 | Every owner chat checks its own cost every 2 hours and asks before passing an estimate (9 Dec: $115 spent against $54 estimated). | every owner chat | daily |
 
 
-| 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits |
+| 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits; 10 Dec: the three v2 rebuilds are exempt too (alive targets), so retire or re-tune from the alive study |
 
 
 ## Time-limited tests and rules (review on the date)

@@ -161,3 +161,14 @@ DRAFT 10 (run 48475439400): PASS 5de5e2e5 (PACE 2.60 words/s, ENDING: the last w
 FINAL 1 (reviewer): NOT READY, the payoff tick drew only at about 16.5 s. Fix for draft 11 / render 2: the tick is pinned at 15.75 s, drawn in 0.35 s (whole by 16.1 s), held until the loop at 16.55 s; its sounds stay after "written" (cue pass); nothing else changed.
 PREFLIGHT-ALL: PASS ba0dd0f5 (showreel-tech-ear-note, 22 s)
 DRAFT 11 (run 48480194952): PASS ba0dd0f5; draft.md committed with the matching PREFLIGHT-ALL PASS ba0dd0f5.
+
+## CRITIC PASS 2 (reviewer, 10 Dec)
+First final (run 48476537267): NOT READY. Blocking: the payoff tick was lost (the circle stayed empty until about 16.5 s, when the card was already un-building); cause: A.tick followed the voice anchor after the sound move; fix: pin the tick (done).
+Second final (run 48480983392): tick drawn 15.7-15.9 s and held whole to about 16.4 s, seams clean, loop closes; PREMIUM 7.5/10, COMPOSITION 7.5/10. Polish for next time: hook frame 0 (one chip, tiny A/S/L), chip over the lid at 8.6-9.4 s, ring edge on the "R" at 7.2-7.6 s, waveform over row 2 at 12.4-12.8 s, "budget" chip over the REC row at 16.5 s, no pulse on RECORD at "record button".
+ENHANCE: open on a first move: the lid hinge ticks and two words are already dissolving at 0.0 s, so the viewer sees the problem before the title is read.
+(Committed by the owner chat for the reviewer session, whose push was blocked. The reel stays HELD (hidden true) for the client-approved v2 rebuild; this READY is the v1 fallback.)
+CRITIC: READY
+
+## CLIENT on v1 (10 Dec, after the READY final) = the v2 brief, adds to everything approved above (ground rules: feedback adds, never overrides)
+"Tech version is better actually but coming alive and detailed drawn approach on objects will help the movements and animations of objects [which] remain static across the video length. Colour choice will help better and edge finishes with glow and depth will make it far better."
+v2 targets (Art director + Motion designer): (1) ALIVE: the case, buds and card never sit still; every hold has idle life (lid settle, buds breathe, light sweep) and 2+ things move at once (alive study numbers); live captions. (2) DETAILED DRAWING: objects drawn with real detail (hinge, mic grilles, bud stems, seams, material texture), not flat slabs; the hook frame shows the fault. (3) COLOUR: a considered palette beyond grey plus one red, with a second accent and warm/cool light. (4) EDGES: rim light, edge glow and depth (contact shadow, AO, depth of field) on every object. Order: web v2 first, then tech v2, then Turns Out v2.

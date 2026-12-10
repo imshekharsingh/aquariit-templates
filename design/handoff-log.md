@@ -3032,3 +3032,15 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Web showreel-65-lazy: CRITIC READY (v1), unhidden; second render (3 parts) after the first stalled on the GitHub runner. Turns Out showreel-c3-map-heads-up: CRITIC READY, unhidden (waivers PACE gap rule, GRADE, LOOK by the owner chat). Tech showreel-tech-ear-note: draft 11 PASS ba0dd0f5 (tick pinned), render 2 running; reviewer pass 2 to follow.
 - Mistakes: the owner chat skipped tech and Turns Out before 13:30 without asking; the client overruled both (open-items 15). The first Turns Out render was refused by the gate (PREFLIGHT-ALL FAIL on GRADE before the waiver): check the gate locally before every dispatch.
 - Lessons: open-items 16 (time scripts to the real voice first), 17 (child sessions cannot push), 18 (3-part renders). Commit trailers today carried a model name in the sign-off line; from now on owner-chat commits omit it (CLAUDE.md: no model names in commits).
+
+## 10 Dec 2026, evening - studio setup: 8 stage agents, our own skills, scorecard, daily loop (client-approved about $12-15, cap $15)
+- design/studio/README.md: the studio as a firm, 8 stages (Scout, Scriptwriter, Art director, Motion designer, Sound designer, Gatekeeper, Critic, Producer = owner chat), each with job, files in and out, hand-off line and what counts as its fault.
+- .claude/agents/<stage>.md (7) load .claude/skills/studio-<stage>/SKILL.md (7, v1, our words and numbers; no dependency on the third-party skills). Motion designer has the ALIVE table (A1-A9) and live captions (C1-C5) mapped to PK functions; caption motion is a kit gap (PK.caption proposed). Scriptwriter times every line on the real voice before draft 1.
+- design/studio/scorecard.md: 10 Dec filled for 65-lazy, tech-ear-note, c3-map-heads-up. Weakest: Scriptwriter (19 points, 14 drafts lost to pace) and Producer (11: two unasked skips, a render before its gate, a VIBRANCY waiver); Motion designer close third (11).
+- design/studio/daily.md: each evening the weakest stage gets one measurable skill line; one line to the client. Pointers in CLAUDE.md Index, runbook-studio, builder-brief.
+- Open: design/workflow.md (ground rule 6) does not exist yet; design/alive-study-10dec.md was not on main at setup time, so the ALIVE table is from our own refs and rules; fold the study in as Motion designer v2.
+
+## 10 Dec 2026, evening - studio skills v2: client note on the tech v1 final (via the owner chat)
+- studio-art-director v2: colour with intent (support accent = ground rule 4's support colour, warm key / cool fill), detailed drawing (hero 6+ drawn details, support 3+), edge finish (rim, edge glow, contact shadow, AO, depth) with numbers.
+- studio-motion-designer v2: no object static across the reel (idle life on every object in every hold, 3+ detail motions on the hero, light follows motion).
+- Scorecard: tech v1 best of 10 Dec; its gaps booked to Art director and Motion designer. Ranking now Scriptwriter 19, Motion designer 13, Art director 12, Producer 11.
