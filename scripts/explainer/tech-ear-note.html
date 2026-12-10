@@ -1281,7 +1281,7 @@ var PK = (function(){
     KM.cue({ t: A.pan - .4, k: 'riser', d: .45, g: .13, p: -.2 }); KM.cue({ t: A.pan, k: 'move', d: .8, g: .24, dir: 1, x: 290, x2: 290, r: .22 }); hero(A.pan + .78, { tk: 'click', tg: .14, bg: .15, x: 290 });
     hero(A.txt + .75, { tk: 'snap', tg: .15, tp: 5, bg: .12, x: 260 });
     [0, 1].forEach(function(i){ var t0 = [A.r2, A.r3][i]; KM.cue({ t: t0, k: 'swish', d: .7, g: .08, p: .6, x: 160, x2: 400 }); micro(t0 + .7, 380, 18 + i * 2, .07); });
-    KM.cue({ t: A.tick + .6, k: 'hit', g: .2, p: .6 }); KM.cue({ t: A.tick + .58, k: 'resolve', g: .24, x: 420, r: .3, notes: [57, 64, 69, 76] });
+    KM.cue({ t: A.tick + .95, k: 'hit', g: .2, p: .6 }); KM.cue({ t: A.tick + .93, k: 'resolve', g: .24, x: 420, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: A.loop, k: 'move', d: .55, g: .2, dir: -1, x: 290, x2: 290, r: .22 }); micro(A.loop + .55, 290, 16, .07); KM.cue({ t: DUR - .5, k: 'swish', d: .45, g: .1, p: -.3, x: 290 });
     KM.declare(0, 1.6, 'build'); KM.declare(A.lid, A.lid + 1.1, 'turn'); KM.declare(A.shut, A.shut + 1.0, 'turn'); KM.declare(A.dimOut, A.dimOut + .4, 'drawOut'); KM.declare(A.loop, DUR, 'loop');
     KM.mark($('case'), 'tree', 'the build clicks, the hinge, the buds snap, the press, the light blip, the mic ticks, the panel move and click, the morph snap, the tick hit');
@@ -1328,7 +1328,7 @@ var PK = (function(){
     // ---- the case: it rises out of its own shadow from before frame 0 (60 % there at 0 s, whole by 0.5 s); breathes 1 % while it waits; the loop runs it back ----
     var bt = t < DUR - .5 ? t : mix(.55, 0, P(t, DUR - .5, DUR)), sk = EZ(P(bt, -.55, .55));
     var br = 1 + .008 * Math.sin(TAU * t / 2.6) * SE(P(t, .6, 1.4)) * (1 - SE(P(t, DUR - .9, DUR - .5)));
-    var cs = mix(CS0, CS1, EZ(P(t, A.pan - .05, A.pan + .75)) * (1 - EZ(P(t, A.loop, A.loop + .55)))); 
+    var cs = mix(CS0, CS1, SE(P(t, A.pan - .15, A.pan + .85)) * (1 - EZ(P(t, A.loop, A.loop + .55)))); 
     $('cmove').style.transform = 'translateY(' + (26 * (1 - sk)).toFixed(2) + 'px) scale(' + ((.9 + .1 * sk) * br * cs / CS0).toFixed(5) + ')'; $('cmove').style.transformOrigin = '150px 200px';
     $('shellbox').style.opacity = cl(.25 + sk).toFixed(3); $('cshd').style.opacity = (.5 + .5 * sk).toFixed(3); $('cshd').style.transform = 'scaleX(' + (.8 + .2 * sk).toFixed(4) + ')';
     // the lid: swings up on its top hinge (0.8 s) and closes again before RECORD
