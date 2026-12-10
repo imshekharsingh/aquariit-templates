@@ -110,4 +110,6 @@ Cuts: action-count flags 2 cuts (6.2 a minute): both are 19.0 and 19.1 s, the de
 17. Strobes: PASS: FLOW: strobes 0; draft FLICKER is a WARN only at the declared loop whip (18.87-19.13 s) and single 0.1 s tiles on the walker and caption (report only)
 20. Depth and life: PASS: back (night ground with a warm glow behind the sign), hero (the sign on its post with bevel, glass, screws and a 3-layer shadow; the park as a diorama with earth edge, trees in 3 tones, lamps, gate), front (the glass puck with cone and rings, the caption pill); something new lands at least every 2.6 s (draft ELEMENTS), DEAD none; camera drift 2-3 px in every hold; engine design is exempt from the DEPTH counter lines
 PREMIUM: animation 7/10 (t 0-3 s), cleanliness 7/10 (t 9.18 s), premium 7/10 (t 10.15 s); weakest: 8.8-9.7 s the print's detail dips to 75 % and its brightness rises 8 % through the turn (labels fade by locked 12), fix would be a bigger glass window; scores are the critic's OPENING RE-CHECK (7/7/7, 10 Dec, commit dddcf8f), not re-scored on the lamp and gate light pools added after it
-PREFLIGHT-ALL: FAIL REVIEW - no "STILLS CHECK: APPROVED (<session>, <date>): ..." line: the stills check approves the card and the stills together before the render
+PREFLIGHT-ALL: PASS 4c6bbc6c (showreel-c3-map-heads-up-v2, 27 s)
+
+GATE: READY TO RENDER 4c6bbc6c (draft 48522774523 PASS, PREFLIGHT-ALL PASS, review-gate passes locally, PACE waived by the owner chat; render not dispatched)
