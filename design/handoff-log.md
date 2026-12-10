@@ -3365,3 +3365,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - seek.mjs opt-in capture.forceRaster (#2958), Draft run 48652593401: DRAFT: PASS c7cbf608, ghost plates unchanged. Reverted to 7394167; draft.md
   not committed. The ghosts survive a full re-raster: CI's Chromium 141 draws them (local 1.63 does not). Render v1 faults stand.
 
+## 11 Dec 2026 - web 65-lazy-v3: motion designer, ghost fix (capture noGpu, opt-in)
+- 12 CI diagnostic drafts on diag/ branches (not merged): no CSS feature causes the ghosts; CI's Chromium 141 on SwiftShader shows uncleared GPU memory.
+- seek.mjs: opt-in "capture": { "noGpu": true } launches Chromium with --disable-gpu; on for lazy3.json only. Draft 48670963946: DRAFT: PASS 91f1a18c,
+  16.0-18.9 s clean, otherwise the same picture as draft 48633090963 (sheet review/web/showreel-65-lazy-v3.ghostfix.jpg). draft.md committed.
+- Next: owner chat dispatches render v2; the critic confirms it at 60 fps (18.27 s tile). Lesson: judge capture faults on a CI draft, never a local capture.
+
