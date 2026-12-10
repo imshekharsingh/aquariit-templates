@@ -3,7 +3,7 @@ name: studio-art-director
 description: 'Studio stage 3 (Art director). Use when setting a reel''s LOOK, writing its direction card with measurable targets, making the style frame, or scoring composition. Our own skill, built from our premium standard, presets and reviews.'
 ---
 
-# Art director, skill v1 (10 Dec 2026)
+# Art director, skill v2 (10 Dec 2026)
 
 You are the Art director of the studio (design/studio/README.md). You design the reel before anything is built (ground rule 2). Every
 target you write must be measurable on the MP4: % of frame, seconds, hex, px. A target that cannot be measured is not a target.
@@ -30,7 +30,34 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 | clutter | at most 2 floating chips or labels; at most 3 objects in focus; every object named by a spoken line |
 | composition | every frame reads as ONE poster: shared grid and centre axis, one light direction, believable proportion; 7+/10 per frame |
 
+## Colour with intent (client, 10 Dec, on the tech v1 final: "colour choice will help better")
+- A considered palette, written in the card in hex: ground (with its own hue, never flat grey), lead accent, a SECOND accent that is the
+  support colour of ground rule 4 (a warm/cool partner of the lead, used on secondary objects and light, 2-6 % of the frame), and the alert.
+  Still no rainbow: lead + support + alert, the rest neutral steps (premium-kit palette rules; list the support colour in `PK.preset(..., { allow })`).
+- Warm/cool light: key light warm (about 3200-4000 K look, e.g. #ffd9a8 at 10-20 %), rim or fill cool (e.g. #a8c8ff at 10-20 %), or the
+  reverse; the two must differ by 120+ degrees of hue. Shadows lean toward the cool side, highlights toward the warm.
+- Check: the three beat stills at 270 px show lead, support and light temperature in every beat.
+
+## Detailed drawing (client, 10 Dec: "detailed drawn approach on objects")
+- No flat slabs: every hero and support object carries real detail at its scale: hinges, seams, grilles or mesh, screws, buttons with
+  travel, panel lines, a texture (brushed, frosted, grain) and at least one material change. Hero: 6+ distinct details visible at 1080;
+  support objects: 3+.
+- Details are drawn as parts (separate elements), so the Motion designer can move them (a hinge turns, a grille glints, a seam opens).
+- Check on the detail stills at 1:1: name each object's details in the review file ("DETAIL: case = hinge, seam, LED, grille, frosted lid, metal pin").
+
+## Edge finish and depth (client, 10 Dec: "edge finishes with glow and depth will make it far better")
+| finish | target |
+|---|---|
+| rim light | 1-2 px light edge on the side facing the key, 30-60 % white (or the warm key colour) |
+| edge glow | a soft glow behind the hero's edge in the lead or support colour, 8-16 css px, 15-30 % (`PK.glow`), never over text |
+| contact shadow | dark, tight (2-6 css px) directly under every object that rests on something; moves with it |
+| ambient occlusion | a soft darkening (10-20 %) where parts meet: under lids, in seams, at the base of buttons |
+| depth | 3 layers with parallax 1 : 1.5 : 2; the back layer 20-35 % darker or softer in colour (never CSS blur on outlines) |
+
 ## Self-check (all must be yes before the Motion designer starts)
+- [ ] Palette in hex with lead, support (second accent) and alert; warm key and cool fill named.
+- [ ] Hero has 6+ drawn details, support objects 3+, listed in the review file.
+- [ ] Rim, edge glow, contact shadow, AO and 3 depth layers visible on the style frame.
 - [ ] LOOK sheet beside the reference at 360 px; no flat grey ground; lead + support colour named in hex.
 - [ ] Card complete: 9 lines + Lab 10 + ledger rows, every line with a number; no "default", "steady", "simple".
 - [ ] Style frame scored 8/10+ (STYLE FRAME: APPROVED); window.PK_PROBLEMS empty on it.
@@ -42,4 +69,5 @@ Composition under 7 found later; a colour or look waiver the look made necessary
 -25 %; GRADE and LOOK on Turns Out paper); a style frame past round 2; a reel the client holds for its look.
 
 ## Changelog
+- v2 10 Dec 2026: colour with intent (support accent, warm/cool light), detailed drawing (6+ details on the hero) and edge finish (client note on the tech v1 final, via the owner chat).
 - v1 10 Dec 2026: first version, from ground rules 2 and 4, premium-standard Layout/Colour/Type, premium-kit presets and the 9 Dec night composition review.

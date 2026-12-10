@@ -28,4 +28,5 @@ One small, measured upgrade a day, to the stage that did worst. Not a rewrite, n
 | date | weakest | points | upgrade (skill, version, line) | effect next day |
 |---|---|---|---|---|
 | 10 Dec | Scriptwriter | 19 | studio-scriptwriter v1 (first version): every line timed on the real voice (Voice check sample) before draft 1; protected key words and last word handed to the Sound designer | read on Fri 11 Dec |
+| 10 Dec | Art director + Motion designer | client note | studio-art-director v2 (colour with intent, detailed drawing, edge finish) and studio-motion-designer v2 (no object static), from the client note on the tech v1 final | read on the tech v2 build |
 | 10 Dec | Producer | 11 | no skill (runbook): first fix proposed in the owner chat message: no render dispatch without the Gatekeeper's "GATE: READY TO RENDER" line; no skip without the client (open-items 15) | read on Fri 11 Dec |
