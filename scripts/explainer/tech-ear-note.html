@@ -1190,8 +1190,8 @@ var PK = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ff5a4e' });   // graphite ground with a faint warm key (T1, T6: record red, 150 deg from the last tech key)
   [['--ink', '#151312'], ['--dim', '#b3aba7'], ['--acc', '#ff5a4e']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script), 45 words; facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026
-  var TEXT = "What if your earbud case could take notes? The new Ear note case, from Nothing, has a record button. Press it, and two mics pick up voices up to sixteen feet away. Then the Essential app turns the recording into text. You just listen, and every word gets written down.", DUR = 18.35;
-  var AT = [0.25, 3.2, 6.9, 11.0, 14.28];   // the config's voice.at: every sentence pinned, breaths about 1.0-1.1 s, the payoff breath about 1.45 s
+  var TEXT = "What if your earbud case took notes? On the new Ear note, the case has a record button. Press it, and two mics hear voices up to sixteen feet away. Then the Essential app turns it into text. You listen, and every word gets written down.", DUR = 18.5;
+  var AT = [0.25,  3.12,  6.82,  10.97,  14.87];   // the config's voice.at: every sentence pinned, breaths about 1.0-1.1 s, the payoff breath about 1.45 s
   var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
   var NAMES = ['Notes<b>?</b>', 'Ear (note)', '16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
