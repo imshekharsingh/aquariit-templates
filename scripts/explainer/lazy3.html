@@ -96,13 +96,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 #shade{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;background:rgba(9,11,15,.72);opacity:0}
 #fx{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;overflow:visible}
 #band{left:0;top:720px;width:540px;height:66px;z-index:9;background:linear-gradient(180deg,#151920 0,#11141a 100%);box-shadow:0 -1px 0 rgba(244,241,237,.07),0 -18px 26px -12px rgba(0,0,0,.75),0 1px 0 rgba(0,0,0,.5)}   /* layout pass (10 Dec): the caption's own band, a solid shelf across the frame; the world passes behind it, never under the words */
+#shelf{left:0;top:0;width:540px;height:198px;z-index:9;pointer-events:none;background:linear-gradient(180deg,#0b0d11 0,#0f1217 140px,#14171d 198px);box-shadow:0 1px 0 rgba(244,241,237,.07),0 18px 26px -12px rgba(0,0,0,.75)}   /* full pass (step 2): the headline's own shelf, the twin of the caption band; the world passes behind both */
+#foot{left:0;top:786px;width:540px;height:174px;z-index:9;pointer-events:none;background:radial-gradient(46% 70% at 50% 0,rgba(242,218,186,.07),rgba(242,218,186,0) 100%),linear-gradient(180deg,rgba(13,15,20,.35) 0,rgba(13,15,20,.82) 54px,#0d0f14 128px)}   /* A8: under the band the page sinks into the ground (the photos nobody sees), lit from the band */
+#pool{left:-70px;top:150px;width:520px;height:660px;pointer-events:none;background:radial-gradient(46% 42% at 42% 36%,rgba(242,218,186,.12),rgba(242,218,186,0) 100%),radial-gradient(30% 34% at 78% 30%,rgba(93,152,240,.08),rgba(93,152,240,0) 100%)}
 #cap{left:28px;top:729px;max-width:484px;z-index:10;padding-top:4px;padding-bottom:4px}
 #cap span{display:inline-block;margin-right:.24em}
 #cap{background:linear-gradient(rgba(93,152,240,.08),rgba(93,152,240,.08)),rgba(26,29,35,.94)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.1),0 10px 30px -10px rgba(0,0,0,.7)!important}
 </style>
 </head>
 <body>
-<div id="vp" class="a" data-fit="free"><canvas id="grn" class="a" width="1080" height="1920" aria-hidden="true"></canvas><div id="world" class="a" data-fit="free"><div id="gnd" class="a" aria-hidden="true"></div>
+<div id="vp" class="a" data-fit="free"><canvas id="grn" class="a" width="1080" height="1920" aria-hidden="true"></canvas><div id="world" class="a" data-fit="free"><div id="gnd" class="a" aria-hidden="true"></div><div id="pool" class="a" aria-hidden="true"></div>
   <div id="hero" class="a" data-subject data-fit="free">
     <div id="phone" class="a"></div>
     <div id="col" class="a">
@@ -138,7 +141,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gS"><stop offset="0" stop-color="rgba(23,24,28,.32)"/><stop offset="1" stop-color="rgba(23,24,28,0)"/></radialGradient><radialGradient id="gW"><stop offset="0" stop-color="rgba(255,206,130,.55)"/><stop offset="1" stop-color="rgba(255,206,130,0)"/></radialGradient><radialGradient id="gT" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="rgba(255,236,196,.95)"/><stop offset="1" stop-color="rgba(255,236,196,0)"/></radialGradient><linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".5" stop-color="#9a9ea6"/><stop offset="1" stop-color="#d9dce0"/></linearGradient></defs><filter id="pkih" x="-10%" y="-10%" width="120%" height="120%"><feOffset in="SourceAlpha" dy="1.4" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="e" operator="in" result="h"/><feOffset in="SourceAlpha" dx="-3" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="e2"/><feGaussianBlur in="e2" stdDeviation="1.2" result="e3"/><feFlood flood-color="#000000" flood-opacity=".28"/><feComposite in2="e3" operator="in" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d2"/><feMergeNode in="h"/></feMerge></filter></svg>
-<div id="band" class="a" data-band></div>
+<div id="shelf" class="a" aria-hidden="true"></div><div id="foot" class="a" aria-hidden="true"></div><div id="band" class="a" data-band></div>
 <div id="cap" class="a pk-cap" data-subs></div>
 <script>
 (function(){
@@ -1246,7 +1249,7 @@ var PK = (function(){
   // the opening (client test, 10 Dec): the first 20 photos arrive in volleys on the spoken words (V0 already landing at frame 0, V1 "load",
   // V2 "forty", V3 "photos"), then the volley of 20 on "at once"
   var NB = 20, V0L = [-.12, -.08, .26, .3, .5, .54];   // layout pass: frame 0 lands on the first screen (rows 0-1, in view at T), then the volleys dive past the fold
-  function landB(i){ if (i < 6) return V0L[i]; if (i < 10) return A.v1 + .035 * (i - 6); if (i < 14) return A.v2 + .035 * (i - 10); if (i < NB) return A.v3 + .03 * (i - 14); return A.vol + .22 + .012 * (i - NB); }   // finish pass: the volley is counted as it is requested, so the dial slams to 12.0 on "once" while the camera is on it
+  function landB(i){ if (i < 6) return V0L[i]; if (i < 10) return A.v1 + .08 * (i - 6); if (i < 14) return A.v2 + .08 * (i - 10); if (i < NB) return A.v3 + .07 * (i - 14); return A.vol + .06 + .05 * (i - NB); }   // full pass (A5): packets 0.05-0.08 s apart, so the stream stays countable (gaps between them)   // finish pass: the volley is counted as it is requested, so the dial slams to 12.0 on "once" while the camera is on it
   function stateK(i, t){
     var b = EASE(P(t, landB(i), landB(i) + .3)); if (i < 4 || t < HOP[i]) return b;
     var drain = 1 - IO(P(t, HOP[i], HOP[i] + .25)), l = LZL[i] != null ? EASE(P(t, LZL[i], LZL[i] + .3)) : 0;
@@ -1262,19 +1265,36 @@ var PK = (function(){
   // travels up and down the phone. Two stations: T (the whole screen to the fold, headline above it) and B (past the fold: the rows nobody sees).
   // The dial is mounted on a rail down the phone's right edge (x 330) and rides it with the camera (a short lag, so it trails and settles),
   // so the packets' source is in every frame; the rail is the packets' lane. The caption has its own solid band (screen 720-786).
-  var ZC = 1.5, XS = 22, WT = 72.7, WB = 400, DSC = .62, DCX = 330, RAILX = 306;
+  // full pass (step 2, 11 Dec): still one world, the hero never below 1.5x, but a framing per beat. Stations [world centre x, y, zoom]:
+  // T the screen to the fold (L1 open, loop), B past the fold (L1 "never see", L3 hops), D close on the dial for the number (L2), C pushed in
+  // on the docked code card (L3), B2 the near zone (L4), T5 the screen with the browsers (L5). Phone + rail are centred (world 34-362 at x 198).
+  var DSC = .58, DCX = 320, RAILX = 304, BIGS = 1.225, DBIG = { x: 270, y: 390 };
+  var ST = { T: [198, 392.7, 1.5], B: [198, 720, 1.5], D: [165, 365, 1.7], C: [165, 420, 1.8], B2: [198, 640, 1.52], T5: [198, 395, 1.52] }, MV = [];
   function DXt(){ return 0; }
-  function wyAt(t){ if (t >= A.loop) return WT; var y = WT;
-    [[A.v3 + .15, A.v3 + .85, WB], [A.h1 - .15, A.h1 + .4, WT], [A.peel, A.peel + .75, WB]].forEach(function(m){ var k = IO(P(t, m[0], m[1])); if (k <= 0) return;
-      var from = y; y = mix(from, m[2], k) + (m[2] - from) * .035 * bump(t, m[1] - .08, .4); });   // a slow-in, slow-out tilt with a small overshoot and settle
-    return y; }
-  function dialY(t){ var sy = 200; return wyAt(Math.max(0, t - .09)) + sy; }   // its screen height (300 px) on both stations; the 0.09 s lag makes it ride the rail
-  function dialT(t){ var cy = dialY(t); return { dx: DCX - 402, dy: cy - 300, S: DSC, cy: cy }; }
-  function headAt(t){ var v = cl(mbAt(t) / 12), p = dpt(TH0 + 240 * v), D = dialT(t); return { x: 402 + (p.x - 72) * D.S + D.dx, y: 300 + (p.y - 72) * D.S + D.dy }; }
+  function camRaw(t){ var c = ST.T.slice();
+    MV.forEach(function(m){ var k = IO(P(t, m[0], m[1])); if (k <= 0) return; var to = ST[m[2]], f0 = c.slice(), ov = .035 * bump(t, m[1] - .08, .4);   // slow-in, slow-out with a small overshoot and settle
+      c = [mix(f0[0], to[0], k) + (to[0] - f0[0]) * ov, mix(f0[1], to[1], k) + (to[1] - f0[1]) * ov, Math.exp(mix(Math.log(f0[2]), Math.log(to[2]), k))]; });
+    c[2] = Math.max(1.5, c[2]); return c; }
+  function cam(t){ if (!A.loop || t < A.loop) return camRaw(t); var a = camRaw(A.loop - .001), k = IO(P(t, A.loop, DUR)); return [mix(a[0], ST.T[0], k), mix(a[1], ST.T[1], k), Math.exp(mix(Math.log(a[2]), Math.log(ST.T[2]), k))]; }
+  function toS(c, x, y){ return { x: 270 + c[2] * (x - c[0]), y: 480 + c[2] * (y - c[1]) }; }
+  function toW(c, x, y){ return { x: c[0] + (x - 270) / c[2], y: c[1] + (y - 480) / c[2] }; }
+  function bandW(t){ var c = cam(t); return c[1] + 240 / c[2]; }   // the world y behind the caption band's top edge
+  function railY(t){ var c = cam(Math.max(0, t - .06)); return c[1] - 180 / c[2]; }   // the dial rides the rail at screen y 300; the 0.09 s lag makes it trail and settle
+  // the dial in world space: on the rail, or swung off it to the close-up spot (D) where its number is keyword size; it turns into the code
+  // card on "Add" and the card shrinks back into it on the rail at "further"
+  function dialG(t){ var c = cam(t), rs = toS(c, DCX, railY(t)), rsz = 144 * DSC * c[2], bk = 0, sz = 1, o = 1, arcY = 0;
+    if (A.h1 && t < A.peel) { var q = P(t, A.h1 - .15, A.h1 + .5); bk = BACK(q, 1.1); arcY = -46 * Math.sin(Math.PI * cl(q)); }
+    if (A.add && t >= A.add && t < A.peel) { var mo = EASE(P(t, A.add, A.add + .45)); o = 1 - mo; sz = 1 - .45 * mo; }
+    if (A.peel && t >= A.peel && t < A.loop) { var rt = EASE(P(t, A.peel + .5, A.peel + .85)); o = cl(rt * 1.6); sz = .3 + .7 * rt; }
+    rs.x = Math.min(rs.x, 520 - rsz * sz / 2);   // never past the 16 px gutter, also mid-move
+    var sx = mix(rs.x, DBIG.x, bk), sy = mix(rs.y, DBIG.y, bk) + arcY, ss = mix(rsz, 144 * BIGS * ST.D[2], bk) * sz, w = toW(c, sx, sy);
+    return { x: w.x, y: w.y, S: ss / c[2] / 144, o: o, big: cl(bk), sx: sx, sy: sy, ss: ss }; }
+  function headAt(t){ var v = cl(mbAt(t) / 12), p = dpt(TH0 + 240 * v), D = dialG(t); return { x: D.x + (p.x - 72) * D.S, y: D.y + (p.y - 72) * D.S }; }
   function bez(p0, c, p1, q){ var u = 1 - q; return { x: u * u * p0.x + 2 * u * q * c.x + q * q * p1.x, y: u * u * p0.y + 2 * u * q * c.y + q * q * p1.y }; }
   function ctrl(p0, p1){ return { x: (p0.x + p1.x) / 2 - 40, y: Math.min(p0.y, p1.y) - 60 }; }
   // layout pass: the packets' lane is the rail: off the dial's head, along the rail (x 306), into the tile from its right
   function lane(p0, p1, q){ var dn = p1.y >= p0.y; return bz3(p0, { x: RAILX + 4, y: p0.y + (dn ? .6 : .3) * (p1.y - p0.y) }, { x: RAILX, y: p1.y + (dn ? -10 : 10) }, p1, q); }
+  function laneV(p0, p1, q){ return bz3(p0, { x: RAILX + 30, y: p0.y - 24 }, { x: RAILX, y: p0.y + .35 * (p1.y - p0.y) }, p1, q); }   // the volley: off the head straight onto the rail, then down it
   function bz3(p0, c1, c2, p1, q){ var u = 1 - q, a = u * u * u, b = 3 * u * u * q, c = 3 * u * q * q, d = q * q * q; return { x: a * p0.x + b * c1.x + c * c2.x + d * p1.x, y: a * p0.y + b * c1.y + c * c2.y + d * p1.y }; }
   var ATN = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
   function anchors(words){
@@ -1284,24 +1304,27 @@ var PK = (function(){
     // L1 (0.4 s): the flood from frame 0; on "never see" the dashed outline draws round the rows below the fold
     var Wf = function(w, fb){ var x = W(w); return x < 90 ? x : fb; };
     A.v1 = Wf('load', 1.1) + .1; A.v2 = Wf('forty', 1.5) + .01; A.v3 = Wf('photos', 1.78) + .1;   // landing on the onsets (V2 just before "forty", out of its protected window)
-    A.never = Math.max(2.0, Wf('never', 2.3) - .02);
+    A.v2 = Math.max(A.v2, A.v1 + .36); A.v3 = Math.max(A.v3, A.v2 + .36); A.never = Math.max(2.0, Wf('never', 2.3) - .02);
     A.tilt0 = A.v1 - .6; A.tilt1 = A.v2 + .45;    // the camera: close on the screen, down past the fold with the volleys, back out to the stage
     // L2: the volley on "once", the finger arrives on "before you scroll"
-    A.h1 = Math.max(A.never + 1.1, S[1] - .25); A.once = Math.max(A.h1 + .5, W('once')); A.vol = A.once + .16; A.slam = A.vol + .5; A.dbig = A.h1 - .35; A.dback = A.vol + .3; A.fin = Math.max(A.dback + .2, W('before') - .05);
+    A.h1 = Math.max(A.never + 1.1, S[1] - .25); A.once = Math.max(A.h1 + .5, W('once')); A.vol = A.once + .16; A.slam = A.vol + .06 + .05 * 19 + .06; A.dbig = A.h1 - .35; A.dback = A.vol + .3; A.fin = Math.max(A.dback + .2, W('before') - .05);
     // L3: the card on "Add", the word on "lazy", the token on "further"
     A.h2 = Math.max(A.fin + 1.0, S[2] - .2); A.add = A.h2 + .1; A.lz = Math.max(A.add + .8, W('lazy')); A.peel = Math.max(A.lz + .8, W('further') - .1); A.shr = A.peel - .5;
-    for (var i = 4; i < 40; i++) HOP[i] = i < 8 ? A.peel + .45 + (i - 4) * .3 : A.peel + .45 + 3 * .3 + .25 + (i - 8) * .028;
+    var HO = [0, .18, .36, .54, .9, .72];   // full pass (A4): tiles 4-9 each get their own hop (9 before 8, the token goes down the right side), 10-11 follow one at a time
+    for (var i = 4; i < 40; i++) HOP[i] = i < 10 ? A.peel + .3 + HO[i - 4] : i < 12 ? A.peel + .3 + .9 + .16 * (i - 9) : A.peel + .3 + .9 + .32 + .12 + .01 * (i - 12);
     A.fixE = HOP[39] + .25; A.pull0 = A.fixE - .3; A.pull1 = A.fixE + .5;   // finish pass: no pull-back to the small stage inside 0-10 s; the camera rides each traveller between two close stations
     // L4: the near zone on "waits", the two scroll steps on "scroll" (one row each); each placeholder loads as it crosses into the zone
     A.h3 = Math.max(A.fixE + .1, S[3] - .25); A.wait = Math.max(A.h3 + .35, W('waits') - .1); A.s1 = Math.max(A.wait + 1.0, W('scroll', 2) - .15); A.s2 = A.s1 + 1.1;
     LZL = { 4: A.wait + .95, 5: A.wait + 1.07, 6: A.s1 + .5, 7: A.s1 + .6, 8: A.s2 + .5, 9: A.s2 + .6 };
     // L5: the browsers on "Every", the send on "send"
-    A.h4 = Math.max(A.s2 + .9, S[4] - .25); A.every = Math.max(A.h4 + .15, W('every') - .05); A.so = Math.max(A.every + 1.75, W('so') - .1); A.send = Math.max(A.so + .6, W('send')); A.h5 = A.send - .15;
-    A.cat = A.send + .95; A.end = V.end; A.dev = W('dev'); A.loop = DUR - .6; A.loop2 = DUR - .65;
+    A.h4 = Math.max(A.s2 + .6, S[4] - .25); A.every = Math.max(A.h4 + .1, W('every') - .05); A.so = Math.max(A.every + 1.6, Math.min(W('so') - .1, 90)); A.send = Math.max(A.so + .45, Math.min(W('send'), 90)); A.h5 = A.send - .15;
+    A.cat = Math.min(A.send + .8, DUR - .72); A.end = V.end; A.dev = W('dev'); A.loop = DUR - .6; A.loop2 = DUR - .65;
     // the packets: 40 while broken (16 one by one, 24 in the volley), 6 lazy loads
-    PKT = []; for (i = 0; i < 40; i++) { var t1 = landB(i); PKT.push({ i: i, t0: i < NB ? t1 - .62 : A.vol + .02 * (i - NB), t1: i < NB ? t1 : A.vol + .95 + .02 * (i - NB), col: RED }); }
+    PKT = []; for (i = 0; i < 40; i++) { var t1 = landB(i); PKT.push({ i: i, t0: i < NB ? t1 - .62 : A.vol + .05 * (i - NB), t1: i < NB ? t1 : A.vol + .05 * (i - NB) + .45, col: RED, v: i >= NB }); }
     [4, 5, 6, 7, 8, 9].forEach(function(j){ PKT.push({ i: j, t0: LZL[j] - .45, t1: LZL[j], col: ACC }); });
     CAM = KM.rig({ x: 270, y: 480, z: 1, drift: 0 });
+    // the camera's beats (full pass): T -> B on the volleys, B -> D (the dial's number) on "They", D -> C (the card) on "Add", C -> B with the token, B -> B2 (near zone), B2 -> T5 (browsers); the loop returns to T
+    MV = [[A.v2 + .15, A.v2 + .8, 'B'], [A.h1 - .15, A.h1 + .5, 'D'], [A.add + .05, A.add + .7, 'C'], [A.peel + .05, A.peel + .7, 'B'], [A.h3 - .3, A.h3 + .3, 'B2'], [A.h4 - .45, A.h4 + .15, 'T5']];
     HL = [[0, '<r>40</r> photos.'], [A.h1 + .35, 'All at <r>once.</r>'], [A.h2, 'Add <b>lazy.</b>'], [A.h3, 'Load <b>near.</b>'], [A.h4, 'Every <b>browser.</b>'], [A.h5, '<b>Send</b> it.'], [A.loop2, '<r>40</r> photos.']];
     KM.bugs([.3, Math.min(1.9, A.v2 + .07)], { g: .3, lag: .02 });   // bug 1: the first photos below the fold land (0.3 s); bug 2: the "forty" volley dives below the page
     KM.cue({ t: A.slam, k: 'tick', g: .05, p: 4, x: 495, synth: true }); KM.cue({ t: A.fixE, k: 'tick', g: .05, p: 4, x: 495, synth: true });   // layout pass: the dial's pulse rings are drawn in seek (#dpr) so they ride the rail with it   // the slam at 12.0 MB
@@ -1372,7 +1395,7 @@ var PK = (function(){
     var R40 = $('h0').querySelector('r'); if (R40 && hi === 0) { R40.style.display = 'inline-block'; R40.style.transformOrigin = '0% 70%'; R40.style.transform = 'scale(' + (1 + .1 * Math.min(1, imp(t, 0))).toFixed(4) + ')'; }   // the "40" reacts to the landings
     // ---- the page: scrolls by `top` (never a transform on the tall layer) ----
     var pk = pullK(t); $('col').style.height = f2(mix(800, 518, pk)) + 'px'; $('dimo').style.opacity = (1 - pk).toFixed(3); $('dimv').style.opacity = pk.toFixed(3);
-    $('hl').style.opacity = t >= A.loop ? '' : (t > A.v3 + .3 && t < A.h1 + .35 ? 0 : cl(camAt(t).hv)).toFixed(3);   // layout pass: the old line never returns after the camera has left it (no ghost); the next line rises once the camera is home   // the headline steps aside while the camera is down past the fold (it would sit over the tiles), back as it pulls out
+    $('hl').style.opacity = '';   // layout pass: the old line never returns after the camera has left it (no ghost); the next line rises once the camera is home   // the headline steps aside while the camera is down past the fold (it would sit over the tiles), back as it pulls out
     $('hl').style.textShadow = pk < 1 ? '0 2px 16px rgba(9,11,15,' + (.8 * (1 - pk)).toFixed(3) + ')' : '';
     $('pg').style.top = f2(56 - s) + 'px'; $('sbar').style.top = f2(62 + s / 256 * 60) + 'px';
     var lastLand = -9, lastI = 0;
@@ -1397,16 +1420,16 @@ var PK = (function(){
     var lc = tileC(lastI, s), bl = lastLand > -9 ? Math.min(1, ((inLoop ? 0 : t) - lastLand) / .08) * (1 - P(inLoop ? 0 : t, lastLand, lastLand + .5)) : 0; $('sbl').style.left = f2(lc.x - 44) + 'px'; $('sbl').style.top = f2(lc.y - 216) + 'px'; $('sbl').style.opacity = (bl * .8).toFixed(3);
     // ---- packets: each flies its own drawn trail from the dial's arc head into its tile (ref R2) ----
     var tp = inLoop ? 0 : t, pkA = inLoop ? kL : 1;
-    for (k = 0; k < PKT.length; k++) { var pk = PKT[k], g = PKG[k], pl = TRL[k], cm = CML[k];
+    for (k = 0; k < PKT.length; k++) { var pk = PKT[k], LN = pk.v ? laneV : lane, g = PKG[k], pl = TRL[k], cm = CML[k];
       if (tp < pk.t0 || tp > pk.t1 + .4) { g.setAttribute('opacity', 0); pl.setAttribute('opacity', 0); cm.setAttribute('opacity', 0); continue; }
-      var p0 = headAt(pk.t0), p1 = tileC(pk.i, scrollAt(Math.min(tp, pk.t1))), cc = { x: p0.x - 250, y: p0.y - 24 }, cd = { x: p1.x + 170, y: p1.y - 14 }, qk = P(tp, pk.t0, pk.t1), qq = .5 * IO(qk) + .5 * EASE(qk), pt = lane(p0, p1, qq), pts = [], cps = [];   // a softer speed curve and a comet streak: the packet never jumps a tile in one frame
-      for (var sI = 0; sI <= 14; sI++) { var pp = lane(p0, p1, qq * sI / 14); pts.push(f2(pp.x) + ',' + f2(pp.y)); }
-      var fade = cl((wyAt(tp) + 720 / ZC + 30 - pt.y) / 50), tA = (tp <= pk.t1 ? .55 * P(tp, pk.t0, pk.t0 + .1) : .55 * (1 - P(tp, pk.t1, pk.t1 + .35))) * pkA;
+      var p0 = headAt(pk.t0), p1 = pk.v ? { x: RAILX, y: bandW(pk.t0) + 46 } : tileC(pk.i, scrollAt(Math.min(tp, pk.t1))), cc = { x: p0.x - 250, y: p0.y - 24 }, cd = { x: p1.x + 170, y: p1.y - 14 }, qk = P(tp, pk.t0, pk.t1), qq = .5 * IO(qk) + .5 * EASE(qk), pt = LN(p0, p1, qq), pts = [], cps = [];   // a softer speed curve and a comet streak: the packet never jumps a tile in one frame
+      for (var sI = 0; sI <= 14; sI++) { var pp = LN(p0, p1, qq * sI / 14); pts.push(f2(pp.x) + ',' + f2(pp.y)); }
+      var fade = cl((bandW(tp) + 30 - pt.y) / 50), tA = (tp <= pk.t1 ? .55 * P(tp, pk.t0, pk.t0 + .1) : .55 * (1 - P(tp, pk.t1, pk.t1 + .35))) * pkA;
       pl.setAttribute('points', pts.join(' ')); pl.setAttribute('stroke', pk.col); pl.setAttribute('opacity', 0);   // finish pass: no hairline trails; the packet drags a tapered smear of its own colour
       var gA = tp <= pk.t1 + .06 ? Math.min(1, P(tp, pk.t0, pk.t0 + .08) * 1.5) * (1 - P(tp, pk.t1 - .03, pk.t1 + .06)) * fade * pkA : 0, pr = PR[pidx(pk.i)];
-      g.setAttribute('opacity', gA.toFixed(3)); var rl = [], rr = []; for (var cI = 0; cI <= 10; cI++) { var u = Math.max(0, qq - .2 * (1 - cI / 10)), a1 = lane(p0, p1, u), a2 = lane(p0, p1, Math.min(1, u + .01)), rdx = a2.x - a1.x, rdy = a2.y - a1.y, rd = Math.hypot(rdx, rdy) || 1, wd = 9 * Math.pow(cI / 10, 1.4);
+      g.setAttribute('opacity', gA.toFixed(3)); var rl = [], rr = []; for (var cI = 0; cI <= 10; cI++) { var u = Math.max(0, qq - .2 * (1 - cI / 10)), a1 = LN(p0, p1, u), a2 = LN(p0, p1, Math.min(1, u + .01)), rdx = a2.x - a1.x, rdy = a2.y - a1.y, rd = Math.hypot(rdx, rdy) || 1, wd = (pk.v ? 6 : 9) * Math.pow(cI / 10, 1.4);
         rl.push(f2(a1.x - rdy / rd * wd) + ',' + f2(a1.y + rdx / rd * wd)); rr.unshift(f2(a1.x + rdy / rd * wd) + ',' + f2(a1.y - rdx / rd * wd)); }
-      cm.setAttribute('d', 'M' + rl.concat(rr).join('L') + 'Z'); cm.setAttribute('fill', pk.col); cm.setAttribute('opacity', (gA * .42).toFixed(3)); g.setAttribute('transform', 'translate(' + f2(pt.x) + ' ' + f2(pt.y) + ') scale(' + (1 + .25 * bump(tp, pk.t1 - .12, .12)).toFixed(3) + ')');
+      cm.setAttribute('d', 'M' + rl.concat(rr).join('L') + 'Z'); cm.setAttribute('fill', pk.col); cm.setAttribute('opacity', (gA * .42).toFixed(3)); g.setAttribute('transform', 'translate(' + f2(pt.x) + ' ' + f2(pt.y) + ') scale(' + ((pk.v ? .72 : 1) * (1 + .25 * bump(tp, pk.t1 - .12, .12))).toFixed(3) + ')');
       if (g.__c !== pk.col) { g.children[0].setAttribute('fill', pk.col); g.children[1].setAttribute('fill', SAND[pr[0]][1]); g.children[1].setAttribute('stroke', pk.col); g.children[2].setAttribute('fill', pr[3]); g.__c = pk.col; } }
     // ---- the dial: the arc, the head, the number; brick while broken, focus blue after the fix; a brick ghost tick stays at 12 ----
     var fixK = inLoop ? 1 - kL : EASE(P(t, A.peel + .2, A.peel + .9)), fixed = fixK > .5, dcol = mixC(RED, ACC, fixK), im = imp(t, 0);
@@ -1417,14 +1440,17 @@ var PK = (function(){
     var nv = mb.toFixed(1); if (nv !== nKey) { $('dn').textContent = nv; nKey = nv; } $('dn').style.color = mixC('#f4f1ed', RED, cl((mb - 5) / 2) * (1 - fixK));
     var nC = 0; for (i = 0; i < 40; i++) if (fill(i, t) > .985) nC++; if (String(nC) !== cKey) { $('dcv').textContent = nC; cKey = String(nC); }
     var slam = bump(t, A.slam - .05, .35), shake = t > A.fin + .85 && t < A.fin + 1.4 ? Math.sin((t - A.fin - .55) * 50) * (1 - P(t, A.fin + .85, A.fin + 1.4)) : 0;
+    var G = dialG(t), dnF = mix(31, 44, G.big);   // A2: on the close-up the number is keyword size (44 css in the dial x 1.225 x 1.7 = 92 css, 183 px at 1080)
+    $('dn').style.fontSize = f2(dnF) + 'px'; $('dn').style.lineHeight = f2(dnF * 1.1) + 'px'; $('dn').style.top = f2(mix(38, 33, G.big)) + 'px'; $('du').style.top = f2(mix(83, 90, G.big)) + 'px';
     $('dn').style.transform = 'scale(' + (1 + .06 * Math.min(1, im) + .1 * slam).toFixed(4) + ')';
-    var DT = dialT(t); $('dial').style.transform = 'translate(' + f2(3 * shake + DT.dx) + 'px,' + f2(DT.dy) + 'px) scale(' + (DT.S * (1 + .03 * slam - .012 * Math.min(1, launches(t)))).toFixed(4) + ')';   // the dial recoils as packets leave, slams on 12.0, shakes when the finger lands too late
-    var lkd = 'M' + RAILX + ' 214L' + RAILX + ' 1060'; $('lkb').setAttribute('d', lkd); $('lkl').setAttribute('d', lkd); $('lkb').setAttribute('stroke', '#2b313b'); $('lkb').setAttribute('opacity', 1); $('lkb').setAttribute('stroke-width', 6);   // the rail down the phone's edge
-    $('lkl').setAttribute('stroke-dashoffset', f2(-t * 26 - 40 * Math.min(1.6, launches(t)))); $('lkl').setAttribute('opacity', (.45 + .35 * Math.min(1, launches(t) + imp(t))).toFixed(3)); $('lkp').setAttribute('cx', RAILX); $('lkp').setAttribute('cy', f2(DT.cy));
-    var pkL = 0; $('dial').style.opacity = 1;
+    $('dial').style.transform = 'translate(' + f2(3 * shake * (1 - .5 * G.big) + G.x - 402) + 'px,' + f2(G.y - 300) + 'px) scale(' + (G.S * (1 + .03 * slam - .012 * Math.min(1, launches(t)))).toFixed(4) + ')';   // the dial recoils as packets leave, slams on 12.0, shakes when the finger lands too late
+    $('dial').style.opacity = G.o.toFixed(3); $('dsv').style.filter = 'drop-shadow(' + f2(4 + 4 * G.big) + 'px ' + f2(7 + 7 * G.big) + 'px ' + f2(6 + 6 * G.big) + 'px rgba(0,0,0,' + (.5 * G.o).toFixed(3) + '))';   // A7: one key light from the top left, the shadow falls down right
+    var ry = railY(t), lkd = 'M' + RAILX + ' 214L' + RAILX + ' 1060'; $('lkb').setAttribute('d', lkd); $('lkl').setAttribute('d', lkd); $('lkb').setAttribute('stroke', '#2b313b'); $('lkb').setAttribute('opacity', 1); $('lkb').setAttribute('stroke-width', 6);   // the rail down the phone's edge
+    $('lkl').setAttribute('stroke-dashoffset', f2(-t * 26 - 40 * Math.min(1.6, launches(t)))); $('lkl').setAttribute('opacity', (.45 + .35 * Math.min(1, launches(t) + imp(t))).toFixed(3)); $('lkp').setAttribute('cx', RAILX); $('lkp').setAttribute('cy', f2(ry));
+    var pkL = 0;
     var rgA = bump(t, A.slam - .05, .7), rgB = bump(t, A.fixE, .9), rgK = Math.max(rgA, rgB), rgS = rgA >= rgB ? P(t, A.slam - .05, A.slam + .65) : P(t, A.fixE, A.fixE + .9);   // the slam and fix rings, riding the rail with the dial
-    $('dpr').style.transform = 'translate(' + f2(DCX) + 'px,' + f2(DT.cy) + 'px) scale(' + (.95 + .45 * (1 - Math.pow(1 - rgS, 3))).toFixed(3) + ')'; $('dpr').style.opacity = (rgK > .01 ? (1 - rgS) * cl(rgS * 12) : 0).toFixed(3); $('dpr').style.boxShadow = 'inset 0 0 0 2px ' + (rgA >= rgB ? 'rgba(204,98,76,.6)' : 'rgba(93,152,240,.6)');   // the dial and the small labels only come in as the camera pulls out (no slivers at the frame edge while close)
-    $('dc').style.opacity = 0; $('dc').style.transform = $('dsh').style.transform = 'translateX(' + f2(DXt(t)) + 'px)'; $('ftag').style.opacity = $('ftl').style.opacity = ((1 - cl((DT.S - 1) / .2)) * pkL).toFixed(3); $('dsh').style.opacity = 0;
+    $('dpr').style.transform = 'translate(' + f2(G.x) + 'px,' + f2(G.y) + 'px) scale(' + (1.44 * G.S * (.95 + mix(.1, .4, G.big) * (1 - Math.pow(1 - rgS, 3)))).toFixed(3) + ')'; $('dpr').style.opacity = (rgK > .01 ? (1 - rgS) * cl(rgS * 12) : 0).toFixed(3); $('dpr').style.boxShadow = 'inset 0 0 0 2px ' + (rgA >= rgB ? 'rgba(204,98,76,.6)' : 'rgba(93,152,240,.6)');   // the dial and the small labels only come in as the camera pulls out (no slivers at the frame edge while close)
+    $('dc').style.opacity = 0; $('dc').style.transform = $('dsh').style.transform = 'translateX(' + f2(DXt(t)) + 'px)'; $('ftag').style.opacity = $('ftl').style.opacity = ((1 - cl((G.S - 1) / .2)) * pkL).toFixed(3); $('dsh').style.opacity = 0;
     // ---- the unseen outline (L1), its flash when the finger lands (L2); the near zone (L4) ----
     var uk = inLoop ? 0 : EASE(P(t, A.never, A.never + .7)), uOut = 1 - P(t, A.peel + .2, A.peel + .6), uf = bump(t, A.fin + .85, .5);
     $('uo').setAttribute('d', RECT_U); $('uo').setAttribute('stroke-dasharray', dashTo(uk * LEN_U, LEN_U, 8, 7)); $('uo').setAttribute('opacity', (uOut * (.75 + .25 * uf)).toFixed(3)); $('uo').setAttribute('stroke-width', f2(2.5 + 1.5 * uf));
@@ -1436,66 +1462,78 @@ var PK = (function(){
     $('mv').style.color = mixC(RED, ACC, fixK); var moK = 1 - P(t, A.h4 - .4, A.h4) + (inLoop ? kL : 0); $('more').style.opacity = (cl(moK) * P(pullK(t), .55, 1)).toFixed(3);
     $('more').style.transform = 'scale(' + (1 + .08 * bump(t, A.vol + .6, .3)).toFixed(4) + ')';
     // ---- the finger (a drawn touch indicator): travels in too late (L2), rests, then drags the page up twice (L4) ----
-    var fx = 190, fy = 470, fo = 0, fs = 1, ftr = '';
+    var fx = 190, fy = 470, fo = 0, fs = 1, ftr = '', FY4 = 700;
     if (t >= A.fin && !inLoop) { var fa = EASE(P(t, A.fin, A.fin + .85)), F0 = { x: -20, y: 800 }, FC = { x: 60, y: 640 }, Fp = bez(F0, FC, { x: 190, y: 470 }, fa); fx = Fp.x; fy = Fp.y; fo = Math.min(1, fa * 3);
       if (t < A.fin + 1.3) { var tps = []; for (q = 0; q <= 12; q++) { var b2 = bez(F0, FC, { x: 190, y: 470 }, fa * q / 12); tps.push(f2(b2.x) + ',' + f2(b2.y)); } ftr = 'M' + tps.join('L'); }
       if (t >= A.fin + .9) { fo = .85; fs = 1 + .04 * Math.sin(TAU * (t - A.fin) / 1.6); }
-      if (t >= A.add - .5 && t < A.s1 - .15) { var lf = EASE(P(t, A.add - .5, A.add - .1)), rt = EASE(P(t, A.s1 - .65, A.s1 - .15)), aw = lf * (1 - rt); fx = mix(190, 330, aw); fy = mix(470, 600, aw); fo = .85 * (1 - aw); fs = 1 - .15 * aw; }   // the finger lifts away while the card is read, and comes back for the scroll
-      [A.s1, A.s2].forEach(function(st){ var dg = EASE(P(t, st, st + .7)); if (t >= st - .15 && t < st + .75) { fy = 470 - ROW * dg; fo = 1; fs = 1 - .1 * P(t, st - .15, st); ftr = 'M190,470L190,' + f2(fy); }
-        if (t >= st + .75 && t < st + 1.05) { var rb = EASE(P(t, st + .75, st + 1.05)); fy = 470 - ROW * (1 - rb); fo = .55; fs = .85; } });
-      if (t >= A.s2 + .75) { var ex = EASE(P(t, A.s2 + .75, A.s2 + 1.25)); fx = mix(190, 330, ex); fy = mix(342, 600, ex); fo = .85 * (1 - P(t, A.s2 + .8, A.s2 + 1.2)); } }
+      var LF0 = Math.max(A.add - .5, A.fin + 1.3); if (t >= LF0 && t < A.s1 - .15) { var lf = EASE(P(t, LF0, LF0 + .4)), rt = EASE(P(t, A.s1 - .65, A.s1 - .15)); fx = mix(mix(190, 212, lf), 190, rt); fy = mix(mix(470, 500, lf), FY4, rt); fo = .85 * (rt > 0 ? rt : 1 - lf); fs = 1 - .15 * lf * (1 - rt); }   // lifts away while the card is read, comes back below the fold for the scroll (B2)   // the finger lifts away while the card is read, and comes back for the scroll
+      [A.s1, A.s2].forEach(function(st){ var dg = EASE(P(t, st, st + .7)); if (t >= st - .15 && t < st + .75) { fy = FY4 - ROW * dg; fo = 1; fs = 1 - .1 * P(t, st - .15, st); ftr = 'M190,' + FY4 + 'L190,' + f2(fy); }
+        if (t >= st + .75 && t < st + 1.05) { var rb = EASE(P(t, st + .75, st + 1.05)); fy = FY4 - ROW * (1 - rb); fo = .55; fs = .85; } });
+      if (t >= A.s2 + .75) { var ex = EASE(P(t, A.s2 + .75, A.s2 + 1.25)); fx = mix(190, 330, ex); fy = mix(FY4 - ROW, 600, ex); fo = .85 * (1 - P(t, A.s2 + .8, A.s2 + 1.2)); } }
     var trK = ftr ? (t < A.fin + 1.3 ? 1 - P(t, A.fin + .9, A.fin + 1.3) : .7) : 0; $('ftr').setAttribute('d', ftr || 'M0 0'); $('ftr').setAttribute('opacity', trK.toFixed(3));
     $('fin').style.transform = 'translate(' + f2(fx) + 'px,' + f2(fy) + 'px) scale(' + fs.toFixed(3) + ')'; $('fin').style.opacity = fo.toFixed(3);
     var rp = Math.max(P(t, A.fin + .85, A.fin + 1.4), 0), rpA = rp > 0 && rp < 1 ? 1 - rp : 0; [A.s1, A.s2].forEach(function(st){ var r2 = P(t, st - .05, st + .45); if (r2 > 0 && r2 < 1) { rp = r2; rpA = 1 - r2; } });
     $('fring').style.transform = 'translate(' + f2(fx) + 'px,' + f2(fy) + 'px) scale(' + (.6 + 1.2 * EASE(rp)).toFixed(3) + ')'; $('fring').style.opacity = (rpA * fo).toFixed(3);
     // ---- the code card: grows out of the dial on "Add" (shared element), lands with its shadow; "lazy" lights; the token peels off and hops ----
-    var cg = BACK(P(t, A.add, A.add + .6), 1.2), ca = EASE(P(t, A.add, A.add + .3)), ch = EASE(P(t, A.add + .2, A.add + .6)), cOut = P(t, A.send + .05, A.send + .35), cdip = 4 * bump(t, A.peel, .3);
-    var cBack = inLoop ? 0 : EASE(P(t, A.peel + .14, A.peel + .4)) * (1 - EASE(P(t, A.pull0, A.pull1))); cg *= 1 - cBack; ca *= 1 - P(cBack, .75, 1); ch *= 1 - cBack;   // layout pass: it shrinks solid into the dial (no see-through card over the tiles)   // finish 2: its word gone with the token, the card folds back into the dial (no card left half cut at the edge); it regrows on the pull-out
-    var dcy = dialY(t), cvis = t >= A.add && t < A.send + .4 && !inLoop, cdx = mix(DCX - 270, 165 - 270, cg), cdy = mix(dcy - 456.5, 7.5, cg) + cdip, csc = mix(.1, .56, cg) * (1 - .8 * cOut);   // layout pass: grows out of the dial and docks ON the fold, across the phone (its bottom edge is the fold line): the code applies to everything below it   // finish pass: grows out of the dial straight into its slot below it (the camera is close on the dial)
-    $('code').style.opacity = cvis ? (ca * (1 - cOut)).toFixed(3) : 0;   // grows out of the dial into the big centre card (the card is the page, ref R4), is read, then shrinks into its slot by the dial
+    // the code card (one element, three lives): L3 it grows out of the dial on the close-up and docks ON the fold (the code applies to
+    // everything below it), at "further" it slides along the dock and down the rail back into the dial (A6: never over a tile); L5 it
+    // regrows out of the dial, unfolds into the four browsers (its plate stays as their tray), folds back, and becomes the paper plane
+    var DOCK = { x: 165, y: 464 }, cX = DOCK.x, cY = DOCK.y, csc = 0, cOp = 0, cTx = 1, cdip = 4 * bump(t, A.peel, .3), cg = 0;
+    if (!inLoop && t >= A.add && t < A.peel + .8) { var GB = toW(cam(A.add), DBIG.x, DBIG.y); cg = BACK(P(t, A.add, A.add + .6), 1.2); var ce = EASE(P(t, A.add, A.add + .6));
+      cX = mix(GB.x, DOCK.x, ce); cY = mix(GB.y, DOCK.y, ce); csc = mix(.12, .56, cg); cOp = cl(P(t, A.add, A.add + .15) * 1.5);
+      if (t >= A.peel + .75) cOp = 0; }   // A6: the card stays docked and leaves under the headline shelf with the camera (never shrinks over a tile); the dial regrows from its rail port
+    if (!inLoop && t >= A.every - .45 && t < A.send + .22) { var g5 = BACK(P(t, A.every - .45, A.every + .1), 1.2), e5 = EASE(P(t, A.every - .45, A.every + .1)), G5 = dialG(A.every - .45);
+      cX = mix(G5.x, DOCK.x, e5); cY = mix(G5.y, DOCK.y, e5); csc = mix(.08, .56, g5); cOp = cl(P(t, A.every - .45, A.every - .3) * 1.5); cg = g5;
+      cTx = 1 - EASE(P(t, A.every + .15, A.every + .4)) + EASE(P(t, A.so + .22, A.so + .42));   // the text leaves as the browsers unfold, returns as they fold back
+      var fo = EASE(P(t, A.send - .05, A.send + .2)); csc *= 1 - .85 * fo; cOp *= 1 - P(t, A.send + .05, A.send + .2); }
+    var cdx = cX - 270, cdy = cY - 456.5 + cdip;
+    $('code').style.opacity = cOp.toFixed(3); [].forEach.call($('code').children, function(d){ d.style.opacity = cl(cTx).toFixed(3); });
     $('code').style.transformOrigin = '50% 50%'; $('code').style.transform = 'translate(' + f2(cdx) + 'px,' + f2(cdy) + 'px) scale(' + Math.max(.01, csc).toFixed(4) + ')';
-    $('csh').style.left = f2(270 + cdx - 95) + 'px'; $('csh').style.top = f2(456.5 + cdy + 114.5 * csc - 8) + 'px'; $('csh').style.width = '190px'; $('csh').style.transform = 'scale(' + (csc / .56).toFixed(3) + ')'; $('csh').style.opacity = cvis ? (ch * (1 - cOut) * (.9 - .3 * cdip / 4)).toFixed(3) : 0;
-    var dB = (dialT(t).S - 1) / .45, shd = inLoop ? 0 : Math.max(0, EASE(P(t, A.every, A.every + .4)) * (1 - EASE(P(t, A.so - .1, A.so + .3)))); $('shade').style.opacity = shd.toFixed(3);
+    $('csh').style.left = f2(270 + cdx - 95) + 'px'; $('csh').style.top = f2(456.5 + cdy + 114.5 * csc - 8) + 'px'; $('csh').style.width = '190px'; $('csh').style.transform = 'translate(6px,4px) scale(' + (csc / .56).toFixed(3) + ')'; $('csh').style.opacity = (cOp * cl(csc / .56) * (.9 - .3 * cdip / 4)).toFixed(3);
+    var dB = 0; $('shade').style.opacity = 0;   // full pass: no full-frame shade (it greyed the hero)
     var spk = 0, sp2 = inLoop ? 0 : EASE(P(t, A.wait - .1, A.wait + .3)) * (1 - EASE(P(t, A.s1 - .45, A.s1 - .05)));
-    $('spot').style.opacity = Math.max(spk, sp2).toFixed(3); $('spot').style.height = (t > A.h3 ? 126 : 204) + 'px';   // the same spotlight then holds the near zone while each photo waits   // "never see": the stage dims round the rows below the fold (a spotlight on the waste)
-    var nsk = inLoop ? 0 : BACK(P(t, A.never + .3, A.never + .7), 1.6) * (1 - P(t, A.peel + .2, A.peel + .5)) * (1 - dB); nsk *= (1 - camAt(t).hv) * (1 - P(t, A.h1 - .25, A.h1 + .05)); $('nsee').style.opacity = cl(nsk * 1.5).toFixed(3); $('nsee').style.left = '60px'; $('nsee').style.top = '590px'; $('nsee').style.transform = 'scale(' + Math.max(.01, .62 * nsk).toFixed(3) + ')';   // the tag grows out of the outline's corner
+    $('spot').style.opacity = 0; $('spot').style.height = (t > A.h3 ? 126 : 204) + 'px';   // the same spotlight then holds the near zone while each photo waits   // "never see": the stage dims round the rows below the fold (a spotlight on the waste)
+    var nsk = inLoop ? 0 : BACK(P(t, A.never + .3, A.never + .7), 1.6) * (1 - P(t, A.peel + .2, A.peel + .5)) * (1 - dB); nsk *= P(t, A.v2 + .7, A.v2 + .8) * (1 - P(t, A.h1 - .25, A.h1 + .05)); $('nsee').style.opacity = cl(nsk * 1.5).toFixed(3); $('nsee').style.left = '60px'; $('nsee').style.top = '590px'; $('nsee').style.transform = 'scale(' + Math.max(.01, .62 * nsk).toFixed(3) + ')';   // the tag grows out of the outline's corner
     var lzK = t >= A.lz && t < A.peel + .3 ? EASE(P(t, A.lz, A.lz + .3)) : 0; $('lzw').style.boxShadow = lzK > .001 ? '0 0 0 ' + f2(3 * lzK) + 'px rgba(93,152,240,.55)' : ''; $('lzw').style.background = lzK > .001 ? 'rgba(93,152,240,' + (.18 * lzK).toFixed(3) + ')' : '';
     var lzG = inLoop ? 1 : 1 - P(t, A.peel, A.peel + .05) * (1 - P(t, A.fixE - .2, A.fixE + .1)); $('lzw').style.color = 'rgba(154,192,248,' + lzG.toFixed(3) + ')';   // finish 2: the word hands off to the token (one copy on screen), back in the code once the token has gone
     // the token: from the card's word along hops into tiles 4-7 (each drains on arrival), then dives below the frame; in L5 across the four browsers
     var LZ = { x: 270 + cdx + 92 * Math.max(csc, .3), y: 456.5 + cdy + 34.5 * Math.max(csc, .3) }, hopPts = [LZ], tokX = LZ.x, tokY = LZ.y, tokO = 0, tokS = 1, ttr = '';
     function hopTo(a, b, k2){ if (b.c1) return bz3(a, b.c1, b.c2, b, k2); var c2 = b.c || { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - 34 }; return bez(a, c2, b, k2); }
-    if (t >= A.peel && t < A.fixE + .3 && !inLoop) { var LZ0 = { x: 216.5, y: 483.3 }, UP = { x: LZ0.x, y: 562 }; UP.c = { x: LZ0.x, y: 525 }; var tk2 = [LZ0, UP], tt2 = [A.peel + .05, A.peel + .2]; for (i = 4; i < 8; i++) { var tc = tileC(i, 0), tq = { x: tc.x + 26, y: tc.y - 28 }; if (i === 4) tq.c = { x: 171, y: 566 }; if (i === 6) { tq.c1 = { x: 312, y: 570 }; tq.c2 = { x: 300, y: 668 }; } tk2.push(tq); tt2.push(HOP[i]); } tk2.push({ x: RAILX, y: 1000, c1: { x: 300, y: 690 }, c2: { x: RAILX, y: 820 } }); tt2.push(HOP[8] + .1);   // layout pass: drops through the card's lower edge (no text below the word), hops 4-5, round the right edge (never over a name or price) to 6-7, then dives down the rail
+    if (t >= A.peel && t < A.fixE + .3 && !inLoop) { var LZ0 = { x: 216.5, y: 483.3 }, UP = { x: LZ0.x, y: 562, c: { x: LZ0.x, y: 525 } }, tk2 = [LZ0, UP], tt2 = [A.peel + .05, A.peel + .2];   // full pass: hops 4-7, down the right side to 9, across to 8 (each its own beat), then a dive behind the band through 10
+      [4, 5, 6, 7, 9, 8].forEach(function(i){ var tc = tileC(i, 0), tq = { x: tc.x + 26, y: tc.y - 28 }; if (i === 4) tq.c = { x: 171, y: 566 }; if (i === 6) { tq.c1 = { x: 312, y: 570 }; tq.c2 = { x: 300, y: 668 }; } if (i === 9) { tq.c1 = { x: 338, y: 700 }; tq.c2 = { x: 338, y: 800 }; } if (i === 8) tq.c = { x: 191, y: 804 }; tk2.push(tq); tt2.push(HOP[i]); });
+      tk2.push({ x: 131, y: 1060, c1: { x: 131, y: 860 }, c2: { x: 131, y: 960 } }); tt2.push(HOP[11] + .1);
       var seg = 0; while (seg < tt2.length - 2 && t >= tt2[seg + 1]) seg++; var a0 = seg === 0 ? A.peel + .05 : tt2[seg], k3 = IO(P(t, seg === 0 ? A.peel + .1 : tt2[seg] + .02, tt2[seg + 1])); var tp2 = hopTo(tk2[seg], tk2[seg + 1], k3);
-      tokX = tp2.x; tokY = tp2.y; tokO = Math.min(1, P(t, A.peel, A.peel + .12) * 1.2) * cl((wyAt(t) + 720 / ZC + 20 - tokY) / 40); tokS = 1 + .15 * bump(t, tt2[seg + 1] - .1, .2);
+      tokX = tp2.x; tokY = tp2.y; tokO = Math.min(1, P(t, A.peel, A.peel + .12) * 1.2) * cl((bandW(t) + 20 - tokY) / 40); tokS = 1 + .15 * bump(t, tt2[seg + 1] - .1, .2);
       var segs = []; for (var s2 = 0; s2 <= seg; s2++) for (q = 0; q <= 8; q++) { var kk = s2 < seg ? q / 8 : k3 * q / 8, hp = hopTo(tk2[s2], tk2[s2 + 1], kk); segs.push(f2(hp.x) + ',' + f2(hp.y)); }
       ttr = 'M' + segs.join('L'); }
-    var brT = A.every + .55, CKX = function(j){ return { x: 90 + 113 * j, y: 450 }; };
-    if (t >= brT && t < A.every + 1.8 && !inLoop) { var bk = [LZ, CKX(0), CKX(1), CKX(2), CKX(3)], bt = [brT, A.every + .85, A.every + 1.05, A.every + 1.25, A.every + 1.45], sg = 0; while (sg < bt.length - 2 && t >= bt[sg + 1]) sg++;
+    var brT = A.every + .55, CXC = [72.6, 134.3, 196, 257.7], CKX = function(j){ return { x: CXC[j], y: 436 }; };
+    if (t >= brT && t < A.every + 1.8 && !inLoop) { var GD = dialG(brT), H0 = { x: GD.x - 8, y: GD.y + 72 * GD.S + 10 }, C3 = CKX(3); C3.c1 = { x: RAILX + 8, y: H0.y + 60 }; C3.c2 = { x: 300, y: 430 }; var bk = [H0, C3, CKX(2), CKX(1), CKX(0)], bt = [brT, A.every + .85, A.every + 1.05, A.every + 1.25, A.every + 1.45], sg = 0; while (sg < bt.length - 2 && t >= bt[sg + 1]) sg++;
       var k4 = IO(P(t, bt[sg] + .02, bt[sg + 1])), bp = hopTo(bk[sg], bk[sg + 1], k4); tokX = bp.x; tokY = bp.y; tokO = Math.min(1, P(t, brT, brT + .12) * 1.2) * (1 - P(t, A.every + 1.45, A.every + 1.65)); tokS = 1 + .15 * bump(t, bt[sg + 1] - .1, .2);
       var sgs = []; for (var s3 = 0; s3 <= sg; s3++) for (q = 0; q <= 8; q++) { var hp2 = hopTo(bk[s3], bk[s3 + 1], s3 < sg ? q / 8 : k4 * q / 8); sgs.push(f2(hp2.x) + ',' + f2(hp2.y)); } ttr = 'M' + sgs.join('L'); }
     $('tok').style.transform = 'translate(' + f2(tokX) + 'px,' + f2(tokY) + 'px) scale(' + tokS.toFixed(3) + ')'; $('tok').style.opacity = tokO.toFixed(3);
     var ttA = ttr ? (t < A.fixE + .3 && t >= A.peel ? .8 * (1 - P(t, A.fixE - .1, A.fixE + .3)) : .8 * (1 - P(t, A.every + 1.45, A.every + 1.65))) : 0; $('ttr').setAttribute('d', ttr || 'M0 0'); $('ttr').setAttribute('opacity', ttA.toFixed(3));
     // ---- L5: four browsers unfold out of the card; each gets its check as the token reaches it; the dev grows out of the last one; the card folds into a plane and flies there ----
-    for (i = 0; i < 4; i++) { var bw = $('bw' + i), b0 = A.every + i * .08, bkk = BACK(P(t, b0, b0 + .5), 1.2), bOut = inLoop ? kL : 0, bvis = t >= b0 && (t < A.loop || bOut < 1);
-      var cxB = 90 + 113 * i, k2 = EASE(P(t, A.so - .2 + i * .06, A.so + .45 + i * .06)), bdx = mix((393 - cxB) * (1 - bkk), 314 + 46 * i - cxB, k2), bdy = mix(-1 * (1 - bkk), 157, k2), bsc = mix(.15 + .85 * bkk, .4, k2);
-      bw.style.left = (40 + 113 * i) + 'px'; bw.style.opacity = bvis ? (Math.min(1, P(t, b0, b0 + .15) * 1.5) * (1 - bOut)).toFixed(3) : 0;
-      bw.style.transform = 'translate(' + f2(bdx) + 'px,' + f2(bdy) + 'px) scale(' + bsc.toFixed(4) + ')';   // four browsers unfold big out of the card, get their checks, then file into a small row
-      var ck = bw.lastChild, cT = A.every + .85 + i * .2, ckk = BACK(P(t, cT, cT + .35), 2); ck.style.opacity = cl(ckk * 2).toFixed(3); ck.style.transform = 'scale(' + Math.max(0, ckk).toFixed(3) + ')';
-      bw.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 ' + (1 + 1.5 * bump(t, cT, .4)).toFixed(2) + 'px rgba(93,152,240,' + (.08 + .6 * bump(t, cT, .4)).toFixed(3) + '),0 8px 16px -6px rgba(0,0,0,.6)'; }
-    var dvk = BACK(P(t, A.so + .3, A.so + .8), 1.3), dvO = inLoop ? kL : 0, sq = P(t, A.cat, A.cat + .4), sqa = sq > 0 && sq < 1 ? Math.sin(Math.PI * sq) * (1 - sq) : 0;
-    $('dev').style.opacity = t >= A.so + .3 ? (Math.min(1, P(t, A.so + .3, A.so + .45) * 1.5) * (1 - dvO)).toFixed(3) : 0;
-    $('dev').style.transform = 'translate(' + f2(14 * (1 - dvk)) + 'px,' + f2(-80 * (1 - dvk) + 1.5 * Math.sin(TAU * (t - A.so) / 2.2)) + 'px) scale(' + ((.3 + .7 * dvk) * (1 + .14 * sqa)).toFixed(4) + ',' + ((.3 + .7 * dvk) * (1 - .12 * sqa)).toFixed(4) + ')';
-    var stk = BACK(P(t, A.cat + .1, A.cat + .45), 1.4); $('sent').style.opacity = t >= A.cat + .1 ? (cl(stk * 1.5) * (1 - dvO)).toFixed(3) : 0; $('sent').style.transformOrigin = '100% 50%'; $('sent').style.transform = 'translateX(' + f2(20 * (1 - stk)) + 'px) scale(' + Math.max(.01, stk).toFixed(3) + ')';
-    var pa = t >= A.send + .15 && t < A.cat + .15 && !inLoop, PL0 = { x: 393, y: 458 }, PLC = { x: 290, y: 700 }, PL1 = { x: 438, y: 694 }, pk2 = IO(P(t, A.send + .3, A.cat)), ppn = bez(PL0, PLC, PL1, pk2), ppd = bez(PL0, PLC, PL1, Math.min(1, pk2 + .02));
+    for (i = 0; i < 4; i++) { var bw = $('bw' + i), b0 = A.every + .15 + i * .06, bkk = BACK(P(t, b0, b0 + .45), 1.3), mg = EASE(P(t, A.so - .1 + (3 - i) * .03, A.so + .25)), bvis = !inLoop && t >= b0 && t < A.so + .3;
+      var bx = mix(mix(DOCK.x, CXC[i], bkk), DOCK.x, mg), by = DOCK.y, bsc = mix(.2, .56, bkk) * (1 - .6 * mg);   // the card's plate unfolds into four browsers along the dock, and they fold back into it on "so"
+      bw.style.left = (40 + 113 * i) + 'px'; bw.style.opacity = bvis ? (cl(P(t, b0, b0 + .1) * 1.5) * (1 - P(t, A.so + .1, A.so + .28))).toFixed(3) : 0;
+      bw.style.transform = 'translate(' + f2(bx - 90 - 113 * i) + 'px,' + f2(by - 459) + 'px) scale(' + Math.max(.01, bsc).toFixed(4) + ')';
+      var ck = bw.lastChild, cT = A.every + .85 + (3 - i) * .2, ckk = BACK(P(t, cT, cT + .35), 2); ck.style.opacity = cl(ckk * 2).toFixed(3); ck.style.transform = 'scale(' + Math.max(0, ckk).toFixed(3) + ')';
+      bw.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 ' + (1 + 1.5 * bump(t, cT, .4)).toFixed(2) + 'px rgba(93,152,240,' + (.08 + .6 * bump(t, cT, .4)).toFixed(3) + '),4px 8px 14px -6px rgba(0,0,0,.6)'; }
+    // the dev grows out of the foot of the rail (world 320, 522) on "so"; the plane folds out of the card on "send" and flies down the rail to it
+    var dvk = BACK(P(t, A.so + .2, A.so + .6), 1.3), dvO = inLoop ? kL : 0, sq = P(t, A.cat, A.cat + .4), sqa = sq > 0 && sq < 1 ? Math.sin(Math.PI * sq) * (1 - sq) : 0, dsc = (.2 + .55 * dvk);
+    $('dev').style.opacity = t >= A.so + .2 ? (Math.min(1, P(t, A.so + .2, A.so + .35) * 1.5) * (1 - dvO)).toFixed(3) : 0;
+    $('dev').style.transform = 'translate(' + f2(320 - 438) + 'px,' + f2(mix(486, 522, cl(dvk)) - 694 + 1.2 * Math.sin(TAU * (t - A.so) / 2.2)) + 'px) scale(' + (dsc * (1 + .14 * sqa)).toFixed(4) + ',' + (dsc * (1 - .12 * sqa)).toFixed(4) + ')';
+    var stk = BACK(P(t, A.cat + .1, A.cat + .45), 1.4); $('sent').style.left = '258px'; $('sent').style.top = '460px'; $('sent').style.opacity = t >= A.cat + .1 ? (cl(stk * 1.5) * (1 - dvO)).toFixed(3) : 0; $('sent').style.transformOrigin = '60% 100%'; $('sent').style.transform = 'translateY(' + f2(8 * (1 - stk)) + 'px) scale(' + Math.max(.01, .9 * stk).toFixed(3) + ')';
+    var pa = t >= A.send + .05 && t < A.cat + .15 && !inLoop, PL0 = DOCK, PC1 = { x: 250, y: 410 }, PC2 = { x: 338, y: 398 }, PL1 = { x: 320, y: 506 }, pk2 = IO(P(t, A.send + .12, A.cat)), ppn = bz3(PL0, PC1, PC2, PL1, pk2), ppd = bz3(PL0, PC1, PC2, PL1, Math.min(1, pk2 + .02));
     var ang = Math.atan2(ppd.y - ppn.y, ppd.x - ppn.x) * 180 / Math.PI + 18;
-    $('plane').style.opacity = pa ? (Math.min(1, P(t, A.send + .15, A.send + .3) * 1.5) * (1 - P(t, A.cat - .05, A.cat + .1))).toFixed(3) : 0;
-    $('plane').style.transform = 'translate(' + f2(ppn.x) + 'px,' + f2(ppn.y) + 'px) rotate(' + f2(pk2 > 0 ? ang : 0) + 'deg) scale(' + (.5 + .5 * EASE(P(t, A.send + .15, A.send + .35))).toFixed(3) + ')';
-    var ptp = []; if (pk2 > 0) for (q = 0; q <= 14; q++) { var b3 = bez(PL0, PLC, PL1, pk2 * q / 14); ptp.push(f2(b3.x) + ',' + f2(b3.y)); }
+    $('plane').style.opacity = pa ? (Math.min(1, P(t, A.send + .05, A.send + .2) * 1.5) * (1 - P(t, A.cat - .05, A.cat + .1))).toFixed(3) : 0;
+    $('plane').style.transform = 'translate(' + f2(ppn.x) + 'px,' + f2(ppn.y) + 'px) rotate(' + f2(pk2 > 0 ? ang : 0) + 'deg) scale(' + (.5 + .4 * EASE(P(t, A.send + .05, A.send + .25))).toFixed(3) + ')';
+    var ptp = []; if (pk2 > 0) for (q = 0; q <= 14; q++) { var b3 = bz3(PL0, PC1, PC2, PL1, pk2 * q / 14); ptp.push(f2(b3.x) + ',' + f2(b3.y)); }
     $('ptr').setAttribute('d', ptp.length ? 'M' + ptp.join('L') : 'M0 0'); $('ptr').setAttribute('opacity', (pk2 > 0 && !inLoop ? .9 * (1 - P(t, A.cat + .1, A.cat + .6)) : 0).toFixed(3));
     // ---- light: the phone's rim warms brick with the waste, cools to focus blue after the fix; the stage mood follows ----
     var heat = cl(mb / 12) * (1 - fixK), cool = fixK;
     var rc = rgbA(mixC(RED, ACC, fixK)), rimC = 'rgba(' + rc.join(',') + ',' + (.35 + .45 * heat + .25 * cool).toFixed(3) + ')';
-    $('phone').style.boxShadow = 'inset -3px 0 0 ' + rimC + ',' + PHB + ',6px 0 22px -6px ' + rimC;
+    $('phone').style.boxShadow = 'inset -3px 0 0 ' + rimC + ',' + PHB + ',6px 0 22px -6px ' + rimC + ',16px 22px 40px -10px rgba(0,0,0,.6)';   // A7: the phone's cast shadow falls down right (key light top left)
     var mR = .03 + .11 * heat, mV = .08 * cool;
     $('vp').style.background = 'radial-gradient(38% 28% at 30% 46%,rgba(204,98,76,' + mR.toFixed(3) + ') 0%,rgba(204,98,76,0) 100%),radial-gradient(38% 28% at 30% 46%,rgba(93,152,240,' + mV.toFixed(3) + ') 0%,rgba(93,152,240,0) 100%),' +
       'radial-gradient(34% 22% at 76% 31%,rgba(93,152,240,' + (.08 + .015 * cyc(t, 2, 1)).toFixed(3) + ') 0%,rgba(93,152,240,0) 100%),' +
@@ -1506,13 +1544,13 @@ var PK = (function(){
     // ---- camera (#world only): a 4 % push toward the fold for "at once", back for the fix ----
     // the opening (0-3 s): close on the phone (about 3/4 of the width), down past the fold with the volleys (a small overshoot and settle),
     // back out to the stage framing (1.0) by A.pull1; after that the camera is held at 1.0 as before
-    var CM = camAt(t); $('world').style.transform = CM.z > 1.0001 ? 'translate(' + f2(CM.x) + 'px,' + f2(CM.y) + 'px) scale(' + CM.z.toFixed(5) + ')' : '';
+    var CM = cam(t); $('world').style.transform = 'translate(' + f2(270 - CM[2] * CM[0]) + 'px,' + f2(480 - CM[2] * CM[1]) + 'px) scale(' + CM[2].toFixed(5) + ')';
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     $('band').style.opacity = 1;   // layout pass: the band is structure, on in every frame (frame 0 = the loop frame)
     captions(t);
     PK.apply(t);
   }
-  function camAt(t){ var y = wyAt(t), y2 = wyAt(t + .15), hv = cl(1 - (Math.max(y, y2) - WT) / 30); return { z: ZC, x: -XS * ZC, y: -y * ZC, hv: hv, dw: 0 }; }   // the headline leaves just before a move down and comes back once the camera is home
+  // (camAt removed in the full pass: cam(t) holds the stations)
   function pullK(){ return 0; }   // no pull-out to a wide shot (layout pass)
   // impulses: each landing (imp) and each launch (launches) is a decaying kick, so the dial and the "40" react to what travels
   function imp(t){ var a = 0, tt = t >= A.loop ? 0 : t; for (var k = 0; k < PKT.length; k++) { var d = tt - PKT[k].t1; if (d >= 0 && d < .5) a += Math.min(1, d / .05) * Math.exp(-d / .12); } return Math.min(1.6, a); }

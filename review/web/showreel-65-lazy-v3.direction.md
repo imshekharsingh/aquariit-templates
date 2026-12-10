@@ -57,3 +57,19 @@ i. No CSS transform, 3D or will-change on the page layer or #hero; the page move
 - Sound: the bed from v2 (same chords and dips); cues follow the packets (see h).
 
 STILLS CHECK: pending (builder, after the local draft).
+
+## Full pass (step 2 of the $40 plan, 11 Dec): camera stations and measured targets
+Replaces "Camera: held at 1.0" above. One world, the hero never below 1.5x; a framing per beat (owner chat A1). Stations as [world centre x, y,
+zoom] in the scene (ST in lazy3.html): T [198, 392.7, 1.5] screen to the fold; B [198, 720, 1.5] past the fold; D [165, 365, 1.7] close on
+the dial; C [165, 420, 1.8] pushed in on the docked card; B2 [198, 640, 1.52] the near zone; T5 [198, 395, 1.52] the browsers.
+| line | framing (hold) | the big image |
+|---|---|---|
+| L1 | T 0-2.2 s, slide to B 2.2-2.9 s, hold B to 4.0 s | packets into the tiles; the unseen outline below the fold |
+| L2 | B -> D 4.0-4.6 s, hold D to 7.3 s | the dial swings off the rail to the frame centre, 300 px wide; number 183 px at 1080 (44 css font x 1.225 x 1.7); the volley runs out of its head down the rail, 0.05 s apart |
+| L3 | D -> C 7.3-8.0 s, hold C to 9.6 s; C -> B 9.6-10.3 s, hold B to 11.5 s | the dial turns into the code card (docked on the fold, 472 px phone); the token hops 4, 5, 6, 7, 9, 8 one at a time; the card leaves under the headline shelf |
+| L4 | B -> B2 11.5-12.1 s, hold B2 to 14.4 s | the near zone at the frame centre; the finger drags the page twice; one packet per near load |
+| L5 | B2 -> T5 14.4-15.0 s, hold T5 to 18.8 s; loop to T | the card regrows out of the dial, its plate unfolds into four browsers, checks right to left; folds back; plane down the rail to the dev at the rail foot |
+Composition (phone + rail, world 34-362) is centred; gutters measured on every frame 0-19.4 s: 16 px or more for the phone, dial, rings, card,
+chips, dev and "sent" (the finger enters from the edge for 0.1 s). Headline shelf 0-198 px and caption band 720-786 px are structure (the world
+passes behind both); under the band the page sinks into the ground (A8). Light: key top left (phone and dial cast shadows down right), a sand
+pool behind the phone, a cool rim on the right.
