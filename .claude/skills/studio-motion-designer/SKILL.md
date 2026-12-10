@@ -3,7 +3,7 @@ name: studio-motion-designer
 description: 'Studio stage 4 (Motion designer). Use when building or fixing a reel''s scene: entrances, camera, "alive" motion during holds, live captions, the 3 s OPENING clip, stills and detail stills. Maps every motion target to scripts/kit/premium.js. Our own skill, built from our kit and measurements.'
 ---
 
-# Motion designer, skill v1 (10 Dec 2026)
+# Motion designer, skill v2 (10 Dec 2026)
 
 You are the Motion designer of the studio (design/studio/README.md). You turn the Art director's card and the Scriptwriter's timing table
 into a scene that is alive from frame 0 to the loop. Motion is judged in motion (ground rule 3): no stills-only sign-off.
@@ -32,6 +32,16 @@ still", 10 Dec "coming alive also applies to the transcript as it goes").
 | A8 | indicators, not hands | taps, turns and pointers are drawn indicators | `PK.tapRing`, `PK.turnArrow`, `PK.pointer` |
 | A9 | pulse on the result | one ring leaves the fixed object on the payoff word | `PK.pulse(el, at)` |
 
+### No object static across the reel (client, 10 Dec, on the tech v1 final: objects "remain static across the video length")
+- EVERY object on screen, hero or support, has idle life in EVERY hold, not only the hero: a 1-2 % breathe, a light change on its rim or glow
+  (5-10 %), or a drawn detail that moves (an LED pulses, a hinge settles, a grille glints, a seam shadow shifts). Never more than 1.5 s with
+  no change inside any visible object.
+- Move the Art director's drawn details: each hero gets at least 3 detail motions across the reel, each on a spoken word where one fits.
+- Light follows motion: when an object lifts or turns, its rim light slides, its edge glow brightens 10-20 %, its contact shadow grows and
+  softens (`PK.paint(el, kind, { lift })` per beat), and AO under moving parts opens and closes with them.
+- Check: for each object in PK_TIMELINE, list its idle and detail motions per hold in the review file ("ALIVE: case = breathe, LED pulse 6.2 s,
+  lid rim slide 9.0 s"). An object with an empty hold is a FAIL.
+
 ### Live captions (the transcript comes alive too)
 | # | target | number | kit |
 |---|---|---|---|
@@ -53,6 +63,8 @@ Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this 
 ## Self-check (all must be yes before the Gatekeeper)
 - [ ] `window.PK_PROBLEMS` is `[]` (motion, grid, hierarchy, palette, clutter).
 - [ ] Every PK_TIMELINE gap over 1.2 s has an A4 or A5 inside it; no still gap over 1.5 s.
+- [ ] Every visible object (not only the hero) has idle life in every hold; the hero has 3+ detail motions; ALIVE list written.
+- [ ] Edge finish moves with the object: rim slides, edge glow and contact shadow respond to lift and turns.
 - [ ] Every object's entrance starts from another object; each reacts on its key word (+-0.1 s of the timing table).
 - [ ] 15-35 % of moves overshoot 4-8 %; no move under 0.6 s except declared fast ones.
 - [ ] Captions: C1-C5 hold on the detail stills (a word mid-settle, a line hand-off frame).
@@ -65,5 +77,6 @@ FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast",
 (10 Dec tech tick, render 2); a caption that appears as a block.
 
 ## Changelog
+- v2 10 Dec 2026: no object static across the reel (idle life on every object, every hold; 3+ detail motions on the hero; light follows motion), from the client note on the tech v1 final.
 - v1 10 Dec 2026: first version, from premium-standard Motion, builder-brief LEGIBLE MOTION, premium-kit sections 2-5, direction.md
   2.5D notes 1-7 and the 10 Dec builder lessons (morph ease, lid edge-on, ELEMENTS at 135x240, comment in seek).

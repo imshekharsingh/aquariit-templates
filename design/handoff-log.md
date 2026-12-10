@@ -3039,3 +3039,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - design/studio/scorecard.md: 10 Dec filled for 65-lazy, tech-ear-note, c3-map-heads-up. Weakest: Scriptwriter (19 points, 14 drafts lost to pace) and Producer (11: two unasked skips, a render before its gate, a VIBRANCY waiver); Motion designer close third (11).
 - design/studio/daily.md: each evening the weakest stage gets one measurable skill line; one line to the client. Pointers in CLAUDE.md Index, runbook-studio, builder-brief.
 - Open: design/workflow.md (ground rule 6) does not exist yet; design/alive-study-10dec.md was not on main at setup time, so the ALIVE table is from our own refs and rules; fold the study in as Motion designer v2.
+
+## 10 Dec 2026, evening - studio skills v2: client note on the tech v1 final (via the owner chat)
+- studio-art-director v2: colour with intent (support accent = ground rule 4's support colour, warm key / cool fill), detailed drawing (hero 6+ drawn details, support 3+), edge finish (rim, edge glow, contact shadow, AO, depth) with numbers.
+- studio-motion-designer v2: no object static across the reel (idle life on every object in every hold, 3+ detail motions on the hero, light follows motion).
+- Scorecard: tech v1 best of 10 Dec; its gaps booked to Art director and Motion designer. Ranking now Scriptwriter 19, Motion designer 13, Art director 12, Producer 11.
