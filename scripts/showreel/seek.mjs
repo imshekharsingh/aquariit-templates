@@ -45,11 +45,17 @@ if (cues && PI === 0) writeFileSync(base + '.cues.json', JSON.stringify(Object.a
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS * K), '-c:v', 'mjpeg', '-i', '-',
   ...(vf.length ? ['-vf', vf.join(',')] : []), '-r', String(FPS), '-c:v', 'libx264', '-preset', LITE ? 'ultrafast' : 'slow', '-crf', DRAFT ? '20' : PREVIEW ? '23' : '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
 const done = new Promise((ok, no) => ff.on('close', (c) => c === 0 ? ok() : no(new Error('ffmpeg exited ' + c))));
+// capture.forceRaster (opt-in per config, 11 Dec 2026; web 65-lazy-v3: CI's Chromium kept stale tiles after moves, ghost plates and an old ground
+// tile): before each screenshot the device scale factor is nudged 1 % and set back, which re-rasters every tile at the real scale. Off by default.
+const FORCE = !!(R.capture && R.capture.forceRaster), DSF = (PREVIEW ? 360 : DRAFT ? 540 : 1080) / W, cdp = FORCE ? await p.context().newCDPSession(p) : null;
+const raf2 = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+async function fresh(){ for (const d of [DSF * 1.01, DSF]) { await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: d, mobile: false }); await raf2(); } }
 const SUBJ = [], PANES = [];
 for (let i = F0; i < F1; i++) {
   for (let j = 0; j < K; j++) {   // K sub-frames spread over the open shutter, centred on the frame's time
     const t = Math.min(DUR, Math.max(0, (i + (K > 1 ? SH * (j / (K - 1) - .5) : 0)) / FPS));
     await p.evaluate((t) => window.seek(t), t);
+    if (FORCE) await fresh();
     const jpg = await p.screenshot({ type: 'jpeg', quality: LITE ? 85 : 95 });
     if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
   }
