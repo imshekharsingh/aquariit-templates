@@ -33,7 +33,7 @@ brief or review note that conflicts with them is changed, not followed.
 
 ## 4. Colour has depth
 - No flat grey grounds and no drained objects. One lead colour plus one support colour that suits it, used with a strong value range.
-- "One accent" means no rainbow, not "no colour". The colour check (VIBRANCY) must pass without a waiver.
+- "One accent" means no rainbow, not "no colour". The colour check (HARMONY, design/colour-system.md section 6) must pass without a waiver; it cannot be waived (10 Dec 2026: it replaced the VIBRANCY saturation floor, and a VIBRANCY waiver now counts for nothing).
 
 ## 5. One reviewer list per round, at most two rounds
 - The independent reviewer judges each stage first and writes ONE consolidated fix list. The builder applies all of it, re-checks the locked list, and

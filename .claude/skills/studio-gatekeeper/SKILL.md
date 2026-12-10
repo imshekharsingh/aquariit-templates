@@ -18,10 +18,10 @@ check could have caught. Draft cap: 1 draft + 1 retry per reel (CLAUDE.md), 3 at
 4. **Preflight BEFORE the draft**: `node scripts/preflight-all.mjs <name> --write`. Its TEXT-CLEAR finds what stills checks miss (a card edge
    over a label, a ring on text, text near a screen corner); fixing them after the draft makes its fingerprint stale (10 Dec, twice).
 5. **Draft** (scripts/draft.mjs / Actions Draft). On FAIL, book the fault to its stage (PACE, pause, ENDING -> Scriptwriter; FLICKER, POP,
-   DEAD, ELEMENTS -> Motion designer; N5, N14, SOUND, masked word -> Sound designer; VIBRANCY, LOOK, GRADE, HUE -> Art director) and send the
+   DEAD, ELEMENTS -> Motion designer; N5, N14, SOUND, masked word -> Sound designer; HARMONY, LOOK, GRADE, HUE -> Art director) and send the
    fix to that stage's skill, not to a guess. If the artifact host is blocked, read the job log via `gh api .../actions/jobs/<id>/logs`.
 6. **Waivers**: you never write one. You write an ASK: check, reading, why it is safe, which LOCKED line it touches. A waiver that would break
-   a ground rule (e.g. VIBRANCY, ground rule 4) is not asked: the look is fixed instead.
+   a ground rule (e.g. HARMONY, ground rule 4: it cannot be waived) is not asked: the look is fixed instead.
 7. **Render gate**: run `node scripts/review-gate.mjs <name>` locally with the waivers in place. Only on a pass write
    `GATE: READY TO RENDER <fingerprint>` and send the owner chat: draft run id, fingerprint, config path (one line).
 
