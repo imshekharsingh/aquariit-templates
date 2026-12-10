@@ -18,3 +18,4 @@
 | 2026-12-09 | tech | showreel-tech-ear-note | evening builder to stills (reel budget $12-18, tonight cap about $9) | about 8 (estimate) | Nothing Ear (note) news pick, CLEAR script, scene + config + captions (hidden), direction card, stills + detail stills; no draft, no render |
 | 2026-12-09 | web | showreel-65-lazy | evening builder to stills (client-approved $12-18, tonight cap about $8) | about 7 (estimate) | script, scene with the premium kit, stills and detail sheets; no draft dispatched; staged only |
 | 2026-12-09 | c3 | showreel-c3-map-heads-up | evening builder for Thu 10 (client-approved $12-18; tonight cap about 8) | about 6 (estimate) | CLEAR script, scene on the premium kit with a location puck (no hand), stills + detail stills; no draft dispatched (staged only) |
+| 2026-12-10 | web | showreel-65-lazy | reviewer, draft and final passes (cap $3) | about 2.5 (estimate) | draft review FIX (5 items), final CRITIC: READY (v1); captions hidden false |

@@ -94,3 +94,12 @@ DRAFT REVIEW: FIX (5 items, all fixable before the one render, no change to stor
 4. 10.8-11.1 s (headline swap "loading=lazy" -> "Loads when near") and the same at 13.8 s, 19.0 s: the old line is clipped at the top and shows as a sliver at 6-10 % y (inside the top 12 %). Fade the old line to 0 over the first 40 % of its slide-out so no clipped text is ever visible; keep 0.18 s out, 0.25 s in.
 5. 19.0-19.4 s: the last frame must equal frame 0 (target g): at 19.3 s all photos are grey placeholders and the meter reads 0.2 MB, frame 0 shows the mug loaded and 0.6 MB (frame 0 will change with item 1: set the end state to the same values).
 Not a fix: the headline stays at 100 px (N4 waived, client 7 Dec); the 1.2 s with only the 2 % drift after the -75 % card lands (15.9-17.0 s) is under the 2 s limit.
+
+## Reviewer (final, 10 Dec)
+Judged the final MP4 (fetched from R2, 1080 x 1920, 19.4 s, run 48472701556): 1 fps sheet, phone-size frames at 0 / 1.9 / 5.2 / 8.2 / 11.9 / 13.9 / 15.8 / 19.3 s, a 10 fps strip across 17.0-17.9 s.
+Draft fixes: 1 mood: PARTLY. Frame 0 now has the meter racing (2.2 MB, red rows from the first frame); the red/violet ground tint is still very subtle at 360 px (ground reads near-identical at 1.9 and 8.2 s). Accepted, not blocking. 2 card: done (glossy top band and rim, page dim lighter, card and chip read as one object). 3 separation: done (visible contact shadow, vignette, pair sits on the ground). 4 headline swaps: done (no clipped sliver at 11.9 / 13.9 s). 5 loop: done (19.3 s = frame 0: Mug/Fern, 2.2 MB, 3/40, red rows).
+FLICKER WARN at 17.48 s (7.0): NOT a glitch. The strip shows the declared page scroll back up (Clock/Lamp rows slide up to Mug/Fern over about 0.6 s with the meter frozen at 3.0 MB), a continuous move of the same page, not a snap; 0.25 s, 0.75 s (the pour) and 10.55 s (the reload drain) are the declared fast moves. Not blocking. Note: this scroll-up is quicker than the calm 0.75 s steps; consider 0.75 s next time.
+Story, numbers (12.0 -> 3.0 MB, -75 %), captions, safe zone and the send line are right on the frames; the aiLabel false is right (drawn UI).
+PREMIUM: 7/10. COMPOSITION: 7/10 (one axis, one violet accent, device pair with rim, shadow and glass, light pill; sits just next to mini-ports, which still wins on glow and scale).
+ENHANCE: make the red heat glow and the violet cool-down strong enough to read at 360 px (the beats should read as three moods of one palette).
+CRITIC: READY (v1)

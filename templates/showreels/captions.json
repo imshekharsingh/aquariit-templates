@@ -5069,7 +5069,7 @@
    "source": "plan",
    "wordsPerS": 2.4
   },
-  "hidden": true
+  "hidden": false
  },
  "showreel-c3-map-heads-up": {
   "channel": "c3",
