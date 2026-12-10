@@ -135,3 +135,21 @@ Measured on the new .style.png (linear luminance, 1080 x 1920; area means) and .
 6. Bottom third: no text or object added; the floor at y 1450-1500 reads 0.020 (target 0.015+, round 1 0.013 by my reading, the critic's 0.008); cool horizon 1 px #7fb2ff at 10 % at y 1215. y 1500-1920 mean 0.0074 (round 1 0.0070): the light ends at about y 1500, as the critic asked.
 LOCKED: 11 of 11 hold (case 130-950 px, lid top y 760, body bottom y 1300-1304; caption pill 1384-1476; one red; chip in its lane; 3-layer shadow).
 STYLE FRAME round 2: ready for the critic's re-check (one look on the new .style.png and .look.jpg).
+
+## LOOK RE-CHECK (critic, 10 Dec 2026, commit 9dfe70d)
+Measured on the re-shot .style.png (linear luminance) and .look.jpg at 360 px.
+1. Detail at 360 px: DONE. The grilles show their holes; the label, LED, port, buds in the lid and seam can be named at 360 px (6). The hinges are still faint (see carry B).
+2. Lid: DONE. The hard-edged box at x 700-930 is gone; the reflection reads as a soft band.
+3. Lit floor: DONE. Pool 0.073 vs side 0.0099 = 7.4x (target 0.056 and 5.6x); shadow core 0.011; the reflection reads under the case at 360 px.
+4. Label: DONE. Ruling on the deviation: ACCEPT #474d58 at weight 500 plus a 0.8 px stroke. It is darker than asked, so the contrast is higher (5.5:1 vs 4.1:1), it reads as engraved at 360 px, and it breaks no locked line. Keep the stroke at 0.8 px or less so it does not bloom on the draft's encode.
+5. Arc clearance: MISSING (polish). The left red arc still meets the S ring (and its lower end the L ring) with no gap.
+6. Bottom third: DONE. The floor at y 1450-1500 reads 0.029 (target 0.015 or more).
+LOOK RE-CHECK (critic, 10 Dec): PREMIUM -/8/7 /10 (still), COMPOSITION 8/10; LOCKED: 11 of 11 hold on the still.
+VERDICT: LOOK OK TO BUILD.
+Carried into the build, checked at OPENING (no new round): A. 8 px clear between each arc and every speaker ring (item 5); B. hinge knuckles and seam get the 2 px highlight at 70 % so they read at 360 px, as in fix 1.
+
+## OWNER CHAT (10 Dec): carry C, the client's live-transcript note
+The client, 10 Dec: "Coming alive also applies to transcript as it goes", and they pointed again at "the lamps light up in turn as the route reaches them; captions rise in word by word as they're spoken". So in the build:
+C. Captions rise in WORD BY WORD, each word at its own spoken onset (from voice.at word timings, within 1 frame), 0.25-0.3 s rise of 8-12 px with opacity 0 -> 1; the key word lands red with its 3 px rise; a word never shows before it is spoken. Not line by line.
+D. Cause and reaction in sequence: when an action travels (a word-dot along an arc, a press), each object it reaches reacts in turn, on arrival (within 2 frames), never all at once.
+Checked by the critic at OPENING and DRAFT.
