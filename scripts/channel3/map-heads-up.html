@@ -74,7 +74,7 @@ body:not(.ctx) #topband{display:none}
 .stv .end .w i{display:inline-block;font-style:normal}
 .stv .e1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#17150F}
 .stv .e2{font:italic 400 88px/1 'Instrument Serif',Georgia,serif;color:#2348E0;letter-spacing:-.02em;margin-top:-4px}
-.stv .qm{position:absolute;left:0;top:0;font:italic 400 64px/1 'Instrument Serif',Georgia,serif;color:#D93A22;transform-origin:50% 90%}
+.stv .qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#D93A22;transform-origin:50% 90%}
 .stv .chipS{position:absolute;left:336px;top:500px;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
 .stv .chipS b{color:#D93A22;font-weight:700}
 .stv .mg{position:absolute;left:57px;top:276px;width:426px;height:208px;border-radius:16px;overflow:hidden;pointer-events:none}
@@ -1469,7 +1469,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function f1(v){ return (+v).toFixed(1); }
   var IO = E.inOut3, OUT = E.out3, EZ = PK.EASE;
   // a map point: world -> print (rotated by th degrees about the print centre; th 180 = north up, th 0 = heads-up)
-  function mp(w, th){ var a = th * Math.PI / 180, dx = (w[0] - W0[0]) * MS, dy = (w[1] - W0[1]) * MS; return [MC[0] + dx * Math.cos(a) - dy * Math.sin(a), MC[1] + dx * Math.sin(a) + dy * Math.cos(a)]; }
+  // while the print turns it shrinks just enough to stay whole inside the frame (no corner of the park is cut off mid-turn)
+  function fitK(th){ var a = th * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), w = TILE.w * MS + 8, h = TILE.h * MS + 8; return Math.min(1, 418 / (w * c + h * s), 200 / (w * s + h * c)); }
+  function mp(w, th){ var a = th * Math.PI / 180, k = MS * fitK(th), dx = (w[0] - W0[0]) * k, dy = (w[1] - W0[1]) * k; return [MC[0] + dx * Math.cos(a) - dy * Math.sin(a), MC[1] + dx * Math.sin(a) + dy * Math.cos(a)]; }
   function defs(id){ return '<defs>' +
       '<linearGradient id="lawn' + id + '" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#cdd8ab"/><stop offset=".6" stop-color="#bcc99a"/><stop offset="1" stop-color="#aebd8c"/></linearGradient>' +
       '<linearGradient id="grav' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecda"/><stop offset="1" stop-color="#e6dbc2"/></linearGradient>' +
@@ -1589,9 +1591,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the camera: in on the board for "north at the top", out for "you face south" (both pucks in frame), a slow creep while the map turns,
     // in again while the print turns, out as the end line rises, then along the paper to the next sign (frame 0)
     MOVES = [
-      [A.map2 - .2, .75, 270, 461, 1.07, 'inOut3'],
+      [A.map2 - .2, .75, 270, 472, 1.04, 'inOut3'],
       [A.but - .15, .7, 270, 480, 1.0, 'inOut3'],
-      [A.turn3 - .25, .75, 270, 461, 1.07, 'inOut3'],
+      [A.turn3 - .25, .75, 270, 472, 1.04, 'inOut3'],
       [A.top3 - .55, .7, 270, 480, 1.0, 'inOut3'],
       [A.pan, 1.1, 270 + OFFB, 480, 1.0, 'inOut3'] ];
     // sound: no cue in the 0.6 s before a sentence (lesson 9 Dec)
@@ -1616,7 +1618,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     c({ t: A.pan, k: 'swish', d: .45, g: .14, x: 400, r: .5 });
     // the premium kit: one light sweep across the map's glass on "map" (sentence 3), one across the gate on "gate"; the "Facing south"
     // chip grows out of the puck on "south" and goes back into it as the map turns
-    PK.sweep(SA.mg, A.map3 - .05, { d: .8, alpha: .6, color: '255,252,240' });
+    PK.sweep(SA.mg, A.map3 - .05, { d: .8, alpha: .45, color: '255,252,240' });
     PK.sweep(SA.gb, A.gate, { d: .7, alpha: .6, color: '255,252,240' });
     PK.growFrom(SA.jm, SA.chip, { land: A.south + .3, d: .75, out: A.turn3 - .1, outD: .6 });
     window.HOLDS = [];
@@ -1637,7 +1639,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     return [x, y, ph, sx]; }
   function draw(D, t, live){ var id = D.id, T = live ? t : 0;
     var th = 180 * (1 - IO(P(T, A.turn3, A.turn3 + .9)));   // the map print: north up (180) -> heads-up (0) on "Turn"
-    D.mapc.setAttribute('transform', 'translate(' + MC[0] + ' ' + MC[1] + ') rotate(' + th.toFixed(2) + ') scale(' + MS + ') translate(' + (-W0[0]) + ' ' + (-W0[1]) + ')');
+    D.mapc.setAttribute('transform', 'translate(' + MC[0] + ' ' + MC[1] + ') rotate(' + th.toFixed(2) + ') scale(' + (MS * fitK(th)).toFixed(4) + ') translate(' + (-W0[0]) + ' ' + (-W0[1]) + ')');
     // trees settle in from frame 0 (the park finishes building while the fault plays)
     for (var i = 0; i < D.trees.length; i++) { var tr = TREES[i], kt = EZ(P(T, -.1 + i * .08, .55 + i * .08)), sc = .7 + .3 * kt; D.trees[i].setAttribute('transform', 'translate(' + tr[0] + ' ' + tr[1] + ') scale(' + sc.toFixed(3) + ') translate(' + (-tr[0]) + ' ' + (-tr[1]) + ')'); D.trees[i].setAttribute('opacity', (.35 + .65 * kt).toFixed(3)); }
     // the walker and its cone, the turn arrows and the rings
@@ -1692,12 +1694,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // labels stay upright while the print turns (as on a real heads-up map); 20+ css px = 40+ at 1080
     var lab = function(w, txt, sz, col, bg){ var p = mp(w, th), wd = txt.length * sz * .56 + 14; return (bg ? '<rect x="' + f1(p[0] - wd / 2) + '" y="' + f1(p[1] - sz * .72) + '" width="' + f1(wd) + '" height="' + f1(sz * 1.36) + '" rx="' + f1(sz * .5) + '" fill="rgba(251,247,238,.92)" stroke="rgba(23,21,15,.25)" stroke-width="1"/>' : '') +
       '<text x="' + f1(p[0]) + '" y="' + f1(p[1] + sz * .36) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="' + sz + '" fill="' + col + '">' + txt + '</text>'; };
-    var lk = EZ(P(T, .1, .75)), lb = '<g opacity="' + lk.toFixed(3) + '">' + lab([418, 529], 'Gate', 18, INK, true) + lab([270, 626], 'You are here', 20, INK, true) + lab([CX, CY + 24 * cs + 14], 'N', 22, RED, false) + '</g>';
+    var lk = EZ(P(T, .1, .75)) * (1 - .9 * Math.sin(Math.PI * P(T, A.turn3, A.turn3 + .9))), lb = '<g opacity="' + lk.toFixed(3) + '">' + lab([418, 529], 'Gate', 18, INK, true) + lab([270, 626], 'You are here', 20, INK, true) + lab([CX, CY + 24 * cs + 14], 'N', 22, RED, false) + '</g>';
     D.labels.innerHTML = lb;
     D.arc.innerHTML = '';
     // the "?" over the puck after the bump, wobbling; it leaves as the puck walks back
     var qk = live ? E.back(P(t, A.qm, A.qm + .45), 1.4) * (1 - IO(P(t, A.back - .2, A.back + .2))) : 0, wob = live ? 6 * Math.sin(t * 4.2) : 0;
-    D.qm.style.left = '156px'; D.qm.style.top = '488px'; D.qm.style.opacity = qk > 0 ? 1 : 0; D.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
+    D.qm.style.left = '166px'; D.qm.style.top = '480px'; D.qm.style.opacity = qk > 0 ? 1 : 0; D.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the hook: on screen from frame 0, "wrong" swells on its word; it rides up off the frame on the pushes and leaves for good on "Turn";
     // the end line "Turn the map / your way." rises word by word in its place on "top", "way", "face" (sentence 3) and stays to the end
     var hout = live ? IO(P(t, A.turn3 - .3, A.turn3 + .25)) : 0;
