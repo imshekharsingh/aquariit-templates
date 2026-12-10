@@ -1238,7 +1238,7 @@ var PK = (function(){
     A.txt = Math.max(A.pan + 1.6, at('text', 1, 13.0) - .2);
     // WRITTEN (S5): the words now land in the transcript (rows 3 and 4 write themselves); a sweep on "every word"; the tick draws on "written"
     A.ch4 = (S[4] || 14.28) - .3; A.listen = Math.max(A.txt + .9, A.ch4 - .2); A.r2 = Math.max(A.txt + 1.6, at('listen', 1, 14.6) - .2); A.r3 = A.r2 + .8;
-    A.every = Math.max(A.r2 + .2, at('every', 1, 15.2) - .1); A.tick = Math.max(A.r3 + .7, at('written', 1, 16.0) - .1);
+    A.every = Math.max(A.r2 + .2, at('every', 1, 15.2) - .1); A.tick = Math.max(A.r3 + .7, V.end + .3);   // the tick draws 0.3 s after the last word ends (draft 9: a cue on "written" masked it)
     A.quiet = A.tick - .2; A.loop = Math.min(Math.max(A.tick + 1.15, DUR - .85), DUR - .75);
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
     var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
@@ -1281,7 +1281,7 @@ var PK = (function(){
     KM.cue({ t: A.pan - .4, k: 'riser', d: .45, g: .13, p: -.2 }); KM.cue({ t: A.pan, k: 'move', d: .8, g: .24, dir: 1, x: 290, x2: 290, r: .22 }); hero(A.pan + .78, { tk: 'click', tg: .14, bg: .15, x: 290 });
     hero(A.txt + .75, { tk: 'snap', tg: .15, tp: 5, bg: .12, x: 260 });
     [0, 1].forEach(function(i){ var t0 = [A.r2, A.r3][i]; KM.cue({ t: t0, k: 'swish', d: .7, g: .08, p: .6, x: 160, x2: 400 }); micro(t0 + .7, 380, 18 + i * 2, .07); });
-    KM.cue({ t: A.tick + .95, k: 'hit', g: .2, p: .6 }); KM.cue({ t: A.tick + .93, k: 'resolve', g: .24, x: 420, r: .3, notes: [57, 64, 69, 76] });
+    KM.cue({ t: A.tick + .6, k: 'hit', g: .2, p: .6 }); KM.cue({ t: A.tick + .58, k: 'resolve', g: .24, x: 420, r: .3, notes: [57, 64, 69, 76] });
     KM.cue({ t: A.loop, k: 'move', d: .55, g: .2, dir: -1, x: 290, x2: 290, r: .22 }); micro(A.loop + .55, 290, 16, .07); KM.cue({ t: DUR - .5, k: 'swish', d: .45, g: .1, p: -.3, x: 290 });
     KM.declare(0, 1.6, 'build'); KM.declare(A.lid, A.lid + 1.1, 'turn'); KM.declare(A.shut, A.shut + 1.0, 'turn'); KM.declare(A.dimOut, A.dimOut + .4, 'drawOut'); KM.declare(A.loop, DUR, 'loop');
     KM.mark($('case'), 'tree', 'the build clicks, the hinge, the buds snap, the press, the light blip, the mic ticks, the panel move and click, the morph snap, the tick hit');
@@ -1302,6 +1302,9 @@ var PK = (function(){
         if (c.t >= s1 - .6 && c.t < s1) { c.t = +s1.toFixed(3); }
         else if (c.t > e0 && c.t < s1 - .6) { c.g = +((c.g || .1) * .12).toFixed(4); if (c.d) c.d = Math.min(c.d, Math.max(.1, s1 - .6 - c.t)); }
         else if (c.t <= e0 && c.d && c.t + c.d > e0 + .15) c.d = +Math.max(.1, e0 + .15 - c.t).toFixed(3); } });
+      // the payoff word stays clear: no effect starts on the last word or in the 0.3 s after it, and none runs into it (draft 9)
+      var LW = V.words[V.words.length - 1], w0 = LW.s - .15, w1 = LW.e + .3;
+      window.CUES.cues.forEach(function(c){ if (c.t >= w0 && c.t < w1) c.t = +w1.toFixed(3); else if (c.t < w0 && c.d && c.t + c.d > w0) c.d = +Math.max(.1, w0 - c.t).toFixed(3); });
       var bed = window.CUES.bed; if (bed) { bed.dips = (bed.dips || []).concat(WS.slice(1).map(function(s1, k3){ return [+(WE[k3] + .05).toFixed(2), +s1.toFixed(2), 10]; })); } }
   }
   function letters(h){ return h.replace(/(<[^>]+>)|([^<])/g, function(m, tag, ch){ return tag || '<span class="lt" style="display:inline-block;white-space:pre">' + ch + '</span>'; }); }

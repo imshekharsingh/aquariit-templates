@@ -133,7 +133,8 @@ DRAFT 7 (run 48472774699): PACE PASS (2.65 words/s overall, all sentences ok, pa
 18. Element sound (web): PASS: ELEMENT SOUND: 146 of 146 animated elements have a cue (100%): ok
 
 PREMIUM: animation 7.5/10 (t 2.7-4.0 the lid swings slowly through edge-on, t 11.1-12.0 the card rises as the case steps back, letter-by-letter titles), cleanliness 7.5/10 (one red, 1 px rims, 3-layer shadow, no CSS blur on outlines; the word lane crosses the lid corner once near 9 s), premium 8/10 (style frame approved 8/10 by the owner chat; finish pass applied)
-PREFLIGHT-ALL: PASS 782c3862 (showreel-tech-ear-note, 22 s)
+DRAFT 9 (run 48474345720, 782c3862): FAIL on ENDING only (the last word heard as "writ." 0.30). Draft 10: the tick draws 0.3 s after the last word, and no effect starts on the last word or in the 0.3 s after it (any effect running into it is cut short); the payoff hit and chord at tick + 0.6 s.
+PREFLIGHT-ALL: PASS 5de5e2e5 (showreel-tech-ear-note, 22 s)
 
 ## CRITIC PASS 1 (reviewer, 10 Dec)
 Draft 8 reviewed (run 48473622588, DRAFT: PASS 88fbbfcf); draft 9 checked on the 3 changed moments (run 48474345720, 1:1 frames, 5 fps).
