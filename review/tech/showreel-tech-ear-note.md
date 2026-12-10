@@ -111,3 +111,26 @@ DRAFT 6 (run 48462598277): FAIL. PACE: every sentence ok (3.80 / 3.94 / 2.98 / 3
 Next fixes (for the Fri confirming draft): line 5 at about 13.85 s (payoff pause about 1.4 s); the arcs fade out while they retract (no hard start of the retract at the mic end).
 Draft 7 (owner chat, back on for 10 Dec): line 5 at 13.85 s (payoff pause about 1.4 s), reel 17.3 s (last word about 1.45 s before the end), the voice arcs fade as a group over 0.6 s before they retract unseen. Local motion draft PASS, stills clean, PK_PROBLEMS empty.
 DRAFT 7 (run 48472774699): PACE PASS (2.65 words/s overall, all sentences ok, pauses within limits). FAIL ENDING: the recogniser did not hear the last word "written" (it heard "writ." at 0.23); FAIL FLICKER 7.8 at 10.93 s: the case starting to step back as the card slides out (a hard ease start). Fixes on claude/tech-ear-note-d7fix: the case steps back on a sine ease over 1.0 s; the payoff hit and chord move 0.35 s later, off the last word. Local motion draft PASS.
+
+## Mandatory gate (builder, 10 Dec, draft 9 scene)
+1. Topic: PASS: anyone in meetings feels it in 1 s (the words fly off and dissolve); not done before (captions.json has no Nothing, recorder or meeting-notes reel); lane 4 news, a physical product that changes (lid, buds, record, card)
+2. Frame 0: PASS: SUBJECT FILL 57% at frame 0; HOOK: clear of the subject; frame 0 shows the fault already happening (a meeting word flying off a speaker and dissolving past the case)
+3. Safe zone: PASS: SAFE ZONE: ok (stills.mjs, all 29 frames; (no text above 12 % or below 82 %, the right 11 % clear); the speaker column shrinks in place, never past the left margin)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR: ok (preflight-all)
+5. Motion: PASS: STATIC STRETCH: none (least change 2.1, median 3.9)
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; every line shown and finished on the stills (caption pill in the preset band 71.5-77 %)
+7. Voice: PASS: PREFLIGHT voice fits (41 words, ends about 16.2 s of 17.3 s); real voice draft 7: PACE PASS, 2.65 words/s overall, every sentence 2.98-4.12 words/s
+8. Sound: PASS: element sounds on the build, hinge, buds, press, mics, waves, panel, morph, tick and loop; bed dipped in each breath; draft 7 SOUND PASS (21 element sounds), LOUD -14.0 LUFS
+9. Payoff: PASS: the finished transcript with the tick at about 15.8 s and "Written." held; the caption ends on a send line
+10. Facts: PASS: Nothing, Ear (note) + Essential product page, confirmed through the Sources workflow (runs 48441236366, 48441161262): case record button, two mics, up to 16 ft (on screen "Up to 16 ft."), Essential transcripts; no date; npm run check passes
+11. Post data: PASS: captions.json entry with channel tech, postOn 2026-12-10, postAt 14:00, concept, 7 keywords, 5 hashtags, fact-checked caption
+12. Review file: PASS: items 1-11 above all PASS with their readings; direction card STILLS CHECK APPROVED; PREMIUM line filled
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0 (declared: build, lid turn, lid shut, drawOut, loop)
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 87%
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): PASS: ELEMENT SOUND: 146 of 146 animated elements have a cue (100%): ok
+
+PREMIUM: animation 7.5/10 (t 2.7-4.0 the lid swings slowly through edge-on, t 11.1-12.0 the card rises as the case steps back, letter-by-letter titles), cleanliness 7.5/10 (one red, 1 px rims, 3-layer shadow, no CSS blur on outlines; the word lane crosses the lid corner once near 9 s), premium 8/10 (style frame approved 8/10 by the owner chat; finish pass applied)
+PREFLIGHT-ALL: PASS 782c3862 (showreel-tech-ear-note, 22 s)
