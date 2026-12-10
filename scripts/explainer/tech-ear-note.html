@@ -1191,7 +1191,7 @@ var PK = (function(){
   [['--ink', '#151312'], ['--dim', '#b3aba7'], ['--acc', '#ff5a4e']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script), 45 words; facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026
   var TEXT = "What if your earbud case could take notes? The new Ear note case from Nothing has a record button. Press it, and two mics pick up voices up to sixteen feet away. Then the Essential app turns the recording into text. You just listen, and every word gets written down.", DUR = 18.35;
-  var AT = [0.25, 3.55, 7.17, 11.07, 14.28];   // the config's voice.at: every sentence pinned, breaths about 1.0-1.1 s, the payoff breath about 1.45 s
+  var AT = [0.25, 3.2, 6.9, 11.0, 14.28];   // the config's voice.at: every sentence pinned, breaths about 1.0-1.1 s, the payoff breath about 1.45 s
   var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
   var NAMES = ['Notes<b>?</b>', 'Ear (note)', '16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
@@ -1260,7 +1260,7 @@ var PK = (function(){
     PK.tapRing($('bRec').firstChild, { at: A.tap, d: .6, hold: .8, host: $('case'), color: '#ffffff', r: 13, out: A.tap + 1.6 });
     PK.pulse($('bRec').firstChild, A.rec, { color: '#ff5a4e', width: 2, host: $('base'), grow: 2.2 });
     PK.pulse($('m0'), A.mics, { color: '#ff5a4e', width: 2, host: $('base') }); PK.pulse($('m1'), A.mics + .15, { color: '#ff5a4e', width: 2, host: $('base') });
-    ['wg', 'wh', 'wv'].forEach(function(q){ PK.drawOn($(q + '0'), { at: A.vo, d: .75, out: A.dimOut, outD: .75 }); PK.drawOn($(q + '1'), { at: A.vo + .12, d: .75, out: A.dimOut + .05, outD: .75 }); });   // a bold 5 px line (1080) over a soft red glow
+    ['wv', 'wh', 'wg'].forEach(function(q, i){ PK.drawOn($(q + '0'), { at: A.vo + .06 * i, d: .9, out: A.dimOut, outD: .75 }); PK.drawOn($(q + '1'), { at: A.vo + .12 + .06 * i, d: .9, out: A.dimOut + .05, outD: .75 }); });   // a bold 5 px line (1080) over a soft red glow
     // ---- text: the panel slides up out of the case; the waveform becomes the transcript lines; rows 3 and 4 write themselves ----
     PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
     PK.morph($('wave'), $('rows'), { at: A.txt, d: .8, hold: .9, r0: 16, r1: 16, out: A.loop - .05, outD: .3, fast: true });
