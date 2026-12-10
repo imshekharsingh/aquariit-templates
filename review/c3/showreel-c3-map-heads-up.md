@@ -38,3 +38,8 @@ EXACT FIXES (no change to story or script):
 5. Push-in frames (4.6 s, 8.55 s): keep 6 % side margins around the sign and keep the headline on screen at 100 %; the sign must not touch the frame edge.
 6. "Facing south" chip (6.9 s): set it 6 % above-right of the puck, clear of the caption pill, so chip and pill never stack in the same band.
 Motion: the board turn with the sweep and the push in/out connect well; the loop blur frame is fine.
+SOURCE CHECK (10 Dec 06:25; Sources run 48441257033; doi.org returned 403, so it rests on abstracts and snippets): PARTLY confirmed.
+- Levine, Marchon and Hanley 1984 (https://doi.org/10.1177/0013916584162001, abstract via scilit.com): "the ease of use of you-are-here maps would depend upon where they were placed in relation to the terrain".
+- Levine 1982: "A precisely constructed map with a properly affixed you-are-here symbol, however, is not sufficient." The 1982 DOI in the config is WRONG: fix it.
+- The alignment claim itself ("turn the map to face your way and left and right match") is common in the wayfinding literature, but here it comes from secondary citations only. Keep the voice within that: the current script does not name the study. Find one primary or official wayfinding source (a wayfinding standard, or NN/g through the Sources workflow) before the draft; if none, keep the claim general as it is and tell the client.
+
