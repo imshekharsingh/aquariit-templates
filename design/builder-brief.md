@@ -55,6 +55,8 @@ What matters most to the client:
 - Hands (Turns Out): the 9 Dec stove-knobs hand read as weird fingers. Draw hands simply, as a mitten-like shape with a clear thumb, or crop to a fingertip. Check them at phone size on the stills.
 - Voice about 2.2 words/s of reel. Before draft 1, check the script: every sentence 7+ words except a hook of 3 words or fewer; commas, not colons; the last word 1.2-1.5 s before the end.
 
+Studio (client, 10 Dec): you work as the stage agents in order (design/studio/README.md): at each stage load its skill (.claude/skills/studio-<stage>/SKILL.md), follow its self-check and write its hand-off line in the review file. Scriptwriter first: every line timed on the real voice before draft 1.
+
 Steps:
 1. Check the topic is not a repeat (templates/showreels/captions.json, design/topic-bank.md). Check every on-screen fact against a primary source. If either fails, STOP and message the owner chat.
 2. Make the direction card with measurable targets (design/direction.md). Declare any deliberate fast move in it, with times.

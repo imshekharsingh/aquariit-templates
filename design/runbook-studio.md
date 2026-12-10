@@ -2,6 +2,9 @@
 
 Moved from CLAUDE.md on 14 Nov 2026.
 
+## The studio: stage agents (client, 10 Dec 2026)
+Builders work as the stage agents in turn (Scout, Scriptwriter, Art director, Motion designer, Sound designer, Gatekeeper; .claude/agents/, each loads its own skill in .claude/skills/studio-<stage>) and write each stage's hand-off line; reviewers start as the Critic (.claude/agents/critic.md). The owner chat is the Producer: it scores every stage each evening and upgrades the weakest one (design/studio/README.md, scorecard.md, daily.md).
+
 ## Weekly rhythm and token budget (client, 8 Dec 2026; replaces anything below that says otherwise)
 Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the weekly limit ran out by Tuesday. Ear-seal-b alone took 6 drafts, 2 renders and 2 reviews, mostly because our own gates contradicted each other and the problems were found only after the render.
 1. **The week starts at the limit reset (about Wed 04:00 IST).**
