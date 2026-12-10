@@ -160,3 +160,4 @@ ENHANCE: open on a first move: the lid hinge ticks and two words are already dis
 DRAFT 10 (run 48475439400): PASS 5de5e2e5 (PACE 2.60 words/s, ENDING: the last word ends at 15.8 s, 1.5 s before the end). review/tech/showreel-tech-ear-note.draft.md committed; PREFLIGHT-ALL: PASS 5de5e2e5 matches.
 FINAL 1 (reviewer): NOT READY, the payoff tick drew only at about 16.5 s. Fix for draft 11 / render 2: the tick is pinned at 15.75 s, drawn in 0.35 s (whole by 16.1 s), held until the loop at 16.55 s; its sounds stay after "written" (cue pass); nothing else changed.
 PREFLIGHT-ALL: PASS ba0dd0f5 (showreel-tech-ear-note, 22 s)
+DRAFT 11 (run 48480194952): PASS ba0dd0f5; draft.md committed with the matching PREFLIGHT-ALL PASS ba0dd0f5.
