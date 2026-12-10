@@ -1,0 +1,98 @@
+{
+ "name": "showreel-65-lazy-v3",
+ "seek": "scripts/explainer/lazy3.html",
+ "style": "v3 rebuild of the 65-lazy picture (client 10 Dec: \"who says there's good motion in it? where's the detail?\"), direction card review/web/showreel-65-lazy-v3.direction.md, patterns from ref 27: a huge two-word headline top left per beat; every change delivered by something that travels: photo packets fly drawn trails from a data dial into their tiles (the tile reacts on arrival, the dial steps), the fold drawn with the page running on below it, a \"lazy\" token hops from the code card into each photo below the fold (each drains to a placeholder, the dial unwinds), a finger drags the page through a drawn near zone (each photo loads as it crosses), four browser windows get their checks in turn, the card flies to the dev as a paper plane. Colour system web \"Slate and focus blue\". Same story, script, voice, captions, facts and post text as v2.",
+ "dur": 19.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why does this page load forty photos you never see? They all download at once, before you scroll. Add loading equals lazy to the photos further down. Now each photo waits until you scroll near it. Every major browser supports it, so send this to your dev.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.6,
+  "at": [
+   0.4,
+   4.39,
+   7.48,
+   11.09,
+   15.08
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    200,
+    516,
+    740
+   ],
+   "subject": [
+    30,
+    200,
+    516,
+    740
+   ],
+   "from": 0.3,
+   "to": 2
+  },
+  "mute": {
+   "before": {
+    "say": "download"
+   },
+   "after": {
+    "say": "scroll"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0d0f14",
+    "#1a1d23",
+    "#262c35"
+   ],
+   "lead": "#5d98f0",
+   "support": [
+    "#e0c6a3",
+    "#bf956c",
+    "#f2daba"
+   ],
+   "alert": "#cc624c",
+   "ink": [
+    "#f4f1ed",
+    "#aaaeb6"
+   ]
+  }
+ },
+ "caption": "Why does the page load 40 photos you never see? 📸 A long shop page downloads every image at once, even the ones far below the screen, before you scroll at all.\n\nThe fix is one attribute on the images further down the page:\n\n<img src=\"lamp.jpg\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"Lamp\">\n\nThe browser then waits until each photo is a set distance from the screen before it downloads it. Keep it OFF the photos on the first screen (web.dev: never lazy-load the image people see first), and give every image a width and height so nothing jumps.\n\nSupport (web.dev): every major browser.\n\n💾 Save this for your next product page, and send it to whoever builds your shop.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "loading lazy",
+  "lazy loading images",
+  "img loading attribute",
+  "html image performance",
+  "page speed images",
+  "web dev tips",
+  "html tips"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#html",
+  "#webdev",
+  "#webperformance",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+   "note": "MDN <img> loading attribute (read 9 Dec 2026): eager loads the image immediately (the default); lazy \"defers loading the image until it reaches a calculated distance from the viewport, as defined by the browser\"; width and height are especially important for lazy images; deferred only when JavaScript is enabled."
+  },
+  {
+   "url": "https://web.dev/articles/browser-level-image-lazy-loading",
+   "note": "web.dev browser-level lazy loading (read 9 Dec 2026): loading supported in Chrome 77, Edge 79, Firefox 75, Safari 15.4, \"well supported across all the major browsers\"; distance thresholds 1250 px (4G) / 2500 px (slower) in Chrome; do not lazy-load images likely in the viewport on load, especially the LCP image."
+  }
+ ]
+}

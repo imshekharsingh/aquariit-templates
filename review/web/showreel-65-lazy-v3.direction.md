@@ -1,0 +1,59 @@
+# Direction card: showreel-65-lazy-v3
+Bar: design/ground-rules.md (rule 3: cause, travel, reaction on every line; the reference side by side), design/premium-standard.md,
+design/owner-bar.md (Web), design/colour-system.md 4 (web "Slate and focus blue"). Kept from v2 (not picture): story, CLEAR script, voice and
+voice.at (0.4 / 4.39 / 7.48 / 11.09 / 15.08), caption text, facts, post text, sound bed. Redone: the whole picture and its sound sync.
+Written 10 Dec by the v3 builder after the client rejected v2 ("who says there's good motion in it? where's the detail?").
+
+Reference: app ref 27 (a shop-grid page-transition reel; lab run 47289876924, strips run 48537770295). What we learn from it, patterns only
+(design/safety.md: none of its look, copy or art): (R1) a huge two-word headline top-left that changes per beat; (R2) ONE accent dot that
+TRAVELS along a drawn trail, and the thing it reaches reacts the moment it arrives; (R3) a dashed outline marks a region; (R4) a shared element
+travels between states instead of a cut; (R5) a light page on a dark stage, one accent colour; (R6) median move 0.40 s, about 21 % of moves
+overshoot.
+
+Why v2 failed, in one line: things changed in place (fade, slide, recolour, scroll) and nothing travelled from a cause to a reaction; phone and
+panel never touched. v3's rule: every change on screen is delivered by something that visibly travels to it.
+
+## The objects (one stage, one light)
+- Phone (left, x 34-296 css, top 206): light shop page "Fern & Field", 2 columns of drawn products (v2's product drawings, sand tiles). The
+  phone's glass ends at THE FOLD (its lit bottom edge, y 528); the page sheet carries on below it, dimmed to about 40 %: the photos nobody sees.
+  A dashed fold line runs past the phone on both sides with a small "fold" tag. The page moves by `top` inside a clipped column (no transform
+  on the tall page layer or the phone: hard constraint).
+- Data dial (right, centre x 402 y 300, 144 css): a lit metal-ring gauge with a dark glass face, the MB number and a 240 deg arc. Its arc head
+  is where every photo leaves from: the dial is the network side, the phone the page side. A brick ghost tick stays at 12.0 after the fix.
+- Photo packet: a 16x12 mini photo (its product's tile colour with a product dot), brick glow while broken, focus blue when loaded lazily,
+  drawing its own curved trail (ref R2) behind it; the trail fades 0.3 s after it lands.
+- Code card (right, x 300-486, y 414-502): `<img` / `loading="lazy">` on the chip material; grows out of the dial.
+- Finger: a drawn touch indicator (ink dot + ring, ref R2), never a hand.
+- Browsers (L5): four generic, invented browser-window chips (no real names or logos on web). Dev: a round avatar chip with a `</>` glyph.
+
+## Per spoken line: CAUSE -> TRAVEL -> REACTION (and what reacts after), with the ref 27 moment it matches
+| line (voice.at) | headline (R1) | CAUSE | TRAVEL | REACTION, then after | ref 27 moment |
+|---|---|---|---|---|---|
+| L1 0.4 "Why does this page load forty photos you never see?" | "40 photos." | the page opens: the dial fires a photo packet per image, one every 0.12 s, from frame 0 | each packet flies its own curved trail from the dial's arc head into its tile: first screen AND the rows below the fold | the tile it reaches fills top-down, the product drops in with an 8 % overshoot, its contact shadow grows, a glint crosses the tile; the dial's arc steps and its number ticks +0.3 MB on each landing; the screen bloom pulses where it lands. On "never see": a brick dashed outline (R3) draws itself around the rows below the fold, and each below-fold tile gets a small "unseen" eye-off badge as the line passes it, then a "never seen" tag grows out of the outline's corner | the tap dot travels to the tile, the tile reacts on arrival (0-3 s strip) |
+| L2 4.39 "They all download at once, before you scroll." | "All at once." | the remaining 24 photos all leave the dial in ONE volley on "once" | 24 trails fan out from the dial at the same frame, most dive past the fold and out of the bottom of the frame; a "+24 below" counter at the column's foot counts them out | the dial slams to 12.0 MB (needle overshoot 6 %, a brick ring leaves it), the dial recoils 3 % and settles; the phone's rim warms brick. On "before you scroll": the finger travels in on a drawn curve and lands on the screen (ripple, contact shadow): too late, the outline below the fold flashes and the dial shakes once | the dot's long curved trail, the reaction at the landing point (strip 3-6 s) |
+| L3 7.48 "Add loading equals lazy to the photos further down." | "Add lazy." | the code card grows out of the dial on "Add" (shared element, R4) | the card travels from the dial down to its place and lands (contact shadow, 6 % overshoot); on "lazy" the word lights; on "further down" a blue "lazy" token peels off the card (the card dips as it lets go) and hops along a dotted trail onto each tile below the near zone, in turn | each tile it touches drains to a grey placeholder (wipe up, small squash), gets a blue "lazy" corner tag; with each hop the dial's needle steps BACK 0.3 MB (12.0 -> 1.8 MB), the arc turns from brick to focus blue, the brick ghost tick stays at 12; the token dives out of the frame bottom for the rest | the card becomes the page: one element travels between states (12-15 s strip) |
+| L4 11.09 "Now each photo waits until you scroll near it." | "Load near." | on "waits" a near zone is drawn: a dashed focus-blue band (R3) just under the fold draws itself left to right, "near" grows from it; the placeholders below breathe (waiting) | on "scroll" the finger drags up with its trail (two steps), the page rises one row per step, the scroll bar travels | as each placeholder crosses into the near zone, the dial fires ONE blue packet to it along its trail; the tile loads on arrival (drop, overshoot, shadow, glint) and the dial steps +0.3 MB (1.8 -> 2.4 -> 3.0) | the dot reaches the tile, the tile reacts (R2), one at a time |
+| L5 15.08 "Every major browser supports it, so send this to your dev." | "Every browser." -> "Send it." | on "Every" the code card unfolds four browser chips out of its lower edge | the "lazy" token travels across the four chips | each chip gets a check that pops in turn (8 % overshoot, tick per chip, pitches rising). On "send": the code card folds into a paper plane and flies a curved trail to the dev avatar that grew out of the dial | the avatar catches it (squash 1.1 -> 1.0), a "sent" double check pops; the dial holds 3.0 MB with the brick ghost tick at 12 ("3.0, not 12" read on the dial) | the shared element travels to its destination (12-15 s strip) |
+| loop 18.8-19.4 | "40 photos." | the reel returns to frame 0 | the page and dial ease back, frame-0 packets fade in mid-flight | the last frame = frame 0 | - |
+
+## MEASURABLE TARGETS (checked on the draft frames)
+a. Frame 0: the fault already running: 3+ packets in flight with trails, 2+ tiles mid-fill, dial at 1.5-2.5 MB in brick; headline "40 photos." on.
+b. Every packet lands on its tile within 1 frame of the tile's reaction start (fill, drop, glint): reaction never before arrival (ground rule 3a).
+c. Overshoot 4-8 % on tile drops, dial slam, card landing, chip checks, avatar catch (about 20-30 % of moves, ref 21 %); median move 0.35-0.5 s.
+d. Positions (% of the 540x960 frame): headline left 6 %, top 13 %; phone 6-55 % x, fold at 55 % y; dial centre 74 % x, 31 % y; code card 56-90 % x,
+   43-52 % y; caption pill on its band (77-82 %). Nothing within 6 px of text (TEXT CLEAR); safe zone.
+e. Colour: web palette only (ground slate #0d0f14 / #1a1d23 / #262c35, lead #5d98f0, sand tiles, brick #cc624c only on the fault); HARMONY passes.
+f. Light: a soft sand key from top left, a focus-blue rim on the right edge of the phone and dial; contact shadows under the dial, card and every
+   product; a bloom on the screen where each packet lands. Glow never on text.
+g. Captions word by word at each spoken onset (within 1 frame), key words (forty, once, lazy, near, every, send) in the lead with a scale settle.
+h. Sound: a tick per landing (pitch and level varied), a volley whoosh and slam, a snap per lazy hop, a pop per near load, a tick per browser
+   check, a paper swish for the send; nothing within -0.05/+0.15 s of a key word, nothing from "dev" to 0.3 s after it.
+i. No CSS transform, 3D or will-change on the page layer or #hero; the page moves by `top` inside a clipped column; FLICKER checked at 60 fps.
+
+## Pacing, camera, sound (one line each)
+- Pacing: broken and fast (0-7.4 s: a packet every 0.12 s, then the volley), the fix slow and exact (7.5-11 s: one hop every 0.3 s), lazy calm
+  (two scroll steps, one landing each), payoff two designed moments (browsers, send). Camera (#world only): held at 1.0 (a 4 % push toward the
+  fold was tried and dropped: it moved the phone into the headline and the caption band).
+- Sound: the bed from v2 (same chords and dips); cues follow the packets (see h).
+
+STILLS CHECK: pending (builder, after the local draft).
