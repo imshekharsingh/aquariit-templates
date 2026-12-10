@@ -144,3 +144,7 @@ VERDICT: OPENING APPROVED. On to the Draft. The Draft review checks: the caption
 
 PREMIUM: animation 7/10 (t 0.0-1.9 the face builds part by part, t 9.3 arcs and word-dots reach the mics in turn, t 12.3 waveform into rows), cleanliness 7/10 (t 8.6, 12.3, 15.4: one red, one axis, TEXT CLEAR ok; the leading pill shows a short empty tail as a word rises, e.g. 10.8 s), premium 7/10 (t 8.6 detailed case on the brass-lit floor, t 15.4 payoff) (gatekeeper frame check on stills, not the builder's self-check; motion judged by the critic on the draft)
 PREFLIGHT-ALL: PASS 838d7f16 (showreel-tech-ear-note-v2, 24 s)
+
+## DRAFT 3 (gatekeeper, 10 Dec; owner chat yes, the re-grade round's one retry)
+- Run 48519063222: DRAFT: FAIL 838d7f16 ENDING 17.3s: the last scripted word ("written") is not heard in the final video. HARMONY: PASS (H1 100 %, H2 p99 0.08 / 0.3 %, H3 1.9 %, H4 0.66, H5 0.011, H6 0.39; H7 WARN, report only). PACE PASS (41 words in 15.5 s; sentence 5 at 4.12 words/s, drafts 1-2: 3.57), STRAY PASS (the recogniser heard "ripped." at 0.29 where "written" ends).
+- Booked to the voice (Kokoro regenerates the narration on every draft; this run's last sentence came out faster and its last word unclear), not to the re-grade: no scene change since draft 2 touches sound or voice, and drafts 1-2 passed ENDING (last word at 15.8 s). Stopped here: no Draft 4 without the owner chat. No GATE line.
