@@ -70,7 +70,7 @@ body:not(.ctx) #topband{display:none}
 .stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#17150F}
 .stv .h2 em{position:relative;display:inline-block;font-style:italic;font-size:88px;line-height:.92;color:#D93A22;letter-spacing:-.02em;margin:0 .08em 0 .02em}
 .stv .end{position:absolute;left:49px;top:120px;white-space:nowrap}
-.stv .end .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 6px 10px 0;margin-right:.18em}
+.stv .end .w{display:inline-block;vertical-align:bottom;padding:0 4px 10px 0;margin-right:.12em}
 .stv .end .w i{display:inline-block;font-style:normal}
 .stv .e1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#17150F}
 .stv .e2{font:italic 400 88px/1 'Instrument Serif',Georgia,serif;color:#2348E0;letter-spacing:-.02em;margin-top:-4px}
@@ -1485,6 +1485,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<radialGradient id="cone' + id + '" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#2348E0" stop-opacity=".45"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="puck' + id + '" cx=".38" cy=".32"><stop offset="0" stop-color="#6f8cff"/><stop offset=".6" stop-color="#2f55ea"/><stop offset="1" stop-color="#1c3ab8"/></radialGradient>' +
       '<radialGradient id="lamp' + id + '"><stop offset="0" stop-color="#2348E0" stop-opacity=".25"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="fall' + id + '" cx=".12" cy="0" r="1.15" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#17150f" stop-opacity=".1"/></radialGradient>' +
+      '<filter id="grain' + id + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .36  0 0 0 0 .32  0 0 0 0 .26  0 0 0 .16 0"/></filter>' +
       '<clipPath id="cprint' + id + '"><rect x="53" y="272" width="434" height="216" rx="20"/></clipPath>' +
       '<filter id="bs' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>' +
       '<filter id="bl' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>' +
@@ -1495,7 +1497,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     h += '<rect x="' + T.x + '" y="' + T.y + '" width="' + T.w + '" height="' + T.h + '" rx="24" fill="' + (isMap ? '#d6e2b8' : 'url(#lawn' + id + ')') + '"' + (isMap ? ' stroke="' + INK + '" stroke-width="2.6"' : '') + '/>';
     if (!isMap) { h += '<g opacity=".38">'; for (var i = 0; i < 110; i++) { var gx = T.x + 14 + rnd(i) * (T.w - 28), gy = T.y + 12 + rnd(i + 300) * (T.h - 24), ga = (rnd(i + 600) - .5) * .8;
         h += '<path d="M' + f1(gx) + ' ' + f1(gy) + ' l' + f1(Math.sin(ga) * 5) + ' ' + f1(-Math.cos(ga) * 5) + '" stroke="#7f945f" stroke-width="1.2" stroke-linecap="round"/>'; } h += '</g>';
-      h += '<rect x="' + (T.x + .75) + '" y="' + (T.y + .75) + '" width="' + (T.w - 1.5) + '" height="' + (T.h - 1.5) + '" rx="23.25" fill="none" stroke="rgba(255,252,236,.7)" stroke-width="1.5"/>'; }
+      h += '<rect x="' + (T.x + .75) + '" y="' + (T.y + .75) + '" width="' + (T.w - 1.5) + '" height="' + (T.h - 1.5) + '" rx="23.25" fill="none" stroke="rgba(255,252,236,.7)" stroke-width="1.5"/>';
+      h += '<rect x="' + T.x + '" y="' + T.y + '" width="' + T.w + '" height="' + T.h + '" rx="24" fill="url(#fall' + id + ')" pointer-events="none"/>'; }
     // the pond
     h += '<ellipse cx="150" cy="652" rx="54" ry="26" fill="' + (isMap ? '#a9cde0' : 'url(#pond' + id + ')') + '"' + (isMap ? ' stroke="' + INK + '" stroke-width="1.8"' : ' stroke="rgba(70,110,130,.5)" stroke-width="2"') + '/>';
     if (!isMap) h += '<path d="M116 642 Q140 633 166 638" stroke="rgba(255,255,255,.7)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M150 662 Q168 659 182 662" stroke="rgba(255,255,255,.4)" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
@@ -1526,6 +1529,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // the map board on its post: graphite metal frame with a 1 px top light, screws, the print, a glass sheen
   // one material for the sign and the park (10 Dec composition review): the same 2-layer shadow, radius 24, graphite #2e3136
   function mshadow(x, y, w, h, rx, id){ return '<rect x="' + x + '" y="' + (y + 18) + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="rgba(23,21,15,.18)" filter="url(#bl' + id + ')"/>' +
+      '<rect x="' + (x + 2) + '" y="' + (y + 6) + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="rgba(23,21,15,.12)" filter="url(#bs' + id + ')"/>' +
       '<rect x="' + (x + 1) + '" y="' + (y + 2) + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="rgba(23,21,15,.16)" filter="url(#bx' + id + ')"/>'; }
   // the map board on its post: graphite frame with an 8 px bezel, a 1 px top light, the print and a glass sheen
   function board(id){ return mshadow(49, 268, 442, 224, 24, id) +
@@ -1561,7 +1565,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function build(id){ var d = $(id);
     d.innerHTML = '<svg class="s" viewBox="0 0 540 960">' + defs(id) +
         '<g class="park">' + park(id, false) + '</g><g class="lit"></g><g class="cone"></g><g class="hedge">' + hedge(id, false) + '</g><g class="leaves"></g><g class="gate"></g>' +
-        '<g class="board">' + board(id) + '<g clip-path="url(#cprint' + id + ')"><g class="mapc"><g class="mapst">' + park(id, true) + hedge(id, true) + '</g><g class="mapd"></g></g><g class="labels"></g>' +
+        '<g class="board">' + board(id) + '<g clip-path="url(#cprint' + id + ')"><g class="mapc"><g class="mapst">' + park(id, true) + hedge(id, true) + '</g><g class="mapd"></g></g><rect x="53" y="272" width="434" height="216" filter="url(#grain' + id + ')"/><g class="labels"></g>' +
           '<rect x="53" y="272" width="434" height="216" rx="20" fill="url(#sheen' + id + ')"/><path d="M70 273.2 L470 273.2" stroke="rgba(255,255,255,.75)" stroke-width="1"/></g>' +
           '<rect x="53.5" y="272.5" width="433" height="215" rx="19.5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"/></g>' +
         '<g class="arc"></g><g class="walker"></g>' +
@@ -1569,7 +1573,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<div class="mg" data-ui></div><div class="gb" data-ui></div><div class="jm" data-ui></div>' +
       '<div class="qm" data-ui>?</div><div class="chipS" data-ui>Facing <b>south</b></div>' +
       '<div class="hk" data-ui><div class="h1">Why does this map send you</div><div class="h2">the <em>wrong</em> way?</div></div>' +
-      '<div class="end" data-ui><div class="e1"><span class="w"><i>Turn the map</i></span></div><div class="e2"><span class="w"><i>your</i></span><span class="w"><i>way.</i></span></div></div>';
+      '<div class="end" data-ui><div class="e1"><span class="w"><i>Turn</i></span><span class="w"><i>the</i></span><span class="w"><i>map</i></span></div><div class="e2"><span class="w"><i>your</i></span><span class="w"><i>way.</i></span></div></div>';
     var q = function(s){ return d.querySelector(s); };
     return { d: d, id: id, lit: q('.lit'), hedge: q('.hedge'), leaves: q('.leaves'), gate: q('.gate'), cone: q('.cone'), mapc: q('.mapc'), mapd: q('.mapd'), labels: q('.labels'), arc: q('.arc'), walker: q('.walker'),
       trees: d.querySelectorAll('.tree'), mg: q('.mg'), gb: q('.gb'), jm: q('.jm'), qm: q('.qm'), chip: q('.chipS'), hk: q('.hk'), em: q('.hk em'), end: d.querySelectorAll('.end .w i') }; }
@@ -1586,7 +1590,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.turn3 = at('Turn'); A.map3 = at('map', 3); A.top3 = at('top', 2); A.face2 = at('face', 2);
     A.way2 = at('way', 2); A.route = Math.min(wEnd('face', 2) + .2, st[3] - .8);
     A.now = at('Now'); A.right = at('right'); A.reach = at('reach'); A.gate = at('gate');
-    A.pan = DUR - 1.1;
+    A.pan = DUR - .7;   // the loop whip: a 0.6 s pan to the next sign, smear only 0.15-0.45 s into it (declared)
     window.COVER = 1.25;
     // the camera: in on the board for "north at the top", out for "you face south" (both pucks in frame), a slow creep while the map turns,
     // in again while the print turns, out as the end line rises, then along the paper to the next sign (frame 0)
@@ -1595,7 +1599,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.but - .15, .7, 270, 480, 1.0, 'inOut3'],
       [A.turn3 - .25, .75, 270, 472, 1.04, 'inOut3'],
       [A.top3 - .55, .7, 270, 480, 1.0, 'inOut3'],
-      [A.pan, 1.1, 270 + OFFB, 480, 1.0, 'inOut3'] ];
+      [A.pan, .6, 270 + OFFB, 480, 1.0, 'inOut3'] ];
     // sound: no cue in the 0.6 s before a sentence (lesson 9 Dec)
     var S = DT.S, c = function(o){ KM.cue(o); };
     S.sting(0);
@@ -1615,14 +1619,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     c({ t: A.right, k: 'shimmer', g: .1, x: 380, r: .5 });
     for (var s2 = 0; s2 < 5; s2++) c({ t: A.reach - .3 + s2 * .2, k: 'tick', g: .045, p: s2 % 2 ? 2 : 4, x: 300 + s2 * 38, synth: true });
     S.rise(A.gate - .5, .45); S.done(A.gate + .25, 500, 5);
-    c({ t: A.pan, k: 'swish', d: .45, g: .14, x: 400, r: .5 });
+    c({ t: A.pan, k: 'swish', d: .35, g: .14, x: 400, r: .5 });
     // the premium kit: one light sweep across the map's glass on "map" (sentence 3), one across the gate on "gate"; the "Facing south"
     // chip grows out of the puck on "south" and goes back into it as the map turns
-    PK.sweep(SA.mg, A.map3 - .05, { d: .8, alpha: .45, color: '255,252,240' });
+    PK.sweep(SA.mg, A.turn3, { d: .8, alpha: .45, color: '255,252,240' });
     PK.sweep(SA.gb, A.gate, { d: .7, alpha: .6, color: '255,252,240' });
     PK.growFrom(SA.jm, SA.chip, { land: A.south + .3, d: .75, out: A.turn3 - .1, outD: .6 });
     window.HOLDS = [];
-    window.TRANSITIONS = [[0, .6, 'build'], [A.turn3, A.turn3 + .9, 'morph'], [A.pan, A.pan + 1.1, 'matchMove']];
+    window.TRANSITIONS = [[0, .6, 'build'], [A.turn3, A.turn3 + .9, 'morph'], [A.pan, A.pan + .6, 'matchMove']];
     var SCORE = DT.score(A.turn3, A.gate); SCORE.bed.gain = .4; PK.publish(SCORE);
   }
   function cam(t){ var c = [270, 480, 1];
@@ -1702,17 +1706,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     D.qm.style.left = '166px'; D.qm.style.top = '480px'; D.qm.style.opacity = qk > 0 ? 1 : 0; D.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the hook: on screen from frame 0, "wrong" swells on its word; it rides up off the frame on the pushes and leaves for good on "Turn";
     // the end line "Turn the map / your way." rises word by word in its place on "top", "way", "face" (sentence 3) and stays to the end
-    var hout = live ? IO(P(t, A.turn3 - .3, A.turn3 + .25)) : 0;
-    D.hk.style.transform = 'translateY(' + f1(-24 * hout) + 'px)'; D.hk.style.opacity = (1 - hout).toFixed(3);
+    var hout = live ? IO(P(t, A.top3 - .5, A.top3 - .15)) : 0;   // the hook holds at 100 % until the end line arrives (0.35 s swap)
+    D.hk.style.transform = 'translateY(' + f1(-12 * hout) + 'px)'; D.hk.style.opacity = (1 - hout).toFixed(3);
     var hz = live ? 1 + .06 * Math.sin(Math.PI * P(t, A.wrong - .1, A.wrong + .6)) : 1; D.em.style.transform = 'scale(' + hz.toFixed(3) + ')';
-    var an = live ? [A.top3, A.way2, A.face2] : [99, 99, 99];
-    for (var e = 0; e < D.end.length; e++) { var ue = IO(P(t, an[e] - .15, an[e] + .6)); D.end[e].style.transform = 'translateY(' + f1((1 - ue) * 100) + 'px)'; D.end[e].style.visibility = ue > 0 ? 'visible' : 'hidden'; }
+    for (var e = 0; e < D.end.length; e++) { var e0 = live ? A.top3 - .2 + e * .14 : 99, ue = EZ(P(t, e0, e0 + .5)); D.end[e].style.transform = 'translateY(' + f1((1 - ue) * 12) + 'px)'; D.end[e].style.opacity = ue.toFixed(3); D.end[e].style.visibility = ue > 0 ? 'visible' : 'hidden'; }
   }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var c = cam(t), w = $('world'); w.style.transformOrigin = '0 0';
-    w.style.transform = 'translate(' + (270 - c[0] * c[2]).toFixed(2) + 'px,' + (480 - c[1] * c[2]).toFixed(2) + 'px) scale(' + c[2].toFixed(4) + ')';
-    var lk = P(t, A.pan, A.pan + 1.1), lb = Math.sin(Math.PI * lk); var mb = $('mblur') || (function(){ var d = document.createElement('div'); d.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="mblur" x="-300%" y="-50%" width="700%" height="200%"><feGaussianBlur id="mblurg" stdDeviation="0 0"/></filter></svg>'; document.body.appendChild(d); return $('mblur'); })();
+    var hold = cl(1 - Math.abs(c[2] - 1) / .015) * cl(1 - Math.abs(c[0] - 270) / 12), dr = 1 + .015 * hold * (.5 - .5 * Math.cos(2 * Math.PI * t / 7)), tx = 270 - c[0] * c[2], ty = 480 - c[1] * c[2];
+    tx = 270 + (tx - 270) * dr; ty = 440 + (ty - 440) * dr;
+    w.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + (c[2] * dr).toFixed(4) + ')';
+    var lk = P(t, A.pan + .15, A.pan + .45), lb = Math.sin(Math.PI * lk); var mb = $('mblur') || (function(){ var d = document.createElement('div'); d.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="mblur" x="-300%" y="-50%" width="700%" height="200%"><feGaussianBlur id="mblurg" stdDeviation="0 0"/></filter></svg>'; document.body.appendChild(d); return $('mblur'); })();
     $('mblurg').setAttribute('stdDeviation', (14 * lb * lb).toFixed(2) + ' ' + (1.4 * lb).toFixed(2)); w.style.filter = lb > .03 ? 'url(#mblur)' : 'none';   // sideways motion blur only during the loop pan
     draw(SA, t, true); draw(SB, t, false);
     subs(t);
