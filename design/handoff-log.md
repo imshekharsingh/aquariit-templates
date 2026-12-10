@@ -2992,3 +2992,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - New tasks: 04:45 morning check, 13:27 post call, 16:23 refs + market, 16:53 refs check, 19:41 evening build (first run tonight for Fri 11), 2-hourly stall + cost check, Wed 04:51 weekly reach audit. open-items 1, 3, 6, 6b closed.
 - Performance API (open-items 14): healthy again (HTTP 200 on every deploy since 06:17 IST); closed.
 - Lesson: a new owner chat must re-bind the tasks to itself; never use a fresh-session task for repo work.
+
+## 10 Dec 2026, 07:45 - owner chat (Thu 10): D1 daily read limit
+- Client: the account's D1 limit was reached. Cause: the Worker's 2-minute cron logged every run to cron_log and then ran DELETE ... WHERE at < x with no index on "at", scanning the whole 14-day log (about 10,000 rows) 720 times a day: about 7 million rows read a day, over the free 5 million.
+- Fix (src/worker.js): index cron_log(at); prune once an hour instead of every run; keep 3 days instead of 14. Expected reads from the cron log drop to a few thousand rows a day.
+- While the limit is hit, D1 reads fail: the Growth figures, post reminders and the collector's saves can fail until the daily reset (00:00 UTC, 05:30 IST).

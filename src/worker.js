@@ -766,6 +766,8 @@ async function spareDb(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS spare_push_log (at TEXT PRIMARY KEY, devices INTEGER NOT NULL, sent INTEGER NOT NULL, failed INTEGER NOT NULL, note TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS push_subs (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, at TEXT NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS cron_log (at TEXT NOT NULL, cron TEXT NOT NULL, scheduled TEXT, result TEXT)'),
+    // D1 daily read limit (10 Dec 2026): without this index the 2-minute cron's prune scanned the whole 14-day log (~10k rows) every run, about 7M rows read a day
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS cron_log_at ON cron_log (at)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS push_ack (at TEXT NOT NULL, tag TEXT NOT NULL, shown TEXT)'),
   ]).catch((e) => { spareReady = null; throw e; });
   await spareReady;
@@ -992,8 +994,10 @@ async function notifyPostResult(env, db, reel, state, row) {
 async function cronLog(env, cron, scheduled, result) {
   try {
     const db = await spareDb(env); if (!db) return;
-    await db.batch([db.prepare('INSERT INTO cron_log (at, cron, scheduled, result) VALUES (?1, ?2, ?3, ?4)').bind(new Date().toISOString(), cron || '', scheduled ? new Date(scheduled).toISOString() : null, String(result).slice(0, 500)),
-      db.prepare('DELETE FROM cron_log WHERE at < ?1').bind(new Date(Date.now() - 14 * DAY_MS).toISOString())]);
+    const ins = db.prepare('INSERT INTO cron_log (at, cron, scheduled, result) VALUES (?1, ?2, ?3, ?4)').bind(new Date().toISOString(), cron || '', scheduled ? new Date(scheduled).toISOString() : null, String(result).slice(0, 500));
+    // prune once an hour, not every 2 minutes, and keep 3 days (the status page shows the last 30 runs)
+    if (new Date().getUTCMinutes() < 2) await db.batch([ins, db.prepare('DELETE FROM cron_log WHERE at < ?1').bind(new Date(Date.now() - 3 * DAY_MS).toISOString())]);
+    else await ins.run();
   } catch { /* logging never breaks a send */ }
 }
 async function runCron(env, cron, scheduled) {
