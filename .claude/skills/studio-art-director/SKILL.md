@@ -61,7 +61,7 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 - [ ] LOOK sheet beside the reference at 360 px; no flat grey ground; lead + support colour named in hex.
 - [ ] Card complete: 9 lines + Lab 10 + ledger rows, every line with a number; no "default", "steady", "simple".
 - [ ] Style frame scored 8/10+ (STYLE FRAME: APPROVED); window.PK_PROBLEMS empty on it.
-- [ ] No planned look needs a waiver (VIBRANCY, GRADE, LOOK, HUE). If one would, change the look now, not later.
+- [ ] HARMONY passes without a waiver (design/colour-system.md: palette in the config as qa.palette; stills: `python3 scripts/qa/harmony.py <channel> still.png`). No planned look needs a waiver (GRADE, LOOK, HUE). If one would, change the look now, not later.
 - [ ] LOCKED: n of n hold.
 
 ## Faults booked to this stage
