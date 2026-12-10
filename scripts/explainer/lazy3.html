@@ -27,7 +27,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #grn{left:0;top:0;width:540px;height:960px;pointer-events:none}
 #grade{left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:9;background:#6f7d96;mix-blend-mode:soft-light;opacity:.35}
 /* headline: top left, huge, two words a beat (ref R1) */
-#hl{left:34px;top:116px;width:480px;height:92px;overflow:hidden;z-index:12}
+#hl{left:34px;top:125px;width:480px;height:92px;overflow:hidden;z-index:12}
 #hl div{position:absolute;left:0;top:0;width:480px;text-align:left;font:800 82px/84px var(--f);letter-spacing:-.05em;color:#f2eee6;white-space:nowrap}   /* fix pass (critic step 3): 164 px at 1080, two lines where a line would not fit */
 #hl r{color:var(--redq)}#hl b{font-weight:800;color:#8db9fa}#hl .hw{display:inline-block}
 /* the phone (a lit metal frame) and its page column; the column runs on below the phone's glass: the fold */
@@ -94,14 +94,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #fin{left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:15px;z-index:8;opacity:0;background:radial-gradient(circle at 40% 35%,#ffffff,#d9dde4);box-shadow:0 4px 10px rgba(0,0,0,.45)}
 #fring{left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:27px;z-index:8;opacity:0;box-shadow:inset 0 0 0 2px rgba(242,238,230,.8)}
 #tok{left:0;top:0;height:26px;margin:-13px 0 0 -26px;padding:0 8px;border-radius:9px;z-index:9;opacity:0;font:500 18px/26px var(--m);color:#0a0c11;background:#5d98f0;box-shadow:0 1px 2px rgba(0,0,0,.35),0 6px 14px -4px rgba(0,0,0,.45)}
-#ntag{left:300px;top:604px;height:24px;font:500 18px/24px var(--m);color:var(--acc);letter-spacing:.04em;z-index:6;opacity:0}
+#ntag{left:289px;top:604px;height:24px;font:500 18px/24px var(--m);color:var(--acc);letter-spacing:.04em;z-index:6;opacity:0}
 #spot{left:44px;top:532px;width:242px;height:204px;z-index:6;pointer-events:none;border-radius:4px;box-shadow:0 0 0 1400px rgba(9,11,15,.74);opacity:0}
 #nsee{left:300px;top:560px;height:28px;padding:0 9px;border-radius:9px;font:600 18px/28px var(--t);color:#f2eee6;white-space:nowrap;z-index:7;background:#6a4136;opacity:0;transform-origin:0 50%}
 #dpr{left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;z-index:8;pointer-events:none;opacity:0}
 #shade{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;background:rgba(9,11,15,.72);opacity:0}
 #fx{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;overflow:visible}
 #band{left:0;top:720px;width:540px;height:66px;z-index:9;background:linear-gradient(180deg,#151920 0,#11141a 100%);box-shadow:0 -1px 0 rgba(242,238,230,.07),0 -18px 26px -12px rgba(0,0,0,.75),0 1px 0 rgba(0,0,0,.5)}   /* layout pass (10 Dec): the caption's own band, a solid shelf across the frame; the world passes behind it, never under the words */
-#shelf{left:0;top:0;width:540px;height:212px;z-index:9;pointer-events:none;background:linear-gradient(180deg,#040508 0,#0b0d12 140px,#12151b 198px);box-shadow:0 1px 0 rgba(242,238,230,.07),0 18px 26px -12px rgba(0,0,0,.75)}   /* full pass (step 2): the headline's own shelf, the twin of the caption band; the world passes behind both */
+#shelf{left:0;top:0;width:540px;height:221px;z-index:9;pointer-events:none;background:linear-gradient(180deg,#040508 0,#0b0d12 140px,#12151b 198px);box-shadow:0 1px 0 rgba(242,238,230,.07),0 18px 26px -12px rgba(0,0,0,.75)}   /* full pass (step 2): the headline's own shelf, the twin of the caption band; the world passes behind both */
 #foot{left:0;top:786px;width:540px;height:174px;z-index:9;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#040508 0,#020306 100%)}   /* A8: under the band the page sinks into the ground (the photos nobody sees), lit from the band */
 #pool{left:-130px;top:150px;width:620px;height:720px;pointer-events:none;background:radial-gradient(46% 42% at 42% 36%,rgba(242,218,186,.12),rgba(242,218,186,0) 100%),radial-gradient(30% 34% at 78% 30%,rgba(93,152,240,.035),rgba(93,152,240,0) 100%)}
 #cap{left:28px;top:729px;max-width:484px;z-index:10;padding-top:4px;padding-bottom:4px}
@@ -1298,7 +1298,7 @@ var PK = (function(){
   var TRL = [].slice.call($('trails').children), CML = [].slice.call($('comets').children), PKG = [].slice.call($('pks').children), RLS = [].slice.call($('rls').children);
   // materials: the phone in light titanium, its chin at the fold, the code card on the chip material, the dial's own metal ring (in its SVG)
   PK.preset('web', 'dark', { accent: ACC, alert: RED, allow: ['#9ac0f8', '#e3d2bb', '#d9c7ae', '#caab8d', '#1a1d23', '#262c35', '#0a0c11', '#f6f1e9', '#e6ded1', '#ece4d7'], ground: false });
-  PK.place($('hl'), 'headline'); $('hl').style.left = '34px'; $('hl').style.top = '116px'; $('hl').style.width = '480px';   // ref R1: the headline sits top left
+  PK.place($('hl'), 'headline'); $('hl').style.left = '34px'; $('hl').style.top = '125px'; $('hl').style.width = '480px';   // ref R1: the headline sits top left
   PK.paint($('phone'), 'metal', { r: 'xl', tone: 'silver', lift: .9 }); $('phone').style.borderRadius = '34px 34px 22px 22px';
   PK.paint($('chin'), 'metal', { r: 26, tone: 'silver', lift: .2 }); $('chin').style.borderRadius = '0 0 22px 22px'; $('chin').style.boxShadow = 'inset 0 -0.5px 0 rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.35)';
   var PHB = $('phone').style.boxShadow;
@@ -1339,7 +1339,7 @@ var PK = (function(){
   // on the docked code card (L3), B2 the near zone (L4), T5 the screen with the browsers (L5). Phone + rail are centred (world 34-362 at x 198).
   var PSEED = { x: 270, y: 500, d: 150 }, PD = { x: 178, y: 440, d: 290 }, AV = { x: 450, y: 560, d: 130 };   // round 2: the dev 130 css (260 px), the dial up and left so the "was 12 MB" tag fits under it   // payoff layout in screen css (P station)
   var DSC = .62, DCX = 320, RAILX = 304, BIGS = 1.144, DBIG = { x: 374, y: 460 };   // fix pass: the rail dial 268 px at T (was 250); the close-up dial 280 css beside the phone, on the ground, clear of every label
-  var ST = { T: [198, 386, 1.5], B: [198, 720, 1.5], D: [321, 431, 1.7], C: [165, 420, 1.8], B2: [198, 640, 1.52], T5: [198, 395, 1.52], P: [430, 470, 1.8] }, MV = [];   // fix pass: D frames the right column (its left edge in the column gap, the header behind the shelf) and the ground beside it; P is the payoff station on the dial and the dev
+  var ST = { T: [198, 386, 1.5], B: [198, 720, 1.5], D: [321, 431, 1.7], C: [168, 420, 1.8], B2: [198, 640, 1.52], T5: [198, 395, 1.52], P: [430, 470, 1.8] }, MV = [];   // fix pass: D frames the right column (its left edge in the column gap, the header behind the shelf) and the ground beside it; P is the payoff station on the dial and the dev
   function DXt(){ return 0; }
   function camRaw(t){ var c = ST.T.slice();
     MV.forEach(function(m){ var k = IO(P(t, m[0], m[1])); if (k <= 0) return; var to = ST[m[2]], f0 = c.slice(), ov = .035 * bump(t, m[1] - .08, .4);   // slow-in, slow-out with a small overshoot and settle
@@ -1349,7 +1349,7 @@ var PK = (function(){
   function toS(c, x, y){ return { x: 270 + c[2] * (x - c[0]), y: 480 + c[2] * (y - c[1]) }; }
   function toW(c, x, y){ return { x: c[0] + (x - 270) / c[2], y: c[1] + (y - 480) / c[2] }; }
   function held(t, p){ var c0 = cam(A.peel), s0 = toS(c0, p.x, p.y); return toW(cam(t), s0.x, s0.y); }   // pace pass: a point of the docked card, held on screen while the camera leaves the card (C -> B)
-  function bandW(t){ var c = cam(t); return c[1] + 240 / c[2]; }   // the world y behind the caption band's top edge
+  function bandW(t){ var c = cam(t); return c[1] + (240 - YOFF) / c[2]; }   // the world y behind the caption band's top edge
   function railY(t){ var c = cam(Math.max(0, t - .06)); return c[1] - 180 / c[2]; }   // the dial rides the rail at screen y 300; the 0.09 s lag makes it trail and settle
   // the dial in world space: on the rail, or swung off it to the close-up spot (D) where its number is keyword size; it turns into the code
   // card on "Add" and the card shrinks back into it on the rail at "further"
@@ -1357,10 +1357,10 @@ var PK = (function(){
     if (A.h1 && t < A.peel) { var q = P(t, A.h1 + .5, A.h1 + 1.08); bk = BACK(q, 1.1); arcY = -40 * Math.sin(Math.PI * cl(q)); }   // bar 48: the swing starts 0.25 s after the camera
     if (A.add && t >= A.add && t < A.peel) { var mo = EASE(P(t, A.add, A.add + .45)); o = 1 - mo; sz = 1 - .45 * mo; }
     if (A.peel && t >= A.peel && t < A.loop) { o = t >= A.shk + .32 ? 1 : 0; sz = 1 + .07 * bump(t, A.shk + .5, .3); }   // fix pass (bar 47): the card shrinks back INTO the dial (shared element), which takes over on the same frame
-    rs.x = Math.min(rs.x, 520 - rsz * sz / 2);   // never past the 16 px gutter, also mid-move
+    rs.x = Math.min(rs.x, 512 - rsz * sz / 2);   // never past the 16 px gutter, also mid-move
     var pe = 270 + c[2] * (279 - c[0]) + 8, sc0 = scrollAt(t), kB = 0, dy0 = rs.y - rsz * sz / 2 - 8, dy1 = rs.y + rsz * sz / 2 + 8;
     for (var rw = 0; rw < 6; rw++) { var ly0 = 480 + c[2] * (372 - sc0 + 128 * rw - c[1]), ly1 = ly0 + 24 * c[2], gp = Math.max(dy0 - ly1, ly0 - dy1); kB = Math.max(kB, cl(1 - gp / 40)); }   // a label row beside the dial (or within 40 px of it)
-    if (pe > 524 - rsz * sz) rsz = mix(rsz, Math.min(rsz, (524 - pe) / sz), kB); rs.x = mix(rs.x, Math.max(rs.x, pe + rsz * sz / 2), kB); rs.x = Math.min(rs.x, 524 - rsz * sz / 2);   // fix pass: 6 px+ clear of the right column's prices where they run beside the dial
+    if (pe > 516 - rsz * sz) rsz = mix(rsz, Math.min(rsz, (516 - pe) / sz), kB); rs.x = mix(rs.x, Math.max(rs.x, pe + rsz * sz / 2), kB); rs.x = Math.min(rs.x, 516 - rsz * sz / 2);   // fix pass: 6 px+ clear of the right column's prices where they run beside the dial
     rs.y = Math.max(rs.y, shelfH(t) + 24 + rsz * sz / 2);   // fix pass: 16 px+ under the headline shelf, also while it lags a camera move
     var sx = mix(rs.x, DBIG.x, bk), sy = mix(rs.y, DBIG.y, bk) + arcY, ss = mix(rsz, 144 * BIGS * ST.D[2], bk) * sz;
     if (A.pay0 && t >= A.pay0) {   // fix pass (payoff, bars 43/45): the dial glides to the middle of the ground, turns into the card on "Every", the card turns back into it, big, beside the dev
@@ -1643,9 +1643,9 @@ var PK = (function(){
     var GL = inLoop ? dialG(t) : null, rim = GL ? { x: GL.sx + GL.ss * .35, y: GL.sy + GL.ss * .35 } : { x: PD.x + PD.d * .36, y: PD.y + PD.d * .36 }, avk = BACK(P(t, A.av0, A.av0 + .4), 1.2), avb = inLoop ? IO(P(t, A.loop, A.loop + .25)) : 0, avx = mix(mix(rim.x, AV.x, cl(avk)), rim.x, avb), avy = mix(mix(rim.y, AV.y, cl(avk)), rim.y, avb);
     var cE = t >= A.pl1 ? EASE(P(t, A.pl1, A.pl1 + .3)) : 1, avs = AV.d * mix(.3, 1, avk) * (1 - .7 * avb), avW = toW(CP, avx, avy);
     $('dev').style.opacity = t >= A.av0 && avb < 1 ? 1 : 0; $('dev').style.transform = 'translate(' + f2(avW.x - 438) + 'px,' + f2(avW.y - 694) + 'px) scale(' + (avs / Z / 130 * (1 + .1 * (1 - cE))).toFixed(4) + ',' + (avs / Z / 130 * (1 - .06 * (1 - cE))).toFixed(4) + ')';
-    var dlk = cl(avk) * (1 - avb), dlW = toW(CP, avx, avy + avs / 2 + 18);
+    var dlk = cl(avk) * (1 - avb), dlW = toW(CP, Math.min(avx, 435), avy + avs / 2 + 18);   // layout ruling (owner chat 10 Dec): "your dev" clear of x 960 (at most 15 css left of the dev's centre)
     $('devl').style.font = '600 ' + f2(20 / Z) + 'px/' + f2(26 / Z) + 'px Sora'; $('devl').style.left = f2(dlW.x) + 'px'; $('devl').style.top = f2(dlW.y) + 'px'; $('devl').style.transform = 'translate(-50%,' + f2(-50 + 30 * (1 - cl(avk / .7)) * (1 - avb)) + '%)'; $('devl').style.opacity = avk > .45 && avb < .5 && t >= A.av0 ? 1 : 0;
-    var stk = BACK(P(t, A.pl1 + .08, A.pl1 + .4), 1.3) * (1 - (inLoop ? IO(P(t, A.loop, A.loop + .3)) : 0)), stW = toW(CP, AV.x, AV.y - AV.d / 2 - 28);
+    var stk = BACK(P(t, A.pl1 + .08, A.pl1 + .4), 1.3) * (1 - (inLoop ? IO(P(t, A.loop, A.loop + .3)) : 0)), stW = toW(CP, AV.x - 18, AV.y - AV.d / 2 - 28);   // layout ruling: the sent tag 18 css left, its ticks clear of x 960
     $('sent').style.font = '600 ' + f2(22 / Z) + 'px/' + f2(32 / Z) + 'px Sora'; $('sent').style.height = f2(32 / Z) + 'px'; $('sent').style.padding = '0 ' + f2(12 / Z) + 'px'; $('sent').style.borderRadius = f2(12 / Z) + 'px';
     $('sent').style.left = f2(stW.x) + 'px'; $('sent').style.top = f2(stW.y) + 'px'; $('sent').style.transformOrigin = '50% 100%'; $('sent').style.transform = 'translate(-50%,-50%) scale(' + Math.max(.01, stk).toFixed(3) + ')'; $('sent').style.opacity = t >= A.pl1 + .08 && stk > .01 ? 1 : 0;
     // "was 12 MB" (before): a struck tag that grows out of the dial's brick ghost tick and settles under the dial, clear of it (round 2 fix 4)
@@ -1668,14 +1668,15 @@ var PK = (function(){
       'radial-gradient(34% 22% at 76% 31%,rgba(93,152,240,' + (.025 + .06 * cool + .01 * cyc(t, 2, 1)).toFixed(3) + ') 0%,rgba(93,152,240,0) 100%),' +
       'radial-gradient(60% 36% at ' + (30 + 3 * cyc(t, 3)).toFixed(2) + '% 30%,rgba(242,218,186,' + (.07 + .015 * cyc(t, 5, .7)).toFixed(3) + ') 0%,rgba(242,218,186,0) 100%),' +
       'radial-gradient(75% 60% at 50% 48%,rgba(2,3,6,0) 40%,rgba(2,3,6,.6) 100%),radial-gradient(62% 40% at 45% 44%,#1b2028 0%,#040509 100%)';
+    var SBv = shelfH(t) + YOFF; $('vp').style.backgroundSize = '64px 64px' + ',540px 720px'.repeat(6); $('vp').style.backgroundPosition = ('0 ' + f2(-SBv) + 'px,').repeat(6) + '0 ' + f2(-SBv) + 'px';   // layout ruling: the light stays where it was on the frame while #vp starts at the shelf's bottom
     // the battery drains with the waste
     $('batf').style.width = f2(19 * (.9 - .5 * heat)) + 'px'; $('batf').style.background = heat > .5 ? RED : 'rgba(242,238,230,.62)';
     // ---- camera (#world only): a 4 % push toward the fold for "at once", back for the fix ----
     // the opening (0-3 s): close on the phone (about 3/4 of the width), down past the fold with the volleys (a small overshoot and settle),
     // back out to the stage framing (1.0) by A.pull1; after that the camera is held at 1.0 as before
-    var CM = cam(t); $('world').style.transform = 'translate(' + f2(270 - CM[2] * CM[0]) + 'px,' + f2(480 - CM[2] * CM[1]) + 'px) scale(' + CM[2].toFixed(5) + ')';
-    KM.cutBelow($('vp'), $('fe'), 960, 0); $('vp').style.height = '720px';   // flicker fix (client, 11 Dec): the world ends at the band's top edge, so no layer of it can paint through the band or the foot on any sub-frame
-    $('band').style.opacity = 1; $('shelf').style.height = f2(shelfH(t)) + 'px';   // layout pass: the band is structure, on in every frame (frame 0 = the loop frame)
+    var SB = shelfH(t) + YOFF, CM = cam(t); $('world').style.transform = 'translate(' + f2(270 - CM[2] * CM[0]) + 'px,' + f2(480 + YOFF - SB - CM[2] * CM[1]) + 'px) scale(' + CM[2].toFixed(5) + ')';
+    KM.cutBelow($('vp'), $('fe'), 960, 0); $('vp').style.top = f2(SB) + 'px'; $('vp').style.height = f2(720 - SB) + 'px';   // layout ruling (owner chat 10 Dec): the world is drawn from the shelf's bottom edge down (it was never seen behind the opaque shelf), so the gate sees the subject where it shows $('grn').style.top = $('vig').style.top = f2(-SB) + 'px';   // flicker fix (client, 11 Dec): the world ends at the band's top edge, so no layer of it can paint through the band or the foot on any sub-frame
+    $('band').style.opacity = 1; $('shelf').style.height = f2(shelfH(t) + YOFF) + 'px';   // layout pass: the band is structure, on in every frame (frame 0 = the loop frame)
     // round 2 fix 6 (bar 52): no glyph is cut by the frame's side edges in a camera move: each label fades over the last 12 px before the edge
     // reaches it (read after the camera is set; opacity only, no layout change)
     if (!EDGE) EDGE = [].slice.call(document.querySelectorAll('#world .nm, #world .pr, #world .lt, #shn, #sbt, #ftag, #ntag, #more, #nsee, #code > div, #tok, #src, #g12, #sent, #devl'));
@@ -1715,7 +1716,7 @@ var PK = (function(){
     $('vig').style.background = 'radial-gradient(44% 24% at ' + f2(dS + 24) + '% ' + f2(dY + 14) + '%,rgba(93,152,240,' + (.26 * payK).toFixed(3) + '),rgba(93,152,240,.08) 55%,rgba(93,152,240,0) 100%),radial-gradient(26% 14% at 84% 92%,rgba(93,152,240,' + (.1 * payK).toFixed(3) + '),rgba(93,152,240,0) 100%),radial-gradient(74% 60% at ' + f2(vX) + '% ' + f2(vY) + '%,rgba(2,3,6,0) 48%,rgba(2,3,6,' + (.34 + .26 * payK).toFixed(3) + ') 82%,rgba(2,3,6,' + (.5 + .3 * payK).toFixed(3) + ') 100%)';   // at the payoff everything but the lit dial and the dev falls into shadow
     // B1: depth layers, parallax 1 : 1.5 : 2 (back : hero : front) from the camera's travel since station T
     var r0 = toS(ST.T, 198, 386), r1 = toS(CN, 198, 386), dHx = r1.x - r0.x, dHy = r1.y - r0.y;
-    $('bkl').style.left = f2(dHx / 1.5) + 'px'; $('bkl').style.top = f2(dHy / 1.5) + 'px'; $('fgl').style.left = f2(dHx * 2 / 1.5) + 'px'; $('fgl').style.top = f2(dHy * 2 / 1.5) + 'px';
+    $('bkl').style.left = f2(dHx / 1.5) + 'px'; $('bkl').style.top = f2(dHy / 1.5 + YOFF - (shelfH(t) + YOFF)) + 'px'; $('fgl').style.left = f2(dHx * 2 / 1.5) + 'px'; $('fgl').style.top = f2(dHy * 2 / 1.5 + YOFF - (shelfH(t) + YOFF)) + 'px';
     if (!FGE) FGE = [].slice.call($('fgl').children);
     var tx = eR.filter(function(r){ return r.width > 0; }).concat([$('dial').getBoundingClientRect(), $('hl').getBoundingClientRect()]);
     FGE.forEach(function(e, n){ var b = FGI[n], x = b[0] + dHx * 2 / 1.5, y = b[1] + dHy * 2 / 1.5, rw = b[2] / 2, rh = b[2] * .4, ed = Math.min(x, 540 - x, y, 720 - y), k = b[3] * (1 - cl((ed - 30) / 50));   // only near the frame edges
@@ -1724,6 +1725,7 @@ var PK = (function(){
 
   // fix pass: the headline shelf is 212 tall for a one-line headline, 296 while the two-line "Every / browser." is up (it grows before
   // the line rolls in and shrinks after "Send it." has rolled in)
+  var YOFF = 9;   // layout ruling (owner chat 10 Dec): the shelf, the headline and the world 9 css lower on screen (the headline's top on the 250 px line)
   function shelfH(t){ if (!A.h4) return 212; return 212 + 84 * (IO(P(t, A.hl4 - .05, A.hl4 + .12)) - IO(P(t, A.h5 + .32, A.h5 + .62))); }   // pace pass: the shelf grows inside the headline roll (one move)
   // (camAt removed in the full pass: cam(t) holds the stations)
   function pullK(){ return 0; }   // no pull-out to a wide shot (layout pass)
