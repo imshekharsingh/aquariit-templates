@@ -1,5 +1,7 @@
 # Review: showreel-65-lazy (web, postOn 2026-12-10 postAt 14:00 IST; hidden until CRITIC: READY)
 
+WAIVED: LOOK BLACKBG BULK DEMO HUE VARIETY N4 FLICKER (owner chat 10 Dec: LIGHT day (rules-web item 8, opposite of the dark 9 Dec otp; precedent 6 Dec light reel); BLACKBG/BULK/DEMO = white page and paper panel by design; HUE 245 is the violet accent, 155 deg from 64-otp as the direction card plans; VARIETY = held camera on one device pair by design, composition approved 8/10; N4 = the 100 px headline; FLICKER = the declared pour (0.0-1.9 s), drain (9.8-10.5 s) and loop (19.1-19.4 s) moves only)
+
 SCRIPT (for owner chat CLEAR check): "Why does this page load forty photos you never see? They all download at once, before you scroll. Add loading equals lazy to the photos further down. Now each photo waits until you scroll near it. Every major browser supports it, so send this to your dev." (5 sentences, 10 / 8 / 9 / 9 / 11 words, 47 words; problem, fix, result, send line.)
 
 Topic: a long shop page downloads all 40 photos at once, even the ones far below the screen. One fix: loading="lazy" on the images further down; each photo then waits until you scroll near it. Week plan Thu 10 web (client-approved action plan).
