@@ -1400,7 +1400,7 @@ var PK = (function(){
       'radial-gradient(70% 22% at ' + (50 + 3 * cyc(t, 3)).toFixed(2) + '% 78%,rgba(242,218,186,' + (.10 + .02 * cyc(t, 5, .7)).toFixed(3) + ') 0%,rgba(242,218,186,.025) 60%,rgba(242,218,186,0) 100%),' +   // colour re-grade: the amber floor pool is now a broad neutral sand key (a quarter of its old strength), not a blob
       'radial-gradient(52% 36% at 50% 46%,rgba(242,218,186,.07) 0%,rgba(242,218,186,0) 100%),' +   // a soft back light behind the pair
       'radial-gradient(75% 60% at 50% 48%,rgba(4,6,10,0) 40%,rgba(4,6,10,.5) 100%),' +   // a slate vignette (never a dead-neutral black)
-      'linear-gradient(180deg,#1a1d23,#0d0f14)';   // the slate ground: key #1a1d23 to edge #0d0f14
+      'radial-gradient(62% 40% at 50% 44%,#1a1d23 0%,#0d0f14 100%)';   // the slate ground: the key #1a1d23 pooled behind the pair, the edge #0d0f14 everywhere else (LOOK: a dark background)
     var CK = [[0, 1, 270, 465], [.9, 1, 270, 465], [A.unseen - .1, 1, 270, 465], [A.unseen + .8, 1, 270, 465], [A.card - .2, 1, 270, 465], [A.card + .6, 1, 270, 465],
       [A.mo, 1, 270, 465], [A.fix + .2, 1, 270, 465], [A.pw - .15, 1, 270, 465], [A.pw + .75, 1, 270, 465], [A.loop, 1, 270, 465], [DUR, 1, 270, 465]];   // critic draft fix 2: no opening pull-back (it moved the whole frame for 0.9 s, so the hook's reactions never read as new); the loop matches   // v2 camera (pushes held to 4-5 %: the pair fills the band between headline and caption): frame 0 close on the screen, pull back, push to the unseen rows, the card, the payoff; the loop returns to frame 0
     var ck = 0; while (ck < CK.length - 2 && t >= CK[ck + 1][0]) ck++; var c0 = CK[ck], c1 = CK[ck + 1], cq = IO(P(t, c0[0], c1[0]));

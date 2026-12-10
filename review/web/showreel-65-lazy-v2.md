@@ -278,18 +278,17 @@ review-gate --name showreel-65-lazy-v2 passes locally (exit 0; story-gate warnin
 GATE: READY TO RENDER ea3de5fc
 Captions word by word at spoken onsets (client detail baseline, 10 Dec)
 Owner chat 10 Dec: the critic's round-1 polish 6 (caption at frame 0) is dropped; the client's baseline (no word before it is spoken) outranks it; the headline carries frame 0.
-PREFLIGHT-ALL: PASS ea3de5fc (showreel-65-lazy-v2, 33 s)
 
 ## Builder, colour re-grade (10 Dec, owner chat: client-approved, design/colour-system.md section 5 in full; no motion, layout or caption change)
 - Lead violet #8b74ff -> focus blue #5d98f0 everywhere it leads (headline "lazy" / "near" / "3.0", caption key words, chip, lazily loaded map rows and dots, rim light, the barf after the fix, the card's ring); code syntax #b7a6ff -> #9ac0f8.
 - Fault red #ff5f6d -> brick #cc624c (alert only: the "40", the meter while hot, the unseen rows, scan, heat, dots while broken).
 - Tiles: ALL in ONE sand family from #e0c6a3 (OKLCH 0.84 0.055 75), lightness steps only (L -0.03..+0.03, C 0.055 or less); products keep their own hue at C 0.075 or less (clock 288 -> 268 deg, off the banned violet), 3.3-5.2:1 on their tile mid.
-- Ground and panel slate: #0d0f14 edge, #1a1d23 key, #262c35 panel (the panel glass, bar track, map placeholders #282e39, code card #272b34 -> #15181e), caption pill rgba(26,29,35,.94); ink #f4f1ed / #aaaeb6; one shared grade tint (a soft-light slate layer #6f7d96 at 35 % over the stage, type outside it).
+- Ground and panel slate: #0d0f14 edge, #1a1d23 key (a radial pool behind the pair, so LOOK keeps its dark background: 44 % of the frame under 8 % luma, as before), #262c35 panel (the panel glass, bar track, map placeholders #282e39, code card #272b34 -> #15181e), caption pill rgba(26,29,35,.94); ink #f4f1ed / #aaaeb6; one shared grade tint (a soft-light slate layer #6f7d96 at 35 % over the stage, type outside it).
 - Amber floor pool removed as a blob: now a broad sand key rgba(242,218,186,.10) (a quarter of its old strength); vignette in slate, not black.
 - Mono grain on the ground (sigma about 2/255, 1 px at 1080, drawn once from a hash: no Math.random), under the world so never on type.
 - Config: "qa": {"palette": {ground, lead, support, alert, ink}} with the web roles.
-HARMONY (stills 0.0 / 7.3 / 9.2 / 15.6 s): PASS (H1 100 %, H2 p99 0.11 / 0.0 %, H3 2.0 %, H4 0.80, H5 0.017, H6 0.59; H7 WARN 0.008 at 78 deg / 0.015 at 268 deg, report only). Before was FAIL (H1 0 %).
+HARMONY (stills 0.0 / 7.3 / 9.2 / 15.6 s): PASS (H1 100 %, H2 p99 0.11 / 0.0 %, H3 2.0 %, H4 0.80, H5 0.015, H6 0.62; H7 WARN 0.008 at 78 deg / 0.015 at 270 deg, report only). Before was FAIL (H1 0 %).
 Sheet: review/web/showreel-65-lazy-v2.regrade.jpg (before | after at 360 px, the same four times).
 Waivers: HUE still fires without its waiver (local draft, waiver removed for the test): the demo's main hue is now the focus blue, 215 deg, 9 deg from 63-tel (224), no longer the red fault. The HUE waiver is kept as written (not dropped, no new one added); ASK for the owner chat: does the existing HUE waiver cover the channel lead now, or should HUE give way to the one web palette? BULK, PACE, CALM unchanged.
 LOCKED: 13 of 13 hold (builder): 4, 5, 12 by meaning (ruling above); motion, layout, captions untouched.
-
+PREFLIGHT-ALL: PASS b569a60f (showreel-65-lazy-v2, 42 s)
