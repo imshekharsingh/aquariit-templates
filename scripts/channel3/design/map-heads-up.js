@@ -34,6 +34,9 @@
 .stv .qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#D93A22;transform-origin:50% 90%}
 .stv .chipS{position:absolute;left:336px;top:500px;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
 .stv .chipS b{color:#D93A22;font-weight:700}
+.stv .chipN{position:absolute;left:142px;top:300px;padding:7px 12px 8px;border-radius:14px;white-space:nowrap;font:600 20px/1 'Inter Tight',sans-serif;color:#17150F;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(23,21,15,.18),0 1px 2px rgba(40,30,10,.25),0 6px 14px rgba(40,30,10,.18)}
+.stv .chipN b{color:#D93A22;font-weight:700}
+.stv .cm{position:absolute;left:105px;top:322px;width:20px;height:20px;pointer-events:none}
 .stv .mg{position:absolute;left:53px;top:272px;width:434px;height:216px;border-radius:20px;overflow:hidden;pointer-events:none}
 .stv .gb{position:absolute;left:441px;top:528px;width:42px;height:54px;border-radius:3px;overflow:hidden;pointer-events:none}
 .stv .jm{position:absolute;left:258px;top:552px;width:24px;height:24px;pointer-events:none}
@@ -184,12 +187,12 @@
         '<g class="arc"></g><g class="walker"></g>' +
       '</svg>' +
       '<div class="mg" data-ui></div><div class="gb" data-ui></div><div class="jm" data-ui></div>' +
-      '<div class="qm" data-ui>?</div><div class="chipS" data-ui>Facing <b>south</b></div>' +
+      '<div class="qm" data-ui>?</div><div class="chipS" data-ui>Facing <b>south</b></div><div class="cm" data-ui></div><div class="chipN" data-ui><b>North</b> up</div>' +
       '<div class="hk" data-ui><div class="h1">Ever followed a park map</div><div class="h2">the <em>wrong</em> way?</div></div>' +
       '<div class="end" data-ui><div class="e1"><span class="w"><i>Turn</i></span><span class="w"><i>the</i></span><span class="w"><i>map</i></span></div><div class="e2"><span class="w"><i>your</i></span><span class="w"><i>way.</i></span></div></div>';
     var q = function(s){ return d.querySelector(s); };
     return { d: d, id: id, lit: q('.lit'), hedge: q('.hedge'), leaves: q('.leaves'), gate: q('.gate'), cone: q('.cone'), mapc: q('.mapc'), mapd: q('.mapd'), labels: q('.labels'), arc: q('.arc'), walker: q('.walker'),
-      trees: d.querySelectorAll('.tree'), mg: q('.mg'), gb: q('.gb'), jm: q('.jm'), qm: q('.qm'), chip: q('.chipS'), hk: q('.hk'), em: q('.hk em'), end: d.querySelectorAll('.end .w i') }; }
+      trees: d.querySelectorAll('.tree'), mg: q('.mg'), gb: q('.gb'), jm: q('.jm'), qm: q('.qm'), chip: q('.chipS'), chipN: q('.chipN'), cm: q('.cm'), hk: q('.hk'), em: q('.hk em'), end: d.querySelectorAll('.end .w i') }; }
   var SA, SB;
   function at(w, n){ return V.at(w, n); }
   function wEnd(w, n){ var k = n || 1, L = V.lead; for (var i = 0; i < V.words.length; i++) if (V.words[i].w.replace(/[^a-z]/gi, '').toLowerCase() === w && --k === 0) return V.words[i].e - L; return 99; }
@@ -231,13 +234,15 @@
     LAMPS.forEach(function(l, i){ c({ t: A.right + .2 + i * .2, k: 'tick', g: .05, p: 7 + i * 2, x: l[0], synth: true }); });
     c({ t: A.right, k: 'shimmer', g: .1, x: 380, r: .5 });
     for (var s2 = 0; s2 < 5; s2++) c({ t: A.reach - .3 + s2 * .2, k: 'tick', g: .045, p: s2 % 2 ? 2 : 4, x: 300 + s2 * 38, synth: true });
-    S.rise(A.gate - .5, .45); S.done(A.gate + .25, 500, 5);
+    S.done(wEnd('gate') + .15, 500, 5);   // after the last word, so nothing masks "the gate" for the voice check
     c({ t: A.pan, k: 'swish', d: .35, g: .14, x: 400, r: .5 });
     // the premium kit: one light sweep across the map's glass on "map" (sentence 3), one across the gate on "gate"; the "Facing south"
     // chip grows out of the puck on "south" and goes back into it as the map turns
     PK.sweep(SA.mg, A.turn3, { d: .8, alpha: .45, color: '255,252,240' });
     PK.sweep(SA.gb, A.gate, { d: .7, alpha: .6, color: '255,252,240' });
-    PK.growFrom(SA.jm, SA.chip, { land: A.south + .3, d: .75, out: A.turn3 - .1, outD: .6 });
+    PK.growFrom(SA.jm, SA.chip, { land: at('standing') + .3, d: .75, out: A.turn3 - .1, outD: .6 });
+    // "north": a chip grows out of the map's compass (new element between the walk back and the rings) and goes back into it on "facing"
+    PK.growFrom(SA.cm, SA.chipN, { land: A.north + .4, d: .75, out: A.face - .2, outD: .6 });
     window.HOLDS = [];
     window.TRANSITIONS = [[0, .6, 'build'], [A.turn3, A.turn3 + .9, 'morph'], [A.pan, A.pan + .6, 'matchMove']];
     var SCORE = DT.score(A.turn3, A.gate); SCORE.bed.gain = .4; PK.publish(SCORE);
@@ -357,7 +362,7 @@
   window.setVoice = function(v){ if (v && v.words && v.words.length) anchors(v.words); };
   window.seek = seek; window.DURATION = DUR; window.__A = A;
   SA = build('stvA'); SB = build('stvB');
-  SB.chip.style.display = 'none';   // the next sign (loop) is frame 0: no chip
+  SB.chip.style.display = 'none'; SB.chipN.style.display = 'none';   // the next sign (loop) is frame 0: no chip
   window.__FL.then(function(){ return Promise.all(["400 36px 'Instrument Serif'", "italic 400 88px 'Instrument Serif'", "600 34px 'Inter Tight'", "700 20px 'Inter Tight'"].map(function(f){ return document.fonts.load(f); })); })
     .catch(function(){}).then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
