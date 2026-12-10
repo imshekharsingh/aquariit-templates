@@ -27,7 +27,7 @@
 .stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#17150F}
 .stv .h2 em{position:relative;display:inline-block;font-style:italic;font-size:88px;line-height:.92;color:#D93A22;letter-spacing:-.02em;margin:0 .08em 0 .02em}
 .stv .end{position:absolute;left:49px;top:120px;white-space:nowrap}
-.stv .end .w{display:inline-block;vertical-align:bottom;padding:0 4px 10px 0;margin-right:.12em}
+.stv .end .w{display:inline-block;vertical-align:bottom;padding:0 4px 10px 0;margin-right:.2em}
 .stv .end .w i{display:inline-block;font-style:normal}
 .stv .e1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#17150F}
 .stv .e2{font:italic 400 88px/1 'Instrument Serif',Georgia,serif;color:#2348E0;letter-spacing:-.02em;margin-top:-4px}
@@ -74,6 +74,7 @@
       '<linearGradient id="print' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#f1ead9"/></linearGradient>' +
       '<linearGradient id="sheen' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".28" stop-color="#fff" stop-opacity=".16"/><stop offset=".42" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
       '<radialGradient id="cone' + id + '" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#2348E0" stop-opacity=".45"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="refr' + id + '" cx=".5" cy=".92" r=".62"><stop offset="0" stop-color="#c9d6ff" stop-opacity=".75"/><stop offset=".55" stop-color="#8fa6ff" stop-opacity=".22"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="puck' + id + '" cx=".38" cy=".32"><stop offset="0" stop-color="#6f8cff"/><stop offset=".6" stop-color="#2f55ea"/><stop offset="1" stop-color="#1c3ab8"/></radialGradient>' +
       '<radialGradient id="lamp' + id + '"><stop offset="0" stop-color="#2348E0" stop-opacity=".25"/><stop offset="1" stop-color="#2348E0" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="fall' + id + '" cx=".12" cy="0" r="1.15" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#17150f" stop-opacity=".1"/></radialGradient>' +
@@ -138,11 +139,13 @@
         '<path d="M' + f1(x) + ' ' + f1(y) + ' L' + f1(x + Math.sin(a - w * .55) * R * .75) + ' ' + f1(y - Math.cos(a - w * .55) * R * .75) + ' A' + f1(R * .75) + ' ' + f1(R * .75) + ' 0 0 1 ' + f1(x + Math.sin(a + w * .55) * R * .75) + ' ' + f1(y - Math.cos(a + w * .55) * R * .75) + ' Z" fill="rgba(35,72,224,.18)"/>'; }
     var tip = [x + s * r * 2.05, y + c * r * 2.05], bl = [x + s * r * 1.15 - c * r * .62, y + c * r * 1.15 + s * r * .62], br = [x + s * r * 1.15 + c * r * .62, y + c * r * 1.15 - s * r * .62], nk = [x + s * r * 1.38, y + c * r * 1.38];
     var arr = 'M' + f1(tip[0]) + ' ' + f1(tip[1]) + ' L' + f1(bl[0]) + ' ' + f1(bl[1]) + ' L' + f1(nk[0]) + ' ' + f1(nk[1]) + ' L' + f1(br[0]) + ' ' + f1(br[1]) + ' Z';
-    h += '<circle cx="' + f1(x + r * .12) + '" cy="' + f1(y + r * .2) + '" r="' + f1(r * 1.12) + '" fill="rgba(20,20,40,.32)" filter="url(#bx' + id + ')"/>' +
+    h += '<ellipse cx="' + f1(x + r * .1) + '" cy="' + f1(y + r * .32) + '" rx="' + f1(r * 1.05) + '" ry="' + f1(r * .8) + '" fill="rgba(23,21,15,.22)" filter="url(#bs' + id + ')"/>' +
+      '<ellipse cx="' + f1(x + r * .05) + '" cy="' + f1(y + r * .14) + '" rx="' + f1(r * 1.02) + '" ry="' + f1(r * .98) + '" fill="rgba(23,21,15,.25)" filter="url(#bx' + id + ')"/>' +
       '<path d="' + arr + '" fill="#fff" stroke="#fff" stroke-width="' + f1(r * .34) + '" stroke-linejoin="round"/><path d="' + arr + '" fill="' + COB + '"/>' +
-      '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="#fff"/><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r * .72) + '" fill="url(#puck' + id + ')"/>' +
-      '<path d="M' + f1(x - r * .45) + ' ' + f1(y - r * .25) + ' A' + f1(r * .55) + ' ' + f1(r * .55) + ' 0 0 1 ' + f1(x + r * .1) + ' ' + f1(y - r * .55) + '" stroke="rgba(255,255,255,.75)" stroke-width="' + f1(Math.max(1, r * .12)) + '" fill="none" stroke-linecap="round"/>' +
-      '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r - .5) + '" fill="none" stroke="rgba(20,30,80,.18)" stroke-width="1"/>';
+      '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="#fff"/><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="none" stroke="rgba(23,21,15,.14)" stroke-width="1"/>' +
+      '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r * .72) + '" fill="url(#puck' + id + ')"/><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r * .72) + '" fill="url(#refr' + id + ')"/>' +
+      '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r * .72 - .6) + '" fill="none" stroke="rgba(10,25,110,.35)" stroke-width="1.2"/>' +
+      '<ellipse cx="' + f1(x - r * .26) + '" cy="' + f1(y - r * .3) + '" rx="' + f1(r * .2) + '" ry="' + f1(r * .11) + '" fill="#fff" opacity=".92" transform="rotate(-32 ' + f1(x - r * .26) + ' ' + f1(y - r * .3) + ')"/>';
     return h; }
   // a ring drawn round a point (pathLength dash), held; col, width
   function ring(x, y, r, g, op, col, w){ if (g <= 0 || op <= 0) return ''; return '<g opacity="' + op.toFixed(3) + '"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="' + (w + 1.5) + '" transform="translate(1 1.6)" pathLength="100" stroke-dasharray="' + (100 * g).toFixed(1) + ' 200"/>' +
@@ -265,10 +268,14 @@
         lit += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="' + f1(30 * kl2) + '" fill="url(#lamp' + id + ')"/><circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="4.2" fill="' + COB + '" opacity="' + kl2.toFixed(3) + '"/><circle cx="' + (lp[0] - 1) + '" cy="' + (lp[1] - 1) + '" r="1.4" fill="#fff" opacity="' + (.8 * kl2).toFixed(3) + '"/>'; }); }
     D.lit.innerHTML = lit;
     // the gate: two metal leaves swing outward on "gate"
-    var ga = live ? 78 * EZ(P(t, A.gate - .45, A.gate + .3)) : 0, gq = ga * Math.PI / 180, gh = '';
-    [[483, 546, 1], [483, 582, -1]].forEach(function(g){ var ex = g[0] + Math.sin(gq) * 17, ey = g[1] + g[2] * Math.cos(gq) * 17;
-      gh += '<path d="M' + (g[0] + 1.5) + ' ' + (g[1] + 2) + ' L' + f1(ex + 1.5) + ' ' + f1(ey + 2) + '" stroke="rgba(0,0,0,.3)" stroke-width="5" stroke-linecap="round"/><path d="M' + g[0] + ' ' + g[1] + ' L' + f1(ex) + ' ' + f1(ey) + '" stroke="#2e3136" stroke-width="5.5" stroke-linecap="round"/><path d="M' + g[0] + ' ' + g[1] + ' L' + f1(ex) + ' ' + f1(ey) + '" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-linecap="round" transform="translate(-.8 -.8)"/>' +
-        '<circle cx="' + g[0] + '" cy="' + g[1] + '" r="5.5" fill="#2e3136"/><circle cx="' + (g[0] - 1) + '" cy="' + (g[1] - 1) + '" r="2" fill="rgba(255,255,255,.4)"/>'; });
+    var ga = live ? 80 * EZ(P(t, A.gate - .5, A.gate + .35)) : 0, gh = '';
+    [[483, 546, 1], [483, 582, -1]].forEach(function(g){ var leaf = function(dx, dy, sh){ return '<g transform="translate(' + (g[0] + dx) + ' ' + (g[1] + dy) + ') rotate(' + f1(-g[2] * ga) + ') scale(1 ' + g[2] + ')">' + sh + '</g>'; };
+      gh += leaf(1.6, 2.2, '<rect x="-3.4" y="1" width="6.8" height="16.5" rx="1.6" fill="rgba(23,21,15,.28)" filter="url(#bx' + id + ')"/>') +
+        leaf(0, 0, '<rect x="-3" y="1.2" width="6" height="16" rx="1.4" fill="rgba(46,49,54,.18)" stroke="#2e3136" stroke-width="2"/>' +
+          '<path d="M-3 5.6 L3 5.6 M-3 9.6 L3 9.6 M-3 13.6 L3 13.6" stroke="#2e3136" stroke-width="1.6"/>' +
+          '<path d="M-2.3 2 L-2.3 16.6" stroke="rgba(255,255,255,.55)" stroke-width=".9" stroke-linecap="round"/>') +
+        '<circle cx="' + (g[0] + 1) + '" cy="' + (g[1] + 1.5) + '" r="5" fill="rgba(23,21,15,.3)" filter="url(#bx' + id + ')"/><circle cx="' + g[0] + '" cy="' + g[1] + '" r="4.6" fill="#2e3136"/>' +
+        '<circle cx="' + g[0] + '" cy="' + g[1] + '" r="4.1" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/><circle cx="' + (g[0] - 1.3) + '" cy="' + (g[1] - 1.4) + '" r="1.5" fill="rgba(255,255,255,.55)"/>'; });
     D.gate.innerHTML = gh;
     // the map's moving parts (world units inside the turning print): the route it shows, its YOU ARE HERE puck, the compass and the rings
     var md = '', rk = EZ(P(T, -.35, .3)), rc = live ? EZ(P(t, A.route, A.route + .75)) : 0;
@@ -305,8 +312,8 @@
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var c = cam(t), w = $('world'); w.style.transformOrigin = '0 0';
-    var hold = cl(1 - Math.abs(c[2] - 1) / .015) * cl(1 - Math.abs(c[0] - 270) / 12), dr = 1 + .015 * hold * (.5 - .5 * Math.cos(2 * Math.PI * t / 7)), tx = 270 - c[0] * c[2], ty = 480 - c[1] * c[2];
-    tx = 270 + (tx - 270) * dr; ty = 440 + (ty - 440) * dr;
+    var hold = cl(1 - Math.abs(c[2] - 1) / .015) * cl(1 - Math.abs(c[0] - 270) / 12), dr = 1 + .02 * hold * (.5 - .5 * Math.cos(2 * Math.PI * t / 7)), tx = 270 - c[0] * c[2], ty = 480 - c[1] * c[2];
+    tx = 270 + (tx - 270) * dr; ty = 160 + (ty - 160) * dr;
     w.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + (c[2] * dr).toFixed(4) + ')';
     var lk = P(t, A.pan + .15, A.pan + .45), lb = Math.sin(Math.PI * lk); var mb = $('mblur') || (function(){ var d = document.createElement('div'); d.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="mblur" x="-300%" y="-50%" width="700%" height="200%"><feGaussianBlur id="mblurg" stdDeviation="0 0"/></filter></svg>'; document.body.appendChild(d); return $('mblur'); })();
     $('mblurg').setAttribute('stdDeviation', (14 * lb * lb).toFixed(2) + ' ' + (1.4 * lb).toFixed(2)); w.style.filter = lb > .03 ? 'url(#mblur)' : 'none';   // sideways motion blur only during the loop pan
