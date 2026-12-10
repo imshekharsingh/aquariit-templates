@@ -191,3 +191,12 @@ CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on
   (same), one-frame flicker lower (0.47-2.17 s 70.0 -> 0.47-1.70 s 24.8). Sheet: review/web/showreel-65-lazy-v3.ghostfix.jpg (top: draft 48633090963, bottom:
   this draft; 16.0-18.2 s, every 0.2 s).
 PREFLIGHT-ALL: PASS 91f1a18c (showreel-65-lazy-v3, 30 s)
+
+## Critic, final round v2 (independent session, 11 Dec; built no part of this reel)
+FINAL REVIEW v2 (critic, 11 Dec, render v2, Showreel run 48672511773, 60 fps, capture noGpu; vs Draft run 48633090963, f2fd251 full-silent and render v1): PREMIUM 7/7/7 /10 (t 0.0, 7.55, 17.5), COMPOSITION 7/10 (t 3.2, 10.6, 16.4); LOCKED: 11 of 11 hold
+- FIX 1 done: the 18.27-18.35 s panel blink is gone (panel area vs 18.38 s: at most +0.3 luma, was +5.9). The 16.0-17.7 s ghost plates, chip copies and stray checks are gone; 15.6-18.0 s now matches f2fd251 frame for frame (5 fps strip).
+- No downgrade: per-2 s luma within 1.1 of the draft (ghost layers removed), edges 4.18 vs 4.21, beats 0, 3.2, 7.55, 10.6, 13, 16.4, 17.5, 18.5 s the same picture and colour as the draft; per-frame diff median 1.21.
+- Flash (A-B-A 40/40/15), band and foot (y > 1440): max 24 px at 60 fps (4.80 s), 65 px at 30 fps (16.10 s). Whole frame max 5676 px at 19.10 s (page scroll, as before). Low-contrast A-B-A (8/8/4): top 2777 px at 14.63 s, the same moving trails as v1 (2656), no new spot.
+- Sound: -14.0 LUFS / -2.3 dBTP; 0.1 s envelope within 1.5 dB of the draft at zero lag: key words and "dev" as before. Loop last vs frame 0: 0.94.
+What keeps it from 8 (v4, motion frozen): late picture on "waits" (+0.36 s) and "scroll" (+0.56 s), and the 7.53 s card snap.
+CRITIC: READY (v2) final confirmed 11 Dec: render v2 clears the v1 blink and the ghost copies, with no downgrade versus the draft or f2fd251. Detail: see FINAL REVIEW v2 above.

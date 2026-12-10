@@ -3393,3 +3393,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   16.0-18.9 s clean, otherwise the same picture as draft 48633090963 (sheet review/web/showreel-65-lazy-v3.ghostfix.jpg). draft.md committed.
 - Next: owner chat dispatches render v2; the critic confirms it at 60 fps (18.27 s tile). Lesson: judge capture faults on a CI draft, never a local capture.
 
+
+## 11 Dec 2026 - web 65-lazy-v3: critic, final round v2 (READY v2)
+- Render v2 (run 48672511773, capture noGpu): the 18.27 s blink and the 16.0-17.7 s ghost copies are gone; 15.6-18 s matches f2fd251; no downgrade vs the draft.
+- Band/foot flash max 24 px (60 fps) / 65 (30 fps); sound as the draft; loop 0.94. CRITIC: READY (v2) written in review/web/showreel-65-lazy-v3.md.
