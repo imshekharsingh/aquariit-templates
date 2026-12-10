@@ -62,9 +62,9 @@ detail values are in it; copy them, do not eyeball them).
 | post | cylinder gradient (4 stops), collar 52 x 12 px, soft cast shadow on the kraft sheet |
 | park (diorama) | earth side faces 22 px + 2 strata lines; mowing bands (8 bands, 5 % white); gravel speckle (200 dots 1.2-2.6 px) on raised paths (light top edge 3 px #FFF8E6, dark lower edge 3 px #8C7A55); a 2 px warm rim on the top surface |
 | pond | sand rim, 3-stop water, inner depth edge 5 px #2C5E80 35 %, sky reflection 42 % white, one ripple ring |
-| trees (7 on the park, 9 on the print) | 4 leaf lumps + 3 lit lumps + 1 highlight + a shade arc 3 px #2F4F24; park trees cast an ellipse shadow down-right (+0.55 r, +0.75 r, 30 %) |
+| trees (park 3, sign 5; see LOOK ROUND 2) | BUILD TARGET (carry A): highlights in 3 sizes (6 / 10 / 16 px at 1080; sign trees 3 / 5 / 8 px), off-grid, 2-4 per tree, at most one per lump, no two trees with the same layout; a scalloped leaf edge of 6-10 bumps (bump r 5-9 px park, 2-4 px sign) on the lit top-left side. Carry C: the big park tree keeps 24 px clear of the tile's lower edge (leaves end by y 1371) and 12 px clear of the path above (leaves start at y 1208 or lower): scale 0.88 (r 86 -> 76, canopy about 176 px) centred about y 1292; its cast shadow may cross the edge. Was: | 4 leaf lumps + 3 lit lumps + 1 highlight + a shade arc 3 px #2F4F24; park trees cast an ellipse shadow down-right (+0.55 r, +0.75 r, 30 %) |
 | hedge | dark side face #3E6430, lit top #7FA85C, 6 leaf bumps, cast shadow |
-| lamps (4) | post 4 x 28 px, head r 6 #C9D6FF with a 2 px cobalt ring, halo r 20 at 28 %, contact shadow |
+| lamps (4) | BUILD TARGET (carry B, replaces this row and fix 5's head): a lamp, not a pin: cap 14 x 4 px #2E3136 with a 1 px warm top rim, over a glass head r 9 #C9D6FF with a 2.5 px cobalt ring and a 3 px glint, post 4 px, base plate 12 x 4 px, contact shadow; cobalt halo r 28 at 28 % stays; test at 360 px: reads as a lamp. Was: | post 4 x 28 px, head r 6 #C9D6FF with a 2 px cobalt ring, halo r 20 at 28 %, contact shadow |
 | gate | 2 posts with a warm rim 3 px, 2 barred leaves (3 bars each), 4 hinge knuckles #8B9098, soft shadow |
 | puck (both) | white rim r 30, glass dot r 23 with a 3-stop radial (#7C97FF -> #2F57F0 -> #16308F), specular r 7 at 85 %, inner rim 2 px, contact shadow 26 x 7 px, heading cone 30 %, arrow |
 - Paper layers (fill the v1 empty ground): back grid sheet #F3EEE3 (rotated +1.6 deg, x 3-97 %, y 28-57 %, grid 60 px at 6 % ink) behind the sign; kraft sheet #D3C4A6 with a fibre texture and a deckled edge (rotated -2.2 deg, x 4-96 %, y 53-76 %) under the park. No stretch of plain ground bigger than 20 % of the frame between y 12 % and 82 %.
@@ -93,6 +93,7 @@ detail values are in it; copy them, do not eyeball them).
   5 (on "Now") the map route turns cobalt -> a cobalt dot travels down the post into the park path (0.5 s) and lights the lamps one by one as it passes (0.12 s apart), each lamp's halo bumps 20 % -> 32 %;
   6 (on "walk") the puck walks -> footstep marks appear behind it and fade over 0.8 s, gravel specks kick 2-4 px, each lamp brightens +15 % as it passes;
   7 (puck within 60 css px of the gate) the gate opens on "gate" -> its shadow swings with it, it overshoots 8 % and settles, the nearest tree flutters, the cobalt gateway glow blooms 0 -> 18 %.
+- Detail baseline (client, via design/ground-rules.md rule 3: every object comes alive when its word is spoken): cause and reaction IN SEQUENCE (the 7 beats above, each cause before its reactions) and word-by-word captions at their spoken onsets (live captions below) are already the targets of this section; the reviewer checks both at OPENING and DRAFT.
 - Motion made visible: every arrival travels from something on screen (dot down the post, chip out of the puck, band out of the compass); squash and stretch 6-8 % on the puck's turns, stops and bump; overshoot 15-25 % on landings (C-TOP-2); median move 0.33-0.45 s.
 - Live captions (client: "coming alive also applies to transcript as it goes"): each word goes 35 % -> 100 % with a 3 px rise and scale 0.96 -> 1 over 0.18 s at its spoken onset (word times from the voice alignment, within 1 frame); a cobalt underline 6 px grows left to right under the current word over its spoken length; key words land in colour with a 1.08 -> 1 scale settle over 0.3 s (wrong, north, south = #D93A22; Rotate, top, your, left, right, gate = #2348E0); a new line breathes in (scale 0.94 -> 1, 0.25 s) while the old one lifts 8 px and fades over 0.15 s; the pill eases to the new line's width over 0.2 s; never a hard cut.
 
@@ -142,6 +143,21 @@ FIX (6 items):
 What keeps it from 8: the paper and the light are now premium, but the hero objects of the park (trees, gate) are drawn smaller and flatter than in v1. Fixes 2 and 3 are the reel.
 Re-check: one new style.png at 1080 and a 360 px pair beside v1 (look.jpg); I confirm on it, then OPENING.
 
+## LOOK RE-CHECK (critic, 10 Dec 2026, commit 96f6601)
+Read on the re-shot .style.png at 1080 and .look.jpg (v1 | v2 at 360 px).
+1. Caption: DONE. "open gate." has 2 words (locked 5 holds). I accept your two-chunk ruling: the spoken line is unchanged.
+2. Trees: DONE on size and shading. The park trees are about 140-200 px with a dark side and cast shadows; at 360 px they now read MORE drawn than v1's.
+3. Gate: DONE. About 85 x 130 px, standing open with bars and knuckles, about 55 px inside the park's right edge; it reads at 360 px.
+4. Grid sheet: DONE. Smaller tilt, right edge at about x 96 %, the placement now reads.
+5. Lamps: bigger heads and halos read at 360 px, but see carry B.
+6. Sign hedge and gate: DONE (side face and bumps; bars).
+LOOK RE-CHECK (critic, 10 Dec): PREMIUM -/7/7 /10 (still), COMPOSITION 7/10; LOCKED: 16 of 16 hold on the still.
+VERDICT: LOOK OK TO BUILD.
+Carried into the build, checked at OPENING (no new round):
+A. Foliage: the highlights are same-size white-green dots on a regular pattern (polka dots). Use 3 sizes (6-16 px at 1080), off-grid, 2-4 per tree, at most one on each lump; add a scalloped leaf edge (6-10 bumps) on the lit side; no two trees with the same highlight layout. The sign's trees too, at their scale.
+B. Lamps: they read as map pins (a round head on a stick). Draw each as a lamp: a cap 14 px wide over a glass head (r 8-9), a post 4 px with a base plate 12 x 4 px; the cobalt halo stays. Test at 360 px: a viewer sees a lamp, not a pin.
+C. The bottom-right big tree (x about 610-800) touches the park tile's lower edge (y about 1390 vs the edge 1395). Keep 24 px clear: scale it to 0.88 or move it up, and keep 12 px clear of the path above. Its cast shadow may cross the edge; the leaves may not.
+
 ## LOOK ROUND 2 (art director, 10 Dec 2026): targets for the build, measured on the new .style.png (these rows replace the matching rows of sections C and D)
 | fix | target (critic) | v2 round 2, measured at 1080 | scene object |
 |---|---|---|---|
@@ -152,5 +168,6 @@ Re-check: one new style.png at 1080 and a 360 px pair beside v1 (look.jpg); I co
 | 4 grid sheet | tilt 0.8 deg or less, or a full corner of 80+ px with a 2-layer shadow; right edge 97 % or less | tilt 0.8 deg; bounding box x 40-1038 (right edge 96.1 %); 100 px of paper shows above the sign's top-left corner; 2-layer shadow (contact 6 px 34 % + cast dx 18 dy 30 sigma 22 #34405E 22 %) | back grid sheet |
 | 5 lamps | heads r 9, halo r 28 at 28 % | heads r 9 #C9D6FF with a 2.5 px cobalt ring and a 3 px white glint, halo r 28 at 28 %, posts 5 x 36 px; at x 560 / 640 / 720 / 800 so none sits inside the gate | lamps |
 | 6 sign hedge and gate | the park's drawing at sign scale | sign hedge: side face #3E6430, mid #5E8F3E, lit top #8DBA5E, 5 leaf bumps, cast shadow; sign gate: 2 posts 7 x 22 px and 2 barred leaves (2 bars each) | #map hedge, gate |
+- Carries A-C (critic LOOK RE-CHECK) are BUILD TARGETS in section C rows "trees" and "lamps"; the style frame is not re-shot (owner chat); the OPENING check reads them.
 - The walker puck now stops at x 760 (1080) = 380 css, its arrow tip 20 px short of the open leaves (locked 14: short of the gate). Cobalt share on the frame stays 3-4 %.
 - Files: review/c3/showreel-c3-map-heads-up-v2.style.png (new), review/c3/showreel-c3-map-heads-up-v2.look.jpg (v1 and v2 style frames side by side at 360 px).

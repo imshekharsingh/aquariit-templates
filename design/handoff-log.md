@@ -3060,3 +3060,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 10 Dec 2026, evening - Art director: tech ear-note v2 style frame round 2 (critic LOOK FIX, 6 items)
 - review/tech/showreel-tech-ear-note-v2.direction.md: the critic's LOOK REVIEW block (verbatim), the 6 fixes folded into the targets, and a "LOOK FIX round 2" section with my readings against the critic's numbers.
 - design/style-frames/tech-ear-note-v2.html: readable grilles (7.5 px holes / 14 px grid), seam, hinge and chamfer highlights, soft lid reflection and graded top rim, brighter lit floor with a working reflection, engraved label at 5.5:1, arcs 15 px clear of the rings. .style.png and .look.jpg re-shot. Label ink is #474d58 (the critic's #5a616d measures 4.1:1 on this body).
+
+## 10 Dec 2026, evening - art director: c3 map-heads-up v2 LOOK OK TO BUILD
+- Critic's LOOK RE-CHECK block appended word for word to review/c3/showreel-c3-map-heads-up-v2.direction.md; carries A (foliage highlights, scalloped edge), B (lamps as lamps) and C (big tree 24 px clear of the tile edge) written into section C as build targets; one line under ALIVE points to ground-rules rule 3 (cause and reaction in sequence, word-by-word captions). Style frame not re-shot.
