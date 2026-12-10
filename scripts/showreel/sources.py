@@ -37,7 +37,7 @@ def main(args):
                 data = urllib.request.urlopen(req, timeout=60).read()
                 if data[:4] == b'%PDF':
                     import subprocess; open('/tmp/s.pdf', 'wb').write(data)
-                    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'pypdf'], capture_output=True); import pypdf; t = '\n'.join((pg.extract_text() or '') for pg in pypdf.PdfReader('/tmp/s.pdf').pages).split('\n')
+                    print(subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--user', '--break-system-packages', 'pypdf'], capture_output=True, text=True).stderr[-300:]); sys.path.append(__import__('site').getusersitepackages()); import pypdf; t = '\n'.join((pg.extract_text() or '') for pg in pypdf.PdfReader('/tmp/s.pdf').pages).split('\n')
                     for i, l in enumerate(t):
                         if re.search(r'nosing|contrast', l, re.I): print(f'[p-line {i}]', ' | '.join(x.strip() for x in t[max(0, i - 1):i + 2]))
                     continue
