@@ -2985,3 +2985,10 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Demo scripts/explainer/kit-demo.html runs on a preset (?preset=); review/kit/premium-kit.stills.jpg shows all four with 1:1 crops; PK_PROBLEMS empty for all four. The kit copy was refreshed in lazy, tech-ear-note and both map-heads-up scenes (no visual change: they use no preset).
 - Lesson: a camera push lifts everything above its target; set the camera's focal point on the target's own spot so the hero does not rise into the headline band.
 
+
+## 10 Dec 2026, 06:55 - owner chat (Thu 10): builders started, scheduled tasks rebuilt
+- Started one fresh builder per Thu 10 reel at 06:50 IST, each continuing from main (style frame, composition fixes, stills, draft, reviewer, one render): web session_01AYvWRhoC9i9mHBWoFCXBxz, tech session_01AYvWRidehUxKL7ZptqF22h, Turns Out session_01AYvWRjp14kXwZzcVyfxEyY.
+- Why 04:11 failed: a scheduled task that starts a fresh session per firing gets no repository and no session tools. Fix: every "Owner:" task is now bound to this owner chat (runbook-studio "Weekly rhythm" item 8). The 04:11 task is disabled (not deleted).
+- New tasks: 04:45 morning check, 13:27 post call, 16:23 refs + market, 16:53 refs check, 19:41 evening build (first run tonight for Fri 11), 2-hourly stall + cost check, Wed 04:51 weekly reach audit. open-items 1, 3, 6, 6b closed.
+- Performance API (open-items 14): healthy again (HTTP 200 on every deploy since 06:17 IST); closed.
+- Lesson: a new owner chat must re-bind the tasks to itself; never use a fresh-session task for repo work.
