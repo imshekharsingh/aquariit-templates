@@ -1,0 +1,79 @@
+{
+ "name": "showreel-tech-ear-note-v2",
+ "seek": "scripts/explainer/tech-ear-note-v2.html",
+ "style": "Tech v2 (client's brief on the v1 final, 10 Dec: alive, detailed drawn objects, colour, edge glow with depth) on v1's locked story, script v5, voice.at, sound and timings: blue-graphite ground with a warm key pool and a lit warm floor (3-layer contact shadow, reflection), warm key / cool fill rims and a soft support-blue edge glow (#7fb2ff), a brushed case with 10 drawn details (seam and notch, hinge knuckles, LED pinhole, perforated grilles, engraved name, chamfer, USB-C port, feet, AO), a smoked lid with the buds inside; idle life in every hold, cause then reaction in turn, captions rising in word by word at each spoken onset. Premium kit (scripts/kit/premium.js). One accent: record red #ff5a4e.",
+ "dur": 17.3,
+ "max_len": 22,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.2,
+ "palette": "black",
+ "voice": {
+  "text": "What if your earbud case took notes? Nothing built a record button into the Ear note case. Press it, and two microphones hear voices sixteen feet away. The Essential app turns it into text. You listen, and every word gets written.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.8,
+  "at": [
+   0.25,
+   2.87,
+   6.65,
+   10.6,
+   13.85
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    60,
+    360,
+    480,
+    660
+   ],
+   "subject": [
+    60,
+    360,
+    480,
+    660
+   ],
+   "from": 0.0,
+   "to": 3.0
+  },
+  "subs": [
+   0.7,
+   0.78
+  ],
+  "flicker_ok": [
+   [
+    16.4,
+    17.3,
+    "the loop: the transcript card folds back into the case and the build runs back (declared fast move, direction card)"
+   ]
+  ]
+ },
+ "caption": "What if your earbud case took notes? 🎧\n\nNothing built a RECORD button into the case of the new Ear (note) + Essential. Press RECORD in person, and the Super Mic (two microphones) picks up voices from up to 16 ft away. Then the Essential app turns the conversation into a transcript.\n\nSo you can just listen in the meeting, and still leave with every word written down.\n\nSource: Nothing, Ear (note) + Essential product page (us.nothing.tech/products/ear-note), checked 10 Dec 2026. The case, the buds and the transcript are drawn by us as an example.\n\nWho on your team never takes notes? 👇 Send this to them.",
+ "keywords": [
+  "nothing ear note",
+  "ai earbuds",
+  "earbuds that record",
+  "meeting notes",
+  "voice recorder",
+  "tech news",
+  "nothing earbuds"
+ ],
+ "hashtags": [
+  "#nothing",
+  "#earnote",
+  "#earbuds",
+  "#technews",
+  "#gadgets"
+ ],
+ "sources": [
+  {
+   "url": "https://us.nothing.tech/products/ear-note",
+   "note": "Nothing, Ear (note) + Essential product page, checked 10 Dec 2026 through the Sources workflow (runs 48441236366, 48441161262): 'Case record button: Start / stop recording'; 'Press RECORD to use Super Mic when you're in-person'; 'Super Mic W/ Dual Microphones Records Up to 16 ft'; 'Essential turns conversations into transcripts'. No launch date on screen (not confirmed). The case, the buds and the transcript lines are drawn by us (no logo; the brand as text)."
+  }
+ ]
+}

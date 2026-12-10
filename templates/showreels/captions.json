@@ -5020,6 +5020,61 @@
   ],
   "hidden": true
  },
+ "showreel-tech-ear-note-v2": {
+  "channel": "tech",
+  "postOn": "2026-12-10",
+  "postAt": "14:00",
+  "format": "xray",
+  "device": "audio",
+  "aiLabel": false,
+  "concept": "v2 of showreel-tech-ear-note (client's brief on the v1 final, 10 Dec): the same story, script v5, voice.at, sound and timings (LOCKED), in the v2 look of the approved style frame (colour with depth, detailed drawing, edge glow, alive: idle life in every hold, cause then reaction in turn, captions word by word). Direction card review/tech/showreel-tech-ear-note-v2.direction.md.",
+  "experiment": {
+   "id": "tech-lab-test",
+   "change": "the mini-ports outcome on the news lane: one real-looking product that physically changes (lid opens, buds rise, record light, a panel slides out of it), the words before and after it",
+   "vs": "showreel-tech-mini-ports"
+  },
+  "caption": "What if your earbud case took notes? 🎧\n\nNothing built a RECORD button into the case of the new Ear (note) + Essential. Press RECORD in person, and the Super Mic (two microphones) picks up voices from up to 16 ft away. Then the Essential app turns the conversation into a transcript.\n\nSo you can just listen in the meeting, and still leave with every word written down.\n\nSource: Nothing, Ear (note) + Essential product page (us.nothing.tech/products/ear-note), checked 10 Dec 2026. The case, the buds and the transcript are drawn by us as an example.\n\nWho on your team never takes notes? 👇 Send this to them.",
+  "keywords": [
+   "nothing ear note",
+   "ai earbuds",
+   "earbuds that record",
+   "meeting notes",
+   "voice recorder",
+   "tech news",
+   "nothing earbuds"
+  ],
+  "hashtags": [
+   "#nothing",
+   "#earnote",
+   "#earbuds",
+   "#technews",
+   "#gadgets"
+  ],
+  "style": {
+   "lengthS": 17.3,
+   "wordsPerS": 2.5,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "earbuds case",
+   "firstSecondTension": "yes",
+   "payoff": "fix",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 1.2,
+   "lines": [
+    "Earbuds that",
+    "take notes?"
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "showreel-tech-ear-note (v1, the client's best reel)",
+   "showreel-tech-mini-ports"
+  ],
+  "hidden": true
+ },
  "showreel-65-lazy": {
   "channel": "web",
   "postOn": "2026-12-10",
