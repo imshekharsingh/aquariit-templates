@@ -3366,6 +3366,23 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   not committed. The ghosts survive a full re-raster: CI's Chromium 141 draws them (local 1.63 does not). Render v1 faults stand.
 
 
+## 11 Dec 2026 - baseline: the lazy-v3 floor in the rules, the finish layer in the starter (all three channels)
+- design/premium-standard.md "Floor (lazy-v3, 10 Dec)": F1-F11 with numbers (one focus, 2 and 1 px edges, 1 glow, problem/fix colours, light on events
+  in 2 frames, 3 layers, light material L 0.80+, 0.5 s settle and 0.25 s between big moves, no stacked/empty/doubled/ghost, flash detector, finish layer)
+  and the CI Chromium 141 note (no mask-composite). One line per channel: rules-web W-F, rules-tech T-F (ref 29 look kept, grade only, T3b kept),
+  rules-c3 C-F (warm cartoon look kept, no lift, C3 kept).
+- scripts/kit/finish.js (PF, new; its own kit block, so premium.js and every built scene, lazy3.html included, are untouched): (a) grade = one SVG
+  filter (key-light falloff, luminance lift on grey material only through a chroma mask, black point, soft S, split tone, saturation); (b) rim = a lit-side
+  1 css px hairline, soft inner falloff, 0.5 px edge, shadow cast away from the key; (c) soften = one-frame shows/hides of 2 %+ elements become 0.35 s
+  in-out dissolves with a 12 px rise; swaps cross-dissolve in place (a first version moved both and doubled the text: fixed before the clips).
+  kit-inline.mjs registers it; starter.mjs puts it ON in web (rim #ph, soften #vp [id]), tech (grade only, canvas) and c3 (rim #board; build.mjs adds
+  the block when a concept calls PF); the call re-runs after setVoice.
+- HARMONY H4 on 4 starter stills, old -> new: web 0.38 -> 0.64 (H5 0.006 -> 0.030, H6 0.07 -> 0.17), tech 0.44 -> 0.64, c3 0.76 -> 0.78 (PASS both).
+  H1 still fails on the web and tech starters (the old gold hues, mint and amber, are off the 10 Dec palettes): a palette job, not the grade's.
+  Lift above 2.1 washed tinted cards and the dim caption words on the web starter, so the rest of the range is left to light material (F7).
+- Before/after (6 s, old kit vs new kit, local Chromium 1.63): review/baseline/{web,tech,c3}-before-after.mp4. Flash and POP per side below; the full
+  15 s web starter on the new kit: POP PASS, band/foot max 45 px.
+- Not proven on CI's Chromium 141 yet (open-items 23). open-items.md rewritten for Fri 11 Dec (TODAY, due items, lazy-v3 v1 decision by 08:00 IST).
 ## 11 Dec 2026 - concepts for Fri 11 Dec: tech HDMI price, Turns Out last step (concept only, nothing built)
 - review/tech/showreel-tech-hdmi-price.concept.md and review/c3/showreel-c3-last-step.concept.md: facts with primary URLs (read through the Sources workflow, this session cannot reach hdmi.org, access-board.gov or gov.uk), 3 ranked hooks, one reference with numbers, CLEAR script timed on the real voice (Voice check run 48671630194; last word heard 3 of 3).
 - Corrections to the week plan: tech "same copper" and "the cheap one stutters" have no primary source and are dropped (the price tag proves nothing, the label does); Turns Out strip is in Approved Document M (not K), the ADA does not require nosing contrast (recommends 2 in on top and bottom steps).

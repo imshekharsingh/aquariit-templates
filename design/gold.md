@@ -18,6 +18,9 @@ their posted settings; the starter writes the clean ones into each new config.
 Replace a gold reel only when a newer reel beats it on the critic's PREMIUM line and the owner did not dislike it: update gold.json (its
 "look" from `gold_look.measure`), this file and the starter's source files in one push.
 
+Finish layer (11 Dec 2026): every starter copy now carries scripts/kit/finish.js ON (premium-standard.md "Floor" F11; design/premium-kit.md section 7);
+the gold reels themselves are not changed.
+
 ## Tech: showreel-tech-ai-memory ("Your next phone may have less memory")
 Posted file = preview r3 (Output QA PASS, critic READY, PREMIUM 7 / 7.5 / 7.5; the owner liked it). Preview r4 (critic READY 7.5 / 7.5 / 7.5)
 fixed r3's one weak spot (the first 8 s sat on one framing) and has real server faces; its MP4 sits in the study store, which the read key

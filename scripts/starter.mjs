@@ -27,6 +27,22 @@ import { cardTemplate, cardPath } from './direction.mjs';
 // objects, life, indicators, focus) and the clean render look: shutter 0.1 frame or less, grain 1 or less, blur as today. Posted reels keep theirs.
 const CLEAN = { shutter: 0.1, grain: 1 };
 const PREMIUM = '\n/*premium:begin*/\n/*premium:end*/\n';
+// Finish layer (premium-standard.md "Floor (lazy-v3, 10 Dec)", 11 Dec 2026; scripts/kit/finish.js): ON in every new scene: the channel's colour grade
+// (one tone curve, cool shadows, warm highlights, one key light), a lit-side rim on the hero and 0.35 s dissolves for anything the scene snaps on or
+// off. It is its own kit block (/*finish:begin*/), so reels built before 11 Dec are untouched. FCALL runs it once the scene is ready and again after
+// setVoice (real voice times move the dissolves). Turn a part off in the copy: grade: false, or drop rim / soften.
+const FINISH = '\n/*finish:begin*/\n/*finish:end*/\n';
+const FCALL = (ch, o, now) => `
+// CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
+(function(){ var O = ${JSON.stringify(o)}, base = null;
+  function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
+    PF.finish('${ch}', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
+    window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
+  function ready(){ var sv = window.setVoice; if (sv && !sv.__pf) { window.setVoice = function(){ var r = sv.apply(this, arguments); on(); return r; }; window.setVoice.__pf = 1; } on(); }
+  if (${now ? 'true' : "document.documentElement.hasAttribute('data-ready')"}) ready();
+  else new MutationObserver(function(m, ob){ if (document.documentElement.hasAttribute('data-ready')) { ob.disconnect(); ready(); } }).observe(document.documentElement, { attributes: true });
+})();
+`;
 const inline = (p) => execFileSync('node', [join(root, 'scripts/channel3/kit-inline.mjs'), join(root, p)], { stdio: 'inherit' });
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,7 +85,8 @@ if (ch === 'tech') {
 `, F);
   // the clean look: the scene's own motion-blur shutter from 1/50 s (0.6 frame at 30 fps) to 0.1 frame; the premium kit in the main script
   if (!h.includes('SHUT = 1 / 50')) { console.error('starter: SHUT = 1 / 50 not found in ' + F); process.exit(1); }
-  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM);
+  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH);
+  h = mark(h, 'window.render(0);\n})();', '', F).replace('window.render(0);\n})();', 'window.render(0);\n' + FCALL('tech', { rim: [], soften: [] }, true) + '})();');   // tech draws on a canvas: the grade only
   put(`techkit/scenes/${slug}.html`, h); inline(`techkit/scenes/${slug}.html`);
   const t = JSON.parse(rd('techreel/topics/ai-memory.json')), r4 = JSON.parse(rd('techreel/previews/ai-memory-r4.json'));
   const out = {
@@ -131,7 +148,7 @@ if (ch === 'web') {
 `, F);
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${TODO}hook</title>`);
   { const ends = ['/*kitmotion:end*/', '/*kitsfx:end*/', '/*kithook:end*/'].map((m) => [m, h.indexOf(m)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]);   // the premium kit after the last kit block
-    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + h.slice(at); }
+    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
   put(`scripts/explainer/${slug}.html`, h); inline(`scripts/explainer/${slug}.html`);
   const c = JSON.parse(rd('scripts/explainer/tabwiggle.json'));
   const keep = ['dur', 'fps', 'blur', 'shutter', 'grain', 'vignette', 'cover', 'palette', 'voice', 'qa', 'caption', 'keywords', 'hashtags', 'sources'];
@@ -159,6 +176,7 @@ if (ch === 'c3') {
   s = mark(s, '/*script:begin*/', `/* ${TODO}the three fixes: each lands on its spoken sentence (rules-c3.md V1-V3; critic D2). Build objects and motion with
    the premium kit, PK.growFrom / PK.unfold / PK.sweep / PK.turnArrow ... (scripts/kit/premium.js, design/premium-kit.md); build.mjs inlines it. */
 `, F);
+  s = mark(s, '/*script:end*/', FCALL('c3', { rim: '#board', soften: '#vp [id]' }), F);
   put(`scripts/channel3/design/${slug}.js`, s);
   const c = JSON.parse(rd('scripts/channel3/grey-text.json'));
   const out = { ...c, name: `showreel-c3-${slug}`, seek: `scripts/channel3/${slug}.html`,

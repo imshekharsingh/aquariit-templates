@@ -132,6 +132,20 @@ Every preset keeps the safe area of premium-standard.md: no text above 12 % or b
 
 Shadows are x y blur [spread] alpha at lift 0.6 (css px); `lift` scales them. Opacity steps are the only tints allowed for the accent and the alert.
 
+## 7. The finish layer (scripts/kit/finish.js, 11 Dec 2026; premium-standard.md "Floor")
+Its own file and markers (finish begin / end, filled by kit-inline.mjs), so the reels built before it, and the frozen lazy3.html, never change.
+`node scripts/starter.mjs` puts it in every new scene ON, with a call that runs once the scene is ready and again after setVoice. One API:
+- `PF.grade({ channel })`: ONE SVG filter on the frame, all in sRGB: the key light's falloff (a point light, never brighter than the scene drew it), a
+  lift of the luminance on grey material only (a chroma mask keeps accents and the fault colour unwashed; the lift fades to 0 at the knee), black point,
+  soft S, split tone (cool shadows, warm highlights), saturation. Channel grades: web lift 2.1, tech 0.9, Turns Out 0 (`PF.grades`).
+  Measured on the starters (11 Dec, 4 stills each): HARMONY H4 web 0.38 -> 0.64, tech 0.44 -> 0.64, Turns Out 0.76 -> 0.78; web H5 0.006 -> 0.030 and H6 0.07 -> 0.17.
+  A lift past that washed tinted cards and the dim caption words on the web starter: the rest of the range comes from light material (Floor F7).
+- `PF.rim(els)`: a 1 css px hairline on the side facing the key, a soft inner falloff, a 0.5 css px edge all round and a shadow cast away from the key. DOM only.
+- `PF.soften(els, { d, minArea })`: scans the scene (seek every 1/30 s) for elements of 2 %+ of the frame that appear or vanish in one frame and eases
+  each over 0.35 s (in-out) with a 12 px rise; a swap (one out, one in on the same frame) cross-dissolves in place, so text is never doubled. Needs a
+  synchronous seek. `PF.problems()` lists dissolves under 0.25 s apart and anything it could not soften (display toggles).
+- `PF.apply(t)` last in seek. Before / after videos: review/baseline/<channel>-before-after.mp4.
+
 ## Checks
 - After `PK.publish()`, read `window.PK_PROBLEMS` (also `PK.problems()`). It lists:
   - entrances outside 0.6-0.9 s;
