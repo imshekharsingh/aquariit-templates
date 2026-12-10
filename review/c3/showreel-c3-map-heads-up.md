@@ -1,5 +1,7 @@
 # Review: showreel-c3-map-heads-up (c3, postOn 2026-12-10 postAt 14:00 IST)
 
+WAIVED: PACE (owner chat 10 Dec: the gap rule only, draft 5 run 48461487599 fingerprint 1a54fd49: pauses 1.30 s before the payoff and 1.24 s, both under the 1.6 s payoff cap; every sentence 3.72-4.27 w/s and 2.64 w/s overall pass; same precedent as showreel-65-lazy today)
+
 SCRIPT (for owner chat CLEAR check): Why does this map send you the wrong way? The map puts north at the top, but you face south. Turn the map so its top points the way you face. Now its left and right match yours, and you reach the gate.
 (4 full sentences, 43 words: 9 / 11 / 11 / 12; problem, cause, fix, result. Commas, no colons. The caption carries the send line and the phone tip.)
 
