@@ -3380,8 +3380,10 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - HARMONY H4 on 4 starter stills, old -> new: web 0.38 -> 0.64 (H5 0.006 -> 0.030, H6 0.07 -> 0.17), tech 0.44 -> 0.64, c3 0.76 -> 0.78 (PASS both).
   H1 still fails on the web and tech starters (the old gold hues, mint and amber, are off the 10 Dec palettes): a palette job, not the grade's.
   Lift above 2.1 washed tinted cards and the dim caption words on the web starter, so the rest of the range is left to light material (F7).
-- Before/after (6 s, old kit vs new kit, local Chromium 1.63): review/baseline/{web,tech,c3}-before-after.mp4. Flash and POP per side below; the full
-  15 s web starter on the new kit: POP PASS, band/foot max 45 px.
+- Before/after (6 s, old kit vs new kit, local Chromium 1.63): review/baseline/{web,tech,c3}-before-after.mp4. Flash (270x480 grey) and POP per side,
+  old / new: web band/foot 7 / 12 px, POP PASS / PASS (whole-frame spikes 10.1-10.3 s = the code chip's flight, both sides); c3 188 / 69 px, PASS / PASS;
+  tech 77 / 99 px, PASS / PASS (spikes 7.5-7.9 s and 9.1-9.2 s = the gold's whip cut and smear, both sides, checked by eye). Full starters on the
+  new kit: web 15 s POP PASS, band/foot 45 px; c3 21 s POP PASS, band/foot 109 px at 19.17 s = the gold's before card shrinking (old kit 189 px).
 - Capture rule (owner chat, after the ghost was traced to uncleared GPU memory, #2963): starter web and c3 configs get "capture": {"noGpu": true};
   tech (three.js) keeps the GPU. Grade without the GPU = same picture (mean diff 0.0/255). premium-standard.md note rewritten (mask-composite is not the cause).
 - Not proven on CI yet (open-items 23). open-items.md rewritten for Fri 11 Dec (TODAY, due items, lazy-v3 decision by 08:00 IST).
