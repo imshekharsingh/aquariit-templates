@@ -28,7 +28,9 @@ const vf = [];
 if (K > 1) vf.push(`tmix=frames=${K}`, `select='eq(mod(n\\,${K})\\,${K - 1})'`, `setpts=N/(${FPS}*TB)`);
 if (R.grain && !LITE) vf.push(`noise=alls=${R.grain}:allf=t`);
 if (R.vignette && !LITE) vf.push('vignette=angle=PI/12');
-const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });   // software WebGL for shader scenes
+// capture.noGpu (opt-in per config, 11 Dec 2026; web 65-lazy-v3): CI's Chromium on SwiftShader showed uncleared GPU memory (old frames) in parts of the
+// frame; with no GPU the page is composited in software. Off by default: other reels launch as before (WebGL scenes need the GPU path).
+const b = await chromium.launch({ args: R.capture && R.capture.noGpu ? ['--disable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });   // software WebGL for shader scenes
 const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: (PREVIEW ? 360 : DRAFT ? 540 : 1080) / W })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 30000 });
