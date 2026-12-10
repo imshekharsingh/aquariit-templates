@@ -45,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 #sbar{position:absolute;right:3px;top:62px;width:4px;height:48px;border-radius:2px;background:rgba(244,241,237,.35);z-index:3}
 .tl{position:absolute;width:112px;height:124px}
 .ph{position:absolute;left:0;top:0;width:112px;height:92px;border-radius:11px;overflow:hidden;background:#3a414c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.pp{position:absolute;left:0;top:0;width:112px;height:92px}
+.pp{position:absolute;left:0;top:0;width:112px;height:92px;opacity:.25}
 .pp svg{position:absolute;left:39px;top:29px;width:34px;height:34px}
 .im{position:absolute;left:0;top:0;width:112px;height:92px}
 .im svg{position:absolute;left:-5px;top:-4px;width:122px;height:100px}
@@ -69,12 +69,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 /* the data dial */
 #dial{left:330px;top:228px;width:144px;height:144px;border-radius:72px;z-index:7}
 #dsv{position:absolute;left:0;top:0;width:144px;height:144px}
-#dn{position:absolute;left:0;top:38px;width:144px;text-align:center;font:800 31px/34px var(--f);letter-spacing:-.04em;color:#f4f1ed;white-space:nowrap}
+#dn{font-variant-numeric:tabular-nums;position:absolute;left:0;top:38px;width:144px;text-align:center;font:800 31px/34px var(--f);letter-spacing:-.04em;color:#f4f1ed;white-space:nowrap}
 #du{position:absolute;left:0;top:83px;width:144px;text-align:center;font:500 18px/22px var(--m);letter-spacing:.06em;color:#aaaeb6}
 #dc{left:322px;top:380px;width:160px;text-align:center;font:600 18px/22px var(--t);letter-spacing:-.03em;color:#aaaeb6;white-space:nowrap;z-index:5}
 #dsh{left:336px;top:370px;width:132px;height:22px;border-radius:50%;z-index:4;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,0))}
 /* the code card */
-#code{left:55px;top:342px;width:430px;height:229px;z-index:7;padding:38px 0 0 32px;font:500 41.6px/74px var(--m);letter-spacing:-.02em;color:#e9ebf0;white-space:nowrap;border-radius:36px}
+#code{overflow:hidden;left:55px;top:342px;width:430px;height:229px;z-index:7;padding:38px 0 0 32px;font:500 41.6px/74px var(--m);letter-spacing:-.02em;color:#e9ebf0;white-space:nowrap;border-radius:36px}
 #code i{font-style:normal;color:#9aa0ab}#code b{font-weight:500;color:#9ac0f8;border-radius:12px}
 #csh{left:308px;top:492px;width:170px;height:24px;border-radius:50%;z-index:6;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.7),rgba(0,0,0,0))}
 /* browsers, the dev, the plane, the finger, the token */
@@ -102,7 +102,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 #fx{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;overflow:visible}
 #band{left:0;top:720px;width:540px;height:66px;z-index:9;background:linear-gradient(180deg,#151920 0,#11141a 100%);box-shadow:0 -1px 0 rgba(244,241,237,.07),0 -18px 26px -12px rgba(0,0,0,.75),0 1px 0 rgba(0,0,0,.5)}   /* layout pass (10 Dec): the caption's own band, a solid shelf across the frame; the world passes behind it, never under the words */
 #shelf{left:0;top:0;width:540px;height:212px;z-index:9;pointer-events:none;background:linear-gradient(180deg,#0b0d11 0,#0f1217 140px,#14171d 198px);box-shadow:0 1px 0 rgba(244,241,237,.07),0 18px 26px -12px rgba(0,0,0,.75)}   /* full pass (step 2): the headline's own shelf, the twin of the caption band; the world passes behind both */
-#foot{left:0;top:786px;width:540px;height:174px;z-index:9;pointer-events:none;background:radial-gradient(46% 70% at 50% 0,rgba(242,218,186,.07),rgba(242,218,186,0) 100%),linear-gradient(180deg,rgba(13,15,20,.35) 0,rgba(13,15,20,.82) 54px,#0d0f14 128px)}   /* A8: under the band the page sinks into the ground (the photos nobody sees), lit from the band */
+#foot{left:0;top:786px;width:540px;height:174px;z-index:9;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#0d0f14 0,#0b0d11 100%)}   /* A8: under the band the page sinks into the ground (the photos nobody sees), lit from the band */
 #pool{left:-70px;top:150px;width:520px;height:660px;pointer-events:none;background:radial-gradient(46% 42% at 42% 36%,rgba(242,218,186,.12),rgba(242,218,186,0) 100%),radial-gradient(30% 34% at 78% 30%,rgba(93,152,240,.08),rgba(93,152,240,0) 100%)}
 #cap{left:28px;top:729px;max-width:484px;z-index:10;padding-top:4px;padding-bottom:4px}
 #cap span{display:inline-block;margin-right:.24em}
@@ -125,11 +125,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
   </div>
   <div id="ftl" class="a"></div><div id="ftag" class="a pk-crisp">fold</div><div id="ntag" class="a pk-crisp">near</div>
   <div id="more" class="a pk-crisp"><b id="mv">0</b> below</div>
-  <svg id="lnk" class="a" viewBox="0 0 540 960" aria-hidden="true"><path id="lkb" fill="none" stroke="#0a0c10" stroke-width="7" stroke-linecap="round" opacity=".55"/><path id="lkl" fill="none" stroke="#9ac0f8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 7"/><circle id="lkp" r="4.5" fill="#1a1d23" stroke="#9ac0f8" stroke-width="1.5"/><circle id="lke" r="3.5" fill="#1a1d23" stroke="#9ac0f8" stroke-width="1.5" cx="300" cy="556"/></svg>
+  <svg id="lnk" class="a" viewBox="0 0 540 960" aria-hidden="true"><path id="lkb" fill="none" stroke="#0a0c10" stroke-width="4" stroke-linecap="round" opacity=".55"/><path id="lkl" fill="none" stroke="#9ac0f8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 7"/><circle id="lkp" r="4.5" fill="#1a1d23" stroke="#9ac0f8" stroke-width="1.5"/><circle id="lke" r="3.5" fill="#1a1d23" stroke="#9ac0f8" stroke-width="1.5" cx="300" cy="556"/></svg>
   <div id="dsh" class="a"></div>
   <div id="dial" class="a"><svg id="dsv" viewBox="0 0 144 144" aria-hidden="true"><defs><radialGradient id="dface" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#2a303a"/><stop offset=".7" stop-color="#181b21"/><stop offset="1" stop-color="#0f1116"/></radialGradient><linearGradient id="dmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".45" stop-color="#9a9ea6"/><stop offset=".7" stop-color="#5c6068"/><stop offset="1" stop-color="#d9dce0"/></linearGradient></defs>
-    <circle cx="72" cy="72" r="70" fill="url(#dmet)"/><circle cx="72" cy="72" r="67.5" fill="url(#dface)"/><path d="M28 50a50 50 0 0 1 30-26" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2" stroke-linecap="round"/>
-    <path id="dtr" fill="none" stroke="#262c35" stroke-width="4.2" stroke-linecap="round"/><path id="dar" fill="none" stroke-width="4.2" stroke-linecap="round"/><path id="dgh" fill="none" stroke="#cc624c" stroke-width="3" stroke-linecap="round" opacity="0"/><circle id="dhd" r="5" fill="#f4f1ed"/><circle id="dhg" r="9" fill="#cc624c" opacity=".35"/></svg>
+    <circle cx="72" cy="72" r="70" fill="url(#dmet)"/><circle cx="72" cy="72" r="67.5" fill="url(#dface)"/><path d="M28 50a50 50 0 0 1 30-26" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.5" stroke-linecap="round"/>
+    <path id="dtr" fill="none" stroke="#262c35" stroke-width="4" stroke-linecap="round"/><path id="dar" fill="none" stroke-width="4" stroke-linecap="round"/><path id="dgh" fill="none" stroke="#cc624c" stroke-width="3" stroke-linecap="round" opacity="0"/><circle id="dhd" r="5" fill="#f4f1ed"/><circle id="dhg" r="9" fill="#cc624c" opacity=".35"/></svg>
     <div id="dn" class="pk-crisp">0.0</div><div id="du" class="pk-crisp">MB</div></div>
   <div id="dc" class="a pk-crisp"><span id="dcv">0</span> / 40 photos</div>
   <div id="spot" class="a"></div><div id="nsee" class="a pk-crisp">never seen</div><div id="shade" class="a"></div><div id="dpr" class="a"></div><div id="csh" class="a"></div>
@@ -137,7 +137,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
   <div id="bw0" class="a bw"></div><div id="bw1" class="a bw"></div><div id="bw2" class="a bw"></div><div id="bw3" class="a bw"></div>
   <div id="sent" class="a pk-crisp">sent <b>&#10003;&#10003;</b></div><div id="src" class="a pk-crisp">Source: MDN</div><div id="g12" class="a pk-crisp"><i>was</i> <s>12 MB</s></div>
   <div id="dev" class="a"></div><div id="devl" class="a pk-crisp">your dev</div>
-  <svg id="fx" class="a" viewBox="0 0 540 960" aria-hidden="true"><path id="uo" fill="none" stroke="#cc624c" stroke-width="1.5" stroke-linecap="round"/><path id="nz" fill="none" stroke="#5d98f0" stroke-width="1.5" stroke-linecap="round"/><rect id="nzf" x="44" y="532" width="242" height="126" fill="rgba(93,152,240,.07)" opacity="0"/><g id="trails"></g><g id="comets"></g><g id="pks"></g><path id="ftr" fill="none" stroke="rgba(244,241,237,.5)" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"/><path id="ttr" fill="none" stroke="#5d98f0" stroke-width="4" stroke-dasharray="0.1 11" stroke-linecap="round"/><path id="ptr" fill="none" stroke="rgba(242,218,186,.6)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/></svg>
+  <svg id="fx" class="a" viewBox="0 0 540 960" aria-hidden="true"><path id="uo" fill="none" stroke="#cc624c" stroke-width="1.5" stroke-linecap="round"/><path id="nz" fill="none" stroke="#5d98f0" stroke-width="1.5" stroke-linecap="round"/><rect id="nzf" x="44" y="532" width="242" height="126" fill="rgba(93,152,240,.07)" opacity="0"/><g id="trails"></g><g id="comets"></g><g id="pks"></g><path id="ftr" fill="none" stroke="rgba(244,241,237,.5)" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"/><path id="ttr" fill="none" stroke="#5d98f0" stroke-width="4" stroke-dasharray="0.1 11" stroke-linecap="round"/><path id="ptr" fill="none" stroke="rgba(242,218,186,.6)" stroke-width="4" stroke-dasharray="1 5" stroke-linecap="round"/></svg>
   <div id="tok" class="a pk-crisp">lazy</div>
   <svg id="plane" class="a" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17L33 4 25 32 17 21z" fill="#f2daba"/><path d="M17 21L33 4 13 19z" fill="#bf956c"/><path d="M17 21l-1 9 5-6" fill="#a37a52"/></svg>
   <div id="fring" class="a"></div><div id="fin" class="a"></div>
@@ -1247,7 +1247,7 @@ var PK = (function(){
       '<path d="M34 98h62l-5 30H39z" fill="#aaaeb6"/><path d="M34 98h62l-1 4H35z" fill="#e6ded1"/><circle cx="65" cy="113" r="4.5" fill="#5d98f0"/><rect x="24" y="126" width="82" height="6" rx="3" fill="#6b6e76"/></g>' +
       '<g transform="translate(86 4)"><rect width="42" height="26" rx="9" fill="#5d98f0" stroke="#0d0f14" stroke-width="2.5"/><text x="21" y="18" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="15" fill="#0d0f14">&lt;/&gt;</text></g></svg>';
     var pk = '', tr = '';
-    for (i = 0; i < 46; i++) { tr += '<polyline fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>'; pk += '<g opacity="0"><rect x="-17" y="-14" width="34" height="28" rx="9" opacity=".1"/><rect x="-11" y="-8" width="22" height="16" rx="4" stroke-width="2"/><circle cx="2" cy="1.5" r="3.4"/></g>'; }
+    for (i = 0; i < 46; i++) { tr += '<polyline fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>'; pk += '<g opacity="0"><rect x="-8" y="-6" width="16" height="12" rx="2.6" stroke="rgba(13,15,20,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="0" cy=".6" r="2.4"/><circle cx="5.6" cy="-3.6" r="1"/></g>'; }
     $('trails').innerHTML = tr; $('comets').innerHTML = new Array(47).join('<path opacity="0"/>'); $('pks').innerHTML = pk; })();
   var TRL = [].slice.call($('trails').children), CML = [].slice.call($('comets').children), PKG = [].slice.call($('pks').children);
   // materials: the phone in light titanium, its chin at the fold, the code card on the chip material, the dial's own metal ring (in its SVG)
@@ -1354,7 +1354,7 @@ var PK = (function(){
     LZL = { 4: A.wait + .95, 5: A.wait + 1.07, 6: A.s1 + .5, 7: A.s1 + .6, 8: A.s2 + .5, 9: A.s2 + .6 };
     // L5: the browsers on "Every", the send on "send"
     A.h4 = Math.max(A.s2 + .6, S[4] - .25); A.every = Math.max(A.h4 + .1, W('every') - .05); A.so = Math.max(A.every + 1.6, Math.min(W('so') - .1, 90)); A.send = Math.max(A.so + .45, Math.min(W('send'), 90)); A.h5 = A.send - .15;
-    A.pay0 = A.h4 - .45; A.pg0 = A.h4 - .1; A.cd0 = A.so; A.cd1 = A.cd0 + .35; A.av0 = A.cd1; A.pl0 = Math.max(A.send + .1, A.cd1 + .05); A.pl1 = A.pl0 + .6; A.ck0 = A.every + .65;   // round 2: the plate grows out of the dial as the pan lands (chips on it from its first frame); on "so" it rounds and shrinks into the dial in 0.35 s; a 0.6 s flight
+    A.pay0 = A.h4 - .45; A.pg0 = A.pay0 + .04; A.cd0 = A.so; A.cd1 = A.cd0 + .35; A.av0 = A.cd1; A.pl0 = Math.max(A.send + .1, A.cd1 + .05); A.pl1 = A.pl0 + .6; A.ck0 = A.every + .65;   // round 2: the plate grows out of the dial as the pan lands (chips on it from its first frame); on "so" it rounds and shrinks into the dial in 0.35 s; a 0.6 s flight
     A.cat = A.pl1; A.end = V.end; A.dev = W('dev'); A.loop = DUR - .6; A.loop2 = DUR - .65;
     // the packets: 40 while broken (16 one by one, 24 in the volley), 6 lazy loads
     PKT = []; for (i = 0; i < 40; i++) { var t1 = landB(i); PKT.push({ i: i, t0: i < NB ? t1 - .62 : A.vol + .05 * (i - NB), t1: i < NB ? t1 : A.vol + .05 * (i - NB) + .45, col: RED, v: i >= NB }); }
@@ -1435,7 +1435,7 @@ var PK = (function(){
     $('hl').style.height = f2(hlH) + 'px';
     var HW = $('h0').querySelectorAll('.hw'), nw = HW.length; for (q = 0; q < nw; q++) { var wk = hi ? BACK(P(t, tc - .025 + q * .015, tc + .13 + q * .015), 1.15) : 1;
       HW[q].style.transform = 'translateY(' + f2((1 - wk) * (hlH - 12)) + 'px)'; HW[q].style.opacity = 1; }
-    var oldL = hi && / \/ /.test(HL[hi - 1][1]) ? 2 : 1; $('h1').style.opacity = 1; $('h1').style.transform = 'translateY(' + f2(-(84 * (oldL - 1) + 70) * P(t, t0h, tc)) + 'px)';   // the old block travels until its last glyph row leaves at tc
+    var oldL = hi && / \/ /.test(HL[hi - 1][1]) ? 2 : 1; $('h1').style.opacity = 1; $('h1').style.transform = 'translateY(' + f2(oldL > 1 ? 0 : -70 * P(t, t0h, tc)) + 'px)';   // the old block travels until its last glyph row leaves at tc
     var R40 = $('h0').querySelector('r'); if (R40 && hi === 0) { R40.style.display = 'inline-block'; R40.style.transformOrigin = '0% 70%'; R40.style.transform = 'scale(' + (1 + .1 * Math.min(1, imp(t, 0))).toFixed(4) + ')'; }   // the "40" reacts to the landings
     // ---- the page: scrolls by `top` (never a transform on the tall layer) ----
     var pk = pullK(t); $('col').style.height = f2(mix(800, 518, pk)) + 'px'; $('dimo').style.opacity = (1 - pk).toFixed(3); $('dimv').style.opacity = pk.toFixed(3);
@@ -1452,12 +1452,12 @@ var PK = (function(){
       var cst = ua >= 0 && ua < .6 ? Math.exp(-ua * 6) : 0; T.ph.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.06),0 ' + f2(3 + 3 * cst) + 'px ' + f2(6 + 10 * cst) + 'px rgba(0,0,0,' + (.3 + .3 * cst).toFixed(3) + ')';
       var gk = P(tl, L0 + .05, L0 + .75); T.gl.style.left = f2(-40 + 190 * gk) + 'px'; T.gl.style.opacity = (gk > 0 && gk < 1 ? Math.sin(Math.PI * gk) : 0).toFixed(3);   // a glint crosses the tile
       var col = (lazyNow && LZL[i] != null && t >= LZL[i]) ? ACC : RED, rk = P(tl, L0, L0 + .55);
-      T.rg.style.boxShadow = 'inset 0 0 0 1px ' + col; T.rg.style.opacity = (rk > 0 && rk < 1 ? Math.min(1, (tl - L0) / .06) * (1 - rk) : 0).toFixed(3);   // the arrival ring
+      T.rg.style.boxShadow = 'inset 0 0 0 1px ' + col; T.rg.style.opacity = 0;   // the arrival ring
       if (tl >= L0 && tl < L0 + .5 && L0 > lastLand) { lastLand = L0; lastI = i; }
       // waiting placeholders breathe (L4); the eye-off badge marks the unseen photos; the lazy tag sticks where the token lands
       var wt = lazyNow && f < .02 ? .5 + .5 * Math.sin(TAU * (t - HOP[i]) / 1.2 - i) : 0; T.ph.style.backgroundColor = mixC('#3a414c', '#4a5260', wt);
       var eyK = 0; if (i >= 4 && i < 8) { var ea = A.never + .25 + (i - 4) * .16; eyK = BACK(P(tl, ea, ea + .35), 1.6) * (1 - P(tl, HOP[i] - .2, HOP[i])); }
-      T.ey.style.opacity = cl(eyK).toFixed(3); T.ey.style.transform = 'scale(' + Math.max(0, eyK).toFixed(3) + ')';
+      T.ey.style.opacity = 0; eyK = 0; T.ey.style.transform = 'scale(' + Math.max(0, eyK).toFixed(3) + ')';
       var ltK = 0; if (lazyNow) { ltK = BACK(P(t, HOP[i], HOP[i] + .35), 1.6); if (LZL[i] != null) ltK *= 1 - P(t, LZL[i] + .2, LZL[i] + .45); } else if (inLoop && i >= 4 && LZL[i] == null) ltK = 1 - P(t, A.loop, A.loop + .3);
       T.lt.style.opacity = cl(ltK).toFixed(3); T.lt.style.transform = 'scale(' + Math.max(0, ltK).toFixed(3) + ')'; }
     // the screen bloom where the last packet landed (light reacts)
@@ -1469,36 +1469,36 @@ var PK = (function(){
       var p0 = headAt(pk.t0), p1 = pk.v ? { x: RAILX, y: bandW(pk.t0) + 46 } : tileC(pk.i, scrollAt(Math.min(tp, pk.t1))), cc = { x: p0.x - 250, y: p0.y - 24 }, cd = { x: p1.x + 170, y: p1.y - 14 }, qk = P(tp, pk.t0, pk.t1), qq = .5 * IO(qk) + .5 * EASE(qk), pt = LN(p0, p1, qq), pts = [], cps = [];   // a softer speed curve and a comet streak: the packet never jumps a tile in one frame
       for (var sI = 0; sI <= 14; sI++) { var pp = LN(p0, p1, qq * sI / 14); pts.push(f2(pp.x) + ',' + f2(pp.y)); }
       var fade = cl((bandW(tp) + 30 - pt.y) / 50), tA = (tp <= pk.t1 ? .55 * P(tp, pk.t0, pk.t0 + .1) : .55 * (1 - P(tp, pk.t1, pk.t1 + .35))) * pkA;
-      pl.setAttribute('points', pts.join(' ')); pl.setAttribute('stroke', pk.col); pl.setAttribute('opacity', 0);   // finish pass: no hairline trails; the packet drags a tapered smear of its own colour
+      pl.setAttribute('points', pts.join(' ')); pl.setAttribute('stroke', pk.col); pl.setAttribute('opacity', ((tp <= pk.t1 ? .5 * P(tp, pk.t0, pk.t0 + .06) : .5 * (1 - P(tp, pk.t1, pk.t1 + .3))) * fade * pkA).toFixed(3));   // finish pass: no hairline trails; the packet drags a tapered smear of its own colour
       var gA = tp <= pk.t1 + .06 ? Math.min(1, P(tp, pk.t0, pk.t0 + .08) * 1.5) * (1 - P(tp, pk.t1 - .03, pk.t1 + .06)) * fade * pkA : 0, pr = PR[pidx(pk.i)];
       g.setAttribute('opacity', gA.toFixed(3)); var rl = [], rr = []; for (var cI = 0; cI <= 10; cI++) { var u = Math.max(0, qq - .2 * (1 - cI / 10)), a1 = LN(p0, p1, u), a2 = LN(p0, p1, Math.min(1, u + .01)), rdx = a2.x - a1.x, rdy = a2.y - a1.y, rd = Math.hypot(rdx, rdy) || 1, wd = 1.6 + 9.5 * Math.pow(cI / 10, 1.4);   // fix pass: the trail is 8 px+ wide at its tail (no hairline), widening to a glowing head
         rl.push(f2(a1.x - rdy / rd * wd) + ',' + f2(a1.y + rdx / rd * wd)); rr.unshift(f2(a1.x + rdy / rd * wd) + ',' + f2(a1.y - rdx / rd * wd)); }
-      cm.setAttribute('d', 'M' + rl.concat(rr).join('L') + 'Z'); cm.setAttribute('fill', pk.col); cm.setAttribute('opacity', (gA * .38).toFixed(3)); g.setAttribute('transform', 'translate(' + f2(pt.x) + ' ' + f2(pt.y) + ') scale(' + (1.45 * (1 + .2 * bump(tp, pk.t1 - .12, .12))).toFixed(3) + ')');   // fix pass (bar 46): 16 x 1.45 x 1.5 = 35 css, 70 px at its smallest
-      if (g.__c !== pk.col) { g.children[0].setAttribute('fill', pk.col); g.children[1].setAttribute('fill', SAND[pr[0]][1]); g.children[1].setAttribute('stroke', pk.col); g.children[2].setAttribute('fill', pr[3]); g.__c = pk.col; } }
+      cm.setAttribute('d', 'M' + rl.concat(rr).join('L') + 'Z'); cm.setAttribute('fill', pk.col); cm.setAttribute('opacity', 0); g.setAttribute('transform', 'translate(' + f2(pt.x) + ' ' + f2(pt.y) + ') scale(' + (1.45 * (1 + .2 * bump(tp, pk.t1 - .12, .12))).toFixed(3) + ')');   // fix pass (bar 46): 16 x 1.45 x 1.5 = 35 css, 70 px at its smallest
+      if (g.__c !== pk.col) { g.children[0].setAttribute('fill', SAND[pr[0]][1]); g.children[1].setAttribute('fill', pr[3]); g.children[2].setAttribute('fill', RED); g.children[2].setAttribute('opacity', pk.col === RED ? 1 : 0); g.__c = pk.col; } }
     // ---- the dial: the arc, the head, the number; brick while broken, focus blue after the fix; a brick ghost tick stays at 12 ----
     var fixK = inLoop ? 1 - kL : EASE(P(t, A.peel + .2, A.peel + .9)), fixed = fixK > .5, dcol = mixC(RED, ACC, fixK), im = imp(t, 0);
     $('dtr').setAttribute('d', arc(1)); $('dar').setAttribute('d', arc(mb / 12)); $('dar').setAttribute('stroke', dcol);
     var hd = dpt(TH0 + 240 * cl(mb / 12)); $('dhd').setAttribute('cx', f2(hd.x)); $('dhd').setAttribute('cy', f2(hd.y)); $('dhg').setAttribute('cx', f2(hd.x)); $('dhg').setAttribute('cy', f2(hd.y));
     $('dhg').setAttribute('fill', dcol); $('dhg').setAttribute('opacity', (.5 * (1 - P(t, A.slam, A.slam + .4)) * (t >= A.slam - .05 ? 1 : 0)).toFixed(3));   // fix 0: the head glows only on the slam, gone in 0.4 s $('dhg').setAttribute('r', (8 + 3 * Math.min(1, im)).toFixed(2));
-    var gh1 = dpt(TH0 + 240, 50), gh2 = dpt(TH0 + 240, 62); $('dgh').setAttribute('d', 'M' + f2(gh1.x) + ' ' + f2(gh1.y) + 'L' + f2(gh2.x) + ' ' + f2(gh2.y)); $('dgh').setAttribute('opacity', (inLoop ? 1 - kL : P(t, A.peel + .5, A.peel + .9)).toFixed(3));
-    var nC = 0; for (i = 0; i < 40; i++) if (fill(i, t) > .6) nC++;
-    var G = dialG(t), cnt = inLoop ? kL > .5 : t < A.h1 + .12, nv = cnt ? String(nC) : mb.toFixed(1); if (nv !== nKey) { $('dn').textContent = nv; $('du').textContent = cnt ? '/ 40' : 'MB'; nKey = nv; }   // fix pass: L1 counts the photos in the dial (forty said = forty seen), the MB from the swing on $('dn').style.color = mixC('#f4f1ed', RED, cl((mb - 5) / 2) * (1 - fixK));
+    var gh1 = dpt(TH0 + 240, 50), gh2 = dpt(TH0 + 240, 62); $('dgh').setAttribute('d', 'M' + f2(gh1.x) + ' ' + f2(gh1.y) + 'L' + f2(gh2.x) + ' ' + f2(gh2.y)); $('dgh').setAttribute('opacity', 0);
+    var tS = Math.round(t * 30) / 30, nC = 0; for (i = 0; i < 40; i++) if (fill(i, tS) > .6) nC++;
+    var G = dialG(t), cnt = inLoop ? kL > .5 : t < A.h1 + .12, nv = cnt ? String(nC) : mbAt(tS).toFixed(1); if (nv !== nKey) { $('dn').textContent = nv; $('du').textContent = cnt ? '/ 40' : 'MB'; nKey = nv; }   // fix pass: L1 counts the photos in the dial (forty said = forty seen), the MB from the swing on $('dn').style.color = mixC('#f4f1ed', RED, cl((mb - 5) / 2) * (1 - fixK));
     if (String(nC) !== cKey) { $('dcv').textContent = nC; cKey = String(nC); }
     var slam = bump(t, A.slam - .05, .35), shake = t > A.fin + .85 && t < A.fin + 1.4 ? Math.sin((t - A.fin - .55) * 50) * (1 - P(t, A.fin + .85, A.fin + 1.4)) : 0;
     var dnF = cnt ? 40 : mix(31, 47, G.big);   // A2: on the close-up the number is keyword size (44 css in the dial x 1.225 x 1.7 = 92 css, 183 px at 1080)
-    $('dn').style.fontSize = f2(dnF) + 'px'; $('dn').style.lineHeight = f2(dnF * 1.1) + 'px'; $('dn').style.top = f2(cnt ? 22 : mix(38, 33, G.big)) + 'px'; $('du').style.top = f2(cnt ? 72 : mix(83, 90, G.big)) + 'px'; $('du').style.fontSize = $('du').style.lineHeight = (cnt ? 40 : 18) + 'px'; $('du').style.fontFamily = cnt ? 'Sora' : ''; $('du').style.fontWeight = cnt ? 700 : ''; $('du').style.letterSpacing = cnt ? '-.04em' : '';
-    $('dn').style.transform = 'scale(' + (1 + .06 * Math.min(1, im) + .1 * slam).toFixed(4) + ')';
+    $('dn').style.fontSize = f2(dnF) + 'px'; $('dn').style.lineHeight = f2(dnF * 1.1) + 'px'; $('dn').style.top = f2(cnt ? 22 : mix(38, 33, G.big)) + 'px'; $('du').style.top = f2(cnt ? 72 : mix(83, 90, G.big)) + 'px'; $('du').style.fontSize = $('du').style.lineHeight = f2(cnt ? 40 : Math.min(30, Math.max(18, 14.6 / Math.max(.01, G.S * cam(t)[2])))) + 'px'; $('du').style.fontFamily = cnt ? 'Sora' : ''; $('du').style.fontWeight = cnt ? 700 : ''; $('du').style.letterSpacing = cnt ? '-.04em' : '';
+    $('dn').style.transform = 'scale(' + (1 + .06 * Math.min(1, im) + .1 * slam).toFixed(4) + ')'; var nIn = !inLoop && A.cd1 && t >= A.cd1 - .02 && t < A.cd1 + .3 ? P(t, A.cd1 + .15, A.cd1 + .27) : 1; $('dn').style.opacity = $('du').style.opacity = nIn.toFixed(3);
     $('dial').style.transform = 'translate(' + f2(3 * shake * (1 - .5 * G.big) + G.x - 402) + 'px,' + f2(G.y - 300) + 'px) scale(' + (G.S * (1 + .03 * slam - .012 * Math.min(1, launches(t)))).toFixed(4) + ')';   // the dial recoils as packets leave, slams on 12.0, shakes when the finger lands too late
     $('dial').style.opacity = G.o.toFixed(3); $('dsv').style.filter = 'drop-shadow(' + f2(4 + 4 * G.big) + 'px ' + f2(7 + 7 * G.big) + 'px ' + f2(6 + 6 * G.big) + 'px rgba(0,0,0,' + (.5 * G.o).toFixed(3) + '))';   // A7: one key light from the top left, the shadow falls down right
-    var ry = railY(t), lkd = 'M' + RAILX + ' 214L' + RAILX + ' 1060'; $('lkb').setAttribute('d', lkd); $('lkl').setAttribute('d', lkd); $('lkb').setAttribute('stroke', '#2b313b'); $('lkb').setAttribute('opacity', 1); $('lkb').setAttribute('stroke-width', 6);   // the rail down the phone's edge
-    $('lkl').setAttribute('stroke-dashoffset', f2(-t * 26 - 40 * Math.min(1.6, launches(t)))); $('lkl').setAttribute('opacity', (.45 + .35 * Math.min(1, launches(t) + imp(t))).toFixed(3)); $('lkp').setAttribute('cx', RAILX); $('lkp').setAttribute('cy', f2(ry));
+    var ry = railY(t), lkd = 'M' + RAILX + ' 214L' + RAILX + ' 1060'; $('lkb').setAttribute('d', lkd); $('lkl').setAttribute('d', lkd); $('lkb').setAttribute('stroke', '#2b313b'); $('lkb').setAttribute('opacity', 1); $('lkb').setAttribute('stroke-width', 4);   // the rail down the phone's edge
+    $('lkl').setAttribute('stroke-dashoffset', f2(-t * 26 - 40 * Math.min(1.6, launches(t)))); $('lkl').setAttribute('opacity', (.45 + .35 * Math.min(1, launches(t) + imp(t))).toFixed(3)); $('lkp').setAttribute('cx', RAILX); $('lkp').setAttribute('cy', f2(ry)); var rlO = A.pay0 && t >= A.pay0 ? (inLoop ? P(t, A.loop, A.loop + .3) : 1 - P(t, A.pay0, A.pay0 + .25)) : 1; $('lnk').style.opacity = rlO.toFixed(3);
     var pkL = 0;
-    var rgA = bump(t, A.slam - .05, .7), rgB = bump(t, A.fixE, .9), rgK = Math.max(rgA, rgB), rgS = rgA >= rgB ? P(t, A.slam - .05, A.slam + .65) : P(t, A.fixE, A.fixE + .9);   // the slam and fix rings, riding the rail with the dial
+    var rgA = 0 * bump(t, A.slam - .05, .7), rgB = bump(t, A.fixE, .9), rgK = Math.max(rgA, rgB), rgS = rgA >= rgB ? P(t, A.slam - .05, A.slam + .65) : P(t, A.fixE, A.fixE + .9);   // the slam and fix rings, riding the rail with the dial
     $('dpr').style.transform = 'translate(' + f2(G.x) + 'px,' + f2(G.y) + 'px) scale(' + (1.44 * G.S * (.95 + mix(.1, .4, G.big) * (1 - Math.pow(1 - rgS, 3)))).toFixed(3) + ')'; $('dpr').style.opacity = (rgK > .01 ? (1 - rgS) * cl(rgS * 12) : 0).toFixed(3); $('dpr').style.boxShadow = 'inset 0 0 0 1px ' + (rgA >= rgB ? 'rgba(204,98,76,.5)' : 'rgba(93,152,240,.5)');   // the dial and the small labels only come in as the camera pulls out (no slivers at the frame edge while close)
     $('dc').style.opacity = 0; $('dc').style.transform = $('dsh').style.transform = 'translateX(' + f2(DXt(t)) + 'px)'; $('ftag').style.opacity = $('ftl').style.opacity = ((1 - cl((G.S - 1) / .2)) * pkL).toFixed(3); $('dsh').style.opacity = 0;
     // ---- the unseen outline (L1), its flash when the finger lands (L2); the near zone (L4) ----
     var uk = inLoop ? 0 : EASE(P(t, A.never, A.never + .7)), uOut = 1 - P(t, A.peel + .2, A.peel + .6), uf = bump(t, A.fin + .85, .5);
-    $('uo').setAttribute('d', RECT_U); $('uo').setAttribute('stroke-dasharray', dashTo(uk * LEN_U, LEN_U, 8, 7)); $('uo').setAttribute('opacity', (uOut * (.75 + .25 * uf)).toFixed(3)); $('uo').setAttribute('stroke-width', f2(1.5 + .5 * uf));
+    $('uo').setAttribute('d', RECT_U); $('uo').setAttribute('stroke-dasharray', dashTo(uk * LEN_U, LEN_U, 8, 7)); $('uo').setAttribute('opacity', (uOut * (.75 + .25 * uf)).toFixed(3)); $('uo').setAttribute('stroke-width', 1.5);
     var nk = inLoop ? 1 : EASE(P(t, A.wait - .1, A.wait + .55)), nOut = inLoop ? 0 : 1 - P(t, A.h4 - .45, A.h4 - .1); $('nz').setAttribute('d', RECT_N); $('nz').setAttribute('stroke-dasharray', dashTo(nk * LEN_N, LEN_N, 8, 7)); $('nz').setAttribute('opacity', (t >= A.wait - .1 ? nOut : 0).toFixed(3));
     $('nzf').setAttribute('opacity', (t >= A.wait ? P(t, A.wait + .3, A.wait + .7) * nOut * (1 + .3 * cyc(t, 6)) : 0).toFixed(3));
     var ntK = t >= A.wait ? BACK(P(t, A.wait + .45, A.wait + .85), 1.5) * nOut * (1 - P(t, A.every - .3, A.every)) : 0; $('ntag').style.opacity = cl(ntK).toFixed(3); $('ntag').style.transform = 'translateX(' + f2(-14 * (1 - ntK)) + 'px)';
@@ -1532,17 +1532,17 @@ var PK = (function(){
       cX = mix(GB.x, DOCK.x, ce); cY = mix(GB.y, DOCK.y, ce); csc = mix(.12, .56, cg); cOp = cl(P(t, A.add, A.add + .15) * 1.5);
       var cC = cam(t), cS = toS(cC, cX, cY), cHalf = 215 * csc * cC[2]; cX = toW(cC, cl(cS.x, 16 + cHalf, 524 - cHalf), cS.y).x;   // round 2 fix 6: the card stays whole in the frame while the camera pans to it
       // the card shrinks to the dial's size at the dock's right end (clear of the tiles), then rides up the rail into it
-      if (t >= A.peel + .1) { var cq = IO(P(t, A.peel + .1, A.peel + .32)), cq2 = IO(P(t, A.peel + .3, A.peel + .5)), GT = dialG(t), cDw = 144 * GT.S; cShr = { k: cq, x: mix(mix(cX, 334, cq), GT.x, cq2), y: mix(cY, GT.y, cq2), sx: mix(csc, cDw / 430, cq), sy: mix(csc, cDw / 229, cq) }; var kC = cam(t), kS = toS(kC, cShr.x, cShr.y), kH = 215 * cShr.sx * kC[2]; cShr.x = toW(kC, cl(kS.x, 16 + kH, 524 - kH), kS.y).x; cTx = 1 - P(t, A.peel + .24, A.peel + .32); }
+      if (t >= A.peel + .1) { var cq = IO(P(t, A.peel + .1, A.peel + .32)), cq2 = IO(P(t, A.peel + .3, A.peel + .5)), GT = dialG(t), cDw = 144 * GT.S; var cbw = mix(430, 229, cq); cShr = { k: cq, w: cbw, x: mix(mix(cX, 334, cq), GT.x, cq2), y: mix(cY, GT.y, cq2), sx: mix(csc, cDw / 229, cq) }; cShr.sy = cShr.sx; var kC = cam(t), kS = toS(kC, cShr.x, cShr.y), kH = cbw / 2 * cShr.sx * kC[2]; cShr.x = toW(kC, cl(kS.x, 16 + kH, 524 - kH), kS.y).x; cTx = 1 - P(t, A.peel + .1, A.peel + .2); }
       if (t >= A.peel + .32) cOp = 0; }   // fix pass (bar 47): the card shrinks back into the dial on the rail (0.4 s), no slide under the shelf   // A6: the card stays docked and leaves under the headline shelf with the camera (never shrinks over a tile); the dial regrows from its rail port
     var cdx = cX - 270, cdy = cY - 456.5 + cdip;
     $('code').style.opacity = cOp.toFixed(3); [].forEach.call($('code').children, function(d){ d.style.opacity = cl(cTx).toFixed(3); });
     $('code').style.transformOrigin = '50% 50%'; $('code').style.transform = 'translate(' + f2(cdx) + 'px,' + f2(cdy) + 'px) scale(' + Math.max(.01, csc).toFixed(4) + ')'; $('code').style.borderRadius = '36px';
-    if (cShr) { $('code').style.transform = 'translate(' + f2(cShr.x - 270) + 'px,' + f2(cShr.y - 456.5) + 'px) scale(' + cShr.sx.toFixed(4) + ',' + cShr.sy.toFixed(4) + ')'; $('code').style.borderRadius = f2(mix(36, 215, cShr.k)) + 'px / ' + f2(mix(36, 114.5, cShr.k)) + 'px'; }
+    if (cShr) { $('code').style.transform = 'translate(' + f2(cShr.x - 270) + 'px,' + f2(cShr.y - 456.5) + 'px) scale(' + cShr.sx.toFixed(4) + ',' + cShr.sy.toFixed(4) + ')'; $('code').style.borderRadius = f2(mix(36, 114.5, cShr.k)) + 'px'; }
     $('csh').style.left = f2(270 + cdx - 95) + 'px'; $('csh').style.top = f2(456.5 + cdy + 114.5 * csc - 8) + 'px'; $('csh').style.width = '190px'; $('csh').style.transform = 'translate(6px,4px) scale(' + (csc / .56).toFixed(3) + ')'; $('csh').style.opacity = (cOp * cl(csc / .56) * (.9 - .3 * cdip / 4)).toFixed(3);
     var dB = 0; $('shade').style.opacity = 0;   // full pass: no full-frame shade (it greyed the hero)
     var spk = 0, sp2 = inLoop ? 0 : EASE(P(t, A.wait - .1, A.wait + .3)) * (1 - EASE(P(t, A.s1 - .45, A.s1 - .05)));
     $('spot').style.opacity = 0; $('spot').style.height = (t > A.h3 ? 126 : 204) + 'px';   // the same spotlight then holds the near zone while each photo waits   // "never see": the stage dims round the rows below the fold (a spotlight on the waste)
-    var nsk = inLoop ? 0 : BACK(P(t, A.never + .3, A.never + .7), 1.6) * (1 - P(t, A.peel + .2, A.peel + .5)) * (1 - dB); nsk *= P(t, A.v2 + .7, A.v2 + .8) * (1 - P(t, A.h1 - .25, A.h1 + .05)); $('nsee').style.opacity = cl(nsk * 1.5).toFixed(3); $('nsee').style.left = '40px'; $('nsee').style.top = '704px'; $('nsee').style.transformOrigin = '0 100%'; $('nsee').style.transform = 'scale(' + Math.max(.01, 1.45 * nsk).toFixed(3) + ')';   // round 2 fix 8: 18 x 1.45 x 1.5 = 39 css (78 px font), its corner on the outline's left foot   // the tag grows out of the outline's corner
+    var nsk = inLoop ? 0 : BACK(P(t, A.never + .3, A.never + .7), 1.6) * (1 - P(t, A.peel + .2, A.peel + .5)) * (1 - dB); nsk *= P(t, A.v2 + .7, A.v2 + .8) * (1 - P(t, A.h1 - .25, A.h1 + .05)); $('nsee').style.opacity = cl(nsk * 1.5).toFixed(3); $('nsee').style.left = '44px'; $('nsee').style.top = '787px'; $('nsee').style.transformOrigin = '0 0'; $('nsee').style.transform = 'scale(' + Math.max(.01, 1.45 * nsk).toFixed(3) + ')';   // round 2 fix 8: 18 x 1.45 x 1.5 = 39 css (78 px font), its corner on the outline's left foot   // the tag grows out of the outline's corner
     var lzK = t >= A.lz && t < A.peel ? EASE(P(t, A.lz, A.lz + .3)) : 0; $('lzw').style.boxShadow = lzK > .001 ? '0 0 0 ' + f2(3 * lzK) + 'px rgba(93,152,240,.55)' : ''; $('lzw').style.background = lzK > .001 ? 'rgba(93,152,240,' + (.18 * lzK).toFixed(3) + ')' : '';
     var lzG = !inLoop && t >= A.peel && t < A.fixE ? 0 : 1;   // fix pass: the word IS the token from this frame on (never two copies) $('lzw').style.color = 'rgba(154,192,248,' + lzG.toFixed(3) + ')';   // finish 2: the word hands off to the token (one copy on screen), back in the code once the token has gone
     // the token: from the card's word along hops into tiles 4-7 (each drains on arrival), then dives below the frame; in L5 across the four browsers
@@ -1562,7 +1562,7 @@ var PK = (function(){
       var sgs = []; for (var s3 = 0; s3 <= sg; s3++) for (q = 0; q <= 8; q++) { var hp2 = hopTo(bk[s3], bk[s3 + 1], s3 < sg ? q / 8 : k4 * q / 8); sgs.push(f2(hp2.x) + ',' + f2(hp2.y)); } ttr = 'M' + sgs.join('L'); }
     $('tok').style.transform = 'translate(' + f2(tokX) + 'px,' + f2(tokY) + 'px) scale(' + tokS.toFixed(3) + ')'; $('tok').style.opacity = tokO.toFixed(3);
     $('tok').style.background = tokM >= 1 ? '' : 'rgba(93,152,240,' + (.18 + .82 * tokM).toFixed(3) + ')'; $('tok').style.color = tokM >= 1 ? '' : mixC('#9ac0f8', '#0d0f14', tokM);
-    var ttA = ttr ? (t < A.fixE + .3 && t >= A.peel ? .8 * (1 - P(t, A.fixE - .1, A.fixE + .3)) : .8 * (1 - P(t, A.every + 1.45, A.every + 1.65))) : 0; $('ttr').setAttribute('d', ttr || 'M0 0'); $('ttr').setAttribute('opacity', ttA.toFixed(3));
+    var ttA = ttr ? (t < A.fixE + .3 && t >= A.peel ? .8 * (1 - P(t, Math.min(A.fixE - .1, 10.0), Math.min(A.fixE + .3, 10.4))) : .8 * (1 - P(t, A.every + 1.45, A.every + 1.65))) : 0; $('ttr').setAttribute('d', ttr || 'M0 0'); $('ttr').setAttribute('opacity', ttA.toFixed(3));
     // ---- L5: four browsers unfold out of the card; each gets its check as the token reaches it; the dev grows out of the last one; the card folds into a plane and flies there ----
     // ---- fix pass, payoff (P station): the card (grown out of the dial) holds four browsers in a 2x2 grid, a check pops on each every 0.25 s
     // (8 % overshoot), "Source: MDN" rises out of its lower edge; on "so" they fold back, the card turns into the big dial (3.0 with the brick
@@ -1580,7 +1580,7 @@ var PK = (function(){
       if (sk > 0) P5.r = mix(36, P5.s / 2, IO(sk)); c5 = t < A.cd1 ? P5 : null; }
     if (c5) { setB($('code'), WB(c5.x, c5.y, c5.s, c5.s)); $('code').style.borderRadius = f2(c5.r / Z) + 'px'; $('code').style.transform = 'none'; $('code').style.opacity = 1; $('code').style.padding = '0';
       [].forEach.call($('code').children, function(d){ d.style.opacity = 0; }); $('csh').style.opacity = 0; }
-    else { $('code').style.left = '55px'; $('code').style.top = '342px'; $('code').style.width = '430px'; $('code').style.height = '229px'; $('code').style.padding = ''; }
+    else { $('code').style.left = f2(cShr ? 270 - cShr.w / 2 : 55) + 'px'; $('code').style.top = '342px'; $('code').style.width = f2(cShr ? cShr.w : 430) + 'px'; $('code').style.height = '229px'; $('code').style.padding = ''; }
     for (i = 0; i < 4; i++) { var bw = $('bw' + i), bs = BWS[i], tl5 = t >= A.cd1 ? P(t, A.cd1, A.cd1 + .14) : 0;
       if (!P5) { bw.style.opacity = 0; continue; }
       var sc5 = P5.s / 330, conv = mix(1, .45, IO(P5.k)) * (1 - tl5), ksz = sc5 * mix(1, .6, IO(P5.k)) * (1 - tl5), kx = P5.x + ((i & 1) ? 80 : -80) * sc5 * conv, ky = P5.y + ((i >> 1) ? 75 : -75) * sc5 * conv;
@@ -1596,7 +1596,7 @@ var PK = (function(){
     var cE = t >= A.pl1 ? EASE(P(t, A.pl1, A.pl1 + .3)) : 1, avs = AV.d * mix(.3, 1, avk) * (1 - .7 * avb), avW = toW(CP, avx, avy);
     $('dev').style.opacity = t >= A.av0 && avb < 1 ? 1 : 0; $('dev').style.transform = 'translate(' + f2(avW.x - 438) + 'px,' + f2(avW.y - 694) + 'px) scale(' + (avs / Z / 130 * (1 + .1 * (1 - cE))).toFixed(4) + ',' + (avs / Z / 130 * (1 - .06 * (1 - cE))).toFixed(4) + ')';
     var dlk = cl(avk) * (1 - avb), dlW = toW(CP, avx, avy + avs / 2 + 18);
-    $('devl').style.font = '600 ' + f2(20 / Z) + 'px/' + f2(26 / Z) + 'px Sora'; $('devl').style.left = f2(dlW.x) + 'px'; $('devl').style.top = f2(dlW.y) + 'px'; $('devl').style.transform = 'translate(-50%,-50%) scale(' + Math.max(.01, dlk).toFixed(3) + ')'; $('devl').style.opacity = dlk > .01 && t >= A.av0 ? 1 : 0;
+    $('devl').style.font = '600 ' + f2(20 / Z) + 'px/' + f2(26 / Z) + 'px Sora'; $('devl').style.left = f2(dlW.x) + 'px'; $('devl').style.top = f2(dlW.y) + 'px'; $('devl').style.transform = 'translate(-50%,' + f2(-50 + 30 * (1 - cl(avk / .7)) * (1 - avb)) + '%)'; $('devl').style.opacity = avk > .45 && avb < .5 && t >= A.av0 ? 1 : 0;
     var stk = BACK(P(t, A.pl1 + .08, A.pl1 + .4), 1.3) * (1 - (inLoop ? IO(P(t, A.loop, A.loop + .3)) : 0)), stW = toW(CP, AV.x, AV.y - AV.d / 2 - 28);
     $('sent').style.font = '600 ' + f2(22 / Z) + 'px/' + f2(32 / Z) + 'px Sora'; $('sent').style.height = f2(32 / Z) + 'px'; $('sent').style.padding = '0 ' + f2(12 / Z) + 'px'; $('sent').style.borderRadius = f2(12 / Z) + 'px';
     $('sent').style.left = f2(stW.x) + 'px'; $('sent').style.top = f2(stW.y) + 'px'; $('sent').style.transformOrigin = '50% 100%'; $('sent').style.transform = 'translate(-50%,-50%) scale(' + Math.max(.01, stk).toFixed(3) + ')'; $('sent').style.opacity = t >= A.pl1 + .08 && stk > .01 ? 1 : 0;
@@ -1610,7 +1610,7 @@ var PK = (function(){
     $('plane').style.opacity = pa ? 1 : 0;
     $('plane').style.transform = 'translate(' + f2(pW.x) + 'px,' + f2(pW.y) + 'px) rotate(' + f2(ang) + 'deg) scale(' + (81 / 36 / Z * mix(.5, 1, EASE(P(t, A.pl0 - .15, A.pl0)))).toFixed(3) + ')';
     var ptp = []; if (pk2 > 0) for (q = 0; q <= 18; q++) { var b3 = bz3(PL0, PC1, PC2, PL1, pk2 * q / 18), bw3 = toW(CP, b3.x, b3.y); ptp.push(f2(bw3.x) + ',' + f2(bw3.y)); }
-    $('ptr').setAttribute('d', ptp.length ? 'M' + ptp.join('L') : 'M0 0'); $('ptr').setAttribute('stroke-width', f2(9 / Z)); $('ptr').setAttribute('stroke-dasharray', 'none'); $('ptr').setAttribute('stroke', 'rgba(242,218,186,.55)'); $('ptr').setAttribute('opacity', (pk2 > 0 && !inLoop ? 1 - P(t, A.pl1, A.pl1 + .3) : 0).toFixed(3));   // round 2 fix 10: gone 0.3 s after the catch
+    $('ptr').setAttribute('d', ptp.length ? 'M' + ptp.join('L') : 'M0 0'); $('ptr').setAttribute('stroke-width', 4); $('ptr').setAttribute('stroke-dasharray', 'none'); $('ptr').setAttribute('stroke', 'rgba(242,218,186,.55)'); $('ptr').setAttribute('opacity', (pk2 > 0 && !inLoop ? 1 - P(t, A.pl1, A.pl1 + .3) : 0).toFixed(3));   // round 2 fix 10: gone 0.3 s after the catch
     // ---- light: the phone's rim warms brick with the waste, cools to focus blue after the fix; the stage mood follows ----
     var heat = cl(mb / 12) * (1 - fixK), cool = fixK;
     var rc = rgbA(mixC(RED, ACC, fixK)), rimC = 'rgba(' + rc.join(',') + ',' + (.35 + .45 * heat + .25 * cool).toFixed(3) + ')';
