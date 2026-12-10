@@ -3140,3 +3140,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Fix: the style and the page step moved to scripts/showreel/textclear-hide.mjs: exempt subtrees get -webkit-text-fill-color: currentColor back, and each exempt root's colour as drawn in picture A is pinned while B is taken. SVG text is still left out everywhere, as before.
 - Test: scripts/qa/textclear-subject-test.mjs (in npm run check): a subject whose parent is hidden keeps its label in B, an overlay caption still goes; the browser case runs where Playwright is found, else only the style is checked (CI has no Playwright). Fails on the old rule.
 - The scene workaround in tech-ear-note-v2 (#case,#case *{-webkit-text-fill-color:currentColor}) is now redundant; left in place (no scene change, no new draft).
+
+## 10 Dec 2026, night - tech ear-note v2: draft 7 FLICKER 15.03 s eased (finishing builder)
+- Cause (draft 7 MP4, tile y 31 % x 33-56 %): the "every word" sweep (PK.sweep on #panel at A.every) crossed a 60 px tile in two frames at peak speed, so the tile lit for one frame between two equal ones (4.2, limit 4.0). Reproduced locally by scanning the sweep start over 8 frame phases: 4.3 / 4.6 at two of them.
+- Fix, scene only: that sweep's alpha .22 -> .15 (same start, d .9, same swish cue; no other scene or sound change). Worst of the same 8 phases now 2.8.
+- Merged origin/main (no conflicts except this reel's review file: branch copy kept).

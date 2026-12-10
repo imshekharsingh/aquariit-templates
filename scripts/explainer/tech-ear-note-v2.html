@@ -1336,7 +1336,7 @@ var PK = (function(){
     // ---- text: the panel slides up out of the case; the waveform becomes the transcript lines; rows 3 and 4 write themselves ----
     PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan + .45, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
     PK.morph($('wave'), $('rows'), { at: A.txt, d: .8, hold: .9, r0: 16, r1: 16, out: A.loop - .05, outD: .3, fast: true });
-    PK.sweep($('panel'), A.every, { d: .9, alpha: .22, angle: 110 });
+    PK.sweep($('panel'), A.every, { d: .9, alpha: .15, angle: 110 });   // draft 7: .22 scored FLICKER 4.2 at 15.03 s (the band crossed a text tile in 2 frames at peak speed); .15 scores at most 2.8 at every frame phase (same timing, same sound)
     PK.drawOn($('tickp'), { at: A.tick, d: .35, hold: .45, out: A.loop - .1, outD: .3, fast: true });
     PK.focus([[$('avs')], [$('chips')], [$('case')]], [[0, [$('avs'), $('chips'), $('case')]]]);
     // ---- sound: the build clicks, the hinge, the buds, the press, the mics, the waves, the panel, the morph, the tick, the loop ----
