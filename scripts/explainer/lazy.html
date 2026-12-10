@@ -55,7 +55,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #pnl{left:300px;top:0;width:148px;height:516px;z-index:2}
 #hero .glint{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:36px;pointer-events:none;background:radial-gradient(48px 48px at 22px 22px,rgba(255,255,255,.75),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 100%),linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 9px,rgba(255,255,255,0) calc(100% - 9px),rgba(255,255,255,.12))}
 #hero .glass{position:absolute;z-index:6;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.06) 34.4%,rgba(255,255,255,.06) 52%,rgba(255,255,255,0) 52.4%)}
-.flr{top:518px;height:30px;pointer-events:none;border-radius:30px 30px 0 0;background:linear-gradient(180deg,rgba(42,44,49,.06),rgba(42,44,49,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.flr{top:518px;height:30px;pointer-events:none;border-radius:30px 30px 0 0;background:linear-gradient(180deg,rgba(42,44,49,.10),rgba(42,44,49,.04) 20px,rgba(42,44,49,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 #flp{left:6px;width:274px}#fln{left:306px;width:136px}
 .cst{top:508px;height:14px;pointer-events:none;background:radial-gradient(50% 50% at 50% 40%,rgba(23,24,28,.42),rgba(23,24,28,.12) 55%,rgba(23,24,28,0) 100%)}
 #csp{left:24px;width:238px}#csn{left:314px;width:120px}
@@ -1163,8 +1163,8 @@ var PK = (function(){
     Lamp: '<path d="M47 24l-6 21" stroke="rgba(255,255,255,.5)" stroke-width="2.4" stroke-linecap="round"/><path d="M38 47h46" stroke="rgba(255,226,170,.85)" stroke-width="1.6"/>',
     Vase: '<ellipse cx="55" cy="59" rx="2.6" ry="8" fill="rgba(255,255,255,.5)"/>',
     Fern: '<rect x="50" y="59" width="3" height="13" rx="1.5" fill="rgba(255,255,255,.42)"/>',
-    Kettle: '<g stroke="rgba(255,255,255,.22)" stroke-width=".7"><path d="M50 49v22M53 47v25M56 46v26M59 45v27M62 45v27M65 45v27M68 46v26M71 47v25M74 49v22"/></g><g stroke="rgba(23,24,28,.10)" stroke-width=".6"><path d="M51.5 48v23M57.5 46v26M63.5 45v27M69.5 46v26"/></g><ellipse cx="51" cy="55" rx="3" ry="9" fill="rgba(255,255,255,.6)"/>',
-    Chair: '<g fill="none" stroke="rgba(60,28,18,.22)" stroke-width=".8"><path d="M47 25c8 2 18-2 26 1M47 31c9 2 17-1 26 1M47 37c8 1 18-2 26 0M47 43c9 2 17-1 26 1"/></g><rect x="47" y="23" width="3" height="22" rx="1.5" fill="rgba(255,255,255,.4)"/>',
+    Kettle: '<g stroke="rgba(255,255,255,.05)" stroke-width=".4"><path d="M49.4 52v15M52.1 48v21M54.3 50v13M57.8 46v24M59.6 49v17M63.2 45v22M66.9 47v19M68.4 52v14M72.6 48v20M75.1 53v12"/></g><g stroke="rgba(23,24,28,.04)" stroke-width=".35"><path d="M50.8 50v18M56.1 47v22M61.4 46v15M64.7 50v20M70.3 47v23M73.9 51v15"/></g><ellipse cx="51" cy="55" rx="3" ry="9" fill="rgba(255,255,255,.6)"/>',
+    Chair: '<g fill="none" stroke="rgba(60,28,18,.05)" stroke-width=".45"><path d="M46 23.5c6 1.4 13-1.6 20 .4s7 .3 8 .9M46 27c9 1.1 12-.6 18 .8M51 30.2c7 1.2 15-1.4 23 .2M46 34.1c5 .9 11-.8 15 .3s9 1 13 .1M46 38.6c10 1.6 19-1.9 28 .5M49 42.4c6 .8 14-1.1 19 0M46 46.2c8 1.1 17-.9 28 .4"/></g><rect x="47" y="23" width="3" height="22" rx="1.5" fill="rgba(255,255,255,.4)"/>',
     Clock: '<circle cx="61" cy="50" r="24" fill="none" stroke="url(#gM)" stroke-width="3"/><path d="M45 42a18 18 0 0 1 14-13" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linecap="round"/><ellipse cx="66" cy="62" rx="6" ry="2" fill="rgba(255,255,255,.35)" transform="rotate(-25 66 62)"/>',
     Candle: '<rect x="49" y="40" width="24" height="9" rx="4" fill="url(#gT)"/><rect x="52" y="45" width="3" height="27" rx="1.5" fill="rgba(255,255,255,.38)"/>' };
   var pidx = function(i){ return (i * 3 + Math.floor(i / 2)) % 8; };   // a mixed order down the page
