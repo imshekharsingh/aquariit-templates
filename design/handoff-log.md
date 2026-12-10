@@ -3146,6 +3146,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Fix, scene only: that sweep's alpha .22 -> .15 (same start, d .9, same swish cue; no other scene or sound change). Worst of the same 8 phases now 2.8.
 - Merged origin/main (no conflicts except this reel's review file: branch copy kept).
 
+## 10 Dec 2026, night - tech ear-note v2: critic Draft 8 item 1 (gap 10.9-12.8 s), finishing builder
+- Critic block (relayed by the owner chat) appended to review/tech/showreel-tech-ear-note-v2.md. Fix, scene only: the REC pill lights and its dot pulses (existing elements) as the card lands on the case, at A.pan + 1.3 (about 12.3 s), instead of on "text" (12.8 s). No new layer, no sound or timing change elsewhere.
+- Local action-count on frames of the scene (voice timings approximated): gap 1.5 s (11.0 to 12.5) against 2.0 s before; an onset at A.pan + 1.2 did not count (the card is still settling), 1.25 and 1.3 did. FLICKER on the same frames: 0.5 (limit 4.0).
 ## 10 Dec 2026, studio daily (evening)
 - design/studio/scorecard.md: evening rows for web 65-lazy-v2, tech ear-note-v2, c3 map-heads-up-v2 and a roll-up (Scriptwriter weakest).
 - .claude/skills/studio-scriptwriter v2 (pauses 1.0 s / 1.1 s ceiling, last word heard on 3 of 3 sample runs, retry cost written first); daily.md upgrade log line.
