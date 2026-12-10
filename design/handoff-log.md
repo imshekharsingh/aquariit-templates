@@ -3339,3 +3339,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Draft run 48633090963: DRAFT: PASS 3e728a03; draft.md committed. GO line added to the direction card (client approvals 10 Dec).
 - story-gate N1: "download/load" added to the verb list (false fragment on "They all download at once, before you scroll.").
 - Local review gate: items 1-12 and 14-17 PASS. Next: the one render on main, Output QA, critic confirms the final.
+
+## 11 Dec 2026 - web 65-lazy-v3: critic, final round (NOT READY v1)
+- Render v1 (run 48634703728) vs draft 48633090963 and f2fd251: same picture, timing, light, sound and loop; band/foot flash max 23 px (60 fps) / 66 (30 fps).
+- Regression: a dot-grid slate panel blinks on behind the dial for 5 frames at 18.27-18.35 s (not in the draft or f2fd251; under the 40-step flash test). FIX 1 -> Motion designer; a 2nd render needs the owner chat's go.
+- Missed in the draft round: ghost copies of the chip panel at 16.2-16.5 s (draft and final, not f2fd251). Crops: review/web/showreel-65-lazy-v3.final-blink.jpg.

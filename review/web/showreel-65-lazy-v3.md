@@ -140,3 +140,14 @@ NO DOWNGRADE vs f2fd251 (30 fps, 54x96 grey, best-lag match per 0.5 s): the pict
 What keeps it from 8 (not a fix this round, motion frozen): the picture is late on "waits" (+0.36 s) and "scroll" (+0.56 s) by the order clamps, and the code card still snaps in on "Add" (7.53 s); both are for a v4, not this render.
 FIX (0 items)
 CRITIC: READY
+
+## Critic, final round (independent session, 11 Dec; built no part of this reel)
+FINAL REVIEW (critic, 11 Dec, render v1, Showreel run 48634703728, 60 fps, vs Draft run 48633090963 and f2fd251 full-silent): PREMIUM 7/7/7 /10 (t 0.0, 7.55, 17.5), COMPOSITION 7/10 (t 3.2, 10.6, 16.4); LOCKED: 11 of 11 hold
+- Same picture and timing as the draft: per-frame mean diff median 0.98 (30 fps, 270x480 grey), per-2 s luma within 0.5 of the draft, edges 4.16 vs 4.21 (encode), dial at 17.5 s 79.5 vs 81.7. Loop last vs frame 0: 0.96 (draft 1.00, f2fd251 0.93).
+- Flash (A-B-A 40/40/15), band and foot (y > 1440): max 23 px at 60 fps, 66 px at 30 fps (16.10 s); draft 58, f2fd251 64. Whole frame max 5805 px at 19.10 s, the page scroll, as in both.
+- Sound: -14.0 LUFS / -2.8 dBTP, same as the draft; 0.1 s loudness envelope within 1.5 dB of the draft at zero lag, so every key word and "dev" sit where the draft had them. "sent" double check pops at 18.2 s as in the draft.
+- The draft's leftover ghost checks and page stripes at 16.8-17.8 s are gone in the final (it now matches f2fd251 there): better, not worse.
+REGRESSION: 18.27-18.35 s (5 frames at 60 fps, 0.08 s): a slate panel with a dot grid (about x 500-1030, y 440-720 at 1080) blinks on behind the dial and the "Send it." headline, +7 then +20 luma (p95) over its area, then vanishes in one frame at 18.367 s. It is not in the draft (frames 548-550 at 30 fps are clean) or in f2fd251. The grey flash count misses it (contrast under 40), but it shows at phone size, on the payoff hold. Crops: review/web/showreel-65-lazy-v3.final-blink.jpg (18.25-18.40 s).
+Also seen (not new in the final, missed in the draft round): 16.2-16.5 s, stepped ghost copies of the chip panel trail right of the dial as it folds in; f2fd251 has none. For v4 if not fixed with the item below.
+FIX (1 item): 1. 18.27-18.35 s: find the layer that draws the dot-grid slate panel behind the dial (x 500-1030, y 440-720) and keep it hidden or off-screen through the payoff hold until the loop starts (18.8 s); check the fix at 60 fps frame by frame, then a 2nd render (owner chat's go). -> Motion designer
+CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on the payoff hold, new in the final render (not in the draft or f2fd251). Detail: see FINAL REVIEW above.
