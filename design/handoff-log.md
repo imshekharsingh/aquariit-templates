@@ -3044,3 +3044,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - studio-art-director v2: colour with intent (support accent = ground rule 4's support colour, warm key / cool fill), detailed drawing (hero 6+ drawn details, support 3+), edge finish (rim, edge glow, contact shadow, AO, depth) with numbers.
 - studio-motion-designer v2: no object static across the reel (idle life on every object in every hold, 3+ detail motions on the hero, light follows motion).
 - Scorecard: tech v1 best of 10 Dec; its gaps booked to Art director and Motion designer. Ranking now Scriptwriter 19, Motion designer 13, Art director 12, Producer 11.
+
+## 10 Dec 2026, evening - art director: LOOK study for showreel-c3-map-heads-up-v2 (Turns Out rebuild)
+- review/c3/showreel-c3-map-heads-up-v2.direction.md: before-sheet notes, LOCKED list (16 v1 points), palette in hex with contrast, detailed-drawing list per object, edge and depth numbers, ALIVE targets (counters, life in every hold, 7 cause-and-reaction beats, live captions), the 9 card lines + Lab 10.
+- review/c3/showreel-c3-map-heads-up-v2.before.jpg (v1 at 0.6 / 5.0 / 9.6 / 15.9 s) and the style frame review/c3/showreel-c3-map-heads-up-v2.style.png (payoff, source .style.html).
+- Open for the owner chat: (1) support colour = moss material ramp + warm key, not a third accent (LOCKED two accents); (2) make the c3 paper look the GRADE/LOOK baseline instead of a waiver each reel.
