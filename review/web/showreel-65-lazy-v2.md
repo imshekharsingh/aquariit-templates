@@ -1,6 +1,6 @@
 # Review: showreel-65-lazy-v2 (web; the 65-lazy redesign under design/ground-rules.md; post slot set by the owner chat)
 
-WAIVED: BULK HUE PACE CALM (owner chat 10 Dec, on the critic's round-2 advice: BULK = 0-7.5 s only, the shop page's light header and nav strip on the dark stage; HUE = the red fault, locked line 5; PACE = the 1.44 s pause of the locked CLEAR script and v1's measured voice.at, waived on v1 too; CALM = the mean only (5.4 % vs 5 %, median passes), from the client-asked alive motion, open item 13)
+WAIVED: BULK HUE PACE CALM (owner chat 10 Dec, on the critic's round-2 advice: BULK = 0-7.5 s only, the shop page's light header and nav strip on the dark stage; HUE = the red fault, locked line 5, and the web channel lead focus blue (215 deg, design/colour-system.md; same hue across web reels by design, 9 deg from 63-tel); PACE = the 1.44 s pause of the locked CLEAR script and v1's measured voice.at, waived on v1 too; CALM = the mean only (5.4 % vs 5 %, median passes), from the client-asked alive motion, open item 13)
 
 Story, script (CLEAR), facts, voice timings and sound are 65-lazy's (review/web/showreel-65-lazy.md); only the look and motion are redesigned.
 Scene scripts/explainer/lazy2.html, config scripts/explainer/lazy2.json (voice.at from 65-lazy draft 3's measured lines).
