@@ -98,6 +98,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#151312;color:#f2e
 .nm{position:absolute;left:0;top:0;width:500px;white-space:nowrap;text-align:center}
 #nh .nm{font:800 92px/104px var(--f);letter-spacing:-.05em;color:#f2efed}
 #nh .nm b{font-weight:800;color:var(--acc)}
+#nh .nm i.up{font-style:normal;font-size:60px;letter-spacing:-.03em}   /* the source gives a maximum: "up to" stays on screen with the number */
 #cap{left:30px;top:688px;z-index:9}
 #band{left:0;top:684px;width:540px;height:56px;background:transparent}
 </style>
@@ -1194,7 +1195,7 @@ var PK = (function(){
   var AT = [0.25, 2.87, 6.65, 10.6, 14.25];   // the config's voice.at (draft 5: 41 words, breaths about 1.15 s, the payoff breath 1.5 s, from the measured sentence rates of drafts 1-4)
   var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
-  var NAMES = ['Notes<b>?</b>', 'Ear (note)', '16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
+  var NAMES = ['Notes<b>?</b>', 'Ear (note)', '<i class="up">Up to </i>16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
   var WORDS = ['Friday', 'the deck', 'tonight', 'budget', 'review at 3', 'launch'], NCH = 3, CP, CLIFE = 2.0, CPRE = 1.6;   // the chips: one every CP s, each alive CLIFE s
   var AVY = [306, 348, 390], AVX = 52, LANE = 342, CS0 = 1.36, CS1 = 1.05, CX = 270, CB = 652;   // speakers; the word lane (35.6 % y); the case scale (hook to record, then transcript) about its bottom centre   // the speakers' centres
   var DUST = [], BOK = []; (function(){ var s = 41; var r = function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
