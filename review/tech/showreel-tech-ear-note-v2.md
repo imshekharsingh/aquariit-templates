@@ -178,3 +178,16 @@ PREFLIGHT-ALL: PASS bd6d4afb (showreel-tech-ear-note-v2, 23 s)
 - Fix: the REC pill lights and its dot pulses as the card lands (A.pan + 1.3), existing elements, no new layer. Draft 9 (run 48533106729): DRAFT: PASS bd6d4afb: FLICKER PASS, ENDING PASS (last word 15.8 s), PACE, STRAY, HARMONY (H3 2.0 %), LOUD -13.9 LUFS, SOUND all PASS. No waivers.
 - action-count on the draft: onsets per second 4 7 5 4 2 2 3 2 4 7 6 0 1 3 2 1 2 0; GAPS 10.9-12.4 s = 1.5 s (draft 8: 10.9-12.8 = 1.9 s). At the "no gap over 1.5 s" limit, not at the 1.2 target: for the critic to judge.
 GATE: READY TO RENDER bd6d4afb (draft 48533106729 PASS, PREFLIGHT-ALL PASS bd6d4afb, review-gate passes locally; render not dispatched)
+
+## DRAFT CONFIRM (critic, 10 Dec 2026, Draft 9, run 48533106729)
+(relayed by the owner chat from critic session session_01AYvWRimKK1pqXMM2rvgNMx, 10 Dec 11:20 UTC)
+Evidence: the draft MP4 (action-count), the draft's oqa.txt and sound.log, and the cue list (107 cues) generated from the branch head d736d6c with seek.mjs --preview, read against the voice timings (config voice.at 0.25 / 2.87 / 6.65 / 10.6 / 13.85; OQA sentence starts 0.0 / 3.0 / 6.6 / 10.6 / 13.8; ENDING last word ends 15.8 s).
+1. Gap: ACCEPT. 10.9-12.4 s = 1.5 s, at my limit. The REC pill lighting as the card lands (about 12.3 s) is the right kind of fix (an object already there reacting). Whole reel 2.13 at once, still share 0.07. Nothing else needs to move.
+2. Sound cue list against tech's locked sound rules (locked line 3 and the sound-designer skill), checked BEFORE the render:
+- Last word: no cue from 15.11 s (the swish on "gets") until 16.32 s, so nothing on "written" or in the 0.3 s after it (ends 15.8 s). PASS.
+- Payoff hit: "hit" at 16.35 s = tick 15.75 + 0.6 s (locked 3), with "resolve" at 16.33. PASS.
+- Every cue of draft 11 kept (21 element sounds from 46 cues, DENSITY max 3 a second, median -10.1 dB under the voice), loudness -13.9 LUFS, true peak -3.0 dBTP, STRAY and ENDING PASS. PASS.
+- Tech has no "0.6 s before a sentence" rule (that is Turns Out's locked 2), so the Turns Out miss does not repeat here. But one RISK to hear on the final: the beat cues are pinned to the sentence starts, so 4-5 cues stack on the first word of sentence 3 ("Press", 6.65 s: tick, click, thud, swish) and of sentence 5 ("You", 13.85 s: tick, snap, tick, thud, swish), each at gain 0.13 or less. They are v1's locked cues and v1 passed, so no change now. On the FINAL, Output QA's speech check (the ASR behind STRAY/PACE) must hear "Press" and "You" as the first words of their lines. If either is missing or late, that is a FIX on the final.
+DRAFT CONFIRM (critic, 10 Dec): PREMIUM 8/8/8 /10, COMPOSITION 8/10; LOCKED: 11 of 11 hold
+VERDICT: APPROVED, ready for the one render. On the FINAL I confirm HARMONY, the whole locked list, the flicker lines, and the speech check on "Press", "You" and "written".
+Note on "by ear": I can measure the cue timing, the levels and the ASR result, but I cannot hear the mix. The by-ear part of the final check is the ASR word check plus a person or the owner chat listening if a word is in doubt.
