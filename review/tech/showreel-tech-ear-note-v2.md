@@ -154,11 +154,9 @@ PREMIUM: animation 7/10 (t 0.0-1.9 the face builds part by part, t 9.3 arcs and 
 - Draft 6 (run 48523684311, after merging main with #2880 voice.py soft endings; natural speed): DRAFT: FAIL 838d7f16 ENDING 17.3s: the recogniser heard "ripped." (0.24) for "written". PACE PASS (sentence 5 still 4.12 words/s, as drafts 3-5), STRAY PASS, LOUD -14.0 LUFS, SOUND PASS, HARMONY PASS (H3 1.9 %). The voice log has no "weights revision served" line. The keep-soft-endings fix did not change the result: the word itself is voiced so that the recogniser reads "ripped"/"writ", so the cause sits in the synthesis of "written" (pronunciation or the served weights), not in the trim. Stopped: no GATE line, no further Draft.
 - OWNER CHAT (10 Dec): a per-reel pronunciation for the last word, config "say": {"written": "[written](/ɹˈɪtən/)"} (clear t, full second vowel; the shared lexicon scripts/voice/say.json is unchanged, so no other reel moves). LOCKED 2 holds: the same words, voice.at and natural speed. Kokoro's phonemizer (misaki) could not be run in this session (spaCy does not build on its Python 3.13), so the emitted phonemes are checked on the Draft's voice log only.
 - Draft 7 (run 48524959378, the "written" pronunciation): DRAFT: FAIL 193a42b3 FLICKER 15.03s (one-frame A-B-A flicker 4.2, limit 4.0, outside the subtitle band). The voice is fixed: ENDING PASS (the last word ends at 15.8 s, 1.5 s before the end), STRAY PASS (nothing misheard), PACE PASS (sentence 5 at 3.43 words/s). HARMONY PASS (H3 2.0 %), LOUD -14.0 LUFS, SOUND PASS. The flicker is new (drafts 1-6 passed FLICKER): the last sentence's word times moved, so a scene event keyed to them near 15.0 s (the "Written." roll, the tick, the last transcript row) now flashes for one frame. Stopped as ruled: no GATE line, no further Draft.
-PREFLIGHT-ALL: PASS 023c890e (showreel-tech-ear-note-v2, 33 s)
 
 ## DRAFT 8 (finishing builder, 10 Dec)
 - Draft 7's FLICKER 15.03 s was the "every word" sweep crossing a text tile in two frames at peak speed; its strength .22 -> .15 (same start, length and sound). Draft 8 (run 48528914190): DRAFT: PASS 023c890e: FLICKER PASS (none), ENDING PASS (last word 15.8 s), PACE PASS, STRAY PASS, HARMONY PASS (H3 2.0 %), LOUD -14.0 LUFS, SOUND PASS. No waivers.
-GATE: READY TO RENDER 023c890e (draft 48528914190 PASS, PREFLIGHT-ALL PASS 023c890e, review-gate passes locally; render not dispatched)
 
 (relayed by the owner chat from critic session session_01AYvWRimKK1pqXMM2rvgNMx, 10 Dec 10:56 UTC)
 ## DRAFT REVIEW (critic, 10 Dec 2026, Draft 8, run 48528914190)
@@ -174,3 +172,9 @@ FIX (1 item, small):
 1. BLOCKING. The 10.9-12.8 s gap: one new visible onset at about 11.8-12.0 s from an object on screen, e.g. the card's REC dot lights with its pulse as the card clears the case, or the first waveform bar spikes as the card lands. No gap over 1.5 s (target 1.2), measured with action-count on the next draft. No new layer (restraint). -> Motion designer
 After item 1: one confirming draft; then the one render. On the FINAL I confirm item 1, the sound by ear, HARMONY on the final and the whole locked list.
 What keeps it from 9: the H7 light tilt (the warm highlights are faint) and one slow moment at 11.8-12.8 s.
+PREFLIGHT-ALL: PASS bd6d4afb (showreel-tech-ear-note-v2, 23 s)
+
+## DRAFT 9 (finishing builder, 10 Dec; critic item 1)
+- Fix: the REC pill lights and its dot pulses as the card lands (A.pan + 1.3), existing elements, no new layer. Draft 9 (run 48533106729): DRAFT: PASS bd6d4afb: FLICKER PASS, ENDING PASS (last word 15.8 s), PACE, STRAY, HARMONY (H3 2.0 %), LOUD -13.9 LUFS, SOUND all PASS. No waivers.
+- action-count on the draft: onsets per second 4 7 5 4 2 2 3 2 4 7 6 0 1 3 2 1 2 0; GAPS 10.9-12.4 s = 1.5 s (draft 8: 10.9-12.8 = 1.9 s). At the "no gap over 1.5 s" limit, not at the 1.2 target: for the critic to judge.
+GATE: READY TO RENDER bd6d4afb (draft 48533106729 PASS, PREFLIGHT-ALL PASS bd6d4afb, review-gate passes locally; render not dispatched)
