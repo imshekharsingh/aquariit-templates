@@ -3271,3 +3271,27 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   scrolls, the volley down the rail (frame 187, checked by eye), the card fold and the plane. Loop frame vs frame 0: 0.69 % of pixels differ.
 - Open: the 18 s H4 margin is thin (0.61-0.62); the dev's lit disc is the second-brightest object at the payoff; packet head light is subtle at
   phone size; "+N below" shows two digits blended for one frame on a count change (pre-existing).
+
+## 11 Dec 2026 - web 65-lazy-v3: pace pass B (client approved $4; breathing room + 3 small fixes; no draft, render or audio)
+- Scene only (scripts/explainer/lazy3.html). Length 19.4 s and voice timings unchanged; calmer by doing less. Colours, lighting design,
+  product drawings and layout kept; flicker fixes, line weights, hero-never-shrinks, loop frame and HARMONY kept.
+- B2, big-move starts (design times, simulated voice): before, the camera, the headline and the dial swing ran 4.01 / 4.51 / 4.58; the headline,
+  card and camera 7.30 / 7.40 / 7.45; the camera and the card shrink 9.34 / 9.39; the headline, camera and plate 14.40 / 14.40 / 14.44; the
+  headline, dev and plane 17.12 / 17.17 / 17.22; the loop's headline and camera 18.75 / 18.80. Now: camera 4.01 -> headline 4.36 -> swing 4.66;
+  headline 7.30 -> card 7.55 -> camera 7.80; camera 9.34 -> card shrink 9.69 (the card holds its screen place during the pan, so it never
+  slides under the shelf and the dial keeps its full size); scroll 14.02 -> headline (shelf grows inside the roll) 14.35 -> camera 14.60 ->
+  plate 14.90 (as the pan lands); fold 16.05; dev 17.17 -> "Send it." 17.42 -> plane 17.67; loop headline 18.62 -> loop 18.87. Minimum gap 0.25 s.
+- B1 settles: slam 6.69 -> next big move 7.30 (0.61 s); card is the dial 10.09 -> 11.27 (camera to B2); plate lands 15.40 -> fold 16.05 (0.65 s);
+  "3.0" in 16.67 -> dev 17.17 (0.50 s); catch 18.12 -> loop headline 18.62 (0.50 s). Checks now 0.15 s apart; the fold starts 0.77 s before "so".
+- B3: ONE token hop (onto tile 6, mid-frame at B, landing as the card finishes shrinking); the other tiles drain and take their lazy tag
+  quietly (fade, no hop, no trail); no hop trails. B4: the "+N below" pill leaves after the slam settle; sound cues for the old hops removed.
+- S1 "+N below" counted on whole frames (tabular figures, fixed 2.3ch box). S2 packet head brighter (white core, r 9.5) and only on the newest
+  packet in flight, handed on over 0.08 s. S3 dev disc darker plus brightness(.8): payoff luminance dial mean 0.46 / p90 0.91, dev 0.37 / 0.62
+  (was dev 0.63 / 0.81, above the dial's mean).
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, shutter 0.04, simulated words +0.12 s).
+  On the clip: HARMONY 2 / 6.5 / 12 / 18 s PASS, no waiver (H4 min 0.69, H6 0.18). One-frame-flash detector, all 582 frames: band and foot max
+  64 px (frame 486), 0 frames over 100; 89 frames over 1000 px, all camera moves, scrolls, the volley, headline rolls, the fold and the loop
+  (6.23, 7.50, 16.10, 17.60 checked by eye). Loop frame vs frame 0: 0.62 % of pixels differ.
+- Open: the round card shows a blank disc for about 2 frames before the dial takes over (9.85 s); the token and tile 6's lazy tag overlap for
+  0.15 s at the landing; the plane's flight is 0.4 s (was 0.6) to keep the catch on "dev"; the fold now runs on "supports it", before "so";
+  sound cues are still a later step; over the cost cap (about $6 against $4.5).
