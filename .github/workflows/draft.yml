@@ -91,7 +91,5 @@ jobs:
             out/draft/**/*.mp4
             out/draft/**/oqa.txt
             out/draft/**/sound.log
-            out/draft/**/words.json
-            out/draft/**/narration.wav
           if-no-files-found: ignore
           retention-days: 3
