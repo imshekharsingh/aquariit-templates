@@ -12,7 +12,7 @@
 //   PF.rim(els, o)         a 1 css px hairline on the side facing the key (2 px at 1080) plus a soft inner falloff and a shadow cast away from the key
 //   PF.soften(els, o)      scans the scene (window.seek, every 1/30 s over o.dur) for one-frame shows and hides (opacity or visibility) and turns
 //                          each into a 0.35 s in-out dissolve with a 12 px move (in: rises into place; out: keeps rising); a swap (one leaves as another
-//                          arrives on the same frame) cross-dissolves in place, so the two never show apart (no doubled text): o: { d (0.3-0.4), dist,
+//                          arrives on the same frame) goes in place, and a swap that carries text goes out first, in after (0.2 s each): never two copies: o: { d (0.3-0.4), dist,
 //                          minArea (0.02: only elements of 2 %+ of the frame; ticks and dots keep the scene's own timing) }
 //   PF.apply(t)            last in seek(t) (after PK.apply)
 //   PF.problems()          snaps left, dissolves outside 0.3-0.4 s, big moves that start within 0.25 s of each other, settles under 0.5 s
@@ -47,7 +47,7 @@ var PF = (function(){
     for (k in base) g[k] = base[k]; for (k in o) if (k !== 'channel' && k !== 'target') g[k] = o[k]; if (g.k2 == null) g.k2 = 0; KEY = g.key;
     var tgt = o.target || document.body, F = frame(), W = tgt.offsetWidth || F.w, H = tgt.offsetHeight || F.h;
     var Y = '.2126 .7152 .0722 0 0', C = function(r){ return [.2126, .7152, .0722].map(function(y, c){ return ((c === r ? .5 : 0) - .5 * y).toFixed(4); }).concat(['0', '.5']).join(' '); };
-    var V = X.map(function(x){ return Math.abs(x - .5) * 2; }), S3 = '.3333 .3333 .3333 0 0', MASK = X.map(function(x){ var u = cl((x - .03) / .17, 0, 1); return 1 - u * u * (3 - 2 * u); });
+    var V = X.map(function(x){ return Math.abs(x - .5) * 2; }), S3 = '1 1 1 0 0', MASK = X.map(function(x){ var u = cl((x - .02) / .06, 0, 1); return 1 - u * u * (3 - 2 * u); });   // sum of |colour - luminance| over R, G, B: 0.02 or less lifts, 0.08 or more (a tint, an accent) keeps its chroma
     var s = document.getElementById('pf-svg');
     if (!s) { s = document.createElementNS(NS, 'svg'); s.id = 'pf-svg'; s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.setAttribute('aria-hidden', 'true');
       s.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden'; document.body.appendChild(s); }
@@ -95,7 +95,8 @@ var PF = (function(){
     els.forEach(function(e, j){ trace[j].forEach(function(x){ if (getComputedStyle(e).display === 'none' && x.to > x.from) { WARN.push('soften: ' + (e.id || e.className) + ' at ' + x.t.toFixed(2) + ' s is shown with display (not softened)'); return; }
       SOFT.push({ e: e, t: x.t, d: d, dist: dist, inn: x.to > x.from, keep: x.from }); }); });
     // a swap (one element leaves on the frame another arrives) is a cross-dissolve in place: a move would show both copies apart (doubled text)
-    for (var i = n0; i < SOFT.length; i++) for (var j = n0; j < SOFT.length; j++) if (SOFT[i].inn && !SOFT[j].inn && Math.abs(SOFT[i].t - SOFT[j].t) < .04) { SOFT[i].dist = 0; SOFT[j].dist = 0; SOFT[i].swap = SOFT[j].swap = true; }
+    for (var i = n0; i < SOFT.length; i++) for (var j = n0; j < SOFT.length; j++) if (SOFT[i].inn && !SOFT[j].inn && Math.abs(SOFT[i].t - SOFT[j].t) < .04) { SOFT[i].dist = 0; SOFT[j].dist = 0; SOFT[i].swap = SOFT[j].swap = true;
+      if (/\S/.test(SOFT[i].e.textContent + SOFT[j].e.textContent)) { var h = Math.max(.2, SOFT[i].d / 2); SOFT[j].d = h; SOFT[i].t += h; SOFT[i].d = h; SOFT[i].hide0 = SOFT[i].t - h; } }   // text: out first, in after (the old copy is gone before the new one shows)
     return SOFT.length - n0; }
 
   // ---------- every frame
@@ -103,12 +104,14 @@ var PF = (function(){
     for (var i = 0; i < RIMS.length; i++) { var R = RIMS[i], s = R.e.style.boxShadow; if (s.indexOf(R.add) < 0) R.e.style.boxShadow = (s && s !== 'none' ? s : R.base) ? (s && s !== 'none' ? s : R.base) + ',' + R.add : R.add; }
     var by = new Map(); SOFT.forEach(function(x){ var a = by.get(x.e) || []; a.push(x); by.set(x.e, a); });
     by.forEach(function(L, e){ var op = 1, ty = 0, vis = null;
-      L.forEach(function(x){ var k = IO(P(t, x.t, x.t + x.d)); if (t < x.t || k >= 1) return;
+      L.forEach(function(x){ if (x.hide0 != null && t >= x.hide0 && t < x.t) { op = 0; return; }   // a text swap's new copy waits, hidden, while the old one leaves
+        var k = IO(P(t, x.t, x.t + x.d)); if (t < x.t || k >= 1) return;
         if (x.inn) { op *= k; ty += x.dist * (1 - k); }   // in: fades up while it rises into place
         else { vis = x.keep; op *= 1 - k; ty -= x.dist * k; } });   // out: the scene hid it; hold its last look and let it fade while it keeps rising
-      if (vis != null) { e.style.visibility = 'visible'; e.style.opacity = (vis * op).toFixed(3); e.__pfo = e.style.opacity; }
-      else if (op < 1) { var base = e.style.opacity === e.__pfo || e.style.opacity === '' ? 1 : +e.style.opacity; e.style.opacity = (base * op).toFixed(3); e.__pfo = e.style.opacity; }
-      else if (e.__pfo != null && e.style.opacity === e.__pfo) { e.style.opacity = ''; e.__pfo = null; }
+      if (vis != null) { e.style.visibility = 'visible'; e.__pfv = 1; e.style.opacity = (vis * op).toFixed(3); e.__pfo = e.style.opacity; }
+      else { if (e.__pfv) { e.style.visibility = ''; e.__pfv = 0; }   // the dissolve is over: hand visibility back to the scene (it stayed on before: a hidden copy showed for the rest of the reel)
+        if (op < 1) { var base = e.style.opacity === e.__pfo || e.style.opacity === '' ? 1 : +e.style.opacity; e.style.opacity = (base * op).toFixed(3); e.__pfo = e.style.opacity; }
+        else if (e.__pfo != null && e.style.opacity === e.__pfo) { e.style.opacity = ''; e.__pfo = null; } }
       e.style.translate = ty ? '0 ' + ty.toFixed(2) + 'px' : ''; });
     window.PF_T = t; }
   function problems(){ var out = WARN.slice(), ev = SOFT.map(function(x){ return x.t; }).sort(function(a, b){ return a - b; });
