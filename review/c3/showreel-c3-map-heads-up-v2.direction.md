@@ -17,7 +17,7 @@ detail values are in it; copy them, do not eyeball them).
 - 9.6 s (after the turn): the trees, pond, lamps and puck all hold still while the caption swaps; only the text changes: not ALIVE in the hold, caption not live.
 - 15.9 s (payoff): the lamps are tiny dots, the cobalt path is a pale band, the gate is a dark mark with no shadow; the ground is the same flat paper as frame 0: weak COLOUR and DEPTH at the moment that should feel best.
 
-## A. LOCKED (v1 approved points; a v2 change may not break any; builder and reviewer write "LOCKED: n of 16 hold")
+## A. LOCKED (v1 approved points plus owner-chat rulings; a v2 change may not break any; builder and reviewer write "LOCKED: n of 18 hold")
 1. Story and script: CLEAR v4 + draft-5 last line, 6 sentences, 47 words; voice af_heart, voice.at 0.05 / 3.18 / 6.04 / 8.80 / 12.62 / 15.42, gap 0.75 / 0.8 / 0.62 / 0.9 / 0.6; DUR 19.4 s; the owner chat's PACE pause waiver stands only for these same timings.
 2. Sound: v1's 52 cues and bed 0.4 ducked; nothing in the 0.6 s before sentences 2-6; footsteps and gate riser/chime off the last line. New cues for new motion (section D) are allowed only where they keep that 0.6 s rule.
 3. NO person, figure or hand: the walker is the location puck (design/safety.md 13; v1 card). "Figures" in the v2 brief = the puck, sign, trees, hedge, pond, lamps and gate here.
@@ -34,6 +34,8 @@ detail values are in it; copy them, do not eyeball them).
 14. Gate: two barred metal leaves, hinge knuckles, swing 80 deg over 0.85 s soft ease on "gate"; the puck stops at x 390 css, short of it.
 15. Camera: base z 1.0, the v1 pushes (1.17 on "map", 1.12 on the turn), 2 % cosine drift in holds (about the headline's top), 0 cuts, the 0.6 s loop whip (smear 0.3 s) is the only declared smear.
 16. Facts: Levine 1982 and Levine, Marchon and Hanley 1984 as in the config; no number or date on screen.
+17. Support colour (owner chat ruling, 10 Dec): the moss material ramp plus the warm key light; no third accent hue.
+18. Payoff caption (owner chat ruling on LOOK fix 1, 10 Dec): the spoken line is unchanged; the caption splits at the spoken onsets into "through the" then "open gate." (3 words at most per chunk), "gate" in cobalt with the underline on the second chunk.
 
 ## B. COLOUR (deliberate palette on the light paper ground; VIBRANCY must pass without a waiver)
 | role | hex | where (scene object) | share / contrast |
@@ -110,8 +112,45 @@ detail values are in it; copy them, do not eyeball them).
 - [ ] Style frame matched at 360 px side by side: palette hex, two-layer shadows, paper layers, rims and halos as in section B-D.
 - [ ] DETAIL line in the review file per object from section C, named at 1:1.
 - [ ] action-count.py on the local draft: first 3 s 2.5+ at once, reel 2.5+, still share 0.2 or less, no gap over 1.0 s; ELEMENTS 1.2 s or less.
-- [ ] LOCKED: 16 of 16 hold; no new waiver needed (VIBRANCY passes; GRADE/LOOK: see the risk below).
+- [ ] LOCKED: 18 of 18 hold; VIBRANCY passes without a waiver; GRADE and LOOK are waived per reel as on v1 (owner chat ruling, 10 Dec).
 - Risk (not a v2 design choice): v1 needed GRADE and LOOK waivers because Output QA measures the light paper ground against the dark gold grey-text. v2 keeps the paper (rules-c3 L2), so the same two would fire again. Proposed: the owner chat makes the c3 v2 paper look the GRADE/LOOK baseline for Turns Out once, instead of a waiver each reel.
 
 STYLE FRAME: review/c3/showreel-c3-map-heads-up-v2.style.png (art director, 10 Dec 2026): waiting for the reviewer's score (aim 8/10).
 STILLS CHECK: PENDING
+
+## LOOK REVIEW (critic, 10 Dec 2026, commit be20847)
+Evidence: .style.png (the payoff, 1080x1920, pixels measured), .before.jpg (v1 at 0.6/5.0/9.6/15.9 s), the direction card sections A-E. A still only: motion is judged at OPENING and DRAFT. GRADE and LOOK are waived for c3 as on v1.
+
+LOOK REVIEW (critic, 10 Dec): PREMIUM -/7/6 /10 (animation not judged on a still), COMPOSITION 7/10; LOCKED: 15 of 16 hold on the still. Line 5 FAILS: the caption "through the open gate." has 4 words (3 at most). Lines 6 and 8: see (e).
+VERDICT: FIX (3 BLOCKING, 3 POLISH).
+
+The owner chat's read, point by point:
+(a) CONFIRMED. The grid sheet and the deckled kraft fill v1's empty ground and give three clear planes (ground, sheet, sign/park). The 4 cobalt lamps read. Keep both.
+(b) CONFIRMED, a regression. v1's park trees were large shaded clumps (the right-hand tree about 200 px across at 1080, with a dark side and a highlight). v2's park trees are 60-90 px, one lime tone, with the lumps the card lists only visible at 1:1. On the sign they are 30-40 px blobs. At 360 px they read as green dots, less drawn than v1, against the client's "detailed drawn objects".
+(c) CONFIRMED. The gate measures 27 x 121 px (x 933-959, y 1116-1236), set against the park's right edge (the park ends at about x 985). In the payoff, on the caption's own word "gate", it reads as a dark barcode, not two barred leaves standing open. v1's gate was about 3x wider and inset from the edge.
+(d) PARTLY. The +1.6 deg tilt is in the card, but the sheet only shows as 40-60 px slivers, and its right edge runs to x 1057 (97.9 %, 23 px from the frame edge; the card says x 97 %). A small tilt on a sliver reads as slipped paper, not as a sheet that was placed.
+(e) REJECTED as a fix. "Turn the map" starts at x 98 (9.1 %, on the grid, locked 6). The 6.6 % you saw is the tail of the italic "y" in "your way." (x 71 at y 500): an optical overhang of a swash below the letter bodies, which stay on the 9 % line. Locked 8 (6 % margins) holds. No change.
+
+FIX (6 items):
+1. BLOCKING, locked 5. The payoff caption has 3 words at most ("through the gate." or "the open gate."); the key word stays cobalt with its underline. -> Scriptwriter (the caption text; if it changes the spoken line, the owner chat rules; the script is locked 1)
+2. BLOCKING, trees (b). Park trees 140-200 px across at 1080 (the largest at least v1's about 200 px), in 3 tones (shade #2F4F24, mid, lit #8DBA5E) with a 3 px shade arc and a cast ellipse at 30 %. Sign trees 60-80 px with 2 tones and a highlight. Test: at 360 px each park tree shows a lit side and a dark side. Keep their count no higher than 7 on the park so they do not crowd the paths. -> Art director
+3. BLOCKING, gate (c). Gate 80-100 px wide x 120-140 px tall at 1080, at least 40 px inside the park's right edge (the path ends at the gate, not at the edge); 2 posts with the 3 px warm rim, 2 leaves of 3 bars, 4 hinge knuckles that read at 360 px. In the payoff the leaves stand open at 80 deg with the cobalt bloom behind the opening. -> Art director
+4. POLISH, grid sheet (d). Either tilt it to 0.8 deg or less, or make the placement read: one full corner shows at least 80 px of paper with a 2-layer soft shadow. The right edge stays at x 97 % or less (today 97.9 %). -> Art director
+5. POLISH, lamps. Lamp heads r 6 -> r 9 at 1080 with the halo r 20 -> r 28 at 28 %, so the "lights the four lamps in order" beat reads at 360 px (today the heads are about 4 px at phone size). -> Art director
+6. POLISH. The sign map's hedge and gate get the same drawing as on the park (a side face and leaf bumps; bars), at sign scale. -> Art director
+
+What keeps it from 8: the paper and the light are now premium, but the hero objects of the park (trees, gate) are drawn smaller and flatter than in v1. Fixes 2 and 3 are the reel.
+Re-check: one new style.png at 1080 and a 360 px pair beside v1 (look.jpg); I confirm on it, then OPENING.
+
+## LOOK ROUND 2 (art director, 10 Dec 2026): targets for the build, measured on the new .style.png (these rows replace the matching rows of sections C and D)
+| fix | target (critic) | v2 round 2, measured at 1080 | scene object |
+|---|---|---|---|
+| 1 caption | 3 words at most, key word cobalt + underline | chunk 2 "open gate." (2 words), "gate." #2348E0 with a 6 px underline; pill sized to the text + 56 px each side (456 x 102 px at x 312, y 1462); chunk 1 "through the" lands at its spoken onset, chunk 2 at "open" | #cap, pill |
+| 2 park trees | 140-200 px, 3 tones, 3 px shade arc, cast 30 %, at most 7, lit and dark side at 360 px | 3 trees, canopies 144 / 200 / 144 px (r 62 / 86 / 62; bounding boxes with the cast shadow 169 / 235 / 169 px); shade #2F4F24, mid #5E8F3E, lit #8DBA5E, highlight #C7DE9E; 3 px #22391A arc; cast ellipse #2F3A2A 30 % down-right; drawn above the tile so the canopies overhang its edge; lit and dark sides visible on look.jpg at 360 px | #parkTrees (5 lumps each, separate parts) |
+| 2 sign trees | 60-80 px, 2 tones + highlight | 5 trees, 60-72 px (measured 63 / 67 / 63 / 60 / 72); #4F7A3A + #9CC47A + highlight #E2EEC8 | #map trees |
+| 3 gate | 80-100 x 120-140 px, 40+ px inside the park edge, path ends at the gate, 2 posts with a 3 px warm rim, 2 leaves of 3 bars, 4 knuckles, open 80 deg, cobalt bloom | dark-metal bounding box x 840-925, y 1074-1205 = 86 x 132 px; right edge 58 px inside the park edge (983); the gravel path ends at x 923; posts 12 px with a 3 px #FFD9A8 rim at 75 %; 2 leaves 70 px with 3 bars, 6 px perspective skew, folded back along the path edges (open 80 deg); 4 hinge knuckles r 6 #B8BDC4 (2 px at 360); cobalt bloom r 52 at 24 % behind the opening | gate posts, leaves |
+| 4 grid sheet | tilt 0.8 deg or less, or a full corner of 80+ px with a 2-layer shadow; right edge 97 % or less | tilt 0.8 deg; bounding box x 40-1038 (right edge 96.1 %); 100 px of paper shows above the sign's top-left corner; 2-layer shadow (contact 6 px 34 % + cast dx 18 dy 30 sigma 22 #34405E 22 %) | back grid sheet |
+| 5 lamps | heads r 9, halo r 28 at 28 % | heads r 9 #C9D6FF with a 2.5 px cobalt ring and a 3 px white glint, halo r 28 at 28 %, posts 5 x 36 px; at x 560 / 640 / 720 / 800 so none sits inside the gate | lamps |
+| 6 sign hedge and gate | the park's drawing at sign scale | sign hedge: side face #3E6430, mid #5E8F3E, lit top #8DBA5E, 5 leaf bumps, cast shadow; sign gate: 2 posts 7 x 22 px and 2 barred leaves (2 bars each) | #map hedge, gate |
+- The walker puck now stops at x 760 (1080) = 380 css, its arrow tip 20 px short of the open leaves (locked 14: short of the gate). Cobalt share on the frame stays 3-4 %.
+- Files: review/c3/showreel-c3-map-heads-up-v2.style.png (new), review/c3/showreel-c3-map-heads-up-v2.look.jpg (v1 and v2 style frames side by side at 360 px).

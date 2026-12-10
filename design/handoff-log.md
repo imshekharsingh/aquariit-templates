@@ -3054,6 +3054,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Sheets: .before.jpg (v1 at 1.5 / 5.0 / 9.0 / 15.9 s, one line each in the card), .style.png (RECORD beat in the v2 look, from design/style-frames/tech-ear-note-v2.html), .look.jpg (v1 vs v2 at 360 px).
 - Tool: design/style-frames/shoot.mjs shoots a style-frame HTML at 1080 x 1920. Next: critic LOOK verdict, then the motion designer builds v2 on the v1 scene.
 
+## 10 Dec 2026, evening - art director: c3 map-heads-up v2 LOOK round 2 (critic FIX, 3 blocking + 3 polish)
+- Critic's LOOK REVIEW block appended word for word to review/c3/showreel-c3-map-heads-up-v2.direction.md, plus LOCKED 17-18 (owner chat rulings: support colour; payoff caption split "through the" / "open gate.") and a LOOK ROUND 2 table with each fix's target against the measured value.
+- Style frame re-shot (.style.png from .style.html): park trees 144-200 px in 3 tones, gate 86 x 132 px 58 px inside the park edge, grid sheet 0.8 deg with right edge 96.1 %, lamps r 9 / halo r 28, sign hedge and gate drawn; review/c3/showreel-c3-map-heads-up-v2.look.jpg = v1 and v2 at 360 px.
 ## 10 Dec 2026, evening - Art director: tech ear-note v2 style frame round 2 (critic LOOK FIX, 6 items)
 - review/tech/showreel-tech-ear-note-v2.direction.md: the critic's LOOK REVIEW block (verbatim), the 6 fixes folded into the targets, and a "LOOK FIX round 2" section with my readings against the critic's numbers.
 - design/style-frames/tech-ear-note-v2.html: readable grilles (7.5 px holes / 14 px grid), seam, hinge and chamfer highlights, soft lid reflection and graded top rim, brighter lit floor with a working reflection, engraved label at 5.5:1, arcs 15 px clear of the rings. .style.png and .look.jpg re-shot. Label ink is #474d58 (the critic's #5a616d measures 4.1:1 on this body).
