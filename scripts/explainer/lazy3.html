@@ -1752,8 +1752,15 @@ var PK = (function(){
     cp.style.left = ((540 - capW) / 2).toFixed(1) + 'px'; cp.style.transformOrigin = '0% 50%'; }
   var capKey = null, capW = 0;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
-  window.seek = function(t){ seek(t); return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); };   // flicker fix (client, 11 Dec): callers that await the seek (seek.mjs evaluates it) screenshot only after two painted frames, so no layer is caught mid-update
+  window.seek = function(t){ seek(t); DBG(t); return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); };   // flicker fix (client, 11 Dec): callers that await the seek (seek.mjs evaluates it) screenshot only after two painted frames, so no layer is caught mid-update
   window.DURATION = DUR;
+  function DBG(t){ var D = document.getElementById('dbgx'); if (!D) { D = document.createElement('div'); D.id = 'dbgx'; D.style.cssText = 'position:absolute;left:0;top:0;width:540px;z-index:99999;font:11px/13px monospace;color:#ff0;background:rgba(0,0,0,.85);white-space:pre-wrap;pointer-events:none'; document.body.appendChild(D); }
+    if (t < 15.9 || t > 17.7) { D.textContent = ''; return; } var out = [], all = document.body.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) { var e = all[i]; if (e === D || D.contains(e)) continue; var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      var o = 1, a = e; while (a && a.nodeType === 1) { o *= +getComputedStyle(a).opacity; a = a.parentElement; } if (o < .02) continue; var r = e.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4 || r.right < 380 || r.left > 540 || r.bottom < 250 || r.top > 380 || (r.width > 500 && r.height > 300)) continue;
+      out.push((e.id || (e.tagName + '.' + (e.className.baseVal != null ? e.className.baseVal : e.className)).slice(0, 14)) + ' ' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' o' + o.toFixed(2)); }
+    D.textContent = t.toFixed(2) + ' n=' + all.length + '  ' + out.join(' | '); }
   document.fonts.load("800 52px 'Sora'").then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
     .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
