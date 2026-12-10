@@ -1238,7 +1238,7 @@ var PK = (function(){
     A.txt = Math.max(A.pan + 1.6, at('text', 1, 13.0) - .2);
     // WRITTEN (S5): the words now land in the transcript (rows 3 and 4 write themselves); a sweep on "every word"; the tick draws on "written"
     A.ch4 = (S[4] || 14.28) - .3; A.listen = Math.max(A.txt + .9, A.ch4 - .2); A.r2 = Math.max(A.txt + 1.6, at('listen', 1, 14.6) - .2); A.r3 = A.r2 + .8;
-    A.every = Math.max(A.r2 + .2, at('every', 1, 15.2) - .1); A.tick = Math.max(A.r3 + .7, V.end + .3);   // the tick draws 0.3 s after the last word ends (draft 9: a cue on "written" masked it)
+    A.every = Math.max(A.r2 + .2, at('every', 1, 15.2) - .1); A.tick = 15.75;   // pinned (reviewer, final 1): the tick is whole by 16.1 s and holds before the loop; its sounds still wait for the end of "written" (the cue pass below)   // the tick draws 0.3 s after the last word ends (draft 9: a cue on "written" masked it)
     A.quiet = A.tick - .2; A.loop = Math.min(Math.max(A.tick + 1.15, DUR - .85), DUR - .75);
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
     var VAR = [0, 2, -2, 3, -1, 1, -3, 2], vi = 0, vg = function(g){ return +(g * [1, .84, 1.16, .9, 1.1, .88][vi % 6]).toFixed(3); }, vp = function(b){ return (b || 0) + VAR[vi++ % VAR.length]; };
@@ -1268,7 +1268,7 @@ var PK = (function(){
     PK.slideOutOf($('shellbox'), $('panel'), { at: A.pan + .45, d: .8, hold: .9, edge: 'top', out: A.loop, outD: .55, fast: true });
     PK.morph($('wave'), $('rows'), { at: A.txt, d: .8, hold: .9, r0: 16, r1: 16, out: A.loop - .05, outD: .3, fast: true });
     PK.sweep($('panel'), A.every, { d: .9, alpha: .22, angle: 110 });
-    PK.drawOn($('tickp'), { at: A.tick, d: .65, hold: .45, out: A.loop - .1, outD: .3, fast: true });
+    PK.drawOn($('tickp'), { at: A.tick, d: .35, hold: .45, out: A.loop - .1, outD: .3, fast: true });
     PK.focus([[$('avs')], [$('chips')], [$('case')]], [[0, [$('avs'), $('chips'), $('case')]]]);
     // ---- sound: the build clicks, the hinge, the buds, the press, the mics, the waves, the panel, the morph, the tick, the loop ----
     KM.cue({ t: 0, k: 'swish', d: .4, g: .12, p: -.3 }); hero(.05, { tk: 'click', tg: .12, bg: .16, bp: -3, x: 290 });
