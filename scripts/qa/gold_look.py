@@ -37,6 +37,7 @@ def measure(mp4, fps=2):
     hist = np.bincount((hue[sel] // 10).astype(int) % 36, weights=(S * mx)[sel], minlength=36)
     m['accent'] = int(hist.argmax() * 10 + 5) if hist.sum() > 0 else None
     m['accent_share'] = round(float(sel.mean()), 4)
+    m['warm'] = round(float(np.median((r - b)[L > .6])), 3) if (L > .6).any() else 0.0   # paper warmth (R minus B of the light pixels); only the c3 paper profile reads it
     m['_per'] = {k: v.round(3).tolist() for k, v in per.items()}; m['_fps'] = fps
     return m
 
@@ -61,6 +62,29 @@ def judge(m, g):
     P = m['_per']; fps = m['_fps']
     bad = [i / fps for i, (b, d) in enumerate(zip(P['bg'], P['dark'])) if b > G['bg'] + T['frame_bg_add'] and d < G['dark'] * T['frame_dark_mul']]
     if len(bad) > T['frames_off'] * len(P['bg']): offs.append(f"{len(bad)} of {len(P['bg'])} frames washed out (lit background, little dark; at most {T['frames_off']:.0%})")
+    return offs, bad
+
+
+# Turns Out paper baseline (10 Dec 2026, client yes: look v2, design/rules-c3.md L2; applied only when the channel is c3, nothing else reads it).
+# The c3 look is a light warm paper ground (#ECE7DD, grain, soft light), not the dark grey-text gold. Bands measured on showreel-c3-map-heads-up v1
+# (draft MP4: bright 0.808, bg 0.850) and its v2 style frame / stills (bright 0.78-0.81, bg 0.83-0.85, dark 0%, grey 7-9%, contrast 0.11-0.16,
+# warmth 0.075-0.094), then set about a quarter wider than those. A reel is OFF when: not light (bright / bg under the floor), not paper (a cold or
+# pure-white ground: warmth under the floor), too dark (a dark share over the cap), grey or flat. FAIL when 2+ are off, one = WARN, like the others.
+PAPER = {'bright': (.62, .93), 'bg': (.70, .95), 'dark_max': .08, 'grey_max': .20, 'contrast_min': .09, 'warm_min': .03, 'frame_bg': (.55, .96), 'frames_off': .25}
+
+
+def judge_paper(m):
+    """-> (offs, off_times) for a c3 reel against the paper baseline."""
+    P = PAPER; offs = []
+    if not P['bright'][0] <= m['bright'] <= P['bright'][1]: offs.append(f"brightness {m['bright']:.3f} (paper {P['bright'][0]}-{P['bright'][1]}): " + ('too dark for the paper ground' if m['bright'] < P['bright'][0] else 'blown out'))
+    if not P['bg'][0] <= m['bg'] <= P['bg'][1]: offs.append(f"ground level {m['bg']:.3f} (paper {P['bg'][0]}-{P['bg'][1]}): " + ('not a light ground' if m['bg'] < P['bg'][0] else 'pure white, no paper'))
+    if m['dark'] > P['dark_max']: offs.append(f"dark share {m['dark']:.0%} (at most {P['dark_max']:.0%}): too dark")
+    if m['grey'] > P['grey_max']: offs.append(f"washed-out grey {m['grey']:.0%} (at most {P['grey_max']:.0%})")
+    if m['contrast'] < P['contrast_min']: offs.append(f"contrast {m['contrast']:.3f} (at least {P['contrast_min']}): flat")
+    if m['warm'] < P['warm_min']: offs.append(f"ground warmth {m['warm']:.3f} (at least {P['warm_min']}): not warm paper")
+    per = m['_per']; fps = m['_fps']
+    bad = [i / fps for i, b in enumerate(per['bg']) if not P['frame_bg'][0] <= b <= P['frame_bg'][1]]
+    if len(bad) > P['frames_off'] * len(per['bg']): offs.append(f"{len(bad)} of {len(per['bg'])} frames off the paper ground (at most {P['frames_off']:.0%})")
     return offs, bad
 
 
