@@ -2,7 +2,7 @@
  "name": "showreel-tech-ear-note",
  "seek": "scripts/explainer/tech-ear-note.html",
  "style": "Tech look v2 (rules-tech L2, T6 warm record-red key, 150 degrees from three-cams' blue) on the mini-ports outcome, lane 4 'this week's news, explained': one real-looking earbuds case (brushed metal body, smoked-glass lid on a hinge) that builds itself part by part from 0 s while the meeting's words fly off three speakers and dissolve (the fault in frame 0); the lid swings open and the buds rise out; RECORD is pulsed and pressed (tap ring, no hand), its dot lights red, both mics wake, voice lines reach them from up to 16 ft; a transcript panel slides out of the case, its live waveform morphs into lines of text and the same words now land in it; the tick draws; back to frame 0. Premium kit (scripts/kit/premium.js) for every entrance, sweep, pointer, tap ring and pulse. One accent: record red #ff5a4e.",
- "dur": 17.6,
+ "dur": 17.3,
  "max_len": 22,
  "fps": 60,
  "blur": 3,
@@ -21,7 +21,7 @@
    2.87,
    6.65,
    10.6,
-   14.25
+   13.85
   ]
  },
  "qa": {
@@ -47,8 +47,8 @@
   ],
   "flicker_ok": [
    [
-    16.75,
-    17.6,
+    16.4,
+    17.3,
     "the loop: the transcript card folds back into the case and the build runs back (declared fast move, direction card)"
    ]
   ]
