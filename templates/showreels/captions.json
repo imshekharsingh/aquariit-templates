@@ -5116,5 +5116,56 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-65-lazy-v2": {
+  "channel": "web",
+  "postOn": "2026-12-10",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "about": "Why does the page load 40 photos you never see? Add loading=\"lazy\" to the images further down: each photo waits until you scroll near it.",
+  "caption": "Why does the page load 40 photos you never see? 📸 A long shop page downloads every image at once, even the ones far below the screen, before you scroll at all.\n\nThe fix is one attribute on the images further down the page:\n\n<img src=\"lamp.jpg\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"Lamp\">\n\nThe browser then waits until each photo is a set distance from the screen before it downloads it. Keep it OFF the photos on the first screen (web.dev: never lazy-load the image people see first), and give every image a width and height so nothing jumps.\n\nSupport (web.dev): every major browser.\n\n💾 Save this for your next product page, and send it to whoever builds your shop.\n\nFollow for one web fix a day.",
+  "concept": "v2 redesign of 65-lazy under design/ground-rules.md (dark stage, lit devices, alive from frame 0); post slot set by the owner chat",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why load",
+    "all 40?"
+   ],
+   "t": 1.4
+  },
+  "experiment": {
+   "id": "web-reach-rules",
+   "change": "first web reel under the 9 Dec reach rules (frame-0 fault, a change every 1.5-2 s, a send line) and the premium kit",
+   "vs": "showreel-64-otp"
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#webperformance",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "loading lazy",
+   "lazy loading images",
+   "img loading attribute",
+   "html image performance",
+   "page speed images",
+   "web dev tips",
+   "html tips"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "one phone shop page and its download meter: every photo loads at once, then only as you scroll near",
+   "hookType": "question",
+   "lengthS": 19.4,
+   "look": "light",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "hidden": true
  }
 }

@@ -1,0 +1,203 @@
+{
+ "name": "showreel-65-lazy-v2",
+ "seek": "scripts/explainer/lazy2.html",
+ "style": "Client-approved action plan (week plan Thu 10 web), LIGHT day (rules-web 8; 9 Dec otp was dark): ONE hero, a dark-metal phone with a long shop page of an invented shop (Fern & Field) beside a paper data panel (download meter, a map of all 40 photos with the screen's window), on an off-white lit ground, ONE violet accent (hue about 250), red only on the fault; beats: BROKEN (frame 0: photos pour in, the meter races to 12.0 MB, the phone warms red, 34 never seen), FIX (a code card <img loading=\"lazy\"> grows out of the phone and morphs into a lazy chip on the panel; the rows below the screen drain to grey placeholders, the meter rolls back), LAZY (the page scrolls in two calm steps, each row fills only as it comes near), PAYOFF (3.0 MB, not 12, -75 % less data; the page scrolls back up with no new download), then the loop to frame 0. Premium kit for every object and move.",
+ "dur": 19.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why does this page load forty photos you never see? They all download at once, before you scroll. Add loading equals lazy to the photos further down. Now each photo waits until you scroll near it. Every major browser supports it, so send this to your dev.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.6,
+  "at": [
+   0.4,
+   4.39,
+   7.48,
+   11.09,
+   15.08
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    206,
+    478,
+    722
+   ],
+   "subject": [
+    30,
+    206,
+    478,
+    722
+   ],
+   "from": 0.3,
+   "to": 2
+  },
+  "mute": {
+   "before": {
+    "say": "download"
+   },
+   "after": {
+    "say": "scroll"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why does the page load 40 photos you never see? 📸 A long shop page downloads every image at once, even the ones far below the screen, before you scroll at all.\n\nThe fix is one attribute on the images further down the page:\n\n<img src=\"lamp.jpg\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"Lamp\">\n\nThe browser then waits until each photo is a set distance from the screen before it downloads it. Keep it OFF the photos on the first screen (web.dev: never lazy-load the image people see first), and give every image a width and height so nothing jumps.\n\nSupport (web.dev): every major browser.\n\n💾 Save this for your next product page, and send it to whoever builds your shop.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "loading lazy",
+  "lazy loading images",
+  "img loading attribute",
+  "html image performance",
+  "page speed images",
+  "web dev tips",
+  "html tips"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#html",
+  "#webdev",
+  "#webperformance",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+   "note": "MDN <img> loading attribute (read 9 Dec 2026): eager loads the image immediately (the default); lazy \"defers loading the image until it reaches a calculated distance from the viewport, as defined by the browser\"; width and height are especially important for lazy images; deferred only when JavaScript is enabled."
+  },
+  {
+   "url": "https://web.dev/articles/browser-level-image-lazy-loading",
+   "note": "web.dev browser-level lazy loading (read 9 Dec 2026): loading supported in Chrome 77, Edge 79, Firefox 75, Safari 15.4, \"well supported across all the major browsers\"; distance thresholds 1250 px (4G) / 2500 px (slower) in Chrome; do not lazy-load images likely in the viewport on load, especially the LCP image."
+  }
+ ],
+ "calm": {
+  "dur": 19.4,
+  "beats": [
+   [
+    0,
+    3.0846299999999993,
+    "broken"
+   ],
+   [
+    3.0846299999999993,
+    6.2706599999999995,
+    "at once"
+   ],
+   [
+    6.2706599999999995,
+    9.720659999999999,
+    "fix"
+   ],
+   [
+    9.720659999999999,
+    13.470659999999997,
+    "lazy scroll"
+   ],
+   [
+    13.470659999999997,
+    19.4,
+    "payoff"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.0846299999999993
+   ],
+   [
+    3.0846299999999993,
+    6.2706599999999995
+   ],
+   [
+    6.2706599999999995,
+    8.870659999999999
+   ],
+   [
+    8.870659999999999,
+    12.070659999999998
+   ],
+   [
+    12.070659999999998,
+    13.470659999999997
+   ],
+   [
+    13.470659999999997,
+    18.799999999999997
+   ],
+   [
+    18.799999999999997,
+    19.4,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    2.1,
+    "photos pour in"
+   ],
+   [
+    3.0846299999999993,
+    3.4846299999999992,
+    "headline"
+   ],
+   [
+    4.67066,
+    5.42066,
+    "never seen pill"
+   ],
+   [
+    6.2706599999999995,
+    7.070659999999999,
+    "code card"
+   ],
+   [
+    8.120659999999999,
+    8.870659999999999,
+    "card to chip"
+   ],
+   [
+    8.870659999999999,
+    9.620659999999999,
+    "reload"
+   ],
+   [
+    10.070659999999998,
+    10.820659999999998,
+    "scroll 1"
+   ],
+   [
+    12.070659999999998,
+    12.820659999999998,
+    "scroll 2"
+   ],
+   [
+    13.920659999999996,
+    14.670659999999996,
+    "less data pill"
+   ],
+   [
+    15.470659999999997,
+    16.270659999999996,
+    "scroll back up"
+   ],
+   [
+    17.070659999999997,
+    17.870659999999997,
+    "scroll down again"
+   ],
+   [
+    18.799999999999997,
+    19.4,
+    "loop"
+   ]
+  ]
+ }
+}
