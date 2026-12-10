@@ -1,4 +1,5 @@
 # Direction card: showreel-65-lazy-v3
+GO: owner, 2026-12-10 (client in the owner chat: "Yes, go ahead with the $40 plan", then each pass approved; finishing approved with "no downgrade")
 Bar: design/ground-rules.md (rule 3: cause, travel, reaction on every line; the reference side by side), design/premium-standard.md,
 design/owner-bar.md (Web), design/colour-system.md 4 (web "Slate and focus blue"). Kept from v2 (not picture): story, CLEAR script, voice and
 voice.at (0.4 / 4.39 / 7.48 / 11.09 / 15.08), caption text, facts, post text, sound bed. Redone: the whole picture and its sound sync.
