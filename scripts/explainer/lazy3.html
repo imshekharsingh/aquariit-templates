@@ -66,16 +66,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 /* the data dial */
 #dial{left:330px;top:228px;width:144px;height:144px;border-radius:72px;z-index:7}
 #dsv{position:absolute;left:0;top:0;width:144px;height:144px}
-#dn{position:absolute;left:0;top:38px;width:144px;text-align:center;font:800 34px/34px var(--f);letter-spacing:-.04em;color:#f4f1ed;white-space:nowrap}
+#dn{position:absolute;left:0;top:38px;width:144px;text-align:center;font:800 31px/34px var(--f);letter-spacing:-.04em;color:#f4f1ed;white-space:nowrap}
 #du{position:absolute;left:0;top:83px;width:144px;text-align:center;font:500 18px/22px var(--m);letter-spacing:.06em;color:#aaaeb6}
 #dc{left:322px;top:380px;width:160px;text-align:center;font:600 18px/22px var(--t);letter-spacing:-.03em;color:#aaaeb6;white-space:nowrap;z-index:5}
 #dsh{left:336px;top:370px;width:132px;height:22px;border-radius:50%;z-index:4;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,0))}
 /* the code card */
-#code{left:55px;top:330px;width:430px;height:203px;z-index:7;padding:24px 0 0 32px;font:500 41.6px/74px var(--m);letter-spacing:-.02em;color:#e9ebf0;white-space:nowrap;border-radius:36px}
+#code{left:55px;top:342px;width:430px;height:203px;z-index:7;padding:24px 0 0 32px;font:500 41.6px/74px var(--m);letter-spacing:-.02em;color:#e9ebf0;white-space:nowrap;border-radius:36px}
 #code i{font-style:normal;color:#9aa0ab}#code b{font-weight:500;color:#9ac0f8;border-radius:12px}
 #csh{left:308px;top:492px;width:170px;height:24px;border-radius:50%;z-index:6;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.7),rgba(0,0,0,0))}
 /* browsers, the dev, the plane, the finger, the token */
-.bw{top:400px;width:100px;height:90px;border-radius:20px;z-index:7;background:linear-gradient(180deg,#2c323c,#1d2129);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08),0 8px 16px -6px rgba(0,0,0,.6)}
+.bw{top:414px;width:100px;height:90px;border-radius:20px;z-index:7;background:linear-gradient(180deg,#2c323c,#1d2129);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08),0 8px 16px -6px rgba(0,0,0,.6)}
 .bw svg{position:absolute;left:0;top:0;width:100px;height:90px}
 .ck{position:absolute;right:-10px;top:-10px;width:32px;height:32px;border-radius:16px;background:#5d98f0;box-shadow:0 2px 5px rgba(0,0,0,.4)}
 .ck svg{width:32px;height:32px}
@@ -116,7 +116,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
   <div id="dsh" class="a"></div>
   <div id="dial" class="a"><svg id="dsv" viewBox="0 0 144 144" aria-hidden="true"><defs><radialGradient id="dface" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#2a303a"/><stop offset=".7" stop-color="#181b21"/><stop offset="1" stop-color="#0f1116"/></radialGradient><linearGradient id="dmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".45" stop-color="#9a9ea6"/><stop offset=".7" stop-color="#5c6068"/><stop offset="1" stop-color="#d9dce0"/></linearGradient></defs>
     <circle cx="72" cy="72" r="70" fill="url(#dmet)"/><circle cx="72" cy="72" r="65" fill="url(#dface)"/><path d="M28 50a50 50 0 0 1 30-26" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round"/>
-    <path id="dtr" fill="none" stroke="#262c35" stroke-width="9" stroke-linecap="round"/><path id="dar" fill="none" stroke-width="9" stroke-linecap="round"/><path id="dgh" fill="none" stroke="#cc624c" stroke-width="3" stroke-linecap="round" opacity="0"/><circle id="dhd" r="6.5" fill="#f4f1ed"/><circle id="dhg" r="13" fill="#cc624c" opacity=".35"/></svg>
+    <path id="dtr" fill="none" stroke="#262c35" stroke-width="7" stroke-linecap="round"/><path id="dar" fill="none" stroke-width="7" stroke-linecap="round"/><path id="dgh" fill="none" stroke="#cc624c" stroke-width="3" stroke-linecap="round" opacity="0"/><circle id="dhd" r="5" fill="#f4f1ed"/><circle id="dhg" r="9" fill="#cc624c" opacity=".35"/></svg>
     <div id="dn" class="pk-crisp">0.0</div><div id="du" class="pk-crisp">MB</div></div>
   <div id="dc" class="a pk-crisp"><span id="dcv">0</span> / 40 photos</div>
   <div id="spot" class="a"></div><div id="nsee" class="a pk-crisp">never seen</div><div id="shade" class="a"></div><div id="csh" class="a"></div>
@@ -1247,7 +1247,7 @@ var PK = (function(){
   function mbAt(t){ var s = 0; for (var i = 0; i < 40; i++) s += fill(i, t); return s * MBP; }
   function loadStart(i, t){ if (i >= 4 && t >= HOP[i] && LZL[i] != null) return LZL[i]; return landB(i); }   // the last arrival on tile i
   // ---- the dial: 240 deg arc, its head is where every packet leaves from ----
-  var DC = { x: 412, y: 300 }, DR = 50, TH0 = 150;
+  var DC = { x: 402, y: 300 }, DR = 56, TH0 = 150;
   function dpt(deg, r){ var a = deg * Math.PI / 180; return { x: 72 + (r || DR) * Math.cos(a), y: 72 + (r || DR) * Math.sin(a) }; }
   function arc(v){ v = cl(v, .0005, 1); var a1 = TH0 + 240 * v, p0 = dpt(TH0), p1 = dpt(a1); return 'M' + f2(p0.x) + ' ' + f2(p0.y) + 'A' + DR + ' ' + DR + ' 0 ' + (a1 - TH0 > 180 ? 1 : 0) + ' 1 ' + f2(p1.x) + ' ' + f2(p1.y); }
   function dialT(t){ if (!A.dbig || t >= A.loop) return { dx: 0, dy: 0, S: 1 }; var k = EASE(P(t, A.dbig, A.dbig + .5)) * (1 - EASE(P(t, A.dback, A.dback + .45))); return { dx: 0, dy: 170 * k, S: 1 + .45 * k }; }   // on "at once" the dial comes forward (1.45x, down beside the fold) over the dimmed stage and fires the volley from there
@@ -1374,27 +1374,27 @@ var PK = (function(){
     var fixK = inLoop ? 1 - kL : EASE(P(t, A.peel + .2, A.peel + .9)), fixed = fixK > .5, dcol = mixC(RED, ACC, fixK), im = imp(t, 0);
     $('dtr').setAttribute('d', arc(1)); $('dar').setAttribute('d', arc(mb / 12)); $('dar').setAttribute('stroke', dcol);
     var hd = dpt(TH0 + 240 * cl(mb / 12)); $('dhd').setAttribute('cx', f2(hd.x)); $('dhd').setAttribute('cy', f2(hd.y)); $('dhg').setAttribute('cx', f2(hd.x)); $('dhg').setAttribute('cy', f2(hd.y));
-    $('dhg').setAttribute('fill', dcol); $('dhg').setAttribute('opacity', (.22 + .4 * Math.min(1, im)).toFixed(3)); $('dhg').setAttribute('r', (11 + 5 * Math.min(1, im)).toFixed(2));
-    var gh1 = dpt(TH0 + 240, 40), gh2 = dpt(TH0 + 240, 60); $('dgh').setAttribute('d', 'M' + f2(gh1.x) + ' ' + f2(gh1.y) + 'L' + f2(gh2.x) + ' ' + f2(gh2.y)); $('dgh').setAttribute('opacity', (inLoop ? 1 - kL : P(t, A.peel + .5, A.peel + .9)).toFixed(3));
+    $('dhg').setAttribute('fill', dcol); $('dhg').setAttribute('opacity', (.22 + .4 * Math.min(1, im)).toFixed(3)); $('dhg').setAttribute('r', (8 + 3 * Math.min(1, im)).toFixed(2));
+    var gh1 = dpt(TH0 + 240, 50), gh2 = dpt(TH0 + 240, 62); $('dgh').setAttribute('d', 'M' + f2(gh1.x) + ' ' + f2(gh1.y) + 'L' + f2(gh2.x) + ' ' + f2(gh2.y)); $('dgh').setAttribute('opacity', (inLoop ? 1 - kL : P(t, A.peel + .5, A.peel + .9)).toFixed(3));
     var nv = mb.toFixed(1); if (nv !== nKey) { $('dn').textContent = nv; nKey = nv; } $('dn').style.color = mixC('#f4f1ed', RED, cl((mb - 5) / 2) * (1 - fixK));
     var nC = 0; for (i = 0; i < 40; i++) if (fill(i, t) > .985) nC++; if (String(nC) !== cKey) { $('dcv').textContent = nC; cKey = String(nC); }
     var slam = bump(t, A.slam - .05, .35), shake = t > A.fin + .85 && t < A.fin + 1.4 ? Math.sin((t - A.fin - .55) * 50) * (1 - P(t, A.fin + .85, A.fin + 1.4)) : 0;
     $('dn').style.transform = 'scale(' + (1 + .06 * Math.min(1, im) + .1 * slam).toFixed(4) + ')';
     var DT = dialT(t); $('dial').style.transform = 'translate(' + f2(3 * shake + DT.dx) + 'px,' + f2(DT.dy) + 'px) scale(' + (DT.S * (1 + .03 * slam - .012 * Math.min(1, launches(t)))).toFixed(4) + ')';   // the dial recoils as packets leave, slams on 12.0, shakes when the finger lands too late
-    $('dsh').style.opacity = ((.85 - .2 * slam) * (1 - (DT.S - 1) / .45)).toFixed(3);
+    $('dc').style.opacity = (1 - cl((DT.S - 1) / .2)).toFixed(3); $('ftag').style.opacity = $('ftl').style.opacity = (1 - cl((DT.S - 1) / .2)).toFixed(3); $('dsh').style.opacity = ((.85 - .2 * slam) * (1 - (DT.S - 1) / .45)).toFixed(3);
     // ---- the unseen outline (L1), its flash when the finger lands (L2); the near zone (L4) ----
     var uk = inLoop ? 0 : EASE(P(t, A.never, A.never + .7)), uOut = 1 - P(t, A.peel + .2, A.peel + .6), uf = bump(t, A.fin + .85, .5);
     $('uo').setAttribute('d', RECT_U); $('uo').setAttribute('stroke-dasharray', dashTo(uk * LEN_U, LEN_U, 8, 7)); $('uo').setAttribute('opacity', (uOut * (.75 + .25 * uf)).toFixed(3)); $('uo').setAttribute('stroke-width', f2(2.5 + 1.5 * uf));
     var nk = inLoop ? 1 : EASE(P(t, A.wait - .1, A.wait + .55)), nOut = 1 - kL; $('nz').setAttribute('d', RECT_N); $('nz').setAttribute('stroke-dasharray', dashTo(nk * LEN_N, LEN_N, 8, 7)); $('nz').setAttribute('opacity', (t >= A.wait - .1 ? nOut : 0).toFixed(3));
     $('nzf').setAttribute('opacity', (t >= A.wait ? P(t, A.wait + .3, A.wait + .7) * nOut * (1 + .3 * cyc(t, 6)) : 0).toFixed(3));
-    var ntK = t >= A.wait ? BACK(P(t, A.wait + .45, A.wait + .85), 1.5) * nOut : 0; $('ntag').style.opacity = cl(ntK).toFixed(3); $('ntag').style.transform = 'translateX(' + f2(-14 * (1 - ntK)) + 'px)';
+    var ntK = t >= A.wait ? BACK(P(t, A.wait + .45, A.wait + .85), 1.5) * nOut * (1 - P(t, A.every - .3, A.every)) : 0; $('ntag').style.opacity = cl(ntK).toFixed(3); $('ntag').style.transform = 'translateX(' + f2(-14 * (1 - ntK)) + 'px)';
     // "N below": photos loaded under the bottom of the frame, counted as their packets dive out (brick), back to 0 as the token drains them
     var mN = 0; for (i = 0; i < 40; i++) if (fill(i, t) > .5 && tileC(i, s).y > 740) mN++; if (String(mN) !== mKey) { $('mv').textContent = mN; mKey = String(mN); }
     $('mv').style.color = mixC(RED, ACC, fixK); var moK = 1 - P(t, A.h4 - .4, A.h4) + (inLoop ? kL : 0); $('more').style.opacity = cl(moK).toFixed(3);
     $('more').style.transform = 'scale(' + (1 + .08 * bump(t, A.vol + .6, .3)).toFixed(4) + ')';
     // ---- the finger (a drawn touch indicator): travels in too late (L2), rests, then drags the page up twice (L4) ----
     var fx = 190, fy = 470, fo = 0, fs = 1, ftr = '';
-    if (t >= A.fin && !inLoop) { var fa = EASE(P(t, A.fin, A.fin + .85)), F0 = { x: 560, y: 800 }, FC = { x: 420, y: 520 }, Fp = bez(F0, FC, { x: 190, y: 470 }, fa); fx = Fp.x; fy = Fp.y; fo = Math.min(1, fa * 3);
+    if (t >= A.fin && !inLoop) { var fa = EASE(P(t, A.fin, A.fin + .85)), F0 = { x: -20, y: 800 }, FC = { x: 60, y: 640 }, Fp = bez(F0, FC, { x: 190, y: 470 }, fa); fx = Fp.x; fy = Fp.y; fo = Math.min(1, fa * 3);
       if (t < A.fin + 1.3) { var tps = []; for (q = 0; q <= 12; q++) { var b2 = bez(F0, FC, { x: 190, y: 470 }, fa * q / 12); tps.push(f2(b2.x) + ',' + f2(b2.y)); } ftr = 'M' + tps.join('L'); }
       if (t >= A.fin + .9) { fo = .85; fs = 1 + .04 * Math.sin(TAU * (t - A.fin) / 1.6); }
       if (t >= A.add - .5 && t < A.s1 - .15) { var lf = EASE(P(t, A.add - .5, A.add - .1)), rt = EASE(P(t, A.s1 - .65, A.s1 - .15)), aw = lf * (1 - rt); fx = mix(190, 330, aw); fy = mix(470, 600, aw); fo = .85 * (1 - aw); fs = 1 - .15 * aw; }   // the finger lifts away while the card is read, and comes back for the scroll
@@ -1407,7 +1407,7 @@ var PK = (function(){
     $('fring').style.transform = 'translate(' + f2(fx) + 'px,' + f2(fy) + 'px) scale(' + (.6 + 1.2 * EASE(rp)).toFixed(3) + ')'; $('fring').style.opacity = (rpA * fo).toFixed(3);
     // ---- the code card: grows out of the dial on "Add" (shared element), lands with its shadow; "lazy" lights; the token peels off and hops ----
     var cg = BACK(P(t, A.add, A.add + .6), 1.2), ca = EASE(P(t, A.add, A.add + .3)), ch = EASE(P(t, A.shr, A.shr + .45)), cOut = P(t, A.send + .05, A.send + .35), cdip = 4 * bump(t, A.peel, .3);
-    var cvis = t >= A.add && t < A.send + .4 && !inLoop, cdx = mix(mix(132, 0, cg), 123, ch), cdy = mix(mix(-131.5, 0, cg), 26.5, ch) + cdip, csc = mix(mix(.13, 1, cg), .433, ch) * (1 - .8 * cOut);
+    var cvis = t >= A.add && t < A.send + .4 && !inLoop, cdx = mix(mix(132, 0, cg), 123, ch), cdy = mix(mix(-143.5, 0, cg), 14.5, ch) + cdip, csc = mix(mix(.13, 1, cg), .433, ch) * (1 - .8 * cOut);
     $('code').style.opacity = cvis ? (ca * (1 - cOut)).toFixed(3) : 0;   // grows out of the dial into the big centre card (the card is the page, ref R4), is read, then shrinks into its slot by the dial
     $('code').style.transformOrigin = '50% 50%'; $('code').style.transform = 'translate(' + f2(cdx) + 'px,' + f2(cdy) + 'px) scale(' + Math.max(.01, csc).toFixed(4) + ')';
     $('csh').style.opacity = cvis ? (ch * (1 - cOut) * (.9 - .3 * cdip / 4)).toFixed(3) : 0;
@@ -1424,7 +1424,7 @@ var PK = (function(){
       tokX = tp2.x; tokY = tp2.y; tokO = Math.min(1, P(t, A.peel, A.peel + .12) * 1.2) * cl((780 - tokY) / 50); tokS = 1 + .15 * bump(t, tt2[seg + 1] - .1, .2);
       var segs = []; for (var s2 = 0; s2 <= seg; s2++) for (q = 0; q <= 8; q++) { var kk = s2 < seg ? q / 8 : k3 * q / 8, hp = hopTo(tk2[s2], tk2[s2 + 1], kk); segs.push(f2(hp.x) + ',' + f2(hp.y)); }
       ttr = 'M' + segs.join('L'); }
-    var brT = A.every + .55, CKX = function(j){ return { x: 90 + 113 * j, y: 436 }; };
+    var brT = A.every + .55, CKX = function(j){ return { x: 90 + 113 * j, y: 450 }; };
     if (t >= brT && t < A.every + 1.8 && !inLoop) { var bk = [LZ, CKX(0), CKX(1), CKX(2), CKX(3)], bt = [brT, A.every + .85, A.every + 1.05, A.every + 1.25, A.every + 1.45], sg = 0; while (sg < bt.length - 2 && t >= bt[sg + 1]) sg++;
       var k4 = IO(P(t, bt[sg] + .02, bt[sg + 1])), bp = hopTo(bk[sg], bk[sg + 1], k4); tokX = bp.x; tokY = bp.y; tokO = Math.min(1, P(t, brT, brT + .12) * 1.2) * (1 - P(t, A.every + 1.45, A.every + 1.65)); tokS = 1 + .15 * bump(t, bt[sg + 1] - .1, .2);
       var sgs = []; for (var s3 = 0; s3 <= sg; s3++) for (q = 0; q <= 8; q++) { var hp2 = hopTo(bk[s3], bk[s3 + 1], s3 < sg ? q / 8 : k4 * q / 8); sgs.push(f2(hp2.x) + ',' + f2(hp2.y)); } ttr = 'M' + sgs.join('L'); }
@@ -1432,7 +1432,7 @@ var PK = (function(){
     var ttA = ttr ? (t < A.fixE + .3 && t >= A.peel ? .8 * (1 - P(t, A.fixE - .1, A.fixE + .3)) : .8 * (1 - P(t, A.every + 1.45, A.every + 1.65))) : 0; $('ttr').setAttribute('d', ttr || 'M0 0'); $('ttr').setAttribute('opacity', ttA.toFixed(3));
     // ---- L5: four browsers unfold out of the card; each gets its check as the token reaches it; the dev grows out of the last one; the card folds into a plane and flies there ----
     for (i = 0; i < 4; i++) { var bw = $('bw' + i), b0 = A.every + i * .08, bkk = BACK(P(t, b0, b0 + .5), 1.2), bOut = inLoop ? kL : 0, bvis = t >= b0 && (t < A.loop || bOut < 1);
-      var cxB = 90 + 113 * i, k2 = EASE(P(t, A.so - .2 + i * .06, A.so + .45 + i * .06)), bdx = mix((393 - cxB) * (1 - bkk), 314 + 46 * i - cxB, k2), bdy = mix(13 * (1 - bkk), 171, k2), bsc = mix(.15 + .85 * bkk, .4, k2);
+      var cxB = 90 + 113 * i, k2 = EASE(P(t, A.so - .2 + i * .06, A.so + .45 + i * .06)), bdx = mix((393 - cxB) * (1 - bkk), 314 + 46 * i - cxB, k2), bdy = mix(-1 * (1 - bkk), 157, k2), bsc = mix(.15 + .85 * bkk, .4, k2);
       bw.style.left = (40 + 113 * i) + 'px'; bw.style.opacity = bvis ? (Math.min(1, P(t, b0, b0 + .15) * 1.5) * (1 - bOut)).toFixed(3) : 0;
       bw.style.transform = 'translate(' + f2(bdx) + 'px,' + f2(bdy) + 'px) scale(' + bsc.toFixed(4) + ')';   // four browsers unfold big out of the card, get their checks, then file into a small row
       var ck = bw.lastChild, cT = A.every + .85 + i * .2, ckk = BACK(P(t, cT, cT + .35), 2); ck.style.opacity = cl(ckk * 2).toFixed(3); ck.style.transform = 'scale(' + Math.max(0, ckk).toFixed(3) + ')';
