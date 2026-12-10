@@ -1406,16 +1406,18 @@ var PK = (function(){
     $('hero').style.transformOrigin = '50% 50%'; $('hero').style.transform = (ry || rx) ? 'perspective(1400px) rotateY(' + ry.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)' : '';   // finish pass: camera life, a slow 0-2 % drift on a soft curve (3 cycles a reel, frame 0 = last frame), the group on its axis
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
-    var VC = Object.assign({}, V, { lead: -.06, words: V.words.map(function(w, i){ return i < 2 ? Object.assign({}, w, { s: Math.min(w.s, -.2) }) : w; }) });   // fix 6: the first words are on screen at frame 0
+    var VC = Object.assign({}, V, { lead: -.06, words: V.words.map(function(w, i){ return i < 2 ? Object.assign({}, w, { s: Math.min(w.s, -.5) }) : w; }) });   // word by word (client baseline, 10 Dec): the first two words are risen in before frame 0   // fix 6: the first words are on screen at frame 0
     var tcap = t > DUR - .35 ? 0 : t;   // the loop ends on frame 0's caption
     KM.subs($('cap'), tcap, VC, PH, 0, Math.min(A.loop2, A.end + 1.1), function(wd){ return /^(lazy|loading)/i.test(wd) ? ACC : null; });
-    var cp = $('cap'), cs = cp.children; for (var w = 0; w < cs.length; w++) { var on = cs[w].style.opacity === '1'; cs[w].className = 'pk-w ' + (on ? 'said' : 'off'); cs[w].style.filter = 'none'; cs[w].style.opacity = on ? 1 : .35; if (!w || !on) cs[w].style.transform = 'translateY(0px)'; }   // unspoken words sit on the baseline
+    var cp = $('cap'), cs = cp.children, cph = null, w, spk = [];   // captions word by word: an unspoken word is invisible (it still holds its place, so the pill is the full phrase from the phrase start); at its spoken onset it rises in 10 px -> 0 and 0 -> 1 over .28 s
+    for (var pj = 0; pj < PH.length; pj++) if (tcap >= VC.words[PH[pj][0]].s - VC.lead - .05 && (pj === PH.length - 1 || tcap < VC.words[PH[pj + 1][0]].s - VC.lead - .05)) cph = PH[pj];
+    for (w = 0; w < cs.length; w++) { var o0 = cph ? VC.words[cph[w]].s - VC.lead : 1e9, rk = EASE(P(tcap, o0, o0 + .28)); spk[w] = tcap >= o0;
+      cs[w].className = 'pk-w ' + (spk[w] ? 'said' : 'off'); cs[w].style.filter = 'none'; cs[w].style.opacity = rk.toFixed(3); cs[w].style.transform = 'translateY(' + ((1 - rk) * 10).toFixed(2) + 'px)'; }
     var EMW = /^(forty|once|lazy|loading|near|waits|every|send)/i, phS = -1; for (var pi = 0; pi < PH.length; pi++) { var ws = V.words[PH[pi][0]].s + .06; if (t >= ws - .05) phS = ws; }
-    for (w = 0; w < cs.length; w++) { var wd = cs[w].textContent, wo = cs[w].style.opacity === '1';
+    for (w = 0; w < cs.length; w++) { var wd = cs[w].textContent, wo = spk[w];
       if (EMW.test(wd) && wo) { var wi = -1; for (var vv = 0; vv < V.words.length; vv++) if (V.words[vv].d.replace(/</g, '') === wd && Math.abs(V.words[vv].s + .06 - t) < 2) wi = vv;
-        var wk = wi >= 0 ? EASE(P(t, V.words[wi].s + .06, V.words[wi].s + .36)) : 1; cs[w].style.color = ACC; cs[w].style.transform = 'translateY(' + ((1 - wk) * 3).toFixed(2) + 'px) scale(' + (1 + .14 * (1 - wk)).toFixed(3) + ')'; cs[w].style.transformOrigin = '50% 100%'; } }
+        var wk = wi >= 0 ? EASE(P(t, V.words[wi].s + .06, V.words[wi].s + .36)) : 1; cs[w].style.color = ACC; cs[w].style.transform = 'translateY(' + ((1 - parseFloat(cs[w].style.opacity)) * 10 + (1 - wk) * 3).toFixed(2) + 'px) scale(' + (1 + .14 * (1 - wk)).toFixed(3) + ')'; cs[w].style.transformOrigin = '50% 100%'; } }
     var hk = phS < 0 ? 1 : EASE(P(t, phS - .05, phS + .25)); cp.style.transform = 'scale(' + (.94 + .06 * hk).toFixed(4) + ')'; cp.style.transformOrigin = '50% 50%';   // a new line breathes in (soft hand-off)
-    for (w = 0; w < cs.length; w++) cs[w].style.opacity = (parseFloat(cs[w].style.opacity) * (.35 + .65 * hk)).toFixed(3);
     cp.style.left = ((540 - cp.offsetWidth) / 2).toFixed(1) + 'px';   // one centre axis with the headline and the hero
     PK.apply(t);
     if (t >= A.mo && t < A.mo + .75) { var cdK = IO(P(t, A.mo, A.mo + .75)); $('code').style.opacity = Math.min(parseFloat($('code').style.opacity || 1), 1 - cl(cdK / .22)).toFixed(3); }   // critic R2 fix 4: card + text gone in the first 0.25 s of the morph, before the shrink brings the text near the card's edge (TEXT CLEAR)
