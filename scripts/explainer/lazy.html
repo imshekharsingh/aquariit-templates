@@ -25,7 +25,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#efece6;color:#171
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 680px}
 #hl{left:60px;top:122px;width:420px;height:64px;overflow:hidden;z-index:6}
 #hl div{position:absolute;left:0;top:0;width:420px;text-align:center;font:800 50px/64px var(--f);letter-spacing:-.045em;color:#17181c;white-space:nowrap}
-#hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}#hl s{color:rgba(23,24,28,.45);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(23,24,28,.45)}
+#hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}#hl .hw{display:inline-block}#hl s{color:rgba(23,24,28,.45);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(23,24,28,.45)}
 #hero{left:46px;top:209px;width:448px;height:516px}
 #heat{left:-30px;top:-20px;width:346px;height:556px;border-radius:60px;background:radial-gradient(closest-side,rgba(192,49,58,.3),rgba(192,49,58,.1) 60%,rgba(192,49,58,0));pointer-events:none}
 #phone{left:0;top:0;width:286px;height:516px;z-index:2}
@@ -1153,8 +1153,8 @@ var PK = (function(){
   (function(){ var h = '', m = '', i;
     for (i = 0; i < 14; i++) { var p = PR[pidx(i)], r = Math.floor(i / 2), c = i % 2, x = 8 + c * 130, y = 4 + r * ROW;
       h += '<div class="tl" style="left:' + x + 'px;top:' + y + 'px"><div class="ph"><div class="pp"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="5" fill="none" stroke="#c9c5bd" stroke-width="2.4"/><path d="M7 27l8-9 6 6 4-4 6 7" fill="none" stroke="#c9c5bd" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="13" r="2.6" fill="#c9c5bd"/></svg></div>' +
-        '<div class="im" data-pk-free id="im' + i + '" style="background:linear-gradient(180deg,#fbfaf8,#f3efe9 70%)"><svg viewBox="0 0 122 100" aria-hidden="true"><defs><linearGradient id="gA' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .28) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .18) + '"/></linearGradient></defs>' +
-        '<ellipse cx="61" cy="80" rx="30" ry="4.5" fill="rgba(23,24,28,.10)"/><ellipse cx="61" cy="79.5" rx="17" ry="2.2" fill="rgba(23,24,28,.2)"/><g filter="url(#pkih)">' + p[4].replace(/url\(#gA\)/g, 'url(#gA' + i + ')') + '</g></svg></div></div>' +
+        '<div class="im" data-pk-free id="im' + i + '" style="background:linear-gradient(180deg,#fbfaf8,#f3efe9 70%)"><svg viewBox="0 0 122 100" aria-hidden="true"><defs><linearGradient id="gA' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .28) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .18) + '"/></linearGradient><linearGradient id="gB' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .08) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .32) + '"/></linearGradient><linearGradient id="gN' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#565b65"/><stop offset="1" stop-color="#22252b"/></linearGradient></defs>' +
+        '<ellipse cx="61" cy="80" rx="30" ry="4.5" fill="rgba(23,24,28,.10)"/><ellipse cx="61" cy="79.5" rx="17" ry="2.2" fill="rgba(23,24,28,.2)"/><g filter="url(#pkih)">' + p[4].replace(/url\(#gA\)/g, 'url(#gA' + i + ')').replace(/fill="#(9a4634|c4794f)"/g, 'fill="url(#gB' + i + ')"').replace(/fill="#2f3440"/g, 'fill="url(#gN' + i + ')"') + '</g></svg></div></div>' +
         '<div class="nm pk-crisp">' + p[0] + '</div><div class="pr pk-crisp">' + p[1] + '</div></div>'; }
     $('pg').innerHTML = h; for (i = 0; i < 14; i++) TL.push($('im' + i));
     for (i = 0; i < 40; i++) m += '<div class="mt" id="mt' + i + '" style="left:' + (i % 2) * 64 + 'px;top:' + (Math.floor(i / 2) * MMR + 2).toFixed(1) + 'px"></div>';
@@ -1260,8 +1260,10 @@ var PK = (function(){
     KM.lights(t, CAM.at(t), true);
     var hi = 0; for (var i = 0; i < HL.length; i++) if (t >= HL[i][0]) hi = i;
     var t0h = hi ? HL[hi][0] : -1, ko = hi ? E.inOut3(P(t, t0h, t0h + .25)) : 1, kin = hi ? EASE(P(t, t0h + .1, t0h + .45)) : 1, prev = hi ? HL[hi - 1][1] : '', key = hi + ':' + (ko < 1 ? 1 : 0);
-    if (key !== hlKey) { $('h0').innerHTML = HL[hi][1]; $('h1').innerHTML = ko < 1 ? prev : ''; hlKey = key; }
-    $('h0').style.transform = 'translateY(' + ((1 - kin) * 64).toFixed(2) + 'px)'; $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - ko).toFixed(3);   // no descender left at the clip edge
+    if (key !== hlKey) { $('h0').innerHTML = HL[hi][1].split(' ').map(function(w){ return '<span class="hw">' + w + '</span>'; }).join(' '); $('h1').innerHTML = ko < 1 ? prev : ''; hlKey = key; }
+    var HW = $('h0').children, nw = HW.length; for (var q = 0; q < nw; q++) { var wk = hi ? EASE(P(t, t0h + .1 + q * (.2 / Math.max(1, nw - 1)), t0h + .4 + q * (.2 / Math.max(1, nw - 1)))) : 1;   // finish pass (d): each word rises 12 px (at 1080) over 0.3 s, the line in 0.5 s
+      HW[q].style.transform = 'translateY(' + ((1 - wk) * 6).toFixed(2) + 'px)'; HW[q].style.opacity = wk.toFixed(3); }
+    $('h0').style.transform = 'translateY(0px)'; $('h1').style.transform = 'translateY(' + (-ko * 64).toFixed(2) + 'px)'; $('h1').style.opacity = (1 - ko).toFixed(3);   // no descender left at the clip edge
     // ---- the photos (phone and map), the meter, the count ----
     var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = Math.max(IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4))), IO(P(t, A.unseen, A.unseen + .75)) * (1 - IO(P(t, A.fix - .75, A.fix - .25))));   // both cards share one docked slot
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
