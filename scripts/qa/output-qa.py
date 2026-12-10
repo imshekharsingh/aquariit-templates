@@ -69,6 +69,7 @@ T = dict(full_wps=4.5, short_wps=4.0, short_words=6, min_overall=2.0, max_overal
          big_h=.08, big_edge=.03, big_ocr_h=.05, big_secs=.3, subs={'tech': [.66, .84], 'c3': [.66, .80], 'web': [.70, .90]},
          dead_secs=1.5, vis_px=20, vis_frac=.003, onset_db=9, onset_floor=-45,
          mute_frac=.02, grade_dl=.2, wash_p5=.3, wash_frac=.2,
+         paper_dl=.03, paper_dist=.10, paper_wash_p5=.60,   # c3 paper ground (10 Dec 2026): subject vs ground on the cover, and the ink / object black point
          bulk_v=.82, bulk_s=.2, bulk_k=7, bulk_px=150, vib_s=.35, vib_v=.35, vib_med=.014,
          spr_y=(.589, .818), spr_k=8, spr_dl=14, spr_frac=.02, spr_max=.10,
          demo_lit=.12, demo_grey=.25, demo_s=.35, demo_m=32, demo_c=64, demo_box=(24, 125, 516, 672),
@@ -403,22 +404,32 @@ def colour_checks(F, fps, cover):
     line('COLOUR', 'FAIL' if (long or fc > T['sat_frac'] or jumps) else 'PASS', msg)
 
 
-def grade_check(F, fps, cover, box, css_w=540):
+def grade_check(F, fps, cover, box, css_w=540, paper=False):
     """Turns Out colour mood: the subject stands out from what is around it on the cover (luminance gap between the middle of its box and a
     15 px ring around it), and no fog wash (the picture band's black point lifted over 0.3 in more than 20% of the 0.5 s samples)."""
     def lum(a): a = a.astype(np.float32) / 255; return .2126 * a[..., 0] + .7152 * a[..., 1] + .0722 * a[..., 2]
     h, w = F.shape[1:3]; step = max(1, int(round(fps * .5))); p5 = []
     for k in range(0, len(F), step):
         y = lum(F[k]); p5.append(float(np.percentile(y[int(h * .29):int(h * .67), int(w * .04):int(w * .93)], 5)))
-    washed = [i * step / fps for i, v in enumerate(p5) if v > T['wash_p5']]; wf = len(washed) / max(1, len(p5))
-    msg = f'washed-out frames (black point over {T["wash_p5"]}) {len(washed)} of {len(p5)} ({wf:.0%}, at most {T["wash_frac"]:.0%})'
+    # c3 paper ground (10 Dec 2026, look v2): the object lies on light paper, so a luminance gap of 0.2 does not exist (v1 cover 0.05) and the
+    # black point of the picture band is the ink, never near 0 (v1 style frame 0.33). Retargeted, not loosened: the subject must differ from the paper
+    # in colour distance as well (v1 0.15, v2 0.23) and the ink must stay dark (black point under 0.60: a faded picture is washed out).
+    wp = T['paper_wash_p5'] if paper else T['wash_p5']
+    washed = [i * step / fps for i, v in enumerate(p5) if v > wp]; wf = len(washed) / max(1, len(p5))
+    msg = f'washed-out frames (black point over {wp}) {len(washed)} of {len(p5)} ({wf:.0%}, at most {T["wash_frac"]:.0%})'
     bad = wf > T['wash_frac']
     if box:
         k = min(len(F) - 1, int(round(cover * fps))); y = lum(F[k]); sc = w / css_w; l, t, r, b = [int(round(v * sc)) for v in box]; bw, bh = r - l, b - t
         inner = y[t + bh // 5:b - bh // 5, l + bw // 5:r - bw // 5]; m = np.zeros((h, w), bool); g = int(15 * sc * 2)
         m[max(0, t - g):b + g, max(0, l - g):r + g] = True; m[t:b, l:r] = False
-        dl = abs(float(np.median(inner)) - float(np.median(y[m]))); bad = bad or dl < T['grade_dl']
-        msg = f'cover {cover:.1f} s: subject vs its surroundings {dl:.2f} (at least {T["grade_dl"]}; the fogged Taj 0.03); ' + msg
+        dl = abs(float(np.median(inner)) - float(np.median(y[m])))
+        if paper:
+            f = F[k].astype(np.float32) / 255; ci = np.median(f[t + bh // 5:b - bh // 5, l + bw // 5:r - bw // 5].reshape(-1, 3), 0); cs = np.median(f[m], 0)
+            dist = float(np.linalg.norm(ci - cs)); bad = bad or dl < T['paper_dl'] or dist < T['paper_dist']
+            msg = f'cover {cover:.1f} s (paper ground): subject vs the paper {dl:.2f} in light (at least {T["paper_dl"]}) and {dist:.2f} in colour (at least {T["paper_dist"]}); ' + msg
+        else:
+            bad = bad or dl < T['grade_dl']
+            msg = f'cover {cover:.1f} s: subject vs its surroundings {dl:.2f} (at least {T["grade_dl"]}; the fogged Taj 0.03); ' + msg
     else: msg = 'cover contrast SKIP (no "qa": {"guess": {"box"}} or {"subject": [l, t, r, b]}); ' + msg
     line('GRADE', 'FAIL' if bad else 'PASS', msg)
 
@@ -543,6 +554,12 @@ def look_check(mp4, ch, name):
     import importlib.util
     spec = importlib.util.spec_from_file_location('gold_look', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gold_look.py'))
     gl = importlib.util.module_from_spec(spec); spec.loader.exec_module(gl)
+    if ch == 'c3':   # Turns Out look v2 = light paper ground: its own baseline (gold_look.PAPER); every other channel compares with its gold below
+        m = gl.measure(mp4); offs, bad = gl.judge_paper(m); n = len(m['_per']['bg'])
+        line('LOOK', 'FAIL' if len(offs) >= 2 else 'WARN' if offs else 'PASS',
+             f"vs the c3 paper baseline: bright {m['bright']:.3f}, ground {m['bg']:.3f}, dark {m['dark']:.0%}, grey {m['grey']:.0%}, contrast {m['contrast']:.3f}, warmth {m['warm']:.3f}; "
+             f"frames off the paper ground {len(bad)} of {n} ({gl.spans(bad, 1 / m['_fps']) or 'none'} s)" + (': ' + '; '.join(offs) + ('. Light it as warm paper (look v2): light ground, grain, soft light, ink and one accent' if len(offs) >= 2 else '') if offs else ''))
+        return
     g = gl.gold(ch)
     if not g: line('LOOK', 'SKIP', f'no gold reel for {ch}'); return
     m = gl.measure(mp4); offs, bad = gl.judge(m, g); n = len(m['_per']['bg'])
@@ -1249,7 +1266,7 @@ def main():
     if look3d: T['sat_frac'] = .5
     colour_checks(F, fps, cover)
     edge_checks(F, fps, qa.get('edges_ok', []), heard, mp4)
-    if ch == 'c3': grade_check(F, fps, cover, qa.get('subject') or (qa.get('guess') or {}).get('box'), (qa.get('guess') or {}).get('css_width', 540))
+    if ch == 'c3': grade_check(F, fps, cover, qa.get('subject') or (qa.get('guess') or {}).get('box'), (qa.get('guess') or {}).get('css_width', 540), paper=True)   # c3 = look v2 paper baseline
     else: line('GRADE', 'SKIP', 'Turns Out only')
     if ch == 'web': bulk_check(F, fps); vibrancy_check(F, fps); spread_check(F, fps); demo_check(F, fps, mp4, qa); hue_check(F, fps, mp4, qa, name); focus_check(F, fps, qa); black_check(F, fps, c, qa, mp4)
     else: line('BULK', 'SKIP', 'web only'); line('VIBRANCY', 'SKIP', 'web only'); line('SPREAD', 'SKIP', 'web only'); line('DEMO', 'SKIP', 'web only'); line('HUE', 'SKIP', 'web only'); line('FOCUS', 'SKIP', 'web only'); line('BLACKBG', 'SKIP', 'web only')
