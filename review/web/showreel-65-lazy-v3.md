@@ -169,4 +169,7 @@ CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on
   was reverted on branch claude/lazy-v3-blinkfix-revert (lazy3.html back to 7394167, the scene of draft 48633090963, fingerprint 3e728a03). The
   draft.md of run 48648351532 was not committed. Learned: the stale paint is in CI's Chromium raster itself (it repaints too little after a move); the
   local Chromium (1.63) never shows it, so a fix must be proved on a CI draft. Next idea (not tried): force a full repaint per seek in the scene.
+- Try 2 (11 Dec, owner chat's go): each seek flipped #vp's clip-path between inset(-1px) and inset(-2px) to force a full repaint (locally pixel-identical).
+  Draft run 48650625237: DRAFT: PASS 710d25b2, but the ghost plates at 16.0-17.6 s are still there; the CI frames match draft 48633090963 (per-frame
+  mean diff median 0.09, max 0.31 of 255 over 15.5-19.4 s). No fix, no downgrade. Reverted (lazy3.html back to 7394167); its draft.md not committed.
 

@@ -3357,3 +3357,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   stayed and stale paper-plane copies covered the payoff hold. lazy3.html reverted to 7394167 (draft 48633090963's scene); its draft.md not committed.
 - The faults are CI-Chromium stale paint (local Chromium 1.63 never shows them): prove any fix on a CI draft before merging. Render v1 faults stand.
 
+## 11 Dec 2026 - web 65-lazy-v3: motion designer, repaint try 2 reverted
+- Clip flip on #vp per seek (#2956), Draft run 48650625237: DRAFT: PASS 710d25b2, ghost plates unchanged (same frames as draft 48633090963). Reverted to
+  7394167; draft.md not committed. A clip change does not make CI's Chromium re-raster the stale area; render v1 faults stand.
+
