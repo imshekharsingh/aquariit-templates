@@ -52,7 +52,7 @@ Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builde
 | 7 | Every owner chat checks its own cost every 2 hours and asks before passing an estimate (9 Dec: $115 spent against $54 estimated). | every owner chat | daily |
 
 
-| 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits |
+| 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits; 10 Dec: the three v2 rebuilds are exempt too (alive targets), so retire or re-tune from the alive study |
 
 
 ## Time-limited tests and rules (review on the date)

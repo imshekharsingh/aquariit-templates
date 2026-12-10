@@ -20,7 +20,10 @@ export const LEGACY = ['showreel-51-fieldsize', 'showreel-52-threefixes',
   // owner chat 9 Dec 2026: client-approved action plan (design/week-plan-2026-12-09.md); calm is judged by the reviewer on the draft instead
   'showreel-64-otp',
   // owner chat 9 Dec 2026: the 9 Dec reach rule (a visible change every 1.5-2 s) conflicts with the calm plan limits (3 beats, 1.5 s holds); re-tune the limits (design/open-items.md)
-  'showreel-65-lazy'];
+  'showreel-65-lazy',
+  // owner chat 10 Dec 2026: the client-approved rebuilds of the 10 Dec reels follow the "alive" targets from the reference study
+  // (design/alive-study-10dec.md: 2+ things moving at once, life in every hold), the opposite of these calm limits; the reviewer judges calm vs alive
+  'showreel-65-lazy-v2', 'showreel-tech-ear-note-v2', 'showreel-c3-map-heads-up-v2'];
 export const LIMITS = { beats: 3, hold: 1.5, atOnce: 2, perStep: 1, perLoop: 2 };
 const r2 = (x) => Math.round(x * 100) / 100;
 
