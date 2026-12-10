@@ -7,7 +7,8 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 - When an item closes, it moves to "Closed" with the date and the outcome.
 - Every client message ends with "Need from you" listing the open decisions here, oldest first.
 
-## >>> TODAY Thu 10 Dec: READ FIRST (written 06:20 IST by the 9 Dec owner chat, handing over to a NEW owner chat the client opened)
+## >>> TODAY Thu 10 Dec: READ FIRST (06:55 IST update by the Thu 10 owner chat: builders started; 04:45/19:41 tasks and the daily chain set up, see "Running now" 5 and 5b; performance API healthy again)
+## (original hand-over below) (written 06:20 IST by the 9 Dec owner chat, handing over to a NEW owner chat the client opened)
 - The 04:11 "Owner: daily start" FAILED. Its fresh session had no repository attached and no session tools, so nothing was built. The scheduled task needs the repo as a source. Fix it (or replace it with one that works) before tonight. That includes items 6 and 6b (the 19:41 evening build; the morning start at 04:45) and item 1 (restart the chain).
 - Today's 3 reels are on main at the stills stage. NOT READY. Post 14:00; anything not READY by 13:30 is skipped. Start ONE fresh builder session per reel now, continuing from main. In order, each one:
   - facts or source first;
@@ -25,13 +26,12 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 ## Waiting on the client (decide)
 | # | item | since | review date | owner chat's recommendation |
 |---|---|---|---|---|
-| 1 | CLIENT YES 9 Dec 23:00, Thu 10 owner chat DOES IT FIRST: restart the daily chain paused on 6 Dec: refs + market (16:23), refs check (16:53), evening build for tomorrow (17:37), hourly stall check. Paused for the Mon-Tue handoff; nobody asked to resume. | 6 Dec | 10 Dec | Restart, as fresh-session tasks (the old ones are bound to the old owner chat). The Thu 10 owner chat does it. |
-| 3 | CLIENT YES 9 Dec 23:00, Thu 10 owner chat creates it: weekly reach audit (Wed after the limit reset, sonnet, about $3; it updates design/what-works.md and feeds the week plan). Week check / weekly reach audit: the 8 Dec one never ran (paused). Make it weekly at the limit reset (Wed). | 8 Dec | 10 Dec | Yes, weekly, about $3. |
 
 ## Running now
 | # | item | started | due | cap |
 |---|---|---|---|---|
-| 5 | Daily start "Owner: daily start" 04:11 IST, builds the day's reels from the week plan. | 9 Dec | daily | $12-18 per reel |
+| 5 | Thu 10 builders (started 06:50 IST, one fresh session each, continuing from main): web session_01AYvWRhoC9i9mHBWoFCXBxz, tech session_01AYvWRidehUxKL7ZptqF22h, Turns Out session_01AYvWRjp14kXwZzcVyfxEyY. Style frame 08:15, stills 09:30, draft 11:00, READY 13:30. | 10 Dec | 13:30 IST | $12-18 per reel |
+| 5b | Scheduled tasks, all bound to the owner chat session_01AYvWRiq348XQsnHwaMWPqF (runbook-studio item 8): 04:45 morning check, 13:27 post call, 16:23 refs + market, 16:53 refs check, 19:41 evening build, 2-hourly stall + cost check, Wed 04:51 reach audit. The old 04:11 fresh-session start is disabled. | 10 Dec | daily; review Fri 11 Dec that the 04:45 and 19:41 runs worked | per task |
 
 ## Thu 10 Dec reels: STARTED THE EVENING BEFORE (client, 9 Dec 23:45)
 | # | reel | state tonight | next (Thu 10 owner chat) |
@@ -47,14 +47,11 @@ Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builde
 ## Scheduled changes (who does it, when)
 | # | item | who | when |
 |---|---|---|---|
-| 6 | Move building to the EVENING BEFORE: a new 19:41 "evening build" for the next day's reels; the 04:11 run becomes a morning check and post reminder. (Rule since 4 Dec, never wired.) | Thu 10 owner chat | Thu 10, first task |
 | 7 | Every owner chat checks its own cost every 2 hours and asks before passing an estimate (9 Dec: $115 spent against $54 estimated). | every owner chat | daily |
 
-| 6b | CLIENT 9 Dec 23:10: move "Owner: daily start" (trig_01VPT6yKXwaiURcZNUyYqkk8) from 04:11 to 04:45 IST (CRON_TZ=Asia/Kolkata 45 4 * * *), after the 04:30 weekly reset, so a used-up week can't stop the Wednesday start. It is also the morning catch-up for any reel the evening build missed. Schedule the weekly reach audit after the reset too (Wed 04:51). | Thu 10 owner chat | Thu 10, first task |
 
 | 13 | The calm check (web) limits (3 beats, 1.5 s holds) conflict with the 9 Dec reach rule (a change every 1.5-2 s); 64-otp and 65-lazy are exempt. | owner chat | Fri 11 Dec: re-tune or retire the calm limits |
 
-| 14 | The app's performance API returns HTTP 500 (the deploy smoke test "Smoke test performance API" fails since about 01:20 IST on 10 Dec, on claude/kit-presets and claude/style-frame-step; a re-run failed too). The code merged fine and the reels are not affected; likely the database binding. | Thu 10 owner chat | Thu 10 morning: look at the Worker logs and the database, fix it, and tell the client if the Growth figures are affected |
 
 ## Time-limited tests and rules (review on the date)
 | # | item | started | review date | what to decide |
@@ -66,6 +63,8 @@ Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builde
 | 12 | 4th channel idea (ref 28), on hold. | 8 Dec | Wed 16 Dec | Ask the client: still on hold? |
 
 ## Closed
+- 10 Dec: open-items 1 (chain restarted: refs + market 16:23, refs check 16:53, stall check now 2-hourly with the cost check), 3 (weekly reach audit Wed 04:51, sonnet, about $3), 6 (19:41 evening build), 6b (morning check 04:45; the 04:11 task disabled because a fresh session per firing has no repo and no session tools; all tasks now bound to the owner chat). 
+- 10 Dec: open-items 14, performance API: healthy again; the deploy smoke test reads HTTP 200 (database ready) on every run since 06:17 IST. The 9 Dec failures were temporary; Growth figures not affected.
 - 9 Dec 23:30: reach audit (design/reach-audit-2026-12-09.md) and market study (design/market-study-2026-12-09.md), about $2. Findings: web reach about halved (median 800 vs 1,500-2,200 mid-Nov; the hits show one fault happening in frame 0, the flops are "N fixes" lists); tech and Turns Out split at skip-in-3s 46 % (under = 1,000+ reach, over = about 120); sends per reach matter most; the market favours a visual change every 1.5-3 s. Next builds use them.
 - 9 Dec: premium kit built and merged (scripts/kit/premium.js, design/premium-kit.md, demo review/kit/premium-kit.stills.jpg), about $10; new reels start from it with shutter 0.1 and grain 1. Limit: tech's three.js scenes use it only for labels and timing.
 - 9 Dec: three reels reworked to the new baseline and posted (web otp v3, tech three-cams v2, Turns Out stove-knobs v3).
