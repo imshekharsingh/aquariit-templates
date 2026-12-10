@@ -43,9 +43,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2e
 #cshd0{left:-22px;top:186px;width:344px;height:36px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(0,0,0,.45),rgba(0,0,0,.2) 55%,rgba(0,0,0,0) 100%)}
 #cshd{left:-4px;top:193px;width:308px;height:14px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(0,0,0,.6),rgba(0,0,0,.3) 60%,rgba(0,0,0,0) 100%)}
 #cshd2{left:6px;top:195.5px;width:288px;height:4.5px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(0,0,0,.85),rgba(0,0,0,.5) 70%,rgba(0,0,0,0) 100%)}
-#refl{left:0;top:200px;width:300px;height:70px;overflow:hidden;opacity:.22;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0))}
-#refl i{position:absolute;left:0;top:-1px;width:300px;height:146px;border-radius:33px 33px 6px 6px;background:linear-gradient(0deg,#c9c5c0,#8d93a0)}
-#refl b{position:absolute;top:34px;height:32px;border-radius:16px;background:#2a2d34}
+#refl{left:0;top:200px;width:300px;height:60px;overflow:hidden;opacity:.22;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0))}
+#refl i{position:absolute;left:6px;top:-1px;width:288px;height:120px;border-radius:33px 33px 6px 6px;background:linear-gradient(0deg,#c9c5c0,#8d93a0);filter:blur(2.2px)}
 #shellbox{left:0;top:0;width:300px;height:200px}
 /* edge glow behind the silhouette: support blue on the cool side (offset right / up), warm on the key edge; never over text */
 #eglow{left:0;top:0;width:300px;height:200px;border-radius:26px 26px 33px 33px;box-shadow:3.7px -1.5px 9px 2px rgba(127,178,255,.24),-1.5px -1.5px 8px 1px rgba(255,217,168,.16)}
@@ -84,6 +83,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2e
 #ledo{left:148.2px;top:17.7px;width:3.6px;height:3.6px;border-radius:50%;background:#3a2a2a;box-shadow:0 0 0 .75px rgba(26,29,36,.6)}
 #led{left:148.2px;top:17.7px;width:3.6px;height:3.6px;border-radius:50%;background:#ff5a4e;opacity:0}
 /* the two mic grilles: metal bezel with a warm upper-left highlight, a field of 7.5 px holes on a 14 px grid (1080), the wake ring and ripples */
+.sock{position:absolute;top:16.6px;width:42.6px;height:42.6px;border-radius:50%;background:linear-gradient(135deg,#fff5e8,#9a9da5 50%,#4d5566)}
+.sock::after{content:'';position:absolute;left:2.9px;top:2.9px;width:36.8px;height:36.8px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#5d636e,#3a3f48);box-shadow:inset 1px 1.6px 2.4px rgba(0,0,0,.55),inset 0 0 0 1.1px rgba(0,0,0,.45)}
+.well{position:absolute;top:79.6px;height:31.6px;border-radius:15.8px;background:rgba(32,36,44,.22);box-shadow:inset 0 1.2px 2.2px rgba(0,0,0,.45),inset 0 -.55px 0 rgba(255,247,234,.35)}
+#bdim{left:0;top:0;width:300px;height:146px;background:rgba(52,58,72,.10)}
 .mic{position:absolute;top:16.6px;width:42.6px;height:42.6px;border-radius:50%;background:linear-gradient(135deg,#fff5e8,#9a9da5 50%,#4d5566)}
 .mic::before{content:'';position:absolute;left:-.4px;top:-.4px;width:43.4px;height:43.4px;border-radius:50%;border:.75px solid transparent;border-top-color:rgba(255,243,223,.9);border-left-color:rgba(255,243,223,.5);transform:rotate(-18deg)}
 .mic .g{position:absolute;left:2.9px;top:2.9px;width:36.8px;height:36.8px;border-radius:50%;background:linear-gradient(160deg,rgba(0,0,0,.18),rgba(0,0,0,0) 45%),radial-gradient(circle,#07080b 0 1.35px,rgba(7,8,11,0) 1.55px) 0 0/5.15px 5.15px,#7d828c;box-shadow:inset 0 0 0 1.1px rgba(0,0,0,.5),inset 1px 1.6px 1.6px rgba(0,0,0,.35)}
@@ -162,7 +165,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2e
 </div>
 <div id="case" class="a" data-subject>
  <div id="cmove" class="a">
-  <div id="refl" class="a"><i></i><b style="left:62.5px;width:95px"></b><b style="left:172.8px;width:72px"></b></div>
+  <div id="refl" class="a"><i></i></div>
   <div id="cshd0" class="a"></div>
   <div id="cshd" class="a"></div>
   <div id="cshd2" class="a"></div>
@@ -196,7 +199,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d1016;color:#f2e
      <div id="seam" class="a"></div>
      <div id="bhi" class="a"></div>
      <div id="notch" class="a"></div>
-     <div id="ledo" class="a"></div><div id="led" class="a"></div>
+     <div id="bdim" class="a"></div><div id="ledo" class="a"></div><div id="led" class="a"></div>
+     <div class="sock" style="left:14.7px"></div><div class="sock" style="left:242.7px"></div><div class="well" style="left:62.5px;width:95px"></div><div class="well" style="left:172.8px;width:72px"></div>
      <div class="mic" id="m0" style="left:14.7px"><div class="g"></div><s></s><s></s><u></u></div>
      <div class="mic" id="m1" style="left:242.7px"><div class="g"></div><s></s><s></s><u></u></div>
      <div id="nm2" class="a">Ear (note)</div>
@@ -1411,7 +1415,8 @@ var PK = (function(){
     var nud = 0; for (i = 0; i < A.dotIn.length; i++) nud = Math.max(nud, kick(t, A.dotIn[i] + .03, .3));   // 2 frames after the dot is in the mic
     $('cmove').style.transform = 'translateY(' + (26 * (1 - sk) + .6 * nud).toFixed(2) + 'px) rotate(' + (.25 * nud).toFixed(3) + 'deg) scale(' + ((.9 + .1 * sk) * br * cs / CS0).toFixed(5) + ')'; $('cmove').style.transformOrigin = '150px 200px';
     $('shellbox').style.opacity = cl(.25 + sk).toFixed(3); $('cshd').style.opacity = (.5 + .5 * sk).toFixed(3); $('cshd').style.transform = 'scaleX(' + (.8 + .2 * sk).toFixed(4) + ')';
-    $('refl').style.opacity = (.22 * sk).toFixed(3); [].forEach.call($("refl").querySelectorAll("b"), function(b, j){ b.style.opacity = .3 * SE(P(t, A.btn + .12 * j + .3, A.btn + .12 * j + .7)).toFixed(3); });
+    $('refl').style.opacity = (.22 * sk).toFixed(3);
+    $('bdim').style.opacity = (1 - SE(P(t, .5, 1.9)) * (1 - SE(P(t, DUR - .6, DUR - .1)))).toFixed(3);
     $('brush').style.transform = 'translateX(' + (-3 * pan * live).toFixed(2) + 'px)';   // the brushed sheen shifts with the pan (the light moves with the view)
     // the lid: swings up on its top hinge and closes again before RECORD; it ticks 0.6 deg at 0.1 s (the build) and 0.06 s after the RECORD press (secondary)
     var TP = A.tap + .42, lo = SE(P(t, A.lid, A.lid + 1.1)) * (1 - SE(P(t, A.shut, A.shut + 1.0))), th = 150 * (lo - .8 * (Math.sin(TAU * (lo - .6)) - Math.sin(TAU * -.6)) / TAU);   // slow through edge-on (90 deg)
@@ -1423,9 +1428,9 @@ var PK = (function(){
     $('arcg').style.opacity = (1 - SE(P(t, A.dimOut, A.dimOut + .6))).toFixed(3);
     // the buds: lift with a 6 % overshoot after their rise, float 1.5 px on offset 2.4 s sines while out, their stem highlight slides; the cradle shadows shrink as they rise
     [0, 1].forEach(function(j){ var b0 = A.bud + .1 * j, out = SE(P(t, b0 + .55, b0 + 1.0)) * (1 - SE(P(t, A.close - .45 + .1 * j, A.close - .1 + .1 * j))), bf = $('bu' + j).firstChild;
-      bf.style.transform = 'translateY(' + (-5.5 * kick(t, b0 + .62, .4) + 1.5 * Math.sin(TAU * (t - b0) / 2.4 + j * 1.6) * out).toFixed(2) + 'px)';
+      bf.style.transform = 'translateY(' + (-5.5 * kick(t, b0 + .62, .4) + 4 * kick(t, b0 + 1.12, .45) + 1.5 * Math.sin(TAU * (t - b0) / 2.4 + j * 1.6) * out).toFixed(2) + 'px)';
       bf.style.setProperty('--sy', (4 * Math.sin(TAU * (t - b0) / 2.4 + j)).toFixed(2) + 'px'); bf.style.setProperty('--hx', (1.2 * Math.sin(TAU * (t - b0) / 2.4 + j * 1.6 + 1)).toFixed(2) + 'px');
-      var rise = SE(P(t, b0, b0 + .75)) * (1 - SE(P(t, A.close - .1 + .1 * j, A.close + 1.0 + .1 * j))), tr = $('tray').children[j]; tr.style.setProperty('--cs', (1 - .4 * rise).toFixed(3)); tr.style.setProperty('--co', (1 - .5 * rise).toFixed(3)); });
+      var rise = SE(P(t, b0, b0 + .75)) * (1 - SE(P(t, A.close - .1 + .1 * j, A.close + 1.0 + .1 * j))), tr = $('tray').children[j]; var dip = kick(t, b0 + 1.12, .45); tr.style.setProperty('--cs', (1 - .4 * rise + .25 * dip).toFixed(3)); tr.style.setProperty('--co', (1 - .5 * rise + .4 * dip).toFixed(3)); });
     // ---- RECORD: the tap ring closes on it (TP), it travels 3 px down in 0.12 s and stays pressed; its LED blooms 26 -> 40 px, then pulses 85-100 % on 1.2 s ----
     var on = SE(P(t, A.rec - .1, A.rec + .25)) * (1 - SE(P(t, A.loop, A.loop + .3))), pr = SE(P(t, TP, TP + .12)) * (1 - SE(P(t, A.loop, A.loop + .3)));
     var lum = on * (.85 + .15 * (.5 + .5 * Math.cos(TAU * (t - A.rec) / 1.2))), bloom = 1 + .55 * kick(t, TP, .5);
@@ -1443,9 +1448,9 @@ var PK = (function(){
         s.style.opacity = (vis * (q ? .25 : .5) * (1 - f) * Math.min(1, f / .15)).toFixed(3); s.style.transform = 'scale(' + (1.4 + .5 * f).toFixed(4) + ')'; }); });
     // ---- the speakers: the talking ring pulses 1 -> 1.06 with each word it sends; quiet rings breathe 50-60 %; the column steps out while the lid is open and in the payoff ----
     var ag = Math.max(IO(P(t, A.ch4 - .2, A.ch4 + .5)) * (1 - IO(P(t, A.loop, A.loop + .5))), IO(P(t, A.lid - .3, A.lid + .3)) * (1 - IO(P(t, A.shut + .6, A.shut + 1.1))));
-    for (i = 0; i < 3; i++) { var ring = 0; for (var k = Math.ceil(-CPRE / CP) - 3; k * CP <= t + .01; k++) { if (((k % 3) + 3) % 3 !== i || modeOf(k * CP) < 0) continue; ring = Math.max(ring, bump(t, k * CP - .15, .7)); }
+    for (i = 0; i < 3; i++) { var ring = 0, fl2 = 0; for (var k = Math.ceil(-CPRE / CP) - 3; k * CP <= t + .01; k++) { if (((k % 3) + 3) % 3 !== i || modeOf(k * CP) < 0) continue; ring = Math.max(ring, bump(t, k * CP - .15, .7)); fl2 = Math.max(fl2, kick(t, k * CP - .15, .5)); }
       var av = $('av' + i); av.style.opacity = ((.55 + .05 * Math.sin(TAU * t / 2.6 + i * 2.1) * live + .45 * ring) * (1 - ag)).toFixed(3); av.style.transform = 'scale(' + ((1 - .4 * ag) * (1 + .06 * ring)).toFixed(4) + ')'; av.style.visibility = ag > .995 ? 'hidden' : 'visible';
-      var avu = $('av' + i).querySelector('u'); avu.style.opacity = (.9 * ring).toFixed(3); }
+      var avu = $('av' + i).querySelector('u'); avu.style.opacity = (.9 * ring).toFixed(3); av.style.background = 'rgba(' + (28 + 52 * fl2).toFixed(0) + ',' + (32 + 22 * fl2).toFixed(0) + ',' + (41 + 18 * fl2).toFixed(0) + ',1)'; }
     // ---- the words: they leave a speaker (from its ring edge) every CP s; before RECORD they dissolve (lost, in key-light dust), then they fly into the right mic, then into the transcript ----
     var used = 0, kids = $('chips').children;
     for (var kk = Math.ceil((t - CLIFE) / CP); kk * CP <= t && used < NCH; kk++) { var sp = kk * CP, md = modeOf(sp); if (md < 0) continue; var uu = (t - sp) / CLIFE; if (uu < 0 || uu > 1) continue;
@@ -1470,7 +1475,9 @@ var PK = (function(){
       if (t >= t0 && t < t0 + 1.1 && t >= A.txt) { cw = j; cx = 28 + sp2.offsetWidth * w; cy = 26 * j + 4; } });
     $('caret').style.opacity = cw < 0 ? 0 : (.5 + .5 * Math.cos(TAU * t * 2.2)).toFixed(3); if (cw >= 0) $('caret').style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px)';
     $('rows').style.transform = 'translateY(' + (-1.9 * (bump(t, A.r2, .5) + bump(t, A.r3, .5))).toFixed(2) + 'px)';
-    var po = SE(P(t, A.pan + .45, A.pan + 1.25)); $('ph').querySelector('b i').style.opacity = (1 - po * .4 * (.5 + .5 * Math.cos(TAU * (t - A.pan) / 1.2))).toFixed(3);
+    var po = SE(P(t, A.pan + .45, A.pan + 1.25)), rl = SE(P(t, A.txt + .15, A.txt + .4)) * (1 - SE(P(t, A.loop - .4, A.loop))), pill = $('ph').querySelector('b');   // the REC pill lights as the waveform becomes text (on "text")
+    pill.querySelector('i').style.opacity = (1 - po * .4 * (.5 + .5 * Math.cos(TAU * (t - A.pan) / 1.2))).toFixed(3); pill.querySelector('i').style.transform = 'scale(' + (1 + .6 * kick(t, A.txt + .15, .45)).toFixed(3) + ')';
+    pill.style.background = 'rgba(242,239,237,' + (.16 * rl).toFixed(3) + ')';
     $('prim').style.backgroundPosition = (-300 + 600 * P(t, A.pan + 1.2, A.loop)).toFixed(1) + 'px 0';
     var rf = (1 - SE(P(t, A.loop - .4, A.loop))).toFixed(3); [0, 1, 2, 3].forEach(function(j){ $('r' + j).style.opacity = rf; });   // the lines fade before the card folds back (no one-frame vanish)
     // ---- the title slot: "Notes?" -> "Ear (note)" -> "16 ft." -> "Text." -> "Written." -> "Notes?", each a 0.42 s roll in place ----
