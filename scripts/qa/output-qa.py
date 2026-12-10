@@ -19,6 +19,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'showreel'))
 from pop import pop_check
 from oqa_waivers import WAIVED, load_waivers, waive
+import harmony   # HARMONY (10 Dec 2026, design/colour-system.md section 6): colour in OKLCH against the reel's palette
 from voicecheck import words as vwords, plain   # the same word split as the voice check (digits spelled as Kokoro says them)
 
 FB = {   # the owner-feedback.md lines each check guards
@@ -43,6 +44,8 @@ FB = {   # the owner-feedback.md lines each check guards
     'grade': '13 Nov Turns Out "I don\'t find the colour selection better" (fog wash, white Taj on a pale sky)',
     'fill': '15 Nov Turns Out Mona Lisa "use 2.5D with such images to make it more available on the screen (as it seems to be centered mostly)"',
     'calm': '15 Nov web "too wiggly" (Mon / Tue reels: constant drift, wobble, bobbing panes, a busy camera)',
+    'harmony': '10 Dec "can\'t call it premium, not per the stills": unrelated hues, toy-saturated primaries, dead-neutral grounds (ground rule 4)',
+    'vibrancy': '10 Dec: now HARMONY H3 + H2 (the name kept so old review files still parse)',
     'focus': '20 Nov web "the colour combination doesn\'t give a feeling that any thought was put into it" (about eight unrelated hues, filler tiles more vivid than the subject)',
     'blackbg': '23 Nov web owner grid: the three plain black reels (165K, 10K, 6.2K) beat every coloured, framed reel (1.7K-2.9K); web reels use the black look, never a coloured frame or glow (rules-web.md rule 19)',
     'hue': '15 Nov web "main frame where we see the changes seem to show similar colour grading so doesn\'t look different from other videos"',
@@ -69,9 +72,9 @@ T = dict(full_wps=4.5, short_wps=4.0, short_words=6, min_overall=2.0, max_overal
          big_h=.08, big_edge=.03, big_ocr_h=.05, big_secs=.3, subs={'tech': [.66, .84], 'c3': [.66, .80], 'web': [.70, .90]},
          dead_secs=1.5, vis_px=20, vis_frac=.003, onset_db=9, onset_floor=-45,
          mute_frac=.02, grade_dl=.2, wash_p5=.3, wash_frac=.2,
-         bulk_v=.82, bulk_s=.2, bulk_k=7, bulk_px=150, vib_s=.35, vib_v=.35, vib_med=.014,
+         bulk_v=.82, bulk_s=.2, bulk_k=7, bulk_px=150,
          spr_y=(.589, .818), spr_k=8, spr_dl=14, spr_frac=.02, spr_max=.10,
-         demo_lit=.12, demo_grey=.25, demo_s=.35, demo_m=32, demo_c=64, demo_box=(24, 125, 516, 672),
+         demo_lit=.12, demo_grey=.25, demo_c=64, demo_box=(24, 125, 516, 672),
          split_ratio=1.8, split_min=.05, split_op=.9,
          fill_y=(.20, .66), fill_g=6, fill_line=.25, fill_min=.80, fill_frac=.25,
          calm_px=20, calm_band=(288, 392), calm_med=.035, calm_mean=.05, calm_step=.10,
@@ -139,9 +142,13 @@ T = dict(full_wps=4.5, short_wps=4.0, short_words=6, min_overall=2.0, max_overal
 # the lower third of the safe zone (y 565-785 of 960) cut in 8 strips, a strip empty when under 2% of its pixels (at 135x240) differ by 14+
 # from the strip's median; showreel-35-list ("squeezing", lower third empty) 34% of the strips empty on average, showreel-36-tabs first cut 18%,
 # its whole-frame rebuild 0%.
-# BULK and VIBRANCY (13 Nov 2026, web only), calibrated on the showreel-35-list stills at 270x480: the big white finger left 564-874 px of solid
-# near-white after a 7x7 erosion (text strokes vanish; 70 px bold numbers leave 0), the slim ring 0; coloured pixels (S>.35, V>.35) were a median
-# 1.2% of the frame on the dull grid and 2.3% after the vibrancy pass.
+# BULK (13 Nov 2026, web only), calibrated on the showreel-35-list stills at 270x480: the big white finger left 564-874 px of solid
+# near-white after a 7x7 erosion (text strokes vanish; 70 px bold numbers leave 0), the slim ring 0.
+# HARMONY (10 Dec 2026, every channel; design/colour-system.md section 6, scripts/qa/harmony.py): H1-H6 in OKLCH against the reel's palette
+# (config "qa": {"palette": {role: hex}}, else the channel palette), H7 report only. It replaces the VIBRANCY saturation floor (HSV S>.35 on 1.4 %+,
+# which failed the harmonised re-grade and passed the toy-saturated frames) and DEMO's saturation / colourfulness floors. It cannot be waived
+# (ground rule 4). VIBRANCY stays as a line name (H3 + H2, never FAIL on its own) so old review files still parse. Reels posted before
+# 10 Dec 2026 (captions.json postOn) are reported, not judged.
 # LOOK (24 Nov 2026, every channel; owner on the tech USB-C reel: "horrible", flat washed-out grey light): brightness, background level, dark
 # share, washed-out grey, contrast and washed-out frames against the channel's GOLD reel (design/gold.md; numbers scripts/qa/gold.json; the
 # measures and the calibration in scripts/qa/gold_look.py). FAIL when 2+ are clearly off, one = WARN. USB-C 5 off; every gold and 7 posted reels 0.
@@ -439,13 +446,26 @@ def bulk_check(F, fps):
          f'{", ".join(long) or "none"} (largest {worst} px at {wt:.1f} s)')
 
 
-def vibrancy_check(F, fps):
-    step = max(1, int(round(fps * .5))); v = []
-    for i in range(0, len(F), step):
-        _, S, V = hsv(F[i]); v.append(float(((S > T['vib_s']) & (V > T['vib_v'])).mean()))
-    med = float(np.median(v)) if v else 0
-    line('VIBRANCY', 'FAIL' if med < T['vib_med'] else 'PASS', f'coloured pixels (S>{T["vib_s"]}, V>{T["vib_v"]}) a median {med:.1%} of the frame (at least {T["vib_med"]:.1%}; '
-         f'the dull 13 Nov grid 1.2%), least {min(v):.1%}, most {max(v):.1%}')
+HARMONY_FROM = '2026-12-10'   # reels posted before this day are not re-judged (their HARMONY FAIL reads WARN)
+
+
+def posted_before(name, day=HARMONY_FROM):
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    try: caps = json.load(open(os.path.join(root, 'templates', 'showreels', 'captions.json')))
+    except (OSError, ValueError): return False
+    on = (caps.get(name) or {}).get('postOn') if isinstance(caps.get(name), dict) else None
+    return bool(on) and on < day
+
+
+def harmony_check(F, fps, mp4, c, qa, ch, name, css_w=540):
+    pal, src = harmony.palette_of(c, ch); rows, bsrc = demo_boxes(mp4, qa)
+    st, msg, d = harmony.check_frames(F, fps, pal, rows, css_w)
+    msg = f'({msg}; palette: {src}; hero: {bsrc})'
+    if st == 'FAIL' and posted_before(name): st, msg = 'WARN', f'posted before {HARMONY_FROM}: reported, not re-judged ' + msg
+    line('HARMONY', st, msg)
+    ok = d['ok']['H2'] and d['ok']['H3']   # VIBRANCY = H3 (colour present) + H2 (the ceiling it never had); the gate is HARMONY
+    line('VIBRANCY', 'PASS' if ok else 'WARN', f'alias of HARMONY H3 + H2 (gated by HARMONY, never FAIL on its own): colour (C 0.06+) {d["h3"]:.1%} of the frame, '
+         f'p99 C {d["p99"]:.3f}, C over 0.15 on {d["over"]:.1%}')
 
 
 def spread_check(F, fps):
@@ -975,9 +995,11 @@ def demo_check(F, fps, mp4, qa, css_w=540):
         y = .2126 * a[..., 0] + .7152 * a[..., 1] + .0722 * a[..., 2]; C_.append(float(np.percentile(y, 95) - np.percentile(y, 5)))
     if not S_: line('DEMO', 'WARN', f'no subject box of 5%+ of the frame to measure ({src})'); return
     s, m, c = (float(np.median(v)) for v in (S_, M_, C_))
-    bad = [x for x, ok in (('grey', s >= T['demo_s']), ('dull', m >= T['demo_m']), ('flat', c >= T['demo_c'])) if not ok]
-    line('DEMO', 'FAIL' if bad else 'PASS', f'inside {src} over {len(S_)} samples: saturation {s:.2f} (at least {T["demo_s"]}; the faded-grey 14 Nov tabs 0.21), '
-         f'colourfulness {m:.0f} (at least {T["demo_m"]}), contrast p95-p5 {c:.0f} (at least {T["demo_c"]})' + (f': {", ".join(bad)}' if bad else ''))
+    # 10 Dec 2026 (design/colour-system.md section 6): the saturation (0.35) and colourfulness (32) floors are gone (they forced the hero to be
+    # saturated and failed the harmonised re-grade); "faded grey" is caught by HARMONY H3 and H6. Contrast stays; saturation and colourfulness are reported.
+    bad = [] if c >= T['demo_c'] else ['flat']
+    line('DEMO', 'FAIL' if bad else 'PASS', f'inside {src} over {len(S_)} samples: contrast p95-p5 {c:.0f} (at least {T["demo_c"]}); '
+         f'saturation {s:.2f} and colourfulness {m:.0f} reported only (HARMONY judges colour)' + (f': {", ".join(bad)}' if bad else ''))
 
 
 def focus_check(F, fps, qa, css_w=540):
@@ -1251,8 +1273,9 @@ def main():
     edge_checks(F, fps, qa.get('edges_ok', []), heard, mp4)
     if ch == 'c3': grade_check(F, fps, cover, qa.get('subject') or (qa.get('guess') or {}).get('box'), (qa.get('guess') or {}).get('css_width', 540))
     else: line('GRADE', 'SKIP', 'Turns Out only')
-    if ch == 'web': bulk_check(F, fps); vibrancy_check(F, fps); spread_check(F, fps); demo_check(F, fps, mp4, qa); hue_check(F, fps, mp4, qa, name); focus_check(F, fps, qa); black_check(F, fps, c, qa, mp4)
-    else: line('BULK', 'SKIP', 'web only'); line('VIBRANCY', 'SKIP', 'web only'); line('SPREAD', 'SKIP', 'web only'); line('DEMO', 'SKIP', 'web only'); line('HUE', 'SKIP', 'web only'); line('FOCUS', 'SKIP', 'web only'); line('BLACKBG', 'SKIP', 'web only')
+    harmony_check(F, fps, mp4, c, qa, ch, name)   # every channel; also prints the VIBRANCY alias line
+    if ch == 'web': bulk_check(F, fps); spread_check(F, fps); demo_check(F, fps, mp4, qa); hue_check(F, fps, mp4, qa, name); focus_check(F, fps, qa); black_check(F, fps, c, qa, mp4)
+    else: line('BULK', 'SKIP', 'web only'); line('SPREAD', 'SKIP', 'web only'); line('DEMO', 'SKIP', 'web only'); line('HUE', 'SKIP', 'web only'); line('FOCUS', 'SKIP', 'web only'); line('BLACKBG', 'SKIP', 'web only')
     if qa.get('guess'): guess_check(F, fps, qa['guess'], heard)
     elif ch == 'c3' and (c.get('experiment') or {}).get('id', '').startswith('c3-guess'): line('GUESS', 'FAIL', 'a guess reel without "qa": {"guess": {answer, reveal, box}} in its config')
     else: line('GUESS', 'SKIP', 'not a guess reel')
