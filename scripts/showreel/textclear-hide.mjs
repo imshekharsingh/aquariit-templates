@@ -1,17 +1,19 @@
-// The hiding step of TEXT CLEAR ("picture B", scripts/showreel/textclear.mjs), in one place so scripts/qa/textclear-test.mjs runs the same code.
-// Fix (10 Dec 2026): color, -webkit-text-fill-color and text-shadow are inherited, so hiding an ancestor of a [data-subject] / [data-ui] element
-// also blanked the subject's own text, which is exempt (false TEXT-CLEAR hits on tech ear-note v2). keepSubject() copies each exempt element's
-// real computed values into custom properties BEFORE the style goes in, and the last rule of HIDE puts them back on the subject and its descendants.
+// TEXT CLEAR picture B: the style that hides overlay text (scripts/showreel/textclear.mjs) and the page step that puts it in.
+// color and -webkit-text-fill-color are inherited, so hiding an ancestor of [data-subject] / [data-ui] would also hide the subject's own
+// labels (found 10 Dec on showreel-tech-ear-note-v2's case face). The exempt subtrees get the fill back (currentColor), and each exempt root
+// gets its own colour as drawn in picture A pinned before the style goes in, so its descendants inherit what they inherited in A.
 export const HIDE = 'body *:not([data-subject]):not([data-subject] *):not([data-ui]):not([data-ui] *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}'
-  + '[data-subject],[data-subject] *,[data-ui],[data-ui] *{color:var(--tc-c)!important;-webkit-text-fill-color:var(--tc-f)!important;text-shadow:var(--tc-s)!important}'
-  + 'svg text{fill:transparent!important;stroke:none!important}';
-// run in the page, before HIDE is added (and again each moment: colours animate)
-export const keepSubject = () => {
-  for (const e of document.querySelectorAll('[data-subject],[data-subject] *,[data-ui],[data-ui] *')) {
-    const cs = getComputedStyle(e);
-    e.style.setProperty('--tc-c', cs.color); e.style.setProperty('--tc-f', cs.webkitTextFillColor || cs.color); e.style.setProperty('--tc-s', cs.textShadow);
-  }
+  + '[data-subject],[data-subject] *,[data-ui],[data-ui] *{-webkit-text-fill-color:currentColor!important}'
+  + 'svg text{fill:transparent!important;stroke:none!important}';   // SVG text is left out everywhere, as before
+// runs in the page (p.evaluate(hideText, HIDE)): pins each exempt root's colour, then adds the style as #__tc
+export const hideText = (css) => {
+  window.__noText = true;
+  const roots = [...document.querySelectorAll('[data-subject],[data-ui]')].filter((e) => !e.parentElement || !e.parentElement.closest('[data-subject],[data-ui]'));
+  const pin = roots.map((e, i) => { e.setAttribute('data-tc-pin', i); return `[data-tc-pin="${i}"]{color:${getComputedStyle(e).color}!important}`; }).join('');
+  const s = document.createElement('style'); s.id = '__tc'; s.textContent = css + pin; document.head.appendChild(s);
 };
-export const dropKept = () => {
-  for (const e of document.querySelectorAll('[data-subject],[data-subject] *,[data-ui],[data-ui] *')) for (const k of ['--tc-c', '--tc-f', '--tc-s']) e.style.removeProperty(k);
+// undoes hideText before the next moment's picture A
+export const showText = () => {
+  window.__noText = false; const s = document.getElementById('__tc'); if (s) s.remove();
+  for (const e of document.querySelectorAll('[data-tc-pin]')) e.removeAttribute('data-tc-pin');
 };
