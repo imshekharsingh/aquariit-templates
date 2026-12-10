@@ -4,6 +4,27 @@ Every reel is judged against this page. Rulebooks and the reviewer point here in
 (design/direction.md) copies the numbers that matter for the reel into its lines as targets (positions as % of frame, times in seconds, hex colours, px).
 Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target.
 
+## Floor (lazy-v3, 10 Dec)
+Client, 10/11 Dec 2026: no reel on any channel goes below web showreel-65-lazy-v3 (scene scripts/explainer/lazy3.html, approved silent cut
+review/web/showreel-65-lazy-v3.full-silent.mp4 at f2fd251; HARMONY H4 0.69, H6 0.18, band/foot flash 64 px). Each line is scored PASS or MISS in
+the review file ("FLOOR: n of 11"); one MISS is a FIX, the same as a locked line. Channel translations: rules-web.md, rules-tech.md, rules-c3.md.
+| # | point | measured as |
+|---|---|---|
+| F1 | Restraint: one focus per frame | one lit subject per frame; everything else at 40 % opacity or less, or saturation 0.55 or less (PK.focus); one accent spot per beat |
+| F2 | Hairline edges, two line weights | edges are 2 px and 1 px at 1080 (1 and 0.5 css px), nothing else; no outline over 3 px except a drawn stroke that is the story |
+| F3 | One-glow budget | at most 1 glow on screen at a time (behind the hero, never over text); every other lift is a shadow (contact + ambient, PK.shadow) |
+| F4 | Colour tells the story | the problem in the fault colour (web terracotta #b35f48), the fix in the lead (web blue #5d98f0), everything else neutral (C 0.035 or less) |
+| F5 | Motivated light | the light changes only on an event (press, arrival, fix), within 2 frames of it, and settles in 0.3-0.6 s; one key direction per reel |
+| F6 | 3 depth layers | back, hero, front, parallax 1 : 1.5 : 2 on camera moves, a contact shadow under the hero (Motion, below) |
+| F7 | Real product material | the hero is drawn as the real thing (real type, spacing, surface), no grey placeholder; at least one light material (OKLab L 0.80+) carries the value range, so H4 reaches 0.60+ from the material, not from the grade alone |
+| F8 | Breathing room | 0.5 s or more of settle (nothing new starts on the hero) after each key moment; big moves (5 %+ of the frame) never start within 0.25 s of each other |
+| F9 | No stacked headlines, empty plates, doubled text or ghost digits | 1 headline on screen at a time; no plate or panel empty for over 2 frames; never two copies of a word at once (crossfades included); a number's old and new digits together for 0.2 s at most |
+| F10 | Flash-checked before anyone sees it | every draft and final MP4: the one-frame flash detector (270 x 480 grey, A-B-A over 40 / 40 / under 15): band and foot (bottom 25 %) under 100 px a frame; every frame over 1000 px is looked at and named (camera move, roll, scroll) |
+| F11 | The finish layer | new scenes carry scripts/kit/finish.js ON (node scripts/starter.mjs): the channel grade, a lit-side rim on the hero, 0.3-0.4 s dissolves for anything shown or hidden in one frame; HARMONY H4 0.60+ with no waiver; POP passes with no waiver |
+Browser note (11 Dec): CI's Chromium 141 (Playwright 1.56.1) drew mask-composite edge rims and masked dot-grid grounds as ghost copies in render v1 of
+lazy-v3. New work uses no mask-composite; the finish layer uses one SVG filter, box-shadow, opacity and translate only. Any new kit technique is proved
+on a CI draft before a reel depends on it.
+
 ## Layout
 - Hero element (the thing being fixed): 45-80% of frame width, centre inside x 10-90% and y 25-70%. It is the biggest object on screen.
 - Dead zones: no empty rectangle over 15% of the frame area for more than 1 s.

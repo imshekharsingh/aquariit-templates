@@ -7,21 +7,21 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 - When an item closes, it moves to "Closed" with the date and the outcome.
 - Every client message ends with "Need from you" listing the open decisions here, oldest first.
 
-## >>> TODAY Thu 10 Dec: READ FIRST (06:55 IST update by the Thu 10 owner chat: builders started; 04:45/19:41 tasks and the daily chain set up, see "Running now" 5 and 5b; performance API healthy again)
-## (original hand-over below) (written 06:20 IST by the 9 Dec owner chat, handing over to a NEW owner chat the client opened)
-- The 04:11 "Owner: daily start" FAILED. Its fresh session had no repository attached and no session tools, so nothing was built. The scheduled task needs the repo as a source. Fix it (or replace it with one that works) before tonight. That includes items 6 and 6b (the 19:41 evening build; the morning start at 04:45) and item 1 (restart the chain).
-- Today's 3 reels are on main at the stills stage. NOT READY. Post 14:00; anything not READY by 13:30 is skipped. Start ONE fresh builder session per reel now, continuing from main. In order, each one:
-  - facts or source first;
-  - applies the "COMPOSITION REVIEW" fixes in its review file;
-  - makes a STYLE FRAME (review/<ch>/<name>.style.png). The owner chat scores it 8/10+ and writes "STYLE FRAME: APPROVED";
-  - re-shoots the stills and DETAIL STILLS (composition 7+);
-  - draft, reviewer on the draft, ONE render, the reviewer confirms the final, CRITIC: READY, captions hidden false.
-  Use PK.preset and the premium kit; follow design/builder-brief.md in full.
-  - web showreel-65-lazy: composition fixes only.
-  - tech showreel-tech-ear-note: facts are now CONFIRMED (5 of 6) through the Sources workflow; see FACTS CHECK in its review file. The product name on screen is "Ear (note) + Essential", the transcripts come from the Essential app, and no launch date goes on screen.
-  - Turns Out showreel-c3-map-heads-up: the dot 2x. The source is PARTLY confirmed (see SOURCE CHECK in its review file): fix the wrong 1982 DOI, and add one primary wayfinding source before the draft.
-- The client's rules from 9 Dec: replies in Done / In progress / Need from you only; check cost every 2 hours; ask before passing any estimate; read this file first and ask on review dates.
-- Performance API HTTP 500 (item 14): check it this morning.
+## >>> TODAY Fri 11 Dec: READ FIRST (written by the baseline session, 11 Dec night; the owner chat keeps it true through the day)
+- **Web showreel-65-lazy-v3 (THE FLOOR):** render v1 (run 48634703728) has a faint CI-browser ghost: a dot-grid panel blinks behind the dial at
+  18.27-18.35 s and the chip panel shows ghost copies at 16.2-16.5 s (critic NOT READY v1). Cause: CI's Chromium 141 (Playwright 1.56.1) misdraws
+  masked layers (mask-composite edge rims, masked dot-grid grounds); three fix tries (#2954, #2956, #2958) did not change it and were reverted. A
+  separate session bisects it. **Decision by 08:00 IST:** post v1 as it is, render v2 with the bisect's fix (needs the client's go: 3rd render rule),
+  or hold. Post slot 14:00 IST. Nobody touches scripts/explainer/lazy3.* or seek.mjs except the bisect session.
+- **Baseline merged tonight (design/premium-standard.md "Floor (lazy-v3, 10 Dec)", F1-F11):** every reel on every channel is scored against it
+  ("FLOOR: n of 11" in the review file). One line per channel in rules-web (W-F), rules-tech (T-F), rules-c3 (C-F).
+- **Template upgrade:** new reels from `node scripts/starter.mjs` carry the finish layer (scripts/kit/finish.js: grade, rim, dissolves) ON; reels
+  built before it are unchanged. Before / after: review/baseline/{web,tech,c3}-before-after.mp4. Its SVG filter has NOT run on CI's Chromium 141
+  yet: the first reel built on it proves it on a CI draft before its one render (item 23).
+- Tech and Turns Out v2 rebuilds: still HELD (item 22); nothing posts on them today unless the client says so.
+- **Due today, Fri 11 Dec (the owner chat asks or acts, unprompted):** 5b (did the 04:45 and 19:41 runs work, or are they still paused by 22?),
+  9 (N7 threshold), 13 (calm limits), 15 (skip rule into runbook-studio), 16 (voice check before drafts), 17 (child-session push refusals),
+  21 (Kokoro revision pin), 22 (resume the paused triggers channel by channel: ask the client after the web reel decision).
 
 ## Waiting on the client (decide)
 | # | item | since | review date | owner chat's recommendation |
@@ -32,19 +32,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 **Client, 10 Dec 11:25 IST: "build better versions because improvements and making them baseline are primary here"; "first we target the right results, we worry about posting time later."** Today's three are HELD (hidden true) and rebuilt under the new ground rules (design/ground-rules.md; web first, then tech, then Turns Out; client-approved about $25-35, web builder session_01AYvWRhoC9i9mHBWoFCXBxz). Each posts in the next free slot once its rebuild is CRITIC READY and becomes the baseline. No time pressure on improvements. Review: daily until all three are posted.
 | # | item | started | due | cap |
 |---|---|---|---|---|
-| 5 | Thu 10 builders (started 06:50 IST, one fresh session each, continuing from main): web session_01AYvWRhoC9i9mHBWoFCXBxz, tech session_01AYvWRidehUxKL7ZptqF22h, Turns Out session_01AYvWRjp14kXwZzcVyfxEyY. Style frame 08:15, stills 09:30, draft 11:00, READY 13:30. | 10 Dec | 13:30 IST | $12-18 per reel |
 | 5b | Scheduled tasks, all bound to the owner chat session_01AYvWRiq348XQsnHwaMWPqF (runbook-studio item 8): 04:45 morning check, 13:27 post call, 16:23 refs + market, 16:53 refs check, 19:41 evening build, 2-hourly stall + cost check, Wed 04:51 reach audit. The old 04:11 fresh-session start is disabled. | 10 Dec | daily; review Fri 11 Dec that the 04:45 and 19:41 runs worked | per task |
-
-## Thu 10 Dec reels: STARTED THE EVENING BEFORE (client, 9 Dec 23:45)
-| # | reel | state tonight | next (Thu 10 owner chat) |
-|---|---|---|---|
-| T1 | web showreel-65-lazy (loading="lazy") | ON MAIN: CLEAR script, stills and DETAIL STILLS approved by the owner chat, calm check exempt (LEGACY; calm limits vs the reach rule, re-tune) | do NOT start a new web builder from scratch. Start one fresh builder session that continues from the branch: owner chat CLEAR and detail checks, draft, reviewer, one render, final check, READY by 13:30. |
-| T2 | tech showreel-tech-ear-note (Nothing Ear (note), 8 Dec) | ON MAIN: stills approved ON CONDITION: confirm every fact on us.nothing.tech/products/ear-note through the Sources workflow before the draft (search snippets only tonight); if it cannot be confirmed, do not draft: use the fallback and tell the client | same, for tech |
-| T3 | Turns Out showreel-c3-map-heads-up | ON MAIN: stills approved with 2 fixes before the draft: the dot and arrow about 2x bigger; fetch Levine 1982 and 1984 through the Sources workflow to confirm the claim | same, for Turns Out |
-If a T line says "stills pending", read the branch's review file for where it stopped.
-
-COMPOSITION (independent review, 9 Dec night, in each reel's review file): web 6/10, tech 6/10, Turns Out 6.5/10; none reads as one premium frame yet. Each T builder APPLIES the "COMPOSITION REVIEW" fixes, re-shoots the stills and the owner chat re-scores before any draft: 7+ composition, or no draft.
-Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builder-brief.md; the T1-T3 reels make and get approval for a style frame (8/10+) before re-shooting the stills; (b) per-channel composition presets: DONE and on main (PK.preset for web dark and light, tech, c3; about $4). (c) client uploads 3-5 premium reference reels per channel to the app Inbox for frame-by-frame study (reverse-any-video / style-sampling skills). Review date: Thu 10 Dec.
 
 ## Scheduled changes (who does it, when)
 | # | item | who | when |
@@ -70,9 +58,14 @@ Client YES 10 Dec 01:00: (a) "style frame first" is now step 3a of design/builde
 | 20 | HARMONY H7 (light tilt: warm key / cool shadow, C 0.010+ each, 120+ deg apart) is report-only (design/colour-system.md section 6; scripts/qa/harmony.py). | 10 Dec | Thu 24 Dec | Make H7 a FAIL or keep it report-only, from the reels built since. |
 | 21 | Voice drift: the narration is regenerated on every Draft and render; the Kokoro weights download unpinned and voice.py trims trailing silence. On 10 Dec tech ear-note v2 Drafts 3-4 rushed and clipped the last word ("written"), same script; fixed for that reel by voice.speeds 0.92 on the last line (owner chat). Risk for every channel. 10 Dec tooling: voice.py now has a pin hook (scripts/voice/kokoro-revision.txt or KOKORO_REVISION; EMPTY until the hash is read from a Draft log: Hugging Face is not reachable from the tooling session), a tail pad (merged separately, #2880: 150 ms after the last sample above 0.05 % of peak + 40 ms fade; start and word times unchanged) and a voice-hash printed in Draft and render logs and written to words.json. Reuse of the Draft voice at render: not done. | 10 Dec | Fri 11 Dec | Read the "weights revision served" line of the next Draft log, put the 40-hex in scripts/voice/kokoro-revision.txt (small PR), then compare voice-hash Draft vs render on the next reel. |
 | 22 | Paused 10 Dec (client: rejected web and Turns Out v2 motion): the evening build, morning check, studio daily and refs check triggers. One web reel (lazy loading) is rebuilt to the new bar (ground rules 3: cause-travel-reaction, reference side by side, 9/10) with $50. | 10 Dec | Fri 11 Dec | Show the client the web end result; on their go, resume the daily triggers with the new bar, channel by channel. |
+| 23 | Finish layer (scripts/kit/finish.js, 11 Dec) is proven only on the local Chromium; CI's Chromium 141 misdrew masked layers on lazy-v3. | 11 Dec | the first reel built from the new starter (about Sat 12 Dec) | Its CI draft vs the local stills: same grade, no ghost frames (flash detector, F10). If it fails, the starter turns the grade off (grade: false) until fixed. |
 | 19 | c3 paper look is the GRADE/LOOK baseline (client yes, 10 Dec; branch claude/c3-paper-baseline, scripts/qa/gold_look.py PAPER bands). Bands come from draft and style-frame numbers, not a real final MP4. | 10 Dec | at the next c3 final (map-heads-up-v2) | Re-measure GRADE and LOOK on that final; tighten the bands if they sit loose; the next c3 reel needs no GRADE/LOOK waiver. |
 
 ## Closed
+- 11 Dec: open-items 5 and the "Thu 10 Dec reels" T1-T3 (web 65-lazy, tech ear-note, Turns Out map-heads-up): superseded by the client's hold of
+  10 Dec 11:25 (rebuild to the new bar). Web became 65-lazy-v3 (the floor; render v1 decision today); tech and Turns Out v2 wait on item 22.
+  The 9 Dec composition scores and the style-frame step stay in their review files and design/builder-brief.md.
+- 11 Dec: baseline: premium-standard.md "Floor (lazy-v3, 10 Dec)" and the finish layer in the starter (scripts/kit/finish.js), about $15.
 - 10 Dec: open-items 1 (chain restarted: refs + market 16:23, refs check 16:53, stall check now 2-hourly with the cost check), 3 (weekly reach audit Wed 04:51, sonnet, about $3), 6 (19:41 evening build), 6b (morning check 04:45; the 04:11 task disabled because a fresh session per firing has no repo and no session tools; all tasks now bound to the owner chat). 
 - 10 Dec: open-items 14, performance API: healthy again; the deploy smoke test reads HTTP 200 (database ready) on every run since 06:17 IST. The 9 Dec failures were temporary; Growth figures not affected.
 - 9 Dec 23:30: reach audit (design/reach-audit-2026-12-09.md) and market study (design/market-study-2026-12-09.md), about $2. Findings: web reach about halved (median 800 vs 1,500-2,200 mid-Nov; the hits show one fault happening in frame 0, the flops are "N fixes" lists); tech and Turns Out split at skip-in-3s 46 % (under = 1,000+ reach, over = about 120); sends per reach matter most; the market favours a visual change every 1.5-3 s. Next builds use them.
