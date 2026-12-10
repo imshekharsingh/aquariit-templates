@@ -3153,3 +3153,179 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - design/studio/scorecard.md: evening rows for web 65-lazy-v2, tech ear-note-v2, c3 map-heads-up-v2 and a roll-up (Scriptwriter weakest).
 - .claude/skills/studio-scriptwriter v2 (pauses 1.0 s / 1.1 s ceiling, last word heard on 3 of 3 sample runs, retry cost written first); daily.md upgrade log line.
 - design/refs-report-2026-12-10.md and a design/references.md note: search found no measurable refs (unmeasured candidates only). No renders, no subagents.
+
+## 10 Dec 2026, night - web 65-lazy-v3: the picture rebuilt on cause, travel, reaction (client's direct ask; builder stopped at its $30 cap)
+- New scene scripts/explainer/lazy3.html + config lazy3.json (story, script, voice, voice.at, captions, facts, post text, bed from v2), direction card
+  review/web/showreel-65-lazy-v3.direction.md (per-line cause / travel / reaction against ref 27), review file with LOCKED 1-11, hidden captions.json
+  entry, calm-check exemption (same family as the v2 rebuilds).
+- Drafts: 48545577676 (FAIL PACE, HUE, VARIETY), 48549421163 the retry (FAIL PACE, HUE, VARIETY 63 % on the real voice; 47 % locally on the simulated
+  voice). One dispatch (48548730986) cancelled mid-run when local preflight found TEXT-CLEAR touches. PACE and HUE asked of the owner chat (no waiver
+  written). No GATE line, no render.
+- Next: owner rulings on PACE / HUE; the VARIETY fix timed on the real words.json (review file "Draft 2"); a third draft needs the owner's go.
+- Lessons: (1) run preflight-all before every dispatch (it cost a cancelled run). (2) A 60 fps local capture (seek.mjs with the config's fps, blur 1)
+  + `output-qa.py --only flicker` finds one-frame jumps the 30 fps draft hides: boolean colour switches, objects that vanish on arrival, kicks with no
+  attack. (3) VARIETY measured on the simulated voice reads 10-15 points better than on the real voice: time designed views from the real words.
+
+
+## 10 Dec 2026, night - web 65-lazy-v3: first 3 s rebuilt (client-approved test, $5 cap; no draft, no render)
+- Scene only (scripts/explainer/lazy3.html), 0-3.2 s: the #world camera opens at 1.5x on the phone (about 74 % of the width, the page running on below the fold), tilts down past the fold with the volleys (slow-in, a small lift before, a settle after) and pulls back to 1.0 by about 3.2 s; from there the reel is as before. No transform on #pg or #hero.
+- The first 20 photos land in volleys on the words: V0 already landing at frame 0 (the page mid-fill), V1 on "load", V2 just before "forty" (outside its protected window), V3 on "photos"; the volley on "at once" is now 20 (was 24). Each tile lifts, squashes, wobbles to rest and its contact shadow tightens. Sound: a swish per volley launch, thud + pop on each landing, a tick per tile, a move under the tilt, a swish on the pull-out.
+- Close-up only: a lighter even dim below the fold (#dimo), the page column 800 px tall (back to 518 during the pull-out), the headline steps aside during the tilt, the dial and small labels (fold, N below, 0/40 photos) come in only with the pull-out, "never seen" placed inside the frame. A.never is now "never" - 0.02 s (min 2.0; was max(2.6, ...)).
+- Captions: the pill grows word by word from a fixed left edge; the first word of each phrase is on from the frame its pill appears (no empty pill).
+- review/web/showreel-65-lazy-v3.open3-new.mp4 (local capture, 1080x1920 30 fps, blur 1; word timings for line 1 measured off the Draft 2 voice; audio = the Draft 2 track for 0-3 s with the new cues, synthesized, mixed over it, so the old faint ticks are still under it) and .open3-old.mp4 (Draft 2 run 48549421163, 0-3 s upscaled from 540 px). Local FLICKER on the new 3 s: no one-frame jumps (old: 4); A-B-A 19 at 0.7-1.3 s (old 13.5), packets moving at 30 fps without blur.
+- Lesson: a camera move that starts from a hold needs a slow-in ease; a back ease jumped 25 px in one frame at 30 fps.
+
+## 10 Dec 2026, night - web 65-lazy-v3: first 10 s finished in the close-up style (silent clip, $5 cap; no draft, no render)
+- Scene only (scripts/explainer/lazy3.html). No pull-back to the small stage inside 0-10 s: two close stations (D = the dial at 1.95x with its card below it, F = the phone past the fold at 1.45x) and the camera rides each traveller between them: fold -> dial on "They", dial -> phone with the volley, phone -> dial for "Add", dial -> phone with the lazy token. Back to 1.0 only at about 11.5-12.3 s (outside the clip).
+- The volley is counted as it is requested (the dial slams 6.0 -> 12.0 on "once" while the camera is on it); 20 packets now leave 0.02 s apart. Thin hairline trails replaced by a tapered smear in the packet's colour; finger and token paths are dot trails. The dark spotlight at "never see" is gone (it greyed the page); the below-fold dim is .3. The card grows out of the dial straight into its slot (no big centre card, no shade). Dial and card sit 60 css further right while close (DXt). Headline hidden while the camera is on the phone, back on the dial. Lazy tags moved to the tile's bottom right (the phone chin covered them).
+- review/web/showreel-65-lazy-v3.first10.mp4: local capture (seek.mjs, 30 fps, blur 1, 1080x1920, simulated voice timings), SILENT by the client's scope change. A draft dispatched before the change (48561372157) was cancelled.
+- Open: the token crosses the code text as it peels (about 9.1 s); volley packets pass over the "photos" count and the caption pill; the dial is about 52 % of the width on its station; the opening's packets still come from off screen (source not visible); the rest of the reel (10-19.4 s) is unchanged and was not re-checked.
+
+## 10 Dec 2026, night - web 65-lazy-v3: first 10 s finish pass 2 (silent clip, $6 cap; no draft, no render)
+- Scene only (scripts/explainer/lazy3.html); flow and camera stations kept. Moves between the dial and the phone now interpolate the framed centre and log zoom with a dolly-out arc (out early, in late), so both ends share the frame mid-move; measured edge cuts per move 3-6 frames at 30 fps (was 7-12); the F station sits 30 px lower so the phone top is no longer clipped while held.
+- The dial's rim peeks in at the right edge from frame 0 (the packets' visible source) and steps aside to its close-up slot during the tilt; a dashed link (dial port -> down the phone's right edge -> into the page at the fold) and a world-space floor (lit from the upper left, a pool under the dial) tie the two stations into one place.
+- Packets fly a lane: left off the dial head at its height, down beside the phone (x 330), into the tile from its right; no longer across the count or the caption in the held shots.
+- Token: the code word hands off to it (word gone in 0.05 s as the token appears in place), the count steps out so the token rises into its place, then leaves sideways under the dial; the card then folds back into the dial and regrows on the pull-out. Headline hides before a move to the phone (no ghost). Slam pulse smaller (grow 1.28, 0.7 s).
+- review/web/showreel-65-lazy-v3.first10.mp4 replaced (seek.mjs, 30 fps, blur 1, 1080x1920, silent).
+- Open: the floor is faint, the band under the caption on the dial shots still reads dark; packets can still pass behind the caption pill during the dial->phone swing (about 5.6-6.0 s); 1-2 frame crossfade where word and token overlap at about 9.1 s; frame 0 no longer equals the loop frame (camera close at 0, 1.0 at the loop; pre-existing since the close-up pass).
+
+## 10 Dec 2026, night - web 65-lazy-v3: layout redesign, step 1 of the $40 plan (silent 10 s clip, $8 cap; no draft, no render, no audio)
+- Scene only (scripts/explainer/lazy3.html). One world at one zoom: the camera holds 1.5x for the whole clip (phone 393 of 540 px = 72.8 % in every frame where it shows; the page column below the fold 363 px = 67 %) and only travels up and down the phone between two stations: T (headline above, the whole screen to the fold) and B (past the fold: the rows nobody sees). No zoom-out, no dial close-up station.
+- The dial is mounted on a rail down the phone's right edge (x 330, 0.62 scale) and rides it with the camera (0.09 s lag, so it trails and settles); it is in every frame, never cut (max right 532 px). The rail is the packets' lane: they leave the dial's head, run down the rail and turn into their tile from the right. The volley on "once" streams down the rail and dives past the fold out of sight (T station).
+- Caption band: a solid shelf across the frame at 720-786 px, on in every frame; the world passes behind it, never under the words. Headline only on station T; it leaves before a move down and the next line rises once the camera is home (no ghost of the old line).
+- Code card docks ON the fold across the phone (its lower edge is the fold line, covering the first-screen row 1); the token drops straight down out of the word, hops 4-5, goes round the right edge to 6-7 (never over a name or price) and dives down the rail; the card then shrinks solid back into the dial. Dial pulse rings drawn in seek (#dpr) so they ride the rail. Frame 0: tiles 0-1 mid-fill, 3 packets in flight; loop frame returns the camera to T.
+- review/web/showreel-65-lazy-v3.layout10.mp4 (seek.mjs, 30 fps, blur 1, 1080x1920, silent, simulated voice timings).
+- Step 2 (10-19.4 s): stay on B for L4 (the near zone 528-658 sits at 192-387 px, scroll steps move the page by `top`, dial on the rail fires each near load), then back to T for L5: the browser chips unfold out of the dial along the rail/over the docked card's place, the card folds into the plane and flies down the rail to the dev avatar mounted at the rail foot; the loop returns to T at 1.5x (frame 0). The old pull-out to 1.0 (A.pull0/pull1, pullK) is disabled and must stay so.
+- Open: the B station holds only about 0.65 s in L1 (2.97-3.62 s); the bottom 18 % shows the page running on below the band (dimmed rows, by design, not empty); the shrinking card crosses the Vase tile for about 3 frames (9.2 s); dial right gutter is 8 px, not 16.
+
+## 11 Dec 2026, early - web 65-lazy-v3: full reel, step 2 of the $40 plan (silent full clip, $12 cap; no draft, no render, no audio)
+- Scene only (scripts/explainer/lazy3.html). Camera stations instead of one framing: T, B, D (close on the dial), C (pushed in on the docked card), B2 (near zone), T5 (browsers); zoom never under 1.5 (phone 393 px minimum, 472 px on C). Phone + rail centred (rail x 304, dial x 320 at 0.58): gutters 16 px+ on every frame 0-19.4 s (measured per frame; the finger enters from the edge for 0.1 s).
+- L2: the dial swings off the rail to the frame centre (300 px) and its number reads 183 px at 1080 on "All at once" and the 12.0 peak; the volley leaves its head 0.05 s apart along its own lane down the rail (countable). L3: the dial turns into the code card on "Add"; the card stays docked and leaves under the new headline shelf with the camera (no tile crossed); the token hops 4, 5, 6, 7, 9, 8 one at a time, 10-11 follow behind the band. L4: B2 with the finger dragging below the fold. L5: the card regrows out of the dial, its plate unfolds into four browsers (checks right to left), folds back, becomes the plane that flies down the rail to the dev at the rail foot; loop back to T.
+- New structure: a headline shelf (0-198 px, twin of the caption band) so the headline stays on every station without sitting on the page; a designed foot under the band (the page sinks into the ground); a sand light pool behind the phone, cast shadows down right on the phone and dial. The full-frame shade (L5) and the near-zone spotlight are gone (they greyed the hero).
+- review/web/showreel-65-lazy-v3.full-silent.mp4 (seek.mjs, 30 fps, blur 1, 1080x1920, silent, word timings simulated on voice.at with the last word ending at 18.1 s).
+- Open: the big dial partly covers the shop header and row-0 names on D (an opaque object in front of page text); L5 browsers are 86 px chips; "Add lazy." / "Load near." headlines read over the shelf only (no keyword at 180 px outside D); cues still follow the old times (sound is a later step); real voice timings may move L5 (so/send) by a few tenths.
+
+## 11 Dec 2026, morning - web 65-lazy-v3: critic fix pass, step 4 of the $40 plan (silent full clip, $8 cap; no draft, no render, no audio)
+- Scene only (scripts/explainer/lazy3.html), the critic's 8 fixes in order. Sizes at 1080, measured per frame on every 4th frame 0-19.4 s and every frame of 3.9-4.7, 9.3-10.4, 14.4-19.4 s (303 frames).
+- Payoff: new station P [430, 470, 1.8] beside the phone. The dial is held on screen as the camera leaves the page and turns into the card on "Every". The card shows four browser chips in a 2x2 grid (292 x 272 px each, card 660 px = 61 % of the width). 64 px checks pop every 0.25 s (8 % overshoot), and a "Source: MDN" line (40 px) rises out of the card. On "so" the chips fold back and the card becomes the big dial: 600 px, "3.0" at 196 px beside a struck brick "12 MB" (128 px) grown out of the ghost tick. The dev (200 px) grows out of its rim. The plane (148 px in flight, 95 px at its smallest) lifts out of the rim and flies a 0.5 s curve drawn 18 px wide. The catch squashes 1.1 -> 1.0, then "sent ✓✓" (48 px). On the loop everything goes back into the dial, which returns to its frame-0 spot while the camera pulls back to T.
+- Headlines 164 px (82 css), "Every / browser." on two lines (the shelf grows 212 -> 296 for it). Swaps are a roll inside the shelf with 0.2 s overlap and full opacity, so no blank or grey frame (smallest visible glyph height on any checked frame: 96 px).
+- Dial close-up D [321, 431, 1.7]: the frame's left edge falls in the column gap, the header sits behind the shelf, and the 560 px dial (number 183 px) sits on the ground beside the right column. Every label is 6 px+ clear on all checked frames. The swing starts 0.57 s after the camera. The rail dial stays 16 px+ under the shelf and 6 px+ clear of the prices: it grows smaller (about 240 px) where a label row runs beside it.
+- First second: packets 70 px+ (bar 46), trails 9.6 px at the tail with a widening head, dial 265-268 px at T. The dial counts "N / 40" in L1 (74 px), MB from the swing on. In L2 a "+N below" pill (72 px) under the close-up dial counts the volley out.
+- Token: it is the word itself on the peel frame (same place, size and highlight), then lifts and turns solid, so there is never a second copy. Card exit: it shrinks to the dial's size at the dock's right end and rides up the rail into the dial (0.4 s), with a quicker C -> B camera.
+- MDN browser-compat data (read 11 Dec): img loading supported in Chrome 77, Edge 79, Firefox 75, Safari 15.4, mobile the same; on-screen wording unchanged.
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 1, 1080x1920, silent, simulated word timings on voice.at + 0.12 s, last word ending 18.2 s).
+- Open: the L5 card plate carries no code text; the payoff card -> dial hand-off ends in a 0.25 s dissolve; text crosses the frame edge during the camera pans (4.0-4.6, 14.6-15.2 s); "+0 below" shows for 0.8 s before the volley; sound cues still on the old times (sound is a later step).
+
+## 11 Dec 2026 - web 65-lazy-v3: improvement pass 2 (critic round 2 fixes 1-11 + owner fix 0 "edges"; silent full clip, $8 cap; no draft, no render, no audio)
+- Scene only (scripts/explainer/lazy3.html). Headline swaps are one roll in two halves: the old line leaves through the shelf's top edge, the new one enters through its bottom edge, with one cut frame placed on a half frame (motion-blur sub-frames never straddle it). Measured on 290 frames (every 4th 0-19.4 s, every frame of 4.4-4.9, 6.4-7.7, 9.2-9.9, 14.3-15.4, 16.7-19.4 s): 0 frames with two headlines, 0 blank shelf frames.
+- Payoff: pan to P 0.4 s with "Every / browser." from its first frame; the plate grows out of the dial as the pan lands with four invented browser windows already on it (own silhouette, tab strip, address bar, emblem 116-147 px: compass, globe, orbit ring, shield); on "so" it rounds and shrinks into the dial's exact circle in 0.35 s (6 % overshoot), the windows fold into the face; 0 crossfade frames, 0 empty-plate frames. Dev = a person with a laptop and a </> badge (260 px), "your dev" 40 px, "sent" pill 66 px above; plane 165 px+ for the 0.6 s flight, caught behind the dev's disc; trail gone 0.3 s after the catch; "was 12 MB" struck tag (96 px type) 24 px under the dial.
+- Pans: labels fade over the last 12 px before a side edge (0 runs of more than 3 frames with a cut glyph); the code card and the round card/dial are kept inside 16-524 css during the C->B pan; the card, once round, IS the dial (no blank disc at 9.6 s). Loop: camera back to T in 0.3 s, frame 0 matched by 19.3 s (0.6 % pixels differ). "never seen" 78 px type; "+N below" from the first volley packet; frame-0 packets 94 px apart.
+- Fix 0 (client via owner chat, "edges bulky"): phone bezel 18 px with one soft top specular, no coloured rim or halo; layered neutral shadows; dial ring and track 4.2 (was 7) with a thinner rim; dial head glows only on the slam (gone in 0.4 s); landing blooms removed; hairline borders on card, windows, caption, dev; dashed lines 1.5 css, dot trails 4.
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, 1080x1920, silent, simulated word timings + 0.12 s).
+- Open: sound cues still on the old times; the windows fold over the "3.0" for 4 frames (17.2 s); the plane and packet trails kept at their round-1 widths (locked by the earlier fix list), so not every line shares one stroke; window corner radii differ by design (silhouettes), not one radius family.
+
+## 11 Dec 2026 - web 65-lazy-v3: restraint pass (critic round 3 fixes 1-13, final $40 picture pass; silent full clip, $10 cap; no draft, no render, no audio)
+- Scene only (scripts/explainer/lazy3.html). Principle: one focal point per frame; a mark stays only while it carries the story.
+- Foot under the caption band: plain ground #0d0f14 -> #0b0d11 with a fine noise dither (5 % alpha), opaque, nothing drawn below the band.
+- Packets: one solid 16x12 chip (70 px at T) with a 1.5 css hairline and the product dot; brick only as a corner dot while broken; no glow or smear; one 4 css trail at 0.5 fading 0.3 s after the landing. The tile arrival ring is gone (the chip landing is the one mark).
+- Dial: the number swaps on whole frames (value read at the frame time, tabular figures), so motion-blur sub-frames never mix two values; ghost tick opacity 0; "MB" 30 px+ on the rail dial. The slam ring is cut (the needle overshoot sells the slam).
+- Below the fold: the eye-off badges are gone; "never seen" sits at the outline's left foot under the row-3 labels (0 px overlap with the row-3 photos or names). Token trail gone by 10.4 s; placeholder icons at 0.25.
+- Hand-offs: the card rounds into the dial at one uniform scale (the box itself narrows to a circle), code text gone over the first 0.1 s; the plate grows out of the dial from 14.44 s; "3.0" fades in after the windows have folded (17.32-17.44 s); a two-line headline leaves whole on the cut frame (no lone "browser."); "your dev" 40 px at full opacity from its first frame; the rail and its circles leave with the pan to P (back for the loop).
+- Line weights: two across the reel, 1.5 and 4 css (dashes, rail, trails, plane trail, dial track); measured on every checked frame.
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, 3 sub-frames over a 0.04 shutter, 1080x1920, silent, simulated word timings on voice.at + 0.12 s). Checked 315 frames (every 4th 0-19.4 s, every frame of 4.0-4.9, 6.4-7.7, 9.2-10.5, 14.3-15.4, 16.7-19.4 s): two dial values 0, doubled text 0 (largest text offset between sub-frames 7.5 px at 1080, on the 200 px "3.0" in the loop pull; 6.1 px or less elsewhere, under a glyph stem), stacked headlines 0, blank shelf 0, frames without a hero 0, line weights 2. Loop frame vs frame 0: 0.56 % of pixels differ.
+- Open: "never seen" sits on the top of the dimmed row-4 photos (no free ground at the left foot at 78 px type); box-shadow hairlines on cards, windows and the caption pill (0.5-1 css) are borders, not counted as line weights; sound cues still on the old times.
+- Flicker fix (client, same day): one-frame flashes of the page through the caption band and foot (and of the caption itself) came from a sub-frame screenshot catching layers mid-update on caption changes. Fixes: the world is clipped at the band top (#vp 720 css), the band and foot are their own static layers, and window.seek resolves after two painted frames, which seek.mjs awaits. Recaptured (same settings). One-frame-flash detector over all 582 frames (270x480 grey, >40 / >40 / <15): 111 frames over 1000 px, all in camera moves and scrolls (y 232-1544 px, real motion); band and foot at most 69 px a frame, all caption word rises (checked by eye); before the fix the worst was 6623 px. Output QA FLICKER not run on the silent capture.
+
+## 11 Dec 2026 - web 65-lazy-v3: colour pass (client approved $4; colours only, no layout, motion or timing change; no draft, render or audio)
+- scripts/explainer/lazy3.html + lazy3.json qa.palette. Colour tells the story: alert brick #cc624c -> muted terracotta #b35f48, full strength only on
+  the fault (dial arc nearing 12 MB, "was 12 MB", the broken-brick dot); quiet terracotta #c88f7d / dark pill #6a4136 elsewhere; dial arc quiet ->
+  full as it climbs, then focus blue. Lead #5d98f0 kept, headline fix words in its tint #8db9fa, blue stage light grows with the fix.
+- Ground: deep ink #040509 at the edges, #1b2028 behind the hero, dithered (noise 3 %); shelf top #040508; foot #040508 -> #020306 (static, opaque,
+  plain); band unchanged. Ink #f2eee6, ink 2 = the same at 62 %. Tiles C x0.72 and closer in L; products C x0.68, hue 45 % toward 62 deg. Dial face
+  lighter, bezel brighter (H6). Flicker fixes untouched (#vp 720 clip, static band/foot layers, two-frame seek).
+- HARMONY stills: 2, 6.5, 12 s PASS; 18 s FAIL H4 0.57 (was 0.51): too little light area in that frame; open for the owner chat (locked 5).
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, shutter 0.04, simulated words +0.12 s). On the clip: HARMONY
+  2 / 6.5 / 12 s PASS (H4 0.75 / 0.74 / 0.66), 18 s FAIL H4 0.58. One-frame-flash detector over all 582 frames: band and foot at most 66 px (frame 236),
+  0 frames over 100; 106 frames over 1000 px in the whole frame, as before (camera moves and scrolls).
+
+## 11 Dec 2026 - web 65-lazy-v3: light + depth + product drawings (pass A, client approved $11; no draft, render or audio)
+- Scene only (scripts/explainer/lazy3.html); layout, story timing, colour roles, the three flicker fixes, line weights 1.5 / 4 and the locked list kept.
+  Light is MOTIVATED and one moment at a time; at rest nothing glows.
+- A1: the phone screen is the key: a soft pool on the ground round the phone (#pool, per frame) and a spill on the dial's side facing it; a
+  vignette in #vp centred on the hero (the phone, the dial + dev at the payoff). A2: a thin specular (1.5 css ring, 18 % wide band) slides along
+  the phone bezel, the code card and the browser windows (.spx::after, CSS vars) and round the dial rim (SVG gradient); position from the camera,
+  opacity from camera + dial speed only (0 at rest). A3: each packet carries a light head (leads the chip, out on landing) and lights the rail
+  where it passes (#rls); a landing brightens the tile for 0.32 s (blue-white on a lazy load); the plane draws a light streak (tail 40 % of the
+  flight, fades after the catch), no grey line. A4: the spill warms toward terracotta with the waste (peak at the slam), cools to blue with the fix;
+  the payoff is lit blue (dial glass lit from the top left, a bezel catch light, a blue pool on the ground, the dev's disc lit). A6: HARMONY 18 s
+  now passes without a waiver.
+- B1: back layer (#bkl, soft-focus discs) and front layer (#fgl, 3 dark out-of-focus shapes) inside #vp, parallax 1 : 1.5 : 2 by left/top from
+  the camera; front shapes show only within 80 px of a frame edge and fade over any label, the dial or the headline. B2: contact shadows cast down
+  right on every product; no new AO pass (partly).
+- C: all eight products redrawn (PRD): glazed mug / vase / kettle with soft speculars, wood-grain chair (no dashed stitches), brushed-metal lamp
+  stem and base and clock rim, fern of lit / shadow leaflets, candle with a warm glow only round the flame. Greens #8d9872 / #727c55 / #505a3b
+  (OKLCH C 0.05-0.06, hue 121: fresher than the old olive at 98-108, under the 0.06 colour floor so H1 holds); vase glaze #5f6b48.
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, shutter 0.04, simulated words +0.12 s).
+  HARMONY seek stills 2 / 6.5 / 12 / 18 s: PASS (H4 0.74 / 0.72 / 0.65 / 0.61); on the clip PASS (H4 0.74 / 0.73 / 0.66 / 0.62, H6 0.14 at 18 s).
+  One-frame-flash detector, all 582 frames: band and foot max 65 px (frame 236), 0 frames over 100; 98 frames over 1000 px, all in camera moves,
+  scrolls, the volley down the rail (frame 187, checked by eye), the card fold and the plane. Loop frame vs frame 0: 0.69 % of pixels differ.
+- Open: the 18 s H4 margin is thin (0.61-0.62); the dev's lit disc is the second-brightest object at the payoff; packet head light is subtle at
+  phone size; "+N below" shows two digits blended for one frame on a count change (pre-existing).
+
+## 11 Dec 2026 - web 65-lazy-v3: pace pass B (client approved $4; breathing room + 3 small fixes; no draft, render or audio)
+- Scene only (scripts/explainer/lazy3.html). Length 19.4 s and voice timings unchanged; calmer by doing less. Colours, lighting design,
+  product drawings and layout kept; flicker fixes, line weights, hero-never-shrinks, loop frame and HARMONY kept.
+- B2, big-move starts (design times, simulated voice): before, the camera, the headline and the dial swing ran 4.01 / 4.51 / 4.58; the headline,
+  card and camera 7.30 / 7.40 / 7.45; the camera and the card shrink 9.34 / 9.39; the headline, camera and plate 14.40 / 14.40 / 14.44; the
+  headline, dev and plane 17.12 / 17.17 / 17.22; the loop's headline and camera 18.75 / 18.80. Now: camera 4.01 -> headline 4.36 -> swing 4.66;
+  headline 7.30 -> card 7.55 -> camera 7.80; camera 9.34 -> card shrink 9.69 (the card holds its screen place during the pan, so it never
+  slides under the shelf and the dial keeps its full size); scroll 14.02 -> headline (shelf grows inside the roll) 14.35 -> camera 14.60 ->
+  plate 14.90 (as the pan lands); fold 16.05; dev 17.17 -> "Send it." 17.42 -> plane 17.67; loop headline 18.62 -> loop 18.87. Minimum gap 0.25 s.
+- B1 settles: slam 6.69 -> next big move 7.30 (0.61 s); card is the dial 10.09 -> 11.27 (camera to B2); plate lands 15.40 -> fold 16.05 (0.65 s);
+  "3.0" in 16.67 -> dev 17.17 (0.50 s); catch 18.12 -> loop headline 18.62 (0.50 s). Checks now 0.15 s apart; the fold starts 0.77 s before "so".
+- B3: ONE token hop (onto tile 6, mid-frame at B, landing as the card finishes shrinking); the other tiles drain and take their lazy tag
+  quietly (fade, no hop, no trail); no hop trails. B4: the "+N below" pill leaves after the slam settle; sound cues for the old hops removed.
+- S1 "+N below" counted on whole frames (tabular figures, fixed 2.3ch box). S2 packet head brighter (white core, r 9.5) and only on the newest
+  packet in flight, handed on over 0.08 s. S3 dev disc darker plus brightness(.8): payoff luminance dial mean 0.46 / p90 0.91, dev 0.37 / 0.62
+  (was dev 0.63 / 0.81, above the dial's mean).
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, shutter 0.04, simulated words +0.12 s).
+  On the clip: HARMONY 2 / 6.5 / 12 / 18 s PASS, no waiver (H4 min 0.69, H6 0.18). One-frame-flash detector, all 582 frames: band and foot max
+  64 px (frame 486), 0 frames over 100; 89 frames over 1000 px, all camera moves, scrolls, the volley, headline rolls, the fold and the loop
+  (6.23, 7.50, 16.10, 17.60 checked by eye). Loop frame vs frame 0: 0.62 % of pixels differ.
+- Open: the round card shows a blank disc for about 2 frames before the dial takes over (9.85 s); the token and tile 6's lazy tag overlap for
+  0.15 s at the landing; the plane's flight is 0.4 s (was 0.6) to keep the catch on "dev"; the fold now runs on "supports it", before "so";
+  sound cues are still a later step; over the cost cap (about $6 against $4.5).
+
+## 11 Dec 2026 - web 65-lazy-v3: final builder pass (picture fixes, sound re-timed, post entry; gate NOT passed, no draft dispatched)
+- Scene (scripts/explainer/lazy3.html), look, colours, light and pacing kept. (b) "l lazy": the code word's hide line sat inside a comment, so the
+  word and the token both showed; the word is now hidden from A.peel to A.fixE (one copy). Blank round card at 9.85 s: the dial face fades in
+  through the card as it turns round (shk+.18 -> +.30, on the card's centre), then takes over; 0 blank-disc frames (30 fps check 9.70-10.13).
+  (a) ~14.6-14.9 s empty frame: the plate now grows out of the dial at pay0 + 0.12 (14.72 on simulated words) while the camera arrives; checks keep
+  their times (ck0 = pay0 + 0.7); 0 frames without a hero (30 fps check 14.60-14.97).
+- Sound re-timed to pass B events: dial swing swish at h1+.5 (was 3.81, before the move); camera to B swish, card-shrink swish and dial take-over
+  tick (were one swish at 8.79, before anything moved); plate swish on the plate (pg0); "3.0" drop thud at cd1+.2; plane swish 0.25 s so it ends
+  before "dev". The catch pop stays filtered (locked 11: nothing from "dev" to 0.3 s after). Key-word windows unchanged.
+- captions.json: showreel-65-lazy-v3 postOn 2026-12-11 14:00 IST, web, still "hidden" (npm run check refuses a live reel whose review file lacks items 1-18). MDN re-read 11 Dec: "lazy" defers loading "until it
+  reaches a calculated distance from the viewport"; width/height "especially important" for lazy images. Browser support stays sourced to web.dev.
+- preflight-all (local, simulated voice): FAIL. BULK (white packet heads / finger, 0-2.5, 4.5-9.5, 17-19 s; approved look S2), HUE (215 deg vs 63-tel,
+  owner ruling asked since draft 1), CALM (web calm limits, open item 13), TEXT-CLEAR 6 touches (dial digits vs "/ 40" at 0-2.75 s, "8.5" vs "MB" at
+  6.0 s, "12.0" edges at 6.75 s, "12 MB" at 16.5 s), and the review file lacks items 1-18, direction lines 1-9, STILLS CHECK and PREMIUM.
+  No draft dispatched (its fingerprint would go stale with the TEXT-CLEAR fixes), no GATE line, no waiver written. Stopped at the cost cap.
+
+## 10 Dec 2026 - web 65-lazy-v3: finishing builder 2 (TEXT-CLEAR fixed; no draft, no GATE line, no waiver written)
+- scripts/explainer/lazy3.html: the 6 TEXT-CLEAR touches cleared with spacing only (sizes, colours, slam and timings unchanged): the close-up MB
+  reading top 33 -> 38 css and 1.5 css right; "MB" 90 -> 95; "/ 40" 72 -> 73.5; both units move with the number's pulse scale; the "12 MB" strike
+  colour is currentColor (same hex, so picture B hides it with the text). Local TEXT CLEAR: ok (78 moments). Crops: review/web/showreel-65-lazy-v3.textclear.jpg.
+- Blocker found: stills.mjs SAFE ZONE / OVERLAP / HOOK fail on the frozen layout (headline above the 250 line, the dial's "/ 40" under the right
+  buttons at 0-2.5 s, page labels behind the shelf, hook over the subject box), so gate items 3 and 4 can't paste "SAFE ZONE: ok" / "OVERLAP: none".
+  Asked the owner chat for a ruling. The WAIVED line was left for the owner chat to write. Review items, PREMIUM and STILLS CHECK were not written.
+
+## 10 Dec 2026 - web 65-lazy-v3: last-mile builder (dial fixed, preflight-all PASS, draft FAIL POP only; no GATE line, no waiver written)
+- 17.5 s dim dial: a9a1063's "#grn/#vig top = -shelf bottom" line sat inside a // comment, so the vignette slid down with #vp over the end dial.
+  It is live code now: dial luma 81.5 vs 81.9 in a99c925 (was 33.0). HARMONY H4 0.58 -> 0.64 from that alone (no highlight lift).
+- Review items 1-18, direction lines 1-9, STILLS CHECK, PREMIUM written; PREFLIGHT-ALL: PASS 3e728a03. Draft run 48628317887: FAIL POP 7.53 s only
+  (the code card's 0.1 s opacity ramp on "Add"; also in the approved f2fd251 cut). Not fixed (motion frozen); an ASK is in the review file.
+- Merged origin/main (main had an older squash of v3, #2906): kept this branch's scene, config, review files and captions entry.
+- captions.json: showreel-65-lazy-v3 live for 11 Dec 14:00 IST (npm run check allows it). The render gate still refuses on the Draft POP.
+- Real-voice offsets: waits +0.36 and scroll +0.56 are late, held by the order clamps; not moved (pacing frozen).
+

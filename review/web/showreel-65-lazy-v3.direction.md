@@ -56,4 +56,51 @@ i. No CSS transform, 3D or will-change on the page layer or #hero; the page move
   fold was tried and dropped: it moved the phone into the headline and the caption band).
 - Sound: the bed from v2 (same chords and dips); cues follow the packets (see h).
 
-STILLS CHECK: pending (builder, after the local draft).
+STILLS CHECK (before the build): pending, superseded below.
+
+## Full pass (step 2 of the $40 plan, 11 Dec): camera stations and measured targets
+Replaces "Camera: held at 1.0" above. One world, the hero never below 1.5x; a framing per beat (owner chat A1). Stations as [world centre x, y,
+zoom] in the scene (ST in lazy3.html): T [198, 392.7, 1.5] screen to the fold; B [198, 720, 1.5] past the fold; D [165, 365, 1.7] close on
+the dial; C [165, 420, 1.8] pushed in on the docked card; B2 [198, 640, 1.52] the near zone; T5 [198, 395, 1.52] the browsers.
+| line | framing (hold) | the big image |
+|---|---|---|
+| L1 | T 0-2.2 s, slide to B 2.2-2.9 s, hold B to 4.0 s | packets into the tiles; the unseen outline below the fold |
+| L2 | B -> D 4.0-4.6 s, hold D to 7.3 s | the dial swings off the rail to the frame centre, 300 px wide; number 183 px at 1080 (44 css font x 1.225 x 1.7); the volley runs out of its head down the rail, 0.05 s apart |
+| L3 | D -> C 7.3-8.0 s, hold C to 9.6 s; C -> B 9.6-10.3 s, hold B to 11.5 s | the dial turns into the code card (docked on the fold, 472 px phone); the token hops 4, 5, 6, 7, 9, 8 one at a time; the card leaves under the headline shelf |
+| L4 | B -> B2 11.5-12.1 s, hold B2 to 14.4 s | the near zone at the frame centre; the finger drags the page twice; one packet per near load |
+| L5 | B2 -> T5 14.4-15.0 s, hold T5 to 18.8 s; loop to T | the card regrows out of the dial, its plate unfolds into four browsers, checks right to left; folds back; plane down the rail to the dev at the rail foot |
+Composition (phone + rail, world 34-362) is centred; gutters measured on every frame 0-19.4 s: 16 px or more for the phone, dial, rings, card,
+chips, dev and "sent" (the finger enters from the edge for 0.1 s). Headline shelf 0-198 px and caption band 720-786 px are structure (the world
+passes behind both); under the band the page sinks into the ground (A8). Light: key top left (phone and dial cast shadows down right), a sand
+pool behind the phone, a cool rim on the right.
+
+## Fix pass (step 4, 11 Dec): measured targets after the critic's list
+Stations now: T [198, 386, 1.5]; D [321, 431, 1.7] (right column + ground, dial 560 px beside it, 6 px+ clear of every label); P [430, 470, 1.8]
+(payoff: card 660 px with 2x2 chips 292 px, checks 64 px every 0.25 s, "Source: MDN" 40 px; big dial 600 px, "3.0" 196 px beside the brick
+"12 MB" 128 px; dev 200 px; plane 95-148 px on a 0.5 s curve; "sent" 48 px). Headline 164 px (two lines on a 296 shelf for "Every / browser."),
+roll swaps with 0.2 s overlap, zero blank shelf frames. Packets 70 px+, token 78 px+, trails 9.6 px+. L1 dial counts N / 40 (74 px); L2 "+N below" 72 px.
+
+## Improvement pass 2 (critic round 2, 11 Dec): measured targets
+Headline swaps: the old line leaves through the shelf's top edge, the new one enters through its bottom edge, one cut frame on a half frame
+(0.30 s in all; one line per frame, never blank). Pan to P 0.4 s with "Every / browser." from its first frame; the plate grows out of the dial
+as the pan lands with four invented browser windows on it (each its own silhouette, tab strip, address bar, emblem 116-147 px: compass, globe,
+orbit ring, shield); on "so" it rounds and shrinks into the dial's exact circle in 0.35 s (6 % overshoot), the windows fold into the dial's face
+(0.14 s); zero crossfade frames. Payoff P: dial 580 px at (178, 440) css; "was 12 MB" struck tag 96 px type, 24 px under the dial; dev a person
+(head, shoulders, laptop, </> badge) 260 px, "your dev" 40 px under it, "sent" pill 66 px above it; plane 165 px+ for the whole 0.6 s flight,
+caught behind the dev's disc (squash 1.1 -> 1.0), trail gone 0.3 s after the catch. Labels fade over the last 12 px before a frame edge (no glyph
+cut in a pan); the code card and the round card/dial stay inside 16-524 css while the camera pans. Loop: camera back to T in 0.3 s, frame 0
+matched by 19.3 s (0.6 % of pixels differ, captions and light). "never seen" 78 px type on the outline's left foot; "+N below" pill from the
+first volley packet; frame-0 packets 94 px apart.
+
+## Direction lines (last-mile builder, 10 Dec; what this version does)
+1. Hook: frame 0 is the fault already running: photo packets fly into the phone's page, the dial counts "6 / 40" in brick, "40 photos." top left | Why: with the sound off anyone sees a page loading far more than they look at.
+2. Pacing curve: broken and fast 0-7.4 s (a packet every 0.12 s, then the volley), the fix slow and exact 7.5-11 s (one hop every 0.3 s), lazy calm 11-14 s, payoff 14.5-19 s (browsers, send) | Why: the waste feels rushed, the fix feels calm.
+3. Camera: #world only, stations T, B, D, C, B2, T5, P with slow-in, slow-out and a small settle; no free drift | Why: each move takes the eye to the next cause.
+4. Light and mood: a soft sand key from top left on a slate ground, a brick glow while broken, focus blue growing with the fix, the end dial lit with the rest in shadow | Why: colour tells broken from fixed.
+5. Type motion: a huge two-word headline per beat top left, the shelf growing for the two-line "Every / browser."; captions word by word, key words in the lead | Why: one thing to read at a time.
+6. Transitions: no cuts; the dial becomes the code card, the card shrinks back into the dial, the plate grows out of the dial | Why: one shared object carries the story.
+7. Sound moments: a tick per landing, volley whoosh and slam, a snap per lazy hop, a pop per near load, a tick per browser check, a paper swish for the send; silent from "dev" | Why: every sound is an event you see.
+8. Rewatch moment: about 8.7-10.4 s, the "lazy" token leaves the code and hops into the tiles below the fold, each draining on arrival | Why: the fix is seen working, not told.
+9. Payoff: the dial at "3.0 MB" with "was 12 MB" struck under it, sent to "your dev", then the loop back to frame 0 | Why: one number says the saving.
+
+STILLS CHECK: APPROVED (session_01AYvWRk813DUDUFeuWMGV1A, 2026-12-10): stills.mjs sheet on the fixed scene: SAFE ZONE ok, OVERLAP none, HOOK clear, TEXT CLEAR ok; end dial bright at 17.4 s (17.5 s crop pair review/web/showreel-65-lazy-v3.dial175.jpg); targets a, d, e, g hold on the stills.

@@ -5271,7 +5271,7 @@
  },
  "showreel-65-lazy-v3": {
   "channel": "web",
-  "postOn": "2026-12-10",
+  "postOn": "2026-12-11",
   "postAt": "14:00",
   "aiLabel": false,
   "about": "Why does the page load 40 photos you never see? Add loading=\"lazy\" to the images further down: each photo waits until you scroll near it.",
@@ -5318,6 +5318,6 @@
    "source": "plan",
    "wordsPerS": 2.4
   },
-  "hidden": true
+  "hidden": false
  }
 }

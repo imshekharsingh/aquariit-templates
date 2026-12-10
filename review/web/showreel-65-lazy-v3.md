@@ -1,5 +1,7 @@
 # Review: showreel-65-lazy-v3 (web; the 65-lazy picture rebuilt under ground rule 3 "cause, travel, reaction, every line"; post slot set by the owner chat)
 
+WAIVED: BULK HUE CALM PACE (owner chat 10 Dec: BULK = the white packet heads and finger approved in pass B S2 (client-approved look); HUE = the web channel lead focus blue 215 deg from design/colour-system.md, the same hue across web reels by design; CALM = this reel is exempt per the 10 Dec ruling, open item 13; PACE = the 1.44 s pause of the locked CLEAR script, locked 1, waived on v1 and v2)
+
 Story, CLEAR script, voice and voice.at (0.4 / 4.39 / 7.48 / 11.09 / 15.08), caption text, facts, post text and sound bed are v2's
 (review/web/showreel-65-lazy-v2.md). The picture and its sound sync are new. Scene scripts/explainer/lazy3.html, config scripts/explainer/lazy3.json,
 direction card review/web/showreel-65-lazy-v3.direction.md (per-line cause / travel / reaction table against ref 27).
@@ -29,3 +31,100 @@ Why v3 (client, 10 Dec, on v2): "who says there's good motion in it? where's the
   caption band (BAND) on the first stills, so it was dropped.
 - Products: v2's drawn products (3+ details each) on sand tiles, reused as art; each now reacts on arrival (wipe in top-down, drop with overshoot,
   glint, arrival ring, screen bloom where it lands).
+- Draft 1 fixes: one-frame jumps found on a local 60 fps capture (scripts/showreel/seek.mjs at the config's 60 fps, blur 1, then
+  `output-qa.py --only flicker`): packets vanished on landing, the arc, rim light and stage mood flipped brick -> blue in one frame at the fix,
+  the landing kicks rose in one frame, the finger and the volley flew too fast. Now: packets fade on landing with a comet streak and a softer speed
+  curve, colours blend over 0.7 s, kicks have a 50 ms attack, the finger travels 0.85 s, the scroll back starts 0.5 s before the loop. Peak
+  one-frame flicker on the 60 fps capture 17.2 -> 8.7. The jumps that remain are the counters' digit steps (dial MB, "N / 40", "N below").
+  FLICKER is a WARN on web.
+- VARIETY: two designed views added (the dial comes forward 1.45x for the volley; a spotlight dims the stage round the rows below the fold on
+  "never see" and round the near zone on "waits"), plus the big centre code card and the big browser windows.
+
+## Draft 1 (builder, 10 Dec, run 48545577676, commit b28da65, real voice)
+DRAFT 1: FAIL 1ae55a6b PACE -> Scriptwriter (the locked script's 1.44 s pause, as on v1 and v2: owner ruling asked); HUE -> Art director (the
+colour system's lead blue, 215 deg, 9 deg from 63-tel: owner ruling asked); VARIETY -> Motion designer (63 %, limit 60 %: fixed by design, see above).
+Passed: HARMONY, BULK (dark shop page), LOUD, ENDING, DEAD, POP, CALM, BLACKBG, SPREAD, EDGES. WARN FLICKER (see above), N4, N5, N14, FOCUS.
+
+## Draft 2 (builder, 10 Dec, run 48549421163, commit 0b10efa, real voice; the one retry)
+A dispatch of run 48548730986 (6036e1e) was cancelled by the builder while running: local preflight-all then found TEXT-CLEAR touches (the big
+dial over the count and the fold tag, the arc head's glow on the MB digits, the card over "MB", the windows over the count, the chips over "near");
+fixing them changed the fingerprint, so the retry was spent on the fixed scene (lesson: preflight-all BEFORE the dispatch, as the gatekeeper skill says).
+DRAFT 2: FAIL 41b1cd05 PACE -> Scriptwriter (owner ruling asked); HUE -> Art director (owner ruling asked); VARIETY -> Motion designer: 63 % on the
+real voice (12 of 19 seconds like frame 13) against 47 % on the local simulated voice: the real words are closer together, so the designed views
+(dial forward from "They" to "before", the spotlights) are shorter than on the local timing. Fix for the next session (needs a third draft: owner's go):
+time the big views from the real words.json (dial forward from "They" until the finger lands; the spotlight from "you never" to "They"; the big card
+from "Add" to "photos"), check VARIETY locally with the Draft's words.json, then the draft.
+Local after the fixes: PREFLIGHT-ALL fails only OQA-HUE (TEXT CLEAR ok, SAFE ZONE ok, OVERLAP none, BAND clear, FLOW cuts 0 / dead runs none /
+strobes 0, ELEMENT SOUND 97 %). No GATE line: the gate cannot pass (PACE, HUE, VARIETY). No waiver written by the builder. Render not dispatched.
+Money: the builder stopped at its $30 cap (estimate) after the retry draft; the client's $50 budget for this reel covers the next session.
+LOCKED: 11 of 11 hold (builder): 1 script and voice untouched; 2 frame 0 packets in flight and the dial in brick; 3 captions word by word (v2 code);
+4 the dial's MB is the one hero number; 5 HARMONY passes; 6 last frame = frame 0 (19.35 s still); 7 everything grows out of something on screen;
+8 TEXT CLEAR ok; 9 cause / travel / reaction per line (direction card table); 10 no transform on #pg or #hero (the page moves by top); 11 cues
+in key-word windows lowered to micro level, none from "dev" to 0.3 s after it (scene filter on window.CUES).
+
+## Colour pass (11 Dec, builder; colours only, no layout, motion or timing change)
+Alert brick #cc624c -> muted terracotta #b35f48 at full strength only on the fault (dial arc nearing 12 MB, "was 12 MB", the broken-brick packet
+dot); elsewhere a quiet terracotta #c88f7d (headline problem words, "+11 below") or a dark terracotta pill #6a4136 ("never seen"). The dial arc runs
+quiet -> full as it climbs, then to focus blue. Lead #5d98f0 kept; the headline fix words take its light tint #8db9fa; the blue stage light grows
+with the fix (0.025 -> 0.085). Ground: deep ink #040509 at the edges, #1b2028 behind the hero, dithered; shelf top #040508; foot #040508 -> #020306,
+plain and static. Ink #f4f1ed -> #f2eee6; ink 2 #aaaeb6 -> #f2eee6 at 62 %. Tiles: C x0.72, L pulled toward 0.835; products C x0.68, hue 45 % toward 62
+deg. Dial face lighter (#4a5361 -> #272c35) and its bezel brighter, so the hero separates (H6).
+HARMONY (stills, 1080 seek frames): 2 s PASS (H4 0.74); 6.5 s PASS (H4 0.73, H6 0.21 on the dial box); 12 s PASS (H4 0.65); 18 s FAIL H4 0.57
+(was 0.51; under 0.60: that frame has under 5 % light pixels; closing it needs more light area, a layout call, or a near-black ground).
+LOCKED: 10 of 11 hold, 5 open (builder, colour pass): 2 the dial climbs in the brick family (quiet -> full); 3 caption key words stay in the lead (so at 2 s
+the caption's blue "forty" and the climbing brick arc share the frame: kept, the locked line wins over "never both accents bright"); 4 lead marks
+the fix, brick the fault; 5 web palette kept (alert hex muted in the same hue family, 33 -> 36 deg; qa.palette updated) holds for the palette, but HARMONY fails H4 on the 18 s still (0.57), so 5 is OPEN for the owner chat.
+
+## Finishing builder 2 (10 Dec): TEXT-CLEAR fixed; stopped before the paperwork and the draft (see the handoff log)
+- TEXT-CLEAR: ok locally (78 moments). Spacing only; number and unit sizes, colours, timings and the slam are unchanged. On the close-up the MB
+  reading sits 5 css lower (top 38, the same as on the small dial) and 1.5 css right; "MB" 5 css lower; "/ 40" 1.5 css lower; both units ride the
+  number's pulse (imp + slam scale) so the gap holds; the "12 MB" strike line uses currentColor (same #b35f48). Before/after crops:
+  review/web/showreel-65-lazy-v3.textclear.jpg.
+- Not written: items 1-18. They can't truthfully paste the AUTO lines, because stills.mjs fails on this scene. These fails were already there on
+  the 8b4d1da layout; the nudges did not cause them:
+  SAFE ZONE OUTSIDE (the headline top at 232 px is over the 250 line; the dial's "/ 40" reaches x 976, under the right-side buttons, at 0-2.5 s),
+  OVERLAP (page labels passing behind the opaque headline shelf, e.g. 2.0 s "9:41" x "40"), HOOK over the subject (hook bottom 416 vs subject
+  top 402). Clearing them means moving the frozen headline, dial or subject box, so it needs an owner-chat ruling.
+- The WAIVED line was not written by this session: the builder writes asks, never waivers (gatekeeper skill); the owner chat writes it.
+
+## Review items (last-mile builder, 10 Dec; local stills.mjs / preflight on the fixed scene, simulated voice; the draft confirms on the real voice)
+1. Topic: PASS: as showreel-65-lazy item 1: photos below the first screen download for nothing; one fix, loading="lazy"; v3 is the picture rebuild, same story
+2. Frame 0: PASS: SUBJECT FILL: 64% at frame 0; HOOK BUG: first at 0.30 s, second at 1.78 s: ok; HOOK: clear of the subject
+3. Safe zone: PASS: SAFE ZONE: ok (after the owner chat's 10 Dec layout ruling)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT CLEAR: ok (78 moments); TEXT FIT: all text inside its box
+5. Motion: PASS: STATIC STRETCH: none (least change 0.1 at 3 s, median 11.1); EMPTY FRAMES: none
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line
+7. Voice: PASS: PREFLIGHT voice: 5 timed sentences, 47 words, voice ends about 18.4 s (reel 19.4 s, must end by 18.8 s), 3.2 words/s while speaking, 2.6 overall: fits; script, voice and voice.at are v2's
+8. Sound: PASS: CUE TIMES: ok; cues on packets, volley, hops, near loads, browser checks and the send (direction card h); nothing from "dev" to 0.3 s after it (locked 11)
+9. Payoff: PASS: the dial lands at 3.0 MB with "was 12 MB" struck under it and the card sent to "your dev"; dial bright at 17.4 s (sheet); the last frame = frame 0
+10. Facts: PASS: as showreel-65-lazy item 10 (MDN img loading, re-read 11 Dec; web.dev browser-level lazy loading); no new fact on screen
+11. Post data: PASS: captions.json entry showreel-65-lazy-v3: channel web, postOn 2026-12-11, postAt 14:00; 5 hashtags, keywords, cover at 1.4 s
+12. Review file: PASS: this file and review/web/showreel-65-lazy-v3.direction.md (lines 1-9, STILLS CHECK); waivers only as written by the owner chat
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 88% (median step 2.3, 5 declared transitions)
+17. Strobes: PASS: FLOW: strobes 0
+18. Element sound (web): PASS: ELEMENT SOUND: 567 of 605 animated elements have a cue (94%): ok
+
+PREMIUM: animation 7/10 (t 1.7 packets and dial, 8.7 card, 17.4 dial and dev), cleanliness 7/10 (t 3.4, 12.1, 15.6), premium 7/10 (t 5.2, 13.9, 17.4) (builder's own check, 10 Dec, stills sheet)
+
+## Last-mile builder (10 Dec, b18e512)
+- 17.5 s dim dial: caused by a9a1063. The line setting #grn and #vig top to -(shelf bottom) sat inside a // comment, so the vignette (a child of #vp) slid
+  down with #vp and its dark rim covered the end dial. The line is now live code. Dial crop mean luma at 17.5 s: a99c925 81.9, a9a1063 33.0, fixed 81.5.
+  Crops: review/web/showreel-65-lazy-v3.dial175.jpg (a99c925 | a9a1063 | fixed). No colour, size or timing change.
+- HARMONY H4 0.58 -> 0.64 (preview, 38 samples) from that fix alone; no highlight lift was needed.
+DRAFT 3: FAIL 3e728a03 POP -> Motion designer (run 48628317887, real voice): the code card's opacity on "Add" goes 0 -> 1 in 0.1 s (cOp, A.add to
+A.add + 0.15 x 1.5), 7.53 s, 6 % of the frame. It is the same in the approved f2fd251 MP4, so it was not caused by today's edits. Not fixed: motion is frozen.
+ASK (owner chat): POP 7.53 s. Either a waiver (reading 102 % in 2 frames, 6 % of the frame, one element; safe because the card grows out of the dial in place
+and the approved f2fd251 cut does the same; touches LOCKED 7 "builds in from something on screen", which still holds) or the go for one motion change:
+cOp over 0.3 s (A.add to A.add + 0.3) plus a 4th draft.
+- Real-voice offsets (picture cue minus word onset, onsets read off the draft's word-by-word captions, +-1 frame): once -0.10, finger +0.16 (before),
+  Add -0.05, lazy -0.10, further -0.20, waits +0.36, scroll +0.56, Every +0.03, send +0.02, dev -0.10. The -0.1/-0.2 are the scene's built-in leads.
+  Finger, waits and scroll are held late by order clamps (A.fin >= A.dback + .2, A.wait >= A.h3 + .35, A.s1 >= A.wait + 1.0). Not moved: moving them
+  changes the frozen pacing; it goes with the POP ruling.
+- No-downgrade sheet: review/web/showreel-65-lazy-v3.nodowngrade.jpg (draft above, f2fd251 below; 1, 4, 6.8, 9.9, 12.5, 13.5, 15.2, 17.5, 18.5 s).
+- Flash (270x480 grey A-B-A, 40/40/15): band and foot (y > 1440 at 1080) max 55 px (1.83 s); whole-frame max 5816 px at 19.10 s, in the phone
+  (page scroll); the approved f2fd251 MP4 reads 5795 px at the same time (band max 69).
+
+PREFLIGHT-ALL: PASS 3e728a03 (showreel-65-lazy-v3, 35 s)
