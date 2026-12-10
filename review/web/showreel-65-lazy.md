@@ -30,3 +30,9 @@ EXACT FIXES (no change to story or script):
 6. One accent per headline: in the payoff "3.0" stays #5b3ef0, "12" goes to #17181c at 45 % with a 4px strike (now red and violet fight in one line).
 7. Loop frame (19.1 s): no stray dash at the headline; it must equal frame 0's layout exactly.
 Motion: the push to the code card and its morph into the chip connect well; keep the group fixed on the centre axis during scroll steps so the balance holds.
+
+## Builder, 10 Dec morning: composition fixes + STYLE FRAME
+STYLE FRAME: review/web/showreel-65-lazy.style.png (1080 x 1920, payoff 15.7 s on the estimated voice). Scene now on PK.preset('web', 'light'); window.PK_PROBLEMS empty (palette, clutter, grid, motion).
+Fixes applied (review numbers): 1 map is a 2-colour diagram (first screen #2a2c31 .7, loaded-unseen #c0313a .3, placeholders #e3dfd7, lazily loaded #5b3ef0 .35); 2 one centre axis: phone + panel centred on x 50 %, headline placed by the preset's headline band (12.5-19.5 %), caption pill centred in the caption band (75.5-81.5 %; the review's 14 % / 82 % would break the safe area, the preset keeps the review's point), hero 20.5-74 %; 3 panel = second device: the phone's dark metal xl radius, rim and shadow, paper screen inside (6 px rim); 4 light caption pill (preset pk-cap), ink text, unspoken words 35 %, no blur on caption words; 5 product tiles one warm tint #fbfaf8 -> #f3efe9, product art at saturation 0.8; 6 payoff "3.0" violet, "12" ink 45 % with a 4 px strike; 7 loop: the hook headline is back by 19.1 s, the outgoing headline fades (no comma tail at the clip edge); last frame = frame 0.
+Also: Open Sans dropped (2 families: Sora + DM Mono); meter, bar and battery colours step ink -> red -> violet (palette steps only); heat glow and pulses on the alert / accent steps; count reads "10/40 photos" to fit the panel.
+Waiting for the owner chat: "STYLE FRAME: APPROVED <date>" (8/10+).
