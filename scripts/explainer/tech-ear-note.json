@@ -12,7 +12,7 @@
  "cover": 1.2,
  "palette": "black",
  "voice": {
-  "text": "What if your earbud case could take notes? The new Ear note case from Nothing has a record button. Press it, and two mics pick up voices up to sixteen feet away. Then the Essential app turns the recording into text. You just listen, and every word gets written down.",
+  "text": "What if your earbud case could take notes? The new Ear note case, from Nothing, has a record button. Press it, and two mics pick up voices up to sixteen feet away. Then the Essential app turns the recording into text. You just listen, and every word gets written down.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.8,
@@ -22,13 +22,6 @@
    6.9,
    11.0,
    14.28
-  ],
-  "speeds": [
-   null,
-   0.9,
-   null,
-   null,
-   null
   ]
  },
  "qa": {
