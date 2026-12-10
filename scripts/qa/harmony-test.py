@@ -1,6 +1,6 @@
 """Test of the HARMONY check (scripts/qa/harmony.py; design/colour-system.md section 6). Part of npm run check (numpy only).
 Fixtures: scripts/qa/harmony-fixtures.npz = the colour study's stills (design/colour-study-10dec.jpg sources) at 270 x 480, made with Pillow BOX:
-  web_after  review/web/showreel-65-lazy-v2.regrade.jpg          tech_after review/tech/showreel-tech-ear-note-v2.regrade.jpg
+  web_after  review/web/showreel-65-lazy-v2.regrade-study.jpg         tech_after review/tech/showreel-tech-ear-note-v2.regrade.jpg
   c3_after   review/c3/showreel-c3-map-heads-up-v2.regrade.jpg   web_before review/web/showreel-65-lazy-v2.t00.0.jpg (v2 at 0.0 s)
   c3_before  review/c3/showreel-c3-map-heads-up-v2.style.png (the cream v2 style frame)
 When Pillow is installed the sources are read again and must give the same verdicts. Run: python3 scripts/qa/harmony-test.py"""
@@ -19,7 +19,7 @@ def run(frame, ch, pal=None):
 def failed(d): return {k for k, v in d['ok'].items() if not v}
 
 FX = dict(np.load(os.path.join(HERE, 'harmony-fixtures.npz')))
-SRC = {'web_after': 'review/web/showreel-65-lazy-v2.regrade.jpg', 'tech_after': 'review/tech/showreel-tech-ear-note-v2.regrade.jpg',
+SRC = {'web_after': 'review/web/showreel-65-lazy-v2.regrade-study.jpg', 'tech_after': 'review/tech/showreel-tech-ear-note-v2.regrade.jpg',
        'c3_after': 'review/c3/showreel-c3-map-heads-up-v2.regrade.jpg', 'web_before': 'review/web/showreel-65-lazy-v2.t00.0.jpg',
        'c3_before': 'review/c3/showreel-c3-map-heads-up-v2.style.png'}
 try:

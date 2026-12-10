@@ -63,8 +63,11 @@ def main(cfg_path, wav_path, words_path):
         pa = np.concatenate(pa); lead = 0.0
         if gap or at:   # spoken one sentence at a time: trim the model's own silence (40 ms kept before, 90 ms after) so the pause is the gap
             env = np.convolve(np.abs(pa), np.ones(240) / 240, 'same'); nz = np.flatnonzero(env > .004 * env.max())
-            if len(nz):
-                i0, i1 = max(0, nz[0] - 960), min(len(pa), nz[-1] + 2160); lead = i0 / 24000; pa = pa[i0:i1]
+            if len(nz):   # 10 Dec 2026 (tech ear-note v2: "written" heard as "writ."): the start is found as before (word times unchanged); the end looks
+                # down to 0.05 % of peak (-66 dB), keeps 150 ms after it and fades the last 40 ms, so a soft "-ten" survives
+                nt = np.flatnonzero(env > .0005 * env.max()); last = max(nz[-1], nt[-1])
+                i0, i1 = max(0, nz[0] - 960), min(len(pa), last + 3600); lead = i0 / 24000; pa = pa[i0:i1].copy()
+                f = min(960, len(pa)); pa[-f:] *= .5 * (1 + np.cos(np.linspace(0, np.pi, f)))
         for w in pw: words.append({'w': w['w'], 's': round(off + max(0, w['s'] - lead), 3), 'e': round(off + max(0, w['e'] - lead), 3)})
         audio.append(pa); off += len(pa) / 24000
         if at: print(f'voice: sentence {n + 1} at {off - len(pa) / 24000:.2f}-{off:.2f} s: {part}')

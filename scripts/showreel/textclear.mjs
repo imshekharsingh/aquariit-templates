@@ -11,6 +11,7 @@ import { resolve, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { collectDom } from './layout.mjs';
 import { simWords } from './flow.mjs';
+import { HIDE, hideText, showText } from './textclear-hide.mjs';
 const { chromium } = createRequire(process.env.PW_FROM || join(process.cwd(), 'node_modules/'))('playwright');
 const a = process.argv.slice(2), at = (k, d) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
 const cfg = JSON.parse(readFileSync(a[0], 'utf8')), out = resolve(a[1]);
@@ -36,17 +37,16 @@ else {
 }
 // a 3D scene (WebGL on a software GPU) takes seconds a moment: it is looked at every 0.5 s unless --step says otherwise
 if (kit && !a.includes('--step')) { const t0 = Date.now(); await seek(1); await seek(2); if ((Date.now() - t0) / 2 > 700) step = .5; }
-const HIDE = 'body *:not([data-subject]):not([data-subject] *):not([data-ui]):not([data-ui] *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}svg text{fill:transparent!important;stroke:none!important}';
 const samples = [], waive = (await p.evaluate(() => window.TEXTCLEAR_OK || [])) || [];
 let i = 0;
 for (let t = 0; t <= total - .05; t = +(t + step).toFixed(3), i++) {
-  await p.evaluate(() => { window.__noText = false; const s = document.getElementById('__tc'); if (s) s.remove(); });
+  await p.evaluate(showText);
   await p.evaluate(() => { window.__ft = 0; });
   await seek(t);
   await p.evaluate(() => { window.__ftNow = window.__ft || 0; });
   const boxes = await p.evaluate(`(${collectDom})()`).then((r) => r.texts);
   await p.screenshot({ path: join(out, `A_${i}.png`), type: 'png' });
-  await p.evaluate((css) => { window.__noText = true; const s = document.createElement('style'); s.id = '__tc'; s.textContent = css; document.head.appendChild(s); }, HIDE);
+  await p.evaluate(hideText, HIDE);
   // the second render is only needed when the frame holds text that is not in the page (3D figures, canvas text drawn during that render)
   if (!kit || await p.evaluate(() => (window.__figs || []).some((f) => f.userData.on()) || window.__ftNow > 0)) await seek(t);
   await p.screenshot({ path: join(out, `B_${i}.png`), type: 'png' });
