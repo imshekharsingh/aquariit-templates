@@ -36,3 +36,15 @@ Weak points (builder's honest read): (1) Source: the two Levine papers could not
 
 GO: owner chat, 2026-12-08 (the client approved the week's action plans; Turns Out Thu 10 row, design/week-plan-2026-12-09.md)
 STILLS CHECK: PENDING (builder looked at both sheets, 9 Dec evening: review/c3/showreel-c3-map-heads-up.stills.jpg, 12 beat frames at 270 x 480 at estimated real-voice times; review/c3/showreel-c3-map-heads-up.detail.jpg, 1:1 crops of 1080-wide frames of every entrance at start, middle and end, the puck at every pose, every text block; fixed after the first look: rings enlarged so they no longer hide the arrows, the map's puck enlarged, the heading cone moved under the hedge, sweeps made visible on the light print, the hook no longer clipped on the push). Waiting for the owner chat's CLEAR on the script, the VISUAL GRADE and DETAIL STILLS: APPROVED before draft 1.
+
+UPDATE 10 Dec (builder, after the composition review and the approved style frame; these targets replace the older numbers above where they differ):
+- Grid: headline left edge, sign and park share x 9-91 % (49-491 css). Headline top y 12.5 % ("Why does this map send you" Instrument Serif 72 px at 1080, "wrong" italic 176 px); end line "Turn the map" 84 px, "your way." italic cobalt 176 px.
+- Sign: 442 x 224 css (82 % wide), y 27.9-51.3 %, 8 px bezel at 1080 in #2e3136, radius 24; print 434 x 216 css; post #2e3136. Park plane 442 x 190 css, y 53.3-73.1 %, radius 24, the same 2-layer shadow (0 18px 36px rgba(23,21,15,.18) plus a contact shadow).
+- Caption pill on the cream ground at y 75.6-81.5 % (#fbf7ee, 1 px rgba(23,21,15,.12), ink text 68 px, unspoken words 35 %, the spoken word underlined cobalt); never over the art.
+- Walker puck r 22 css (44 px at 1080, about 2x), map puck 26 css on screen; rings r 56 / 74 clear the arrow tips; the walker stops at x 416 css so its arrow ends 44 px (1080) inside the fence.
+- Accents: vermilion = wrong, cobalt = right; the lamps and the lit path are cobalt at 25 %. No amber.
+- Camera: pushes to z 1.04 with the focal point on the sign (6 %+ side margins, headline and park stay clear of the safe zone and caption band).
+- The print shrinks while it turns so the whole park stays inside the frame (fit at every angle); map labels fade to 10 % mid-turn.
+- "Facing south" chip above-right of the puck (x 62-88 %, y 52-56 %), off the caption band.
+- DECLARED FAST MOVE (loop whip): DUR-0.7 to DUR-0.1 s (16.7-17.3 s at DUR 17.4) the camera pans to the next sign (frame 0) in 0.6 s; sideways motion smear only from 16.85 to 17.15 s (0.3 s). No other frame shows smear. The bump shake 1.12-1.62 s stays declared.
+- Headline always on: the hook holds until the end line arrives (swap 0.35 s), the end line words rise 12 px each in a 0.5 s stagger.

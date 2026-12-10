@@ -71,3 +71,12 @@ Also: the caption is the preset's pill in its band (71.5-77 %), the transcript r
 STYLE FRAME: review/tech/showreel-tech-ear-note.style.png (t 17.3 s, the payoff: transcript card with the tick above the case, "Written.", caption "gets written down."). Waiting for the owner chat's score.
 STYLE FRAME round 2 (owner chat 7.5/10 fixes): red only on the REC pill dot, the RECORD dot, the headline's full stop and the caption's spoken word (transcript keywords #f2efed bold over body text at 75 %, the check and the REC pill rim neutral, mic rings red only while recording, off once the text is written); the A/S/L column slides out left in the payoff beat and back for the loop.
 SCRIPT (owner chat CLEAR with one change, applied): What if your earbud case could take notes? The new Ear note case from Nothing has a record button. Press it, and two mics pick up voices up to sixteen feet away. Then the Essential app turns the recording into text. You just listen, and every word gets written down.
+STYLE FRAME: APPROVED 2026-12-10 (owner chat, 8/10)
+SCRIPT: CLEAR 2026-12-10 (owner chat)
+
+## STILLS CHECK (builder, 10 Dec)
+Carry-forward applied: kicker, headline, case, card and caption all on the centre axis (x 50 %), one grid line; the headline's closing mark is the only red in the title ("Notes?", "16 ft.", "Text.", "Written."). The speaker column shrinks in place in the payoff (it left the safe zone when it slid).
+Sheets: review/tech/showreel-tech-ear-note.stills.jpg (29 frames) and .detail.jpg (16 rows of 1:1 crops at 1080, start / middle / end of every move: the word lane and dissolve, the case build, the title swap, lid, buds, lid shut, tap and red dot, mics, arcs and the word into the mic, the card sliding out and the case stepping back, the morph, rows 3-4, the tick, the caption pill and kicker, the loop).
+Local: EMPTY FRAMES none, STATIC STRETCH none, SUBJECT FILL 57 %, TEXT FIT ok, SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear, SUBTITLES ok, FLOW cuts 0 / dead runs none / strobes 0, ELEMENT SOUND 100 %, PK_PROBLEMS empty.
+COMPOSITION (builder, per beat, as one poster): hook 7.5 (case hero, one word lane, title, pill); open 8 (lid and buds the only motion, no words); record 7.5 (red dot, rings, two arcs; one word in the lane); text 8 (card hero over the smaller case); payoff 8 (style frame). Weakest: the record beat, where a red-outlined word crosses the long arc for about 0.5 s.
+Waiting for: DETAIL STILLS approval, then draft 1.
