@@ -151,3 +151,16 @@ REGRESSION: 18.27-18.35 s (5 frames at 60 fps, 0.08 s): a slate panel with a dot
 Also seen (not new in the final, missed in the draft round): 16.2-16.5 s, stepped ghost copies of the chip panel trail right of the dial as it folds in; f2fd251 has none. For v4 if not fixed with the item below.
 FIX (1 item): 1. 18.27-18.35 s: find the layer that draws the dot-grid slate panel behind the dial (x 500-1030, y 440-720) and keep it hidden or off-screen through the payoff hold until the loop starts (18.8 s); check the fix at 60 fps frame by frame, then a 2nd render (owner chat's go). -> Motion designer
 CRITIC: NOT READY (v1): a 0.08 s panel blink behind the dial at 18.27-18.35 s on the payoff hold, new in the final render (not in the draft or f2fd251). Detail: see FINAL REVIEW above.
+
+## Motion designer, blink fix (11 Dec, branch claude/lazy-v3-blinkfix)
+- Root cause (both faults): the grain canvas #grn and the kit's light canvas #km-lights are GPU-composited layers under the whole scene, so Chromium
+  split everything painted over them into "Overlap" squashing layers (CDP layer tree at 16.3 s: 7 overlap layers). CI's Chromium (Playwright 1.56.1)
+  repainted those layers late: stale copies of the plate and its windows trail right of the dial at 16.2-16.5 s (draft and final) and an old tile of the
+  dot-grid ground (#gnd) blinks behind the dial at 18.27-18.35 s (final, 60 fps). f2fd251 was captured locally on a newer Chromium, so it never showed them.
+- Fix (scene only): both canvases draw the same pixels every frame (grain once, the light held still), so once drawn each is swapped for an <img> of
+  its own pixels (same id, class, style) before html[data-ready]. Layer tree after: no canvas and no overlap layers (only band, foot, caption, as before).
+- No downgrade: before vs after at 0, 1.4, 3.2, 5.6, 7.55, 10.6, 13.0, 16.3, 17.5, 18.3, 19.1 s (1080 px): mean diff 0.11-0.25 of 255; at most 148 px
+  over 8 (edge anti-aliasing). No look, colour, layout, size, timing or sound change.
+- 60 fps through seek.mjs (part 3/3 as CI, 3 sub-frames): 18.0-18.9 s blink box (x 500-1030, y 440-720) p95 luma 42-43, max frame step 1.0; 16.0-16.8 s
+  clean. 30 fps --draft path clean in both windows. Local Chromium did not show the faults before the fix either, so the proof on CI's Chromium is the
+  Draft below and the next render. Sheet: review/web/showreel-65-lazy-v3.blinkfix.jpg (CI draft 16.0-16.8 before; after: 60 fps 16.0-16.8, 18.0-18.9; 30 fps both).
