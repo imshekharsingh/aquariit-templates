@@ -1269,14 +1269,14 @@ var PK = (function(){
     // ---- the premium kit: entrances from objects, sweeps, pulses (each writes its own soft swish and tick) ----
     PK.pulse($('num'), A.bug2, { color: 'rgba(204,98,76,.5)', width: 2 });
     PK.sweep($('pnl'), A.swp1, { d: .8, alpha: .5 });
-    PK.sweep($('phone'), 2.2, { d: .8, alpha: .35 }); PK.sweep($('phone'), A.unseen + .1, { d: .8, alpha: .35 }); PK.sweep($('pnl'), A.h3 + .1, { d: .8, alpha: .45 }); PK.sweep($('phone'), A.h4 + 1.8, { d: .8, alpha: .35 });   // fix 2: a light sweep across the frames as the pair turns                                                     // "download": a light reads the panel
+    PK.sweep($('phone'), 2.2, { d: .8, alpha: .35 }); PK.sweep($('scr'), A.unseen + .1, { d: .8, alpha: .35 }); PK.sweep($('pnl'), A.h3 + .1, { d: .8, alpha: .45 }); PK.sweep($('scr'), A.h4 + 1.8, { d: .8, alpha: .35 });   // fix 2: a light sweep across the frames as the pair turns                                                     // "download": a light reads the panel
     A.pu = PK.growFrom($('mm'), $('pu'), { at: A.unseen, d: .75, from: [.5, .62], s0: .1, out: A.fix - .75, outD: .5 });   // "34 never seen" grows out of the unseen part of the map
     A.cd = PK.growFrom($('phone'), $('code'), { at: A.card, d: .8, from: [.6, .5], s0: .08 });           // the code card grows out of the phone
     PK.sweep($('code'), A.lz - .1, { d: .8, alpha: .14 });                                                  // "lazy": one light across the card
     A.ch = PK.morph($('code'), $('chip'), { at: A.mo, d: .75, r0: 24, r1: 10, ease: IO });   // in-out: the card's crossfade starts gently (draft 1 POP at the morph's first frames)   // the card becomes the chip on the panel
     PK.fx($('chip'), function(t){ return t < A.loop ? null : { o: 1 - IO(P(t, A.loop, A.loop + .45)) }; });   // the chip leaves on the loop
     PK.pulse($('chip'), A.fix + .05, { color: 'rgba(93,152,240,.6)', width: 2 });
-    PK.sweep($('phone'), A.steps[0] - .05, { d: .8, alpha: .12 });                                         // "each photo": one light across the phone
+    PK.sweep($('scr'), A.steps[0] - .05, { d: .8, alpha: .12 });                                         // "each photo": one light across the phone
     A.pwk = PK.growFrom($('num'), $('pw'), { at: A.pw, d: .75, from: [.5, .9], s0: .1 });
     PK.fx($('pw'), function(t){ return t < A.loop ? null : { o: 1 - IO(P(t, A.loop, A.loop + .4)) }; });   // fades on the loop (no travel over the chip)   // "-75 % less data" grows out of the meter
     PK.sweep($('pnl'), A.sw2, { d: .8, alpha: .45 });

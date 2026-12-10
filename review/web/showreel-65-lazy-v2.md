@@ -323,4 +323,4 @@ What keeps it from 8: the 2-frame glitch and the hook. The colour itself is now 
 3. Caption pill: sized to the spoken words, grows with each one (centred, widens 0.06 s ahead of the word's fade-in, no word before its voice.at); symmetric padding; sheets review/web/showreel-65-lazy-v2.hook6fps-0-3.jpg. Never more than about 20 % empty for 0.1 s.
 DRAFT: PASS 13c25a2d (real voice; HARMONY PASS H1 97 %, H3 2.7 %; DEMO PASS; CALM PASS 2.8 % / 4.8 %; LOUD PASS); PREFLIGHT-ALL: PASS 13c25a2d.
 LOCKED: 12 of 13 hold (11 still breaks for the glitch frames, item 1). Optional H7 warm-key lift not done.
-PREFLIGHT-ALL: PASS bd11daba (showreel-65-lazy-v2, 38 s)
+PREFLIGHT-ALL: PASS cabf7581 (showreel-65-lazy-v2, 38 s)
