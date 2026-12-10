@@ -3123,3 +3123,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - review/web/showreel-65-lazy-v2.md: owner chat ruling line under LOCKED (4, 5, 12 keep their meaning; hexes move); builder notes; HUE still fires (the blue lead is 9 deg from 63-tel), waiver kept as written, ASK to the owner chat.
 - review/web/showreel-65-lazy-v2.regrade.jpg is now the before | after sheet; the colour study's still moved to .regrade-study.jpg (scripts/qa/harmony-test.py reads it there).
 - Lessons: (1) LOOK counts "dark" as luma under 0.08: a slate key across the whole ground drops the dark share (44 % -> 29 %); pool the key behind the hero. (2) The DEMO saturation floor fails a harmonised reel until the HARMONY change is on the branch: merge main first.
+
+## 10 Dec 2026, night - tooling: TEXT-CLEAR keeps the subject's own text (scripts/showreel/textclear.mjs)
+- Bug: picture B's hide rule set color / -webkit-text-fill-color transparent on every non-exempt element; both inherit, so a hidden ancestor of [data-subject] (or [data-ui]) also blanked the subject's labels and TEXT-CLEAR reported false hits (found on showreel-tech-ear-note-v2's case face).
+- Fix: the style and the page step moved to scripts/showreel/textclear-hide.mjs: exempt subtrees get -webkit-text-fill-color: currentColor back, and each exempt root's colour as drawn in picture A is pinned while B is taken. SVG text is still left out everywhere, as before.
+- Test: scripts/qa/textclear-subject-test.mjs (in npm run check): a subject whose parent is hidden keeps its label in B, an overlay caption still goes; the browser case runs where Playwright is found, else only the style is checked (CI has no Playwright). Fails on the old rule.
+- The scene workaround in tech-ear-note-v2 (#case,#case *{-webkit-text-fill-color:currentColor}) is now redundant; left in place (no scene change, no new draft).
