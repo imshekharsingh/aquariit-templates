@@ -2997,3 +2997,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Client: the account's D1 limit was reached. Cause: the Worker's 2-minute cron logged every run to cron_log and then ran DELETE ... WHERE at < x with no index on "at", scanning the whole 14-day log (about 10,000 rows) 720 times a day: about 7 million rows read a day, over the free 5 million.
 - Fix (src/worker.js): index cron_log(at); prune once an hour instead of every run; keep 3 days instead of 14. Expected reads from the cron log drop to a few thousand rows a day.
 - While the limit is hit, D1 reads fail: the Growth figures, post reminders and the collector's saves can fail until the daily reset (00:00 UTC, 05:30 IST).
+
+## 10 Dec 2026 - reviewer, showreel-65-lazy draft pass
+- Judged the draft of run 48456196850 on frames against the direction card and mini-ports: PREMIUM 6/10, COMPOSITION 7/10, DRAFT REVIEW: FIX (5 items) in review/web/showreel-65-lazy.md. Pass 2 (final) waits for the owner chat's message.
+- `npm run check` ran every test green here but ended with `html-validate: not found` (the tool is not installed in this session), so that last step did not run.
