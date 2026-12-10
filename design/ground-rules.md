@@ -20,6 +20,16 @@ brief or review note that conflicts with them is changed, not followed.
 - No stills-only approvals. Stage OPENING: a 3-second clip where the hero builds itself part by part from frame 0 and the problem reads by 1 s,
   watched at phone size next to the reference. The full reel is built only after "OPENING: APPROVED".
 - Every object enters from something on screen and comes alive (moves, lights, reacts) when its word is spoken; nothing sits still and unexplained.
+- **Detail baseline (client, 10 Dec):** "the lamps light up in turn as the route reaches them; captions rise in word by word as they're spoken - this
+  level of detail should be baseline, anything more detailed from this level is improvement". So, in every reel, on every channel:
+  (a) cause and reaction in sequence: when something travels (a route, a dot, a press, a signal), each object it reaches reacts in turn on arrival
+  (within 2 frames), never all at once and never before it is reached;
+  (b) live captions: each word rises in at its own spoken onset (within 1 frame of voice.at), never shown before it is spoken; the key word lands in
+  the lead colour. Line-by-line captions are below the bar.
+  A reel without both is not at the baseline. Only detail beyond this counts as an improvement.
+- **Restraint (client, 10 Dec, on tech v2):** "make sure we are not overdoing anything which makes things worse than fixing it". More motion, glow
+  or detail is not better by itself: every added move has a cause on screen, glow never blurs an outline or the text, and the calm and flicker
+  checks still hold. The critic names anything overdone at OPENING and DRAFT as a fix, the same as anything missing.
 
 ## 4. Colour has depth
 - No flat grey grounds and no drained objects. One lead colour plus one support colour that suits it, used with a strong value range.

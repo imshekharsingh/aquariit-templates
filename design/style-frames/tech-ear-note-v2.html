@@ -1,0 +1,284 @@
+<!doctype html>
+<!-- Style frame, tech showreel-tech-ear-note-v2 (Art director, 10 Dec 2026). The RECORD beat (about 8.6 s): the v2 look the builder matches.
+     A still only: no motion here. Render: node design/style-frames/shoot.mjs (Playwright, 1080 x 1920). Every value is a target in
+     review/tech/showreel-tech-ear-note-v2.direction.md (section "Look targets"). Case geometry is the locked v1 geometry. -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground-edge:#0d1016; --ground-mid:#171c25; --pool-warm:#2e2924;
+    --lead:#ff5a4e; --support:#7fb2ff; --key:#ffd9a8; --fill:#a8c8ff; --ink:#f2efed;
+  }
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--ground-edge)}
+  svg{display:block}
+  .t{font-family:Sora,system-ui,sans-serif}
+  .m{font-family:'DM Mono',ui-monospace,monospace}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- ground: blue-graphite with a warm key pool upper left of the case and a lit floor -->
+  <radialGradient id="gPool" cx="0.44" cy="0.47" r="0.62">
+    <stop offset="0" stop-color="#3b322a"/><stop offset="0.4" stop-color="#1f222b"/><stop offset="1" stop-color="#0d1016"/>
+  </radialGradient>
+  <radialGradient id="gFloor" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#8f7660" stop-opacity="1"/><stop offset="0.45" stop-color="#3e3a40" stop-opacity="0.8"/><stop offset="0.8" stop-color="#1f2430" stop-opacity="0.5"/><stop offset="1" stop-color="#0d1016" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gCool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#7fb2ff" stop-opacity="0.16"/><stop offset="1" stop-color="#7fb2ff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gVig" cx="0.5" cy="0.47" r="0.75">
+    <stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/>
+  </radialGradient>
+
+  <!-- case body: warm key upper left, cool shaded right and bottom -->
+  <linearGradient id="gBodyV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ece6dd"/><stop offset="0.45" stop-color="#c9c5c0"/><stop offset="0.85" stop-color="#8d93a0"/><stop offset="1" stop-color="#5a6272"/>
+  </linearGradient>
+  <linearGradient id="gBodyH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.22"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#4a5f80" stop-opacity="0.38"/>
+  </linearGradient>
+  <filter id="fBrush" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.42" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0.9 0 -0.38"/>
+  </filter>
+  <filter id="fGrain" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+  </filter>
+
+  <!-- smoked lid: cool glass, warm specular on the front edge -->
+  <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a5262"/><stop offset="0.5" stop-color="#2b313d"/><stop offset="1" stop-color="#1a1e26"/>
+  </linearGradient>
+  <linearGradient id="gLidSpec" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.13"/><stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gLidCool" gradientUnits="userSpaceOnUse" x1="560" y1="900" x2="950" y2="760">
+    <stop offset="0" stop-color="#7fb2ff" stop-opacity="0"/><stop offset="0.6" stop-color="#7fb2ff" stop-opacity="0.08"/><stop offset="1" stop-color="#7fb2ff" stop-opacity="0.11"/>
+  </linearGradient>
+  <radialGradient id="gLidKey" gradientUnits="userSpaceOnUse" cx="300" cy="780" r="300">
+    <stop offset="0" stop-color="#ffe9cc" stop-opacity="0.025"/><stop offset="1" stop-color="#ffe9cc" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gRimTop" gradientUnits="userSpaceOnUse" x1="400" y1="0" x2="720" y2="0">
+    <stop offset="0" stop-color="#ffe3c0" stop-opacity="0.75"/><stop offset="1" stop-color="#a8c8ff" stop-opacity="0.45"/>
+  </linearGradient>
+  <linearGradient id="gBud" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+  </linearGradient>
+
+  <!-- buttons -->
+  <linearGradient id="gBtnDown" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#16181d"/><stop offset="1" stop-color="#2a2d34"/>
+  </linearGradient>
+  <linearGradient id="gBtnUp" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a3d45"/><stop offset="1" stop-color="#202329"/>
+  </linearGradient>
+  <radialGradient id="gLed" cx="0.4" cy="0.35" r="0.7">
+    <stop offset="0" stop-color="#ffd2cc"/><stop offset="0.35" stop-color="#ff5a4e"/><stop offset="1" stop-color="#b8261c"/>
+  </radialGradient>
+
+  <!-- mic grille -->
+  <pattern id="pHoles" width="14" height="14" patternUnits="userSpaceOnUse" x="223" y="1003">
+    <rect width="14" height="14" fill="#7d828c"/><circle cx="7" cy="7" r="3.75" fill="#07080b"/><path d="M4 10.2 A3.75 3.75 0 0 0 10.2 9.6" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  </pattern>
+  <linearGradient id="gBezel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff5e8"/><stop offset="0.5" stop-color="#9a9da5"/><stop offset="1" stop-color="#4d5566"/>
+  </linearGradient>
+  <radialGradient id="gMicFloor" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#3a2a2a"/><stop offset="1" stop-color="#17181d"/>
+  </radialGradient>
+
+  <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="b6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="b24" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="b60" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="60"/></filter>
+
+  <clipPath id="cBody"><path d="M130 905 H950 V1210 Q950 1300 860 1300 H220 Q130 1300 130 1210 Z"/></clipPath>
+  <clipPath id="cLid"><path d="M130 830 Q130 760 200 760 H880 Q950 760 950 830 V900 H130 Z"/></clipPath>
+  <linearGradient id="gFloorFade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="mRefl" maskUnits="userSpaceOnUse" x="0" y="1304" width="1080" height="200"><rect x="100" y="1304" width="880" height="190" fill="url(#gFloorFade)"/></mask>
+</defs>
+
+<!-- ============ BACK LAYER (darker, softer: parallax 1) ============ -->
+<rect width="1080" height="1920" fill="url(#gPool)"/>
+<!-- back wall / floor meet: a soft horizon behind the case -->
+<ellipse cx="530" cy="1345" rx="560" ry="270" fill="url(#gFloor)"/>
+<ellipse cx="500" cy="1322" rx="430" ry="70" fill="#ffd9a8" opacity="0.10" filter="url(#b24)"/>
+<!-- floor plane edge: a faint lit line where the table ends -->
+<path d="M0 1215 Q540 1190 1080 1215" stroke="#7fb2ff" stroke-opacity="0.10" stroke-width="1" fill="none"/>
+<!-- cool fill from the right (support colour as light) -->
+<ellipse cx="1010" cy="900" rx="420" ry="620" fill="url(#gCool)"/>
+<!-- bokeh, out of focus (blur on fills only, never on an outline) -->
+<g filter="url(#b12)" opacity="0.9">
+  <circle cx="150" cy="470" r="34" fill="#ffd9a8" opacity="0.10"/>
+  <circle cx="930" cy="560" r="46" fill="#7fb2ff" opacity="0.12"/>
+  <circle cx="860" cy="410" r="22" fill="#7fb2ff" opacity="0.10"/>
+  <circle cx="240" cy="1520" r="40" fill="#7fb2ff" opacity="0.07"/>
+  <circle cx="980" cy="1180" r="28" fill="#ffd9a8" opacity="0.08"/>
+</g>
+
+<!-- ============ TOP ZONE: kicker + headline ============ -->
+<text x="540" y="262" text-anchor="middle" class="m" font-size="26" letter-spacing="3.5" fill="#f2efed" fill-opacity="0.72">NOTHING · EAR (NOTE) + ESSENTIAL</text>
+<g class="t" text-anchor="middle">
+  <text x="540" y="430" font-weight="800" letter-spacing="-4"><tspan font-size="120" fill="#f2efed">Up to </tspan><tspan font-size="184" fill="#f2efed">16 ft</tspan><tspan font-size="184" fill="#ff5a4e">.</tspan></text>
+</g>
+
+<!-- ============ SPEAKERS (A, S active, L) ============ -->
+<g class="m" font-size="24" text-anchor="middle" font-weight="500">
+  <circle cx="132" cy="560" r="32" fill="#1c2029" stroke="#a8c8ff" stroke-opacity="0.35" stroke-width="2" opacity="0.55"/><text x="132" y="569" fill="#f2efed" opacity="0.55">A</text>
+  <circle cx="132" cy="640" r="44" fill="#ff5a4e" opacity="0.16" filter="url(#b6)"/>
+  <circle cx="132" cy="640" r="32" fill="#2a1d1f" stroke="#ff5a4e" stroke-width="3"/><circle cx="131" cy="639" r="30" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/><text x="132" y="649" fill="#f2efed">S</text>
+  <circle cx="132" cy="720" r="32" fill="#1c2029" stroke="#a8c8ff" stroke-opacity="0.35" stroke-width="2" opacity="0.55"/><text x="132" y="729" fill="#f2efed" opacity="0.55">L</text>
+</g>
+
+<!-- a word on its way in: outline chip in the lane, then the red dot it becomes -->
+<g class="t" font-size="34" font-weight="600" text-anchor="middle">
+  <rect x="404" y="640" width="168" height="62" rx="31" fill="none" stroke="#f2efed" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="488" y="682" fill="#f2efed" fill-opacity="0.8">tonight</text>
+</g>
+<circle cx="742" cy="618" r="22" fill="#ff5a4e" opacity="0.35" filter="url(#b6)"/>
+<circle cx="742" cy="618" r="9" fill="#ff5a4e"/>
+
+<!-- ============ HERO LAYER (parallax 1.5) ============ -->
+<!-- floor reflection of the case (faint, fades in 190 px) -->
+<g mask="url(#mRefl)" opacity="0.22"><g filter="url(#b2)"><g transform="translate(0 2608) scale(1 -1)">
+  <path d="M130 905 H950 V1210 Q950 1300 860 1300 H220 Q130 1300 130 1210 Z" fill="#c9c5c0"/>
+  <rect x="302" y="1131" width="258" height="86" rx="43" fill="#2a2d34"/><rect x="584" y="1126" width="196" height="86" rx="43" fill="#2a2d34"/>
+</g></g></g>
+<!-- 3-layer contact shadow: wide ambient, mid, tight dark core -->
+<ellipse cx="540" cy="1318" rx="470" ry="46" fill="#000" opacity="0.45" filter="url(#b24)"/>
+<ellipse cx="540" cy="1306" rx="420" ry="18" fill="#000" opacity="0.6" filter="url(#b6)"/>
+<ellipse cx="540" cy="1301" rx="395" ry="6" fill="#000" opacity="0.85" filter="url(#b2)"/>
+<!-- rubber feet -->
+<rect x="240" y="1296" width="90" height="9" rx="4" fill="#0c0d10"/><rect x="750" y="1296" width="90" height="9" rx="4" fill="#0c0d10"/>
+
+<!-- edge glow behind the silhouette: support blue on the cool side, warm on the key side (12 css = 24 px, 20-26 %) -->
+<path d="M130 830 Q130 760 200 760 H880 Q950 760 950 830 V1210 Q950 1300 860 1300 H220 Q130 1300 130 1210 Z" fill="none" stroke="#7fb2ff" stroke-width="24" opacity="0.24" filter="url(#b12)" transform="translate(10 -4)"/>
+<path d="M130 1100 V830 Q130 760 200 760 H560" fill="none" stroke="#ffd9a8" stroke-width="22" opacity="0.2" filter="url(#b12)"/>
+
+<!-- body -->
+<g clip-path="url(#cBody)">
+  <rect x="130" y="905" width="820" height="395" fill="url(#gBodyV)"/>
+  <rect x="130" y="905" width="820" height="395" fill="url(#gBodyH)"/>
+  <rect x="130" y="905" width="820" height="395" filter="url(#fBrush)" opacity="0.55"/>
+  <rect x="130" y="905" width="820" height="395" filter="url(#fGrain)"/>
+  <!-- AO under the lid overhang -->
+  <rect x="130" y="905" width="820" height="30" fill="#1a1d24" opacity="0.32" filter="url(#b6)"/>
+  <!-- bottom chamfer, cool -->
+  <path d="M130 1262 H950 V1300 H130Z" fill="#3e4656" opacity="0.45"/>
+  <path d="M150 1262 H930" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+</g>
+<!-- body rim: warm on the key side, cool on the shaded side -->
+<path d="M132 1210 V905" stroke="#ffe3c0" stroke-opacity="0.6" stroke-width="2.5"/>
+<path d="M948 905 V1210 Q948 1298 860 1298 H560" fill="none" stroke="#a8c8ff" stroke-opacity="0.5" stroke-width="2"/>
+<path d="M142 1205 Q144 1284 222 1288 H858 Q936 1284 938 1205" fill="none" stroke="#fff7ea" stroke-opacity="0.5" stroke-width="2"/>
+<path d="M133 1214 Q136 1297 220 1298.5 H860 Q944 1297 947 1214" fill="none" stroke="#a8c8ff" stroke-opacity="0.55" stroke-width="2"/>
+<!-- seam (lid / body gap) with the thumb notch -->
+<rect x="130" y="901" width="820" height="6" fill="#0e1015"/><path d="M172 899.5 H908" stroke="#ffe9cc" stroke-opacity="0.7" stroke-width="2"/>
+<path d="M500 907 Q540 936 580 907 Z" fill="#2a2e37"/><path d="M503 908 Q540 932 577 908" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+<!-- body top highlight under the seam -->
+<path d="M150 911 H930" stroke="#fff7ea" stroke-opacity="0.7" stroke-width="2"/>
+<!-- hinge knuckles at the seam ends -->
+<g><rect x="138" y="893" width="34" height="22" rx="8" fill="#6b717d"/><rect x="138" y="894" width="34" height="5" rx="2.5" fill="#fff" opacity="0.5"/><path d="M141 893 H169" stroke="#fff7ea" stroke-opacity="0.7" stroke-width="2"/><path d="M141 915 H169" stroke="#0a0b0e" stroke-opacity="0.6" stroke-width="2"/>
+   <rect x="908" y="893" width="34" height="22" rx="8" fill="#555c69"/><rect x="908" y="894" width="34" height="5" rx="2.5" fill="#fff" opacity="0.3"/><path d="M911 893 H939" stroke="#fff7ea" stroke-opacity="0.7" stroke-width="2"/><path d="M911 915 H939" stroke="#0a0b0e" stroke-opacity="0.6" stroke-width="2"/></g>
+
+<!-- status LED pinhole (recording) -->
+<circle cx="540" cy="962" r="14" fill="#ff5a4e" opacity="0.4" filter="url(#b6)"/>
+<circle cx="540" cy="962" r="5" fill="#ff7a6b"/><circle cx="540" cy="962" r="7" fill="none" stroke="#1a1d24" stroke-opacity="0.6" stroke-width="2"/>
+
+<!-- mic grilles x2: bezel, perforation, inner red wake ring (recording) -->
+<g id="mic">
+  <circle cx="230" cy="1010" r="78" fill="#ff5a4e" opacity="0.2" filter="url(#b12)"/>
+  <circle cx="230" cy="1010" r="58" fill="url(#gBezel)"/>
+  <circle cx="230" cy="1010" r="50" fill="url(#pHoles)"/>
+  <circle cx="230" cy="1010" r="50" fill="#000" opacity="0.12"/>
+  <circle cx="230" cy="1010" r="50" fill="none" stroke="#000" stroke-opacity="0.5" stroke-width="3"/>
+  <path d="M186 990 A50 50 0 0 1 250 963" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="5"/>
+  <path d="M180 982 A58 58 0 0 1 256 958" fill="none" stroke="#fff3df" stroke-opacity="0.9" stroke-width="2"/>
+  <circle cx="230" cy="1010" r="64" fill="none" stroke="#ff5a4e" stroke-width="4" opacity="0.85"/>
+</g>
+<use href="#mic" transform="translate(620 0)"/>
+
+<!-- engraved name -->
+<text x="540" y="1041" text-anchor="middle" class="m" font-size="60" font-weight="500" fill="#ffffff" fill-opacity="0.35" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.6">Ear (note)</text>
+<text x="540" y="1040" text-anchor="middle" class="m" font-size="60" font-weight="500" fill="#474d58" stroke="#474d58" stroke-width="0.8">Ear (note)</text>
+
+<!-- RECORD: pressed (3 px travel, inset shadow), LED lit -->
+<g class="m" font-size="38" font-weight="500">
+  <rect x="300" y="1126" width="262" height="90" rx="45" fill="#0c0e12" opacity="0.6" filter="url(#b2)"/>
+  <rect x="302" y="1131" width="258" height="86" rx="43" fill="url(#gBtnDown)"/>
+  <rect x="302" y="1131" width="258" height="86" rx="43" fill="none" stroke="#000" stroke-opacity="0.55" stroke-width="3"/>
+  <path d="M345 1215 H517" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="345" cy="1174" r="26" fill="#ff5a4e" opacity="0.45" filter="url(#b6)"/>
+  <circle cx="345" cy="1174" r="11" fill="url(#gLed)"/>
+  <text x="372" y="1187" fill="#f2efed">RECORD</text>
+  <!-- red bloom on the brushed body around the pressed button -->
+  <ellipse cx="430" cy="1174" rx="190" ry="70" fill="#ff5a4e" opacity="0.07" filter="url(#b24)"/>
+</g>
+<!-- TALK: raised, top highlight, cool rim -->
+<g class="m" font-size="38" font-weight="500">
+  <rect x="588" y="1134" width="196" height="86" rx="43" fill="#000" opacity="0.5" filter="url(#b6)"/>
+  <rect x="584" y="1126" width="196" height="86" rx="43" fill="url(#gBtnUp)"/>
+  <path d="M620 1128 H744" stroke="#ffe3c0" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="584" y="1126" width="196" height="86" rx="43" fill="none" stroke="#a8c8ff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="682" y="1182" text-anchor="middle" fill="#f2efed">TALK</text>
+</g>
+<!-- USB-C port in the bottom chamfer -->
+<rect x="505" y="1270" width="70" height="16" rx="8" fill="#0b0c0f"/><rect x="518" y="1275" width="44" height="6" rx="3" fill="#30343c"/>
+<path d="M512 1286 H568" stroke="#fff" stroke-opacity="0.25" stroke-width="1"/>
+
+<!-- lid: smoked glass, inner window, buds seen through it, warm front-edge specular -->
+<g clip-path="url(#cLid)">
+  <rect x="130" y="760" width="820" height="142" fill="url(#gLid)" opacity="0.96"/>
+  <rect x="130" y="760" width="820" height="142" filter="url(#fGrain)" opacity="0.5"/>
+  <!-- buds through the smoke -->
+  <g opacity="0.9">
+    <ellipse cx="420" cy="846" rx="48" ry="34" fill="url(#gBud)"/><rect x="408" y="850" width="22" height="46" rx="11" fill="url(#gBud)"/>
+    <ellipse cx="660" cy="846" rx="48" ry="34" fill="url(#gBud)"/><rect x="650" y="850" width="22" height="46" rx="11" fill="url(#gBud)"/>
+  </g>
+  <rect x="180" y="790" width="720" height="86" rx="43" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="130" y="760" width="820" height="142" fill="url(#gLidSpec)"/>
+  <!-- cool reflection band on the shaded half -->
+  <rect x="130" y="760" width="820" height="142" fill="url(#gLidCool)"/>
+  <rect x="130" y="760" width="820" height="142" fill="url(#gLidKey)"/>
+</g>
+<!-- lid rims: warm specular on the top and the front edge, cool on the right -->
+<path d="M150 790 Q152 762 205 762 H876" fill="none" stroke="url(#gRimTop)" stroke-width="2.5"/>
+<path d="M876 762 Q946 762 948 830 V896" fill="none" stroke="#a8c8ff" stroke-opacity="0.45" stroke-width="2"/>
+<path d="M140 896 H940" stroke="#ffe3c0" stroke-opacity="0.55" stroke-width="2"/>
+
+<!-- voice arcs: S -> both mics, 5 px red over a 12 px soft red glow -->
+<g fill="none" stroke-linecap="butt">
+  <path d="M174 612 C 400 450, 700 470, 790 752" stroke="#ff5a4e" stroke-width="18" opacity="0.14" filter="url(#b6)"/>
+  <path d="M174 612 C 400 450, 700 470, 790 752" stroke="#ff5a4e" stroke-width="5" opacity="0.62"/>
+  <path d="M164 678 C 182 700, 192 726, 198 752" stroke="#ff5a4e" stroke-width="18" opacity="0.14" filter="url(#b6)"/>
+  <path d="M164 678 C 182 700, 192 726, 198 752" stroke="#ff5a4e" stroke-width="5" opacity="0.62"/>
+</g>
+<!-- mics wake: two ripples on each mic (the voice arriving), 4 px and 3 px red at .5 / .25 -->
+<g fill="none" stroke="#ff5a4e" stroke-linecap="round">
+  <path d="M152 990 A80 80 0 0 1 308 990" stroke-width="4" opacity="0.5"/><path d="M138 984 A96 96 0 0 1 322 984" stroke-width="3" opacity="0.25"/>
+  <path d="M772 990 A80 80 0 0 1 928 990" stroke-width="4" opacity="0.5"/><path d="M758 984 A96 96 0 0 1 942 984" stroke-width="3" opacity="0.25"/>
+</g>
+
+<!-- ============ FRONT LAYER (parallax 2): dust in the key light ============ -->
+<g fill="#ffd9a8">
+  <circle cx="300" cy="560" r="2.5" opacity="0.5"/><circle cx="356" cy="720" r="2" opacity="0.4"/><circle cx="262" cy="820" r="3" opacity="0.35"/>
+  <circle cx="610" cy="540" r="2" opacity="0.35"/><circle cx="470" cy="600" r="1.8" opacity="0.4"/><circle cx="820" cy="700" r="2.2" opacity="0.3"/>
+  <circle cx="190" cy="1120" r="9" opacity="0.10" filter="url(#b6)"/><circle cx="930" cy="1430" r="14" opacity="0.08" filter="url(#b6)"/>
+</g>
+
+<!-- ============ CAPTION (preset pill, band 71.5-77 %) ============ -->
+<g class="t" font-size="62" font-weight="700" text-anchor="middle">
+  <rect x="304" y="1384" width="472" height="92" rx="24" fill="#12151b" opacity="0.92"/>
+  <rect x="304" y="1384" width="472" height="92" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <text x="540" y="1452"><tspan fill="#f2efed">voices </tspan><tspan fill="#ff5a4e">sixteen</tspan></text>
+</g>
+
+<!-- vignette over everything but type -->
+<rect width="1080" height="1920" fill="url(#gVig)" pointer-events="none"/>
+</svg>
+</body></html>
