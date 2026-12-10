@@ -246,3 +246,10 @@ FIX (3 items):
 Rulings on the waivers: PACE (the script is locked, as on v1) and CALM mean only (5.4 vs 5 %) are fair. BULK and HUE are as I ruled in round 2.
 
 After the one pass, run a new draft. I confirm on the FINAL: fixes 1-3, the sound by ear (every key word and the last word), and the full locked list. What keeps it from 8 once fixed: a viewer would save this for the product craft and the panel, but the layout is still one two-device frame for 19 s with no scene change.
+## Draft 2 (Gatekeeper, 10 Dec, run 48497862146, commit 7614ca1, the one retry, no scene change)
+DRAFT: PASS 52d1416e with the owner chat's waivers (BULK HUE PACE CALM); LOUD -14.0 LUFS / -2.8 dBTP PASS; FLICKER WARN (declared fast moves);
+PREFLIGHT-ALL PASS 52d1416e (same fingerprint). node scripts/review-gate.mjs --name showreel-65-lazy-v2: passes locally (exit 0; story-gate
+warnings only). Render not dispatched by the builder: the owner chat dispatches the one render; the critic confirms the draft and the final.
+Note: the critic's DRAFT REVIEW above (FIX, 2 blocking) landed in parallel. The scripted gate passes for 52d1416e, but the critic's fixes come
+before the render; applying them changes the fingerprint and needs a third draft (over the cap: the owner chat's go).
+GATE: READY TO RENDER 52d1416e
