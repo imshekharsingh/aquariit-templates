@@ -1,6 +1,6 @@
 # Review: showreel-65-lazy-v2 (web; the 65-lazy redesign under design/ground-rules.md; post slot set by the owner chat)
 
-WAIVED: BULK HUE (owner chat 10 Dec, on the critic's round-2 advice: BULK = 0-7.5 s only, the shop page's light header and nav strip on the dark stage; HUE = the red fault, locked line 5)
+WAIVED: BULK HUE PACE CALM (owner chat 10 Dec, on the critic's round-2 advice: BULK = 0-7.5 s only, the shop page's light header and nav strip on the dark stage; HUE = the red fault, locked line 5; PACE = the 1.44 s pause of the locked CLEAR script and v1's measured voice.at, waived on v1 too; CALM = the mean only (5.4 % vs 5 %, median passes), from the client-asked alive motion, open item 13)
 
 Story, script (CLEAR), facts, voice timings and sound are 65-lazy's (review/web/showreel-65-lazy.md); only the look and motion are redesigned.
 Scene scripts/explainer/lazy2.html, config scripts/explainer/lazy2.json (voice.at from 65-lazy draft 3's measured lines).
@@ -214,3 +214,7 @@ Tried for CALM, not kept: no camera breathing (mean 4.88 -> 4.84 locally), slowe
 the critic and the client asked for (larger detailed products, lifts, turns) against the calm limit: the conflict of open item 13. Under ground
 rule 1 the builder does neither: waiver ASKS (PACE, CALM) sent to the owner chat; no waiver written here. No GATE line: the gate cannot pass yet.
 Next: the owner chat's ruling on the two asks and the critic on this draft; then ONE retry draft (the last under the draft cap), the gate, the GATE line.
+
+## OWNER CHAT (10 Dec, after draft 1)
+- Waiver asks granted: PACE (locked script and voice, as on v1) and CALM, the mean only (the client's alive motion, open item 13). No VIBRANCY waiver (ground rule 4); VIBRANCY passes. The WAIVED line at the top now reads BULK HUE PACE CALM.
+- Next: ONE retry Draft with no scene change, then review-gate, then the GATE line. The critic judges the draft MP4 (run 48495943640, same scene) in parallel, including whether the stronger tile colours read as a rainbow.
