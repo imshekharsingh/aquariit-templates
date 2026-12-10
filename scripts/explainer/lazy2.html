@@ -1418,7 +1418,7 @@ var PK = (function(){
     for (var pj = 0; pj < PH.length; pj++) if (tcap >= VC.words[PH[pj][0]].s - VC.lead - .05 && (pj === PH.length - 1 || tcap < VC.words[PH[pj + 1][0]].s - VC.lead - .05)) cph = PH[pj];
     for (w = 0; w < cs.length; w++) { var o0 = cph ? VC.words[cph[w]].s - VC.lead : 1e9, rk = EASE(P(tcap, o0, o0 + .28)); spk[w] = tcap >= o0;
       cs[w].className = 'pk-w ' + (spk[w] ? 'said' : 'off'); cs[w].style.filter = 'none'; cs[w].style.opacity = rk.toFixed(3); cs[w].style.transform = 'translateY(' + ((1 - rk) * 10).toFixed(2) + 'px)';
-      cs[w].style.display = spk[w] ? '' : 'none'; cs[w].style.marginRight = ''; if (spk[w] && rk < 1) cs[w].style.marginRight = 'calc(.24em - ' + ((1 - rk) * cs[w].offsetWidth).toFixed(2) + 'px)'; }   // critic re-grade fix 3: the pill is as wide as the spoken words and grows with each one (centred below); an unspoken word takes no room
+      cs[w].style.display = (spk[w] || tcap >= o0 - .06) && cph ? '' : 'none'; cs[w].style.marginRight = ''; var wg = EASE(P(tcap, o0 - .06, o0 + .08)); if (spk[w] && wg < 1) cs[w].style.marginRight = 'calc(.24em - ' + ((1 - wg) * cs[w].offsetWidth).toFixed(2) + 'px)'; }   // critic re-grade fix 3: the pill is as wide as the spoken words and grows with each one (centred below); an unspoken word takes no room
     cp.style.visibility = spk.indexOf(true) < 0 ? 'hidden' : '';
     var EMW = /^(forty|once|lazy|loading|near|waits|every|send)/i, phS = -1; for (var pi = 0; pi < PH.length; pi++) { var ws = V.words[PH[pi][0]].s + .06; if (t >= ws - .05) phS = ws; }
     for (w = 0; w < cs.length; w++) { var wd = cs[w].textContent, wo = spk[w];
