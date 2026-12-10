@@ -3344,3 +3344,11 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Render v1 (run 48634703728) vs draft 48633090963 and f2fd251: same picture, timing, light, sound and loop; band/foot flash max 23 px (60 fps) / 66 (30 fps).
 - Regression: a dot-grid slate panel blinks on behind the dial for 5 frames at 18.27-18.35 s (not in the draft or f2fd251; under the 40-step flash test). FIX 1 -> Motion designer; a 2nd render needs the owner chat's go.
 - Missed in the draft round: ghost copies of the chip panel at 16.2-16.5 s (draft and final, not f2fd251). Crops: review/web/showreel-65-lazy-v3.final-blink.jpg.
+
+## 11 Dec 2026 - web 65-lazy-v3: motion designer, blink fix (no CRITIC line, no render)
+- Root cause of the 18.27 s panel blink (final) and the 16.2-16.5 s ghost plates (draft + final): two composited canvases (#grn grain, #km-lights)
+  under the scene made Chromium split the scene into overlap layers; CI's Chromium 141 repainted them late. f2fd251 was a local capture (newer Chromium).
+- scripts/explainer/lazy3.html: each canvas is swapped for an <img> of its own pixels once drawn (flat(), before data-ready). No look/timing/sound change
+  (before vs after mean diff <= 0.25/255). Local 60 fps (seek.mjs part 3/3) and 30 fps clean; sheet review/web/showreel-65-lazy-v3.blinkfix.jpg.
+- Draft on the branch for CI's Chromium; render v2 needs the owner chat's go.
+

@@ -1755,7 +1755,14 @@ var PK = (function(){
   window.seek = function(t){ seek(t); return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); };   // flicker fix (client, 11 Dec): callers that await the seek (seek.mjs evaluates it) screenshot only after two painted frames, so no layer is caught mid-update
   window.DURATION = DUR;
   document.fonts.load("800 52px 'Sora'").then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
-    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+    .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); return flat(); }).then(function(){ document.documentElement.dataset.ready = 1; });
+  // blink fix (11 Dec, final v1 18.27 s panel blink and 16.2-16.5 s ghost plates): the grain and the light canvases were GPU-composited layers under
+  // the whole scene, so CI's Chromium split everything above them into overlap layers and repainted those late (stale copies, an old ground tile).
+  // Both canvases draw the same pixels every frame (grain once, the light held still), so each is swapped for an <img> of its own pixels: painted in
+  // place, same id, class and style, nothing composited under the scene. The light canvas keeps drawing off the page; no look change.
+  function flat(){ return Promise.all([].map.call(document.querySelectorAll('canvas#grn, canvas#km-lights'), function(cv){ var im = new Image();
+    im.id = cv.id; im.className = cv.className; im.style.cssText = cv.style.cssText; im.alt = ''; ['data-fit', 'aria-hidden'].forEach(function(k){ if (cv.hasAttribute(k)) im.setAttribute(k, cv.getAttribute(k)); });
+    im.src = cv.toDataURL('image/png'); return im.decode().then(function(){ cv.replaceWith(im); }); })); }
 })();
 </script>
 </body>
