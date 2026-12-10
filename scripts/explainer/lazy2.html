@@ -19,15 +19,15 @@
    page's 0.3 MB per photo is this demo's own number. */
 :root{--f:'Sora',system-ui,sans-serif;--t:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f4f5f7;font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f1ed;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
-#vp{left:0;top:0;width:540px;height:960px;overflow:hidden;background:#09090b}
+#vp{left:0;top:0;width:540px;height:960px;overflow:hidden;background:#0d0f14}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:270px 680px}
 #hl{left:60px;top:122px;width:420px;height:64px;overflow:hidden;z-index:6}
-#hl div{position:absolute;left:0;top:0;width:420px;text-align:center;font:800 50px/64px var(--f);letter-spacing:-.045em;color:#f4f5f7;white-space:nowrap}
-#hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}#hl .hw{display:inline-block}#hl s{color:rgba(244,245,247,.55);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:currentColor}
+#hl div{position:absolute;left:0;top:0;width:420px;text-align:center;font:800 50px/64px var(--f);letter-spacing:-.045em;color:#f4f1ed;white-space:nowrap}
+#hl r{color:var(--red)}#hl b{font-weight:800;color:var(--acc)}#hl .hw{display:inline-block}#hl s{color:rgba(244,241,237,.55);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:currentColor}
 #hero{left:46px;top:207px;width:448px;height:516px}
-#heat{left:-30px;top:-20px;width:346px;height:556px;border-radius:60px;background:radial-gradient(closest-side,rgba(255,95,109,.3),rgba(255,95,109,.1) 60%,rgba(255,95,109,0));pointer-events:none}
+#heat{left:-30px;top:-20px;width:346px;height:556px;border-radius:60px;background:radial-gradient(closest-side,rgba(204,98,76,.3),rgba(204,98,76,.1) 60%,rgba(204,98,76,0));pointer-events:none}
 #phone{left:0;top:0;width:286px;height:516px;z-index:2}
 #scr{position:absolute;left:9px;top:9px;width:268px;height:498px;overflow:hidden;z-index:1}
 #phone{z-index:3}#pnl{z-index:2}
@@ -64,39 +64,41 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f4f
 #stream{left:0;top:0;width:448px;height:516px;pointer-events:none;z-index:5}
 #stream i{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;opacity:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 #motes{left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:1}
-#motes i{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:50%;background:#ffecd6}
-#caret{display:inline-block;width:3px;height:30px;margin-left:4px;vertical-align:-6px;background:#b7a6ff;opacity:0}
-#scan{position:absolute;left:8px;width:132px;height:18px;border-radius:7px;pointer-events:none;z-index:4;background:linear-gradient(180deg,rgba(255,95,109,0),rgba(255,95,109,.5),rgba(255,95,109,0));opacity:0}
-#cap{background:linear-gradient(rgba(139,116,255,.12),rgba(139,116,255,.12)),rgba(30,32,38,.94)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.1),0 10px 30px -10px rgba(0,0,0,.7)!important}
+#motes i{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:50%;background:#f2daba}
+#caret{display:inline-block;width:3px;height:30px;margin-left:4px;vertical-align:-6px;background:#9ac0f8;opacity:0}
+#scan{position:absolute;left:8px;width:132px;height:18px;border-radius:7px;pointer-events:none;z-index:4;background:linear-gradient(180deg,rgba(204,98,76,0),rgba(204,98,76,.5),rgba(204,98,76,0));opacity:0}
+#cap{background:linear-gradient(rgba(93,152,240,.08),rgba(93,152,240,.08)),rgba(26,29,35,.94)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.1),0 10px 30px -10px rgba(0,0,0,.7)!important}
 #pin{position:absolute;left:6px;top:6px;width:136px;height:504px;border-radius:30px;pointer-events:none}
 #plb{position:absolute;left:0;top:14px;width:148px;text-align:center;font:500 18px/22px var(--m);letter-spacing:.06em;color:#8d929c}
-#num{position:absolute;left:0;top:38px;width:148px;text-align:center;white-space:nowrap;font:800 30px/50px var(--f);letter-spacing:-.04em;color:#f4f5f7}
+#num{position:absolute;left:0;top:38px;width:148px;text-align:center;white-space:nowrap;font:800 30px/50px var(--f);letter-spacing:-.04em;color:#f4f1ed}
 #num small{font:700 18px/22px var(--f);letter-spacing:0;margin-left:3px}
-#bar{position:absolute;left:14px;top:94px;width:120px;height:8px;border-radius:4px;background:#2a2d35;overflow:hidden}
+#bar{position:absolute;left:14px;top:94px;width:120px;height:8px;border-radius:4px;background:#262c35;overflow:hidden}
 #barf{position:absolute;left:0;top:0;width:120px;height:8px;border-radius:4px;background:var(--red);transform-origin:0 50%}
-#cnt{position:absolute;left:0;top:110px;width:148px;text-align:center;font:600 18px/24px var(--t);letter-spacing:-.065em;color:#a9adb6;white-space:nowrap}
+#cnt{position:absolute;left:0;top:110px;width:148px;text-align:center;font:600 18px/24px var(--t);letter-spacing:-.065em;color:#aaaeb6;white-space:nowrap}
 #chip{position:absolute;left:14px;top:137px;width:120px;height:35px;border-radius:10px;text-align:center;font:500 18px/33px var(--m);white-space:nowrap;z-index:4}
 #chip span{opacity:var(--pk-c,1)}
 #mm{position:absolute;left:14px;top:175px;width:120px;height:326px}
-.mt{position:absolute;width:56px;height:12px;border-radius:4px;background:#2f2a52;box-shadow:inset 0 1px 1.5px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.06)}
-#vb{position:absolute;left:8px;width:132px;border-radius:7px;box-shadow:inset 0 0 0 2px rgba(244,245,247,.85);z-index:3}
+.mt{position:absolute;width:56px;height:12px;border-radius:4px;background:#282e39;box-shadow:inset 0 1px 1.5px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.06)}
+#vb{position:absolute;left:8px;width:132px;border-radius:7px;box-shadow:inset 0 0 0 2px rgba(244,241,237,.85);z-index:3}
 #uf{position:absolute;left:8px;width:132px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--red);z-index:3;opacity:0}
 .pill{position:absolute;left:11px;width:126px;height:78px;border-radius:16px;text-align:center;z-index:5}
 .pill b{display:block;margin-top:6px;font:800 32px/38px var(--f);letter-spacing:-.03em}
-.pill em{display:block;font:600 18px/24px var(--t);font-style:normal;color:#a9adb6;white-space:nowrap}
+.pill em{display:block;font:600 18px/24px var(--t);font-style:normal;color:#aaaeb6;white-space:nowrap}
 #pu{top:424px;left:14px;width:120px}#pu b{color:var(--red)}
 #pw{top:424px;left:14px;width:120px}#pw b{color:var(--acc)}
 #code{left:72px;top:435px;width:396px;height:104px;z-index:7;padding:14px 0 0 30px;font:500 24px/38px var(--m);letter-spacing:-.02em;color:#e9ebf0;white-space:nowrap}
-#code i{font-style:normal;color:#9aa0ab}#code b{font-weight:500;color:#b7a6ff}
+#code i{font-style:normal;color:#9aa0ab}#code b{font-weight:500;color:#9ac0f8}
 #ctag{position:absolute;right:16px;top:12px;font:500 18px/22px var(--m);color:#9aa0ab}
 #cap span{display:inline-block;margin-right:.24em}
 #fe{left:0;top:0}
 #cap{left:28px;top:739px;max-width:452px;z-index:10}
+#grn{left:0;top:0;width:540px;height:960px;pointer-events:none}
+#grade{left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:9;background:#6f7d96;mix-blend-mode:soft-light;opacity:.35}
 #band{left:0;top:737px;width:540px;height:50px;background:transparent}
 </style>
 </head>
 <body>
-<div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
+<div id="vp" class="a" data-fit="free"><canvas id="grn" class="a" width="1080" height="1920" aria-hidden="true"></canvas><div id="world" class="a" data-fit="free">
   <div id="hero" class="a" data-subject data-fit="free">
     <div id="heat" class="a" aria-hidden="true"></div><div id="bloom" class="a" aria-hidden="true"></div><div id="stream" class="a" aria-hidden="true"></div>
     <div id="flp" class="a flr"></div><div id="fln" class="a flr"></div><div id="csw" class="a"></div><div id="csp" class="a cst"></div><div id="csn" class="a cst"></div>
@@ -122,6 +124,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#09090b;color:#f4f
   <div id="motes" class="a" aria-hidden="true"></div>
   <div id="code" class="a"><div><i>&lt;img</i> src=&quot;lamp.jpg&quot;</div><div>&nbsp;&nbsp;&nbsp;&nbsp;<i>loading=</i>&quot;<b>lazy</b>&quot;<i>&gt;</i><u id="caret"></u></div></div>
 </div></div>
+<div id="grade" class="a" aria-hidden="true"></div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
 <div id="fe" class="a" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gS"><stop offset="0" stop-color="rgba(23,24,28,.32)"/><stop offset="1" stop-color="rgba(23,24,28,0)"/></radialGradient><radialGradient id="gW"><stop offset="0" stop-color="rgba(255,206,130,.55)"/><stop offset="1" stop-color="rgba(255,206,130,0)"/></radialGradient><radialGradient id="gT" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="rgba(255,236,196,.95)"/><stop offset="1" stop-color="rgba(255,236,196,0)"/></radialGradient><linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".5" stop-color="#9a9ea6"/><stop offset="1" stop-color="#d9dce0"/></linearGradient></defs><filter id="pkih" x="-10%" y="-10%" width="120%" height="120%"><feOffset in="SourceAlpha" dy="1.4" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="e" operator="in" result="h"/><feOffset in="SourceAlpha" dx="-3" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="e2"/><feGaussianBlur in="e2" stdDeviation="1.2" result="e3"/><feFlood flood-color="#000000" flood-opacity=".28"/><feComposite in2="e3" operator="in" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d2"/><feMergeNode in="h"/></feMerge></filter></svg>
@@ -1149,11 +1152,11 @@ var PK = (function(){
 })();
 /*premium:end*/
 
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#5b3ef0' });   // the kit's tokens; the ground is painted off-white below (light day)
-  [['--ink', '#09090b'], ['--acc', '#8b74ff'], ['--red', '#ff5f6d'], ['--soft', 'rgba(107,78,255,.16)'], ['--dim', '#6b6e76']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
-  document.documentElement.style.background = document.body.style.background = '#09090b';
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#5d98f0' });   // the kit's tokens; the ground is painted off-white below (light day)
+  [['--ink', '#0d0f14'], ['--acc', '#5d98f0'], ['--red', '#cc624c'], ['--soft', 'rgba(93,152,240,.16)'], ['--ring', 'rgba(93,152,240,.55)'], ['--dim', '#6b6e76']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
+  document.documentElement.style.background = document.body.style.background = '#0d0f14';   // colour system (10 Dec): web 'Slate and focus blue' (design/colour-system.md 4-5)
   var TEXT = "Why does this page load forty photos you never see? They all download at once, before you scroll. Add loading equals lazy to the photos further down. Now each photo waits until you scroll near it. Every major browser supports it, so send this to your dev.", DUR = 19.4;
-  var ACC = '#8b74ff', RED = '#ff5f6d', MBP = .3, ROW = 142, WIN = 380, MMR = 16.0, MM0 = 175;   // 0.3 MB a photo (this demo page's own number); page row pitch 142 css; the page window 380 css; map row 16.8 css
+  var ACC = '#5d98f0', RED = '#cc624c', MBP = .3, ROW = 142, WIN = 380, MMR = 16.0, MM0 = 175;   // 0.3 MB a photo (this demo page's own number); page row pitch 142 css; the page window 380 css; map row 16.8 css
   var rgbA = function(c){ if (c[0] === '#') { var n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; } return c.match(/[\d.]+/g).slice(0, 3).map(Number); };
   var mixC = function(a, b, k){ var x = rgbA(a), y = rgbA(b); return 'rgb(' + x.map(function(v, i){ return Math.round(v + (y[i] - v) * k); }).join(',') + ')'; };
   var EASE = PK.EASE, IO = PK.IO;
@@ -1161,14 +1164,14 @@ var PK = (function(){
   var bump = function(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + d)); };
   // ---- the shop page: our own drawn products (no brand); 7 rows of 2 in the phone, 20 rows of 2 on the map ----
   var PR = [
-    ['Mug', '$24', '#f3e3d3', '#9e522d', '<rect x="40" y="34" width="34" height="40" rx="7" fill="url(#gA)"/><path d="M74 44h5a7 7 0 0 1 0 14h-5" fill="none" stroke="#a85f39" stroke-width="5"/><path d="M50 20c-3 5 3 7 0 12M62 20c-3 5 3 7 0 12" fill="none" stroke="#c9b3a2" stroke-width="2.4" stroke-linecap="round"/>'],
-    ['Lamp', '$89', '#e5e9f2', '#2e4a73', '<path d="M44 22h34l8 26H36z" fill="url(#gA)"/><rect x="58" y="48" width="5" height="26" rx="2" fill="#2f3440"/><rect x="44" y="72" width="34" height="6" rx="3" fill="#2f3440"/>'],
-    ['Vase', '$36', '#e6efe4', '#3d7f47', '<path d="M52 44c-8 10-8 22 0 30h18c8-8 8-20 0-30z" fill="url(#gA)"/><path d="M61 44c-2-12-10-18-14-24M61 44c2-10 10-16 16-20" fill="none" stroke="#4d7a4f" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="46" cy="20" rx="6" ry="3.5" fill="#6fa073"/><ellipse cx="78" cy="23" rx="6" ry="3.5" fill="#6fa073"/>'],
-    ['Fern', '$18', '#eef0e0', '#5a7a2c', '<path d="M46 56h30l-4 20H50z" fill="#c4794f"/><path d="M61 56c-4-14-16-22-22-24M61 56c0-16 2-26 0-34M61 56c4-14 16-22 22-24" fill="none" stroke="url(#gA)" stroke-width="7" stroke-linecap="round"/>'],
-    ['Kettle', '$58', '#f1e7dc', '#2f6f73', '<path d="M42 74c-4-20 4-34 19-34s23 14 19 34z" fill="url(#gA)"/><path d="M46 44c4-14 26-14 30 0" fill="none" stroke="#2f3440" stroke-width="4"/><path d="M80 56l10-8" stroke="#6f747d" stroke-width="6" stroke-linecap="round"/>'],
-    ['Chair', '$140', '#f2e6e1', '#963e28', '<rect x="44" y="20" width="32" height="30" rx="8" fill="url(#gA)"/><rect x="40" y="50" width="40" height="9" rx="4" fill="#9a4634"/><path d="M45 59l-3 19M75 59l3 19" stroke="#5b3a2c" stroke-width="4" stroke-linecap="round"/>'],
-    ['Clock', '$42', '#ebe7f3', '#433a76', '<circle cx="61" cy="50" r="25" fill="url(#gA)"/><circle cx="61" cy="50" r="19" fill="#fbfaf8"/><path d="M61 50V38M61 50l9 5" stroke="#2f3440" stroke-width="3" stroke-linecap="round"/>'],
-    ['Candle', '$16', '#f4eddb', '#9c7622', '<rect x="49" y="40" width="24" height="36" rx="5" fill="url(#gA)"/><path d="M61 24c5 6 5 11 0 14-5-3-5-8 0-14z" fill="#f0a63a"/><rect x="60" y="36" width="2" height="5" fill="#3a3a3a"/>']];
+    ['Mug', '$24', '#f3e3d3', '#814f39', '<rect x="40" y="34" width="34" height="40" rx="7" fill="url(#gA)"/><path d="M74 44h5a7 7 0 0 1 0 14h-5" fill="none" stroke="#a85f39" stroke-width="5"/><path d="M50 20c-3 5 3 7 0 12M62 20c-3 5 3 7 0 12" fill="none" stroke="#c9b3a2" stroke-width="2.4" stroke-linecap="round"/>'],
+    ['Lamp', '$89', '#e5e9f2', '#324e76', '<path d="M44 22h34l8 26H36z" fill="url(#gA)"/><rect x="58" y="48" width="5" height="26" rx="2" fill="#2f3440"/><rect x="44" y="72" width="34" height="6" rx="3" fill="#2f3440"/>'],
+    ['Vase', '$36', '#e6efe4', '#3d6642', '<path d="M52 44c-8 10-8 22 0 30h18c8-8 8-20 0-30z" fill="url(#gA)"/><path d="M61 44c-2-12-10-18-14-24M61 44c2-10 10-16 16-20" fill="none" stroke="#4d7a4f" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="46" cy="20" rx="6" ry="3.5" fill="#6fa073"/><ellipse cx="78" cy="23" rx="6" ry="3.5" fill="#6fa073"/>'],
+    ['Fern', '$18', '#eef0e0', '#516636', '<path d="M46 56h30l-4 20H50z" fill="#c4794f"/><path d="M61 56c-4-14-16-22-22-24M61 56c0-16 2-26 0-34M61 56c4-14 16-22 22-24" fill="none" stroke="url(#gA)" stroke-width="7" stroke-linecap="round"/>'],
+    ['Kettle', '$58', '#f1e7dc', '#25666a', '<path d="M42 74c-4-20 4-34 19-34s23 14 19 34z" fill="url(#gA)"/><path d="M46 44c4-14 26-14 30 0" fill="none" stroke="#2f3440" stroke-width="4"/><path d="M80 56l10-8" stroke="#6f747d" stroke-width="6" stroke-linecap="round"/>'],
+    ['Chair', '$140', '#f2e6e1', '#7f4b3d', '<rect x="44" y="20" width="32" height="30" rx="8" fill="url(#gA)"/><rect x="40" y="50" width="40" height="9" rx="4" fill="#9a4634"/><path d="M45 59l-3 19M75 59l3 19" stroke="#5b3a2c" stroke-width="4" stroke-linecap="round"/>'],
+    ['Clock', '$42', '#ebe7f3', '#3b4b76', '<circle cx="61" cy="50" r="25" fill="url(#gA)"/><circle cx="61" cy="50" r="19" fill="#fbfaf8"/><path d="M61 50V38M61 50l9 5" stroke="#2f3440" stroke-width="3" stroke-linecap="round"/>'],
+    ['Candle', '$16', '#f4eddb', '#785f2d', '<rect x="49" y="40" width="24" height="36" rx="5" fill="url(#gA)"/><path d="M61 24c5 6 5 11 0 14-5-3-5-8 0-14z" fill="#f0a63a"/><rect x="60" y="36" width="2" height="5" fill="#3a3a3a"/>']];
   // finish pass 2: each tile is a tiny studio shot: material cues in front of the object (FX) and light behind it (BK)
   var BK = { Lamp: '<ellipse cx="61" cy="58" rx="40" ry="26" fill="url(#gW)"/>', Candle: '<circle cx="61" cy="30" r="14" fill="url(#gW)"/>' };
   var FX = {
@@ -1189,19 +1192,14 @@ var PK = (function(){
     Chair: '<path d="M68 20a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8z" fill="rgba(23,24,28,.22)"/><rect x="48" y="24" width="24" height="22" rx="5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".8" stroke-dasharray="2 1.6"/><path d="M42 51h36" stroke="rgba(255,255,255,.42)" stroke-width="1.2" stroke-linecap="round"/>',
     Clock: '<g stroke="#2f3440" stroke-width="1.6" stroke-linecap="round"><path d="M61 33.5v3M61 63.5v3M44.5 50h3M74.5 50h3"/></g><circle cx="61" cy="50" r="2" fill="#2f3440"/><path d="M78 36a24 24 0 0 1 0 28" fill="none" stroke="rgba(23,24,28,.3)" stroke-width="3" stroke-linecap="round"/>',
     Candle: '<path d="M65 40h3a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5h-3z" fill="rgba(23,24,28,.24)"/><path d="M56 41v7a2 2 0 0 0 4 0v-7" fill="rgba(255,240,205,.75)"/><rect x="49" y="57" width="24" height="7" fill="rgba(255,255,255,.2)"/><path d="M49.5 64h23" stroke="rgba(23,24,28,.25)" stroke-width=".8"/>' };
-  // critic R2 fix 1: each tile is a light studio sweep in its OWN product's hue (the lamp's: its warm light), not one shared amber; the body keeps 3.4:1+ on it
-  var hsvHex = function(hx, S, Vv){ var c = rgbA(hx).map(function(v){ return v / 255; }), mx = Math.max.apply(0, c), mn = Math.min.apply(0, c), d = mx - mn, hh = 0;
-    if (d) hh = mx === c[0] ? ((c[1] - c[2]) / d + 6) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4;
-    var f = function(n){ var k = (n + hh) % 6; return Math.round(255 * (Vv - Vv * S * Math.max(0, Math.min(k, 4 - k, 1)))); }; return 'rgb(' + f(5) + ',' + f(3) + ',' + f(1) + ')'; };
-  var TH = { Mug: 28, Lamp: 44, Vase: 36, Fern: 47, Kettle: 32, Chair: 40, Clock: 30, Candle: 46 };   // critic draft fix 1: ONE warm family (hue 25-50 deg), each tile its own step inside it
-  var hsvH = function(h, S, Vv){ var f = function(n){ var k = (n + h / 60) % 6; return Math.round(255 * (Vv - Vv * S * Math.max(0, Math.min(k, 4 - k, 1)))); }; return 'rgb(' + f(5) + ',' + f(3) + ',' + f(1) + ')'; };
+  var SAND = { Mug: ['#efd7b7', '#e0c6a3', '#ceb291'], Lamp: ['#f5ddbd', '#e7cdaa', '#d4b997'], Vase: ['#e8d0b0', '#dac09d', '#c7ac8b'], Fern: ['#f2daba', '#e3c9a6', '#d1b594'], Kettle: ['#ebd3b4', '#ddc3a0', '#cbaf8e'], Chair: ['#f9e1c0', '#ead0ad', '#d8bc9a'], Clock: ['#e5cdad', '#d6bc9a', '#c4a988'], Candle: ['#f4dcbc', '#e5cba8', '#d3b796'] };   // colour re-grade (10 Dec, colour-system 5): ALL tiles in ONE sand family from #e0c6a3 (OKLCH 0.84 0.055 75), lightness steps only (L -0.03..+0.03), C 0.055 or less; products at C 0.075 or less, 3.3:1+ on their tile
   var PSC = 1.4;   // critic R2 fix 1: products 1.4x (the mug about 150 px tall at 1080), anchored low in the tile
   var pidx = function(i){ return (i * 3 + Math.floor(i / 2)) % 8; };   // a mixed order down the page
   var TL = [], MT = [];
   (function(){ var h = '', m = '', i;
     for (i = 0; i < 14; i++) { var p = PR[pidx(i)], r = Math.floor(i / 2), c = i % 2, x = 8 + c * 130, y = 4 + r * ROW;
       h += '<div class="tl" style="left:' + x + 'px;top:' + y + 'px"><div class="ph"><div class="pp"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="5" fill="none" stroke="#c9c5bd" stroke-width="2.4"/><path d="M7 27l8-9 6 6 4-4 6 7" fill="none" stroke="#c9c5bd" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="13" r="2.6" fill="#c9c5bd"/></svg></div>' +
-        '<div class="im" data-pk-free id="im' + i + '" style="background:radial-gradient(60% 55% at 50% 44%,rgba(255,255,255,.1),rgba(255,255,255,0) 72%),linear-gradient(180deg,' + hsvH(TH[p[0]], .4, .99) + ' 0%,' + hsvH(TH[p[0]], .44, .97) + ' 60%,' + hsvH(TH[p[0]], .45, .9) + ' 100%)"><svg viewBox="0 0 122 100" aria-hidden="true" style="transform:scale(' + PSC + ');transform-origin:61px 48px;overflow:visible"><defs><linearGradient id="gA' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .2) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .3) + '"/></linearGradient><linearGradient id="gB' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .08) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .32) + '"/></linearGradient><linearGradient id="gN' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#565b65"/><stop offset="1" stop-color="#22252b"/></linearGradient></defs>' +
+        '<div class="im" data-pk-free id="im' + i + '" style="background:radial-gradient(60% 55% at 50% 44%,rgba(255,255,255,.1),rgba(255,255,255,0) 72%),linear-gradient(180deg,' + SAND[p[0]][0] + ' 0%,' + SAND[p[0]][1] + ' 60%,' + SAND[p[0]][2] + ' 100%)"><svg viewBox="0 0 122 100" aria-hidden="true" style="transform:scale(' + PSC + ');transform-origin:61px 48px;overflow:visible"><defs><linearGradient id="gA' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .2) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .3) + '"/></linearGradient><linearGradient id="gB' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + mixC(p[3], '#ffffff', .08) + '"/><stop offset="1" stop-color="' + mixC(p[3], '#000000', .32) + '"/></linearGradient><linearGradient id="gN' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#565b65"/><stop offset="1" stop-color="#22252b"/></linearGradient></defs>' +
         '<ellipse cx="61" cy="79" rx="36" ry="7" fill="url(#gS)"/><ellipse cx="61" cy="78.6" rx="16" ry="2.4" fill="rgba(23,24,28,.42)"/>' + (BK[p[0]] || '') + '<g filter="url(#pkih)">' + p[4].replace(/url\(#gA\)/g, 'url(#gA' + i + ')').replace(/fill="#(9a4634|c4794f)"/g, 'fill="url(#gB' + i + ')"').replace(/fill="#2f3440"/g, 'fill="url(#gN' + i + ')"') + '</g>' + (SH[p[0]] || '') + (FX[p[0]] || '') + '</svg></div></div>' +
         '<div class="nm pk-crisp">' + p[0] + '</div><div class="pr pk-crisp">' + p[1] + '</div></div>'; }
     $('pg').innerHTML = h; for (i = 0; i < 14; i++) TL.push($('im' + i));
@@ -1209,18 +1207,22 @@ var PK = (function(){
     $('mm').innerHTML = m; for (i = 0; i < 40; i++) MT.push({ el: $('mt' + i), row: Math.floor(i / 2) }); })();
   // materials (premium-kit.md 1): the phone in dark metal, its screen, the panel on paper, the code card on a dark screen surface, the chip and pills
   // composition (review 9 Dec night + client 10 Dec): the web light preset: grid, palette, one light, Sora + DM Mono, the light caption pill
-  PK.preset('web', 'dark', { accent: ACC, alert: RED, allow: ['#b7a6ff', '#f5b450', '#ffecd6', '#121116', '#2a1f5c', '#17113a', '#f6f1e9', '#e6ded1'], ground: false });   // v2 LOOK (10 Dec): a dark stage, violet lead, warm amber key light as the support colour   // #b7a6ff: the code card's syntax violet on its dark screen (direction card j)
+  PK.preset('web', 'dark', { accent: ACC, alert: RED, allow: ['#9ac0f8', '#f2daba', '#e0c6a3', '#1a1d23', '#262c35', '#0d0f14', '#f6f1e9', '#e6ded1'], ground: false });   // colour re-grade (10 Dec): slate stage, focus-blue lead, sand as the warm key and the content   // #9ac0f8: the code card's syntax blue on its dark screen
   PK.place($('hl'), 'headline'); $('hl').style.top = '126px';   // the headline band, kept 1 px under the 13 % safe line of the layout gate
   PK.paint($('phone'), 'metal', { r: 'xl', tone: 'silver', lift: .9 });   // a light titanium object on the dark stage
   PK.paint($('scr'), 'screen', { r: 28, flat: true, color: 'radial-gradient(120% 90% at 50% 40%,#f6f1e9 55%,#e6ded1 100%)' });   // a warm, shaded page (BULK), not a white slab
   PK.paint($('pnl'), 'metal', { r: 'xl', tone: 'silver', lift: .9 });   // one device pair: the phone's radius, rim metal and shadow
-  ['phone', 'pnl'].forEach(function(id){ var e = $(id); e.style.boxShadow = 'inset -3px 0 0 rgba(139,116,255,.6),' + e.style.boxShadow + ',0 44px 90px -30px rgba(0,0,0,.6),6px 0 18px -6px rgba(139,116,255,.4)'; });   // fix 3: a violet rim light on the right edge   // finish pass: a third, wide shadow layer (contact core, mid, wide)
-  PK.paint($('pin'), 'screen', { r: 30, flat: true, color: 'linear-gradient(180deg,#2a1f5c,#17113a)' });   // the panel's glass tinted with the lead violet (colour with depth)   // the panel's screen: dark glass
-  PK.paint($('code'), 'screen', { r: 'l', lift: .9, color: 'linear-gradient(180deg,#22232b,#17181e)' });
-  $('code').style.background = 'linear-gradient(180deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 46%),linear-gradient(180deg,#2a2b34,#17181e)';   // reviewer fix 2: the chip's material (glossy top band)
+  ['phone', 'pnl'].forEach(function(id){ var e = $(id); e.style.boxShadow = 'inset -3px 0 0 rgba(93,152,240,.6),' + e.style.boxShadow + ',0 44px 90px -30px rgba(0,0,0,.6),6px 0 18px -6px rgba(93,152,240,.4)'; });   // fix 3: a focus-blue rim light on the right edge   // finish pass: a third, wide shadow layer (contact core, mid, wide)
+  PK.paint($('pin'), 'screen', { r: 30, flat: true, color: 'linear-gradient(180deg,#262c35,#1a1d23)' });   // the panel's glass in the slate panel tones (colour with depth)   // the panel's screen: dark glass
+  PK.paint($('code'), 'screen', { r: 'l', lift: .9, color: 'linear-gradient(180deg,#272b34,#15181e)' });
+  $('code').style.background = 'linear-gradient(180deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 46%),linear-gradient(180deg,#272b34,#15181e)';   // reviewer fix 2: the chip's material (glossy top band)
   $('code').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 4px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08),0 2px 4px rgba(23,24,28,.22),0 24px 48px -12px rgba(23,24,28,.32)';
   PK.paint($('pu'), 'auto', { r: 'm', lift: 1.1 }); PK.paint($('pw'), 'auto', { r: 'm', lift: 1.1 }); PK.paint($('chip'), 'plastic', { r: 10, lift: .5 });
   $('chip').style.background = 'linear-gradient(180deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 50%,rgba(23,24,28,.12) 100%),' + ACC; $('chip').style.boxShadow += ',inset 0 -2px 4px rgba(23,24,28,.22)';   // finish pass 2: a glossy chip (top band, soft inner shadow)
+  (function(){ var cv = $('grn'), cx = cv.getContext('2d'), W = cv.width, Hh = cv.height, id = cx.createImageData(W, Hh), d = id.data, i, h, n;   // colour re-grade: mono grain on the ground (sigma about 2/255, 1 px at 1080), under the world so never on type
+    for (i = 0; i < W * Hh; i++) { h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; n = ((h & 1023) + ((h >>> 10) & 1023) + ((h >>> 20) & 1023)) / 1535 - 1;
+      d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = n > 0 ? 255 : 0; d[i * 4 + 3] = Math.round(Math.abs(n) * 9); }
+    cx.putImageData(id, 0, 0); })();
   var V, PH, A = {}, CAM, HL = [], LOADK = [];
   // ---- the load state of photo i at t (0 grey placeholder .. 1 loaded): one pure function of t ----
   var LB = function(i){ return -.42 + i * .05; };   // reviewer draft fix 1: frame 0 already racing, about 2 MB in, the first rows red   // broken: every photo starts at once, one after another, from before frame 0 (all 40 by about 2.1 s)
@@ -1265,7 +1267,7 @@ var PK = (function(){
     HL = [[0, 'Why load all <r>40</r>?'], [A.h1, 'All <r>40</r>, at once'], [A.h2, 'loading=&quot;<b>lazy</b>&quot;'], [A.h3, "Loads when <b>near</b>"], [A.h4, '<b>3.0</b> MB, not <s>12</s>'], [A.loop2, 'Why load all <r>40</r>?']];
     KM.bugs([A.bug1, A.bug2], { g: .3, lag: .02 });
     // ---- the premium kit: entrances from objects, sweeps, pulses (each writes its own soft swish and tick) ----
-    PK.pulse($('num'), A.bug2, { color: 'rgba(255,95,109,.5)', width: 2 });
+    PK.pulse($('num'), A.bug2, { color: 'rgba(204,98,76,.5)', width: 2 });
     PK.sweep($('pnl'), A.swp1, { d: .8, alpha: .5 });
     PK.sweep($('phone'), 2.2, { d: .8, alpha: .35 }); PK.sweep($('phone'), A.unseen + .1, { d: .8, alpha: .35 }); PK.sweep($('pnl'), A.h3 + .1, { d: .8, alpha: .45 }); PK.sweep($('phone'), A.h4 + 1.8, { d: .8, alpha: .35 });   // fix 2: a light sweep across the frames as the pair turns                                                     // "download": a light reads the panel
     A.pu = PK.growFrom($('mm'), $('pu'), { at: A.unseen, d: .75, from: [.5, .62], s0: .1, out: A.fix - .75, outD: .5 });   // "34 never seen" grows out of the unseen part of the map
@@ -1273,7 +1275,7 @@ var PK = (function(){
     PK.sweep($('code'), A.lz - .1, { d: .8, alpha: .14 });                                                  // "lazy": one light across the card
     A.ch = PK.morph($('code'), $('chip'), { at: A.mo, d: .75, r0: 24, r1: 10, ease: IO });   // in-out: the card's crossfade starts gently (draft 1 POP at the morph's first frames)   // the card becomes the chip on the panel
     PK.fx($('chip'), function(t){ return t < A.loop ? null : { o: 1 - IO(P(t, A.loop, A.loop + .45)) }; });   // the chip leaves on the loop
-    PK.pulse($('chip'), A.fix + .05, { color: 'rgba(139,116,255,.6)', width: 2 });
+    PK.pulse($('chip'), A.fix + .05, { color: 'rgba(93,152,240,.6)', width: 2 });
     PK.sweep($('phone'), A.steps[0] - .05, { d: .8, alpha: .12 });                                         // "each photo": one light across the phone
     A.pwk = PK.growFrom($('num'), $('pw'), { at: A.pw, d: .75, from: [.5, .9], s0: .1 });
     PK.fx($('pw'), function(t){ return t < A.loop ? null : { o: 1 - IO(P(t, A.loop, A.loop + .4)) }; });   // fades on the loop (no travel over the chip)   // "-75 % less data" grows out of the meter
@@ -1339,19 +1341,19 @@ var PK = (function(){
     // ---- the photos (phone and map), the meter, the count ----
     var mb = 0, n = 0, sc = scrollAt(t), H = heat(t), pwVis = Math.max(IO(P(t, A.pw, A.pw + .75)) * (1 - IO(P(t, A.loop, A.loop + .4))), IO(P(t, A.unseen, A.unseen + .75)) * (1 - IO(P(t, A.fix - .75, A.fix - .25))));   // both cards share one docked slot
     for (var j = 0; j < 40; j++) { var k = frac(j, t); mb += k * MBP; if (k > .985) n++;
-      var M = MT[j], col = (t < A.fix || t >= A.loop + .3) ? 'rgba(255,95,109,.5)' : M.row < 3 ? 'rgba(244,245,247,.55)' : 'rgba(139,116,255,.6)';   // the map: first screen ink, loaded-unseen red (the waste), lazily loaded violet, placeholders #e3dfd7
+      var M = MT[j], col = (t < A.fix || t >= A.loop + .3) ? 'rgba(204,98,76,.6)' : M.row < 3 ? 'rgba(244,241,237,.55)' : 'rgba(93,152,240,.6)';   // the map: first screen ink, loaded-unseen brick (the fault), lazily loaded focus blue, placeholders #e3dfd7
       var ap = function(tt){ return EASE(P(tt, LB(j) - .12, LB(j) + .18)); }, apK = t < A.loop ? ap(t) : mix(1, ap(0), IO(P(t, A.loop, DUR)));   // each map tile drops in as its photo starts (opening build)
       M.el.style.transform = apK >= 1 ? '' : 'scale(' + (.4 + .6 * apK).toFixed(3) + ')';
       M.el.style.opacity = ((M.row >= 15 ? 1 - pwVis : 1) * apK).toFixed(3);   // the -75 % card docks on the panel's inner bottom: the rows under it step away
-      if (t > A.fix && t < A.loop && M.row >= 3 && k > .99) { var lp = .5 + .5 * Math.sin(TAU * (t - A.fix) / 1.1 - M.row); col = lp > .5 ? 'rgba(139,116,255,.6)' : '#8b74ff'; }   // the lazily loaded rows pulse (palette steps only)
+      if (t > A.fix && t < A.loop && M.row >= 3 && k > .99) { var lp = .5 + .5 * Math.sin(TAU * (t - A.fix) / 1.1 - M.row); col = lp > .5 ? 'rgba(93,152,240,.6)' : ACC; }   // the lazily loaded rows pulse (palette steps only)
       var OV = 'linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.22) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 50%,rgba(0,0,0,.22) 50%),';
       var hb = 0; if (t < A.fix && k > .999) [.4, .8, 1.2].forEach(function(q){ hb = Math.max(hb, bump(t, q, .25)); }); M.el.style.filter = hb > .001 ? 'brightness(' + (1 + .2 * hb).toFixed(3) + ')' : '';   // critic draft fix 2: the filled rows flash in bursts
-      M.el.style.background = OV + (k <= .001 ? '#2f2a52' : k >= .999 ? col : 'linear-gradient(90deg,' + col + ' ' + (k * 100).toFixed(1) + '%,#2f2a52 ' + (k * 100).toFixed(1) + '%)');
+      M.el.style.background = OV + (k <= .001 ? '#282e39' : k >= .999 ? col : 'linear-gradient(90deg,' + col + ' ' + (k * 100).toFixed(1) + '%,#282e39 ' + (k * 100).toFixed(1) + '%)');
       if (j < 14) { var im = TL[j]; im.style.clipPath = 'inset(0 0 ' + ((1 - k) * 100).toFixed(2) + '% 0)'; im.style.visibility = k <= .001 ? 'hidden' : 'visible'; var sv = im.lastChild; if (sv) sv.style.transform = k >= .999 ? 'scale(' + PSC + ')' : 'translateY(' + ((1 - k) * 7).toFixed(2) + 'px) scale(' + (PSC * (.93 + .07 * k)).toFixed(4) + ')'; } }   // each product rises onto its tile as its photo arrives
     var fixedK = t < A.fix ? 0 : t < A.loop ? IO(P(t, A.fix, A.fix + .75)) : 1 - IO(P(t, A.loop, DUR));
     var tv = t < A.loop ? t : 0, kV = t < A.loop ? 1 : IO(P(t, A.loop, DUR));   // the loop shows frame 0's stream, fading in
-    for (var d = 0; d < 40; d++) { dotAt(SD[d], d, tv, LB(d) + .05, '#ff5f6d'); SD[d].style.opacity = (parseFloat(SD[d].style.opacity || 0) * kV).toFixed(3); }
-    for (d = 0; d < 6; d++) { var lk = LOADK[d >> 1]; if (lk && d < 4) dotAt(SD[40 + d], 6 + d, t, lk.t - .42, '#8b74ff'); else SD[40 + d].style.opacity = 0; }
+    for (var d = 0; d < 40; d++) { dotAt(SD[d], d, tv, LB(d) + .05, RED); SD[d].style.opacity = (parseFloat(SD[d].style.opacity || 0) * kV).toFixed(3); }
+    for (d = 0; d < 6; d++) { var lk = LOADK[d >> 1]; if (lk && d < 4) dotAt(SD[40 + d], 6 + d, t, lk.t - .42, ACC); else SD[40 + d].style.opacity = 0; }
     var im = t < A.loop ? arrivals(t) : arrivals(0) * kV;
     $('bloom').style.opacity = (.12 + .5 * Math.min(1, im + .3 * bump(t, A.pw + .75, .5))).toFixed(3);   // + a bloom pulse as the badge lands
     $('num').style.transform = 'scale(' + (1 + .06 * Math.min(1, im)).toFixed(4) + ')';
@@ -1368,11 +1370,11 @@ var PK = (function(){
     $('hl').style.filter = hold > .001 ? 'brightness(' + (1 + .35 * hold).toFixed(3) + ')' : '';   // alive in the long holds: a light runs over the headline
     var cdF = 0;   // no float: the press below is the card's one action while it is read $('code').style.translate = '0 ' + (-5 * cdF).toFixed(2) + 'px'; $('code').style.rotate = (.8 * cdF).toFixed(3) + 'deg'; var cdP = Math.max(Math.sin(Math.PI * P(t, A.card + 1.0, A.card + 1.5)), Math.sin(Math.PI * P(t, A.lz + .25, A.lz + .85))); $('code').style.scale = cdP > .001 ? (1 + .05 * cdP).toFixed(4) : '';   // the card presses as lazy is read   // the card floats while it is read
     [].forEach.call($('code').children, function(c){ c.style.opacity = 1; });   // critic R2 fix 4: the text stays with its card; the card and its text fade out together (below, after PK.apply), never an empty card
-    var lzB = $('code').querySelector('b'), lzK = Math.sin(Math.PI * P(t, A.lz + .3, A.lz + 1.2)); if (lzB) { lzB.style.borderRadius = '6px'; lzB.style.boxShadow = lzK > .001 ? '0 0 0 ' + (3 * lzK).toFixed(2) + 'px rgba(139,116,255,.6)' : ''; }   // the card's read: a ring lands on lazy
+    var lzB = $('code').querySelector('b'), lzK = Math.sin(Math.PI * P(t, A.lz + .3, A.lz + 1.2)); if (lzB) { lzB.style.borderRadius = '6px'; lzB.style.boxShadow = lzK > .001 ? '0 0 0 ' + (3 * lzK).toFixed(2) + 'px rgba(93,152,240,.6)' : ''; }   // the card's read: a ring lands on lazy
     var pwN = Math.round(75 * EASE(P(t, A.pw + .2, A.pw + .75))), pwL = P(t, A.pw + .75, A.pw + 1.0); $('pw').style.scale = pwL > 0 && pwL < 1 ? (1 + .12 * (1 - EASE(pwL))).toFixed(4) : '';   // critic R2 fix 3: the badge lands with a 1.12 -> 1.0 settle
     var pwB = $('pw').querySelector('b'); if (pwB) pwB.innerHTML = '&minus;' + pwN + '%';   // the -75 % counts up
     var nv = mb.toFixed(1); if (nv !== nKey) { $('nv').textContent = nv; nKey = nv; } if (String(n) !== cKey) { $('cv').textContent = n; cKey = String(n); }
-    var numCol = fixedK > .5 ? '#f4f5f7' : H > .25 ? RED : '#f4f5f7';   // palette steps only: ink, then red while hot, violet after the reload
+    var numCol = fixedK > .5 ? '#f4f1ed' : H > .25 ? RED : '#f4f1ed';   // palette steps only: ink, then red while hot, violet after the reload
     $('num').style.color = numCol;
     $('barf').style.transform = 'scaleX(' + cl(mb / 12).toFixed(4) + ')'; $('barf').style.background = fixedK > .5 ? ACC : RED;
     $('pg').style.transform = 'translateY(' + (-sc).toFixed(2) + 'px)';
@@ -1393,12 +1395,12 @@ var PK = (function(){
     // ---- the light (W1 colour per beat, light day): a warm pool behind the hero, a red tint while hot, a violet tint after the fix; a soft vignette ----
     var lift = .5 + .5 * cyc(t, 3, -1.2), gx = 50 + 8 * cyc(t, 2), gy = 46 + 4 * cyc(t, 3, 1), pc = mixC(mixC('#fbf1e4', '#fde6df', H * .8), '#f4ecf6', fixedK * .9);
     var kF = IO(P(t, A.fix, A.fix + .75)), kL = IO(P(t, A.loop, DUR)), mR0 = t < 1.9 ? .06 + .08 * IO(P(t, 0, 1.9)) : .14 - .06 * P(t, 1.9, 6.2), mR = t < A.loop ? mR0 * (1 - kF) : mix(0, .06, kL), mV = t < A.loop ? .08 * kF : .08 * (1 - kL);   // reviewer fix 1: the mood
-    $('vp').style.background = 'radial-gradient(40% 30% at 50% 47%,rgba(255,95,109,' + mR.toFixed(3) + ') 0%,rgba(255,95,109,0) 100%),radial-gradient(40% 30% at 50% 47%,rgba(139,116,255,' + mV.toFixed(3) + ') 0%,rgba(139,116,255,0) 100%),' +
-      'radial-gradient(46% 34% at 70% 36%,rgba(139,116,255,' + (.14 + .015 * cyc(t, 2, 1)).toFixed(3) + ') 0%,rgba(139,116,255,0) 100%),' +   // v2: a violet rim glow, top right
-      'radial-gradient(70% 16% at ' + (50 + 3 * cyc(t, 3)).toFixed(2) + '% 80%,rgba(245,180,80,' + (.4 + .06 * cyc(t, 5, .7)).toFixed(3) + ') 0%,rgba(245,180,80,.08) 55%,rgba(245,180,80,0) 100%),' +   // v2: the warm key light pooling on the floor under the pair
-      'radial-gradient(52% 36% at 50% 46%,rgba(255,236,214,.10) 0%,rgba(255,236,214,0) 100%),' +   // v2: a soft back light behind the pair
-      'radial-gradient(75% 60% at 50% 48%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%),' +   // v2: a deep vignette
-      'linear-gradient(180deg,#121116,#09090b)';
+    $('vp').style.background = 'radial-gradient(40% 30% at 50% 47%,rgba(204,98,76,' + mR.toFixed(3) + ') 0%,rgba(204,98,76,0) 100%),radial-gradient(40% 30% at 50% 47%,rgba(93,152,240,' + mV.toFixed(3) + ') 0%,rgba(93,152,240,0) 100%),' +
+      'radial-gradient(46% 34% at 70% 36%,rgba(93,152,240,' + (.10 + .015 * cyc(t, 2, 1)).toFixed(3) + ') 0%,rgba(93,152,240,0) 100%),' +   // a focus-blue rim glow, top right (colour re-grade: was violet)
+      'radial-gradient(70% 22% at ' + (50 + 3 * cyc(t, 3)).toFixed(2) + '% 78%,rgba(242,218,186,' + (.10 + .02 * cyc(t, 5, .7)).toFixed(3) + ') 0%,rgba(242,218,186,.025) 60%,rgba(242,218,186,0) 100%),' +   // colour re-grade: the amber floor pool is now a broad neutral sand key (a quarter of its old strength), not a blob
+      'radial-gradient(52% 36% at 50% 46%,rgba(242,218,186,.07) 0%,rgba(242,218,186,0) 100%),' +   // a soft back light behind the pair
+      'radial-gradient(75% 60% at 50% 48%,rgba(4,6,10,0) 40%,rgba(4,6,10,.5) 100%),' +   // a slate vignette (never a dead-neutral black)
+      'radial-gradient(62% 40% at 50% 44%,#1a1d23 0%,#0d0f14 100%)';   // the slate ground: the key #1a1d23 pooled behind the pair, the edge #0d0f14 everywhere else (LOOK: a dark background)
     var CK = [[0, 1, 270, 465], [.9, 1, 270, 465], [A.unseen - .1, 1, 270, 465], [A.unseen + .8, 1, 270, 465], [A.card - .2, 1, 270, 465], [A.card + .6, 1, 270, 465],
       [A.mo, 1, 270, 465], [A.fix + .2, 1, 270, 465], [A.pw - .15, 1, 270, 465], [A.pw + .75, 1, 270, 465], [A.loop, 1, 270, 465], [DUR, 1, 270, 465]];   // critic draft fix 2: no opening pull-back (it moved the whole frame for 0.9 s, so the hook's reactions never read as new); the loop matches   // v2 camera (pushes held to 4-5 %: the pair fills the band between headline and caption): frame 0 close on the screen, pull back, push to the unseen rows, the card, the payoff; the loop returns to frame 0
     var ck = 0; while (ck < CK.length - 2 && t >= CK[ck + 1][0]) ck++; var c0 = CK[ck], c1 = CK[ck + 1], cq = IO(P(t, c0[0], c1[0]));
