@@ -3387,6 +3387,9 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Capture rule (owner chat, after the ghost was traced to uncleared GPU memory, #2963): starter web and c3 configs get "capture": {"noGpu": true};
   tech (three.js) keeps the GPU. Grade without the GPU = same picture (mean diff 0.0/255). premium-standard.md note rewritten (mask-composite is not the cause).
 - Not proven on CI yet (open-items 23). open-items.md rewritten for Fri 11 Dec (TODAY, due items, lazy-v3 decision by 08:00 IST).
+- Before/after (6 s, old kit vs new kit, local Chromium 1.63): review/baseline/{web,tech,c3}-before-after.mp4. Flash and POP per side below; the full
+  15 s web starter on the new kit: POP PASS, band/foot max 45 px.
+- Not proven on CI's Chromium 141 yet (open-items 23). open-items.md rewritten for Fri 11 Dec (TODAY, due items, lazy-v3 v1 decision by 08:00 IST).
 ## 11 Dec 2026 - concepts for Fri 11 Dec: tech HDMI price, Turns Out last step (concept only, nothing built)
 - review/tech/showreel-tech-hdmi-price.concept.md and review/c3/showreel-c3-last-step.concept.md: facts with primary URLs (read through the Sources workflow, this session cannot reach hdmi.org, access-board.gov or gov.uk), 3 ranked hooks, one reference with numbers, CLEAR script timed on the real voice (Voice check run 48671630194; last word heard 3 of 3).
 - Corrections to the week plan: tech "same copper" and "the cheap one stutters" have no primary source and are dropped (the price tag proves nothing, the label does); Turns Out strip is in Approved Document M (not K), the ADA does not require nosing contrast (recommends 2 in on top and bottom steps).
@@ -3397,3 +3400,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   16.0-18.9 s clean, otherwise the same picture as draft 48633090963 (sheet review/web/showreel-65-lazy-v3.ghostfix.jpg). draft.md committed.
 - Next: owner chat dispatches render v2; the critic confirms it at 60 fps (18.27 s tile). Lesson: judge capture faults on a CI draft, never a local capture.
 
+
+## 11 Dec 2026 - web 65-lazy-v3: critic, final round v2 (READY v2)
+- Render v2 (run 48672511773, capture noGpu): the 18.27 s blink and the 16.0-17.7 s ghost copies are gone; 15.6-18 s matches f2fd251; no downgrade vs the draft.
+- Band/foot flash max 24 px (60 fps) / 65 (30 fps); sound as the draft; loop 0.94. CRITIC: READY (v2) written in review/web/showreel-65-lazy-v3.md.
