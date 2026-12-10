@@ -29,7 +29,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 #hero{left:46px;top:207px;width:448px;height:516px}
 #heat{left:-30px;top:-20px;width:346px;height:556px;border-radius:60px;background:radial-gradient(closest-side,rgba(204,98,76,.3),rgba(204,98,76,.1) 60%,rgba(204,98,76,0));pointer-events:none}
 #phone{left:0;top:0;width:286px;height:516px;z-index:2}
-#scr{position:absolute;left:9px;top:9px;width:268px;height:498px;overflow:hidden;z-index:1}
+#scr{position:absolute;left:9px;top:9px;width:268px;height:498px;overflow:hidden;z-index:1;contain:paint;clip-path:inset(0 round 28px)}
 #phone{z-index:3}#pnl{z-index:2}
 #sb{position:absolute;left:0;top:0;width:268px;height:30px}
 #sbt{position:absolute;left:26px;top:6px;font:600 18px/22px var(--t);color:#17181c}
@@ -39,7 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#f4f
 #shd{position:absolute;left:0;top:32px;width:268px;height:42px;border-bottom:2px solid #ece9e3}
 #shn{position:absolute;left:14px;top:6px;font:750 20px/28px var(--f);letter-spacing:-.02em;color:#17181c}
 #bag{position:absolute;right:14px;top:7px;width:26px;height:26px}
-#pgw{position:absolute;left:0;top:76px;width:268px;height:380px;overflow:hidden}
+#pgw{position:absolute;left:0;top:76px;width:268px;height:380px;overflow:hidden;contain:paint;clip-path:inset(0)}
 #pg{position:absolute;left:0;top:0;width:268px;height:1100px}
 .tl{position:absolute;width:122px;height:134px}
 .ph{position:absolute;left:0;top:0;width:122px;height:100px;border-radius:12px;overflow:hidden;background:#e7e4de;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
@@ -1405,10 +1405,10 @@ var PK = (function(){
       [A.mo, 1, 270, 465], [A.fix + .2, 1, 270, 465], [A.pw - .15, 1, 270, 465], [A.pw + .75, 1, 270, 465], [A.loop, 1, 270, 465], [DUR, 1, 270, 465]];   // critic draft fix 2: no opening pull-back (it moved the whole frame for 0.9 s, so the hook's reactions never read as new); the loop matches   // v2 camera (pushes held to 4-5 %: the pair fills the band between headline and caption): frame 0 close on the screen, pull back, push to the unseen rows, the card, the payoff; the loop returns to frame 0
     var ck = 0; while (ck < CK.length - 2 && t >= CK[ck + 1][0]) ck++; var c0 = CK[ck], c1 = CK[ck + 1], cq = IO(P(t, c0[0], c1[0]));
     var cs2 = mix(c0[1], c1[1], cq) * (1.006 - .006 * Math.cos(TAU * 3 * t / DUR)), cfx = mix(c0[2], c1[2], cq), cfy = mix(c0[3], c1[3], cq);
-    var TK = [[0, 0, 0], [2.0, 0, 0], [3.0, 8, 2], [A.unseen - .1, 8, 2], [A.unseen + .9, 12, 3], [A.h3 - .2, 12, 3], [A.h3 + .8, 18, -2], [A.h4, 18, -2], [A.h4 + 1.0, 10, 2], [A.loop, 10, 2], [DUR, 0, 0]];   // critic R2 fix 3: the payoff turn (18 -> 10 deg) ends before the scroll back and the pair holds, so each payoff move lands as its own beat (and CALM keeps its margin)   // fix 2: the pair keeps turning through every hold (8 -> 12 -> 18 deg), back to level for frame 0   // v2: the pair turns in 3D on the fix and the scroll beats (the reference's orbit), level again for the payoff
+    var TK = [[0, 0, 0], [3.0, 0, 0], [3.8, 8, 2], [A.unseen - .1, 8, 2], [A.unseen + .9, 12, 3], [A.h3 - .2, 12, 3], [A.h3 + .8, 18, -2], [A.h4, 18, -2], [A.h4 + 1.0, 10, 2], [A.loop, 10, 2], [DUR, 0, 0]];   // critic R2 fix 3: the payoff turn (18 -> 10 deg) ends before the scroll back and the pair holds, so each payoff move lands as its own beat (and CALM keeps its margin)   // fix 2: the pair keeps turning through every hold (8 -> 12 -> 18 deg), back to level for frame 0   // v2: the pair turns in 3D on the fix and the scroll beats (the reference's orbit), level again for the payoff
     var tk = 0; while (tk < TK.length - 2 && t >= TK[tk + 1][0]) tk++; var tq = IO(P(t, TK[tk][0], TK[tk + 1][0])), ry = mix(TK[tk][1], TK[tk + 1][1], tq), rx = mix(TK[tk][2], TK[tk + 1][2], tq);
     $('world').style.transformOrigin = '0 0'; $('world').style.transform = 'translate(' + (cfx * (1 - cs2)).toFixed(2) + 'px,' + (cfy * (1 - cs2)).toFixed(2) + 'px) scale(' + cs2.toFixed(5) + ')';
-    $('hero').style.transformOrigin = '50% 50%'; $('hero').style.willChange = 'transform'; $('hero').style.transform = 'perspective(1400px) rotateY(' + (ry + .001).toFixed(3) + 'deg) rotateX(' + (rx + .001).toFixed(3) + 'deg)';   // critic re-grade fix 1: the 3D transform is always on (it used to switch on at 2.0 s, which re-rastered the page layer and flashed a stray copy of the shop page for 2 frames on the draft renderer)   // finish pass: camera life, a slow 0-2 % drift on a soft curve (3 cycles a reel, frame 0 = last frame), the group on its axis
+    $('hero').style.transformOrigin = '50% 50%'; var on3 = t >= 3 - .001 || t > DUR - 3; $('hero').style.willChange = on3 ? 'transform' : ''; $('hero').style.transform = on3 ? 'perspective(1400px) rotateY(' + ry.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)' : '';   // draft-glitch fix (option A): no 3D transform and no will-change before 3 s; the phone screen is clipped (contain: paint + clip-path) so no tile can paint outside it
     KM.cutBelow($('vp'), $('fe'), 960, 0);
     var bnd = P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3)); $('band').style.opacity = bnd.toFixed(3);
     var VC = Object.assign({}, V, { lead: -.06 });   // owner chat ruling, 10 Dec: no frame-0 exception; every caption word rises in at its own spoken onset (the headline carries the hook at frame 0)

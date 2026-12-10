@@ -316,7 +316,6 @@ FIX (3 items):
 
 After items 1-3: one local draft check of 0-2.5 s at 30 fps plus an action-count line; then the one render. On the FINAL I confirm items 1-3, the sound by ear (every key word and the last word), HARMONY on the final and the whole locked list.
 What keeps it from 8: the 2-frame glitch and the hook. The colour itself is now at the premium level the client asked for.
-PREFLIGHT-ALL: PASS 13c25a2d (showreel-65-lazy-v2, 41 s)
 
 ## Builder, critic re-grade draft-review pass (10 Dec, scripts/explainer/lazy2.html; colour and palette untouched)
 1. Glitch (BLOCKING): NOT FIXED, not verified. On the real Draft (run 48520573799, commit ef4f36c8) the stray page tiles are still there at 2.03-2.07 s and again at 2.17-2.33 s (review/web/showreel-65-lazy-v2.draft-crop30-1.9-2.2.jpg; FLICKER lists 1.30-2.27 s). They are tile fragments of the shop page drawn at the left edge and over "Why", so a raster glitch of the runner's software renderer, not a scene layer showing early. It does NOT reproduce here (full-length local capture at 30 fps with the same flags is clean: review/web/showreel-65-lazy-v2.crop30-1.9-2.2.jpg). Tried: the hero's 3D transform was switched on at 2.0 s, now always on with will-change (no effect). Next to try (needs the owner chat's go, third draft): take will-change off, or draw the phone's page without the 3D turn before 3 s, or a contain: paint on the screen clip.
@@ -324,3 +323,4 @@ PREFLIGHT-ALL: PASS 13c25a2d (showreel-65-lazy-v2, 41 s)
 3. Caption pill: sized to the spoken words, grows with each one (centred, widens 0.06 s ahead of the word's fade-in, no word before its voice.at); symmetric padding; sheets review/web/showreel-65-lazy-v2.hook6fps-0-3.jpg. Never more than about 20 % empty for 0.1 s.
 DRAFT: PASS 13c25a2d (real voice; HARMONY PASS H1 97 %, H3 2.7 %; DEMO PASS; CALM PASS 2.8 % / 4.8 %; LOUD PASS); PREFLIGHT-ALL: PASS 13c25a2d.
 LOCKED: 12 of 13 hold (11 still breaks for the glitch frames, item 1). Optional H7 warm-key lift not done.
+PREFLIGHT-ALL: FAIL TEXT-CLEAR 5.50s text is within 6 px of another element (border, pill, shape) at x 158-180, y 434-436
