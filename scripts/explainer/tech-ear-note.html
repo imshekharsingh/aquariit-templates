@@ -1190,8 +1190,8 @@ var PK = (function(){
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, TH = KM.black({ acc: '#ff5a4e' });   // graphite ground with a faint warm key (T1, T6: record red, 150 deg from the last tech key)
   [['--ink', '#151312'], ['--dim', '#b3aba7'], ['--acc', '#ff5a4e']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   // the voice (CLEAR script), 45 words; facts: Nothing, Ear (note) product page (us.nothing.tech/products/ear-note), read 9 Dec 2026
-  var TEXT = "What if your earbud case took notes? On the new Ear note... the case has a record button. Press it, and two mics hear voices up to sixteen feet away. Then the Essential app turns it into text. You listen, and every word gets written down.", DUR = 18.5;
-  var AT = [0.25,  3.12,  4.55,  6.82,  10.97,  14.87];   // line 2 is split in two voice parts (a breath after "note")   // the config's voice.at: every sentence pinned, breaths about 1.0-1.1 s, the payoff breath about 1.45 s
+  var TEXT = "What if your earbud case took notes? Nothing built a record button into the Ear note case. Press it, and two microphones hear voices sixteen feet away. The Essential app turns it into text. You listen, and every word gets written.", DUR = 17.6;
+  var AT = [0.25,  3.17,  6.65,  10.6,  14.25];   // the config's voice.at (draft 5: 41 words, breaths about 1.15 s, the payoff breath 1.5 s, from the measured sentence rates of drafts 1-4)
   var ACC = '#ff5a4e', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
   var NAMES = ['Notes<b>?</b>', 'Ear (note)', '16 ft<b>.</b>', 'Text<b>.</b>', 'Written<b>.</b>'];   // red only on the closing mark (owner chat, 10 Dec)
@@ -1225,16 +1225,16 @@ var PK = (function(){
     // HOOK (0-S2): the case builds itself part by part from 0 s while the meeting's words fly off and dissolve (the fault, already happening)
     A.btn = .45; A.mic = 1.0; A.nm2 = 1.45; A.caseW = Math.max(2.3, at('case', 1, 1.3));
     // OPEN (S2): the lid swings up on its hinge on "Ear note", the buds rise out of the case on "case", RECORD is pointed out on "record button"
-    A.ch1 = (S[1] || 3.55) - .3; A.lid = Math.max(A.ch1 + .15, at('Ear', 1, 4.3) - .35); A.bud = Math.max(A.lid + .9, at('case', 2, 4.8) - .4);
+    A.ch1 = (S[1] || 3.55) - .3; A.lid = Math.max(A.ch1 + .15, at('Nothing', 1, 3.3) - .1); A.bud = A.lid + .9;
     A.ptr = Math.max(A.bud + .5, at('record', 1, 5.2) - .1); A.close = A.bud + .1 + .75 + .8; A.shut = A.close + .3;   // the buds sink first (0.6 s), the lid swings shut behind them (0.9 s)
     // RECORD (S3): the tap ring on "Press", the light turns red, both mics wake on "mics", voice waves reach them on "voices", the 16 ft line on "sixteen"
-    A.ch2 = (S[3] || 7.17) - .3; A.tap = Math.max(A.shut + 1.05, at('Press', 1, 7.2) - .05); A.rec = A.tap + .6;
-    A.mics = Math.max(A.rec + .4, at('mics', 1, 8.0) - .1); A.vo = Math.max(A.mics + .45, at('voices', 1, 8.6) - .15); A.dim = Math.max(A.vo + .5, at('sixteen', 1, 9.0) - .1);
+    A.ch2 = (S[2] || 7.17) - .3; A.tap = Math.max(A.shut + 1.05, at('Press', 1, 7.2) - .05); A.rec = A.tap + .6;
+    A.mics = Math.max(A.rec + .4, at('microphones', 1, 8.0) - .1); A.vo = Math.max(A.mics + .45, at('voices', 1, 8.6) - .15); A.dim = Math.max(A.vo + .5, at('sixteen', 1, 9.0) - .1);
     // TEXT (S4): the 16 ft line folds away; the transcript panel slides out of the case top on "app" with the live waveform; it morphs into lines on "text"
-    A.ch3 = (S[4] || 11.07) - .3; A.dimOut = Math.max(A.dim + 1.6, A.ch3 - .35); A.pan = Math.max(A.dimOut + .5, at('app', 1, 11.4) - .15);
+    A.ch3 = (S[3] || 11.07) - .3; A.dimOut = Math.max(A.dim + 1.6, A.ch3 - .35); A.pan = Math.max(A.dimOut + .5, at('app', 1, 11.4) - .15);
     A.txt = Math.max(A.pan + 1.6, at('text', 1, 13.0) - .2);
     // WRITTEN (S5): the words now land in the transcript (rows 3 and 4 write themselves); a sweep on "every word"; the tick draws on "written"
-    A.ch4 = (S[5] || 14.28) - .3; A.listen = Math.max(A.txt + .9, A.ch4 - .2); A.r2 = Math.max(A.txt + 1.6, at('listen', 1, 14.6) - .2); A.r3 = A.r2 + .8;
+    A.ch4 = (S[4] || 14.28) - .3; A.listen = Math.max(A.txt + .9, A.ch4 - .2); A.r2 = Math.max(A.txt + 1.6, at('listen', 1, 14.6) - .2); A.r3 = A.r2 + .8;
     A.every = Math.max(A.r2 + .2, at('every', 1, 15.2) - .1); A.tick = Math.max(A.r3 + .7, at('written', 1, 16.0) - .1);
     A.quiet = A.tick - .2; A.loop = Math.max(A.tick + 1.15, DUR - .85);
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
