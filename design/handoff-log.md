@@ -3247,3 +3247,27 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, shutter 0.04, simulated words +0.12 s). On the clip: HARMONY
   2 / 6.5 / 12 s PASS (H4 0.75 / 0.74 / 0.66), 18 s FAIL H4 0.58. One-frame-flash detector over all 582 frames: band and foot at most 66 px (frame 236),
   0 frames over 100; 106 frames over 1000 px in the whole frame, as before (camera moves and scrolls).
+
+## 11 Dec 2026 - web 65-lazy-v3: light + depth + product drawings (pass A, client approved $11; no draft, render or audio)
+- Scene only (scripts/explainer/lazy3.html); layout, story timing, colour roles, the three flicker fixes, line weights 1.5 / 4 and the locked list kept.
+  Light is MOTIVATED and one moment at a time; at rest nothing glows.
+- A1: the phone screen is the key: a soft pool on the ground round the phone (#pool, per frame) and a spill on the dial's side facing it; a
+  vignette in #vp centred on the hero (the phone, the dial + dev at the payoff). A2: a thin specular (1.5 css ring, 18 % wide band) slides along
+  the phone bezel, the code card and the browser windows (.spx::after, CSS vars) and round the dial rim (SVG gradient); position from the camera,
+  opacity from camera + dial speed only (0 at rest). A3: each packet carries a light head (leads the chip, out on landing) and lights the rail
+  where it passes (#rls); a landing brightens the tile for 0.32 s (blue-white on a lazy load); the plane draws a light streak (tail 40 % of the
+  flight, fades after the catch), no grey line. A4: the spill warms toward terracotta with the waste (peak at the slam), cools to blue with the fix;
+  the payoff is lit blue (dial glass lit from the top left, a bezel catch light, a blue pool on the ground, the dev's disc lit). A6: HARMONY 18 s
+  now passes without a waiver.
+- B1: back layer (#bkl, soft-focus discs) and front layer (#fgl, 3 dark out-of-focus shapes) inside #vp, parallax 1 : 1.5 : 2 by left/top from
+  the camera; front shapes show only within 80 px of a frame edge and fade over any label, the dial or the headline. B2: contact shadows cast down
+  right on every product; no new AO pass (partly).
+- C: all eight products redrawn (PRD): glazed mug / vase / kettle with soft speculars, wood-grain chair (no dashed stitches), brushed-metal lamp
+  stem and base and clock rim, fern of lit / shadow leaflets, candle with a warm glow only round the flame. Greens #8d9872 / #727c55 / #505a3b
+  (OKLCH C 0.05-0.06, hue 121: fresher than the old olive at 98-108, under the 0.06 colour floor so H1 holds); vase glaze #5f6b48.
+- review/web/showreel-65-lazy-v3.full-silent.mp4 replaced (seek.mjs, 30 fps, blur 3, shutter 0.04, simulated words +0.12 s).
+  HARMONY seek stills 2 / 6.5 / 12 / 18 s: PASS (H4 0.74 / 0.72 / 0.65 / 0.61); on the clip PASS (H4 0.74 / 0.73 / 0.66 / 0.62, H6 0.14 at 18 s).
+  One-frame-flash detector, all 582 frames: band and foot max 65 px (frame 236), 0 frames over 100; 98 frames over 1000 px, all in camera moves,
+  scrolls, the volley down the rail (frame 187, checked by eye), the card fold and the plane. Loop frame vs frame 0: 0.69 % of pixels differ.
+- Open: the 18 s H4 margin is thin (0.61-0.62); the dev's lit disc is the second-brightest object at the payoff; packet head light is subtle at
+  phone size; "+N below" shows two digits blended for one frame on a count change (pre-existing).
