@@ -1363,7 +1363,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     ell(p.x + 8, p.y + 70 * (p.s || 1), w * .52, 34, .42 * (1 - .4 * (A.lift || 0))); ell(p.x + 8, p.y + 60, w * .36, 20, .3);
     g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
     rr(-w / 2 + 3, -h / 2 + th * .7, w, h, r); g.fillStyle = '#081512'; g.fill();                      // the edge (thickness)
-    var f = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); f.addColorStop(0, '#46a091'); f.addColorStop(.45, '#32796f'); f.addColorStop(1, '#22564f');
+    var f = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); f.addColorStop(0, '#6fd0bd'); f.addColorStop(.45, '#4fa798'); f.addColorStop(1, '#368176');
     rr(-w / 2, -h / 2, w, h, r); g.fillStyle = f; g.fill();
     g.save(); rr(-w / 2, -h / 2, w, h, r); g.clip();
     g.globalAlpha = .05 * (1 - xr); g.strokeStyle = '#fff'; g.lineWidth = 1; for (var i = -h; i < h; i += 5) { g.beginPath(); g.moveTo(-w / 2, i); g.lineTo(w / 2, i + 14); g.stroke(); } g.globalAlpha = 1;
@@ -1434,7 +1434,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     ell(TM.x + 10, TM.y + h * .5, w * .62, 40, .7);
     g.save(); g.translate(TM.x, TM.y + (A.tmY || 0));
     rr(-w / 2 + 12, -h / 2 + 9, w, h, r); g.fillStyle = '#0b0b0a'; g.fill();
-    var b = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); b.addColorStop(0, '#5c5954'); b.addColorStop(.5, '#3f3c39'); b.addColorStop(1, '#2a2826');
+    var b = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); b.addColorStop(0, '#97928a'); b.addColorStop(.5, '#75716a'); b.addColorStop(1, '#524f4a');
     rr(-w / 2, -h / 2, w, h, r); g.fillStyle = b; g.fill();
     rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,236,205,0.28)'; g.lineWidth = 1.6; g.stroke();
     var kl = g.createRadialGradient(-w * .15 + 20 * Math.sin(t / 3), -h * .45, 4, -w * .15, -h * .45, w * .9); kl.addColorStop(0, 'rgba(242,184,102,0.20)'); kl.addColorStop(1, 'rgba(242,184,102,0)');
