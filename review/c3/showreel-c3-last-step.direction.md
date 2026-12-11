@@ -1,4 +1,5 @@
 # Direction card: showreel-c3-last-step
+GO: owner, 2026-12-11 (client in the owner chat, 10 Dec: "Once we have baseline defined for all three channels, start building Tech and Turns Out, don't hold these two off on cost decisions"; script and look approved by the owner chat 11 Dec)
 Fill before the build (design/direction.md: the card, and this channel's defaults to avoid). One line each:
 "N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>". Not allowed as answers: default, steady, simple.
 Look: Turns Out "Spruce and saffron" (design/colour-system.md section 4; the owner chat's 10 Dec palette ruling), floor C-F (premium-standard.md "Floor"), finish layer ON (c3 grade, dissolves; capture noGpu). Scene scripts/channel3/last-step.html, config scripts/channel3/last-step.json, 19.2 s.
@@ -17,4 +18,4 @@ Look: Turns Out "Spruce and saffron" (design/colour-system.md section 4; the own
 
 Measurable targets for the reviewer (at 1080 x 1920): model 88 % of the width (x 68-1050 px), centre y 56 %, on a full-width drafting-grid sheet (back layer); hook top y 14 %, last hook line above y 33 %, 48 px+ air to the model; caption pill top y 77.3 %; nothing but ground in y 80-100 %; no text right of x 960; strips 18 px on the tread and 22 px on the riser at 1.00 zoom; pencil 10 px; hairlines 2 / 1 px; at most 1 glow (none used); fault colour only on the ring, ghost edges, "missing.", "=" and fault caption words; saffron only on the strips, "seen." and fix caption words.
 
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (builder session_01AYvWRkEuH4d2udi9XhWZZD, 11 Dec 2026): round 3 stills, detail sheet and opening clip match the card (hero 88 %, opening misstep by 1.1 s, pencil wipe, end line), style frame 8/10 from the owner chat

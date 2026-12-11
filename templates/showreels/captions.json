@@ -5329,7 +5329,7 @@
   "hidden": true,
   "postAt": "14:00",
   "aiLabel": false,
-  "caption": "Why do we miss the last step? 🪜 It is not missing. It is hidden. Grey stairs on a grey floor give the eye no edge to find.\n\n1. Each step edge blends into the next.\n2. A contrasting strip on the edge shows where each tread ends.\n3. English building guidance for buildings other than homes (Approved Document M, volume 2) asks for a contrasting strip 55 mm wide on both the tread and the riser of each step nosing.\n4. Scotland's building standards guidance also says stairs should have contrasting nosings.\n\nThe useful bit: a strip of contrasting tape on your own stairs makes every edge easier to see. In the US, the ADA Standards recommend contrast on the top and bottom steps but do not require it.\n\nSources: Approved Document M vol 2 (2024 amendments), gov.uk; Scottish Building Standards technical handbook 2022 section 4.3; US Access Board ADA guide, chapter 5. Read Dec 2026. The stairs and foot are drawn examples.\n\nWhich step on your stairs is hardest to see? 👇 Send this to someone who has missed one.",
+  "caption": "Why do we miss the last step? 🪜 It is not missing. It is hidden. Grey stairs on a grey floor give the eye no edge to find.\n\n1. Each step edge blends into the next.\n2. A contrasting strip on the edge shows where each tread ends.\n3. English building guidance for buildings other than homes (Approved Document M, volume 2) asks for a contrasting strip on each step edge, 55 mm wide on both the tread and the riser.\n4. Scotland's building standards guidance also says stairs should have contrasting nosings.\n\nThe useful bit: a strip of contrasting tape on your own stairs makes every edge easier to see. In the US, the ADA Standards recommend contrast on the top and bottom steps but do not require it.\n\nSources: Approved Document M vol 2 (2024 amendments), gov.uk; Scottish Building Standards technical handbook 2022 section 4.3; US Access Board ADA guide, chapter 5. Read Dec 2026. The stairs and foot are drawn examples.\n\nWhich step on your stairs is hardest to see? 👇 Send this to someone who has missed one.",
   "keywords": [
    "stair nosing",
    "missed the last step",
@@ -5360,7 +5360,7 @@
    }
   ],
   "style": {
-   "lengthS": 19.2,
+   "lengthS": 19.25,
    "wordsPerS": 2.6,
    "shotChanges": 0,
    "hookType": "claim",
