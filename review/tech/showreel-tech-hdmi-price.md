@@ -490,3 +490,39 @@ PREFLIGHT-ALL: PASS 5f2f5e99 (showreel-tech-hdmi-price, 50 s)
   the $40 cable is in shadow at the foot of the $4 close-up and passes behind the caption plate during the camera moves (about 0.3 s each way; the caption stays on top).
   Known: the tags and EXAMPLE PRICES slide back onto their coils at about 11.9-12.4 s as an entrance from the left edge (partly cut for about 0.4 s while moving).
 GATE: READY TO RENDER 5f2f5e99 pending the owner chat's grade (draft 48759917505 PASS, PREFLIGHT-ALL PASS 5f2f5e99; render 4 by the owner chat; an independent critic session confirms the final)
+
+## CRITIC on FINAL (render 4, run 48761405093)
+Independent critic session (built none of this reel). Input: reel-files/showreel-tech-hdmi-price.mp4 from the app (16.45 s, 1080x1920, 60 fps, uploaded 11 Dec 10:36 UTC inside run 48761405093; Output QA PASS).
+Context: the client chose to post v4 tonight AS IS; this verdict does not block it, it records quality and gives the list for the next tech reel.
+Method: 4 fps sheets of the whole reel at 270 px; 540 px frames at 0.0, 0.9, 3.75, 6.0, 8.6, 9.9, 11.5, 11.9, 12.1, 12.3, 14.9, 15.45, 15.6, 15.8, 16.0, 16.2, 16.43 s;
+15-20 fps strips of the Scan push (11.6-12.5 s), the tag return (15.2-15.8 s) and the loop fold (15.7-16.45 s); 60 fps grey frame diffs (108x192) over the whole reel; ebur128 and a 0.1 s RMS envelope.
+Facts: hdmi.org does not resolve from this session, so the on-screen facts were checked against the concept's CONFIRMED source lines (hdmi.org spec21sub/ultrahighspeedcable, resource/cables, hdmiforum.org):
+4K at 120 Hz, mandatory testing ("passed official tests"), a scannable label showing brand / model / length: all match; nothing from the DO NOT SAY list; EXAMPLE PRICES on screen whenever a tag shows.
+
+CLIENT NOTES: 1 of 1 hold (draft #3). Client D2 ("I don't find cable like HDMI ... lies flat"): at 8.6 s the plug is a solid, lit HDMI Type-A with a bevelled shell, tongue and two rows of contacts, turning; it rides out of the coil 0-1 s.
+
+CHECK, the v3 fixes:
+- v3 fix 1 (dropped $40 tag see-through on the plug): HOLDS. 14.5-15.3 s it lies opaque and darkened on the floor right of the "proves nothing." plate, clear of the plug.
+  Nit: on its way back (15.35-15.55 s) its bottom edge grazes the plate top while the caption is still being read.
+- v3 fix 2 (loop jumble, plugs cut at the left edge): HOLDS. The tag rides back onto its coil first; the plugs never leave on the left. NEW: see fix 2 below (empty frame in the fold).
+- v3 fix 3 (tags cross-fade during the Scan push): HOLDS as a rule (no fade, LOCKED 8). NEW: see fix 3 below (they re-enter through the left edge, cut).
+
+FINAL REVIEW (critic, 11 Dec, v4): PREMIUM 7 / 6.5 / 6.5 /10 (animation / cleanliness / premium), COMPOSITION 6.5/10; LOCKED: 9 of 9 hold
+- Animation 7: t 0-1.0 the plugs ride out of the coils; t 3.5 strike on "ten"; t 5.8 the label tile grows from the $4 tag; t 8.0-9.6 2.6x close-up with the contacts lighting; t 12.3-13.5 scan rows tick in turn; t 14.4 the $40 tag drops. Frame diffs: no one-frame jumps (largest 7.8 at 15.82 s and 7.5 at 3.68 s are camera moves; A-B-A none); last vs first 3.2 (loop joins).
+- Cleanliness 6.5: t 11.75-12.4 tags and EXAMPLE PRICES slide in through the left edge, cut ("ICES", "E PRICES", half a $4 tag at 12.3 s); t 15.85-16.15 no headline and no plugs; t 0.0 and 16.43 EXAMPLE PRICES lies across the $40 coil; t 9.8-10.05 the NO LABEL box shows half-typed "NC / NC".
+- Premium 6.5: the plug at 8.6 s is a real object; the light label at 14.9 s is clean. But beside lazy-v3 the hero is two small grey cables (about 25 % of the width at 0.0 s, 40-45 % at 1.0 s) in a dark set, and the shot design is the same two-shot for most of the reel.
+- Composition 6.5: three zones hold at 0.9, 6.0, 14.9 s (headline 6-22 %, hero 38-60 %, caption top 71-72 %), but the lower 28 % of the frame (y 72-100 %) is empty dark floor for about 13 of 16.45 s; t 8.25-9.5 the shadowed $40 cable is a near-black mass across y 80-90 %, cut at both side edges.
+- Holds: 5.0-8.0 s (one framing, the leader and glints change inside it) and 12.3-15.6 s (one framing, 3.3 s; rows and the tag drop inside it). No still over 1.5 s, but each long hold has no change of view (bar 2, 30; anchor C2).
+- Direction card targets: PRICE / TESTED / LABEL cap height about 135-140 px (card 180 px+): MISS (LOCKED 4 size); captions top y 71-72 % (LOCKED 4 70 %): PASS; strike on "ten" 3.5-3.75 s: PASS; "ten" red, "certified" / "Scan" green: PASS; frame 0 only "10x" at about 40 px: weak.
+- Sound: -13.9 LUFS integrated, LRA 1.8 LU. Lines start 0.6, 5.6, 11.7 s; pauses 4.8-5.5 s (-28 to -32 dB) and 11.0-11.6 s (-24 to -32 dB); the last line holds to about 15.0 s, then the bed to the end (1.45 s). No dip on "ten", "certified", "four K", "Scan", "nothing". Not heard by ear (no player here).
+- Anchor lazy-v3 (design/anchor-lazy-v3.md), items answered NO: A1 (frame 0: one small pair and a 40 px word, nothing big), C1 (hero does not fill most of the frame), C3 (keyword under 180 px), C5 (empty lower band, the left-edge entrance cut, the empty fold frame), C2 partly (two long same-framing holds), F4 partly (the first 3 s are a static two-shot after the ride-out). YES: A2-A6, B1-B5, B7, B8, C4, C6, C7, D1-D7, E1-E3, F1-F3.
+- Gut: 6.5/10 vs lazy-v3 = 8. What keeps it from 8: the hero is small and dark for most of the reel and the frame is half empty below the caption; the 2.6x close-up (8.0-9.6 s) is the only beat at lazy-v3's level.
+
+FIX (5 items), for the next tech reel (this one posts as is):
+1. Hero size and fill: the hero fills 60 %+ of the width from frame 0 and the frame has no empty band; design for y 25-90 % (headline 6-22 %, hero 25-68 %, caption 70 %, floor objects or reflection to 90 %). Here the lower 28 % is empty for about 13 s. Bar 1, 24, C1, C5. -> Art director
+2. Every transition keeps a headline and the hero on screen: no frame with an empty headline slot and no empty set (here 15.85-16.15 s: no headline, plugs retracted, two coils on a bare floor). Fold the loop with the camera, the object rebuilds while "10x" is already up. Bar 44, 24, 29. -> Motion designer
+3. Nothing enters through a frame edge cut: objects that leave the frame come back by the camera move or from an object on screen, 32 px+ inside the edge on every frame (here 11.75-12.4 s, tags and EXAMPLE PRICES cut at x 0). Check 30 fps across every re-entry. Bar 22, 35, 52, 79. -> Motion designer
+4. Each long hold gets its own second framing: no more than 2.0 s of one view (here 5.0-8.0 s and 12.3-15.6 s): a 15-25 deg turn of the hero or a push across to the active object on the key word. Bar 2, 30, anchor C2. -> Art director
+5. Frame 0 shows one big thing: the plug face or a 180 px+ word on frame 0, and small labels never on an object (here 0.0 s and 16.43 s: 40 px "10x", EXAMPLE PRICES across the $40 coil; 8.25-9.5 s: a shadowed cable as a black mass cut at both edges, move it off frame instead). Bar 7, 18, 36, anchor A1. -> Art director
+Not raised: the $40 tag grazing the caption plate on its way back (15.35-15.55 s); the NO LABEL box typing in from half words (9.8-10.05 s).
+CRITIC: NOT READY (v4): the v3 fixes hold and the plug reads as HDMI, but the hero is small in a half-empty dark frame, the tags re-enter cut through the left edge (11.75-12.4 s) and the loop shows an empty frame with no headline (15.85-16.15 s). LOCKED 9 of 9 hold; CLIENT NOTES 1 of 1 hold; gut 6.5/10 vs lazy-v3 8. Posted as is by the client's choice; the 5 fixes go to the next tech reel.
