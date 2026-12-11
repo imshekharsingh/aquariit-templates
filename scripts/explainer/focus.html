@@ -111,7 +111,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
   <div id="code" class="a"><div id="cd" class="a"></div><div id="cs" class="a"></div><div id="strike" class="a"></div></div>
   <div id="key" class="a"><div id="kc" class="a"><div id="kt" class="a"><span>tab</span><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 7l5 5-5 5M20 6v12"/></svg></div></div></div>
   <div id="row" class="a"><div class="rb" id="rb0">Buy</div><div class="rb" id="rb1">Save</div><div class="rb" id="rb2">Share</div></div>
-  <svg id="rrow" class="a" viewBox="0 0 540 720"><rect id="rt" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="1.3" opacity="0"/><rect id="rr" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="1.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
+  <svg id="rtl" class="a" viewBox="0 0 540 720" style="left:0;top:0;width:540px;height:720px;overflow:visible;pointer-events:none;z-index:4"><rect id="rt" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="1.3" opacity="0"/></svg>
+  <svg id="rrow" class="a" viewBox="0 0 540 720"><rect id="rr" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="1.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
   <svg id="outl" class="a" viewBox="0 0 540 720"><rect id="o_code" pathLength="1" stroke-dasharray="1 1"/><rect id="o_key" pathLength="1" stroke-dasharray="1 1"/><rect id="o_r0" pathLength="1" stroke-dasharray="1 1"/><rect id="o_r1" pathLength="1" stroke-dasharray="1 1"/><rect id="o_r2" pathLength="1" stroke-dasharray="1 1"/></svg>
   <div id="ok" class="a">&#10003; no ring</div>
   <div id="tok" class="a">-visible</div>
@@ -1331,7 +1332,7 @@ var PF = (function(){
     
     k = IO(P(t, A.s3 + .1, A.s3 + .9)); c = { x: 270, y: c.y, z: mix(c.z, 1.2, k) };   // line 4: push into the code card on "Change focus to focus visible" (1.2x)
     k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .86, k) };   // line 5: pull back to the button
-    k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1;   // no creep: the button's ring stays 16 px+ above the key and the row
+    k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .012 * IO(k);   // a 1.2 % creep through line 5 (the button's ring still stays 16 px+ above the key and the row)
     k = IO(P(t, A.loop, DUR)); var z0 = 1.0; c = { x: 270, y: mix(c.y, pin(z0), k), z: mix(c.z, z0, k) };
     // client 11 Dec (fonts): no sway, no breathing zoom: text never sits on a sub-pixel or a scale at rest
     if ((318 - c.y) * c.z + 484 < 312) c.y = pin(c.z);   // the card's top never runs under the headline
@@ -1368,7 +1369,7 @@ var PF = (function(){
     var tb = Math.max(W('tab', 1), A.key5 + .55), sp = Math.min(.6, Math.max(.45, (A.loop - 1.0 - tb - .4) / 4));   // client 11 Dec (Ref 42): the ring walks Tab -> Buy -> Save -> Share -> Add to bag
     A.T = [0, 1, 2, 3, 4].map(function(n){ return tb + n * sp; }); A.AR = A.T.map(function(x, n){ return x + (n ? .36 : .3); }); KP5 = A.T.slice(0, 4); A.home = 99; A.home2 = A.T[4];
     TAPS.push({ t: DUR, ring: 'flash' });   // the loop: the finger is back down on the button at the last frame (= frame 0)
-    HLT = [0, A.focus1 - .1, A.lost - .05, A.vis, tb - .05, A.loop + .05];
+    HLT = [0, A.focus1 - .1, A.lost - .05, A.vis, tb - .05, A.loop + .25];
     window.COVER = 1.2; window.__A = Object.assign({}, A, { KP5: KP5, KP3: KP3 });
     window.CALM = { dur: DUR, beats: [[0, A.s1, 'stuck ring'], [A.s1, A.s2, 'why: focus'], [A.s2, A.s3, 'deleted: lost'], [A.s3, A.s4, 'fix'], [A.s4, DUR, 'payoff']],
       steps: [[0, A.s1], [A.s1, A.s2], [A.s2, A.s3], [A.s3, A.s4], [A.s4, A.loop], [A.loop, DUR, 'loop']],
@@ -1428,7 +1429,7 @@ var PF = (function(){
       var mk = 1; o.fl = Math.exp(-Math.max(0, t - (KP5[j] + .75)) / .25) * .7;
       if (j === KP5.length - 1) o.fl = Math.max(o.fl, P(t, KP5[j] + .9, KP5[j] + 1.3) * (.22 + .18 * Math.sin((t - KP5[j]) * 4.2)));   // the ring breathes while it holds on the button
     }
-    if (t >= A.loop) { var lk = IO(P(t, A.loop, DUR - .1)); o.b = lerpB(o.b, STOP[2], lk); o.draw = mix(o.draw, 1, lk); o.col = qm(ACC, RED, lk, 4); o.fl = Math.max(o.fl * (1 - lk), t >= DUR - .04 ? 1 : 0); }
+    if (t >= A.loop) { var lk = IO(P(t, A.loop + .3, DUR - .05)); o.b = lerpB(o.b, STOP[2], lk); o.draw = mix(o.draw, 1, lk); o.col = qm(ACC, RED, lk, 4); o.fl = Math.max(o.fl * (1 - lk), t >= DUR - .04 ? 1 : 0); }
     return o; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
@@ -1481,7 +1482,7 @@ var PF = (function(){
     if (t < A.grow) { cb = bs; co = 0; }
     else { cb = lerpB(seed(c, true), CODE, BACK(P(t, A.grow, A.grow + .9), .6)); co = P(t, A.grow, A.grow + .15); }
     // (draft #1 sent back) no chip folds: the code card holds over the card's top; the lower half belongs to the key and the row
-    if (t >= A.loop) { cb = lerpB(cb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); co = 1 - P(t, A.loop, A.loop + .28); }
+    if (t >= A.loop) { var fk = IO(P(t, A.loop + .15, A.loop + .3)); cb = lerpB(cb, seed(c, true), fk); co = cl((.7 - fk) * 8); }
     box($('code'), cb); $('code').style.opacity = co.toFixed(3);
     // the recorded subject box (HARMONY H6 hero vs its ring, DEMO) is the card AND the code card, which is wider than the card
     var sx0 = cpt[0], sy0 = cpt[1], sx1 = cpt[0] + 464 * c.z, sy1 = cpt[1] + 350 * c.z;
@@ -1491,7 +1492,7 @@ var PF = (function(){
     csc = cb.w / CODE.w; var tz = 1 + .14 * IO(P(t, A.s3 + .1, A.s3 + .9)) * (1 - IO(P(t, A.s4 - .1, A.s4 + .6))), fsz = Math.round(28 * tz), CWc = CW * fsz / 28;
     cd.style.transformOrigin = '0 0'; cd.style.transform = Math.abs(csc - 1) < .004 ? 'none' : 'scale(' + csc.toFixed(4) + ')'; cd.style.fontSize = fsz + 'px'; cd.style.lineHeight = Math.round(40 * tz) + 'px'; cd.style.left = Math.round(26 * csc * tz) + 'px'; cd.style.top = Math.round(22 * csc * tz) + 'px';
     var chipK = 1 - P(csc, .55, .7), codeK = P(csc, .75, .9);   // the chip label and the code never show together (overlap)   // at chip size the code is too small to read: the chip shows one big label instead
-    cd.style.opacity = (codeK * (t >= A.grow + .3 ? 1 : 0) * (t >= A.loop ? 1 - P(t, A.loop, A.loop + .25) : 1)).toFixed(3);
+    cd.style.opacity = (codeK * (t >= A.grow + .3 ? 1 : 0) * (t >= A.loop ? 1 - P(t, A.loop + .15, A.loop + .22) : 1)).toFixed(3);
     var ty1 = P(t, A.grow + .3, A.grow + .75), ty2 = P(t, Math.max(A.draws, A.grow + .6), Math.max(A.draws, A.grow + .6) + .55), ty3 = P(t, Math.max(A.draws, A.grow + .6) + .5, Math.max(A.draws, A.grow + .6) + .6), cw = 470;
     cd.style.clipPath = ty3 >= 1 ? 'none' : 'polygon(0 -6px,' + (cw * ty1).toFixed(1) + 'px -6px,' + (cw * ty1).toFixed(1) + 'px 40px,' + (cw * ty2).toFixed(1) + 'px 40px,' + (cw * ty2).toFixed(1) + 'px 80px,' + (cw * ty3).toFixed(1) + 'px 80px,' + (cw * ty3).toFixed(1) + 'px 126px,0 126px)';
     var csH = t < A.big ? '<span style="color:#dca592">outline: none</span>' : '<span style="color:#8db9fa">:focus-visible</span>';
@@ -1542,7 +1543,7 @@ var PF = (function(){
     else dt.style.boxShadow = '0 0 0 4px rgba(200,143,125,.22)';
     $('tok').style.opacity = 0;
     var sw = P(t, A.land - .05, A.land + .7), swi = $('bsw').firstChild;
-    [A.tap5 + .2, A.home + .35].forEach(function(x){ var q = P(t, x, x + .7); if (q > 0 && q < 1) sw = q; });
+    [A.tap5 + .2, ((A.AR && A.AR[4]) || 99) - .05].forEach(function(x){ var q = P(t, x, x + .7); if (q > 0 && q < 1) sw = q; });
     swi.style.left = mix(-140, 440, EASE(sw)).toFixed(1) + 'px'; swi.style.opacity = (sw > 0 && sw < 1 ? Math.sin(Math.PI * sw) * .9 : 0).toFixed(3);
     // ---- the clean tap (B5): a small mark under the button ----
     var okk = P(t, A.tap5 + .25, A.tap5 + .55) * (1 - P(t, (KP5[0] || A.loop) + .2, (KP5[0] || A.loop) + .5));
@@ -1594,8 +1595,7 @@ var PF = (function(){
     return o; }
   function rowDraw(t, c){ var bs = btnScr(c);
     ROW.forEach(function(b, i){ var el = $('rb' + i), t0 = A.row + i * .14, k = presK(t, t0, A.key5 + .15 + i * .12), bb = lerpB(seed(c, false), b, k), o = cl(k * 8);
-      outl('o_r' + i, b, t, t0 - .2, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); el.style.clipPath = 'none'; var la = P(k, .7, .92) * (1 - P(t, A.loop, A.loop + .1));
-      if (t >= A.loop) { bb = lerpB(bb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); o *= 1 - P(t, A.loop, A.loop + .28); }
+      outl('o_r' + i, b, t, t0 - .2, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); el.style.clipPath = 'none'; var la = P(k, .3, .5);
       var lift = bump(t, ((A.AR && A.AR[i + 1]) || 99) - .05, .6);
       box(el, bb); el.style.opacity = o.toFixed(3); el.style.fontSize = '26px';
       el.style.transform = 'translateY(' + (-4 * lift + 1.2 * cyc(t, 7, i * 1.3)).toFixed(1) + 'px)';   // lifts when the ring arrives; a slow breath in the hold
@@ -1608,14 +1608,14 @@ var PF = (function(){
     var sb = function(n){ var b = stops[n], g = gs[n], dy = 0; if (n >= 1 && n <= 3) dy = -4 * bump(t, ar[n] - .05, .6) + 1.2 * cyc(t, 7, (n - 1) * 1.3); return { x: b.x - g, y: b.y - g + dy, w: b.w + 2 * g, h: b.h + 2 * g, r: b.r + g }; };
     var j = 0, q; for (q = 1; q < 5; q++) if (t >= tl[q]) j = q;
     var cur; if (j === 0) cur = sb(0); else { var pp = P(t, tl[j], ar[j]), ez = pp < 1 ? IO(pp) + .02 * Math.sin(Math.PI * pp) : 1; cur = lerpB(sb(j - 1), sb(j), ez); }
-    var draw = j === 0 ? EASE(P(t, tl[0], ar[0])) : 1; if (t >= A.loop) draw *= 1 - P(t, A.loop, A.loop + .25);
+    var draw = j === 0 ? EASE(P(t, tl[0], ar[0])) : 1; if (t >= A.loop) draw *= 1 - P(t, A.loop, A.loop + .08);
     rr.setAttribute('x', cur.x.toFixed(1)); rr.setAttribute('y', cur.y.toFixed(1)); rr.setAttribute('width', cur.w.toFixed(1)); rr.setAttribute('height', cur.h.toFixed(1)); rr.setAttribute('rx', cur.r.toFixed(1));
     rr.setAttribute('stroke-dasharray', draw >= .999 ? 'none' : '1 1'); rr.setAttribute('stroke-dashoffset', (1 - draw).toFixed(4)); rr.setAttribute('stroke-width', '2'); rr.setAttribute('opacity', draw > .002 ? '1' : '0');
     rr.style.filter = 'drop-shadow(0 0 ' + (3 + 2 * (.5 + .5 * Math.sin(t * 4.4))).toFixed(1) + 'px rgba(93,152,240,.5))';
     var la2 = -1; for (q = 0; q < 5; q++) if (t >= ar[q]) la2 = q;
     var p2 = la2 >= 0 ? P(t, ar[la2], ar[la2] + .3) : 1;
-    if (la2 < 0 || p2 >= 1 || t >= A.loop) rt.setAttribute('opacity', '0'); else { var bq = sb(la2), s2 = 1 + EASE(p2), cx = bq.x + bq.w / 2, cy = bq.y + bq.h / 2, w2 = bq.w * s2, h2 = bq.h * s2;
-      rt.setAttribute('x', (cx - w2 / 2).toFixed(1)); rt.setAttribute('y', (cy - h2 / 2).toFixed(1)); rt.setAttribute('width', w2.toFixed(1)); rt.setAttribute('height', h2.toFixed(1)); rt.setAttribute('rx', (bq.r * s2).toFixed(1)); rt.setAttribute('opacity', (.55 * (1 - p2)).toFixed(3)); } }
+    if (la2 < 0 || p2 >= 1 || t >= A.loop) rt.setAttribute('opacity', '0'); else { var bq = sb(la2), s2 = 1 + EASE(p2), cx = bq.x + bq.w / 2, cy = bq.y + bq.h / 2, w2 = la2 === 4 ? bq.w + 56 * EASE(p2) : bq.w * s2, h2 = la2 === 4 ? bq.h + 56 * EASE(p2) : bq.h * s2;   // the wide button's ring grows 28 px a side, never off the frame
+      rt.setAttribute('x', (cx - w2 / 2).toFixed(1)); rt.setAttribute('y', (cy - h2 / 2).toFixed(1)); rt.setAttribute('width', w2.toFixed(1)); rt.setAttribute('height', h2.toFixed(1)); rt.setAttribute('rx', (la2 === 4 ? bq.r + 28 * EASE(p2) : bq.r * s2).toFixed(1)); rt.setAttribute('opacity', (.55 * (1 - p2)).toFixed(3)); } }
   // ---- client D2 (draft #2 Not yet): every element draws itself on its word: its outline strokes in, the body grows inside with an overshoot, the label types on;
   // the outline then settles into a faint rim that breathes (idle life) ----
   function BACK(k, c1){ k = cl(k); c1 = c1 == null ? 1.15 : c1; var c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }
@@ -1628,16 +1628,16 @@ var PF = (function(){
   // the edge light: a 0.6 s lift on each word that makes the object active, over a slow breath (idle life in every hold; periodic, so the loop holds)
   function edge(t, ws){ var k = .12 + .1 * cyc(t, 9, .7); ws.forEach(function(x){ if (x < 90) k = Math.max(k, bump(t, x - .05, .6)); }); return k; }
   function setHL(el, i){ var k = i < 0 ? '' : HL[i]; if (el.__k === k) return; el.__k = k; el.innerHTML = k; var u = el.querySelector('u'); if (u && HLS[i] && HLS[i] < 94) u.style.fontSize = HLS[i].toFixed(1) + 'px'; }
-  function presK(t, a1, a2){ if (t < A.s3 + .05) return BACK(P(t, a1, a1 + .6)); if (t < a2) return 1 - IO(P(t, A.s3 + .05, A.s3 + .4)); return BACK(P(t, a2, a2 + .6)); }
+  function presK(t, a1, a2){ if (t >= A.loop) return 1 - IO(P(t, A.loop, A.loop + .15)); if (t < A.s3 + .05) return BACK(P(t, a1, a1 + .6)); if (t < a2) return 1 - IO(P(t, A.s3 + .05, A.s3 + .4)); return BACK(P(t, a2, a2 + .6)); }
   function drawKey(t, c, cb){
     var k = $('key'), kb = null, ko = 0, press = 0;
-    if (t >= A.key3) { var kk = presK(t, A.key3, A.key5); A.kk = kk; kb = lerpB(seed(c, false), KEY, kk); ko = cl(kk * 8); if (t >= A.loop) { kb = lerpB(kb, btnScr(c), .35 * IO(P(t, A.loop, A.loop + .3))); ko *= 1 - P(t, A.loop, A.loop + .28); } }
+    if (t >= A.key3) { var kk = presK(t, A.key3, A.key5); A.kk = kk; kb = lerpB(seed(c, false), KEY, kk); ko = cl(kk * 8); }
     KP3.concat(KP5).forEach(function(x){ press = Math.max(press, P(t, x - .06, x) * (1 - P(t, x + .1, x + .3))); });
     if (!kb) { k.style.opacity = 0; outl('o_key', null, t); return; }
     box(k, kb); k.style.opacity = ko.toFixed(3); var sc = kb.w / KEY.w;
     $('kc').style.transform = 'translateY(' + (5 * press).toFixed(2) + 'px)'; $('kc').style.height = (kb.h - 8).toFixed(1) + 'px';
     $('kc').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.16 + .3 * (A.eK || 0)).toFixed(3) + '),0 ' + (8 - 5 * press).toFixed(1) + 'px 0 #11141a,0 ' + (14 - 8 * press).toFixed(1) + 'px 22px rgba(0,0,0,.5)';
-    $('kt').style.opacity = (P(A.kk || 0, .7, .92) * (1 - P(t, A.loop, A.loop + .1))).toFixed(3);
+    $('kt').style.opacity = P(A.kk || 0, .3, .5).toFixed(3);
     outl('o_key', KEY, t, A.key3 - .15, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); }
   // ---- captions word by word at each spoken onset (65-lazy-v3's caption code, client baseline 10 Dec) ----
   function captions(t){
