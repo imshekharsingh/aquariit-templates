@@ -1252,7 +1252,7 @@ async function stillsApi(request, env, p) {
 }
 // ---- Draft video in the app (owner chat, 11 Dec 2026): the Draft workflow's 540x960 MP4 (real voice and sound) goes to the private R2 bucket under
 // drafts/<reel>-d<n>.mp4 and shows on the reel's page with Good / Not yet; each tap is a Feedback item "DRAFT <name> #<n>: Good" or "... Not yet: <note>".
-// POST /api/drafts/upload?reel=<name> (STAGE_KEY, body = the MP4, at most 40 MB) numbers it (the next free n) and sends the "draft" push;
+// POST /api/drafts/upload?reel=<name> (STAGE_KEY, body = the MP4, at most 40 MB) numbers it (the next free n); no push yet: POST /api/drafts/grade sends the "draft" push only when the status is waiting (gut 8/10 or better);
 // GET /api/drafts?reel=<name> (signed in) lists that reel's drafts newest first; GET /api/drafts (no reel) lists the newest draft of each reel from the last 5 days.
 const DRAFT_MAX = 40 * 1048576, DRAFT_KEY = /^drafts\/(showreel-[a-z0-9-]{1,60})-d(\d{1,3})\.mp4$/, DRAFT_REEL = /^showreel-[a-z0-9-]{1,60}$/;
 const draftRow = (o) => { const m = DRAFT_KEY.exec(o.key); return m ? { reel: m[1], n: +m[2], video: `/reels/${o.key}?v=${o.uploaded.getTime()}`, at: o.uploaded.toISOString(), mb: Math.round(o.size / 104857.6) / 10 } : null; };
@@ -1276,11 +1276,7 @@ async function draftsApi(request, env, p, url) {
     if (buf.length < 1024 || buf.length > DRAFT_MAX || String.fromCharCode(...buf.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'an MP4 under 40 MB' }, 400);
     const have = (await listAll(env.REELS, `drafts/${reel}-d`)).map(draftRow).filter((d) => d && d.reel === reel), n = Math.max(0, ...have.map((d) => d.n)) + 1;
     await env.REELS.put(`drafts/${reel}-d${n}.mp4`, buf, { httpMetadata: { contentType: 'video/mp4' } });
-    let push = { skipped: 'no-db' };
-    try {
-      const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, reel, caps[reel] || {});
-      if (db) push = await sendType(env, db, 'draft', `draft:${reel}:${n}`, { title: `Draft ${n} is waiting`, body: `${title}. Watch 10 seconds and tap Good or Not yet.`, url: '/#reel=' + reel, tag: 'draft-' + reel });
-    } catch { push = { skipped: 'error' }; }
+    const push = { skipped: 'waits-for-grade' };   // the push goes out with the grade, and only for "Waiting for you" (12 Dec 2026)
     return jres({ ok: true, reel, n, mb: Math.round(buf.length / 104857.6) / 10, push });
   }
   if (request.method === 'POST' && p === '/api/drafts/grade') {   // STAGE_KEY only: the owner chat's grade of draft <n>, shown under the video (11 Dec 2026)
@@ -1289,9 +1285,19 @@ async function draftsApi(request, env, p, url) {
     if (!DRAFT_REEL.test(r) || !Number.isInteger(n) || n < 1 || !score || !verdict) return jres({ error: 'bad-request', need: 'reel, n, score, verdict' }, 400);
     if (!(await env.REELS.head(`drafts/${r}-d${n}.mp4`))) return jres({ error: 'no-such-draft' }, 404);
     const list = (v, k, m) => (Array.isArray(v) ? v : []).map((x) => nStr(String(x), k)).filter(Boolean).slice(0, m);
-    const grade = { score, verdict, weak: list(b.weak, 240, 3), sections: list(b.sections, 60, 12), at: new Date().toISOString() };
+    const gut = b.gut == null || b.gut === '' ? null : nStr(String(b.gut), 6);   // the owner chat's gut mark "8/10": 8 or better = Waiting for you, below = Sent back (12 Dec 2026)
+    if (gut !== null && !/^(10|\d)\/10$/.test(gut)) return jres({ error: 'bad-request', need: 'gut as n/10' }, 400);
+    const status = b.status === 'waiting' || b.status === 'sent-back' ? b.status : (gut !== null && parseInt(gut, 10) < 8 ? 'sent-back' : 'waiting');
+    const grade = { score, verdict, weak: list(b.weak, 240, 3), sections: list(b.sections, 60, 12), gut, status, at: new Date().toISOString() };
     await env.REELS.put(`drafts/${r}-d${n}.grade.json`, JSON.stringify(grade), { httpMetadata: { contentType: 'application/json' } });
-    return jres({ ok: true, reel: r, n });
+    let push = { skipped: 'sent-back' };
+    if (status === 'waiting') {   // the client's one push per draft, only now that the owner chat says it is worth their 10 seconds
+      try {
+        const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, r, caps[r] || {});
+        push = db ? await sendType(env, db, 'draft', `draft:${r}:${n}`, { title: `Draft ${n} is waiting`, body: `${title}. Watch 10 seconds and tap Good or Not yet.`, url: '/#reel=' + r, tag: 'draft-' + r }) : { skipped: 'no-db' };
+      } catch { push = { skipped: 'error' }; }
+    }
+    return jres({ ok: true, reel: r, n, status, push });
   }
   return jres({ error: 'not-found' }, 404);
 }

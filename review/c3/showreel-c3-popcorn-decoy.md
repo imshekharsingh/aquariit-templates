@@ -1,11 +1,11 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: owner chat (draft #4, gut 7.5): one tub and two arms on the hook; fixed; draft #5 dispatched (budget raised to $25, 11 Dec).
-NEXT: draft #5 into the app, message the owner chat, STOP.
+STEP: draft #5 in the app (CI run 48758016969, DRAFT: PASS 017d50b9); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
+NEXT: owner chat grades draft #5 and commits its draft.md (017d50b9), the client reacts, the critic, the one render.
 TRIED AND REJECTED: a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
-CURRENT DRAFT: #4
+CURRENT DRAFT: #5
 - DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
 ## LOCKED
 - 1. Hook "Why do you end up buying the large popcorn?", not the week plan's "always pick the medium" (owner chat 11 Dec: the facts beat the week-plan wording).
@@ -92,3 +92,4 @@ Draft #4 (CI run 48756455524, branch claude/c3-popcorn-decoy-d4): DRAFT: PASS 98
 ## Grade D4 fix (builder, 11 Dec)
 The taker grips the large tub on the counter (two sleeves from the shoulders, mitten hands on its sides, 0.15-0.5 s), lifts it toward camera (up 48 px, 1.12x, 0.6-2.0 s; kernels spill and bounce), sets it back down on the pull-back (2.35-3.0 s, a settle) and lets go; no mini tub on the taker at any time. Walkers' held tubs now have two sleeves, one per hand. Tags hang in front of the tubs, so the lifted large never hides $7.
 Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear. Key stills d5-key-1.6.jpg (the lift), d5-key-14.2.jpg.
+Draft #5 (CI run 48758016969, branch claude/c3-popcorn-decoy-d5): DRAFT: PASS 017d50b9. PACE 2.68 words/s, FILL 92 %, ELEMENTS longest gap 0.9 s; WARN LICENCE, FLICKER (camera moves), N4. "draft #5 of showreel-c3-popcorn-decoy is in the app". draft.md to be committed by the owner chat.
