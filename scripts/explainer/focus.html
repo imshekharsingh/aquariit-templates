@@ -31,9 +31,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #sz{left:200px;top:136px;width:236px;height:48px;border-radius:16px;background:linear-gradient(180deg,#353c48,#2c323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4);font:600 22px/48px var(--f);color:#e6e1d8;padding-left:18px;white-space:nowrap}
 #sz i{position:absolute;right:16px;top:17px;width:12px;height:12px;border-right:3px solid #aeb3bb;border-bottom:3px solid #aeb3bb;transform:rotate(45deg);border-radius:1px}
 #btnw{left:28px;top:200px;width:408px;height:124px}
-#btn{left:0;top:0;width:408px;height:124px;border-radius:62px;background:linear-gradient(180deg,#f0dcbf 0%,#e3c8a3 48%,#d3b48b 100%);
+#btn{left:0;top:0;width:408px;height:124px;border-radius:62px;background:linear-gradient(180deg,#eed6b2 0%,#e3c8a3 48%,#d3b48b 100%);
  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(120,80,40,.18),0 3px 4px rgba(0,0,0,.35),0 18px 34px rgba(0,0,0,.45)}
-#btn::after{content:"";position:absolute;left:22px;right:22px;top:8px;height:42px;border-radius:40px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
+#btn::after{content:"";position:absolute;left:22px;right:22px;top:8px;height:42px;border-radius:40px;background:linear-gradient(rgba(255,246,232,.18),rgba(255,246,232,0))}
 #bl{left:0;top:0;width:408px;height:124px;display:flex;align-items:center;justify-content:center;gap:16px;font:800 42px var(--f);color:#2a2018;letter-spacing:-.02em;white-space:nowrap}
 #bl svg{width:40px;height:40px}
 #bsw{left:0;top:0;width:408px;height:124px;border-radius:62px;overflow:hidden;pointer-events:none}
@@ -100,10 +100,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
   <div id="ok" class="a">&#10003; no ring</div>
   <div id="tok" class="a">-visible</div>
   <div id="dot" class="a"></div>
-  <svg id="fing" class="a" viewBox="0 0 120 220"><defs><linearGradient id="fg1" x1="0" x2="1"><stop offset="0" stop-color="#a99d8e"/><stop offset=".35" stop-color="#cfc4b5"/><stop offset=".75" stop-color="#bcb0a1"/><stop offset="1" stop-color="#998c7d"/></linearGradient><linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd3c6"/><stop offset="1" stop-color="#c7bcad"/></linearGradient></defs>
+  <svg id="fing" class="a" viewBox="0 0 120 220"><defs><linearGradient id="fg1" x1="0" x2="1"><stop offset="0" stop-color="#7f7264"/><stop offset=".35" stop-color="#a39483"/><stop offset=".75" stop-color="#928473"/><stop offset="1" stop-color="#716457"/></linearGradient><linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5a693"/><stop offset="1" stop-color="#a29380"/></linearGradient></defs>
     <path d="M2 28 C2 10 14 0 30 0 C46 0 58 10 58 28 L58 220 L2 220 Z" fill="url(#fg1)"/>
     <path d="M12 26 C12 13 20 7 30 7 C40 7 48 13 48 26 L48 44 C48 50 44 53 30 53 C16 53 12 50 12 44 Z" fill="url(#fg2)" stroke="rgba(120,108,95,.35)" stroke-width="1.5"/>
-    <path d="M17 22 C19 14 25 11 30 11" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M17 22 C19 14 25 11 30 11" fill="none" stroke="rgba(255,236,214,.45)" stroke-width="2.4" stroke-linecap="round"/>
     <path d="M8 96 C20 100 40 100 52 96 M8 104 C20 108 40 108 52 104" fill="none" stroke="rgba(120,108,95,.28)" stroke-width="1.6" stroke-linecap="round"/></svg>
   <div id="meter" class="a"><span>TAPS<b id="m1">0</b></span><span>RING STUCK<b id="m2">0</b></span></div>
 </div>
@@ -1296,6 +1296,8 @@ var PF = (function(){
     '<s>Tap clean,</s><u><b>Tab ring.</b></u>'];
   var V, PH, A = {}, TAPS = [], HLT = [], KP3 = [], KP5 = [], CW = 16.2, HLS = [];
   function W(w, n){ return V.at(w, n); }
+  // the first word matching re at or after t0 (the recogniser may hear "taps" as "tap"; line 2 and line 5 both say it)
+  function WA(re, t0){ for (var i = 0; i < V.words.length; i++) { var x = V.words[i].s - V.lead; if (x >= t0 - .05 && re.test(String(V.words[i].w).toLowerCase().replace(/[^a-z]/g, ''))) return x; } return 99; }
   // ---- the camera: one connected scene; each line gets its own framing (point 2); the top of the card stays clear of the headline ----
   function pin(z){ return 318 - (302 - 484) / z; }   // the world y at the camera centre that keeps the card's top at screen y 302
   function cam(t){
@@ -1316,7 +1318,7 @@ var PF = (function(){
   function btnScr(c){ var p = scr(c, CARD.x + BTN.x, CARD.y + BTN.y); return { x: p[0], y: p[1], w: BTN.w * c.z, h: BTN.h * c.z, r: BTN.r * c.z }; }
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR); PK.reset(DUR);
-    var S = V.starts(); A.s1 = W('the', 1); A.s2 = W('delete', 1); A.s3 = W('change', 1); A.s4 = W('taps', 1); A.end = V.end - V.lead; A.loop = DUR - .6;   // the beats start on their sentences' first words
+    var S = V.starts(); A.s1 = S[1] != null ? S[1] : W('the', 1); A.s2 = S[2] != null ? S[2] : W('delete', 1); A.s3 = S[3] != null ? S[3] : W('change', 1); A.s4 = S[4] != null ? S[4] : W('now', 1); A.end = V.end - V.lead; A.loop = DUR - .6;   // the beats start on their sentences' first words
     var m = document.createElement('span'); m.style.cssText = 'position:absolute;left:-999px;font:500 27px var(--m);white-space:pre'; m.textContent = '0123456789'; document.body.appendChild(m); CW = m.getBoundingClientRect().width / 10;
     HLS = HL.map(function(h){ m.innerHTML = h.replace(/<\/?s>.*?<\/s>/, '').replace(/<u>/, '').replace(/<\/u>/, ''); m.style.font = "800 94px/100px 'Sora'"; m.style.letterSpacing = '-.05em'; var w = m.getBoundingClientRect().width; return w > 472 ? 94 * 472 / w : 94; }); m.remove();
     // B1: the fault on frame 0 (the finger down, the ring on), again by 1.6 s
@@ -1324,7 +1326,7 @@ var PF = (function(){
     TAPS = [{ t: 0, ring: 'flash' }, { t: 1.6, ring: 'flash' }];
     KM.bugs([.05, 1.65], { g: .3 });
     // B2: the code card grows out of the button's shadow; "draws": a dot runs from the outline line down to the ring; "tap": finger -> button -> ":focus" -> ring
-    A.grow = A.s1 + .05; A.draws = W('draws', 1); A.focus1 = W('focus', 1); A.tap2 = W('tap', 2); A.focus2 = W('focus', 2);
+    A.grow = A.s1 + .05; A.draws = Math.min(W('shows', 1), W('draws', 1)); A.focus1 = W('focus', 1); A.tap2 = WA(/^taps?$/, A.s1); A.focus2 = W('focus', 2);
     A.dot1 = Math.max(A.draws, A.grow + .8); A.up = A.tap2 + .12; A.down = Math.max(A.up + .7, A.focus2 - .3);
     TAPS.push({ t: A.tap2, ring: 'flash2' });
     // B3: "Delete": the outline line is struck and the ring unwinds; the card folds into a chip and the Tab key unfolds out of it; each press moves focus with no ring ("?")
@@ -1334,7 +1336,7 @@ var PF = (function(){
     // B4: "Change": the chip grows back into the code card (the key folds into it); "visible" is typed in focus blue and flies into the button
     A.big = Math.max(A.s3 + .05, (KP3[KP3.length - 1] || A.s3) + .55); A.vis = Math.max(W('visible', 1) - .05, A.big + .7); A.fly = A.vis + .55; A.land = A.fly + .75;
     // B5: the card folds to a chip again, the key unfolds; "taps": a tap, no ring; "Tab": three presses walk a blue ring mug -> size -> button
-    A.chip5 = A.s4 - .05; A.key5 = A.s4 + .5; A.tap5 = Math.max(W('taps', 1), A.chip5 + .3);
+    A.chip5 = A.s4 - .05; A.key5 = A.s4 + .5; A.tap5 = Math.max(WA(/^taps?$/, A.s4), A.chip5 + .3);
     TAPS.push({ t: A.tap5, ring: 'none' });
     var tb = Math.max(W('tab', 1), A.key5 + .55); KP5 = [tb, tb + .65, tb + 1.3].filter(function(x){ return x < A.loop - .45; });
     TAPS.push({ t: DUR, ring: 'flash' });   // the loop: the finger is back down on the button at the last frame (= frame 0)
@@ -1372,7 +1374,9 @@ var PF = (function(){
     // protected words: cues near a key word drop to micro level; nothing from the last word "ring" to 0.3 s after it
     var KW = [W('ring', 1), W('focus', 1), W('lost', 1), W('visible', 1), W('clean', 1)].filter(function(x){ return x < 90; }), lw = V.words[V.words.length - 1], l0 = lw.s - V.lead, l1 = lw.e - V.lead;
     if (window.CUES && window.CUES.cues) window.CUES.cues = window.CUES.cues.filter(function(q){ return !(q.t >= l0 - .05 && q.t <= l1 + .3); }).map(function(q){
-      q.g = +(q.g * .7).toFixed(3);   // N14 (drafts 1-2: hits +7.0 / +7.2 dB over the bed): every effect about 3 dB lower, the bed unchanged
+      // N14 (drafts 1-3: +7.0 / +7.2 / +7.7 dB as every cue went down): the lab takes the median of ALL hits against the mix median, so a global cut drops the
+      // soft ticks out of the count and the median hit gets louder. Draft 4: soft cues (g .25 and under) back at full level, only the loud impacts compressed.
+      if (q.g > .25) q.g = +(.25 + (q.g - .25) * .3).toFixed(3);
       if (KW.some(function(k){ return q.t >= k + .05 && q.t <= k + .25; })) q.g = +(q.g * .25).toFixed(3); return q; });
   }
   // ---- the ring: which stop, which colour, how much of it is drawn, and its flash ----
@@ -1405,7 +1409,10 @@ var PF = (function(){
     TAPS.forEach(function(q){ var d = P(t, q.t - .08, q.t) * (1 - P(t, q.t + .1, q.t + .32)); dip = Math.max(dip, d); if (t >= q.t && t < q.t + .55) rp = q; });
     if (t < .32) dip = Math.max(dip, 1 - P(t, .1, .32));
     $('btn').style.transform = 'translateY(' + (4 * dip).toFixed(2) + 'px)';
-    $('btn').style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(120,80,40,.18),0 ' + (3 - 2 * dip).toFixed(1) + 'px 4px rgba(0,0,0,.35),0 ' + (18 - 10 * dip).toFixed(1) + 'px ' + (34 - 14 * dip).toFixed(1) + 'px rgba(0,0,0,.45)';
+    var eB = edge(t, [A.ring1, A.sticks, A.tap5, KP5[KP5.length - 1] + .75]), eC = edge(t, [A.focus1, A.focus2, A.vis, A.land]), eK = edge(t, KP3.concat(KP5));
+    $('code').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.12 + .3 * eC).toFixed(3) + '),inset 0 0 0 1px rgba(255,255,255,' + (.06 + .1 * eC).toFixed(3) + '),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55)';
+    A.eK = eK;
+    $('btn').style.boxShadow = 'inset 0 2px 0 rgba(255,250,240,' + (.5 + .25 * eB).toFixed(3) + '),inset 0 0 0 1.5px rgba(255,236,210,' + (.06 + .22 * eB).toFixed(3) + '),inset 0 -3px 0 rgba(120,80,40,.18),0 ' + (3 - 2 * dip).toFixed(1) + 'px 4px rgba(0,0,0,.35),0 ' + (18 - 10 * dip).toFixed(1) + 'px ' + (34 - 14 * dip).toFixed(1) + 'px rgba(0,0,0,.45)';
     var rk = rp ? P(t, rp.t, rp.t + .55) : (t > DUR - .02 ? 0 : 1), rr = mix(14, 90, EASE(rk)), rx = TAPW[0] - CARD.x, ry = TAPW[1] - CARD.y;
     $('ripple').style.left = (rx - rr).toFixed(1) + 'px'; $('ripple').style.top = (ry - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px';
     $('ripple').style.opacity = (rp || t > DUR - .02 || t < .01 ? (1 - rk) * .75 : 0).toFixed(3);
@@ -1417,14 +1424,14 @@ var PF = (function(){
     rg.style.filter = R.fl > .02 ? 'drop-shadow(0 0 ' + (10 * R.fl).toFixed(1) + 'px ' + (R.col === ACC || t >= A.s4 && t < A.loop ? 'rgba(93,152,240,.55)' : 'rgba(179,95,72,.6)') + ')' : 'none';
     // ---- the finger: in, press, out (screen space, tip at the tap point) ----
     var fo = 0, fx = 0, fy = 0, best = -1;
-    TAPS.forEach(function(q){ var a1 = EASE(P(t, q.t - .45, q.t - .06)), l1 = EASE(P(t, q.t + .14, q.t + .55)), o = (q.t === 0 ? 1 : cl((t - q.t + .45) * 5)) * (1 - l1);
-      if (q.t === 0 && t > .55) o = 0; if (o > best && o > 0) { best = o; fo = o; var p = scr(c, TAPW[0], TAPW[1]); fx = p[0] + mix(150, 0, a1) + l1 * 120; fy = p[1] + mix(50 * c.z - 30 * (1 - c.z), 0, a1) + l1 * 30 * c.z + 3 * P(t, q.t - .08, q.t) * (1 - l1); } });
+    TAPS.forEach(function(q){ var a1 = EASE(P(t, q.t - .45, q.t - .06)), l1 = EASE(P(t, q.t + .14, q.t + .55)), o = (q.t === 0 || t >= q.t - .45) && l1 < 1 ? 1 : 0;   // alive defaults (client, 11 Dec): in from the frame edge, no fade
+      if (q.t === 0 && t > .55) o = 0; if (o > best && o > 0) { best = o; fo = o; var p = scr(c, TAPW[0], TAPW[1]); var ex = Math.max(150, 600 - p[0]); fx = p[0] + mix(ex, 0, a1) + l1 * ex; fy = p[1] + mix(50 * c.z - 30 * (1 - c.z), 0, a1) + l1 * 30 * c.z + 3 * P(t, q.t - .08, q.t) * (1 - l1); } });
     $('fing').style.opacity = fo.toFixed(3); $('fing').style.left = (fx - 30).toFixed(1) + 'px'; $('fing').style.top = (fy - 14).toFixed(1) + 'px';
     $('fing').style.transform = 'rotate(' + mix(-20, -72, cl((1.0 - c.z) / .18)).toFixed(1) + 'deg) scale(' + (.92 + .08 * c.z).toFixed(3) + ')';
     // ---- the meter (B1, B2): TAPS and RINGS, each steps on its event; it leaves into the card as the camera pulls back ----
     var n1 = 0, n2 = 0; [0, 1.6, A.tap2].forEach(function(x){ if (t >= x) n1++; }); [0, 1.6, A.down + .55].forEach(function(x){ if (t >= x - .02) n2++; });
     var m5 = t >= A.tap5 - .3 && t < A.loop + .15; if (m5) { n1 = t >= A.tap5 ? 1 : 0; n2 = 0; } if (t >= A.loop + .15) { n1 = 1; n2 = 1; }   // after the fix: taps go on, RING STUCK stays at 0 (blue)
-    var mo = (1 - P(t, A.s2 + .1, A.s2 + .45)) + P(t, A.tap5 - .3, A.tap5) * (1 - P(t, A.loop, A.loop + .15)) + P(t, A.loop + .2, DUR - .1); $('meter').style.opacity = cl(mo).toFixed(3);
+    var mo = (1 - P(t, A.s2 + .1, A.s2 + .45)) + P(t, A.tap5 - .3, A.tap5) * (1 - P(t, A.loop, A.loop + .15)) + P(t, A.loop + .2, DUR - .1); mo = EASE(cl(mo)); $('meter').style.opacity = mo > .02 ? 1 : 0; $('meter').style.transform = 'translateY(' + (-34 * (1 - mo)).toFixed(2) + 'px)'; $('meter').style.clipPath = 'inset(' + (34 * (1 - mo)).toFixed(2) + 'px -20px -20px -20px)';   // slides out from under the card's bottom edge (no fade, no squash)
     $('m1').style.color = $('m2').style.color = m5 ? '#8db9fa' : '#c88f7d';
     if ($('m1').textContent !== '' + n1) $('m1').textContent = n1; if ($('m2').textContent !== '' + n2) $('m2').textContent = n2;
     [[1.6, 'm1'], [A.tap2, 'm1'], [1.6, 'm2'], [A.down + .55, 'm2'], [A.tap5, 'm1'], [A.tap5 + .3, 'm2']].forEach(function(q){ if (t >= q[0] - .02 && t < q[0] + .4) $(q[1]).style.transform = 'scale(' + (1 + .25 * (1 - EASE(P(t, q[0], q[0] + .35)))).toFixed(3) + ')'; });
@@ -1472,14 +1479,14 @@ var PF = (function(){
     if (dk >= 0) { var mx = mix(from[0], to[0], dk), my = mix(from[1], to[1], dk) - Math.sin(Math.PI * dk) * 18; dt.style.left = mx.toFixed(1) + 'px'; dt.style.top = my.toFixed(1) + 'px'; dt.style.opacity = (cl(dk * 6) * cl((1 - dk) * 6)).toFixed(3); dt.style.background = dcol; }
     else dt.style.opacity = 0;
     // ---- the "?" (B3): each Tab press moves focus to the next stop, and nothing shows it ----
-    var qo = 0, qx = 0, qy = 0, qr = 0;
+    var qo = 0, qx = 0, qy = 0, qr = 0, qs = 1;
     if (KP3.length && t >= KP3[0] && t < A.big + .3) {
       var j = 0; for (var k = 0; k < KP3.length; k++) if (t >= KP3[k]) j = k;
-      var hk = EASE(P(t, KP3[j], KP3[j] + .36)), b1 = QAT[j], a0 = j ? QAT[j - 1] : QAT[0];
-      qx = mix(a0[0], b1[0], hk); qy = mix(a0[1], b1[1], hk) + Math.sin(Math.PI * hk) * 30; qo = EASE(P(t, KP3[0], KP3[0] + .3)) * (1 - P(t, A.big, A.big + .3));
+      var hk = EASE(P(t, KP3[j], KP3[j] + .36)), b1 = QAT[j], a0 = j ? QAT[j - 1] : [KEY.x + KEY.w / 2 - CARD.x, KEY.y + 10 - CARD.y];   // the first hop starts on the Tab key
+      qx = mix(a0[0], b1[0], hk); qy = mix(a0[1], b1[1], hk) + Math.sin(Math.PI * hk) * 30; qs = mix(.35, 1, EASE(P(t, KP3[0], KP3[0] + .36))) * (1 - EASE(P(t, A.big, A.big + .3))); qo = qs > .02 ? 1 : 0;
       qr = 14 * Math.sin((t - KP3[j] - .42) * 18) * Math.exp(-Math.max(0, t - KP3[j] - .42) * 5) * (t > KP3[j] + .42 ? 1 : 0); if (t >= A.lost && t < A.lost + .6) qr += 8 * Math.sin((t - A.lost) * 22) * (1 - P(t, A.lost, A.lost + .6));
     }
-    $('q').style.left = qx.toFixed(1) + 'px'; $('q').style.top = qy.toFixed(1) + 'px'; $('q').style.opacity = qo.toFixed(3); $('q').style.transform = 'rotate(' + qr.toFixed(2) + 'deg) scale(' + (1 / Math.max(.8, c.z)).toFixed(3) + ')';
+    $('q').style.left = qx.toFixed(1) + 'px'; $('q').style.top = qy.toFixed(1) + 'px'; $('q').style.opacity = qo.toFixed(3); $('q').style.transform = 'rotate(' + qr.toFixed(2) + 'deg) scale(' + (qs / Math.max(.8, c.z)).toFixed(3) + ')';
     // ---- "-visible" flies from the code into the button; the button lights on arrival ----
     // "-visible" lights in the code, then a blue dot runs from it round the right of the code (over no text) into the button's top edge
     var fk = P(t, A.fly, A.fly + .75);
@@ -1507,6 +1514,8 @@ var PF = (function(){
     captions(t);
     PK.apply(t);
   }
+  // the edge light: a 0.6 s lift on each word that makes the object active, over a slow breath (idle life in every hold; periodic, so the loop holds)
+  function edge(t, ws){ var k = .12 + .1 * cyc(t, 9, .7); ws.forEach(function(x){ if (x < 90) k = Math.max(k, bump(t, x - .05, .6)); }); return k; }
   function setHL(el, i){ var k = i < 0 ? '' : HL[i]; if (el.__k === k) return; el.__k = k; el.innerHTML = k; var u = el.querySelector('u'); if (u && HLS[i] && HLS[i] < 94) u.style.fontSize = HLS[i].toFixed(1) + 'px'; }
   function drawKey(t, c, cb){
     var k = $('key'), kb = null, ko = 0, press = 0;
@@ -1516,7 +1525,7 @@ var PF = (function(){
     if (!kb) { k.style.opacity = 0; return; }
     box(k, kb); k.style.opacity = ko.toFixed(3); var sc = kb.w / KEY.w;
     $('kc').style.transform = 'translateY(' + (5 * press).toFixed(2) + 'px)'; $('kc').style.height = (kb.h - 8).toFixed(1) + 'px';
-    $('kc').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.16),0 ' + (8 - 5 * press).toFixed(1) + 'px 0 #11141a,0 ' + (14 - 8 * press).toFixed(1) + 'px 22px rgba(0,0,0,.5)';
+    $('kc').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.16 + .3 * (A.eK || 0)).toFixed(3) + '),0 ' + (8 - 5 * press).toFixed(1) + 'px 0 #11141a,0 ' + (14 - 8 * press).toFixed(1) + 'px 22px rgba(0,0,0,.5)';
     $('kt').style.opacity = P(sc, .7, 1).toFixed(3); }
   // ---- captions word by word at each spoken onset (65-lazy-v3's caption code, client baseline 10 Dec) ----
   function captions(t){
