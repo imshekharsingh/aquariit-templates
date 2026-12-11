@@ -89,7 +89,7 @@ body:not(.ctx) #topband{display:none}
 .h2s{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em}
 .qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#d27255;transform-origin:50% 90%;z-index:28}
 .doc{position:absolute;left:0;top:0;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 15px/1 'JetBrains Mono',monospace;letter-spacing:.02em;color:#0f1e1d;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(15,30,29,.18),0 1px 2px rgba(0,10,12,.35),0 8px 18px rgba(0,10,12,.35);transform-origin:0 100%;z-index:29;padding:10px 16px 11px;opacity:0}
-.doc b{font-family:'Inter Tight',sans-serif;font-weight:700;color:#8f5d04}
+.doc b{font-family:'Inter Tight',sans-serif;font-weight:700;color:#0f1e1d}
 </style>
 </head>
 <body>
@@ -102,7 +102,7 @@ body:not(.ctx) #topband{display:none}
   <div id="doc" class="doc">Approved Document M <b>· England</b></div>
 </div>
   <svg id="motes" viewBox="0 0 540 960"></svg>
-  <div id="hk" class="hk" data-hook><div class="h1">The step isn&#8217;t</div><div class="h2">missing.</div><div class="h3">It&#8217;s <em id="hdn" style="background-image:linear-gradient(#d27255,#d27255);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;padding-bottom:2px">hidden.</em></div></div>
+  <div id="hk" class="hk" data-hook><div class="h1">The last step isn&#8217;t</div><div class="h2">missing.</div><div class="h3">It&#8217;s <em id="hdn" style="background-image:linear-gradient(#d27255,#d27255);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;padding-bottom:2px">hidden.</em></div></div>
   <div id="endl" class="hk"><div class="h1"><span class="w">Now</span> <span class="w">every</span> <span class="w">edge</span> <span class="w">is</span></div><div class="h2s"><span class="w">seen.</span></div></div>
 </div>
 <div id="band" class="a" data-band></div>
@@ -1631,26 +1631,26 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.grey1 = fb(at('grey', 1), st[1]); A.grey2 = fb(at('grey', 2), st[1] + 1.2); A.edge1 = fb(at('edge', 1), st[1] + 2.4); A.find = fb(at('find'), A.edge1 + .6);
     A.english = fb(at('English'), st[2]); A.bright = fb(at('contrasting'), st[2] + 1.4); A.fifty = fb(at('fifty'), A.bright + 1.0); A.milli = fb(at('millimetres'), A.fifty + .6);
     A.each = fb(at('each'), A.bright + .6); A.edge2 = fb(at('edge', 2), A.each + .3);
-    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .45; A.pull = A.wide + .45; A.sweep = Math.max(A.each + .1, A.bright + .7);
+    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = A.wide + .3; A.sweep = Math.max(A.each + .1, A.bright + .7);
     A.add = fb(at('Add'), st[3]); A.every = fb(at('every'), st[3] + 1.6); A.see = fb(at('see'), st[3] + 2.9);
-    A.wipe = A.bright - .05;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
-    A.walk = A.add;                                     // the shoe walks down the fixed stairs
+    A.wipe = A.bright;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
+    A.walk = A.add - .1;                                     // the shoe walks down the fixed stairs
     A.swap = A.every - .1;                                    // the headline becomes the end line
-    A.half = Math.max(A.every + .9, A.walk + 1.75);          // the line comes back to x 50 % (proof, held 1 s+)
-    A.loop = DUR - .6;                                       // the line wipes back for the loop
+    A.half = A.walk + .27 + 5 * .21 + .16 + .5;          // the line comes back to x 50 % (proof, held 1 s+)
+    A.loop = DUR - .5;                                       // the line wipes back for the loop
     A.out = A.hidden + .75;                                   // the shoe leaves after the miss
     walkPlan(); WALK._a = A.walk;
     window.COVER = .9;
     var ZC = p3(N * G, R, W / 2);
     var FP = p3(336, 0, W * .42);
     MOVES = [
-      [0, 1.3, mix(270, FP[0], .3), 512, 1.05, 'inOut3'],
+      [0, 1.3, 274, 512, 1.05, 'inOut3'],
       [A.out - .1, .9, 270, 510, 1.0, 'inOut3'],
       [A.grey1 - .2, .8, 270, 515, 1.06, 'inOut3'],
       [A.english - .3, .7, 270, 510, 1.0, 'inOut3'],
-      [A.push, .8, ZC[0] - 8, ZC[1] + 6, 1.75, 'inOut3'],
-      [A.pull, .8, 270, 510, 1.0, 'inOut3'],
-      [A.add - .1, 1.2, 262, 515, 1.04, 'inOut3'],
+      [A.push, 1.0, ZC[0] - 8, ZC[1] + 6, 1.75, 'inOut3'],
+      [A.pull, 1.0, 270, 510, 1.0, 'inOut3'],
+      [A.add - .1, 1.2, 270, 515, 1.04, 'inOut3'],
       [A.loop - .2, .55, 270, 510, 1.0, 'inOut3'] ];
     // ---------- sound: one cue per thing that lands; nothing new in the 0.6 s before a sentence ----------
     var S = DT.S, c = function(o){ KM.cue(o); };
@@ -1665,26 +1665,28 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     c({ t: A.out, k: 'swish', d: .3, g: .08, x: 420, r: .3 });
     S.land(A.grey1 + .25, 330, 1); S.land(A.grey2 + .25, 400, 3); S.stamp(A.grey2 + .7, 365);   // swatches, "="
     S.land(A.find + .3, 380, 1);
-    TR.forEach(function(s, i){ c({ t: A.edge1 + i * .12, k: 'tick', g: .05, p: 6 - i, x: 120 + i * 40, synth: true }); });
+    TR.forEach(function(s, i){ c({ t: A.edge1 + i * .2, k: 'tick', g: .05, p: 6 - i, x: 120 + i * 40, synth: true }); });
     S.land(A.english + .3, 160, 4);
     DT.pencil.S.scratch(A.wipe, .45, 270); S.reveal(A.wipe + .45);
     DT.pencil.S.scratch(A.fifty, .4, 360); S.land(A.fifty + .4, 360, 5); S.land(A.milli + .1, 380, 6);
-    TR.forEach(function(s, i){ c({ t: A.sweep + i * .1, k: 'blip', g: .1, p: DT.note(i + 2), x: 140 + i * 40, synth: true }); });
+    TR.forEach(function(s, i){ c({ t: A.sweep + i * .21, k: 'blip', g: .1, p: DT.note(i + 2), x: 140 + i * 40, synth: true }); });
     WALK.forEach(function(w, i){ c({ t: w.land, k: 'click', g: .07, x: 120 + i * 40 }); c({ t: w.land + .01, k: 'blip', g: .08, p: DT.note(i), x: 120 + i * 40, synth: true }); });
     S.done(A.see + .1, 300, 5);
     DT.pencil.S.scratch(A.half, .5, 300);
     DT.pencil.S.scratch(A.loop, .45, 270); c({ t: A.loop, k: 'swish', d: .4, g: .12, x: 270, r: .5 });
     window.HOLDS = [];
     window.TRANSITIONS = [[0, .6, 'build'], [A.wipe, A.wipe + .45, 'wipe'], [A.half, A.half + .5, 'wipe'], [A.loop, A.loop + .45, 'wipe']];
-    var SCORE = DT.score(A.wipe, A.see); SCORE.bed.gain = .38; PK.publish(SCORE);
+    var SCORE = DT.score(A.wipe, A.see); SCORE.bed.gain = .46; PK.publish(SCORE);
+    if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(q){ q.t = Math.max(0, +(q.t - .03).toFixed(3)); });   // critic: hits landed a median 20 ms late
   }
   // ---------- the shoe: frame 0 step-out and drop, the walk down the fixed stairs ----------
   var FOOT = { drop0: .45, drop1: .62 }, WALK = [];
-  function walkPlan(){ WALK = []; var t = A.walk + .35; for (var i = 1; i <= N; i++) { WALK.push({ t0: t, land: t + .18, x: TR[Math.min(i, N - 1)].x0 + (i < N ? G * .5 : 0), z: i < N ? TR[i].z : 0 }); t += .22; }
+  function walkPlan(){ WALK = []; var t = A.walk + .27; for (var i = 1; i <= N; i++) { WALK.push({ t0: t, land: t + .16, x: TR[Math.min(i, N - 1)].x0 + (i < N ? G * .5 : 0), z: i < N ? TR[i].z : 0 }); t += .21; }
     WALK[N - 1].x = 350; }
   // returns { x, z, rot (deg, + = toe down), sq (sole squash), o (opacity) }
+  var clipL = false;
   function foot(t){
-    var o = 1, x, z, rot = 0, sq = 0;
+    var o = 1, x, z, rot = 0, sq = 0; clipL = false;
     if (t < A.walk) {
       // frame 0: on the last tread, stepping out as if the floor were here
       var k1 = P(t, -.12, FOOT.drop0); x = mix(272, 318, E.inOut3(k1)); z = R + 5 * Math.sin(Math.PI * k1);
@@ -1697,18 +1699,19 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       return { x: x, z: z, rot: rot, sq: sq, o: o };
     }
     // the walk: in from the landing (out of the wall's end), one step per tread, a clean landing each time
-    var ke = P(t, A.walk, A.walk + .35); x = mix(-40, TR[0].x0 + 46, OUT(ke)); z = TR[0].z; o = IO(ke);
+    var ke = P(t, A.walk, A.walk + .28); x = mix(-110, TR[0].x0 + 46, OUT(ke)); z = TR[0].z; o = ke > 0 ? 1 : 0; clipL = true;
     WALK.forEach(function(w, i){ var k = P(t, w.t0, w.land); if (k <= 0) return; var px = i === 0 ? TR[0].x0 + 40 : WALK[i - 1].x, pz = i === 0 ? TR[0].z : WALK[i - 1].z;
       var e = E.inOut3(k); x = mix(px, w.x, e); z = mix(pz, w.z, e) + 12 * Math.sin(Math.PI * k); rot = -6 * Math.sin(Math.PI * k);
       var kl2 = t - w.land; if (kl2 > 0 && kl2 < .16) sq = .6 * (1 - kl2 / .16); });
     var kx = P(t, A.loop - .45, A.loop - .05); if (kx > 0) o = 1 - IO(kx);
     if (t >= A.loop) { var kl3 = P(t, A.loop + .1, A.loop + .5); return { x: 272, z: R, rot: 0, sq: 0, o: IO(kl3) }; }
-    return { x: x, z: z, rot: rot, sq: sq, o: o };
+    return { x: x, z: z, rot: rot, sq: sq, o: o, clip: clipL && t < A.walk + .5 };
   }
   function shoeSvg(f){
     if (f.o <= .001) return '';
     var p = p3(f.x, f.z, W * .42), sx0 = f.x + 4, sz0 = sx0 < N * G ? TR[Math.max(0, Math.min(N - 1, Math.floor(sx0 / G)))].z : 0, sp0 = p3(sx0, sz0, W * .42), hgt = Math.max(0, f.z - sz0), sk = 1 / (1 + hgt / 18);
     var shd = '<ellipse cx="' + f1(sp0[0] + 4) + '" cy="' + f1(sp0[1] + 1) + '" rx="' + f1(40 * (0.6 + 0.4 * sk)) + '" ry="5" fill="#10100e" opacity="' + (.42 * sk * f.o).toFixed(3) + '" filter="url(#fs)"/>' + '<ellipse cx="' + f1(sp0[0] + 2) + '" cy="' + f1(sp0[1]) + '" rx="' + f1(32 * sk) + '" ry="2.2" fill="#0b0b09" opacity="' + (.5 * sk * sk * f.o).toFixed(3) + '"/>', sy = 1 - .08 * f.sq, sx = 1 + .05 * f.sq;
+    var cpx = p3(LAND, 0, 0)[0]; if (f.clip) shd = '<clipPath id="shclip"><rect x="' + f1(cpx) + '" y="0" width="600" height="960"/></clipPath><g clip-path="url(#shclip)">' + shd;
     var g = shd + '<g opacity="' + f.o.toFixed(3) + '" transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ') rotate(' + f.rot.toFixed(2) + ' 30 0) scale(' + (1.42 * sx).toFixed(3) + ' ' + (1.42 * sy).toFixed(3) + ')">';
     // the trouser leg: dark spruce cloth that fades into the ground above the ankle
     g += '<path d="M-19 -26 C-19 -40 -18 -56 -17 -70 L5 -70 C5 -56 5 -40 5 -26 Z" fill="url(#leg)"/>';   // the trouser: fades into the ground
@@ -1720,7 +1723,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<path d="M-1 -23 L4 -19 M3 -21 L8 -17 M7 -19 L12 -15" stroke="' + INK + '" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>';
     g += '<path d="M-20 -25 C-15 -26 -8 -25 -4 -23" stroke="#fffaf0" stroke-width="1" fill="none" opacity=".9"/>';
     g += '<path d="M-29 -5 L31 -5 C33 -5 33 0 30 0 L-27 0 C-30 0 -30 -5 -29 -5 Z" fill="#2b2a26"/><path d="M-28 -5 L31 -5" stroke="#e9e1cf" stroke-width="1.6"/>';
-    return g + '</g>';
+    return g + '</g>' + (f.clip ? '</g>' : '');
   }
   // ---------- the scene ----------
   var EL = {};
@@ -1757,7 +1760,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     h += poly([p3(LAND + 6, -SLAB, 2), p3(FLX + 4, -SLAB, 2), p3(FLX + 10, -SLAB - 3, 0), p3(LAND + 10, -SLAB - 3, 0)], '#020a0b', ' opacity=".55"');
     // the build (0-0.8 s): the wall rises, the rail draws, the stone grain settles in; the stair mass is there from frame 0 (the fault reads at once)
     var bw = OUT(P(t, 0, .7)), br = OUT(P(t, .25, .9)), bg = P(t, .15, .8);
-    if (t > A.loop) { bw = 1; br = 1; bg = 1; }
+    if (t > 2) { var ub = P(t, DUR - .32, DUR - .02); bw = 1 - IO(P(ub, .35, 1)); br = 1 - IO(P(ub, 0, .65)); bg = 1 - IO(P(ub, .2, 1)); }
     // the back wall (plaster), stepping down with the flight, with its cap
     var wt = function(x){ return x <= 0 ? N * R : x >= N * G ? (x >= N * G + 24 ? 0 : R * (1 - (x - N * G) / 24)) : N * R - (x / (N * G)) * (N - 1) * R; };
     var WX = [LAND, 0, N * G, N * G + 24, FLX], top = WX.map(function(x){ return p3(x, wt(x) + HW * bw, W); }), base = WX.slice().reverse().map(function(x){ return p3(x, 0, W); });
@@ -1811,7 +1814,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var sh = '';
     TR.forEach(function(s, i){
       var lit = 0; WALK.forEach(function(w, wi){ if (wi === i) { var kk = t - w.land; if (kk > -.02 && kk < .7) lit = Math.max(lit, Math.exp(-Math.max(0, kk) * 4)); } });
-      var sw = A.sweep + i * .1, ks = Math.sin(Math.PI * P(t, sw, sw + .45)); lit = Math.max(lit, .8 * ks);
+      var sw = A.sweep + i * .21, ks = Math.sin(Math.PI * P(t, sw, sw + .45)); lit = Math.max(lit, ks);
       var kf = P(t, A.wipe + i * .045, A.wipe + .1 + i * .045), fl = 1 - OUT(P(t, A.wipe + .12 + i * .045, A.wipe + .6 + i * .045)); if (kf > 0 && kf <= 1 && t < A.wipe + 1) lit = Math.max(lit, .9 * fl);
       sh += poly(quadTop(s.x1 - S1, s.x1, s.z, 0, W), 'url(#stripT)');
       sh += poly(quadRight(s.x1, s.z, s.z - S2, 0, W), 'url(#stripR)');
@@ -1822,12 +1825,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       sh += '<path d="M' + f1(u0[0]) + ' ' + f1(u0[1]) + ' L' + f1(u1[0]) + ' ' + f1(u1[1]) + '" stroke="#5a3d0a" stroke-width=".8" opacity=".5"/>';
       // the strip's end on the cut face (it wraps the nosing: an L in section)
       sh += poly([p3(s.x1 - S1, s.z, 0), p3(s.x1, s.z, 0), p3(s.x1, s.z - S2, 0), p3(s.x1 - 1.4, s.z - S2, 0), p3(s.x1 - 1.4, s.z - 1.4, 0), p3(s.x1 - S1, s.z - 1.4, 0)], '#c8913a');
-      if (lit > .01) { sh += poly(quadTop(s.x1 - S1, s.x1, s.z, 0, W), '#fff3cf', ' opacity="' + (.55 * lit).toFixed(3) + '"'); sh += poly(quadRight(s.x1, s.z, s.z - S2, 0, W), '#fff3cf', ' opacity="' + (.45 * lit).toFixed(3) + '"'); }
+      if (lit > .01) { sh += poly(quadTop(s.x1 - S1, s.x1, s.z, 0, W), '#fff3cf', ' opacity="' + (.95 * lit).toFixed(3) + '"'); sh += poly(quadRight(s.x1, s.z, s.z - S2, 0, W), '#fff3cf', ' opacity="' + (.85 * lit).toFixed(3) + '"'); }
     });
     h += '<g clip-path="url(#fixclip)">' + sh + '</g>';
     // ---------- the fault marks ----------
     // "no edge to find": dashed ghost edges where each nosing should read, top to bottom, with a terracotta tick
-    var ge = ''; TR.forEach(function(s, i){ var g0 = A.edge1 + i * .12, k = OUT(P(t, g0, g0 + .35)) * (1 - IO(P(t, ST[2] - .7, ST[2] - .25))); if (k <= .002) return;
+    var ge = ''; TR.forEach(function(s, i){ var g0 = A.edge1 + i * .2, k = OUT(P(t, g0, g0 + .35)) * (1 - IO(P(t, ST[2] - .7, ST[2] - .25))); if (k <= .002) return;
       var a2 = p3(s.x1, s.z, 0), b2 = p3(s.x1, s.z, W * k); ge += '<path d="M' + f1(a2[0]) + ' ' + f1(a2[1]) + ' L' + f1(b2[0]) + ' ' + f1(b2[1]) + '" stroke="' + REDT + '" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" opacity="' + Math.min(1, k * 1.5).toFixed(3) + '"/>';
       ge += '<circle cx="' + f1(a2[0]) + '" cy="' + f1(a2[1]) + '" r="' + f1(3.2 * k) + '" fill="' + RED + '"/>'; });
     h += ge;
@@ -1853,15 +1856,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     h += swatch(T5, [340, 405], sw1, C.tread, 'stairs') + swatch(FLP, [440, 405], sw2, C.floor, 'floor');
     var ke2 = E.back(P(t, A.grey2 + .65, A.grey2 + 1.0), 2) * (1 - swo); if (ke2 > .002) h += '<text x="390" y="419" text-anchor="middle" font-family="Instrument Serif, serif" font-size="' + f1(44 * ke2) + '" fill="' + REDT + '">=</text>';
     // ---------- 55 mm on the tread and on the riser (in close on the last nosing) ----------
-    var km = OUT(P(t, A.fifty, A.fifty + .4)), kmo = 1 - IO(P(t, A.pull - .25, A.pull + .1)), kml = cl((km - .55) / .45) * kmo;   // the measure draws in over 0.4 s on "fifty", labels after
+    var km = OUT(P(t, A.fifty, A.fifty + .4)), kmo = 1 - IO(P(t, A.pull - .25, A.pull + .1)), kml = cl((km - .55) / .45) * kmo, km2 = OUT(P(t, A.fifty + .4, A.fifty + .8)), kml2 = cl((km2 - .55) / .45) * kmo;   // the measure draws in over 0.4 s on "fifty", labels after
     if (km > .002 && kmo > .002) { var L6 = TR[N - 1], dd = W * .22, m = '';
       var a3 = p3(L6.x1 - S1, L6.z, dd), b3b = p3(L6.x1, L6.z, dd); m += '<path d="M' + f1(a3[0]) + ' ' + f1(a3[1] - 8) + ' V' + f1(a3[1] - 14) + ' M' + f1(a3[0]) + ' ' + f1(a3[1] - 11) + ' H' + f1(b3b[0]) + ' M' + f1(b3b[0]) + ' ' + f1(b3b[1] - 8) + ' V' + f1(b3b[1] - 14) + '" stroke="' + CREAM + '" stroke-width="1" fill="none"/>';
-      var lx = (a3[0] + b3b[0]) / 2 - 6, ly = a3[1] - 20; m += '<rect x="' + f1(lx - 46) + '" y="' + f1(ly - 11) + '" width="50" height="16" rx="8" fill="#faf7f1"/><text x="' + f1(lx) + '" y="' + f1(ly + 1.5) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" fill="' + INK + '">55 mm</text>';
-      var c3 = p3(L6.x1, L6.z, -2), d3 = p3(L6.x1, L6.z - S2, -2); m += '<path d="M' + f1(c3[0] + 6) + ' ' + f1(c3[1]) + ' H' + f1(c3[0] + 12) + ' M' + f1(c3[0] + 9) + ' ' + f1(c3[1]) + ' V' + f1(d3[1]) + ' M' + f1(d3[0] + 6) + ' ' + f1(d3[1]) + ' H' + f1(d3[0] + 12) + '" stroke="' + CREAM + '" stroke-width="1" fill="none"/>';
-      var mx = c3[0] + 16, my = (c3[1] + d3[1]) / 2; m += '<rect x="' + f1(mx - 2) + '" y="' + f1(my - 8) + '" width="50" height="16" rx="8" fill="#faf7f1"/><text x="' + f1(mx + 4) + '" y="' + f1(my + 4) + '" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" fill="' + INK + '">55 mm</text>';
+      var lx = (a3[0] + b3b[0]) / 2 - 6, ly = a3[1] - 20; m += '<rect x="' + f1(lx - 60) + '" y="' + f1(ly - 13) + '" width="70" height="22" rx="11" fill="#faf7f1"/><text x="' + f1(lx + 14) + '" y="' + f1(ly + 4.5) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="600" font-size="16" fill="' + INK + '">55 mm</text>';
+      var m2 = '';
+      var c3 = p3(L6.x1, L6.z, -2), d3 = p3(L6.x1, L6.z - S2, -2); m2 += '<path d="M' + f1(c3[0] + 6) + ' ' + f1(c3[1]) + ' H' + f1(c3[0] + 12) + ' M' + f1(c3[0] + 9) + ' ' + f1(c3[1]) + ' V' + f1(d3[1]) + ' M' + f1(d3[0] + 6) + ' ' + f1(d3[1]) + ' H' + f1(d3[0] + 12) + '" stroke="' + CREAM + '" stroke-width="1" fill="none"/>';
+      var mx = c3[0] + 16, my = (c3[1] + d3[1]) / 2; m2 += '<rect x="' + f1(mx - 2) + '" y="' + f1(my - 11) + '" width="70" height="22" rx="11" fill="#faf7f1"/><text x="' + f1(mx + 6) + '" y="' + f1(my + 6) + '" font-family="JetBrains Mono, monospace" font-weight="600" font-size="16" fill="' + INK + '">55 mm</text>';
       m = m.replace(/<path d="([^"]*)" stroke="([^"]*)" stroke-width="1" fill="none"\/>/g, function(s0, d, s){ return '<path d="' + d + '" stroke="' + s + '" stroke-width="1.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>'; });
       m = m.replace(/<rect /g, '<rect opacity="' + kml.toFixed(3) + '" ').replace(/<text /g, '<text opacity="' + kml.toFixed(3) + '" ');
-      h += m; }
+      m2 = m2.replace(/<path d="([^"]*)" stroke="([^"]*)" stroke-width="1" fill="none"\/>/g, function(s0, d, s){ return '<path d="' + d + '" stroke="' + s + '" stroke-width="1.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km2).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>'; });
+      m2 = m2.replace(/<rect /g, '<rect opacity="' + kml2.toFixed(3) + '" ').replace(/<text /g, '<text opacity="' + kml2.toFixed(3) + '" ');
+      h += m + m2; }
     // ---------- the shoe ----------
     h += shoeSvg(foot(t));
     // ---------- the red pencil (C3): the ring on the hidden edge by 0.5 s; the fix line ----------
@@ -1872,10 +1878,10 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     return h;
   }
   // the pencil line's x: off the left edge (before) -> sweeps right on "bright" -> back to x 50 % (proof) -> off left for the loop
-  var LX0 = -40, LX1 = 580;
-  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, pen(P(t, A.wipe, A.wipe + .45))); if (t >= A.half) x = mix(LX1, 270, E.inOut3(P(t, A.half, A.half + .5))); if (t >= A.loop) x = mix(270, LX0, E.inOut3(P(t, A.loop, A.loop + .45))); return x; }
+  var LX0 = 24, LX1 = 516;
+  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, E.inOut3(P(t, A.wipe, A.wipe + .45))); if (t >= A.half) x = mix(LX1, cam(t)[0], E.inOut3(P(t, A.half, A.half + .4))); if (t >= A.loop) x = mix(270, LX0 - 64, E.inOut3(P(t, A.loop, A.loop + .35))); return x; }
   function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
-  function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .45, A.wipe + .6)), P(t, A.half - .12, A.half) * (1 - P(t, A.loop + .45, A.loop + .58))); }
+  function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .45, A.wipe + .6)), P(t, A.half - .12, A.half) * (1 - P(t, A.loop + .3, A.loop + .42))); }
   function pencilLine(t){ var x = lineX(t), up = lineUp(t), xp = lineX(t - .08), e = DT.svg('pline', 'line'), y0 = 340, y1 = 700, u = OUT(up);
     e.setAttribute('x1', x.toFixed(2)); e.setAttribute('x2', (x + .6).toFixed(2)); e.setAttribute('y1', mix(512, y0, u).toFixed(2)); e.setAttribute('y2', mix(512, y1, u).toFixed(2));
     e.setAttribute('stroke', RED); e.setAttribute('stroke-width', 5); e.setAttribute('stroke-linecap', 'round'); e.style.opacity = u > .005 ? 1 : 0; e.style.filter = 'drop-shadow(0 2px 1.5px rgba(0,8,10,.35))';
@@ -1891,15 +1897,15 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     $('motes').innerHTML = s; }
   function heads(t){
     // the hook (sentence 1 is on screen from frame 0); "missing" swells on its word; at the swap it lifts away and the end line rises in its place
-    var out = IO(P(t, A.swap, A.swap + .3)), back = IO(P(t, A.loop + .1, A.loop + .5)), ho = t >= A.loop ? back : 1 - out;
-    var zf = 1 - IO(P(t, A.push - .3, A.push - .03)) * (1 - IO(P(t, A.pull + .85, A.pull + 1.15))); ho *= zf; EL.hk.style.opacity = ho.toFixed(3); EL.hk.style.transform = 'translateY(' + f1(-12 * (t >= A.loop ? 1 - back : out)) + 'px)';
+    var out = IO(P(t, A.swap, A.swap + .3)), back = IO(P(t, A.loop + .2, A.loop + .4)), ho = t >= A.loop ? back : 1 - out;
+    var zf = 1 - IO(P(t, A.push - .6, A.push - .25)) * (1 - IO(P(t, A.pull + .6, A.pull + .85))); ho *= zf; EL.hk.style.opacity = ho.toFixed(3); EL.hk.style.transform = 'translateY(' + f1(-12 * (t >= A.loop ? 1 - back : out)) + 'px)';
     var hz = 1 + .06 * Math.sin(Math.PI * P(t, A.missing - .1, A.missing + .6)); EL.em.style.transform = 'scale(' + hz.toFixed(3) + ')'; EL.em.style.transformOrigin = '0 70%';
     var hd = $('hdn'), hu = OUT(P(t, A.hidden, A.hidden + .4)) * (1 - IO(P(t, ST[1] - .2, ST[1] + .2))); hd.style.backgroundSize = (hu * 100).toFixed(1) + '% 3px';
-    var eo = t >= A.loop ? 1 - IO(P(t, A.loop, A.loop + .3)) : 1;
+    var eo = t >= A.loop ? 1 - IO(P(t, A.loop, A.loop + .2)) : 1;
     for (var e = 0; e < EL.endw.length; e++) { var e0 = A.swap + .3 + e * .07, ue = OUT(P(t, e0, e0 + .4)) * eo; EL.endw[e].style.transform = 'translateY(' + f1((1 - OUT(P(t, e0, e0 + .4))) * 12) + 'px)'; EL.endw[e].style.opacity = ue.toFixed(3); EL.endw[e].style.visibility = ue > .001 ? 'visible' : 'hidden'; }
     // "?" over the shoe after the jolt; leaves as the shoe walks off
-    var qk = E.back(P(t, 1.05, 1.4), 1.4) * (1 - IO(P(t, A.out - .2, A.out + .15))), wob = 6 * Math.sin(t * 4.2), qp = p3(362, 0, W * .42);
-    EL.qm.style.left = f1(qp[0] + 4) + 'px'; EL.qm.style.top = f1(qp[1] - 170) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
+    var qk = E.back(P(t, 1.05, 1.4), 1.4) * (1 - IO(P(t, A.out - .2, A.out + .15))), wob = 6 * Math.sin(t * 4.2), qp = p3(326, 0, W * .42);
+    EL.qm.style.left = f1(qp[0] + 6) + 'px'; EL.qm.style.top = f1(qp[1] - 196) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the Approved Document M chip grows out of the wall's top (left), holds, folds back into the wall
     var dk = E.back(P(t, A.english, A.english + .7), 1.3), dout = IO(P(t, A.push - .5, A.push - .1)), wp = [200, 342];
     EL.doc.style.left = f1(wp[0]) + 'px'; EL.doc.style.top = f1(wp[1] + 12 * (1 - cl(dk))) + 'px'; EL.doc.style.opacity = (cl(dk * 1.5) * (1 - dout)).toFixed(3);
