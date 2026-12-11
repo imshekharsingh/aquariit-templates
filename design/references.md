@@ -607,3 +607,7 @@ Take: T43-1 directional motion blur on fast arrivals and exits (3-6 frames, neve
 object in every hold (a turning wireframe cube with a moving keyframe playhead).
 Avoid (it loses here): three looks in one reel, labels under 36 px, content under the platform's button column, a logo over the app header, a white flash
 between sections, holds over 1.5 s. Never copy: the repo names and logos as a look, the tool outputs in its tiles, its script or its "comment MOTION" CTA.
+Calm and elegance (client ask): rules CALM-1..8 measured with scripts/qa/calm-metrics.py against Ref 42, lazy-v3 and 66-focus #11 (motion budget 4-7 % of
+the frame, pauses 12-27 % but none over 1.5 s, overshoot on at most 15 % of moves, 50 %+ negative space, edge clutter 7 % or less, saturation 0.30 or
+less, one type family with two weights and three sizes, one 4-column grid); skills it names (Lemo Opuscar, Video ShotCraft, Blender MCP, Manim, pixelfx,
+librosa, React Three Rapier) with a recommendation each: review/refs/ref-43/calm-and-skills.md.

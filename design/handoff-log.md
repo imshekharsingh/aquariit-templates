@@ -3709,3 +3709,4 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Lessons: (1) the gold web scene itself reports a dashed highlight and blurred hook words under LOOKKIT, so the gate is WARN first; (2) colour-only filters (the finish grade) must not count as a filter over text; (3) a ring burst on a WIDE card scales into two long lines: burst a hero or a point, arrive a card.
 
 - calm meter (Ref 43 calm/elegance ask): scripts/qa/calm-metrics.py (move area, regions at once, pauses, negative space, edges, things on screen, hues, saturation, alignment); refs-study ASKS "calm": true runs it in CI so references and our reels are measured the same way.
+- Ref 43 calm/elegance rules CALM-1..8 and skills table: review/refs/ref-43/calm-and-skills.md (recommend: port Video ShotCraft recipes, add librosa to the lab; both ask first).
