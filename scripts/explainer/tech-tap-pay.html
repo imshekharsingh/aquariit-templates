@@ -1329,7 +1329,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   var CARD = { x: 270, y: 562, rot: -.06, tilt: .42 };                 // its tap pose: over the mark, below the screen (owner chat fix 1)
   var CARD0 = { x: 292, y: 606, rot: -.13, tilt: .5, s: 1.05 };        // frame 0: arriving from the front-right
   var BANK = { x: 900, y: 432, w: 330 }; BANK.h = BANK.w * .78;      // the bank, to the right of the set (the camera follows the code there)
-  var LEDG = { x: 900, y: 640, w: 360, h: 120 };                     // its ledger, slides out under the door
+  var LEDG = { x: 900, y: 662, w: 360, h: 120 };                     // its ledger, slides out under the door
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
@@ -1620,8 +1620,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.led = [0, 1, 2, 3].map(function(i){ return Math.max(SE(P(t, A.tap, A.tap + .07 + .12 * i)) * (i === 0 ? 1 : .0), SE(P(t, A.ok + .1 + .1 * i, A.ok + .25 + .1 * i))) * (1 - SE(P(t, A.LS + .3, A.LS + .8))); });
     A.okK = P(t, A.ok, A.ok + .5) * (1 - P(t, A.LS + .2, A.LS + .7));
     A.tmRim = ease2(t, A.ok, .7); A.tmY = 4 * kick(t, A.ok);
-    A.ledK = P(t, A.appr - .6, A.appr + .3) * (1 - SE(P(t, A.LS + .4, A.LS + .9)));
-    A.row1 = P(t, A.appr - .05, A.appr + .4); A.row2 = P(t, A.hit + .05, A.hit + .5); A.row2Rim = bump(t, A.twice, .7);
+    A.ledK = P(t, A.appr - .1, A.appr + .4) * (1 - SE(P(t, A.LS + .4, A.LS + .9)));
+    A.row1 = P(t, A.appr + .05, A.appr + .45); A.row2 = P(t, A.hit + .05, A.hit + .5); A.row2Rim = bump(t, A.twice, .7);
     A.door = Math.max(ease2(t, A.arrive - .05, .6), ease2(t, A.appr, .7), ease2(t, A.hit, .7)); A.doorCol = t > A.hit - .1 ? ALERT : t > A.appr - .1 ? LEAD : KEY;
     A.bankRim = Math.max(ease2(t, A.chk, .7), ease2(t, A.hit + .05, .7)); A.bankRimCol = t > A.hit - .1 ? ALERT : KEY;
     // ---- draw: ground, then the world under the camera ----

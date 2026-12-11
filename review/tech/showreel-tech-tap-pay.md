@@ -28,6 +28,7 @@ CURRENT DRAFT: #4 (draft run 48854802340, DRAFT: PASS ac0cc9d9, calmer headlines
 - 11. (SUPERSEDED by CLIENT D3) Owner chat rulings 11 Dec (Copper night): the alert is #e67f71 (the #ff6a5a hue and lightness at C 0.13, so HARMONY H2 holds after the tech grade); the antenna coil glows sand #f0c089, mildly (mint over the copper card read olive); no named H5 band needed (ground 0.025, inside 0.006-0.035).
 - 7. Colours (back in force by CLIENT D3): amber key #ecb874 (C 0.105), lead green #5ec79a (approve only), alert #cf6e63 (copy only; C 0.124; HARMONY H2 p99 0.14); card face #46a091 -> #22564f and terminal #5c5954 -> #2a2826 (HARMONY H6 0.17 with the subject box); no qa.palette.look.
 - CLIENT D3: Go back to old colours (11 Dec 13:23 IST): the draft #1 / #2 colours of line 7, not Copper night.
+- 13. Owner chat ruling 11 Dec 2026 (client yes, 11 Dec): the declutter (ONE coil loop, ONE soft field ring) supersedes line 6's "wound 4 times"; the tap is one travel-and-land (0.42 s slide with overshoot, the reader's first light amber at the landing, a calm hold); the caption pill sits at about 86 % of the height with words only inside it; the bank beat keeps the right 60 css px clear; the ledger grows out of the bank steps with its first row.
 - 12. Owner chat grade, draft #3: fixes 1 (no empty lower band), 2 (a second framing inside the first 2.5 s), 3 (bigger, higher-contrast captions) and 5 (the card face clearly lighter than the ground in every beat).
 
 ## Sources (facts on screen and in the voice)
@@ -66,3 +67,5 @@ Sheet: review/tech/showreel-tech-tap-pay.hero.jpg (top: ours at 1080 x 1920; bot
 PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.14 / 0.1 %, H3 7.3 %, H4 0.66, H5 0.024, H6 0.11; H7 WARN 0.061 at 67 deg / 0.020 at 44 deg (C 0.010+ each, 120+ deg apart; report only); 39 samples: H6 hero not separated: L gap 0.11 (at least 0.15)  (+25 more)
 
 - 11 Dec (draft #4 builder): LOCKED 12 holds in the draft (second framing, captions on a plate, lower third filled, card face lighter); CLIENT D3 old colours kept. LOCKED: 12 of 12 hold. Open for the grader: the caption pill still overlaps the ledger text in the bank beat (TEXT CLEAR, preflight-all not run by the builder).
+
+- 11 Dec (draft #5 builder): LOCKED: 13 of 13 hold in the stills; TEXT CLEAR local items ruled by the owner chat (keypad printing 8a, motion of the copy pill).
