@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/last-step.html",
  "engine": "design",
  "dt": 2,
- "dur": 19.25,
+ "dur": 18.25,
  "fps": 30,
  "blur": 3,
  "shutter": 0.1,
@@ -70,7 +70,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 19.25,
+    "to": 18.25,
     "sides": [
      "left",
      "right"
@@ -98,7 +98,7 @@
   "textclear_ok": [
    [
     0,
-    19.25,
+    18.25,
     "the swatch labels, the 55 mm marks and the chip sit on or by the model by design; captions on their own pill"
    ]
   ],
