@@ -1,0 +1,9 @@
+{
+ "name": "showreel-tech-tap-pay",
+ "note": "Reference photos for the hero-object design check only (builder, 11 Dec); not used in the reel unless the owner chat asks.",
+ "media": [
+  {"id": "ref-terminal", "queries": ["card payment terminal", "contactless payment terminal", "point of sale card reader", "payment terminal"], "sources": ["wikimedia", "openverse"], "cut": false, "min_side": 700, "avoid": ["logo", "advert"]},
+  {"id": "ref-tap", "queries": ["contactless payment", "contactless card payment", "tap to pay card"], "sources": ["wikimedia", "openverse"], "cut": false, "min_side": 700, "avoid": ["logo", "advert"]},
+  {"id": "ref-card", "queries": ["credit card chip", "EMV chip card", "smart card chip contacts"], "sources": ["wikimedia", "openverse"], "cut": false, "min_side": 700, "avoid": ["logo", "advert"]}
+ ]
+}

@@ -38,3 +38,4 @@
 | 2026-12-11 | tech | showreel-tech-phone-tilt draft 4 | 1 Voice check sample, timing re-pin, flicker fixes, 1 CI draft (FAIL one flicker at 11.67 s, fixed after) | about 5 more, about 38 in all (estimate; get_session shows no cost field) | moved to Mon 14; within the $45 approved |
 | 2026-12-11 | web | showreel-66-focus draft 4 | 2 Voice check samples, scene fixes (fingertip, cues, alive entrances, edge light), local stills / TEXT CLEAR loops, 1 CI draft (FAIL PACE: one pause 1.40 s) | about 4-6 more (estimate; the session cost is not readable here), about 22-24 in all |
 | 2026-12-11 | web | showreel-66-focus draft 5 | 1 CI draft, timing only (PASS c497990e, draft #1 in the app) | about 1 more, about 23-25 in all |
+| 2026-12-11 | web | showreel-66-focus draft #2 | row layout (Tab key + 3 buttons), finger, ticks muted, 1 CI draft (PASS e23dda71, in the app) | about 3-4 more (estimate), about 27-29 in all |

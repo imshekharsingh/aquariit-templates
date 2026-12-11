@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--f:'Sora',sans-serif;--m:'DM Mono',monospace;--ink:#f2eee6;--redq:#c88f7d;--red:#b35f48;--blue:#5d98f0;--sand:#e0c6a3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#040509}
+#st{position:absolute;inset:0;background:radial-gradient(ellipse 72% 46% at 50% 50%,#1d232c 0%,#12161d 45%,#06080c 80%,#040509 100%)}
+#pool{position:absolute;left:40px;right:40px;top:300px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,218,186,.10),rgba(242,218,186,0))}
+#hl{position:absolute;left:34px;top:88px;font:800 82px/84px var(--f);letter-spacing:-.05em;color:var(--ink);white-space:nowrap}
+#hl r{color:var(--redq)}
+/* the help page: a dark card, its list runs on below the fold */
+#card{position:absolute;left:30px;top:268px;width:452px;height:444px;border-radius:30px;overflow:hidden;
+ background:linear-gradient(180deg,#29303a 0%,#1f252e 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 3px rgba(0,0,0,.45),0 30px 60px rgba(0,0,0,.55)}
+#bar{position:absolute;left:22px;right:22px;top:16px;height:30px;display:flex;align-items:center;justify-content:space-between;font:600 18px var(--f);color:#9aa0a9;letter-spacing:.02em}
+#bar b{font:800 18px var(--f);color:#2a1712;background:var(--red);padding:3px 12px;border-radius:12px;letter-spacing:.04em}
+#list{position:absolute;left:16px;right:16px;top:58px}
+.q{position:relative;height:60px;border-radius:18px;margin-top:10px;
+ background:linear-gradient(180deg,#f0dcbf 0%,#e4c9a5 55%,#d6b88f 100%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,80,40,.16),0 2px 3px rgba(0,0,0,.35),0 10px 20px rgba(0,0,0,.35);
+ font:700 22px/60px var(--f);color:#2a2018;padding-left:20px;letter-spacing:-.015em}
+.q i{position:absolute;right:18px;top:19px;width:22px;height:22px}.q i svg{display:block;width:22px;height:22px}
+.q.open{border-radius:18px 18px 8px 8px}
+.a{margin:0 6px;padding:12px 16px 14px;border-radius:0 0 16px 16px;background:linear-gradient(180deg,#151a21,#1a2028);
+ box-shadow:inset 0 6px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.04);font:500 19px/27px var(--f);color:#c4c7cc}
+.a s{text-decoration:none;color:#8a909a}
+#fold{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(31,37,46,0),rgba(31,37,46,.92) 70%,#1f252e)}
+#more{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:600 18px var(--f);color:var(--redq);letter-spacing:.02em}
+/* scroll thumb: the page is now 3 screens tall */
+#track{position:absolute;right:7px;top:62px;width:5px;height:340px;border-radius:3px;background:rgba(255,255,255,.06)}
+#thumb{position:absolute;left:0;top:0;width:5px;height:110px;border-radius:3px;background:var(--red)}
+/* fingertip tapping the third question */
+#tip{position:absolute;left:330px;top:600px;width:74px;height:120px}
+#rip{position:absolute;left:319px;top:582px;width:96px;height:56px;border-radius:50%;border:2px solid rgba(240,220,190,.35)}
+/* caption band 720-792 */
+#cap{position:absolute;left:0;right:0;top:732px;text-align:center}
+#cap span{display:inline-block;padding:10px 22px;border-radius:16px;background:rgba(12,14,19,.86);font:600 28px var(--f);color:var(--ink);letter-spacing:-.01em}
+#cap em{font-style:normal;color:var(--redq)}
+</style></head><body>
+<div id="st"></div><div id="pool"></div>
+<div id="hl">Why all<br><r>open?</r></div>
+<div id="card">
+ <div id="bar"><span>Help · Questions</span><b>3 OPEN</b></div>
+ <div id="list">
+  <div class="q open">How fast is shipping?<i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.8" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></i></div>
+  <div class="a">Two days, free over $40.</div>
+  <div class="q open">Can I change my size?<i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.8" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></i></div>
+  <div class="a">Yes, within 30 days.</div>
+  <div class="q open">Do you ship abroad?<i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.8" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></i></div>
+  <div class="a">To 40 countries.</div>
+  <div class="q">Can I return it?<i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></i></div>
+ </div>
+ <div id="fold"></div>
+ <div id="track"><div id="thumb"></div></div>
+</div>
+<div id="rip"></div>
+<svg id="tip" viewBox="0 0 74 120"><defs>
+ <linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#8d6a55"/><stop offset=".45" stop-color="#b48a6e"/><stop offset="1" stop-color="#7a5a48"/></linearGradient>
+ <linearGradient id="nl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ab98"/><stop offset="1" stop-color="#a88674"/></linearGradient></defs>
+ <path d="M10 120 V34 Q10 6 37 6 Q64 6 64 34 V120 Z" fill="url(#sk)"/>
+ <path d="M21 36 Q21 16 37 16 Q53 16 53 36 V50 Q37 56 21 50 Z" fill="url(#nl)" opacity=".9"/>
+ <path d="M24 22 Q30 14 40 15" stroke="rgba(255,240,225,.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
+<div id="cap"><span>Each <em>answer</em> you open stays open</span></div>
+</body></html>

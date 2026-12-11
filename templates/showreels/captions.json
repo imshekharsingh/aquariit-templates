@@ -5569,5 +5569,56 @@
    "#howitworks",
    "#engineering"
   ]
+ },
+ "showreel-tech-tap-pay": {
+  "channel": "tech",
+  "postOn": "2026-12-13",
+  "postAt": "14:00",
+  "format": "explainer",
+  "device": "home",
+  "aiLabel": false,
+  "style": {
+   "lengthS": 18.9,
+   "wordsPerS": 2.5,
+   "shotChanges": 0,
+   "hookType": "statement",
+   "look": "dark",
+   "hero": "an invented contactless card and a payment terminal, then the card's chip and the one-time code",
+   "firstSecondTension": "yes",
+   "payoff": "surprising fact",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 17.0,
+   "lines": [
+    "No battery.",
+    "One tap pays."
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "ref 29 (design/refs-report-2026-12-05.md)",
+   "showreel-tech-phone-tilt (scene structure)"
+  ],
+  "hidden": true,
+  "concept": "One continuous camera follows the one-time code: the card taps the terminal, an x-ray shows only an antenna and a chip, the reader's field rings make the antenna glow and wake the chip, the chip answers with a code for this payment only, the code travels to the bank and a tick comes back; a copied code is refused because it never works twice.",
+  "note": "11 Dec 2026 builder session (owner chat session_01AYvWRhykdyMDYDGccKVe5a, hand-over from session_01AYvWRk3RDU1x72TdjxFB4z): weekend test; review/tech/showreel-tech-tap-pay.md; HTML seek scene, capture noGpu",
+  "caption": "Your card has no battery, yet one tap pays. Here's what happens in that second. 💳\n\n1. The card reader sends out a radio field. A copper antenna wound inside your card catches it, and that's enough power to wake the chip.\n2. The chip answers with a one-time code (a cryptogram) made for this payment only.\n3. Your bank checks that code and approves the payment.\n4. A copied code is useless: the chip makes a new one every time, and a code never works twice.\n\nSource: EMVCo, EMV Contactless Chip and \"What is EMV Chip?\" (a one-time security code for each transaction that cannot be reused); ISO/IEC 14443 (contactless cards are powered by the reader's field). Read 11 Dec 2026. The card, the terminal and the bank are drawn by us; Lumen is an invented bank.\n\nDid you know your card has no battery? 👇 Send this to the friend who still won't tap.",
+  "keywords": [
+   "contactless payment",
+   "how tap to pay works",
+   "nfc card",
+   "emv chip",
+   "card security",
+   "tech explained",
+   "how it works"
+  ],
+  "hashtags": [
+   "#techexplained",
+   "#contactless",
+   "#payments",
+   "#howitworks",
+   "#cybersecurity"
+  ]
  }
 }
