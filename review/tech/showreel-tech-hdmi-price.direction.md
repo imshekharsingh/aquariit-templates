@@ -14,6 +14,21 @@ Facts only from the concept (HDMI.org / HDMI Forum, read 10 Dec 2026). Never sai
 a real brand, a real price, "HDMI 2.2 cable". The unlabelled cable is never shown failing: its signal runs and ends on "?" ("no label = no proof").
 The tags and the brand on the scan result ("Nordcable", invented) are drawn examples; a small "example prices" note sits under the tags.
 
+## Line by shot (point 74; rescue, draft 12; times on the CI draft's real voice, about)
+| voice words | time | shot (camera) | what the picture shows on the word |
+|---|---|---|---|
+| "Two HDMI cables look the same," | 0.5-2.4 | two-shot | both leads unroll side by side; "10x the" types in; the equals mark draws between the plugs on "same" |
+| "but one costs ten times more." | 2.6-4.7 | push to the tags (1.8x) | $4 and $40 tags fill the frame; the red strike draws through PRICE on "ten"; the $40 tag swings |
+| (pause) "Only the certified one" | 5.6-6.7 | pull back to the two-shot | "Only one is TESTED." swaps in; on "certified" the label card grows solid out of the $4 tag (67 % wide), a 3.5 px green leader to the tag, the $4 cable brightens |
+| "has passed official tests" | 6.8-8.0 | two-shot hold | the $40 cable and tag dim; the CERTIFIED tick draws on "tests" |
+| "for four K at one hundred twenty hertz." | 8.3-10.4 | close on the plug heads (1.4x), then close on the $40 plug | "4K · 120 Hz: PROVEN." swaps in; the card shrinks to its corner tile; the pulse runs both leads: the $4 plug's contacts light and the 4K · 120 Hz chip grows from it; the $40 lead ends on a red "?" on its cable, NO LABEL = NO PROOF types in beside it |
+| (pause) "Scan the label" | 11.8-12.6 | push 1.2x on the panel and the $4 tag | "Check the LABEL." swaps in; chip, "?" and NO LABEL have left; the tile morphs into the full panel; the scan line runs down the QR |
+| "before you buy," | 12.6-13.5 | hold | the rows light in turn: brand, model, length, each with its tick |
+| "because the price tag proves nothing." | 13.6-15.0 | pull back to the two-shot (1.4 s) | the $40 tag drops off its coil to the floor on "price tag"; the panel stays lit |
+| (end) | 15.6-16.45 | loop | the panel shrinks back into the $4 tag, the scene returns to frame 0 |
+
+Cold-viewer read of 0-3 s (point 73, builder, one sentence): "Two HDMI cables that look identical, but one costs $40 and the other $4: why ten times the price?" It matches the one-line story (the price is the question; the label is the answer).
+
 ## Palette (tech, design/colour-system.md section 4) and light
 | role | hex | where |
 |---|---|---|
