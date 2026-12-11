@@ -3632,3 +3632,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - tech-hdmi-price unhidden (re-push; the first branch conflicted) (owner chat session_01AYvWRhykdyMDYDGccKVe5a)
 - Render 4 Output QA PASS; critic NOT READY v4 (gut 6.5); posted on the client's own call ("post as is"). captions.json hidden false, format quickmyth, device home, payoff tip (channel values the check needs once visible).
+
+## 11 Dec 2026 - Today blank after #3183: cause and fix (tooling; owner chat urgent, new branch claude/today-fix)
+- Cause: my #3183 made the "Waiting on you" bar read `ASKS`, which was declared (`var ASKS = []`) far below the code that draws Today. On a phone with a journey cached in localStorage, Today drew once at load, waitBar threw "Cannot read properties of undefined", and the script stopped: no channel blocks, no Questions, no asks fetch, "nothing needs you". Reproduced with a seeded localStorage + realistic journey/drafts/asks mocks; the earlier empty-mock check could not show it. The service worker is network-first, not the cause.
+- Fix: ASKS declared next to DLATEST (before any Today drawing) and guarded. New "Drafts for you" list directly under the channel blocks (title, draft #, owner chat gut, tap opens the draft with buttons and checklist); the wait bar and subtitle count waiting drafts + open asks; Studio > Stills to check no longer lists drafts. sw.js v42. 390 px screenshot with realistic data: review/today-realistic-390.png.
+- Lessons: (1) a `var` used by early-drawn code must be declared above it, hoisting gives undefined; (2) test Today with a cached journey (localStorage 'studio-journey') AND live mocks, not only empty {} mocks.
