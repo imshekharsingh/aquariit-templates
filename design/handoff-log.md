@@ -3554,3 +3554,9 @@ Updated design/owner-handover-current.md (live reels and builder ids, probe fix,
 ## 11 Dec 2026 - c3 last-step v7 (builder; client YES to one more render)
 - Critic v6 (render 48751917816) NOT READY: headline pair overlap at 8.93 s, hook letters colliding, headlines on the grid ruler, wipe 0.37 s and 3 frames early, loupe mostly empty. v7 fixes all five; draft #3 PASS dc7376fe, in the app.
 - Lessons: (1) measure text collisions on glyph ink (canvas actualBoundingBox on the real baseline), not on line boxes; SAFE ZONE reads the box, so check both. (2) A 30 fps scan that counts visible texts in the headline slot catches every swap overlap before a draft. (3) Start a wipe on the caption's onset frame (ceil((at + lead) x 30) / 30), not on the word's anchor.
+
+## 11 Dec 2026 - tech phone-tilt draft 4 FAIL (one flicker), moved to Mon 14 (builder)
+- Draft 4 (48756124175): PACE PASS 2.61 w/s (line 2 as a statement read 4.17 w/s; pauses all in range, timings pinned from draft 3's measured onsets), every other check PASS except FLICKER: one jump at 11.67 s.
+- Cause: an idle light sliding on the package looped with (t x 0.12) mod 1.4, which wraps at 11.667 s: the highlight jumped across the chip in one frame. Fixed (both sliding lights fade to 0 at the wrap). Earlier draft 3 jumps came from the phone's idle breathing scale pivoting on the phone centre while the camera was 100x in on the chip (fixed: breathing only in the wide view).
+- Lessons: (1) never loop an idle move with a bare modulo: fade it at the wrap or use a sine; (2) an idle scale or sway on a parent object swings a close-up of its child by zoom x distance: switch it off in close views; (3) the draft-vs-sample voice ratios are in review/tech/showreel-tech-phone-tilt.md for the scriptwriter rule.
+- Post moved to Mon 14 Dec (owner chat). Not in the app. Next: one Draft of this scene on Mon 14.
