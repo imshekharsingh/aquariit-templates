@@ -1350,7 +1350,7 @@ var PF = (function(){
   var KEYW = { ten: 'bad', certified: 'key', scan: 'key' };   // the key word of each sentence: the fault in red, the fix in green
   function anchors(words){
     V = KM.voice(TEXT, .1, words && words.length ? words : fakeWords()); PH = [];
-    (function(){ var BR = { cables: 1, same: 1, costs: 1, more: 1, one: 2, tests: 1, K: 1, hertz: 1, label: 1, buy: 1, tag: 1, nothing: 1 }, seen = {}, cur = [];   // critic d2 4b: 'Only the certified one' is one phrase
+    (function(){ var BR = { cables: 1, same: 1, costs: 1, more: 1, one: 2, tests: 1, K: 1, hundred: 1, hertz: 1, label: 1, buy: 1, tag: 1, nothing: 1 }, seen = {}, cur = [];   // critic d2 4b: 'Only the certified one' is one phrase
       V.words.forEach(function(w, j){ cur.push(j); var n = w.d.replace(/[^A-Za-z]/g, ''); seen[n] = (seen[n] || 0) + 1; var brk = BR[n] && (n !== 'one' || seen[n] === BR[n]); if (brk || j === V.words.length - 1) { PH.push(cur); cur = []; } }); })();
     KM.reset(DUR); PK.reset(DUR);
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -1424,9 +1424,9 @@ var PF = (function(){
     t = Math.max(0, Math.min(DUR, t)); var i, u = t / DUR, tb = bclk(t);
     var live = SE(P(t, .3, 1.2)) * (1 - SE(P(t, DUR - .9, DUR)));
     // ---- camera: one slow 4 % push to the payoff, handed back over the loop; layers at 1 : 1.5 : 2; a 1 % breathing pan ----
-    var z = .04 * IO(P(t, .1, 3.2)) * (1 - IO(P(t, A.LS, DUR)));
-    var pan = Math.sin(TAU * u * 2), dx = 5 * pan * live, dy = 3 * Math.sin(TAU * u * 3 + 1) * live;
-    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 500px'; var pm = q[0] === 'Lh' ? 0 : 1; el.style.transform = 'translate(' + (dx * q[1] * .6 * pm).toFixed(2) + 'px,' + (dy * q[1] * .6 * pm).toFixed(2) + 'px) scale(' + (1 + z * q[1] / 1.5).toFixed(5) + ')'; });   // the set layer (text on the light label) holds its x/y: sub-pixel pans snapped its text 1 px (draft 4 jump); ground and dust keep the pan, so the parallax stays
+    var z = (.04 * IO(P(t, .1, 3.2)) + .035 * P(t, 3.2, A.LS)) * (1 - IO(P(t, A.LS, DUR)));   // the opening push (approved), then a slow continuous push to the payoff (FLOW continuity, L3c)
+    var pan = Math.sin(TAU * u * 2), dx = 12 * Math.sin(TAU * u * 3) * live, dy = 7 * Math.sin(TAU * u * 4 + 1) * live;
+    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 320px'; var pm = q[0] === 'Lh' ? 0 : 1; el.style.transform = 'translate(' + (dx * q[1] * .6 * pm).toFixed(2) + 'px,' + (dy * q[1] * .6 * pm).toFixed(2) + 'px) scale(' + (1 + z * q[1] / 1.5).toFixed(5) + ')'; });   // the set layer (text on the light label) holds its x/y: sub-pixel pans snapped its text 1 px (draft 4 jump); ground and dust keep the pan, so the parallax stays
     // ---- light: the brass key wanders 4 % of the width; the certified signal's arrival lifts the floor pool 10 % (within 2 frames) and it settles in 0.4 s ----
     var arrLit = SE(P(t, A.arrA, A.arrA + .14)) * (1 - .5 * SE(P(t, A.arrA + .14, A.arrA + .55))) * (1 - SE(P(t, A.LS, A.LS + .4)));
     $('key').style.transform = 'translateX(' + (11 * Math.sin(TAU * u * 3) * live).toFixed(2) + 'px)';
@@ -1470,7 +1470,7 @@ var PF = (function(){
     [0, 1].forEach(function(k){ var tg = $('tag' + k), land = k ? A.landB : A.landA, cy = dropY(t, land, 46);
       var dl = tb - land, sw = (dl > 0 ? -11 * Math.exp(-2.4 * dl) * Math.sin(TAU * dl / .85) : 0) + 1.5 * Math.sin(TAU * t / 2.4 + k * 2) * live + (k ? 7 * kick(t, A.ten + .02, .6) : 6 * kick(t, A.tagLit, .5));
       var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop, A.drop + .8), back2 = SE(P(t, A.LS + .1, A.LS + .6));
-      var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 50 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 196 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
+      var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 28 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 196 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
       tg.style.left = '27px'; tg.style.top = (ROW[k] - 4) + 'px';
       tg.style.transform = 'translate(' + fallX.toFixed(2) + 'px,' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw * (1 - fe) + fallR).toFixed(3) + 'deg)';
       tg.style.visibility = 'visible'; tg.style.opacity = (1 - .6 * fe).toFixed(3);
