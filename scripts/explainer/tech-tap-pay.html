@@ -1305,14 +1305,15 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   // transaction, cannot be reused, verified by the issuer), ISO/IEC 14443 (passive card powered by the reader's field). Every frame a pure function of t.
   var PRE = PK.preset('tech', null, { accent: '#f2b866', alert: '#d56b5f', ground: false, allow: ['#5ec79a'] });
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
-  var TEXT = "Your card has no battery, yet one tap pays. The reader's radio field wakes the chip inside. The chip answers with a secret code for this payment only. Your bank checks that code and approves the payment. A copied code is useless, because it never works twice.", DUR = 18.9;
-  var AT = [0.3, 3.96, 7.25, 11.08, 14.78];   // the config's voice.at (script v2, Voice check sample x draft ratio; pauses 1.0, payoff 1.3)
+  var TEXT = "Your card has no battery, yet one tap pays. The reader's radio field wakes the chip inside. The chip answers with a secret code for this payment only. Your bank checks that code and approves the payment. A copied code is useless, because it never works twice.", DUR = 18.8;
+  var AT = [0.3, 3.66, 6.97, 10.96, 14.64];   // the config's voice.at (script v2, Voice check sample x draft ratio; pauses 1.0, payoff 1.3)
   var KEY = '#f2b866', LEAD = '#5ec79a', ALERT = '#d56b5f', INK = '#f1eee8', IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {};
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
   function back(k, s){ s = s == null ? 1.4 : s; k = cl(k); return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); }
   function damp(t, t0, w, z){ var x = t - t0; if (x <= 0) return 0; w = w || 11; z = z || .32; return 1 - Math.exp(-z * w * x) * (Math.cos(w * Math.sqrt(1 - z * z) * x) + z / Math.sqrt(1 - z * z) * Math.sin(w * Math.sqrt(1 - z * z) * x)); }
   function bump(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + (d || .4))); }
+  function ease2(t, t0, d){ var a = d * .4; return SE(P(t, t0, t0 + a)) * (1 - SE(P(t, t0 + a, t0 + d))); }   // a light that swells and fades with eased ends (no one-frame onset)
   function kick(t, t0){ var x = t - t0; return x <= 0 ? 0 : Math.exp(-x * 7) * Math.sin(x * 26); }   // a reaction: starts at once (0.05 s attack), settles in about 0.6 s
   var cv = $('scene'), g = cv.getContext('2d');
   function rr(x, y, w, h, r){ g.beginPath(); g.roundRect(x, y, w, h, r); }
@@ -1327,7 +1328,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   var CARD = { x: 270, y: 562, rot: -.06, tilt: .42 };                 // its tap pose: over the mark, below the screen (owner chat fix 1)
   var CARD0 = { x: 292, y: 606, rot: -.13, tilt: .5, s: 1.05 };        // frame 0: arriving from the front-right
   var BANK = { x: 1240, y: 432, w: 330 }; BANK.h = BANK.w * .78;      // the bank, to the right of the set (the camera follows the code there)
-  var LEDG = { x: 1240, y: 628, w: 360, h: 120 };                     // its ledger, slides out under the door
+  var LEDG = { x: 1240, y: 640, w: 360, h: 120 };                     // its ledger, slides out under the door
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
@@ -1500,23 +1501,23 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     g.restore(); }
 
   // ---- the bank's ledger: a dark card that slides out of the door; rows rise in (code, mark, word) ----
-  function ledger(t){ var k = A.ledK || 0; if (k < .002) return; var w = LEDG.w, h = LEDG.h, y = LEDG.y - 40 * (1 - back(k, 1.2)), x = LEDG.x;
-    g.save(); g.beginPath(); g.rect(x - w / 2 - 20, BANK.y + BANK.h * .44, w + 40, 400); g.clip();
+  function ledger(t){ var k = A.ledK || 0; if (k < .002) return; var w = LEDG.w, h = LEDG.h, y = LEDG.y - (h + 30) * (1 - back(SE(k), 1.2)), x = LEDG.x;
+    g.save(); g.beginPath(); g.rect(x - w / 2 - 20, BANK.y + BANK.h * .53, w + 40, 400); g.clip();
     ell(x, y + h / 2 + 14, w * .5, 18, .5); rr(x - w / 2, y - h / 2, w, h, 18); g.fillStyle = '#141b19'; g.fill(); rr(x - w / 2 + 1, y - h / 2 + 1, w - 2, h - 2, 18); g.strokeStyle = 'rgba(255,240,215,.22)'; g.lineWidth = 1.4; g.stroke();
-    [[A.row1 || 0, '✓', LEAD, 'PAID'], [A.row2 || 0, '✕', ALERT, 'USED']].forEach(function(R, i){ var kk = R[0]; if (kk < .002) return; var ry = y - h / 2 + 34 + i * 54 + 14 * (1 - back(kk, 1.3));
-      g.globalAlpha = cl(kk * 3); g.font = '500 26px "DM Mono"'; g.fillStyle = i ? 'rgba(241,238,232,.7)' : INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('7F3A·91C2', x - w / 2 + 22, ry);
+    [[A.row1 || 0, '✓', LEAD, 'PAID'], [A.row2 || 0, '✕', ALERT, 'USED']].forEach(function(R, i){ var kk = R[0]; if (kk < .002) return; var ry = y - h / 2 + 34 + i * 54 + 14 * (1 - back(SE(kk), 1.3));
+      g.globalAlpha = SE(kk); g.font = '500 26px "DM Mono"'; g.fillStyle = i ? 'rgba(241,238,232,.7)' : INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('7F3A·91C2', x - w / 2 + 22, ry);
       g.fillStyle = R[2]; g.beginPath(); g.arc(x + 58, ry, 15, 0, TAU); g.fill(); g.fillStyle = '#0d0f0e'; g.font = '800 18px Sora'; g.textAlign = 'center'; g.fillText(R[1], x + 58, ry + 1);
       g.fillStyle = R[2]; g.font = '800 24px Sora'; g.textAlign = 'left'; g.fillText(R[3], x + 84, ry + 1); g.globalAlpha = 1;
       if (i === 1 && (A.row2Rim || 0) > .01) { g.save(); g.shadowColor = rgba(ALERT, .8 * A.row2Rim); g.shadowBlur = 12 * A.row2Rim; rr(x - w / 2 + 8, ry - 22, w - 16, 44, 12); g.strokeStyle = rgba(ALERT, .9 * A.row2Rim); g.lineWidth = 2; g.stroke(); g.restore(); } });
     g.restore(); }
 
   // ---- the code pill (screen space at the world point's screen position; size follows the view) ----
-  function pill(sx, sy, s, col, k, label, mark){ if (k < .002) return; var w = 230 * s, h = 64 * s; g.save(); g.translate(sx, sy); var sc = back(k, 1.3); g.scale(sc, sc);
+  function pill(sx, sy, s, col, k, label, mark, mk){ if (k < .002) return; var w = 230 * s, h = 64 * s; g.save(); g.translate(sx, sy); var sc = back(SE(k), 1.3); g.scale(sc, sc); mk = mk == null ? 1 : mk;
     ell(6, h * .75, w * .5, 12 * s, .45);
     rr(-w / 2, -h / 2, w, h, h / 2); var pg = g.createLinearGradient(0, -h / 2, 0, h / 2); pg.addColorStop(0, '#24302c'); pg.addColorStop(1, '#121a18'); g.fillStyle = pg; g.fill();
-    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, h / 2); g.strokeStyle = rgba(col, .95); g.lineWidth = 2.2; g.stroke();
-    g.fillStyle = INK; g.font = '500 ' + (30 * s).toFixed(1) + 'px "DM Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, mark ? -14 * s : 0, 1);
-    if (mark) { g.fillStyle = col; g.beginPath(); g.arc(w / 2 - 30 * s, 0, 17 * s, 0, TAU); g.fill(); g.fillStyle = '#0d0f0e'; g.font = '800 ' + (20 * s).toFixed(1) + 'px Sora'; g.fillText(mark, w / 2 - 30 * s, 1); }
+    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, h / 2); g.strokeStyle = col[0] === 'r' ? col : rgba(col, .95); g.lineWidth = 2.2; g.stroke();
+    g.fillStyle = INK; g.font = '500 ' + (30 * s).toFixed(1) + 'px "DM Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, mark ? -14 * s * SE(mk) : 0, 1);
+    if (mark && mk > .01) { var ms = back(SE(mk), 1.5); g.save(); g.translate(w / 2 - 30 * s, 0); g.scale(ms, ms); g.fillStyle = col; g.beginPath(); g.arc(0, 0, 17 * s, 0, TAU); g.fill(); g.fillStyle = '#0d0f0e'; g.font = '800 ' + (20 * s).toFixed(1) + 'px Sora'; g.fillText(mark, 0, 1); g.restore(); }
     g.restore(); }
 
   // ---- the camera: a chain of eased moves (x, y = the world point at screen (270, 520); z = zoom, eased in log) ----
@@ -1551,7 +1552,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.dive = Math.max(A.wake + .9, (S[2] || 7.25) - .55); A.DD = 1.0; A.ans = Math.max(A.dive + A.DD, at('answers', 1, 7.9) - .05); A.code = Math.max(A.ans + .6, at('code', 1, 8.6) - .1);
     // LINE 4: the camera follows the code to the bank (from the end of line 3); the bank checks it on "checks"; "approves": the code turns green, the tick flies back
     A.go = Math.max(A.code + 1.0, (S[3] || 11.08) - .45); A.GD = 1.3; A.arrive = A.go + A.GD; A.chk = Math.max(A.arrive + .05, at('checks', 1, 11.6) - .05);
-    A.appr = Math.max(A.chk + .55, at('approves', 1, 12.4) - .05); A.ret = A.appr + .45; A.RD = 1.0; A.ok = A.ret + A.RD;
+    A.appr = Math.max(A.chk + .55, at('approves', 1, 12.4) - .05); A.ret = A.appr + .55; A.RD = 1.0; A.ok = A.ret + A.RD;
     // LINE 5: back to the bank; the copy is lifted out of the trail on "copied"; it hits the door on "useless" and is refused; "twice": the USED row lights
     A.cp = Math.max(A.ok + .6, at('copied', 1, 15.0) - .15); A.cfly = A.cp + .55; A.CF = .85; A.hit = Math.max(A.cfly + A.CF, at('useless', 1, 16.0) - .1);
     A.twice = Math.max(A.hit + .6, at('twice', 1, 17.2) - .05);
@@ -1607,14 +1608,14 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.cur = SE(P(t, A.cur0, A.cur0 + .3)) * (1 - SE(P(t, A.wake + .5, A.wake + .9)));
     A.chipWake = Math.max(bump(t, A.wake, .7), .35 * SE(P(t, A.wake, A.wake + .5)) * (1 - SE(P(t, A.go, A.go + .5))));
     A.pads = [0, 3, 1, 4, 2, 5, 6, 7].map(function(n, i){ return bump(t, A.ans + .09 * i, .45); }).map(function(v, i, arr2){ return arr2[[0, 2, 4, 1, 3, 5, 6, 7][i]]; });
-    A.cardRim = Math.max(bump(t, A.tap, .55), 0);
+    A.cardRim = ease2(t, A.tap, .6);
     A.led = [0, 1, 2, 3].map(function(i){ return Math.max(SE(P(t, A.tap + .1 + .12 * i, A.tap + .25 + .12 * i)) * (i === 0 ? 1 : .0), SE(P(t, A.ok + .1 + .1 * i, A.ok + .25 + .1 * i))) * (1 - SE(P(t, A.LS + .3, A.LS + .8))); });
     A.okK = P(t, A.ok, A.ok + .5) * (1 - P(t, A.LS + .2, A.LS + .7));
-    A.tmRim = bump(t, A.ok, .6); A.tmY = 4 * kick(t, A.ok);
-    A.ledK = SE(P(t, A.appr - .2, A.appr + .25)) * (1 - SE(P(t, A.LS + .4, A.LS + .9)));
-    A.row1 = P(t, A.appr - .1, A.appr + .3); A.row2 = P(t, A.hit + .05, A.hit + .45); A.row2Rim = bump(t, A.twice, .7);
-    A.door = Math.max(bump(t, A.arrive - .05, .5), bump(t, A.appr, .6), bump(t, A.hit, .6)); A.doorCol = t > A.hit - .1 ? ALERT : t > A.appr - .1 ? LEAD : KEY;
-    A.bankRim = Math.max(bump(t, A.chk, .6), bump(t, A.hit + .05, .6)); A.bankRimCol = t > A.hit - .1 ? ALERT : KEY;
+    A.tmRim = ease2(t, A.ok, .7); A.tmY = 4 * kick(t, A.ok);
+    A.ledK = P(t, A.appr - .6, A.appr + .3) * (1 - SE(P(t, A.LS + .4, A.LS + .9)));
+    A.row1 = P(t, A.appr - .05, A.appr + .4); A.row2 = P(t, A.hit + .05, A.hit + .5); A.row2Rim = bump(t, A.twice, .7);
+    A.door = Math.max(ease2(t, A.arrive - .05, .6), ease2(t, A.appr, .7), ease2(t, A.hit, .7)); A.doorCol = t > A.hit - .1 ? ALERT : t > A.appr - .1 ? LEAD : KEY;
+    A.bankRim = Math.max(ease2(t, A.chk, .7), ease2(t, A.hit + .05, .7)); A.bankRimCol = t > A.hit - .1 ? ALERT : KEY;
     // ---- draw: ground, then the world under the camera ----
     g.setTransform(2, 0, 0, 2, 0, 0); ground(t, cam);
     g.save(); g.translate(SCR.x, SCR.y); g.scale(z, z); g.translate(-cam.x, -cam.y);
@@ -1630,13 +1631,13 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var cpos = { x: A.chipW.x, y: A.chipW.y }, sz = mix(.78, 1.25, SE(P(Math.log(z), 0, Math.log(4.4))));
     if (tripK > 0) cpos = path(tripK);
     var cs = toScr(cam, cpos.x, cpos.y); if (tripK <= 0) cs.y -= 160 * rise * cl(z / 6.4);
-    var green = SE(P(t, A.appr, A.appr + .25)), lab = '7F3A·91C2';
-    pill(cs.x, cs.y, sz, green > .5 ? LEAD : KEY, codeK > 0 ? cl(P(t, A.code, A.code + .5)) * (1 - P(t, A.appr + .3, A.appr + .55)) : 0, lab, green > .5 ? '✓' : null);
+    var green = SE(P(t, A.appr, A.appr + .3)), lab = '7F3A·91C2', bcol = 'rgba(' + Math.round(mix(242, 94, green)) + ',' + Math.round(mix(184, 199, green)) + ',' + Math.round(mix(102, 154, green)) + ',.95)';
+    pill(cs.x, cs.y, sz, bcol, codeK > 0 ? cl(P(t, A.code, A.code + .6)) * (1 - SE(P(t, A.ret - .25, A.ret + .05))) : 0, lab, green > .01 ? '✓' : null, SE(P(t, A.appr + .1, A.appr + .4)));
     if (t > A.code + .4 && t < A.go + .2) { g.save(); g.globalAlpha = SE(P(t, A.code + .45, A.code + .9)) * (1 - SE(P(t, A.go - .2, A.go + .1))); g.fillStyle = 'rgba(241,238,232,.82)'; g.font = '700 22px Sora'; g.textAlign = 'center';
       g.fillText('for $12.40 only', cs.x, cs.y + 66 * sz + 8 * (1 - SE(P(t, A.code + .45, A.code + .9)))); g.restore(); }
     // the tick flies back from the bank door to the terminal screen and lands as its tick
-    var tk = IO(P(t, A.ret, A.ret + A.RD)); if (t > A.ret && t < A.ok + .05) { var b0 = { x: BANK.x, y: BANK.y + BANK.h * .2 }, s1 = { x: TM.x, y: TM.y - TM.h * .44 + TM.h * .28 * .84 }, u = 1 - tk;
-      var tp = { x: u * u * b0.x + 2 * u * tk * (BANK.x * .5 + TM.x * .5) + tk * tk * s1.x, y: u * u * b0.y + 2 * u * tk * (BANK.y - 260) + tk * tk * s1.y }, ts = toScr(cam, tp.x, tp.y), r = mix(26, 15, tk);
+    var tk = IO(P(t, A.ret, A.ret + A.RD)); if (t > A.ret - .2 && t < A.ok + .05) { var b0 = { x: BANK.x, y: BANK.y + BANK.h * .2 }, s1 = { x: TM.x, y: TM.y - TM.h * .44 + TM.h * .28 * .84 }, u = 1 - tk;
+      b0 = path(1); var tp = { x: u * u * b0.x + 2 * u * tk * (BANK.x * .5 + TM.x * .5) + tk * tk * s1.x, y: u * u * b0.y + 2 * u * tk * (BANK.y - 260) + tk * tk * s1.y }, ts = toScr(cam, tp.x, tp.y), r = mix(24, 15, tk) * back(SE(P(t, A.ret - .2, A.ret + .15)), 1.3);
       g.save(); g.fillStyle = LEAD; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 10; g.shadowOffsetY = 5; g.beginPath(); g.arc(ts.x, ts.y, r, 0, TAU); g.fill(); g.shadowColor = 'transparent';
       g.strokeStyle = '#0d2a20'; g.lineWidth = r * .3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(ts.x - r * .43, ts.y); g.lineTo(ts.x - r * .1, ts.y + r * .33); g.lineTo(ts.x + r * .47, ts.y - r * .33); g.stroke(); g.restore(); }
     // the copy: lifted out of the trail (red), flies into the bank door, is refused (a red cross), drops and breaks
@@ -1644,9 +1645,9 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     if (t > A.cp && t < A.hit + .6) { var mid = path(.62), dst = { x: BANK.x, y: BANK.y + BANK.h * .2 }, cp2 = { x: mix(mid.x, dst.x, fly), y: mix(mid.y - 60 * lift, dst.y, fly) - 40 * Math.sin(Math.PI * fly) };
       var bounce = hitK > 0 ? { x: -60 * hitK, y: 120 * hitK * hitK - 40 * hitK } : { x: 0, y: 0 }, s2 = toScr(cam, cp2.x + bounce.x, cp2.y + bounce.y);
       g.save(); g.globalAlpha = 1 - SE(P(t, A.hit + .25, A.hit + .55)); g.translate(s2.x, s2.y); g.rotate(-.5 * hitK); g.translate(-s2.x, -s2.y);
-      pill(s2.x, s2.y, .95, ALERT, cl(P(t, A.cp, A.cp + .35) * 2.5), lab, hitK > 0 ? '✕' : null); g.restore(); }
+      pill(s2.x, s2.y, .95, ALERT, P(t, A.cp, A.cp + .5), lab, hitK > 0 ? '✕' : null, SE(P(t, A.hit, A.hit + .25))); g.restore(); }
     // the refusal mark: a big red cross on the bank door on "useless", it stays through "twice" (the payoff, beside the PAID row)
-    var xk = back(P(t, A.hit, A.hit + .4), 1.6) * (1 - SE(P(t, A.LS, A.LS + .4))) * (1 + .03 * Math.sin(TAU * t / 1.7) * P(t, A.hit + .4, A.hit + .8)); if (xk > .01) { var xs = toScr(cam, BANK.x, BANK.y + BANK.h * .22), R = 40 * xk * z;
+    var xk = back(SE(P(t, A.hit, A.hit + .45)), 1.5) * (1 - SE(P(t, A.LS, A.LS + .4))) * (1 + .03 * Math.sin(TAU * t / 1.7) * P(t, A.hit + .4, A.hit + .8)); if (xk > .01) { var xs = toScr(cam, BANK.x, BANK.y + BANK.h * .22), R = 40 * xk * z;
       g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 14; g.shadowOffsetY = 6; g.fillStyle = ALERT; g.beginPath(); g.arc(xs.x, xs.y, R, 0, TAU); g.fill(); g.shadowColor = 'transparent';
       g.strokeStyle = '#2a0f0c'; g.lineWidth = R * .2; g.lineCap = 'round'; g.beginPath(); g.moveTo(xs.x - R * .35, xs.y - R * .35); g.lineTo(xs.x + R * .35, xs.y + R * .35); g.moveTo(xs.x + R * .35, xs.y - R * .35); g.lineTo(xs.x - R * .35, xs.y + R * .35); g.stroke(); g.restore(); }
     // the side edges stay clean in the close views (EDGES: nothing on the outer border)

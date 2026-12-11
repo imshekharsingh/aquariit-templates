@@ -2,7 +2,7 @@
  "name": "showreel-tech-tap-pay",
  "seek": "scripts/explainer/tech-tap-pay.html",
  "style": "Ref 29 L2 look, lane 3 everyday tech: one graphite set with a warm amber key (#f2b866), one continuous camera that follows the one-time code. Frame 0: the invented Lumen card (teal metal, gold chip) arriving at a graphite terminal ($12.40, TAP CARD readable), field rings rising; on 'battery' an x-ray shows only a copper antenna wound round the card and the chip; the card taps on 'tap'; on 'field' each ring that reaches the antenna makes it glow, current runs along the wire to the chip, the chip wakes; the camera dives to the chip (real contact pads, 67 % of the width), the pads light in turn on 'answers' and the code 7F3A-91C2 rises out of it on 'code' ('for $12.40 only'); the camera follows it along a dotted trail to the Lumen Bank, the door lights, the ledger slides out, the code turns green on 'approves' and a tick flies back to the terminal; a red copy lifted from the trail hits the bank door and is refused, the ledger shows PAID and USED side by side; the camera returns to frame 0. Captions rise word by word. Tech grade only (finish layer).",
- "dur": 18.9,
+ "dur": 18.8,
  "max_len": 22,
  "fps": 60,
  "blur": 3,
@@ -21,10 +21,10 @@
   "gap": 0.8,
   "at": [
    0.3,
-   3.96,
-   7.25,
-   11.08,
-   14.78
+   3.66,
+   6.97,
+   10.96,
+   14.64
   ]
  },
  "qa": {
