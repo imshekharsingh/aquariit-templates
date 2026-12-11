@@ -77,6 +77,11 @@ r = await up('showreel-t-one', mp4(), { 'X-Stage-Key': 'test-key' });
 ok('the next upload is draft 2', r.j.n === 2 && store.has('drafts/showreel-t-one-d2.mp4'));
 r = await up('showreel-t-one-d', mp4(), { 'X-Stage-Key': 'test-key' });
 ok('another reel whose name starts the same is numbered on its own', r.j.n === 1);
+{ const big = new Uint8Array(60 * 1048576); big.set([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70], 0);   // a full-size 1080x1920 draft (client, 11 Dec 2026) is well over the old 40 MB cap
+  r = await up('showreel-t-big', big, { 'X-Stage-Key': 'test-key' }); ok('a 60 MB full-size draft is accepted', r.s === 200 && r.j.n === 1);
+  const huge = new Uint8Array(91 * 1048576); huge.set([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70], 0); r = await up('showreel-t-big', huge, { 'X-Stage-Key': 'test-key' }); ok('over 90 MB is refused', r.s === 400); store.delete('drafts/showreel-t-big-d1.mp4'); }
+ok('the draft player plays the uploaded full-size file: no poster, no smaller stream', /createElement\('video'\); v\.className = 'rdv'[^\n]*v\.src = d\.video;/.test(html) && !/rdv[^\n]*poster/.test(html));
+ok('the draft is made full size: seek.mjs --draft 1080 wide, crf 18, preset medium; the upload takes the full-size file', (() => { const k = readFileSync('scripts/showreel/seek.mjs', 'utf8'); return /PREVIEW \? 360 : 1080/.test(k) && /DRAFT \? 'medium'/.test(k) && /DRAFT \? '18'/.test(k); })() && /check\/|checkMp4/.test(readFileSync('scripts/draft.mjs', 'utf8')) && !/540x960 MP4/.test(readFileSync('scripts/draft-upload.mjs', 'utf8')));
 r = await up('showreel-t-one', new Uint8Array(4096), { 'X-Stage-Key': 'test-key' });
 ok('a file that is not an MP4 is refused', r.s === 400);
 r = await up('bad name', mp4(), { 'X-Stage-Key': 'test-key' });

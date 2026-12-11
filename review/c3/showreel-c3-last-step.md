@@ -3,8 +3,8 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #8 = draft #5 + the critic pre-render fixes 1-2 (motion only), building. postOn 2026-12-12.
-NEXT: owner chat runs the critic on draft #5 and dispatches the one render.
+STEP: draft #8 (= #5 + critic pre-render fixes 1-2, motion only) DRAFT: PASS 53dcf7b1 (CI run 48792395021) is in the app; the builder has stopped. postOn 2026-12-12.
+NEXT: owner chat grades draft #8, the critic confirms fixes 1-2, then the one render.
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall") | the "C Burgundy theatre" reset palette (drafts #6 and #7; client 11 Dec: "Colour is still not right ... not any from A or B or C")
 PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 1. One body: trousers rise to a simple hip and waist band (a rounded trouser seat in the spruce cloth, belt line, fading out above the waist), and both thighs hang from that one hip block at the two hip joints (near and far 10 world px apart).
@@ -13,7 +13,7 @@ PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 4. The person stays on stage 6-13 s: after the fall, the figure picks itself up on the floor (0.6 s), stands at the foot of the stair, looks at the strips as they wipe on (small weight shifts), and walks back up out of shot on the landing for "Add one" (or waits at the foot and climbs on "Add one"); no empty stair.
 5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
-CURRENT DRAFT: #5 (restored; drafts #6 and #7 withdrawn)
+CURRENT DRAFT: #8 (#5 + critic fixes 1-2; drafts #6 and #7 withdrawn)
 - DRAFT #7 (11 Dec 13:12 IST): Not yet: "Colour is still not right, we need to continue with what we had on it, not any from A or B or C"
 - DRAFT #5 (11 Dec 17:57 IST): Good
 - LOOK (client, 11 Dec): Turns Out look "C Burgundy theatre" (design/colour-reset-2026-12-11.md section 3): ground #2a0b12 -> #45131f with a red spotlight centre, surface #5e1e2c, lead gold #f7c873, support mint #9ed0c5, alert #ff7a59, text #fff3e2; applied as colour only in draft #6.
@@ -432,3 +432,4 @@ scripts/channel3/last-step.html and .json restored byte for byte from the draft 
 2. The figure fades as ONE group (one opacity on legs, seat, shoes and their rail copy), same timings: no far leg through the near one, no doubled shoe at the 16.9 s fade-out and the 17.33-17.6 s fade-in.
 Colours, story, script, voice and sound are #5's (CLIENT D7).
 PREFLIGHT-ALL: PASS 53dcf7b1 (showreel-c3-last-step, 61 s)
+Draft #8 (CI run 48792395021): DRAFT: PASS 53dcf7b1 (real voice). PACE 2.59; HARMONY PASS (H5 0.025, H6 0.29, #5 colours); WARN LICENCE, FLICKER (5.63, 9.33-9.53, 11.67-11.73 s: the climb leaving the push-in, as #5), SCRIPT, N14 (+6.5 dB, at the limit), N5, N4. In the app: "draft #8 of showreel-c3-last-step is in the app". Builder stops.
