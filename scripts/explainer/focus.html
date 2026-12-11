@@ -22,15 +22,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #pool{left:0;top:0;width:540px;height:720px;pointer-events:none;background:radial-gradient(42% 30% at 46% 62%,rgba(242,218,186,.10),rgba(242,218,186,0))}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
 /* the shop card: the page the button lives on */
-#card{left:38px;top:318px;width:464px;height:350px;border-radius:34px;background:linear-gradient(180deg,#2a313c 0%,#20262f 100%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 3px rgba(0,0,0,.45),0 30px 60px rgba(0,0,0,.55)}
+#card{left:38px;top:318px;width:464px;height:350px}
+/* client D4 (draft #4 Not yet): nothing appears whole: the card body grows out of the button (box set in seek), its parts draw on after it */
+#cbg{left:0;top:0;width:464px;height:350px;border-radius:34px;background:linear-gradient(180deg,#2a313c 0%,#20262f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 3px rgba(0,0,0,.45),0 24px 40px -8px rgba(0,0,0,.5)}
+#co{left:0;top:0;width:464px;height:350px;overflow:visible;pointer-events:none;z-index:3}
+#co rect{fill:none;stroke:#e3c8a3;stroke-width:1;vector-effect:non-scaling-stroke}
 #cshadow{left:58px;top:640px;width:424px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
-#mug{left:28px;top:28px;width:150px;height:150px;border-radius:22px;background:linear-gradient(160deg,#ead5b6,#d9bd97);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 3px rgba(0,0,0,.3),0 10px 20px rgba(0,0,0,.35)}
+#mug{left:28px;top:28px;width:150px;height:150px;border-radius:22px;background:linear-gradient(160deg,#ead5b6,#d9bd97);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 3px rgba(0,0,0,.3),0 8px 14px rgba(0,0,0,.3)}
 #mug svg{position:absolute;left:0;top:0;width:150px;height:150px}
 #nm{left:200px;top:40px;font:700 30px/34px var(--f);color:#f2eee6;letter-spacing:-.02em;white-space:nowrap}
 #pr{left:200px;top:84px;font:500 26px/30px var(--m);color:#aeb3bb;white-space:nowrap}
-#sz{left:200px;top:136px;width:236px;height:48px;border-radius:16px;background:linear-gradient(180deg,#353c48,#2c323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4);font:700 22px/48px var(--f);color:#e6e1d8;padding-left:18px;white-space:nowrap}
-#sz i{position:absolute;right:16px;top:17px;width:12px;height:12px;border-right:3px solid #aeb3bb;border-bottom:3px solid #aeb3bb;transform:rotate(45deg);border-radius:1px}
+#sz{left:200px;top:136px;width:236px;height:48px;border-radius:16px;background:linear-gradient(180deg,#353c48,#2c323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4);font:700 24px/48px var(--f);color:#e6e1d8;padding-left:18px;white-space:nowrap}
+#sz i{position:absolute;right:16px;top:16px;width:12px;height:12px;border-right:2px solid #aeb3bb;border-bottom:2px solid #aeb3bb;transform:rotate(45deg);border-radius:1px}
 #btnw{left:28px;top:200px;width:408px;height:124px}
 #btn{left:0;top:0;width:408px;height:124px;border-radius:62px;background:linear-gradient(180deg,#eed6b2 0%,#e3c8a3 48%,#d3b48b 100%);
  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(120,80,40,.18),0 3px 4px rgba(0,0,0,.35),0 18px 34px rgba(0,0,0,.45)}
@@ -40,29 +43,30 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #bsw{left:0;top:0;width:408px;height:124px;border-radius:62px;overflow:hidden;pointer-events:none}
 #bsw i{position:absolute;top:-10px;width:120px;height:150px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));opacity:0}
 #rings{left:0;top:0;width:464px;height:350px;overflow:visible;pointer-events:none;z-index:4}
-#ripple{left:0;top:0;width:10px;height:10px;border-radius:50%;border:3px solid rgba(255,255,255,.7);opacity:0;z-index:5;pointer-events:none}
+#ripple{left:0;top:0;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);opacity:0;pointer-events:none}
+#pm{left:0;top:0;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);opacity:0;pointer-events:none}
+#pm::after{content:"";position:absolute;left:15px;top:15px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.8)}
 #q{left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:26px;background:#6a4136;box-shadow:0 2px 3px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font:800 34px/52px var(--f);color:#f2eee6;text-align:center;opacity:0;z-index:6}
 /* screen space */
 #lnk{left:0;top:0;width:540px;height:720px;pointer-events:none;overflow:visible;z-index:5}
 #code{left:38px;top:300px;width:464px;height:150px;border-radius:24px;background:linear-gradient(180deg,#272b34,#15181e);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55);overflow:hidden;opacity:0;z-index:6}
-#cd{left:26px;top:22px;font:500 27px/40px var(--m);white-space:pre;color:#f2eee6}
+#cd{left:26px;top:22px;font:500 28px/40px var(--m);white-space:pre;color:#f2eee6}
 #cd .d{color:#8a909a}#cd .k{color:#e6e1d8;border-radius:6px}#cd .r{color:#dca592}#cd .b{color:#8db9fa}
 #cs{left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:500 24px/1 var(--m);white-space:nowrap;opacity:0}
 #strike{left:24px;top:83px;height:4px;width:0;border-radius:2px;background:#b35f48}
 #key{opacity:0;z-index:5}
 #row{left:0;top:0;width:540px;height:720px;pointer-events:none;z-index:5}
-.rb{position:absolute;left:0;top:0;border-radius:32px;background:linear-gradient(180deg,#353c48 0%,#2a303a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 3px rgba(0,0,0,.4),0 12px 22px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:700 24px/1 var(--f);color:#e6e1d8;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;opacity:0}
+.rb{position:absolute;left:0;top:0;border-radius:32px;background:linear-gradient(180deg,#353c48 0%,#2a303a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 3px rgba(0,0,0,.4),0 12px 22px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:700 26px/1 var(--f);color:#e6e1d8;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;opacity:0}
 #rrow{left:0;top:0;width:540px;height:720px;overflow:visible;pointer-events:none;z-index:6}
 #outl{left:0;top:0;width:540px;height:720px;overflow:visible;pointer-events:none;z-index:7}
-#outl rect{fill:none;stroke:#f2eee6;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#outl rect{fill:none;stroke:#e3c8a3;stroke-width:1;vector-effect:non-scaling-stroke}   /* client D4: 1 css px = 2 px at 1080 */
 #kc{left:0;top:0;width:100%;border-radius:inherit;background:linear-gradient(180deg,#3a414d 0%,#2c323d 100%)}
 #kt{left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:700 28px var(--f);color:#e6e1d8;letter-spacing:-.01em;white-space:nowrap}
 #kt svg{width:34px;height:34px}
 #ok{width:164px;height:30px;line-height:30px!important;border-radius:12px;background:rgba(93,152,240,.14);box-shadow:inset 0 0 0 1px rgba(93,152,240,.35);font:500 20px/34px var(--m);color:#8db9fa;text-align:center;opacity:0;z-index:6;white-space:nowrap}
 #tok{left:0;top:0;height:40px;padding:0 4px;border-radius:12px;font:500 26px/40px var(--m);color:#0a0c11;background:#5d98f0;box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 16px -4px rgba(0,0,0,.45);opacity:0;z-index:8;white-space:nowrap}
-#dot{left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:9px;background:#c88f7d;box-shadow:0 0 0 4px rgba(200,143,125,.22);opacity:0;z-index:8}
-#fing{left:0;top:0;width:170px;height:260px;z-index:8;pointer-events:none;opacity:0;transform-origin:50px 14px;overflow:visible}
-#meter{left:30px;top:684px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:22px;align-items:baseline;font:500 18px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
+#dot{left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:7px;background:#c88f7d;box-shadow:0 0 6px 1px rgba(200,143,125,.45);opacity:0;z-index:8}
+#meter{left:30px;top:684px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:22px;align-items:baseline;font:500 20px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
 #meter b{display:inline-block;font:800 28px/1 var(--f);letter-spacing:-.02em;color:#c88f7d;margin-left:12px;font-variant-numeric:tabular-nums;transform-origin:0 100%}
 #hl{left:34px;top:125px;width:480px;height:172px;overflow:hidden;z-index:12}
 #hl div{position:absolute;left:0;top:0;width:480px;text-align:left;color:#f2eee6;white-space:nowrap}
@@ -84,19 +88,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
   <div id="world" class="a" data-fit="free">
     <div id="cshadow" class="a"></div>
     <div id="card" class="a" data-subject>
-      <div id="mug" class="a"><svg viewBox="0 0 150 150"><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#5f4739"/><stop offset=".18" stop-color="#9a7a65"/><stop offset=".55" stop-color="#7e604d"/><stop offset="1" stop-color="#4d3a2f"/></linearGradient></defs>
-        <ellipse cx="76" cy="124" rx="42" ry="6" fill="rgba(60,40,25,.28)"/>
-        <path d="M104 60 q24 2 22 24 q-2 20 -24 20" fill="none" stroke="#5e4637" stroke-width="9" stroke-linecap="round"/>
-        <path d="M105 58.5 q22 3 20 22" fill="none" stroke="rgba(255,240,220,.3)" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M38 44 h68 v62 q0 18 -18 18 h-32 q-18 0 -18 -18z" fill="url(#mg)"/>
-        <ellipse cx="72" cy="44" rx="34" ry="7" fill="#3e2e25"/><ellipse cx="72" cy="44" rx="34" ry="7" fill="none" stroke="#b89a84" stroke-width="2"/>
-        <path d="M46 56 v46" stroke="rgba(255,240,220,.4)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M58 30 c-3 -5 3 -8 0 -13 M74 30 c-3 -5 3 -8 0 -13" fill="none" stroke="rgba(255,250,240,.5)" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+      <div id="cbg" class="a"></div>
+      <svg id="co" class="a" viewBox="0 0 464 350"><rect id="oc_card" x="0" y="0" width="464" height="350" rx="34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="oc_mug" x="28" y="28" width="150" height="150" rx="22" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="oc_sz" x="200" y="136" width="236" height="48" rx="16" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+      <div id="mug" class="a"><svg viewBox="0 0 150 150"><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#5f4739"/><stop offset=".18" stop-color="#9a7a65"/><stop offset=".55" stop-color="#7e604d"/><stop offset="1" stop-color="#4d3a2f"/></linearGradient><clipPath id="mcp"><rect id="mcr" x="0" y="150" width="150" height="150"/></clipPath></defs>
+        <ellipse id="msh" cx="76" cy="124" rx="42" ry="6" fill="rgba(60,40,25,.28)"/>
+        <path id="mh" d="M104 60 q24 2 22 24 q-2 20 -24 20" fill="none" stroke="#5e4637" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        <path id="mo" d="M38 44 h68 v62 q0 18 -18 18 h-32 q-18 0 -18 -18z" fill="none" stroke="#5e4637" stroke-width="1.2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        <g clip-path="url(#mcp)"><path d="M38 44 h68 v62 q0 18 -18 18 h-32 q-18 0 -18 -18z" fill="url(#mg)"/>
+        <ellipse cx="72" cy="44" rx="34" ry="7" fill="#3e2e25"/><ellipse cx="72" cy="44" rx="34" ry="7" fill="none" stroke="#b89a84" stroke-width="1.4"/>
+        <path d="M46 56 v46" stroke="rgba(255,240,220,.4)" stroke-width="4" stroke-linecap="round"/></g>
+        <path id="ms1" d="M58 30 c-3 -5 3 -8 0 -13" fill="none" stroke="rgba(255,250,240,.55)" stroke-width="1.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="ms2" d="M74 30 c-3 -5 3 -8 0 -13" fill="none" stroke="rgba(255,250,240,.55)" stroke-width="1.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg></div>
       <div id="nm" class="a">Clay mug</div><div id="pr" class="a">$24</div>
       <div id="sz" class="a">Size: Medium<i></i></div>
-      <div id="btnw" class="a"><div id="btn" class="a"><div id="bsw" class="a"><i></i></div><div id="bl" class="a"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to bag</div></div></div>
-      <svg id="rings" class="a" viewBox="0 0 464 350"><rect id="rg" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#b35f48" stroke-width="8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
-      <div id="ripple" class="a"></div>
+      <div id="btnw" class="a"><div id="btn" class="a"><div id="bsw" class="a"><i></i><div id="ripple" class="a"></div><div id="pm" class="a"></div></div><div id="bl" class="a"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to bag</div></div></div>
+      <svg id="rings" class="a" viewBox="0 0 464 350"><rect id="rg2" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#b35f48" stroke-width=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="rg" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#b35f48" stroke-width="1.6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
       <div id="q" class="a">?</div>
     </div>
   </div>
@@ -104,12 +109,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
   <div id="code" class="a"><div id="cd" class="a"></div><div id="cs" class="a"></div><div id="strike" class="a"></div></div>
   <div id="key" class="a"><div id="kc" class="a"><div id="kt" class="a"><span>tab</span><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 7l5 5-5 5M20 6v12"/></svg></div></div></div>
   <div id="row" class="a"><div class="rb" id="rb0">Buy</div><div class="rb" id="rb1">Save</div><div class="rb" id="rb2">Share</div></div>
-  <svg id="rrow" class="a" viewBox="0 0 540 720"><rect id="rr" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
+  <svg id="rrow" class="a" viewBox="0 0 540 720"><rect id="rr" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="1.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
   <svg id="outl" class="a" viewBox="0 0 540 720"><rect id="o_code" pathLength="1" stroke-dasharray="1 1"/><rect id="o_key" pathLength="1" stroke-dasharray="1 1"/><rect id="o_r0" pathLength="1" stroke-dasharray="1 1"/><rect id="o_r1" pathLength="1" stroke-dasharray="1 1"/><rect id="o_r2" pathLength="1" stroke-dasharray="1 1"/></svg>
   <div id="ok" class="a">&#10003; no ring</div>
   <div id="tok" class="a">-visible</div>
   <div id="dot" class="a"></div>
-  <svg id="fing" class="a" viewBox="-20 0 170 260"><defs><linearGradient id="fg1" x1="0" x2="1"><stop offset="0" stop-color="#7f7264"/><stop offset=".4" stop-color="#a39483"/><stop offset=".8" stop-color="#928473"/><stop offset="1" stop-color="#716457"/></linearGradient><linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5a693"/><stop offset="1" stop-color="#a29380"/></linearGradient><linearGradient id="fg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a8b7a"/><stop offset="1" stop-color="#6f6356"/></linearGradient></defs><path d="M2 28 C2 10 14 0 30 0 C46 0 58 10 58 28 L58 96 C70 90 84 92 92 102 C104 98 118 104 122 116 C134 114 146 124 146 140 L146 196 C146 226 124 246 96 250 L96 260 L28 260 L28 236 C14 222 6 204 6 182 L2 120 Z" fill="url(#fg1)"/><path d="M-14 112 C-20 98 -10 88 2 92 C14 96 26 110 34 128 L42 150 C30 160 10 152 -2 136 Z" fill="url(#fg3)"/><path d="M12 26 C12 13 20 7 30 7 C40 7 48 13 48 26 L48 44 C48 50 44 53 30 53 C16 53 12 50 12 44 Z" fill="url(#fg2)" stroke="rgba(120,108,95,.35)" stroke-width="1.5"/><path d="M17 22 C19 14 25 11 30 11" fill="none" stroke="rgba(255,236,214,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M8 82 C20 86 40 86 52 82 M60 112 C66 120 66 136 62 150 M94 118 C100 128 100 142 96 156 M124 132 C128 142 128 154 124 166" fill="none" stroke="rgba(70,60,50,.35)" stroke-width="2" stroke-linecap="round"/></svg>
+  
   <div id="meter" class="a"><span>TAPS<b id="m1">0</b></span><span>RING STUCK<b id="m2">0</b></span></div>
 </div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
@@ -1268,7 +1273,7 @@ var PF = (function(){
 /*finish:end*/
 
 // the finish layer's hero (rim on the shop card) and its dissolve list (the stage's own ids), as in the starter
-(function(){ var O = {"rim":"#card","soften":"#vp [id]"}, base = null;
+(function(){ var O = {"rim":"#cbg","soften":"#vp [id]"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t);
       // client D2 (flicker, 11 Dec): at the end of a dissolve PF.apply clears an inline opacity that equals its own last value; when the scene itself had just
@@ -1291,11 +1296,16 @@ var PF = (function(){
   var cyc = function(t, n, ph){ return Math.sin(TAU * n * t / DUR + (ph || 0)); };   // periodic over the reel: the last frame = frame 0
   var bump = function(t, t0, d){ return Math.sin(Math.PI * P(t, t0, t0 + d)); };
   var rgbA = function(c){ var n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  // colour blends are quantised to a few steps (each a palette entry the checker knows), never a continuous mix
+  var hx = function(a, b, k){ var x = rgbA(a), y = rgbA(b); return '#' + x.map(function(v, i){ var q = Math.round(v + (y[i] - v) * k); return (q < 16 ? '0' : '') + q.toString(16); }).join(''); };
+  var QA = [];
+  var qm = function(a, b, k, n){ var j = Math.round(Math.max(0, Math.min(1, k)) * n), h = hx(a, b, j / n); if (QA.indexOf(h) < 0) QA.push(h); return h; };
+  [['#8db9fa', '#e4eeff', 3], ['#dca592', '#f3c3b2', 3], ['#5d98f0', '#b35f48', 4]].forEach(function(q){ for (var j = 0; j <= q[2]; j++) QA.push(hx(q[0], q[1], j / q[2])); });
   var mixC = function(a, b, k){ var x = rgbA(a), y = rgbA(b); return 'rgb(' + x.map(function(v, i){ return Math.round(v + (y[i] - v) * k); }).join(',') + ')'; };
   // the card's focus stops (card-local px): the mug photo link, the size select, the button
   var CARD = { x: 38, y: 318 }, STOP = [{ x: 28, y: 28, w: 150, h: 150, r: 22 }, { x: 200, y: 136, w: 236, h: 48, r: 16 }, { x: 28, y: 200, w: 408, h: 124, r: 62 }];
   var QAT = [[24, 166], [436, 186], [440, 214]];   // where the "?" sits on each stop (its top right corner)
-  var BTN = STOP[2], TAPW = [326, 568];   // draft #4 EDGES: the hand's palm stays inside the frame             // the finger's point on the button (world)
+  var BTN = STOP[2], TAPW = [446, 580], TAPB = [380, 62];   // draft #4 EDGES: the hand's palm stays inside the frame             // the finger's point on the button (world)
   var CODE = { x: 38, y: 300, w: 464, h: 150, r: 24 }, CHIP = { x: 34, y: 606, w: 232, h: 72, r: 18 }, KEY = { x: 30, y: 618, w: 108, h: 96, r: 24 };
   var ROW = [{ x: 152, y: 630, w: 96, h: 74, r: 37 }, { x: 260, y: 630, w: 96, h: 74, r: 37 }, { x: 368, y: 630, w: 96, h: 74, r: 37 }];   // draft #1 sent back: the lower half holds the Tab key and a row of 3 buttons
   var HL = [
@@ -1309,18 +1319,18 @@ var PF = (function(){
   // the first word matching re at or after t0 (the recogniser may hear "taps" as "tap"; line 2 and line 5 both say it)
   function WA(re, t0){ for (var i = 0; i < V.words.length; i++) { var x = V.words[i].s - V.lead; if (x >= t0 - .05 && re.test(String(V.words[i].w).toLowerCase().replace(/[^a-z]/g, ''))) return x; } return 99; }
   // ---- the camera: one connected scene; each line gets its own framing (point 2); the top of the card stays clear of the headline ----
-  function pin(z){ return 318 - (302 - 484) / z; }   // the world y at the camera centre that keeps the card's top at screen y 302
+  function pin(z){ return 318 - (312 - 484) / z; }   // card top at screen y 312: 15 px clear of the headline's descenders (TEXT CLEAR)   // the world y at the camera centre that keeps the card's top at screen y 302
   function cam(t){
-    var z = mix(1.03, 1.05, P(t, 0, A.s1))   /* client D2 (edges): 1.07 put the card's edge 4.5 px from the meter digits */, cy = pin(z), c = { x: 270, y: cy, z: z }, k;
-    k = IO(P(t, A.s1 - .1, A.s1 + .7)); c = { x: 270, y: mix(c.y, 478, k), z: mix(c.z, .96, k) };   // client D2 (edges): 8 px higher so the card's edge clears the meter digits (TEXT CLEAR 3.5-4.25 s)
-    k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 515, k), z: mix(c.z, .82, k) };   // draft #3 sent back: the card centred lower
+    var z = mix(1.0, 1.02, P(t, 0, A.s1))   /* client D2 (edges): 1.07 put the card's edge 4.5 px from the meter digits */, cy = pin(z), c = { x: 270, y: cy, z: z }, k;
+    k = IO(P(t, A.s1 - .1, A.s1 + .7)); c = { x: 270, y: mix(c.y, 490, k), z: mix(c.z, 1.0, k) };   // client D2 (edges): 8 px higher so the card's edge clears the meter digits (TEXT CLEAR 3.5-4.25 s)
+    k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 520, k), z: mix(c.z, .88, k) };   // draft #3 sent back: the card centred lower
     k = IO(P(t, A.row + .2, A.s3)); c = { x: 270, y: c.y + 16 * k * (1 - IO(P(t, A.s3, A.s3 + .8))), z: c.z * (1 + .035 * k * (1 - IO(P(t, A.s3, A.s3 + .8)))) };   // the 1.6 s still at line 3: the camera leans toward the row
     k = P(t, A.s3, A.s4 - .2); c = { x: 270, y: c.y, z: c.z * (1 + .035 * IO(k)) };
-    k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .82, k) };
-    k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .06 * k;
-    k = IO(P(t, A.loop, DUR)); var z0 = 1.03; c = { x: 270, y: mix(c.y, pin(z0), k), z: mix(c.z, z0, k) };
+    k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .88, k) };
+    k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .03 * k;
+    k = IO(P(t, A.loop, DUR)); var z0 = 1.0; c = { x: 270, y: mix(c.y, pin(z0), k), z: mix(c.z, z0, k) };
     c.x += 4.5 * cyc(t, 2); c.y += 4 * cyc(t, 3, 1); c.z *= 1 + .008 * cyc(t, 4, 2);   // a slow sway that never stops (dead runs), periodic over the reel
-    if ((318 - c.y) * c.z + 484 < 302) c.y = pin(c.z);   // the card's top never runs under the headline
+    if ((318 - c.y) * c.z + 484 < 312) c.y = pin(c.z);   // the card's top never runs under the headline
     return c; }
   function scr(c, wx, wy){ return [(wx - c.x) * c.z + 270, (wy - c.y) * c.z + 484]; }
   function cardPt(c, sx, sy){ return [(sx - 270) / c.z + c.x - CARD.x, (sy - 484) / c.z + c.y - CARD.y]; }
@@ -1332,7 +1342,7 @@ var PF = (function(){
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR); PK.reset(DUR);
     var S = V.starts(); A.s1 = S[1] != null ? S[1] : W('the', 1); A.s2 = S[2] != null ? S[2] : W('delete', 1); A.s3 = S[3] != null ? S[3] : W('change', 1); A.s4 = S[4] != null ? S[4] : W('now', 1); A.end = V.end - V.lead; A.loop = DUR - .6;   // the beats start on their sentences' first words
-    var m = document.createElement('span'); m.style.cssText = 'position:absolute;left:-999px;font:500 27px var(--m);white-space:pre'; m.textContent = '0123456789'; document.body.appendChild(m); CW = m.getBoundingClientRect().width / 10;
+    var m = document.createElement('span'); m.style.cssText = 'position:absolute;left:-999px;font:500 28px var(--m);white-space:pre'; m.textContent = '0123456789'; document.body.appendChild(m); CW = m.getBoundingClientRect().width / 10;
     HLS = HL.map(function(h){ m.innerHTML = h.replace(/<\/?s>.*?<\/s>/, '').replace(/<u>/, '').replace(/<\/u>/, ''); m.style.font = "800 94px/100px 'Sora'"; m.style.letterSpacing = '-.05em'; var w = m.getBoundingClientRect().width; return w > 472 ? 94 * 472 / w : 94; }); m.remove();
     // B1: the fault on frame 0 (the finger down, the ring on), again by 1.6 s
     A.ring1 = W('ring', 1); A.sticks = W('sticks', 1);
@@ -1362,6 +1372,7 @@ var PF = (function(){
     TAPS.forEach(function(q){ if (q.t > 0 && q.t < DUR) KM.tap(q.t, 380); });
     KM.cue({ t: 0, k: 'hit', g: .34, p: -.3 }); KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3 });
     KM.cue({ t: 1.65, k: 'pop', g: .24, p: -1 });
+    KM.cue({ t: .12, k: 'move', d: .7, g: .2, dir: 1, x: 255, x2: 255, r: .25 }); KM.cue({ t: .8, k: 'pop', g: .12, p: 3 });   // client D4: the card builds out of the button
     KM.transition('sharedElement', A.grow, .75);
     KM.cue({ t: A.dot1, k: 'swish', d: .55, g: .22, p: -.2 }); KM.cue({ t: A.dot1 + .6, k: 'pop', g: .22, p: -1 });
     KM.cue({ t: A.focus1 - .05, k: 'tick', g: .14, p: 3 });
@@ -1381,7 +1392,7 @@ var PF = (function(){
     KM.cue({ t: DUR - .45, k: 'swish', d: .5, g: .3, p: -.6 });
     if (A.home < 90) { KM.cue({ t: A.home, k: 'move', d: .45, g: .2, dir: -1, x: 420, x2: 300, r: .25 }); KM.cue({ t: A.home + .45, k: 'pop', g: .22, p: 7 }); }   // beat (c): the ring comes home
     KM.mark($('card'), 'tree', 'the card rides the camera; its parts react on taps, presses and hops, each with its cue'); KM.mark($('world'), 'tree', 'the camera moves have their cues'); ['hl', 'meter', 'code', 'key', 'row', 'rrow', 'outl'].forEach(function(id){ KM.mark($(id), 'tree', 'each change lands on its own cue (headline swap, count step, typing ticks, key press)'); });
-    ['card', 'world', 'code', 'cd', 'strike', 'kl', 'keyb', 'tok', 'dot', 'fing', 'lnk', 'lp', 'q', 'ripple', 'rings', 'rg', 'bsw', 'meter', 'hl', 'vp', 'btn', 'btnw', 'gnd', 'pool', 'cshadow', 'ok'].forEach(function(id){ if ($(id)) KM.mark($(id), 'self', 'rides the cue of the event that moves it'); });
+    ['card', 'cbg', 'co', 'mug', 'nm', 'pr', 'sz', 'pm', 'rg2', 'world', 'code', 'cd', 'strike', 'kl', 'keyb', 'tok', 'dot', 'lnk', 'lp', 'q', 'ripple', 'rings', 'rg', 'bsw', 'meter', 'hl', 'vp', 'btn', 'btnw', 'gnd', 'pool', 'cshadow', 'ok'].forEach(function(id){ if ($(id)) KM.mark($(id), 'self', 'rides the cue of the event that moves it'); });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
     PK.publish({ bed: { dips: [[A.loop - .25, A.loop + .25, 24]], bpm: 240 * 9 / DUR, origin: 0, gain: .45, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } });
     // protected words: cues near a key word drop to micro level; nothing from the last word "ring" to 0.3 s after it
@@ -1412,13 +1423,13 @@ var PF = (function(){
       var mk = 1; o.fl = Math.exp(-Math.max(0, t - (KP5[j] + .75)) / .25) * .7;
       if (j === KP5.length - 1) o.fl = Math.max(o.fl, P(t, KP5[j] + .9, KP5[j] + 1.3) * (.22 + .18 * Math.sin((t - KP5[j]) * 4.2)));   // the ring breathes while it holds on the button
     }
-    if (t >= A.loop) { var lk = IO(P(t, A.loop, DUR - .1)); o.b = lerpB(o.b, STOP[2], lk); o.draw = mix(o.draw, 1, lk); o.col = mixC(ACC, RED, lk); o.fl = Math.max(o.fl * (1 - lk), t >= DUR - .04 ? 1 : 0); }
+    if (t >= A.loop) { var lk = IO(P(t, A.loop, DUR - .1)); o.b = lerpB(o.b, STOP[2], lk); o.draw = mix(o.draw, 1, lk); o.col = qm(ACC, RED, lk, 4); o.fl = Math.max(o.fl * (1 - lk), t >= DUR - .04 ? 1 : 0); }
     return o; }
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var c = cam(t), i;
     // draft #3 sent back (clipped glyphs): the code card covers the card's whole top row (mug, name, size) from its top edge to just above the button, in every framing
-    var cpt = scr(c, CARD.x, CARD.y); CODE.x = cpt[0] - 12; CODE.y = cpt[1] - 10; CODE.w = 464 * c.z + 24; CODE.h = BTN.y * c.z + 2;
+    var cpt = scr(c, CARD.x, CARD.y); CODE.w = Math.min(500, 464 * c.z + 56); CODE.x = cpt[0] + 232 * c.z - CODE.w / 2; CODE.y = cpt[1] - 2; CODE.h = BTN.y * c.z + 2;   // client D4: the code card is 86-93 % of the width in every beat
     $('world').style.transform = 'translate(' + (270 - c.x * c.z).toFixed(2) + 'px,' + (484 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(4) + ')';
     // light: the pool follows the card; it warms with the fault and cools with the fix
     var fixK = P(t, A.land - .1, A.land + .6) * (1 - P(t, A.loop, DUR));
@@ -1432,24 +1443,23 @@ var PF = (function(){
     $('code').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.12 + .3 * eC).toFixed(3) + '),inset 0 0 0 1px rgba(255,255,255,' + (.06 + .1 * eC).toFixed(3) + '),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55)';
     A.eK = eK;
     $('btn').style.boxShadow = 'inset 0 2px 0 rgba(255,250,240,' + (.5 + .25 * eB).toFixed(3) + '),inset 0 0 0 1.5px rgba(255,236,210,' + (.06 + .22 * eB).toFixed(3) + '),inset 0 -3px 0 rgba(120,80,40,.18),0 ' + (3 - 2 * dip).toFixed(1) + 'px 4px rgba(0,0,0,.35),0 ' + (18 - 10 * dip).toFixed(1) + 'px ' + (34 - 14 * dip).toFixed(1) + 'px rgba(0,0,0,.45)';
-    var rk = rp ? P(t, rp.t, rp.t + .55) : (t > DUR - .02 ? 0 : 1), rr = mix(14, 90, EASE(rk)), rx = TAPW[0] - CARD.x, ry = TAPW[1] - CARD.y;
+    var rk = rp ? P(t, rp.t, rp.t + .55) : (t > DUR - .02 ? 0 : 1), rr = mix(14, 90, EASE(rk)), rx = TAPB[0], ry = TAPB[1];
     $('ripple').style.left = (rx - rr).toFixed(1) + 'px'; $('ripple').style.top = (ry - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px';
     $('ripple').style.opacity = (rp || t > DUR - .02 || t < .01 ? (1 - rk) * .75 : 0).toFixed(3);
     // ---- the ring ----
-    var R = ringAt(t, c), g = 12, rg = $('rg');
-    rg.setAttribute('x', (R.b.x - g).toFixed(2)); rg.setAttribute('y', (R.b.y - g).toFixed(2)); rg.setAttribute('width', (R.b.w + 2 * g).toFixed(2)); rg.setAttribute('height', (R.b.h + 2 * g).toFixed(2)); rg.setAttribute('rx', (R.b.r + g).toFixed(2));
-    rg.setAttribute('stroke', R.col); rg.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rg.setAttribute('stroke-width', (8 + 2.5 * R.fl).toFixed(2));
-    rg.style.opacity = R.draw > .002 ? '1' : '0';
-    rg.style.filter = R.fl > .02 ? 'drop-shadow(0 0 ' + (10 * R.fl).toFixed(1) + 'px ' + (R.col === ACC || t >= A.s4 && t < A.loop ? 'rgba(93,152,240,.55)' : 'rgba(179,95,72,.6)') + ')' : 'none';
-    // ---- the finger: in, press, out (screen space, tip at the tap point) ----
-    var fo = 0, fx = 0, fy = 0, best = -1;
-    // client D2 (flickers): the finger crossed whole tiles in one frame on its fast entries and exits. Between the 0 s and 1.6 s taps it hovers
-    // (lifts 70 px and comes back down); every other entry and exit runs 0.9 s from the frame edge, never faded
-    TAPS.forEach(function(q){ var hov = q.t === 0, a1 = EASE(P(t, q.t - .95, q.t - .06)), l1 = hov ? 0 : EASE(P(t, q.t + .14, q.t + 1.04)), o = (q.t === 0 || t >= q.t - .95) && l1 < 1 ? 1 : 0;
-      if (hov && t > 1.6) o = 0; if (o > best && o > 0) { best = o; fo = o; var p = scr(c, TAPW[0], TAPW[1]); var ex = 50, ey = Math.max(260, 780 - p[1]), hv = hov ? Math.sin(Math.PI * IO(P(t, .14, 1.54))) : 0;   // draft #3 sent back: a hand from the bottom-right corner
-        fx = p[0] + mix(ex, 0, a1) + l1 * ex + 40 * hv; fy = p[1] + mix(ey, 0, a1) + l1 * ey - 40 * hv + 3 * P(t, q.t - .08, q.t) * (1 - l1); } });
-    $('fing').style.opacity = fo.toFixed(3); if (fo <= 0) { fx = 470; fy = 900; } $('fing').style.left = (fx - 50).toFixed(1) + 'px'; $('fing').style.top = (fy - 14).toFixed(1) + 'px';   // hidden: parked below the stage (its dissolve can never show a ghost hand)
-    $('fing').style.transform = 'rotate(-8deg) scale(' + (.86 + .1 * c.z).toFixed(3) + ')';
+    var R = ringAt(t, c), rgs = [[$('rg'), 10, 1.3, 1], [$('rg2'), 17, .7, .5]];
+    rgs.forEach(function(q){ var rg = q[0], g = q[1];
+      rg.setAttribute('x', (R.b.x - g).toFixed(2)); rg.setAttribute('y', (R.b.y - g).toFixed(2)); rg.setAttribute('width', (R.b.w + 2 * g).toFixed(2)); rg.setAttribute('height', (R.b.h + 2 * g).toFixed(2)); rg.setAttribute('rx', (R.b.r + g).toFixed(2));
+      rg.setAttribute('stroke', R.col); rg.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rg.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rg.setAttribute('stroke-width', (q[2] + (q[3] > .9 ? .7 : .3) * R.fl).toFixed(2));
+      rg.style.opacity = R.draw > .002 ? q[3] : '0';
+      rg.style.filter = q[3] > .9 && R.fl > .02 ? 'drop-shadow(0 0 ' + (7 * R.fl).toFixed(1) + 'px ' + (R.col === ACC || t >= A.s4 && t < A.loop ? 'rgba(93,152,240,.5)' : 'rgba(179,95,72,.55)') + ')' : 'none'; });
+    buildCard(t, c);
+    // ---- client D4 (draft #4 Not yet: "if you cannot draw a hand properly, why did we not continue with something better?"): NO HAND. A press mark (a slim ring with a centre dot)
+    // lands on the button at each tap, the ripple spreads inside the button's own clip, and the button dips 4 px; the mark lifts on release ----
+    var po = 0, pin = 0, pout = 0;
+    TAPS.forEach(function(q){ var a = P(t, q.t - .12, q.t), o = P(t, q.t + .22, q.t + .5), v = a * (1 - o); if (v > po) { po = v; pin = a; pout = o; } });
+    var pm = $('pm'); pm.style.left = (TAPB[0] - 22).toFixed(1) + 'px'; pm.style.top = (TAPB[1] - 22).toFixed(1) + 'px'; pm.style.opacity = po.toFixed(3);
+    pm.style.transform = 'scale(' + (mix(1.5, 1, EASE(pin)) * (1 + .3 * pout)).toFixed(3) + ')';
     // ---- the meter (B1, B2): TAPS and RINGS, each steps on its event; it leaves into the card as the camera pulls back ----
     var n1 = 0, n2 = 0; [0, 1.6, A.tap2].forEach(function(x){ if (t >= x) n1++; }); [0, 1.6, A.down + .55].forEach(function(x){ if (t >= x - .02) n2++; });
     var m5 = t >= A.tap5 - .3 && t < A.loop + .15; if (m5) { n1 = t >= A.tap5 ? 1 : 0; n2 = 0; } if (t >= A.loop + .15) { n1 = 1; n2 = 1; }   // after the fix: taps go on, RING STUCK stays at 0 (blue)
@@ -1483,7 +1493,7 @@ var PF = (function(){
     else if (t < b0) L2 = '<span class="r">' + V1.slice(0, Math.round(5 * P(t, A.del + .35, A.del + .6))) + '</span>';
     else if (t < b0 + .25) L2 = '<span class="r">' + V1.slice(0, Math.round(5 * (1 - P(t, b0, b0 + .25)))) + '</span>';
     else L2 = '<span class="k">' + V0.slice(0, Math.round(10 * P(t, b0 + .25, b0 + .6))) + '</span>';
-    var html = 'button<span class="' + (t >= A.vis && t < A.loop + .3 ? 'k' : 'r') + '" style="' + (t >= A.vis && t < A.loop + .3 ? '' : 'color:' + mixC('#dca592', '#f3c3b2', Math.min(1, fhl * 2.6))) + '">:focus</span><span class="b" style="color:' + mixC('#8db9fa', '#e4eeff', Math.max(bump(t, A.fly - .2, .7), KP5.reduce(function(m, x){ return Math.max(m, bump(t, x - .05, .45)); }, 0))) + '">' + '-visible'.slice(0, nv) + '</span> {\n  <span class="k">outline: </span>' + L2 + '\n}';
+    var html = 'button<span class="' + (t >= A.vis && t < A.loop + .3 ? 'k' : 'r') + '" style="' + (t >= A.vis && t < A.loop + .3 ? '' : 'color:' + qm('#dca592', '#f3c3b2', Math.min(1, fhl * 2.6), 3)) + '">:focus</span><span class="b" style="color:' + qm('#8db9fa', '#e4eeff', Math.max(bump(t, A.fly - .2, .7), KP5.reduce(function(m, x){ return Math.max(m, bump(t, x - .05, .45)); }, 0)), 3) + '">' + '-visible'.slice(0, nv) + '</span> {\n  <span class="k">outline: </span>' + L2 + '\n}';
     if (cd.__h !== html) { cd.innerHTML = html; cd.__h = html; }
     var sk = t < A.del ? 0 : t < A.big + .5 ? EASE(P(t, A.del, A.del + .6)) : 1 - EASE(P(t, A.big + .5, A.big + 1));
     $('strike').style.width = (CW * 19 * sk).toFixed(1) + 'px'; $('strike').style.left = ((26 + CW * 2) * csc).toFixed(1) + 'px'; $('strike').style.top = ((22 + 40 + 21) * csc).toFixed(1) + 'px'; $('strike').style.transform = 'scaleY(' + csc.toFixed(3) + ')'; $('strike').style.transformOrigin = '0 0';
@@ -1527,7 +1537,6 @@ var PF = (function(){
     $('ok').style.left = (bs.x + bs.w / 2 - 82).toFixed(1) + 'px'; $('ok').style.top = (bs.y + bs.h + 5).toFixed(1) + 'px';
     // ---- the stops react when the blue ring reaches them (B5) ----
     rowDraw(t, c);
-    [$('mug'), $('sz'), $('btn')].forEach(function(el, k){ var at = 99, lift = 0; if (k === 2) return; el.style.transform = 'translateY(' + (-3 * lift).toFixed(2) + 'px)'; el.style.filter = lift > .01 ? 'brightness(' + (1 + .12 * lift).toFixed(3) + ')' : 'none'; });
     // ---- the headline: one at a time; the old one leaves before the new one is over half in ----
     var hi = 0; for (i = 0; i < HLT.length; i++) if (t >= HLT[i]) hi = i;
     var cur = hi === HLT.length - 1 ? 0 : hi, prev = hi === 0 ? -1 : (hi - 1 === HLT.length - 2 ? 4 : hi - 1), ts0 = HLT[hi];
@@ -1539,6 +1548,26 @@ var PF = (function(){
     captions(t);
     PK.apply(t);
   }
+  // ---- client D4 (draft #4 Not yet: "why do elements not start flowing in and start building to a state where we start explaining the issue?"): nothing appears whole.
+  // Frame 0 is the fault (the button and its stuck ring); the card body grows out of the button, its outlines stroke in as hairlines with a mild glow, the mug is
+  // drawn (outline, then it fills from the bottom, handle and steam strokes), the name and price type on, the size select draws out from its left edge. At the loop it all
+  // folds back into the button, so the last frame equals frame 0. ----
+  var CB = 1.3, BOXC = { x: 0, y: 0, w: 464, h: 350, r: 34 };
+  // at the loop the card's own parts (mug, name, price, size) fold back UNDER the code card first (unseen), then the code, key and row fold into the button, then the card body follows
+  function bt(t){ return t >= A.loop - .3 ? CB * (1 - IO(P(t, A.loop - .3, A.loop))) : Math.min(t, CB); }
+  function bb(t){ return t >= A.loop ? .75 * (1 - IO(P(t, A.loop + .1, DUR - .02))) : Math.min(t, .75); }
+  function hair(id, k, settle){ var e = $(id); e.setAttribute('stroke-dasharray', k >= .999 ? 'none' : '1 1'); e.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); e.setAttribute('opacity', (k > 0 ? 1 - .72 * settle : 0).toFixed(3)); e.style.filter = k > 0 && settle < 1 ? 'drop-shadow(0 0 3px rgba(227,200,163,' + (.4 * (1 - settle)).toFixed(3) + '))' : 'none'; }
+  function buildCard(t, c){
+    var b = bt(t), b2 = bb(t), K = function(a, d, c1){ return BACK(P(b, a, a + d), c1 == null ? .7 : c1); }, S = function(a, d){ return EASE(P(b, a, a + d)); }, st = function(a){ return P(b, a, a + .45); }, S2 = function(a, d){ return EASE(P(b2, a, a + d)); };
+    var bx = { x: STOP[2].x + 2, y: STOP[2].y + 2, w: STOP[2].w - 4, h: STOP[2].h - 4, r: STOP[2].r - 2 };
+    box($('cbg'), lerpB(bx, BOXC, BACK(P(b2, .12, .72), .7)));
+    $('cshadow').style.opacity = S2(.25, .5).toFixed(3);
+    hair('oc_card', S2(.02, .55), P(b2, .57, .75)); hair('oc_mug', S(.3, .5), st(.8)); hair('oc_sz', S(.6, .45), st(1.05));
+    var mk = K(.35, .55, .9), mg = $('mug'); mg.style.transformOrigin = '50% 100%'; mg.style.transform = 'scale(' + mk.toFixed(4) + ')';
+    $('mcr').setAttribute('y', (150 * (1 - S(.7, .45))).toFixed(2)); $('msh').style.opacity = S(.95, .25).toFixed(3);
+    [['mo', .5, .45, .85], ['mh', .85, .35, 0], ['ms1', 1.0, .25, 0], ['ms2', 1.05, .25, 0]].forEach(function(q){ var e = $(q[0]); e.setAttribute('stroke-dashoffset', (1 - S(q[1], q[2])).toFixed(4)); if (q[3]) e.setAttribute('opacity', (1 - q[3] * S(.95, .3)).toFixed(3)); });
+    typeOn($('nm'), S(.75, .3)); typeOn($('pr'), S(.9, .25));
+    var sk = S(.95, .35); $('sz').style.clipPath = sk >= 1 ? 'none' : 'inset(-2px ' + (100 * (1 - sk)).toFixed(1) + '% -2px 0 round 16px)'; }
   // ---- the row (draft #1 sent back): 3 buttons grow out of Add to bag after the key, hold with a slow breath, take the blue ring on each Tab press, fold back at the loop ----
   function rowRing(t){ var o = { j: -1, draw: 0, fl: 0 }; if (!KP5.length || t < KP5[0] + .3 || t >= A.loop + .3) return o;
     var j = 0; for (var k = 0; k < KP5.length; k++) if (t >= KP5[k] + .3) j = k;
@@ -1551,10 +1580,10 @@ var PF = (function(){
     return o; }
   function rowDraw(t, c){ var bs = btnScr(c), R = rowRing(t);
     ROW.forEach(function(b, i){ var el = $('rb' + i), t0 = A.row + i * .14, k = BACK(P(t, t0, t0 + .6)), bb = lerpB(seed(c, false), b, k), o = P(t, t0, t0 + .1);
-      outl('o_r' + i, b, t, t0 - .2, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); typeOn(el, P(t, t0 + .35, t0 + .7));
+      outl('o_r' + i, b, t, t0 - .2, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); typeOn(el, P(t, t0 + .35, t0 + .7) * (1 - P(t, A.loop, A.loop + .1)));
       if (t >= A.loop) { bb = lerpB(bb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); o *= 1 - P(t, A.loop, A.loop + .28); }
       var arr = KP5[i] != null ? KP5[i] + .75 : 99, lift = bump(t, arr - .1, .6), lit = R.j === i ? R.draw : 0;
-      box(el, bb); el.style.opacity = o.toFixed(3); el.style.fontSize = '24px';
+      box(el, bb); el.style.opacity = o.toFixed(3); el.style.fontSize = '26px';
       el.style.transform = 'translateY(' + (-4 * lift + 1.2 * cyc(t, 7, i * 1.3)).toFixed(2) + 'px)';   // lifts when the ring arrives; a slow breath in the hold
       el.style.color = lit > .5 ? '#f2eee6' : '#e6e1d8';
       el.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.14 + .3 * lift).toFixed(3) + '),inset 0 0 0 1px rgba(141,185,250,' + (.25 * lit).toFixed(3) + '),0 2px 3px rgba(0,0,0,.4),0 ' + (12 + 6 * lift).toFixed(1) + 'px 22px rgba(0,0,0,.45)'; });
@@ -1562,15 +1591,15 @@ var PF = (function(){
     if (R.j < 0 || R.draw < .002) { rr.setAttribute('opacity', '0'); return; }
     var b = ROW[R.j], dy = -4 * bump(t, (KP5[R.j] || 0) + .65, .6);
     rr.setAttribute('x', (b.x - g).toFixed(2)); rr.setAttribute('y', (b.y - g + dy).toFixed(2)); rr.setAttribute('width', (b.w + 2 * g).toFixed(2)); rr.setAttribute('height', (b.h + 2 * g).toFixed(2)); rr.setAttribute('rx', (b.r + g).toFixed(2));
-    rr.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rr.setAttribute('stroke-width', (6 + 2 * R.fl).toFixed(2)); rr.setAttribute('opacity', '1');
-    rr.style.filter = R.fl > .02 ? 'drop-shadow(0 0 ' + (9 * R.fl).toFixed(1) + 'px rgba(93,152,240,.55))' : 'none'; }
+    rr.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rr.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rr.setAttribute('stroke-width', (1.3 + .7 * R.fl).toFixed(2)); rr.setAttribute('opacity', '1');
+    rr.style.filter = R.fl > .02 ? 'drop-shadow(0 0 ' + (6 * R.fl).toFixed(1) + 'px rgba(93,152,240,.5))' : 'none'; }
   // ---- client D2 (draft #2 Not yet): every element draws itself on its word: its outline strokes in, the body grows inside with an overshoot, the label types on;
   // the outline then settles into a faint rim that breathes (idle life) ----
   function BACK(k, c1){ k = cl(k); c1 = c1 == null ? 1.15 : c1; var c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }
   function outl(id, b, t, t0, d, gone){ var e = $(id); if (!b || t < t0 || gone >= 1) { e.setAttribute('opacity', '0'); return; }
     var k = EASE(P(t, t0, t0 + d)), st = P(t, t0 + d, t0 + d + .45), a = (1 - .8 * st) * (1 - gone) * (.75 + .25 * cyc(t, 9, t0));
     e.setAttribute('x', b.x.toFixed(2)); e.setAttribute('y', b.y.toFixed(2)); e.setAttribute('width', Math.max(1, b.w).toFixed(2)); e.setAttribute('height', Math.max(1, b.h).toFixed(2)); e.setAttribute('rx', Math.min(b.r, b.h / 2).toFixed(2));
-    e.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); e.setAttribute('opacity', Math.max(0, a * .85).toFixed(3)); }
+    e.setAttribute('stroke-dasharray', k >= .999 ? 'none' : '1 1'); e.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); e.setAttribute('opacity', Math.max(0, a * .85).toFixed(3)); e.style.filter = st < 1 && a > .05 ? 'drop-shadow(0 0 3px rgba(227,200,163,' + (.4 * (1 - st)).toFixed(3) + '))' : 'none'; }
   // a typed line: the element's text is revealed left to right (clip), never shown whole at once
   function typeOn(el, k){ el.style.clipPath = k >= 1 ? 'none' : 'inset(-4px ' + (100 * (1 - cl(k))).toFixed(1) + '% -4px -4px)'; }
   // the edge light: a 0.6 s lift on each word that makes the object active, over a slow breath (idle life in every hold; periodic, so the loop holds)
@@ -1584,7 +1613,7 @@ var PF = (function(){
     box(k, kb); k.style.opacity = ko.toFixed(3); var sc = kb.w / KEY.w;
     $('kc').style.transform = 'translateY(' + (5 * press).toFixed(2) + 'px)'; $('kc').style.height = (kb.h - 8).toFixed(1) + 'px';
     $('kc').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.16 + .3 * (A.eK || 0)).toFixed(3) + '),0 ' + (8 - 5 * press).toFixed(1) + 'px 0 #11141a,0 ' + (14 - 8 * press).toFixed(1) + 'px 22px rgba(0,0,0,.5)';
-    $('kt').style.opacity = 1; typeOn($('kt'), P(t, A.key3 + .35, A.key3 + .75));
+    $('kt').style.opacity = 1; typeOn($('kt'), P(t, A.key3 + .35, A.key3 + .75) * (1 - P(t, A.loop, A.loop + .1)));
     outl('o_key', KEY, t, A.key3 - .15, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); }
   // ---- captions word by word at each spoken onset (65-lazy-v3's caption code, client baseline 10 Dec) ----
   function captions(t){
@@ -1602,11 +1631,11 @@ var PF = (function(){
     for (w = 0; w < cs.length; w++) cs[w].style.display = spk[w] ? '' : 'none';
     cp.style.left = ((540 - capW) / 2).toFixed(1) + 'px'; }
   var capKey = null, capW = 0;
-  PK.preset('web', 'dark', { accent: ACC, alert: RED, allow: ['#8db9fa', '#c88f7d', '#e3c8a3', '#f0dcbf', '#d3b48b', '#2a313c', '#20262f', '#0a0c11', '#f2eee6', '#ead5b6', '#d9bd97', '#272b34', '#15181e', '#353c48', '#2c323d', '#6a4136', '#aeb3bb', '#8a909a', '#e6e1d8', '#2a2018'], ground: false });
+  PK.preset('web', 'dark', { accent: ACC, alert: RED, allow: ['#8db9fa', '#c88f7d', '#e3c8a3', '#f0dcbf', '#d3b48b', '#2a313c', '#20262f', '#0a0c11', '#f2eee6', '#ead5b6', '#d9bd97', '#272b34', '#15181e', '#353c48', '#2c323d', '#6a4136', '#aeb3bb', '#8a909a', '#e6e1d8', '#2a2018', '#9a7a65', '#7e604d', '#5f4739', '#4d3a2f'].concat(QA), ground: false });
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); } };
   window.seek = function(t){ seek(t); return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); };
   window.DURATION = DUR;
-  document.fonts.load("800 52px 'Sora'").then(function(){ return document.fonts.load("700 30px 'Sora'"); }).then(function(){ return document.fonts.load("600 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
+  document.fonts.load("800 52px 'Sora'").then(function(){ return document.fonts.load("700 30px 'Sora'"); }).then(function(){ return document.fonts.load("500 20px 'DM Mono'"); }).then(function(){ return document.fonts.ready; })
     .then(function(){ anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
 })();
 </script>
