@@ -3,7 +3,7 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #6 (C Burgundy theatre recolour, colour only) DRAFT: PASS 2fe304bf (CI run 48786870675) is in the app; the builder has stopped. postOn 2026-12-12.
+STEP: draft #6 sent back by the owner chat (gut 7: the burgundy floor contradicts "grey floors"); draft #7 = grey stone floor + trousers +10 % value, building. postOn 2026-12-12.
 NEXT: owner chat grades draft #6, runs the critic and dispatches the one render (client approved, about $5-8).
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
@@ -22,6 +22,7 @@ CURRENT DRAFT: #6
 - CLIENT D5 (Good, 11 Dec): everything in draft #5 is approved as it stands: motion, story, the two-legged figure, timings, script, voice and sound. Draft #6 changes colour only.
 - LOOK C (client, 11 Dec): C Burgundy theatre palette; the floor still reads as a lit floor (luma 35-45, visible joints), the strips clearly contrast with the grey stone, HARMONY passes without a waiver. It replaces reviewer lock 8 (Spruce and saffron). The alert is set at #f0856a (same hue as #ff7a59, chroma cut from 0.17 to 0.14) because #ff7a59 in the 128 px headlines fails HARMONY H2 (p99 0.173, cap 0.15).
 - owner chat 11 Dec: alert #f0856a (same hue as the client's #ff7a59, chroma 0.14) is the Burgundy look's alert in this reel (#ff7a59 fails HARMONY H2 in the 128 px headlines).
+- OWNER CHAT D6 (grade 11 Dec, sent back, gut 7): the floor plane under and beyond the stair is stone grey matched to the stair stone (the voice says "grey floors"), still a lit floor (luma 35-45, joints visible); backdrop and spotlight stay Burgundy, strips gold; trousers about 10 % lighter so the legs separate from the burgundy wall.
 - owner chat 11 Dec: H5 band for the client's Burgundy look (recalibration, not a waiver): look c3-burgundy, H5 0.035-0.095 (harmony.LOOKS, colour-system section 6); every other HARMONY line unchanged.
 - CLIENT D3: going down the stairs shows two legs, right and left, landing on alternate steps with the knee bending and the hip dropping; never one leg hopping.
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
@@ -411,9 +412,12 @@ Draft #4 (CI run 48767804133): DRAFT: PASS ab655557 (real voice). 15 pass, 0 fai
 5. Kept: CLIENT D3 alternating gait, critic v7 fixes 1-5 (SLOT, PILL, FEET scans clean; "?" 35 px clear), LOCKED list, HARMONY PASS without a waiver (H4 0.65). Loop last -> frame 0 0.47 against a 1.12 step. Stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; PREFLIGHT-ALL PASS de2f01cc.
 Sheet review/c3/showreel-c3-last-step.d5-sheet.jpg; the body at 0.8 / 7.5 / 11.0 / 15.1 s review/c3/showreel-c3-last-step.d5-body.png.
 Draft #5 (CI run 48774539564): DRAFT: PASS de2f01cc (real voice). 16 pass, 0 fail; ENDING 1.6 s; HARMONY PASS (H4 0.66, H6 0.28); WARN LICENCE, FLICKER (5.63, 9.33-9.53, 11.67-11.77 at 25.8: the climbing feet inside the push-in), SCRIPT (the new SCRIPT: TIMED line format), N5, N4. In the app: "draft #5 of showreel-c3-last-step is in the app". Builder stops.
-PREFLIGHT-ALL: PASS 2fe304bf (showreel-c3-last-step, 50 s)
 
 ## Builder: draft #6 (Fri 11 Dec; client chose Turns Out look "C Burgundy theatre"; colour only)
 Recolour of scripts/channel3/last-step.html: ground #2a0b12 -> #45131f with a red spotlight at the frame centre (#6e1d2e), grid sheet #4a1422, lit burgundy floor (same OKLab L as the old floor stops; luma 35-41 at y 85-95 % on my stills, joints visible), stair slab in the surface family, strips and lead words gold #f7c873 (light #fbe0a6, text #8a5a06), support mint #9ed0c5 on the rail highlight and the loupe leader, alert #f0856a (owner chat ruling), ink #2a0b12 / #fff3e2, pencil line in the alert. The stone stays grey (the story). A diff with every colour value masked is empty: no motion, timing, figure, script or sound change.
 HARMONY: look c3-burgundy (owner chat ruling, harmony.LOOKS, H5 0.035-0.095); stills beside the client's board C at phone size: review/c3/showreel-c3-last-step.burgundy-stills.jpg. PREFLIGHT-ALL PASS 2fe304bf.
 Draft #6 (CI run 48786870675): DRAFT: PASS 2fe304bf (real voice). PACE 2.59 words/s; HARMONY PASS (H2 p99 0.14, H4 0.67, H5 0.054, H6 0.36; H7 WARN report only); WARN LICENCE, FLICKER (5.63, 9.33-9.53, 11.67-11.77 s: the same moments as draft #5, i.e. motion unchanged), SCRIPT, N5, N4 (as draft #5). In the app: "draft #6 of showreel-c3-last-step is in the app". Builder stops. (The draft artifact could not be downloaded here: its storage host is not allowed in this session; lines from the job log.)
+
+## Builder: draft #7 (Fri 11 Dec; owner chat grade of #6: one fix)
+Floor plane (gnd gradient) back to a warm stone grey at the same OKLab L as before (hue of the stair stone, C 0.010: #5c5853 -> #2e2b26), joints #d5d1cb; trousers, torso band, belt and far leg +10 % OKLab L (same hue). Nothing else changed (colour-masked diff empty). Local: floor luma 38-42 at y 85-95 % (13.0 s close-up 33, as before), HARMONY PASS under c3-burgundy (H5 0.051, H2 p99 0.14, H6 0.32). Stills beside board C: review/c3/showreel-c3-last-step.burgundy-stills.jpg.
+PREFLIGHT-ALL: PASS fe33f0fe (showreel-c3-last-step, 55 s)
