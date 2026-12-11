@@ -158,3 +158,7 @@ FOR THE OWNER CHAT: the client's Good stands; the weakest moment I see is 10.2-1
 REVIEWER STILLS: SIGNED session_01AYvWRgh1Z5mykoJ1UkgLFR 2026-12-11
 REVIEWER DRAFT: SIGNED session_01AYvWRgh1Z5mykoJ1UkgLFR 2026-12-11
 PREFLIGHT-ALL: PASS d460a107 (showreel-66-focus, 28 s)
+
+## Critic, FINAL (session_01AYvWRgh1Z5mykoJ1UkgLFR, 11 Dec 2026; final MP4 from the app, Showreel run 48846155116, 1080x1920 60 fps 19.4 s)
+FINAL REVIEW (session_01AYvWRgh1Z5mykoJ1UkgLFR, 11 Dec): the final is draft #11 frame for frame: every frame compared at 30 fps (270x480), median diff 0.75, max 1.29 of 255 at 4.93 s, no frame over 3, so the client's Good carries over. Watched at real speed; A-B-A flicker test on all 1163 frames at 60 fps: none; loop last vs frame 0 diff 1.15; resting text crisp at 1080 (18.0 s and 9.4 s headline and code, review/web/d11-critic/final-text-18.0-9.4s.jpg, no blur on resting text); -14.0 LUFS, peak -2.8 dBFS. My rulings on the 11.4 s fold and the 15-19 s row hold on the final. CLIENT NOTES 2 of 2 and LOCKED 14 of 14 still hold. N14 (+9.3 dB) is the client's option A waiver (owner chat branch claude/web-66-focus-n14-waiver), not judged again here. Not scored: the learning-ledger W30/W27 rows (design/critic.md 192), outside the owner chat's brief for this pass; the client's Good on #11 is the bar.
+CRITIC: READY (v1) final, Showreel run 48846155116: same frames as the client's Good draft #11, clean at real speed, no flicker, text crisp, loop clean.
