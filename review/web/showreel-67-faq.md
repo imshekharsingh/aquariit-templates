@@ -3,11 +3,11 @@
 WAIVED: HUE (owner chat session_01AYvWRhykdyMDYDGccKVe5a, 11 Dec: same reason as 66-focus; the locked web floor (W-F) sets a sand hero, so the main hue repeats; this reel's own accent, the focus-blue tags and pulse with terracotta on the fault, must carry it. HARMONY must still pass.)
 
 IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with four big sand question rows (draft #2; five small rows on draft #1).
-STEP: draft #2 built from the plan (owner chat GO, 11 Dec); CI draft running.
-NEXT: draft #2 into the app, report to the owner chat, stop.
+STEP: draft #2 in the app (CI run 48777789839, PASS c8499b61; postOn 2026-12-13, hidden): waiting for the owner chat's grade and the client (Good / Not yet).
+NEXT: owner chat grades draft #2; client reacts. Open before the render: FLICKER 98.8 at 10.77 s and 23.3 at 17.73 s (the hand's one-frame vanish, fixed in the scene after the draft: the finish-layer opacity workaround from 66-focus; needs the next draft to confirm), N14 +6.6 dB (rule 6.5), N4 50 % (rule 70 %, WARN).
 TRIED AND REJECTED: one small 5-row FAQ panel in the top half for 19 s (owner chat grade draft #1: lower half empty, rows unreadable on a phone) | the finger as a stick from the right edge (owner chat: a hand from the bottom corner) | line 2 "Open a few, and you lose your place." (draft #1 read it at 4.94 w/s: a run of short words at the start) | the swap that folds an answer far above the opened one (every row between shifts: OQA CALM) | hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
 ## CLIENT
-CURRENT DRAFT: #1
+CURRENT DRAFT: #2
 ## LOCKED
 - 1. Script (owner chat OK 11 Dec, line 1 shortened by the owner chat): "Each answer you open here stays open. The page keeps growing, and your question slides out of sight. (draft #2; was "Open a few, and you lose your place.") Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript."
 - 2. Hero: the big help card (84 % of the width), problem on frame 0: one answer open, the finger opening a second (owner chat 11 Dec: "big, clear, the problem visible on frame 0").
@@ -69,3 +69,13 @@ Estimate: one builder session of about $10-15 (scene rework, local loops, one CI
 - N14: the draft's HITLIST (local lab +5.7 dB; CI read +7.0) named the taps, pulse pops and the code swish: taps 0.7x, pops .13, frame-0 hit .24, resolve .26, swishes .16-.18.
 - Flicker at 9 s: 4 tags 0.3 s apart (was 5 tags 0.14 s apart); the pulse runs down the card's left margin.
 - Local: PK_PROBLEMS empty, TEXT CLEAR ok, SAFE ZONE ok, OVERLAP none, HOOK clear, OQA CALM 4.5 %. Script and voice.at unchanged (PACE passed on draft #1).
+
+## Draft #2, CI run 1 (48775816235): FAIL e5630b55 EDGES (the resting hand on the right border 10.5-13.4 s, up to 17 % of the side). PASS PACE 2.60 w/s, CALM 4.9 %, HARMONY H4 0.79, ENDING. WARN FLICKER (47.4 at 10.60 s), N4 50 %, N5, HUE (waived), FOCUS.
+- Flicker cause (frames 10.5-10.7 s pulled from the draft): the row dim filter and lift transform switched between '' and a value, which re-rasterised the row text for one frame. Now always written.
+- EDGES: the hand upright (-6 deg) and smaller (0.8x), clear of the right border.
+- The swap after the fix now never folds and reopens the same row: "Now" folds the first and third answers (the second stays open), "opening" opens the first and folds the second (neighbours). Line 5 drops its swap: the close-up holds on the open answer and the code, a glint runs down the four tags, the code sweeps on "JavaScript", and the loop moves no row. Local OQA CALM 3.9 %.
+- N4 50 % (rule 70 %, WARN): the 94 px keyword holds 3.6x the median text now that the row type is 26 px; noted for the owner chat (a larger keyword would crowd the card).
+
+## Draft #2, CI run 2 (48777789839): PASS c8499b61, in the app ("draft #2 of showreel-67-faq is in the app")
+PASS: PACE 42 words in 16.1 s = 2.60 words/s (3.10 / 3.72 / 4.17 / 3.51 / 3.98), ENDING 2.1 s, EDGES, HARMONY H4 0.79, DEAD (change in 96 % of steps), CALM (median 1.7 %, mean 4.4 %). WARN: HUE (waived), FOCUS, FLICKER (98.8 at 10.77 s, 23.3 at 17.73 s, the rest 4-10), N14 +6.6 dB (OWNERCHECK FAIL, report only on the draft; was +7.0), N5 8 %, N4 50 %.
+- FLICKER 98.8 at 10.77 s (frames pulled from the draft): the hand vanishes for one frame while it enters. Cause: the finish layer's SOFTEN clears an inline opacity of "1" (66-focus lesson, client D2). Fixed after the draft in the scene's finish wrapper (the same workaround as focus.html); not yet drafted.
