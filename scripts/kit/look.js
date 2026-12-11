@@ -22,7 +22,7 @@
 //   PL.arrive(target, at, o)   the arrival reaction: a ring 1.0x -> 2.0x in 0.30 s power2.out, alpha .55 -> 0, drawn BEHIND the neighbours
 //   PL.burst(target, at, o)    tick rays (24) + ring to 2.3x in 0.30 s, gone by 0.47 s: 1-2 big beats in the whole reel (a third is reported)
 //   PL.travel(el | [els], o)   a part flies in along an INVISIBLE arc into a VISIBLE slot: power2.in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, small parts
-//                              staggered 67 ms, an arrival ring on landing. o: { from (element or {x, y} screen px), at | land, d, slot, stagger, arc, react }
+//                              staggered 67 ms, an arrival ring on landing. o: { from (element or {x, y} screen px), at | land, d, slot, stagger, arc, react, avoid (false: skip the around-text routing) }; the arc is routed around visible text
 //   PL.idle(el, o)             life so nothing holds over 1.2 s: text-safe (edge shimmer) on a card, a whole-pixel drift on a part with no text; o: { from, to, kind }
 //   PL.rings(hero, o)          ONE quiet halo line 54 px out that pulses behind a hero (idle life for a hero; never more than one outline at rest)
 //   PL.into(outEls, inEls, at, o) "transform into the next": the old group slides up 15 % with ease-in while the next arrives from below (overlapped, staggered
@@ -32,7 +32,7 @@
 //   PL.problems()              registration checks (a hold over 1.2 s with no life on a registered object, a third burst, a travel outside 0.30-0.40 s, a caption
 //                              key word that is not on its spoken word); PL.install() merges them into window.PK_PROBLEMS
 //   PL.audit(o)                the DOM audit the draft gate runs (scripts/qa/look-gate.mjs): seeks window.seek every 1/15 s and lists a hold over 1.2 s (nothing
-//                              on screen changes; the last o.endCard s are exempt), a VISIBLE guide or path line, an empty slot over 0.4 s, text under a filter or a scale (or on a
+//                              on screen changes; the last o.endCard s are exempt), a VISIBLE guide or path line, a travelling part over text, an empty slot over 0.4 s, text under a filter or a scale (or on a
 //                              fractional pixel) at rest, pure white text, and more than 2 font weights
 //   PL.timeline() every registered beat · PL.reset() · PL.refs the tokens in use
 var PL = (function(){
@@ -40,7 +40,7 @@ var PL = (function(){
   var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var IN2 = function(k){ return k * k; }, OUT2 = function(k){ return 1 - (1 - k) * (1 - k); }, IO = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var FPS = 30, HOLD = 1.2;   // a reaction starts within 2 frames; no hold over 1.2 s outside the end card (R42-5)
-  var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], BURSTS = 0, installed = false, made = 0;
+  var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], BURSTS = 0, installed = false, made = 0;
   var CH = {   // channel tokens: each channel keeps its own palette (design/rules-web.md, rules-tech.md, rules-c3.md); a reel overrides any of them in PL.use
     web: { ground: '#0e1016', accent: '#5ff2b0', text: '#efece6', font: "'Sora','Plus Jakarta Sans',system-ui,sans-serif", mono: "'DM Mono',ui-monospace,monospace" },
     tech: { ground: '#0b0e13', accent: '#f0a65a', text: '#efece6', font: "'Plus Jakarta Sans','Inter',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" },
@@ -176,6 +176,9 @@ var PL = (function(){
     cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
 
+  // the boxes of the visible text on the page now (not inside `skip`): a travelling part must not cross them
+  function textBoxes(skip){ var out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())){ var pe = n.parentElement; if (!pe || !n.textContent.trim() || /^(SCRIPT|STYLE)$/.test(pe.tagName) || (skip && skip.contains(pe))) continue;
+      var cs = getComputedStyle(pe); if (cs.display === 'none' || cs.visibility === 'hidden') continue; var r = document.createRange(); r.selectNodeContents(n); var b = r.getBoundingClientRect(); if (b.width > 2 && b.height > 2) out.push({ x: b.left, y: b.top, w: b.width, h: b.height, s: n.textContent.trim().slice(0, 18) }); } return out; }
   // travel: ease-in along an INVISIBLE quadratic arc, a visible slot at the end, 1.5 % overshoot, 0.13 s settle, parts staggered 67 ms
   function travel(els, o){ need(); o = o || {}; var list = els.nodeType ? [els] : els, out = [];
     list.forEach(function(e, i){ var id = o.id ? o.id + (list.length > 1 ? i : '') : idOf(e), d = o.d == null ? .36 : o.d, st = o.stagger == null ? .067 : o.stagger, t1 = o.land != null ? o.land + i * st : (o.at || 0) + i * st + d, t0 = t1 - d, settle = o.settle == null ? .13 : o.settle, over = o.over == null ? .015 : o.over;
@@ -185,16 +188,20 @@ var PL = (function(){
       if (sx == null) { WARN.push('travel ' + id + ': no source on screen (a part flies out of something visible, never pops in)'); sx = a.x + a.w / 2; sy = a.y + a.h / 2 - 1; }
       var S = { x: (sx - (a.x + a.w / 2)) * u, y: (sy - (a.y + a.h / 2)) * u }, dist = Math.hypot(S.x, S.y), frac = dist / u / frameW();
       if (frac < .12) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: only ' + (frac * 100).toFixed(1) + ' % of the frame width (a travel is 25-40 %; 12 % is the least)');
-      var arc = (o.arc == null ? .16 : o.arc) * (i % 2 ? -1 : 1), C = { x: S.x / 2 - S.y * arc, y: S.y / 2 + S.x * arc };   // the control point: S/2 pushed sideways; the end is (0, 0)
+      var base = (o.arc == null ? .16 : o.arc) * (i % 2 ? -1 : 1), mkC = function(ar){ return { x: S.x / 2 - S.y * ar, y: S.y / 2 + S.x * ar }; };   // the control point: S/2 pushed sideways; the end is (0, 0)
+      var mkPos = function(C){ return function(q){ if (q <= 1) { var m = 1 - q; return { x: m * m * S.x + 2 * m * q * C.x, y: m * m * S.y + 2 * m * q * C.y }; } return { x: -2 * C.x * (q - 1), y: -2 * C.y * (q - 1) }; }; };
+      // a path never crosses text: try the arc both ways and wider, keep the first whose flight clears every visible text box (the audit reports a crossing that is left)
+      var TX = o.avoid === false ? [] : textBoxes(e), C = mkC(base), clear = function(pf){ for (var k = 0; k <= 24; k++){ var pp = pf(k / 24), x0 = a.x + pp.x / u, y0 = a.y + pp.y / u; for (var m2 = 0; m2 < TX.length; m2++){ var t2 = TX[m2]; if (x0 < t2.x + t2.w && t2.x < x0 + a.w && y0 < t2.y + t2.h && t2.y < y0 + a.h) return false; } } return true; };
+      [1, -1, 2.2, -2.2].some(function(f){ var c2 = mkC(base * f); if (clear(mkPos(c2))) { C = c2; return true; } return false; });
       var tang = Math.hypot(2 * C.x, 2 * C.y) || 1, umax = 1 + over * dist / tang;                                          // overshoot of 1.5 % of the travel along the end tangent
-      var pos = function(q){ if (q <= 1) { var m = 1 - q; return { x: m * m * S.x + 2 * m * q * C.x, y: m * m * S.y + 2 * m * q * C.y }; } return { x: -2 * C.x * (q - 1), y: -2 * C.y * (q - 1) }; };
+      var pos = mkPos(C);
       var slot = null; if (o.slot !== false && o.slot != null) { var host = e.parentNode; isolate(host); slot = mk('div', host, { 'data-pl': 'slot' }, true); var cs = getComputedStyle(e), L = e.offsetLeft, Tp = e.offsetTop;
         slot.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + L + 'px;top:' + Tp + 'px;width:' + e.offsetWidth + 'px;height:' + e.offsetHeight + 'px;border-radius:' + (cs.borderTopLeftRadius || '10px') + ';border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px dashed ' + rgba(T.text, .22) + ';background:' + rgba(T.text, .03) + ';opacity:0';
         var sIn = t1 - (o.slotLead == null ? .26 : Math.min(.26, o.slotLead)); fx(slot, function(t){ return { o: IO(P(t, sIn, sIn + .08)) * (1 - IO(P(t, t1 + .02, t1 + .12))) }; }); }   // a slot shows only while its part is in flight and is gone 0.12 s after it lands (0.4 s at most)
       fx(e, function(t){ if (t < t0 - (o.hidden === false ? 1e9 : 0)) return o.hidden === false ? null : { o: 0 };
         if (t >= t1 + settle) return null; var q = t < t1 ? umax * IN2(P(t, t0, t1)) : 1 + (umax - 1) * (1 - OUT2(P(t, t1, t1 + settle))), p = pos(q);
         return { tx: p.x, ty: p.y, s: t < t1 ? mix(.94, 1, IN2(P(t, t0, t1))) : 1, o: o.hidden === false ? 1 : cl((t - t0) / .05) }; });
-      cover(id, t0, t1 + settle, 'travel'); LOG.push({ kind: 'travel', t0: +t0.toFixed(3), t1: +t1.toFixed(3), d: d, id: id, frame: +(frac * 100).toFixed(1) });
+      FLY.push({ e: e, t0: t0, t1: t1 + settle, id: id }); cover(id, t0, t1 + settle, 'travel'); LOG.push({ kind: 'travel', t0: +t0.toFixed(3), t1: +t1.toFixed(3), d: d, id: id, frame: +(frac * 100).toFixed(1) });
       if (o.react !== false) arrive(e, t1, { id: id, cause: t1, host: o.host, color: o.color });
       out.push({ t0: +t0.toFixed(3), t1: +t1.toFixed(3), slot: slot }); });
     for (var p1 = 0; p1 < list.length; p1++) for (var p2 = p1 + 1; p2 < list.length; p2++) { var r1 = rect(list[p1]), r2 = rect(list[p2]); if (r1.x < r2.x + r2.w && r2.x < r1.x + r1.w && r1.y < r2.y + r2.h && r2.y < r1.y + r1.h) WARN.push('travel ' + idOf(list[p1]) + ' and ' + idOf(list[p2]) + ' land overlapping (give each part its own slot)'); }
@@ -234,11 +241,11 @@ var PL = (function(){
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
   function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); }
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; BURSTS = 0; }
+  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; BURSTS = 0; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
-    var sigs = [], guide = {}, bad = {}, white = {}, weights = {}, fl = {}, slots = {};   // fl: text under a filter / scale / fractional px: per element the run of samples
+    var sigs = [], guide = {}, bad = {}, white = {}, weights = {}, fl = {}, slots = {}, cross = {};   // fl: text under a filter / scale / fractional px: per element the run of samples
     var vis = function(e){ var a = 1; for (var q = e; q && q.nodeType === 1; q = q.parentElement){ var cs = getComputedStyle(q); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; a *= +cs.opacity; } return a; };
     var name = function(e){ return (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && e.className.baseVal == null && e.className ? '.' + String(e.className).split(' ')[0] : '')) + ((e.textContent || '').trim() ? ' "' + (e.textContent || '').trim().slice(0, 18) + '"' : ''); };
     var chain = function(e){ var sc = 1, flt = '', blur = false, fr = false; for (var q = e; q && q.nodeType === 1 && q !== document.documentElement; q = q.parentElement){ var cs = getComputedStyle(q);
@@ -267,7 +274,10 @@ var PL = (function(){
           var lim = Math.ceil(1.0 / step);   // a beat is under 0.9 s: a state that lasts a second is "at rest"
           if (f.sc >= lim && !bad[key + ':sc']) bad[key + ':sc'] = [t - 1.0, 'text scaled at rest (x' + ch.sc.toFixed(3) + ')']; if (f.bl >= lim && !bad[key + ':blur']) bad[key + ':blur'] = [t - 1.0, 'text under a blur at rest']; if (f.flt >= lim && !bad[key + ':fl'] && !bad[key + ':blur']) bad[key + ':fl'] = [t - 1.0, 'text under a filter at rest (' + ch.flt.slice(0, 40) + ')'];
           if (f.fr >= lim && !bad[key + ':fr']) bad[key + ':fr'] = [t - 1.0, 'text on a fractional pixel at rest']; } }
+      FLY.forEach(function(f){ if (t < f.t0 || t > f.t1) return; var pr = f.e.getBoundingClientRect(), tb = textBoxes(f.e); for (var m3 = 0; m3 < tb.length; m3++){ var q2 = tb[m3], ix = Math.min(pr.right, q2.x + q2.w) - Math.max(pr.left, q2.x), iy = Math.min(pr.bottom, q2.y + q2.h) - Math.max(pr.top, q2.y);
+        if (ix > 2 && iy > 2 && vis(f.e) > .3 && !cross[f.id + q2.s]) cross[f.id + q2.s] = 'part ' + f.id + ' flies over the text "' + q2.s + '" at ' + t.toFixed(2) + ' s (route the path around text, or lift the text out of the way)'; } });
       sigs.push(h); }
+    Object.keys(cross).forEach(function(k){ out.push(cross[k]); });
     // holds: a run of identical signatures longer than 1.2 s, outside the end card
     var run0 = 0; for (i = 1; i <= sigs.length; i++){ if (i === sigs.length || sigs[i] !== sigs[run0]) { var a0 = run0 * step, b0 = (i - 1) * step; if (b0 - a0 > HOLD + 1e-6 && a0 < D - endCard) out.push('hold ' + a0.toFixed(2) + '-' + b0.toFixed(2) + ' s (' + (b0 - a0).toFixed(2) + ' s): nothing on screen changes (1.2 s at most outside the end card)'); run0 = i; } }
     Object.keys(guide).forEach(function(k){ out.push('visible guide or path line ' + k + ' at ' + guide[k].toFixed(2) + ' s (the path is invisible; only the slot shows)'); });

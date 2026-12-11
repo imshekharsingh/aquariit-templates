@@ -3712,3 +3712,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 - calm meter (Ref 43 calm/elegance ask): scripts/qa/calm-metrics.py (move area, regions at once, pauses, negative space, edges, things on screen, hues, saturation, alignment); refs-study ASKS "calm": true runs it in CI so references and our reels are measured the same way.
 - Ref 43 calm/elegance rules CALM-1..8 and skills table: review/refs/ref-43/calm-and-skills.md (recommend: port Video ShotCraft recipes, add librosa to the lab; both ask first).
+## 11 Dec 2026 - Look kit: travel never crosses text (owner chat; branch claude/look-kit-routing, on top of the merged kit #3288 plus the fixes commit)
+- PL.travel routes the arc around visible text (tries both ways and wider); PL.audit reports a part that flies over text; the demo's label moved out of the flight. Test added (reported with avoid:false, bent with the routing). Stills: review/kit/lookdemo-v3-*.png (v2 removed).
+

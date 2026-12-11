@@ -107,6 +107,15 @@ const buf = (await gp.screenshot()).toString('base64'); const lum = await gp.eva
   const L = (x, y) => { const d = g.getImageData(x, y, 1, 1).data; return .2126 * d[0] + .7152 * d[1] + .0722 * d[2]; }; return { near: L(270, 245), far: L(8, 940), nearRGB: [...g.getImageData(270, 245, 1, 1).data] }; }, buf); await gp.close();
 ok(lum.near - lum.far >= 4, 'the ground lift reads on a still (luma at least 4 of 255 above the corner)', lum);
 
+// a part that flies over text is reported by the audit; with the routing on, the kit bends the path around it
+const tx = (avoid) => `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=st style="position:absolute;left:0;top:0;width:540px;height:960px"><div id=h style="position:absolute;left:215px;top:200px;width:110px;height:110px"></div>
+<div style="position:absolute;left:255px;top:400px;width:100px;height:30px;color:#eee;font:500 20px sans-serif">in the way</div><div id=p style="position:absolute;left:245px;top:560px;width:50px;height:50px"></div></div>
+<script>${kit}
+window.DUR = 4; PK.reset(4); PL.install(); PL.use('web'); var g = function(i){ return document.getElementById(i); }; PL.travel(g('p'), { from: g('h'), land: 1.5, slot: true, avoid: ${avoid}, id: 'p' });
+PK.publish(); window.seek = function(t){ PK.apply(t); }; document.documentElement.setAttribute('data-ready', 1);</script>`;
+for (const [avoid, want] of [[false, true], [true, false]]) { const pg = await open('tx' + avoid + '.html', tx(avoid)); const r2 = await pg.evaluate(() => PL.audit({ dur: 4, endCard: 4 })); await pg.close();
+  ok(r2.some((x) => /flies over the text/.test(x)) === want, avoid ? 'the routing bends the path around the text' : 'a part flying over text is reported', r2); }
+
 // ---- the demo scene (built only from the kit) passes its own audit and the registration checks ----
 const d = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 }); d.on('pageerror', (e) => errs.push('demo: ' + e.message));
 await d.goto('file://' + join(process.cwd(), 'scripts/explainer/demo/lookdemo.html')); await d.waitForSelector('html[data-ready]');
