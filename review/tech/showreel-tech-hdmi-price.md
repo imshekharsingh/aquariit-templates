@@ -300,7 +300,6 @@ UPGRADES: HIGH: covered by fixes 1-3 (no other HIGH). MED: keep a small $4 / $40
 ENHANCE: on "the certified one" (6.1 s) let the $4 price tag itself flash the green tick, not only the leader, so the twist (the cheap one is the proven one) lands at 270 px.
 Hand-off to the Producer: NOT READY on v2. The client is most likely to react to the caption cutting through "$40" at 4.4 s.
 CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a second at 3.9-4.9 s, the cable touches the headline at 4.2 s, and the dropped tag sits on the last caption at 14.8-15.6 s. Detail: points 12, 21, 27, 35, 36, 62; fix list above (5 items, all Motion designer); LOCKED 6 of 6 hold.
-PREFLIGHT-ALL: PASS 0a9083ed (showreel-tech-hdmi-price, 43 s)
 
 ## DRAFT 14 fixes (critic on the final, render 48727294395: NOT READY; owner chat GO 11 Dec, render 3 on the client's yes)
 - 1/2 tags close-up 1.45x (was 1.8x), anchored higher: the $40 tag ends 24 css px (48 px at 1080) above the caption plate; the $4 coil sits 24+ css px under the headline.
@@ -309,3 +308,16 @@ PREFLIGHT-ALL: PASS 0a9083ed (showreel-tech-hdmi-price, 43 s)
 - 5 the plug tips' contact slots ride out with the plug (gu^3, was gu^6): no plain grey shells at the loop or the start.
 - 6 (owner chat, cold read) the leader is 6 px; the corner tile carries a "$4" badge from "four K"; the 4K chip reads "$4 4K · 120 Hz ✓" through the close-ups: the $4 cable is named as the certified one at every moment from 6 s to the scan.
 - Local: PREFLIGHT-ALL PASS 0a9083ed, flicker 2.2 / jump 2.9, B2 3.63, B4 min 59, H4 0.64 / H6 0.25, SAFE ZONE ok, OVERLAP none, BAND clear.
+PREFLIGHT-ALL: PASS 7cca6a6b (showreel-tech-hdmi-price, 47 s)
+
+## HERO OBJECT pass (client 11 Dec: "I don't find cable like HDMI ... it just lies flat"; owner chat: points 75-78) + the 6 final-critic fixes
+- The plug is now a solid generic HDMI Type-A, built in the scene and projected every frame (no brand): a metal shell with the trapezoid face
+  (square top corners, chamfered lower corners), the dark insert with the tongue and 10 + 9 pins, a moulded overmould, a strain-relief boot with
+  grip ribs (near half drawn). Lambert light plus a specular term from the upper left, and a bright streak on the shell's top edge that slides as it turns.
+- Alive: the plugs ride out of the coils face-on and settle to a three-quarter view with an overshoot (0-1.2 s); a 6 degree yaw drift and a 3 degree
+  pitch sway in the holds; the $4 plug turns its face to the camera on "certified" and holds it through "four K"; the $40 plug turns a little away on "passed".
+- Big beat: on "four K" the camera closes 2.6x on the $4 plug (55 % of the width): the face, the insert and the pins lighting green in turn;
+  the corner tile with its $4 badge stays above it; the $40 cable rests as a faint ghost for this beat and returns for NO LABEL.
+- Cables: the $4 one a plain matte jacket, the $40 one a visible woven braid (the irony); round shading and contact shadows as before.
+- Motion safety: the 2.6x -> 1.4x pull back runs 1.0 s (the plug's edge strobed at 0.6 s); the floor reflection rests in the close-ups; the "?" and the chip arrive once the NO LABEL framing has settled.
+- Local: PREFLIGHT-ALL PASS 7cca6a6b, flicker 3.0 / jump 2.9, B2 3.72, B4 min 59, H4 0.66 / H6 0.24, SAFE ZONE ok, OVERLAP none, BAND clear.
