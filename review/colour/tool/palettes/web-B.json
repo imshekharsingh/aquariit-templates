@@ -1,0 +1,48 @@
+{
+ "name": "B Ultramarine & sun",
+ "neutral": [
+  [
+   0.12,
+   "#1a1d5e"
+  ],
+  [
+   0.22,
+   "#2c3290"
+  ],
+  [
+   0.36,
+   "#3c43a8"
+  ],
+  [
+   0.6,
+   "#8d92d8"
+  ],
+  [
+   0.8,
+   "#dcdcf5"
+  ],
+  [
+   0.95,
+   "#ffffff"
+  ]
+ ],
+ "roles": {
+  "lead": "#ffc94d",
+  "alert": "#ff6b57",
+  "support": "#f6e7d2",
+  "glow": "#ffd970",
+  "warm": "#ffc94d"
+ },
+ "shadow": "#0c0e3a",
+ "light": "radial-gradient(90% 55% at 50% 30%, rgba(120,130,255,.9) 0%, rgba(40,45,140,0) 70%)",
+ "blend": "screen",
+ "lightOp": 0.35,
+ "src": {
+  "lead": "#5d98f0",
+  "alert": "#b35f48",
+  "support": "#e0c6a3",
+  "glow": "#8fe6ff",
+  "warm": "#ffc247"
+ },
+ "cmax": 0.19
+}

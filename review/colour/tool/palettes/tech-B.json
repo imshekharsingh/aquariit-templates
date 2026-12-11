@@ -1,0 +1,50 @@
+{
+ "name": "B Titanium blue",
+ "neutral": [
+  [
+   0.12,
+   "#1d2836"
+  ],
+  [
+   0.22,
+   "#2b3a4c"
+  ],
+  [
+   0.36,
+   "#3d5067"
+  ],
+  [
+   0.6,
+   "#8ea3b8"
+  ],
+  [
+   0.8,
+   "#d8e2ec"
+  ],
+  [
+   0.95,
+   "#f5f8fa"
+  ]
+ ],
+ "roles": {
+  "lead": "#7cf0b0",
+  "card": "#c9d6e3",
+  "alert": "#ff7a66",
+  "key": "#f5c26b",
+  "glow": "#9fd8ff",
+  "blue": "#7ab8ff"
+ },
+ "shadow": "#0d141d",
+ "light": "radial-gradient(90% 50% at 50% 12%, rgba(140,175,215,.9) 0%, rgba(140,175,215,0) 70%)",
+ "blend": "screen",
+ "lightOp": 0.35,
+ "src": {
+  "lead": "#5ec79a",
+  "card": "#46a091",
+  "alert": "#cf6e63",
+  "key": "#ecb874",
+  "glow": "#8fe6ff",
+  "blue": "#2f6bff"
+ },
+ "cmax": 0.19
+}

@@ -1,0 +1,62 @@
+{
+ "name": "A Studio white",
+ "neutral": [
+  [
+   0.12,
+   "#d6dbe0"
+  ],
+  [
+   0.22,
+   "#eef0f2"
+  ],
+  [
+   0.36,
+   "#fbfcfd"
+  ],
+  [
+   0.6,
+   "#aab1b8"
+  ],
+  [
+   0.8,
+   "#e6e9ec"
+  ],
+  [
+   0.95,
+   "#ffffff"
+  ]
+ ],
+ "roles": {
+  "lead": "#1e9e5a",
+  "card": "#2d6f8f",
+  "alert": "#d8453a",
+  "key": "#b7862f",
+  "glow": "#2b8cff",
+  "blue": "#2b6cff"
+ },
+ "shadow": "#3a4450",
+ "light": "radial-gradient(110% 60% at 50% 0%, #ffffff 0%, rgba(255,255,255,0) 60%), linear-gradient(180deg,#f3f5f7,#d6dbe0)",
+ "blend": "multiply",
+ "lightOp": 0.3,
+ "src": {
+  "lead": "#5ec79a",
+  "card": "#46a091",
+  "alert": "#cf6e63",
+  "key": "#ecb874",
+  "glow": "#8fe6ff",
+  "blue": "#2f6bff"
+ },
+ "cmax": 0.19,
+ "lightMode": true,
+ "ink": "#111418",
+ "ink2": "#545b63",
+ "shadowAlpha": 0.45,
+ "keep": [
+  "#141920",
+  "#06080b",
+  "#0f1716",
+  "#1c2a27",
+  "#080807",
+  "#0b0b0a"
+ ]
+}

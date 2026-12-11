@@ -1,0 +1,48 @@
+{
+ "name": "C Aubergine glow",
+ "neutral": [
+  [
+   0.12,
+   "#1c0f26"
+  ],
+  [
+   0.22,
+   "#2e1840"
+  ],
+  [
+   0.36,
+   "#43275a"
+  ],
+  [
+   0.6,
+   "#a58fb3"
+  ],
+  [
+   0.8,
+   "#e8dcea"
+  ],
+  [
+   0.95,
+   "#fff6ee"
+  ]
+ ],
+ "roles": {
+  "lead": "#ff8a5b",
+  "alert": "#ff5a6e",
+  "support": "#ffd3a8",
+  "glow": "#ffb38a",
+  "warm": "#ffd3a8"
+ },
+ "shadow": "#12061a",
+ "light": "radial-gradient(80% 50% at 75% 18%, rgba(255,140,110,.75) 0%, rgba(255,140,110,0) 70%)",
+ "blend": "screen",
+ "lightOp": 0.3,
+ "src": {
+  "lead": "#5d98f0",
+  "alert": "#b35f48",
+  "support": "#e0c6a3",
+  "glow": "#8fe6ff",
+  "warm": "#ffc247"
+ },
+ "cmax": 0.19
+}

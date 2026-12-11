@@ -1,0 +1,55 @@
+{
+ "name": "C Burgundy theatre",
+ "neutral": [
+  [
+   0.12,
+   "#2a0b12"
+  ],
+  [
+   0.22,
+   "#45131f"
+  ],
+  [
+   0.36,
+   "#5e1e2c"
+  ],
+  [
+   0.6,
+   "#b48a8f"
+  ],
+  [
+   0.8,
+   "#f0dcd8"
+  ],
+  [
+   0.95,
+   "#fff3e2"
+  ]
+ ],
+ "roles": {
+  "lead": "#f7c873",
+  "alert": "#ff7a59",
+  "support": "#9ed0c5",
+  "green": "#9ed0c5",
+  "sage": "#b9c79a"
+ },
+ "shadow": "#16040a",
+ "light": "radial-gradient(70% 45% at 50% 30%, rgba(184,67,79,.9) 0%, rgba(184,67,79,0) 70%)",
+ "blend": "screen",
+ "lightOp": 0.4,
+ "src": {
+  "lead": "#e3ad4b",
+  "alert": "#d27255",
+  "support": "#7aa2ff",
+  "green": "#5ee0a0",
+  "sage": "#89a17c"
+ },
+ "cmax": 0.19,
+ "keep": [
+  "#2a2320",
+  "#1d1a18",
+  "#2f2620",
+  "#4a3426",
+  "#4a3a2e"
+ ]
+}
