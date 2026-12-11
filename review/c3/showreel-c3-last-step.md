@@ -3,7 +3,7 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: client Not yet on draft #7 (colour); the scene and config are restored to draft #5 (the Good draft, DRAFT: PASS de2f01cc). postOn 2026-12-12.
+STEP: draft #8 = draft #5 + the critic pre-render fixes 1-2 (motion only), building. postOn 2026-12-12.
 NEXT: owner chat runs the critic on draft #5 and dispatches the one render.
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall") | the "C Burgundy theatre" reset palette (drafts #6 and #7; client 11 Dec: "Colour is still not right ... not any from A or B or C")
 PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
@@ -426,4 +426,9 @@ Draft #7 (CI run 48788437896): DRAFT: PASS fe33f0fe (real voice). PACE 2.59; HAR
 
 ## Builder: back to draft #5 colours (Fri 11 Dec; CLIENT D7)
 scripts/channel3/last-step.html and .json restored byte for byte from the draft #5 commit (a95a398 = 6f125f7 for these files); qa.palette.look dropped with it (the config is #5's). harmony.LOOKS stays in the kit (no reel names it now).
-PREFLIGHT-ALL: PASS de2f01cc (showreel-c3-last-step, 52 s)
+
+## Builder: draft #8 (Fri 11 Dec; critic pre-render fixes 1-2 on #5, owner chat go, extra cap $4)
+1. Figure kept out of the headline slot and off the left edge: a soft screen-space mask on the whole figure, worked back through the camera each frame (screen = world x zoom + offset): nothing of it above y 27 % or left of x 3 % (feather 3 % of the frame). The walk, the climb and every timing are unchanged; at the walk start (about 14.0-14.6 s) the upper thighs fade upward under the headline like the shirt already did, and the climb out of the close-up (about 11.3-12.3 s) fades at the left / top edges instead of running up to y 4 %.
+2. The figure fades as ONE group (one opacity on legs, seat, shoes and their rail copy), same timings: no far leg through the near one, no doubled shoe at the 16.9 s fade-out and the 17.33-17.6 s fade-in.
+Colours, story, script, voice and sound are #5's (CLIENT D7).
+PREFLIGHT-ALL: PASS 53dcf7b1 (showreel-c3-last-step, 61 s)

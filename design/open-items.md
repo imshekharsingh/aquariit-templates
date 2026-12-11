@@ -25,7 +25,9 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
   21 (Kokoro revision pin), 22 (resume the paused triggers channel by channel: ask the client after the web reel decision).
 
 - **Account split (18:15 IST):** builders are owned by the new-account owner chat session_01YGjqKKCncDTZaYfXzTnxw4; first-account scheduled fires do not start or nudge builders (owner-handover-current.md section 2). Review: Mon 14 Dec, whether the split still holds.
-- **Look reset decided (client, 11 Dec 18:45 IST):** Web C, Tech C, Turns Out C (design/colour-reset-2026-12-11.md). Apply before any final render; review date Sat 12 Dec (first reel in the new look).
+- **LOOK RESET REVERSED (client, 11 Dec 18:42-18:54 IST):** last-step #7 Not yet "continue with what we had on it, not any from A or B or C"; popcorn and tap-pay "Go back to old colours". Every reel keeps its own colours; the starter-default job was stopped unpushed. A/B/C go to TRIED AND REJECTED in each card. Review Wed 16 Dec: ask the client how new reels pick colours.
+- **FIRST ACCOUNT, please act:** client answered YES (12:07 UTC) to old-tasks-off: turn off trig_01Eb6D2Z5bv58DJt39tiKGmw and trig_01UoGDG8fGvphSNWSZHdE7XS (update_trigger enabled=false). The probe cannot send_message (probe-log 11 Dec: refused), so client Feedback is checked by the new owner chat on demand.
+- (superseded) **Look reset decided (client, 11 Dec 18:45 IST):** Web C, Tech C, Turns Out C (design/colour-reset-2026-12-11.md). Apply before any final render; review date Sat 12 Dec (first reel in the new look).
 
 ## Waiting on the client (decide)
 | # | item | since | review date | owner chat's recommendation |
