@@ -185,3 +185,17 @@ WAIVED: TEXT CLEAR 0.25-6.0 s (widened by the owner chat after new hits at 3.25-
 GATE: READY TO RENDER b43c5d22 (draft 48703675549 PASS, PREFLIGHT-ALL PASS b43c5d22, review-gate passes locally; render not dispatched by the builder)
 WAIVED: LOOK (owner chat 11 Dec: the LOOK check compares brightness with the dark-ink ai-memory gold; the client's bar asks for colour and light with depth, so the rescue lifts exposure on purpose; frame luma min 64.8, HARMONY passes)
 PREFLIGHT-ALL: PASS ceb27a74 (showreel-tech-hdmi-price, 36 s)
+
+## RESCUE (owner chat 11 Dec: the render played like a slide; a picture-only rescue, same script, voice.at, pauses, palette and beats)
+- DRAFT 8 (CI run 48714788756 @8d2395a): FAIL d0be9992: HARMONY H6 0.10 (hero not separated from the lifted ground); FLICKER A-B-A 5.9 at 11.43 s (headline swap dip), 4.2 at 4.13 s (tag swing under the close-up).
+  Fix: a screen-fixed light pool on the ground under the cables; tag kick 7 -> 4; softer side fade on the hero layer (EDGES).
+- DRAFT 9 (CI run 48716762668 @0a5f2e9): FAIL dc46e872: FLICKER jump 5.2 at 4.17 s ($40 tag swing at 1.8x). HARMONY PASS (H6 0.18).
+  Owner chat: no stacked headlines (points 40, 50, F9): the swap is now old out 0.2 s with 8 px drift up, new in from +0.06 s (0.14 s overlap), never both over 50 %.
+- DRAFT 10 (CI run 48717616960 @bcdf4ee): PASS c36ef1dc (tag kick 2.5 over 0.9 s).
+  Owner chat after the 3 fps sheet (7.5/10): label card as the hero of 6-8 s (60 %+ wide, centred, shrinks on "four K"); 4K chip 12 px+ clear of the top plug.
+- DRAFT 11 (CI run 48722088486 @2b28581): PASS ceb27a74: PACE pauses 1.10 / 1.50, ENDING 1.4 s, LOUD -14.0 LUFS, HARMONY H4 0.64 / H6 0.25, FLICKER, EDGES, POP PASS.
+  Card 67 % wide centred over the cables at 6.0-7.7 s, linked to the $4 tag, shrinks to its tile on "four K"; tile at 80 % in the close-ups (17-20 px clear of the 4K chip, which clears the top plug by 22 px+);
+  NO LABEL scrim fades in (no jump on the lit pool); chip on its own layer (no glyph snapping); lit pool with a warm centre and a soft top / floor falloff (no black band).
+  Bars on the CI file: B2 1 s diff min 3.86, B4 luma min 47.9 (median 60.1). Local: SAFE ZONE ok, OVERLAP none, BAND clear, FLOW 85 %; PREFLIGHT-ALL PASS ceb27a74; review-gate passes.
+  3 fps sheet (real voice): review/tech/showreel-tech-hdmi-price.rescue-sheet-3fps.jpg
+GATE: READY TO RENDER ceb27a74 pending the critic on draft 11 (draft 48722088486 PASS, PREFLIGHT-ALL PASS ceb27a74; render not dispatched by the builder)
