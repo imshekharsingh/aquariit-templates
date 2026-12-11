@@ -1,7 +1,7 @@
 """Self-test of the ALIVE judges (scripts/qa/alive.py) on synthetic clips, and, when the two calibration MP4s are present, on the real pair
 (ALIVE_CAL_DIR, default reel-files/: showreel-65-lazy-v3.mp4 from node scripts/reel-fetch.mjs, and the popcorn draft #1 as popcorn-d1.mp4 from /reels/drafts/):
 popcorn draft #1 must read HOLD LIFE over the limit (FAIL once hard), 65-lazy-v3 must pass all three."""
-import os, sys
+import json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alive
@@ -38,6 +38,15 @@ cfg = {'qa': {'sync': [{'word': 'lazy'}]}, 'voice': {'at': [0.4, 4.4]}}
 assert alive.key_times(cfg, {'words': [{'word': 'Add', 'start': 7.4}, {'word': 'lazy.', 'start': 8.1}]}) == [8.1]
 assert alive.key_times(cfg) == [0.4, 4.4]
 print('ALIVE judges: synthetic clips ok')
+
+# REGRESSION GUARD (studio daily 11 Dec 2026): fixed readings of the calibration pair, committed, so the guard runs on every npm run check
+# (the MP4s are private and not in the repo). Re-made only when a measure changes on purpose: both verdicts below must still hold.
+fx = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'alive-fixtures.json')))
+pc, lz = fx['popcorn-d1'], fx['showreel-65-lazy-v3']
+bad = alive.judge_hold(None, hard=True, d=pc['core']); assert bad[0] == 'FAIL', ('popcorn d1 must FAIL HOLD LIFE', bad)
+good = alive.judge_hold(None, hard=True, d=lz['core']); assert good[0] == 'PASS', ('65-lazy-v3 must PASS HOLD LIFE', good)
+rc = alive.judge_react(None, lz['keys'], hard=True, d=lz['react']); assert rc[0] == 'PASS', ('65-lazy-v3 must PASS REACT', rc)
+print('ALIVE regression (fixtures): popcorn d1 FAIL HOLD LIFE (' + bad[1] + '); 65-lazy-v3 PASS HOLD LIFE and REACT')
 
 d = os.environ.get('ALIVE_CAL_DIR', 'reel-files')
 pop_mp4, lazy_mp4 = os.path.join(d, 'popcorn-d1.mp4'), os.path.join(d, 'showreel-65-lazy-v3.mp4')

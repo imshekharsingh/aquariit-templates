@@ -23,6 +23,8 @@ GRADING (client 11 Dec): every draft is graded by the owner chat within minutes:
 | Turns Out | shampoo | - | dropped (popcorn took Sun) | - |
 Open client questions: N14 waiver for 66-focus; one more last-step render (yes/no); confirm tilt up to ~$50; reactions on 3 drafts waiting in the app.
 
+Studio daily 17:20 IST (11 Dec): N14 now reads effect hits only (scripts/qa/ref-lab.py `effect_level`): re-run the 66-focus lab or next draft and read the LEVEL line BEFORE asking the client for the N14 waiver. From 14 Dec a draft refuses to build without a real-voice `SCRIPT: TIMED` line (scripts/script-gate.mjs). Grade with design/anchor-lazy-v3.md section G before any 8/10 (the client said Not yet to all three 8s today). Misses: design/studio/miss-log.md.
+
 ## 3. Scheduled tasks
 Session-bound tasks fire into the owner chat session; **on a new account they must be re-created** (they do not move): create each with create_trigger, bound to the NEW owner chat's session id. All times IST.
 | name | when | what it does |

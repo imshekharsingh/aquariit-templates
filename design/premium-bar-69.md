@@ -105,3 +105,9 @@ Client, 11 Dec: "the detailing is an initial miss; objects moving, changing, edg
 - Point 79. Every object flows in from something on screen, with overshoot and settle: it never pops or fades in. (An object that appears with no travel fails; the kit's `PA.flowIn`, and `PA.problems()` in the scene.)
 - Point 80. The active object visibly reacts (moves or lights, an edge light is allowed) on its word, within 0.3 s of the key word, and each object reacts within 2 frames as the cause reaches it. No glow over text or outlines.
 - Point 81. No hold is still: something is alive in every beat, and no hero region stays still for more than about 1.5 s (ALIVE HOLD LIFE).
+
+## Added 11 Dec (studio daily: misses of the day, append only)
+- Point 82. Nothing pops and nothing sits: every object flows in (bar 79) and the hero core is never still for more than 1.5 s; checked on every draft by ALIVE HOLD LIFE, whose calibration (65-lazy-v3 PASS, popcorn draft #1 FAIL) runs in npm run check.
+- Point 83. A looping idle move is invisible at its wrap: it eases to nothing at the loop point (a fade to 0 over about 0.3 s each side of the wrap), never a bare modulo timer (tech phone-tilt draft 4, one-frame jump at 11.67 s).
+- Point 84. A walking or climbing figure moves like a person: legs alternate left and right with the weight shifting, never one leg hopping (client, Feedback #12, c3 last-step #3).
+- Point 85. The critic judges the whole reel as an independent session: never a subagent of the builder, and no brief may tell it to leave out a weakness.

@@ -89,6 +89,7 @@ FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast",
 (10 Dec tech tick, render 2); a caption that appears as a block.
 
 ## Changelog
+- v4 11 Dec 2026 (studio daily): fade every looping idle move to 0 at its wrap (u = t mod period; strength x smoothstep(min(u, period - u) / 0.3)), never a bare modulo (a kit `PA.loop` is queued: tilt draft 4 jumped at the wrap, bar 83); no idle scale or sway on a parent in a close-up of its child; tech scene changes are moves, never fades (T3b; HDMI tag cross-fades); draw the hero's detail as it arrives (anchor G5); figures walk with alternating legs (bar 84). HOLD LIFE calibration now runs in npm run check (bar 82).
 - v3 11 Dec 2026: ALIVE DEFAULTS (D1-D4, `PA.*`, scripts/kit/alive.js), bar points 79-81, the alive checks (scripts/qa/alive.py), from the client note "the detailing is an initial miss" and the popcorn draft that passed every check.
 - v2 10 Dec 2026: no object static across the reel (idle life on every object, every hold; 3+ detail motions on the hero; light follows motion), from the client note on the tech v1 final.
 - v1 10 Dec 2026: first version, from premium-standard Motion, builder-brief LEGIBLE MOTION, premium-kit sections 2-5, direction.md
