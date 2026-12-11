@@ -56,24 +56,24 @@
     "the photo turns 90 degrees on 'turns' (eased from rest, 0.8 s; declared fast move, direction card)"
    ],
    [
-    5.5,
-    7.4,
-    "the dive through the glass (pushThrough, declared; one continuous zoom from the phone to the 2 mm chip)"
+    4.7,
+    6.6,
+    "the dive through the glass right after 'up' (pushThrough, declared; one continuous zoom from the phone to the 2 mm chip)"
    ],
    [
-    9.2,
-    10.4,
-    "the lid lifts toward the camera and out of frame (declared)"
+    7.8,
+    9.0,
+    "the lid lifts and slides off the right side (0.7 s, declared)"
    ],
    [
-    12.0,
-    13.2,
+    11.9,
+    13.1,
     "the tilt: the whole chip view turns 25 degrees with the phone (declared camera move)"
    ],
    [
-    15.6,
-    17.9,
-    "the pull back out through the glass to the phone; the lid swings back on the way (pushThrough, declared)"
+    15.4,
+    17.6,
+    "the pull back out through the glass to the phone; the lid slides back on the way (pushThrough, declared)"
    ],
    [
     18.1,
@@ -95,7 +95,13 @@
    "support": "#c9a466",
    "key": "#7fb0ff",
    "ink": "#eceff0"
-  }
+  },
+  "subject": [
+   90,
+   320,
+   450,
+   660
+  ]
  },
  "caption": "Your phone knows which way is up because of a weight on springs. 📱\n\n1. Inside sits an accelerometer chip, about 2 mm wide.\n2. In it, a tiny silicon weight hangs on springs.\n3. Tilt the phone and gravity pulls the weight a little to one side.\n4. Fixed plates beside it measure the gap change, and the phone turns the screen to match.\n\nSource: Analog Devices, Analog Dialogue, \"Dual Axis, Low g, Fully Integrated Accelerometers\"; Murata, MEMS basic: accelerometer; Bosch Sensortec BMA400 datasheet (2 x 2 x 0.95 mm package). Read 11 Dec 2026. The phone, the chip and its inside are drawn by us; the movement is shown far larger than real.\n\nDid you know this was in your phone? 👇 Send this to someone who always rotates their screen by accident.",
  "keywords": [
