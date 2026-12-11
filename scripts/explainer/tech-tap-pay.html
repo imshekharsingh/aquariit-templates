@@ -1559,7 +1559,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.go = Math.max(A.code + 1.0, (S[3] || 11.08) - .45); A.GD = 1.45; A.arrive = A.go + A.GD; A.chk = Math.max(A.arrive + .05, at('checks', 1, 11.6) - .05);
     A.appr = Math.max(A.chk + .55, at('approves', 1, 12.4) - .05); A.ret = A.appr + .55; A.RD = 1.0; A.ok = A.ret + A.RD;
     // LINE 5: back to the bank; the copy is lifted out of the trail on "copied"; it hits the door on "useless" and is refused; "twice": the USED row lights
-    A.cp = Math.max(A.ok + .6, at('copied', 1, 15.0) - .15); A.cfly = A.cp + .55; A.CF = .85; A.hit = Math.max(A.cfly + A.CF, at('useless', 1, 16.0) - .1);
+    A.cp = Math.max(A.ok + .6, at('copied', 1, 15.0) - .15); A.cfly = A.cp + .38; A.CF = .85; A.hit = Math.max(A.cfly + A.CF, at('useless', 1, 16.0) - .1);
     A.twice = Math.max(A.hit + .6, at('twice', 1, 17.2) - .05);
     A.LS = Math.min(DUR - .85, Math.max(DUR - 1.25, A.end + .05));
     var cw = cardPt(CARD, CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2); A.chipW = cw;
@@ -1572,7 +1572,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       { t: A.go, d: .75, x: cw.x + 70, y: 530, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
       { t: A.go + .55, d: .9, x: BANK.x, y: 500, z: ZB, e: IO },                       // then follow the code to the bank, now close beside the terminal (declared)
       { t: A.ret - .05, d: A.RD + .1, x: 282, y: 505, z: ZB, e: IO },                  // follow the tick back to the terminal (declared)
-      { t: A.cp - .25, d: 1.15, x: BANK.x, y: 516, z: 1.08 * ZB, e: IO },                // back to the bank for the copy (declared)
+      { t: A.cp - .25, d: 1.15, x: BANK.x - 18, y: 516, z: 1.08 * ZB, e: IO },                // back to the bank for the copy (declared)
       { t: A.LS, d: DUR - A.LS, x: 270, y: 520, z: ZB, e: IO }                          // the loop home (declared)
     ];
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
@@ -1647,7 +1647,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       g.save(); g.fillStyle = LEAD; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 10; g.shadowOffsetY = 5; ts.x += ofs; g.beginPath(); g.arc(ts.x, ts.y, r, 0, TAU); g.fill(); g.shadowColor = 'transparent';
       g.strokeStyle = '#0d2a20'; g.lineWidth = r * .3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(ts.x - r * .43, ts.y); g.lineTo(ts.x - r * .1, ts.y + r * .33); g.lineTo(ts.x + r * .47, ts.y - r * .33); g.stroke(); g.restore(); }
     // the copy: lifted out of the trail (red), flies into the bank door, is refused (a red cross), drops and breaks
-    var lift = back(P(t, A.cp, A.cp + .5), 1.3), fly = IO(P(t, A.cfly, A.cfly + A.CF)), hitK = P(t, A.hit, A.hit + .55);
+    var lift = back(P(t, A.cp, A.cp + .5), 1.3), fly = IO(P(t, A.cfly, A.cfly + A.CF)), hitK = SE(P(t, A.hit, A.hit + .6));
     if (t > A.cp && t < A.hit + .6) { var mid = path(.62), dst = { x: BANK.x, y: BANK.y + BANK.h * .2 }, cp2 = { x: mix(mid.x, dst.x, fly), y: mix(mid.y - 60 * lift, dst.y, fly) - 40 * Math.sin(Math.PI * fly) };
       var bounce = hitK > 0 ? { x: -60 * hitK, y: 120 * hitK * hitK - 40 * hitK } : { x: 0, y: 0 }, s2 = toScr(cam, cp2.x + bounce.x, cp2.y + bounce.y);
       g.save(); g.globalAlpha = 1 - SE(P(t, A.hit + .25, A.hit + .55)); g.translate(s2.x, s2.y); g.rotate(-.5 * hitK); g.translate(-s2.x, -s2.y);
