@@ -3413,3 +3413,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   only 0.02 or less: tile chroma old -> new +5 % / 0 %. Cost: web starter H4 0.64 -> 0.51 (0.38 before the kit); tech and Turns Out unchanged.
   Lift 3.4 on greys reaches only 0.56 and washes the dim caption words, so it stays 2.1. Asked the owner chat for a ruling on the 0.60 grade target.
 - review/baseline/web-before-after.mp4 re-made. premium-kit.md section 7 and rules-web W-F updated to the new numbers.
+
+## 11 Dec 2026 - rules-web W-F: light-material hero (owner chat ruling)
+- Owner chat: keep the grade off colour; web's H4 0.60+ comes from one light-material hero (L 0.80+), as lazy-v3 did. One line added to W-F.
