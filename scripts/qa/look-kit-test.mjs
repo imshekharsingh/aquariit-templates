@@ -40,7 +40,7 @@ const r = await p.evaluate(() => {
   const rings = [...document.querySelectorAll('[data-pl=ring]')]; const hr = (t) => { at(t); const q = rings.find((x) => +x.style.opacity > 0); return q ? { s: +(q.getBoundingClientRect().width / q.offsetWidth).toFixed(3), o: +q.style.opacity, z: cs(q).zIndex } : null; };
   out.r0 = hr(1.0); out.r1 = hr(1.15); out.r2 = hr(1.29);
   const chip = g('chipA'); const ty = (t) => { at(t); const m = /matrix\(([^)]+)\)/.exec(cs(chip).transform); return m ? m[1].split(',').map(parseFloat) : [1, 0, 0, 1, 0, 0]; };
-  out.cv = [1.4, 1.5, 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.1].map((t) => ty(t)[4]); out.cvB = ty(1.8)[4]; out.hidden0 = (at(.5), cs(chip).visibility); out.slotO = (at(1.4), +cs(document.querySelector('[data-pl=slot]')).opacity); out.slotGone = (at(2.5), +cs(document.querySelector('[data-pl=slot]')).opacity);
+  out.cv = [1.4, 1.5, 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.1].map((t) => ty(t)[4]); out.cvB = ty(1.8)[4]; out.hidden0 = (at(.5), cs(chip).visibility); out.slotO = (at(1.72), +cs(document.querySelector('[data-pl=slot]')).opacity); out.slotGone = (at(2.5), +cs(document.querySelector('[data-pl=slot]')).opacity);
   out.guide = !!document.querySelector('[data-pl=path]'); out.audit = PL.audit({ dur: 6 }); out.prob = window.PK_PROBLEMS; return out; });
 ok(r.radius === '17px' && r.border === '0px', 'card radius 34 px at 1080 (17 css px), no border', [r.radius, r.border]);
 ok(!/inset/.test(r.shadow) && /rgba\(0, 0, 0, 0\.3\)/.test(r.shadow), 'a soft drop shadow, never inset', r.shadow);
@@ -85,6 +85,27 @@ ok(a.some((x) => /^hold 0\.00-6\.00 s/.test(x)), 'a still frame for 6 s is a hol
 ok(a.some((x) => /text scaled at rest/.test(x)), 'text scaled at rest is reported', a); ok(a.some((x) => /text under a blur at rest/.test(x)), 'text under a blur at rest is reported', a);
 ok(a.some((x) => /pure white text/.test(x)), 'pure white text is reported', a); ok(a.some((x) => /more than 2 font weights/.test(x)), 'a third weight is reported', a);
 ok(a.some((x) => /fractional pixel at rest/.test(x)), 'text on a fractional pixel at rest is reported', a);
+
+
+// ---- fixes 11 Dec (owner chat): overlapping landings are reported, a slot may not stay over 0.4 s, one outline at rest, the ground lift reads ----
+const ov = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=st style="position:absolute;left:0;top:0;width:540px;height:960px"><div id=h style="position:absolute;left:195px;top:250px;width:150px;height:150px"></div>
+<div id=a style="position:absolute;left:100px;top:500px;width:100px;height:50px"></div><div id=b style="position:absolute;left:150px;top:510px;width:100px;height:50px"></div><div id=c style="position:absolute;left:300px;top:500px;width:100px;height:50px"></div></div>
+<script>${kit}
+window.DUR = 6; PK.reset(6); PL.install(); PL.use('web'); var g = function(i){ return document.getElementById(i); }; PL.ground(g('st'), g('h')); PL.rings(g('h'), { from: 0, to: 6 });
+PL.travel([g('a'), g('b')], { from: g('h'), land: 1.5, slot: true, id: 'ov' }); PL.travel(g('c'), { from: g('h'), land: 3, slot: true, id: 'ok' });
+PK.publish(); window.seek = function(t){ PK.apply(t); }; document.documentElement.setAttribute('data-ready', 1);</script>`;
+const o2 = await open('ov.html', ov);
+const w = await o2.evaluate(() => { const vis = (t) => { window.seek(t); return [...document.querySelectorAll('[data-pl=ring],[data-pl=slot]')].filter((x) => +getComputedStyle(x).opacity > .01 && getComputedStyle(x).visibility !== 'hidden').length; };
+  let life = 0; for (let t = 2.4; t < 3.6; t += 1 / 30) { window.seek(t); const sl = document.querySelectorAll('[data-pl=slot]')[0]; if (+getComputedStyle(sl).opacity > .02) life += 1 / 30; }
+  const slotsLife = (() => { const out = []; document.querySelectorAll('[data-pl=slot]').forEach((sl) => { let n = 0; for (let t = 0; t < 6; t += 1 / 30) { window.seek(t); if (+getComputedStyle(sl).opacity > .02) n++; } out.push(n / 30); }); return out; })();
+  return { rest: vis(5), prob: window.PK_PROBLEMS, slotsLife }; }); await o2.close();
+ok(w.rest === 1, 'at rest exactly ONE quiet outline stays around the hero', w.rest);
+ok(w.prob.some((x) => /travel a and b land overlapping/.test(x)) && !w.prob.some((x) => /ok/.test(x) && /overlapping/.test(x)), 'parts that land overlapping are reported', w.prob);
+ok(w.slotsLife.every((v) => v <= .4), 'a slot is on screen 0.4 s at most', w.slotsLife);
+const gp = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 1 }); await gp.goto('file://' + join(dir, 'good.html')); await gp.evaluate(() => window.seek(.2));
+const buf = (await gp.screenshot()).toString('base64'); const lum = await gp.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  const L = (x, y) => { const d = g.getImageData(x, y, 1, 1).data; return .2126 * d[0] + .7152 * d[1] + .0722 * d[2]; }; return { near: L(270, 245), far: L(8, 940), nearRGB: [...g.getImageData(270, 245, 1, 1).data] }; }, buf); await gp.close();
+ok(lum.near - lum.far >= 4, 'the ground lift reads on a still (luma at least 4 of 255 above the corner)', lum);
 
 // ---- the demo scene (built only from the kit) passes its own audit and the registration checks ----
 const d = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 }); d.on('pageerror', (e) => errs.push('demo: ' + e.message));

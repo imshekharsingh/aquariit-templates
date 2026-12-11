@@ -9,7 +9,7 @@
 //   LOOK SYSTEM
 //   PL.card(el, o)             THE card: radius 32-36 px, ONE 2 px top-lit hairline edge (+10 L over the body at the top, fading to +4), a soft drop shadow
 //                              (25 % black, +18 px, blur 40 px); no inset or double border, no outer neon. o: { body, r }
-//   PL.ground(host, hero, o)   THE ground: the channel ground colour, a radial lift 20 % lighter behind the hero (radius 50 % of the width), warmed 27 % toward the
+//   PL.ground(host, hero, o)   THE ground: the channel ground colour, a radial lift 20 % lighter (and at least +7 L*, so it reads at phone size) behind the hero (radius 50 % of the width), warmed 27 % toward the
 //                              accent; it FOLLOWS the hero (re-centred every frame from the hero's own box). o: { lift (1.15-1.25), warm (.25-.30), r (.45-.55) }
 //   PL.type(el, kind, o)       THE type scale: kind display (800, 120 px) · label (500, 34) · code (500, 30) · caption (800, 66); two weights only, tabular figures,
 //                              warm white (never #fff), sizes and positions on whole device pixels, never a filter or a scale at rest. o: { size, dim, accent }
@@ -24,7 +24,7 @@
 //   PL.travel(el | [els], o)   a part flies in along an INVISIBLE arc into a VISIBLE slot: power2.in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, small parts
 //                              staggered 67 ms, an arrival ring on landing. o: { from (element or {x, y} screen px), at | land, d, slot, stagger, arc, react }
 //   PL.idle(el, o)             life so nothing holds over 1.2 s: text-safe (edge shimmer) on a card, a whole-pixel drift on a part with no text; o: { from, to, kind }
-//   PL.rings(hero, o)          two concentric hairline rings 54 px apart that pulse behind a hero (idle life for a hero)
+//   PL.rings(hero, o)          ONE quiet halo line 54 px out that pulses behind a hero (idle life for a hero; never more than one outline at rest)
 //   PL.into(outEls, inEls, at, o) "transform into the next": the old group slides up 15 % with ease-in while the next arrives from below (overlapped, staggered
 //                              67 ms): a one-take scene change, never a fade or a cut. o: { d, rise, stagger, over }
 //   PL.alive(el, o)            the default for ONE object: travel (when o.from) + arrival ring + text-safe idle
@@ -32,7 +32,7 @@
 //   PL.problems()              registration checks (a hold over 1.2 s with no life on a registered object, a third burst, a travel outside 0.30-0.40 s, a caption
 //                              key word that is not on its spoken word); PL.install() merges them into window.PK_PROBLEMS
 //   PL.audit(o)                the DOM audit the draft gate runs (scripts/qa/look-gate.mjs): seeks window.seek every 1/15 s and lists a hold over 1.2 s (nothing
-//                              on screen changes; the last o.endCard s are exempt), a VISIBLE guide or path line, text under a filter or a scale (or on a
+//                              on screen changes; the last o.endCard s are exempt), a VISIBLE guide or path line, an empty slot over 0.4 s, text under a filter or a scale (or on a
 //                              fractional pixel) at rest, pure white text, and more than 2 font weights
 //   PL.timeline() every registered beat · PL.reset() · PL.refs the tokens in use
 var PL = (function(){
@@ -102,14 +102,14 @@ var PL = (function(){
 
   // ---------- ground: one component, follows the hero ----------
   function ground(host, hero, o){ need(); o = o || {}; isolate(host);
-    var n = mk('div', host, { 'data-pl': 'ground' }, true), lift = scaleL(T.ground, Math.max(1.15, Math.min(1.25, o.lift || 1.2))), warm = mixC(lift, T.accent, Math.max(.25, Math.min(.30, o.warm == null ? .27 : o.warm)));
+    var n = mk('div', host, { 'data-pl': 'ground' }, true), lg = lab(T.ground)[0], k20 = Math.max(1.15, Math.min(1.25, o.lift || 1.2)), lift = dL(T.ground, Math.max(lg * (k20 - 1), o.minL == null ? 7 : o.minL)), warm = mixC(lift, T.accent, Math.max(.25, Math.min(.30, o.warm == null ? .27 : o.warm)));
     n.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:-2;pointer-events:none;background:' + T.ground;
     GROUNDS.push({ n: n, host: host, hero: hero, lift: lift, warm: warm, r: Math.max(.45, Math.min(.55, o.r || .5)), breathe: o.breathe !== false, peak: o.peak == null ? 1 : o.peak, base: rect(hero.nodeType ? hero : host) });
     apply(0); return n; }
   function groundAt(g, t){ var h = g.hero, hr, hh = rect(g.host);
     if (h && h.nodeType) hr = rect(h); else if (h) hr = { x: hh.x + h.x * hh.w, y: hh.y + h.y * hh.h, w: 0, h: 0 }; else hr = { x: hh.x + hh.w / 2, y: hh.y + hh.h / 2, w: 0, h: 0 };
     var x = (hr.x + hr.w / 2 - hh.x) * unit(g.host), y = (hr.y + hr.h / 2 - hh.y) * unit(g.host), R = g.r * frameW() * (g.breathe ? 1 + .025 * Math.sin(t * 2 * Math.PI / 3.6) : 1);
-    g.n.style.background = 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + (g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm) + ' 0%,' + g.lift + ' 42%,' + T.ground + ' 100%)'; }
+    g.n.style.background = 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + (g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm) + ' 0%,' + mixC(g.warm, g.lift, .55) + ' 24%,' + g.lift + ' 52%,' + mixC(g.lift, T.ground, .6) + ' 80%,' + T.ground + ' 100%)'; }
 
   // ---------- type scale: display, label, code, caption ----------
   var SCALE = { display: { px: 120, w: 800, mono: false, ls: '-.02em', lh: 1.04 }, label: { px: 34, w: 500, mono: false, ls: '0', lh: 1.2 },
@@ -181,7 +181,7 @@ var PL = (function(){
     list.forEach(function(e, i){ var id = o.id ? o.id + (list.length > 1 ? i : '') : idOf(e), d = o.d == null ? .36 : o.d, st = o.stagger == null ? .067 : o.stagger, t1 = o.land != null ? o.land + i * st : (o.at || 0) + i * st + d, t0 = t1 - d, settle = o.settle == null ? .13 : o.settle, over = o.over == null ? .015 : o.over;
       if (!o.fast && (d < .30 || d > .40)) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: ' + d + ' s is outside 0.30-0.40 s');
       var src = Array.isArray(o.from) ? o.from[i] || o.from[0] : o.from, a = rect(e), u = unit(e), sx, sy;
-      if (src && src.nodeType) { var b = rect(src); sx = b.x + b.w / 2; sy = b.y + b.h / 2; } else if (src && src.x != null) { sx = src.x; sy = src.y; }
+      if (src && src.nodeType) { var b = rect(src); sx = b.x + b.w / 2; sy = b.y + b.h / 2; if (list.length > 1 && !Array.isArray(o.from)) { sx += (i - (list.length - 1) / 2) * a.w * 1.1; sy = b.y + b.h * .85; } }   // parts leave from separate points one part-width apart, never stacked else if (src && src.x != null) { sx = src.x; sy = src.y; }
       if (sx == null) { WARN.push('travel ' + id + ': no source on screen (a part flies out of something visible, never pops in)'); sx = a.x + a.w / 2; sy = a.y + a.h / 2 - 1; }
       var S = { x: (sx - (a.x + a.w / 2)) * u, y: (sy - (a.y + a.h / 2)) * u }, dist = Math.hypot(S.x, S.y), frac = dist / u / frameW();
       if (frac < .12) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: only ' + (frac * 100).toFixed(1) + ' % of the frame width (a travel is 25-40 %; 12 % is the least)');
@@ -190,13 +190,14 @@ var PL = (function(){
       var pos = function(q){ if (q <= 1) { var m = 1 - q; return { x: m * m * S.x + 2 * m * q * C.x, y: m * m * S.y + 2 * m * q * C.y }; } return { x: -2 * C.x * (q - 1), y: -2 * C.y * (q - 1) }; };
       var slot = null; if (o.slot !== false && o.slot != null) { var host = e.parentNode; isolate(host); slot = mk('div', host, { 'data-pl': 'slot' }, true); var cs = getComputedStyle(e), L = e.offsetLeft, Tp = e.offsetTop;
         slot.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + L + 'px;top:' + Tp + 'px;width:' + e.offsetWidth + 'px;height:' + e.offsetHeight + 'px;border-radius:' + (cs.borderTopLeftRadius || '10px') + ';border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px dashed ' + rgba(T.text, .22) + ';background:' + rgba(T.text, .03) + ';opacity:0';
-        var sIn = t0 - (o.slotLead == null ? .5 : o.slotLead); fx(slot, function(t){ return { o: IO(P(t, sIn, sIn + .25)) * (1 - IO(P(t, t1 + .02, t1 + .22))) }; }); }
+        var sIn = t1 - (o.slotLead == null ? .26 : Math.min(.26, o.slotLead)); fx(slot, function(t){ return { o: IO(P(t, sIn, sIn + .08)) * (1 - IO(P(t, t1 + .02, t1 + .12))) }; }); }   // a slot shows only while its part is in flight and is gone 0.12 s after it lands (0.4 s at most)
       fx(e, function(t){ if (t < t0 - (o.hidden === false ? 1e9 : 0)) return o.hidden === false ? null : { o: 0 };
         if (t >= t1 + settle) return null; var q = t < t1 ? umax * IN2(P(t, t0, t1)) : 1 + (umax - 1) * (1 - OUT2(P(t, t1, t1 + settle))), p = pos(q);
         return { tx: p.x, ty: p.y, s: t < t1 ? mix(.94, 1, IN2(P(t, t0, t1))) : 1, o: o.hidden === false ? 1 : cl((t - t0) / .05) }; });
       cover(id, t0, t1 + settle, 'travel'); LOG.push({ kind: 'travel', t0: +t0.toFixed(3), t1: +t1.toFixed(3), d: d, id: id, frame: +(frac * 100).toFixed(1) });
       if (o.react !== false) arrive(e, t1, { id: id, cause: t1, host: o.host, color: o.color });
       out.push({ t0: +t0.toFixed(3), t1: +t1.toFixed(3), slot: slot }); });
+    for (var p1 = 0; p1 < list.length; p1++) for (var p2 = p1 + 1; p2 < list.length; p2++) { var r1 = rect(list[p1]), r2 = rect(list[p2]); if (r1.x < r2.x + r2.w && r2.x < r1.x + r1.w && r1.y < r2.y + r2.h && r2.y < r1.y + r1.h) WARN.push('travel ' + idOf(list[p1]) + ' and ' + idOf(list[p2]) + ' land overlapping (give each part its own slot)'); }
     return out.length === 1 ? out[0] : out; }
 
   // idle: nothing holds over 1.2 s. A card shimmers its EDGE (text never moves); a part with no text drifts on whole device pixels
@@ -207,11 +208,11 @@ var PL = (function(){
       fx(e, function(t){ if (t < from || t > to) return null; var env = IO(P(t, from, from + .8)) * (1 - IO(P(t, to - .8, to))), u2 = t - from; return { tx: q(a * Math.sin(TP * u2 / per + ph) * env), ty: q(a * .8 * Math.sin(TP * u2 / (per * 1.37) + ph + 1.3) * env) }; }); }
     else { WARN.push('idle ' + id + ': a part with text needs a card edge (PL.card) to shimmer, or its own life (a counter, a scroll, a cursor); text never drifts or scales'); }
     cover(id, from, to, 'idle', to); LOG.push({ kind: 'idle', t0: from, t1: to, id: id }); return { t0: from, t1: to, kind: kind }; }
-  // rings: two concentric hairline rings 54 px apart that pulse behind a hero (R42 crop3): the hero's own idle life
+  // rings: ONE quiet hairline halo 54 px out that pulses behind a hero (client: never a stack of resting outlines): the hero's own idle life
   function rings(hero, o){ need(); o = o || {}; var host = o.host || hero.offsetParent || document.body, B = ringBox(host, hero, o), col = o.color || T.accent, from = o.from || 0, to = o.to == null ? dur(o) : o.to, gap = 54 * U() * 2 / 2, id = o.id || idOf(hero) + '-rings'; isolate(host);
-    for (var i = 0; i < 2; i++) (function(i){ var pad = gap * (i + 1), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
+    for (var i = 0; i < 1; i++) (function(i){ var pad = gap * (i + 1), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
       n.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2 - pad).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2 - pad).toFixed(1) + 'px;width:' + (B.w + 2 * pad).toFixed(1) + 'px;height:' + (B.h + 2 * pad).toFixed(1) + 'px;border-radius:' + (B.rad === '50%' ? '50%' : (parseFloat(B.rad) + pad).toFixed(1) + 'px') + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
-      fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * (.2 + .12 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
+      fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * (.16 + .08 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
     cover(id, from, to, 'rings', to); LOG.push({ kind: 'rings', t0: from, t1: to, id: id }); return { t0: from, t1: to }; }
 
   // into: "transform into the next": the old group rises 15 % of the height with ease-in while the next group rises into place (overlapped, never an empty frame)
@@ -237,7 +238,7 @@ var PL = (function(){
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
-    var sigs = [], guide = {}, bad = {}, white = {}, weights = {}, fl = {};   // fl: text under a filter / scale / fractional px: per element the run of samples
+    var sigs = [], guide = {}, bad = {}, white = {}, weights = {}, fl = {}, slots = {};   // fl: text under a filter / scale / fractional px: per element the run of samples
     var vis = function(e){ var a = 1; for (var q = e; q && q.nodeType === 1; q = q.parentElement){ var cs = getComputedStyle(q); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; a *= +cs.opacity; } return a; };
     var name = function(e){ return (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && e.className.baseVal == null && e.className ? '.' + String(e.className).split(' ')[0] : '')) + ((e.textContent || '').trim() ? ' "' + (e.textContent || '').trim().slice(0, 18) + '"' : ''); };
     var chain = function(e){ var sc = 1, flt = '', blur = false, fr = false; for (var q = e; q && q.nodeType === 1 && q !== document.documentElement; q = q.parentElement){ var cs = getComputedStyle(q);
@@ -253,6 +254,7 @@ var PL = (function(){
         if (!skipSig && tg !== 'CANVAS') { fh(j + '|' + r.left.toFixed(1) + ',' + r.top.toFixed(1) + ',' + r.width.toFixed(1) + ',' + r.height.toFixed(1) + '|' + a.toFixed(2) + '|' + cs.color + '|' + cs.backgroundColor + '|' + cs.backgroundImage.slice(0, 80) + '|' + cs.strokeDashoffset + '|' + cs.filter + '|' + cs.clipPath); var own = ''; for (var c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) own += c.textContent; fh(own);
           if (tg === 'path' || tg === 'line' || tg === 'polyline') fh(e.getAttribute('d') || e.getAttribute('points') || ''); }
         if (tg === 'CANVAS' && !skipSig) { try { var cx = e.getContext('2d'); if (cx) { var dd = cx.getImageData(0, 0, Math.min(e.width, 64), Math.min(e.height, 64)).data, sm = 0; for (var z = 0; z < dd.length; z += 37) sm = (sm + dd[z]) | 0; fh('cv' + sm); } else fh('cv' + t); } catch (_) { fh('cv' + t); } }
+        if (e.getAttribute('data-pl') === 'slot' && a > .05) { var sl = slots[j] || (slots[j] = { n: 0, last: -9, t0: t, done: false }); sl.n = sl.last === i - 1 ? sl.n + 1 : 1; if (sl.n === 1) sl.t0 = t; sl.last = i; if ((sl.n - 1) * step > .45 && !sl.done) { sl.done = true; out.push('empty dashed slot on screen from ' + sl.t0.toFixed(2) + ' s for over 0.4 s (it fills or vanishes within 0.4 s)'); } }
         // a visible guide: a dashed / dotted stroke or border that is not a slot, or a marked path
         if (!e.closest('[data-pl=slot],[data-pl-ok]') && a > .05) { var dash = cs.strokeDasharray && cs.strokeDasharray !== 'none' && cs.stroke && cs.stroke !== 'none' && (cs.fill === 'none' || tg === 'line' || tg === 'path' || tg === 'polyline');
           var bs = /dashed|dotted/.test(cs.borderTopStyle + cs.borderLeftStyle); if ((dash || bs || e.getAttribute('data-pl') === 'path') && !guide[name(e)]) guide[name(e)] = t; }
