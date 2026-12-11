@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Look kit demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* LOOK KIT DEMO (11 Dec 2026; scripts/kit/look.js, design/gold.md "Look kit"): a 7.5 s scene built ONLY from the kit (PK + PL), web palette (ink and mint).
+   Nothing here is hand-drawn except the content: the card, the ground, the type, the captions, the arrival rings, the burst, the travel into slots,
+   the idle life and the one-take change into the next card all come from PL. The tile, the chips and the cards are plain boxes the kit dresses. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#0e1016}
+#st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden}
+.a{position:absolute}
+#hero{left:195px;top:250px;width:150px;height:150px}
+#hero svg{position:absolute;left:41px;top:41px;width:68px;height:68px}
+#site{left:50px;top:430px;width:440px;height:236px}
+#live{left:50px;top:430px;width:440px;height:236px}
+.chip{position:absolute;top:66px;width:120px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+#c1{left:20px}#c2{left:160px}#c3{left:300px}
+#bar{right:20px;top:198px}
+#code{left:20px;top:146px;white-space:pre}
+#lv{left:20px;top:26px}
+#lvs{left:22px;top:122px}
+#cnt{left:22px;top:160px}
+</style>
+</head>
+<body>
+<div id="st">
+  <div id="hero" class="a"><svg viewBox="0 0 68 68"><path d="M34 54V16M16 32 34 14l18 18" fill="none" stroke="#0e1016" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div id="site" class="a">
+    <div id="bar" class="a">yoursite.dev</div>
+    <div id="c1" class="chip">HTML</div><div id="c2" class="chip">CSS</div><div id="c3" class="chip">JS</div>
+    <div id="code" class="a"></div>
+  </div>
+  <div id="live" class="a">
+    <div id="lv" class="a">LIVE</div>
+    <div id="lvs" class="a">deployed worldwide</div>
+    <div id="cnt" class="a"></div>
+  </div>
+</div>
+<script>
+/*premium:begin*/
+// ---- Premium kit (scripts/kit/premium.js, 9 Dec 2026; design/premium-kit.md) ----
+// One shared module for all three channels (web, tech, Turns Out). Client, 9 Dec evening: "movements of object details are so quick that it's not
+// noticeable", "details do not come with premium finish and clean edge", "few things look unnecessarily placed, introduce objects with transitions".
+// Plain JS, no build step, inline SVG and CSS only. It does not need the web motion kit (KM) but uses KM.cue / KM.publish when KM is present.
+// Inlined into a scene's script between the premium begin and end markers (see design/premium-kit.md) by node scripts/channel3/kit-inline.mjs <scene.html>
+// (npm run check fails on a stale copy). Every frame is a pure function of t: register in anchors(), then PK.apply(t) at the end of seek(t).
+// No Date.now, no requestAnimationFrame, no Math.random.
+//   PK.reset(dur)  before registering · PK.apply(t)  every frame (last in seek) · PK.publish(extra)  after registering (instead of KM.publish:
+//     it calls KM.publish when KM is there and then MERGES the kit's transitions, so window.TRANSITIONS is never overwritten)
+//   MATERIALS  PK.surface(kind, o) -> CSS text · PK.paint(el, kind, o) · PK.svgSurface(kind, o) -> SVG string · PK.R radii · PK.shadow(o) ·
+//     kinds: 'glass' 'metal' 'plastic' 'paper' 'screen'; PK.glow(el, o) a glow BEHIND an object · PK.crisp(el) · PK.label(text, o) -> HTML
+//   ENTRANCES (0.6-0.9 s, ease cubic-bezier(.22,.8,.24,1), then a hold of 0.8 s+; each returns { t0, t1, hold, next, k(t) }):
+//     PK.growFrom(parent, child, o) · PK.unfold(el or [els], o) · PK.slideOutOf(parent, el, o) · PK.morph(a, b, o) · PK.drawOn(path, o) ·
+//     PK.camera(world, o) then PK.cameraTo(target, o)
+//     o: { at (start) | land (end, e.g. a word's time), d, hold, out (leave at, the entrance reversed back into its source), outD, fast, cue }
+//   LIFE  PK.sweep(el, at, o) · PK.breathe(el, o) · PK.pulse(el, at, o)
+//   INDICATORS (no hands)  PK.turnArrow(knob, deg, o) · PK.tapRing(point, o) · PK.pointer(target, o)
+//   FOCUS  PK.focus(objects, keys, o): at most 3 in focus, the rest at 40 % and softened (no blur)
+//   PK.EASE(k), PK.ease(x1, y1, x2, y2) -> f, PK.P, PK.mix, PK.cl · PK.timeline() -> every registered beat · PK.problems() -> rule breaks
+//   PRESETS (10 Dec; one frame system per channel): PK.preset(channel, look, o) -> grid, palette, light, type, caption pill, hierarchy, clutter;
+//     PK.place(el, band, align, o) on the grid · PK.support(el, o) secondary to the hero · PK.fontsReady() · PK.audit(o) palette and clutter scan
+//     (reading window.PK_PROBLEMS runs it). Channels: 'web' (looks 'dark', 'light'), 'tech' ('l2'), 'c3' ('v2'). Without a preset nothing changes.
+var PK = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var NS = 'http://www.w3.org/2000/svg', D = { d: .75, hold: .8, min: .6, max: .9 };
+  // a CSS cubic-bezier as a function (Newton then bisection on x), so the motion on screen is the curve in the docs
+  function bez(x1, y1, x2, y2){
+    var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    var X = function(s){ return ((ax * s + bx) * s + cx) * s; }, Y = function(s){ return ((ay * s + by) * s + cy) * s; }, dX = function(s){ return (3 * ax * s + 2 * bx) * s + cx; };
+    return function(x){ if (x <= 0) return 0; if (x >= 1) return 1; var s = x, i;
+      for (i = 0; i < 8; i++) { var e = X(s) - x, g = dX(s); if (Math.abs(e) < 1e-6) return Y(s); if (Math.abs(g) < 1e-6) break; s -= e / g; }
+      var lo = 0, hi = 1; s = x; for (i = 0; i < 30; i++) { var v = X(s); if (Math.abs(v - x) < 1e-6) break; if (x > v) lo = s; else hi = s; s = (lo + hi) / 2; } return Y(s); }; }
+  var EASE = bez(.22, .8, .24, 1), IO = bez(.65, 0, .35, 1), OUT = function(k){ return 1 - Math.pow(1 - k, 3); };
+  var EFX = [], TR = [], LOG = [], PUB = [], WARN = [], CAMS = [], NODES = [], DUR = 20, made = 0, PRE = null, AUD = { done: false, busy: false, list: [] };
+  var km = function(){ return typeof KM !== 'undefined' && KM && KM.cue ? KM : null; };
+  // ---------- style sheet (once) ----------
+  function css(){ if (document.getElementById('pk-css')) return; var s = document.createElement('style'); s.id = 'pk-css';
+    s.textContent = '.pk-sweep{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:5}' +
+      '.pk-sweep i{position:absolute;left:0;top:-10%;width:60%;height:120%;display:block}' +
+      '.pk-ring{position:absolute;border-radius:50%;pointer-events:none;box-sizing:border-box}' +
+      '.pk-ind{position:absolute;overflow:visible;pointer-events:none}' +
+      '.pk-glow{position:absolute;pointer-events:none;border-radius:50%}' +
+      '.pk-crisp,.pk-label{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal;text-shadow:none;filter:none}' +
+      '.pk-label{position:absolute;white-space:nowrap;font-weight:650;line-height:1.15;letter-spacing:.005em;box-sizing:border-box}';
+    (document.head || document.documentElement).appendChild(s); }
+  function el(tag, cls, host){ css(); var e = tag === 'svg' ? document.createElementNS(NS, 'svg') : document.createElement(tag); if (cls) e.setAttribute('class', cls); if (host) { host.appendChild(e); NODES.push(e); } return e; }
+  function svgEl(tag, attrs, host){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (host) host.appendChild(e); return e; }
+  // ---------- geometry (measured once, at registration, with the kit's own transforms cleared by PK.reset) ----------
+  function rect(e){ var r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  function unit(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || (e.getBBox && e.getBBox().width) || r.width; return r.width ? w / r.width : 1; }   // css px of e per client px (camera zoom)
+  // a point of `of` (fx, fy in 0..1 of its box, or { x, y } client px) in the local px of `e`
+  function pointIn(e, of, fx, fy){ var a = rect(e), u = unit(e), p = of && of.nodeType ? (function(){ var b = rect(of); return { x: b.x + b.w * (fx == null ? .5 : fx), y: b.y + b.h * (fy == null ? .5 : fy) }; })() : of;
+    return { x: (p.x - a.x) * u, y: (p.y - a.y) * u }; }
+  // a point of `of` in the coordinates of a positioned host (its padding box), honouring the host's zoom
+  function inHost(host, of, fx, fy){ return pointIn(host, of, fx, fy); }
+  // ---------- timing ----------
+  function span(o, kind){ o = o || {}; var d = o.d == null ? D.d : o.d, sub = o.internal;   // internal: a part of a bigger kit beat (not logged or checked alone)
+    if (!o.fast && !sub && (d < D.min || d > D.max)) WARN.push(kind + ' at ' + (o.at != null ? o.at : o.land) + ' s: ' + d + ' s is outside 0.6-0.9 s (pass fast: true only for camera, cut or loop moves)');
+    var t0 = o.land != null ? o.land - d : (o.at || 0), t1 = t0 + d, hold = o.hold == null ? D.hold : o.hold;
+    if (hold < D.hold && !o.fast && !sub) WARN.push(kind + ' at ' + t0.toFixed(2) + ' s: hold ' + hold + ' s is under 0.8 s');
+    var outD = o.outD == null ? d : o.outD, out = o.out;
+    var ease = o.ease || EASE, k = function(t){ var a = ease(P(t, t0, t1)); return out == null ? a : a * (1 - ease(P(t, out, out + outD))); };
+    var r = { t0: +t0.toFixed(3), t1: +t1.toFixed(3), hold: +(t1 + hold).toFixed(3), next: +(t1 + hold).toFixed(3), out: out, k: k, kind: kind };
+    if (!sub) LOG.push({ kind: kind, t0: r.t0, t1: r.t1, hold: r.hold, out: out == null ? null : +out.toFixed(3), id: o.id || '' }); return r; }
+  function declare(t0, t1, kind){ TR.push([+t0.toFixed(2), +t1.toFixed(2), kind]); }
+  function cue(o, r, x, kind){ var K = km(); if (!K || o.cue === false) return; x = x == null ? 270 : x;
+    K.cue({ t: r.t0, k: 'swish', d: Math.max(.35, r.t1 - r.t0), g: .07, p: .3, x: x, r: .25 });
+    K.cue({ t: r.t1 - .02, k: 'tick', g: .045, p: kind === 'drawOn' ? 3 : 6, x: x, synth: true });
+    if (r.out != null) K.cue({ t: r.out, k: 'swish', d: .35, g: .05, p: -.2, x: x, r: .2 }); }
+  function cx(e){ try { var b = rect(e); return Math.round(b.x + b.w / 2); } catch (_) { return 270; } }
+  // ---------- the compositor: every effect adds to one transform per element; the kit owns transform, opacity, filter and clip-path of what it drives ----------
+  function fx(e, f){ e.__pk = 1; EFX.push({ e: e, f: f }); }
+  var ID = { tx: 0, ty: 0, s: 1, sx: 1, sy: 1, rz: 0, rx: 0, ry: 0, o: 1, sat: 1, bri: 1 };
+  function apply(t){
+    var M = new Map(), i;   // every driven element is written every frame (identity when no effect is active), so any seek order gives the same picture
+    for (i = 0; i < EFX.length; i++) if (!M.has(EFX[i].e)) M.set(EFX[i].e, { tx: 0, ty: 0, s: 1, sx: 1, sy: 1, rz: 0, rx: 0, ry: 0, o: 1, sat: 1, bri: 1, origin: null, persp: 0, clip: null, rad: null, vars: null });
+    for (i = 0; i < EFX.length; i++) { var x = EFX[i], p = x.f(t); if (!p) continue; var c = M.get(x.e);
+      if (p.tx) c.tx += p.tx; if (p.ty) c.ty += p.ty; if (p.s != null) c.s *= p.s; if (p.sx != null) c.sx *= p.sx; if (p.sy != null) c.sy *= p.sy;
+      if (p.rz) c.rz += p.rz; if (p.rx) c.rx += p.rx; if (p.ry) c.ry += p.ry; if (p.o != null) c.o *= p.o; if (p.sat != null) c.sat *= p.sat; if (p.bri != null) c.bri *= p.bri;
+      if (p.origin) c.origin = p.origin; else if (p.origin0 && !c.origin) c.origin = p.origin0; if (p.persp) c.persp = p.persp; if (p.clip) c.clip = p.clip; if (p.rad != null) c.rad = p.rad;
+      if (p.vars) { c.vars = c.vars || {}; for (var v in p.vars) c.vars[v] = p.vars[v]; } }
+    M.forEach(function(c, e){ var s = e.style, idT = !c.tx && !c.ty && c.s * c.sx === 1 && c.s * c.sy === 1 && !c.rz && !c.rx && !c.ry;
+      var tf = idT ? '' : (c.persp ? 'perspective(' + c.persp + 'px) ' : '') + 'translate(' + c.tx.toFixed(2) + 'px,' + c.ty.toFixed(2) + 'px)' + (c.rz ? ' rotate(' + c.rz.toFixed(3) + 'deg)' : '') +
+        (c.rx ? ' rotateX(' + c.rx.toFixed(3) + 'deg)' : '') + (c.ry ? ' rotateY(' + c.ry.toFixed(3) + 'deg)' : '') + ((c.s * c.sx !== 1 || c.s * c.sy !== 1) ? ' scale(' + (c.s * c.sx).toFixed(5) + ',' + (c.s * c.sy).toFixed(5) + ')' : '');
+      if (tf && e instanceof SVGElement && !(e instanceof SVGSVGElement)) s.transformBox = 'fill-box';   // (identity writes '' so an SVG transform attribute stays in charge)
+      s.transform = tf; s.transformOrigin = c.origin || ''; s.opacity = c.o >= .999 ? '' : cl(c.o).toFixed(3); s.visibility = c.o <= .002 ? 'hidden' : '';
+      s.filter = c.sat === 1 && c.bri === 1 ? '' : 'saturate(' + c.sat.toFixed(3) + ') brightness(' + c.bri.toFixed(3) + ')';   // softening = colour and light, never blur
+      s.clipPath = c.clip || ''; if (c.rad != null) s.borderRadius = c.rad.toFixed(2) + 'px';
+      if (c.vars) for (var v in c.vars) s.setProperty(v, c.vars[v]); });
+    for (var j = 0; j < CAMS.length; j++) CAMS[j].apply(t);
+    window.PK_T = t; }
+  function reset(dur){ DUR = dur || DUR;
+    EFX.forEach(function(x){ var s = x.e.style; s.transform = ''; s.opacity = ''; s.visibility = ''; s.filter = ''; s.clipPath = ''; s.transformOrigin = ''; });
+    CAMS.forEach(function(c){ c.world.style.transform = ''; });
+    NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); });   // rings, sweeps, arrows and labels the kit made last time
+    NODES = []; EFX = []; TR = []; LOG = []; WARN = []; CAMS = []; AUD.done = false; AUD.list = []; }
+  function publish(extra){ var pre = (window.TRANSITIONS || []).filter(function(x){ return PUB.indexOf(JSON.stringify(x)) < 0; });   // keep the scene's own entries, drop the kit's last ones
+    var K = km(); if (K && K.publish) K.publish(extra);
+    var seen = {}, all = pre.concat(window.TRANSITIONS || [], TR).filter(function(x){ var k = JSON.stringify(x); if (seen[k] || (PUB.indexOf(k) >= 0 && TR.every(function(y){ return JSON.stringify(y) !== k; }))) return false; seen[k] = 1; return true; });
+    window.TRANSITIONS = all.sort(function(a, b){ return a[0] - b[0]; }); PUB = TR.map(function(x){ return JSON.stringify(x); });
+    window.PK_TIMELINE = LOG.slice(); AUD.done = false; expose(); return window.TRANSITIONS; }
+  // one change at a time: a beat that starts on the same element before the last one's hold ended is a problem (the eye cannot read both)
+  function problems(){ return motion().concat(PRE ? audit() : []); }
+  function motion(){ var out = WARN.slice(), by = {};
+    LOG.forEach(function(b){ if (!b.id || ['sweep', 'breathe', 'pulse'].indexOf(b.kind) >= 0) return; (by[b.id] = by[b.id] || []).push(b); });
+    Object.keys(by).forEach(function(id){ var L = by[id].sort(function(a, b){ return a.t0 - b.t0; }); for (var i = 1; i < L.length; i++) if (L[i].t0 < L[i - 1].hold - .01)
+      out.push(id + ': ' + L[i].kind + ' at ' + L[i].t0 + ' s starts before the ' + L[i - 1].kind + ' hold ends (' + L[i - 1].hold + ' s)'); });
+    return out; }
+  function idOf(e){ return e && (e.id || (e.getAttribute && e.getAttribute('data-pk'))) || ''; }
+
+  // ================= 1. MATERIALS AND EDGES =================
+  // corner radii in css px of the 540 px frame (double at 1080); one radius per object, inner parts use the next size down
+  var R = { xs: 6, s: 10, m: 16, l: 24, xl: 36 };
+  // the 2-layer soft shadow: a tight contact shadow plus a wide ambient one (lift 0..1)
+  function shadow(o){ o = o || {}; var l = o.lift == null ? .6 : o.lift, a = o.alpha == null ? 1 : o.alpha;
+    if (PRE && !o.raw) { var S = PRE.light.shadow, q = l / .6, c = S.color, sx = S.x || 0;   // the preset's one recipe (contact + ambient), scaled by lift, offset away from its light
+      return (sx * q).toFixed(1) + 'px ' + (S.contact[0] * q).toFixed(1) + 'px ' + (S.contact[1] * q).toFixed(1) + 'px rgba(' + c + ',' + (S.contact[2] * a).toFixed(3) + '),' +
+        (sx * 3 * q).toFixed(1) + 'px ' + (S.ambient[0] * q).toFixed(1) + 'px ' + (S.ambient[1] * q).toFixed(1) + 'px -' + (S.ambient[2] * q).toFixed(1) + 'px rgba(' + c + ',' + (S.ambient[3] * a).toFixed(3) + ')'; }
+    return '0 ' + (1 + l).toFixed(1) + 'px ' + (2 + 2 * l).toFixed(1) + 'px rgba(0,0,0,' + (.42 * a).toFixed(3) + '),0 ' + (8 + 18 * l).toFixed(1) + 'px ' + (18 + 30 * l).toFixed(1) + 'px -' + (4 + 6 * l).toFixed(1) + 'px rgba(0,0,0,' + (.5 * a).toFixed(3) + ')'; }
+  // each surface: background, a 1 px inner top highlight, a 1 css px rim (2 px at 1080), consistent radius, the 2-layer shadow
+  var SURF = {
+    glass: function(o){ return { bg: 'linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07) 38%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.06)),' + (o.tint || 'rgba(28,32,38,.72)'),
+      hi: 'inset 0 1px 0 rgba(255,255,255,.55)', rim: 'inset 0 0 0 1px rgba(255,255,255,.2)', extra: ',inset 0 -1px 0 rgba(0,0,0,.25)', color: '#f3f5f7' }; },
+    metal: function(o){ var b = o.tone || 'silver', g = b === 'dark' ? ['#5b6067', '#3c4046', '#2a2d31', '#1f2124'] : b === 'warm' ? ['#efe3cf', '#d2c1a5', '#b29e7f', '#9a8667'] : ['#eef0f2', '#cfd3d7', '#aeb3b8', '#959a9f'];
+      return { bg: 'repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,' + g[0] + ',' + g[1] + ' 36%,' + g[2] + ' 78%,' + g[3] + ')',
+        hi: 'inset 0 1px 0 rgba(255,255,255,' + (b === 'dark' ? .35 : .95) + ')', rim: 'inset 0 0 0 1px rgba(0,0,0,' + (b === 'dark' ? .55 : .26) + ')', extra: ',inset 0 -2px 0 rgba(0,0,0,.2)', color: b === 'dark' ? '#f3f5f7' : '#17191b' }; },
+    plastic: function(o){ var c = o.color || '#2f6bff'; return { bg: 'linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%,rgba(0,0,0,.1)),' + c,
+      hi: 'inset 0 1px 0 rgba(255,255,255,.45)', rim: 'inset 0 0 0 1px rgba(0,0,0,.22)', extra: '', color: o.ink || '#ffffff' }; },
+    paper: function(o){ return { bg: 'linear-gradient(180deg,' + (o.color || '#f6f3ec') + ',' + (o.color2 || '#e8e3d8') + ')',
+      hi: 'inset 0 1px 0 rgba(255,255,255,.95)', rim: 'inset 0 0 0 1px rgba(60,48,30,.14)', extra: ',inset 0 -1px 0 rgba(60,48,30,.12)', color: '#1d1b18' }; },
+    matte: function(o){ var L = PRE ? PRE.light : null; return { bg: 'linear-gradient(180deg,rgba(255,255,255,' + (PRE && !PRE.dark ? .5 : .05) + '),rgba(255,255,255,0) 42%),' + (o.color || (PRE ? PRE.palette.surface : '#1f2124')),
+      hi: L ? L.highlight : 'inset 0 1px 0 rgba(255,255,255,.2)', rim: L ? L.rim : 'inset 0 0 0 1px rgba(255,255,255,.1)', extra: '', color: o.ink || (PRE ? PRE.palette.text : '#f3f5f7') }; },
+    screen: function(o){ return { bg: 'linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,0) 34%),' + (o.color || 'linear-gradient(180deg,#10141a,#07090c)'),
+      hi: 'inset 0 1px 0 rgba(255,255,255,.22)', rim: 'inset 0 0 0 1px rgba(255,255,255,.12)', extra: ',inset 0 0 0 3px rgba(0,0,0,.6)', color: '#eef2f6' }; }
+  };
+  // with a preset: kind 'auto' (or none) is the preset's one material, the radius is the preset's, plastic defaults to the accent, the shadow is the preset's recipe
+  function surface(kind, o){ o = o || {}; if (PRE && (!kind || kind === 'auto')) kind = PRE.light.material; if (PRE && kind === 'plastic' && !o.color) o = Object.assign({}, o, { color: PRE.palette.accent });
+    var S = (SURF[kind] || SURF.plastic)(o), r = typeof o.r === 'number' ? o.r : o.r ? R[o.r] : PRE ? PRE.light.r.surface : R.m;
+    return 'background:' + S.bg + ';border-radius:' + r + 'px;box-shadow:' + S.hi + ',' + S.rim + S.extra + (o.flat ? '' : ',' + shadow(o)) + ';color:' + S.color + ';'; }
+  function paint(e, kind, o){ e.style.cssText += ';' + surface(kind, o); e.classList.add('pk-' + kind); return e; }
+  // the SVG version (for objects drawn in SVG): gradient fill, the same rim (stroke 2 at 1080 = 1 css px; o.stroke to raise), top highlight, 2-layer shadow
+  function svgSurface(kind, o){ o = o || {}; var id = 'pk' + (++made), x = o.x || 0, y = o.y || 0, w = o.w || 100, h = o.h || 60, r = typeof o.r === 'number' ? o.r : o.r ? R[o.r] : PRE ? PRE.light.r.surface : R.m;
+    var st = { glass: ['rgba(255,255,255,.18)', 'rgba(40,46,54,.78)', 'rgba(255,255,255,.28)'], metal: ['#eef0f2', '#9a9ea3', 'rgba(0,0,0,.3)'], plastic: [o.color || '#2f6bff', o.color || '#2f6bff', 'rgba(0,0,0,.25)'],
+      paper: ['#f6f3ec', '#e8e3d8', 'rgba(60,48,30,.18)'], screen: ['#141920', '#06080b', 'rgba(255,255,255,.14)'] }[kind] || ['#ccc', '#999', 'rgba(0,0,0,.3)'];
+    var sw = o.stroke || 1.25, hr = Math.max(0, r - 1);
+    return '<defs><linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + st[0] + '"/><stop offset="1" stop-color="' + st[1] + '"/></linearGradient>' +
+      '<filter id="' + id + 's" x="-30%" y="-30%" width="160%" height="190%">' + svgShadow() + '</filter></defs>' +
+      '<g' + (o.flat ? '' : ' filter="url(#' + id + 's)"') + '><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="url(#' + id + 'g)"/></g>' +
+      (kind === 'plastic' ? '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (h * .5) + '" rx="' + r + '" fill="rgba(255,255,255,.14)"/>' : '') +
+      '<rect x="' + (x + sw / 2) + '" y="' + (y + sw / 2) + '" width="' + (w - sw) + '" height="' + (h - sw) + '" rx="' + Math.max(0, r - sw / 2) + '" fill="none" stroke="' + st[2] + '" stroke-width="' + sw + '"/>' +
+      '<path d="M ' + (x + hr) + ' ' + (y + 1) + ' H ' + (x + w - hr) + '" stroke="rgba(255,255,255,' + (kind === 'screen' ? .25 : .7) + ')" stroke-width="1" stroke-linecap="round"/>'; }
+  function svgShadow(){ if (!PRE) return '<feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity=".42"/><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".4"/>';
+    var S = PRE.light.shadow, c = 'rgb(' + S.color + ')', x = S.x || 0;
+    return '<feDropShadow dx="' + x + '" dy="' + S.contact[0] + '" stdDeviation="' + S.contact[1] / 2 + '" flood-color="' + c + '" flood-opacity="' + S.contact[2] + '"/><feDropShadow dx="' + 3 * x + '" dy="' + S.ambient[0] * .7 + '" stdDeviation="' + S.ambient[1] / 2 + '" flood-color="' + c + '" flood-opacity="' + S.ambient[3] + '"/>'; }
+  // a glow BEHIND an object (a sibling inserted before it, never over text); returns the glow element (breathe it, focus it with its object)
+  function glow(e, o){ o = o || {}; var g = el('div', 'pk-glow'), w = e.offsetWidth, h = e.offsetHeight, k = o.size || 1.5;
+    g.style.cssText += ';left:' + (e.offsetLeft + w / 2 - w * k / 2) + 'px;top:' + (e.offsetTop + h / 2 - h * k / 2 + (o.dy || 0)) + 'px;width:' + (w * k) + 'px;height:' + (h * k) + 'px;background:radial-gradient(closest-side,' + (o.color || (PRE ? rgba(PRE.palette.accent, .25) : 'rgba(255,214,160,.28)')) + ',rgba(0,0,0,0))';
+    e.parentNode.insertBefore(g, e); NODES.push(g); return g; }
+  function crisp(e){ css(); e.classList.add('pk-crisp'); return e; }
+  // a label: crisp DOM text, 20 css px or more (40 at 1080), on a surface; o: { size, kind, x, y, pad, color }
+  function label(text, o){ o = o || {}; var T = PRE ? PRE.type.scale.label : null, size = Math.max(20, o.size || (T ? T[0] : 22)), k = o.kind || (PRE ? 'auto' : 'glass'), pad = o.pad || [8, 14];
+    return '<div class="pk-label' + (PRE ? ' pk-t-label' : '') + '" style="' + surface(k, { r: o.r || (PRE ? PRE.light.r.inner : 's'), lift: .3, color: PRE ? PRE.palette.surface2 : null }) + 'font-size:' + size + 'px;padding:' + pad[0] + 'px ' + pad[1] + 'px;' + (o.x != null ? 'left:' + o.x + 'px;top:' + o.y + 'px;' : '') + (o.color ? 'color:' + o.color + ';' : '') + '">' + text + '</div>'; }
+
+  // ================= 2. ENTRANCES (from something on screen) =================
+  // growFrom: the child scales out of a point on the parent (o.from = [fx, fy] of the parent's box, default its centre; or { x, y } client px)
+  function growFrom(parent, child, o){ o = o || {}; o.id = o.id || idOf(child); var r = span(o, 'growFrom'), f = o.from || [.5, .5];
+    var p = Array.isArray(f) ? pointIn(child, parent, f[0], f[1]) : pointIn(child, f), s0 = o.s0 == null ? .04 : o.s0, origin = p.x.toFixed(1) + 'px ' + p.y.toFixed(1) + 'px';
+    fx(child, function(t){ var k = r.k(t); if (k >= 1) return null; return { s: mix(s0, 1, k), o: cl(k / .28), origin: origin }; });
+    cue(o, r, cx(child)); return r; }
+  // unfold: hinged panels opening, one after another (o.hinge 'left' 'right' 'top' 'bottom'; o.gap stagger, default 0.55 of d)
+  function unfold(els, o){ o = o || {}; els = [].concat(els); var all = [], at = o.land != null ? o.land - (o.d || D.d) * (1 + .55 * (els.length - 1)) : (o.at || 0), d = o.d || D.d, gap = o.gap == null ? d * .55 : o.gap;
+    els.forEach(function(e, i){ var h = o.hinge || 'left', q = { at: at + i * gap, d: d, hold: o.hold, out: o.out == null ? null : o.out + (els.length - 1 - i) * gap * .6, outD: o.outD, fast: o.fast, id: idOf(e), cue: o.cue };
+      var r = span(q, 'unfold'), ax = h === 'left' || h === 'right' ? 'ry' : 'rx', sg = h === 'left' || h === 'bottom' ? 1 : -1, org = { left: '0% 50%', right: '100% 50%', top: '50% 0%', bottom: '50% 100%' }[h];
+      fx(e, function(t){ var k = r.k(t); if (k >= 1) return null; var p = { origin: org, persp: o.persp || 900, o: cl(k / .06), bri: mix(.55, 1, k) }; p[ax] = (ax === 'ry' ? -sg : sg) * 90 * (1 - k); return p; });
+      cue(q, r, cx(e)); all.push(r); });
+    var R0 = all[0], R1 = all[all.length - 1]; return { t0: R0.t0, t1: R1.t1, hold: R1.hold, next: R1.next, parts: all, k: R1.k }; }
+  // slideOutOf: out from behind the parent (el outside it, kept under it in z) or from inside it (el inside), clipped at the parent's edge
+  function slideOutOf(parent, e, o){ o = o || {}; o.id = o.id || idOf(e); var r = span(o, 'slideOutOf'), a = rect(parent), b = rect(e), u = unit(e), W = e.offsetWidth, H = e.offsetHeight;
+    var ec = { x: b.x + b.w / 2, y: b.y + b.h / 2 }, inside = ec.x > a.x && ec.x < a.x + a.w && ec.y > a.y && ec.y < a.y + a.h, edge = o.edge;
+    if (!edge) { var dd = inside ? { top: ec.y - a.y, bottom: a.y + a.h - ec.y, left: ec.x - a.x, right: a.x + a.w - ec.x } : { top: a.y - ec.y, bottom: ec.y - a.y - a.h, left: a.x - ec.x, right: ec.x - a.x - a.w };
+      edge = Object.keys(dd).sort(function(m, n){ return inside ? dd[m] - dd[n] : dd[n] - dd[m]; })[0]; }
+    var vert = edge === 'top' || edge === 'bottom', L = vert ? H : W, eL = ({ top: a.y - b.y, bottom: a.y + a.h - b.y, left: a.x - b.x, right: a.x + a.w - b.x })[edge] * u;   // the edge in el's local px
+    var hiSide = edge === 'bottom' || edge === 'right';   // the parent lies on the low side of this edge (above / left of it)
+    // outside: el starts tucked fully behind the parent, visible only beyond the edge; inside: el starts fully beyond the edge, visible only inside
+    var d0 = inside ? (hiSide ? eL : eL - L) : (hiSide ? eL - L : eL);
+    fx(e, function(t){ var k = r.k(t); if (k >= 1) return null; var dv = d0 * (1 - k), keepLow = inside ? hiSide : !hiSide, lim = eL - dv, cut;   // local coordinate of the edge under the moved el
+      cut = keepLow ? Math.max(0, L - lim) : Math.max(0, lim); cut = Math.min(L, cut);
+      var ins = vert ? (keepLow ? '0 0 ' + cut.toFixed(2) + 'px 0' : cut.toFixed(2) + 'px 0 0 0') : (keepLow ? '0 ' + cut.toFixed(2) + 'px 0 0' : '0 0 0 ' + cut.toFixed(2) + 'px');
+      return vert ? { ty: dv, clip: 'inset(' + ins + ')' } : { tx: dv, clip: 'inset(' + ins + ')' }; });
+    cue(o, r, cx(e)); r.edge = edge; return r; }
+  // morph: shape a becomes shape b (b starts on a's box and radius, a hands over); b's inner content can use opacity: var(--pk-c) to arrive late
+  function morph(A, B, o){ o = o || {}; o.id = o.id || idOf(B); var r = span(o, 'morph'), a = rect(A), b = rect(B), u = unit(B), ua = unit(A);
+    var r0 = o.r0 != null ? o.r0 : parseFloat(getComputedStyle(A).borderTopLeftRadius) || 0, r1 = o.r1 != null ? o.r1 : parseFloat(getComputedStyle(B).borderTopLeftRadius) || 0;
+    var dx = (a.x - b.x) * u, dy = (a.y - b.y) * u, sx = a.w / b.w, sy = a.h / b.h;
+    fx(B, function(t){ var k = r.k(t); if (k >= 1) return { rad: r1, vars: { '--pk-c': '1' } };
+      var kx = mix(sx, 1, k), ky = mix(sy, 1, k); return { tx: dx * (1 - k), ty: dy * (1 - k), sx: kx, sy: ky, origin: '0 0', o: cl(k / .3), rad: mix(r0, r1, k) / Math.max(.05, Math.min(kx, ky)), vars: { '--pk-c': cl((k - .55) / .45).toFixed(3) } }; });
+    var bx = (b.x - a.x) * ua, by = (b.y - a.y) * ua;
+    fx(A, function(t){ var k = r.k(t); if (t < r.t0) return null; return { tx: bx * k, ty: by * k, sx: mix(1, 1 / sx, k), sy: mix(1, 1 / sy, k), origin: '0 0', o: 1 - cl((k - .1) / .35) }; });
+    declare(r.t0, r.t1, 'morph'); cue(o, r, cx(B)); return r; }
+  // drawOn: a stroke draws itself (path, line, polyline, circle, rect); o.head: an SVG element that rides the tip, pointing along it
+  function drawOn(path, o){ o = o || {}; o.id = o.id || idOf(path); var r = span(o, 'drawOn'), len = path.getTotalLength ? path.getTotalLength() : 100, head = o.head;
+    path.style.strokeDasharray = len.toFixed(2) + ' ' + (len + 2).toFixed(2);
+    fx(path, function(t){ var k = r.k(t); path.style.strokeDashoffset = (len * (1 - k)).toFixed(2); return { o: k > 0 ? 1 : 0 }; });
+    if (head) fx(head, function(t){ var k = r.k(t), L = len * k, p = path.getPointAtLength(L), q = path.getPointAtLength(Math.max(0, L - 2)), ang = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+      head.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ') rotate(' + ang.toFixed(2) + ')'); return { o: cl(k / .12) }; });
+    cue(o, r, 270, 'drawOn'); return r; }
+  // the camera: one per world container (transform-origin 0 0); keys are added with cameraTo and played in order
+  function camera(world, o){ o = o || {}; var vp = o.viewport || world.parentElement, W = vp.offsetWidth || 540, H = vp.offsetHeight || 960;
+    var C = { world: world, keys: [], focal: o.focal || [W / 2, H / 2], st: { x: o.x == null ? W / 2 : o.x, y: o.y == null ? H / 2 : o.y, z: o.z || 1 } };
+    C.at = function(t){ var s = { x: C.st.x, y: C.st.y, z: C.st.z }; C.keys.forEach(function(k){ var e = k.r.k(t); if (t < k.r.t0) return;
+        s = { x: mix(k.from.x, k.x, e), y: mix(k.from.y, k.y, e), z: mix(k.from.z, k.z, e) }; }); return s; };
+    C.apply = function(t){ var s = C.at(t), f = C.focal; world.style.transformOrigin = '0 0';
+      world.style.transform = s.z === 1 && s.x === W / 2 && s.y === H / 2 && f[0] === W / 2 && f[1] === H / 2 ? 'none' : 'translate(' + (f[0] - s.x * s.z).toFixed(2) + 'px,' + (f[1] - s.y * s.z).toFixed(2) + 'px) scale(' + s.z.toFixed(5) + ')'; };
+    CAMS.push(C); PK.cam = C; return C; }
+  // cameraTo: a smooth push to a new focus (an element of the world, or { x, y } world px); o: { z, at | land, d, hold, cam }
+  function cameraTo(target, o){ o = o || {}; var C = o.cam || PK.cam; if (!C) throw new Error('PK.cameraTo: make a camera first (PK.camera(world))');
+    var q = Object.assign({ ease: IO, id: 'camera' }, o), r = span(q, 'cameraTo'), w = C.world, keep = w.style.transform; w.style.transform = 'none';
+    var p = target && target.nodeType ? pointIn(w, target, o.fx, o.fy) : target; w.style.transform = keep;
+    var prev = C.keys.length ? C.keys[C.keys.length - 1] : null, from = prev ? { x: prev.x, y: prev.y, z: prev.z } : { x: C.st.x, y: C.st.y, z: C.st.z };
+    C.keys.push({ r: r, from: from, x: p.x, y: p.y, z: o.z || from.z }); declare(r.t0, r.t1, 'cameraTo');
+    var K = km(); if (K && o.cue !== false) K.cue({ t: r.t0, k: 'move', d: Math.max(.4, r.t1 - r.t0), g: .22, dir: (o.z || 1) >= from.z ? 1 : -1, x: 270, x2: 270, r: .22 });
+    return r; }
+
+  // ================= 3. LIFE WHILE HOLDING (subtle, no shimmer) =================
+  // sweep: one soft light ray across the object (spread over 0.8 s by default, at least 0.5 s = 15 frames at 30 fps), a wide band with no thin core
+  function sweep(e, at, o){ o = o || {}; var d = Math.max(.5, o.d || .8), ov = el('div', 'pk-sweep', e), band = el('i', '', ov), a = o.alpha == null ? (PRE ? PRE.light.sweep : .2) : o.alpha, c = o.color || '255,255,255';
+    band.style.background = 'linear-gradient(' + (o.angle || 105) + 'deg,rgba(' + c + ',0) 0%,rgba(' + c + ',' + (a * .45).toFixed(3) + ') 30%,rgba(' + c + ',' + a + ') 50%,rgba(' + c + ',' + (a * .45).toFixed(3) + ') 70%,rgba(' + c + ',0) 100%)';
+    if (o.blend) band.style.mixBlendMode = o.blend;
+    var end = 100 / .6 + 10, r = { t0: at, t1: at + d, kind: 'sweep' }; LOG.push({ kind: 'sweep', t0: at, t1: +(at + d).toFixed(3), hold: +(at + d).toFixed(3), id: idOf(e) });
+    fx(band, function(t){ if (t < at || t > at + d) return { o: 0 }; band.style.translate = mix(-110, end, IO(P(t, at, at + d))).toFixed(2) + '% 0'; return { o: 1 }; });   // % of the band (the compositor works in px)
+    var K = km(); if (K && o.cue !== false) K.cue({ t: at, k: 'swish', d: d, g: .05, p: .8, x: cx(e), r: .3 });
+    return r; }
+  // breathe: a 1-2 % scale (or a glow element's light) over a 2-3 s period, easing in from rest
+  function breathe(e, o){ o = o || {}; var from = o.from || 0, to = o.to == null ? 1e9 : o.to, amp = o.amp == null ? .015 : Math.min(.02, o.amp), per = Math.max(2, Math.min(3, o.period || 2.6));
+    LOG.push({ kind: 'breathe', t0: from, t1: to, hold: to, id: idOf(e) });
+    fx(e, function(t){ if (t < from || t > to) return null; var w = .5 - .5 * Math.cos((t - from) / per * Math.PI * 2), env = IO(P(t, from, from + .8)) * (1 - IO(P(t, to - .8, to)));
+      return o.glow ? { o: 1 - amp * 12 * w * env } : { s: 1 + amp * w * env }; });
+    return { t0: from, t1: to }; }
+  // pulse: one ring that leaves the object's edge and fades (0.9 s); o: { color, width (css px, default 1.5 = 3 px at 1080), pad, grow }
+  function pulse(e, at, o){ o = o || {}; var host = o.host || e.offsetParent || e.parentNode, ring = el('div', 'pk-ring', host), p = inHost(host, e), b = rect(e), u = unit(host), sz = Math.max(b.w, b.h) * u + (o.pad || 8), d = o.d || .9;
+    ring.style.cssText += ';left:' + (p.x - sz / 2).toFixed(1) + 'px;top:' + (p.y - sz / 2).toFixed(1) + 'px;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;border:' + (o.width || 1.5) + 'px solid ' + (o.color || ink(.85)) + ';opacity:0';
+    LOG.push({ kind: 'pulse', t0: at, t1: at + d, hold: at + d, id: idOf(e) });
+    fx(ring, function(t){ var k = OUT(P(t, at, at + d)); if (t < at || t >= at + d) return { o: 0 }; return { s: mix(.92, o.grow || 1.45, k), o: (1 - k) * cl((t - at) / .08) }; });
+    var K = km(); if (K && o.cue !== false) K.cue({ t: at, k: 'tick', g: .05, p: 4, x: cx(e), synth: true });
+    return { t0: at, t1: at + d, ring: ring }; }
+
+  // ================= 4. INDICATORS (instead of hands) =================
+  // turnArrow: a curved arrow draws round the knob while the knob turns by deg; o: { at | land, d, gap, from (deg, 0 = 12 o'clock), color, width, turn (false: arrow only), out }
+  function turnArrow(knob, deg, o){ o = o || {}; o.id = o.id || idOf(knob); var host = o.host || knob.offsetParent, c = inHost(host, knob), b = rect(knob), u = unit(host), rad = Math.max(b.w, b.h) * u / 2 + (o.gap || 14);
+    var sz = 2 * (rad + 22), svg = el('svg', 'pk-ind', host); svg.setAttribute('width', sz); svg.setAttribute('height', sz); svg.setAttribute('viewBox', (-sz / 2) + ' ' + (-sz / 2) + ' ' + sz + ' ' + sz);
+    svg.style.left = (c.x - sz / 2).toFixed(1) + 'px'; svg.style.top = (c.y - sz / 2).toFixed(1) + 'px';
+    var a0 = ((o.from == null ? -150 : o.from) - 90) * Math.PI / 180, a1 = a0 + deg * Math.PI / 180, big = Math.abs(deg) > 180 ? 1 : 0, sw = deg >= 0 ? 1 : 0, col = o.color || ink(1), w = o.width || 3;
+    var d = 'M ' + (rad * Math.cos(a0)).toFixed(2) + ' ' + (rad * Math.sin(a0)).toFixed(2) + ' A ' + rad + ' ' + rad + ' 0 ' + big + ' ' + sw + ' ' + (rad * Math.cos(a1)).toFixed(2) + ' ' + (rad * Math.sin(a1)).toFixed(2);
+    var path = svgEl('path', { d: d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' }, svg), hs = 4 + w * 1.7;
+    var head = svgEl('path', { d: 'M ' + (hs * .5) + ' 0 L ' + (-hs * .75) + ' ' + (-hs * .72) + ' L ' + (-hs * .4) + ' 0 L ' + (-hs * .75) + ' ' + (hs * .72) + ' Z', fill: col, 'stroke-linejoin': 'round' }, svg);
+    var r = drawOn(path, Object.assign({}, o, { head: head, cue: false, out: null, internal: true }));
+    LOG.push({ kind: 'turnArrow', t0: r.t0, t1: r.t1, hold: r.hold, out: o.out == null ? null : o.out, id: o.id });   // the arrow fades at o.out; the knob keeps its new angle
+    if (o.out != null) fx(svg, function(t){ return { o: 1 - IO(P(t, o.out, o.out + (o.outD || .5))) }; });
+    if (o.turn !== false) fx(knob, function(t){ var k = (o.ease || EASE)(P(t, r.t0, r.t1)); return k ? { rz: deg * k, origin: '50% 50%' } : null; });
+    var K = km(); if (K && o.cue !== false) { K.cue({ t: r.t0, k: 'swish', d: r.t1 - r.t0, g: .06, p: .4, x: cx(knob), r: .2 }); K.cue({ t: r.t1 - .02, k: 'tick', g: .06, p: 2, x: cx(knob), synth: true }); }
+    r.svg = svg; r.path = path; return r; }
+  // tapRing: a ring closes onto the point, its dot fills, then one ring leaves (no hand); point = an element (its centre) or { x, y } host px with o.host
+  function tapRing(point, o){ o = o || {}; var host = o.host || (point.nodeType ? point.offsetParent : null), p = point.nodeType ? inHost(host, point) : point, at = o.at || 0, d = o.d || .6, hold = o.hold == null ? .8 : o.hold, col = o.color || ink(1);
+    var dot = el('div', 'pk-ring', host), ring = el('div', 'pk-ring', host), out = el('div', 'pk-ring', host), R0 = o.r || 16;
+    [[dot, R0 * .55, 'background:' + col + ';box-shadow:0 1px 2px rgba(0,0,0,.4)'], [ring, R0, 'border:2px solid ' + col], [out, R0, 'border:1.5px solid ' + col]].forEach(function(q){
+      q[0].style.cssText += ';left:' + (p.x - q[1]).toFixed(1) + 'px;top:' + (p.y - q[1]).toFixed(1) + 'px;width:' + (2 * q[1]) + 'px;height:' + (2 * q[1]) + 'px;' + q[2] + ';opacity:0'; });
+    var end = o.out == null ? at + d + hold + .4 : o.out, r = { t0: at, t1: at + d, hold: at + d + hold, next: at + d + hold };
+    LOG.push({ kind: 'tapRing', t0: at, t1: +(at + d).toFixed(3), hold: +(at + d + hold).toFixed(3), id: o.id || '' });
+    var gone = function(t){ return 1 - IO(P(t, end, end + .35)); };
+    fx(ring, function(t){ var k = EASE(P(t, at, at + d * .7)); return { s: mix(2.1, 1, k), o: cl((t - at) / (d * .5)) * gone(t) }; });
+    fx(dot, function(t){ var k = EASE(P(t, at + d * .45, at + d)); return { s: mix(.3, 1, k), o: k * gone(t) }; });
+    fx(out, function(t){ var k = OUT(P(t, at + d, at + d + .8)); return { s: mix(1, 2.4, k), o: t < at + d ? 0 : (1 - k) * .8 }; });
+    var K = km(); if (K && o.cue !== false) K.cue({ t: at + d * .7, k: 'tick', g: .07, p: 5, x: Math.round(p.x), synth: true });
+    return r; }
+  // pointer: a clean arrow callout; the line draws OUT of the target to the label, the arrowhead sits on the target, the label grows out of the line's end
+  //   o: { text (HTML), at | land, d, x, y (label centre, host px), gap, color, size, kind (label surface), out }
+  function pointer(target, o){ o = o || {}; o.id = o.id || idOf(target); var host = o.host || target.offsetParent, tp = inHost(host, target, o.fx, o.fy), W = host.offsetWidth, H = host.offsetHeight;
+    var lx = o.x == null ? tp.x - 120 : o.x, ly = o.y == null ? tp.y - 90 : o.y, col = o.color || ink(1), gap = o.gap == null ? 10 : o.gap;
+    var svg = el('svg', 'pk-ind', host); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.style.left = '0px'; svg.style.top = '0px';
+    var wrap = el('div', '', host); wrap.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0';
+    wrap.innerHTML = label(o.text || '', { size: o.size, kind: o.kind, color: o.ink }); var lab = wrap.firstChild, LW = lab.offsetWidth, LH = lab.offsetHeight;
+    lab.style.left = (lx - LW / 2).toFixed(1) + 'px'; lab.style.top = (ly - LH / 2).toFixed(1) + 'px';
+    var vx = lx - tp.x, vy = ly - tp.y, vl = Math.hypot(vx, vy) || 1, ux = vx / vl, uy = vy / vl, sx = tp.x + ux * gap, sy = tp.y + uy * gap;
+    var into = Math.min(Math.abs(ux) > 1e-3 ? (LW / 2 + 5) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? (LH / 2 + 5) / Math.abs(uy) : 1e9), ex = lx - ux * into, ey = ly - uy * into;   // the line stops 5 px short of the label's edge
+    var path = svgEl('path', { d: 'M ' + sx.toFixed(2) + ' ' + sy.toFixed(2) + ' L ' + ex.toFixed(2) + ' ' + ey.toFixed(2), stroke: col, 'stroke-width': o.width || 2.5, 'stroke-linecap': 'round', fill: 'none' }, svg);
+    var hs = 9, ang = Math.atan2(-uy, -ux) * 180 / Math.PI, head = svgEl('path', { d: 'M ' + hs + ' 0 L ' + (-hs * .7) + ' ' + (-hs * .75) + ' L ' + (-hs * .35) + ' 0 L ' + (-hs * .7) + ' ' + (hs * .75) + ' Z', fill: col,
+      transform: 'translate(' + sx.toFixed(2) + ' ' + sy.toFixed(2) + ') rotate(' + ang.toFixed(2) + ')' }, svg);
+    if (!o.fast && (o.d || D.d) < D.min || (o.d || D.d) > D.max) WARN.push('pointer at ' + (o.at != null ? o.at : o.land) + ' s: ' + (o.d || D.d) + ' s is outside 0.6-0.9 s');
+    var d = o.d || D.d, q = Object.assign({}, o, { d: d * .62, internal: true, cue: false, out: o.out == null ? null : o.out + d * .3, outD: (o.outD || .5) * .7 }), rl = drawOn(path, q);
+    fx(head, function(t){ var k = rl.k(t); return { o: cl(k / .15) }; });
+    var t0 = rl.t0, lo = Object.assign({}, o, { at: t0 + d * .45, land: null, d: d * .55, internal: true, hold: o.hold, cue: false, out: o.out, outD: (o.outD || .5) * .7 });
+    var ox = cl((ex - lab.offsetLeft) / lab.offsetWidth), oy = cl((ey - lab.offsetTop) / lab.offsetHeight), rg = span(lo, 'pointer-label');
+    fx(lab, function(t){ var k = rg.k(t); if (k >= 1) return null; return { s: mix(.06, 1, k), o: cl(k / .3), origin: (ox * 100).toFixed(1) + '% ' + (oy * 100).toFixed(1) + '%' }; });
+    var K = km(); if (K && o.cue !== false) { K.cue({ t: t0, k: 'swish', d: d, g: .05, p: .6, x: Math.round(tp.x), r: .2 }); K.cue({ t: rg.t1 - .02, k: 'tick', g: .05, p: 7, x: Math.round(lx), synth: true }); }
+    var r = { t0: t0, t1: rg.t1, hold: rg.hold, next: rg.next, k: rg.k, label: lab, svg: svg }; LOG.push({ kind: 'pointer', t0: +t0.toFixed(3), t1: +rg.t1.toFixed(3), hold: +rg.hold.toFixed(3), id: o.id }); return r; }
+
+  // ================= 5. FOCUS RULE =================
+  // objects: [el or [el, its glow, ...] (a group counts as one object)]; keys: [[t, [objects in focus]], ...] (at most 3 each);
+  // the others dim to 40 % and soften (less colour, less light; never blur), over o.d (0.5 s) from each key
+  function focus(objects, keys, o){ o = o || {}; var d = o.d || .5, dim = o.dim == null ? .4 : o.dim, groups = objects.map(function(g){ return [].concat(g); });
+    keys = keys.slice().sort(function(a, b){ return a[0] - b[0]; });
+    keys.forEach(function(k){ if (k[1].length > 3) WARN.push('focus at ' + k[0] + ' s: ' + k[1].length + ' objects in focus (at most 3)'); });
+    var inK = function(g, k){ return k[1].some(function(x){ return [].concat(x).some(function(e){ return g.indexOf(e) >= 0; }); }); };
+    groups.forEach(function(g){ var f = function(t){ var v = keys.length ? (inK(g, keys[0]) ? 1 : 0) : 1;
+        for (var i = 1; i < keys.length; i++) { var tgt = inK(g, keys[i]) ? 1 : 0; v = mix(v, tgt, IO(P(t, keys[i][0], keys[i][0] + d))); } return v; };
+      g.forEach(function(e){ fx(e, function(t){ var v = f(t); if (v >= .999) return null; return { o: mix(dim, 1, v), sat: mix(.55, 1, v), bri: mix(.82, 1, v) }; }); }); });
+    return { at: function(t){ return keys.filter(function(k){ return k[0] <= t; }).pop(); } }; }
+
+  // ================= 6. PRESETS: one frame system per channel (10 Dec 2026; design/premium-kit.md "Presets") =================
+  // Client, 9 Dec night: "each element must look premium in combination, not just individually". A preset is the grid, palette, light, type,
+  // caption pill, hierarchy and clutter limit of one channel look, so every object of a reel shares one frame system. Grid values are % of the
+  // 540 x 960 frame (1080 x 1920 at render). Sources: tech = tech-mini-ports (7 Dec, the client's favourite); web dark = the 9 Dec otp reel; web
+  // light = 65-lazy as corrected by the 9 Dec night composition review; Turns Out = look v2 (rules-c3 C1-C4) and push-door. The safe area
+  // (premium-standard.md: no text in the top 12 % or bottom 18 %, the right 11 % clear) wins over any single review's numbers.
+  var FW = 540, FH = 960, PWARN = [], pw = function(m){ if (PWARN.indexOf(m) < 0) PWARN.push(m); };
+  var DARK_H = { area: .3, sat: .7, alpha: .9, bri: .9 }, LIGHT_H = { area: .3, sat: .7, alpha: .88, bri: 1 };
+  var PRESETS = {
+    'web/dark': { dark: true, clutter: 2, neutral: 22, hierarchy: DARK_H,
+      grid: { safe: { top: 12, bottom: 82, left: 6, right: 89 }, margin: 6, center: 50, align: 'center', heroW: 72,
+        bands: { headline: [12.5, 19.5], support: [20.5, 26], hero: [27, 74], caption: [75.5, 81.5] } },
+      palette: { bg: '#09090b', pool: '#1c1e23', surface: '#15171c', surface2: '#20232a', line: '#31353e', text: '#f4f5f7', text2: '#8d929c', accent: '#8be04e', alert: '#ff5f6d' },
+      steps: { accent: [1, .6, .4, .25, .12], alert: [1, .5, .25, .1] },
+      light: { dir: 'top', pool: '50% 50%', material: 'matte', shadow: { color: '0,0,0', x: 0, contact: [2, 6, .4], ambient: [24, 60, 18, .75] },
+        highlight: 'inset 0 1px 0 rgba(255,255,255,.12)', rim: 'inset 0 0 0 1px rgba(255,255,255,.07)', sweep: .2, r: { surface: 24, inner: 14, pill: 14 } },
+      type: { families: ["'Sora',system-ui,sans-serif", "'DM Mono',ui-monospace,monospace"], fonts: 'family=Sora:wght@400..800&family=DM+Mono:wght@400;500',
+        scale: { headline: [50, 800, 0, -.045], label: [22, 650, 0, -.01], caption: [30, 600, 0, -.025], micro: [18, 500, 1, .02] } },
+      caption: { bg: 'rgba(30,32,38,.94)', edge: 'inset 0 0 0 1px rgba(255,255,255,.1)', text: '#f4f5f7', off: .35, mark: 'color' } },
+    'web/light': { dark: false, clutter: 2, neutral: 22, hierarchy: LIGHT_H,
+      grid: { safe: { top: 12, bottom: 82, left: 6, right: 89 }, margin: 6, center: 50, align: 'center', heroW: 72,
+        bands: { headline: [12.5, 19.5], support: [20.5, 26], hero: [27, 74], caption: [75.5, 81.5] } },
+      palette: { bg: '#efece6', pool: '#f7f5f1', surface: '#fbfaf8', surface2: '#f3efe9', line: '#e3dfd7', text: '#17181c', text2: '#6b6e76', accent: '#5b3ef0', alert: '#c0313a' },
+      steps: { accent: [1, .6, .35, .2, .1], alert: [1, .5, .3, .1] },
+      light: { dir: 'top', pool: '50% 46%', material: 'matte', shadow: { color: '23,24,28', x: 0, contact: [1, 3, .14], ambient: [24, 48, 12, .18] },
+        highlight: 'inset 0 1px 0 rgba(255,255,255,.95)', rim: 'inset 0 0 0 1px rgba(23,24,28,.08)', sweep: .5, r: { surface: 24, inner: 14, pill: 14 } },
+      type: { families: ["'Sora',system-ui,sans-serif", "'DM Mono',ui-monospace,monospace"], fonts: 'family=Sora:wght@400..800&family=DM+Mono:wght@400;500',
+        scale: { headline: [50, 800, 0, -.045], label: [22, 650, 0, -.01], caption: [30, 600, 0, -.025], micro: [18, 500, 1, .02] } },
+      caption: { bg: 'rgba(251,250,248,.92)', edge: 'inset 0 0 0 1px #e3dfd7', text: '#17181c', off: .35, mark: 'color' } },
+    'tech/l2': { dark: true, clutter: 2, neutral: 22, hierarchy: DARK_H,
+      grid: { safe: { top: 12, bottom: 82, left: 5.6, right: 89 }, margin: 5.6, center: 50, align: 'left', heroW: 78,
+        bands: { headline: [13, 28.5], support: [28.5, 34], hero: [35, 70], caption: [71.5, 77] } },
+      palette: { bg: '#141414', pool: '#2c2926', surface: '#1f2124', surface2: '#2b2e32', line: '#55595f', text: '#f2f2f0', text2: '#a9acaf', accent: '#f5b450', alert: '#ff5a4e' },
+      steps: { accent: [1, .6, .4, .25, .12], alert: [1, .4, .2] },
+      light: { dir: 'top', pool: '50% 62%', material: 'matte', shadow: { color: '0,0,0', x: 0, contact: [2, 4, .55], ambient: [26, 40, 18, .8] },
+        highlight: 'inset 0 1px 0 rgba(255,255,255,.18)', rim: 'inset 0 0 0 1px rgba(255,255,255,.08)', sweep: .22, r: { surface: 18, inner: 14, pill: 14 } },
+      type: { families: ["'Sora',system-ui,sans-serif", "'DM Mono',ui-monospace,monospace"], fonts: 'family=Sora:wght@400..800&family=DM+Mono:wght@400;500',
+        scale: { headline: [92, 800, 0, -.05], label: [28, 600, 0, -.02], caption: [32, 700, 0, -.025], micro: [18, 500, 1, .06] } },
+      caption: { bg: 'rgba(20,22,24,.82)', edge: 'inset 0 1px 0 rgba(255,255,255,.18)', text: '#f2f2f0', off: .34, mark: 'color' } },
+    'c3/v2': { dark: false, clutter: 2, neutral: 22, hierarchy: LIGHT_H,
+      grid: { safe: { top: 12, bottom: 82, left: 9, right: 89 }, margin: 9, center: 50, align: 'left', heroW: 82,
+        bands: { headline: [12.5, 24], support: [24.5, 29.5], hero: [30, 73], caption: [75, 81] } },
+      palette: { bg: '#ece7dd', pool: '#f4f0e8', surface: '#fbf7ee', surface2: '#e4ddcf', line: '#d6cfc1', text: '#17150f', text2: '#5d574b', accent: '#2348e0', alert: '#d93a22' },
+      steps: { accent: [1, .6, .4, .25, .12], alert: [1, .5, .25, .1] },
+      light: { dir: 'top-left', pool: '38% 40%', material: 'matte', shadow: { color: '23,21,15', x: 2, contact: [2, 4, .16], ambient: [18, 36, 8, .18] },
+        highlight: 'inset 0 1px 0 rgba(255,255,255,.75)', rim: 'inset 0 0 0 1px rgba(23,21,15,.12)', sweep: .6, r: { surface: 24, inner: 16, pill: 28 } },
+      type: { families: ["'Instrument Serif',Georgia,serif", "'Inter Tight',system-ui,sans-serif"], fonts: 'family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..800',
+        scale: { headline: [72, 400, 0, -.01], label: [24, 600, 1, -.01], caption: [31, 600, 1, -.01], micro: [18, 500, 1, .04] } },
+      caption: { bg: '#fbf7ee', edge: 'inset 0 0 0 1px rgba(23,21,15,.12)', text: '#17150f', off: .35, mark: 'underline' } }
+  };
+  function hexRgb(h){ h = String(h).replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h.slice(0, 6), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgba(h, a){ var c = hexRgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function ink(a){ return PRE ? (a >= 1 ? PRE.palette.text : rgba(PRE.palette.text, a)) : (a >= 1 ? '#ffffff' : 'rgba(255,255,255,' + a + ')'); }
+  function need(fn){ if (!PRE) throw new Error('PK.' + fn + ': call PK.preset(channel, look) first'); return PRE; }
+  // PK.preset(channel, look, o): picks and applies one frame system; o: { accent, alert (the reel's hues, e.g. the web hue rule or tech T6 key),
+  //   palette: {...}, allow: [hex, ...] (object colours named in the direction card), clutter (default 2), ground: false (leave the page ground alone) }
+  function preset(ch, look, o){ o = o || {}; ch = String(ch || '').toLowerCase(); if (ch === 'turnsout' || ch === 'turns-out' || ch === 'channel3') ch = 'c3';
+    var key = ch === 'web' ? 'web/' + (look || 'dark') : ch === 'tech' ? 'tech/l2' : ch === 'c3' ? 'c3/v2' : '';
+    if (!PRESETS[key]) throw new Error('PK.preset: use web (dark | light), tech or c3, not ' + ch + ' ' + (look || ''));
+    var P = JSON.parse(JSON.stringify(PRESETS[key])); P.name = key; P.channel = ch; P.look = key.split('/')[1];
+    if (o.palette) Object.assign(P.palette, o.palette); if (o.accent) P.palette.accent = o.accent; if (o.alert) P.palette.alert = o.alert;
+    if (o.clutter != null) P.clutter = o.clutter; if (o.steps) Object.assign(P.steps, o.steps); P.allow = (o.allow || []).slice();
+    P.band = band; P.place = place; P.support = support; P.tint = tint; PRE = P; PWARN = []; AUD.done = false; applyPreset(P, o); expose(); return P; }
+  function band(n){ var P = need('band'), b = P.grid.bands[n], m = P.grid.margin; if (!b) throw new Error('PK.band: ' + n + ' (headline, support, hero, caption)');
+    return { x: m / 100 * FW, y: b[0] / 100 * FH, w: (100 - 2 * m) / 100 * FW, h: (b[1] - b[0]) / 100 * FH, pct: { x: m, y: b[0], w: 100 - 2 * m, h: b[1] - b[0] } }; }
+  // a palette colour at one of its allowed steps: PK.tint('accent', .25) -> rgba (a step not in the preset is flagged by the audit)
+  function tint(role, a){ var P = need('tint'); return rgba(P.palette[role] || role, a == null ? 1 : a); }
+  function applyPreset(P, o){ css(); var d = document.documentElement, pl = P.palette, T = P.type, C = P.caption, L = P.light, F = T.families;
+    var vars = { '--pk-bg': pl.bg, '--pk-pool': pl.pool, '--pk-surface': pl.surface, '--pk-surface2': pl.surface2, '--pk-line': pl.line, '--pk-text': pl.text, '--pk-text2': pl.text2,
+      '--pk-acc': pl.accent, '--pk-alert': pl.alert, '--pk-f1': F[0], '--pk-f2': F[1], '--pk-r': L.r.surface + 'px', '--pk-r-in': L.r.inner + 'px', '--pk-r-pill': L.r.pill + 'px', '--pk-shadow': shadow({}) };
+    for (var k in vars) d.style.setProperty(k, vars[k]);
+    var ground = 'radial-gradient(ellipse 62% 46% at ' + L.pool + ',' + pl.pool + ' 0%,' + pl.bg + ' 100%)';
+    if (o.ground !== false) { d.style.background = pl.bg; if (document.body) { document.body.style.background = ground; document.body.style.color = pl.text; document.body.style.fontFamily = F[T.scale.label[2]]; } }
+    var ty = function(n){ var s = T.scale[n]; return 'font-family:' + F[s[2]] + ';font-size:' + s[0] + 'px;font-weight:' + s[1] + ';letter-spacing:' + s[3] + 'em;'; };
+    var on = C.mark === 'underline' ? 'color:' + C.text + ';box-shadow:inset 0 -3px 0 ' + pl.accent : 'color:' + pl.accent;
+    var s = document.getElementById('pk-preset') || el('style', ''); s.id = 'pk-preset'; if (!s.parentNode) (document.head || d).appendChild(s);
+    s.textContent = '.pk-ground{background:' + ground + '}' +
+      '.pk-t-headline{' + ty('headline') + 'line-height:1.08;color:' + pl.text + '}.pk-t-label{' + ty('label') + 'line-height:1.2}.pk-t-caption{' + ty('caption') + 'line-height:1.15}' +
+      '.pk-t-micro{' + ty('micro') + 'line-height:1.25;color:' + pl.text2 + '}.pk-acc{color:' + pl.accent + '}.pk-alert{color:' + pl.alert + '}.pk-dim{color:' + pl.text2 + '}' +
+      '.pk-t-headline,.pk-t-label,.pk-t-caption,.pk-t-micro,.pk-cap{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;text-shadow:none;filter:none}' +
+      '.pk-surface{' + surface('auto', {}) + '}' +
+      '.pk-cap{display:inline-block;box-sizing:border-box;white-space:nowrap;' + ty('caption') + 'line-height:1.15;padding:6px 16px 6px;border-radius:' + L.r.pill + 'px;background:' + C.bg + ';box-shadow:' + C.edge + ',' + shadow({ lift: .25 }) + ';color:' + C.text + '}' +
+      '.pk-cap .pk-w{display:inline-block;margin-right:.24em}.pk-cap .pk-w:last-child{margin-right:0}.pk-cap .pk-w.off{opacity:' + C.off + '}.pk-cap .pk-w.on{' + on + '}';
+    var fam = (T.fonts.match(/family=([^:&]+)/) || [])[1];
+    if (T.fonts && !document.querySelector('link[href*="family=' + fam + '"]')) { var ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = 'https://fonts.googleapis.com/css2?' + T.fonts + '&display=swap'; (document.head || d).appendChild(ln); } }
+  // resolves when the preset's fonts are in (or after 4 s); call before anchors() so text boxes are measured in the right face
+  function fontsReady(){ var P = need('fontsReady'), F = P.type.families, S = P.type.scale, ws = {};
+    Object.keys(S).forEach(function(n){ ws[S[n][1] + ' 40px ' + F[S[n][2]].split(',')[0]] = 1; });
+    var all = Promise.all(Object.keys(ws).map(function(f){ return document.fonts.load(f).catch(function(){}); })).then(function(){ return document.fonts.ready; });
+    return Promise.race([all, new Promise(function(r){ setTimeout(r, 4000); })]); }
+  function framePos(op){ var x = 0, y = 0; while (op && op !== document.body && op !== document.documentElement) { x += op.offsetLeft + (op.clientLeft || 0); y += op.offsetTop + (op.clientTop || 0); op = op.offsetParent; } return { x: x, y: y }; }
+  // PK.place(el, band, align, o): puts el on the grid (layout px, before any camera); band 'headline' | 'support' | 'hero' | 'caption'; align
+  //   'center' | 'left' | 'right' (default the preset's, so headline, hero and caption share one axis); o: { w (% of frame width), fit (hero at the preset's
+  //   width), v 'center' | 'top' | 'bottom' in the band }. Returns the box in % of the frame.
+  function place(e, bnd, align, o){ var P = need('place'); if (align && typeof align === 'object') { o = align; align = null; } o = o || {};
+    var b = P.grid.bands[bnd]; if (!b) throw new Error('PK.place: band ' + bnd + ' (headline, support, hero, caption)');
+    align = align || o.align || P.grid.align; var m = P.grid.margin / 100 * FW, c0 = P.grid.center / 100 * FW;
+    if (o.w != null) e.style.width = (o.w / 100 * FW).toFixed(1) + 'px'; else if (bnd === 'hero' && o.fit) e.style.width = (P.grid.heroW / 100 * FW).toFixed(1) + 'px';
+    if (bnd !== 'hero') e.style.textAlign = align;
+    var W = e.offsetWidth, H = e.offsetHeight, y0 = b[0] / 100 * FH, y1 = b[1] / 100 * FH, v = o.v || 'center';
+    var x = align === 'left' ? m : align === 'right' ? FW - m - W : c0 - W / 2, y = v === 'top' ? y0 : v === 'bottom' ? y1 - H : (y0 + y1) / 2 - H / 2, off = framePos(e.offsetParent);
+    e.style.left = (x - off.x).toFixed(1) + 'px'; e.style.top = (y - off.y).toFixed(1) + 'px'; e.setAttribute('data-pk-band', bnd);
+    var id = idOf(e) || e.tagName.toLowerCase();
+    if (H > y1 - y0 + 1) pw('grid: ' + id + ' is ' + (H / FH * 100).toFixed(1) + ' % tall, more than the ' + bnd + ' band (' + (b[1] - b[0]).toFixed(1) + ' %)');
+    if (bnd !== 'hero' && (x + W > P.grid.safe.right / 100 * FW + .5 || x < P.grid.safe.left / 100 * FW - .5)) pw('grid: ' + id + ' (text) runs outside the safe columns x ' + P.grid.safe.left + '-' + P.grid.safe.right + ' %');
+    if (bnd === 'hero') P.hero = e;
+    return { x: +(x / FW * 100).toFixed(2), y: +(y / FH * 100).toFixed(2), w: +(W / FW * 100).toFixed(2), h: +(H / FH * 100).toFixed(2) }; }
+  // PK.support(el, o): a supporting object, clearly secondary to the hero: at most hierarchy.area (30 %) of the hero's area, saturation 0.7 and
+  //   a little less light; o: { hero (default the element placed in the hero band), scale (force), from, to (s), sat, alpha }. Register it in
+  //   anchors() after PK.reset, before the element's entrance (the entrance's origin wins while it plays).
+  function support(e, o){ var P = need('support'), h = P.hierarchy; o = o || {}; var H = o.hero || P.hero, w = e.offsetWidth, ht = e.offsetHeight;
+    var ha = H ? H.offsetWidth * H.offsetHeight : 0, ea = Math.max(1, w * ht), s = o.scale != null ? o.scale : H ? Math.min(1, Math.sqrt(h.area * ha / ea)) : 1;
+    if (H && s * s * ea > h.area * ha * 1.05) pw('hierarchy: ' + (idOf(e) || 'a support object') + ' is ' + Math.round(s * s * ea / ha * 100) + ' % of the hero (at most ' + Math.round(h.area * 100) + ' %)');
+    var from = o.from == null ? -1 : o.from, to = o.to == null ? 1e9 : o.to, sat = o.sat == null ? h.sat : o.sat, al = o.alpha == null ? h.alpha : o.alpha, bri = o.bri == null ? h.bri : o.bri;
+    e.setAttribute('data-pk-support', '');
+    fx(e, function(t){ if (t < from || t > to) return null; return { s: s, sat: sat, o: al, bri: bri, origin0: o.origin || '50% 50%' }; });
+    return { scale: +s.toFixed(3), sat: sat, alpha: al }; }
+
+  // ---------- the frame audit: palette and clutter, at every 0.25 s (reading window.PK_PROBLEMS runs it once per publish) ----------
+  function parseCols(str){ var out = [], re = /rgba?\(([^)]+)\)/g, m; while ((m = re.exec(str || ''))) { var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); if (p.length >= 3) out.push([p[0], p[1], p[2], p.length > 3 ? p[3] : 1]); } return out; }
+  function hex(c){ return '#' + c.slice(0, 3).map(function(v){ return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); }
+  function dist(a, b){ return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); }
+  function judge(c){ var P = PRE, a = c[3]; if (a < .04) return null; var mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); if (mx - mn <= P.neutral) return null;
+    var pl = P.palette, roles = [['accent', pl.accent], ['alert', pl.alert]], i, j;
+    for (i = 0; i < P.allow.length; i++) if (dist(c, hexRgb(P.allow[i])) <= 30) return null;
+    for (i = 0; i < roles.length; i++) { var R1 = hexRgb(roles[i][1]), st = P.steps[roles[i][0]];
+      if (dist(c, R1) <= 30) return a >= .97 || st.some(function(x){ return Math.abs(x - a) <= .06; }) ? null : 'the ' + roles[i][0] + ' at ' + Math.round(a * 100) + ' %, not one of its steps (' + st.join(' / ') + ')';
+      var bases = [pl.bg, pl.surface, pl.surface2];   // a solid tint: the colour mixed into the ground at one of its steps (pastel mixes toward white are off palette)
+      for (j = 0; j < bases.length; j++) { var N = hexRgb(bases[j]), v = [R1[0] - N[0], R1[1] - N[1], R1[2] - N[2]], vv = v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; if (!vv) continue;
+        var k = ((c[0] - N[0]) * v[0] + (c[1] - N[1]) * v[1] + (c[2] - N[2]) * v[2]) / vv; if (k < .05 || k > 1.05) continue;
+        if (dist(c, [N[0] + k * v[0], N[1] + k * v[1], N[2] + k * v[2]]) <= 18 && st.some(function(x){ return Math.abs(x - k) <= .08; })) return null; } }
+    return 'off the palette'; }
+  function scan(t, seen, out){ var P = PRE, list = document.body ? document.body.getElementsByTagName('*') : [], op = new Map(), chips = [], used = {}, stops = [], i;
+    var eff = function(e){ if (!e || e === document.documentElement) return { a: 1, free: false }; if (op.has(e)) return op.get(e); var st = getComputedStyle(e), up = eff(e.parentElement);
+      var r = { a: up.a * (parseFloat(st.opacity) || 0), free: up.free || (e.hasAttribute && e.hasAttribute('data-pk-free')) }; op.set(e, r); return r; };
+    var flag = function(c, what, e){ var bad = judge(c); if (!bad) return; var id = idOf(e) || e.tagName.toLowerCase() + (e.className && e.className.baseVal == null ? '.' + String(e.className).split(' ')[0] : ''), k = hex(c) + '|' + id;
+      if (seen[k]) return; seen[k] = 1; out.push('palette at ' + t.toFixed(2) + ' s: ' + hex(c) + (c[3] < .97 ? ' at ' + Math.round(c[3] * 100) + ' %' : '') + ' (' + what + ' of ' + id + '): ' + bad + ' [' + P.name + ': accent ' + P.palette.accent + ', alert ' + P.palette.alert + ', neutrals]'); };
+    for (i = 0; i < list.length; i++) { var e = list[i], tag = e.tagName.toLowerCase();
+      if (/^(script|style|link|meta|defs|lineargradient|radialgradient|stop|filter|clippath|mask|title|desc|br)$/.test(tag) || /^fe/.test(tag)) { if (tag === 'stop') stops.push(e); continue; }
+      var bx = e.getBoundingClientRect(); if (bx.width < 1 || bx.height < 1 || bx.right <= 0 || bx.bottom <= 0 || bx.left >= FW || bx.top >= FH) continue;
+      var st = getComputedStyle(e); if (st.visibility === 'hidden' || st.display === 'none') continue; var E = eff(e); if (E.a < .06 || E.free) continue;
+      if (e instanceof SVGElement) { if (tag === 'svg') continue;
+        [['fill', st.fill], ['stroke', st.stroke !== 'none' && parseFloat(st.strokeWidth) > 0 ? st.stroke : '']].forEach(function(q){ var u = /url\("?#([^")]+)"?\)/.exec(q[1] || ''); if (u) used[u[1]] = e;
+          parseCols(q[1]).forEach(function(c){ flag(c, q[0], e); }); });
+        continue; }
+      parseCols(st.backgroundColor).forEach(function(c){ flag(c, 'fill', e); }); parseCols(st.backgroundImage).forEach(function(c){ flag(c, 'gradient', e); });
+      if (parseFloat(st.borderTopWidth) || parseFloat(st.borderRightWidth) || parseFloat(st.borderBottomWidth) || parseFloat(st.borderLeftWidth)) parseCols(st.borderTopColor + ' ' + st.borderRightColor + ' ' + st.borderBottomColor + ' ' + st.borderLeftColor).forEach(function(c){ flag(c, 'stroke', e); });
+      parseCols(st.boxShadow).forEach(function(c){ if (c[3] >= .2) flag(c, 'glow or rim', e); });
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) { parseCols(st.color).forEach(function(c){ flag(c, 'text', e); }); break; }
+      if ((e.classList && e.classList.contains('pk-label')) || e.hasAttribute('data-pk-chip')) if (E.a >= .08) chips.push(idOf(e) || (e.textContent || '').trim().slice(0, 18)); }
+    stops.forEach(function(s){ var g = s.parentNode, u = g && used[g.id]; if (u) parseCols(getComputedStyle(s).stopColor).forEach(function(c){ c[3] *= parseFloat(getComputedStyle(s).stopOpacity); flag(c, 'gradient stop', u); }); });
+    if (chips.length > P.clutter) { var key = 'clutter|' + chips.slice().sort().join('|'); if (!seen[key]) { seen[key] = 1; out.push('clutter at ' + t.toFixed(2) + ' s: ' + chips.length + ' chips or labels visible (' + chips.join(', ') + '), at most ' + P.clutter); } } }
+  // PK.audit(o): seeks the scene (window.seek) every o.step s (0.25) over the reel, scans every visible fill, stroke, text colour, glow and gradient
+  //   against the preset (neutrals pass: chroma 22 or less of 255) and counts floating chips or labels (.pk-label or [data-pk-chip]) against the
+  //   clutter limit; mark a real product's logo or a licensed photo data-pk-free. Returns the problems (at most 24 lines) and seeks back.
+  function audit(o){ o = o || {}; if (!PRE) return []; if (AUD.busy || (AUD.done && !o.force)) return AUD.list.slice(); var sk = o.seek || window.seek, out = [], seen = {};
+    AUD.busy = true; var back = window.PK_T == null ? 0 : window.PK_T;
+    try { if (!sk) scan(back, seen, out); else { var step = o.step || .25, n = Math.floor(DUR / step + 1e-6); for (var i = 0; i <= n; i++) { var t = +(i * step).toFixed(3); sk(t); scan(t, seen, out); } } }
+    finally { if (sk) sk(back); AUD.busy = false; }
+    if (out.length > 24) out = out.slice(0, 23).concat(['... and ' + (out.length - 23) + ' more palette or clutter lines']);
+    AUD.list = PWARN.concat(out); AUD.done = true; return AUD.list.slice(); }
+  // window.PK_PROBLEMS: motion rules always; with a preset also the grid, hierarchy, palette and clutter audit (run on first read after publish)
+  function expose(){ try { Object.defineProperty(window, 'PK_PROBLEMS', { configurable: true, enumerable: true, get: function(){ return problems(); },
+      set: function(v){ Object.defineProperty(window, 'PK_PROBLEMS', { value: v, writable: true, configurable: true, enumerable: true }); } }); } catch (_) { window.PK_PROBLEMS = problems(); } }
+
+  function timeline(){ return LOG.slice().sort(function(a, b){ return a.t0 - b.t0; }); }
+  return { cl: cl, P: P, mix: mix, EASE: EASE, IO: IO, ease: bez, D: D, R: R, reset: reset, apply: apply, publish: publish, problems: problems, timeline: timeline, fx: fx,
+    surface: surface, paint: paint, svgSurface: svgSurface, shadow: shadow, glow: glow, crisp: crisp, label: label,
+    growFrom: growFrom, unfold: unfold, slideOutOf: slideOutOf, morph: morph, drawOn: drawOn, camera: camera, cameraTo: cameraTo,
+    sweep: sweep, breathe: breathe, pulse: pulse, turnArrow: turnArrow, tapRing: tapRing, pointer: pointer, focus: focus, css: css,
+    preset: preset, place: place, support: support, band: band, tint: tint, audit: audit, fontsReady: fontsReady, presets: PRESETS, current: function(){ return PRE; } };
+})();
+/*premium:end*/
+/*look:begin*/
+// ---- Look kit (scripts/kit/look.js, 11 Dec 2026; design/gold.md "Look kit", design/premium-standard.md "Look kit", design/references.md Ref 42 R42-1..5) ----
+// Client, 11 Dec: "reach the visual experience of Ref 42 in every reel": its qualities are DEFAULTS of the starter, so a reel starts at that level instead of
+// every builder hand-rolling edges, type and motion. We learn its RULES, never its look (no indigo + orange pair, no mascot, no copied UI): every channel keeps
+// its own palette (PL.use). Its own file and markers (look, filled by node scripts/channel3/kit-inline.mjs), so every scene built before it is untouched: nothing
+// happens until a scene calls PL. New scenes from node scripts/starter.mjs carry it ON (config "look": { "on": true }) and call PL.install().
+// Needs the premium kit (PK) before it. Every frame is a pure function of t (PK.fx and PL.apply), no random, no Date.now. Sizes are given in 1080-wide px (the
+// spec's px) and converted to css px by the frame width, so 34 means 34 px of the delivered 1080 frame whatever the scene's own width.
+//   PL.use(channel, o)         the channel's tokens: { ground, accent, text, font, mono, body } (web, tech, c3 defaults; override any). Call first.
+//   LOOK SYSTEM
+//   PL.card(el, o)             THE card: radius 32-36 px, ONE 2 px top-lit hairline edge (+10 L over the body at the top, fading to +4), a soft drop shadow
+//                              (25 % black, +18 px, blur 40 px); no inset or double border, no outer neon. o: { body, r }
+//   PL.ground(host, hero, o)   THE ground: the channel ground colour, a radial lift 20 % lighter (and at least +7 L*, so it reads at phone size) behind the hero (radius 50 % of the width), warmed 27 % toward the
+//                              accent; it FOLLOWS the hero (re-centred every frame from the hero's own box). o: { lift (1.15-1.25), warm (.25-.30), r (.45-.55) }
+//   PL.type(el, kind, o)       THE type scale: kind display (800, 120 px) · label (500, 34) · code (500, 30) · caption (800, 66); two weights only, tabular figures,
+//                              warm white (never #fff), sizes and positions on whole device pixels, never a filter or a scale at rest. o: { size, dim, accent }
+//   CAPTIONS (R42-1)
+//   PL.captions(host, words, o) word-by-word pill from the voice word timings: words = [{ w, s, e }] (KM.voice(...).words works) or a KM voice object; groups of
+//                              2-5 words, all grey on the first syllable, each word turns warm white on its spoken frame (a 1-frame switch, no fade, no scale);
+//                              the KEY word turns the channel accent on the frame of its visual hit: o.keys = { word: cueTime } or [{ word | i, at }].
+//                              Pill: 800 weight, 66 px, dark pill (darker than the ground), 117 px high, centred at 75 % of the height (o.y), 73 % wide at most
+//   MOTION (R42-2, R42-3, R42-5)
+//   PL.arrive(target, at, o)   the arrival reaction: a ring 1.0x -> 2.0x in 0.30 s power2.out, alpha .55 -> 0, drawn BEHIND the neighbours
+//   PL.burst(target, at, o)    tick rays (24) + ring to 2.3x in 0.30 s, gone by 0.47 s: 1-2 big beats in the whole reel (a third is reported)
+//   PL.travel(el | [els], o)   a part flies in along an INVISIBLE arc into a VISIBLE slot: power2.in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, small parts
+//                              staggered 67 ms, an arrival ring on landing. o: { from (element or {x, y} screen px), at | land, d, slot, stagger, arc, react, avoid (false: skip the around-text routing) }; the arc is routed around visible text
+//   PL.idle(el, o)             life so nothing holds over 1.2 s: text-safe (edge shimmer) on a card, a whole-pixel drift on a part with no text; o: { from, to, kind }
+//   PL.rings(hero, o)          ONE quiet halo line 54 px out that pulses behind a hero (idle life for a hero; never more than one outline at rest)
+//   PL.into(outEls, inEls, at, o) "transform into the next": the old group slides up 15 % with ease-in while the next arrives from below (overlapped, staggered
+//                              67 ms): a one-take scene change, never a fade or a cut. o: { d, rise, stagger, over }
+//   PL.alive(el, o)            the default for ONE object: travel (when o.from) + arrival ring + text-safe idle
+//   CHECKS
+//   PL.problems()              registration checks (a hold over 1.2 s with no life on a registered object, a third burst, a travel outside 0.30-0.40 s, a caption
+//                              key word that is not on its spoken word); PL.install() merges them into window.PK_PROBLEMS
+//   PL.audit(o)                the DOM audit the draft gate runs (scripts/qa/look-gate.mjs): seeks window.seek every 1/15 s and lists a hold over 1.2 s (nothing
+//                              on screen changes; the last o.endCard s are exempt), a VISIBLE guide or path line, a travelling part over text, an empty slot over 0.4 s, text under a filter or a scale (or on a
+//                              fractional pixel) at rest, pure white text, and more than 2 font weights
+//   PL.timeline() every registered beat · PL.reset() · PL.refs the tokens in use
+var PL = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var IN2 = function(k){ return k * k; }, OUT2 = function(k){ return 1 - (1 - k) * (1 - k); }, IO = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var FPS = 30, HOLD = 1.2;   // a reaction starts within 2 frames; no hold over 1.2 s outside the end card (R42-5)
+  var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], BURSTS = 0, installed = false, made = 0;
+  var CH = {   // channel tokens: each channel keeps its own palette (design/rules-web.md, rules-tech.md, rules-c3.md); a reel overrides any of them in PL.use
+    web: { ground: '#0e1016', accent: '#5ff2b0', text: '#efece6', font: "'Sora','Plus Jakarta Sans',system-ui,sans-serif", mono: "'DM Mono',ui-monospace,monospace" },
+    tech: { ground: '#0b0e13', accent: '#f0a65a', text: '#efece6', font: "'Plus Jakarta Sans','Inter',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" },
+    c3: { ground: '#15171d', accent: '#ffc857', text: '#f1ece2', font: "'Nunito','Manrope',system-ui,sans-serif", mono: "'DM Mono',ui-monospace,monospace" } };
+  // ---------- colour: sRGB <-> CIE Lab, so "+10 L" and "20 % lighter" are the real thing ----------
+  function rgb(c){ if (Array.isArray(c)) return c; var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(c).trim()); if (m) { var h = m[1]; if (h.length === 3) h = h.replace(/./g, '$&$&'); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4), 16)]; }
+    m = /rgba?\(([^)]+)\)/.exec(c); if (m) { var q = m[1].split(',').map(parseFloat); return [q[0], q[1], q[2]]; } return [128, 128, 128]; }
+  function hex(a){ return '#' + a.map(function(v){ return ('0' + Math.round(cl(v, 0, 255)).toString(16)).slice(-2); }).join(''); }
+  function lin(v){ v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }
+  function gam(v){ v = v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055; return cl(v) * 255; }
+  var WP = [.95047, 1, 1.08883], f3 = function(v){ return v > .008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116; }, g3 = function(v){ var c = v * v * v; return c > .008856 ? c : (v - 16 / 116) / 7.787; };
+  function lab(c){ var r = rgb(c), R = lin(r[0]), G = lin(r[1]), B = lin(r[2]), x = (R * .4124 + G * .3576 + B * .1805) / WP[0], y = (R * .2126 + G * .7152 + B * .0722), z = (R * .0193 + G * .1192 + B * .9505) / WP[2];
+    var fx = f3(x), fy = f3(y), fz = f3(z); return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)]; }
+  function unlab(L){ var fy = (L[0] + 16) / 116, fx = fy + L[1] / 500, fz = fy - L[2] / 200, x = g3(fx) * WP[0], y = g3(fy), z = g3(fz) * WP[2];
+    return [gam(x * 3.2406 + y * -1.5372 + z * -.4986), gam(x * -.9689 + y * 1.8758 + z * .0415), gam(x * .0557 + y * -.204 + z * 1.057)]; }
+  function dL(c, d){ var l = lab(c); l[0] = cl(l[0] + d, 0, 100); return hex(unlab(l)); }               // +d L (CIE Lab L*)
+  function scaleL(c, k){ var l = lab(c); l[0] = cl(l[0] * k, 0, 100); return hex(unlab(l)); }          // k times lighter (1.2 = 20 % lighter)
+  function mixC(a, b, k){ var x = rgb(a), y = rgb(b); return hex([mix(x[0], y[0], k), mix(x[1], y[1], k), mix(x[2], y[2], k)]); }
+  function rgba(c, a){ var x = rgb(c); return 'rgba(' + Math.round(x[0]) + ',' + Math.round(x[1]) + ',' + Math.round(x[2]) + ',' + a + ')'; }
+  // ---------- units: the spec is in 1080-wide px; a css px is W / 1080 of one; sizes land on whole DEVICE pixels ----------
+  function frameW(){ return document.documentElement.clientWidth || 540; }
+  function frameH(){ return document.documentElement.clientHeight || 960; }
+  function U(){ return frameW() / 1080; }
+  function dpr(){ return window.devicePixelRatio || 1; }
+  function snap(v){ var d = dpr(); return Math.round(v * d) / d; }   // whole device pixels
+  function px(v){ return snap(v * U()) + 'px'; }
+  function rect(e){ var r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  function unit(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; }   // css px per screen px (camera zoom)
+  function fx(e, f){ if (typeof PK === 'undefined') throw new Error('PL needs the premium kit (PK) before it'); PK.fx(e, f); }
+  function idOf(e){ return e && (e.id || (e.getAttribute && e.getAttribute('data-pk')) || e.className && String(e.className.baseVal != null ? e.className.baseVal : e.className).split(' ')[0]) || 'el'; }
+  function dur(o){ return o && o.until != null ? o.until : (window.DUR || window.DURATION || 15); }
+  function cover(id, a, b, kind, until){ var r = REG[id] || (REG[id] = { id: id, spans: [], until: null, t0: null }); r.spans.push([a, b, kind]); if (until != null) r.until = until; if (r.t0 == null || a < r.t0) r.t0 = a; }
+  function need(){ if (!T) PL.use('web'); }
+  function mk(tag, host, attrs, first){ var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); if (first && host.firstChild) host.insertBefore(e, host.firstChild); else host.appendChild(e); NODES.push(e); return e; }
+  function isolate(h){ if (h && h !== document.body && h !== document.documentElement) h.style.isolation = 'isolate'; if (h && getComputedStyle(h).position === 'static') h.style.position = 'relative'; }
+  function css(){ if (document.getElementById('pl-css')) return; var s = document.createElement('style'); s.id = 'pl-css';
+    s.textContent = '.pl-t{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal;font-variant-numeric:tabular-nums lining-nums;text-shadow:none;filter:none}' +
+      '.pl-edge{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2;box-sizing:border-box;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}' +
+      '.pl-pill{position:absolute;display:flex;align-items:center;justify-content:center;white-space:pre;box-sizing:border-box;z-index:30;pointer-events:none}' +
+      '.pl-ray{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 50%}';
+    (document.head || document.documentElement).appendChild(s); }
+
+  // ---------- tokens ----------
+  function use(channel, o){ css(); var d = CH[channel] || CH.web; T = {}; for (var k in d) T[k] = d[k]; for (k in (o || {})) T[k] = o[k]; T.channel = channel;
+    T.body = T.body || dL(T.ground, 4);                  // card body: a touch above the ground (R42: #151730 on #0c0c14 / #16172c)
+    T.dim = T.dim || mixC(T.ground, T.text, .35);        // inactive caption words: about 35 % white over the ground (R42: #55565d)
+    T.pill = T.pill || scaleL(T.ground, .6);             // the caption pill is DARKER than the ground (R42: #0d0d17)
+    T.pillEdge = T.pillEdge || dL(T.pill, 7);
+    PL.refs = T; return T; }
+
+  // ---------- card: one component ----------
+  function card(e, o){ need(); o = o || {}; css(); var body = o.body || T.body, r = Math.max(32, Math.min(36, o.r || 34)), top = dL(body, 10), bot = dL(body, 4), w = Math.max(1 / dpr(), snap(2 * U()));
+    if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
+    e.classList.add('pl-card'); e.style.background = body; e.style.borderRadius = px(r); e.style.border = '0'; e.style.outline = '0';
+    e.style.boxShadow = '0 ' + px(18) + ' ' + px(40) + ' rgba(0,0,0,.30)';   // soft drop shadow only: no inset, no second ring, no neon
+    var edge = mk('div', e, { 'data-pl': 'edge', class: 'pl-edge' }, true);
+    edge.style.borderRadius = 'inherit'; edge.style.padding = w + 'px'; edge.style.background = 'linear-gradient(180deg,' + top + ' 0%,' + mixC(top, bot, .55) + ' 22%,' + bot + ' 100%)';
+    return { edge: edge, top: top, bot: bot }; }
+
+  // ---------- ground: one component, follows the hero ----------
+  function ground(host, hero, o){ need(); o = o || {}; isolate(host);
+    var n = mk('div', host, { 'data-pl': 'ground' }, true), lg = lab(T.ground)[0], k20 = Math.max(1.15, Math.min(1.25, o.lift || 1.2)), lift = dL(T.ground, Math.max(lg * (k20 - 1), o.minL == null ? 7 : o.minL)), warm = mixC(lift, T.accent, Math.max(.25, Math.min(.30, o.warm == null ? .27 : o.warm)));
+    n.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:-2;pointer-events:none;background:' + T.ground;
+    GROUNDS.push({ n: n, host: host, hero: hero, lift: lift, warm: warm, r: Math.max(.45, Math.min(.55, o.r || .5)), breathe: o.breathe !== false, peak: o.peak == null ? 1 : o.peak, base: rect(hero.nodeType ? hero : host) });
+    apply(0); return n; }
+  function groundAt(g, t){ var h = g.hero, hr, hh = rect(g.host);
+    if (h && h.nodeType) hr = rect(h); else if (h) hr = { x: hh.x + h.x * hh.w, y: hh.y + h.y * hh.h, w: 0, h: 0 }; else hr = { x: hh.x + hh.w / 2, y: hh.y + hh.h / 2, w: 0, h: 0 };
+    var x = (hr.x + hr.w / 2 - hh.x) * unit(g.host), y = (hr.y + hr.h / 2 - hh.y) * unit(g.host), R = g.r * frameW() * (g.breathe ? 1 + .025 * Math.sin(t * 2 * Math.PI / 3.6) : 1);
+    g.n.style.background = 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + (g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm) + ' 0%,' + mixC(g.warm, g.lift, .55) + ' 24%,' + g.lift + ' 52%,' + mixC(g.lift, T.ground, .6) + ' 80%,' + T.ground + ' 100%)'; }
+
+  // ---------- type scale: display, label, code, caption ----------
+  var SCALE = { display: { px: 120, w: 800, mono: false, ls: '-.02em', lh: 1.04 }, label: { px: 34, w: 500, mono: false, ls: '0', lh: 1.2 },
+    code: { px: 30, w: 500, mono: true, ls: '0', lh: 1.35 }, caption: { px: 66, w: 800, mono: false, ls: '-.01em', lh: 1.1 } };
+  function type(e, kind, o){ need(); o = o || {}; css(); var s = SCALE[kind]; if (!s) { WARN.push('type: unknown kind "' + kind + '" (display, label, code, caption)'); s = SCALE.label; }
+    e.classList.add('pl-t'); e.style.fontFamily = s.mono ? T.mono : T.font; e.style.fontWeight = s.w; e.style.fontSize = px(o.size || s.px); e.style.letterSpacing = s.ls; e.style.lineHeight = s.lh;
+    e.style.color = o.accent ? T.accent : o.dim ? T.dim : T.text; e.style.filter = 'none'; e.style.textShadow = 'none';
+    ['left', 'top'].forEach(function(k){ var v = parseFloat(e.style[k]); if (!isNaN(v) && /px$/.test(e.style[k])) e.style[k] = snap(v) + 'px'; });   // an absolute box sits on whole device pixels
+    return e; }
+
+  // ---------- captions (R42-1) ----------
+  function normWords(words){ var W = words && words.words ? words.words : words || []; return W.map(function(x){ return { w: String(x.w || x.d || x.word || ''), s: +x.s, e: x.e != null ? +x.e : +x.s + .3 }; }).filter(function(x){ return x.w && isFinite(x.s); }); }
+  function strip(w){ return w.toLowerCase().replace(/[^a-z0-9À-ɏ]/g, ''); }
+  function captions(host, words, o){ need(); o = o || {}; css(); var W = normWords(words), u = U(), size = o.size || 66, maxW = (o.max || .73) * frameW(), H = Math.round(117 * u), pad = Math.round(45 * u), maxN = Math.min(5, o.maxWords || 5), pre = o.pre == null ? .12 : o.pre;
+    if (!W.length) { WARN.push('captions: no word timings (pass the voice words: [{ w, s, e }])'); return null; }
+    var keys = []; var K = o.keys || {}; if (Array.isArray(K)) K.forEach(function(k){ keys.push(k); }); else for (var kk in K) keys.push({ word: kk, at: K[kk] });
+    var probe = mk('span', host, { 'data-pl': 'probe', class: 'pl-t' }); probe.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:pre;visibility:hidden'; type(probe, 'caption', { size: size });
+    var wid = function(a){ probe.textContent = a.map(function(x){ return x.w; }).join(' '); return probe.offsetWidth + 2 * pad; };
+    var groups = [], cur = []; W.forEach(function(w, i){ cur.push(w);
+      var brk = /[.!?;:]$/.test(w.w) || (/,$/.test(w.w) && cur.length >= 2), nxt = W[i + 1], over = nxt && wid(cur.concat([nxt])) > maxW;
+      if (cur.length >= maxN || brk || over || !nxt) { if (!nxt || cur.length >= 2 || brk) { groups.push(cur); cur = []; } else if (cur.length === 1 && over) { WARN.push('captions: "' + w.w + '" alone does not fit a pill with its neighbour'); groups.push(cur); cur = []; } } });
+    if (cur.length) groups.push(cur);
+    // a one-word group is folded into the next group when the room allows (2-5 words in a pill)
+    for (var gi = 0; gi < groups.length - 1; gi++) if (groups[gi].length === 1 && groups[gi + 1].length < maxN && wid(groups[gi].concat(groups[gi + 1])) <= maxW) { groups[gi + 1] = groups[gi].concat(groups[gi + 1]); groups.splice(gi, 1); gi--; }
+    var cy = o.y == null ? .75 : o.y, top = Math.round(cy * frameH() - H / 2), list = [];
+    groups.forEach(function(g, gi){ var tw = wid(g), w2 = Math.min(maxW, Math.ceil(tw / 2) * 2), pill = mk('div', host, { 'data-pl': 'cap', class: 'pl-pill pl-t' });
+      type(pill, 'caption', { size: size }); pill.style.left = Math.round((frameW() - w2) / 2) + 'px'; pill.style.top = top + 'px'; pill.style.width = w2 + 'px'; pill.style.height = H + 'px'; pill.style.borderRadius = Math.round(H / 2) + 'px';
+      pill.style.background = T.pill; pill.style.border = Math.max(1 / dpr(), snap(2 * u)) + 'px solid ' + T.pillEdge; pill.style.display = 'none'; pill.style.lineHeight = (H - 2 * snap(2 * u)) + 'px';
+      var spans = g.map(function(w, j){ var s = document.createElement('span'); s.textContent = (j ? ' ' : '') + w.w; s.style.color = T.dim; pill.appendChild(s); return s; });
+      var next = groups[gi + 1], t0 = g[0].s - pre, t1 = g[g.length - 1].e + .35; if (next) t1 = Math.min(t1, next[0].s - pre); if (gi > 0) t0 = Math.max(t0, groups[gi - 1][groups[gi - 1].length - 1].s);   // the old group is gone before the next one shows
+      var sw = g.map(function(w){ var k = null; keys.forEach(function(q){ if ((q.i != null && W[q.i] === w) || (q.word != null && strip(q.word) === strip(w.w) && !q.used)) k = k || q; });
+        if (k && k.at != null) { k.used = true; if (Math.abs(k.at - w.s) > .15) WARN.push('captions: key word "' + w.w + '" switches at ' + (+k.at).toFixed(2) + ' s but is spoken at ' + w.s.toFixed(2) + ' s (the visual hit and the word land within a few frames)'); }
+        return { t: k && k.at != null ? k.at : w.s, key: !!k }; });
+      list.push({ pill: pill, spans: spans, sw: sw, t0: t0, t1: t1, on: null, cols: [] }); });
+    keys.forEach(function(q){ if (!q.used) WARN.push('captions: key word "' + (q.word != null ? q.word : '#' + q.i) + '" is not in the voice words'); });
+    CAPS.push({ groups: list }); NODES.push(probe); probe.style.display = 'none'; apply(0); return { groups: groups.length, pills: list.map(function(g){ return g.pill; }) }; }
+  function capsAt(t){ CAPS.forEach(function(c){ c.groups.forEach(function(g){ var on = t >= g.t0 && t < g.t1; if (on !== g.on) { g.pill.style.display = on ? 'flex' : 'none'; g.on = on; }
+      if (on) g.spans.forEach(function(s, j){ var q = g.sw[j], col = t + 1e-6 >= q.t ? (q.key ? T.accent : T.text) : T.dim; if (g.cols[j] !== col) { s.style.color = col; g.cols[j] = col; } }); }); }); }
+
+  // ---------- motion ----------
+  // a point of `of` (element centre, or { x, y } client px) in the local css px of host
+  function centre(host, of){ var a = rect(host), u = unit(host), p = of && of.nodeType ? (function(){ var b = rect(of); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; })() : of; return { x: (p.x - a.x) * u, y: (p.y - a.y) * u }; }
+  function ringBox(host, target, o){ var p = centre(host, target), u = unit(host), w, h, rad;
+    if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); rad = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0; if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }
+    else { w = h = 2 * (o && o.r || 28 * U() * 2); rad = '50%'; } return { p: p, w: w, h: h, rad: rad }; }
+  function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringBox(host, target, o), col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U()));
+    isolate(host);
+    var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
+    var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> 2.0x in 0.30 s power2.out, alpha .55 -> 0
+    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) return { o: 0 }; var k = OUT2(p); return { s: mix(1, o.to || 2, k), o: a0 * (1 - k) }; });
+    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
+    if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
+    return { t0: at, t1: at + d, ring: ring }; }
+  function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringBox(host, target, o), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
+    isolate(host); BURSTS++; if (BURSTS > 2) WARN.push('burst at ' + at.toFixed(2) + ' s: a third tick-ray burst (1-2 big beats only; use PL.arrive for the rest)');
+    var r0 = Math.max(B.w, B.h) / 2, d = .30, gone = .47, len = 14 * U() * 2 / 2, th = Math.max(1 / dpr(), snap(3 * U())), box = mk('div', host, { 'data-pl': 'burst' }, true);
+    box.style.cssText = 'position:absolute;left:' + B.p.x.toFixed(1) + 'px;top:' + B.p.y.toFixed(1) + 'px;width:0;height:0;pointer-events:none;z-index:-1';
+    var rays = []; for (var i = 0; i < n; i++) { var r = document.createElement('div'); r.className = 'pl-ray'; r.style.cssText = 'width:' + len.toFixed(1) + 'px;height:' + th + 'px;margin-top:' + (-th / 2) + 'px;background:' + col + ';border-radius:' + th + 'px;opacity:0'; box.appendChild(r); rays.push(r); }
+    rays.forEach(function(r, i){ var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
+      fx(r, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; var k = OUT2(p), rad = mix(r0 * 1.04, r0 * 2.3, k); return { tx: c * rad, ty: s * rad, rz: a, o: 1 - P(t, at + d * .35, at + gone) }; }); });
+    var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0';
+    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; return { s: mix(1, 2.3, OUT2(p)), o: .7 * (1 - P(t, at + d * .35, at + gone)) }; });
+    if (target.nodeType) fx(target, function(t){ var u2 = t - at; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the hero pops about +8 % for 2 frames, then settles
+    cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
+    return { t0: at, t1: at + gone }; }
+
+  // the boxes of the visible text on the page now (not inside `skip`): a travelling part must not cross them
+  function textBoxes(skip){ var out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())){ var pe = n.parentElement; if (!pe || !n.textContent.trim() || /^(SCRIPT|STYLE)$/.test(pe.tagName) || (skip && skip.contains(pe))) continue;
+      var cs = getComputedStyle(pe); if (cs.display === 'none' || cs.visibility === 'hidden') continue; var r = document.createRange(); r.selectNodeContents(n); var b = r.getBoundingClientRect(); if (b.width > 2 && b.height > 2) out.push({ x: b.left, y: b.top, w: b.width, h: b.height, s: n.textContent.trim().slice(0, 18) }); } return out; }
+  // travel: ease-in along an INVISIBLE quadratic arc, a visible slot at the end, 1.5 % overshoot, 0.13 s settle, parts staggered 67 ms
+  function travel(els, o){ need(); o = o || {}; var list = els.nodeType ? [els] : els, out = [];
+    list.forEach(function(e, i){ var id = o.id ? o.id + (list.length > 1 ? i : '') : idOf(e), d = o.d == null ? .36 : o.d, st = o.stagger == null ? .067 : o.stagger, t1 = o.land != null ? o.land + i * st : (o.at || 0) + i * st + d, t0 = t1 - d, settle = o.settle == null ? .13 : o.settle, over = o.over == null ? .015 : o.over;
+      if (!o.fast && (d < .30 || d > .40)) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: ' + d + ' s is outside 0.30-0.40 s');
+      var src = Array.isArray(o.from) ? o.from[i] || o.from[0] : o.from, a = rect(e), u = unit(e), sx, sy;
+      if (src && src.nodeType) { var b = rect(src); sx = b.x + b.w / 2; sy = b.y + b.h / 2; if (list.length > 1 && !Array.isArray(o.from)) { sx += (i - (list.length - 1) / 2) * a.w * 1.1; sy = b.y + b.h * .85; } }   // parts leave from separate points one part-width apart, never stacked else if (src && src.x != null) { sx = src.x; sy = src.y; }
+      if (sx == null) { WARN.push('travel ' + id + ': no source on screen (a part flies out of something visible, never pops in)'); sx = a.x + a.w / 2; sy = a.y + a.h / 2 - 1; }
+      var S = { x: (sx - (a.x + a.w / 2)) * u, y: (sy - (a.y + a.h / 2)) * u }, dist = Math.hypot(S.x, S.y), frac = dist / u / frameW();
+      if (frac < .12) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: only ' + (frac * 100).toFixed(1) + ' % of the frame width (a travel is 25-40 %; 12 % is the least)');
+      var base = (o.arc == null ? .16 : o.arc) * (i % 2 ? -1 : 1), mkC = function(ar){ return { x: S.x / 2 - S.y * ar, y: S.y / 2 + S.x * ar }; };   // the control point: S/2 pushed sideways; the end is (0, 0)
+      var mkPos = function(C){ return function(q){ if (q <= 1) { var m = 1 - q; return { x: m * m * S.x + 2 * m * q * C.x, y: m * m * S.y + 2 * m * q * C.y }; } return { x: -2 * C.x * (q - 1), y: -2 * C.y * (q - 1) }; }; };
+      // a path never crosses text: try the arc both ways and wider, keep the first whose flight clears every visible text box (the audit reports a crossing that is left)
+      var TX = o.avoid === false ? [] : textBoxes(e), C = mkC(base), clear = function(pf){ for (var k = 0; k <= 24; k++){ var pp = pf(k / 24), x0 = a.x + pp.x / u, y0 = a.y + pp.y / u; for (var m2 = 0; m2 < TX.length; m2++){ var t2 = TX[m2]; if (x0 < t2.x + t2.w && t2.x < x0 + a.w && y0 < t2.y + t2.h && t2.y < y0 + a.h) return false; } } return true; };
+      [1, -1, 2.2, -2.2].some(function(f){ var c2 = mkC(base * f); if (clear(mkPos(c2))) { C = c2; return true; } return false; });
+      var tang = Math.hypot(2 * C.x, 2 * C.y) || 1, umax = 1 + over * dist / tang;                                          // overshoot of 1.5 % of the travel along the end tangent
+      var pos = mkPos(C);
+      var slot = null; if (o.slot !== false && o.slot != null) { var host = e.parentNode; isolate(host); slot = mk('div', host, { 'data-pl': 'slot' }, true); var cs = getComputedStyle(e), L = e.offsetLeft, Tp = e.offsetTop;
+        slot.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + L + 'px;top:' + Tp + 'px;width:' + e.offsetWidth + 'px;height:' + e.offsetHeight + 'px;border-radius:' + (cs.borderTopLeftRadius || '10px') + ';border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px dashed ' + rgba(T.text, .22) + ';background:' + rgba(T.text, .03) + ';opacity:0';
+        var sIn = t1 - (o.slotLead == null ? .26 : Math.min(.26, o.slotLead)); fx(slot, function(t){ return { o: IO(P(t, sIn, sIn + .08)) * (1 - IO(P(t, t1 + .02, t1 + .12))) }; }); }   // a slot shows only while its part is in flight and is gone 0.12 s after it lands (0.4 s at most)
+      fx(e, function(t){ if (t < t0 - (o.hidden === false ? 1e9 : 0)) return o.hidden === false ? null : { o: 0 };
+        if (t >= t1 + settle) return null; var q = t < t1 ? umax * IN2(P(t, t0, t1)) : 1 + (umax - 1) * (1 - OUT2(P(t, t1, t1 + settle))), p = pos(q);
+        return { tx: p.x, ty: p.y, s: t < t1 ? mix(.94, 1, IN2(P(t, t0, t1))) : 1, o: o.hidden === false ? 1 : cl((t - t0) / .05) }; });
+      FLY.push({ e: e, t0: t0, t1: t1 + settle, id: id }); cover(id, t0, t1 + settle, 'travel'); LOG.push({ kind: 'travel', t0: +t0.toFixed(3), t1: +t1.toFixed(3), d: d, id: id, frame: +(frac * 100).toFixed(1) });
+      if (o.react !== false) arrive(e, t1, { id: id, cause: t1, host: o.host, color: o.color });
+      out.push({ t0: +t0.toFixed(3), t1: +t1.toFixed(3), slot: slot }); });
+    for (var p1 = 0; p1 < list.length; p1++) for (var p2 = p1 + 1; p2 < list.length; p2++) { var r1 = rect(list[p1]), r2 = rect(list[p2]); if (r1.x < r2.x + r2.w && r2.x < r1.x + r1.w && r1.y < r2.y + r2.h && r2.y < r1.y + r1.h) WARN.push('travel ' + idOf(list[p1]) + ' and ' + idOf(list[p2]) + ' land overlapping (give each part its own slot)'); }
+    return out.length === 1 ? out[0] : out; }
+
+  // idle: nothing holds over 1.2 s. A card shimmers its EDGE (text never moves); a part with no text drifts on whole device pixels
+  function hasText(e){ var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) if (n.textContent.trim()) return true; return false; }
+  function idle(e, o){ need(); o = o || {}; var id = o.id || idOf(e), from = o.from || 0, to = o.to == null ? dur(o) : o.to, per = Math.max(2, Math.min(4.2, o.period || 2.8)), TP = Math.PI * 2, ph = (++made % 7) * .9, edge = e.querySelector(':scope > [data-pl=edge]'), kind = o.kind || (edge ? 'edge' : hasText(e) ? 'light' : 'drift');
+    if (kind === 'edge' && edge) { fx(edge, function(t){ if (t < from || t > to) return null; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))); return { o: 1 - .3 * env * (.5 + .5 * Math.sin(TP * (t - from) / per + ph)) }; }); }
+    else if (kind === 'drift') { var a = Math.max(1 / dpr(), Math.min(4 * U() * 2, o.amp == null ? 3 * U() * 2 : o.amp)), q = function(v){ return Math.round(v * dpr()) / dpr(); };
+      fx(e, function(t){ if (t < from || t > to) return null; var env = IO(P(t, from, from + .8)) * (1 - IO(P(t, to - .8, to))), u2 = t - from; return { tx: q(a * Math.sin(TP * u2 / per + ph) * env), ty: q(a * .8 * Math.sin(TP * u2 / (per * 1.37) + ph + 1.3) * env) }; }); }
+    else { WARN.push('idle ' + id + ': a part with text needs a card edge (PL.card) to shimmer, or its own life (a counter, a scroll, a cursor); text never drifts or scales'); }
+    cover(id, from, to, 'idle', to); LOG.push({ kind: 'idle', t0: from, t1: to, id: id }); return { t0: from, t1: to, kind: kind }; }
+  // rings: ONE quiet hairline halo 54 px out that pulses behind a hero (client: never a stack of resting outlines): the hero's own idle life
+  function rings(hero, o){ need(); o = o || {}; var host = o.host || hero.offsetParent || document.body, B = ringBox(host, hero, o), col = o.color || T.accent, from = o.from || 0, to = o.to == null ? dur(o) : o.to, gap = 54 * U() * 2 / 2, id = o.id || idOf(hero) + '-rings'; isolate(host);
+    for (var i = 0; i < 1; i++) (function(i){ var pad = gap * (i + 1), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
+      n.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2 - pad).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2 - pad).toFixed(1) + 'px;width:' + (B.w + 2 * pad).toFixed(1) + 'px;height:' + (B.h + 2 * pad).toFixed(1) + 'px;border-radius:' + (B.rad === '50%' ? '50%' : (parseFloat(B.rad) + pad).toFixed(1) + 'px') + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
+      fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * (.16 + .08 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
+    cover(id, from, to, 'rings', to); LOG.push({ kind: 'rings', t0: from, t1: to, id: id }); return { t0: from, t1: to }; }
+
+  // into: "transform into the next": the old group rises 15 % of the height with ease-in while the next group rises into place (overlapped, never an empty frame)
+  function into(outs, ins, at, o){ need(); o = o || {}; var A = outs ? (outs.nodeType ? [outs] : outs) : [], B = ins ? (ins.nodeType ? [ins] : ins) : [], d = o.d == null ? .38 : o.d, rise = (o.rise == null ? .15 : o.rise) * frameH(), st = o.stagger == null ? .067 : o.stagger, over = o.over == null ? .015 : o.over;
+    A.forEach(function(e, i){ var u = unit(e), t0 = at + i * st; fx(e, function(t){ var p = P(t, t0, t0 + d); if (t < t0) return null; if (p >= 1) return { o: 0 }; return { ty: -rise * u * IN2(p), o: 1 - IN2(P(t, t0 + d * .35, t0 + d)) }; }); cover(idOf(e), t0, t0 + d, 'into'); });
+    var lastIn = at; B.forEach(function(e, i){ var u = unit(e), t0 = at + d * .45 + i * st, t1 = t0 + d + .1, umax = 1 + over, tt = t1; lastIn = Math.max(lastIn, t1 + .13);
+      fx(e, function(t){ if (t < t0) return { o: 0 }; if (t >= t1 + .13) return null; var q = t < t1 ? umax * OUT2(P(t, t0, t1)) : 1 + (umax - 1) * (1 - OUT2(P(t, t1, t1 + .13))); return { ty: rise * u * (1 - q), o: cl((t - t0) / .12) }; });
+      cover(idOf(e), t0, t1 + .13, 'into'); LOG.push({ kind: 'into', t0: +t0.toFixed(3), t1: +t1.toFixed(3), id: idOf(e) }); });
+    return { t0: at, t1: lastIn }; }
+
+  function alive(e, o){ o = o || {}; var id = o.id || idOf(e), r = null, until = dur(o);
+    if (o.from) r = travel(e, o); else if (o.at != null && o.react !== false) r = arrive(e, o.at, { id: id });
+    var from = r ? (r.t1 || r.t0) + .4 : o.at || 0; if (o.idle !== false) idle(e, { from: from, to: until, id: id, kind: o.kind });
+    cover(id, 0, until, 'alive', until); return r; }
+
+  // ---------- registration checks ----------
+  function problems(){ var out = WARN.slice(), id; for (id in REG){ var r = REG[id]; if (r.until == null) continue; var sp = r.spans.slice().sort(function(a, b){ return a[0] - b[0]; }), at = r.t0 == null ? sp[0][0] : r.t0;
+      for (var i = 0; i < sp.length; i++){ if (sp[i][0] - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to ' + sp[i][0].toFixed(2) + ' s (a hold is 1.2 s at most; add PL.idle)'); at = Math.max(at, sp[i][1]); }
+      if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
+    return out; }
+  function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); }
+  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; BURSTS = 0; }
+
+  // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
+  function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
+    var sigs = [], guide = {}, bad = {}, white = {}, weights = {}, fl = {}, slots = {}, cross = {};   // fl: text under a filter / scale / fractional px: per element the run of samples
+    var vis = function(e){ var a = 1; for (var q = e; q && q.nodeType === 1; q = q.parentElement){ var cs = getComputedStyle(q); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; a *= +cs.opacity; } return a; };
+    var name = function(e){ return (e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && e.className.baseVal == null && e.className ? '.' + String(e.className).split(' ')[0] : '')) + ((e.textContent || '').trim() ? ' "' + (e.textContent || '').trim().slice(0, 18) + '"' : ''); };
+    var chain = function(e){ var sc = 1, flt = '', blur = false, fr = false; for (var q = e; q && q.nodeType === 1 && q !== document.documentElement; q = q.parentElement){ var cs = getComputedStyle(q);
+        if (cs.transform && cs.transform !== 'none') { var m = /matrix\(([^)]+)\)/.exec(cs.transform); if (m) { var v = m[1].split(',').map(parseFloat); sc *= Math.sqrt(v[0] * v[0] + v[1] * v[1]); var half = 1 / dpr(); if (Math.abs(v[4] / half - Math.round(v[4] / half)) > .02 || Math.abs(v[5] / half - Math.round(v[5] / half)) > .02) fr = true; } }
+        // a colour-only filter (the channel grade url(#pf-...), saturate, brightness, contrast, hue-rotate) is the finish layer's look, not a filter over text; blur, drop-shadow and any other filter are
+        var fl2 = (cs.filter && cs.filter !== 'none' ? cs.filter : '').replace(/url\("?#pf-[^)]*\)/g, '').replace(/(saturate|brightness|contrast|hue-rotate)\([^)]*\)/g, '').replace(/blur\(\s*0(\.0+)?(px)?\s*\)/g, '').trim(), bf = cs.backdropFilter && cs.backdropFilter !== 'none' ? cs.backdropFilter : '';
+        if (fl2 || bf) { flt += fl2 + ' ' + bf; if (/blur/.test(fl2 + bf)) blur = true; } }
+      return { sc: sc, flt: flt.trim(), blur: blur, fr: fr }; };
+    for (i = 0; i <= n; i++){ var t = i * step; seek(t); var h = 2166136261, all = document.body.querySelectorAll('*'), j, e;
+      var fh = function(s){ for (var k = 0; k < s.length; k++) { h ^= s.charCodeAt(k); h = Math.imul(h, 16777619) >>> 0; } };
+      for (j = 0; j < all.length; j++){ e = all[j]; var tg = e.tagName; if (/^(SCRIPT|STYLE|HEAD|META|LINK|TITLE|NOSCRIPT)$/.test(tg)) continue;
+        var skipSig = e.closest('[data-pl=cap],[data-pl=ground],[data-pl=probe]'), a = vis(e), r = e.getBoundingClientRect(); if (a < .02 || r.width < 1 || r.height < 1) continue; var cs = getComputedStyle(e);
+        if (!skipSig && tg !== 'CANVAS') { fh(j + '|' + r.left.toFixed(1) + ',' + r.top.toFixed(1) + ',' + r.width.toFixed(1) + ',' + r.height.toFixed(1) + '|' + a.toFixed(2) + '|' + cs.color + '|' + cs.backgroundColor + '|' + cs.backgroundImage.slice(0, 80) + '|' + cs.strokeDashoffset + '|' + cs.filter + '|' + cs.clipPath); var own = ''; for (var c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) own += c.textContent; fh(own);
+          if (tg === 'path' || tg === 'line' || tg === 'polyline') fh(e.getAttribute('d') || e.getAttribute('points') || ''); }
+        if (tg === 'CANVAS' && !skipSig) { try { var cx = e.getContext('2d'); if (cx) { var dd = cx.getImageData(0, 0, Math.min(e.width, 64), Math.min(e.height, 64)).data, sm = 0; for (var z = 0; z < dd.length; z += 37) sm = (sm + dd[z]) | 0; fh('cv' + sm); } else fh('cv' + t); } catch (_) { fh('cv' + t); } }
+        if (e.getAttribute('data-pl') === 'slot' && a > .05) { var sl = slots[j] || (slots[j] = { n: 0, last: -9, t0: t, done: false }); sl.n = sl.last === i - 1 ? sl.n + 1 : 1; if (sl.n === 1) sl.t0 = t; sl.last = i; if ((sl.n - 1) * step > .45 && !sl.done) { sl.done = true; out.push('empty dashed slot on screen from ' + sl.t0.toFixed(2) + ' s for over 0.4 s (it fills or vanishes within 0.4 s)'); } }
+        // a visible guide: a dashed / dotted stroke or border that is not a slot, or a marked path
+        if (!e.closest('[data-pl=slot],[data-pl-ok]') && a > .05) { var dash = cs.strokeDasharray && cs.strokeDasharray !== 'none' && cs.stroke && cs.stroke !== 'none' && (cs.fill === 'none' || tg === 'line' || tg === 'path' || tg === 'polyline');
+          var bs = /dashed|dotted/.test(cs.borderTopStyle + cs.borderLeftStyle); if ((dash || bs || e.getAttribute('data-pl') === 'path') && !guide[name(e)]) guide[name(e)] = t; }
+        // text: own text node
+        var hasOwn = false; for (var c2 = e.firstChild; c2; c2 = c2.nextSibling) if (c2.nodeType === 3 && c2.textContent.trim()) { hasOwn = true; break; }
+        if (hasOwn && a > .3 && !/^(SVG|TEXT)$/i.test(tg) === true) { var wt = String(cs.fontWeight); weights[wt] = weights[wt] || name(e);
+          if (/^rgb\(255, 255, 255\)$/.test(cs.color) && !white[name(e)]) white[name(e)] = t;
+          var ch = chain(e), key = name(e), f = fl[key] || (fl[key] = { sc: 0, flt: 0, fr: 0, t0: t, last: -9 });
+          f.sc = Math.abs(ch.sc - 1) > .003 ? (f.last === i - 1 ? f.sc : 0) + 1 : 0; f.flt = ch.flt ? (f.last === i - 1 ? f.flt : 0) + 1 : 0; f.bl = ch.blur ? (f.last === i - 1 ? f.bl || 0 : 0) + 1 : 0; f.fr = ch.fr ? (f.last === i - 1 ? f.fr : 0) + 1 : 0; f.last = i;
+          var lim = Math.ceil(1.0 / step);   // a beat is under 0.9 s: a state that lasts a second is "at rest"
+          if (f.sc >= lim && !bad[key + ':sc']) bad[key + ':sc'] = [t - 1.0, 'text scaled at rest (x' + ch.sc.toFixed(3) + ')']; if (f.bl >= lim && !bad[key + ':blur']) bad[key + ':blur'] = [t - 1.0, 'text under a blur at rest']; if (f.flt >= lim && !bad[key + ':fl'] && !bad[key + ':blur']) bad[key + ':fl'] = [t - 1.0, 'text under a filter at rest (' + ch.flt.slice(0, 40) + ')'];
+          if (f.fr >= lim && !bad[key + ':fr']) bad[key + ':fr'] = [t - 1.0, 'text on a fractional pixel at rest']; } }
+      FLY.forEach(function(f){ if (t < f.t0 || t > f.t1) return; var pr = f.e.getBoundingClientRect(), tb = textBoxes(f.e); for (var m3 = 0; m3 < tb.length; m3++){ var q2 = tb[m3], ix = Math.min(pr.right, q2.x + q2.w) - Math.max(pr.left, q2.x), iy = Math.min(pr.bottom, q2.y + q2.h) - Math.max(pr.top, q2.y);
+        if (ix > 2 && iy > 2 && vis(f.e) > .3 && !cross[f.id + q2.s]) cross[f.id + q2.s] = 'part ' + f.id + ' flies over the text "' + q2.s + '" at ' + t.toFixed(2) + ' s (route the path around text, or lift the text out of the way)'; } });
+      sigs.push(h); }
+    Object.keys(cross).forEach(function(k){ out.push(cross[k]); });
+    // holds: a run of identical signatures longer than 1.2 s, outside the end card
+    var run0 = 0; for (i = 1; i <= sigs.length; i++){ if (i === sigs.length || sigs[i] !== sigs[run0]) { var a0 = run0 * step, b0 = (i - 1) * step; if (b0 - a0 > HOLD + 1e-6 && a0 < D - endCard) out.push('hold ' + a0.toFixed(2) + '-' + b0.toFixed(2) + ' s (' + (b0 - a0).toFixed(2) + ' s): nothing on screen changes (1.2 s at most outside the end card)'); run0 = i; } }
+    Object.keys(guide).forEach(function(k){ out.push('visible guide or path line ' + k + ' at ' + guide[k].toFixed(2) + ' s (the path is invisible; only the slot shows)'); });
+    Object.keys(bad).forEach(function(k){ out.push(bad[k][1] + ': ' + k.replace(/:(blur|sc|fl|fr)$/, '') + ' from ' + Math.max(0, bad[k][0]).toFixed(2) + ' s'); });
+    Object.keys(white).forEach(function(k){ out.push('pure white text ' + k + ' at ' + white[k].toFixed(2) + ' s (warm white only)'); });
+    if (Object.keys(weights).length > 2) out.push('more than 2 font weights on screen: ' + Object.keys(weights).join(', '));
+    seek(0); return out; }
+
+  // PK.publish and PK.preset redefine window.PK_PROBLEMS, so the merge is made again after each of them (as the alive kit does)
+  function merge(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), g0 = d && d.get; if (g0 && g0.__pl) return;
+    var g = function(){ return (g0 ? g0.call(window) : PK.problems()).concat(problems()); }; g.__pl = 1; if (g0 && g0.__pa) g.__pa = 1;
+    try { Object.defineProperty(window, 'PK_PROBLEMS', { configurable: true, enumerable: true, get: g, set: function(v){ Object.defineProperty(window, 'PK_PROBLEMS', { value: v, writable: true, configurable: true, enumerable: true }); } }); } catch (_) {} }
+  function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PL_ON = true;
+    var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); }; var a0 = PK.apply; PK.apply = function(t){ var r = a0.apply(this, arguments); apply(t); return r; };
+    ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
+    merge(); window.PL_PROBLEMS = problems; window.PL_AUDIT = audit; css(); }
+  var PL = { use: use, card: card, ground: ground, type: type, captions: captions, arrive: arrive, burst: burst, travel: travel, idle: idle, rings: rings, into: into, alive: alive,
+    problems: problems, audit: audit, apply: apply, timeline: function(){ return LOG.slice().sort(function(a, b){ return a.t0 - b.t0; }); }, reset: reset, install: install, refs: null,
+    color: { dL: dL, scaleL: scaleL, mix: mixC, lab: lab, rgb: rgb, hex: hex }, SCALE: SCALE };
+  return PL;
+})();
+/*look:end*/
+(function(){
+  var DUR = 7.5, WORDS = [['One', .30, .50], ['tap', .55, .85], ['builds', 1.00, 1.38], ['it.', 1.42, 1.62], ['Then', 2.55, 2.78], ['it', 2.82, 2.95], ['goes', 3.00, 3.38], ['live.', 3.50, 4.00]]
+    .map(function(w){ return { w: w[0], s: w[1], e: w[2] }; });   // the voice word timings (a real reel gets them from setVoice / KM.voice)
+  var $ = function(id){ return document.getElementById(id); }, CODE = 'git push origin main\nbuild ok  12 files\nsite ready', cnt = $('cnt'), code = $('code');
+  window.DUR = DUR; window.PL_END_CARD = 1.5;
+  function build(){
+    PK.reset(DUR); PL.install();
+    var T = PL.use('web'), st = $('st'), hero = $('hero'), site = $('site'), live = $('live');
+    // look system: one ground behind the hero, one card component, one type scale
+    PL.ground(st, hero);
+    PL.card(hero, { body: T.accent }); hero.style.background = 'linear-gradient(180deg,' + PL.color.dL(T.accent, 12) + ',' + PL.color.mix(T.accent, '#000000', .22) + ')'; hero.style.borderRadius = '33px';
+    PL.card(site); PL.card(live);
+    PL.type($('bar'), 'label', { accent: true }); PL.type(code, 'code'); PL.type($('lv'), 'display', { accent: true }); PL.type($('lvs'), 'label'); PL.type(cnt, 'code', { dim: false });
+    ['c1', 'c2', 'c3'].forEach(function(id){ var c = $(id); PL.type(c, 'label'); c.style.background = PL.color.dL(T.body, 8); c.style.border = '0'; });
+    // captions (R42-1): the key words turn the accent on the frame of their visual hit
+    PL.captions(st, WORDS, { keys: { tap: .55, live: 3.50 } });
+    // motion: one burst on the tap, chips fly out of the hero into visible slots (invisible path, 67 ms apart), the card changes into the next one-take
+    PL.rings(hero, { from: 0, to: DUR });
+    PL.burst(hero, .55, { id: 'tap' });
+    PL.travel([$('c1'), $('c2'), $('c3')], { from: hero, land: 1.45, d: .36, slot: true, id: 'chip' });
+    PL.idle(site, { from: .2, to: 3.2, id: 'site' });
+    PL.idle(live, { from: 4.2, to: DUR, id: 'live' });
+    PL.into(site, live, 3.0, { d: .38 });
+    var hb = hero.getBoundingClientRect();   // the tile has risen 36 px by now: the burst leaves from where it is
+    PL.burst({ x: hb.left + hb.width / 2, y: hb.top + hb.height / 2 - 36 }, 3.50, { id: 'live-burst', r: 75, host: st });
+    // the hero rises 36 px as the next card arrives, and the ground follows it
+    PK.fx(hero, function(t){ var k = PL.color ? Math.min(1, Math.max(0, (t - 3.0) / .6)) : 0; k = 1 - Math.pow(1 - k, 3); return { ty: -36 * k }; });
+    PL.idle(hero, { from: 4.0, to: DUR, id: 'hero', kind: 'drift' });
+    PK.publish();
+  }
+  function text(t){   // life that belongs to the content: the typed lines and the counter (functions of t)
+    var n = Math.max(0, Math.min(CODE.length, Math.floor((t - .25) * 14))); code.textContent = CODE.slice(0, n);
+    var s = Math.max(0, Math.min(2.1, (t - 3.5) * 1.6)); cnt.textContent = t < 3.4 ? '' : 'in ' + s.toFixed(1) + ' s'; }
+  window.seek = function(t){ text(t); PK.apply(t); };
+  window.render = window.seek;
+  var go = function(){ build(); window.seek(0); document.documentElement.setAttribute('data-ready', '1'); };
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 2500); })]) : Promise.resolve()).then(go);
+})();
+</script>
+</body>
+</html>

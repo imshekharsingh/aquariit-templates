@@ -159,6 +159,39 @@ Render v1 (26 Nov 2026, Actions run "Tech reel · gold3d-sample (preview)", abou
 Render v3 (the final sample, 26 Nov 2026): 18.4 s, six voice lines, Output QA PASS (only HERO warns: no subject box). v2 failed PACE on one 10-word line (4.63 words/s), v3 shortened it. gold.json "tech3d" now holds the v3 numbers (bright 0.19x, bg 0.13, dark 41 %, contrast 0.23). File: R2 study/showreel-tech-gold3d-sample-v3-preview.mp4 (app: Studio log, "3D kit sample reel").
 Render v4 (critic NOT READY, 6.5 / 7 / 7.5) and v5 (26 Nov 2026, critic READY): v5 fixed v4's six faults (a camera move in the opening, the hub floating between apps and wall so all eight tools stay whole, the push-in pulled back so the app names are whole, the tangle outside the wall, a small turn home in the last 2 s, no small sub-line) and has much less glow (owner). The scene: techkit/scenes/gold3d-sample.html; its no-render layout check: techkit/check-gold3d.cjs. Render 5 failed only on loudness (the mux loop, fixed in techkit/make.py); render 6 is the v5 video.
 
+## Look kit (client, 11 Dec 2026): Ref 42's qualities as DEFAULTS (scripts/kit/look.js, global `PL`)
+Source: design/references.md "Ref 42" (R42-1..5, measured numbers) and review/refs/ref-42/. We take its RULES, never its look: no indigo + orange pair, no mascot, no copied UI.
+Each channel keeps its own palette (rules-web.md, rules-tech.md, rules-c3.md); `PL.use(channel, { ground, accent })` sets it. Existing reels are unchanged: the kit has its own
+markers (`/*look:begin*/`), so nothing happens until a scene calls `PL`.
+
+**How a builder turns it on.** `node scripts/starter.mjs web|c3|tech <slug>` carries it ON: the scene gets the look block and `PL.install()` after the alive layer, the config gets
+`"look": { "on": true }`. In `anchors()` after `PK.reset`: `PL.use(channel, {...})` first, then the pieces below. Turn it off for a reel by deleting `look` from its config.
+Demo built only from the kit (web palette, 7.5 s): `scripts/explainer/demo/lookdemo.html`, 4 full-size stills in `review/kit/`.
+
+| Piece | Call | Rule it holds |
+|---|---|---|
+| Card | `PL.card(el)` | radius 34 px at 1080 (32-36), ONE 2 px top-lit hairline (+10 L over the body at the top, fading to +4), soft drop shadow (30 % black, +18 px, blur 40 px); no inset or double border, no outer neon |
+| Ground | `PL.ground(host, hero)` | channel ground colour, radial lift 20 % lighter behind the hero, radius 50 % of the width, warmed 27 % toward the accent; follows the hero every frame |
+| Type | `PL.type(el, 'display' / 'label' / 'code' / 'caption')` | 120 / 34 / 30 / 66 px at 1080, weights 800 and 500 only, tabular figures, warm white (never #fff), whole device pixels, no filter, never scaled at rest |
+| Captions | `PL.captions(host, words, { keys: { word: cueTime } })` | words = the voice word timings (`KM.voice(...).words` or `[{ w, s, e }]`); 2-5 words per dark 117 px pill at 75 % height; all grey on the first syllable, each word warm white on its spoken frame (1 frame, no fade or scale); the key word takes the channel accent on the frame of its visual hit |
+| Arrival | `PL.arrive(el, at)` | ring 1.0x to 2.0x in 0.30 s power2.out, alpha .55 to 0, drawn BEHIND the neighbours; `PL.travel` fires it on landing |
+| Burst | `PL.burst(el, at)` | 24 tick rays and a ring to 2.3x in 0.30 s, gone by 0.47 s, the hero pops 8 %; 1-2 per reel (a third is reported) |
+| Travel | `PL.travel(el or [els], { from, land, slot: true })` | ease-in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, along an INVISIBLE arc into a VISIBLE slot; small parts stagger 67 ms |
+| Idle | `PL.idle(el, { from, to })`, `PL.rings(hero)` | nothing holds over 1.2 s; a card shimmers its edge (text never moves), a part with no text drifts on whole pixels, a hero has two pulsing rings 54 px apart |
+| Change | `PL.into(oldEls, newEls, at)` | one-take scene change: the old group rises 15 % with ease-in while the next rises into place (overlapped, 67 ms stagger); no fade, no cut, no empty frame |
+| Default | `PL.alive(el, { from, at, until })` | travel (when `from`) + arrival ring + text-safe idle, for every object |
+
+**A travelling part never crosses text** (owner chat, 11 Dec): `PL.travel` tries the arc both ways and wider and keeps the first path that clears every visible text box; where none does, the draft audit reports "part X flies over the text ...": move the text (a label sits out of the flight, as in the demo) or lift it away first.
+
+**Do not use PA.idle on an object that holds text** in a look-kit scene: its 1.2 % breathe scales the text at rest (the LOOKKIT check reports it). Use the card edge shimmer or a counter, a scroll or typing.
+Colour-only filters (the channel grade `url(#pf-grade)`, saturate, brightness, contrast) are the finish layer's look and are not counted as a filter over text; blur and drop-shadow are.
+
+**Draft gate LOOKKIT** (`scripts/qa/look-gate.mjs`, a row in `npm run draft`; only for reels with `"look": { "on": true }`; WARN until config `look.mode` is "FAIL", open-items table): a hold over 1.2 s outside the
+end card (nothing on screen changes; the last 2 s, or `window.PL_END_CARD`, are exempt), a VISIBLE guide or path line (dashed stroke or border that is not a slot), text under a blur or any other filter or a scale
+(or on a fractional pixel) for 1 s or more, pure white text, more than 2 font weights, plus `PL.problems()` (merged into `window.PK_PROBLEMS`): a third burst, a travel outside 0.30-0.40 s or under 12 % of the frame
+width, a caption key word more than 0.15 s off its spoken word. A judged exception: `WAIVED: LOOKKIT (who, why)` in review/<channel>/<name>.md. Test: `node scripts/qa/look-kit-test.mjs`.
+Honest limits: the audit reads the DOM, so a canvas scene (tech three.js) is only checked for holds by a small pixel sample; the starter's own gold scenes report a dashed highlight and blurred hook words until the builder replaces them.
+
 ## 1 Dec fit: what each starter must change to meet the audit rules A1-A6 (checked 1 Dec 2026, no renders)
 The gold reels were chosen before the 1 Dec audit. Their look (light, type, sound, one accent) stays the model; their length and opening do
 not all fit. Until a newer reel replaces a gold, every build makes these changes after `node scripts/starter.mjs <channel> <slug>` and says
