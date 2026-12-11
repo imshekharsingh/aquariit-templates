@@ -1373,12 +1373,12 @@ var PF = (function(){
     // the front: dark insert and the pin rows (visible only when the face turns to the camera)
     var fr = rot(1, 0, 0)[2];
     if (fr > .02) { var X = PL.shell.x1 + .05, ins = oct(6.9, 24.2, 0, 1.9).map(function(p){ return rot(X, p[0] - .2, p[1]); });
-      out += '<path d="M ' + ins.map(scr).join(' L ') + ' Z" fill="#050708"/>';
+      out += '<path d="M ' + ins.map(scr).join(' L ') + ' Z" fill="#0d1112"/>';
       var tongue = [[-1.05, -20.5], [-1.05, 20.5], [1.05, 20.5], [1.05, -20.5]].map(function(p){ return rot(X - 1.2, p[0] - .6, p[1]); });
       out += '<path d="M ' + tongue.map(scr).join(' L ') + ' Z" fill="#23292c"/>';
       var pinq = function(row, i){ var z = -18.2 + 36.4 * (i + (row ? .5 : 0)) / 9.5, y = row ? .55 : -1.75; return 'M ' + [[y, z - .55], [y, z + .55], [y + 1.2, z + .55], [y + 1.2, z - .55]].map(function(p){ return scr(rot(X - 1.1, p[0], p[1])); }).join(' L ') + ' Z '; };
       var allp = ''; for (var i0 = 0; i0 < 10; i0++) allp += pinq(0, i0); for (i0 = 0; i0 < 9; i0++) allp += pinq(1, i0);
-      out += '<path class="pn" d="' + allp + '" fill="#cdb56e"/>';
+      out += '<path class="pn" d="' + allp + '" fill="#b09a5e"/>';
       for (var h0 = 0; h0 < 5; h0++) { var dd = pinq(0, 2 * h0) + pinq(0, 2 * h0 + 1) + pinq(1, 2 * h0) + (2 * h0 + 1 < 9 ? pinq(1, 2 * h0 + 1) : '');
         out += '<path class="sb" d="' + dd + '" fill="none" opacity="0"/><path class="sl" d="' + dd + '" fill="#72cf8e" opacity="0"/><path class="gl" d="' + dd + '" fill="#ffffff" opacity="0"/>'; } }
     else for (var h1 = 0; h1 < 5; h1++) out += '<path class="sb" d="M0 0" opacity="0"/><path class="sl" d="M0 0" opacity="0"/><path class="gl" d="M0 0" opacity="0"/>';
@@ -1392,8 +1392,8 @@ var PF = (function(){
     var land = k ? A.landB : A.landA, st = P(tb, land + .25, land + 1.15), base = 24 + 46 * (1 - back(st, 1.6));
     var drift = 6 * Math.sin(TAU * t / 5.2 + k * 1.9) * SE(P(t, 1.2, 2.2)) * (1 - SE(P(t, DUR - .9, DUR)));
     var face = k === 0 ? 34 * back(P(t, A.tagLit - .15, A.tagLit + .5), 1.2) * (1 - SE(P(t, A.morph - .2, A.morph + .5))) : -8 * SE(P(t, A.pass, A.pass + .6)) * (1 - SE(P(t, A.morph, A.morph + .5)));
-    var loop = t >= A.LS ? 40 * SE(P(t, A.LS, A.LS + .35)) * (1 - SE(P(t, A.LS + .35, DUR))) : 0;
-    return (base + drift + face + loop) * D; }
+    var loop = 0;
+    return Math.min(76, base + drift + face + loop) * D; }   // never past 76 deg: the plug always points right, out of its coil
   function plugPitch(t, k){ return (11 + 2.5 * Math.sin(TAU * t / 6.1 + k)) * Math.PI / 180; }
   function shadowSVG(k){ var g = 's' + k; return '<svg width="540" height="120" viewBox="0 0 540 120" style="position:absolute;left:0;top:0;overflow:visible"><defs><radialGradient id="' + g + '"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".6" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
     '<g class="amb" opacity=".32"><ellipse cx="128" cy="103" rx="62" ry="13" fill="url(#' + g + ')"/><ellipse cx="272" cy="80" rx="178" ry="12" fill="url(#' + g + ')"/></g>' +
@@ -1436,7 +1436,7 @@ var PF = (function(){
     // LINE 3: the headline turns to LABEL; the tile morphs into the scan panel on "Scan"; the scan line; the rows tick in turn; the tags drop on "price"
     A.sw2 = Math.max(A.cav + .9, (S[2] || 12.0) - .25); A.morph = Math.max(A.sw2 + .35, at('Scan', 1, 12.3) - .05); A.MD = .6;
     A.scan = A.morph + A.MD - .05; A.SC = 1.2; A.rowT = [.37, .65, .92].map(function(f){ return +(A.scan + A.SC * f - .05).toFixed(3); });   // rows start as the scan line reaches them (critic d2 2)
-    A.drop = Math.max(A.rowT[2] + .55, at('price', 2, 14.3) - .1); A.cavOut = A.morph - .35;   // owner chat 11 Dec: on "Scan the label" the card is the hero: NO LABEL, "?" and the 4K chip leave
+    A.drop = Math.max(A.rowT[2] + .55, at('price', 2, 14.3) - .1); A.cavOut = A.morph - .1;   // owner chat 11 Dec: on "Scan the label" the card is the hero: NO LABEL, "?" and the 4K chip leave
     A.LS = DUR - .8;   // the loop: un-build to frame 0
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
     // ---- sound: our kit; a cue on every visible event, none on a key word ----
@@ -1521,7 +1521,7 @@ var PF = (function(){
     var dim = SE(P(t, A.pass, A.pass + .5)) * (1 - SE(P(t, A.LS, A.LS + .4))), lit0 = SE(P(t, A.tagLit - .05, A.tagLit + .3)) * (1 - SE(P(t, A.morph, A.morph + .4)));   // "has passed official tests": the $40 cable steps back; "the certified one": the $4 cable lights
     [['cA', 'sh0', A.landA, 46], ['cB', 'sh1', A.landB, 46]].forEach(function(q, k){ var y = dropY(t, q[2], q[3]), br = .5 * Math.sin(TAU * t / 3.4 + k * 1.7) * live;
       $(q[0]).style.transform = 'translateY(' + (ROW[k] - 60 + y + br).toFixed(2) + 'px)';
-      var cbk = k ? 1 - SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1; $(q[0]).style.opacity = cbk.toFixed(3); $(q[1]).style.opacity = cbk.toFixed(3);   // the $4 plug's close-up is its own beat: the $40 cable rests as a faint ghost, back for NO LABEL
+      var cbk = k ? 72 * SE(P(t, A.sig - .8, A.sig - .2)) * (1 - SE(P(t, A.cav + .35, A.cav + .8))) : 0; $(q[0]).style.translate = '0 ' + cbk.toFixed(2) + 'px'; $(q[1]).style.translate = '0 ' + cbk.toFixed(2) + 'px';   // the $40 cable steps out below the frame for the $4 close-up and rises back with the camera (no cross-fade); the $4 plug's close-up is its own beat: the $40 cable rests as a faint ghost, back for NO LABEL
       if (k === 1) { $('rf').style.transform = 'translateY(' + (ROW[k] - 60 - y - br).toFixed(2) + 'px)'; $('rf').style.opacity = (.11 * (1 - SE(P(t, A.sig - .7, A.sig - .45)) * (1 - SE(P(t, A.morph + .3, A.morph + .7))))).toFixed(4); }   // the reflection rests during the close-ups (its thin band strobes under a fast camera)   // the floor reflection mirrors the lower cable (polish, owner chat)
       var hgt = cl(-y / q[3]), sh = $(q[1]); sh.style.transform = 'translateY(' + (ROW[k] - 60) + 'px)';
       sh.querySelector('.con').setAttribute('opacity', (.8 * (1 - hgt)).toFixed(3)); sh.querySelector('.amb').setAttribute('opacity', (.32 * (1 - .6 * hgt)).toFixed(3));
@@ -1554,26 +1554,26 @@ var PF = (function(){
       if (k === 0) { $('cmp').style.transform = 'translateX(' + cmpx.toFixed(2) + 'px)'; $('cmp').style.opacity = inCmp ? (SE(P(t, A.same, A.same + .12)) * (1 - SE(P(t, A.ten + .3, A.ten + .6)))).toFixed(3) : 0; }
     });
     // ---- the tags: hang from the coils, swing on the landings and on their cues, sway 1.5 deg on 2.4 s; both drop away on "price tag" (pull down) ----
-    var TV = 1 - SE(P(t, A.cav - .5, A.cav - .2)) * (1 - SE(P(t, A.morph + .4, A.morph + .7)));   // the tags (off frame in the NO LABEL close-up) come back once the Scan push has settled: never cut by the frame edge
+    var TV = 1, TOFF = -320 * SE(P(t, A.sig - .8, A.sig - .45)) * (1 - SE(P(t, A.morph + .35, A.morph + .85)));   // rules-tech T3b: objects move, never cross-fade; the $4 is named by the tile and the chip meanwhile   // the tags (off frame in the NO LABEL close-up) come back once the Scan push has settled: never cut by the frame edge
     [0, 1].forEach(function(k){ var tg = $('tag' + k), land = k ? A.landB : A.landA, cy = dropY(t, land, 46);
       var dl = tb - land, sw = (dl > 0 ? -11 * Math.exp(-2.4 * dl) * Math.sin(TAU * dl / .85) : 0) + 1.5 * Math.sin(TAU * t / 2.4 + k * 2) * live + (k ? 2.5 * kick(t, A.ten + .02, .9) : 6 * kick(t, A.tagLit, .5));
-      var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop, A.drop + .8), back2 = SE(P(t, A.LS + .1, A.LS + .6));
-      var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 6 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 262 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
+      var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop, A.drop + .8), back2 = SE(P(t, A.LS - .45, A.LS + .05));
+      var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 49 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 291 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
       tg.style.left = '96px'; tg.style.top = (ROW[k] - 4) + 'px';
-      tg.style.transform = 'translate(' + fallX.toFixed(2) + 'px,' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw * (1 - fe) + fallR).toFixed(3) + 'deg)';
-      tg.style.visibility = 'visible'; tg.style.opacity = ((1 - .6 * fe) * TV * (k ? 1 - SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1)).toFixed(3); tg.style.filter = k && dim > .001 ? 'brightness(' + (1 - .25 * dim).toFixed(3) + ')' : 'none';
+      tg.style.transform = 'translate(' + (fallX + TOFF).toFixed(2) + 'px,' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw * (1 - fe) + fallR).toFixed(3) + 'deg)';
+      tg.style.visibility = 'visible'; tg.style.opacity = '1'; var tdk = (k ? .25 * dim : 0) + .3 * fe; tg.style.filter = tdk > .001 ? 'brightness(' + (1 - tdk).toFixed(3) + ')' : 'none';
       var lit = k === 0 ? SE(P(t, A.tagLit - .02, A.tagLit + .2)) * (1 - SE(P(t, A.morph, A.morph + .25))) : 0; tg.querySelector('u').style.opacity = lit.toFixed(3); });
     var nt = $('note'), tagOut = SE(P(t, A.drop, A.drop + .4)) * (1 - SE(P(t, A.LS + .2, A.LS + .6)));
-    nt.style.clipPath = 'none'; nt.style.opacity = TV * ((1 - SE(P(cam.s, 1.12, 1.35))) * (t < A.LS - .3 ? 1 : t < A.LS + .5 ? 1 - SE(P(t, A.LS - .3, A.LS)) : SE(P(t, A.LS + .5, DUR - .05)))).toFixed(3);   // the note eases out while the camera is in a close-up (never half cut at the edge)   // EXAMPLE PRICES stays while the tags are on screen (critic d2 5) nt.style.transform = 'translateY(' + (dropY(t, A.landB, 120) * .0).toFixed(2) + 'px)';
+    nt.style.clipPath = 'none'; nt.style.translate = TOFF.toFixed(2) + 'px 0'; nt.style.opacity = ((1 - SE(P(cam.s, 1.12, 1.35))) * (t < A.LS - .3 ? 1 : t < A.LS + .5 ? 1 - SE(P(t, A.LS - .3, A.LS)) : SE(P(t, A.LS + .5, DUR - .05)))).toFixed(3);   // the note eases out while the camera is in a close-up (never half cut at the edge)   // EXAMPLE PRICES stays while the tags are on screen (critic d2 5) nt.style.transform = 'translateY(' + (dropY(t, A.landB, 120) * .0).toFixed(2) + 'px)';
     // ---- the compare result: an equals mark draws between the plugs, retracts before line 2 ----
     var eqIn = E.out3(P(t, A.eq - .05, A.eq + .3)), eqOut = IO(P(t, A.ten + .3, A.ten + .7));
     [].forEach.call($('eq').children, function(b, j){ var s = cl(eqIn * 1.15 - .15 * j) * (1 - eqOut); b.style.transform = 'scaleX(' + s.toFixed(4) + ')'; b.style.opacity = s > .01 ? 1 : 0; });
     // ---- the 4K chip grows out of the certified plug's tip on the pulse's arrival; "?" grows out of the other plug's tip; the caveat types in ----
     var c4 = back(P(t, A.cav + .05, A.cav + .55), .8) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), k4 = $('k4');
     k4.style.top = (ROW[0] + 44) + 'px'; k4.style.transformOrigin = '125px 0'; k4.style.transform = 'translateY(' + (-6 * (1 - cl(c4))).toFixed(2) + 'px) scale(' + Math.max(.001, c4).toFixed(4) + ')'; k4.style.visibility = c4 > .002 ? 'visible' : 'hidden';
-    var qi = back(P(t, A.cav + .1, A.cav + .45), 1.6) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), qq = $('q');
+    var qi = back(P(t, A.cav + .55, A.cav + .9), 1.6) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), qq = $('q');
     qq.style.top = (ROW[1] + 18) + 'px'; qq.style.transformOrigin = '36px 18px'; qq.style.transform = 'scale(' + Math.max(.001, qi).toFixed(4) + ')'; qq.style.visibility = qi > .002 ? 'visible' : 'hidden';   // the "?" sits on the $40 cable itself
-    var cv = P(t, A.cav, A.cav + .55), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cavt').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)'; $('cav').style.opacity = (SE(P(t, A.cav - .1, A.cav + .2)) * (1 - cvo)).toFixed(3);   // the scrim fades in (a dark box wiped over the lit pool is a one-frame jump); the words type in on it
+    var cv = P(t, A.cav + .5, A.cav + 1.0), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cavt').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)'; $('cav').style.opacity = (SE(P(t, A.cav + .4, A.cav + .7)) * (1 - cvo)).toFixed(3);   // the scrim fades in (a dark box wiped over the lit pool is a one-frame jump); the words type in on it
     // ---- the label tile: slides in from the right edge on "certified" (0.35 s, small overshoot), links down to the $4 tag; morphs into the scan panel on "Scan" ----
     var sIn = P(t, A.cert, A.cert + .5), sx = sIn <= 0 ? 560 : 0, sOut = IO(P(t, A.LS, A.LS + .45));
     var gone = t >= A.LS + .5 ? 0 : 1, mo = IO(P(t, A.morph, A.morph + A.MD)) * gone;   // the loop slides the whole panel out right, then resets it unseen
