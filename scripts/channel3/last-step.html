@@ -12,7 +12,7 @@
    band 292-388 captions, hero 400-780 the artboard. */
 :root{--f:'Space Grotesk',system-ui,sans-serif;--d:'Unbounded',system-ui,sans-serif;--ink:#0b0d16;--paper:#eef0f7;--dim:#9aa1b8;--amb:#ffb35a;--org:#ff7a45;--good:#5ee0a0;--bad:#ff6b6b;--sel:#7aa2ff}
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#071718;color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{width:540px;height:960px;overflow:hidden;background:#2a0b12;color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
@@ -56,40 +56,40 @@ body:not(.ctx) #topband{display:none}
 .chip.sm{font-size:15px!important;padding:8px 12px!important}
 #dial,#ttl,#topband,#hook{display:none!important}
 #band{left:0;top:720px;width:540px;height:60px}
-#cap{left:15px;top:734px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
-#cap span{background-image:linear-gradient(#8f5d04,#8f5d04);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
-#cap2{left:15px;top:734px;width:510px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap;pointer-events:none}
+#cap{left:15px;top:734px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#2a0b12;z-index:40;white-space:nowrap}
+#cap span{background-image:linear-gradient(#8a5a06,#8a5a06);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
+#cap2{left:15px;top:734px;width:510px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#2a0b12;z-index:40;white-space:nowrap;pointer-events:none}
 #cap2 span{display:inline-block;margin:0 .12em;padding-bottom:3px}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;border-bottom:3px solid transparent}
-#capbg{left:0;top:726px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
-#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#112424 58%,#030e0f 100%)}
+#capbg{left:0;top:726px;height:56px;border-radius:28px;background:#fff8ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(42,11,18,.12),0 2px 3px rgba(26,4,9,.45),0 10px 24px rgba(26,4,9,.4);z-index:39;opacity:0;pointer-events:none}
+#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(40% 31% at 33.5% 43%,#6e1d2e,#45131f 52%,#2a0b12 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
-#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
+#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(255,210,190,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(26,4,9,.35) 100%)}
 .stv{position:absolute;top:0;width:540px;height:960px}
 .stv svg.s{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
 .stv .hk{position:absolute;left:49px;top:120px;white-space:nowrap}
-.stv .h1{font:400 36px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
-.stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
+.stv .h1{font:400 36px/1 'Instrument Serif',Georgia,serif;color:#fff3e2;letter-spacing:-.005em}
+.stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#fff3e2}
 #dial,#ttl,#topband,#hook{display:none!important}
 #band{left:0;top:724px;width:540px;height:60px}
-#cap{left:15px;top:738px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
-#cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;background-image:linear-gradient(#8f5d04,#8f5d04);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
-#capbg{left:0;top:730px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
-#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#112424 58%,#030e0f 100%)}
+#cap{left:15px;top:738px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#2a0b12;z-index:40;white-space:nowrap}
+#cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;background-image:linear-gradient(#8a5a06,#8a5a06);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
+#capbg{left:0;top:730px;height:56px;border-radius:28px;background:#fff8ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(42,11,18,.12),0 2px 3px rgba(26,4,9,.45),0 10px 24px rgba(26,4,9,.4);z-index:39;opacity:0;pointer-events:none}
+#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(40% 31% at 33.5% 43%,#6e1d2e,#45131f 52%,#2a0b12 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
-#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
+#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(255,210,190,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(26,4,9,.35) 100%)}
 #stair{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
 #motes{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:26}
 .hk{position:absolute;left:49px;top:132px;white-space:nowrap;z-index:30}
 .hk .w{display:inline-block}
-.h1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
-.h2{margin-top:11px;font:italic 400 128px/.82 'Instrument Serif',Georgia,serif;color:#d27255;letter-spacing:-.025em}
-.h3{margin-top:-3px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
+.h1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#fff3e2;letter-spacing:-.005em}
+.h2{margin-top:11px;font:italic 400 128px/.82 'Instrument Serif',Georgia,serif;color:#f0856a;letter-spacing:-.025em}
+.h3{margin-top:-3px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#fff3e2}
 .h3 em{font-style:italic}
-.h2s{margin-top:8px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em}
-.qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#d27255;transform-origin:50% 90%;z-index:28}
-.doc{position:absolute;left:0;top:0;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 15px/1 'JetBrains Mono',monospace;letter-spacing:.02em;color:#0f1e1d;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(15,30,29,.18),0 1px 2px rgba(0,10,12,.35),0 8px 18px rgba(0,10,12,.35);transform-origin:0 100%;z-index:29;padding:10px 16px 11px;opacity:0}
-.doc b{font-family:'Inter Tight',sans-serif;font-weight:700;color:#0f1e1d}
+.h2s{margin-top:8px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#f7c873;letter-spacing:-.02em}
+.qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#f0856a;transform-origin:50% 90%;z-index:28}
+.doc{position:absolute;left:0;top:0;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 15px/1 'JetBrains Mono',monospace;letter-spacing:.02em;color:#2a0b12;background:linear-gradient(#fff9f0,#f6eadb);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(42,11,18,.18),0 1px 2px rgba(26,4,9,.35),0 8px 18px rgba(26,4,9,.35);transform-origin:0 100%;z-index:29;padding:10px 16px 11px;opacity:0}
+.doc b{font-family:'Inter Tight',sans-serif;font-weight:700;color:#2a0b12}
 </style>
 </head>
 <body>
@@ -102,7 +102,7 @@ body:not(.ctx) #topband{display:none}
   <div id="doc" class="doc">Approved Document M <b>· England</b></div>
 </div>
   <svg id="motes" viewBox="0 0 540 960"></svg>
-  <div id="hk" class="hk" data-hook><div class="h1">Sometimes the last step</div><div class="h2">looks like</div><div class="h3">the <em id="hdn" style="background-image:linear-gradient(#d27255,#d27255);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;padding-bottom:2px">floor.</em></div></div>
+  <div id="hk" class="hk" data-hook><div class="h1">Sometimes the last step</div><div class="h2">looks like</div><div class="h3">the <em id="hdn" style="background-image:linear-gradient(#f0856a,#f0856a);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;padding-bottom:2px">floor.</em></div></div>
   <div id="endl" class="hk"><div class="h1"><span class="w">Now</span> <span class="w">the</span> <span class="w">last</span> <span class="w">step</span></div><div class="h2s"><span class="w">can&#8217;t</span> <span class="w">hide.</span></div></div>
 </div>
 <div id="band" class="a" data-band></div>
@@ -1558,7 +1558,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 //   DT.pencil.split(after, before, x, box) the wipe itself: the AFTER layer shows left of x, the BEFORE layer right of x (box = their {x, w})
 //   DT.pencil.S.scratch(t, d, x)    the pencil-scratch sound (paper grain + a short air) for every mark and every wipe
 (function(){
-  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, RED = '#D93A22';
+  var P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, RED = '#f0856a';
   var wob = function(i, s){ return Math.sin(i * 1.7 + s) * .9 + Math.sin(i * .63 + s * 2.1) * .7; };
   function path(pts, s){ var d = ''; pts.forEach(function(p, i){ var x = p[0] + wob(i, s), y = p[1] + wob(i + 9, s);
       d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }); return d; }
@@ -1593,8 +1593,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 /* Turns Out · showreel-c3-last-step (Fri 11 Dec 2026). "The last step is not missing, it is hidden." Stair nosings: Approved Document M vol 2
    (England, buildings other than dwellings): "all nosings are made apparent by means of a permanently contrasting material 55mm wide on both the
    tread and the riser"; Scottish technical handbook 4.3: "A stair should have contrasting nosings". Our own drawing: a stone stair as a cut model on
-   the spruce ground, one cartoon shoe (no person), Spruce and saffron (design/colour-system.md section 4): terracotta = the hidden edge (wrong),
-   saffron = the strip (right). Ref 28 for pace only: one diagonal slab, the world acts, camera mostly still.
+   the burgundy ground, Turns Out C Burgundy theatre (client 11 Dec, design/colour-reset-2026-12-11.md section 3; colour only, draft #6): coral = the hidden edge (wrong),
+   gold = the strip (right). Ref 28 for pace only: one diagonal slab, the world acts, camera mostly still.
    Story: frame 0 the shoe on the last step steps out as if on the floor, drops the hidden riser with a jolt and wobbles (no fall); the red pencil
    rings the vanished edge by 0.5 s -> "grey stairs on a grey floor": a swatch lifts out of the tread and one out of the floor, "=" between them ->
    "no edge to find": dashed ghost edges show where each nosing should read -> "English building rules": an Approved Document M chip grows out of
@@ -1605,7 +1605,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb0 = document.getElementById('sbox'); if (tb0) tb0.remove();
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 4000); }); document.head.appendChild(l); })();
-  var RED = '#c45e3d', REDT = '#d27255', SAF = '#e3ad4b', SAFD = '#8f5d04', SAFL = '#e9ce94', INK = '#0f1e1d', CREAM = '#f5eee0', WARM = '#f6dcb4';
+  var RED = '#e1755a', REDT = '#f0856a', SAF = '#f7c873', SAFD = '#8a5a06', SAFL = '#fbe0a6', INK = '#2a0b12', CREAM = '#fff3e2', WARM = '#ffdcc0';
   var TEXT = "Sometimes the last step looks like the floor. Grey stairs on grey floors hide every edge, and you fall. English building rules ask for a contrasting strip on each edge. Fifty five millimetres wide. Add one, and the last step can't hide anymore.";
   var DUR = 18.25, V, PH, A = {}, MOVES = [], ST = [0, 3.27, 7.40, 11.86, 14.46];
   var IO = function(k){ return E.inOut3(cl(k)); }, OUT = function(k){ return E.out3(cl(k)); }, f1 = function(v){ return (+v).toFixed(1); };
@@ -1620,7 +1620,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function quadFront(x0, x1, z0, z1, d){ return [p3(x0, z0, d), p3(x1, z0, d), p3(x1, z1, d), p3(x0, z1, d)]; }   // a face looking at us
   var TR = []; for (var i = 0; i < N; i++) TR.push({ x0: i === 0 ? LAND : i * G, x1: (i + 1) * G, z: (N - i) * R });   // treads, top to bottom; nosing at x1
   // stone greys, all within 2 % of each other (the fault: no edge reads); the plaster wall is the light material (F7)
-  var C = { tread: '#a9a49b', riser: '#a6a198', floor: '#a8a39a',   /* critic v5 / owner chat fix 4: one warm grey for stone and floor, same value as the old sand (luma about 163), so "grey on grey" is what you see */ front: '#7c7e79', slab: '#34555a', slabR: '#2b484c', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
+  var C = { tread: '#a9a49b', riser: '#a6a198', floor: '#a8a39a',   /* critic v5 / owner chat fix 4: one warm grey for stone and floor, same value as the old sand (luma about 163), so "grey on grey" is what you see */ front: '#7c7e79', slab: '#5e2b36', slabR: '#52242e', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
   // ---------- voice anchors ----------
   function at(w, n){ var v = V.at(w, n); return v > 90 ? null : v; }
   function anchors(words){
@@ -1807,35 +1807,35 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     h += '<defs><linearGradient id="leg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f403e"/><stop offset=".5" stop-color="#2a3a38" stop-opacity=".8"/><stop offset="1" stop-color="#253d3b" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="upper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf5e8"/><stop offset="1" stop-color="#e4d9c2"/></linearGradient>' +
       '<linearGradient id="wallg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ddd1"/><stop offset="1" stop-color="#c9c2b4"/></linearGradient>' +
-      '<linearGradient id="stripT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a243"/><stop offset=".7" stop-color="' + SAF + '"/><stop offset="1" stop-color="' + SAFL + '"/></linearGradient>' +
-      '<linearGradient id="stripR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SAF + '"/><stop offset="1" stop-color="#c8913a"/></linearGradient>' +
-      '<linearGradient id="frontg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a7c80"/><stop offset="1" stop-color="#3d5d62"/></linearGradient>' +
+      '<linearGradient id="stripT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eeb95c"/><stop offset=".7" stop-color="' + SAF + '"/><stop offset="1" stop-color="' + SAFL + '"/></linearGradient>' +
+      '<linearGradient id="stripR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SAF + '"/><stop offset="1" stop-color="#dba553"/></linearGradient>' +
+      '<linearGradient id="frontg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7e3f4b"/><stop offset="1" stop-color="#66303b"/></linearGradient>' +
       '<linearGradient id="treadg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8d8f8a"/><stop offset="1" stop-color="#878984"/></linearGradient>' +
       '<filter id="fs" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>' +
       '<linearGradient id="keyw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3b6" stop-opacity=".42"/><stop offset=".6" stop-color="#ffe3b6" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="coolw" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#1d3f47" stop-opacity="0"/><stop offset="1" stop-color="#1d3f47" stop-opacity=".34"/></linearGradient>' +
-      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40605c"/><stop offset=".1" stop-color="#32504c"/><stop offset=".3" stop-color="#2a4644"/><stop offset=".55" stop-color="#243e3e"/><stop offset=".8" stop-color="#1f3738"/><stop offset="1" stop-color="#1a3032"/></linearGradient>'   /* critic fix 3 (owner ruling 11 Dec): a lit floor, luma 35-45 to the frame's foot with a long falloff, not a black band */ +
-      '<linearGradient id="swp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3ad4b" stop-opacity="0"/><stop offset=".5" stop-color="#e9ce94" stop-opacity=".5"/><stop offset="1" stop-color="#e3ad4b" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81434e"/><stop offset=".1" stop-color="#6f343f"/><stop offset=".3" stop-color="#642b36"/><stop offset=".55" stop-color="#59262f"/><stop offset=".8" stop-color="#50212a"/><stop offset="1" stop-color="#471b24"/></linearGradient>'   /* critic fix 3 (owner ruling 11 Dec): a lit floor, luma 35-45 to the frame's foot with a long falloff, not a black band */ +
+      '<linearGradient id="swp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7c873" stop-opacity="0"/><stop offset=".5" stop-color="#fbe0a6" stop-opacity=".5"/><stop offset="1" stop-color="#f7c873" stop-opacity="0"/></linearGradient>' +
       '<filter id="sb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>' +
       '<clipPath id="fixclip"><rect x="-200" y="0" width="' + f1(Math.max(0, lineX + 200)) + '" height="960"/></clipPath></defs>';
     // the back layer: a drafting sheet under the model (a 22 px grid, a ruler edge), slightly turned, with its own soft shadow; it breathes 1 px
     var sg = '<g transform="rotate(-1.4 270 480) translate(' + f1((CAM[0] - 270) * .32) + ' ' + f1(Math.sin(life * .6) * .8 + (CAM[1] - 526) * .2) + ')">' + '<rect x="-14" y="346" width="568" height="392" rx="6" fill="#000" opacity=".35" filter="url(#sb)"/>' +
-      '<defs><linearGradient id="shf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="shm" maskUnits="userSpaceOnUse" x="-40" y="320" width="620" height="420"><rect x="-40" y="336" width="620" height="392" fill="url(#shf)"/></mask></defs><g mask="url(#shm)"><rect x="-20" y="336" width="580" height="392" rx="5" fill="#11272a"/>', gl = '';
+      '<defs><linearGradient id="shf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="shm" maskUnits="userSpaceOnUse" x="-40" y="320" width="620" height="420"><rect x="-40" y="336" width="620" height="392" fill="url(#shf)"/></mask></defs><g mask="url(#shm)"><rect x="-20" y="336" width="580" height="392" rx="5" fill="#4a1422"/>', gl = '';
     for (var gx = -20 + 22; gx < 560; gx += 22) gl += 'M' + gx + ' 336 V728 ';
     for (var gy = 336 + 22; gy < 728; gy += 22) gl += 'M-20 ' + gy + ' H560 ';
-    sg += '<path d="' + gl + '" stroke="#f5eee0" stroke-width="1.6" opacity=".13"/></g>';
+    sg += '<path d="' + gl + '" stroke="#fff3e2" stroke-width="1.6" opacity=".13"/></g>';
     var tk = ''; for (var tx2 = -20; tx2 < 560; tx2 += 11) tk += 'M' + tx2 + ' 336 V' + ((tx2 + 20) % 55 === 0 ? 348 : 342) + ' ';
     sg += '</g>';   /* critic v6 fix 3: the tick ruler and its line are gone (they ran under "the floor." and "No edge."); the sheet's top fades in */
     h += sg;
     // the ground (rescue, 11 Dec): a floor plane from the model's base to the frame's foot, soft falloff, faint joints that slide with the camera
     var gy0 = p3(0, -SLAB, W + 30)[1]; h += '<rect x="-500" y="' + f1(gy0) + '" width="1540" height="' + f1(1300 - gy0) + '" fill="url(#gnd)"/>';
-    h += '<path d="M-500 ' + f1(gy0 + .5) + ' H1040" stroke="#f6dcb4" stroke-width="1" opacity=".18"/>';
+    h += '<path d="M-500 ' + f1(gy0 + .5) + ' H1040" stroke="#ffdcc0" stroke-width="1" opacity=".18"/>';
     var gj = ''; [30, 70, 122, 186, 262, 350, 450].forEach(function(dy, i){ gj += 'M-500 ' + f1(gy0 + dy) + ' H1040 '; }); for (var gxx = -460; gxx < 1040; gxx += 120) { var ox = (CAM[0] - 270) * -.15; gj += 'M' + f1(gxx + ox) + ' ' + f1(gy0) + ' L' + f1(gxx + ox - 120) + ' ' + f1(gy0 + 520) + ' '; }
-    h += '<path d="' + gj + '" stroke="#b4c6c3" stroke-width="1.6" opacity=".11" fill="none"/>';   /* critic fix 3: stone joints 8-10 levels over the floor, down to y 92 % */
+    h += '<path d="' + gj + '" stroke="#f0c7bd" stroke-width="1.6" opacity=".11" fill="none"/>';   /* critic fix 3: stone joints 8-10 levels over the floor, down to y 92 % */
     h += '<ellipse cx="' + f1(OX + 230) + '" cy="' + f1(OY + SLAB + 30) + '" rx="330" ry="46" fill="#000" opacity=".26" filter="url(#sb)"/>';
     // contact shadow (2 layers: a wide ambient, a tight contact) under the model, cast down-right, away from the upper-left key
     h += '<ellipse cx="' + f1(OX + 210) + '" cy="' + f1(OY + SLAB + 14) + '" rx="250" ry="26" fill="#000" opacity=".3" filter="url(#sb)"/>';
-    h += poly([p3(LAND + 6, -SLAB, 2), p3(FLX + 4, -SLAB, 2), p3(FLX + 10, -SLAB - 3, 0), p3(LAND + 10, -SLAB - 3, 0)], '#020a0b', ' opacity=".55"');
+    h += poly([p3(LAND + 6, -SLAB, 2), p3(FLX + 4, -SLAB, 2), p3(FLX + 10, -SLAB - 3, 0), p3(LAND + 10, -SLAB - 3, 0)], '#1a0408', ' opacity=".55"');
     // the build (0-0.8 s): the wall rises, the rail draws, the stone grain settles in; the stair mass is there from frame 0 (the fault reads at once)
     var bw = OUT(P(t, 0, .7)), br = OUT(P(t, .25, .9)), bg = P(t, .15, .8);
     if (t > 2) { var ub = P(t, A.loop + .05, A.loop + .5); bw = 1 - IO(P(ub, .35, 1)); br = 1 - IO(P(ub, 0, .65)); bg = 1 - IO(P(ub, .2, 1)); }
@@ -1850,12 +1850,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the handrail: brackets, then a steel rod along the nosing line, drawn on from the top
     var r0 = p3(-10, N * R + 32, W - 8), r1 = p3(N * G - 6, R + 32, W - 8), r2 = p3(N * G + 30, 32, W - 8), rl = br;
     [[-4, N * R + 32], [N * G * .5, (N * R + R) / 2 + 32], [N * G - 12, R + 34]].forEach(function(b, i){ var k = P(br, i * .25, i * .25 + .3); if (k <= 0) return; var a = p3(b[0], b[1], W - 8), c2 = p3(b[0], b[1] - 12, W);
-      h += '<path d="M' + f1(a[0]) + ' ' + f1(a[1]) + ' L' + f1(c2[0]) + ' ' + f1(c2[1]) + '" stroke="#2b3434" stroke-width="2.4" stroke-linecap="round" opacity="' + k.toFixed(3) + '"/>'; });
+      h += '<path d="M' + f1(a[0]) + ' ' + f1(a[1]) + ' L' + f1(c2[0]) + ' ' + f1(c2[1]) + '" stroke="#3d2328" stroke-width="2.4" stroke-linecap="round" opacity="' + k.toFixed(3) + '"/>'; });
     var rx = mix(r0[0], r1[0], rl), ry = mix(r0[1], r1[1], rl);
     RAILSVG = '';
-    if (rl > .01) { RAILSVG = '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1]) + ' L' + f1(rx) + ' ' + f1(ry) + '" stroke="#1f2828" stroke-width="5" stroke-linecap="round"/><path d="M' + f1(r0[0]) + ' ' + f1(r0[1] - 1.5) + ' L' + f1(rx) + ' ' + f1(ry - 1.5) + '" stroke="#9fb0ae" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>';
-      h += '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1]) + ' L' + f1(rx) + ' ' + f1(ry) + '" stroke="#1f2828" stroke-width="5" stroke-linecap="round"/>';
-      h += '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1] - 1.5) + ' L' + f1(rx) + ' ' + f1(ry - 1.5) + '" stroke="#9fb0ae" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>'; }
+    if (rl > .01) { RAILSVG = '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1]) + ' L' + f1(rx) + ' ' + f1(ry) + '" stroke="#33191e" stroke-width="5" stroke-linecap="round"/><path d="M' + f1(r0[0]) + ' ' + f1(r0[1] - 1.5) + ' L' + f1(rx) + ' ' + f1(ry - 1.5) + '" stroke="#9ed0c5" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>';
+      h += '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1]) + ' L' + f1(rx) + ' ' + f1(ry) + '" stroke="#33191e" stroke-width="5" stroke-linecap="round"/>';
+      h += '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1] - 1.5) + ' L' + f1(rx) + ' ' + f1(ry - 1.5) + '" stroke="#9ed0c5" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>'; }
     // the floor (top face) and the floor slab's faces
     h += poly(quadTop(N * G, FLX, 0, 0, W), C.floor);
     h += poly(quadRight(FLX, 0, -SLAB, 0, W), C.slabR);
@@ -1906,7 +1906,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       sh += '<path d="M' + f1(b0[0]) + ' ' + f1(b0[1]) + ' L' + f1(b1[0]) + ' ' + f1(b1[1]) + '" stroke="' + SAFD + '" stroke-width=".8" opacity=".55"/>';
       sh += '<path d="M' + f1(u0[0]) + ' ' + f1(u0[1]) + ' L' + f1(u1[0]) + ' ' + f1(u1[1]) + '" stroke="#5a3d0a" stroke-width=".8" opacity=".5"/>';
       // the strip's end on the cut face (it wraps the nosing: an L in section)
-      sh += poly([p3(s.x1 - S1, s.z, 0), p3(s.x1, s.z, 0), p3(s.x1, s.z - S2, 0), p3(s.x1 - 1.4, s.z - S2, 0), p3(s.x1 - 1.4, s.z - 1.4, 0), p3(s.x1 - S1, s.z - 1.4, 0)], '#c8913a');
+      sh += poly([p3(s.x1 - S1, s.z, 0), p3(s.x1, s.z, 0), p3(s.x1, s.z - S2, 0), p3(s.x1 - 1.4, s.z - S2, 0), p3(s.x1 - 1.4, s.z - 1.4, 0), p3(s.x1 - S1, s.z - 1.4, 0)], '#dba553');
       if (lit > .01) { sh += poly(quadTop(s.x1 - S1, s.x1, s.z, 0, W), '#fff3cf', ' opacity="' + (.95 * lit).toFixed(3) + '"'); sh += poly(quadRight(s.x1, s.z, s.z - S2, 0, W), '#fff3cf', ' opacity="' + (.85 * lit).toFixed(3) + '"'); }
     });
     h += '<g clip-path="url(#fixclip)">' + sh + '</g>';
@@ -1926,11 +1926,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       h += '<path d="M' + f1(nc[0]) + ' ' + f1(nc[1]) + ' L' + f1(na[0]) + ' ' + f1(na[1]) + ' L' + f1(nb[0]) + ' ' + f1(nb[1]) + '" stroke="' + REDT + '" stroke-width="2.4" stroke-dasharray="8 5" stroke-linecap="round" fill="none" opacity="' + Math.min(1, kn * 1.4).toFixed(3) + '"/>'; }
     if (false && kt > .002) { var tp = p3(LN.x1 + 2, LN.z + 2, W * .55); h += '<g transform="translate(' + f1(tp[0]) + ' ' + f1(tp[1]) + ') scale(' + Math.max(.01, kt).toFixed(3) + ')" opacity="' + cl(kt).toFixed(3) + '">' +
       '<path d="M-6 -11 L0 -2 L6 -11 Z" fill="' + RED + '"/><rect x="-60" y="-46" width="120" height="36" rx="18" fill="' + RED + '"/>' +
-      '<text x="0" y="-21" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="21" fill="#faf7f1">no edge</text></g>'; }
+      '<text x="0" y="-21" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="21" fill="#fff8ee">no edge</text></g>'; }
     // the hidden last step: its tread and riser outlined (dashed terracotta) on "hidden"
     var kh = OUT(P(t, A.hidden - .05, A.hidden + .45)) * (1 - IO(P(t, ST[1] - .1, ST[1] + .3)));
     if (kh > .002) { var L5 = TR[N - 1], hp = quadTop(L5.x0, L5.x1, L5.z, 0, W).concat([]); h += poly(quadRight(L5.x1, L5.z, 0, 0, W), 'none', ' stroke="' + REDT + '" stroke-width="2" stroke-dasharray="5 4" opacity="' + kh.toFixed(3) + '"');
-      h += poly(hp, 'rgba(196,94,61,.10)', ' stroke="' + REDT + '" stroke-width="2" stroke-dasharray="5 4" opacity="' + kh.toFixed(3) + '"'); }
+      h += poly(hp, 'rgba(240,133,106,.10)', ' stroke="' + REDT + '" stroke-width="2" stroke-dasharray="5 4" opacity="' + kh.toFixed(3) + '"'); }
     // the impact ticks at the jolt
     [[FOOT.drop1, 376, 1], [A.find, 384, 1.5]].forEach(function(q){ var d0 = q[0], ki = P(t, d0, d0 + .4); if (ki > 0 && ki < 1 && t < A.walk) { var ip = p3(q[1], 0, W * .42); [[-1, -.4], [0, -1], [1, -.4]].forEach(function(v){ var r1 = (10 + 10 * OUT(ki)) * q[2], r2 = r1 + 8 * q[2];
       h += '<path d="M' + f1(ip[0] + v[0] * r1) + ' ' + f1(ip[1] + v[1] * r1 - 4) + ' L' + f1(ip[0] + v[0] * r2) + ' ' + f1(ip[1] + v[1] * r2 - 4) + '" stroke="' + REDT + '" stroke-width="2.4" stroke-linecap="round" opacity="' + (1 - ki).toFixed(3) + '"/>'; }); } });
@@ -1947,7 +1947,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       var a3 = p3(L6.x1 - S1, L6.z, dd), b3b = p3(L6.x1, L6.z, dd), yl = a3[1] - 1, ax = a3[0], bx = b3b[0];   /* the dimension sits ON the strip's top face */
       m += '<path d="M' + f1(ax) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(bx) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(ax - 12) + ' ' + f1(yl) + ' H' + f1(bx + 12) + '" stroke="' + INK + '" stroke-width="1" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>';
       var ah = cl((km - .5) / .3) * kmo; m += '<path d="M' + f1(ax) + ' ' + f1(yl) + ' l-7 -3 v6 Z M' + f1(bx) + ' ' + f1(yl) + ' l7 -3 v6 Z" fill="' + INK + '" opacity="' + ah.toFixed(3) + '"/>';
-      var lx = (ax + bx) / 2, ly = yl - 32, rw = 76; if (false) m += '<g opacity="' + kml.toFixed(3) + '" transform="translate(0 ' + f1(4 * (1 - kml)) + ')"><path d="M' + f1(lx - 4) + ' ' + f1(ly + 14) + ' L' + f1(lx) + ' ' + f1(ly + 19) + ' L' + f1(lx + 4) + ' ' + f1(ly + 14) + ' Z" fill="#faf7f1"/><rect x="' + f1(lx - rw / 2) + '" y="' + f1(ly - 15) + '" width="' + rw + '" height="30" rx="15" fill="#faf7f1"/>' +
+      var lx = (ax + bx) / 2, ly = yl - 32, rw = 76; if (false) m += '<g opacity="' + kml.toFixed(3) + '" transform="translate(0 ' + f1(4 * (1 - kml)) + ')"><path d="M' + f1(lx - 4) + ' ' + f1(ly + 14) + ' L' + f1(lx) + ' ' + f1(ly + 19) + ' L' + f1(lx + 4) + ' ' + f1(ly + 14) + ' Z" fill="#fff8ee"/><rect x="' + f1(lx - rw / 2) + '" y="' + f1(ly - 15) + '" width="' + rw + '" height="30" rx="15" fill="#fff8ee"/>' +
         '<text x="' + f1(lx) + '" y="' + f1(ly + 6.3) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="18" fill="' + INK + '">55 mm</text></g>';
       h += m; }
     // ---------- the shoe ----------
@@ -2012,10 +2012,10 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var sw1 = OUT(P(t, A.grey1 + .05, A.grey1 + .7)), sw2 = OUT(P(t, A.grey2 + .05, A.grey2 + .7)), swo = IO(P(t, A.edge1 - .2, A.edge1 + .4)), b3 = 1 - swo;
     if (b3 <= .002) return headline(t);
     var one = function(from, to, k, col, lab){ if (k <= .002) return ''; var x = mix(from[0], to[0], k), y = mix(from[1], to[1], k), r = mix(8, 45, k) * (1 - .06 * swo);
-      return '<g opacity="' + Math.min(1, k * 2 * b3).toFixed(3) + '"><circle cx="' + f1(x + 3) + '" cy="' + f1(y + 6) + '" r="' + f1(r + 3) + '" fill="#000" opacity=".35"/><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r + 5) + '" fill="#faf7f1"/>' +
+      return '<g opacity="' + Math.min(1, k * 2 * b3).toFixed(3) + '"><circle cx="' + f1(x + 3) + '" cy="' + f1(y + 6) + '" r="' + f1(r + 3) + '" fill="#000" opacity=".35"/><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r + 5) + '" fill="#fff8ee"/>' +
         '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="' + col + '"/><path d="M' + f1(x - r * .6) + ' ' + f1(y - r * .55) + ' A' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + f1(x + r * .6) + ' ' + f1(y - r * .55) + '" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5"/>' +
         '<text x="' + f1(x) + '" y="' + f1(y - r - 16) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="600" font-size="29" fill="' + CREAM + '" opacity="' + cl(k * 2 - 1).toFixed(3) + '">' + lab + '</text></g>'; };
-    var bk = cl((sw1 - .35) / .5) * b3, h = bk > .002 ? '<rect x="80" y="352" width="' + f1(mix(190, 380, sw2)) + '" height="160" rx="30" fill="#0f1e1d" opacity="' + (.82 * bk).toFixed(3) + '"/>' : '';   /* the panel opens with the swatches, never empty */
+    var bk = cl((sw1 - .35) / .5) * b3, h = bk > .002 ? '<rect x="80" y="352" width="' + f1(mix(190, 380, sw2)) + '" height="160" rx="30" fill="#2a0b12" opacity="' + (.82 * bk).toFixed(3) + '"/>' : '';   /* the panel opens with the swatches, never empty */
     h += one(sp(p3(TR[N - 1].x0 + 20, TR[N - 1].z, W * .5)), [172, 446], sw1, C.tread, 'stairs') + one(sp(p3(330, 0, W * .5)), [368, 446], sw2, C.floor, 'floor');
     var ke2 = E.back(P(t, A.grey2 + .6, A.grey2 + .95), 2) * b3; if (ke2 > .002) h += '<text x="270" y="466" text-anchor="middle" font-family="Instrument Serif, serif" font-size="' + f1(64 * ke2) + '" fill="' + REDT + '">=</text>';
     return h + headline(t); }
@@ -2026,7 +2026,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       h += '<text x="49" y="' + f1(224 - 12 * (1 - ki) - 10 * ko) + '" font-family="Instrument Serif, serif" font-style="italic" font-size="' + l[4] + '" letter-spacing="-2" fill="' + l[3] + '" opacity="' + o.toFixed(3) + '">' + l[2] + '</text>';
       if (false && l[2] === '55 mm') { var L6 = TR[N - 1], d0 = sp(p3(L6.x1 - S1 * .5, L6.z, W * .3)), kl = OUT(P(t, A.fifty + .25, A.fifty + .6)) * (1 - IO(P(t, A.pull - .3, A.pull))), y0 = 246, y1 = d0[1] - 12, yy = mix(y0, y1, kl);
         if (kl > .002) h += '<path d="M159 ' + y0 + ' C159 ' + f1(y0 + 60) + ' ' + f1(d0[0]) + ' ' + f1(y1 - 80) + ' ' + f1(d0[0]) + ' ' + f1(y1) + '" stroke="' + SAF + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - kl).toFixed(3) + '"/>' + '<circle cx="159" cy="' + y0 + '" r="3.5" fill="' + SAF + '" opacity="' + kl.toFixed(3) + '"/>'; } });
-    if (sc > .002) h = '<defs><linearGradient id="kscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071718" stop-opacity=".85"/><stop offset=".7" stop-color="#071718" stop-opacity=".55"/><stop offset="1" stop-color="#071718" stop-opacity="0"/></linearGradient></defs>' +
+    if (sc > .002) h = '<defs><linearGradient id="kscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0b12" stop-opacity=".85"/><stop offset=".7" stop-color="#2a0b12" stop-opacity=".55"/><stop offset="1" stop-color="#2a0b12" stop-opacity="0"/></linearGradient></defs>' +
       '<rect x="0" y="0" width="540" height="' + f1(330 + 60 * cl((c[2] - 1.5) / 1.5)) + '" fill="url(#kscr)" opacity="' + sc.toFixed(3) + '"/>' + (c[2] > 1.5 ? '<rect x="0" y="0" width="540" height="300" fill="url(#kscr)" opacity="' + (sc * cl((c[2] - 1.5) / 1.2)).toFixed(3) + '"/>' : '') + h;   /* in close, a deeper scrim keeps the number on dark */
     return h + bubble55(t, sp); }
   // critic fix 2 (11 Dec): the 55 mm is SHOWN. A detail bubble (an architect's section of the last nosing) grows out of the nosing on "fifty":
@@ -2043,14 +2043,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     h += '<path d="M' + f1(np[0] + Math.cos(Math.PI + ang) * 9) + ' ' + f1(np[1] + Math.sin(Math.PI + ang) * 9) + ' L' + f1(lx) + ' ' + f1(ly) + '" stroke="' + SAF + '" stroke-width="3" stroke-linecap="round" opacity="' + Math.min(1, kl * 2).toFixed(3) + '"/>';
     if (sc <= .01) return h;
     var g = '<g transform="translate(' + f1(cx) + ' ' + f1(cy) + ') scale(' + (sc * br).toFixed(4) + ')">';
-    g += '<defs><clipPath id="bclip"><circle cx="0" cy="0" r="' + BR + '"/></clipPath><linearGradient id="bstone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8185"/><stop offset="1" stop-color="#2f4d52"/></linearGradient>' +
-      '<linearGradient id="bstrip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + SAFL + '"/><stop offset=".45" stop-color="' + SAF + '"/><stop offset="1" stop-color="#c8913a"/></linearGradient></defs>';
-    g += '<circle cx="4" cy="10" r="' + (BR + 4) + '" fill="#000" opacity=".4" filter="url(#sb)"/><circle cx="0" cy="0" r="' + BR + '" fill="#0c1b1b"/>';
+    g += '<defs><clipPath id="bclip"><circle cx="0" cy="0" r="' + BR + '"/></clipPath><linearGradient id="bstone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#97566a"/><stop offset="1" stop-color="#63303b"/></linearGradient>' +
+      '<linearGradient id="bstrip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + SAFL + '"/><stop offset=".45" stop-color="' + SAF + '"/><stop offset="1" stop-color="#dba553"/></linearGradient></defs>';
+    g += '<circle cx="4" cy="10" r="' + (BR + 4) + '" fill="#000" opacity=".4" filter="url(#sb)"/><circle cx="0" cy="0" r="' + BR + '" fill="#2b0d13"/>';
     // the section: stone below the tread line and left of the riser face, a tan tread top, the strip as an L on the corner
     var QX = -2, QY = -30, LG = 92, TH = 9, sec = '';
-    for (var gq = -176; gq <= 176; gq += 22) sec += '<path d="M' + gq + ' -180 V180 M-180 ' + gq + ' H180" stroke="#f5eee0" stroke-width="1.2" opacity=".07"/>';   /* critic v6 fix 5: the wall grid, faint, so the air reads as space */
+    for (var gq = -176; gq <= 176; gq += 22) sec += '<path d="M' + gq + ' -180 V180 M-180 ' + gq + ' H180" stroke="#fff3e2" stroke-width="1.2" opacity=".07"/>';   /* critic v6 fix 5: the wall grid, faint, so the air reads as space */
     sec += '<path d="M-200 ' + QY + ' H' + QX + ' V200 H-200 Z" fill="url(#bstone)"/>';
-    sec += '<path d="M-200 ' + QY + ' H' + QX + '" stroke="#b3a283" stroke-width="5"/><path d="M' + QX + ' ' + QY + ' V200" stroke="#7d9a9c" stroke-width="2"/>';
+    sec += '<path d="M-200 ' + QY + ' H' + QX + '" stroke="#b3a283" stroke-width="5"/><path d="M' + QX + ' ' + QY + ' V200" stroke="#9ed0c5" stroke-width="2"/>';
     for (var gi = 0; gi < 26; gi++) sec += '<circle cx="' + f1(QX - 8 - rnd(gi + 700) * 150) + '" cy="' + f1(QY + 10 + rnd(gi + 800) * 160) + '" r="' + f1(1 + rnd(gi + 900) * 1.4) + '" fill="#cdbd9c" opacity=".35"/>';
     sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + ' H' + QX + ' V' + QY + ' H' + (QX - LG + TH) + ' Z" fill="url(#bstrip)"/>';
     sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH + .8) + ' H' + (QX + TH - .8) + ' V' + (QY - TH + LG) + '" stroke="#fff4d8" stroke-width="1.6" fill="none" opacity=".9"/>';
@@ -2073,8 +2073,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function motes(t, c){ var s = ''; for (var m = 0; m < 9; m++) { var y0 = 420 + rnd(m + 300) * 420, x0 = 20 + rnd(m + 400) * 500, yy = y0 - 8 * t, xx = x0 + 6 * Math.sin(t * .5 + m) - (c[0] - 270) * .9 * c[2];
       yy = ((yy - 330) % 520 + 520) % 520 + 330; if (yy > 700) continue; s += '<circle cx="' + f1(xx) + '" cy="' + f1(yy - (c[1] - 500) * .9 * c[2]) + '" r="' + f1(1.1 + rnd(m + 500) * 1.1) + '" fill="' + WARM + '" opacity="' + (.18 + .08 * Math.sin(t + m)).toFixed(3) + '"/>'; }
     // depth at the frame's edges (critic fix 3 kept H4): the floor is lit to y 92 %, then a short falloff to near-black in the last 6 %, and a soft dark top edge
-    var vg = '<defs><linearGradient id="vgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030e0f" stop-opacity="0"/><stop offset=".55" stop-color="#030e0f" stop-opacity=".82"/><stop offset="1" stop-color="#020a0b" stop-opacity=".96"/></linearGradient>' +
-      '<linearGradient id="vgt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020a0b" stop-opacity=".9"/><stop offset="1" stop-color="#030e0f" stop-opacity="0"/></linearGradient></defs>' +
+    var vg = '<defs><linearGradient id="vgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22050b" stop-opacity="0"/><stop offset=".55" stop-color="#22050b" stop-opacity=".82"/><stop offset="1" stop-color="#1a0408" stop-opacity=".96"/></linearGradient>' +
+      '<linearGradient id="vgt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0408" stop-opacity=".9"/><stop offset="1" stop-color="#22050b" stop-opacity="0"/></linearGradient></defs>' +
       '<rect x="-10" y="886" width="560" height="80" fill="url(#vgb)"/><rect x="-10" y="-6" width="560" height="76" fill="url(#vgt)"/>';
     $('motes').innerHTML = vg + s + SWH; }
   function heads(t){
