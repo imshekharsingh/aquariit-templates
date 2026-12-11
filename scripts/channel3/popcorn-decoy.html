@@ -1720,7 +1720,10 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     for (var i = 0; i < 6; i++) g += '<circle cx="' + f1((i - 2.5) * 4.6 * s) + '" cy="' + f1(-h - 3 * s - (i % 2) * 3 * s) + '" r="' + f1(4.4 * s) + '" fill="url(#kern)"/>';
     g += '<path d="M' + f1(-w / 2) + ',' + f1(-h) + ' L' + f1(w / 2) + ',' + f1(-h) + ' L' + f1(w * .37) + ',0 L' + f1(-w * .37) + ',0Z" fill="#f1e6d0"/>';
     g += '<path d="M' + f1(-w * .21) + ',' + f1(-h) + ' L' + f1(-w * .07) + ',' + f1(-h) + ' L' + f1(-w * .05) + ',0 L' + f1(-w * .16) + ',0Z M' + f1(w * .07) + ',' + f1(-h) + ' L' + f1(w * .21) + ',' + f1(-h) + ' L' + f1(w * .16) + ',0 L' + f1(w * .05) + ',0Z" fill="#a4553c"/>';
-    g += '<ellipse cx="' + f1(-w * .42) + '" cy="' + f1(-h * .35) + '" rx="' + f1(7 * s) + '" ry="' + f1(8.5 * s) + '" fill="#e8c9a6"/><ellipse cx="' + f1(w * .42) + '" cy="' + f1(-h * .35) + '" rx="' + f1(7 * s) + '" ry="' + f1(8.5 * s) + '" fill="#dcb994"/>';   // mitten hands
+    // mitten hands gripping the tub's two sides: a rounded palm wrapped round the rim edge with a clear thumb on top (never two ovals mid-tub)
+    [-1, 1].forEach(function(sd){ var hx = sd * w * .5, hy = -h * .5; var s0 = s; s = s * .5;
+      g += '<path d="M' + f1(hx - sd * 2 * s) + ',' + f1(hy - 7 * s) + ' q' + f1(sd * 9 * s) + ',' + f1(-1 * s) + ' ' + f1(sd * 9 * s) + ',' + f1(8 * s) + ' q0,' + f1(9 * s) + ' ' + f1(-sd * 9 * s) + ',' + f1(8 * s) + ' z" fill="#e2bf98" stroke="#a8825c" stroke-width="1"/>';
+      g += '<path d="M' + f1(hx - sd * 3 * s) + ',' + f1(hy - 6 * s) + ' q' + f1(-sd * 5 * s) + ',' + f1(-2 * s) + ' ' + f1(-sd * 7 * s) + ',' + f1(2 * s) + '" stroke="#a8825c" stroke-width="' + f1(3.2 * s) + '" stroke-linecap="round" fill="none"/><path d="M' + f1(hx - sd * 3 * s) + ',' + f1(hy - 6 * s) + ' q' + f1(-sd * 5 * s) + ',' + f1(-2 * s) + ' ' + f1(-sd * 7 * s) + ',' + f1(2 * s) + '" stroke="#e2bf98" stroke-width="' + f1(2 * s) + '" stroke-linecap="round" fill="none"/>'; s = s0; });
     return g + '</g>'; }
   // a full figure seen from behind: head, torso, two legs and shoes (feet at y + 100); st = walk phase 0-1 (legs swing), hs = held tub scale
   function person(x, y, p, hold, ghost, st, hs){
@@ -1734,7 +1737,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<path d="M' + f1(x - 18) + ',' + f1(y + 50) + ' L' + f1(x - 18) + ',' + f1(y + 40) + ' Q' + f1(x - 18) + ',' + f1(y + 19) + ' ' + f1(x) + ',' + f1(y + 19) + '" stroke="#ffe9c4" stroke-opacity=".35" stroke-width="2" fill="none"/>';
     g += '<rect x="' + f1(x - 6) + '" y="' + f1(y + 12) + '" width="12" height="9" fill="#d9b48f"/>';
     g += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14" fill="' + p.hair + '"/><path d="M' + f1(x - 13) + ',' + f1(y - 7) + ' A16,16 0 0 1 ' + f1(x + 3) + ',' + f1(y - 16) + '" stroke="#ffe9c4" stroke-opacity=".3" stroke-width="2" fill="none"/>';
-    if (hold > .002) g += '<g opacity="' + Math.min(1, hold * 1.5).toFixed(3) + '">' + minitub(x + 2, y + 34 - 26 * OUT(hold) - 22 * ((hs || 1) - 1), (.95 + .1 * (1 - hold)) * (hs || 1)) + '</g>';
+    if (hold > .002) { var hsz = (.95 + .1 * (1 - hold)) * (hs || 1), tx = x + 30 + 8 * ((hs || 1) - 1), ty = y + 52 - 20 * OUT(hold) - 6 * ((hs || 1) - 1);
+      g += '<g opacity="' + Math.min(1, hold * 1.5).toFixed(3) + '"><path d="M' + f1(x + 14) + ',' + f1(y + 24) + ' Q' + f1(x + 24) + ',' + f1(y + 30) + ' ' + f1(tx - 30 * hsz * .5) + ',' + f1(ty - 34 * hsz * .5) + '" stroke="' + p.col + '" stroke-width="8" stroke-linecap="round" fill="none"/>' + minitub(tx, ty, hsz) + '</g>'; }
     return g; }
   // ---------- the scene ----------
   var EL = {};

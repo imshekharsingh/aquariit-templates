@@ -1,9 +1,9 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: owner chat graded draft #2 62/78 (gut 7/10); its 3 fixes applied; draft #3 dispatched before the client reacts (owner chat 11 Dec).
-NEXT: draft #3 into the app, message the owner chat, STOP.
-TRIED AND REJECTED: voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
+STEP: owner chat graded draft #3 66/81 (the taker's tub read as a smiling face); fixed; draft #4 dispatched, the last before the owner chat decides (11 Dec).
+NEXT: draft #4 into the app, message the owner chat, STOP.
+TRIED AND REJECTED: the held tub over the head with two oval hands mid-tub (read as a smiling popcorn face, owner chat draft #3) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: #2
 - DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
@@ -18,6 +18,7 @@ CURRENT DRAFT: #2
 - 8. GRADE D1: people about 3x bigger (area) in the wide shots; one more framing change between 3 and 11 s (a push to the tags so $6.50 vs $7 and +50¢ read big).
 - CLIENT D1: every object flows in with motion from something on screen, nothing just appears; something is alive in every hold (client draft #1, 11 Dec: "Object is not flowing in. I see the motion missing").
 - 10. GRADE D2 (owner chat, 62/78): the people are the proof: full figures in front of the counter, never covered by the caption at 12-15 s, the biggest moving thing at the shift; after the take the large is lifted toward camera with a slow push in and kernels spill and bounce on the counter; one more framing change between 3 and 11 s.
+- 11. GRADE D3 (owner chat, 66/81): a held tub never covers a head; hands grip the tub's sides with a visible thumb; the tub is lifted beside the head.
 - 9. GRADE D1: ending: after the ticket, at least two people walk back to the small on "choose again"; the loop moves the tubs instead of fading them.
 
 ## SCOUT (builder, 11 Dec)
@@ -83,3 +84,7 @@ Builder's own read (not a grade): every object enters with motion; weakest: duri
 3. Framing change 3.3-4.5 s: a pan and push toward the small (0.98x) as it rises and the first people walk in.
 Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (no FAIL).
 Draft #2's draft.md (7871050e) could not be fetched: the artifact storage host is refused by this session's network (twice); the next draft's draft.md supersedes it.
+
+## Grade D3 fix (builder, 11 Dec)
+Every held tub (the taker's and the walkers') sits beside the head at shoulder height on a sleeved arm, never over the head; the two hands are small mittens wrapped round the tub's two side edges with a clear thumb on top (not ovals mid-tub). The taker's tub still grows toward camera during the push-in, beside the head.
+Not done: people 1.3x bigger in the 3-12 s wide shots: at that size the row loses its gaps (LOCKED 5) and the heads cover the POP labels and the DECOY band; kept at 1.55x.
