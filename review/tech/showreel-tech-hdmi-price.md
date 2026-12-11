@@ -215,4 +215,4 @@ Bars: B1 FAIL, B2 PASS 3.86, B3 FAIL, B4 PASS (luma min 47.9, H4 0.64, H6 0.25),
 - 5 the card grows solid out of the $4 tag's leader point (scale 0.3 -> 1.35 with overshoot), its top 34 px under TESTED. 6 the chip, "?" and NO LABEL leave before "Scan" (one idea per beat).
 - Owner chat story points: the $4 cable brightens on "the certified one" with a 3.5 px leader; the $40 cable and tag dim on "has passed official tests"; a second headline "4K · 120 Hz: PROVEN." on "four K" (same no-stacking swap); the card shrinks on "four" (nit a).
 - Plugs close-up framing raised (1.4 at y 515) so the caption never sits on the lower cable; a commented-out line that had disabled the headline letters' rise since Draft 9 restored.
-PREFLIGHT-ALL: PASS b88e1de7 (showreel-tech-hdmi-price, 31 s)
+PREFLIGHT-ALL: PASS 2554f849 (showreel-tech-hdmi-price, 44 s)
