@@ -1492,7 +1492,7 @@ var PF = (function(){
     });
     // ---- the tags: hang from the coils, swing on the landings and on their cues, sway 1.5 deg on 2.4 s; both drop away on "price tag" (pull down) ----
     [0, 1].forEach(function(k){ var tg = $('tag' + k), land = k ? A.landB : A.landA, cy = dropY(t, land, 46);
-      var dl = tb - land, sw = (dl > 0 ? -11 * Math.exp(-2.4 * dl) * Math.sin(TAU * dl / .85) : 0) + 1.5 * Math.sin(TAU * t / 2.4 + k * 2) * live + (k ? 4 * kick(t, A.ten + .02, .6) : 6 * kick(t, A.tagLit, .5));
+      var dl = tb - land, sw = (dl > 0 ? -11 * Math.exp(-2.4 * dl) * Math.sin(TAU * dl / .85) : 0) + 1.5 * Math.sin(TAU * t / 2.4 + k * 2) * live + (k ? 2.5 * kick(t, A.ten + .02, .9) : 6 * kick(t, A.tagLit, .5));
       var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop, A.drop + .8), back2 = SE(P(t, A.LS + .1, A.LS + .6));
       var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 28 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 196 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
       tg.style.left = '96px'; tg.style.top = (ROW[k] - 4) + 'px';
@@ -1537,14 +1537,14 @@ var PF = (function(){
     $('rows').style.visibility = t > A.rowT[0] - .05 ? 'visible' : 'hidden';
     // ---- the headline slot: state 0 "10x the PRICE." builds letter by letter (frame 0: "10x" in, "the" arriving); the strike draws on "ten"; state 1 "Only one is TESTED."; state 2 "Check the LABEL."; the loop rolls back to state 0 ----
     var st = t < A.sw1 ? 0 : t < A.sw2 ? 1 : t < A.LS ? 2 : 0, swt = [0, A.sw1, A.sw2][st], prev = st === 1 ? 0 : st === 2 ? 1 : 2;
-    var inLoop = t >= A.LS, outK = st === 0 ? (inLoop ? SE(P(t, A.LS, A.LS + .25)) : 1) : SE(P(t, swt, swt + .32));
+    var inLoop = t >= A.LS, outK = st === 0 ? (inLoop ? SE(P(t, A.LS, A.LS + .25)) : 1) : SE(P(t, swt, swt + .2));
     if (LAST.st !== st) { LAST.st = st; $('hsA').innerHTML = letters(HS[st]); $('hbA').innerHTML = letters(HB[st]); $('hbA').className = 'hb' + (HG[st] ? ' g' : ''); LAST.hl = [].slice.call($('hsA').children).concat([].slice.call($('hbA').children));
       $('hsB').innerHTML = letters(HS[prev]); $('hbB').innerHTML = letters(HB[prev]); $('hbB').className = 'hb' + (HG[prev] ? ' g' : ''); }
     var nS = $('hsA').children.length;
     LAST.hl.forEach(function(sp, j){ var big = j >= nS, jj = big ? j - nS : j, kj;
       if (st === 0) { var s0 = big ? .42 + .08 * jj : (jj < 1 ? -.3 : -.05 + .08 * (jj - 1)); kj = back(P(tb, s0, s0 + .32), 1.3); if (!inLoop && t > 1.6) kj = 1; }
-      else { var lt0 = swt + (big ? .02 + .022 * jj : .02 * jj); kj = back(P(t, lt0, lt0 + .36), 1.3); }
-      sp.style.opacity = (st === 0 ? cl(kj * 1.4) : SE(P(t, lt0, lt0 + .3))).toFixed(3);   // a swap is a true crossfade (old out over .32 s while the new letters fade up): no dip, no one-frame flash sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)';
+      else { var lt0 = swt + .06 + (big ? .022 * jj : .02 * jj); kj = back(P(t, lt0, lt0 + .36), 1.3); }
+      sp.style.opacity = (st === 0 ? cl(kj * 1.4) : SE(P(t, lt0, lt0 + .3))).toFixed(3);   // a swap: the old line fades out and drifts up 8 px over 0.2 s; the new letters start 0.06 s in (0.14 s overlap) and pass 50 % only after the old line is under 50 %: never two headlines stacked, no one-frame flash sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)';
       if (st === 1 && big) { var wv = Math.sin(Math.PI * P(t, 4.75 + .07 * jj, 5.2 + .07 * jj)); sp.style.filter = wv > .01 ? 'brightness(' + (1 + .45 * wv).toFixed(3) + ')' : ''; } else if (sp.style.filter) sp.style.filter = ''; });   // a soft light wave crosses TESTED in the 4.7-5.6 s hold   // the small line drops in from above, clear of the big word
     var oldOn = !(st === 0 && !inLoop) && outK < 1;
     ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-8 * outK).toFixed(2) + 'px)'; });
