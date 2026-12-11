@@ -2,7 +2,7 @@
  "name": "showreel-tech-phone-tilt",
  "seek": "scripts/explainer/tech-phone-tilt.html",
  "style": "Ref 29 L2 look, lane 1 what's inside: one graphite set with a cool blue key (#7fb0ff), one continuous camera from a drawn generic phone (mid-turn at frame 0, the photo still tilted) through the clearing glass to a 2 mm LGA package on a dark navy board (dimension line on 'two millimetres'), the lid lifts on 'holding', a push into the drawn MEMS die (heavy perforated mass on four serpentine springs, moving plates between fixed plates); on 'Tilt' a phone inset drops in and the whole view turns with it, an amber gravity arrow points straight down, the mass falls 30 % of its width with overshoot from a dashed rest outline, the closing gaps light blue; the fixed plates light in turn on 'plates', a pulse runs out, the camera pulls back out through the glass and the phone turns its picture on 'turns'. Captions rise word by word. Tech grade only (finish layer).",
- "dur": 20.0,
+ "dur": 19.2,
  "max_len": 22,
  "fps": 60,
  "blur": 3,
@@ -15,17 +15,17 @@
   "noGpu": true
  },
  "voice": {
-  "text": "Turn your phone, and the picture turns. How does the phone know which way is up? Inside sits a chip, two millimetres wide. It holds a tiny weight on springs. Tilt it, and gravity pulls the weight down. Plates feel the gap change, so the screen turns.",
+  "text": "Turn your phone, and the picture turns. Your phone always knows which way is up. Inside sits a chip, two millimetres wide. It holds a tiny weight on springs. Tilt it, and gravity pulls the weight down. Plates feel the gap change, so the screen turns.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.8,
   "at": [
    0.3,
-   3.02,
-   6.03,
-   9.49,
-   12.29,
-   15.6
+   3.09,
+   5.94,
+   9.46,
+   12.08,
+   15.31
   ]
  },
  "qa": {
@@ -51,28 +51,33 @@
   ],
   "flicker_ok": [
    [
-    1.8,
-    3.0,
-    "the photo turns 90 degrees in 0.75 s on 'turns' (declared fast move, direction card)"
+    1.3,
+    2.8,
+    "the photo turns 90 degrees on 'turns' (eased from rest, 0.8 s; declared fast move, direction card)"
    ],
    [
-    5.6,
-    7.5,
+    5.5,
+    7.4,
     "the dive through the glass (pushThrough, declared; one continuous zoom from the phone to the 2 mm chip)"
    ],
    [
-    9.3,
+    9.2,
     10.4,
     "the lid lifts toward the camera and out of frame (declared)"
    ],
    [
-    16.4,
-    18.2,
+    12.0,
+    13.2,
+    "the tilt: the whole chip view turns 25 degrees with the phone (declared camera move)"
+   ],
+   [
+    15.6,
+    17.9,
     "the pull back out through the glass to the phone; the lid swings back on the way (pushThrough, declared)"
    ],
    [
-    18.9,
-    20.0,
+    18.1,
+    19.2,
     "the loop: the phone rolls back to frame 0's mid-turn (declared)"
    ]
   ],

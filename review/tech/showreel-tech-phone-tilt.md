@@ -2,11 +2,11 @@
 
 The reel card (studio-handover skill; design/client-gate.md):
 IDEA: Your phone knows which way is up because a 2 mm chip inside holds a tiny weight on springs; gravity slides it, plates sense the gap, the screen turns. Hero: the phone, then the chip and its mass on springs.
-STEP: Draft #3 FAIL (PACE: line 2 at 5.49 w/s, pause 1.56 s; FLICKER at 1.63, 11.67, 12.30-12.40 s); every other check PASS (HARMONY, EDGES, DEAD, POP, ENDING). STOPPED as the owner chat asked; not in the app.
-NEXT: owner chat decides: line 2 reworded longer (the draft voice read it 0.71x its sample length) and re-pinned pauses, plus the 3 flicker spots, or hold the reel.
+STEP: draft 4 (the LAST, owner chat yes 11 Dec): line 2 a statement, timings pinned from draft 3's measured lines, flicker fixes; dispatched.
+NEXT: builder puts draft #4 in the app and tells the owner chat; then STOP. If it fails: stop; the reel moves to Mon 14 and is fixed from these notes.
 TRIED AND REJECTED: draft 3 (CI run 48753683683, FAIL 7703b79a): line 2 "How does the phone know which way is up?" read in 1.64 s in the draft (2.30 s in the Voice check sample, ratio 0.71, not the 0.85 planned), so its pause after grew to 1.56 s; overall 2.63 w/s; pauses 1.06 / 1.56 / 1.06 / 1.30 / 1.22 | draft 2 (CI run 48750654404, FAIL 6917e573): 4 sentences with about 1.0 s pauses = 3.01 w/s overall (the speech is 13.9 s for 51 words; with 3 pauses capped at 1.2 / 1.2 / 1.6 s the overall 2.7 cannot be met above about 41 words; a 5th sentence adds a pause) | draft 1 (CI run 48748725010, FAIL 82c379c3): pauses 1.58 / 1.34 / 1.46 s (now about 1.0 s, reel 18.4 s), the tilted chip on the side borders (now a ground-colour fade on the side edges in close views), a teal board and a red-purple photo off the palette and a flat value range (now a navy board, an amber and blue sunset, brighter metal, darker edges; local H4 0.66, H6 0.38 with the subject box following the hero), the lid popping back at 17.8 s (now it swings shut) | the weight sliding a few px with a sideways arrow (owner chat: too subtle; now the view turns with the phone, arrow straight down, a 30 % fall) | a reference photo beside the stills (Wikimedia 429; owner chat: skip, drawn MEMS is fine) | "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
 ## CLIENT
-CURRENT DRAFT: none in the app (drafts 1-3 failed the scripted gates)
+CURRENT DRAFT: #4
 ## LOCKED
 - 1. Weekend test reel revived by the client on 11 Dec (week plan row Sat 12, lane 1 "what's inside"); budget about $25-45 (owner chat brief).
 - 2. Facts only from the sources below; no brand named on screen; the chip is a generic package, not a real part's marking.
@@ -17,6 +17,23 @@ CURRENT DRAFT: none in the app (drafts 1-3 failed the scripted gates)
 - 7. Script v3 (owner chat yes 11 Dec): "Turn your phone, and the picture turns. How does the phone know which way is up? Inside sits a chip, two millimetres wide. It holds a tiny weight on springs. Tilt it, and gravity pulls the weight down. Plates feel the gap change, so the screen turns." (47 words; "gap change" kept). Every pause 1.2 s or less, no 1.6 s pause, 2.6 w/s or under. voice.at [0.3, 3.02, 6.03, 9.49, 12.29, 15.6] from the Voice check (2.34 / 2.30 / 2.84 / 2.06 / 2.66 / 2.82 s) x the 0.85 draft ratio; reel 20.0 s.
 - 8. Client default (11 Dec, via the owner chat): nothing just appears or sits still; every object enters from something on screen with a settle; the active object's rim light reacts on its word (phone on "turns" / "phone" / the last "turns", chip on "chip", weight on "weight" and when it lands); idle life in every hold (the phone breathes and sways, the weight trembles, light slides on the package and the weight); reactions in turn (springs, plates).
 - 9. The lifted lid leaves the frame toward the camera (owner chat: no parked lid).
+- 10. Script v4 (owner chat 11 Dec): line 2 is the statement "Your phone always knows which way is up." (statements read slower than questions); the rest as v3. 46 words, every pause 1.2 s or less, no 1.6 s pause, 2.6 w/s or under.
+
+## Voice: draft vs Voice check sample (for the scriptwriter rule; builder, 11 Dec)
+Ratio = the line's first-to-last-word time in the CI draft / the same line alone in the Voice check sample (Kokoro af_heart, speed 1.0).
+| draft | line | words | sample s | draft s | ratio |
+|---|---|---|---|---|---|
+| 2 | "Turn your phone sideways and the picture turns, but how does it know?" | 13 | 4.02 | 3.82 | 0.95 |
+| 2 | "Inside sits a chip two millimetres wide, holding a tiny weight on springs." | 13 | 4.52 | 3.62 | 0.80 |
+| 2 | "Tilt the phone, and gravity pulls the weight to one side." | 11 | 3.48 | 2.94 | 0.84 |
+| 2 | "Tiny plates beside it feel the gap change, and the screen turns to match." | 14 | 4.22 | 3.46 | 0.82 |
+| 3 | "Turn your phone, and the picture turns." | 7 | 2.34 | 2.12 | 0.91 |
+| 3 | "How does the phone know which way is up?" (question) | 9 | 2.30 | 1.64 | 0.71 |
+| 3 | "Inside sits a chip, two millimetres wide." | 7 | 2.84 | 1.94 | 0.68 |
+| 3 | "It holds a tiny weight on springs." | 7 | 2.06 | 1.70 | 0.83 |
+| 3 | "Tilt it, and gravity pulls the weight down." | 8 | 2.66 | 2.10 | 0.79 |
+| 3 | "Plates feel the gap change, so the screen turns." | 9 | 2.82 | 2.20 | 0.78 |
+Reading: the first line keeps 0.91-0.95; later lines 0.68-0.84 (median 0.80); a short question 0.71. A line whose sample has an inner pause (the comma in "chip, two millimetres") loses most of it (0.68). Plan a line at sample pace x 1.25 for the draft (x 1.4 for a question or a line with a comma pause), and pin voice.at from a draft's measured onsets: in draft 3 the onset sat 0.2-0.7 s after voice.at (by first word: Inside 0.67, How 0.48, Tilt 0.41, Plates 0.40, It 0.21).
 
 ## Sources (facts on screen and in the voice)
 - Spring and proof mass, capacitive sensing of the gap between fixed and moving fingers: Analog Devices, "Dual Axis, Low g, Fully Integrated Accelerometers" (analog.com Analog Dialogue) and "Accelerometer and Gyroscopes Sensors: Operation, Sensing, and Applications"; Murata, "MEMS basic: accelerometer" (spring, proof mass, support structure).
