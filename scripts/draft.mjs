@@ -21,6 +21,7 @@ import { join, resolve } from 'node:path';
 import { resolveReel, reelHash, root } from './showreel/resolve.mjs';
 import { simWords } from './showreel/flow.mjs';
 import { modeFor } from './story-gate.mjs';
+import { n14New, n14Status } from './n14.mjs';
 import { scriptProblems, scriptMode } from './script-gate.mjs';
 
 const argv = process.argv.slice(2), at = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
@@ -108,8 +109,9 @@ if (argv.includes('--lab') && real) {
 }
 
 // OWNERCHECK lines of the lab (owner, 2 Dec 2026; N5, N7, N14): they count as draft checks, so a FAIL is fixed before the one render
-for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (.*)$/); if (m) rows.push({ check: m[1], st: (m[1] === 'N14' && m[2] === 'FAIL') ? 'WARN' : m[2], msg: m[3] }); }
-// N14 is report-only on the draft (4 Dec 2026): the draft reading jitters about 90 ms; the FINAL MP4 decides (window -60..+45 ms).
+// N14 (client, 12 Dec 2026): for a reel started on or after N14_FROM the LEVEL part (hits over the bed, accents) FAILS on the draft exactly as on the final
+// (the same lab line); the hit-offset part still only reports on the draft (it jitters about 90 ms, the FINAL decides it). Older reels: report only (grandfathered).
+for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (.*)$/); if (m) rows.push({ check: m[1], st: m[1] === 'N14' ? n14Status(m[2], m[3], n14New(root, kind, name)) : m[2], msg: m[3] }); }
 // N4 keyword jump read from the scene's DOM (scripts/qa/keyword-size.mjs); WARN for the first 3 web reels, then FAIL
 { let mode = 'WARN'; try { const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')); mode = modeFor(caps, name, (caps[name] || {}).channel || kind); } catch { /* no entry yet: WARN */ }
   const k = spawnSync('node', ['scripts/qa/keyword-size.mjs', cfgPath, '--mode', mode], { cwd: root, encoding: 'utf8', timeout: 240000 }), m = (k.stdout || '').match(/OWNERCHECK (N4) (PASS|WARN|FAIL): (.*)/);
