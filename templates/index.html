@@ -1546,8 +1546,8 @@
     list.forEach(function(x){ var card = reelCard(x, DATA.c[x.name] || {}, true); card.classList.add('rdy'); rBox.appendChild(card); });
     syncNeeds(); }
   function tRender(){ var j = jLast;
-    if (j) { var t = new Date(j.now).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-      jNote.textContent = (jOld(j) ? 'Status is old (last update ' + t + ' IST); it is being rebuilt. ' : 'Updated ' + t + ' IST') + (jOld(j) ? '' : j.github === 'ok' ? '.' : j.github === 'no-token' ? '. Live video progress needs a GitHub key.' : '. GitHub did not answer; finished steps still show.'); }
+    if (j) { var jd = new Date(j.now), t = isNaN(jd.getTime()) ? '' : jd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });   // no time rather than "Invalid Date" (11 Dec 2026)
+      jNote.textContent = (jOld(j) ? 'Status is old' + (t ? ' (last update ' + t + ' IST)' : '') + '; it is being rebuilt. ' : t ? 'Updated ' + t + ' IST' : 'Updated') + (jOld(j) ? '' : j.github === 'ok' ? '.' : j.github === 'no-token' ? '. Live video progress needs a GitHub key.' : '. GitHub did not answer; finished steps still show.'); }
     else jNote.textContent = 'Status not loaded yet.';
     readyRender(); tdRender(); }
   // ---- the live studio board (owner, 24 Nov 2026): one card per channel's reel today. Stages come from GET /api/stage (sessions and workflows call
