@@ -3646,6 +3646,11 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Lessons: (1) a `var` used by early-drawn code must be declared above it, hoisting gives undefined; (2) test Today with a cached journey (localStorage 'studio-journey') AND live mocks, not only empty {} mocks.
 - Follow-up (owner chat): the Studio footer shows no time instead of "Invalid Date" when the journey has no valid `now` (only seen with my mock data). sw.js v43.
 
+## 11 Dec 2026 - colour reset: diagnosis, 9 palettes, 3 boards (art director; owner chat session_01AYvWRhykdyMDYDGccKVe5a)
+- Client: "your colour selection on all the reels are poor". design/colour-reset-2026-12-11.md: why it reads cheap (mean L 0.27-0.35, near-black grounds C 0.006-0.024, accents dusty and under 5 % of the frame, no coloured light, one look on 3 channels), 3 palettes per channel (one light, one rich mid-tone, one jewel dark), WCAG numbers, my pick (web A, tech B, c3 B).
+- Boards (same key frame recoloured, 1080x1920 stills, no render): review/colour/web-options.jpg (66-focus), tech-options.jpg (tap-pay), c3-options.jpg (popcorn-decoy). Tool: review/colour/tool (recolour.mjs + still.mjs + palettes/*.json; PAL=<palette.json> node review/colour/tool/still.mjs <scene.html> <t> <out.png> review/colour/tool/recolour.mjs).
+- premium-bar-69.md point 86 appended (colour reads premium beside the chosen board). Next: client picks one letter per channel; colour-system.md section 4 then changes; HARMONY H5 needs recalibration for the picked grounds.
+- Lessons: (1) the scenes' finish grade (pf-grade point-light falloff) darkens any light ground: switch it off for a light palette. (2) Recolouring by colour literal works for palette proofs but drags objects (hands, food, hair) with the hue; keep a per-scene keep list.
 ## 11 Dec 2026 - owner chat hand-over at 18:00 IST (session_01AYvWRhykdyMDYDGccKVe5a, context 366k)
 - design/owner-handover-current.md section 2 rewritten: client rules of the evening (reactions = keep working; questions in the draft checklist, not chat; colour/anti-slop look reset; create-reel + calendar), live reels and builder ids, look reset and app tooling sessions.
 

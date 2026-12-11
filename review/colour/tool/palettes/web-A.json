@@ -1,0 +1,53 @@
+{
+ "name": "A Porcelain & cobalt",
+ "neutral": [
+  [
+   0.12,
+   "#e6e0d6"
+  ],
+  [
+   0.22,
+   "#f4f1ec"
+  ],
+  [
+   0.36,
+   "#ffffff"
+  ],
+  [
+   0.6,
+   "#b9b4ac"
+  ],
+  [
+   0.8,
+   "#e9e6e1"
+  ],
+  [
+   0.95,
+   "#ffffff"
+  ]
+ ],
+ "roles": {
+  "lead": "#2f5bea",
+  "alert": "#d2492f",
+  "support": "#f0c9a0",
+  "glow": "#4f7cff",
+  "warm": "#f2a65a"
+ },
+ "shadow": "#5a4a3a",
+ "light": "radial-gradient(120% 70% at 20% 8%, #ffffff 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg,#f7f3ec,#e3dccf)",
+ "blend": "multiply",
+ "lightOp": 0.35,
+ "src": {
+  "lead": "#5d98f0",
+  "alert": "#b35f48",
+  "support": "#e0c6a3",
+  "glow": "#8fe6ff",
+  "warm": "#ffc247"
+ },
+ "cmax": 0.19,
+ "lightMode": true,
+ "ink": "#15171c",
+ "ink2": "#5a5e66",
+ "shadowAlpha": 0.45,
+ "keep": []
+}

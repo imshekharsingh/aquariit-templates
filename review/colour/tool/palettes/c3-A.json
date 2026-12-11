@@ -1,0 +1,62 @@
+{
+ "name": "A Museum paper",
+ "neutral": [
+  [
+   0.12,
+   "#dfcca9"
+  ],
+  [
+   0.22,
+   "#efe4cf"
+  ],
+  [
+   0.36,
+   "#fbf6ec"
+  ],
+  [
+   0.6,
+   "#b7a88e"
+  ],
+  [
+   0.8,
+   "#f3ebdd"
+  ],
+  [
+   0.95,
+   "#fffdf8"
+  ]
+ ],
+ "roles": {
+  "lead": "#c98a12",
+  "alert": "#c8452b",
+  "support": "#2f7f86",
+  "green": "#4f8a5b",
+  "sage": "#7b9466"
+ },
+ "shadow": "#5a4630",
+ "light": "radial-gradient(110% 60% at 15% 5%, #fffaf0 0%, rgba(255,250,240,0) 60%), linear-gradient(180deg,#f3e9d6,#ddc9a6)",
+ "blend": "multiply",
+ "lightOp": 0.35,
+ "src": {
+  "lead": "#e3ad4b",
+  "alert": "#d27255",
+  "support": "#7aa2ff",
+  "green": "#5ee0a0",
+  "sage": "#89a17c"
+ },
+ "cmax": 0.19,
+ "lightMode": true,
+ "ink": "#1e1a14",
+ "ink2": "#5f5444",
+ "shadowAlpha": 0.45,
+ "keep": [
+  "#2a2320",
+  "#1d1a18",
+  "#2f2620",
+  "#4a3426",
+  "#4a3a2e",
+  "#0f1e1d",
+  "#17150f",
+  "#000"
+ ]
+}

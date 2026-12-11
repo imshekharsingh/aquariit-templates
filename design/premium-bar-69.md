@@ -111,3 +111,7 @@ Client, 11 Dec: "the detailing is an initial miss; objects moving, changing, edg
 - Point 83. A looping idle move is invisible at its wrap: it eases to nothing at the loop point (a fade to 0 over about 0.3 s each side of the wrap), never a bare modulo timer (tech phone-tilt draft 4, one-frame jump at 11.67 s).
 - Point 84. A walking or climbing figure moves like a person: legs alternate left and right with the weight shifting, never one leg hopping (client, Feedback #12, c3 last-step #3).
 - Point 85. The critic judges the whole reel as an independent session: never a subagent of the builder, and no brief may tell it to leave out a weakness.
+
+## Added 11 Dec (client: colour reads cheap; design/colour-reset-2026-12-11.md)
+Client, 11 Dec: "your colour selection on all the reels are poor. Those selections itself kills the premium grading of the videos." HARMONY measures harmony, not appeal; this point measures appeal.
+- Point 86. Colour reads premium to the client at phone size beside the channel's chosen palette board (review/colour/<channel>-options.jpg, the option the client picks): the reel's key frame at 270 px next to the board's frame of that option reads as the same palette, with the ground lit (a light pool or gradient, never a flat near-black), mean frame luminance within 0.08 of the board frame, and caption ink 4.5:1 or more on its ground. A near-black or murky ground (mean L under 0.30 with ground C under 0.03) fails unless the chosen option is a dark one.
