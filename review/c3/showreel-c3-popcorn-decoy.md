@@ -1,11 +1,11 @@
-# Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-12 postAt 14:00 IST)
+# Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: STOPPED after Draft 2 (the one retry), both FAIL on PACE only; waiting for the owner chat's go for Draft 3 (11 Dec).
-NEXT: owner chat: GO or not for Draft 3 with the fix below (speed back to 1.0, re-pinned starts). Then the draft-check stop.
+STEP: draft #1 in the app (CI Draft 3, run 48748237829, DRAFT: PASS dbdba385); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
+NEXT: owner chat grades draft #1, the client reacts (Good / Not yet), the owner chat starts the critic and dispatches the one render.
 TRIED AND REJECTED: voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1
 ## LOCKED
 - 1. Hook "Why do you end up buying the large popcorn?", not the week plan's "always pick the medium" (owner chat 11 Dec: the facts beat the week-plan wording).
 - 2. Look: Spruce and saffron, a dark cinema counter with the paper tubs as the hero material (owner chat 11 Dec).
@@ -45,3 +45,7 @@ Draft #1 (CI run 48745269583, commit 809580a): DRAFT: FAIL 4b535b68 on PACE only
 Retry (the one allowed): voice speed 0.95 (no word changed: slower speech keeps the overall rate near 2.6 with pauses inside their caps with 0.1 s margin), voice.at [0.3, 3.35, 7.1, 11.15, 15.3] from Draft 1's measured lines (planned pauses about 1.05 / 1.05 / 1.45 payoff / 1.05 s, last word about 17.7 s), DUR 19.1. Picture: the ticket now rises out of the counter in front of the medium (it slid in past the right edge: SAFE ZONE at 16.0 s), headlines leave downward (one lifted above y 250 at 18.5 s). Local stills: SAFE ZONE ok, OVERLAP none, BAND clear.
 Draft #2 (CI run 48746706338, commit on claude/c3-popcorn-decoy-pace): DRAFT: FAIL 57fece9f on PACE: "voice speed 0.95 in the config (natural speed is 1.0; at least 1.0)". My error: the gate refuses any speed under 1.0. ENDING PASS (last word 17.6 s, 1.5 s tail); WARN LICENCE, FLICKER (camera moves), N14 +6.6 dB, N4. STOPPED (one retry used).
 Proposed Draft 3 (needs the owner chat's GO): speed 1.0; voice.at from Draft 1's measured lines (line 1 ends 2.16 s; lines 2.58 / 2.56 / 2.98 / 2.14 s): [0.3, 3.25, 6.95, 10.9, 14.95], pauses about 1.1 / 1.1 / 1.5 payoff / 1.1 s, last word about 17.2 s, DUR 18.6 (1.4 s tail). Overall about 2.67 words/s against the 2.7 limit: a thin margin (the recogniser wobbles 0.1-0.2 s). A safer option needs a script change (a 6th short sentence, i.e. one more pause), the owner chat's call.
+Draft 3 (CI run 48748237829, branch claude/c3-popcorn-decoy-d3): DRAFT: PASS dbdba385 (review/c3/showreel-c3-popcorn-decoy.draft.md). PACE PASS 46 words in 17.2 s = 2.68 words/s; sentences 4.09 / 3.52 / 3.52 / 3.79 / 3.77; ENDING 17.2 s (1.4 s tail). WARN LICENCE, FLICKER (2.9 s pull-back, camera moves), N14 +6.6 dB, N4. Uploaded by the workflow: "draft #1 of showreel-c3-popcorn-decoy is in the app" (the app counts uploaded drafts, so CI Draft 3 = app draft #1).
+3 fps sheet of the draft: review/c3/showreel-c3-popcorn-decoy.draft3-3fps.jpg; key stills (540 x 960 draft frames): draft3-key-0.5.jpg (the take), draft3-key-13.0.jpg (the shift).
+Builder's own read of the sheet (not a grade): the story reads on the frames in order; weakest: 0.7-2.3 s holds the close-up with only the tag swing and bulbs moving; the people are small (about 38 css px) in the wide framings; the loop fades the small and medium out (18.0 s) rather than moving them.
+postOn moved to 2026-12-13 (owner chat 11 Dec: last-step takes Sat 12).
