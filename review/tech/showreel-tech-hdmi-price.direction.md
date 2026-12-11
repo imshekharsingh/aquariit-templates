@@ -1,5 +1,7 @@
 # Direction card: showreel-tech-hdmi-price
 GO: owner chat, 11 Dec 2026 (GO-HTML: an HTML seek scene in the L2 look, ear-note v2 as a base, not the bar). Post Fri 11 Dec 14:00 IST.
+LOOK: STYLE FRAME: APPROVED 11 Dec 2026 (owner chat, 8/10); OPENING: APPROVED 11 Dec 2026 (owner chat, round 2 8/10). Polish folded into the draft:
+a faint floor sheen and an 11 % reflection of the lower cable below the hero; ambient lifted (frame edges graphite #111617, vignette .40).
 Bar: design/ground-rules.md, design/premium-standard.md "Floor (lazy-v3)" F1-F11, design/rules-tech.md T-F, L2 (T1-T6), L3, A1-A8; concept
 review/tech/showreel-tech-hdmi-price.concept.md (facts, DO NOT SAY list, hook, script, reference numbers). Reference: ref 29 (design/refs-report-2026-12-05.md).
 Scene: scripts/explainer/tech-hdmi-price.html (seek), config scripts/explainer/tech-hdmi-price.json.
