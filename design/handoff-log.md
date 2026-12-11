@@ -3694,3 +3694,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - Turns Out last-step draft #8 in the app (builder, new account; owner chat now session_01YGjqKJrjMBgCLrV8wBFRq4)
 - Draft #5 colours (CLIENT D7) + the critic's two motion fixes: the figure never above screen y 27 % or left of x 3 % (soft mask through the camera), one-group fade (no doubled shoe). DRAFT: PASS 53dcf7b1, run 48792395021, in the app as #8.
+
+## 11 Dec 2026 - Turns Out last-step draft #8 pre-render critic (independent reviewer)
+- Both pre-render fixes hold (figure out of the headline slot and off the left edge; one-group fade, no doubled shoe). DRAFT REVIEW: PASS, cleared for the ONE render; PREMIUM 7.5/7/7, COMPOSITION 7.5, LOCKED 22 of 22, CLIENT NOTES 3 of 3. The red line is the intended wipe edge; the empty headline at 14.4 s is a 5-frame swap like every other; N14 at the limit, kept (sound locked by D5).
