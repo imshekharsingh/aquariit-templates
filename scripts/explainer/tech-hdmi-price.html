@@ -16,7 +16,9 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#eceff0;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 /* ground: graphite with a green-tinted key pool behind the cables (topic key, hue about 165) and the brass key from the upper left */
-#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 380px 420px at 430px 640px,#323d3b 0%,#263030 34%,#1d2324 58%,#121718 80%,#0a0e0f 100%)}
+#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 400px 470px at 430px 660px,#343f3d 0%,#283232 34%,#1f2627 58%,#171d1e 80%,#111617 100%)}
+#sheen{left:-60px;top:620px;width:660px;height:340px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(201,164,118,.13) 0%,rgba(150,158,156,.09) 40%,rgba(60,70,69,.06) 72%,rgba(10,14,15,0) 100%)}
+#rf{left:18px;top:0;width:540px;height:240px;opacity:.11;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.9) 45%,rgba(0,0,0,0) 66%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.9) 45%,rgba(0,0,0,0) 66%)}
 #key{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 300px 230px at 200px 470px,rgba(201,164,118,.17),rgba(201,164,118,0) 100%)}
 #floor{left:-30px;top:420px;width:600px;height:230px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(214,200,178,.26) 0%,rgba(201,164,118,.17) 30%,rgba(120,104,82,.11) 55%,rgba(40,49,48,.06) 78%,rgba(10,14,15,0) 100%)}
 #floorg{left:0;top:0;width:600px;height:230px;border-radius:50%;background:radial-gradient(ellipse 250px 60px at 52% 40%,rgba(236,239,240,.10),rgba(236,239,240,0) 100%);opacity:0}
@@ -82,9 +84,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 <div id="key" class="a"></div>
 <div id="floor" class="a"><div id="floorg" class="a"></div></div>
 <div id="hz" class="a"></div>
+<div id="sheen" class="a"></div>
 </div>
 <div id="Lh" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
 <div id="set" class="a" data-subject style="left:0;top:0;width:540px;height:960px">
+<svg id="rf" class="a" width="540" height="240" viewBox="0 0 540 240"><g transform="translate(0,200) scale(1,-1)"><use href="#cg1"/></g></svg>
 <div id="sh0" class="a shd"></div><div id="sh1" class="a shd"></div>
 <div id="cA" class="a cab"></div>
 <div id="cB" class="a cab"></div>
@@ -1300,7 +1304,7 @@ var PF = (function(){
       '<linearGradient id="' + g + 'M" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#434c4f"/><stop offset=".5" stop-color="#20272a"/><stop offset="1" stop-color="#0e1213"/></linearGradient>' +
       '<linearGradient id="' + g + 'S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f6"/><stop offset=".32" stop-color="#d5dadb"/><stop offset=".62" stop-color="#a4abae"/><stop offset="1" stop-color="#6c7376"/></linearGradient>' +
       '<linearGradient id="' + g + 'K" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f6f6" stop-opacity="0"/><stop offset=".5" stop-color="#f4f6f6" stop-opacity=".9"/><stop offset="1" stop-color="#f4f6f6" stop-opacity="0"/></linearGradient>' +
-      '</defs>';
+      '</defs><g id="cg' + k + '">';
     s += '<g transform="translate(125 60) scale(1.25) translate(-125 -60)">' + tube('M 128 81 A 24 24 0 1 1 128.01 81', 10) + '</g>';   // the coil: the back loop, then the lead, then the front loop
     s += tube(LEAD, 14, 'ld');
     s += '<g transform="translate(125 60) scale(1.25) translate(-125 -60)">' + tube('M 125 89 A 29 29 0 1 1 125.01 89', 11) + '</g>';
@@ -1318,7 +1322,7 @@ var PF = (function(){
     // the signal pulse (line 2): a lit head with a short trail along the lead; green on the certified cable, ink on the other
     var pc = k === 0 ? '#62d286' : '#eceff0';
     s += '<path class="pt" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="6" stroke-linecap="round" opacity="0"/><path class="ph" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="2.5" stroke-linecap="round" opacity="0"/>';
-    s += '</svg>'; return s; }
+    s += '</g></svg>'; return s; }
   function shadowSVG(k){ var g = 's' + k; return '<svg width="540" height="120" viewBox="0 0 540 120" style="position:absolute;left:0;top:0;overflow:visible"><defs><radialGradient id="' + g + '"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".6" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
     '<g class="amb" opacity=".32"><ellipse cx="128" cy="103" rx="62" ry="13" fill="url(#' + g + ')"/><ellipse cx="272" cy="80" rx="178" ry="12" fill="url(#' + g + ')"/></g>' +
     '<g class="con" opacity=".62"><ellipse cx="126" cy="98" rx="48" ry="5" fill="url(#' + g + ')"/><ellipse cx="272" cy="72" rx="156" ry="4.5" fill="url(#' + g + ')"/></g></svg>'; }
@@ -1430,6 +1434,7 @@ var PF = (function(){
     var dim = SE(P(t, A.link, A.link + .5)) * (1 - SE(P(t, A.LS, A.LS + .4)));
     [['cA', 'sh0', A.landA, 46], ['cB', 'sh1', A.landB, 46]].forEach(function(q, k){ var y = dropY(t, q[2], q[3]), br = .5 * Math.sin(TAU * t / 3.4 + k * 1.7) * live;
       $(q[0]).style.transform = 'translateY(' + (ROW[k] - 60 + y + br).toFixed(2) + 'px)';
+      if (k === 1) $('rf').style.transform = 'translateY(' + (ROW[k] - 60 - y - br).toFixed(2) + 'px)';   // the floor reflection mirrors the lower cable (polish, owner chat)
       var hgt = cl(-y / q[3]), sh = $(q[1]); sh.style.transform = 'translateY(' + (ROW[k] - 60) + 'px)';
       sh.querySelector('.con').setAttribute('opacity', (.8 * (1 - hgt)).toFixed(3)); sh.querySelector('.amb').setAttribute('opacity', (.32 * (1 - .6 * hgt)).toFixed(3));
       sh.firstChild.style.transformOrigin = '262px 76px'; sh.firstChild.style.transform = 'scale(' + (1 + .25 * hgt).toFixed(4) + ',' + (1 + .4 * hgt).toFixed(4) + ')';
