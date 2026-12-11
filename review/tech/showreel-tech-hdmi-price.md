@@ -221,3 +221,83 @@ PREFLIGHT-ALL: PASS 2554f849 (showreel-tech-hdmi-price, 44 s)
   On the CI file: B2 1 s diff min 3.75, B4 luma min 59.4 (median 73.1), band under the caption (y 83-95 %) luma 68-69; the "?" never enters the caption band (checked at 9.4-9.85 s at full size).
   PREFLIGHT-ALL PASS 2554f849 (same fingerprint), SAFE ZONE ok, OVERLAP none, BAND clear. 3 fps sheet (real voice): review/tech/showreel-tech-hdmi-price.rescue-sheet-3fps.jpg
 GATE: READY TO RENDER 2554f849 (draft 48726229501 PASS, PREFLIGHT-ALL PASS 2554f849, review-gate passes locally; render not dispatched by the builder; the critic confirms the final MP4)
+
+## CRITIC on FINAL (render 48727294395)
+Independent critic session (built none of this reel; first look at it today). Input: reel-files/showreel-tech-hdmi-price.mp4 (16.45 s, 1080x1920, 60 fps; render
+run 48727294395, config at main f53675b9, Draft 13 PASS 2554f849). Version: the json has no version field; render 1 (b43c5d22) was played and rescued, so this
+is v2. Method: 4 fps sheet of the whole reel at 270 px, 30 fps sheets of 0-6.1 s at 360 px, 60 fps strips of the three headline swaps, full-resolution crops at
+3.70-4.85, 4.25, 4.40, 14.5-15.65 and 15.20 s, luminance read off the frames, ebur128 levels and a 0.1 s RMS envelope. No speech recogniser in this container, so
+words were checked against the caption timing and the level envelope, not by a transcript.
+
+1. Cold read (point 73, written before any brief was opened): "Two HDMI cables look the same but one costs ten times more; only the one with the official Ultra
+   High Speed certified label is proven for 4K at 120 Hz, so scan the label before you buy, because the price tag proves nothing." Card: "the price says nothing, the
+   LABEL does (it is the $4 one that carries it); scan it before you buy." MATCH on the point. One gap: my cold sentence did not register that the cheap $4 cable is the
+   certified one. The 3.5 px leader is thin at 270 px, and the tags are out of frame through the 8.25-11.3 s close-up (see UPGRADES).
+2. 0-6 s, frame by frame at 30 fps (the TEXT CLEAR waiver window): 0-3.6 s clean. Headline, captions, tags and EXAMPLE PRICES all have clear space, and EXAMPLE
+   PRICES clears the reflection at 2.37 s. Real overlaps on the push to the tags:
+   (a) 3.85-4.85 s: the caption plate ("ten" / "ten times" / "ten times more.") sits over the bottom third of the "$40" numerals. At full size, 4.40 s, the plate
+   cuts through the 4 and the 0. This is the price the voice is saying, held for about 1 s. Points 12, 27, 36. BLOCKING.
+   (b) 3.85-4.35 s: the $4 coil's dark outline rises to the headline baseline: about 7 px under PRICE at 3.90 s and 0 px (touching) under TESTED at 4.25 s. No
+   letter is covered, but there is no air (premium-standard: 48 px between headline and hero). Points 21, 62.
+   The rest of 4.9-6.1 s is clean: the card arrives solid from 5.83 s, with its top 34 px+ under TESTED.
+3. "$4 = the certified one": PASS. The card grows from the $4 tag 5.83-6.0 s (67 % wide, centred). The green leader to the $4 coil is drawn 6.4-8.1 s. Measured
+   on the frames: the $4 cable brightens (luma 83 -> 112, 6.6 -> 7.8 s); on "has passed official tests" the $40 tag dims 170 -> 129 (-24 %) and its cable 81 -> 67
+   (7.0 -> 7.8 s). The red "?" sits under the $40 plug from 9.75 s, and NO LABEL = NO PROOF types in beside it 10.0-11.3 s, clear of the caption band (9.85 s:
+   "?" at y 64 %, caption at 70 %).
+4. Known nits:
+   (a) 11.65-11.95 s, "Scan" push: visible at phone size. At 11.70 s the $4 and $40 tags are cut by the left edge ("$40" reads as "0"); at 11.85 s it reads
+   "XAMPLE PRICES". That is 0.3 s, during a camera move (points 22, 52). Not blocking alone; folded into the fix list because a render is needed anyway.
+   (b) 16.03-16.10 s, loop: the plug shells show as flat light-grey boxes with no shading or contacts, for 4-5 frames at 60 fps. Visible only if you look for it,
+   inside the declared loop. Not blocking alone; folded in.
+5. Motion. Headline swaps at 60 fps: 3.98-4.02 s, 8.77-8.80 s and 11.38-11.43 s each show 2-3 frames where the old and new headline read together at about
+   40-50 % ("TEBICE" at 4.00 s), inside the 0.14 s overlap the owner chat set (draft 9). Not raised. No one-frame flashes: the A-B-A detector (270x480 grey)
+   reads band/foot 0 px at 60 fps and 0 px at 30 fps. Frames over 1000 px whole, all camera moves: 3.72-3.75 s (push to the tags), 4.73-4.90 s (pull back),
+   9.80-9.87 s (move to NO LABEL), 11.77-11.90 s (Scan push), 15.8 s (declared loop); max 1066 px (60 fps) and 1321 px (30 fps). ALIVE: a change in every 0.5 s
+   on the 4 fps sheet; no still over 1.5 s.
+6. Measurable targets (direction card). Strike on "ten": PASS (red line 3.47-3.62 s; "ten" caption 3.63 s, voice "ten" about 3.45 s). TESTED whole by 4.2 s:
+   card 3.9 s, MISS 0.3 s; the approved opening fix 5 sets "whole 0.55 s after the strike", so not raised. Keyword cap height 139 px (PRICE and TESTED at 6.0 s;
+   card 180 px+): MISS, but LOCKED 4 size, as at draft 2; not raised. Hero at 1.0 / 8.6 / 15.5 s: x 6-85 % / 1-88 % / 5-95 % with tags and panel, centre y
+   59 / 55 / 55 % (card 56 % wide, 52-55 %): MISS on width and on 1.0 s centre. This is the rescue's approved larger hero (LOCKED 4, owner chat); not raised.
+   Captions: plate top y 70 % (LOCKED 4); words rise at their onsets; key words "ten" red, "certified" / "Scan" green. Labels: EXAMPLE PRICES and the panel keys
+   read 36 px+ class at 1080; the tile text is 18 css. One headline at a time, except the swap frames above.
+7. Sound: -14.0 LUFS integrated, LRA 1.9 LU (Draft 13 true peak -2.4 dBTP). The envelope shows the three lines at 0.5-4.6 s, 5.6-10.4 s and 11.6-15.0 s, with
+   the pauses at 4.6-5.5 s (-28 dB) and 11.1-11.6 s (-30 dB). The last line holds -14 to -17 dB through "nothing" (14.6-15.0 s), then the bed. Last word ends
+   about 15.0 s, 1.45 s before the end (ENDING 1.4 s on Draft 13). By ear: not possible here (no player or recogniser); the levels show no masking dip on "ten",
+   "certified", "Scan" or "nothing".
+8. Ending and loop: payoff panel Nordcable / NC-UHS2 / 2 m ticked 13.3-15.65 s with the $4 cable under it, so the payoff reads. Problem 3: the dropped $40 tag
+   lands with its bottom edge touching or overlapping the top of the caption plate right above "nothing." (15.20 s at full size, 0 px; held 14.8-15.65 s), and
+   falls onto the caption band while "nothing" rises (14.70-14.80 s). Points 21, 27, 35. The protected last word shares its band with a falling object.
+   Loop: first vs last frame mean difference 2.9 (frame to frame 2.5), so the loop is clean apart from nit (b).
+9. LOCKED: 6 of 6 hold (1 facts: no DO NOT SAY item, the unlabelled cable ends on "?"; 2 script: the 40 words in the json are unchanged, af_heart 1.0; 3 HTML
+   seek, noGpu; 4 captions at 70 %, strike on "ten", rib texture, contact shadows; 5 light label with dark ink, green ticks and a 2-layer shadow; 6 green #72cf8e
+   on TESTED / PROVEN / LABEL and red #d56b5f on the strike, "ten" and "?").
+10. 69+5 bar (ground rule 0), on this MP4. FAIL: 12 and 27 (caption on the $40 tag, 3.85-4.85 s), 21 (the falling tag over the caption band, 14.70 s), 22 and 52
+    (tags and EXAMPLE PRICES cut at the left edge, 11.65-11.95 s), 35 (the tag on the caption plate, 15.2 s), 36 (the plate over "$40"), 62 (4.40 s is not a
+    finished poster). Note 37: 139 px cap height, LOCKED 4. PASS: 1-11, 13-20, 23-26, 28-34, 37 (as LOCKED), 38-51, 53-61, 63-74 (45: the $4 certified / $40
+    dropped side by side at 15.4 s; 73: see 1). n/a: 16 (a test clip, not the final).
+11. GOLD (q43) / FINISH (b): the client's favourite (tech mini-ports, 7 Dec) is not in this container, so no fresh strip. Against the draft-2 strip
+    (review/tech/showreel-tech-hdmi-price.critic-d2.jpg), the rescue now has camera framings per line (two-shot, tags 1.8x, plugs 1.4x, panel 1.2x, pull back),
+    which mini-ports had. Still below it on the hero turning (no L3b angle). GOLD: below (no turn of the product; overlaps at 4.4 s and 15.2 s).
+    STOP 7/10 (tags readable at 0.0 s, PRICE whole 0.9 s). REWATCH 7/10 (the strike at 3.47 s answered by LABEL and the dropped $40 tag at 14.8 s).
+
+FINAL REVIEW (critic, 11 Dec): PREMIUM 7 / 6 / 7 /10 (animation t 3.5-4.9 push and strike, t 8.7 pulse and contacts, t 12.4-13.5 scan rows; cleanliness t 4.40
+caption on "$40", t 4.25 coil on TESTED, t 15.20 tag on the caption, t 11.70 tags cut; premium t 6.4-8.1 card + leader + dim, t 13.75 light label on graphite),
+COMPOSITION 6.5/10 (t 4.40 the caption plate sits on the hero in the 1.8x close-up; t 1.0, 9.85, 13.5 hold three clear zones). LOCKED: 6 of 6 hold.
+Cleanliness and composition under 7 = not ready (critic.md premium check, question 0e). What would make it an 8 after the fixes: a 15-25 deg turn of the hero
+between beats, and a $4-is-certified moment that reads without the leader (the $4 tag in frame during 8.25-11.3 s).
+FIX (5 items), one list; render 3 needs the owner chat's yes and a cost estimate (CLAUDE.md money rule):
+1. 3.65-4.90 s, the push to the tags: frame the 1.8x close-up so the $40 tag's lowest pixel sits 48 px+ above the caption plate's top (plate top y 1344 at
+   1080; LOCKED 4 keeps it there), e.g. push 1.6x instead of 1.8x and/or anchor 90-100 px higher. Check at 4.40 s full size: no part of "$40" under the plate.
+   -> Motion designer
+2. Same beat, 3.85-4.35 s: the $4 coil's top outline sits 48 px+ under the headline's lowest pixel (about y 536), for both PRICE and TESTED. One reframe with
+   fix 1: the pair must fit between about y 585 and y 1295. -> Motion designer (framing: Art director)
+3. 14.70-15.65 s: the dropped $40 tag lands with its bottom 24 px+ above the caption plate (bottom at y 1320 or less) or lands right of the plate (left edge at
+   x 720 or more at 1080). It never crosses the caption band while "proves nothing." rises. -> Motion designer
+4. 11.65-11.95 s, the Scan push: the $4 / $40 tags and EXAMPLE PRICES stay 32 px+ inside the left edge on every frame (or re-enter only after the push settles).
+   -> Motion designer
+5. 16.03-16.10 s, the loop: the plug shells keep their gradient and contact slots while they scale back (no flat grey box on any frame). -> Motion designer
+UPGRADES: HIGH: covered by fixes 1-3 (no other HIGH). MED: keep a small $4 / $40 tag tip in frame during the 8.25-11.3 s plugs close-up, so "the certified one
+= $4" survives the cut (cold read gap). LOW: one 15-25 deg turn of the hero between beats (L3b), the move mini-ports has.
+ENHANCE: on "the certified one" (6.1 s) let the $4 price tag itself flash the green tick, not only the leader, so the twist (the cheap one is the proven one) lands at 270 px.
+Hand-off to the Producer: NOT READY on v2. The client is most likely to react to the caption cutting through "$40" at 4.4 s.
+CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a second at 3.9-4.9 s, the cable touches the headline at 4.2 s, and the dropped tag sits on the last caption at 14.8-15.6 s. Detail: points 12, 21, 27, 35, 36, 62; fix list above (5 items, all Motion designer); LOCKED 6 of 6 hold.
