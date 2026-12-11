@@ -18,6 +18,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'showreel'))
 from pop import pop_check
+from alive import alive_check   # ALIVE ENTRANCE / HOLD LIFE / REACT (11 Dec 2026): report-only for 3 reels, then hard (scripts/qa/alive.py)
 from oqa_waivers import WAIVED, load_waivers, waive
 import harmony   # HARMONY (10 Dec 2026, design/colour-system.md section 6): colour in OKLCH against the reel's palette
 from voicecheck import words as vwords, plain   # the same word split as the voice check (digits spelled as Kokoro says them)
@@ -55,6 +56,9 @@ FB = {   # the owner-feedback.md lines each check guards
     'elements': '16 Nov Turns Out Liberty arm "elements are few and are spread ... through the whole video. We should design it such that there are more elements to show on screen as the storyline moves forward"',
     'reuse': '16 Nov Turns Out Liberty arm (one photo used 3 times; "elements are few")',
     'cover': '16 Nov Turns Out "I used to have reel cover element in video itself ... we should have that back so that people understand what is it about from profile grid, no add-on cover"',
+    'alive entrance': '11 Dec popcorn draft passed POP, DEAD and ELEMENTS: "Not yet: object is not flowing in" (info line; the strict test is PA.problems in the scene)',
+    'alive hold life': '11 Dec client "the detailing is an initial miss; things coming alive should be default" (the hero core still for over 1.5 s)',
+    'alive react': '11 Dec client "I see the motion missing" (the picture changes within 0.3 s of each key word)',
     'pop': '4 Dec web showreel-59-label "the code tile just pops in like a black patch, it doesn\'t flow in or animate well" (a card, tile or panel must ease in, with a soft shadow)',
     'flicker': '27 Nov tech 2.5D test "cards glitched at many moments" (flicker, pop, jump between frames; zero tolerance)',
     'licence': '14 Nov "yes to free real images" (design/safety.md: PD / CC0 / CC BY only, licence and source per file, CC BY credited)',
@@ -1285,7 +1289,8 @@ def main():
     elif ch == 'tech': hero_check(F, fps, mp4)
     else: line('HERO', 'SKIP', 'tech only')
     G = frames(mp4, fps, 135, 240, gray=True); del F
-    pop_check(frames(mp4, 30, 135, 240, gray=True), 30, line)   # POP: 30 fps, every channel (the owner's "flows in": 80%+ of an element's change in 2 frames is a pop)
+    pop_check(frames(mp4, 30, 135, 240, gray=True), 30, line)
+    alive_check(mp4, c, line)   # ALIVE: the stricter pass after POP, DEAD and ELEMENTS passed the popcorn draft (client 11 Dec: "object is not flowing in")   # POP: 30 fps, every channel (the owner's "flows in": 80%+ of an element's change in 2 frames is a pop)
     variety_check(mp4, qa.get('subs') or T['subs'][ch])
     look_check(mp4, 'tech3d' if look3d else ch, name)
     numbers_check(mp4, text, heard, qa.get('subs') or T['subs'][ch])

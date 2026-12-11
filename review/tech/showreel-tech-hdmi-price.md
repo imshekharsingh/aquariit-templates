@@ -328,7 +328,6 @@ CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a secon
   Known: the $4 naming has a 0.5 s gap at about 9.6-10.1 s (the tile steps out for the NO LABEL framing before the chip lands; the green-lit $4 plug is the subject then).
   Stills: review/tech/showreel-tech-hdmi-price.hero-open-0.5s.jpg, review/tech/showreel-tech-hdmi-price.hero-plug-closeup.jpg; sheet: review/tech/showreel-tech-hdmi-price.rescue-sheet-3fps.jpg
 GATE: READY TO RENDER 30902307 (draft 48739705749 PASS, PREFLIGHT-ALL PASS 30902307; render 3 is the owner chat's, on the client's yes; a fresh critic confirms the final)
-PREFLIGHT-ALL: PASS 0a2573e8 (showreel-tech-hdmi-price, 46 s)
 
 ## PLUG FACE pass (owner chat, new session, on the draft 17 stills: "a cable plug, yes; HDMI about 50/50; reads as USB or mini")
 - The face: a thin dark tongue inside a thin-rimmed cavity with 19 fine gold contacts in two staggered rows (10 + 9); the green signal lights them in pairs. The 5 chunky blocks are gone.
@@ -462,3 +461,12 @@ ENHANCE (next tech reel): a giant word or the big plug face on frame 0, and one 
 Render 4 needs the owner chat's yes and a cost estimate (CLAUDE.md money rule); the 21:00 IST hold rule applies.
 Hand-off to the Producer: NOT READY on v3. The 5 earlier fixes hold and the plug now reads as HDMI. The client is most likely to see the see-through "$40" lying on the plug during "proves nothing." (15.2 s).
 CRITIC: NOT READY (v3): the dropped $40 tag lies see-through on top of the $40 plug during the last line (14.6-15.6 s), the loop jumbles the cables at 15.7-16.2 s, and the price tags fade out and back in during the Scan push (11.0-12.0 s). Detail: points 21, 22, 47, 52, 0d, F9 and rules-tech T3b; fix list above (3 items, Motion designer); CLIENT NOTES 1 of 1 hold; LOCKED 6 of 6 hold.
+PREFLIGHT-ALL: PASS 464da33a (showreel-tech-hdmi-price, 55 s)
+
+## RENDER 4 fixes (critic on render 3: NOT READY v3; client yes on render 4, owner chat 11 Dec)
+- 1 the dropped $40 tag lands on the floor right of the caption plate (x 362-460 css, top 656: 14 px under the $40 plug, right of the widest last-line plate at 349), opaque and dimmed by darkening (brightness 0.7), never see-through.
+- 2 the loop: the $40 tag goes back onto its coil first (LS - 0.45 to LS + 0.05), then the cables roll in; the plug yaw is capped at 76 deg, so the plugs always point right out of their coils (no swing out of the left edge).
+- 3 no object cross-fades (rules-tech T3b): the tags and EXAMPLE PRICES slide out left as the camera pushes into the $4 close-up and slide back onto their coils once the Scan push has settled (the tile and the chip carry "$4" meanwhile);
+  the $40 cable slides out below during the push-in, waits just under the frame through the pull back (only the camera moves it), then rises into place; the "?" and NO LABEL land after it, and leave as "Scan" starts (cavOut = morph - 0.1).
+- Learned: a slide added on top of a camera move doubles an object's speed and strobes its edges (A-B-A 27 at 9.4 s); move objects while the camera holds, or let the camera carry them.
+- Local: PREFLIGHT-ALL PASS 464da33a, flicker 2.7 / jump 3.5, B2 3.70, B4 min 59.7, H4 0.66 / H6 0.24, SAFE ZONE ok, OVERLAP none, BAND clear.

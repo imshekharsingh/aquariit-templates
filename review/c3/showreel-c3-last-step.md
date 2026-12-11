@@ -3,7 +3,7 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: v6 (client YES to the extra render): critic v5 fixes 1-3 + grey on grey; draft #2 DRAFT: PASS 0b63c04a (CI run 48750941537) is in the app; the builder has stopped. postOn 2026-12-12.
+STEP: v7 (client YES to one more render): critic v6 fixes 1-5; next draft in the app, then the owner chat's grade and render. postOn 2026-12-12.
 NEXT: owner chat: grade draft #2 and dispatch the one render; then an independent critic session on the final (started by the owner chat).
 TRIED AND REJECTED: a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 ## CLIENT
@@ -287,7 +287,6 @@ FIX (3 items), for the next render (the 6th: the owner chat asks the client firs
 3. Ending: "anymore" ends 16.80 s and the reel runs to 19.25 s (2.45 s). Bring the end to 1.5 s or less after the word: DUR about 18.25 s with the outro moved up 1.0 s (sweep 16.95 s, end line held 0.8 s+, loop wipe 17.40 s, hook back 17.63 s), loop last -> frame 0 kept at 1.5 or less -> Motion designer (DUR in the config: Gatekeeper re-proves ENDING, PACE and the loop)
 Not fixes (note for the builder): add the 10-12 px 2-3 frame camera jolt on the 5.83 s impact if it is cheap; remove the grey tab at the tread strip's left end in the loupe (x 475-500, y 882-892, 12.5-13.3 s).
 CRITIC: NOT READY (v5): the fix wipe at 9 s is over in 0.30 s (the channel rule asks 0.40-0.50 s), one frame at 8.93 s shows two headlines on top of each other, and the reel runs 2.45 s past its last word. Detail: fixes 1-6 of the previous critic all hold (fall 5.40-5.83 s with impact 0.07 s before "fall"; loupe dimension 186 px = 17 % of the width; floor 35-42 with +6-11 joints; loop 1.21 vs 1.23; headline gap 0.07 s; "looks like" 3.0x); LOCKED 15 of 15; 78 points 74 PASS / 3 FAIL (9, 40, 50, one frame) / 1 n/a; ledger C-TOP-4 and C-TOP-10 missed; "anymore" 11-22 dB over the bed, PASS; PREMIUM 7.5/7/7, COMPOSITION 7.5; fixes 1-3 above, plus one owner-chat ruling on grey vs sand stone.
-PREFLIGHT-ALL: PASS 0b63c04a (showreel-c3-last-step, 32 s)
 
 ## Builder: v6 fixes (Fri 11 Dec; client YES to the extra render, owner chat GO: critic v5 fixes 1-3 plus fix 4)
 1. Fix wipe: the pencil line travels 0.45 s from "contrasting" on a sine ease (peak step about 57 css px = 10.6 % of the width a frame; was inOut3, 216 px steps).
@@ -332,3 +331,13 @@ FIX (5 items), one list; all picture, the voice and sound unchanged:
 Cost note for the owner chat: all five need new frames, i.e. a 7th render (the money rule: ask the client first, with a cost). Fixes 1-4 are small; fix 5 is a framing change inside the loupe.
 ENHANCE: open on the shoe already mid-air over the last tread at frame 0 (the misstep half-happened), so the first frame is a moment, not a set-up.
 CRITIC: NOT READY (v6): the 8.93 s doubled headline is still there (v5 fix 2 did not hold: it is the headline pair, not the card); the hook letters collide at 0-3.1 s and on the loop; headlines sit on the grid ruler; the wipe is 0.37 s and 3 frames early; the loupe opens on a mostly empty black disc. Fixes 1 (ending) and the step size hold; LOCKED 15 of 15; points 72 PASS / 5 FAIL / 1 n/a; PREMIUM 7.5/6.5/7, COMPOSITION 7.
+PREFLIGHT-ALL: PASS dc7376fe (showreel-c3-last-step, 44 s)
+
+## Builder: v7 fixes (Fri 11 Dec; client YES to one more render, owner chat GO: the critic v6 list)
+1. Headline swaps: every headline is at 0 one frame (0.04 s) before the next starts to draw (ko over l1-0.17 to l1-0.04, ki from l1). Scan at 30 fps over the whole reel (hook, every headline, the end line, the card outside its England pair): one text in the slot on every frame.
+2. Hook stack: ink gaps 8 css px (16 px at 1080) between "Sometimes the last step" (ink 135-176), "looks like" (184-282) and "the floor." (290-323); "looks like" 128 px = 3.05x the 42 px words; stack inside the top safe zone (SAFE ZONE ok). End line: "Now the last step" ink to 176, "can't hide." from 186. The camera keeps the stair top 16+ css px below the hook.
+3. Grid ruler: the drafting sheet's tick ruler and its top line are gone, and the sheet's top edge fades in over 22 % of its height, so no line or tick runs under "the floor." or "No edge." at any camera position.
+4. Wipe: starts on the frame "contrasting" lights (the caption onset, ceil((at + lead) x 30) / 30); sine ease over 0.55 s, visible x 0 -> 540 for 0.47 s (local 30 fps), largest step 52.9 css px = 9.8 % of the width; each strip flashes as the line reaches it (0.075 s apart).
+5. Loupe: disc 340 css px; the section fills about 40 % of it from the moment it opens; a faint wall grid in the air side; the light lozenge removed; the inner thin ring removed so the riser tag has clear air (both "55 mm" tags 29-30 css px, clear of the stone edge and the rim).
+Local: SLOT scan clean; stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; HARMONY PASS (H4 0.65, H6 0.25); loop last -> frame 0 0.68 against a 1.17 step; PREFLIGHT-ALL PASS dc7376fe. Sheet review/c3/showreel-c3-last-step.v7-sheet.jpg; full-size key frames review/c3/showreel-c3-last-step.v7-key.png (1.5 s hook stack, 13.0 s loupe).
+

@@ -8,6 +8,10 @@ description: 'Builder step after every Draft: put the draft video in the app, te
 Why: the client cannot judge motion from stills, and no model here can watch video in real time or hear sound. The client's 10 seconds on the DRAFT VIDEO on a phone is
 the strongest check we have (design/draft-check.md). The gate that enforces it before the render: design/client-gate.md (scripts/client-gate.mjs). Hand-overs: studio-handover.
 
+## Before the client sees it: the anchor strip (11 Dec 2026, design/anchor-lazy-v3.md)
+Run `node scripts/qa/anchor-strip.mjs <draft.mp4> --keys <key-word times>` on your own draft first and tick the checklist it prints: any item below web 65-lazy-v3 is yours to fix before you
+report. The owner chat grades the same way with a gut score (lazy-v3 = 8/10; below 8 goes back to the builder, design/draft-check.md).
+
 ## After each Draft that PASSES (the scripts first, the client second)
 1. The Draft workflow uploads the 540x960 MP4 itself (step "Draft video to the app"). Check its summary line: `draft #<n> of <name> is in the app`.
    If the line is missing or the upload failed: `node scripts/draft-upload.mjs <name> <file.mp4>` (download the artifact `draft` with `gh run download`; tech reels:
