@@ -21,6 +21,7 @@ CURRENT DRAFT: #5
 ## LOCKED
 - CLIENT D5 (Good, 11 Dec): everything in draft #5 is approved as it stands: motion, story, the two-legged figure, timings, script, voice and sound. Draft #6 changes colour only.
 - LOOK C (client, 11 Dec): C Burgundy theatre palette; the floor still reads as a lit floor (luma 35-45, visible joints), the strips clearly contrast with the grey stone, HARMONY passes without a waiver. It replaces reviewer lock 8 (Spruce and saffron). The alert is set at #f0856a (same hue as #ff7a59, chroma cut from 0.17 to 0.14) because #ff7a59 in the 128 px headlines fails HARMONY H2 (p99 0.173, cap 0.15).
+- owner chat 11 Dec: H5 band for the client's Burgundy look (recalibration, not a waiver): look c3-burgundy, H5 0.035-0.095 (harmony.LOOKS, colour-system section 6); every other HARMONY line unchanged.
 - CLIENT D3: going down the stairs shows two legs, right and left, landing on alternate steps with the knee bending and the hip dropping; never one leg hopping.
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
 
@@ -400,7 +401,6 @@ CLIENT D3 (Feedback #12, verbatim): "DRAFT showreel-c3-last-step #3: Not yet: Ca
 - Also: the returning hook rises from below (SAFE ZONE at 17.5 s).
 Local: SLOT, PILL, FEET scans clean; stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; HARMONY PASS (H4 0.65, H6 0.25); PREFLIGHT-ALL PASS ab655557. Sheet review/c3/showreel-c3-last-step.d4-sheet.jpg; gait at full size review/c3/showreel-c3-last-step.d4-gait.png (1.5 / 15.0 / 15.4 s).
 Draft #4 (CI run 48767804133): DRAFT: PASS ab655557 (real voice). 15 pass, 0 fail; PACE 2.59; ENDING 1.6 s; HARMONY PASS (H4 0.66, H6 0.28); POP, DEAD PASS; WARN LICENCE, FLICKER (9.33-9.53 wipe, 15.33, 16.50-16.60), N14 (hits +6.6 dB over the bed, rule 6.5: the new footstep clicks), N5, N4. In the app: "draft #4 of showreel-c3-last-step is in the app". Owner chat 68/81, SENT BACK; PLAN D5 in the card.
-PREFLIGHT-ALL: PASS de2f01cc (showreel-c3-last-step, 55 s)
 
 ## Builder: draft #5 (Fri 11 Dec; owner chat GO on PLAN D5, cap +$10)
 1. One body: a trouser seat with a belt line spans both hip joints; a shirt rises from it and fades out above the waist; both thighs hang from that one hip (the near and far hip joints sit half the leg-depth gap apart).
@@ -410,3 +410,4 @@ PREFLIGHT-ALL: PASS de2f01cc (showreel-c3-last-step, 55 s)
 5. Kept: CLIENT D3 alternating gait, critic v7 fixes 1-5 (SLOT, PILL, FEET scans clean; "?" 35 px clear), LOCKED list, HARMONY PASS without a waiver (H4 0.65). Loop last -> frame 0 0.47 against a 1.12 step. Stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; PREFLIGHT-ALL PASS de2f01cc.
 Sheet review/c3/showreel-c3-last-step.d5-sheet.jpg; the body at 0.8 / 7.5 / 11.0 / 15.1 s review/c3/showreel-c3-last-step.d5-body.png.
 Draft #5 (CI run 48774539564): DRAFT: PASS de2f01cc (real voice). 16 pass, 0 fail; ENDING 1.6 s; HARMONY PASS (H4 0.66, H6 0.28); WARN LICENCE, FLICKER (5.63, 9.33-9.53, 11.67-11.77 at 25.8: the climbing feet inside the push-in), SCRIPT (the new SCRIPT: TIMED line format), N5, N4. In the app: "draft #5 of showreel-c3-last-step is in the app". Builder stops.
+PREFLIGHT-ALL: PASS 2fe304bf (showreel-c3-last-step, 50 s)

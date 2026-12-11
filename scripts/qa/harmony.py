@@ -8,13 +8,13 @@ design/colour-system.md section 4 (CHANNEL below). Lines (numbers from the study
   H2 chroma cap  frame p99 C 0.15 or less and C over 0.15 on 2 % or less of the frame (the 90th percentile over the samples)
   H3 colour      pixels C 0.06+ at least 1 % of the frame (median): no drained frames (the old VIBRANCY floor)
   H4 value       L p95 - p5 at least 0.60 (median)
-  H5 ground      the 8 % border band has median C 0.006-0.035 (median); a reel on a coloured-ground palette sets qa.harmony.h5 = [lo, hi] (0.006-0.10)
+  H5 ground      the 8 % border band has median C 0.006-0.035 (median); a client-chosen look in LOOKS (named in qa.palette.look) has its own band
   H6 separation  hero box (inset 1/5) vs a 15 px ring: L gap 0.15+ or OKLab distance 0.12+ (median; GRADE's method)
   H7 light       highlight (top 10 % L) and shadow (bottom 30 % L) tilt each C 0.010+, 120+ deg apart: WARN in the text only, never a FAIL
                  (design/open-items.md: the owner chat decides on 24 Dec 2026 whether it becomes a FAIL)
-Stills: python3 scripts/qa/harmony.py <web|tech|c3> img.png [img2.jpg ...] [--palette '{"lead": "#5d98f0"}'] [--box l,t,r,b (CSS px, 540 wide)] [--h5 lo,hi]
+Stills: python3 scripts/qa/harmony.py <web|tech|c3> img.png [img2.jpg ...] [--palette '{"lead": "#5d98f0"}'] [--box l,t,r,b (CSS px, 540 wide)]
 Needs numpy and Pillow (stills only)."""
-import json, sys
+import json, re, sys
 import numpy as np
 
 M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]], np.float32)
@@ -59,7 +59,7 @@ def palette_hues(pal):
     hs = []
     for v in pal.values():
         for x in (v if isinstance(v, list) else [v]):
-            if isinstance(x, str) and len(x.lstrip('#')) == 6:
+            if isinstance(x, str) and re.fullmatch(r'#?[0-9a-fA-F]{6}', x):
                 _, C, h = lch(np.array(hexrgb(x), np.float32))
                 if float(C) >= H['pal_c']: hs.append(float(h))
     return hs
@@ -94,19 +94,24 @@ def measure(f, hues, box=None, css_w=540):
     return r
 
 
-def h5_range(h5=None):
-    """H5 band: the default, or a reel's chosen-palette range from its config qa.harmony.h5 = [lo, hi] (owner chat ruling 11 Dec 2026,
-    design/colour-system.md section 6: a coloured ground such as Turns Out C Burgundy theatre, C 0.052-0.094); kept inside 0.006-0.10 so a
-    grey or a neon ground still fails"""
-    if not h5: return H['h5_lo'], H['h5_hi']
-    lo, hi = float(h5[0]), float(h5[1])
-    if not (H['h5_lo'] <= lo < hi <= .10): raise ValueError(f'qa.harmony.h5 {h5}: needs {H["h5_lo"]} <= lo < hi <= 0.10')
-    return lo, hi
+# H5 bands of named looks (owner chat ruling 11 Dec 2026, design/colour-system.md section 6). ONLY a look the client chose may be added here
+# (a coloured ground the default band cannot hold); a reel names its look in qa.palette.look; no look named = the default band, unchanged.
+# A recalibration for that look, not a waiver: a grey or a neon ground still fails.
+LOOKS = {
+    'c3-burgundy': {'h5': (.035, .095), 'why': 'Turns Out C Burgundy theatre (client 11 Dec): ground #2a0b12 -> #45131f, C 0.052-0.094; board C 0.071'},
+}
 
 
-def judge(samples, h5=None):
+def h5_range(look=None):
+    """(lo, hi) for H5: the named look's band, or the default; an unknown look name is an error, never a silent default"""
+    if not look: return H['h5_lo'], H['h5_hi']
+    if look not in LOOKS: raise ValueError(f'qa.palette.look "{look}" is not in harmony.LOOKS (only client-chosen looks are listed)')
+    return LOOKS[look]['h5']
+
+
+def judge(samples, look=None):
     """list of measure() dicts -> (status PASS|FAIL|WARN, message, details dict)"""
-    n = len(samples); h5lo, h5hi = h5_range(h5)
+    n = len(samples); h5lo, h5hi = h5_range(look)
     h1s = [s['h1'] for s in samples if s['h1'] is not None]
     h1 = sum(x >= H['h1_share'] for x in h1s) / len(h1s) if h1s else 1.0
     p99 = float(np.percentile([s['p99'] for s in samples], H['h2_q'])); over = float(np.percentile([s['over'] for s in samples], H['h2_q']))
@@ -141,18 +146,18 @@ def boxes_at(rows, k, fps):
     t = k / fps; best = min(rows, key=lambda r: abs(r[0] - t)); return best[1:] if abs(best[0] - t) <= .5 else None
 
 
-def check_frames(F, fps, pal, rows=None, css_w=540, h5=None):
+def check_frames(F, fps, pal, rows=None, css_w=540):
     hues = palette_hues(pal); step = max(1, int(round(fps * .5)))
-    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w) for k in range(0, len(F), step)], h5)
+    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w) for k in range(0, len(F), step)], pal.get('look'))
 
 
-def check_stills(imgs, pal, box=None, h5=None):
+def check_stills(imgs, pal, box=None):
     hues = palette_hues(pal)
     if isinstance(imgs[0], str):   # file paths need Pillow; arrays (the test's fixtures) do not (the pipeline runner has numpy only)
         from PIL import Image
         imgs = [np.asarray(Image.open(p).convert('RGB').resize((270, 480), Image.BOX)) for p in imgs]
     F = imgs
-    return judge([measure(f, hues, box) for f in F], h5)
+    return judge([measure(f, hues, box) for f in F], pal.get('look'))
 
 
 if __name__ == '__main__':
@@ -160,7 +165,6 @@ if __name__ == '__main__':
     if len(a) < 2 or a[0] not in CHANNEL: print(__doc__); sys.exit(2)
     pal = json.loads(a[a.index('--palette') + 1]) if '--palette' in a else CHANNEL[a[0]]
     box = [float(x) for x in a[a.index('--box') + 1].split(',')] if '--box' in a else None
-    h5 = [float(x) for x in a[a.index('--h5') + 1].split(',')] if '--h5' in a else None
-    imgs = [x for i, x in enumerate(a[1:], 1) if not x.startswith('--') and a[i - 1] not in ('--palette', '--box', '--h5')]
-    st, msg, _ = check_stills(imgs, pal, box, h5)
+    imgs = [x for i, x in enumerate(a[1:], 1) if not x.startswith('--') and a[i - 1] not in ('--palette', '--box')]
+    st, msg, _ = check_stills(imgs, pal, box)
     print(f'HARMONY: {st} ({msg})'); sys.exit(1 if st == 'FAIL' else 0)
