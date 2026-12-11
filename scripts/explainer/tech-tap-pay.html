@@ -13,7 +13,7 @@
    Every frame is a pure function of t; the last frame is frame 0. Units: css px on a 540 x 960 stage (x2 at 1080). */
 :root{--f:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#ecb874;--al:#cf6e63;--ink:#f1eee8}
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#0d0c0b;color:#f1eee8;font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{width:540px;height:960px;overflow:hidden;background:#110d09;color:#f1eee8;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #scene{left:0;top:0;width:540px;height:960px}
 #hl{left:31px;top:112px;width:490px;height:160px}
@@ -1333,7 +1333,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
-    bg.addColorStop(0, '#29231d'); bg.addColorStop(.42, '#171411'); bg.addColorStop(1, '#0b0a09'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+    // draft #4: the edge a touch warmer (HARMONY H5 0.004 with the bigger hero, draft 7; same values, ground C 0.011)
+    bg.addColorStop(0, '#29231d'); bg.addColorStop(.42, '#1a1510'); bg.addColorStop(1, '#110d09'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
     var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(242,184,102,0.15)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960);
     // the back layer: a faint floor line grid that slides with the camera at 0.4 (depth on every pan)
@@ -1380,8 +1381,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       if (cg > .01) { g.save(); g.shadowColor = rgba(KEY, .95 * cg); g.shadowBlur = 18 * cg; spiralLine(); g.strokeStyle = 'rgba(255,214,140,' + (.9 * cg * xr) + ')'; g.lineWidth = 4.6; g.stroke();
         spiralLine(); g.shadowBlur = 0; g.strokeStyle = 'rgba(255,248,225,' + (.8 * cg * xr) + ')'; g.lineWidth = 1.6; g.stroke(); g.restore(); }
       // current: bright pulses running along the wire, inward to the chip
-      var cur = A.cur || 0; if (cur > .01) { g.save(); g.setLineDash([26, SPIRAL.len / 6 - 26]); g.lineDashOffset = -t * 300; spiralLine();
-        g.shadowColor = rgba(KEY, .9); g.shadowBlur = 10; g.strokeStyle = 'rgba(255,246,220,' + (.95 * cur * xr) + ')'; g.lineWidth = 4.4; g.stroke(); g.restore(); } }
+      var cur = A.cur || 0; if (cur > .01) { g.save(); g.setLineDash([60, SPIRAL.len / 6 - 60]); g.lineDashOffset = -t * 160; spiralLine();   // draft #4: a longer, slower pulse whose glow fades in with it (FLICKER 4.90 s, draft 7)
+        g.shadowColor = rgba(KEY, .9 * cur * xr); g.shadowBlur = 10; g.strokeStyle = 'rgba(255,246,220,' + (.95 * cur * xr) + ')'; g.lineWidth = 4.4; g.stroke(); g.restore(); } }
     g.restore();
     rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,240,215,0.30)'; g.lineWidth = 1.6; g.stroke();
     // rim light on the card's word (one at a time; outside the edge, never over its text)
@@ -1567,12 +1568,12 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       { t: .05, d: A.tap + .3, x: 270, y: 512, z: 1.04 * ZB, e: SE },
       { t: A.bat - .15, d: .6, x: 285, y: 650, z: 1.75 * ZB / 1.2, e: IO },             // draft #4 (fix 2): a second framing, a push onto the card on 'battery' for the x-ray (the card framed high, clear of the caption)
       { t: A.tap - .55, d: .55, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
-      { t: A.field - .3, d: 1.4, x: 262, y: 560, z: 1.32 * ZB, e: IO },                       // push in on the card as the field reaches it
+      { t: A.field - .3, d: 1.6, x: 266, y: 556, z: 1.36, e: IO }   /* draft #4: a gentler push (at x1.58 the coil's parallel wires moved half their spacing a frame and strobed: FLICKER 4.90 s, draft 7) */,                       // push in on the card as the field reaches it
       { t: A.dive, d: A.DD, x: cw.x, y: cw.y - 2 + 70 / 6.4, e: IO, z: 6.4 },                      // the dive to the chip (declared pushThrough)
       { t: A.go, d: .75, x: cw.x + 70, y: 530, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
       { t: A.go + .55, d: .9, x: BANK.x, y: 500, z: ZB, e: IO },                       // then follow the code to the bank, now close beside the terminal (declared)
       { t: A.ret - .05, d: A.RD + .1, x: 282, y: 505, z: ZB, e: IO },                  // follow the tick back to the terminal (declared)
-      { t: A.cp - .25, d: 1.15, x: BANK.x - 40, y: 516, z: 1.08 * ZB, e: IO },                // back to the bank for the copy (declared)
+      { t: A.cp - .25, d: 1.15, x: BANK.x - 30, y: 516, z: 1.08 * 1.1, e: IO }   /* draft #4: x1.1, not x1.2 (the bank's right end crossed the edge, EDGES draft 7) */,                // back to the bank for the copy (declared)
       { t: A.LS, d: DUR - A.LS, x: 270, y: 520, z: ZB, e: IO }                          // the loop home (declared)
     ];
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
@@ -1612,7 +1613,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.xr = SE(P(t, A.bat, A.bat + .55)) * (1 - SE(P(t, A.LS, A.LS + .8)));
     A.fieldK = SE(P(t, A.field - .1, A.field + .4)) * (1 - SE(P(t, A.dive + .6, A.dive + 1.2))) + .25 * SE(P(t, A.LS, DUR));
     var inRange = SE(P(t, A.tap - .1, A.tap + .2)) * (1 - SE(P(t, A.LS, A.LS + .5)));
-    A.coil = cl(coilPulse(t) * (.35 + .65 * (A.fieldK || 0)) * inRange * 1.1);
+    // draft #4: the coil's glow is smoothed over 0.2 s (two ring hits close together made it dip for one frame while its wires moved: FLICKER 4.90 s, draft 7)
+    A.coil = cl((coilPulse(t - .1) + coilPulse(t - .05) + coilPulse(t) + coilPulse(t + .05) + coilPulse(t + .1)) / 5 * (.35 + .65 * (A.fieldK || 0)) * inRange * 1.1);
     A.cur = SE(P(t, A.cur0, A.cur0 + .3)) * (1 - SE(P(t, A.wake + .5, A.wake + .9)));
     A.chipWake = Math.max(bump(t, A.wake, .7), .35 * SE(P(t, A.wake, A.wake + .5)) * (1 - SE(P(t, A.go, A.go + .5))));
     A.pads = [0, 3, 1, 4, 2, 5, 6, 7].map(function(n, i){ return bump(t, A.ans + .09 * i, .45); }).map(function(v, i, arr2){ return arr2[[0, 2, 4, 1, 3, 5, 6, 7][i]]; });
@@ -1658,9 +1660,9 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       g.strokeStyle = '#2a0f0c'; g.lineWidth = R * .2; g.lineCap = 'round'; g.beginPath(); g.moveTo(xs.x - R * .35, xs.y - R * .35); g.lineTo(xs.x + R * .35, xs.y + R * .35); g.moveTo(xs.x + R * .35, xs.y - R * .35); g.lineTo(xs.x - R * .35, xs.y + R * .35); g.stroke(); g.restore(); }
     // the side edges stay clean in the close views (EDGES: nothing on the outer border)
     var ef = SE(P(Math.log(z), Math.log(2), Math.log(5))); if (ef > .01) [0, 1].forEach(function(r2){ var gr = g.createLinearGradient(r2 ? 540 : 0, 0, r2 ? 506 : 34, 0);
-      gr.addColorStop(0, 'rgba(13,12,11,' + ef + ')'); gr.addColorStop(.35, 'rgba(13,12,11,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
+      gr.addColorStop(0, 'rgba(17,13,9,' + ef + ')'); gr.addColorStop(.35, 'rgba(17,13,9,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(17,13,9,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
     // the scrim under the headline: in the close views the world sinks into the dark above 300 (no text over the hero)
-    var tsK = SE(P(Math.log(z / ZB), Math.log(1.06), Math.log(1.2))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
+    var tsK = SE(P(Math.log(z / ZB), Math.log(1.06), Math.log(1.2))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(17,13,9,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(17,13,9,' + tsK + ')'); sc1.addColorStop(1, 'rgba(17,13,9,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
     // the scrim under the caption band: the terminal's keypad sinks into the dark below 690 (D6)
     // draft #4 (fix 1): no caption-band scrim; the caption sits on its own solid plate and the picture runs into the lower third
     // the subject box follows the hero (HARMONY H6): card + terminal, then the chip, then the bank
