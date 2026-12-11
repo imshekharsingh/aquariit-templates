@@ -3677,3 +3677,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - Turns Out last-step draft #7 in the app (builder, new account)
 - Owner chat sent #6 back (gut 7: burgundy floor vs "grey floors"). #7: floor plane stone grey matched to the stair (lit, luma 38-42, joints visible), trousers +10 % value; colour only. DRAFT: PASS fe33f0fe, run 48788437896, HARMONY PASS (H5 0.048, look c3-burgundy). In the app as draft #7.
+
+## 11 Dec 2026 - Turns Out last-step back to draft #5 colours (builder, new account)
+- Client on #7: "Not yet: Colour is still not right, we need to continue with what we had on it, not any from A or B or C". Scene and config restored from the #5 commit; PREFLIGHT-ALL PASS de2f01cc (= draft #5's DRAFT: PASS); review gate passes locally. No new draft. CLIENT D7 + LOCKED written.
+- Lesson: a client "Good" on a draft covers its colours too; a new palette on a Good reel needs the client to see it beside the Good draft before any build.
