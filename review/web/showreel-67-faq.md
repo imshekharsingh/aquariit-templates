@@ -2,9 +2,9 @@
 
 WAIVED: HUE (owner chat session_01AYvWRhykdyMDYDGccKVe5a, 11 Dec: same reason as 66-focus; the locked web floor (W-F) sets a sand hero, so the main hue repeats; this reel's own accent, the focus-blue tags and pulse with terracotta on the fault, must carry it. HARMONY must still pass.)
 
-IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with five sand question rows.
+IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with four big sand question rows (draft #2; five small rows on draft #1).
 STEP: draft #2 built from the plan (owner chat GO, 11 Dec); CI draft running.
-NEXT: a new go from the owner chat for draft #2 (cost to be asked); then build the plan below, one draft into the app.
+NEXT: draft #2 into the app, report to the owner chat, stop.
 TRIED AND REJECTED: one small 5-row FAQ panel in the top half for 19 s (owner chat grade draft #1: lower half empty, rows unreadable on a phone) | the finger as a stick from the right edge (owner chat: a hand from the bottom corner) | line 2 "Open a few, and you lose your place." (draft #1 read it at 4.94 w/s: a run of short words at the start) | the swap that folds an answer far above the opened one (every row between shifts: OQA CALM) | hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
 ## CLIENT
 CURRENT DRAFT: #1

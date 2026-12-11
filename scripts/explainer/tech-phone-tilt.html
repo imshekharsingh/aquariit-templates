@@ -1237,6 +1237,7 @@ var PF = (function(){
     g.save(); rr(x, y, s, s, .45); g.clip(); var lph = (t * .12) % 1.4, lx = x + s * (lph * 1.6 - .5), la = .16 * Math.sin(Math.PI * lph / 1.4), lg = g.createLinearGradient(lx - s * .3, y, lx + s * .3, y + s);   // fades to 0 at the wrap (draft 4 FLICKER at 11.67 s)
     lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(235,242,252,' + la.toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(x, y, s, s); g.restore();
     var cr = A.chipRim || 0; if (cr > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.8 * cr) + ')'; g.shadowBlur = 16 * cr; rr(x, y, s, s, .45); g.strokeStyle = 'rgba(127,176,255,' + cr + ')'; g.lineWidth = 3 * px; g.stroke(); g.restore(); }
+    var lip = g.createLinearGradient(0, y + s * .62, 0, y + s); lip.addColorStop(0, 'rgba(8,10,14,0)'); lip.addColorStop(1, 'rgba(8,10,14,.42)'); g.fillStyle = lip; rr(x, y, s, s, .45); g.fill();   /* two-tone edge: lit top, dark lower lip */
     // the cavity and die (under the lid)
     var lo = A.lidK || 0; if (lo > 0) { rr(CH.x - DIE / 2 - .2, CH.y - DIE / 2 - .2, DIE + .4, DIE + .4, .15); g.fillStyle = '#07080a'; g.fill();
       g.save(); g.translate(CH.x, CH.y); g.scale(DIE / 900, DIE / 900); mems(t, px * 900 / DIE); g.restore(); }
@@ -1250,17 +1251,20 @@ var PF = (function(){
     var gl = A.glowK || 0; if (gl > .001) { var r = 22 * (1 + .25 * Math.sin(TAU * t / 1.1)), gg = g.createRadialGradient(CH.x, CH.y, 0, CH.x, CH.y, r);
       gg.addColorStop(0, 'rgba(127,176,255,' + (.9 * gl) + ')'); gg.addColorStop(.25, 'rgba(127,176,255,' + (.3 * gl) + ')'); gg.addColorStop(1, 'rgba(127,176,255,0)'); g.fillStyle = gg; g.beginPath(); g.arc(CH.x, CH.y, r, 0, TAU); g.fill(); } }
   // ---- the die: anchors, four folded springs, a heavy perforated mass, moving plates between fixed plates (sense axis = die y) ----
-  var MF = [-140, 0, 140], MW = 250, MH = 380, GP = 95;   // moving plate centres; the mass box
+  var MF = [-90, 90], MW = 210, MH = 380, GP = 120, PT = 32;   /* draft #3: two moving plates a side, 2x thicker (PT), longer overlap; the mass box */
   function mems(t, px){ var off = A.slideY || 0, bob = (A.bob || 0) + 2.2 * Math.sin(TAU * t * 5.3) * Math.sin(TAU * t * .7), oy = off + bob;   // die units (900 across)
     rr(-450, -450, 900, 900, 24); var sub = g.createLinearGradient(0, -450, 0, 450); sub.addColorStop(0, '#1a1e25'); sub.addColorStop(1, '#08090c'); g.fillStyle = sub; g.fill();
     g.fillStyle = 'rgba(255,255,255,.025)'; for (var i = 0; i < 40; i++) g.fillRect(-450, -450 + i * 22.5, 900, 1.5);
+    var ck = g.createLinearGradient(-450, -450, 300, 300); ck.addColorStop(0, 'rgba(127,176,255,.16)'); ck.addColorStop(1, 'rgba(127,176,255,0)'); g.fillStyle = ck; g.fillRect(-450, -450, 900, 900);
+    var vg = g.createRadialGradient(0, 0, 260, 0, 0, 640); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = vg; g.fillRect(-450, -450, 900, 900);
+    var pk = A.pullK || 0; if (pk > .01) { var ab = g.createRadialGradient(0, 300, 10, 0, 300, 360); ab.addColorStop(0, 'rgba(224,163,82,' + (.2 * pk).toFixed(3) + ')'); ab.addColorStop(1, 'rgba(224,163,82,0)'); g.fillStyle = ab; g.fillRect(-450, -100, 900, 550); }
     function plate(x, y, w, h, lit, glow){ g.fillStyle = 'rgba(0,0,0,.45)'; rr(x + 5, y + 8, w, h, 4); g.fill(); rr(x, y + 4, w, h, 4); g.fillStyle = '#5c6572'; g.fill();
       rr(x, y, w, h, 4); var f = g.createLinearGradient(x, y, x, y + h); f.addColorStop(0, lit ? '#f6f9fc' : '#dde3ea'); f.addColorStop(1, lit ? '#aab4c2' : '#8f98a5'); g.fillStyle = f; g.fill();
       if (glow > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.9 * glow) + ')'; g.shadowBlur = 18 * glow; g.strokeStyle = 'rgba(127,176,255,' + glow + ')'; g.lineWidth = 4; rr(x, y, w, h, 4); g.stroke(); g.restore(); } }
     // rails and anchors (fixed to the die)
     [-1, 1].forEach(function(sx){ rr(sx > 0 ? 330 : -370, -270, 40, 540, 6); g.fillStyle = '#3c434d'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; g.stroke(); });
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(a){ var ax = a[0] * 300, ay = a[1] * 385; rr(ax - 32, ay - 32, 64, 64, 8); g.fillStyle = '#3c434d'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2; g.stroke();
-      g.fillStyle = '#c9a466'; g.beginPath(); g.arc(ax, ay, 13, 0, TAU); g.fill(); });
+      g.fillStyle = '#c9a466'; g.beginPath(); g.arc(ax, ay, 13, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,246,220,.85)'; g.beginPath(); g.arc(ax - 4, ay - 4, 4, 0, TAU); g.fill(); });
     // the springs: serpentines from each anchor to the mass corner; they stretch above and squash below as the mass drops
     var sp = A.springLit || [0, 0, 0, 0];
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(a, n){ var x0 = a[0] * 300, y0 = a[1] * 385 - a[1] * 32, x1 = a[0] * (MW / 2 - 24), y1 = a[1] * MH / 2 + oy, N = 9, amp = 30;
@@ -1271,12 +1275,13 @@ var PF = (function(){
         else { g.strokeStyle = sp[n] > .01 ? KM.mixCol ? KM.mixCol('#c3ccd8', '#9fc4ff', sp[n]) : '#c3ccd8' : '#c3ccd8'; g.lineWidth = 9; g.stroke(); g.strokeStyle = 'rgba(255,255,255,' + (.35 + .5 * sp[n]) + ')'; g.lineWidth = 2.5; g.save(); g.translate(-1.5, -2); g.stroke(); g.restore(); } } });
     // fixed plates: one above and one below each moving plate, from the rails inward
     var pl = A.plateLit || [], gapK = A.gapK || 0;
-    MF.forEach(function(my, j){ [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sy, q){ var y = my + sy * GP - 8, x = sx > 0 ? 165 : -330; plate(x, y, 165, 16, false, pl[j * 2 + q] || 0); }); }); });
+    var hk = A.hitK || 0; MF.forEach(function(my, j){ [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sy, q){ var y = my + sy * GP - PT / 2 + (sy > 0 ? 9 * hk : 0), x = sx > 0 ? 150 : -330; plate(x, y, 180, PT, false, Math.max(pl[j * 2 + q] || 0, sy > 0 ? (A.hitG || 0) : 0)); }); }); });
     // the gaps that close (below each moving plate as the mass drops) light in the key colour
-    if (gapK > .01) MF.forEach(function(my){ [-1, 1].forEach(function(sx){ var x = sx > 0 ? 170 : -310, top = my + oy + 8, bot = my + GP - 8; if (bot - top > 0) { g.fillStyle = 'rgba(127,176,255,' + (.85 * gapK) + ')'; g.fillRect(x, top, 140, bot - top); } }); });
+    if (gapK > .01) MF.forEach(function(my){ [-1, 1].forEach(function(sx){ var x = sx > 0 ? 155 : -290, top = my + oy + PT / 2, bot = my + GP - PT / 2 + 9 * hk; if (bot - top > 0) { g.fillStyle = 'rgba(127,176,255,' + Math.min(1, gapK).toFixed(3) + ')'; g.fillRect(x, top, 135, bot - top); } }); });
+    var ak2 = A.arrK || 0; if (ak2 > .01) { var gt = MF[0] + oy + PT / 2, gb = MF[0] + GP - PT / 2 + 9 * hk, gx2 = 222; g.fillStyle = 'rgba(236,239,240,' + ak2.toFixed(3) + ')'; [[gt - 6, 1], [gb + 6, -1]].forEach(function(a){ g.beginPath(); g.moveTo(gx2 - 40, a[0] - 52 * a[1]); g.lineTo(gx2 + 40, a[0] - 52 * a[1]); g.lineTo(gx2, a[0]); g.closePath(); g.fill(); }); }
     // the mass: soft shadow under it, a dense dark-metal plate with depth, etch holes, the moving plates on both sides
     ell(10, oy + 26, MW * .72, MH * .62, .55);
-    MF.forEach(function(my){ plate(MW / 2 - 4, my + oy - 8, 150, 16, true, 0); plate(-MW / 2 - 146, my + oy - 8, 150, 16, true, 0); });
+    MF.forEach(function(my){ plate(MW / 2 - 4, my + oy - PT / 2, 190, PT, true, 0); plate(-MW / 2 - 186, my + oy - PT / 2, 190, PT, true, 0); });
     g.fillStyle = '#2f353e'; rr(-MW / 2, -MH / 2 + oy + 12, MW, MH, 14); g.fill();
     rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); var mf = g.createLinearGradient(-MW / 2, -MH / 2 + oy, MW / 2, MH / 2 + oy); mf.addColorStop(0, '#e2e8f0'); mf.addColorStop(.45, '#7d8694'); mf.addColorStop(1, '#4a525e'); g.fillStyle = mf; g.fill();
     var sw = A.sweepK || 0; if (sw > 0 && sw < 1) { g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var sx2 = mix(-MW, MW, sw), sg = g.createLinearGradient(sx2 - 90, 0, sx2 + 90, 0);
@@ -1323,9 +1328,11 @@ var PF = (function(){
   function chipWorld(tilt){ var c = Math.cos(tilt), s = Math.sin(tilt); return { x: PC.x + CH.x * c - CH.y * s, y: PC.y + CH.x * s + CH.y * c }; }
   function camAt(t, tilt){ var zIn = SE(P(t, A.dive, A.dive + A.DD)), zDie = IO(P(t, A.push2, A.push2 + .95)), zOut = IO(P(t, A.out, A.out + A.OD)), push = 1 + .16 * SE(P(t, A.turns + .7, A.dive + .2));
     var lz = Math.log(push) + (Math.log(42) - Math.log(push)) * zIn + Math.log(96 / 42) * zDie + Math.log(1.08) * SE(P(t, A.dive + A.DD, A.lid + .2)) * (1 - zDie); /* a slow creep through the package hold */ lz = lz * (1 - zOut) + .04 * Math.sin(TAU * t / 6.5) * (1 - zOut) * zIn;
+    var zT = IO(P(t, A.tilt, A.tilt + .8)) * (1 - zOut); lz += Math.log(1.3) * zT * (1 - zOut);   /* draft #3: closer on the landing side from 'Tilt' */
     var z = Math.exp(lz), lift = 1 - zOut, k = Math.max(zIn, 0) * lift;   // k: how far the frame centre has moved onto the chip
     var rot = -Math.PI / 2 * SE(P(t, A.dive + .1, A.dive + A.DD)) * lift;
-    var cw = chipWorld(tilt), aim = { x: 270, y: mix(455, 530, zDie) }, cs = { x: mix(cw.x, aim.x, IO(k)), y: mix(cw.y, aim.y, IO(k)) };
+    var cw = chipWorld(tilt), aim = { x: 270, y: mix(455, 508, zDie) }, cs = { x: mix(cw.x, aim.x, IO(k)), y: mix(cw.y, aim.y, IO(k)) };
+    var dr2 = tilt + rot, ls2 = 110 * z * DIE / 900 * zT; cs.x += Math.sin(dr2) * ls2; cs.y -= Math.cos(dr2) * ls2;   /* centre the landing side */
     return { z: z, rot: rot, cw: cw, cs: cs, zIn: zIn, zOut: zOut }; }
   var HS = ['Which way is', 'Inside sits a', 'Tilt the phone:', 'Plates feel', 'The screen'], HB = ['UP?', 'tiny chip.', 'it FALLS.', 'the GAP.', 'TURNS.'], HG = [0, 0, 1, 1, 1];
   function letters(h){ return h.replace(/(<[^>]+>)|([^<])/g, function(m, tag, ch){ return tag || '<span class="lt">' + ch + '</span>'; }); }
@@ -1361,7 +1368,7 @@ var PF = (function(){
     KM.cue({ t: A.lid, k: 'move', d: .55, g: .16, dir: -1, x: 270, x2: 300, r: .22 }); KM.cue({ t: A.push2, k: 'swish', d: .9, g: .09, p: -.2, x: 270, r: .3 });
     KM.cue({ t: A.wt, k: 'swish', d: .6, g: .06, p: 1, x: 200, x2: 340, r: .2 }); [0, 1, 2, 3].forEach(function(i){ KM.cue({ t: A.spr + .12 * i, k: 'tick', g: .06, p: 14 + 2 * i, x: i % 2 ? 380 : 160, synth: true }); });
     KM.cue({ t: A.tilt, k: 'move', d: .7, g: .16, dir: 1, x: 270, x2: 270, r: .22 }); KM.cue({ t: A.grav + .2, k: 'thud', g: .08, p: -2, x: 120 });
-    KM.cue({ t: A.pull, k: 'swish', d: .4, g: .1, p: -.6, x: 270 }); KM.cue({ t: A.pull + .3, k: 'thud', g: .14, p: -8, x: 270 });
+    KM.cue({ t: A.pull, k: 'swish', d: .4, g: .1, p: -.6, x: 270 }); KM.cue({ t: A.pull + .17, k: 'thud', g: .16, p: -8, x: 270 }); KM.cue({ t: A.pull + .19, k: 'tick', g: .06, p: 10, x: 330, synth: true });
     [0, 1, 2, 3, 4, 5].forEach(function(i){ KM.cue({ t: A.plates + .1 * i, k: 'tick', g: .05, p: 12 + i, x: i % 2 ? 380 : 160, synth: true }); });
     KM.cue({ t: A.gap + .1, k: 'blip', g: .09, p: 5, x: 270 }); KM.cue({ t: A.sig, k: 'swish', d: .5, g: .06, p: 1.1, x: 420, r: .2 });
     KM.cue({ t: A.out, k: 'riser', d: A.OD, g: .1, p: -.2 }); KM.cue({ t: A.turn2 + .05, k: 'snap', g: .12, p: 4, x: 270 });
@@ -1388,8 +1395,9 @@ var PF = (function(){
     A.sweepK = P(t, A.wt, A.wt + .55);
     A.springLit = [0, 1, 3, 2].map(function(n){ return bump(t, A.spr + .12 * n, .45); });
     A.bob = -26 * Math.sin(TAU * P(t, A.spr, A.spr + 1.2) * 1.6) * Math.exp(-3 * P(t, A.spr, A.spr + 1.2)) * (t > A.spr ? 1 : 0) + 3 * Math.sin(TAU * t / 2.3) * (t > A.push2 ? 1 : 0);
-    A.slideY = 74 * damp(t, A.pull, 9, .28) - 74 * damp(t, A.out, 9, .28);
-    A.gapK = SE(P(t, A.pull + .15, A.pull + .5)) * (1 - SE(P(t, A.out, A.out + .3))) * (1 + .5 * bump(t, A.gap, .45)) / 1.5;
+    A.slideY = 80 * damp(t, A.pull, 11, .3) - 80 * damp(t, A.out, 9, .28); A.hitK = Math.sin(Math.PI * P(t, A.pull + .17, A.pull + .42)); A.hitG = bump(t, A.pull + .17, .6); A.pullK = SE(P(t, A.pull, A.pull + .4)) * (1 - SE(P(t, A.out, A.out + .3)));
+    A.arrK = SE(P(t, A.plates, A.plates + .3)) * (1 - SE(P(t, A.out, A.out + .3)));
+    A.gapK = SE(P(t, A.pull - .1, A.pull + .2)) * (1 - SE(P(t, A.out, A.out + .3))) * (.85 + .15 * bump(t, A.gap, .45));
     A.plateLit = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function(i){ return bump(t, A.plates + .06 * i, .5); });
     A.sigK = P(t, A.sig, A.sig + .6);
     A.dieRot = tilt + cam.rot; A.ghostK = SE(P(t, A.pull, A.pull + .3)) * (1 - SE(P(t, A.out, A.out + .3))); A.arrowK = P(t, A.grav, A.grav + .45) * (1 - SE(P(t, A.out, A.out + .35)));
@@ -1431,13 +1439,13 @@ var PF = (function(){
     var ce = Math.min(A.LS, V.end + 1.0);
     if (ph && t < ce) ph.forEach(function(j){ var kw = KEYW[Wd[j].d.toLowerCase().replace(/[^a-z]/g, '')]; html += '<span class="pk-w' + (kw ? ' ' + kw : '') + '" data-j="' + j + '">' + Wd[j].d.replace(/</g, '') + '</span>'; });
     if (LAST.cap !== html) { $('cap').innerHTML = html; LAST.cap = html; LAST.capW = $('cap').children; }
-    var lineOut = 1 - SE(P(t, nx - .12, nx)), cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
+    var lineOut = 1 - SE(P(t, nx - .1, nx)), cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
     if (LAST.capR == null) { LAST.capR = getComputedStyle($('cap')).borderTopLeftRadius; $('capbg').style.borderRadius = LAST.capR; }
-    [].forEach.call(LAST.capW || [], function(sp, q){ var w = Wd[+sp.dataset.j], k = E.out3(P(t, w.s - .06, w.s + .22)), key = / key/.test(sp.className); if (!q) k0 = k;
+    [].forEach.call(LAST.capW || [], function(sp, q){ var w = Wd[+sp.dataset.j], k = E.out3(P(t, w.s - .06, w.s + .14)), key = / key/.test(sp.className); if (!q) k0 = k;
       sp.style.opacity = (k * lineOut).toFixed(3); sp.style.transform = 'translateY(' + ((key ? 13 : 10) * (1 - k)).toFixed(2) + 'px)'; edge = mix(edge, sp.offsetLeft + sp.offsetWidth + 16, q === 0 ? 1 : E.out3(P(t, w.s - .14, w.s - .05))); });   // the pill opens before the word rises into it
     edge = Math.min(cw0, edge); if (pi > 0) { var ps = Wd[PH[pi][0]].s - .06; edge = Math.max(edge, mix(PWE[pi - 1], edge, SE(P(t, ps + .02, ps + .2)))); }   // the pill keeps the last phrase's width while it fades, then glides to the new one: never blank, no word outside it
     var cb = $('capbg'); cb.style.width = edge.toFixed(2) + 'px'; cb.style.height = $('cap').offsetHeight + 'px';
-    $('cap').style.opacity = html ? (1 - P(t, ce - .3, ce)).toFixed(3) : 0; cb.style.opacity = html ? ((1 - P(t, ce - .3, ce)) * (pi === 0 ? Math.min(1, 4 * k0) : 1)).toFixed(3) : 0;
+    $('cap').style.opacity = html ? (1 - P(t, ce - .3, ce)).toFixed(3) : 0; cb.style.opacity = html ? ((1 - P(t, ce - .3, ce)) * (lineOut < 1 ? lineOut : Math.min(1, k0))).toFixed(3) : 0;   /* draft #3: the pill is never more visible than its words */
     $('band').style.opacity = (P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3))).toFixed(3);
     PK.apply(t);
   }
