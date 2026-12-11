@@ -3416,3 +3416,11 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 
 ## 11 Dec 2026 - rules-web W-F: light-material hero (owner chat ruling)
 - Owner chat: keep the grade off colour; web's H4 0.60+ comes from one light-material hero (L 0.80+), as lazy-v3 did. One line added to W-F.
+
+## 11 Dec 2026 - Turns Out last-step: builder to render-ready (showreel-c3-last-step)
+- Scene scripts/channel3/last-step.html (standalone on the map-heads-up-v2 frame: kits + DT layer, finish layer ON: c3 grade, rim on the chip, dissolves; the hero's lit rim drawn in SVG), config scripts/channel3/last-step.json (capture noGpu), hidden captions.json entry. Spruce and saffron; stair model 88 % wide on a drafting-grid sheet; shoe misstep at 0.45-0.62 s, pencil circle 0.72-1.08 s (owner chat); C3 wipe on "contrasting"; 55 mm marks on sentence 4; walk down; line parked at x 50 %; loop.
+- Owner chat: script CLEAR with "contrasting" (AD M wording), then the 5-sentence script after the density maths; STYLE FRAME 8/10 and DETAIL STILLS approved (round 3); hook "The last step isn't"; A2 kept (the C3 wipe is the fix moment).
+- Drafts: 1 FAIL PACE pause 1.66 s; 2 FAIL PACE density 2.84 words/s (Draft 1's report showed only the pause); 3 FAIL PACE three pauses 1.22-1.30 s; Draft 3 allowed by owner chat 11 Dec: Draft 1's report hid the density fail; 4 PASS b2f36bae (owner chat GO, pin only); 5 PASS 848b1f19 with the critic's 12 fixes (owner chat OK). Lesson: with 4 sentences the 1.2 / 1.6 s pause caps cannot bring a Kokoro mix (about 3.5 words/s spoken) under 2.7 overall; a 5th sentence (a 4th pause) is the lever, not cutting words; time new lines on the Voice check before pinning.
+- Open item 23: the finish grade on CI matches local on all five drafts (HARMONY H4 0.69, POP PASS, flash band/foot 33-36 px); no misbehaviour seen.
+- Not done here: the render (owner chat dispatches), the critic's final confirm (CRITIC: READY), the by-ear check of "see". The builder could not write the N2 "GO: owner" line (permission check); the owner chat added it.
+
