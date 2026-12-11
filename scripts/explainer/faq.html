@@ -212,7 +212,7 @@ var KM = (function(){
   // rise: each word comes up from blur to sharp with a little overshoot at its own start time; gone (0 -> 1) blurs the line away, lifting it
   // only a little (it fades before it can leave the safe zone)
   function rise(spans, t, starts, gone){ gone = gone || 0;
-    [[A.u5, .7]].forEach.call(spans, function(sp, i){ var s = starts[i], k = ease.back(P(t, s, s + .34), 1.6);
+    [].forEach.call(spans, function(sp, i){ var s = starts[i], k = ease.back(P(t, s, s + .34), 1.6);
       sp.style.filter = 'blur(' + ((1 - P(t, s, s + .24)) * 8 + gone * 6).toFixed(2) + 'px)'; sp.style.opacity = (cl((t - s) * 9) * (1 - gone) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 44 - gone * 24).toFixed(2) + 'px)'; }); }
   // type: html (tags and entities allowed) typed from t0 to t1 with a caret that blinks when idle
   function typed(src, n){ var o = '', k = 0, open = [];
