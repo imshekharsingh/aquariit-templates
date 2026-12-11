@@ -1621,13 +1621,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // ---------- people: 7, one row; each has a slot per phase (x), and a hop between phases ----------
   // slots: phase 0 (two tubs, small at 150, large at 390); phase 1 (three tubs, small 100, large 440)
   var PEOPLE = [   // a: start x, b: after the decoy (walked to the large), c: after "choose again" (walked back); hold: holds a tub after the walk
-    { a: 395, b: 290, c: 290, col: '#8a5a64', hair: '#2a2320', hold: 1 },
-    { a: 60, b: 100, c: 100, col: '#7a5548', hair: '#4a3426', hold: 0 },
-    { a: 80, b: 530, c: 80, col: '#9a6e72', hair: '#1d1a18', hold: 1 },
-    { a: 160, b: 450, c: 160, col: '#6e4a58', hair: '#4a3a2e', hold: 0 },
-    { a: 240, b: 370, c: 370, col: '#83606a', hair: '#2f2620', hold: 1 }
+    { a: 395, b: 300, c: 300, col: '#8a5a64', hair: '#5a3a2c', hold: 1 },
+    { a: 60, b: 100, c: 100, col: '#7a5548', hair: '#6b4532', hold: 0 },
+    { a: 40, b: 548, c: 40, col: '#9a6e72', hair: '#4e3226', hold: 1 },
+    { a: 130, b: 462, c: 130, col: '#6e4a58', hair: '#6a4a38', hold: 0 },
+    { a: 220, b: 378, c: 378, col: '#83606a', hair: '#583828', hold: 1 }
   ];
-  var PS = 2.0;   // owner chat draft #6: people carry the story, stepping forward into the lower third   // owner chat draft #1 grade: people about 3x bigger in area in the wide shots
+  var PS = 2.6;   // owner chat grade D8: bigger people (1.3x: at 1.5x heads cover DECOY and the row loses its gaps, locked 4/5)
+  var PS0 = 2.0;   // owner chat draft #6: people carry the story, stepping forward into the lower third   // owner chat draft #1 grade: people about 3x bigger in area in the wide shots
   // ---------- voice anchors ----------
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(3); KM.reset(DUR); PK.reset(DUR);
@@ -1685,16 +1686,23 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     k *= 1 - .5 * IO(P(t, A.cover + .15, A.cover + .55));            // the ticket covers the medium: the beam dims
     m(A.back - .2, .8, X.s, 104); k = mix(k, 1, IO(P(t, A.back - .2, A.back + .6)));   // "choose again": back on the small
     m(A.loop, .5, X.l, 100);                                         // loop: home on the large (frame 0)
-    x += 4 * Math.sin(t * 1.1); rx *= 1 + .03 * Math.sin(t * 1.7);   // idle life in every hold: the operator's hand on the lamp
+    x += 7 * Math.sin(t * 1.1); rx *= 1 + .05 * Math.sin(t * 1.7);   // idle life in every hold: the operator's hand on the lamp
     return { x: x, rx: rx, k: k }; }
   function litAt(B, x){ var d = Math.abs(x - B.x) / B.rx; return B.k * (1 - E.inOut3(cl((d - .55) / .6))); }
-  function beamSvg(B, t){ var sx = mix(270, B.x, .3), top = -340, fy = 716, br = 1 + .03 * Math.sin(t * 2.3);
-    var g = '<defs><linearGradient id="bmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c873" stop-opacity="0"/><stop offset=".55" stop-color="#f7c873" stop-opacity=".14"/><stop offset="1" stop-color="#f7c873" stop-opacity=".27"/></linearGradient>' +
-      '<radialGradient id="bmP"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".68"/><stop offset=".6" stop-color="#f7c873" stop-opacity=".22"/><stop offset="1" stop-color="#f7c873" stop-opacity="0"/></radialGradient></defs>';
-    g += '<g style="mix-blend-mode:screen" opacity="' + (B.k * br).toFixed(3) + '">';
-    [[1.25, .5], [.85, 1]].forEach(function(w){ g += '<path d="M' + f1(sx - 10 * w[0]) + ',' + top + ' L' + f1(sx + 10 * w[0]) + ',' + top + ' L' + f1(B.x + B.rx * w[0]) + ',' + fy + ' L' + f1(B.x - B.rx * w[0]) + ',' + fy + 'Z" fill="url(#bmG)" opacity="' + w[1] + '"/>'; });
-    g += '<ellipse cx="' + f1(B.x) + '" cy="' + fy + '" rx="' + f1(B.rx * 1.15) + '" ry="26" fill="url(#bmP)"/><ellipse cx="' + f1(B.x) + '" cy="' + (BASE - 2) + '" rx="' + f1(B.rx * .95) + '" ry="12" fill="url(#bmP)" opacity=".8"/>';
-    return g + '</g>'; }
+  function beamSvg(B, t){ var LX = 270, LY = RAIL - 26, fy = 716, br = 1 + .03 * Math.sin(t * 2.3), ang = Math.atan2(B.x - LX, fy - LY);
+    var boost = 1 + .35 * IO(P(t, A.decoy - .3, A.decoy)) * (1 - IO(P(t, A.shift + .7, A.shift + 1.2)));   // 11-14 s: the swing is the brightest moving thing
+    var cx = function(y){ return mix(LX, B.x, (y - LY) / (fy - LY)); }, cw = function(y, w){ return mix(9, B.rx * w, (y - LY) / (fy - LY)); };
+    var g = '<defs><linearGradient id="bmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b4" stop-opacity=".55"/><stop offset=".35" stop-color="#f7c873" stop-opacity=".22"/><stop offset="1" stop-color="#f7c873" stop-opacity=".34"/></linearGradient>' +
+      '<radialGradient id="bmP"><stop offset="0" stop-color="#fff0cc" stop-opacity=".85"/><stop offset=".55" stop-color="#f7c873" stop-opacity=".32"/><stop offset="1" stop-color="#f7c873" stop-opacity="0"/></radialGradient></defs>';
+    g += '<g style="mix-blend-mode:screen" opacity="' + Math.min(1, B.k * br * boost).toFixed(3) + '">';
+    [[1.45, .16], [1.2, .26], [1.0, .38], [.78, .5], [.5, .45]].forEach(function(w){ g += '<path d="M' + f1(LX - 7 * w[0]) + ',' + LY + ' L' + f1(LX + 7 * w[0]) + ',' + LY + ' L' + f1(B.x + B.rx * w[0]) + ',' + fy + ' L' + f1(B.x - B.rx * w[0]) + ',' + fy + 'Z" fill="url(#bmG)" opacity="' + w[1] + '"/>'; });
+    for (var d = 0; d < 22; d++) { var u = ((rnd(d + 900) + t * (.03 + .02 * rnd(d + 950))) % 1), yy = mix(LY + 30, fy - 10, u), xx = cx(yy) + (rnd(d + 990) - .5) * 1.6 * cw(yy, .8) + 5 * Math.sin(t * .7 + d);
+      g += '<circle cx="' + f1(xx) + '" cy="' + f1(yy) + '" r="' + f1(.9 + 1.3 * rnd(d + 1030)) + '" fill="#fff1d0" opacity="' + (.35 + .35 * Math.sin(t * 1.3 + d * 1.7) * Math.sin(t * 1.3 + d * 1.7)).toFixed(3) + '"/>'; }
+    g += '<ellipse cx="' + f1(B.x) + '" cy="' + fy + '" rx="' + f1(B.rx * 1.7) + '" ry="54" fill="url(#bmP)"/><ellipse cx="' + f1(cx(BASE)) + '" cy="' + (BASE + 1) + '" rx="' + f1(cw(BASE, 1.05)) + '" ry="9" fill="url(#bmP)"/>';
+    g += '</g>';
+    // the lamp on the rail: a small brass can that turns toward where it points, its lens lit
+    g += '<g transform="translate(' + LX + ' ' + LY + ') rotate(' + (-ang * 180 / Math.PI).toFixed(2) + ')"><path d="M-6,-14 L6,-14 L6,-4" stroke="#b8925a" stroke-width="2.5" fill="none"/><rect x="-13" y="-8" width="26" height="22" rx="5" fill="#3a1620"/><rect x="-13" y="-8" width="26" height="22" rx="5" fill="none" stroke="#d8b98a" stroke-opacity=".6" stroke-width="1.2"/><ellipse cx="0" cy="14" rx="11" ry="3.5" fill="#fff3d6" opacity="' + (.6 + .4 * B.k).toFixed(3) + '"/></g>';
+    return g; }
   // ---------- tubs: x per time ----------
   function tubX(t){ var lb = 1 - IO(P(t, A.loop, A.loop + .5)), k = IO(P(t, A.part, A.part + .8)) * lb; return { s: mix(150, 108, k), l: mix(390, 432, k), m: mix(390, 270, OUT(P(t, A.part + .05, A.part + .85)) * lb), mk: P(t, A.part + .05, A.part + .85) }; }
   // ---------- drawing ----------
@@ -1703,7 +1711,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     '<radialGradient id="cs"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
     '<linearGradient id="ctr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2c3c"/><stop offset=".08" stop-color="#5e1e2c"/><stop offset="1" stop-color="#2a0b12"/></linearGradient>' +
     '<radialGradient id="glow"><stop offset="0" stop-color="#f7c873" stop-opacity=".40"/><stop offset="1" stop-color="#f7c873" stop-opacity="0"/></radialGradient>' +
-    '<clipPath id="ctc"><rect x="-200" y="-400" width="940" height="' + (BASE + 402) + '"/></clipPath><linearGradient id="tkt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#e9dfc8"/></linearGradient></defs>';
+    '<linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c060c"/><stop offset=".25" stop-color="#4a1622"/><stop offset="1" stop-color="#2a0b12"/></linearGradient><clipPath id="ctc"><rect x="-200" y="-400" width="940" height="' + (BASE + 402) + '"/></clipPath><linearGradient id="tkt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#e9dfc8"/></linearGradient></defs>';
   var KCACHE = {};
   function kernels(id, W){ if (KCACHE[id + W]) return KCACHE[id + W]; var s = '', n = Math.round(W * .55);
     for (var i = 0; i < n; i++) { var a = rnd(id * 100 + i) * Math.PI, r = Math.sqrt(rnd(id * 100 + i + 50)), px = Math.cos(a) * (W * .5) * r * 1.02, py = 2 - Math.sin(a) * (W * .30) * r, rr = W * (.055 + rnd(id * 100 + i + 70) * .035);
@@ -1751,10 +1759,10 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var g = '<ellipse cx="' + f1(x) + '" cy="' + f1(y + 100) + '" rx="24" ry="4.5" fill="#000" opacity=".4"/>';
     [[-8 - sw, sw > 0 ? lift : 0], [8 + sw, sw < 0 ? lift : 0]].forEach(function(l){ g += '<path d="' + leg(l[0], l[1]) + '" fill="#24090f"/><path d="M' + f1(x + l[0] - 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 6) + ',' + f1(y + 94 - l[1]) + ' L' + f1(x + l[0] - 6) + ',' + f1(y + 94 - l[1]) + 'Z" fill="#1b1917"/>'; });
     g += '<path d="' + torso() + '" fill="' + p.col + '"/>';
-    if (p._lit > .01 && !ghost) g += '<path d="' + torso() + '" fill="#f7c873" opacity="' + (.22 * p._lit).toFixed(3) + '"/><path d="' + torso() + '" fill="none" stroke="#ffe2a6" stroke-width="1.6" opacity="' + (.7 * p._lit).toFixed(3) + '"/>';
+    var wl = .25 + .75 * (p._lit || 0); g += '<path d="' + torso() + '" fill="#f7c873" opacity="' + (.1 + .3 * (p._lit || 0)).toFixed(3) + '"/><path d="' + torso() + '" fill="none" stroke="#ffe2a6" stroke-width="1.4" opacity="' + (.8 * wl).toFixed(3) + '"/>';
     g += '<path d="M' + f1(x - 18) + ',' + f1(y + 50) + ' L' + f1(x - 18) + ',' + f1(y + 40) + ' Q' + f1(x - 18) + ',' + f1(y + 19) + ' ' + f1(x) + ',' + f1(y + 19) + '" stroke="#ffe9c4" stroke-opacity=".35" stroke-width="2" fill="none"/>';
     g += '<rect x="' + f1(x - 6) + '" y="' + f1(y + 12) + '" width="12" height="9" fill="#d9b48f"/>';
-    g += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14" fill="' + p.hair + '"/><path d="M' + f1(x - 13) + ',' + f1(y - 7) + ' A16,16 0 0 1 ' + f1(x + 3) + ',' + f1(y - 16) + '" stroke="#ffe9c4" stroke-opacity=".3" stroke-width="2" fill="none"/>';
+    g += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14" fill="' + p.hair + '"/><path d="M' + f1(x - 13) + ',' + f1(y - 7) + ' A16,16 0 0 1 ' + f1(x + 3) + ',' + f1(y - 16) + '" stroke="#ffe9c4" stroke-opacity="' + (.35 + .5 * (p._lit || 0)).toFixed(3) + '" stroke-width="2.2" fill="none"/>';
     if (hold > .002) { var hsz = (.95 + .1 * (1 - hold)) * (hs || 1), tx = x + 30 + 8 * ((hs || 1) - 1), ty = y + 52 - 20 * OUT(hold) - 6 * ((hs || 1) - 1);
       var hw = 30 * hsz * .5, hhy = ty - 34 * hsz * .5, arm = function(sx, sy, ex){ return '<path d="M' + f1(sx) + ',' + f1(sy) + ' Q' + f1((sx + ex) / 2 + 4) + ',' + f1(sy + 4) + ' ' + f1(ex) + ',' + f1(hhy) + '" stroke="' + p.col + '" stroke-width="8" stroke-linecap="round" fill="none"/>'; };
       g += '<g opacity="' + Math.min(1, hold * 1.5).toFixed(3) + '">' + arm(x - 12, y + 26, tx - hw) + arm(x + 15, y + 26, tx + hw) + minitub(tx, ty, hsz) + '</g>'; }
@@ -1775,7 +1783,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     wall += '<rect x="-200" y="' + (RAIL + 70) + '" width="940" height="2" fill="#16040a" opacity=".5"/>';
     h += wall;
     // the counter: a wood top with a lit edge, the dark front with panel seams, a brass rail for the tags with marquee bulbs
-    h += '<rect x="-200" y="' + BASE + '" width="940" height="64" fill="url(#ctr)"/><line x1="-200" y1="' + (BASE + 1) + '" x2="740" y2="' + (BASE + 1) + '" stroke="' + SAFL + '" stroke-opacity=".55" stroke-width="2"/><rect x="-200" y="' + (BASE + 64) + '" width="940" height="260" fill="#1c060c" opacity=".6"/>';
+    h += '<rect x="-200" y="' + BASE + '" width="940" height="64" fill="url(#ctr)"/><line x1="-200" y1="' + (BASE + 1) + '" x2="740" y2="' + (BASE + 1) + '" stroke="' + SAFL + '" stroke-opacity=".55" stroke-width="2"/><rect x="-200" y="' + (BASE + 64) + '" width="940" height="260" fill="url(#flr)"/>';
     for (var cx2 = -160; cx2 <= 720; cx2 += 64) h += '<rect x="' + cx2 + '" y="' + (BASE + 8) + '" width="2.5" height="56" fill="#1a050b" opacity=".8"/><rect x="' + (cx2 + 2.5) + '" y="' + (BASE + 8) + '" width="1.2" height="56" fill="#a24e5c" opacity=".6"/>';
     var bulbs = '';
     h += bulbs;
@@ -1825,7 +1833,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var ppl = '', gh = '', y = 614, sc = function(x, sz, inner){ return '<g transform="translate(' + f1(x) + ' ' + (y + 100) + ') scale(' + sz.toFixed(3) + ') translate(' + f1(-x) + ' ' + (-y - 100) + ')">' + inner + '</g>'; };
     var partK = IO(P(t, A.part, A.part + .8));
     PEOPLE.forEach(function(p, i){ if (i === 1) return; var x, yy = y, hold = 0, ke = i === 0 ? 1 : P(t, enterT(i), enterT(i) + ENTER), enter = ke > 0 ? 1 : 0, ent = 0;
-      x = i <= 1 ? mix(p.a, p.b, partK) : p.a; yy = y + 1.6 * Math.sin(t * 1.5 + i * 1.3); x += 1.4 * Math.sin(t * .9 + i * 2.1);   // weight shifts in the holds
+      x = i <= 1 ? mix(p.a, p.b, partK) : p.a; yy = y + 1.6 * Math.sin(t * 1.5 + i * 1.3); x += 1.4 * Math.sin(t * .9 + i * 2.1); if (i >= 2) { var qs = P(t, A.enough - .1 + (4 - i) * .18, A.enough + .45 + (4 - i) * .18); x += 14 * IO(qs) * (1 - IO(P(t, A.shift - .3, A.shift))); if (qs > 0 && qs < 1) yy -= 4 * Math.abs(Math.sin(Math.PI * qs * 2)); }   // weight shifts in the holds
       if (i === 0 && t < 1.1) { var k0 = P(t, 0, 1.1); x = mix(520, 395, IO(k0)); yy = y - 5 * Math.abs(Math.sin(Math.PI * k0 * 4)); st = k0 < 1 ? k0 : null; }
       if (i > 0 && ke < 1) { x = mix(-70, p.a, IO(ke)); yy = y - 5 * Math.abs(Math.sin(Math.PI * ke * 4)); st = ke; }   // walks in from the left, four steps
       var hb = hopT(i, 'b'), hc = hopT(i, 'c'), walks = i >= 2, kb = walks ? P(t, hb, hb + WALK) : 0, kc = walks && p.c !== p.b ? P(t, hc, hc + WALK * .9) : 0;
