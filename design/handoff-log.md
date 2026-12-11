@@ -3681,3 +3681,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - Turns Out last-step back to draft #5 colours (builder, new account)
 - Client on #7: "Not yet: Colour is still not right, we need to continue with what we had on it, not any from A or B or C". Scene and config restored from the #5 commit; PREFLIGHT-ALL PASS de2f01cc (= draft #5's DRAFT: PASS); review gate passes locally. No new draft. CLIENT D7 + LOCKED written.
 - Lesson: a client "Good" on a draft covers its colours too; a new palette on a Good reel needs the client to see it beside the Good draft before any build.
+
+## 11 Dec 2026 - Turns Out last-step: reviewer on draft #5 before the render (critic)
+- Independent draft review of draft #5 (DRAFT: PASS de2f01cc, run 48774539564), scene byte-identical to 6f125f74. DRAFT REVIEW: FIX (2 before render, motion only): the legs cross the "55 mm" / "Add one." headlines at 14.3-14.7 s (and run up the edge at 11.6 s); the figure fades part by part at 16.9 / 17.4 s (see-through legs, doubled shoe on every loop). LOCKED 22 of 22, CLIENT NOTES 3 of 3; PREMIUM 7.5/6.5/7, COMPOSITION 7.5. No CRITIC: READY. One line for the owner chat in the review file; skill disagreement line added.
