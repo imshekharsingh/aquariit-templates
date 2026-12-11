@@ -3,8 +3,8 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft 4 (owner chat brief: one draft only) dispatched on claude/web-66-focus-d6: script v4 (43 words, owner chat OK 11 Dec on line 2 and "Now"), voice.at 0.4 / 3.79 / 8.29 / 11.61 / 14.42, darker fingertip, N14 soft cues back, alive entrances and edge light. Target moved (owner chat 11 Dec): post Fri 11 Dec if CRITIC READY by 20:30 IST, else Sat 12.
-NEXT: builder: on PASS, draft #4 into the app and tell the owner chat, then stop; on FAIL, report the readings and stop.
+STEP: draft 5 (owner chat go 11 Dec: timing only) dispatched on claude/web-66-focus-d5-timing: voice.at 0.4 / 3.79 / 8.04 / 11.36 / 14.17 (lines 3-5 0.25 s earlier), nothing else changed. Nothing in the app yet.
+NEXT: builder: on PASS, draft #5 into the app, tell the owner chat, stop; on FAIL, report the readings and stop.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
@@ -24,6 +24,13 @@ CURRENT DRAFT: #1
 - N14: the lab compares the median of ALL hits (voice syllables included) with the mix median, so cutting every cue dropped the soft hits from the count; soft cues back at full level, cues over g .25 compressed (.25 + 0.3 x the excess).
 - BULK: finger gradients darkened (V under .7), nail highlight .45, button top stop #eed6b2 and its sheen .18; local 270x480 frames every 0.25 s: 0 px near-white (0 px even at V .76).
 - Alive defaults: the finger travels in from the frame edge and out (no fade); the "?" grows out of the Tab key and shrinks into its stop; the meter slides out from under the card; edge light lifts on each object's word over a slow periodic breath. Local stills: all ok, FLOW continuity 84 % (was 78 %).
+
+## Draft 4 (builder, 11 Dec, run 48756543809, branch claude/web-66-focus-d7)
+DRAFT 4: FAIL f2a1e8a8 PACE: pause too long 1.40 s (at most 1.2 s, one payoff up to 1.6 s). 43 words in 16.8 s = 2.56 words/s overall; sentences 3.28 / 3.85 / 3.54 / 3.42 / 3.98 words/s (all under 4.3); pauses 1.10, 1.40, 1.12, 1.32. PASS: ENDING (last word 2.6 s before the end), HARMONY (H4 0.83), BULK (largest 0 px). WARN: FLICKER (peak 49.4 at 1.53 s), N14 +8.1 dB (report only on the draft).
+- Builder's read: the pause after line 2 came out 0.25 s longer than pinned (line 2 measured 3.12 s in the mix, about 0.1 s shorter than planned, and line 3's onset came later). The fix is voice.at 3, 4 and 5 each 0.25 s earlier (8.04 / 11.36 / 14.17), giving pauses about 1.15 / 1.12 / 1.32 and about 2.6 words/s overall. One retry, about $1.
+- N14 rose again (+7.0, +7.2, +7.7, now +8.1) after restoring the soft cues and compressing the loud ones, so the soft-hit idea is wrong as well. N14 is report-only on the draft; the FINAL decides it. It needs a measured look at the lab's HITLIST on a downloaded draft (blob host blocked here), not another guess.
+- FLICKER 49.4 at 1.53 s: likely the finger now entering from the frame edge (a large move in 0.4 s) just before the 1.6 s tap; WARN only.
+- TEXT CLEAR (preflight-all, render gate): fails at random spots on the shop card's corners run to run, and so does the draft-3 scene, so it is not new. It needs a look before the render.
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
