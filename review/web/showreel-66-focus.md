@@ -1,5 +1,7 @@
 # Review: showreel-66-focus (web, postOn 2026-12-11 postAt 14:00 IST, hidden until the client's Good and CRITIC: READY; otherwise Sat 12 Dec, the owner chat decides)
 
+WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
+
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
 STEP: draft 1 being built (scene scripts/explainer/focus.html, config scripts/explainer/focus.json, direction card review/web/showreel-66-focus.direction.md)
 NEXT: builder: Draft 1 with the real voice, put it in the app, tell the owner chat, then STOP
