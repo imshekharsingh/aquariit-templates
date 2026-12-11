@@ -3,11 +3,11 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft #2 build (owner chat OK 11 Dec on the layout and a ~$3 overrun; ONE draft, target Sat 12 pending the client) dispatched: script and pace unchanged; from line 3 a Tab keycap and a row of 3 buttons (Buy / Save / Share) grow out of Add to bag under the card; the "?" hops the row with no ring; on "Tab gets the ring" the blue ring walks the row, each button lifting; the code card holds over the card top (no chip folds); finger earlier and slower; ticks muted (N14).
-NEXT: builder: on PASS, draft #2 into the app, tell the owner chat, stop; on FAIL, report and stop.
+STEP: draft #2 in the app (run 48760529038, PASS e23dda71; postOn 2026-12-12, hidden): waiting for the owner chat's grade and the client (Good / Not yet).
+NEXT: owner chat: grade draft #2; client reacts. Open before the render: N14 +7.7 dB (web hard FAIL on the final; muting ticks did not move it) and the flaky TEXT CLEAR on the card corners.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
-CURRENT DRAFT: #1
+CURRENT DRAFT: #2
 ## LOCKED
 - 1. Script (owner chat OK 11 Dec; draft 4 wording OK 11 Dec 09:31 UTC: line 2 shorter, "Now" opens line 5): "Tap any button, and a ring sticks around it. The ring shows when the button has focus, and taps give focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Now taps stay clean, and Tab gets the ring."
 - 2. Hero: the big sand "Add to bag" button with its stuck ring, problem visible on frame 0 (owner chat 11 Dec).
@@ -39,6 +39,9 @@ DRAFT 5: PASS c497990e: PACE 43 words in 16.5 s = 2.60 words/s; sentences 3.33 /
 - Fixes asked: hero big all the way, lower half used (a row of 3 buttons and a big Tab key from about 6 s); show "keyboard users get lost" (a "?" hopping button to button); the payoff ring travels the row; FLICKER at 1.53 s (finger earlier and slower); N14 (mute the tick layer). Script and pace locked.
 - Layout limit (told to the owner chat, OK'd): the caption band (720-792) and the Instagram UI area take the bottom quarter, safe zone to 785, so the row sits in screen y 604-704 between the card (70 %+ wide) and the band.
 - Kept from the grade for every next draft: the lower half carries the action from line 3 (key + row), and the ring walk is on the row.
+
+## Draft #2 (builder, 11 Dec, run 48760529038, branch claude/web-66-focus-d2-row)
+DRAFT: PASS e23dda71: PACE 2.60 words/s (3.36 / 3.87 / 3.60 / 3.42 / 4.02), ENDING (2.9 s), SOUND, HARMONY (H4 0.80, H6 0.16), BULK 0 px, MUTE (the fix moves 7.9 %). WARN: FLICKER (peak 29.2 at 1.17 s, was 49.4 at 1.53 s), N14 +7.7 dB (muting every tick and every cue under g .1 did not bring it down: +7.4 on draft #1). In the app: "draft #2 of showreel-66-focus is in the app".
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
