@@ -1630,7 +1630,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       for (var q = 0; q <= 40; q++) { var pp = path(Math.min(tripK, 1) * q / 40); q ? g.lineTo(pp.x, pp.y) : g.moveTo(pp.x, pp.y); } g.stroke(); g.restore(); }
     g.restore();
     // ---- the code, the tick and the copy (screen space; they travel on world paths) ----
-    var codeK = SE(P(t, A.code, A.code + .45)) * (1 - P(t, A.appr + .3, A.appr + .55)), rise = back(P(t, A.code, A.code + .7), 1.25);
+    var codeK = SE(P(t, A.code, A.code + .45)) * (1 - P(t, A.appr + .3, A.appr + .55)), rise = SE(P(t, A.code + .3, A.code + 1.2));   // the code grows at the chip first, then rises (a small object rising while it scaled in crossed a tile in one frame, draft 3)
     var cpos = { x: A.chipW.x, y: A.chipW.y }, sz = mix(.78, 1.25, SE(P(Math.log(z), 0, Math.log(4.4))));
     if (tripK > 0) cpos = path(tripK);
     var cs = toScr(cam, cpos.x, cpos.y); if (tripK <= 0) cs.y -= 160 * rise * cl(z / 6.4);
