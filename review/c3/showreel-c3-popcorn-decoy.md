@@ -1,9 +1,9 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: owner chat GO (client: keep working) on a fresh, simpler rebuild from the cleaner plan; built; draft #6 dispatched (11 Dec).
-NEXT: draft #6 into the app, message the owner chat, STOP.
-TRIED AND REJECTED: a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
+STEP: owner chat graded draft #6 67/81 (much cleaner); 3 fixes applied; draft #7 dispatched (11 Dec).
+NEXT: draft #7 into the app, message the owner chat, STOP.
+TRIED AND REJECTED: a blank white card over the medium (owner chat draft #6: a drawn sign instead) | a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: #5
 - DRAFT #4 (2026-12-11): Not yet: Colour combination, unnecessary elements seem to fill the screen, not a cleaner and premium approach yet
@@ -111,3 +111,9 @@ Cause -> travel -> reaction on every line (quiet, not static): 1 a person walks 
 Saffron only on the chosen tag (and the hook keyword and caption key words); terracotta only on DECOY, the medium's ring and "decoy". Two slim side curtains in the ground's spruce frame the counter (they also give FILL its edge-to-edge picture without clutter).
 Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (FILL 100 %, HARMONY PASS, no FAIL). Key stills clean-key-1.6.jpg, clean-key-14.2.jpg.
 LOCKED: lines 7-12 (the grade fixes that asked for the walk proof, the lift, arms and held tubs) are superseded by CLIENT D4 / D5 and the owner chat's GO on the cleaner plan; the walk proof (people walk small -> large) and full figures above the caption stay.
+
+## Draft #6 grade fixes (builder, 11 Dec)
+1. People 2.0x (from 1.4x; a full 2x of 1.4 does not fit one row with gaps across the frame), feet lower so the row steps forward into the lower third, groups re-spaced 80 px (gaps kept); DECOY moved up near the medium's rim and the cover sign raised, so both read above the heads.
+2. Opening: the large's popcorn fills from frame 0 (0-0.9 s); the first person walks in from the right from frame 0 (0-1.1 s), the $7 tag lights on arrival (1.0 s); a slow push 0.9-2.3 s; nothing holds still for 1.5 s.
+3. The cover: a cream sign with a hand-drawn terracotta border and "sold out" hand-lettered (Instrument Serif italic, tilted), rising out of the counter in front of the medium.
+Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (no FAIL). Key stills d7-key-0.6.jpg, d7-key-14.jpg.
