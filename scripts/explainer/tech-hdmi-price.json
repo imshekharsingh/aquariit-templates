@@ -2,7 +2,7 @@
  "name": "showreel-tech-hdmi-price",
  "seek": "scripts/explainer/tech-hdmi-price.html",
  "style": "Ref 29 L2 look on the lazy-v3 floor: one graphite set with a green-tinted key pool and a brass top key; two identical drawn HDMI cables (coil, tube-shaded jacket, ribbed boot, overmould, aluminium shell with contact slots) drop in with price tags $4 / $40 (example prices); 10x the PRICE. struck on 'ten', TESTED rises; the ULTRA HIGH SPEED label tile slides in from the right and links to the $4 tag; a 4K/120 signal pulse runs both leads (the certified slots light in turn, the other ends on '?'); the tile morphs into the scan panel, a scan line lights Nordcable / NC-UHS2 / 2 m in turn; the tags drop away on 'price tag'. Lead green #62d286 (the fix), alert red #da6155 (the fault), brass #c9a476 (key). Tech grade only (finish layer); captions rise word by word.",
- "dur": 16.8,
+ "dur": 16.45,
  "max_len": 22,
  "fps": 60,
  "blur": 3,
@@ -21,8 +21,8 @@
   "gap": 0.8,
   "at": [
    0.5,
-   5.66,
-   11.8
+   5.58,
+   11.55
   ]
  },
  "qa": {
@@ -48,13 +48,13 @@
   ],
   "flicker_ok": [
    [
-    5.7,
-    6.35,
+    5.6,
+    6.3,
     "the label tile slides in from the right edge on 'certified' (T3b type a, 0.5 s, declared on the direction card; the render's motion blur covers it)"
    ],
    [
-    16.0,
-    16.8,
+    15.65,
+    16.45,
     "the loop: the panel folds back into the tile and slides out right, the cables lift and drop to frame 0 (declared fast move, direction card)"
    ]
   ],
