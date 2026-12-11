@@ -3,17 +3,17 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #4 PASS ab655557 in the app; owner chat 68/81, gut 7/10, SENT BACK (legs read as two loose sticks). No build: session past its $20 flag; the owner chat is asking the client.
-NEXT: on the client's yes (with a cost), draft #5 from the PLAN D5 below, then the owner chat's grade; a render only on another yes.
+STEP: draft #5 (PLAN D5: one body, far leg behind the rail, fixed-length legs, the person stays 6-13 s); draft only, render after the client's Good. postOn 2026-12-12.
+NEXT: owner chat grades draft #5; the client reacts; the render only after the client's Good.
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
-PLAN D5 (owner chat 11 Dec, not built; about 1 draft, $5-8 estimate):
+PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 1. One body: trousers rise to a simple hip and waist band (a rounded trouser seat in the spruce cloth, belt line, fading out above the waist), and both thighs hang from that one hip block at the two hip joints (near and far 10 world px apart).
 2. Far leg behind the handrail: draw order wall, far leg, rail, near leg; the far leg darker (about -20 % value) and about 5 % smaller.
 3. Legs: knee bends forward only (clamp the knee so the shin never points back), thigh and shin a fixed 84 world px each; if the hip cannot reach, lower the hip, never stretch or fold a segment; per-frame scan of knee angle (0-110 deg) and segment lengths.
 4. The person stays on stage 6-13 s: after the fall, the figure picks itself up on the floor (0.6 s), stands at the foot of the stair, looks at the strips as they wipe on (small weight shifts), and walks back up out of shot on the landing for "Add one" (or waits at the foot and climbs on "Add one"); no empty stair.
 5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
-CURRENT DRAFT: #3
+CURRENT DRAFT: #4
 - DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
@@ -384,7 +384,6 @@ FIX (5 items), one list. All are picture changes; the voice, sound levels and ca
 Cost note for the owner chat: all five need new frames, i.e. an 8th render (the money rule: ask the client first, with a cost). Fixes 2, 3 and 5 are one to two frames each; 1 and 4 are short timing changes. Nothing locked changes.
 ENHANCE (not a fix): one turned or high view in the close-up beat would lift it toward 8; the whole reel is one side-on angle.
 CRITIC: NOT READY (v7): all five v6 fixes hold (headline swaps, hook gap, ruler, fix wipe, loupe), but the loop wipe smears into three lines with a haze at 17.47-17.57 s, the shoe doubles at 14.833 s, caption first letters spill outside the pill at four chunk swaps, the AD M card fades in and is crossed by the stair, and the "?" touches the rail. LOCKED 15 of 15; points 75 PASS / 5 FAIL / 1 n/a; anchor 32/35; PREMIUM 7.5/7/7, COMPOSITION 7; GUT 7/10.
-PREFLIGHT-ALL: PASS ab655557 (showreel-c3-last-step, 43 s)
 
 ## Builder: draft #4 (Fri 11 Dec; CLIENT D3 + critic v7 list; owner chat: draft only)
 CLIENT D3 (Feedback #12, verbatim): "DRAFT showreel-c3-last-step #3: Not yet: Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
@@ -396,4 +395,14 @@ CLIENT D3 (Feedback #12, verbatim): "DRAFT showreel-c3-last-step #3: Not yet: Ca
 - 5 "?": in clear grid above the wall's end, 35 world px from the rail and wall top, still at 1.05 s.
 - Also: the returning hook rises from below (SAFE ZONE at 17.5 s).
 Local: SLOT, PILL, FEET scans clean; stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; HARMONY PASS (H4 0.65, H6 0.25); PREFLIGHT-ALL PASS ab655557. Sheet review/c3/showreel-c3-last-step.d4-sheet.jpg; gait at full size review/c3/showreel-c3-last-step.d4-gait.png (1.5 / 15.0 / 15.4 s).
+Draft #4 (CI run 48767804133): DRAFT: PASS ab655557 (real voice). 15 pass, 0 fail; PACE 2.59; ENDING 1.6 s; HARMONY PASS (H4 0.66, H6 0.28); POP, DEAD PASS; WARN LICENCE, FLICKER (9.33-9.53 wipe, 15.33, 16.50-16.60), N14 (hits +6.6 dB over the bed, rule 6.5: the new footstep clicks), N5, N4. In the app: "draft #4 of showreel-c3-last-step is in the app". Owner chat 68/81, SENT BACK; PLAN D5 in the card.
+PREFLIGHT-ALL: PASS de2f01cc (showreel-c3-last-step, 55 s)
+
+## Builder: draft #5 (Fri 11 Dec; owner chat GO on PLAN D5, cap +$10)
+1. One body: a trouser seat with a belt line spans both hip joints; a shirt rises from it and fades out above the waist; both thighs hang from that one hip (the near and far hip joints sit half the leg-depth gap apart).
+2. The far leg is drawn darker (x 0.72) and 5 % smaller, and the handrail is drawn again over it, so it reads behind the rail.
+3. Legs: thigh and shin a fixed 84 world px each (80 on the far leg), the knee always forward; the hip stays within reach of both ankles horizontally, then drops, so a leg never stretches or folds. 30 fps scan: lengths within 1 px, knee angle 70 deg or more on every frame.
+4. The person stays: after the fall it rights the lead foot and steps the trail down to the floor (0.7 s), stands at the foot of the stair with small weight shifts through the England and Contrast beats, climbs back up (alternating feet, 7 steps 0.24 s apart, quiet footsteps) just before the 55 mm close-up, and walks down from the landing on "Add one" (no entrance slide). 30 fps scan: the person is on screen on every frame from 5.2 s to 14 s.
+5. Kept: CLIENT D3 alternating gait, critic v7 fixes 1-5 (SLOT, PILL, FEET scans clean; "?" 35 px clear), LOCKED list, HARMONY PASS without a waiver (H4 0.65). Loop last -> frame 0 0.47 against a 1.12 step. Stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; PREFLIGHT-ALL PASS de2f01cc.
+Sheet review/c3/showreel-c3-last-step.d5-sheet.jpg; the body at 0.8 / 7.5 / 11.0 / 15.1 s review/c3/showreel-c3-last-step.d5-body.png.
 

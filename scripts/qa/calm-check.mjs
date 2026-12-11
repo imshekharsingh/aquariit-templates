@@ -27,7 +27,9 @@ export const LEGACY = ['showreel-51-fieldsize', 'showreel-52-threefixes',
   // client 10 Dec 2026: the v3 rebuild of the web picture follows ground rule 3 (cause, travel, reaction on every line), same family as the v2 rebuilds
   'showreel-65-lazy-v3',
   // owner chat 11 Dec: same conflict as 65-lazy-v3 (open-items 13): the 9 Dec reach rule (a change every 1.5-2 s) and ground rule 3 (cause, travel, reaction on every line) win over the calm limits; restraint still applies, and the critic names anything overdone
-  'showreel-66-focus'];
+  'showreel-66-focus',
+  // owner chat (session_01AYvWRhykdyMDYDGccKVe5a) 11 Dec: same as 66-focus; the reviewer judges calm by eye; the pixel CALM check still holds
+  'showreel-67-faq'];
 export const LIMITS = { beats: 3, hold: 1.5, atOnce: 2, perStep: 1, perLoop: 2 };
 const r2 = (x) => Math.round(x * 100) / 100;
 
