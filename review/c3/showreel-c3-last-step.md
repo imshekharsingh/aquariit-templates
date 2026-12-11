@@ -1,13 +1,13 @@
 # Review: showreel-c3-last-step (c3, postOn 2026-12-11 postAt 14:00 IST)
-WAIVED: LOOK (owner chat 11 Dec: floor band lifted so the bottom of the frame is not an empty band; HARMONY must still pass)
+WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches the floor grey on purpose, so 'grey on grey' reads; HARMONY must still pass)
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: render 48745047864 (owner chat grade 61/78 on draft #1); Output QA PASS; fresh critic CRITIC: NOT READY (v5): wipe 0.30 s, two headlines at 8.93 s, 2.45 s tail after the last word. Moved to postOn 2026-12-12 (owner chat rule).
-NEXT: owner chat: ask the client for a 6th render (cost) for the critic's 3 fixes, or decide to post v5 as is; builder waits.
+STEP: v6 (client YES to the extra render): critic v5 fixes 1-3 + grey on grey; draft #2 DRAFT: PASS 0b63c04a (CI run 48750941537) is in the app; the builder has stopped. postOn 2026-12-12.
+NEXT: owner chat: grade draft #2 and dispatch the one render; then an independent critic session on the final (started by the owner chat).
 TRIED AND REJECTED: a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 ## CLIENT
-CURRENT DRAFT: #1
+CURRENT DRAFT: #2
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
@@ -296,4 +296,4 @@ PREFLIGHT-ALL: PASS 0b63c04a (showreel-c3-last-step, 32 s)
 4. Grey on grey (owner chat): stone and the model floor are one warm grey (#a9a49b / #a6a198 / #a8a39a, the old sand's value, luma about 163); the saffron strips stay the payoff. HARMONY PASS locally (H1 100 %, H4 0.65, H5 0.024, H6 0.25, 37 samples). The ground plane in front stays spruce (locked 8: Spruce and saffron). OQA LOOK on the preview now also notes "washed-out grey 13 % (at most 12 %)": covered by the existing LOOK waiver, flagged to the owner chat.
 Also: the impact jolt now lands on the sampled frames (11 / -6 / 2.4 px at 1080 on the 3 frames from the impact; v5 measured 0 px); the magnifier's light run is saffron-white, not a grey tab.
 Local: stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; PREFLIGHT-ALL PASS 0b63c04a.
-
+Draft #2 (CI run 48750941537, commit 53d20bf): DRAFT: PASS 0b63c04a (real voice). PACE 2.59; ENDING 1.6 s before the end (18.2 s); STRAY, LOUD (-13.9 LUFS), SOUND, EDGES, HARMONY (H4 0.65, H6 0.27), POP, DEAD, ELEMENTS PASS; WARN LICENCE, FLICKER, N4, N5. In the app: "draft #2 of showreel-c3-last-step is in the app". Sheet review/c3/showreel-c3-last-step.v6-sheet.jpg; grey on grey review/c3/showreel-c3-last-step.v6-grey.png (4.0 / 9.3 s). Builder stops.
