@@ -1313,11 +1313,11 @@ async function stillsApi(request, env, p) {
   if (cache) { try { await cache.put(ck, new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=120' } })); } catch { /* no cache */ } }
   return jres(body);
 }
-// ---- Draft video in the app (owner chat, 11 Dec 2026): the Draft workflow's 540x960 MP4 (real voice and sound) goes to the private R2 bucket under
+// ---- Draft video in the app (owner chat, 11 Dec 2026): the Draft workflow's full-size 1080x1920 MP4 (real voice and sound) goes to the private R2 bucket under
 // drafts/<reel>-d<n>.mp4 and shows on the reel's page with Good / Not yet; each tap is a Feedback item "DRAFT <name> #<n>: Good" or "... Not yet: <note>".
-// POST /api/drafts/upload?reel=<name> (STAGE_KEY, body = the MP4, at most 40 MB) numbers it (the next free n); no push yet: POST /api/drafts/grade sends the "draft" push only when the status is waiting (gut 8/10 or better);
+// POST /api/drafts/upload?reel=<name> (STAGE_KEY, body = the MP4, at most 90 MB (full size 1080x1920 since 11 Dec 2026; Worker request limit 100 MB)) numbers it (the next free n); no push yet: POST /api/drafts/grade sends the "draft" push only when the status is waiting (gut 8/10 or better);
 // GET /api/drafts?reel=<name> (signed in) lists that reel's drafts newest first; GET /api/drafts (no reel) lists the newest draft of each reel from the last 5 days.
-const DRAFT_MAX = 40 * 1048576, DRAFT_KEY = /^drafts\/(showreel-[a-z0-9-]{1,60})-d(\d{1,3})\.mp4$/, DRAFT_REEL = /^showreel-[a-z0-9-]{1,60}$/;
+const DRAFT_MAX = 90 * 1048576, DRAFT_KEY = /^drafts\/(showreel-[a-z0-9-]{1,60})-d(\d{1,3})\.mp4$/, DRAFT_REEL = /^showreel-[a-z0-9-]{1,60}$/;
 const CHECK_KINDS = ['fixed', 'yesno', 'choice', 'text'];
 const draftRow = (o) => { const m = DRAFT_KEY.exec(o.key); return m ? { reel: m[1], n: +m[2], video: `/reels/${o.key}?v=${o.uploaded.getTime()}`, at: o.uploaded.toISOString(), mb: Math.round(o.size / 104857.6) / 10 } : null; };
 async function draftsApi(request, env, p, url) {
@@ -1338,7 +1338,7 @@ async function draftsApi(request, env, p, url) {
   if (request.method === 'POST' && p === '/api/drafts/upload') {   // STAGE_KEY only (checked by the caller)
     if (!DRAFT_REEL.test(reel)) return jres({ error: 'bad-request', need: 'reel' }, 400);
     const buf = new Uint8Array(await request.arrayBuffer());
-    if (buf.length < 1024 || buf.length > DRAFT_MAX || String.fromCharCode(...buf.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'an MP4 under 40 MB' }, 400);
+    if (buf.length < 1024 || buf.length > DRAFT_MAX || String.fromCharCode(...buf.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'an MP4 under 90 MB' }, 400);
     const have = (await listAll(env.REELS, `drafts/${reel}-d`)).map(draftRow).filter((d) => d && d.reel === reel), n = Math.max(0, ...have.map((d) => d.n)) + 1;
     await env.REELS.put(`drafts/${reel}-d${n}.mp4`, buf, { httpMetadata: { contentType: 'video/mp4' } });
     const push = { skipped: 'waits-for-grade' };   // the push goes out with the grade, and only for "Waiting for you" (12 Dec 2026)

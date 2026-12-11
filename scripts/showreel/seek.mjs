@@ -7,8 +7,10 @@
 //   config: { seek: "path/to/page.html", dur, fps, width, height, blur, shutter, grain, vignette }
 // --preview (preflight-all, 26 Nov 2026): the cheap local check video: 10 fps, 360x640, no blur or grain, a fast encode, no sound track here
 //   (preflight-all adds the voice or silence); the scene is still laid out at its own width (deviceScaleFactor 360/width), so every check sees the same picture.
-// --draft (draft gate, 2 Dec 2026; scripts/draft.mjs): the whole reel at 540 px wide (540x960) and 30 fps, no blur or grain, a fast encode; the scene is
-//   drawn at its own width (deviceScaleFactor 540/width) and everything else (cues, subject and pane boxes, the cover time) is written as in a render.
+// --draft (draft gate, 2 Dec 2026; scripts/draft.mjs): the whole reel at 30 fps, no blur or grain. FULL SIZE 1080x1920 with a quality encode (libx264 crf 18,
+//   preset medium; client, 11 Dec 2026: "always send the full size": at 540 px text edges looked rough and thin lines shimmered, so the client reported the preview, not the
+//   reel). The scene is drawn at its own width (deviceScaleFactor 1080/width) and everything else (cues, subject and pane boxes, the cover time) is written as in a render.
+//   scripts/draft.mjs makes the small 540x960 copy for its own checks from this file.
 // Film look (owner, 22 Oct 2026: "we are missing motion design"): blur = sub-frames per frame (real motion blur: the page is drawn at
 // several instants inside the shutter and ffmpeg averages them), shutter = fraction of a frame the shutter is open (0.5 = 180 degrees),
 // grain = temporal film grain strength (0-20), vignette = a soft edge falloff. All off by default, so older configs render as before.
@@ -31,7 +33,7 @@ if (R.vignette && !LITE) vf.push('vignette=angle=PI/12');
 // capture.noGpu (opt-in per config, 11 Dec 2026; web 65-lazy-v3): CI's Chromium on SwiftShader showed uncleared GPU memory (old frames) in parts of the
 // frame; with no GPU the page is composited in software. Off by default: other reels launch as before (WebGL scenes need the GPU path).
 const b = await chromium.launch({ args: R.capture && R.capture.noGpu ? ['--disable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });   // software WebGL for shader scenes
-const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: (PREVIEW ? 360 : DRAFT ? 540 : 1080) / W })).newPage();
+const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: (PREVIEW ? 360 : 1080) / W })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 await p.goto('file://' + resolve(R.seek)); await p.waitForSelector('html[data-ready]', { timeout: 30000 });
 if (process.env.VOICE_WORDS) {   // narrated reels: the scene times its beats and captions to the real voice (scripts/showreel/voice.py)
@@ -45,14 +47,14 @@ if (PI === 0) { const cov = await p.evaluate(() => window.COVER); if (typeof cov
 const cues = await p.evaluate(() => window.CUES || null);   // sound cues for scripts/showreel/sound.py (owner, 23 Oct: sound supports the hook)
 if (cues && PI === 0) writeFileSync(base + '.cues.json', JSON.stringify(Object.assign(cues, { dur: Math.min(cues.dur || DUR, DUR) })));
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS * K), '-c:v', 'mjpeg', '-i', '-',
-  ...(vf.length ? ['-vf', vf.join(',')] : []), '-r', String(FPS), '-c:v', 'libx264', '-preset', LITE ? 'ultrafast' : 'slow', '-crf', DRAFT ? '20' : PREVIEW ? '23' : '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  ...(vf.length ? ['-vf', vf.join(',')] : []), '-r', String(FPS), '-c:v', 'libx264', '-preset', PREVIEW ? 'ultrafast' : DRAFT ? 'medium' : 'slow', '-crf', DRAFT ? '18' : PREVIEW ? '23' : '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
 const done = new Promise((ok, no) => ff.on('close', (c) => c === 0 ? ok() : no(new Error('ffmpeg exited ' + c))));
 const SUBJ = [], PANES = [];
 for (let i = F0; i < F1; i++) {
   for (let j = 0; j < K; j++) {   // K sub-frames spread over the open shutter, centred on the frame's time
     const t = Math.min(DUR, Math.max(0, (i + (K > 1 ? SH * (j / (K - 1) - .5) : 0)) / FPS));
     await p.evaluate((t) => window.seek(t), t);
-    const jpg = await p.screenshot({ type: 'jpeg', quality: LITE ? 85 : 95 });
+    const jpg = await p.screenshot({ type: 'jpeg', quality: PREVIEW ? 85 : 95 });
     if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
   }
   if (i % (FPS * 5) === 0) console.log(`frame ${i}/${N}`);
