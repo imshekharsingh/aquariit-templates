@@ -108,6 +108,10 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
 { let mode = 'WARN'; try { const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')); mode = modeFor(caps, name, (caps[name] || {}).channel || kind); } catch { /* no entry yet: WARN */ }
   const k = spawnSync('node', ['scripts/qa/keyword-size.mjs', cfgPath, '--mode', mode], { cwd: root, encoding: 'utf8', timeout: 240000 }), m = (k.stdout || '').match(/OWNERCHECK (N4) (PASS|WARN|FAIL): (.*)/);
   rows.push(m ? { check: m[1], st: m[2], msg: m[3] } : { check: 'N4', st: 'SKIP', msg: `not measured (${(k.stderr || '').trim().split('\n').pop() || 'no output'})` }); }
+// LOOKKIT (client, 11 Dec 2026; scripts/qa/look-gate.mjs, scripts/kit/look.js): a reel with "look": { "on": true } is checked for a hold over 1.2 s, a visible guide line, text under a
+// filter or scale at rest, pure white text and a third weight; reels without the block SKIP (nothing changes for reels built before 11 Dec)
+{ const k = spawnSync('node', ['scripts/qa/look-gate.mjs', cfgPath], { cwd: root, encoding: 'utf8', timeout: 240000, env }), m = (k.stdout || '').match(/OWNERCHECK (LOOKKIT) (PASS|WARN|FAIL|SKIP): (.*)/);
+  rows.push(m ? { check: m[1], st: m[2], msg: m[3] } : { check: 'LOOKKIT', st: 'SKIP', msg: `not measured (${(k.stderr || '').trim().split('\n').pop() || 'no output'})` }); }
 // Waivers (owner chat, 4 Dec 2026): a line 'WAIVED: CHECK CHECK ... (who, why)' in review/<channel>/<name>.md turns exactly those named
 // checks from FAIL into WARN, so a judged, deliberate design choice (e.g. a calm base vs the saturation checks) does not block the draft gate.
 { const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m)) : null;
