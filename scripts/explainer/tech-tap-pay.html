@@ -11,20 +11,20 @@
    drawn by us on one canvas (invented "Lumen" card and bank, our own wave mark, no network mark). Facts: EMVCo (one-time cryptogram per payment,
    cannot be reused), ISO/IEC 14443 (passive card powered by the reader's field); read 11 Dec 2026.
    Every frame is a pure function of t; the last frame is frame 0. Units: css px on a 540 x 960 stage (x2 at 1080). */
-:root{--f:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#ecb874;--al:#cf6e63;--ink:#f1eee8}
+:root{--f:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#f0c089;--al:#e67f71;--ink:#fff4ea}
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#0d0c0b;color:#f1eee8;font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{width:540px;height:960px;overflow:hidden;background:#21130d;color:#fff4ea;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #scene{left:0;top:0;width:540px;height:960px}
 #hl{left:31px;top:112px;width:490px;height:160px}
-.hs{position:absolute;left:2px;top:0;font:800 34px/40px var(--f);letter-spacing:-.03em;color:rgba(241,238,232,.8);white-space:nowrap}
-.hb{position:absolute;left:0;top:46px;font:800 92px/104px var(--f);letter-spacing:-.05em;color:#f1eee8;white-space:nowrap}
-.hb.sm{font-size:70px;line-height:104px}.hb.k{color:#ecb874}.hb.l{color:#5ec79a}.hb.a{color:#cf6e63}
+.hs{position:absolute;left:2px;top:0;font:800 34px/40px var(--f);letter-spacing:-.03em;color:rgba(255,244,234,.8);white-space:nowrap}
+.hb{position:absolute;left:0;top:46px;font:800 92px/104px var(--f);letter-spacing:-.05em;color:#fff4ea;white-space:nowrap}
+.hb.sm{font-size:70px;line-height:104px}.hb.k{color:#f0c089}.hb.l{color:#5ee6c0}.hb.a{color:#e67f71}
 .lt{display:inline-block;white-space:pre}
 #cap{left:31px;top:700px;z-index:9;background:transparent!important;box-shadow:none!important}
-#capbg{left:31px;top:700px;z-index:8;width:34px;background:rgba(16,14,12,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
-#cap .pk-w{opacity:0;color:#f1eee8;font-weight:800}
-#cap .pk-w.key{color:#ecb874}#cap .pk-w.lead{color:#5ec79a}#cap .pk-w.alert{color:#cf6e63}
+#capbg{left:31px;top:700px;z-index:8;width:34px;background:rgba(35,20,14,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
+#cap .pk-w{opacity:0;color:#fff4ea;font-weight:800}
+#cap .pk-w.key{color:#f0c089}#cap .pk-w.lead{color:#5ee6c0}#cap .pk-w.alert{color:#e67f71}
 #band{left:0;top:694px;width:540px;height:56px;background:transparent}
 </style>
 </head>
@@ -1303,11 +1303,11 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   // tick flies back to the terminal; a red copy lifted from the code's trail flies to the bank and is refused ("used"); the camera returns to frame 0.
   // Invented bank "Lumen", invented shop "Corner Café", our own three-arc mark, no network mark, fictional number. Facts: EMVCo (one-time cryptogram per
   // transaction, cannot be reused, verified by the issuer), ISO/IEC 14443 (passive card powered by the reader's field). Every frame a pure function of t.
-  var PRE = PK.preset('tech', null, { accent: '#ecb874', alert: '#cf6e63', ground: false, allow: ['#5ec79a'] });
+  var PRE = PK.preset('tech', null, { accent: '#f0c089', alert: '#e67f71', ground: false, allow: ['#5ee6c0'] });
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
   var TEXT = "Your card has no battery, yet one tap pays. The reader's radio field wakes the chip inside. The chip answers with a secret code for this payment only. Your bank checks that code and approves the payment. A copied code is useless, because it never works twice.", DUR = 19.1;
   var AT = [0.3, 3.74, 7.13, 11.2, 14.94];   // the config's voice.at (script v2, Voice check sample x draft ratio; pauses 1.0, payoff 1.3)
-  var KEY = '#ecb874', LEAD = '#5ec79a', ALERT = '#cf6e63', INK = '#f1eee8', IO = E.inOut3, TAU = Math.PI * 2;
+  var KEY = '#f0c089', LEAD = '#5ee6c0', ALERT = '#e67f71', INK = '#fff4ea', IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {};
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
   function back(k, s){ s = s == null ? 1.4 : s; k = cl(k); return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); }
@@ -1330,13 +1330,16 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   var BANK = { x: 900, y: 432, w: 330 }; BANK.h = BANK.w * .78;      // the bank, to the right of the set (the camera follows the code there)
   var LEDG = { x: 900, y: 640, w: 360, h: 120 };                     // its ledger, slides out under the door
 
-  // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
-  function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
-    bg.addColorStop(0, '#29231d'); bg.addColorStop(.42, '#171411'); bg.addColorStop(1, '#0b0a09'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
-    var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(242,184,102,0.15)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
+  // ---- the ground (screen space): Copper night (client, 11 Dec): #2e1b12 at the centre to #1a0f0a at the edge, a copper light pool #e79a5a
+  // behind the product (centre 35 % from the top, as on the chosen board), then a soft warm floor pool; it drifts with the camera (parallax 0.3) ----
+  function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 420, 30, 270, 480, 720);
+    bg.addColorStop(0, '#2e1b12'); bg.addColorStop(.5, '#231509'); bg.addColorStop(1, '#1a0f0a'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+    g.save(); g.translate(270 - ox * .15, 336); g.scale(1, .62); var cp = g.createRadialGradient(0, 0, 10, 0, 0, 430);
+    cp.addColorStop(0, 'rgba(231,154,90,0.30)'); cp.addColorStop(.45, 'rgba(231,154,90,0.13)'); cp.addColorStop(1, 'rgba(231,154,90,0)'); g.fillStyle = cp; g.fillRect(-700, -900, 1400, 1800); g.restore();
+    var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(245,192,131,0.15)'); pool.addColorStop(1, 'rgba(245,192,131,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960);
     // the back layer: a faint floor line grid that slides with the camera at 0.4 (depth on every pan)
-    g.save(); g.strokeStyle = 'rgba(242,214,170,.045)'; g.lineWidth = 1; var gx = -((cam.x * .4 * cam.z) % 60);
+    g.save(); g.strokeStyle = 'rgba(251,217,177,.045)'; g.lineWidth = 1; var gx = -((cam.x * .4 * cam.z) % 60);
     for (var x = gx; x < 560; x += 60) { g.beginPath(); g.moveTo(x, 760); g.lineTo(270 + (x - 270) * 1.8, 960); g.stroke(); }
     g.restore(); }
 
@@ -1361,57 +1364,58 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     // contact shadow on the terminal below it (2 layers)
     ell(p.x + 8, p.y + 70 * (p.s || 1), w * .52, 34, .42 * (1 - .4 * (A.lift || 0))); ell(p.x + 8, p.y + 60, w * .36, 20, .3);
     g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
-    rr(-w / 2 + 3, -h / 2 + th * .7, w, h, r); g.fillStyle = '#081512'; g.fill();                      // the edge (thickness)
-    var f = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); f.addColorStop(0, '#46a091'); f.addColorStop(.45, '#32796f'); f.addColorStop(1, '#22564f');
+    rr(-w / 2 + 3, -h / 2 + th * .7, w, h, r); g.fillStyle = '#26160f'; g.fill();                      // the edge (thickness)
+    var f = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); f.addColorStop(0, '#c46a3c'); f.addColorStop(.45, '#9a4f28'); f.addColorStop(1, '#733817');
     rr(-w / 2, -h / 2, w, h, r); g.fillStyle = f; g.fill();
     g.save(); rr(-w / 2, -h / 2, w, h, r); g.clip();
     g.globalAlpha = .05 * (1 - xr); g.strokeStyle = '#fff'; g.lineWidth = 1; for (var i = -h; i < h; i += 5) { g.beginPath(); g.moveTo(-w / 2, i); g.lineTo(w / 2, i + 14); g.stroke(); } g.globalAlpha = 1;
     // the key light: a soft fold that slides with the card's turn (a highlight that moves)
     var hx = -w * .5 + w * .25 * Math.sin(p.rot * 6 + t * .35), sh = g.createLinearGradient(hx, -h / 2, hx + w * .6, h * .4);
-    sh.addColorStop(0, 'rgba(255,236,200,0.22)'); sh.addColorStop(.5, 'rgba(255,236,200,0.04)'); sh.addColorStop(1, 'rgba(255,236,200,0)'); g.fillStyle = sh; g.fillRect(-w / 2, -h / 2, w, h);
+    sh.addColorStop(0, 'rgba(255,236,202,0.22)'); sh.addColorStop(.5, 'rgba(255,236,202,0.04)'); sh.addColorStop(1, 'rgba(255,236,202,0)'); g.fillStyle = sh; g.fillRect(-w / 2, -h / 2, w, h);
     // x-ray: the face goes to dark glass and shows what is inside, a copper coil and the chip, nothing else (no battery)
-    if (xr > .002) { g.fillStyle = 'rgba(6,14,13,' + (.72 * xr) + ')'; g.fillRect(-w / 2, -h / 2, w, h);
+    if (xr > .002) { g.fillStyle = 'rgba(33,19,13,' + (.72 * xr) + ')'; g.fillRect(-w / 2, -h / 2, w, h);
       var cg = A.coil || 0;
       g.lineJoin = 'round'; g.lineCap = 'round';
       spiralLine(); g.strokeStyle = 'rgba(0,0,0,' + (.5 * xr) + ')'; g.lineWidth = 6; g.stroke();                       // the wire's shadow
-      spiralLine(); g.strokeStyle = 'rgba(150,92,44,' + (.95 * xr) + ')'; g.lineWidth = 4.2; g.stroke();                  // copper
-      spiralLine(); g.strokeStyle = 'rgba(255,214,160,' + (.45 * xr) + ')'; g.lineWidth = 1.2; g.stroke();                 // its highlight
-      if (cg > .01) { g.save(); g.shadowColor = rgba(KEY, .95 * cg); g.shadowBlur = 18 * cg; spiralLine(); g.strokeStyle = 'rgba(255,214,140,' + (.9 * cg * xr) + ')'; g.lineWidth = 4.6; g.stroke();
-        spiralLine(); g.shadowBlur = 0; g.strokeStyle = 'rgba(255,248,225,' + (.8 * cg * xr) + ')'; g.lineWidth = 1.6; g.stroke(); g.restore(); }
+      spiralLine(); g.strokeStyle = 'rgba(158,112,64,' + (.95 * xr) + ')'; g.lineWidth = 4.2; g.stroke();                  // copper
+      spiralLine(); g.strokeStyle = 'rgba(255,218,171,' + (.45 * xr) + ')'; g.lineWidth = 1.2; g.stroke();                 // its highlight
+      if (cg > .01) { g.save(); g.shadowColor = rgba(KEY, .6 * cg); g.shadowBlur = 10 * cg; spiralLine(); g.strokeStyle = rgba(KEY, .85 * cg * xr); g.lineWidth = 4.4; g.stroke();
+        spiralLine(); g.shadowBlur = 0; g.strokeStyle = 'rgba(255,244,234,' + (.8 * cg * xr) + ')'; g.lineWidth = 1.6; g.stroke(); g.restore(); }
       // current: bright pulses running along the wire, inward to the chip
       var cur = A.cur || 0; if (cur > .01) { g.save(); g.setLineDash([26, SPIRAL.len / 6 - 26]); g.lineDashOffset = -t * 300; spiralLine();
-        g.shadowColor = rgba(KEY, .9); g.shadowBlur = 10; g.strokeStyle = 'rgba(255,246,220,' + (.95 * cur * xr) + ')'; g.lineWidth = 4.4; g.stroke(); g.restore(); } }
+        g.shadowColor = rgba(KEY, .6); g.shadowBlur = 7; g.strokeStyle = 'rgba(255,244,234,' + (.95 * cur * xr) + ')'; g.lineWidth = 4.2; g.stroke(); g.restore(); } }
     g.restore();
-    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,240,215,0.30)'; g.lineWidth = 1.6; g.stroke();
+    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,244,234,0.30)'; g.lineWidth = 1.6; g.stroke();
     // rim light on the card's word (one at a time; outside the edge, never over its text)
-    var rim = A.cardRim || 0; if (rim > .01) { g.save(); g.shadowColor = rgba(KEY, .8 * rim); g.shadowBlur = 16 * rim; rr(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6, r + 3); g.strokeStyle = rgba(KEY, .85 * rim); g.lineWidth = 2.2; g.stroke(); g.restore(); }
+    var rim = A.cardRim || 0; if (rim > .01) { g.save(); g.shadowColor = rgba(LEAD, .55 * rim); g.shadowBlur = 9 * rim; rr(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6, r + 3); g.strokeStyle = rgba(LEAD, .8 * rim); g.lineWidth = 1.8; g.stroke(); g.restore(); }
     chip(t, z, 1);
     var ta = 1 - .55 * xr;
-    waveMark(CHIP.x + CHIP.w + w * .07, CHIP.y + CHIP.h / 2, w * .07, '#e9e3d6', .85 * ta);
+    waveMark(CHIP.x + CHIP.w + w * .07, CHIP.y + CHIP.h / 2, w * .07, '#faeee4', .85 * ta);
     g.globalAlpha = ta; g.fillStyle = INK; g.font = '800 ' + Math.round(w * .062) + 'px Sora'; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillText('Lumen', -w * .40, -h * .26);
-    g.font = '600 ' + Math.round(w * .028) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,0.62)'; g.fillText('DEBIT', w * .27, -h * .27);
-    g.font = '500 ' + Math.round(w * .046) + 'px "DM Mono"'; g.fillStyle = 'rgba(241,238,232,0.9)'; g.fillText('•••• •••• •••• 4821', -w * .40, h * .22);
-    g.font = '500 ' + Math.round(w * .03) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,0.58)'; g.fillText('A. CUSTOMER      09/29', -w * .40, h * .37);
+    g.font = '600 ' + Math.round(w * .028) + 'px Sora'; g.fillStyle = 'rgba(255,244,234,0.62)'; g.fillText('DEBIT', w * .27, -h * .27);
+    g.font = '500 ' + Math.round(w * .046) + 'px "DM Mono"'; g.fillStyle = 'rgba(255,244,234,0.9)'; g.fillText('•••• •••• •••• 4821', -w * .40, h * .22);
+    g.font = '500 ' + Math.round(w * .03) + 'px Sora'; g.fillStyle = 'rgba(255,244,234,0.58)'; g.fillText('A. CUSTOMER      09/29', -w * .40, h * .37);
     var hx2 = w * .27, hy = h * .24, hw = w * .13, hh = hw * .62, hg = g.createLinearGradient(hx2 + 30 * Math.sin(t * .6), hy, hx2 + hw, hy + hh);
-    hg.addColorStop(0, '#d9d3c4'); hg.addColorStop(.35, '#f3e7c7'); hg.addColorStop(.6, '#b9c9c0'); hg.addColorStop(1, '#8f8a7c');
+    hg.addColorStop(0, '#f3e6dc'); hg.addColorStop(.35, '#fcf1e6'); hg.addColorStop(.6, '#edded4'); hg.addColorStop(1, '#b39785');
     rr(hx2, hy, hw, hh, 8); g.fillStyle = hg; g.globalAlpha = .85 * ta; g.fill(); g.globalAlpha = 1;
     g.restore(); }
 
   // ---- the chip: gold contact plate with the real pad pattern (owner chat fix 2), in card-local units; lines keep about 1.8-3.7 px on screen ----
   function chip(t, z){ var x = CHIP.x, y = CHIP.y, w = CHIP.w, h = CHIP.h, r = w * .16, lw = .35 + 1.5 / z;
     var sx = x + w * (.2 + .6 * (.5 + .5 * Math.sin(t * .7))), cg = g.createLinearGradient(x, y, x + w, y + h);
-    cg.addColorStop(0, '#f6dc9a'); cg.addColorStop(.5, '#c99a4a'); cg.addColorStop(1, '#8e6a2c');
+    cg.addColorStop(0, '#ffdca8'); cg.addColorStop(.5, '#d3a369'); cg.addColorStop(1, '#9e7747');
     rr(x, y, w, h, r); g.fillStyle = cg; g.fill();
     // a moving specular band (the light shifts as the camera dives)
     g.save(); rr(x, y, w, h, r); g.clip(); var sp = g.createLinearGradient(sx - w * .25, y, sx + w * .25, y + h);
-    sp.addColorStop(0, 'rgba(255,250,225,0)'); sp.addColorStop(.5, 'rgba(255,250,225,.28)'); sp.addColorStop(1, 'rgba(255,250,225,0)'); g.fillStyle = sp; g.fillRect(x, y, w, h);
+    sp.addColorStop(0, 'rgba(255,244,234,0)'); sp.addColorStop(.5, 'rgba(255,244,234,.28)'); sp.addColorStop(1, 'rgba(255,244,234,0)'); g.fillStyle = sp; g.fillRect(x, y, w, h);
     // the pads light in turn when the chip answers (A.pads[i])
     var pads = A.pads || [], PADS = [[0, 0, .3, .34], [0, .34, .3, .32], [0, .66, .3, .34], [.7, 0, .3, .34], [.7, .34, .3, .32], [.7, .66, .3, .34], [.3, 0, .4, .2], [.3, .8, .4, .2]];
-    PADS.forEach(function(q, i){ var k = pads[i] || 0; if (k > .01) { g.fillStyle = 'rgba(255,214,140,' + (.55 * k) + ')'; g.fillRect(x + q[0] * w, y + q[1] * h, q[2] * w, q[3] * h); } });
-    var wake = A.chipWake || 0; if (wake > .01) { var wg = g.createRadialGradient(x + w / 2, y + h / 2, 0, x + w / 2, y + h / 2, w * .7); wg.addColorStop(0, 'rgba(255,226,160,' + (.6 * wake) + ')'); wg.addColorStop(1, 'rgba(255,226,160,0)'); g.fillStyle = wg; g.fillRect(x, y, w, h); }
+    PADS.forEach(function(q, i){ var k = pads[i] || 0; if (k > .01) { g.fillStyle = 'rgba(255,244,234,' + (.32 * k) + ')'; g.fillRect(x + q[0] * w, y + q[1] * h, q[2] * w, q[3] * h); g.strokeStyle = rgba(LEAD, .95 * k); g.lineWidth = Math.max(1, w * .012); g.strokeRect(x + q[0] * w + .5, y + q[1] * h + .5, q[2] * w - 1, q[3] * h - 1); } });
+    var wake = A.chipWake || 0; if (wake > .01) { var wg = g.createRadialGradient(x + w / 2, y + h / 2, 0, x + w / 2, y + h / 2, w * .7); wg.addColorStop(0, 'rgba(255,244,234,' + (.4 * wake) + ')'); wg.addColorStop(1, 'rgba(255,244,234,0)'); g.fillStyle = wg; g.fillRect(x, y, w, h);
+      g.save(); g.shadowColor = rgba(LEAD, .5 * wake); g.shadowBlur = 8; rr(x - 2, y - 2, w + 4, h + 4, r + 2); g.strokeStyle = rgba(LEAD, .9 * wake); g.lineWidth = Math.max(1.2, w * .014); g.stroke(); g.restore(); }
     g.restore();
     // the grooves: two columns of three pads, a top and a bottom pad, a centre plate with cut corners, curved joins (as on a real contact plate)
-    g.strokeStyle = 'rgba(70,46,12,0.8)'; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(91,64,32,0.8)'; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
     var cx0 = x + w * .3, cx1 = x + w * .7, cy0 = y + h * .2, cy1 = y + h * .8;
     g.beginPath();
     g.moveTo(x, y + h * .34); g.lineTo(cx0, y + h * .34); g.moveTo(x, y + h * .66); g.lineTo(cx0, y + h * .66);
@@ -1423,49 +1427,49 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     // the centre plate with cut corners
     var c = w * .06; g.beginPath(); g.moveTo(cx0 + c, cy0); g.lineTo(cx1 - c, cy0); g.lineTo(cx1, cy0 + c); g.lineTo(cx1, cy1 - c); g.lineTo(cx1 - c, cy1); g.lineTo(cx0 + c, cy1); g.lineTo(cx0, cy1 - c); g.lineTo(cx0, cy0 + c); g.closePath(); g.stroke();
     // fine detail visible only in the close-up: a second, thinner groove inside each joint and the moulded edge
-    if (z > 2.5) { g.save(); g.globalAlpha = cl((z - 2.5) / 2); g.strokeStyle = 'rgba(255,240,200,0.45)'; g.lineWidth = lw * .5; g.beginPath();
+    if (z > 2.5) { g.save(); g.globalAlpha = cl((z - 2.5) / 2); g.strokeStyle = 'rgba(255,239,202,0.45)'; g.lineWidth = lw * .5; g.beginPath();
       g.moveTo(x + 1.5 / z * 2, y + h * .34 + lw); g.lineTo(cx0 - lw, y + h * .34 + lw); g.moveTo(x + w - 3 / z, y + h * .66 + lw); g.lineTo(cx1 + lw, y + h * .66 + lw); g.stroke();
       rr(x - w * .03, y - h * .03, w * 1.06, h * 1.06, r * 1.15); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = lw; g.stroke(); g.restore(); }
-    rr(x + .5, y + .5, w - 1, h - 1, r); g.strokeStyle = 'rgba(255,248,220,0.6)'; g.lineWidth = lw * .7; g.stroke(); }
+    rr(x + .5, y + .5, w - 1, h - 1, r); g.strokeStyle = 'rgba(255,244,234,0.6)'; g.lineWidth = lw * .7; g.stroke(); }
 
   // ---- the terminal ----
   function terminal(t){ var w = TM.w, h = TM.h, r = w * .12, ok = A.okK || 0;
     ell(TM.x + 10, TM.y + h * .5, w * .62, 40, .7);
     g.save(); g.translate(TM.x, TM.y + (A.tmY || 0));
-    rr(-w / 2 + 12, -h / 2 + 9, w, h, r); g.fillStyle = '#0b0b0a'; g.fill();
-    var b = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); b.addColorStop(0, '#5c5954'); b.addColorStop(.5, '#3f3c39'); b.addColorStop(1, '#2a2826');
+    rr(-w / 2 + 12, -h / 2 + 9, w, h, r); g.fillStyle = '#20120c'; g.fill();
+    var b = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); b.addColorStop(0, '#6d5141'); b.addColorStop(.5, '#42291c'); b.addColorStop(1, '#362116');
     rr(-w / 2, -h / 2, w, h, r); g.fillStyle = b; g.fill();
-    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,236,205,0.28)'; g.lineWidth = 1.6; g.stroke();
-    var kl = g.createRadialGradient(-w * .15 + 20 * Math.sin(t / 3), -h * .45, 4, -w * .15, -h * .45, w * .9); kl.addColorStop(0, 'rgba(242,184,102,0.20)'); kl.addColorStop(1, 'rgba(242,184,102,0)');
+    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,237,206,0.28)'; g.lineWidth = 1.6; g.stroke();
+    var kl = g.createRadialGradient(-w * .15 + 20 * Math.sin(t / 3), -h * .45, 4, -w * .15, -h * .45, w * .9); kl.addColorStop(0, 'rgba(245,192,131,0.20)'); kl.addColorStop(1, 'rgba(245,192,131,0)');
     rr(-w / 2, -h / 2, w, h, r); g.fillStyle = kl; g.fill();
     // screen
     var sx = -w * .4, sy = -h * .44, sw = w * .8, shh = h * .28;
-    rr(sx - 5, sy - 5, sw + 10, shh + 10, 18); g.fillStyle = '#080807'; g.fill();
-    var sg = g.createLinearGradient(0, sy, 0, sy + shh); sg.addColorStop(0, '#1c2a27'); sg.addColorStop(1, '#0f1716'); rr(sx, sy, sw, shh, 14); g.fillStyle = sg; g.fill();
+    rr(sx - 5, sy - 5, sw + 10, shh + 10, 18); g.fillStyle = '#1d110b'; g.fill();
+    var sg = g.createLinearGradient(0, sy, 0, sy + shh); sg.addColorStop(0, '#352016'); sg.addColorStop(1, '#291810'); rr(sx, sy, sw, shh, 14); g.fillStyle = sg; g.fill();
     g.save(); rr(sx, sy, sw, shh, 14); g.clip(); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.fillStyle = 'rgba(241,238,232,0.62)'; g.font = '500 ' + Math.round(w * .065) + 'px Sora'; g.fillText('Corner Café', 0, sy + shh * .23);
+    g.fillStyle = 'rgba(255,244,234,0.62)'; g.font = '500 ' + Math.round(w * .065) + 'px Sora'; g.fillText('Corner Café', 0, sy + shh * .23);
     g.fillStyle = INK; g.font = '800 ' + Math.round(w * .175) + 'px Sora'; g.fillText('$12.40', 0, sy + shh * .62);
     // the status line: TAP CARD slides up out of view as the tick rises in (a move, not a fade)
     var oy = 34 * SE(ok); g.save(); g.beginPath(); g.rect(sx, sy + shh * .68, sw, shh * .32); g.clip();
     g.fillStyle = KEY; g.font = '700 ' + Math.round(w * .07) + 'px Sora'; g.fillText('TAP CARD', 0, sy + shh * .9 - oy);
     if (ok > .01) { var ty = sy + shh * .84 + 34 * (1 - SE(ok)), tk = back(cl(ok * 1.2), 1.6); g.fillStyle = LEAD; g.beginPath(); g.arc(0, ty, 15 * tk, 0, TAU); g.fill();
-      g.strokeStyle = '#0d2a20'; g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-6.5 * tk, ty); g.lineTo(-1.5 * tk, ty + 5 * tk); g.lineTo(7 * tk, ty - 5 * tk); g.stroke(); }
+      g.strokeStyle = '#331f15'; g.lineWidth = 4.5; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-6.5 * tk, ty); g.lineTo(-1.5 * tk, ty + 5 * tk); g.lineTo(7 * tk, ty - 5 * tk); g.stroke(); }
     g.restore();
     var gl = g.createLinearGradient(sx, sy, sx + sw * .6, sy + shh); gl.addColorStop(0, 'rgba(255,255,255,0.08)'); gl.addColorStop(.4, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(sx, sy, sw, shh);
     g.restore();
     // the screen rim lights on "approves" (one rim at a time)
-    var srim = A.tmRim || 0; if (srim > .01) { g.save(); g.shadowColor = rgba(LEAD, .8 * srim); g.shadowBlur = 14 * srim; rr(sx - 8, sy - 8, sw + 16, shh + 16, 20); g.strokeStyle = rgba(LEAD, .9 * srim); g.lineWidth = 2.2; g.stroke(); g.restore(); }
+    var srim = A.tmRim || 0; if (srim > .01) { g.save(); g.shadowColor = rgba(LEAD, .55 * srim); g.shadowBlur = 9 * srim; rr(sx - 8, sy - 8, sw + 16, shh + 16, 20); g.strokeStyle = rgba(LEAD, .85 * srim); g.lineWidth = 1.8; g.stroke(); g.restore(); }
     // status lights: they light in turn as the payment is read and approved
-    for (var i = 0; i < 4; i++) { var on = A.led ? A.led[i] : 0; g.fillStyle = on > .01 ? (ok > .5 ? LEAD : KEY) : '#3a3936'; g.globalAlpha = on > .01 ? .4 + .6 * on : 1;
+    for (var i = 0; i < 4; i++) { var on = A.led ? A.led[i] : 0; g.fillStyle = on > .01 ? LEAD : '#40271b'; g.globalAlpha = on > .01 ? .4 + .6 * on : 1;
       g.beginPath(); g.arc(-w * .18 + i * w * .12, -h * .125, 5.5, 0, TAU); g.fill(); g.globalAlpha = 1; }
     // the tap zone mark under the screen (it pulses with the field)
     waveMark(6, -h * .04, w * .12, KEY, .7 + .3 * (A.fieldK || 0), 4.6);
     // keypad
     var kx = -w * .36, ky = h * .06, kw = w * .72, kh = h * .38;
     for (var rI = 0; rI < 4; rI++) for (var cI = 0; cI < 3; cI++) { var bw = kw / 3 - 14, bh = kh / 4 - 14, x = kx + cI * kw / 3 + 7, y = ky + rI * kh / 4 + 7;
-      rr(x, y + 4, bw, bh, 11); g.fillStyle = '#0c0c0b'; g.fill(); var kg = g.createLinearGradient(0, y, 0, y + bh); kg.addColorStop(0, '#5e5b56'); kg.addColorStop(1, '#43413d');
-      rr(x, y, bw, bh, 11); g.fillStyle = kg; g.fill(); rr(x + 1, y + 1, bw - 2, bh - 2, 11); g.strokeStyle = 'rgba(255,240,215,0.2)'; g.lineWidth = 1.2; g.stroke();
-      var lab = ['1','2','3','4','5','6','7','8','9','✕','0','✓'][rI * 3 + cI]; g.fillStyle = lab === '✕' ? ALERT : lab === '✓' ? LEAD : 'rgba(241,238,232,0.85)';
+      rr(x, y + 4, bw, bh, 11); g.fillStyle = '#21130d'; g.fill(); var kg = g.createLinearGradient(0, y, 0, y + bh); kg.addColorStop(0, '#705444'); kg.addColorStop(1, '#482f21');
+      rr(x, y, bw, bh, 11); g.fillStyle = kg; g.fill(); rr(x + 1, y + 1, bw - 2, bh - 2, 11); g.strokeStyle = 'rgba(255,244,234,0.2)'; g.lineWidth = 1.2; g.stroke();
+      var lab = ['1','2','3','4','5','6','7','8','9','✕','0','✓'][rI * 3 + cI]; g.fillStyle = lab === '✕' ? ALERT : lab === '✓' ? LEAD : 'rgba(255,244,234,0.85)';
       g.font = '700 ' + Math.round(bh * .42) + 'px Sora'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lab, x + bw / 2, y + bh / 2 + 1); }
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
     g.restore(); }
@@ -1480,45 +1484,45 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
 
   // ---- the bank (a building: pediment, four columns, steps; "LUMEN BANK" on the frieze); its door lights when the code arrives ----
   function bank(t){ var w = BANK.w, h = BANK.h, by = 2 * Math.sin(TAU * t / 2.9); ell(BANK.x, BANK.y + h * .52, w * .62, 34, .6); g.save(); g.translate(BANK.x + 1.5 * Math.sin(TAU * t / 3.7), BANK.y + by);
-    var st = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); st.addColorStop(0, '#d9cdb8'); st.addColorStop(.5, '#a89a83'); st.addColorStop(1, '#6f6453');
-    var dark = g.createLinearGradient(0, -h / 2, 0, h / 2); dark.addColorStop(0, '#2c2722'); dark.addColorStop(1, '#16130f');
+    var st = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); st.addColorStop(0, '#f1e4d9'); st.addColorStop(.5, '#c6af9f'); st.addColorStop(1, '#7f6352');
+    var dark = g.createLinearGradient(0, -h / 2, 0, h / 2); dark.addColorStop(0, '#362116'); dark.addColorStop(1, '#28170f');
     // pediment
-    g.beginPath(); g.moveTo(-w * .54, -h * .2); g.lineTo(0, -h * .5); g.lineTo(w * .54, -h * .2); g.closePath(); g.fillStyle = st; g.fill(); g.strokeStyle = 'rgba(255,245,225,.45)'; g.lineWidth = 1.5; g.stroke();
-    rr(-w * .5, -h * .2, w, h * .12, 3); g.fillStyle = st; g.fill(); g.fillStyle = '#2b241c'; g.font = '800 ' + Math.round(w * .07) + 'px Sora'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.beginPath(); g.moveTo(-w * .54, -h * .2); g.lineTo(0, -h * .5); g.lineTo(w * .54, -h * .2); g.closePath(); g.fillStyle = st; g.fill(); g.strokeStyle = 'rgba(255,244,234,.45)'; g.lineWidth = 1.5; g.stroke();
+    rr(-w * .5, -h * .2, w, h * .12, 3); g.fillStyle = st; g.fill(); g.fillStyle = '#341f15'; g.font = '800 ' + Math.round(w * .07) + 'px Sora'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('LUMEN  BANK', 0, -h * .14 + 1);
     // the hall behind the columns, the door
     rr(-w * .44, -h * .08, w * .88, h * .46, 2); g.fillStyle = dark; g.fill();
-    var dg = A.door || 0, dc = A.doorCol || KEY; rr(-w * .1, h * .06, w * .2, h * .32, [w * .1, w * .1, 0, 0]); g.fillStyle = '#0d0b09'; g.fill();
-    if (dg > .01) { g.save(); g.shadowColor = rgba(dc, .9 * dg); g.shadowBlur = 24 * dg; rr(-w * .1, h * .06, w * .2, h * .32, [w * .1, w * .1, 0, 0]); g.fillStyle = rgba(dc, .65 * dg); g.fill(); g.restore(); }
+    var dg = A.door || 0, dc = A.doorCol || KEY; rr(-w * .1, h * .06, w * .2, h * .32, [w * .1, w * .1, 0, 0]); g.fillStyle = '#20130c'; g.fill();
+    if (dg > .01) { g.save(); g.shadowColor = rgba(dc, .6 * dg); g.shadowBlur = 14 * dg; rr(-w * .1, h * .06, w * .2, h * .32, [w * .1, w * .1, 0, 0]); g.fillStyle = rgba(dc, .92 * dg); g.fill(); g.restore(); }
     for (var i = 0; i < 4; i++) { var cx = -w * .38 + i * w * .253, cw = w * .1; if (i === 1 || i === 2) cx += (i === 1 ? -1 : 1) * w * .02;
-      var cg = g.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0); cg.addColorStop(0, '#8c7f6a'); cg.addColorStop(.35, '#e6dcc8'); cg.addColorStop(1, '#7a6e5b');
-      g.fillStyle = cg; g.fillRect(cx - cw / 2, -h * .08, cw, h * .46); g.strokeStyle = 'rgba(60,50,38,.35)'; g.lineWidth = 1; for (var f = 1; f < 4; f++) { g.beginPath(); g.moveTo(cx - cw / 2 + f * cw / 4, -h * .06); g.lineTo(cx - cw / 2 + f * cw / 4, h * .36); g.stroke(); }
+      var cg = g.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0); cg.addColorStop(0, '#a98b77'); cg.addColorStop(.35, '#f8ebe1'); cg.addColorStop(1, '#8f725f');
+      g.fillStyle = cg; g.fillRect(cx - cw / 2, -h * .08, cw, h * .46); g.strokeStyle = 'rgba(61,37,25,.35)'; g.lineWidth = 1; for (var f = 1; f < 4; f++) { g.beginPath(); g.moveTo(cx - cw / 2 + f * cw / 4, -h * .06); g.lineTo(cx - cw / 2 + f * cw / 4, h * .36); g.stroke(); }
       rr(cx - cw * .65, -h * .1, cw * 1.3, h * .035, 2); g.fillStyle = st; g.fill(); rr(cx - cw * .65, h * .36, cw * 1.3, h * .035, 2); g.fill(); }
     // steps
-    for (var s = 0; s < 3; s++) { rr(-w * (.5 + s * .03), h * (.395 + s * .04), w * (1 + s * .06), h * .04, 2); g.fillStyle = st; g.fill(); g.strokeStyle = 'rgba(255,245,225,.35)'; g.lineWidth = 1; g.stroke(); }
-    var br = A.bankRim || 0; if (br > .01) { g.save(); g.shadowColor = rgba(A.bankRimCol || KEY, .8 * br); g.shadowBlur = 16 * br; g.strokeStyle = rgba(A.bankRimCol || KEY, .9 * br); g.lineWidth = 2.2;
+    for (var s = 0; s < 3; s++) { rr(-w * (.5 + s * .03), h * (.395 + s * .04), w * (1 + s * .06), h * .04, 2); g.fillStyle = st; g.fill(); g.strokeStyle = 'rgba(255,244,234,.35)'; g.lineWidth = 1; g.stroke(); }
+    var br = A.bankRim || 0; if (br > .01) { g.save(); g.shadowColor = rgba(A.bankRimCol || LEAD, .55 * br); g.shadowBlur = 9 * br; g.strokeStyle = rgba(A.bankRimCol || LEAD, .85 * br); g.lineWidth = 1.8;
       g.beginPath(); g.moveTo(-w * .58, -h * .19); g.lineTo(0, -h * .54); g.lineTo(w * .58, -h * .19); g.stroke(); g.restore(); }
     g.restore(); }
 
   // ---- the bank's ledger: a dark card that slides out of the door; rows rise in (code, mark, word) ----
   function ledger(t){ var k = A.ledK || 0; if (k < .002) return; var w = LEDG.w, h = LEDG.h, y = LEDG.y - (h + 30) * (1 - back(SE(k), 1.2)), x = LEDG.x;
     g.save(); g.beginPath(); g.rect(x - w / 2 - 20, BANK.y + BANK.h * .53, w + 40, 400); g.clip();
-    ell(x, y + h / 2 + 14, w * .5, 18, .5); rr(x - w / 2, y - h / 2, w, h, 18); g.fillStyle = '#141b19'; g.fill(); rr(x - w / 2 + 1, y - h / 2 + 1, w - 2, h - 2, 18); g.strokeStyle = 'rgba(255,240,215,.22)'; g.lineWidth = 1.4; g.stroke();
+    ell(x, y + h / 2 + 14, w * .5, 18, .5); rr(x - w / 2, y - h / 2, w, h, 18); g.fillStyle = '#2d1a12'; g.fill(); rr(x - w / 2 + 1, y - h / 2 + 1, w - 2, h - 2, 18); g.strokeStyle = 'rgba(255,244,234,.22)'; g.lineWidth = 1.4; g.stroke();
     [[A.row1 || 0, '✓', LEAD, 'PAID'], [A.row2 || 0, '✕', ALERT, 'USED']].forEach(function(R, i){ var kk = R[0]; if (kk < .002) return; var ry = y - h / 2 + 34 + i * 54 + 14 * (1 - back(SE(kk), 1.3));
-      g.globalAlpha = SE(kk); g.font = '500 26px "DM Mono"'; g.fillStyle = i ? 'rgba(241,238,232,.7)' : INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('7F3A·91C2', x - w / 2 + 22, ry);
-      g.fillStyle = R[2]; g.beginPath(); g.arc(x + 58, ry, 15, 0, TAU); g.fill(); g.fillStyle = '#0d0f0e'; g.font = '800 18px Sora'; g.textAlign = 'center'; g.fillText(R[1], x + 58, ry + 1);
+      g.globalAlpha = SE(kk); g.font = '500 26px "DM Mono"'; g.fillStyle = i ? 'rgba(255,244,234,.7)' : INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('7F3A·91C2', x - w / 2 + 22, ry);
+      g.fillStyle = R[2]; g.beginPath(); g.arc(x + 58, ry, 15, 0, TAU); g.fill(); g.fillStyle = '#23140e'; g.font = '800 18px Sora'; g.textAlign = 'center'; g.fillText(R[1], x + 58, ry + 1);
       g.fillStyle = R[2]; g.font = '800 24px Sora'; g.textAlign = 'left'; g.fillText(R[3], x + 84, ry + 1); g.globalAlpha = 1;
-      if (i === 1 && (A.row2Rim || 0) > .01) { g.save(); g.shadowColor = rgba(ALERT, .8 * A.row2Rim); g.shadowBlur = 12 * A.row2Rim; rr(x - w / 2 + 8, ry - 22, w - 16, 44, 12); g.strokeStyle = rgba(ALERT, .9 * A.row2Rim); g.lineWidth = 2; g.stroke(); g.restore(); } });
+      if (i === 1 && (A.row2Rim || 0) > .01) { g.save(); g.shadowColor = rgba(ALERT, .55 * A.row2Rim); g.shadowBlur = 8 * A.row2Rim; rr(x - w / 2 + 8, ry - 22, w - 16, 44, 12); g.strokeStyle = rgba(ALERT, .9 * A.row2Rim); g.lineWidth = 2; g.stroke(); g.restore(); } });
     g.restore(); }
 
   // ---- the code pill (screen space at the world point's screen position; size follows the view) ----
   function pill(sx, sy, s, col, k, label, mark, mk, sub, subK){ if (k < .002) return; subK = sub ? cl(subK || 0) : 0; var w = 230 * s, h = (64 + 34 * SE(subK)) * s, ty = -17 * s * SE(subK); g.save(); g.translate(sx, sy); var sc = back(SE(k), 1.3); g.scale(sc, sc); mk = mk == null ? 1 : mk;
     ell(6, h * .75, w * .5, 12 * s, .45);
-    rr(-w / 2, -h / 2, w, h, 32 * s); var pg = g.createLinearGradient(0, -h / 2, 0, h / 2); pg.addColorStop(0, '#24302c'); pg.addColorStop(1, '#121a18'); g.fillStyle = pg; g.fill();
+    rr(-w / 2, -h / 2, w, h, 32 * s); var pg = g.createLinearGradient(0, -h / 2, 0, h / 2); pg.addColorStop(0, '#392317'); pg.addColorStop(1, '#2c1a11'); g.fillStyle = pg; g.fill();
     rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, 32 * s - 1); g.strokeStyle = col[0] === 'r' ? col : rgba(col, .95); g.lineWidth = 2.2; g.stroke();
     g.fillStyle = INK; g.font = '500 ' + (30 * s).toFixed(1) + 'px "DM Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, mark ? -14 * s * SE(mk) : 0, 1 + ty);
-    if (subK > .01) { g.save(); g.globalAlpha = SE(P(subK, .35, 1)); g.fillStyle = 'rgba(241,238,232,.86)'; g.font = '700 ' + (19 * s).toFixed(1) + 'px Sora'; g.fillText(sub, 0, 23 * s + 6 * s * (1 - SE(P(subK, .35, 1)))); g.restore(); }   /* the second line rises inside the pill (TEXT CLEAR c: a label never sits on the chip) */
-    if (mark && mk > .01) { var ms = back(SE(mk), 1.5); g.save(); g.translate(w / 2 - 30 * s, 0); g.scale(ms, ms); g.fillStyle = col; g.beginPath(); g.arc(0, 0, 17 * s, 0, TAU); g.fill(); g.fillStyle = '#0d0f0e'; g.font = '800 ' + (20 * s).toFixed(1) + 'px Sora'; g.fillText(mark, 0, 1); g.restore(); }
+    if (subK > .01) { g.save(); g.globalAlpha = SE(P(subK, .35, 1)); g.fillStyle = 'rgba(255,244,234,.86)'; g.font = '700 ' + (19 * s).toFixed(1) + 'px Sora'; g.fillText(sub, 0, 23 * s + 6 * s * (1 - SE(P(subK, .35, 1)))); g.restore(); }   /* the second line rises inside the pill (TEXT CLEAR c: a label never sits on the chip) */
+    if (mark && mk > .01) { var ms = back(SE(mk), 1.5); g.save(); g.translate(w / 2 - 30 * s, 0); g.scale(ms, ms); g.fillStyle = col; g.beginPath(); g.arc(0, 0, 17 * s, 0, TAU); g.fill(); g.fillStyle = '#23140e'; g.font = '800 ' + (20 * s).toFixed(1) + 'px Sora'; g.fillText(mark, 0, 1); g.restore(); }
     g.restore(); }
 
   // ---- the camera: a chain of eased moves (x, y = the world point at screen (270, 520); z = zoom, eased in log) ----
@@ -1619,8 +1623,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.tmRim = ease2(t, A.ok, .7); A.tmY = 4 * kick(t, A.ok);
     A.ledK = P(t, A.appr - .6, A.appr + .3) * (1 - SE(P(t, A.LS + .4, A.LS + .9)));
     A.row1 = P(t, A.appr - .05, A.appr + .4); A.row2 = P(t, A.hit + .05, A.hit + .5); A.row2Rim = bump(t, A.twice, .7);
-    A.door = Math.max(ease2(t, A.arrive - .05, .6), ease2(t, A.appr, .7), ease2(t, A.hit, .7)); A.doorCol = t > A.hit - .1 ? ALERT : t > A.appr - .1 ? LEAD : KEY;
-    A.bankRim = Math.max(ease2(t, A.chk, .7), ease2(t, A.hit + .05, .7)); A.bankRimCol = t > A.hit - .1 ? ALERT : KEY;
+    A.door = Math.max(ease2(t, A.arrive - .05, .6), ease2(t, A.appr, .7), ease2(t, A.hit, .7)); A.doorCol = t > A.hit - .1 ? ALERT : LEAD;
+    A.bankRim = Math.max(ease2(t, A.chk, .7), ease2(t, A.hit + .05, .7)); A.bankRimCol = t > A.hit - .1 ? ALERT : LEAD;
     // ---- draw: ground, then the world under the camera ----
     g.setTransform(2, 0, 0, 2, 0, 0); ground(t, cam);
     g.save(); g.translate(SCR.x, SCR.y); g.scale(z, z); g.translate(-cam.x, -cam.y);
@@ -1642,7 +1646,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var tk = IO(P(t, A.ret, A.ret + A.RD)); if (t > A.ret - .2 && t < A.ok + .05) { var b0 = { x: BANK.x, y: BANK.y + BANK.h * .2 }, s1 = { x: TM.x, y: TM.y - TM.h * .44 + TM.h * .28 * .84 }, u = 1 - tk;
       b0 = path(1); var tp = { x: u * u * b0.x + 2 * u * tk * (BANK.x * .5 + TM.x * .5) + tk * tk * s1.x, y: u * u * b0.y + 2 * u * tk * (BANK.y - 260) + tk * tk * s1.y }, ts = toScr(cam, tp.x, tp.y), ofs = 85 * sz * (1 - IO(cl(tk * 1.6))), r = mix(24, 15, tk) * back(SE(P(t, A.ret - .2, A.ret + .15)), 1.3);
       g.save(); g.fillStyle = LEAD; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 10; g.shadowOffsetY = 5; ts.x += ofs; g.beginPath(); g.arc(ts.x, ts.y, r, 0, TAU); g.fill(); g.shadowColor = 'transparent';
-      g.strokeStyle = '#0d2a20'; g.lineWidth = r * .3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(ts.x - r * .43, ts.y); g.lineTo(ts.x - r * .1, ts.y + r * .33); g.lineTo(ts.x + r * .47, ts.y - r * .33); g.stroke(); g.restore(); }
+      g.strokeStyle = '#331f15'; g.lineWidth = r * .3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(ts.x - r * .43, ts.y); g.lineTo(ts.x - r * .1, ts.y + r * .33); g.lineTo(ts.x + r * .47, ts.y - r * .33); g.stroke(); g.restore(); }
     // the copy: lifted out of the trail (red), flies into the bank door, is refused (a red cross), drops and breaks
     var lift = back(P(t, A.cp, A.cp + .5), 1.3), fly = IO(P(t, A.cfly, A.cfly + A.CF)), hitK = P(t, A.hit, A.hit + .55);
     if (t > A.cp && t < A.hit + .6) { var mid = path(.62), dst = { x: BANK.x, y: BANK.y + BANK.h * .2 }, cp2 = { x: mix(mid.x, dst.x, fly), y: mix(mid.y - 60 * lift, dst.y, fly) - 40 * Math.sin(Math.PI * fly) };
@@ -1652,14 +1656,14 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     // the refusal mark: a big red cross on the bank door on "useless", it stays through "twice" (the payoff, beside the PAID row)
     var xk = back(SE(P(t, A.hit, A.hit + .45)), 1.5) * (1 - SE(P(t, A.LS, A.LS + .4))) * (1 + .03 * Math.sin(TAU * t / 1.7) * P(t, A.hit + .4, A.hit + .8)); if (xk > .01) { var xs = toScr(cam, BANK.x, BANK.y + BANK.h * .22), R = 40 * xk * z;
       g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 14; g.shadowOffsetY = 6; g.fillStyle = ALERT; g.beginPath(); g.arc(xs.x, xs.y, R, 0, TAU); g.fill(); g.shadowColor = 'transparent';
-      g.strokeStyle = '#2a0f0c'; g.lineWidth = R * .2; g.lineCap = 'round'; g.beginPath(); g.moveTo(xs.x - R * .35, xs.y - R * .35); g.lineTo(xs.x + R * .35, xs.y + R * .35); g.moveTo(xs.x + R * .35, xs.y - R * .35); g.lineTo(xs.x - R * .35, xs.y + R * .35); g.stroke(); g.restore(); }
+      g.strokeStyle = '#571a14'; g.lineWidth = R * .2; g.lineCap = 'round'; g.beginPath(); g.moveTo(xs.x - R * .35, xs.y - R * .35); g.lineTo(xs.x + R * .35, xs.y + R * .35); g.moveTo(xs.x + R * .35, xs.y - R * .35); g.lineTo(xs.x - R * .35, xs.y + R * .35); g.stroke(); g.restore(); }
     // the side edges stay clean in the close views (EDGES: nothing on the outer border)
     var ef = SE(P(Math.log(z), Math.log(2), Math.log(5))); if (ef > .01) [0, 1].forEach(function(r2){ var gr = g.createLinearGradient(r2 ? 540 : 0, 0, r2 ? 506 : 34, 0);
-      gr.addColorStop(0, 'rgba(13,12,11,' + ef + ')'); gr.addColorStop(.35, 'rgba(13,12,11,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
+      gr.addColorStop(0, 'rgba(33,19,13,' + ef + ')'); gr.addColorStop(.35, 'rgba(33,19,13,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(33,19,13,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
     // the scrim under the headline: in the close views the world sinks into the dark above 300 (no text over the hero)
-    var tsK = SE(P(Math.log(z), Math.log(1.06), Math.log(1.2))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
+    var tsK = SE(P(Math.log(z), Math.log(1.06), Math.log(1.2))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(33,19,13,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(33,19,13,' + tsK + ')'); sc1.addColorStop(1, 'rgba(33,19,13,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
     // the scrim under the caption band: the terminal's keypad sinks into the dark below 690 (D6)
-    var sc2 = g.createLinearGradient(0, 640, 0, 760); sc2.addColorStop(0, 'rgba(13,12,11,0)'); sc2.addColorStop(1, 'rgba(13,12,11,.92)'); g.fillStyle = sc2; g.fillRect(0, 640, 540, 320);
+    var sc2 = g.createLinearGradient(0, 640, 0, 760); sc2.addColorStop(0, 'rgba(33,19,13,0)'); sc2.addColorStop(1, 'rgba(33,19,13,.92)'); g.fillStyle = sc2; g.fillRect(0, 640, 540, 320);
     // the subject box follows the hero (HARMONY H6): card + terminal, then the chip, then the bank
     var sb = $('subj').style, bxs; if (z > 2.2) { var c0 = toScr(cam, A.chipW.x, A.chipW.y); bxs = [c0.x - 180, c0.y - 160, c0.x + 180, c0.y + 160]; }
     else if (cam.x > 800) { var b1 = toScr(cam, BANK.x, BANK.y); bxs = [b1.x - 190 * z, b1.y - 140 * z, b1.x + 190 * z, b1.y + 240 * z]; }

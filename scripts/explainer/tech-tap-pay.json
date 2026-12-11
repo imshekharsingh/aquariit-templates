@@ -1,7 +1,7 @@
 {
  "name": "showreel-tech-tap-pay",
  "seek": "scripts/explainer/tech-tap-pay.html",
- "style": "Ref 29 L2 look, lane 3 everyday tech: one graphite set with a warm amber key (#f2b866), one continuous camera that follows the one-time code. Frame 0: the invented Lumen card (teal metal, gold chip) arriving at a graphite terminal ($12.40, TAP CARD readable), field rings rising; on 'battery' an x-ray shows only a copper antenna wound round the card and the chip; the card taps on 'tap'; on 'field' each ring that reaches the antenna makes it glow, current runs along the wire to the chip, the chip wakes; the camera dives to the chip (real contact pads, 67 % of the width), the pads light in turn on 'answers' and the code 7F3A-91C2 rises out of it on 'code' ('for $12.40 only'); the camera follows it along a dotted trail to the Lumen Bank, the door lights, the ledger slides out, the code turns green on 'approves' and a tick flies back to the terminal; a red copy lifted from the trail hits the bank door and is refused, the ledger shows PAID and USED side by side; the camera returns to frame 0. Captions rise word by word. Tech grade only (finish layer).",
+ "style": "Ref 29 L2 look, lane 3 everyday tech: Copper night (client, 11 Dec): a deep copper-brown set (#1a0f0a -> #2e1b12) with a copper light pool (#e79a5a) behind the product, lead teal-mint #5ee6c0 for every part that comes alive, sand #f0c089 support, alert #e67f71 (C held at 0.13 for HARMONY H2), one continuous camera that follows the one-time code. Frame 0: the invented Lumen card (copper metal, gold chip) arriving at a dark copper-brown terminal ($12.40, TAP CARD readable), field rings rising; on 'battery' an x-ray shows only a copper antenna wound round the card and the chip; the card taps on 'tap'; on 'field' each ring that reaches the antenna makes it glow, current runs along the wire to the chip, the chip wakes; the camera dives to the chip (real contact pads, 67 % of the width), the pads light in turn on 'answers' and the code 7F3A-91C2 rises out of it on 'code' ('for $12.40 only'); the camera follows it along a dotted trail to the Lumen Bank, the door lights, the ledger slides out, the code turns green on 'approves' and a tick flies back to the terminal; a red copy lifted from the trail hits the bank door and is refused, the ledger shows PAID and USED side by side; the camera returns to frame 0. Captions rise word by word. Tech grade only (finish layer).",
  "dur": 19.1,
  "max_len": 22,
  "fps": 60,
@@ -77,18 +77,21 @@
   ],
   "palette": {
    "ground": [
-    "#0b0a09",
-    "#29231d"
+    "#1a0f0a",
+    "#2e1b12",
+    "#42291c"
    ],
    "product": [
-    "#46a091",
-    "#5c5954"
+    "#c46a3c",
+    "#e79a5a"
    ],
-   "lead": "#5ec79a",
-   "alert": "#cf6e63",
-   "support": "#c99a4a",
-   "key": "#ecb874",
-   "ink": "#f1eee8"
+   "lead": "#5ee6c0",
+   "alert": "#e67f71",
+   "support": [
+    "#f0c089",
+    "#d3a369"
+   ],
+   "ink": "#fff4ea"
   }
  },
  "caption": "Your card has no battery, yet one tap pays. Here's what happens in that second. 💳\n\n1. The card reader sends out a radio field. A copper antenna wound inside your card catches it, and that's enough power to wake the chip.\n2. The chip answers with a one-time code (a cryptogram) made for this payment only.\n3. Your bank checks that code and approves the payment.\n4. A copied code is useless: the chip makes a new one every time, and a code never works twice.\n\nSource: EMVCo, EMV Contactless Chip and \"What is EMV Chip?\" (a one-time security code for each transaction that cannot be reused); ISO/IEC 14443 (contactless cards are powered by the reader's field). Read 11 Dec 2026. The card, the terminal and the bank are drawn by us; Lumen is an invented bank.\n\nDid you know your card has no battery? 👇 Send this to the friend who still won't tap.",
