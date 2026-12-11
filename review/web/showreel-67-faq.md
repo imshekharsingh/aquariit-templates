@@ -1,0 +1,46 @@
+# Review: showreel-67-faq (web, postOn 2026-12-13 postAt 14:00 IST (weekend test, client 11 Dec), hidden until the client's Good and CRITIC: READY)
+
+WAIVED: HUE (owner chat session_01AYvWRhykdyMDYDGccKVe5a, 11 Dec: same reason as 66-focus; the locked web floor (W-F) sets a sand hero, so the main hue repeats; this reel's own accent, the focus-blue tags and pulse with terracotta on the fault, must carry it. HARMONY must still pass.)
+
+IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with five sand question rows.
+STEP: draft #1 FAIL (PACE line 2, CALM 5.3 %); draft #2 (the one retry) prepared, waiting for the owner chat's go.
+NEXT: draft #2 into the app, then stop for the owner chat's grade.
+TRIED AND REJECTED: line 2 "Open a few, and you lose your place." (draft #1 read it at 4.94 w/s: a run of short words at the start) | the swap that folds an answer far above the opened one (every row between shifts: OQA CALM) | hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
+## CLIENT
+CURRENT DRAFT: none yet
+## LOCKED
+- 1. Script (owner chat OK 11 Dec, line 1 shortened by the owner chat): "Each answer you open here stays open. The page keeps growing, and your question slides out of sight. (draft #2; was "Open a few, and you lose your place.") Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript."
+- 2. Hero: the big help card (84 % of the width), problem on frame 0: one answer open, the finger opening a second (owner chat 11 Dec: "big, clear, the problem visible on frame 0").
+- 3. "You lose your place" is visible: the wanted question ("Can I return it?") slides out of the bottom and the scroll thumb visibly shrinks (owner chat 11 Dec).
+- 4. Colour: terracotta #b35f48 only on the fault (count badge, thumb, the lost question), focus blue #5d98f0 only on the fix (code name="faq", tags, pulse, badge after), sand rows, slate ground (premium-standard Floor, lazy-v3).
+- 5. Captions word by word at each spoken onset, key words in the lead; never a word before it is spoken (client baseline 10 Dec).
+- 6. Cause, travel, reaction on every line (ground rule 3): the direction card's table.
+- 7. The last frame equals frame 0 (loop).
+- 8. Nothing flying passes over text (point 21); every label 18 css px+ (36 px at 1080).
+
+## SCRIPT (scriptwriter stage)
+SCRIPT: Each answer you open here stays open. | Open a few, and you lose your place. | Give each details tag the same name. | Now opening one answer closes the last one. | The browser does it for you, with no JavaScript.
+TIMING (Voice check runs 48762224786, 48762731418, alone, speed 1.0): "Each answer you open on this page stays open." 9 w 2.76 s 3.26 w/s (the 7-word line 1 is this minus "on this page": about 2.3 s) | "Open a few, and you lose your place." 8 w 2.30 s 3.48 | "Give each details tag the same name." 7 w 2.26 s 3.10 | "Now opening one answer closes the last one." 8 w 2.92 s 2.74 | "The browser does it for you, with no JavaScript." 9 w 2.86 s 3.15 (last word heard whole 3 of 3). All words heard right.
+SCRIPT: TIMED 11 Dec, 39 words; voice.at 0.4 / 3.45 / 6.5 / 9.9 / 13.45 (pauses planned about 1.05 / 1.05 / 1.45 payoff / 1.05 at a 0.85 draft read); about 2.5 w/s overall; last word about 1.9 s before the 18.2 s end; protected: stays, place, name, closes, JavaScript (last word).
+
+## Builder notes (11 Dec)
+- Facts: MDN <details> page (read 11 Dec): "give multiple <details> elements the same name value to group them. Only one of the grouped <details> elements can be open at a time; opening one will cause another to close"; "This allows developers to easily create UI features such as accordions without scripting". Browser versions for the name attribute: NOT confirmed (the compat-data hosts are blocked here, and installing the compat-data package from npm was refused in this session), so no version numbers on screen or in the post text (owner chat ruling 4, 11 Dec).
+- Topic not done before (captions.json, topic-bank: no details / accordion reel; the 8 Nov details-format sample used grid-template-rows, not name).
+- Local: stills ok (EMPTY none, STATIC none, SUBJECT FILL 56 %, HOOK BUG 0.05 / 1.65 s ok, SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear, FLOW cuts 0, dead runs none, continuity 100 %, ELEMENT SOUND 100 %); PK_PROBLEMS empty (alive checks included); preflight-all: TEXT CLEAR ok; HUE FAIL (sand hero, as 65/66), OQA CALM FAIL mean 5.7 % (median 3.0 %).
+
+## ALIVE CHECKLIST (builder-brief, ticked before draft 1)
+- [x] every object comes from something on screen: the code pill flows out of the count badge (PA.flowIn, 0.7 s); each blue "faq" tag flies from name="faq" into its row (PA.alive, 0.6 s, overshoot, lowest row first so no tag crosses a landed one); answers unfold out of their question; the finger travels in from the right edge and glides row to row. Nothing pops or fades in.
+- [x] each object reacts within 2 frames as the cause reaches it: each row on its tag's landing (receiver), on every tap, and on the pulse's arrival (PA.react, cause = arrival).
+- [x] each active object lights on its word: card rim on "stays" (terracotta), the lost row on "lose", the code pill on "name", the wanted row on "opening", the card on "JavaScript" (PA.edgeLight, one at a time).
+- [x] idle life in every hold: tags and badge idle (PA.idle), camera sway, answers and rows change every 1.5-2 s.
+- [x] window.PK_PROBLEMS is empty; alive.py on the draft: to read on draft #1.
+- [ ] the draft 3 fps sheet beside 65-lazy-v3 (anchor-strip.mjs): after draft #1.
+
+## Draft 1 (builder, 11 Dec, run 48768309019, branch claude/web-67-faq-draft1)
+DRAFT 1: FAIL 7e14c5ac PACE: "Open a few, and you lose your place." 4.94 words/s (0.70x its sample time); pause 1.76 s after line 3 (planned 1.45). 39 words in 15.8 s = 2.47 words/s; sentences 3.10 / 4.94 / 3.98 / 3.48 / 3.91; pauses 1.36, 1.24, 1.76, 1.16. CALM FAIL 5.3 % mean (median 3.4 %). PASS: N14 (median hit offset -50 ms, level ok), HARMONY (H4 0.84), SPREAD 1 %, BULK, DEMO, BLACKBG, POP, VARIETY 28 %, NUMBERS, DEAD, MUTE (the fix moves 23.6 %), EDGES, LOUD -14.0 LUFS, SOUND, ENDING (2.4 s), N4 83 %, N7. WARN: HUE (waived), FOCUS, FLICKER, N5 15 %.
+
+## Draft 2 prep (the one retry, about $1)
+- Line 2 "The page keeps growing, and your question slides out of sight." (Voice check run 48769856965: 11 words 3.48 s alone, 3.16 w/s, heard right; runs 48769314151 rejected the "Open a few ..." variants). 42 words.
+- voice.at re-pinned from draft #1's measured lines (recogniser lag 0.38-0.57 s per line): 0.4 / 3.19 / 7.26 / 10.35 / 13.84; pauses planned 1.1 / 1.1 / 1.45 / 1.1, about 2.6 w/s overall, last word about 2 s before the end.
+- CALM: answer panels 26 px (18 px text), the code pill flows out of the title it replaces (short travel), smaller camera moves (all in the pauses), smaller ripple, quicker headline crossfades, the swaps after the fix fold the neighbouring row only, line 5 one tap (the loop moves no row). Local preview 4.7 % (draft #1's preview read 5.0 for a draft 5.3).
+- Headline 2 "Your question? Gone." (the voice no longer says "lose your place").

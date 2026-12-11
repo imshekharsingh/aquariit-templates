@@ -1,0 +1,191 @@
+{
+ "name": "showreel-67-faq",
+ "seek": "scripts/explainer/faq.html",
+ "style": "one connected scene (floor: 65-lazy-v3): a help card with five sand question rows; every answer you open stays open, the list grows past the fold, the wanted question (Can I return it?) slides out and the scroll thumb shrinks; the header becomes <details name=\"faq\">, a blue faq tag flies from it into each row; the stale answers fold, the wanted row slides back; opening one sends a blue pulse up the tags and the last open answer folds; direction card review/web/showreel-67-faq.direction.md",
+ "dur": 18.2,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.2,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "voice": {
+  "text": "Each answer you open here stays open. The page keeps growing, and your question slides out of sight. Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.6,
+  "at": [
+   0.4,
+   3.19,
+   7.26,
+   10.35,
+   13.84
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    300,
+    482,
+    718
+   ],
+   "subject": [
+    30,
+    300,
+    482,
+    718
+   ],
+   "from": 0.3,
+   "to": 2
+  },
+  "mute": {
+   "before": {
+    "say": "stays"
+   },
+   "after": {
+    "say": "closes"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0a0c11",
+    "#1d232c",
+    "#141820"
+   ],
+   "lead": "#5d98f0",
+   "support": [
+    "#e4c9a5",
+    "#d6b88f",
+    "#f0dcbf"
+   ],
+   "alert": "#b35f48",
+   "ink": [
+    "#f2eee6",
+    "#aeb3bb"
+   ]
+  }
+ },
+ "caption": "Why do all the FAQ answers stay open? 📂 Open one answer, then another, and every one stays open. The page grows until the question you wanted is pushed out of sight.\n\nThe fix is one attribute. Give every <details> on the page the same name:\n\n<details name=\"faq\">\n  <summary>Can I return it?</summary>\n  Yes, free for 60 days.\n</details>\n\nThe browser groups them, so only one can be open at a time: opening one closes the other. No JavaScript (MDN).\n\n💾 Save this for your next help page, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "details name attribute",
+  "exclusive accordion",
+  "HTML accordion",
+  "FAQ accordion no JavaScript",
+  "details summary",
+  "HTML tips",
+  "web development"
+ ],
+ "hashtags": [
+  "#html",
+  "#webdev",
+  "#frontenddev",
+  "#uidesign",
+  "#htmltips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+   "note": "MDN <details> (read 11 Dec 2026): the name attribute groups details elements; only one of the grouped elements can be open at a time, opening one causes another to close; lets developers create accordions without scripting"
+  }
+ ],
+ "calm": {
+  "dur": 18.2,
+  "beats": [
+   [
+    0,
+    3.04,
+    "all stay open"
+   ],
+   [
+    3.04,
+    7.109999999999999,
+    "place lost"
+   ],
+   [
+    7.109999999999999,
+    10.2,
+    "same name"
+   ],
+   [
+    10.2,
+    13.69,
+    "one at a time"
+   ],
+   [
+    13.69,
+    18.2,
+    "payoff"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.04
+   ],
+   [
+    3.04,
+    7.109999999999999
+   ],
+   [
+    7.109999999999999,
+    10.2
+   ],
+   [
+    10.2,
+    13.69
+   ],
+   [
+    13.69,
+    17.599999999999998
+   ],
+   [
+    17.599999999999998,
+    18.2,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.4,
+    3.0999999999999996,
+    "camera"
+   ],
+   [
+    6.359999999999999,
+    7.06,
+    "code"
+   ],
+   [
+    7.359999999999999,
+    8.11,
+    "camera"
+   ],
+   [
+    9.10575,
+    10.26575,
+    "tags"
+   ],
+   [
+    10.415750000000001,
+    11.165750000000001,
+    "camera"
+   ],
+   [
+    12.889999999999999,
+    13.639999999999999,
+    "camera"
+   ],
+   [
+    17.599999999999998,
+    18.2,
+    "camera"
+   ]
+  ]
+ }
+}
