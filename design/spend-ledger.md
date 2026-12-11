@@ -39,3 +39,4 @@
 | 2026-12-11 | web | showreel-66-focus draft 4 | 2 Voice check samples, scene fixes (fingertip, cues, alive entrances, edge light), local stills / TEXT CLEAR loops, 1 CI draft (FAIL PACE: one pause 1.40 s) | about 4-6 more (estimate; the session cost is not readable here), about 22-24 in all |
 | 2026-12-11 | web | showreel-66-focus draft 5 | 1 CI draft, timing only (PASS c497990e, draft #1 in the app) | about 1 more, about 23-25 in all |
 | 2026-12-11 | web | showreel-66-focus draft #2 | row layout (Tab key + 3 buttons), finger, ticks muted, 1 CI draft (PASS e23dda71, in the app) | about 3-4 more (estimate), about 27-29 in all |
+| 2026-12-11 | c3 | showreel-c3-last-step v6-v7 + draft #4 | critic v6/v7 fixes, two-leg gait (client D3), 3 CI drafts, 1 critic subagent (v5), local capture scans | session total 25.67 (get_session), past the 20 line set in the brief |

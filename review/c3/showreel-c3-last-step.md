@@ -3,11 +3,11 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #4 (CLIENT D3 two-leg gait + critic v7 fixes 1-5), DRAFT ONLY (no render without the client's yes); postOn 2026-12-12.
+STEP: draft #4 DRAFT: PASS ab655557 (CI run 48767804133) is in the app (CLIENT D3 gait + critic v7 fixes); draft only, the builder has stopped. postOn 2026-12-12.
 NEXT: owner chat: grade draft #4; the client reacts; a render only on the client's yes.
 TRIED AND REJECTED: a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 ## CLIENT
-CURRENT DRAFT: #3
+CURRENT DRAFT: #4
 - DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
@@ -390,4 +390,4 @@ CLIENT D3 (Feedback #12, verbatim): "DRAFT showreel-c3-last-step #3: Not yet: Ca
 - 5 "?": in clear grid above the wall's end, 35 world px from the rail and wall top, still at 1.05 s.
 - Also: the returning hook rises from below (SAFE ZONE at 17.5 s).
 Local: SLOT, PILL, FEET scans clean; stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; HARMONY PASS (H4 0.65, H6 0.25); PREFLIGHT-ALL PASS ab655557. Sheet review/c3/showreel-c3-last-step.d4-sheet.jpg; gait at full size review/c3/showreel-c3-last-step.d4-gait.png (1.5 / 15.0 / 15.4 s).
-
+Draft #4 (CI run 48767804133): DRAFT: PASS ab655557 (real voice). 15 pass, 0 fail; PACE 2.59; ENDING 1.6 s; HARMONY PASS (H4 0.66, H6 0.28); POP, DEAD PASS; WARN LICENCE, FLICKER (9.33-9.53 wipe, 15.33, 16.50-16.60), N14 (hits +6.6 dB over the bed, rule 6.5: the new footstep clicks), N5, N4. In the app: "draft #4 of showreel-c3-last-step is in the app". Builder stops.
