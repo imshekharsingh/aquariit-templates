@@ -64,3 +64,14 @@ This page is derived from review/web/showreel-65-lazy-v3.md, premium-standard.md
 
 ## What the anchor does NOT have (a draft that does these is above lazy-v3, never a fix)
 The picture late on "waits" and "scroll" and the 7.53 s code card snap are lazy-v3's own faults (critic: "what keeps it from 8"): a draft must not copy them.
+
+## G. What the client saw that the owner chat's 8/10 missed (studio daily 11 Dec 2026; append only)
+The owner chat graded 66-focus #2, last-step #3 and popcorn #5 at 8/10 and the client said Not yet to all three (Feedback #11-#13). These items are
+answered YES/NO like A-F, on the full-size frames, BEFORE any gut score of 8+.
+- **G0** Is the draft graded and its status set (draft-grade.mjs --status) before the client sees it, and is it 8/10+ against this page? (11 Dec: a 55/78 draft was shown ungraded) A NO means the draft is not shown.
+- **G1** Flicker: played at full speed AND stepped frame by frame at the FLICKER WARN times, does nothing blink, double or jump for 1-2 frames (bar 9, 69)? (client #11 "fix flickers")
+- **G2** Fonts: two weights at most, tabular figures, every glyph inside its pill or band with even spacing, no letters cut or crowded (bar 55, C6)? (client #11 "what's wrong with fonts")
+- **G3** Edges and finish: are object edges clean hairlines (no jaggies, halos or rough corners), and is nothing cut at the frame edge (bar 9, 54, D7)? (client #11 "the finish at the edges")
+- **G4** Element count: does every frame hold ONE hero and at most two supporting items, with nothing there only to fill space (bar 19, 65)? (client #13 "unnecessary elements seem to fill the frame")
+- **G5** Detail comes alive: is the hero's detail DRAWN as it arrives (lines, parts, texture appear in motion), never a finished picture that just slides in (bar 76, 79)? (client #13 "detail not drawn as it comes alive")
+- **G6** Bodies and moves read as real: legs alternate on a walk or stairs (bar 84), and on tech every scene change is a move, never a fade (rules-tech T3b)? (client #12 "hopping on one leg"; HDMI tag cross-fades)

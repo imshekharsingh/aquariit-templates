@@ -23,6 +23,8 @@ GRADING (client 11 Dec): every draft is graded by the owner chat within minutes:
 | Turns Out | shampoo | - | dropped (popcorn took Sun) | - |
 Open client questions: N14 waiver for 66-focus; one more last-step render (yes/no); confirm tilt up to ~$50; reactions on 3 drafts waiting in the app.
 
+Studio daily 17:20 IST (11 Dec): N14 now reads effect hits only (scripts/qa/ref-lab.py `effect_level`): re-run the 66-focus lab or next draft and read the LEVEL line BEFORE asking the client for the N14 waiver. From 14 Dec a draft refuses to build without a real-voice `SCRIPT: TIMED` line (scripts/script-gate.mjs). Grade with design/anchor-lazy-v3.md section G before any 8/10 (the client said Not yet to all three 8s today). Misses: design/studio/miss-log.md.
+
 ## 3. Scheduled tasks
 Session-bound tasks fire into the owner chat session; **on a new account they must be re-created** (they do not move): create each with create_trigger, bound to the NEW owner chat's session id. All times IST.
 | name | when | what it does |
@@ -52,6 +54,7 @@ The 04:11 fresh-session start is disabled (a fresh session has no repo and no se
 ## 6. Rules of the new flow (11 Dec)
 - **Draft video in the app:** after every Draft PASS the builder uploads the 540x960 MP4 (`node scripts/draft-upload.mjs <reel> <file.mp4>`); it plays at the top of the reel's page with Good / Not yet + a note (Feedback `DRAFT <name> #<n>: Good` / `Not yet: <note>`) and one push goes out. (design/draft-check.md)
 - **Your grade:** you score each draft out of the 78 points and post it with `node scripts/draft-grade.mjs <reel> <n> --score 61/78 --verdict "..." --weak "a|b|c"`; the client sees it under the video.
+- **Your checklist (client 11 Dec: questions inside the draft in the app):** with the grade, put every open question and each earlier client note into the draft: `node scripts/draft-checks.mjs <reel> <n> --checks <file.json>` (items `{id, kind: fixed|yesno|choice|text, text, options?}`, max 20; format and the `CHECK <id>: <answer> — <details>` reply lines in design/draft-check.md). The client's Send comes back as one Feedback item.
 - **Client gate:** for reels posting from 12 Dec the render is refused until the latest client line after `CURRENT DRAFT: #n` is Good (or `OWNER CHAT CALL <date>: <reason>`), the reviewer wrote `CLIENT NOTES: n of n hold`, and every Not yet is a `CLIENT D<n>:` locked line. Exempt: tech-hdmi-price, 65-lazy-v3, c3-last-step. (scripts/client-gate.mjs, design/client-gate.md)
 - **Probe:** the cheap fresh-haiku watcher of the client's Feedback (section 3; design/probe.md).
 - **Hand-over skills:** studio-handover (the ONE reel card at the top of review/<ch>/<name>.md and a 3-line read-back before changing anything) and studio-draft-check (draft in the app, stop until the client reacts, 2 Not yet rounds then stop and report). Read both before starting a builder.

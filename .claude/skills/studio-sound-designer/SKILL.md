@@ -45,3 +45,4 @@ A masked or clipped word; N5, N14, SOUND, LOUD or MUTE fails; a cue off its pict
 
 ## Changelog
 - v1 10 Dec 2026: first version, from premium-standard Sound and Sound detail, direction Lab line (c)-(d) and the 10 Dec masked-word lesson.
+- 11 Dec 2026 (studio daily): N14's level now reads only the hits matched to the cue file's effect cues (ref-lab.py `effect_level`, LEVEL line); the all-hits figure that voice syllables dominated is report only. Read the LEVEL line before changing any cue for N14; cut only the loud impacts.
