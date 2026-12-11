@@ -3451,3 +3451,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Local checks: stills.mjs SAFE ZONE / OVERLAP / BAND / HOOK / TEXT FIT / EMPTY / STATIC all ok; HARMONY PASS (H4 0.62); 1.0 s life metric min 4.46;
   MP4 frame scan: no empty pill, no A-B-A flash, loop diff 1.1. ELEMENT SOUND 0 % as on the approved version (unchanged).
 - Second pass (69-point bar): dolly eased (0.56x-1.44x, never stopped), new marks on one 2.4 weight. Sheet review/c3/showreel-c3-last-step.rescue-sheet.jpg, silent cut review/c3/showreel-c3-last-step.rescue-silent.mp4. Waiting for the owner chat's score.
+
+## 11 Dec 2026 - c3 last-step rescue: final state carried to main (owner chat)
+- The pipeline could not merge claude/c3-last-step-rescue-2 @ 10155b1 (earlier states of the same branch were already squashed into main as #3024/#3025, so the last push conflicted). This branch takes the rescue tip's c3 files as they are (scene c9729270, Draft 4 PASS, preflight-all PASS) so the render can be dispatched from main.
+- Lesson: a builder keeps pushing to a branch after the pipeline merged it; the next push conflicts. One new branch per push after a merge.
