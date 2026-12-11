@@ -1,13 +1,18 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-12 postAt 14:00 IST)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: stage 1-2 (scout + script) and hero stills sent to the owner chat, waiting for OK (11 Dec).
-NEXT: on the owner chat's OK, the builder builds the scene and makes ONE draft (one retry at most), then the draft-check stop.
+STEP: built (scene scripts/channel3/popcorn-decoy.html, config scripts/channel3/popcorn-decoy.json, direction card review/c3/showreel-c3-popcorn-decoy.direction.md); local draft PARTIAL 5c81d431 (no FAIL); real-voice Draft #1 dispatched (11 Dec).
+NEXT: Draft #1 into the app, message the owner chat, STOP (studio-draft-check); the owner chat grades, the client reacts, the owner chat dispatches the one render.
 TRIED AND REJECTED: hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: none yet
 ## LOCKED
-- 1. (none approved yet; filled as the owner chat approves)
+- 1. Hook "Why do you end up buying the large popcorn?", not the week plan's "always pick the medium" (owner chat 11 Dec: the facts beat the week-plan wording).
+- 2. Look: Spruce and saffron, a dark cinema counter with the paper tubs as the hero material (owner chat 11 Dec).
+- 3. Script v1, 5 sentences, 45 words (owner chat OK 11 Dec).
+- 4. Hero: three striped paper tubs (POP, invented) with hanging price tags $3 / $6.50 / $7 (example prices); the key moment (the crowd at the large, dashed outlines at the small, an arc, DECOY on the medium) reads from one frame (owner chat 11 Dec: "the tubs, prices and arc tell the story without sound").
+- 5. The queue is one clear row of people with small gaps; 2-3 hold a tub after the shift (owner chat 11 Dec fix).
+- 6. No percentages, no "always", no real cinema brand.
 
 ## SCOUT (builder, 11 Dec)
 - Week plan row Sat 12 (design/week-plan-2026-12-09.md). Topic not a repeat: no popcorn, decoy or "medium" reel in templates/showreels/captions.json or design/topic-bank.md (the old queue idea "price tags, charm vs round" is a different trick and was never posted).
@@ -30,3 +35,9 @@ CURRENT DRAFT: none yet
 | 5 | Next time, cover the medium and choose again. | A ticket stub slides over the medium and covers it; the large's glow fades; most figures hop back to the small; camera returns to frame 0's framing for the loop. |
 
 Look: Spruce and saffron (colour-system section 4) as a dark cinema counter; the tubs are the paper objects (cream paper, muted terracotta stripes, cylinder shading, contact shadows). Hero stills: review/c3/showreel-c3-popcorn-decoy.hero-A.jpg (two tubs), hero-B.jpg (three tubs), hero-C.jpg (the shift).
+
+## Motion designer / gatekeeper (builder, 11 Dec)
+Built on the last-step frame (kits, captions, finish layer ON, capture noGpu). Set: a panelled cinema wall with seams, a brass rail with marquee bulbs (they chase slowly: life in every hold), a wood counter with panel seams; tubs with cylinder shading and a lit-side rim; tags swing on arrival and idle 1 deg; people step up one by one; the medium slides out from behind the large; the $6.50 tag drops from the rail; +50¢ bracket; DECOY stamps; five people hop to the large one by one on saffron arcs, dashed outlines left behind, two land holding a tub; the large lifts and glows; a ticket covers the medium; three hop back; loop push into frame 0's close-up. Frame 0: the person taking a large tub stands close to camera (1.7x) and steps back into the row on the pull-back.
+Local stills (simulated voice): EMPTY none, STATIC none, SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear, TEXT FIT ok, SUBTITLES ok (ELEMENT SOUND is the web check, n/a).
+Local draft (fake voice): DRAFT: PARTIAL 5c81d431, no FAIL (FILL fixed by the back wall and counter seams; ELEMENTS fixed by the ring on "small" and the tick on "enough"); WARN LICENCE (no real media, by design), FLICKER (2.9 s pull-back, 13.7 s, 18.9 s loop push: camera moves), N4 (report only).
+LOCKED: 6 of 6 hold.

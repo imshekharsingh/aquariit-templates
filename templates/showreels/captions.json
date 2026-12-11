@@ -5420,5 +5420,53 @@
    "showreel-tech-ear-note-v2 (base scene)"
   ],
   "hidden": true
+ },
+ "showreel-c3-popcorn-decoy": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Turns Out · the decoy popcorn (Spruce and saffron cinema counter; a medium priced just under the large moves the crowd from the small to the large)",
+  "note": "11 Dec 2026 builder session (owner chat session_01AYvWRk3RDU1x72TdjxFB4z): review/c3/showreel-c3-popcorn-decoy.md",
+  "postOn": "2026-12-12",
+  "hidden": true,
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Why do you end up buying the large popcorn? 🍿 With only a small and a large, the small often seems enough. Add a medium priced just under the large, and the large suddenly looks like a bargain.\n\n1. The medium is a decoy: almost the price of the large, for less popcorn.\n2. Next to it, the large looks cheap, so more people move up.\n3. Researchers call this the decoy (or attraction) effect, first shown by Huber, Payne and Puto in 1982.\n\nThe useful bit: cover the middle option with your hand and ask which of the other two you would buy. Later studies (Frederick, Lee and Baskin, 2014) found the effect can be weak, so it does not work on everyone, every time.\n\nSources: Huber, Payne and Puto (1982), Journal of Consumer Research 9(1); Frederick, Lee and Baskin (2014), Journal of Marketing Research. Prices are example prices; the tubs and people are drawn examples, no real cinema.\n\nWhich menu has tricked you like this? 👇 Send this to the friend who always goes large.",
+  "keywords": [
+   "decoy effect",
+   "decoy pricing",
+   "popcorn sizes",
+   "why buy large popcorn",
+   "pricing psychology",
+   "attraction effect"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#pricing",
+   "#psychology",
+   "#popcorn",
+   "#behavioraleconomics"
+  ],
+  "sources": [
+   {
+    "title": "Huber, Payne and Puto (1982), Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis, Journal of Consumer Research 9(1) 90-98 (working paper, DTIC)",
+    "url": "https://apps.dtic.mil/sti/pdfs/ADA101132.pdf",
+    "note": "adding an alternative dominated by one option but not the other raises the share of the dominating option (the decoy / attraction effect)"
+   },
+   {
+    "title": "Frederick, Lee and Baskin (2014), The Limits of Attraction, Journal of Marketing Research",
+    "url": "https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/The-Limits-of-Attraction.pdf",
+    "note": "the effect is weak or absent in many settings; so no percentages and no 'always'"
+   }
+  ],
+  "style": {
+   "lengthS": 19.25,
+   "wordsPerS": 2.58,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "three striped paper popcorn tubs with hanging price tags at a cinema snack counter",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  }
  }
 }
