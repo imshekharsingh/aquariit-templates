@@ -8,13 +8,13 @@ design/colour-system.md section 4 (CHANNEL below). Lines (numbers from the study
   H2 chroma cap  frame p99 C 0.15 or less and C over 0.15 on 2 % or less of the frame (the 90th percentile over the samples)
   H3 colour      pixels C 0.06+ at least 1 % of the frame (median): no drained frames (the old VIBRANCY floor)
   H4 value       L p95 - p5 at least 0.60 (median)
-  H5 ground      the 8 % border band has median C 0.006-0.035 (median)
+  H5 ground      the 8 % border band has median C 0.006-0.035 (median); a client-chosen look in LOOKS (named in qa.palette.look) has its own band
   H6 separation  hero box (inset 1/5) vs a 15 px ring: L gap 0.15+ or OKLab distance 0.12+ (median; GRADE's method)
   H7 light       highlight (top 10 % L) and shadow (bottom 30 % L) tilt each C 0.010+, 120+ deg apart: WARN in the text only, never a FAIL
                  (design/open-items.md: the owner chat decides on 24 Dec 2026 whether it becomes a FAIL)
 Stills: python3 scripts/qa/harmony.py <web|tech|c3> img.png [img2.jpg ...] [--palette '{"lead": "#5d98f0"}'] [--box l,t,r,b (CSS px, 540 wide)]
 Needs numpy and Pillow (stills only)."""
-import json, sys
+import json, re, sys
 import numpy as np
 
 M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]], np.float32)
@@ -59,7 +59,7 @@ def palette_hues(pal):
     hs = []
     for v in pal.values():
         for x in (v if isinstance(v, list) else [v]):
-            if isinstance(x, str) and len(x.lstrip('#')) == 6:
+            if isinstance(x, str) and re.fullmatch(r'#?[0-9a-fA-F]{6}', x):
                 _, C, h = lch(np.array(hexrgb(x), np.float32))
                 if float(C) >= H['pal_c']: hs.append(float(h))
     return hs
@@ -94,9 +94,24 @@ def measure(f, hues, box=None, css_w=540):
     return r
 
 
-def judge(samples):
+# H5 bands of named looks (owner chat ruling 11 Dec 2026, design/colour-system.md section 6). ONLY a look the client chose may be added here
+# (a coloured ground the default band cannot hold); a reel names its look in qa.palette.look; no look named = the default band, unchanged.
+# A recalibration for that look, not a waiver: a grey or a neon ground still fails.
+LOOKS = {
+    'c3-burgundy': {'h5': (.035, .095), 'why': 'Turns Out C Burgundy theatre (client 11 Dec): ground #2a0b12 -> #45131f, C 0.052-0.094; board C 0.071'},
+}
+
+
+def h5_range(look=None):
+    """(lo, hi) for H5: the named look's band, or the default; an unknown look name is an error, never a silent default"""
+    if not look: return H['h5_lo'], H['h5_hi']
+    if look not in LOOKS: raise ValueError(f'qa.palette.look "{look}" is not in harmony.LOOKS (only client-chosen looks are listed)')
+    return LOOKS[look]['h5']
+
+
+def judge(samples, look=None):
     """list of measure() dicts -> (status PASS|FAIL|WARN, message, details dict)"""
-    n = len(samples)
+    n = len(samples); h5lo, h5hi = h5_range(look)
     h1s = [s['h1'] for s in samples if s['h1'] is not None]
     h1 = sum(x >= H['h1_share'] for x in h1s) / len(h1s) if h1s else 1.0
     p99 = float(np.percentile([s['p99'] for s in samples], H['h2_q'])); over = float(np.percentile([s['over'] for s in samples], H['h2_q']))
@@ -107,14 +122,14 @@ def judge(samples):
     hih = float(np.degrees(np.arctan2(np.median([np.sin(np.radians(s['hi'][1])) for s in samples]), np.median([np.cos(np.radians(s['hi'][1])) for s in samples]))) % 360)
     loh = float(np.degrees(np.arctan2(np.median([np.sin(np.radians(s['lo'][1])) for s in samples]), np.median([np.cos(np.radians(s['lo'][1])) for s in samples]))) % 360)
     ok = {'H1': h1 >= H['h1_samples'], 'H2': p99 <= H['h2_p99'] and over <= H['h2_frac'], 'H3': h3 >= H['h3_min'], 'H4': h4 >= H['h4_min'],
-          'H5': H['h5_lo'] <= h5 <= H['h5_hi'], 'H6': h6l is None or h6l >= H['h6_dl'] or h6e >= H['h6_de']}
+          'H5': h5lo <= h5 <= h5hi, 'H6': h6l is None or h6l >= H['h6_dl'] or h6e >= H['h6_de']}
     h7 = hic >= H['h7_c'] and loc >= H['h7_c'] and float(hdist(hih, loh)) >= H['h7_deg']
     bad = [k for k, v in ok.items() if not v]
     why = {'H1': f'H1 off-palette hues: {h1:.0%} of samples on palette (at least {H["h1_samples"]:.0%})',
            'H2': f'H2 chroma over the cap: p99 {p99:.3f} (at most {H["h2_p99"]}), C>{H["h2_p99"]} on {over:.1%} (at most {H["h2_frac"]:.0%})',
            'H3': f'H3 drained: colour (C {H["c_on"]}+) on {h3:.1%} of the frame (at least {H["h3_min"]:.0%})',
            'H4': f'H4 flat values: L p95-p5 {h4:.2f} (at least {H["h4_min"]})',
-           'H5': f'H5 ground chroma {h5:.3f} (from {H["h5_lo"]} to {H["h5_hi"]})',
+           'H5': f'H5 ground chroma {h5:.3f} (from {h5lo} to {h5hi})',
            'H6': f'H6 hero not separated: L gap {h6l or 0:.2f} (at least {H["h6_dl"]}) and OKLab distance {h6e or 0:.2f} (at least {H["h6_de"]})'}
     sep = 'no box' if h6l is None else f'{max(h6l, h6e):.2f}'
     msg = (f'H1 {h1 * 100:.0f} %, H2 p99 {p99:.2f} / {over * 100:.1f} %, H3 {h3 * 100:.1f} %, H4 {h4:.2f}, H5 {h5:.3f}, H6 {sep}; '
@@ -133,7 +148,7 @@ def boxes_at(rows, k, fps):
 
 def check_frames(F, fps, pal, rows=None, css_w=540):
     hues = palette_hues(pal); step = max(1, int(round(fps * .5)))
-    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w) for k in range(0, len(F), step)])
+    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w) for k in range(0, len(F), step)], pal.get('look'))
 
 
 def check_stills(imgs, pal, box=None):
@@ -142,7 +157,7 @@ def check_stills(imgs, pal, box=None):
         from PIL import Image
         imgs = [np.asarray(Image.open(p).convert('RGB').resize((270, 480), Image.BOX)) for p in imgs]
     F = imgs
-    return judge([measure(f, hues, box) for f in F])
+    return judge([measure(f, hues, box) for f in F], pal.get('look'))
 
 
 if __name__ == '__main__':

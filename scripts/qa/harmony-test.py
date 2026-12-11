@@ -51,4 +51,20 @@ pal, src = h.palette_of({'palette': 'black'}, 'tech'); ok('no palette object -> 
 st, msg, d = run(FX['web_after'], 'web', {'lead': '#62d286'}); ok('the palette matters: the web re-grade against a green-only palette fails H1', 'H1' in failed(d))
 st, msg, d = run(FX['web_after'], 'web'); ok('the line reads like the others', msg.startswith('H1 ') and ', H2 p99 ' in msg and ', H6 ' in msg and 'H7 ' in msg, msg[:90])
 
+# H5 per named look (owner chat ruling 11 Dec: the client's Burgundy look; a recalibration, not a waiver)
+BUR = {'look': 'c3-burgundy', 'ground': ['#2a0b12', '#45131f', '#5e1e2c'], 'lead': '#f7c873', 'support': '#9ed0c5', 'alert': '#f0856a'}
+bur = np.zeros((480, 270, 3), np.uint8); bur[:] = (69, 19, 31); bur[60:420, 40:230] = (200, 200, 196); bur[100:140, 60:210] = (247, 200, 115); bur[300:330, 60:200] = (20, 8, 10)
+st, msg, d = h.check_stills([bur], {k: v for k, v in BUR.items() if k != 'look'}); ok('a burgundy ground fails the default H5 (no look named)', 'H5' in failed(d), msg[:120])
+st, msg, d = h.check_stills([bur], BUR); ok('the burgundy ground passes H5 with look c3-burgundy', 'H5' not in failed(d), msg[:120])
+gry = bur.copy(); gry[:] = (60, 60, 62); gry[60:420, 40:230] = (200, 200, 196); gry[100:140, 60:210] = (247, 200, 115)
+st, msg, d = h.check_stills([gry], BUR); ok('a grey ground still FAILS H5 with look c3-burgundy', 'H5' in failed(d), msg[:120])
+neo = bur.copy(); neo[:] = (200, 0, 60); neo[60:420, 40:230] = (200, 200, 196)
+st, msg, d = h.check_stills([neo], BUR); ok('a neon ground still FAILS H5 with look c3-burgundy', 'H5' in failed(d), msg[:120])
+try: from PIL import Image; brd = np.asarray(Image.open(os.path.join(ROOT, 'review/colour/c3-options.jpg')).convert('RGB').crop((1716, 72, 2256, 1032)).resize((270, 480), Image.BOX))
+except Exception: brd = None
+if brd is not None: st, msg, d = h.check_stills([brd], BUR); ok("the client's board C passes H5 with look c3-burgundy", 'H5' not in failed(d), msg[:120])
+try: h.h5_range('my-reel'); ok('an unlisted look is refused', False)
+except ValueError: ok('an unlisted look is refused', True)
+ok('a look name is not read as a palette hue', h.palette_hues({'look': 'c3-burgundy', 'lead': '#f7c873'}) == h.palette_hues({'lead': '#f7c873'}))
+
 print(f'HARMONY TEST: {bad} failed' if bad else 'HARMONY TEST: all passed'); sys.exit(1 if bad else 0)

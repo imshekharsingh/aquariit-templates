@@ -125,6 +125,7 @@ palette (`qa.palette = {lead, support, alert, tint}` in hex):
 | H3 colour present | pixels C 0.06+ at least 1 % of the frame (median) | replaces the VIBRANCY floor: no drained frames (ground rule 4) |
 | H4 value range | L p95 - p5 at least 0.60 | Turns Out cream 0.46 fails; re-grade 0.71 passes |
 | H5 ground | the 8 % border band has C 0.006-0.035 | web v2 0.000 fails; re-grade 0.016 passes |
+| H5 named looks | a reel on a client-chosen look names it in `qa.palette.look`; that look's band from `LOOKS` in scripts/qa/harmony.py replaces 0.006-0.035. ONLY a look the client chose may be added (owner chat ruling 11 Dec 2026; a recalibration, not a waiver). `c3-burgundy` (Turns Out C Burgundy theatre): 0.035-0.095 | board C 0.071 passes; a grey (0.003) and a neon (0.211) ground still fail |
 | H6 separation | hero box vs a 15 px ring: L gap 0.15+ or OKLab distance 0.12+ (GRADE's method, all channels) | - |
 | H7 light | highlight and shadow tilt each C 0.010+, 120+ deg apart (WARN for 2 weeks, then FAIL) | web v2 0.008 / 0.003 warns |
 Changes to the existing checks:

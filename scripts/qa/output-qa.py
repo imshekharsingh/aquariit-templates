@@ -464,7 +464,8 @@ def posted_before(name, day=HARMONY_FROM):
 def harmony_check(F, fps, mp4, c, qa, ch, name, css_w=540):
     pal, src = harmony.palette_of(c, ch); rows, bsrc = demo_boxes(mp4, qa)
     st, msg, d = harmony.check_frames(F, fps, pal, rows, css_w)
-    msg = f'({msg}; palette: {src}; hero: {bsrc})'
+    lk = pal.get('look') if isinstance(pal, dict) else None
+    msg = f'({msg}; palette: {src}; hero: {bsrc}' + (f'; look {lk}: H5 {harmony.h5_range(lk)[0]}-{harmony.h5_range(lk)[1]} (harmony.LOOKS)' if lk else '') + ')'
     if st == 'FAIL' and posted_before(name): st, msg = 'WARN', f'posted before {HARMONY_FROM}: reported, not re-judged ' + msg
     line('HARMONY', st, msg)
     ok = d['ok']['H2'] and d['ok']['H3']   # VIBRANCY = H3 (colour present) + H2 (the ceiling it never had); the gate is HARMONY
