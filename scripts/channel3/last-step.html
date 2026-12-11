@@ -1671,13 +1671,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     DT.pencil.S.scratch(A.fifty, .4, 360); S.land(A.fifty + .4, 360, 5); S.land(A.milli + .1, 380, 6);
     TR.forEach(function(s, i){ c({ t: A.sweep + i * .21, k: 'blip', g: .1, p: DT.note(i + 2), x: 140 + i * 40, synth: true }); });
     WALK.forEach(function(w, i){ c({ t: w.land, k: 'click', g: .07, x: 120 + i * 40 }); c({ t: w.land + .01, k: 'blip', g: .08, p: DT.note(i), x: 120 + i * 40, synth: true }); });
-    var seeEnd = V.end - V.lead;   // critic final: 11 cues sat on the last word "see"; nothing louder than 6 dB under the voice from 80 ms before it to its end
+    var seeEnd = V.end;   // critic final: 11 cues sat on the last word "see"; nothing louder than 6 dB under the voice from 80 ms before it to its end
     S.done(seeEnd + .08, 300, 5);
     if (A.half > seeEnd + .05) DT.pencil.S.scratch(A.half, .5, 300); else KM.cue({ t: seeEnd + .08, k: 'rustle', d: .25, g: .05, x: 300 });
     DT.pencil.S.scratch(A.loop, .45, 270); c({ t: A.loop, k: 'swish', d: .4, g: .12, x: 270, r: .5 });
     window.HOLDS = [];
     window.TRANSITIONS = [[0, .6, 'build'], [A.wipe, A.wipe + .45, 'wipe'], [A.half, A.half + .5, 'wipe'], [A.loop, A.loop + .45, 'wipe']];
-    var SCORE = DT.score(A.wipe, A.see); SCORE.bed.gain = .46; PK.publish(SCORE);
+    var SCORE = DT.score(A.wipe, A.see); SCORE.bed.gain = .46; SCORE.bed.dips = [[A.see - .12, seeEnd + .08, 14]]; PK.publish(SCORE);   // critic final v2: the bed dips 14 dB under the soft last word
     if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(q){ q.t = Math.max(0, +(q.t - .03).toFixed(3)); });   // critic: hits landed a median 20 ms late
   }
   // ---------- the shoe: frame 0 step-out and drop, the walk down the fixed stairs ----------
