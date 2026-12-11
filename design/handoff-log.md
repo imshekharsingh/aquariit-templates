@@ -3749,3 +3749,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - critic confirms the 66-focus final (session_01AYvWRgh1Z5mykoJ1UkgLFR; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
 - Final (run 48846155116) matches draft #11 frame for frame (median diff 0.75/255, max 1.29); no flicker at 60 fps; loop clean; text crisp at 1080; -14.0 LUFS. CRITIC: READY (v1) written. N14 is the client's waiver (separate branch). Lesson: comparing final and Good draft frame by frame is the fastest honest proof that a client's Good carries over to the render.
+
+## 12 Dec 2026 - N14 ceiling in the mixer and N14 FAIL on the draft (tooling job, owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
+- scripts/showreel/ceiling.py (called from sound.py): each effect hit held at +6.0 dB over the bed (lab measure), up to 2 `"accent": true` cues to +8.0; on by default for reels whose direction card GO is 12 Dec or later (`mix.ceiling`, SOUND_CEILING override). scripts/n14.mjs + draft.mjs: N14 level part is a FAIL on the draft for those reels, older reels warn only; lab-lines.py counts accents (more than 2 fails). Tests: mixer-test.py (cap, accents, switch), n14-test.mjs. Docs: premium-standard.md Sound, studio-sound-designer skill. No scene or render touched.
+- Limit found: a hit sitting on the bed's bar-start beat or on the voice cannot be lowered by an effect cap; the CEILING line reports it as "still over".
