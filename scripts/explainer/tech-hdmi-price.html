@@ -51,15 +51,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 #tglow{left:27px;top:296px;width:268px;height:76px;border-radius:14px;box-shadow:0 0 22px 2px rgba(114,207,142,.25);opacity:0}
 #qr{left:12px;top:10px;width:56px;height:56px;border-radius:4px;background:#ffffff;box-shadow:inset 0 0 0 1px rgba(20,26,27,.15);transform-origin:0 0}
 #qr svg{position:absolute;left:3px;top:3px;width:50px;height:50px}
-#t1{left:80px;top:12px;font:500 18px/24px var(--m);letter-spacing:.03em;color:#141a1b;white-space:nowrap}
-#t2{left:80px;top:40px;font:500 18px/24px var(--m);letter-spacing:.03em;color:#1f8a4c;white-space:nowrap}
+#t1{left:80px;top:12px;font:500 18px/24px var(--m);letter-spacing:0;color:#141a1b;white-space:nowrap}
+#t2{left:80px;top:40px;font:500 18px/24px var(--m);letter-spacing:0;color:#1f8a4c;white-space:nowrap}
 #t2 svg{display:inline-block;vertical-align:-3px;margin-left:6px}
 #rows{left:0;top:0;width:486px;height:144px}
 .row{position:absolute;left:160px;height:30px;width:310px;white-space:nowrap}
 .row s{text-decoration:none;position:absolute;left:0;top:4px;font:500 18px/24px var(--m);letter-spacing:.04em;color:rgba(20,26,27,.58)}
 .row b{position:absolute;left:96px;top:0;font:600 24px/30px var(--f);letter-spacing:-.02em;color:#141a1b}
 .row svg{position:absolute;right:0;top:4px}
-#scan{left:6px;top:0;width:474px;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(114,207,142,.2),#72cf8e 4%,#72cf8e 96%,rgba(114,207,142,.2));opacity:0}
+#scan{left:6px;top:0;width:474px;height:10px;margin-top:-4px;background:linear-gradient(180deg,rgba(114,207,142,0),rgba(114,207,142,.28) 30%,#72cf8e 40%,#72cf8e 60%,rgba(114,207,142,.28) 70%,rgba(114,207,142,0));-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.2),#000 4%,#000 96%,rgba(0,0,0,.2));mask-image:linear-gradient(90deg,rgba(0,0,0,.2),#000 4%,#000 96%,rgba(0,0,0,.2));opacity:0}
 #link{left:0;top:0;width:540px;height:960px;overflow:visible}
 /* the headline slot: small line + one big word (184 px cap box at 1080) */
 #hl{left:31px;top:136px;width:490px;height:160px}
@@ -1493,11 +1493,11 @@ var PF = (function(){
     var tl = $('tile'), tx = sx + 560 * sOut * sOut;
     tl.style.left = R[0] + 'px'; tl.style.top = R[1] + 'px'; tl.style.width = R[2].toFixed(2) + 'px'; tl.style.height = R[3].toFixed(2) + 'px'; tl.style.transform = 'translateX(' + tx.toFixed(2) + 'px)';
     tl.style.visibility = tx > 545 ? 'hidden' : 'visible';
-    var gl = $('tglow'), gOn = (SE(P(t, A.cert + .3, A.cert + .5)) * (1 - SE(P(t, A.cert + .5, A.cert + 1.1))) + SE(P(t, A.scan, A.scan + .15)) * (1 - SE(P(t, A.scan + A.SC, A.scan + A.SC + .4)))) * (tx > 545 ? 0 : 1);
+    var gl = $('tglow'), gOn = (SE(P(t, A.cert + .3, A.cert + .5)) * (1 - SE(P(t, A.cert + .5, A.cert + 1.1)))) * (tx > 545 ? 0 : 1);   // one glow: the tile glow is off during the scan (the line carries it)
     gl.style.left = R[0] + 'px'; gl.style.top = R[1] + 'px'; gl.style.width = R[2].toFixed(2) + 'px'; gl.style.height = R[3].toFixed(2) + 'px'; gl.style.transform = tl.style.transform; gl.style.opacity = (.9 * gOn).toFixed(3);
     var qs = mix(1, 2, mo); $('qr').style.transform = 'translate(' + (4 * mo).toFixed(2) + 'px,' + (6 * mo).toFixed(2) + 'px) scale(' + qs.toFixed(4) + ')';
     $('t1').style.transform = 'translate(' + (80 * mo).toFixed(2) + 'px,' + (-2 * mo).toFixed(2) + 'px)';
-    var t2r = IO(P(t, A.morph + A.MD - .05, A.morph + A.MD + .2)) * gone; $('t2').style.transform = 'translate(' + Math.min(270 * IO(P(mo, 0, .6)), 50 + 218 * mo).toFixed(2) + 'px,' + (-30 * t2r).toFixed(2) + 'px)';   // right first, then up into the header: never over SPEED (critic d2 1)
+    var t2r = IO(P(t, A.morph + A.MD - .05, A.morph + A.MD + .2)) * gone; $('t2').style.transform = 'translate(' + Math.min((LAST.t2x || (LAST.t2x = $('t1').offsetWidth + 92)) * IO(P(mo, 0, .6)), 50 + 218 * mo).toFixed(2) + 'px,' + (-30 * t2r).toFixed(2) + 'px)';   // right first, then up into the header: never over SPEED (critic d2 1)
     var tk = $('tk0'); if (!LAST.tkl) LAST.tkl = tk.getTotalLength(); var tkp = IO(P(t, A.tests + .3, A.tests + .65)) * gone; tk.setAttribute('stroke-dasharray', LAST.tkl.toFixed(2)); tk.setAttribute('stroke-dashoffset', (LAST.tkl * (1 - tkp)).toFixed(2));
     // the link: draws from the tile down to the $4 tag (0.35 s), the tag answers on arrival; it retracts before the morph
     var lk = $('lk'); if (!LAST.lkl) LAST.lkl = lk.getTotalLength(); var lp = IO(P(t, A.link, A.link + .33)) * (1 - IO(P(t, A.morph - .3, A.morph))) * (1 - sOut);
@@ -1505,27 +1505,27 @@ var PF = (function(){
     $('lkd').setAttribute('opacity', (lp > .98 ? SE(P(t, A.tagLit - .02, A.tagLit + .1)) * (1 - IO(P(t, A.morph - .3, A.morph - .2))) : 0).toFixed(3)); $('lkd').setAttribute('r', (3 + 1.5 * kick(t, A.tagLit, .35)).toFixed(2));
     // the scan: a green line travels down the QR and across the panel; each row lights with its tick as the line reaches it
     var scp = P(t, A.scan, A.scan + A.SC), scn = $('scan'); scn.style.top = (16 + 114 * scp).toFixed(2) + 'px'; scn.style.opacity = (.9 * (scp > 0 && scp < 1 ? SE(P(scp, 0, .12)) * (1 - SE(P(scp, .88, 1))) : 0)).toFixed(3);
-    [0, 1, 2].forEach(function(j){ var rw = $('r' + j), rt = A.rowT[j], w = IO(P(t, rt, rt + .5)) * gone;
-      rw.style.clipPath = 'inset(0 ' + (100 * (1 - w)).toFixed(2) + '% 0 0)'; rw.style.transform = 'translateY(' + (6 * (1 - w)).toFixed(2) + 'px)';
+    [0, 1, 2].forEach(function(j){ var rw = $('r' + j), rt = A.rowT[j], w = SE(P(t, rt, rt + .6)) * gone;
+      rw.style.clipPath = 'inset(0 ' + (100 * (1 - w)).toFixed(2) + '% 0 0)'; rw.style.transform = 'translateY(' + (3 * (1 - w)).toFixed(2) + 'px)';
       var ck = rw.querySelector('svg'); ck.style.transform = 'scale(' + (1 + .15 * kick(t, rt + .25, .35)).toFixed(4) + ')'; });
     $('rows').style.visibility = t > A.rowT[0] - .05 ? 'visible' : 'hidden';
     // ---- the headline slot: state 0 "10x the PRICE." builds letter by letter (frame 0: "10x" in, "the" arriving); the strike draws on "ten"; state 1 "Only one is TESTED."; state 2 "Check the LABEL."; the loop rolls back to state 0 ----
     var st = t < A.sw1 ? 0 : t < A.sw2 ? 1 : t < A.LS ? 2 : 0, swt = [0, A.sw1, A.sw2][st], prev = st === 1 ? 0 : st === 2 ? 1 : 2;
-    var inLoop = t >= A.LS, outK = st === 0 ? (inLoop ? SE(P(t, A.LS, A.LS + .25)) : 1) : SE(P(t, swt, swt + .14));
+    var inLoop = t >= A.LS, outK = st === 0 ? (inLoop ? SE(P(t, A.LS, A.LS + .25)) : 1) : SE(P(t, swt, swt + .25));
     if (LAST.st !== st) { LAST.st = st; $('hsA').innerHTML = letters(HS[st]); $('hbA').innerHTML = letters(HB[st]); $('hbA').className = 'hb' + (HG[st] ? ' g' : ''); LAST.hl = [].slice.call($('hsA').children).concat([].slice.call($('hbA').children));
       $('hsB').innerHTML = letters(HS[prev]); $('hbB').innerHTML = letters(HB[prev]); $('hbB').className = 'hb' + (HG[prev] ? ' g' : ''); }
     var nS = HS[st].length;
     LAST.hl.forEach(function(sp, j){ var big = j >= nS, jj = big ? j - nS : j, kj;
       if (st === 0) { var s0 = big ? .42 + .08 * jj : (jj < 3 ? -.3 + .05 * jj : -.05 + .08 * (jj - 3)); kj = back(P(tb, s0, s0 + .32), 1.3); if (!inLoop && t > 1.6) kj = 1; }
-      else { var lt0 = swt + .11 + (big ? .03 + .022 * jj : .02 * jj); kj = back(P(t, lt0, lt0 + .26), 1.3); }
+      else { var lt0 = swt + .1 + (big ? .03 + .022 * jj : .02 * jj); kj = back(P(t, lt0, lt0 + .26), 1.3); }
       sp.style.opacity = cl(kj * 1.4).toFixed(3); sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)'; });   // the small line drops in from above, clear of the big word
     var oldOn = !(st === 0 && !inLoop) && outK < 1;
-    ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-6 * outK).toFixed(2) + 'px)'; });
+    ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-8 * outK).toFixed(2) + 'px)'; });
     // the strike: a red line drawn left to right through PRICE in 0.45 s on "ten"; it leaves with PRICE
     var sk = $('stk'); if (!LAST.stkL) { var pw = 0, kids = $('hbA').children; if (st === 0 && kids.length) { for (i = 0; i < 5; i++) pw += kids[i].offsetWidth; LAST.stkW = pw; sk.setAttribute('d', 'M -4 109 L ' + (pw + 4).toFixed(1) + ' 103'); LAST.stkL = sk.getTotalLength(); } }
     if (LAST.stkL) { var spg = IO(P(t, A.strk, A.strk + .3)) * (st === 0 && !inLoop ? 1 : 0), sa = st === 1 ? 1 - outK : 1;
       sk.setAttribute('stroke-dasharray', LAST.stkL.toFixed(2)); sk.setAttribute('stroke-dashoffset', (LAST.stkL * (1 - (st === 1 ? 1 : spg))).toFixed(2));
-      sk.style.opacity = (st === 0 && !inLoop ? (spg > 0 ? 1 : 0) : st === 1 ? sa : 0).toFixed(3); sk.style.transform = st === 1 ? 'translateY(' + (-6 * outK).toFixed(2) + 'px)' : 'none'; }
+      sk.style.opacity = (st === 0 && !inLoop ? (spg > 0 ? 1 : 0) : st === 1 ? sa : 0).toFixed(3); sk.style.transform = st === 1 ? 'translateY(' + (-8 * outK).toFixed(2) + 'px)' : 'none'; }
     // ---- the live caption: each word rises in at its own spoken onset; the key word lands in its colour with 3 px more rise ----
     var Wd = V.words, ph = null, nx = 1e9, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - .02 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - .02)) { ph = PH[i]; nx = i < PH.length - 1 ? Wd[PH[i + 1][0]].s - .02 : 1e9; }

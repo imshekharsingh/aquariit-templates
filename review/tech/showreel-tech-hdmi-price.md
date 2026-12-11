@@ -115,3 +115,13 @@ The final review follows the one render; CRITIC: READY is written only there.
 5. Ending: only the $40 tag drops on "price tag", landing on the floor 30+ css clear of every cable and tag, dimmed to 40 %; the $4 tag stays on its cable; EXAMPLE PRICES stays. DONE.
 6. qa.palette lead #72cf8e, alert #d56b5f; direction card palette table updated. LOCKED 2 word count corrected to 40. DONE.
 Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear); data-subject on the hero box; OQA LOOK vs gold: the ambient lift halved (edges #0e1213): local preview background 0.130, dark 34 %, grey 18.2 % (one WARN, no FAIL).
+
+## DRAFT 3 (CI run 48693240720 @d6f7543): DRAFT: FAIL e4f0f17a, 15 pass / 1 fail (FLICKER)
+- FLICKER 11.60 s A-B-A 6.4 (in-place headline swap TESTED -> LABEL, one dark frame between two green words) and 13.13 s jump 7.7 (the 2 px scan
+  line moving more than its own width a frame, beside a row wipe). CI also showed CERTIFIED touching SPEED (critic d2 fix 1 not met on CI's text widths).
+- Flash: band/foot max 1 px; whole max 1177 px at 16.20 s (declared loop), 1091 px at 6.27 s (declared slide).
+- Draft 4 fixes (owner chat GO): (a) the old word leaves over 0.25 s drifting up 8 px while the new one rises from 16 px below from 0.1 s (no
+  shared pixels at full opacity); (b) the scan line is a 2 px core in a 10 px soft band, tile glow off during the scan, rows wipe 0.6 s (sine), 3 px rise;
+  (c) header letter-spacing 0 and CERTIFIED placed 12 css after the measured end of SPEED.
+- Local check before dispatch: output-qa.py --only flicker on a local draft-size capture: PASS (none over limit, whole reel; 11.4-11.8 and 12.9-13.4 s
+  included). The same tool on the CI draft 3 file reproduces its two fails (6.4 / 7.7), so the local reading matches CI.
