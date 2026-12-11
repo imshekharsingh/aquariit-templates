@@ -3724,6 +3724,9 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - PL.travel routes the arc around visible text (tries both ways and wider); PL.audit reports a part that flies over text; the demo's label moved out of the flight. Test added (reported with avoid:false, bent with the routing). Stills: review/kit/lookdemo-v3-*.png (v2 removed).
 
 
+## 11 Dec 2026 - critic on web 66-focus draft #11 (session_01AYvWRgh1Z5mykoJ1UkgLFR; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
+- Watched draft #11 at real speed and frame by frame (10.2-11.6, 15-19.4, 9.1-11.5 s). Rulings: item 4 fold at 11.4 s NOT VISIBLE; TEXT CLEAR 10.25-11.5 / 15-19 s NOT VISIBLE (even pill gaps at rest, ring crosses a pill edge 1-2 frames per hop); HOLD LIFE WARN only (real still run 1.13 s). Stills in review/web/d11-critic/. CLIENT NOTES 2 of 2, REVIEWER STILLS / DRAFT signed, item 7 AUTO "fits" pasted.
+- Gate still refuses on item 4 (only literal "OVERLAP: none", no waiver form) and PREFLIGHT-ALL (TEXT CLEAR). Lesson: the TEXT CLEAR waiver lives in the config, so granting it stales DRAFT: PASS; a waiver for a Good draft needs a Draft re-run or a review-file waiver form in the gate.
 ## 11 Dec 2026 - ShotCraft recipes and the librosa trial (tooling job, client "incorporate only if it helps", cap $7; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
 - A adopted in part: scripts/kit/shotcraft.js (global SC, 13 recipes from Video ShotCraft, Apache-2.0, credit scripts/kit/NOTICE-shotcraft.md) on PK and PL, own inline markers, test scripts/qa/shotcraft-test.mjs (in npm run check), skill entry in studio-motion-designer, design/gold.md section. Before/after stills in review/kit/shotcraft/: deal, rowEmbed and downgrade are shown to help; lockup shows no difference at rest; the other 8 recipes are tested for timing only and marked "not shown". 5 cards were not found, not ported.
 - B not adopted: librosa onsets and beat grid were no closer to the real cue times than the lab's own envelope (lazy-v3 F1 .28 vs .32, beat grid .18 vs .22; c3 draft .08 vs .22); review/kit/librosa/report.md, repeat with scripts/qa/librosa-trial.py. No requirement added, ref-lab untouched.
@@ -3733,3 +3736,5 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - Feel compare vs Ref 42/43 (independent reviewer, information only; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
 - review/feel-compare-2026-12-11.md: feel scores 66-focus #11 7, c3-last-step #8 7.5, popcorn-decoy #9 6.5, tap-pay #3 7, phone-tilt #3 7 (anchors Ref 42/43 9, lazy-v3 8), 3 gaps and one change each. Group gap: no travel-and-land per beat, no single warm-lit hero. No reel touched.
 - Ref 41 proposal rewritten (owner chat, after the client reversed the A/B/C look reset): G41 as an OPTION on each channel's CURRENT palette (web slate/blue/sand/terracotta, tech graphite/green/brass/red, Turns Out paper/ink/vermilion/cobalt); swatches redrawn.
+
+- 2026-12-11 23:55 IST, other-account owner chat: started design/progress-other-account.md (milestone log for the first account); closed 8 stale PRs.
