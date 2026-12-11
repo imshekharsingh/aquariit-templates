@@ -3451,3 +3451,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Local checks: stills.mjs SAFE ZONE / OVERLAP / BAND / HOOK / TEXT FIT / EMPTY / STATIC all ok; HARMONY PASS (H4 0.62); 1.0 s life metric min 4.46;
   MP4 frame scan: no empty pill, no A-B-A flash, loop diff 1.1. ELEMENT SOUND 0 % as on the approved version (unchanged).
 - Second pass (69-point bar): dolly eased (0.56x-1.44x, never stopped), new marks on one 2.4 weight. Sheet review/c3/showreel-c3-last-step.rescue-sheet.jpg, silent cut review/c3/showreel-c3-last-step.rescue-silent.mp4. Waiting for the owner chat's score.
+
+## 11 Dec 2026 - c3 last-step rescue, round 2 (builder): owner chat 7.5 GO + 4 folds, critic FIX 6, all done
+- Branch claude/c3-last-step-rescue-2 (the first branch merged as #3021). Folds: close push on one nosing for 55 mm, England's rule. headline with the AD M card, no headline gaps. Critic's 6: headline band kept clear by the camera (gap 28 css+ on every headline frame), opening reframed (shoe 88 % max), card 40 px cap on two lines, weights 400 / 600, Grey on grey. 184 px (England's rule. 168 px: the largest that fits x 49 to 89 %), shoe after the pull.
+- Lessons: a full-frame light hero fails OQA LOOK (dark 7 %, grey 21 %): warm the stone past S 0.18, cool the shadow faces, let the floor fall to near-black at the foot. Text counter-scaled inside a moving camera shimmers (FLICKER 17.7): put type in screen space on whole pixels. A frame-scan folder reused across MP4s of different length leaves stale frames: use a fresh folder.
+- The GitHub artifact host is blocked in this session: draft check lines come from the run log (review/c3/showreel-c3-last-step.rescue-draft-log.txt).

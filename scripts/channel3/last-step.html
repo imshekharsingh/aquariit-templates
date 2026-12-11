@@ -1738,7 +1738,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var s = $('stair');
     EL.s = s; EL.hk = $('hk'); EL.end = $('endl'); EL.qm = $('qm'); EL.doc = $('doc'); EL.em = document.querySelector('#hk .h2');
     EL.endw = document.querySelectorAll('#endl .w');
-    EL.doc.style.fontSize = '29px'; EL.doc.style.lineHeight = '1.12'; EL.doc.style.padding = '13px 20px 14px'; EL.doc.style.letterSpacing = '0'; EL.doc.style.textAlign = 'center';
+    var vp0 = document.getElementById('vp'); if (vp0 && EL.doc.parentNode !== vp0) vp0.appendChild(EL.doc); EL.doc.style.zIndex = 32; EL.doc.style.fontSize = '29px'; EL.doc.style.lineHeight = '1.12'; EL.doc.style.padding = '13px 20px 14px'; EL.doc.style.letterSpacing = '0'; EL.doc.style.textAlign = 'center';
     var db = EL.doc.querySelector('b'); if (db) { db.style.display = 'block'; db.style.fontWeight = '600'; db.textContent = 'England'; } EL.doc.style.borderRadius = '22px';
   }
   function stairSvg(t, lineX, fix){
@@ -1972,8 +1972,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var dk = OUT(P(t, A.english + .15, A.english + .6)), dout = IO(P(t, A.bright - .15, A.bright + .1)), wp = [40, 236];
     // rescue: the card sits in the headline slot at screen size (counter-scaled against the camera), centred, 22 px type (44 px at 1080)
     var cw = EL.doc.offsetWidth || 404, sx = (540 - cw) / 2, sy = mix(236, 282, E.back(P(t, A.english + .15, A.english + .6), 1.4)) - 8 * dout;   /* drops out of the headline */
-    EL.doc.style.left = f1(CAM[0] + (sx - 270) / CAM[2]) + 'px'; EL.doc.style.top = f1(CAM[1] + (sy - 500) / CAM[2]) + 'px'; EL.doc.style.opacity = (cl(dk * 2) * (1 - dout)).toFixed(3);
-    EL.doc.style.transformOrigin = '0 0'; EL.doc.style.transform = 'scale(' + (1 / CAM[2]).toFixed(4) + ')'; EL.doc.style.visibility = dk > 0 && dout < 1 ? 'visible' : 'hidden';
+    EL.doc.style.left = Math.round(sx) + 'px'; EL.doc.style.top = Math.round(sy) + 'px';   /* screen space, whole pixels: no sub-pixel shimmer on the type */ EL.doc.style.opacity = (cl(dk * 2) * (1 - dout)).toFixed(3);
+    EL.doc.style.transform = 'none'; EL.doc.style.visibility = dk > 0 && dout < 1 ? 'visible' : 'hidden';
   }
   var CAM = [270, 526, 1.14];
   function seek(t){
