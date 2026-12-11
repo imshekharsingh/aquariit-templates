@@ -3,7 +3,7 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #5 (PLAN D5: one body, far leg behind the rail, fixed-length legs, the person stays 6-13 s); draft only, render after the client's Good. postOn 2026-12-12.
+STEP: draft #5 DRAFT: PASS de2f01cc (CI run 48774539564) is in the app (PLAN D5); draft only, the builder has stopped. postOn 2026-12-12.
 NEXT: owner chat grades draft #5; the client reacts; the render only after the client's Good.
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
@@ -13,7 +13,7 @@ PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 4. The person stays on stage 6-13 s: after the fall, the figure picks itself up on the floor (0.6 s), stands at the foot of the stair, looks at the strips as they wipe on (small weight shifts), and walks back up out of shot on the landing for "Add one" (or waits at the foot and climbs on "Add one"); no empty stair.
 5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
-CURRENT DRAFT: #4
+CURRENT DRAFT: #5
 - DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
@@ -405,4 +405,4 @@ PREFLIGHT-ALL: PASS de2f01cc (showreel-c3-last-step, 55 s)
 4. The person stays: after the fall it rights the lead foot and steps the trail down to the floor (0.7 s), stands at the foot of the stair with small weight shifts through the England and Contrast beats, climbs back up (alternating feet, 7 steps 0.24 s apart, quiet footsteps) just before the 55 mm close-up, and walks down from the landing on "Add one" (no entrance slide). 30 fps scan: the person is on screen on every frame from 5.2 s to 14 s.
 5. Kept: CLIENT D3 alternating gait, critic v7 fixes 1-5 (SLOT, PILL, FEET scans clean; "?" 35 px clear), LOCKED list, HARMONY PASS without a waiver (H4 0.65). Loop last -> frame 0 0.47 against a 1.12 step. Stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; PREFLIGHT-ALL PASS de2f01cc.
 Sheet review/c3/showreel-c3-last-step.d5-sheet.jpg; the body at 0.8 / 7.5 / 11.0 / 15.1 s review/c3/showreel-c3-last-step.d5-body.png.
-
+Draft #5 (CI run 48774539564): DRAFT: PASS de2f01cc (real voice). 16 pass, 0 fail; ENDING 1.6 s; HARMONY PASS (H4 0.66, H6 0.28); WARN LICENCE, FLICKER (5.63, 9.33-9.53, 11.67-11.77 at 25.8: the climbing feet inside the push-in), SCRIPT (the new SCRIPT: TIMED line format), N5, N4. In the app: "draft #5 of showreel-c3-last-step is in the app". Builder stops.
