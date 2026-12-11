@@ -22,10 +22,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #pool{left:0;top:0;width:540px;height:720px;pointer-events:none;background:radial-gradient(42% 30% at 46% 62%,rgba(242,218,186,.10),rgba(242,218,186,0))}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
 /* the shop card: the page the button lives on */
-#card{left:38px;top:318px;width:464px;height:350px}
+#card{left:38px;top:318px;width:464px;height:362px}
 /* client D4 (draft #4 Not yet): nothing appears whole: the card body grows out of the button (box set in seek), its parts draw on after it */
-#cbg{left:0;top:0;width:464px;height:350px;border-radius:34px;background:linear-gradient(180deg,#3d4655 0%,#313945 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07),0 2px 3px rgba(0,0,0,.45),0 24px 40px -8px rgba(0,0,0,.5)}
-#co{left:0;top:0;width:464px;height:350px;overflow:visible;pointer-events:none;z-index:3}
+#cbg{left:0;top:0;width:464px;height:362px;border-radius:34px;background:linear-gradient(180deg,#3d4655 0%,#313945 100%);box-shadow:0 24px 40px -8px rgba(0,0,0,.5)}   /* client D6: ONE hairline card edge (the drawn outline), no inset borders, no rim */
+#co{left:0;top:0;width:464px;height:362px;overflow:visible;pointer-events:none;z-index:3}
 #co rect{fill:none;stroke:#e3c8a3;stroke-width:1;vector-effect:non-scaling-stroke}
 #cshadow{left:58px;top:640px;width:424px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
 #mug{left:28px;top:28px;width:150px;height:150px;border-radius:22px;background:linear-gradient(160deg,#ead5b6,#d9bd97);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 3px rgba(0,0,0,.3),0 8px 14px rgba(0,0,0,.3)}
@@ -34,7 +34,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #pr{left:200px;top:84px;font:500 26px/30px var(--m);color:#aeb3bb;white-space:nowrap}
 #sz{left:200px;top:136px;width:236px;height:48px;border-radius:16px;background:linear-gradient(180deg,#353c48,#2c323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4);font:700 24px/48px var(--f);color:#e6e1d8;padding-left:18px;white-space:nowrap}
 #sz i{position:absolute;right:16px;top:16px;width:12px;height:12px;border-right:2px solid #aeb3bb;border-bottom:2px solid #aeb3bb;transform:rotate(45deg);border-radius:1px}
-#btnw{left:28px;top:200px;width:408px;height:124px}
+#btnw{left:28px;top:208px;width:408px;height:124px}
 #btn{left:0;top:0;width:408px;height:124px;border-radius:62px;background:linear-gradient(180deg,#eed6b2 0%,#e3c8a3 48%,#d3b48b 100%);
  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(120,80,40,.18),0 3px 4px rgba(0,0,0,.35),0 18px 34px rgba(0,0,0,.45)}
 #btn::after{content:"";position:absolute;left:22px;right:22px;top:8px;height:42px;border-radius:40px;background:linear-gradient(rgba(255,246,232,.18),rgba(255,246,232,0))}
@@ -57,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #strike{left:24px;top:83px;height:4px;width:0;border-radius:2px;background:#b35f48}
 #key{opacity:0;z-index:5}
 #row{left:0;top:0;width:540px;height:720px;pointer-events:none;z-index:5}
-.rb{position:absolute;left:0;top:0;border-radius:32px;background:linear-gradient(180deg,#353c48 0%,#2a303a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 3px rgba(0,0,0,.4),0 12px 22px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:700 26px/1 var(--f);color:#e6e1d8;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;opacity:0}
+.rb{position:absolute;left:0;top:0;border-radius:32px;background:linear-gradient(180deg,#e9d3ae 0%,#cfb08a 100%);box-shadow:inset 0 1px 0 rgba(255,246,232,.6),0 2px 3px rgba(0,0,0,.4),0 12px 22px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:700 26px/1 var(--f);color:#2a2018;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;opacity:0}
 #rrow{left:0;top:0;width:540px;height:720px;overflow:visible;pointer-events:none;z-index:6}
 #outl{left:0;top:0;width:540px;height:720px;overflow:visible;pointer-events:none;z-index:7}
 #outl rect{fill:none;stroke:#e3c8a3;stroke-width:1;vector-effect:non-scaling-stroke}   /* client D4: 1 css px = 2 px at 1080 */
@@ -67,13 +67,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #ok{width:164px;height:30px;line-height:30px!important;border-radius:12px;background:rgba(93,152,240,.14);box-shadow:inset 0 0 0 1px rgba(93,152,240,.35);font:500 20px/34px var(--m);color:#8db9fa;text-align:center;opacity:0;z-index:6;white-space:nowrap}
 #tok{left:0;top:0;height:40px;padding:0 4px;border-radius:12px;font:500 26px/40px var(--m);color:#0a0c11;background:#5d98f0;box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 16px -4px rgba(0,0,0,.45);opacity:0;z-index:8;white-space:nowrap}
 #dot{left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:7px;background:#c88f7d;box-shadow:0 0 6px 1px rgba(200,143,125,.45);opacity:0;z-index:8}
-#meter{left:30px;top:676px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:22px;align-items:baseline;font:500 20px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
+#meter{left:30px;top:676px;width:452px;height:34px;justify-content:flex-start;gap:22px;align-items:baseline;font:500 20px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4;display:none}
 #meter b{display:inline-block;font:800 28px/1 var(--f);letter-spacing:-.02em;color:#c88f7d;margin-left:12px;font-variant-numeric:tabular-nums;transform-origin:0 100%}
 #hl{left:34px;top:125px;width:480px;height:172px;overflow:hidden;z-index:12}
 #hl div{position:absolute;left:0;top:0;width:480px;text-align:left;color:#f2eee6;white-space:nowrap}
 #hl s{display:block;text-decoration:none;font:700 58px/66px var(--f);letter-spacing:-.04em}
 #hl u{display:block;text-decoration:none;font:800 94px/100px var(--f);letter-spacing:-.05em}
-#hl r{color:#c88f7d}#hl b{font-weight:800;color:#8db9fa}
+#hl r{color:#c88f7d}#hl b{font-weight:800;color:#5d98f0}
 #band{left:0;top:720px;width:540px;height:72px;z-index:9;background:linear-gradient(180deg,#151920 0,#11141a 100%);box-shadow:0 -1px 0 rgba(242,238,230,.07),0 -18px 26px -12px rgba(0,0,0,.75),0 1px 0 rgba(0,0,0,.5)}
 #foot{left:0;top:792px;width:540px;height:168px;z-index:9;pointer-events:none;background:linear-gradient(180deg,#0b0d12,#06070a)}
 #cap{left:28px;top:737px;max-width:484px;z-index:10;padding-top:4px;padding-bottom:9px}
@@ -91,7 +91,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
     <div id="cshadow" class="a"></div>
     <div id="card" class="a" data-subject>
       <div id="cbg" class="a"></div>
-      <svg id="co" class="a" viewBox="0 0 464 350"><rect id="oc_card" x="0" y="0" width="464" height="350" rx="34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="oc_mug" x="28" y="28" width="150" height="150" rx="22" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="oc_sz" x="200" y="136" width="236" height="48" rx="16" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+      <svg id="co" class="a" viewBox="0 0 464 362"><rect id="oc_card" x="0" y="0" width="464" height="362" rx="34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="oc_mug" x="28" y="28" width="150" height="150" rx="22" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="oc_sz" x="200" y="136" width="236" height="48" rx="16" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
       <div id="mug" class="a"><svg viewBox="0 0 150 150"><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#5f4739"/><stop offset=".18" stop-color="#9a7a65"/><stop offset=".55" stop-color="#7e604d"/><stop offset="1" stop-color="#4d3a2f"/></linearGradient><clipPath id="mcp"><rect id="mcr" x="0" y="150" width="150" height="150"/></clipPath></defs>
         <ellipse id="msh" cx="76" cy="124" rx="42" ry="6" fill="rgba(60,40,25,.28)"/>
         <path id="mh" d="M104 60 q24 2 22 24 q-2 20 -24 20" fill="none" stroke="#5e4637" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
@@ -103,12 +103,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
       <div id="nm" class="a">Clay mug</div><div id="pr" class="a">$24</div>
       <div id="sz" class="a">Size: Medium<i></i></div>
       <div id="btnw" class="a"><div id="btn" class="a"><div id="bsw" class="a"><i></i><div id="ripple" class="a"></div><div id="pm" class="a"></div></div><div id="bl" class="a"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to bag</div></div></div>
-      <svg id="rings" class="a" viewBox="0 0 464 350"><rect id="rg2" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#b35f48" stroke-width=".8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><rect id="rg" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#b35f48" stroke-width="1.6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+      <svg id="rings" class="a" viewBox="0 0 464 362"><rect id="rg" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#b35f48" stroke-width="1.6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
       <div id="q" class="a">?</div>
     </div>
   </div>
   <svg id="lnk" class="a" viewBox="0 0 540 720"><path id="lp" d="M0 0" fill="none" stroke="#c88f7d" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity="0"/></svg>
-  <div id="code" class="a"><div id="cd" class="a"></div><div id="csw" class="a"><i></i></div><div id="cs" class="a"></div><div id="strike" class="a"></div></div>
+  <div id="code" class="a"><div id="cd" class="a"></div><div id="cs" class="a"></div><div id="strike" class="a"></div></div>
   <div id="key" class="a"><div id="kc" class="a"><div id="kt" class="a"><span>tab</span><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 7l5 5-5 5M20 6v12"/></svg></div></div></div>
   <div id="row" class="a"><div class="rb" id="rb0">Buy</div><div class="rb" id="rb1">Save</div><div class="rb" id="rb2">Share</div></div>
   <svg id="rrow" class="a" viewBox="0 0 540 720"><rect id="rr" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="1.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
@@ -1275,7 +1275,7 @@ var PF = (function(){
 /*finish:end*/
 
 // the finish layer's hero (rim on the shop card) and its dissolve list (the stage's own ids), as in the starter
-(function(){ var O = {"rim":"#cbg","rimOpts":{"alpha":.42},"soften":"#vp [id]"}, base = null;
+(function(){ var O = {"soften":"#vp [id]"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t);
       // client D2 (flicker, 11 Dec): at the end of a dissolve PF.apply clears an inline opacity that equals its own last value; when the scene itself had just
@@ -1305,7 +1305,7 @@ var PF = (function(){
   [['#8db9fa', '#e4eeff', 3], ['#dca592', '#f3c3b2', 3], ['#5d98f0', '#b35f48', 4]].forEach(function(q){ for (var j = 0; j <= q[2]; j++) QA.push(hx(q[0], q[1], j / q[2])); });
   var mixC = function(a, b, k){ var x = rgbA(a), y = rgbA(b); return 'rgb(' + x.map(function(v, i){ return Math.round(v + (y[i] - v) * k); }).join(',') + ')'; };
   // the card's focus stops (card-local px): the mug photo link, the size select, the button
-  var CARD = { x: 38, y: 318 }, STOP = [{ x: 28, y: 28, w: 150, h: 150, r: 22 }, { x: 200, y: 136, w: 236, h: 48, r: 16 }, { x: 28, y: 200, w: 408, h: 124, r: 62 }];
+  var CARD = { x: 38, y: 318 }, STOP = [{ x: 28, y: 28, w: 150, h: 150, r: 22 }, { x: 200, y: 136, w: 236, h: 48, r: 16 }, { x: 28, y: 208, w: 408, h: 124, r: 62 }];
   var QAT = [[24, 166], [436, 186], [440, 214]];   // where the "?" sits on each stop (its top right corner)
   var BTN = STOP[2], TAPW = [446, 580], TAPB = [380, 62];   // draft #4 EDGES: the hand's palm stays inside the frame             // the finger's point on the button (world)
   var CODE = { x: 38, y: 300, w: 464, h: 150, r: 24 }, CHIP = { x: 34, y: 606, w: 232, h: 72, r: 18 }, KEY = { x: 30, y: 618, w: 108, h: 96, r: 24 };
@@ -1325,10 +1325,10 @@ var PF = (function(){
   function cam(t){
     var z = mix(1.0, 1.02, P(t, 0, A.s1))   /* client D2 (edges): 1.07 put the card's edge 4.5 px from the meter digits */, cy = pin(z), c = { x: 270, y: cy, z: z }, k;
     k = IO(P(t, A.s1 - .1, A.s1 + .7)); c = { x: 270, y: mix(c.y, 490, k), z: mix(c.z, 1.0, k) };   // client D2 (edges): 8 px higher so the card's edge clears the meter digits (TEXT CLEAR 3.5-4.25 s)
-    k = IO(P(t, A.focus1 - .3, A.focus1 + .5)); c = { x: 270, y: c.y, z: mix(c.z, 1.04, k) };   // line 2: push into the code on "focus" (the meter caps it at 1.04)
+    k = IO(P(t, A.focus1 - .3, A.focus1 + .5)); c = { x: 270, y: c.y, z: mix(c.z, 1.10, k) };   // line 2: a real push into the code on "focus" (the meter has left by then; 94 % wide at most)
     k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 520, k), z: mix(c.z, .88, k) };   // line 3: pull back to the key and the row   // draft #3 sent back: the card centred lower
     k = IO(P(t, A.row + .2, A.s3)); c = { x: 270, y: c.y + 16 * k * (1 - IO(P(t, A.s3, A.s3 + .8))), z: c.z * (1 + .035 * k * (1 - IO(P(t, A.s3, A.s3 + .8)))) };   // the 1.6 s still at line 3: the camera leans toward the row
-    k = P(t, A.vis - .5, A.vis + .3); c = { x: 270, y: c.y, z: c.z * (1 + .07 * IO(k)) };   // line 4: push into the code on "visible"
+    k = P(t, A.vis - .5, A.vis + .3); c = { x: 270, y: c.y, z: c.z * (1 + .15 * IO(k)) };   // line 4: a real push into the code on "visible" (0.88 to 1.0)
     k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .88, k) };
     k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .03 * k;
     k = IO(P(t, A.loop, DUR)); var z0 = 1.0; c = { x: 270, y: mix(c.y, pin(z0), k), z: mix(c.z, z0, k) };
@@ -1432,7 +1432,7 @@ var PF = (function(){
     t = Math.max(0, Math.min(DUR, t));
     var c = cam(t), i;
     // draft #3 sent back (clipped glyphs): the code card covers the card's whole top row (mug, name, size) from its top edge to just above the button, in every framing
-    var cpt = scr(c, CARD.x, CARD.y); CODE.w = Math.min(500, 464 * c.z + 56); CODE.x = cpt[0] + 232 * c.z - CODE.w / 2; CODE.y = cpt[1] - 2; CODE.h = BTN.y * c.z + 2;   // client D4: the code card is 86-93 % of the width in every beat
+    var cpt = scr(c, CARD.x, CARD.y); CODE.w = Math.min(500, 464 * c.z + 56); CODE.x = cpt[0] + 232 * c.z - CODE.w / 2; CODE.y = cpt[1] - 2; CODE.h = (BTN.y - 34) * c.z;   // client D6: 24 px+ of clear ground between the code card and the button's ring   // client D4: the code card is 86-93 % of the width in every beat
     $('world').style.transform = 'translate(' + (270 - c.x * c.z).toFixed(2) + 'px,' + (484 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(4) + ')';
     // light: the pool follows the card; it warms with the fault and cools with the fix
     var fixK = P(t, A.land - .1, A.land + .6) * (1 - P(t, A.loop, DUR));
@@ -1450,12 +1450,12 @@ var PF = (function(){
     $('ripple').style.left = (rx - rr).toFixed(1) + 'px'; $('ripple').style.top = (ry - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px';
     $('ripple').style.opacity = (rp || t > DUR - .02 || t < .01 ? (1 - rk) * .75 : 0).toFixed(3);
     // ---- the ring ----
-    var R = ringAt(t, c), rgs = [[$('rg'), 10, 2.2, 1], [$('rg2'), 17, 1.0, .6]];
+    var R = ringAt(t, c), rgs = [[$('rg'), 8, 2, 1]];   // client D6: ONE ring line, no echo
     rgs.forEach(function(q){ var rg = q[0], g = q[1];
       rg.setAttribute('x', (R.b.x - g).toFixed(2)); rg.setAttribute('y', (R.b.y - g).toFixed(2)); rg.setAttribute('width', (R.b.w + 2 * g).toFixed(2)); rg.setAttribute('height', (R.b.h + 2 * g).toFixed(2)); rg.setAttribute('rx', (R.b.r + g).toFixed(2));
       rg.setAttribute('stroke', R.col); rg.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rg.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rg.setAttribute('stroke-width', (q[2] + (q[3] > .9 ? 1.3 : .5) * R.fl).toFixed(2));
       rg.style.opacity = R.draw > .002 ? q[3] : '0';
-      rg.style.filter = q[3] > .9 && R.draw > .002 ? 'drop-shadow(0 0 ' + (5 + 9 * R.fl).toFixed(1) + 'px ' + (R.col === ACC || t >= A.s4 && t < A.loop ? 'rgba(93,152,240,' : 'rgba(210,100,76,') + (.55 + .35 * R.fl).toFixed(2) + '))' : 'none'; });
+      rg.style.filter = q[3] > .9 && R.draw > .002 ? 'drop-shadow(0 0 ' + (3 + 2 * (.5 + .5 * Math.sin(t * 4.4)) + 7 * R.fl).toFixed(1) + 'px ' + (R.col === ACC || t >= A.s4 && t < A.loop ? 'rgba(93,152,240,' : 'rgba(210,100,76,') + (.4 + .3 * R.fl).toFixed(2) + '))' : 'none'; });
     buildCard(t, c);
     // ---- client D4 (draft #4 Not yet: "if you cannot draw a hand properly, why did we not continue with something better?"): NO HAND. A press mark (a slim ring with a centre dot)
     // lands on the button at each tap, the ripple spreads inside the button's own clip, and the button dips 4 px; the mark lifts on release ----
@@ -1466,7 +1466,7 @@ var PF = (function(){
     // ---- the meter (B1, B2): TAPS and RINGS, each steps on its event; it leaves into the card as the camera pulls back ----
     var n1 = 0, n2 = 0; [0, 1.6, A.tap2].forEach(function(x){ if (t >= x) n1++; }); [0, 1.6, A.down + .55].forEach(function(x){ if (t >= x - .02) n2++; });
     var m5 = t >= A.tap5 - .3 && t < A.loop + .15; if (m5) { n1 = t >= A.tap5 ? 1 : 0; n2 = 0; } if (t >= A.loop + .15) { n1 = 1; n2 = 1; }   // after the fix: taps go on, RING STUCK stays at 0 (blue)
-    var mo = (1 - P(t, A.s2 + .1, A.s2 + .45)) + P(t, A.loop + .2, DUR - .1); mo = EASE(cl(mo)); $('meter').style.opacity = mo > .02 ? 1 : 0; $('meter').style.transform = 'translateY(' + (-34 * (1 - mo)).toFixed(2) + 'px)'; $('meter').style.clipPath = 'inset(' + (34 * (1 - mo)).toFixed(2) + 'px -20px -20px -20px)';   // slides out from under the card's bottom edge (no fade, no squash)   // (draft #1 sent back) the row takes the lower half from line 3
+    var mo = (1 - P(t, A.s1 + .15, A.s1 + .5)) + P(t, A.loop + .2, DUR - .1); mo = EASE(cl(mo)); $('meter').style.opacity = mo > .02 ? 1 : 0; $('meter').style.transform = 'translateY(' + (-34 * (1 - mo)).toFixed(2) + 'px)'; $('meter').style.clipPath = 'inset(' + (34 * (1 - mo)).toFixed(2) + 'px -20px -20px -20px)';   // slides out from under the card's bottom edge (no fade, no squash)   // (draft #1 sent back) the row takes the lower half from line 3
     $('m1').style.color = $('m2').style.color = m5 ? '#8db9fa' : '#c88f7d';
     if ($('m1').textContent !== '' + n1) $('m1').textContent = n1; if ($('m2').textContent !== '' + n2) $('m2').textContent = n2;
     [[1.6, 'm1'], [A.tap2, 'm1'], [1.6, 'm2'], [A.down + .55, 'm2'], [A.tap5, 'm1'], [A.tap5 + .3, 'm2']].forEach(function(q){ if (t >= q[0] - .02 && t < q[0] + .4) $(q[1]).style.transform = 'scale(' + (1 + .25 * (1 - EASE(P(t, q[0], q[0] + .35)))).toFixed(3) + ')'; });
@@ -1478,7 +1478,6 @@ var PF = (function(){
     // (draft #1 sent back) no chip folds: the code card holds over the card's top; the lower half belongs to the key and the row
     if (t >= A.loop) { cb = lerpB(cb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); co = 1 - P(t, A.loop, A.loop + .28); }
     box($('code'), cb); $('code').style.opacity = co.toFixed(3);
-    var swk = P((t - A.grow - 1) % 1.4, 0, .9), swi2 = $('csw').firstChild; swi2.style.left = mix(-120, cb.w + 40, EASE(swk)).toFixed(1) + 'px'; swi2.style.opacity = (t > A.grow + 1 && t < A.loop && swk > 0 && swk < 1 ? Math.sin(Math.PI * swk) : 0).toFixed(3);
     // the recorded subject box (HARMONY H6 hero vs its ring, DEMO) is the card AND the code card, which is wider than the card
     var sx0 = cpt[0], sy0 = cpt[1], sx1 = cpt[0] + 464 * c.z, sy1 = cpt[1] + 350 * c.z;
     if (t >= A.grow + .3 && t < A.loop + .2) { sx0 = Math.min(sx0, CODE.x); sy0 = Math.min(sy0, CODE.y); sx1 = Math.max(sx1, CODE.x + CODE.w); }
@@ -1501,7 +1500,7 @@ var PF = (function(){
     else if (t < b0) L2 = '<span class="r">' + V1.slice(0, Math.round(5 * P(t, A.del + .35, A.del + .6))) + '</span>';
     else if (t < b0 + .25) L2 = '<span class="r">' + V1.slice(0, Math.round(5 * (1 - P(t, b0, b0 + .25)))) + '</span>';
     else L2 = '<span class="k">' + V0.slice(0, Math.round(10 * P(t, b0 + .25, b0 + .6))) + '</span>';
-    var html = 'button<span class="' + (t >= A.vis && t < A.loop + .3 ? 'k' : 'r') + '" style="' + (t >= A.vis && t < A.loop + .3 ? '' : 'color:' + qm('#dca592', '#f3c3b2', Math.min(1, fhl * 2.6), 3)) + '">:focus</span><span class="b" style="color:' + qm('#8db9fa', '#e4eeff', Math.max(bump(t, A.fly - .2, .7), KP5.reduce(function(m, x){ return Math.max(m, bump(t, x - .05, .45)); }, 0)), 3) + '">' + '-visible'.slice(0, nv) + '</span> {\n  <span class="k">outline: </span>' + L2 + '\n}';
+    var html = 'button<span class="' + (t >= A.vis && t < A.loop + .3 ? 'k' : 'r') + '" style="' + (t >= A.vis && t < A.loop + .3 ? '' : 'color:' + qm('#dca592', '#f3c3b2', Math.min(1, fhl * 2.6), 3)) + '">:focus</span><span class="b" style="color:' + qm('#8db9fa', '#e4eeff', Math.max(bump(t, A.fly - .2, .7), KP5.reduce(function(m, x){ return Math.max(m, bump(t, x - .05, .45)); }, 0)), 3) + '">' + '-visible'.slice(0, nv) + '</span> {\n  <span class="k">outline: </span>' + L2 + '\n}' + (t > A.grow + .9 && t < A.loop ? '<span style="display:inline-block;width:2px;height:26px;background:#8db9fa;vertical-align:-5px;margin-left:8px;opacity:' + [.2, .45, .7, 1][Math.round((.5 + .5 * Math.sin(t * 5.2)) * 3)] + '"></span>' : '');
     if (cd.__h !== html) { cd.innerHTML = html; cd.__h = html; }
     var sk = t < A.del ? 0 : t < A.big + .5 ? EASE(P(t, A.del, A.del + .6)) : 1 - EASE(P(t, A.big + .5, A.big + 1));
     $('strike').style.width = (CW * 19 * sk).toFixed(1) + 'px'; $('strike').style.left = ((26 + CW * 2) * csc).toFixed(1) + 'px'; $('strike').style.top = ((22 + 40 + 21) * csc).toFixed(1) + 'px'; $('strike').style.transform = 'scaleY(' + csc.toFixed(3) + ')'; $('strike').style.transformOrigin = '0 0';
@@ -1510,7 +1509,7 @@ var PF = (function(){
     // ---- the Tab key: unfolds out of the chip, presses, folds back into the card ----
     drawKey(t, c, cb);
     // ---- the connector and the travelling dot (B2: code -> ring, finger -> ":focus" -> ring; B4/B5 blue) ----
-    var ls = [CODE.x + 26 + CW * 10, CODE.y + CODE.h + 3], lt = [bs.x + bs.w * .5, bs.y - 12 * c.z], ftk = [CODE.x + 26 + CW * 9, CODE.y + 22 + 30];
+    var ls = [CODE.x + 26 + CW * 10, CODE.y + CODE.h + 14], lt = [bs.x + bs.w * .5, bs.y - 12 * c.z], ftk = [CODE.x + 26 + CW * 9, CODE.y + 22 + 30];
     var lpath = 'M' + ls[0].toFixed(1) + ' ' + ls[1].toFixed(1) + ' C' + ls[0].toFixed(1) + ' ' + (ls[1] + 40).toFixed(1) + ' ' + lt[0].toFixed(1) + ' ' + (lt[1] - 40).toFixed(1) + ' ' + lt[0].toFixed(1) + ' ' + lt[1].toFixed(1);
     $('lp').setAttribute('d', lpath); $('lp').setAttribute('opacity', (P(t, A.dot1 - .2, A.dot1) * (1 - P(t, A.del, A.del + .4)) * .7).toFixed(3));
     var dt = $('dot'), dk = -1, from, to, dcol = REDQ;
@@ -1550,7 +1549,7 @@ var PF = (function(){
     var cur = hi === HLT.length - 1 ? 0 : hi, prev = hi === 0 ? -1 : (hi - 1 === HLT.length - 2 ? 4 : hi - 1), ts0 = HLT[hi];
     if (hi === HLT.length - 1) prev = 4;
     setHL($('h0'), prev >= 0 ? prev : -1); setHL($('h1'), cur);
-    var outK = hi === 0 ? 1 : EASE(P(t, ts0, ts0 + .2)), inK = hi === 0 ? 1 : EASE(P(t, ts0 + .06, ts0 + .4));
+    var outK = hi === 0 ? 1 : EASE(P(t, ts0, ts0 + .12)), inK = hi === 0 ? 1 : EASE(P(t, ts0 + .04, ts0 + .2));
     $('h0').style.opacity = (prev >= 0 ? 1 - outK : 0).toFixed(3); $('h0').style.transform = 'translateY(' + (-10 * outK).toFixed(2) + 'px)';
     $('h1').style.opacity = inK.toFixed(3); $('h1').style.transform = 'translateY(' + (14 * (1 - inK)).toFixed(2) + 'px)';
     captions(t);
@@ -1560,17 +1559,18 @@ var PF = (function(){
   // Frame 0 is the fault (the button and its stuck ring); the card body grows out of the button, its outlines stroke in as hairlines with a mild glow, the mug is
   // drawn (outline, then it fills from the bottom, handle and steam strokes), the name and price type on, the size select draws out from its left edge. At the loop it all
   // folds back into the button, so the last frame equals frame 0. ----
-  var CB = 1.3, BOXC = { x: 0, y: 0, w: 464, h: 350, r: 34 };
+  var CB = 1.3, BOXC = { x: 0, y: 0, w: 464, h: 362, r: 34 };
   // at the loop the card's own parts (mug, name, price, size) fold back UNDER the code card first (unseen), then the code, key and row fold into the button, then the card body follows
-  function bt(t){ return t >= A.loop - .3 ? CB * (1 - IO(P(t, A.loop - .3, A.loop))) : Math.min(t, CB); }
-  function bb(t){ return t >= A.loop ? .75 * (1 - IO(P(t, A.loop + .1, DUR - .02))) : Math.min(t, .75); }
-  function hair(id, k, settle){ var e = $(id); e.setAttribute('stroke-dasharray', k >= .999 ? 'none' : '1 1'); e.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); e.setAttribute('opacity', (k > 0 ? 1 - .72 * settle : 0).toFixed(3)); e.style.filter = k > 0 && settle < 1 ? 'drop-shadow(0 0 3px rgba(227,200,163,' + (.4 * (1 - settle)).toFixed(3) + '))' : 'none'; }
+  // client D6: the card's parts fold away first, then its body (3.2-3.9 s), before the code card grows out of the lone button; nothing is left behind
+  function bt(t){ var r0 = A.s1 - .55; return t >= r0 ? CB * (1 - IO(P(t, r0, A.s1 - .05))) : Math.min(t, CB); }
+  function bb(t){ var r0 = A.s1 - .4; return t >= r0 ? .75 * (1 - IO(P(t, r0, A.s1))) : Math.min(t, .75); }
+  function hair(id, k, settle, keep){ keep = keep == null ? 0 : keep; var e = $(id); e.setAttribute('stroke-dasharray', k >= .999 ? 'none' : '1 1'); e.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); e.setAttribute('opacity', (k > 0 ? 1 - (1 - keep) * settle : 0).toFixed(3)); e.style.filter = k > 0 && settle < 1 ? 'drop-shadow(0 0 3px rgba(227,200,163,' + (.4 * (1 - settle)).toFixed(3) + '))' : 'none'; }
   function buildCard(t, c){
     var b = bt(t), b2 = bb(t), K = function(a, d, c1){ return BACK(P(b, a, a + d), c1 == null ? .7 : c1); }, S = function(a, d){ return EASE(P(b, a, a + d)); }, st = function(a){ return P(b, a, a + .45); }, S2 = function(a, d){ return EASE(P(b2, a, a + d)); };
     var bx = { x: STOP[2].x + 2, y: STOP[2].y + 2, w: STOP[2].w - 4, h: STOP[2].h - 4, r: STOP[2].r - 2 };
     box($('cbg'), lerpB(bx, BOXC, BACK(P(b2, .12, .72), .7)));
     $('cshadow').style.opacity = S2(.25, .5).toFixed(3);
-    hair('oc_card', S2(.02, .55), P(b2, .57, .75)); hair('oc_mug', S(.3, .5), st(.8)); hair('oc_sz', S(.6, .45), st(1.05));
+    hair('oc_card', S2(.02, .55), P(b2, .57, .75), .5); hair('oc_mug', S(.3, .5), st(.8)); hair('oc_sz', S(.6, .45), st(1.05));
     var mk = K(.35, .55, .9), mg = $('mug'); mg.style.transformOrigin = '50% 100%'; mg.style.transform = 'scale(' + mk.toFixed(4) + ')';
     $('mcr').setAttribute('y', (150 * (1 - S(.7, .45))).toFixed(2)); $('msh').style.opacity = S(.95, .25).toFixed(3);
     [['mo', .5, .45, .85], ['mh', .85, .35, 0], ['ms1', 1.0, .25, 0], ['ms2', 1.05, .25, 0]].forEach(function(q){ var e = $(q[0]); e.setAttribute('stroke-dashoffset', (1 - S(q[1], q[2])).toFixed(4)); if (q[3]) e.setAttribute('opacity', (1 - q[3] * S(.95, .3)).toFixed(3)); });
@@ -1588,13 +1588,13 @@ var PF = (function(){
     return o; }
   function rowDraw(t, c){ var bs = btnScr(c), R = rowRing(t);
     ROW.forEach(function(b, i){ var el = $('rb' + i), t0 = A.row + i * .14, k = BACK(P(t, t0, t0 + .6)), bb = lerpB(seed(c, false), b, k), o = P(t, t0, t0 + .1);
-      outl('o_r' + i, b, t, t0 - .2, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); typeOn(el, P(t, t0 + .35, t0 + .7) * (1 - P(t, A.loop, A.loop + .1)));
+      outl('o_r' + i, b, t, t0 - .2, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); el.style.clipPath = 'none'; var la = P(t, t0 + .45, t0 + .6) * (1 - P(t, A.loop, A.loop + .1));
       if (t >= A.loop) { bb = lerpB(bb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); o *= 1 - P(t, A.loop, A.loop + .28); }
       var arr = KP5[i] != null ? KP5[i] + .75 : 99, lift = bump(t, arr - .1, .6), lit = R.j === i ? R.draw : 0;
       box(el, bb); el.style.opacity = o.toFixed(3); el.style.fontSize = '26px';
       el.style.transform = 'translateY(' + (-4 * lift + 1.2 * cyc(t, 7, i * 1.3)).toFixed(2) + 'px)';   // lifts when the ring arrives; a slow breath in the hold
-      el.style.color = lit > .5 ? '#f2eee6' : '#e6e1d8';
-      el.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.14 + .3 * lift).toFixed(3) + '),inset 0 0 0 1px rgba(141,185,250,' + (.25 * lit).toFixed(3) + '),0 2px 3px rgba(0,0,0,.4),0 ' + (12 + 6 * lift).toFixed(1) + 'px 22px rgba(0,0,0,.45)'; });
+      el.style.color = 'rgba(42,32,24,' + la.toFixed(3) + ')';
+      el.style.boxShadow = 'inset 0 1px 0 rgba(255,246,232,' + (.55 + .3 * lift).toFixed(3) + '),0 2px 3px rgba(0,0,0,.4),0 ' + (12 + 6 * lift).toFixed(1) + 'px 22px rgba(0,0,0,.45)'; });
     var rr = $('rr'), g = 8;
     if (R.j < 0 || R.draw < .002) { rr.setAttribute('opacity', '0'); return; }
     var b = ROW[R.j], dy = -4 * bump(t, (KP5[R.j] || 0) + .65, .6);
@@ -1605,7 +1605,7 @@ var PF = (function(){
   // the outline then settles into a faint rim that breathes (idle life) ----
   function BACK(k, c1){ k = cl(k); c1 = c1 == null ? 1.15 : c1; var c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }
   function outl(id, b, t, t0, d, gone){ var e = $(id); if (!b || t < t0 || gone >= 1) { e.setAttribute('opacity', '0'); return; }
-    var k = EASE(P(t, t0, t0 + d)), st = P(t, t0 + d, t0 + d + .45), a = (1 - .8 * st) * (1 - gone) * (.75 + .25 * cyc(t, 9, t0));
+    var k = EASE(P(t, t0, t0 + d)), st = P(t, t0 + d, t0 + d + .45), a = (1 - st) * (1 - gone) * (.75 + .25 * cyc(t, 9, t0));
     e.setAttribute('x', b.x.toFixed(2)); e.setAttribute('y', b.y.toFixed(2)); e.setAttribute('width', Math.max(1, b.w).toFixed(2)); e.setAttribute('height', Math.max(1, b.h).toFixed(2)); e.setAttribute('rx', Math.min(b.r, b.h / 2).toFixed(2));
     e.setAttribute('stroke-dasharray', k >= .999 ? 'none' : '1 1'); e.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); e.setAttribute('opacity', Math.max(0, a * .85).toFixed(3)); e.style.filter = st < 1 && a > .05 ? 'drop-shadow(0 0 3px rgba(227,200,163,' + (.4 * (1 - st)).toFixed(3) + '))' : 'none'; }
   // a typed line: the element's text is revealed left to right (clip), never shown whole at once
@@ -1621,7 +1621,7 @@ var PF = (function(){
     box(k, kb); k.style.opacity = ko.toFixed(3); var sc = kb.w / KEY.w;
     $('kc').style.transform = 'translateY(' + (5 * press).toFixed(2) + 'px)'; $('kc').style.height = (kb.h - 8).toFixed(1) + 'px';
     $('kc').style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,' + (.16 + .3 * (A.eK || 0)).toFixed(3) + '),0 ' + (8 - 5 * press).toFixed(1) + 'px 0 #11141a,0 ' + (14 - 8 * press).toFixed(1) + 'px 22px rgba(0,0,0,.5)';
-    $('kt').style.opacity = 1; typeOn($('kt'), P(t, A.key3 + .35, A.key3 + .75) * (1 - P(t, A.loop, A.loop + .1)));
+    $('kt').style.opacity = (P(t, A.key3 + .3, A.key3 + .42) * (1 - P(t, A.loop, A.loop + .1))).toFixed(3);
     outl('o_key', KEY, t, A.key3 - .15, .5, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0); }
   // ---- captions word by word at each spoken onset (65-lazy-v3's caption code, client baseline 10 Dec) ----
   function captions(t){
