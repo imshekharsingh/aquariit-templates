@@ -1,0 +1,5 @@
+{
+  "from": "2026-12-12",
+  "exempt": ["showreel-tech-hdmi-price", "showreel-65-lazy-v3", "showreel-c3-last-step"],
+  "note": "Client gate (owner chat, 11 Dec 2026; design/client-gate.md). Covers a reel whose captions.json postOn is on or after \"from\" (its first draft is made after the merge), unless it is in \"exempt\" or its captions.json entry says \"clientGate\": false. \"clientGate\": true in the entry forces it on for an earlier reel. The three exempt reels were already in draft or render on 11 Dec and must not be blocked."
+}

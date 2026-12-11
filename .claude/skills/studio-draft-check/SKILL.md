@@ -1,0 +1,40 @@
+---
+name: studio-draft-check
+description: 'Builder step after every Draft: put the draft video in the app, tell the owner chat "draft #n of <name> is in the app", stop until the client reacts (Good / Not yet) or the owner chat makes the cut-off call; on Not yet apply the note with the reviewer''s fix list, re-check the locked list, make the next draft; stop after 2 Not yet rounds and report. Our own skill (11 Dec 2026).'
+---
+
+# Studio draft check, skill v1 (11 Dec 2026)
+
+Why: the client cannot judge motion from stills, and no model here can watch video in real time or hear sound. The client's 10 seconds on the DRAFT VIDEO on a phone is
+the strongest check we have (design/draft-check.md). The gate that enforces it before the render: design/client-gate.md (scripts/client-gate.mjs). Hand-overs: studio-handover.
+
+## After each Draft that PASSES (the scripts first, the client second)
+1. The Draft workflow uploads the 540x960 MP4 itself (step "Draft video to the app"). Check its summary line: `draft #<n> of <name> is in the app`.
+   If the line is missing or the upload failed: `node scripts/draft-upload.mjs <name> <file.mp4>` (download the artifact `draft` with `gh run download`; tech reels:
+   the draft MP4 your kit made). A draft that FAILS a check is never uploaded.
+2. Write `CURRENT DRAFT: #<n>` in the reel's review file (CLIENT section) and update the card's STEP and NEXT (studio-handover).
+3. Message the owner chat (send_message, one plain line): `draft #<n> of <name> is in the app`. The app sends the client one push.
+4. **STOP.** Do not render, do not start the next stage, do not poll. The reaction comes as a Feedback item `DRAFT <name> #<n>: Good` or `...: Not yet: <note>` (read by the
+   probe, which messages the owner chat; the owner chat or a session reading `ACTION=feedback node scripts/asks.mjs` writes it VERBATIM into CLIENT with the draft number and date).
+   The only other way forward is the owner chat's line `OWNER CHAT CALL <date>: <reason>` (the cut-off passed with no reply; CLAUDE.md: a reel not clear by 21:00 IST is held).
+
+## The reviewer
+The reviewer (design/critic.md "Client first") scores every client note before its own list and writes `CLIENT NOTES: n of n hold (draft #<n>)`. The render gate needs: the latest
+client line is Good for the current draft (or an OWNER CHAT CALL), and n of n. A client Not yet on the current draft blocks the render even when the critic wrote READY.
+
+## On Not yet
+1. The client's note goes into CLIENT verbatim and into LOCKED as `CLIENT D<n>: <the note as a rule>`.
+2. Apply the note TOGETHER with the reviewer's fix list for that draft (one list, one pass), re-check the WHOLE locked list ("LOCKED: n of n hold"), run the gates and make the next draft.
+   The client is not a designer: their note is a reaction, not a spec; if the literal fix would break a locked line or the premium bar, ask the owner chat for one ruling instead of guessing.
+3. After the next draft passes: back to step 1 (upload, CURRENT DRAFT: #<n+1>, message, stop).
+4. **After 2 Not yet rounds on one reel: stop** and report to the owner chat (what the client said each time, what you changed, what you think is wrong). It takes a view and tells the client the cost.
+   A third round, like a third render, needs the client's yes with a cost estimate (CLAUDE.md "Money").
+
+## Self-check
+- [ ] The draft passed the scripted gates before the client saw it; the video is in the app (the line `draft #n of <name> is in the app`).
+- [ ] CURRENT DRAFT, card STEP / NEXT updated; owner chat told; I stopped.
+- [ ] A Not yet is verbatim in CLIENT and in LOCKED; the next draft applied it with the reviewer's list; the whole locked list holds.
+- [ ] Not yet round 2 on this reel: I stopped and reported.
+
+## Changelog
+- v1 11 Dec 2026: first version.

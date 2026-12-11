@@ -1,5 +1,18 @@
 # Review: showreel-NN-slug (channel, postOn YYYY-MM-DD postAt HH:MM IST)
 
+The reel card (studio-handover skill; `npm run check` asks a covered reel with a draft in progress for all six; design/client-gate.md):
+IDEA: <one line: what the viewer learns and the hero object>
+STEP: <where the reel is now>
+NEXT: <the one next step and who does it>
+TRIED AND REJECTED: <what> (<why>) | nothing yet
+## CLIENT
+CURRENT DRAFT: #<n>
+- DRAFT #<n> (<date time>): Good   |   - DRAFT #<n> (<date time>): Not yet: <the client's words, verbatim>
+- OWNER CHAT CALL <date>: <reason>   (only when the cut-off passed with no reply)
+CLIENT NOTES: <n> of <n> hold (draft #<n>)   (the reviewer, before its own list)
+## LOCKED
+- 1. <approved point>; - CLIENT D<n>: <each Not yet note as a rule>
+
 The Mandatory Gate, design/mandatory.md. One line per item: "N. <item>: PASS: <evidence>" (paste the AUTO lines). Item 13 stays PENDING until the render is checked.
 
 1. Topic: PASS: who feels it in 1 s; not done before; rulebook score (rule 1 pass, rule 2 pass, ...)

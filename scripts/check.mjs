@@ -6,6 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { KITS, kitText, kitCopy } from './channel3/kit-inline.mjs';
 import { gateProblems } from './review-gate.mjs';
+import { cardGate } from './client-gate.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const T = join(root, 'templates');
@@ -184,6 +185,8 @@ if (caps) {
 // 4d. the Mandatory Gate (owner, 7 Nov 2026; design/mandatory.md): every reel posting from 2026-11-08 on has review/<channel>/<name>.md with
 // all 13 items PASS and their evidence (item 13, after the render, may be PENDING until its post day is past); scripts/review-gate.mjs
 if (caps) for (const m of gateProblems(caps)) err(m);
+// the reel card (owner chat, 11 Dec 2026; studio-handover skill): a reel with a draft in progress carries idea, client words, locked list, tried and rejected, step and next at the top of its review file
+if (caps) for (const m of cardGate(caps)) err(m);
 
 // 5. reel configs: a showreel name, a scene that exists, and post text
 for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/showreel', 'scripts/channel3']) {   // styles: the web style tests (7 Nov 2026)
