@@ -23,10 +23,17 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { cardTemplate, cardPath } from './direction.mjs';
+// The client's chosen looks (11 Dec 2026; design/colour-system.md section 4): every NEW reel starts in its channel's look (web-aubergine,
+// tech-copper, c3-burgundy; scripts/kit/looks.json). The copied gold scene is recoloured outside its kit blocks (scripts/kit/look.mjs, the way the
+// palette boards were made), the config names the look (look, palette, qa.palette with qa.palette.look for HARMONY H5) and the finish grade gets the
+// look's override (no black crush, a soft key falloff) so it never muddies the coloured ground. Reels built before keep theirs.
+import { applyLook, lookConfig, lookGrade, look } from './kit/look.mjs';
+const withLook = (ch, out) => { const L = lookConfig(ch); out.look = L.look; out.palette = { ...look(ch).qa, ground: look(ch).ground.edge + ' -> ' + look(ch).ground.key, panel: look(ch).panel, ink: look(ch).ink };
+  out.qa = { ...(out.qa || {}), palette: L.qa.palette }; return out; };
 // Premium kit (client, 9 Dec 2026 evening; design/premium-kit.md): every new scene carries scripts/kit/premium.js (PK: materials, entrances from
 // objects, life, indicators, focus) and the clean render look: shutter 0.1 frame or less, grain 1 or less, blur as today. Posted reels keep theirs.
 const CLEAN = { shutter: 0.1, grain: 1 };
-const PREMIUM = '\n/*premium:begin*/\n/*premium:end*/\n';
+const PREMIUM = '\n/*premium:begin*/\n/*premium:end*/\n/*looks:begin*/\n/*looks:end*/\n';   // looks (scripts/kit/looks.js, 11 Dec 2026): PK.preset(channel) = the client's chosen look
 // Finish layer (premium-standard.md "Floor (lazy-v3, 10 Dec)", 11 Dec 2026; scripts/kit/finish.js): ON in every new scene: the channel's colour grade
 // (one tone curve, cool shadows, warm highlights, one key light), a lit-side rim on the hero and 0.35 s dissolves for anything the scene snaps on or
 // off. It is its own kit block (/*finish:begin*/), so reels built before 11 Dec are untouched. FCALL runs it once the scene is ready and again after
@@ -94,8 +101,8 @@ if (ch === 'tech') {
   // the clean look: the scene's own motion-blur shutter from 1/50 s (0.6 frame at 30 fps) to 0.1 frame; the premium kit in the main script
   if (!h.includes('SHUT = 1 / 50')) { console.error('starter: SHUT = 1 / 50 not found in ' + F); process.exit(1); }
   h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH + ALIVE);
-  h = mark(h, 'window.render(0);\n})();', '', F).replace('window.render(0);\n})();', 'window.render(0);\n' + FCALL('tech', { rim: [], soften: [] }, true) + '})();');   // tech draws on a canvas: the grade only
-  put(`techkit/scenes/${slug}.html`, h); inline(`techkit/scenes/${slug}.html`);
+  h = mark(h, 'window.render(0);\n})();', '', F).replace('window.render(0);\n})();', 'window.render(0);\n' + FCALL('tech', { rim: [], soften: [], grade: lookGrade('tech') }, true) + '})();');   // tech draws on a canvas: the grade only
+  put(`techkit/scenes/${slug}.html`, applyLook('tech', h)); inline(`techkit/scenes/${slug}.html`);
   const t = JSON.parse(rd('techreel/topics/ai-memory.json')), r4 = JSON.parse(rd('techreel/previews/ai-memory-r4.json'));
   const out = {
     slug, engine: 'kit', scene: `techkit/scenes/${slug}.html`, topic: `${TODO}one line: the topic`,
@@ -111,7 +118,7 @@ if (ch === 'tech') {
     post: { ...t.post, title: `${TODO}${t.post.title}`, caption: `${TODO}${t.post.caption}` },
     qa: r4.qa, say: t.say, fps: t.fps,
   };
-  put(`techreel/topics/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
+  put(`techreel/topics/${slug}.json`, JSON.stringify(withLook('tech', out), null, 1) + '\n');
 }
 
 if (ch === 'tech3d') {
@@ -156,18 +163,18 @@ if (ch === 'web') {
 `, F);
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${TODO}hook</title>`);
   { const ends = ['/*kitmotion:end*/', '/*kitsfx:end*/', '/*kithook:end*/'].map((m) => [m, h.indexOf(m)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]);   // the premium kit after the last kit block
-    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + ALIVE + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
-  put(`scripts/explainer/${slug}.html`, h); inline(`scripts/explainer/${slug}.html`);
+    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + ALIVE + FCALL('web', { rim: '#ph', soften: '#vp [id]', grade: lookGrade('web') }) + h.slice(at); }
+  put(`scripts/explainer/${slug}.html`, applyLook('web', h)); inline(`scripts/explainer/${slug}.html`);
   const c = JSON.parse(rd('scripts/explainer/tabwiggle.json'));
   const keep = ['dur', 'fps', 'blur', 'shutter', 'grain', 'vignette', 'cover', 'palette', 'voice', 'qa', 'caption', 'keywords', 'hashtags', 'sources'];
   const out = { name: `showreel-NN-${slug}`, seek: `scripts/explainer/${slug}.html`,
     _starter: { gold: gold.name, from: ['scripts/explainer/tabwiggle.html', 'scripts/explainer/tabwiggle.json'],
       change: ['name (next Nº)', 'style (one line: this reel)', 'voice.text (= TEXT in the scene)', 'qa.focus boxes if the demo moved', 'qa.mute "say" words', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene', 'scripts/qa/demo-hues.json line after the render'],
-      keep: 'dur near 15 s, fps 60, blur, shutter (0.1 or less), grain (1 or less), palette black, PK (scripts/kit/premium.js) for objects and motion, the scene outside its CHANGE: places' },
+      keep: 'dur near 15 s, fps 60, blur, shutter (0.1 or less), grain (1 or less), the look (look, palette, qa.palette: web-aubergine), PK (scripts/kit/premium.js) for objects and motion, the scene outside its CHANGE: places' },
     style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])) };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}`;
   out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE };
-  put(`scripts/explainer/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
+  put(`scripts/explainer/${slug}.json`, JSON.stringify(withLook('web', out), null, 1) + '\n');
 }
 
 if (ch === 'c3') {
@@ -185,7 +192,8 @@ if (ch === 'c3') {
    the premium kit, PK.growFrom / PK.unfold / PK.sweep / PK.turnArrow ... (scripts/kit/premium.js, design/premium-kit.md); build.mjs inlines it. */
 `, F);
   s = s.replace('/*script:begin*/', () => "/*script:begin*/\nif (typeof PA !== 'undefined') PA.install();   // alive layer ON (scripts/kit/alive.js): PA.alive(el, { source, land, word }) for every object");
-  s = mark(s, '/*script:end*/', FCALL('c3', { rim: '#board', soften: '#vp [id]' }), F);
+  s = mark(s, '/*script:end*/', FCALL('c3', { rim: '#board', soften: '#vp [id]', grade: lookGrade('c3') }), F);
+  s = `/*look:${look('c3').look}*/   // the channel look (client, 11 Dec 2026): build.mjs recolours the built page with it (scripts/kit/look.mjs)\n` + s;
   put(`scripts/channel3/design/${slug}.js`, s);
   const c = JSON.parse(rd('scripts/channel3/grey-text.json'));
   const out = { ...c, name: `showreel-c3-${slug}`, seek: `scripts/channel3/${slug}.html`,
@@ -195,7 +203,7 @@ if (ch === 'c3') {
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.before = { mistake: `${TODO}${c.before.mistake}`, source: c.before.source };
   out.caption = `${TODO}${c.caption}`; delete out.note;
   out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE };
-  put(`scripts/channel3/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
+  put(`scripts/channel3/${slug}.json`, JSON.stringify(withLook('c3', out), null, 1) + '\n');
 }
 // the direction card (owner, 24 Nov 2026; design/direction.md): filled BEFORE the build, approved with the stills
 { const name = ch === 'tech' || ch === 'tech3d' ? `showreel-tech-${slug}` : ch === 'c3' ? `showreel-c3-${slug}` : `showreel-NN-${slug}`;

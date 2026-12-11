@@ -63,6 +63,15 @@ The check as written fails the harmonised frame.
 | banned defaults | a dead-neutral black ground (C under 0.004) with a coloured glow pool or vignette bloom; floating glow orbs / bokeh; cream paper + grid + torn kraft as a default ground (paper only when the story is paper); pure primaries (C over 0.18, or one sRGB channel at 255 with another under 0x60); violet h 280-300 as a lead; red as a lead (red is the alert, or an in-object indicator such as a record dot at 1 % of the frame or less). |
 
 ## 4. One palette per channel
+**Channel defaults from 11 Dec 2026 (client's pick of board C on each channel; design/colour-reset-2026-12-11.md section 3):** every NEW reel starts in
+**web "C Aubergine glow" (web-aubergine), tech "C Copper night" (tech-copper), Turns Out "C Burgundy theatre" (c3-burgundy)**. One source of hex values:
+scripts/kit/looks.json. `node scripts/starter.mjs <ch> <slug>` recolours the gold copy with the look (scripts/kit/look.mjs, kit blocks untouched), writes
+`look`, `palette` and `qa.palette` (with `qa.palette.look`) into the config and gives the finish grade the look's override (no black crush, a soft key
+falloff, so pf-grade never muddies the ground); `PK.preset(channel)` with no look is the chosen look in any scene that carries the looks kit
+(scripts/kit/looks.js; the old presets stay reachable by name: 'dark', 'light', 'l2', 'v2'). Reels built before keep their palette unless the owner chat
+opts one in (`node scripts/kit/look.mjs <ch> <scene.html>`). Starter stills beside board C at phone size: review/colour/starter-web.png, starter-tech.png,
+starter-c3.png. The three palettes below are the earlier channel palettes, kept for the reels built in them.
+
 ### Web @webin20sec: "Slate and focus blue" (the interface's own language: the focus ring, the link, the selection; sand is the warm key and the content)
 | role | hex | OKLCH |
 |---|---|---|
@@ -125,7 +134,7 @@ palette (`qa.palette = {lead, support, alert, tint}` in hex):
 | H3 colour present | pixels C 0.06+ at least 1 % of the frame (median) | replaces the VIBRANCY floor: no drained frames (ground rule 4) |
 | H4 value range | L p95 - p5 at least 0.60 | Turns Out cream 0.46 fails; re-grade 0.71 passes |
 | H5 ground | the 8 % border band has C 0.006-0.035 | web v2 0.000 fails; re-grade 0.016 passes |
-| H5 named looks | a reel on a client-chosen look names it in `qa.palette.look`; that look's band from `LOOKS` in scripts/qa/harmony.py replaces 0.006-0.035. ONLY a look the client chose may be added (owner chat ruling 11 Dec 2026; a recalibration, not a waiver). `c3-burgundy` (Turns Out C Burgundy theatre): 0.035-0.095 | board C 0.071 passes; a grey (0.003) and a neon (0.211) ground still fail |
+| H5 named looks | a reel on a client-chosen look names it in `qa.palette.look`; that look's band from `LOOKS` in scripts/qa/harmony.py replaces 0.006-0.035. ONLY a look the client chose may be added (owner chat ruling 11 Dec 2026; a recalibration, not a waiver). `c3-burgundy` (Turns Out C Burgundy theatre): 0.035-0.095; `web-aubergine` (web C Aubergine glow, board C 0.052 is outside 0.006-0.035): 0.035-0.095; `tech-copper` (tech C Copper night): named only, the default band kept (board C 0.025 is inside it) | board C 0.071 / 0.052 / 0.025 pass; a grey (0.003) and a neon (0.211) ground still fail on every look (scripts/qa/harmony-test.py) |
 | H6 separation | hero box vs a 15 px ring: L gap 0.15+ or OKLab distance 0.12+ (GRADE's method, all channels) | - |
 | H7 light | highlight and shadow tilt each C 0.010+, 120+ deg apart (WARN for 2 weeks, then FAIL) | web v2 0.008 / 0.003 warns |
 Changes to the existing checks:

@@ -99,6 +99,8 @@ def measure(f, hues, box=None, css_w=540):
 # A recalibration for that look, not a waiver: a grey or a neon ground still fails.
 LOOKS = {
     'c3-burgundy': {'h5': (.035, .095), 'why': 'Turns Out C Burgundy theatre (client 11 Dec): ground #2a0b12 -> #45131f, C 0.052-0.094; board C 0.071'},
+    'web-aubergine': {'h5': (.035, .095), 'why': 'web C Aubergine glow (client 11 Dec): ground #1c0f26 -> #2e1840, C 0.048-0.075 (panel #43275a 0.091); board C 0.052, outside 0.006-0.035'},
+    'tech-copper': {'h5': None, 'why': 'tech C Copper night (client 11 Dec): board C 0.025 sits inside the default band, so the band is NOT changed; the name is listed so qa.palette.look can name it'},
 }
 
 
@@ -106,7 +108,7 @@ def h5_range(look=None):
     """(lo, hi) for H5: the named look's band, or the default; an unknown look name is an error, never a silent default"""
     if not look: return H['h5_lo'], H['h5_hi']
     if look not in LOOKS: raise ValueError(f'qa.palette.look "{look}" is not in harmony.LOOKS (only client-chosen looks are listed)')
-    return LOOKS[look]['h5']
+    return LOOKS[look]['h5'] or (H['h5_lo'], H['h5_hi'])   # h5 None: the look is named but keeps the default band
 
 
 def judge(samples, look=None):

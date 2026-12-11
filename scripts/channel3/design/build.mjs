@@ -10,10 +10,15 @@ for (const slug of process.argv.slice(2)) {
    .replace('/*CSS*/', () => part('css')).replace('<!--BOARD-->', () => part('board')).replace('<!--STAGE-->', () => part('stage')).replace('/*CORE*/', () => readFileSync(D + 'core.js', 'utf8')).replace('/*CONCEPT*/', () => part('script'));
   // the premium kit (scripts/kit/premium.js, 9 Dec 2026): a concept that uses PK gets the kit block before the core (kit-inline fills it)
   if (/\bPK\./.test(src) && !h.includes('/*premium:begin*/')) h = h.replace(/\/\*CORE\*\/|(?=var DT = )/, (m) => '/*premium:begin*/\n/*premium:end*/\n' + m);
+  // the looks kit (scripts/kit/looks.js, 11 Dec 2026): a concept on a channel look gets PK.preset('c3') = its look, right after the premium kit
+  if (/\/\*look:[a-z0-9-]+\*\//.test(src) && h.includes('/*premium:end*/') && !h.includes('/*looks:begin*/')) h = h.replace('/*premium:end*/\n', () => '/*premium:end*/\n/*looks:begin*/\n/*looks:end*/\n');
   // the finish kit (scripts/kit/finish.js, 11 Dec 2026): a concept that calls PF gets its block right before the core too
   if (/\bPF\./.test(src) && !h.includes('/*finish:begin*/')) h = h.replace(/\/\*CORE\*\/|(?=var DT = )/, (m) => '/*finish:begin*/\n/*finish:end*/\n' + m);
   // the alive kit (scripts/kit/alive.js, 11 Dec 2026): a concept that calls PA gets its block right after the finish kit (before the core)
   if (/\bPA\./.test(src) && !h.includes('/*alive:begin*/')) h = h.replace(/\/\*CORE\*\/|(?=var DT = )/, (m) => '/*alive:begin*/\n/*alive:end*/\n' + m);
+  // a concept that names a channel look (/*look:<name>*/, written by node scripts/starter.mjs c3 from 11 Dec 2026) is recoloured with it outside the kit blocks
+  { const lk = (src.match(/\/\*look:([a-z0-9-]+)\*\//) || [])[1]; if (lk) { const L = await import('../../kit/look.mjs'); const ch = Object.keys(L.LOOKS).find((c) => L.LOOKS[c].look === lk);
+      if (!ch) throw new Error(slug + ': look ' + lk + ' is not in scripts/kit/looks.json'); h = L.applyLook(ch, h); } }
   writeFileSync(D + slug + '.html', h);
   execFileSync('node', [D + '../kit-inline.mjs', D + slug + '.html'], { stdio: 'inherit' });
   // a finished reel made from this scene keeps a copy next to its config (the stills and gate tools read the scene beside the config)

@@ -63,6 +63,21 @@ st, msg, d = h.check_stills([neo], BUR); ok('a neon ground still FAILS H5 with l
 try: from PIL import Image; brd = np.asarray(Image.open(os.path.join(ROOT, 'review/colour/c3-options.jpg')).convert('RGB').crop((1716, 72, 2256, 1032)).resize((270, 480), Image.BOX))
 except Exception: brd = None
 if brd is not None: st, msg, d = h.check_stills([brd], BUR); ok("the client's board C passes H5 with look c3-burgundy", 'H5' not in failed(d), msg[:120])
+# the web and tech looks the client chose (11 Dec): web board C ground 0.052 is outside the default band (entry 0.035-0.095); tech board C 0.025 is inside (named, band unchanged)
+AUB = {'look': 'web-aubergine', 'lead': '#ff8a5b', 'support': '#ffd3a8', 'alert': '#ff5a6e'}
+aub = bur.copy(); aub[:] = (46, 24, 64); aub[100:140, 60:210] = (255, 138, 91)
+st, msg, d = h.check_stills([aub], {k: v for k, v in AUB.items() if k != 'look'}); ok('an aubergine ground fails the default H5 (no look named)', 'H5' in failed(d), msg[:120])
+st, msg, d = h.check_stills([aub], AUB); ok('the aubergine ground passes H5 with look web-aubergine', 'H5' not in failed(d), msg[:120])
+st, msg, d = h.check_stills([gry], AUB); ok('a grey ground still FAILS H5 with look web-aubergine', 'H5' in failed(d), msg[:120])
+st, msg, d = h.check_stills([neo], AUB); ok('a neon ground still FAILS H5 with look web-aubergine', 'H5' in failed(d), msg[:120])
+COP = {'look': 'tech-copper', 'lead': '#5ee6c0', 'support': '#f0c089', 'alert': '#ff6a5a'}
+ok('tech-copper keeps the default H5 band', h.h5_range('tech-copper') == (h.H['h5_lo'], h.H['h5_hi']))
+st, msg, d = h.check_stills([gry], COP); ok('a grey ground still FAILS H5 with look tech-copper', 'H5' in failed(d), msg[:120])
+st, msg, d = h.check_stills([neo], COP); ok('a neon ground still FAILS H5 with look tech-copper', 'H5' in failed(d), msg[:120])
+for ch, P in (('web', AUB), ('tech', COP)):
+    try: from PIL import Image; bd = np.asarray(Image.open(os.path.join(ROOT, f'review/colour/{ch}-options.jpg')).convert('RGB').crop((1716, 72, 2256, 1032)).resize((270, 480), Image.BOX))
+    except Exception: bd = None
+    if bd is not None: st, msg, d = h.check_stills([bd], P); ok(f"the client's {ch} board C passes H5 with look {P['look']}", 'H5' not in failed(d), msg[:120])
 try: h.h5_range('my-reel'); ok('an unlisted look is refused', False)
 except ValueError: ok('an unlisted look is refused', True)
 ok('a look name is not read as a palette hue', h.palette_hues({'look': 'c3-burgundy', 'lead': '#f7c873'}) == h.palette_hues({'lead': '#f7c873'}))
