@@ -3480,3 +3480,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 
 ## 11 Dec 2026 - hero object points 75-78 added to the bar (owner chat)
 - Client: the HDMI cables did not read as HDMI and lay flat and still; "what are we judging actually?". Our reviews checked text, overlap, flashes and story but never the hero object itself. Added points 75-78 (recognisable silhouette, designed form and material, alive, object judged first).
+
+## 11 Dec 2026 - owner chat hand-over (owner chat)
+- The old owner chat (2 days, $121) hands over to a fresh one to cut re-reading cost. State, open questions to the client, cost picture and lessons: design/owner-handover-2026-12-11.md.
