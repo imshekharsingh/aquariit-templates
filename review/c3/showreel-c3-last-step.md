@@ -17,5 +17,8 @@ Sheets (11 Dec, local Chromium, simulated voice from voice.at): stills review/c3
 FLASH (270 x 480 grey, A-B-A 40/40/15) on the local clip: band/foot max 39 px (ok); frames over 1000 px only at 10.73-10.83 s (camera push in to 1.75 on "fifty") and 12.67-12.83 s (camera pull out on "each"): camera moves, named. Opening clip: max 38 px, band/foot 0.
 Fixes made on my own sheets: swatch labels moved above the swatches (they sat on the wall); 55 mm labels on cream pills, 11 px css at 1.75 zoom (about 38 px at 1080); caption hand-off without a slide (the slide was a 113-126 px band/foot A-B-A) and never empty mid-line; pencil smear lighter.
 
+Round 2 (own local draft, fake voice: FILL 58 % FAIL, ELEMENTS gap 3.7 s FAIL, EDGES left 10.8-12.8 s FAIL): a drafting-grid sheet under the model (back layer, full width, 22 px grid, ruler edge; FILL now 0.93-0.98 on my frames), a terracotta "no edge" tag on "find", the Approved Document M chip moved above the model (it sat in the caption band, so it did not count), qa.edges_ok for the 1.75 close-up (10.5-13.1 s). Local draft now DRAFT: PARTIAL f4abeba8 (no FAIL; WARN LICENCE, FLICKER 9.83 s wipe start / 10.77 and 12.73 s camera moves, N4 2.5x report only).
+FLASH on the refreshed clips: opening max 36 px, band/foot 0; whole reel band/foot max 41 px; over 1000 px only 10.73-10.87 s (push in) and 12.67-12.83 s (pull out): camera moves over the grid, named.
+
 STYLE FRAME: PENDING (owner chat)
 DETAIL STILLS: PENDING (owner chat)
