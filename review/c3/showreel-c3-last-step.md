@@ -3,13 +3,15 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: v7 final (render 48756477568, Output QA PASS): CRITIC: NOT READY (v7), 5 picture fixes (loop wipe ghosts, a doubled shoe frame, caption first letters outside the pill, the AD M card on the stairs, the "?" on the rail). postOn 2026-12-12.
-NEXT: owner chat: ask the client about an 8th render (cost) or rule on posting v7 as is; then the builder applies the v7 list, one Draft, one render, and a critic confirms.
+STEP: draft #4 (CLIENT D3 two-leg gait + critic v7 fixes 1-5), DRAFT ONLY (no render without the client's yes); postOn 2026-12-12.
+NEXT: owner chat: grade draft #4; the client reacts; a render only on the client's yes.
 TRIED AND REJECTED: a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 ## CLIENT
 CURRENT DRAFT: #3
+- DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
+- CLIENT D3: going down the stairs shows two legs, right and left, landing on alternate steps with the knee bending and the hip dropping; never one leg hopping.
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
 
 
@@ -331,7 +333,6 @@ FIX (5 items), one list; all picture, the voice and sound unchanged:
 Cost note for the owner chat: all five need new frames, i.e. a 7th render (the money rule: ask the client first, with a cost). Fixes 1-4 are small; fix 5 is a framing change inside the loupe.
 ENHANCE: open on the shoe already mid-air over the last tread at frame 0 (the misstep half-happened), so the first frame is a moment, not a set-up.
 CRITIC: NOT READY (v6): the 8.93 s doubled headline is still there (v5 fix 2 did not hold: it is the headline pair, not the card); the hook letters collide at 0-3.1 s and on the loop; headlines sit on the grid ruler; the wipe is 0.37 s and 3 frames early; the loupe opens on a mostly empty black disc. Fixes 1 (ending) and the step size hold; LOCKED 15 of 15; points 72 PASS / 5 FAIL / 1 n/a; PREMIUM 7.5/6.5/7, COMPOSITION 7.
-PREFLIGHT-ALL: PASS dc7376fe (showreel-c3-last-step, 44 s)
 
 ## Builder: v7 fixes (Fri 11 Dec; client YES to one more render, owner chat GO: the critic v6 list)
 1. Headline swaps: every headline is at 0 one frame (0.04 s) before the next starts to draw (ko over l1-0.17 to l1-0.04, ki from l1). Scan at 30 fps over the whole reel (hook, every headline, the end line, the card outside its England pair): one text in the slot on every frame.
@@ -377,3 +378,16 @@ FIX (5 items), one list. All are picture changes; the voice, sound levels and ca
 Cost note for the owner chat: all five need new frames, i.e. an 8th render (the money rule: ask the client first, with a cost). Fixes 2, 3 and 5 are one to two frames each; 1 and 4 are short timing changes. Nothing locked changes.
 ENHANCE (not a fix): one turned or high view in the close-up beat would lift it toward 8; the whole reel is one side-on angle.
 CRITIC: NOT READY (v7): all five v6 fixes hold (headline swaps, hook gap, ruler, fix wipe, loupe), but the loop wipe smears into three lines with a haze at 17.47-17.57 s, the shoe doubles at 14.833 s, caption first letters spill outside the pill at four chunk swaps, the AD M card fades in and is crossed by the stair, and the "?" touches the rail. LOCKED 15 of 15; points 75 PASS / 5 FAIL / 1 n/a; anchor 32/35; PREMIUM 7.5/7/7, COMPOSITION 7; GUT 7/10.
+PREFLIGHT-ALL: PASS ab655557 (showreel-c3-last-step, 43 s)
+
+## Builder: draft #4 (Fri 11 Dec; CLIENT D3 + critic v7 list; owner chat: draft only)
+CLIENT D3 (Feedback #12, verbatim): "DRAFT showreel-c3-last-step #3: Not yet: Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
+- Gait: the one shoe with a trouser stub is now a pair of legs: near (lead) and far (trail) legs at two depths, each hip -> knee -> ankle in two equal segments (84 world px), the knee bends forward down the flight, the hip drops as the lower foot pulls it down (it is set as high as both feet allow). Walk: the feet alternate, each lands on every second tread (lead 1-3-5, trail 2-4-floor, the lead joins on the floor), swing 0.25 s on a sine ease (fastest frame about 33 world px; no frame-to-frame jump over that in a full 30 fps scan). Frame 0: both feet on the last tread; the lead steps out, drops the hidden riser and wobbles (locked 3 timings kept), the trail heel lifts. The fall: the lead misses the last step and lands tipped on the floor on "fall"; the trail is dragged down onto the last step, knee bent. Shoes at tread scale (51 world px). Trousers fade out up the thigh. No arm swing: with no torso drawn, a hand would float (owner chat's plan item; dropped, reason given).
+- Critic v7 1 loop wipe: starts at DUR - 1.1 (17.15 s), sine over 0.65 s, visible about 0.45 s, largest step 51 css px = 9.4 %; no haze behind it; everything is home by 17.8 s (last -> frame 0 0.47 against a 1.11 step).
+- 2 doubled shoe: the walk is rebuilt (above); 30 fps foot scan clean.
+- 3 caption pill: it grows to the next chunk's width a frame before the first word draws and shrinks only after the swap; a 30 fps scan finds no visible letter outside the pill (10 px in from the rim).
+- 4 Approved Document M card: one line ("Approved Document M · England", 25 px), grows opaque out of "England's rule." with an overshoot and folds back into it before "Contrast."; while it is up the camera keeps the stair and rail 14+ px below it.
+- 5 "?": in clear grid above the wall's end, 35 world px from the rail and wall top, still at 1.05 s.
+- Also: the returning hook rises from below (SAFE ZONE at 17.5 s).
+Local: SLOT, PILL, FEET scans clean; stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; HARMONY PASS (H4 0.65, H6 0.25); PREFLIGHT-ALL PASS ab655557. Sheet review/c3/showreel-c3-last-step.d4-sheet.jpg; gait at full size review/c3/showreel-c3-last-step.d4-gait.png (1.5 / 15.0 / 15.4 s).
+
