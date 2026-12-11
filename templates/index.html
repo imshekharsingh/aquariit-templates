@@ -544,6 +544,15 @@
   .wfs i.now{color:var(--ink);font-weight:700}.wfs i.now b{background:#e8a317;border-color:#e8a317;color:#1a1a1a}
   .wfs i.fail b{background:#c0392b;border-color:#c0392b;color:#fff}
   .wfrow .wx{margin-top:5px;color:var(--mute);font-size:.78rem}
+  .dstat{display:block;margin:6px 0 2px;padding:5px 10px;border-radius:10px;background:var(--soft);color:var(--mute);font:650 .78rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+  .dstat small{display:block;margin-top:2px;font-weight:500;font-size:.74rem}
+  .dstat.grading,.dstat.none{background:var(--soft);color:var(--mute)}
+  .wfrow .dstat.waiting{background:#e8a317;color:#1a1a1a;font-size:.84rem;font-weight:800;padding:8px 12px}
+  .wfs i.you b{background:#e8a317;border-color:#e8a317;color:#1a1a1a;box-shadow:0 0 0 3px rgba(232,163,23,.35)}.wfs i.you{color:var(--ink);font-weight:800}.wfs i.you em{font-style:normal;background:#e8a317;color:#1a1a1a;border-radius:6px;padding:1px 3px;font-weight:800}
+  .waitbar{margin:6px 0 14px;padding:10px 12px;border-radius:14px;border:2px solid #e8a317;background:var(--actbg)}.waitbar.none{border-color:var(--line);background:var(--soft);color:var(--mute);font:600 .9rem/1.4 system-ui,sans-serif}
+  .waitbar h2{margin:0 0 6px;font:800 .95rem/1.3 system-ui,sans-serif;color:var(--ink)}.waitbar button{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 10px;border:0;border-radius:10px;background:#e8a317;color:#1a1a1a;font:700 .9rem/1.3 system-ui,sans-serif;text-align:left;cursor:pointer}.waitbar button small{display:block;font-weight:500;font-size:.76rem}
+  .dstat.waiting,.dstat.notyet{background:var(--actbg);color:var(--act)}.dstat.good,.dstat.replaced{background:var(--okbg);color:var(--ok)}.dstat.sent-back{background:var(--badbg);color:var(--bad)}
+  li .dstat.replaced{display:inline;margin:0;padding:0;background:none}
   .tlist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
   .trow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:11px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
   .trow:first-child{border-top:0}
@@ -671,6 +680,7 @@
        Growth and Inbox are one tap away; settings sit behind the gear; every reel has its own page -->
   <section class="pg" id="s-today" aria-labelledby="t-title">
     <h1 id="t-title">Today</h1>
+    <div id="wait-bar" class="waitbar none" role="status">Nothing waiting on you</div>
     <p class="lede" id="t-sub">Loading…</p>
     <button type="button" class="chk on" id="t-chk" hidden></button>
     <!-- 9 Dec 2026 (client screen recording): one simple Today. Three blocks, each reel once: Post now (today's reels, plus an earlier one still ready),
@@ -1416,6 +1426,17 @@
     (items || []).slice().sort(function(a, b){ return String(a.created || '') < String(b.created || '') ? -1 : 1; }).forEach(function(f){
       var m = /^DRAFT (showreel-[a-z0-9-]{1,70}) #(\d{1,3}): (Good|Not yet)/.exec(String(f.text || '')); if (m) { (out[m[1]] = out[m[1]] || {})[m[2]] = { v: m[3] === 'Good' ? 'good' : 'notyet', at: f.created || '' }; } });
     return out; }
+  // DRAFT STATUS (12 Dec 2026): one plain label per draft. react = the client's tap on THIS draft ({v}), newest = the newest draft number of the reel.
+  // Good / Not yet (the client tapped) > Replaced by draft #n (an older draft) > Sent back by owner chat (graded below 8/10) > Waiting for you (graded 8/10 or better) > Being graded.
+  function draftStatus(d, newest, react){ var gr = d && d.grade || null;
+    if (!d) return null;
+    if (d.n < newest) return { k: 'replaced', t: 'Replaced by draft #' + newest, c: 'ok' };
+    if (react && react.v === 'good') return { k: 'good', t: 'Good', c: 'ok' };
+    if (react && react.v === 'notyet') return { k: 'notyet', t: 'Not yet', c: 'act' };
+    if (!gr) return { k: 'grading', t: 'Being graded by owner chat', c: '' };
+    var back = gr.status === 'sent-back' || (!gr.status && gr.gut && parseInt(gr.gut, 10) < 8);
+    if (back) return { k: 'sent-back', t: 'Sent back, draft #' + (d.n + 1) + ' in progress', c: 'bad', why: [gr.verdict].concat(gr.weak || []).filter(Boolean).join(' · ') };
+    return { k: 'waiting', t: 'Waiting on you', c: 'act' }; }
   // CHANNEL BLOCKS (owner chat, 11 Dec 2026): per reel the 8 workflow steps, derived from /api/journey (stages, "stage" field), the newest draft and the client's reaction.
   var WF = ['idea', 'script', 'look', 'build', 'draft', 'render', 'review', 'posted'], WFL = ['Idea', 'Script', 'Look', 'Build', 'Draft', 'Render', 'Review', 'Posted'];
   function wfSteps(r, dr, react){ var sg = (r && r.stages) || {}, g = function(k){ return sg[k] || {}; }, sx = WF.indexOf(r && r.stage), cur, v = null;
@@ -1425,7 +1446,7 @@
     else if (dr) cur = 4; else cur = g('built').s === 'done' ? 3 : 0;
     if (sx > cur && !posted && cur < 5) cur = sx;   // a step set by hand (design/runbook-reels.md) only moves a reel forward, never past what exists
     var steps = WF.map(function(k, i){ var s = i < cur ? 'done' : i === cur ? 'now' : 'wait'; if (k === 'render' && rs === 'fail' && i === cur) s = 'fail'; return { k: k, l: WFL[i], s: s }; });
-    return { steps: steps, cur: cur, draft: dr ? { n: dr.n, v: v, score: dr.grade && dr.grade.score || null } : null }; }
+    return { steps: steps, cur: cur, draft: dr ? { n: dr.n, v: v, score: dr.grade && dr.grade.score || null, status: draftStatus(dr, dr.n, react && react[dr.n]) } : null }; }
   function wfDay(d){ var t = new Date(Date.parse(d + 'T12:00:00Z')); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]; }
   function wfBlocks(reels, today, drafts, dreact){ var out = { web: [], tech: [], c3: [] }, seen = {};
     (reels || []).filter(function(r){ return r && r.name && r.day && r.day >= today && out[r.ch]; }).sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : String(a.slot || '').localeCompare(String(b.slot || '')) || (a.name < b.name ? -1 : 1); })
@@ -1438,7 +1459,7 @@
   var DREACT = {}, DRAFTS = {}, DLATEST = [];   // draft reactions {reel: {n: {v, at}}}, each reel's drafts (newest first), the newest draft of each live reel
   try { DREACT = JSON.parse(localStorage.getItem('studio-draft-react') || '{}') || {}; } catch (e) { DREACT = {}; }
   function dSave(){ try { localStorage.setItem('studio-draft-react', JSON.stringify(DREACT)); } catch (e) {} }
-  function dPending(){ return DLATEST.filter(function(d){ return !((DREACT[d.reel] || {})[d.n]); }); }
+  function dPending(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st.k === 'waiting' || st.k === 'grading'; }); }   // a sent-back draft needs no tap
   function hasDraft(name){ return (DRAFTS[name] || []).length > 0 || DLATEST.some(function(d){ return d.reel === name; }); }
   function setReact(name, v){ REACT[name] = { v: v, at: new Date().toISOString() }; try { localStorage.setItem('studio-stills-react', JSON.stringify(REACT)); } catch (e) {} }
   function coverOf(name){ var s = DATA ? ((DATA.d && DATA.d.showreels) || []).filter(function(x){ return x.name === name; })[0] : null; return s && s.cover || null; }
@@ -1460,13 +1481,20 @@
     g.next.forEach(function(it){ nl.appendChild(tdRow(it, false)); }); document.getElementById('t-next').hidden = !g.next.length;
     g.done.forEach(function(it){ dl.appendChild(tdRow(it, false)); }); document.getElementById('t-done').hidden = !g.done.length; document.getElementById('done-n').textContent = g.done.length ? String(g.done.length) : '';
     wfRender(); syncNeeds(); }
-  function wfRender(){ var box = document.getElementById('wf-blocks'); if (!box) return; var j = jLast, g = wfBlocks(j && j.reels, j ? j.today : istToday(), DLATEST, DREACT); box.textContent = '';
+  function waitBar(){ var bar = document.getElementById('wait-bar'); if (!bar) return; var j = jLast, rs = (j && j.reels) || [], list = DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && st.k === 'waiting'; }); bar.textContent = '';
+    if (!list.length) { bar.className = 'waitbar none'; bar.textContent = 'Nothing waiting on you'; return; }
+    bar.className = 'waitbar'; bar.appendChild(el('h2', null, 'Waiting on you (' + list.length + ')'));
+    list.forEach(function(d){ var r = rs.filter(function(y){ return y.name === d.reel; })[0], c = CH[(r && r.ch) || ''] ? CH[r.ch].name : '', b = el('button'); b.type = 'button'; b.setAttribute('data-reel', d.reel);
+      b.appendChild(document.createTextNode((TITLES[d.reel] || (r && r.title) || label({ name: d.reel })) + ' · draft #' + d.n)); if (c) b.appendChild(el('small', null, c + ' · tap to watch and answer'));
+      b.addEventListener('click', function(){ openReel(d.reel); }); bar.appendChild(b); }); }
+  function wfRender(){ waitBar(); var box = document.getElementById('wf-blocks'); if (!box) return; var j = jLast, g = wfBlocks(j && j.reels, j ? j.today : istToday(), DLATEST, DREACT); box.textContent = '';
     [['web', 'Web', '@webin20sec'], ['tech', 'Tech', '@techin20sec'], ['c3', 'Turns Out', '@itturns.out']].forEach(function(c){ var sec = el('section', 'tsec'), h = el('h2', 'lbl', c[1] + ' '), l = el('div', 'tlist'); h.appendChild(el('span', null, c[2])); sec.setAttribute('data-ch', c[0]); sec.appendChild(h);
       if (!g[c[0]].length) l.appendChild(el('p', 'tempty', j ? 'No reel scheduled.' : 'Loading…'));
       g[c[0]].forEach(function(it){ var b = el('button', 'wfrow'), t = el('span', 'wt'), s = el('span', 'wfs'); b.type = 'button'; b.setAttribute('data-reel', it.r.name);
         t.appendChild(el('span', 'wd', it.day)); t.appendChild(el('span', 'wn', it.r.title || label(it.r))); b.appendChild(t);
-        it.wf.steps.forEach(function(x){ var i = el('i', x.s); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
-        var d = it.wf.draft; if (d) b.appendChild(el('div', 'wx', 'Draft #' + d.n + ' · you said: ' + (d.v === 'good' ? 'Good' : d.v === 'notyet' ? 'Not yet' : 'no reaction yet') + (d.score ? ' · grade ' + d.score : '')));
+        it.wf.steps.forEach(function(x){ var you = x.k === 'draft' && it.wf.draft && it.wf.draft.status && it.wf.draft.status.k === 'waiting', i = el('i', x.s + (you ? ' you' : '')); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (you) i.appendChild(el('em', null, 'Waiting on you')); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
+        var d = it.wf.draft; if (d && d.score) b.appendChild(el('div', 'wx', 'Draft #' + d.n + ' · grade ' + d.score));
+        if (d && d.status) { var ds = el('div', 'dstat ' + d.status.k, 'Draft #' + d.n + ': ' + d.status.t); if (d.status.why) ds.appendChild(el('small', null, d.status.why)); b.appendChild(ds); } else b.appendChild(el('div', 'dstat none', 'Draft: not yet'));
         b.addEventListener('click', function(){ openReel(it.r.name); }); l.appendChild(b); });
       sec.appendChild(l); box.appendChild(sec); }); }
   function tEmpty(k, text){ var d = el('div', 'trow off'), m = el('span', 'm'); d.appendChild(chDot(k)); m.appendChild(el('span', 'n', text)); m.appendChild(el('span', 's', CH[k].name)); d.appendChild(m); return d; }
@@ -1715,6 +1743,7 @@
     var d = list[0], k = b.getAttribute('data-ch'); b.hidden = false; b.textContent = '';
     b.appendChild(el('h2', 'lbl', 'Draft #' + d.n + ' · watch 10 seconds with sound'));
     var v = document.createElement('video'); v.className = 'rdv'; v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; v.src = d.video; b.appendChild(v);
+    var ds = draftStatus(d, d.n, (DREACT[name] || {})[d.n]); if (ds) { var sl = el('div', 'dstat ' + ds.k, ds.t); if (ds.why) sl.appendChild(el('small', null, ds.why)); b.appendChild(sl); }
     if (d.grade) { var g = el('div', 'rgrade'); g.appendChild(el('h2', 'lbl', 'Grade ' + d.grade.score)); g.appendChild(el('p', 'rsaid', d.grade.verdict));
       if ((d.grade.sections || []).length) g.appendChild(el('p', 'mute', d.grade.sections.join(' · ')));
       if ((d.grade.weak || []).length) { var wl = el('ol', 'vlist'); d.grade.weak.forEach(function(w){ wl.appendChild(el('li', null, w)); }); g.appendChild(el('p', 'mute', 'Weakest three:')); g.appendChild(wl); }
@@ -1732,7 +1761,7 @@
       no.addEventListener('click', function(){ ta.hidden = send.hidden = false; no.hidden = true; ta.focus(); });
       send.addEventListener('click', function(){ var t = ta.value.trim(); if (!t) { ta.focus(); return; } post('notyet', 'DRAFT ' + name + ' #' + d.n + ': Not yet: ' + t, send); });
       row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); }
-    if (list.length > 1) { var ul = el('ul', 'vlist'); list.slice(1).forEach(function(o){ var li = el('li'); li.appendChild(el('span', null, 'Draft #' + o.n + ' · replaced')); var a = el('a', null, 'Play'); a.href = o.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); ul.appendChild(li); }); b.appendChild(ul); } }
+    if (list.length > 1) { var ul = el('ul', 'vlist'); list.slice(1).forEach(function(o){ var li = el('li'); li.appendChild(el('span', 'dstat replaced', 'Draft #' + o.n + ' · ' + draftStatus(o, d.n, null).t)); var a = el('a', null, 'Play'); a.href = o.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); ul.appendChild(li); }); b.appendChild(ul); } }
   function rDraftLoad(name){ return fetch('/api/drafts?reel=' + encodeURIComponent(name), { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
     .then(function(j){ DRAFTS[name] = (j && j.drafts) || []; if (sec === 'reel' && reelName === name && !rBusy()) { rDraft(name); rStills(name); } }, function(){}); }
   // ---- a reel's own page: the video, its status in plain words, post text and buttons, sources, and how it was made
