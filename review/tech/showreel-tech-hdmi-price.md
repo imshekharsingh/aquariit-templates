@@ -175,7 +175,6 @@ Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE o
 
 PREMIUM: animation 7/10 (t 0.0-0.9 leads unroll and the plugs ride out, t 3.4 strike on "ten" then TESTED, t 8.7 the signal head runs coil to plug and the contacts light in turn, t 12.4-13.5 the scan line lights the rows in turn), cleanliness 7.5/10 (t 6.0, 12.2, 14.4: one headline at a time, light label with a 2-layer shadow, $40 tag lands clear; flicker and flash clean on draft 6), premium 7/10 (t 13.75: the light label against graphite reads like a real box label; below mini-ports on angles: no turn of the product, critic d2)
 WAIVED: TEXT CLEAR 0.25-6.0 s (widened by the owner chat after new hits at 3.25-4.25 s followed the tag swing; owner chat 11 Dec: the checker flags the $4/$40 tag edges and coil rib texture with no text within 6 px; it passed 5 of 14 runs on the identical scene; I checked every flagged box on review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; the one real near-miss, EXAMPLE PRICES over the floor reflection at 2.375 s, is fixed in the scene, not waived; critic confirms these windows on the final)
-PREFLIGHT-ALL: PASS b43c5d22 (showreel-tech-hdmi-price, 34 s)
 
 ## DRAFT 7 (CI run 48703675549 @b87fa85): DRAFT: PASS b43c5d22 (final: note fix + the owner chat's TEXT CLEAR waiver 0.25-6.0 s)
 - PACE pauses 1.12 / 1.50, ENDING 1.4 s, HARMONY H4 0.69 / H2 p99 0.14, FLICKER PASS (A-B-A max 3.14, jump max 4.78), LOUD -14.0 LUFS / -2.3 dBTP;
@@ -185,3 +184,35 @@ PREFLIGHT-ALL: PASS b43c5d22 (showreel-tech-hdmi-price, 34 s)
   overlap (headline, captions, tags, EXAMPLE PRICES) and write the result in the critic block. Also confirm at 60 fps: band/foot flash under 100 px.
 GATE: READY TO RENDER b43c5d22 (draft 48703675549 PASS, PREFLIGHT-ALL PASS b43c5d22, review-gate passes locally; render not dispatched by the builder)
 WAIVED: LOOK (owner chat 11 Dec: the LOOK check compares brightness with the dark-ink ai-memory gold; the client's bar asks for colour and light with depth, so the rescue lifts exposure on purpose; frame luma min 64.8, HARMONY passes)
+
+## RESCUE (owner chat 11 Dec: the render played like a slide; a picture-only rescue, same script, voice.at, pauses, palette and beats)
+- DRAFT 8 (CI run 48714788756 @8d2395a): FAIL d0be9992: HARMONY H6 0.10 (hero not separated from the lifted ground); FLICKER A-B-A 5.9 at 11.43 s (headline swap dip), 4.2 at 4.13 s (tag swing under the close-up).
+  Fix: a screen-fixed light pool on the ground under the cables; tag kick 7 -> 4; softer side fade on the hero layer (EDGES).
+- DRAFT 9 (CI run 48716762668 @0a5f2e9): FAIL dc46e872: FLICKER jump 5.2 at 4.17 s ($40 tag swing at 1.8x). HARMONY PASS (H6 0.18).
+  Owner chat: no stacked headlines (points 40, 50, F9): the swap is now old out 0.2 s with 8 px drift up, new in from +0.06 s (0.14 s overlap), never both over 50 %.
+- DRAFT 10 (CI run 48717616960 @bcdf4ee): PASS c36ef1dc (tag kick 2.5 over 0.9 s).
+  Owner chat after the 3 fps sheet (7.5/10): label card as the hero of 6-8 s (60 %+ wide, centred, shrinks on "four K"); 4K chip 12 px+ clear of the top plug.
+- DRAFT 11 (CI run 48722088486 @2b28581): PASS ceb27a74: PACE pauses 1.10 / 1.50, ENDING 1.4 s, LOUD -14.0 LUFS, HARMONY H4 0.64 / H6 0.25, FLICKER, EDGES, POP PASS.
+  Card 67 % wide centred over the cables at 6.0-7.7 s, linked to the $4 tag, shrinks to its tile on "four K"; tile at 80 % in the close-ups (17-20 px clear of the 4K chip, which clears the top plug by 22 px+);
+  NO LABEL scrim fades in (no jump on the lit pool); chip on its own layer (no glyph snapping); lit pool with a warm centre and a soft top / floor falloff (no black band).
+  Bars on the CI file: B2 1 s diff min 3.86, B4 luma min 47.9 (median 60.1). Local: SAFE ZONE ok, OVERLAP none, BAND clear, FLOW 85 %; PREFLIGHT-ALL PASS ceb27a74; review-gate passes.
+  3 fps sheet (real voice): review/tech/showreel-tech-hdmi-price.rescue-sheet-3fps.jpg
+GATE: READY TO RENDER ceb27a74 pending the critic on draft 11 (draft 48722088486 PASS, PREFLIGHT-ALL PASS ceb27a74; render not dispatched by the builder)
+
+## CRITIC on DRAFT 11 (rescue): CRITIC DRAFT: FIX FIRST, 7/10 (independent critic subagent; the full 69-point block was lost in a file reset, this is its hand-back, verbatim in substance)
+LOCKED 5 of 6 hold (LOCKED 4 captions at 70 %: the rescue had moved them to 76.5 %); FLOOR 11 of 11. PREMIUM 7 / 6.5 / 7, COMPOSITION 7.
+Blocking: 1 the red "?" crosses the caption at 9.37-9.73 s (points 9, 12, 21, 27, 62); 2 near-black band below the caption (y 83-95 % luma 17; B1, point 24);
+3 labels under 36 px at 1080 (EXAMPLE PRICES 25 px, shrunk tile text 28 px, panel keys 30 px; B3, point 3); 4 line 3 holds one framing 12.0-15.4 s (no push on "Scan", no pull back on "proves nothing"; points 2, 30, 43);
+5 the label card arrives as a see-through ghost at 5.83-5.97 s and brushes TESTED (points 15, 21); 6 the 4K chip sits 0 px from EXAMPLE PRICES at 12.0-15.4 s (point 36).
+Nits: a card shrinks on "tests", not "four"; b pull back and morph start together; c EXAMPLE PRICES and the $40 tag cross the left edge at 11.83-12.03 s; d "TEBICE" at 4.00 s (within the 0.15 s allowance); e loop plug shells grey at 16.03-16.10 s.
+Bars: B1 FAIL, B2 PASS 3.86, B3 FAIL, B4 PASS (luma min 47.9, H4 0.64, H6 0.25), B5 FAIL by eye (1, 5), B6 PASS. Alive: the camera reads the script, the card gives line 2 a hero, light answers events; 12.1-15.4 s still played like a slide.
+
+## DRAFT 12 fixes (owner chat rulings on the critic list + the owner chat's 3 story points)
+- LOCKED 4 kept: captions back at 70 % (css top 672, qa.subs 0.69-0.76). The band under them is the lit floor (luma 68 locally at y 83-95 %), no dark band.
+- 1 the "?" arrives with the NO LABEL framing (A.cav - 0.3 s), never in the plugs close-up; it sits on the $40 cable. 2 floor glow under the caption, dark falloff only above the headline.
+- 3 EXAMPLE PRICES 15 css (x1.21 = 36 px at 1080), panel keys 20 css, the tile stays full size (18 css text) and the chip moves down to clear it.
+- 4 "Scan": camera push 1.2 on the panel and the $4 tag (morph 0.15 s after the camera, nit b); "proves nothing": a 1.4 s pull back to the two-shot.
+- 5 the card grows solid out of the $4 tag's leader point (scale 0.3 -> 1.35 with overshoot), its top 34 px under TESTED. 6 the chip, "?" and NO LABEL leave before "Scan" (one idea per beat).
+- Owner chat story points: the $4 cable brightens on "the certified one" with a 3.5 px leader; the $40 cable and tag dim on "has passed official tests"; a second headline "4K · 120 Hz: PROVEN." on "four K" (same no-stacking swap); the card shrinks on "four" (nit a).
+- Plugs close-up framing raised (1.4 at y 515) so the caption never sits on the lower cable; a commented-out line that had disabled the headline letters' rise since Draft 9 restored.
+PREFLIGHT-ALL: PASS b88e1de7 (showreel-tech-hdmi-price, 31 s)

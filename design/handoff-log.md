@@ -3457,3 +3457,14 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 11 Dec 2026 - c3 last-step rescue: final state carried to main (owner chat)
 - The pipeline could not merge claude/c3-last-step-rescue-2 @ 10155b1 (earlier states of the same branch were already squashed into main as #3024/#3025, so the last push conflicted). This branch takes the rescue tip's c3 files as they are (scene c9729270, Draft 4 PASS, preflight-all PASS) so the render can be dispatched from main.
 - Lesson: a builder keeps pushing to a branch after the pipeline merged it; the next push conflicts. One new branch per push after a merge.
+
+## 2026-12-11 tech showreel-tech-hdmi-price: picture-only rescue (builder)
+- Owner chat: the render played like a slide (6.5/10). Same script, voice.at, pauses, palette and beats; picture only, on claude/tech-hdmi-rescue.
+- Camera per beat (two-shot, tags close, pull back, plugs close, NO LABEL close, scan panel, pull back), eased with 1 s+ holds; NO LABEL = NO PROOF on its own dark scrim under the $40 plug;
+  the label card arrives 67 % wide centred over the cables, linked to the $4 tag, and shrinks to its tile on "four K"; the 4.7-5.6 s hold filled (tile tilt, light sweep across TESTED).
+- Light: a screen-fixed pool under the cables with a warm centre and a soft top / floor falloff (HARMONY H6 0.10 -> 0.25; H4 0.64) without a black band.
+- Headline swaps in sequence (old out 0.2 s + 8 px up, new from +0.06 s, never both over 50 %): a true crossfade stacks two headlines (owner chat; points 40, 50, F9).
+- Learned: (1) the local capture reads H4 about 0.07 above CI because the median falls between two groups of samples and the real voice shifts time between them; lift the low group, not the median.
+  (2) A dark box wiped in over a lit area is a one-frame jump: fade the box, wipe only the words. (3) Big mono text inside a slowly drifting camera snaps a pixel: put it on its own layer (will-change).
+  (4) A pool or vignette change moves EDGES on the sides during close-ups: rerun preflight after every light change.
+- Drafts 8-11: 8 FAIL (H6, flicker), 9 FAIL (jump 5.2), 10 PASS c36ef1dc, 11 PASS ceb27a74 (the owner chat's card fix). PREFLIGHT-ALL PASS ceb27a74; review-gate passes. Critic on draft 11 next; the owner chat dispatches the one render.
