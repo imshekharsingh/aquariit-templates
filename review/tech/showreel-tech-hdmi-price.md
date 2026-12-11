@@ -321,16 +321,13 @@ CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a secon
 - Motion safety: the 2.6x -> 1.4x pull back runs 1.0 s (the plug's edge strobed at 0.6 s); the floor reflection rests in the close-ups; the "?" and the chip arrive once the NO LABEL framing has settled.
 - Local: PREFLIGHT-ALL PASS 7cca6a6b, flicker 3.0 / jump 2.9, B2 3.72, B4 min 59, H4 0.66 / H6 0.24, SAFE ZONE ok, OVERLAP none, BAND clear.
 - Draft 15 (CI run 48736429696 @c4913c2): FAIL 7cca6a6b: FLICKER A-B-A 4.5 at 8.30 s (the 2.6x push-in in 0.7 s); all else PASS (H4 0.65, H6 0.24). Fix: the push-in runs 1.0 s.
-PREFLIGHT-ALL: PASS 30902307 (showreel-tech-hdmi-price, 45 s)
 - Draft 16 (CI run 48737864501 @8425edd): PASS 4a5e6a4d. Then the boot ribs were depth-sorted with the faces (they showed through the overmould at full size); draft 17 confirms.
-<<<<<<< Updated upstream
 - DRAFT 17 (CI run 48739705749 @92a0926): PASS 30902307: PACE pauses 1.12 / 1.52, ENDING 1.4 s, LOUD -14.0 LUFS / -2.8 dBTP, HARMONY H4 0.65 / H6 0.23, FLICKER (A-B-A max 2.2, jump 3.0), EDGES, POP PASS.
   On the CI file: B2 min 4.34, B4 luma min 59.4 (median 73.5). PREFLIGHT-ALL PASS 30902307 (same fingerprint), SAFE ZONE ok, OVERLAP none, BAND clear, review-gate passes.
   Builder's frame check at 3 fps (real voice): the plug reads as HDMI from 0.3 s; the $4 close-up holds 8.3-9.7 s at 55 % of the width; captions never covered; no stacked headlines.
   Known: the $4 naming has a 0.5 s gap at about 9.6-10.1 s (the tile steps out for the NO LABEL framing before the chip lands; the green-lit $4 plug is the subject then).
   Stills: review/tech/showreel-tech-hdmi-price.hero-open-0.5s.jpg, review/tech/showreel-tech-hdmi-price.hero-plug-closeup.jpg; sheet: review/tech/showreel-tech-hdmi-price.rescue-sheet-3fps.jpg
 GATE: READY TO RENDER 30902307 (draft 48739705749 PASS, PREFLIGHT-ALL PASS 30902307; render 3 is the owner chat's, on the client's yes; a fresh critic confirms the final)
-=======
 PREFLIGHT-ALL: PASS 0a2573e8 (showreel-tech-hdmi-price, 46 s)
 
 ## PLUG FACE pass (owner chat, new session, on the draft 17 stills: "a cable plug, yes; HDMI about 50/50; reads as USB or mini")
@@ -342,4 +339,3 @@ PREFLIGHT-ALL: PASS 0a2573e8 (showreel-tech-hdmi-price, 46 s)
 - DRAFT 18 (CI run 48741649751 @5e11735): PASS 0a2573e8 (in the app as draft #2): PACE, ENDING 1.4 s, LOUD -14.0 LUFS / -2.6 dBTP, HARMONY H4 0.65 / H6 0.24, FLICKER (A-B-A max 2.9, jump 3.5), EDGES, POP PASS.
   On the CI file: B2 min 4.34, B4 luma min 59.4. PREFLIGHT-ALL PASS 0a2573e8 (same fingerprint), SAFE ZONE ok, OVERLAP none, BAND clear. Builder's 3 fps frame check: clean.
 GATE: READY TO RENDER 0a2573e8 pending the owner chat's read of the 2 plug stills (draft 48741649751 PASS, PREFLIGHT-ALL PASS 0a2573e8; render 3 by the owner chat; a fresh critic confirms the final)
->>>>>>> Stashed changes
