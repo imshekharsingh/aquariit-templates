@@ -531,6 +531,19 @@
     @keyframes bfade{from{opacity:0}to{opacity:1}}
     .bthumb,.bcard.open .bthumb{transition:none}
   }
+  .wfb .tsec{margin-top:14px}
+  .wfrow{display:block;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .wfrow:first-child{border-top:0}
+  .wfrow .wt{display:flex;gap:8px;align-items:baseline;min-height:24px}
+  .wfrow .wd{flex:none;color:var(--mute);font-size:.78rem;font-weight:600}
+  .wfrow .wn{font:600 .92rem/1.3 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .wfs{display:flex;margin-top:7px;gap:2px}
+  .wfs i{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-style:normal;font-size:.62rem;line-height:1.1;color:var(--mute)}
+  .wfs i b{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700}
+  .wfs i.done b{background:var(--ok,#2e8b57);border-color:var(--ok,#2e8b57);color:#fff}
+  .wfs i.now{color:var(--ink);font-weight:700}.wfs i.now b{background:#e8a317;border-color:#e8a317;color:#1a1a1a}
+  .wfs i.fail b{background:#c0392b;border-color:#c0392b;color:#fff}
+  .wfrow .wx{margin-top:5px;color:var(--mute);font-size:.78rem}
   .tlist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
   .trow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:11px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
   .trow:first-child{border-top:0}
@@ -662,6 +675,7 @@
     <button type="button" class="chk on" id="t-chk" hidden></button>
     <!-- 9 Dec 2026 (client screen recording): one simple Today. Three blocks, each reel once: Post now (today's reels, plus an earlier one still ready),
          Coming up, Done (collapsed). Stills, the live board, projects and the daily report sit behind "Studio" at the bottom, collapsed. -->
+    <div id="wf-blocks" class="wfb"></div>
     <section class="tsec needs" id="needs" hidden><h2 class="lbl" id="needs-h">Questions for you</h2><div id="needs-list"></div></section>
     <section class="tsec" id="t-post"><h2 class="lbl">Post now</h2><div class="tlist" id="post-list"><p class="tempty">Loading…</p></div></section>
     <section class="tsec" id="t-next" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
@@ -1402,6 +1416,21 @@
     (items || []).slice().sort(function(a, b){ return String(a.created || '') < String(b.created || '') ? -1 : 1; }).forEach(function(f){
       var m = /^DRAFT (showreel-[a-z0-9-]{1,70}) #(\d{1,3}): (Good|Not yet)/.exec(String(f.text || '')); if (m) { (out[m[1]] = out[m[1]] || {})[m[2]] = { v: m[3] === 'Good' ? 'good' : 'notyet', at: f.created || '' }; } });
     return out; }
+  // CHANNEL BLOCKS (owner chat, 11 Dec 2026): per reel the 8 workflow steps, derived from /api/journey (stages, "stage" field), the newest draft and the client's reaction.
+  var WF = ['idea', 'script', 'look', 'build', 'draft', 'render', 'review', 'posted'], WFL = ['Idea', 'Script', 'Look', 'Build', 'Draft', 'Render', 'Review', 'Posted'];
+  function wfSteps(r, dr, react){ var sg = (r && r.stages) || {}, g = function(k){ return sg[k] || {}; }, sx = WF.indexOf(r && r.stage), cur, v = null;
+    var posted = g('posted').s === 'done' || (r && r.state && r.state.k === 'posted'), rs = g('render').s;
+    if (dr && react && react[dr.n]) v = react[dr.n].v;
+    if (posted) cur = 8; else if (g('critic').s === 'done' || (r && r.override && rs === 'done')) cur = 7; else if (rs === 'done') cur = 6; else if (rs === 'now' || rs === 'fail' || (dr && v === 'good')) cur = 5;
+    else if (dr) cur = 4; else cur = g('built').s === 'done' ? 3 : 0;
+    if (sx > cur && !posted && cur < 5) cur = sx;   // a step set by hand (design/runbook-reels.md) only moves a reel forward, never past what exists
+    var steps = WF.map(function(k, i){ var s = i < cur ? 'done' : i === cur ? 'now' : 'wait'; if (k === 'render' && rs === 'fail' && i === cur) s = 'fail'; return { k: k, l: WFL[i], s: s }; });
+    return { steps: steps, cur: cur, draft: dr ? { n: dr.n, v: v, score: dr.grade && dr.grade.score || null } : null }; }
+  function wfDay(d){ var t = new Date(Date.parse(d + 'T12:00:00Z')); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t.getUTCMonth()]; }
+  function wfBlocks(reels, today, drafts, dreact){ var out = { web: [], tech: [], c3: [] }, seen = {};
+    (reels || []).filter(function(r){ return r && r.name && r.day && r.day >= today && out[r.ch]; }).sort(function(a, b){ return a.day !== b.day ? (a.day < b.day ? -1 : 1) : String(a.slot || '').localeCompare(String(b.slot || '')) || (a.name < b.name ? -1 : 1); })
+      .forEach(function(r){ if (seen[r.name]) return; seen[r.name] = 1; var dr = (drafts || []).filter(function(d){ return d.reel === r.name; })[0] || null; out[r.ch].push({ r: r, day: wfDay(r.day), wf: wfSteps(r, dr, (dreact || {})[r.name]) }); });
+    return out; }
   // TODAY-END
   var QORDER = [], REACT = {};
   try { REACT = JSON.parse(localStorage.getItem('studio-stills-react') || '{}') || {}; } catch (e) { REACT = {}; }
@@ -1430,7 +1459,16 @@
     if (!g.post.length) pl.appendChild(el('p', 'tempty', j ? 'Nothing to post today.' : 'Loading…'));
     g.next.forEach(function(it){ nl.appendChild(tdRow(it, false)); }); document.getElementById('t-next').hidden = !g.next.length;
     g.done.forEach(function(it){ dl.appendChild(tdRow(it, false)); }); document.getElementById('t-done').hidden = !g.done.length; document.getElementById('done-n').textContent = g.done.length ? String(g.done.length) : '';
-    syncNeeds(); }
+    wfRender(); syncNeeds(); }
+  function wfRender(){ var box = document.getElementById('wf-blocks'); if (!box) return; var j = jLast, g = wfBlocks(j && j.reels, j ? j.today : istToday(), DLATEST, DREACT); box.textContent = '';
+    [['web', 'Web', '@webin20sec'], ['tech', 'Tech', '@techin20sec'], ['c3', 'Turns Out', '@itturns.out']].forEach(function(c){ var sec = el('section', 'tsec'), h = el('h2', 'lbl', c[1] + ' '), l = el('div', 'tlist'); h.appendChild(el('span', null, c[2])); sec.setAttribute('data-ch', c[0]); sec.appendChild(h);
+      if (!g[c[0]].length) l.appendChild(el('p', 'tempty', j ? 'No reel scheduled.' : 'Loading…'));
+      g[c[0]].forEach(function(it){ var b = el('button', 'wfrow'), t = el('span', 'wt'), s = el('span', 'wfs'); b.type = 'button'; b.setAttribute('data-reel', it.r.name);
+        t.appendChild(el('span', 'wd', it.day)); t.appendChild(el('span', 'wn', it.r.title || label(it.r))); b.appendChild(t);
+        it.wf.steps.forEach(function(x){ var i = el('i', x.s); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
+        var d = it.wf.draft; if (d) b.appendChild(el('div', 'wx', 'Draft #' + d.n + ' · you said: ' + (d.v === 'good' ? 'Good' : d.v === 'notyet' ? 'Not yet' : 'no reaction yet') + (d.score ? ' · grade ' + d.score : '')));
+        b.addEventListener('click', function(){ openReel(it.r.name); }); l.appendChild(b); });
+      sec.appendChild(l); box.appendChild(sec); }); }
   function tEmpty(k, text){ var d = el('div', 'trow off'), m = el('span', 'm'); d.appendChild(chDot(k)); m.appendChild(el('span', 'n', text)); m.appendChild(el('span', 's', CH[k].name)); d.appendChild(m); return d; }
   function onGoCount(k){ if (!DATA) return 0; var c = DATA.c; return ((DATA.d && DATA.d.showreels) || []).filter(function(x){ var m = c[x.name] || {}; return chOf(x, c) === k && !ticks[x.name] && x.video && !m.hidden && !m.sample && !m.postOn && m.onGo; }).length; }
   var tSubN = 0, tSubQ = 0, tSubR = 0, tSubS = 0;
@@ -1632,7 +1670,7 @@
     if (typeof syncNeeds === 'function') syncNeeds(); }
   function stLoad(){ dLoadAll(); return fetch('/api/stills', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       ST = (j && j.stills) || []; stRender(); }, function(){}); }
-  function dLoadAll(){ return fetch('/api/drafts', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ DLATEST = (j && j.drafts) || []; stRender(); }, function(){}); }
+  function dLoadAll(){ return fetch('/api/drafts', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ DLATEST = (j && j.drafts) || []; stRender(); if (typeof wfRender === 'function') wfRender(); }, function(){}); }
   function chOfName(n){ return /^showreel-tech-/.test(n) ? 'tech' : /^showreel-c3-/.test(n) ? 'c3' : 'web'; }
   function sLoad(){ clearTimeout(sTimer); pLoad(); stLoad();
     return fetch('/api/stage', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
