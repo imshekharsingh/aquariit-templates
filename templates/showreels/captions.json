@@ -5518,5 +5518,56 @@
    "wordsPerS": 2.6
   },
   "hidden": true
+ },
+ "showreel-tech-phone-tilt": {
+  "channel": "tech",
+  "postOn": "2026-12-12",
+  "postAt": "14:00",
+  "format": "explainer",
+  "device": "phone",
+  "aiLabel": false,
+  "style": {
+   "lengthS": 20.3,
+   "wordsPerS": 2.4,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone and the weight on springs inside its 2 mm accelerometer chip",
+   "firstSecondTension": "yes",
+   "payoff": "surprising fact",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 11.8,
+   "lines": [
+    "Which way is up?",
+    "A weight on springs."
+   ],
+   "accent": 1
+  },
+  "refs": [
+   "ref 29 (design/refs-report-2026-12-05.md)",
+   "showreel-tech-hdmi-price (kit blocks)"
+  ],
+  "hidden": true,
+  "concept": "One continuous camera: a phone turns sideways and its photo turns; we dive through the glass to a 2 mm accelerometer chip, the lid lifts, inside a heavy silicon weight hangs on four springs; tilt the phone and the weight falls toward the floor (gravity arrow straight down), the plate gaps close and light; pull back out and the screen turns to match.",
+  "note": "11 Dec 2026 builder session (owner chat session_01AYvWRk3RDU1x72TdjxFB4z): weekend test revived by the client; review/tech/showreel-tech-phone-tilt.md; HTML seek scene, capture noGpu",
+  "caption": "Your phone knows which way is up because of a weight on springs. 📱\n\n1. Inside sits an accelerometer chip, about 2 mm wide.\n2. In it, a tiny silicon weight hangs on springs.\n3. Tilt the phone and gravity pulls the weight a little to one side.\n4. Fixed plates beside it measure the gap change, and the phone turns the screen to match.\n\nSource: Analog Devices, Analog Dialogue, \"Dual Axis, Low g, Fully Integrated Accelerometers\"; Murata, MEMS basic: accelerometer; Bosch Sensortec BMA400 datasheet (2 x 2 x 0.95 mm package). Read 11 Dec 2026. The phone, the chip and its inside are drawn by us; the movement is shown far larger than real.\n\nDid you know this was in your phone? 👇 Send this to someone who always rotates their screen by accident.",
+  "keywords": [
+   "accelerometer",
+   "how phones work",
+   "mems sensor",
+   "phone screen rotation",
+   "whats inside a phone",
+   "tech explained",
+   "gravity sensor"
+  ],
+  "hashtags": [
+   "#techexplained",
+   "#smartphone",
+   "#accelerometer",
+   "#howitworks",
+   "#engineering"
+  ]
  }
 }

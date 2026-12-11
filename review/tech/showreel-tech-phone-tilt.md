@@ -2,24 +2,29 @@
 
 The reel card (studio-handover skill; design/client-gate.md):
 IDEA: Your phone knows which way is up because a 2 mm chip inside holds a tiny weight on springs; gravity slides it, plates sense the gap, the screen turns. Hero: the phone, then the chip and its mass on springs.
-STEP: hero object stills + script + line-by-shot table sent to the owner chat (11 Dec); waiting for OK.
-NEXT: builder builds the scene after the owner chat's OK; then one Draft, then the app.
-TRIED AND REJECTED: "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
+STEP: scene built (owner chat OK 11 Dec with 3 fixes); Draft #1 dispatched.
+NEXT: builder puts draft #1 in the app and tells the owner chat; then STOP until the client reacts.
+TRIED AND REJECTED: the weight sliding a few px with a sideways arrow (owner chat: too subtle; now the view turns with the phone, arrow straight down, a 30 % fall) | a reference photo beside the stills (Wikimedia 429; owner chat: skip, drawn MEMS is fine) | "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1
 ## LOCKED
 - 1. Weekend test reel revived by the client on 11 Dec (week plan row Sat 12, lane 1 "what's inside"); budget about $25-45 (owner chat brief).
 - 2. Facts only from the sources below; no brand named on screen; the chip is a generic package, not a real part's marking.
+- 3. Owner chat 11 Dec: the phone and chip are recognisable and the script is clear (script v1 with line 4 "Tiny plates beside it feel the gap change, and the screen turns to match.").
+- 4. Owner chat fix 1: the key moment reads from one frame: the chip view turns with the phone, the gravity arrow points DOWN on screen, the weight falls about 25 % of its width, one side's springs stretch and the other's squash, the plate gaps close and light.
+- 5. Owner chat fix 2: the weight reads heavy: dark dense metal, a soft shadow under it, overshoot and settle when it moves.
+- 6. Owner chat fix 3: one continuous move phone -> glass -> chip -> springs (zoom and push, no hard cuts), and back out to the phone turning its picture on line 4.
+- 7. Voice af_heart speed 1.0, voice.at [0.3, 5.0, 10.3, 14.6] from the Voice check sample (lines 4.02 / 4.52 / 3.48 / 4.22 s); reel 20.3 s (tech 22 s test).
 
 ## Sources (facts on screen and in the voice)
 - Spring and proof mass, capacitive sensing of the gap between fixed and moving fingers: Analog Devices, "Dual Axis, Low g, Fully Integrated Accelerometers" (analog.com Analog Dialogue) and "Accelerometer and Gyroscopes Sensors: Operation, Sensing, and Applications"; Murata, "MEMS basic: accelerometer" (spring, proof mass, support structure).
 - "Two millimetres wide": Bosch Sensortec BMA400 datasheet and product flyer, LGA package 2 mm x 2 mm x 0.95 mm (a phone-class 3-axis accelerometer).
 
-## Script v1 (builder, 11 Dec; 4 lines, 48 words, about 21 s at 2.3 w/s)
+## Script v1 (builder, 11 Dec; owner chat changed line 4; 4 lines, 50 words, reel 20.3 s)
 1. "Turn your phone sideways and the picture turns, but how does it know?" (13)
 2. "Inside sits a chip two millimetres wide, holding a tiny weight on springs." (12)
 3. "Tilt the phone, and gravity pulls the weight to one side." (11)
-4. "Plates beside it sense the gap change, and the screen turns to match." (13)
+4. "Tiny plates beside it feel the gap change, and the screen turns to match." (14)
 Cold-viewer one line (point 73): "A tiny weight on springs inside the phone feels gravity, and that is how the screen knows to turn."
 
 ## Line-by-shot table (points 71, 72, 74; times are plans until the real voice is timed)
