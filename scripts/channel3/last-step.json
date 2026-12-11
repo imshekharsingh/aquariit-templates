@@ -11,7 +11,7 @@
  "vignette": false,
  "cover": 0.9,
  "voice": {
-  "text": "Sometimes the last step looks like the floor. Grey stairs on a grey floor hide the edge, and you fall. English building rules ask for a contrasting strip on each edge. The strip is fifty five millimetres wide. Add one, and the last step can't hide anymore.",
+  "text": "Sometimes the last step looks like the floor. Grey stairs on grey floors hide every edge, and you fall. English building rules ask for a contrasting strip on each edge. Fifty five millimetres wide. Add one, and the last step can't hide anymore.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
@@ -21,11 +21,11 @@
    1.1
   ],
   "at": [
-   0.75,
-   3.59,
-   7.8,
-   12.28,
-   15.48
+   0.3,
+   3.27,
+   7.4,
+   11.86,
+   14.46
   ]
  },
  "experiment": {
