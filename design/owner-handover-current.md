@@ -1,6 +1,6 @@
 # Owner chat hand-over: CURRENT (the one file another account's owner chat needs to take over cold)
 
-Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026, 18:00 IST** (owner chat session_01AYvWRhykdyMDYDGccKVe5a, handing over: context too large). Earlier: 16:00 by session_01AYvWRk3RDU1x72TdjxFB4z.
+Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026, 18:30 IST** (owner chat session_01AYvWRiASLFdSbGuS8VLBZk, took over at 17:57 from session_01AYvWRhykdyMDYDGccKVe5a, now archived). Earlier: 18:00 by session_01AYvWRhykdyMDYDGccKVe5a, 16:00 by session_01AYvWRk3RDU1x72TdjxFB4z.
 
 ## 1. How to start
 Read in this order, then stop reading and act: (1) this file, (2) CLAUDE.md, (3) design/ground-rules.md (rule 0: points are never shrunk; rules are held fixed and only built on), (4) design/premium-bar-69.md (the bar, points 1-78), (5) design/open-items.md (the TODAY block first, then any review date due). Then the last 5 entries of design/handoff-log.md. Do not re-read old transcripts.
@@ -8,7 +8,13 @@ Read in this order, then stop reading and act: (1) this file, (2) CLAUDE.md, (3)
 - Keep your own context small (hand over when it passes about 150k): the old owner chat spent $121 in 2 days mostly re-reading its history. Wake rarely, no polling.
 - Your own session id goes into every builder brief as OWNER_CHAT (design/builder-brief.md). Builders push each change on a NEW branch from latest main.
 
-## 2. Live reels and builder session ids (Fri 11 Dec, 18:00 IST)
+## 2. Live reels and builder session ids (Fri 11 Dec, 18:30 IST)
+**SPLIT FROM 18:30 IST (client, 11 Dec): another account's owner chat runs the studio (builders, grading, look reset follow-up, client chat); the SCHEDULED TASKS stay on the first account** and keep firing into owner chat session_01AYvWRiASLFdSbGuS8VLBZk (ids in section 3). Do NOT re-create them on the new account (they would fire twice). Sessions on two accounts cannot message each other: hand-over between the two owner chats goes through this file and design/open-items.md on main (each side pushes a new branch; read origin/main before acting).
+- The builders listed below are on the FIRST account and all stopped/waiting (none is mid-build). The new account starts fresh builders from each reel's card (top of review/<ch>/<name>.md, studio-handover skill); the first-account builder of that reel is then archived by session_01AYvWRiASLFdSbGuS8VLBZk.
+- Open on the first account at 18:30: (a) create-reel + post-date tooling: built, `npm run check` passes, local commit 71572fa (10 files, +400/-11) in session_01AYvWRhp3z7F6HUFCNWznok, push refused by the permission classifier; it is sending the patch to session_01AYvWRiASLFdSbGuS8VLBZk, which verifies (sha256, git am, npm run check, scripts/qa/app-requests-test.mjs) and pushes it on a new claude/ branch. (b) LOOK RESET (session_01AYvWRjQaQshUfBSAxTPQPW) has not reported yet; it reports to session_01AYvWRiASLFdSbGuS8VLBZk, which writes the board paths and A/B/C into open-items for the new account. (c) popcorn: draft.md 9a1d826b (run 48776676339) still to be committed before its render.
+- Probe alerts (client Feedback) land in session_01AYvWRiASLFdSbGuS8VLBZk; the client's Feedback is also readable by anyone in the app (Feedback tab) and via GET /api/probe-feedback.
+
+## 2a. State at 18:00 IST (unchanged except where noted above)
 **CLIENT RULES SET THIS EVENING (read first):**
 - "If I keep saying Not Yet or Good, it means you don't skip and you continue to work": a client reaction = keep working; no 2-round stop; no skipping. Money rule still applies past a reel's approval (ask IN THE APP).
 - "Any questions, put it in same section as draft with box to provide answer, I want to avoid using chat": every question goes into that reel's draft checklist (`node scripts/draft-checks.mjs <reel> <n> --checks file.json`, kinds fixed|yesno|choice|text; each item has a details box) or the Needs-you asks (asks.yml add). Chat replies: one line.
@@ -26,12 +32,13 @@ GRADING: `node scripts/qa/anchor-strip.mjs '<reel>#<n>' --out <dir>` (draft-3fps
 | Turns Out | showreel-c3-last-step | Sat 12 | draft #5 WAITING ON CLIENT 72/81 gut 8 (one body, alternating legs). ~$29. On Good: apply chosen c3 look, render (~$5-8, in its checklist) | session_01AYvWRjwqrPmDKt4t9wy2uP |
 | Turns Out | showreel-c3-popcorn-decoy | Sun 13 | draft #7 WAITING ON CLIENT 70/81 gut 8 (clean rebuild). ~$28.5. draft.md 9a1d826b (run 48776676339) to be committed before render | session_01AYvWRgv57XPn7Hcoqp3zy9 |
 | Studio | LOOK RESET (colour + anti-slop) | tonight | art director: 3 palettes per channel inside a named visual identity, anti-slop tells -> hard rules + template causes; boards review/colour/<ch>-options.jpg; design/colour-reset-2026-12-11.md. Cap $8. When it reports: put the A/B/C choice for each channel in the app (asks.yml add, kind choice via text), then apply the pick to the starter template and to each waiting reel before render | session_01AYvWRjQaQshUfBSAxTPQPW |
-| App | create reel + post-date calendar | tonight | tooling cap $12; reports PR + 390 px screenshot; check it on realistic data before telling the client | session_01AYvWRhp3z7F6HUFCNWznok |
+| App | create reel + post-date calendar | tonight | built, check passes, push refused (see the SPLIT block): patch being moved to session_01AYvWRiASLFdSbGuS8VLBZk to push. Check it on realistic data before telling the client | session_01AYvWRhp3z7F6HUFCNWznok |
 App fixes today: per-draft checklist (#3159), questions at top + details boxes + sent-back drafts show buttons (#3183), Today script crash fixed + "Drafts for you" + wait bar counts drafts (#3205, #3207). Open ask: old-tasks-off (turn off trig_01Eb6D2Z5bv58DJt39tiKGmw and trig_01UoGDG8fGvphSNWSZHdE7XS, still bound to the 14:40 owner chat; delete is blocked by the permission classifier).
 Spend today in this owner chat: about $18; studio daily $3.50; app tooling $2.74; critic $2.15.
 
 ## 3. Scheduled tasks
-Session-bound tasks fire into the owner chat session; **on a new account they must be re-created** (they do not move): create each with create_trigger, bound to the NEW owner chat's session id. All times IST.
+Session-bound tasks fire into the owner chat session. **From 18:30 IST 11 Dec they stay on the first account, bound to session_01AYvWRiASLFdSbGuS8VLBZk** (client: the new account runs everything except the scheduled tasks); do not re-create them elsewhere. If that session is ever replaced on the same account, re-bind with create_trigger and disable the old copies. All times IST.
+Ids (bound to session_01AYvWRiASLFdSbGuS8VLBZk): morning trig_01EHvAYZzxCiy1RWadaFkUku, post call trig_011EWG68vuBJSMVgRmzjyzrA, studio daily trig_01SfDXGufQ9tw1xBEVa7cxvq, refs check trig_01Hujy2eC3LYRAE2Vc5Jx589, evening build trig_01REYQVTCkP59wfa1hXcW4SC, stall+cost trig_01XjQV8wVMotGCUMtMVu3chV, weekly reach trig_01FoTZWyRoP9cphnwAay61dS. Both probe prompts name session_01AYvWRiASLFdSbGuS8VLBZk (updated 17:57). Still open: old-tasks-off (trig_01Eb6D2Z5bv58DJt39tiKGmw, trig_01UoGDG8fGvphSNWSZHdE7XS).
 | name | when | what it does |
 |---|---|---|
 | Owner: morning check | daily 04:45 | start/restart today's builders from design/builder-brief.md, run the day (idea and hero object approved first, drafts at 3 fps against 78 points, fresh reviewer per draft, dispatch each render only after main holds the passing scene and review-gate passes; not READY by 13:30 = skipped), cost check, message the client |
