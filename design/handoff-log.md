@@ -3451,3 +3451,6 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Local checks: stills.mjs SAFE ZONE / OVERLAP / BAND / HOOK / TEXT FIT / EMPTY / STATIC all ok; HARMONY PASS (H4 0.62); 1.0 s life metric min 4.46;
   MP4 frame scan: no empty pill, no A-B-A flash, loop diff 1.1. ELEMENT SOUND 0 % as on the approved version (unchanged).
 - Second pass (69-point bar): dolly eased (0.56x-1.44x, never stopped), new marks on one 2.4 weight. Sheet review/c3/showreel-c3-last-step.rescue-sheet.jpg, silent cut review/c3/showreel-c3-last-step.rescue-silent.mp4. Waiting for the owner chat's score.
+
+## 11 Dec 2026 - story clarity points 70-74 added to the bar (owner chat)
+- Client's feedback on the Turns Out stairs reel: the opening line does not tell a stranger what the reel is about, and the story and motion must go hand in hand. Added points 70-74 (premium-bar-69.md): set-up line, a picture for every line, motion that explains, a cold-viewer test, and a script-and-shot table. Ground rule 0 now says the rules are held fixed and only built on.

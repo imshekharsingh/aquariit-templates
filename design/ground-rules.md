@@ -9,6 +9,8 @@ brief or review note that conflicts with them is changed, not followed.
   a checklist, a review or a message to a builder. Lists only grow; a point leaves only on the client's own words.
 - Why: on 10 Dec the 69-point bar was condensed to an 11-point "floor"; on 11 Dec two reels passed the 11 and still played like slides.
 - Every brief and every review links the full list (design/premium-bar-69.md) and scores every point: PASS, FAIL, or n/a with a reason.
+- The rules we have are held fixed and only built on (client, 11 Dec): no rule is relaxed, re-read or worked around to make a reel pass;
+  each day we add what makes the work more premium for today's market (story clarity first: points 70-74).
 - Do not take anything for granted: a pass on any checklist is not "good". The owner chat watches the full reel (3 fps across the whole cut) before
   any draft and again on the final, and says what makes it alive before any score of 8+.
 
