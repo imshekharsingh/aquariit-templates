@@ -62,7 +62,7 @@ body:not(.ctx) #topband{display:none}
 #cap2 span{display:inline-block;margin:0 .12em;padding-bottom:3px}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;border-bottom:3px solid transparent}
 #capbg{left:0;top:726px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
-#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#142828 62%,#071718 100%)}
+#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#112424 58%,#030e0f 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
 #front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
 .stv{position:absolute;top:0;width:540px;height:960px}
@@ -75,7 +75,7 @@ body:not(.ctx) #topband{display:none}
 #cap{left:15px;top:738px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;background-image:linear-gradient(#8f5d04,#8f5d04);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
 #capbg{left:0;top:730px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
-#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#142828 62%,#071718 100%)}
+#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#112424 58%,#030e0f 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
 #front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
 #stair{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
@@ -83,7 +83,7 @@ body:not(.ctx) #topband{display:none}
 .hk{position:absolute;left:49px;top:134px;white-space:nowrap;z-index:30}
 .hk .w{display:inline-block}
 .h1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
-.h2{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#d27255;letter-spacing:-.02em}
+.h2{margin-top:-8px;font:italic 400 128px/.82 'Instrument Serif',Georgia,serif;color:#d27255;letter-spacing:-.025em}
 .h3{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
 .h3 em{font-style:italic}
 .h2s{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em}
@@ -1636,9 +1636,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.wipe = A.bright;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
     A.walk = Math.max(A.add - .1, A.pull + .75);                                     // the shoe walks down the fixed stairs
     A.swap = A.every - .1;                                    // the headline becomes the end line
+    A.loop = DUR - .9;                                       // the line wipes back for the loop (critic fix 4: the whole loop lands by DUR - 0.4 and holds, whatever the last rendered frame)
     A.half = Math.max(A.walk + .27 + 5 * .21 + .16 + .5, Math.min(A.loop - 1.1, fb(at("anymore"), A.add + 2.0) + .8));   // the saffron sweep: after the last word, ending before the loop wipe
-    A.loop = DUR - .5;                                       // the line wipes back for the loop
-    A.out = A.hidden + .75; A.rep = A.find - FOOT.drop1 - .04;   /* the replayed drop lands on "fall" */                                   // the shoe leaves after the miss
+    A.out = A.hidden + .75; A.rep = A.find - FALL.imp;   /* critic fix 1: the fall's impact lands on the "fall" onset */                                   // the shoe leaves after the miss
     walkPlan(); WALK._a = A.walk;
     window.COVER = .9;
     var ZC = p3(N * G, R, W / 2), DM = p3(N * G - S1 * .5, R, W * .3);
@@ -1647,6 +1647,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [0, 1.3, 274, 512, 1.05, 'inOut3'],
       [A.out - .1, .9, 270, 510, 1.0, 'inOut3'],
       [A.grey1 - .2, 1.3, 330, 572, 1.22, 'inOut3'],
+      [A.rep - .55, .75, FALLCAM[0], FALLCAM[1], 1.45, 'inOut3'],   // critic fix 1: in on the fall (two levels read 240 px+ at 1080)
       [A.english - .3, .7, 270, 510, 1.0, 'inOut3'],
       [A.push, 1.1, DM[0] + 40, DM[1] - 50, 2.3, 'inOut3'],   // rescue: close on the last nosing (screen scale about 3.1)
       [A.pull, .7, 270, 510, 1.0, 'inOut3'],
@@ -1665,7 +1666,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.land(A.hidden + .1, 330, 2);                                                      // the hidden step's outline
     c({ t: A.out, k: 'swish', d: .3, g: .08, x: 420, r: .3 });
     S.land(A.grey1 + .25, 330, 1); S.land(A.grey2 + .25, 400, 3); S.stamp(A.grey2 + .7, 365);   // swatches, "="
-    S.land(A.find + .3, 380, 1); c({ t: A.find - .16, k: 'tick', g: .04, p: 0, x: 360, synth: true });   // the replayed misstep: just before "fall", never on it
+    c({ t: A.rep + .3, k: 'rustle', d: .2, g: .07, x: 330 }); c({ t: A.find, k: 'snap', g: .16, x: 370 }); c({ t: A.find + .01, k: 'tick', g: .06, p: 0, x: 370, synth: true }); c({ t: A.find + .04, k: 'rustle', d: .3, g: .06, x: 380 });   // critic fix 1: the heel scrapes the nosing, the thud on the impact, the dust
     TR.forEach(function(s, i){ c({ t: A.edge1 + i * .2, k: 'tick', g: .05, p: 6 - i, x: 120 + i * 40, synth: true }); });
     S.land(A.english + .3, 160, 4);
     DT.pencil.S.scratch(A.wipe, .45, 270); S.reveal(A.wipe + .45);
@@ -1677,12 +1678,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     if (A.half > seeEnd + .05) c({ t: A.half, k: 'shimmer', g: .07, x: 300, r: .5 }); else KM.cue({ t: seeEnd + .08, k: 'rustle', d: .25, g: .05, x: 300 });
     DT.pencil.S.scratch(A.loop, .45, 270); c({ t: A.loop, k: 'swish', d: .4, g: .12, x: 270, r: .5 });
     window.HOLDS = [];
-    window.TRANSITIONS = [[0, .6, 'build'], [A.wipe, A.wipe + .45, 'wipe'], [A.half, A.half + .5, 'wipe'], [A.loop, A.loop + .45, 'wipe']];
+    window.TRANSITIONS = [[0, .6, 'build'], [A.find, A.find + .16, 'jolt'], [A.wipe, A.wipe + .45, 'wipe'], [A.half, A.half + .5, 'wipe'], [A.loop, A.loop + .45, 'wipe']];
     var SCORE = DT.score(A.wipe, A.see); SCORE.bed.gain = .46; SCORE.bed.dips = [[A.see - .12, seeEnd + .08, 14]]; PK.publish(SCORE);   // critic final v2: the bed dips 14 dB under the soft last word
     if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(q){ q.t = Math.max(0, +(q.t - .03).toFixed(3)); });   // critic: hits landed a median 20 ms late
   }
   // ---------- the shoe: frame 0 step-out and drop, the walk down the fixed stairs ----------
-  var FOOT = { drop0: .45, drop1: .62 }, WALK = [];
+  var FOOT = { drop0: .45, drop1: .62 }, FALL = { imp: .72 }, WALK = [];
   function walkPlan(){ WALK = []; var t = A.walk + .27; for (var i = 1; i <= N; i++) { WALK.push({ t0: t, land: t + .16, x: TR[Math.min(i, N - 1)].x0 + (i < N ? G * .5 : 0), z: i < N ? TR[i].z : 0 }); t += .21; }
     WALK[N - 1].x = 350; }
   // returns { x, z, rot (deg, + = toe down), sq (sole squash), o (opacity) }
@@ -1696,10 +1697,15 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       var kw = t - FOOT.drop1; if (kw > 0) { rot = -9 * Math.sin(kw * 11) * Math.exp(-kw * 3.6) + .8 * Math.sin(t * 2.3) * cl((kw - .6) / .4); sq = Math.max(0, 1 - kw / .18) * (kw < .18 ? 1 : 0); x = 336 + 2 * Math.exp(-kw * 5) * Math.sin(kw * 20); z = 0; }
       // it leaves after the miss: lifts and walks off the floor's far edge
       var ko = P(t, A.out, A.out + .55); if (ko > 0) { x = mix(336, 372, IO(ko)); z = 8 * Math.sin(Math.PI * ko); o = 1 - IO(P(t, A.out + .15, A.out + .5)); }
-      // rescue: the misstep replays once on "a grey floor" (the drop near 4.5 s), ends on a wobble, then fades as the edges are marked
-      if (t >= A.rep - .3 && t < A.english) { var tr = t - A.rep; var k1r = P(tr, -.12, FOOT.drop0); x = mix(272, 318, E.inOut3(k1r)); z = R + 5 * Math.sin(Math.PI * k1r); rot = 0; sq = 0;
-        var kdr = P(tr, FOOT.drop0, FOOT.drop1); if (kdr > 0) { x = mix(318, 336, kdr); z = R * (1 - kdr * kdr); rot = 12 * Math.sin(Math.PI * Math.min(1, kdr * 1.4)); }
-        var kwr = tr - FOOT.drop1; if (kwr > 0) { rot = -11 * Math.sin(kwr * 10) * Math.exp(-kwr * 2.2); sq = kwr < .18 ? 1 - kwr / .18 : 0; x = 336 + 3 * Math.exp(-kwr * 3) * Math.sin(kwr * 18); z = 0; }
+      // critic fix 1 (11 Dec): line 2's fall is a REAL fall. The shoe steps off the second-last tread expecting the floor, the heel clips the hidden
+      // last nosing, the foot pitches forward (shin 30 deg) and drops two levels to the floor in 0.30 s; impact on the "fall" onset with a camera
+      // jolt and a dust puff; it lands tipped and stays tipped (never upright again) until it fades before line 3
+      if (t >= A.rep - .3 && t < A.english) { var tr = t - A.rep, T4 = TR[N - 2];
+        var ks = P(tr, 0, .3), kc = P(tr, .3, .42), kf = P(tr, .42, FALL.imp), ka = tr - FALL.imp;
+        x = mix(T4.x0 + 14, T4.x1 + 6, E.inOut3(ks)); z = T4.z + 7 * Math.sin(Math.PI * ks); rot = -4 * Math.sin(Math.PI * ks);
+        if (kc > 0) { x = mix(T4.x1 + 6, TR[N - 1].x1 - 14, kc); z = mix(T4.z, T4.z - 8, kc * kc); rot = mix(0, 14, E.inOut3(kc)); }
+        if (kf > 0) { x = mix(TR[N - 1].x1 - 14, 352, kf); z = (T4.z - 8) * (1 - kf * kf); rot = mix(14, 40, kf); }
+        if (ka > 0) { rot = 30 + 10 * Math.exp(-ka * 7) * Math.cos(ka * 26); sq = ka < .16 ? 1 - ka / .16 : 0; x = 352 + 7 * (1 - Math.exp(-ka * 9)); z = .2 * rot; }
         o = IO(P(t, A.rep - .3, A.rep - .05)) * (1 - IO(P(t, A.english - .5, A.english - .15))); }
       // the loop: back to the frame-0 pose
       var kl = P(t, A.loop + .1, A.loop + .5); if (t >= A.loop) { x = 272; z = R; rot = 0; sq = 0; o = IO(kl); }
@@ -1754,7 +1760,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<filter id="fs" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>' +
       '<linearGradient id="keyw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3b6" stop-opacity=".42"/><stop offset=".6" stop-color="#ffe3b6" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="coolw" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#1d3f47" stop-opacity="0"/><stop offset="1" stop-color="#1d3f47" stop-opacity=".34"/></linearGradient>' +
-      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36504d"/><stop offset=".14" stop-color="#1a3130"/><stop offset=".36" stop-color="#091a1b"/><stop offset="1" stop-color="#041011"/></linearGradient>' +
+      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40605c"/><stop offset=".1" stop-color="#32504c"/><stop offset=".3" stop-color="#2a4644"/><stop offset=".55" stop-color="#243e3e"/><stop offset=".8" stop-color="#1f3738"/><stop offset="1" stop-color="#1a3032"/></linearGradient>'   /* critic fix 3 (owner ruling 11 Dec): a lit floor, luma 35-45 to the frame's foot with a long falloff, not a black band */ +
       '<linearGradient id="swp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3ad4b" stop-opacity="0"/><stop offset=".5" stop-color="#e9ce94" stop-opacity=".5"/><stop offset="1" stop-color="#e3ad4b" stop-opacity="0"/></linearGradient>' +
       '<filter id="sb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>' +
       '<clipPath id="fixclip"><rect x="-200" y="0" width="' + f1(Math.max(0, lineX + 200)) + '" height="960"/></clipPath></defs>';
@@ -1770,15 +1776,15 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the ground (rescue, 11 Dec): a floor plane from the model's base to the frame's foot, soft falloff, faint joints that slide with the camera
     var gy0 = p3(0, -SLAB, W + 30)[1]; h += '<rect x="-500" y="' + f1(gy0) + '" width="1540" height="' + f1(1300 - gy0) + '" fill="url(#gnd)"/>';
     h += '<path d="M-500 ' + f1(gy0 + .5) + ' H1040" stroke="#f6dcb4" stroke-width="1" opacity=".18"/>';
-    var gj = ''; [34, 78, 140, 230].forEach(function(dy, i){ gj += 'M-500 ' + f1(gy0 + dy) + ' H1040 '; }); for (var gxx = -460; gxx < 1040; gxx += 120) { var ox = (CAM[0] - 270) * -.15; gj += 'M' + f1(gxx + ox) + ' ' + f1(gy0) + ' L' + f1(gxx + ox - 70) + ' ' + f1(gy0 + 300) + ' '; }
-    h += '<path d="' + gj + '" stroke="#9fb0ae" stroke-width="1" opacity=".12" fill="none"/>';
-    h += '<ellipse cx="' + f1(OX + 230) + '" cy="' + f1(OY + SLAB + 30) + '" rx="330" ry="46" fill="#000" opacity=".42" filter="url(#sb)"/>';
+    var gj = ''; [30, 70, 122, 186, 262, 350, 450].forEach(function(dy, i){ gj += 'M-500 ' + f1(gy0 + dy) + ' H1040 '; }); for (var gxx = -460; gxx < 1040; gxx += 120) { var ox = (CAM[0] - 270) * -.15; gj += 'M' + f1(gxx + ox) + ' ' + f1(gy0) + ' L' + f1(gxx + ox - 120) + ' ' + f1(gy0 + 520) + ' '; }
+    h += '<path d="' + gj + '" stroke="#b4c6c3" stroke-width="1.6" opacity=".11" fill="none"/>';   /* critic fix 3: stone joints 8-10 levels over the floor, down to y 92 % */
+    h += '<ellipse cx="' + f1(OX + 230) + '" cy="' + f1(OY + SLAB + 30) + '" rx="330" ry="46" fill="#000" opacity=".26" filter="url(#sb)"/>';
     // contact shadow (2 layers: a wide ambient, a tight contact) under the model, cast down-right, away from the upper-left key
-    h += '<ellipse cx="' + f1(OX + 210) + '" cy="' + f1(OY + SLAB + 14) + '" rx="250" ry="26" fill="#000" opacity=".38" filter="url(#sb)"/>';
+    h += '<ellipse cx="' + f1(OX + 210) + '" cy="' + f1(OY + SLAB + 14) + '" rx="250" ry="26" fill="#000" opacity=".3" filter="url(#sb)"/>';
     h += poly([p3(LAND + 6, -SLAB, 2), p3(FLX + 4, -SLAB, 2), p3(FLX + 10, -SLAB - 3, 0), p3(LAND + 10, -SLAB - 3, 0)], '#020a0b', ' opacity=".55"');
     // the build (0-0.8 s): the wall rises, the rail draws, the stone grain settles in; the stair mass is there from frame 0 (the fault reads at once)
     var bw = OUT(P(t, 0, .7)), br = OUT(P(t, .25, .9)), bg = P(t, .15, .8);
-    if (t > 2) { var ub = P(t, DUR - .32, DUR - .02); bw = 1 - IO(P(ub, .35, 1)); br = 1 - IO(P(ub, 0, .65)); bg = 1 - IO(P(ub, .2, 1)); }
+    if (t > 2) { var ub = P(t, A.loop + .05, A.loop + .5); bw = 1 - IO(P(ub, .35, 1)); br = 1 - IO(P(ub, 0, .65)); bg = 1 - IO(P(ub, .2, 1)); }
     // the back wall (plaster), stepping down with the flight, with its cap
     var wt = function(x){ return x <= 0 ? N * R : x >= N * G ? (x >= N * G + 24 ? 0 : R * (1 - (x - N * G) / 24)) : N * R - (x / (N * G)) * (N - 1) * R; };
     var WX = [LAND, 0, N * G, N * G + 24, FLX], top = WX.map(function(x){ return p3(x, wt(x) + HW * bw, W); }), base = WX.slice().reverse().map(function(x){ return p3(x, 0, W); });
@@ -1870,13 +1876,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     if (kh > .002) { var L5 = TR[N - 1], hp = quadTop(L5.x0, L5.x1, L5.z, 0, W).concat([]); h += poly(quadRight(L5.x1, L5.z, 0, 0, W), 'none', ' stroke="' + REDT + '" stroke-width="2" stroke-dasharray="5 4" opacity="' + kh.toFixed(3) + '"');
       h += poly(hp, 'rgba(196,94,61,.10)', ' stroke="' + REDT + '" stroke-width="2" stroke-dasharray="5 4" opacity="' + kh.toFixed(3) + '"'); }
     // the impact ticks at the jolt
-    [FOOT.drop1, A.rep + FOOT.drop1].forEach(function(d0){ var ki = P(t, d0, d0 + .4); if (ki > 0 && ki < 1 && t < A.walk) { var ip = p3(336 + 40, 0, W * .42); [[-1, -.4], [0, -1], [1, -.4]].forEach(function(v){ var r1 = 10 + 10 * OUT(ki), r2 = r1 + 8;
+    [[FOOT.drop1, 376, 1], [A.find, 384, 1.5]].forEach(function(q){ var d0 = q[0], ki = P(t, d0, d0 + .4); if (ki > 0 && ki < 1 && t < A.walk) { var ip = p3(q[1], 0, W * .42); [[-1, -.4], [0, -1], [1, -.4]].forEach(function(v){ var r1 = (10 + 10 * OUT(ki)) * q[2], r2 = r1 + 8 * q[2];
       h += '<path d="M' + f1(ip[0] + v[0] * r1) + ' ' + f1(ip[1] + v[1] * r1 - 4) + ' L' + f1(ip[0] + v[0] * r2) + ' ' + f1(ip[1] + v[1] * r2 - 4) + '" stroke="' + REDT + '" stroke-width="2.4" stroke-linecap="round" opacity="' + (1 - ki).toFixed(3) + '"/>'; }); } });
+    // critic fix 1: a dust puff where the fallen shoe hits the floor (soft stone-coloured clouds that roll out along the floor and thin away)
+    var kp = P(t, A.find, A.find + .7); if (kp > 0 && kp < 1 && t < A.english) { var dp = p3(392, 0, W * .42), pf = '';
+      [[-1, .9, 0], [1, 1, .03], [-.55, .7, .05], [.6, .75, .02], [0, .55, .06]].forEach(function(v, i){ var kq = P(kp, v[2], 1), sp = OUT(kq);
+        pf += '<circle cx="' + f1(dp[0] + v[0] * 46 * sp * v[1]) + '" cy="' + f1(dp[1] - 4 - 9 * sp * v[1] - 3 * i % 2) + '" r="' + f1(6 + 14 * sp * v[1]) + '" fill="#e2d6bc" opacity="' + (.72 * (1 - kq) * Math.min(1, kq * 8)).toFixed(3) + '"/>'; });
+      h += '<g filter="url(#fs)">' + pf + '</g>'; }
     // ---------- swatches: "grey stairs" = "grey floor" ----------
     SWH = swatches(t);
     // ---------- 55 mm on the tread and on the riser (in close on the last nosing) ----------
     var km = OUT(P(t, A.fifty, A.fifty + .4)), kmo = 1 - IO(P(t, A.pull - .25, A.pull + .1)), kml = cl((km - .55) / .45) * kmo, km2 = OUT(P(t, A.fifty + .4, A.fifty + .8)), kml2 = cl((km2 - .55) / .45) * kmo;   // the measure draws in over 0.4 s on "fifty", labels after
-    if (km > .002 && kmo > .002) { var L6 = TR[N - 1], dd = W * .3, m = '';
+    if (false && km > .002 && kmo > .002) { var L6 = TR[N - 1], dd = W * .3, m = '';   /* critic fix 2: the 47 px "+|+" mark is replaced by the detail bubble (bubble55) */
       var a3 = p3(L6.x1 - S1, L6.z, dd), b3b = p3(L6.x1, L6.z, dd), yl = a3[1] - 1, ax = a3[0], bx = b3b[0];   /* the dimension sits ON the strip's top face */
       m += '<path d="M' + f1(ax) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(bx) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(ax - 12) + ' ' + f1(yl) + ' H' + f1(bx + 12) + '" stroke="' + INK + '" stroke-width="1" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>';
       var ah = cl((km - .5) / .3) * kmo; m += '<path d="M' + f1(ax) + ' ' + f1(yl) + ' l-7 -3 v6 Z M' + f1(bx) + ' ' + f1(yl) + ' l7 -3 v6 Z" fill="' + INK + '" opacity="' + ah.toFixed(3) + '"/>';
@@ -1921,11 +1932,15 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the end hold keeps drifting in (about 6 %) toward the lit flight until the loop move takes it home
     var ke = P(t, A.swap + .8, A.loop - .1) * (1 - IO(P(t, A.loop - .2, A.loop + .35))); c[2] *= 1 + .06 * ke; c[0] += 14 * ke; c[1] += 8 * ke;
     c[0] += dx + d2; c[1] += dx * .32;
+    // critic fix 1: a 3-frame camera jolt on the fall's impact (about 11 px at 1080 on the impact frame), declared in TRANSITIONS
+    var kj = t - A.find; if (kj > 0 && kj < .16) c[1] += 5.6 * Math.sin(kj * 40 + 1.2) * Math.exp(-kj * 20) / c[2];
     var hw = IO(P(t, A.grey1 - .6, A.grey1 - .1)) * (1 - IO(P(t, A.swap + .3, A.swap + .9)));
+    var hkv = Math.max(1 - IO(P(t, A.grey1 - .2, A.grey1 + .15)), IO(P(t, A.loop - .2, A.loop + .35)));
+    if (hkv > 0) { var mk0 = topY(c); if (mk0 < HKB) c[1] -= hkv * (HKB - mk0) / c[2]; }   /* critic fix 6: the bigger "looks like" keeps the stair top clear of the hook */
     if (hw > 0) { var hb = HB + 16 * IO(P(t, A.fifty - .45, A.fifty - .05)) * (1 - IO(P(t, A.pull + .75, A.pull + 1.15))), my = topY(c); if (my < hb) c[1] -= hw * (hb - my) / c[2]; }
     return c; }
   // the highest point of the set (wall cap and rail) on screen between x 0 and 540
-  var HB = 284;
+  var HB = 284, HKB = 326;
   function topY(c){ var wt = function(x){ return x <= 0 ? N * R : x >= N * G ? (x >= N * G + 24 ? 0 : R * (1 - (x - N * G) / 24)) : N * R - (x / (N * G)) * (N - 1) * R; };
     var pts = [LAND, 0, N * G, N * G + 24, FLX].map(function(x){ return p3(x, wt(x) + HW, W); }), rl = [p3(-10, N * R + 32, W - 8), p3(N * G - 6, R + 32, W - 8)];
     var sc = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; }, m = 9999;
@@ -1949,16 +1964,60 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function headline(t){ var c = CAM, sp = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; };
     var L = [[A.grey1 + .05, A.edge1 - .12, 'Grey on grey.', REDT, 92], [A.edge1 - .12, A.english - .05, 'No edge.', REDT, 104], [A.english - .05, A.bright, "England\u2019s rule.", CREAM, 84], [A.bright, A.fifty - .05, 'Contrast.', SAF, 104],
       [A.fifty - .05, A.pull + .75, '55 mm', SAF, 132], [A.pull + .75, A.swap + .3, 'Add one.', SAF, 104]], h = '', sc = 0;
-    L.forEach(function(l){ var ki = OUT(P(t, l[0], l[0] + .3)), ko = IO(P(t, l[1] - .2, l[1])), o = ki * (1 - ko); sc = Math.max(sc, o); if (o <= .002) return;
+    L.forEach(function(l, li){ var ki = li ? OUT(P(t, l[0] - .08, l[0] + .22)) : OUT(P(t, l[0], l[0] + .3)), ko = IO(P(t, l[1] - .2, l[1] - .02)), o = ki * (1 - ko);   /* critic fix 5: in sequence, no empty slot */ sc = Math.max(sc, o); if (o <= .002) return;
       h += '<text x="49" y="' + f1(224 - 12 * (1 - ki) - 10 * ko) + '" font-family="Instrument Serif, serif" font-style="italic" font-size="' + l[4] + '" letter-spacing="-2" fill="' + l[3] + '" opacity="' + o.toFixed(3) + '">' + l[2] + '</text>';
-      if (l[2] === '55 mm') { var L6 = TR[N - 1], d0 = sp(p3(L6.x1 - S1 * .5, L6.z, W * .3)), kl = OUT(P(t, A.fifty + .25, A.fifty + .6)) * (1 - IO(P(t, A.pull - .3, A.pull))), y0 = 246, y1 = d0[1] - 12, yy = mix(y0, y1, kl);
+      if (false && l[2] === '55 mm') { var L6 = TR[N - 1], d0 = sp(p3(L6.x1 - S1 * .5, L6.z, W * .3)), kl = OUT(P(t, A.fifty + .25, A.fifty + .6)) * (1 - IO(P(t, A.pull - .3, A.pull))), y0 = 246, y1 = d0[1] - 12, yy = mix(y0, y1, kl);
         if (kl > .002) h += '<path d="M159 ' + y0 + ' C159 ' + f1(y0 + 60) + ' ' + f1(d0[0]) + ' ' + f1(y1 - 80) + ' ' + f1(d0[0]) + ' ' + f1(y1) + '" stroke="' + SAF + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - kl).toFixed(3) + '"/>' + '<circle cx="159" cy="' + y0 + '" r="3.5" fill="' + SAF + '" opacity="' + kl.toFixed(3) + '"/>'; } });
     if (sc > .002) h = '<defs><linearGradient id="kscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071718" stop-opacity=".85"/><stop offset=".7" stop-color="#071718" stop-opacity=".55"/><stop offset="1" stop-color="#071718" stop-opacity="0"/></linearGradient></defs>' +
       '<rect x="0" y="0" width="540" height="' + f1(330 + 60 * cl((c[2] - 1.5) / 1.5)) + '" fill="url(#kscr)" opacity="' + sc.toFixed(3) + '"/>' + (c[2] > 1.5 ? '<rect x="0" y="0" width="540" height="300" fill="url(#kscr)" opacity="' + (sc * cl((c[2] - 1.5) / 1.2)).toFixed(3) + '"/>' : '') + h;   /* in close, a deeper scrim keeps the number on dark */
-    return h; }
+    return h + bubble55(t, sp); }
+  // critic fix 2 (11 Dec): the 55 mm is SHOWN. A detail bubble (an architect's section of the last nosing) grows out of the nosing on "fifty":
+  // the saffron strip wraps the stone edge as an L, each leg 55 mm (184 px at 1080), with a dimension on each leg (3 css px line, 20 css px
+  // arrowheads, ticks 92 css px apart) and its own 30 css px "55 mm" tag beside it; a light runs along the strip on "wide"; it folds back into
+  // the nosing on the pull
+  function bubble55(t, sp){ var k0 = A.fifty + .02, kin = E.back(P(t, k0 + .15, k0 + .75), 1.3), kout = IO(P(t, A.pull - .4, A.pull - .02)), kl = OUT(P(t, k0, k0 + .3)) * (1 - kout);
+    if (kl <= .002 && kin <= .002) return '';
+    var L6 = TR[N - 1], np = sp(p3(L6.x1, L6.z, W * .3)), BX = 330, BY = 452, BR = 160, sc = Math.max(.001, kin * (1 - kout)), cx = mix(np[0], BX, sc), cy = mix(np[1], BY, sc);
+    var br = 1 + .008 * Math.sin(2 * Math.PI * (t - k0) / 2.2), h = '';
+    // the leader: from a saffron ring on the nosing to the bubble's rim
+    var ang = Math.atan2(np[1] - cy, np[0] - cx), ex = cx + Math.cos(ang) * BR * sc, ey = cy + Math.sin(ang) * BR * sc, lx = mix(np[0], ex, kl), ly = mix(np[1], ey, kl);
+    h += '<circle cx="' + f1(np[0]) + '" cy="' + f1(np[1]) + '" r="' + f1(9 * Math.min(1, kl * 2)) + '" fill="none" stroke="' + SAF + '" stroke-width="3" opacity="' + Math.min(1, kl * 2).toFixed(3) + '"/>';
+    h += '<path d="M' + f1(np[0] + Math.cos(Math.PI + ang) * 9) + ' ' + f1(np[1] + Math.sin(Math.PI + ang) * 9) + ' L' + f1(lx) + ' ' + f1(ly) + '" stroke="' + SAF + '" stroke-width="3" stroke-linecap="round" opacity="' + Math.min(1, kl * 2).toFixed(3) + '"/>';
+    if (sc <= .01) return h;
+    var g = '<g transform="translate(' + f1(cx) + ' ' + f1(cy) + ') scale(' + (sc * br).toFixed(4) + ')">';
+    g += '<defs><clipPath id="bclip"><circle cx="0" cy="0" r="' + BR + '"/></clipPath><linearGradient id="bstone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8185"/><stop offset="1" stop-color="#2f4d52"/></linearGradient>' +
+      '<linearGradient id="bstrip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + SAFL + '"/><stop offset=".45" stop-color="' + SAF + '"/><stop offset="1" stop-color="#c8913a"/></linearGradient></defs>';
+    g += '<circle cx="4" cy="10" r="' + (BR + 4) + '" fill="#000" opacity=".4" filter="url(#sb)"/><circle cx="0" cy="0" r="' + BR + '" fill="#0c1b1b"/>';
+    // the section: stone below the tread line and left of the riser face, a tan tread top, the strip as an L on the corner
+    var QX = -10, QY = 2, LG = 92, TH = 9, sec = '';
+    sec += '<path d="M-200 ' + QY + ' H' + QX + ' V200 H-200 Z" fill="url(#bstone)"/>';
+    sec += '<path d="M-200 ' + QY + ' H' + QX + '" stroke="#b3a283" stroke-width="5"/><path d="M' + QX + ' ' + QY + ' V200" stroke="#7d9a9c" stroke-width="2"/>';
+    for (var gi = 0; gi < 26; gi++) sec += '<circle cx="' + f1(QX - 8 - rnd(gi + 700) * 150) + '" cy="' + f1(QY + 10 + rnd(gi + 800) * 160) + '" r="' + f1(1 + rnd(gi + 900) * 1.4) + '" fill="#cdbd9c" opacity=".35"/>';
+    sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + ' H' + QX + ' V' + QY + ' H' + (QX - LG + TH) + ' Z" fill="url(#bstrip)"/>';
+    sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH + .8) + ' H' + (QX + TH - .8) + ' V' + (QY - TH + LG) + '" stroke="#fff4d8" stroke-width="1.6" fill="none" opacity=".9"/>';
+    var sw = P(t, A.wide - .1, A.wide + .6); if (sw > 0 && sw < 1) { var sp2 = mix(-LG, LG, IO(sw)); sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + '" stroke="#fffaf0" stroke-width="' + TH + '" fill="none" pathLength="' + (2 * LG) + '" stroke-dasharray="26 ' + (4 * LG) + '" stroke-dashoffset="' + f1(-(sp2 + LG) + 13) + '" opacity="' + (.75 * Math.sin(Math.PI * sw)).toFixed(3) + '"/>'; }
+    g += '<g clip-path="url(#bclip)">' + sec + '</g>';
+    // the two dimensions, each with its tag
+    var CR = CREAM, dA = OUT(P(t, k0 + .62, k0 + .98)) * (1 - kout), tA = OUT(P(t, k0 + .82, k0 + 1.1)) * (1 - kout), dB = OUT(P(t, k0 + .95, k0 + 1.3)) * (1 - kout), tB = OUT(P(t, k0 + 1.12, k0 + 1.42)) * (1 - kout);
+    var ax0 = QX - LG + TH, ax1 = QX + TH, ay = QY - TH - 34, am = (ax0 + ax1) / 2, ah = 20, aw = 7;
+    if (dA > .002) { var e0 = mix(am, ax0, dA), e1 = mix(am, ax1, dA);
+      g += '<path d="M' + ax0 + ' ' + (QY - TH - 6) + ' V' + (ay - 12) + ' M' + ax1 + ' ' + (QY - TH - 6) + ' V' + (ay - 12) + '" stroke="' + CR + '" stroke-width="2" opacity="' + dA.toFixed(3) + '"/>';
+      g += '<path d="M' + f1(e0 + ah) + ' ' + ay + ' H' + f1(e1 - ah) + '" stroke="' + CR + '" stroke-width="3"/><path d="M' + f1(e0) + ' ' + ay + ' l' + ah + ' -' + aw + ' v' + (2 * aw) + ' Z M' + f1(e1) + ' ' + ay + ' l-' + ah + ' -' + aw + ' v' + (2 * aw) + ' Z" fill="' + CR + '" opacity="' + Math.min(1, dA * 1.5).toFixed(3) + '"/>'; }
+    if (tA > .002) g += '<text x="' + am + '" y="' + f1(ay - 14 + 6 * (1 - tA)) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="30" fill="' + SAF + '" opacity="' + tA.toFixed(3) + '">55 mm</text>';
+    var bx = QX + TH + 34, by0 = QY - TH, by1 = QY - TH + LG, bm = (by0 + by1) / 2;
+    if (dB > .002) { var f0 = mix(bm, by0, dB), f2 = mix(bm, by1, dB);
+      g += '<path d="M' + (QX + TH + 6) + ' ' + by0 + ' H' + (bx + 12) + ' M' + (QX + TH + 6) + ' ' + by1 + ' H' + (bx + 12) + '" stroke="' + CR + '" stroke-width="2" opacity="' + dB.toFixed(3) + '"/>';
+      g += '<path d="M' + bx + ' ' + f1(f0 + ah) + ' V' + f1(f2 - ah) + '" stroke="' + CR + '" stroke-width="3"/><path d="M' + bx + ' ' + f1(f0) + ' l-' + aw + ' ' + ah + ' h' + (2 * aw) + ' Z M' + bx + ' ' + f1(f2) + ' l-' + aw + ' -' + ah + ' h' + (2 * aw) + ' Z" fill="' + CR + '" opacity="' + Math.min(1, dB * 1.5).toFixed(3) + '"/>'; }
+    if (tB > .002) g += '<text x="' + (bx + 16 - 6 * (1 - tB)) + '" y="' + (bm + 10) + '" font-family="Inter Tight, sans-serif" font-weight="700" font-size="30" fill="' + SAF + '" opacity="' + tB.toFixed(3) + '">55 mm</text>';
+    g += '<circle cx="0" cy="0" r="' + BR + '" fill="none" stroke="' + CR + '" stroke-width="3"/><circle cx="0" cy="0" r="' + (BR - 7) + '" fill="none" stroke="' + SAF + '" stroke-width="1" opacity=".45"/>';
+    return h + g + '</g>'; }
   function motes(t, c){ var s = ''; for (var m = 0; m < 9; m++) { var y0 = 420 + rnd(m + 300) * 420, x0 = 20 + rnd(m + 400) * 500, yy = y0 - 8 * t, xx = x0 + 6 * Math.sin(t * .5 + m) - (c[0] - 270) * .9 * c[2];
       yy = ((yy - 330) % 520 + 520) % 520 + 330; if (yy > 700) continue; s += '<circle cx="' + f1(xx) + '" cy="' + f1(yy - (c[1] - 500) * .9 * c[2]) + '" r="' + f1(1.1 + rnd(m + 500) * 1.1) + '" fill="' + WARM + '" opacity="' + (.18 + .08 * Math.sin(t + m)).toFixed(3) + '"/>'; }
-    $('motes').innerHTML = s + SWH; }
+    // depth at the frame's edges (critic fix 3 kept H4): the floor is lit to y 92 %, then a short falloff to near-black in the last 6 %, and a soft dark top edge
+    var vg = '<defs><linearGradient id="vgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030e0f" stop-opacity="0"/><stop offset=".55" stop-color="#030e0f" stop-opacity=".82"/><stop offset="1" stop-color="#020a0b" stop-opacity=".96"/></linearGradient>' +
+      '<linearGradient id="vgt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020a0b" stop-opacity=".9"/><stop offset="1" stop-color="#030e0f" stop-opacity="0"/></linearGradient></defs>' +
+      '<rect x="-10" y="886" width="560" height="80" fill="url(#vgb)"/><rect x="-10" y="-6" width="560" height="76" fill="url(#vgt)"/>';
+    $('motes').innerHTML = vg + s + SWH; }
   function heads(t){
     // the hook (sentence 1 is on screen from frame 0); "missing" swells on its word; at the swap it lifts away and the end line rises in its place
     var out = IO(P(t, A.swap, A.swap + .3)), back = IO(P(t, A.loop + .2, A.loop + .4)), ho = t >= A.loop ? back : 1 - out;
@@ -1977,7 +2036,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     EL.doc.style.left = Math.round(sx) + 'px'; EL.doc.style.top = Math.round(sy) + 'px';   /* screen space, whole pixels: no sub-pixel shimmer on the type */ EL.doc.style.opacity = (cl(dk * 2) * (1 - dout)).toFixed(3);
     EL.doc.style.transform = 'none'; EL.doc.style.visibility = dk > 0 && dout < 1 ? 'visible' : 'hidden';
   }
-  var CAM = [270, 526, 1.14];
+  var CAM = [270, 526, 1.14], FALLCAM = [338, 618];
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); if (!WALK.length || WALK._a !== A.walk) { walkPlan(); WALK._a = A.walk; }
     var c = cam(t); CAM = c; var w = $('world'); w.style.transformOrigin = '0 0';
