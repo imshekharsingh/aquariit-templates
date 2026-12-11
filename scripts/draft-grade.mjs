@@ -5,6 +5,8 @@
 // STATUS (12 Dec 2026): gut 8 or better = "Waiting for you" (the client sees Good / Not yet and gets ONE push); below 8 = "Sent back by owner chat" (the app shows the verdict and weak points and "draft #n+1 in progress"; no push).
 // --status overrides; with neither, the draft is "waiting". (the draft must be in the app first). Re-running replaces the grade. Auth like draft-upload.mjs (the session's proxy; STAGE_KEY in a workflow). Prints one line.
 import { spawnSync } from 'node:child_process';
+// --checks <file.json> (11 Dec 2026): the draft's CHECKLIST for the client; handed to scripts/draft-checks.mjs (same auth), see design/draft-check.md
+if (process.argv.includes('--checks')) { const c = spawnSync(process.execPath, [new URL('./draft-checks.mjs', import.meta.url).pathname, ...process.argv.slice(2)], { stdio: 'inherit' }); process.exit(c.status ?? 1); }
 const a = process.argv.slice(2), opt = (k) => { const i = a.indexOf('--' + k); return i >= 0 ? a[i + 1] : undefined; };
 const [reel, n] = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1].startsWith('--')));
 if (!/^showreel-[a-z0-9-]{1,60}$/.test(reel || '') || !/^\d{1,3}$/.test(n || '') || !/^\d{1,2}\/(78|81)$/.test(opt('score') || '') || !opt('verdict') || (opt('status') !== undefined && !/^(waiting|sent-back)$/.test(opt('status')))) { console.error('Usage: node scripts/draft-grade.mjs <reel> <n> --score 61/78 --verdict "one line" --weak "a|b|c" [--gut 7/10] [--status waiting|sent-back] [--sections "Core 8/10|Layout 20/27"]'); process.exit(2); }

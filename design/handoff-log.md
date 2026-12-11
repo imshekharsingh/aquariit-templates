@@ -3590,3 +3590,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
   the speed and strobes; move objects while the camera holds, or off frame; (3) fine high-contrast detail (contacts) and fast 2.6x camera moves need 1.0 s+;
   (4) stash-pop onto a moved main can leave conflict markers: check for them before committing; (5) for objects, model them as solids with real proportions
   early; a flat profile never reads as the product.
+
+## 11 Dec 2026 - draft checklist in the app (tooling; owner chat small job, cap $8)
+- Client: "specific questions should be part of draft action in app ... a checklist and input boxes". Per-draft CHECKLIST under the draft video: `node scripts/draft-checks.mjs <reel> <n> --checks <file.json>` (or draft-grade.mjs --checks) -> Worker POST /api/drafts/checks (STAGE_KEY, validated: ids, kinds fixed|yesno|choice|text, max 20, text 300) -> R2 drafts/<reel>-d<n>.checks.json; GET /api/drafts?reel= returns `checks` on the draft.
+- App: rChecks() in templates/index.html: Good / Not yet, one card per question (large buttons, optional details box), ONE Send. One Feedback item: line 1 unchanged, then `CHECK <id>: <answer> - <details>` lines (draftCheckText, trimmed under 2000 chars). No checks file = old block unchanged. sw.js v40. Probe forwards feedback text verbatim (probe-feedback returns the body), no probe change.
+- Tests: app-draft-test.mjs (composer, regex, API, page); 360 px screenshots review/draft-checklist-360-dark.png and -light.png (Playwright, no horizontal scroll).

@@ -1255,6 +1255,7 @@ async function stillsApi(request, env, p) {
 // POST /api/drafts/upload?reel=<name> (STAGE_KEY, body = the MP4, at most 40 MB) numbers it (the next free n); no push yet: POST /api/drafts/grade sends the "draft" push only when the status is waiting (gut 8/10 or better);
 // GET /api/drafts?reel=<name> (signed in) lists that reel's drafts newest first; GET /api/drafts (no reel) lists the newest draft of each reel from the last 5 days.
 const DRAFT_MAX = 40 * 1048576, DRAFT_KEY = /^drafts\/(showreel-[a-z0-9-]{1,60})-d(\d{1,3})\.mp4$/, DRAFT_REEL = /^showreel-[a-z0-9-]{1,60}$/;
+const CHECK_KINDS = ['fixed', 'yesno', 'choice', 'text'];
 const draftRow = (o) => { const m = DRAFT_KEY.exec(o.key); return m ? { reel: m[1], n: +m[2], video: `/reels/${o.key}?v=${o.uploaded.getTime()}`, at: o.uploaded.toISOString(), mb: Math.round(o.size / 104857.6) / 10 } : null; };
 async function draftsApi(request, env, p, url) {
   if (!env.REELS) return jres({ error: 'no-store' }, 503);
@@ -1263,7 +1264,8 @@ async function draftsApi(request, env, p, url) {
     if (reel && !DRAFT_REEL.test(reel)) return jres({ error: 'bad-request' }, 400);
     const all = (await listAll(env.REELS, 'drafts/' + (reel ? reel + '-d' : ''))).map(draftRow).filter(Boolean);
     if (reel) { const mine = all.filter((d) => d.reel === reel).sort((a, b) => b.n - a.n);
-      await Promise.all(mine.map(async (d) => { try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ } }));
+      await Promise.all(mine.map(async (d) => { try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ }
+        try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.checks.json`); if (o) { const c = await o.json(); if (c && Array.isArray(c.items) && c.items.length) d.checks = c.items; } } catch { /* no checklist */ } }));   // the owner chat's checklist for this draft (11 Dec 2026)
       return jres({ drafts: mine }); }
     const newest = new Map(); for (const d of all) if (Date.now() - Date.parse(d.at) < 5 * 864e5 && (!newest.has(d.reel) || newest.get(d.reel).n < d.n)) newest.set(d.reel, d);
     const list = [...newest.values()].sort((a, b) => (a.at < b.at ? 1 : -1));
@@ -1278,6 +1280,22 @@ async function draftsApi(request, env, p, url) {
     await env.REELS.put(`drafts/${reel}-d${n}.mp4`, buf, { httpMetadata: { contentType: 'video/mp4' } });
     const push = { skipped: 'waits-for-grade' };   // the push goes out with the grade, and only for "Waiting for you" (12 Dec 2026)
     return jres({ ok: true, reel, n, mb: Math.round(buf.length / 104857.6) / 10, push });
+  }
+  if (request.method === 'POST' && p === '/api/drafts/checks') {   // STAGE_KEY only: the per-draft CHECKLIST shown under the video (11 Dec 2026; design/draft-check.md). Items {id, kind: fixed|yesno|choice|text, text, options?}; at most 20, text 300
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    const n = b && Number(b.n), r = b && typeof b.reel === 'string' ? b.reel.trim() : '';
+    if (!DRAFT_REEL.test(r) || !Number.isInteger(n) || n < 1 || !Array.isArray(b.items) || b.items.length > 20) return jres({ error: 'bad-request', need: 'reel, n, items (at most 20)' }, 400);
+    const items = [], ids = new Set();
+    for (const x of b.items) {
+      const id = x && typeof x.id === 'string' ? x.id.trim() : '', text = x && typeof x.text === 'string' ? x.text.trim() : '';
+      if (!/^[a-z0-9][a-z0-9-]{0,39}$/i.test(id) || ids.has(id) || !CHECK_KINDS.includes(x.kind) || !text || text.length > 300) return jres({ error: 'bad-request', need: 'items with a unique id (letters, digits, -), kind fixed|yesno|choice|text and text up to 300 characters', at: id || null }, 400);
+      ids.add(id); const it = { id, kind: x.kind, text };
+      if (x.kind === 'choice') { const o = (Array.isArray(x.options) ? x.options : []).map((v) => (typeof v === 'string' ? v.trim() : '')); if (o.length < 2 || o.length > 6 || o.some((v) => !v || v.length > 60)) return jres({ error: 'bad-request', need: 'a choice has 2 to 6 options of up to 60 characters', at: id }, 400); it.options = o; }
+      items.push(it);
+    }
+    if (!(await env.REELS.head(`drafts/${r}-d${n}.mp4`))) return jres({ error: 'no-such-draft' }, 404);
+    await env.REELS.put(`drafts/${r}-d${n}.checks.json`, JSON.stringify({ items, at: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json' } });
+    return jres({ ok: true, reel: r, n, items: items.length });
   }
   if (request.method === 'POST' && p === '/api/drafts/grade') {   // STAGE_KEY only: the owner chat's grade of draft <n>, shown under the video (11 Dec 2026)
     let b = null; try { b = await request.json(); } catch { /* below */ }
@@ -1459,7 +1477,7 @@ export default {
     const signedIn = await authed(request, env);
     if (p === '/api/probe-feedback') return (await stageKeyOk(request, env)) ? probeFeedbackApi(request, env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only, read-only
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
-    if ((p === '/api/drafts/upload' || p === '/api/drafts/grade') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
+    if ((p === '/api/drafts/upload' || p === '/api/drafts/grade' || p === '/api/drafts/checks') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
