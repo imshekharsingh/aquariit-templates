@@ -3701,3 +3701,4 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
   rules R42-1..5), stills and 100 % crops in review/refs/ref-42/. Lesson: a screen recording maps to 1080 by the reel area (1206x2144 from y 200);
   the 1 fps sheets miss every burst and word switch, the 30 fps "seq" frames show them.
 - Ref 42 graded: 43/81 (26 FAIL, 12 n/a), gut 7/10 against lazy-v3; review/refs/ref-42/grade.md, plus 1 fps sheets and 4 full-res frames.
+- Ref 43 studied and graded watch-first: feel 6/10 (anchors Ref 42 = 9, lazy-v3 = 8), 6 real-speed defects, bar 34/81; review/refs/ref-43/. Refs check: no reference lost; the app hides studied/used refs older than 2 days (index.html, owner rule 23 Nov).

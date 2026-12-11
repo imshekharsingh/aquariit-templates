@@ -596,3 +596,14 @@ is followed by a reaction (burst, ripple, halo); small UI that really works (typ
 **Do not copy.** The Claude name, logo, mascot, its sunburst tile, its orange/indigo pairing as a whole look, the app icons, the UI mock-ups,
 the creator's script, voice, CTA ("comment APPS") or the 10-apps end card. No frames of it in any reel. Our accent stays our channel's
 (web/tech/c3 palettes); a reel that reads as "the same video with our words" fails. Real brand names only as text on @techin20sec.
+
+## Ref 43 · 11 Dec 2026 · owner upload (app References 43): "7 GitHub repos that turn Claude into a real motion designer" (42.8 s, watched first)
+Graded the client's corrected way: feel at phone speed first (anchors Ref 42 = 9/10, 65-lazy-v3 = 8/10), then only the defects visible at real speed,
+then the 81 points as secondary. **Feel 6/10; 6 real-speed defects (3 serious); bar 34/81.** Full grade, crops, strips and frames: review/refs/ref-43/.
+Lab: 2.13 picture actions/s, still share 38 %, 15 gaps over 1 s (longest 2.4 s), 14 cuts/min, overshoot 10 %, sync 30 % within 80 ms, no word captions.
+Look: three worlds (a misty lake photo with a light ring, a dark navy studio, white paper cards on a grid), each switched by a blurred whip or a white fade.
+Take: T43-1 directional motion blur on fast arrivals and exits (3-6 frames, never on text being read); T43-2 a number-first hook (one numeral about
+250 px at 1080 in a selection box with corner handles, the label 0.3 s later); T43-3 a grid fill of 12 tiles in 0.6 s (50 ms stagger); T43-4 a working
+object in every hold (a turning wireframe cube with a moving keyframe playhead).
+Avoid (it loses here): three looks in one reel, labels under 36 px, content under the platform's button column, a logo over the app header, a white flash
+between sections, holds over 1.5 s. Never copy: the repo names and logos as a look, the tool outputs in its tiles, its script or its "comment MOTION" CTA.
