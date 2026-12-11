@@ -3,11 +3,11 @@
 WAIVED: HUE (owner chat session_01AYvWRhykdyMDYDGccKVe5a, 11 Dec: same reason as 66-focus; the locked web floor (W-F) sets a sand hero, so the main hue repeats; this reel's own accent, the focus-blue tags and pulse with terracotta on the fault, must carry it. HARMONY must still pass.)
 
 IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with five sand question rows.
-STEP: draft #1 FAIL (PACE line 2, CALM 5.3 %); draft #2 (the one retry) prepared, waiting for the owner chat's go.
-NEXT: draft #2 into the app, then stop for the owner chat's grade.
+STEP: draft #1 in the app (CI draft 2, run 48771660929, PASS 80e5f0e1; postOn 2026-12-13, hidden): waiting for the owner chat's grade and the client (Good / Not yet).
+NEXT: owner chat grades draft #1 (anchor strip review-tmp: run node scripts/qa/anchor-strip.mjs showreel-67-faq#1); client reacts. Open before the render: N14 +7.0 dB (rule 6.5, report only on the draft), FLICKER WARN 9.03-9.23 s (the tag flights).
 TRIED AND REJECTED: line 2 "Open a few, and you lose your place." (draft #1 read it at 4.94 w/s: a run of short words at the start) | the swap that folds an answer far above the opened one (every row between shifts: OQA CALM) | hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1
 ## LOCKED
 - 1. Script (owner chat OK 11 Dec, line 1 shortened by the owner chat): "Each answer you open here stays open. The page keeps growing, and your question slides out of sight. (draft #2; was "Open a few, and you lose your place.") Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript."
 - 2. Hero: the big help card (84 % of the width), problem on frame 0: one answer open, the finger opening a second (owner chat 11 Dec: "big, clear, the problem visible on frame 0").
@@ -44,3 +44,8 @@ DRAFT 1: FAIL 7e14c5ac PACE: "Open a few, and you lose your place." 4.94 words/s
 - voice.at re-pinned from draft #1's measured lines (recogniser lag 0.38-0.57 s per line): 0.4 / 3.19 / 7.26 / 10.35 / 13.84; pauses planned 1.1 / 1.1 / 1.45 / 1.1, about 2.6 w/s overall, last word about 2 s before the end.
 - CALM: ripple 12-30 px at half strength, camera moves to 0.982 and 0.98-0.988, badge pop 5 %, answer panels 26 px (18 px text), the code pill flows out of the title it replaces (short travel), smaller camera moves (all in the pauses), smaller ripple, quicker headline crossfades, the swaps after the fix fold the neighbouring row only, line 5 one tap (the loop moves no row). Local preview 4.5 % (owner chat: aim at 4.5 or lower) (draft #1's preview read 5.0 for a draft 5.3).
 - Headline 2 "Your question? Gone." (the voice no longer says "lose your place").
+
+## Draft 2 (builder, 11 Dec, run 48771660929, branch claude/web-67-faq-d2-calm; owner chat go, the one retry)
+DRAFT 2: PASS 80e5f0e1: PACE 42 words in 16.1 s = 2.60 words/s; sentences 3.12 / 3.72 / 4.12 / 3.51 / 3.98 words/s; ENDING (last word 2.1 s before the end), STRAY, LOUD -14.0 LUFS, SOUND, EDGES, HARMONY (H4 0.85, H6 0.66), BULK 0 px, SPREAD 1 %, DEMO, BLACKBG, POP, VARIETY 28 %, NUMBERS, DEAD, CALM (median 3.1 %, mean 4.9 %), MUTE (the fix moves 22.2 %), SCRIPT, N4 100 %, N7. WARN: HUE (waived), FOCUS, FLICKER (3.80-4.00 s 4.6; 9.03-9.23 s 12.8, during the tag flights; 9.93 s 7.1), N14 +7.0 dB (rule 6.5; OWNERCHECK FAIL, report only on the draft), N5 13 %. In the app: "draft #1 of showreel-67-faq is in the app" (push waits for the grade).
+- Builder's own look (anchor-strip.mjs on the draft MP4): ALIVE HOLD LIFE PASS (hero core still 0.60 s at most), ALIVE ENTRANCE INFO 3 instant appearances (8.33 s, 11.53 s, 17.6 s: headline swaps and the code typing); the 3 fps sheet shows a visible change every frame step. The longest calm stretch is the "No JavaScript." hold (about 2.5 s: the sweep, tags idle, the finger hover). Not graded by me (the owner chat grades).
+- Before the render: N14 (+7.0 dB) and the FLICKER peak at 9.03-9.23 s need a look (the five tags fly 0.14 s apart).
