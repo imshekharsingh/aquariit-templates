@@ -1,5 +1,5 @@
 # Review: showreel-c3-last-step (c3, postOn 2026-12-11 postAt 14:00 IST)
-WAIVED: LOOK (owner chat 11 Dec: floor band lifted so the bottom of the frame is not an empty band; HARMONY must still pass)
+WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches the floor grey on purpose, so 'grey on grey' reads; HARMONY must still pass)
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
