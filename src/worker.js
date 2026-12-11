@@ -1144,9 +1144,9 @@ async function journey(env) {
 // The repo is public, so nothing goes to the GitHub releases any more. v/<name> = MP4 and review PNG (an R2 lifecycle rule deletes them
 // 15 days after upload), c/<name> = cover, config json and the minutes meter (kept). Range requests are answered so phones can seek.
 // /api/showreels lists a reel while its MP4 or its cover is there: after 15 days only the cover (and the post text) remain.
-const REEL = /^\/reels\/((?:study\/|ver\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026)
+const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026)
 const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg', json: 'application/json; charset=utf-8', png: 'image/png' };
-const reelKey = (name) => (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
+const reelKey = (name) => name.startsWith('drafts/') ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
 async function listAll(bucket, prefix) {
   const out = [];
   let cursor;
@@ -1238,6 +1238,37 @@ async function stillsApi(request, env, p) {
   const body = { stills: out };
   if (cache) { try { await cache.put(ck, new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=120' } })); } catch { /* no cache */ } }
   return jres(body);
+}
+// ---- Draft video in the app (owner chat, 11 Dec 2026): the Draft workflow's 540x960 MP4 (real voice and sound) goes to the private R2 bucket under
+// drafts/<reel>-d<n>.mp4 and shows on the reel's page with Good / Not yet; each tap is a Feedback item "DRAFT <name> #<n>: Good" or "... Not yet: <note>".
+// POST /api/drafts/upload?reel=<name> (STAGE_KEY, body = the MP4, at most 40 MB) numbers it (the next free n) and sends the "draft" push;
+// GET /api/drafts?reel=<name> (signed in) lists that reel's drafts newest first; GET /api/drafts (no reel) lists the newest draft of each reel from the last 5 days.
+const DRAFT_MAX = 40 * 1048576, DRAFT_KEY = /^drafts\/(showreel-[a-z0-9-]{1,60})-d(\d{1,3})\.mp4$/, DRAFT_REEL = /^showreel-[a-z0-9-]{1,60}$/;
+const draftRow = (o) => { const m = DRAFT_KEY.exec(o.key); return m ? { reel: m[1], n: +m[2], video: `/reels/${o.key}?v=${o.uploaded.getTime()}`, at: o.uploaded.toISOString(), mb: Math.round(o.size / 104857.6) / 10 } : null; };
+async function draftsApi(request, env, p, url) {
+  if (!env.REELS) return jres({ error: 'no-store' }, 503);
+  const reel = (url.searchParams.get('reel') || '').trim();
+  if (request.method === 'GET' && p === '/api/drafts') {
+    if (reel && !DRAFT_REEL.test(reel)) return jres({ error: 'bad-request' }, 400);
+    const all = (await listAll(env.REELS, 'drafts/' + (reel ? reel + '-d' : ''))).map(draftRow).filter(Boolean);
+    if (reel) return jres({ drafts: all.filter((d) => d.reel === reel).sort((a, b) => b.n - a.n) });
+    const newest = new Map(); for (const d of all) if (Date.now() - Date.parse(d.at) < 5 * 864e5 && (!newest.has(d.reel) || newest.get(d.reel).n < d.n)) newest.set(d.reel, d);
+    return jres({ drafts: [...newest.values()].sort((a, b) => (a.at < b.at ? 1 : -1)) });
+  }
+  if (request.method === 'POST' && p === '/api/drafts/upload') {   // STAGE_KEY only (checked by the caller)
+    if (!DRAFT_REEL.test(reel)) return jres({ error: 'bad-request', need: 'reel' }, 400);
+    const buf = new Uint8Array(await request.arrayBuffer());
+    if (buf.length < 1024 || buf.length > DRAFT_MAX || String.fromCharCode(...buf.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'an MP4 under 40 MB' }, 400);
+    const have = (await listAll(env.REELS, `drafts/${reel}-d`)).map(draftRow).filter((d) => d && d.reel === reel), n = Math.max(0, ...have.map((d) => d.n)) + 1;
+    await env.REELS.put(`drafts/${reel}-d${n}.mp4`, buf, { httpMetadata: { contentType: 'video/mp4' } });
+    let push = { skipped: 'no-db' };
+    try {
+      const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, reel, caps[reel] || {});
+      if (db) push = await sendType(env, db, 'draft', `draft:${reel}:${n}`, { title: `Draft ${n} is waiting`, body: `${title}. Watch 10 seconds and tap Good or Not yet.`, url: '/#reel=' + reel, tag: 'draft-' + reel });
+    } catch { push = { skipped: 'error' }; }
+    return jres({ ok: true, reel, n, mb: Math.round(buf.length / 104857.6) / 10, push });
+  }
+  return jres({ error: 'not-found' }, 404);
 }
 async function reelFile(request, env, name) {
   if (!env.REELS) return null;
@@ -1396,10 +1427,11 @@ export default {
     if (!configured) return new Response('Site is locked: authentication is not configured.', { status: 503, headers: noStore });
     const signedIn = await authed(request, env);
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
+    if (p === '/api/drafts/upload' && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
