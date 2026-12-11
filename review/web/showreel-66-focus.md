@@ -3,8 +3,8 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft 3 running (owner chat go 11 Dec: last draft; post moved to Sat 12 Dec 14:00)
-NEXT: builder: if draft 3 passes, into the app, tell the owner chat, STOP; if it fails, stop and report (no draft 4)
+STEP: stopped after 3 drafts, all FAIL (draft 3 run 48752584280: PACE 2.74 words/s overall, BULK 2.5-3.5 s; N14 +7.7 dB). Nothing is in the app. No draft 4 (owner chat).
+NEXT: owner chat: hold or a new plan for Sat 12 Dec (see "After draft 3")
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
@@ -41,3 +41,9 @@ The artifact could not be downloaded here (the blob host is not allowed in this 
 
 ## Draft 3 (builder, 11 Dec, branch claude/web-66-focus-d4; owner chat go, the last draft)
 45 words (line 2 "...a tap gives focus.", line 4 "Change focus to focus visible.", line 5 without "Now"), voice.at 0.4 / 3.52 / 8.31 / 11.62 / 14.38 (pauses planned 1.15 / 1.15 / 1.15, payoff 1.5 before line 5), every effect cue x0.7 (about -3 dB) with the bed back at .45 (N14), captions 28 px (the 5-word line fits the safe zone). Local: stills clean, PREFLIGHT-ALL only HUE (waived).
+DRAFT 3: FAIL 1799af13 (run 48752584280) PACE: 45 words in 16.4 s = 2.74 words/s overall (at most 2.7); sentences 3.33 / 3.95 / 3.81 / 3.38 / 4.40 words/s, pauses 0.88, 1.12, 1.14, 1.40. BULK: solid near-white over 150 px for 0.5 s+ at 2.5-3.5 s (largest 208 px at 0.0 s: the fingertip). WARN: HUE (waived), FLICKER (peak 26.8 at 9.9 s), N14 +7.7 dB, N4 (headline 188 px but 3.3x the median text).
+
+## After draft 3 (builder's read, for the owner chat)
+- PACE: the pins ran short: the first pause measured 0.88 (planned 1.15) and line 5 without "Now" read at 4.40. The overall rate needs a 17.0 s+ span for 45 words; the honest fix is a 42-43 word script (about 2.55 words/s) with pauses pinned at 1.15, not more pin tuning.
+- N14 got worse each time I turned effects down (+7.0, +7.2, +7.7): the lab compares hit peaks with the median level of the whole mix, so lowering every cue lowers the median too. The likely fix is fewer, softer impacts on the big moments (the frame-0 hit, the bug hits, "lost") and keeping the quiet ticks, not a global cut. To check against the lab code before the next draft.
+- BULK: the fingertip's lit side and nail still read near-white at 270x480 (208 px). Darken the nail and highlight (no colour above about L 0.8) or make the finger smaller.
