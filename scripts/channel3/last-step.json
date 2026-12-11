@@ -1,0 +1,110 @@
+{
+ "name": "showreel-c3-last-step",
+ "seek": "scripts/channel3/last-step.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 19.2,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.9,
+ "voice": {
+  "text": "The last step is not missing, it is hidden. Grey stairs on a grey floor give your eyes no edge to find. English building rules ask for a bright strip, fifty five millimetres wide, on each edge. Add one to your own stairs and every edge is easy to see.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   1.0,
+   1.4,
+   1.0
+  ],
+  "at": [
+   0.3,
+   3.6,
+   8.3,
+   14.4
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "first reel on the 11 Dec floor and finish layer (grade, dissolves; capture noGpu): one stair model as the hero, Spruce and saffron, the pencil wipe puts the strips on",
+  "vs": "median"
+ },
+ "caption": "Why do we miss the last step? 🪜 It is not missing. It is hidden. Grey stairs on a grey floor give the eye no edge to find.\n\n1. Each step edge blends into the next.\n2. A bright strip on the edge shows where each tread ends.\n3. English building guidance for buildings other than homes (Approved Document M, volume 2) asks for a contrasting strip 55 mm wide on both the tread and the riser of each step nosing.\n4. Scotland's building standards guidance also says stairs should have contrasting nosings.\n\nThe useful bit: a strip of contrasting tape on your own stairs makes every edge easier to see. In the US, the ADA Standards recommend contrast on the top and bottom steps but do not require it.\n\nSources: Approved Document M vol 2 (2024 amendments), gov.uk; Scottish Building Standards technical handbook 2022 section 4.3; US Access Board ADA guide, chapter 5. Read Dec 2026. The stairs and foot are drawn examples.\n\nWhich step on your stairs is hardest to see? 👇 Send this to someone who has missed one.",
+ "keywords": [
+  "stair nosing",
+  "missed the last step",
+  "stair safety",
+  "contrasting nosing",
+  "approved document m",
+  "accessible design"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#accessibility",
+  "#stairs",
+  "#homesafety",
+  "#inclusivedesign"
+ ],
+ "sources": [
+  {
+   "title": "Approved Document M volume 2: buildings other than dwellings (2015 edition incorporating 2016 and 2024 amendments), gov.uk",
+   "url": "https://assets.publishing.service.gov.uk/media/66f6c5eec71e42688b65ee11/ADM__V2_with_2024_amendments.pdf",
+   "note": "steps: all nosings are made apparent by means of a permanently contrasting material 55mm wide on both the tread and the riser"
+  },
+  {
+   "title": "Building standards technical handbook 2022: non-domestic, 4.3 Stairs and ramps (Scottish Government)",
+   "url": "https://www.gov.scot/publications/building-standards-technical-handbook-2022-non-domestic/4-safety/4-3-stairs-ramps/",
+   "note": "A stair should have contrasting nosings to assist in identifying the position of treads"
+  },
+  {
+   "title": "US Access Board, Guide to the ADA Standards, Chapter 5: Stairways",
+   "url": "https://www.access-board.gov/ada/guides/chapter-5-stairways/",
+   "note": "contrast on nosings is not required (except at escalators); about 2 in contrast on top and bottom steps is recommended"
+  }
+ ],
+ "qa": {
+  "edges_ok": [],
+  "subject": [
+   54,
+   354,
+   477,
+   668
+  ],
+  "textclear_ok": [
+   [
+    0,
+    19.2,
+    "the swatch labels, the 55 mm marks and the chip sit on or by the model by design; captions on their own pill"
+   ]
+  ],
+  "palette": {
+   "ground": [
+    "#071718",
+    "#142828",
+    "#253d3b"
+   ],
+   "lead": [
+    "#e3ad4b",
+    "#8f5d04",
+    "#e9ce94"
+   ],
+   "alert": [
+    "#c45e3d",
+    "#d27255"
+   ],
+   "support": [
+    "#d8d2c5",
+    "#8b8d88"
+   ]
+  }
+ },
+ "before": {
+  "mistake": "grey stone stairs on a grey floor with no contrasting nosings: the last step's edge reads as floor",
+  "source": "https://assets.publishing.service.gov.uk/media/66f6c5eec71e42688b65ee11/ADM__V2_with_2024_amendments.pdf"
+ },
+ "capture": {
+  "noGpu": true
+ }
+}
