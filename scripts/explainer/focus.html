@@ -84,6 +84,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 </head>
 <body>
 <div id="vp" class="a" data-fit="free">
+  <div id="subj" class="a" data-subject style="pointer-events:none;opacity:0"></div>
   <div id="gnd" class="a"></div><div id="pool" class="a"></div>
   <div id="world" class="a" data-fit="free">
     <div id="cshadow" class="a"></div>
@@ -1475,6 +1476,10 @@ var PF = (function(){
     // (draft #1 sent back) no chip folds: the code card holds over the card's top; the lower half belongs to the key and the row
     if (t >= A.loop) { cb = lerpB(cb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); co = 1 - P(t, A.loop, A.loop + .28); }
     box($('code'), cb); $('code').style.opacity = co.toFixed(3);
+    // the recorded subject box (HARMONY H6 hero vs its ring, DEMO) is the card AND the code card, which is wider than the card
+    var sx0 = cpt[0], sy0 = cpt[1], sx1 = cpt[0] + 464 * c.z, sy1 = cpt[1] + 350 * c.z;
+    if (t >= A.grow + .3 && t < A.loop + .2) { sx0 = Math.min(sx0, CODE.x); sy0 = Math.min(sy0, CODE.y); sx1 = Math.max(sx1, CODE.x + CODE.w); }
+    var sj = $('subj'); sj.style.left = sx0.toFixed(1) + 'px'; sj.style.top = sy0.toFixed(1) + 'px'; sj.style.width = (sx1 - sx0).toFixed(1) + 'px'; sj.style.height = (sy1 - sy0).toFixed(1) + 'px';
     outl('o_code', CODE, t, A.grow - .1, .6, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0);
     csc = cb.w / CODE.w; cd.style.transformOrigin = '0 0'; cd.style.transform = 'scale(' + csc.toFixed(4) + ')'; cd.style.left = (26 * csc).toFixed(2) + 'px'; cd.style.top = (22 * csc * (cb.h / (CODE.h * csc) > 1.2 ? 1 : 1)).toFixed(2) + 'px';
     var chipK = 1 - P(csc, .55, .7), codeK = P(csc, .75, .9);   // the chip label and the code never show together (overlap)   // at chip size the code is too small to read: the chip shows one big label instead
