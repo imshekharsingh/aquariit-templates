@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/popcorn-decoy.html",
  "engine": "design",
  "dt": 2,
- "dur": 19.1,
+ "dur": 18.6,
  "fps": 30,
  "blur": 3,
  "shutter": 0.1,
@@ -13,19 +13,19 @@
  "voice": {
   "text": "Why do you end up buying the large popcorn? With only small and large, the small seems enough. Then a medium appears, priced just under the large. Researchers call it a decoy, it makes the large look cheap. Next time, cover the medium and choose again.",
   "voice": "af_heart",
-  "speed": 0.95,
+  "speed": 1,
   "gap": [
-   1.05,
-   1.05,
-   1.45,
-   1.05
+   1.1,
+   1.1,
+   1.5,
+   1.1
   ],
   "at": [
    0.3,
-   3.35,
-   7.1,
-   11.15,
-   15.3
+   3.25,
+   6.95,
+   10.9,
+   14.95
   ]
  },
  "experiment": {
@@ -75,7 +75,7 @@
    },
    {
     "from": 0,
-    "to": 19.1,
+    "to": 18.6,
     "sides": [
      "left",
      "right"
@@ -83,8 +83,8 @@
     "why": "the counter, the brass rail and the end of the row of people run off the sides by design"
    },
    {
-    "from": 18.45,
-    "to": 19.1,
+    "from": 17.95,
+    "to": 18.6,
     "sides": [
      "left",
      "right",
@@ -102,7 +102,7 @@
   "textclear_ok": [
    [
     0,
-    19.1,
+    18.6,
     "price tags, DECOY band, +50c chip and ticket sit on the tubs by design; captions on their own pill"
    ]
   ],

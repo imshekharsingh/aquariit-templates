@@ -1,0 +1,117 @@
+{
+ "name": "showreel-tech-phone-tilt",
+ "seek": "scripts/explainer/tech-phone-tilt.html",
+ "style": "Ref 29 L2 look, lane 1 what's inside: one graphite set with a cool blue key (#7fb0ff), one continuous camera from a drawn generic phone (mid-turn at frame 0, the photo still tilted) through the clearing glass to a 2 mm LGA package on a dark teal board (dimension line on 'two millimetres'), the lid lifts on 'holding', a push into the drawn MEMS die (heavy perforated mass on four serpentine springs, moving plates between fixed plates); on 'Tilt' a phone inset drops in and the whole view turns with it, an amber gravity arrow points straight down, the mass falls 30 % of its width with overshoot from a dashed rest outline, the closing gaps light blue; the fixed plates light in turn on 'plates', a pulse runs out, the camera pulls back out through the glass and the phone turns its picture on 'turns'. Captions rise word by word. Tech grade only (finish layer).",
+ "dur": 20.3,
+ "max_len": 22,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.2,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "voice": {
+  "text": "Turn your phone sideways and the picture turns, but how does it know? Inside sits a chip two millimetres wide, holding a tiny weight on springs. Tilt the phone, and gravity pulls the weight to one side. Tiny plates beside it feel the gap change, and the screen turns to match.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.8,
+  "at": [
+   0.3,
+   5.0,
+   10.3,
+   14.6
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    60,
+    300,
+    480,
+    700
+   ],
+   "subject": [
+    60,
+    300,
+    480,
+    700
+   ],
+   "from": 0.0,
+   "to": 3.0
+  },
+  "subs": [
+   0.72,
+   0.79
+  ],
+  "flicker_ok": [
+   [
+    4.6,
+    6.1,
+    "the dive through the glass (pushThrough, declared on the direction card; one continuous zoom from the phone to the 2 mm chip)"
+   ],
+   [
+    16.0,
+    17.5,
+    "the pull back out through the glass to the phone (pushThrough, declared)"
+   ],
+   [
+    19.3,
+    20.3,
+    "the loop: the phone rolls back to frame 0's mid-turn (declared)"
+   ]
+  ],
+  "palette": {
+   "ground": [
+    "#0e1114",
+    "#26303a"
+   ],
+   "product": [
+    "#c9d2dd",
+    "#4b525c"
+   ],
+   "lead": "#7fb0ff",
+   "alert": "#e0a352",
+   "support": "#c9a466",
+   "key": "#7fb0ff",
+   "ink": "#eceff0"
+  }
+ },
+ "caption": "Your phone knows which way is up because of a weight on springs. 📱\n\n1. Inside sits an accelerometer chip, about 2 mm wide.\n2. In it, a tiny silicon weight hangs on springs.\n3. Tilt the phone and gravity pulls the weight a little to one side.\n4. Fixed plates beside it measure the gap change, and the phone turns the screen to match.\n\nSource: Analog Devices, Analog Dialogue, \"Dual Axis, Low g, Fully Integrated Accelerometers\"; Murata, MEMS basic: accelerometer; Bosch Sensortec BMA400 datasheet (2 x 2 x 0.95 mm package). Read 11 Dec 2026. The phone, the chip and its inside are drawn by us; the movement is shown far larger than real.\n\nDid you know this was in your phone? 👇 Send this to someone who always rotates their screen by accident.",
+ "keywords": [
+  "accelerometer",
+  "how phones work",
+  "mems sensor",
+  "phone screen rotation",
+  "whats inside a phone",
+  "tech explained",
+  "gravity sensor"
+ ],
+ "hashtags": [
+  "#techexplained",
+  "#smartphone",
+  "#accelerometer",
+  "#howitworks",
+  "#engineering"
+ ],
+ "sources": [
+  {
+   "url": "https://www.analog.com/en/resources/analog-dialogue/articles/dual-axis-low-g-fully-integrated-accelerometers.html",
+   "note": "Analog Devices, Analog Dialogue: spring-supported proof mass, differential capacitive fingers sense its displacement; read 11 Dec 2026"
+  },
+  {
+   "url": "https://www.murata.com/en-us/products/sensor/library/mems-basic/accelerometer",
+   "note": "Murata, MEMS basic: accelerometer: spring, proof mass and support structure; read 11 Dec 2026"
+  },
+  {
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bma400-fl000.pdf",
+   "note": "Bosch Sensortec BMA400 flyer and datasheet: LGA package 2 x 2 x 0.95 mm, a phone-class 3-axis accelerometer; read 11 Dec 2026"
+  }
+ ],
+ "experiment": {
+  "id": "tech-lab-test"
+ }
+}
