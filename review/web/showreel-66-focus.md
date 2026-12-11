@@ -3,8 +3,8 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft #1 SENT BACK by the owner chat (62/81, gut 7/10; script and pace kept exactly). Done so far: the finger enters 0.35 s earlier and slower (FLICKER), every tick and cue under g .1 muted (N14), postOn back to 2026-12-12. Waiting for the owner chat's OK on the lower-half layout (a Tab keycap plus a row of 3 buttons under the card; the "?" and then the blue ring walk the row) and the budget.
-NEXT: builder: on the owner chat's OK, build the row, ONE draft into the app, stop.
+STEP: draft #2 build (owner chat OK 11 Dec on the layout and a ~$3 overrun; ONE draft, target Sat 12 pending the client) dispatched: script and pace unchanged; from line 3 a Tab keycap and a row of 3 buttons (Buy / Save / Share) grow out of Add to bag under the card; the "?" hops the row with no ring; on "Tab gets the ring" the blue ring walks the row, each button lifting; the code card holds over the card top (no chip folds); finger earlier and slower; ticks muted (N14).
+NEXT: builder: on PASS, draft #2 into the app, tell the owner chat, stop; on FAIL, report and stop.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
@@ -34,6 +34,11 @@ DRAFT 4: FAIL f2a1e8a8 PACE: pause too long 1.40 s (at most 1.2 s, one payoff up
 
 ## Draft 5 (builder, 11 Dec, run 48757787677, branch claude/web-66-focus-d5-timing; owner chat go, timing only)
 DRAFT 5: PASS c497990e: PACE 43 words in 16.5 s = 2.60 words/s; sentences 3.33 / 3.87 / 3.60 / 3.42 / 4.02 words/s; ENDING (last word 2.9 s before the end), HARMONY (H4 0.83, H6 0.28), BULK (0 px). WARN: FLICKER (peak 49.4 at 1.53 s, the finger entering before the 1.6 s tap), N14 +7.4 dB (report only on the draft; the FINAL decides). The workflow put it in the app: "draft #1 of showreel-66-focus is in the app".
+
+## Draft #1 sent back (owner chat 11 Dec: 62/81, gut 7/10)
+- Fixes asked: hero big all the way, lower half used (a row of 3 buttons and a big Tab key from about 6 s); show "keyboard users get lost" (a "?" hopping button to button); the payoff ring travels the row; FLICKER at 1.53 s (finger earlier and slower); N14 (mute the tick layer). Script and pace locked.
+- Layout limit (told to the owner chat, OK'd): the caption band (720-792) and the Instagram UI area take the bottom quarter, safe zone to 785, so the row sits in screen y 604-704 between the card (70 %+ wide) and the band.
+- Kept from the grade for every next draft: the lower half carries the action from line 3 (key + row), and the ring walk is on the row.
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
