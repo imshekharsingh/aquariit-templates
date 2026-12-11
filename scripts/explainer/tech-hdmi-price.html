@@ -16,12 +16,12 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#eceff0;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 /* ground: graphite with a green-tinted key pool behind the cables (topic key, hue about 165) and the brass key from the upper left */
-#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 400px 470px at 430px 660px,#343f3d 0%,#283232 34%,#1f2627 58%,#171d1e 80%,#111617 100%)}
-#sheen{left:-60px;top:620px;width:660px;height:340px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(201,164,118,.13) 0%,rgba(150,158,156,.09) 40%,rgba(60,70,69,.06) 72%,rgba(10,14,15,0) 100%)}
+#bg{left:-160px;top:-160px;width:860px;height:1280px;background:radial-gradient(ellipse 380px 420px at 430px 640px,#323d3b 0%,#263030 34%,#1e2526 58%,#151a1b 80%,#0e1213 100%)}
+#sheen{left:-60px;top:620px;width:660px;height:340px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(201,164,118,.12) 0%,rgba(150,158,156,.06) 40%,rgba(60,70,69,.03) 72%,rgba(10,14,15,0) 100%)}
 #rf{left:18px;top:0;width:540px;height:240px;opacity:.11;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.9) 45%,rgba(0,0,0,0) 66%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.9) 45%,rgba(0,0,0,0) 66%)}
 #key{left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 300px 230px at 200px 470px,rgba(201,164,118,.17),rgba(201,164,118,0) 100%)}
 #floor{left:-30px;top:420px;width:600px;height:230px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(214,200,178,.26) 0%,rgba(201,164,118,.17) 30%,rgba(120,104,82,.11) 55%,rgba(40,49,48,.06) 78%,rgba(10,14,15,0) 100%)}
-#floorg{left:0;top:0;width:600px;height:230px;border-radius:50%;background:radial-gradient(ellipse 250px 60px at 52% 40%,rgba(236,239,240,.10),rgba(236,239,240,0) 100%);opacity:0}
+#floorg{left:0;top:0;width:600px;height:230px;border-radius:50%;background:radial-gradient(ellipse 250px 60px at 52% 40%,rgba(236,239,240,.24),rgba(236,239,240,0) 100%);opacity:0}
 #hz{left:0;top:432px;width:540px;height:1px;background:linear-gradient(90deg,rgba(236,239,240,0),rgba(236,239,240,.07) 22%,rgba(236,239,240,.07) 78%,rgba(236,239,240,0))}
 #dust{left:0;top:0;width:540px;height:960px}
 #dust i{position:absolute;left:0;top:0;border-radius:50%;background:#f0dcbf}
@@ -37,7 +37,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 .tag .card:after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(114,207,142,0);transition:none}
 .tag b{position:absolute;left:9px;top:5px;font:800 25px/32px var(--f);letter-spacing:-.04em;color:#1d2324}
 .tag u{position:absolute;left:0;top:0;width:86px;height:42px;border-radius:6px;box-shadow:inset 0 0 0 1px #72cf8e;opacity:0}
-#note{left:27px;top:622px;font:500 18px/22px var(--m);letter-spacing:.02em;color:rgba(236,239,240,.55);white-space:nowrap}
+#note{left:32px;top:622px;font:500 18px/22px var(--m);letter-spacing:.02em;color:rgba(236,239,240,.55);white-space:nowrap}
 #cav{left:232px;top:622px;font:500 18px/22px var(--m);letter-spacing:.02em;color:#d56b5f;white-space:nowrap}
 #q{left:446px;top:0;width:28px;height:28px;border-radius:50%;background:#1d2324;box-shadow:inset 0 0 0 1px #d56b5f,0 4px 8px -3px rgba(0,0,0,.6);font:700 18px/28px var(--f);text-align:center;color:#d56b5f}
 #k4{left:300px;top:0;height:30px;padding:0 10px 0 12px;border-radius:15px;background:#1d2324;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(114,207,142,.6),0 6px 12px -5px rgba(0,0,0,.7);font:500 18px/30px var(--m);color:#eceff0;white-space:nowrap}
@@ -59,18 +59,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 .row s{text-decoration:none;position:absolute;left:0;top:4px;font:500 18px/24px var(--m);letter-spacing:.04em;color:rgba(20,26,27,.58)}
 .row b{position:absolute;left:96px;top:0;font:600 24px/30px var(--f);letter-spacing:-.02em;color:#141a1b}
 .row svg{position:absolute;right:0;top:4px}
-#scan{left:0;top:0;width:486px;height:2px;background:linear-gradient(90deg,rgba(114,207,142,0),#72cf8e 6%,#72cf8e 30%,rgba(114,207,142,.35) 34%,rgba(114,207,142,0) 100%);opacity:0}
+#scan{left:6px;top:0;width:474px;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(114,207,142,.2),#72cf8e 4%,#72cf8e 96%,rgba(114,207,142,.2));opacity:0}
 #link{left:0;top:0;width:540px;height:960px;overflow:visible}
 /* the headline slot: small line + one big word (184 px cap box at 1080) */
-#hl{left:27px;top:118px;width:490px;height:160px}
+#hl{left:31px;top:136px;width:490px;height:160px}
 .hs{position:absolute;left:2px;top:0;font:700 34px/40px var(--f);letter-spacing:-.03em;color:rgba(236,239,240,.78);white-space:nowrap}
-.hb{position:absolute;left:0;top:42px;font:800 92px/104px var(--f);letter-spacing:-.05em;color:#eceff0;white-space:nowrap}
+.hb{position:absolute;left:0;top:50px;font:800 92px/104px var(--f);letter-spacing:-.05em;color:#eceff0;white-space:nowrap}
 .hb.g{color:#72cf8e}
 .lt{display:inline-block;white-space:pre}
 #strike{left:0;top:0;width:490px;height:160px;overflow:visible}
 /* the caption: one line, left from x 5 %, words rise at their onset */
-#cap{left:27px;top:672px;z-index:9;background:transparent!important;box-shadow:none!important}
-#capbg{left:27px;top:672px;z-index:8;width:34px;background:rgba(17,22,23,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
+#cap{left:31px;top:672px;z-index:9;background:transparent!important;box-shadow:none!important}
+#capbg{left:31px;top:672px;z-index:8;width:34px;background:rgba(17,22,23,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
 #cap .pk-w{opacity:0;color:#eceff0}
 #cap .pk-w.key{color:#72cf8e}
 #cap .pk-w.bad{color:#d56b5f}
@@ -87,7 +87,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 <div id="sheen" class="a"></div>
 </div>
 <div id="Lh" class="a" style="left:0;top:0;width:540px;height:960px;will-change:transform">
-<div id="set" class="a" data-subject style="left:0;top:0;width:540px;height:960px">
+<div id="set" class="a" style="left:0;top:0;width:540px;height:960px">
+<div id="subj" class="a" data-subject style="left:20px;top:415px;width:455px;height:228px;pointer-events:none"></div>
 <svg id="rf" class="a" width="540" height="240" viewBox="0 0 540 240"><g transform="translate(0,200) scale(1,-1)"><use href="#cg1"/></g></svg>
 <div id="sh0" class="a shd"></div><div id="sh1" class="a shd"></div>
 <div id="cA" class="a cab"></div>
@@ -1321,7 +1322,8 @@ var PF = (function(){
     s += '<rect x="397.6" y="52" width="1.4" height="16" fill="#2f3639"/></g>';
     // the signal pulse (line 2): a lit head with a short trail along the lead; green on the certified cable, ink on the other
     var pc = k === 0 ? '#72cf8e' : '#eceff0';
-    s += '<path class="pt" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="6" stroke-linecap="round" opacity="0"/><path class="ph" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="2.5" stroke-linecap="round" opacity="0"/>';
+    [40, 27, 14].forEach(function(n, i){ s += '<path class="pt" data-n="' + n + '" data-a="' + [.18, .32, .55][i] + '" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="3" stroke-linecap="butt" opacity="0"/>'; });
+    s += '<path class="ph" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="3" stroke-linecap="round" opacity="0"/>';
     s += '</g></svg>'; return s; }
   function shadowSVG(k){ var g = 's' + k; return '<svg width="540" height="120" viewBox="0 0 540 120" style="position:absolute;left:0;top:0;overflow:visible"><defs><radialGradient id="' + g + '"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".6" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
     '<g class="amb" opacity=".32"><ellipse cx="128" cy="103" rx="62" ry="13" fill="url(#' + g + ')"/><ellipse cx="272" cy="80" rx="178" ry="12" fill="url(#' + g + ')"/></g>' +
@@ -1348,7 +1350,8 @@ var PF = (function(){
   var KEYW = { ten: 'bad', certified: 'key', scan: 'key' };   // the key word of each sentence: the fault in red, the fix in green
   function anchors(words){
     V = KM.voice(TEXT, .1, words && words.length ? words : fakeWords()); PH = [];
-    V.phrases(6).forEach(function(ph){ var n = ph.reduce(function(s, j){ return s + V.words[j].d.length + 1; }, -1), h = Math.ceil(ph.length / 2); if (n > 26) PH.push(ph.slice(0, h), ph.slice(h)); else PH.push(ph); });
+    (function(){ var BR = { cables: 1, same: 1, costs: 1, more: 1, one: 2, tests: 1, K: 1, hertz: 1, label: 1, buy: 1, tag: 1, nothing: 1 }, seen = {}, cur = [];   // critic d2 4b: 'Only the certified one' is one phrase
+      V.words.forEach(function(w, j){ cur.push(j); var n = w.d.replace(/[^A-Za-z]/g, ''); seen[n] = (seen[n] || 0) + 1; var brk = BR[n] && (n !== 'one' || seen[n] === BR[n]); if (brk || j === V.words.length - 1) { PH.push(cur); cur = []; } }); })();
     KM.reset(DUR); PK.reset(DUR);
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     var endOf = function(k){ var c = -1, e = 0; V.words.forEach(function(w, i){ if (i === 0 || /[.?!]$/.test(V.words[i - 1].d)) c++; if (c === k) e = w.e; }); return e; };
@@ -1358,11 +1361,11 @@ var PF = (function(){
     A.ten = Math.max(A.eq + .35, at('ten', 1, 3.4)); A.strk = A.ten - .08; A.sw1 = A.strk + .38;
     // LINE 2: the label slides in on "certified", links to the $4 tag, ticks on "tests"; the signal runs on "four"; "?" and the caveat after it
     A.cert = Math.max(A.sw1 + 1.2, at('certified', 1, 6.3) - .1); A.link = A.cert + .45; A.tagLit = A.link + .35;
-    A.tests = Math.max(A.tagLit + .4, at('tests', 1, 7.7) - .05); A.sig = Math.max(A.tests + .6, at('four', 1, 8.5) - .1); A.SD = .9;
+    A.tests = Math.max(A.tagLit + .4, at('tests', 1, 7.7) - .05); A.sig = Math.max(A.tests + .6, at('four', 1, 8.5) - .02); A.SD = .5;
     A.arrA = A.sig + A.SD; A.arrB = A.sig + .12 + A.SD; A.cav = Math.max(A.arrB + .6, at('hertz', 1, 10.3) - .2);
     // LINE 3: the headline turns to LABEL; the tile morphs into the scan panel on "Scan"; the scan line; the rows tick in turn; the tags drop on "price"
     A.sw2 = Math.max(A.cav + .9, (S[2] || 12.0) - .25); A.morph = Math.max(A.sw2 + .35, at('Scan', 1, 12.3) - .05); A.MD = .6;
-    A.scan = A.morph + A.MD + .15; A.SC = .9; A.rowT = [0, 1, 2].map(function(i){ return +(A.scan + A.SC * (.33 + .2 * i)).toFixed(3); });
+    A.scan = A.morph + A.MD - .05; A.SC = .75; A.rowT = [.38, .66, .94].map(function(f){ return +(A.scan + A.SC * f - .05).toFixed(3); });   // rows start as the scan line reaches them (critic d2 2)
     A.drop = Math.max(A.rowT[2] + .55, at('price', 2, 14.3) - .1); A.cavOut = A.drop - .3;
     A.LS = DUR - .8;   // the loop: un-build to frame 0
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
@@ -1427,7 +1430,7 @@ var PF = (function(){
     // ---- light: the brass key wanders 4 % of the width; the certified signal's arrival lifts the floor pool 10 % (within 2 frames) and it settles in 0.4 s ----
     var arrLit = SE(P(t, A.arrA, A.arrA + .05)) * (1 - .5 * SE(P(t, A.arrA + .05, A.arrA + .45))) * (1 - SE(P(t, A.LS, A.LS + .4)));
     $('key').style.transform = 'translateX(' + (11 * Math.sin(TAU * u * 3) * live).toFixed(2) + 'px)';
-    $('floor').style.opacity = (.9 + .1 * arrLit).toFixed(3); $('floorg').style.opacity = (.6 * arrLit).toFixed(3);
+    $('floor').style.opacity = (.9 + .1 * arrLit).toFixed(3); $('floorg').style.opacity = arrLit.toFixed(3);
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j], c = u * d.n + d.ph, f = c - Math.floor(c), rise = (10 + 8 * d.ph) * DUR / d.n;
       el.style.transform = 'translate(' + (d.x + 6 * Math.sin(TAU * c * .5)).toFixed(2) + 'px,' + (d.y - rise * (f - .5)).toFixed(2) + 'px)'; el.style.opacity = (d.a * Math.pow(Math.sin(Math.PI * f), 1.5)).toFixed(3); });
     // ---- the cables: drop in, settle, breathe; the bottom one steps back (darker) once the label is on the other (focus, F1) ----
@@ -1456,24 +1459,24 @@ var PF = (function(){
       $(q[0]).style.filter = k === 1 && dim > .001 ? 'brightness(' + (1 - .32 * dim).toFixed(3) + ')' : 'none';
       // the signal: the pulse runs along the lead in A.SD s; the certified plug's slots light in turn as it reaches them
       var s0 = A.sig + .12 * k, sp = P(t, s0, s0 + A.SD), pe = SE(P(t, s0, s0 + .1)) * (1 - SE(P(t, s0 + A.SD - .05, s0 + A.SD + .15)));
-      var ph = $(q[0]).querySelector('.ph'), pt = $(q[0]).querySelector('.pt'); if (!LAST['len' + k]) LAST['len' + k] = ph.getTotalLength();
-      var L = LAST['len' + k], head = E.inOut2 ? E.inOut2(sp) : sp; head = .5 - .5 * Math.cos(Math.PI * sp);
-      ph.setAttribute('stroke-dasharray', '26 ' + (L + 60)); ph.setAttribute('stroke-dashoffset', (26 - head * (L + 26)).toFixed(2)); ph.setAttribute('opacity', (pe * (k ? .75 : 1)).toFixed(3));
-      pt.setAttribute('stroke-dasharray', '44 ' + (L + 80)); pt.setAttribute('stroke-dashoffset', (44 - head * (L + 30)).toFixed(2)); pt.setAttribute('opacity', (pe * .22).toFixed(3));
-      var sl = $(q[0]).querySelectorAll('.sl'); for (h = 0; h < sl.length; h++) { var la = k === 0 ? SE(P(t, A.arrA + .07 * h, A.arrA + .07 * h + .08)) * (1 - SE(P(t, A.LS, A.LS + .3))) * (.8 + .2 * Math.sin(TAU * (t - A.arrA) / 1.4 + h * .5) * (t > A.arrA ? 1 : 0)) : 0; sl[h].setAttribute('opacity', la.toFixed(3)); }
+      var ph = $(q[0]).querySelector('.ph'), pts = $(q[0]).querySelectorAll('.pt'); if (!LAST['len' + k]) LAST['len' + k] = ph.getTotalLength();
+      var L = LAST['len' + k], hp = (.5 - .5 * Math.cos(Math.PI * sp)) * (L + 3);   // the head's position along the lead
+      ph.setAttribute('stroke-dasharray', '3 ' + (L + 200)); ph.setAttribute('stroke-dashoffset', (3 - hp).toFixed(2)); ph.setAttribute('opacity', (pe * (k ? .8 : 1)).toFixed(3));
+      for (var p0 = 0; p0 < pts.length; p0++) { var nn = +pts[p0].dataset.n; pts[p0].setAttribute('stroke-dasharray', nn + ' ' + (L + 200)); pts[p0].setAttribute('stroke-dashoffset', (nn - hp).toFixed(2)); pts[p0].setAttribute('opacity', (pe * +pts[p0].dataset.a * (k ? .7 : 1)).toFixed(3)); }
+      var sl = $(q[0]).querySelectorAll('.sl'); for (h = 0; h < sl.length; h++) { var la = k === 0 ? SE(P(t, A.arrA + .03 + .05 * h, A.arrA + .03 + .05 * h + .06)) * (1 - SE(P(t, A.LS, A.LS + .3))) * (.8 + .2 * Math.sin(TAU * (t - A.arrA) / 1.4 + h * .5) * (t > A.arrA ? 1 : 0)) : 0; sl[h].setAttribute('opacity', la.toFixed(3)); }
       if (k === 0) { $('cmp').style.transform = 'translateX(' + cmpx.toFixed(2) + 'px)'; $('cmp').style.opacity = inCmp ? (SE(P(t, A.same, A.same + .12)) * (1 - SE(P(t, A.ten + .3, A.ten + .6)))).toFixed(3) : 0; }
     });
     // ---- the tags: hang from the coils, swing on the landings and on their cues, sway 1.5 deg on 2.4 s; both drop away on "price tag" (pull down) ----
     [0, 1].forEach(function(k){ var tg = $('tag' + k), land = k ? A.landB : A.landA, cy = dropY(t, land, 46);
       var dl = tb - land, sw = (dl > 0 ? -11 * Math.exp(-2.4 * dl) * Math.sin(TAU * dl / .85) : 0) + 1.5 * Math.sin(TAU * t / 2.4 + k * 2) * live + (k ? 7 * kick(t, A.ten + .02, .6) : 6 * kick(t, A.tagLit, .5));
       var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop + .12 * (1 - k), A.drop + .12 * (1 - k) + .5), back2 = SE(P(t, A.LS + .1, A.LS + .6));
-      var fe = IO(dp) * (1 - back2), fallY = (k ? 26 : 40) * fe, fallR = (k ? 10 : -12) * fe;   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
+      var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .5) : 0, fallY = 50 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .4, .3) * (1 - back2), fallX = 196 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
       tg.style.left = '27px'; tg.style.top = (ROW[k] - 4) + 'px';
-      tg.style.transform = 'translateY(' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw + fallR).toFixed(3) + 'deg)';
-      tg.style.visibility = 'visible'; tg.style.opacity = (1 - .5 * fe).toFixed(3);
+      tg.style.transform = 'translate(' + fallX.toFixed(2) + 'px,' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw * (1 - fe) + fallR).toFixed(3) + 'deg)';
+      tg.style.visibility = 'visible'; tg.style.opacity = (1 - .6 * fe).toFixed(3);
       var lit = k === 0 ? SE(P(t, A.tagLit - .02, A.tagLit + .2)) * (1 - SE(P(t, A.morph, A.morph + .25))) : 0; tg.querySelector('u').style.opacity = lit.toFixed(3); });
     var nt = $('note'), tagOut = SE(P(t, A.drop, A.drop + .4)) * (1 - SE(P(t, A.LS + .2, A.LS + .6)));
-    nt.style.clipPath = 'inset(0 ' + (100 * tagOut).toFixed(2) + '% 0 0)'; nt.style.transform = 'translateY(' + (dropY(t, A.landB, 120) * .0).toFixed(2) + 'px)';
+    nt.style.clipPath = 'none';   // EXAMPLE PRICES stays while the tags are on screen (critic d2 5) nt.style.transform = 'translateY(' + (dropY(t, A.landB, 120) * .0).toFixed(2) + 'px)';
     // ---- the compare result: an equals mark draws between the plugs, retracts before line 2 ----
     var eqIn = E.out3(P(t, A.eq - .05, A.eq + .3)), eqOut = IO(P(t, A.ten + .3, A.ten + .7));
     [].forEach.call($('eq').children, function(b, j){ var s = cl(eqIn * 1.15 - .15 * j) * (1 - eqOut); b.style.transform = 'scaleX(' + s.toFixed(4) + ')'; b.style.opacity = s > .01 ? 1 : 0; });
@@ -1485,7 +1488,7 @@ var PF = (function(){
     var cv = P(t, A.cav, A.cav + .55), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cav').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)';
     // ---- the label tile: slides in from the right edge on "certified" (0.35 s, small overshoot), links down to the $4 tag; morphs into the scan panel on "Scan" ----
     var sIn = P(t, A.cert, A.cert + .5), sx = sIn <= 0 ? 560 : 540 * (1 - back(sIn, .7)), sOut = IO(P(t, A.LS, A.LS + .45));
-    var mo = IO(P(t, A.morph, A.morph + A.MD)) * (1 - IO(P(t, A.LS - .0, A.LS + .4)));
+    var gone = t >= A.LS + .5 ? 0 : 1, mo = IO(P(t, A.morph, A.morph + A.MD)) * gone;   // the loop slides the whole panel out right, then resets it unseen
     var R0 = [27, 296, 268, 76], R1 = [27, 272, 486, 142], R = R0.map(function(v, j){ return mix(v, R1[j], mo); });
     var tl = $('tile'), tx = sx + 560 * sOut * sOut;
     tl.style.left = R[0] + 'px'; tl.style.top = R[1] + 'px'; tl.style.width = R[2].toFixed(2) + 'px'; tl.style.height = R[3].toFixed(2) + 'px'; tl.style.transform = 'translateX(' + tx.toFixed(2) + 'px)';
@@ -1494,17 +1497,17 @@ var PF = (function(){
     gl.style.left = R[0] + 'px'; gl.style.top = R[1] + 'px'; gl.style.width = R[2].toFixed(2) + 'px'; gl.style.height = R[3].toFixed(2) + 'px'; gl.style.transform = tl.style.transform; gl.style.opacity = (.9 * gOn).toFixed(3);
     var qs = mix(1, 2, mo); $('qr').style.transform = 'translate(' + (4 * mo).toFixed(2) + 'px,' + (6 * mo).toFixed(2) + 'px) scale(' + qs.toFixed(4) + ')';
     $('t1').style.transform = 'translate(' + (80 * mo).toFixed(2) + 'px,' + (-2 * mo).toFixed(2) + 'px)';
-    $('t2').style.transform = 'translate(' + (270 * mo).toFixed(2) + 'px,' + (-30 * mo).toFixed(2) + 'px)';
-    var tk = $('tk0'); if (!LAST.tkl) LAST.tkl = tk.getTotalLength(); var tkp = IO(P(t, A.tests + .3, A.tests + .65)) * (1 - P(t, A.LS, A.LS + .01)); tk.setAttribute('stroke-dasharray', LAST.tkl.toFixed(2)); tk.setAttribute('stroke-dashoffset', (LAST.tkl * (1 - tkp)).toFixed(2));
+    var t2r = IO(P(t, A.morph + A.MD - .05, A.morph + A.MD + .2)) * gone; $('t2').style.transform = 'translate(' + Math.min(270 * IO(P(mo, 0, .6)), 50 + 218 * mo).toFixed(2) + 'px,' + (-30 * t2r).toFixed(2) + 'px)';   // right first, then up into the header: never over SPEED (critic d2 1)
+    var tk = $('tk0'); if (!LAST.tkl) LAST.tkl = tk.getTotalLength(); var tkp = IO(P(t, A.tests + .3, A.tests + .65)) * gone; tk.setAttribute('stroke-dasharray', LAST.tkl.toFixed(2)); tk.setAttribute('stroke-dashoffset', (LAST.tkl * (1 - tkp)).toFixed(2));
     // the link: draws from the tile down to the $4 tag (0.35 s), the tag answers on arrival; it retracts before the morph
     var lk = $('lk'); if (!LAST.lkl) LAST.lkl = lk.getTotalLength(); var lp = IO(P(t, A.link, A.link + .33)) * (1 - IO(P(t, A.morph - .3, A.morph))) * (1 - sOut);
     lk.setAttribute('stroke-dasharray', LAST.lkl.toFixed(2)); lk.setAttribute('stroke-dashoffset', (LAST.lkl * (1 - lp)).toFixed(2)); lk.style.opacity = lp > .002 ? 1 : 0;
     $('lkd').setAttribute('opacity', (lp > .98 ? SE(P(t, A.tagLit - .02, A.tagLit + .1)) * (1 - IO(P(t, A.morph - .3, A.morph - .2))) : 0).toFixed(3)); $('lkd').setAttribute('r', (3 + 1.5 * kick(t, A.tagLit, .35)).toFixed(2));
     // the scan: a green line travels down the QR and across the panel; each row lights with its tick as the line reaches it
-    var scp = P(t, A.scan, A.scan + A.SC), scn = $('scan'); scn.style.top = (16 + 112 * IO(scp)).toFixed(2) + 'px'; scn.style.opacity = (scp > 0 && scp < 1 ? SE(P(scp, 0, .08)) * (1 - SE(P(scp, .9, 1))) : 0).toFixed(3);
-    [0, 1, 2].forEach(function(j){ var rw = $('r' + j), rt = A.rowT[j], w = IO(P(t, rt, rt + .4)) * (1 - IO(P(t, A.LS, A.LS + .3)));
+    var scp = P(t, A.scan, A.scan + A.SC), scn = $('scan'); scn.style.top = (16 + 114 * scp).toFixed(2) + 'px'; scn.style.opacity = (.9 * (scp > 0 && scp < 1 ? SE(P(scp, 0, .12)) * (1 - SE(P(scp, .88, 1))) : 0)).toFixed(3);
+    [0, 1, 2].forEach(function(j){ var rw = $('r' + j), rt = A.rowT[j], w = IO(P(t, rt, rt + .5)) * gone;
       rw.style.clipPath = 'inset(0 ' + (100 * (1 - w)).toFixed(2) + '% 0 0)'; rw.style.transform = 'translateY(' + (6 * (1 - w)).toFixed(2) + 'px)';
-      var ck = rw.querySelector('svg'); ck.style.transform = 'scale(' + (1 + .3 * kick(t, rt + .3, .35)).toFixed(4) + ')'; });
+      var ck = rw.querySelector('svg'); ck.style.transform = 'scale(' + (1 + .15 * kick(t, rt + .25, .35)).toFixed(4) + ')'; });
     $('rows').style.visibility = t > A.rowT[0] - .05 ? 'visible' : 'hidden';
     // ---- the headline slot: state 0 "10x the PRICE." builds letter by letter (frame 0: "10x" in, "the" arriving); the strike draws on "ten"; state 1 "Only one is TESTED."; state 2 "Check the LABEL."; the loop rolls back to state 0 ----
     var st = t < A.sw1 ? 0 : t < A.sw2 ? 1 : t < A.LS ? 2 : 0, swt = [0, A.sw1, A.sw2][st], prev = st === 1 ? 0 : st === 2 ? 1 : 2;
@@ -1515,14 +1518,14 @@ var PF = (function(){
     LAST.hl.forEach(function(sp, j){ var big = j >= nS, jj = big ? j - nS : j, kj;
       if (st === 0) { var s0 = big ? .42 + .08 * jj : (jj < 3 ? -.3 + .05 * jj : -.05 + .08 * (jj - 3)); kj = back(P(tb, s0, s0 + .32), 1.3); if (!inLoop && t > 1.6) kj = 1; }
       else { var lt0 = swt + .11 + (big ? .03 + .022 * jj : .02 * jj); kj = back(P(t, lt0, lt0 + .26), 1.3); }
-      sp.style.opacity = cl(kj * 1.4).toFixed(3); sp.style.transform = 'translateY(' + ((big ? 16 : 10) * (1 - kj)).toFixed(2) + 'px)'; });
+      sp.style.opacity = cl(kj * 1.4).toFixed(3); sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)'; });   // the small line drops in from above, clear of the big word
     var oldOn = !(st === 0 && !inLoop) && outK < 1;
-    ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-12 * outK).toFixed(2) + 'px)'; });
+    ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-6 * outK).toFixed(2) + 'px)'; });
     // the strike: a red line drawn left to right through PRICE in 0.45 s on "ten"; it leaves with PRICE
-    var sk = $('stk'); if (!LAST.stkL) { var pw = 0, kids = $('hbA').children; if (st === 0 && kids.length) { for (i = 0; i < 5; i++) pw += kids[i].offsetWidth; LAST.stkW = pw; sk.setAttribute('d', 'M -4 101 L ' + (pw + 4).toFixed(1) + ' 95'); LAST.stkL = sk.getTotalLength(); } }
+    var sk = $('stk'); if (!LAST.stkL) { var pw = 0, kids = $('hbA').children; if (st === 0 && kids.length) { for (i = 0; i < 5; i++) pw += kids[i].offsetWidth; LAST.stkW = pw; sk.setAttribute('d', 'M -4 109 L ' + (pw + 4).toFixed(1) + ' 103'); LAST.stkL = sk.getTotalLength(); } }
     if (LAST.stkL) { var spg = IO(P(t, A.strk, A.strk + .3)) * (st === 0 && !inLoop ? 1 : 0), sa = st === 1 ? 1 - outK : 1;
       sk.setAttribute('stroke-dasharray', LAST.stkL.toFixed(2)); sk.setAttribute('stroke-dashoffset', (LAST.stkL * (1 - (st === 1 ? 1 : spg))).toFixed(2));
-      sk.style.opacity = (st === 0 && !inLoop ? (spg > 0 ? 1 : 0) : st === 1 ? sa : 0).toFixed(3); sk.style.transform = st === 1 ? 'translateY(' + (-12 * outK).toFixed(2) + 'px)' : 'none'; }
+      sk.style.opacity = (st === 0 && !inLoop ? (spg > 0 ? 1 : 0) : st === 1 ? sa : 0).toFixed(3); sk.style.transform = st === 1 ? 'translateY(' + (-6 * outK).toFixed(2) + 'px)' : 'none'; }
     // ---- the live caption: each word rises in at its own spoken onset; the key word lands in its colour with 3 px more rise ----
     var Wd = V.words, ph = null, nx = 1e9, html = '';
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - .02 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - .02)) { ph = PH[i]; nx = i < PH.length - 1 ? Wd[PH[i + 1][0]].s - .02 : 1e9; }
@@ -1532,7 +1535,7 @@ var PF = (function(){
     var lineOut = 1 - SE(P(t, nx - .14, nx)), cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
     if (LAST.capR == null) { LAST.capR = getComputedStyle($('cap')).borderTopLeftRadius; $('capbg').style.borderRadius = LAST.capR; }
     [].forEach.call(LAST.capW || [], function(sp, q){ var w = Wd[+sp.dataset.j], k = E.out3(P(t, w.s, w.s + .28)), key = / (key|bad)/.test(sp.className); if (!q) k0 = k;
-      sp.style.opacity = (k * lineOut).toFixed(3); sp.style.transform = 'translateY(' + ((key ? 13 : 10) * (1 - k)).toFixed(2) + 'px)'; edge = mix(edge, sp.offsetLeft + sp.offsetWidth + 16, E.out3(P(t, w.s - .1, w.s + .06))); });
+      sp.style.opacity = (k * lineOut).toFixed(3); sp.style.transform = 'translateY(' + ((key ? 13 : 10) * (1 - k)).toFixed(2) + 'px)'; edge = mix(edge, sp.offsetLeft + sp.offsetWidth + 16, E.out3(P(t, w.s - .02, w.s + .1))); });
     edge = Math.min(cw0, mix(34, edge, lineOut));
     var cb = $('capbg'); cb.style.width = edge.toFixed(2) + 'px'; cb.style.height = $('cap').offsetHeight + 'px';
     cb.style.opacity = $('cap').style.opacity = html ? ((1 - P(t, ce - .3, ce)) * (lineOut < 1 ? lineOut : Math.min(1, 4 * k0))).toFixed(3) : 0;

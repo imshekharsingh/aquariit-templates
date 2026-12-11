@@ -1,5 +1,5 @@
 # Direction card: showreel-tech-hdmi-price
-GO: owner chat, 11 Dec 2026 (GO-HTML: an HTML seek scene in the L2 look, ear-note v2 as a base, not the bar). Post Fri 11 Dec 14:00 IST.
+GO: owner chat, 2026-12-11 (GO-HTML: an HTML seek scene in the L2 look, ear-note v2 as a base, not the bar). Post Fri 11 Dec 14:00 IST.
 LOOK: STYLE FRAME: APPROVED 11 Dec 2026 (owner chat, 8/10); OPENING: APPROVED 11 Dec 2026 (owner chat, round 2 8/10). Polish folded into the draft:
 a faint floor sheen and an 11 % reflection of the lower cable below the hero; ambient lifted (frame edges graphite #111617, vignette .40).
 Bar: design/ground-rules.md, design/premium-standard.md "Floor (lazy-v3)" F1-F11, design/rules-tech.md T-F, L2 (T1-T6), L3, A1-A8; concept
@@ -18,8 +18,8 @@ The tags and the brand on the scan result ("Nordcable", invented) are drawn exam
 | role | hex | where |
 |---|---|---|
 | ground edge / key | #0a0e0f / #1d2324, key pool behind the cables #283130 tinted toward green (hue about 165) | whole frame; saturation 20 % or less (T6) |
-| lead signal green | #62d286 | the fix only: TESTED, the label tile, the certified signal, the scan line and result ticks |
-| alert tally red | #da6155 | the fault only: the struck line through PRICE, the "?" end of the untested signal, "NO LABEL = NO PROOF" |
+| lead signal green | #72cf8e (palette #62d286 at C 0.13, HARMONY H2 after draft 1) | the fix only: TESTED, the label tile, the certified signal, the scan line and result ticks |
+| alert tally red | #d56b5f (palette #da6155 at C 0.135) | the fault only: the struck line through PRICE, the "?" end of the untested signal, "NO LABEL = NO PROOF" |
 | support brass | #c9a476 | the warm top key on the plug metal, the price tags' card edge, the floor pool |
 | product aluminium light / shade | #c0c5c7 / #6c7376 (plug shells, light material L 0.80+, F7) | the two plugs |
 | ink | #eceff0 | type |
