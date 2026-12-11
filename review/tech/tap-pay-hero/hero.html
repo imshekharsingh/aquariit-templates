@@ -1,0 +1,202 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#141312}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Hero object design stills for showreel-tech-tap-pay (builder, 11 Dec). ?shot=tap|card|terminal|chip
+// Invented bank "Lumen"; our own three-arc wave mark (not the EMVCo indicator); card number fictional.
+const P = new URLSearchParams(location.search);
+const SHOT = P.get('shot') || 'tap', T = +(P.get('t') || 0.5);
+const c = document.getElementById('c'), g = c.getContext('2d');
+const W = 1080, H = 1920;
+const KEY = '#f2b866', LEAD = '#5fd3a0', ALERT = '#e2685c', INK = '#f1eee8';
+
+function ground() {
+  const bg = g.createRadialGradient(W*0.5, H*0.47, 60, W*0.5, H*0.52, H*0.75);
+  bg.addColorStop(0, '#3a3128'); bg.addColorStop(0.45, '#221e1a'); bg.addColorStop(1, '#0f0e0d');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const pool = g.createRadialGradient(W*0.5, H*0.70, 10, W*0.5, H*0.70, 560);
+  pool.addColorStop(0, 'rgba(242,184,102,0.16)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
+  g.fillStyle = pool; g.fillRect(0, 0, W, H);
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function shadow(cx, cy, w, h, a) {
+  for (const [s, o] of [[1, a], [1.8, a*0.45]]) {
+    const sg = g.createRadialGradient(cx, cy, 2, cx, cy, w*0.5*s);
+    sg.addColorStop(0, `rgba(0,0,0,${o})`); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save(); g.translate(cx, cy); g.scale(1, h/w); g.translate(-cx, -cy);
+    g.fillStyle = sg; g.beginPath(); g.arc(cx, cy, w*0.5*s, 0, 7); g.fill(); g.restore();
+  }
+}
+function waveMark(x, y, s, col, a) {   // our own three arcs
+  g.save(); g.translate(x, y); g.strokeStyle = col; g.globalAlpha = a; g.lineCap = 'round'; g.lineWidth = s*0.11;
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(-s*0.35, 0, s*(0.32 + i*0.26), -0.75, 0.75); g.stroke(); }
+  g.restore();
+}
+
+// ---------- the card: a solid slab (85.6 x 54 mm), 3/4 view by an affine tilt + an edge for thickness ----------
+// cx, cy centre, w width; rot in-plane rotation; tilt 0..1 (foreshortens the height, shows the lower edge); field 0..1 (x-ray coil lit)
+function card(cx, cy, w, rot, tilt, field) {
+  const h = w * 54/85.6, r = w*0.045, th = 9 + tilt*10;
+  g.save(); g.translate(cx, cy); g.rotate(rot);
+  const sy = 1 - tilt*0.35, sk = -tilt*0.28;
+  // contact shadow handled by caller; edge (thickness) first
+  g.save(); g.transform(1, 0, sk, sy, 0, th);
+  rr(-w/2, -h/2, w, h, r); g.fillStyle = '#0b1a17'; g.fill(); g.restore();
+  g.save(); g.transform(1, 0, sk, sy, 0, 0);
+  // face: deep teal metal with a brushed gradient
+  const f = g.createLinearGradient(-w/2, -h/2, w/2, h/2);
+  f.addColorStop(0, '#1f5d55'); f.addColorStop(0.45, '#163f3b'); f.addColorStop(1, '#0d2624');
+  rr(-w/2, -h/2, w, h, r); g.fillStyle = f; g.fill();
+  g.save(); rr(-w/2, -h/2, w, h, r); g.clip();
+  // brushed lines
+  g.globalAlpha = 0.05; g.strokeStyle = '#fff'; g.lineWidth = 1;
+  for (let i = -h; i < h; i += 5) { g.beginPath(); g.moveTo(-w/2, i); g.lineTo(w/2, i + 14); g.stroke(); }
+  g.globalAlpha = 1;
+  // soft fold of light (key from top-left)
+  const sh = g.createLinearGradient(-w/2, -h/2, w*0.1, h*0.4);
+  sh.addColorStop(0, 'rgba(255,236,200,0.22)'); sh.addColorStop(0.5, 'rgba(255,236,200,0.04)'); sh.addColorStop(1, 'rgba(255,236,200,0)');
+  g.fillStyle = sh; g.fillRect(-w/2, -h/2, w, h);
+  // x-ray antenna coil (lit by the field)
+  if (field > 0) {
+    for (let k = 0; k < 4; k++) {
+      const m = w*0.035 + k*w*0.018;
+      rr(-w/2 + m, -h/2 + m, w - 2*m, h - 2*m, r*0.8);
+      g.strokeStyle = `rgba(242,184,102,${0.65*field})`; g.lineWidth = 2.5; g.stroke();
+    }
+    const cg = g.createRadialGradient(-w*0.27, -h*0.02, 2, -w*0.27, -h*0.02, w*0.35);
+    cg.addColorStop(0, `rgba(242,184,102,${0.25*field})`); cg.addColorStop(1, 'rgba(242,184,102,0)');
+    g.fillStyle = cg; g.fillRect(-w/2, -h/2, w, h);
+  }
+  g.restore();
+  // top-edge 1 px inner highlight
+  rr(-w/2 + 1, -h/2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,240,215,0.30)'; g.lineWidth = 2; g.stroke();
+  // chip (gold contacts, 6 pads + centre)
+  const chW = w*0.15, chH = chW*0.78, chX = -w*0.34, chY = -h*0.08;
+  const cgr = g.createLinearGradient(chX, chY, chX + chW, chY + chH);
+  cgr.addColorStop(0, '#f6dc9a'); cgr.addColorStop(0.5, '#c99a4a'); cgr.addColorStop(1, '#8e6a2c');
+  rr(chX, chY, chW, chH, chW*0.14); g.fillStyle = cgr; g.fill();
+  g.strokeStyle = 'rgba(60,40,10,0.75)'; g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(chX, chY + chH/3); g.lineTo(chX + chW*0.32, chY + chH/3); g.moveTo(chX, chY + 2*chH/3); g.lineTo(chX + chW*0.32, chY + 2*chH/3);
+  g.moveTo(chX + chW, chY + chH/3); g.lineTo(chX + chW*0.68, chY + chH/3); g.moveTo(chX + chW, chY + 2*chH/3); g.lineTo(chX + chW*0.68, chY + 2*chH/3);
+  g.moveTo(chX + chW*0.5, chY); g.lineTo(chX + chW*0.5, chY + chH*0.22); g.moveTo(chX + chW*0.5, chY + chH); g.lineTo(chX + chW*0.5, chY + chH*0.78);
+  g.stroke();
+  rr(chX + chW*0.32, chY + chH*0.22, chW*0.36, chH*0.56, 6); g.stroke();
+  rr(chX + 1, chY + 1, chW - 2, chH - 2, chW*0.14); g.strokeStyle = 'rgba(255,248,220,0.6)'; g.lineWidth = 1.5; g.stroke();
+  // wave mark next to the chip
+  waveMark(chX + chW + w*0.07, chY + chH/2, w*0.07, '#e9e3d6', 0.85);
+  // bank name and number (invented)
+  g.fillStyle = INK; g.font = `800 ${Math.round(w*0.062)}px Sora`; g.textBaseline = 'alphabetic';
+  g.fillText('Lumen', -w*0.40, -h*0.26);
+  g.font = `500 ${Math.round(w*0.026)}px Sora`; g.fillStyle = 'rgba(241,238,232,0.6)'; g.fillText('DEBIT', w*0.27, -h*0.27);
+  g.font = `700 ${Math.round(w*0.046)}px 'JetBrains Mono'`; g.fillStyle = 'rgba(241,238,232,0.88)';
+  g.fillText('•••• •••• •••• 4821', -w*0.40, h*0.22);
+  g.font = `500 ${Math.round(w*0.03)}px Sora`; g.fillStyle = 'rgba(241,238,232,0.55)'; g.fillText('A. CUSTOMER      09/29', -w*0.40, h*0.37);
+  // hologram tile (our own; no network mark)
+  const hx = w*0.27, hy = h*0.24, hw = w*0.13, hh = hw*0.62;
+  const hg = g.createLinearGradient(hx, hy, hx + hw, hy + hh);
+  hg.addColorStop(0, '#d9d3c4'); hg.addColorStop(0.35, '#f3e7c7'); hg.addColorStop(0.6, '#b9c9c0'); hg.addColorStop(1, '#8f8a7c');
+  rr(hx, hy, hw, hh, 8); g.fillStyle = hg; g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1;
+  g.strokeStyle = 'rgba(255,250,235,0.5)'; g.lineWidth = 1.5; g.stroke();
+  g.strokeStyle = 'rgba(60,60,50,0.35)'; g.beginPath(); g.arc(hx + hw/2, hy + hh/2, hh*0.3, 0, 7); g.stroke();
+g.restore(); g.restore();
+}
+
+// ---------- the terminal: graphite body, glass screen, keypad, lit tap zone ----------
+function terminal(cx, cy, w, state) {
+  const h = w*1.62, r = w*0.12;
+  shadow(cx, cy + h*0.52, w*1.1, 80, 0.75);
+  g.save(); g.translate(cx, cy);
+  // side thickness (right)
+  rr(-w/2 + 14, -h/2 + 10, w, h, r); g.fillStyle = '#0c0c0c'; g.fill();
+  const b = g.createLinearGradient(-w/2, -h/2, w/2, h/2);
+  b.addColorStop(0, '#3b3a38'); b.addColorStop(0.5, '#252423'); b.addColorStop(1, '#171716');
+  rr(-w/2, -h/2, w, h, r); g.fillStyle = b; g.fill();
+  rr(-w/2 + 1, -h/2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,236,205,0.28)'; g.lineWidth = 2; g.stroke();
+  // key light on the upper body
+  const kl = g.createRadialGradient(-w*0.15, -h*0.45, 4, -w*0.15, -h*0.45, w*0.9);
+  kl.addColorStop(0, 'rgba(242,184,102,0.20)'); kl.addColorStop(1, 'rgba(242,184,102,0)');
+  rr(-w/2, -h/2, w, h, r); g.fillStyle = kl; g.fill();
+  // screen
+  const sx = -w*0.40, sy = -h*0.43, sw = w*0.80, shh = h*0.36;
+  rr(sx - 6, sy - 6, sw + 12, shh + 12, 22); g.fillStyle = '#080808'; g.fill();
+  const sg = g.createLinearGradient(0, sy, 0, sy + shh);
+  sg.addColorStop(0, '#1c2a27'); sg.addColorStop(1, '#0f1716');
+  rr(sx, sy, sw, shh, 16); g.fillStyle = sg; g.fill();
+  g.save(); rr(sx, sy, sw, shh, 16); g.clip();
+  g.textAlign = 'center';
+  g.fillStyle = 'rgba(241,238,232,0.6)'; g.font = `500 ${Math.round(w*0.06)}px Sora`; g.fillText('Corner Café', 0, sy + shh*0.18);
+  g.fillStyle = INK; g.font = `800 ${Math.round(w*0.17)}px Sora`; g.fillText('$12.40', 0, sy + shh*0.52);
+  if (state === 'ok') {
+    g.fillStyle = LEAD; g.beginPath(); g.arc(0, sy + shh*0.77, w*0.075, 0, 7); g.fill();
+    g.strokeStyle = '#0d2a20'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(-w*0.033, sy + shh*0.77); g.lineTo(-w*0.008, sy + shh*0.80); g.lineTo(w*0.038, sy + shh*0.735); g.stroke();
+  } else {
+    g.fillStyle = KEY; g.font = `700 ${Math.round(w*0.065)}px Sora`; g.fillText('TAP CARD', 0, sy + shh*0.80);
+  }
+  // glass sheen
+  const gl = g.createLinearGradient(sx, sy, sx + sw*0.6, sy + shh);
+  gl.addColorStop(0, 'rgba(255,255,255,0.09)'); gl.addColorStop(0.4, 'rgba(255,255,255,0)');
+  g.fillStyle = gl; g.fillRect(sx, sy, sw, shh);
+  g.restore();
+  // tap zone: wave mark on the body under the screen
+  waveMark(w*0.04, -h*0.005, w*0.12, KEY, 0.95);
+  // keypad 4x3
+  const kx = -w*0.36, ky = h*0.07, kw = w*0.72, kh = h*0.36;
+  for (let rI = 0; rI < 4; rI++) for (let cI = 0; cI < 3; cI++) {
+    const bw = kw/3 - 18, bh = kh/4 - 18, x = kx + cI*kw/3 + 9, y = ky + rI*kh/4 + 9;
+    rr(x, y + 5, bw, bh, 14); g.fillStyle = '#0c0c0c'; g.fill();
+    const kg = g.createLinearGradient(0, y, 0, y + bh);
+    kg.addColorStop(0, '#45433f'); kg.addColorStop(1, '#2c2b29');
+    rr(x, y, bw, bh, 14); g.fillStyle = kg; g.fill();
+    rr(x + 1, y + 1, bw - 2, bh - 2, 14); g.strokeStyle = 'rgba(255,240,215,0.22)'; g.lineWidth = 1.5; g.stroke();
+    const lab = ['1','2','3','4','5','6','7','8','9','✕','0','✓'][rI*3 + cI];
+    g.fillStyle = lab === '✕' ? ALERT : lab === '✓' ? LEAD : 'rgba(241,238,232,0.85)';
+    g.font = `700 ${Math.round(bh*0.42)}px Sora`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(lab, x + bw/2, y + bh/2 + 2);
+  }
+  g.textBaseline = 'alphabetic';
+  // status LEDs (4, the contactless status lights)
+  for (let i = 0; i < 4; i++) {
+    const on = state === 'ok' ? true : i < 1;
+    g.fillStyle = on ? (state === 'ok' ? LEAD : KEY) : '#3a3936';
+    g.beginPath(); g.arc(-w*0.18 + i*w*0.12, -h*0.065, 7, 0, 7); g.fill();
+  }
+  g.restore();
+}
+
+function rings(cx, cy, n, s, a) {
+  for (let i = 0; i < n; i++) {
+    g.save(); g.translate(cx, cy); g.scale(1, 0.38);
+    g.strokeStyle = KEY; g.globalAlpha = a*(1 - i/n); g.lineWidth = 5 - i;
+    g.beginPath(); g.arc(0, 0, s*(0.4 + i*0.32), 0, 7); g.stroke(); g.restore();
+  }
+}
+
+function caption(txt, key) {
+  g.font = '700 64px Sora'; g.textAlign = 'left'; let x = W*0.04; const y = H*0.70;
+  for (const w of txt.split(' ')) { g.fillStyle = w.replace(/[^A-Za-z]/g, '') === key ? KEY : INK; g.fillText(w, x, y); x += g.measureText(w + ' ').width; }
+}
+
+function draw(){
+ground();
+if (SHOT === 'tap') {
+  terminal(W*0.5, H*0.60, W*0.52, 'wait');
+  rings(W*0.5, H*0.43, 4, 250, 0.9);
+  shadow(W*0.52, H*0.40, W*0.55, 60, 0.35);
+  card(W*0.5, H*0.30, W*0.70, -0.16, 0.55, 0.8);
+} else if (SHOT === 'card') {
+  shadow(W*0.5, H*0.62, W*0.8, 90, 0.7);
+  card(W*0.5, H*0.50, W*0.86, -0.08, 0.25, T);
+} else if (SHOT === 'terminal') {
+  terminal(W*0.5, H*0.50, W*0.62, P.get('state') || 'ok');
+} else if (SHOT === 'chip') {
+  shadow(W*0.5, H*0.75, W*1.2, 120, 0.6);
+  card(W*0.78, H*0.52, W*2.4, -0.04, 0.1, 0.9);
+}
+document.documentElement.setAttribute('data-ready', '1');
+}
+Promise.all(['800 40px Sora','700 40px Sora','500 40px Sora',"700 40px 'JetBrains Mono'"].map(f=>document.fonts.load(f))).then(draw, draw);
+</script></body></html>
