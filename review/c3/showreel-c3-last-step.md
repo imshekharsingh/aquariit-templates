@@ -229,7 +229,6 @@ FIX (6 items), for tomorrow's render (owner chat: no 4th render today):
 5. Empty headline slot 14.17-14.6 s: "Add one." enters as "55 mm" leaves (gap 0.1 s or less). -> Motion designer
 6. First second: "looks like" to 3x the small hook words (A7 item 4). -> Art director
 CRITIC: NOT READY (v4): the "fall" at 6 s looks like a safe step down, not a fall, and at 12-14 s you cannot see what is 55 mm wide. Detail: (a) drop 113 px, one riser, lands 0.15 s before "fall" and stands still; (c) dimension 47 px between ticks (4.4 % of width), arrowheads 28 px, leader 820 px from the 195 px "55 mm"; also floor band luma 13-21 (24), loop jump 8.1 (29), empty headline 14.17-14.6 s (44); (d) "anymore" +17-22 dB over the bed, PASS; fixes 1-6 above, for tomorrow.
-PREFLIGHT-ALL: PASS 0a1ccfcb (showreel-c3-last-step, 33 s)
 
 ## Builder: critic fixes 1-6 (Fri 11 Dec; owner chat read-back OK)
 Picture only: script v2, voice.at, pauses, palette roles and beats unchanged. Scene scripts/channel3/last-step.html.
@@ -288,3 +287,13 @@ FIX (3 items), for the next render (the 6th: the owner chat asks the client firs
 3. Ending: "anymore" ends 16.80 s and the reel runs to 19.25 s (2.45 s). Bring the end to 1.5 s or less after the word: DUR about 18.25 s with the outro moved up 1.0 s (sweep 16.95 s, end line held 0.8 s+, loop wipe 17.40 s, hook back 17.63 s), loop last -> frame 0 kept at 1.5 or less -> Motion designer (DUR in the config: Gatekeeper re-proves ENDING, PACE and the loop)
 Not fixes (note for the builder): add the 10-12 px 2-3 frame camera jolt on the 5.83 s impact if it is cheap; remove the grey tab at the tread strip's left end in the loupe (x 475-500, y 882-892, 12.5-13.3 s).
 CRITIC: NOT READY (v5): the fix wipe at 9 s is over in 0.30 s (the channel rule asks 0.40-0.50 s), one frame at 8.93 s shows two headlines on top of each other, and the reel runs 2.45 s past its last word. Detail: fixes 1-6 of the previous critic all hold (fall 5.40-5.83 s with impact 0.07 s before "fall"; loupe dimension 186 px = 17 % of the width; floor 35-42 with +6-11 joints; loop 1.21 vs 1.23; headline gap 0.07 s; "looks like" 3.0x); LOCKED 15 of 15; 78 points 74 PASS / 3 FAIL (9, 40, 50, one frame) / 1 n/a; ledger C-TOP-4 and C-TOP-10 missed; "anymore" 11-22 dB over the bed, PASS; PREMIUM 7.5/7/7, COMPOSITION 7.5; fixes 1-3 above, plus one owner-chat ruling on grey vs sand stone.
+PREFLIGHT-ALL: PASS 0b63c04a (showreel-c3-last-step, 32 s)
+
+## Builder: v6 fixes (Fri 11 Dec; client YES to the extra render, owner chat GO: critic v5 fixes 1-3 plus fix 4)
+1. Fix wipe: the pencil line travels 0.45 s from "contrasting" on a sine ease (peak step about 57 css px = 10.6 % of the width a frame; was inOut3, 216 px steps).
+2. 8.93 s doubled headline: the "Approved Document M / England" card now leaves 0.40-0.12 s before "contrasting", so it is gone before "Contrast." draws in (the card was the second "headline"). Local 8.75-8.90 s: one headline at a time.
+3. Ending: DUR 19.25 -> 18.25 s (config and scene); the last word ends about 16.8 s, so the reel ends about 1.45 s after it; the sweep, end-line hold, loop wipe and hook return move with A.loop = DUR - 0.9. Local loop: last frames vs frame 0 0.78-0.9 against a 1.19 frame step.
+4. Grey on grey (owner chat): stone and the model floor are one warm grey (#a9a49b / #a6a198 / #a8a39a, the old sand's value, luma about 163); the saffron strips stay the payoff. HARMONY PASS locally (H1 100 %, H4 0.65, H5 0.024, H6 0.25, 37 samples). The ground plane in front stays spruce (locked 8: Spruce and saffron). OQA LOOK on the preview now also notes "washed-out grey 13 % (at most 12 %)": covered by the existing LOOK waiver, flagged to the owner chat.
+Also: the impact jolt now lands on the sampled frames (11 / -6 / 2.4 px at 1080 on the 3 frames from the impact; v5 measured 0 px); the magnifier's light run is saffron-white, not a grey tab.
+Local: stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; PREFLIGHT-ALL PASS 0b63c04a.
+

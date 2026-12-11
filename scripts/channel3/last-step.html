@@ -1607,7 +1607,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 4000); }); document.head.appendChild(l); })();
   var RED = '#c45e3d', REDT = '#d27255', SAF = '#e3ad4b', SAFD = '#8f5d04', SAFL = '#e9ce94', INK = '#0f1e1d', CREAM = '#f5eee0', WARM = '#f6dcb4';
   var TEXT = "Sometimes the last step looks like the floor. Grey stairs on grey floors hide every edge, and you fall. English building rules ask for a contrasting strip on each edge. Fifty five millimetres wide. Add one, and the last step can't hide anymore.";
-  var DUR = 19.25, V, PH, A = {}, MOVES = [], ST = [0, 3.27, 7.40, 11.86, 14.46];
+  var DUR = 18.25, V, PH, A = {}, MOVES = [], ST = [0, 3.27, 7.40, 11.86, 14.46];
   var IO = function(k){ return E.inOut3(cl(k)); }, OUT = function(k){ return E.out3(cl(k)); }, f1 = function(v){ return (+v).toFixed(1); };
   var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // ---------- the model: an oblique projection (depth runs up and right), world px of the 540x960 frame ----------
@@ -1620,7 +1620,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function quadFront(x0, x1, z0, z1, d){ return [p3(x0, z0, d), p3(x1, z0, d), p3(x1, z1, d), p3(x0, z1, d)]; }   // a face looking at us
   var TR = []; for (var i = 0; i < N; i++) TR.push({ x0: i === 0 ? LAND : i * G, x1: (i + 1) * G, z: (N - i) * R });   // treads, top to bottom; nosing at x1
   // stone greys, all within 2 % of each other (the fault: no edge reads); the plaster wall is the light material (F7)
-  var C = { tread: '#b3a283', riser: '#af9e80', floor: '#b1a082', front: '#7c7e79', slab: '#34555a', slabR: '#2b484c', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
+  var C = { tread: '#a9a49b', riser: '#a6a198', floor: '#a8a39a',   /* critic v5 / owner chat fix 4: one warm grey for stone and floor, same value as the old sand (luma about 163), so "grey on grey" is what you see */ front: '#7c7e79', slab: '#34555a', slabR: '#2b484c', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
   // ---------- voice anchors ----------
   function at(w, n){ var v = V.at(w, n); return v > 90 ? null : v; }
   function anchors(words){
@@ -1811,7 +1811,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // stone grain: fixed specks on every tread, the floor and the risers (they settle in during the build)
     var gr = ''; for (var q = 0; q < 140; q++) { var ti = q % (N + 1), sx, sz, sd = 8 + rnd(q + 3) * (W - 16), rr = .7 + rnd(q + 9) * .7;
       if (ti < N) { var s2 = TR[ti]; sx = s2.x0 + 3 + rnd(q + 1) * (s2.x1 - s2.x0 - 6); sz = s2.z; } else { sx = N * G + 4 + rnd(q + 1) * (FLX - N * G - 8); sz = 0; }
-      var gp = p3(sx, sz, sd); gr += '<circle cx="' + f1(gp[0]) + '" cy="' + f1(gp[1]) + '" r="' + rr.toFixed(2) + '" fill="' + (q % 3 ? '#968566' : '#cdbd9c') + '"/>'; }
+      var gp = p3(sx, sz, sd); gr += '<circle cx="' + f1(gp[0]) + '" cy="' + f1(gp[1]) + '" r="' + rr.toFixed(2) + '" fill="' + (q % 3 ? '#8d8880' : '#c6c1b7') + '"/>'; }
     h += '<g opacity="' + (.55 * bg).toFixed(3) + '">' + gr + '</g>';
     // the front cut face (the model's section): the stair profile, the slab, two strata lines
     var fr = [p3(LAND, -SLAB, 0), p3(FLX, -SLAB, 0), p3(FLX, 0, 0), p3(N * G, 0, 0)];
@@ -1906,7 +1906,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // the pencil line's x: off the left edge (before) -> sweeps right on "bright" -> back to x 50 % (proof) -> off left for the loop
   var LX0 = 24, LX1 = 516;
   function SWX(t){ return t > A.half && t < Math.min(A.half + 1.0, A.loop - .05) ? mix(LX0 - 40, LX1 + 70, IO(P(t, A.half, A.half + 1.0))) : -999; }
-  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, E.inOut3(P(t, A.wipe, A.wipe + .45))); if (t >= A.loop) x = mix(LX1, LX0 - 64, E.inOut3(P(t, A.loop, A.loop + .35))); return x; }
+  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, .5 - .5 * Math.cos(Math.PI * P(t, A.wipe, A.wipe + .45)));   /* critic v5 fix 1: sine ease, the travel reads 0.45 s, no frame step over 12 % */ if (t >= A.loop) x = mix(LX1, LX0 - 64, E.inOut3(P(t, A.loop, A.loop + .35))); return x; }
   function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
   function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .45, A.wipe + .6)), P(t, A.loop - .12, A.loop) * (1 - P(t, A.loop + .3, A.loop + .42))); }
   function pencilLine(t){ var x = lineX(t), up = lineUp(t), xp = lineX(t - .08), e = DT.svg('pline', 'line'), y0 = 340, y1 = 700, u = OUT(up);
@@ -1933,7 +1933,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var ke = P(t, A.swap + .8, A.loop - .1) * (1 - IO(P(t, A.loop - .2, A.loop + .35))); c[2] *= 1 + .06 * ke; c[0] += 14 * ke; c[1] += 8 * ke;
     c[0] += dx + d2; c[1] += dx * .32;
     // critic fix 1: a 3-frame camera jolt on the fall's impact (about 11 px at 1080 on the impact frame), declared in TRANSITIONS
-    var kj = t - A.find; if (kj > 0 && kj < .16) c[1] += 5.6 * Math.sin(kj * 40 + 1.2) * Math.exp(-kj * 20) / c[2];
+    var kj = t - A.find; if (kj >= 0 && kj < .1) c[1] += [5.5, -3, 1.2][Math.min(2, Math.floor(kj * 30 + 1e-6))] / c[2];   /* 11 / -6 / 2.4 px at 1080 on the 3 frames from the impact */
     var hw = IO(P(t, A.grey1 - .6, A.grey1 - .1)) * (1 - IO(P(t, A.swap + .3, A.swap + .9)));
     var hkv = Math.max(1 - IO(P(t, A.grey1 - .2, A.grey1 + .15)), IO(P(t, A.loop - .2, A.loop + .35)));
     if (hkv > 0) { var mk0 = topY(c); if (mk0 < HKB) c[1] -= hkv * (HKB - mk0) / c[2]; }   /* critic fix 6: the bigger "looks like" keeps the stair top clear of the hook */
@@ -1995,7 +1995,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     for (var gi = 0; gi < 26; gi++) sec += '<circle cx="' + f1(QX - 8 - rnd(gi + 700) * 150) + '" cy="' + f1(QY + 10 + rnd(gi + 800) * 160) + '" r="' + f1(1 + rnd(gi + 900) * 1.4) + '" fill="#cdbd9c" opacity=".35"/>';
     sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + ' H' + QX + ' V' + QY + ' H' + (QX - LG + TH) + ' Z" fill="url(#bstrip)"/>';
     sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH + .8) + ' H' + (QX + TH - .8) + ' V' + (QY - TH + LG) + '" stroke="#fff4d8" stroke-width="1.6" fill="none" opacity=".9"/>';
-    var sw = P(t, A.wide - .1, A.wide + .6); if (sw > 0 && sw < 1) { var sp2 = mix(-LG, LG, IO(sw)); sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + '" stroke="#fffaf0" stroke-width="' + TH + '" fill="none" pathLength="' + (2 * LG) + '" stroke-dasharray="26 ' + (4 * LG) + '" stroke-dashoffset="' + f1(-(sp2 + LG) + 13) + '" opacity="' + (.75 * Math.sin(Math.PI * sw)).toFixed(3) + '"/>'; }
+    var sw = P(t, A.wide - .1, A.wide + .6); if (sw > 0 && sw < 1) { var sp2 = mix(-LG, LG, IO(sw)); sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + '" stroke="#fff3cf" stroke-width="' + TH + '" stroke-linecap="round" style="mix-blend-mode:screen" fill="none" pathLength="' + (2 * LG) + '" stroke-dasharray="26 ' + (4 * LG) + '" stroke-dashoffset="' + f1(-(sp2 + LG) + 13) + '" opacity="' + (.75 * Math.sin(Math.PI * sw)).toFixed(3) + '"/>'; }
     g += '<g clip-path="url(#bclip)">' + sec + '</g>';
     // the two dimensions, each with its tag
     var CR = CREAM, dA = OUT(P(t, k0 + .62, k0 + .98)) * (1 - kout), tA = OUT(P(t, k0 + .82, k0 + 1.1)) * (1 - kout), dB = OUT(P(t, k0 + .95, k0 + 1.3)) * (1 - kout), tB = OUT(P(t, k0 + 1.12, k0 + 1.42)) * (1 - kout);
@@ -2030,7 +2030,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var qk = E.back(P(t, 1.05, 1.4), 1.4) * (1 - IO(P(t, A.out - .2, A.out + .15))), wob = 6 * Math.sin(t * 4.2), qp = p3(326, 0, W * .42);
     EL.qm.style.left = f1(qp[0] - 50) + 'px'; EL.qm.style.top = f1(qp[1] - 196) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the Approved Document M chip grows out of the wall's top (left), holds, folds back into the wall
-    var dk = OUT(P(t, A.english + .15, A.english + .6)), dout = IO(P(t, A.bright - .15, A.bright + .1)), wp = [40, 236];
+    var dk = OUT(P(t, A.english + .15, A.english + .6)), dout = IO(P(t, A.bright - .4, A.bright - .12))   /* critic v5 fix 2: out before the next headline */, wp = [40, 236];
     // rescue: the card sits in the headline slot at screen size (counter-scaled against the camera), centred, 22 px type (44 px at 1080)
     var cw = EL.doc.offsetWidth || 404, sx = (540 - cw) / 2, sy = mix(236, 282, E.back(P(t, A.english + .15, A.english + .6), 1.4)) - 8 * dout;   /* drops out of the headline */
     EL.doc.style.left = Math.round(sx) + 'px'; EL.doc.style.top = Math.round(sy) + 'px';   /* screen space, whole pixels: no sub-pixel shimmer on the type */ EL.doc.style.opacity = (cl(dk * 2) * (1 - dout)).toFixed(3);
