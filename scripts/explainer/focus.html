@@ -24,7 +24,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 /* the shop card: the page the button lives on */
 #card{left:38px;top:318px;width:464px;height:350px}
 /* client D4 (draft #4 Not yet): nothing appears whole: the card body grows out of the button (box set in seek), its parts draw on after it */
-#cbg{left:0;top:0;width:464px;height:350px;border-radius:34px;background:linear-gradient(180deg,#2a313c 0%,#20262f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 3px rgba(0,0,0,.45),0 24px 40px -8px rgba(0,0,0,.5)}
+#cbg{left:0;top:0;width:464px;height:350px;border-radius:34px;background:linear-gradient(180deg,#3d4655 0%,#313945 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07),0 2px 3px rgba(0,0,0,.45),0 24px 40px -8px rgba(0,0,0,.5)}
 #co{left:0;top:0;width:464px;height:350px;overflow:visible;pointer-events:none;z-index:3}
 #co rect{fill:none;stroke:#e3c8a3;stroke-width:1;vector-effect:non-scaling-stroke}
 #cshadow{left:58px;top:640px;width:424px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
@@ -49,7 +49,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #q{left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:26px;background:#6a4136;box-shadow:0 2px 3px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font:800 34px/52px var(--f);color:#f2eee6;text-align:center;opacity:0;z-index:6}
 /* screen space */
 #lnk{left:0;top:0;width:540px;height:720px;pointer-events:none;overflow:visible;z-index:5}
-#code{left:38px;top:300px;width:464px;height:150px;border-radius:24px;background:linear-gradient(180deg,#272b34,#15181e);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55);overflow:hidden;opacity:0;z-index:6}
+#code{left:38px;top:300px;width:464px;height:150px;border-radius:24px;background:linear-gradient(180deg,#343a47,#242933);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55);overflow:hidden;opacity:0;z-index:6}
 #cd{left:26px;top:22px;font:500 28px/40px var(--m);white-space:pre;color:#f2eee6}
 #cd .d{color:#8a909a}#cd .k{color:#e6e1d8;border-radius:6px}#cd .r{color:#dca592}#cd .b{color:#8db9fa}
 #cs{left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:500 24px/1 var(--m);white-space:nowrap;opacity:0}
@@ -1273,7 +1273,7 @@ var PF = (function(){
 /*finish:end*/
 
 // the finish layer's hero (rim on the shop card) and its dissolve list (the stage's own ids), as in the starter
-(function(){ var O = {"rim":"#cbg","soften":"#vp [id]"}, base = null;
+(function(){ var O = {"rim":"#cbg","rimOpts":{"alpha":.42},"soften":"#vp [id]"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t);
       // client D2 (flicker, 11 Dec): at the end of a dissolve PF.apply clears an inline opacity that equals its own last value; when the scene itself had just
