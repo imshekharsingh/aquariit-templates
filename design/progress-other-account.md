@@ -16,3 +16,4 @@ One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next
 2026-12-12 00:40 IST | tech-phone-tilt | draft #4 in the app (DRAFT PASS 6b649492, run 48846497290); builder paused | grade after tap-pay closes
 2026-12-12 01:05 IST | showreel-tech-tap-pay | old builder session_01YGjqKKkybkBNt8CWe4yaTY (offline ~5 h, missed the hand-over) passed its 5 gate fixes (EDGES, HARMONY H5, FLICKER) to the new builder and was archived; cost about $8.05. Leftover branch wip/tech-tap-pay-d8-fixes (unmerged) | new builder folds the fixes into the ONE draft
 2026-12-12 01:20 IST | showreel-tech-tap-pay | draft #4 in the app (DRAFT PASS ac0cc9d9, run 48854802340); owner grade feel 7/10, 66/81, SENT BACK: the 6-item fix list was not applied | money ask tappay-d5 (~$3-5) in Needs you; draft #5 on a yes
+2026-12-12 01:00 IST | showreel-tech-tap-pay | client YES to draft #5 (~$3-5; builder cap now $11) | builder sends stills + tap frames -> owner OK -> ONE draft
