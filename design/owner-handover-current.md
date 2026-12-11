@@ -79,6 +79,7 @@ The 04:11 fresh-session start is disabled (a fresh session has no repo and no se
 - Only the client skips a reel before the 13:30 cut-off. A reel not clear by 21:00 IST is held and reported, never posted as is.
 
 ## 7. Lessons
+- A hand-over is not done when the file is pushed: in the SAME reply, give the client the ready-to-paste start message for the new session (sessions on two accounts cannot message each other). 11 Dec: the client had to ask twice.
 - Every check passed and the reels were still weak: judge the OBJECT and the STORY first, at full size, then the checks. Score from the full reel at 3 fps AND full-size key frames; a 180 px sheet hides a fake object.
 - A builder that pushes to a branch the pipeline already merged conflicts (lost about 40 min three times): one NEW branch per push. Before dispatching a render, check main's config and scene match the passing commit.
 - Render with parts=3 (parts=1 took about 60 min). The app's version number comes from the R2 manifest; the CRITIC line must name it (the last CRITIC line wins).
