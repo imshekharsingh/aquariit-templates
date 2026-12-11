@@ -3624,3 +3624,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - app questions fix re-landed; sent-back drafts show the buttons (owner chat session_01AYvWRhykdyMDYDGccKVe5a)
 - #3160 (Questions for you at the top of Today, details box on every ask and check) failed to merge; re-applied on a new branch from main.
 - Client 11 Dec: "Why do I not see it all in app? ... Any questions, put it in same section as draft with box to provide answer". A sent-back draft now shows Good / Not yet, the checklist and details boxes too; the owner chat's questions go into each reel's draft checklist (draft-checks.mjs), not chat.
+
+## 11 Dec 2026 - tech phone-tilt draft 7 PASS, in the app as draft #3 (builder)
+- The fix plan for draft #3 (owner chat GO, cap +$12): two framings in the chip (wide die, then closer on the landing side from "Tilt"), a 38 % fall that hits (the lower plates flash and kick, a thud), 2 plates a side 2x thicker with longer overlap, a solid blue gap bar and a >< marker, chip light depth (cool key, inner vignette, amber bounce, lit anchor caps, two-tone package edge), a caption pill never more visible than its words.
+- Draft 7 (48775714750) PASS daf88664: PACE 2.61, HARMONY H6 0.37, ALIVE HOLD LIFE 0.53 s. The first dispatch (48775165801) stopped at the new SCRIPT gate (needs a "SCRIPT: TIMED <date> <n> words, <span> s, <w/s>" line from a real-voice timing); added from the measured drafts.
+- Lesson: a framing raised or lowered in one beat can touch the caption band in another (the wide die's lower edge met the pill top at 10.5 s): rerun preflight TEXT CLEAR after every camera change.

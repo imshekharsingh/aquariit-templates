@@ -43,4 +43,8 @@
 | 2026-12-11 | web | showreel-66-focus draft #3 | client D2: draw-on elements, flicker hunt (local 30 fps captures), SOFTEN workaround, fonts and edges, 1 cancelled + 1 CI draft (PASS 62c8dfca, in the app) | about 10-12 more (estimate), about 38-41 in all |
 | 2026-12-11 | c3 | showreel-c3-last-step v6-v7 + draft #4 | critic v6/v7 fixes, two-leg gait (client D3), 3 CI drafts, 1 critic subagent (v5), local capture scans | session total 25.67 (get_session), past the 20 line set in the brief |
 | 2026-12-11 | web | showreel-67-faq draft #1 | builder: idea, hero still, 3 Voice check samples, scene from the starter, calm passes (local preflight loops), 2 CI drafts (1 FAIL PACE / CALM, 1 PASS 80e5f0e1, in the app) | about 15-20 (estimate; get_session shows no cost field) | cap $30 |
+<<<<<<< Updated upstream
 | 2026-12-11 | c3 | showreel-c3-last-step draft #5 | PLAN D5 (one body, rail, fixed legs, person on stage), 1 CI draft | session total 29.33 (get_session); +1.85 for this draft round against the +10 cap |
+=======
+| 2026-12-11 | tech | showreel-tech-phone-tilt draft 7 | the draft #3 plan, local preflight / scan loops, 2 CI draft dispatches (1 stopped at the SCRIPT gate before building, 1 PASS daf88664, draft #3 in the app) | about 9 more, about 58 in all (estimate; get_session shows no cost field) | owner chat GO with a +$12 cap (11 Dec) |
+>>>>>>> Stashed changes
