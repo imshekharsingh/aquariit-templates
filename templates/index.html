@@ -1764,7 +1764,8 @@
       b.appendChild(g); }
     var rx = (DREACT[name] || {})[d.n];
     // client 11 Dec: the Good / Not yet buttons show ONLY when the owner chat has graded the draft "Waiting on you" (or the client already answered)
-    if (!rx && !(ds && ds.k === 'waiting')) { b.appendChild(el('p', 'mute', ds && ds.k === 'sent-back' ? 'Nothing for you to do: the owner chat sent this draft back. You will be asked when a draft is ready for you.' : ds && ds.k === 'replaced' ? 'A newer draft replaced this one.' : 'Nothing for you to do yet: the owner chat is grading this draft.')); }
+    // client 11 Dec evening: "Why do I not see it all in app?": a SENT-BACK draft also shows the buttons, the checklist and the details boxes
+    if (!rx && !(ds && (ds.k === 'waiting' || ds.k === 'sent-back'))) { b.appendChild(el('p', 'mute', ds && ds.k === 'sent-back' ? 'Nothing for you to do: the owner chat sent this draft back. You will be asked when a draft is ready for you.' : ds && ds.k === 'replaced' ? 'A newer draft replaced this one.' : 'Nothing for you to do yet: the owner chat is grading this draft.')); }
     else { b.appendChild(el('p', 'mute', 'Small size, real voice and sound. Does it feel right? Your tap goes to the builder and the reviewer.'));
     var box = el('div', 'rreact'); b.appendChild(box);
     if (rx) { var p = el('p', 'rsaid', rx.v === 'good' ? 'You said: Good.' : 'You said: Not yet. The builder reads it first.'), ch2 = el('button', 'jmore', 'Change my answer'); ch2.type = 'button';
