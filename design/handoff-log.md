@@ -3708,3 +3708,4 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Demo: scripts/explainer/demo/lookdemo.html (+ .json), 7.5 s, web palette, kit only; draft rendered locally (seek.mjs --draft), 4 stills at 1080x1920 in review/kit/lookdemo-*.png. Docs: design/gold.md "Look kit", design/premium-standard.md.
 - Lessons: (1) the gold web scene itself reports a dashed highlight and blurred hook words under LOOKKIT, so the gate is WARN first; (2) colour-only filters (the finish grade) must not count as a filter over text; (3) a ring burst on a WIDE card scales into two long lines: burst a hero or a point, arrive a card.
 
+- calm meter (Ref 43 calm/elegance ask): scripts/qa/calm-metrics.py (move area, regions at once, pauses, negative space, edges, things on screen, hues, saturation, alignment); refs-study ASKS "calm": true runs it in CI so references and our reels are measured the same way.
