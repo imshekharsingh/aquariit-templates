@@ -2,6 +2,54 @@
 
 Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026, 18:30 IST** (owner chat session_01AYvWRiASLFdSbGuS8VLBZk, took over at 17:57 from session_01AYvWRhykdyMDYDGccKVe5a, now archived). Earlier: 18:00 by session_01AYvWRhykdyMDYDGccKVe5a, 16:00 by session_01AYvWRk3RDU1x72TdjxFB4z.
 
+## 00. LATEST (Fri 11 Dec 23:40 IST, first-account owner chat session_01AYvWRiASLFdSbGuS8VLBZk; read this before section 0)
+**WHO OWNS WHAT (so nothing collides):**
+- FIRST ACCOUNT (this owner chat) keeps:
+  - web showreel-66-focus until it is posted;
+  - the reference studies (refs 39, 40 and 41, running);
+  - all scheduled tasks (report-only prompts).
+  It touches no other reel.
+- OTHER ACCOUNT runs every other reel: c3-last-step, c3-popcorn-decoy, tech-tap-pay, tech-phone-tilt, web 67-faq, and all new reels. It does NOT touch showreel-66-focus, scripts/explainer/focus.*, or review/web/showreel-66-focus.md.
+- Talk only through this file and design/open-items.md on main (the two accounts cannot message each other).
+
+**Client rules added tonight (verbatim where quoted), for every reel:**
+1. GRADE BY FEEL: "I'm not a designer so it's all about overall visual experience as human".
+   - Watch first at phone speed; the FEEL score out of 10 leads. Anchors: Ref 42 = 9, Ref 43 = 9 (the client's favourites), lazy-v3 = 8.
+   - Then count only defects visible at real speed: flicker, shimmer, soft text, collisions, ghosts, holds over 1.5 s.
+   - The 81 points and scripts/qa/calm-metrics.py are diagnostics only.
+   - SCOPE (client, 11 Dec: no negative impact): applies from now on, ADDED on top of the existing checks. No reel already graded, approved (Good) or rendered is re-graded, reopened or downgraded. The locked lists and the real-speed defect checks stay as they are, so the quality floor never drops. Comparing today's reels with Refs 42/43 is information only, never a reason for rework without the client's yes.
+   - Written into ground-rules rule 8, anchor-lazy-v3, draft-check, critic.md and the studio-critic skill (PR #3300, merging).
+2. FULL SIZE: "always send the full size because that's important".
+   - Drafts reach the app at 1080 (merged #3293); a draft now takes about 5 min.
+   - Graders check FULL-SIZE 1080 stills, never only the 3 fps sheet.
+   - A builder sends full-size stills of the fixed moments BEFORE dispatching a draft, and the owner chat checks them.
+3. ONE consolidated fix list per round, after a full-size frame-by-frame look at the WHOLE draft (the 11 Dec ring reel took 11 drafts because fixes went out a few at a time).
+
+**Kit (merged, on by default for NEW reels from scripts/starter.mjs):**
+- LOOK KIT, scripts/kit/look.js (PL): one card style with one 2 px top-lit edge, a ground lift behind the hero, a type scale (whole pixels, no filter on text, warm white), word captions with the key word on its visual hit, an arrival ring (one halo at rest), travel routed around text, idle (no hold over 1.2 s), into-next, and the LOOKKIT audit (report-only until about 21 Dec). Merged in #3288 and #3292.
+- ShotCraft recipes, scripts/kit/shotcraft.js (SC, Apache-2.0, credited): 3 shown to help (deal, rowEmbed, downgrade); the others are marked "not shown". Merged in #3299.
+- librosa: NOT adopted (worse than our lab).
+- Calm rules CALM-1..8: review/refs/ref-43/calm-and-skills.md.
+
+**Plan for ONGOING reels (owner chat recommendation; the client can override):**
+- Every ongoing reel, now and at no cost: the client rules 1-3 above, and the LOOKKIT audit as a report.
+- Reels the client said Good to (c3-last-step; 66-focus): do NOT retrofit the kit. An approved point must never be undone (ground rule 1).
+- Reels still in drafting (tech-tap-pay, c3-popcorn-decoy, tech-phone-tilt): in their NEXT draft only, apply the kit pieces that fix what the client complained about: word-synced captions, no hold over 1.2 s, single clean edges and one halo, crisp text. No full restyle, and each reel keeps its own colours. The money rule applies: about $3-6 per draft, ask in the app.
+
+**web showreel-66-focus (first account):**
+- Draft #11: client GOOD (Feedback #22). The client said YES to the final render (about $5-8; builder session_01AYvWRje5m2fLczW8EYmUH1, cap $31).
+- main holds the exact #11 scene (#3297). The render gate refused on an OVERLAP/TEXT CLEAR flag (the pill row fold at 11.5 s and its 12 px gaps).
+- An independent critic, session_01AYvWRgh1Z5mykoJ1UkgLFR, is checking whether these show at real speed:
+  - not visible: waiver, sign-off, render;
+  - visible: one small draft and the client's Good again.
+- After the render: the client sets the post date in the app; the owner chat checks 4 full-size frames; the critic writes CRITIC: READY.
+- Superseded 66-focus PRs #3272, #3278 and #3283 and the kit PR #3290 were CLOSED on purpose (they would have overwritten the scene). Don't reopen them.
+
+**Lessons tonight:**
+- Child sessions' git commit/push gets refused by the permission classifier; the client approves in that session, or a retry goes through.
+- Never grade from thumbnails.
+- Give the paste-in start message together with any hand-over.
+
 ## 0. NOW (Fri 11 Dec 19:00 IST, written by owner chat session_01YGjqKKCncDTZaYfXzTnxw4 at hand-over; read this block first)
 CLIENT RULES ADDED 19:00 IST: builders run on SONNET (create_session model "sonnet"); only grading and reviews (critic) on Opus. No repeated status checks: act only on notifications. Hand over to a fresh owner chat once context passes about 150k tokens. Grade each draft from ONE contact sheet (`node scripts/qa/anchor-strip.mjs '<reel>#<n>' --out <dir>`, read only draft-3fps.png). Questions and money asks go in the app's "Needs you" list (asks.yml add via `gh api -X POST repos/imshekharsingh/aquariit-templates/actions/workflows/asks.yml/dispatches -f ref=main -f inputs[action]=add -f "inputs[asks]=[...]"`; read answers with action=read and the job log), NOT in draft checklists: the app hides a draft's checklist once the client reacted to that draft. Start every question with the reel's plain topic and channel ("Web · shop button ring (66-focus)"). Client app Feedback: `curl -sS https://templates.aquariit.com/api/probe-feedback -H 'X-Stage-Key: proxy-adds-it'` (the proxy adds the key). The first-account probe cannot send_message, so check Feedback + asks when the client says "check the app inputs".
 COLOURS: the client REVERSED the A/B/C look reset (every reel keeps its own colours). Never recolour a draft the client said Good to.
@@ -18,6 +66,8 @@ Stopped: starter-defaults tooling session_01YGjqKH9tRKNhSmPiH5cxvG (A/B/C reject
 Grades given tonight: last-step #6 70/81 gut 7 sent back; #7 73/81 gut 8 (client Not yet: colours); tap-pay #3 66/81 gut 7 sent back; popcorn #8 64/81 gut 7 sent back.
 First account still to do (open-items TODAY): turn off trig_01Eb6D2Z5bv58DJt39tiKGmw and trig_01UoGDG8fGvphSNWSZHdE7XS (client YES).
 Spend in owner chat session_01YGjqKKCncDTZaYfXzTnxw4: about $9.
+
+**FIRST-ACCOUNT TAKEOVER (client, 11 Dec 20:45 IST): web showreel-66-focus ("Why does a ring appear when you tap a button?") is now built on the FIRST account** by builder session_01AYvWRje5m2fLczW8EYmUH1 (Sonnet, cap $12, OWNER_CHAT session_01AYvWRiASLFdSbGuS8VLBZk). Brief: draft #5 fixing client Feedback #14 on draft #4 (fonts not clean; elements must flow in and build up like lazy-v3; no hand: press mark + ripple + 4 px dip; clean edges), own colours, hero bigger, lower half used; no render. **Other account: STOP and archive your 66-focus builder session_01YGjqKGVnE6RkRESNoUdAAU (no push from it after 20:45 IST), and do not start another one for this reel.** Grading of 66-focus #5 is done by the first-account owner chat; the client's reaction comes in the app as usual. Every other reel stays with the other account.
 
 ## 1. How to start
 Read in this order, then stop reading and act: (1) this file, (2) CLAUDE.md, (3) design/ground-rules.md (rule 0: points are never shrunk; rules are held fixed and only built on), (4) design/premium-bar-69.md (the bar, points 1-78), (5) design/open-items.md (the TODAY block first, then any review date due). Then the last 5 entries of design/handoff-log.md. Do not re-read old transcripts.

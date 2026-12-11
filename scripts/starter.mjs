@@ -16,6 +16,7 @@
 // marked "CHANGE:" in the copy (the topic's words and numbers, the objects, the voice lines, the post text); everything else stays as gold
 // unless the review file says why it changed. Each config gets a "_starter" block listing those places; delete it once they are done.
 // It also writes the empty direction card review/<channel>/<name>.direction.md (design/direction.md): fill it BEFORE the build.
+// The look kit (scripts/kit/look.js) is ON in every new scene and config ("look": { "on": true }); see design/gold.md "Look kit".
 // Then: the captions.json entry, the review file, stills (tech: KIT_Q=0.5 python3 techkit/make.py <slug> --fake-vo --stills ...; web and
 // Turns Out: node scripts/showreel/stills.mjs <config>), ONE render, Output QA (LOOK vs gold), python3 scripts/qa/side-by-side.py for the critic.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -40,6 +41,11 @@ const FINISH = '\n/*finish:begin*/\n/*finish:end*/\n';
 // gives an object a flow-in from something on screen (overshoot, settle), a reaction as it arrives, a rim light on its spoken word and idle life in every hold;
 // PA.install() merges its checks into window.PK_PROBLEMS (an object that pops, a hold over 1.5 s with no life, two glows at once, a late reaction). Reels built before stay as they are.
 const ALIVE = '\n/*alive:begin*/\n/*alive:end*/\nif (typeof PA !== \'undefined\') PA.install();   // CHANGE: every object the scene draws gets PA.alive(el, { source, land, word, until }) in anchors() after PK.reset (design/premium-kit.md section 8)\n';
+// Look kit (client, 11 Dec 2026; scripts/kit/look.js, design/gold.md "Look kit", Ref 42 R42-1..5): ON in every new scene, after the alive layer, and "look": { "on": true } in the config (the draft gate
+// scripts/qa/look-gate.mjs only checks reels that carry it). PL gives one card, one ground that follows the hero, one type scale, word-by-word captions with a key-word hook, the arrival ring, the tick burst,
+// travel into a visible slot, text-safe idle life and the one-take change into the next; PL.install() merges its checks into window.PK_PROBLEMS. Reels built before stay as they are. Turn it off: delete "look" from the config.
+const LOOK = '\n/*look:begin*/\n/*look:end*/\nif (typeof PL !== \'undefined\') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")\n';
+const LOOKCFG = { on: true, kit: 'scripts/kit/look.js', note: 'draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel' };
 const FCALL = (ch, o, now) => `
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
 (function(){ var O = ${JSON.stringify(o)}, base = null;
@@ -93,7 +99,7 @@ if (ch === 'tech') {
 `, F);
   // the clean look: the scene's own motion-blur shutter from 1/50 s (0.6 frame at 30 fps) to 0.1 frame; the premium kit in the main script
   if (!h.includes('SHUT = 1 / 50')) { console.error('starter: SHUT = 1 / 50 not found in ' + F); process.exit(1); }
-  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH + ALIVE);
+  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH + ALIVE + LOOK);
   h = mark(h, 'window.render(0);\n})();', '', F).replace('window.render(0);\n})();', 'window.render(0);\n' + FCALL('tech', { rim: [], soften: [] }, true) + '})();');   // tech draws on a canvas: the grade only
   put(`techkit/scenes/${slug}.html`, h); inline(`techkit/scenes/${slug}.html`);
   const t = JSON.parse(rd('techreel/topics/ai-memory.json')), r4 = JSON.parse(rd('techreel/previews/ai-memory-r4.json'));
@@ -109,7 +115,7 @@ if (ch === 'tech') {
     voice: t.voice, speed: t.speed, max_speed: t.max_speed, gap: t.gap, max_end: t.max_end,
     lines: t.lines.map((l) => ({ ...l, text: `${TODO}${l.text}` })), cues: t.cues, sfx: t.sfx, cutsound: r4.cutsound,
     post: { ...t.post, title: `${TODO}${t.post.title}`, caption: `${TODO}${t.post.caption}` },
-    qa: r4.qa, say: t.say, fps: t.fps,
+    qa: r4.qa, say: t.say, fps: t.fps, look: LOOKCFG,
   };
   put(`techreel/topics/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
@@ -156,7 +162,7 @@ if (ch === 'web') {
 `, F);
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${TODO}hook</title>`);
   { const ends = ['/*kitmotion:end*/', '/*kitsfx:end*/', '/*kithook:end*/'].map((m) => [m, h.indexOf(m)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]);   // the premium kit after the last kit block
-    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + ALIVE + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
+    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + ALIVE + LOOK + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
   put(`scripts/explainer/${slug}.html`, h); inline(`scripts/explainer/${slug}.html`);
   const c = JSON.parse(rd('scripts/explainer/tabwiggle.json'));
   const keep = ['dur', 'fps', 'blur', 'shutter', 'grain', 'vignette', 'cover', 'palette', 'voice', 'qa', 'caption', 'keywords', 'hashtags', 'sources'];
@@ -166,7 +172,7 @@ if (ch === 'web') {
       keep: 'dur near 15 s, fps 60, blur, shutter (0.1 or less), grain (1 or less), palette black, PK (scripts/kit/premium.js) for objects and motion, the scene outside its CHANGE: places' },
     style: `${TODO}one line`, ...Object.fromEntries(keep.filter((k) => k in c).map((k) => [k, c[k]])) };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.caption = `${TODO}${c.caption}`;
-  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE };
+  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE }; out.look = LOOKCFG;
   put(`scripts/explainer/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
 
@@ -184,7 +190,7 @@ if (ch === 'c3') {
   s = mark(s, '/*script:begin*/', `/* ${TODO}the three fixes: each lands on its spoken sentence (rules-c3.md V1-V3; critic D2). Build objects and motion with
    the premium kit, PK.growFrom / PK.unfold / PK.sweep / PK.turnArrow ... (scripts/kit/premium.js, design/premium-kit.md); build.mjs inlines it. */
 `, F);
-  s = s.replace('/*script:begin*/', () => "/*script:begin*/\nif (typeof PA !== 'undefined') PA.install();   // alive layer ON (scripts/kit/alive.js): PA.alive(el, { source, land, word }) for every object");
+  s = s.replace('/*script:begin*/', () => "/*script:begin*/\nif (typeof PA !== 'undefined') PA.install();   // alive layer ON (scripts/kit/alive.js): PA.alive(el, { source, land, word }) for every object\nif (typeof PL !== 'undefined') PL.install();   // look kit ON (scripts/kit/look.js): PL.use('c3'), PL.card / PL.ground / PL.type / PL.captions and the motion helpers (design/gold.md \"Look kit\")");
   s = mark(s, '/*script:end*/', FCALL('c3', { rim: '#board', soften: '#vp [id]' }), F);
   put(`scripts/channel3/design/${slug}.js`, s);
   const c = JSON.parse(rd('scripts/channel3/grey-text.json'));
@@ -194,7 +200,7 @@ if (ch === 'c3') {
       keep: 'engine design, dt 2, fps, blur, shutter (0.1 or less), grain (1 or less), the stage and the board box' } };
   out.voice = { ...c.voice, text: `${TODO}${c.voice.text}` }; out.before = { mistake: `${TODO}${c.before.mistake}`, source: c.before.source };
   out.caption = `${TODO}${c.caption}`; delete out.note;
-  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE };
+  out.shutter = Math.min(out.shutter ?? 1, CLEAN.shutter); out.grain = Math.min(out.grain ?? 0, CLEAN.grain); out.capture = { ...(out.capture || {}), ...CAPTURE }; out.look = LOOKCFG;
   put(`scripts/channel3/${slug}.json`, JSON.stringify(out, null, 1) + '\n');
 }
 // the direction card (owner, 24 Nov 2026; design/direction.md): filled BEFORE the build, approved with the stills

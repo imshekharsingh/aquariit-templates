@@ -3,7 +3,7 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #8 (= #5 + critic pre-render fixes 1-2, motion only) DRAFT: PASS 53dcf7b1 (CI run 48792395021) is in the app; the builder has stopped. postOn 2026-12-12.
+STEP: client Good on draft #8 (Feedback #21); critic cleared it for the ONE render; render being dispatched by the builder (owner chat go). postOn 2026-12-12.
 NEXT: critic draft #8 (pre-render): fixes 1-2 hold, DRAFT REVIEW: PASS, cleared for the ONE render; owner chat dispatches it, then the critic confirms the final MP4.
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall") | the "C Burgundy theatre" reset palette (drafts #6 and #7; client 11 Dec: "Colour is still not right ... not any from A or B or C")
 PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
@@ -14,6 +14,7 @@ PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
 CURRENT DRAFT: #8 (#5 + critic fixes 1-2; drafts #6 and #7 withdrawn)
+- DRAFT #8 (11 Dec): Good (Feedback #21)
 - DRAFT #7 (11 Dec 13:12 IST): Not yet: "Colour is still not right, we need to continue with what we had on it, not any from A or B or C"
 - DRAFT #5 (11 Dec 17:57 IST): Good
 - LOOK (client, 11 Dec): Turns Out look "C Burgundy theatre" (design/colour-reset-2026-12-11.md section 3): ground #2a0b12 -> #45131f with a red spotlight centre, surface #5e1e2c, lead gold #f7c873, support mint #9ed0c5, alert #ff7a59, text #fff3e2; applied as colour only in draft #6.
