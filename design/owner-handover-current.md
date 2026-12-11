@@ -1,6 +1,6 @@
 # Owner chat hand-over: CURRENT (the one file another account's owner chat needs to take over cold)
 
-Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026, 14:40 IST** (owner chat session_01AYvWRk3RDU1x72TdjxFB4z). Update the date and the changed section each time.
+Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026, 16:00 IST** (owner chat session_01AYvWRk3RDU1x72TdjxFB4z, handing over: context too large).
 
 ## 1. How to start
 Read in this order, then stop reading and act: (1) this file, (2) CLAUDE.md, (3) design/ground-rules.md (rule 0: points are never shrunk; rules are held fixed and only built on), (4) design/premium-bar-69.md (the bar, points 1-78), (5) design/open-items.md (the TODAY block first, then any review date due). Then the last 5 entries of design/handoff-log.md. Do not re-read old transcripts.
@@ -8,20 +8,20 @@ Read in this order, then stop reading and act: (1) this file, (2) CLAUDE.md, (3)
 - Keep your own context small (hand over when it passes about 150k): the old owner chat spent $121 in 2 days mostly re-reading its history. Wake rarely, no polling.
 - Your own session id goes into every builder brief as OWNER_CHAT (design/builder-brief.md). Builders push each change on a NEW branch from latest main.
 
-## 2. Live reels and builder session ids (Fri 11 Dec, 14:40 IST)
-Owner chat: session_01AYvWRk3RDU1x72TdjxFB4z (context about 340k: hand over to a fresh owner chat soon). Reviewers: from now on the OWNER CHAT starts each critic as its own session after the render; builders must not run critics (today's two finals were judged by builder subagents, which is not independent).
-| channel | reel | post | state | builder session |
+## 2. Live reels and builder session ids (Fri 11 Dec, 16:00 IST)
+Weekend test = client's 9 reels (3 a day Fri-Sun, one per channel). Honest state: Fri delivers 1 (HDMI). Client 16:00: "continue building, we'll see how things progress and post accordingly". Never move or skip a reel without asking the client (only the client skips).
+GRADING (client 11 Dec): every draft is graded by the owner chat within minutes: `node scripts/qa/anchor-strip.mjs <reel>#<n>` (side by side with lazy-v3 + 35-item checklist design/anchor-lazy-v3.md), `python3 scripts/qa/alive.py <mp4>`, look at the strip and full-size frames yourself, then `node scripts/draft-grade.mjs <reel> <n> --score x/81 --gut n/10 --status waiting|sent-back --verdict ".." --weak "a|b|c"`. lazy-v3 = 8/10; below 8 = sent-back (client sees no buttons). Only 8+ = "Waiting on you" (push + buttons). Critics: start them yourself as separate sessions after each render (never builder subagents).
+| channel | reel | post | state | builder |
 |---|---|---|---|---|
-| Web | showreel-65-lazy-v3 | Fri 11 | POSTED 14:00 | (done) |
-| Web | showreel-66-focus (:focus-visible) | Fri 11 extra, else Sat 12 | draft 2 running (line 1 reworded for PACE); waivers: CALM legacy + HUE (owner chat) | session_01AYvWRjaKYbt4LGWBbx5WV4 |
-| Web | details-name / download | Sat 12 / Sun 13 | not started (evening build) | - |
-| Tech | showreel-tech-hdmi-price | tonight if READY by 20:30, else Sun 13 (replaces tap-to-pay) | render 3 critic NOT READY (3 motion fixes); client YES to render 4 (11 Dec); fixes in progress, then 1 draft, owner grade, render 4, independent critic. Object PASS, grade 58/78 | session_01AYvWRgFV959U6ZUrRPTrim |
-| Tech | showreel-tech-phone-tilt | Sat 12 | concept approved with 3 fixes (weight drop visible, heavy weight, one continuous zoom); draft 1 next | session_01AYvWRhV2WHrsqnbU2RJHDa |
-| Tech | tap-to-pay | Sun 13 | NOT started: skipped if HDMI takes Sun | - |
-| Turns Out | showreel-c3-last-step | Sat 12 | render 2 critic NOT READY v5 (74/78; wipe 0.30 s, one double-headline frame, 2.45 s tail) + owner fix 4 grey-on-grey (if HARMONY passes); client YES to one more render; then 1 draft, owner grade, render, independent critic. Grade 61/78 | session_01AYvWRjwqrPmDKt4t9wy2uP |
-| Turns Out | showreel-c3-popcorn-decoy | Sun 13 | draft #1 in app, owner grade 55/78 (crowd shift too small, one wide shot, ending); fixes prepared on claude/c3-popcorn-decoy-grade-fixes; waiting for the client's reaction, else owner chat says go at 19:00 IST | session_01AYvWRgv57XPn7Hcoqp3zy9 |
-| Turns Out | shampoo | - | dropped from the weekend (popcorn took Sun) | - |
-Weekend ledger: design/weekend-test-2026-12-11.md. The app's Today screen shows every reel's step line per channel.
+| Tech | showreel-tech-hdmi-price | TONIGHT (client: post as is, 16:00) | render 4 dispatched ~15:45 IST (draft 21, gut 7/10, 60/81). Builder ARCHIVED ($98.65). Next: when the render lands, Output QA, start an independent critic, then set captions.json postOn 2026-12-11 hidden false (small PR) and tell the client to post; if the critic says NOT READY, tell the client and let them decide (they chose to post as is) | - |
+| Web | showreel-66-focus | Sat 12 | draft #2 WAITING ON CLIENT (gut 8/10, 69/81). Render blocked by N14 (hits over bed +7.7 dB > 6.5, web hard FAIL; measure seems dominated by voice syllables). Ask the client for an N14 waiver for this reel; fix the check Monday. TEXT CLEAR flaky at card corners | session_01AYvWRkge5XRepJmyzqZ2Qv (blocked, waiting) |
+| Web | showreel-67-faq (details name) | Sun 13 | concept approved 15:55, building; ONE draft then stop | session_01AYvWRkMqVdp1wiW43RxUTt (cap $30) |
+| Tech | showreel-tech-phone-tilt | Mon 14 (or Sat if the client asks) | draft #1 sent back 7/10; one fix pass running (client "continue building"; owner chat said up to ~$50, client to confirm) | session_01AYvWRhV2WHrsqnbU2RJHDa (~$41) |
+| Tech | tap to pay | Sun 13 | fresh builder started 15:46, hero + script first | session_01AYvWRkcXn8PraAkBcnK6pY (cap $30) |
+| Turns Out | showreel-c3-last-step | Sat 12 | draft #3 WAITING ON CLIENT (gut 8/10). Final v7 critic NOT READY (loop wipe triple line 17.47 s, AD M card fade and stair over text, double shoe 14.83 s, caption letters outside pill, ? on rail). Another render needs the CLIENT'S YES (~$5-8; asked, unanswered) | session_01AYvWRjwqrPmDKt4t9wy2uP (idle) |
+| Turns Out | showreel-c3-popcorn-decoy | Sun 13 | draft #5 WAITING ON CLIENT (gut 8/10, 71/81). Builder must not work until the client reacts. draft.md for 017d50b9 (run 48758016969) must be committed by a session that can download run artifacts before its render | session_01AYvWRgv57XPn7Hcoqp3zy9 (~$21.5) |
+| Turns Out | shampoo | - | dropped (popcorn took Sun) | - |
+Open client questions: N14 waiver for 66-focus; one more last-step render (yes/no); confirm tilt up to ~$50; reactions on 3 drafts waiting in the app.
 
 ## 3. Scheduled tasks
 Session-bound tasks fire into the owner chat session; **on a new account they must be re-created** (they do not move): create each with create_trigger, bound to the NEW owner chat's session id. All times IST.
