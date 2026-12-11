@@ -3697,3 +3697,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - Ref 42 pixel study, read tool (ref session; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
 - scripts/asks.mjs refs-study gains "probe" (streams), "frames" [t] (native-size JPEGs) and "seq" [[t0,t1]] (every frame, up to 60 fps) as B64 log lines, so a session can study a reference at full resolution without touching the app or the read key. Study itself follows in design/references.md (Ref 42).
+- Ref 42 studied (same session): design/references.md "Ref 42" (layout %, hex, px at 1080, caption timing, 3 motions measured at 30 fps,
+  rules R42-1..5), stills and 100 % crops in review/refs/ref-42/. Lesson: a screen recording maps to 1080 by the reel area (1206x2144 from y 200);
+  the 1 fps sheets miss every burst and word switch, the 30 fps "seq" frames show them.
+- Ref 42 graded: 43/81 (26 FAIL, 12 n/a), gut 7/10 against lazy-v3; review/refs/ref-42/grade.md, plus 1 fps sheets and 4 full-res frames.
