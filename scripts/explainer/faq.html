@@ -30,24 +30,25 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #codew{left:16px;top:9px;width:292px;height:38px;border-radius:12px}
 #code{left:0;top:0;width:292px;height:38px;border-radius:12px;background:linear-gradient(180deg,#191d24,#13161c);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.06);
  font:500 21px/38px var(--m);color:#e6e1d8;padding-left:14px;white-space:pre;overflow:hidden}
+#csw{left:0;top:0;width:292px;height:38px;border-radius:12px;overflow:hidden;pointer-events:none}#csw i{position:absolute;top:-6px;width:70px;height:50px;background:linear-gradient(100deg,rgba(141,185,250,0),rgba(141,185,250,.35),rgba(141,185,250,0));opacity:0}
 #code .g{color:#aeb3bb}#code .b{color:#8db9fa}
 #badgew{left:322px;top:12px;width:108px;height:32px;border-radius:14px}
 #badge{left:0;top:0;width:108px;height:32px;border-radius:14px;font:800 18px/32px var(--f);letter-spacing:.05em;text-align:center;white-space:nowrap;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px rgba(0,0,0,.35)}
 #list{left:14px;top:54px;width:412px;height:352px;overflow:hidden}
 .it{position:absolute;left:0;top:0;width:412px}
-.q{position:absolute;left:0;top:0;width:412px;height:44px;border-radius:15px;
+.q{position:absolute;left:0;top:0;width:412px;height:52px;border-radius:15px;
  background:linear-gradient(180deg,#f0dcbf 0%,#e4c9a5 55%,#d6b88f 100%);
  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,80,40,.16),0 2px 3px rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.32)}
-.qt{position:absolute;left:18px;top:0;font:700 21px/44px var(--f);color:#2a2018;letter-spacing:-.015em;white-space:nowrap}
-.ch{position:absolute;left:378px;top:12px;width:20px;height:20px}
+.qt{position:absolute;left:18px;top:0;font:700 22px/52px var(--f);color:#2a2018;letter-spacing:-.015em;white-space:nowrap}
+.ch{position:absolute;left:378px;top:16px;width:20px;height:20px}
 .ch svg{display:block;width:20px;height:20px}
-.tgw{position:absolute;left:300px;top:9px;width:58px;height:26px;border-radius:10px}
+.tgw{position:absolute;left:300px;top:13px;width:58px;height:26px;border-radius:10px}
 .tg{position:absolute;left:0;top:0;width:58px;height:26px;border-radius:10px;background:linear-gradient(180deg,#6fa5f3,#5d98f0);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.3);font:500 18px/26px var(--m);color:#0a0c11;text-align:center;transform-origin:50% 50%}
-.an{position:absolute;left:6px;top:44px;width:400px;height:0;overflow:hidden;border-radius:0 0 13px 13px;background:linear-gradient(180deg,#151a21,#1a2028);
+.an{position:absolute;left:6px;top:52px;width:400px;height:0;overflow:hidden;border-radius:0 0 13px 13px;background:linear-gradient(180deg,#151a21,#1a2028);
  box-shadow:inset 0 6px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.04)}
-.an span{position:absolute;left:14px;top:6px;font:500 19px/28px var(--f);color:#c9ccd1;white-space:nowrap}
+.an span{position:absolute;left:14px;top:1px;font:500 19px/28px var(--f);color:#c9ccd1;white-space:nowrap}
 #fold{left:14px;top:378px;width:412px;height:28px;pointer-events:none;background:linear-gradient(rgba(32,38,47,0),rgba(32,38,47,.95))}
 #track{left:432px;top:60px;width:5px;height:342px;border-radius:3px;background:rgba(255,255,255,.06)}
 #thumb{left:0;top:0;width:5px;height:342px;border-radius:3px}
@@ -76,7 +77,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
     <div id="cshadow" class="a"></div>
     <div id="cardw" class="a" data-subject><div id="card" class="a">
       <div id="ht" class="a">Help · Questions</div>
-      <div id="codew" class="a"><div id="code" class="a"></div></div>
+      <div id="codew" class="a"><div id="code" class="a"></div><div id="csw" class="a"><i></i></div></div>
       <div id="badgew" class="a"><div id="badge" class="a">1 OPEN</div></div>
       <div id="list" class="a"></div>
       <div id="fold" class="a"></div>
@@ -1372,7 +1373,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
   var rgbA = function(c){ var n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   var mixC = function(a, b, k){ var x = rgbA(a), y = rgbA(b); return 'rgb(' + x.map(function(v, i){ return Math.round(v + (y[i] - v) * k); }).join(',') + ')'; };
   // ---- the help card (world px; at z 1 the world is the screen) ----
-  var CARD = { x: 30, y: 304, w: 452, h: 414 }, LIST = { x: 14, y: 54, h: 352 }, ROWH = 44, GAP = 8, ANS = 40, TAPX = 392;   // TAPX: the finger's point on a row (list-local x)
+  var CARD = { x: 30, y: 304, w: 452, h: 414 }, LIST = { x: 14, y: 54, h: 352 }, ROWH = 52, GAP = 8, ANS = 30, TAPX = 392;   // TAPX: the finger's point on a row (list-local x)
   var QS = ['How fast is shipping?', 'Can I change my size?', 'Do you ship abroad?', 'Is there a warranty?', 'Can I return it?'];
   var AS = ['Two days, free over $40.', 'Yes, within 30 days.', 'To 40 countries.', 'One year, parts and repair.', 'Yes, free for 60 days.'];
   var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1391,11 +1392,11 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
   function cam(t){
     var c = { x: 270, y: 484, z: 1 }, k;
     k = IO(P(t, A.c1, A.c1 + .7)) * (1 - IO(P(t, A.c2, A.c2 + .75)));          // L2: down toward the fold, where the wanted question leaves
-    c.z = mix(c.z, .97, k); c.y = mix(c.y, 476, k);
+    c.z = mix(c.z, .985, k); c.y = mix(c.y, 479, k);
     k = IO(P(t, A.c2, A.c2 + .75)) * (1 - IO(P(t, A.c3, A.c3 + .75)));          // L3: back, the whole card and the code header
-    c.z = mix(c.z, .93, k); c.y = mix(c.y, 490, k);
+    c.z = mix(c.z, .965, k); c.y = mix(c.y, 487, k);
     k = IO(P(t, A.c4, A.c4 + .75)) * (1 - IO(P(t, A.loop, DUR)));                   // L5: a little back, then a slow creep in
-    c.z = mix(c.z, .95 + .035 * P(t, A.c4 + .75, A.loop), k);
+    c.z = mix(c.z, .975 + .012 * P(t, A.c4 + .75, A.loop), k);
     c.x += 2.5 * cyc(t, 2); c.y += 1.5 * cyc(t, 3, 1); c.z *= 1 + .003 * cyc(t, 4, 2);   // a slow sway that never stops (periodic over the reel)
     if ((304 - c.y) * c.z + 484 < 304) c.y = 304 - (304 - 484) / c.z;                  // the card's top never runs under the headline
     if ((718 - c.y) * c.z + 484 > 719) c.y = 718 - (719 - 484) / c.z;                  // nor its foot under the caption band
@@ -1405,8 +1406,10 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
   function openAt(i, t){ var v = O0[i], from = v;
     for (var j = 0; j < TOG.length; j++) { var g = TOG[j]; if (g.i !== i || t < g.t) continue; var k = EASE(P(t, g.t, g.t + .7)); from = v; v = mix(from, g.v, k); }
     return v; }
-  function tops(o){ var y = 0, T = []; for (var i = 0; i < 5; i++) { T.push(y); y += ROWH + GAP + ANS * o[i]; } return { T: T, H: y }; }
-  function rowWorld(i, t){ var o = [0, 1, 2, 3, 4].map(function(j){ return openAt(j, t); }), L = tops(o); return [CARD.x + LIST.x + TAPX, CARD.y + LIST.y + L.T[i] + ROWH / 2]; }
+  function tops(o, t){ var y = 0, T = []; for (var i = 0; i < 5; i++) { T.push(y); y += ROWH + GAP + ANS * o[i]; }
+    if (t != null) for (i = 2; i < 5; i++) { var d = 0; for (var j = 0; j < i - 1; j++) d += ANS * (openAt(j, t - .05 * (i - j - 1)) - o[j]); T[i] += d; }   // a staggered push: rows further below follow 0.05 s per row later (owner chat 11 Dec, OQA CALM)
+    return { T: T, H: y }; }
+  function rowWorld(i, t){ var o = [0, 1, 2, 3, 4].map(function(j){ return openAt(j, t); }), L = tops(o, t); return [CARD.x + LIST.x + TAPX, CARD.y + LIST.y + L.T[i] + ROWH / 2]; }
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR); PK.reset(DUR);
     var S = V.starts(); A.s1 = S[1] != null ? S[1] : W('open', 3); A.s2 = S[2] != null ? S[2] : W('give', 1); A.s3 = S[3] != null ? S[3] : W('now', 1); A.s4 = S[4] != null ? S[4] : W('the', 3); A.end = V.end - V.lead; A.loop = DUR - .6;
@@ -1423,18 +1426,19 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     A.code = A.s2 - .05; A.det = Math.max(W('details', 1) - .05, A.code + .75); A.nm = Math.max(W('name', 1) - .1, A.det + .4);
     A.tags = []; for (var i = 0; i < 5; i++) A.tags[i] = A.nm + .55 + .6 + (4 - i) * .14;   // land times: the lowest row first, so no tag flies over a landed one
     // L4: "Now": the stale answers fold (one stays), the wanted row slides back; "opening": the finger opens it, a blue pulse runs up the tags, the last open one folds on "closes"
-    A.now = A.s3 - .05; TOG.push({ i: 1, t: A.now, v: 0 }, { i: 2, t: A.now + .12, v: 0 }, { i: 3, t: A.now + .24, v: 0 });
-    A.closes = W('closes', 1); A.op = Math.max(W('opening', 1) - .1, A.now + .9); A.cl = Math.max(A.closes - .05, A.op + .35);
-    TAPS.push({ t: A.op, i: 4 }); TOG.push({ i: 4, t: A.op, v: 1 }, { i: 0, t: A.cl, v: 0 }); PULSE = [{ t0: A.op + .05, t1: A.cl, a: 4, b: 0 }];
+    A.now = A.s3 - .05; TOG.push({ i: 3, t: A.now, v: 0 }, { i: 2, t: A.now + .25, v: 0 }, { i: 1, t: A.now + .5, v: 0 });   // the stale answers fold bottom-up (the fewest rows move); the first stays the one open
+    A.closes = W('closes', 1); A.op = Math.max(W('opening', 1) - .1, A.now + .9); A.cl = Math.min(Math.max(A.closes - .05, A.op + .2), A.op + .3);
+    TAPS.push({ t: A.op, i: 1 }); TOG.push({ i: 1, t: A.op, v: 1 }, { i: 0, t: A.cl, v: 0 }); PULSE = [{ t0: A.op + .05, t1: A.cl, a: 1, b: 0 }];
     // L5: the browser does it again, twice: each tap opens one and the pulse folds the last
-    A.js = W('javascript', 1); A.b1 = Math.max(A.s4 + .25, A.cl + 1.1); A.b2 = Math.max(A.b1 + 1.4, Math.min(A.js - .2, A.loop - 1.3));
-    TAPS.push({ t: A.b1, i: 1 }, { t: A.b2, i: 2 }); TOG.push({ i: 1, t: A.b1, v: 1 }, { i: 4, t: A.b1 + .32, v: 0 }, { i: 2, t: A.b2, v: 1 }, { i: 1, t: A.b2 + .2, v: 0 });
-    PULSE.push({ t0: A.b1 + .05, t1: A.b1 + .32, a: 1, b: 4 }, { t0: A.b2 + .05, t1: A.b2 + .2, a: 2, b: 1 });
+    A.js = W('javascript', 1); A.b1 = Math.max(A.s4 + .25, A.cl + 1.1);
+    TAPS.push({ t: A.b1, i: 0 }); TOG.push({ i: 0, t: A.b1, v: 1 }, { i: 1, t: A.b1 + .2, v: 0 });
+    PULSE.push({ t0: A.b1 + .05, t1: A.b1 + .2, a: 0, b: 1 });   // the tap reopens the first answer and the second folds: the rows below do not move, and the loop moves no row (OQA CALM)
+    A.sweep = A.js - .05;   // "JavaScript": a light sweep crosses the code pill (the one line that does it)
     // loop: back to frame 0 (the first answer open, the finger down on the second row)
-    TOG.push({ i: 2, t: A.loop, v: 0 }, { i: 0, t: A.loop, v: 1 }); TAPS.push({ t: DUR, i: 1 });
+    TAPS.push({ t: DUR, i: 1 });   // the loop: the first answer is already open; the finger glides to row 2
     TOG.sort(function(a, b){ return a.t - b.t; });
     // camera moves sit in the pauses, never on top of a fold or a tag flight (point 48; OQA CALM)
-    A.c1 = Math.max(2.4, A.s1 - .75); A.c2 = A.code; A.c3 = Math.max(A.tags[0] + .15, A.s3 - .95); A.c4 = Math.max(A.cl + .75, A.s4 - .8);
+    A.c1 = Math.max(2.4, A.s1 - .75); A.c2 = A.code + .3; A.c3 = Math.max(A.tags[0] + .15, A.s3 - .95); A.c4 = Math.max(A.cl + .75, A.s4 - .8);
     HLT = [0, A.lose - .05, A.nm - .05, A.closes - .05, A.js - .05, A.loop + .05];
     window.COVER = 1.2;
     window.CALM = { dur: DUR, beats: [[0, A.s1, 'all stay open'], [A.s1, A.s2, 'place lost'], [A.s2, A.s3, 'same name'], [A.s3, A.s4, 'one at a time'], [A.s4, DUR, 'payoff']],
@@ -1453,7 +1457,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     PA.edgeLight($('cardw'), A.stays - .05, { color: REDQ, id: 'cardw' });
     PA.edgeLight($('q4'), A.lose - .4, { color: REDQ, id: 'q4' });
     PA.edgeLight($('codew'), A.nm - .05, { color: ACCL, id: 'codew', hold: .2 });
-    PA.edgeLight($('q4'), A.op + .2, { color: ACCL, id: 'q4', hold: .2 });
+    PA.edgeLight($('q1'), A.op + .2, { color: ACCL, id: 'q1', hold: .2 });
     PA.edgeLight($('cardw'), A.js - .05, { color: ACCL, id: 'cardw' });
     // ---- sound: every event that moves something has its cue ----
     TAPS.forEach(function(q){ if (q.t > 0 && q.t < DUR) KM.tap(q.t, 400); });
@@ -1488,7 +1492,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     var fixK = P(t, A.now - .1, A.now + .6) * (1 - P(t, A.loop, DUR));
     $('pool').style.background = 'radial-gradient(44% 32% at 50% ' + (60 + (c.y - 484) * .05).toFixed(1) + '%,rgba(' + (fixK > .5 ? '93,152,240,' + (.05 + .04 * fixK).toFixed(3) : '242,218,186,' + (.1 - .05 * fixK).toFixed(3)) + '),rgba(0,0,0,0))';
     // ---- the rows: open fractions, tops, answers, chevrons, the press dip ----
-    var o = [0, 1, 2, 3, 4].map(function(j){ return openAt(j, t); }), L = tops(o), dip = [0, 0, 0, 0, 0];
+    var o = [0, 1, 2, 3, 4].map(function(j){ return openAt(j, t); }), L = tops(o, t), dip = [0, 0, 0, 0, 0];
     TAPS.forEach(function(q){ var d = P(t, q.t - .08, q.t) * (1 - P(t, q.t + .1, q.t + .32)); if (q.t >= DUR - .01 && t < .32) d = Math.max(d, 1 - P(t, .1, .32)); dip[q.i] = Math.max(dip[q.i], d); });
     if (t < .32) dip[1] = Math.max(dip[1], 1 - P(t, .1, .32));
     var lostK = P(t, A.lose - .4, A.lose) * (1 - P(t, A.now + .2, A.now + .6));   // the wanted question in terracotta while it is lost
@@ -1496,7 +1500,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
       $('it' + i).style.top = L.T[i].toFixed(2) + 'px';
       $('q' + i).style.top = (2 * dip[i]).toFixed(2) + 'px';
       $('an' + i).style.height = (ANS * o[i]).toFixed(2) + 'px';
-      $('an' + i).firstChild.style.top = (6 - 10 * (1 - o[i])).toFixed(2) + 'px';
+      $('an' + i).firstChild.style.top = (1 - 8 * (1 - o[i])).toFixed(2) + 'px';
       $('ch' + i).firstChild.style.transform = 'rotate(' + (180 * o[i]).toFixed(1) + 'deg)';
       $('qt' + i).style.color = i === 4 && lostK > .5 ? '#9a4632' : '#2a2018';
       $('q' + i).style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,80,40,.16),0 ' + (2 - dip[i]).toFixed(1) + 'px 3px rgba(0,0,0,.35),0 ' + (8 - 4 * dip[i]).toFixed(1) + 'px 16px rgba(0,0,0,.32)';
@@ -1518,8 +1522,9 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     if ($('code').__h !== html) { $('code').innerHTML = html; $('code').__h = html; }
     var pk = t < A.code - .7 ? 0 : t >= A.loop + .3 ? 1 - EASE(P(t, A.loop + .3, A.loop + .55)) : 1;
     $('code').style.transform = 'scale(' + pk.toFixed(3) + ')'; $('code').style.transformOrigin = '100% 50%'; $('codew').style.visibility = t < A.code - .7 || pk < .01 ? 'hidden' : '';
+    var swk = P(t, A.sweep, A.sweep + .8), swi = $('csw').firstChild; swi.style.left = mix(-80, 300, EASE(swk)).toFixed(1) + 'px'; swi.style.opacity = (swk > 0 && swk < 1 ? Math.sin(Math.PI * swk) : 0).toFixed(3);
     // ---- the badge: how many answers are open (terracotta when more than one; blue once the group holds one) ----
-    var n = 0; for (i = 0; i < 5; i++) if (o[i] > .5) n++;
+    var n = 0; for (i = 0; i < 5; i++) if (o[i] > .5) n++; if (fixed && t >= A.now + 1.2) n = Math.min(n, 1);   // once grouped, a swap never reads as 2 open
     var bcol = fixed ? ACC : n > 1 ? RED : '#3a414d', btx = fixed ? '#0a0c11' : n > 1 ? '#2a1712' : '#c9ccd1';
     $('badge').style.background = bcol; $('badge').style.color = btx; var bt = n + ' OPEN'; if ($('badge').textContent !== bt) $('badge').textContent = bt;
     var bp = 0; TOG.forEach(function(g){ bp = Math.max(bp, bump(t, g.t + .25, .35)); }); $('badge').style.transform = 'scale(' + (1 + .08 * bp).toFixed(3) + ')';
@@ -1540,16 +1545,16 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     var cur = hi === HLT.length - 1 ? 0 : hi, prev = hi === 0 ? -1 : (hi === HLT.length - 1 ? 4 : hi - 1), ts0 = HLT[hi];
     setHL($('h0'), prev); setHL($('h1'), cur);
     var outK = hi === 0 ? 1 : EASE(P(t, ts0, ts0 + .2)), inK = hi === 0 ? 1 : EASE(P(t, ts0 + .06, ts0 + .4));
-    $('h0').style.opacity = (prev >= 0 ? 1 - outK : 0).toFixed(3); $('h0').style.transform = 'translateY(' + (-10 * outK).toFixed(2) + 'px)';
-    $('h1').style.opacity = inK.toFixed(3); $('h1').style.transform = 'translateY(' + (14 * (1 - inK)).toFixed(2) + 'px)';
+    $('h0').style.opacity = (prev >= 0 ? 1 - outK : 0).toFixed(3); $('h0').style.transform = 'translateY(' + (-4 * outK).toFixed(2) + 'px)';
+    $('h1').style.opacity = inK.toFixed(3); $('h1').style.transform = 'translateY(' + (5 * (1 - inK)).toFixed(2) + 'px)';
     captions(t);
   }
   function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function finger(t, c){
     var prev = null, next = null; TAPS.forEach(function(q){ if (q.t <= t) prev = q; else if (!next) next = q; });
-    var at = function(q){ var w = rowWorld(q.i, q.t); return scr(c, w[0], w[1]); }, EX = 620;
-    if (prev && next && next.t - prev.t < 2.7) {   // glide from one row to the next with a small lift
-      var a = at(prev), b = at(next), k = EASE(P(t, prev.t + .25, next.t - .06)), lift = Math.sin(Math.PI * k) * 26;
+    var at = function(q){ var w = rowWorld(q.i, q.t); return scr(c, w[0], w[1]); }, EX = 575;
+    if (prev && next && next.t - prev.t < 4) {   // glide from one row to the next with a small lift (0.8-1.2 s, then it hovers: no exit and re-entry, OQA CALM)
+      var a = at(prev), b = at(next), k = EASE(P(t, Math.max(prev.t + .25, next.t - 1.2), next.t - .06)), lift = Math.sin(Math.PI * k) * 26;
       var x = mix(a[0], b[0], k), y = mix(a[1], b[1], k) - lift; if (t < prev.t + .25) y -= 0; return [x, y + 3 * P(t, next.t - .08, next.t)]; }
     if (prev && t < prev.t + .75) { var p = at(prev), l = EASE(P(t, prev.t + .15, prev.t + .75)); return [mix(p[0], EX, l), p[1] + 30 * l]; }
     if (next && t >= next.t - .8) { var q = at(next), e = EASE(P(t, next.t - .8, next.t - .06)); return [mix(EX, q[0], e), mix(q[1] + 40, q[1], e) + 3 * P(t, next.t - .08, next.t)]; }
