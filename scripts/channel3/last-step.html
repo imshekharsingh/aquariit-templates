@@ -1789,9 +1789,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     [aL, aT].forEach(function(a){ var ddx = Math.abs(hx - a[0]); hy = Math.max(hy, a[1] - Math.sqrt(Math.max(0, Lm * Lm - ddx * ddx))); });
     var off = (DF - DN) / 2, hT = [hx + off * DX, hy - off * DY], hL = [hx - off * DX, hy + off * DY];
     var g = '<defs><filter id="farf"><feColorMatrix type="matrix" values=".72 0 0 0 0  0 .74 0 0 0  0 0 .76 0 0  0 0 0 1 0"/></filter></defs>';
-    g += legSvg(hT, aT, '#18221f', fg.o, .95) + shoeSvg(fg.T, DF, fg.o, true) + RAILSVG;   // PLAN D5 2: the far leg is darker and smaller, behind the handrail
-    g += pelvisSvg(hL, hT, fg.o) + legSvg(hL, aL, '#2f403e', fg.o, 1) + shoeSvg(fg.L, DN, fg.o, false);
-    return g; }
+    // critic pre-render fix 2: the figure fades as ONE group (one opacity on the whole person), so the far leg never shows through the near one
+    // critic pre-render fix 1: no part of the figure above the headline slot (screen y 27 %) or left of x 3 %: a soft screen-space edge
+    // (feather 3 % of the frame), worked back into world px through the camera (screen = world x z + offset, as seek() sets #world)
+    var cz = CAM[2], ctx = 270 - CAM[0] * cz, cty = 480 - CAM[1] * cz + 20, yT = (.27 * 960 - cty) / cz, yF = .03 * 960 / cz, xL = (.03 * 540 - ctx) / cz, xF = .03 * 540 / cz;
+    g += '<defs><linearGradient id="figmy" gradientUnits="userSpaceOnUse" x1="0" y1="' + f1(yT) + '" x2="0" y2="' + f1(yT + yF) + '"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
+      '<linearGradient id="figmx" gradientUnits="userSpaceOnUse" x1="' + f1(xL) + '" y1="0" x2="' + f1(xL + xF) + '" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
+      '<mask id="figky" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#figmy)"/></mask>' +
+      '<mask id="figkx" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#figmx)"/></mask></defs>';
+    g += '<g mask="url(#figkx)"><g mask="url(#figky)"><g id="fig" opacity="' + fg.o.toFixed(3) + '">';
+    g += legSvg(hT, aT, '#18221f', 1, .95) + shoeSvg(fg.T, DF, 1, true) + RAILSVG;   // PLAN D5 2: the far leg is darker and smaller, behind the handrail
+    g += pelvisSvg(hL, hT, 1) + legSvg(hL, aL, '#2f403e', 1, 1) + shoeSvg(fg.L, DN, 1, false);
+    return g + '</g></g></g>'; }
   // ---------- the scene ----------
   var EL = {};
   function build(){
