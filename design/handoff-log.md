@@ -3576,3 +3576,6 @@ Updated design/owner-handover-current.md (live reels and builder ids, probe fix,
 - PR #3117 conflicted with main (ed2c125): new branch claude/draft-status-2 from main, merged claude/draft-status; draft-grade.mjs keeps --gut (verdict lead, /78 or /81 score) and adds --status (gut below 8 = sent-back, else waiting).
 - App: a "Waiting on you" bar at the top of Today (tap opens the reel; "Nothing waiting on you" when empty), the Draft step amber with "Waiting on you", plain row words (Being graded by owner chat, Sent back, draft #n+1 in progress, Good, Not yet, Draft: not yet). Ungraded draft never blank. app-draft-test.mjs extended; sw.js v39.
 - Lesson: not checked in a real phone browser here (source-level test only): the owner chat should look at Today on the phone once it deploys.
+
+## 11 Dec 2026, 15:40 IST: owner chat
+App: the Good / Not yet buttons now show only when the owner chat graded a draft "Waiting on you" (client: "if it doesn't need my input, the buttons shouldn't be there"). Sent-back and ungraded drafts say plainly that nothing is needed from the client.

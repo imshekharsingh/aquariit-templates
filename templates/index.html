@@ -1748,8 +1748,11 @@
       if ((d.grade.sections || []).length) g.appendChild(el('p', 'mute', d.grade.sections.join(' · ')));
       if ((d.grade.weak || []).length) { var wl = el('ol', 'vlist'); d.grade.weak.forEach(function(w){ wl.appendChild(el('li', null, w)); }); g.appendChild(el('p', 'mute', 'Weakest three:')); g.appendChild(wl); }
       b.appendChild(g); }
-    b.appendChild(el('p', 'mute', 'Small size, real voice and sound. Does it feel right? Your tap goes to the builder and the reviewer.'));
-    var box = el('div', 'rreact'), rx = (DREACT[name] || {})[d.n]; b.appendChild(box);
+    var rx = (DREACT[name] || {})[d.n];
+    // client 11 Dec: the Good / Not yet buttons show ONLY when the owner chat has graded the draft "Waiting on you" (or the client already answered)
+    if (!rx && !(ds && ds.k === 'waiting')) { b.appendChild(el('p', 'mute', ds && ds.k === 'sent-back' ? 'Nothing for you to do: the owner chat sent this draft back. You will be asked when a draft is ready for you.' : ds && ds.k === 'replaced' ? 'A newer draft replaced this one.' : 'Nothing for you to do yet: the owner chat is grading this draft.')); }
+    else { b.appendChild(el('p', 'mute', 'Small size, real voice and sound. Does it feel right? Your tap goes to the builder and the reviewer.'));
+    var box = el('div', 'rreact'); b.appendChild(box);
     if (rx) { var p = el('p', 'rsaid', rx.v === 'good' ? 'You said: Good.' : 'You said: Not yet. The builder reads it first.'), ch2 = el('button', 'jmore', 'Change my answer'); ch2.type = 'button';
       ch2.addEventListener('click', function(){ delete DREACT[name][d.n]; dSave(); rDraft(name); stRender(); }); p.appendChild(ch2); box.appendChild(p); }
     else { var row = el('div', 'row'), ok2 = el('button', 'btn', 'Good'), no = el('button', 'btn g', 'Not yet'), ta = document.createElement('textarea'), send = el('button', 'btn', 'Send');
@@ -1760,7 +1763,7 @@
       ok2.addEventListener('click', function(){ post('good', 'DRAFT ' + name + ' #' + d.n + ': Good', ok2); });
       no.addEventListener('click', function(){ ta.hidden = send.hidden = false; no.hidden = true; ta.focus(); });
       send.addEventListener('click', function(){ var t = ta.value.trim(); if (!t) { ta.focus(); return; } post('notyet', 'DRAFT ' + name + ' #' + d.n + ': Not yet: ' + t, send); });
-      row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); }
+      row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); } }
     if (list.length > 1) { var ul = el('ul', 'vlist'); list.slice(1).forEach(function(o){ var li = el('li'); li.appendChild(el('span', 'dstat replaced', 'Draft #' + o.n + ' · ' + draftStatus(o, d.n, null).t)); var a = el('a', null, 'Play'); a.href = o.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); ul.appendChild(li); }); b.appendChild(ul); } }
   function rDraftLoad(name){ return fetch('/api/drafts?reel=' + encodeURIComponent(name), { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
     .then(function(j){ DRAFTS[name] = (j && j.drafts) || []; if (sec === 'reel' && reelName === name && !rBusy()) { rDraft(name); rStills(name); } }, function(){}); }
