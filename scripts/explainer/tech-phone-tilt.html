@@ -1234,8 +1234,8 @@ var PF = (function(){
     g.fillStyle = '#c9a466'; for (var i = 0; i < 3; i++) { rr(x - .35, y + 1.1 + i * 1.6, .7, .8, .12); g.fill(); rr(x + s - .35, y + 1.1 + i * 1.6, .7, .8, .12); g.fill(); }
     rr(x, y, s, s, .45); var ep = g.createLinearGradient(x, y, x + s, y + s); ep.addColorStop(0, '#c3c9d1'); ep.addColorStop(.35, '#6c727b'); ep.addColorStop(1, '#22252a'); g.fillStyle = ep; g.fill();
     g.strokeStyle = 'rgba(236,242,250,.8)'; g.lineWidth = Math.max(.04, 1.6 * px); g.beginPath(); g.moveTo(x + .5, y + .03); g.lineTo(x + s - .5, y + .03); g.stroke();
-    g.save(); rr(x, y, s, s, .45); g.clip(); var lx = x + s * (((t * .12) % 1.4) * 1.6 - .5), lg = g.createLinearGradient(lx - s * .3, y, lx + s * .3, y + s);
-    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(235,242,252,.16)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(x, y, s, s); g.restore();
+    g.save(); rr(x, y, s, s, .45); g.clip(); var lph = (t * .12) % 1.4, lx = x + s * (lph * 1.6 - .5), la = .16 * Math.sin(Math.PI * lph / 1.4), lg = g.createLinearGradient(lx - s * .3, y, lx + s * .3, y + s);   // fades to 0 at the wrap (draft 4 FLICKER at 11.67 s)
+    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(235,242,252,' + la.toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(x, y, s, s); g.restore();
     var cr = A.chipRim || 0; if (cr > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.8 * cr) + ')'; g.shadowBlur = 16 * cr; rr(x, y, s, s, .45); g.strokeStyle = 'rgba(127,176,255,' + cr + ')'; g.lineWidth = 3 * px; g.stroke(); g.restore(); }
     // the cavity and die (under the lid)
     var lo = A.lidK || 0; if (lo > 0) { rr(CH.x - DIE / 2 - .2, CH.y - DIE / 2 - .2, DIE + .4, DIE + .4, .15); g.fillStyle = '#07080a'; g.fill();
@@ -1282,8 +1282,8 @@ var PF = (function(){
     var sw = A.sweepK || 0; if (sw > 0 && sw < 1) { g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var sx2 = mix(-MW, MW, sw), sg = g.createLinearGradient(sx2 - 90, 0, sx2 + 90, 0);
       sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(220,235,255,.45)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(-MW, -MH + oy, 2 * MW, 2 * MH); g.restore(); }
     var mr = A.massRim || 0; if (mr > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.85 * mr) + ')'; g.shadowBlur = 30 * mr; rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.strokeStyle = 'rgba(127,176,255,' + mr + ')'; g.lineWidth = 7; g.stroke(); g.restore(); }
-    var ls = ((t * .18) % 1.5) - .25; g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var lg2 = g.createLinearGradient(-MW / 2 + MW * ls - 60, -MH / 2 + oy, -MW / 2 + MW * ls + 60, MH / 2 + oy);
-    lg2.addColorStop(0, 'rgba(255,255,255,0)'); lg2.addColorStop(.5, 'rgba(235,242,252,.14)'); lg2.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg2; g.fillRect(-MW, -MH + oy, 2 * MW, 2 * MH); g.restore();
+    var lph2 = (t * .18) % 1.5, ls = lph2 - .25, la2 = .14 * Math.sin(Math.PI * lph2 / 1.5); g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var lg2 = g.createLinearGradient(-MW / 2 + MW * ls - 60, -MH / 2 + oy, -MW / 2 + MW * ls + 60, MH / 2 + oy);
+    lg2.addColorStop(0, 'rgba(255,255,255,0)'); lg2.addColorStop(.5, 'rgba(235,242,252,' + la2.toFixed(3) + ')'); lg2.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg2; g.fillRect(-MW, -MH + oy, 2 * MW, 2 * MH); g.restore();
     g.strokeStyle = 'rgba(240,246,255,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-MW / 2 + 14, -MH / 2 + oy + 1.5); g.lineTo(MW / 2 - 14, -MH / 2 + oy + 1.5); g.stroke();
     g.fillStyle = 'rgba(18,21,26,.9)'; for (var a1 = 0; a1 < 4; a1++) for (var b1 = 0; b1 < 6; b1++) { rr(-MW / 2 + 34 + a1 * 50, -MH / 2 + oy + 30 + b1 * 50, 20, 20, 3); g.fill(); }
     // the rest position (dashed key outline) and the gravity arrow on the weight, always straight down on screen (owner chat fix 1)

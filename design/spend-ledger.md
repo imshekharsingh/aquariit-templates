@@ -35,3 +35,4 @@
 | 2026-12-11 | c3 | showreel-c3-last-step v6 | critic v5 fixes + grey on grey, 1 CI draft (PASS), 1 fresh critic subagent on render v5 | about 5-8 (estimate) |
 | 2026-12-11 | web | showreel-66-focus | hero still, script, scene build, local stills / preflight loops, 3 CI drafts (all FAIL: PACE, PACE, PACE + BULK), no render | about 18 (session usage) |
 | 2026-12-11 | tech | showreel-tech-phone-tilt draft 3 | 2 Voice check samples, script v3 build with the alive defaults, 1 CI draft (FAIL PACE, FLICKER) on the owner chat yes | about 8 more, about 33 in all (estimate; get_session shows no cost field) | stopped as asked; not in the app |
+| 2026-12-11 | tech | showreel-tech-phone-tilt draft 4 | 1 Voice check sample, timing re-pin, flicker fixes, 1 CI draft (FAIL one flicker at 11.67 s, fixed after) | about 5 more, about 38 in all (estimate; get_session shows no cost field) | moved to Mon 14; within the $45 approved |
