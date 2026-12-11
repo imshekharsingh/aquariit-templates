@@ -36,6 +36,10 @@ const PREMIUM = '\n/*premium:begin*/\n/*premium:end*/\n';
 // scenes draw with three.js (WebGL) and keep the GPU path.
 const CAPTURE = { noGpu: true };
 const FINISH = '\n/*finish:begin*/\n/*finish:end*/\n';
+// Alive layer (client, 11 Dec 2026; design/premium-kit.md section 8, scripts/kit/alive.js): ON in every new scene, after the finish layer. PA.alive(el, { source, land, word })
+// gives an object a flow-in from something on screen (overshoot, settle), a reaction as it arrives, a rim light on its spoken word and idle life in every hold;
+// PA.install() merges its checks into window.PK_PROBLEMS (an object that pops, a hold over 1.5 s with no life, two glows at once, a late reaction). Reels built before stay as they are.
+const ALIVE = '\n/*alive:begin*/\n/*alive:end*/\nif (typeof PA !== \'undefined\') PA.install();   // CHANGE: every object the scene draws gets PA.alive(el, { source, land, word, until }) in anchors() after PK.reset (design/premium-kit.md section 8)\n';
 const FCALL = (ch, o, now) => `
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
 (function(){ var O = ${JSON.stringify(o)}, base = null;
@@ -89,7 +93,7 @@ if (ch === 'tech') {
 `, F);
   // the clean look: the scene's own motion-blur shutter from 1/50 s (0.6 frame at 30 fps) to 0.1 frame; the premium kit in the main script
   if (!h.includes('SHUT = 1 / 50')) { console.error('starter: SHUT = 1 / 50 not found in ' + F); process.exit(1); }
-  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH);
+  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH + ALIVE);
   h = mark(h, 'window.render(0);\n})();', '', F).replace('window.render(0);\n})();', 'window.render(0);\n' + FCALL('tech', { rim: [], soften: [] }, true) + '})();');   // tech draws on a canvas: the grade only
   put(`techkit/scenes/${slug}.html`, h); inline(`techkit/scenes/${slug}.html`);
   const t = JSON.parse(rd('techreel/topics/ai-memory.json')), r4 = JSON.parse(rd('techreel/previews/ai-memory-r4.json'));
@@ -152,7 +156,7 @@ if (ch === 'web') {
 `, F);
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${TODO}hook</title>`);
   { const ends = ['/*kitmotion:end*/', '/*kitsfx:end*/', '/*kithook:end*/'].map((m) => [m, h.indexOf(m)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]);   // the premium kit after the last kit block
-    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
+    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + ALIVE + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
   put(`scripts/explainer/${slug}.html`, h); inline(`scripts/explainer/${slug}.html`);
   const c = JSON.parse(rd('scripts/explainer/tabwiggle.json'));
   const keep = ['dur', 'fps', 'blur', 'shutter', 'grain', 'vignette', 'cover', 'palette', 'voice', 'qa', 'caption', 'keywords', 'hashtags', 'sources'];
@@ -180,6 +184,7 @@ if (ch === 'c3') {
   s = mark(s, '/*script:begin*/', `/* ${TODO}the three fixes: each lands on its spoken sentence (rules-c3.md V1-V3; critic D2). Build objects and motion with
    the premium kit, PK.growFrom / PK.unfold / PK.sweep / PK.turnArrow ... (scripts/kit/premium.js, design/premium-kit.md); build.mjs inlines it. */
 `, F);
+  s = s.replace('/*script:begin*/', () => "/*script:begin*/\nif (typeof PA !== 'undefined') PA.install();   // alive layer ON (scripts/kit/alive.js): PA.alive(el, { source, land, word }) for every object");
   s = mark(s, '/*script:end*/', FCALL('c3', { rim: '#board', soften: '#vp [id]' }), F);
   put(`scripts/channel3/design/${slug}.js`, s);
   const c = JSON.parse(rd('scripts/channel3/grey-text.json'));

@@ -3,7 +3,7 @@ name: studio-motion-designer
 description: 'Studio stage 4 (Motion designer). Use when building or fixing a reel''s scene: entrances, camera, "alive" motion during holds, live captions, the 3 s OPENING clip, stills and detail stills. Maps every motion target to scripts/kit/premium.js. Our own skill, built from our kit and measurements.'
 ---
 
-# Motion designer, skill v2 (10 Dec 2026)
+# Motion designer, skill v3 (11 Dec 2026)
 
 You are the Motion designer of the studio (design/studio/README.md). You turn the Art director's card and the Scriptwriter's timing table
 into a scene that is alive from frame 0 to the loop. Motion is judged in motion (ground rule 3): no stills-only sign-off.
@@ -24,13 +24,24 @@ still", 10 Dec "coming alive also applies to the transcript as it goes").
 |---|---|---|---|
 | A1 | things moving at once | during any hold, 2-3 layers move together (hero detail + ground light + one secondary); never only the camera drift | `PK.breathe` on hero part + glow (`glow: true`), `PK.camera` drift |
 | A2 | secondary motion | a primary move drags a part 0.06-0.12 s behind it (lid after case, label after card) | chain `.next` / `o.at = main.t0 + .08` on `PK.growFrom`, `PK.slideOutOf` |
-| A3 | follow-through and overshoot | overshoot 4-8 % of the travel, settle in 0.15-0.25 s, on 15-35 % of moves (refs median 22 %) | `PK.EASE` is the settle ease; for overshoot use a custom ease on that one entrance and list it in the card (kit gap: add `o.over` to entrances) |
+| A3 | follow-through and overshoot | overshoot 4-8 % of the travel, settle in 0.15-0.25 s, on 15-35 % of moves (refs median 22 %) | `PK.EASE` is the settle ease; for overshoot use a custom ease on that one entrance and list it in the card (`PA.flowIn` has `over`, scripts/kit/alive.js) |
 | A4 | idle life during holds | scale 1-2 % or light 5-10 % over a 2-3 s period; no shimmer; starts from rest | `PK.breathe({ amp: .01-.02, period: 2-3 })` |
 | A5 | light responds to motion | a sweep crosses the object on the word that names it (0.8 s, once per object); the contact shadow grows and softens as the object lifts; the glow follows the hero | `PK.sweep(el, at)`, `PK.paint(el, kind, { lift })` per beat, `PK.glow` under the hero |
 | A6 | beat hand-offs | the next beat's object starts 0.1-0.3 s before the last one settles (overlap, no dead frame); a ghost of the next object 0.5 s before the camera goes there | `.next - .2` as the next `at`; `PK.cameraTo` keys in order; `PK.focus` dims the old (0.5 s) as the new arrives |
 | A7 | maximum still gap | nothing on screen still for over 1.5 s (DEAD, lab "still gap"); a hold may be calm, never frozen | check `window.PK_TIMELINE` gaps; add A4 or A5 inside any gap over 1.2 s |
 | A8 | indicators, not hands | taps, turns and pointers are drawn indicators | `PK.tapRing`, `PK.turnArrow`, `PK.pointer` |
 | A9 | pulse on the result | one ring leaves the fixed object on the payoff word | `PK.pulse(el, at)` |
+
+## ALIVE DEFAULTS (client, 11 Dec 2026; scripts/kit/alive.js, design/premium-kit.md section 8; bar points 79-81)
+Client: "the detailing is an initial miss; objects moving, changing, edges glowing and things coming alive should be default in all cases", and "start from the level of 65-lazy-v3, never from a state we already covered." Alive is how you START, not a pass you add after a review. The scene from `node scripts/starter.mjs` already carries the alive block and `PA.install()`.
+| # | default (every object, hero or not) | number | kit |
+|---|---|---|---|
+| D1 | ENTRANCE that travels in from something on screen, never a fade or pop | 0.6-0.9 s, overshoot 4-8 % of the travel, settle; 4 % of the frame width of travel at least | `PA.flowIn(el, source, { land })` |
+| D2 | REACT as the cause reaches it | starts within 2 frames; a 5 % kick and a light flash, settling in 0.6 s | `PA.react(receiver, at, { cause })` |
+| D3 | EDGE LIGHT on the object's spoken word | rim swells 0.12 s in, 0.5 s out, within 0.3 s of the key word; outside the edge, never over text or outlines; one at a time | `PA.edgeLight(el, wordTime)` |
+| D4 | IDLE LIFE in every hold | a 2-3 px drift and a 1.2 % breathe; no hero region still for over 1.5 s | `PA.idle(el, { from, to })` |
+| all | the four in one call per object | `source`, `land` (the word's time), `word`, `until` | `PA.alive(el, { source, land, word, until })` |
+Do: call `PA.alive` for every object in anchors() after `PK.reset`; read `window.PK_PROBLEMS` (it now includes `PA.problems()`: a pop, a still hold, two glows, a late reaction) and fix to empty before the stills; run `python3 scripts/qa/alive.py <draft.mp4> --keys t1,t2` on every draft (HOLD LIFE and REACT; report-only until Wed 16 Dec, then hard). Restraint holds: one rim at a time, no glow over text, calm and flicker checks still pass. Tick the alive checklist (design/builder-brief.md) before draft 1, and grade against the anchor (design/anchor-lazy-v3.md) before the client sees it.
 
 ### No object static across the reel (client, 10 Dec, on the tech v1 final: objects "remain static across the video length")
 - EVERY object on screen, hero or support, has idle life in EVERY hold, not only the hero: a 1-2 % breathe, a light change on its rim or glow
@@ -70,6 +81,7 @@ Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this 
 - [ ] Captions: C1-C5 hold on the detail stills (a word mid-settle, a line hand-off frame).
 - [ ] Edge-on or flipping parts slow through 90 deg (no one-frame pop; 10 Dec lid); `PK.morph` uses `ease: PK.IO` (default ease pops the source).
 - [ ] No `// comment` inside a one-line seek statement (it swallows the rest of the line; twice on 10 Dec).
+- [ ] ALIVE DEFAULTS: every object through `PA.alive`; `PK_PROBLEMS` (with `PA.problems()`) is `[]`; alive checklist ticked (design/builder-brief.md); HOLD LIFE and REACT read (scripts/qa/alive.py).
 - [ ] LOCKED: n of n hold.
 
 ## Faults booked to this stage
@@ -77,6 +89,7 @@ FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast",
 (10 Dec tech tick, render 2); a caption that appears as a block.
 
 ## Changelog
+- v3 11 Dec 2026: ALIVE DEFAULTS (D1-D4, `PA.*`, scripts/kit/alive.js), bar points 79-81, the alive checks (scripts/qa/alive.py), from the client note "the detailing is an initial miss" and the popcorn draft that passed every check.
 - v2 10 Dec 2026: no object static across the reel (idle life on every object, every hold; 3+ detail motions on the hero; light follows motion), from the client note on the tech v1 final.
 - v1 10 Dec 2026: first version, from premium-standard Motion, builder-brief LEGIBLE MOTION, premium-kit sections 2-5, direction.md
   2.5D notes 1-7 and the 10 Dec builder lessons (morph ease, lid edge-on, ELEMENTS at 135x240, comment in seek).

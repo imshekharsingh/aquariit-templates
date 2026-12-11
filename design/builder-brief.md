@@ -35,6 +35,13 @@ What matters most to the client:
   - A light ray sweeps end to end across an object at its moment, when it comes alive. Use one sweep per object, tied to the word that names it; no constant shimmer.
   - Every item is detailed, hero or not: labels, small parts, background props. The detail stills sheet covers them all.
   - Carry the reviewer's notes from the last reel forward (9 Dec tech: the fold beam was thin and its labels about 24 px; make beams bold and labels 40 px+ at 1080).
+- ALIVE CHECKLIST (client, 11 Dec: "the detailing is an initial miss; objects moving, changing, edges glowing and things coming alive should be default in all cases"; bar points 79-81, kit scripts/kit/alive.js, design/premium-kit.md section 8). The starter already carries the alive block. TICK EVERY LINE before your first draft and paste the ticked list into the review file; the anchor is web 65-lazy-v3 (design/anchor-lazy-v3.md), never a state below it:
+  - [ ] every object comes from something on screen (`PA.flowIn` or `PA.alive`, travel 4 % of the frame width or more, 0.6-0.9 s, overshoot and settle): nothing pops or fades in (79)
+  - [ ] each object reacts within 2 frames as the cause reaches it (`PA.react`, `cause` = the arrival) (80)
+  - [ ] each active object lights or moves on its spoken word, within 0.3 s of the key word, with a rim or edge light (`PA.edgeLight`, one at a time, no glow over text or outlines) (80)
+  - [ ] idle life in every hold (`PA.idle`): no hero region still for over 1.5 s; something alive in every beat (81)
+  - [ ] `window.PK_PROBLEMS` is empty (it includes the alive checks) and `python3 scripts/qa/alive.py <draft.mp4> --keys <key-word times>` reads HOLD LIFE and REACT clean
+  - [ ] you looked at your own draft 3 fps sheet beside 65-lazy-v3 (`node scripts/qa/anchor-strip.mjs <draft.mp4>`) and no item of design/anchor-lazy-v3.md is a NO
 - PREMIUM AS A WHOLE FRAME (client, 9 Dec night: "each element must look premium in combination, not just individually"):
   - Every frame reads as ONE designed poster.
   - One hero per beat. Supporting objects are clearly secondary in scale, contrast and saturation.
