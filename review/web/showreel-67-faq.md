@@ -3,7 +3,7 @@
 WAIVED: HUE (owner chat session_01AYvWRhykdyMDYDGccKVe5a, 11 Dec: same reason as 66-focus; the locked web floor (W-F) sets a sand hero, so the main hue repeats; this reel's own accent, the focus-blue tags and pulse with terracotta on the fault, must carry it. HARMONY must still pass.)
 
 IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with five sand question rows.
-STEP: draft #1 SENT BACK by the owner chat (60/81, gut 6/10, 11 Dec): clean and correct, but the panel is small and high, rows too small, the finger a stick. Builder stopped (one draft used); the plan for draft #2 is below, no cost spent on it.
+STEP: draft #2 built from the plan (owner chat GO, 11 Dec); CI draft running.
 NEXT: a new go from the owner chat for draft #2 (cost to be asked); then build the plan below, one draft into the app.
 TRIED AND REJECTED: one small 5-row FAQ panel in the top half for 19 s (owner chat grade draft #1: lower half empty, rows unreadable on a phone) | the finger as a stick from the right edge (owner chat: a hand from the bottom corner) | line 2 "Open a few, and you lose your place." (draft #1 read it at 4.94 w/s: a run of short words at the start) | the swap that folds an answer far above the opened one (every row between shifts: OQA CALM) | hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
 ## CLIENT
@@ -61,3 +61,11 @@ DRAFT 2: PASS 80e5f0e1: PACE 42 words in 16.1 s = 2.60 words/s; sentences 3.12 /
 5. FLICKER at 9.03-9.23 s: the five tags flew 0.14 s apart; with 3 rows, three tags 0.3 s apart, 0.6 s each, the flight checked frame by frame at 30 fps locally.
 6. Kept (locked 1-8): the script and voice.at of draft #1 (PACE passed), colours, word-by-word captions, cause-travel-reaction per line, the loop, nothing flying over text.
 Estimate: one builder session of about $10-15 (scene rework, local loops, one CI draft about $1).
+
+## Draft #2 build (builder, 11 Dec, owner chat GO on the plan, cap +$15)
+- Built from the plan: 4 rows of 66 px with 26 px bold type and 21 px answers (was 5 rows of 44-52 px, 21-22 px), so 3 rows plus the wanted question fill the card; the wanted row "Can I return it?" is in full view at frame 0, pushed to the fold by the second open answer and out under the fold by the third on "slides".
+- Close-ups: one camera close-up (1.08x, anchored at the card's top, the headline and the safe zone clear) on the swap in line 5; in lines 1, 2 and 4 the acting row comes forward (4.5 % larger, lifted, the other rows 10 % darker) and in line 3 the rows step back while the code types. Three camera close-ups (1.1x on lines 1, 3, 5) were tried locally: OQA CALM 6.3 %, not waivable, so only line 5 keeps a camera move.
+- A hand with a thumb and knuckles from the bottom right corner (from behind the caption band, on a curve), the index tip on the row; it glides between taps under 4 s apart.
+- N14: the draft's HITLIST (local lab +5.7 dB; CI read +7.0) named the taps, pulse pops and the code swish: taps 0.7x, pops .13, frame-0 hit .24, resolve .26, swishes .16-.18.
+- Flicker at 9 s: 4 tags 0.3 s apart (was 5 tags 0.14 s apart); the pulse runs down the card's left margin.
+- Local: PK_PROBLEMS empty, TEXT CLEAR ok, SAFE ZONE ok, OVERLAP none, HOOK clear, OQA CALM 4.5 %. Script and voice.at unchanged (PACE passed on draft #1).
