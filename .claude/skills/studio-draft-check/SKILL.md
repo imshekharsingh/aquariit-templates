@@ -14,6 +14,7 @@ the strongest check we have (design/draft-check.md). The gate that enforces it b
    the draft MP4 your kit made). A draft that FAILS a check is never uploaded.
 2. Write `CURRENT DRAFT: #<n>` in the reel's review file (CLIENT section) and update the card's STEP and NEXT (studio-handover).
 3. Message the owner chat (send_message, one plain line): `draft #<n> of <name> is in the app`. The app sends the client one push.
+   The owner chat then GRADES the draft (the 78 points of design/premium-bar-69.md) and posts the grade, which the client sees under the video: `node scripts/draft-grade.mjs <name> <n> --score 61/78 --verdict "one line, gut" --weak "first|second|third" [--sections "Core 8/10|Layout 20/27|..."]`. You do not grade your own draft.
 4. **STOP.** Do not render, do not start the next stage, do not poll. The reaction comes as a Feedback item `DRAFT <name> #<n>: Good` or `...: Not yet: <note>` (read by the
    probe, which messages the owner chat; the owner chat or a session reading `ACTION=feedback node scripts/asks.mjs` writes it VERBATIM into CLIENT with the draft number and date).
    The only other way forward is the owner chat's line `OWNER CHAT CALL <date>: <reason>` (the cut-off passed with no reply; CLAUDE.md: a reel not clear by 21:00 IST is held).
@@ -38,3 +39,4 @@ client line is Good for the current draft (or an OWNER CHAT CALL), and n of n. A
 
 ## Changelog
 - v1 11 Dec 2026: first version.
+- v1.1 11 Dec 2026: the owner chat grades each draft and the client sees the grade next to the video (client's ask).

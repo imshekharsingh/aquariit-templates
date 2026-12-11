@@ -224,7 +224,7 @@
   .studio{margin-top:22px;border-top:1px solid var(--line)}
   .rnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px}.rnav .btn{min-width:0;flex:none}.rpos{color:var(--mute);font-size:.82rem}
   .rst{margin-top:14px}.rst img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.rreact{margin-top:10px}.rreact textarea{display:block;width:100%;min-height:72px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:400 16px/1.4 system-ui,sans-serif;resize:vertical}.rreact>.btn{margin-top:8px}
-  .rdv{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:14px;background:#000}.rsaid{margin:0;color:var(--mute);font-size:.88rem}.rsaid .jmore{margin-left:8px}
+  .rgrade{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.rgrade .lbl{margin:0 0 4px}.rdv{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:14px;background:#000}.rsaid{margin:0;color:var(--mute);font-size:.88rem}.rsaid .jmore{margin-left:8px}
   .stc{margin:0 0 12px}.stt{font:650 .88rem system-ui,sans-serif;margin:0 0 6px}.stc img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
   .chk{margin:0 0 12px;font:650 .95rem system-ui,sans-serif;color:var(--mute)}
   .chk.on{color:var(--act)}
@@ -1677,6 +1677,10 @@
     var d = list[0], k = b.getAttribute('data-ch'); b.hidden = false; b.textContent = '';
     b.appendChild(el('h2', 'lbl', 'Draft #' + d.n + ' · watch 10 seconds with sound'));
     var v = document.createElement('video'); v.className = 'rdv'; v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; v.src = d.video; b.appendChild(v);
+    if (d.grade) { var g = el('div', 'rgrade'); g.appendChild(el('h2', 'lbl', 'Grade ' + d.grade.score)); g.appendChild(el('p', 'rsaid', d.grade.verdict));
+      if ((d.grade.sections || []).length) g.appendChild(el('p', 'mute', d.grade.sections.join(' · ')));
+      if ((d.grade.weak || []).length) { var wl = el('ol', 'vlist'); d.grade.weak.forEach(function(w){ wl.appendChild(el('li', null, w)); }); g.appendChild(el('p', 'mute', 'Weakest three:')); g.appendChild(wl); }
+      b.appendChild(g); }
     b.appendChild(el('p', 'mute', 'Small size, real voice and sound. Does it feel right? Your tap goes to the builder and the reviewer.'));
     var box = el('div', 'rreact'), rx = (DREACT[name] || {})[d.n]; b.appendChild(box);
     if (rx) { var p = el('p', 'rsaid', rx.v === 'good' ? 'You said: Good.' : 'You said: Not yet. The builder reads it first.'), ch2 = el('button', 'jmore', 'Change my answer'); ch2.type = 'button';

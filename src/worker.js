@@ -1251,7 +1251,9 @@ async function draftsApi(request, env, p, url) {
   if (request.method === 'GET' && p === '/api/drafts') {
     if (reel && !DRAFT_REEL.test(reel)) return jres({ error: 'bad-request' }, 400);
     const all = (await listAll(env.REELS, 'drafts/' + (reel ? reel + '-d' : ''))).map(draftRow).filter(Boolean);
-    if (reel) return jres({ drafts: all.filter((d) => d.reel === reel).sort((a, b) => b.n - a.n) });
+    if (reel) { const mine = all.filter((d) => d.reel === reel).sort((a, b) => b.n - a.n);
+      await Promise.all(mine.map(async (d) => { try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ } }));
+      return jres({ drafts: mine }); }
     const newest = new Map(); for (const d of all) if (Date.now() - Date.parse(d.at) < 5 * 864e5 && (!newest.has(d.reel) || newest.get(d.reel).n < d.n)) newest.set(d.reel, d);
     return jres({ drafts: [...newest.values()].sort((a, b) => (a.at < b.at ? 1 : -1)) });
   }
@@ -1267,6 +1269,16 @@ async function draftsApi(request, env, p, url) {
       if (db) push = await sendType(env, db, 'draft', `draft:${reel}:${n}`, { title: `Draft ${n} is waiting`, body: `${title}. Watch 10 seconds and tap Good or Not yet.`, url: '/#reel=' + reel, tag: 'draft-' + reel });
     } catch { push = { skipped: 'error' }; }
     return jres({ ok: true, reel, n, mb: Math.round(buf.length / 104857.6) / 10, push });
+  }
+  if (request.method === 'POST' && p === '/api/drafts/grade') {   // STAGE_KEY only: the owner chat's grade of draft <n>, shown under the video (11 Dec 2026)
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    const n = b && Number(b.n), r = b && typeof b.reel === 'string' ? b.reel.trim() : '', score = b && nStr(b.score, 20), verdict = b && nStr(b.verdict, 300);
+    if (!DRAFT_REEL.test(r) || !Number.isInteger(n) || n < 1 || !score || !verdict) return jres({ error: 'bad-request', need: 'reel, n, score, verdict' }, 400);
+    if (!(await env.REELS.head(`drafts/${r}-d${n}.mp4`))) return jres({ error: 'no-such-draft' }, 404);
+    const list = (v, k, m) => (Array.isArray(v) ? v : []).map((x) => nStr(String(x), k)).filter(Boolean).slice(0, m);
+    const grade = { score, verdict, weak: list(b.weak, 240, 3), sections: list(b.sections, 60, 12), at: new Date().toISOString() };
+    await env.REELS.put(`drafts/${r}-d${n}.grade.json`, JSON.stringify(grade), { httpMetadata: { contentType: 'application/json' } });
+    return jres({ ok: true, reel: r, n });
   }
   return jres({ error: 'not-found' }, 404);
 }
@@ -1427,7 +1439,7 @@ export default {
     if (!configured) return new Response('Site is locked: authentication is not configured.', { status: 503, headers: noStore });
     const signedIn = await authed(request, env);
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
-    if (p === '/api/drafts/upload' && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
+    if ((p === '/api/drafts/upload' || p === '/api/drafts/grade') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });

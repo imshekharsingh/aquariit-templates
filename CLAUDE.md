@@ -3,7 +3,7 @@
 ## Brief
 We are a content firm working for one client (the owner). We find the topics, write the story, design premium-grade reels, review them, fix them and match today's design standards on Instagram and YouTube. Growth must be visible week by week. Adding, changing and removing rules is our job. The client does nothing except decide money and account matters; the goal is a social presence strong enough for brand collaborations. The client is not a designer: their comments are reactions to the result, never specs to copy or rules to freeze.
 
-Channels: @webin20sec (web), @techin20sec (tech), Turns Out @itturns.out (`c3`). Web posts daily (14:00 IST, from 3 Dec). Tech posts daily 14:00 IST from 9 Dec (client 8 Dec; was Mon/Wed/Fri) in the ref 29 look (design/rules-tech.md L2). Turns Out posts daily 14:00 IST (client's go, 8 Dec); a 4th channel idea (ref 28) is on hold. Detail: design/runbook-studio.md.
+Channels: @webin20sec (web), @techin20sec (tech), Turns Out @itturns.out (`c3`). From 12 Dec (client, 11 Dec: fewer reels until the cost per reel falls), all at 14:00 IST: Web posts daily; Tech Mon/Wed/Fri (in the ref 29 look, design/rules-tech.md L2); Turns Out Tue/Thu/Sat. a 4th channel idea (ref 28) is on hold. Detail: design/runbook-studio.md.
 
 ## How a reel is made (4 Dec 2026)
 **Ground rules first: design/ground-rules.md (client, 10 Dec) sits above every rulebook, brief and review: feedback adds and never overrides an approved point (locked list), look before build, motion judged in motion, colour with depth, one reviewer list per round.**

@@ -10,6 +10,7 @@ handed to a new session: `.claude/skills/studio-handover/SKILL.md`. The gate tha
   signed-in client only, and sends one push of type `draft` ("Draft <n> is waiting", switch in Settings > Notifications).
 - The reel's page shows the newest draft at the top with **Good** and **Not yet** (+ a note). The taps post a Feedback item:
   `DRAFT <name> #<n>: Good` or `DRAFT <name> #<n>: Not yet: <note>`. Older drafts are listed under it as "replaced".
+- Under the video the app shows the owner chat's **Grade**: score out of 78 (PASS count of design/premium-bar-69.md), a gut verdict in one line, the top 3 weaknesses, and optional per-section counts. The owner chat posts it with `node scripts/draft-grade.mjs <reel> <n> --score 61/78 --verdict "..." --weak "a|b|c" --sections "Core 8/10|Layout 20/27|Sizes 14/18|Finish 12/15|Added 7/8"` (R2 `drafts/<reel>-d<n>.grade.json`, no PR needed; the draft must be in the app first; run again to replace).
 - The stills sheet stays lower down, without buttons once a draft exists. Today's "to check" list shows the reel with "Draft #n" until the client reacts.
 - A draft that fails the Draft gate is never uploaded (the client's 10 seconds are not spent on a reel the scripts already reject).
 - Drafts stay in R2 (about 2-4 MB each); nothing goes to GitHub.
