@@ -26,3 +26,8 @@ Round 3 (builder): (1) hero 1.4x taller (rise 40, going 52), 88 % of the width, 
 STYLE FRAME: APPROVED 2026-12-11 (owner chat 11 Dec, round 3 at 88994ab, 8/10: the stairs are the hero, the drop and wobble read as a misstep, the circle and "?" land before 1.1 s, saffron strips are a clear payoff, "seen." closes)
 DETAIL STILLS: APPROVED 2026-12-11 (owner chat 11 Dec, with round 3)
 Polish before the draft (owner chat notes): the hook now leaves before the close-up push (A.fifty - 0.65 to - 0.38 s) and returns after the pull-out, so it never sits faded over the stairs top; the "no edge" tag sits on the grid above the wall, about 50 px clear of the stair line.
+
+## Gatekeeper (builder, 11 Dec)
+Draft 1 (CI run 48683173195, commit 9de40fe9): DRAFT: FAIL e1375ceb on PACE only: pauses 1.32 / 1.66 / 0.74 s (limit 1.2, one payoff pause up to 1.6); sentences 3.57 / 4.28 / 2.88 / 4.14 words/s (ok); last word 17.6 s, 1.6 s before the end. Every other check PASS: HARMONY (H4 0.69, H6 0.36), POP, FILL 94 %, ELEMENTS (longest gap 2.1 s), EDGES, ENDING, LOUD -14.0 LUFS / -2.5 dBTP, SOUND; WARN LICENCE, FLICKER (9.43 s wipe, 11.1-11.3 / 13.2-13.4 s camera push and pull), N4 2.4-2.9x, N5 0.05 ticks/s, N14 hits +6.9 dB over the bed.
+Open item 23 (finish grade on CI): the CI frames match the local ones by eye at 0.8, 6.8, 10.6 and 16.9 s (same grade, rim, dissolves); flash on the CI silent MP4: band/foot max 35 px; over 1000 px only during the two camera moves. No sign the grade misbehaves on CI Chromium 141.
+Retry: voice.at re-pinned from the measured starts, [0.3, 3.45, 7.89, 14.4] (pauses about 1.17, 1.40 payoff, 1.15 s); no picture change.
