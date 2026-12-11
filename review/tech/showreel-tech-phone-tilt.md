@@ -1,12 +1,12 @@
-# Review: showreel-tech-phone-tilt (tech, postOn 2026-12-14 postAt 14:00 IST; moved from Sat 12)
+# Review: showreel-tech-phone-tilt (tech, postOn 2026-12-12 postAt 14:00 IST; Mon 14 the fallback)
 
 The reel card (studio-handover skill; design/client-gate.md):
 IDEA: Your phone knows which way is up because a 2 mm chip inside holds a tiny weight on springs; gravity slides it, plates sense the gap, the screen turns. Hero: the phone, then the chip and its mass on springs.
 STEP: draft 4 (the last for Sat 12) FAIL on one check only: FLICKER, one jump at 11.67 s (the package's sliding light wrapped its loop: (t x 0.12) mod 1.4 = 0 at 11.667 s). PACE PASS 2.61 w/s (every line and pause in range), HARMONY, EDGES, DEAD, POP, ENDING, LOUD PASS. Fixed in the scene (both sliding lights fade to 0 at their wrap; local 30 fps step at 11.67 s now 0.41). Moved to Mon 14 Dec.
-NEXT: Mon 14: one Draft of this exact scene (no other change); on PASS put it in the app and tell the owner chat.
+NEXT: Draft 5 of this exact scene (owner chat yes 11 Dec, target Sat 12 again); on PASS into the app, tell the owner chat, STOP for the grade.
 TRIED AND REJECTED: draft 4 (CI run 48756124175, FAIL 0b1ab68d): a looping light with a modulo timer (one-frame jump at the wrap) | draft 3 (CI run 48753683683, FAIL 7703b79a): line 2 "How does the phone know which way is up?" read in 1.64 s in the draft (2.30 s in the Voice check sample, ratio 0.71, not the 0.85 planned), so its pause after grew to 1.56 s; overall 2.63 w/s; pauses 1.06 / 1.56 / 1.06 / 1.30 / 1.22 | draft 2 (CI run 48750654404, FAIL 6917e573): 4 sentences with about 1.0 s pauses = 3.01 w/s overall (the speech is 13.9 s for 51 words; with 3 pauses capped at 1.2 / 1.2 / 1.6 s the overall 2.7 cannot be met above about 41 words; a 5th sentence adds a pause) | draft 1 (CI run 48748725010, FAIL 82c379c3): pauses 1.58 / 1.34 / 1.46 s (now about 1.0 s, reel 18.4 s), the tilted chip on the side borders (now a ground-colour fade on the side edges in close views), a teal board and a red-purple photo off the palette and a flat value range (now a navy board, an amber and blue sunset, brighter metal, darker edges; local H4 0.66, H6 0.38 with the subject box following the hero), the lid popping back at 17.8 s (now it swings shut) | the weight sliding a few px with a sideways arrow (owner chat: too subtle; now the view turns with the phone, arrow straight down, a 30 % fall) | a reference photo beside the stills (Wikimedia 429; owner chat: skip, drawn MEMS is fine) | "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
 ## CLIENT
-CURRENT DRAFT: none in the app (drafts 1-4 failed the scripted gates; draft 4 on one flicker only)
+CURRENT DRAFT: #5
 ## LOCKED
 - 1. Weekend test reel revived by the client on 11 Dec (week plan row Sat 12, lane 1 "what's inside"); budget about $25-45 (owner chat brief).
 - 2. Facts only from the sources below; no brand named on screen; the chip is a generic package, not a real part's marking.
