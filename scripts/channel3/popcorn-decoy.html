@@ -12,7 +12,7 @@
    band 292-388 captions, hero 400-780 the artboard. */
 :root{--f:'Space Grotesk',system-ui,sans-serif;--d:'Unbounded',system-ui,sans-serif;--ink:#0b0d16;--paper:#eef0f7;--dim:#9aa1b8;--amb:#ffb35a;--org:#ff7a45;--good:#5ee0a0;--bad:#ff6b6b;--sel:#7aa2ff}
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#071718;color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{width:540px;height:960px;overflow:hidden;background:#2a0b12;color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #vp{left:0;top:0;width:540px;height:960px;overflow:hidden}
 #world{left:0;top:0;width:540px;height:960px;transform-origin:0 0}
@@ -56,46 +56,46 @@ body:not(.ctx) #topband{display:none}
 .chip.sm{font-size:15px!important;padding:8px 12px!important}
 #dial,#ttl,#topband,#hook{display:none!important}
 #band{left:0;top:720px;width:540px;height:60px}
-#cap{left:15px;top:734px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
+#cap{left:15px;top:734px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#2a0b12;z-index:40;white-space:nowrap}
 #cap span{background-image:linear-gradient(#8f5d04,#8f5d04);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
-#cap2{left:15px;top:734px;width:510px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap;pointer-events:none}
+#cap2{left:15px;top:734px;width:510px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#2a0b12;z-index:40;white-space:nowrap;pointer-events:none}
 #cap2 span{display:inline-block;margin:0 .12em;padding-bottom:3px}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;border-bottom:3px solid transparent}
-#capbg{left:0;top:726px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
-#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#142828 62%,#071718 100%)}
+#capbg{left:0;top:726px;height:56px;border-radius:28px;background:#fff8ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(42,11,18,.14),0 2px 3px rgba(20,2,6,.45),0 10px 24px rgba(20,2,6,.4);z-index:39;opacity:0;pointer-events:none}
+#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(40% 30% at 33% 40%,#7c2233,#45131f 58%,#2a0b12 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
-#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
+#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(22,4,10,.42) 100%)}
 .stv{position:absolute;top:0;width:540px;height:960px}
 .stv svg.s{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
 .stv .hk{position:absolute;left:49px;top:120px;white-space:nowrap}
-.stv .h1{font:400 36px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
-.stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
+.stv .h1{font:400 36px/1 'Instrument Serif',Georgia,serif;color:#fff3e2;letter-spacing:-.005em}
+.stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#fff3e2}
 #dial,#ttl,#topband,#hook{display:none!important}
 #band{left:0;top:724px;width:540px;height:60px}
-#cap{left:15px;top:738px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
+#cap{left:15px;top:738px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#2a0b12;z-index:40;white-space:nowrap}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;background-image:linear-gradient(#8f5d04,#8f5d04);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
-#capbg{left:0;top:730px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
-#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#142828 62%,#071718 100%)}
+#capbg{left:0;top:730px;height:56px;border-radius:28px;background:#fff8ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(42,11,18,.14),0 2px 3px rgba(20,2,6,.45),0 10px 24px rgba(20,2,6,.4);z-index:39;opacity:0;pointer-events:none}
+#front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(40% 30% at 33% 40%,#7c2233,#45131f 58%,#2a0b12 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
-#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
+#front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(22,4,10,.42) 100%)}
 #stair{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
 #motes{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:26}
 .hk{position:absolute;left:49px;top:134px;white-space:nowrap;z-index:30}
 .hk .w{display:inline-block}
-.h1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
-.h2{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#d27255;letter-spacing:-.02em}
-.h3{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
+.h1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#fff3e2;letter-spacing:-.005em}
+.h2{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#ff7a59;letter-spacing:-.02em}
+.h3{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#fff3e2}
 .h3 em{font-style:italic}
-.h2s{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em}
-.qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#d27255;transform-origin:50% 90%;z-index:28}
-.doc{position:absolute;left:0;top:0;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 15px/1 'JetBrains Mono',monospace;letter-spacing:.02em;color:#0f1e1d;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(15,30,29,.18),0 1px 2px rgba(0,10,12,.35),0 8px 18px rgba(0,10,12,.35);transform-origin:0 100%;z-index:29;padding:10px 16px 11px;opacity:0}
-.doc b{font-family:'Inter Tight',sans-serif;font-weight:700;color:#0f1e1d}
+.h2s{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#f7c873;letter-spacing:-.02em}
+.qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#ff7a59;transform-origin:50% 90%;z-index:28}
+.doc{position:absolute;left:0;top:0;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 15px/1 'JetBrains Mono',monospace;letter-spacing:.02em;color:#2a0b12;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(15,30,29,.18),0 1px 2px rgba(20,2,6,.35),0 8px 18px rgba(20,2,6,.35);transform-origin:0 100%;z-index:29;padding:10px 16px 11px;opacity:0}
+.doc b{font-family:'Inter Tight',sans-serif;font-weight:700;color:#2a0b12}
 /* Turns Out · popcorn decoy (12 Dec 2026): a cinema snack counter in Spruce and saffron; the paper tubs are the hero */
 .hk{position:absolute;left:36px;top:134px;white-space:nowrap;z-index:30}
 .hk .w{display:inline-block}
-.h1{font:400 40px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
-.h2{margin-top:-2px;font:italic 400 92px/.92 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em}
-.h2 .n{font-style:normal;font-size:40px;letter-spacing:0;color:#f5eee0}
+.h1{font:400 40px/1 'Instrument Serif',Georgia,serif;color:#fff3e2;letter-spacing:-.005em}
+.h2{margin-top:-2px;font:italic 400 92px/.92 'Instrument Serif',Georgia,serif;color:#f7c873;letter-spacing:-.02em}
+.h2 .n{font-style:normal;font-size:40px;letter-spacing:0;color:#fff3e2}
 .hl{position:absolute;left:36px;top:134px;white-space:nowrap;z-index:30;opacity:0}
 #pop{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
 </style>
@@ -110,7 +110,7 @@ body:not(.ctx) #topband{display:none}
   <div id="hk" class="hk" data-hook><div class="h1"><span class="w">Why</span> <span class="w">do</span> <span class="w">you</span> <span class="w">end</span> <span class="w">up</span> <span class="w">buying</span></div><div class="h2"><span class="n">the </span>large <span class="n">popcorn?</span></div></div>
   <div id="hl1" class="hl"><div class="h1">With only two sizes,</div><div class="h2">small <span class="n">seems enough.</span></div></div>
   <div id="hl2" class="hl"><div class="h1">Then a new size,</div><div class="h2">medium<span class="n">.</span></div></div>
-  <div id="hl3" class="hl"><div class="h1">Researchers call it</div><div class="h2" style="color:#d27255"><span class="n">a </span>decoy<span class="n">.</span></div></div>
+  <div id="hl3" class="hl"><div class="h1">Researchers call it</div><div class="h2" style="color:#ff7a59"><span class="n">a </span>decoy<span class="n">.</span></div></div>
   <div id="hl4" class="hl"><div class="h1">Next time,</div><div class="h2"><span class="n">cover the </span>medium<span class="n">.</span></div></div>
 </div>
 <div id="band" class="a" data-band></div>
@@ -1610,7 +1610,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
 (function(){
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb0 = document.getElementById('sbox'); if (tb0) tb0.remove();
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 4000); }); document.head.appendChild(l); })();
-  var RED = '#c45e3d', REDT = '#d27255', SAF = '#e3ad4b', SAFD = '#8f5d04', SAFL = '#e9ce94', INK = '#0f1e1d', CREAM = '#f5eee0', WARM = '#f6dcb4', PILL = '#faf7f1';
+  var RED = '#ff7a59', REDT = '#c2452e', REDK = '#b3402a', SAF = '#f7c873', SAFD = '#8f5d04', SAFL = '#f9dca6', INK = '#2a0b12', CREAM = '#fff3e2', WARM = '#f6dcb4', PILL = '#fff8ee';
   var TEXT = "Why do you end up buying the large popcorn? With only small and large, the small seems enough. Then a medium appears, priced just under the large. Researchers call it a decoy, it makes the large look cheap. Next time, cover the medium and choose again.";
   var DUR = 18.6, V, PH, A = {}, MOVES = [], ST = [0, 3.25, 6.95, 10.9, 14.95];
   var IO = function(k){ return E.inOut3(cl(k)); }, OUT = function(k){ return E.out3(cl(k)); }, f1 = function(v){ return (+v).toFixed(1); };
@@ -1621,11 +1621,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // ---------- people: 7, one row; each has a slot per phase (x), and a hop between phases ----------
   // slots: phase 0 (two tubs, small at 150, large at 390); phase 1 (three tubs, small 100, large 440)
   var PEOPLE = [   // a: start x, b: after the decoy (walked to the large), c: after "choose again" (walked back); hold: holds a tub after the walk
-    { a: 395, b: 290, c: 290, col: '#66756c', hair: '#2a2320', hold: 1 },
-    { a: 60, b: 100, c: 100, col: '#7f624c', hair: '#4a3426', hold: 0 },
-    { a: 80, b: 530, c: 80, col: '#7c8a83', hair: '#1d1a18', hold: 1 },
-    { a: 160, b: 450, c: 160, col: '#5f6d66', hair: '#4a3a2e', hold: 0 },
-    { a: 240, b: 370, c: 370, col: '#73817a', hair: '#2f2620', hold: 1 }
+    { a: 395, b: 290, c: 290, col: '#8a5a64', hair: '#2a2320', hold: 1 },
+    { a: 60, b: 100, c: 100, col: '#7a5548', hair: '#4a3426', hold: 0 },
+    { a: 80, b: 530, c: 80, col: '#9a6e72', hair: '#1d1a18', hold: 1 },
+    { a: 160, b: 450, c: 160, col: '#6e4a58', hair: '#4a3a2e', hold: 0 },
+    { a: 240, b: 370, c: 370, col: '#83606a', hair: '#2f2620', hold: 1 }
   ];
   var PS = 2.0;   // owner chat draft #6: people carry the story, stepping forward into the lower third   // owner chat draft #1 grade: people about 3x bigger in area in the wide shots
   // ---------- voice anchors ----------
@@ -1638,7 +1638,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.s5 = fb(st[4], 15.55); A.cover = fb(at('cover'), A.s5 + .6); A.choose = fb(at('choose'), A.cover + 1.0); A.again = fb(at('again'), A.choose + .4);
     A.enter = A.only - .1;                                  // people step up under the small, one by one
     A.part = A.medium - .05;                                // the small and large part, the medium slides out
-    A.shift = A.decoy + .45;                                // the crowd hops to the large (the key moment)
+    A.cmp = A.decoy + .45; A.shift = A.decoy + 1.7;   // PLAN D8: the beam crosses onto the medium/large pair, +50c is the brightest thing for 0.8 s+, then the walk                                // the crowd hops to the large (the key moment)
     A.back = A.choose - .05;                                // three hop back
     A.loop = DUR - .6;
     MOVES = [
@@ -1674,16 +1674,35 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   }
   function enterT(i){ return A.enter - .2 + (4 - i) * .32; }
   var ENTER = .9;
-  function hopT(i, ph){ var order = ph === 'b' ? [4, 3, 2] : [3, 2]; var k = order.indexOf(i); return (ph === 'b' ? A.shift : A.back) + Math.max(0, k) * .3; }
-  var WALK = 1.0;
+  function hopT(i, ph){ var order = ph === 'b' ? [4, 3, 2] : [3, 2]; var k = order.indexOf(i); return (ph === 'b' ? A.shift : A.back) + Math.max(0, k) * .24; }
+  var WALK = .9;
+  // ---------- PLAN D8: the theatre spotlight (one warm beam from the rig) carries the story; it moves once per beat ----------
+  function beam(t){ var X = tubX(t), x = X.l, rx = 100, k = 1, m = function(t0, d, x2, r2){ var q = IO(P(t, t0, t0 + d)); x = mix(x, x2, q); rx = mix(rx, r2, q); };
+    m(A.enter - .4, 1.0, X.s, 96);                                   // "small seems enough": the light rests on the small, the queue stands in it
+    m(A.decoy - .1, .45, X.m, 96);                                   // "decoy": onto the medium
+    m(A.cmp, .4, (X.m + X.l) / 2, 150);                              // across the medium onto the large: both in the light, +50c reads
+    m(A.shift - .15, .6, X.l, 104);                                  // settles on the large; the people walk after it
+    k *= 1 - .5 * IO(P(t, A.cover + .15, A.cover + .55));            // the ticket covers the medium: the beam dims
+    m(A.back - .2, .8, X.s, 104); k = mix(k, 1, IO(P(t, A.back - .2, A.back + .6)));   // "choose again": back on the small
+    m(A.loop, .5, X.l, 100);                                         // loop: home on the large (frame 0)
+    x += 4 * Math.sin(t * 1.1); rx *= 1 + .03 * Math.sin(t * 1.7);   // idle life in every hold: the operator's hand on the lamp
+    return { x: x, rx: rx, k: k }; }
+  function litAt(B, x){ var d = Math.abs(x - B.x) / B.rx; return B.k * (1 - E.inOut3(cl((d - .55) / .6))); }
+  function beamSvg(B, t){ var sx = mix(270, B.x, .3), top = -340, fy = 716, br = 1 + .03 * Math.sin(t * 2.3);
+    var g = '<defs><linearGradient id="bmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c873" stop-opacity="0"/><stop offset=".55" stop-color="#f7c873" stop-opacity=".14"/><stop offset="1" stop-color="#f7c873" stop-opacity=".27"/></linearGradient>' +
+      '<radialGradient id="bmP"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".68"/><stop offset=".6" stop-color="#f7c873" stop-opacity=".22"/><stop offset="1" stop-color="#f7c873" stop-opacity="0"/></radialGradient></defs>';
+    g += '<g style="mix-blend-mode:screen" opacity="' + (B.k * br).toFixed(3) + '">';
+    [[1.25, .5], [.85, 1]].forEach(function(w){ g += '<path d="M' + f1(sx - 10 * w[0]) + ',' + top + ' L' + f1(sx + 10 * w[0]) + ',' + top + ' L' + f1(B.x + B.rx * w[0]) + ',' + fy + ' L' + f1(B.x - B.rx * w[0]) + ',' + fy + 'Z" fill="url(#bmG)" opacity="' + w[1] + '"/>'; });
+    g += '<ellipse cx="' + f1(B.x) + '" cy="' + fy + '" rx="' + f1(B.rx * 1.15) + '" ry="26" fill="url(#bmP)"/><ellipse cx="' + f1(B.x) + '" cy="' + (BASE - 2) + '" rx="' + f1(B.rx * .95) + '" ry="12" fill="url(#bmP)" opacity=".8"/>';
+    return g + '</g>'; }
   // ---------- tubs: x per time ----------
   function tubX(t){ var lb = 1 - IO(P(t, A.loop, A.loop + .5)), k = IO(P(t, A.part, A.part + .8)) * lb; return { s: mix(150, 108, k), l: mix(390, 432, k), m: mix(390, 270, OUT(P(t, A.part + .05, A.part + .85)) * lb), mk: P(t, A.part + .05, A.part + .85) }; }
   // ---------- drawing ----------
   var DEFS = '<defs><linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#fff3dc" stop-opacity=".30"/><stop offset=".28" stop-color="#fff" stop-opacity=".12"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#06181a" stop-opacity=".42"/></linearGradient>' +
     '<radialGradient id="kern" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fff8e6"/><stop offset=".55" stop-color="#f1dfae"/><stop offset="1" stop-color="#c9a466"/></radialGradient>' +
     '<radialGradient id="cs"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="ctr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e5540"/><stop offset=".08" stop-color="#58432f"/><stop offset="1" stop-color="#2a2019"/></linearGradient>' +
-    '<radialGradient id="glow"><stop offset="0" stop-color="#e3ad4b" stop-opacity=".40"/><stop offset="1" stop-color="#e3ad4b" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="ctr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2c3c"/><stop offset=".08" stop-color="#5e1e2c"/><stop offset="1" stop-color="#2a0b12"/></linearGradient>' +
+    '<radialGradient id="glow"><stop offset="0" stop-color="#f7c873" stop-opacity=".40"/><stop offset="1" stop-color="#f7c873" stop-opacity="0"/></radialGradient>' +
     '<clipPath id="ctc"><rect x="-200" y="-400" width="940" height="' + (BASE + 402) + '"/></clipPath><linearGradient id="tkt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#e9dfc8"/></linearGradient></defs>';
   var KCACHE = {};
   function kernels(id, W){ if (KCACHE[id + W]) return KCACHE[id + W]; var s = '', n = Math.round(W * .55);
@@ -1697,19 +1716,19 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<ellipse cx="' + f1(cx) + '" cy="' + (BASE + 2) + '" rx="' + f1(bw * .75 * (1 - lift / 60)) + '" ry="9" fill="url(#cs)" opacity="' + (1 - lift / 30).toFixed(3) + '"/>';
     var fl = o.fill == null ? 1 : o.fill, br = 1 + .012 * Math.sin(o.t * 2.1 + id);   // the dome fills up (0.3 -> overshoot -> 1) and breathes as the kernels settle
     g += '<g transform="translate(' + f1(cx) + ',' + f1(top) + ')"><g transform="translate(0,' + f1((1 - fl) * W * .34) + ') scale(' + (.86 + .14 * fl).toFixed(3) + ',' + (fl * br).toFixed(3) + ')">' + kernels(id, W) + '</g>' + (o.pop || '') + '</g>';
-    var st = '', ns = 7; for (var i = 0; i < ns; i += 2) { var u0 = i / ns, u1 = (i + 1) / ns; st += '<path d="M' + f1(x0 + W * u0) + ',' + f1(top) + ' L' + f1(x0 + W * u1) + ',' + f1(top) + ' L' + f1(b0 + bw * u1) + ',' + f1(base) + ' L' + f1(b0 + bw * u0) + ',' + f1(base) + 'Z" fill="#a4553c"/>'; }
-    g += '<path d="' + path + '" fill="#f1e6d0"/><g clip-path="url(#c' + id + ')">' + st + '<rect x="' + f1(x0) + '" y="' + f1(top) + '" width="' + f1(W) + '" height="' + f1(H) + '" fill="url(#cyl)"/>' +
-      '<rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="#f6eedd"/><rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="url(#cyl)"/>' +
-      '<text x="' + f1(cx) + '" y="' + f1(top + H * .5 + W * .06) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="' + f1(W * .15) + '" fill="#7a3a26" letter-spacing="1">POP</text>' + (o.band || '') + '</g>';
+    var st = '', ns = 7; for (var i = 0; i < ns; i += 2) { var u0 = i / ns, u1 = (i + 1) / ns; st += '<path d="M' + f1(x0 + W * u0) + ',' + f1(top) + ' L' + f1(x0 + W * u1) + ',' + f1(top) + ' L' + f1(b0 + bw * u1) + ',' + f1(base) + ' L' + f1(b0 + bw * u0) + ',' + f1(base) + 'Z" fill="#e2a648"/>'; }
+    g += '<path d="' + path + '" fill="#fff0da"/><g clip-path="url(#c' + id + ')">' + st + '<rect x="' + f1(x0) + '" y="' + f1(top) + '" width="' + f1(W) + '" height="' + f1(H) + '" fill="url(#cyl)"/>' +
+      '<rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="#fff6e8"/><rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="url(#cyl)"/>' +
+      '<text x="' + f1(cx) + '" y="' + f1(top + H * .5 + W * .06) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="' + f1(W * .15) + '" fill="#6b1a2a" letter-spacing="1">POP</text>' + (o.band || '') + '</g>';
     g += '<path d="M' + f1(x0 - 2) + ',' + f1(top) + ' L' + f1(x1 + 2) + ',' + f1(top) + '" stroke="#fff7e8" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>';
     g += '<path d="M' + f1(x0 + 1) + ',' + f1(top + 2) + ' L' + f1(b0 + 5) + ',' + f1(base - 4) + '" stroke="#fff7e8" stroke-width="1.2" opacity=".5"/>';   // the lit-side rim (key upper left)
     return g; }
   function tag(cx, size, price, rot, o){ o = o || {}; var w = 112, h = 74, y = TAGY, g = '<g transform="rotate(' + rot.toFixed(2) + ' ' + f1(cx) + ' ' + RAIL + ')"' + (o.op != null ? ' opacity="' + o.op.toFixed(3) + '"' : '') + '>';
-    g += '<line x1="' + f1(cx) + '" y1="' + RAIL + '" x2="' + f1(cx) + '" y2="' + y + '" stroke="#c9b99a" stroke-width="2"/><circle cx="' + f1(cx) + '" cy="' + RAIL + '" r="3.2" fill="#c9b99a"/>';
+    g += '<line x1="' + f1(cx) + '" y1="' + RAIL + '" x2="' + f1(cx) + '" y2="' + y + '" stroke="#d8b98a" stroke-width="2"/><circle cx="' + f1(cx) + '" cy="' + RAIL + '" r="3.2" fill="#d8b98a"/>';
     g += '<rect x="' + f1(cx - w / 2 + 2) + '" y="' + (y + 5) + '" width="' + w + '" height="' + h + '" rx="14" fill="#000" opacity=".32"/>';
     if (o.ring > .002) g += '<rect x="' + f1(cx - w / 2 - 6) + '" y="' + (y - 6) + '" width="' + (w + 12) + '" height="' + (h + 12) + '" rx="19" fill="none" stroke="' + o.rc + '" stroke-width="3" opacity="' + o.ring.toFixed(3) + '"/>';
-    g += '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + PILL + '"/>' + (o.lit > .002 ? '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="#efd59c" opacity="' + (.75 * Math.min(1, o.lit)).toFixed(3) + '"/>' : '') + '<path d="M' + f1(cx - w / 2 + 14) + ' ' + (y + 1) + ' L' + f1(cx + w / 2 - 14) + ' ' + (y + 1) + '" stroke="#fff" stroke-width="1"/>';
-    g += '<text x="' + f1(cx) + '" y="' + (y + 21) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12.5" letter-spacing="2" fill="#56635f">' + size + '</text>';
+    g += '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + PILL + '"/>' + (o.lit > .002 ? '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="#f9dca6" opacity="' + (.75 * Math.min(1, o.lit)).toFixed(3) + '"/>' : '') + '<path d="M' + f1(cx - w / 2 + 14) + ' ' + (y + 1) + ' L' + f1(cx + w / 2 - 14) + ' ' + (y + 1) + '" stroke="#fff" stroke-width="1"/>';
+    g += '<text x="' + f1(cx) + '" y="' + (y + 21) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12.5" letter-spacing="2" fill="#7a4a52">' + size + '</text>';
     g += '<text x="' + f1(cx) + '" y="' + (y + 62) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="' + (price.length > 3 ? 37 : 43) + '" fill="' + INK + '" style="font-variant-numeric:tabular-nums">' + price + '</text>';
     return g + '</g>'; }
   function swing(t, t0, amp){ var k = t - t0; return k <= 0 ? 0 : amp * Math.sin(k * 9) * Math.exp(-k * 3.2); }
@@ -1718,8 +1737,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function minitub(x, y, s){ // a small held tub (in mitten hands)
     var w = 30 * s, h = 34 * s, g = '<g transform="translate(' + f1(x) + ',' + f1(y) + ')">';
     for (var i = 0; i < 6; i++) g += '<circle cx="' + f1((i - 2.5) * 4.6 * s) + '" cy="' + f1(-h - 3 * s - (i % 2) * 3 * s) + '" r="' + f1(4.4 * s) + '" fill="url(#kern)"/>';
-    g += '<path d="M' + f1(-w / 2) + ',' + f1(-h) + ' L' + f1(w / 2) + ',' + f1(-h) + ' L' + f1(w * .37) + ',0 L' + f1(-w * .37) + ',0Z" fill="#f1e6d0"/>';
-    g += '<path d="M' + f1(-w * .21) + ',' + f1(-h) + ' L' + f1(-w * .07) + ',' + f1(-h) + ' L' + f1(-w * .05) + ',0 L' + f1(-w * .16) + ',0Z M' + f1(w * .07) + ',' + f1(-h) + ' L' + f1(w * .21) + ',' + f1(-h) + ' L' + f1(w * .16) + ',0 L' + f1(w * .05) + ',0Z" fill="#a4553c"/>';
+    g += '<path d="M' + f1(-w / 2) + ',' + f1(-h) + ' L' + f1(w / 2) + ',' + f1(-h) + ' L' + f1(w * .37) + ',0 L' + f1(-w * .37) + ',0Z" fill="#fff0da"/>';
+    g += '<path d="M' + f1(-w * .21) + ',' + f1(-h) + ' L' + f1(-w * .07) + ',' + f1(-h) + ' L' + f1(-w * .05) + ',0 L' + f1(-w * .16) + ',0Z M' + f1(w * .07) + ',' + f1(-h) + ' L' + f1(w * .21) + ',' + f1(-h) + ' L' + f1(w * .16) + ',0 L' + f1(w * .05) + ',0Z" fill="#e2a648"/>';
     // mitten hands gripping the tub's two sides: a rounded palm wrapped round the rim edge with a clear thumb on top (never two ovals mid-tub)
     [-1, 1].forEach(function(sd){ g += mitten(sd * w * .5, -h * .5, sd, s * .5); });
     return g + '</g>'; }
@@ -1728,10 +1747,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var torso = function(){ return 'M' + f1(x - 19) + ',' + f1(y + 64) + ' L' + f1(x - 19) + ',' + f1(y + 40) + ' Q' + f1(x - 19) + ',' + f1(y + 18) + ' ' + f1(x) + ',' + f1(y + 18) + ' Q' + f1(x + 19) + ',' + f1(y + 18) + ' ' + f1(x + 19) + ',' + f1(y + 40) + ' L' + f1(x + 19) + ',' + f1(y + 64) + 'Z'; };
     var sw = st == null ? 0 : 6 * Math.sin(Math.PI * st * 4), lift = st == null ? 0 : 3 * Math.abs(Math.sin(Math.PI * st * 4));
     var leg = function(dx, up){ return 'M' + f1(x + dx - 6) + ',' + f1(y + 62) + ' L' + f1(x + dx + 6) + ',' + f1(y + 62) + ' L' + f1(x + dx + 5) + ',' + f1(y + 95 - up) + ' L' + f1(x + dx - 5) + ',' + f1(y + 95 - up) + 'Z'; };
-    if (ghost > .002) return '<g opacity="' + (.6 * ghost).toFixed(3) + '" fill="none" stroke="#89a17c" stroke-width="2" stroke-dasharray="5 4"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14"/><path d="' + torso() + '"/><path d="' + leg(-8, 0) + '"/><path d="' + leg(8, 0) + '"/></g>';
+    if (ghost > .002) return '<g opacity="' + (.6 * ghost).toFixed(3) + '" fill="none" stroke="#9ed0c5" stroke-width="2" stroke-dasharray="5 4"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14"/><path d="' + torso() + '"/><path d="' + leg(-8, 0) + '"/><path d="' + leg(8, 0) + '"/></g>';
     var g = '<ellipse cx="' + f1(x) + '" cy="' + f1(y + 100) + '" rx="24" ry="4.5" fill="#000" opacity=".4"/>';
-    [[-8 - sw, sw > 0 ? lift : 0], [8 + sw, sw < 0 ? lift : 0]].forEach(function(l){ g += '<path d="' + leg(l[0], l[1]) + '" fill="#2c3534"/><path d="M' + f1(x + l[0] - 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 6) + ',' + f1(y + 94 - l[1]) + ' L' + f1(x + l[0] - 6) + ',' + f1(y + 94 - l[1]) + 'Z" fill="#1b1917"/>'; });
+    [[-8 - sw, sw > 0 ? lift : 0], [8 + sw, sw < 0 ? lift : 0]].forEach(function(l){ g += '<path d="' + leg(l[0], l[1]) + '" fill="#24090f"/><path d="M' + f1(x + l[0] - 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 6) + ',' + f1(y + 94 - l[1]) + ' L' + f1(x + l[0] - 6) + ',' + f1(y + 94 - l[1]) + 'Z" fill="#1b1917"/>'; });
     g += '<path d="' + torso() + '" fill="' + p.col + '"/>';
+    if (p._lit > .01 && !ghost) g += '<path d="' + torso() + '" fill="#f7c873" opacity="' + (.22 * p._lit).toFixed(3) + '"/><path d="' + torso() + '" fill="none" stroke="#ffe2a6" stroke-width="1.6" opacity="' + (.7 * p._lit).toFixed(3) + '"/>';
     g += '<path d="M' + f1(x - 18) + ',' + f1(y + 50) + ' L' + f1(x - 18) + ',' + f1(y + 40) + ' Q' + f1(x - 18) + ',' + f1(y + 19) + ' ' + f1(x) + ',' + f1(y + 19) + '" stroke="#ffe9c4" stroke-opacity=".35" stroke-width="2" fill="none"/>';
     g += '<rect x="' + f1(x - 6) + '" y="' + f1(y + 12) + '" width="12" height="9" fill="#d9b48f"/>';
     g += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14" fill="' + p.hair + '"/><path d="M' + f1(x - 13) + ',' + f1(y - 7) + ' A16,16 0 0 1 ' + f1(x + 3) + ',' + f1(y - 16) + '" stroke="#ffe9c4" stroke-opacity=".3" stroke-width="2" fill="none"/>';
@@ -1751,15 +1771,16 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function popSvg(t){
     var X = tubX(t), h = DEFS;
     // the back wall: tall fabric panels with lit seams (a cinema lobby), behind everything
-    var wall = '<rect x="-200" y="-200" width="940" height="' + (BASE + 200) + '" fill="#0f2223" opacity=".55"/>';
-    wall += '<rect x="-200" y="' + (RAIL + 70) + '" width="940" height="2" fill="#05100f" opacity=".5"/>';
+    var wall = '<rect x="-200" y="-200" width="940" height="' + (BASE + 200) + '" fill="#3a0f1a" opacity=".55"/>';
+    wall += '<rect x="-200" y="' + (RAIL + 70) + '" width="940" height="2" fill="#16040a" opacity=".5"/>';
     h += wall;
     // the counter: a wood top with a lit edge, the dark front with panel seams, a brass rail for the tags with marquee bulbs
-    h += '<rect x="-200" y="' + BASE + '" width="940" height="64" fill="url(#ctr)"/><line x1="-200" y1="' + (BASE + 1) + '" x2="740" y2="' + (BASE + 1) + '" stroke="' + SAFL + '" stroke-opacity=".55" stroke-width="2"/><rect x="-200" y="' + (BASE + 64) + '" width="940" height="260" fill="#0a1d1e" opacity=".6"/>';
-    for (var cx2 = -160; cx2 <= 720; cx2 += 64) h += '<rect x="' + cx2 + '" y="' + (BASE + 8) + '" width="2.5" height="56" fill="#1f1712" opacity=".8"/><rect x="' + (cx2 + 2.5) + '" y="' + (BASE + 8) + '" width="1.2" height="56" fill="#8a6c50" opacity=".6"/>';
+    h += '<rect x="-200" y="' + BASE + '" width="940" height="64" fill="url(#ctr)"/><line x1="-200" y1="' + (BASE + 1) + '" x2="740" y2="' + (BASE + 1) + '" stroke="' + SAFL + '" stroke-opacity=".55" stroke-width="2"/><rect x="-200" y="' + (BASE + 64) + '" width="940" height="260" fill="#1c060c" opacity=".6"/>';
+    for (var cx2 = -160; cx2 <= 720; cx2 += 64) h += '<rect x="' + cx2 + '" y="' + (BASE + 8) + '" width="2.5" height="56" fill="#1a050b" opacity=".8"/><rect x="' + (cx2 + 2.5) + '" y="' + (BASE + 8) + '" width="1.2" height="56" fill="#a24e5c" opacity=".6"/>';
     var bulbs = '';
     h += bulbs;
-    h += '<line x1="-200" y1="' + RAIL + '" x2="740" y2="' + RAIL + '" stroke="#8d7a5a" stroke-width="3"/><line x1="-200" y1="' + (RAIL - 1) + '" x2="740" y2="' + (RAIL - 1) + '" stroke="' + SAFL + '" stroke-opacity=".5" stroke-width="1"/>';
+    h += '<line x1="-200" y1="' + RAIL + '" x2="740" y2="' + RAIL + '" stroke="#b8925a" stroke-width="3"/><line x1="-200" y1="' + (RAIL - 1) + '" x2="740" y2="' + (RAIL - 1) + '" stroke="' + SAFL + '" stroke-opacity=".5" stroke-width="1"/>';
+    var BM = beam(t); h += beamSvg(BM, t);
     var shift = P(t, A.shift, A.shift + 1.6), coverK = OUT(P(t, A.cover, A.cover + .55)), glow = 0;
     var breathe = .5 + .5 * Math.sin(t * 2.2);
     // tags (rail): small, large always; medium drops from the rail on "priced"
@@ -1775,9 +1796,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var tick = 0 * BACK(P(t, A.enough, A.enough + .35), 1.8) * (1 - IO(P(t, A.s3 - .2, A.s3 + .1)));
     if (tick > .002) { var tx0 = X.s + 52, ty0 = TAGY - 2; tags += '<g transform="translate(' + f1(tx0) + ' ' + ty0 + ') scale(' + Math.max(0, tick).toFixed(3) + ')"><circle r="17" fill="#000" opacity=".3" cx="2" cy="3"/><circle r="17" fill="' + CREAM + '"/><path d="M-7 0 L-2 6 L8 -6" stroke="' + INK + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
     // the +50¢ bracket between the medium and large tags, drawn on "under"
-    var bk = 0 * OUT(P(t, A.under + .1, A.under + .5)) * (1 - IO(P(t, A.s4 - .1, A.s4 + .2)));
+    var bk = OUT(P(t, A.cmp, A.cmp + .35)) * (1 - IO(P(t, A.shift + .9, A.shift + 1.3))), bpop = BACK(P(t, A.cmp + .15, A.cmp + .55), 1.8);
     if (bk > .002) { tags += '<!--BK-->'; var y0 = TAGY + 92, xa = X.m + 10, xb = xa + (X.l - 10 - xa) * bk; tags += '<path d="M' + f1(xa) + ' ' + (y0 - 8) + ' L' + f1(xa) + ' ' + y0 + ' L' + f1(xb) + ' ' + y0 + (bk > .98 ? ' L' + f1(xb) + ' ' + (y0 - 8) : '') + '" stroke="' + SAF + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-      '<g opacity="' + cl(bk * 2 - 1).toFixed(3) + '"><rect x="' + f1((X.m + X.l) / 2 - 62) + '" y="' + (y0 + 8) + '" width="124" height="52" rx="26" fill="#0f1e1d" stroke="' + SAF + '" stroke-width="2.4"/><text x="' + f1((X.m + X.l) / 2) + '" y="' + (y0 + 44) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="30" fill="' + SAF + '">+50¢</text></g>'; }
+      '<g opacity="' + cl(bk * 2 - 1).toFixed(3) + '" transform="translate(' + f1(X.l - 22) + ' ' + (y0 + 46) + ') scale(' + (.6 + .4 * bpop).toFixed(3) + ')"><ellipse rx="135" ry="66" fill="url(#bmP)"/><rect x="-92" y="-42" width="184" height="84" rx="42" fill="#000" opacity=".35" transform="translate(3,6)"/><rect x="-92" y="-42" width="184" height="84" rx="42" fill="#fffaf0" stroke="' + SAF + '" stroke-width="4"/><path d="M-70,-40 H70" stroke="#fff" stroke-width="2" opacity=".9"/><text x="0" y="22" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="58" fill="' + INK + '" style="font-variant-numeric:tabular-nums">+50¢</text></g>'; }
     // tubs: the medium sits behind the large until it slides out
     var lift = 6 * IO(P(t, A.shift + .3, A.shift + 1.0)) * (1 - coverK) + (glow > .5 ? 1.5 * breathe : 0);
     var pk = function(){ return ''; }, pk0 = function(id, x, t0){ var k = t - t0; if (k < 0 || k > .9) return ''; var y = -48 * Math.sin(Math.PI * Math.min(1, k / .7)); return '<g transform="translate(' + f1(x) + ',' + f1(y - 8) + ') rotate(' + Math.round(k * 400) + ')" opacity="' + (k > .7 ? 1 - (k - .7) / .2 : 1).toFixed(3) + '"><circle r="5.5" fill="url(#kern)"/><circle cx="3.5" cy="-2" r="4" fill="url(#kern)"/></g>'; };
@@ -1789,10 +1810,10 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       if (u < dur) y2 = fy + (ly - fy) * (u / dur) * (u / dur); else { var b = u - dur; y2 = ly - 18 * Math.abs(Math.sin(b * 7)) * Math.exp(-b * 5); }
       tubs += '<g transform="translate(' + f1(xx) + ',' + f1(y2) + ') rotate(' + Math.round(u * 300 + k[2] * 40) + ')" opacity="' + (1 - IO(P(t, 3.0, 3.6))).toFixed(3) + '"><circle r="5" fill="url(#kern)"/><circle cx="3.2" cy="-2" r="3.6" fill="url(#kern)"/></g>'; });
     var band = ringM > .002 ? '<g opacity="' + Math.min(1, ringM * 1.3).toFixed(3) + '"><rect x="' + f1(X.m - 48) + '" y="' + f1(BASE - 170 + 22 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" width="96" height="38" rx="19" fill="' + RED + '"/><text x="' + f1(X.m) + '" y="' + f1(BASE - 170 + 46 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="2" fill="' + PILL + '">DECOY</text></g>' : '';
-    if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
+    if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, glow: .9 * litAt(BM, X.m) * (1 - coverK), settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
     if (sk > .002 && dimS > .002) tubs += '<g opacity="' + dimS.toFixed(3) + '" clip-path="url(#ctc)"><g transform="translate(0,' + f1(160 * (1 - sk)) + ')">' + tub(1, X.s, 112 + 8 * (1 - IO(P(t, A.part, A.part + .8))), 134, { t: t, settle: settleK(4.05), fill: fillK(3.9, .7), pop: pk(1, 10, 4.3) + pk(1, 8, A.enough + .1) + pk(1, -16, A.back + .6) + idlePops(1, 112, 4.6) }) + '</g></g>';
     var lin = OUT(P(t, 0, .45)), liftT = 0, lsc = 1 + .12 * liftT, lxx = X.l + 26 * (1 - lin); TAKE = { x: lxx, lift: 48 * liftT, sc: lsc };
-    tubs += '<g transform="translate(' + f1(lxx) + ' ' + BASE + ') scale(' + lsc.toFixed(3) + ') translate(' + f1(-lxx) + ' ' + (-BASE) + ')">' + tub(3, lxx, 156, 186, { t: t, lift: lift + 48 * liftT, settle: settleK(.45) + settleK(3.0), fill: fillK(0, .9), glow: glow, pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) }) + '</g>';
+    tubs += '<g transform="translate(' + f1(lxx) + ' ' + BASE + ') scale(' + lsc.toFixed(3) + ') translate(' + f1(-lxx) + ' ' + (-BASE) + ')">' + tub(3, lxx, 156, 186, { t: t, lift: lift + 48 * liftT, settle: settleK(.45) + settleK(3.0), fill: fillK(0, .9), glow: Math.max(glow, .9 * litAt(BM, lxx)), pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) }) + '</g>';
     // the ticket covers the medium on "cover"
     var tk = '';
     var ck = coverK * (1 - IO(P(t, A.loop, A.loop + .4))); if (ck > .002) { var tx = X.m, ty = mix(BASE + 120, BASE - 122, ck), r = -3 + 3 * (1 - ck);
@@ -1813,7 +1834,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       if (kc > 0) { x = mix(p.b, p.c, IO(kc)); yy = y + step(kc); if (kc < 1) st = kc; }
       // outlines: a dashed outline stays where someone left the small, until they come back (or the loop)
       var go = Math.min(1, kb * 2) * (1 - cl(kc * 3 - 2)) * (1 - IO(P(t, A.loop, A.loop + .3)));
-      if (0 && walks && kb > 0 && go > .002) gh += sc(p.a, PS, person(p.a, y, p, 0, go));
+      if (walks && kb > 0 && go > .002) gh += sc(p.a, PS, person(p.a, y, p, 0, go));
       // the path: a low saffron arc behind each walker, fading as they arrive
       [[kb, p.a, p.b], [kc, p.b, p.c]].forEach(function(w){ var k = w[0]; if (1 || !walks || k <= .02 || k >= 1) return; var pts = [];
         for (var q = 0; q <= 14; q++) { var u = q / 14 * k; pts.push(f1(mix(w[1], w[2], IO(u))) + ',' + f1(y + 66 - 26 * Math.sin(Math.PI * u))); }
@@ -1829,9 +1850,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
           [-1, 1].forEach(function(sd){ var ex = TAKE.x + sd * half, sx = x + sd * shx, ey = mix(shy + 30, gy, gr), hx = mix(sx, ex, gr);
             armsTaker += '<path d="M' + f1(sx) + ',' + f1(shy) + ' Q' + f1(sx + sd * 10) + ',' + f1((shy + ey) / 2) + ' ' + f1(hx) + ',' + f1(ey) + '" stroke="' + p.col + '" stroke-width="' + f1(8 * fsc / 1.55) + '" stroke-linecap="round" fill="none"/>' + (gr > .5 ? mitten(hx, ey, sd, fsc * .62) : ''); });
           armsTaker = '<g opacity="' + Math.min(1, gr * 2).toFixed(3) + '">' + armsTaker + '</g>'; } }
-      if (enter > .001) ppl += '<g opacity="' + Math.min(1, enter * 2).toFixed(3) + '">' + sc(x, fsc, person(x, yy, p, hold, 0, st, 1)) + '</g>' + armsTaker; });
+      p._lit = litAt(BM, x); if (enter > .001) ppl += '<g opacity="' + Math.min(1, enter * 2).toFixed(3) + '">' + sc(x, fsc, person(x, yy, p, hold, 0, st, 1)) + '</g>' + armsTaker; });
     // a reach arm at frame 0 (person 0 lifts the tub from the counter): the held tub rises out of the large tub's side
-    h += tubs + tags.split('<!--BK-->')[0] + (tags.split('<!--BK-->')[1] || '') + tk + gh + ppl;   // tags hang in front of the tubs (the lifted large never hides its price)
+    h += tubs + '<g opacity="' + (1 - .3 * cl(bk)).toFixed(3) + '">' + tags.split('<!--BK-->')[0] + '</g>' + (tags.split('<!--BK-->')[1] || '') + tk + gh + ppl;   // tags hang in front of the tubs (the lifted large never hides its price)
     return h; }
   function cam(t){ var c = [390, 400, 1.15];
     MOVES.forEach(function(m){ var k = P(t, m[0], m[0] + m[1]), e = E[m[5]](k); if (k > 0) c = [mix(c[0], m[2], e), mix(c[1], m[3], e), mix(c[2], m[4], e)]; });
@@ -1842,12 +1863,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     L.forEach(function(l, i){ var el = i === 0 ? EL.hk : EL.hl[i - 1], ki = i === 0 ? 1 : OUT(P(t, l[0], l[0] + .35)), ko = IO(P(t, l[1] - .2, l[1]));
       if (i === 0 && t >= A.loop) { ki = IO(P(t, A.loop + .2, A.loop + .5)); ko = 0; }
       var o = ki * (1 - ko); el.style.opacity = o.toFixed(3); el.style.visibility = o > .001 ? 'visible' : 'hidden'; el.style.transform = 'translateY(' + f1(10 * (1 - ki) + 6 * ko) + 'px)'; });
+    var bh = OUT(P(t, A.cmp, A.cmp + .35)) * (1 - IO(P(t, A.shift + .9, A.shift + 1.3))); if (bh > .001) EL.hl[2].style.opacity = (+EL.hl[2].style.opacity * (1 - .45 * bh)).toFixed(3);   // PLAN D8: +50c outranks the headline while it holds
     var em = document.querySelector('#hk .h2'); em.style.transformOrigin = '0 70%'; em.style.transform = 'scale(' + (1 + .05 * Math.sin(Math.PI * P(t, A.large1 - .1, A.large1 + .5))).toFixed(3) + ')'; }
   function motes(t, c){ var s = ''; for (var m = 0; m < 8; m++) { var y0 = 330 + rnd(m + 300) * 300, x0 = 20 + rnd(m + 400) * 500, yy = y0 - 7 * t, xx = x0 + 6 * Math.sin(t * .5 + m) - (c[0] - 270) * .9 * c[2];
       yy = ((yy - 300) % 300 + 300) % 300 + 300; s += '<circle cx="' + f1(xx) + '" cy="' + f1(yy - (c[1] - 480) * .9 * c[2]) + '" r="' + f1(1.1 + rnd(m + 500)) + '" fill="' + WARM + '" opacity="' + (.16 + .07 * Math.sin(t + m)).toFixed(3) + '"/>'; }
-    s = '<defs><linearGradient id="tscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071718" stop-opacity=".8"/><stop offset=".72" stop-color="#071718" stop-opacity=".62"/><stop offset="1" stop-color="#071718" stop-opacity="0"/></linearGradient></defs><rect x="0" y="0" width="540" height="272" fill="url(#tscr)"/>' + s;
+    s = '<defs><linearGradient id="tscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0b12" stop-opacity=".8"/><stop offset=".72" stop-color="#2a0b12" stop-opacity=".62"/><stop offset="1" stop-color="#2a0b12" stop-opacity="0"/></linearGradient></defs><rect x="0" y="0" width="540" height="272" fill="url(#tscr)"/>' + s;
     // the cinema's side curtains (screen space): two slim velvet drapes in the ground's own spruce, a few deep folds, a slow sway
-    var cur = '<defs><linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#0b1c1d"/><stop offset=".45" stop-color="#2c4745"/><stop offset=".7" stop-color="#1a3031"/><stop offset="1" stop-color="#081415"/></linearGradient></defs>';
+    var cur = '<defs><linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#1f070d"/><stop offset=".45" stop-color="#5e1e2c"/><stop offset=".7" stop-color="#3a0f1a"/><stop offset="1" stop-color="#16040a"/></linearGradient></defs>';
     [[0, 1], [540, -1]].forEach(function(c){ for (var f = 0; f < 3; f++) { var w0 = 8, x0 = c[0] + c[1] * (f * w0 - 2) - (c[1] < 0 ? w0 : 0), sw = 1.2 * Math.sin(t * .8 + f);
       cur += '<path d="M' + f1(x0) + ',-10 L' + f1(x0 + w0) + ',-10 L' + f1(x0 + w0 + sw) + ',970 L' + f1(x0 + sw) + ',970 Z" fill="url(#fold)"/>'; }
       cur += '<rect x="' + (c[1] > 0 ? 24 : 512) + '" y="-10" width="4" height="980" fill="#000" opacity=".25"/>'; });
@@ -1862,7 +1884,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function tw(s){ MC2.font = "600 34px 'Inter Tight', sans-serif"; return MC2.measureText(s).width; }
   function chunkHtml(ph, t, live){ var W2 = V.words, h = '';
     ph.forEach(function(j){ var w = W2[j], on = Math.ceil(w.s * 30 - 1e-6) / 30, k = live ? OUT(P(t, on - 1 / 30, on + .15)) * (t >= on ? 1 : 0) : 1, nm = w.w.replace(/[^a-z]/gi, '').toLowerCase();
-      var col = KEYA[nm] ? RED : KEYL[nm] ? SAFD : INK, key = col !== INK, sc = key ? 1 + .08 * (1 - OUT(P(t, on, on + .3))) * (t >= on ? 1 : 0) : .96 + .04 * k;
+      var col = KEYA[nm] ? REDK : KEYL[nm] ? SAFD : INK, key = col !== INK, sc = key ? 1 + .08 * (1 - OUT(P(t, on, on + .3))) * (t >= on ? 1 : 0) : .96 + .04 * k;
       var u = live && t >= on && t < w.e + .05 ? cl((t - on) / Math.max(.12, w.e - w.s)) : 0;
       h += '<span style="opacity:' + (t >= on || !live ? k : 0).toFixed(3) + ';color:' + col + ';transform:translateY(' + ((1 - k) * 4).toFixed(2) + 'px) scale(' + sc.toFixed(3) + ');background-size:' + (u * 100).toFixed(1) + '% 3px">' + w.d.replace(/</g, '') + '</span>'; });
     return h; }
