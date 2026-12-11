@@ -471,3 +471,9 @@ CRITIC: NOT READY (v3): the dropped $40 tag lies see-through on top of the $40 p
 - Learned: a slide added on top of a camera move doubles an object's speed and strobes its edges (A-B-A 27 at 9.4 s); move objects while the camera holds, or let the camera carry them.
 - Local: PREFLIGHT-ALL PASS (see the PREFLIGHT line), flicker 2.8 / jump 3.5, B2 3.70, B4 min 59.8, H4 0.66 / H6 0.23, SAFE ZONE ok, OVERLAP none, BAND clear.
 PREFLIGHT-ALL: PASS 5f2f5e99 (showreel-tech-hdmi-price, 50 s)
+- DRAFT 21 (CI run 48759917505 @e80dfae): PASS 5f2f5e99 (in the app as draft #3): PACE, ENDING 1.4 s, LOUD -14.0 LUFS / -2.6 dBTP, HARMONY H4 0.66 / H6 0.24, FLICKER (A-B-A max 2.8, jump 3.4), EDGES, POP PASS.
+  On the CI file: B2 min 4.50, B4 luma min 59.8. PREFLIGHT-ALL PASS 5f2f5e99 (same fingerprint), SAFE ZONE ok, OVERLAP none, BAND clear.
+  Builder's frame check: the dropped tag lands opaque, darkened, clear of the plug and the caption (14.9 s); the loop puts the tag on its coil before the cables roll in and the plugs point right (15.7-16.3 s);
+  the $40 cable is in shadow at the foot of the $4 close-up and passes behind the caption plate during the camera moves (about 0.3 s each way; the caption stays on top).
+  Known: the tags and EXAMPLE PRICES slide back onto their coils at about 11.9-12.4 s as an entrance from the left edge (partly cut for about 0.4 s while moving).
+GATE: READY TO RENDER 5f2f5e99 pending the owner chat's grade (draft 48759917505 PASS, PREFLIGHT-ALL PASS 5f2f5e99; render 4 by the owner chat; an independent critic session confirms the final)
