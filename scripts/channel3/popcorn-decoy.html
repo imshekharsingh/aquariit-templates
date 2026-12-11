@@ -1654,7 +1654,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.sting(0);
     c({ t: .06, k: 'swish', d: .3, g: .08, x: 400, r: .3 }); S.land(.55, 400, 0); c({ t: .58, k: 'rustle', d: .2, g: .07, x: 400 });   // the reach and the tub in hand
     S.whoosh(2.4, 270, .25);
-    PEOPLE.forEach(function(p, i){ if (i === 0) return; var t = enterT(i); c({ t: t + .26, k: 'click', g: .07, x: p.a }); c({ t: t + .27, k: 'blip', g: .07, p: DT.note(i), x: p.a, synth: true }); });
+    PEOPLE.forEach(function(p, i){ if (i === 0) return; var t = enterT(i); for (var q = 0; q < 4; q++) c({ t: t + .1 + q * .22, k: 'click', g: .04, x: mix(0, p.a, (q + .5) / 4) }); c({ t: t + ENTER, k: 'blip', g: .07, p: DT.note(i), x: p.a, synth: true }); });
+    c({ t: .02, k: 'move', d: .45, g: .1, x: 460, x2: 400 }); c({ t: .46, k: 'click', g: .08, x: 400 });   // the large slides onto the counter and settles
+    [[.15, 400], [3.95, 150], [A.part + .65, 270]].forEach(function(f){ S.roll(f[0], .55, f[1], 6); });   // popcorn pops up as each tub fills
     S.land(A.small2 + .1, 150, 1); S.snap(A.enough + .1, 200, 3);
     S.drag(A.part, .7, 390, 270); S.land(A.part + .75, 270, 2);
     S.snap(A.priced + .35, 270, 1); c({ t: A.priced + .4, k: 'rustle', d: .3, g: .06, x: 270 });
@@ -1671,7 +1673,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var SCORE = DT.score(A.s3, A.again); SCORE.bed.gain = .42; SCORE.bed.dips = [[A.again - .12, V.end + .08, 14]]; PK.publish(SCORE);
     if (window.CUES && window.CUES.cues) window.CUES.cues.forEach(function(q){ q.t = Math.max(0, +(q.t - .03).toFixed(3)); });
   }
-  function enterT(i){ return A.enter + (i - 1) * .28; }
+  function enterT(i){ return A.enter - .2 + (4 - i) * .32; }
+  var ENTER = .9;
   function hopT(i, ph){ var order = ph === 'b' ? [4, 3, 2] : [3, 2]; var k = order.indexOf(i); return (ph === 'b' ? A.shift : A.back) + Math.max(0, k) * .3; }
   var WALK = 1.0;
   // ---------- tubs: x per time ----------
@@ -1688,12 +1691,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     for (var i = 0; i < n; i++) { var a = rnd(id * 100 + i) * Math.PI, r = Math.sqrt(rnd(id * 100 + i + 50)), px = Math.cos(a) * (W * .5) * r * 1.02, py = 2 - Math.sin(a) * (W * .30) * r, rr = W * (.055 + rnd(id * 100 + i + 70) * .035);
       s += '<g transform="translate(' + f1(px) + ',' + f1(py) + ') rotate(' + Math.round(rnd(i + id) * 360) + ')"><circle r="' + f1(rr) + '" fill="url(#kern)"/><circle cx="' + f1(rr * .55) + '" cy="' + f1(-rr * .3) + '" r="' + f1(rr * .7) + '" fill="url(#kern)"/><circle cx="' + f1(-rr * .4) + '" cy="' + f1(rr * .45) + '" r="' + f1(rr * .62) + '" fill="url(#kern)"/></g>'; }
     return (KCACHE[id + W] = s); }
-  function tub(id, cx, W, H, o){ o = o || {}; var lift = o.lift || 0, base = BASE - lift, top = base - H, bw = W * .74, x0 = cx - W / 2, x1 = cx + W / 2, b0 = cx - bw / 2, b1 = cx + bw / 2;
+  function tub(id, cx, W, H, o){ o = o || {}; var lift = (o.lift || 0) + (o.settle || 0), base = BASE - lift, top = base - H, bw = W * .74, x0 = cx - W / 2, x1 = cx + W / 2, b0 = cx - bw / 2, b1 = cx + bw / 2;
     var path = 'M' + f1(x0) + ',' + f1(top) + ' L' + f1(x1) + ',' + f1(top) + ' L' + f1(b1 - 4) + ',' + f1(base - 3) + ' Q' + f1(b1 - 5) + ',' + f1(base) + ' ' + f1(b1 - 9) + ',' + f1(base) + ' L' + f1(b0 + 9) + ',' + f1(base) + ' Q' + f1(b0 + 5) + ',' + f1(base) + ' ' + f1(b0 + 4) + ',' + f1(base - 3) + ' Z';
     var g = '<clipPath id="c' + id + '"><path d="' + path + '"/></clipPath>';
     if (o.glow > .002) g += '<ellipse cx="' + f1(cx) + '" cy="' + f1(top + H * .35) + '" rx="' + f1(W * 1.05) + '" ry="' + f1(H * .95) + '" fill="url(#glow)" opacity="' + o.glow.toFixed(3) + '"/>';
     g += '<ellipse cx="' + f1(cx) + '" cy="' + (BASE + 2) + '" rx="' + f1(bw * .75 * (1 - lift / 60)) + '" ry="9" fill="url(#cs)" opacity="' + (1 - lift / 30).toFixed(3) + '"/>';
-    g += '<g transform="translate(' + f1(cx) + ',' + f1(top) + ')">' + kernels(id, W) + (o.pop || '') + '</g>';
+    var fl = o.fill == null ? 1 : o.fill, br = 1 + .012 * Math.sin(o.t * 2.1 + id);   // the dome fills up (0.3 -> overshoot -> 1) and breathes as the kernels settle
+    g += '<g transform="translate(' + f1(cx) + ',' + f1(top) + ')"><g transform="translate(0,' + f1((1 - fl) * W * .34) + ') scale(' + (.86 + .14 * fl).toFixed(3) + ',' + (fl * br).toFixed(3) + ')">' + kernels(id, W) + '</g>' + (o.pop || '') + '</g>';
     var st = '', ns = 7; for (var i = 0; i < ns; i += 2) { var u0 = i / ns, u1 = (i + 1) / ns; st += '<path d="M' + f1(x0 + W * u0) + ',' + f1(top) + ' L' + f1(x0 + W * u1) + ',' + f1(top) + ' L' + f1(b0 + bw * u1) + ',' + f1(base) + ' L' + f1(b0 + bw * u0) + ',' + f1(base) + 'Z" fill="#a4553c"/>'; }
     g += '<path d="' + path + '" fill="#f1e6d0"/><g clip-path="url(#c' + id + ')">' + st + '<rect x="' + f1(x0) + '" y="' + f1(top) + '" width="' + f1(W) + '" height="' + f1(H) + '" fill="url(#cyl)"/>' +
       '<rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="#f6eedd"/><rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="url(#cyl)"/>' +
@@ -1761,11 +1765,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // tubs: the medium sits behind the large until it slides out
     var lift = 6 * IO(P(t, A.shift + .3, A.shift + 1.0)) * (1 - coverK) + (glow > .5 ? 1.5 * breathe : 0);
     var pk = function(id, x, t0){ var k = t - t0; if (k < 0 || k > .9) return ''; var y = -48 * Math.sin(Math.PI * Math.min(1, k / .7)); return '<g transform="translate(' + f1(x) + ',' + f1(y - 8) + ') rotate(' + Math.round(k * 400) + ')" opacity="' + (k > .7 ? 1 - (k - .7) / .2 : 1).toFixed(3) + '"><circle r="5.5" fill="url(#kern)"/><circle cx="3.5" cy="-2" r="4" fill="url(#kern)"/></g>'; };
+    var fillK = function(t0, d){ var k = P(t, t0, t0 + (d || .7)); return k <= 0 ? .3 : .3 + .7 * BACK(k, 2.2); };
+    var settleK = function(t0){ var k = t - t0; return k <= 0 ? 0 : -5 * Math.sin(k * 16) * Math.exp(-k * 6); };
+    var idlePops = function(id, W, from){ var per = 1.9, off = from + .4 + id * .63; if (t < off) return ''; var n = Math.floor((t - off) / per), t0 = off + n * per; return pk(id, (rnd(id * 31 + n) - .5) * W * .5, t0); };
     var tubs = '';
     var band = ringM > .002 ? '<g opacity="' + Math.min(1, ringM * 1.3).toFixed(3) + '"><rect x="' + f1(X.m - 48) + '" y="' + f1(BASE - 170 * .5 - 14 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" width="96" height="38" rx="19" fill="' + RED + '"/><text x="' + f1(X.m) + '" y="' + f1(BASE - 170 * .5 + 10 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="2" fill="' + PILL + '">DECOY</text></g>' : '';
-    if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { band: band, pop: pk(2, -10, A.priced + .5) }) + '</g>';
-    if (sk > .002 && dimS > .002) tubs += '<g opacity="' + dimS.toFixed(3) + '" clip-path="url(#ctc)"><g transform="translate(0,' + f1(160 * (1 - sk)) + ')">' + tub(1, X.s, 112 + 8 * (1 - IO(P(t, A.part, A.part + .8))), 134, { pop: pk(1, 8, A.enough + .1) + pk(1, -16, A.back + .6) }) + '</g></g>';
-    tubs += tub(3, X.l, 156, 186, { lift: lift, glow: glow, pop: pk(3, 12, .3) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) });
+    if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
+    if (sk > .002 && dimS > .002) tubs += '<g opacity="' + dimS.toFixed(3) + '" clip-path="url(#ctc)"><g transform="translate(0,' + f1(160 * (1 - sk)) + ')">' + tub(1, X.s, 112 + 8 * (1 - IO(P(t, A.part, A.part + .8))), 134, { t: t, settle: settleK(4.05), fill: fillK(3.9, .7), pop: pk(1, 10, 4.3) + pk(1, 8, A.enough + .1) + pk(1, -16, A.back + .6) + idlePops(1, 112, 4.6) }) + '</g></g>';
+    var lin = OUT(P(t, 0, .45)); tubs += tub(3, X.l + 26 * (1 - lin), 156, 186, { t: t, lift: lift, settle: settleK(.45), fill: fillK(-.25, .8), glow: glow, pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) });
     // the ticket covers the medium on "cover"
     var tk = '';
     var ck = coverK * (1 - IO(P(t, A.loop, A.loop + .4))); if (ck > .002) { var tx = X.m, ty = mix(BASE + 120, BASE - 92, ck), r = -3 + 3 * (1 - ck);
@@ -1776,8 +1783,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // people: enter (phase a), hop to b, hop back to c; outlines where someone left
     var ppl = '', gh = '', y = 648, sc = function(x, sz, inner){ return '<g transform="translate(' + f1(x) + ' ' + (y + 62) + ') scale(' + sz.toFixed(3) + ') translate(' + f1(-x) + ' ' + (-y - 62) + ')">' + inner + '</g>'; };
     var partK = IO(P(t, A.part, A.part + .8));
-    PEOPLE.forEach(function(p, i){ var x, yy = y, hold = 0, enter = i === 0 ? 1 : OUT(P(t, enterT(i), enterT(i) + .35)), ent = i === 0 ? 0 : (1 - enter) * 50;
-      x = i <= 1 ? mix(p.a, p.b, partK) : p.a; yy = y + ent + Math.sin(t * 1.6 + i) * .8;
+    PEOPLE.forEach(function(p, i){ var x, yy = y, hold = 0, ke = i === 0 ? 1 : P(t, enterT(i), enterT(i) + ENTER), enter = ke > 0 ? 1 : 0, ent = 0;
+      x = i <= 1 ? mix(p.a, p.b, partK) : p.a; yy = y + 1.6 * Math.sin(t * 1.5 + i * 1.3); x += 1.4 * Math.sin(t * .9 + i * 2.1);   // weight shifts in the holds
+      if (i > 0 && ke < 1) { x = mix(-70, p.a, IO(ke)); yy = y - 8 * Math.abs(Math.sin(Math.PI * ke * 4)); }   // walks in from the left, four steps
       var hb = hopT(i, 'b'), hc = hopT(i, 'c'), walks = i >= 2, kb = walks ? P(t, hb, hb + WALK) : 0, kc = walks && p.c !== p.b ? P(t, hc, hc + WALK * .9) : 0;
       var step = function(k){ return -8 * Math.abs(Math.sin(Math.PI * k * 4)); };   // four steps, a little bounce each
       if (kb > 0) { x = mix(p.a, p.b, IO(kb)); yy = y + step(kb); }

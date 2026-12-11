@@ -1,11 +1,12 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: owner chat graded draft #1 55/78 (11 Dec); its 3 fixes are prepared in the scene (not drafted); waiting for the client's reaction or the owner chat's call.
-NEXT: on the client's reaction (or OWNER CHAT CALL): fold any client note in with the 3 grade fixes, then ONE draft (#2 in the app), message, stop.
+STEP: client Not yet on draft #1 + owner chat grade 55/78: both folded into one pass; draft #2 dispatched (11 Dec).
+NEXT: draft #2 into the app, message the owner chat, STOP.
 TRIED AND REJECTED: voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: #1
+- DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
 ## LOCKED
 - 1. Hook "Why do you end up buying the large popcorn?", not the week plan's "always pick the medium" (owner chat 11 Dec: the facts beat the week-plan wording).
 - 2. Look: Spruce and saffron, a dark cinema counter with the paper tubs as the hero material (owner chat 11 Dec).
@@ -15,6 +16,7 @@ CURRENT DRAFT: #1
 - 6. No percentages, no "always", no real cinema brand.
 - 7. GRADE D1 (owner chat, 55/78): the proof moment: at "it makes the large look cheap" the camera goes down to the crowd and the people are SEEN walking from the small to the large (a short walk with a bounce), 2-3 holding tubs.
 - 8. GRADE D1: people about 3x bigger (area) in the wide shots; one more framing change between 3 and 11 s (a push to the tags so $6.50 vs $7 and +50¢ read big).
+- CLIENT D1: every object flows in with motion from something on screen, nothing just appears; something is alive in every hold (client draft #1, 11 Dec: "Object is not flowing in. I see the motion missing").
 - 9. GRADE D1: ending: after the ticket, at least two people walk back to the small on "choose again"; the loop moves the tubs instead of fading them.
 
 ## SCOUT (builder, 11 Dec)
@@ -60,3 +62,13 @@ postOn moved to 2026-12-13 (owner chat 11 Dec: last-step takes Sat 12).
 3. Ending: two people walk back to the small on "choose again" (they fill their outlines); at the loop the ticket sinks into the counter, the medium slides back behind the large, the small sinks into the counter and the tags rise into the rail (no fades on tubs); the small rises out of the counter at 3.4 s the same way.
 Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL e4cfc1f6 (no FAIL; WARN LICENCE, FLICKER camera moves, N4). Known weak point: in the tags push the row of people sits low, partly behind the caption pill.
 LOCKED: 9 of 9 hold (locked 5, "one clear row with small gaps", holds at 5 people).
+
+## Client D1 folded in (builder, 11 Dec; with the grade fixes, one pass)
+- Large: slides onto the counter 0-0.45 s (26 px) and settles (a 5 px decaying bounce); its popcorn rises and overflows (dome 0.3 -> overshoot -> 1) from frame 0, kernels pop out at 0.3 and 0.55 s; its tag swings on its string.
+- Small: rises out of the counter at 3.35 s, settles, fills with popcorn as it lands (kernels pop); its tag drops from the rail and swings.
+- Medium: slides out from behind the large, settles, fills as it lands, kernels pop; its tag drops from the rail and swings.
+- People walk in from the left one by one (0.9 s, four steps with a bounce, the farthest slot first), never standing up from nowhere; they walk to the large and back (grade fixes).
+- Alive in every hold: a kernel pops out of each tub about every 1.9 s, the domes breathe as the kernels settle, people shift their weight (1.6 px bob, 1.4 px sway), the marquee bulbs chase, the tags idle on their strings.
+- Cause, travel, reaction per line: line 1 the taker reaches -> the tub in hand -> the $7 tag swings; line 2 people walk -> to the small -> its tag rocks, ring and tick; line 3 the large pushes the medium out -> slides -> settles, fills, tag drops, +50c draws; line 4 DECOY stamps -> people walk to the large -> outlines stay, the large lifts and glows; line 5 the ticket rises -> covers the medium -> the glow drops, two walk back.
+Local: SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL 7871050e (no FAIL).
+CLIENT NOTES / LOCKED: 10 of 10 hold (builder's own check; the reviewer confirms).
