@@ -1,0 +1,249 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#131414}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Hero object design stills for showreel-tech-phone-tilt (builder, 11 Dec). ?shot=phone|chip|mems&t=0..1 (tilt / slide)
+const P = new URLSearchParams(location.search);
+const SHOT = P.get('shot') || 'phone', T = +(P.get('t') || 0);
+const c = document.getElementById('c'), g = c.getContext('2d');
+const W = 1080, H = 1920;
+const KEY = '#7fb0ff', LEAD = '#72cf8e', ALERT = '#e0a352', INK = '#eceff0';
+
+function ground() {
+  const bg = g.createRadialGradient(W*0.5, H*0.5, 60, W*0.5, H*0.52, H*0.72);
+  bg.addColorStop(0, '#26303a'); bg.addColorStop(0.45, '#1a1f24'); bg.addColorStop(1, '#0e1012');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // cool key pool from above on the floor
+  const pool = g.createRadialGradient(W*0.5, H*0.66, 10, W*0.5, H*0.66, 520);
+  pool.addColorStop(0, 'rgba(127,176,255,0.16)'); pool.addColorStop(1, 'rgba(127,176,255,0)');
+  g.fillStyle = pool; g.fillRect(0, 0, W, H);
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function shadow(cx, cy, w, h, a) {
+  for (const [s, o] of [[1, a], [1.7, a*0.45]]) {
+    const sg = g.createRadialGradient(cx, cy, 2, cx, cy, w*0.5*s);
+    sg.addColorStop(0, `rgba(0,0,0,${o})`); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save(); g.translate(cx, cy); g.scale(1, h/w); g.translate(-cx, -cy);
+    g.fillStyle = sg; g.beginPath(); g.arc(cx, cy, w*0.5*s, 0, 7); g.fill(); g.restore();
+  }
+}
+
+// ---------- the photo on the screen (our own drawn landscape) ----------
+function photo(w, h) {
+  const sky = g.createLinearGradient(0, -h/2, 0, h/2);
+  sky.addColorStop(0, '#f4b77a'); sky.addColorStop(0.5, '#e98a6a'); sky.addColorStop(1, '#5a4a7a');
+  g.fillStyle = sky; g.fillRect(-w/2, -h/2, w, h);
+  g.fillStyle = '#fff1c9'; g.beginPath(); g.arc(w*0.18, -h*0.05, h*0.13, 0, 7); g.fill();
+  g.fillStyle = '#3d3560'; g.beginPath(); g.moveTo(-w/2, h*0.22);
+  g.lineTo(-w*0.25, -h*0.12); g.lineTo(-w*0.05, h*0.1); g.lineTo(w*0.12, -h*0.02); g.lineTo(w*0.5, h*0.25); g.lineTo(w/2, h/2); g.lineTo(-w/2, h/2); g.fill();
+  g.fillStyle = '#25223f'; g.beginPath(); g.moveTo(-w/2, h*0.35); g.quadraticCurveTo(0, h*0.18, w/2, h*0.38); g.lineTo(w/2, h/2); g.lineTo(-w/2, h/2); g.fill();
+}
+
+// ---------- hero A: the phone ----------
+function phone(cx, cy, scale, tilt, screenTurn, opts = {}) {
+  const pw = 360*scale, ph = 740*scale, r = 58*scale;
+  shadow(cx + 30*scale, cy + ph*0.55, pw*1.3, 70*scale, 0.55);
+  g.save(); g.translate(cx, cy); g.rotate(tilt);
+  // side thickness (brushed metal frame), offset toward the light's opposite side
+  const th = 16*scale;
+  rr(-pw/2 + th*0.6, -ph/2 + th*0.8, pw, ph, r);
+  const side = g.createLinearGradient(-pw/2, 0, pw/2, 0);
+  side.addColorStop(0, '#3a4048'); side.addColorStop(0.5, '#8d96a3'); side.addColorStop(1, '#2a2f36');
+  g.fillStyle = side; g.fill();
+  // body frame (metal band)
+  rr(-pw/2, -ph/2, pw, ph, r);
+  const band = g.createLinearGradient(-pw/2, -ph/2, pw/2, ph/2);
+  band.addColorStop(0, '#c9d2dd'); band.addColorStop(0.35, '#6b7481'); band.addColorStop(0.7, '#9aa4b1'); band.addColorStop(1, '#4b525c');
+  g.fillStyle = band; g.fill();
+  // buttons on the right edge
+  g.fillStyle = '#7d8693';
+  rr(pw/2 - 2*scale, -ph*0.22, 8*scale, 90*scale, 4*scale); g.fill();
+  rr(-pw/2 - 6*scale, -ph*0.28, 8*scale, 60*scale, 4*scale); g.fill();
+  rr(-pw/2 - 6*scale, -ph*0.17, 8*scale, 60*scale, 4*scale); g.fill();
+  // glass face
+  const b = 9*scale;
+  rr(-pw/2 + b, -ph/2 + b, pw - 2*b, ph - 2*b, r - b);
+  g.fillStyle = '#05070a'; g.fill();
+  // screen (photo, turned to stay level)
+  const sb = 20*scale, sw = pw - 2*sb, sh = ph - 2*sb;
+  g.save(); rr(-sw/2, -sh/2, sw, sh, r - sb); g.clip();
+  g.fillStyle = '#0b0d10'; g.fillRect(-sw/2, -sh/2, sw, sh);
+  g.save(); g.rotate(screenTurn);
+  const fw = sw + (sh*0.94 - sw)*Math.abs(Math.sin(screenTurn)), fh = fw*0.62;
+  g.save(); rr(-fw/2, -fh/2, fw, fh, 10*scale); g.clip(); photo(fw, fh); g.restore();
+  g.restore();
+  // status bar + home bar (generic)
+  g.fillStyle = 'rgba(236,239,240,0.75)';
+  g.font = `600 ${20*scale}px Sora`; g.textBaseline = 'middle';
+  g.fillText('9:41', -sw/2 + 34*scale, -sh/2 + 34*scale);
+  rr(sw/2 - 74*scale, -sh/2 + 26*scale, 40*scale, 17*scale, 5*scale); g.fill();
+  rr(-60*scale, sh/2 - 22*scale, 120*scale, 7*scale, 4*scale); g.fill();
+  g.restore();
+  // camera punch hole
+  g.fillStyle = '#000'; g.beginPath(); g.arc(0, -ph/2 + 38*scale, 11*scale, 0, 7); g.fill();
+  g.fillStyle = 'rgba(127,176,255,0.5)'; g.beginPath(); g.arc(-3*scale, -ph/2 + 35*scale, 3*scale, 0, 7); g.fill();
+  // glass reflection: one soft diagonal sheen + top rim light
+  g.save(); rr(-pw/2 + b, -ph/2 + b, pw - 2*b, ph - 2*b, r - b); g.clip();
+  const sheen = g.createLinearGradient(-pw/2, -ph/2, pw*0.2, ph*0.1);
+  sheen.addColorStop(0, 'rgba(255,255,255,0.13)'); sheen.addColorStop(0.45, 'rgba(255,255,255,0.03)'); sheen.addColorStop(0.46, 'rgba(255,255,255,0)');
+  g.fillStyle = sheen; g.fillRect(-pw/2, -ph/2, pw, ph); g.restore();
+  rr(-pw/2 + 1.5, -ph/2 + 1.5, pw - 3, ph - 3, r - 1.5);
+  g.strokeStyle = 'rgba(230,240,255,0.55)'; g.lineWidth = 2; g.stroke();
+  // chip marker (where the sensor sits): a small cool glow inside the glass
+  if (opts.marker) {
+    const mx = -pw*0.12, my = -ph*0.24;
+    const mg = g.createRadialGradient(mx, my, 1, mx, my, 46*scale);
+    mg.addColorStop(0, 'rgba(127,176,255,0.95)'); mg.addColorStop(0.25, 'rgba(127,176,255,0.35)'); mg.addColorStop(1, 'rgba(127,176,255,0)');
+    g.fillStyle = mg; g.beginPath(); g.arc(mx, my, 46*scale, 0, 7); g.fill();
+    g.fillStyle = '#16181c'; rr(mx - 9*scale, my - 9*scale, 18*scale, 18*scale, 2*scale); g.fill();
+    g.strokeStyle = KEY; g.lineWidth = 2; g.stroke();
+  }
+  g.restore();
+}
+
+// ---------- hero B: the chip on the board, lid cut away ----------
+function chip(cx, cy, s) {
+  // board
+  shadow(cx, cy + 300*s, 900*s, 90*s, 0.5);
+  rr(cx - 430*s, cy - 300*s, 860*s, 600*s, 28*s);
+  const pcb = g.createLinearGradient(cx, cy - 300*s, cx, cy + 300*s);
+  pcb.addColorStop(0, '#1d4a3a'); pcb.addColorStop(1, '#0f2b22'); g.fillStyle = pcb; g.fill();
+  g.strokeStyle = 'rgba(160,220,190,0.35)'; g.lineWidth = 2; g.stroke();
+  // copper traces
+  g.strokeStyle = 'rgba(214,170,96,0.55)'; g.lineWidth = 6*s; g.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    const y = cy - 150*s + i*60*s;
+    g.beginPath(); g.moveTo(cx - 420*s, y); g.lineTo(cx - 260*s, y); g.lineTo(cx - 230*s, cy - 110*s + i*44*s); g.stroke();
+    g.beginPath(); g.moveTo(cx + 420*s, y); g.lineTo(cx + 260*s, y); g.lineTo(cx + 230*s, cy - 110*s + i*44*s); g.stroke();
+  }
+  // package (LGA, black epoxy) with contact pads peeking
+  const ps = 440*s;
+  shadow(cx + 10*s, cy + 20*s, ps*1.1, ps*0.6, 0.6);
+  g.fillStyle = '#c9a466';
+  for (let i = 0; i < 4; i++) { rr(cx - ps/2 - 14*s, cy - 150*s + i*100*s, 22*s, 46*s, 4*s); g.fill(); rr(cx + ps/2 - 8*s, cy - 150*s + i*100*s, 22*s, 46*s, 4*s); g.fill(); }
+  rr(cx - ps/2, cy - ps/2, ps, ps, 18*s);
+  const ep = g.createLinearGradient(cx - ps/2, cy - ps/2, cx + ps/2, cy + ps/2);
+  ep.addColorStop(0, '#3a3d42'); ep.addColorStop(1, '#16181b'); g.fillStyle = ep; g.fill();
+  rr(cx - ps/2 + 1, cy - ps/2 + 1, ps - 2, ps - 2, 17*s); g.strokeStyle = 'rgba(220,230,245,0.35)'; g.lineWidth = 2; g.stroke();
+  // pin-1 dot
+  g.fillStyle = '#5a5e66'; g.beginPath(); g.arc(cx - ps/2 + 36*s, cy - ps/2 + 36*s, 10*s, 0, 7); g.fill();
+  // cut-away window: the silicon die inside
+  const ds = 300*s;
+  rr(cx - ds/2, cy - ds/2 + 20*s, ds, ds, 10*s); g.fillStyle = '#0a0b0d'; g.fill();
+  g.save(); rr(cx - ds/2 + 8*s, cy - ds/2 + 28*s, ds - 16*s, ds - 16*s, 6*s); g.clip();
+  mems(cx, cy + 20*s, ds*0.95/900, 0, true);
+  g.restore();
+  // the lid, lifted and tilted away (top-right)
+  g.save(); g.translate(cx + 150*s, cy - 330*s); g.rotate(-0.22);
+  shadow(0, 60*s, 380*s, 40*s, 0.35);
+  rr(-190*s, -40*s, 380*s, 80*s, 14*s); const lid = g.createLinearGradient(0, -40*s, 0, 40*s);
+  lid.addColorStop(0, '#4a4e55'); lid.addColorStop(1, '#1b1d20'); g.fillStyle = lid; g.fill();
+  g.strokeStyle = 'rgba(220,230,245,0.4)'; g.lineWidth = 2; g.stroke();
+  g.restore();
+  // size callout: 2 mm
+  g.strokeStyle = INK; g.lineWidth = 3; g.fillStyle = INK;
+  const y = cy + ps/2 + 70*s;
+  g.beginPath(); g.moveTo(cx - ps/2, y); g.lineTo(cx + ps/2, y); g.stroke();
+  for (const x of [cx - ps/2, cx + ps/2]) { g.beginPath(); g.moveTo(x, y - 18); g.lineTo(x, y + 18); g.stroke(); }
+  g.font = '800 64px Sora'; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('2 mm', cx, y + 26);
+  g.textAlign = 'left';
+}
+
+// ---------- hero C: the mass on springs (die view) ----------
+// u = units: die is 900 x 900 around (cx, cy); slide = -1..1 (mass offset along x)
+function mems(cx, cy, s, slide, small) {
+  const u = (v) => v*s;
+  const off = slide*u(70);
+  // silicon substrate
+  rr(cx - u(450), cy - u(450), u(900), u(900), u(24));
+  const sub = g.createLinearGradient(cx, cy - u(450), cx, cy + u(450));
+  sub.addColorStop(0, '#2b3038'); sub.addColorStop(1, '#171a1f'); g.fillStyle = sub; g.fill();
+  // fine etch texture
+  g.fillStyle = 'rgba(255,255,255,0.025)';
+  for (let i = 0; i < 40; i++) g.fillRect(cx - u(450), cy - u(450) + i*u(22.5), u(900), u(1.5));
+  const metal = (x, y, w, h, r, lift) => {
+    // silicon structure: lit top face + darker side + contact shadow
+    g.fillStyle = 'rgba(0,0,0,0.45)'; rr(x + u(6), y + u(9), w, h, r); g.fill();
+    rr(x, y + u(5), w, h, r); g.fillStyle = '#5c6572'; g.fill();
+    rr(x, y, w, h, r);
+    const f = g.createLinearGradient(x, y, x + w*0.4, y + h);
+    f.addColorStop(0, lift ? '#e3e9f2' : '#b9c2cf'); f.addColorStop(1, lift ? '#98a3b3' : '#848d9a');
+    g.fillStyle = f; g.fill();
+    if (w > u(10) && h > u(10)) { g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = Math.max(1.5, u(2)); g.beginPath(); g.moveTo(x + r, y + 1); g.lineTo(x + w - r, y + 1); g.stroke(); }
+  };
+  // anchors (4 corners) - darker, bolted
+  const anchors = [[-330, -330], [270, -330], [-330, 270], [270, 270]];
+  for (const [ax, ay] of anchors) {
+    rr(cx + u(ax), cy + u(ay), u(60), u(60), u(6)); g.fillStyle = '#3c434d'; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#c9a466'; g.beginPath(); g.arc(cx + u(ax + 30), cy + u(ay + 30), u(12), 0, 7); g.fill();
+  }
+  // folded springs: serpentine from each anchor to the mass corner; they stretch / squeeze with the slide
+  const spring = (x0, y0, x1, y1, n) => {
+    g.strokeStyle = '#c3ccd8'; g.lineWidth = Math.max(3, u(8)); g.lineJoin = 'round'; g.lineCap = 'round';
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowOffsetY = u(5); g.shadowBlur = 0;
+    g.beginPath(); g.moveTo(x0, y0);
+    const amp = u(34);
+    for (let i = 1; i <= n; i++) {
+      const t = i/(n + 1), x = x0 + (x1 - x0)*t, y = y0 + (y1 - y0)*t;
+      const side = i % 2 ? 1 : -1;
+      g.lineTo(x + side*amp, y);
+    }
+    g.lineTo(x1, y1); g.stroke(); g.shadowColor = 'transparent';
+  };
+  // mass: perforated plate with comb fingers on left and right
+  const mw = u(380), mh = u(380), mx = cx - mw/2 + off, my = cy - mh/2;
+  spring(cx + u(-300), cy + u(-270), mx + u(20), my, 7);
+  spring(cx + u(300), cy + u(-270), mx + mw - u(20), my, 7);
+  spring(cx + u(-300), cy + u(270), mx + u(20), my + mh, 7);
+  spring(cx + u(300), cy + u(270), mx + mw - u(20), my + mh, 7);
+  // fixed fingers (anchored to side rails) - interleaved with the moving ones
+  const rails = [[-450 + 10, -1], [450 - 50, 1]];
+  for (const [rx] of rails) { rr(cx + u(rx), cy - u(200), u(40), u(400), u(6)); g.fillStyle = '#3c434d'; g.fill(); }
+  for (let i = 0; i < 6; i++) {
+    const fy = cy - u(165) + i*u(64);
+    // fixed (left rail -> right) and moving (mass -> left), each pair has a gap that changes
+    metal(cx - u(400), fy, u(110), u(16), u(4), false);
+    metal(cx + u(290), fy, u(110), u(16), u(4), false);
+    metal(mx - u(120), fy + u(30), u(120), u(16), u(4), true);
+    metal(mx + mw, fy + u(30), u(120), u(16), u(4), true);
+  }
+  metal(mx, my, mw, mh, u(14), true);
+  // etch holes in the mass (the real look)
+  g.fillStyle = 'rgba(30,34,40,0.85)';
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+    rr(mx + u(40) + i*u(54), my + u(40) + j*u(54), u(22), u(22), u(3)); g.fill();
+  }
+  if (!small) {
+    // gap callout: the measured gap between one fixed and one moving finger
+    const gy = cy - u(165) + 2*u(64);
+    const gx0 = cx - u(400) + u(110), gx1 = mx - u(120);
+    // the two gaps either side of one moving finger: one shrinks, one grows (key colour)
+    const fy = gy, mf = mx - u(120);
+    g.fillStyle = 'rgba(127,176,255,0.85)';
+    g.fillRect(mf + u(20), fy + u(16) + 2, u(70), u(30 - 16) - 4);
+    g.fillRect(mf + u(20), fy + u(46) + 2, u(70), u(64 - 46) - 4);
+    g.strokeStyle = KEY; g.lineWidth = 3; rr(cx - u(410), fy - u(14), u(260 + off/s), u(92), u(10)); g.stroke();
+  }
+}
+
+ground();
+if (SHOT === 'phone') {
+  const tilt = -T*Math.PI/2;
+  phone(W/2, H*0.53, 1.6 - 0.32*T, tilt, T*Math.PI/2, { marker: true });
+} else if (SHOT === 'chip') {
+  chip(W/2, H*0.53, 1.12);
+} else if (SHOT === 'mems') {
+  mems(W/2, H*0.53, 1.06, T, false);
+  // gravity: a heavy arrow beside the die, pointing the way the mass slides
+  if (T !== 0) {
+    const ax = W/2 + T*300, ay = H*0.53 + 560;
+    g.fillStyle = LEAD; g.font = '800 72px Sora'; g.textAlign = 'center';
+    g.beginPath(); g.moveTo(ax - T*170, ay - 18); g.lineTo(ax, ay - 18); g.lineTo(ax, ay - 48); g.lineTo(ax + T*60, ay); g.lineTo(ax, ay + 48); g.lineTo(ax, ay + 18); g.lineTo(ax - T*170, ay + 18); g.fill();
+    g.fillText('gravity', W/2 - T*120, ay + 120);
+  }
+}
+window.READY = true;
+</script></body></html>
