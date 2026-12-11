@@ -70,6 +70,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | 30 | Client decision 11 Dec: tech may use free-licence real photos (CC0 / public domain, licence per file in sources.json) for its objects alongside drawn ones (rules-tech.md, safety.md). | 11 Dec | Wed 16 Dec | Did the first reel with a real photo read as premium and pass LICENCE? Keep or narrow. |
 | 31 | NOT approved yet (client 11 Dec): the "now" changes: idea gate, object first, the critic's gut verdict first. We keep the current flow; the client decides later. | 11 Dec | Wed 16 Dec | Ask the client: approve, change or drop. |
 | 32 | Grade under the draft (client ask, 11 Dec): the owner chat grades each draft out of 78 and the client sees it under the video (`scripts/draft-grade.mjs`, design/draft-check.md). | 11 Dec | Wed 16 Dec | Is the grade read and does it match the client's Good / Not yet? Cost of grading per draft. |
+| 33 | WEEKEND TEST (client 11 Dec): 9 reels Fri 11 - Sun 13 (web focus-visible / details-name / download; tech HDMI / phone-tilt / tap-to-pay; Turns Out last-step / popcorn / shampoo), cost ledger design/weekend-test-2026-12-11.md, budget $175-315 for the 7 new reels plus HDMI and last-step already running. The fewer-reels cadence starts Mon 14 Dec. | 11 Dec | Mon 14 Dec | Show the client the ledger (cost per reel, reactions, posted); decide the cadence and the per-reel budget. |
 
 ## Closed
 - 11 Dec: open-items 5 and the "Thu 10 Dec reels" T1-T3 (web 65-lazy, tech ear-note, Turns Out map-heads-up): superseded by the client's hold of

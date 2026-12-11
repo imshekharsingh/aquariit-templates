@@ -31,6 +31,10 @@ client line is Good for the current draft (or an OWNER CHAT CALL), and n of n. A
 4. **After 2 Not yet rounds on one reel: stop** and report to the owner chat (what the client said each time, what you changed, what you think is wrong). It takes a view and tells the client the cost.
    A third round, like a third render, needs the client's yes with a cost estimate (CLAUDE.md "Money").
 
+## The step line in the app (11 Dec 2026)
+The app's Today screen shows each reel as Idea, Script, Look, Build, Draft, Render, Review, Posted. Draft, Render, Review and Posted come from what exists (your draft upload, the client's reaction, the grade, the render, the reviewer's READY, posted). Before a draft exists, set the step you are on with ONE command (pushed like any change, on a new branch):
+`node scripts/reel-stage.mjs <reel name> <idea|script|look|build>` (clear it with `none`). It only moves a reel forward; once real evidence exists the app ignores it.
+
 ## Self-check
 - [ ] The draft passed the scripted gates before the client saw it; the video is in the app (the line `draft #n of <name> is in the app`).
 - [ ] CURRENT DRAFT, card STEP / NEXT updated; owner chat told; I stopped.

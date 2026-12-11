@@ -1255,7 +1255,9 @@ async function draftsApi(request, env, p, url) {
       await Promise.all(mine.map(async (d) => { try { const o = await env.REELS.get(`drafts/${reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ } }));
       return jres({ drafts: mine }); }
     const newest = new Map(); for (const d of all) if (Date.now() - Date.parse(d.at) < 5 * 864e5 && (!newest.has(d.reel) || newest.get(d.reel).n < d.n)) newest.set(d.reel, d);
-    return jres({ drafts: [...newest.values()].sort((a, b) => (a.at < b.at ? 1 : -1)) });
+    const list = [...newest.values()].sort((a, b) => (a.at < b.at ? 1 : -1));
+    await Promise.all(list.map(async (d) => { try { const o = await env.REELS.get(`drafts/${d.reel}-d${d.n}.grade.json`); if (o) d.grade = await o.json(); } catch { /* no grade */ } }));   // the owner chat's grade, for the channel blocks on Today
+    return jres({ drafts: list });
   }
   if (request.method === 'POST' && p === '/api/drafts/upload') {   // STAGE_KEY only (checked by the caller)
     if (!DRAFT_REEL.test(reel)) return jres({ error: 'bad-request', need: 'reel' }, 400);

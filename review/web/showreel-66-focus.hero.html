@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--f:'Sora',sans-serif;--ink:#f2eee6;--redq:#c88f7d;--red:#b35f48;--blue:#5d98f0;--sand:#e0c6a3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#040509}
+#st{position:absolute;inset:0;background:radial-gradient(ellipse 70% 42% at 50% 47%,#1d232c 0%,#12161d 45%,#06080c 80%,#040509 100%)}
+#floor{position:absolute;left:0;right:0;top:640px;height:320px;background:linear-gradient(#06080c00,#030407 60%)}
+#hl{position:absolute;left:34px;top:125px;font:800 82px/84px var(--f);letter-spacing:-.05em;color:var(--ink);white-space:nowrap}
+#hl r{color:var(--redq)}
+/* the page card the button lives on */
+#card{position:absolute;left:38px;top:318px;width:464px;height:400px;border-radius:34px;
+ background:linear-gradient(180deg,#2a313c 0%,#20262f 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 3px rgba(0,0,0,.45),0 30px 60px rgba(0,0,0,.55)}
+#mug{position:absolute;left:28px;top:28px;width:150px;height:150px;border-radius:22px;background:linear-gradient(160deg,#ead5b6,#d9bd97);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(0,0,0,.35)}
+#mug svg{position:absolute;inset:0}
+#name{position:absolute;left:200px;top:44px;font:700 30px/34px var(--f);color:var(--ink);letter-spacing:-.02em}
+#price{position:absolute;left:200px;top:88px;font:500 26px/30px 'DM Mono',monospace;color:#aeb3bb}
+#stars{position:absolute;left:200px;top:132px;font:600 18px var(--f);color:#8a909a;letter-spacing:.08em}
+/* hero button */
+#btnwrap{position:absolute;left:28px;top:226px;width:408px;height:132px}
+#ring{position:absolute;inset:-17px;border-radius:83px;border:9px solid var(--red);
+ box-shadow:0 0 0 1px rgba(255,190,170,.18) inset}
+#btn{position:absolute;inset:0;border-radius:66px;
+ background:linear-gradient(180deg,#f0dcbf 0%,#e3c8a3 48%,#d3b48b 100%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(120,80,40,.18),0 3px 4px rgba(0,0,0,.35),0 18px 34px rgba(0,0,0,.45)}
+#btn::after{content:"";position:absolute;left:22px;right:22px;top:8px;height:44px;border-radius:40px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
+#lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;font:800 42px var(--f);color:#2a2018;letter-spacing:-.02em}
+#lbl svg{width:40px;height:40px}
+/* finger indicator lifting away */
+#tap{position:absolute;left:356px;top:494px;width:58px;height:58px;border-radius:50%;
+ background:radial-gradient(circle at 40% 35%,#ffffff,#e9e6e0 60%,#cfcac2);box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 #fff;opacity:.92}
+#tapr{position:absolute;left:340px;top:478px;width:90px;height:90px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+/* counter */
+#meter{position:absolute;left:38px;top:740px;width:464px;display:flex;justify-content:space-between;font:500 17px 'DM Mono',monospace;letter-spacing:.14em;color:#8a909a}
+#meter b{font:800 30px var(--f);letter-spacing:-.02em;color:var(--redq);margin-left:10px;vertical-align:-4px}
+/* caption */
+#cap{position:absolute;left:0;right:0;top:792px;text-align:center}
+#cap span{display:inline-block;padding:10px 22px;border-radius:16px;background:rgba(12,14,19,.86);font:600 30px var(--f);color:var(--ink);letter-spacing:-.01em}
+#cap em{font-style:normal;color:#8db9fa}
+</style></head><body>
+<div id="st"></div><div id="floor"></div>
+<div id="hl">Why this<br><r>ring?</r></div>
+<div id="card">
+ <div id="mug"><svg viewBox="0 0 150 150"><defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#6f5444"/><stop offset=".55" stop-color="#8a6a57"/><stop offset="1" stop-color="#5a4437"/></linearGradient></defs>
+  <ellipse cx="72" cy="124" rx="40" ry="6" fill="rgba(60,40,25,.25)"/>
+  <path d="M104 60 q24 2 22 24 q-2 20 -24 20" fill="none" stroke="#6a503f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M38 44 h68 v62 q0 18 -18 18 h-32 q-18 0 -18 -18z" fill="url(#m)"/>
+  <ellipse cx="72" cy="44" rx="34" ry="7" fill="#3e2e25"/><ellipse cx="72" cy="44" rx="34" ry="7" fill="none" stroke="#a58570" stroke-width="2"/>
+  <path d="M46 56 v46" stroke="rgba(255,240,220,.28)" stroke-width="5" stroke-linecap="round"/></svg></div>
+ <div id="name">Clay mug</div><div id="price">$24</div><div id="stars">★★★★★  212</div>
+ <div id="btnwrap"><div id="ring"></div><div id="btn"><div id="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to bag</div></div></div>
+</div>
+<div id="tapr"></div><div id="tap"></div>
+<div id="meter"><span>TAPS<b>2</b></span><span>RING STUCK<b>2</b></span></div>
+<div id="cap"><span>You tap a <em>button,</em></span></div>
+</body></html>
