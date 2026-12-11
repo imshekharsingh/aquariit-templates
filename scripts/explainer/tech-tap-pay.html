@@ -11,7 +11,7 @@
    drawn by us on one canvas (invented "Lumen" card and bank, our own wave mark, no network mark). Facts: EMVCo (one-time cryptogram per payment,
    cannot be reused), ISO/IEC 14443 (passive card powered by the reader's field); read 11 Dec 2026.
    Every frame is a pure function of t; the last frame is frame 0. Units: css px on a 540 x 960 stage (x2 at 1080). */
-:root{--f:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#f2b866;--al:#d56b5f;--ink:#f1eee8}
+:root{--f:'Sora',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace;--acc:#ecb874;--al:#cf6e63;--ink:#f1eee8}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#0d0c0b;color:#f1eee8;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
@@ -19,12 +19,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0c0b;color:#f1e
 #hl{left:31px;top:112px;width:490px;height:160px}
 .hs{position:absolute;left:2px;top:0;font:800 34px/40px var(--f);letter-spacing:-.03em;color:rgba(241,238,232,.8);white-space:nowrap}
 .hb{position:absolute;left:0;top:46px;font:800 92px/104px var(--f);letter-spacing:-.05em;color:#f1eee8;white-space:nowrap}
-.hb.sm{font-size:70px;line-height:104px}.hb.k{color:#f2b866}.hb.l{color:#5ec79a}.hb.a{color:#d56b5f}
+.hb.sm{font-size:70px;line-height:104px}.hb.k{color:#ecb874}.hb.l{color:#5ec79a}.hb.a{color:#cf6e63}
 .lt{display:inline-block;white-space:pre}
 #cap{left:31px;top:700px;z-index:9;background:transparent!important;box-shadow:none!important}
 #capbg{left:31px;top:700px;z-index:8;width:34px;background:rgba(16,14,12,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
 #cap .pk-w{opacity:0;color:#f1eee8;font-weight:800}
-#cap .pk-w.key{color:#f2b866}#cap .pk-w.lead{color:#5ec79a}#cap .pk-w.alert{color:#d56b5f}
+#cap .pk-w.key{color:#ecb874}#cap .pk-w.lead{color:#5ec79a}#cap .pk-w.alert{color:#cf6e63}
 #band{left:0;top:694px;width:540px;height:56px;background:transparent}
 </style>
 </head>
@@ -1303,11 +1303,11 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   // tick flies back to the terminal; a red copy lifted from the code's trail flies to the bank and is refused ("used"); the camera returns to frame 0.
   // Invented bank "Lumen", invented shop "Corner Café", our own three-arc mark, no network mark, fictional number. Facts: EMVCo (one-time cryptogram per
   // transaction, cannot be reused, verified by the issuer), ISO/IEC 14443 (passive card powered by the reader's field). Every frame a pure function of t.
-  var PRE = PK.preset('tech', null, { accent: '#f2b866', alert: '#d56b5f', ground: false, allow: ['#5ec79a'] });
+  var PRE = PK.preset('tech', null, { accent: '#ecb874', alert: '#cf6e63', ground: false, allow: ['#5ec79a'] });
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
-  var TEXT = "Your card has no battery, yet one tap pays. The reader's radio field wakes the chip inside. The chip answers with a secret code for this payment only. Your bank checks that code and approves the payment. A copied code is useless, because it never works twice.", DUR = 18.8;
-  var AT = [0.3, 3.66, 6.97, 10.96, 14.64];   // the config's voice.at (script v2, Voice check sample x draft ratio; pauses 1.0, payoff 1.3)
-  var KEY = '#f2b866', LEAD = '#5ec79a', ALERT = '#d56b5f', INK = '#f1eee8', IO = E.inOut3, TAU = Math.PI * 2;
+  var TEXT = "Your card has no battery, yet one tap pays. The reader's radio field wakes the chip inside. The chip answers with a secret code for this payment only. Your bank checks that code and approves the payment. A copied code is useless, because it never works twice.", DUR = 19.1;
+  var AT = [0.3, 3.74, 7.13, 11.2, 14.94];   // the config's voice.at (script v2, Voice check sample x draft ratio; pauses 1.0, payoff 1.3)
+  var KEY = '#ecb874', LEAD = '#5ec79a', ALERT = '#cf6e63', INK = '#f1eee8', IO = E.inOut3, TAU = Math.PI * 2;
   var V, PH, A = {}, LAST = {};
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
   function back(k, s){ s = s == null ? 1.4 : s; k = cl(k); return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); }
@@ -1332,7 +1332,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
-    bg.addColorStop(0, '#2e2720'); bg.addColorStop(.42, '#1b1815'); bg.addColorStop(1, '#0b0a09'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+    bg.addColorStop(0, '#29231d'); bg.addColorStop(.42, '#171411'); bg.addColorStop(1, '#0b0a09'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
     var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(242,184,102,0.15)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960);
     // the back layer: a faint floor line grid that slides with the camera at 0.4 (depth on every pan)
@@ -1540,7 +1540,10 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   function anchors(words){
     V = KM.voice(TEXT, .1, words && words.length ? words : fakeWords()); PH = [];
     (function(){ var cur = [], n = 0; V.words.forEach(function(w, j){ var L = w.d.length + 1; if (cur.length && n + L > 24) { PH.push(cur); cur = []; n = 0; } cur.push(j); n += L;
-      if (/[.?!,]$/.test(w.d) && n > 12 || /[.?!]$/.test(w.d) || j === V.words.length - 1) { PH.push(cur); cur = []; n = 0; } }); })();
+      if (/[.?!,]$/.test(w.d) && n > 12 || /[.?!]$/.test(w.d) || j === V.words.length - 1) { PH.push(cur); cur = []; n = 0; } });
+      // a caption line never ends on a short function word: it moves to the next line (a word that rose in just before the line left flashed for one frame, draft 2)
+      var STOP = /^(the|a|an|and|that|for|with|of|to|it|is|yet|your)$/i;
+      for (var q = 0; q < PH.length - 1; q++) { var L2 = PH[q]; while (L2.length > 1 && STOP.test(V.words[L2[L2.length - 1]].d.replace(/[^A-Za-z]/g, ''))) PH[q + 1].unshift(L2.pop()); } })();
     KM.reset(DUR); PK.reset(DUR);
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s = S; A.end = V.end;
@@ -1637,8 +1640,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       g.fillText('for $12.40 only', cs.x, cs.y + 66 * sz + 8 * (1 - SE(P(t, A.code + .45, A.code + .9)))); g.restore(); }
     // the tick flies back from the bank door to the terminal screen and lands as its tick
     var tk = IO(P(t, A.ret, A.ret + A.RD)); if (t > A.ret - .2 && t < A.ok + .05) { var b0 = { x: BANK.x, y: BANK.y + BANK.h * .2 }, s1 = { x: TM.x, y: TM.y - TM.h * .44 + TM.h * .28 * .84 }, u = 1 - tk;
-      b0 = path(1); var tp = { x: u * u * b0.x + 2 * u * tk * (BANK.x * .5 + TM.x * .5) + tk * tk * s1.x, y: u * u * b0.y + 2 * u * tk * (BANK.y - 260) + tk * tk * s1.y }, ts = toScr(cam, tp.x, tp.y), r = mix(24, 15, tk) * back(SE(P(t, A.ret - .2, A.ret + .15)), 1.3);
-      g.save(); g.fillStyle = LEAD; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 10; g.shadowOffsetY = 5; g.beginPath(); g.arc(ts.x, ts.y, r, 0, TAU); g.fill(); g.shadowColor = 'transparent';
+      b0 = path(1); var tp = { x: u * u * b0.x + 2 * u * tk * (BANK.x * .5 + TM.x * .5) + tk * tk * s1.x, y: u * u * b0.y + 2 * u * tk * (BANK.y - 260) + tk * tk * s1.y }, ts = toScr(cam, tp.x, tp.y), ofs = 85 * sz * (1 - IO(cl(tk * 1.6))), r = mix(24, 15, tk) * back(SE(P(t, A.ret - .2, A.ret + .15)), 1.3);
+      g.save(); g.fillStyle = LEAD; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 10; g.shadowOffsetY = 5; ts.x += ofs; g.beginPath(); g.arc(ts.x, ts.y, r, 0, TAU); g.fill(); g.shadowColor = 'transparent';
       g.strokeStyle = '#0d2a20'; g.lineWidth = r * .3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(ts.x - r * .43, ts.y); g.lineTo(ts.x - r * .1, ts.y + r * .33); g.lineTo(ts.x + r * .47, ts.y - r * .33); g.stroke(); g.restore(); }
     // the copy: lifted out of the trail (red), flies into the bank door, is refused (a red cross), drops and breaks
     var lift = back(P(t, A.cp, A.cp + .5), 1.3), fly = IO(P(t, A.cfly, A.cfly + A.CF)), hitK = P(t, A.hit, A.hit + .55);
