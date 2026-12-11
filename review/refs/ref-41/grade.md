@@ -37,17 +37,32 @@ Main: H 175, S 80, B 70 = **#24B3A7** (shown as #2bb699 after the recording's co
 - **G41-4 Depth from steps and gradients:** a main-to-light gradient along the light direction, plus a blurred extension of the hero's colour into
   empty space. Glow only as the Ref 42 radial lift, never an outline glow.
 
-## Per-channel proposal (keeps each channel's chosen look: client, 11 Dec 18:45 IST)
-Swatches: swatches-g41-per-channel.png. All hues stay where the client chose them; G41 adds the ladders, the tinted neutrals and the area budget.
-- **Web, Aubergine glow** (#1c0f26 -> #2e1840, coral #ff8a5b): main #43275a (H 273, S 57, B 35); light #BAA2CF; dark #1A0F22 (the ink on
-  light panels and the deepest shadow); ground already tinted (good). The golden partner of aubergine is gold H 50 (#F2DC69), not coral. Keep
-  coral as the lead (identity) and use gold only as a rare second highlight (2 % or less), for example the payoff number. Coral on the ground key
-  6.8:1.
-- **Tech, Copper night** (#1a0f0a -> #2e1b12, mint #5ee6c0): copper #C46A3C (H 20) and mint (H 163) are already 143 degrees apart, the golden
-  pair. Add copper light #CFAA98 for lit metal faces, copper dark #4B2817 for shadows, and mint dark #245849 for screen grounds; mint stays at
-  10 % or less as the only lead. Mint on the ground 10.6:1.
-- **Turns Out, Burgundy theatre** (#2a0b12 -> #45131f, gold #f7c873, mint #9ed0c5): main #5E1E2C (H 347); light #CF99A5 (stage-curtain
-  highlights); dark #240B11; gold light #F7E5C5 for paper and costumes. The golden partners (blue H 209, green H 124) would break the warm
-  theatre look, so keep gold as the lead and use the ladders only. Gold on the ground 9.9:1.
-Next: a builder can apply G41-1 to G41-4 in the next reel per channel without a new look decision (same hues). HARMONY H1-H6 should be re-run on
-the first draft.
+## Per-channel OPTION for the next draft (not a change)
+The client reversed the A/B/C look reset on 11 Dec: every reel keeps its own colours (design/owner-handover-current.md section 0). Below, G41 is
+applied to each channel's CURRENT palette (rules-web.md W-F, rules-tech.md T1 and L5, rules-c3.md C1; design/colour-system.md section 4). Hues are
+unchanged; G41 only adds ladders, tinted neutrals and the area budget. A builder may try it in the next draft; the reviewer and HARMONY judge it.
+Swatches: swatches-g41-per-channel.png.
+- **Web** (slate ground #0d0f14 / #1a1d23, focus blue #5d98f0 for the fix, sand #e0c6a3 for the hero material, terracotta #b35f48 for the problem):
+  - It already follows G41 in part. Blue (H 216) and terracotta (H 13) are about 157 degrees apart, close to the golden angle, and the slate ground
+    carries blue's hue (H 220).
+  - Option:
+    - blue light #B8CEF0 for selection fills and the fix's wash
+    - blue dark #243A5C for panels under the focus ring and for ink on sand (7.0:1)
+    - sand dark #564C3F for the hero's shadow side
+    - terracotta dark #44241B for the fault's shadow
+    - area budget: blue and terracotta together 10 % or less of the frame, sand the large material, slate 55-65 %
+- **Tech** (graphite #131414 to #252727, signal green #62d286, brass #c9a476, tally red #da6155; caption key word blue #4a8cff stays as L5):
+  - Green (H 139) and tally red (H 5) are about 134 degrees apart, a golden pair already.
+  - Option:
+    - tint the graphite toward green (edge #141716, key #1f2422; saturation about 12 %, inside T1's 15 %) instead of a neutral H 180 grey
+    - green light #A7D1B4 and green dark #265033 for screen grounds and OK badges
+    - brass light #CCBEAC for lit metal faces, brass dark #4D3F2D for metal shadows
+    - green 10 % or less; red only on a fault
+- **Turns Out** (paper #ECE7DD, ink #17150F, fault vermilion #D93A22, fix cobalt #2348E0):
+  - Vermilion (H 8) and cobalt (H 228) are 140 degrees apart, a golden pair, and the ink is already warm-tinted (H 45), as G41-2 wants.
+  - Option:
+    - cobalt light #98A6E0 for the fix's wash under the pencil line, cobalt dark #0E1C56 for fix text (13:1 on paper)
+    - vermilion light #D99C93 for the fault's wash, vermilion dark #53160D for its shadow
+    - paper stays the 60 % ground; each accent 10 % or less
+In short: our three palettes already pair their two accents near the golden angle. What G41 adds is the light and dark ladder (S x 0.382,
+B x 0.382) for washes, shadows and ink, and a hard area budget, which gives depth without new hues and without glow.

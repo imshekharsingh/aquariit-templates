@@ -624,7 +624,13 @@ Anchors: Ref 42 = 9, Ref 43 = 9 (client), lazy-v3 = 8. Full grades, sheets, fram
 - **Ref 41 "Golden color ratio"** (@niki.aroca, 28.3 s): feel 7/10; the colour definition the client asked for. From main #24B3A7 (H 175, S 80,
   B 70): accent = hue - 137.5 degrees with B to 95 (#F2AA30); light = S x 0.382 (#8FCFC9); dark = B x 0.382 (#0E4440, also the text ink); ground
   #111B1A tinted with the main hue; accent only on the one button. Rules G41-1..4: four roles from one main by fixed ratios, tinted neutrals, an
-  area budget (accent 10 % or less), depth from value steps and a main-to-light gradient (glow only as Ref 42's radial lift). Per-channel proposal
-  keeping the client's looks: web Aubergine glow gets ladders #BAA2CF / #1A0F22 and a rare golden-partner gold #F2DC69 beside coral; tech Copper
-  night is already a golden pair (copper H 20 / mint H 163) and gets #CFAA98 / #4B2817 / #245849; Turns Out Burgundy keeps gold and gets
-  #CF99A5 / #240B11 / #F7E5C5 (swatches: review/refs/ref-41/swatches-g41-per-channel.png).
+  area budget (accent 10 % or less), depth from value steps and a main-to-light gradient (glow only as Ref 42's radial lift). OPTION for the next draft, not a change (the client reversed the A/B/C look reset on 11 Dec; every reel keeps its own colours): G41 applied
+  to each channel's CURRENT palette. **Web** (slate #1a1d23, focus blue #5d98f0, sand #e0c6a3, terracotta #b35f48): blue H 216 and terracotta
+  H 13 are already about 157 degrees apart and the slate is already tinted with blue's hue. Add blue light #B8CEF0 (selection fills), blue dark
+  #243A5C (panels under focus; ink on sand 7.0:1), sand dark #564C3F and terracotta dark #44241B for shadows; blue 10 % or less of the frame.
+  **Tech** (graphite #131414-#252727, signal green #62d286, brass #c9a476, tally red #da6155): red H 5 is green's golden partner (H 2).
+  Option: tint the graphite toward green (#141716 to #1f2422, saturation about 12 %, inside T1's 15 %); add green light #A7D1B4, green dark
+  #265033 (screen grounds, OK badges), brass light #CCBEAC and brass dark #4D3F2D. **Turns Out** (paper #ECE7DD, ink #17150F, vermilion
+  #D93A22, cobalt #2348E0): vermilion H 8 and cobalt H 228 are already a golden pair, and the ink is already warm-tinted. Add cobalt light
+  #98A6E0 (fix wash), cobalt dark #0E1C56 (13:1 on paper), vermilion light #D99C93 (fault wash) and vermilion dark #53160D (swatches:
+  review/refs/ref-41/swatches-g41-per-channel.png).
