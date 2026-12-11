@@ -111,7 +111,8 @@ var PF = (function(){
       if (vis != null) { e.style.visibility = 'visible'; e.__pfv = 1; e.style.opacity = (vis * op).toFixed(3); e.__pfo = e.style.opacity; }
       else { if (e.__pfv) { e.style.visibility = ''; e.__pfv = 0; }   // the dissolve is over: hand visibility back to the scene (it stayed on before: a hidden copy showed for the rest of the reel)
         if (op < 1) { var base = e.style.opacity === e.__pfo || e.style.opacity === '' ? 1 : +e.style.opacity; e.style.opacity = (base * op).toFixed(3); e.__pfo = e.style.opacity; }
-        else if (e.__pfo != null && e.style.opacity === e.__pfo) { e.style.opacity = ''; e.__pfo = null; } }
+        else if (e.__pfo != null) { var end = 0; L.forEach(function(x){ if (t >= x.t + x.d) end = Math.max(end, x.t + x.d); });   // 11 Dec (web 66 client D2 flicker): clear only right after a dissolve ends;
+          if (e.style.opacity === e.__pfo && e.__pfo !== '1' && t - end < .1) e.style.opacity = ''; e.__pfo = null; } }   // '1' is left alone: a scene that writes its own 1 lost the element to its CSS 0   // a later frame whose own opacity happened to equal the stale value was wiped to the CSS 0 (one-frame vanish)
       e.style.translate = ty ? '0 ' + ty.toFixed(2) + 'px' : ''; });
     window.PF_T = t; }
   function problems(){ var out = WARN.slice(), ev = SOFT.map(function(x){ return x.t; }).sort(function(a, b){ return a - b; });
