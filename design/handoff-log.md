@@ -3681,3 +3681,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - Turns Out last-step back to draft #5 colours (builder, new account)
 - Client on #7: "Not yet: Colour is still not right, we need to continue with what we had on it, not any from A or B or C". Scene and config restored from the #5 commit; PREFLIGHT-ALL PASS de2f01cc (= draft #5's DRAFT: PASS); review gate passes locally. No new draft. CLIENT D7 + LOCKED written.
 - Lesson: a client "Good" on a draft covers its colours too; a new palette on a Good reel needs the client to see it beside the Good draft before any build.
+
+## 11 Dec 2026 - client reverses the look reset (owner chat session_01YGjqKKCncDTZaYfXzTnxw4)
+- last-step, popcorn, tap-pay back to their own colours; starter-default job stopped unpushed; phone-tilt and 66-focus builders started on client YES. Lesson: never recolour a draft the client already said Good to (ground rule 1); a palette choice on a board is not a Good on a moving reel.
