@@ -3,10 +3,11 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft #2 in the app (run 48760529038, PASS e23dda71; postOn 2026-12-12, hidden): waiting for the owner chat's grade and the client (Good / Not yet).
-NEXT: owner chat: grade draft #2; client reacts. Open before the render: N14 +7.7 dB (web hard FAIL on the final; muting ticks did not move it) and the flaky TEXT CLEAR on the card corners.
+STEP: draft #2 Not yet (client D2, 11 Dec). Owner chat (session_01AYvWRhykdyMDYDGccKVe5a) asks for draft #3 applying it; waiting for its yes on the cost before building.
+NEXT: builder: on the owner chat's yes, apply CLIENT D2 (flickers, fonts and edges, elements that draw themselves, eased entrances), ONE draft #3 into the app, stop (2nd round: stop after #3).
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
+- DRAFT #2 (11 Dec, Feedback #13): Not yet: Fix flickers / What's wrong with fonts and the finish at the edges? / Detailing on the elements? They should be drawn and come alive as we move through the video, that kind of detailing is missing. / Animation needs good improvement here
 CURRENT DRAFT: #2
 ## LOCKED
 - 1. Script (owner chat OK 11 Dec; draft 4 wording OK 11 Dec 09:31 UTC: line 2 shorter, "Now" opens line 5): "Tap any button, and a ring sticks around it. The ring shows when the button has focus, and taps give focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Now taps stay clean, and Tab gets the ring."
@@ -17,6 +18,7 @@ CURRENT DRAFT: #2
 - 6. Cause, travel, reaction on every line (ground rule 3); the direction card's table.
 - 7. The last frame equals frame 0 (loop).
 - 8. Nothing flying passes over text (point 21); every label 18 css px+ (36 px at 1080).
+- CLIENT D2: no flicker anywhere; fonts crisp at phone size with clean finished edges (no soft or clipped glyphs, clean card corners); each element draws itself on its spoken word and comes alive through the reel (no element appears whole); every entrance has ease and overshoot, cause -> travel -> reaction per line.
 
 ## Draft 4 prep (builder session_01AYvWRkge5XRepJmyzqZ2Qv, 11 Dec)
 - Voice check runs 48754040490 and 48754463864, alone, speed 1.0: "Tap any button, and a ring sticks around it." 2.70 s 3.33 w/s | "The ring shows when the button has focus, and taps give focus." 3.64 s 3.30 | "Delete the ring, and keyboard users get lost." 2.75 s 2.91 | "Change focus to focus visible." 2.06 s 2.43 | "Taps stay clean, and Tab gets the ring." 2.56 s 3.12 (4.40 in draft 3's mix) | "Now taps stay clean, and Tab gets the ring." 2.86 s 3.15 (3.95 in draft 2). All words heard right.
