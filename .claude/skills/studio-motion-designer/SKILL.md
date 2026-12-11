@@ -84,11 +84,15 @@ Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this 
 - [ ] ALIVE DEFAULTS: every object through `PA.alive`; `PK_PROBLEMS` (with `PA.problems()`) is `[]`; alive checklist ticked (design/builder-brief.md); HOLD LIFE and REACT read (scripts/qa/alive.py).
 - [ ] LOCKED: n of n hold.
 
+## ShotCraft recipes (11 Dec 2026; scripts/kit/shotcraft.js `SC`, credit scripts/kit/NOTICE-shotcraft.md)
+When a beat needs weight, rhythm or an arrival cue, start from a recipe, then show the before/after on your own draft: `SC.deal`/`SC.cues` (a rhythm that speeds up, not even gaps), `SC.rowEmbed` (rows lay flat, accent seam), `SC.downgrade` (strike, then the new value springs once), `SC.anticipate` + `SC.press` (breath before and weight after a big move), `SC.fan`, `SC.fill`, `SC.pop` (small parts only), `SC.floatDrop`, `SC.lockup` (end card), `SC.plunge` (into the next), `SC.spot`. Proven so far: deal, rowEmbed, downgrade (review/kit/shotcraft/). One big recipe per reel (plunge, deal): the calm rules (CALM-1..8) still apply.
+
 ## Faults booked to this stage
 FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast", "jumps", "pops", "sits still"; a payoff that draws late
 (10 Dec tech tick, render 2); a caption that appears as a block.
 
 ## Changelog
+- v5 11 Dec 2026: ShotCraft recipes (13, scripts/kit/shotcraft.js), three proven by before/after.
 - v4 11 Dec 2026 (studio daily): fade every looping idle move to 0 at its wrap (u = t mod period; strength x smoothstep(min(u, period - u) / 0.3)), never a bare modulo (a kit `PA.loop` is queued: tilt draft 4 jumped at the wrap, bar 83); no idle scale or sway on a parent in a close-up of its child; tech scene changes are moves, never fades (T3b; HDMI tag cross-fades); draw the hero's detail as it arrives (anchor G5); figures walk with alternating legs (bar 84). HOLD LIFE calibration now runs in npm run check (bar 82).
 - v3 11 Dec 2026: ALIVE DEFAULTS (D1-D4, `PA.*`, scripts/kit/alive.js), bar points 79-81, the alive checks (scripts/qa/alive.py), from the client note "the detailing is an initial miss" and the popcorn draft that passed every check.
 - v2 10 Dec 2026: no object static across the reel (idle life on every object, every hold; 3+ detail motions on the hero; light follows motion), from the client note on the tech v1 final.
