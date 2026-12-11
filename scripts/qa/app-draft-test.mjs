@@ -23,7 +23,15 @@ ok('Today lists a reel whose newest draft has no reaction', /function dPending\(
 ok('the notification switch is listed', /\['draft', 'A draft video is waiting/.test(html));
 
 let DatabaseSync;
-try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('APP DRAFT TEST: worker part skipped (no node:sqlite)'); console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0); }
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('APP DRAFT TEST: worker part skipped (no node:sqlite)'); const gr = async (b, h = { 'X-Stage-Key': 'test-key' }) => { const r = await worker.fetch(new Request('https://t/api/drafts/grade', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(b) }), env, ctx); return { s: r.status, j: await r.json().catch(() => ({})) }; };
+ok('a grade without the key is refused', (await gr({ reel: 'showreel-t-one', n: 2, score: '60/78', verdict: 'x' }, {})).s === 401);
+ok('a grade for a draft that is not there is refused', (await gr({ reel: 'showreel-t-one', n: 9, score: '60/78', verdict: 'x' })).s === 404);
+ok('a grade needs a score and a verdict', (await gr({ reel: 'showreel-t-one', n: 2, score: '60/78' })).s === 400);
+ok('a grade is stored', (await gr({ reel: 'showreel-t-one', n: 2, score: '61/78', verdict: 'Alive but the number is small', weak: ['a', 'b', 'c', 'd'], sections: ['Core 8/10'] })).s === 200);
+l = await (await get('/api/drafts?reel=showreel-t-one')).json();
+ok('the list carries the grade on its draft (three weaknesses at most), none on the other', l.drafts[0].grade.score === '61/78' && l.drafts[0].grade.weak.length === 3 && !l.drafts[1].grade);
+ok('the page shows the grade under the video', /d\.grade/.test(html) && /'Grade ' \+ d\.grade\.score/.test(html));
+console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0); }
 const { default: worker } = await import('../../src/worker.js');
 const sql = new DatabaseSync(':memory:');
 const stmt = (q) => { let x = []; const o = { bind(...v) { x = v; return o; }, async run() { const r = sql.prepare(q).run(...x); return { meta: { changes: Number(r.changes) } }; },

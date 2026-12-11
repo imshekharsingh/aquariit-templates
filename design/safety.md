@@ -61,7 +61,7 @@ overlays, our type and sound). This overrides "Images: code only" for these two 
   Openverse with licence cc0/pdm), and CC BY (credit in the caption's sources line). Never non-commercial (NC), no-derivatives (ND),
   "editorial use only", stock-site watermarks, or anything taken from another creator's reel or video. Output QA LICENCE checks it.
 - Real media is a raw ingredient, always reframed and animated into our own design; never re-post someone's reel or a recognisable edit.
-- Tech: real photos of generic gadgets and parts; product marketing photos and trade dress stay out; real logos only under item 7's exception (25 Nov 2026).
+- Tech (client, 11 Dec 2026: free-licence real photos may be used for its objects, alongside drawn ones; CC0 / public domain, licence per file in sources.json, as in the list above): real photos of generic gadgets and parts; product marketing photos and trade dress stay out; real logos only under item 7's exception (25 Nov 2026).
 - No identifiable private people; historical figures only under the Turns Out exception.
 - GitHub does the fetching and processing: the session writes search terms or file URLs into the config; the "Media" workflow (Openverse /
   Wikimedia / NASA / LoC APIs, no keys) downloads, checks the licence, cuts/resizes, stores in R2 and the render pulls it. Sessions do not
