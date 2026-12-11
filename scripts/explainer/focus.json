@@ -1,0 +1,208 @@
+{
+ "name": "showreel-66-focus",
+ "seek": "scripts/explainer/focus.html",
+ "style": "one connected scene (floor: 65-lazy-v3): a shop card with a big sand \"Add to bag\" button; every tap leaves a terracotta ring stuck on it; the code card grows out of the button, a dot travels code -> ring and finger -> \":focus\" -> ring; \"Delete\": the outline line is struck and the ring unwinds, the card folds into a chip and the Tab key unfolds out of it, a \"?\" hops stop to stop with no ring; \"-visible\" is typed in focus blue and flies into the button; after: a tap leaves it clean, Tab walks a blue ring along the card; direction card review/web/showreel-66-focus.direction.md",
+ "dur": 19.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.2,
+ "palette": "black",
+ "voice": {
+  "text": "Tap a button, and a ring sticks to it. The site draws that ring when the button has focus, and a tap gives it focus. Delete the ring, and keyboard users get lost. Change focus to focus visible in your CSS. Now taps stay clean, and Tab gets the ring.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.6
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    38,
+    300,
+    502,
+    668
+   ],
+   "subject": [
+    38,
+    300,
+    502,
+    668
+   ],
+   "from": 0.3,
+   "to": 2
+  },
+  "mute": {
+   "before": {
+    "say": "sticks"
+   },
+   "after": {
+    "say": "clean"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0a0c11",
+    "#1d232c",
+    "#141820"
+   ],
+   "lead": "#5d98f0",
+   "support": [
+    "#e3c8a3",
+    "#d3b48b",
+    "#f0dcbf"
+   ],
+   "alert": "#b35f48",
+   "ink": [
+    "#f2eee6",
+    "#aeb3bb"
+   ]
+  }
+ },
+ "caption": "Why does a ring appear when you tap a button? 🔘 You tap, and an outline sticks around it, tap after tap.\n\nThe site styled its focus ring with :focus, and a tap gives the button focus. Deleting the outline is worse: people who move with the keyboard (Tab) can no longer see where they are.\n\nThe fix is one word in the selector:\n\nbutton:focus-visible { outline: 4px solid; }\n\nThe browser then shows the ring when it helps, such as when you move with Tab, and usually not when you click or tap a button (MDN).\n\nSupport (MDN): Chrome 86, Firefox 85, Safari 15.4.\n\n💾 Save this for your next button, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
+ "keywords": [
+  "focus-visible",
+  "CSS focus ring",
+  "outline none accessibility",
+  "button focus outline",
+  "keyboard navigation",
+  "CSS tips",
+  "web accessibility"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#webaccessibility",
+  "#uidesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
+   "note": "MDN :focus-visible (page source mdn/content, read 11 Dec 2026): applies while an element matches :focus and the UA determines via heuristics that focus should be made evident; when a button is clicked using a pointing device, the focus is generally not visually indicated; removing focus styles makes keyboard navigation inaccessible for sighted users"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/selectors/focus-visible.json",
+   "note": "MDN BCD css.selectors.focus-visible: Chrome 86, Firefox 85, Safari 15.4 (read 11 Dec 2026)"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 19.4,
+  "beats": [
+   [
+    0,
+    2.5480400000000003,
+    "stuck ring"
+   ],
+   [
+    2.5480400000000003,
+    7.083839999999999,
+    "why: focus"
+   ],
+   [
+    7.083839999999999,
+    10.001319999999996,
+    "deleted: lost"
+   ],
+   [
+    10.001319999999996,
+    12.583939999999997,
+    "fix"
+   ],
+   [
+    12.583939999999997,
+    19.4,
+    "payoff"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.5480400000000003
+   ],
+   [
+    2.5480400000000003,
+    7.083839999999999
+   ],
+   [
+    7.083839999999999,
+    10.001319999999996
+   ],
+   [
+    10.001319999999996,
+    12.583939999999997
+   ],
+   [
+    12.583939999999997,
+    18.799999999999997
+   ],
+   [
+    18.799999999999997,
+    19.4,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.44804,
+    3.2480400000000005,
+    "camera"
+   ],
+   [
+    2.59804,
+    3.34804,
+    "code"
+   ],
+   [
+    7.483839999999999,
+    8.283839999999998,
+    "camera"
+   ],
+   [
+    7.433839999999998,
+    8.033839999999998,
+    "code"
+   ],
+   [
+    7.783839999999999,
+    8.333839999999999,
+    "key"
+   ],
+   [
+    10.051319999999997,
+    10.751319999999996,
+    "code"
+   ],
+   [
+    11.891649999999997,
+    12.641649999999997,
+    "dot"
+   ],
+   [
+    12.483939999999997,
+    13.183939999999996,
+    "camera"
+   ],
+   [
+    12.533939999999996,
+    13.133939999999996,
+    "code"
+   ],
+   [
+    13.083939999999997,
+    13.633939999999997,
+    "key"
+   ],
+   [
+    18.799999999999997,
+    19.4,
+    "camera"
+   ]
+  ]
+ }
+}

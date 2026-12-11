@@ -5468,5 +5468,55 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-66-focus": {
+  "channel": "web",
+  "postOn": "2026-12-11",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "about": "Why does a ring appear when you tap a button? The site styled its focus ring with :focus; change it to :focus-visible and taps stay clean while Tab still shows the ring.",
+  "caption": "Why does a ring appear when you tap a button? 🔘 You tap, and an outline sticks around it, tap after tap.\n\nThe site styled its focus ring with :focus, and a tap gives the button focus. Deleting the outline is worse: people who move with the keyboard (Tab) can no longer see where they are.\n\nThe fix is one word in the selector:\n\nbutton:focus-visible { outline: 4px solid; }\n\nThe browser then shows the ring when it helps, such as when you move with Tab, and usually not when you click or tap a button (MDN).\n\nSupport (MDN): Chrome 86, Firefox 85, Safari 15.4.\n\n💾 Save this for your next button, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
+  "concept": "one shop card, one sand \"Add to bag\" button: a tap leaves a terracotta ring stuck; deleting it strands a keyboard user; -visible flies into the button and Tab walks a blue ring (cause, travel, reaction per line; floor 65-lazy-v3)",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why the",
+    "ring?"
+   ],
+   "t": 1.2
+  },
+  "experiment": {
+   "id": "web-reach-rules",
+   "change": "hero object designed first (points 75-78) and a script-and-shot table (points 70-74)",
+   "vs": "showreel-65-lazy-v3"
+  },
+  "hashtags": [
+   "#csstips",
+   "#css",
+   "#webaccessibility",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "focus-visible",
+   "CSS focus ring",
+   "outline none accessibility",
+   "button focus outline",
+   "keyboard navigation",
+   "CSS tips"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a big sand Add to bag button on a shop card whose focus ring sticks after every tap, then walks with Tab only",
+   "hookType": "question",
+   "lengthS": 19.4,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "hidden": true
  }
 }
