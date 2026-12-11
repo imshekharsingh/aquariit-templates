@@ -1,11 +1,11 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #3 in the app (CI run 48754651528, DRAFT: PASS 2bc4fac9); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
-NEXT: owner chat grades draft #3, the client reacts, the owner chat starts the critic and dispatches the one render.
+STEP: draft #4 in the app (CI run 48756455524, DRAFT: PASS 98e6270d); STOPPED for the owner chat's decision and the client's reaction (11 Dec).
+NEXT: owner chat decides on draft #4 (commits its draft.md 98e6270d), the client reacts, the critic, the one render.
 TRIED AND REJECTED: voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
-CURRENT DRAFT: #3
+CURRENT DRAFT: #4
 - DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
 ## LOCKED
 - 1. Hook "Why do you end up buying the large popcorn?", not the week plan's "always pick the medium" (owner chat 11 Dec: the facts beat the week-plan wording).
@@ -86,3 +86,4 @@ Draft #2's draft.md (7871050e) could not be fetched: the artifact storage host i
 Draft #3 (CI run 48754651528, branch claude/c3-popcorn-decoy-d3b): DRAFT: PASS 2bc4fac9. PACE 2.68 words/s, ENDING 17.2 s (1.4 s tail), FILL 92 %, ELEMENTS longest gap 0.9 s; WARN LICENCE, FLICKER (camera moves), N4. "draft #3 of showreel-c3-popcorn-decoy is in the app".
 review/c3/showreel-c3-popcorn-decoy.draft.md is still the Draft 3 (CI) file dbdba385: this session cannot fetch run artifacts (storage host refused), so the 2bc4fac9 draft.md must be committed by a session that can (the render gate needs it).
 Local 3 fps sheet review/c3/showreel-c3-popcorn-decoy.d3-3fps.jpg and key stills d3-key-1.6.jpg (the lift and spill) / d3-key-13.jpg (the walk), on simulated voice timing.
+Draft #4 (CI run 48756455524, branch claude/c3-popcorn-decoy-d4): DRAFT: PASS 98e6270d. PACE 2.68 words/s, FILL 91 %, ELEMENTS longest gap 1.0 s; WARN LICENCE, FLICKER (camera moves), N4. "draft #4 of showreel-c3-popcorn-decoy is in the app". Key stills (local, simulated voice timing): d4-key-1.6.jpg (the taker's tub beside the head, gripping hands), d4-key-14.2.jpg (the crowd at the large holding tubs). draft.md 98e6270d to be committed by the owner chat (this session cannot fetch run artifacts).
