@@ -3,13 +3,13 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft #10 dispatched to CI (owner chat: draft #9 graded 68/81 gut 7, client YES, cap $23): the tap ring on the wide button no longer runs off the frame, the key and pills carry their label from 30 % of their growth (no empty shells), the loop folds one element at a time (row and key, code card, headline swap, ring), a 1.2 % creep and a light sweep keep line 5 alive. Stills: review/web/d10-stills/.
-NEXT: owner chat checks draft #9; the client reacts. Builder stopped; no render.
+STEP: draft #10 is in the app (Draft run 48834370919, DRAFT: PASS f981521e; FLICKER WARN unchanged from #9: 1.93 s 6.5, 3.17 s 5.3, 4.37 s 4.6, 9.30-9.57 s, report-only). Waiting for the owner chat's check and the client.
+NEXT: owner chat checks draft #10; the client reacts. Builder stopped; no render.
 TRIED AND REJECTED: a hand or finger of any kind (client, Feedback #14: "If you cannot draw a hand properly, why did we not continue with something better?"; draft #5 uses a press mark) | 8 px (16 px at 1080) ring and heavy glows (client, 11 Dec evening: cleaner thin edges, no heavy masses; draft #5 ring is a 1.3 px hairline with a 0.7 px echo) | a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 - DRAFT #2 (11 Dec, Feedback #13): Not yet: Fix flickers / What's wrong with fonts and the finish at the edges? / Detailing on the elements? They should be drawn and come alive as we move through the video, that kind of detailing is missing. / Animation needs good improvement here
 - DRAFT #4 (11 Dec, Feedback #14): Not yet: Why label character fonts are not clean? Why do elements not start flowing in and start building to a state where we start explaining the issue? Isn't the detail we discussed about in lazy reel? If you cannot draw a hand properly, why did we not continue with something better? Edges do not have clean finish.
-CURRENT DRAFT: #9 (draft #10 in progress)
+CURRENT DRAFT: #10
 ## LOCKED
 - 1. Script (owner chat OK 11 Dec; draft 4 wording OK 11 Dec 09:31 UTC: line 2 shorter, "Now" opens line 5): "Tap any button, and a ring sticks around it. The ring shows when the button has focus, and taps give focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Now taps stay clean, and Tab gets the ring."
 - 2. Hero: the big sand "Add to bag" button with its stuck ring, problem visible on frame 0 (owner chat 11 Dec).
