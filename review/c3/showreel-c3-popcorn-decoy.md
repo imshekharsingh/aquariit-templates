@@ -1,8 +1,8 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-12 postAt 14:00 IST)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: built (scene scripts/channel3/popcorn-decoy.html, config scripts/channel3/popcorn-decoy.json, direction card review/c3/showreel-c3-popcorn-decoy.direction.md); local draft PARTIAL 5c81d431 (no FAIL); real-voice Draft #1 dispatched (11 Dec).
-NEXT: Draft #1 into the app, message the owner chat, STOP (studio-draft-check); the owner chat grades, the client reacts, the owner chat dispatches the one render.
+STEP: Draft 3 dispatched (owner chat GO 11 Dec: speed 1.0, starts re-pinned from Draft 1, no change to words or picture; no Draft 4).
+NEXT: on PASS: draft into the app, tell the owner chat, STOP; on FAIL: stop and send the owner chat the exact numbers.
 TRIED AND REJECTED: hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -43,3 +43,4 @@ Local draft (fake voice): DRAFT: PARTIAL 5c81d431, no FAIL (FILL fixed by the ba
 LOCKED: 6 of 6 hold.
 Draft #1 (CI run 48745269583, commit 809580a): DRAFT: FAIL 4b535b68 on PACE only: pauses 1.74 / 1.00 / 1.46 / 1.20 s (first over the 1.2 cap; the last on the limit); 46 words in 17.8 s = 2.58 words/s; sentences 4.09 / 3.49 / 3.52 / 3.77 / 3.74 words/s. Every other check PASS (STRAY, ENDING 1.4 s tail, LOUD -14.0 / -2.5 dBTP, SOUND, EDGES, HARMONY H4 0.80, POP, VARIETY, NUMBERS, DEAD, FILL 91 %, ELEMENTS, N5, N7); WARN LICENCE, FLICKER (camera moves), N14 +6.7 dB, N4.
 Retry (the one allowed): voice speed 0.95 (no word changed: slower speech keeps the overall rate near 2.6 with pauses inside their caps with 0.1 s margin), voice.at [0.3, 3.35, 7.1, 11.15, 15.3] from Draft 1's measured lines (planned pauses about 1.05 / 1.05 / 1.45 payoff / 1.05 s, last word about 17.7 s), DUR 19.1. Picture: the ticket now rises out of the counter in front of the medium (it slid in past the right edge: SAFE ZONE at 16.0 s), headlines leave downward (one lifted above y 250 at 18.5 s). Local stills: SAFE ZONE ok, OVERLAP none, BAND clear.
+Owner chat 11 Dec: GO for Draft 3 as proposed (speed 1.0, voice.at [0.3, 3.25, 6.95, 10.9, 14.95], DUR 18.6); script unchanged, no 6th sentence; if PACE fails again, stop, no Draft 4.
