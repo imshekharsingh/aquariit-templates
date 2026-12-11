@@ -1333,7 +1333,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
-    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(1, '#0c0805'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(.8, '#0d0905'); bg.addColorStop(1, '#050301'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
     var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(242,184,102,0.15)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960);
     // the back layer: a faint floor line grid that slides with the camera at 0.4 (depth on every pan)
