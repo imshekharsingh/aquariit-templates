@@ -104,7 +104,7 @@ ENHANCE: next tech reel, one 15-25 deg turn of the hero between chapters (L3b), 
 LOCKED: 6 of 6 hold (1 facts and the unlabelled cable never failing; 2 script and voice af_heart 1.0, word count note above; 3 HTML seek, noGpu,
 grade only; 4 style frame and opening, captions top y 71 %, strike on "ten" 3.43 s, rib texture, contact shadows; 5 light label #f2f3f1 to #dfe3e1,
 dark ink, green ticks, 2-layer shadow; 6 green #72cf8e and red #d56b5f in the scene).
-CRITIC (draft 2, 11 Dec): DRAFT REVIEW: FIX (6 items). The client is most likely to react to the end: both tags piled on the lower cable at 15.5 s.
+Critic verdict (draft 2, 11 Dec): DRAFT REVIEW: FIX (6 items). The client is most likely to react to the end: both tags piled on the lower cable at 15.5 s.
 The final review follows the one render; CRITIC: READY is written only there.
 
 ## BUILDER, critic draft 2 fixes into draft 3 (11 Dec; owner chat GO: one draft 3 carries the row-wipe fix and every critic fix)
@@ -145,4 +145,42 @@ Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE o
   12 / 7 css (about 5 s period) on the three parallax layers: continuity 42 % -> 58 %; the dropped $40 tag lands 28 css lower (clear of the caption).
 - Local: FLICKER A-B-A max 0.86, jump max 2.41; flash band/foot 0 px, whole max 1062 px at 15.80 s (declared loop); TEXT CLEAR ok; Output QA
   preview 8 pass / 0 fail (LOOK WARN grey 19 %, LICENCE WARN).
+
+## DRAFT 6 (CI run 48700587109 @67f152f): DRAFT: PASS 29ab26cd (the final scene)
+- PACE pauses 1.10 / 1.50 (40 words, 2.67 w/s), ENDING 1.4 s, HARMONY H4 0.69 / H2 p99 0.14, FLICKER PASS (A-B-A max 2.97, jump max 4.81),
+  POP, DEAD, VARIETY, EDGES, NUMBERS, SOUND, LOUD -14.0 LUFS / -2.7 dBTP, N7 0.50 s, N14 -13 ms. WARN: LICENCE, N4, N5.
+- Flash (owner chat method, 270x480 grey, 30 fps): band/foot max 2 px; whole max 1066 px at 15.80 s and 973 px at 15.87 s (declared loop).
+- TEXT CLEAR is flaky on this unchanged scene (passed 1 of 3 runs on this fingerprint, 5 of 14 across variants; hits on coil and tag edges, label
+  "text"); owner chat ruling B: a narrow qa.textclear_ok waiver written by the owner chat (evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg,
+  todo C in design/todo.md); the critic confirms those windows are clean on the final render.
+
+## Mandatory Gate (builder, 11 Dec, draft 6 scene)
+1. Topic: PASS: HDMI cable label vs price (concept review/tech/showreel-tech-hdmi-price.concept.md, SCOUT: DONE 10 Dec); not a repeat in captions.json
+2. Frame 0: PASS: SUBJECT FILL: 71% at frame 0; HOOK: clear of the subject; both cables mid-drop with $4 / $40 tags readable, "10x" built, leads unrolling
+3. Safe zone: PASS: SAFE ZONE: ok (stills.mjs, 33 moments); EDGES PASS (draft 6)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; TEXT FIT: all text inside its box; TEXT CLEAR: see the owner chat waiver line
+5. Motion: PASS: STATIC STRETCH: none (least change 0.6 at 4 s, median 2.7); EMPTY FRAMES: none; draft 6 DEAD PASS, POP PASS, FLICKER PASS, VARIETY PASS
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line; each word rises in at its spoken onset; key words "ten" red, "certified" / "scan" green
+7. Voice: PASS: 3 sentences, 40 words, voice.at [0.5, 5.58, 11.55], last word 15.0 s in a 16.45 s reel (draft 6 PACE PASS, ENDING 1.4 s): fits
+8. Sound: PASS: draft 6 SOUND PASS (18 element sounds), LOUD -14.0 LUFS, true peak -2.7 dBTP; ELEMENT SOUND: 100 of 103 animated elements have a cue (97%): ok
+9. Payoff: PASS: the light scan panel with Nordcable / NC-UHS2 / 2 m ticked, the $40 tag dropped, "Check the LABEL." held to about 15.65 s; last frame = frame 0
+10. Facts: PASS: HDMI.org / HDMI Forum (read 10 Dec 2026): certified Ultra High Speed tested for 4K at 120; label on the package, scannable (brand, model, length); prices, cables and Nordcable drawn examples ("EXAMPLE PRICES" on screen); nothing from the DO NOT SAY list
+11. Post data: PASS: captions.json entry showreel-tech-hdmi-price: channel tech, postOn 2026-12-11, postAt 14:00, hidden true; 7 keywords, 5 hashtags, sources line in the caption
+12. Review file: PASS: this file: items 1-11 and 14-17 PASS with pasted lines; direction card with STILLS CHECK: APPROVED; LOCKED 6 of 6; TEXT CLEAR waiver by the owner chat (ruling B)
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 58% (median step 0.6, 6 declared transitions)
+17. Strobes: PASS: FLOW: strobes 0
+
+PREMIUM: animation 7/10 (t 0.0-0.9 leads unroll and the plugs ride out, t 3.4 strike on "ten" then TESTED, t 8.7 the signal head runs coil to plug and the contacts light in turn, t 12.4-13.5 the scan line lights the rows in turn), cleanliness 7.5/10 (t 6.0, 12.2, 14.4: one headline at a time, light label with a 2-layer shadow, $40 tag lands clear; flicker and flash clean on draft 6), premium 7/10 (t 13.75: the light label against graphite reads like a real box label; below mini-ports on angles: no turn of the product, critic d2)
 WAIVED: TEXT CLEAR 0.25-6.0 s (widened by the owner chat after new hits at 3.25-4.25 s followed the tag swing; owner chat 11 Dec: the checker flags the $4/$40 tag edges and coil rib texture with no text within 6 px; it passed 5 of 14 runs on the identical scene; I checked every flagged box on review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; the one real near-miss, EXAMPLE PRICES over the floor reflection at 2.375 s, is fixed in the scene, not waived; critic confirms these windows on the final)
+PREFLIGHT-ALL: PASS b43c5d22 (showreel-tech-hdmi-price, 34 s)
+
+## DRAFT 7 (CI run 48703675549 @b87fa85): DRAFT: PASS b43c5d22 (final: note fix + the owner chat's TEXT CLEAR waiver 0.25-6.0 s)
+- PACE pauses 1.12 / 1.50, ENDING 1.4 s, HARMONY H4 0.69 / H2 p99 0.14, FLICKER PASS (A-B-A max 3.14, jump max 4.78), LOUD -14.0 LUFS / -2.3 dBTP;
+  WARN LICENCE, N4, N5. Flash: band/foot max 2 px; whole max 1065 px at 15.80 s (declared loop).
+- Local: SAFE ZONE ok, OVERLAP none, BAND clear, FLOW 58 %; PREFLIGHT-ALL PASS b43c5d22 (same fingerprint as the draft).
+- For the critic on the final (owner chat condition): TEXT CLEAR cannot see 0.25-6.0 s (waiver); check 0-6 s frame by frame for any real text
+  overlap (headline, captions, tags, EXAMPLE PRICES) and write the result in the critic block. Also confirm at 60 fps: band/foot flash under 100 px.
+GATE: READY TO RENDER b43c5d22 (draft 48703675549 PASS, PREFLIGHT-ALL PASS b43c5d22, review-gate passes locally; render not dispatched by the builder)

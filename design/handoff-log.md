@@ -3426,3 +3426,14 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Lessons: check caption swaps and the last word on the render (blur and the final mix differ from the draft); a soft last word needs a bed dip (bed.dips) under it, not only cues moved off it; the critic's next-reel notes: make the number the biggest thing on screen, light the strips by a physical change, the 0.21 s walk steps are the fastest move.
 - The builder could not write the N2 "GO: owner" line (permission check); the owner chat added it. Cost: not measured in this session (get_session shows no cost field); the owner chat reads the meter.
 
+
+## 11 Dec 2026 - tech hdmi-price: builder, render-ready (GATE: READY TO RENDER b43c5d22)
+- HTML seek scene scripts/explainer/tech-hdmi-price.html (owner chat GO-HTML: every L2 tech reel is a seek scene; capture noGpu, tech grade only).
+  Two drawn HDMI cables ($4 / $40, example prices), 10x the PRICE struck on "ten", TESTED; light ULTRA HIGH SPEED label (owner chat LIGHT-LABEL
+  ruling for HARMONY H4) links to the $4 tag; 4K/120 signal runs both, the unlabelled one ends on "?"; the label morphs into a scan panel
+  (Nordcable / NC-UHS2 / 2 m); the $40 tag drops on "price tag". Style frame 8, opening round 2 8 (owner chat); critic draft 2: FIX (6 items), all done.
+- Drafts: 1 FAIL (PACE, HARMONY, FLICKER), 2 FAIL (FLICKER), 3 FAIL (FLICKER), 4 FAIL (PACE wobble, FLICKER), 5 PASS, 6 PASS, 7 PASS b43c5d22
+  (final). Lessons: keep 0.1 s margin on every PACE limit (the recogniser wobbles 0.1-0.2 s); on a light card, never move text by a sub-pixel
+  rise (1 px snap = jump); a 2 frame light change is a jump on a quiet frame; a thin line moving more than its width a frame flags A-B-A.
+- TEXT CLEAR is flaky on fine rib texture (5 of 14 identical runs passed): owner chat waiver 0.25-6.0 s, todo P1 for the checker; the critic checks 0-6 s
+  by eye on the final. FLOW for tech needs 55 %+: a continuing slow push plus a 12 / 7 css drift on ground and dust (58 %).
