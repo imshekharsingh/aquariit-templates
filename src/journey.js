@@ -282,7 +282,7 @@ export async function journeyApi(env, { captions, postSlot, chOf, uploaded, medi
     for (const k of Object.keys(st)) if (st[k].at) st[k].at = when(st[k].at);
     const cap = hook(m.caption || capR2[name]), con = / · /.test(m.concept || '') ? String(m.concept).split(' · ').pop().split(':')[0].trim() : '';
     const title = (cap || con || short.replace(/-/g, ' ')).slice(0, 90);
-    return { name, ch, day: m.postOn, slot, title, held, override, score: rv.score == null ? null : rv.score, stages: st, state, ver: ver ? verLabel(ver.v, ver.at) : null, live: !!(st.render.live || st.checks.live) };
+    return { name, ch, day: m.postOn, slot, title, held, override, score: rv.score == null ? null : rv.score, stage: m.stage || null, stages: st, state, ver: ver ? verLabel(ver.v, ver.at) : null, live: !!(st.render.live || st.checks.live) };
   }).sort((a, b) => (a.day === b.day ? ['web', 'tech', 'c3'].indexOf(a.ch) - ['web', 'tech', 'c3'].indexOf(b.ch) : a.day < b.day ? 1 : -1));
   return { now: new Date(now).toISOString(), today, github: g.state, warn: warns, reels: out };
 }
