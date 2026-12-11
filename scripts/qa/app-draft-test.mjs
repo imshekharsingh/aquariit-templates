@@ -25,14 +25,22 @@ ok('the notification switch is listed', /\['draft', 'A draft video is waiting/.t
 // STATUS of a draft (12 Dec 2026): Waiting for you / Sent back by owner chat / Replaced by draft #n / Good / Not yet
 const { draftStatus } = new Function(html.slice(a, b) + '; return { draftStatus };')();
 const gd = (n, grade) => ({ reel: 'showreel-x-y', n, grade });
-ok('graded 8/10 or better: Waiting for you', draftStatus(gd(2, { score: '60/78', verdict: 'v', gut: '8/10', status: 'waiting' }), 2, null).t === 'Waiting for you');
+ok('graded 8/10 or better: Waiting for you', draftStatus(gd(2, { score: '60/78', verdict: 'v', gut: '8/10', status: 'waiting' }), 2, null).t === 'Waiting on you');
 const sb = draftStatus(gd(2, { score: '50/78', verdict: 'Flat opening', weak: ['a', 'b'], gut: '6/10', status: 'sent-back' }), 2, null);
-ok('graded below 8: Sent back by owner chat, with the reason and "draft #3 in progress"', sb.t === 'Sent back by owner chat' && /Flat opening/.test(sb.why) && /a · b/.test(sb.why) && sb.next === 'Draft #3 in progress');
+ok('graded below 8: Sent back, draft #n+1 in progress, with the reason and "draft #3 in progress"', sb.t === 'Sent back, draft #3 in progress' && /Flat opening/.test(sb.why) && /a · b/.test(sb.why));
 ok('an old grade with no status is Waiting for you; an ungraded draft is not', draftStatus(gd(1, { score: '60/78', verdict: 'v' }), 1, null).k === 'waiting' && draftStatus(gd(1, null), 1, null).k === 'grading');
 ok('an older draft is Replaced by draft #n, whatever its grade or tap', draftStatus(gd(1, { gut: '9/10', status: 'waiting' }), 3, { v: 'good' }).t === 'Replaced by draft #3');
 ok('the client tap shows as Good / Not yet on the newest draft', draftStatus(gd(2, { status: 'sent-back' }), 2, { v: 'good' }).t === 'Good' && draftStatus(gd(2, { status: 'waiting' }), 2, { v: 'notyet' }).t === 'Not yet');
 ok('the page shows the status under the video, and on the Today Draft step', /var ds = draftStatus\(d, d\.n/.test(html) && /el\('div', 'dstat ' \+ d\.status\.k/.test(html));
 ok('a sent-back draft is not in the "needs you" list', /st\.k === 'waiting' \|\| st\.k === 'grading'/.test(html));
+
+// "WAITING ON YOU" (12 Dec 2026, client: "I should know from the workflow itself, without tapping in"): the bar at the top of Today, the highlighted Draft step, plain words on every row
+ok('an ungraded draft reads "Being graded by owner chat", never blank', draftStatus(gd(4, null), 4, null).t === 'Being graded by owner chat');
+ok('a draft graded 8+ and not tapped is "Waiting on you"; Good / Not yet come from the client tap', draftStatus(gd(4, { gut: '8/10', status: 'waiting' }), 4, null).t === 'Waiting on you' && draftStatus(gd(4, { status: 'waiting' }), 4, { v: 'good' }).t === 'Good');
+ok('the Today top has the Waiting on you bar with its empty line, above the lede', /id="wait-bar"/.test(html) && html.indexOf('id="wait-bar"') < html.indexOf('id="t-sub"') && /Nothing waiting on you/.test(html) && /function waitBar\(/.test(html) && /wfRender\(\)\{ waitBar\(\)/.test(html.replace(/function wfRender\(\)\{/, 'wfRender(){')));
+ok('the bar lists only waiting drafts, one tap opens the reel', /st && st\.k === 'waiting'/.test(html) && /b\.addEventListener\('click', function\(\)\{ openReel\(d\.reel\)/.test(html));
+ok('the Draft step of a waiting reel is highlighted with the words, and a reel with no draft says so', /x\.k === 'draft' && it\.wf\.draft/.test(html) && /el\('em', null, 'Waiting on you'\)/.test(html) && /Draft: not yet/.test(html) && /\.wfs i\.you b/.test(html));
+ok('phone: the bar buttons are 44 px tall and the bar wraps (no fixed width)', /\.waitbar button\{[^}]*min-height:44px/.test(html) && !/\.waitbar\{[^}]*width:\d+px/.test(html));
 
 let DatabaseSync;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('APP DRAFT TEST: worker part skipped (no node:sqlite)'); console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0); }

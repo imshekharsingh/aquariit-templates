@@ -3566,3 +3566,7 @@ Updated design/owner-handover-current.md (live reels and builder ids, probe fix,
 - Push: moved from the upload to the grade and sent only for Waiting for you (one per draft). A draft that is never graded sends no push; the owner chat grades every draft (studio-draft-check v1.2, design/draft-check.md).
 - Test: scripts/qa/app-draft-test.mjs gained the status and gut cases. Found that its grade tests sat inside the "no node:sqlite" catch branch (never ran) and the fake R2 had no json(); fixed both. sw.js v38.
 - Not changed: scripts/kit, scripts/qa other than that test, premium-bar-69.md, any reel file.
+## 12 Dec 2026 - draft status 2 and "Waiting on you" bar (tooling; owner chat small job, cap $4)
+- PR #3117 conflicted with main (ed2c125): new branch claude/draft-status-2 from main, merged claude/draft-status; draft-grade.mjs keeps --gut (verdict lead, /78 or /81 score) and adds --status (gut below 8 = sent-back, else waiting).
+- App: a "Waiting on you" bar at the top of Today (tap opens the reel; "Nothing waiting on you" when empty), the Draft step amber with "Waiting on you", plain row words (Being graded by owner chat, Sent back, draft #n+1 in progress, Good, Not yet, Draft: not yet). Ungraded draft never blank. app-draft-test.mjs extended; sw.js v39.
+- Lesson: not checked in a real phone browser here (source-level test only): the owner chat should look at Today on the phone once it deploys.
