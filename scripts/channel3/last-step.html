@@ -71,10 +71,10 @@ body:not(.ctx) #topband{display:none}
 .stv .h1{font:400 36px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
 .stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
 #dial,#ttl,#topband,#hook{display:none!important}
-#band{left:0;top:727px;width:540px;height:60px}
-#cap{left:15px;top:741px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
+#band{left:0;top:724px;width:540px;height:60px}
+#cap{left:15px;top:738px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;background-image:linear-gradient(#8f5d04,#8f5d04);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
-#capbg{left:0;top:733px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
+#capbg{left:0;top:730px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
 #front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#142828 62%,#071718 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
 #front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
@@ -1671,8 +1671,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     DT.pencil.S.scratch(A.fifty, .4, 360); S.land(A.fifty + .4, 360, 5); S.land(A.milli + .1, 380, 6);
     TR.forEach(function(s, i){ c({ t: A.sweep + i * .21, k: 'blip', g: .1, p: DT.note(i + 2), x: 140 + i * 40, synth: true }); });
     WALK.forEach(function(w, i){ c({ t: w.land, k: 'click', g: .07, x: 120 + i * 40 }); c({ t: w.land + .01, k: 'blip', g: .08, p: DT.note(i), x: 120 + i * 40, synth: true }); });
-    S.done(A.see + .1, 300, 5);
-    DT.pencil.S.scratch(A.half, .5, 300);
+    var seeEnd = V.end - V.lead;   // critic final: 11 cues sat on the last word "see"; nothing louder than 6 dB under the voice from 80 ms before it to its end
+    S.done(seeEnd + .08, 300, 5);
+    if (A.half > seeEnd + .05) DT.pencil.S.scratch(A.half, .5, 300); else KM.cue({ t: seeEnd + .08, k: 'rustle', d: .25, g: .05, x: 300 });
     DT.pencil.S.scratch(A.loop, .45, 270); c({ t: A.loop, k: 'swish', d: .4, g: .12, x: 270, r: .5 });
     window.HOLDS = [];
     window.TRANSITIONS = [[0, .6, 'build'], [A.wipe, A.wipe + .45, 'wipe'], [A.half, A.half + .5, 'wipe'], [A.loop, A.loop + .45, 'wipe']];
@@ -1935,7 +1936,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var on0 = function(ph){ return Math.ceil(W2[ph[0]].s * 30 - 1e-6) / 30; }, list = PH.filter(function(q){ return q[0] > first; }), ci = -1;
     for (var i = 0; i < list.length; i++) if (t >= on0(list[i])) ci = i;
     var te = Math.min(DUR - .9, V.end + .5), html = '', fout = 1;
-    if (ci >= 0 && t < te) { html = chunkHtml(list[ci], t, true); if (ci + 1 < list.length) var n1 = on0(list[ci + 1]), lw = list[ci][list[ci].length - 1], lo = Math.ceil(W2[lw].s * 30 - 1e-6) / 30, f0 = Math.max(n1 - .25, lo + .12); if (f0 < n1 - .07) fout = .25 + .75 * (1 - IO(P(t, f0, n1 - .02))); }
+    if (ci >= 0 && t < te) { html = chunkHtml(list[ci], t, true); if (ci + 1 < list.length) var n1 = on0(list[ci + 1]), lw = list[ci][list[ci].length - 1], lo = Math.ceil(W2[lw].s * 30 - 1e-6) / 30, f0 = Math.max(n1 - .25, lo + .12); fout = f0 < n1 - .12 ? 1 - IO(P(t, f0, n1 - .05)) : (t >= n1 - .05 ? 0 : 1); }
     var br = ci >= 0 ? .94 + .06 * OUT(P(t, on0(list[ci]), on0(list[ci]) + .25)) : 1;
     cap.innerHTML = html; cap.style.transform = 'scale(' + br.toFixed(3) + ')';
     var ts0 = list.length ? on0(list[0]) : 0, fo = html ? cl((t - ts0 + 1 / 30) / .17) * (1 - cl((t - te + .2) / .17)) : 0;
