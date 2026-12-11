@@ -1,0 +1,19 @@
+{
+ "name": "showreel-00-lookdemo",
+ "seek": "scripts/explainer/demo/lookdemo.html",
+ "dur": 7.5,
+ "fps": 60,
+ "blur": 1,
+ "shutter": 0.1,
+ "grain": 0,
+ "vignette": false,
+ "cover": 1.5,
+ "palette": "black",
+ "look": { "on": true },
+ "capture": { "noGpu": true },
+ "voice": { "text": "One tap builds it. Then it goes live.", "voice": "af_heart", "speed": 1 },
+ "caption": "LOOK KIT DEMO (not a reel): a 7.5 s scene built only from scripts/kit/look.js, web palette.",
+ "keywords": ["look kit", "demo"],
+ "hashtags": ["#demo"],
+ "sources": []
+}

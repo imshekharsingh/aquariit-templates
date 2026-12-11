@@ -504,3 +504,110 @@ Lab itself: OCR word counts need a size floor (words under about 20 px at 1080 w
 ### Scout 10 Dec 2026 (standard web search; details in design/refs-report-2026-12-10.md)
 Candidates only, NOT measured (no clip could be fetched, so no numbers are claimed): web: Awwwards microinteractions collection (awwwards.com/websites/microinteractions/) and Contra motion-driven web prototype (physics-based transitions); tech: exploded-view hero reel (30-45 s) pattern from consumer-electronics launch pages; c3: map-animation history shorts (sepia archive grade snapping to full colour for the modern comparison). To measure: put clips in the app Inbox so the lab can read them (things moving at once, overshoot share, idle life, light, caption timing). No new number folded into the Motion designer skill.
 
+
+## Ref 42 · 11 Dec 2026 · owner upload (app References 42): "Anything Claude builds for you in a chat can now be installed as a real app" (80.7 s, pixel study)
+Client: "study frame by frame or even pixel by pixel". Source: a phone screen recording (1206x2622, HEVC 60 fps, AAC stereo, 167 MB) of an
+Instagram reel by another creator; one continuous motion-graphics explainer, voice-over, no footage, no cuts. Read with asks.yml refs (1 fps
+sheets), refs-study lab, and the new refs-study "frames" / "seq" (native-size frames, 30 fps sequences; scripts/asks.mjs). The reel area in
+the recording is 1206x2144 from y 200 (9:16; +-1.5 % on vertical positions); every px below is converted to 1080 wide (x 0.8955).
+Stills and 100 % crops: review/refs/ref-42/ (5 detail crops, 3 timing strips at 30 fps, one key-frame sheet). Study material only.
+Grade (owner chat, 11 Dec): 43/81 on the bar (26 FAIL, 12 n/a), gut 7/10 against 65-lazy-v3; detail in review/refs/ref-42/grade.md.
+
+**Story (80.7 s).** Hook "Claude just dropped Claude apps, and this is big news" (0-4 s) -> demo: a chat builds an app, it flies into a dock
+"as a real app on your computer" (4-10 s) -> why it matters (10-14 s) -> second demo, typed prompt -> teleprompter app -> install dialog ->
+own window, icon, start menu (14-31 s) -> "the part most people are missing" (31-47 s: widgets, notifications, shortcuts, run programs,
+change files) -> "best part": Mac + Windows, every plan incl. free (47-56 s) -> caution beat: not reviewed, only give full access to apps you
+trust (56-64 s) -> payoff + CTA "comment APPS" -> "10 apps you can build today" counter (64-81 s). One idea per caption line, a visual for
+every clause.
+
+**Measured (lab, refs-study run 48826147426).** Picture onsets 2.42/s (all 4.06/s), moving at once 1.29 (peak 12), 18.6 moves per 10 s,
+median move 0.37 s, median travel 19 % of frame, overshoot share 24 %; ease mix: ease-in 48, overshoot+settle 36, ease-in-out 28, linear 21,
+ease-out 17. Cuts 0/min, camera share 1 %, still share 26 %, 18 gaps over 1 s, longest 3.7 s (75.1-78.7 s, the CTA). Sound: voice 88 % of
+the time at about -7 dBFS, effects 1.57 hits/s at -5 dB under the voice, bed about -36 dBFS (almost none); 30 % of actions have a hit
+within 80 ms. Captions on 100 % of the frames.
+
+**Layout (% of the 9:16 frame).** One hero zone, centre at 30-36 % height; windows and cards span 6-92 % width (side margin 6-8 %), their
+top at 12-20 %. Caption pill centred at 75 % height, 73 % wide max, clear of the right button column (x > 88 %) and the name/description
+band (from 88 %). Nothing important below 80 %. Groups are centred; one focal object at a time, the rest dimmed or off.
+
+**Colour (sampled hex).**
+- Ground: vertical indigo night, top #111320, mid #16172c, a radial lift behind the subject #1c1c38, bottom #0c0c14 (hue 240, sat 46 %,
+  contrast 29 %; lab palette #1b1b34 59 %, #10111b 30 %).
+- Warm light: when the hero is orange the ground itself warms, radius about 540 px (half the frame width), peak #683e48 near the object
+  (orange at about 30 % over indigo), back to #16172b 600 px away. This is the "colour with depth": light on the ground, not a neon edge.
+- Lead accent orange: caption key word #da7657 (#d87659-#dd7656), primary button #d36146, hero tile gradient #e58c6c top -> #c24c32 bottom.
+- Lead text #ecede9 (warm white, never #ffffff); inactive caption words #55565d; UI body text lavender-grey.
+- Support colours appear only as small app tiles (green #5ddb91-ish, purple, teal, pink, yellow); window dots #eb4e57 #e8bb46 #5ddb91.
+  Rule seen: one warm accent + one cool ground; every other hue is under 3 % of the frame (lab: #c67251 2 %, #789996 2 %).
+
+**Surfaces and edges (px at 1080).**
+- Window card: body #151730-#191a2f, title bar #1e1f34 with a 1 px divider, edge a 2 px top-lit hairline (#292a3e on top, #2f2f49 on the
+  left; about +10 L over the body), corner radius about 32-36 px, soft dark shadow; traffic-light dots 18-20 px at a 34 px pitch.
+- Hero tile: squircle, radius about 22 % of the side, vertical gradient (light top), a soft drop shadow below (about 25 % black, offset
+  about +18 px, blur about 40 px), 2 concentric rounded-square hairline rings 2-3 px at #724242-#69414a (orange about 25 %), 54 px apart,
+  pulsing (crop3).
+- Caption pill: height 117 px, full radius, fill #0d0d17 (darker than the ground), 2 px border #1e202d, side padding about 45 px.
+- Focus outline: a selected window/tile gets a 2-3 px orange outline with a 6-10 px soft orange glow (strip seq3, crop4); everything else
+  keeps its neutral hairline.
+- No grain or noise; gradients are smooth (the banding seen is the recording's compression).
+
+**Type (looked + measured).** Captions: a heavy geometric grotesque, weight 800, double-storey a (closest open fonts: Plus Jakarta Sans 800,
+Inter 800, Manrope 800); ascender-to-baseline 49 px, x-height 38 px, so about 64-68 px font size at 1080, tracking about -1 %, one line of
+2-5 words. UI text inside cards: medium 500-600, 22-34 px, lavender-grey; dialog titles bold 34-40 px, centred.
+
+**Captions (frame-counted at 30 fps).** A new group appears all inactive grey on its first syllable; each word turns white on the frame it
+is spoken (a 1-frame switch, no fade, no scale), the key word turns orange instead of white (e.g. "apps," at 1.867 s, the same frame as
+the visual burst). Words light every 0.2-0.33 s ("before" 60.27, "you" 60.47, "install" 60.73, "them," 61.07). Group changes every
+0.8-1.5 s. The caption never moves; the picture does.
+
+**Motion, measured frame by frame.**
+1. Burst + orbit (1.77-2.27 s, strip1): the hero tile pops (about +8 % for 2 frames, then settles), 24 radial tick rays and a ring spring out
+   from the tile edge to about 2.3x the tile in 0.30 s and fade by 0.47 s; at the same time 6 app tiles fly out from behind the hero along
+   an orbit (stagger about 2 frames, 67 ms) and settle by 2.20 s with a small overshoot; the orange caption word lands on the burst frame.
+2. Travel + land (8.63-9.10 s, strip2): the dock bar fades in, its tiles pop left to right every 2 frames (67 ms); then one tile travels along a
+   visible dashed orange arc to an empty dashed slot: 386 px in 0.30 s, EASE-IN (speed 7 -> 25 px/frame at 540), lands with a 1.5 %
+   overshoot and 0.13 s settle; landing fires a tick-ray ring and an orange halo that decays over 0.6 s.
+3. Ripple (60.73-61.23 s, strip3): after a "?" badge travels 0.7 s (ease-in-out) to its target, a ring grows from 103 to 206 px radius in
+   0.30 s, power2.out (steps 19, 18, 15, 13, 11, 9, 7, 5, 3, 2 px), colour #a8594a at about 55 % fading to 0.
+4. Idle life: the teleprompter text scrolls inside its window non-stop (about one line per 0.5 s), hero rings pulse, the planet orbits,
+   a cursor moves and clicks (dialog buttons press, a context menu opens). Holds are never frozen; the 26 % still share sits in the CTA end.
+5. Scene changes: no cuts and no camera; the old group moves out while the next arrives (windows slide up 10-20 % with ease-in, small parts
+   dissolve), so the frame is never empty.
+
+**What makes it feel premium (in order).** One idea per line with a visual for each clause; the warm light lives in the ground behind the
+subject; hairline 2 px edges with top light instead of thick strokes; the key word and the key visual hit on the same frame; every arrival
+is followed by a reaction (burst, ripple, halo); small UI that really works (typing, scrolling, pressing, a counter 9 -> 10).
+
+**Take (measurable rules).** Our kit: scripts/kit/premium.js (glow, pulse, tapRing, drawOn, growFrom, crisp, surface, camera).
+- ALL: R42-1 Captions word-by-word: group 2-5 words in one 117 px pill at 74-76 % height, inactive #55565d-class grey (about 35 % white),
+  spoken word to lead white in 1 frame, the key word in the channel accent; the key word and its visual event land within 1 frame (33 ms).
+- ALL: R42-2 Every arrival gets a reaction within 0-2 frames: ring 1.0x -> 2.0x in 0.30 s power2.out, alpha 0.55 -> 0 (tapRing), or a
+  tick-ray burst to 2.3x in 0.30 s gone by 0.47 s on the 1-2 biggest beats only.
+- ALL: R42-3 Travels: ease-in (power2.in) 0.30-0.40 s, 25-40 % of the frame, along a visible dashed path to a visible empty slot, 1-2 %
+  overshoot, 0.13 s settle; groups of small parts stagger 2 frames (67 ms).
+- ALL: R42-4 Depth light on the ground: a radial lift 15-25 % lighter than the ground behind the hero, radius 45-55 % of the frame width,
+  warmed by the accent at 25-30 % when the hero is accent-coloured; edges 2 px hairlines lit from the top (+8-12 L); no thick strokes, no
+  outer neon.
+- ALL: R42-5 No dead hold over 1.2 s outside the end card: something inside the object keeps working (text scroll, typing, orbit, cursor).
+- WEB: the dock/slot and window grammar fits product and web-tool stories (an element flies into its slot; a window opens with a 2 px top-lit
+  edge). TECH: the dark indigo ground with one warm accent fits the tech look (rules-tech.md); keep the brand name as text only (safety.md).
+- TURNS OUT: take only R42-1, R42-2 and R42-5 (captions, reactions, never-frozen holds); keep the cartoon style and own palette.
+
+**Do not copy.** The Claude name, logo, mascot, its sunburst tile, its orange/indigo pairing as a whole look, the app icons, the UI mock-ups,
+the creator's script, voice, CTA ("comment APPS") or the 10-apps end card. No frames of it in any reel. Our accent stays our channel's
+(web/tech/c3 palettes); a reel that reads as "the same video with our words" fails. Real brand names only as text on @techin20sec.
+
+## Ref 43 · 11 Dec 2026 · owner upload (app References 43): "7 GitHub repos that turn Claude into a real motion designer" (42.8 s, watched first)
+Graded the client's corrected way: feel at phone speed first (anchors Ref 42 = 9/10, 65-lazy-v3 = 8/10), then only the defects visible at real speed,
+then the 81 points as secondary. **Feel 6/10; 6 real-speed defects (3 serious); bar 34/81.** Full grade, crops, strips and frames: review/refs/ref-43/.
+Lab: 2.13 picture actions/s, still share 38 %, 15 gaps over 1 s (longest 2.4 s), 14 cuts/min, overshoot 10 %, sync 30 % within 80 ms, no word captions.
+Look: three worlds (a misty lake photo with a light ring, a dark navy studio, white paper cards on a grid), each switched by a blurred whip or a white fade.
+Take: T43-1 directional motion blur on fast arrivals and exits (3-6 frames, never on text being read); T43-2 a number-first hook (one numeral about
+250 px at 1080 in a selection box with corner handles, the label 0.3 s later); T43-3 a grid fill of 12 tiles in 0.6 s (50 ms stagger); T43-4 a working
+object in every hold (a turning wireframe cube with a moving keyframe playhead).
+Avoid (it loses here): three looks in one reel, labels under 36 px, content under the platform's button column, a logo over the app header, a white flash
+between sections, holds over 1.5 s. Never copy: the repo names and logos as a look, the tool outputs in its tiles, its script or its "comment MOTION" CTA.
+Calm and elegance (client ask): rules CALM-1..8 measured with scripts/qa/calm-metrics.py against Ref 42, lazy-v3 and 66-focus #11 (motion budget 4-7 % of
+the frame, pauses 12-27 % but none over 1.5 s, overshoot on at most 15 % of moves, 50 %+ negative space, edge clutter 7 % or less, saturation 0.30 or
+less, one type family with two weights and three sizes, one 4-column grid); skills it names (Lemo Opuscar, Video ShotCraft, Blender MCP, Manim, pixelfx,
+librosa, React Three Rapier) with a recommendation each: review/refs/ref-43/calm-and-skills.md.

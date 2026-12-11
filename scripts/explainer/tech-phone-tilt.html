@@ -1205,6 +1205,14 @@ var PF = (function(){
   var PC = { x: 270, y: 478 }, PW = 200, PHH = 410, PR = 32;   // turned 45 deg its corners stay above the caption band (TEXT CLEAR) and its top below the headline   // phone centre and size (portrait 40 % wide, landscape 81 %)
   var CH = { x: -40, y: -138 }, PKG = 6.2, DIE = 3.5;             // the accelerometer's spot on the board, package 2 mm (the phone is about 140 mm tall)
   function rr(x, y, w, h, r){ g.beginPath(); g.roundRect(x, y, w, h, r); }
+  /* draft #4 (CLIENT D3, clean thin edges): line weights in css px follow the camera (w * px), so every edge is 2 px or 1 px at 1080 whatever the zoom */
+  function rrLen(w, h, r){ return 2 * (w + h) - 8 * r + TAU * r; }
+  function polyLen(pts){ var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
+  /* a small part DRAWS ON as it is named (0.4-0.7 s) in the key colour with a mild glow that fades after it is drawn; one at a time */
+  function onK(t, t0, d){ return IO(P(t, t0, t0 + d)); }
+  function glowEnv(t, t0, d){ return SE(P(t, t0, t0 + .12)) * (1 - SE(P(t, t0 + d, t0 + d + .45))); }
+  function trace(path, len, k, a, w){ if (k <= .001 || a <= .004) return; g.save(); path(); g.setLineDash([len * cl(k), len + 1]); g.lineDashOffset = 0; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(127,176,255,' + a.toFixed(3) + ')'; g.lineWidth = w; g.shadowColor = 'rgba(127,176,255,' + (.55 * a).toFixed(3) + ')'; g.shadowBlur = 9; g.stroke(); g.restore(); }
   function ell(cx, cy, rx, ry, a){ var gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, 'rgba(0,0,0,' + a + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.save(); g.translate(cx, cy); g.scale(rx, ry); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill(); g.restore(); }
   // ---- the ground (screen space): graphite with a cool key pool from above ----
@@ -1222,30 +1230,31 @@ var PF = (function(){
     g.fillStyle = '#0b0e11'; g.fillRect(-PW / 2, -PHH / 2, PW, PHH);
     var bd = g.createLinearGradient(0, -200, 0, -60); bd.addColorStop(0, '#14203a'); bd.addColorStop(1, '#070c14'); g.fillStyle = bd; rr(-96, -200, 150, 138, 6); g.fill();
     g.strokeStyle = 'rgba(226,190,120,.85)'; g.lineCap = 'round';
-    for (var i = 0; i < 3; i++) { g.lineWidth = .3; var y = CH.y - PKG / 2 + 1.5 + i * 1.6, sp2 = (i - 1) * 2.4;
+    for (var i = 0; i < 3; i++) { g.lineWidth = Math.min(.3, 2 * px); var y = CH.y - PKG / 2 + 1.5 + i * 1.6, sp2 = (i - 1) * 2.4;
       g.beginPath(); g.moveTo(CH.x - PKG / 2 - .2, y); g.lineTo(CH.x - PKG / 2 - 2.4, y); g.lineTo(CH.x - PKG / 2 - 4.4, y + sp2); g.lineTo(CH.x - 34, y + sp2); g.stroke();
       g.beginPath(); g.moveTo(CH.x + PKG / 2 + .2, y); g.lineTo(CH.x + PKG / 2 + 2.4, y); g.lineTo(CH.x + PKG / 2 + 4.4, y + sp2); g.lineTo(CH.x + 44, y + sp2); g.stroke(); }
-    g.lineWidth = 1.4; for (i = 0; i < 9; i++) { g.beginPath(); g.moveTo(-90 + 16 * i, -70); g.lineTo(-90 + 16 * i, -96); g.lineTo(-80 + 14 * i, -112); g.stroke(); }
-    [[8, -170, 30], [-80, -96, 22], [14, -110, 16]].forEach(function(c){ ell(c[0] + c[2] / 2 + 1, c[1] + c[2] + 2, c[2] * .6, 3, .5); rr(c[0], c[1], c[2], c[2], 2); var ep = g.createLinearGradient(c[0], c[1], c[0] + c[2], c[1] + c[2]); ep.addColorStop(0, '#3a3e44'); ep.addColorStop(1, '#15171a'); g.fillStyle = ep; g.fill(); g.strokeStyle = 'rgba(220,230,245,.25)'; g.lineWidth = .6; g.stroke(); });
+    g.lineWidth = Math.min(1.4, 2 * px); for (i = 0; i < 9; i++) { g.beginPath(); g.moveTo(-90 + 16 * i, -70); g.lineTo(-90 + 16 * i, -96); g.lineTo(-80 + 14 * i, -112); g.stroke(); }
+    [[8, -170, 30], [-80, -96, 22], [14, -110, 16]].forEach(function(c){ ell(c[0] + c[2] / 2 + 1, c[1] + c[2] + 2, c[2] * .6, 3, .5); rr(c[0], c[1], c[2], c[2], 2); var ep = g.createLinearGradient(c[0], c[1], c[0] + c[2], c[1] + c[2]); ep.addColorStop(0, '#3a3e44'); ep.addColorStop(1, '#15171a'); g.fillStyle = ep; g.fill(); g.strokeStyle = 'rgba(220,230,245,.25)'; g.lineWidth = Math.min(.6, px); g.stroke(); });
     pkg(t, px); g.restore(); }
   // ---- the 2 mm package (LGA): gold pads, epoxy body, the lid that lifts, the die in its cavity ----
   function pkg(t, px){ var s = PKG, x = CH.x - s / 2, y = CH.y - s / 2;
     ell(CH.x + .2, CH.y + s * .55, s * .62, s * .14, .6);
     g.fillStyle = '#c9a466'; for (var i = 0; i < 3; i++) { rr(x - .35, y + 1.1 + i * 1.6, .7, .8, .12); g.fill(); rr(x + s - .35, y + 1.1 + i * 1.6, .7, .8, .12); g.fill(); }
-    rr(x, y, s, s, .45); var ep = g.createLinearGradient(x, y, x + s, y + s); ep.addColorStop(0, '#c3c9d1'); ep.addColorStop(.35, '#6c727b'); ep.addColorStop(1, '#22252a'); g.fillStyle = ep; g.fill();
-    g.strokeStyle = 'rgba(236,242,250,.8)'; g.lineWidth = Math.max(.04, 1.6 * px); g.beginPath(); g.moveTo(x + .5, y + .03); g.lineTo(x + s - .5, y + .03); g.stroke();
+    rr(x, y, s, s, .45); var ep = g.createLinearGradient(x, y, x + s, y + s); ep.addColorStop(0, '#c3c9d1'); ep.addColorStop(.4, '#6c727b'); ep.addColorStop(1, '#4b525c'); g.fillStyle = ep; g.fill();   /* draft #4: no near-black lower half (less solid dark) */
+    rr(x + .25 * px, y + .25 * px, s - .5 * px, s - .5 * px, .45); g.strokeStyle = 'rgba(236,242,250,.32)'; g.lineWidth = px; g.stroke();   /* 2 px edge at 1080 */
+    g.strokeStyle = 'rgba(244,248,252,.85)'; g.lineWidth = .5 * px; g.beginPath(); g.moveTo(x + .5, y + .5 * px); g.lineTo(x + s - .5, y + .5 * px); g.stroke();   /* 1 px top highlight */
     g.save(); rr(x, y, s, s, .45); g.clip(); var lph = (t * .12) % 1.4, lx = x + s * (lph * 1.6 - .5), la = .16 * Math.sin(Math.PI * lph / 1.4), lg = g.createLinearGradient(lx - s * .3, y, lx + s * .3, y + s);   // fades to 0 at the wrap (draft 4 FLICKER at 11.67 s)
     lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(235,242,252,' + la.toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(x, y, s, s); g.restore();
-    var cr = A.chipRim || 0; if (cr > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.8 * cr) + ')'; g.shadowBlur = 16 * cr; rr(x, y, s, s, .45); g.strokeStyle = 'rgba(127,176,255,' + cr + ')'; g.lineWidth = 3 * px; g.stroke(); g.restore(); }
-    var lip = g.createLinearGradient(0, y + s * .62, 0, y + s); lip.addColorStop(0, 'rgba(8,10,14,0)'); lip.addColorStop(1, 'rgba(8,10,14,.42)'); g.fillStyle = lip; rr(x, y, s, s, .45); g.fill();   /* two-tone edge: lit top, dark lower lip */
+    var lip = g.createLinearGradient(0, y + s * .62, 0, y + s); lip.addColorStop(0, 'rgba(8,10,14,0)'); lip.addColorStop(1, 'rgba(8,10,14,.26)'); g.fillStyle = lip; rr(x, y, s, s, .45); g.fill();   /* two-tone edge: lit top, dark lower lip */
+    trace(function(){ rr(x, y, s, s, .45); }, rrLen(s, s, .45), A.chipK || 0, A.chipG || 0, px);   /* 'chip': its outline draws on in the key colour */
     // the cavity and die (under the lid)
-    var lo = A.lidK || 0; if (lo > 0) { rr(CH.x - DIE / 2 - .2, CH.y - DIE / 2 - .2, DIE + .4, DIE + .4, .15); g.fillStyle = '#07080a'; g.fill();
+    var lo = A.lidK || 0; if (lo > 0) { rr(CH.x - DIE / 2 - .08, CH.y - DIE / 2 - .08, DIE + .16, DIE + .16, .1); g.fillStyle = '#151a21'; g.fill(); g.strokeStyle = 'rgba(236,242,250,.22)'; g.lineWidth = px; g.stroke();   /* draft #4: a thin cavity edge, not a thick black frame */
       g.save(); g.translate(CH.x, CH.y); g.scale(DIE / 900, DIE / 900); mems(t, px * 900 / DIE); g.restore(); }
     // the lid: a thin epoxy plate that lifts, swings back and parks above the package (it leaves with the camera's push)
     { var k = lo; g.save(); g.translate(CH.x + 14 * IO(k), CH.y - 1.2 * SE(P(k, 0, .4))); g.rotate(.12 * IO(k)); g.scale(1 + .08 * SE(P(k, 0, .4)), 1 + .08 * SE(P(k, 0, .4)));
       if (k > 0) ell(0, s * .6, s * .5, s * .12, .35 * (1 - k));
       rr(-s / 2 + .05, -s / 2 + .05, s - .1, s - .1, .4); var ld = g.createLinearGradient(0, -s / 2, 0, s / 2); ld.addColorStop(0, '#c3c9d1'); ld.addColorStop(.35, '#6c727b'); ld.addColorStop(1, '#22252a'); g.fillStyle = ld; g.fill();
-      g.strokeStyle = 'rgba(220,232,250,.45)'; g.lineWidth = Math.max(.03, 1.4 * px); g.stroke();
+      g.strokeStyle = 'rgba(220,232,250,.4)'; g.lineWidth = px; g.stroke();
       g.fillStyle = '#5a5e66'; g.beginPath(); g.arc(-s / 2 + .6, -s / 2 + .6, .2, 0, TAU); g.fill(); g.restore(); }
     // the glow that marks the spot on "know" (only while the camera is outside the glass)
     var gl = A.glowK || 0; if (gl > .001) { var r = 22 * (1 + .25 * Math.sin(TAU * t / 1.1)), gg = g.createRadialGradient(CH.x, CH.y, 0, CH.x, CH.y, r);
@@ -1256,47 +1265,59 @@ var PF = (function(){
     rr(-450, -450, 900, 900, 24); var sub = g.createLinearGradient(0, -450, 0, 450); sub.addColorStop(0, '#1a1e25'); sub.addColorStop(1, '#08090c'); g.fillStyle = sub; g.fill();
     g.fillStyle = 'rgba(255,255,255,.025)'; for (var i = 0; i < 40; i++) g.fillRect(-450, -450 + i * 22.5, 900, 1.5);
     var ck = g.createLinearGradient(-450, -450, 300, 300); ck.addColorStop(0, 'rgba(127,176,255,.16)'); ck.addColorStop(1, 'rgba(127,176,255,0)'); g.fillStyle = ck; g.fillRect(-450, -450, 900, 900);
-    var vg = g.createRadialGradient(0, 0, 260, 0, 0, 640); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = vg; g.fillRect(-450, -450, 900, 900);
+    var vg = g.createRadialGradient(0, 0, 260, 0, 0, 640); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.4)'); g.fillStyle = vg; g.fillRect(-450, -450, 900, 900);
     var pk = A.pullK || 0; if (pk > .01) { var ab = g.createRadialGradient(0, 300, 10, 0, 300, 360); ab.addColorStop(0, 'rgba(224,163,82,' + (.2 * pk).toFixed(3) + ')'); ab.addColorStop(1, 'rgba(224,163,82,0)'); g.fillStyle = ab; g.fillRect(-450, -100, 900, 550); }
-    function plate(x, y, w, h, lit, glow){ g.fillStyle = 'rgba(0,0,0,.45)'; rr(x + 5, y + 8, w, h, 4); g.fill(); rr(x, y + 4, w, h, 4); g.fillStyle = '#5c6572'; g.fill();
-      rr(x, y, w, h, 4); var f = g.createLinearGradient(x, y, x, y + h); f.addColorStop(0, lit ? '#f6f9fc' : '#dde3ea'); f.addColorStop(1, lit ? '#aab4c2' : '#8f98a5'); g.fillStyle = f; g.fill();
-      if (glow > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.9 * glow) + ')'; g.shadowBlur = 18 * glow; g.strokeStyle = 'rgba(127,176,255,' + glow + ')'; g.lineWidth = 4; rr(x, y, w, h, 4); g.stroke(); g.restore(); } }
+    function plate(x, y, w, h, lit, glow, dk){ g.fillStyle = 'rgba(0,0,0,.26)'; rr(x + 3, y + 6, w, h, 4); g.fill();   /* draft #4: a soft shadow, no solid dark underside */
+      rr(x, y, w, h, 4); var f = g.createLinearGradient(x, y, x, y + h); f.addColorStop(0, lit ? '#f6f9fc' : '#dde3ea'); f.addColorStop(.55, lit ? '#c9d2dd' : '#9aa4b1'); f.addColorStop(1, lit ? '#9aa4b1' : '#7d8694'); g.globalAlpha = .9; g.fillStyle = f; g.fill(); g.globalAlpha = 1;
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = .5 * px; g.beginPath(); g.moveTo(x + 4, y + .25 * px); g.lineTo(x + w - 4, y + .25 * px); g.stroke();
+      g.strokeStyle = 'rgba(8,10,14,.35)'; g.beginPath(); g.moveTo(x + 4, y + h - .25 * px); g.lineTo(x + w - 4, y + h - .25 * px); g.stroke();
+      if (glow > .01) trace(function(){ rr(x, y, w, h, 4); }, rrLen(w, h, 4), dk == null ? 1 : dk, glow, px); }
     // rails and anchors (fixed to the die)
-    [-1, 1].forEach(function(sx){ rr(sx > 0 ? 330 : -370, -270, 40, 540, 6); g.fillStyle = '#3c434d'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; g.stroke(); });
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(a){ var ax = a[0] * 300, ay = a[1] * 385; rr(ax - 32, ay - 32, 64, 64, 8); g.fillStyle = '#3c434d'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 2; g.stroke();
+    [-1, 1].forEach(function(sx){ var rx = sx > 0 ? 330 : -370; rr(rx, -270, 40, 540, 6); var rg = g.createLinearGradient(rx, 0, rx + 40, 0); rg.addColorStop(0, 'rgba(110,120,134,.42)'); rg.addColorStop(1, 'rgba(60,67,77,.3)'); g.fillStyle = rg; g.fill();
+      g.strokeStyle = 'rgba(236,242,250,.26)'; g.lineWidth = px; g.stroke(); g.strokeStyle = 'rgba(244,248,252,.7)'; g.lineWidth = .5 * px; g.beginPath(); g.moveTo(rx + 6, -270 + .25 * px); g.lineTo(rx + 34, -270 + .25 * px); g.stroke(); });   /* draft #4: glass rails, 2 px edge, 1 px top light */
+    var SPO = [0, 1, 3, 2];   /* the springs draw on in turn on 'springs' (each from its anchor), one glow at a time */
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(a, n){ var ax = a[0] * 300, ay = a[1] * 385, s0 = (A.spr || 99) + .15 * SPO[n]; rr(ax - 32, ay - 32, 64, 64, 8); g.fillStyle = 'rgba(70,78,90,.4)'; g.fill(); g.strokeStyle = 'rgba(236,242,250,.3)'; g.lineWidth = px; g.stroke();
+      trace(function(){ rr(ax - 32, ay - 32, 64, 64, 8); }, rrLen(64, 64, 8), onK(t, s0 - .1, .3), .8 * glowEnv(t, s0 - .1, .3), px);
       g.fillStyle = '#c9a466'; g.beginPath(); g.arc(ax, ay, 13, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,246,220,.85)'; g.beginPath(); g.arc(ax - 4, ay - 4, 4, 0, TAU); g.fill(); });
     // the springs: serpentines from each anchor to the mass corner; they stretch above and squash below as the mass drops
-    var sp = A.springLit || [0, 0, 0, 0];
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(a, n){ var x0 = a[0] * 300, y0 = a[1] * 385 - a[1] * 32, x1 = a[0] * (MW / 2 - 24), y1 = a[1] * MH / 2 + oy, N = 9, amp = 30;
-      g.lineJoin = 'round'; g.lineCap = 'round';
-      for (var pass = 0; pass < 2; pass++) { g.beginPath(); g.moveTo(x0, y0);
-        for (var i = 1; i <= N; i++) { var k = i / (N + 1), xx = mix(x0, x1, k), yy = mix(y0, y1, k), side = i % 2 ? 1 : -1; g.lineTo(xx + side * amp, yy); }
-        g.lineTo(x1, y1); if (pass === 0) { g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 11; g.save(); g.translate(4, 7); g.stroke(); g.restore(); }
-        else { g.strokeStyle = sp[n] > .01 ? KM.mixCol ? KM.mixCol('#c3ccd8', '#9fc4ff', sp[n]) : '#c3ccd8' : '#c3ccd8'; g.lineWidth = 9; g.stroke(); g.strokeStyle = 'rgba(255,255,255,' + (.35 + .5 * sp[n]) + ')'; g.lineWidth = 2.5; g.save(); g.translate(-1.5, -2); g.stroke(); g.restore(); } } });
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(a, n){ var x0 = a[0] * 300, y0 = a[1] * 385 - a[1] * 32, x1 = a[0] * (MW / 2 - 24), y1 = a[1] * MH / 2 + oy, N = 9, amp = 30, pts = [[x0, y0]];
+      for (var i = 1; i <= N; i++) { var k = i / (N + 1), side = i % 2 ? 1 : -1; pts.push([mix(x0, x1, k) + side * amp, mix(y0, y1, k)]); } pts.push([x1, y1]);
+      var L = polyLen(pts), s0 = (A.spr || 99) + .15 * SPO[n], dk = onK(t, s0, .5), path = function(){ g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (var q = 1; q < pts.length; q++) g.lineTo(pts[q][0], pts[q][1]); };
+      g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+      path(); g.strokeStyle = 'rgba(195,204,216,' + (.28 * (1 - dk)).toFixed(3) + ')'; g.lineWidth = .5 * px; g.stroke();   /* before 'springs': a faint 1 px plan line */
+      if (dk > .001) { g.setLineDash([L * dk, L + 1]);
+        g.save(); g.translate(3, 5); path(); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 2 * px; g.stroke(); g.restore();   /* a soft shadow, not a thick dark stroke */
+        path(); g.strokeStyle = '#c3ccd8'; g.lineWidth = 2 * px; g.stroke();   /* a 4 px silicon beam */
+        g.save(); g.translate(-.4 * px, -.6 * px); path(); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = .5 * px; g.stroke(); g.restore(); }   /* 1 px top light */
+      g.restore(); trace(path, L, dk, .85 * glowEnv(t, s0, .5), px); });
     // fixed plates: one above and one below each moving plate, from the rails inward
     var pl = A.plateLit || [], gapK = A.gapK || 0;
-    var hk = A.hitK || 0; MF.forEach(function(my, j){ [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sy, q){ var y = my + sy * GP - PT / 2 + (sy > 0 ? 9 * hk : 0), x = sx > 0 ? 150 : -330; plate(x, y, 180, PT, false, Math.max(pl[j * 2 + q] || 0, sy > 0 ? (A.hitG || 0) : 0)); }); }); });
+    var hk = A.hitK || 0; MF.forEach(function(my, j){ [-1, 1].forEach(function(sx){ [-1, 1].forEach(function(sy, q){ var y = my + sy * GP - PT / 2 + (sy > 0 ? 9 * hk : 0), x = sx > 0 ? 150 : -330; var pi2 = j * 2 + q, hg = sy > 0 ? (A.hitG || 0) : 0, pa = pl[pi2] || 0; plate(x, y, 180, PT, false, Math.max(.9 * pa, .8 * hg), hg > pa ? 1 : onK(t, (A.plates || 99) + .06 * pi2, .45)); }); }); });
     // the gaps that close (below each moving plate as the mass drops) light in the key colour
     if (gapK > .01) MF.forEach(function(my){ [-1, 1].forEach(function(sx){ var x = sx > 0 ? 155 : -290, top = my + oy + PT / 2, bot = my + GP - PT / 2 + 9 * hk; if (bot - top > 0) { g.fillStyle = 'rgba(127,176,255,' + Math.min(1, gapK).toFixed(3) + ')'; g.fillRect(x, top, 135, bot - top); } }); });
     var ak2 = A.arrK || 0; if (ak2 > .01) { var gt = MF[0] + oy + PT / 2, gb = MF[0] + GP - PT / 2 + 9 * hk, gx2 = 222; g.fillStyle = 'rgba(236,239,240,' + ak2.toFixed(3) + ')'; [[gt - 6, 1], [gb + 6, -1]].forEach(function(a){ g.beginPath(); g.moveTo(gx2 - 40, a[0] - 52 * a[1]); g.lineTo(gx2 + 40, a[0] - 52 * a[1]); g.lineTo(gx2, a[0]); g.closePath(); g.fill(); }); }
     // the mass: soft shadow under it, a dense dark-metal plate with depth, etch holes, the moving plates on both sides
     ell(10, oy + 26, MW * .72, MH * .62, .55);
     MF.forEach(function(my){ plate(MW / 2 - 4, my + oy - PT / 2, 190, PT, true, 0); plate(-MW / 2 - 186, my + oy - PT / 2, 190, PT, true, 0); });
-    g.fillStyle = '#2f353e'; rr(-MW / 2, -MH / 2 + oy + 12, MW, MH, 14); g.fill();
+    g.fillStyle = 'rgba(47,53,62,.85)'; rr(-MW / 2, -MH / 2 + oy + 6, MW, MH, 14); g.fill();   /* draft #4: a thinner lower lip */
     rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); var mf = g.createLinearGradient(-MW / 2, -MH / 2 + oy, MW / 2, MH / 2 + oy); mf.addColorStop(0, '#e2e8f0'); mf.addColorStop(.45, '#7d8694'); mf.addColorStop(1, '#4a525e'); g.fillStyle = mf; g.fill();
     var sw = A.sweepK || 0; if (sw > 0 && sw < 1) { g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var sx2 = mix(-MW, MW, sw), sg = g.createLinearGradient(sx2 - 90, 0, sx2 + 90, 0);
       sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(220,235,255,.45)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(-MW, -MH + oy, 2 * MW, 2 * MH); g.restore(); }
-    var mr = A.massRim || 0; if (mr > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.85 * mr) + ')'; g.shadowBlur = 30 * mr; rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.strokeStyle = 'rgba(127,176,255,' + mr + ')'; g.lineWidth = 7; g.stroke(); g.restore(); }
+    rr(-MW / 2 + .5 * px, -MH / 2 + oy + .5 * px, MW - px, MH - px, 14); g.strokeStyle = 'rgba(236,242,250,.3)'; g.lineWidth = px; g.stroke();   /* 2 px edge */
     var lph2 = (t * .18) % 1.5, ls = lph2 - .25, la2 = .14 * Math.sin(Math.PI * lph2 / 1.5); g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var lg2 = g.createLinearGradient(-MW / 2 + MW * ls - 60, -MH / 2 + oy, -MW / 2 + MW * ls + 60, MH / 2 + oy);
     lg2.addColorStop(0, 'rgba(255,255,255,0)'); lg2.addColorStop(.5, 'rgba(235,242,252,' + la2.toFixed(3) + ')'); lg2.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg2; g.fillRect(-MW, -MH + oy, 2 * MW, 2 * MH); g.restore();
-    g.strokeStyle = 'rgba(240,246,255,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-MW / 2 + 14, -MH / 2 + oy + 1.5); g.lineTo(MW / 2 - 14, -MH / 2 + oy + 1.5); g.stroke();
-    g.fillStyle = 'rgba(18,21,26,.9)'; for (var a1 = 0; a1 < 4; a1++) for (var b1 = 0; b1 < 6; b1++) { rr(-MW / 2 + 34 + a1 * 50, -MH / 2 + oy + 30 + b1 * 50, 20, 20, 3); g.fill(); }
+    g.strokeStyle = 'rgba(246,250,255,.9)'; g.lineWidth = .5 * px; g.beginPath(); g.moveTo(-MW / 2 + 14, -MH / 2 + oy + .5 * px); g.lineTo(MW / 2 - 14, -MH / 2 + oy + .5 * px); g.stroke();   /* 1 px top highlight */
+    for (var a1 = 0; a1 < 4; a1++) for (var b1 = 0; b1 < 6; b1++) { var hx = -MW / 2 + 34 + a1 * 50, hy = -MH / 2 + oy + 30 + b1 * 50; rr(hx, hy, 20, 20, 3); g.fillStyle = 'rgba(18,21,26,.62)'; g.fill();
+      g.strokeStyle = 'rgba(246,250,255,.45)'; g.lineWidth = .5 * px; g.beginPath(); g.moveTo(hx + 3, hy + 20 - .25 * px); g.lineTo(hx + 17, hy + 20 - .25 * px); g.stroke(); }   /* etched holes: a lit lower lip, not solid black */
+    trace(function(){ rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); }, rrLen(MW, MH, 14), A.massK || 0, A.massG || 0, px);   /* 'weight': its outline draws on; it lights again as it lands */
     // the rest position (dashed key outline) and the gravity arrow on the weight, always straight down on screen (owner chat fix 1)
-    var gh = A.ghostK || 0; if (gh > .01) { g.save(); g.setLineDash([18, 12]); g.strokeStyle = 'rgba(127,176,255,' + (.85 * gh) + ')'; g.lineWidth = 5; rr(-MW / 2, -MH / 2, MW, MH, 14); g.stroke(); g.restore(); }
+    var gh = A.ghostK || 0; if (gh > .01) { var gL = rrLen(MW, MH, 14), gd = gL * gh, da = [], acc = 0; while (acc < gd) { da.push(Math.min(18, gd - acc), 12); acc += 30; } da.push(0, gL + 40);
+      g.save(); g.setLineDash(da); g.strokeStyle = 'rgba(127,176,255,.85)'; g.lineWidth = px; g.lineCap = 'round'; g.shadowColor = 'rgba(127,176,255,' + (.5 * (A.ghostG || 0)).toFixed(3) + ')'; g.shadowBlur = 9 * (A.ghostG || 0); rr(-MW / 2, -MH / 2, MW, MH, 14); g.stroke(); g.restore(); }   /* draft #4: the rest outline draws on as the weight leaves it, 2 px */
     var ak = A.arrowK || 0; if (ak > .002) { var L = 300 * back(ak, 1.3); g.save(); g.translate(0, oy - 40); g.rotate(-(A.dieRot || 0)); g.globalAlpha = cl(ak * 2.5);
-      g.fillStyle = AMB; g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowOffsetY = 8; g.shadowBlur = 16; g.beginPath(); g.moveTo(-20, 0); g.lineTo(20, 0); g.lineTo(20, L - 62); g.lineTo(54, L - 62); g.lineTo(0, L); g.lineTo(-54, L - 62); g.lineTo(-20, L - 62); g.closePath(); g.fill(); g.restore(); }
+      g.fillStyle = AMB; g.shadowColor = 'rgba(0,0,0,.32)'; g.shadowOffsetY = 6; g.shadowBlur = 12; g.beginPath(); g.moveTo(-11, 0); g.lineTo(11, 0); g.lineTo(11, L - 54); g.lineTo(40, L - 54); g.lineTo(0, L); g.lineTo(-40, L - 54); g.lineTo(-11, L - 54); g.closePath(); g.fill();
+      g.shadowColor = 'rgba(0,0,0,0)'; g.strokeStyle = 'rgba(255,236,200,.7)'; g.lineWidth = .5 * px; g.stroke(); g.restore(); }   /* draft #4: a slimmer arrow with a 1 px light edge */
     // the signal: a pulse runs from the right rail along the die edge to the bond pad (line 4)
-    var sg2 = A.sigK || 0; if (sg2 > 0 && sg2 < 1) { var py = mix(0, -420, sg2); g.fillStyle = KEY; g.beginPath(); g.arc(395, py, 12, 0, TAU); g.fill(); g.strokeStyle = 'rgba(127,176,255,.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(395, 0); g.lineTo(395, py); g.stroke(); } }
+    var sg2 = A.sigK || 0; if (sg2 > 0 && sg2 < 1) { var py = mix(0, -420, sg2); g.save(); g.shadowColor = 'rgba(127,176,255,.55)'; g.shadowBlur = 9; g.strokeStyle = 'rgba(127,176,255,.7)'; g.lineWidth = px; g.beginPath(); g.moveTo(395, 0); g.lineTo(395, py); g.stroke(); g.fillStyle = KEY; g.beginPath(); g.arc(395, py, 3 * px, 0, TAU); g.fill(); g.restore(); } }   /* draft #4: a 2 px line and a small dot */
   // ---- the phone (phone-local): metal band, side buttons, glass, the screen with the photo; the glass clears as the camera passes through ----
   function phone(t, tilt, rel, glass, px){ g.save(); g.translate(PC.x, PC.y); g.scale(A.breath || 1, A.breath || 1); g.rotate(tilt);
     g.save(); g.rotate(-tilt); ell(18 * Math.sin(tilt), PHH * .5 * Math.abs(Math.cos(tilt)) + PW * .5 * Math.abs(Math.sin(tilt)) + 16, (PW * Math.abs(Math.cos(tilt)) + PHH * Math.abs(Math.sin(tilt))) * .62, 16, .6); g.restore();
@@ -1311,14 +1332,14 @@ var PF = (function(){
       g.fillStyle = '#000'; g.beginPath(); g.arc(0, -PHH / 2 + 20, 6, 0, TAU); g.fill();
       g.save(); rr(-PW / 2 + b, -PHH / 2 + b, PW - 2 * b, PHH - 2 * b, PR - b); g.clip(); g.rotate(-tilt); var shn = g.createLinearGradient(-PW, -PHH * .6, PW * .2, PHH * .1); shn.addColorStop(0, 'rgba(255,255,255,.12)'); shn.addColorStop(.45, 'rgba(255,255,255,.03)'); shn.addColorStop(.46, 'rgba(255,255,255,0)'); g.fillStyle = shn; g.fillRect(-PHH, -PHH, 2 * PHH, 2 * PHH); var gph = (t * .32) % 1.5, gx = -PHH * .8 + gph * PHH * 1.1, ga = (.13 + .12 * SE(P(t, A.turn2 + .2, A.turn2 + .8))) * Math.sin(Math.PI * gph / 1.5), gb = g.createLinearGradient(gx - 40, -60, gx + 40, 60); gb.addColorStop(0, 'rgba(255,255,255,0)'); gb.addColorStop(.5, 'rgba(240,246,255,' + ga.toFixed(3) + ')'); gb.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gb; g.fillRect(-PHH, -PHH, 2 * PHH, 2 * PHH); g.restore();
       g.restore(); pkgGlowOnly(t); }
-    rr(-PW / 2 + .8, -PHH / 2 + .8, PW - 1.6, PHH - 1.6, PR - .8); g.strokeStyle = 'rgba(230,240,255,.55)'; g.lineWidth = Math.max(.02, 1.5 * px); g.stroke();
-    var rp = A.phRim || 0; if (rp > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.8 * rp) + ')'; g.shadowBlur = 14 * rp; rr(-PW / 2, -PHH / 2, PW, PHH, PR); g.strokeStyle = 'rgba(127,176,255,' + rp + ')'; g.lineWidth = 3 * px; g.stroke(); g.restore(); }
+    rr(-PW / 2 + .5 * px, -PHH / 2 + .5 * px, PW - px, PHH - px, PR); g.strokeStyle = 'rgba(230,240,255,.5)'; g.lineWidth = px; g.stroke();   /* draft #4: a 2 px edge at 1080 */
+    trace(function(){ rr(-PW / 2, -PHH / 2, PW, PHH, PR); }, rrLen(PW, PHH, PR), A.phK || 0, A.phG || 0, px);   /* on 'turns' / 'phone' / the last 'turns' the outline draws on in the key colour */
     g.restore(); }
   function pkgGlowOnly(t){ var gl = A.glowK || 0; if (gl > .001) { var r = 24 * (1 + .2 * Math.sin(TAU * t / 1.1)), gg = g.createRadialGradient(CH.x, CH.y, 0, CH.x, CH.y, r);
     gg.addColorStop(0, 'rgba(127,176,255,' + gl + ')'); gg.addColorStop(.22, 'rgba(127,176,255,' + (.35 * gl) + ')'); gg.addColorStop(1, 'rgba(127,176,255,0)'); g.fillStyle = gg; g.beginPath(); g.arc(CH.x, CH.y, r, 0, TAU); g.fill(); } }
   // ---- the small phone inset (screen space, line 3): turns with the die so the tilt reads ----
   function inset(t, ang, k){ if (k < .002) return; g.save(); g.translate(470, 190 - 60 * (1 - back(k, 1.2))); g.rotate(ang); g.globalAlpha = cl(k * 3);
-    rr(-22, -44, 44, 88, 9); g.fillStyle = '#9aa4b1'; g.fill(); rr(-19, -41, 38, 82, 7); g.fillStyle = '#05070a'; g.fill(); g.strokeStyle = 'rgba(230,240,255,.6)'; g.lineWidth = 1.5; rr(-22, -44, 44, 88, 9); g.stroke();
+    rr(-22, -44, 44, 88, 9); g.fillStyle = '#9aa4b1'; g.fill(); rr(-19, -41, 38, 82, 7); g.fillStyle = '#05070a'; g.fill(); g.strokeStyle = 'rgba(230,240,255,.6)'; g.lineWidth = 1; rr(-22, -44, 44, 88, 9); g.stroke();
     g.fillStyle = KEY; rr(-8, -24, 7, 7, 1.5); g.fill(); g.restore(); }
   // ---- the gravity arrow (screen space, always straight down) ----
   function arrow(t, k, x, y){ if (k < .002) return; var L = 120 * back(k, 1.3); g.save(); g.translate(x, y); g.globalAlpha = cl(k * 2.5);
@@ -1387,7 +1408,9 @@ var PF = (function(){
     var r0 = SE(.8 / (A.turns + 1.3)), roll = (SE(P(t, -.8, A.turns + .5)) - r0) / (1 - r0), sway = 9 * Math.sin(TAU * (t - A.turns - .5) / 2.6) * SE(P(t, A.turns + .5, A.turns + 1.1)) * (1 - SE(P(t, A.dive - .45, A.dive)));
     var tilt = 40 + 50 * Math.max(0, roll) + sway - 25 * SE(P(t, A.tilt, A.tilt + .75)) - 65 * IO(P(t, A.out + .5, A.turn2 + .25)) + 40 * IO(P(t, A.LS, DUR));
     var hold = 1 - bump(t, 0, 1.0) * 0; tilt += .7 * Math.sin(TAU * t / 3.3) * SE(P(t, .9, 1.4)) * (1 - SE(P(t, A.dive - .4, A.dive))) * (t > A.turn2 ? 1 : t < A.dive ? 1 : 0); tilt *= D2R; A.breath = 1 + .006 * Math.sin(TAU * t / 2.7);
-    A.phRim = Math.max(bump(t, A.turns, .6), bump(t, A.phoneW, .6), bump(t, A.turn2, .6)); A.chipRim = bump(t, A.chip, .7); A.massRim = Math.max(bump(t, A.wt, .7), bump(t, A.pull + .2, .7));
+    var pe = t >= A.turn2 ? A.turn2 : t >= A.phoneW ? A.phoneW : t >= A.turns ? A.turns : -9; A.phK = pe > -9 ? onK(t, pe, .6) : 0; A.phG = pe > -9 ? .8 * glowEnv(t, pe, .6) : 0;   /* draft #4: draw-on traces replace the thick rim glows */
+    A.chipK = onK(t, A.chip, .45); A.chipG = .8 * glowEnv(t, A.chip, .45);
+    A.massK = t >= A.pull + .17 ? 1 : onK(t, A.wt, .55); A.massG = Math.max(.8 * glowEnv(t, A.wt, .55), .7 * bump(t, A.pull + .17, .6));
     var eo = function(k){ k = cl(k); return SE(k) + .12 * Math.sin(Math.PI * k) * k * k; }, rel = -Math.PI / 2 * eo(P(t, A.turns, A.turns + .8)) * (1 - eo(P(t, A.turn2, A.turn2 + .8))) - sway * D2R * SE(P(t, A.turns + .3, A.turns + .8));   // the picture holds level while the phone sways: it always knows which way is up
     var cam = camAt(t, tilt), z = cam.z, px = 1 / z; A.breath = 1 + (A.breath - 1) * (1 - SE(P(Math.log(z), Math.log(1.05), Math.log(1.6))));
     A.glowK = SE(P(t, A.know, A.know + .35)) * (1 - SE(P(t, A.dive + .4, A.dive + .9)));
@@ -1400,7 +1423,7 @@ var PF = (function(){
     A.gapK = SE(P(t, A.pull - .1, A.pull + .2)) * (1 - SE(P(t, A.out, A.out + .3))) * (.85 + .15 * bump(t, A.gap, .45));
     A.plateLit = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function(i){ return bump(t, A.plates + .06 * i, .5); });
     A.sigK = P(t, A.sig, A.sig + .6);
-    A.dieRot = tilt + cam.rot; A.ghostK = SE(P(t, A.pull, A.pull + .3)) * (1 - SE(P(t, A.out, A.out + .3))); A.arrowK = P(t, A.grav, A.grav + .45) * (1 - SE(P(t, A.out, A.out + .35)));
+    A.dieRot = tilt + cam.rot; A.ghostK = IO(P(t, A.pull, A.pull + .5)) * (1 - SE(P(t, A.out, A.out + .3))); A.ghostG = glowEnv(t, A.pull, .5); A.arrowK = P(t, A.grav, A.grav + .45) * (1 - SE(P(t, A.out, A.out + .35)));
     var glass = 1 - SE(P(Math.log(z), Math.log(1.5), Math.log(4.5)));
     g.setTransform(2, 0, 0, 2, 0, 0); ground(t);
     g.save(); g.translate(cam.cs.x, cam.cs.y); g.rotate(cam.rot); g.scale(z, z); g.translate(-cam.cw.x, -cam.cw.y);
@@ -1417,8 +1440,8 @@ var PF = (function(){
     var bl = Math.max(10, bx[0]), bt = Math.max(290, bx[1]), br = Math.min(530, bx[2]), bb = Math.min(688, bx[3]); if (bb < bt + 40) bb = bt + 40; var sb2 = $('subj').style; sb2.left = bl.toFixed(1) + 'px'; sb2.top = bt.toFixed(1) + 'px'; sb2.width = (br - bl).toFixed(1) + 'px'; sb2.height = (bb - bt).toFixed(1) + 'px';   // between the headline and the caption band
     // the 2 mm dimension (screen space, under the package while it fills the frame); it retracts into the package edge as the lid lifts
     var mk = IO(P(t, A.mm, A.mm + .55)) * (1 - IO(P(t, A.lid, A.lid + .35))), half = PKG / 2 * z;
-    if (mk > .002 && half < 330) { var y0 = Math.min(626, cam.cs.y + half + 26), x0 = cam.cs.x - half, x1 = cam.cs.x + half; g.strokeStyle = INK; g.lineWidth = 3; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(mix(cam.cs.x, x0, mk), y0); g.lineTo(mix(cam.cs.x, x1, mk), y0); g.stroke(); [x0, x1].forEach(function(x){ g.beginPath(); g.moveTo(mix(cam.cs.x, x, mk), y0 - 12 * mk); g.lineTo(mix(cam.cs.x, x, mk), y0 + 12 * mk); g.stroke(); });
+    if (mk > .002 && half < 330) { var y0 = Math.min(626, cam.cs.y + half + 26), x0 = cam.cs.x - half, x1 = cam.cs.x + half; g.save(); g.strokeStyle = KEY; g.lineWidth = 1; g.lineCap = 'round'; g.shadowColor = 'rgba(127,176,255,' + (.55 * glowEnv(t, A.mm, .55)).toFixed(3) + ')'; g.shadowBlur = 9;   /* draft #4: a 2 px key line that draws out with a mild glow */
+      g.beginPath(); g.moveTo(mix(cam.cs.x, x0, mk), y0); g.lineTo(mix(cam.cs.x, x1, mk), y0); g.stroke(); [x0, x1].forEach(function(x){ g.beginPath(); g.moveTo(mix(cam.cs.x, x, mk), y0 - 12 * mk); g.lineTo(mix(cam.cs.x, x, mk), y0 + 12 * mk); g.stroke(); }); g.restore();
       g.fillStyle = INK; g.globalAlpha = cl(mk * 1.6); g.font = '800 46px Sora'; g.textAlign = 'center'; g.textBaseline = 'top'; g.textBaseline = 'top'; g.fillText('2 mm', cam.cs.x, y0 + 14 + 8 * (1 - mk)); g.globalAlpha = 1; g.textAlign = 'left'; }
     inset(t, tilt + cam.rot, SE(P(t, A.tilt - .1, A.tilt + .4)) * (1 - SE(P(t, A.out, A.out + .4))));
     // ---- the headline slot (one small line + one big word), swapped as a sequence, never two stacked ----

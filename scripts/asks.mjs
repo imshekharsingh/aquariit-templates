@@ -9,7 +9,7 @@
 //                  REF <id> <time> <channel|-> <url|-> <file type|-> <note>; for each file a small JPEG preview (an image scaled to 720 px, a clip as
 //                  a 4x2 sheet of 8 frames spread over the whole clip; ASKS {"full": [ids]} adds time-stamped sheets of the whole clip at 1 frame a second) as a "B64 ref-<id>.jpg <base64>" log line (stderr, not the summary):
 //                  node scripts/media/from-log.mjs <run id> <dir> turns them back into files. Study each into design/references.md, then refs-done
-//   refs-study:    ASKS {"ids": [10], "reels": ["study/showreel-x-preview.mp4"], "sheets": true}: the action count (scripts/qa/action-count.py) of references (any state) and our reels, plus 2 fps sheets
+//   refs-study:    ASKS {"ids": [10], "reels": ["study/showreel-x-preview.mp4"], "sheets": true}: the action count (scripts/qa/action-count.py) of references (any state) and our reels, plus 2 fps sheets; "probe", "frames" [t] (native size) and "seq" [[t0,t1]] (every frame) for pixel studies; "calm": true runs scripts/qa/calm-metrics.py
 //                  "lab": true (owner, 28 Nov 2026) runs the reference lab instead (scripts/qa/ref-lab.py): CROP, MOVES (ease, overshoot), sound HITS by kind, the 5 KEY moments
 //                  as one 6-frame strip each (B64 lab-<label>-km<n>-t<s>.jpg) with TEXT LIFE, a SCORECARD table and GAP lines for our reels; it includes the action count and sound lines. Lab v2 (28 Nov): CAMERA (actions with the camera removed), SYNC (sound within 40/80 ms of an action), BALANCE (estimates), COLOUR and SAMENESS against the channel's last 3 reels (fetched here from captions.json postOn order), SCORECARD 2. Default off keeps the fast path
 //   refs-done:     (also "checklist", "stills", "replies", "close": true, see below) ASKS = {"ids": [3], "state": "studied" | "used", "note": "what was taken, or the reel it went into"}; the app shows the note
@@ -80,18 +80,34 @@ if (ACTION === 'refs-study') {   // owner, 28 Nov 2026: count actions per second
   const { execFileSync, spawnSync } = await import('node:child_process'), { mkdtempSync, readFileSync, readdirSync, createWriteStream } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
   const { Readable } = await import('node:stream'), { pipeline } = await import('node:stream/promises'), td = mkdtempSync(join(tmpdir(), 'study-'));
   const jobs = [...ids.map((i) => ({ label: `ref-${i}`, url: `${SITE}/api/refs/${i}/file` })), ...reels.map((r) => ({ label: r.replace(/^study\//, '').replace(/\.mp4$/, ''), url: `${SITE}/reels/${r}` }))];
-  const got = [];
+  const got = [], calm = [];
   for (const j of jobs) {
     const g = await fetch(j.url, { headers: { Cookie: cookie } });
     if (!g.ok) { console.log(`STUDY ${j.label}: not available (HTTP ${g.status}${g.status === 404 ? ': deleted or never uploaded' : ''})`); continue; }
     const src = join(td, j.label); await pipeline(Readable.fromWeb(g.body), createWriteStream(src));
+    if (q.calm) calm.push(`${j.label}=${src}`);   // calm and elegance meter (11 Dec 2026): scripts/qa/calm-metrics.py, the same way on references and our reels
     if (q.lab) { got.push(`${j.label}=${src}`); }
-    else try { console.log(execFileSync('python3', ['scripts/qa/action-count.py', src, j.label], { timeout: 600000 }).toString().trim()); } catch (e) { console.log(`STUDY ${j.label}: count failed (${e.message.split('\n')[0]})`); }
+    else if (!q.calm) try { console.log(execFileSync('python3', ['scripts/qa/action-count.py', src, j.label], { timeout: 600000 }).toString().trim()); } catch (e) { console.log(`STUDY ${j.label}: count failed (${e.message.split('\n')[0]})`); }
     if (q.sheets) {
       const pat = join(td, `${j.label}-s%02d.jpg`);
       try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', "fps=2,scale=135:-2,drawtext=text='%{pts\\:hms}':x=3:y=3:fontsize=13:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=8x5", '-q:v', '6', pat], { stdio: 'ignore', timeout: 300000 }); } catch (e) { console.log(`  (sheets ${j.label} failed)`); }
       let n = 0; for (const s of readdirSync(td).filter((x) => x.startsWith(`${j.label}-s`) && x.endsWith('.jpg')).sort()) { console.error(`B64 ${s} ${readFileSync(join(td, s)).toString('base64')}`); n++; }
       console.log(`  ${j.label}: ${n} sheets (2 frames a second, 20 s a sheet)`);
+    }
+    // full-resolution study (11 Dec 2026, Ref 42 pixel study): "probe": true prints the streams (size, fps, audio); "frames": [t, ...] (up to 24)
+    // prints native-size JPEGs <label>-f<t>.jpg; "seq": [[t0, t1], ...] (up to 4, each up to 2 s) prints every frame at "seqfps" (default 30, max 60)
+    // and "seqw" px wide (default 540) as <label>-q<k>-<n>.jpg, for measuring easing curves. All as B64 lines like the sheets.
+    if (q.probe) try { console.log(`PROBE ${j.label} ` + execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels,bit_rate:format=duration,size', '-of', 'compact', src]).toString().trim().replace(/\n/g, ' | ')); } catch { console.log(`PROBE ${j.label}: failed`); }
+    for (const t of (Array.isArray(q.frames) ? q.frames : []).slice(0, 24).map(Number).filter((x) => x >= 0)) {
+      const out = join(td, `${j.label}-f${t.toFixed(2)}.jpg`);
+      try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', src, '-frames:v', '1', '-q:v', '2', out], { stdio: 'ignore', timeout: 60000 }); console.error(`B64 ${j.label}-f${t.toFixed(2)}.jpg ${readFileSync(out).toString('base64')}`); } catch { console.log(`  (frame ${t} ${j.label} failed)`); }
+    }
+    for (const [k, st] of (Array.isArray(q.seq) ? q.seq : []).slice(0, 4).entries()) {
+      const t0 = +st[0], t1 = +st[1], fps = Math.min(60, Math.max(5, +q.seqfps || 30)), w = Math.min(1080, Math.max(180, +q.seqw || 540)); if (!(t1 > t0) || t1 - t0 > 2) { console.log(`  seq ${k}: needs [t0, t1] with t1 - t0 up to 2 s`); continue; }
+      const pat = join(td, `${j.label}-q${k + 1}-%03d.jpg`);
+      try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t0), '-t', String(t1 - t0), '-i', src, '-vf', `fps=${fps},scale=${w}:-2`, '-q:v', '3', pat], { stdio: 'ignore', timeout: 120000 }); } catch { console.log(`  (seq ${k + 1} ${j.label} failed)`); }
+      let n = 0; for (const s of readdirSync(td).filter((x) => x.startsWith(`${j.label}-q${k + 1}-`)).sort()) { console.error(`B64 ${s} ${readFileSync(join(td, s)).toString('base64')}`); n++; }
+      console.log(`  ${j.label}: seq ${k + 1} ${t0}-${t1} s at ${fps} fps, ${w} px wide (${n} frames)`);
     }
     // strips (6 Dec 2026, owner chat: judge a reference's transitions frame by frame): ASKS "strips": [[t0, t1], ...] at "fps" (default 8),
     // one row of frames per stretch, each frame stamped with its time; printed as B64 lines like the sheets
@@ -102,6 +118,7 @@ if (ACTION === 'refs-study') {   // owner, 28 Nov 2026: count actions per second
         console.error(`B64 ${j.label}-strip${k + 1}-${t0}-${t1}.jpg ${readFileSync(out).toString('base64')}`); console.log(`  ${j.label}: strip ${k + 1} ${t0}-${t1} s at ${fps} fps (${n} frames)`); } catch (e) { console.log(`  (strip ${k + 1} ${j.label} failed)`); }
     }
   }
+  if (calm.length) { const r = spawnSync('python3', ['scripts/qa/calm-metrics.py', ...calm], { timeout: 1200000, maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'inherit'] }); console.log((r.stdout || '').toString().trim()); if (r.status !== 0) console.log(`CALM failed (exit ${r.status})`); }
   if (q.lab && got.length) {   // one run for all videos: the scorecard and GAP lines compare them; the key-moment strips go to stderr as B64 lines
     // lab v2 (28 Nov 2026): the channel's last 3 reels before each of ours (captions.json, postOn order, newest first), fetched the same way, for the colour SAMENESS score
     const last3 = []; let cap = {}; try { cap = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')); } catch { /* not checked out */ }
