@@ -1,0 +1,10 @@
+{
+ "name": "showreel-tech-phone-tilt",
+ "note": "Reference photos for the hero-object design check only (builder, 11 Dec); not yet used in the reel.",
+ "media": [
+  {"id": "ref-mems", "queries": ["MEMS accelerometer", "accelerometer MEMS SEM", "MEMS comb drive", "microelectromechanical accelerometer"], "sources": ["wikimedia", "openverse", "nasa", "loc"], "cut": false, "min_side": 600},
+  {"id": "ref-mems-2", "queries": ["MEMS accelerometer", "MEMS comb drive", "MEMS sensor microscope"], "sources": ["wikimedia", "openverse", "nasa"], "pick": 1, "cut": false, "min_side": 600},
+  {"id": "ref-chip", "queries": ["accelerometer chip circuit board", "MEMS sensor chip package", "smartphone logic board"], "sources": ["wikimedia", "openverse"], "cut": false, "min_side": 800, "avoid": ["apple", "iphone", "samsung", "logo"]},
+  {"id": "ref-phone", "queries": ["smartphone held in hand", "smartphone"], "sources": ["wikimedia", "openverse"], "cut": true, "min_side": 900, "avoid": ["apple", "iphone", "samsung", "logo", "advert"]}
+ ]
+}
