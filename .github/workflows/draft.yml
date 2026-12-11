@@ -1,6 +1,6 @@
 name: Draft
 
-# The DRAFT gate (owner, 2 Dec 2026): the whole reel at 540x960 and 30 fps with the REAL voice and sound, every Output QA check valid at that size run on it
+# The DRAFT gate (owner, 2 Dec 2026): the whole reel at 1080x1920 (checks on a 540x960 copy) and 30 fps with the REAL voice and sound, every Output QA check valid at that size run on it
 # (scripts/draft.mjs), before the one real render. A web reel posting from 2026-12-03 is not rendered (Showreel workflow, scripts/review-gate.mjs) until
 # review/web/<name>.draft.md says "DRAFT: PASS <fingerprint>". No secret is needed for the voice (Kokoro is open); the optional LAB lines read the previous
 # reel from R2 with the same Cloudflare secrets as the Showreel workflow. Run by hand: Actions -> Draft -> config. When it is red, fix what it names and run it
@@ -82,7 +82,7 @@ jobs:
           grep -E '^FAIL ' draft.log | head -8 | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Draft::$l"; done
           exit $rc
       - name: Draft video to the app (Good / Not yet on the client's phone)
-        # owner chat, 11 Dec 2026 (design/draft-check.md): after a PASS the 540x960 draft with the real voice goes to the app (R2 drafts/, the reel's page, one push).
+        # owner chat, 11 Dec 2026 (design/draft-check.md): after a PASS the full-size 1080x1920 draft with the real voice goes to the app (R2 drafts/, the reel's page, one push).
         # A failed upload never fails the draft; the builder then reads the line and sends it by hand (node scripts/draft-upload.mjs <reel> <file>).
         if: success()
         continue-on-error: true

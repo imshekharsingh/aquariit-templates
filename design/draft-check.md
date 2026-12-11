@@ -4,6 +4,11 @@ Why: the client cannot judge motion from stills, and no model here can watch vid
 is the strongest check we have. The skill that makes it a step: `.claude/skills/studio-draft-check/SKILL.md`. The reel card that keeps the context when work is
 handed to a new session: `.claude/skills/studio-handover/SKILL.md`. The gate that enforces it before the render: design/client-gate.md.
 
+## Full size, always (client, 11 Dec 2026)
+Client, 11 Dec 2026: "Yes, always send the full size because that's important. Else I'll always report it without knowing that it's not the required fix there."
+- The draft video in the app is the FULL-SIZE 1080x1920 file (30 fps, libx264 crf 18, preset medium, yuv420p, no grain or blur: those belong to the final). The old 540x960 fast encode made text edges rough and thin parallel lines shimmer, so the client reported the preview, not the reel. `scripts/draft.mjs` makes the full-size file, runs its own checks on a 540x960 copy (`out/draft/<name>/check/`, never uploaded), and `scripts/draft-upload.mjs` sends only the full-size one. The app player plays that file as it is (no poster, no smaller stream). The Worker accepts up to 90 MB (Worker request limit 100 MB).
+- **Graders (owner chat, reviewer) check FULL-SIZE 1080 stills of the draft, not only the 3 fps contact sheet,** for text edges, outlines and flicker, before any grade: pull frames at the key beats and at any fast move from the full-size MP4 (`ffmpeg -ss <t> -i <draft.mp4> -frames:v 1 f.png`) and look at them at 100 %. A grade given from the contact sheet alone does not count.
+
 ## What the app does (built)
 - After a Draft PASS the Draft workflow runs `node scripts/draft-upload.mjs <reel> <file.mp4>` (needs the secret STAGE_KEY in the workflow, nothing in a session: the
   network proxy adds it). The Worker stores it in the private R2 bucket as `drafts/<reel>-d<n>.mp4` (n = the next free number), serves it at `/reels/drafts/...` to the
@@ -22,7 +27,7 @@ handed to a new session: `.claude/skills/studio-handover/SKILL.md`. The gate tha
   The owner chat sets it with the grade: `--gut 8/10` (the gut mark out of 10; below 8 = sent back, else waiting) and optionally `--status waiting|sent-back` to override. A sent-back draft is only useful if the builder is really making the next one: tell the builder in the same message.
 - The stills sheet stays lower down, without buttons once a draft exists. Today's "to check" list shows the reel with "Draft #n" until the client reacts.
 - A draft that fails the Draft gate is never uploaded (the client's 10 seconds are not spent on a reel the scripts already reject).
-- Drafts stay in R2 (about 2-4 MB each); nothing goes to GitHub.
+- Drafts stay in R2 (full size: see the measured size in design/runbook-reels.md; the cap is 90 MB); nothing goes to GitHub.
 
 ## Who reads the reaction
 Whoever reads the Feedback (the probe's owner chat, or a builder via `ACTION=feedback node scripts/asks.mjs`) writes it VERBATIM into the CLIENT section of
