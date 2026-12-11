@@ -125,3 +125,12 @@ Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE o
   (c) header letter-spacing 0 and CERTIFIED placed 12 css after the measured end of SPEED.
 - Local check before dispatch: output-qa.py --only flicker on a local draft-size capture: PASS (none over limit, whole reel; 11.4-11.8 and 12.9-13.4 s
   included). The same tool on the CI draft 3 file reproduces its two fails (6.4 / 7.7), so the local reading matches CI.
+
+## DRAFT 4 (CI run 48694491817 @87ba752): DRAFT: FAIL 730116d2 (PACE payoff pause 1.68 s; FLICKER jump 5.2 at 13.33 s)
+- The 11.60 s A-B-A is gone. PACE: same config as drafts 2-3 (1.50 s); the recogniser heard line 3 at 12.0 s (11.9 before): both pauses sat at their edge.
+- Draft 5 (owner chat GO; 0.1 s margin on every limit): voice.at [0.5, 5.58, 11.55] (pause 1 about 1.10 s, payoff pause about 1.35-1.5 s),
+  reel 16.45 s (last word about 1.5 s before the end); flicker_ok windows moved with them. The 13.1-13.4 s jump was the rows' 3 px rise snapping
+  1 px in one frame on the light label: rows now wipe without a rise (0.7 s), ticks appear as each row finishes (no scale kick), the scan runs 1.2 s.
+  The floor light on the pulse's arrival rises over 0.14 s (it was 2 frames: a local jump 16.5) and settles in 0.4 s. The $40 tag's fall runs 0.8 s.
+- Local draft-size capture, Output QA's own flicker measure on every frame (it reproduces CI's draft 3 numbers exactly): A-B-A max 1.01 (limit 4.0),
+  jump max 2.30 (limit 5.0); flash band/foot 0 px, whole max 988 px at 15.87 s (declared loop).

@@ -1281,8 +1281,8 @@ var PF = (function(){
     // the tech palette (design/colour-system.md section 4): support brass (key light, tag edges), aluminium plug metal, the green-tinted key pool, the light tag card
     allow: ['#1f8a4c', '#f2f3f1', '#dfe3e1', '#c9a476', '#f2dcb6', '#f0dcbf', '#786852', '#283130', '#f1ede4', '#ddd7ca', '#c0c5c7', '#6c7376', '#a4abae', '#d5dadb', '#f4f6f6'] });
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
-  var TEXT = "Two HDMI cables look the same, but one costs ten times more. Only the certified one has passed official tests for four K at one hundred twenty hertz. Scan the label before you buy, because the price tag proves nothing.", DUR = 16.8;
-  var AT = [0.5, 5.66, 11.8];   // the config's voice.at (concept 0.3 / 5.3 / 11.8, moved 0.2 s for the 17 s length, rules-tech A1; re-pinned from the first draft)
+  var TEXT = "Two HDMI cables look the same, but one costs ten times more. Only the certified one has passed official tests for four K at one hundred twenty hertz. Scan the label before you buy, because the price tag proves nothing.", DUR = 16.45;
+  var AT = [0.5, 5.58, 11.55];   // the config's voice.at (concept 0.3 / 5.3 / 11.8, moved 0.2 s for the 17 s length, rules-tech A1; re-pinned from the first draft)
   var ACC = '#72cf8e', AL = '#d56b5f', IO = E.inOut3, TAU = Math.PI * 2, EZ = PK.EASE;
   var V, PH, A = {}, LAST = {};
   var ROW = [458, 572];   // the cables' centre lines (frame px / 2): certified $4 on top, $40 below; group x 96-399 (56 % of the width), centre y 52.6 %
@@ -1365,7 +1365,7 @@ var PF = (function(){
     A.arrA = A.sig + A.SD; A.arrB = A.sig + .12 + A.SD; A.cav = Math.max(A.arrB + .6, at('hertz', 1, 10.3) - .2);
     // LINE 3: the headline turns to LABEL; the tile morphs into the scan panel on "Scan"; the scan line; the rows tick in turn; the tags drop on "price"
     A.sw2 = Math.max(A.cav + .9, (S[2] || 12.0) - .25); A.morph = Math.max(A.sw2 + .35, at('Scan', 1, 12.3) - .05); A.MD = .6;
-    A.scan = A.morph + A.MD - .05; A.SC = .75; A.rowT = [.38, .66, .94].map(function(f){ return +(A.scan + A.SC * f - .05).toFixed(3); });   // rows start as the scan line reaches them (critic d2 2)
+    A.scan = A.morph + A.MD - .05; A.SC = 1.2; A.rowT = [.38, .66, .94].map(function(f){ return +(A.scan + A.SC * f - .05).toFixed(3); });   // rows start as the scan line reaches them (critic d2 2)
     A.drop = Math.max(A.rowT[2] + .55, at('price', 2, 14.3) - .1); A.cavOut = A.drop - .3;
     A.LS = DUR - .8;   // the loop: un-build to frame 0
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
@@ -1426,9 +1426,9 @@ var PF = (function(){
     // ---- camera: one slow 4 % push to the payoff, handed back over the loop; layers at 1 : 1.5 : 2; a 1 % breathing pan ----
     var z = .04 * IO(P(t, .1, 3.2)) * (1 - IO(P(t, A.LS, DUR)));
     var pan = Math.sin(TAU * u * 2), dx = 5 * pan * live, dy = 3 * Math.sin(TAU * u * 3 + 1) * live;
-    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 500px'; el.style.transform = 'translate(' + (dx * q[1] * .6).toFixed(2) + 'px,' + (dy * q[1] * .6).toFixed(2) + 'px) scale(' + (1 + z * q[1] / 1.5).toFixed(5) + ')'; });
+    [['Lb', 1], ['Lh', 1.5], ['Lf', 2]].forEach(function(q){ var el = $(q[0]); el.style.transformOrigin = '270px 500px'; var pm = q[0] === 'Lh' ? 0 : 1; el.style.transform = 'translate(' + (dx * q[1] * .6 * pm).toFixed(2) + 'px,' + (dy * q[1] * .6 * pm).toFixed(2) + 'px) scale(' + (1 + z * q[1] / 1.5).toFixed(5) + ')'; });   // the set layer (text on the light label) holds its x/y: sub-pixel pans snapped its text 1 px (draft 4 jump); ground and dust keep the pan, so the parallax stays
     // ---- light: the brass key wanders 4 % of the width; the certified signal's arrival lifts the floor pool 10 % (within 2 frames) and it settles in 0.4 s ----
-    var arrLit = SE(P(t, A.arrA, A.arrA + .05)) * (1 - .5 * SE(P(t, A.arrA + .05, A.arrA + .45))) * (1 - SE(P(t, A.LS, A.LS + .4)));
+    var arrLit = SE(P(t, A.arrA, A.arrA + .14)) * (1 - .5 * SE(P(t, A.arrA + .14, A.arrA + .55))) * (1 - SE(P(t, A.LS, A.LS + .4)));
     $('key').style.transform = 'translateX(' + (11 * Math.sin(TAU * u * 3) * live).toFixed(2) + 'px)';
     $('floor').style.opacity = (.9 + .1 * arrLit).toFixed(3); $('floorg').style.opacity = arrLit.toFixed(3);
     [].forEach.call($('dust').children, function(el, j){ var d = DUST[j], c = u * d.n + d.ph, f = c - Math.floor(c), rise = (10 + 8 * d.ph) * DUR / d.n;
@@ -1469,8 +1469,8 @@ var PF = (function(){
     // ---- the tags: hang from the coils, swing on the landings and on their cues, sway 1.5 deg on 2.4 s; both drop away on "price tag" (pull down) ----
     [0, 1].forEach(function(k){ var tg = $('tag' + k), land = k ? A.landB : A.landA, cy = dropY(t, land, 46);
       var dl = tb - land, sw = (dl > 0 ? -11 * Math.exp(-2.4 * dl) * Math.sin(TAU * dl / .85) : 0) + 1.5 * Math.sin(TAU * t / 2.4 + k * 2) * live + (k ? 7 * kick(t, A.ten + .02, .6) : 6 * kick(t, A.tagLit, .5));
-      var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop + .12 * (1 - k), A.drop + .12 * (1 - k) + .5), back2 = SE(P(t, A.LS + .1, A.LS + .6));
-      var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .5) : 0, fallY = 50 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .4, .3) * (1 - back2), fallX = 196 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
+      var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop, A.drop + .8), back2 = SE(P(t, A.LS + .1, A.LS + .6));
+      var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 50 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 196 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
       tg.style.left = '27px'; tg.style.top = (ROW[k] - 4) + 'px';
       tg.style.transform = 'translate(' + fallX.toFixed(2) + 'px,' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw * (1 - fe) + fallR).toFixed(3) + 'deg)';
       tg.style.visibility = 'visible'; tg.style.opacity = (1 - .6 * fe).toFixed(3);
@@ -1505,9 +1505,9 @@ var PF = (function(){
     $('lkd').setAttribute('opacity', (lp > .98 ? SE(P(t, A.tagLit - .02, A.tagLit + .1)) * (1 - IO(P(t, A.morph - .3, A.morph - .2))) : 0).toFixed(3)); $('lkd').setAttribute('r', (3 + 1.5 * kick(t, A.tagLit, .35)).toFixed(2));
     // the scan: a green line travels down the QR and across the panel; each row lights with its tick as the line reaches it
     var scp = P(t, A.scan, A.scan + A.SC), scn = $('scan'); scn.style.top = (16 + 114 * scp).toFixed(2) + 'px'; scn.style.opacity = (.9 * (scp > 0 && scp < 1 ? SE(P(scp, 0, .12)) * (1 - SE(P(scp, .88, 1))) : 0)).toFixed(3);
-    [0, 1, 2].forEach(function(j){ var rw = $('r' + j), rt = A.rowT[j], w = SE(P(t, rt, rt + .6)) * gone;
-      rw.style.clipPath = 'inset(0 ' + (100 * (1 - w)).toFixed(2) + '% 0 0)'; rw.style.transform = 'translateY(' + (3 * (1 - w)).toFixed(2) + 'px)';
-      var ck = rw.querySelector('svg'); ck.style.transform = 'scale(' + (1 + .15 * kick(t, rt + .25, .35)).toFixed(4) + ')'; });
+    [0, 1, 2].forEach(function(j){ var rw = $('r' + j), rt = A.rowT[j], w = P(t, rt, rt + .7); w = (w * w * (3 - 2 * w)) * .5 + w * .5; w *= gone;
+      rw.style.clipPath = 'inset(0 ' + (100 * (1 - w)).toFixed(2) + '% 0 0)'; rw.style.transform = 'none';
+      var ck = rw.querySelector('svg'); ck.style.transform = 'none'; ck.style.opacity = SE(P(t, rt + .2, rt + .45)).toFixed(3); });
     $('rows').style.visibility = t > A.rowT[0] - .05 ? 'visible' : 'hidden';
     // ---- the headline slot: state 0 "10x the PRICE." builds letter by letter (frame 0: "10x" in, "the" arriving); the strike draws on "ten"; state 1 "Only one is TESTED."; state 2 "Check the LABEL."; the loop rolls back to state 0 ----
     var st = t < A.sw1 ? 0 : t < A.sw2 ? 1 : t < A.LS ? 2 : 0, swt = [0, A.sw1, A.sw2][st], prev = st === 1 ? 0 : st === 2 ? 1 : 2;
