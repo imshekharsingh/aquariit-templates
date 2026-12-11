@@ -3455,3 +3455,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 ## 11 Dec 2026 - c3 last-step rescue: final state carried to main (owner chat)
 - The pipeline could not merge claude/c3-last-step-rescue-2 @ 10155b1 (earlier states of the same branch were already squashed into main as #3024/#3025, so the last push conflicted). This branch takes the rescue tip's c3 files as they are (scene c9729270, Draft 4 PASS, preflight-all PASS) so the render can be dispatched from main.
 - Lesson: a builder keeps pushing to a branch after the pipeline merged it; the next push conflicts. One new branch per push after a merge.
+
+## 11 Dec 2026 - c3 last-step script v2 (builder): client "a stranger can't tell what it is about"; ready for render d30ed0ac
+- Script v2: "Sometimes the last step looks like the floor. Grey stairs on grey floors hide every edge, and you fall. English building rules ask for a contrasting strip on each edge. Fifty five millimetres wide. Add one, and the last step can't hide anymore." No primary source for "most falls happen on the last step", so no statistic. Line-by-shot table and cold-viewer sentence in the direction card (points 70-74).
+- Drafts: v2-1 FAIL PACE (line 2 4.85 w/s), v2-2 FAIL PACE (4.65 w/s, payoff pause 1.64, overall 2.77), v2-3 PASS d30ed0ac (2.59 overall, line 2 4.10).
+- Lessons: Voice check samples run long: in the mixed draft the recogniser measured line 2 about 0.75 s shorter than alone (ratio about 0.78), so plan a sentence at 3.3 w/s alone or slower; cutting words barely moves the overall rate (speech time falls with them): the levers are pauses near their cap and slower lines; starting the voice later shrinks the measured span and does not help.
