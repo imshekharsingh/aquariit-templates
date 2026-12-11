@@ -3,10 +3,11 @@ WAIVED: LOOK (owner chat 11 Dec: floor band lifted so the bottom of the frame is
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: critic fixes 1-6 applied (builder, Fri 11 Dec); ONE draft on CI, then the owner chat grades it and dispatches the one render (parts=3).
+STEP: critic fixes 1-6 applied; draft #1 DRAFT: PASS 0a1ccfcb (CI run 48744014375) is in the app; the builder has stopped.
 NEXT: owner chat: grade the draft and dispatch render 5; then the critic confirms the final MP4. The builder stops after the draft.
 TRIED AND REJECTED: a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 ## CLIENT
+CURRENT DRAFT: #1
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
@@ -241,4 +242,4 @@ Picture only: script v2, voice.at, pauses, palette roles and beats unchanged. Sc
 Local checks: stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; ELEMENT SOUND 0 % (unchanged from the approved version); PREFLIGHT-ALL PASS 0a1ccfcb. Sheet (3 fps, local, simulated voice): review/c3/showreel-c3-last-step.fix-sheet.jpg. Fall at full size: review/c3/showreel-c3-last-step.fix-fall.png (5.80 before / 5.97 impact / 6.30 after); 55 mm: review/c3/showreel-c3-last-step.fix-55mm.png.
 Hero test (point 78): from the 6.3 s frame, a stranger names the stairs and a shoe that went down them and tipped; from 13.0 s, a yellow strip on a step edge, 55 mm each way.
 LOCKED: 14 of 14 hold (3 "drop and wobble" at 0.45-0.62 s is the cold open, unchanged; 11 the 55 mm marks still draw in on "fifty" as their own beat; 9 the hook leaves before the push and returns after the pull).
-
+Draft #1 (CI run 48744014375, commit 36f5242): DRAFT: PASS 0a1ccfcb (real voice, Kokoro). PACE 2.59 words/s; ENDING 2.6 s before the end; SOUND, EDGES, HARMONY PASS (H4 0.65, H6 0.27); LOOK final only (WAIVED by the owner chat's ruling); WARN LICENCE, FLICKER, N4, N5 (as on the earlier drafts). In the app: "draft #1 of showreel-c3-last-step is in the app". Builder stops here: the owner chat grades it and dispatches the one render (parts=3).
