@@ -3720,3 +3720,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - Look kit: travel never crosses text (owner chat; branch claude/look-kit-routing, on top of the merged kit #3288 plus the fixes commit)
 - PL.travel routes the arc around visible text (tries both ways and wider); PL.audit reports a part that flies over text; the demo's label moved out of the flight. Test added (reported with avoid:false, bent with the routing). Stills: review/kit/lookdemo-v3-*.png (v2 removed).
 
+
+## 11 Dec 2026 - ShotCraft recipes and the librosa trial (tooling job, client "incorporate only if it helps", cap $7; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
+- A adopted in part: scripts/kit/shotcraft.js (global SC, 13 recipes from Video ShotCraft, Apache-2.0, credit scripts/kit/NOTICE-shotcraft.md) on PK and PL, own inline markers, test scripts/qa/shotcraft-test.mjs (in npm run check), skill entry in studio-motion-designer, design/gold.md section. Before/after stills in review/kit/shotcraft/: deal, rowEmbed and downgrade are shown to help; lockup shows no difference at rest; the other 8 recipes are tested for timing only and marked "not shown". 5 cards were not found, not ported.
+- B not adopted: librosa onsets and beat grid were no closer to the real cue times than the lab's own envelope (lazy-v3 F1 .28 vs .32, beat grid .18 vs .22; c3 draft .08 vs .22); review/kit/librosa/report.md, repeat with scripts/qa/librosa-trial.py. No requirement added, ref-lab untouched.
+- No reel scene touched. npm run check passes up to its last step, html-validate, which is not installed in this container (same on main).
