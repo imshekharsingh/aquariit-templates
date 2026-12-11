@@ -181,6 +181,8 @@ Demo built only from the kit (web palette, 7.5 s): `scripts/explainer/demo/lookd
 | Change | `PL.into(oldEls, newEls, at)` | one-take scene change: the old group rises 15 % with ease-in while the next rises into place (overlapped, 67 ms stagger); no fade, no cut, no empty frame |
 | Default | `PL.alive(el, { from, at, until })` | travel (when `from`) + arrival ring + text-safe idle, for every object |
 
+**A travelling part never crosses text** (owner chat, 11 Dec): `PL.travel` tries the arc both ways and wider and keeps the first path that clears every visible text box; where none does, the draft audit reports "part X flies over the text ...": move the text (a label sits out of the flight, as in the demo) or lift it away first.
+
 **Do not use PA.idle on an object that holds text** in a look-kit scene: its 1.2 % breathe scales the text at rest (the LOOKKIT check reports it). Use the card edge shimmer or a counter, a scroll or typing.
 Colour-only filters (the channel grade `url(#pf-grade)`, saturate, brightness, contrast) are the finish layer's look and are not counted as a filter over text; blur and drop-shadow are.
 
