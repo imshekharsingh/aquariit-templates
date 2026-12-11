@@ -6,3 +6,5 @@ One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next
 2026-12-11 23:50 IST | studio | closed stale PRs #3213 (rejected A/B/C), #3240, #3166, #3124, #3087, #3044, #3028, #3022 | none
 2026-12-11 23:55 IST | popcorn-decoy, tech-tap-pay, tech-phone-tilt | money asks in Needs you (popcorn-next-d, tappay-next-d, tilt-next-d; ~$3-6 each, ONE change from review/feel-compare-2026-12-11.md) | start a Sonnet builder per reel on a yes
 2026-12-12 00:00 IST | showreel-c3-last-step | #3249 merged; critic-d8 review (#3295) hit merge conflicts; builder's fixed branch push refused by its permission check; render not dispatched | builder retries once; else client approves the push in session_01YGjqKHxU7MfFDbL3Du4hWX
+2026-12-12 00:20 IST | tech-phone-tilt | paused; draft #4 (run 48846497290) already running, builder pushes only its record | grade after last-step and tap-pay
+2026-12-12 00:20 IST | c3-popcorn-decoy | draft #9 in the app (DRAFT PASS 079f2a4a, run 48792679363); feel 6.5/10 (feel-compare); job ~$12-14 of $14 cap; builder stopped | next draft needs a client yes (one person, one tub lit at a time); after tap-pay
