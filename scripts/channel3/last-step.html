@@ -95,7 +95,7 @@ body:not(.ctx) #topband{display:none}
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="ctx" class="a"><div id="front" class="a"></div></div>
-  <div id="subj" data-subject style="position:absolute;left:34px;top:376px;width:473px;height:312px"></div>
+  <div id="subj" data-subject style="position:absolute;left:34px;top:376px;width:473px;height:304px"></div>
   <svg id="stair" viewBox="0 0 540 960"></svg>
   <svg id="ov" class="a" viewBox="0 0 540 960"></svg>
   <div id="qm" class="qm">?</div>
@@ -1631,7 +1631,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.grey1 = fb(at('grey', 1), st[1]); A.grey2 = fb(at('grey', 2), st[1] + 1.2); A.edge1 = fb(at('edge', 1), st[1] + 2.4); A.find = fb(at('find'), A.edge1 + .6);
     A.english = fb(at('English'), st[2]); A.bright = fb(at('contrasting'), st[2] + 1.4); A.fifty = fb(at('fifty'), A.bright + 1.0); A.milli = fb(at('millimetres'), A.fifty + .6);
     A.each = fb(at('each'), A.bright + .6); A.edge2 = fb(at('edge', 2), A.each + .3);
-    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = A.wide + .3; A.sweep = Math.max(A.each + .1, A.bright + .7);
+    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = Math.max(A.wide + .3, fb(at('Add'), st[3]) - .3); A.sweep = Math.max(A.each + .1, A.bright + .7);
     A.add = fb(at('Add'), st[3]); A.every = fb(at('every'), st[3] + 1.6); A.see = fb(at('see'), st[3] + 2.9);
     A.wipe = A.bright;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
     A.walk = A.add - .1;                                     // the shoe walks down the fixed stairs
@@ -1641,14 +1641,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.out = A.hidden + .75; A.rep = A.grey1 + .68;                                   // the shoe leaves after the miss
     walkPlan(); WALK._a = A.walk;
     window.COVER = .9;
-    var ZC = p3(N * G, R, W / 2);
+    var ZC = p3(N * G, R, W / 2), DM = p3(N * G - S1 * .5, R, W * .3);
     var FP = p3(336, 0, W * .42);
     MOVES = [
       [0, 1.3, 274, 512, 1.05, 'inOut3'],
       [A.out - .1, .9, 270, 510, 1.0, 'inOut3'],
       [A.grey1 - .2, 1.3, 330, 572, 1.22, 'inOut3'],
       [A.english - .3, .7, 270, 510, 1.0, 'inOut3'],
-      [A.push, 1.0, ZC[0] - 21, ZC[1] - 85, 1.345, 'inOut3'],
+      [A.push, 1.1, DM[0], DM[1] - 34, 3.18, 'inOut3'],   // rescue: close on the last nosing (screen scale about 3.1)
       [A.pull, 1.0, 270, 510, 1.0, 'inOut3'],
       [A.add - .1, 1.2, 270, 515, 1.04, 'inOut3'],
       [A.swap, 1.1, 262, 500, .97, 'inOut3'],
@@ -1877,8 +1877,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var km = OUT(P(t, A.fifty, A.fifty + .4)), kmo = 1 - IO(P(t, A.pull - .25, A.pull + .1)), kml = cl((km - .55) / .45) * kmo, km2 = OUT(P(t, A.fifty + .4, A.fifty + .8)), kml2 = cl((km2 - .55) / .45) * kmo;   // the measure draws in over 0.4 s on "fifty", labels after
     if (km > .002 && kmo > .002) { var L6 = TR[N - 1], dd = W * .3, m = '';
       var a3 = p3(L6.x1 - S1, L6.z, dd), b3b = p3(L6.x1, L6.z, dd), yl = a3[1] - 1, ax = a3[0], bx = b3b[0];   /* the dimension sits ON the strip's top face */
-      m += '<path d="M' + f1(ax) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(bx) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(ax - 9) + ' ' + f1(yl) + ' H' + f1(bx + 9) + '" stroke="' + INK + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>';
-      var ah = cl((km - .5) / .3) * kmo; m += '<path d="M' + f1(ax) + ' ' + f1(yl) + ' l-6 -3.2 v6.4 Z M' + f1(bx) + ' ' + f1(yl) + ' l6 -3.2 v6.4 Z" fill="' + INK + '" opacity="' + ah.toFixed(3) + '"/>';
+      m += '<path d="M' + f1(ax) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(bx) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(ax - 12) + ' ' + f1(yl) + ' H' + f1(bx + 12) + '" stroke="' + INK + '" stroke-width="1" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>';
+      var ah = cl((km - .5) / .3) * kmo; m += '<path d="M' + f1(ax) + ' ' + f1(yl) + ' l-7 -3 v6 Z M' + f1(bx) + ' ' + f1(yl) + ' l7 -3 v6 Z" fill="' + INK + '" opacity="' + ah.toFixed(3) + '"/>';
       var lx = (ax + bx) / 2, ly = yl - 32, rw = 76; if (false) m += '<g opacity="' + kml.toFixed(3) + '" transform="translate(0 ' + f1(4 * (1 - kml)) + ')"><path d="M' + f1(lx - 4) + ' ' + f1(ly + 14) + ' L' + f1(lx) + ' ' + f1(ly + 19) + ' L' + f1(lx + 4) + ' ' + f1(ly + 14) + ' Z" fill="#faf7f1"/><rect x="' + f1(lx - rw / 2) + '" y="' + f1(ly - 15) + '" width="' + rw + '" height="30" rx="15" fill="#faf7f1"/>' +
         '<text x="' + f1(lx) + '" y="' + f1(ly + 6.3) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="18" fill="' + INK + '">55 mm</text></g>';
       h += m; }
@@ -1929,14 +1929,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var ke2 = E.back(P(t, A.grey2 + .6, A.grey2 + .95), 2) * b3; if (ke2 > .002) h += '<text x="270" y="466" text-anchor="middle" font-family="Instrument Serif, serif" font-size="' + f1(64 * ke2) + '" fill="' + REDT + '">=</text>';
     return h + headline(t); }
   function headline(t){ var c = CAM, sp = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; };
-    var L = [[A.grey1 + .05, A.edge1 - .12, 'Grey on grey.', REDT, 84], [A.edge1 - .12, ST[2] - .25, 'No edge.', REDT, 104], [A.bright, A.fifty - .05, 'Contrast.', SAF, 104],
-      [A.fifty - .05, A.add - .05, '55 mm', SAF, 132], [A.add - .05, A.swap, 'Add one.', SAF, 104]], h = '', sc = 0;
+    var L = [[A.grey1 + .05, A.edge1 - .12, 'Grey on grey.', REDT, 84], [A.edge1 - .12, A.english - .05, 'No edge.', REDT, 104], [A.english - .05, A.bright, "England\u2019s rule.", CREAM, 86], [A.bright, A.fifty - .05, 'Contrast.', SAF, 104],
+      [A.fifty - .05, A.add - .05, '55 mm', SAF, 132], [A.add - .05, A.swap + .3, 'Add one.', SAF, 104]], h = '', sc = 0;
     L.forEach(function(l){ var ki = OUT(P(t, l[0], l[0] + .3)), ko = IO(P(t, l[1] - .2, l[1])), o = ki * (1 - ko); sc = Math.max(sc, o); if (o <= .002) return;
-      h += '<text x="40" y="' + f1(252 + 14 * (1 - ki) - 10 * ko) + '" font-family="Instrument Serif, serif" font-style="italic" font-size="' + l[4] + '" letter-spacing="-2" fill="' + l[3] + '" opacity="' + o.toFixed(3) + '">' + l[2] + '</text>';
+      h += '<text x="' + (l[4] < 90 ? 34 : 40) + '" y="' + f1(252 + 14 * (1 - ki) - 10 * ko) + '" font-family="Instrument Serif, serif" font-style="italic" font-size="' + l[4] + '" letter-spacing="-2" fill="' + l[3] + '" opacity="' + o.toFixed(3) + '">' + l[2] + '</text>';
       if (l[2] === '55 mm') { var L6 = TR[N - 1], d0 = sp(p3(L6.x1 - S1 * .5, L6.z, W * .3)), kl = OUT(P(t, A.fifty + .25, A.fifty + .6)) * (1 - IO(P(t, A.pull - .3, A.pull))), y0 = 272, y1 = d0[1] - 12, yy = mix(y0, y1, kl);
         if (kl > .002) h += '<path d="M150 ' + y0 + ' C150 ' + f1(y0 + 60) + ' ' + f1(d0[0]) + ' ' + f1(y1 - 80) + ' ' + f1(d0[0]) + ' ' + f1(y1) + '" stroke="' + SAF + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - kl).toFixed(3) + '"/>' + '<circle cx="150" cy="' + y0 + '" r="3.5" fill="' + SAF + '" opacity="' + kl.toFixed(3) + '"/>'; } });
     if (sc > .002) h = '<defs><linearGradient id="kscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071718" stop-opacity=".85"/><stop offset=".7" stop-color="#071718" stop-opacity=".55"/><stop offset="1" stop-color="#071718" stop-opacity="0"/></linearGradient></defs>' +
-      '<rect x="0" y="0" width="540" height="330" fill="url(#kscr)" opacity="' + sc.toFixed(3) + '"/>' + h;
+      '<rect x="0" y="0" width="540" height="' + f1(330 + 60 * cl((c[2] - 1.5) / 1.5)) + '" fill="url(#kscr)" opacity="' + sc.toFixed(3) + '"/>' + (c[2] > 1.5 ? '<rect x="0" y="0" width="540" height="300" fill="url(#kscr)" opacity="' + (sc * cl((c[2] - 1.5) / 1.2)).toFixed(3) + '"/>' : '') + h;   /* in close, a deeper scrim keeps the number on dark */
     return h; }
   function motes(t, c){ var s = ''; for (var m = 0; m < 9; m++) { var y0 = 420 + rnd(m + 300) * 420, x0 = 20 + rnd(m + 400) * 500, yy = y0 - 8 * t, xx = x0 + 6 * Math.sin(t * .5 + m) - (c[0] - 270) * .9 * c[2];
       yy = ((yy - 330) % 520 + 520) % 520 + 330; if (yy > 700) continue; s += '<circle cx="' + f1(xx) + '" cy="' + f1(yy - (c[1] - 500) * .9 * c[2]) + '" r="' + f1(1.1 + rnd(m + 500) * 1.1) + '" fill="' + WARM + '" opacity="' + (.18 + .08 * Math.sin(t + m)).toFixed(3) + '"/>'; }
@@ -1953,9 +1953,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var qk = E.back(P(t, 1.05, 1.4), 1.4) * (1 - IO(P(t, A.out - .2, A.out + .15))), wob = 6 * Math.sin(t * 4.2), qp = p3(326, 0, W * .42);
     EL.qm.style.left = f1(qp[0] - 50) + 'px'; EL.qm.style.top = f1(qp[1] - 196) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the Approved Document M chip grows out of the wall's top (left), holds, folds back into the wall
-    var dk = E.back(P(t, A.english - .05, A.english + .55), 1.2), dout = IO(P(t, A.bright - .15, A.bright + .1)), wp = [40, 236];
+    var dk = OUT(P(t, A.english + .15, A.english + .6)), dout = IO(P(t, A.bright - .15, A.bright + .1)), wp = [40, 236];
     // rescue: the card sits in the headline slot at screen size (counter-scaled against the camera), centred, 22 px type (44 px at 1080)
-    var cw = EL.doc.offsetWidth || 404, sx = mix(-cw - 20, (540 - cw) / 2, dk), sy = 150 - 8 * dout;
+    var cw = EL.doc.offsetWidth || 404, sx = (540 - cw) / 2, sy = mix(236, 282, E.back(P(t, A.english + .15, A.english + .6), 1.4)) - 8 * dout;   /* drops out of the headline */
     EL.doc.style.left = f1(CAM[0] + (sx - 270) / CAM[2]) + 'px'; EL.doc.style.top = f1(CAM[1] + (sy - 500) / CAM[2]) + 'px'; EL.doc.style.opacity = (cl(dk * 2) * (1 - dout)).toFixed(3);
     EL.doc.style.transformOrigin = '0 0'; EL.doc.style.transform = 'scale(' + (1 / CAM[2]).toFixed(4) + ')'; EL.doc.style.visibility = dk > 0 && dout < 1 ? 'visible' : 'hidden';
   }
