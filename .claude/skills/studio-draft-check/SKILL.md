@@ -3,7 +3,7 @@ name: studio-draft-check
 description: 'Builder step after every Draft: put the draft video in the app, tell the owner chat "draft #n of <name> is in the app", stop until the client reacts (Good / Not yet) or the owner chat makes the cut-off call; on Not yet apply the note with the reviewer''s fix list, re-check the locked list, make the next draft; stop after 2 Not yet rounds and report. Our own skill (11 Dec 2026).'
 ---
 
-# Studio draft check, skill v1 (11 Dec 2026)
+# Studio draft check, skill v1.2 (12 Dec 2026)
 
 Why: the client cannot judge motion from stills, and no model here can watch video in real time or hear sound. The client's 10 seconds on the DRAFT VIDEO on a phone is
 the strongest check we have (design/draft-check.md). The gate that enforces it before the render: design/client-gate.md (scripts/client-gate.mjs). Hand-overs: studio-handover.
@@ -18,7 +18,8 @@ report. The owner chat grades the same way with a gut score (lazy-v3 = 8/10; bel
    the draft MP4 your kit made). A draft that FAILS a check is never uploaded.
 2. Write `CURRENT DRAFT: #<n>` in the reel's review file (CLIENT section) and update the card's STEP and NEXT (studio-handover).
 3. Message the owner chat (send_message, one plain line): `draft #<n> of <name> is in the app`. The app sends the client one push.
-   The owner chat then GRADES the draft (the 78 points of design/premium-bar-69.md) and posts the grade, which the client sees under the video: `node scripts/draft-grade.mjs <name> <n> --score 61/78 --verdict "one line, gut" --weak "first|second|third" [--sections "Core 8/10|Layout 20/27|..."]`. You do not grade your own draft.
+   The owner chat then GRADES the draft (the 78 points of design/premium-bar-69.md) and posts the grade, which the client sees under the video: `node scripts/draft-grade.mjs <name> <n> --score 61/78 --verdict "one line, gut" --weak "first|second|third" --gut 8/10 [--sections "Core 8/10|Layout 20/27|..."] [--status waiting|sent-back]`. You do not grade your own draft.
+   The grade sets the draft's STATUS in the app: gut 8/10 or better = "Waiting on you" (the client gets the one push and taps Good / Not yet); below 8 = "Sent back by owner chat" with the reason and "draft #n+1 in progress" (no push). If the owner chat sends a draft back, make draft #n+1 at once; the client sees that it is being re-worked.
 4. **STOP.** Do not render, do not start the next stage, do not poll. The reaction comes as a Feedback item `DRAFT <name> #<n>: Good` or `...: Not yet: <note>` (read by the
    probe, which messages the owner chat; the owner chat or a session reading `ACTION=feedback node scripts/asks.mjs` writes it VERBATIM into CLIENT with the draft number and date).
    The only other way forward is the owner chat's line `OWNER CHAT CALL <date>: <reason>` (the cut-off passed with no reply; CLAUDE.md: a reel not clear by 21:00 IST is held).
@@ -47,4 +48,5 @@ The app's Today screen shows each reel as Idea, Script, Look, Build, Draft, Rend
 
 ## Changelog
 - v1 11 Dec 2026: first version.
+- v1.2 12 Dec 2026: each draft has a STATUS in the app (Waiting for you / Sent back by owner chat / Replaced by draft #n / Good / Not yet), set with the grade (--gut, --status); the push goes only for Waiting for you.
 - v1.1 11 Dec 2026: the owner chat grades each draft and the client sees the grade next to the video (client's ask).
