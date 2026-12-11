@@ -9,7 +9,7 @@
 //                  REF <id> <time> <channel|-> <url|-> <file type|-> <note>; for each file a small JPEG preview (an image scaled to 720 px, a clip as
 //                  a 4x2 sheet of 8 frames spread over the whole clip; ASKS {"full": [ids]} adds time-stamped sheets of the whole clip at 1 frame a second) as a "B64 ref-<id>.jpg <base64>" log line (stderr, not the summary):
 //                  node scripts/media/from-log.mjs <run id> <dir> turns them back into files. Study each into design/references.md, then refs-done
-//   refs-study:    ASKS {"ids": [10], "reels": ["study/showreel-x-preview.mp4"], "sheets": true}: the action count (scripts/qa/action-count.py) of references (any state) and our reels, plus 2 fps sheets; "probe", "frames" [t] (native size) and "seq" [[t0,t1]] (every frame) for pixel studies
+//   refs-study:    ASKS {"ids": [10], "reels": ["study/showreel-x-preview.mp4"], "sheets": true}: the action count (scripts/qa/action-count.py) of references (any state) and our reels, plus 2 fps sheets; "probe", "frames" [t] (native size) and "seq" [[t0,t1]] (every frame) for pixel studies; "calm": true runs scripts/qa/calm-metrics.py
 //                  "lab": true (owner, 28 Nov 2026) runs the reference lab instead (scripts/qa/ref-lab.py): CROP, MOVES (ease, overshoot), sound HITS by kind, the 5 KEY moments
 //                  as one 6-frame strip each (B64 lab-<label>-km<n>-t<s>.jpg) with TEXT LIFE, a SCORECARD table and GAP lines for our reels; it includes the action count and sound lines. Lab v2 (28 Nov): CAMERA (actions with the camera removed), SYNC (sound within 40/80 ms of an action), BALANCE (estimates), COLOUR and SAMENESS against the channel's last 3 reels (fetched here from captions.json postOn order), SCORECARD 2. Default off keeps the fast path
 //   refs-done:     (also "checklist", "stills", "replies", "close": true, see below) ASKS = {"ids": [3], "state": "studied" | "used", "note": "what was taken, or the reel it went into"}; the app shows the note
@@ -80,13 +80,14 @@ if (ACTION === 'refs-study') {   // owner, 28 Nov 2026: count actions per second
   const { execFileSync, spawnSync } = await import('node:child_process'), { mkdtempSync, readFileSync, readdirSync, createWriteStream } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
   const { Readable } = await import('node:stream'), { pipeline } = await import('node:stream/promises'), td = mkdtempSync(join(tmpdir(), 'study-'));
   const jobs = [...ids.map((i) => ({ label: `ref-${i}`, url: `${SITE}/api/refs/${i}/file` })), ...reels.map((r) => ({ label: r.replace(/^study\//, '').replace(/\.mp4$/, ''), url: `${SITE}/reels/${r}` }))];
-  const got = [];
+  const got = [], calm = [];
   for (const j of jobs) {
     const g = await fetch(j.url, { headers: { Cookie: cookie } });
     if (!g.ok) { console.log(`STUDY ${j.label}: not available (HTTP ${g.status}${g.status === 404 ? ': deleted or never uploaded' : ''})`); continue; }
     const src = join(td, j.label); await pipeline(Readable.fromWeb(g.body), createWriteStream(src));
+    if (q.calm) calm.push(`${j.label}=${src}`);   // calm and elegance meter (11 Dec 2026): scripts/qa/calm-metrics.py, the same way on references and our reels
     if (q.lab) { got.push(`${j.label}=${src}`); }
-    else try { console.log(execFileSync('python3', ['scripts/qa/action-count.py', src, j.label], { timeout: 600000 }).toString().trim()); } catch (e) { console.log(`STUDY ${j.label}: count failed (${e.message.split('\n')[0]})`); }
+    else if (!q.calm) try { console.log(execFileSync('python3', ['scripts/qa/action-count.py', src, j.label], { timeout: 600000 }).toString().trim()); } catch (e) { console.log(`STUDY ${j.label}: count failed (${e.message.split('\n')[0]})`); }
     if (q.sheets) {
       const pat = join(td, `${j.label}-s%02d.jpg`);
       try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', "fps=2,scale=135:-2,drawtext=text='%{pts\\:hms}':x=3:y=3:fontsize=13:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=8x5", '-q:v', '6', pat], { stdio: 'ignore', timeout: 300000 }); } catch (e) { console.log(`  (sheets ${j.label} failed)`); }
@@ -117,6 +118,7 @@ if (ACTION === 'refs-study') {   // owner, 28 Nov 2026: count actions per second
         console.error(`B64 ${j.label}-strip${k + 1}-${t0}-${t1}.jpg ${readFileSync(out).toString('base64')}`); console.log(`  ${j.label}: strip ${k + 1} ${t0}-${t1} s at ${fps} fps (${n} frames)`); } catch (e) { console.log(`  (strip ${k + 1} ${j.label} failed)`); }
     }
   }
+  if (calm.length) { const r = spawnSync('python3', ['scripts/qa/calm-metrics.py', ...calm], { timeout: 1200000, maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'inherit'] }); console.log((r.stdout || '').toString().trim()); if (r.status !== 0) console.log(`CALM failed (exit ${r.status})`); }
   if (q.lab && got.length) {   // one run for all videos: the scorecard and GAP lines compare them; the key-moment strips go to stderr as B64 lines
     // lab v2 (28 Nov 2026): the channel's last 3 reels before each of ours (captions.json, postOn order, newest first), fetched the same way, for the colour SAMENESS score
     const last3 = []; let cap = {}; try { cap = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')); } catch { /* not checked out */ }
