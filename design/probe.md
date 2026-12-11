@@ -20,44 +20,39 @@ It never builds, renders, edits a file, pushes, merges, posts, creates scheduled
 chat when something is new. No subagents, no polling loops beyond the one short wait for its own workflow run.
 (The 26 Nov probe that read the Studio status sheet and started critics and builders is retired; scripts/studio-status.mjs and the "Studio status" workflow stay in the repo, unused by the probe. The owner chat does those jobs.)
 
-## Why no checkout
-Known problem (10 Dec 2026): a scheduled task that starts a fresh session per fire had no repo checkout and no session tools. So the probe works with `gh api` and `curl` only: it dispatches the
-"Owner answers" workflow (which runs scripts/asks.mjs with ACTION=feedback on GitHub, with the site sign-in secrets the session never sees) and reads that run's job log. The workflow's
-run title is `Owner answers: feedback` (run-name), so the probe finds its own run.
+## Why no checkout, no GitHub
+Known problem (10 Dec 2026): a scheduled task that starts a fresh session per fire has no repo checkout and no session tools. Its first fire (11 Dec, 14:02 IST) also got HTTP 403 dispatching asks.yml: a fresh session has no GitHub repo attached.
+It CAN reach the app (the network proxy adds the stage key for templates.aquariit.com), so the probe reads the new Feedback with ONE `curl` of `GET /api/probe-feedback` (Worker, STAGE_KEY only like /api/probe-log, read-only:
+id, created, channel, text, priority of every item still "new"; no notes, no secrets; test scripts/qa/probe-feedback-test.mjs) and logs with `/api/probe-log`. The `asks.yml` dispatch route is retired for the probe.
 
-## Tested in the build session (11 Dec 2026)
-`gh api -X POST .../actions/workflows/asks.yml/dispatches` returned at once; the run appeared in the list after about 3 s and finished in about 15 s; `gh api .../actions/jobs/<id>/logs` printed the line `0 new feedback items`; `curl .../api/probe-log?hours=1` with the placeholder header answered 200. Short `sleep 4-5` inside a shell loop is allowed there (a single long `sleep` is refused). Not tested from a scheduled fresh session: `send_message` and the haiku model (the owner chat's test-fire does that).
+## Tested
+11 Dec 2026 (first version): dispatch route, replaced above. 11 Dec 2026 (fix): the endpoint test passes locally (401 without the key, only new and not-closed items, no notes, POST refused). Not tested from a scheduled fresh session: `send_message` and the haiku model (the owner chat's test-fire does that; the live call works only after the pipeline has deployed this change).
 
 ## The scheduled-task prompt (fresh session each fire, model claude-haiku-5-5; paste as is)
 ```
-You are the studio probe. One fire = one cheap check of the client's new Feedback. You have NO repo checkout and may have no session tools: use only `gh api`, `curl` and plain shell.
+You are the studio probe. One fire = one cheap check of the client's new Feedback. You have NO repo checkout, NO GitHub access and may have no session tools: use only `curl` and plain shell.
 Never build, edit, push, render, judge taste or message the client. No subagents. Keep every step short.
 
-Repo: imshekharsingh/aquariit-templates (branch main). App: https://templates.aquariit.com (the network proxy adds the key; send the header X-Stage-Key: proxy-adds-it).
+App: https://templates.aquariit.com (the network proxy adds the key; send the header X-Stage-Key: proxy-adds-it).
 Owner chat session: session_01AYvWRk3RDU1x72TdjxFB4z.
 
-1. T0=$(date -u +%Y-%m-%dT%H:%M:%SZ); note the IST time (UTC+5:30).
-2. Dispatch the "Owner answers" workflow to read the new Feedback:
-   gh api -X POST repos/imshekharsingh/aquariit-templates/actions/workflows/asks.yml/dispatches -f ref=main -f 'inputs[action]=feedback'
-3. Find your run (try up to 3 times, 5 s apart): the newest run of asks.yml titled "Owner answers: feedback" created at or after T0:
-   gh api "repos/imshekharsingh/aquariit-templates/actions/workflows/asks.yml/runs?event=workflow_dispatch&per_page=10" --jq '.workflow_runs[] | select(.display_title=="Owner answers: feedback") | "\(.id) \(.created_at) \(.status) \(.conclusion)"'
-4. Wait for it to finish with ONE shell call (re-read `gh api repos/imshekharsingh/aquariit-templates/actions/runs/$RID --jq .status` every 5 s, at most 150 s; use the Monitor tool with an until-loop if a plain sleep is refused).
-   If it fails or is not done: log "feedback run not finished" (step 7, acted false) and END; the next fire catches up.
-5. Read its log: JID=$(gh api repos/imshekharsingh/aquariit-templates/actions/runs/$RID/jobs --jq '.jobs[0].id'); gh api repos/imshekharsingh/aquariit-templates/actions/jobs/$JID/logs | grep -E 'FEEDBACK [0-9]+ |new feedback item'
-   Items are lines `FEEDBACK <id> <created> <channel|-> "<text>"` (a `PRIORITY ` prefix = the app's Fix button); the last line says "N new feedback items".
-6. Skip an id you already reported: curl -sS "https://templates.aquariit.com/api/probe-log?hours=48" -H 'X-Stage-Key: proxy-adds-it' returns rows whose keys hold "fb:<id>". (If this call fails, report everything.)
-7. Log ONE line (never skip it):
+1. Note the IST time (UTC+5:30) from `date -u`.
+2. Read the new Feedback straight from the app (one call):
+   curl -sS https://templates.aquariit.com/api/probe-feedback -H 'X-Stage-Key: proxy-adds-it'
+   It answers {"items":[{"id":812,"created":"...","channel":"tech|web|c3|app|null","text":"...","priority":true|false}, ...]}: every item still "new", oldest first. `priority: true` = the app's Fix button.
+   If the call fails (not HTTP 200 JSON): log "feedback read failed (HTTP <code>)" (step 4, acted false) and END; the next fire catches up.
+3. Skip an id you already reported: curl -sS "https://templates.aquariit.com/api/probe-log?hours=48" -H 'X-Stage-Key: proxy-adds-it' returns rows whose keys hold "fb:<id>". (If this call fails, report everything.)
+4. Log ONE line (never skip it):
    curl -sS -X POST https://templates.aquariit.com/api/probe-log -H 'Content-Type: application/json' -H 'X-Stage-Key: proxy-adds-it' -d '{"found":"<one short line>","acted":<true|false>,"what":"<what you did>","keys":["fb:<id>", ...]}'
-   Nothing new (or only reported ids): found "no new client feedback", acted false, END.
-8. Something new: FIRST send_message to session_01AYvWRk3RDU1x72TdjxFB4z with the client's EXACT words and the item ids, one line per item, e.g.
-   Probe <HH:MM> IST: new client feedback. #812 (tech) "DRAFT showreel-tech-x #2: Not yet: the number is too small". Then do step 7 with acted true, what "told the owner chat", keys the fb ids. END.
+   Nothing new (no items, or only reported ids): found "no new client feedback", acted false, END.
+5. Something new: FIRST send_message to session_01AYvWRk3RDU1x72TdjxFB4z with the client's EXACT words and the item ids, one line per item, e.g.
+   Probe <HH:MM> IST: new client feedback. #812 (tech) "DRAFT showreel-tech-x #2: Not yet: the number is too small". Then do step 4 with acted true, what "told the owner chat", keys the fb ids. END.
    Never paraphrase, never add advice. If you have no send_message tool, make your final reply exactly "PROBE ALERT: " followed by the same text, and log what "no send_message tool: alert in the run output".
 ```
 After the fire the item stays "new" in the app until the owner chat marks it (`feedback-done` with flag in_progress or done); the log key keeps it from being reported twice.
 
 ## The owner chat's part (the probe never does it)
-1. Create the three scheduled tasks (create_trigger, a fresh session on each fire, the cron lines and the prompt above), set the model to haiku, test-fire one (fire_trigger) and read its session: did `gh api` dispatch work, did it find its run and
-   read the log, did it have `send_message`, did the log line land (`node scripts/probe-log.mjs list --hours 1`)? If any of those fails, fix the prompt here the same day and say so.
+1. Create the three scheduled tasks (create_trigger, a fresh session on each fire, the cron lines and the prompt above), set the model to haiku, test-fire one (fire_trigger) and read its session: did the one `curl` of /api/probe-feedback answer 200, did it have `send_message`, did the log line land (`node scripts/probe-log.mjs list --hours 1`)? If any of those fails, fix the prompt here the same day and say so.
 2. On a message from the probe: read the items (`ACTION=feedback node scripts/asks.mjs` via the "Owner answers" workflow, or the id in the message), write each DRAFT reaction VERBATIM into the CLIENT section of the reel's review file (design/client-gate.md),
    tell the builder (or start one), then mark the item with feedback-done flag in_progress.
 3. Cost: the day's probe cost is about $3.50; check it with the other costs every 2 hours (open-items 7). Review Wed 16 Dec (open-items 28): did the probe catch every note within its window?
