@@ -3,7 +3,7 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #6 sent back by the owner chat (gut 7: the burgundy floor contradicts "grey floors"); draft #7 = grey stone floor + trousers +10 % value, building. postOn 2026-12-12.
+STEP: draft #7 (Burgundy, grey stone floor, trousers +10 %) DRAFT: PASS fe33f0fe (CI run 48788437896) is in the app; the builder has stopped. postOn 2026-12-12.
 NEXT: owner chat grades draft #6, runs the critic and dispatches the one render (client approved, about $5-8).
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
@@ -13,7 +13,7 @@ PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 4. The person stays on stage 6-13 s: after the fall, the figure picks itself up on the floor (0.6 s), stands at the foot of the stair, looks at the strips as they wipe on (small weight shifts), and walks back up out of shot on the landing for "Add one" (or waits at the foot and climbs on "Add one"); no empty stair.
 5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
-CURRENT DRAFT: #6
+CURRENT DRAFT: #7
 - DRAFT #5 (11 Dec 17:57 IST): Good
 - LOOK (client, 11 Dec): Turns Out look "C Burgundy theatre" (design/colour-reset-2026-12-11.md section 3): ground #2a0b12 -> #45131f with a red spotlight centre, surface #5e1e2c, lead gold #f7c873, support mint #9ed0c5, alert #ff7a59, text #fff3e2; applied as colour only in draft #6.
 - DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
@@ -421,3 +421,4 @@ Draft #6 (CI run 48786870675): DRAFT: PASS 2fe304bf (real voice). PACE 2.59 word
 ## Builder: draft #7 (Fri 11 Dec; owner chat grade of #6: one fix)
 Floor plane (gnd gradient) back to a warm stone grey at the same OKLab L as before (hue of the stair stone, C 0.010: #5c5853 -> #2e2b26), joints #d5d1cb; trousers, torso band, belt and far leg +10 % OKLab L (same hue). Nothing else changed (colour-masked diff empty). Local: floor luma 38-42 at y 85-95 % (13.0 s close-up 33, as before), HARMONY PASS under c3-burgundy (H5 0.051, H2 p99 0.14, H6 0.32). Stills beside board C: review/c3/showreel-c3-last-step.burgundy-stills.jpg.
 PREFLIGHT-ALL: PASS fe33f0fe (showreel-c3-last-step, 55 s)
+Draft #7 (CI run 48788437896): DRAFT: PASS fe33f0fe (real voice). PACE 2.59; HARMONY PASS (H5 0.048 under c3-burgundy, H2 p99 0.14, H6 0.36); WARN LICENCE, FLICKER (5.63, 9.33-9.53, 11.67-11.77 s, as #5 and #6), SCRIPT, N5, N4 (as before). In the app: "draft #7 of showreel-c3-last-step is in the app". Builder stops.

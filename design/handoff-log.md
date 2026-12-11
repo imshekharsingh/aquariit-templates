@@ -3670,3 +3670,5 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Tests: scripts/qa/app-requests-test.mjs (default-date logic, Worker validation and exact Feedback text, schedule-sync, and a 390 px page load with a cached journey + drafts + requests + overrides asserting NO page errors; state is declared before Today draws).
 - Notes: an override keeps winning in the app until the owner chat changes it, even after captions.json is pushed (they then match); the server still posts and pushes from captions.json only. One open request per channel and day (409 otherwise). Screenshot: review/create-reel-390.png (+ -sheet.png).
 
+## 11 Dec 2026 - Turns Out last-step draft #7 in the app (builder, new account)
+- Owner chat sent #6 back (gut 7: burgundy floor vs "grey floors"). #7: floor plane stone grey matched to the stair (lit, luma 38-42, joints visible), trousers +10 % value; colour only. DRAFT: PASS fe33f0fe, run 48788437896, HARMONY PASS (H5 0.048, look c3-burgundy). In the app as draft #7.
