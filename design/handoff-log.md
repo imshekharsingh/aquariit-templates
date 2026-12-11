@@ -3717,3 +3717,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - Look kit: travel never crosses text (owner chat; branch claude/look-kit-routing, on top of the merged kit #3288 plus the fixes commit)
 - PL.travel routes the arc around visible text (tries both ways and wider); PL.audit reports a part that flies over text; the demo's label moved out of the flight. Test added (reported with avoid:false, bent with the routing). Stills: review/kit/lookdemo-v3-*.png (v2 removed).
 
+
+## 11 Dec 2026 - critic on web 66-focus draft #11 (session_01AYvWRgh1Z5mykoJ1UkgLFR; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
+- Watched draft #11 at real speed and frame by frame (10.2-11.6, 15-19.4, 9.1-11.5 s). Rulings: item 4 fold at 11.4 s NOT VISIBLE; TEXT CLEAR 10.25-11.5 / 15-19 s NOT VISIBLE (even pill gaps at rest, ring crosses a pill edge 1-2 frames per hop); HOLD LIFE WARN only (real still run 1.13 s). Stills in review/web/d11-critic/. CLIENT NOTES 2 of 2, REVIEWER STILLS / DRAFT signed, item 7 AUTO "fits" pasted.
+- Gate still refuses on item 4 (only literal "OVERLAP: none", no waiver form) and PREFLIGHT-ALL (TEXT CLEAR). Lesson: the TEXT CLEAR waiver lives in the config, so granting it stales DRAFT: PASS; a waiver for a Good draft needs a Draft re-run or a review-file waiver form in the gate.
