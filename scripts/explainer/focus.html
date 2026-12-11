@@ -1276,7 +1276,7 @@ var PF = (function(){
   [['--ink', '#0a0c11'], ['--acc', '#5d98f0'], ['--red', '#b35f48'], ['--redq', '#c88f7d'], ['--soft', 'rgba(93,152,240,.16)'], ['--ring', 'rgba(93,152,240,.55)'], ['--dim', '#6b6e76']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   document.documentElement.style.background = document.body.style.background = '#0a0c11';   // colour system web 'Slate and focus blue' (as 65-lazy-v3)
   // TEXT = the config's voice.text, word for word
-  var TEXT = "Tap any button, and a ring sticks around it. The site draws that ring when the button has focus, and a tap gives focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Taps stay clean, and Tab gets the ring.", DUR = 19.4;
+  var TEXT = "Tap any button, and a ring sticks around it. The ring shows when the button has focus, and taps give focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Now taps stay clean, and Tab gets the ring.", DUR = 19.4;
   var ACC = '#5d98f0', ACCL = '#8db9fa', RED = '#b35f48', REDQ = '#c88f7d';
   var EASE = PK.EASE, IO = PK.IO, TAU = Math.PI * 2;
   var cyc = function(t, n, ph){ return Math.sin(TAU * n * t / DUR + (ph || 0)); };   // periodic over the reel: the last frame = frame 0

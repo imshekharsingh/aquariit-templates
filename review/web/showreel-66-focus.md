@@ -1,15 +1,15 @@
-# Review: showreel-66-focus (web, postOn 2026-12-12 postAt 14:00 IST, hidden until the client's Good and CRITIC: READY)
+# Review: showreel-66-focus (web, postOn 2026-12-11 postAt 14:00 IST (owner chat: today if CRITIC READY by 20:30 IST, else Sat 12), hidden until the client's Good and CRITIC: READY)
 
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft 4 (owner chat brief: one draft only) being built on claude/web-66-focus-d6: fingertip darkened (BULK 0 px locally), N14 soft cues restored and loud impacts compressed, alive entrances and edge light done; 43-word script timed on the real voice, waiting for the owner chat's OK on line 2's wording and "Now" on line 5. Nothing in the app yet.
-NEXT: builder: on the owner chat's OK, set the script and voice.at, ONE draft into the app, stop.
+STEP: draft 4 (owner chat brief: one draft only) dispatched on claude/web-66-focus-d6: script v4 (43 words, owner chat OK 11 Dec on line 2 and "Now"), voice.at 0.4 / 3.79 / 8.29 / 11.61 / 14.42, darker fingertip, N14 soft cues back, alive entrances and edge light. Target moved (owner chat 11 Dec): post Fri 11 Dec if CRITIC READY by 20:30 IST, else Sat 12.
+NEXT: builder: on PASS, draft #4 into the app and tell the owner chat, then stop; on FAIL, report the readings and stop.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
 ## LOCKED
-- 1. Script (owner chat OK 11 Dec; line 2 in its words; draft 3 cut for PACE with the owner chat's go: line 4 names the change): "Tap any button, and a ring sticks around it. The site draws that ring when the button has focus, and a tap gives focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Taps stay clean, and Tab gets the ring."
+- 1. Script (owner chat OK 11 Dec; draft 4 wording OK 11 Dec 09:31 UTC: line 2 shorter, "Now" opens line 5): "Tap any button, and a ring sticks around it. The ring shows when the button has focus, and taps give focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Now taps stay clean, and Tab gets the ring."
 - 2. Hero: the big sand "Add to bag" button with its stuck ring, problem visible on frame 0 (owner chat 11 Dec).
 - 3. The finger reads as a tap: fingertip shape, press ripple and a 4 px button dip on every touch (owner chat 11 Dec).
 - 4. Colour: terracotta #b35f48 only on the fault, focus blue #5d98f0 only on the fix, sand hero, slate ground (premium-standard Floor, lazy-v3).
@@ -20,7 +20,7 @@ CURRENT DRAFT: #1
 
 ## Draft 4 prep (builder session_01AYvWRkge5XRepJmyzqZ2Qv, 11 Dec)
 - Voice check runs 48754040490 and 48754463864, alone, speed 1.0: "Tap any button, and a ring sticks around it." 2.70 s 3.33 w/s | "The ring shows when the button has focus, and taps give focus." 3.64 s 3.30 | "Delete the ring, and keyboard users get lost." 2.75 s 2.91 | "Change focus to focus visible." 2.06 s 2.43 | "Taps stay clean, and Tab gets the ring." 2.56 s 3.12 (4.40 in draft 3's mix) | "Now taps stay clean, and Tab gets the ring." 2.86 s 3.15 (3.95 in draft 2). All words heard right.
-- Plan: 43 words, pauses 1.15 / 1.15 / 1.15 and a 1.45 payoff, voice.at 0.4 / 3.79 / 8.29 / 11.61 / 14.42, about 2.58 w/s overall (2.5 needs about 40 words).
+- Plan: 43 words, pauses 1.15 / 1.15 / 1.15 and a 1.45 payoff (output-qa.py: gap_max 1.2, ONE payoff pause up to gap_payoff 1.6), voice.at 0.4 / 3.79 / 8.29 / 11.61 / 14.42, about 2.58 w/s overall (2.5 needs about 40 words).
 - N14: the lab compares the median of ALL hits (voice syllables included) with the mix median, so cutting every cue dropped the soft hits from the count; soft cues back at full level, cues over g .25 compressed (.25 + 0.3 x the excess).
 - BULK: finger gradients darkened (V under .7), nail highlight .45, button top stop #eed6b2 and its sheen .18; local 270x480 frames every 0.25 s: 0 px near-white (0 px even at V .76).
 - Alive defaults: the finger travels in from the frame edge and out (no fade); the "?" grows out of the Tab key and shrinks into its stop; the meter slides out from under the card; edge light lifts on each object's word over a slow periodic breath. Local stills: all ok, FLOW continuity 84 % (was 78 %).

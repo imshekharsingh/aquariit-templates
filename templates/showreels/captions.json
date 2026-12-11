@@ -5471,7 +5471,7 @@
  },
  "showreel-66-focus": {
   "channel": "web",
-  "postOn": "2026-12-12",
+  "postOn": "2026-12-11",
   "postAt": "14:00",
   "aiLabel": false,
   "about": "Why does a ring appear when you tap a button? The site styled its focus ring with :focus; change it to :focus-visible and taps stay clean while Tab still shows the ring.",
