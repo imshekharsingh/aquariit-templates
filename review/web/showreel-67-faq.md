@@ -69,3 +69,9 @@ Estimate: one builder session of about $10-15 (scene rework, local loops, one CI
 - N14: the draft's HITLIST (local lab +5.7 dB; CI read +7.0) named the taps, pulse pops and the code swish: taps 0.7x, pops .13, frame-0 hit .24, resolve .26, swishes .16-.18.
 - Flicker at 9 s: 4 tags 0.3 s apart (was 5 tags 0.14 s apart); the pulse runs down the card's left margin.
 - Local: PK_PROBLEMS empty, TEXT CLEAR ok, SAFE ZONE ok, OVERLAP none, HOOK clear, OQA CALM 4.5 %. Script and voice.at unchanged (PACE passed on draft #1).
+
+## Draft #2, CI run 1 (48775816235): FAIL e5630b55 EDGES (the resting hand on the right border 10.5-13.4 s, up to 17 % of the side). PASS PACE 2.60 w/s, CALM 4.9 %, HARMONY H4 0.79, ENDING. WARN FLICKER (47.4 at 10.60 s), N4 50 %, N5, HUE (waived), FOCUS.
+- Flicker cause (frames 10.5-10.7 s pulled from the draft): the row dim filter and lift transform switched between '' and a value, which re-rasterised the row text for one frame. Now always written.
+- EDGES: the hand upright (-6 deg) and smaller (0.8x), clear of the right border.
+- The swap after the fix now never folds and reopens the same row: "Now" folds the first and third answers (the second stays open), "opening" opens the first and folds the second (neighbours). Line 5 drops its swap: the close-up holds on the open answer and the code, a glint runs down the four tags, the code sweeps on "JavaScript", and the loop moves no row. Local OQA CALM 3.9 %.
+- N4 50 % (rule 70 %, WARN): the 94 px keyword holds 3.6x the median text now that the row type is 26 px; noted for the owner chat (a larger keyword would crowd the card).
