@@ -175,7 +175,6 @@ Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE o
 
 PREMIUM: animation 7/10 (t 0.0-0.9 leads unroll and the plugs ride out, t 3.4 strike on "ten" then TESTED, t 8.7 the signal head runs coil to plug and the contacts light in turn, t 12.4-13.5 the scan line lights the rows in turn), cleanliness 7.5/10 (t 6.0, 12.2, 14.4: one headline at a time, light label with a 2-layer shadow, $40 tag lands clear; flicker and flash clean on draft 6), premium 7/10 (t 13.75: the light label against graphite reads like a real box label; below mini-ports on angles: no turn of the product, critic d2)
 WAIVED: TEXT CLEAR 0.25-6.0 s (widened by the owner chat after new hits at 3.25-4.25 s followed the tag swing; owner chat 11 Dec: the checker flags the $4/$40 tag edges and coil rib texture with no text within 6 px; it passed 5 of 14 runs on the identical scene; I checked every flagged box on review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; the one real near-miss, EXAMPLE PRICES over the floor reflection at 2.375 s, is fixed in the scene, not waived; critic confirms these windows on the final)
-PREFLIGHT-ALL: PASS b43c5d22 (showreel-tech-hdmi-price, 34 s)
 
 ## DRAFT 7 (CI run 48703675549 @b87fa85): DRAFT: PASS b43c5d22 (final: note fix + the owner chat's TEXT CLEAR waiver 0.25-6.0 s)
 - PACE pauses 1.12 / 1.50, ENDING 1.4 s, HARMONY H4 0.69 / H2 p99 0.14, FLICKER PASS (A-B-A max 3.14, jump max 4.78), LOUD -14.0 LUFS / -2.3 dBTP;
@@ -185,3 +184,4 @@ PREFLIGHT-ALL: PASS b43c5d22 (showreel-tech-hdmi-price, 34 s)
   overlap (headline, captions, tags, EXAMPLE PRICES) and write the result in the critic block. Also confirm at 60 fps: band/foot flash under 100 px.
 GATE: READY TO RENDER b43c5d22 (draft 48703675549 PASS, PREFLIGHT-ALL PASS b43c5d22, review-gate passes locally; render not dispatched by the builder)
 WAIVED: LOOK (owner chat 11 Dec: the LOOK check compares brightness with the dark-ink ai-memory gold; the client's bar asks for colour and light with depth, so the rescue lifts exposure on purpose; frame luma min 64.8, HARMONY passes)
+PREFLIGHT-ALL: PASS dc46e872 (showreel-tech-hdmi-price, 30 s)
