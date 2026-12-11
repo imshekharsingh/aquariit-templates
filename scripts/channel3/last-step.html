@@ -1672,6 +1672,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     DT.pencil.S.scratch(A.wipe, .45, 270); S.reveal(A.wipe + .45);
     DT.pencil.S.scratch(A.fifty, .4, 360); S.land(A.fifty + .4, 360, 5); S.land(A.milli + .1, 380, 6);
     TR.forEach(function(s, i){ c({ t: A.sweep + i * .21, k: 'blip', g: .1, p: DT.note(i + 2), x: 140 + i * 40, synth: true }); });
+    climbPlan().forEach(function(w, i){ c({ t: w.land, k: 'click', g: .045, x: 330 - i * 30 }); });   // PLAN D5: the climb back up has its own quiet footsteps
     WALK.concat(JOIN ? [JOIN] : []).forEach(function(w, i){ c({ t: w.land, k: 'click', g: .07, x: 120 + i * 40 }); c({ t: w.land + .01, k: 'blip', g: .08, p: DT.note(i), x: 120 + i * 40, synth: true }); });
     var seeEnd = V.end;   // critic final: 11 cues sat on the last word "see"; nothing louder than 6 dB under the voice from 80 ms before it to its end
     S.done(seeEnd + .08, 300, 5);
@@ -1687,49 +1688,62 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // CLIENT D3 (11 Dec): two legs, left and right, going down the stairs (never one leg hopping). The near (lead) and far (trail) legs alternate:
   // each lands on every second tread, the knee of the swinging leg bends, the hip drops as the lower foot pulls it down. The shoes are at
   // tread scale (51 world px long on a 52 px going); trousers fade out up the thigh, so no torso is drawn (a hand with no arm would float).
-  var SC = .85, LS = 84, LT = 84, DN = W * .34, DF = W * .54, X0L = 290, X0T = 284, JOIN = null;
-  function walkPlan(){ WALK = []; var t = A.walk + .27; for (var i = 1; i <= N; i++) { WALK.push({ t0: t, land: t + .25, foot: (i - 1) % 2, x: i < N ? TR[i].x0 + G * .5 + 1 : 362, z: i < N ? TR[i].z : 0 }); t += .21; }
+  var RAILSVG = '', SC = .85, LS = 84, LT = 84, DN = W * .34, DF = W * .54, X0L = 290, X0T = 284, JOIN = null;
+  function walkPlan(){ WALK = []; var t = A.walk + .05; for (var i = 1; i <= N; i++) { WALK.push({ t0: t, land: t + .25, foot: (i - 1) % 2, x: i < N ? TR[i].x0 + G * .5 + 1 : 362, z: i < N ? TR[i].z : 0 }); t += .21; }
     var lw = WALK[N - 1]; JOIN = { t0: lw.land - .05, land: lw.land + .22, foot: 0, x: 336, z: 0 }; }
   function ft(x, z, rot, sq){ return { x: x, z: z, rot: rot || 0, sq: sq || 0 }; }
   // returns { L (near, lead), T (far, trail), o, clip }
+  // a run of alternating steps: feet start at st [lead, trail]; each step { t0, land, foot, x, z } swings one foot on a sine ease
+  function stepper(t, st, steps, lift){ var F = [ft(st[0].x, st[0].z), ft(st[1].x, st[1].z)], last = [ft(st[0].x, st[0].z), ft(st[1].x, st[1].z)];
+    steps.forEach(function(w){ var k = P(t, w.t0, w.land), f = w.foot; if (k <= 0) return; var a = last[f], e = .5 - .5 * Math.cos(Math.PI * k);
+      F[f] = ft(mix(a.x, w.x, e), mix(a.z, w.z, e) + (lift || 14) * Math.sin(Math.PI * k), -7 * Math.sin(Math.PI * k));
+      var kl2 = t - w.land; if (kl2 > 0 && kl2 < .16) F[f].sq = .6 * (1 - kl2 / .16);
+      if (k >= 1) last[f] = ft(w.x, w.z); });
+    return F; }
+  function climbPlan(){ var t = A.fifty - 1.2, P5 = [], tg = [[0, TR[5].x0 + 26, TR[5].z], [1, TR[4].x0 + 26, TR[4].z], [0, TR[3].x0 + 26, TR[3].z], [1, TR[2].x0 + 26, TR[2].z], [0, TR[1].x0 + 26, TR[1].z], [1, TR[0].x0 + 26, TR[0].z], [0, TR[0].x0 + 52, TR[0].z]];
+    tg.forEach(function(q){ P5.push({ t0: t, land: t + .3, foot: q[0], x: q[1], z: q[2] }); t += .24; }); return P5; }
+  // returns { L (near, lead), T (far, trail), o, hs (hip sway, screen px) }
   function figure(t){
-    var L, T, o = 1, clip = false;
-    if (t >= A.loop) { var kl = P(t, A.loop + .1, A.loop + .5); return { L: ft(X0L, R), T: ft(X0T, R), o: IO(kl) }; }
-    if (t < A.walk) {
+    var L, T, o = 1, hs = 0;
+    if (t >= A.loop) { var kl = P(t, A.loop + .1, A.loop + .5); return { L: ft(X0L, R), T: ft(X0T, R), o: IO(kl), hs: 0 }; }
+    if (t < A.rep - .3) {
       // frame 0: both feet on the last tread; the lead steps out as if the floor were here, drops the hidden riser and wobbles; the trail heel lifts
       var k1 = P(t, -.12, FOOT.drop0); L = ft(mix(X0L, 318, E.inOut3(k1)), R + 5 * Math.sin(Math.PI * k1), -3 * Math.sin(Math.PI * k1));
       var kd = P(t, FOOT.drop0, FOOT.drop1); if (kd > 0) { L.x = mix(318, 336, kd); L.z = R * (1 - kd * kd); L.rot = 12 * Math.sin(Math.PI * Math.min(1, kd * 1.4)); }
       var kw = t - FOOT.drop1; if (kw > 0) { L.rot = -9 * Math.sin(kw * 11) * Math.exp(-kw * 3.6) + .8 * Math.sin(t * 2.3) * cl((kw - .6) / .4); L.sq = kw < .18 ? 1 - kw / .18 : 0; L.x = 336 + 2 * Math.exp(-kw * 5) * Math.sin(kw * 20); L.z = 0; }
       T = ft(X0T, R, -7 * Math.sin(Math.PI * P(t, FOOT.drop0 - .1, FOOT.drop1 + .5)));
-      // after the miss the trail steps down beside it, and they walk off the floor's far end
       var ko = P(t, A.out, A.out + .4); if (ko > 0) { T.x = mix(X0T, 356, IO(ko)); T.z = R * (1 - IO(ko)) + 9 * Math.sin(Math.PI * ko); T.rot = -5 * Math.sin(Math.PI * ko); }
       var ko2 = P(t, A.out + .25, A.out + .6); if (ko2 > 0) { L.x = mix(336, 372, IO(ko2)); L.z = 8 * Math.sin(Math.PI * ko2); }
       o = 1 - IO(P(t, A.out + .2, A.out + .55));
-      // critic fix 1 / v5: line 2's fall: standing on the second-last tread, the lead steps out over the hidden last step, pitches and drops two levels
-      // to the floor (impact on "fall"); the trail is dragged off the tread and lands on the last step, knee bent; both stay tipped
-      if (t >= A.rep - .3 && t < A.english) { var tr = t - A.rep, T4 = TR[N - 2], T5 = TR[N - 1];
-        var ks = P(tr, 0, .3), kc = P(tr, .3, .42), kf = P(tr, .42, FALL.imp), ka = tr - FALL.imp;
-        L = ft(mix(T4.x0 + 26, T4.x1 + 8, E.inOut3(ks)), T4.z + 7 * Math.sin(Math.PI * ks), -4 * Math.sin(Math.PI * ks));
-        if (kc > 0) { L.x = mix(T4.x1 + 8, T5.x1 - 14, kc); L.z = mix(T4.z, T4.z - 8, kc * kc); L.rot = mix(0, 14, E.inOut3(kc)); }
-        if (kf > 0) { L.x = mix(T5.x1 - 14, 352, kf); L.z = (T4.z - 8) * (1 - kf * kf); L.rot = mix(14, 40, kf); }
-        if (ka > 0) { L.rot = 30 + 10 * Math.exp(-ka * 7) * Math.cos(ka * 26); L.sq = ka < .16 ? 1 - ka / .16 : 0; L.x = 352 + 7 * (1 - Math.exp(-ka * 9)); L.z = .2 * L.rot; }
-        T = ft(T4.x0 + 24, T4.z, -10 * P(tr, .3, .5));
-        var kt = P(tr, .5, FALL.imp + .1), kta = tr - FALL.imp - .1; if (kt > 0) { T.x = mix(T4.x0 + 24, T5.x0 + 26, E.inOut3(kt)); T.z = mix(T4.z, T5.z, kt * kt) + 6 * Math.sin(Math.PI * kt); T.rot = mix(-10, 18, kt); }
-        if (kta > 0) { T.rot = 16 + 4 * Math.exp(-kta * 8) * Math.cos(kta * 24); T.sq = kta < .14 ? .7 * (1 - kta / .14) : 0; T.x = T5.x0 + 26; T.z = T5.z + .15 * T.rot; }
-        o = IO(P(t, A.rep - .3, A.rep - .05)) * (1 - IO(P(t, A.english - .5, A.english - .15))); }
-      return { L: L, T: T, o: o };
+      return { L: L, T: T, o: o, hs: 1.5 * Math.sin(t * 1.9) };
     }
-    // the walk: in along the landing (out of the wall's end), then alternating feet, one tread each, the lead joins on the floor
-    var ke = P(t, A.walk, A.walk + .27); clip = t < A.walk + .5; o = ke > 0 ? 1 : 0;
-    var P0 = [ft(mix(-70, TR[0].x0 + 52, OUT(ke)), TR[0].z + 7 * Math.sin(Math.PI * P(ke, 0, .55))), ft(mix(-104, TR[0].x0 + 26, OUT(ke)), TR[0].z + 7 * Math.sin(Math.PI * P(ke, .45, 1)))];
-    var F = [P0[0], P0[1]], last = [ft(P0[0].x, TR[0].z), ft(P0[1].x, TR[0].z)];
-    last[0].x = TR[0].x0 + 52; last[1].x = TR[0].x0 + 26;
-    WALK.concat(JOIN ? [JOIN] : []).forEach(function(w){ var k = P(t, w.t0, w.land), f = w.foot; if (k <= 0) return; var a = last[f], e = .5 - .5 * Math.cos(Math.PI * k);   /* sine: the fastest frame moves about 40 world px, inside the blur samples */
-      F[f] = ft(mix(a.x, w.x, e), mix(a.z, w.z, e) + 14 * Math.sin(Math.PI * k), -7 * Math.sin(Math.PI * k));
-      var kl2 = t - w.land; if (kl2 > 0 && kl2 < .16) F[f].sq = .6 * (1 - kl2 / .16);
-      if (k >= 1) last[f] = ft(w.x, w.z); });
+    if (t < A.walk) {
+      var T4 = TR[N - 2], T5 = TR[N - 1], tr = t - A.rep, up0 = FALL.imp + .62, cp = climbPlan();
+      // the fall (critic fix 1): standing on the second-last tread, the lead steps out over the hidden last step, pitches and drops two levels to the
+      // floor on "fall"; the trail is dragged down onto the last step, knee bent
+      var ks = P(tr, 0, .3), kc = P(tr, .3, .42), kf = P(tr, .42, FALL.imp), ka = tr - FALL.imp;
+      L = ft(mix(T4.x0 + 26, T4.x1 + 8, E.inOut3(ks)), T4.z + 7 * Math.sin(Math.PI * ks), -4 * Math.sin(Math.PI * ks));
+      if (kc > 0) { L.x = mix(T4.x1 + 8, T5.x1 - 14, kc); L.z = mix(T4.z, T4.z - 8, kc * kc); L.rot = mix(0, 14, E.inOut3(kc)); }
+      if (kf > 0) { L.x = mix(T5.x1 - 14, 352, kf); L.z = (T4.z - 8) * (1 - kf * kf); L.rot = mix(14, 40, kf); }
+      if (ka > 0) { L.rot = 30 + 10 * Math.exp(-ka * 7) * Math.cos(ka * 26); L.sq = ka < .16 ? 1 - ka / .16 : 0; L.x = 352 + 7 * (1 - Math.exp(-ka * 9)); L.z = .2 * L.rot; }
+      T = ft(T4.x0 + 24, T4.z, -10 * P(tr, .3, .5));
+      var kt = P(tr, .5, FALL.imp + .1), kta = tr - FALL.imp - .1; if (kt > 0) { T.x = mix(T4.x0 + 24, T5.x0 + 26, E.inOut3(kt)); T.z = mix(T4.z, T5.z, kt * kt) + 6 * Math.sin(Math.PI * kt); T.rot = mix(-10, 18, kt); }
+      if (kta > 0) { T.rot = 16 + 4 * Math.exp(-kta * 8) * Math.cos(kta * 24); T.sq = kta < .14 ? .7 * (1 - kta / .14) : 0; T.x = T5.x0 + 26; T.z = T5.z + .15 * T.rot; }
+      o = IO(P(t, A.rep - .3, A.rep - .05));
+      // PLAN D5 4: the person stays: gets up (the lead foot rights itself, the trail steps down beside it), stands at the foot of the stair and
+      // watches the strips go on (weight shifts), then climbs back up and out of the close-up; it walks down from the landing on "Add one"
+      var ku = P(tr, up0, up0 + .45), ku2 = P(tr, up0 + .25, up0 + .7);
+      if (ku > 0) { L.rot = mix(L.rot, 0, IO(ku)); L.z = mix(L.z, 0, IO(ku)); L.x = mix(L.x, 352, IO(ku)); L.sq = 0; }
+      if (ku2 > 0) { var e2 = .5 - .5 * Math.cos(Math.PI * ku2); T.x = mix(T5.x0 + 26, 326, e2); T.z = mix(T.z, 0, e2) + 12 * Math.sin(Math.PI * ku2); T.rot = mix(T.rot, 0, e2); T.sq = 0; }
+      hs = ku2 >= 1 ? 2.5 * Math.sin((t - A.rep) * 1.7) : 0;
+      if (t >= cp[0].t0) { var F = stepper(t, [ft(352, 0), ft(326, 0)], cp, 16); L = F[0]; T = F[1]; hs = 0; }
+      if (t >= cp[cp.length - 1].land) hs = 2 * Math.sin(t * 1.6);
+      return { L: L, T: T, o: o, hs: hs };
+    }
+    // the walk down the fixed stairs: from standing on the landing, alternating feet, one tread each, the lead joins on the floor
+    var Fw = stepper(t, [ft(TR[0].x0 + 52, TR[0].z), ft(TR[0].x0 + 26, TR[0].z)], WALK.concat(JOIN ? [JOIN] : []), 14);
     var kx = P(t, A.loop - .45, A.loop - .05); if (kx > 0) o = 1 - IO(kx);
-    return { L: F[0], T: F[1], o: o, clip: clip };
+    return { L: Fw[0], T: Fw[1], o: o, hs: t > (JOIN ? JOIN.land : 99) ? 1.5 * Math.sin(t * 1.7) : 0 };
   }
   // the ankle (screen px of the world layer) of a shoe drawn at p, rotated rot about its pivot
   function ankleOf(f, d){ var p = p3(f.x, f.z, d), pv = 30 * SC, ax = -9 * SC, ay = -27 * SC, r = f.rot * Math.PI / 180, dx = ax - pv, dy = ay;
@@ -1737,7 +1751,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function shoeSvg(f, d, o, far){
     var p = p3(f.x, f.z, d), sx0 = f.x + 4, sz0 = sx0 < N * G ? TR[Math.max(0, Math.min(N - 1, Math.floor(sx0 / G)))].z : 0, sp0 = p3(sx0, sz0, d), hgt = Math.max(0, f.z - sz0), sk = 1 / (1 + hgt / 18);
     var shd = '<ellipse cx="' + f1(sp0[0] + 3) + '" cy="' + f1(sp0[1] + 1) + '" rx="' + f1(26 * (0.6 + 0.4 * sk)) + '" ry="4" fill="#10100e" opacity="' + (.42 * sk * o).toFixed(3) + '" filter="url(#fs)"/>' + '<ellipse cx="' + f1(sp0[0] + 2) + '" cy="' + f1(sp0[1]) + '" rx="' + f1(21 * sk) + '" ry="1.8" fill="#0b0b09" opacity="' + (.5 * sk * sk * o).toFixed(3) + '"/>', sy = 1 - .08 * f.sq, sx = 1 + .05 * f.sq;
-    var g = shd + '<g opacity="' + o.toFixed(3) + '"' + (far ? ' filter="url(#farf)"' : '') + ' transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ') rotate(' + f.rot.toFixed(2) + ' ' + f1(30 * SC) + ' 0) scale(' + (SC * sx).toFixed(3) + ' ' + (SC * sy).toFixed(3) + ')">';
+    var fs2 = far ? .95 : 1, g = shd + '<g opacity="' + o.toFixed(3) + '"' + (far ? ' filter="url(#farf)"' : '') + ' transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ') rotate(' + f.rot.toFixed(2) + ' ' + f1(30 * SC * fs2) + ' 0) scale(' + (SC * fs2 * sx).toFixed(3) + ' ' + (SC * fs2 * sy).toFixed(3) + ')">';
     g += '<path d="M-20 -25 C-13 -21 -2 -21 5 -25 L5 -32 C-2 -28 -13 -28 -20 -32 Z" fill="#e6dcc7"/><path d="M-20 -32 C-13 -28 -2 -28 5 -32" stroke="#b9ad94" stroke-width="1" fill="none"/>';   // the sock band
     g += '<path d="M-27 -5 C-29 -14 -27 -24 -20 -26 C-12 -27 -2 -25 4 -21 C12 -17 22 -13 28 -9 C32 -7 32 -4 30 -3 Z" fill="url(#upper)" stroke="' + INK + '" stroke-opacity=".55" stroke-width="1.2"/>';
     g += '<path d="M15 -14 C21 -11 27 -9 30 -6" stroke="#cfc4ad" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>';
@@ -1746,23 +1760,37 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<path d="M-29 -5 L31 -5 C33 -5 33 0 30 0 L-27 0 C-30 0 -30 -5 -29 -5 Z" fill="#2b2a26"/><path d="M-28 -5 L31 -5" stroke="#e9e1cf" stroke-width="1.8"/>';
     return g + '</g>';
   }
-  // a leg: hip -> knee -> ankle (two equal segments, the knee bends forward, down the flight); the trouser fades out up the thigh
-  function legSvg(H, A2, id, col, o){ var dx = A2[0] - H[0], dy = A2[1] - H[1], d = Math.max(1, Math.hypot(dx, dy)), Lm = LS + LT - .5, dd = Math.min(d, Lm), ux = dx / d, uy = dy / d, hh = Math.sqrt(Math.max(0, LT * LT - dd * dd / 4));
-    var nx = -uy, ny = ux; if (nx < 0) { nx = -nx; ny = -ny; }
-    var K = [H[0] + ux * dd / 2 + nx * hh, H[1] + uy * dd / 2 + ny * hh];
-    var s = '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + f1(H[0]) + '" y1="' + f1(H[1]) + '" x2="' + f1(K[0]) + '" y2="' + f1(K[1]) + '"><stop offset="0" stop-color="' + col + '" stop-opacity="0"/><stop offset=".62" stop-color="' + col + '" stop-opacity="1"/></linearGradient>';
-    s += '<g opacity="' + o.toFixed(3) + '"><path d="M' + f1(H[0]) + ' ' + f1(H[1]) + ' L' + f1(K[0]) + ' ' + f1(K[1]) + '" stroke="url(#' + id + ')" stroke-width="17" stroke-linecap="round"/>';
-    s += '<path d="M' + f1(K[0]) + ' ' + f1(K[1]) + ' L' + f1(A2[0]) + ' ' + f1(A2[1]) + '" stroke="' + col + '" stroke-width="13.5" stroke-linecap="round"/>';
-    s += '<path d="M' + f1(K[0] - nx * 6) + ' ' + f1(K[1] - ny * 6) + ' L' + f1(A2[0] - nx * 5.5) + ' ' + f1(A2[1] - ny * 5.5) + '" stroke="#7d918e" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></g>';   // the lit edge (key from the upper left)
+  // a leg: hip -> knee -> ankle, thigh and shin a fixed length each (sc x 84 world px), the knee always forward (down the flight);
+  // the geometry is kept in LEGQA for the per-frame scan
+  var LEGQA = [];
+  function legSvg(H, A2, col, o, sc){ var lt = LT * sc, ls = LS * sc, dx = A2[0] - H[0], dy = A2[1] - H[1], d = Math.max(1, Math.hypot(dx, dy)), Lm = lt + ls - .5;
+    var Ah = A2; if (d > Lm) { Ah = [H[0] + dx / d * Lm, H[1] + dy / d * Lm]; d = Lm; }   // out of reach: the ankle sits at full stretch (the hip clamp keeps this rare)
+    var ux = (Ah[0] - H[0]) / d, uy = (Ah[1] - H[1]) / d, a = (lt * lt - ls * ls + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, lt * lt - a * a)), nx = -uy, ny = ux; if (nx < 0) { nx = -nx; ny = -ny; }
+    var K = [H[0] + ux * a + nx * hh, H[1] + uy * a + ny * hh]; LEGQA.push({ H: H, K: K, A: Ah, lt: lt, ls: ls });
+    var w1 = 17 * sc, w2 = 13.5 * sc, s = '<g opacity="' + o.toFixed(3) + '">';
+    s += '<path d="M' + f1(H[0]) + ' ' + f1(H[1]) + ' L' + f1(K[0]) + ' ' + f1(K[1]) + '" stroke="' + col + '" stroke-width="' + f1(w1) + '" stroke-linecap="round"/>';
+    s += '<path d="M' + f1(K[0]) + ' ' + f1(K[1]) + ' L' + f1(Ah[0]) + ' ' + f1(Ah[1]) + '" stroke="' + col + '" stroke-width="' + f1(w2) + '" stroke-linecap="round"/>';
+    s += '<path d="M' + f1(H[0] - nx * w1 * .38) + ' ' + f1(H[1] - ny * w1 * .38) + ' L' + f1(K[0] - nx * w1 * .36) + ' ' + f1(K[1] - ny * w1 * .36) + ' L' + f1(Ah[0] - nx * w2 * .38) + ' ' + f1(Ah[1] - ny * w2 * .38) + '" stroke="#7d918e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></g>';   // the lit edge
+    return s; }
+  // PLAN D5 1: one body: a trouser seat across both hip joints, a belt line, and the shirt fading out above the waist
+  function pelvisSvg(hL, hT, o){ var cx = (hL[0] + hT[0]) / 2, cy = (hL[1] + hT[1]) / 2, ang = Math.atan2(hL[1] - hT[1], hL[0] - hT[0]) * 180 / Math.PI;
+    var s = '<defs><linearGradient id="torsog" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b4c4a"/><stop offset=".45" stop-color="#3b4c4a" stop-opacity=".75"/><stop offset="1" stop-color="#3b4c4a" stop-opacity="0"/></linearGradient></defs>';
+    s += '<g opacity="' + o.toFixed(3) + '" transform="translate(' + f1(cx) + ' ' + f1(cy) + ')">';
+    s += '<rect x="-15" y="-78" width="30" height="66" rx="13" fill="url(#torsog)"/>';   // the shirt, fading out up the body
+    s += '<g transform="rotate(' + (ang * .25).toFixed(2) + ')"><rect x="-19" y="-16" width="38" height="26" rx="12" fill="#2a3a38"/><path d="M-18 -11 H18" stroke="#16201f" stroke-width="2.4" stroke-linecap="round"/><path d="M-17 -14 H17" stroke="#7d918e" stroke-width="1" opacity=".45"/></g></g>';
     return s; }
   function figureSvg(fg){
     if (fg.o <= .001) return '';
-    var aL = ankleOf(fg.L, DN), aT = ankleOf(fg.T, DF), hx = (aL[0] + aT[0]) / 2 + 5, hy = Math.min(aL[1], aT[1]) - (LS + LT) * .9, Lm = LS + LT - 1;
-    [aL, aT].forEach(function(a){ var ddx = Math.min(Math.abs(hx - a[0]), Lm * .98); hy = Math.max(hy, a[1] - Math.sqrt(Lm * Lm - ddx * ddx)); });   // the hip drops so both feet reach
-    var hT = [hx - 4, hy], hL = [hx + 4, hy + 2];
-    var g = '<defs><filter id="farf"><feColorMatrix type="matrix" values=".82 0 0 0 0  0 .84 0 0 0  0 0 .86 0 0  0 0 0 1 0"/></filter></defs>';
-    g += legSvg(hT, aT, 'legT', '#1e2a29', fg.o) + shoeSvg(fg.T, DF, fg.o, true) + legSvg(hL, aL, 'legL', '#2f403e', fg.o) + shoeSvg(fg.L, DN, fg.o, false);
-    if (fg.clip) { var cpx = p3(LAND, 0, 0)[0]; g = '<clipPath id="shclip"><rect x="' + f1(cpx) + '" y="-200" width="900" height="1400"/></clipPath><g clip-path="url(#shclip)">' + g + '</g>'; }
+    LEGQA = [];
+    var aL = ankleOf(fg.L, DN), aT = ankleOf(fg.T, DF), Lm = (LS + LT) * .95 - 1;
+    var hx = (aL[0] + aT[0]) / 2 + 5 + (fg.hs || 0), hy = Math.min(aL[1], aT[1]) - (LS + LT) * .86;
+    // keep the hip within reach of both ankles (horizontally, then let it drop): legs never stretch
+    hx = Math.max(Math.max(aL[0], aT[0]) - Lm * .8, Math.min(Math.min(aL[0], aT[0]) + Lm * .8, hx));
+    [aL, aT].forEach(function(a){ var ddx = Math.abs(hx - a[0]); hy = Math.max(hy, a[1] - Math.sqrt(Math.max(0, Lm * Lm - ddx * ddx))); });
+    var off = (DF - DN) / 2, hT = [hx + off * DX, hy - off * DY], hL = [hx - off * DX, hy + off * DY];
+    var g = '<defs><filter id="farf"><feColorMatrix type="matrix" values=".72 0 0 0 0  0 .74 0 0 0  0 0 .76 0 0  0 0 0 1 0"/></filter></defs>';
+    g += legSvg(hT, aT, '#18221f', fg.o, .95) + shoeSvg(fg.T, DF, fg.o, true) + RAILSVG;   // PLAN D5 2: the far leg is darker and smaller, behind the handrail
+    g += pelvisSvg(hL, hT, fg.o) + legSvg(hL, aL, '#2f403e', fg.o, 1) + shoeSvg(fg.L, DN, fg.o, false);
     return g; }
   // ---------- the scene ----------
   var EL = {};
@@ -1824,7 +1852,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     [[-4, N * R + 32], [N * G * .5, (N * R + R) / 2 + 32], [N * G - 12, R + 34]].forEach(function(b, i){ var k = P(br, i * .25, i * .25 + .3); if (k <= 0) return; var a = p3(b[0], b[1], W - 8), c2 = p3(b[0], b[1] - 12, W);
       h += '<path d="M' + f1(a[0]) + ' ' + f1(a[1]) + ' L' + f1(c2[0]) + ' ' + f1(c2[1]) + '" stroke="#2b3434" stroke-width="2.4" stroke-linecap="round" opacity="' + k.toFixed(3) + '"/>'; });
     var rx = mix(r0[0], r1[0], rl), ry = mix(r0[1], r1[1], rl);
-    if (rl > .01) { h += '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1]) + ' L' + f1(rx) + ' ' + f1(ry) + '" stroke="#1f2828" stroke-width="5" stroke-linecap="round"/>';
+    RAILSVG = '';
+    if (rl > .01) { RAILSVG = '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1]) + ' L' + f1(rx) + ' ' + f1(ry) + '" stroke="#1f2828" stroke-width="5" stroke-linecap="round"/><path d="M' + f1(r0[0]) + ' ' + f1(r0[1] - 1.5) + ' L' + f1(rx) + ' ' + f1(ry - 1.5) + '" stroke="#9fb0ae" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>';
+      h += '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1]) + ' L' + f1(rx) + ' ' + f1(ry) + '" stroke="#1f2828" stroke-width="5" stroke-linecap="round"/>';
       h += '<path d="M' + f1(r0[0]) + ' ' + f1(r0[1] - 1.5) + ' L' + f1(rx) + ' ' + f1(ry - 1.5) + '" stroke="#9fb0ae" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>'; }
     // the floor (top face) and the floor slab's faces
     h += poly(quadTop(N * G, FLX, 0, 0, W), C.floor);
@@ -2114,7 +2144,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     cb.style.opacity = (fo * pv).toFixed(3); cb.style.width = pw.toFixed(1) + 'px'; cb.style.left = (270 - pw / 2).toFixed(1) + 'px'; }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); walkPlan(); WALK._a = A.walk; } };
   window.__top = function(t){ return topY(cam(t)); };
-  window.__fig = figure;
+  window.__fig = figure; window.__legqa = function(t){ seek(t); return LEGQA.slice(); };
   window.__qmGap = function(t){ seek(t); var q = EL.qm, cs = getComputedStyle(q), x0 = parseFloat(q.style.left) + 6, y0 = parseFloat(q.style.top) + 14, x1 = x0 + q.offsetWidth - 14, y1 = y0 + q.offsetHeight - 26;
     var wt = function(x){ return x <= 0 ? N * R : x >= N * G ? (x >= N * G + 24 ? 0 : R * (1 - (x - N * G) / 24)) : N * R - (x / (N * G)) * (N - 1) * R; };
     var lines = [[LAND, 0, N * G, N * G + 24, FLX].map(function(x){ return p3(x, wt(x) + HW, W); }), [p3(-10, N * R + 32, W - 8), p3(N * G - 6, R + 32, W - 8)]], m = 999;
