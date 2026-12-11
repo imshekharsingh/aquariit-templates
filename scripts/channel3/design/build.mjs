@@ -14,6 +14,8 @@ for (const slug of process.argv.slice(2)) {
   if (/\bPF\./.test(src) && !h.includes('/*finish:begin*/')) h = h.replace(/\/\*CORE\*\/|(?=var DT = )/, (m) => '/*finish:begin*/\n/*finish:end*/\n' + m);
   // the alive kit (scripts/kit/alive.js, 11 Dec 2026): a concept that calls PA gets its block right after the finish kit (before the core)
   if (/\bPA\./.test(src) && !h.includes('/*alive:begin*/')) h = h.replace(/\/\*CORE\*\/|(?=var DT = )/, (m) => '/*alive:begin*/\n/*alive:end*/\n' + m);
+  // the look kit (scripts/kit/look.js, 11 Dec 2026): a concept that calls PL gets its block right after the alive kit
+  if (/\bPL\./.test(src) && !h.includes('/*look:begin*/')) h = h.replace(/\/\*CORE\*\/|(?=var DT = )/, (m) => '/*look:begin*/\n/*look:end*/\n' + m);
   writeFileSync(D + slug + '.html', h);
   execFileSync('node', [D + '../kit-inline.mjs', D + slug + '.html'], { stdio: 'inherit' });
   // a finished reel made from this scene keeps a copy next to its config (the stills and gate tools read the scene beside the config)
