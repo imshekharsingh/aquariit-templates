@@ -1860,7 +1860,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var LN = TR[N - 1], kn = OUT(P(t, A.edge1 - .15, A.edge1 + .3)) * (1 - IO(P(t, ST[2] - .45, ST[2] - .1)));
     if (kn > .002) { var na = p3(LN.x1, LN.z, -3), nb = p3(LN.x1, LN.z, -3 + (W + 6) * kn), nc = p3(LN.x1, LN.z - R, -3);
       h += '<path d="M' + f1(na[0]) + ' ' + f1(na[1]) + ' L' + f1(nb[0]) + ' ' + f1(nb[1]) + '" stroke="' + REDT + '" stroke-width="9" stroke-linecap="round" opacity="' + (.22 * kn).toFixed(3) + '"/>';
-      h += '<path d="M' + f1(nc[0]) + ' ' + f1(nc[1]) + ' L' + f1(na[0]) + ' ' + f1(na[1]) + ' L' + f1(nb[0]) + ' ' + f1(nb[1]) + '" stroke="' + REDT + '" stroke-width="3.4" stroke-dasharray="8 5" stroke-linecap="round" fill="none" opacity="' + Math.min(1, kn * 1.4).toFixed(3) + '"/>'; }
+      h += '<path d="M' + f1(nc[0]) + ' ' + f1(nc[1]) + ' L' + f1(na[0]) + ' ' + f1(na[1]) + ' L' + f1(nb[0]) + ' ' + f1(nb[1]) + '" stroke="' + REDT + '" stroke-width="2.4" stroke-dasharray="8 5" stroke-linecap="round" fill="none" opacity="' + Math.min(1, kn * 1.4).toFixed(3) + '"/>'; }
     if (false && kt > .002) { var tp = p3(LN.x1 + 2, LN.z + 2, W * .55); h += '<g transform="translate(' + f1(tp[0]) + ' ' + f1(tp[1]) + ') scale(' + Math.max(.01, kt).toFixed(3) + ')" opacity="' + cl(kt).toFixed(3) + '">' +
       '<path d="M-6 -11 L0 -2 L6 -11 Z" fill="' + RED + '"/><rect x="-60" y="-46" width="120" height="36" rx="18" fill="' + RED + '"/>' +
       '<text x="0" y="-21" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="21" fill="#faf7f1">no edge</text></g>'; }
@@ -1877,7 +1877,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var km = OUT(P(t, A.fifty, A.fifty + .4)), kmo = 1 - IO(P(t, A.pull - .25, A.pull + .1)), kml = cl((km - .55) / .45) * kmo, km2 = OUT(P(t, A.fifty + .4, A.fifty + .8)), kml2 = cl((km2 - .55) / .45) * kmo;   // the measure draws in over 0.4 s on "fifty", labels after
     if (km > .002 && kmo > .002) { var L6 = TR[N - 1], dd = W * .3, m = '';
       var a3 = p3(L6.x1 - S1, L6.z, dd), b3b = p3(L6.x1, L6.z, dd), yl = a3[1] - 1, ax = a3[0], bx = b3b[0];   /* the dimension sits ON the strip's top face */
-      m += '<path d="M' + f1(ax) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(bx) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(ax - 9) + ' ' + f1(yl) + ' H' + f1(bx + 9) + '" stroke="' + INK + '" stroke-width="1.8" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>';
+      m += '<path d="M' + f1(ax) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(bx) + ' ' + f1(yl + 5) + ' V' + f1(yl - 6) + ' M' + f1(ax - 9) + ' ' + f1(yl) + ' H' + f1(bx + 9) + '" stroke="' + INK + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - km).toFixed(3) + '" opacity="' + kmo.toFixed(3) + '"/>';
       var ah = cl((km - .5) / .3) * kmo; m += '<path d="M' + f1(ax) + ' ' + f1(yl) + ' l-6 -3.2 v6.4 Z M' + f1(bx) + ' ' + f1(yl) + ' l6 -3.2 v6.4 Z" fill="' + INK + '" opacity="' + ah.toFixed(3) + '"/>';
       var lx = (ax + bx) / 2, ly = yl - 32, rw = 76; if (false) m += '<g opacity="' + kml.toFixed(3) + '" transform="translate(0 ' + f1(4 * (1 - kml)) + ')"><path d="M' + f1(lx - 4) + ' ' + f1(ly + 14) + ' L' + f1(lx) + ' ' + f1(ly + 19) + ' L' + f1(lx + 4) + ' ' + f1(ly + 14) + ' Z" fill="#faf7f1"/><rect x="' + f1(lx - rw / 2) + '" y="' + f1(ly - 15) + '" width="' + rw + '" height="30" rx="15" fill="#faf7f1"/>' +
         '<text x="' + f1(lx) + '" y="' + f1(ly + 6.3) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="18" fill="' + INK + '">55 mm</text></g>';
@@ -1910,7 +1910,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // rescue (owner chat, 11 Dec): the staircase spans the frame (scale 1.14 on the old framing, its base at 72 % of the height)
     c[2] = 1.14 + (c[2] - 1) * .9; c[1] += 16;
     // the dolly: about 3 % of the frame a second along the flight, frame 0 to "English"; it eases out into the English framing and back in for the loop
-    var dE = A.english - .3, dx = mix(-62, 62, P(t, 0, dE)) * (1 - IO(P(t, dE, dE + .7)));
+    var dE = A.english - .3, kd0 = P(t, 0, dE), dx = mix(-62, 62, kd0 - .07 * Math.sin(2 * Math.PI * kd0))   /* eased: 0.56x-1.44x speed, never stopped */ * (1 - IO(P(t, dE, dE + .7)));
     if (t >= A.loop - .2) dx = -62 * IO(P(t, A.loop - .2, A.loop + .35));
     // a second, slower drift across the English framing (line 3), handed over from the dolly and into the push
     var d2 = mix(-30, 30, P(t, A.english - .3, A.push + 1)) * IO(P(t, A.english - .3, A.english + .5)) * (1 - IO(P(t, A.push, A.push + 1)));
@@ -1951,7 +1951,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     for (var e = 0; e < EL.endw.length; e++) { var e0 = A.swap + .3 + e * .07, ue = OUT(P(t, e0, e0 + .4)) * eo; EL.endw[e].style.transform = 'translateY(' + f1((1 - OUT(P(t, e0, e0 + .4))) * 12) + 'px)'; EL.endw[e].style.opacity = ue.toFixed(3); EL.endw[e].style.visibility = ue > .001 ? 'visible' : 'hidden'; }
     // "?" over the shoe after the jolt; leaves as the shoe walks off
     var qk = E.back(P(t, 1.05, 1.4), 1.4) * (1 - IO(P(t, A.out - .2, A.out + .15))), wob = 6 * Math.sin(t * 4.2), qp = p3(326, 0, W * .42);
-    EL.qm.style.left = f1(qp[0] - 42) + 'px'; EL.qm.style.top = f1(qp[1] - 196) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
+    EL.qm.style.left = f1(qp[0] - 50) + 'px'; EL.qm.style.top = f1(qp[1] - 196) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the Approved Document M chip grows out of the wall's top (left), holds, folds back into the wall
     var dk = E.back(P(t, A.english - .05, A.english + .55), 1.2), dout = IO(P(t, A.bright - .15, A.bright + .1)), wp = [40, 236];
     // rescue: the card sits in the headline slot at screen size (counter-scaled against the camera), centred, 22 px type (44 px at 1080)

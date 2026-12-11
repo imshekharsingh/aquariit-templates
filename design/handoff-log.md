@@ -3450,4 +3450,4 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   lights each strip once (its cue is a shimmer, not the pencil scratch); the ending gets its own wider framing.
 - Local checks: stills.mjs SAFE ZONE / OVERLAP / BAND / HOOK / TEXT FIT / EMPTY / STATIC all ok; HARMONY PASS (H4 0.62); 1.0 s life metric min 4.46;
   MP4 frame scan: no empty pill, no A-B-A flash, loop diff 1.1. ELEMENT SOUND 0 % as on the approved version (unchanged).
-- Sheet review/c3/showreel-c3-last-step.rescue-sheet.jpg, silent cut review/c3/showreel-c3-last-step.rescue-silent.mp4. Waiting for the owner chat's score.
+- Second pass (69-point bar): dolly eased (0.56x-1.44x, never stopped), new marks on one 2.4 weight. Sheet review/c3/showreel-c3-last-step.rescue-sheet.jpg, silent cut review/c3/showreel-c3-last-step.rescue-silent.mp4. Waiting for the owner chat's score.
