@@ -199,4 +199,4 @@ FINAL REVIEW v2 (critic, 11 Dec, render v2, Showreel run 48672511773, 60 fps, ca
 - Flash (A-B-A 40/40/15), band and foot (y > 1440): max 24 px at 60 fps (4.80 s), 65 px at 30 fps (16.10 s). Whole frame max 5676 px at 19.10 s (page scroll, as before). Low-contrast A-B-A (8/8/4): top 2777 px at 14.63 s, the same moving trails as v1 (2656), no new spot.
 - Sound: -14.0 LUFS / -2.3 dBTP; 0.1 s envelope within 1.5 dB of the draft at zero lag: key words and "dev" as before. Loop last vs frame 0: 0.94.
 What keeps it from 8 (v4, motion frozen): late picture on "waits" (+0.36 s) and "scroll" (+0.56 s), and the 7.53 s card snap.
-CRITIC: READY (v2) final confirmed 11 Dec: render v2 clears the v1 blink and the ghost copies, with no downgrade versus the draft or f2fd251. Detail: see FINAL REVIEW v2 above.
+CRITIC: READY (v3) final confirmed 11 Dec (label corrected by the owner chat 11 Dec: the render this verdict judged, run 48672511773 at 05:10 IST, is v3 in the app's version list; the review called it v2): render v2 clears the v1 blink and the ghost copies, with no downgrade versus the draft or f2fd251. Detail: see FINAL REVIEW v2 above.
