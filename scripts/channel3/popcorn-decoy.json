@@ -1,0 +1,138 @@
+{
+ "name": "showreel-c3-popcorn-decoy",
+ "seek": "scripts/channel3/popcorn-decoy.html",
+ "engine": "design",
+ "dt": 2,
+ "dur": 19.25,
+ "fps": 30,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.9,
+ "voice": {
+  "text": "Why do you end up buying the large popcorn? With only small and large, the small seems enough. Then a medium appears, priced just under the large. Researchers call it a decoy, it makes the large look cheap. Next time, cover the medium and choose again.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": [
+   1.1,
+   1.1,
+   1.4,
+   1.1
+  ],
+  "at": [
+   0.3,
+   3.9,
+   7.5,
+   11.4,
+   15.55
+  ]
+ },
+ "experiment": {
+  "id": "c3-design-series",
+  "change": "decoy pricing at a snack counter: three paper tubs, the crowd hops from the small to the large when the medium appears (key moment readable from one frame)",
+  "vs": "median"
+ },
+ "caption": "Why do you end up buying the large popcorn? 🍿 With only a small and a large, the small often seems enough. Add a medium priced just under the large, and the large suddenly looks like a bargain.\n\n1. The medium is a decoy: almost the price of the large, for less popcorn.\n2. Next to it, the large looks cheap, so more people move up.\n3. Researchers call this the decoy (or attraction) effect, first shown by Huber, Payne and Puto in 1982.\n\nThe useful bit: cover the middle option with your hand and ask which of the other two you would buy. Later studies (Frederick, Lee and Baskin, 2014) found the effect can be weak, so it does not work on everyone, every time.\n\nSources: Huber, Payne and Puto (1982), Journal of Consumer Research 9(1); Frederick, Lee and Baskin (2014), Journal of Marketing Research. Prices are example prices; the tubs and people are drawn examples, no real cinema.\n\nWhich menu has tricked you like this? 👇 Send this to the friend who always goes large.",
+ "keywords": [
+  "decoy effect",
+  "decoy pricing",
+  "popcorn sizes",
+  "why buy large popcorn",
+  "pricing psychology",
+  "attraction effect"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#pricing",
+  "#psychology",
+  "#popcorn",
+  "#behavioraleconomics"
+ ],
+ "sources": [
+  {
+   "title": "Huber, Payne and Puto (1982), Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis, Journal of Consumer Research 9(1) 90-98 (working paper, DTIC)",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA101132.pdf",
+   "note": "adding an alternative dominated by one option but not the other raises the share of the dominating option (the decoy / attraction effect)"
+  },
+  {
+   "title": "Frederick, Lee and Baskin (2014), The Limits of Attraction, Journal of Marketing Research",
+   "url": "https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/The-Limits-of-Attraction.pdf",
+   "note": "the effect is weak or absent in many settings; so no percentages and no 'always'"
+  }
+ ],
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 2.4,
+    "sides": [
+     "left",
+     "right",
+     "top"
+    ],
+    "why": "frame 0 is a close-up on the large tub (camera 1.42x); the counter and rail run past the frame by design"
+   },
+   {
+    "from": 0,
+    "to": 19.25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the counter, the brass rail and the end of the row of people run off the sides by design"
+   },
+   {
+    "from": 18.6,
+    "to": 19.25,
+    "sides": [
+     "left",
+     "right",
+     "top"
+    ],
+    "why": "the loop push back into frame 0's close-up"
+   }
+  ],
+  "subject": [
+   30,
+   240,
+   510,
+   640
+  ],
+  "textclear_ok": [
+   [
+    0,
+    19.25,
+    "price tags, DECOY band, +50c chip and ticket sit on the tubs by design; captions on their own pill"
+   ]
+  ],
+  "palette": {
+   "ground": [
+    "#071718",
+    "#142828",
+    "#253d3b"
+   ],
+   "lead": [
+    "#e3ad4b",
+    "#8f5d04",
+    "#e9ce94"
+   ],
+   "alert": [
+    "#c45e3d",
+    "#d27255"
+   ],
+   "support": [
+    "#f1e6d0",
+    "#a4553c",
+    "#89a17c"
+   ]
+  }
+ },
+ "before": {
+  "mistake": "two sizes only: the small looks like enough; a medium priced just under the large is the decoy",
+  "source": "https://apps.dtic.mil/sti/pdfs/ADA101132.pdf"
+ },
+ "capture": {
+  "noGpu": true
+ }
+}
