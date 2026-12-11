@@ -68,3 +68,14 @@ brief or review note that conflicts with them is changed, not followed.
 ## 7. Results are measured
 - Every week the reach audit compares the reels made under these rules with the ones before (skip in the first 3 s, reach, sends). What does not move
   the numbers is dropped; what does is kept in the workflow.
+
+## 8. Grade by feel first (client, 11 Dec 2026)
+Client rule, 11 Dec 2026, verbatim: "I'm not a designer so it's all about overall visual experience as human". Every draft and every reference is graded in THIS order (it adds to the lists below; no point is removed, ground rule 0):
+1. **WATCH FIRST, at phone speed** (real time, the whole reel, once or twice, before any strip, number or checklist). Write a **FEEL score out of 10** as a viewer who is
+   not a designer: would they stop, watch to the end and send it? FEEL leads: it is the headline score everywhere (the app grade, the critic's line, the owner chat's message).
+   Anchors: **Ref 42 = 9/10 and Ref 43 = 9/10** (both are client favourites, scored as overall visual experience) and **65-lazy-v3 = 8/10**.
+2. **Then only the defects a viewer would notice at real speed:** flicker, shimmer, soft text, collisions, ghosts, a dead hold over 1.5 s. Each with its time. A defect nobody
+   would see at phone speed is not a headline fault (it can still be a note).
+3. **The 81 points and the calm metrics (scripts/qa/calm-metrics.py) are secondary diagnostics**, never the headline score. They explain a FEEL score and find causes; a high
+   count never lifts a low FEEL, and a low count never sinks a high FEEL (it books a note for the builder).
+- Where a rulebook or a score line says "gut score", read FEEL score: the same number, now always given first and from a real-speed watch. Points 0 to 7 above are unchanged.

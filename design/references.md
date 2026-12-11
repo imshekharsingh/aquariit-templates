@@ -602,6 +602,7 @@ Graded the client's corrected way: feel at phone speed first (anchors Ref 42 = 9
 then the 81 points as secondary. **Feel 6/10; 6 real-speed defects (3 serious); bar 34/81.** Full grade, crops, strips and frames: review/refs/ref-43/.
 Lab: 2.13 picture actions/s, still share 38 %, 15 gaps over 1 s (longest 2.4 s), 14 cuts/min, overshoot 10 %, sync 30 % within 80 ms, no word captions.
 Look: three worlds (a misty lake photo with a light ring, a dark navy studio, white paper cards on a grid), each switched by a blurred whip or a white fade.
+CLIENT CORRECTION (11 Dec, later): Ref 43 is a favourite and its FEEL anchor is **9/10** (the 6/10 above was the owner chat's own read; the client's rule is "I'm not a designer so it's all about overall visual experience as human"). Defects and numbers below stay as measured.
 Take: T43-1 directional motion blur on fast arrivals and exits (3-6 frames, never on text being read); T43-2 a number-first hook (one numeral about
 250 px at 1080 in a selection box with corner handles, the label 0.3 s later); T43-3 a grid fill of 12 tiles in 0.6 s (50 ms stagger); T43-4 a working
 object in every hold (a turning wireframe cube with a moving keyframe playhead).

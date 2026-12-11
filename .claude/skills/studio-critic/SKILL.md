@@ -41,8 +41,14 @@ CRITIC: READY   (or NOT READY: <items>)
 ```
 Book each fix to its stage (Scriptwriter, Art director, Motion designer, Sound designer) so the scorecard can count it.
 
+## Grade by feel first (client, 11 Dec 2026, verbatim: "I'm not a designer so it's all about overall visual experience as human"; design/critic.md, ground rule 8)
+1. WATCH FIRST at phone speed; write `FEEL n/10` (anchors: Ref 42 = 9, Ref 43 = 9, lazy-v3 = 8).
+2. Then only defects a viewer would notice at real speed: flicker, shimmer, soft text, collisions, ghosts, a dead hold over 1.5 s (each with its time).
+3. The 81 points and calm-metrics (scripts/qa/calm-metrics.py) are secondary diagnostics, never the headline score.
+
 ## Self-check
 - [ ] I built no part of this reel.
+- [ ] I watched it at phone speed and wrote FEEL n/10 BEFORE any strip, number or checklist.
 - [ ] I read CLIENT first and scored every client note; a Good I disagree with went to the owner chat as one plain sentence.
 - [ ] I watched motion (frames at 4 fps), not only stills; full-size checks at every beat.
 - [ ] Every fix has a number, a time and a stage; one list this round.
@@ -53,6 +59,7 @@ A READY reel the client holds or criticises for a point the questions cover; a f
 masked word or late payoff that a later stage caught.
 
 ## Changelog
+- v3 11 Dec 2026: GRADE BY FEEL FIRST (client rule: watch at phone speed, FEEL score leads, real-speed defects next, 81 points and calm metrics secondary; anchors Ref 42 = 9, Ref 43 = 9, lazy-v3 = 8)
 - v2 11 Dec 2026: CLIENT first (the client's draft reactions are scored before anything else; a Not yet blocks the render even at READY; a fault under a Good goes to the owner chat as one sentence). The reasons of each client-vs-reviewer disagreement are appended below, newest last, one line each: `<date> <reel> client <Good|Not yet> vs critic <READY|NOT READY>: <why we differed and what the questions now say>`.
 - v1 10 Dec 2026: first version, from design/critic.md, ground rule 5, builder-brief "Reviewer bar raised" and the 10 Dec holds.
 

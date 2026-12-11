@@ -3720,3 +3720,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - Look kit: travel never crosses text (owner chat; branch claude/look-kit-routing, on top of the merged kit #3288 plus the fixes commit)
 - PL.travel routes the arc around visible text (tries both ways and wider); PL.audit reports a part that flies over text; the demo's label moved out of the flight. Test added (reported with avoid:false, bent with the routing). Stills: review/kit/lookdemo-v3-*.png (v2 removed).
 
+
+## 11 Dec 2026 - Grade by feel first (client rule, owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
+- New ground rule 8 (points 0-7 untouched) and the same order in design/anchor-lazy-v3.md, design/draft-check.md, design/critic.md and the studio-critic skill (v3): WATCH FIRST at phone speed with a FEEL score out of 10 (anchors Ref 42 = 9, Ref 43 = 9, lazy-v3 = 8), then only real-speed defects (flicker, shimmer, soft text, collisions, ghosts, a dead hold over 1.5 s), the 81 points and calm-metrics as secondary diagnostics. The client's words are verbatim: "I'm not a designer so it's all about overall visual experience as human". design/references.md Ref 43 gets the client's 9/10 anchor beside the earlier 6/10 read.

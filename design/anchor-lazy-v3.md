@@ -1,14 +1,28 @@
 # Anchor: web showreel-65-lazy-v3 (client, 11 Dec 2026)
 
 Client, 11 Dec: "start from the level of the web reel we made premium yesterday (65-lazy-v3), never from a state we already covered."
+
 The owner chat grades EVERY draft against this page before the client sees it. lazy-v3 is the anchor and scores **8/10** (the critic's 7s plus the
-points that keep it from 9: late picture on "waits" and "scroll", the 7.53 s card snap). A draft is graded like this:
+points that keep it from 9: late picture on "waits" and "scroll", the 7.53 s card snap). A draft is graded like this (step 0 is the client's rule of 11 Dec, it comes before everything below):
+
+**GRADE BY FEEL FIRST (step 0)**
+Client rule, 11 Dec 2026, verbatim: "I'm not a designer so it's all about overall visual experience as human". Every draft and every reference is graded in THIS order (it adds to the lists below; no point is removed, ground rule 0):
+1. **WATCH FIRST, at phone speed** (real time, the whole reel, once or twice, before any strip, number or checklist). Write a **FEEL score out of 10** as a viewer who is
+   not a designer: would they stop, watch to the end and send it? FEEL leads: it is the headline score everywhere (the app grade, the critic's line, the owner chat's message).
+   Anchors: **Ref 42 = 9/10 and Ref 43 = 9/10** (both are client favourites, scored as overall visual experience) and **65-lazy-v3 = 8/10**.
+2. **Then only the defects a viewer would notice at real speed:** flicker, shimmer, soft text, collisions, ghosts, a dead hold over 1.5 s. Each with its time. A defect nobody
+   would see at phone speed is not a headline fault (it can still be a note).
+3. **The 81 points and the calm metrics (scripts/qa/calm-metrics.py) are secondary diagnostics**, never the headline score. They explain a FEEL score and find causes; a high
+   count never lifts a low FEEL, and a low count never sinks a high FEEL (it books a note for the builder).
+
+Then the strip and the checklist:
+
 
 1. `node scripts/qa/anchor-strip.mjs <draft.mp4>` (or `<reel>#<n>` for a draft in the app) makes the strip: the draft's frames beside lazy-v3's at
    the same relative beats (frame 0, problem, cause, fix, payoff, loop), the draft's whole reel at 3 fps, the three ALIVE lines, and this checklist.
 2. Answer every item below YES or NO by looking at the strip and the MP4. Item text is a yes/no question; "lazy-v3:" is what the anchor does there.
 3. **Any item answered NO is a fix**, named in the grade as "below lazy-v3: <item id> <what>". Not "mostly", not "close".
-4. Give a gut score out of 10 (would a design-literate viewer stop and save it?). **Below 8/10 the draft goes back to the builder before the client sees
+4. Give the FEEL score out of 10 you wrote at step 0 (it is the gut score, never recomputed from the checklist) (would a design-literate viewer stop and save it?). **Below 8/10 the draft goes back to the builder before the client sees
    it.** 8 means "as good as lazy-v3"; 9 needs something lazy-v3 does not do. Post it with `node scripts/draft-grade.mjs ... --gut 7/10` (shown in the app).
 5. The score names what makes the reel alive (ground rule 0, 11 Dec). A score without its strip counts for nothing (ground rule 3).
 
