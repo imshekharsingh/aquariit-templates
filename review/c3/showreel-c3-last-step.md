@@ -20,5 +20,8 @@ Fixes made on my own sheets: swatch labels moved above the swatches (they sat on
 Round 2 (own local draft, fake voice: FILL 58 % FAIL, ELEMENTS gap 3.7 s FAIL, EDGES left 10.8-12.8 s FAIL): a drafting-grid sheet under the model (back layer, full width, 22 px grid, ruler edge; FILL now 0.93-0.98 on my frames), a terracotta "no edge" tag on "find", the Approved Document M chip moved above the model (it sat in the caption band, so it did not count), qa.edges_ok for the 1.75 close-up (10.5-13.1 s). Local draft now DRAFT: PARTIAL f4abeba8 (no FAIL; WARN LICENCE, FLICKER 9.83 s wipe start / 10.77 and 12.73 s camera moves, N4 2.5x report only).
 FLASH on the refreshed clips: opening max 36 px, band/foot 0; whole reel band/foot max 41 px; over 1000 px only 10.73-10.87 s (push in) and 12.67-12.83 s (pull out): camera moves over the grid, named.
 
-STYLE FRAME: PENDING (owner chat)
+OWNER CHAT 11 Dec: SCRIPT CLEAR (line 3 "contrasting", not "bright": AD M wording); STYLE FRAME 6.5/10 NOT APPROVED (ef3c21a) with 4 fixes.
+Round 3 (builder): (1) hero 1.4x taller (rise 40, going 52), 88 % of the width, centre y 56 %; caption pill moved to y 77.3 %; (2) opening: step-out 0-0.45 s, drop 0.45-0.62 s, wobble with overshoot settled by 1.4 s, then a slow sway (no still hold), camera push 1.00 -> 1.05 over 0-1.3 s, the pencil circles the foot at 0.72-1.08 s, "?" 1.05 s; (3) light: a warm key wash from the upper left over the model (clipped to it), a 2-layer contact shadow under the foot that tightens as it lands, warm rim hairlines on the stair profile and the landing edge; (4) end line "Now every edge is / seen.". Voice text and post text: "contrasting strip". FILL 0.91-0.96 on my frames; flash: opening max 85 px, band/foot 0; whole reel band/foot 40 px, over 1000 px only at the camera push in (10.97-11.1 s) and pull out (12.87-13.07 s).
+
+STYLE FRAME: PENDING (owner chat, round 3)
 DETAIL STILLS: PENDING (owner chat)
