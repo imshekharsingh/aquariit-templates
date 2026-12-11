@@ -22,5 +22,14 @@ ALIVE: cables unroll out of the coil from frame 0 (plug rides out on the tip), d
 landings and their cues, sway 1.5 deg on 2.4 s; key light wanders 4 %; dust rises in the front layer; camera 4 % push on three layers 1 : 1.5 : 2.
 window.PK_PROBLEMS []; no page errors.
 
-STYLE FRAME: PENDING (owner chat score)
-OPENING: PENDING (owner chat score)
+Owner chat round 1 (11 Dec): style frame 8, opening 6.5. Fixes applied (round 2):
+1. Hero fills the middle: coils 1.25x, jackets 14 css, plug heads 1.3x, rows 458 / 572 (spacing 114); captions moved to y 70 %; the hero runs y 44-66 %,
+   still 60 % of the width (a uniform 1.3x would push the tags off the left edge and break the card's 55-60 % width).
+2. Life in 1.0-2.8 s: camera push 1.00 -> 1.04 over 0.1-3.2 s; tags swing with a damped overshoot after each landing; a light sweep runs along both
+   jackets on "cables"; a glint runs over each plug's contacts; then the compare line and "=". A change every 0.5 s or less.
+3. Lighter set: the key light on the cables lifted (brass .17 over the pair), vignette .55 -> .40, lifted jacket body, a specular stripe (2 px) and
+   a fine rib texture along each tube, contact shadows .80.
+4. "=" sits on the compare line, between the two plugs, and leaves with it.
+5. Strike drawn in 0.3 s from "ten" - 0.08 s; PRICE leaves in 0.14 s; TESTED rises letter by letter and is whole 0.55 s after the strike ends.
+STYLE FRAME: 8/10 (owner chat, 11 Dec); re-shot after the layout move.
+OPENING: PENDING (owner chat, round 2)
