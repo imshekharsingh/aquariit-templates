@@ -52,6 +52,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #code{left:38px;top:300px;width:464px;height:150px;border-radius:24px;background:linear-gradient(180deg,#343a47,#242933);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55);overflow:hidden;opacity:0;z-index:6}
 #cd{left:26px;top:22px;font:500 28px/40px var(--m);white-space:pre;color:#f2eee6}
 #cd .d{color:#8a909a}#cd .k{color:#e6e1d8;border-radius:6px}#cd .r{color:#dca592}#cd .b{color:#8db9fa}
+#csw{left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;border-radius:inherit}#csw i{position:absolute;top:-10px;width:90px;height:220px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.11),rgba(255,255,255,0));transform:skewX(-12deg)}
 #cs{left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:500 24px/1 var(--m);white-space:nowrap;opacity:0}
 #strike{left:24px;top:83px;height:4px;width:0;border-radius:2px;background:#b35f48}
 #key{opacity:0;z-index:5}
@@ -66,7 +67,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #ok{width:164px;height:30px;line-height:30px!important;border-radius:12px;background:rgba(93,152,240,.14);box-shadow:inset 0 0 0 1px rgba(93,152,240,.35);font:500 20px/34px var(--m);color:#8db9fa;text-align:center;opacity:0;z-index:6;white-space:nowrap}
 #tok{left:0;top:0;height:40px;padding:0 4px;border-radius:12px;font:500 26px/40px var(--m);color:#0a0c11;background:#5d98f0;box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 16px -4px rgba(0,0,0,.45);opacity:0;z-index:8;white-space:nowrap}
 #dot{left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:7px;background:#c88f7d;box-shadow:0 0 6px 1px rgba(200,143,125,.45);opacity:0;z-index:8}
-#meter{left:30px;top:684px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:22px;align-items:baseline;font:500 20px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
+#meter{left:30px;top:676px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:22px;align-items:baseline;font:500 20px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
 #meter b{display:inline-block;font:800 28px/1 var(--f);letter-spacing:-.02em;color:#c88f7d;margin-left:12px;font-variant-numeric:tabular-nums;transform-origin:0 100%}
 #hl{left:34px;top:125px;width:480px;height:172px;overflow:hidden;z-index:12}
 #hl div{position:absolute;left:0;top:0;width:480px;text-align:left;color:#f2eee6;white-space:nowrap}
@@ -107,7 +108,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
     </div>
   </div>
   <svg id="lnk" class="a" viewBox="0 0 540 720"><path id="lp" d="M0 0" fill="none" stroke="#c88f7d" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity="0"/></svg>
-  <div id="code" class="a"><div id="cd" class="a"></div><div id="cs" class="a"></div><div id="strike" class="a"></div></div>
+  <div id="code" class="a"><div id="cd" class="a"></div><div id="csw" class="a"><i></i></div><div id="cs" class="a"></div><div id="strike" class="a"></div></div>
   <div id="key" class="a"><div id="kc" class="a"><div id="kt" class="a"><span>tab</span><svg viewBox="0 0 24 24" fill="none" stroke="#e6e1d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 7l5 5-5 5M20 6v12"/></svg></div></div></div>
   <div id="row" class="a"><div class="rb" id="rb0">Buy</div><div class="rb" id="rb1">Save</div><div class="rb" id="rb2">Share</div></div>
   <svg id="rrow" class="a" viewBox="0 0 540 720"><rect id="rr" x="0" y="0" width="10" height="10" rx="5" fill="none" stroke="#5d98f0" stroke-width="1.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
@@ -1324,9 +1325,10 @@ var PF = (function(){
   function cam(t){
     var z = mix(1.0, 1.02, P(t, 0, A.s1))   /* client D2 (edges): 1.07 put the card's edge 4.5 px from the meter digits */, cy = pin(z), c = { x: 270, y: cy, z: z }, k;
     k = IO(P(t, A.s1 - .1, A.s1 + .7)); c = { x: 270, y: mix(c.y, 490, k), z: mix(c.z, 1.0, k) };   // client D2 (edges): 8 px higher so the card's edge clears the meter digits (TEXT CLEAR 3.5-4.25 s)
-    k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 520, k), z: mix(c.z, .88, k) };   // draft #3 sent back: the card centred lower
+    k = IO(P(t, A.focus1 - .3, A.focus1 + .5)); c = { x: 270, y: c.y, z: mix(c.z, 1.04, k) };   // line 2: push into the code on "focus" (the meter caps it at 1.04)
+    k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 520, k), z: mix(c.z, .88, k) };   // line 3: pull back to the key and the row   // draft #3 sent back: the card centred lower
     k = IO(P(t, A.row + .2, A.s3)); c = { x: 270, y: c.y + 16 * k * (1 - IO(P(t, A.s3, A.s3 + .8))), z: c.z * (1 + .035 * k * (1 - IO(P(t, A.s3, A.s3 + .8)))) };   // the 1.6 s still at line 3: the camera leans toward the row
-    k = P(t, A.s3, A.s4 - .2); c = { x: 270, y: c.y, z: c.z * (1 + .035 * IO(k)) };
+    k = P(t, A.vis - .5, A.vis + .3); c = { x: 270, y: c.y, z: c.z * (1 + .07 * IO(k)) };   // line 4: push into the code on "visible"
     k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .88, k) };
     k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .03 * k;
     k = IO(P(t, A.loop, DUR)); var z0 = 1.0; c = { x: 270, y: mix(c.y, pin(z0), k), z: mix(c.z, z0, k) };
@@ -1448,12 +1450,12 @@ var PF = (function(){
     $('ripple').style.left = (rx - rr).toFixed(1) + 'px'; $('ripple').style.top = (ry - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px';
     $('ripple').style.opacity = (rp || t > DUR - .02 || t < .01 ? (1 - rk) * .75 : 0).toFixed(3);
     // ---- the ring ----
-    var R = ringAt(t, c), rgs = [[$('rg'), 10, 1.3, 1], [$('rg2'), 17, .7, .5]];
+    var R = ringAt(t, c), rgs = [[$('rg'), 10, 2.2, 1], [$('rg2'), 17, 1.0, .6]];
     rgs.forEach(function(q){ var rg = q[0], g = q[1];
       rg.setAttribute('x', (R.b.x - g).toFixed(2)); rg.setAttribute('y', (R.b.y - g).toFixed(2)); rg.setAttribute('width', (R.b.w + 2 * g).toFixed(2)); rg.setAttribute('height', (R.b.h + 2 * g).toFixed(2)); rg.setAttribute('rx', (R.b.r + g).toFixed(2));
-      rg.setAttribute('stroke', R.col); rg.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rg.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rg.setAttribute('stroke-width', (q[2] + (q[3] > .9 ? .7 : .3) * R.fl).toFixed(2));
+      rg.setAttribute('stroke', R.col); rg.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rg.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rg.setAttribute('stroke-width', (q[2] + (q[3] > .9 ? 1.3 : .5) * R.fl).toFixed(2));
       rg.style.opacity = R.draw > .002 ? q[3] : '0';
-      rg.style.filter = q[3] > .9 && R.fl > .02 ? 'drop-shadow(0 0 ' + (7 * R.fl).toFixed(1) + 'px ' + (R.col === ACC || t >= A.s4 && t < A.loop ? 'rgba(93,152,240,.5)' : 'rgba(179,95,72,.55)') + ')' : 'none'; });
+      rg.style.filter = q[3] > .9 && R.draw > .002 ? 'drop-shadow(0 0 ' + (5 + 9 * R.fl).toFixed(1) + 'px ' + (R.col === ACC || t >= A.s4 && t < A.loop ? 'rgba(93,152,240,' : 'rgba(210,100,76,') + (.55 + .35 * R.fl).toFixed(2) + '))' : 'none'; });
     buildCard(t, c);
     // ---- client D4 (draft #4 Not yet: "if you cannot draw a hand properly, why did we not continue with something better?"): NO HAND. A press mark (a slim ring with a centre dot)
     // lands on the button at each tap, the ripple spreads inside the button's own clip, and the button dips 4 px; the mark lifts on release ----
@@ -1476,6 +1478,7 @@ var PF = (function(){
     // (draft #1 sent back) no chip folds: the code card holds over the card's top; the lower half belongs to the key and the row
     if (t >= A.loop) { cb = lerpB(cb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); co = 1 - P(t, A.loop, A.loop + .28); }
     box($('code'), cb); $('code').style.opacity = co.toFixed(3);
+    var swk = P((t - A.grow - 1) % 1.4, 0, .9), swi2 = $('csw').firstChild; swi2.style.left = mix(-120, cb.w + 40, EASE(swk)).toFixed(1) + 'px'; swi2.style.opacity = (t > A.grow + 1 && t < A.loop && swk > 0 && swk < 1 ? Math.sin(Math.PI * swk) : 0).toFixed(3);
     // the recorded subject box (HARMONY H6 hero vs its ring, DEMO) is the card AND the code card, which is wider than the card
     var sx0 = cpt[0], sy0 = cpt[1], sx1 = cpt[0] + 464 * c.z, sy1 = cpt[1] + 350 * c.z;
     if (t >= A.grow + .3 && t < A.loop + .2) { sx0 = Math.min(sx0, CODE.x); sy0 = Math.min(sy0, CODE.y); sx1 = Math.max(sx1, CODE.x + CODE.w); }
@@ -1596,7 +1599,7 @@ var PF = (function(){
     if (R.j < 0 || R.draw < .002) { rr.setAttribute('opacity', '0'); return; }
     var b = ROW[R.j], dy = -4 * bump(t, (KP5[R.j] || 0) + .65, .6);
     rr.setAttribute('x', (b.x - g).toFixed(2)); rr.setAttribute('y', (b.y - g + dy).toFixed(2)); rr.setAttribute('width', (b.w + 2 * g).toFixed(2)); rr.setAttribute('height', (b.h + 2 * g).toFixed(2)); rr.setAttribute('rx', (b.r + g).toFixed(2));
-    rr.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rr.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rr.setAttribute('stroke-width', (1.3 + .7 * R.fl).toFixed(2)); rr.setAttribute('opacity', '1');
+    rr.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rr.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rr.setAttribute('stroke-width', (2 + 1 * R.fl).toFixed(2)); rr.setAttribute('opacity', '1');
     rr.style.filter = R.fl > .02 ? 'drop-shadow(0 0 ' + (6 * R.fl).toFixed(1) + 'px rgba(93,152,240,.5))' : 'none'; }
   // ---- client D2 (draft #2 Not yet): every element draws itself on its word: its outline strokes in, the body grows inside with an overshoot, the label types on;
   // the outline then settles into a faint rim that breathes (idle life) ----
