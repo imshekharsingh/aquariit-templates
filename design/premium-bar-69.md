@@ -92,3 +92,10 @@ Client, 11 Dec, on the Turns Out stairs reel: "there is no understanding on what
 - Point 73. Cold-viewer test before any draft and on the final: a reviewer who has not read the brief watches once and writes one sentence on what the reel is about. It must match the direction card's one-line point, or the reel goes back to the script stage.
 - Point 74. The script and the storyboard are written together: the direction card lists each voice line beside the shot that shows it, and the reviewer checks this table on the draft.
 
+
+## Added 11 Dec (client: the object must be designed, not placed)
+Client, 11 Dec, on the Tech HDMI reel: "I don't find cable like HDMI, I don't see object being designed from start. It just lies flat on the screen with not much movement. So what are we judging actually?"
+- Point 75. The hero object is recognisable at phone size within 1 s with no label: its real silhouette and the 2-3 details that make it that thing (for an HDMI plug: the trapezoid shell, the pin insert, the moulded boot).
+- Point 76. The hero object is designed from the first frame: real form (round or solid shading, a highlight that moves, a contact shadow), real material (metal, rubber, braid, paper), never a flat shape lying on the screen.
+- Point 77. The hero object is alive: it enters or lifts (0-1 s), turns or drifts in holds (yaw, parallax), and reacts to the voice. At least one beat shows it big (50%+ of the width).
+- Point 78. The review judges the OBJECT first, before text, layout and checks: "Would a stranger name this object from one frame?" A no is a hold, whatever else passes.
