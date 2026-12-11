@@ -12,7 +12,7 @@ How it works:
 - The scorecard (design/studio/scorecard.md) gets one row per reel per stage. The daily loop (design/studio/daily.md) upgrades the weakest
   stage's skill by one measurable line every evening.
 - Ground rules (design/ground-rules.md) sit above every skill. Every stage re-checks the reel's whole LOCKED list and writes "LOCKED: n of n hold".
-- design/workflow.md (ground rule 6, the single list of stages) does not exist yet. When it is written, each of its stages names its owner
+- design/workflow.md (ground rule 6, the single list of stages; started 11 Dec 2026 as a spine) names for each stage its owner
   from the table below, and each skill's self-check is that stage's exit condition, so the two never disagree.
 - The third-party craft skills in .claude/skills (THIRD_PARTY.md) stay as reading. Our stage skills never require them; where one teaches
   something we use, the lesson is rewritten in our words, with our numbers, inside our skill.

@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { cardProblems, DIRECTION_FROM } from './direction.mjs';
 import { resolveReel, reelHash } from './showreel/resolve.mjs';
 import { storyProblems, NEW_CHECKS_FROM } from './story-gate.mjs';
+import { clientGateRender } from './client-gate.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const GATE_FROM = '2026-11-08', ITEMS = 13, FLOW_FROM = '2026-11-08', FLOW_ITEMS = [14, 15, 16, 17];
@@ -83,6 +84,9 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
     else if (now && !pf.startsWith(`PREFLIGHT-ALL: PASS ${now}`)) out.push(`${p}: the PREFLIGHT-ALL: PASS is stale (the config or scene changed after it): run node scripts/preflight-all.mjs ${name} --write again`);
   }
   if (render && preflight && DRAFT_CHANNELS.includes(e.channel) && e.postOn >= DRAFT_FROM) out.push(...draftProblems(name, e));
+  // CLIENT gate (owner chat, 11 Dec 2026; scripts/client-gate.mjs, design/client-gate.md): reels whose first draft is made after the merge (postOn from design/client-gate.json, or "clientGate": true)
+  // need the client's Good on the current draft (or an OWNER CHAT CALL line) and the reviewer's "CLIENT NOTES: n of n hold" before the one render
+  if (render && preflight) out.push(...clientGateRender(name, e));
   // N1, N2, N10, N11 (owner, 2 Dec 2026; scripts/story-gate.mjs): WARN for the first 3 web reels, then FAIL
   if (render && preflight && e.postOn >= NEW_CHECKS_FROM) { const sg = storyProblems(name, e); sg.warns.forEach((w) => console.warn('STORY GATE warning: ' + w)); out.push(...sg.fails); }
   // the direction card (owner, 24 Nov 2026; design/direction.md): filled lines whenever it exists; before the render also APPROVED by the stills check

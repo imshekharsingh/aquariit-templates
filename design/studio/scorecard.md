@@ -130,3 +130,12 @@ faults reached the client (ground rule 5: the client is never the one who finds 
 |---|---|---|---|---|---|---|---|
 | 9-15 Dec (from 10 Dec) | 3 | Scriptwriter | 0 % | 14 | 5 | ~14 | v1 |
 | 9-15 Dec (from 10 Dec) | 3 | Producer | 0 % | 1 | 6 | ~2 | (runbook) |
+
+## Client vs reviewer (weekly line, from 11 Dec 2026)
+The client's reaction on the DRAFT video (Good / Not yet, in each reel's CLIENT section) against the critic's verdict on the same draft or the final (READY / NOT READY), so we see where the reviewer and the client disagree. One line per week, written by the owner chat on the Wednesday plan day; the reason for each disagreement goes into the studio-critic skill's changelog ("Disagreements with the client") the same day.
+`Week <dates>: <n> reels with a draft reaction; client Good / critic READY <a>, client Good / NOT READY <b>, client Not yet / READY <c>, client Not yet / NOT READY <d>; agreement <(a+d)/n> %; reasons: <one line each, or none>`
+- b > 0 means the critic is stricter than the client (check it is a real fault and not taste; the client's Good stays on the record). c > 0 means the critic missed what the client saw: that is a fault booked to the Critic stage and a new question the same day.
+
+| week | reels | Good + READY | Good + NOT READY | Not yet + READY | Not yet + NOT READY | agreement | reasons |
+|---|---|---|---|---|---|---|---|
+| 12-16 Dec 2026 | | | | | | | first week |

@@ -55,6 +55,8 @@ What matters most to the client:
 - Hands (Turns Out): the 9 Dec stove-knobs hand read as weird fingers. Draw hands simply, as a mitten-like shape with a clear thumb, or crop to a fingertip. Check them at phone size on the stills.
 - Voice about 2.2 words/s of reel. Before draft 1, check the script: every sentence 7+ words except a hook of 3 words or fewer; commas, not colons; the last word 1.2-1.5 s before the end.
 
+Client draft check and hand-overs (owner chat, 11 Dec): after every Draft that passes, load .claude/skills/studio-draft-check/SKILL.md (the draft video goes in the app, tell the owner chat "draft #n of <name> is in the app", STOP until the client reacts; Not yet: apply the note with the reviewer's list; after 2 Not yet rounds stop and report) and keep the reel card current with .claude/skills/studio-handover/SKILL.md (a session that receives a reel sends the owner chat a 3-line read-back and waits for an OK). Gate: design/client-gate.md. Both apply to reels posting from 12 Dec (design/client-gate.json; the Tech HDMI, web lazy-v3 and Turns Out last-step reels are exempt).
+
 Studio (client, 10 Dec): you work as the stage agents in order (design/studio/README.md): at each stage load its skill (.claude/skills/studio-<stage>/SKILL.md), follow its self-check and write its hand-off line in the review file. Scriptwriter first: every line timed on the real voice before draft 1.
 
 Steps:
