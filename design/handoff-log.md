@@ -3657,3 +3657,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 11 Dec 2026 - owner chat hand-over 18:00 -> session_01AYvWRiASLFdSbGuS8VLBZk; account split at 18:30 IST
 - design/owner-handover-current.md: new owner chat id, the 7 scheduled task ids bound to it, probe prompts re-pointed, and the client's split: another account runs the studio, the scheduled tasks stay on this account (do not re-create them there). Open: tooling push (patch move), look reset report, popcorn draft.md commit.
 - Lesson: sessions on two accounts cannot message each other; the repo (this file, open-items) is the only channel between the two owner chats.
+
+## 11 Dec 2026 - new-account owner chat takes the studio (session_01YGjqKKCncDTZaYfXzTnxw4, 18:15 IST)
+- owner-handover-current.md section 2 and open-items TODAY: builders now belong to this owner chat; first-account scheduled fires report only and must not start builders (double-build risk at 19:41). Client reactions since 18:00 logged: last-step #5 Good, tap-pay #1 Good, phone-tilt #3 and popcorn #7 Not yet.
