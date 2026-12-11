@@ -3,9 +3,15 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #4 (CLIENT D3 two-leg gait + critic v7 fixes 1-5), DRAFT ONLY (no render without the client's yes); postOn 2026-12-12.
-NEXT: owner chat: grade draft #4; the client reacts; a render only on the client's yes.
-TRIED AND REJECTED: a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
+STEP: draft #4 PASS ab655557 in the app; owner chat 68/81, gut 7/10, SENT BACK (legs read as two loose sticks). No build: session past its $20 flag; the owner chat is asking the client.
+NEXT: on the client's yes (with a cost), draft #5 from the PLAN D5 below, then the owner chat's grade; a render only on another yes.
+TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
+PLAN D5 (owner chat 11 Dec, not built; about 1 draft, $5-8 estimate):
+1. One body: trousers rise to a simple hip and waist band (a rounded trouser seat in the spruce cloth, belt line, fading out above the waist), and both thighs hang from that one hip block at the two hip joints (near and far 10 world px apart).
+2. Far leg behind the handrail: draw order wall, far leg, rail, near leg; the far leg darker (about -20 % value) and about 5 % smaller.
+3. Legs: knee bends forward only (clamp the knee so the shin never points back), thigh and shin a fixed 84 world px each; if the hip cannot reach, lower the hip, never stretch or fold a segment; per-frame scan of knee angle (0-110 deg) and segment lengths.
+4. The person stays on stage 6-13 s: after the fall, the figure picks itself up on the floor (0.6 s), stands at the foot of the stair, looks at the strips as they wipe on (small weight shifts), and walks back up out of shot on the landing for "Add one" (or waits at the foot and climbs on "Add one"); no empty stair.
+5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
 CURRENT DRAFT: #3
 - DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
