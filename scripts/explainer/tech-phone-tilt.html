@@ -1190,10 +1190,10 @@ var PF = (function(){
 })();
   // ===================== showreel-tech-phone-tilt (scene; direction card review/tech/showreel-tech-phone-tilt.direction.md) =====================
   var PRE = PK.preset('tech', null, { accent: '#7fb0ff', alert: '#e0a352', ground: false,
-    allow: ['#0e1114', '#1a2027', '#26303a', '#163a31', '#0d2620', '#c9a466', '#c9d2dd', '#6b7481', '#9aa4b1', '#4b525c', '#8e98a8', '#4a525e', '#f4b77a', '#e98a6a', '#5a4a7a', '#3d3560', '#25223f', '#fff1c9'] });
+    allow: ['#0e1114', '#1a2027', '#26303a', '#16233a', '#0a1019', '#e2e8f0', '#7d8694', '#dde3ea', '#06090e', '#151a21', '#fbe3b4', '#14203a', '#070c14', '#c3c9d1', '#6c727b', '#eef2f7', '#9aa1ab', '#5d636c', '#22252a', '#c9a466', '#c9d2dd', '#6b7481', '#9aa4b1', '#4b525c', '#8e98a8', '#4a525e', '#f3c27e', '#e0a352', '#6f86b8', '#2c3d63', '#1b2742', '#fff1c9'] });
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl;
-  var TEXT = "Turn your phone sideways and the picture turns, but how does it know? Inside sits a chip two millimetres wide, holding a tiny weight on springs. Tilt the phone, and gravity pulls the weight to one side. Tiny plates beside it feel the gap change, and the screen turns to match.", DUR = 20.3;
-  var AT = [0.3, 5.0, 10.3, 14.6];   // the config's voice.at (Voice check sample 11 Dec: lines 4.02 / 4.52 / 3.48 / 4.22 s)
+  var TEXT = "Turn your phone, and the picture turns. How does the phone know which way is up? Inside sits a chip, two millimetres wide. It holds a tiny weight on springs. Tilt it, and gravity pulls the weight down. Plates feel the gap change, so the screen turns.", DUR = 20.0;
+  var AT = [0.3, 3.02, 6.03, 9.49, 12.29, 15.6];   // the config's voice.at (script v3, 6 sentences; Voice check 11 Dec x 0.85 draft ratio, pauses about 1.05 s)
   var KEY = '#7fb0ff', AMB = '#e0a352', INK = '#eceff0', IO = E.inOut3, TAU = Math.PI * 2, D2R = Math.PI / 180;
   var V, PH, A = {}, LAST = {};
   var SE = function(k){ return .5 - .5 * Math.cos(Math.PI * cl(k)); };
@@ -1208,20 +1208,20 @@ var PF = (function(){
   function ell(cx, cy, rx, ry, a){ var gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, 'rgba(0,0,0,' + a + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.save(); g.translate(cx, cy); g.scale(rx, ry); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill(); g.restore(); }
   // ---- the ground (screen space): graphite with a cool key pool from above ----
-  function ground(t){ var bg = g.createRadialGradient(270, 470, 30, 270, 480, 700); bg.addColorStop(0, '#26303a'); bg.addColorStop(.45, '#1a2027'); bg.addColorStop(1, '#0e1114');
+  function ground(t){ var bg = g.createRadialGradient(270, 470, 30, 270, 480, 700); bg.addColorStop(0, '#26303a'); bg.addColorStop(.42, '#151a21'); bg.addColorStop(1, '#06090e');
     g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
     var px = 270 + 18 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 640, 4, px, 640, 300); pool.addColorStop(0, 'rgba(127,176,255,0.16)'); pool.addColorStop(1, 'rgba(127,176,255,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960); }
   // ---- the photo on the screen (our own drawn sunset) ----
-  function photo(w, h){ var sky = g.createLinearGradient(0, -h / 2, 0, h / 2); sky.addColorStop(0, '#f4b77a'); sky.addColorStop(.5, '#e98a6a'); sky.addColorStop(1, '#5a4a7a');
+  function photo(w, h){ var sky = g.createLinearGradient(0, -h / 2, 0, h / 2); sky.addColorStop(0, '#fbe3b4'); sky.addColorStop(.3, '#f3c27e'); sky.addColorStop(.6, '#e0a352'); sky.addColorStop(1, '#6f86b8');
     g.fillStyle = sky; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = '#fff1c9'; g.beginPath(); g.arc(w * .18, -h * .05, h * .13, 0, TAU); g.fill();
-    g.fillStyle = '#3d3560'; g.beginPath(); g.moveTo(-w / 2, h * .22); g.lineTo(-w * .25, -h * .12); g.lineTo(-w * .05, h * .1); g.lineTo(w * .12, -h * .02); g.lineTo(w * .5, h * .25); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.fill();
-    g.fillStyle = '#25223f'; g.beginPath(); g.moveTo(-w / 2, h * .35); g.quadraticCurveTo(0, h * .18, w / 2, h * .38); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.fill(); }
+    g.fillStyle = '#2c3d63'; g.beginPath(); g.moveTo(-w / 2, h * .22); g.lineTo(-w * .25, -h * .12); g.lineTo(-w * .05, h * .1); g.lineTo(w * .12, -h * .02); g.lineTo(w * .5, h * .25); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.fill();
+    g.fillStyle = '#1b2742'; g.beginPath(); g.moveTo(-w / 2, h * .35); g.quadraticCurveTo(0, h * .18, w / 2, h * .38); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.fill(); }
   // ---- the board under the glass (seen as the glass clears): a dark teal board, copper traces, two other chips, the 2 mm package ----
   function board(px, t){ g.save(); rr(-PW / 2 + 6, -PHH / 2 + 6, PW - 12, PHH - 12, PR - 6); g.clip();
     g.fillStyle = '#0b0e11'; g.fillRect(-PW / 2, -PHH / 2, PW, PHH);
-    var bd = g.createLinearGradient(0, -200, 0, -60); bd.addColorStop(0, '#163a31'); bd.addColorStop(1, '#0d2620'); g.fillStyle = bd; rr(-96, -200, 150, 138, 6); g.fill();
-    g.strokeStyle = 'rgba(214,170,96,.55)'; g.lineCap = 'round';
+    var bd = g.createLinearGradient(0, -200, 0, -60); bd.addColorStop(0, '#14203a'); bd.addColorStop(1, '#070c14'); g.fillStyle = bd; rr(-96, -200, 150, 138, 6); g.fill();
+    g.strokeStyle = 'rgba(226,190,120,.85)'; g.lineCap = 'round';
     for (var i = 0; i < 3; i++) { g.lineWidth = .3; var y = CH.y - PKG / 2 + 1.5 + i * 1.6, sp2 = (i - 1) * 2.4;
       g.beginPath(); g.moveTo(CH.x - PKG / 2 - .2, y); g.lineTo(CH.x - PKG / 2 - 2.4, y); g.lineTo(CH.x - PKG / 2 - 4.4, y + sp2); g.lineTo(CH.x - 34, y + sp2); g.stroke();
       g.beginPath(); g.moveTo(CH.x + PKG / 2 + .2, y); g.lineTo(CH.x + PKG / 2 + 2.4, y); g.lineTo(CH.x + PKG / 2 + 4.4, y + sp2); g.lineTo(CH.x + 44, y + sp2); g.stroke(); }
@@ -1232,15 +1232,18 @@ var PF = (function(){
   function pkg(t, px){ var s = PKG, x = CH.x - s / 2, y = CH.y - s / 2;
     ell(CH.x + .2, CH.y + s * .55, s * .62, s * .14, .6);
     g.fillStyle = '#c9a466'; for (var i = 0; i < 3; i++) { rr(x - .35, y + 1.1 + i * 1.6, .7, .8, .12); g.fill(); rr(x + s - .35, y + 1.1 + i * 1.6, .7, .8, .12); g.fill(); }
-    rr(x, y, s, s, .45); var ep = g.createLinearGradient(x, y, x + s, y + s); ep.addColorStop(0, '#3a3e44'); ep.addColorStop(1, '#15171a'); g.fillStyle = ep; g.fill();
-    g.strokeStyle = 'rgba(220,232,250,.5)'; g.lineWidth = Math.max(.04, 1.6 * px); g.beginPath(); g.moveTo(x + .5, y + .03); g.lineTo(x + s - .5, y + .03); g.stroke();
+    rr(x, y, s, s, .45); var ep = g.createLinearGradient(x, y, x + s, y + s); ep.addColorStop(0, '#c3c9d1'); ep.addColorStop(.35, '#6c727b'); ep.addColorStop(1, '#22252a'); g.fillStyle = ep; g.fill();
+    g.strokeStyle = 'rgba(236,242,250,.8)'; g.lineWidth = Math.max(.04, 1.6 * px); g.beginPath(); g.moveTo(x + .5, y + .03); g.lineTo(x + s - .5, y + .03); g.stroke();
+    g.save(); rr(x, y, s, s, .45); g.clip(); var lx = x + s * (((t * .12) % 1.4) * 1.6 - .5), lg = g.createLinearGradient(lx - s * .3, y, lx + s * .3, y + s);
+    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(.5, 'rgba(235,242,252,.16)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(x, y, s, s); g.restore();
+    var cr = A.chipRim || 0; if (cr > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.8 * cr) + ')'; g.shadowBlur = 16 * cr; rr(x, y, s, s, .45); g.strokeStyle = 'rgba(127,176,255,' + cr + ')'; g.lineWidth = 3 * px; g.stroke(); g.restore(); }
     // the cavity and die (under the lid)
     var lo = A.lidK || 0; if (lo > 0) { rr(CH.x - DIE / 2 - .2, CH.y - DIE / 2 - .2, DIE + .4, DIE + .4, .15); g.fillStyle = '#07080a'; g.fill();
       g.save(); g.translate(CH.x, CH.y); g.scale(DIE / 900, DIE / 900); mems(t, px * 900 / DIE); g.restore(); }
     // the lid: a thin epoxy plate that lifts, swings back and parks above the package (it leaves with the camera's push)
-    { var k = lo; g.save(); g.translate(CH.x + 4.2 * SE(k), CH.y - 1.6 * SE(k)); g.rotate(.5 * SE(k)); g.scale(1 - .1 * SE(k), 1 - .6 * SE(k));
+    { var k = lo; g.save(); g.translate(CH.x + 9 * IO(k), CH.y - 9 * IO(k)); g.rotate(.6 * IO(k)); g.scale(1 + .9 * IO(k), 1 + .9 * IO(k));
       if (k > 0) ell(0, s * .6, s * .5, s * .12, .35 * (1 - k));
-      rr(-s / 2 + .05, -s / 2 + .05, s - .1, s - .1, .4); var ld = g.createLinearGradient(0, -s / 2, 0, s / 2); ld.addColorStop(0, '#45494f'); ld.addColorStop(1, '#1a1c1f'); g.fillStyle = ld; g.fill();
+      rr(-s / 2 + .05, -s / 2 + .05, s - .1, s - .1, .4); var ld = g.createLinearGradient(0, -s / 2, 0, s / 2); ld.addColorStop(0, '#c3c9d1'); ld.addColorStop(.35, '#6c727b'); ld.addColorStop(1, '#22252a'); g.fillStyle = ld; g.fill();
       g.strokeStyle = 'rgba(220,232,250,.45)'; g.lineWidth = Math.max(.03, 1.4 * px); g.stroke();
       g.fillStyle = '#5a5e66'; g.beginPath(); g.arc(-s / 2 + .6, -s / 2 + .6, .2, 0, TAU); g.fill(); g.restore(); }
     // the glow that marks the spot on "know" (only while the camera is outside the glass)
@@ -1248,11 +1251,11 @@ var PF = (function(){
       gg.addColorStop(0, 'rgba(127,176,255,' + (.9 * gl) + ')'); gg.addColorStop(.25, 'rgba(127,176,255,' + (.3 * gl) + ')'); gg.addColorStop(1, 'rgba(127,176,255,0)'); g.fillStyle = gg; g.beginPath(); g.arc(CH.x, CH.y, r, 0, TAU); g.fill(); } }
   // ---- the die: anchors, four folded springs, a heavy perforated mass, moving plates between fixed plates (sense axis = die y) ----
   var MF = [-140, 0, 140], MW = 250, MH = 380, GP = 95;   // moving plate centres; the mass box
-  function mems(t, px){ var off = A.slideY || 0, bob = A.bob || 0, oy = off + bob;   // die units (900 across)
-    rr(-450, -450, 900, 900, 24); var sub = g.createLinearGradient(0, -450, 0, 450); sub.addColorStop(0, '#2b3038'); sub.addColorStop(1, '#171a1f'); g.fillStyle = sub; g.fill();
+  function mems(t, px){ var off = A.slideY || 0, bob = (A.bob || 0) + 2.2 * Math.sin(TAU * t * 5.3) * Math.sin(TAU * t * .7), oy = off + bob;   // die units (900 across)
+    rr(-450, -450, 900, 900, 24); var sub = g.createLinearGradient(0, -450, 0, 450); sub.addColorStop(0, '#1a1e25'); sub.addColorStop(1, '#08090c'); g.fillStyle = sub; g.fill();
     g.fillStyle = 'rgba(255,255,255,.025)'; for (var i = 0; i < 40; i++) g.fillRect(-450, -450 + i * 22.5, 900, 1.5);
     function plate(x, y, w, h, lit, glow){ g.fillStyle = 'rgba(0,0,0,.45)'; rr(x + 5, y + 8, w, h, 4); g.fill(); rr(x, y + 4, w, h, 4); g.fillStyle = '#5c6572'; g.fill();
-      rr(x, y, w, h, 4); var f = g.createLinearGradient(x, y, x, y + h); f.addColorStop(0, lit ? '#dfe6ef' : '#b2bbc8'); f.addColorStop(1, lit ? '#97a2b2' : '#7f8895'); g.fillStyle = f; g.fill();
+      rr(x, y, w, h, 4); var f = g.createLinearGradient(x, y, x, y + h); f.addColorStop(0, lit ? '#f6f9fc' : '#dde3ea'); f.addColorStop(1, lit ? '#aab4c2' : '#8f98a5'); g.fillStyle = f; g.fill();
       if (glow > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.9 * glow) + ')'; g.shadowBlur = 18 * glow; g.strokeStyle = 'rgba(127,176,255,' + glow + ')'; g.lineWidth = 4; rr(x, y, w, h, 4); g.stroke(); g.restore(); } }
     // rails and anchors (fixed to the die)
     [-1, 1].forEach(function(sx){ rr(sx > 0 ? 330 : -370, -270, 40, 540, 6); g.fillStyle = '#3c434d'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; g.stroke(); });
@@ -1275,9 +1278,12 @@ var PF = (function(){
     ell(10, oy + 26, MW * .72, MH * .62, .55);
     MF.forEach(function(my){ plate(MW / 2 - 4, my + oy - 8, 150, 16, true, 0); plate(-MW / 2 - 146, my + oy - 8, 150, 16, true, 0); });
     g.fillStyle = '#2f353e'; rr(-MW / 2, -MH / 2 + oy + 12, MW, MH, 14); g.fill();
-    rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); var mf = g.createLinearGradient(-MW / 2, -MH / 2 + oy, MW / 2, MH / 2 + oy); mf.addColorStop(0, '#a9b3c2'); mf.addColorStop(.5, '#6d7684'); mf.addColorStop(1, '#4a525e'); g.fillStyle = mf; g.fill();
+    rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); var mf = g.createLinearGradient(-MW / 2, -MH / 2 + oy, MW / 2, MH / 2 + oy); mf.addColorStop(0, '#e2e8f0'); mf.addColorStop(.45, '#7d8694'); mf.addColorStop(1, '#4a525e'); g.fillStyle = mf; g.fill();
     var sw = A.sweepK || 0; if (sw > 0 && sw < 1) { g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var sx2 = mix(-MW, MW, sw), sg = g.createLinearGradient(sx2 - 90, 0, sx2 + 90, 0);
       sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(220,235,255,.45)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(-MW, -MH + oy, 2 * MW, 2 * MH); g.restore(); }
+    var mr = A.massRim || 0; if (mr > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.85 * mr) + ')'; g.shadowBlur = 30 * mr; rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.strokeStyle = 'rgba(127,176,255,' + mr + ')'; g.lineWidth = 7; g.stroke(); g.restore(); }
+    var ls = ((t * .18) % 1.5) - .25; g.save(); rr(-MW / 2, -MH / 2 + oy, MW, MH, 14); g.clip(); var lg2 = g.createLinearGradient(-MW / 2 + MW * ls - 60, -MH / 2 + oy, -MW / 2 + MW * ls + 60, MH / 2 + oy);
+    lg2.addColorStop(0, 'rgba(255,255,255,0)'); lg2.addColorStop(.5, 'rgba(235,242,252,.14)'); lg2.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg2; g.fillRect(-MW, -MH + oy, 2 * MW, 2 * MH); g.restore();
     g.strokeStyle = 'rgba(240,246,255,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-MW / 2 + 14, -MH / 2 + oy + 1.5); g.lineTo(MW / 2 - 14, -MH / 2 + oy + 1.5); g.stroke();
     g.fillStyle = 'rgba(18,21,26,.9)'; for (var a1 = 0; a1 < 4; a1++) for (var b1 = 0; b1 < 6; b1++) { rr(-MW / 2 + 34 + a1 * 50, -MH / 2 + oy + 30 + b1 * 50, 20, 20, 3); g.fill(); }
     // the rest position (dashed key outline) and the gravity arrow on the weight, always straight down on screen (owner chat fix 1)
@@ -1287,10 +1293,10 @@ var PF = (function(){
     // the signal: a pulse runs from the right rail along the die edge to the bond pad (line 4)
     var sg2 = A.sigK || 0; if (sg2 > 0 && sg2 < 1) { var py = mix(0, -420, sg2); g.fillStyle = KEY; g.beginPath(); g.arc(395, py, 12, 0, TAU); g.fill(); g.strokeStyle = 'rgba(127,176,255,.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(395, 0); g.lineTo(395, py); g.stroke(); } }
   // ---- the phone (phone-local): metal band, side buttons, glass, the screen with the photo; the glass clears as the camera passes through ----
-  function phone(t, tilt, rel, glass, px){ g.save(); g.translate(PC.x, PC.y); g.rotate(tilt);
+  function phone(t, tilt, rel, glass, px){ g.save(); g.translate(PC.x, PC.y); g.scale(A.breath || 1, A.breath || 1); g.rotate(tilt);
     g.save(); g.rotate(-tilt); ell(18 * Math.sin(tilt), PHH * .5 * Math.abs(Math.cos(tilt)) + PW * .5 * Math.abs(Math.sin(tilt)) + 16, (PW * Math.abs(Math.cos(tilt)) + PHH * Math.abs(Math.sin(tilt))) * .62, 16, .6); g.restore();
     var th = 7; rr(-PW / 2 + th * .6, -PHH / 2 + th * .8, PW, PHH, PR); var side = g.createLinearGradient(-PW / 2, 0, PW / 2, 0); side.addColorStop(0, '#3a4048'); side.addColorStop(.5, '#8d96a3'); side.addColorStop(1, '#2a2f36'); g.fillStyle = side; g.fill();
-    rr(-PW / 2, -PHH / 2, PW, PHH, PR); g.save(); g.rotate(-tilt); var band = g.createLinearGradient(-PW, -PHH / 2, PW, PHH / 2); band.addColorStop(0, '#c9d2dd'); band.addColorStop(.35, '#6b7481'); band.addColorStop(.7, '#9aa4b1'); band.addColorStop(1, '#4b525c'); g.restore(); g.fillStyle = band; g.fill();
+    rr(-PW / 2, -PHH / 2, PW, PHH, PR); g.save(); g.rotate(-tilt); var band = g.createLinearGradient(-PW, -PHH / 2, PW, PHH / 2); band.addColorStop(0, '#eef2f7'); band.addColorStop(.35, '#6b7481'); band.addColorStop(.7, '#c9d2dd'); band.addColorStop(1, '#4b525c'); g.restore(); g.fillStyle = band; g.fill();
     g.fillStyle = '#7d8693'; rr(PW / 2 - 1, -PHH * .22, 4, 50, 2); g.fill(); rr(-PW / 2 - 3, -PHH * .28, 4, 34, 2); g.fill(); rr(-PW / 2 - 3, -PHH * .17, 4, 34, 2); g.fill();
     board(px, t);
     if (glass > .001) { g.save(); g.globalAlpha = glass; var b = 5; rr(-PW / 2 + b, -PHH / 2 + b, PW - 2 * b, PHH - 2 * b, PR - b); g.fillStyle = '#05070a'; g.fill();
@@ -1301,6 +1307,7 @@ var PF = (function(){
       g.save(); rr(-PW / 2 + b, -PHH / 2 + b, PW - 2 * b, PHH - 2 * b, PR - b); g.clip(); g.rotate(-tilt); var shn = g.createLinearGradient(-PW, -PHH * .6, PW * .2, PHH * .1); shn.addColorStop(0, 'rgba(255,255,255,.12)'); shn.addColorStop(.45, 'rgba(255,255,255,.03)'); shn.addColorStop(.46, 'rgba(255,255,255,0)'); g.fillStyle = shn; g.fillRect(-PHH, -PHH, 2 * PHH, 2 * PHH); g.restore();
       g.restore(); pkgGlowOnly(t); }
     rr(-PW / 2 + .8, -PHH / 2 + .8, PW - 1.6, PHH - 1.6, PR - .8); g.strokeStyle = 'rgba(230,240,255,.55)'; g.lineWidth = Math.max(.02, 1.5 * px); g.stroke();
+    var rp = A.phRim || 0; if (rp > .01) { g.save(); g.shadowColor = 'rgba(127,176,255,' + (.8 * rp) + ')'; g.shadowBlur = 14 * rp; rr(-PW / 2, -PHH / 2, PW, PHH, PR); g.strokeStyle = 'rgba(127,176,255,' + rp + ')'; g.lineWidth = 3 * px; g.stroke(); g.restore(); }
     g.restore(); }
   function pkgGlowOnly(t){ var gl = A.glowK || 0; if (gl > .001) { var r = 24 * (1 + .2 * Math.sin(TAU * t / 1.1)), gg = g.createRadialGradient(CH.x, CH.y, 0, CH.x, CH.y, r);
     gg.addColorStop(0, 'rgba(127,176,255,' + gl + ')'); gg.addColorStop(.22, 'rgba(127,176,255,' + (.35 * gl) + ')'); gg.addColorStop(1, 'rgba(127,176,255,0)'); g.fillStyle = gg; g.beginPath(); g.arc(CH.x, CH.y, r, 0, TAU); g.fill(); } }
@@ -1314,7 +1321,7 @@ var PF = (function(){
     g.restore(); }
   // ---- the camera: one continuous move (log zoom), the chip spot steered to the frame centre, the view turning with the phone ----
   function chipWorld(tilt){ var c = Math.cos(tilt), s = Math.sin(tilt); return { x: PC.x + CH.x * c - CH.y * s, y: PC.y + CH.x * s + CH.y * c }; }
-  function camAt(t, tilt){ var zIn = SE(P(t, A.dive, A.dive + A.DD)), zDie = IO(P(t, A.push2, A.push2 + .95)), zOut = IO(P(t, A.out, A.out + A.OD)), push = 1 + .12 * SE(P(t, A.know - .1, A.dive + .2));
+  function camAt(t, tilt){ var zIn = SE(P(t, A.dive, A.dive + A.DD)), zDie = IO(P(t, A.push2, A.push2 + .95)), zOut = IO(P(t, A.out, A.out + A.OD)), push = 1 + .16 * SE(P(t, A.turns + .7, A.dive + .2));
     var lz = Math.log(push) + (Math.log(42) - Math.log(push)) * zIn + Math.log(104 / 42) * zDie; lz = lz * (1 - zOut) + .04 * Math.sin(TAU * t / 6.5) * (1 - zOut) * zIn;
     var z = Math.exp(lz), lift = 1 - zOut, k = Math.max(zIn, 0) * lift;   // k: how far the frame centre has moved onto the chip
     var rot = -Math.PI / 2 * SE(P(t, A.dive + .1, A.dive + A.DD)) * lift;
@@ -1334,15 +1341,15 @@ var PF = (function(){
     var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     A.s = S; A.end = V.end;
     // LINE 1: frame 0 the phone is mid-turn (40 deg) and the photo is still tilted; it lands sideways, the photo snaps level on "turns"; the chip spot glows on "know"
-    A.land = .85; A.turns = Math.max(1.1, at('turns', 1, 1.6) - .05); A.know = Math.max(A.turns + 1, at('know', 1, 3.6) - .1);
+    A.phoneW = at('phone', 2, 3.6); A.land = .85; A.turns = Math.max(1.1, at('turns', 1, 1.6) - .05); A.know = Math.max(A.turns + 1, at('know', 1, 3.6) - .1);
     // LINE 2: the dive through the glass on "Inside"; "two millimetres" the dimension; "holding" the lid; the push into the die; "weight" the sweep; "springs" the springs in turn
-    A.dive = Math.max(A.know + .55, (S[1] || 4.7) - .3); A.DD = 1.35; A.mm = Math.max(A.dive + A.DD - .2, at('two', 1, 6.2) - .05);
-    A.lid = Math.max(A.mm + .9, at('holding', 1, 7.3) - .1); A.push2 = A.lid + .5; A.wt = Math.max(A.push2 + .6, at('weight', 1, 8.3) - .05); A.spr = Math.max(A.wt + .35, at('springs', 1, 8.8) - .05);
+    A.dive = Math.max(A.know + .45, (S[2] || 6.0) - .35); A.DD = 1.3; A.chip = at('chip', 1, 6.8); A.mm = Math.max(A.dive + A.DD - .2, at('two', 1, 7.4) - .05);
+    A.lid = Math.max(A.mm + .75, (S[3] || 9.5) - .2); A.push2 = A.lid + .5; A.wt = Math.max(A.push2 + .6, at('weight', 1, 8.3) - .05); A.spr = Math.max(A.wt + .35, at('springs', 1, 8.8) - .05);
     // LINE 3: the phone inset drops in and the whole view turns with it on "Tilt"; the arrow on "gravity"; the mass falls on "pulls"; the gaps on "side"
-    A.tilt = Math.max(A.spr + .8, (S[2] || 9.9) - .1); A.grav = Math.max(A.tilt + .7, at('gravity', 1, 10.6) - .05); A.pull = Math.max(A.grav + .35, at('pulls', 1, 11.0) - .05);
+    A.tilt = Math.max(A.spr + .6, (S[4] || 12.3) - .1); A.grav = Math.max(A.tilt + .7, at('gravity', 1, 10.6) - .05); A.pull = Math.max(A.grav + .35, at('pulls', 1, 11.0) - .05);
     // LINE 4: the fixed plates light in turn on "plates"; the gaps flash on "gap"; the signal runs out; the camera pulls back out to the phone; the picture turns on "turns"
-    A.plates = Math.max(A.pull + 1.6, at('plates', 1, 14.4) - .05); A.gap = Math.max(A.plates + .6, at('gap', 1, 15.2) - .05); A.sig = A.gap + .35;
-    A.turn2 = Math.max(A.sig + 1.6, at('turns', 2, 17.3) - .05); A.OD = 1.3; A.out = A.turn2 - A.OD - .05;
+    A.plates = Math.max(A.pull + 1.2, (S[5] || 15.6) - .05); A.gap = Math.max(A.plates + .6, at('gap', 1, 15.2) - .05); A.sig = A.gap + .2;
+    A.turn2 = Math.max(A.sig + .9, at('turns', 2, 17.9) - .05); A.OD = 1.1; A.out = A.turn2 - A.OD - .05;
     A.LS = DUR - 1.0;
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
     // ---- sound: a cue on every visible event, none on a key word ----
@@ -1370,11 +1377,12 @@ var PF = (function(){
   function seek(t){ t = cl(t, 0, DUR); window.PK_T = t;
     // the phone's tilt (world): frame 0 at 40 deg rolling to 90 (sideways); line 3 tilts it back 30 deg; the pull back ends portrait; the loop rolls to 40 again
     var tilt = 40 + 50 * back(P(t, 0, A.land), 1.25) - 25 * SE(P(t, A.tilt, A.tilt + .75)) - 65 * IO(P(t, A.out + .5, A.turn2 + .25)) + 40 * IO(P(t, A.LS, DUR));
-    tilt *= D2R;
-    var rel = -Math.PI / 2 * back(P(t, A.turns, A.turns + .5), 1.5) * (1 - back(P(t, A.turn2, A.turn2 + .5), 1.5));
+    var hold = 1 - bump(t, 0, 1.0) * 0; tilt += .7 * Math.sin(TAU * t / 3.3) * SE(P(t, .9, 1.4)); tilt *= D2R; A.breath = 1 + .006 * Math.sin(TAU * t / 2.7);
+    A.phRim = Math.max(bump(t, A.turns, .6), bump(t, A.phoneW, .6), bump(t, A.turn2, .6)); A.chipRim = bump(t, A.chip, .7); A.massRim = Math.max(bump(t, A.wt, .7), bump(t, A.pull + .2, .7));
+    var rel = -Math.PI / 2 * back(P(t, A.turns, A.turns + .75), 1.1) * (1 - back(P(t, A.turn2, A.turn2 + .75), 1.1));
     var cam = camAt(t, tilt), z = cam.z, px = 1 / z;
     A.glowK = SE(P(t, A.know, A.know + .35)) * (1 - SE(P(t, A.dive + .4, A.dive + .9)));
-    A.lidK = P(t, A.lid, A.lid + .6) * (1 - P(t, A.out + .8, A.out + .81));
+    A.lidK = P(t, A.lid, A.lid + .6) * (1 - SE(P(t, A.out + .2, A.out + .7)));
     A.sweepK = P(t, A.wt, A.wt + .55);
     A.springLit = [0, 1, 3, 2].map(function(n){ return bump(t, A.spr + .12 * n, .45); });
     A.bob = -26 * Math.sin(TAU * P(t, A.spr, A.spr + 1.2) * 1.6) * Math.exp(-3 * P(t, A.spr, A.spr + 1.2)) * (t > A.spr ? 1 : 0) + 3 * Math.sin(TAU * t / 2.3) * (t > A.push2 ? 1 : 0);
@@ -1387,6 +1395,14 @@ var PF = (function(){
     g.setTransform(2, 0, 0, 2, 0, 0); ground(t);
     g.save(); g.translate(cam.cs.x, cam.cs.y); g.rotate(cam.rot); g.scale(z, z); g.translate(-cam.cw.x, -cam.cw.y);
     phone(t, tilt, rel, glass, px); g.restore();
+    // the side edges stay clean in the close views (EDGES: nothing on the outer border; ground colour fading in over 6 %)
+    var ef = SE(P(Math.log(z), Math.log(2), Math.log(6))); if (ef > .01) [0, 1].forEach(function(r){ var x0 = r ? 540 : 0, gr = g.createLinearGradient(x0, 0, r ? 506 : 34, 0);
+      gr.addColorStop(0, 'rgba(14,17,20,' + ef + ')'); gr.addColorStop(.35, 'rgba(14,17,20,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(14,17,20,0)'); g.fillStyle = gr; g.fillRect(r ? 506 : 0, 0, 34, 960); });
+    // the subject box follows the hero: the phone, then the package, then the weight (HARMONY H6, DEMO)
+    var bx; if (z < 4) { var ct = Math.abs(Math.cos(tilt + cam.rot)), st2 = Math.abs(Math.sin(tilt + cam.rot)), pp = chipWorld(0), cx2 = cam.cs.x + (PC.x - cam.cw.x) * z, cy2 = cam.cs.y + (PC.y - cam.cw.y) * z, bw = (PW * ct + PHH * st2) * z / 2, bh2 = (PW * st2 + PHH * ct) * z / 2; bx = [cx2 - bw, cy2 - bh2, cx2 + bw, cy2 + bh2]; }
+    else if (z < 70) { var hp = PKG / 2 * z; bx = [cam.cs.x - hp, cam.cs.y - hp, cam.cs.x + hp, cam.cs.y + hp]; }
+    else { var sc2 = z * DIE / 900, oy2 = ((A.slideY || 0) + (A.bob || 0)) * sc2, dr = A.dieRot, mx2 = cam.cs.x - Math.sin(dr) * oy2, my2 = cam.cs.y + Math.cos(dr) * oy2, hw = (MW / 2 * Math.abs(Math.cos(dr)) + MH / 2 * Math.abs(Math.sin(dr))) * sc2, hh2 = (MW / 2 * Math.abs(Math.sin(dr)) + MH / 2 * Math.abs(Math.cos(dr))) * sc2; bx = [mx2 - hw, my2 - hh2, mx2 + hw, my2 + hh2]; }
+    var sb2 = $('subj').style; sb2.left = Math.max(0, bx[0]).toFixed(1) + 'px'; sb2.top = Math.max(0, bx[1]).toFixed(1) + 'px'; sb2.width = (Math.min(540, bx[2]) - Math.max(0, bx[0])).toFixed(1) + 'px'; sb2.height = (Math.min(960, bx[3]) - Math.max(0, bx[1])).toFixed(1) + 'px';
     // the 2 mm dimension (screen space, under the package while it fills the frame); it retracts into the package edge as the lid lifts
     var mk = IO(P(t, A.mm, A.mm + .55)) * (1 - IO(P(t, A.lid, A.lid + .35))), half = PKG / 2 * z;
     if (mk > .002 && half < 330) { var y0 = Math.min(612, cam.cs.y + half + 34), x0 = cam.cs.x - half, x1 = cam.cs.x + half; g.strokeStyle = INK; g.lineWidth = 3; g.lineCap = 'round';
@@ -1394,7 +1410,7 @@ var PF = (function(){
       g.fillStyle = INK; g.globalAlpha = cl(mk * 1.6); g.font = '800 46px Sora'; g.textAlign = 'center'; g.textBaseline = 'top'; g.textBaseline = 'top'; g.fillText('2 mm', cam.cs.x, y0 + 14 + 8 * (1 - mk)); g.globalAlpha = 1; g.textAlign = 'left'; }
     inset(t, tilt + cam.rot, SE(P(t, A.tilt - .1, A.tilt + .4)) * (1 - SE(P(t, A.out, A.out + .4))));
     // ---- the headline slot (one small line + one big word), swapped as a sequence, never two stacked ----
-    var S = A.s, sw = [0, (S[1] || 5) - .25, (S[2] || 10.3) - .25, (S[3] || 14.6) - .25, A.out + .35], st = t >= A.LS ? 0 : t >= sw[4] ? 4 : t >= sw[3] ? 3 : t >= sw[2] ? 2 : t >= sw[1] ? 1 : 0, swt = t >= A.LS ? A.LS : sw[st], prev = (st + 4) % 5;
+    var S = A.s, sw = [0, (S[2] || 6) - .25, (S[4] || 12.3) - .25, (S[5] || 15.6) - .25, A.out + .35], st = t >= A.LS ? 0 : t >= sw[4] ? 4 : t >= sw[3] ? 3 : t >= sw[2] ? 2 : t >= sw[1] ? 1 : 0, swt = t >= A.LS ? A.LS : sw[st], prev = (st + 4) % 5;
     var inLoop = t >= A.LS, outK = (st === 0 && !inLoop) ? 1 : SE(P(t, swt, swt + .2));
     if (LAST.st !== st) { LAST.st = st; $('hsA').innerHTML = letters(HS[st]); $('hbA').innerHTML = letters(HB[st]); $('hbA').className = 'hb' + (HG[st] ? ' g' : ''); LAST.hl = [].slice.call($('hsA').children).concat([].slice.call($('hbA').children));
       $('hsB').innerHTML = letters(HS[prev]); $('hbB').innerHTML = letters(HB[prev]); $('hbB').className = 'hb' + (HG[prev] ? ' g' : ''); }

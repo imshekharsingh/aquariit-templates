@@ -1,6 +1,6 @@
 # Owner chat hand-over: CURRENT (the one file another account's owner chat needs to take over cold)
 
-Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026** (tooling job, from design/owner-handover-2026-12-11.md and design/open-items.md). Update the date and the changed section each time.
+Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026, 14:40 IST** (owner chat session_01AYvWRk3RDU1x72TdjxFB4z). Update the date and the changed section each time.
 
 ## 1. How to start
 Read in this order, then stop reading and act: (1) this file, (2) CLAUDE.md, (3) design/ground-rules.md (rule 0: points are never shrunk; rules are held fixed and only built on), (4) design/premium-bar-69.md (the bar, points 1-78), (5) design/open-items.md (the TODAY block first, then any review date due). Then the last 5 entries of design/handoff-log.md. Do not re-read old transcripts.
@@ -8,13 +8,20 @@ Read in this order, then stop reading and act: (1) this file, (2) CLAUDE.md, (3)
 - Keep your own context small (hand over when it passes about 150k): the old owner chat spent $121 in 2 days mostly re-reading its history. Wake rarely, no polling.
 - Your own session id goes into every builder brief as OWNER_CHAT (design/builder-brief.md). Builders push each change on a NEW branch from latest main.
 
-## 2. Live reels and builder session ids (Fri 11 Dec)
-| channel | reel | state | builder session |
-|---|---|---|---|
-| Web | showreel-65-lazy-v3 | CRITIC READY (v3); the client taps Post now, 14:00 IST | (done) |
-| Tech | showreel-tech-hdmi-price | hero object pass; client said YES to render 3; dispatch only after your full-size check of 2 stills passes "would a stranger name this object?", the 3 fps sheet scores all 78 points, main holds the passing scene and review-gate passes; if not a real HDMI plug by 18:30 IST it moves to 12 Dec | session_01AYvWRgFV959U6ZUrRPTrim |
-| Turns Out | showreel-c3-last-step | HELD (critic NOT READY v4: fall does not read, 55 mm mark too small, dark floor band, loop). Rebuild for 12 Dec 14:00 per open-items 24 (one Draft, one render; a lit floor wins over LOOK's dark share; HARMONY is never waived) | builder id: see design/weekend-test-2026-12-11.md |
-Weekend test (client 11 Dec): 9 reels Fri-Sun, ledger design/weekend-test-2026-12-11.md. The Saturday and Sunday builders' ids go in that ledger. The app's Today screen now shows the live step of every reel per channel (Idea ... Posted).
+## 2. Live reels and builder session ids (Fri 11 Dec, 14:40 IST)
+Owner chat: session_01AYvWRk3RDU1x72TdjxFB4z (context about 340k: hand over to a fresh owner chat soon). Reviewers: from now on the OWNER CHAT starts each critic as its own session after the render; builders must not run critics (today's two finals were judged by builder subagents, which is not independent).
+| channel | reel | post | state | builder session |
+|---|---|---|---|---|
+| Web | showreel-65-lazy-v3 | Fri 11 | POSTED 14:00 | (done) |
+| Web | showreel-66-focus (:focus-visible) | Fri 11 extra, else Sat 12 | draft 2 running (line 1 reworded for PACE); waivers: CALM legacy + HUE (owner chat) | session_01AYvWRjaKYbt4LGWBbx5WV4 |
+| Web | details-name / download | Sat 12 / Sun 13 | not started (evening build) | - |
+| Tech | showreel-tech-hdmi-price | tonight if READY by 20:30, else Sun 13 (replaces tap-to-pay) | render 3 critic NOT READY (3 motion fixes); client YES to render 4 (11 Dec); fixes in progress, then 1 draft, owner grade, render 4, independent critic. Object PASS, grade 58/78 | session_01AYvWRgFV959U6ZUrRPTrim |
+| Tech | showreel-tech-phone-tilt | Sat 12 | concept approved with 3 fixes (weight drop visible, heavy weight, one continuous zoom); draft 1 next | session_01AYvWRhV2WHrsqnbU2RJHDa |
+| Tech | tap-to-pay | Sun 13 | NOT started: skipped if HDMI takes Sun | - |
+| Turns Out | showreel-c3-last-step | Sat 12 | render 2 critic NOT READY v5 (74/78; wipe 0.30 s, one double-headline frame, 2.45 s tail) + owner fix 4 grey-on-grey (if HARMONY passes); client YES to one more render; then 1 draft, owner grade, render, independent critic. Grade 61/78 | session_01AYvWRjwqrPmDKt4t9wy2uP |
+| Turns Out | showreel-c3-popcorn-decoy | Sun 13 | draft #1 in app, owner grade 55/78 (crowd shift too small, one wide shot, ending); fixes prepared on claude/c3-popcorn-decoy-grade-fixes; waiting for the client's reaction, else owner chat says go at 19:00 IST | session_01AYvWRgv57XPn7Hcoqp3zy9 |
+| Turns Out | shampoo | - | dropped from the weekend (popcorn took Sun) | - |
+Weekend ledger: design/weekend-test-2026-12-11.md. The app's Today screen shows every reel's step line per channel.
 
 ## 3. Scheduled tasks
 Session-bound tasks fire into the owner chat session; **on a new account they must be re-created** (they do not move): create each with create_trigger, bound to the NEW owner chat's session id. All times IST.
@@ -27,8 +34,8 @@ Session-bound tasks fire into the owner chat session; **on a new account they mu
 | Owner: evening build | daily 19:41 | starts tomorrow's builders (weekend test: Sunday row for each channel whose Saturday reel reached render); updates the ledger |
 | Owner: 2-hourly stall + cost check | 07:55-23:55 every 2 h | stalled children nudged once, real meters vs estimates, archive finished children, ask the client before passing an estimate |
 | Owner: weekly reach audit | Wed 04:51 | one sonnet session (cap $3): reach audit of the last 7 days, design/what-works.md, 1-2 changes for the next plan |
-| Probe: client feedback (3 tasks) | hourly :02 all day; half-hourly 19:32-08:32 (cron lines in design/probe.md, slots in design/probe-schedule.json) | NOT session-bound: a fresh haiku session reads only new client Feedback with `gh api` + `curl` and send_messages the owner chat the client's exact words (about $3.50 a day). Needs the new owner chat's session id in its prompt, and the "send_message from a fresh scheduled session" path is still untested (known 10 Dec problem: it falls back to a "PROBE ALERT" reply) |
-| Check first probe fire | one-shot 14:02 | confirms the probe fired, dispatched asks.yml and logged; report to the client only if it failed |
+| Probe: client feedback (2 tasks: trig_017PLUNx5Qrovj1faAZ87q9s hourly at :02; trig_01KFiNUgTynuencqgEyA2vcb at :32 19:32-08:32) | 38 fires a day, about $3.50 | fresh haiku session per fire (create_new_session_on_fire, model claude-haiku-5-5). The 14:02 fire failed (no GitHub in a fresh session); fixed 11 Dec: it now reads GET /api/probe-feedback with curl (stage key added by the proxy), prompt in design/probe.md. Update the owner chat session id in both prompts on a hand-over. send_message from a fresh session is still unproven (fallback "PROBE ALERT" reply) |
+| Check probe fire | one-shot 15:10 | confirms the 15:02 fire read the app and logged |
 The 04:11 fresh-session start is disabled (a fresh session has no repo and no session tools).
 
 ## 4. The client's open questions (ask again at the next message if unanswered)
@@ -39,8 +46,8 @@ The 04:11 fresh-session start is disabled (a fresh session has no repo and no se
 
 ## 5. Money approved and spent
 - Money rule (CLAUDE.md): any job over about $5, any 3rd render of a reel, any new side or tooling job: ask the client first with a plain estimate.
-- Spent by 11 Dec (real meters): old owner chat $121 over 2 days; tech builder $74+ (HDMI, not posted); Turns Out $45 + $26 (last-step, held). Real cost was about $90-100 per reel against a $12-18 estimate.
-- Approved: weekend test $175-315 for 7 new reels (about $25-45 each, stop and tell the owner chat before $45) plus HDMI and last-step already running; the four draft-check tooling parts A-D at $18 each cap; this app/blocks/ledger/hand-over job $8. Track spend in the weekend ledger; goal under about $10 per reel (client wants to run on the Pro plan eventually, not now).
+- Real meters at 14:40 IST 11 Dec: HDMI builder $89.8 (not posted); last-step $71 before today + $16.1 today; web focus $15.5; tech tilt $2.8; popcorn about $13; owner chat (this) $12.6; tooling 11 Dec about $5 (four parts, grade, channel blocks, probe fix).
+- Approved: weekend test $175-315 for 7 new reels; render 4 HDMI (about $10-15) and one more last-step render (about $5-8), both client yes 11 Dec; tooling caps $18 + $8 + $3. Ledger: design/weekend-test-2026-12-11.md.
 
 ## 6. Rules of the new flow (11 Dec)
 - **Draft video in the app:** after every Draft PASS the builder uploads the 540x960 MP4 (`node scripts/draft-upload.mjs <reel> <file.mp4>`); it plays at the top of the reel's page with Good / Not yet + a note (Feedback `DRAFT <name> #<n>: Good` / `Not yet: <note>`) and one push goes out. (design/draft-check.md)

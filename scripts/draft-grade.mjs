@@ -1,12 +1,16 @@
 // The owner chat's GRADE of a draft, shown on the reel's page under the draft video (owner chat, 11 Dec 2026; design/draft-check.md).
-//   node scripts/draft-grade.mjs <reel> <draft n> --score 61/78 --verdict "one line, gut" --weak "first|second|third" [--sections "Core 8/10|Layout 20/27|Sizes 14/18|Finish 12/15|Added 7/8"]
-// Score = PASS count out of the 78 points of design/premium-bar-69.md (points 1-78); sections = PASS/total per section of that file. Stored in R2 as drafts/<reel>-d<n>.grade.json
-// (the draft must be in the app first). Re-running replaces the grade. Auth like draft-upload.mjs (the session's proxy; STAGE_KEY in a workflow). Prints one line.
+//   node scripts/draft-grade.mjs <reel> <draft n> --score 61/78 --verdict "one line, gut" --weak "first|second|third" [--gut 7/10] [--sections "Core 8/10|Layout 20/27|Sizes 14/18|Finish 12/15|Added 7/8"]
+// Score = PASS count out of the 81 points of design/premium-bar-69.md (points 1-81; 78 for a draft graded before 11 Dec's points 79-81); sections = PASS/total per section of that file. Stored in R2 as drafts/<reel>-d<n>.grade.json
+// --gut 7/10 (11 Dec 2026, design/anchor-lazy-v3.md): the owner chat's gut score against the lazy-v3 anchor (= 8/10); it leads the verdict in the app ("Gut 7/10 ..."),
+// no server change; below 8/10 the draft goes back to the builder before the client sees it. (the draft must be in the app first). Re-running replaces the grade. Auth like draft-upload.mjs (the session's proxy; STAGE_KEY in a workflow). Prints one line.
 import { spawnSync } from 'node:child_process';
 const a = process.argv.slice(2), opt = (k) => { const i = a.indexOf('--' + k); return i >= 0 ? a[i + 1] : undefined; };
 const [reel, n] = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1].startsWith('--')));
-if (!/^showreel-[a-z0-9-]{1,60}$/.test(reel || '') || !/^\d{1,3}$/.test(n || '') || !/^\d{1,2}\/78$/.test(opt('score') || '') || !opt('verdict')) { console.error('Usage: node scripts/draft-grade.mjs <reel> <n> --score 61/78 --verdict "one line" --weak "a|b|c" [--sections "Core 8/10|Layout 20/27"]'); process.exit(2); }
-const body = { reel, n: +n, score: opt('score'), verdict: opt('verdict'), weak: (opt('weak') || '').split('|').filter(Boolean), sections: (opt('sections') || '').split('|').filter(Boolean) };
+if (!/^showreel-[a-z0-9-]{1,60}$/.test(reel || '') || !/^\d{1,3}$/.test(n || '') || !/^\d{1,2}\/(78|81)$/.test(opt('score') || '') || !opt('verdict')) { console.error('Usage: node scripts/draft-grade.mjs <reel> <n> --score 61/78 --verdict "one line" --weak "a|b|c" [--gut 7/10] [--sections "Core 8/10|Layout 20/27"]'); process.exit(2); }
+const gut = opt('gut'), g = gut && /^(\d{1,2})\/10$/.exec(gut);
+if (gut && (!g || +g[1] > 10)) { console.error('--gut takes n/10, e.g. 7/10'); process.exit(2); }
+const lead = g ? `Gut ${gut} (lazy-v3 = 8/10${+g[1] < 8 ? ', below: back to the builder' : ''}): ` : '';
+const body = { reel, n: +n, score: opt('score'), verdict: (lead + opt('verdict')).slice(0, 300), weak: (opt('weak') || '').split('|').filter(Boolean), sections: (opt('sections') || '').split('|').filter(Boolean) };
 const host = process.env.STAGE_HOST || 'templates.aquariit.com';
 const r = spawnSync('curl', ['-sS', '--connect-timeout', '15', '--max-time', '60', '-o', '/dev/null', '-w', '%{http_code}', '-X', 'POST', '-H', 'Content-Type: application/json',
   ...(process.env.STAGE_KEY ? ['-H', 'X-Stage-Key: ' + process.env.STAGE_KEY] : []), '--data-binary', '@-', `https://${host}/api/drafts/grade`], { input: JSON.stringify(body), encoding: 'utf8' });

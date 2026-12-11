@@ -80,13 +80,13 @@ body:not(.ctx) #topband{display:none}
 #front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
 #stair{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
 #motes{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible;pointer-events:none;z-index:26}
-.hk{position:absolute;left:49px;top:134px;white-space:nowrap;z-index:30}
+.hk{position:absolute;left:49px;top:132px;white-space:nowrap;z-index:30}
 .hk .w{display:inline-block}
 .h1{font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0;letter-spacing:-.005em}
-.h2{margin-top:-8px;font:italic 400 128px/.82 'Instrument Serif',Georgia,serif;color:#d27255;letter-spacing:-.025em}
-.h3{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
+.h2{margin-top:11px;font:italic 400 128px/.82 'Instrument Serif',Georgia,serif;color:#d27255;letter-spacing:-.025em}
+.h3{margin-top:-3px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
 .h3 em{font-style:italic}
-.h2s{margin-top:-4px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em}
+.h2s{margin-top:8px;font:italic 400 100px/.9 'Instrument Serif',Georgia,serif;color:#e3ad4b;letter-spacing:-.02em}
 .qm{position:absolute;left:0;top:0;font:italic 400 84px/1 'Instrument Serif',Georgia,serif;color:#d27255;transform-origin:50% 90%;z-index:28}
 .doc{position:absolute;left:0;top:0;padding:8px 14px 9px;border-radius:16px;white-space:nowrap;font:600 15px/1 'JetBrains Mono',monospace;letter-spacing:.02em;color:#0f1e1d;background:linear-gradient(#fbf8f1,#efe9dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(15,30,29,.18),0 1px 2px rgba(0,10,12,.35),0 8px 18px rgba(0,10,12,.35);transform-origin:0 100%;z-index:29;padding:10px 16px 11px;opacity:0}
 .doc b{font-family:'Inter Tight',sans-serif;font-weight:700;color:#0f1e1d}
@@ -1607,7 +1607,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 4000); }); document.head.appendChild(l); })();
   var RED = '#c45e3d', REDT = '#d27255', SAF = '#e3ad4b', SAFD = '#8f5d04', SAFL = '#e9ce94', INK = '#0f1e1d', CREAM = '#f5eee0', WARM = '#f6dcb4';
   var TEXT = "Sometimes the last step looks like the floor. Grey stairs on grey floors hide every edge, and you fall. English building rules ask for a contrasting strip on each edge. Fifty five millimetres wide. Add one, and the last step can't hide anymore.";
-  var DUR = 19.25, V, PH, A = {}, MOVES = [], ST = [0, 3.27, 7.40, 11.86, 14.46];
+  var DUR = 18.25, V, PH, A = {}, MOVES = [], ST = [0, 3.27, 7.40, 11.86, 14.46];
   var IO = function(k){ return E.inOut3(cl(k)); }, OUT = function(k){ return E.out3(cl(k)); }, f1 = function(v){ return (+v).toFixed(1); };
   var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // ---------- the model: an oblique projection (depth runs up and right), world px of the 540x960 frame ----------
@@ -1620,7 +1620,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function quadFront(x0, x1, z0, z1, d){ return [p3(x0, z0, d), p3(x1, z0, d), p3(x1, z1, d), p3(x0, z1, d)]; }   // a face looking at us
   var TR = []; for (var i = 0; i < N; i++) TR.push({ x0: i === 0 ? LAND : i * G, x1: (i + 1) * G, z: (N - i) * R });   // treads, top to bottom; nosing at x1
   // stone greys, all within 2 % of each other (the fault: no edge reads); the plaster wall is the light material (F7)
-  var C = { tread: '#b3a283', riser: '#af9e80', floor: '#b1a082', front: '#7c7e79', slab: '#34555a', slabR: '#2b484c', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
+  var C = { tread: '#a9a49b', riser: '#a6a198', floor: '#a8a39a',   /* critic v5 / owner chat fix 4: one warm grey for stone and floor, same value as the old sand (luma about 163), so "grey on grey" is what you see */ front: '#7c7e79', slab: '#34555a', slabR: '#2b484c', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
   // ---------- voice anchors ----------
   function at(w, n){ var v = V.at(w, n); return v > 90 ? null : v; }
   function anchors(words){
@@ -1633,7 +1633,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.each = fb(at('each'), A.bright + .6); A.edge2 = fb(at('edge', 2), A.each + .3);
     A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = Math.max(A.wide + .3, fb(at('Add'), st[4]) - .65);   /* the pull settles by "Add", so "Add one." and the walk land on their word */ A.sweep = Math.max(A.each + .1, A.bright + .7);
     A.add = fb(at('Add'), st[4]); A.every = fb(at('last', 2), A.add + 1.0); A.see = fb(at('anymore'), A.add + 2.0);   /* the end line lands on "last step"; the bed dips under "anymore" */
-    A.wipe = A.bright;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
+    A.wipe = Math.ceil((A.bright + .1) * 30 - 1e-6) / 30;   /* critic v6 fix 4: on the frame "contrasting" lights (the caption onset) */                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
     A.walk = Math.max(A.add - .1, A.pull + .75);                                     // the shoe walks down the fixed stairs
     A.swap = A.every - .1;                                    // the headline becomes the end line
     A.loop = DUR - .9;                                       // the line wipes back for the loop (critic fix 4: the whole loop lands by DUR - 0.4 and holds, whatever the last rendered frame)
@@ -1766,12 +1766,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<clipPath id="fixclip"><rect x="-200" y="0" width="' + f1(Math.max(0, lineX + 200)) + '" height="960"/></clipPath></defs>';
     // the back layer: a drafting sheet under the model (a 22 px grid, a ruler edge), slightly turned, with its own soft shadow; it breathes 1 px
     var sg = '<g transform="rotate(-1.4 270 480) translate(' + f1((CAM[0] - 270) * .32) + ' ' + f1(Math.sin(life * .6) * .8 + (CAM[1] - 526) * .2) + ')">' + '<rect x="-14" y="346" width="568" height="392" rx="6" fill="#000" opacity=".35" filter="url(#sb)"/>' +
-      '<rect x="-20" y="336" width="580" height="392" rx="5" fill="#11272a"/>', gl = '';
+      '<defs><linearGradient id="shf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="shm" maskUnits="userSpaceOnUse" x="-40" y="320" width="620" height="420"><rect x="-40" y="336" width="620" height="392" fill="url(#shf)"/></mask></defs><g mask="url(#shm)"><rect x="-20" y="336" width="580" height="392" rx="5" fill="#11272a"/>', gl = '';
     for (var gx = -20 + 22; gx < 560; gx += 22) gl += 'M' + gx + ' 336 V728 ';
     for (var gy = 336 + 22; gy < 728; gy += 22) gl += 'M-20 ' + gy + ' H560 ';
-    sg += '<path d="' + gl + '" stroke="#f5eee0" stroke-width="1.6" opacity=".13"/>';
+    sg += '<path d="' + gl + '" stroke="#f5eee0" stroke-width="1.6" opacity=".13"/></g>';
     var tk = ''; for (var tx2 = -20; tx2 < 560; tx2 += 11) tk += 'M' + tx2 + ' 336 V' + ((tx2 + 20) % 55 === 0 ? 348 : 342) + ' ';
-    sg += '<path d="' + tk + '" stroke="#f5eee0" stroke-width="1" opacity=".3"/><path d="M-20 336.5 H560" stroke="#f5eee0" stroke-width="1" opacity=".22"/></g>';
+    sg += '</g>';   /* critic v6 fix 3: the tick ruler and its line are gone (they ran under "the floor." and "No edge."); the sheet's top fades in */
     h += sg;
     // the ground (rescue, 11 Dec): a floor plane from the model's base to the frame's foot, soft falloff, faint joints that slide with the camera
     var gy0 = p3(0, -SLAB, W + 30)[1]; h += '<rect x="-500" y="' + f1(gy0) + '" width="1540" height="' + f1(1300 - gy0) + '" fill="url(#gnd)"/>';
@@ -1811,7 +1811,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // stone grain: fixed specks on every tread, the floor and the risers (they settle in during the build)
     var gr = ''; for (var q = 0; q < 140; q++) { var ti = q % (N + 1), sx, sz, sd = 8 + rnd(q + 3) * (W - 16), rr = .7 + rnd(q + 9) * .7;
       if (ti < N) { var s2 = TR[ti]; sx = s2.x0 + 3 + rnd(q + 1) * (s2.x1 - s2.x0 - 6); sz = s2.z; } else { sx = N * G + 4 + rnd(q + 1) * (FLX - N * G - 8); sz = 0; }
-      var gp = p3(sx, sz, sd); gr += '<circle cx="' + f1(gp[0]) + '" cy="' + f1(gp[1]) + '" r="' + rr.toFixed(2) + '" fill="' + (q % 3 ? '#968566' : '#cdbd9c') + '"/>'; }
+      var gp = p3(sx, sz, sd); gr += '<circle cx="' + f1(gp[0]) + '" cy="' + f1(gp[1]) + '" r="' + rr.toFixed(2) + '" fill="' + (q % 3 ? '#8d8880' : '#c6c1b7') + '"/>'; }
     h += '<g opacity="' + (.55 * bg).toFixed(3) + '">' + gr + '</g>';
     // the front cut face (the model's section): the stair profile, the slab, two strata lines
     var fr = [p3(LAND, -SLAB, 0), p3(FLX, -SLAB, 0), p3(FLX, 0, 0), p3(N * G, 0, 0)];
@@ -1841,7 +1841,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       var lit = 0; WALK.forEach(function(w, wi){ if (wi === i) { var kk = t - w.land; if (kk > -.02 && kk < .7) lit = Math.max(lit, Math.exp(-Math.max(0, kk) * 4)); } });
       var sw = A.sweep + i * .21, ks = Math.sin(Math.PI * P(t, sw, sw + .45)); lit = Math.max(lit, ks);
       var sxs = SWX(t), nm = p3(s.x1, s.z, W * .5)[0]; if (sxs > -900) lit = Math.max(lit, .85 * Math.exp(-Math.pow((nm - sxs) / 34, 2)));
-      var kf = P(t, A.wipe + i * .045, A.wipe + .1 + i * .045), fl = 1 - OUT(P(t, A.wipe + .12 + i * .045, A.wipe + .6 + i * .045)); if (kf > 0 && kf <= 1 && t < A.wipe + 1) lit = Math.max(lit, .9 * fl);
+      var wi = A.wipe + .08 + i * .075, kf = P(t, wi, wi + .1), fl = 1 - OUT(P(t, wi + .12, wi + .6)); if (kf > 0 && kf <= 1 && t < A.wipe + 1.2)   /* each strip flashes as the line passes it */ lit = Math.max(lit, .9 * fl);
       sh += poly(quadTop(s.x1 - S1, s.x1, s.z, 0, W), 'url(#stripT)');
       sh += poly(quadRight(s.x1, s.z, s.z - S2, 0, W), 'url(#stripR)');
       // the strip's finish: a 1 px light line on the nosing (its lit edge) and a soft dark line where it meets the stone (2-layer edge)
@@ -1906,9 +1906,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // the pencil line's x: off the left edge (before) -> sweeps right on "bright" -> back to x 50 % (proof) -> off left for the loop
   var LX0 = 24, LX1 = 516;
   function SWX(t){ return t > A.half && t < Math.min(A.half + 1.0, A.loop - .05) ? mix(LX0 - 40, LX1 + 70, IO(P(t, A.half, A.half + 1.0))) : -999; }
-  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, E.inOut3(P(t, A.wipe, A.wipe + .45))); if (t >= A.loop) x = mix(LX1, LX0 - 64, E.inOut3(P(t, A.loop, A.loop + .35))); return x; }
+  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, .5 - .5 * Math.cos(Math.PI * P(t, A.wipe, A.wipe + .55)));   /* visible travel about 0.45 s, peak step about 9 % of the width */   /* critic v5 fix 1: sine ease, the travel reads 0.45 s, no frame step over 12 % */ if (t >= A.loop) x = mix(LX1, LX0 - 64, E.inOut3(P(t, A.loop, A.loop + .35))); return x; }
   function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
-  function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .45, A.wipe + .6)), P(t, A.loop - .12, A.loop) * (1 - P(t, A.loop + .3, A.loop + .42))); }
+  function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .55, A.wipe + .7)), P(t, A.loop - .12, A.loop) * (1 - P(t, A.loop + .3, A.loop + .42))); }
   function pencilLine(t){ var x = lineX(t), up = lineUp(t), xp = lineX(t - .08), e = DT.svg('pline', 'line'), y0 = 340, y1 = 700, u = OUT(up);
     e.setAttribute('x1', x.toFixed(2)); e.setAttribute('x2', (x + .6).toFixed(2)); e.setAttribute('y1', mix(512, y0, u).toFixed(2)); e.setAttribute('y2', mix(512, y1, u).toFixed(2));
     e.setAttribute('stroke', RED); e.setAttribute('stroke-width', 5); e.setAttribute('stroke-linecap', 'round'); e.style.opacity = u > .005 ? 1 : 0; e.style.filter = 'drop-shadow(0 2px 1.5px rgba(0,8,10,.35))';
@@ -1933,14 +1933,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var ke = P(t, A.swap + .8, A.loop - .1) * (1 - IO(P(t, A.loop - .2, A.loop + .35))); c[2] *= 1 + .06 * ke; c[0] += 14 * ke; c[1] += 8 * ke;
     c[0] += dx + d2; c[1] += dx * .32;
     // critic fix 1: a 3-frame camera jolt on the fall's impact (about 11 px at 1080 on the impact frame), declared in TRANSITIONS
-    var kj = t - A.find; if (kj > 0 && kj < .16) c[1] += 5.6 * Math.sin(kj * 40 + 1.2) * Math.exp(-kj * 20) / c[2];
+    var kj = t - A.find; if (kj >= 0 && kj < .1) c[1] += [5.5, -3, 1.2][Math.min(2, Math.floor(kj * 30 + 1e-6))] / c[2];   /* 11 / -6 / 2.4 px at 1080 on the 3 frames from the impact */
     var hw = IO(P(t, A.grey1 - .6, A.grey1 - .1)) * (1 - IO(P(t, A.swap + .3, A.swap + .9)));
     var hkv = Math.max(1 - IO(P(t, A.grey1 - .2, A.grey1 + .15)), IO(P(t, A.loop - .2, A.loop + .35)));
     if (hkv > 0) { var mk0 = topY(c); if (mk0 < HKB) c[1] -= hkv * (HKB - mk0) / c[2]; }   /* critic fix 6: the bigger "looks like" keeps the stair top clear of the hook */
     if (hw > 0) { var hb = HB + 16 * IO(P(t, A.fifty - .45, A.fifty - .05)) * (1 - IO(P(t, A.pull + .75, A.pull + 1.15))), my = topY(c); if (my < hb) c[1] -= hw * (hb - my) / c[2]; }
     return c; }
   // the highest point of the set (wall cap and rail) on screen between x 0 and 540
-  var HB = 284, HKB = 326;
+  var HB = 284, HKB = 342;
   function topY(c){ var wt = function(x){ return x <= 0 ? N * R : x >= N * G ? (x >= N * G + 24 ? 0 : R * (1 - (x - N * G) / 24)) : N * R - (x / (N * G)) * (N - 1) * R; };
     var pts = [LAND, 0, N * G, N * G + 24, FLX].map(function(x){ return p3(x, wt(x) + HW, W); }), rl = [p3(-10, N * R + 32, W - 8), p3(N * G - 6, R + 32, W - 8)];
     var sc = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; }, m = 9999;
@@ -1964,7 +1964,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function headline(t){ var c = CAM, sp = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; };
     var L = [[A.grey1 + .05, A.edge1 - .12, 'Grey on grey.', REDT, 92], [A.edge1 - .12, A.english - .05, 'No edge.', REDT, 104], [A.english - .05, A.bright, "England\u2019s rule.", CREAM, 84], [A.bright, A.fifty - .05, 'Contrast.', SAF, 104],
       [A.fifty - .05, A.pull + .75, '55 mm', SAF, 132], [A.pull + .75, A.swap + .3, 'Add one.', SAF, 104]], h = '', sc = 0;
-    L.forEach(function(l, li){ var ki = li ? OUT(P(t, l[0] - .08, l[0] + .22)) : OUT(P(t, l[0], l[0] + .3)), ko = IO(P(t, l[1] - .2, l[1] - .02)), o = ki * (1 - ko);   /* critic fix 5: in sequence, no empty slot */ sc = Math.max(sc, o); if (o <= .002) return;
+    L.forEach(function(l, li){ var ki = OUT(P(t, l[0], l[0] + .24)), ko = IO(P(t, l[1] - .17, l[1] - .04)), o = ki * (1 - ko);   /* critic v6 fix 1: the old headline is at 0 a frame before the next draws (never two at once); gap about 0.15 s */ sc = Math.max(sc, o); if (o <= .002) return;
       h += '<text x="49" y="' + f1(224 - 12 * (1 - ki) - 10 * ko) + '" font-family="Instrument Serif, serif" font-style="italic" font-size="' + l[4] + '" letter-spacing="-2" fill="' + l[3] + '" opacity="' + o.toFixed(3) + '">' + l[2] + '</text>';
       if (false && l[2] === '55 mm') { var L6 = TR[N - 1], d0 = sp(p3(L6.x1 - S1 * .5, L6.z, W * .3)), kl = OUT(P(t, A.fifty + .25, A.fifty + .6)) * (1 - IO(P(t, A.pull - .3, A.pull))), y0 = 246, y1 = d0[1] - 12, yy = mix(y0, y1, kl);
         if (kl > .002) h += '<path d="M159 ' + y0 + ' C159 ' + f1(y0 + 60) + ' ' + f1(d0[0]) + ' ' + f1(y1 - 80) + ' ' + f1(d0[0]) + ' ' + f1(y1) + '" stroke="' + SAF + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - kl).toFixed(3) + '"/>' + '<circle cx="159" cy="' + y0 + '" r="3.5" fill="' + SAF + '" opacity="' + kl.toFixed(3) + '"/>'; } });
@@ -1977,7 +1977,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // the nosing on the pull
   function bubble55(t, sp){ var k0 = A.fifty + .02, kin = E.back(P(t, k0 + .15, k0 + .75), 1.3), kout = IO(P(t, A.pull - .4, A.pull - .02)), kl = OUT(P(t, k0, k0 + .3)) * (1 - kout);
     if (kl <= .002 && kin <= .002) return '';
-    var L6 = TR[N - 1], np = sp(p3(L6.x1, L6.z, W * .3)), BX = 330, BY = 452, BR = 160, sc = Math.max(.001, kin * (1 - kout)), cx = mix(np[0], BX, sc), cy = mix(np[1], BY, sc);
+    var L6 = TR[N - 1], np = sp(p3(L6.x1, L6.z, W * .3)), BX = 326, BY = 462, BR = 170, sc = Math.max(.001, kin * (1 - kout)), cx = mix(np[0], BX, sc), cy = mix(np[1], BY, sc);
     var br = 1 + .008 * Math.sin(2 * Math.PI * (t - k0) / 2.2), h = '';
     // the leader: from a saffron ring on the nosing to the bubble's rim
     var ang = Math.atan2(np[1] - cy, np[0] - cx), ex = cx + Math.cos(ang) * BR * sc, ey = cy + Math.sin(ang) * BR * sc, lx = mix(np[0], ex, kl), ly = mix(np[1], ey, kl);
@@ -1989,13 +1989,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<linearGradient id="bstrip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + SAFL + '"/><stop offset=".45" stop-color="' + SAF + '"/><stop offset="1" stop-color="#c8913a"/></linearGradient></defs>';
     g += '<circle cx="4" cy="10" r="' + (BR + 4) + '" fill="#000" opacity=".4" filter="url(#sb)"/><circle cx="0" cy="0" r="' + BR + '" fill="#0c1b1b"/>';
     // the section: stone below the tread line and left of the riser face, a tan tread top, the strip as an L on the corner
-    var QX = -10, QY = 2, LG = 92, TH = 9, sec = '';
+    var QX = -2, QY = -30, LG = 92, TH = 9, sec = '';
+    for (var gq = -176; gq <= 176; gq += 22) sec += '<path d="M' + gq + ' -180 V180 M-180 ' + gq + ' H180" stroke="#f5eee0" stroke-width="1.2" opacity=".07"/>';   /* critic v6 fix 5: the wall grid, faint, so the air reads as space */
     sec += '<path d="M-200 ' + QY + ' H' + QX + ' V200 H-200 Z" fill="url(#bstone)"/>';
     sec += '<path d="M-200 ' + QY + ' H' + QX + '" stroke="#b3a283" stroke-width="5"/><path d="M' + QX + ' ' + QY + ' V200" stroke="#7d9a9c" stroke-width="2"/>';
     for (var gi = 0; gi < 26; gi++) sec += '<circle cx="' + f1(QX - 8 - rnd(gi + 700) * 150) + '" cy="' + f1(QY + 10 + rnd(gi + 800) * 160) + '" r="' + f1(1 + rnd(gi + 900) * 1.4) + '" fill="#cdbd9c" opacity=".35"/>';
     sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + ' H' + QX + ' V' + QY + ' H' + (QX - LG + TH) + ' Z" fill="url(#bstrip)"/>';
     sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH + .8) + ' H' + (QX + TH - .8) + ' V' + (QY - TH + LG) + '" stroke="#fff4d8" stroke-width="1.6" fill="none" opacity=".9"/>';
-    var sw = P(t, A.wide - .1, A.wide + .6); if (sw > 0 && sw < 1) { var sp2 = mix(-LG, LG, IO(sw)); sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + '" stroke="#fffaf0" stroke-width="' + TH + '" fill="none" pathLength="' + (2 * LG) + '" stroke-dasharray="26 ' + (4 * LG) + '" stroke-dashoffset="' + f1(-(sp2 + LG) + 13) + '" opacity="' + (.75 * Math.sin(Math.PI * sw)).toFixed(3) + '"/>'; }
+    var sw = P(t, A.wide - .1, A.wide + .6); if (false && sw > 0 && sw < 1) {   /* critic v6 fix 5: the light lozenge is gone */ var sp2 = mix(-LG, LG, IO(sw)); sec += '<path d="M' + (QX - LG + TH) + ' ' + (QY - TH) + ' H' + (QX + TH) + ' V' + (QY - TH + LG) + '" stroke="#fff3cf" stroke-width="' + TH + '" stroke-linecap="round" style="mix-blend-mode:screen" fill="none" pathLength="' + (2 * LG) + '" stroke-dasharray="26 ' + (4 * LG) + '" stroke-dashoffset="' + f1(-(sp2 + LG) + 13) + '" opacity="' + (.75 * Math.sin(Math.PI * sw)).toFixed(3) + '"/>'; }
     g += '<g clip-path="url(#bclip)">' + sec + '</g>';
     // the two dimensions, each with its tag
     var CR = CREAM, dA = OUT(P(t, k0 + .62, k0 + .98)) * (1 - kout), tA = OUT(P(t, k0 + .82, k0 + 1.1)) * (1 - kout), dB = OUT(P(t, k0 + .95, k0 + 1.3)) * (1 - kout), tB = OUT(P(t, k0 + 1.12, k0 + 1.42)) * (1 - kout);
@@ -2008,8 +2009,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     if (dB > .002) { var f0 = mix(bm, by0, dB), f2 = mix(bm, by1, dB);
       g += '<path d="M' + (QX + TH + 6) + ' ' + by0 + ' H' + (bx + 12) + ' M' + (QX + TH + 6) + ' ' + by1 + ' H' + (bx + 12) + '" stroke="' + CR + '" stroke-width="2" opacity="' + dB.toFixed(3) + '"/>';
       g += '<path d="M' + bx + ' ' + f1(f0 + ah) + ' V' + f1(f2 - ah) + '" stroke="' + CR + '" stroke-width="3"/><path d="M' + bx + ' ' + f1(f0) + ' l-' + aw + ' ' + ah + ' h' + (2 * aw) + ' Z M' + bx + ' ' + f1(f2) + ' l-' + aw + ' -' + ah + ' h' + (2 * aw) + ' Z" fill="' + CR + '" opacity="' + Math.min(1, dB * 1.5).toFixed(3) + '"/>'; }
-    if (tB > .002) g += '<text x="' + (bx + 16 - 6 * (1 - tB)) + '" y="' + (bm + 10) + '" font-family="Inter Tight, sans-serif" font-weight="700" font-size="30" fill="' + SAF + '" opacity="' + tB.toFixed(3) + '">55 mm</text>';
-    g += '<circle cx="0" cy="0" r="' + BR + '" fill="none" stroke="' + CR + '" stroke-width="3"/><circle cx="0" cy="0" r="' + (BR - 7) + '" fill="none" stroke="' + SAF + '" stroke-width="1" opacity=".45"/>';
+    if (tB > .002) g += '<text x="' + (bx + 14 - 6 * (1 - tB)) + '" y="' + (bm + 10) + '" font-family="Inter Tight, sans-serif" font-weight="700" font-size="30" fill="' + SAF + '" opacity="' + tB.toFixed(3) + '">55 mm</text>';
+    g += '<circle cx="0" cy="0" r="' + BR + '" fill="none" stroke="' + CR + '" stroke-width="3"/>';
     return h + g + '</g>'; }
   function motes(t, c){ var s = ''; for (var m = 0; m < 9; m++) { var y0 = 420 + rnd(m + 300) * 420, x0 = 20 + rnd(m + 400) * 500, yy = y0 - 8 * t, xx = x0 + 6 * Math.sin(t * .5 + m) - (c[0] - 270) * .9 * c[2];
       yy = ((yy - 330) % 520 + 520) % 520 + 330; if (yy > 700) continue; s += '<circle cx="' + f1(xx) + '" cy="' + f1(yy - (c[1] - 500) * .9 * c[2]) + '" r="' + f1(1.1 + rnd(m + 500) * 1.1) + '" fill="' + WARM + '" opacity="' + (.18 + .08 * Math.sin(t + m)).toFixed(3) + '"/>'; }
@@ -2030,7 +2031,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var qk = E.back(P(t, 1.05, 1.4), 1.4) * (1 - IO(P(t, A.out - .2, A.out + .15))), wob = 6 * Math.sin(t * 4.2), qp = p3(326, 0, W * .42);
     EL.qm.style.left = f1(qp[0] - 50) + 'px'; EL.qm.style.top = f1(qp[1] - 196) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the Approved Document M chip grows out of the wall's top (left), holds, folds back into the wall
-    var dk = OUT(P(t, A.english + .15, A.english + .6)), dout = IO(P(t, A.bright - .15, A.bright + .1)), wp = [40, 236];
+    var dk = OUT(P(t, A.english + .15, A.english + .6)), dout = IO(P(t, A.bright - .4, A.bright - .12))   /* critic v5 fix 2: out before the next headline */, wp = [40, 236];
     // rescue: the card sits in the headline slot at screen size (counter-scaled against the camera), centred, 22 px type (44 px at 1080)
     var cw = EL.doc.offsetWidth || 404, sx = (540 - cw) / 2, sy = mix(236, 282, E.back(P(t, A.english + .15, A.english + .6), 1.4)) - 8 * dout;   /* drops out of the headline */
     EL.doc.style.left = Math.round(sx) + 'px'; EL.doc.style.top = Math.round(sy) + 'px';   /* screen space, whole pixels: no sub-pixel shimmer on the type */ EL.doc.style.opacity = (cl(dk * 2) * (1 - dout)).toFixed(3);

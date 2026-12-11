@@ -12,7 +12,7 @@ generic: no brand, no real part marking. The movement inside is shown far larger
 
 ## Look (T6: key differs from the last tech reel's brass #c9a476 by more than 40 degrees of hue)
 - Ground #0e1114 -> #26303a, a cool key pool under the phone; key / lead #7fb0ff (cool blue, the chip and the gaps); alert / force amber #e0a352 (gravity only).
-- Board #163a31 -> #0d2620 with gold copper #c9a466; package epoxy #3a3e44 -> #15171a; silicon plates #dfe6ef -> #7f8895; the mass dense dark metal #a9b3c2 -> #4a525e.
+- Board navy #14203a -> #070c14 (draft 2: the teal board failed HARMONY H1) with gold copper #c9a466; package epoxy #3a3e44 -> #15171a; silicon plates #dfe6ef -> #7f8895; the mass dense dark metal #a9b3c2 -> #4a525e.
 - Type: Sora 800 headline (one small line + one big word, 92 css px = 184 px at 1080), Sora 800 captions word by word at y 73 %.
 
 ## The camera (owner chat fix 3: one continuous move, no hard cuts; every move eased; declared as pushThrough)
@@ -27,7 +27,7 @@ On "Tilt" the die view turns with the phone; on "gravity" an amber arrow grows s
 springs stretch, the bottom ones squash; the gap below each moving plate closes and lights blue. The weight is dense dark metal with a 12-unit side,
 a soft shadow under it and a top highlight.
 
-## Line by shot (point 74; times from the Voice check sample, re-checked on the draft's real voice)
+## Line by shot (point 74; draft 1 times; from draft 2 every line starts about 0.5-1.4 s earlier, pauses about 1.0 s, reel 18.4 s)
 | voice words | time | shot | what the picture shows on the word |
 |---|---|---|---|
 | "Turn your phone sideways and the picture turns," | 0.3-2.5 | phone 40 -> 81 % wide | the phone rolls sideways (frame 0 already mid-turn, the photo still tilted = the problem); on "turns" the photo turns level and grows to fill |
