@@ -13,6 +13,7 @@ import { probeRows } from './probe-lib.mjs';
 const a = process.argv.slice(2), file = a.includes('--file') ? a[a.indexOf('--file') + 1] : null, apply = a.includes('--apply');
 const sched = JSON.parse(readFileSync('design/probe-schedule.json', 'utf8')), slotsCfg = JSON.parse(readFileSync('design/slots.json', 'utf8')).slots;
 const toMin = (s) => +s.slice(0, 2) * 60 + +s.slice(3, 5), fromMin = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+if (sched.fixed) { console.log('Probe: the times are fixed by the client (design/probe-schedule.json "fixed": true, 11 Dec 2026), no tune proposed. ' + sched.slots.length + ' checks a day; cron lines:'); for (const c of sched.cron || []) console.log('  cron: ' + c); process.exit(0); }
 let rows;
 if (file) rows = JSON.parse(readFileSync(file, 'utf8')).rows || [];
 else { const r = probeRows(14 * 24); if (r.error) { console.error('probe log not read (' + r.error + ')'); process.exit(1); } rows = r.rows; }

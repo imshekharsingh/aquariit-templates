@@ -2,6 +2,7 @@ name: Owner answers
 
 # The app's "Needs you" list (owner, 1 Nov 2026). A Claude session dispatches this to read the owner's replies (action read: prints
 # "ANSWER <id> ..." lines), add questions (add), clear replies it has acted on (clear), mark reels uploaded (mark) or clear a mark tapped by mistake (unmark); read also prints the owner's new Feedback items ("FEEDBACK <id> ..."), feedback-done marks them done with a note. Format in scripts/asks.mjs. A few seconds.
+run-name: "Owner answers: ${{ inputs.action }}"
 on:
   workflow_dispatch:
     inputs:
