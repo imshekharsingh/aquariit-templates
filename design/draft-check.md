@@ -28,6 +28,17 @@ handed to a new session: `.claude/skills/studio-handover/SKILL.md`. The gate tha
 Whoever reads the Feedback (the probe's owner chat, or a builder via `ACTION=feedback node scripts/asks.mjs`) writes it VERBATIM into the CLIENT section of
 review/<ch>/<name>.md with the draft number and the date, and each Not yet note also becomes a LOCKED line (design/client-gate.md).
 
+## Grade by feel first (client, 11 Dec 2026; ground rule 8)
+Client rule, 11 Dec 2026, verbatim: "I'm not a designer so it's all about overall visual experience as human". Every draft and every reference is graded in THIS order (it adds to the lists below; no point is removed, ground rule 0):
+1. **WATCH FIRST, at phone speed** (real time, the whole reel, once or twice, before any strip, number or checklist). Write a **FEEL score out of 10** as a viewer who is
+   not a designer: would they stop, watch to the end and send it? FEEL leads: it is the headline score everywhere (the app grade, the critic's line, the owner chat's message).
+   Anchors: **Ref 42 = 9/10 and Ref 43 = 9/10** (both are client favourites, scored as overall visual experience) and **65-lazy-v3 = 8/10**.
+2. **Then only the defects a viewer would notice at real speed:** flicker, shimmer, soft text, collisions, ghosts, a dead hold over 1.5 s. Each with its time. A defect nobody
+   would see at phone speed is not a headline fault (it can still be a note).
+3. **The 81 points and the calm metrics (scripts/qa/calm-metrics.py) are secondary diagnostics**, never the headline score. They explain a FEEL score and find causes; a high
+   count never lifts a low FEEL, and a low count never sinks a high FEEL (it books a note for the builder).
+- In the app the Grade's first words are the FEEL score (`--gut 8/10` is the FEEL score); the points count (`--score n/81`) and calm numbers follow as "diagnostics". Below 8/10 FEEL still goes back to the builder.
+
 ## The lazy-v3 anchor grade (owner chat, 11 Dec 2026; client: "start from the level of the web reel we made premium yesterday (65-lazy-v3), never from a state we already covered")
 Why: the popcorn draft passed POP, DEAD and ELEMENTS and the client still said "Not yet: object is not flowing in, I see the motion missing". The owner chat grades EVERY draft against the anchor BEFORE the client sees it, so the client is never the one who finds a miss (ground rule 5).
 - **Tool:** `node scripts/qa/anchor-strip.mjs <draft.mp4 | reel#n> [--keys t1,t2]`. It makes the side-by-side strip (the draft's frames beside 65-lazy-v3's at the same relative beats: frame 0, problem, cause, fix, payoff, loop), the draft's whole reel at 3 fps, the three ALIVE lines (scripts/qa/alive.py) and the yes/no checklist of design/anchor-lazy-v3.md (35 items derived from lazy-v3's review file, premium-standard F1-F11 and the bar points it passes).

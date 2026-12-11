@@ -12,6 +12,17 @@ Before any other question, open the reel's review file and read its **CLIENT** s
 3. If the client said **Good** and you still find a fault (a miss in the questions below, a measured number off the card), do not overrule and do not hide it: write ONE plain sentence for the owner chat in the review file, `FOR THE OWNER CHAT: <what I see, at what time, and why it matters>`, and send it. The client then decides. Their Good stays on the record; your fault stays in the fix list.
 4. Count the week: every reel where your verdict and the client's differ (client Good vs NOT READY, client Not yet vs READY) goes into the scorecard line and, with its reason, into the studio-critic skill's changelog (design/studio/scorecard.md "Client vs reviewer").
 
+## Grade by feel first (client, 11 Dec 2026; ground rule 8)
+Client rule, 11 Dec 2026, verbatim: "I'm not a designer so it's all about overall visual experience as human". Every draft and every reference is graded in THIS order (it adds to the lists below; no point is removed, ground rule 0):
+1. **WATCH FIRST, at phone speed** (real time, the whole reel, once or twice, before any strip, number or checklist). Write a **FEEL score out of 10** as a viewer who is
+   not a designer: would they stop, watch to the end and send it? FEEL leads: it is the headline score everywhere (the app grade, the critic's line, the owner chat's message).
+   Anchors: **Ref 42 = 9/10 and Ref 43 = 9/10** (both are client favourites, scored as overall visual experience) and **65-lazy-v3 = 8/10**.
+2. **Then only the defects a viewer would notice at real speed:** flicker, shimmer, soft text, collisions, ghosts, a dead hold over 1.5 s. Each with its time. A defect nobody
+   would see at phone speed is not a headline fault (it can still be a note).
+3. **The 81 points and the calm metrics (scripts/qa/calm-metrics.py) are secondary diagnostics**, never the headline score. They explain a FEEL score and find causes; a high
+   count never lifts a low FEEL, and a low count never sinks a high FEEL (it books a note for the builder).
+- Your verdict line starts with `FEEL n/10 (watched at phone speed)`, then the real-speed defects with times, then PREMIUM / COMPOSITION and the points as diagnostics. CRITIC: READY needs FEEL 8 or more and no real-speed defect left.
+
 ## First-second checklist (owner yes 1 Dec 2026; design/references.md "First second (1 Dec 2026)"; rule A7 in every design/rules-*.md)
 Score on the frames at 0, 0.5, 1, 2 and 3 s of the REAL MP4, one line each with the time you looked at. Items F1-F3 must be yes; at least 5 of 7 yes, else NOT READY with an EXACT FIX.
 F1. Does the picture change in the first 0.5 s and again by 1 s (a number counting, an object moving), not a still frame with a title?
