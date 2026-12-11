@@ -3506,3 +3506,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 - Weekend test: week plan rows re-marked WEEKEND TEST (client 11 Dec); ledger design/weekend-test-2026-12-11.md (numbers blank, the owner chat fills them); open-items 33.
 - design/owner-handover-current.md created (CLAUDE.md "Owner chat" says the owner chat keeps it current).
 - Not changed: any reel file, the gates, captions.json entries.
+
+## 11 Dec 2026 - c3 last-step: critic fixes 1-6 (builder)
+- Picture only (script v2, voice.at, palette unchanged): a real fall (two levels, about 250 px at 1080, impact on "fall" with a 3-frame jolt and dust, lands tipped and stays tipped); the 55 mm as a detail bubble (section of the nosing, one dimension per leg, ticks 184 px apart, 60 px tags) instead of the 47 px mark; a lit floor (luma 36-44 to y 95 %, joints visible); the loop lands by DUR - 0.4 s and holds; headlines swap in sequence; "looks like" 3x the small words.
+- LOOK waived by the owner chat's ruling (dark 13 % on the preview); HARMONY PASS locally (H4 0.65). PREFLIGHT-ALL PASS 0a1ccfcb. One Draft on CI next; the owner chat grades and dispatches the one render.
+- Lessons: (1) a lifted floor takes the frame's darkest 5 % away and drops H4; a short falloff in the last 5 % and a dark top edge win it back. (2) Loop moves that finish at the last frame miss when the render trims the picture: land them 0.4 s early and hold. (3) A dimension on a model at true scale can be too small for any sane push; a detail bubble out of the object keeps both scale and readability.
