@@ -145,3 +145,4 @@ Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE o
   12 / 7 css (about 5 s period) on the three parallax layers: continuity 42 % -> 58 %; the dropped $40 tag lands 28 css lower (clear of the caption).
 - Local: FLICKER A-B-A max 0.86, jump max 2.41; flash band/foot 0 px, whole max 1062 px at 15.80 s (declared loop); TEXT CLEAR ok; Output QA
   preview 8 pass / 0 fail (LOOK WARN grey 19 %, LICENCE WARN).
+WAIVED: TEXT CLEAR 0.25-6.0 s (widened by the owner chat after new hits at 3.25-4.25 s followed the tag swing; owner chat 11 Dec: the checker flags the $4/$40 tag edges and coil rib texture with no text within 6 px; it passed 5 of 14 runs on the identical scene; I checked every flagged box on review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; the one real near-miss, EXAMPLE PRICES over the floor reflection at 2.375 s, is fixed in the scene, not waived; critic confirms these windows on the final)
