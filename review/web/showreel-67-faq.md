@@ -3,13 +3,13 @@
 WAIVED: HUE (owner chat session_01AYvWRhykdyMDYDGccKVe5a, 11 Dec: same reason as 66-focus; the locked web floor (W-F) sets a sand hero, so the main hue repeats; this reel's own accent, the focus-blue tags and pulse with terracotta on the fault, must carry it. HARMONY must still pass.)
 
 IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with five sand question rows.
-STEP: building draft #1 (builder session_01AYvWRkMqVdp1wiW43RxUTt); waiting for the owner chat's rulings (HUE waiver, calm LEGACY, pixel CALM) before the one draft.
-NEXT: one Draft into the app, then stop for the owner chat's grade.
-TRIED AND REJECTED: hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
+STEP: draft #1 FAIL (PACE line 2, CALM 5.3 %); draft #2 (the one retry) prepared, waiting for the owner chat's go.
+NEXT: draft #2 into the app, then stop for the owner chat's grade.
+TRIED AND REJECTED: line 2 "Open a few, and you lose your place." (draft #1 read it at 4.94 w/s: a run of short words at the start) | the swap that folds an answer far above the opened one (every row between shifts: OQA CALM) | hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
 ## CLIENT
 CURRENT DRAFT: none yet
 ## LOCKED
-- 1. Script (owner chat OK 11 Dec, line 1 shortened by the owner chat): "Each answer you open here stays open. Open a few, and you lose your place. Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript."
+- 1. Script (owner chat OK 11 Dec, line 1 shortened by the owner chat): "Each answer you open here stays open. The page keeps growing, and your question slides out of sight. (draft #2; was "Open a few, and you lose your place.") Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript."
 - 2. Hero: the big help card (84 % of the width), problem on frame 0: one answer open, the finger opening a second (owner chat 11 Dec: "big, clear, the problem visible on frame 0").
 - 3. "You lose your place" is visible: the wanted question ("Can I return it?") slides out of the bottom and the scroll thumb visibly shrinks (owner chat 11 Dec).
 - 4. Colour: terracotta #b35f48 only on the fault (count badge, thumb, the lost question), focus blue #5d98f0 only on the fix (code name="faq", tags, pulse, badge after), sand rows, slate ground (premium-standard Floor, lazy-v3).
@@ -35,3 +35,12 @@ SCRIPT: TIMED 11 Dec, 39 words; voice.at 0.4 / 3.45 / 6.5 / 9.9 / 13.45 (pauses 
 - [x] idle life in every hold: tags and badge idle (PA.idle), camera sway, answers and rows change every 1.5-2 s.
 - [x] window.PK_PROBLEMS is empty; alive.py on the draft: to read on draft #1.
 - [ ] the draft 3 fps sheet beside 65-lazy-v3 (anchor-strip.mjs): after draft #1.
+
+## Draft 1 (builder, 11 Dec, run 48768309019, branch claude/web-67-faq-draft1)
+DRAFT 1: FAIL 7e14c5ac PACE: "Open a few, and you lose your place." 4.94 words/s (0.70x its sample time); pause 1.76 s after line 3 (planned 1.45). 39 words in 15.8 s = 2.47 words/s; sentences 3.10 / 4.94 / 3.98 / 3.48 / 3.91; pauses 1.36, 1.24, 1.76, 1.16. CALM FAIL 5.3 % mean (median 3.4 %). PASS: N14 (median hit offset -50 ms, level ok), HARMONY (H4 0.84), SPREAD 1 %, BULK, DEMO, BLACKBG, POP, VARIETY 28 %, NUMBERS, DEAD, MUTE (the fix moves 23.6 %), EDGES, LOUD -14.0 LUFS, SOUND, ENDING (2.4 s), N4 83 %, N7. WARN: HUE (waived), FOCUS, FLICKER, N5 15 %.
+
+## Draft 2 prep (the one retry, about $1)
+- Line 2 "The page keeps growing, and your question slides out of sight." (Voice check run 48769856965: 11 words 3.48 s alone, 3.16 w/s, heard right; runs 48769314151 rejected the "Open a few ..." variants). 42 words.
+- voice.at re-pinned from draft #1's measured lines (recogniser lag 0.38-0.57 s per line): 0.4 / 3.19 / 7.26 / 10.35 / 13.84; pauses planned 1.1 / 1.1 / 1.45 / 1.1, about 2.6 w/s overall, last word about 2 s before the end.
+- CALM: answer panels 26 px (18 px text), the code pill flows out of the title it replaces (short travel), smaller camera moves (all in the pauses), smaller ripple, quicker headline crossfades, the swaps after the fix fold the neighbouring row only, line 5 one tap (the loop moves no row). Local preview 4.7 % (draft #1's preview read 5.0 for a draft 5.3).
+- Headline 2 "Your question? Gone." (the voice no longer says "lose your place").

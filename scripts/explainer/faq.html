@@ -48,7 +48,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.3);font:500 18px/26px var(--m);color:#0a0c11;text-align:center;transform-origin:50% 50%}
 .an{position:absolute;left:6px;top:52px;width:400px;height:0;overflow:hidden;border-radius:0 0 13px 13px;background:linear-gradient(180deg,#151a21,#1a2028);
  box-shadow:inset 0 6px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.04)}
-.an span{position:absolute;left:14px;top:1px;font:500 19px/28px var(--f);color:#c9ccd1;white-space:nowrap}
+.an span{position:absolute;left:14px;top:1px;font:500 18px/24px var(--f);color:#c9ccd1;white-space:nowrap}
 #fold{left:14px;top:378px;width:412px;height:28px;pointer-events:none;background:linear-gradient(rgba(32,38,47,0),rgba(32,38,47,.95))}
 #track{left:432px;top:60px;width:5px;height:342px;border-radius:3px;background:rgba(255,255,255,.06)}
 #thumb{left:0;top:0;width:5px;height:342px;border-radius:3px}
@@ -1365,7 +1365,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
   [['--ink', '#0a0c11'], ['--acc', '#5d98f0'], ['--red', '#b35f48'], ['--redq', '#c88f7d'], ['--soft', 'rgba(93,152,240,.16)'], ['--ring', 'rgba(93,152,240,.55)'], ['--dim', '#6b6e76']].forEach(function(q){ document.documentElement.style.setProperty(q[0], q[1]); });
   document.documentElement.style.background = document.body.style.background = '#0a0c11';   // colour system web 'Slate and focus blue' (as 65-lazy-v3)
   // TEXT = the config's voice.text, word for word
-  var TEXT = "Each answer you open here stays open. Open a few, and you lose your place. Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript.", DUR = 18.2;
+  var TEXT = "Each answer you open here stays open. The page keeps growing, and your question slides out of sight. Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript.", DUR = 18.2;
   var ACC = '#5d98f0', ACCL = '#8db9fa', RED = '#b35f48', REDQ = '#c88f7d';
   var EASE = PK.EASE, IO = PK.IO, TAU = Math.PI * 2;
   var cyc = function(t, n, ph){ return Math.sin(TAU * n * t / DUR + (ph || 0)); };   // periodic over the reel: the last frame = frame 0
@@ -1373,7 +1373,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
   var rgbA = function(c){ var n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   var mixC = function(a, b, k){ var x = rgbA(a), y = rgbA(b); return 'rgb(' + x.map(function(v, i){ return Math.round(v + (y[i] - v) * k); }).join(',') + ')'; };
   // ---- the help card (world px; at z 1 the world is the screen) ----
-  var CARD = { x: 30, y: 304, w: 452, h: 414 }, LIST = { x: 14, y: 54, h: 352 }, ROWH = 52, GAP = 8, ANS = 30, TAPX = 392;   // TAPX: the finger's point on a row (list-local x)
+  var CARD = { x: 30, y: 304, w: 452, h: 414 }, LIST = { x: 14, y: 54, h: 352 }, ROWH = 52, GAP = 8, ANS = 26, TAPX = 392;   // TAPX: the finger's point on a row (list-local x)
   var QS = ['How fast is shipping?', 'Can I change my size?', 'Do you ship abroad?', 'Is there a warranty?', 'Can I return it?'];
   var AS = ['Two days, free over $40.', 'Yes, within 30 days.', 'To 40 countries.', 'One year, parts and repair.', 'Yes, free for 60 days.'];
   var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="#2a2018" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1382,7 +1382,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     h += '<div id="pulse" class="a"></div>'; L.innerHTML = h; })();
   var HL = [
     '<s>Why all</s><u><r>open?</r></u>',
-    '<s>Lost your</s><u><r>place.</r></u>',
+    '<s>Your question?</s><u><r>Gone.</r></u>',
     '<s>Same</s><u><b>name.</b></u>',
     '<s>One open</s><u><b>at a time.</b></u>',
     '<s>No</s><u><b>JavaScript.</b></u>'];
@@ -1392,9 +1392,9 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
   function cam(t){
     var c = { x: 270, y: 484, z: 1 }, k;
     k = IO(P(t, A.c1, A.c1 + .7)) * (1 - IO(P(t, A.c2, A.c2 + .75)));          // L2: down toward the fold, where the wanted question leaves
-    c.z = mix(c.z, .985, k); c.y = mix(c.y, 479, k);
+    c.z = mix(c.z, .99, k); c.y = mix(c.y, 481, k);
     k = IO(P(t, A.c2, A.c2 + .75)) * (1 - IO(P(t, A.c3, A.c3 + .75)));          // L3: back, the whole card and the code header
-    c.z = mix(c.z, .965, k); c.y = mix(c.y, 487, k);
+    c.z = mix(c.z, .975, k); c.y = mix(c.y, 486, k);
     k = IO(P(t, A.c4, A.c4 + .75)) * (1 - IO(P(t, A.loop, DUR)));                   // L5: a little back, then a slow creep in
     c.z = mix(c.z, .975 + .012 * P(t, A.c4 + .75, A.loop), k);
     c.x += 2.5 * cyc(t, 2); c.y += 1.5 * cyc(t, 3, 1); c.z *= 1 + .003 * cyc(t, 4, 2);   // a slow sway that never stops (periodic over the reel)
@@ -1420,8 +1420,9 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     TAPS = [{ t: 0, i: 1 }, { t: 1.6, i: 2 }]; TOG = [{ i: 1, t: 0, v: 1 }, { i: 2, t: 1.6, v: 1 }];
     KM.bugs([.05, 1.65], { g: .3 });
     // L2: "Open a few": a fourth answer opens and the wanted question slides out of the fold on "lose"; the thumb shrinks
-    A.few = W('few', 1); A.lose = W('lose', 1); A.place = W('place', 1);
-    A.tap4 = Math.min(A.few - .05, A.lose - .55); TAPS.push({ t: A.tap4, i: 3 }); TOG.push({ i: 3, t: A.tap4, v: 1 });
+    A.grow = W('growing', 1); A.lose = W('slides', 1); A.place = A.lose;
+    // the fourth answer opens on "growing" and pushes the wanted question out under the fold through "slides"
+    A.tap4 = Math.max(A.grow - .1, A.lose - .75); TAPS.push({ t: A.tap4, i: 3 }); TOG.push({ i: 3, t: A.tap4, v: 1 });
     // L3: the header becomes <details name="faq"> (the code pill flows out of the badge, typed on "details" and "name"); a blue tag flies from name="faq" into each row
     A.code = A.s2 - .05; A.det = Math.max(W('details', 1) - .05, A.code + .75); A.nm = Math.max(W('name', 1) - .1, A.det + .4);
     A.tags = []; for (var i = 0; i < 5; i++) A.tags[i] = A.nm + .55 + .6 + (4 - i) * .14;   // land times: the lowest row first, so no tag flies over a landed one
@@ -1445,8 +1446,8 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
       steps: [[0, A.s1], [A.s1, A.s2], [A.s2, A.s3], [A.s3, A.s4], [A.s4, A.loop], [A.loop, DUR, 'loop']],
       moves: [[A.c1, A.c1 + .7, 'camera'], [A.code - .7, A.code, 'code'], [A.c2, A.c2 + .75, 'camera'], [A.tags[4] - .6, A.tags[0], 'tags'], [A.c3, A.c3 + .75, 'camera'], [A.c4, A.c4 + .75, 'camera'], [A.loop, DUR, 'camera']] };
     // ---- alive (premium-kit section 8): register on the layout at each object's landing ----
-    layout(A.code); var bw = $('badgew').getBoundingClientRect();
-    PA.flowIn($('codew'), { x: bw.left + bw.width / 2, y: bw.top + bw.height / 2 }, { land: A.code, d: .7, id: 'codew' });
+    layout(A.code - .7); var bw = $('ht').getBoundingClientRect(); layout(A.code);
+    PA.flowIn($('codew'), { x: bw.left + bw.width * .3, y: bw.top + bw.height / 2 }, { land: A.code, d: .7, s0: .85, id: 'codew' });   // the code pill comes out of the title it replaces (a short travel, OQA CALM)
     PA.idle($('codew'), { from: A.code + .5, to: A.loop, id: 'codew' });
     for (i = 4; i >= 0; i--) { layout(A.tags[i]); var cr = $('code').getBoundingClientRect();
       PA.alive($('tgw' + i), { source: { x: cr.left + cr.width * .97, y: cr.top + cr.height / 2 }, land: A.tags[i], d: .6, until: A.loop, rim: false, receiver: $('q' + i), amp: 1.2, id: 'tag' + i }); }
@@ -1538,13 +1539,13 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     if (fp) { fe.style.left = (fp[0] - 30).toFixed(1) + 'px'; fe.style.top = (fp[1] - 14).toFixed(1) + 'px'; fe.style.transform = 'rotate(-14deg) scale(' + (.92 + .08 * c.z).toFixed(3) + ')'; }
     var rp = null; TAPS.forEach(function(q){ if (t >= q.t && t < q.t + .55) rp = q; }); var rk, rr, rpt;
     if (rp) { rk = P(t, rp.t, rp.t + .55); rpt = scr(c, rowWorld(rp.i, rp.t)[0], rowWorld(rp.i, rp.t)[1]); } else if (t < .01 || t > DUR - .02) { rk = 0; rpt = scr(c, rowWorld(1, 0)[0], rowWorld(1, 0)[1]); }
-    if (rpt) { rr = mix(14, 70, EASE(rk)); $('ripple').style.left = (rpt[0] - rr).toFixed(1) + 'px'; $('ripple').style.top = (rpt[1] - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px'; $('ripple').style.opacity = ((1 - rk) * .7).toFixed(3); }
+    if (rpt) { rr = mix(14, 48, EASE(rk)); $('ripple').style.left = (rpt[0] - rr).toFixed(1) + 'px'; $('ripple').style.top = (rpt[1] - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px'; $('ripple').style.opacity = ((1 - rk) * .7).toFixed(3); }
     else $('ripple').style.opacity = 0;
     // ---- the headline: one at a time; the old one leaves before the new one is over half in ----
     var hi = 0; for (i = 0; i < HLT.length; i++) if (t >= HLT[i]) hi = i;
     var cur = hi === HLT.length - 1 ? 0 : hi, prev = hi === 0 ? -1 : (hi === HLT.length - 1 ? 4 : hi - 1), ts0 = HLT[hi];
     setHL($('h0'), prev); setHL($('h1'), cur);
-    var outK = hi === 0 ? 1 : EASE(P(t, ts0, ts0 + .2)), inK = hi === 0 ? 1 : EASE(P(t, ts0 + .06, ts0 + .4));
+    var outK = hi === 0 ? 1 : EASE(P(t, ts0, ts0 + .15)), inK = hi === 0 ? 1 : EASE(P(t, ts0 + .06, ts0 + .3));
     $('h0').style.opacity = (prev >= 0 ? 1 - outK : 0).toFixed(3); $('h0').style.transform = 'translateY(' + (-4 * outK).toFixed(2) + 'px)';
     $('h1').style.opacity = inK.toFixed(3); $('h1').style.transform = 'translateY(' + (5 * (1 - inK)).toFixed(2) + 'px)';
     captions(t);
@@ -1562,7 +1563,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     return null; }
   function setHL(el, i){ var k = i < 0 ? '' : HL[i]; if (el.__k === k) return; el.__k = k; el.innerHTML = k; var u = el.querySelector('u'); if (u && HLS[i] && HLS[i] < 94) u.style.fontSize = HLS[i].toFixed(1) + 'px'; }
   // ---- captions word by word at each spoken onset (65-lazy-v3's caption code, client baseline 10 Dec) ----
-  var EMW = /^(stays|place|name|closes|javascript)/i;
+  var EMW = /^(stays|slides|name|closes|javascript)/i;
   function captions(t){
     var VC = Object.assign({}, V, { lead: -.06 }), tcap = t > DUR - .35 ? 0 : t;
     KM.subs($('cap'), tcap, VC, PH, 0, A.loop, function(wd){ return EMW.test(wd) ? ACC : null; });

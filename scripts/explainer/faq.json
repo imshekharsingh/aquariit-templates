@@ -14,16 +14,16 @@
   "noGpu": true
  },
  "voice": {
-  "text": "Each answer you open here stays open. Open a few, and you lose your place. Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript.",
+  "text": "Each answer you open here stays open. The page keeps growing, and your question slides out of sight. Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.6,
   "at": [
    0.4,
-   3.45,
-   6.5,
-   9.9,
-   13.45
+   3.19,
+   7.26,
+   10.35,
+   13.84
   ]
  },
  "qa": {
@@ -99,26 +99,26 @@
   "beats": [
    [
     0,
-    3.3000000000000003,
+    3.04,
     "all stay open"
    ],
    [
-    3.3000000000000003,
-    6.35,
+    3.04,
+    7.109999999999999,
     "place lost"
    ],
    [
-    6.35,
-    9.75,
+    7.109999999999999,
+    10.2,
     "same name"
    ],
    [
-    9.75,
-    13.299999999999999,
+    10.2,
+    13.69,
     "one at a time"
    ],
    [
-    13.299999999999999,
+    13.69,
     18.2,
     "payoff"
    ]
@@ -126,22 +126,22 @@
   "steps": [
    [
     0,
-    3.3000000000000003
+    3.04
    ],
    [
-    3.3000000000000003,
-    6.35
+    3.04,
+    7.109999999999999
    ],
    [
-    6.35,
-    9.75
+    7.109999999999999,
+    10.2
    ],
    [
-    9.75,
-    13.299999999999999
+    10.2,
+    13.69
    ],
    [
-    13.299999999999999,
+    13.69,
     17.599999999999998
    ],
    [
@@ -152,33 +152,33 @@
   ],
   "moves": [
    [
-    2.5500000000000003,
-    3.25,
+    2.4,
+    3.0999999999999996,
     "camera"
    ],
    [
-    5.6,
-    6.3,
+    6.359999999999999,
+    7.06,
     "code"
    ],
    [
-    6.6,
-    7.35,
+    7.359999999999999,
+    8.11,
     "camera"
    ],
    [
-    8.34575,
-    9.50575,
+    9.10575,
+    10.26575,
     "tags"
    ],
    [
-    9.655750000000001,
-    10.405750000000001,
+    10.415750000000001,
+    11.165750000000001,
     "camera"
    ],
    [
-    12.499999999999998,
-    13.249999999999998,
+    12.889999999999999,
+    13.639999999999999,
     "camera"
    ],
    [
