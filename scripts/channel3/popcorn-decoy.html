@@ -1642,12 +1642,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.back = A.choose - .05;                                // three hop back
     A.loop = DUR - .6;
     MOVES = [
+      [.6, 1.7, 393, 408, 1.3, 'inOut3'],                   // the taker lifts the large toward camera: a slow push in
       [2.35, 1.2, 290, 445, .92, 'inOut3'],                 // pull back to the counter
-      [A.only - .1, 1.2, 230, 442, .97, 'inOut3'],          // drift toward the small as people step up to it
+      [3.3, 1.2, 250, 438, .98, 'inOut3'],          // drift toward the small as people step up to it
       [A.part - .2, 1.1, 290, 445, .92, 'inOut3'],          // wide for three tubs
       [A.priced - .1, .9, 355, 383, 1.3, 'inOut3'],         // in on the medium and large tags: $6.50 vs $7 and +50c read big (the small dims back)
       [A.s4 - .15, .8, 290, 445, .92, 'inOut3'],            // wide for DECOY
-      [A.decoy + .25, .9, 283, 452, 1.0, 'inOut3'],        // down to the crowd: the people walk from the small to the large
+      [A.decoy + .25, .9, 283, 466, .97, 'inOut3'],        // down to the crowd: the people walk from the small to the large
       [A.cover - .3, 1.0, 290, 445, .92, 'inOut3'],         // wide for the ticket and the walk back
       [A.loop, .6, 390, 400, 1.15, 'inOut3'] ];             // home: frame 0's close-up on the large
     var c = function(o){ KM.cue(o); }, S = DT.S;
@@ -1721,14 +1722,19 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<path d="M' + f1(-w * .21) + ',' + f1(-h) + ' L' + f1(-w * .07) + ',' + f1(-h) + ' L' + f1(-w * .05) + ',0 L' + f1(-w * .16) + ',0Z M' + f1(w * .07) + ',' + f1(-h) + ' L' + f1(w * .21) + ',' + f1(-h) + ' L' + f1(w * .16) + ',0 L' + f1(w * .05) + ',0Z" fill="#a4553c"/>';
     g += '<ellipse cx="' + f1(-w * .42) + '" cy="' + f1(-h * .35) + '" rx="' + f1(7 * s) + '" ry="' + f1(8.5 * s) + '" fill="#e8c9a6"/><ellipse cx="' + f1(w * .42) + '" cy="' + f1(-h * .35) + '" rx="' + f1(7 * s) + '" ry="' + f1(8.5 * s) + '" fill="#dcb994"/>';   // mitten hands
     return g + '</g>'; }
-  function person(x, y, p, hold, ghost){
-    if (ghost > .002) return '<g opacity="' + (.6 * ghost).toFixed(3) + '" fill="none" stroke="#89a17c" stroke-width="2" stroke-dasharray="5 4"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14"/><path d="M' + f1(x - 19) + ',' + f1(y + 60) + ' L' + f1(x - 19) + ',' + f1(y + 40) + ' Q' + f1(x - 19) + ',' + f1(y + 19) + ' ' + f1(x) + ',' + f1(y + 19) + ' Q' + f1(x + 19) + ',' + f1(y + 19) + ' ' + f1(x + 19) + ',' + f1(y + 40) + ' L' + f1(x + 19) + ',' + f1(y + 60) + '"/></g>';
-    var g = '<ellipse cx="' + f1(x) + '" cy="' + f1(y + 62) + '" rx="28" ry="5" fill="#000" opacity=".35"/>';
-    g += '<path d="M' + f1(x - 19) + ',' + f1(y + 62) + ' L' + f1(x - 19) + ',' + f1(y + 40) + ' Q' + f1(x - 19) + ',' + f1(y + 18) + ' ' + f1(x) + ',' + f1(y + 18) + ' Q' + f1(x + 19) + ',' + f1(y + 18) + ' ' + f1(x + 19) + ',' + f1(y + 40) + ' L' + f1(x + 19) + ',' + f1(y + 62) + 'Z" fill="' + p.col + '"/>';
+  // a full figure seen from behind: head, torso, two legs and shoes (feet at y + 100); st = walk phase 0-1 (legs swing), hs = held tub scale
+  function person(x, y, p, hold, ghost, st, hs){
+    var torso = function(){ return 'M' + f1(x - 19) + ',' + f1(y + 64) + ' L' + f1(x - 19) + ',' + f1(y + 40) + ' Q' + f1(x - 19) + ',' + f1(y + 18) + ' ' + f1(x) + ',' + f1(y + 18) + ' Q' + f1(x + 19) + ',' + f1(y + 18) + ' ' + f1(x + 19) + ',' + f1(y + 40) + ' L' + f1(x + 19) + ',' + f1(y + 64) + 'Z'; };
+    var sw = st == null ? 0 : 6 * Math.sin(Math.PI * st * 4), lift = st == null ? 0 : 3 * Math.abs(Math.sin(Math.PI * st * 4));
+    var leg = function(dx, up){ return 'M' + f1(x + dx - 6) + ',' + f1(y + 62) + ' L' + f1(x + dx + 6) + ',' + f1(y + 62) + ' L' + f1(x + dx + 5) + ',' + f1(y + 95 - up) + ' L' + f1(x + dx - 5) + ',' + f1(y + 95 - up) + 'Z'; };
+    if (ghost > .002) return '<g opacity="' + (.6 * ghost).toFixed(3) + '" fill="none" stroke="#89a17c" stroke-width="2" stroke-dasharray="5 4"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14"/><path d="' + torso() + '"/><path d="' + leg(-8, 0) + '"/><path d="' + leg(8, 0) + '"/></g>';
+    var g = '<ellipse cx="' + f1(x) + '" cy="' + f1(y + 100) + '" rx="24" ry="4.5" fill="#000" opacity=".4"/>';
+    [[-8 - sw, sw > 0 ? lift : 0], [8 + sw, sw < 0 ? lift : 0]].forEach(function(l){ g += '<path d="' + leg(l[0], l[1]) + '" fill="#2c3534"/><path d="M' + f1(x + l[0] - 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 6) + ',' + f1(y + 94 - l[1]) + ' L' + f1(x + l[0] - 6) + ',' + f1(y + 94 - l[1]) + 'Z" fill="#1b1917"/>'; });
+    g += '<path d="' + torso() + '" fill="' + p.col + '"/>';
     g += '<path d="M' + f1(x - 18) + ',' + f1(y + 50) + ' L' + f1(x - 18) + ',' + f1(y + 40) + ' Q' + f1(x - 18) + ',' + f1(y + 19) + ' ' + f1(x) + ',' + f1(y + 19) + '" stroke="#ffe9c4" stroke-opacity=".35" stroke-width="2" fill="none"/>';
-    g += '<rect x="' + f1(x - 6) + '" y="' + f1(y + 12) + '" width="12" height="9" fill="#d9b48f"/>';   // the neck
+    g += '<rect x="' + f1(x - 6) + '" y="' + f1(y + 12) + '" width="12" height="9" fill="#d9b48f"/>';
     g += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14" fill="' + p.hair + '"/><path d="M' + f1(x - 13) + ',' + f1(y - 7) + ' A16,16 0 0 1 ' + f1(x + 3) + ',' + f1(y - 16) + '" stroke="#ffe9c4" stroke-opacity=".3" stroke-width="2" fill="none"/>';
-    if (hold > .002) g += '<g opacity="' + Math.min(1, hold * 1.5).toFixed(3) + '">' + minitub(x + 2, y + 34 - 26 * OUT(hold), .95 + .1 * (1 - hold)) + '</g>';
+    if (hold > .002) g += '<g opacity="' + Math.min(1, hold * 1.5).toFixed(3) + '">' + minitub(x + 2, y + 34 - 26 * OUT(hold) - 22 * ((hs || 1) - 1), (.95 + .1 * (1 - hold)) * (hs || 1)) + '</g>';
     return g; }
   // ---------- the scene ----------
   var EL = {};
@@ -1769,6 +1775,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var settleK = function(t0){ var k = t - t0; return k <= 0 ? 0 : -5 * Math.sin(k * 16) * Math.exp(-k * 6); };
     var idlePops = function(id, W, from){ var per = 1.9, off = from + .4 + id * .63; if (t < off) return ''; var n = Math.floor((t - off) / per), t0 = off + n * per; return pk(id, (rnd(id * 31 + n) - .5) * W * .5, t0); };
     var tubs = '';
+    [[.95, 352, 1], [1.25, 438, 2], [1.6, 366, 3], [1.95, 428, 4]].forEach(function(k){ var u = t - k[0]; if (u < 0 || t > 3.6) return; var fy = 520, ly = BASE - 4, dur = .45, y2, xx = k[1] + (k[1] - 395) * .25 * Math.min(1, u / 1.2);
+      if (u < dur) y2 = fy + (ly - fy) * (u / dur) * (u / dur); else { var b = u - dur; y2 = ly - 18 * Math.abs(Math.sin(b * 7)) * Math.exp(-b * 5); }
+      tubs += '<g transform="translate(' + f1(xx) + ',' + f1(y2) + ') rotate(' + Math.round(u * 300 + k[2] * 40) + ')" opacity="' + (1 - IO(P(t, 3.0, 3.6))).toFixed(3) + '"><circle r="5" fill="url(#kern)"/><circle cx="3.2" cy="-2" r="3.6" fill="url(#kern)"/></g>'; });
     var band = ringM > .002 ? '<g opacity="' + Math.min(1, ringM * 1.3).toFixed(3) + '"><rect x="' + f1(X.m - 48) + '" y="' + f1(BASE - 170 * .5 - 14 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" width="96" height="38" rx="19" fill="' + RED + '"/><text x="' + f1(X.m) + '" y="' + f1(BASE - 170 * .5 + 10 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="2" fill="' + PILL + '">DECOY</text></g>' : '';
     if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
     if (sk > .002 && dimS > .002) tubs += '<g opacity="' + dimS.toFixed(3) + '" clip-path="url(#ctc)"><g transform="translate(0,' + f1(160 * (1 - sk)) + ')">' + tub(1, X.s, 112 + 8 * (1 - IO(P(t, A.part, A.part + .8))), 134, { t: t, settle: settleK(4.05), fill: fillK(3.9, .7), pop: pk(1, 10, 4.3) + pk(1, 8, A.enough + .1) + pk(1, -16, A.back + .6) + idlePops(1, 112, 4.6) }) + '</g></g>';
@@ -1781,28 +1790,28 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
         '<text x="0" y="-38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="3" fill="#56635f">ADMIT</text><text x="0" y="12" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="52" fill="' + SAFD + '">one</text>' +
         '<text x="0" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13" letter-spacing="2" fill="#56635f">SNACK BAR</text></g></g>'; }
     // people: enter (phase a), hop to b, hop back to c; outlines where someone left
-    var ppl = '', gh = '', y = 648, sc = function(x, sz, inner){ return '<g transform="translate(' + f1(x) + ' ' + (y + 62) + ') scale(' + sz.toFixed(3) + ') translate(' + f1(-x) + ' ' + (-y - 62) + ')">' + inner + '</g>'; };
+    var ppl = '', gh = '', y = 600, sc = function(x, sz, inner){ return '<g transform="translate(' + f1(x) + ' ' + (y + 100) + ') scale(' + sz.toFixed(3) + ') translate(' + f1(-x) + ' ' + (-y - 100) + ')">' + inner + '</g>'; };
     var partK = IO(P(t, A.part, A.part + .8));
     PEOPLE.forEach(function(p, i){ var x, yy = y, hold = 0, ke = i === 0 ? 1 : P(t, enterT(i), enterT(i) + ENTER), enter = ke > 0 ? 1 : 0, ent = 0;
       x = i <= 1 ? mix(p.a, p.b, partK) : p.a; yy = y + 1.6 * Math.sin(t * 1.5 + i * 1.3); x += 1.4 * Math.sin(t * .9 + i * 2.1);   // weight shifts in the holds
-      if (i > 0 && ke < 1) { x = mix(-70, p.a, IO(ke)); yy = y - 8 * Math.abs(Math.sin(Math.PI * ke * 4)); }   // walks in from the left, four steps
+      if (i > 0 && ke < 1) { x = mix(-70, p.a, IO(ke)); yy = y - 5 * Math.abs(Math.sin(Math.PI * ke * 4)); st = ke; }   // walks in from the left, four steps
       var hb = hopT(i, 'b'), hc = hopT(i, 'c'), walks = i >= 2, kb = walks ? P(t, hb, hb + WALK) : 0, kc = walks && p.c !== p.b ? P(t, hc, hc + WALK * .9) : 0;
-      var step = function(k){ return -8 * Math.abs(Math.sin(Math.PI * k * 4)); };   // four steps, a little bounce each
-      if (kb > 0) { x = mix(p.a, p.b, IO(kb)); yy = y + step(kb); }
-      if (kc > 0) { x = mix(p.b, p.c, IO(kc)); yy = y + step(kc); }
+      var step = function(k){ return -5 * Math.abs(Math.sin(Math.PI * k * 4)); }, st = null;   // four steps, a little bounce each
+      if (kb > 0) { x = mix(p.a, p.b, IO(kb)); yy = y + step(kb); if (kb < 1) st = kb; }
+      if (kc > 0) { x = mix(p.b, p.c, IO(kc)); yy = y + step(kc); if (kc < 1) st = kc; }
       // outlines: a dashed outline stays where someone left the small, until they come back (or the loop)
       var go = Math.min(1, kb * 2) * (1 - cl(kc * 3 - 2)) * (1 - IO(P(t, A.loop, A.loop + .3)));
       if (walks && kb > 0 && go > .002) gh += sc(p.a, PS, person(p.a, y, p, 0, go));
       // the path: a low saffron arc behind each walker, fading as they arrive
       [[kb, p.a, p.b], [kc, p.b, p.c]].forEach(function(w){ var k = w[0]; if (!walks || k <= .02 || k >= 1) return; var pts = [];
         for (var q = 0; q <= 14; q++) { var u = q / 14 * k; pts.push(f1(mix(w[1], w[2], IO(u))) + ',' + f1(y + 66 - 26 * Math.sin(Math.PI * u))); }
-        ppl += '<polyline points="' + pts.join(' ') + '" stroke="' + SAF + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="' + (.85 * (1 - cl((k - .75) / .25))).toFixed(3) + '"/>'; });
+        ppl += '<polyline points="' + pts.join(' ').replace(/,([0-9.]+)/g, function(m, v){ return ',' + f1(+v + 38); }) + '" stroke="' + SAF + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="' + (.85 * (1 - cl((k - .75) / .25))).toFixed(3) + '"/>'; });
       // holding a tub: person 0 from frame 0; walkers 4 and 2 pick one up on arriving at the large; 2 puts it down on the walk back
       if (i === 0) hold = OUT(P(t, .15, .6)); else if (p.hold && kb >= 1) hold = OUT(P(t, hb + WALK, hb + WALK + .35)) * (kc > 0 ? 1 - cl(kc * 3) : 1);
       if (t >= A.loop) { var lk = IO(P(t, A.loop, A.loop + .5)); if (i === 0) { x = mix(x, 395, lk); hold = 1; } }
       if (i > 0 && t >= A.loop) enter *= 1 - IO(P(t, A.loop, A.loop + .35));
       var fsc = PS * (i === 0 ? mix(1.25, 1, IO(P(t, 2.35, 3.45))) : 1); if (i === 0 && t >= A.loop) fsc = PS * mix(1, 1.25, IO(P(t, A.loop, A.loop + .55)));   // frame 0: the taker stands closer to camera
-      if (enter > .001) ppl += '<g opacity="' + Math.min(1, enter * 2).toFixed(3) + '">' + sc(x, fsc, person(x, yy, p, hold, 0)) + '</g>'; });
+      if (enter > .001) ppl += '<g opacity="' + Math.min(1, enter * 2).toFixed(3) + '">' + sc(x, fsc, person(x, yy, p, hold, 0, st, i === 0 ? 1 + .55 * IO(P(t, .6, 2.1)) * (1 - IO(P(t, 2.35, 3.2))) : 1)) + '</g>'; });
     // a reach arm at frame 0 (person 0 lifts the tub from the counter): the held tub rises out of the large tub's side
     h += tags.split('<!--BK-->')[0] + tubs + (tags.split('<!--BK-->')[1] || '') + tk + gh + ppl;
     return h; }

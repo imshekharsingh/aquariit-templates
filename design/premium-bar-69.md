@@ -99,3 +99,9 @@ Client, 11 Dec, on the Tech HDMI reel: "I don't find cable like HDMI, I don't se
 - Point 76. The hero object is designed from the first frame: real form (round or solid shading, a highlight that moves, a contact shadow), real material (metal, rubber, braid, paper), never a flat shape lying on the screen.
 - Point 77. The hero object is alive: it enters or lifts (0-1 s), turns or drifts in holds (yaw, parallax), and reacts to the voice. At least one beat shows it big (50%+ of the width).
 - Point 78. The review judges the OBJECT first, before text, layout and checks: "Would a stranger name this object from one frame?" A no is a hold, whatever else passes.
+
+## Added 11 Dec (client: alive by default)
+Client, 11 Dec: "the detailing is an initial miss; objects moving, changing, edges glowing and things coming alive should be default in all cases", and "start from the level of the web reel we made premium yesterday (65-lazy-v3), never from a state we already covered." (The anchor: design/anchor-lazy-v3.md.) These are scored like every other point and never shrunk (ground rule 0). Kit: scripts/kit/alive.js (design/premium-kit.md section 8); checks: scripts/qa/alive.py.
+- Point 79. Every object flows in from something on screen, with overshoot and settle: it never pops or fades in. (An object that appears with no travel fails; the kit's `PA.flowIn`, and `PA.problems()` in the scene.)
+- Point 80. The active object visibly reacts (moves or lights, an edge light is allowed) on its word, within 0.3 s of the key word, and each object reacts within 2 frames as the cause reaches it. No glow over text or outlines.
+- Point 81. No hold is still: something is alive in every beat, and no hero region stays still for more than about 1.5 s (ALIVE HOLD LIFE).

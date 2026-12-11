@@ -1,8 +1,8 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #2 in the app (CI run 48752849998, DRAFT: PASS 7871050e); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
-NEXT: owner chat grades draft #2, the client reacts, the owner chat starts the critic and dispatches the one render.
+STEP: owner chat graded draft #2 62/78 (gut 7/10); its 3 fixes applied; draft #3 dispatched before the client reacts (owner chat 11 Dec).
+NEXT: draft #3 into the app, message the owner chat, STOP.
 TRIED AND REJECTED: voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: #2
@@ -17,6 +17,7 @@ CURRENT DRAFT: #2
 - 7. GRADE D1 (owner chat, 55/78): the proof moment: at "it makes the large look cheap" the camera goes down to the crowd and the people are SEEN walking from the small to the large (a short walk with a bounce), 2-3 holding tubs.
 - 8. GRADE D1: people about 3x bigger (area) in the wide shots; one more framing change between 3 and 11 s (a push to the tags so $6.50 vs $7 and +50¢ read big).
 - CLIENT D1: every object flows in with motion from something on screen, nothing just appears; something is alive in every hold (client draft #1, 11 Dec: "Object is not flowing in. I see the motion missing").
+- 10. GRADE D2 (owner chat, 62/78): the people are the proof: full figures in front of the counter, never covered by the caption at 12-15 s, the biggest moving thing at the shift; after the take the large is lifted toward camera with a slow push in and kernels spill and bounce on the counter; one more framing change between 3 and 11 s.
 - 9. GRADE D1: ending: after the ticket, at least two people walk back to the small on "choose again"; the loop moves the tubs instead of fading them.
 
 ## SCOUT (builder, 11 Dec)
@@ -75,3 +76,10 @@ CLIENT NOTES / LOCKED: 10 of 10 hold (builder's own check; the reviewer confirms
 Draft #2 (CI run 48752849998, branch claude/c3-popcorn-decoy-d2): DRAFT: PASS 7871050e. PACE 2.68 words/s, ENDING 17.2 s (1.4 s tail), FILL 93 %, ELEMENTS longest gap 2.1 s; WARN LICENCE, FLICKER (camera moves), N4. "draft #2 of showreel-c3-popcorn-decoy is in the app".
 The run's artifact could not be downloaded here (the storage host was refused by this session's network), so review/c3/showreel-c3-popcorn-decoy.draft.md is not yet updated to 7871050e. The 3 fps sheet review/c3/showreel-c3-popcorn-decoy.d2-3fps.jpg and key stills d2-key-0.5.jpg / d2-key-13.jpg (1080 x 1920) are LOCAL renders of the same scene on simulated voice timing (about 0.3 s off the real voice), not frames of the CI MP4.
 Builder's own read (not a grade): every object enters with motion; weakest: during the tags push (about 9-10.3 s) the people row sits behind the caption pill at the bottom; the opening close-up after the take (0.6-2.3 s) moves only by the dome breathing, the tag swing and a kernel pop.
+
+## Grade D2 fixes (builder, 11 Dec)
+1. People are full figures seen from behind (head, torso, two legs with shoes, feet at y 700 world), 1.55x, standing in front of the counter; legs swing when they walk; the crowd framing at the shift is 0.97x centred y 466 so every foot sits above the caption pill (feet about y 707 css, pill top 738) and the tags clear the headline.
+2. 0.6-2.3 s: the camera pushes in slowly (1.15 -> 1.3) on the taker while the tub in hand grows 1.55x toward camera; four kernels spill, fall to the counter and bounce, then clear as the camera pulls back.
+3. Framing change 3.3-4.5 s: a pan and push toward the small (0.98x) as it rises and the first people walk in.
+Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (no FAIL).
+Draft #2's draft.md (7871050e) could not be fetched: the artifact storage host is refused by this session's network (twice); the next draft's draft.md supersedes it.
