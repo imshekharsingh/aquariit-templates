@@ -3687,3 +3687,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - owner chat hand-over at 19:00 IST (session_01YGjqKKCncDTZaYfXzTnxw4, context 237k)
 - owner-handover-current.md section 0 NOW: client rules (Sonnet builders, Opus only for grading/review, no polling, hand over at 150k, one contact sheet per grade, questions in Needs you), live builders and next steps.
+
+## 11 Dec 2026 - Turns Out last-step draft #8 in the app (builder, new account; owner chat now session_01YGjqKJrjMBgCLrV8wBFRq4)
+- Draft #5 colours (CLIENT D7) + the critic's two motion fixes: the figure never above screen y 27 % or left of x 3 % (soft mask through the camera), one-group fade (no doubled shoe). DRAFT: PASS 53dcf7b1, run 48792395021, in the app as #8.
