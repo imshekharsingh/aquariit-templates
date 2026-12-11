@@ -135,7 +135,6 @@ CRITIC: NOT READY (v2) showreel-c3-last-step final MP4 (run 48697826763): pictur
 ## Builder: critic final v2 fix (11 Dec, for a render 3 if the client says yes)
 The bed dips 14 dB under the last word (bed.dips [see - 0.12 s, see end + 0.08 s], the mixer's existing dip, 60 ms ramps); the done chord lands 80 ms after "see" ends (it was keyed to the word end minus the lead). Picture unchanged.
 Proof on render 2's own voice (local scripts/showreel/sound.py with the render's narration.wav and words.json; synthesized samples, no cue in that window): over 17.40-17.65 s the mix is within 0.4 dB of the voice in every band (low / mid / high -0.1 / -0.4 / -0.3 dB) and everything else sits 13.4 / 13.5 / 29.3 dB under it. The same method on the render-2 MP4 gives +4.1 / +4.4 / +3.1 dB (the critic measured +5 / +3 / +1).
-PREFLIGHT-ALL: PASS d9a8d38b (showreel-c3-last-step, 24 s)
 Draft 7 (CI run 48701077173): DRAFT: PASS d9a8d38b = PREFLIGHT-ALL PASS d9a8d38b; pauses 1.10 / 1.40 / 1.04 / 1.12 s; no FAIL.
 render 3: client standing yes on Turns Out cost, owner chat 11 Dec
 
@@ -147,3 +146,4 @@ FLOOR: 11 of 11. FIRST SECOND (A7): 6 of 7 (item 4 no; items 1-3 yes). LOCKED: 1
 Scores (critic, 11 Dec, v3): PREMIUM animation 7.5 / cleanliness 7.5 / premium 7.5 out of 10 (t 0.45-0.62 drop and wobble, 9.45-9.80 wipe, 13.6 the 55 mm close-up, 15.27-16.70 walk, 17.8 half-and-half, seamless loop), COMPOSITION 8/10 (t 0.5, 9.9, 13.6, 17.8). What keeps it from 8: the one number "55 mm" is a label rather than the biggest thing on the plate, and the strips light by recolour rather than a physical change (for the next Turns Out reel, not a fix here).
 The point the client is most likely to react to: the walk at 0.21 s a step is quick at phone size; it reads, but it is the fastest move in the reel.
 CRITIC: READY (v3) showreel-c3-last-step final MP4 (run 48702104875, Draft 7 d9a8d38b): FLOOR 11 of 11, LOCKED 14 of 14, A7 6 of 7, PREMIUM 7.5/7.5/7.5, COMPOSITION 8; picture unchanged from render 2 (no caption overlap, wipe 0.37 s, loop 0.67, park x 49.6 % 1.23 s, flash 48 px); -13.9 LUFS / -2.5 dBTP; last word "see" clear of the bed (bed about 15 dB down, rest -5 / -4 dB under the voice like clean words), ends 1.35 s before the end
+PREFLIGHT-ALL: PASS 4f8809d2 (showreel-c3-last-step, 38 s)

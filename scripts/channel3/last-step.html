@@ -95,7 +95,7 @@ body:not(.ctx) #topband{display:none}
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="ctx" class="a"><div id="front" class="a"></div></div>
-  <div id="subj" data-subject style="position:absolute;left:34px;top:376px;width:473px;height:304px"></div>
+  <div id="subj" data-subject style="position:absolute;left:34px;top:376px;width:473px;height:280px"></div>
   <svg id="stair" viewBox="0 0 540 960"></svg>
   <svg id="ov" class="a" viewBox="0 0 540 960"></svg>
   <div id="qm" class="qm">?</div>
@@ -1620,7 +1620,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function quadFront(x0, x1, z0, z1, d){ return [p3(x0, z0, d), p3(x1, z0, d), p3(x1, z1, d), p3(x0, z1, d)]; }   // a face looking at us
   var TR = []; for (var i = 0; i < N; i++) TR.push({ x0: i === 0 ? LAND : i * G, x1: (i + 1) * G, z: (N - i) * R });   // treads, top to bottom; nosing at x1
   // stone greys, all within 2 % of each other (the fault: no edge reads); the plaster wall is the light material (F7)
-  var C = { tread: '#a59d8f', riser: '#a1998b', floor: '#a39b8d', front: '#7c7e79', slab: '#4f5a5a', slabR: '#44504f', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
+  var C = { tread: '#b3a283', riser: '#af9e80', floor: '#b1a082', front: '#7c7e79', slab: '#34555a', slabR: '#2b484c', wall: '#d8d2c5', wallS: '#bdb6a8', cap: '#e8e2d5' };
   // ---------- voice anchors ----------
   function at(w, n){ var v = V.at(w, n); return v > 90 ? null : v; }
   function anchors(words){
@@ -1748,18 +1748,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<linearGradient id="wallg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ddd1"/><stop offset="1" stop-color="#c9c2b4"/></linearGradient>' +
       '<linearGradient id="stripT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a243"/><stop offset=".7" stop-color="' + SAF + '"/><stop offset="1" stop-color="' + SAFL + '"/></linearGradient>' +
       '<linearGradient id="stripR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + SAF + '"/><stop offset="1" stop-color="#c8913a"/></linearGradient>' +
-      '<linearGradient id="frontg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8584"/><stop offset="1" stop-color="#5d6868"/></linearGradient>' +
+      '<linearGradient id="frontg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a7c80"/><stop offset="1" stop-color="#3d5d62"/></linearGradient>' +
       '<linearGradient id="treadg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8d8f8a"/><stop offset="1" stop-color="#878984"/></linearGradient>' +
       '<filter id="fs" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>' +
       '<linearGradient id="keyw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3b6" stop-opacity=".42"/><stop offset=".6" stop-color="#ffe3b6" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="coolw" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#1d3f47" stop-opacity="0"/><stop offset="1" stop-color="#1d3f47" stop-opacity=".34"/></linearGradient>' +
-      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a47"/><stop offset=".18" stop-color="#2a3a38"/><stop offset=".6" stop-color="#1f3533"/><stop offset="1" stop-color="#172b2b"/></linearGradient>' +
+      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36504d"/><stop offset=".14" stop-color="#1a3130"/><stop offset=".36" stop-color="#091a1b"/><stop offset="1" stop-color="#041011"/></linearGradient>' +
       '<linearGradient id="swp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3ad4b" stop-opacity="0"/><stop offset=".5" stop-color="#e9ce94" stop-opacity=".5"/><stop offset="1" stop-color="#e3ad4b" stop-opacity="0"/></linearGradient>' +
       '<filter id="sb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>' +
       '<clipPath id="fixclip"><rect x="-200" y="0" width="' + f1(Math.max(0, lineX + 200)) + '" height="960"/></clipPath></defs>';
     // the back layer: a drafting sheet under the model (a 22 px grid, a ruler edge), slightly turned, with its own soft shadow; it breathes 1 px
     var sg = '<g transform="rotate(-1.4 270 480) translate(' + f1((CAM[0] - 270) * .32) + ' ' + f1(Math.sin(life * .6) * .8 + (CAM[1] - 526) * .2) + ')">' + '<rect x="-14" y="346" width="568" height="392" rx="6" fill="#000" opacity=".35" filter="url(#sb)"/>' +
-      '<rect x="-20" y="336" width="580" height="392" rx="5" fill="#1a2f2e"/>', gl = '';
+      '<rect x="-20" y="336" width="580" height="392" rx="5" fill="#11272a"/>', gl = '';
     for (var gx = -20 + 22; gx < 560; gx += 22) gl += 'M' + gx + ' 336 V728 ';
     for (var gy = 336 + 22; gy < 728; gy += 22) gl += 'M-20 ' + gy + ' H560 ';
     sg += '<path d="' + gl + '" stroke="#f5eee0" stroke-width="1.6" opacity=".13"/>';
@@ -1804,7 +1804,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // stone grain: fixed specks on every tread, the floor and the risers (they settle in during the build)
     var gr = ''; for (var q = 0; q < 140; q++) { var ti = q % (N + 1), sx, sz, sd = 8 + rnd(q + 3) * (W - 16), rr = .7 + rnd(q + 9) * .7;
       if (ti < N) { var s2 = TR[ti]; sx = s2.x0 + 3 + rnd(q + 1) * (s2.x1 - s2.x0 - 6); sz = s2.z; } else { sx = N * G + 4 + rnd(q + 1) * (FLX - N * G - 8); sz = 0; }
-      var gp = p3(sx, sz, sd); gr += '<circle cx="' + f1(gp[0]) + '" cy="' + f1(gp[1]) + '" r="' + rr.toFixed(2) + '" fill="' + (q % 3 ? '#8a8275' : '#c2baab') + '"/>'; }
+      var gp = p3(sx, sz, sd); gr += '<circle cx="' + f1(gp[0]) + '" cy="' + f1(gp[1]) + '" r="' + rr.toFixed(2) + '" fill="' + (q % 3 ? '#968566' : '#cdbd9c') + '"/>'; }
     h += '<g opacity="' + (.55 * bg).toFixed(3) + '">' + gr + '</g>';
     // the front cut face (the model's section): the stair profile, the slab, two strata lines
     var fr = [p3(LAND, -SLAB, 0), p3(FLX, -SLAB, 0), p3(FLX, 0, 0), p3(N * G, 0, 0)];
@@ -1914,6 +1914,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     if (t >= A.loop - .2) dx = -62 * IO(P(t, A.loop - .2, A.loop + .35));
     // a second, slower drift across the English framing (line 3), handed over from the dolly and into the push
     var d2 = mix(-30, 30, P(t, A.english - .3, A.push + 1)) * IO(P(t, A.english - .3, A.english + .5)) * (1 - IO(P(t, A.push, A.push + 1)));
+    // the close hold on 55 mm keeps creeping in (about 7 %) and along the nosing, released on the pull
+    var kc = P(t, A.push + 1.1, A.pull) * (1 - IO(P(t, A.pull, A.pull + .9)));
+    c[2] *= 1 + .07 * kc; c[0] += 16 * kc; c[1] -= 6 * kc;
     c[0] += dx + d2; c[1] += dx * .32; return c; }
   // rescue: the swatches are BIG (90 css px = 180 px at 1080 each), side by side mid-frame, in screen space; they fly out of the stair and the floor
   var SWH = '';
