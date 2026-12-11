@@ -3437,3 +3437,17 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   rise (1 px snap = jump); a 2 frame light change is a jump on a quiet frame; a thin line moving more than its width a frame flags A-B-A.
 - TEXT CLEAR is flaky on fine rib texture (5 of 14 identical runs passed): owner chat waiver 0.25-6.0 s, todo P1 for the checker; the critic checks 0-6 s
   by eye on the final. FLOW for tech needs 55 %+: a continuing slow push plus a 12 / 7 css drift on ground and dust (58 %).
+
+## 11 Dec 2026 - c3 last-step: rescue pass, builder (picture only; voice.at, pauses, script, palette, hook text kept)
+- Owner chat scored the v3 render 6/10 at 3 fps ("plays like a slide"). Changes in scripts/channel3/last-step.html: the stairs fill the frame (camera
+  scale 1.14 on the old framing, base at about 72 %), a floor plane with falloff and joints runs from the base to the frame's foot; a lateral dolly
+  (about 3 % of the frame a second) from frame 0 to "English" with parallax on the wall grid, then a slower drift to the push; the misstep replays once
+  (drop near 4.5 s, ends on a wobble); BIG swatches (90 css px each) side by side on a dark panel in screen space; a heavy dashed terracotta outline
+  along the whole last nosing on "no edge" (the small tag is gone); one headline slot, one line at a time (Grey on grey. / No edge. / the England
+  card at 22 px / Contrast. / 55 mm with a leader to the one dimension line on the strip / Add one.), the hook leaves as the camera pushes in;
+  warm key and cool shadow overlays on the model (tread, riser, floor still within 2 % of each other); the caption chunk holds whole to half a frame
+  before the next (no empty pill frames, the swap falls between render sub-frames); the red line no longer holds at 50 %: a soft saffron sweep
+  lights each strip once (its cue is a shimmer, not the pencil scratch); the ending gets its own wider framing.
+- Local checks: stills.mjs SAFE ZONE / OVERLAP / BAND / HOOK / TEXT FIT / EMPTY / STATIC all ok; HARMONY PASS (H4 0.62); 1.0 s life metric min 4.46;
+  MP4 frame scan: no empty pill, no A-B-A flash, loop diff 1.1. ELEMENT SOUND 0 % as on the approved version (unchanged).
+- Second pass (69-point bar): dolly eased (0.56x-1.44x, never stopped), new marks on one 2.4 weight. Sheet review/c3/showreel-c3-last-step.rescue-sheet.jpg, silent cut review/c3/showreel-c3-last-step.rescue-silent.mp4. Waiting for the owner chat's score.

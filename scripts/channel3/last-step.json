@@ -69,21 +69,31 @@
  "qa": {
   "edges_ok": [
    {
-    "from": 11.3,
-    "to": 14.3,
+    "from": 0,
+    "to": 19.25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "rescue 11 Dec: the staircase spans the full frame width by design and the flight bleeds off the side edges (owner chat accepted point 22 on 11 Dec)"
+   },
+   {
+    "from": 11.0,
+    "to": 15.8,
     "sides": [
      "left",
      "top",
-     "bottom"
+     "bottom",
+     "right"
     ],
-    "why": "the camera is in close (1.75) on the last nosing for the 55 mm marks: the model runs past the frame by design"
+    "why": "the camera is in close (about 3.1x) on one nosing for the 55 mm dimension line (owner chat fold 1, 11 Dec): the model runs past the frame by design"
    }
   ],
   "subject": [
    34,
-   358,
+   376,
    507,
-   722
+   680
   ],
   "textclear_ok": [
    [
