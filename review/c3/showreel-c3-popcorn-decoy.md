@@ -1,11 +1,11 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: client Not yet on draft #4 and #5 (past the 2 Not-yet limit); NO build; owner chat asks the client to rethink or drop Sunday's reel (11 Dec).
-NEXT: the client's call (rethink with the cleaner plan below, or drop); nothing is built until then.
-TRIED AND REJECTED: a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
+STEP: draft #7 in the app (CI run 48776676339, DRAFT: PASS 9a1d826b); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
+NEXT: owner chat grades draft #7 and commits its draft.md 9a1d826b; the client reacts; critic; the one render.
+TRIED AND REJECTED: a blank white card over the medium (owner chat draft #6: a drawn sign instead) | a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
-CURRENT DRAFT: #5
+CURRENT DRAFT: #7
 - DRAFT #4 (2026-12-11): Not yet: Colour combination, unnecessary elements seem to fill the screen, not a cleaner and premium approach yet
 - DRAFT #5 (2026-12-11): Not yet: Not clean enough so finish is not right yet, what's with the hand so big. What's popcorn doing next to people?
 - DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
@@ -104,3 +104,17 @@ Draft #5 (CI run 48758016969, branch claude/c3-popcorn-decoy-d5): DRAFT: PASS 01
 3. Hands at natural scale: no lifted tub and no held tubs at all; the story is told by where people stand, so no hands are drawn (no oversized mittens, no arms).
 4. Popcorn has one place: inside the three tubs as their fill (rising once as each tub arrives); no kernels popping out, spilling or floating near people.
 5. Story beats, one change each: two tubs, people line up at the small; the medium slides out of the large and its price drops in; DECOY stamps; people step along to the large; the medium is covered by a plain card and two step back; the camera only pushes once (on the prices) and returns for the loop.
+
+## Clean rebuild (builder, 11 Dec; owner chat GO, cap +$15; from the cleaner plan)
+Removed: wall seams, marquee bulbs, +50c bracket, ticket text (a plain cream card now covers the medium), dashed outlines, saffron paths, every loose or spilled kernel and pop, the lift, every held tub, arms and hands, the glow, the small's ring and tick, one person (4 now). Kept: three tubs (fill once as each arrives, settle), three tags swinging on the rail, DECOY on the medium, one row of 4 people in one muted sage-grey family (1.4x, small gaps), one push on the prices.
+Cause -> travel -> reaction on every line (quiet, not static): 1 a person walks up to the large -> the $7 tag lights saffron; 2 three people walk in to the small -> the $3 tag lights, the large's goes out; 3 the large pushes the medium out -> it slides and settles, fills, its tag drops and swings; 4 DECOY stamps -> three people walk to the large -> the $7 tag lights, the $3 goes out; 5 a plain card rises over the medium -> two walk back -> the $3 lights again.
+Saffron only on the chosen tag (and the hook keyword and caption key words); terracotta only on DECOY, the medium's ring and "decoy". Two slim side curtains in the ground's spruce frame the counter (they also give FILL its edge-to-edge picture without clutter).
+Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (FILL 100 %, HARMONY PASS, no FAIL). Key stills clean-key-1.6.jpg, clean-key-14.2.jpg.
+LOCKED: lines 7-12 (the grade fixes that asked for the walk proof, the lift, arms and held tubs) are superseded by CLIENT D4 / D5 and the owner chat's GO on the cleaner plan; the walk proof (people walk small -> large) and full figures above the caption stay.
+
+## Draft #6 grade fixes (builder, 11 Dec)
+1. People 2.0x (from 1.4x; a full 2x of 1.4 does not fit one row with gaps across the frame), feet lower so the row steps forward into the lower third, groups re-spaced 80 px (gaps kept); DECOY moved up near the medium's rim and the cover sign raised, so both read above the heads.
+2. Opening: the large's popcorn fills from frame 0 (0-0.9 s); the first person walks in from the right from frame 0 (0-1.1 s), the $7 tag lights on arrival (1.0 s); a slow push 0.9-2.3 s; nothing holds still for 1.5 s.
+3. The cover: a cream sign with a hand-drawn terracotta border and "sold out" hand-lettered (Instrument Serif italic, tilted), rising out of the counter in front of the medium.
+Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (no FAIL). Key stills d7-key-0.6.jpg, d7-key-14.jpg.
+Draft #7 (CI run 48776676339, branch claude/c3-popcorn-decoy-d7): DRAFT: PASS 9a1d826b. PACE 2.68 words/s, HARMONY PASS (H4 0.78), FILL 100 %, ELEMENTS longest gap 2.0 s; WARN LICENCE, FLICKER (camera moves), SCRIPT, N4. "draft #7 of showreel-c3-popcorn-decoy is in the app" (push waits for the grade).

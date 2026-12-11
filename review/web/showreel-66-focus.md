@@ -3,12 +3,12 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft #3 in the app (run 48770195115, PASS 62c8dfca; postOn 2026-12-12, hidden), CLIENT D2 applied. Builder stopped (2nd Not yet round).
-NEXT: owner chat: grade draft #3, client reacts; N14 +9.1 dB on the effect-only measure (#3170) needs a decision (waiver or a sound pass by another session); the TEXT CLEAR corner noise before the render.
+STEP: draft #4 in the app, graded 65/81 (gut 7/10) and sent back by the owner chat: the hand, ending and stillness are fixed, but at phone size the card and code still sit small in the upper half. The reel is past its $45 approval: builder stopped.
+NEXT: client: react to draft #4 in the app; no more work before that. If it goes on: a bigger hero (card and code at 85 %+ of the width, a 1-line headline to free the top) is the remaining fix, plus N14.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 - DRAFT #2 (11 Dec, Feedback #13): Not yet: Fix flickers / What's wrong with fonts and the finish at the edges? / Detailing on the elements? They should be drawn and come alive as we move through the video, that kind of detailing is missing. / Animation needs good improvement here
-CURRENT DRAFT: #3
+CURRENT DRAFT: #4
 ## LOCKED
 - 1. Script (owner chat OK 11 Dec; draft 4 wording OK 11 Dec 09:31 UTC: line 2 shorter, "Now" opens line 5): "Tap any button, and a ring sticks around it. The ring shows when the button has focus, and taps give focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Now taps stay clean, and Tab gets the ring."
 - 2. Hero: the big sand "Add to bag" button with its stuck ring, problem visible on frame 0 (owner chat 11 Dec).
@@ -53,6 +53,27 @@ DRAFT: PASS e23dda71: PACE 2.60 words/s (3.36 / 3.87 / 3.60 / 3.42 / 4.02), ENDI
 ## Draft #3 (builder, 11 Dec, run 48770195115, branch claude/web-66-focus-d3-n14, on main with #3170)
 DRAFT: PASS 62c8dfca: PACE 2.60 (3.36 / 3.85 / 3.57 / 3.42 / 3.98), ENDING 2.9 s, LOUD -14.0 LUFS, SOUND, HARMONY (H4 0.80), BULK (25 px), POP (no element arrives in 2 frames), CALM, DEAD, EDGES, MUTE 9.7 %, SPREAD 2 %, VARIETY. WARN: FLICKER 3.77 s (8.1), 4.17 (4.9), 7.07 (6.2), 15.53 (7.4) (draft #2 peaks 29-74 gone); N14 +9.1 dB on effect hits only (rule 6.5); N4, N5 0.10 ticks/s (ticks muted), HUE (waived), FOCUS. The first run (48769892129, without #3170) was cancelled before it finished and never reached the app.
 SCRIPT: TIMED 11 Dec 43 words, 16.5 s, 2.60 w/s; last word 2.9 s before the end; protected: ring, focus, lost, visible, clean, and the last word "ring" (Voice check runs 48754040490, 48754463864).
+
+## Next plan (after draft #3; owner chat grade 63/81, gut 6.5/10; written by the builder, not built)
+Keep: script, voice.at and pace (PACE 2.60), the draw-on detail (outline, seed growth with overshoot, typed labels), the row story (the ? hops, then the blue ring walks it), the SOFTEN workaround.
+1. Lower half and hero size: the reel lives in the top half (headline 125-290, card 300-600) with dark space below. Move the caption band and the action down: the card centred at 60-70 % of the width with its centre near 46 % of the height; the code card above it, in place of part of the headline (headline one line, 72 px); the key and the row under the card, down to about y 780 (the safe-zone limit 785), with the caption pill moved into the card gap or over the ground at y 800-840 if the template allows (check the BAND and SAFE ZONE rules first). Target SPREAD under 2 % and no frame with more than 25 % empty below the card.
+2. The last 7 s (Tab ring) barely change: give the payoff three beats of 1.5-2 s: (a) the tap, no ring, the button settles clean; (b) Tab x3, the ring walks Buy -> Save -> Share, each button lifts and lights, and the code line ":focus-visible" pulses on each press; (c) the ring comes home to Add to bag with a light sweep, the RING STUCK count flips to 0 in blue, a slow 6 % push-in to the loop.
+3. The finger: draw a hand (a mitten with a thumb, design/builder-brief "Hands"), not a stick cut by the frame edge: the wrist enters from the bottom-right corner at an angle and the whole hand is in frame at the tap; the arm leaves the frame through the bottom edge, never the side.
+4. Flicker WARNs 3.77 (8.1), 4.17 (4.9), 7.07 (6.2), 15.53 (7.4): 3.77 and 4.17 are the code card's growth (overshoot frames on a big translucent body: slower 0.9 s, a smaller overshoot c1 0.8); 7.07 and 15.53 are thin rims or the outline settle: check with the local 30 fps capture (scratch tools: Playwright seek at i/30, the output-qa A-B-A tile test).
+5. A 1.7 s still hero: find it on the 3 fps sheet (likely 11.5-13.2 s while the code is retyped): give the card a slow tilt or a light sweep across the button on "visible", and the row a breathing lift.
+6. N14 +9.1 dB on effect hits only (#3170): a sound pass by the sound designer (fewer, softer impacts; the touch and resolve cues are the loud ones), or the client's waiver.
+Estimate: 1-2 drafts, about $12-18 for a fresh builder.
+
+## Draft #4 build (builder, 11 Dec; the next plan)
+- Layout: the card is centred lower from line 3 (camera y 515), the key and the row sit at y 618-714 just above the band (the bottom quarter is the caption band and the Instagram UI area on the floor reel too); the code card tracks the card and covers its whole top row (no clipped "Size: Medium" or mug under it).
+- Payoff in 3 beats: (a) the clean tap with a light sweep across the button; (b) three Tab presses 0.55 s apart, the ring walks Buy -> Save -> Share, each button lifts, "-visible" pulses in the code on each press; (c) the ring leaves Share and traces home round Add to bag in blue with a sweep and a breathing glow, then the slow push to the loop.
+- The hand: a mitten hand with a thumb (index finger pointing) enters from the bottom-right corner, its wrist below the stage edge; it hovers between the first two taps; hidden, it is parked below the stage.
+- Flicker (local 30 fps, output-qa A-B-A): 3.77 (6.4), 17.93 (4.8), 17.97 s (4.5); the code card grows over 0.9 s with a smaller overshoot. Still: the longest run with no change is 0.63 s (was 1.6 s at line 3: the camera leans toward the row while the "?" hops).
+- N14 sound pass: impacts (touch, hit, pop, snap, resolve, swell, whoosh, blip) about 5 dB lower; moves and swishes kept.
+- Draft #4 first run 48774973843: FAIL 85230eef EDGES (the hand's palm on the right 2 % border 0.0-1.4 s, up to 16 % of the side); everything else PASS or report-only (PACE 2.60, POP, CALM, DEAD, LOUD, SOUND, BULK 65 px; FLICKER 3.77 s 5.5, 18.00 s 5.3; N14 +9.4 dB). Fix: tap point 32 px left, the hand nearly upright (-8 deg) and travelling mostly vertically; the meter's counts moved left of the hand. Local: right border 0 % in every sampled frame.
+
+## Draft #4 (builder, 11 Dec, run 48776520961, branch claude/web-66-focus-d4-edges)
+DRAFT: PASS 822b2bd0: PACE 2.60, EDGES, POP, DEAD, BULK 82 px, and the rest. WARN: FLICKER 3.77 (5.4), 5.87-5.93 (5.6), 18.00 s (5.3); N14 +9.4 dB (impacts 5 dB lower did not move it); N4, N5, HUE (waived), FOCUS. In the app: "draft #4 of showreel-66-focus is in the app".
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
