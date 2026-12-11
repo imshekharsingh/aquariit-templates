@@ -73,7 +73,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #hl div{position:absolute;left:0;top:0;width:480px;text-align:left;color:#f2eee6;white-space:nowrap}
 #hl s{display:block;text-decoration:none;font:700 58px/66px var(--f);letter-spacing:-.04em}
 #hl u{display:block;text-decoration:none;font:800 94px/100px var(--f);letter-spacing:-.05em}
+<<<<<<< HEAD
 #hl r{color:#c88f7d}#hl b{font-weight:800;color:#5d98f0}
+=======
+#hl r{color:#c88f7d}#hl b{font-weight:800;color:#6fa2e8}
+>>>>>>> origin/claude/web-66-focus-d8
 #band{left:0;top:720px;width:540px;height:72px;z-index:9;background:linear-gradient(180deg,#151920 0,#11141a 100%);box-shadow:0 -1px 0 rgba(242,238,230,.07),0 -18px 26px -12px rgba(0,0,0,.75),0 1px 0 rgba(0,0,0,.5)}
 #foot{left:0;top:792px;width:540px;height:168px;z-index:9;pointer-events:none;background:linear-gradient(180deg,#0b0d12,#06070a)}
 #cap{left:28px;top:737px;max-width:484px;z-index:10;padding-top:4px;padding-bottom:9px}
@@ -1308,8 +1312,8 @@ var PF = (function(){
   var CARD = { x: 38, y: 318 }, STOP = [{ x: 28, y: 28, w: 150, h: 150, r: 22 }, { x: 200, y: 136, w: 236, h: 48, r: 16 }, { x: 28, y: 208, w: 408, h: 124, r: 62 }];
   var QAT = [[24, 166], [436, 186], [440, 214]];   // where the "?" sits on each stop (its top right corner)
   var BTN = STOP[2], TAPW = [446, 580], TAPB = [380, 62];   // draft #4 EDGES: the hand's palm stays inside the frame             // the finger's point on the button (world)
-  var CODE = { x: 38, y: 300, w: 464, h: 150, r: 24 }, CHIP = { x: 34, y: 606, w: 232, h: 72, r: 18 }, KEY = { x: 30, y: 618, w: 108, h: 96, r: 24 };
-  var ROW = [{ x: 152, y: 630, w: 96, h: 74, r: 37 }, { x: 260, y: 630, w: 96, h: 74, r: 37 }, { x: 368, y: 630, w: 96, h: 74, r: 37 }];   // draft #1 sent back: the lower half holds the Tab key and a row of 3 buttons
+  var CODE = { x: 38, y: 300, w: 464, h: 150, r: 24 }, CHIP = { x: 34, y: 606, w: 232, h: 72, r: 18 }, KEY = { x: 30, y: 624, w: 108, h: 96, r: 24 };
+  var ROW = [{ x: 152, y: 638, w: 96, h: 74, r: 37 }, { x: 260, y: 638, w: 96, h: 74, r: 37 }, { x: 368, y: 638, w: 96, h: 74, r: 37 }];   // draft #1 sent back: the lower half holds the Tab key and a row of 3 buttons
   var HL = [
     '<s>Why the</s><u><r>ring?</r></u>',
     '<s>Tap gives</s><u><r>focus.</r></u>',
@@ -1326,11 +1330,19 @@ var PF = (function(){
     var z = mix(1.0, 1.02, P(t, 0, A.s1))   /* client D2 (edges): 1.07 put the card's edge 4.5 px from the meter digits */, cy = pin(z), c = { x: 270, y: cy, z: z }, k;
     k = IO(P(t, A.s1 - .1, A.s1 + .7)); c = { x: 270, y: mix(c.y, 490, k), z: mix(c.z, 1.0, k) };   // client D2 (edges): 8 px higher so the card's edge clears the meter digits (TEXT CLEAR 3.5-4.25 s)
     k = IO(P(t, A.focus1 - .3, A.focus1 + .5)); c = { x: 270, y: c.y, z: mix(c.z, 1.10, k) };   // line 2: a real push into the code on "focus" (the meter has left by then; 94 % wide at most)
+<<<<<<< HEAD
     k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 520, k), z: mix(c.z, .88, k) };   // line 3: pull back to the key and the row   // draft #3 sent back: the card centred lower
     k = IO(P(t, A.row + .2, A.s3)); c = { x: 270, y: c.y + 16 * k * (1 - IO(P(t, A.s3, A.s3 + .8))), z: c.z * (1 + .035 * k * (1 - IO(P(t, A.s3, A.s3 + .8)))) };   // the 1.6 s still at line 3: the camera leans toward the row
     k = P(t, A.vis - .5, A.vis + .3); c = { x: 270, y: c.y, z: c.z * (1 + .15 * IO(k)) };   // line 4: a real push into the code on "visible" (0.88 to 1.0)
     k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .88, k) };
     k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .03 * k;
+=======
+    k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 520, k), z: mix(c.z, .86, k) };   // line 3: pull back to the key and the row   // draft #3 sent back: the card centred lower
+    k = IO(P(t, A.row + .2, A.s3)); c = { x: 270, y: c.y + 16 * k * (1 - IO(P(t, A.s3, A.s3 + .8))), z: c.z };   // the 1.6 s still at line 3: the camera leans toward the row
+    
+    k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .86, k) };
+    k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1;   // no creep: the button's ring stays 16 px+ above the key and the row
+>>>>>>> origin/claude/web-66-focus-d8
     k = IO(P(t, A.loop, DUR)); var z0 = 1.0; c = { x: 270, y: mix(c.y, pin(z0), k), z: mix(c.z, z0, k) };
     c.x += 4.5 * cyc(t, 2); c.y += 4 * cyc(t, 3, 1); c.z *= 1 + .008 * cyc(t, 4, 2);   // a slow sway that never stops (dead runs), periodic over the reel
     if ((318 - c.y) * c.z + 484 < 312) c.y = pin(c.z);   // the card's top never runs under the headline
@@ -1549,7 +1561,11 @@ var PF = (function(){
     var cur = hi === HLT.length - 1 ? 0 : hi, prev = hi === 0 ? -1 : (hi - 1 === HLT.length - 2 ? 4 : hi - 1), ts0 = HLT[hi];
     if (hi === HLT.length - 1) prev = 4;
     setHL($('h0'), prev >= 0 ? prev : -1); setHL($('h1'), cur);
+<<<<<<< HEAD
     var outK = hi === 0 ? 1 : EASE(P(t, ts0, ts0 + .12)), inK = hi === 0 ? 1 : EASE(P(t, ts0 + .04, ts0 + .2));
+=======
+    var outK = hi === 0 ? 1 : EASE(P(t, ts0, ts0 + .12)), inK = hi === 0 ? 1 : EASE(P(t, ts0 + .13, ts0 + .3));
+>>>>>>> origin/claude/web-66-focus-d8
     $('h0').style.opacity = (prev >= 0 ? 1 - outK : 0).toFixed(3); $('h0').style.transform = 'translateY(' + (-10 * outK).toFixed(2) + 'px)';
     $('h1').style.opacity = inK.toFixed(3); $('h1').style.transform = 'translateY(' + (14 * (1 - inK)).toFixed(2) + 'px)';
     captions(t);
@@ -1595,9 +1611,13 @@ var PF = (function(){
       el.style.transform = 'translateY(' + (-4 * lift + 1.2 * cyc(t, 7, i * 1.3)).toFixed(2) + 'px)';   // lifts when the ring arrives; a slow breath in the hold
       el.style.color = 'rgba(42,32,24,' + la.toFixed(3) + ')';
       el.style.boxShadow = 'inset 0 1px 0 rgba(255,246,232,' + (.55 + .3 * lift).toFixed(3) + '),0 2px 3px rgba(0,0,0,.4),0 ' + (12 + 6 * lift).toFixed(1) + 'px 22px rgba(0,0,0,.45)'; });
+<<<<<<< HEAD
     var rr = $('rr'), g = 8;
+=======
+    var rr = $('rr'), g = 6;
+>>>>>>> origin/claude/web-66-focus-d8
     if (R.j < 0 || R.draw < .002) { rr.setAttribute('opacity', '0'); return; }
-    var b = ROW[R.j], dy = -4 * bump(t, (KP5[R.j] || 0) + .65, .6);
+    var b = ROW[R.j], dy = -4 * bump(t, (KP5[R.j] || 0) + .65, .6) + 1.2 * cyc(t, 7, R.j * 1.3);
     rr.setAttribute('x', (b.x - g).toFixed(2)); rr.setAttribute('y', (b.y - g + dy).toFixed(2)); rr.setAttribute('width', (b.w + 2 * g).toFixed(2)); rr.setAttribute('height', (b.h + 2 * g).toFixed(2)); rr.setAttribute('rx', (b.r + g).toFixed(2));
     rr.setAttribute('stroke-dasharray', R.draw >= .999 ? 'none' : '1 1'); rr.setAttribute('stroke-dashoffset', (1 - R.draw).toFixed(4)); rr.setAttribute('stroke-width', (2 + 1 * R.fl).toFixed(2)); rr.setAttribute('opacity', '1');
     rr.style.filter = R.fl > .02 ? 'drop-shadow(0 0 ' + (6 * R.fl).toFixed(1) + 'px rgba(93,152,240,.5))' : 'none'; }
