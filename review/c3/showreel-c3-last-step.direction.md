@@ -1,4 +1,5 @@
 # Direction card: showreel-c3-last-step
+GO: owner, 2026-12-11 (client in the owner chat, 10 Dec: "Once we have baseline defined for all three channels, start building Tech and Turns Out, don't hold these two off on cost decisions"; script and look approved by the owner chat 11 Dec)
 Fill before the build (design/direction.md: the card, and this channel's defaults to avoid). One line each:
 "N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>". Not allowed as answers: default, steady, simple.
 Look: Turns Out "Spruce and saffron" (design/colour-system.md section 4; the owner chat's 10 Dec palette ruling), floor C-F (premium-standard.md "Floor"), finish layer ON (c3 grade, dissolves; capture noGpu). Scene scripts/channel3/last-step.html, config scripts/channel3/last-step.json, 19.2 s.
