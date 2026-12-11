@@ -1715,12 +1715,15 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<text x="' + f1(cx) + '" y="' + (y + 62) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="' + (price.length > 3 ? 37 : 43) + '" fill="' + INK + '" style="font-variant-numeric:tabular-nums">' + price + '</text>';
     return g + '</g>'; }
   function swing(t, t0, amp){ var k = t - t0; return k <= 0 ? 0 : amp * Math.sin(k * 9) * Math.exp(-k * 3.2); }
+  function mitten(hx, hy, sd, s){ return '<path d="M' + f1(hx - sd * 2 * s) + ',' + f1(hy - 7 * s) + ' q' + f1(sd * 9 * s) + ',' + f1(-1 * s) + ' ' + f1(sd * 9 * s) + ',' + f1(8 * s) + ' q0,' + f1(9 * s) + ' ' + f1(-sd * 9 * s) + ',' + f1(8 * s) + ' z" fill="#e2bf98" stroke="#a8825c" stroke-width="1"/>' +
+      '<path d="M' + f1(hx - sd * 3 * s) + ',' + f1(hy - 6 * s) + ' q' + f1(-sd * 5 * s) + ',' + f1(-2 * s) + ' ' + f1(-sd * 7 * s) + ',' + f1(2 * s) + '" stroke="#a8825c" stroke-width="' + f1(3.2 * s) + '" stroke-linecap="round" fill="none"/><path d="M' + f1(hx - sd * 3 * s) + ',' + f1(hy - 6 * s) + ' q' + f1(-sd * 5 * s) + ',' + f1(-2 * s) + ' ' + f1(-sd * 7 * s) + ',' + f1(2 * s) + '" stroke="#e2bf98" stroke-width="' + f1(2 * s) + '" stroke-linecap="round" fill="none"/>'; }
   function minitub(x, y, s){ // a small held tub (in mitten hands)
     var w = 30 * s, h = 34 * s, g = '<g transform="translate(' + f1(x) + ',' + f1(y) + ')">';
     for (var i = 0; i < 6; i++) g += '<circle cx="' + f1((i - 2.5) * 4.6 * s) + '" cy="' + f1(-h - 3 * s - (i % 2) * 3 * s) + '" r="' + f1(4.4 * s) + '" fill="url(#kern)"/>';
     g += '<path d="M' + f1(-w / 2) + ',' + f1(-h) + ' L' + f1(w / 2) + ',' + f1(-h) + ' L' + f1(w * .37) + ',0 L' + f1(-w * .37) + ',0Z" fill="#f1e6d0"/>';
     g += '<path d="M' + f1(-w * .21) + ',' + f1(-h) + ' L' + f1(-w * .07) + ',' + f1(-h) + ' L' + f1(-w * .05) + ',0 L' + f1(-w * .16) + ',0Z M' + f1(w * .07) + ',' + f1(-h) + ' L' + f1(w * .21) + ',' + f1(-h) + ' L' + f1(w * .16) + ',0 L' + f1(w * .05) + ',0Z" fill="#a4553c"/>';
-    g += '<ellipse cx="' + f1(-w * .42) + '" cy="' + f1(-h * .35) + '" rx="' + f1(7 * s) + '" ry="' + f1(8.5 * s) + '" fill="#e8c9a6"/><ellipse cx="' + f1(w * .42) + '" cy="' + f1(-h * .35) + '" rx="' + f1(7 * s) + '" ry="' + f1(8.5 * s) + '" fill="#dcb994"/>';   // mitten hands
+    // mitten hands gripping the tub's two sides: a rounded palm wrapped round the rim edge with a clear thumb on top (never two ovals mid-tub)
+    [-1, 1].forEach(function(sd){ g += mitten(sd * w * .5, -h * .5, sd, s * .5); });
     return g + '</g>'; }
   // a full figure seen from behind: head, torso, two legs and shoes (feet at y + 100); st = walk phase 0-1 (legs swing), hs = held tub scale
   function person(x, y, p, hold, ghost, st, hs){
@@ -1734,11 +1737,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<path d="M' + f1(x - 18) + ',' + f1(y + 50) + ' L' + f1(x - 18) + ',' + f1(y + 40) + ' Q' + f1(x - 18) + ',' + f1(y + 19) + ' ' + f1(x) + ',' + f1(y + 19) + '" stroke="#ffe9c4" stroke-opacity=".35" stroke-width="2" fill="none"/>';
     g += '<rect x="' + f1(x - 6) + '" y="' + f1(y + 12) + '" width="12" height="9" fill="#d9b48f"/>';
     g += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14" fill="' + p.hair + '"/><path d="M' + f1(x - 13) + ',' + f1(y - 7) + ' A16,16 0 0 1 ' + f1(x + 3) + ',' + f1(y - 16) + '" stroke="#ffe9c4" stroke-opacity=".3" stroke-width="2" fill="none"/>';
-    if (hold > .002) g += '<g opacity="' + Math.min(1, hold * 1.5).toFixed(3) + '">' + minitub(x + 2, y + 34 - 26 * OUT(hold) - 22 * ((hs || 1) - 1), (.95 + .1 * (1 - hold)) * (hs || 1)) + '</g>';
+    if (hold > .002) { var hsz = (.95 + .1 * (1 - hold)) * (hs || 1), tx = x + 30 + 8 * ((hs || 1) - 1), ty = y + 52 - 20 * OUT(hold) - 6 * ((hs || 1) - 1);
+      var hw = 30 * hsz * .5, hhy = ty - 34 * hsz * .5, arm = function(sx, sy, ex){ return '<path d="M' + f1(sx) + ',' + f1(sy) + ' Q' + f1((sx + ex) / 2 + 4) + ',' + f1(sy + 4) + ' ' + f1(ex) + ',' + f1(hhy) + '" stroke="' + p.col + '" stroke-width="8" stroke-linecap="round" fill="none"/>'; };
+      g += '<g opacity="' + Math.min(1, hold * 1.5).toFixed(3) + '">' + arm(x - 12, y + 26, tx - hw) + arm(x + 15, y + 26, tx + hw) + minitub(tx, ty, hsz) + '</g>'; }
     return g; }
   // ---------- the scene ----------
   var EL = {};
   function build(){ EL.s = $('pop'); EL.hk = $('hk'); EL.hl = [$('hl1'), $('hl2'), $('hl3'), $('hl4')]; EL.hkw = document.querySelectorAll('#hk .w'); }
+  var TAKE = { x: 390, lift: 0, sc: 1 };
   function popSvg(t){
     var X = tubX(t), h = DEFS;
     // the back wall: tall fabric panels with lit seams (a cinema lobby), behind everything
@@ -1781,7 +1787,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var band = ringM > .002 ? '<g opacity="' + Math.min(1, ringM * 1.3).toFixed(3) + '"><rect x="' + f1(X.m - 48) + '" y="' + f1(BASE - 170 * .5 - 14 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" width="96" height="38" rx="19" fill="' + RED + '"/><text x="' + f1(X.m) + '" y="' + f1(BASE - 170 * .5 + 10 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="2" fill="' + PILL + '">DECOY</text></g>' : '';
     if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
     if (sk > .002 && dimS > .002) tubs += '<g opacity="' + dimS.toFixed(3) + '" clip-path="url(#ctc)"><g transform="translate(0,' + f1(160 * (1 - sk)) + ')">' + tub(1, X.s, 112 + 8 * (1 - IO(P(t, A.part, A.part + .8))), 134, { t: t, settle: settleK(4.05), fill: fillK(3.9, .7), pop: pk(1, 10, 4.3) + pk(1, 8, A.enough + .1) + pk(1, -16, A.back + .6) + idlePops(1, 112, 4.6) }) + '</g></g>';
-    var lin = OUT(P(t, 0, .45)); tubs += tub(3, X.l + 26 * (1 - lin), 156, 186, { t: t, lift: lift, settle: settleK(.45), fill: fillK(-.25, .8), glow: glow, pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) });
+    var lin = OUT(P(t, 0, .45)), liftT = IO(P(t, .6, 2.0)) * (1 - IO(P(t, 2.35, 3.0))), lsc = 1 + .12 * liftT, lxx = X.l + 26 * (1 - lin); TAKE = { x: lxx, lift: 48 * liftT, sc: lsc };
+    tubs += '<g transform="translate(' + f1(lxx) + ' ' + BASE + ') scale(' + lsc.toFixed(3) + ') translate(' + f1(-lxx) + ' ' + (-BASE) + ')">' + tub(3, lxx, 156, 186, { t: t, lift: lift + 48 * liftT, settle: settleK(.45) + settleK(3.0), fill: fillK(-.25, .8), glow: glow, pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) }) + '</g>';
     // the ticket covers the medium on "cover"
     var tk = '';
     var ck = coverK * (1 - IO(P(t, A.loop, A.loop + .4))); if (ck > .002) { var tx = X.m, ty = mix(BASE + 120, BASE - 92, ck), r = -3 + 3 * (1 - ck);
@@ -1807,13 +1814,19 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
         for (var q = 0; q <= 14; q++) { var u = q / 14 * k; pts.push(f1(mix(w[1], w[2], IO(u))) + ',' + f1(y + 66 - 26 * Math.sin(Math.PI * u))); }
         ppl += '<polyline points="' + pts.join(' ').replace(/,([0-9.]+)/g, function(m, v){ return ',' + f1(+v + 38); }) + '" stroke="' + SAF + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="' + (.85 * (1 - cl((k - .75) / .25))).toFixed(3) + '"/>'; });
       // holding a tub: person 0 from frame 0; walkers 4 and 2 pick one up on arriving at the large; 2 puts it down on the walk back
-      if (i === 0) hold = OUT(P(t, .15, .6)); else if (p.hold && kb >= 1) hold = OUT(P(t, hb + WALK, hb + WALK + .35)) * (kc > 0 ? 1 - cl(kc * 3) : 1);
+      if (i === 0) hold = 0; else if (p.hold && kb >= 1) hold = OUT(P(t, hb + WALK, hb + WALK + .35)) * (kc > 0 ? 1 - cl(kc * 3) : 1);
       if (t >= A.loop) { var lk = IO(P(t, A.loop, A.loop + .5)); if (i === 0) { x = mix(x, 395, lk); hold = 1; } }
       if (i > 0 && t >= A.loop) enter *= 1 - IO(P(t, A.loop, A.loop + .35));
       var fsc = PS * (i === 0 ? mix(1.25, 1, IO(P(t, 2.35, 3.45))) : 1); if (i === 0 && t >= A.loop) fsc = PS * mix(1, 1.25, IO(P(t, A.loop, A.loop + .55)));   // frame 0: the taker stands closer to camera
-      if (enter > .001) ppl += '<g opacity="' + Math.min(1, enter * 2).toFixed(3) + '">' + sc(x, fsc, person(x, yy, p, hold, 0, st, i === 0 ? 1 + .55 * IO(P(t, .6, 2.1)) * (1 - IO(P(t, 2.35, 3.2))) : 1)) + '</g>'; });
+      var armsTaker = '';
+      if (i === 0) { var gr = OUT(P(t, .15, .5)) * (1 - OUT(P(t, 3.0, 3.3))) * (t < A.loop ? 1 : 0);
+        if (gr > .002) { var gy = BASE - TAKE.lift - (186 * .62) * TAKE.sc, half = (58 + 20 * .62) * TAKE.sc, shy = y + 100 - 74 * fsc, shx = 14 * fsc;
+          [-1, 1].forEach(function(sd){ var ex = TAKE.x + sd * half, sx = x + sd * shx, ey = mix(shy + 30, gy, gr), hx = mix(sx, ex, gr);
+            armsTaker += '<path d="M' + f1(sx) + ',' + f1(shy) + ' Q' + f1(sx + sd * 10) + ',' + f1((shy + ey) / 2) + ' ' + f1(hx) + ',' + f1(ey) + '" stroke="' + p.col + '" stroke-width="' + f1(8 * fsc / 1.55) + '" stroke-linecap="round" fill="none"/>' + (gr > .5 ? mitten(hx, ey, sd, fsc * .62) : ''); });
+          armsTaker = '<g opacity="' + Math.min(1, gr * 2).toFixed(3) + '">' + armsTaker + '</g>'; } }
+      if (enter > .001) ppl += '<g opacity="' + Math.min(1, enter * 2).toFixed(3) + '">' + sc(x, fsc, person(x, yy, p, hold, 0, st, 1)) + '</g>' + armsTaker; });
     // a reach arm at frame 0 (person 0 lifts the tub from the counter): the held tub rises out of the large tub's side
-    h += tags.split('<!--BK-->')[0] + tubs + (tags.split('<!--BK-->')[1] || '') + tk + gh + ppl;
+    h += tubs + tags.split('<!--BK-->')[0] + (tags.split('<!--BK-->')[1] || '') + tk + gh + ppl;   // tags hang in front of the tubs (the lifted large never hides its price)
     return h; }
   function cam(t){ var c = [390, 400, 1.15];
     MOVES.forEach(function(m){ var k = P(t, m[0], m[0] + m[1]), e = E[m[5]](k); if (k > 0) c = [mix(c[0], m[2], e), mix(c[1], m[3], e), mix(c[2], m[4], e)]; });
