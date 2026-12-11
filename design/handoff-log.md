@@ -3579,3 +3579,14 @@ Updated design/owner-handover-current.md (live reels and builder ids, probe fix,
 
 ## 11 Dec 2026, 15:40 IST: owner chat
 App: the Good / Not yet buttons now show only when the owner chat graded a draft "Waiting on you" (client: "if it doesn't need my input, the buttons shouldn't be there"). Sent-back and ungraded drafts say plainly that nothing is needed from the client.
+
+## 2026-12-11 tech showreel-tech-hdmi-price: hero object, plug face and render-3 fixes; render 4 on hold (builder)
+- Client after render 2: "I don't find cable like HDMI ... it just lies flat". Hero pass: the plug is now solids projected per frame (trapezoid shell with
+  bevelled bottom corners, tongue with 19 fine contacts, overmould, ribbed boot, brushed metal, yaw and pitch), a 2.6x close-up on "four K", braided $40 cable.
+- Render 3 (owner chat) -> critic NOT READY v3 (tag see-through on the plug, loop jumble, tag cross-fades). Fixed in draft 21 (PASS 5f2f5e99, app draft #3).
+- The owner chat graded draft #3 60/81 (gut 7) and put render 4 on hold; the client decides render as is, rework or retire. The reel card at the top of the
+  review file lists every tried-and-rejected idea.
+- Learned: (1) never put code after an inline // comment on the same line (it swallowed code three times today); (2) a slide on top of a camera move doubles
+  the speed and strobes; move objects while the camera holds, or off frame; (3) fine high-contrast detail (contacts) and fast 2.6x camera moves need 1.0 s+;
+  (4) stash-pop onto a moved main can leave conflict markers: check for them before committing; (5) for objects, model them as solids with real proportions
+  early; a flat profile never reads as the product.

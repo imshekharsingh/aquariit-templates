@@ -4,6 +4,16 @@ Post Fri 11 Dec 2026 14:00 IST. Concept review/tech/showreel-tech-hdmi-price.con
 review/tech/showreel-tech-hdmi-price.direction.md. Scene scripts/explainer/tech-hdmi-price.html (HTML seek scene, owner chat GO-HTML 11 Dec; base
 tech-ear-note-v2's kit blocks, the scene itself is new), config scripts/explainer/tech-hdmi-price.json (capture noGpu), captions.json entry hidden: true.
 
+IDEA: two HDMI cables that look the same, tags $4 and $40: only the cheap one carries the Ultra High Speed certified label, so scan the label, the price proves nothing. Hero object: a generic HDMI Type-A plug (no brand).
+STEP: draft 21 (#3 in the app, DRAFT PASS 5f2f5e99, main holds it) graded 60/81 by the owner chat (gut 7/10); render 4 ON HOLD (11 Dec); the owner chat is asking the client: render as is, rework, or retire. Renders so far: 3 (render 1 b43c5d22 "plays like a slide" 6.5; render 2 critic NOT READY v2; render 3 critic NOT READY v3, its 3 fixes done in draft 21).
+NEXT: the owner chat gets the client's answer; no spend until then. If rework: start from the owner chat's weak list (beside the lazy-v3 anchor it is still small flat cables in a dark frame; frame 0 weak: a 40 px "10x", no big word until 0.9 s; static framing 5-8 s and 12.2-14.3 s; small proof text).
+TRIED AND REJECTED: dark-ink look like the ai-memory gold (client bar: light with depth; LOOK waived) | flat side-view plug profile (client: "I don't find cable like HDMI") | 5 chunky contact blocks on the plug face (read as USB or mini, owner chat) | a true cross-fade of TESTED to LABEL (two headlines stacked; points 40, 50, F9) | captions moved to 76.5 % (broke LOCKED 4) | tags close-up at 1.8x (caption over the $40 tag; 1.45x works) | corner tile at 80 % in the close-ups (text under 36 px) | a dark floor band for HARMONY H4 (reads as a black band, B1) | a deeper vignette (EDGES on the left, a jump at 0.77 s) | a light sweep across the label in the "proves nothing" hold (flicker 6.2) | a "$4" badge on the plug in the close-ups (collided with the headline) | a tile/chip hand-off (tile over the plug during the move) | object cross-fades: a ghosted $40 cable, fading tags (rules-tech T3b, critic v3) | the $40 cable sliding up or sideways during camera moves (flicker 27; the coil crossed the caption) | fast on-screen tag slides of 0.35-0.5 s (jumps 10.2 and 8.5) | 2.6x camera moves in 0.6-0.7 s (strobe; 1.0 s works)
+## CLIENT
+CURRENT DRAFT: #3 (draft 21, 11 Dec)
+- RENDER 2 (11 Dec, relayed by the owner chat): Not yet: "I don't find cable like HDMI, I don't see object being designed from start. It just lies flat on the screen with not much movement."
+- DRAFT #3 (11 Dec): owner chat grade 60/81, gut 7/10; render 4 on hold; client asked: render as is, rework or retire (answer pending)
+CLIENT NOTES: 1 of 1 hold (draft #3: the plug is a solid, lit, turning HDMI Type-A; OBJECT PASS on the draft 18 stills)
+
 ## LOCKED (approved points; a later fix may not break any line)
 1. Facts only from the concept; nothing from its DO NOT SAY list; the unlabelled cable is never shown failing (its signal ends on "?", "NO LABEL = NO PROOF").
 2. Script as TIMED (40 words, 3 lines; the concept's 36 was a miscount, critic d2); voice af_heart speed 1.0.
@@ -11,6 +21,9 @@ tech-ear-note-v2's kit blocks, the scene itself is new), config scripts/explaine
 4. Style frame and opening as approved (owner chat 11 Dec, 8/10): hero cross-section scaled, captions at y 70 %, strike-to-TESTED by about 3.5 s, rib texture, contact shadows.
 5. LIGHT-LABEL (owner chat ruling 11 Dec, replaces the approved dark panel): the label tile and scan panel are a light printed label (#f2f3f1 -> #dfe3e1, ink #141a1b, deep green #1f8a4c ticks) with a 2-layer contact shadow; same layout and motion. Reason: HARMONY H4 (no waiver) and F7 light material.
 6. Lead green #72cf8e and alert red #d56b5f (C 0.13, the palette hues; HARMONY H2 after draft 1).
+7. Hero object (owner chat OBJECT PASS on the draft 18 stills): a generic HDMI Type-A plug, trapezoid metal face with bevelled bottom corners, thin tongue with 19 fine contacts in two staggered rows, moulded body, ribbed boot, brushed metal, turning; the 2.6x close-up on "four K".
+- CLIENT D2 (render 2): the hero must read as HDMI and be designed and moving from the start, never lying flat.
+8. No object cross-fades (rules-tech T3b, critic v3): objects move or change light, never fade.
 
 ## STYLE FRAME + OPENING (builder, 11 Dec)
 Style frame: review/tech/showreel-tech-hdmi-price.style.png (13.75 s, the scan beat: "Check the LABEL.", the scan panel with three ticked rows,
