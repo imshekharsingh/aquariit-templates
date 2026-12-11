@@ -1,6 +1,6 @@
 # The premium bar: 69 points (client and owner chat, 10 Dec 2026, built on web showreel-65-lazy-v3)
-Every reel on every channel is checked against ALL of these before the owner chat calls it ready. premium-standard.md "Floor" F1-F11 is the
-measured summary; this is the full list it came from. A point that does not apply to a reel is marked n/a with a reason, never skipped silently.
+Every reel on every channel is checked against ALL of these before the owner chat calls it ready. This list is never shrunk, summarised or shortened (ground rule 0, client 11 Dec); premium-standard.md F1-F11 are
+only measurement methods for some points. A point that does not apply to a reel is marked n/a with a reason, never skipped silently.
 Judge in motion: a full-reel 3 fps sheet and the MP4, never one still.
 
 ## The 10 (the core)

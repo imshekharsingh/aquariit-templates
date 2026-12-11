@@ -4,6 +4,14 @@ Why: improvements kept overriding each other (a fix in one round undid an approv
 and finish were never judged, and the client had to find what we missed. These rules sit above every rulebook, brief and review. A rulebook,
 brief or review note that conflicts with them is changed, not followed.
 
+## 0. Points are never shrunk (client, 11 Dec 2026)
+- A point the client or the owner chat has set is NEVER shrunk, summarised, condensed, merged or shortened. Period. Not in a rulebook, a brief,
+  a checklist, a review or a message to a builder. Lists only grow; a point leaves only on the client's own words.
+- Why: on 10 Dec the 69-point bar was condensed to an 11-point "floor"; on 11 Dec two reels passed the 11 and still played like slides.
+- Every brief and every review links the full list (design/premium-bar-69.md) and scores every point: PASS, FAIL, or n/a with a reason.
+- Do not take anything for granted: a pass on any checklist is not "good". The owner chat watches the full reel (3 fps across the whole cut) before
+  any draft and again on the final, and says what makes it alive before any score of 8+.
+
 ## 1. Feedback adds, never overrides
 - Every approved point (client, owner chat, reviewer, critic) becomes a line in the reel's **locked list** (review/<ch>/<name>.md, section "LOCKED").
 - A later fix may not break a locked line. If two asks conflict, the builder does neither and asks the owner chat for one ruling, which is then written
