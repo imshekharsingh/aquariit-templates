@@ -3660,3 +3660,9 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - new-account owner chat takes the studio (session_01YGjqKKCncDTZaYfXzTnxw4, 18:15 IST)
 - owner-handover-current.md section 2 and open-items TODAY: builders now belong to this owner chat; first-account scheduled fires report only and must not start builders (double-build risk at 19:41). Client reactions since 18:00 logged: last-step #5 Good, tap-pay #1 Good, phone-tilt #3 and popcorn #7 Not yet.
+
+## 11 Dec 2026 - c3 popcorn-decoy draft #8 (builder session_01YGjqKKFAEeDAaHL9eHQJ5h; owner chat session_01YGjqKKCncDTZaYfXzTnxw4)
+- Draft #7 draft.md 9a1d826b committed. CLIENT D7 verbatim, locked 2 -> "CLIENT 11 Dec: Burgundy theatre look", CLIENT D7 and owner chat line 13 (+50¢ is the reason, brightest and biggest 0.8 s+ before the walk) in LOCKED; PLAN D8 in the card.
+- Scene: Burgundy theatre palette by hand (ground, counter, curtains, people in rose/plum, mint outlines), tubs cream paper with gold stripes (red stripes sink into burgundy); one gold spotlight carries the story (small -> medium -> both -> large, dims under the ticket, back to the small, home for the loop); objects and people light as it reaches them; +50¢ moved to the large's side so DECOY stays clear; qa.palette.look c3-burgundy (#3228). Draft PASS 7caf19e1 (run 48788095485), draft #8 in the app.
+- preflight-all: scene checks clean (TEXT CLEAR ok, OQA 11 pass, HOLD LIFE WARN 1.67 s); FAIL REVIEW only (critic items 1-20, STILLS CHECK and PREMIUM lines are the reviewer's, before the render).
+- Lessons: (1) a palette swap on a dark ground needs the HARMONY look band first (H5 ground chroma 0.052 failed the old 0.006-0.035 band); (2) a new hero label must be checked against locked labels in the same frame (+50¢ first covered DECOY).

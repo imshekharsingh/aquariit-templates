@@ -1,11 +1,11 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #8 being built (Burgundy theatre look + PLAN D8 spotlight, owner chat GO 11 Dec); local draft clean except HARMONY H5 (ground chroma 0.052), waiting for the c3-burgundy look band on main.
-NEXT: builder: qa.palette.look c3-burgundy once on main, ONE Draft workflow run, draft #8 in the app, message the owner chat; then the owner chat grades, the critic, the one render.
+STEP: draft #8 in the app (CI run 48788095485, DRAFT: PASS 7caf19e1; Burgundy theatre look + PLAN D8 spotlight); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
+NEXT: owner chat grades draft #8; the client reacts; critic; the one render (owner chat dispatches).
 TRIED AND REJECTED: a blank white card over the medium (owner chat draft #6: a drawn sign instead) | a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages) | red-striped tubs on the burgundy ground (the stripes sink into the ground; cream paper with gold stripes reads on burgundy, builder 11 Dec) | +50¢ pill centred between the medium and large (it covered DECOY on the medium; it sits on the large's side instead, builder draft #8)
 ## CLIENT
-CURRENT DRAFT: #7
+CURRENT DRAFT: #8
 - DRAFT #7 (2026-12-11 17:47 IST): Not yet: I can work with it for today, it should keep improving. One thing I see that your suggestion for any reels improvements are only sticking to what you have built, there's no thought of your own applied here. This means we are going to have hard time improving things from here
 - DRAFT #4 (2026-12-11): Not yet: Colour combination, unnecessary elements seem to fill the screen, not a cleaner and premium approach yet
 - DRAFT #5 (2026-12-11): Not yet: Not clean enough so finish is not right yet, what's with the hand so big. What's popcorn doing next to people?
@@ -33,6 +33,8 @@ The single change: the theatre's spotlight is the cause. In draft #7 the medium 
 Timing (anchors): beam onto the medium A.decoy - 0.1 s; across to both A.cmp = A.decoy + 0.45 s (+50¢ full by + 0.35 s); walk A.shift = A.decoy + 1.7 s (0.9 s each, 0.24 s stagger).
 
 LOCKED check (draft #8, builder): 1, 2 (Burgundy), 3, 4 (DECOY stays clear of +50¢; dashed outlines at the small are back; the arc is now the beam's travel), 6, 7, 8, 9, 10, 13, CLIENT D1, D4, D5, D7 hold; 5 and 12 as in draft #7 (the held tubs and the taker's reach were taken out in drafts 6-7 for D5, unchanged here).
+
+Draft #8 (CI run 48788095485): DRAFT: PASS 7caf19e1; WARN LICENCE (no real media, by design), FLICKER (camera moves and the loop push), SCRIPT, N4 (report only). Real-voice frames: +50¢ full by 13.0 s, the walk starts at about 13.6 s (hold about 0.9 s+, locked 13). Local ALIVE: REACT PASS 4 of 4; HOLD LIFE WARN 2.87 s at 4.3 s (report only; beam sway added after).
 
 ## SCOUT (builder, 11 Dec)
 - Week plan row Sat 12 (design/week-plan-2026-12-09.md). Topic not a repeat: no popcorn, decoy or "medium" reel in templates/showreels/captions.json or design/topic-bank.md (the old queue idea "price tags, charm vs round" is a different trick and was never posted).
@@ -127,3 +129,4 @@ LOCKED: lines 7-12 (the grade fixes that asked for the walk proof, the lift, arm
 3. The cover: a cream sign with a hand-drawn terracotta border and "sold out" hand-lettered (Instrument Serif italic, tilted), rising out of the counter in front of the medium.
 Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (no FAIL). Key stills d7-key-0.6.jpg, d7-key-14.jpg.
 Draft #7 (CI run 48776676339, branch claude/c3-popcorn-decoy-d7): DRAFT: PASS 9a1d826b. PACE 2.68 words/s, HARMONY PASS (H4 0.78), FILL 100 %, ELEMENTS longest gap 2.0 s; WARN LICENCE, FLICKER (camera moves), SCRIPT, N4. "draft #7 of showreel-c3-popcorn-decoy is in the app" (push waits for the grade).
+PREFLIGHT-ALL: FAIL REVIEW - item 1 is missing ("1. <item>: PASS: <evidence>") (+18 more)
