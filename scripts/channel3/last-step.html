@@ -95,15 +95,15 @@ body:not(.ctx) #topband{display:none}
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="ctx" class="a"><div id="front" class="a"></div></div>
-  <div id="subj" data-subject style="position:absolute;left:34px;top:386px;width:473px;height:262px"></div>
+  <div id="subj" data-subject style="position:absolute;left:34px;top:386px;width:473px;height:250px"></div>
   <svg id="stair" viewBox="0 0 540 960"></svg>
   <svg id="ov" class="a" viewBox="0 0 540 960"></svg>
   <div id="qm" class="qm">?</div>
   <div id="doc" class="doc">Approved Document M <b>· England</b></div>
 </div>
   <svg id="motes" viewBox="0 0 540 960"></svg>
-  <div id="hk" class="hk" data-hook><div class="h1">The last step isn&#8217;t</div><div class="h2">missing.</div><div class="h3">It&#8217;s <em id="hdn" style="background-image:linear-gradient(#d27255,#d27255);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;padding-bottom:2px">hidden.</em></div></div>
-  <div id="endl" class="hk"><div class="h1"><span class="w">Now</span> <span class="w">every</span> <span class="w">edge</span> <span class="w">is</span></div><div class="h2s"><span class="w">seen.</span></div></div>
+  <div id="hk" class="hk" data-hook><div class="h1">Sometimes the last step</div><div class="h2">looks like</div><div class="h3">the <em id="hdn" style="background-image:linear-gradient(#d27255,#d27255);background-repeat:no-repeat;background-position:0 100%;background-size:0 3px;padding-bottom:2px">floor.</em></div></div>
+  <div id="endl" class="hk"><div class="h1"><span class="w">Now</span> <span class="w">the</span> <span class="w">last</span> <span class="w">step</span></div><div class="h2s"><span class="w">can&#8217;t</span> <span class="w">hide.</span></div></div>
 </div>
 <div id="band" class="a" data-band></div>
 <div id="capbg" class="a"></div>
@@ -1606,8 +1606,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb0 = document.getElementById('sbox'); if (tb0) tb0.remove();
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 4000); }); document.head.appendChild(l); })();
   var RED = '#c45e3d', REDT = '#d27255', SAF = '#e3ad4b', SAFD = '#8f5d04', SAFL = '#e9ce94', INK = '#0f1e1d', CREAM = '#f5eee0', WARM = '#f6dcb4';
-  var TEXT = "The last step isn't missing, it's hidden. Grey stairs on a grey floor give your eyes no edge to find. English building rules ask for a contrasting strip on each edge. The strip is fifty five millimetres wide. Add one, and every edge is easy to see.";
-  var DUR = 19.25, V, PH, A = {}, MOVES = [], ST = [0, 3.21, 7.75, 12.23, 15.43];
+  var TEXT = "Sometimes the last step looks like the floor. Grey on grey hides the edge, so you miss the step and fall. English building rules ask for a contrasting strip on each edge. The strip is fifty five millimetres wide. Add one, and the last step can't hide anymore.";
+  var DUR = 19.25, V, PH, A = {}, MOVES = [], ST = [0, 3.37, 7.68, 12.16, 15.36];
   var IO = function(k){ return E.inOut3(cl(k)); }, OUT = function(k){ return E.out3(cl(k)); }, f1 = function(v){ return (+v).toFixed(1); };
   var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // ---------- the model: an oblique projection (depth runs up and right), world px of the 540x960 frame ----------
@@ -1627,18 +1627,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     V = KM.voice(TEXT, .1, words); PH = V.phrases(3); KM.reset(DUR); PK.reset(DUR);
     var st = V.starts(); ST = st;
     var fb = function(v, d){ return v == null ? d : v; };
-    A.missing = fb(at('missing'), 1.1); A.hidden = fb(at('hidden'), 2.0);
-    A.grey1 = fb(at('grey', 1), st[1]); A.grey2 = fb(at('grey', 2), st[1] + 1.2); A.edge1 = fb(at('edge', 1), st[1] + 2.4); A.find = fb(at('find'), A.edge1 + .6);
+    A.missing = fb(at('looks'), 1.3); A.hidden = fb(at('floor'), 2.3);   /* script v2: the swell on "looks", the edge revealed on "floor" */
+    A.grey1 = fb(at('grey', 1), st[1]); A.grey2 = fb(at('grey', 2), st[1] + 1.2); A.edge1 = fb(at('edge', 1), st[1] + 1.2); A.find = fb(at('fall'), A.edge1 + 1.0);
     A.english = fb(at('English'), st[2]); A.bright = fb(at('contrasting'), st[2] + 1.4); A.fifty = fb(at('fifty'), A.bright + 1.0); A.milli = fb(at('millimetres'), A.fifty + .6);
     A.each = fb(at('each'), A.bright + .6); A.edge2 = fb(at('edge', 2), A.each + .3);
-    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = Math.max(A.wide + .3, fb(at('Add'), st[3]) - .45); A.sweep = Math.max(A.each + .1, A.bright + .7);
-    A.add = fb(at('Add'), st[3]); A.every = fb(at('every'), st[3] + 1.6); A.see = fb(at('see'), st[3] + 2.9);
+    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = Math.max(A.wide + .3, fb(at('Add'), st[4]) - .65);   /* the pull settles by "Add", so "Add one." and the walk land on their word */ A.sweep = Math.max(A.each + .1, A.bright + .7);
+    A.add = fb(at('Add'), st[4]); A.every = fb(at('last', 2), A.add + 1.0); A.see = fb(at('anymore'), A.add + 2.0);   /* the end line lands on "last step"; the bed dips under "anymore" */
     A.wipe = A.bright;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
     A.walk = Math.max(A.add - .1, A.pull + .75);                                     // the shoe walks down the fixed stairs
     A.swap = A.every - .1;                                    // the headline becomes the end line
     A.half = A.walk + .27 + 5 * .21 + .16 + .5;          // the line comes back to x 50 % (proof, held 1 s+)
     A.loop = DUR - .5;                                       // the line wipes back for the loop
-    A.out = A.hidden + .75; A.rep = A.grey1 + .68;                                   // the shoe leaves after the miss
+    A.out = A.hidden + .75; A.rep = A.find - FOOT.drop1 - .04;   /* the replayed drop lands on "fall" */                                   // the shoe leaves after the miss
     walkPlan(); WALK._a = A.walk;
     window.COVER = .9;
     var ZC = p3(N * G, R, W / 2), DM = p3(N * G - S1 * .5, R, W * .3);
@@ -1665,7 +1665,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.land(A.hidden + .1, 330, 2);                                                      // the hidden step's outline
     c({ t: A.out, k: 'swish', d: .3, g: .08, x: 420, r: .3 });
     S.land(A.grey1 + .25, 330, 1); S.land(A.grey2 + .25, 400, 3); S.stamp(A.grey2 + .7, 365);   // swatches, "="
-    S.land(A.find + .3, 380, 1); c({ t: A.grey1 + .68 + FOOT.drop1, k: 'tick', g: .04, p: 0, x: 360, synth: true });   // rescue: the replayed misstep
+    S.land(A.find + .3, 380, 1); c({ t: A.find - .16, k: 'tick', g: .04, p: 0, x: 360, synth: true });   // the replayed misstep: just before "fall", never on it
     TR.forEach(function(s, i){ c({ t: A.edge1 + i * .2, k: 'tick', g: .05, p: 6 - i, x: 120 + i * 40, synth: true }); });
     S.land(A.english + .3, 160, 4);
     DT.pencil.S.scratch(A.wipe, .45, 270); S.reveal(A.wipe + .45);
@@ -1700,7 +1700,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       if (t >= A.rep - .3 && t < A.english) { var tr = t - A.rep; var k1r = P(tr, -.12, FOOT.drop0); x = mix(272, 318, E.inOut3(k1r)); z = R + 5 * Math.sin(Math.PI * k1r); rot = 0; sq = 0;
         var kdr = P(tr, FOOT.drop0, FOOT.drop1); if (kdr > 0) { x = mix(318, 336, kdr); z = R * (1 - kdr * kdr); rot = 12 * Math.sin(Math.PI * Math.min(1, kdr * 1.4)); }
         var kwr = tr - FOOT.drop1; if (kwr > 0) { rot = -11 * Math.sin(kwr * 10) * Math.exp(-kwr * 2.2); sq = kwr < .18 ? 1 - kwr / .18 : 0; x = 336 + 3 * Math.exp(-kwr * 3) * Math.sin(kwr * 18); z = 0; }
-        o = IO(P(t, A.rep - .3, A.rep - .05)) * (1 - IO(P(t, A.edge1 - .05, A.edge1 + .35))); }
+        o = IO(P(t, A.rep - .3, A.rep - .05)) * (1 - IO(P(t, A.english - .5, A.english - .15))); }
       // the loop: back to the frame-0 pose
       var kl = P(t, A.loop + .1, A.loop + .5); if (t >= A.loop) { x = 272; z = R; rot = 0; sq = 0; o = IO(kl); }
       return { x: x, z: z, rot: rot, sq: sq, o: o };
@@ -1986,7 +1986,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     PK.apply(t);
   }
   // ---------- live captions (as map-heads-up-v2): one line of 3 words at most on the light pill, each word at its own onset ----------
-  var KEYA = { grey: 1, edge: 1, find: 1 }, KEYL = { wide: 1, contrasting: 1, strip: 1, fifty: 1, five: 1, millimetres: 1, edge: 1, see: 1, every: 1 }, MC2 = document.createElement('canvas').getContext('2d');
+  var KEYA = { grey: 1, edge: 1, floor: 1, fall: 1 }, KEYL = { wide: 1, contrasting: 1, strip: 1, fifty: 1, five: 1, millimetres: 1, edge: 1, hide: 1, anymore: 1 }, MC2 = document.createElement('canvas').getContext('2d');
   function tw(s){ MC2.font = "600 34px 'Inter Tight', sans-serif"; return MC2.measureText(s).width; }
   function chunkHtml(ph, t, live){ var W2 = V.words, h = '';
     ph.forEach(function(j){ var w = W2[j], on = Math.ceil(w.s * 30 - 1e-6) / 30, k = live ? OUT(P(t, on - 1 / 30, on + .15)) * (t >= on ? 1 : 0) : 1, nm = w.w.replace(/[^a-z]/gi, '').toLowerCase();
