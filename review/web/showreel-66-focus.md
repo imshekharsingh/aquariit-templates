@@ -3,9 +3,9 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft 1 being built (scene scripts/explainer/focus.html, config scripts/explainer/focus.json, direction card review/web/showreel-66-focus.direction.md)
-NEXT: builder: Draft 1 with the real voice, put it in the app, tell the owner chat, then STOP
-TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label)
+STEP: stopped after 2 drafts, both FAIL on PACE only (draft 1 run 48747237994: line 1 at 4.64 words/s; draft 2 run 48750282571: 2.90 words/s overall, limit 2.7). Nothing is in the app yet.
+NEXT: owner chat: decide on a draft 3 (cost and a 4-word cut, see "Draft 3 proposal") or hold to Sat 12 Dec
+TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
 ## LOCKED
@@ -23,3 +23,17 @@ CURRENT DRAFT: #1
 - The W26-4 weakness ("a phone viewer has no keyboard, the bug is invisible") is answered by the picture: the ring the viewer sees after a tap is the bug, the keyboard part is shown with a Tab key and a "?".
 - Local stills (simulated voice): EMPTY none; STATIC none; SUBJECT FILL 58 %; HOOK BUG 0.05 / 1.65 s ok; SAFE ZONE ok; OVERLAP none; BAND clear; HOOK clear of the subject; FLOW cuts 0, dead runs none, continuity 69 %, strobes 0; ELEMENT SOUND 100 %.
 - Point 45 (before and after side by side): shown in time, not in space: the same three Tab presses with no ring (line 3) and with the blue ring (line 5). Named for the reviewer to judge.
+
+
+## Draft 1 (builder, 11 Dec, run 48747237994, branch claude/web-66-focus-d1)
+DRAFT 1: FAIL df8222a4 PACE: "Tap a button, and a ring sticks to it." 4.64 words/s (limit 4.5). Everything else PASS or WARN: HARMONY PASS (H4 0.83, H6 0.28), SPREAD 3 %, BULK, DEMO, BLACKBG, POP, VARIETY 16 %, DEAD, CALM, MUTE, EDGES, LOUD -14.0 LUFS, SOUND, ENDING (last word 2.8 s before the end); HUE WARN (waived); FLICKER WARN (peaks 24-25 at 2.7 s and 8.75 s); N14 WARN +7.0 dB; N4 WARN (headline keyword 188 px but 3.3x the median text, rule 4x).
+
+## Draft 2 (builder, 11 Dec, run 48750282571, branch claude/web-66-focus-d2; the one retry)
+Line 1 "Tap any button, and a ring sticks around it." (owner chat: pick whichever passes locally), voice.at 0.4 / 3.2 / 8.3 / 11.6 / 14.9, hits about -1.5 dB, bed .45 -> .6.
+DRAFT 2: FAIL 81ccdb8f PACE: script too dense, 50 words in 17.3 s = 2.90 words/s overall (at most 2.7). Every sentence passed (3.36 / 4.12 / 3.67 / 3.77 / 3.95 words/s); pauses 0.58, 1.26, 1.14, 1.14. LAB N14 hits +7.2 dB over the bed (rule 6.5): lowering the hits and raising the bed did not move it.
+The artifact could not be downloaded here (the blob host is not allowed in this session), so the draft MP4 was not put in the app and no draft.md is committed.
+
+## Draft 3 proposal (needs the owner chat's go: a third draft)
+- Cut 4 words, every line still a full sentence: line 2 "...and a tap gives it focus." -> "...and a tap gives focus." (-1); line 4 "Change focus to focus visible in your CSS." -> "Change it to focus visible." (-3). 46 words, about 2.66 words/s on the same 17.3 s span. Re-pin voice.at so the pause after line 2 is 1.15 s or less (it was 1.26).
+- N14: hits about 0.7x again and the bed back to .45 (raising the bed did not help), re-check the lab line on the draft.
+- Locked list: lines 1 and 2 keep their meaning; line 4 still names the fix on screen (the code card shows button:focus-visible).
