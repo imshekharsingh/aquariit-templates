@@ -3629,3 +3629,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - The fix plan for draft #3 (owner chat GO, cap +$12): two framings in the chip (wide die, then closer on the landing side from "Tilt"), a 38 % fall that hits (the lower plates flash and kick, a thud), 2 plates a side 2x thicker with longer overlap, a solid blue gap bar and a >< marker, chip light depth (cool key, inner vignette, amber bounce, lit anchor caps, two-tone package edge), a caption pill never more visible than its words.
 - Draft 7 (48775714750) PASS daf88664: PACE 2.61, HARMONY H6 0.37, ALIVE HOLD LIFE 0.53 s. The first dispatch (48775165801) stopped at the new SCRIPT gate (needs a "SCRIPT: TIMED <date> <n> words, <span> s, <w/s>" line from a real-voice timing); added from the measured drafts.
 - Lesson: a framing raised or lowered in one beat can touch the caption band in another (the wide die's lower edge met the pill top at 10.5 s): rerun preflight TEXT CLEAR after every camera change.
+
+## 11 Dec 2026 - tech-hdmi-price unhidden (re-push; the first branch conflicted) (owner chat session_01AYvWRhykdyMDYDGccKVe5a)
+- Render 4 Output QA PASS; critic NOT READY v4 (gut 6.5); posted on the client's own call ("post as is"). captions.json hidden false, format quickmyth, device home, payoff tip (channel values the check needs once visible).

@@ -5374,8 +5374,8 @@
   "channel": "tech",
   "postOn": "2026-12-11",
   "postAt": "14:00",
-  "format": "myth",
-  "device": "cable",
+  "format": "quickmyth",
+  "device": "home",
   "aiLabel": false,
   "concept": "Ref 29 L2 look on the lazy-v3 floor: two identical drawn HDMI cables drop in with tags $4 / $40 (example prices); 10x the PRICE. is struck on 'ten' and TESTED rises; the ULTRA HIGH SPEED label slides in and links to the $4 tag; a 4K/120 signal runs both cables (only the labelled one is proven, the other ends on '?'); the label morphs into a scan panel (Nordcable, NC-UHS2, 2 m, drawn); the price tags drop away on 'the price tag proves nothing'.",
   "note": "11 Dec 2026 builder session (owner chat session_01AYvWRiq348XQsnHwaMWPqF): concept review/tech/showreel-tech-hdmi-price.concept.md; HTML seek scene (GO-HTML), capture noGpu",
@@ -5404,7 +5404,7 @@
    "look": "dark",
    "hero": "two HDMI cables",
    "firstSecondTension": "yes",
-   "payoff": "fix",
+   "payoff": "tip",
    "source": "plan"
   },
   "cover": {
@@ -5419,7 +5419,7 @@
    "ref 29 (design/refs-report-2026-12-05.md)",
    "showreel-tech-ear-note-v2 (base scene)"
   ],
-  "hidden": true
+  "hidden": false
  },
  "showreel-c3-popcorn-decoy": {
   "channel": "c3",
