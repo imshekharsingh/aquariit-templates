@@ -65,7 +65,18 @@
   }
  ],
  "qa": {
-  "edges_ok": [],
+  "edges_ok": [
+   {
+    "from": 10.5,
+    "to": 13.1,
+    "sides": [
+     "left",
+     "top",
+     "bottom"
+    ],
+    "why": "the camera is in close (1.75) on the last nosing for the 55 mm marks: the model runs past the frame by design"
+   }
+  ],
   "subject": [
    54,
    354,
