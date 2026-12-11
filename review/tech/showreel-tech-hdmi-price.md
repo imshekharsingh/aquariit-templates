@@ -31,5 +31,6 @@ Owner chat round 1 (11 Dec): style frame 8, opening 6.5. Fixes applied (round 2)
    a fine rib texture along each tube, contact shadows .80.
 4. "=" sits on the compare line, between the two plugs, and leaves with it.
 5. Strike drawn in 0.3 s from "ten" - 0.08 s; PRICE leaves in 0.14 s; TESTED rises letter by letter and is whole 0.55 s after the strike ends.
-STYLE FRAME: 8/10 (owner chat, 11 Dec); re-shot after the layout move.
-OPENING: PENDING (owner chat, round 2)
+STYLE FRAME: APPROVED 11 Dec 2026 (owner chat, 8/10; re-shot after the layout move)
+OPENING: APPROVED 11 Dec 2026 (owner chat, round 2 8/10)
+Polish for the draft (owner chat): floor sheen + 11 % reflection of the lower cable below the hero; ambient lifted (edges #111617).
