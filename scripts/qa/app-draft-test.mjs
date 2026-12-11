@@ -117,4 +117,9 @@ ok('a bad kind, a duplicate id, a long text, a one-option choice and 21 items ar
 ok('a valid checklist is stored', (await ckp({ reel: 'showreel-t-one', n: 2, items: good })).j.items === 3);
 l = await (await get('/api/drafts?reel=showreel-t-one')).json();
 ok('the list carries the checks on that draft only; a draft with none has no checks field', l.drafts[0].checks.length === 3 && l.drafts[0].checks[1].options[1] === 'Skip Sunday' && l.drafts[1].checks === undefined);
+
+// ASKS (11 Dec 2026): details box always visible, one Send, "<choice> — <details>", reel asks inside the draft block
+const { askText } = new Function(html.slice(html.indexOf('  function askText('), html.indexOf('  function askEl(')) + '; return { askText };')();
+ok('ask answer = choice + details, the choice alone, or the details alone', askText('yes', 'at the headline') === 'yes \u2014 at the headline' && askText('no', '') === 'no' && askText('', ' my points ') === 'my points' && askText('', '') === '');
+ok('page: asks have the always-visible details box and one Send; reel asks show in the draft block and the wait bar counts them', /function askEl\(a\)[\s\S]*Add your points here \(optional\)[\s\S]*askText\(choice, ta\.value\)/.test(html) && /function rAsks\(/.test(html) && /rAsks\(b, name\)/.test(html) && /questions\? for you|' questions'/.test(html) && !/dcmore'/.test(html.replace(/\.dcmore\{[^}]*\}/, '')));
 console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0);

@@ -61,7 +61,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #ok{width:164px;height:30px;line-height:30px!important;border-radius:12px;background:rgba(93,152,240,.14);box-shadow:inset 0 0 0 1px rgba(93,152,240,.35);font:500 20px/34px var(--m);color:#8db9fa;text-align:center;opacity:0;z-index:6;white-space:nowrap}
 #tok{left:0;top:0;height:40px;padding:0 4px;border-radius:12px;font:500 26px/40px var(--m);color:#0a0c11;background:#5d98f0;box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 16px -4px rgba(0,0,0,.45);opacity:0;z-index:8;white-space:nowrap}
 #dot{left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:9px;background:#c88f7d;box-shadow:0 0 0 4px rgba(200,143,125,.22);opacity:0;z-index:8}
-#fing{left:0;top:0;width:120px;height:220px;z-index:8;pointer-events:none;opacity:0;transform-origin:30px 14px}
+#fing{left:0;top:0;width:170px;height:260px;z-index:8;pointer-events:none;opacity:0;transform-origin:50px 14px;overflow:visible}
 #meter{left:44px;top:684px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:44px;align-items:baseline;font:500 18px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
 #meter b{display:inline-block;font:800 28px/1 var(--f);letter-spacing:-.02em;color:#c88f7d;margin-left:12px;font-variant-numeric:tabular-nums;transform-origin:0 100%}
 #hl{left:34px;top:125px;width:480px;height:172px;overflow:hidden;z-index:12}
@@ -109,11 +109,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
   <div id="ok" class="a">&#10003; no ring</div>
   <div id="tok" class="a">-visible</div>
   <div id="dot" class="a"></div>
-  <svg id="fing" class="a" viewBox="0 0 120 220"><defs><linearGradient id="fg1" x1="0" x2="1"><stop offset="0" stop-color="#7f7264"/><stop offset=".35" stop-color="#a39483"/><stop offset=".75" stop-color="#928473"/><stop offset="1" stop-color="#716457"/></linearGradient><linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5a693"/><stop offset="1" stop-color="#a29380"/></linearGradient></defs>
-    <path d="M2 28 C2 10 14 0 30 0 C46 0 58 10 58 28 L58 220 L2 220 Z" fill="url(#fg1)"/>
-    <path d="M12 26 C12 13 20 7 30 7 C40 7 48 13 48 26 L48 44 C48 50 44 53 30 53 C16 53 12 50 12 44 Z" fill="url(#fg2)" stroke="rgba(120,108,95,.35)" stroke-width="1.5"/>
-    <path d="M17 22 C19 14 25 11 30 11" fill="none" stroke="rgba(255,236,214,.45)" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M8 96 C20 100 40 100 52 96 M8 104 C20 108 40 108 52 104" fill="none" stroke="rgba(120,108,95,.28)" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <svg id="fing" class="a" viewBox="-20 0 170 260"><defs><linearGradient id="fg1" x1="0" x2="1"><stop offset="0" stop-color="#7f7264"/><stop offset=".4" stop-color="#a39483"/><stop offset=".8" stop-color="#928473"/><stop offset="1" stop-color="#716457"/></linearGradient><linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5a693"/><stop offset="1" stop-color="#a29380"/></linearGradient><linearGradient id="fg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a8b7a"/><stop offset="1" stop-color="#6f6356"/></linearGradient></defs><path d="M2 28 C2 10 14 0 30 0 C46 0 58 10 58 28 L58 96 C70 90 84 92 92 102 C104 98 118 104 122 116 C134 114 146 124 146 140 L146 196 C146 226 124 246 96 250 L96 260 L28 260 L28 236 C14 222 6 204 6 182 L2 120 Z" fill="url(#fg1)"/><path d="M-14 112 C-20 98 -10 88 2 92 C14 96 26 110 34 128 L42 150 C30 160 10 152 -2 136 Z" fill="url(#fg3)"/><path d="M12 26 C12 13 20 7 30 7 C40 7 48 13 48 26 L48 44 C48 50 44 53 30 53 C16 53 12 50 12 44 Z" fill="url(#fg2)" stroke="rgba(120,108,95,.35)" stroke-width="1.5"/><path d="M17 22 C19 14 25 11 30 11" fill="none" stroke="rgba(255,236,214,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M8 82 C20 86 40 86 52 82 M60 112 C66 120 66 136 62 150 M94 118 C100 128 100 142 96 156 M124 132 C128 142 128 154 124 166" fill="none" stroke="rgba(70,60,50,.35)" stroke-width="2" stroke-linecap="round"/></svg>
   <div id="meter" class="a"><span>TAPS<b id="m1">0</b></span><span>RING STUCK<b id="m2">0</b></span></div>
 </div>
 <div id="hl" class="a" data-hook><div id="h0"></div><div id="h1"></div></div>
@@ -1300,8 +1296,8 @@ var PF = (function(){
   var CARD = { x: 38, y: 318 }, STOP = [{ x: 28, y: 28, w: 150, h: 150, r: 22 }, { x: 200, y: 136, w: 236, h: 48, r: 16 }, { x: 28, y: 200, w: 408, h: 124, r: 62 }];
   var QAT = [[24, 166], [436, 186], [440, 214]];   // where the "?" sits on each stop (its top right corner)
   var BTN = STOP[2], TAPW = [358, 568];             // the finger's point on the button (world)
-  var CODE = { x: 38, y: 300, w: 464, h: 150, r: 24 }, CHIP = { x: 34, y: 606, w: 232, h: 72, r: 18 }, KEY = { x: 30, y: 604, w: 108, h: 100, r: 24 };
-  var ROW = [{ x: 152, y: 616, w: 96, h: 74, r: 37 }, { x: 260, y: 616, w: 96, h: 74, r: 37 }, { x: 368, y: 616, w: 96, h: 74, r: 37 }];   // draft #1 sent back: the lower half holds the Tab key and a row of 3 buttons
+  var CODE = { x: 38, y: 300, w: 464, h: 150, r: 24 }, CHIP = { x: 34, y: 606, w: 232, h: 72, r: 18 }, KEY = { x: 30, y: 618, w: 108, h: 96, r: 24 };
+  var ROW = [{ x: 152, y: 630, w: 96, h: 74, r: 37 }, { x: 260, y: 630, w: 96, h: 74, r: 37 }, { x: 368, y: 630, w: 96, h: 74, r: 37 }];   // draft #1 sent back: the lower half holds the Tab key and a row of 3 buttons
   var HL = [
     '<s>Why the</s><u><r>ring?</r></u>',
     '<s>Tap gives</s><u><r>focus.</r></u>',
@@ -1317,7 +1313,8 @@ var PF = (function(){
   function cam(t){
     var z = mix(1.03, 1.05, P(t, 0, A.s1))   /* client D2 (edges): 1.07 put the card's edge 4.5 px from the meter digits */, cy = pin(z), c = { x: 270, y: cy, z: z }, k;
     k = IO(P(t, A.s1 - .1, A.s1 + .7)); c = { x: 270, y: mix(c.y, 478, k), z: mix(c.z, .96, k) };   // client D2 (edges): 8 px higher so the card's edge clears the meter digits (TEXT CLEAR 3.5-4.25 s)
-    k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 542, k), z: mix(c.z, .82, k) };
+    k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 515, k), z: mix(c.z, .82, k) };   // draft #3 sent back: the card centred lower
+    k = IO(P(t, A.row + .2, A.s3)); c = { x: 270, y: c.y + 16 * k * (1 - IO(P(t, A.s3, A.s3 + .8))), z: c.z * (1 + .035 * k * (1 - IO(P(t, A.s3, A.s3 + .8)))) };   // the 1.6 s still at line 3: the camera leans toward the row
     k = P(t, A.s3, A.s4 - .2); c = { x: 270, y: c.y, z: c.z * (1 + .035 * IO(k)) };
     k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .82, k) };
     k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .06 * k;
@@ -1354,7 +1351,7 @@ var PF = (function(){
     // B5: the card folds to a chip again, the key unfolds; "taps": a tap, no ring; "Tab": three presses walk a blue ring mug -> size -> button
     A.chip5 = A.s4 - .05; A.key5 = A.s4 + .5; A.tap5 = Math.max(WA(/^taps?$/, A.s4), A.chip5 + .3);
     TAPS.push({ t: A.tap5, ring: 'none' });
-    var tb = Math.max(W('tab', 1), A.key5 + .55); KP5 = [tb, tb + .65, tb + 1.3].filter(function(x){ return x < A.loop - .45; });
+    var tb = Math.max(W('tab', 1), A.key5 + .55); KP5 = [tb, tb + .55, tb + 1.1].filter(function(x){ return x < A.loop - .45; }); A.home = KP5.length ? Math.min(KP5[KP5.length - 1] + .95, A.loop - .75) : 99;   // beat (c): the ring comes home to Add to bag
     TAPS.push({ t: DUR, ring: 'flash' });   // the loop: the finger is back down on the button at the last frame (= frame 0)
     HLT = [0, A.focus1 - .1, A.lost - .05, A.vis, tb - .05, A.loop + .05];
     window.COVER = 1.2;
@@ -1382,6 +1379,7 @@ var PF = (function(){
     KM.transition('morph', A.loop, DUR - A.loop, false);
     [[A.s1 - .1, .8], [A.s2 + .4, .8], [A.s4 - .1, .7]].forEach(function(q){ KM.cue({ t: q[0], k: 'move', d: q[1], g: .24, dir: -1, x: 255, x2: 255, r: .25 }); });
     KM.cue({ t: DUR - .45, k: 'swish', d: .5, g: .3, p: -.6 });
+    if (A.home < 90) { KM.cue({ t: A.home, k: 'move', d: .45, g: .2, dir: -1, x: 420, x2: 300, r: .25 }); KM.cue({ t: A.home + .45, k: 'pop', g: .22, p: 7 }); }   // beat (c): the ring comes home
     KM.mark($('card'), 'tree', 'the card rides the camera; its parts react on taps, presses and hops, each with its cue'); KM.mark($('world'), 'tree', 'the camera moves have their cues'); ['hl', 'meter', 'code', 'key', 'row', 'rrow', 'outl'].forEach(function(id){ KM.mark($(id), 'tree', 'each change lands on its own cue (headline swap, count step, typing ticks, key press)'); });
     ['card', 'world', 'code', 'cd', 'strike', 'kl', 'keyb', 'tok', 'dot', 'fing', 'lnk', 'lp', 'q', 'ripple', 'rings', 'rg', 'bsw', 'meter', 'hl', 'vp', 'btn', 'btnw', 'gnd', 'pool', 'cshadow', 'ok'].forEach(function(id){ if ($(id)) KM.mark($(id), 'self', 'rides the cue of the event that moves it'); });
     KM.sfx($('band'), 0, 'enter', { size: 'small', g: .4 });
@@ -1392,6 +1390,8 @@ var PF = (function(){
       // N14 (drafts 1-3: +7.0 / +7.2 / +7.7 dB as every cue went down): the lab takes the median of ALL hits against the mix median, so a global cut drops the
       // soft ticks out of the count and the median hit gets louder. Draft 4: soft cues (g .25 and under) back at full level, only the loud impacts compressed.
       if (q.g > .25) q.g = +(.25 + (q.g - .25) * .3).toFixed(3);
+      // N14 sound pass (owner chat, after draft #3: +9.1 dB on effect hits only): the impacts (touch, hit, pop, snap, resolve, swell, whoosh) about 5 dB lower; moves and swishes kept
+      if (/^(touch|hit|pop|snap|resolve|swell|whoosh|blip)$/.test(q.k)) q.g = +(q.g * .56).toFixed(3);
       // N14 (owner chat, draft #1 sent back): the smallest layer (every tick, every cue under g .1) is muted, so the detected hits are the main taps, presses and hits
       if (KW.some(function(k){ return q.t >= k + .05 && q.t <= k + .25; })) q.g = +(q.g * .25).toFixed(3); return q; }).filter(function(q){ return q.k !== 'tick' && q.g >= .1; });
   }
@@ -1403,6 +1403,7 @@ var PF = (function(){
     o.fl = Math.max(o.fl, Math.exp(-Math.max(0, t - (A.dot1 + .6)) / .22) * (t >= A.dot1 + .56 && t < A.dot1 + 1.4 ? 1 : 0), Math.exp(-Math.max(0, t - (A.down + .55)) / .22) * (t >= A.down + .5 && t < A.down + 1.3 ? 1 : 0));
     if (t >= A.del) o.draw = 1 - EASE(P(t, A.del, A.del + .62));                 // "Delete": it unwinds with the strike
     if (t >= A.s4) { o.draw = 0; o.col = ACC; }
+    if (t >= A.home) { o.b = STOP[2]; o.col = ACC; o.draw = EASE(P(t, A.home, A.home + .45)); o.fl = Math.max(Math.exp(-Math.max(0, t - (A.home + .45)) / .3) * .8, P(t, A.home + .6, A.home + .9) * (.25 + .15 * Math.sin((t - A.home) * 4.2))); }
     if (false) {                                                                  // (draft #1 sent back) the Tab walk moved to the row: rowRing()
       var j = 0; for (var k = 0; k < KP5.length; k++) if (t >= KP5[k] + .3) j = k;
       o.draw = EASE(P(t, KP5[0] + .3, KP5[0] + .75));
@@ -1416,6 +1417,8 @@ var PF = (function(){
   function seek(t){
     t = Math.max(0, Math.min(DUR, t));
     var c = cam(t), i;
+    // draft #3 sent back (clipped glyphs): the code card covers the card's whole top row (mug, name, size) from its top edge to just above the button, in every framing
+    var cpt = scr(c, CARD.x, CARD.y); CODE.x = cpt[0] - 12; CODE.y = cpt[1] - 10; CODE.w = 464 * c.z + 24; CODE.h = BTN.y * c.z + 2;
     $('world').style.transform = 'translate(' + (270 - c.x * c.z).toFixed(2) + 'px,' + (484 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(4) + ')';
     // light: the pool follows the card; it warms with the fault and cools with the fix
     var fixK = P(t, A.land - .1, A.land + .6) * (1 - P(t, A.loop, DUR));
@@ -1443,10 +1446,10 @@ var PF = (function(){
     // client D2 (flickers): the finger crossed whole tiles in one frame on its fast entries and exits. Between the 0 s and 1.6 s taps it hovers
     // (lifts 70 px and comes back down); every other entry and exit runs 0.9 s from the frame edge, never faded
     TAPS.forEach(function(q){ var hov = q.t === 0, a1 = EASE(P(t, q.t - .95, q.t - .06)), l1 = hov ? 0 : EASE(P(t, q.t + .14, q.t + 1.04)), o = (q.t === 0 || t >= q.t - .95) && l1 < 1 ? 1 : 0;
-      if (hov && t > 1.6) o = 0; if (o > best && o > 0) { best = o; fo = o; var p = scr(c, TAPW[0], TAPW[1]); var ex = Math.max(150, 600 - p[0]), hv = hov ? Math.sin(Math.PI * IO(P(t, .14, 1.54))) : 0;
-        fx = p[0] + mix(ex, 0, a1) + l1 * ex + 46 * hv; fy = p[1] + mix(50 * c.z - 30 * (1 - c.z), 0, a1) + l1 * 30 * c.z - 34 * hv + 3 * P(t, q.t - .08, q.t) * (1 - l1); } });
-    $('fing').style.opacity = fo.toFixed(3); $('fing').style.left = (fx - 30).toFixed(1) + 'px'; $('fing').style.top = (fy - 14).toFixed(1) + 'px';
-    $('fing').style.transform = 'rotate(' + mix(-20, -72, cl((1.0 - c.z) / .18)).toFixed(1) + 'deg) scale(' + (.92 + .08 * c.z).toFixed(3) + ')';
+      if (hov && t > 1.6) o = 0; if (o > best && o > 0) { best = o; fo = o; var p = scr(c, TAPW[0], TAPW[1]); var ex = 150, ey = Math.max(240, 760 - p[1]), hv = hov ? Math.sin(Math.PI * IO(P(t, .14, 1.54))) : 0;   // draft #3 sent back: a hand from the bottom-right corner
+        fx = p[0] + mix(ex, 0, a1) + l1 * ex + 40 * hv; fy = p[1] + mix(ey, 0, a1) + l1 * ey - 40 * hv + 3 * P(t, q.t - .08, q.t) * (1 - l1); } });
+    $('fing').style.opacity = fo.toFixed(3); if (fo <= 0) { fx = 470; fy = 900; } $('fing').style.left = (fx - 50).toFixed(1) + 'px'; $('fing').style.top = (fy - 14).toFixed(1) + 'px';   // hidden: parked below the stage (its dissolve can never show a ghost hand)
+    $('fing').style.transform = 'rotate(-26deg) scale(' + (.86 + .1 * c.z).toFixed(3) + ')';
     // ---- the meter (B1, B2): TAPS and RINGS, each steps on its event; it leaves into the card as the camera pulls back ----
     var n1 = 0, n2 = 0; [0, 1.6, A.tap2].forEach(function(x){ if (t >= x) n1++; }); [0, 1.6, A.down + .55].forEach(function(x){ if (t >= x - .02) n2++; });
     var m5 = t >= A.tap5 - .3 && t < A.loop + .15; if (m5) { n1 = t >= A.tap5 ? 1 : 0; n2 = 0; } if (t >= A.loop + .15) { n1 = 1; n2 = 1; }   // after the fix: taps go on, RING STUCK stays at 0 (blue)
@@ -1458,7 +1461,7 @@ var PF = (function(){
     // ---- the code card: grows out of the button, folds to a chip, grows back, folds again, goes back into the button at the loop ----
     var bs = btnScr(c), cb, co = 1, csc = 1, cd = $('cd');
     if (t < A.grow) { cb = bs; co = 0; }
-    else { cb = lerpB(seed(c, true), CODE, BACK(P(t, A.grow, A.grow + .75))); co = P(t, A.grow, A.grow + .15); }
+    else { cb = lerpB(seed(c, true), CODE, BACK(P(t, A.grow, A.grow + .9), .6)); co = P(t, A.grow, A.grow + .15); }
     // (draft #1 sent back) no chip folds: the code card holds over the card's top; the lower half belongs to the key and the row
     if (t >= A.loop) { cb = lerpB(cb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); co = 1 - P(t, A.loop, A.loop + .28); }
     box($('code'), cb); $('code').style.opacity = co.toFixed(3);
@@ -1480,7 +1483,7 @@ var PF = (function(){
     else if (t < b0) L2 = '<span class="r">' + V1.slice(0, Math.round(5 * P(t, A.del + .35, A.del + .6))) + '</span>';
     else if (t < b0 + .25) L2 = '<span class="r">' + V1.slice(0, Math.round(5 * (1 - P(t, b0, b0 + .25)))) + '</span>';
     else L2 = '<span class="k">' + V0.slice(0, Math.round(10 * P(t, b0 + .25, b0 + .6))) + '</span>';
-    var html = 'button<span class="' + (t >= A.vis && t < A.loop + .3 ? 'k' : 'r') + '" style="' + (t >= A.vis && t < A.loop + .3 ? '' : 'color:' + mixC('#dca592', '#f3c3b2', Math.min(1, fhl * 2.6))) + '">:focus</span><span class="b" style="color:' + mixC('#8db9fa', '#e4eeff', bump(t, A.fly - .2, .7)) + '">' + '-visible'.slice(0, nv) + '</span> {\n  <span class="k">outline: </span>' + L2 + '\n}';
+    var html = 'button<span class="' + (t >= A.vis && t < A.loop + .3 ? 'k' : 'r') + '" style="' + (t >= A.vis && t < A.loop + .3 ? '' : 'color:' + mixC('#dca592', '#f3c3b2', Math.min(1, fhl * 2.6))) + '">:focus</span><span class="b" style="color:' + mixC('#8db9fa', '#e4eeff', Math.max(bump(t, A.fly - .2, .7), KP5.reduce(function(m, x){ return Math.max(m, bump(t, x - .05, .45)); }, 0))) + '">' + '-visible'.slice(0, nv) + '</span> {\n  <span class="k">outline: </span>' + L2 + '\n}';
     if (cd.__h !== html) { cd.innerHTML = html; cd.__h = html; }
     var sk = t < A.del ? 0 : t < A.big + .5 ? EASE(P(t, A.del, A.del + .6)) : 1 - EASE(P(t, A.big + .5, A.big + 1));
     $('strike').style.width = (CW * 19 * sk).toFixed(1) + 'px'; $('strike').style.left = ((26 + CW * 2) * csc).toFixed(1) + 'px'; $('strike').style.top = ((22 + 40 + 21) * csc).toFixed(1) + 'px'; $('strike').style.transform = 'scaleY(' + csc.toFixed(3) + ')'; $('strike').style.transformOrigin = '0 0';
@@ -1516,6 +1519,7 @@ var PF = (function(){
     else dt.style.boxShadow = '0 0 0 4px rgba(200,143,125,.22)';
     $('tok').style.opacity = 0;
     var sw = P(t, A.land - .05, A.land + .7), swi = $('bsw').firstChild;
+    [A.tap5 + .2, A.home + .35].forEach(function(x){ var q = P(t, x, x + .7); if (q > 0 && q < 1) sw = q; });
     swi.style.left = mix(-140, 440, EASE(sw)).toFixed(1) + 'px'; swi.style.opacity = (sw > 0 && sw < 1 ? Math.sin(Math.PI * sw) * .9 : 0).toFixed(3);
     // ---- the clean tap (B5): a small mark under the button ----
     var okk = P(t, A.tap5 + .25, A.tap5 + .55) * (1 - P(t, (KP5[0] || A.loop) + .2, (KP5[0] || A.loop) + .5));
@@ -1542,6 +1546,7 @@ var PF = (function(){
     if (j > 0 && t < KP5[j] + .5) { o.j = j - 1; o.draw = 1 - EASE(P(t, KP5[j] + .3, KP5[j] + .5)); } else if (j > 0) o.draw = EASE(P(t, KP5[j] + .5, KP5[j] + .85));
     o.fl = Math.exp(-Math.max(0, t - (KP5[j] + .75)) / .25) * .7;
     if (j === KP5.length - 1) o.fl = Math.max(o.fl, P(t, KP5[j] + .9, KP5[j] + 1.3) * (.22 + .18 * Math.sin((t - KP5[j]) * 4.2)));
+    if (t >= A.home - .2) o.draw *= 1 - P(t, A.home - .2, A.home + .05);   // it leaves Share as it travels home
     if (t >= A.loop) o.draw *= 1 - P(t, A.loop, A.loop + .25);
     return o; }
   function rowDraw(t, c){ var bs = btnScr(c), R = rowRing(t);
@@ -1561,7 +1566,7 @@ var PF = (function(){
     rr.style.filter = R.fl > .02 ? 'drop-shadow(0 0 ' + (9 * R.fl).toFixed(1) + 'px rgba(93,152,240,.55))' : 'none'; }
   // ---- client D2 (draft #2 Not yet): every element draws itself on its word: its outline strokes in, the body grows inside with an overshoot, the label types on;
   // the outline then settles into a faint rim that breathes (idle life) ----
-  function BACK(k){ k = cl(k); var c1 = 1.15, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }
+  function BACK(k, c1){ k = cl(k); c1 = c1 == null ? 1.15 : c1; var c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }
   function outl(id, b, t, t0, d, gone){ var e = $(id); if (!b || t < t0 || gone >= 1) { e.setAttribute('opacity', '0'); return; }
     var k = EASE(P(t, t0, t0 + d)), st = P(t, t0 + d, t0 + d + .45), a = (1 - .8 * st) * (1 - gone) * (.75 + .25 * cyc(t, 9, t0));
     e.setAttribute('x', b.x.toFixed(2)); e.setAttribute('y', b.y.toFixed(2)); e.setAttribute('width', Math.max(1, b.w).toFixed(2)); e.setAttribute('height', Math.max(1, b.h).toFixed(2)); e.setAttribute('rx', Math.min(b.r, b.h / 2).toFixed(2));
