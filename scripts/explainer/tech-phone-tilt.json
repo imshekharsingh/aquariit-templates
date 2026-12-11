@@ -1,8 +1,8 @@
 {
  "name": "showreel-tech-phone-tilt",
  "seek": "scripts/explainer/tech-phone-tilt.html",
- "style": "Ref 29 L2 look, lane 1 what's inside: one graphite set with a cool blue key (#7fb0ff), one continuous camera from a drawn generic phone (mid-turn at frame 0, the photo still tilted) through the clearing glass to a 2 mm LGA package on a dark teal board (dimension line on 'two millimetres'), the lid lifts on 'holding', a push into the drawn MEMS die (heavy perforated mass on four serpentine springs, moving plates between fixed plates); on 'Tilt' a phone inset drops in and the whole view turns with it, an amber gravity arrow points straight down, the mass falls 30 % of its width with overshoot from a dashed rest outline, the closing gaps light blue; the fixed plates light in turn on 'plates', a pulse runs out, the camera pulls back out through the glass and the phone turns its picture on 'turns'. Captions rise word by word. Tech grade only (finish layer).",
- "dur": 20.3,
+ "style": "Ref 29 L2 look, lane 1 what's inside: one graphite set with a cool blue key (#7fb0ff), one continuous camera from a drawn generic phone (mid-turn at frame 0, the photo still tilted) through the clearing glass to a 2 mm LGA package on a dark navy board (dimension line on 'two millimetres'), the lid lifts on 'holding', a push into the drawn MEMS die (heavy perforated mass on four serpentine springs, moving plates between fixed plates); on 'Tilt' a phone inset drops in and the whole view turns with it, an amber gravity arrow points straight down, the mass falls 30 % of its width with overshoot from a dashed rest outline, the closing gaps light blue; the fixed plates light in turn on 'plates', a pulse runs out, the camera pulls back out through the glass and the phone turns its picture on 'turns'. Captions rise word by word. Tech grade only (finish layer).",
+ "dur": 18.4,
  "max_len": 22,
  "fps": 60,
  "blur": 3,
@@ -21,9 +21,9 @@
   "gap": 0.8,
   "at": [
    0.3,
-   5.0,
-   10.3,
-   14.6
+   4.43,
+   9.39,
+   13.23
   ]
  },
  "qa": {
@@ -49,18 +49,23 @@
   ],
   "flicker_ok": [
    [
-    4.6,
-    6.1,
-    "the dive through the glass (pushThrough, declared on the direction card; one continuous zoom from the phone to the 2 mm chip)"
+    1.6,
+    2.9,
+    "the photo turns 90 degrees in 0.75 s on 'turns' (declared fast move, direction card)"
    ],
    [
-    16.0,
-    17.5,
-    "the pull back out through the glass to the phone (pushThrough, declared)"
+    4.2,
+    6.0,
+    "the dive through the glass (pushThrough, declared; one continuous zoom from the phone to the 2 mm chip)"
    ],
    [
-    19.3,
-    20.3,
+    14.3,
+    16.4,
+    "the pull back out through the glass to the phone; the lid swings shut on the way (pushThrough, declared)"
+   ],
+   [
+    17.3,
+    18.4,
     "the loop: the phone rolls back to frame 0's mid-turn (declared)"
    ]
   ],
