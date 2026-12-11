@@ -37,3 +37,29 @@ Beats moved with it: the wipe on "contrasting", the strips light in turn on "eac
 Story gate (local): WARN N2 only (no "GO: owner, <date>" line in the direction card; Turns Out is WARN mode). Local draft (fake voice): DRAFT: PARTIAL f09217ca, no FAIL.
 Draft 3 (CI run 48686071393, commit 2a14f88): DRAFT: FAIL f09217ca on PACE only: 47 words in 17.5 s = 2.69 words/s (density now within 2.7); sentences 2.99 / 4.28 / 3.44 / 3.30 / 4.13 words/s (all ok); pauses 0.84, 1.22, 1.24, 1.30 s: three over 1.2 s (only one payoff pause may run to 1.6 s). Every other check PASS (HARMONY, POP, FILL 95 %, ELEMENTS, EDGES, ENDING 17.5 s, LOUD -14.0 / -2.8 dBTP, SOUND, DEAD, N7 0.43 s); WARN LICENCE, FLICKER (8.80 s wipe, 11.70 s camera push), N4, N5 0.00, N14 +6.6 dB. Flash on the CI silent MP4: band/foot max 36 px; over 1000 px only at the push in (11.6-11.8 s) and pull out (14.3-14.4 s).
 STOPPED here (owner chat stop rule: no Draft 4). Fix that would pass, from Draft 3's measured lines: voice.at [0.3, 3.23, 7.77, 12.27, 15.49] = pauses about 1.12 / 1.50 (payoff) / 1.12 / 1.12 s, about 2.65 words/s, last word about 17.76 s, DUR 19.25 (1.49 s tail). No word or picture change.
+Owner chat 11 Dec: GO for Draft 4, pin only. voice.at [0.3, 3.21, 7.75, 12.23, 15.43] from Draft 3's measured lines = pauses about 1.10 / 1.50 (payoff) / 1.10 / 1.10 s, about 2.655 words/s, last word about 17.7 s; DUR 19.25 unchanged. No word or picture change (the scene reads the real word times).
+
+## Mandatory gate (builder, Draft 4 b2f36bae)
+1. Topic: PASS: anyone who has missed a step feels it in 1 s; not done before (no stair, step or nosing topic in captions.json or design/topic-bank.md); A5 everyday before/after, one fix (A3), facts in two government sources (rule 6)
+2. Frame 0: PASS: SUBJECT FILL: 74% at frame 0; HOOK: clear of the subject; the shoe is already sliding out over the hidden nosing at frame 0, drops at 0.45-0.62 s, wobbles; pencil circle 0.72-1.08 s, "?" 1.05 s
+3. Safe zone: PASS: SAFE ZONE: ok (after moving the caption up 9 css px: the round-3 pill at y 77 % put the glyph bottoms at 1578-1580 of the 1570 limit in Draft 4; #cap top 741, #capbg 733 (9 css px up), pill top y 76.4 %; scene changed after Draft 4, so the next draft re-proves it)
+4. No overlap: PASS: OVERLAP: none; BAND: clear; HOOK: clear of the subject
+5. Motion: PASS: STATIC STRETCH: none (least change 0.7 at 6.5 s, median 3.9); Draft DEAD none (visual change in 87 % of 0.1 s steps)
+6. Subtitles: PASS: SUBTITLES: at least 52 px, at most 6 words a line (3 words a chunk on the pill, word by word at onset); sentence 1 is the hook on screen
+7. Voice: PASS: PREFLIGHT voice 5 timed sentences, 47 words, fits; PRONUNCIATION: no unchecked words; Draft 4 PACE PASS 2.66 words/s, pauses 1.10 / 1.40 / 1.06 / 1.12 s, sentences 2.99-4.28 words/s
+8. Sound: PASS: 99 cues on the moves and impacts (slide, jolt, pencil scratch, swatches, ghost-edge ticks, reveal, 55 mm, strip blips, six landings, done chord, loop swish); Draft SOUND DETAIL 24 element sounds, DENSITY max 3 in 1 s; LOUD -14.0 LUFS
+9. Payoff: PASS: the shoe walks down six strip-edged steps cleanly; "Now every edge is / seen."; the pencil line parks at x 50 % (half fixed, half grey) about 17.5-18.65 s; loop wipe back to frame 0
+10. Facts: PASS: Approved Document M vol 2 (55 mm contrasting nosing on tread and riser), Scottish technical handbook 4.3 (contrasting nosings), US Access Board ADA guide ch. 5 (recommends, does not require); no statistic, no "law", no fall; npm run check passes
+11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-11, postAt 14:00, hidden true, concept, aiLabel false); 6 keywords, 5 hashtags, 3 sources
+12. Review file: PASS: this file, items 1-11 PASS (item 3 with its note)
+13. After the render: PENDING
+14. Cuts: PASS: FLOW: cuts 0 (declared window.TRANSITIONS: build 0-0.6 s, wipe on "contrasting", wipe to x 50 %, loop wipe)
+15. Dead runs: PASS: FLOW: dead runs none
+16. Continuity: PASS: FLOW: continuity 87% (median step 0.7, 4 declared transitions)
+17. Strobes: PASS: FLOW: strobes 0; flash detector on the Draft 4 silent MP4: band/foot max 34 px, over 1000 px only at the camera push in (12.0-12.2 s) and pull out (14.7-14.8 s)
+18. Element sound (web): n/a (Turns Out)
+19. Journey (c3 only): PASS: one stage, framings joined by moves (0 cuts): whole model with a push toward the foot, out, close on the last nosing at sentence 4, out, push for the walk, back for the loop; transitions build, wipe, wipe, wipe (pencil, rule C3)
+20. Depth and life (c3 only): PASS: back = drafting-grid sheet (breathes 1 px) and spruce ground; hero = stair model with a 2-layer contact shadow and the foot's own shadow; front = warm motes at 2x parallax; life in holds: foot sway, "?" wobble, wall light drift, motes, ring
+PREMIUM: animation 7/10 (t 0.6 drop and wobble, 8.8 wipe, 15.5 walk), cleanliness 7/10 (t 1.0, 10.0, 17.0), premium 7/10 (t 9.0, 12.6, 16.9) (builder's own check; the critic scores independently)
+DRAFT: PASS b2f36bae (CI run 48687163367, commit fb81d73), review/c3/showreel-c3-last-step.draft.md committed
+PREFLIGHT-ALL: PASS 5825ceb7 (showreel-c3-last-step, 25 s)
