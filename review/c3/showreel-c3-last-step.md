@@ -52,7 +52,7 @@ Owner chat 11 Dec: GO for Draft 4, pin only. voice.at [0.3, 3.21, 7.75, 12.23, 1
 10. Facts: PASS: Approved Document M vol 2 (55 mm contrasting nosing on tread and riser), Scottish technical handbook 4.3 (contrasting nosings), US Access Board ADA guide ch. 5 (recommends, does not require); no statistic, no "law", no fall; npm run check passes
 11. Post data: PASS: captions.json entry (c3, engine design, postOn 2026-12-11, postAt 14:00, hidden true, concept, aiLabel false); 6 keywords, 5 hashtags, 3 sources
 12. Review file: PASS: this file, items 1-11 PASS (item 3 with its note)
-13. After the render: PENDING
+13. After the render: PASS: render 3 (run 48702104875, Draft 7 d9a8d38b): -13.9 LUFS, -2.5 dBTP; flash band/foot 48 px, over 1000 px only at the push in and pull out; "see" sits like any clean word (bed dip about 15 dB); picture identical to render 2 (mean diff 0.14 of 255); the critic's v3 verdict below is READY
 14. Cuts: PASS: FLOW: cuts 0 (declared window.TRANSITIONS: build 0-0.6 s, wipe on "contrasting", wipe to x 50 %, loop wipe)
 15. Dead runs: PASS: FLOW: dead runs none
 16. Continuity: PASS: FLOW: continuity 87% (median step 0.7, 4 declared transitions)
@@ -138,3 +138,12 @@ Proof on render 2's own voice (local scripts/showreel/sound.py with the render's
 PREFLIGHT-ALL: PASS d9a8d38b (showreel-c3-last-step, 24 s)
 Draft 7 (CI run 48701077173): DRAFT: PASS d9a8d38b = PREFLIGHT-ALL PASS d9a8d38b; pauses 1.10 / 1.40 / 1.04 / 1.12 s; no FAIL.
 render 3: client standing yes on Turns Out cost, owner chat 11 Dec
+
+## CRITIC FINAL v3 (11 Dec)
+Render 3 final reel-files/showreel-c3-last-step.mp4 (run 48702104875, Draft 7 PASS d9a8d38b, 1080x1920, 30 fps, 19.25 s). Only change since v2: the bed dips 14 dB under "see" (17.28-17.98 s) and the done chord follows the word.
+Picture against render 2 (my decoded render-2 frames, all 577 frames, 135x240 grey): mean change 0.14, largest 0.21 of 255 (encode noise), no frame over 0.5: the picture is unchanged, so v2's picture results stand (12 clean caption swaps, wipe 9.43-9.80 s, loop 0.67 against a 0.39 step, x 49.6 % park 1.23 s, model edge 3 %+ over 0-3 s, flash band/foot 48 px, over 1000 px only at the push in and pull out).
+Sound, my method (narration.wav aligned and gain-matched to the mix; "rest" = mix minus voice): LOUD -13.9 LUFS, true peak -2.5 dBTP, LRA 1.6 LU. The rest of the mix falls from -20.6 dBFS (15.4-17.2 s) to -27.5 dBFS (17.30-17.95 s, voice error included); in the gaps of "see" (17.30-17.50 s and after the vowel) the bed floor is about -40 dBFS against about -23 dBFS before, so it dips about 15 dB. Over 17.40-17.65 s the rest against the voice is -5 / -4 / +1 dB (low / mid / high), the same as clean words with no cues ("English" -5 / -4 / 0, "stairs" -5 / -5 / -1, "easy" -5 / -3 / 0). The high band reads rest = voice to the dB on every 20 ms frame across the line (the subtraction's own floor, not a masker). On the vowel (17.52-17.62 s) the voice is -24 to -29 dBFS, with the bed about 13-16 dB under it. "see" is whole: it ends 17.90 s (1.35 s before the end) and decays smoothly with no clip. Key words as v2: PASS.
+FLOOR: 11 of 11. FIRST SECOND (A7): 6 of 7 (item 4 no; items 1-3 yes). LOCKED: 14 of 14 hold.
+Scores (critic, 11 Dec, v3): PREMIUM animation 7.5 / cleanliness 7.5 / premium 7.5 out of 10 (t 0.45-0.62 drop and wobble, 9.45-9.80 wipe, 13.6 the 55 mm close-up, 15.27-16.70 walk, 17.8 half-and-half, seamless loop), COMPOSITION 8/10 (t 0.5, 9.9, 13.6, 17.8). What keeps it from 8: the one number "55 mm" is a label rather than the biggest thing on the plate, and the strips light by recolour rather than a physical change (for the next Turns Out reel, not a fix here).
+The point the client is most likely to react to: the walk at 0.21 s a step is quick at phone size; it reads, but it is the fastest move in the reel.
+CRITIC: READY (v3) showreel-c3-last-step final MP4 (run 48702104875, Draft 7 d9a8d38b): FLOOR 11 of 11, LOCKED 14 of 14, A7 6 of 7, PREMIUM 7.5/7.5/7.5, COMPOSITION 8; picture unchanged from render 2 (no caption overlap, wipe 0.37 s, loop 0.67, park x 49.6 % 1.23 s, flash 48 px); -13.9 LUFS / -2.5 dBTP; last word "see" clear of the bed (bed about 15 dB down, rest -5 / -4 dB under the voice like clean words), ends 1.35 s before the end
