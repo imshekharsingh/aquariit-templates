@@ -1394,9 +1394,9 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     k = IO(P(t, A.c1, A.c1 + .7)) * (1 - IO(P(t, A.c2, A.c2 + .75)));          // L2: down toward the fold, where the wanted question leaves
     c.z = mix(c.z, .99, k); c.y = mix(c.y, 481, k);
     k = IO(P(t, A.c2, A.c2 + .75)) * (1 - IO(P(t, A.c3, A.c3 + .75)));          // L3: back, the whole card and the code header
-    c.z = mix(c.z, .975, k); c.y = mix(c.y, 486, k);
+    c.z = mix(c.z, .982, k); c.y = mix(c.y, 485, k);
     k = IO(P(t, A.c4, A.c4 + .75)) * (1 - IO(P(t, A.loop, DUR)));                   // L5: a little back, then a slow creep in
-    c.z = mix(c.z, .975 + .012 * P(t, A.c4 + .75, A.loop), k);
+    c.z = mix(c.z, .98 + .008 * P(t, A.c4 + .75, A.loop), k);
     c.x += 2.5 * cyc(t, 2); c.y += 1.5 * cyc(t, 3, 1); c.z *= 1 + .003 * cyc(t, 4, 2);   // a slow sway that never stops (periodic over the reel)
     if ((304 - c.y) * c.z + 484 < 304) c.y = 304 - (304 - 484) / c.z;                  // the card's top never runs under the headline
     if ((718 - c.y) * c.z + 484 > 719) c.y = 718 - (719 - 484) / c.z;                  // nor its foot under the caption band
@@ -1528,7 +1528,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     var n = 0; for (i = 0; i < 5; i++) if (o[i] > .5) n++; if (fixed && t >= A.now + 1.2) n = Math.min(n, 1);   // once grouped, a swap never reads as 2 open
     var bcol = fixed ? ACC : n > 1 ? RED : '#3a414d', btx = fixed ? '#0a0c11' : n > 1 ? '#2a1712' : '#c9ccd1';
     $('badge').style.background = bcol; $('badge').style.color = btx; var bt = n + ' OPEN'; if ($('badge').textContent !== bt) $('badge').textContent = bt;
-    var bp = 0; TOG.forEach(function(g){ bp = Math.max(bp, bump(t, g.t + .25, .35)); }); $('badge').style.transform = 'scale(' + (1 + .08 * bp).toFixed(3) + ')';
+    var bp = 0; TOG.forEach(function(g){ bp = Math.max(bp, bump(t, g.t + .25, .35)); }); $('badge').style.transform = 'scale(' + (1 + .05 * bp).toFixed(3) + ')';
     // ---- the pulse: from the row that opens, along the tags, to the row that folds ----
     var pu = $('pulse'), pv = false;
     PULSE.forEach(function(p){ if (t >= p.t0 && t <= p.t1 + .05) { var k = EASE(P(t, p.t0, p.t1)), ya = L.T[p.a] + ROWH / 2, yb = L.T[p.b] + ROWH / 2; pu.style.left = '369px'; pu.style.top = mix(ya, yb, k).toFixed(1) + 'px'; pu.style.opacity = (cl(k * 6) * (t > p.t1 ? 1 - P(t, p.t1, p.t1 + .05) : 1)).toFixed(3); pv = true; } });
@@ -1539,7 +1539,7 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
     if (fp) { fe.style.left = (fp[0] - 30).toFixed(1) + 'px'; fe.style.top = (fp[1] - 14).toFixed(1) + 'px'; fe.style.transform = 'rotate(-14deg) scale(' + (.92 + .08 * c.z).toFixed(3) + ')'; }
     var rp = null; TAPS.forEach(function(q){ if (t >= q.t && t < q.t + .55) rp = q; }); var rk, rr, rpt;
     if (rp) { rk = P(t, rp.t, rp.t + .55); rpt = scr(c, rowWorld(rp.i, rp.t)[0], rowWorld(rp.i, rp.t)[1]); } else if (t < .01 || t > DUR - .02) { rk = 0; rpt = scr(c, rowWorld(1, 0)[0], rowWorld(1, 0)[1]); }
-    if (rpt) { rr = mix(14, 48, EASE(rk)); $('ripple').style.left = (rpt[0] - rr).toFixed(1) + 'px'; $('ripple').style.top = (rpt[1] - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px'; $('ripple').style.opacity = ((1 - rk) * .7).toFixed(3); }
+    if (rpt) { rr = mix(12, 30, EASE(rk)); $('ripple').style.left = (rpt[0] - rr).toFixed(1) + 'px'; $('ripple').style.top = (rpt[1] - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px'; $('ripple').style.opacity = ((1 - rk) * .5).toFixed(3); }
     else $('ripple').style.opacity = 0;
     // ---- the headline: one at a time; the old one leaves before the new one is over half in ----
     var hi = 0; for (i = 0; i < HLT.length; i++) if (t >= HLT[i]) hi = i;
