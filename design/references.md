@@ -511,6 +511,7 @@ Instagram reel by another creator; one continuous motion-graphics explainer, voi
 sheets), refs-study lab, and the new refs-study "frames" / "seq" (native-size frames, 30 fps sequences; scripts/asks.mjs). The reel area in
 the recording is 1206x2144 from y 200 (9:16; +-1.5 % on vertical positions); every px below is converted to 1080 wide (x 0.8955).
 Stills and 100 % crops: review/refs/ref-42/ (5 detail crops, 3 timing strips at 30 fps, one key-frame sheet). Study material only.
+Grade (owner chat, 11 Dec): 43/81 on the bar (26 FAIL, 12 n/a), gut 7/10 against 65-lazy-v3; detail in review/refs/ref-42/grade.md.
 
 **Story (80.7 s).** Hook "Claude just dropped Claude apps, and this is big news" (0-4 s) -> demo: a chat builds an app, it flies into a dock
 "as a real app on your computer" (4-10 s) -> why it matters (10-14 s) -> second demo, typed prompt -> teleprompter app -> install dialog ->
