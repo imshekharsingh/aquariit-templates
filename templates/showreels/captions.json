@@ -5620,5 +5620,55 @@
    "#howitworks",
    "#cybersecurity"
   ]
+ },
+ "showreel-67-faq": {
+  "channel": "web",
+  "postOn": "2026-12-13",
+  "postAt": "14:00",
+  "aiLabel": false,
+  "about": "Why do all the FAQ answers stay open? Every answer you open stays open until the question you wanted is pushed out of sight; give each <details> the same name and only one opens at a time, with no JavaScript.",
+  "caption": "Why do all the FAQ answers stay open? 📂 Open one answer, then another, and every one stays open. The page grows until the question you wanted is pushed out of sight.\n\nThe fix is one attribute. Give every <details> on the page the same name:\n\n<details name=\"faq\">\n  <summary>Can I return it?</summary>\n  Yes, free for 60 days.\n</details>\n\nThe browser groups them, so only one can be open at a time: opening one closes the other. No JavaScript (MDN).\n\n💾 Save this for your next help page, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
+  "concept": "one help card, five sand question rows: answers stay open and the wanted question slides out of the fold; the header becomes <details name=\"faq\">, a blue tag flies into each row, and opening one now folds the last (cause, travel, reaction per line; floor 65-lazy-v3)",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why all",
+    "open?"
+   ],
+   "t": 1.2
+  },
+  "experiment": {
+   "id": "web-reach-rules",
+   "change": "alive defaults from the start (flow-in tags, react on arrival, edge light on the word, idle life)",
+   "vs": "showreel-65-lazy-v3"
+  },
+  "hashtags": [
+   "#html",
+   "#webdev",
+   "#frontenddev",
+   "#uidesign",
+   "#htmltips"
+  ],
+  "keywords": [
+   "details name attribute",
+   "exclusive accordion",
+   "HTML accordion",
+   "FAQ accordion no JavaScript",
+   "details summary",
+   "HTML tips"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a help card of sand question rows whose answers all stay open, then open one at a time",
+   "hookType": "question",
+   "lengthS": 18.2,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "hidden": true
  }
 }
