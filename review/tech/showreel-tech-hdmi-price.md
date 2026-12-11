@@ -321,5 +321,12 @@ CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a secon
 - Motion safety: the 2.6x -> 1.4x pull back runs 1.0 s (the plug's edge strobed at 0.6 s); the floor reflection rests in the close-ups; the "?" and the chip arrive once the NO LABEL framing has settled.
 - Local: PREFLIGHT-ALL PASS 7cca6a6b, flicker 3.0 / jump 2.9, B2 3.72, B4 min 59, H4 0.66 / H6 0.24, SAFE ZONE ok, OVERLAP none, BAND clear.
 - Draft 15 (CI run 48736429696 @c4913c2): FAIL 7cca6a6b: FLICKER A-B-A 4.5 at 8.30 s (the 2.6x push-in in 0.7 s); all else PASS (H4 0.65, H6 0.24). Fix: the push-in runs 1.0 s.
-PREFLIGHT-ALL: PASS 30902307 (showreel-tech-hdmi-price, 45 s)
 - Draft 16 (CI run 48737864501 @8425edd): PASS 4a5e6a4d. Then the boot ribs were depth-sorted with the faces (they showed through the overmould at full size); draft 17 confirms.
+PREFLIGHT-ALL: PASS 0a2573e8 (showreel-tech-hdmi-price, 46 s)
+
+## PLUG FACE pass (owner chat, new session, on the draft 17 stills: "a cable plug, yes; HDMI about 50/50; reads as USB or mini")
+- The face: a thin dark tongue inside a thin-rimmed cavity with 19 fine gold contacts in two staggered rows (10 + 9); the green signal lights them in pairs. The 5 chunky blocks are gone.
+- The shell: about 3:1 (52 x 16.8 units), wide flat top, small bevels on the two bottom corners only; brushed-metal shading (a gradient whose bright band slides with the turn, fine brushed lines on the top), the key light moved toward the front.
+- Close-up: the signal pulse now runs under the boot (it read as a green smear on it); the $4 cable has no dash texture and a smoother round shading (it read as stripes); the $40 cable leaves the frame fully for the $4 close-up (no ghost plugs).
+- The $4 plug turns a little more to the camera on "certified" (+34 deg); the pitch is flatter (11 deg), so the face reads wider and the top less of a slab.
+- Local: PREFLIGHT-ALL PASS 0a2573e8, flicker 2.7 / jump 3.5, B2 3.73, B4 min 59, H4 0.66 / H6 0.23, SAFE ZONE ok, OVERLAP none, BAND clear.

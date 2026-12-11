@@ -1306,8 +1306,8 @@ var PF = (function(){
   var LEAD = 'M 125 96 C 165 96, 176 60, 216 60 L 330 60';
   function tube(d, w, c){ w = w || 9.5; c = c ? ' class="' + c + '"' : ''; return '<path' + c + ' d="' + d + '" fill="none" stroke="#0c1011" stroke-width="' + (w + 2.5) + '" stroke-linecap="round"/>' +
     '<path' + c + ' d="' + d + '" fill="none" stroke="#3a4548" stroke-width="' + w + '" stroke-linecap="round"/>' +
-    '<path' + c + ' d="' + d + '" fill="none" stroke="#566367" stroke-width="' + (w * .45) + '" stroke-linecap="round" transform="translate(0,-1.3)"/>' +
-    (TK ? '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#8d999e" stroke-width="' + (w * .78) + '" stroke-dasharray="1.5 1.5" opacity=".55"/>' + '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#1b2225" stroke-width="' + (w * .38) + '" stroke-dasharray="1.5 1.5" stroke-dashoffset="1.5" opacity=".6"/>' : '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#7b878b" stroke-width="' + (w * .8) + '" stroke-dasharray="0.6 2.4" opacity=".14"/>') +
+    '<path' + c + ' d="' + d + '" fill="none" stroke="#414c50" stroke-width="' + (w * .72) + '" stroke-linecap="round" transform="translate(0,-.6)"/>' + '<path' + c + ' d="' + d + '" fill="none" stroke="#4d595d" stroke-width="' + (w * .46) + '" stroke-linecap="round" transform="translate(0,-1.3)"/>' + '<path' + c + ' d="' + d + '" fill="none" stroke="#5d6a6f" stroke-width="' + (w * .22) + '" stroke-linecap="round" transform="translate(0,-2)"/>' +
+    (TK ? '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#8d999e" stroke-width="' + (w * .78) + '" stroke-dasharray="1.5 1.5" opacity=".55"/>' + '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#1b2225" stroke-width="' + (w * .38) + '" stroke-dasharray="1.5 1.5" stroke-dashoffset="1.5" opacity=".6"/>' : '') +
     '<path class="sp' + (c ? ' ld' : '') + '" d="' + d + '" fill="none" stroke="#eef3f4" stroke-width=".8" stroke-linecap="round" opacity=".8" vector-effect="non-scaling-stroke" transform="translate(0,-2.1)"/>' +
     '<path class="hi' + (c ? ' ld' : '') + '" d="' + d + '" fill="none" stroke="#ead9bc" stroke-width="1" stroke-linecap="round" opacity=".75" vector-effect="non-scaling-stroke" transform="translate(0,-3.4)"/>' +
     '<path' + c + ' d="' + d + '" fill="none" stroke="#060809" stroke-width="1" stroke-linecap="round" opacity=".55" vector-effect="non-scaling-stroke" transform="translate(0,4.2)"/>'; }
@@ -1323,38 +1323,43 @@ var PF = (function(){
     s += tube(LEAD, 14, 'ld');
     s += '<g transform="translate(125 60) scale(1.25) translate(-125 -60)">' + tube('M 125 89 A 29 29 0 1 1 125.01 89', 11) + '</g>';
     s += '<path class="sw" d="' + LEAD + '" fill="none" stroke="#f4f6f6" stroke-width="9" stroke-linecap="round" opacity="0"/>';
-    s += '<g class="plug"></g>';   // filled every frame by plug3d(): a generic HDMI Type-A plug, solid, lit, turning (owner chat 11 Dec: hero object)
     // the signal pulse (line 2): a lit head with a short trail along the lead; green on the certified cable, ink on the other
     var pc = k === 0 ? '#72cf8e' : '#eceff0';
     [40, 27, 14].forEach(function(n, i){ s += '<path class="pt" data-n="' + n + '" data-a="' + [.18, .32, .55][i] + '" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="6" stroke-linecap="butt" opacity="0"/>'; });
     s += '<path class="ph" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="4.5" stroke-linecap="round" opacity="0"/>';
+    s += '<g class="plug"></g>';   // filled every frame by plug3d(): a generic HDMI Type-A plug, solid, lit, turning (owner chat 11 Dec: hero object)
     s += '</g></svg>'; return s; }
   // ---- the hero object (client 11 Dec: "I don't find cable like HDMI"): a generic HDMI Type-A plug built as solids and projected each frame ----
   // parts along +x from the pivot (302, 60): a ribbed strain-relief boot, the moulded overmould, the metal shell with the trapezoid face
   // (square top corners, chamfered lower corners), the dark insert and the pin rows. Yaw turns the face to the camera, pitch shows the top.
   function oct(h, w, c, cb){ cb = cb == null ? c : cb; return [[-h, -w + c], [-h, w - c], [-h + c, w], [h - cb, w], [h, w - cb], [h, -w + cb], [h - cb, -w], [-h + c, -w]]; }
-  var PL = { lt: [-.42, -.78, .46], boot: { x0: 0, x1: 36, a: oct(7.2, 7.2, 2.6), b: oct(11.5, 19, 4) },
-    mould: { x0: 36, x1: 66, a: oct(14.5, 31, 6), b: oct(14.5, 31, 6) }, shell: { x0: 66, x1: 98, a: oct(8, 26, 0, 6), b: oct(8, 26, 0, 6) } };
+  var PL = { lt: [-.5, -.42, .76], boot: { x0: 0, x1: 36, a: oct(7.2, 7.2, 2.6), b: oct(11.5, 19, 4) },
+    mould: { x0: 36, x1: 66, a: oct(14.5, 31, 6), b: oct(14.5, 31, 6) }, shell: { x0: 66, x1: 100, a: oct(8.4, 26, 0, 2.6), b: oct(8.4, 26, 0, 2.6) } };
   (function(){ var L = PL.lt, n = Math.hypot(L[0], L[1], L[2]); PL.lt = [L[0] / n, L[1] / n, L[2] / n]; var H = [PL.lt[0], PL.lt[1], PL.lt[2] + 1], m = Math.hypot(H[0], H[1], H[2]); PL.hv = [H[0] / m, H[1] / m, H[2] / m]; })();
   function hexmix(a, b, k){ k = cl(k); var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), r = Math.round(((A >> 16) & 255) * (1 - k) + ((B >> 16) & 255) * k), g = Math.round(((A >> 8) & 255) * (1 - k) + ((B >> 8) & 255) * k), bl = Math.round((A & 255) * (1 - k) + (B & 255) * k); return 'rgb(' + r + ',' + g + ',' + bl + ')'; }
   function plug3d(k, yaw, pitch, gu){
+    var HL = cl((yaw * 180 / Math.PI - 15) / 60);   // where the brushed highlight sits on the shell (it slides as the plug turns)
     var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), F = [];
     function rot(x, y, z){ var x1 = x * cy - z * sy, z1 = x * sy + z * cy; return [x1, y * cp + z1 * sp, z1 * cp - y * sp]; }
     function scr(v){ return (302 + v[0]).toFixed(2) + ' ' + (60 + v[1]).toFixed(2); }
-    var MAT = { boot: k ? ['#141a1d', '#5b676c'] : ['#0d1112', '#485256'], mould: k ? ['#1a2125', '#8e9aa0'] : ['#0e1213', '#4d585c'], shell: ['#59636a', '#f1f4f5'] };
+    var MAT = { boot: k ? ['#141a1d', '#5b676c'] : ['#0d1112', '#485256'], mould: k ? ['#1a2125', '#8e9aa0'] : ['#0e1213', '#4d585c'], shell: ['#4f585e', '#dfe4e6'] };
     function face(P3, mat, extra){ var R = P3.map(function(p){ return rot(p[0], p[1], p[2]); });
       var a = R[0], b = R[1], c = R[2], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
       var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], nl = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / nl, n[1] / nl, n[2] / nl];
       if (n[2] < 0) n = [-n[0], -n[1], -n[2]];
       var dz = 0; R.forEach(function(r){ dz += r[2]; }); dz /= R.length;
       var lam = Math.max(0, n[0] * PL.lt[0] + n[1] * PL.lt[1] + n[2] * PL.lt[2]), spc = Math.pow(Math.max(0, n[0] * PL.hv[0] + n[1] * PL.hv[1] + n[2] * PL.hv[2]), mat === 'shell' ? 26 : 9);
-      var col = hexmix(MAT[mat][0], MAT[mat][1], .18 + .72 * lam + (mat === 'shell' ? .55 : .2) * spc);
-      F.push({ z: dz, d: '<path d="M ' + R.map(scr).join(' L ') + ' Z" fill="' + col + '" stroke="#070a0b" stroke-width=".45" stroke-linejoin="round"' + (extra || '') + '/>' }); }
+      var kk = .18 + .72 * lam + (mat === 'shell' ? .35 : .2) * spc, col = hexmix(MAT[mat][0], MAT[mat][1], kk), fill = col, defs = '';
+      if (mat === 'shell') { var id = 'pm' + k + '_' + F.length, hp = cl(.2 + .6 * HL); fill = 'url(#' + id + ')';
+        defs = '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="' + hexmix(MAT.shell[0], MAT.shell[1], kk - .22) + '"/><stop offset="' + hp.toFixed(3) + '" stop-color="' + hexmix(MAT.shell[0], '#ffffff', kk + .18) + '"/><stop offset="1" stop-color="' + hexmix(MAT.shell[0], MAT.shell[1], kk - .14) + '"/></linearGradient>'; }
+      F.push({ z: dz, d: defs + '<path d="M ' + R.map(scr).join(' L ') + ' Z" fill="' + fill + '" stroke="#070a0b" stroke-width=".45" stroke-linejoin="round"' + (extra || '') + '/>' }); }
     function solid(part, mat, capA, capB){ var A = part.a, B = part.b, N = A.length, i;
       for (i = 0; i < N; i++) { var j = (i + 1) % N, q4 = [[part.x0, A[i][0], A[i][1]], [part.x0, A[j][0], A[j][1]], [part.x1, B[j][0], B[j][1]], [part.x1, B[i][0], B[i][1]]];
         var R = q4.map(function(p){ return rot(p[0], p[1], p[2]); }), u = [R[1][0] - R[0][0], R[1][1] - R[0][1], R[1][2] - R[0][2]], v = [R[3][0] - R[0][0], R[3][1] - R[0][1], R[3][2] - R[0][2]];
         if (u[0] * v[1] - u[1] * v[0] > 0) continue;   // back face (screen winding)
-        face(q4, mat); }
+        face(q4, mat);
+        if (part === PL.shell && i === 0) { var bl = ''; [-19, -11, -3, 5, 13, 21].forEach(function(z){ bl += 'M ' + scr(rot(part.x0 + 1, A[0][0] - .02, z)) + ' L ' + scr(rot(part.x1 - 1, A[0][0] - .02, z)) + ' '; });
+          F.push({ z: F[F.length - 1].z + .001, d: '<path d="' + bl + '" stroke="#ffffff" stroke-width=".35" opacity=".22"/>' }); } }
       if (capB) { var cb = B.map(function(p){ return [part.x1, p[0], p[1]]; }), Rb = cb.map(function(p){ return rot(p[0], p[1], p[2]); }); if (rot(1, 0, 0)[2] > 0) face(cb, mat); }
       if (capA) { var ca = A.map(function(p){ return [part.x0, p[0], p[1]]; }); if (rot(-1, 0, 0)[2] > 0) face(ca, mat); } }
     solid(PL.boot, 'boot', false, false); solid(PL.mould, 'mould', true, true); solid(PL.shell, 'shell', false, true);
@@ -1367,18 +1372,18 @@ var PF = (function(){
     var out = F.map(function(f){ return f.d; }).join('');
     // the front: dark insert and the pin rows (visible only when the face turns to the camera)
     var fr = rot(1, 0, 0)[2];
-    if (fr > .02) { var X = PL.shell.x1 + .05, ins = oct(5.6, 22.5, 0, 4.4).map(function(p){ return rot(X, p[0] - .6, p[1]); });
-      out += '<path d="M ' + ins.map(scr).join(' L ') + ' Z" fill="#0b0f10"/>';
-      var tongue = [[-1.6, -17.5], [-1.6, 17.5], [1.4, 17.5], [1.4, -17.5]].map(function(p){ return rot(X, p[0] - .4, p[1]); });
-      out += '<path d="M ' + tongue.map(scr).join(' L ') + ' Z" fill="#1d2427"/>';
-      var pins = function(row, n, y, cls){ var o = ''; for (var i = 0; i < n; i++) { var z = -16 + 32 * (i + (row ? .5 : 0)) / 9.5, q = [[y - .9, z - .8], [y - .9, z + .8], [y + .9, z + .8], [y + .9, z - .8]].map(function(p){ return rot(X, p[0], p[1]); });
-        o += '<path class="' + cls + '" d="M ' + q.map(scr).join(' L ') + ' Z" fill="#c9c3ad"/>'; } return o; };
-      out += pins(0, 10, -2.2, 'pn') + pins(1, 9, 2.0, 'pn');
-      for (var h0 = 0; h0 < 5; h0++) { var z0 = -16 + 32 * (2 * h0 + .5) / 9.5, qq = [[-3.4, z0 - 2.6], [-3.4, z0 + 2.6], [3.2, z0 + 2.6], [3.2, z0 - 2.6]].map(function(p){ return rot(X + .05, p[0], p[1]); }), dd = 'M ' + qq.map(scr).join(' L ') + ' Z';
-        out += '<path class="sb" d="' + dd + '" fill="#c9c3ad" opacity="0"/><path class="sl" d="' + dd + '" fill="#72cf8e" opacity="0"/><path class="gl" d="' + dd + '" fill="#ffffff" opacity="0"/>'; } }
+    if (fr > .02) { var X = PL.shell.x1 + .05, ins = oct(6.9, 24.2, 0, 1.9).map(function(p){ return rot(X, p[0] - .2, p[1]); });
+      out += '<path d="M ' + ins.map(scr).join(' L ') + ' Z" fill="#050708"/>';
+      var tongue = [[-1.05, -20.5], [-1.05, 20.5], [1.05, 20.5], [1.05, -20.5]].map(function(p){ return rot(X - 1.2, p[0] - .6, p[1]); });
+      out += '<path d="M ' + tongue.map(scr).join(' L ') + ' Z" fill="#23292c"/>';
+      var pinq = function(row, i){ var z = -18.2 + 36.4 * (i + (row ? .5 : 0)) / 9.5, y = row ? .55 : -1.75; return 'M ' + [[y, z - .55], [y, z + .55], [y + 1.2, z + .55], [y + 1.2, z - .55]].map(function(p){ return scr(rot(X - 1.1, p[0], p[1])); }).join(' L ') + ' Z '; };
+      var allp = ''; for (var i0 = 0; i0 < 10; i0++) allp += pinq(0, i0); for (i0 = 0; i0 < 9; i0++) allp += pinq(1, i0);
+      out += '<path class="pn" d="' + allp + '" fill="#cdb56e"/>';
+      for (var h0 = 0; h0 < 5; h0++) { var dd = pinq(0, 2 * h0) + pinq(0, 2 * h0 + 1) + pinq(1, 2 * h0) + (2 * h0 + 1 < 9 ? pinq(1, 2 * h0 + 1) : '');
+        out += '<path class="sb" d="' + dd + '" fill="none" opacity="0"/><path class="sl" d="' + dd + '" fill="#72cf8e" opacity="0"/><path class="gl" d="' + dd + '" fill="#ffffff" opacity="0"/>'; } }
     else for (var h1 = 0; h1 < 5; h1++) out += '<path class="sb" d="M0 0" opacity="0"/><path class="sl" d="M0 0" opacity="0"/><path class="gl" d="M0 0" opacity="0"/>';
     // the shell's specular streak: a thin bright line on the top edge that slides along with the turn
-    var e0 = rot(PL.shell.x0 + 2, -8, -26 + 52 * (.25 + .5 * (1 - fr))), e1 = rot(PL.shell.x1 - 1, -8, -26 + 52 * (.25 + .5 * (1 - fr)));
+    var e0 = rot(PL.shell.x0 + 2, -8.4, -26 + 52 * (.15 + .7 * HL)), e1 = rot(PL.shell.x1 - 1, -8.4, -26 + 52 * (.15 + .7 * HL));
     out += '<path d="M ' + scr(e0) + ' L ' + scr(e1) + '" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>';
     return out; }
   // the plugs turn: they ride out face-on and settle to a three-quarter view with an overshoot; a slow 5-7 degree drift in the holds;
@@ -1386,10 +1391,10 @@ var PF = (function(){
   function plugYaw(t, k, gu){ var D = Math.PI / 180, tb = bclk(t);
     var land = k ? A.landB : A.landA, st = P(tb, land + .25, land + 1.15), base = 24 + 46 * (1 - back(st, 1.6));
     var drift = 6 * Math.sin(TAU * t / 5.2 + k * 1.9) * SE(P(t, 1.2, 2.2)) * (1 - SE(P(t, DUR - .9, DUR)));
-    var face = k === 0 ? 26 * back(P(t, A.tagLit - .15, A.tagLit + .5), 1.2) * (1 - SE(P(t, A.morph - .2, A.morph + .5))) : -8 * SE(P(t, A.pass, A.pass + .6)) * (1 - SE(P(t, A.morph, A.morph + .5)));
+    var face = k === 0 ? 34 * back(P(t, A.tagLit - .15, A.tagLit + .5), 1.2) * (1 - SE(P(t, A.morph - .2, A.morph + .5))) : -8 * SE(P(t, A.pass, A.pass + .6)) * (1 - SE(P(t, A.morph, A.morph + .5)));
     var loop = t >= A.LS ? 40 * SE(P(t, A.LS, A.LS + .35)) * (1 - SE(P(t, A.LS + .35, DUR))) : 0;
     return (base + drift + face + loop) * D; }
-  function plugPitch(t, k){ return (16 + 3 * Math.sin(TAU * t / 6.1 + k)) * Math.PI / 180; }
+  function plugPitch(t, k){ return (11 + 2.5 * Math.sin(TAU * t / 6.1 + k)) * Math.PI / 180; }
   function shadowSVG(k){ var g = 's' + k; return '<svg width="540" height="120" viewBox="0 0 540 120" style="position:absolute;left:0;top:0;overflow:visible"><defs><radialGradient id="' + g + '"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".6" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
     '<g class="amb" opacity=".32"><ellipse cx="128" cy="103" rx="62" ry="13" fill="url(#' + g + ')"/><ellipse cx="272" cy="80" rx="178" ry="12" fill="url(#' + g + ')"/></g>' +
     '<g class="con" opacity=".62"><ellipse cx="126" cy="98" rx="48" ry="5" fill="url(#' + g + ')"/><ellipse cx="272" cy="72" rx="156" ry="4.5" fill="url(#' + g + ')"/></g></svg>'; }
@@ -1516,7 +1521,7 @@ var PF = (function(){
     var dim = SE(P(t, A.pass, A.pass + .5)) * (1 - SE(P(t, A.LS, A.LS + .4))), lit0 = SE(P(t, A.tagLit - .05, A.tagLit + .3)) * (1 - SE(P(t, A.morph, A.morph + .4)));   // "has passed official tests": the $40 cable steps back; "the certified one": the $4 cable lights
     [['cA', 'sh0', A.landA, 46], ['cB', 'sh1', A.landB, 46]].forEach(function(q, k){ var y = dropY(t, q[2], q[3]), br = .5 * Math.sin(TAU * t / 3.4 + k * 1.7) * live;
       $(q[0]).style.transform = 'translateY(' + (ROW[k] - 60 + y + br).toFixed(2) + 'px)';
-      var cbk = k ? 1 - .92 * SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1; $(q[0]).style.opacity = cbk.toFixed(3); $(q[1]).style.opacity = cbk.toFixed(3);   // the $4 plug's close-up is its own beat: the $40 cable rests as a faint ghost, back for NO LABEL
+      var cbk = k ? 1 - SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1; $(q[0]).style.opacity = cbk.toFixed(3); $(q[1]).style.opacity = cbk.toFixed(3);   // the $4 plug's close-up is its own beat: the $40 cable rests as a faint ghost, back for NO LABEL
       if (k === 1) { $('rf').style.transform = 'translateY(' + (ROW[k] - 60 - y - br).toFixed(2) + 'px)'; $('rf').style.opacity = (.11 * (1 - SE(P(t, A.sig - .7, A.sig - .45)) * (1 - SE(P(t, A.morph + .3, A.morph + .7))))).toFixed(4); }   // the reflection rests during the close-ups (its thin band strobes under a fast camera)   // the floor reflection mirrors the lower cable (polish, owner chat)
       var hgt = cl(-y / q[3]), sh = $(q[1]); sh.style.transform = 'translateY(' + (ROW[k] - 60) + 'px)';
       sh.querySelector('.con').setAttribute('opacity', (.8 * (1 - hgt)).toFixed(3)); sh.querySelector('.amb').setAttribute('opacity', (.32 * (1 - .6 * hgt)).toFixed(3));
@@ -1532,7 +1537,7 @@ var PF = (function(){
       pg.setAttribute('transform', 'translate(' + (tipx - 330).toFixed(2) + ',' + (gu < .35 ? (36 * (1 - gu / .35) * (1 - gu / .35)).toFixed(2) : 0) + ') translate(296 60) scale(1.25) translate(-302 -60)');
       pg.innerHTML = plug3d(k, plugYaw(t, k, gu), plugPitch(t, k), gu);
       var sbs = $(q[0]).querySelectorAll('.sb'); for (h0 = 0; h0 < sbs.length; h0++) sbs[h0].setAttribute('opacity', Math.pow(gu, 3).toFixed(3));   // the contact slots show once the plug has landed (a fine pattern racing across frames flickers)
-      var brs = $(q[0]).querySelectorAll('.brl'); for (h0 = 0; h0 < brs.length; h0++) brs[h0].setAttribute('opacity', ((k ? .55 : .14) * Math.pow(gu, 3)).toFixed(3));
+      var brs = $(q[0]).querySelectorAll('.brl'); for (h0 = 0; h0 < brs.length; h0++) brs[h0].setAttribute('opacity', (k ? .55 * Math.pow(gu, 3) : 0).toFixed(3));
       // life in the hold (owner chat, opening 6.5): a light sweep runs along each jacket on "cables", then a glint runs over the plug's contacts
       var swp = $(q[0]).querySelector('.sw'), s1 = A.sweep + .12 * k, sp1 = P(t, s1, s1 + .7); if (!LAST['swl' + k]) LAST['swl' + k] = swp.getTotalLength(); var SL = LAST['swl' + k];
       swp.setAttribute('stroke-dasharray', '30 ' + (SL + 60)); swp.setAttribute('stroke-dashoffset', (30 - IO(sp1) * (SL + 30)).toFixed(2)); swp.setAttribute('opacity', (.16 * Math.sin(Math.PI * sp1)).toFixed(3));
@@ -1556,7 +1561,7 @@ var PF = (function(){
       var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 6 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 262 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
       tg.style.left = '96px'; tg.style.top = (ROW[k] - 4) + 'px';
       tg.style.transform = 'translate(' + fallX.toFixed(2) + 'px,' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw * (1 - fe) + fallR).toFixed(3) + 'deg)';
-      tg.style.visibility = 'visible'; tg.style.opacity = ((1 - .6 * fe) * TV * (k ? 1 - .92 * SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1)).toFixed(3); tg.style.filter = k && dim > .001 ? 'brightness(' + (1 - .25 * dim).toFixed(3) + ')' : 'none';
+      tg.style.visibility = 'visible'; tg.style.opacity = ((1 - .6 * fe) * TV * (k ? 1 - SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1)).toFixed(3); tg.style.filter = k && dim > .001 ? 'brightness(' + (1 - .25 * dim).toFixed(3) + ')' : 'none';
       var lit = k === 0 ? SE(P(t, A.tagLit - .02, A.tagLit + .2)) * (1 - SE(P(t, A.morph, A.morph + .25))) : 0; tg.querySelector('u').style.opacity = lit.toFixed(3); });
     var nt = $('note'), tagOut = SE(P(t, A.drop, A.drop + .4)) * (1 - SE(P(t, A.LS + .2, A.LS + .6)));
     nt.style.clipPath = 'none'; nt.style.opacity = TV * ((1 - SE(P(cam.s, 1.12, 1.35))) * (t < A.LS - .3 ? 1 : t < A.LS + .5 ? 1 - SE(P(t, A.LS - .3, A.LS)) : SE(P(t, A.LS + .5, DUR - .05)))).toFixed(3);   // the note eases out while the camera is in a close-up (never half cut at the edge)   // EXAMPLE PRICES stays while the tags are on screen (critic d2 5) nt.style.transform = 'translateY(' + (dropY(t, A.landB, 120) * .0).toFixed(2) + 'px)';
