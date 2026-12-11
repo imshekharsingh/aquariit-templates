@@ -1636,8 +1636,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.wipe = Math.ceil((A.bright + .1) * 30 - 1e-6) / 30;   /* critic v6 fix 4: on the frame "contrasting" lights (the caption onset) */                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
     A.walk = Math.max(A.add - .1, A.pull + .75);                                     // the shoe walks down the fixed stairs
     A.swap = A.every - .1;                                    // the headline becomes the end line
-    A.loop = DUR - .9;                                       // the line wipes back for the loop (critic fix 4: the whole loop lands by DUR - 0.4 and holds, whatever the last rendered frame)
-    A.half = Math.max(A.walk + .27 + 5 * .21 + .16 + .5, Math.min(A.loop - 1.1, fb(at("anymore"), A.add + 2.0) + .8));   // the saffron sweep: after the last word, ending before the loop wipe
+    A.loop = DUR - 1.1;                                       // the line wipes back for the loop (critic fix 4: the whole loop lands by DUR - 0.4 and holds, whatever the last rendered frame)
+    A.half = A.loop - 1.1;   /* the saffron sweep ends before the loop wipe (critic v7: the loop wipe starts about 17.15 s) */   // the saffron sweep: after the last word, ending before the loop wipe
     A.out = A.hidden + .75; A.rep = A.find - FALL.imp;   /* critic fix 1: the fall's impact lands on the "fall" onset */                                   // the shoe leaves after the miss
     walkPlan(); WALK._a = A.walk;
     window.COVER = .9;
@@ -1672,11 +1672,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     DT.pencil.S.scratch(A.wipe, .45, 270); S.reveal(A.wipe + .45);
     DT.pencil.S.scratch(A.fifty, .4, 360); S.land(A.fifty + .4, 360, 5); S.land(A.milli + .1, 380, 6);
     TR.forEach(function(s, i){ c({ t: A.sweep + i * .21, k: 'blip', g: .1, p: DT.note(i + 2), x: 140 + i * 40, synth: true }); });
-    WALK.forEach(function(w, i){ c({ t: w.land, k: 'click', g: .07, x: 120 + i * 40 }); c({ t: w.land + .01, k: 'blip', g: .08, p: DT.note(i), x: 120 + i * 40, synth: true }); });
+    WALK.concat(JOIN ? [JOIN] : []).forEach(function(w, i){ c({ t: w.land, k: 'click', g: .07, x: 120 + i * 40 }); c({ t: w.land + .01, k: 'blip', g: .08, p: DT.note(i), x: 120 + i * 40, synth: true }); });
     var seeEnd = V.end;   // critic final: 11 cues sat on the last word "see"; nothing louder than 6 dB under the voice from 80 ms before it to its end
     S.done(seeEnd + .08, 300, 5);
     if (A.half > seeEnd + .05) c({ t: A.half, k: 'shimmer', g: .07, x: 300, r: .5 }); else KM.cue({ t: seeEnd + .08, k: 'rustle', d: .25, g: .05, x: 300 });
-    DT.pencil.S.scratch(A.loop, .45, 270); c({ t: A.loop, k: 'swish', d: .4, g: .12, x: 270, r: .5 });
+    DT.pencil.S.scratch(A.loop, .55, 270); c({ t: A.loop, k: 'swish', d: .4, g: .12, x: 270, r: .5 });
     window.HOLDS = [];
     window.TRANSITIONS = [[0, .6, 'build'], [A.find, A.find + .16, 'jolt'], [A.wipe, A.wipe + .45, 'wipe'], [A.half, A.half + .5, 'wipe'], [A.loop, A.loop + .45, 'wipe']];
     var SCORE = DT.score(A.wipe, A.see); SCORE.bed.gain = .46; SCORE.bed.dips = [[A.see - .12, seeEnd + .08, 14]]; PK.publish(SCORE);   // critic final v2: the bed dips 14 dB under the soft last word
@@ -1684,68 +1684,94 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   }
   // ---------- the shoe: frame 0 step-out and drop, the walk down the fixed stairs ----------
   var FOOT = { drop0: .45, drop1: .62 }, FALL = { imp: .72 }, WALK = [];
-  function walkPlan(){ WALK = []; var t = A.walk + .27; for (var i = 1; i <= N; i++) { WALK.push({ t0: t, land: t + .16, x: TR[Math.min(i, N - 1)].x0 + (i < N ? G * .5 : 0), z: i < N ? TR[i].z : 0 }); t += .21; }
-    WALK[N - 1].x = 350; }
-  // returns { x, z, rot (deg, + = toe down), sq (sole squash), o (opacity) }
-  var clipL = false;
-  function foot(t){
-    var o = 1, x, z, rot = 0, sq = 0; clipL = false;
+  // CLIENT D3 (11 Dec): two legs, left and right, going down the stairs (never one leg hopping). The near (lead) and far (trail) legs alternate:
+  // each lands on every second tread, the knee of the swinging leg bends, the hip drops as the lower foot pulls it down. The shoes are at
+  // tread scale (51 world px long on a 52 px going); trousers fade out up the thigh, so no torso is drawn (a hand with no arm would float).
+  var SC = .85, LS = 84, LT = 84, DN = W * .34, DF = W * .54, X0L = 290, X0T = 284, JOIN = null;
+  function walkPlan(){ WALK = []; var t = A.walk + .27; for (var i = 1; i <= N; i++) { WALK.push({ t0: t, land: t + .25, foot: (i - 1) % 2, x: i < N ? TR[i].x0 + G * .5 + 1 : 362, z: i < N ? TR[i].z : 0 }); t += .21; }
+    var lw = WALK[N - 1]; JOIN = { t0: lw.land - .05, land: lw.land + .22, foot: 0, x: 336, z: 0 }; }
+  function ft(x, z, rot, sq){ return { x: x, z: z, rot: rot || 0, sq: sq || 0 }; }
+  // returns { L (near, lead), T (far, trail), o, clip }
+  function figure(t){
+    var L, T, o = 1, clip = false;
+    if (t >= A.loop) { var kl = P(t, A.loop + .1, A.loop + .5); return { L: ft(X0L, R), T: ft(X0T, R), o: IO(kl) }; }
     if (t < A.walk) {
-      // frame 0: on the last tread, stepping out as if the floor were here
-      var k1 = P(t, -.12, FOOT.drop0); x = mix(272, 318, E.inOut3(k1)); z = R + 5 * Math.sin(Math.PI * k1);
-      var kd = P(t, FOOT.drop0, FOOT.drop1); if (kd > 0) { x = mix(318, 336, kd); z = R * (1 - kd * kd); rot = 12 * Math.sin(Math.PI * Math.min(1, kd * 1.4)); }
-      var kw = t - FOOT.drop1; if (kw > 0) { rot = -9 * Math.sin(kw * 11) * Math.exp(-kw * 3.6) + .8 * Math.sin(t * 2.3) * cl((kw - .6) / .4); sq = Math.max(0, 1 - kw / .18) * (kw < .18 ? 1 : 0); x = 336 + 2 * Math.exp(-kw * 5) * Math.sin(kw * 20); z = 0; }
-      // it leaves after the miss: lifts and walks off the floor's far edge
-      var ko = P(t, A.out, A.out + .55); if (ko > 0) { x = mix(336, 372, IO(ko)); z = 8 * Math.sin(Math.PI * ko); o = 1 - IO(P(t, A.out + .15, A.out + .5)); }
-      // critic fix 1 (11 Dec): line 2's fall is a REAL fall. The shoe steps off the second-last tread expecting the floor, the heel clips the hidden
-      // last nosing, the foot pitches forward (shin 30 deg) and drops two levels to the floor in 0.30 s; impact on the "fall" onset with a camera
-      // jolt and a dust puff; it lands tipped and stays tipped (never upright again) until it fades before line 3
-      if (t >= A.rep - .3 && t < A.english) { var tr = t - A.rep, T4 = TR[N - 2];
+      // frame 0: both feet on the last tread; the lead steps out as if the floor were here, drops the hidden riser and wobbles; the trail heel lifts
+      var k1 = P(t, -.12, FOOT.drop0); L = ft(mix(X0L, 318, E.inOut3(k1)), R + 5 * Math.sin(Math.PI * k1), -3 * Math.sin(Math.PI * k1));
+      var kd = P(t, FOOT.drop0, FOOT.drop1); if (kd > 0) { L.x = mix(318, 336, kd); L.z = R * (1 - kd * kd); L.rot = 12 * Math.sin(Math.PI * Math.min(1, kd * 1.4)); }
+      var kw = t - FOOT.drop1; if (kw > 0) { L.rot = -9 * Math.sin(kw * 11) * Math.exp(-kw * 3.6) + .8 * Math.sin(t * 2.3) * cl((kw - .6) / .4); L.sq = kw < .18 ? 1 - kw / .18 : 0; L.x = 336 + 2 * Math.exp(-kw * 5) * Math.sin(kw * 20); L.z = 0; }
+      T = ft(X0T, R, -7 * Math.sin(Math.PI * P(t, FOOT.drop0 - .1, FOOT.drop1 + .5)));
+      // after the miss the trail steps down beside it, and they walk off the floor's far end
+      var ko = P(t, A.out, A.out + .4); if (ko > 0) { T.x = mix(X0T, 356, IO(ko)); T.z = R * (1 - IO(ko)) + 9 * Math.sin(Math.PI * ko); T.rot = -5 * Math.sin(Math.PI * ko); }
+      var ko2 = P(t, A.out + .25, A.out + .6); if (ko2 > 0) { L.x = mix(336, 372, IO(ko2)); L.z = 8 * Math.sin(Math.PI * ko2); }
+      o = 1 - IO(P(t, A.out + .2, A.out + .55));
+      // critic fix 1 / v5: line 2's fall: standing on the second-last tread, the lead steps out over the hidden last step, pitches and drops two levels
+      // to the floor (impact on "fall"); the trail is dragged off the tread and lands on the last step, knee bent; both stay tipped
+      if (t >= A.rep - .3 && t < A.english) { var tr = t - A.rep, T4 = TR[N - 2], T5 = TR[N - 1];
         var ks = P(tr, 0, .3), kc = P(tr, .3, .42), kf = P(tr, .42, FALL.imp), ka = tr - FALL.imp;
-        x = mix(T4.x0 + 14, T4.x1 + 6, E.inOut3(ks)); z = T4.z + 7 * Math.sin(Math.PI * ks); rot = -4 * Math.sin(Math.PI * ks);
-        if (kc > 0) { x = mix(T4.x1 + 6, TR[N - 1].x1 - 14, kc); z = mix(T4.z, T4.z - 8, kc * kc); rot = mix(0, 14, E.inOut3(kc)); }
-        if (kf > 0) { x = mix(TR[N - 1].x1 - 14, 352, kf); z = (T4.z - 8) * (1 - kf * kf); rot = mix(14, 40, kf); }
-        if (ka > 0) { rot = 30 + 10 * Math.exp(-ka * 7) * Math.cos(ka * 26); sq = ka < .16 ? 1 - ka / .16 : 0; x = 352 + 7 * (1 - Math.exp(-ka * 9)); z = .2 * rot; }
+        L = ft(mix(T4.x0 + 26, T4.x1 + 8, E.inOut3(ks)), T4.z + 7 * Math.sin(Math.PI * ks), -4 * Math.sin(Math.PI * ks));
+        if (kc > 0) { L.x = mix(T4.x1 + 8, T5.x1 - 14, kc); L.z = mix(T4.z, T4.z - 8, kc * kc); L.rot = mix(0, 14, E.inOut3(kc)); }
+        if (kf > 0) { L.x = mix(T5.x1 - 14, 352, kf); L.z = (T4.z - 8) * (1 - kf * kf); L.rot = mix(14, 40, kf); }
+        if (ka > 0) { L.rot = 30 + 10 * Math.exp(-ka * 7) * Math.cos(ka * 26); L.sq = ka < .16 ? 1 - ka / .16 : 0; L.x = 352 + 7 * (1 - Math.exp(-ka * 9)); L.z = .2 * L.rot; }
+        T = ft(T4.x0 + 24, T4.z, -10 * P(tr, .3, .5));
+        var kt = P(tr, .5, FALL.imp + .1), kta = tr - FALL.imp - .1; if (kt > 0) { T.x = mix(T4.x0 + 24, T5.x0 + 26, E.inOut3(kt)); T.z = mix(T4.z, T5.z, kt * kt) + 6 * Math.sin(Math.PI * kt); T.rot = mix(-10, 18, kt); }
+        if (kta > 0) { T.rot = 16 + 4 * Math.exp(-kta * 8) * Math.cos(kta * 24); T.sq = kta < .14 ? .7 * (1 - kta / .14) : 0; T.x = T5.x0 + 26; T.z = T5.z + .15 * T.rot; }
         o = IO(P(t, A.rep - .3, A.rep - .05)) * (1 - IO(P(t, A.english - .5, A.english - .15))); }
-      // the loop: back to the frame-0 pose
-      var kl = P(t, A.loop + .1, A.loop + .5); if (t >= A.loop) { x = 272; z = R; rot = 0; sq = 0; o = IO(kl); }
-      return { x: x, z: z, rot: rot, sq: sq, o: o };
+      return { L: L, T: T, o: o };
     }
-    // the walk: in from the landing (out of the wall's end), one step per tread, a clean landing each time
-    var ke = P(t, A.walk, A.walk + .28); x = mix(-110, TR[0].x0 + 46, OUT(ke)); z = TR[0].z; o = ke > 0 ? 1 : 0; clipL = true;
-    WALK.forEach(function(w, i){ var k = P(t, w.t0, w.land); if (k <= 0) return; var px = i === 0 ? TR[0].x0 + 40 : WALK[i - 1].x, pz = i === 0 ? TR[0].z : WALK[i - 1].z;
-      var e = E.inOut3(k); x = mix(px, w.x, e); z = mix(pz, w.z, e) + 12 * Math.sin(Math.PI * k); rot = -6 * Math.sin(Math.PI * k);
-      var kl2 = t - w.land; if (kl2 > 0 && kl2 < .16) sq = .6 * (1 - kl2 / .16); });
+    // the walk: in along the landing (out of the wall's end), then alternating feet, one tread each, the lead joins on the floor
+    var ke = P(t, A.walk, A.walk + .27); clip = t < A.walk + .5; o = ke > 0 ? 1 : 0;
+    var P0 = [ft(mix(-70, TR[0].x0 + 52, OUT(ke)), TR[0].z + 7 * Math.sin(Math.PI * P(ke, 0, .55))), ft(mix(-104, TR[0].x0 + 26, OUT(ke)), TR[0].z + 7 * Math.sin(Math.PI * P(ke, .45, 1)))];
+    var F = [P0[0], P0[1]], last = [ft(P0[0].x, TR[0].z), ft(P0[1].x, TR[0].z)];
+    last[0].x = TR[0].x0 + 52; last[1].x = TR[0].x0 + 26;
+    WALK.concat(JOIN ? [JOIN] : []).forEach(function(w){ var k = P(t, w.t0, w.land), f = w.foot; if (k <= 0) return; var a = last[f], e = .5 - .5 * Math.cos(Math.PI * k);   /* sine: the fastest frame moves about 40 world px, inside the blur samples */
+      F[f] = ft(mix(a.x, w.x, e), mix(a.z, w.z, e) + 14 * Math.sin(Math.PI * k), -7 * Math.sin(Math.PI * k));
+      var kl2 = t - w.land; if (kl2 > 0 && kl2 < .16) F[f].sq = .6 * (1 - kl2 / .16);
+      if (k >= 1) last[f] = ft(w.x, w.z); });
     var kx = P(t, A.loop - .45, A.loop - .05); if (kx > 0) o = 1 - IO(kx);
-    if (t >= A.loop) { var kl3 = P(t, A.loop + .1, A.loop + .5); return { x: 272, z: R, rot: 0, sq: 0, o: IO(kl3) }; }
-    return { x: x, z: z, rot: rot, sq: sq, o: o, clip: clipL && t < A.walk + .5 };
+    return { L: F[0], T: F[1], o: o, clip: clip };
   }
-  function shoeSvg(f){
-    if (f.o <= .001) return '';
-    var p = p3(f.x, f.z, W * .42), sx0 = f.x + 4, sz0 = sx0 < N * G ? TR[Math.max(0, Math.min(N - 1, Math.floor(sx0 / G)))].z : 0, sp0 = p3(sx0, sz0, W * .42), hgt = Math.max(0, f.z - sz0), sk = 1 / (1 + hgt / 18);
-    var shd = '<ellipse cx="' + f1(sp0[0] + 4) + '" cy="' + f1(sp0[1] + 1) + '" rx="' + f1(40 * (0.6 + 0.4 * sk)) + '" ry="5" fill="#10100e" opacity="' + (.42 * sk * f.o).toFixed(3) + '" filter="url(#fs)"/>' + '<ellipse cx="' + f1(sp0[0] + 2) + '" cy="' + f1(sp0[1]) + '" rx="' + f1(32 * sk) + '" ry="2.2" fill="#0b0b09" opacity="' + (.5 * sk * sk * f.o).toFixed(3) + '"/>', sy = 1 - .08 * f.sq, sx = 1 + .05 * f.sq;
-    var cpx = p3(LAND, 0, 0)[0]; if (f.clip) shd = '<clipPath id="shclip"><rect x="' + f1(cpx) + '" y="0" width="600" height="960"/></clipPath><g clip-path="url(#shclip)">' + shd;
-    var g = shd + '<g opacity="' + f.o.toFixed(3) + '" transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ') rotate(' + f.rot.toFixed(2) + ' 30 0) scale(' + (1.42 * sx).toFixed(3) + ' ' + (1.42 * sy).toFixed(3) + ')">';
-    // the trouser leg: dark spruce cloth that fades into the ground above the ankle
-    g += '<path d="M-19 -26 C-19 -40 -18 -56 -17 -70 L5 -70 C5 -56 5 -40 5 -26 Z" fill="url(#leg)"/>';   // the trouser: fades into the ground
+  // the ankle (screen px of the world layer) of a shoe drawn at p, rotated rot about its pivot
+  function ankleOf(f, d){ var p = p3(f.x, f.z, d), pv = 30 * SC, ax = -9 * SC, ay = -27 * SC, r = f.rot * Math.PI / 180, dx = ax - pv, dy = ay;
+    return [p[0] + pv + dx * Math.cos(r) - dy * Math.sin(r), p[1] + dx * Math.sin(r) + dy * Math.cos(r)]; }
+  function shoeSvg(f, d, o, far){
+    var p = p3(f.x, f.z, d), sx0 = f.x + 4, sz0 = sx0 < N * G ? TR[Math.max(0, Math.min(N - 1, Math.floor(sx0 / G)))].z : 0, sp0 = p3(sx0, sz0, d), hgt = Math.max(0, f.z - sz0), sk = 1 / (1 + hgt / 18);
+    var shd = '<ellipse cx="' + f1(sp0[0] + 3) + '" cy="' + f1(sp0[1] + 1) + '" rx="' + f1(26 * (0.6 + 0.4 * sk)) + '" ry="4" fill="#10100e" opacity="' + (.42 * sk * o).toFixed(3) + '" filter="url(#fs)"/>' + '<ellipse cx="' + f1(sp0[0] + 2) + '" cy="' + f1(sp0[1]) + '" rx="' + f1(21 * sk) + '" ry="1.8" fill="#0b0b09" opacity="' + (.5 * sk * sk * o).toFixed(3) + '"/>', sy = 1 - .08 * f.sq, sx = 1 + .05 * f.sq;
+    var g = shd + '<g opacity="' + o.toFixed(3) + '"' + (far ? ' filter="url(#farf)"' : '') + ' transform="translate(' + f1(p[0]) + ' ' + f1(p[1]) + ') rotate(' + f.rot.toFixed(2) + ' ' + f1(30 * SC) + ' 0) scale(' + (SC * sx).toFixed(3) + ' ' + (SC * sy).toFixed(3) + ')">';
     g += '<path d="M-20 -25 C-13 -21 -2 -21 5 -25 L5 -32 C-2 -28 -13 -28 -20 -32 Z" fill="#e6dcc7"/><path d="M-20 -32 C-13 -28 -2 -28 5 -32" stroke="#b9ad94" stroke-width="1" fill="none"/>';   // the sock band
-    g += '<path d="M-19.5 -33 L-20 -35 C-13 -31 -2 -31 5.5 -35 L5 -33" fill="#2e3c3a"/>';   // the trouser hem
-    // the shoe: cream canvas upper, ink hairline, toe cap, three laces, a dark sole with a light welt
-    g += '<path d="M-27 -5 C-29 -14 -27 -24 -20 -26 C-12 -27 -2 -25 4 -21 C12 -17 22 -13 28 -9 C32 -7 32 -4 30 -3 Z" fill="url(#upper)" stroke="' + INK + '" stroke-opacity=".55" stroke-width="1"/>';
+    g += '<path d="M-27 -5 C-29 -14 -27 -24 -20 -26 C-12 -27 -2 -25 4 -21 C12 -17 22 -13 28 -9 C32 -7 32 -4 30 -3 Z" fill="url(#upper)" stroke="' + INK + '" stroke-opacity=".55" stroke-width="1.2"/>';
     g += '<path d="M15 -14 C21 -11 27 -9 30 -6" stroke="#cfc4ad" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>';
-    g += '<path d="M-1 -23 L4 -19 M3 -21 L8 -17 M7 -19 L12 -15" stroke="' + INK + '" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>';
-    g += '<path d="M-20 -25 C-15 -26 -8 -25 -4 -23" stroke="#fffaf0" stroke-width="1" fill="none" opacity=".9"/>';
-    g += '<path d="M-29 -5 L31 -5 C33 -5 33 0 30 0 L-27 0 C-30 0 -30 -5 -29 -5 Z" fill="#2b2a26"/><path d="M-28 -5 L31 -5" stroke="#e9e1cf" stroke-width="1.6"/>';
-    return g + '</g>' + (f.clip ? '</g>' : '');
+    g += '<path d="M-1 -23 L4 -19 M3 -21 L8 -17 M7 -19 L12 -15" stroke="' + INK + '" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>';
+    g += '<path d="M-20 -25 C-15 -26 -8 -25 -4 -23" stroke="#fffaf0" stroke-width="1.2" fill="none" opacity=".9"/>';
+    g += '<path d="M-29 -5 L31 -5 C33 -5 33 0 30 0 L-27 0 C-30 0 -30 -5 -29 -5 Z" fill="#2b2a26"/><path d="M-28 -5 L31 -5" stroke="#e9e1cf" stroke-width="1.8"/>';
+    return g + '</g>';
   }
+  // a leg: hip -> knee -> ankle (two equal segments, the knee bends forward, down the flight); the trouser fades out up the thigh
+  function legSvg(H, A2, id, col, o){ var dx = A2[0] - H[0], dy = A2[1] - H[1], d = Math.max(1, Math.hypot(dx, dy)), Lm = LS + LT - .5, dd = Math.min(d, Lm), ux = dx / d, uy = dy / d, hh = Math.sqrt(Math.max(0, LT * LT - dd * dd / 4));
+    var nx = -uy, ny = ux; if (nx < 0) { nx = -nx; ny = -ny; }
+    var K = [H[0] + ux * dd / 2 + nx * hh, H[1] + uy * dd / 2 + ny * hh];
+    var s = '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + f1(H[0]) + '" y1="' + f1(H[1]) + '" x2="' + f1(K[0]) + '" y2="' + f1(K[1]) + '"><stop offset="0" stop-color="' + col + '" stop-opacity="0"/><stop offset=".62" stop-color="' + col + '" stop-opacity="1"/></linearGradient>';
+    s += '<g opacity="' + o.toFixed(3) + '"><path d="M' + f1(H[0]) + ' ' + f1(H[1]) + ' L' + f1(K[0]) + ' ' + f1(K[1]) + '" stroke="url(#' + id + ')" stroke-width="17" stroke-linecap="round"/>';
+    s += '<path d="M' + f1(K[0]) + ' ' + f1(K[1]) + ' L' + f1(A2[0]) + ' ' + f1(A2[1]) + '" stroke="' + col + '" stroke-width="13.5" stroke-linecap="round"/>';
+    s += '<path d="M' + f1(K[0] - nx * 6) + ' ' + f1(K[1] - ny * 6) + ' L' + f1(A2[0] - nx * 5.5) + ' ' + f1(A2[1] - ny * 5.5) + '" stroke="#7d918e" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></g>';   // the lit edge (key from the upper left)
+    return s; }
+  function figureSvg(fg){
+    if (fg.o <= .001) return '';
+    var aL = ankleOf(fg.L, DN), aT = ankleOf(fg.T, DF), hx = (aL[0] + aT[0]) / 2 + 5, hy = Math.min(aL[1], aT[1]) - (LS + LT) * .9, Lm = LS + LT - 1;
+    [aL, aT].forEach(function(a){ var ddx = Math.min(Math.abs(hx - a[0]), Lm * .98); hy = Math.max(hy, a[1] - Math.sqrt(Lm * Lm - ddx * ddx)); });   // the hip drops so both feet reach
+    var hT = [hx - 4, hy], hL = [hx + 4, hy + 2];
+    var g = '<defs><filter id="farf"><feColorMatrix type="matrix" values=".82 0 0 0 0  0 .84 0 0 0  0 0 .86 0 0  0 0 0 1 0"/></filter></defs>';
+    g += legSvg(hT, aT, 'legT', '#1e2a29', fg.o) + shoeSvg(fg.T, DF, fg.o, true) + legSvg(hL, aL, 'legL', '#2f403e', fg.o) + shoeSvg(fg.L, DN, fg.o, false);
+    if (fg.clip) { var cpx = p3(LAND, 0, 0)[0]; g = '<clipPath id="shclip"><rect x="' + f1(cpx) + '" y="-200" width="900" height="1400"/></clipPath><g clip-path="url(#shclip)">' + g + '</g>'; }
+    return g; }
   // ---------- the scene ----------
   var EL = {};
   function build(){
     var s = $('stair');
     EL.s = s; EL.hk = $('hk'); EL.end = $('endl'); EL.qm = $('qm'); EL.doc = $('doc'); EL.em = document.querySelector('#hk .h2');
     EL.endw = document.querySelectorAll('#endl .w');
-    var vp0 = document.getElementById('vp'); if (vp0 && EL.doc.parentNode !== vp0) vp0.appendChild(EL.doc); EL.doc.style.zIndex = 32; EL.doc.style.fontSize = '29px'; EL.doc.style.lineHeight = '1.12'; EL.doc.style.padding = '13px 20px 14px'; EL.doc.style.letterSpacing = '0'; EL.doc.style.textAlign = 'center';
-    var db = EL.doc.querySelector('b'); if (db) { db.style.display = 'block'; db.style.fontWeight = '600'; db.textContent = 'England'; } EL.doc.style.borderRadius = '22px';
+    var vp0 = document.getElementById('vp'); if (vp0 && EL.doc.parentNode !== vp0) vp0.appendChild(EL.doc); EL.doc.style.zIndex = 32; EL.doc.style.fontSize = '25px'; EL.doc.style.lineHeight = '1.12'; EL.doc.style.padding = '13px 20px 14px'; EL.doc.style.letterSpacing = '0'; EL.doc.style.textAlign = 'center';
+    var db = EL.doc.querySelector('b'); if (db) { db.style.display = 'inline'; db.style.fontWeight = '600'; db.textContent = '\u00b7 England'; } EL.doc.style.borderRadius = '22px';
   }
   function stairSvg(t, lineX, fix){
     var h = '', life = t;
@@ -1895,7 +1921,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
         '<text x="' + f1(lx) + '" y="' + f1(ly + 6.3) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="18" fill="' + INK + '">55 mm</text></g>';
       h += m; }
     // ---------- the shoe ----------
-    h += shoeSvg(foot(t));
+    h += figureSvg(figure(t));
     // ---------- the red pencil (C3): the ring on the hidden edge by 0.5 s; the fix line ----------
     var rk = P(t, A.ring, A.ring + .36) * (1 - IO(P(t, A.hidden + .1, A.hidden + .5)));
     if (rk > .002) { var rc = p3(TR[N - 1].x1, TR[N - 1].z - 6, W * .5), pts = DT.pencil.ring(rc[0] + 6, rc[1], 46, 30); var mk = DT.pencil.mark('ring1', pts, Math.min(1, rk * 1.05), { col: RED, w: 5 });
@@ -1906,16 +1932,16 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // the pencil line's x: off the left edge (before) -> sweeps right on "bright" -> back to x 50 % (proof) -> off left for the loop
   var LX0 = 24, LX1 = 516;
   function SWX(t){ return t > A.half && t < Math.min(A.half + 1.0, A.loop - .05) ? mix(LX0 - 40, LX1 + 70, IO(P(t, A.half, A.half + 1.0))) : -999; }
-  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, .5 - .5 * Math.cos(Math.PI * P(t, A.wipe, A.wipe + .55)));   /* visible travel about 0.45 s, peak step about 9 % of the width */   /* critic v5 fix 1: sine ease, the travel reads 0.45 s, no frame step over 12 % */ if (t >= A.loop) x = mix(LX1, LX0 - 64, E.inOut3(P(t, A.loop, A.loop + .35))); return x; }
+  function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, .5 - .5 * Math.cos(Math.PI * P(t, A.wipe, A.wipe + .55)));   /* visible travel about 0.45 s, peak step about 9 % of the width */   /* critic v5 fix 1: sine ease, the travel reads 0.45 s, no frame step over 12 % */ if (t >= A.loop) x = mix(LX1, LX0 - 64, .5 - .5 * Math.cos(Math.PI * P(t, A.loop, A.loop + .65))); return x; }   /* critic v7 fix 1: the loop wipe moves like the fix wipe */
   function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
-  function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .55, A.wipe + .7)), P(t, A.loop - .12, A.loop) * (1 - P(t, A.loop + .3, A.loop + .42))); }
+  function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .55, A.wipe + .7)), P(t, A.loop - .12, A.loop) * (1 - P(t, A.loop + .65, A.loop + .75))); }
   function pencilLine(t){ var x = lineX(t), up = lineUp(t), xp = lineX(t - .08), e = DT.svg('pline', 'line'), y0 = 340, y1 = 700, u = OUT(up);
     e.setAttribute('x1', x.toFixed(2)); e.setAttribute('x2', (x + .6).toFixed(2)); e.setAttribute('y1', mix(512, y0, u).toFixed(2)); e.setAttribute('y2', mix(512, y1, u).toFixed(2));
     e.setAttribute('stroke', RED); e.setAttribute('stroke-width', 5); e.setAttribute('stroke-linecap', 'round'); e.style.opacity = u > .005 ? 1 : 0; e.style.filter = 'drop-shadow(0 2px 1.5px rgba(0,8,10,.35))';
     var sm = DT.svg('psmear', 'rect'), w = Math.abs(x - xp); sm.setAttribute('x', Math.min(x, xp).toFixed(2)); sm.setAttribute('width', w > 4 ? w.toFixed(2) : 0); sm.setAttribute('y', mix(512, y0, u).toFixed(2)); sm.setAttribute('height', Math.max(0, (y1 - y0) * u).toFixed(2));
     if (!sm._g) { var NS = 'http://www.w3.org/2000/svg', defs = DT.svg('pdefs', 'defs'), gg = document.createElementNS(NS, 'linearGradient'); gg.setAttribute('id', 'psg');
       [[0, 0], [1, .12]].forEach(function(s){ var q = document.createElementNS(NS, 'stop'); q.setAttribute('offset', s[0]); q.setAttribute('stop-color', RED); q.setAttribute('stop-opacity', s[1]); gg.appendChild(q); }); defs.appendChild(gg); sm._g = 1; }
-    sm.setAttribute('fill', 'url(#psg)'); sm.setAttribute('transform', xp > x ? 'translate(' + (2 * x).toFixed(2) + ' 0) scale(-1 1)' : ''); if (xp > x) sm.setAttribute('x', (x - w).toFixed(2)); sm.style.opacity = w > 4 && u > .005 ? 1 : 0; return x; }
+    sm.setAttribute('fill', 'url(#psg)'); sm.setAttribute('transform', xp > x ? 'translate(' + (2 * x).toFixed(2) + ' 0) scale(-1 1)' : ''); if (xp > x) sm.setAttribute('x', (x - w).toFixed(2)); sm.style.opacity = w > 4 && u > .005 && t < A.loop ? 1 : 0; return x; }   /* no haze trailing the loop wipe */
   function cam(t){ var c = [270, 510, 1];
     MOVES.forEach(function(m){ var k = P(t, m[0], m[0] + m[1]), e = E[m[5]](k); if (k > 0) c = [mix(c[0], m[2], e), mix(c[1], m[3], e), mix(c[2], m[4], e)]; });
     var w = 2 * Math.PI * t / DUR; c[0] += 1.5 * Math.sin(w * 3); c[1] += 2 * Math.sin(w * 2);
@@ -1938,6 +1964,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var hkv = Math.max(1 - IO(P(t, A.grey1 - .2, A.grey1 + .15)), IO(P(t, A.loop - .2, A.loop + .35)));
     if (hkv > 0) { var mk0 = topY(c); if (mk0 < HKB) c[1] -= hkv * (HKB - mk0) / c[2]; }   /* critic fix 6: the bigger "looks like" keeps the stair top clear of the hook */
     if (hw > 0) { var hb = HB + 16 * IO(P(t, A.fifty - .45, A.fifty - .05)) * (1 - IO(P(t, A.pull + .75, A.pull + 1.15))), my = topY(c); if (my < hb) c[1] -= hw * (hb - my) / c[2]; }
+    var cpz = IO(P(t, A.english - .35, A.english + .1)) * (1 - IO(P(t, A.bright - .1, A.bright + .35)));
+    if (cpz > 0) { var cbt = DOCY + ((EL.doc && EL.doc.offsetHeight) || 56) + 14, my3 = topY(c); if (my3 < cbt) c[1] -= cpz * (cbt - my3) / c[2]; }
     return c; }
   // the highest point of the set (wall cap and rail) on screen between x 0 and 540
   var HB = 284, HKB = 342;
@@ -2022,22 +2050,23 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function heads(t){
     // the hook (sentence 1 is on screen from frame 0); "missing" swells on its word; at the swap it lifts away and the end line rises in its place
     var out = IO(P(t, A.swap, A.swap + .3)), back = IO(P(t, A.loop + .2, A.loop + .4)), ho = t >= A.loop ? back : 1 - out;
-    var zf = t >= A.loop ? 1 : 1 - IO(P(t, A.grey1 - .3, A.grey1 + .1));   /* rescue: sentence 1 leaves as the camera pushes in; the end line takes the top at the swap */ ho *= zf; EL.hk.style.opacity = ho.toFixed(3); EL.hk.style.transform = 'translateY(' + f1(-12 * (t >= A.loop ? 1 - back : out)) + 'px)';
+    var zf = t >= A.loop ? 1 : 1 - IO(P(t, A.grey1 - .3, A.grey1 + .1));   /* rescue: sentence 1 leaves as the camera pushes in; the end line takes the top at the swap */ ho *= zf; EL.hk.style.opacity = ho.toFixed(3); EL.hk.style.transform = 'translateY(' + f1(t >= A.loop ? 10 * (1 - back) : -12 * out) + 'px)';   /* returns rising from below, never above the safe zone */
     var hz = 1 + .06 * Math.sin(Math.PI * P(t, A.missing - .1, A.missing + .6)); EL.em.style.transform = 'scale(' + hz.toFixed(3) + ')'; EL.em.style.transformOrigin = '0 70%';
     var hd = $('hdn'), hu = OUT(P(t, A.hidden, A.hidden + .4)) * (1 - IO(P(t, ST[1] - .2, ST[1] + .2))); hd.style.backgroundSize = (hu * 100).toFixed(1) + '% 3px';
     var eo = t >= A.loop ? 1 - IO(P(t, A.loop, A.loop + .2)) : 1;
     for (var e = 0; e < EL.endw.length; e++) { var e0 = A.swap + .3 + e * .07, ue = OUT(P(t, e0, e0 + .4)) * eo; EL.endw[e].style.transform = 'translateY(' + f1((1 - OUT(P(t, e0, e0 + .4))) * 12) + 'px)'; EL.endw[e].style.opacity = ue.toFixed(3); EL.endw[e].style.visibility = ue > .001 ? 'visible' : 'hidden'; }
     // "?" over the shoe after the jolt; leaves as the shoe walks off
     var qk = E.back(P(t, 1.05, 1.4), 1.4) * (1 - IO(P(t, A.out - .2, A.out + .15))), wob = 6 * Math.sin(t * 4.2), qp = p3(326, 0, W * .42);
-    EL.qm.style.left = f1(qp[0] - 50) + 'px'; EL.qm.style.top = f1(qp[1] - 196) + 'px'; EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
+    EL.qm.style.left = f1(qp[0] + QMX) + 'px'; EL.qm.style.top = f1(qp[1] + QMY) + 'px';   /* critic v7 fix 5: in clear grid above the wall's end, off the rail and the legs */ EL.qm.style.opacity = qk > .002 ? 1 : 0; EL.qm.style.transform = 'scale(' + Math.max(0, qk).toFixed(3) + ') rotate(' + wob.toFixed(1) + 'deg)';
     // the Approved Document M chip grows out of the wall's top (left), holds, folds back into the wall
-    var dk = OUT(P(t, A.english + .15, A.english + .6)), dout = IO(P(t, A.bright - .4, A.bright - .12))   /* critic v5 fix 2: out before the next headline */, wp = [40, 236];
-    // rescue: the card sits in the headline slot at screen size (counter-scaled against the camera), centred, 22 px type (44 px at 1080)
-    var cw = EL.doc.offsetWidth || 404, sx = (540 - cw) / 2, sy = mix(236, 282, E.back(P(t, A.english + .15, A.english + .6), 1.4)) - 8 * dout;   /* drops out of the headline */
-    EL.doc.style.left = Math.round(sx) + 'px'; EL.doc.style.top = Math.round(sy) + 'px';   /* screen space, whole pixels: no sub-pixel shimmer on the type */ EL.doc.style.opacity = (cl(dk * 2) * (1 - dout)).toFixed(3);
-    EL.doc.style.transform = 'none'; EL.doc.style.visibility = dk > 0 && dout < 1 ? 'visible' : 'hidden';
+    // critic v7 fix 4: the card GROWS out of "England's rule." (scale with overshoot from its top centre, opaque on every frame, never a fade),
+    // holds one line under the headline, and folds back into it before "Contrast."; the camera keeps the stair and rail 14+ px below it (cam)
+    var dk = E.back(P(t, A.english + .15, A.english + .55), 1.6), dout = IO(P(t, A.bright - .42, A.bright - .14)), dsc = Math.max(0, dk) * (1 - dout);
+    var cw = EL.doc.offsetWidth || 440, sx = (540 - cw) / 2;
+    EL.doc.style.left = Math.round(sx) + 'px'; EL.doc.style.top = DOCY + 'px'; EL.doc.style.transformOrigin = '50% 0'; EL.doc.style.transform = 'scale(' + dsc.toFixed(4) + ')';
+    EL.doc.style.opacity = dsc > .02 ? 1 : 0; EL.doc.style.visibility = dsc > .02 ? 'visible' : 'hidden';
   }
-  var CAM = [270, 526, 1.14], FALLCAM = [338, 618];
+  var CAM = [270, 526, 1.14], FALLCAM = [338, 618], DOCY = 262, QMX = 22, QMY = -226;
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); if (!WALK.length || WALK._a !== A.walk) { walkPlan(); WALK._a = A.walk; }
     var c = cam(t); CAM = c; var w = $('world'); w.style.transformOrigin = '0 0';
@@ -2077,12 +2106,21 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var ts0 = list.length ? on0(list[0]) : 0, fo = html ? cl((t - ts0 + 1 / 30) / .17) * (1 - cl((t - te + .2) / .17)) : 0;
     cap.style.opacity = (fo * fout).toFixed(3);
     var cb = $('capbg');
-    var wn = ci >= 0 ? chunkW(list[ci]) + 56 : 0, wp = ci > 0 ? chunkW(list[ci - 1]) + 56 : wn, pw = mix(wp, wn, OUT(P(t, ci >= 0 ? on0(list[ci]) : 0, (ci >= 0 ? on0(list[ci]) : 0) + .2)));
+    var wn = ci >= 0 ? chunkW(list[ci]) + 56 : 0, wp = ci > 0 ? chunkW(list[ci - 1]) + 56 : wn, k0 = ci >= 0 ? on0(list[ci]) : 0, pw = wn < wp ? mix(wp, wn, OUT(P(t, k0, k0 + .2))) : wn;
+    // critic v7 fix 3: the pill grows to the next chunk's width BEFORE its first word draws (done a frame early) and shrinks only after the swap
+    if (ci >= 0 && ci + 1 < list.length) { var wnx = chunkW(list[ci + 1]) + 56, n1x = on0(list[ci + 1]); if (wnx > wn) pw = Math.max(pw, mix(wn, wnx, OUT(P(t, n1x - .22, n1x - 1 / 30)))); }
     pw *= 1 + .01 * Math.sin(2 * Math.PI * t / 2.4);
     var pv = 0; for (var q = -2; q <= 2; q++) pv = Math.max(pv, capVis(t + q * .05)); pv = cl(pv * 1.4);
     cb.style.opacity = (fo * pv).toFixed(3); cb.style.width = pw.toFixed(1) + 'px'; cb.style.left = (270 - pw / 2).toFixed(1) + 'px'; }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); walkPlan(); WALK._a = A.walk; } };
   window.__top = function(t){ return topY(cam(t)); };
+  window.__fig = figure;
+  window.__qmGap = function(t){ seek(t); var q = EL.qm, cs = getComputedStyle(q), x0 = parseFloat(q.style.left) + 6, y0 = parseFloat(q.style.top) + 14, x1 = x0 + q.offsetWidth - 14, y1 = y0 + q.offsetHeight - 26;
+    var wt = function(x){ return x <= 0 ? N * R : x >= N * G ? (x >= N * G + 24 ? 0 : R * (1 - (x - N * G) / 24)) : N * R - (x / (N * G)) * (N - 1) * R; };
+    var lines = [[LAND, 0, N * G, N * G + 24, FLX].map(function(x){ return p3(x, wt(x) + HW, W); }), [p3(-10, N * R + 32, W - 8), p3(N * G - 6, R + 32, W - 8)]], m = 999;
+    var seg = function(a, b){ for (var k = 0; k <= 40; k++) { var px = a[0] + (b[0] - a[0]) * k / 40, py = a[1] + (b[1] - a[1]) * k / 40, dx = Math.max(x0 - px, 0, px - x1), dy = Math.max(y0 - py, 0, py - y1); m = Math.min(m, Math.hypot(dx, dy)); } };
+    lines.forEach(function(L){ for (var i = 0; i < L.length - 1; i++) seg(L[i], L[i + 1]); });
+    return { box: [x0, y0, x1, y1].map(Math.round), gap: +m.toFixed(1), z: CAM[2] }; };   /* QA: the walker's feet per frame (no jumps, no doubles) */
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR; window.__A = A;
   build();
   window.__FL.then(function(){ return Promise.all(["400 42px 'Instrument Serif'", "italic 400 100px 'Instrument Serif'", "600 34px 'Inter Tight'", "700 16px 'Inter Tight'", "600 17px 'JetBrains Mono'"].map(function(f){ return document.fonts.load(f); })); })

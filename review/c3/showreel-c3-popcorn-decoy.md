@@ -1,11 +1,13 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #5 in the app (CI run 48758016969, DRAFT: PASS 017d50b9); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
-NEXT: owner chat grades draft #5 and commits its draft.md (017d50b9), the client reacts, the critic, the one render.
+STEP: client Not yet on draft #4 and #5 (past the 2 Not-yet limit); NO build; owner chat asks the client to rethink or drop Sunday's reel (11 Dec).
+NEXT: the client's call (rethink with the cleaner plan below, or drop); nothing is built until then.
 TRIED AND REJECTED: a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: #5
+- DRAFT #4 (2026-12-11): Not yet: Colour combination, unnecessary elements seem to fill the screen, not a cleaner and premium approach yet
+- DRAFT #5 (2026-12-11): Not yet: Not clean enough so finish is not right yet, what's with the hand so big. What's popcorn doing next to people?
 - DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
 ## LOCKED
 - 1. Hook "Why do you end up buying the large popcorn?", not the week plan's "always pick the medium" (owner chat 11 Dec: the facts beat the week-plan wording).
@@ -19,6 +21,8 @@ CURRENT DRAFT: #5
 - CLIENT D1: every object flows in with motion from something on screen, nothing just appears; something is alive in every hold (client draft #1, 11 Dec: "Object is not flowing in. I see the motion missing").
 - 10. GRADE D2 (owner chat, 62/78): the people are the proof: full figures in front of the counter, never covered by the caption at 12-15 s, the biggest moving thing at the shift; after the take the large is lifted toward camera with a slow push in and kernels spill and bounce on the counter; one more framing change between 3 and 11 s.
 - 12. GRADE D4 (owner chat): the taker lifts THE large tub from the counter (no duplicate tub); two visible sleeves from the shoulders to the hands.
+- CLIENT D4: a cleaner, premium frame: one calm colour combination, no element on screen that the story does not need (client draft #4, 11 Dec).
+- CLIENT D5: a clean finish; hands at natural scale; popcorn appears only where the story puts it (in the tubs), never loose next to people (client draft #5, 11 Dec).
 - 9. GRADE D1: ending: after the ticket, at least two people walk back to the small on "choose again"; the loop moves the tubs instead of fading them.
 
 ## SCOUT (builder, 11 Dec)
@@ -93,3 +97,10 @@ Draft #4 (CI run 48756455524, branch claude/c3-popcorn-decoy-d4): DRAFT: PASS 98
 The taker grips the large tub on the counter (two sleeves from the shoulders, mitten hands on its sides, 0.15-0.5 s), lifts it toward camera (up 48 px, 1.12x, 0.6-2.0 s; kernels spill and bounce), sets it back down on the pull-back (2.35-3.0 s, a settle) and lets go; no mini tub on the taker at any time. Walkers' held tubs now have two sleeves, one per hand. Tags hang in front of the tubs, so the lifted large never hides $7.
 Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear. Key stills d5-key-1.6.jpg (the lift), d5-key-14.2.jpg.
 Draft #5 (CI run 48758016969, branch claude/c3-popcorn-decoy-d5): DRAFT: PASS 017d50b9. PACE 2.68 words/s, FILL 92 %, ELEMENTS longest gap 0.9 s; WARN LICENCE, FLICKER (camera moves), N4. "draft #5 of showreel-c3-popcorn-decoy is in the app". draft.md to be committed by the owner chat.
+
+## Cleaner plan (builder, 11 Dec; plan only, not built; for the client's rethink-or-drop call)
+1. Fewer elements: three tubs, three price tags and one row of 4 people only; drop the panelled wall seams, marquee bulbs, +50c chip, ticket, dashed outlines, saffron paths, loose kernels and the spill; the ground is one soft spruce gradient with a single counter line.
+2. One palette, calm: spruce ground, cream tubs with ONE stripe colour (muted terracotta), ink type; saffron only on the chosen tag and its word; no second accent, no glow; people in one desaturated sage-grey family.
+3. Hands at natural scale: no lifted tub and no held tubs at all; the story is told by where people stand, so no hands are drawn (no oversized mittens, no arms).
+4. Popcorn has one place: inside the three tubs as their fill (rising once as each tub arrives); no kernels popping out, spilling or floating near people.
+5. Story beats, one change each: two tubs, people line up at the small; the medium slides out of the large and its price drops in; DECOY stamps; people step along to the large; the medium is covered by a plain card and two step back; the camera only pushes once (on the prices) and returns for the loop.

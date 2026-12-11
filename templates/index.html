@@ -544,6 +544,11 @@
   .wfs i.now{color:var(--ink);font-weight:700}.wfs i.now b{background:#e8a317;border-color:#e8a317;color:#1a1a1a}
   .wfs i.fail b{background:#c0392b;border-color:#c0392b;color:#fff}
   .wfrow .wx{margin-top:5px;color:var(--mute);font-size:.78rem}
+  .dcv,.dco{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.dcv .btn,.dco .btn{flex:1 1 120px;min-height:48px}.dcv .btn.on,.dco .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .dchk{margin-top:14px}.dci{margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.dcq{margin:0;font:650 .92rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+  .dcmore{display:block;min-height:44px;margin-top:4px;padding:0;border:0;background:none;color:var(--mute);font:600 .82rem system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+  .dci textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--well);color:var(--ink);font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
+  .dcsend{width:100%;min-height:52px;margin-top:14px}.dcmsg{margin-top:6px;text-align:center}
   .dstat{display:block;margin:6px 0 2px;padding:5px 10px;border-radius:10px;background:var(--soft);color:var(--mute);font:650 .78rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
   .dstat small{display:block;margin-top:2px;font-weight:500;font-size:.74rem}
   .dstat.grading,.dstat.none{background:var(--soft);color:var(--mute)}
@@ -1426,6 +1431,11 @@
     (items || []).slice().sort(function(a, b){ return String(a.created || '') < String(b.created || '') ? -1 : 1; }).forEach(function(f){
       var m = /^DRAFT (showreel-[a-z0-9-]{1,70}) #(\d{1,3}): (Good|Not yet)/.exec(String(f.text || '')); if (m) { (out[m[1]] = out[m[1]] || {})[m[2]] = { v: m[3] === 'Good' ? 'good' : 'notyet', at: f.created || '' }; } });
     return out; }
+  // CHECKLIST (client, 11 Dec 2026): the owner chat's per-draft questions, answered with the reaction in ONE Feedback item. Line 1 is the reaction exactly as before; then one line per answered item:
+  // "CHECK <id>: <Fixed|Not fixed|Yes|No|option|Note> — <details>" (details left out when empty). ans = { id: { a: answer, d: details } }. Kept under the 2000-character Feedback limit by trimming the details.
+  function draftCheckText(first, items, ans){ var cap = 300, out;
+    for (;;) { out = [first]; (items || []).forEach(function(it){ var x = ans && ans[it.id]; if (!x) return; var a = x.a || (it.kind === 'text' && x.d ? 'Note' : ''), d = String(x.d || '').trim().replace(/\s+/g, ' ').slice(0, cap); if (!a) return; out.push('CHECK ' + it.id + ': ' + a + (d ? ' \u2014 ' + d : '')); });
+      var t = out.join('\n'); if (t.length <= 1990 || cap <= 20) return t.slice(0, 1990); cap -= 20; } }
   // DRAFT STATUS (12 Dec 2026): one plain label per draft. react = the client's tap on THIS draft ({v}), newest = the newest draft number of the reel.
   // Good / Not yet (the client tapped) > Replaced by draft #n (an older draft) > Sent back by owner chat (graded below 8/10) > Waiting for you (graded 8/10 or better) > Being graded.
   function draftStatus(d, newest, react){ var gr = d && d.grade || null;
@@ -1755,6 +1765,7 @@
     var box = el('div', 'rreact'); b.appendChild(box);
     if (rx) { var p = el('p', 'rsaid', rx.v === 'good' ? 'You said: Good.' : 'You said: Not yet. The builder reads it first.'), ch2 = el('button', 'jmore', 'Change my answer'); ch2.type = 'button';
       ch2.addEventListener('click', function(){ delete DREACT[name][d.n]; dSave(); rDraft(name); stRender(); }); p.appendChild(ch2); box.appendChild(p); }
+    else if (d.checks && d.checks.length) { rChecks(box, name, k, d); }   // a draft with a checklist (11 Dec 2026); without one the block below is unchanged
     else { var row = el('div', 'row'), ok2 = el('button', 'btn', 'Good'), no = el('button', 'btn g', 'Not yet'), ta = document.createElement('textarea'), send = el('button', 'btn', 'Send');
       ok2.type = no.type = send.type = 'button'; ta.hidden = send.hidden = true; ta.placeholder = 'What is wrong? One or two lines is enough.'; ta.setAttribute('aria-label', 'What is wrong with the draft');
       var post = function(v2, text, btn){ btn.disabled = true;
@@ -1765,6 +1776,25 @@
       send.addEventListener('click', function(){ var t = ta.value.trim(); if (!t) { ta.focus(); return; } post('notyet', 'DRAFT ' + name + ' #' + d.n + ': Not yet: ' + t, send); });
       row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); } }
     if (list.length > 1) { var ul = el('ul', 'vlist'); list.slice(1).forEach(function(o){ var li = el('li'); li.appendChild(el('span', 'dstat replaced', 'Draft #' + o.n + ' · ' + draftStatus(o, d.n, null).t)); var a = el('a', null, 'Play'); a.href = o.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); ul.appendChild(li); }); b.appendChild(ul); } }
+  // the draft's CHECKLIST (client, 11 Dec 2026): Good / Not yet, then one card per question, then ONE Send for the reaction and the answers together (one Feedback item, text built by draftCheckText)
+  function rChecks(box, name, k, d){ var ans = {}, verdict = '', note = '', send = el('button', 'btn dcsend', 'Send'), msg = el('p', 'rsaid dcmsg'); send.type = 'button';
+    var upd = function(){ send.disabled = !verdict; msg.textContent = verdict ? '' : 'Pick Good or Not yet first.'; };
+    var vrow = el('div', 'dcv'), vb = [['good', 'Good'], ['notyet', 'Not yet']].map(function(x){ var b = el('button', 'btn g', x[1]); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ verdict = x[0]; vb.forEach(function(y, i){ var on = ['good', 'notyet'][i] === verdict; y.classList.toggle('on', on); y.setAttribute('aria-pressed', on ? 'true' : 'false'); }); nt.hidden = verdict !== 'notyet'; upd(); }); vrow.appendChild(b); return b; });
+    var nt = document.createElement('textarea'); nt.hidden = true; nt.rows = 2; nt.placeholder = 'What is wrong? One or two lines is enough.'; nt.setAttribute('aria-label', 'What is wrong with the draft'); nt.addEventListener('input', function(){ note = nt.value; });
+    box.appendChild(vrow); box.appendChild(nt);
+    var list = el('div', 'dchk'); box.appendChild(list); list.appendChild(el('h2', 'lbl', 'Questions for you (' + d.checks.length + ')'));
+    d.checks.forEach(function(it){ var card = el('div', 'dci'), opts = it.kind === 'fixed' ? ['Fixed', 'Not fixed'] : it.kind === 'yesno' ? ['Yes', 'No'] : it.kind === 'choice' ? it.options : null, dt = document.createElement('textarea'), dtog = el('button', 'dcmore', it.kind === 'text' ? '' : 'Add details (optional)');
+      card.appendChild(el('p', 'dcq', it.text)); dt.rows = 2; dt.maxLength = 300; dt.setAttribute('aria-label', 'Details for: ' + it.text); dt.placeholder = it.kind === 'text' ? 'Type here (optional)' : 'Details (optional)';
+      var get = function(){ return ans[it.id] || (ans[it.id] = { a: '', d: '' }); }; dt.addEventListener('input', function(){ get().d = dt.value; });
+      if (opts) { var bs = el('div', 'dco'); opts.forEach(function(o){ var b = el('button', 'btn g', o); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function(){ var x = get(), on = x.a !== o; x.a = on ? o : ''; Array.prototype.forEach.call(bs.children, function(c){ var m = c === b && on; c.classList.toggle('on', m); c.setAttribute('aria-pressed', m ? 'true' : 'false'); }); }); bs.appendChild(b); }); card.appendChild(bs); }
+      if (it.kind === 'text') card.appendChild(dt); else { dtog.type = 'button'; dt.hidden = true; dtog.addEventListener('click', function(){ dt.hidden = !dt.hidden; dtog.textContent = dt.hidden ? 'Add details (optional)' : 'Hide details'; if (!dt.hidden) dt.focus(); }); card.appendChild(dtog); card.appendChild(dt); }
+      list.appendChild(card); });
+    box.appendChild(send); box.appendChild(msg); upd();
+    send.addEventListener('click', function(){ if (!verdict) return; var first = 'DRAFT ' + name + ' #' + d.n + ': ' + (verdict === 'good' ? 'Good' : 'Not yet: ' + (note.trim() || 'see the answers below')); send.disabled = true;
+      fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ channel: k, text: draftCheckText(first, d.checks, ans) }) })
+        .then(function(r){ if (!r.ok) throw 0; (DREACT[name] = DREACT[name] || {})[d.n] = { v: verdict, at: new Date().toISOString() }; dSave(); rDraft(name); stRender(); }).catch(function(){ send.disabled = false; send.textContent = 'Try again'; }); }); }
   function rDraftLoad(name){ return fetch('/api/drafts?reel=' + encodeURIComponent(name), { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
     .then(function(j){ DRAFTS[name] = (j && j.drafts) || []; if (sec === 'reel' && reelName === name && !rBusy()) { rDraft(name); rStills(name); } }, function(){}); }
   // ---- a reel's own page: the video, its status in plain words, post text and buttons, sources, and how it was made
