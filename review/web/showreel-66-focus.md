@@ -70,6 +70,7 @@ Estimate: 1-2 drafts, about $12-18 for a fresh builder.
 - The hand: a mitten hand with a thumb (index finger pointing) enters from the bottom-right corner, its wrist below the stage edge; it hovers between the first two taps; hidden, it is parked below the stage.
 - Flicker (local 30 fps, output-qa A-B-A): 3.77 (6.4), 17.93 (4.8), 17.97 s (4.5); the code card grows over 0.9 s with a smaller overshoot. Still: the longest run with no change is 0.63 s (was 1.6 s at line 3: the camera leans toward the row while the "?" hops).
 - N14 sound pass: impacts (touch, hit, pop, snap, resolve, swell, whoosh, blip) about 5 dB lower; moves and swishes kept.
+- Draft #4 first run 48774973843: FAIL 85230eef EDGES (the hand's palm on the right 2 % border 0.0-1.4 s, up to 16 % of the side); everything else PASS or report-only (PACE 2.60, POP, CALM, DEAD, LOUD, SOUND, BULK 65 px; FLICKER 3.77 s 5.5, 18.00 s 5.3; N14 +9.4 dB). Fix: tap point 32 px left, the hand nearly upright (-8 deg) and travelling mostly vertically; the meter's counts moved left of the hand. Local: right border 0 % in every sampled frame.
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
