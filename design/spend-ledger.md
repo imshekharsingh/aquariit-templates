@@ -32,3 +32,4 @@
 | 2026-12-11 | c3 | showreel-c3-last-step fixes 1-6 | critic fixes 1-6 (fall, 55 mm bubble, floor, loop, headline swap, hook), local capture and preflight loops, 1 CI draft (PASS first time) | under 5 (get_session cost_usd lagged at about 1 mid-session) |
 | 2026-12-11 | c3 | showreel-c3-popcorn-decoy | concept + hero stills, scene build, local stills / draft loops, 3 CI drafts (1-2 FAIL PACE, 3 PASS on the owner chat GO) | about 10 at draft #1 in the app (get_session cost_usd) | budget $25-45 (client weekend test); draft #1 in the app, waiting for grade and client |
 | 2026-12-11 | web | showreel-66-focus | hero still, script, scene build, local stills / preflight loops, 2 CI drafts (both FAIL PACE), no render | about 15.5 (session usage) |
+| 2026-12-11 | c3 | showreel-c3-last-step v6 | critic v5 fixes + grey on grey, 1 CI draft (PASS), 1 fresh critic subagent on render v5 | about 5-8 (estimate) |
