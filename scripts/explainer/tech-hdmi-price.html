@@ -1521,7 +1521,7 @@ var PF = (function(){
     var dim = SE(P(t, A.pass, A.pass + .5)) * (1 - SE(P(t, A.LS, A.LS + .4))), lit0 = SE(P(t, A.tagLit - .05, A.tagLit + .3)) * (1 - SE(P(t, A.morph, A.morph + .4)));   // "has passed official tests": the $40 cable steps back; "the certified one": the $4 cable lights
     [['cA', 'sh0', A.landA, 46], ['cB', 'sh1', A.landB, 46]].forEach(function(q, k){ var y = dropY(t, q[2], q[3]), br = .5 * Math.sin(TAU * t / 3.4 + k * 1.7) * live;
       $(q[0]).style.transform = 'translateY(' + (ROW[k] - 60 + y + br).toFixed(2) + 'px)';
-      var cbk = k ? 72 * SE(P(t, A.sig - .8, A.sig - .2)) * (1 - SE(P(t, A.cav + .35, A.cav + .8))) : 0; $(q[0]).style.translate = '0 ' + cbk.toFixed(2) + 'px'; $(q[1]).style.translate = '0 ' + cbk.toFixed(2) + 'px';   // the $40 cable steps out below the frame for the $4 close-up and rises back with the camera (no cross-fade); the $4 plug's close-up is its own beat: the $40 cable rests as a faint ghost, back for NO LABEL
+      var cbk = k ? SE(P(t, A.sig - .8, A.sig - .4)) * (1 - SE(P(t, A.cav - .4, A.cav + .1))) : 0;   // the $40 cable falls into shadow for the $4 close-up (a light change, never transparency) and is lit again for NO LABEL; the $4 plug's close-up is its own beat: the $40 cable rests as a faint ghost, back for NO LABEL
       if (k === 1) { $('rf').style.transform = 'translateY(' + (ROW[k] - 60 - y - br).toFixed(2) + 'px)'; $('rf').style.opacity = (.11 * (1 - SE(P(t, A.sig - .7, A.sig - .45)) * (1 - SE(P(t, A.morph + .3, A.morph + .7))))).toFixed(4); }   // the reflection rests during the close-ups (its thin band strobes under a fast camera)   // the floor reflection mirrors the lower cable (polish, owner chat)
       var hgt = cl(-y / q[3]), sh = $(q[1]); sh.style.transform = 'translateY(' + (ROW[k] - 60) + 'px)';
       sh.querySelector('.con').setAttribute('opacity', (.8 * (1 - hgt)).toFixed(3)); sh.querySelector('.amb').setAttribute('opacity', (.32 * (1 - .6 * hgt)).toFixed(3));
@@ -1543,7 +1543,7 @@ var PF = (function(){
       swp.setAttribute('stroke-dasharray', '30 ' + (SL + 60)); swp.setAttribute('stroke-dashoffset', (30 - IO(sp1) * (SL + 30)).toFixed(2)); swp.setAttribute('opacity', (.16 * Math.sin(Math.PI * sp1)).toFixed(3));
       var gls = $(q[0]).querySelectorAll('.gl'); for (h0 = 0; h0 < gls.length; h0++) gls[h0].setAttribute('opacity', (.9 * bump(t, A.glint + .12 * k + .05 * h0, .22)).toFixed(3)); pg.setAttribute('opacity', cl(gu / .12).toFixed(3));
       var his = $(q[0]).querySelectorAll('.hi'); for (var h = 0; h < his.length; h++) his[h].setAttribute('opacity', (.7 + .3 * fl).toFixed(3));
-      $(q[0]).style.filter = k === 1 ? (dim > .001 ? 'brightness(' + (1 - .32 * dim).toFixed(3) + ')' : 'none') : (lit0 > .001 ? 'brightness(' + (1 + .22 * lit0).toFixed(3) + ')' : 'none');
+      $(q[0]).style.filter = k === 1 ? (dim + cbk > .001 ? 'brightness(' + ((1 - .32 * dim) * (1 - .62 * cbk)).toFixed(3) + ')' : 'none') : (lit0 > .001 ? 'brightness(' + (1 + .22 * lit0).toFixed(3) + ')' : 'none');
       // the signal: the pulse runs along the lead in A.SD s; the certified plug's slots light in turn as it reaches them
       var s0 = A.sig + .12 * k, sp = P(t, s0, s0 + A.SD), pe = SE(P(t, s0, s0 + .1)) * (1 - SE(P(t, s0 + A.SD - .05, s0 + A.SD + .15)));
       var ph = $(q[0]).querySelector('.ph'), pts = $(q[0]).querySelectorAll('.pt'); if (!LAST['len' + k]) LAST['len' + k] = ph.getTotalLength();
@@ -1571,9 +1571,9 @@ var PF = (function(){
     // ---- the 4K chip grows out of the certified plug's tip on the pulse's arrival; "?" grows out of the other plug's tip; the caveat types in ----
     var c4 = back(P(t, A.cav + .05, A.cav + .55), .8) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), k4 = $('k4');
     k4.style.top = (ROW[0] + 44) + 'px'; k4.style.transformOrigin = '125px 0'; k4.style.transform = 'translateY(' + (-6 * (1 - cl(c4))).toFixed(2) + 'px) scale(' + Math.max(.001, c4).toFixed(4) + ')'; k4.style.visibility = c4 > .002 ? 'visible' : 'hidden';
-    var qi = back(P(t, A.cav + .55, A.cav + .9), 1.6) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), qq = $('q');
+    var qi = back(P(t, A.cav + .1, A.cav + .45), 1.6) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), qq = $('q');
     qq.style.top = (ROW[1] + 18) + 'px'; qq.style.transformOrigin = '36px 18px'; qq.style.transform = 'scale(' + Math.max(.001, qi).toFixed(4) + ')'; qq.style.visibility = qi > .002 ? 'visible' : 'hidden';   // the "?" sits on the $40 cable itself
-    var cv = P(t, A.cav + .5, A.cav + 1.0), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cavt').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)'; $('cav').style.opacity = (SE(P(t, A.cav + .4, A.cav + .7)) * (1 - cvo)).toFixed(3);   // the scrim fades in (a dark box wiped over the lit pool is a one-frame jump); the words type in on it
+    var cv = P(t, A.cav, A.cav + .55), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cavt').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)'; $('cav').style.opacity = (SE(P(t, A.cav - .1, A.cav + .2)) * (1 - cvo)).toFixed(3);   // the scrim fades in (a dark box wiped over the lit pool is a one-frame jump); the words type in on it
     // ---- the label tile: slides in from the right edge on "certified" (0.35 s, small overshoot), links down to the $4 tag; morphs into the scan panel on "Scan" ----
     var sIn = P(t, A.cert, A.cert + .5), sx = sIn <= 0 ? 560 : 0, sOut = IO(P(t, A.LS, A.LS + .45));
     var gone = t >= A.LS + .5 ? 0 : 1, mo = IO(P(t, A.morph, A.morph + A.MD)) * gone;   // the loop slides the whole panel out right, then resets it unseen
