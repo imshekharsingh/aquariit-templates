@@ -24,6 +24,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
   9 (N7 threshold), 13 (calm limits), 15 (skip rule into runbook-studio), 16 (voice check before drafts), 17 (child-session push refusals),
   21 (Kokoro revision pin), 22 (resume the paused triggers channel by channel: ask the client after the web reel decision).
 
+- **Account split (18:15 IST):** builders are owned by the new-account owner chat session_01YGjqKKCncDTZaYfXzTnxw4; first-account scheduled fires do not start or nudge builders (owner-handover-current.md section 2). Review: Mon 14 Dec, whether the split still holds.
 - **Look reset decided (client, 11 Dec 18:45 IST):** Web C, Tech C, Turns Out C (design/colour-reset-2026-12-11.md). Apply before any final render; review date Sat 12 Dec (first reel in the new look).
 
 ## Waiting on the client (decide)
