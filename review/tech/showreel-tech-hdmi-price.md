@@ -339,3 +339,126 @@ PREFLIGHT-ALL: PASS 0a2573e8 (showreel-tech-hdmi-price, 46 s)
 - DRAFT 18 (CI run 48741649751 @5e11735): PASS 0a2573e8 (in the app as draft #2): PACE, ENDING 1.4 s, LOUD -14.0 LUFS / -2.6 dBTP, HARMONY H4 0.65 / H6 0.24, FLICKER (A-B-A max 2.9, jump 3.5), EDGES, POP PASS.
   On the CI file: B2 min 4.34, B4 luma min 59.4. PREFLIGHT-ALL PASS 0a2573e8 (same fingerprint), SAFE ZONE ok, OVERLAP none, BAND clear. Builder's 3 fps frame check: clean.
 GATE: READY TO RENDER 0a2573e8 pending the owner chat's read of the 2 plug stills (draft 48741649751 PASS, PREFLIGHT-ALL PASS 0a2573e8; render 3 by the owner chat; a fresh critic confirms the final)
+
+RENDER 3: run 48743364695 (parts 3) from main 099e7a6 (draft 18 PASS 0a2573e8), dispatched by the owner chat after its 58/78 grade; Output QA on the render: PASS (LICENCE WARN, LOOK waived).
+
+## CRITIC on FINAL (render 3, run 48743364695)
+Independent critic session (built none of this reel; first look today). Input: reel-files/showreel-tech-hdmi-price.mp4 (16.45 s, 1080x1920, 60 fps; render
+run 48743364695 parts=3 from main 099e7a6, Draft 18 PASS 0a2573e8; Output QA PASS with LICENCE WARN, LOOK waived; the json has no version field, render 3 = v3).
+Note for the Producer: this file has no hand-off line for render 3 or its Output QA (the last line is the draft 18 GATE); the run id and the QA result came from the owner chat's brief.
+Method: the MP4 first, before any brief: 4 fps sheets of the whole reel at 270 px, 540 px frames at every beat, 30-60 fps strips of the headline swap (3.85-4.15 s),
+the NO LABEL entrance (9.95-10.15 s), the Scan push (10.8-12.3 s) and the loop (15.55-16.45 s), 1080 px crops of the plug (9.3 s), tile (9.6 s), panel (14.0 s)
+and the dropped tag (15.2 s); ebur128 levels and a 20 ms RMS envelope. No speech recogniser or player here: words checked against levels and caption timing.
+Owner chat course correction during this review: frame 0, static framing and small proof text count like everything else.
+
+CLIENT NOTES: 1 of 1 hold (draft #2). There is no CLIENT section. The one client reaction on record, "I don't find cable like HDMI ... it just lies flat" (HERO OBJECT pass), holds: see OBJECT.
+No Good / Not yet on draft #2 is recorded, so there is no client verdict to agree or disagree with.
+
+OBJECT (points 75-78, judged first): YES, a stranger names it from one frame. At 9.3 s (1080 crop) it is an HDMI Type-A plug: a wide flat shell with
+bevelled bottom corners, a dark cavity with a thin tongue and two staggered rows of fine contacts, a moulded overmould and a ribbed boot. From 0.0 s the two
+plug faces are on screen with their contacts showing; at 0.5-1.0 s they settle to three-quarter view. Point 75 PASS (at 0-1 s the plugs are only about 13 % of the
+width, but the face reads at 270 px). 76 PASS (round shading, a brushed bright band on the shell that slides with the turn, contact shadows, matte jacket vs woven
+braid). 77 PASS (rides out of the coil 0-1.2 s; turns to camera on "certified" 6.0-6.5 s; 2.6x close-up on "four K" 8.3-9.7 s at about 55 % of the width, the contacts
+lighting green in pairs). 78 YES.
+
+COLD READ (point 73, written before any brief was opened): "Two HDMI cables look the same but one costs ten times more; only the cheap $4 one carries the
+Ultra High Speed certified label proven for 4K at 120 Hz, so scan the label before you buy, because the price tag proves nothing." Card: "the price says nothing,
+the LABEL does (it is the $4 one that carries it); scan it before you buy." MATCH, including the twist that the $4 one is certified (the cold read of render 2 missed it).
+
+CHECK 1, the previous final's 5 fixes:
+- Fix 1, $40 tag clear of the caption in the tags close-up: HOLDS. At 3.75 s and 4.40 s the $40 tag's bottom edge is 44-50 px (at 1080) above the plate top. No numeral is covered.
+- Fix 2, $4 coil clear of the headline: HOLDS. Coil top to PRICE baseline is about 104 px at 3.75 s; coil top to TESTED is about 54 px at 4.40 s.
+- Fix 3, dropped $40 tag clear of the caption: HOLDS against the caption. At 14.6-15.6 s the tag sits about 30 px right of the "proves nothing." plate and
+  40 px above it. NEW defect: it lands ON the $40 plug. At 15.20 s (1080 crop) the tag is at about 40 % opacity across the plug face and shell, and the plug's
+  outline and contacts show through "$40". It reads as a see-through sticker on the hero through the whole payoff, 14.6-15.65 s. Points 21, 47, F9, 0d.
+- Fix 4, tags and EXAMPLE PRICES not cut at the left edge during the Scan push: HOLDS literally. They are never cut, because they are gone: both tags and
+  EXAMPLE PRICES fade out by 11.05 s, are absent 11.05-11.9 s, and fade back in place see-through over the coils 11.9-12.05 s (coil rings visible through "$4" / "$40"
+  at 11.925 s). That is an object cross-fade (rules-tech T3b; critic.md TRANSITIONS: any cross-fade of an object = NOT READY item).
+- Fix 5, plug shells in the loop: HOLDS on the shells (gradient and contact slots on every frame 16.0-16.1 s). NEW defect in the same fold: see Loop.
+
+CHECK 2, "$4 = the certified one" at phone size: PASS on the beat. The card grows from the $4 tag (5.8-6.0 s), there is a 6 px green leader to the $4 coil
+(6.0-8.0 s), the corner tile carries a "$4" badge (8.3-9.6 s), and the chip reads "$4 4K · 120 Hz ✓" (10.1-11.0 s). Gaps where nothing on screen says "$4":
+9.6-10.1 s (0.5 s, the known one) and 11.05-11.9 s (0.85 s, tags and tile badge both gone during the Scan push). The first gap alone does not matter: the
+green-lit plug is the subject and it is the top cable throughout. The second gap is the tags' cross-fade above, so it is fixed by fix 3.
+
+CHECK 3, 0-6 s frame by frame (TEXT CLEAR waiver window, 0.25-6.0 s):
+- 0.0-3.6 s clean. Headline, captions, tags and EXAMPLE PRICES have clear space round them; EXAMPLE PRICES clears the reflection.
+- 3.6-4.9 s close-up: clean (fix 1 and fix 2 above).
+- Headline swap 3.95-4.02 s: PRICE and TESTED both visible at about 40-50 % for 2-3 frames ("TEBICE"). This is inside the owner chat's 0.14 s swap
+  rule (draft 9). It reads as a dissolve at speed. Not raised. Swaps at 8.8 s and 11.0-11.3 s: one headline at a time to the eye.
+- 4.9-6.0 s: clean; the card arrives solid out of the $4 tag at 5.8 s, clear of TESTED.
+- Captions never covered anywhere in the reel. Caption onsets follow the voice: "Only" appears at 5.60 s against a voice onset of about 5.60 s;
+  "Scan" at about 11.7 s against 11.72 s.
+- Empty plates/boxes: the NO LABEL scrim stands empty for 2-3 frames (9.98-10.05 s) before it types; the "Scan" plate fades in empty at about 11.1-11.5 s,
+  in the pause. Nits, not raised.
+- One-frame flashes: none seen. Largest frame-to-frame changes (60 fps, grey 108x192 mean): 7.9 at 15.82 s (the loop fold), 7.5 at 3.68 s (push to the tags) and
+  6.7 at 4.90 s (pull back). These are camera moves; Output QA FLICKER passed.
+
+Loop and ending: the payoff reads. Panel Nordcable / NC-UHS2 / 2 m is ticked 13.3-15.65 s over the $4 cable, and "proves nothing." holds to 15.6 s.
+Then the fold, 15.70-16.25 s:
+- The panel shrinks into the $4 tag.
+- The dropped $40 tag hangs alone mid-frame with no cable attached, 15.75-16.15 s (0.4 s).
+- Both plugs come out of the LEFT side of their coils, cut by the frame's left edge (16.00-16.07 s; 60 fps tile), then swing through the coils to the right
+  to reach the frame 0 pose at 16.3 s.
+On Instagram this plays on every loop. It reads as a jumble, not a rebuild. Points 22, 52, 0d.
+Last frame vs frame 0: mean difference 3.2, so the loop joins.
+
+Sound: -14.0 LUFS integrated, LRA 1.9 LU; Output QA LOUD and SOUND pass. The envelope shows the three lines starting at 0.62, 5.60 and 11.72 s, with pauses at
+4.75-5.5 s (-28 dB) and 10.75-11.5 s (-27 to -33 dB). The last line holds -12 to -17 dB through "nothing" (to about 15.0 s), then the bed;
+the last word ends about 1.45 s before the end. No masking dip on "ten", "certified", "four K", "Scan" or "nothing". Not checked by ear (no player here).
+
+Direction card targets:
+- PRICE / TESTED cap height about 139 px (card 180 px+): MISS, under LOCKED 4 as at draft 2 and render 2.
+- Strike on "ten": PASS (3.5-3.6 s).
+- TESTED whole about 4.1 s (card 3.9 s): MISS 0.2 s, per the approved swap rule.
+- Hero centre y 55-58 % at 1.0 / 15.5 s: MISS by 3 points, the rescue's approved larger hero.
+- Captions: plate top y 70 % (LOCKED 4); words rise at their onsets; "ten" red; "certified" and "Scan" green.
+- Labels at 1080: panel keys 28 px cap, tile text 26 px cap, EXAMPLE PRICES 24 px cap. These are about 36-38 px type: PASS, but small at 270 px (the owner chat's
+  "small proof text"). They read on a phone at full size.
+- Static framing: two-shot 5.0-8.0 s, with the card, leader, brighten and dim changing inside it; panel hold 12.2-14.3 s, with the rows lighting in turn.
+  No picture still over 1.5 s, so not a defect. It is the reason this sits at 7 and not 8.
+- First second: F1 yes (plugs ride out by 0.5 s); F2 yes ($4 / $40 tags from 0.0 s); F3 yes; F4 yes (PRICE 139 px by 0.9 s; at 0.0 s only "10x" at
+  about 40 px, a weak frame 0); F5 yes; F6 yes; F7 no (TESTED at 4.1 s). 6 of 7.
+- aiLabel false: correct (drawn graphics). Safety: Nordcable is invented, HDMI is text only, no real logo, EXAMPLE PRICES is on screen while tags show,
+  and nothing from the DO NOT SAY list is said or shown.
+
+LOCKED: 6 of 6 hold.
+1. Facts: the unlabelled cable ends on "?" and "NO LABEL = NO PROOF" and is never shown failing.
+2. Script: the 40 words are unchanged; af_heart 1.0.
+3. HTML seek, noGpu: per the config.
+4. Captions at 70 %, strike on "ten", rib/braid texture, contact shadows.
+5. Light label #f2f3f1 to #dfe3e1 with dark ink, green ticks and a 2-layer shadow.
+6. Green on TESTED / PROVEN / LABEL; red on the strike, "ten", "?" and NO LABEL.
+
+FINAL REVIEW (critic, 11 Dec, v3): PREMIUM 7.5 / 6.5 / 7 /10, COMPOSITION 7/10; LOCKED: 6 of 6 hold.
+- Animation 7.5: t 0-1.2 plugs ride out and turn; t 6.0 turn on "certified"; t 8.3-9.7 2.6x close-up with the contacts lit in pairs; t 12.3-13.5 scan rows.
+- Cleanliness 6.5: t 14.6-15.65 see-through $40 tag on the $40 plug; t 15.75-16.15 loose tag and plugs cut at the left edge in the loop; t 11.05-12.05 tags
+  cross-fade out and back see-through.
+- Premium 7: t 9.3 the plug is a real, lit HDMI object; t 13.75 light label on graphite.
+- Composition 7: three zones hold at 1.0, 4.4, 9.85 and 13.5 s; the payoff poster at 15.2 s is broken by the tag on the plug.
+Cleanliness under 7 = NOT READY (critic.md 0e/premium check). What keeps it from 8 once these are fixed: frame 0 is two small plugs and a 40 px "10x" (no giant
+word until 0.9 s), and two long same-framing holds (5-8 s, 12.2-14.3 s).
+
+FIX (3 items), one list:
+1. 14.55-15.65 s: the dropped $40 tag lands on the $40 plug at about 40 % opacity, and the plug shows through it.
+   - Land it on the floor with 24 px+ (at 1080) of air from the plug, cable and coil, still clear of the caption (bottom at y 1320 or less, or left edge at x 720+).
+   - Dim it by darkening (an opaque card at about 40 % brightness), not by transparency.
+   - Check at 15.20 s full size: no plug line visible through or under the tag.
+   -> Motion designer (landing spot: Art director)
+2. 15.70-16.25 s, the loop fold: the $40 tag hangs loose mid-frame 15.75-16.15 s, and the plugs come out the left side of the coils, cut by the frame's left
+   edge (16.00-16.07 s), before swinging to the right.
+   - Fold in order: the $40 tag rides back onto its coil first, on a path that stays attached.
+   - The plugs retract into and ride out of the coils on the right side only, never closer than 32 px to the left edge.
+   - Check every frame 15.7-16.3 s at 60 fps.
+   -> Motion designer
+3. 11.00-12.05 s, the Scan push: both tags and EXAMPLE PRICES cross-fade out (absent 11.05-11.9 s) and back in see-through over the coils (11.9-12.05 s).
+   This breaks rules-tech T3b and leaves a 0.85 s gap with no "$4" on screen.
+   - Keep the tags on their coils, opaque, through the push, framed 32 px+ inside the left edge (shift the push anchor right or push 1.15x).
+   - Or, if they must leave, slide them out and back along the push direction, and keep the tile's "$4" badge until they are back.
+   - Same rule for the $40 cable's see-through return at 9.6-9.9 s: it slides or drops back in, never fades in place.
+   -> Motion designer
+Not raised: the 2-3 frame "TEBICE" dissolve at 3.97-4.02 s (owner chat swap rule); empty scrim/plate frames at 9.98-10.05 s and about 11.1-11.5 s.
+ENHANCE (next tech reel): a giant word or the big plug face on frame 0, and one 15-25 deg turn of the hero inside each long hold.
+Render 4 needs the owner chat's yes and a cost estimate (CLAUDE.md money rule); the 21:00 IST hold rule applies.
+Hand-off to the Producer: NOT READY on v3. The 5 earlier fixes hold and the plug now reads as HDMI. The client is most likely to see the see-through "$40" lying on the plug during "proves nothing." (15.2 s).
+CRITIC: NOT READY (v3): the dropped $40 tag lies see-through on top of the $40 plug during the last line (14.6-15.6 s), the loop jumbles the cables at 15.7-16.2 s, and the price tags fade out and back in during the Scan push (11.0-12.0 s). Detail: points 21, 22, 47, 52, 0d, F9 and rules-tech T3b; fix list above (3 items, Motion designer); CLIENT NOTES 1 of 1 hold; LOCKED 6 of 6 hold.
