@@ -16,6 +16,7 @@ CURRENT DRAFT: #1 (draft 4, a6ec744d, 11 Dec)
 - 6. Owner chat fix 3: the antenna reads as ONE copper wire wound 4 times round the card into the chip; it glows each time a field ring reaches it (cause -> travel -> reaction), and current runs along it to the chip.
 - 8. Owner chat TEXT CLEAR ruling (11 Dec, draft #1): (a) printing ON the card and the terminal (bank name, number, screen, keypad) is part of the object, OK; this is not a waiver for captions or headlines. (b) the headline over the terminal and (c) the label on the chip are real: fixed in draft #2 (a solid dark band under the headline in close views, the frame back at the terminal at x1.0 so YES. clears its top, the label as a second line inside the code pill).
 - 9. Owner chat grade, draft #1: no two headlines at a swap (the new one rises only after the old has left) and no near-empty frame (the pull-out goes to the card first, the bank now stands close beside the terminal).
+- 10. Owner chat 11 Dec: no render until the chosen tech palette is applied; the draft #2 fixes stay. Owner chat is now session_01AYvWRiASLFdSbGuS8VLBZk.
 - 7. Colours: amber key #ecb874 (C 0.105), lead green #5ec79a (approve only), alert #cf6e63 (copy only; C 0.124; HARMONY H2 p99 0.14); card face lifted to #46a091 -> #22564f and terminal to #5c5954 -> #2a2826 (HARMONY H6 0.17 with the subject box).
 
 ## Sources (facts on screen and in the voice)
