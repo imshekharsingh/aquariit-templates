@@ -5319,5 +5319,55 @@
    "wordsPerS": 2.4
   },
   "hidden": false
+ },
+ "showreel-c3-last-step": {
+  "channel": "c3",
+  "engine": "design",
+  "concept": "Turns Out · the hidden last step (Spruce and saffron night ground, terracotta = the hidden edge, saffron = the strip; first reel on the 11 Dec floor and finish layer) · The last step is not missing, it is hidden. (a stone stair model with a plaster wall and rail; frame 0: a cream shoe on the last tread steps out as if on the floor, drops the hidden riser with a jolt and wobbles, the red pencil rings the edge; \"grey stairs on a grey floor\": a stairs swatch and a floor swatch lift out, equal; \"no edge to find\": dashed ghost edges down the flight; \"English building rules\": an Approved Document M chip; on \"bright\" the pencil wipes saffron strips onto every nosing; in close: 55 mm on the tread and on the riser; the shoe walks down every step cleanly; end line: Now every edge is seen.; the line parks at x 50 %, then wipes back for the loop)",
+  "note": "11 Dec 2026 builder session (owner chat session_01AYvWRiq348XQsnHwaMWPqF): concept review/c3/showreel-c3-last-step.concept.md; Approved Document M (not K); the ADA only recommends",
+  "postOn": "2026-12-11",
+  "hidden": true,
+  "postAt": "14:00",
+  "aiLabel": false,
+  "caption": "Why do we miss the last step? 🪜 It is not missing. It is hidden. Grey stairs on a grey floor give the eye no edge to find.\n\n1. Each step edge blends into the next.\n2. A bright strip on the edge shows where each tread ends.\n3. English building guidance for buildings other than homes (Approved Document M, volume 2) asks for a contrasting strip 55 mm wide on both the tread and the riser of each step nosing.\n4. Scotland's building standards guidance also says stairs should have contrasting nosings.\n\nThe useful bit: a strip of contrasting tape on your own stairs makes every edge easier to see. In the US, the ADA Standards recommend contrast on the top and bottom steps but do not require it.\n\nSources: Approved Document M vol 2 (2024 amendments), gov.uk; Scottish Building Standards technical handbook 2022 section 4.3; US Access Board ADA guide, chapter 5. Read Dec 2026. The stairs and foot are drawn examples.\n\nWhich step on your stairs is hardest to see? 👇 Send this to someone who has missed one.",
+  "keywords": [
+   "stair nosing",
+   "missed the last step",
+   "stair safety",
+   "contrasting nosing",
+   "approved document m",
+   "accessible design"
+  ],
+  "hashtags": [
+   "#designtips",
+   "#accessibility",
+   "#stairs",
+   "#homesafety",
+   "#inclusivedesign"
+  ],
+  "sources": [
+   {
+    "title": "Approved Document M volume 2: buildings other than dwellings (2015 edition incorporating 2016 and 2024 amendments), gov.uk",
+    "url": "https://assets.publishing.service.gov.uk/media/66f6c5eec71e42688b65ee11/ADM__V2_with_2024_amendments.pdf"
+   },
+   {
+    "title": "Building standards technical handbook 2022: non-domestic, 4.3 Stairs and ramps (Scottish Government)",
+    "url": "https://www.gov.scot/publications/building-standards-technical-handbook-2022-non-domestic/4-safety/4-3-stairs-ramps/"
+   },
+   {
+    "title": "US Access Board, Guide to the ADA Standards, Chapter 5: Stairways",
+    "url": "https://www.access-board.gov/ada/guides/chapter-5-stairways/"
+   }
+  ],
+  "style": {
+   "lengthS": 19.2,
+   "wordsPerS": 2.6,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "a stone stair model whose hidden nosings get saffron contrast strips",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  }
  }
 }
