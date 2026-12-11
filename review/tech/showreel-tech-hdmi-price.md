@@ -184,4 +184,4 @@ WAIVED: TEXT CLEAR 0.25-6.0 s (widened by the owner chat after new hits at 3.25-
   overlap (headline, captions, tags, EXAMPLE PRICES) and write the result in the critic block. Also confirm at 60 fps: band/foot flash under 100 px.
 GATE: READY TO RENDER b43c5d22 (draft 48703675549 PASS, PREFLIGHT-ALL PASS b43c5d22, review-gate passes locally; render not dispatched by the builder)
 WAIVED: LOOK (owner chat 11 Dec: the LOOK check compares brightness with the dark-ink ai-memory gold; the client's bar asks for colour and light with depth, so the rescue lifts exposure on purpose; frame luma min 64.8, HARMONY passes)
-PREFLIGHT-ALL: PASS c36ef1dc (showreel-tech-hdmi-price, 29 s)
+PREFLIGHT-ALL: PASS ceb27a74 (showreel-tech-hdmi-price, 36 s)

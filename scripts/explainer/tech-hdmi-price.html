@@ -40,7 +40,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 #note{left:100px;top:508px;font:500 12.5px/18px var(--m);letter-spacing:.02em;color:rgba(236,239,240,.55);white-space:nowrap}
 #cav{left:300px;top:594px;padding:4px 9px;border-radius:8px;background:rgba(13,17,18,.9);box-shadow:inset 0 0 0 1px rgba(213,107,95,.35);font:500 18.5px/22px var(--m);letter-spacing:0;color:#d56b5f;white-space:pre}
 #q{left:258px;top:0;width:36px;height:36px;border-radius:50%;background:#1d2324;box-shadow:inset 0 0 0 1px #d56b5f,0 4px 8px -3px rgba(0,0,0,.6);font:800 24px/36px var(--f);text-align:center;color:#d56b5f}
-#k4{left:212px;top:0;height:42px;padding:0 14px 0 16px;border-radius:21px;font-size:28px!important;line-height:42px!important;background:#1d2324;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(114,207,142,.6),0 6px 12px -5px rgba(0,0,0,.7);font:500 18px/30px var(--m);color:#eceff0;white-space:nowrap}
+#k4{will-change:transform;left:212px;top:0;height:42px;padding:0 14px 0 16px;border-radius:21px;font-size:28px!important;line-height:42px!important;background:#1d2324;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(114,207,142,.6),0 6px 12px -5px rgba(0,0,0,.7);font:500 18px/30px var(--m);color:#eceff0;white-space:nowrap}
 #k4 em{font-style:normal;color:#72cf8e}
 /* the compare line and the equals mark (line 1, "the same") */
 #cmp{left:18px;top:418px;width:1px;height:200px;background:linear-gradient(180deg,rgba(236,239,240,0),rgba(236,239,240,.55) 20%,rgba(236,239,240,.55) 80%,rgba(236,239,240,0))}
@@ -87,7 +87,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 <div id="hz" class="a"></div>
 <div id="sheen" class="a"></div>
 </div>
-<div id="pool" class="a" style="left:0;top:0;width:540px;height:960px;background:radial-gradient(ellipse 310px 165px at 251px 566px,rgba(6,9,10,0) 76%,rgba(6,9,10,.42) 100%,rgba(6,9,10,.3) 150%)"></div>
+<div id="pool" class="a" style="left:0;top:0;width:540px;height:960px;background:linear-gradient(180deg,rgba(4,6,7,.62) 0,rgba(4,6,7,.3) 6%,rgba(4,6,7,0) 12%,rgba(4,6,7,0) 76%,rgba(4,6,7,.45) 96%,rgba(4,6,7,.55) 100%),radial-gradient(ellipse 190px 70px at 270px 522px,rgba(255,243,224,.66) 0,rgba(255,243,224,.36) 50%,rgba(255,243,224,0) 100%),radial-gradient(ellipse 310px 165px at 251px 566px,rgba(6,9,10,0) 76%,rgba(6,9,10,.42) 100%,rgba(6,9,10,.3) 150%)"></div>
 <div id="Lhm" class="a" style="left:0;top:0;width:540px;height:960px;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.2) 2.5%,#000 6%,#000 94%,rgba(0,0,0,.2) 97.5%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.2) 2.5%,#000 6%,#000 94%,rgba(0,0,0,.2) 97.5%,rgba(0,0,0,0) 100%)">
 <div id="Lh" class="a" style="left:0;top:0;width:540px;height:960px">
 <div id="set" class="a" style="left:0;top:0;width:540px;height:960px">
@@ -103,8 +103,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 <div id="k4" class="a">4K · 120 Hz <em>✓</em></div>
 <div id="q" class="a">?</div>
 <div id="note" class="a">EXAMPLE PRICES</div>
-<div id="cav" class="a">NO LABEL =
-NO PROOF</div>
+<div id="cav" class="a"><span id="cavt" style="display:inline-block">NO LABEL =
+NO PROOF</span></div>
 </div>
 <svg id="link" class="a" viewBox="0 0 540 960"><path id="lk" d="M 70 372 L 70 472" fill="none" stroke="#72cf8e" stroke-width="1.5" stroke-linecap="round"/><circle id="lkd" cx="70" cy="472" r="3" fill="#72cf8e"/></svg>
 </div>
@@ -1509,16 +1509,16 @@ var PF = (function(){
     k4.style.top = (ROW[0] + 30) + 'px'; k4.style.transformOrigin = '125px 0'; k4.style.transform = 'translateY(' + (-6 * (1 - cl(c4))).toFixed(2) + 'px) scale(' + Math.max(.001, c4).toFixed(4) + ')'; k4.style.visibility = c4 > .002 ? 'visible' : 'hidden';
     var qi = back(P(t, A.arrB + .1, A.arrB + .45), 1.6) * (1 - IO(P(t, A.drop, A.drop + .35))), qq = $('q');
     qq.style.top = (ROW[1] + 30) + 'px'; qq.style.transformOrigin = '36px 18px'; qq.style.transform = 'scale(' + Math.max(.001, qi).toFixed(4) + ')'; qq.style.visibility = qi > .002 ? 'visible' : 'hidden';
-    var cv = P(t, A.cav, A.cav + .55), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cav').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)';
+    var cv = P(t, A.cav, A.cav + .55), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cavt').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)'; $('cav').style.opacity = (SE(P(t, A.cav - .1, A.cav + .2)) * (1 - cvo)).toFixed(3);   // the scrim fades in (a dark box wiped over the lit pool is a one-frame jump); the words type in on it
     // ---- the label tile: slides in from the right edge on "certified" (0.35 s, small overshoot), links down to the $4 tag; morphs into the scan panel on "Scan" ----
-    var sIn = P(t, A.cert, A.cert + .5), sx = sIn <= 0 ? 560 : 540 * (1 - back(sIn, .7)), sOut = IO(P(t, A.LS, A.LS + .45));
+    var sIn = P(t, A.cert, A.cert + .5), sx = sIn <= 0 ? 560 : 22 * (1 - back(sIn, .7)), sOut = IO(P(t, A.LS, A.LS + .45));
     var gone = t >= A.LS + .5 ? 0 : 1, mo = IO(P(t, A.morph, A.morph + A.MD)) * gone;   // the loop slides the whole panel out right, then resets it unseen
     var R0 = [27, 296, 268, 76], R1 = [27, 284, 486, 134], R = R0.map(function(v, j){ return mix(v, R1[j], mo); });
     var tl = $('tile'), tx = sx, ts = 1 - IO(P(t, A.LS, A.LS + .45));   // the loop shrinks the panel back into the $4 tag (bar 47: nothing slides off)
-    tl.style.left = R[0] + 'px'; tl.style.top = R[1] + 'px'; tl.style.width = R[2].toFixed(2) + 'px'; tl.style.height = R[3].toFixed(2) + 'px'; var big = 1 + .3 * (1 - IO(P(t, A.tests + .35, A.tests + 1.0))), tilt = -9 * (1 - back(sIn, 1.5)) * (sIn > 0 ? 1 : 0);   // the card arrives at 64 % of the width, tilting in with an overshoot, and settles to its tile before the plugs' close-up
-    if (t < A.LS) { tl.style.transformOrigin = '0 0'; tl.style.transform = 'translateX(' + tx.toFixed(2) + 'px) rotate(' + tilt.toFixed(3) + 'deg) scale(' + big.toFixed(4) + ')'; }
+    tl.style.left = R[0] + 'px'; tl.style.top = R[1] + 'px'; tl.style.width = R[2].toFixed(2) + 'px'; tl.style.height = R[3].toFixed(2) + 'px'; var bk = t < A.LS ? 1 - IO(P(t, A.sig - .9, A.sig - .3)) : 0, cs = t < A.LS ? IO(P(t, A.sig - .9, A.sig - .3)) * (1 - IO(P(t, A.morph - .5, A.morph))) : 0, big = (1 + .35 * bk) * (1 - .2 * cs) * (sIn > 0 && sIn < 1 ? mix(.9, 1, back(sIn, 1.2)) : 1), bdx = 62 * bk, bdy = -8 * bk, tilt = -9 * (1 - back(sIn, 1.5)) * (sIn > 0 ? 1 : 0);   // the card arrives at 64 % of the width, tilting in with an overshoot, and settles to its tile before the plugs' close-up
+    if (t < A.LS) { tl.style.transformOrigin = '0 0'; tl.style.transform = 'translate(' + (tx + bdx).toFixed(2) + 'px,' + bdy.toFixed(2) + 'px) rotate(' + tilt.toFixed(3) + 'deg) scale(' + big.toFixed(4) + ')'; }   // the hero of 'the certified one has passed official tests': 67 % of the width, centred over the cables; it shrinks to its corner tile on 'four K' as the camera goes to the plugs
     else { tl.style.transformOrigin = (70 - R[0]).toFixed(1) + 'px ' + (480 - R[1]).toFixed(1) + 'px'; tl.style.transform = 'translateX(' + tx.toFixed(2) + 'px) scale(' + Math.max(.001, ts).toFixed(4) + ')'; }
-    tl.style.visibility = tx > 545 || ts < .02 ? 'hidden' : 'visible'; if (ts < .02) tx = 560;
+    tl.style.visibility = tx > 545 || ts < .02 ? 'hidden' : 'visible'; if (ts < .02) tx = 560; tl.style.opacity = (t < A.LS ? SE(P(sIn, 0, .55)) : 1).toFixed(3);   // the card fades up as it tilts in (a short 22 px slide: the safe zone stays clear)
     var gl = $('tglow'), gOn = (SE(P(t, A.cert + .3, A.cert + .5)) * (1 - SE(P(t, A.cert + .5, A.cert + 1.1)))) * (tx > 545 ? 0 : 1);   // one glow: the tile glow is off during the scan (the line carries it)
     gl.style.left = R[0] + 'px'; gl.style.top = R[1] + 'px'; gl.style.width = R[2].toFixed(2) + 'px'; gl.style.height = R[3].toFixed(2) + 'px'; gl.style.transformOrigin = tl.style.transformOrigin; gl.style.transform = tl.style.transform; gl.style.opacity = (.9 * gOn).toFixed(3);
     var qs = mix(1, 2, mo); $('qr').style.transform = 'translate(' + (4 * mo).toFixed(2) + 'px,' + (6 * mo).toFixed(2) + 'px) scale(' + qs.toFixed(4) + ')';
@@ -1526,7 +1526,7 @@ var PF = (function(){
     var t2r = IO(P(t, A.morph + A.MD - .05, A.morph + A.MD + .2)) * gone; $('t2').style.transform = 'translate(' + Math.min((LAST.t2x || (LAST.t2x = $('t1').offsetWidth + 92)) * IO(P(mo, 0, .6)), 50 + 218 * mo).toFixed(2) + 'px,' + (-30 * t2r).toFixed(2) + 'px)';   // right first, then up into the header: never over SPEED (critic d2 1)
     var tk = $('tk0'); if (!LAST.tkl) LAST.tkl = tk.getTotalLength(); var tkp = IO(P(t, A.tests + .25, A.tests + .85)) * gone; tk.setAttribute('stroke-dasharray', LAST.tkl.toFixed(2)); tk.setAttribute('stroke-dashoffset', (LAST.tkl * (1 - tkp)).toFixed(2));
     // the link: draws from the tile down to the $4 tag (0.35 s), the tag answers on arrival; it retracts before the morph
-    var lk = $('lk'); if (!LAST.lkl) LAST.lkl = lk.getTotalLength(); var lp = IO(P(t, A.link, A.link + .33)) * (1 - IO(P(t, A.sig - .8, A.sig - .5))) * (1 - sOut);   // the link retracts before the camera pushes in
+    var lk = $('lk'), lkx = 27 + bdx + 43 * big, lky = 296 + bdy + 76 * big; lk.setAttribute('d', 'M ' + lkx.toFixed(2) + ' ' + lky.toFixed(2) + ' L 70 472'); LAST.lkl = lk.getTotalLength(); var lp = IO(P(t, A.link, A.link + .33)) * (1 - IO(P(t, A.sig - .8, A.sig - .5))) * (1 - sOut);   // the link retracts before the camera pushes in
     lk.setAttribute('stroke-dasharray', LAST.lkl.toFixed(2)); lk.setAttribute('stroke-dashoffset', (LAST.lkl * (1 - lp)).toFixed(2)); lk.style.opacity = lp > .002 ? 1 : 0;
     $('lkd').setAttribute('opacity', (lp > .98 ? SE(P(t, A.tagLit - .02, A.tagLit + .1)) * (1 - IO(P(t, A.morph - .3, A.morph - .2))) : 0).toFixed(3)); $('lkd').setAttribute('r', (3 + 1.5 * kick(t, A.tagLit, .35)).toFixed(2));
     // the scan: a green line travels down the QR and across the panel; each row lights with its tick as the line reaches it
