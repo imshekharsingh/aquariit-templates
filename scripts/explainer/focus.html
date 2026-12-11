@@ -1325,10 +1325,10 @@ var PF = (function(){
   function cam(t){
     var z = mix(1.0, 1.02, P(t, 0, A.s1))   /* client D2 (edges): 1.07 put the card's edge 4.5 px from the meter digits */, cy = pin(z), c = { x: 270, y: cy, z: z }, k;
     k = IO(P(t, A.s1 - .1, A.s1 + .7)); c = { x: 270, y: mix(c.y, 490, k), z: mix(c.z, 1.0, k) };   // client D2 (edges): 8 px higher so the card's edge clears the meter digits (TEXT CLEAR 3.5-4.25 s)
-    k = IO(P(t, A.focus1 - .3, A.focus1 + .5)); c = { x: 270, y: c.y, z: mix(c.z, 1.04, k) };   // line 2: push into the code on "focus" (the meter caps it at 1.04)
+    k = IO(P(t, A.focus1 - .3, A.focus1 + .5)); c = { x: 270, y: c.y, z: mix(c.z, 1.10, k) };   // line 2: a real push into the code on "focus" (the meter has left by then; 94 % wide at most)
     k = IO(P(t, A.s2 + .4, A.s2 + 1.2)); c = { x: 270, y: mix(c.y, 520, k), z: mix(c.z, .88, k) };   // line 3: pull back to the key and the row   // draft #3 sent back: the card centred lower
     k = IO(P(t, A.row + .2, A.s3)); c = { x: 270, y: c.y + 16 * k * (1 - IO(P(t, A.s3, A.s3 + .8))), z: c.z * (1 + .035 * k * (1 - IO(P(t, A.s3, A.s3 + .8)))) };   // the 1.6 s still at line 3: the camera leans toward the row
-    k = P(t, A.vis - .5, A.vis + .3); c = { x: 270, y: c.y, z: c.z * (1 + .07 * IO(k)) };   // line 4: push into the code on "visible"
+    k = P(t, A.vis - .5, A.vis + .3); c = { x: 270, y: c.y, z: c.z * (1 + .15 * IO(k)) };   // line 4: a real push into the code on "visible" (0.88 to 1.0)
     k = IO(P(t, A.s4 - .1, A.s4 + .6)); c = { x: 270, y: c.y, z: mix(c.z, .88, k) };
     k = IO(P(t, A.s4 + .6, A.loop)); c.z *= 1 + .03 * k;
     k = IO(P(t, A.loop, DUR)); var z0 = 1.0; c = { x: 270, y: mix(c.y, pin(z0), k), z: mix(c.z, z0, k) };
@@ -1466,7 +1466,7 @@ var PF = (function(){
     // ---- the meter (B1, B2): TAPS and RINGS, each steps on its event; it leaves into the card as the camera pulls back ----
     var n1 = 0, n2 = 0; [0, 1.6, A.tap2].forEach(function(x){ if (t >= x) n1++; }); [0, 1.6, A.down + .55].forEach(function(x){ if (t >= x - .02) n2++; });
     var m5 = t >= A.tap5 - .3 && t < A.loop + .15; if (m5) { n1 = t >= A.tap5 ? 1 : 0; n2 = 0; } if (t >= A.loop + .15) { n1 = 1; n2 = 1; }   // after the fix: taps go on, RING STUCK stays at 0 (blue)
-    var mo = (1 - P(t, A.s2 + .1, A.s2 + .45)) + P(t, A.loop + .2, DUR - .1); mo = EASE(cl(mo)); $('meter').style.opacity = mo > .02 ? 1 : 0; $('meter').style.transform = 'translateY(' + (-34 * (1 - mo)).toFixed(2) + 'px)'; $('meter').style.clipPath = 'inset(' + (34 * (1 - mo)).toFixed(2) + 'px -20px -20px -20px)';   // slides out from under the card's bottom edge (no fade, no squash)   // (draft #1 sent back) the row takes the lower half from line 3
+    var mo = (1 - P(t, A.s1 + .15, A.s1 + .5)) + P(t, A.loop + .2, DUR - .1); mo = EASE(cl(mo)); $('meter').style.opacity = mo > .02 ? 1 : 0; $('meter').style.transform = 'translateY(' + (-34 * (1 - mo)).toFixed(2) + 'px)'; $('meter').style.clipPath = 'inset(' + (34 * (1 - mo)).toFixed(2) + 'px -20px -20px -20px)';   // slides out from under the card's bottom edge (no fade, no squash)   // (draft #1 sent back) the row takes the lower half from line 3
     $('m1').style.color = $('m2').style.color = m5 ? '#8db9fa' : '#c88f7d';
     if ($('m1').textContent !== '' + n1) $('m1').textContent = n1; if ($('m2').textContent !== '' + n2) $('m2').textContent = n2;
     [[1.6, 'm1'], [A.tap2, 'm1'], [1.6, 'm2'], [A.down + .55, 'm2'], [A.tap5, 'm1'], [A.tap5 + .3, 'm2']].forEach(function(q){ if (t >= q[0] - .02 && t < q[0] + .4) $(q[1]).style.transform = 'scale(' + (1 + .25 * (1 - EASE(P(t, q[0], q[0] + .35)))).toFixed(3) + ')'; });
@@ -1563,7 +1563,7 @@ var PF = (function(){
   var CB = 1.3, BOXC = { x: 0, y: 0, w: 464, h: 350, r: 34 };
   // at the loop the card's own parts (mug, name, price, size) fold back UNDER the code card first (unseen), then the code, key and row fold into the button, then the card body follows
   function bt(t){ return t >= A.loop - .3 ? CB * (1 - IO(P(t, A.loop - .3, A.loop))) : Math.min(t, CB); }
-  function bb(t){ return t >= A.loop ? .75 * (1 - IO(P(t, A.loop + .1, DUR - .02))) : Math.min(t, .75); }
+  function bb(t){ return t >= A.loop ? .75 * (1 - IO(P(t, A.loop + .05, DUR - .2))) : Math.min(t, .75); }
   function hair(id, k, settle){ var e = $(id); e.setAttribute('stroke-dasharray', k >= .999 ? 'none' : '1 1'); e.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); e.setAttribute('opacity', (k > 0 ? 1 - .72 * settle : 0).toFixed(3)); e.style.filter = k > 0 && settle < 1 ? 'drop-shadow(0 0 3px rgba(227,200,163,' + (.4 * (1 - settle)).toFixed(3) + '))' : 'none'; }
   function buildCard(t, c){
     var b = bt(t), b2 = bb(t), K = function(a, d, c1){ return BACK(P(b, a, a + d), c1 == null ? .7 : c1); }, S = function(a, d){ return EASE(P(b, a, a + d)); }, st = function(a){ return P(b, a, a + .45); }, S2 = function(a, d){ return EASE(P(b2, a, a + d)); };
