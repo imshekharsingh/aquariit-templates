@@ -1,11 +1,11 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: owner chat GO (client: keep working) on a fresh, simpler rebuild from the cleaner plan; built; draft #6 dispatched (11 Dec).
-NEXT: draft #6 into the app, message the owner chat, STOP.
+STEP: draft #6 (clean rebuild) in the app (CI run 48774822456, DRAFT: PASS a1003204); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
+NEXT: owner chat grades draft #6 (the client's push waits for the grade) and commits its draft.md a1003204; the client reacts; critic; the one render.
 TRIED AND REJECTED: a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
-CURRENT DRAFT: #5
+CURRENT DRAFT: #6
 - DRAFT #4 (2026-12-11): Not yet: Colour combination, unnecessary elements seem to fill the screen, not a cleaner and premium approach yet
 - DRAFT #5 (2026-12-11): Not yet: Not clean enough so finish is not right yet, what's with the hand so big. What's popcorn doing next to people?
 - DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
@@ -111,3 +111,4 @@ Cause -> travel -> reaction on every line (quiet, not static): 1 a person walks 
 Saffron only on the chosen tag (and the hook keyword and caption key words); terracotta only on DECOY, the medium's ring and "decoy". Two slim side curtains in the ground's spruce frame the counter (they also give FILL its edge-to-edge picture without clutter).
 Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL (FILL 100 %, HARMONY PASS, no FAIL). Key stills clean-key-1.6.jpg, clean-key-14.2.jpg.
 LOCKED: lines 7-12 (the grade fixes that asked for the walk proof, the lift, arms and held tubs) are superseded by CLIENT D4 / D5 and the owner chat's GO on the cleaner plan; the walk proof (people walk small -> large) and full figures above the caption stay.
+Draft #6 (CI run 48774822456, branch claude/c3-popcorn-decoy-clean): DRAFT: PASS a1003204. PACE 2.68 words/s, HARMONY PASS (H4 0.79), FILL 100 %, ELEMENTS longest gap 2.0 s; WARN LICENCE, FLICKER (camera moves), SCRIPT (no SCRIPT: TIMED line), N4. "draft #6 of showreel-c3-popcorn-decoy is in the app" (push waits for the grade).
