@@ -1,9 +1,9 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #4 in the app (CI run 48756455524, DRAFT: PASS 98e6270d); STOPPED for the owner chat's decision and the client's reaction (11 Dec).
-NEXT: owner chat decides on draft #4 (commits its draft.md 98e6270d), the client reacts, the critic, the one render.
-TRIED AND REJECTED: voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
+STEP: owner chat (draft #4, gut 7.5): one tub and two arms on the hook; fixed; draft #5 dispatched (budget raised to $25, 11 Dec).
+NEXT: draft #5 into the app, message the owner chat, STOP.
+TRIED AND REJECTED: a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: #4
 - DRAFT #1 (2026-12-11 14:28 IST): Not yet: Object is not flowing in. I see the motion missing, so it doesn't really grade as premium at this point.
@@ -18,6 +18,7 @@ CURRENT DRAFT: #4
 - 8. GRADE D1: people about 3x bigger (area) in the wide shots; one more framing change between 3 and 11 s (a push to the tags so $6.50 vs $7 and +50¢ read big).
 - CLIENT D1: every object flows in with motion from something on screen, nothing just appears; something is alive in every hold (client draft #1, 11 Dec: "Object is not flowing in. I see the motion missing").
 - 10. GRADE D2 (owner chat, 62/78): the people are the proof: full figures in front of the counter, never covered by the caption at 12-15 s, the biggest moving thing at the shift; after the take the large is lifted toward camera with a slow push in and kernels spill and bounce on the counter; one more framing change between 3 and 11 s.
+- 12. GRADE D4 (owner chat): the taker lifts THE large tub from the counter (no duplicate tub); two visible sleeves from the shoulders to the hands.
 - 9. GRADE D1: ending: after the ticket, at least two people walk back to the small on "choose again"; the loop moves the tubs instead of fading them.
 
 ## SCOUT (builder, 11 Dec)
@@ -87,3 +88,7 @@ Draft #3 (CI run 48754651528, branch claude/c3-popcorn-decoy-d3b): DRAFT: PASS 2
 review/c3/showreel-c3-popcorn-decoy.draft.md is still the Draft 3 (CI) file dbdba385: this session cannot fetch run artifacts (storage host refused), so the 2bc4fac9 draft.md must be committed by a session that can (the render gate needs it).
 Local 3 fps sheet review/c3/showreel-c3-popcorn-decoy.d3-3fps.jpg and key stills d3-key-1.6.jpg (the lift and spill) / d3-key-13.jpg (the walk), on simulated voice timing.
 Draft #4 (CI run 48756455524, branch claude/c3-popcorn-decoy-d4): DRAFT: PASS 98e6270d. PACE 2.68 words/s, FILL 91 %, ELEMENTS longest gap 1.0 s; WARN LICENCE, FLICKER (camera moves), N4. "draft #4 of showreel-c3-popcorn-decoy is in the app". Key stills (local, simulated voice timing): d4-key-1.6.jpg (the taker's tub beside the head, gripping hands), d4-key-14.2.jpg (the crowd at the large holding tubs). draft.md 98e6270d to be committed by the owner chat (this session cannot fetch run artifacts).
+
+## Grade D4 fix (builder, 11 Dec)
+The taker grips the large tub on the counter (two sleeves from the shoulders, mitten hands on its sides, 0.15-0.5 s), lifts it toward camera (up 48 px, 1.12x, 0.6-2.0 s; kernels spill and bounce), sets it back down on the pull-back (2.35-3.0 s, a settle) and lets go; no mini tub on the taker at any time. Walkers' held tubs now have two sleeves, one per hand. Tags hang in front of the tubs, so the lifted large never hides $7.
+Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear. Key stills d5-key-1.6.jpg (the lift), d5-key-14.2.jpg.
