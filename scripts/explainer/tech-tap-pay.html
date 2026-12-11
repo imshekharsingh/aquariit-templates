@@ -1333,7 +1333,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
-    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(1, '#120d08'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(1, '#0c0805'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
     var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(242,184,102,0.15)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960);
     // the back layer: a faint floor line grid that slides with the camera at 0.4 (depth on every pan)
@@ -1591,7 +1591,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     KM.cue({ t: A.cp + .1, k: 'swish', d: .5, g: .07, p: -.6, x: 300, r: .2 }); KM.cue({ t: A.cfly, k: 'swish', d: A.CF, g: .1, p: -.4, x: 220, x2: 330, r: .2 });
     KM.cue({ t: A.hit + .12, k: 'thud', g: .14, p: -9, x: 300 }); KM.cue({ t: A.hit + .2, k: 'snap', g: .08, p: -3, x: 300 });
     KM.cue({ t: A.LS, k: 'move', d: 1.0, g: .14, dir: -1, x: 400, x2: 270, r: .22 });
-    KM.declare(0, .9, 'build'); KM.declare(A.bat - .15, A.tap, 'zoom'); KM.declare(A.dive, A.dive + A.DD, 'pushThrough'); KM.declare(A.go, A.go + A.GD, 'matchMove'); KM.declare(A.ret - .05, A.ret + A.RD + .05, 'matchMove');
+    KM.declare(0, .9, 'build'); KM.declare(A.bat - .3, A.tap, 'zoom'); KM.declare(A.dive, A.dive + A.DD, 'pushThrough'); KM.declare(A.go, A.go + A.GD, 'matchMove'); KM.declare(A.ret - .05, A.ret + A.RD + .05, 'matchMove');
     KM.declare(A.cp - .25, A.cp + .9, 'matchMove'); KM.declare(A.LS, DUR, 'loop');
     KM.mark($('cam'), 'tree', 'the whole canvas scene: card arrives, x-ray, tap, field rings and coil, chip, code, bank, tick, copy refused, loop');
     KM.mark($('hl'), 'tree', 'the headline swaps ride the beat cues'); KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('scene'), 'self', 'the canvas');
