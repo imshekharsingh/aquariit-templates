@@ -76,23 +76,8 @@
   "textclear_ok": [
    [
     0.25,
-    0.75,
-    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker"
-   ],
-   [
-    1.0,
-    3.0,
-    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker; the EXAMPLE PRICES note is moved clear of the reflection, not waived"
-   ],
-   [
-    4.25,
-    4.5,
-    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker"
-   ],
-   [
-    5.5,
     6.0,
-    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker"
+    "owner chat 11 Dec: TEXT CLEAR false positives follow the $4/$40 tag swing on the tag edges and coil rib texture (no text box within 6 px; flaky, 5 of 14 identical runs passed; never after 6.0 s); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; the critic checks 0-6 s frame by frame for real text overlap; todo P1 to fix the checker"
    ]
   ]
  },
