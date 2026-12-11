@@ -95,7 +95,7 @@ body:not(.ctx) #topband{display:none}
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free">
   <div id="ctx" class="a"><div id="front" class="a"></div></div>
-  <div id="subj" data-subject style="position:absolute;left:34px;top:376px;width:473px;height:280px"></div>
+  <div id="subj" data-subject style="position:absolute;left:34px;top:386px;width:473px;height:262px"></div>
   <svg id="stair" viewBox="0 0 540 960"></svg>
   <svg id="ov" class="a" viewBox="0 0 540 960"></svg>
   <div id="qm" class="qm">?</div>
@@ -1631,10 +1631,10 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.grey1 = fb(at('grey', 1), st[1]); A.grey2 = fb(at('grey', 2), st[1] + 1.2); A.edge1 = fb(at('edge', 1), st[1] + 2.4); A.find = fb(at('find'), A.edge1 + .6);
     A.english = fb(at('English'), st[2]); A.bright = fb(at('contrasting'), st[2] + 1.4); A.fifty = fb(at('fifty'), A.bright + 1.0); A.milli = fb(at('millimetres'), A.fifty + .6);
     A.each = fb(at('each'), A.bright + .6); A.edge2 = fb(at('edge', 2), A.each + .3);
-    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = Math.max(A.wide + .3, fb(at('Add'), st[3]) - .3); A.sweep = Math.max(A.each + .1, A.bright + .7);
+    A.s4 = st[3] != null ? st[3] : A.each + 1.4; A.wide = fb(at('wide'), A.fifty + 1.0); A.push = A.s4 - .6; A.pull = Math.max(A.wide + .3, fb(at('Add'), st[3]) - .45); A.sweep = Math.max(A.each + .1, A.bright + .7);
     A.add = fb(at('Add'), st[3]); A.every = fb(at('every'), st[3] + 1.6); A.see = fb(at('see'), st[3] + 2.9);
     A.wipe = A.bright;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
-    A.walk = A.add - .1;                                     // the shoe walks down the fixed stairs
+    A.walk = Math.max(A.add - .1, A.pull + .75);                                     // the shoe walks down the fixed stairs
     A.swap = A.every - .1;                                    // the headline becomes the end line
     A.half = A.walk + .27 + 5 * .21 + .16 + .5;          // the line comes back to x 50 % (proof, held 1 s+)
     A.loop = DUR - .5;                                       // the line wipes back for the loop
@@ -1648,9 +1648,9 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.out - .1, .9, 270, 510, 1.0, 'inOut3'],
       [A.grey1 - .2, 1.3, 330, 572, 1.22, 'inOut3'],
       [A.english - .3, .7, 270, 510, 1.0, 'inOut3'],
-      [A.push, 1.1, DM[0], DM[1] - 34, 3.18, 'inOut3'],   // rescue: close on the last nosing (screen scale about 3.1)
-      [A.pull, 1.0, 270, 510, 1.0, 'inOut3'],
-      [A.add - .1, 1.2, 270, 515, 1.04, 'inOut3'],
+      [A.push, 1.1, DM[0] + 40, DM[1] - 50, 2.3, 'inOut3'],   // rescue: close on the last nosing (screen scale about 3.1)
+      [A.pull, .7, 270, 510, 1.0, 'inOut3'],
+      [A.pull + .7, 1.2, 270, 515, 1.04, 'inOut3'],
       [A.swap, 1.1, 262, 500, .97, 'inOut3'],
       [A.loop - .2, .55, 270, 510, 1.0, 'inOut3'] ];
     // ---------- sound: one cue per thing that lands; nothing new in the 0.6 s before a sentence ----------
@@ -1738,7 +1738,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var s = $('stair');
     EL.s = s; EL.hk = $('hk'); EL.end = $('endl'); EL.qm = $('qm'); EL.doc = $('doc'); EL.em = document.querySelector('#hk .h2');
     EL.endw = document.querySelectorAll('#endl .w');
-    EL.doc.style.fontSize = '22px'; EL.doc.style.padding = '12px 14px 13px'; EL.doc.style.letterSpacing = '0'; EL.doc.style.borderRadius = '22px';
+    EL.doc.style.fontSize = '29px'; EL.doc.style.lineHeight = '1.12'; EL.doc.style.padding = '13px 20px 14px'; EL.doc.style.letterSpacing = '0'; EL.doc.style.textAlign = 'center';
+    var db = EL.doc.querySelector('b'); if (db) { db.style.display = 'block'; db.style.fontWeight = '600'; db.textContent = 'England'; } EL.doc.style.borderRadius = '22px';
   }
   function stairSvg(t, lineX, fix){
     var h = '', life = t;
@@ -1847,7 +1848,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       if (lit > .01) { sh += poly(quadTop(s.x1 - S1, s.x1, s.z, 0, W), '#fff3cf', ' opacity="' + (.95 * lit).toFixed(3) + '"'); sh += poly(quadRight(s.x1, s.z, s.z - S2, 0, W), '#fff3cf', ' opacity="' + (.85 * lit).toFixed(3) + '"'); }
     });
     h += '<g clip-path="url(#fixclip)">' + sh + '</g>';
-    var sxw = SWX(t); if (sxw > -900) { var kk2 = Math.sin(Math.PI * P(t, A.half, A.half + 1.3)); h += '<rect x="' + f1(sxw - 70) + '" y="330" width="140" height="420" fill="url(#swp)" opacity="' + (.75 * kk2).toFixed(3) + '" style="mix-blend-mode:screen" clip-path="url(#mclip)"/>'; }
+    var sxw = SWX(t); if (sxw > -900) { var kk2 = Math.sin(Math.PI * P(t, A.half, A.half + 1.0)); h += '<rect x="' + f1(sxw - 70) + '" y="330" width="140" height="420" fill="url(#swp)" opacity="' + (.75 * kk2).toFixed(3) + '" style="mix-blend-mode:screen" clip-path="url(#mclip)"/>'; }
     // ---------- the fault marks ----------
     // "no edge to find": dashed ghost edges where each nosing should read, top to bottom, with a terracotta tick
     var ge = ''; TR.forEach(function(s, i){ var g0 = A.edge1 + i * .2, k = OUT(P(t, g0, g0 + .35)) * (1 - IO(P(t, ST[2] - .7, ST[2] - .25))); if (k <= .002) return;
@@ -1893,7 +1894,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   }
   // the pencil line's x: off the left edge (before) -> sweeps right on "bright" -> back to x 50 % (proof) -> off left for the loop
   var LX0 = 24, LX1 = 516;
-  function SWX(t){ return t > A.half && t < A.half + 1.3 ? mix(LX0 - 40, LX1 + 70, E.inOut2 ? E.inOut2(P(t, A.half, A.half + 1.3)) : IO(P(t, A.half, A.half + 1.3))) : -999; }
+  function SWX(t){ return t > A.half && t < Math.min(A.half + 1.0, A.loop - .05) ? mix(LX0 - 40, LX1 + 70, IO(P(t, A.half, A.half + 1.0))) : -999; }
   function lineX(t){ var x = LX0; if (t >= A.wipe) x = mix(LX0, LX1, E.inOut3(P(t, A.wipe, A.wipe + .45))); if (t >= A.loop) x = mix(LX1, LX0 - 64, E.inOut3(P(t, A.loop, A.loop + .35))); return x; }
   function pen(k){ if (k <= 0) return 0; if (k >= 1) return 1; var q = (k < .12 ? k * k / .24 : k - .06) / .94; return 1 - Math.pow(1 - q, 4); }
   function lineUp(t){ return Math.max(P(t, A.wipe - .12, A.wipe) * (1 - P(t, A.wipe + .45, A.wipe + .6)), P(t, A.loop - .12, A.loop) * (1 - P(t, A.loop + .3, A.loop + .42))); }
@@ -1910,14 +1911,26 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // rescue (owner chat, 11 Dec): the staircase spans the frame (scale 1.14 on the old framing, its base at 72 % of the height)
     c[2] = 1.14 + (c[2] - 1) * .9; c[1] += 16;
     // the dolly: about 3 % of the frame a second along the flight, frame 0 to "English"; it eases out into the English framing and back in for the loop
-    var dE = A.english - .3, kd0 = P(t, 0, dE), dx = mix(-62, 62, kd0 - .07 * Math.sin(2 * Math.PI * kd0))   /* eased: 0.56x-1.44x speed, never stopped */ * (1 - IO(P(t, dE, dE + .7)));
-    if (t >= A.loop - .2) dx = -62 * IO(P(t, A.loop - .2, A.loop + .35));
+    var dE = A.english - .3, kd0 = P(t, 0, dE), dx = mix(22, 100, kd0 - .07 * Math.sin(2 * Math.PI * kd0))   /* eased: 0.56x-1.44x speed, never stopped */ * (1 - IO(P(t, dE, dE + 1.2)));
+    if (t >= A.loop - .2) dx = 22 * IO(P(t, A.loop - .2, A.loop + .35));
     // a second, slower drift across the English framing (line 3), handed over from the dolly and into the push
     var d2 = mix(-30, 30, P(t, A.english - .3, A.push + 1)) * IO(P(t, A.english - .3, A.english + .5)) * (1 - IO(P(t, A.push, A.push + 1)));
     // the close hold on 55 mm keeps creeping in (about 7 %) and along the nosing, released on the pull
     var kc = P(t, A.push + 1.1, A.pull) * (1 - IO(P(t, A.pull, A.pull + .9)));
     c[2] *= 1 + .07 * kc; c[0] += 16 * kc; c[1] -= 6 * kc;
-    c[0] += dx + d2; c[1] += dx * .32; return c; }
+    c[0] += dx + d2; c[1] += dx * .32;
+    var hw = IO(P(t, A.grey1 - .6, A.grey1 - .1)) * (1 - IO(P(t, A.swap + .3, A.swap + .9)));
+    if (hw > 0) { var hb = HB + 16 * IO(P(t, A.fifty - .45, A.fifty - .05)) * (1 - IO(P(t, A.pull + .75, A.pull + 1.15))), my = topY(c); if (my < hb) c[1] -= hw * (hb - my) / c[2]; }
+    return c; }
+  // the highest point of the set (wall cap and rail) on screen between x 0 and 540
+  var HB = 284;
+  function topY(c){ var wt = function(x){ return x <= 0 ? N * R : x >= N * G ? (x >= N * G + 24 ? 0 : R * (1 - (x - N * G) / 24)) : N * R - (x / (N * G)) * (N - 1) * R; };
+    var pts = [LAND, 0, N * G, N * G + 24, FLX].map(function(x){ return p3(x, wt(x) + HW, W); }), rl = [p3(-10, N * R + 32, W - 8), p3(N * G - 6, R + 32, W - 8)];
+    var sc = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; }, m = 9999;
+    [pts, rl].forEach(function(L){ for (var i = 0; i < L.length - 1; i++) { var a = sc(L[i]), b = sc(L[i + 1]);
+      [a, b].forEach(function(q){ if (q[0] >= 0 && q[0] <= 540) m = Math.min(m, q[1] - 3); });
+      [0, 540].forEach(function(X){ if ((a[0] - X) * (b[0] - X) < 0) m = Math.min(m, a[1] + (b[1] - a[1]) * (X - a[0]) / (b[0] - a[0]) - 3); }); } });
+    return m; }
   // rescue: the swatches are BIG (90 css px = 180 px at 1080 each), side by side mid-frame, in screen space; they fly out of the stair and the floor
   var SWH = '';
   function swatches(t){ var c = CAM, sp = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; };
@@ -1926,18 +1939,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var one = function(from, to, k, col, lab){ if (k <= .002) return ''; var x = mix(from[0], to[0], k), y = mix(from[1], to[1], k), r = mix(8, 45, k) * (1 - .06 * swo);
       return '<g opacity="' + Math.min(1, k * 2 * b3).toFixed(3) + '"><circle cx="' + f1(x + 3) + '" cy="' + f1(y + 6) + '" r="' + f1(r + 3) + '" fill="#000" opacity=".35"/><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r + 5) + '" fill="#faf7f1"/>' +
         '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '" fill="' + col + '"/><path d="M' + f1(x - r * .6) + ' ' + f1(y - r * .55) + ' A' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + f1(x + r * .6) + ' ' + f1(y - r * .55) + '" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5"/>' +
-        '<text x="' + f1(x) + '" y="' + f1(y - r - 16) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="24" fill="' + CREAM + '" opacity="' + cl(k * 2 - 1).toFixed(3) + '">' + lab + '</text></g>'; };
+        '<text x="' + f1(x) + '" y="' + f1(y - r - 16) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="600" font-size="29" fill="' + CREAM + '" opacity="' + cl(k * 2 - 1).toFixed(3) + '">' + lab + '</text></g>'; };
     var bk = cl((sw1 - .35) / .5) * b3, h = bk > .002 ? '<rect x="80" y="352" width="' + f1(mix(190, 380, sw2)) + '" height="160" rx="30" fill="#0f1e1d" opacity="' + (.82 * bk).toFixed(3) + '"/>' : '';   /* the panel opens with the swatches, never empty */
     h += one(sp(p3(TR[N - 1].x0 + 20, TR[N - 1].z, W * .5)), [172, 446], sw1, C.tread, 'stairs') + one(sp(p3(330, 0, W * .5)), [368, 446], sw2, C.floor, 'floor');
     var ke2 = E.back(P(t, A.grey2 + .6, A.grey2 + .95), 2) * b3; if (ke2 > .002) h += '<text x="270" y="466" text-anchor="middle" font-family="Instrument Serif, serif" font-size="' + f1(64 * ke2) + '" fill="' + REDT + '">=</text>';
     return h + headline(t); }
   function headline(t){ var c = CAM, sp = function(q){ return [270 + (q[0] - c[0]) * c[2], 500 + (q[1] - c[1]) * c[2]]; };
-    var L = [[A.grey1 + .05, A.edge1 - .12, 'Grey on grey.', REDT, 84], [A.edge1 - .12, A.english - .05, 'No edge.', REDT, 104], [A.english - .05, A.bright, "England\u2019s rule.", CREAM, 86], [A.bright, A.fifty - .05, 'Contrast.', SAF, 104],
-      [A.fifty - .05, A.add - .05, '55 mm', SAF, 132], [A.add - .05, A.swap + .3, 'Add one.', SAF, 104]], h = '', sc = 0;
+    var L = [[A.grey1 + .05, A.edge1 - .12, 'Grey on grey.', REDT, 92], [A.edge1 - .12, A.english - .05, 'No edge.', REDT, 104], [A.english - .05, A.bright, "England\u2019s rule.", CREAM, 84], [A.bright, A.fifty - .05, 'Contrast.', SAF, 104],
+      [A.fifty - .05, A.pull + .75, '55 mm', SAF, 132], [A.pull + .75, A.swap + .3, 'Add one.', SAF, 104]], h = '', sc = 0;
     L.forEach(function(l){ var ki = OUT(P(t, l[0], l[0] + .3)), ko = IO(P(t, l[1] - .2, l[1])), o = ki * (1 - ko); sc = Math.max(sc, o); if (o <= .002) return;
-      h += '<text x="' + (l[4] < 90 ? 34 : 40) + '" y="' + f1(252 + 14 * (1 - ki) - 10 * ko) + '" font-family="Instrument Serif, serif" font-style="italic" font-size="' + l[4] + '" letter-spacing="-2" fill="' + l[3] + '" opacity="' + o.toFixed(3) + '">' + l[2] + '</text>';
-      if (l[2] === '55 mm') { var L6 = TR[N - 1], d0 = sp(p3(L6.x1 - S1 * .5, L6.z, W * .3)), kl = OUT(P(t, A.fifty + .25, A.fifty + .6)) * (1 - IO(P(t, A.pull - .3, A.pull))), y0 = 272, y1 = d0[1] - 12, yy = mix(y0, y1, kl);
-        if (kl > .002) h += '<path d="M150 ' + y0 + ' C150 ' + f1(y0 + 60) + ' ' + f1(d0[0]) + ' ' + f1(y1 - 80) + ' ' + f1(d0[0]) + ' ' + f1(y1) + '" stroke="' + SAF + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - kl).toFixed(3) + '"/>' + '<circle cx="150" cy="' + y0 + '" r="3.5" fill="' + SAF + '" opacity="' + kl.toFixed(3) + '"/>'; } });
+      h += '<text x="49" y="' + f1(224 - 12 * (1 - ki) - 10 * ko) + '" font-family="Instrument Serif, serif" font-style="italic" font-size="' + l[4] + '" letter-spacing="-2" fill="' + l[3] + '" opacity="' + o.toFixed(3) + '">' + l[2] + '</text>';
+      if (l[2] === '55 mm') { var L6 = TR[N - 1], d0 = sp(p3(L6.x1 - S1 * .5, L6.z, W * .3)), kl = OUT(P(t, A.fifty + .25, A.fifty + .6)) * (1 - IO(P(t, A.pull - .3, A.pull))), y0 = 246, y1 = d0[1] - 12, yy = mix(y0, y1, kl);
+        if (kl > .002) h += '<path d="M159 ' + y0 + ' C159 ' + f1(y0 + 60) + ' ' + f1(d0[0]) + ' ' + f1(y1 - 80) + ' ' + f1(d0[0]) + ' ' + f1(y1) + '" stroke="' + SAF + '" stroke-width="2.4" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - kl).toFixed(3) + '"/>' + '<circle cx="159" cy="' + y0 + '" r="3.5" fill="' + SAF + '" opacity="' + kl.toFixed(3) + '"/>'; } });
     if (sc > .002) h = '<defs><linearGradient id="kscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071718" stop-opacity=".85"/><stop offset=".7" stop-color="#071718" stop-opacity=".55"/><stop offset="1" stop-color="#071718" stop-opacity="0"/></linearGradient></defs>' +
       '<rect x="0" y="0" width="540" height="' + f1(330 + 60 * cl((c[2] - 1.5) / 1.5)) + '" fill="url(#kscr)" opacity="' + sc.toFixed(3) + '"/>' + (c[2] > 1.5 ? '<rect x="0" y="0" width="540" height="300" fill="url(#kscr)" opacity="' + (sc * cl((c[2] - 1.5) / 1.2)).toFixed(3) + '"/>' : '') + h;   /* in close, a deeper scrim keeps the number on dark */
     return h; }
@@ -2007,6 +2020,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var pv = 0; for (var q = -2; q <= 2; q++) pv = Math.max(pv, capVis(t + q * .05)); pv = cl(pv * 1.4);
     cb.style.opacity = (fo * pv).toFixed(3); cb.style.width = pw.toFixed(1) + 'px'; cb.style.left = (270 - pw / 2).toFixed(1) + 'px'; }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { anchors(v.words); walkPlan(); WALK._a = A.walk; } };
+  window.__top = function(t){ return topY(cam(t)); };
   window.seek = seek; window.DURATION = DUR; window.DUR = DUR; window.__A = A;
   build();
   window.__FL.then(function(){ return Promise.all(["400 42px 'Instrument Serif'", "italic 400 100px 'Instrument Serif'", "600 34px 'Inter Tight'", "700 16px 'Inter Tight'", "600 17px 'JetBrains Mono'"].map(function(f){ return document.fonts.load(f); })); })
