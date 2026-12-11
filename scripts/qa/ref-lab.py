@@ -456,6 +456,15 @@ def effect_hits(path, sd):
     return sorted(set(round(x, 4) for x in out)) or None
 
 
+def effect_level(hits, fx, win=0.08):
+    """N14 level on EFFECT hits only (studio daily 11 Dec 2026: on 66-focus the 'hits over the bed' median read +7.0 to +8.1 dB whatever the cues did,
+    because most detected hits are voice syllables). Keeps the hits whose onset (t + HIT_LAG) is within `win` s of an effect cue onset from the cue file;
+    returns (median dB of those hits against the median level, how many matched), or (None, 0) when no effect hit is found in the mix."""
+    if not fx or not hits: return None, 0
+    ft = np.array(sorted(fx)); sel = [h['db'] for h in hits if np.abs(ft - (h['t'] + HIT_LAG)).min() <= win]
+    return (med(sel) if sel else None), len(sel)
+
+
 def sound_sync(onset_frames, hit_times, lag=None):
     """Per distinct action onset (time = middle of the frame pair that changed): the nearest sound hit. Returns share within 40 / 80 ms, median offset (ms, + = sound late), actions with a hit within 250 ms."""
     acts = sorted({(f - 0.5) / 30.0 for f in onset_frames}); ht = np.array(sorted(hit_times)) + (HIT_LAG if lag is None else lag) if hit_times else np.array([])
@@ -623,6 +632,11 @@ def study(label, path, strips, tmp):
     # each effect cue is matched to its onset in the final mix; a reference video without a cue file keeps the old measure (every hit, syllables included).
     fx = effect_hits(path, sd) if sd is not None else None
     if fx is not None: print(f'SYNC {label}: effect cues only ({len(fx)} cue onsets from the cue file; voice syllables left out)')
+    if fx and hits:   # N14 level on effect hits only (11 Dec 2026): the all-hits median measured the voice
+        lv, n_fx = effect_level(hits, fx); all_db = m.get('loud_db')
+        m.update(loud_db=lv, loud_all_db=all_db)
+        print(f'LEVEL {label}: effect hits {("n/a" if lv is None else f"{lv:+.1f} dB")} over the median level ({n_fx} of {len(fx)} cues matched to a hit within 80 ms); '
+              f'all hits incl. voice syllables {all_db:+.1f} dB (report only)')
     ss = sound_sync(a30['comp'], fx, lag=0.0) if fx else (sound_sync(a30['comp'], [h['t'] for h in hits]) if hits else None)
     if ss:
         m.update(sync40=ss['s40'], sync80=ss['s80'], sync_ms=ss['median_ms'], sync_with=ss['with_hit'])

@@ -58,3 +58,4 @@ masked word or late payoff that a later stage caught.
 
 ## Disagreements with the client (reason for each; the weekly scorecard line counts them)
 - (none yet; first week of the client's draft reactions starts 12 Dec 2026)
+- 11 Dec 2026 (studio daily): a critic runs only as a separate session started by the owner chat, never as a builder's subagent (builders did this on 11 Dec), and a brief that tells the critic to ignore or leave out weaknesses is refused and reported to the owner chat (bar 85). Before a READY or any 8/10, answer design/anchor-lazy-v3.md section G (flicker, fonts, edges, element count, detail drawn as it comes alive, legs and T3b): the client said Not yet to 3 drafts graded 8/10 for exactly these.
