@@ -8,6 +8,9 @@ tech-ear-note-v2's kit blocks, the scene itself is new), config scripts/explaine
 1. Facts only from the concept; nothing from its DO NOT SAY list; the unlabelled cable is never shown failing (its signal ends on "?", "NO LABEL = NO PROOF").
 2. Script as TIMED (36 words, 3 lines); voice af_heart speed 1.0.
 3. Engine HTML seek scene with capture noGpu; tech finish layer = grade only (owner chat, 11 Dec).
+4. Style frame and opening as approved (owner chat 11 Dec, 8/10): hero cross-section scaled, captions at y 70 %, strike-to-TESTED by about 3.5 s, rib texture, contact shadows.
+5. LIGHT-LABEL (owner chat ruling 11 Dec, replaces the approved dark panel): the label tile and scan panel are a light printed label (#f2f3f1 -> #dfe3e1, ink #141a1b, deep green #1f8a4c ticks) with a 2-layer contact shadow; same layout and motion. Reason: HARMONY H4 (no waiver) and F7 light material.
+6. Lead green #72cf8e and alert red #d56b5f (C 0.13, the palette hues; HARMONY H2 after draft 1).
 
 ## STYLE FRAME + OPENING (builder, 11 Dec)
 Style frame: review/tech/showreel-tech-hdmi-price.style.png (13.75 s, the scan beat: "Check the LABEL.", the scan panel with three ticked rows,
@@ -34,3 +37,11 @@ Owner chat round 1 (11 Dec): style frame 8, opening 6.5. Fixes applied (round 2)
 STYLE FRAME: APPROVED 11 Dec 2026 (owner chat, 8/10; re-shot after the layout move)
 OPENING: APPROVED 11 Dec 2026 (owner chat, round 2 8/10)
 Polish for the draft (owner chat): floor sheen + 11 % reflection of the lower cable below the hero; ambient lifted (edges #111617).
+
+## DRAFT 1 (CI run 48689178056, 11 Dec): DRAFT: FAIL 4f6b1673, 11 pass / 3 fail
+- PACE: payoff pause 1.84 s -> voice.at [0.5, 5.66, 11.8], reel 16.8 s.
+- HARMONY: H2 p99 0.161 -> green #72cf8e, red #d56b5f; H4 0.56 -> LIGHT-LABEL (owner chat ruling). Local stills: PASS, H4 0.66.
+- FLICKER 5.77-5.97 s (label slide), 13.17-13.30 s (row wipes), 14.57-14.80 s (tags leaving frame) -> 0.5 s slide declared in qa.flicker_ok
+  (T3b type a), in-out row wipes, tags fall onto the floor and dim (never out of frame).
+- Flash check (owner chat method, 270x480 grey, 30 fps draft): band/foot max 1448 px at 16.47 s (the tags flying back up in the loop), whole max
+  2316 px at 16.50 s. Local draft-size capture after the fixes: band/foot 0 px, whole max 941 px at 6.27 s (the label slide).
