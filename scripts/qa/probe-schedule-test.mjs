@@ -14,8 +14,7 @@ const expand = (c) => {
 ok('three cron lines in the schedule file', Array.isArray(s.cron) && s.cron.length === 3 && s.cron.every((c) => c.startsWith('CRON_TZ=Asia/Kolkata ')));
 ok('the cron lines expand to exactly the slots, none twice', (() => { const all = s.cron.flatMap(expand).sort((a, b) => a - b); return all.map(hhmm).join() === s.slots.join(); })());
 ok('design/probe.md carries the same cron lines', s.cron.every((c) => doc.includes(c)));
-ok('the prompt in design/probe.md uses gh api and no checkout, and names the owner chat', /gh api -X POST repos\/imshekharsingh\/aquariit-templates\/actions\/workflows\/asks\.yml\/dispatches/.test(doc) && /session_01AYvWRk3RDU1x72TdjxFB4z/.test(doc) && /NO repo checkout/.test(doc));
+ok('the prompt in design/probe.md reads feedback with one curl of /api/probe-feedback (no gh api, no checkout) and names the owner chat', /curl -sS https:\/\/templates\.aquariit\.com\/api\/probe-feedback -H 'X-Stage-Key: proxy-adds-it'/.test(doc) && !/gh api -X POST/.test(doc.slice(doc.indexOf('You are the studio probe'))) && /session_01AYvWRk3RDU1x72TdjxFB4z/.test(doc) && /NO repo checkout/.test(doc));
 ok('the schedule is fixed: the weekly tune proposes nothing', s.fixed === true && /no tune proposed/.test(spawnSync('node', ['scripts/probe-tune.mjs'], { encoding: 'utf8', cwd: new URL('../..', import.meta.url).pathname }).stdout));
 const asks = readFileSync(new URL('../../.github/workflows/asks.yml', import.meta.url), 'utf8');
-ok('the Owner answers run title carries its action (the probe finds its run by it)', /run-name: "Owner answers: \$\{\{ inputs\.action \}\}"/.test(asks) && /Owner answers: feedback/.test(doc));
 console.log(bad ? `PROBE SCHEDULE TEST: ${bad} FAILED` : 'PROBE SCHEDULE TEST: all passed'); process.exit(bad ? 1 : 0);

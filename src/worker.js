@@ -621,6 +621,17 @@ async function refsApi(request, env, p, url) {
 // ---- Probe log (owner, 26 Nov 2026): the studio probe (design/probe.md) appends one line per check, so the next check and the weekly tune can read
 // the week without a repo push per check. Auth is STAGE_KEY (header X-Stage-Key), like POST /api/stage. POST {found, acted, what, keys?, at?};
 // GET ?hours=N (default 24, at most 840) gives the rows oldest first. `keys` = the action keys the check handled (the status sheet skips those for 6 h).
+// ---- Probe feedback (11 Dec 2026): the scheduled probe has no repo and no GitHub token, so it reads the NEW client feedback straight from the app.
+// GET /api/probe-feedback, STAGE_KEY only (like /api/probe-log), read-only: [{id, created, channel, text, priority}] for state = new, oldest first. No secrets, no notes.
+async function probeFeedbackApi(request, env) {
+  if (request.method !== 'GET') return jres({ error: 'method' }, 405);
+  let db;
+  try { db = await fbDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  const FL = "COALESCE(flag, CASE WHEN state = 'done' THEN 'done' ELSE 'received' END)";
+  const { results } = await db.prepare(`SELECT id, created, channel, body, priority FROM owner_feedback WHERE state = 'new' AND ${FL} <> 'closed' ORDER BY id LIMIT 50`).all();
+  return jres({ items: (results || []).map((r) => ({ id: r.id, created: r.created, channel: r.channel || null, text: r.body, priority: !!r.priority })) });
+}
 let probeReady = null;
 async function probeApi(request, env, url) {
   if (!env.DB) return jres({ error: 'no-db' }, 501);
@@ -1440,6 +1451,7 @@ export default {
 
     if (!configured) return new Response('Site is locked: authentication is not configured.', { status: 503, headers: noStore });
     const signedIn = await authed(request, env);
+    if (p === '/api/probe-feedback') return (await stageKeyOk(request, env)) ? probeFeedbackApi(request, env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only, read-only
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if ((p === '/api/drafts/upload' || p === '/api/drafts/grade') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
