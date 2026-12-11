@@ -632,6 +632,69 @@ async function probeFeedbackApi(request, env) {
   const { results } = await db.prepare(`SELECT id, created, channel, body, priority FROM owner_feedback WHERE state = 'new' AND ${FL} <> 'closed' ORDER BY id LIMIT 50`).all();
   return jres({ items: (results || []).map((r) => ({ id: r.id, created: r.created, channel: r.channel || null, text: r.body, priority: !!r.priority })) });
 }
+// ---- Create reel and Post date (client, 11 Dec 2026: "for each channel, add a create reel option where I select the date for next reel ... if we miss a slot, I'll update the date
+// and time of the post using the calendar"). Two small tables; the client's taps also create ONE Feedback item each, which the probe (design/probe.md) forwards to the owner chat:
+//   POST /api/reel-requests {channel, postOn, postAt, note?}  (signed-in primary, X-Requested-With: reel) -> reel_requests row + Feedback "NEW REEL <channel> <YYYY-MM-DD> <HH:MM>: <note>"
+//   GET  /api/reel-requests   (signed in or STAGE_KEY): the open and started requests, newest first
+//   POST /api/reel-requests/<id> {state: open|started|done, reel?}  (STAGE_KEY only: a builder or the owner chat marks it started)
+//   POST /api/reel-schedule {reel, postOn, postAt, channel?}  (signed-in primary) -> reel_schedule override + Feedback "SCHEDULE <reel> <YYYY-MM-DD> <HH:MM>"
+//   GET  /api/reel-schedule   (signed in or STAGE_KEY): every override; scripts/schedule-sync.mjs writes the ones that differ into templates/showreels/captions.json (the source of truth for posting)
+const RQ_CH = ['web', 'tech', 'c3'], RQ_DAY = /^\d{4}-\d{2}-\d{2}$/, RQ_TIME = /^([01]\d|2[0-3]):[0-5]\d$/, RQ_REEL = /^[a-z0-9][a-z0-9-]{2,79}$/;
+const rqDayOk = (d) => typeof d === 'string' && RQ_DAY.test(d) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
+const rqFeedbackText = (ch, day, at, note) => `NEW REEL ${ch} ${day} ${at}: ${(note || '').replace(/\s+/g, ' ').trim() || '(no topic given: pick one from the plan)'}`;
+let rqReady = null;
+async function rqDb(env) {
+  if (!env.DB) return null;
+  rqReady = rqReady || env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, post_on TEXT NOT NULL, post_at TEXT NOT NULL, note TEXT, created TEXT NOT NULL, state TEXT NOT NULL DEFAULT \'open\', reel TEXT)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS reel_schedule (reel TEXT PRIMARY KEY, post_on TEXT NOT NULL, post_at TEXT NOT NULL, updated TEXT NOT NULL)'),
+  ]).catch((e) => { rqReady = null; throw e; });
+  await rqReady;
+  return env.DB;
+}
+async function reelRequestApi(request, env, p) {
+  const stage = await stageKeyOk(request, env), primary = stage || (await isPrimary(request, env)), signed = primary || (await authed(request, env));
+  if (!signed) return jres({ error: 'unauthorized' }, 401);
+  let db;
+  try { db = await rqDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
+  if (!db) return jres({ error: 'no-db' }, 501);
+  if (request.method === 'GET') {
+    if (p === '/api/reel-schedule') { const { results } = await db.prepare('SELECT reel, post_on, post_at, updated FROM reel_schedule ORDER BY updated DESC LIMIT 200').all();
+      return jres({ schedule: (results || []).map((r) => ({ reel: r.reel, postOn: r.post_on, postAt: r.post_at, updated: r.updated })) }); }
+    if (p === '/api/reel-requests') { const { results } = await db.prepare("SELECT id, channel, post_on, post_at, note, created, state, reel FROM reel_requests WHERE state <> 'done' ORDER BY id DESC LIMIT 50").all();
+      return jres({ requests: (results || []).map((r) => ({ id: r.id, channel: r.channel, postOn: r.post_on, postAt: r.post_at, note: r.note || '', created: r.created, state: r.state, reel: r.reel || null })) }); }
+    return jres({ error: 'not-found' }, 404);
+  }
+  if (request.method !== 'POST') return jres({ error: 'method' }, 405);
+  let b = null; try { b = await request.json(); } catch { /* handled below */ }
+  b = b && typeof b === 'object' ? b : {};
+  const today = istDayNow(), now = new Date().toISOString(), one = /^\/api\/reel-requests\/([0-9]{1,9})$/.exec(p);
+  if (one) {   // a builder or the owner chat: STAGE_KEY only
+    if (!stage) return jres({ error: 'forbidden' }, 403);
+    const st = b.state, reel = b.reel == null ? null : String(b.reel);
+    if (!['open', 'started', 'done'].includes(st) || (reel !== null && !RQ_REEL.test(reel))) return jres({ error: 'bad-request' }, 400);
+    const r = reel ? await db.prepare('UPDATE reel_requests SET state = ?2, reel = ?3 WHERE id = ?1').bind(Number(one[1]), st, reel).run() : await db.prepare('UPDATE reel_requests SET state = ?2 WHERE id = ?1').bind(Number(one[1]), st).run();
+    return (r.meta && r.meta.changes) ? jres({ ok: true }) : jres({ error: 'not-found' }, 404);
+  }
+  if (!primary || (!stage && request.headers.get('X-Requested-With') !== 'reel')) return jres({ error: 'forbidden' }, 403);
+  const at = b.postAt, on = b.postOn;
+  if (!rqDayOk(on) || !RQ_TIME.test(at || '') || on < today) return jres({ error: 'bad-request', need: 'postOn (today or later) and postAt HH:MM' }, 400);
+  if (p === '/api/reel-requests') {
+    if (!RQ_CH.includes(b.channel)) return jres({ error: 'bad-request', need: 'channel' }, 400);
+    const note = nStr(b.note, 300) || '', dup = await db.prepare("SELECT id FROM reel_requests WHERE channel = ?1 AND post_on = ?2 AND state <> 'done'").bind(b.channel, on).first();
+    if (dup) return jres({ error: 'taken', id: dup.id }, 409);   // one open request per channel and day
+    const r = await db.prepare('INSERT INTO reel_requests (channel, post_on, post_at, note, created) VALUES (?1, ?2, ?3, ?4, ?5)').bind(b.channel, on, at, note.trim() || null, now).run();
+    const fb = await (await fbDb(env)).prepare('INSERT INTO owner_feedback (created, channel, body) VALUES (?1, ?2, ?3)').bind(now, b.channel, rqFeedbackText(b.channel, on, at, note)).run();
+    return jres({ ok: true, id: r.meta && r.meta.last_row_id, feedback: fb.meta && fb.meta.last_row_id });
+  }
+  if (p === '/api/reel-schedule') {
+    if (typeof b.reel !== 'string' || !RQ_REEL.test(b.reel)) return jres({ error: 'bad-request', need: 'reel' }, 400);
+    await db.prepare('INSERT INTO reel_schedule (reel, post_on, post_at, updated) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(reel) DO UPDATE SET post_on = ?2, post_at = ?3, updated = ?4').bind(b.reel, on, at, now).run();
+    const fb = await (await fbDb(env)).prepare('INSERT INTO owner_feedback (created, channel, body) VALUES (?1, ?2, ?3)').bind(now, RQ_CH.includes(b.channel) ? b.channel : null, `SCHEDULE ${b.reel} ${on} ${at}`).run();
+    return jres({ ok: true, feedback: fb.meta && fb.meta.last_row_id });
+  }
+  return jres({ error: 'not-found' }, 404);
+}
 let probeReady = null;
 async function probeApi(request, env, url) {
   if (!env.DB) return jres({ error: 'no-db' }, 501);
@@ -1479,6 +1542,7 @@ export default {
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if ((p === '/api/drafts/upload' || p === '/api/drafts/grade' || p === '/api/drafts/checks') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
+    if (p === '/api/reel-requests' || p === '/api/reel-schedule' || p.startsWith('/api/reel-requests/')) return reelRequestApi(request, env, p);   // signed-in primary (the client) or STAGE_KEY, decided inside
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p.startsWith('/api/')) return signedIn ? (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
