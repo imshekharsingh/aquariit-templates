@@ -48,7 +48,9 @@ export const draftProblems = (name, e, { root: rt = root, now = null } = {}) => 
   return [];
 };
 export const reviewPath = (channel, name) => `review/${channel}/${name}.md`;
-const NEED = { 2: /SUBJECT FILL/, 3: /SAFE ZONE: ok/, 4: /OVERLAP: none/, 7: /fits/,
+// item 4 takes "OVERLAP: none" or a listed overlap the owner chat waived in writing: "OVERLAP: <list> (WAIVED: owner chat <date>, <why>)" (owner chat 11 Dec 2026, 66-focus; test scripts/qa/overlap-waiver-test.mjs)
+export const OVERLAP_OK = /OVERLAP: none|OVERLAP: [^()]+\(WAIVED: owner chat [^,()]+, [^()]+\)/;
+const NEED = { 2: /SUBJECT FILL/, 3: /SAFE ZONE: ok/, 4: OVERLAP_OK, 7: /fits/,
   // FLOW (owner, 7 Nov 2026: the gate is a floor, motion quality is the ceiling; scripts/showreel/flow.mjs): pasted from stills.mjs, qa.mjs or make.py --stills
   14: /FLOW: cuts 0\b/, 15: /FLOW: dead runs none/, 16: /FLOW: continuity (8[5-9]|9\d|100)%/, 17: /FLOW: strobes (0\b|1 \(.*declared\))/, 18: /ELEMENT SOUND: \d+ of \d+ animated elements have a cue \((9\d|100)%\): ok/, 19: /scenes ([4-9]|\d\d)\b.*transitions:/,
   20: /DEPTH \S[^:]*: ([4-9]|\d\d) planes, parallax \d+ px, foreground yes/ };
