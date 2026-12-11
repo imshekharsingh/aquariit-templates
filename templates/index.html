@@ -694,6 +694,8 @@
     <!-- 11 Dec 2026: the questions sit at the top, above the channel blocks (they were buried below three long blocks) -->
     <section class="tsec needs" id="needs" hidden><h2 class="lbl" id="needs-h">Questions for you</h2><div id="needs-list"></div></section>
     <div id="wf-blocks" class="wfb"></div>
+    <!-- 11 Dec 2026: the drafts waiting on the client, directly under the channel blocks (they used to sit deep under Studio > Stills to check) -->
+    <section class="tsec needs" id="d-for" hidden><h2 class="lbl" id="d-for-h">Drafts for you</h2><div class="tlist" id="d-for-list"></div></section>
     <section class="tsec" id="t-post"><h2 class="lbl">Post now</h2><div class="tlist" id="post-list"><p class="tempty">Loading…</p></div></section>
     <section class="tsec" id="t-next" hidden><h2 class="lbl">Coming up</h2><div class="tlist" id="next-list"></div></section>
     <details class="tsec tfold" id="t-done" hidden><summary class="lbl">Done <span id="done-n"></span></summary><div class="tlist" id="done-list"></div></details>
@@ -1339,7 +1341,7 @@
   document.getElementById('t-chk').addEventListener('click', function(){ go('inbox'); });
   // 9 Dec 2026 (client): the Today badge = the reels the client must tap now (ready in "Post now"); questions show in their own block above it
   function syncNeeds(){ var q = needsList.children.length, rd = TPOST || 0, b = document.getElementById('today-n');
-    needs.hidden = !q; document.getElementById('needs-h').textContent = q > 1 ? 'Questions for you · ' + q : 'Questions for you'; b.textContent = rd; b.hidden = !rd; tSubQ = q; tSubR = rd; tSubS = 0; tSub(rd); }
+    needs.hidden = !q; document.getElementById('needs-h').textContent = q > 1 ? 'Questions for you · ' + q : 'Questions for you'; b.textContent = rd; b.hidden = !rd; tSubQ = q; tSubR = rd; tSubD = dWaiting().length; tSubS = 0; tSub(rd); }
   // ---- the reel journey (owner, 15 Nov 2026: "cover the whole flow of reel making in the app"): GET /api/journey, one card per reel, its seven
   // stages in order. The Worker caches GitHub for a minute; this page asks again every minute only while a reel is rendering and Journey is open.
   var STAGES = [['planned', 'Planned'], ['built', 'Built'], ['render', 'Rendering'], ['checks', 'Checks'], ['critic', 'Critic'], ['ready', 'Ready to post'], ['posted', 'Posted']];
@@ -1468,9 +1470,11 @@
   var QORDER = [], REACT = {};
   try { REACT = JSON.parse(localStorage.getItem('studio-stills-react') || '{}') || {}; } catch (e) { REACT = {}; }
   function reactOf(name){ return REACT[name] || null; }
+  var ASKS = [];   // the open asks; declared HERE, before any code that draws Today (11 Dec 2026: a late declaration made waitBar throw on load and stopped the whole page script)
   var DREACT = {}, DRAFTS = {}, DLATEST = [];   // draft reactions {reel: {n: {v, at}}}, each reel's drafts (newest first), the newest draft of each live reel
   try { DREACT = JSON.parse(localStorage.getItem('studio-draft-react') || '{}') || {}; } catch (e) { DREACT = {}; }
   function dSave(){ try { localStorage.setItem('studio-draft-react', JSON.stringify(DREACT)); } catch (e) {} }
+  function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && st.k === 'waiting'; }); }   // graded 8/10 or better and not yet answered
   function dPending(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st.k === 'waiting' || st.k === 'grading'; }); }   // a sent-back draft needs no tap
   function hasDraft(name){ return (DRAFTS[name] || []).length > 0 || DLATEST.some(function(d){ return d.reel === name; }); }
   function setReact(name, v){ REACT[name] = { v: v, at: new Date().toISOString() }; try { localStorage.setItem('studio-stills-react', JSON.stringify(REACT)); } catch (e) {} }
@@ -1493,15 +1497,20 @@
     g.next.forEach(function(it){ nl.appendChild(tdRow(it, false)); }); document.getElementById('t-next').hidden = !g.next.length;
     g.done.forEach(function(it){ dl.appendChild(tdRow(it, false)); }); document.getElementById('t-done').hidden = !g.done.length; document.getElementById('done-n').textContent = g.done.length ? String(g.done.length) : '';
     wfRender(); syncNeeds(); }
-  function waitBar(){ var bar = document.getElementById('wait-bar'); if (!bar) return; var j = jLast, rs = (j && j.reels) || [], list = DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && st.k === 'waiting'; }); bar.textContent = '';
-    var q = ASKS.length;   // open questions count as waiting on you too (11 Dec 2026)
+  function waitBar(){ var bar = document.getElementById('wait-bar'); if (!bar) return; var j = jLast, rs = (j && j.reels) || [], list = dWaiting(); bar.textContent = '';
+    var q = (ASKS || []).length;   // open questions count as waiting on you too (11 Dec 2026)
     if (!list.length && !q) { bar.className = 'waitbar none'; bar.textContent = 'Nothing waiting on you'; return; }
     bar.className = 'waitbar'; bar.appendChild(el('h2', null, 'Waiting on you (' + (list.length + q) + ')'));
     if (q) { var qb = el('button'); qb.type = 'button'; qb.appendChild(document.createTextNode(q + (q === 1 ? ' question' : ' questions') + ' for you')); qb.appendChild(el('small', null, 'tap to answer below')); qb.addEventListener('click', function(){ document.getElementById('needs').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); bar.appendChild(qb); }
     list.forEach(function(d){ var r = rs.filter(function(y){ return y.name === d.reel; })[0], c = CH[(r && r.ch) || ''] ? CH[r.ch].name : '', b = el('button'); b.type = 'button'; b.setAttribute('data-reel', d.reel);
       b.appendChild(document.createTextNode((TITLES[d.reel] || (r && r.title) || label({ name: d.reel })) + ' · draft #' + d.n)); if (c) b.appendChild(el('small', null, c + ' · tap to watch and answer'));
       b.addEventListener('click', function(){ openReel(d.reel); }); bar.appendChild(b); }); }
-  function wfRender(){ waitBar(); var box = document.getElementById('wf-blocks'); if (!box) return; var j = jLast, g = wfBlocks(j && j.reels, j ? j.today : istToday(), DLATEST, DREACT); box.textContent = '';
+  function dForRender(){ var sec = document.getElementById('d-for'); if (!sec) return; var l = document.getElementById('d-for-list'), w = dWaiting(); l.textContent = ''; sec.hidden = !w.length; document.getElementById('d-for-h').textContent = w.length > 1 ? 'Drafts for you · ' + w.length : 'Drafts for you';
+    w.forEach(function(d){ var b = el('button', 'trow qrow'), th = el('span', 'qth'), m = el('span', 'm'), cv = coverOf(d.reel), gut = d.grade && d.grade.gut; b.type = 'button'; b.setAttribute('data-draft', d.reel);
+      if (cv) th.style.backgroundImage = 'url("' + cv + '")'; else th.appendChild(chDot(chOfName(d.reel))); b.appendChild(th);
+      m.appendChild(el('span', 'n', TITLES[d.reel] || label({ name: d.reel }))); m.appendChild(el('span', 's', 'Draft #' + d.n + (gut ? ' · owner chat gut ' + gut : '') + ' · tap to watch and answer')); b.appendChild(m);
+      b.appendChild(el('span', 'pill2 act', 'Draft')); b.appendChild(el('span', 'chev', '\u203a')); b.addEventListener('click', function(){ openReel(d.reel); }); l.appendChild(b); }); }
+  function wfRender(){ waitBar(); dForRender(); var box = document.getElementById('wf-blocks'); if (!box) return; var j = jLast, g = wfBlocks(j && j.reels, j ? j.today : istToday(), DLATEST, DREACT); box.textContent = '';
     [['web', 'Web', '@webin20sec'], ['tech', 'Tech', '@techin20sec'], ['c3', 'Turns Out', '@itturns.out']].forEach(function(c){ var sec = el('section', 'tsec'), h = el('h2', 'lbl', c[1] + ' '), l = el('div', 'tlist'); h.appendChild(el('span', null, c[2])); sec.setAttribute('data-ch', c[0]); sec.appendChild(h);
       if (!g[c[0]].length) l.appendChild(el('p', 'tempty', j ? 'No reel scheduled.' : 'Loading…'));
       g[c[0]].forEach(function(it){ var b = el('button', 'wfrow'), t = el('span', 'wt'), s = el('span', 'wfs'); b.type = 'button'; b.setAttribute('data-reel', it.r.name);
@@ -1513,9 +1522,10 @@
       sec.appendChild(l); box.appendChild(sec); }); }
   function tEmpty(k, text){ var d = el('div', 'trow off'), m = el('span', 'm'); d.appendChild(chDot(k)); m.appendChild(el('span', 'n', text)); m.appendChild(el('span', 's', CH[k].name)); d.appendChild(m); return d; }
   function onGoCount(k){ if (!DATA) return 0; var c = DATA.c; return ((DATA.d && DATA.d.showreels) || []).filter(function(x){ var m = c[x.name] || {}; return chOf(x, c) === k && !ticks[x.name] && x.video && !m.hidden && !m.sample && !m.postOn && m.onGo; }).length; }
-  var tSubN = 0, tSubQ = 0, tSubR = 0, tSubS = 0;
+  var tSubN = 0, tSubQ = 0, tSubR = 0, tSubS = 0, tSubD = 0;
   // owner, 28 Nov 2026: "1 needs you" did not say what. Name it: questions to answer, reels to post.
   function tSub(n){ if (n != null) tSubN = n; var d = jLast ? jLast.today : istToday(), say = [];
+    if (tSubD) say.push(tSubD + (tSubD === 1 ? ' draft' : ' drafts') + ' for you');
     if (tSubQ) say.push(tSubQ + (tSubQ === 1 ? ' question' : ' questions') + ' for you');
     if (tSubR) say.push(tSubR + (tSubR === 1 ? ' reel' : ' reels') + ' ready to post');
     document.getElementById('t-sub').textContent = nice(d) + ' · ' + (say.length ? say.join(', ') : 'nothing needs you right now'); }
@@ -1536,8 +1546,8 @@
     list.forEach(function(x){ var card = reelCard(x, DATA.c[x.name] || {}, true); card.classList.add('rdy'); rBox.appendChild(card); });
     syncNeeds(); }
   function tRender(){ var j = jLast;
-    if (j) { var t = new Date(j.now).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-      jNote.textContent = (jOld(j) ? 'Status is old (last update ' + t + ' IST); it is being rebuilt. ' : 'Updated ' + t + ' IST') + (jOld(j) ? '' : j.github === 'ok' ? '.' : j.github === 'no-token' ? '. Live video progress needs a GitHub key.' : '. GitHub did not answer; finished steps still show.'); }
+    if (j) { var jd = new Date(j.now), t = isNaN(jd.getTime()) ? '' : jd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });   // no time rather than "Invalid Date" (11 Dec 2026)
+      jNote.textContent = (jOld(j) ? 'Status is old' + (t ? ' (last update ' + t + ' IST)' : '') + '; it is being rebuilt. ' : t ? 'Updated ' + t + ' IST' : 'Updated') + (jOld(j) ? '' : j.github === 'ok' ? '.' : j.github === 'no-token' ? '. Live video progress needs a GitHub key.' : '. GitHub did not answer; finished steps still show.'); }
     else jNote.textContent = 'Status not loaded yet.';
     readyRender(); tdRender(); }
   // ---- the live studio board (owner, 24 Nov 2026): one card per channel's reel today. Stages come from GET /api/stage (sessions and workflows call
@@ -1697,7 +1707,8 @@
   // Looks good / Change this. A reel leaves this list once the owner reacted to its newest sheet. It never stops the builder: a reaction is a note, not a gate.
   var ST = [];
   function stPending(){ return ST.filter(function(x){ var r = reactOf(x.name); return !hasDraft(x.name) && (!r || (x.at && r.at < x.at)); }); }   // a reel with a draft video is reacted to on the video
-  function stRender(){ var D = dPending(), L = stPending(), N = D.length + L.length, box = document.getElementById('stills-list'); box.textContent = '';
+  function stRender(){ var D = [], L = stPending(),   // drafts moved to "Drafts for you" at the top of Today (11 Dec 2026)
+      N = D.length + L.length, box = document.getElementById('stills-list'); box.textContent = '';
     document.getElementById('stills').hidden = !N; document.getElementById('stills-n').textContent = N ? '(' + N + ')' : '';
     if (N) { var l = el('div', 'tlist');
       D.forEach(function(d){ var b = el('button', 'trow qrow'), th = el('span', 'qth'), m = el('span', 'm'), cv = coverOf(d.reel); b.type = 'button'; b.setAttribute('data-draft', d.reel);
@@ -1873,7 +1884,6 @@
   function askFill(){ askBoxes.forEach(function(x){ if (x.box.isConnected) aboutRow(x.box, x.a); }); }
   // ASKS (client, 11 Dec 2026: "Yes/no doesn't help me add my points there"): every ask has an always-visible details box under its buttons; the buttons only SELECT, one Send stores
   // "<choice> \u2014 <details>" (the choice alone, or the details alone when no button was tapped). The same ask also shows inside its reel's draft block (a.reel) and is removed everywhere once answered.
-  var ASKS = [];
   function askText(choice, details){ var d = String(details || '').trim(); return choice ? choice + (d ? ' \u2014 ' + d : '') : d; }
   function askEl(a){ var box = el('div', 'ask'), row = el('div', 'row'), ta = document.createElement('textarea'), choice = '', send = el('button', 'btn dcsend', 'Send'), bs = [];
     box.setAttribute('data-ask', a.id); send.type = 'button';
