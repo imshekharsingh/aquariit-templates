@@ -17,4 +17,4 @@ Look: Turns Out "Spruce and saffron" (design/colour-system.md section 4; the own
 
 Measurable targets for the reviewer (at 1080 x 1920): model 88 % of the width (x 68-1050 px), centre y 56 %, on a full-width drafting-grid sheet (back layer); hook top y 14 %, last hook line above y 33 %, 48 px+ air to the model; caption pill top y 77.3 %; nothing but ground in y 80-100 %; no text right of x 960; strips 18 px on the tread and 22 px on the riser at 1.00 zoom; pencil 10 px; hairlines 2 / 1 px; at most 1 glow (none used); fault colour only on the ring, ghost edges, "missing.", "=" and fault caption words; saffron only on the strips, "seen." and fix caption words.
 
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (builder session_01AYvWRkEuH4d2udi9XhWZZD, 11 Dec 2026): round 3 stills, detail sheet and opening clip match the card (hero 88 %, opening misstep by 1.1 s, pencil wipe, end line), style frame 8/10 from the owner chat
