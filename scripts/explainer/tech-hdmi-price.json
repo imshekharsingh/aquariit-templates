@@ -1,0 +1,103 @@
+{
+ "name": "showreel-tech-hdmi-price",
+ "seek": "scripts/explainer/tech-hdmi-price.html",
+ "style": "Ref 29 L2 look on the lazy-v3 floor: one graphite set with a green-tinted key pool and a brass top key; two identical drawn HDMI cables (coil, tube-shaded jacket, ribbed boot, overmould, aluminium shell with contact slots) drop in with price tags $4 / $40 (example prices); 10x the PRICE. struck on 'ten', TESTED rises; the ULTRA HIGH SPEED label tile slides in from the right and links to the $4 tag; a 4K/120 signal pulse runs both leads (the certified slots light in turn, the other ends on '?'); the tile morphs into the scan panel, a scan line lights Nordcable / NC-UHS2 / 2 m in turn; the tags drop away on 'price tag'. Lead green #62d286 (the fix), alert red #da6155 (the fault), brass #c9a476 (key). Tech grade only (finish layer); captions rise word by word.",
+ "dur": 17.0,
+ "max_len": 22,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.2,
+ "palette": "black",
+ "capture": {
+  "noGpu": true
+ },
+ "voice": {
+  "text": "Two HDMI cables look the same, but one costs ten times more. Only the certified one has passed official tests for four K at one hundred twenty hertz. Scan the label before you buy, because the price tag proves nothing.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.8,
+  "at": [
+   0.5,
+   5.5,
+   12.0
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    10,
+    400,
+    450,
+    615
+   ],
+   "subject": [
+    10,
+    400,
+    450,
+    615
+   ],
+   "from": 0.0,
+   "to": 3.0
+  },
+  "subs": [
+   0.635,
+   0.7
+  ],
+  "flicker_ok": [
+   [
+    16.2,
+    17.0,
+    "the loop: the panel folds back into the tile and slides out right, the cables lift and drop to frame 0 (declared fast move, direction card)"
+   ]
+  ],
+  "palette": {
+   "ground": [
+    "#0a0e0f",
+    "#1d2324"
+   ],
+   "product": [
+    "#c0c5c7",
+    "#6c7376"
+   ],
+   "lead": "#62d286",
+   "alert": "#da6155",
+   "support": "#c9a476",
+   "key": "#c9a476",
+   "ink": "#eceff0"
+  }
+ },
+ "caption": "Two HDMI cables can look the same and cost 10x apart. 🔌 The price tag tells you nothing. The label does.\n\n1. Ultra High Speed cables are certified: tested at an official HDMI Forum lab, including interference.\n2. Certified means made for up to 48Gbps, 4K at 120 and 8K at 60.\n3. The label on the package has a QR code.\n4. Scan it: it shows the brand, model and length.\n\nThe useful bit: before you buy a cable for a console or a monitor, scan the label. No label, no proof it was tested.\n\nSource: HDMI Licensing Administrator, Ultra High Speed HDMI Cable (hdmi.org/spec21sub/ultrahighspeedcable) and HDMI Forum, read 10 Dec 2026. The cables, tags and prices in the video are drawn examples.\n\nWhat is your longest HDMI cable? 👇 Send this to a friend who is about to buy one.",
+ "keywords": [
+  "hdmi cable",
+  "ultra high speed hdmi",
+  "hdmi 4k 120",
+  "certified hdmi cable",
+  "cable buying tips",
+  "tech tips",
+  "gaming setup"
+ ],
+ "hashtags": [
+  "#hdmi",
+  "#techtips",
+  "#gamingsetup",
+  "#4k",
+  "#cables"
+ ],
+ "sources": [
+  {
+   "url": "https://www.hdmi.org/spec21sub/ultrahighspeedcable",
+   "note": "HDMI Licensing Administrator, Ultra High Speed HDMI Cable, read 10 Dec 2026 via the Sources workflow (run 48670882884): introduced with HDMI 2.1, up to 48Gbps; certification mandatory, every model tested at an HDMI Forum Authorized Testing Center, incl. low EMI; a certification label on each package (scannable, shows brand, model, length); continuous auditing of cables bought in stores and online."
+  },
+  {
+   "url": "https://www.hdmi.org/resource/cables",
+   "note": "HDMI.org cable resource: Ultra High Speed supports 8K@60 and 4K@120, read 10 Dec 2026."
+  },
+  {
+   "url": "https://hdmiforum.org/specifications/ultra-high-speed-hdmi-cable",
+   "note": "HDMI Forum: 'uncompressed 8k@60 and 4K@120', 'up to 48Gbps', read 10 Dec 2026. The cables, tags, prices and the brand Nordcable on screen are drawn examples (no real brand or price)."
+  }
+ ]
+}
