@@ -62,7 +62,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #tok{left:0;top:0;height:40px;padding:0 4px;border-radius:12px;font:500 26px/40px var(--m);color:#0a0c11;background:#5d98f0;box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 16px -4px rgba(0,0,0,.45);opacity:0;z-index:8;white-space:nowrap}
 #dot{left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:9px;background:#c88f7d;box-shadow:0 0 0 4px rgba(200,143,125,.22);opacity:0;z-index:8}
 #fing{left:0;top:0;width:170px;height:260px;z-index:8;pointer-events:none;opacity:0;transform-origin:50px 14px;overflow:visible}
-#meter{left:44px;top:684px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:44px;align-items:baseline;font:500 18px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
+#meter{left:30px;top:684px;width:452px;height:34px;display:flex;justify-content:flex-start;gap:22px;align-items:baseline;font:500 18px/1 var(--m);letter-spacing:.14em;color:#8a909a;white-space:nowrap;z-index:4}
 #meter b{display:inline-block;font:800 28px/1 var(--f);letter-spacing:-.02em;color:#c88f7d;margin-left:12px;font-variant-numeric:tabular-nums;transform-origin:0 100%}
 #hl{left:34px;top:125px;width:480px;height:172px;overflow:hidden;z-index:12}
 #hl div{position:absolute;left:0;top:0;width:480px;text-align:left;color:#f2eee6;white-space:nowrap}
@@ -1295,7 +1295,7 @@ var PF = (function(){
   // the card's focus stops (card-local px): the mug photo link, the size select, the button
   var CARD = { x: 38, y: 318 }, STOP = [{ x: 28, y: 28, w: 150, h: 150, r: 22 }, { x: 200, y: 136, w: 236, h: 48, r: 16 }, { x: 28, y: 200, w: 408, h: 124, r: 62 }];
   var QAT = [[24, 166], [436, 186], [440, 214]];   // where the "?" sits on each stop (its top right corner)
-  var BTN = STOP[2], TAPW = [358, 568];             // the finger's point on the button (world)
+  var BTN = STOP[2], TAPW = [326, 568];   // draft #4 EDGES: the hand's palm stays inside the frame             // the finger's point on the button (world)
   var CODE = { x: 38, y: 300, w: 464, h: 150, r: 24 }, CHIP = { x: 34, y: 606, w: 232, h: 72, r: 18 }, KEY = { x: 30, y: 618, w: 108, h: 96, r: 24 };
   var ROW = [{ x: 152, y: 630, w: 96, h: 74, r: 37 }, { x: 260, y: 630, w: 96, h: 74, r: 37 }, { x: 368, y: 630, w: 96, h: 74, r: 37 }];   // draft #1 sent back: the lower half holds the Tab key and a row of 3 buttons
   var HL = [
@@ -1446,10 +1446,10 @@ var PF = (function(){
     // client D2 (flickers): the finger crossed whole tiles in one frame on its fast entries and exits. Between the 0 s and 1.6 s taps it hovers
     // (lifts 70 px and comes back down); every other entry and exit runs 0.9 s from the frame edge, never faded
     TAPS.forEach(function(q){ var hov = q.t === 0, a1 = EASE(P(t, q.t - .95, q.t - .06)), l1 = hov ? 0 : EASE(P(t, q.t + .14, q.t + 1.04)), o = (q.t === 0 || t >= q.t - .95) && l1 < 1 ? 1 : 0;
-      if (hov && t > 1.6) o = 0; if (o > best && o > 0) { best = o; fo = o; var p = scr(c, TAPW[0], TAPW[1]); var ex = 150, ey = Math.max(240, 760 - p[1]), hv = hov ? Math.sin(Math.PI * IO(P(t, .14, 1.54))) : 0;   // draft #3 sent back: a hand from the bottom-right corner
+      if (hov && t > 1.6) o = 0; if (o > best && o > 0) { best = o; fo = o; var p = scr(c, TAPW[0], TAPW[1]); var ex = 50, ey = Math.max(260, 780 - p[1]), hv = hov ? Math.sin(Math.PI * IO(P(t, .14, 1.54))) : 0;   // draft #3 sent back: a hand from the bottom-right corner
         fx = p[0] + mix(ex, 0, a1) + l1 * ex + 40 * hv; fy = p[1] + mix(ey, 0, a1) + l1 * ey - 40 * hv + 3 * P(t, q.t - .08, q.t) * (1 - l1); } });
     $('fing').style.opacity = fo.toFixed(3); if (fo <= 0) { fx = 470; fy = 900; } $('fing').style.left = (fx - 50).toFixed(1) + 'px'; $('fing').style.top = (fy - 14).toFixed(1) + 'px';   // hidden: parked below the stage (its dissolve can never show a ghost hand)
-    $('fing').style.transform = 'rotate(-26deg) scale(' + (.86 + .1 * c.z).toFixed(3) + ')';
+    $('fing').style.transform = 'rotate(-8deg) scale(' + (.86 + .1 * c.z).toFixed(3) + ')';
     // ---- the meter (B1, B2): TAPS and RINGS, each steps on its event; it leaves into the card as the camera pulls back ----
     var n1 = 0, n2 = 0; [0, 1.6, A.tap2].forEach(function(x){ if (t >= x) n1++; }); [0, 1.6, A.down + .55].forEach(function(x){ if (t >= x - .02) n2++; });
     var m5 = t >= A.tap5 - .3 && t < A.loop + .15; if (m5) { n1 = t >= A.tap5 ? 1 : 0; n2 = 0; } if (t >= A.loop + .15) { n1 = 1; n2 = 1; }   // after the fix: taps go on, RING STUCK stays at 0 (blue)
