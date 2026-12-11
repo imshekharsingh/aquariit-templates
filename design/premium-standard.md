@@ -5,6 +5,7 @@ Every reel is judged against this page. Rulebooks and the reviewer point here in
 Frame = 1080 x 1920. A target that cannot be measured on the MP4 is not a target.
 
 ## Floor (lazy-v3, 10 Dec)
+THE BAR IS ALL 69 POINTS in design/premium-bar-69.md (ground rule 0: never shrunk). F1-F11 below are only measurement methods for some of them; passing F1-F11 never means a reel meets the bar.
 Client, 10/11 Dec 2026: no reel on any channel goes below web showreel-65-lazy-v3 (scene scripts/explainer/lazy3.html, approved silent cut
 review/web/showreel-65-lazy-v3.full-silent.mp4 at f2fd251; HARMONY H4 0.69, H6 0.18, band/foot flash 64 px). Each line is scored PASS or MISS in
 the review file ("FLOOR: n of 11"); one MISS is a FIX, the same as a locked line. Channel translations: rules-web.md, rules-tech.md, rules-c3.md.
