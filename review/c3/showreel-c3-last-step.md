@@ -3,11 +3,11 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: v7 (client YES to one more render): critic v6 fixes 1-5; next draft in the app, then the owner chat's grade and render. postOn 2026-12-12.
-NEXT: owner chat: grade draft #2 and dispatch the one render; then an independent critic session on the final (started by the owner chat).
+STEP: v7: draft #3 DRAFT: PASS dc7376fe (CI run 48755606220) is in the app; the builder has stopped. postOn 2026-12-12.
+NEXT: owner chat: grade draft #3 and dispatch the render; an independent critic on the final (owner chat starts it).
 TRIED AND REJECTED: a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 ## CLIENT
-CURRENT DRAFT: #2
+CURRENT DRAFT: #3
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
@@ -340,4 +340,4 @@ PREFLIGHT-ALL: PASS dc7376fe (showreel-c3-last-step, 44 s)
 4. Wipe: starts on the frame "contrasting" lights (the caption onset, ceil((at + lead) x 30) / 30); sine ease over 0.55 s, visible x 0 -> 540 for 0.47 s (local 30 fps), largest step 52.9 css px = 9.8 % of the width; each strip flashes as the line reaches it (0.075 s apart).
 5. Loupe: disc 340 css px; the section fills about 40 % of it from the moment it opens; a faint wall grid in the air side; the light lozenge removed; the inner thin ring removed so the riser tag has clear air (both "55 mm" tags 29-30 css px, clear of the stone edge and the rim).
 Local: SLOT scan clean; stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; HARMONY PASS (H4 0.65, H6 0.25); loop last -> frame 0 0.68 against a 1.17 step; PREFLIGHT-ALL PASS dc7376fe. Sheet review/c3/showreel-c3-last-step.v7-sheet.jpg; full-size key frames review/c3/showreel-c3-last-step.v7-key.png (1.5 s hook stack, 13.0 s loupe).
-
+Draft #3 (CI run 48755606220): DRAFT: PASS dc7376fe (real voice). PACE 2.59; ENDING 1.6 s; HARMONY PASS (H1 97 %, H4 0.65, H6 0.28); WARN LICENCE, FLICKER (9.33-9.53 wipe, 14.77-14.93 pull, 17.47 sweep), N4, N5. In the app: "draft #3 of showreel-c3-last-step is in the app". Builder stops.
