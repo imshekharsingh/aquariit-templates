@@ -21,6 +21,7 @@ CURRENT DRAFT: #5
 ## LOCKED
 - CLIENT D5 (Good, 11 Dec): everything in draft #5 is approved as it stands: motion, story, the two-legged figure, timings, script, voice and sound. Draft #6 changes colour only.
 - LOOK C (client, 11 Dec): C Burgundy theatre palette; the floor still reads as a lit floor (luma 35-45, visible joints), the strips clearly contrast with the grey stone, HARMONY passes without a waiver. It replaces reviewer lock 8 (Spruce and saffron). The alert is set at #f0856a (same hue as #ff7a59, chroma cut from 0.17 to 0.14) because #ff7a59 in the 128 px headlines fails HARMONY H2 (p99 0.173, cap 0.15).
+- owner chat 11 Dec: alert #f0856a (same hue as the client's #ff7a59, chroma 0.14) is the Burgundy look's alert in this reel (#ff7a59 fails HARMONY H2 in the 128 px headlines).
 - owner chat 11 Dec: H5 band for the client's Burgundy look (recalibration, not a waiver): look c3-burgundy, H5 0.035-0.095 (harmony.LOOKS, colour-system section 6); every other HARMONY line unchanged.
 - CLIENT D3: going down the stairs shows two legs, right and left, landing on alternate steps with the knee bending and the hip dropping; never one leg hopping.
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
