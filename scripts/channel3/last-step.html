@@ -1606,8 +1606,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   var $ = DT.$, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl; DT.ctx(); var tb0 = document.getElementById('sbox'); if (tb0) tb0.remove();
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 4000); }); document.head.appendChild(l); })();
   var RED = '#c45e3d', REDT = '#d27255', SAF = '#e3ad4b', SAFD = '#8f5d04', SAFL = '#e9ce94', INK = '#0f1e1d', CREAM = '#f5eee0', WARM = '#f6dcb4';
-  var TEXT = "Sometimes the last step looks like the floor. Grey on grey hides the edge, so you miss the step and fall. English building rules ask for a contrasting strip on each edge. The strip is fifty five millimetres wide. Add one, and the last step can't hide anymore.";
-  var DUR = 19.25, V, PH, A = {}, MOVES = [], ST = [0, 3.37, 7.68, 12.16, 15.36];
+  var TEXT = "Sometimes the last step looks like the floor. Grey stairs on grey floors hide every edge, and you fall. English building rules ask for a contrasting strip on each edge. Fifty five millimetres wide. Add one, and the last step can't hide anymore.";
+  var DUR = 19.25, V, PH, A = {}, MOVES = [], ST = [0, 3.27, 7.40, 11.86, 14.46];
   var IO = function(k){ return E.inOut3(cl(k)); }, OUT = function(k){ return E.out3(cl(k)); }, f1 = function(v){ return (+v).toFixed(1); };
   var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // ---------- the model: an oblique projection (depth runs up and right), world px of the 540x960 frame ----------
@@ -1627,7 +1627,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     V = KM.voice(TEXT, .1, words); PH = V.phrases(3); KM.reset(DUR); PK.reset(DUR);
     var st = V.starts(); ST = st;
     var fb = function(v, d){ return v == null ? d : v; };
-    A.missing = fb(at('looks'), 1.3); A.hidden = fb(at('floor'), 2.3);   /* script v2: the swell on "looks", the edge revealed on "floor" */
+    A.ring = Math.max(.72, fb(at('last'), 1.0) - .2); A.missing = fb(at('looks'), 1.3); A.hidden = fb(at('floor'), 2.3);   /* script v2: the swell on "looks", the edge revealed on "floor" */
     A.grey1 = fb(at('grey', 1), st[1]); A.grey2 = fb(at('grey', 2), st[1] + 1.2); A.edge1 = fb(at('edge', 1), st[1] + 1.2); A.find = fb(at('fall'), A.edge1 + 1.0);
     A.english = fb(at('English'), st[2]); A.bright = fb(at('contrasting'), st[2] + 1.4); A.fifty = fb(at('fifty'), A.bright + 1.0); A.milli = fb(at('millimetres'), A.fifty + .6);
     A.each = fb(at('each'), A.bright + .6); A.edge2 = fb(at('edge', 2), A.each + .3);
@@ -1636,7 +1636,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.wipe = A.bright;                                  // the fix wipe starts on "contrasting" (C3: 0.40-0.50 s)
     A.walk = Math.max(A.add - .1, A.pull + .75);                                     // the shoe walks down the fixed stairs
     A.swap = A.every - .1;                                    // the headline becomes the end line
-    A.half = A.walk + .27 + 5 * .21 + .16 + .5;          // the line comes back to x 50 % (proof, held 1 s+)
+    A.half = Math.max(A.walk + .27 + 5 * .21 + .16 + .5, Math.min(A.loop - 1.1, fb(at("anymore"), A.add + 2.0) + .8));   // the saffron sweep: after the last word, ending before the loop wipe
     A.loop = DUR - .5;                                       // the line wipes back for the loop
     A.out = A.hidden + .75; A.rep = A.find - FOOT.drop1 - .04;   /* the replayed drop lands on "fall" */                                   // the shoe leaves after the miss
     walkPlan(); WALK._a = A.walk;
@@ -1657,7 +1657,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var S = DT.S, c = function(o){ KM.cue(o); };
     S.sting(0);
     c({ t: .05, k: 'rustle', d: .25, g: .08, x: 240 });                               // the shoe slides out over the nosing
-    DT.pencil.S.scratch(.72, .36, 360);                                                 // the ring
+    DT.pencil.S.scratch(A.ring, .36, 360);                                              // the ring, on "last step"
     c({ t: FOOT.drop1, k: 'snap', g: .2, x: 360 }); c({ t: FOOT.drop1 + .01, k: 'tick', g: .08, p: 0, x: 360, synth: true });   // the jolt
     c({ t: FOOT.drop1 + .05, k: 'rustle', d: .3, g: .08, x: 360 });
     S.land(1.15, 380, 0);                                                               // "?"
@@ -1886,7 +1886,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // ---------- the shoe ----------
     h += shoeSvg(foot(t));
     // ---------- the red pencil (C3): the ring on the hidden edge by 0.5 s; the fix line ----------
-    var rk = P(t, .72, 1.08) * (1 - IO(P(t, A.hidden + .1, A.hidden + .5)));
+    var rk = P(t, A.ring, A.ring + .36) * (1 - IO(P(t, A.hidden + .1, A.hidden + .5)));
     if (rk > .002) { var rc = p3(TR[N - 1].x1, TR[N - 1].z - 6, W * .5), pts = DT.pencil.ring(rc[0] + 6, rc[1], 46, 30); var mk = DT.pencil.mark('ring1', pts, Math.min(1, rk * 1.05), { col: RED, w: 5 });
       if (rk >= 1 && t > A.hidden) mk.style.opacity = (1 - IO(P(t, A.hidden + .1, A.hidden + .5))).toFixed(3); }
     else { var mk2 = document.getElementById('dt-ring1'); if (mk2) mk2.style.opacity = 0; }
@@ -1918,6 +1918,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // the close hold on 55 mm keeps creeping in (about 7 %) and along the nosing, released on the pull
     var kc = P(t, A.push + 1.1, A.pull) * (1 - IO(P(t, A.pull, A.pull + .9)));
     c[2] *= 1 + .07 * kc; c[0] += 16 * kc; c[1] -= 6 * kc;
+    // the end hold keeps drifting in (about 6 %) toward the lit flight until the loop move takes it home
+    var ke = P(t, A.swap + .8, A.loop - .1) * (1 - IO(P(t, A.loop - .2, A.loop + .35))); c[2] *= 1 + .06 * ke; c[0] += 14 * ke; c[1] += 8 * ke;
     c[0] += dx + d2; c[1] += dx * .32;
     var hw = IO(P(t, A.grey1 - .6, A.grey1 - .1)) * (1 - IO(P(t, A.swap + .3, A.swap + .9)));
     if (hw > 0) { var hb = HB + 16 * IO(P(t, A.fifty - .45, A.fifty - .05)) * (1 - IO(P(t, A.pull + .75, A.pull + 1.15))), my = topY(c); if (my < hb) c[1] -= hw * (hb - my) / c[2]; }
