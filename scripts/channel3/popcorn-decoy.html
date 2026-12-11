@@ -1612,7 +1612,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   (function(){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@600&display=block'; window.__FL = new Promise(function(res){ l.onload = res; l.onerror = res; setTimeout(res, 4000); }); document.head.appendChild(l); })();
   var RED = '#c45e3d', REDT = '#d27255', SAF = '#e3ad4b', SAFD = '#8f5d04', SAFL = '#e9ce94', INK = '#0f1e1d', CREAM = '#f5eee0', WARM = '#f6dcb4', PILL = '#faf7f1';
   var TEXT = "Why do you end up buying the large popcorn? With only small and large, the small seems enough. Then a medium appears, priced just under the large. Researchers call it a decoy, it makes the large look cheap. Next time, cover the medium and choose again.";
-  var DUR = 19.25, V, PH, A = {}, MOVES = [], ST = [0, 3.9, 7.5, 11.4, 15.55];
+  var DUR = 19.1, V, PH, A = {}, MOVES = [], ST = [0, 3.35, 7.1, 11.15, 15.3];
   var IO = function(k){ return E.inOut3(cl(k)); }, OUT = function(k){ return E.out3(cl(k)); }, f1 = function(v){ return (+v).toFixed(1); };
   var BACK = function(k, s){ return E.back(cl(k), s || 1.6); };
   var rnd = function(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -1661,7 +1661,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     S.stamp(A.decoy + .02, 270);
     PEOPLE.forEach(function(p, i){ if (p.b === p.a || i === 0) return; var h = hopT(i, 'b'); c({ t: h, k: 'swish', d: .4, g: .07, x: 200, x2: p.b, r: .2 }); c({ t: h + .5, k: 'click', g: .07, x: p.b }); c({ t: h + .51, k: 'blip', g: .08, p: DT.note(i + 3), x: p.b, synth: true }); });
     S.tint(A.cheap, 440);
-    S.drag(A.cover, .5, 540, 270); S.land(A.cover + .5, 270, 1);
+    S.drag(A.cover, .5, 270, 270); S.land(A.cover + .5, 270, 1);
     PEOPLE.forEach(function(p, i){ if (p.c === p.b) return; var h = hopT(i, 'c'); c({ t: h, k: 'swish', d: .35, g: .06, x: p.b, x2: p.c, r: .2 }); c({ t: h + .5, k: 'click', g: .06, x: p.c }); });
     S.done(V.end + .1, 270, 2);
     S.whoosh(A.loop, 400, .4);
@@ -1766,11 +1766,11 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     tubs += tub(3, X.l, 156, 186, { lift: lift, glow: glow, pop: pk(3, 12, .3) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) });
     // the ticket covers the medium on "cover"
     var tk = '';
-    if (coverK > .002 && t < A.loop + .3) { var tx = mix(620, X.m, coverK), ty = BASE - 92, r = -6 + 4 * (1 - coverK);
-      tk = '<g transform="translate(' + f1(tx) + ',' + f1(ty) + ') rotate(' + r.toFixed(2) + ')" opacity="' + (1 - IO(P(t, A.loop, A.loop + .3))).toFixed(3) + '"><rect x="-80" y="-98" width="166" height="200" rx="10" fill="#000" opacity=".35" transform="translate(5,7)"/>' +
+    if (coverK > .002 && t < A.loop + .3) { var tx = X.m, ty = mix(BASE + 120, BASE - 92, coverK), r = -3 + 3 * (1 - coverK);
+      tk = '<clipPath id="tkc"><rect x="-200" y="-200" width="940" height="' + (BASE + 200 + 4) + '"/></clipPath><g clip-path="url(#tkc)"><g transform="translate(' + f1(tx) + ',' + f1(ty) + ') rotate(' + r.toFixed(2) + ')" opacity="' + (1 - IO(P(t, A.loop, A.loop + .3))).toFixed(3) + '"><rect x="-80" y="-98" width="166" height="200" rx="10" fill="#000" opacity=".35" transform="translate(5,7)"/>' +
         '<path d="M-80,-98 H80 a8,8 0 0 1 0,16 V86 a8,8 0 0 1 0,16 H-80 a8,8 0 0 1 0,-16 V-82 a8,8 0 0 1 0,-16Z" fill="url(#tkt)"/><line x1="-64" y1="56" x2="64" y2="56" stroke="#b9ad94" stroke-width="2" stroke-dasharray="4 5"/>' +
         '<text x="0" y="-38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="3" fill="#56635f">ADMIT</text><text x="0" y="12" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="52" fill="' + SAFD + '">one</text>' +
-        '<text x="0" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13" letter-spacing="2" fill="#56635f">SNACK BAR</text></g>'; }
+        '<text x="0" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13" letter-spacing="2" fill="#56635f">SNACK BAR</text></g></g>'; }
     // people: enter (phase a), hop to b, hop back to c; outlines where someone left
     var ppl = '', gh = '', y = 648;
     PEOPLE.forEach(function(p, i){ var x, yy = y, hold = 0, enter = i === 0 ? 1 : OUT(P(t, enterT(i), enterT(i) + .3)), ent = i === 0 ? 0 : (1 - enter) * 60;
@@ -1801,7 +1801,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var L = [[0, A.s2 - .25], [A.s2 - .05, A.s3 - .25], [A.s3 - .05, A.s4 - .25], [A.s4 - .05, A.s5 - .25], [A.s5 - .05, A.loop + .1]];
     L.forEach(function(l, i){ var el = i === 0 ? EL.hk : EL.hl[i - 1], ki = i === 0 ? 1 : OUT(P(t, l[0], l[0] + .35)), ko = IO(P(t, l[1] - .2, l[1]));
       if (i === 0 && t >= A.loop) { ki = IO(P(t, A.loop + .2, A.loop + .5)); ko = 0; }
-      var o = ki * (1 - ko); el.style.opacity = o.toFixed(3); el.style.visibility = o > .001 ? 'visible' : 'hidden'; el.style.transform = 'translateY(' + f1(10 * (1 - ki) - 10 * ko) + 'px)'; });
+      var o = ki * (1 - ko); el.style.opacity = o.toFixed(3); el.style.visibility = o > .001 ? 'visible' : 'hidden'; el.style.transform = 'translateY(' + f1(10 * (1 - ki) + 6 * ko) + 'px)'; });
     var em = document.querySelector('#hk .h2'); em.style.transformOrigin = '0 70%'; em.style.transform = 'scale(' + (1 + .05 * Math.sin(Math.PI * P(t, A.large1 - .1, A.large1 + .5))).toFixed(3) + ')'; }
   function motes(t, c){ var s = ''; for (var m = 0; m < 8; m++) { var y0 = 330 + rnd(m + 300) * 300, x0 = 20 + rnd(m + 400) * 500, yy = y0 - 7 * t, xx = x0 + 6 * Math.sin(t * .5 + m) - (c[0] - 270) * .9 * c[2];
       yy = ((yy - 300) % 300 + 300) % 300 + 300; s += '<circle cx="' + f1(xx) + '" cy="' + f1(yy - (c[1] - 480) * .9 * c[2]) + '" r="' + f1(1.1 + rnd(m + 500)) + '" fill="' + WARM + '" opacity="' + (.16 + .07 * Math.sin(t + m)).toFixed(3) + '"/>'; }
