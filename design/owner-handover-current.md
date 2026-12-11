@@ -17,6 +17,7 @@ Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last
    - Watch first at phone speed; the FEEL score out of 10 leads. Anchors: Ref 42 = 9, Ref 43 = 9 (the client's favourites), lazy-v3 = 8.
    - Then count only defects visible at real speed: flicker, shimmer, soft text, collisions, ghosts, holds over 1.5 s.
    - The 81 points and scripts/qa/calm-metrics.py are diagnostics only.
+   - SCOPE (client, 11 Dec: no negative impact): applies from now on, ADDED on top of the existing checks. No reel already graded, approved (Good) or rendered is re-graded, reopened or downgraded. The locked lists and the real-speed defect checks stay as they are, so the quality floor never drops. Comparing today's reels with Refs 42/43 is information only, never a reason for rework without the client's yes.
    - Written into ground-rules rule 8, anchor-lazy-v3, draft-check, critic.md and the studio-critic skill (PR #3300, merging).
 2. FULL SIZE: "always send the full size because that's important".
    - Drafts reach the app at 1080 (merged #3293); a draft now takes about 5 min.
