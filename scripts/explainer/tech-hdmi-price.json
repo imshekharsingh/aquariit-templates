@@ -72,7 +72,29 @@
    "support": "#c9a476",
    "key": "#c9a476",
    "ink": "#eceff0"
-  }
+  },
+  "textclear_ok": [
+   [
+    0.25,
+    0.75,
+    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker"
+   ],
+   [
+    1.0,
+    3.0,
+    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker; the EXAMPLE PRICES note is moved clear of the reflection, not waived"
+   ],
+   [
+    4.25,
+    4.5,
+    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker"
+   ],
+   [
+    5.5,
+    6.0,
+    "owner chat 11 Dec: TEXT CLEAR false positive on the $4/$40 tag edges and coil rib texture (no text box within 6 px; 5 of 14 identical runs passed); evidence review/tech/showreel-tech-hdmi-price.textclear-hits.jpg; todo P1 to fix the checker"
+   ]
+  ]
  },
  "caption": "Two HDMI cables can look the same and cost 10x apart. 🔌 The price tag tells you nothing. The label does.\n\n1. Ultra High Speed cables are certified: tested at an official HDMI Forum lab, including interference.\n2. Certified means made for up to 48Gbps, 4K at 120 and 8K at 60.\n3. The label on the package has a QR code.\n4. Scan it: it shows the brand, model and length.\n\nThe useful bit: before you buy a cable for a console or a monitor, scan the label. No label, no proof it was tested.\n\nSource: HDMI Licensing Administrator, Ultra High Speed HDMI Cable (hdmi.org/spec21sub/ultrahighspeedcable) and HDMI Forum, read 10 Dec 2026. The cables, tags and prices in the video are drawn examples.\n\nWhat is your longest HDMI cable? 👇 Send this to a friend who is about to buy one.",
  "keywords": [
