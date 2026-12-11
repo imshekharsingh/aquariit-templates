@@ -3,8 +3,8 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft #3 in the app, SENT BACK by the owner chat (63/81, gut 6.5/10). Builder stopped at its 2nd round and hard stop; the client decides whether Saturday's web slot holds.
-NEXT: client: hold or a new builder for "Next plan (after draft #3)" below (cost to be quoted by the owner chat first).
+STEP: draft #4 build ("Next plan (after draft #3)", owner chat GO, cap +$18; client: keep working) dispatched.
+NEXT: builder: on PASS, draft #4 into the app, report to the owner chat, stop; on FAIL, report.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 - DRAFT #2 (11 Dec, Feedback #13): Not yet: Fix flickers / What's wrong with fonts and the finish at the edges? / Detailing on the elements? They should be drawn and come alive as we move through the video, that kind of detailing is missing. / Animation needs good improvement here
@@ -63,6 +63,13 @@ Keep: script, voice.at and pace (PACE 2.60), the draw-on detail (outline, seed g
 5. A 1.7 s still hero: find it on the 3 fps sheet (likely 11.5-13.2 s while the code is retyped): give the card a slow tilt or a light sweep across the button on "visible", and the row a breathing lift.
 6. N14 +9.1 dB on effect hits only (#3170): a sound pass by the sound designer (fewer, softer impacts; the touch and resolve cues are the loud ones), or the client's waiver.
 Estimate: 1-2 drafts, about $12-18 for a fresh builder.
+
+## Draft #4 build (builder, 11 Dec; the next plan)
+- Layout: the card is centred lower from line 3 (camera y 515), the key and the row sit at y 618-714 just above the band (the bottom quarter is the caption band and the Instagram UI area on the floor reel too); the code card tracks the card and covers its whole top row (no clipped "Size: Medium" or mug under it).
+- Payoff in 3 beats: (a) the clean tap with a light sweep across the button; (b) three Tab presses 0.55 s apart, the ring walks Buy -> Save -> Share, each button lifts, "-visible" pulses in the code on each press; (c) the ring leaves Share and traces home round Add to bag in blue with a sweep and a breathing glow, then the slow push to the loop.
+- The hand: a mitten hand with a thumb (index finger pointing) enters from the bottom-right corner, its wrist below the stage edge; it hovers between the first two taps; hidden, it is parked below the stage.
+- Flicker (local 30 fps, output-qa A-B-A): 3.77 (6.4), 17.93 (4.8), 17.97 s (4.5); the code card grows over 0.9 s with a smaller overshoot. Still: the longest run with no change is 0.63 s (was 1.6 s at line 3: the camera leans toward the row while the "?" hops).
+- N14 sound pass: impacts (touch, hit, pop, snap, resolve, swell, whoosh, blip) about 5 dB lower; moves and swishes kept.
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
