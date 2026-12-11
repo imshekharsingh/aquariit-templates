@@ -21,12 +21,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0d0c0b;color:#f1e
 .hb{position:absolute;left:0;top:34px;font:700 54px/64px var(--f);letter-spacing:-.025em;color:#f1eee8;white-space:nowrap}
 .hb.sm{font-size:54px;line-height:64px}.hb.k,.hb.l,.hb.a{color:#f1eee8}
 .lt{display:inline-block;white-space:pre}
-#cap{left:31px;top:700px;z-index:9;background:transparent!important;box-shadow:none!important}
+#cap{left:31px;top:798px;z-index:9;background:transparent!important;box-shadow:none!important}
 #cap{font-size:38px!important;padding:7px 18px 7px!important}
-#capbg{left:31px;top:700px;z-index:8;width:34px;background:rgba(36,33,30,.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
+#capbg{left:31px;top:798px;z-index:8;width:34px;background:rgba(36,33,30,.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
 #cap .pk-w{opacity:0;color:#f1eee8;font-weight:800}
 #cap .pk-w.key,#cap .pk-w.lead,#cap .pk-w.alert{color:#ecb874}
-#band{left:0;top:694px;width:540px;height:70px;background:transparent}
+#band{left:0;top:792px;width:540px;height:70px;background:transparent}
 </style>
 </head>
 <body>
@@ -1329,11 +1329,11 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   var CARD = { x: 270, y: 562, rot: -.06, tilt: .42 };                 // its tap pose: over the mark, below the screen (owner chat fix 1)
   var CARD0 = { x: 292, y: 606, rot: -.13, tilt: .5, s: 1.05 };        // frame 0: arriving from the front-right
   var BANK = { x: 900, y: 432, w: 330 }; BANK.h = BANK.w * .78;      // the bank, to the right of the set (the camera follows the code there)
-  var LEDG = { x: 900, y: 640, w: 360, h: 120 };                     // its ledger, slides out under the door
+  var LEDG = { x: 900, y: 662, w: 360, h: 120 };                     // its ledger, slides out under the door
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
-    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(1, '#120d08'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(1, '#0c0805'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
     var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(242,184,102,0.15)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960);
     // the back layer: a faint floor line grid that slides with the camera at 0.4 (depth on every pan)
@@ -1352,7 +1352,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   var CHIP = { x: -CW * .34, y: -CHh * .08, w: CW * .15 }; CHIP.h = CHIP.w * .78;
   function coilPath(k){ var m = CW * .035 + k * CW * .018; return [-CW / 2 + m, -CHh / 2 + m, CW - 2 * m, CHh - 2 * m, CW * .045 * .8]; }
   // the antenna: ONE copper wire wound 4 times round the card (a rectangular spiral), its inner end running to the chip
-  var SPIRAL = (function(){ var pts = [], st = CW * .019, m0 = CW * .035, n = 4, i, m;
+  var SPIRAL = (function(){ var pts = [], st = CW * .019, m0 = CW * .035, n = 1, i, m;
     for (i = 0; i < n; i++) { m = m0 + i * st; var x0 = -CW / 2 + m, y0 = -CHh / 2 + m, x1 = CW / 2 - m, y1 = CHh / 2 - m;
       pts.push([x0 + (i ? 0 : 0), y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0 + st + (i < n - 1 ? 0 : 0)]); }
     pts.push([-CW / 2 + m0 + n * st, -CHh / 2 + m0 + n * st], [-CW / 2 + m0 + n * st, CHIP.y + CHIP.h * .5], [CHIP.x, CHIP.y + CHIP.h * .5]);
@@ -1374,8 +1374,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     if (xr > .002) { g.fillStyle = 'rgba(6,14,13,' + (.3 * xr) + ')'; g.fillRect(-w / 2, -h / 2, w, h);
       var cg = A.coil || 0;
       g.lineJoin = 'round'; g.lineCap = 'round';
-      spiralLine(); g.strokeStyle = 'rgba(0,0,0,' + (.5 * xr) + ')'; g.lineWidth = 6; g.stroke();                       // the wire's shadow
-      spiralLine(); g.strokeStyle = 'rgba(150,92,44,' + (.95 * xr) + ')'; g.lineWidth = 4.2; g.stroke();                  // copper
+      spiralLine(); g.strokeStyle = 'rgba(0,0,0,' + (.5 * xr) + ')'; g.lineWidth = 7; g.stroke();                       // the wire's shadow
+      spiralLine(); g.strokeStyle = 'rgba(150,92,44,' + (.95 * xr) + ')'; g.lineWidth = 5.4; g.stroke();                  // copper
       spiralLine(); g.strokeStyle = 'rgba(255,214,160,' + (.45 * xr) + ')'; g.lineWidth = 1.2; g.stroke();                 // its highlight
       if (cg > .01) { g.save(); g.shadowColor = rgba(KEY, .95 * cg); g.shadowBlur = 18 * cg; spiralLine(); g.strokeStyle = 'rgba(255,214,140,' + (.9 * cg * xr) + ')'; g.lineWidth = 4.6; g.stroke();
         spiralLine(); g.shadowBlur = 0; g.strokeStyle = 'rgba(255,248,225,' + (.8 * cg * xr) + ')'; g.lineWidth = 1.6; g.stroke(); g.restore(); }
@@ -1474,10 +1474,10 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   // ---- the field: rings rise from the mark; each ring's alpha is 0 at both ends of its cycle (no wrap jump) ----
   var RING_P = 1.15;
   function ringR(t, i){ return ((t / RING_P + i / 3) % 1 + 1) % 1; }
-  function rings(t, over){ var k = A.fieldK || 0, base = (.45 + .55 * k) * (over ? .55 * (1 - SE(P(Math.log(camAt(t).z), Math.log(1.6), Math.log(2.6)))) : 1); for (var i = 0; i < 3; i++) { var ph = ringR(t, i), r = 26 + 230 * ph, a = Math.sin(Math.PI * ph) * base;
+  function rings(t, over){ var k = A.fieldK || 0, base = (.45 + .55 * k) * (over ? .55 * (1 - SE(P(Math.log(camAt(t).z), Math.log(1.6), Math.log(2.6)))) : 1); for (var i = 0; i < 1; i++) { var ph = ringR(t, i), r = 26 + 230 * ph, a = .7 * Math.sin(Math.PI * ph) * base * (over ? 0 : 1);
       g.save(); g.translate(MARK.x, MARK.y); g.scale(1, .42); g.strokeStyle = rgba(KEY, .9 * a); g.lineWidth = 5 - 2 * ph; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); g.restore(); } }
   // when a ring reaches the coil (its radius crosses the coil's distance from the mark), the coil pulses: cause -> travel -> reaction (owner chat fix 3)
-  function coilPulse(t){ var s = 0; for (var i = 0; i < 3; i++) { var ph = ringR(t, i), r = 26 + 230 * ph; s += Math.exp(-Math.pow((r - 120) / 26, 2)) * Math.sin(Math.PI * ph); } return cl(s); }
+  function coilPulse(t){ var s = 0; for (var i = 0; i < 1; i++) { var ph = ringR(t, i), r = 26 + 230 * ph; s += Math.exp(-Math.pow((r - 120) / 26, 2)) * Math.sin(Math.PI * ph); } return cl(s); }
 
   // ---- the bank (a building: pediment, four columns, steps; "LUMEN BANK" on the frieze); its door lights when the code arrives ----
   function bank(t){ var w = BANK.w, h = BANK.h, by = 2 * Math.sin(TAU * t / 2.9); ell(BANK.x, BANK.y + h * .52, w * .62, 34, .6); g.save(); g.translate(BANK.x + 1.5 * Math.sin(TAU * t / 3.7), BANK.y + by);
@@ -1523,7 +1523,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     g.restore(); }
 
   // ---- the camera: a chain of eased moves (x, y = the world point at screen (270, 520); z = zoom, eased in log) ----
-  var SCR = { x: 270, y: 590 }, ZB = 1.2;   // draft #4 (fix 1): the hero sits 70 px lower and 20 % bigger in every wide view, so the picture runs into the lower third
+  var SCR = { x: 270, y: 530 }, ZB = 1.1;   // draft #4 (fix 1): the hero sits 70 px lower and 20 % bigger in every wide view, so the picture runs into the lower third
   function camAt(t){ var c = { x: 270, y: 520, z: ZB }; (A.cams || []).forEach(function(m){ var k = (m.e || IO)(P(t, m.t, m.t + m.d)); if (k <= 0) return;
       c.x = mix(c.x, m.x, k); c.y = mix(c.y, m.y, k); c.z = Math.exp(mix(Math.log(c.z), Math.log(m.z), k)); });
     // a slow creep under every hold (never fully still), off in the loop's last frame
@@ -1559,20 +1559,20 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.go = Math.max(A.code + 1.0, (S[3] || 11.08) - .45); A.GD = 1.45; A.arrive = A.go + A.GD; A.chk = Math.max(A.arrive + .05, at('checks', 1, 11.6) - .05);
     A.appr = Math.max(A.chk + .55, at('approves', 1, 12.4) - .05); A.ret = A.appr + .55; A.RD = 1.0; A.ok = A.ret + A.RD;
     // LINE 5: back to the bank; the copy is lifted out of the trail on "copied"; it hits the door on "useless" and is refused; "twice": the USED row lights
-    A.cp = Math.max(A.ok + .6, at('copied', 1, 15.0) - .15); A.cfly = A.cp + .55; A.CF = .85; A.hit = Math.max(A.cfly + A.CF, at('useless', 1, 16.0) - .1);
+    A.cp = Math.max(A.ok + .6, at('copied', 1, 15.0) - .15); A.cfly = A.cp + .38; A.CF = .85; A.hit = Math.max(A.cfly + A.CF, at('useless', 1, 16.0) - .1);
     A.twice = Math.max(A.hit + .6, at('twice', 1, 17.2) - .05);
     A.LS = Math.min(DUR - .85, Math.max(DUR - 1.25, A.end + .05));
     var cw = cardPt(CARD, CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2); A.chipW = cw;
     A.cams = [
       { t: .05, d: A.tap + .3, x: 270, y: 512, z: 1.04 * ZB, e: SE },
-      { t: A.bat - .15, d: .6, x: 285, y: 650, z: 1.75 * ZB / 1.2, e: IO },             // draft #4 (fix 2): a second framing, a push onto the card on 'battery' for the x-ray (the card framed high, clear of the caption)
-      { t: A.tap - .55, d: .55, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
-      { t: A.field - .3, d: 2.3, x: 266, y: 540, z: 1.14 * ZB, e: IO },                       // push in on the card as the field reaches it
+      { t: A.bat - .25, d: .45, x: 285, y: 650, z: 1.75 * ZB / 1.2, e: IO },             // draft #4 (fix 2): a second framing, a push onto the card on 'battery' for the x-ray (the card framed high, clear of the caption)
+      { t: A.tap - .8, d: .38, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
+      { t: A.field - .3, d: 2.3, x: 266, y: 500, z: 1.07 * ZB, e: IO },                       // push in on the card as the field reaches it
       { t: A.dive, d: A.DD, x: cw.x, y: cw.y - 2 + 70 / 6.4, e: IO, z: 6.4 },                      // the dive to the chip (declared pushThrough)
       { t: A.go, d: .75, x: cw.x + 70, y: 530, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
       { t: A.go + .55, d: .9, x: BANK.x, y: 500, z: ZB, e: IO },                       // then follow the code to the bank, now close beside the terminal (declared)
       { t: A.ret - .05, d: A.RD + .1, x: 282, y: 505, z: ZB, e: IO },                  // follow the tick back to the terminal (declared)
-      { t: A.cp - .25, d: 1.15, x: BANK.x, y: 516, z: 1.08 * ZB, e: IO },                // back to the bank for the copy (declared)
+      { t: A.cp - .25, d: 1.15, x: BANK.x + 12, y: 516, z: 1.08 * ZB, e: IO },                // back to the bank for the copy (declared)
       { t: A.LS, d: DUR - A.LS, x: 270, y: 520, z: ZB, e: IO }                          // the loop home (declared)
     ];
     window.COVER = 1.2; window.ANCH = A; window.HOLDS = [];
@@ -1591,7 +1591,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     KM.cue({ t: A.cp + .1, k: 'swish', d: .5, g: .07, p: -.6, x: 300, r: .2 }); KM.cue({ t: A.cfly, k: 'swish', d: A.CF, g: .1, p: -.4, x: 220, x2: 330, r: .2 });
     KM.cue({ t: A.hit + .12, k: 'thud', g: .14, p: -9, x: 300 }); KM.cue({ t: A.hit + .2, k: 'snap', g: .08, p: -3, x: 300 });
     KM.cue({ t: A.LS, k: 'move', d: 1.0, g: .14, dir: -1, x: 400, x2: 270, r: .22 });
-    KM.declare(0, .9, 'build'); KM.declare(A.bat - .15, A.tap, 'zoom'); KM.declare(A.dive, A.dive + A.DD, 'pushThrough'); KM.declare(A.go, A.go + A.GD, 'matchMove'); KM.declare(A.ret - .05, A.ret + A.RD + .05, 'matchMove');
+    KM.declare(0, .9, 'build'); KM.declare(A.bat - .3, A.tap, 'zoom'); KM.declare(A.dive, A.dive + A.DD, 'pushThrough'); KM.declare(A.go, A.go + A.GD, 'matchMove'); KM.declare(A.ret - .05, A.ret + A.RD + .05, 'matchMove');
     KM.declare(A.cp - .25, A.cp + .9, 'matchMove'); KM.declare(A.LS, DUR, 'loop');
     KM.mark($('cam'), 'tree', 'the whole canvas scene: card arrives, x-ray, tap, field rings and coil, chip, code, bank, tick, copy refused, loop');
     KM.mark($('hl'), 'tree', 'the headline swaps ride the beat cues'); KM.mark($('cap'), 'tree', 'the voice'); KM.mark($('scene'), 'self', 'the canvas');
@@ -1603,7 +1603,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   function seek(t){ t = cl(t, 0, DUR); window.PK_T = t;
     var cam = camAt(t), z = cam.z;
     // ---- the card's pose: arrives from the front-right (frame 0 mid-approach), taps (a dip and a settle), idles; the loop returns it to frame 0 ----
-    var arr = back(P(t, 0, A.tap + .3), 1.15), home = IO(P(t, A.LS + .1, DUR)), dip = bump(t, A.tap, .32), set = damp(t, A.tap + .3, 12, .3);
+    var arr = back(P(t, A.tap - .42, A.tap), 1.4), home = IO(P(t, A.LS + .1, DUR)), dip = 0, set = 1;
     var pose = { x: mix(CARD0.x, CARD.x, arr), y: mix(CARD0.y, CARD.y, arr) + 9 * dip - 2 * (set - 1) * (t > A.tap + .3 ? 1 : 0), rot: mix(CARD0.rot, CARD.rot, arr), tilt: mix(CARD0.tilt, CARD.tilt, arr), s: mix(CARD0.s, 1, arr) - .025 * dip };
     if (home > 0) { pose.x = mix(pose.x, CARD0.x, home); pose.y = mix(pose.y, CARD0.y, home); pose.rot = mix(pose.rot, CARD0.rot, home); pose.tilt = mix(pose.tilt, CARD0.tilt, home); pose.s = mix(pose.s, CARD0.s, home); }
     var idle = (1 - SE(P(t, A.dive - .2, A.dive + .3))) + SE(P(t, A.go, A.go + .5));          // idle life (off in the chip close-up, where a sway is magnified)
@@ -1612,16 +1612,16 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.xr = SE(P(t, A.bat, A.bat + .55)) * (1 - SE(P(t, A.LS, A.LS + .8)));
     A.fieldK = SE(P(t, A.field - .1, A.field + .4)) * (1 - SE(P(t, A.dive + .6, A.dive + 1.2))) + .25 * SE(P(t, A.LS, DUR));
     var inRange = SE(P(t, A.tap - .1, A.tap + .2)) * (1 - SE(P(t, A.LS, A.LS + .5)));
-    A.coil = cl(coilPulse(t) * (.35 + .65 * (A.fieldK || 0)) * inRange * 1.1);
+    A.coil = cl((coilPulse(t - .1) + coilPulse(t - .05) + coilPulse(t) + coilPulse(t + .05) + coilPulse(t + .1)) / 5 * (.35 + .65 * (A.fieldK || 0)) * inRange * 1.1);
     A.cur = SE(P(t, A.cur0, A.cur0 + .6)) * (1 - SE(P(t, A.wake + .5, A.wake + .9)));
     A.chipWake = Math.max(bump(t, A.wake, .7), .35 * SE(P(t, A.wake, A.wake + .5)) * (1 - SE(P(t, A.go, A.go + .5))));
     A.pads = [0, 3, 1, 4, 2, 5, 6, 7].map(function(n, i){ return bump(t, A.ans + .09 * i, .45); }).map(function(v, i, arr2){ return arr2[[0, 2, 4, 1, 3, 5, 6, 7][i]]; });
     A.cardRim = ease2(t, A.tap, .6);
-    A.led = [0, 1, 2, 3].map(function(i){ return Math.max(SE(P(t, A.tap + .1 + .12 * i, A.tap + .25 + .12 * i)) * (i === 0 ? 1 : .0), SE(P(t, A.ok + .1 + .1 * i, A.ok + .25 + .1 * i))) * (1 - SE(P(t, A.LS + .3, A.LS + .8))); });
+    A.led = [0, 1, 2, 3].map(function(i){ return Math.max(SE(P(t, A.tap, A.tap + .07 + .12 * i)) * (i === 0 ? 1 : .0), SE(P(t, A.ok + .1 + .1 * i, A.ok + .25 + .1 * i))) * (1 - SE(P(t, A.LS + .3, A.LS + .8))); });
     A.okK = P(t, A.ok, A.ok + .5) * (1 - P(t, A.LS + .2, A.LS + .7));
     A.tmRim = ease2(t, A.ok, .7); A.tmY = 4 * kick(t, A.ok);
-    A.ledK = P(t, A.appr - .6, A.appr + .3) * (1 - SE(P(t, A.LS + .4, A.LS + .9)));
-    A.row1 = P(t, A.appr - .05, A.appr + .4); A.row2 = P(t, A.hit + .05, A.hit + .5); A.row2Rim = bump(t, A.twice, .7);
+    A.ledK = P(t, A.appr - .1, A.appr + .4) * (1 - SE(P(t, A.LS + .4, A.LS + .9)));
+    A.row1 = P(t, A.appr + .05, A.appr + .45); A.row2 = P(t, A.hit + .05, A.hit + .5); A.row2Rim = bump(t, A.twice, .7);
     A.door = Math.max(ease2(t, A.arrive - .05, .6), ease2(t, A.appr, .7), ease2(t, A.hit, .7)); A.doorCol = t > A.hit - .1 ? ALERT : t > A.appr - .1 ? LEAD : KEY;
     A.bankRim = Math.max(ease2(t, A.chk, .7), ease2(t, A.hit + .05, .7)); A.bankRimCol = t > A.hit - .1 ? ALERT : KEY;
     // ---- draw: ground, then the world under the camera ----
@@ -1647,7 +1647,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       g.save(); g.fillStyle = LEAD; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 10; g.shadowOffsetY = 5; ts.x += ofs; g.beginPath(); g.arc(ts.x, ts.y, r, 0, TAU); g.fill(); g.shadowColor = 'transparent';
       g.strokeStyle = '#0d2a20'; g.lineWidth = r * .3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(ts.x - r * .43, ts.y); g.lineTo(ts.x - r * .1, ts.y + r * .33); g.lineTo(ts.x + r * .47, ts.y - r * .33); g.stroke(); g.restore(); }
     // the copy: lifted out of the trail (red), flies into the bank door, is refused (a red cross), drops and breaks
-    var lift = back(P(t, A.cp, A.cp + .5), 1.3), fly = IO(P(t, A.cfly, A.cfly + A.CF)), hitK = P(t, A.hit, A.hit + .55);
+    var lift = back(P(t, A.cp, A.cp + .5), 1.3), fly = IO(P(t, A.cfly, A.cfly + A.CF)), hitK = SE(P(t, A.hit, A.hit + .6));
     if (t > A.cp && t < A.hit + .6) { var mid = path(.62), dst = { x: BANK.x, y: BANK.y + BANK.h * .2 }, cp2 = { x: mix(mid.x, dst.x, fly), y: mix(mid.y - 60 * lift, dst.y, fly) - 40 * Math.sin(Math.PI * fly) };
       var bounce = hitK > 0 ? { x: -60 * hitK, y: 120 * hitK * hitK - 40 * hitK } : { x: 0, y: 0 }, s2 = toScr(cam, cp2.x + bounce.x, cp2.y + bounce.y);
       g.save(); g.globalAlpha = 1 - SE(P(t, A.hit + .25, A.hit + .55)); g.translate(s2.x, s2.y); g.rotate(-.5 * hitK); g.translate(-s2.x, -s2.y);
@@ -1666,7 +1666,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     // the subject box follows the hero (HARMONY H6): card + terminal, then the chip, then the bank
     var sb = $('subj').style, bxs; if (z > 2.2) { var c0 = toScr(cam, A.chipW.x, A.chipW.y); bxs = [c0.x - 180, c0.y - 160, c0.x + 180, c0.y + 160]; }
     else if (cam.x > 800) { var b1 = toScr(cam, BANK.x, BANK.y); bxs = [b1.x - 190 * z, b1.y - 140 * z, b1.x + 190 * z, b1.y + 240 * z]; }
-    else bxs = [50, 320, 490, 840];
+    else bxs = [50, 300, 490, 780];
     sb.left = Math.max(0, bxs[0]).toFixed(1) + 'px'; sb.top = Math.max(0, bxs[1]).toFixed(1) + 'px'; sb.width = (Math.min(540, bxs[2]) - Math.max(0, bxs[0])).toFixed(1) + 'px'; sb.height = (Math.min(860, bxs[3]) - Math.max(0, bxs[1])).toFixed(1) + 'px';
     // ---- the headline slot (one small line + one big word), swapped as a sequence, never two stacked ----
     var S = A.s, sw = [0, (S[1] || 4) - .25, A.code - .2, A.chk - .1, A.cp - .05], st = t >= A.LS ? 0 : t >= sw[4] ? 4 : t >= sw[3] ? 3 : t >= sw[2] ? 2 : t >= sw[1] ? 1 : 0, swt = t >= A.LS ? A.LS : sw[st], prev = (st + 4) % 5;
@@ -1689,8 +1689,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var lineOut = 1 - SE(P(t, nx - .14, nx)), cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
     if (LAST.capR == null) { LAST.capR = getComputedStyle($('cap')).borderTopLeftRadius; $('capbg').style.borderRadius = LAST.capR; }
     [].forEach.call(LAST.capW || [], function(sp, q){ var w = Wd[+sp.dataset.j], k = E.out3(P(t, w.s, w.s + .28)), key = / (key|lead|alert)/.test(sp.className); if (!q) k0 = k;
-      sp.style.opacity = (k * lineOut).toFixed(3); sp.style.transform = 'translateY(' + ((key ? 13 : 10) * (1 - k)).toFixed(2) + 'px)'; edge = mix(edge, sp.offsetLeft + sp.offsetWidth + 16, E.out3(P(t, w.s - .02, w.s + .1))); });
-    edge = Math.min(cw0, mix(34, edge, lineOut));
+      sp.style.opacity = (k * lineOut).toFixed(3); sp.style.transform = 'translateY(' + ((key ? 13 : 10) * (1 - k)).toFixed(2) + 'px)'; edge = mix(edge, sp.offsetLeft + sp.offsetWidth + 16, E.out3(P(t, w.s - .16, w.s - .02))); });
+    edge = Math.min(cw0, edge);   /* the pill fades whole with its words, it never collapses under them (no ghost word beside it) */
     var cb = $('capbg'); cb.style.width = edge.toFixed(2) + 'px'; cb.style.height = $('cap').offsetHeight + 'px';
     cb.style.opacity = $('cap').style.opacity = html ? ((1 - P(t, ce - .3, ce)) * (lineOut < 1 ? lineOut : Math.min(1, 4 * k0))).toFixed(3) : 0;
     $('band').style.opacity = (P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3))).toFixed(3);
