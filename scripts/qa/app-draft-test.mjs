@@ -42,6 +42,15 @@ ok('the bar lists only waiting drafts, one tap opens the reel', /st && st\.k ===
 ok('the Draft step of a waiting reel is highlighted with the words, and a reel with no draft says so', /x\.k === 'draft' && it\.wf\.draft/.test(html) && /el\('em', null, 'Waiting on you'\)/.test(html) && /Draft: not yet/.test(html) && /\.wfs i\.you b/.test(html));
 ok('phone: the bar buttons are 44 px tall and the bar wraps (no fixed width)', /\.waitbar button\{[^}]*min-height:44px/.test(html) && !/\.waitbar\{[^}]*width:\d+px/.test(html));
 
+// CHECKLIST (client, 11 Dec 2026): composer, page, CLI
+const { draftCheckText } = new Function(html.slice(a, b) + '; return { draftCheckText };')();
+const ck = [{ id: 'd2-flicker', kind: 'fixed', text: 'x' }, { id: 'n14', kind: 'yesno', text: 'y' }, { id: 'popcorn', kind: 'choice', text: 'z', options: ['Rebuild', 'Skip Sunday'] }, { id: 'notes', kind: 'text', text: 'w' }, { id: 'unanswered', kind: 'yesno', text: 'v' }];
+const ct = draftCheckText('DRAFT showreel-x-y #2: Not yet: slower', ck, { 'd2-flicker': { a: 'Not fixed', d: 'still at 3 s' }, n14: { a: 'Yes', d: '' }, popcorn: { a: 'Skip Sunday' }, notes: { a: '', d: 'all fine' } });
+ok('the checklist text: line 1 is the reaction, then one CHECK line per answered item, details only when typed', ct === 'DRAFT showreel-x-y #2: Not yet: slower\nCHECK d2-flicker: Not fixed \u2014 still at 3 s\nCHECK n14: Yes\nCHECK popcorn: Skip Sunday\nCHECK notes: Note \u2014 all fine');
+ok('line 1 still matches the reaction regex', draftReacts([{ text: ct, created: 'x' }])['showreel-x-y']['2'].v === 'notyet' && draftReacts([{ text: draftCheckText('DRAFT showreel-x-y #3: Good', ck, {}), created: 'x' }])['showreel-x-y']['3'].v === 'good');
+ok('the text stays under the 2000-character Feedback limit', draftCheckText('DRAFT showreel-x-y #2: Good', Array.from({ length: 20 }, (_, i) => ({ id: 'i' + i, kind: 'yesno', text: 't' })), Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['i' + i, { a: 'Yes', d: 'x'.repeat(300) }]))).length <= 1990);
+ok('page: a draft with checks gets the checklist (rChecks), one Send, 48 px verdict buttons; without checks the old block stays', /d\.checks && d\.checks\.length\) \{ rChecks\(/.test(html) && /function rChecks\(/.test(html) && /\.dcsend\{[^}]*min-height:5\dpx/.test(html) && /\.dcv \.btn,\.dco \.btn\{[^}]*min-height:48px/.test(html) && /else \{ var row = el\('div', 'row'\), ok2 = el\('button', 'btn', 'Good'\)/.test(html));
+
 let DatabaseSync;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('APP DRAFT TEST: worker part skipped (no node:sqlite)'); console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0); }
 const { default: worker } = await import('../../src/worker.js');
@@ -98,4 +107,14 @@ await gr({ reel: 'showreel-t-one', n: 2, score: '61/78', verdict: 'Alive but the
 l = await (await get('/api/drafts?reel=showreel-t-one')).json();
 ok('the list carries the grade on its draft (three weaknesses at most), none on the other', l.drafts[0].grade.score === '61/78' && l.drafts[0].grade.weak.length === 3 && !l.drafts[1].grade);
 ok('the page shows the grade under the video', /d\.grade/.test(html) && /'Grade ' \+ d\.grade\.score/.test(html));
+
+// checks API: STAGE_KEY only, validated, returned with the draft; a draft without checks has none
+const ckp = async (b, h = { 'X-Stage-Key': 'test-key' }) => { const r = await worker.fetch(new Request('https://t/api/drafts/checks', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(b) }), env, ctx); return { s: r.status, j: await r.json().catch(() => ({})) }; };
+const good = [{ id: 'd2-flicker', kind: 'fixed', text: 'CLIENT D2: fix flickers' }, { id: 'popcorn', kind: 'choice', text: 'Rebuild?', options: ['Rebuild', 'Skip Sunday'] }, { id: 'notes', kind: 'text', text: 'Anything else?' }];
+ok('checks without the key are refused', (await ckp({ reel: 'showreel-t-one', n: 2, items: good }, {})).s === 401);
+ok('checks for a draft that is not there are refused', (await ckp({ reel: 'showreel-t-one', n: 9, items: good })).s === 404);
+ok('a bad kind, a duplicate id, a long text, a one-option choice and 21 items are refused', (await ckp({ reel: 'showreel-t-one', n: 2, items: [{ id: 'a', kind: 'radio', text: 't' }] })).s === 400 && (await ckp({ reel: 'showreel-t-one', n: 2, items: [good[0], good[0]] })).s === 400 && (await ckp({ reel: 'showreel-t-one', n: 2, items: [{ id: 'a', kind: 'text', text: 'x'.repeat(301) }] })).s === 400 && (await ckp({ reel: 'showreel-t-one', n: 2, items: [{ id: 'a', kind: 'choice', text: 't', options: ['one'] }] })).s === 400 && (await ckp({ reel: 'showreel-t-one', n: 2, items: Array.from({ length: 21 }, (_, i) => ({ id: 'i' + i, kind: 'yesno', text: 't' })) })).s === 400);
+ok('a valid checklist is stored', (await ckp({ reel: 'showreel-t-one', n: 2, items: good })).j.items === 3);
+l = await (await get('/api/drafts?reel=showreel-t-one')).json();
+ok('the list carries the checks on that draft only; a draft with none has no checks field', l.drafts[0].checks.length === 3 && l.drafts[0].checks[1].options[1] === 'Skip Sunday' && l.drafts[1].checks === undefined);
 console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0);
