@@ -41,3 +41,4 @@
 | 2026-12-11 | web | showreel-66-focus draft #2 | row layout (Tab key + 3 buttons), finger, ticks muted, 1 CI draft (PASS e23dda71, in the app) | about 3-4 more (estimate), about 27-29 in all |
 | 2026-12-11 | tech | showreel-tech-phone-tilt draft 6 | the owner chat's one pass, local preflight / ALIVE loops, 1 CI draft (PASS b97ba6f0, draft #2 in the app) | about 8 more, about 49 in all (estimate; get_session shows no cost field) | approved up to about $50 (owner chat 11 Dec) |
 | 2026-12-11 | web | showreel-66-focus draft #3 | client D2: draw-on elements, flicker hunt (local 30 fps captures), SOFTEN workaround, fonts and edges, 1 cancelled + 1 CI draft (PASS 62c8dfca, in the app) | about 10-12 more (estimate), about 38-41 in all |
+| 2026-12-11 | c3 | showreel-c3-last-step v6-v7 + draft #4 | critic v6/v7 fixes, two-leg gait (client D3), 3 CI drafts, 1 critic subagent (v5), local capture scans | session total 25.67 (get_session), past the 20 line set in the brief |
