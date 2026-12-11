@@ -320,5 +320,6 @@ CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a secon
 - Cables: the $4 one a plain matte jacket, the $40 one a visible woven braid (the irony); round shading and contact shadows as before.
 - Motion safety: the 2.6x -> 1.4x pull back runs 1.0 s (the plug's edge strobed at 0.6 s); the floor reflection rests in the close-ups; the "?" and the chip arrive once the NO LABEL framing has settled.
 - Local: PREFLIGHT-ALL PASS 7cca6a6b, flicker 3.0 / jump 2.9, B2 3.72, B4 min 59, H4 0.66 / H6 0.24, SAFE ZONE ok, OVERLAP none, BAND clear.
-PREFLIGHT-ALL: PASS 4a5e6a4d (showreel-tech-hdmi-price, 45 s)
 - Draft 15 (CI run 48736429696 @c4913c2): FAIL 7cca6a6b: FLICKER A-B-A 4.5 at 8.30 s (the 2.6x push-in in 0.7 s); all else PASS (H4 0.65, H6 0.24). Fix: the push-in runs 1.0 s.
+PREFLIGHT-ALL: PASS 30902307 (showreel-tech-hdmi-price, 45 s)
+- Draft 16 (CI run 48737864501 @8425edd): PASS 4a5e6a4d. Then the boot ribs were depth-sorted with the faces (they showed through the overmould at full size); draft 17 confirms.

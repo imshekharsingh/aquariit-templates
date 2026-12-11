@@ -1358,13 +1358,13 @@ var PF = (function(){
       if (capB) { var cb = B.map(function(p){ return [part.x1, p[0], p[1]]; }), Rb = cb.map(function(p){ return rot(p[0], p[1], p[2]); }); if (rot(1, 0, 0)[2] > 0) face(cb, mat); }
       if (capA) { var ca = A.map(function(p){ return [part.x0, p[0], p[1]]; }); if (rot(-1, 0, 0)[2] > 0) face(ca, mat); } }
     solid(PL.boot, 'boot', false, false); solid(PL.mould, 'mould', true, true); solid(PL.shell, 'shell', false, true);
-    F.sort(function(a, b){ return a.z - b.z; });
-    var out = F.map(function(f){ return f.d; }).join('');
-    // boot ribs: four rings around the taper
+    // boot ribs: the near half of five rings, sorted with the faces (the overmould covers them where it is in front)
     [7, 13, 19, 25, 31].forEach(function(x){ var f = x / 36, h = mix(7.2, 11.5, f), w = mix(7.2, 19, f), ring = oct(h + .25, w + .25, mix(2.6, 4, f));
       var pts = ring.map(function(p){ return rot(x, p[0], p[1]); }), seg = '';
-      for (var r0 = 0; r0 < pts.length; r0++) { var p0 = pts[r0], p1 = pts[(r0 + 1) % pts.length]; if (p0[2] + p1[2] > 0) seg += 'M ' + scr(p0) + ' L ' + scr(p1) + ' '; }
-      if (seg) out += '<path d="' + seg + '" fill="none" stroke="#050708" stroke-width=".9" stroke-linecap="round" opacity=".6"/>'; });   // only the near half of each rib
+      for (var r0 = 0; r0 < pts.length; r0++) { var p0 = pts[r0], p1 = pts[(r0 + 1) % pts.length]; if (p0[2] + p1[2] > 2 * rot(x, 0, 0)[2]) seg += 'M ' + scr(p0) + ' L ' + scr(p1) + ' '; }
+      if (seg) F.push({ z: rot(x, 0, w * 1.1)[2] + .01, d: '<path d="' + seg + '" fill="none" stroke="#050708" stroke-width=".9" stroke-linecap="round" opacity=".6"/>' }); });
+    F.sort(function(a, b){ return a.z - b.z; });
+    var out = F.map(function(f){ return f.d; }).join('');
     // the front: dark insert and the pin rows (visible only when the face turns to the camera)
     var fr = rot(1, 0, 0)[2];
     if (fr > .02) { var X = PL.shell.x1 + .05, ins = oct(5.6, 22.5, 0, 4.4).map(function(p){ return rot(X, p[0] - .6, p[1]); });
