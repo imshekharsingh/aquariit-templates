@@ -31,7 +31,7 @@ const g = wfBlocks(reels, '2026-12-11', [{ reel: 'showreel-65-w2', n: 1 }], { 's
 ok('rows by channel, by post date, today and later only', g.web.map((x) => x.r.title).join() === 'W1,W2' && g.tech.length === 1 && g.c3.map((x) => x.r.title).join() === 'C1');
 ok('the draft and its reaction reach the right reel only', g.web[1].wf.draft.v === 'good' && !g.web[0].wf.draft);
 ok('the date shows the weekday', wfDay('2026-12-11') === 'Fri 11 Dec' && wfDay('2026-12-13') === 'Sun 13 Dec');
-ok('page: the blocks sit at the top of Today, in the order Web, Tech, Turns Out', html.indexOf('id="wf-blocks"') > 0 && html.indexOf('id="wf-blocks"') < html.indexOf('id="needs"') && /\[\['web', 'Web', '@webin20sec'\], \['tech', 'Tech', '@techin20sec'\], \['c3', 'Turns Out', '@itturns.out'\]\]/.test(html));
+ok('page: the blocks sit at the top of Today (below the wait bar and the Questions for you, 11 Dec 2026: asks were buried under them), in the order Web, Tech, Turns Out', html.indexOf('id="wf-blocks"') > 0 && html.indexOf('id="needs"') < html.indexOf('id="wf-blocks"') && html.indexOf('id="wait-bar"') < html.indexOf('id="needs"') && /\[\['web', 'Web', '@webin20sec'\], \['tech', 'Tech', '@techin20sec'\], \['c3', 'Turns Out', '@itturns.out'\]\]/.test(html));
 ok('a tap on a row opens the reel page', /b\.addEventListener\('click', function\(\)\{ openReel\(it\.r\.name\); \}\)/.test(html));
 ok('phone: steps are eight equal cells that fit a 360 px screen (no horizontal scroll)', /\.wfs\{display:flex/.test(html) && /\.wfs i\{flex:1;min-width:0/.test(html));
 ok('the blocks redraw when journey, drafts or reactions load', /wfRender\(\); syncNeeds\(\); \}/.test(html) && /typeof wfRender === 'function'/.test(html));
