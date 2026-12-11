@@ -24,7 +24,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 /* the shop card: the page the button lives on */
 #card{left:38px;top:318px;width:464px;height:350px}
 /* client D4 (draft #4 Not yet): nothing appears whole: the card body grows out of the button (box set in seek), its parts draw on after it */
-#cbg{left:0;top:0;width:464px;height:350px;border-radius:34px;background:linear-gradient(180deg,#2a313c 0%,#20262f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 3px rgba(0,0,0,.45),0 24px 40px -8px rgba(0,0,0,.5)}
+#cbg{left:0;top:0;width:464px;height:350px;border-radius:34px;background:linear-gradient(180deg,#3d4655 0%,#313945 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07),0 2px 3px rgba(0,0,0,.45),0 24px 40px -8px rgba(0,0,0,.5)}
 #co{left:0;top:0;width:464px;height:350px;overflow:visible;pointer-events:none;z-index:3}
 #co rect{fill:none;stroke:#e3c8a3;stroke-width:1;vector-effect:non-scaling-stroke}
 #cshadow{left:58px;top:640px;width:424px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
@@ -49,7 +49,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 #q{left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:26px;background:#6a4136;box-shadow:0 2px 3px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font:800 34px/52px var(--f);color:#f2eee6;text-align:center;opacity:0;z-index:6}
 /* screen space */
 #lnk{left:0;top:0;width:540px;height:720px;pointer-events:none;overflow:visible;z-index:5}
-#code{left:38px;top:300px;width:464px;height:150px;border-radius:24px;background:linear-gradient(180deg,#272b34,#15181e);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55);overflow:hidden;opacity:0;z-index:6}
+#code{left:38px;top:300px;width:464px;height:150px;border-radius:24px;background:linear-gradient(180deg,#343a47,#242933);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 2px 3px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.55);overflow:hidden;opacity:0;z-index:6}
 #cd{left:26px;top:22px;font:500 28px/40px var(--m);white-space:pre;color:#f2eee6}
 #cd .d{color:#8a909a}#cd .k{color:#e6e1d8;border-radius:6px}#cd .r{color:#dca592}#cd .b{color:#8db9fa}
 #cs{left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:500 24px/1 var(--m);white-space:nowrap;opacity:0}
@@ -84,6 +84,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0c11;color:#f2e
 </head>
 <body>
 <div id="vp" class="a" data-fit="free">
+  <div id="subj" class="a" data-subject style="pointer-events:none;opacity:0"></div>
   <div id="gnd" class="a"></div><div id="pool" class="a"></div>
   <div id="world" class="a" data-fit="free">
     <div id="cshadow" class="a"></div>
@@ -1273,7 +1274,7 @@ var PF = (function(){
 /*finish:end*/
 
 // the finish layer's hero (rim on the shop card) and its dissolve list (the stage's own ids), as in the starter
-(function(){ var O = {"rim":"#cbg","soften":"#vp [id]"}, base = null;
+(function(){ var O = {"rim":"#cbg","rimOpts":{"alpha":.42},"soften":"#vp [id]"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t);
       // client D2 (flicker, 11 Dec): at the end of a dissolve PF.apply clears an inline opacity that equals its own last value; when the scene itself had just
@@ -1475,6 +1476,10 @@ var PF = (function(){
     // (draft #1 sent back) no chip folds: the code card holds over the card's top; the lower half belongs to the key and the row
     if (t >= A.loop) { cb = lerpB(cb, bs, .35 * IO(P(t, A.loop, A.loop + .3))); co = 1 - P(t, A.loop, A.loop + .28); }
     box($('code'), cb); $('code').style.opacity = co.toFixed(3);
+    // the recorded subject box (HARMONY H6 hero vs its ring, DEMO) is the card AND the code card, which is wider than the card
+    var sx0 = cpt[0], sy0 = cpt[1], sx1 = cpt[0] + 464 * c.z, sy1 = cpt[1] + 350 * c.z;
+    if (t >= A.grow + .3 && t < A.loop + .2) { sx0 = Math.min(sx0, CODE.x); sy0 = Math.min(sy0, CODE.y); sx1 = Math.max(sx1, CODE.x + CODE.w); }
+    var sj = $('subj'); sj.style.left = sx0.toFixed(1) + 'px'; sj.style.top = sy0.toFixed(1) + 'px'; sj.style.width = (sx1 - sx0).toFixed(1) + 'px'; sj.style.height = (sy1 - sy0).toFixed(1) + 'px';
     outl('o_code', CODE, t, A.grow - .1, .6, t >= A.loop ? P(t, A.loop, A.loop + .25) : 0);
     csc = cb.w / CODE.w; cd.style.transformOrigin = '0 0'; cd.style.transform = 'scale(' + csc.toFixed(4) + ')'; cd.style.left = (26 * csc).toFixed(2) + 'px'; cd.style.top = (22 * csc * (cb.h / (CODE.h * csc) > 1.2 ? 1 : 1)).toFixed(2) + 'px';
     var chipK = 1 - P(csc, .55, .7), codeK = P(csc, .75, .9);   // the chip label and the code never show together (overlap)   // at chip size the code is too small to read: the chip shows one big label instead
