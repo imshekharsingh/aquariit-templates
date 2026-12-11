@@ -2,11 +2,11 @@
 
 The reel card (studio-handover skill; design/client-gate.md):
 IDEA: Your phone knows which way is up because a 2 mm chip inside holds a tiny weight on springs; gravity slides it, plates sense the gap, the screen turns. Hero: the phone, then the chip and its mass on springs.
-STEP: scene built (owner chat OK 11 Dec with 3 fixes); Draft #1 dispatched.
+STEP: Draft #1 FAIL (PACE, EDGES, HARMONY, FLICKER); fixed; Draft #2 (the one retry) dispatched.
 NEXT: builder puts draft #1 in the app and tells the owner chat; then STOP until the client reacts.
-TRIED AND REJECTED: the weight sliding a few px with a sideways arrow (owner chat: too subtle; now the view turns with the phone, arrow straight down, a 30 % fall) | a reference photo beside the stills (Wikimedia 429; owner chat: skip, drawn MEMS is fine) | "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
+TRIED AND REJECTED: draft 1 (CI run 48748725010, FAIL 82c379c3): pauses 1.58 / 1.34 / 1.46 s (now about 1.0 s, reel 18.4 s), the tilted chip on the side borders (now a ground-colour fade on the side edges in close views), a teal board and a red-purple photo off the palette and a flat value range (now a navy board, an amber and blue sunset, brighter metal, darker edges; local H4 0.66, H6 0.38 with the subject box following the hero), the lid popping back at 17.8 s (now it swings shut) | the weight sliding a few px with a sideways arrow (owner chat: too subtle; now the view turns with the phone, arrow straight down, a 30 % fall) | a reference photo beside the stills (Wikimedia 429; owner chat: skip, drawn MEMS is fine) | "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
 ## CLIENT
-CURRENT DRAFT: #1
+CURRENT DRAFT: #2
 ## LOCKED
 - 1. Weekend test reel revived by the client on 11 Dec (week plan row Sat 12, lane 1 "what's inside"); budget about $25-45 (owner chat brief).
 - 2. Facts only from the sources below; no brand named on screen; the chip is a generic package, not a real part's marking.
@@ -14,7 +14,7 @@ CURRENT DRAFT: #1
 - 4. Owner chat fix 1: the key moment reads from one frame: the chip view turns with the phone, the gravity arrow points DOWN on screen, the weight falls about 25 % of its width, one side's springs stretch and the other's squash, the plate gaps close and light.
 - 5. Owner chat fix 2: the weight reads heavy: dark dense metal, a soft shadow under it, overshoot and settle when it moves.
 - 6. Owner chat fix 3: one continuous move phone -> glass -> chip -> springs (zoom and push, no hard cuts), and back out to the phone turning its picture on line 4.
-- 7. Voice af_heart speed 1.0, voice.at [0.3, 5.0, 10.3, 14.6] from the Voice check sample (lines 4.02 / 4.52 / 3.48 / 4.22 s); reel 20.3 s (tech 22 s test).
+- 7. Voice af_heart speed 1.0, voice.at [0.3, 4.43, 9.39, 13.23] (draft 1 PACE fix: pauses about 1.0 s); reel 18.4 s.
 
 ## Sources (facts on screen and in the voice)
 - Spring and proof mass, capacitive sensing of the gap between fixed and moving fingers: Analog Devices, "Dual Axis, Low g, Fully Integrated Accelerometers" (analog.com Analog Dialogue) and "Accelerometer and Gyroscopes Sensors: Operation, Sensing, and Applications"; Murata, "MEMS basic: accelerometer" (spring, proof mass, support structure).

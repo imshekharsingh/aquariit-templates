@@ -1,8 +1,8 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #1 in the app (CI Draft 3, run 48748237829, DRAFT: PASS dbdba385); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
-NEXT: owner chat grades draft #1, the client reacts (Good / Not yet), the owner chat starts the critic and dispatches the one render.
+STEP: owner chat graded draft #1 55/78 (11 Dec); its 3 fixes are prepared in the scene (not drafted); waiting for the client's reaction or the owner chat's call.
+NEXT: on the client's reaction (or OWNER CHAT CALL): fold any client note in with the 3 grade fixes, then ONE draft (#2 in the app), message, stop.
 TRIED AND REJECTED: voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages)
 ## CLIENT
 CURRENT DRAFT: #1
@@ -13,6 +13,9 @@ CURRENT DRAFT: #1
 - 4. Hero: three striped paper tubs (POP, invented) with hanging price tags $3 / $6.50 / $7 (example prices); the key moment (the crowd at the large, dashed outlines at the small, an arc, DECOY on the medium) reads from one frame (owner chat 11 Dec: "the tubs, prices and arc tell the story without sound").
 - 5. The queue is one clear row of people with small gaps; 2-3 hold a tub after the shift (owner chat 11 Dec fix).
 - 6. No percentages, no "always", no real cinema brand.
+- 7. GRADE D1 (owner chat, 55/78): the proof moment: at "it makes the large look cheap" the camera goes down to the crowd and the people are SEEN walking from the small to the large (a short walk with a bounce), 2-3 holding tubs.
+- 8. GRADE D1: people about 3x bigger (area) in the wide shots; one more framing change between 3 and 11 s (a push to the tags so $6.50 vs $7 and +50¢ read big).
+- 9. GRADE D1: ending: after the ticket, at least two people walk back to the small on "choose again"; the loop moves the tubs instead of fading them.
 
 ## SCOUT (builder, 11 Dec)
 - Week plan row Sat 12 (design/week-plan-2026-12-09.md). Topic not a repeat: no popcorn, decoy or "medium" reel in templates/showreels/captions.json or design/topic-bank.md (the old queue idea "price tags, charm vs round" is a different trick and was never posted).
@@ -50,3 +53,10 @@ Draft 3 (CI run 48748237829, branch claude/c3-popcorn-decoy-d3): DRAFT: PASS dbd
 3 fps sheet of the draft: review/c3/showreel-c3-popcorn-decoy.draft3-3fps.jpg; key stills (540 x 960 draft frames): draft3-key-0.5.jpg (the take), draft3-key-13.0.jpg (the shift).
 Builder's own read of the sheet (not a grade): the story reads on the frames in order; weakest: 0.7-2.3 s holds the close-up with only the tag swing and bulbs moving; the people are small (about 38 css px) in the wide framings; the loop fades the small and medium out (18.0 s) rather than moving them.
 postOn moved to 2026-12-13 (owner chat 11 Dec: last-step takes Sat 12).
+
+## Grade fixes prepared (builder, 11 Dec; owner chat: prepare, do not draft until the client's reaction)
+1. Proof moment: the camera moves from the wide DECOY framing down to the crowd (scale 0.92 -> 1.0, centre y 445 -> 452) on "decoy" + 0.25 s; three people WALK (1.0 s each, four steps with an 8 px bounce, 0.3 s stagger) from the small to the large on a low saffron path, dashed outlines stay at the small; two pick up a tub on arrival (three holding with the first taker). The four at the large span about 43 % of the width (the frame cannot go tighter: a tighter push puts the tags under the headline or the people under the caption).
+2. People 1.55x wider and taller (about 2.4x the area; 5 people now, one row with gaps); a drift toward the small while people step up (3.4-4.6 s) and a push in on the medium and large tags at "priced" (1.3x; $6.50 and $7 about 94 px, +50¢ chip 30 px type) with the small dimmed back during it; a soft dark band under the headline keeps the marquee rail off the type.
+3. Ending: two people walk back to the small on "choose again" (they fill their outlines); at the loop the ticket sinks into the counter, the medium slides back behind the large, the small sinks into the counter and the tags rise into the rail (no fades on tubs); the small rises out of the counter at 3.4 s the same way.
+Local: stills SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; fake-voice draft PARTIAL e4cfc1f6 (no FAIL; WARN LICENCE, FLICKER camera moves, N4). Known weak point: in the tags push the row of people sits low, partly behind the caption pill.
+LOCKED: 9 of 9 hold (locked 5, "one clear row with small gaps", holds at 5 people).

@@ -5527,8 +5527,8 @@
   "device": "phone",
   "aiLabel": false,
   "style": {
-   "lengthS": 20.3,
-   "wordsPerS": 2.4,
+   "lengthS": 18.4,
+   "wordsPerS": 2.8,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
@@ -5538,7 +5538,7 @@
    "source": "plan"
   },
   "cover": {
-   "t": 11.8,
+   "t": 10.8,
    "lines": [
     "Which way is up?",
     "A weight on springs."
