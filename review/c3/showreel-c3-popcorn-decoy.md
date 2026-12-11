@@ -1,11 +1,11 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #9 (Spruce and saffron again; PLAN D8 spotlight as a saffron cone from a lamp on the rail, lit floor, warm-lit people 1.3x, queue step, ruling C caption up top in line 4) dispatched as the ONE Draft (owner chat GO 11 Dec).
-NEXT: Draft #9 PASS -> in the app, message the owner chat, stop; the owner chat grades, the client reacts, critic, the one render.
+STEP: draft #9 in the app (CI run 48792679363, DRAFT: PASS 079f2a4a; Spruce and saffron, D8 spotlight, grade fixes 1-3, ruling C); STOPPED for the owner chat's grade and the client's reaction (11 Dec).
+NEXT: owner chat (session_01YGjqKJrjMBgCLrV8wBFRq4) grades draft #9; the client reacts; critic; the one render.
 TRIED AND REJECTED: a blank white card over the medium (owner chat draft #6: a drawn sign instead) | a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages) | red-striped tubs on the burgundy ground (the stripes sink into the ground; cream paper with gold stripes reads on burgundy, builder 11 Dec) | +50¢ pill centred between the medium and large (it covered DECOY on the medium; it sits on the large's side instead, builder draft #8) | people 1.5x in front of the counter (heads cover DECOY and POP, row loses its gaps) | caption crossing the walkers' shins at 12-15 s (owner chat: it would shrink locked 10, ground rule 0) | Burgundy theatre look (draft #8; the client 11 Dec 13:23 IST: "Go back to old colours")
 ## CLIENT
-CURRENT DRAFT: #8
+CURRENT DRAFT: #9
 - DRAFT #7 (2026-12-11 17:47 IST): Not yet: I can work with it for today, it should keep improving. One thing I see that your suggestion for any reels improvements are only sticking to what you have built, there's no thought of your own applied here. This means we are going to have hard time improving things from here
 - DRAFT #4 (2026-12-11): Not yet: Colour combination, unnecessary elements seem to fill the screen, not a cleaner and premium approach yet
 - DRAFT #5 (2026-12-11): Not yet: Not clean enough so finish is not right yet, what's with the hand so big. What's popcorn doing next to people?
@@ -39,6 +39,8 @@ Draft #8 (CI run 48788095485): DRAFT: PASS 7caf19e1; WARN LICENCE (no real media
 DRAFT #8 GRADE (owner chat): 64/81, gut 7/10, sent back: (1) the spotlight is the idea and barely shows after 3 s: a clear volumetric cone, dust, a bright pool, the swing the brightest moving thing at 11-14 s, people brighten as reached; (2) people about 1.5x on a lit floor that fills the lower half, warm-lit, not silhouettes; (3) HOLD LIFE 1.93 s at 4.3 s.
 PALETTE (client, 11 Dec 13:23 IST, app answer): "Go back to old colours": Spruce and saffron restored, qa.palette.look dropped; the D8 spotlight and fixes 1-3 kept (owner chat GO).
 RULING C (owner chat, 11 Dec): during the key line (sentence 4) the caption pill sits up top where the headline was (the line-4 headline steps aside), so the people at 1.3x stand with their feet clear and the caption never covers them at 12-15 s; locked 4, 5 and 10 hold.
+
+Draft #9 (CI run 48792679363): DRAFT: PASS 079f2a4a; WARN LICENCE, FLICKER (camera moves), SCRIPT, N4 (report only). Local: HARMONY PASS without a look band, ALIVE HOLD LIFE PASS 1.20 s.
 
 ## SCOUT (builder, 11 Dec)
 - Week plan row Sat 12 (design/week-plan-2026-12-09.md). Topic not a repeat: no popcorn, decoy or "medium" reel in templates/showreels/captions.json or design/topic-bank.md (the old queue idea "price tags, charm vs round" is a different trick and was never posted).
