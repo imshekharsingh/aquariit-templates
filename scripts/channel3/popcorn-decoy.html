@@ -1621,13 +1621,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   // ---------- people: 7, one row; each has a slot per phase (x), and a hop between phases ----------
   // slots: phase 0 (two tubs, small at 150, large at 390); phase 1 (three tubs, small 100, large 440)
   var PEOPLE = [   // a: start x, b: after the decoy (walked to the large), c: after "choose again" (walked back); hold: holds a tub after the walk
-    { a: 395, b: 342, c: 342, col: '#546b4f', hair: '#2a2320', hold: 1 },
+    { a: 395, b: 342, c: 342, col: '#66756c', hair: '#2a2320', hold: 1 },
     { a: 60, b: 100, c: 100, col: '#7f624c', hair: '#4a3426', hold: 0 },
-    { a: 124, b: 516, c: 124, col: '#83a5ae', hair: '#1d1a18', hold: 1 },
-    { a: 188, b: 458, c: 188, col: '#89a17c', hair: '#6b5442', hold: 0 },
-    { a: 252, b: 400, c: 400, col: '#a0775a', hair: '#2f2620', hold: 1 }
+    { a: 124, b: 516, c: 124, col: '#7c8a83', hair: '#1d1a18', hold: 1 },
+    { a: 188, b: 458, c: 188, col: '#5f6d66', hair: '#4a3a2e', hold: 0 },
+    { a: 252, b: 400, c: 400, col: '#73817a', hair: '#2f2620', hold: 1 }
   ];
-  var PS = 1.55;   // owner chat draft #1 grade: people about 3x bigger in area in the wide shots
+  var PS = 1.4;   // owner chat draft #1 grade: people about 3x bigger in area in the wide shots
   // ---------- voice anchors ----------
   function anchors(words){
     V = KM.voice(TEXT, .1, words); PH = V.phrases(3); KM.reset(DUR); PK.reset(DUR);
@@ -1642,26 +1642,23 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.back = A.choose - .05;                                // three hop back
     A.loop = DUR - .6;
     MOVES = [
-      [.6, 1.7, 393, 408, 1.3, 'inOut3'],                   // the taker lifts the large toward camera: a slow push in
       [2.35, 1.2, 290, 445, .92, 'inOut3'],                 // pull back to the counter
-      [3.3, 1.2, 250, 438, .98, 'inOut3'],          // drift toward the small as people step up to it
       [A.part - .2, 1.1, 290, 445, .92, 'inOut3'],          // wide for three tubs
       [A.priced - .1, .9, 355, 383, 1.3, 'inOut3'],         // in on the medium and large tags: $6.50 vs $7 and +50c read big (the small dims back)
       [A.s4 - .15, .8, 290, 445, .92, 'inOut3'],            // wide for DECOY
-      [A.decoy + .25, .9, 283, 466, .97, 'inOut3'],        // down to the crowd: the people walk from the small to the large
       [A.cover - .3, 1.0, 290, 445, .92, 'inOut3'],         // wide for the ticket and the walk back
       [A.loop, .6, 390, 400, 1.15, 'inOut3'] ];             // home: frame 0's close-up on the large
     var c = function(o){ KM.cue(o); }, S = DT.S;
     S.sting(0);
     c({ t: .06, k: 'swish', d: .3, g: .08, x: 400, r: .3 }); S.land(.55, 400, 0); c({ t: .58, k: 'rustle', d: .2, g: .07, x: 400 });   // the reach and the tub in hand
     S.whoosh(2.4, 270, .25);
-    PEOPLE.forEach(function(p, i){ if (i === 0) return; var t = enterT(i); for (var q = 0; q < 4; q++) c({ t: t + .1 + q * .22, k: 'click', g: .04, x: mix(0, p.a, (q + .5) / 4) }); c({ t: t + ENTER, k: 'blip', g: .07, p: DT.note(i), x: p.a, synth: true }); });
+    PEOPLE.forEach(function(p, i){ if (i <= 1) return; var t = enterT(i); for (var q = 0; q < 4; q++) c({ t: t + .1 + q * .22, k: 'click', g: .04, x: mix(0, p.a, (q + .5) / 4) }); c({ t: t + ENTER, k: 'blip', g: .07, p: DT.note(i), x: p.a, synth: true }); });
     c({ t: .02, k: 'move', d: .45, g: .1, x: 460, x2: 400 }); c({ t: .46, k: 'click', g: .08, x: 400 });   // the large slides onto the counter and settles
     [[.15, 400], [3.95, 150], [A.part + .65, 270]].forEach(function(f){ S.roll(f[0], .55, f[1], 6); });   // popcorn pops up as each tub fills
     S.land(A.small2 + .1, 150, 1); S.snap(A.enough + .1, 200, 3);
     S.drag(A.part, .7, 390, 270); S.land(A.part + .75, 270, 2);
     S.snap(A.priced + .35, 270, 1); c({ t: A.priced + .4, k: 'rustle', d: .3, g: .06, x: 270 });
-    DT.pencil.S.scratch(A.under + .1, .4, 360); S.land(A.under + .55, 360, 4);
+    
     S.stamp(A.decoy + .02, 270);
     [4, 3, 2].forEach(function(i, j){ var p = PEOPLE[i], h = hopT(i, 'b'); for (var q = 0; q < 4; q++) c({ t: h + .12 + q * .25, k: 'click', g: .045, x: mix(p.a, p.b, (q + .5) / 4) }); c({ t: h + WALK, k: 'blip', g: .08, p: DT.note(j + 3), x: p.b, synth: true }); });
     S.tint(A.cheap, 440);
@@ -1710,7 +1707,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<line x1="' + f1(cx) + '" y1="' + RAIL + '" x2="' + f1(cx) + '" y2="' + y + '" stroke="#c9b99a" stroke-width="2"/><circle cx="' + f1(cx) + '" cy="' + RAIL + '" r="3.2" fill="#c9b99a"/>';
     g += '<rect x="' + f1(cx - w / 2 + 2) + '" y="' + (y + 5) + '" width="' + w + '" height="' + h + '" rx="14" fill="#000" opacity=".32"/>';
     if (o.ring > .002) g += '<rect x="' + f1(cx - w / 2 - 6) + '" y="' + (y - 6) + '" width="' + (w + 12) + '" height="' + (h + 12) + '" rx="19" fill="none" stroke="' + o.rc + '" stroke-width="3" opacity="' + o.ring.toFixed(3) + '"/>';
-    g += '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + PILL + '"/><path d="M' + f1(cx - w / 2 + 14) + ' ' + (y + 1) + ' L' + f1(cx + w / 2 - 14) + ' ' + (y + 1) + '" stroke="#fff" stroke-width="1"/>';
+    g += '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + PILL + '"/>' + (o.lit > .002 ? '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="#efd59c" opacity="' + (.75 * Math.min(1, o.lit)).toFixed(3) + '"/>' : '') + '<path d="M' + f1(cx - w / 2 + 14) + ' ' + (y + 1) + ' L' + f1(cx + w / 2 - 14) + ' ' + (y + 1) + '" stroke="#fff" stroke-width="1"/>';
     g += '<text x="' + f1(cx) + '" y="' + (y + 21) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12.5" letter-spacing="2" fill="#56635f">' + size + '</text>';
     g += '<text x="' + f1(cx) + '" y="' + (y + 62) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="' + (price.length > 3 ? 37 : 43) + '" fill="' + INK + '" style="font-variant-numeric:tabular-nums">' + price + '</text>';
     return g + '</g>'; }
@@ -1749,58 +1746,59 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var X = tubX(t), h = DEFS;
     // the back wall: tall fabric panels with lit seams (a cinema lobby), behind everything
     var wall = '<rect x="-200" y="-200" width="940" height="' + (BASE + 200) + '" fill="#0f2223" opacity=".55"/>';
-    for (var wx = -170, wi = 0; wx <= 720; wx += 43, wi++) wall += '<rect x="' + wx + '" y="-200" width="' + (wi % 2 ? 2 : 3) + '" height="' + (BASE + 200) + '" fill="#05100f" opacity=".7"/><rect x="' + (wx + 3) + '" y="-200" width="1.5" height="' + (BASE + 200) + '" fill="#3c5856" opacity=".75"/>';
     wall += '<rect x="-200" y="' + (RAIL + 70) + '" width="940" height="2" fill="#05100f" opacity=".5"/>';
     h += wall;
     // the counter: a wood top with a lit edge, the dark front with panel seams, a brass rail for the tags with marquee bulbs
     h += '<rect x="-200" y="' + BASE + '" width="940" height="64" fill="url(#ctr)"/><line x1="-200" y1="' + (BASE + 1) + '" x2="740" y2="' + (BASE + 1) + '" stroke="' + SAFL + '" stroke-opacity=".55" stroke-width="2"/><rect x="-200" y="' + (BASE + 64) + '" width="940" height="260" fill="#0a1d1e" opacity=".6"/>';
     for (var cx2 = -160; cx2 <= 720; cx2 += 64) h += '<rect x="' + cx2 + '" y="' + (BASE + 8) + '" width="2.5" height="56" fill="#1f1712" opacity=".8"/><rect x="' + (cx2 + 2.5) + '" y="' + (BASE + 8) + '" width="1.2" height="56" fill="#8a6c50" opacity=".6"/>';
-    var bulbs = ''; for (var bx = -190, bi = 0; bx <= 730; bx += 30, bi++) { var bo = .55 + .35 * (.5 + .5 * Math.sin(t * 3 - bi * .9)); bulbs += '<circle cx="' + bx + '" cy="' + (RAIL - 9) + '" r="3.2" fill="#f6dcb4" opacity="' + bo.toFixed(3) + '"/><circle cx="' + bx + '" cy="' + (RAIL - 9) + '" r="1.4" fill="#fff8ea" opacity="' + bo.toFixed(3) + '"/>'; }
+    var bulbs = '';
     h += bulbs;
     h += '<line x1="-200" y1="' + RAIL + '" x2="740" y2="' + RAIL + '" stroke="#8d7a5a" stroke-width="3"/><line x1="-200" y1="' + (RAIL - 1) + '" x2="740" y2="' + (RAIL - 1) + '" stroke="' + SAFL + '" stroke-opacity=".5" stroke-width="1"/>';
-    var shift = P(t, A.shift, A.shift + 1.6), coverK = OUT(P(t, A.cover, A.cover + .55)), glow = IO(P(t, A.shift + .3, A.shift + 1.2)) * (1 - IO(P(t, A.cover + .2, A.cover + .8))) * (t < A.loop ? 1 : 0);
+    var shift = P(t, A.shift, A.shift + 1.6), coverK = OUT(P(t, A.cover, A.cover + .55)), glow = 0;
     var breathe = .5 + .5 * Math.sin(t * 2.2);
     // tags (rail): small, large always; medium drops from the rail on "priced"
     var dropK = BACK(P(t, A.priced, A.priced + .45), 1.4), mop = cl(P(t, A.priced - .05, A.priced + .15));
     var ringM = IO(P(t, A.decoy, A.decoy + .3)) * (1 - coverK), ringL = glow;
     var idle = function(i){ return 1.2 * Math.sin(t * 1.3 + i * 1.7); };
     var sk = OUT(P(t, 3.35, 4.05)) * (1 - IO(P(t, A.loop, A.loop + .45))), dimS = 1 - IO(P(t, A.priced - .45, A.priced - .1)) * (1 - IO(P(t, A.s4 + .62, A.s4 + .92))), sop = cl(sk * 3) * dimS;   // the small rises out of the counter (its tag drops from the rail) and sinks back for the loop
-    var ringS = OUT(P(t, A.small2, A.small2 + .35)) * (1 - IO(P(t, A.s3 - .2, A.s3 + .1)));
-    var tags = '<g transform="translate(0,' + f1(-70 * (1 - sk)) + ')">' + tag(X.s, 'SMALL', '$3', idle(0) + swing(t, 4.0, 5) + swing(t, A.enter + .3, 4) + swing(t, A.part, 5), { op: sop, ring: ringS, rc: CREAM }) + '</g>' + tag(X.l, 'LARGE', '$7', idle(2) + swing(t, .5, 9) + swing(t, A.part, 5) + swing(t, A.cheap, 3), { ring: ringL, rc: SAF });
+    var litL = OUT(P(t, .5, .85)) * (1 - IO(P(t, A.only, A.only + .3))) + OUT(P(t, A.shift + .9, A.shift + 1.25)) * (1 - IO(P(t, A.back + .3, A.back + .6)));
+    var litS = OUT(P(t, A.small2, A.small2 + .35)) * (1 - IO(P(t, A.shift + .2, A.shift + .5))) + OUT(P(t, A.back + .9, A.back + 1.25)) * (1 - IO(P(t, A.loop, A.loop + .3)));
+    var ringS = litS;
+    var tags = '<g transform="translate(0,' + f1(-70 * (1 - sk)) + ')">' + tag(X.s, 'SMALL', '$3', idle(0) + swing(t, 4.0, 5) + swing(t, A.enter + .3, 4) + swing(t, A.part, 5), { op: sop, ring: ringS, rc: SAF, lit: ringS }) + '</g>' + tag(X.l, 'LARGE', '$7', idle(2) + swing(t, .5, 9) + swing(t, A.part, 5) + swing(t, A.cheap, 3), { ring: litL, rc: SAF, lit: litL });
     var mup = IO(P(t, A.loop, A.loop + .45)); if (t >= A.priced - .05 && mup < .999) tags += '<g transform="translate(0,' + f1(-70 * (1 - dropK) - 70 * mup) + ')">' + tag(X.m, 'MEDIUM', '$6.50', idle(1) + swing(t, A.priced + .35, 8), { op: mop * (1 - mup), ring: ringM, rc: RED }) + '</g>';
-    var tick = BACK(P(t, A.enough, A.enough + .35), 1.8) * (1 - IO(P(t, A.s3 - .2, A.s3 + .1)));
+    var tick = 0 * BACK(P(t, A.enough, A.enough + .35), 1.8) * (1 - IO(P(t, A.s3 - .2, A.s3 + .1)));
     if (tick > .002) { var tx0 = X.s + 52, ty0 = TAGY - 2; tags += '<g transform="translate(' + f1(tx0) + ' ' + ty0 + ') scale(' + Math.max(0, tick).toFixed(3) + ')"><circle r="17" fill="#000" opacity=".3" cx="2" cy="3"/><circle r="17" fill="' + CREAM + '"/><path d="M-7 0 L-2 6 L8 -6" stroke="' + INK + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
     // the +50¢ bracket between the medium and large tags, drawn on "under"
-    var bk = OUT(P(t, A.under + .1, A.under + .5)) * (1 - IO(P(t, A.s4 - .1, A.s4 + .2)));
+    var bk = 0 * OUT(P(t, A.under + .1, A.under + .5)) * (1 - IO(P(t, A.s4 - .1, A.s4 + .2)));
     if (bk > .002) { tags += '<!--BK-->'; var y0 = TAGY + 92, xa = X.m + 10, xb = xa + (X.l - 10 - xa) * bk; tags += '<path d="M' + f1(xa) + ' ' + (y0 - 8) + ' L' + f1(xa) + ' ' + y0 + ' L' + f1(xb) + ' ' + y0 + (bk > .98 ? ' L' + f1(xb) + ' ' + (y0 - 8) : '') + '" stroke="' + SAF + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
       '<g opacity="' + cl(bk * 2 - 1).toFixed(3) + '"><rect x="' + f1((X.m + X.l) / 2 - 62) + '" y="' + (y0 + 8) + '" width="124" height="52" rx="26" fill="#0f1e1d" stroke="' + SAF + '" stroke-width="2.4"/><text x="' + f1((X.m + X.l) / 2) + '" y="' + (y0 + 44) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="30" fill="' + SAF + '">+50¢</text></g>'; }
     // tubs: the medium sits behind the large until it slides out
     var lift = 6 * IO(P(t, A.shift + .3, A.shift + 1.0)) * (1 - coverK) + (glow > .5 ? 1.5 * breathe : 0);
-    var pk = function(id, x, t0){ var k = t - t0; if (k < 0 || k > .9) return ''; var y = -48 * Math.sin(Math.PI * Math.min(1, k / .7)); return '<g transform="translate(' + f1(x) + ',' + f1(y - 8) + ') rotate(' + Math.round(k * 400) + ')" opacity="' + (k > .7 ? 1 - (k - .7) / .2 : 1).toFixed(3) + '"><circle r="5.5" fill="url(#kern)"/><circle cx="3.5" cy="-2" r="4" fill="url(#kern)"/></g>'; };
+    var pk = function(){ return ''; }, pk0 = function(id, x, t0){ var k = t - t0; if (k < 0 || k > .9) return ''; var y = -48 * Math.sin(Math.PI * Math.min(1, k / .7)); return '<g transform="translate(' + f1(x) + ',' + f1(y - 8) + ') rotate(' + Math.round(k * 400) + ')" opacity="' + (k > .7 ? 1 - (k - .7) / .2 : 1).toFixed(3) + '"><circle r="5.5" fill="url(#kern)"/><circle cx="3.5" cy="-2" r="4" fill="url(#kern)"/></g>'; };
     var fillK = function(t0, d){ var k = P(t, t0, t0 + (d || .7)); return k <= 0 ? .3 : .3 + .7 * BACK(k, 2.2); };
     var settleK = function(t0){ var k = t - t0; return k <= 0 ? 0 : -5 * Math.sin(k * 16) * Math.exp(-k * 6); };
-    var idlePops = function(id, W, from){ var per = 1.9, off = from + .4 + id * .63; if (t < off) return ''; var n = Math.floor((t - off) / per), t0 = off + n * per; return pk(id, (rnd(id * 31 + n) - .5) * W * .5, t0); };
+    var idlePops = function(){ return ''; }, idlePops0 = function(id, W, from){ var per = 1.9, off = from + .4 + id * .63; if (t < off) return ''; var n = Math.floor((t - off) / per), t0 = off + n * per; return pk(id, (rnd(id * 31 + n) - .5) * W * .5, t0); };
     var tubs = '';
-    [[.95, 352, 1], [1.25, 438, 2], [1.6, 366, 3], [1.95, 428, 4]].forEach(function(k){ var u = t - k[0]; if (u < 0 || t > 3.6) return; var fy = 520, ly = BASE - 4, dur = .45, y2, xx = k[1] + (k[1] - 395) * .25 * Math.min(1, u / 1.2);
+    if (0) [[.95, 352, 1], [1.25, 438, 2], [1.6, 366, 3], [1.95, 428, 4]].forEach(function(k){ var u = t - k[0]; if (u < 0 || t > 3.6) return; var fy = 520, ly = BASE - 4, dur = .45, y2, xx = k[1] + (k[1] - 395) * .25 * Math.min(1, u / 1.2);
       if (u < dur) y2 = fy + (ly - fy) * (u / dur) * (u / dur); else { var b = u - dur; y2 = ly - 18 * Math.abs(Math.sin(b * 7)) * Math.exp(-b * 5); }
       tubs += '<g transform="translate(' + f1(xx) + ',' + f1(y2) + ') rotate(' + Math.round(u * 300 + k[2] * 40) + ')" opacity="' + (1 - IO(P(t, 3.0, 3.6))).toFixed(3) + '"><circle r="5" fill="url(#kern)"/><circle cx="3.2" cy="-2" r="3.6" fill="url(#kern)"/></g>'; });
     var band = ringM > .002 ? '<g opacity="' + Math.min(1, ringM * 1.3).toFixed(3) + '"><rect x="' + f1(X.m - 48) + '" y="' + f1(BASE - 170 * .5 - 14 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" width="96" height="38" rx="19" fill="' + RED + '"/><text x="' + f1(X.m) + '" y="' + f1(BASE - 170 * .5 + 10 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="2" fill="' + PILL + '">DECOY</text></g>' : '';
     if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
     if (sk > .002 && dimS > .002) tubs += '<g opacity="' + dimS.toFixed(3) + '" clip-path="url(#ctc)"><g transform="translate(0,' + f1(160 * (1 - sk)) + ')">' + tub(1, X.s, 112 + 8 * (1 - IO(P(t, A.part, A.part + .8))), 134, { t: t, settle: settleK(4.05), fill: fillK(3.9, .7), pop: pk(1, 10, 4.3) + pk(1, 8, A.enough + .1) + pk(1, -16, A.back + .6) + idlePops(1, 112, 4.6) }) + '</g></g>';
-    var lin = OUT(P(t, 0, .45)), liftT = IO(P(t, .6, 2.0)) * (1 - IO(P(t, 2.35, 3.0))), lsc = 1 + .12 * liftT, lxx = X.l + 26 * (1 - lin); TAKE = { x: lxx, lift: 48 * liftT, sc: lsc };
+    var lin = OUT(P(t, 0, .45)), liftT = 0, lsc = 1 + .12 * liftT, lxx = X.l + 26 * (1 - lin); TAKE = { x: lxx, lift: 48 * liftT, sc: lsc };
     tubs += '<g transform="translate(' + f1(lxx) + ' ' + BASE + ') scale(' + lsc.toFixed(3) + ') translate(' + f1(-lxx) + ' ' + (-BASE) + ')">' + tub(3, lxx, 156, 186, { t: t, lift: lift + 48 * liftT, settle: settleK(.45) + settleK(3.0), fill: fillK(-.25, .8), glow: glow, pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) }) + '</g>';
     // the ticket covers the medium on "cover"
     var tk = '';
     var ck = coverK * (1 - IO(P(t, A.loop, A.loop + .4))); if (ck > .002) { var tx = X.m, ty = mix(BASE + 120, BASE - 92, ck), r = -3 + 3 * (1 - ck);
       tk = '<clipPath id="tkc"><rect x="-200" y="-200" width="940" height="' + (BASE + 200 + 4) + '"/></clipPath><g clip-path="url(#tkc)"><g transform="translate(' + f1(tx) + ',' + f1(ty) + ') rotate(' + r.toFixed(2) + ')"><rect x="-80" y="-98" width="166" height="200" rx="10" fill="#000" opacity=".35" transform="translate(5,7)"/>' +
         '<path d="M-80,-98 H80 a8,8 0 0 1 0,16 V86 a8,8 0 0 1 0,16 H-80 a8,8 0 0 1 0,-16 V-82 a8,8 0 0 1 0,-16Z" fill="url(#tkt)"/><line x1="-64" y1="56" x2="64" y2="56" stroke="#b9ad94" stroke-width="2" stroke-dasharray="4 5"/>' +
-        '<text x="0" y="-38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="3" fill="#56635f">ADMIT</text><text x="0" y="12" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="52" fill="' + SAFD + '">one</text>' +
-        '<text x="0" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13" letter-spacing="2" fill="#56635f">SNACK BAR</text></g></g>'; }
+        '</g></g>'; }
     // people: enter (phase a), hop to b, hop back to c; outlines where someone left
     var ppl = '', gh = '', y = 600, sc = function(x, sz, inner){ return '<g transform="translate(' + f1(x) + ' ' + (y + 100) + ') scale(' + sz.toFixed(3) + ') translate(' + f1(-x) + ' ' + (-y - 100) + ')">' + inner + '</g>'; };
     var partK = IO(P(t, A.part, A.part + .8));
-    PEOPLE.forEach(function(p, i){ var x, yy = y, hold = 0, ke = i === 0 ? 1 : P(t, enterT(i), enterT(i) + ENTER), enter = ke > 0 ? 1 : 0, ent = 0;
+    PEOPLE.forEach(function(p, i){ if (i === 1) return; var x, yy = y, hold = 0, ke = i === 0 ? 1 : P(t, enterT(i), enterT(i) + ENTER), enter = ke > 0 ? 1 : 0, ent = 0;
       x = i <= 1 ? mix(p.a, p.b, partK) : p.a; yy = y + 1.6 * Math.sin(t * 1.5 + i * 1.3); x += 1.4 * Math.sin(t * .9 + i * 2.1);   // weight shifts in the holds
+      if (i === 0 && t < .8) { var k0 = P(t, -.25, .8); x = mix(470, 395, IO(k0)); yy = y - 5 * Math.abs(Math.sin(Math.PI * k0 * 4)); st = k0 < 1 ? k0 : null; }
       if (i > 0 && ke < 1) { x = mix(-70, p.a, IO(ke)); yy = y - 5 * Math.abs(Math.sin(Math.PI * ke * 4)); st = ke; }   // walks in from the left, four steps
       var hb = hopT(i, 'b'), hc = hopT(i, 'c'), walks = i >= 2, kb = walks ? P(t, hb, hb + WALK) : 0, kc = walks && p.c !== p.b ? P(t, hc, hc + WALK * .9) : 0;
       var step = function(k){ return -5 * Math.abs(Math.sin(Math.PI * k * 4)); }, st = null;   // four steps, a little bounce each
@@ -1808,18 +1806,18 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       if (kc > 0) { x = mix(p.b, p.c, IO(kc)); yy = y + step(kc); if (kc < 1) st = kc; }
       // outlines: a dashed outline stays where someone left the small, until they come back (or the loop)
       var go = Math.min(1, kb * 2) * (1 - cl(kc * 3 - 2)) * (1 - IO(P(t, A.loop, A.loop + .3)));
-      if (walks && kb > 0 && go > .002) gh += sc(p.a, PS, person(p.a, y, p, 0, go));
+      if (0 && walks && kb > 0 && go > .002) gh += sc(p.a, PS, person(p.a, y, p, 0, go));
       // the path: a low saffron arc behind each walker, fading as they arrive
-      [[kb, p.a, p.b], [kc, p.b, p.c]].forEach(function(w){ var k = w[0]; if (!walks || k <= .02 || k >= 1) return; var pts = [];
+      [[kb, p.a, p.b], [kc, p.b, p.c]].forEach(function(w){ var k = w[0]; if (1 || !walks || k <= .02 || k >= 1) return; var pts = [];
         for (var q = 0; q <= 14; q++) { var u = q / 14 * k; pts.push(f1(mix(w[1], w[2], IO(u))) + ',' + f1(y + 66 - 26 * Math.sin(Math.PI * u))); }
         ppl += '<polyline points="' + pts.join(' ').replace(/,([0-9.]+)/g, function(m, v){ return ',' + f1(+v + 38); }) + '" stroke="' + SAF + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="' + (.85 * (1 - cl((k - .75) / .25))).toFixed(3) + '"/>'; });
       // holding a tub: person 0 from frame 0; walkers 4 and 2 pick one up on arriving at the large; 2 puts it down on the walk back
-      if (i === 0) hold = 0; else if (p.hold && kb >= 1) hold = OUT(P(t, hb + WALK, hb + WALK + .35)) * (kc > 0 ? 1 - cl(kc * 3) : 1);
+      if (i === 0) hold = 0; else if (0 && p.hold && kb >= 1) hold = OUT(P(t, hb + WALK, hb + WALK + .35)) * (kc > 0 ? 1 - cl(kc * 3) : 1);
       if (t >= A.loop) { var lk = IO(P(t, A.loop, A.loop + .5)); if (i === 0) { x = mix(x, 395, lk); hold = 1; } }
       if (i > 0 && t >= A.loop) enter *= 1 - IO(P(t, A.loop, A.loop + .35));
       var fsc = PS * (i === 0 ? mix(1.25, 1, IO(P(t, 2.35, 3.45))) : 1); if (i === 0 && t >= A.loop) fsc = PS * mix(1, 1.25, IO(P(t, A.loop, A.loop + .55)));   // frame 0: the taker stands closer to camera
       var armsTaker = '';
-      if (i === 0) { var gr = OUT(P(t, .15, .5)) * (1 - OUT(P(t, 3.0, 3.3))) * (t < A.loop ? 1 : 0);
+      if (i === 0) { var gr = 0;
         if (gr > .002) { var gy = BASE - TAKE.lift - (186 * .62) * TAKE.sc, half = (58 + 20 * .62) * TAKE.sc, shy = y + 100 - 74 * fsc, shx = 14 * fsc;
           [-1, 1].forEach(function(sd){ var ex = TAKE.x + sd * half, sx = x + sd * shx, ey = mix(shy + 30, gy, gr), hx = mix(sx, ex, gr);
             armsTaker += '<path d="M' + f1(sx) + ',' + f1(shy) + ' Q' + f1(sx + sd * 10) + ',' + f1((shy + ey) / 2) + ' ' + f1(hx) + ',' + f1(ey) + '" stroke="' + p.col + '" stroke-width="' + f1(8 * fsc / 1.55) + '" stroke-linecap="round" fill="none"/>' + (gr > .5 ? mitten(hx, ey, sd, fsc * .62) : ''); });
@@ -1841,7 +1839,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function motes(t, c){ var s = ''; for (var m = 0; m < 8; m++) { var y0 = 330 + rnd(m + 300) * 300, x0 = 20 + rnd(m + 400) * 500, yy = y0 - 7 * t, xx = x0 + 6 * Math.sin(t * .5 + m) - (c[0] - 270) * .9 * c[2];
       yy = ((yy - 300) % 300 + 300) % 300 + 300; s += '<circle cx="' + f1(xx) + '" cy="' + f1(yy - (c[1] - 480) * .9 * c[2]) + '" r="' + f1(1.1 + rnd(m + 500)) + '" fill="' + WARM + '" opacity="' + (.16 + .07 * Math.sin(t + m)).toFixed(3) + '"/>'; }
     s = '<defs><linearGradient id="tscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071718" stop-opacity=".8"/><stop offset=".72" stop-color="#071718" stop-opacity=".62"/><stop offset="1" stop-color="#071718" stop-opacity="0"/></linearGradient></defs><rect x="0" y="0" width="540" height="272" fill="url(#tscr)"/>' + s;
-    $('motes').innerHTML = s; }
+    // the cinema's side curtains (screen space): two slim velvet drapes in the ground's own spruce, a few deep folds, a slow sway
+    var cur = '<defs><linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#0b1c1d"/><stop offset=".45" stop-color="#2c4745"/><stop offset=".7" stop-color="#1a3031"/><stop offset="1" stop-color="#081415"/></linearGradient></defs>';
+    [[0, 1], [540, -1]].forEach(function(c){ for (var f = 0; f < 3; f++) { var w0 = 8, x0 = c[0] + c[1] * (f * w0 - 2) - (c[1] < 0 ? w0 : 0), sw = 1.2 * Math.sin(t * .8 + f);
+      cur += '<path d="M' + f1(x0) + ',-10 L' + f1(x0 + w0) + ',-10 L' + f1(x0 + w0 + sw) + ',970 L' + f1(x0 + sw) + ',970 Z" fill="url(#fold)"/>'; }
+      cur += '<rect x="' + (c[1] > 0 ? 24 : 512) + '" y="-10" width="4" height="980" fill="#000" opacity=".25"/>'; });
+    $('motes').innerHTML = s + cur; }
   var CAM = [390, 400, 1.15];
   function seek(t){
     t = Math.max(0, Math.min(DUR, t)); var c = cam(t); CAM = c; var w = $('world'); w.style.transformOrigin = '0 0';
