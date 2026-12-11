@@ -3,8 +3,8 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: stopped after 3 drafts, all FAIL (draft 3 run 48752584280: PACE 2.74 words/s overall, BULK 2.5-3.5 s; N14 +7.7 dB). Nothing is in the app. No draft 4 (owner chat).
-NEXT: owner chat: hold or a new plan for Sat 12 Dec (see "After draft 3")
+STEP: draft 4 (owner chat brief: one draft only) being built on claude/web-66-focus-d6: fingertip darkened (BULK 0 px locally), N14 soft cues restored and loud impacts compressed, alive entrances and edge light done; 43-word script timed on the real voice, waiting for the owner chat's OK on line 2's wording and "Now" on line 5. Nothing in the app yet.
+NEXT: builder: on the owner chat's OK, set the script and voice.at, ONE draft into the app, stop.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
@@ -17,6 +17,13 @@ CURRENT DRAFT: #1
 - 6. Cause, travel, reaction on every line (ground rule 3); the direction card's table.
 - 7. The last frame equals frame 0 (loop).
 - 8. Nothing flying passes over text (point 21); every label 18 css px+ (36 px at 1080).
+
+## Draft 4 prep (builder session_01AYvWRkge5XRepJmyzqZ2Qv, 11 Dec)
+- Voice check runs 48754040490 and 48754463864, alone, speed 1.0: "Tap any button, and a ring sticks around it." 2.70 s 3.33 w/s | "The ring shows when the button has focus, and taps give focus." 3.64 s 3.30 | "Delete the ring, and keyboard users get lost." 2.75 s 2.91 | "Change focus to focus visible." 2.06 s 2.43 | "Taps stay clean, and Tab gets the ring." 2.56 s 3.12 (4.40 in draft 3's mix) | "Now taps stay clean, and Tab gets the ring." 2.86 s 3.15 (3.95 in draft 2). All words heard right.
+- Plan: 43 words, pauses 1.15 / 1.15 / 1.15 and a 1.45 payoff, voice.at 0.4 / 3.79 / 8.29 / 11.61 / 14.42, about 2.58 w/s overall (2.5 needs about 40 words).
+- N14: the lab compares the median of ALL hits (voice syllables included) with the mix median, so cutting every cue dropped the soft hits from the count; soft cues back at full level, cues over g .25 compressed (.25 + 0.3 x the excess).
+- BULK: finger gradients darkened (V under .7), nail highlight .45, button top stop #eed6b2 and its sheen .18; local 270x480 frames every 0.25 s: 0 px near-white (0 px even at V .76).
+- Alive defaults: the finger travels in from the frame edge and out (no fade); the "?" grows out of the Tab key and shrinks into its stop; the meter slides out from under the card; edge light lifts on each object's word over a slow periodic breath. Local stills: all ok, FLOW continuity 84 % (was 78 %).
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
