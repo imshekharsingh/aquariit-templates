@@ -157,3 +157,4 @@ WAIVER ASK (critic's ruling, for the owner chat to grant; none is granted by thi
 FOR THE OWNER CHAT: the client's Good stands; the weakest moment I see is 10.2-11.3 s, a near-still after "lost." with only the cursor blinking, under the 1.2 s rule, not a blocker.
 REVIEWER STILLS: SIGNED session_01AYvWRgh1Z5mykoJ1UkgLFR 2026-12-11
 REVIEWER DRAFT: SIGNED session_01AYvWRgh1Z5mykoJ1UkgLFR 2026-12-11
+PREFLIGHT-ALL: PASS d460a107 (showreel-66-focus, 28 s)
