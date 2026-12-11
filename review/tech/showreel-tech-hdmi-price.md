@@ -215,7 +215,6 @@ Bars: B1 FAIL, B2 PASS 3.86, B3 FAIL, B4 PASS (luma min 47.9, H4 0.64, H6 0.25),
 - 5 the card grows solid out of the $4 tag's leader point (scale 0.3 -> 1.35 with overshoot), its top 34 px under TESTED. 6 the chip, "?" and NO LABEL leave before "Scan" (one idea per beat).
 - Owner chat story points: the $4 cable brightens on "the certified one" with a 3.5 px leader; the $40 cable and tag dim on "has passed official tests"; a second headline "4K · 120 Hz: PROVEN." on "four K" (same no-stacking swap); the card shrinks on "four" (nit a).
 - Plugs close-up framing raised (1.4 at y 515) so the caption never sits on the lower cable; a commented-out line that had disabled the headline letters' rise since Draft 9 restored.
-PREFLIGHT-ALL: PASS 2554f849 (showreel-tech-hdmi-price, 44 s)
 - DRAFT 12 (CI run 48724931648 @7111a07): FAIL b88e1de7: FLICKER jump 7.3 at 14.10 s (the filtered $40 tag stuttered as it began to drop). HARMONY H4 0.64 / H6 0.24; all else PASS.
 - DRAFT 13 (CI run 48726229501 @eafcc51): PASS 2554f849: PACE pauses 1.14 / 1.50, ENDING 1.4 s, LOUD -13.9 LUFS / -2.4 dBTP, HARMONY H4 0.64 / H6 0.24, FLICKER, EDGES, POP PASS.
   On the CI file: B2 1 s diff min 3.75, B4 luma min 59.4 (median 73.1), band under the caption (y 83-95 %) luma 68-69; the "?" never enters the caption band (checked at 9.4-9.85 s at full size).
@@ -301,3 +300,12 @@ UPGRADES: HIGH: covered by fixes 1-3 (no other HIGH). MED: keep a small $4 / $40
 ENHANCE: on "the certified one" (6.1 s) let the $4 price tag itself flash the green tick, not only the leader, so the twist (the cheap one is the proven one) lands at 270 px.
 Hand-off to the Producer: NOT READY on v2. The client is most likely to react to the caption cutting through "$40" at 4.4 s.
 CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a second at 3.9-4.9 s, the cable touches the headline at 4.2 s, and the dropped tag sits on the last caption at 14.8-15.6 s. Detail: points 12, 21, 27, 35, 36, 62; fix list above (5 items, all Motion designer); LOCKED 6 of 6 hold.
+PREFLIGHT-ALL: PASS 0a9083ed (showreel-tech-hdmi-price, 43 s)
+
+## DRAFT 14 fixes (critic on the final, render 48727294395: NOT READY; owner chat GO 11 Dec, render 3 on the client's yes)
+- 1/2 tags close-up 1.45x (was 1.8x), anchored higher: the $40 tag ends 24 css px (48 px at 1080) above the caption plate; the $4 coil sits 24+ css px under the headline.
+- 3 the dropped $40 tag lands right of the caption (x 330-428 css) and above its band (bottom 660 < 666).
+- 4 the tags and EXAMPLE PRICES fade out for the NO LABEL close-up and fade back once the Scan push has settled: never cut by the left edge.
+- 5 the plug tips' contact slots ride out with the plug (gu^3, was gu^6): no plain grey shells at the loop or the start.
+- 6 (owner chat, cold read) the leader is 6 px; the corner tile carries a "$4" badge from "four K"; the 4K chip reads "$4 4K · 120 Hz ✓" through the close-ups: the $4 cable is named as the certified one at every moment from 6 s to the scan.
+- Local: PREFLIGHT-ALL PASS 0a9083ed, flicker 2.2 / jump 2.9, B2 3.63, B4 min 59, H4 0.64 / H6 0.25, SAFE ZONE ok, OVERLAP none, BAND clear.
