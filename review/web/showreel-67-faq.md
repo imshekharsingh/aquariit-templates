@@ -1,5 +1,7 @@
 # Review: showreel-67-faq (web, postOn 2026-12-13 postAt 14:00 IST (weekend test, client 11 Dec), hidden until the client's Good and CRITIC: READY)
 
+WAIVED: HUE (owner chat session_01AYvWRhykdyMDYDGccKVe5a, 11 Dec: same reason as 66-focus; the locked web floor (W-F) sets a sand hero, so the main hue repeats; this reel's own accent, the focus-blue tags and pulse with terracotta on the fault, must carry it. HARMONY must still pass.)
+
 IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with five sand question rows.
 STEP: building draft #1 (builder session_01AYvWRkMqVdp1wiW43RxUTt); waiting for the owner chat's rulings (HUE waiver, calm LEGACY, pixel CALM) before the one draft.
 NEXT: one Draft into the app, then stop for the owner chat's grade.
@@ -22,7 +24,7 @@ TIMING (Voice check runs 48762224786, 48762731418, alone, speed 1.0): "Each answ
 SCRIPT: TIMED 11 Dec, 39 words; voice.at 0.4 / 3.45 / 6.5 / 9.9 / 13.45 (pauses planned about 1.05 / 1.05 / 1.45 payoff / 1.05 at a 0.85 draft read); about 2.5 w/s overall; last word about 1.9 s before the 18.2 s end; protected: stays, place, name, closes, JavaScript (last word).
 
 ## Builder notes (11 Dec)
-- Facts: MDN <details> page (read 11 Dec): "give multiple <details> elements the same name value to group them. Only one of the grouped <details> elements can be open at a time; opening one will cause another to close"; "This allows developers to easily create UI features such as accordions without scripting". Browser versions for the name attribute: NOT checked (the compat-data hosts are blocked in this session); the post text carries SUPPORT_TO_CHECK.
+- Facts: MDN <details> page (read 11 Dec): "give multiple <details> elements the same name value to group them. Only one of the grouped <details> elements can be open at a time; opening one will cause another to close"; "This allows developers to easily create UI features such as accordions without scripting". Browser versions for the name attribute: NOT confirmed (the compat-data hosts are blocked here, and installing the compat-data package from npm was refused in this session), so no version numbers on screen or in the post text (owner chat ruling 4, 11 Dec).
 - Topic not done before (captions.json, topic-bank: no details / accordion reel; the 8 Nov details-format sample used grid-template-rows, not name).
 - Local: stills ok (EMPTY none, STATIC none, SUBJECT FILL 56 %, HOOK BUG 0.05 / 1.65 s ok, SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear, FLOW cuts 0, dead runs none, continuity 100 %, ELEMENT SOUND 100 %); PK_PROBLEMS empty (alive checks included); preflight-all: TEXT CLEAR ok; HUE FAIL (sand hero, as 65/66), OQA CALM FAIL mean 5.7 % (median 3.0 %).
 

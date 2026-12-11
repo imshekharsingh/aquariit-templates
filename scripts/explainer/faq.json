@@ -71,7 +71,7 @@
    ]
   }
  },
- "caption": "Why do all the FAQ answers stay open? 📂 Open one answer, then another, and every one stays open. The page grows until the question you wanted is pushed out of sight.\n\nThe fix is one attribute. Give every <details> on the page the same name:\n\n<details name=\"faq\">\n  <summary>Can I return it?</summary>\n  Yes, free for 60 days.\n</details>\n\nThe browser groups them, so only one can be open at a time: opening one closes the other. No JavaScript (MDN).\n\nSupport: SUPPORT_TO_CHECK\n\n💾 Save this for your next help page, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
+ "caption": "Why do all the FAQ answers stay open? 📂 Open one answer, then another, and every one stays open. The page grows until the question you wanted is pushed out of sight.\n\nThe fix is one attribute. Give every <details> on the page the same name:\n\n<details name=\"faq\">\n  <summary>Can I return it?</summary>\n  Yes, free for 60 days.\n</details>\n\nThe browser groups them, so only one can be open at a time: opening one closes the other. No JavaScript (MDN).\n\n💾 Save this for your next help page, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
  "keywords": [
   "details name attribute",
   "exclusive accordion",
@@ -152,13 +152,8 @@
   ],
   "moves": [
    [
-    3.6,
-    4.4,
-    "camera"
-   ],
-   [
-    6.25,
-    7.05,
+    2.5500000000000003,
+    3.25,
     "camera"
    ],
    [
@@ -167,18 +162,23 @@
     "code"
    ],
    [
+    6.6,
+    7.35,
+    "camera"
+   ],
+   [
     8.34575,
     9.50575,
     "tags"
    ],
    [
-    9.55,
-    10.35,
+    9.655750000000001,
+    10.405750000000001,
     "camera"
    ],
    [
-    13.2,
-    13.999999999999998,
+    12.499999999999998,
+    13.249999999999998,
     "camera"
    ],
    [
