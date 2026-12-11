@@ -11,16 +11,16 @@
  "cover": 1.2,
  "palette": "black",
  "voice": {
-  "text": "Tap any button, and a ring sticks around it. The site draws that ring when the button has focus, and a tap gives it focus. Delete the ring, and keyboard users get lost. Change focus to focus visible in your CSS. Now taps stay clean, and Tab gets the ring.",
+  "text": "Tap any button, and a ring sticks around it. The site draws that ring when the button has focus, and a tap gives focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Taps stay clean, and Tab gets the ring.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.6,
   "at": [
    0.4,
-   3.2,
-   8.3,
-   11.6,
-   14.9
+   3.52,
+   8.31,
+   11.62,
+   14.38
   ]
  },
  "qa": {
