@@ -34,6 +34,12 @@ def ff(*a):
         print(r.stderr); sys.exit('ffmpeg failed')
 
 
+# N14 level on effect hits only (studio daily 11 Dec 2026): loud voice syllables must not count, effect hits at the cue times must
+voice = [{'t': 0.4 * i, 'db': 12.0} for i in range(1, 30)]; fxh = [{'t': t - lab.HIT_LAG, 'db': 4.0} for t in (1.0, 4.6, 8.2)]
+lv, n = lab.effect_level(voice + fxh, [1.0, 4.6, 8.2])
+check(lv == 4.0 and n == 3, f'N14 level reads the 3 effect hits (+4 dB), not the voice syllables (+12 dB): got {lv} from {n}')
+check(lab.effect_level(voice, None) == (None, 0), 'N14 level without a cue file: not measured here (the old all-hits median stays)')
+
 with tempfile.TemporaryDirectory() as td:
     A, B = os.path.join(td, 'a.mp4'), os.path.join(td, 'b.mp4')
     # A: 360x640 moving pattern, padded into 400x800 with a 20 px / 100 px black border, a static light strip over the bottom 60 px

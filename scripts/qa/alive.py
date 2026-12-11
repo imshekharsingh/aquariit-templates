@@ -92,10 +92,21 @@ def judge_entrances(ev, hard=False):
     return 'INFO', msg
 
 
-def hold_life(F, fps=FPS):
-    """Longest stretch (s) the hero core stays still, and when it starts."""
+def core_series(F):
+    """% of hero-core pixels changed per frame step (the HOLD LIFE reading; stored as a fixture by alive-test.py)."""
     x0, x1, y0, y1 = CORE; c = F[:, int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]
-    d = (np.abs(np.diff(c, axis=0)) > THR).mean(axis=(1, 2)) * 100
+    return (np.abs(np.diff(c, axis=0)) > THR).mean(axis=(1, 2)) * 100
+
+
+def react_series(F):
+    """% of the frame (outside the top 12 % and the caption band) changed per frame step (the REACT reading)."""
+    top, bot = int(.12 * H), int(.75 * H)
+    return (np.abs(np.diff(F[:, top:bot], axis=0)) > THR).mean(axis=(1, 2)) * 100
+
+
+def hold_life(F, fps=FPS, d=None):
+    """Longest stretch (s) the hero core stays still, and when it starts. d: a stored core_series (fixtures)."""
+    d = core_series(F) if d is None else np.asarray(d)
     best = run = at = 0
     for i, v in enumerate(d):
         run = run + 1 if v < STILL_PCT else 0
@@ -103,16 +114,15 @@ def hold_life(F, fps=FPS):
     return best / fps, at / fps
 
 
-def judge_hold(F, hard=False, fps=FPS):
-    s, at = hold_life(F, fps)
+def judge_hold(F, hard=False, fps=FPS, d=None):
+    s, at = hold_life(F, fps, d)
     bad = s > STILL_MAX
     return ('FAIL' if hard else 'WARN') if bad else 'PASS', f'the hero core is still for {s:.2f} s at most (from {at:.1f} s; limit {STILL_MAX} s)'
 
 
-def react(F, keys, fps=FPS):
-    """For each key time: (t, before %, after %, reacted). The picture may lead the word by 0.2 s (the scenes' built-in lead)."""
-    top, bot = int(.12 * H), int(.75 * H)               # outside the headline strip and the caption band
-    d = (np.abs(np.diff(F[:, top:bot], axis=0)) > THR).mean(axis=(1, 2)) * 100
+def react(F, keys, fps=FPS, d=None):
+    """For each key time: (t, before %, after %, reacted). The picture may lead the word by 0.2 s (the scenes' built-in lead). d: a stored react_series."""
+    d = react_series(F) if d is None else np.asarray(d)
     out = []
     for t in keys:
         i = int(round(t * fps)); lo = max(0, i - round(.2 * fps)); a = d[lo:i + max(2, round(REACT_WIN * fps))]; b = d[max(0, lo - round(.6 * fps)):lo]
@@ -122,8 +132,8 @@ def react(F, keys, fps=FPS):
     return out
 
 
-def judge_react(F, keys, hard=False, fps=FPS):
-    r = react(F, keys, fps)
+def judge_react(F, keys, hard=False, fps=FPS, d=None):
+    r = react(F, keys, fps, d)
     if not r: return 'SKIP', 'no key words given'
     miss = [x for x in r if not x[3]]
     bad = len(miss) * 3 >= len(r)
