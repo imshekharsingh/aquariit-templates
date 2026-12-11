@@ -1,5 +1,7 @@
 # Review: showreel-66-focus (web, postOn 2026-12-11 postAt 14:00 IST (owner chat: today if CRITIC READY by 20:30 IST, else Sat 12), hidden until the client's Good and CRITIC: READY)
 
+WAIVED: N14 (client 12 Dec 2026, option A: the final keeps the mix the client heard and approved on every draft (+9.3 dB hits over the bed; rule 6.5). Granted by owner chat session_01AYvWRiASLFdSbGuS8VLBZk on the client's word. For future reels the N14 check moves to the draft stage, so it is fixed before the client hears it.)
+
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
