@@ -75,4 +75,4 @@ L-T23-1 to T23-12: not taken where marked in the ledger (ref 29 wins); no cuts, 
 - Flash: band/foot (y > 1440) under 100 px a frame at 60 fps and re-encoded at 30 fps; any frame over 1000 px named.
 - Captions: each word rises at its onset (within 1 frame of the voice word start); no word before it is spoken.
 
-STILLS CHECK: PENDING
+STILLS CHECK: APPROVED (owner chat session_01AYvWRiq348XQsnHwaMWPqF, 11 Dec 2026): style frame 8/10 and opening round 2 8/10 (LOOK and OPENING APPROVED), LIGHT-LABEL ruling; the card's targets measured on draft 6 (hero 60 % wide, y 44-66 %, captions at y 70 %, strike on "ten", ENDING 1.4 s).
