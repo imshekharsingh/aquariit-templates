@@ -5369,5 +5369,56 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-tech-hdmi-price": {
+  "channel": "tech",
+  "postOn": "2026-12-11",
+  "postAt": "14:00",
+  "format": "myth",
+  "device": "cable",
+  "aiLabel": false,
+  "concept": "Ref 29 L2 look on the lazy-v3 floor: two identical drawn HDMI cables drop in with tags $4 / $40 (example prices); 10x the PRICE. is struck on 'ten' and TESTED rises; the ULTRA HIGH SPEED label slides in and links to the $4 tag; a 4K/120 signal runs both cables (only the labelled one is proven, the other ends on '?'); the label morphs into a scan panel (Nordcable, NC-UHS2, 2 m, drawn); the price tags drop away on 'the price tag proves nothing'.",
+  "note": "11 Dec 2026 builder session (owner chat session_01AYvWRiq348XQsnHwaMWPqF): concept review/tech/showreel-tech-hdmi-price.concept.md; HTML seek scene (GO-HTML), capture noGpu",
+  "caption": "Two HDMI cables can look the same and cost 10x apart. 🔌 The price tag tells you nothing. The label does.\n\n1. Ultra High Speed cables are certified: tested at an official HDMI Forum lab, including interference.\n2. Certified means made for up to 48Gbps, 4K at 120 and 8K at 60.\n3. The label on the package has a QR code.\n4. Scan it: it shows the brand, model and length.\n\nThe useful bit: before you buy a cable for a console or a monitor, scan the label. No label, no proof it was tested.\n\nSource: HDMI Licensing Administrator, Ultra High Speed HDMI Cable (hdmi.org/spec21sub/ultrahighspeedcable) and HDMI Forum, read 10 Dec 2026. The cables, tags and prices in the video are drawn examples.\n\nWhat is your longest HDMI cable? 👇 Send this to a friend who is about to buy one.",
+  "keywords": [
+   "hdmi cable",
+   "ultra high speed hdmi",
+   "hdmi 4k 120",
+   "certified hdmi cable",
+   "cable buying tips",
+   "tech tips",
+   "gaming setup"
+  ],
+  "hashtags": [
+   "#hdmi",
+   "#techtips",
+   "#gamingsetup",
+   "#4k",
+   "#cables"
+  ],
+  "style": {
+   "lengthS": 17.0,
+   "wordsPerS": 2.1,
+   "shotChanges": 0,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "two HDMI cables",
+   "firstSecondTension": "yes",
+   "payoff": "fix",
+   "source": "plan"
+  },
+  "cover": {
+   "t": 1.2,
+   "lines": [
+    "10x the price.",
+    "Same cable?"
+   ],
+   "accent": 0
+  },
+  "refs": [
+   "ref 29 (design/refs-report-2026-12-05.md)",
+   "showreel-tech-ear-note-v2 (base scene)"
+  ],
+  "hidden": true
  }
 }
