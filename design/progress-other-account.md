@@ -11,3 +11,4 @@ One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next
 2026-12-12 00:25 IST | showreel-c3-last-step | push went through on retry; critic review merged (#3313); PREFLIGHT-ALL PASS 53dcf7b1; ONE render dispatched (run 48846773371, parts 3) | Output QA + 4 full-size stills -> owner check -> critic final -> unhide by 13:30
 2026-12-12 00:30 IST | showreel-c3-last-step | POSTED by the client from draft #8; CLOSED. Render run 48846773371 cancelled; marked posted in the app | none
 2026-12-12 00:30 IST | showreel-tech-tap-pay | client YES to next draft (~$3-6, cap $6); new Sonnet builder session_01YGjqKJZXVxLr4zajPxPKNK (old builder session_01YGjqKKkybkBNt8CWe4yaTY stops) | full-size stills -> owner check -> draft in the app -> owner grade by feel
+2026-12-12 00:35 IST | showreel-c3-last-step | builder confirmed all branches merged, nothing unpushed; session archived. Builder session cost about $15.10 (cap was $14) | none
