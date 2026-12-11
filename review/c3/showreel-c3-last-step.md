@@ -3,8 +3,8 @@ WAIVED: LOOK (owner chat 11 Dec: the floor band is lifted and the stone matches 
 
 The reel card (studio-handover; this reel is exempt from the client gate, the card is kept anyway):
 IDEA: grey stairs on grey floors hide the last step, so people fall; a 55 mm contrasting strip on each edge fixes it (hero: a stone stair model and a cream shoe).
-STEP: draft #5 DRAFT: PASS de2f01cc (CI run 48774539564) is in the app (PLAN D5); draft only, the builder has stopped. postOn 2026-12-12.
-NEXT: owner chat grades draft #5; the client reacts; the render only after the client's Good.
+STEP: draft #5 DRAFT: PASS de2f01cc (run 48774539564) got the client's Good (11 Dec 17:57 IST); draft #6 = the same reel recoloured to "C Burgundy theatre" (colour only), being built by the new builder. postOn 2026-12-12.
+NEXT: builder: one CI draft of the Burgundy recolour, draft #6 in the app, stop; owner chat grades, runs the critic and dispatches the one render (client approved, about $5-8).
 TRIED AND REJECTED: two legs with no lower body (draft #4, owner chat: 'two loose sticks') | a one-riser step-down as "the fall" (critic v4: reads as a safe step down) | a 47 px "+|+" dimension on the strip with an 820 px leader from the headline (critic v4: you cannot see what is 55 mm) | a near-black floor (critic v4: an empty band) | "most falls happen on the last step" (no primary source) | "miss it and fall" in line 2 (heard "in fall")
 PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 1. One body: trousers rise to a simple hip and waist band (a rounded trouser seat in the spruce cloth, belt line, fading out above the waist), and both thighs hang from that one hip block at the two hip joints (near and far 10 world px apart).
@@ -14,9 +14,13 @@ PLAN D5 (owner chat 11 Dec; BUILT in draft #5; about 1 draft, $5-8 estimate):
 5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
 CURRENT DRAFT: #5
+- DRAFT #5 (11 Dec 17:57 IST): Good
+- LOOK (client, 11 Dec): Turns Out look "C Burgundy theatre" (design/colour-reset-2026-12-11.md section 3): ground #2a0b12 -> #45131f with a red spotlight centre, surface #5e1e2c, lead gold #f7c873, support mint #9ed0c5, alert #ff7a59, text #fff3e2; applied as colour only in draft #6.
 - DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
+- CLIENT D5 (Good, 11 Dec): everything in draft #5 is approved as it stands: motion, story, the two-legged figure, timings, script, voice and sound. Draft #6 changes colour only.
+- LOOK C (client, 11 Dec): C Burgundy theatre palette; the floor still reads as a lit floor (luma 35-45, visible joints), the strips clearly contrast with the grey stone, HARMONY passes without a waiver. It replaces reviewer lock 8 (Spruce and saffron). The alert is set at #f0856a (same hue as #ff7a59, chroma cut from 0.17 to 0.14) because #ff7a59 in the 128 px headlines fails HARMONY H2 (p99 0.173, cap 0.15).
 - CLIENT D3: going down the stairs shows two legs, right and left, landing on alternate steps with the knee bending and the hip dropping; never one leg hopping.
 - The 14 lines in "REVIEWER DRAFT" / "CRITIC FINAL" below (7, 10 and 13 as replaced by the owner chat's script v2 GO), plus: owner ruling 11 Dec on fix 3: the floor band reads as a lit floor (luma 35-45, visible joints); if LOOK then fails, LOOK is waived by the owner chat; HARMONY is never waived.
 

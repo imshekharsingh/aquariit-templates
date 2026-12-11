@@ -51,4 +51,12 @@ pal, src = h.palette_of({'palette': 'black'}, 'tech'); ok('no palette object -> 
 st, msg, d = run(FX['web_after'], 'web', {'lead': '#62d286'}); ok('the palette matters: the web re-grade against a green-only palette fails H1', 'H1' in failed(d))
 st, msg, d = run(FX['web_after'], 'web'); ok('the line reads like the others', msg.startswith('H1 ') and ', H2 p99 ' in msg and ', H6 ' in msg and 'H7 ' in msg, msg[:90])
 
+# H5 per reel (owner chat ruling 11 Dec: a coloured ground such as Turns Out C Burgundy theatre): qa.harmony.h5 widens the band, within 0.006-0.10
+bur = np.zeros((480, 270, 3), np.uint8); bur[:] = (69, 19, 31); bur[60:420, 40:230] = (200, 200, 196); bur[100:140, 60:210] = (247, 200, 115); bur[300:330, 60:200] = (20, 8, 10)
+st, msg, d = h.check_stills([bur], {'ground': ['#2a0b12', '#45131f'], 'lead': '#f7c873'}); ok('a burgundy ground fails the default H5', 'H5' in failed(d), msg[:120])
+st, msg, d = h.check_stills([bur], {'ground': ['#2a0b12', '#45131f'], 'lead': '#f7c873'}, None, [.035, .095]); ok('the burgundy ground passes H5 with qa.harmony.h5 [0.035, 0.095]', 'H5' not in failed(d), msg[:120])
+st, msg, d = h.check_stills([grey], h.CHANNEL['web'], None, [.035, .095]); ok('a grey frame still fails the widened H5', 'H5' in failed(d), msg[:120])
+try: h.h5_range([.0, .2]); ok('an H5 band past 0.10 is refused', False)
+except ValueError: ok('an H5 band past 0.10 is refused', True)
+
 print(f'HARMONY TEST: {bad} failed' if bad else 'HARMONY TEST: all passed'); sys.exit(1 if bad else 0)

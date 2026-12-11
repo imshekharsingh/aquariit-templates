@@ -8,11 +8,11 @@ design/colour-system.md section 4 (CHANNEL below). Lines (numbers from the study
   H2 chroma cap  frame p99 C 0.15 or less and C over 0.15 on 2 % or less of the frame (the 90th percentile over the samples)
   H3 colour      pixels C 0.06+ at least 1 % of the frame (median): no drained frames (the old VIBRANCY floor)
   H4 value       L p95 - p5 at least 0.60 (median)
-  H5 ground      the 8 % border band has median C 0.006-0.035 (median)
+  H5 ground      the 8 % border band has median C 0.006-0.035 (median); a reel on a coloured-ground palette sets qa.harmony.h5 = [lo, hi] (0.006-0.10)
   H6 separation  hero box (inset 1/5) vs a 15 px ring: L gap 0.15+ or OKLab distance 0.12+ (median; GRADE's method)
   H7 light       highlight (top 10 % L) and shadow (bottom 30 % L) tilt each C 0.010+, 120+ deg apart: WARN in the text only, never a FAIL
                  (design/open-items.md: the owner chat decides on 24 Dec 2026 whether it becomes a FAIL)
-Stills: python3 scripts/qa/harmony.py <web|tech|c3> img.png [img2.jpg ...] [--palette '{"lead": "#5d98f0"}'] [--box l,t,r,b (CSS px, 540 wide)]
+Stills: python3 scripts/qa/harmony.py <web|tech|c3> img.png [img2.jpg ...] [--palette '{"lead": "#5d98f0"}'] [--box l,t,r,b (CSS px, 540 wide)] [--h5 lo,hi]
 Needs numpy and Pillow (stills only)."""
 import json, sys
 import numpy as np
@@ -94,9 +94,19 @@ def measure(f, hues, box=None, css_w=540):
     return r
 
 
-def judge(samples):
+def h5_range(h5=None):
+    """H5 band: the default, or a reel's chosen-palette range from its config qa.harmony.h5 = [lo, hi] (owner chat ruling 11 Dec 2026,
+    design/colour-system.md section 6: a coloured ground such as Turns Out C Burgundy theatre, C 0.052-0.094); kept inside 0.006-0.10 so a
+    grey or a neon ground still fails"""
+    if not h5: return H['h5_lo'], H['h5_hi']
+    lo, hi = float(h5[0]), float(h5[1])
+    if not (H['h5_lo'] <= lo < hi <= .10): raise ValueError(f'qa.harmony.h5 {h5}: needs {H["h5_lo"]} <= lo < hi <= 0.10')
+    return lo, hi
+
+
+def judge(samples, h5=None):
     """list of measure() dicts -> (status PASS|FAIL|WARN, message, details dict)"""
-    n = len(samples)
+    n = len(samples); h5lo, h5hi = h5_range(h5)
     h1s = [s['h1'] for s in samples if s['h1'] is not None]
     h1 = sum(x >= H['h1_share'] for x in h1s) / len(h1s) if h1s else 1.0
     p99 = float(np.percentile([s['p99'] for s in samples], H['h2_q'])); over = float(np.percentile([s['over'] for s in samples], H['h2_q']))
@@ -107,14 +117,14 @@ def judge(samples):
     hih = float(np.degrees(np.arctan2(np.median([np.sin(np.radians(s['hi'][1])) for s in samples]), np.median([np.cos(np.radians(s['hi'][1])) for s in samples]))) % 360)
     loh = float(np.degrees(np.arctan2(np.median([np.sin(np.radians(s['lo'][1])) for s in samples]), np.median([np.cos(np.radians(s['lo'][1])) for s in samples]))) % 360)
     ok = {'H1': h1 >= H['h1_samples'], 'H2': p99 <= H['h2_p99'] and over <= H['h2_frac'], 'H3': h3 >= H['h3_min'], 'H4': h4 >= H['h4_min'],
-          'H5': H['h5_lo'] <= h5 <= H['h5_hi'], 'H6': h6l is None or h6l >= H['h6_dl'] or h6e >= H['h6_de']}
+          'H5': h5lo <= h5 <= h5hi, 'H6': h6l is None or h6l >= H['h6_dl'] or h6e >= H['h6_de']}
     h7 = hic >= H['h7_c'] and loc >= H['h7_c'] and float(hdist(hih, loh)) >= H['h7_deg']
     bad = [k for k, v in ok.items() if not v]
     why = {'H1': f'H1 off-palette hues: {h1:.0%} of samples on palette (at least {H["h1_samples"]:.0%})',
            'H2': f'H2 chroma over the cap: p99 {p99:.3f} (at most {H["h2_p99"]}), C>{H["h2_p99"]} on {over:.1%} (at most {H["h2_frac"]:.0%})',
            'H3': f'H3 drained: colour (C {H["c_on"]}+) on {h3:.1%} of the frame (at least {H["h3_min"]:.0%})',
            'H4': f'H4 flat values: L p95-p5 {h4:.2f} (at least {H["h4_min"]})',
-           'H5': f'H5 ground chroma {h5:.3f} (from {H["h5_lo"]} to {H["h5_hi"]})',
+           'H5': f'H5 ground chroma {h5:.3f} (from {h5lo} to {h5hi})',
            'H6': f'H6 hero not separated: L gap {h6l or 0:.2f} (at least {H["h6_dl"]}) and OKLab distance {h6e or 0:.2f} (at least {H["h6_de"]})'}
     sep = 'no box' if h6l is None else f'{max(h6l, h6e):.2f}'
     msg = (f'H1 {h1 * 100:.0f} %, H2 p99 {p99:.2f} / {over * 100:.1f} %, H3 {h3 * 100:.1f} %, H4 {h4:.2f}, H5 {h5:.3f}, H6 {sep}; '
@@ -131,18 +141,18 @@ def boxes_at(rows, k, fps):
     t = k / fps; best = min(rows, key=lambda r: abs(r[0] - t)); return best[1:] if abs(best[0] - t) <= .5 else None
 
 
-def check_frames(F, fps, pal, rows=None, css_w=540):
+def check_frames(F, fps, pal, rows=None, css_w=540, h5=None):
     hues = palette_hues(pal); step = max(1, int(round(fps * .5)))
-    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w) for k in range(0, len(F), step)])
+    return judge([measure(F[k], hues, boxes_at(rows, k, fps), css_w) for k in range(0, len(F), step)], h5)
 
 
-def check_stills(imgs, pal, box=None):
+def check_stills(imgs, pal, box=None, h5=None):
     hues = palette_hues(pal)
     if isinstance(imgs[0], str):   # file paths need Pillow; arrays (the test's fixtures) do not (the pipeline runner has numpy only)
         from PIL import Image
         imgs = [np.asarray(Image.open(p).convert('RGB').resize((270, 480), Image.BOX)) for p in imgs]
     F = imgs
-    return judge([measure(f, hues, box) for f in F])
+    return judge([measure(f, hues, box) for f in F], h5)
 
 
 if __name__ == '__main__':
@@ -150,6 +160,7 @@ if __name__ == '__main__':
     if len(a) < 2 or a[0] not in CHANNEL: print(__doc__); sys.exit(2)
     pal = json.loads(a[a.index('--palette') + 1]) if '--palette' in a else CHANNEL[a[0]]
     box = [float(x) for x in a[a.index('--box') + 1].split(',')] if '--box' in a else None
-    imgs = [x for i, x in enumerate(a[1:], 1) if not x.startswith('--') and a[i - 1] not in ('--palette', '--box')]
-    st, msg, _ = check_stills(imgs, pal, box)
+    h5 = [float(x) for x in a[a.index('--h5') + 1].split(',')] if '--h5' in a else None
+    imgs = [x for i, x in enumerate(a[1:], 1) if not x.startswith('--') and a[i - 1] not in ('--palette', '--box', '--h5')]
+    st, msg, _ = check_stills(imgs, pal, box, h5)
     print(f'HARMONY: {st} ({msg})'); sys.exit(1 if st == 'FAIL' else 0)
