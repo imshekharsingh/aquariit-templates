@@ -1554,7 +1554,7 @@ var PF = (function(){
       if (k === 0) { $('cmp').style.transform = 'translateX(' + cmpx.toFixed(2) + 'px)'; $('cmp').style.opacity = inCmp ? (SE(P(t, A.same, A.same + .12)) * (1 - SE(P(t, A.ten + .3, A.ten + .6)))).toFixed(3) : 0; }
     });
     // ---- the tags: hang from the coils, swing on the landings and on their cues, sway 1.5 deg on 2.4 s; both drop away on "price tag" (pull down) ----
-    var TV = 1, TOFF = -320 * SE(P(t, A.sig - .8, A.sig - .45)) * (1 - SE(P(t, A.morph + .35, A.morph + .85)));   // rules-tech T3b: objects move, never cross-fade; the $4 is named by the tile and the chip meanwhile   // the tags (off frame in the NO LABEL close-up) come back once the Scan push has settled: never cut by the frame edge
+    var TV = 1, TOFF = -110 * SE(P(t, A.cav + .2, A.cav + .6)) * (1 - SE(P(t, A.morph + .45, A.morph + 1.05)));   // rules-tech T3b: objects move, never cross-fade; the $4 is named by the tile and the chip meanwhile   // the tags (off frame in the NO LABEL close-up) come back once the Scan push has settled: never cut by the frame edge
     [0, 1].forEach(function(k){ var tg = $('tag' + k), land = k ? A.landB : A.landA, cy = dropY(t, land, 46);
       var dl = tb - land, sw = (dl > 0 ? -11 * Math.exp(-2.4 * dl) * Math.sin(TAU * dl / .85) : 0) + 1.5 * Math.sin(TAU * t / 2.4 + k * 2) * live + (k ? 2.5 * kick(t, A.ten + .02, .9) : 6 * kick(t, A.tagLit, .5));
       var dr = E.in3 ? 0 : 0; var dp = P(t, A.drop, A.drop + .8), back2 = SE(P(t, A.LS - .45, A.LS + .05));

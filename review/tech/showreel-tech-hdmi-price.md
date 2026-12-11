@@ -465,9 +465,9 @@ CRITIC: NOT READY (v3): the dropped $40 tag lies see-through on top of the $40 p
 ## RENDER 4 fixes (critic on render 3: NOT READY v3; client yes on render 4, owner chat 11 Dec)
 - 1 the dropped $40 tag lands on the floor right of the caption plate (x 362-460 css, top 656: 14 px under the $40 plug, right of the widest last-line plate at 349), opaque and dimmed by darkening (brightness 0.7), never see-through.
 - 2 the loop: the $40 tag goes back onto its coil first (LS - 0.45 to LS + 0.05), then the cables roll in; the plug yaw is capped at 76 deg, so the plugs always point right out of their coils (no swing out of the left edge).
-- 3 no object cross-fades (rules-tech T3b): the tags and EXAMPLE PRICES slide out left as the camera pushes into the $4 close-up and slide back onto their coils once the Scan push has settled (the tile and the chip carry "$4" meanwhile);
+- 3 no object cross-fades (rules-tech T3b): the tags and EXAMPLE PRICES shift left while they are off frame (NO LABEL close-up) and slide back onto their coils in 0.6 s once the Scan push has settled (the tile and the chip carry "$4" meanwhile; draft 20 failed on jumps 10.2 at 7.77 s and 8.5 at 12.30 s from faster on-screen slides);
   the $40 cable stays in place (only the camera moves it) and falls into shadow for the $4 close-up (brightness 0.38, a light change, never transparency), lit again for NO LABEL; the "?" and NO LABEL leave as "Scan" starts (cavOut = morph - 0.1).
   Draft 19 (run 48755722583, 464da33a) failed FLICKER 4.1 at 9.90 s: the $40 cable rising through the caption band during the pull back; a sideways slide was tried and rejected (the coil crossed the caption).
 - Learned: a slide added on top of a camera move doubles an object's speed and strobes its edges (A-B-A 27 at 9.4 s); move objects while the camera holds, or let the camera carry them.
-- Local: PREFLIGHT-ALL PASS d3c5cd92, flicker 2.8 / jump 3.5, B2 3.70, B4 min 59.8, H4 0.66 / H6 0.23, SAFE ZONE ok, OVERLAP none, BAND clear.
-PREFLIGHT-ALL: PASS d3c5cd92 (showreel-tech-hdmi-price, 52 s)
+- Local: PREFLIGHT-ALL PASS (see the PREFLIGHT line), flicker 2.8 / jump 3.5, B2 3.70, B4 min 59.8, H4 0.66 / H6 0.23, SAFE ZONE ok, OVERLAP none, BAND clear.
+PREFLIGHT-ALL: PASS 5f2f5e99 (showreel-tech-hdmi-price, 50 s)
