@@ -3703,3 +3703,4 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Ref 42 graded: 43/81 (26 FAIL, 12 n/a), gut 7/10 against lazy-v3; review/refs/ref-42/grade.md, plus 1 fps sheets and 4 full-res frames.
 - Ref 43 studied and graded watch-first: feel 6/10 (anchors Ref 42 = 9, lazy-v3 = 8), 6 real-speed defects, bar 34/81; review/refs/ref-43/. Refs check: no reference lost; the app hides studied/used refs older than 2 days (index.html, owner rule 23 Nov).
 - calm meter (Ref 43 calm/elegance ask): scripts/qa/calm-metrics.py (move area, regions at once, pauses, negative space, edges, things on screen, hues, saturation, alignment); refs-study ASKS "calm": true runs it in CI so references and our reels are measured the same way.
+- Ref 43 calm/elegance rules CALM-1..8 and skills table: review/refs/ref-43/calm-and-skills.md (recommend: port Video ShotCraft recipes, add librosa to the lab; both ask first).
