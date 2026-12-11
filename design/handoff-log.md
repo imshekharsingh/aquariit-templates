@@ -3726,4 +3726,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - B not adopted: librosa onsets and beat grid were no closer to the real cue times than the lab's own envelope (lazy-v3 F1 .28 vs .32, beat grid .18 vs .22; c3 draft .08 vs .22); review/kit/librosa/report.md, repeat with scripts/qa/librosa-trial.py. No requirement added, ref-lab untouched.
 - No reel scene touched. npm run check passes up to its last step, html-validate, which is not installed in this container (same on main).
 - Refs 39-41 studied (client yes, cap +$9): 39 = same reel as 43 (feel 9 by the client's anchor), 40 feel 8 (E40-1..5), 41 feel 7 + colour method G41-1..4 with a per-channel proposal; review/refs/ref-39..41/. Lesson: the client grades feel first; Ref 43 is a 9 to them, against my bar-led 6.
+
+## 11 Dec 2026 - Feel compare vs Ref 42/43 (independent reviewer, information only; owner chat session_01AYvWRiASLFdSbGuS8VLBZk)
+- review/feel-compare-2026-12-11.md: feel scores 66-focus #11 7, c3-last-step #8 7.5, popcorn-decoy #9 6.5, tap-pay #3 7, phone-tilt #3 7 (anchors Ref 42/43 9, lazy-v3 8), 3 gaps and one change each. Group gap: no travel-and-land per beat, no single warm-lit hero. No reel touched.
 - Ref 41 proposal rewritten (owner chat, after the client reversed the A/B/C look reset): G41 as an OPTION on each channel's CURRENT palette (web slate/blue/sand/terracotta, tech graphite/green/brass/red, Turns Out paper/ink/vermilion/cobalt); swatches redrawn.
