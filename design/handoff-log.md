@@ -3684,3 +3684,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - client reverses the look reset (owner chat session_01YGjqKKCncDTZaYfXzTnxw4)
 - last-step, popcorn, tap-pay back to their own colours; starter-default job stopped unpushed; phone-tilt and 66-focus builders started on client YES. Lesson: never recolour a draft the client already said Good to (ground rule 1); a palette choice on a board is not a Good on a moving reel.
+
+## 11 Dec 2026 - owner chat hand-over at 19:00 IST (session_01YGjqKKCncDTZaYfXzTnxw4, context 237k)
+- owner-handover-current.md section 0 NOW: client rules (Sonnet builders, Opus only for grading/review, no polling, hand over at 150k, one contact sheet per grade, questions in Needs you), live builders and next steps.
