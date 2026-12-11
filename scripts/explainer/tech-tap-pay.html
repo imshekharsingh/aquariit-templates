@@ -1327,8 +1327,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
   var CW = 378, CHh = CW * 54 / 85.6;                                  // the card, 85.6 x 54 mm, 70 % of the width
   var CARD = { x: 270, y: 562, rot: -.06, tilt: .42 };                 // its tap pose: over the mark, below the screen (owner chat fix 1)
   var CARD0 = { x: 292, y: 606, rot: -.13, tilt: .5, s: 1.05 };        // frame 0: arriving from the front-right
-  var BANK = { x: 1240, y: 432, w: 330 }; BANK.h = BANK.w * .78;      // the bank, to the right of the set (the camera follows the code there)
-  var LEDG = { x: 1240, y: 640, w: 360, h: 120 };                     // its ledger, slides out under the door
+  var BANK = { x: 900, y: 432, w: 330 }; BANK.h = BANK.w * .78;      // the bank, to the right of the set (the camera follows the code there)
+  var LEDG = { x: 900, y: 640, w: 360, h: 120 };                     // its ledger, slides out under the door
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
@@ -1512,11 +1512,12 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     g.restore(); }
 
   // ---- the code pill (screen space at the world point's screen position; size follows the view) ----
-  function pill(sx, sy, s, col, k, label, mark, mk){ if (k < .002) return; var w = 230 * s, h = 64 * s; g.save(); g.translate(sx, sy); var sc = back(SE(k), 1.3); g.scale(sc, sc); mk = mk == null ? 1 : mk;
+  function pill(sx, sy, s, col, k, label, mark, mk, sub, subK){ if (k < .002) return; subK = sub ? cl(subK || 0) : 0; var w = 230 * s, h = (64 + 34 * SE(subK)) * s, ty = -17 * s * SE(subK); g.save(); g.translate(sx, sy); var sc = back(SE(k), 1.3); g.scale(sc, sc); mk = mk == null ? 1 : mk;
     ell(6, h * .75, w * .5, 12 * s, .45);
-    rr(-w / 2, -h / 2, w, h, h / 2); var pg = g.createLinearGradient(0, -h / 2, 0, h / 2); pg.addColorStop(0, '#24302c'); pg.addColorStop(1, '#121a18'); g.fillStyle = pg; g.fill();
-    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, h / 2); g.strokeStyle = col[0] === 'r' ? col : rgba(col, .95); g.lineWidth = 2.2; g.stroke();
-    g.fillStyle = INK; g.font = '500 ' + (30 * s).toFixed(1) + 'px "DM Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, mark ? -14 * s * SE(mk) : 0, 1);
+    rr(-w / 2, -h / 2, w, h, 32 * s); var pg = g.createLinearGradient(0, -h / 2, 0, h / 2); pg.addColorStop(0, '#24302c'); pg.addColorStop(1, '#121a18'); g.fillStyle = pg; g.fill();
+    rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, 32 * s - 1); g.strokeStyle = col[0] === 'r' ? col : rgba(col, .95); g.lineWidth = 2.2; g.stroke();
+    g.fillStyle = INK; g.font = '500 ' + (30 * s).toFixed(1) + 'px "DM Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, mark ? -14 * s * SE(mk) : 0, 1 + ty);
+    if (subK > .01) { g.save(); g.globalAlpha = SE(P(subK, .35, 1)); g.fillStyle = 'rgba(241,238,232,.86)'; g.font = '700 ' + (19 * s).toFixed(1) + 'px Sora'; g.fillText(sub, 0, 23 * s + 6 * s * (1 - SE(P(subK, .35, 1)))); g.restore(); }   /* the second line rises inside the pill (TEXT CLEAR c: a label never sits on the chip) */
     if (mark && mk > .01) { var ms = back(SE(mk), 1.5); g.save(); g.translate(w / 2 - 30 * s, 0); g.scale(ms, ms); g.fillStyle = col; g.beginPath(); g.arc(0, 0, 17 * s, 0, TAU); g.fill(); g.fillStyle = '#0d0f0e'; g.font = '800 ' + (20 * s).toFixed(1) + 'px Sora'; g.fillText(mark, 0, 1); g.restore(); }
     g.restore(); }
 
@@ -1554,7 +1555,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     // LINE 3: the dive to the chip (starts in the pause); the pads light in turn on "answers"; the code rises out of the chip on "code"; "$12.40 only" on "payment"
     A.dive = Math.max(A.wake + .9, (S[2] || 7.25) - .55); A.DD = 1.0; A.ans = Math.max(A.dive + A.DD, at('answers', 1, 7.9) - .05); A.code = Math.max(A.ans + .6, at('code', 1, 8.6) - .1);
     // LINE 4: the camera follows the code to the bank (from the end of line 3); the bank checks it on "checks"; "approves": the code turns green, the tick flies back
-    A.go = Math.max(A.code + 1.0, (S[3] || 11.08) - .45); A.GD = 1.3; A.arrive = A.go + A.GD; A.chk = Math.max(A.arrive + .05, at('checks', 1, 11.6) - .05);
+    A.go = Math.max(A.code + 1.0, (S[3] || 11.08) - .45); A.GD = 1.45; A.arrive = A.go + A.GD; A.chk = Math.max(A.arrive + .05, at('checks', 1, 11.6) - .05);
     A.appr = Math.max(A.chk + .55, at('approves', 1, 12.4) - .05); A.ret = A.appr + .55; A.RD = 1.0; A.ok = A.ret + A.RD;
     // LINE 5: back to the bank; the copy is lifted out of the trail on "copied"; it hits the door on "useless" and is refused; "twice": the USED row lights
     A.cp = Math.max(A.ok + .6, at('copied', 1, 15.0) - .15); A.cfly = A.cp + .55; A.CF = .85; A.hit = Math.max(A.cfly + A.CF, at('useless', 1, 16.0) - .1);
@@ -1565,8 +1566,9 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       { t: .05, d: A.tap + .3, x: 270, y: 512, z: 1.04, e: SE },
       { t: A.field - .3, d: 1.4, x: 262, y: 560, z: 1.32, e: IO },                       // push in on the card as the field reaches it
       { t: A.dive, d: A.DD, x: cw.x, y: cw.y - 2, z: 6.4, e: IO },                      // the dive to the chip (declared pushThrough)
-      { t: A.go, d: A.GD, x: BANK.x, y: 500, z: 1.0, e: IO },                            // follow the code to the bank (declared)
-      { t: A.ret - .05, d: A.RD + .1, x: 282, y: 520, z: 1.06, e: IO },                  // follow the tick back to the terminal (declared)
+      { t: A.go, d: .75, x: cw.x + 70, y: 530, z: 1.45, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
+      { t: A.go + .55, d: .9, x: BANK.x, y: 500, z: 1.0, e: IO },                       // then follow the code to the bank, now close beside the terminal (declared)
+      { t: A.ret - .05, d: A.RD + .1, x: 282, y: 505, z: 1.0, e: IO },                  // follow the tick back to the terminal (declared)
       { t: A.cp - .25, d: 1.15, x: BANK.x - 40, y: 516, z: 1.08, e: IO },                // back to the bank for the copy (declared)
       { t: A.LS, d: DUR - A.LS, x: 270, y: 520, z: 1.0, e: IO }                          // the loop home (declared)
     ];
@@ -1635,9 +1637,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     if (tripK > 0) cpos = path(tripK);
     var cs = toScr(cam, cpos.x, cpos.y); if (tripK <= 0) cs.y -= 160 * rise * cl(z / 6.4);
     var green = SE(P(t, A.appr, A.appr + .3)), lab = '7F3A·91C2', bcol = 'rgba(' + Math.round(mix(242, 94, green)) + ',' + Math.round(mix(184, 199, green)) + ',' + Math.round(mix(102, 154, green)) + ',.95)';
-    pill(cs.x, cs.y, sz, bcol, codeK > 0 ? cl(P(t, A.code, A.code + .6)) * (1 - SE(P(t, A.ret - .25, A.ret + .05))) : 0, lab, green > .01 ? '✓' : null, SE(P(t, A.appr + .1, A.appr + .4)));
-    if (t > A.code + .4 && t < A.go + .2) { g.save(); g.globalAlpha = SE(P(t, A.code + .45, A.code + .9)) * (1 - SE(P(t, A.go - .2, A.go + .1))); g.fillStyle = 'rgba(241,238,232,.82)'; g.font = '700 22px Sora'; g.textAlign = 'center';
-      g.fillText('for $12.40 only', cs.x, cs.y + 66 * sz + 8 * (1 - SE(P(t, A.code + .45, A.code + .9)))); g.restore(); }
+    pill(cs.x, cs.y, sz, bcol, codeK > 0 ? cl(P(t, A.code, A.code + .6)) * (1 - SE(P(t, A.ret - .25, A.ret + .05))) : 0, lab, green > .01 ? '✓' : null, SE(P(t, A.appr + .1, A.appr + .4)), 'for $12.40 only', P(t, A.code + .45, A.code + .95) * (1 - P(t, A.go - .35, A.go + .1)));
     // the tick flies back from the bank door to the terminal screen and lands as its tick
     var tk = IO(P(t, A.ret, A.ret + A.RD)); if (t > A.ret - .2 && t < A.ok + .05) { var b0 = { x: BANK.x, y: BANK.y + BANK.h * .2 }, s1 = { x: TM.x, y: TM.y - TM.h * .44 + TM.h * .28 * .84 }, u = 1 - tk;
       b0 = path(1); var tp = { x: u * u * b0.x + 2 * u * tk * (BANK.x * .5 + TM.x * .5) + tk * tk * s1.x, y: u * u * b0.y + 2 * u * tk * (BANK.y - 260) + tk * tk * s1.y }, ts = toScr(cam, tp.x, tp.y), ofs = 85 * sz * (1 - IO(cl(tk * 1.6))), r = mix(24, 15, tk) * back(SE(P(t, A.ret - .2, A.ret + .15)), 1.3);
@@ -1657,7 +1657,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var ef = SE(P(Math.log(z), Math.log(2), Math.log(5))); if (ef > .01) [0, 1].forEach(function(r2){ var gr = g.createLinearGradient(r2 ? 540 : 0, 0, r2 ? 506 : 34, 0);
       gr.addColorStop(0, 'rgba(13,12,11,' + ef + ')'); gr.addColorStop(.35, 'rgba(13,12,11,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
     // the scrim under the headline: in the close views the world sinks into the dark above 300 (no text over the hero)
-    var tsK = SE(P(Math.log(z), Math.log(1.08), Math.log(1.3))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + (.96 * tsK) + ')'); sc1.addColorStop(.72, 'rgba(13,12,11,' + (.9 * tsK) + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
+    var tsK = SE(P(Math.log(z), Math.log(1.06), Math.log(1.2))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
     // the scrim under the caption band: the terminal's keypad sinks into the dark below 690 (D6)
     var sc2 = g.createLinearGradient(0, 640, 0, 760); sc2.addColorStop(0, 'rgba(13,12,11,0)'); sc2.addColorStop(1, 'rgba(13,12,11,.92)'); g.fillStyle = sc2; g.fillRect(0, 640, 540, 320);
     // the subject box follows the hero (HARMONY H6): card + terminal, then the chip, then the bank
@@ -1673,7 +1673,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var nS = $('hsA').children.length;
     LAST.hl.forEach(function(sp, j){ var big = j >= nS, jj = big ? j - nS : j, kj, lt0;
       if (st === 0 && !inLoop) { var s0 = big ? .25 + .05 * jj : -.3 + .05 * jj; kj = back(P(t, s0, s0 + .32), 1.3); sp.style.opacity = cl(kj * 1.4).toFixed(3); }
-      else { lt0 = swt + .06 + (big ? .03 * jj : .02 * jj); kj = back(P(t, lt0, lt0 + .36), 1.3); sp.style.opacity = SE(P(t, lt0, lt0 + .3)).toFixed(3); }
+      else { lt0 = swt + .22 + (big ? .03 * jj : .02 * jj);   /* the new headline rises only after the old one has left (no two headlines, draft #1 grade) */ kj = back(P(t, lt0, lt0 + .36), 1.3); sp.style.opacity = SE(P(t, lt0, lt0 + .3)).toFixed(3); }
       sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)'; });
     var oldOn = !(st === 0 && !inLoop) && outK < 1;
     ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-8 * outK).toFixed(2) + 'px)'; });
