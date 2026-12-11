@@ -1,0 +1,50 @@
+{
+ "name": "C Copper night",
+ "neutral": [
+  [
+   0.12,
+   "#1a0f0a"
+  ],
+  [
+   0.22,
+   "#2e1b12"
+  ],
+  [
+   0.36,
+   "#42291c"
+  ],
+  [
+   0.6,
+   "#a88a76"
+  ],
+  [
+   0.8,
+   "#eadbd0"
+  ],
+  [
+   0.95,
+   "#fff4ea"
+  ]
+ ],
+ "roles": {
+  "lead": "#5ee6c0",
+  "card": "#c46a3c",
+  "alert": "#ff6a5a",
+  "key": "#f0c089",
+  "glow": "#ffb070",
+  "blue": "#5ee6c0"
+ },
+ "shadow": "#0e0603",
+ "light": "radial-gradient(80% 50% at 50% 35%, rgba(231,154,90,.8) 0%, rgba(231,154,90,0) 70%)",
+ "blend": "screen",
+ "lightOp": 0.3,
+ "src": {
+  "lead": "#5ec79a",
+  "card": "#46a091",
+  "alert": "#cf6e63",
+  "key": "#ecb874",
+  "glow": "#8fe6ff",
+  "blue": "#2f6bff"
+ },
+ "cmax": 0.19
+}
