@@ -20,6 +20,7 @@ import { join, resolve } from 'node:path';
 import { resolveReel, reelHash, root } from './showreel/resolve.mjs';
 import { simWords } from './showreel/flow.mjs';
 import { modeFor } from './story-gate.mjs';
+import { scriptProblems, scriptMode } from './script-gate.mjs';
 
 const argv = process.argv.slice(2), at = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
 if (!argv[0] || argv[0].startsWith('--')) { console.error('Usage: npm run draft -- <reel name | config path> [--voice narration.wav --words words.json] [--write] [--lab] [--out dir]'); process.exit(2); }
@@ -34,6 +35,10 @@ const tail = (s, n = 3) => s.trim().split('\n').slice(-n).join(' | ').slice(0, 3
 const stop = (what, out) => { log(`DRAFT: FAIL ${what}: ${tail(out || '')}`); process.exit(1); };
 const step = async (label, f) => { const t = Date.now(); const v = await f(); timing.push(`${label} ${secs(t)} s`); log(`${label}: ${secs(t)} s`); return v; };
 
+// SCRIPT gate (studio daily 11 Dec 2026, scripts/script-gate.mjs): stop BEFORE the build when the script was not timed on the real voice
+const scriptRow = (() => { let e = null; try { e = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[name] || null; } catch { /* no entry yet */ }
+  const p = scriptProblems(name, e || { channel: kind }, { root, hasVoice: !!cfg.voice }); if (!p.length) return { check: 'SCRIPT', st: 'PASS', msg: 'timed on the real voice (SCRIPT: TIMED line)' };
+  if (scriptMode(e) === 'FAIL') { log(`DRAFT: FAIL SCRIPT: ${p[0]}`); process.exit(1); } return { check: 'SCRIPT', st: 'WARN', msg: p[0] }; })();
 const mp4 = join(work, `${name}.mp4`), silent = join(work, `${name}.silent.mp4`), cues = join(work, `${name}.cues.json`), sound = join(work, 'sound.wav');
 let voiceWav = at('--voice'), words = at('--words'), real = !!(voiceWav && words), why = real ? 'real voice (the Draft workflow\'s narration)' : '';
 const hasVoice = !!cfg.voice;
@@ -85,6 +90,7 @@ const qa = await step('OUTPUT QA', () => run('python3', ['scripts/qa/output-qa.p
 writeFileSync(join(work, 'oqa.txt'), qa.out);
 const rows = qa.out.split('\n').map((l) => l.match(/^OQA (\S+): (PASS|FAIL|WARN|SKIP) (.*?)(?: \[guards:.*)?$/)).filter(Boolean).map((m) => ({ check: m[1], st: m[2], msg: m[3] }));
 if (!rows.length) stop('OUTPUT QA', qa.out);
+rows.push(scriptRow);
 const OCR = new Set(['NUMBERS', 'SYNC', 'EDGES']);   // read text off the frames: the draft's 540 px frames are upscaled to the same 1080 px grab as the render's, small type can read worse
 const valid = (x) => /^\(final only/.test(x.msg) ? 'final only' : /^\(preview:/.test(x.msg) ? 'needs the real voice' : x.st === 'SKIP' && /recogniser|tesseract/.test(x.msg) ? 'runs on GitHub (needs the recogniser)' : x.st === 'SKIP' ? 'n/a for this reel' : OCR.has(x.check) ? 'draft size (OCR on 540 px frames)' : 'draft size';
 

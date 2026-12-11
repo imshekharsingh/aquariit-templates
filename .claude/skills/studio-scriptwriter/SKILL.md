@@ -29,6 +29,11 @@ from word counts were wrong every time.
 2. **Time every line on the real voice** with the Voice check workflow, input sample (scripts/voice/sample.py prints each line's pace and
    what the recogniser heard): `python3 scripts/voice/sample.py --speed 1.0 "Line one." "Line two." ...`. Any line over 4.2 w/s alone is
    rewritten now. A word heard wrong is fixed in scripts/voice/say.json now.
+2b. **Correct for the DRAFT, not the sample (v3, 11 Dec).** A draft reads 15-30 % faster than the Voice check sample: statements about 0.80 of
+   their sample length, a short question 0.71, a line with a comma pause 0.68, the first line 0.91-0.95 (review/tech/showreel-tech-phone-tilt.md).
+   Plan each line at sample length x 1.25 (x 1.4 for a question or a comma pause), and once any real-voice draft exists, re-pin from ITS measured
+   onsets. Write the `SCRIPT: TIMED ... <n> words ... w/s` line only from real-voice runs: scripts/draft.mjs refuses to build a draft without it
+   (scripts/script-gate.mjs; hard for reels posting from 14 Dec), and a "simulated" or "estimated" timing does not count.
 3. **Correct for the mix.** In the mix each sentence measures about 0.45 s shorter than alone (about 4 w/s). Pauses must be about a third of
    the span (about one pause per 9 words) for 2.7 overall.
 4. **Pin `voice.at`** for every sentence from the measured lengths: start(n+1) = end(n) + 1.1 s (payoff + 1.4 s). The recogniser hears each
@@ -61,5 +66,6 @@ SCRIPT: TIMED <date> <words> words, <span> s, <overall> w/s; last word <s> s bef
 Any draft that fails PACE, a pause, ENDING or a "not heard" word; a line rewritten after the stills for pace; a script re-timed more than once.
 
 ## Changelog
+- v3 11 Dec 2026 (studio daily): real-voice timing is a HARD GATE (scripts/script-gate.mjs in scripts/draft.mjs, no build without `SCRIPT: TIMED`), and step 2b plans by the draft ratios (x1.25, x1.4 for questions) (fault: PACE on 10+ drafts on 11 Dec across web, c3 and tech).
 - v2 10 Dec 2026 (evening): pauses pinned at 1.0 s with the 1.1 s ceiling, last word heard on 3 of 3 sample runs, retry cost written before each draft (fault: PACE pause 1.24/1.30 s on c3 v2, 1.44 s on web v2, "writ." on tech v2 drafts 3-6; moves: 6 drafts lost this evening toward 0).
 - v1 10 Dec 2026: first version, from premium-standard Voice pace, runbook-studio item 7 and the 10 Dec builder lessons (tech, Turns Out, web).

@@ -139,3 +139,20 @@ The client's reaction on the DRAFT video (Good / Not yet, in each reel's CLIENT 
 | week | reels | Good + READY | Good + NOT READY | Not yet + READY | Not yet + NOT READY | agreement | reasons |
 |---|---|---|---|---|---|---|---|
 | 12-16 Dec 2026 | | | | | | | first week |
+
+## Fri 11 Dec 2026 (studio daily, 17:15 IST; misses in design/studio/miss-log.md)
+Sources: review files of the 7 live reels, design/owner-handover-current.md (meters at 14:40 and 16:00 IST), handoff log 11 Dec. Drafts are CI drafts; cost is the builder meter where the owner chat read it, else an estimate.
+| reel | ch | drafts (CI) | app drafts | owner chat grade (latest) | client | cost so far | state 17:15 |
+|---|---|---|---|---|---|---|---|
+| tech-hdmi-price | tech | 21 (all days) | #3 | 60/81, gut 7 | post as is (16:00) | ~$98.7 builder + renders | render 4 running, posts tonight |
+| 66-focus | web | 4 | #2 | 69/81, gut 8 | Not yet (#11: flickers, fonts, edges) | ~$15.5+ | blocked on N14 (measure fixed today) |
+| c3-last-step | c3 | 7+ (v7) | #3 | gut 8 | Not yet (#12: legs hop on one leg) | ~$87 ($71 + $16.1) | critic v7 NOT READY; 8th render needs a yes |
+| c3-popcorn-decoy | c3 | 5+ | #5 | 71/81, gut 8 | Not yet on #4 and #5 (#13: colour, too many elements, finish) | ~$21.5 | stopped (2 Not-yet limit) |
+| tech-phone-tilt | tech | 4 | #1 | 63/81, gut 7 (sent back) | - | ~$41 | moved to Mon 14 |
+| 67-faq | web | 0 | - | - | concept approved 15:55 | cap $30 | building |
+| tech-tap-pay | tech | 0 | - | - | - | cap $30 | hero + script |
+
+Client Good vs owner grade: 3 drafts graded 8/10 by the owner chat, client Good on 0 of 3 (all Not yet). The owner chat grades about one point high against the client: section G added to design/anchor-lazy-v3.md (6 items from Feedback #11-#13), to be answered before any 8.
+Stage points today (retries + later faults; client-reached counts 2): Scriptwriter ~12 (PACE on 10+ drafts), Motion designer ~10 (pops, still holds, wrap jump, HDMI fades, legs), Producer ~7 (3 x 8/10 the client rejected, a 55/78 draft shown, critic subagents allowed), Sound designer ~3 (N14 guessing on 66-focus; the measure was at fault). Weakest: Scriptwriter, fixed today as a SCRIPT CHECK (scripts/script-gate.mjs), not only a skill line.
+Cost per reel (11 Dec): no reel posted from today's work yet except HDMI tonight; HDMI is the costliest single reel to date (~$100+ with renders). Weekend test spend vs the $175-315 estimate: owner chat to read the meters tonight.
+Anchor: no change. No posted reel beat lazy-v3 (needs critic gut 8.5+ AND the client's Good); HDMI posts at gut 7.
