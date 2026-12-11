@@ -3483,3 +3483,7 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
 
 ## 11 Dec 2026 - owner chat hand-over (owner chat)
 - The old owner chat (2 days, $121) hands over to a fresh one to cut re-reading cost. State, open questions to the client, cost picture and lessons: design/owner-handover-2026-12-11.md.
+
+## 11 Dec 2026 - draft video in the app (tooling, part A of 4; owner chat job, cap $18)
+- New: `scripts/draft-upload.mjs` and Worker `POST /api/drafts/upload` (STAGE_KEY) put a draft MP4 in the private R2 bucket as drafts/<reel>-d<n>.mp4 and send one "draft" push; `GET /api/drafts`; the reel page plays it at the top with Good / Not yet + a note (Feedback `DRAFT <name> #<n>: Good` / `Not yet: <note>`); the stills buttons move to the video once a draft exists. The Draft workflow uploads after a PASS. Test scripts/qa/app-draft-test.mjs (in `npm run check`). Doc design/draft-check.md, runbook-reels "Queue and stills".
+- Not changed: any reel file, the gates (part B), the skills (part C), the probe (part D). Lesson: html-validate is not installed in this container (`npx --yes html-validate "templates/**/*.html"` works).

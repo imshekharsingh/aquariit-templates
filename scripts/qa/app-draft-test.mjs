@@ -1,0 +1,64 @@
+// App draft-video test (owner chat, 11 Dec 2026): the Draft workflow's MP4 shows on the reel's page with Good / Not yet.
+// 1. draftReacts() from templates/index.html (the Feedback text "DRAFT <name> #<n>: Good" / "...: Not yet: <note>"); 2. the page structure; 3. the Worker: upload (STAGE_KEY),
+// numbering, list, serving the MP4 and the "draft" push type. Run: node scripts/qa/app-draft-test.mjs
+import { readFileSync } from 'node:fs';
+const html = readFileSync(new URL('../../templates/index.html', import.meta.url), 'utf8');
+let bad = 0; const ok = (n, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n}`); };
+const a = html.indexOf('// TODAY-START'), b = html.indexOf('// TODAY-END');
+const { draftReacts } = new Function(html.slice(a, b) + '; return { draftReacts };')();
+const dr = draftReacts([
+  { text: 'DRAFT showreel-x-y #2: Not yet: the number is too small', created: '2026-12-12T10:00:00Z' },
+  { text: 'DRAFT showreel-x-y #1: Good', created: '2026-12-12T08:00:00Z' },
+  { text: 'DRAFT showreel-x-y #2: Good', created: '2026-12-12T11:00:00Z' },
+  { text: 'STILLS showreel-x-y: Looks good. Keep going.', created: '2026-12-12T07:00:00Z' },
+  { text: 'DRAFT nothing #1: Good', created: '2026-12-12T07:00:00Z' },
+]);
+ok('Good is read per draft number', dr['showreel-x-y'] && dr['showreel-x-y']['1'].v === 'good');
+ok('the newest reaction on a draft counts', dr['showreel-x-y']['2'].v === 'good' && dr['showreel-x-y']['2'].at === '2026-12-12T11:00:00Z');
+ok('Not yet is read', draftReacts([{ text: 'DRAFT showreel-a #3: Not yet: slower', created: 'x' }])['showreel-a']['3'].v === 'notyet');
+ok('a stills reaction or a reel without the showreel- name is not a draft reaction', Object.keys(dr).join() === 'showreel-x-y');
+ok('page: the draft video sits above the video and the stills; the stills lose their buttons when a draft exists', html.indexOf("id = 'r-draft'") > 0 && html.indexOf("id = 'r-draft'") < html.indexOf("stb.id = 'r-stills'") && /function rDraft\(/.test(html) && /if \(hasDraft\(name\)\)/.test(html));
+ok('Good and Not yet post the exact Feedback texts', /'DRAFT ' \+ name \+ ' #' \+ d\.n \+ ': Good'/.test(html) && /': Not yet: ' \+ t/.test(html));
+ok('Today lists a reel whose newest draft has no reaction', /function dPending\(/.test(html) && /dLoadAll\(\)/.test(html));
+ok('the notification switch is listed', /\['draft', 'A draft video is waiting/.test(html));
+
+let DatabaseSync;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('APP DRAFT TEST: worker part skipped (no node:sqlite)'); console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0); }
+const { default: worker } = await import('../../src/worker.js');
+const sql = new DatabaseSync(':memory:');
+const stmt = (q) => { let x = []; const o = { bind(...v) { x = v; return o; }, async run() { const r = sql.prepare(q).run(...x); return { meta: { changes: Number(r.changes) } }; },
+  async first() { return sql.prepare(q).get(...x) || null; }, async all() { return { results: sql.prepare(q).all(...x) }; } }; return o; };
+const DB = { exec: async (q) => { sql.exec(q); }, prepare: stmt, batch: async (l) => { for (const y of l) await y.run(); } };
+const store = new Map();   // a fake R2: key -> { buf, uploaded, type }
+const REELS = { async put(k, buf, o) { store.set(k, { buf, uploaded: new Date(), type: o && o.httpMetadata && o.httpMetadata.contentType }); },
+  async list({ prefix }) { return { objects: [...store].filter(([k]) => k.startsWith(prefix)).map(([key, v]) => ({ key, size: v.buf.length, uploaded: v.uploaded })), truncated: false }; },
+  async get(k) { const v = store.get(k); return v ? { body: v.buf, size: v.buf.length, uploaded: v.uploaded, httpEtag: '"e"', httpMetadata: { contentType: v.type } } : null; },
+  async head(k) { const v = store.get(k); return v ? { size: v.buf.length, uploaded: v.uploaded, httpEtag: '"e"' } : null; } };
+const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', STAGE_KEY: 'test-key', DB, REELS, ASSETS: { fetch: async () => new Response('{}') } };
+const ctx = { waitUntil() {} };
+const lg = await worker.fetch(new Request('https://t/login', { method: 'POST', body: new URLSearchParams({ username: 'u', password: 'p' }) }), env, ctx);
+const cookie = (lg.headers.get('Set-Cookie') || '').split(';')[0];
+const mp4 = () => { const u = new Uint8Array(4096); u.set([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70], 0); return u; };   // "ftyp" at byte 4
+const up = async (reel, body, headers) => { const r = await worker.fetch(new Request(`https://t/api/drafts/upload?reel=${reel}`, { method: 'POST', headers, body }), env, ctx); return { s: r.status, j: await r.json().catch(() => ({})) }; };
+let r = await up('showreel-t-one', mp4(), {});
+ok('upload without the key is refused', r.s === 401 && store.size === 0);
+r = await up('showreel-t-one', mp4(), { 'X-Stage-Key': 'test-key' });
+ok('first upload is draft 1 and is stored under drafts/', r.s === 200 && r.j.n === 1 && store.has('drafts/showreel-t-one-d1.mp4'));
+r = await up('showreel-t-one', mp4(), { 'X-Stage-Key': 'test-key' });
+ok('the next upload is draft 2', r.j.n === 2 && store.has('drafts/showreel-t-one-d2.mp4'));
+r = await up('showreel-t-one-d', mp4(), { 'X-Stage-Key': 'test-key' });
+ok('another reel whose name starts the same is numbered on its own', r.j.n === 1);
+r = await up('showreel-t-one', new Uint8Array(4096), { 'X-Stage-Key': 'test-key' });
+ok('a file that is not an MP4 is refused', r.s === 400);
+r = await up('bad name', mp4(), { 'X-Stage-Key': 'test-key' });
+ok('a bad reel name is refused', r.s === 400);
+ok('the push is skipped without sign-ups, never an error', (await up('showreel-t-two', mp4(), { 'X-Stage-Key': 'test-key' })).j.push !== undefined);
+const get = async (path) => worker.fetch(new Request('https://t' + path, { headers: { Cookie: cookie } }), env, ctx);
+let l = await (await get('/api/drafts?reel=showreel-t-one')).json();
+ok('the list is that reel only, newest draft first', l.drafts.length === 2 && l.drafts[0].n === 2 && /^\/reels\/drafts\/showreel-t-one-d2\.mp4\?v=\d+$/.test(l.drafts[0].video));
+l = await (await get('/api/drafts')).json();
+ok('no reel: the newest draft of each reel', l.drafts.length === 3 && l.drafts.filter((d) => d.reel === 'showreel-t-one')[0].n === 2);
+const v = await get(l.drafts[0].video);
+ok('the draft MP4 is served to the signed-in client', v.status === 200 && v.headers.get('Content-Type') === 'video/mp4');
+ok('and not to a visitor', (await worker.fetch(new Request('https://t/api/drafts?reel=showreel-t-one'), env, ctx)).status === 401);
+console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0);

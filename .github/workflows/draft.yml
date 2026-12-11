@@ -81,6 +81,15 @@ jobs:
           { echo '### Draft'; echo; echo '```'; grep -E '^(PASS|FAIL|WARN|SKIP|DRAFT|LAB|[0-9]+ pass|VOICE|FRAMES|SOUND|OUTPUT)' draft.log | cut -c1-260; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           grep -E '^FAIL ' draft.log | head -8 | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Draft::$l"; done
           exit $rc
+      - name: Draft video to the app (Good / Not yet on the client's phone)
+        # owner chat, 11 Dec 2026 (design/draft-check.md): after a PASS the 540x960 draft with the real voice goes to the app (R2 drafts/, the reel's page, one push).
+        # A failed upload never fails the draft; the builder then reads the line and sends it by hand (node scripts/draft-upload.mjs <reel> <file>).
+        if: success()
+        continue-on-error: true
+        env:
+          STAGE_KEY: ${{ secrets.STAGE_KEY }}
+        run: |
+          for f in out/draft/*/*.mp4; do case "$f" in *.silent.mp4) continue;; esac; [ -f "$f" ] && node scripts/draft-upload.mjs "$f" | tee -a "$GITHUB_STEP_SUMMARY"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
