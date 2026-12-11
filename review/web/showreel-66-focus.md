@@ -3,8 +3,8 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft 5 (owner chat go 11 Dec: timing only) dispatched on claude/web-66-focus-d5-timing: voice.at 0.4 / 3.79 / 8.04 / 11.36 / 14.17 (lines 3-5 0.25 s earlier), nothing else changed. Nothing in the app yet.
-NEXT: builder: on PASS, draft #5 into the app, tell the owner chat, stop; on FAIL, report the readings and stop.
+STEP: draft #1 in the app (build draft 5, run 48757787677, PASS c497990e; postOn 2026-12-11, hidden): waiting for the client (Good / Not yet) and the owner chat's grade.
+NEXT: owner chat: grade draft #1, start the reviewer on the draft; client reacts in the app. Before the render: N14 +7.4 dB (FINAL decides; read the HITLIST) and the flaky TEXT CLEAR on the card corners.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
@@ -31,6 +31,9 @@ DRAFT 4: FAIL f2a1e8a8 PACE: pause too long 1.40 s (at most 1.2 s, one payoff up
 - N14 rose again (+7.0, +7.2, +7.7, now +8.1) after restoring the soft cues and compressing the loud ones, so the soft-hit idea is wrong as well. N14 is report-only on the draft; the FINAL decides it. It needs a measured look at the lab's HITLIST on a downloaded draft (blob host blocked here), not another guess.
 - FLICKER 49.4 at 1.53 s: likely the finger now entering from the frame edge (a large move in 0.4 s) just before the 1.6 s tap; WARN only.
 - TEXT CLEAR (preflight-all, render gate): fails at random spots on the shop card's corners run to run, and so does the draft-3 scene, so it is not new. It needs a look before the render.
+
+## Draft 5 (builder, 11 Dec, run 48757787677, branch claude/web-66-focus-d5-timing; owner chat go, timing only)
+DRAFT 5: PASS c497990e: PACE 43 words in 16.5 s = 2.60 words/s; sentences 3.33 / 3.87 / 3.60 / 3.42 / 4.02 words/s; ENDING (last word 2.9 s before the end), HARMONY (H4 0.83, H6 0.28), BULK (0 px). WARN: FLICKER (peak 49.4 at 1.53 s, the finger entering before the 1.6 s tap), N14 +7.4 dB (report only on the draft; the FINAL decides). The workflow put it in the app: "draft #1 of showreel-66-focus is in the app".
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
