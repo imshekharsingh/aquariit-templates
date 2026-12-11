@@ -22,16 +22,20 @@ ok('Good and Not yet post the exact Feedback texts', /'DRAFT ' \+ name \+ ' #' \
 ok('Today lists a reel whose newest draft has no reaction', /function dPending\(/.test(html) && /dLoadAll\(\)/.test(html));
 ok('the notification switch is listed', /\['draft', 'A draft video is waiting/.test(html));
 
+// STATUS of a draft (12 Dec 2026): Waiting for you / Sent back by owner chat / Replaced by draft #n / Good / Not yet
+const { draftStatus } = new Function(html.slice(a, b) + '; return { draftStatus };')();
+const gd = (n, grade) => ({ reel: 'showreel-x-y', n, grade });
+ok('graded 8/10 or better: Waiting for you', draftStatus(gd(2, { score: '60/78', verdict: 'v', gut: '8/10', status: 'waiting' }), 2, null).t === 'Waiting for you');
+const sb = draftStatus(gd(2, { score: '50/78', verdict: 'Flat opening', weak: ['a', 'b'], gut: '6/10', status: 'sent-back' }), 2, null);
+ok('graded below 8: Sent back by owner chat, with the reason and "draft #3 in progress"', sb.t === 'Sent back by owner chat' && /Flat opening/.test(sb.why) && /a · b/.test(sb.why) && sb.next === 'Draft #3 in progress');
+ok('an old grade with no status is Waiting for you; an ungraded draft is not', draftStatus(gd(1, { score: '60/78', verdict: 'v' }), 1, null).k === 'waiting' && draftStatus(gd(1, null), 1, null).k === 'grading');
+ok('an older draft is Replaced by draft #n, whatever its grade or tap', draftStatus(gd(1, { gut: '9/10', status: 'waiting' }), 3, { v: 'good' }).t === 'Replaced by draft #3');
+ok('the client tap shows as Good / Not yet on the newest draft', draftStatus(gd(2, { status: 'sent-back' }), 2, { v: 'good' }).t === 'Good' && draftStatus(gd(2, { status: 'waiting' }), 2, { v: 'notyet' }).t === 'Not yet');
+ok('the page shows the status under the video, and on the Today Draft step', /var ds = draftStatus\(d, d\.n/.test(html) && /el\('div', 'dstat ' \+ d\.status\.k/.test(html));
+ok('a sent-back draft is not in the "needs you" list', /st\.k === 'waiting' \|\| st\.k === 'grading'/.test(html));
+
 let DatabaseSync;
-try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('APP DRAFT TEST: worker part skipped (no node:sqlite)'); const gr = async (b, h = { 'X-Stage-Key': 'test-key' }) => { const r = await worker.fetch(new Request('https://t/api/drafts/grade', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(b) }), env, ctx); return { s: r.status, j: await r.json().catch(() => ({})) }; };
-ok('a grade without the key is refused', (await gr({ reel: 'showreel-t-one', n: 2, score: '60/78', verdict: 'x' }, {})).s === 401);
-ok('a grade for a draft that is not there is refused', (await gr({ reel: 'showreel-t-one', n: 9, score: '60/78', verdict: 'x' })).s === 404);
-ok('a grade needs a score and a verdict', (await gr({ reel: 'showreel-t-one', n: 2, score: '60/78' })).s === 400);
-ok('a grade is stored', (await gr({ reel: 'showreel-t-one', n: 2, score: '61/78', verdict: 'Alive but the number is small', weak: ['a', 'b', 'c', 'd'], sections: ['Core 8/10'] })).s === 200);
-l = await (await get('/api/drafts?reel=showreel-t-one')).json();
-ok('the list carries the grade on its draft (three weaknesses at most), none on the other', l.drafts[0].grade.score === '61/78' && l.drafts[0].grade.weak.length === 3 && !l.drafts[1].grade);
-ok('the page shows the grade under the video', /d\.grade/.test(html) && /'Grade ' \+ d\.grade\.score/.test(html));
-console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0); }
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('APP DRAFT TEST: worker part skipped (no node:sqlite)'); console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0); }
 const { default: worker } = await import('../../src/worker.js');
 const sql = new DatabaseSync(':memory:');
 const stmt = (q) => { let x = []; const o = { bind(...v) { x = v; return o; }, async run() { const r = sql.prepare(q).run(...x); return { meta: { changes: Number(r.changes) } }; },
@@ -40,7 +44,7 @@ const DB = { exec: async (q) => { sql.exec(q); }, prepare: stmt, batch: async (l
 const store = new Map();   // a fake R2: key -> { buf, uploaded, type }
 const REELS = { async put(k, buf, o) { store.set(k, { buf, uploaded: new Date(), type: o && o.httpMetadata && o.httpMetadata.contentType }); },
   async list({ prefix }) { return { objects: [...store].filter(([k]) => k.startsWith(prefix)).map(([key, v]) => ({ key, size: v.buf.length, uploaded: v.uploaded })), truncated: false }; },
-  async get(k) { const v = store.get(k); return v ? { body: v.buf, size: v.buf.length, uploaded: v.uploaded, httpEtag: '"e"', httpMetadata: { contentType: v.type } } : null; },
+  async get(k) { const v = store.get(k); return v ? { body: v.buf, size: v.buf.length, uploaded: v.uploaded, httpEtag: '"e"', httpMetadata: { contentType: v.type }, async json() { return JSON.parse(typeof v.buf === 'string' ? v.buf : new TextDecoder().decode(v.buf)); } } : null; },
   async head(k) { const v = store.get(k); return v ? { size: v.buf.length, uploaded: v.uploaded, httpEtag: '"e"' } : null; } };
 const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', STAGE_KEY: 'test-key', DB, REELS, ASSETS: { fetch: async () => new Response('{}') } };
 const ctx = { waitUntil() {} };
@@ -69,4 +73,21 @@ ok('no reel: the newest draft of each reel', l.drafts.length === 3 && l.drafts.f
 const v = await get(l.drafts[0].video);
 ok('the draft MP4 is served to the signed-in client', v.status === 200 && v.headers.get('Content-Type') === 'video/mp4');
 ok('and not to a visitor', (await worker.fetch(new Request('https://t/api/drafts?reel=showreel-t-one'), env, ctx)).status === 401);
+const gr = async (b, h = { 'X-Stage-Key': 'test-key' }) => { const r = await worker.fetch(new Request('https://t/api/drafts/grade', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(b) }), env, ctx); return { s: r.status, j: await r.json().catch(() => ({})) }; }
+ok('a grade without the key is refused', (await gr({ reel: 'showreel-t-one', n: 2, score: '60/78', verdict: 'x' }, {})).s === 401);
+ok('a grade for a draft that is not there is refused', (await gr({ reel: 'showreel-t-one', n: 9, score: '60/78', verdict: 'x' })).s === 404);
+ok('a grade needs a score and a verdict', (await gr({ reel: 'showreel-t-one', n: 2, score: '60/78' })).s === 400);
+ok('a grade is stored', (await gr({ reel: 'showreel-t-one', n: 2, score: '61/78', verdict: 'Alive but the number is small', weak: ['a', 'b', 'c', 'd'], sections: ['Core 8/10'] })).s === 200);
+l = await (await get('/api/drafts?reel=showreel-t-one')).json();
+ok('a grade with no gut and no status is stored as waiting', l.drafts[0].grade.status === 'waiting' && l.drafts[0].grade.gut === null);
+ok('a bad gut mark is refused', (await gr({ reel: 'showreel-t-one', n: 2, score: '61/78', verdict: 'x', gut: '11/10' })).s === 400);
+let g2 = await gr({ reel: 'showreel-t-two', n: 1, score: '40/78', verdict: 'Flat', gut: '6/10' });
+ok('gut below 8 is stored as sent-back, and no push goes out for it', g2.s === 200 && g2.j.status === 'sent-back' && g2.j.push.skipped === 'sent-back');
+g2 = await gr({ reel: 'showreel-t-one', n: 2, score: '70/78', verdict: 'Good', gut: '9/10' });
+ok('gut 8 or better is waiting, and the push step runs for it', g2.j.status === 'waiting' && g2.j.push.skipped !== 'sent-back');
+ok('an explicit status wins over the gut mark', (await gr({ reel: 'showreel-t-one', n: 2, score: '70/78', verdict: 'Good', gut: '9/10', status: 'sent-back' })).j.status === 'sent-back');
+await gr({ reel: 'showreel-t-one', n: 2, score: '61/78', verdict: 'Alive but the number is small', weak: ['a', 'b', 'c', 'd'], sections: ['Core 8/10'] });
+l = await (await get('/api/drafts?reel=showreel-t-one')).json();
+ok('the list carries the grade on its draft (three weaknesses at most), none on the other', l.drafts[0].grade.score === '61/78' && l.drafts[0].grade.weak.length === 3 && !l.drafts[1].grade);
+ok('the page shows the grade under the video', /d\.grade/.test(html) && /'Grade ' \+ d\.grade\.score/.test(html));
 console.log(bad ? `APP DRAFT TEST: ${bad} FAILED` : 'APP DRAFT TEST: all passed'); process.exit(bad ? 1 : 0);
