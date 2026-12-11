@@ -3,7 +3,7 @@
  "seek": "scripts/channel3/last-step.html",
  "engine": "design",
  "dt": 2,
- "dur": 19.2,
+ "dur": 19.25,
  "fps": 30,
  "blur": 3,
  "shutter": 0.1,
@@ -11,19 +11,21 @@
  "vignette": false,
  "cover": 0.9,
  "voice": {
-  "text": "The last step is not missing, it is hidden. Grey stairs on a grey floor give your eyes no edge to find. English building rules ask for a contrasting strip, fifty five millimetres wide, on each edge. Add one to your own stairs and every edge is easy to see.",
+  "text": "The last step isn't missing, it's hidden. Grey stairs on a grey floor give your eyes no edge to find. English building rules ask for a contrasting strip on each edge. The strip is fifty five millimetres wide. Add one, and every edge is easy to see.",
   "voice": "af_heart",
   "speed": 1,
   "gap": [
-   1.0,
-   1.4,
-   1.0
+   0.85,
+   1.2,
+   0.85,
+   0.85
   ],
   "at": [
    0.3,
-   3.45,
-   7.89,
-   14.4
+   2.95,
+   7.21,
+   11.83,
+   15.23
   ]
  },
  "experiment": {
@@ -31,7 +33,7 @@
   "change": "first reel on the 11 Dec floor and finish layer (grade, dissolves; capture noGpu): one stair model as the hero, Spruce and saffron, the pencil wipe puts the strips on",
   "vs": "median"
  },
- "caption": "Why do we miss the last step? 🪜 It is not missing. It is hidden. Grey stairs on a grey floor give the eye no edge to find.\n\n1. Each step edge blends into the next.\n2. A contrasting strip on the edge shows where each tread ends.\n3. English building guidance for buildings other than homes (Approved Document M, volume 2) asks for a contrasting strip 55 mm wide on both the tread and the riser of each step nosing.\n4. Scotland's building standards guidance also says stairs should have contrasting nosings.\n\nThe useful bit: a strip of contrasting tape on your own stairs makes every edge easier to see. In the US, the ADA Standards recommend contrast on the top and bottom steps but do not require it.\n\nSources: Approved Document M vol 2 (2024 amendments), gov.uk; Scottish Building Standards technical handbook 2022 section 4.3; US Access Board ADA guide, chapter 5. Read Dec 2026. The stairs and foot are drawn examples.\n\nWhich step on your stairs is hardest to see? 👇 Send this to someone who has missed one.",
+ "caption": "Why do we miss the last step? 🪜 It is not missing. It is hidden. Grey stairs on a grey floor give the eye no edge to find.\n\n1. Each step edge blends into the next.\n2. A contrasting strip on the edge shows where each tread ends.\n3. English building guidance for buildings other than homes (Approved Document M, volume 2) asks for a contrasting strip on each step edge, 55 mm wide on both the tread and the riser.\n4. Scotland's building standards guidance also says stairs should have contrasting nosings.\n\nThe useful bit: a strip of contrasting tape on your own stairs makes every edge easier to see. In the US, the ADA Standards recommend contrast on the top and bottom steps but do not require it.\n\nSources: Approved Document M vol 2 (2024 amendments), gov.uk; Scottish Building Standards technical handbook 2022 section 4.3; US Access Board ADA guide, chapter 5. Read Dec 2026. The stairs and foot are drawn examples.\n\nWhich step on your stairs is hardest to see? 👇 Send this to someone who has missed one.",
  "keywords": [
   "stair nosing",
   "missed the last step",
@@ -67,8 +69,8 @@
  "qa": {
   "edges_ok": [
    {
-    "from": 10.5,
-    "to": 13.1,
+    "from": 11.3,
+    "to": 14.3,
     "sides": [
      "left",
      "top",
@@ -86,7 +88,7 @@
   "textclear_ok": [
    [
     0,
-    19.2,
+    19.25,
     "the swatch labels, the 55 mm marks and the chip sit on or by the model by design; captions on their own pill"
    ]
   ],
