@@ -1,0 +1,85 @@
+# The premium bar: 69 points (client and owner chat, 10 Dec 2026, built on web showreel-65-lazy-v3)
+Every reel on every channel is checked against ALL of these before the owner chat calls it ready. This list is never shrunk, summarised or shortened (ground rule 0, client 11 Dec); premium-standard.md F1-F11 are
+only measurement methods for some points. A point that does not apply to a reel is marked n/a with a reason, never skipped silently.
+Judge in motion: a full-reel 3 fps sheet and the MP4, never one still.
+
+## The 10 (the core)
+1. One clear hero that fills most of the frame.
+2. The view changes with the story: each line gets its own framing (in, out, across).
+3. Few words, big and crisp: nothing you cannot read on a phone.
+4. Physical motion: anticipation, weight, overshoot, settle.
+5. Moments flow into each other: an object from one beat starts the next.
+6. Depth, material and light: real surfaces, contact shadows, light that responds.
+7. A first second that stops the scroll: one bold image on frame 0.
+8. Sound under every movement, in sync.
+9. Faultless finish: nothing cut at the edge, no empty bubbles, no one-frame jumps.
+10. One memorable visual idea.
+
+## Continuity and layout
+11. A rebuilt part hands over to the rest with no drop in style.
+12. Captions never cover the action happening at that moment.
+13. Words and numbers are planned for every camera position; they never vanish when the camera moves.
+14. When the voice says a number, you see it.
+15. Anything flying in comes from a source you can see.
+16. Test clips carry the real voice, so sound can be judged too.
+17. Motion trails read as objects moving, never thin lines or scratches.
+18. Dimming for focus never makes the main object dull or muddy.
+19. Each beat has one bold image, not just more things moving.
+20. No faint headline showing through the main object during a camera move.
+21. Nothing flying passes over on-screen text.
+22. No key object stays half cut at the frame edge for more than a blink.
+23. No pulse ring or glow crosses the frame edge during a camera move.
+24. Every new shot is a designed frame with no large empty area.
+25. Moving between objects feels like one connected scene, not two places.
+26. The main object never shrinks during a camera move: move the camera, not the size.
+27. The caption has its own clear band and never sits on the content.
+28. A repeated label appears one at a time, never as a cluster.
+29. The last frame matches the first, so the reel loops.
+30. A fixed layout still changes framing on every story beat.
+31. The number that tells the story is big when it matters, never a small badge.
+32. The main object is centred, not pushed to one side.
+33. Each camera stop holds at least 1 s.
+34. Small moving items stay countable, never merging into a bar.
+35. Things near the edge keep a clear gap from it.
+
+## Sizes and readability
+36. No opaque object covers text that is still meant to be read.
+37. The keyword of each line is 180 px+ at 1080, not just the number.
+38. Payoff objects are big (160 px+), never small chips.
+39. The objects of the last beat are big, never about 65 px.
+40. No object shows doubled for even 1-2 frames in a cross-fade.
+41. Sound cues follow the picture's new event times after every motion change.
+42. Picture cues are re-checked against the REAL voice word times.
+43. The ending gets its own framing and the biggest object.
+44. There is never an empty headline moment.
+45. Before and after sit side by side at the ending.
+46. Everything that carries the story is at least 5 % of the frame width.
+47. Nothing leaves by sliding off; it goes into something on screen.
+48. A camera move, a resize and a scroll never start at the same instant.
+49. No empty card or box is ever on screen, even for a moment.
+50. A headline change never shows two headlines stacked.
+51. Symbols are recognisable at a glance (a browser looks like a browser, a person like a person).
+52. Words never cross the frame edge during a camera move.
+
+## Finish
+53. One glow at most per frame, only on the moment that matters.
+54. Depth from shadows and light, never from outlines.
+55. Two type weights at most; counting numbers do not wobble in width (tabular figures).
+56. Spacing on one consistent grid.
+57. One accent colour per beat; colour marks focus and nothing else.
+58. Smooth gradients, no banding (fine dither if needed).
+59. Every move eases in and out; nothing at a constant mechanical speed.
+60. Small materials look real (glass, brushed metal, soft paper).
+61. Arrivals are staggered so the eye reads one thing at a time.
+62. The 100 % zoom check: any paused frame looks like a finished poster.
+63. Sound cues sit on the current event times (re-timed after every motion pass).
+64. Line widths are one system for the whole reel.
+65. At the busiest moment everything but the main action fades back.
+66. A "slam" sells itself through motion, with no extra rings.
+67. Two line weights in the whole reel, never more.
+68. One mark per idea: never a tag and a badge on the same thing.
+69. Every video is checked frame by frame for one-frame flashes before anyone sees it; still frames are never enough.
+
+## Added 11 Dec (owner chat, after two reels passed every check and still played like slides)
+- The full reel is judged at 3 fps by the owner chat before any draft: no 1.0 s span without a visible change, no empty black band, every label 36-40 px+.
+- "Would I keep watching past 3 s on a phone?" is asked before any score of 8+, and the score names what makes the reel alive.
