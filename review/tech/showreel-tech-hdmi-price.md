@@ -216,3 +216,8 @@ Bars: B1 FAIL, B2 PASS 3.86, B3 FAIL, B4 PASS (luma min 47.9, H4 0.64, H6 0.25),
 - Owner chat story points: the $4 cable brightens on "the certified one" with a 3.5 px leader; the $40 cable and tag dim on "has passed official tests"; a second headline "4K · 120 Hz: PROVEN." on "four K" (same no-stacking swap); the card shrinks on "four" (nit a).
 - Plugs close-up framing raised (1.4 at y 515) so the caption never sits on the lower cable; a commented-out line that had disabled the headline letters' rise since Draft 9 restored.
 PREFLIGHT-ALL: PASS 2554f849 (showreel-tech-hdmi-price, 44 s)
+- DRAFT 12 (CI run 48724931648 @7111a07): FAIL b88e1de7: FLICKER jump 7.3 at 14.10 s (the filtered $40 tag stuttered as it began to drop). HARMONY H4 0.64 / H6 0.24; all else PASS.
+- DRAFT 13 (CI run 48726229501 @eafcc51): PASS 2554f849: PACE pauses 1.14 / 1.50, ENDING 1.4 s, LOUD -13.9 LUFS / -2.4 dBTP, HARMONY H4 0.64 / H6 0.24, FLICKER, EDGES, POP PASS.
+  On the CI file: B2 1 s diff min 3.75, B4 luma min 59.4 (median 73.1), band under the caption (y 83-95 %) luma 68-69; the "?" never enters the caption band (checked at 9.4-9.85 s at full size).
+  PREFLIGHT-ALL PASS 2554f849 (same fingerprint), SAFE ZONE ok, OVERLAP none, BAND clear. 3 fps sheet (real voice): review/tech/showreel-tech-hdmi-price.rescue-sheet-3fps.jpg
+GATE: READY TO RENDER 2554f849 (draft 48726229501 PASS, PREFLIGHT-ALL PASS 2554f849, review-gate passes locally; render not dispatched by the builder; the critic confirms the final MP4)
