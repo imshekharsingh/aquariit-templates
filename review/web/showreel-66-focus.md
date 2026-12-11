@@ -3,8 +3,8 @@
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: draft 4 FAIL (run 48756543809, f2a1e8a8): PACE, one pause too many over 1.2 s (1.40 after line 2; the payoff 1.32 is the one allowed). Everything else PASS or report-only. Stopped (one draft only). Nothing in the app.
-NEXT: owner chat: go or no for one more draft with voice.at 3 and 4 and 5 moved 0.25 s earlier (8.04 / 11.36 / 14.17); nothing else changes.
+STEP: draft 5 (owner chat go 11 Dec: timing only) dispatched on claude/web-66-focus-d5-timing: voice.at 0.4 / 3.79 / 8.04 / 11.36 / 14.17 (lines 3-5 0.25 s earlier), nothing else changed. Nothing in the app yet.
+NEXT: builder: on PASS, draft #5 into the app, tell the owner chat, stop; on FAIL, report the readings and stop.
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
