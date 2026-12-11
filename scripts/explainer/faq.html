@@ -1356,7 +1356,11 @@ if (typeof PA !== 'undefined') PA.install();   // every object the scene draws g
 // the finish layer's hero (rim on the help card) and its dissolve list (the stage's own ids)
 (function(){ var O = {"rim":"#cardw","soften":"#vp [id]"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
-    PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
+    PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t);
+      // draft #2 flicker 98.8 at 10.77 s (the hand vanished for one frame): at the end of a dissolve PF.apply clears an inline opacity equal to its own last value;
+      // when the scene itself had just written "1" the element dropped to its CSS 0 for a frame (66-focus, client D2). Keep the scene's own "1".
+      var keep = []; document.querySelectorAll('#vp [id]').forEach(function(e){ if (e.style.opacity === '1') keep.push(e); });
+      PF.apply(t); keep.forEach(function(e){ if (e.style.opacity === '') e.style.opacity = '1'; }); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
   function ready(){ var sv = window.setVoice; if (sv && !sv.__pf) { window.setVoice = function(){ var r = sv.apply(this, arguments); on(); return r; }; window.setVoice.__pf = 1; } on(); }
   if (document.documentElement.hasAttribute('data-ready')) ready();
