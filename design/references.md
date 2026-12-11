@@ -611,3 +611,20 @@ Calm and elegance (client ask): rules CALM-1..8 measured with scripts/qa/calm-me
 the frame, pauses 12-27 % but none over 1.5 s, overshoot on at most 15 % of moves, 50 %+ negative space, edge clutter 7 % or less, saturation 0.30 or
 less, one type family with two weights and three sizes, one 4-column grid); skills it names (Lemo Opuscar, Video ShotCraft, Blender MCP, Manim, pixelfx,
 librosa, React Three Rapier) with a recommendation each: review/refs/ref-43/calm-and-skills.md.
+
+## Refs 39, 40, 41 · studied 11 Dec 2026 (client yes; graded by "overall visual experience as human", watched first)
+Anchors: Ref 42 = 9, Ref 43 = 9 (client), lazy-v3 = 8. Full grades, sheets, frames: review/refs/ref-39/, ref-40/, ref-41/ (grade.md in each).
+- **Ref 39: the same reel as Ref 43** (@sansser.ai, recorded 6 Dec): feel 9/10 by the client's Ref 43 anchor. My first read of 43 (6/10, bar-led) was
+  corrected by the client: its calm light ground, motion-blur arrivals and one-card rhythm are what they feel. Rules: T43-1..4, CALM-1..8.
+- **Ref 40 "Ten motion effects"** (@sys_design_60, 99.7 s): feel 8/10. One section template repeated exactly (lime index about 130 px, heavy title
+  about 110 px cap at -4 % tracking, mono meta 30-34 px, one demo panel, a "use it for" chip), four colours (#0b0c0d ground, cobalt #183de6
+  panel, lime #67e11b for action only, paper #efede1). Rules E40-1..5: one section template, an anatomy / exploded view with leader lines to
+  mono tags, UI that works as proof (scramble-lock, route draw, variable font), four colour roles, a takeaway chip. Loses on 45 % still, 100 s
+  length, small captions, panels under the buttons.
+- **Ref 41 "Golden color ratio"** (@niki.aroca, 28.3 s): feel 7/10; the colour definition the client asked for. From main #24B3A7 (H 175, S 80,
+  B 70): accent = hue - 137.5 degrees with B to 95 (#F2AA30); light = S x 0.382 (#8FCFC9); dark = B x 0.382 (#0E4440, also the text ink); ground
+  #111B1A tinted with the main hue; accent only on the one button. Rules G41-1..4: four roles from one main by fixed ratios, tinted neutrals, an
+  area budget (accent 10 % or less), depth from value steps and a main-to-light gradient (glow only as Ref 42's radial lift). Per-channel proposal
+  keeping the client's looks: web Aubergine glow gets ladders #BAA2CF / #1A0F22 and a rare golden-partner gold #F2DC69 beside coral; tech Copper
+  night is already a golden pair (copper H 20 / mint H 163) and gets #CFAA98 / #4B2817 / #245849; Turns Out Burgundy keeps gold and gets
+  #CF99A5 / #240B11 / #F7E5C5 (swatches: review/refs/ref-41/swatches-g41-per-channel.png).
