@@ -6,7 +6,7 @@ tech-ear-note-v2's kit blocks, the scene itself is new), config scripts/explaine
 
 ## LOCKED (approved points; a later fix may not break any line)
 1. Facts only from the concept; nothing from its DO NOT SAY list; the unlabelled cable is never shown failing (its signal ends on "?", "NO LABEL = NO PROOF").
-2. Script as TIMED (36 words, 3 lines); voice af_heart speed 1.0.
+2. Script as TIMED (40 words, 3 lines; the concept's 36 was a miscount, critic d2); voice af_heart speed 1.0.
 3. Engine HTML seek scene with capture noGpu; tech finish layer = grade only (owner chat, 11 Dec).
 4. Style frame and opening as approved (owner chat 11 Dec, 8/10): hero cross-section scaled, captions at y 70 %, strike-to-TESTED by about 3.5 s, rib texture, contact shadows.
 5. LIGHT-LABEL (owner chat ruling 11 Dec, replaces the approved dark panel): the label tile and scan panel are a light printed label (#f2f3f1 -> #dfe3e1, ink #141a1b, deep green #1f8a4c ticks) with a 2-layer contact shadow; same layout and motion. Reason: HARMONY H4 (no waiver) and F7 light material.
@@ -45,3 +45,73 @@ Polish for the draft (owner chat): floor sheen + 11 % reflection of the lower ca
   (T3b type a), in-out row wipes, tags fall onto the floor and dim (never out of frame).
 - Flash check (owner chat method, 270x480 grey, 30 fps draft): band/foot max 1448 px at 16.47 s (the tags flying back up in the loop), whole max
   2316 px at 16.50 s. Local draft-size capture after the fixes: band/foot 0 px, whole max 941 px at 6.27 s (the label slide).
+
+## CRITIC, DRAFT 2 (11 Dec)
+Independent critic session (built none of this reel). Input: draft 2 MP4, CI run 48691070402, DRAFT: FAIL 5a6bdad6 (FLICKER 13.10-13.13 s only; the
+builder fixes it in draft 3). Watched at 4 fps whole and at 30 fps around every beat (0-1, 3.35-4.35, 5.75-6.75, 7.0-10.6, 11.2-13.6, 13.9-14.9,
+15.8-16.8 s). Side-by-side against the client favourite (tech mini-ports v3): review/tech/showreel-tech-hdmi-price.critic-d2.jpg.
+Note for the Producer: the review file had no draft 2 hand-off line from the Gatekeeper; the run id and fingerprint came from the owner chat's brief.
+
+DRAFT REVIEW (critic, 11 Dec): PREMIUM 6.5 / 7 / 6.5 /10 (animation / cleanliness / premium), COMPOSITION 7/10; LOCKED: 6 of 6 hold; FLOOR: 10 of 11
+- Animation 6.5: every beat has a move on its word (drop 0-0.9 s, strike on "ten" 3.43-3.73 s, TESTED whole 4.15 s, tile slide 5.93-6.20 s, 4K chip
+  9.9 s, rows 13.03-13.55 s), but the line-2 payoff is near invisible: the 4K/120 pulse (8.7-9.6 s) is a 1-2 px dash at phone size, the floor pool lifts
+  +3 % (card: +10 %), and the scan panel stands empty 12.27-13.03 s with no visible scan line.
+- Cleanliness 7: header text doubled in the morph (12.10-12.27 s, 16.27-16.40 s), caption plates empty ahead of unspoken words, both tags piled
+  over the lower coil at 15.5 s.
+- Premium 6.5: against mini-ports (0.2 / 6.4 / 10.25 s) the hero is a mid-grey pair in one fixed view for 16.8 s (mini-ports: a bright silver
+  object, turns and sideways pushes); the light label and palette are clean. What keeps it from 8 after the fixes: one static view (no L3b angle or
+  L3d sideways move) and a darker, smaller hero than mini-ports' silver box; not fixable today without breaking LOCKED 4.
+- Composition 7: three zones clear at 1.0 / 4.2 / 10.6 s (headline 9-25 %, hero 40-60 %, caption top 71 %, nothing below 75 % but floor);
+  13.6-16.0 s the scan panel (x 3-97 %) sits about 7 px (at 1080) above the upper coil, as in the approved style frame.
+- Measured: hero coil-to-plug x 18-83 % (= 65 %, card 56 +-3 %; tags to x 5 %; approved in round 1, LOCKED 4), centre y 51 % at 1.0 / 8.6 / 15.5 s
+  (pass); PRICE OCR box 170 px at 1080 (card 180 px+, LOCKED 4 size); caption words 44 px x-to-ascender, top y 71 % (LOCKED 4: 70 %); plug metal
+  OKLab L 0.945 at the highlight (F7 pass); TESTED #6cd18b on screen (LOCKED 6 #72cf8e after the grade); captions come from the voice word times,
+  "ten" at 3.45 s with the strike, "nothing." on screen at 15.0 s, last word ends 15.2 s.
+- Flash (F10, 270x480 grey, 30 fps): band/foot 0 px; whole max 1091 px at 6.27 s = the label tile slide (declared), next 739 px at 16.13 s (loop).
+- FLOOR: F1 F2 F3 F4 F5 F6 F7 F8 F10 F11 PASS; F9 MISS (doubled header text, an empty panel for 0.75 s, empty caption plates).
+- Facts and safety: nothing from the DO NOT SAY list on screen or in the voice; the unlabelled cable never fails (its pulse ends on "?" and
+  "NO LABEL = NO PROOF"); brand Nordcable invented; HDMI as text only; no real logo; "EXAMPLE PRICES" shown 0-14.4 s (see fix 5).
+- GOLD: below (hero brightness and view changes, 6.4 / 10.25 s vs 6.6 / 10.6 s). STOP 7/10 (0-1 s: tags $4 / $40 readable from frame 0, PRICE at
+  0.5 s). REWATCH 6/10 (the strike at 3.45 s; the end "LABEL." does not return to "PRICE" before the loop rebuilds "10x").
+- Overdone: the double tag fall at 14.35-14.70 s (both tags tumble; the card asks for the $40 tag only). Nothing else is overdone.
+- Not raised (each would change a LOCKED line, owner chat's call if wanted later): PRICE / TESTED size (LOCKED 4), the panel's width and its gap
+  to the coil (LOCKED 4, 5), the 0.1-0.15 s dim of the outgoing headline at 3.85 / 11.55 s (approved opening fix 5, LOCKED 4; T3b reads it as
+  an opacity change).
+- LOCKED 2 note: the TIMED script is 40 words (Output QA PACE counts 40); the line says 36. The words are unchanged since TIMED, so only the
+  number in the line is wrong (the owner chat corrects it; no script change).
+
+FIX (6 items), all before the one render; none touches a LOCKED line:
+1. Panel header doubled at 12.10-12.27 s (morph) and 16.27-16.40 s (loop fold): "CERTIFIED" is drawn over "SPEED". Move the header as one line;
+   keep at least 12 px (at 1080) between SPEED and CERTIFIED on every frame of both morphs. F9. -> Motion designer
+2. Empty scan panel 12.27-13.03 s (0.75 s; F9 allows 2 frames) and no scan line visible at 360 px. Scan line: 2 px #72cf8e, the full panel width,
+   opacity 0.9, from the QR top to the last row 12.30-12.90 s; BRAND starts by 12.45 s ("the label"), MODEL 12.70 s, LENGTH 12.95 s, each
+   wipe 0.3-0.4 s, each tick within 0.3 s of the line passing. Keep the draft 3 FLICKER fix (no one-frame jump over 5.0). -> Motion designer
+3. The line-2 payoff, 8.6-9.8 s: make the certified pulse readable at phone size: a 6 px (at 1080) #72cf8e head with an 80 px fading tail, coil
+   to plug in 0.45-0.5 s from "four" (about 8.6 s); the plug's contacts light in turn within 2 frames of the head; floor pool +10 % on arrival,
+   settled in 0.4 s (now +3 %). The $40 lead's pulse stays neutral (C 0.035 or less) and ends on the red "?" as now. Card motion plan line 2, F5. -> Motion designer
+4. Captions: (a) the dark plate is sized for the whole phrase, so 40-200 px of empty plate sits ahead of unspoken words (3.45-3.75 s "ten",
+   5.95-6.15 s "Only", 14.35-14.70 s "tag", and at every phrase start). The plate grows with the words: at each onset its right edge eases to the
+   new word's right edge + 16 px (at 1080) in 0.12 s, as in the approved style frame ("because"). (b) The key word "certified" is on screen only
+   6.13-6.55 s, then the phrase leaves with a 0.12 s empty band; keep "Only the certified one" as one phrase so "certified" holds 0.8 s or more
+   (to about 6.95 s). -> Motion designer
+5. Payoff, 14.35-16.0 s: both tags fall and the $4 tag lands across the lower coil (15.5 s reads as broken); "EXAMPLE PRICES" types out at
+   14.4 s while both tags stay on screen to 16.8 s. Only the $40 tag drops on "price tag" (about 14.35 s, 0.4 s, type b), lands on the floor with
+   at least 24 px (at 1080) of air from every coil and tag, dims to 40 %; the $4 tag stays on the certified cable; "EXAMPLE PRICES" stays on screen
+   while any tag is visible (concept: drawn example prices, labelled). Card motion plan line 3, payoff line 9. -> Motion designer (landing spot: Art director)
+6. Config qa.palette still lists lead #62d286 and alert #da6155, but LOCKED 6 is #72cf8e / #d56b5f; HARMONY H2 reads qa.palette. Set
+   qa.palette.lead "#72cf8e" and alert "#d56b5f" (and the direction card's palette table) so the final measures the locked hues. -> Gatekeeper
+ENHANCE: next tech reel, one 15-25 deg turn of the hero between chapters (L3b), the move mini-ports has and this reel lacks.
+LOCKED: 6 of 6 hold (1 facts and the unlabelled cable never failing; 2 script and voice af_heart 1.0, word count note above; 3 HTML seek, noGpu,
+grade only; 4 style frame and opening, captions top y 71 %, strike on "ten" 3.43 s, rib texture, contact shadows; 5 light label #f2f3f1 to #dfe3e1,
+dark ink, green ticks, 2-layer shadow; 6 green #72cf8e and red #d56b5f in the scene).
+CRITIC (draft 2, 11 Dec): DRAFT REVIEW: FIX (6 items). The client is most likely to react to the end: both tags piled on the lower cable at 15.5 s.
+The final review follows the one render; CRITIC: READY is written only there.
+
+## BUILDER, critic draft 2 fixes into draft 3 (11 Dec; owner chat GO: one draft 3 carries the row-wipe fix and every critic fix)
+1. Header: CERTIFIED slides right inside the growing panel (never past its edge), then rises into the header after the morph; 17 css (34 px) clear of SPEED; the loop slides the whole panel out right and resets it unseen. DONE.
+2. Scan: starts as the morph ends (no empty panel), a 2 px #72cf8e line across the panel at .9, rows start as the line reaches them (0.38 / 0.66 / 0.94 of its travel), 0.5 s in-out wipes, ticks 0.25 s after each row starts. DONE.
+3. Pulse: from "four", 0.5 s coil to plug, a 6 px head with an 80 px tail in three fading steps; the contacts light 1-2 frames after the head, 50 ms apart; the floor light lifts and settles in 0.4 s (sheen layer .10 -> .24). The $40 pulse stays neutral and ends on "?". DONE.
+4. Captions: (a) the plate's right edge grows with each word (eases from its onset - 0.02 s to + 0.1 s), never ahead of the word; (b) fixed phrases, "Only the certified one" is one phrase (on screen about 0.9 s). DONE.
+5. Ending: only the $40 tag drops on "price tag", landing on the floor 30+ css clear of every cable and tag, dimmed to 40 %; the $4 tag stays on its cable; EXAMPLE PRICES stays. DONE.
+6. qa.palette lead #72cf8e, alert #d56b5f; direction card palette table updated. LOCKED 2 word count corrected to 40. DONE.
+Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear); data-subject on the hero box; OQA LOOK vs gold: the ambient lift halved (edges #0e1213): local preview background 0.130, dark 34 %, grey 18.2 % (one WARN, no FAIL).
