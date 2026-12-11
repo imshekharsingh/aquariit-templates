@@ -1,0 +1,35 @@
+# Review: showreel-67-faq (web, postOn 2026-12-13 postAt 14:00 IST (weekend test, client 11 Dec), hidden until the client's Good and CRITIC: READY)
+
+IDEA: a help card's answers all stay open; the list grows past the fold and the question you wanted ("Can I return it?") slides out of sight while the scroll thumb shrinks; give each <details> the same name and only one opens at a time, with no JavaScript. Hero: the help card with five sand question rows.
+STEP: building draft #1 (builder session_01AYvWRkMqVdp1wiW43RxUTt); waiting for the owner chat's rulings (HUE waiver, calm LEGACY, pixel CALM) before the one draft.
+NEXT: one Draft into the app, then stop for the owner chat's grade.
+TRIED AND REJECTED: hook "Why do all the FAQ answers open at once?" (not true: they stay open, they do not open together) | 9-word line 1 "Each answer you open on this help page stays open." (owner chat: take the 7-word line for about 2.5 w/s) | the card's idle breathe (whole-card pixel change; OQA CALM)
+## CLIENT
+CURRENT DRAFT: none yet
+## LOCKED
+- 1. Script (owner chat OK 11 Dec, line 1 shortened by the owner chat): "Each answer you open here stays open. Open a few, and you lose your place. Give each details tag the same name. Now opening one answer closes the last one. The browser does it for you, with no JavaScript."
+- 2. Hero: the big help card (84 % of the width), problem on frame 0: one answer open, the finger opening a second (owner chat 11 Dec: "big, clear, the problem visible on frame 0").
+- 3. "You lose your place" is visible: the wanted question ("Can I return it?") slides out of the bottom and the scroll thumb visibly shrinks (owner chat 11 Dec).
+- 4. Colour: terracotta #b35f48 only on the fault (count badge, thumb, the lost question), focus blue #5d98f0 only on the fix (code name="faq", tags, pulse, badge after), sand rows, slate ground (premium-standard Floor, lazy-v3).
+- 5. Captions word by word at each spoken onset, key words in the lead; never a word before it is spoken (client baseline 10 Dec).
+- 6. Cause, travel, reaction on every line (ground rule 3): the direction card's table.
+- 7. The last frame equals frame 0 (loop).
+- 8. Nothing flying passes over text (point 21); every label 18 css px+ (36 px at 1080).
+
+## SCRIPT (scriptwriter stage)
+SCRIPT: Each answer you open here stays open. | Open a few, and you lose your place. | Give each details tag the same name. | Now opening one answer closes the last one. | The browser does it for you, with no JavaScript.
+TIMING (Voice check runs 48762224786, 48762731418, alone, speed 1.0): "Each answer you open on this page stays open." 9 w 2.76 s 3.26 w/s (the 7-word line 1 is this minus "on this page": about 2.3 s) | "Open a few, and you lose your place." 8 w 2.30 s 3.48 | "Give each details tag the same name." 7 w 2.26 s 3.10 | "Now opening one answer closes the last one." 8 w 2.92 s 2.74 | "The browser does it for you, with no JavaScript." 9 w 2.86 s 3.15 (last word heard whole 3 of 3). All words heard right.
+SCRIPT: TIMED 11 Dec, 39 words; voice.at 0.4 / 3.45 / 6.5 / 9.9 / 13.45 (pauses planned about 1.05 / 1.05 / 1.45 payoff / 1.05 at a 0.85 draft read); about 2.5 w/s overall; last word about 1.9 s before the 18.2 s end; protected: stays, place, name, closes, JavaScript (last word).
+
+## Builder notes (11 Dec)
+- Facts: MDN <details> page (read 11 Dec): "give multiple <details> elements the same name value to group them. Only one of the grouped <details> elements can be open at a time; opening one will cause another to close"; "This allows developers to easily create UI features such as accordions without scripting". Browser versions for the name attribute: NOT checked (the compat-data hosts are blocked in this session); the post text carries SUPPORT_TO_CHECK.
+- Topic not done before (captions.json, topic-bank: no details / accordion reel; the 8 Nov details-format sample used grid-template-rows, not name).
+- Local: stills ok (EMPTY none, STATIC none, SUBJECT FILL 56 %, HOOK BUG 0.05 / 1.65 s ok, SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear, FLOW cuts 0, dead runs none, continuity 100 %, ELEMENT SOUND 100 %); PK_PROBLEMS empty (alive checks included); preflight-all: TEXT CLEAR ok; HUE FAIL (sand hero, as 65/66), OQA CALM FAIL mean 5.7 % (median 3.0 %).
+
+## ALIVE CHECKLIST (builder-brief, ticked before draft 1)
+- [x] every object comes from something on screen: the code pill flows out of the count badge (PA.flowIn, 0.7 s); each blue "faq" tag flies from name="faq" into its row (PA.alive, 0.6 s, overshoot, lowest row first so no tag crosses a landed one); answers unfold out of their question; the finger travels in from the right edge and glides row to row. Nothing pops or fades in.
+- [x] each object reacts within 2 frames as the cause reaches it: each row on its tag's landing (receiver), on every tap, and on the pulse's arrival (PA.react, cause = arrival).
+- [x] each active object lights on its word: card rim on "stays" (terracotta), the lost row on "lose", the code pill on "name", the wanted row on "opening", the card on "JavaScript" (PA.edgeLight, one at a time).
+- [x] idle life in every hold: tags and badge idle (PA.idle), camera sway, answers and rows change every 1.5-2 s.
+- [x] window.PK_PROBLEMS is empty; alive.py on the draft: to read on draft #1.
+- [ ] the draft 3 fps sheet beside 65-lazy-v3 (anchor-strip.mjs): after draft #1.
