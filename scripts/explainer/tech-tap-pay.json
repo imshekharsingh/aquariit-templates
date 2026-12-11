@@ -46,9 +46,14 @@
   },
   "subs": [
    0.72,
-   0.79
+   0.8
   ],
   "flicker_ok": [
+   [
+    0.9,
+    2.5,
+    "the push onto the card on 'battery' and back for the tap (draft #4 fix 2, declared zoom)"
+   ],
    [
     6.4,
     7.8,
