@@ -40,9 +40,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e0f;color:#ece
 #note{left:100px;top:508px;font:500 15px/18px var(--m);letter-spacing:.02em;color:rgba(236,239,240,.55);white-space:nowrap}
 #cav{left:300px;top:594px;padding:4px 9px;border-radius:8px;background:rgba(13,17,18,.9);box-shadow:inset 0 0 0 1px rgba(213,107,95,.35);font:500 18.5px/22px var(--m);letter-spacing:0;color:#d56b5f;white-space:pre}
 #q{left:258px;top:0;width:36px;height:36px;border-radius:50%;background:#1d2324;box-shadow:inset 0 0 0 1px #d56b5f,0 4px 8px -3px rgba(0,0,0,.6);font:800 24px/36px var(--f);text-align:center;color:#d56b5f}
-#k4{will-change:transform;left:200px;top:0;height:42px;padding:0 14px 0 16px;border-radius:21px;font-size:22px!important;line-height:42px!important;background:#1d2324;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(114,207,142,.6),0 6px 12px -5px rgba(0,0,0,.7);font:500 18px/30px var(--m);color:#eceff0;white-space:nowrap}
+#k4{will-change:transform;left:200px;top:0;height:42px;padding:0 14px 0 16px;border-radius:21px;font-size:16px!important;line-height:34px!important;background:#1d2324;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(114,207,142,.6),0 6px 12px -5px rgba(0,0,0,.7);font:500 18px/30px var(--m);color:#eceff0;white-space:nowrap}
 #k4 em{font-style:normal;color:#72cf8e}
-#k4 .p4{font:800 22px/30px var(--f);font-style:normal;color:#141a1b;background:#efe9dc;border-radius:7px;padding:0 7px;margin:0 10px 0 -8px;display:inline-block;vertical-align:1px}
+#k4 .p4{font:800 16px/24px var(--f);font-style:normal;color:#141a1b;background:#efe9dc;border-radius:7px;padding:0 7px;margin:0 10px 0 -8px;display:inline-block;vertical-align:1px}
 #t4{left:222px;top:38px;height:26px;padding:0 6px;border-radius:6px;background:#141a1b;font:800 18px/26px var(--f);color:#efe9dc;white-space:nowrap}
 /* the compare line and the equals mark (line 1, "the same") */
 #cmp{left:18px;top:418px;width:1px;height:200px;background:linear-gradient(180deg,rgba(236,239,240,0),rgba(236,239,240,.55) 20%,rgba(236,239,240,.55) 80%,rgba(236,239,240,0))}
@@ -1307,11 +1307,12 @@ var PF = (function(){
   function tube(d, w, c){ w = w || 9.5; c = c ? ' class="' + c + '"' : ''; return '<path' + c + ' d="' + d + '" fill="none" stroke="#0c1011" stroke-width="' + (w + 2.5) + '" stroke-linecap="round"/>' +
     '<path' + c + ' d="' + d + '" fill="none" stroke="#3a4548" stroke-width="' + w + '" stroke-linecap="round"/>' +
     '<path' + c + ' d="' + d + '" fill="none" stroke="#566367" stroke-width="' + (w * .45) + '" stroke-linecap="round" transform="translate(0,-1.3)"/>' +
-    '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#7b878b" stroke-width="' + (w * .8) + '" stroke-dasharray="0.9 1.7" opacity=".3"/>' +
+    (TK ? '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#8d999e" stroke-width="' + (w * .78) + '" stroke-dasharray="1.5 1.5" opacity=".55"/>' + '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#1b2225" stroke-width="' + (w * .38) + '" stroke-dasharray="1.5 1.5" stroke-dashoffset="1.5" opacity=".6"/>' : '<path class="br' + (c ? ' brl' : '') + '" d="' + d + '" fill="none" stroke="#7b878b" stroke-width="' + (w * .8) + '" stroke-dasharray="0.6 2.4" opacity=".14"/>') +
     '<path class="sp' + (c ? ' ld' : '') + '" d="' + d + '" fill="none" stroke="#eef3f4" stroke-width=".8" stroke-linecap="round" opacity=".8" vector-effect="non-scaling-stroke" transform="translate(0,-2.1)"/>' +
     '<path class="hi' + (c ? ' ld' : '') + '" d="' + d + '" fill="none" stroke="#ead9bc" stroke-width="1" stroke-linecap="round" opacity=".75" vector-effect="non-scaling-stroke" transform="translate(0,-3.4)"/>' +
     '<path' + c + ' d="' + d + '" fill="none" stroke="#060809" stroke-width="1" stroke-linecap="round" opacity=".55" vector-effect="non-scaling-stroke" transform="translate(0,4.2)"/>'; }
-  function cableSVG(k){ var g = 'g' + k;
+  var TK = 0;
+  function cableSVG(k){ var g = 'g' + k; TK = k;
     var s = '<svg width="540" height="120" viewBox="0 0 540 120"><defs>' +
       '<linearGradient id="' + g + 'B" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454e51"/><stop offset=".45" stop-color="#232a2c"/><stop offset="1" stop-color="#101415"/></linearGradient>' +
       '<linearGradient id="' + g + 'M" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#434c4f"/><stop offset=".5" stop-color="#20272a"/><stop offset="1" stop-color="#0e1213"/></linearGradient>' +
@@ -1322,21 +1323,73 @@ var PF = (function(){
     s += tube(LEAD, 14, 'ld');
     s += '<g transform="translate(125 60) scale(1.25) translate(-125 -60)">' + tube('M 125 89 A 29 29 0 1 1 125.01 89', 11) + '</g>';
     s += '<path class="sw" d="' + LEAD + '" fill="none" stroke="#f4f6f6" stroke-width="9" stroke-linecap="round" opacity="0"/>';
-    s += '<g class="plug">';
-    s += '<path d="M 302 54.6 L 340 50 L 340 70 L 302 65.4 Z" fill="url(#' + g + 'B)" stroke="#0a0d0e" stroke-width=".5"/>';   // the boot (strain relief) with its ribs
-    [309, 315, 321, 327].forEach(function(x, i){ var h = 5.8 + i * .75; s += '<path d="M ' + x + ' ' + (60 - h) + ' L ' + x + ' ' + (60 + h) + '" stroke="#0a0d0e" stroke-width="1" opacity=".85"/><path d="M ' + (x + 1) + ' ' + (60 - h + .6) + ' L ' + (x + 1) + ' ' + (60 - h + 2.6) + '" stroke="#8d9699" stroke-width=".5" opacity=".7"/>'; });
-    s += '<path d="M 303 54.9 L 339 50.5" stroke="#9aa3a6" stroke-width=".5" opacity=".6"/>';
-    s += '<rect x="340" y="47" width="30" height="26" rx="3" fill="url(#' + g + 'M)" stroke="#0a0d0e" stroke-width=".5"/><path d="M 342.5 47.6 L 367.5 47.6" stroke="#c9d0d2" stroke-width=".5" opacity=".6"/>';   // the overmould
-    s += '<path d="M 343 47.6 L 356 47.6" stroke="#f2dcb6" stroke-width=".5" opacity=".55"/>';   // the brass key catches its top-left edge
-    s += '<rect x="370" y="51" width="28" height="18" rx="1.5" fill="url(#' + g + 'S)" stroke="#4a5154" stroke-width=".5"/>';   // the aluminium shell (light material, L 0.80+)
-    s += '<rect class="kh" x="370.5" y="51.2" width="27" height="1" fill="url(#' + g + 'K)"/><path d="M 371 51.5 L 384 51.5" stroke="#f2dcb6" stroke-width=".5" opacity=".9"/>';
-    for (var i = 0; i < 5; i++) s += '<rect x="' + (373 + 5 * i).toFixed(1) + '" y="55" width="2.6" height="5" rx=".6" fill="#555d60" class="sb"/><rect class="sl" x="' + (373 + 5 * i).toFixed(1) + '" y="55" width="2.6" height="5" rx=".6" fill="#72cf8e" opacity="0"/><rect class="gl" x="' + (373 + 5 * i).toFixed(1) + '" y="55" width="2.6" height="5" rx=".6" fill="#ffffff" opacity="0"/>';
-    s += '<rect x="397.6" y="52" width="1.4" height="16" fill="#2f3639"/></g>';
+    s += '<g class="plug"></g>';   // filled every frame by plug3d(): a generic HDMI Type-A plug, solid, lit, turning (owner chat 11 Dec: hero object)
     // the signal pulse (line 2): a lit head with a short trail along the lead; green on the certified cable, ink on the other
     var pc = k === 0 ? '#72cf8e' : '#eceff0';
     [40, 27, 14].forEach(function(n, i){ s += '<path class="pt" data-n="' + n + '" data-a="' + [.18, .32, .55][i] + '" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="6" stroke-linecap="butt" opacity="0"/>'; });
     s += '<path class="ph" d="' + LEAD + '" fill="none" stroke="' + pc + '" stroke-width="4.5" stroke-linecap="round" opacity="0"/>';
     s += '</g></svg>'; return s; }
+  // ---- the hero object (client 11 Dec: "I don't find cable like HDMI"): a generic HDMI Type-A plug built as solids and projected each frame ----
+  // parts along +x from the pivot (302, 60): a ribbed strain-relief boot, the moulded overmould, the metal shell with the trapezoid face
+  // (square top corners, chamfered lower corners), the dark insert and the pin rows. Yaw turns the face to the camera, pitch shows the top.
+  function oct(h, w, c, cb){ cb = cb == null ? c : cb; return [[-h, -w + c], [-h, w - c], [-h + c, w], [h - cb, w], [h, w - cb], [h, -w + cb], [h - cb, -w], [-h + c, -w]]; }
+  var PL = { lt: [-.42, -.78, .46], boot: { x0: 0, x1: 36, a: oct(7.2, 7.2, 2.6), b: oct(11.5, 19, 4) },
+    mould: { x0: 36, x1: 66, a: oct(14.5, 31, 6), b: oct(14.5, 31, 6) }, shell: { x0: 66, x1: 98, a: oct(8, 26, 0, 6), b: oct(8, 26, 0, 6) } };
+  (function(){ var L = PL.lt, n = Math.hypot(L[0], L[1], L[2]); PL.lt = [L[0] / n, L[1] / n, L[2] / n]; var H = [PL.lt[0], PL.lt[1], PL.lt[2] + 1], m = Math.hypot(H[0], H[1], H[2]); PL.hv = [H[0] / m, H[1] / m, H[2] / m]; })();
+  function hexmix(a, b, k){ k = cl(k); var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), r = Math.round(((A >> 16) & 255) * (1 - k) + ((B >> 16) & 255) * k), g = Math.round(((A >> 8) & 255) * (1 - k) + ((B >> 8) & 255) * k), bl = Math.round((A & 255) * (1 - k) + (B & 255) * k); return 'rgb(' + r + ',' + g + ',' + bl + ')'; }
+  function plug3d(k, yaw, pitch, gu){
+    var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), F = [];
+    function rot(x, y, z){ var x1 = x * cy - z * sy, z1 = x * sy + z * cy; return [x1, y * cp + z1 * sp, z1 * cp - y * sp]; }
+    function scr(v){ return (302 + v[0]).toFixed(2) + ' ' + (60 + v[1]).toFixed(2); }
+    var MAT = { boot: k ? ['#141a1d', '#5b676c'] : ['#0d1112', '#485256'], mould: k ? ['#1a2125', '#8e9aa0'] : ['#0e1213', '#4d585c'], shell: ['#59636a', '#f1f4f5'] };
+    function face(P3, mat, extra){ var R = P3.map(function(p){ return rot(p[0], p[1], p[2]); });
+      var a = R[0], b = R[1], c = R[2], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], nl = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / nl, n[1] / nl, n[2] / nl];
+      if (n[2] < 0) n = [-n[0], -n[1], -n[2]];
+      var dz = 0; R.forEach(function(r){ dz += r[2]; }); dz /= R.length;
+      var lam = Math.max(0, n[0] * PL.lt[0] + n[1] * PL.lt[1] + n[2] * PL.lt[2]), spc = Math.pow(Math.max(0, n[0] * PL.hv[0] + n[1] * PL.hv[1] + n[2] * PL.hv[2]), mat === 'shell' ? 26 : 9);
+      var col = hexmix(MAT[mat][0], MAT[mat][1], .18 + .72 * lam + (mat === 'shell' ? .55 : .2) * spc);
+      F.push({ z: dz, d: '<path d="M ' + R.map(scr).join(' L ') + ' Z" fill="' + col + '" stroke="#070a0b" stroke-width=".45" stroke-linejoin="round"' + (extra || '') + '/>' }); }
+    function solid(part, mat, capA, capB){ var A = part.a, B = part.b, N = A.length, i;
+      for (i = 0; i < N; i++) { var j = (i + 1) % N, q4 = [[part.x0, A[i][0], A[i][1]], [part.x0, A[j][0], A[j][1]], [part.x1, B[j][0], B[j][1]], [part.x1, B[i][0], B[i][1]]];
+        var R = q4.map(function(p){ return rot(p[0], p[1], p[2]); }), u = [R[1][0] - R[0][0], R[1][1] - R[0][1], R[1][2] - R[0][2]], v = [R[3][0] - R[0][0], R[3][1] - R[0][1], R[3][2] - R[0][2]];
+        if (u[0] * v[1] - u[1] * v[0] > 0) continue;   // back face (screen winding)
+        face(q4, mat); }
+      if (capB) { var cb = B.map(function(p){ return [part.x1, p[0], p[1]]; }), Rb = cb.map(function(p){ return rot(p[0], p[1], p[2]); }); if (rot(1, 0, 0)[2] > 0) face(cb, mat); }
+      if (capA) { var ca = A.map(function(p){ return [part.x0, p[0], p[1]]; }); if (rot(-1, 0, 0)[2] > 0) face(ca, mat); } }
+    solid(PL.boot, 'boot', false, false); solid(PL.mould, 'mould', true, true); solid(PL.shell, 'shell', false, true);
+    F.sort(function(a, b){ return a.z - b.z; });
+    var out = F.map(function(f){ return f.d; }).join('');
+    // boot ribs: four rings around the taper
+    [7, 13, 19, 25, 31].forEach(function(x){ var f = x / 36, h = mix(7.2, 11.5, f), w = mix(7.2, 19, f), ring = oct(h + .25, w + .25, mix(2.6, 4, f));
+      var pts = ring.map(function(p){ return rot(x, p[0], p[1]); }), seg = '';
+      for (var r0 = 0; r0 < pts.length; r0++) { var p0 = pts[r0], p1 = pts[(r0 + 1) % pts.length]; if (p0[2] + p1[2] > 0) seg += 'M ' + scr(p0) + ' L ' + scr(p1) + ' '; }
+      if (seg) out += '<path d="' + seg + '" fill="none" stroke="#050708" stroke-width=".9" stroke-linecap="round" opacity=".6"/>'; });   // only the near half of each rib
+    // the front: dark insert and the pin rows (visible only when the face turns to the camera)
+    var fr = rot(1, 0, 0)[2];
+    if (fr > .02) { var X = PL.shell.x1 + .05, ins = oct(5.6, 22.5, 0, 4.4).map(function(p){ return rot(X, p[0] - .6, p[1]); });
+      out += '<path d="M ' + ins.map(scr).join(' L ') + ' Z" fill="#0b0f10"/>';
+      var tongue = [[-1.6, -17.5], [-1.6, 17.5], [1.4, 17.5], [1.4, -17.5]].map(function(p){ return rot(X, p[0] - .4, p[1]); });
+      out += '<path d="M ' + tongue.map(scr).join(' L ') + ' Z" fill="#1d2427"/>';
+      var pins = function(row, n, y, cls){ var o = ''; for (var i = 0; i < n; i++) { var z = -16 + 32 * (i + (row ? .5 : 0)) / 9.5, q = [[y - .9, z - .8], [y - .9, z + .8], [y + .9, z + .8], [y + .9, z - .8]].map(function(p){ return rot(X, p[0], p[1]); });
+        o += '<path class="' + cls + '" d="M ' + q.map(scr).join(' L ') + ' Z" fill="#c9c3ad"/>'; } return o; };
+      out += pins(0, 10, -2.2, 'pn') + pins(1, 9, 2.0, 'pn');
+      for (var h0 = 0; h0 < 5; h0++) { var z0 = -16 + 32 * (2 * h0 + .5) / 9.5, qq = [[-3.4, z0 - 2.6], [-3.4, z0 + 2.6], [3.2, z0 + 2.6], [3.2, z0 - 2.6]].map(function(p){ return rot(X + .05, p[0], p[1]); }), dd = 'M ' + qq.map(scr).join(' L ') + ' Z';
+        out += '<path class="sb" d="' + dd + '" fill="#c9c3ad" opacity="0"/><path class="sl" d="' + dd + '" fill="#72cf8e" opacity="0"/><path class="gl" d="' + dd + '" fill="#ffffff" opacity="0"/>'; } }
+    else for (var h1 = 0; h1 < 5; h1++) out += '<path class="sb" d="M0 0" opacity="0"/><path class="sl" d="M0 0" opacity="0"/><path class="gl" d="M0 0" opacity="0"/>';
+    // the shell's specular streak: a thin bright line on the top edge that slides along with the turn
+    var e0 = rot(PL.shell.x0 + 2, -8, -26 + 52 * (.25 + .5 * (1 - fr))), e1 = rot(PL.shell.x1 - 1, -8, -26 + 52 * (.25 + .5 * (1 - fr)));
+    out += '<path d="M ' + scr(e0) + ' L ' + scr(e1) + '" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>';
+    return out; }
+  // the plugs turn: they ride out face-on and settle to a three-quarter view with an overshoot; a slow 5-7 degree drift in the holds;
+  // the $4 plug turns to the camera on "certified" and holds it through the 4K close-up; the $40 one turns a little away on "passed"
+  function plugYaw(t, k, gu){ var D = Math.PI / 180, tb = bclk(t);
+    var land = k ? A.landB : A.landA, st = P(tb, land + .25, land + 1.15), base = 24 + 46 * (1 - back(st, 1.6));
+    var drift = 6 * Math.sin(TAU * t / 5.2 + k * 1.9) * SE(P(t, 1.2, 2.2)) * (1 - SE(P(t, DUR - .9, DUR)));
+    var face = k === 0 ? 26 * back(P(t, A.tagLit - .15, A.tagLit + .5), 1.2) * (1 - SE(P(t, A.morph - .2, A.morph + .5))) : -8 * SE(P(t, A.pass, A.pass + .6)) * (1 - SE(P(t, A.morph, A.morph + .5)));
+    var loop = t >= A.LS ? 40 * SE(P(t, A.LS, A.LS + .35)) * (1 - SE(P(t, A.LS + .35, DUR))) : 0;
+    return (base + drift + face + loop) * D; }
+  function plugPitch(t, k){ return (16 + 3 * Math.sin(TAU * t / 6.1 + k)) * Math.PI / 180; }
   function shadowSVG(k){ var g = 's' + k; return '<svg width="540" height="120" viewBox="0 0 540 120" style="position:absolute;left:0;top:0;overflow:visible"><defs><radialGradient id="' + g + '"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".6" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
     '<g class="amb" opacity=".32"><ellipse cx="128" cy="103" rx="62" ry="13" fill="url(#' + g + ')"/><ellipse cx="272" cy="80" rx="178" ry="12" fill="url(#' + g + ')"/></g>' +
     '<g class="con" opacity=".62"><ellipse cx="126" cy="98" rx="48" ry="5" fill="url(#' + g + ')"/><ellipse cx="272" cy="72" rx="156" ry="4.5" fill="url(#' + g + ')"/></g></svg>'; }
@@ -1441,8 +1494,8 @@ var PF = (function(){
     // each key: [start, duration, scale, focus x, focus y, target x, target y] in the hero's screen space; identity = the two-shot
     var CK = [[A.ten - .15, .6, 1.45, 80, 570, 200, 498],                // "ten times more": close on the two tags
       [4.55, .7, 1, 270, 560, 270, 560],                                // TESTED: pull back to the two-shot
-      [A.sig - .6, .6, 1.4, 305, 549, 270, 515],                        // "four K at 120": close on the two plug heads
-      [A.cav - .5, .6, 1.4, 325, 676, 270, 600],                        // "no label": close on the $40 plug and its "?"
+      [A.sig - .6, .7, 2.6, 360, 495, 270, 482],                        // "four K at 120": close on the two plug heads
+      [A.cav - .65, 1.0, 1.4, 325, 676, 270, 600],                        // "no label": close on the $40 plug and its "?"
       [A.morph - .25, .8, 1.2, 200, 500, 230, 470],                          // "Scan the label": two-shot under the panel
       [A.drop - .4, 1.4, .92, 270, 560, 270, 560],                       // "proves nothing": pull back to the tag falling
       [A.LS, DUR - A.LS, 1, 270, 560, 270, 560]];                       // the loop: back to frame 0
@@ -1463,7 +1516,8 @@ var PF = (function(){
     var dim = SE(P(t, A.pass, A.pass + .5)) * (1 - SE(P(t, A.LS, A.LS + .4))), lit0 = SE(P(t, A.tagLit - .05, A.tagLit + .3)) * (1 - SE(P(t, A.morph, A.morph + .4)));   // "has passed official tests": the $40 cable steps back; "the certified one": the $4 cable lights
     [['cA', 'sh0', A.landA, 46], ['cB', 'sh1', A.landB, 46]].forEach(function(q, k){ var y = dropY(t, q[2], q[3]), br = .5 * Math.sin(TAU * t / 3.4 + k * 1.7) * live;
       $(q[0]).style.transform = 'translateY(' + (ROW[k] - 60 + y + br).toFixed(2) + 'px)';
-      if (k === 1) $('rf').style.transform = 'translateY(' + (ROW[k] - 60 - y - br).toFixed(2) + 'px)';   // the floor reflection mirrors the lower cable (polish, owner chat)
+      var cbk = k ? 1 - .92 * SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1; $(q[0]).style.opacity = cbk.toFixed(3); $(q[1]).style.opacity = cbk.toFixed(3);   // the $4 plug's close-up is its own beat: the $40 cable rests as a faint ghost, back for NO LABEL
+      if (k === 1) { $('rf').style.transform = 'translateY(' + (ROW[k] - 60 - y - br).toFixed(2) + 'px)'; $('rf').style.opacity = (.11 * (1 - SE(P(t, A.sig - .7, A.sig - .45)) * (1 - SE(P(t, A.morph + .3, A.morph + .7))))).toFixed(4); }   // the reflection rests during the close-ups (its thin band strobes under a fast camera)   // the floor reflection mirrors the lower cable (polish, owner chat)
       var hgt = cl(-y / q[3]), sh = $(q[1]); sh.style.transform = 'translateY(' + (ROW[k] - 60) + 'px)';
       sh.querySelector('.con').setAttribute('opacity', (.8 * (1 - hgt)).toFixed(3)); sh.querySelector('.amb').setAttribute('opacity', (.32 * (1 - .6 * hgt)).toFixed(3));
       sh.firstChild.style.transformOrigin = '262px 76px'; sh.firstChild.style.transform = 'scale(' + (1 + .25 * hgt).toFixed(4) + ',' + (1 + .4 * hgt).toFixed(4) + ')';
@@ -1475,9 +1529,10 @@ var PF = (function(){
       var lds = $(q[0]).querySelectorAll('.ld'); if (!LAST['ldl' + k]) LAST['ldl' + k] = lds[0].getTotalLength(); var LL = LAST['ldl' + k];
       for (var h0 = 0; h0 < lds.length; h0++) { lds[h0].setAttribute('stroke-dasharray', (LL + 2).toFixed(1) + ' ' + (LL + 40).toFixed(1)); lds[h0].setAttribute('stroke-dashoffset', ((LL + 2) * (1 - gu)).toFixed(2)); }
       var tipx = gu < .35 ? mix(125, 200, gu / .35) : mix(200, 340, (gu - .35) / .65), pg = $(q[0]).querySelector('.plug');
-      pg.setAttribute('transform', 'translate(' + (tipx - 330).toFixed(2) + ',' + (gu < .35 ? (36 * (1 - gu / .35) * (1 - gu / .35)).toFixed(2) : 0) + ') translate(296 60) scale(1.3) translate(-302 -60)');
+      pg.setAttribute('transform', 'translate(' + (tipx - 330).toFixed(2) + ',' + (gu < .35 ? (36 * (1 - gu / .35) * (1 - gu / .35)).toFixed(2) : 0) + ') translate(296 60) scale(1.25) translate(-302 -60)');
+      pg.innerHTML = plug3d(k, plugYaw(t, k, gu), plugPitch(t, k), gu);
       var sbs = $(q[0]).querySelectorAll('.sb'); for (h0 = 0; h0 < sbs.length; h0++) sbs[h0].setAttribute('opacity', Math.pow(gu, 3).toFixed(3));   // the contact slots show once the plug has landed (a fine pattern racing across frames flickers)
-      var brs = $(q[0]).querySelectorAll('.brl'); for (h0 = 0; h0 < brs.length; h0++) brs[h0].setAttribute('opacity', (.3 * Math.pow(gu, 6)).toFixed(3));
+      var brs = $(q[0]).querySelectorAll('.brl'); for (h0 = 0; h0 < brs.length; h0++) brs[h0].setAttribute('opacity', ((k ? .55 : .14) * Math.pow(gu, 3)).toFixed(3));
       // life in the hold (owner chat, opening 6.5): a light sweep runs along each jacket on "cables", then a glint runs over the plug's contacts
       var swp = $(q[0]).querySelector('.sw'), s1 = A.sweep + .12 * k, sp1 = P(t, s1, s1 + .7); if (!LAST['swl' + k]) LAST['swl' + k] = swp.getTotalLength(); var SL = LAST['swl' + k];
       swp.setAttribute('stroke-dasharray', '30 ' + (SL + 60)); swp.setAttribute('stroke-dashoffset', (30 - IO(sp1) * (SL + 30)).toFixed(2)); swp.setAttribute('opacity', (.16 * Math.sin(Math.PI * sp1)).toFixed(3));
@@ -1501,7 +1556,7 @@ var PF = (function(){
       var fe = k ? IO(dp) * (1 - back2) : 0, fy = k ? P(t, A.drop, A.drop + .6) : 0, fallY = 6 * Math.min(1, fy * fy * 1.6) * (1 - back2) - 6 * kick(t, A.drop + .55, .35) * (1 - back2), fallX = 262 * fe, fallR = 9 * fe;   // critic d2 5: only the $40 tag drops, clear of every cable   // the tags fall off the coils onto the floor and step back (dim), never out of frame (draft 1: band flash)
       tg.style.left = '96px'; tg.style.top = (ROW[k] - 4) + 'px';
       tg.style.transform = 'translate(' + fallX.toFixed(2) + 'px,' + (cy + fallY).toFixed(2) + 'px) rotate(' + (-6 + sw * (1 - fe) + fallR).toFixed(3) + 'deg)';
-      tg.style.visibility = 'visible'; tg.style.opacity = ((1 - .6 * fe) * TV).toFixed(3); tg.style.filter = k && dim > .001 ? 'brightness(' + (1 - .25 * dim).toFixed(3) + ')' : 'none';
+      tg.style.visibility = 'visible'; tg.style.opacity = ((1 - .6 * fe) * TV * (k ? 1 - .92 * SE(P(t, A.sig - .75, A.sig - .45)) * (1 - SE(P(t, A.cav - .3, A.cav + .05))) : 1)).toFixed(3); tg.style.filter = k && dim > .001 ? 'brightness(' + (1 - .25 * dim).toFixed(3) + ')' : 'none';
       var lit = k === 0 ? SE(P(t, A.tagLit - .02, A.tagLit + .2)) * (1 - SE(P(t, A.morph, A.morph + .25))) : 0; tg.querySelector('u').style.opacity = lit.toFixed(3); });
     var nt = $('note'), tagOut = SE(P(t, A.drop, A.drop + .4)) * (1 - SE(P(t, A.LS + .2, A.LS + .6)));
     nt.style.clipPath = 'none'; nt.style.opacity = TV * ((1 - SE(P(cam.s, 1.12, 1.35))) * (t < A.LS - .3 ? 1 : t < A.LS + .5 ? 1 - SE(P(t, A.LS - .3, A.LS)) : SE(P(t, A.LS + .5, DUR - .05)))).toFixed(3);   // the note eases out while the camera is in a close-up (never half cut at the edge)   // EXAMPLE PRICES stays while the tags are on screen (critic d2 5) nt.style.transform = 'translateY(' + (dropY(t, A.landB, 120) * .0).toFixed(2) + 'px)';
@@ -1509,9 +1564,9 @@ var PF = (function(){
     var eqIn = E.out3(P(t, A.eq - .05, A.eq + .3)), eqOut = IO(P(t, A.ten + .3, A.ten + .7));
     [].forEach.call($('eq').children, function(b, j){ var s = cl(eqIn * 1.15 - .15 * j) * (1 - eqOut); b.style.transform = 'scaleX(' + s.toFixed(4) + ')'; b.style.opacity = s > .01 ? 1 : 0; });
     // ---- the 4K chip grows out of the certified plug's tip on the pulse's arrival; "?" grows out of the other plug's tip; the caveat types in ----
-    var c4 = back(P(t, A.arrA + .3, A.arrA + .95), .8) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), k4 = $('k4');
+    var c4 = back(P(t, A.cav + .05, A.cav + .55), .8) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), k4 = $('k4');
     k4.style.top = (ROW[0] + 44) + 'px'; k4.style.transformOrigin = '125px 0'; k4.style.transform = 'translateY(' + (-6 * (1 - cl(c4))).toFixed(2) + 'px) scale(' + Math.max(.001, c4).toFixed(4) + ')'; k4.style.visibility = c4 > .002 ? 'visible' : 'hidden';
-    var qi = back(P(t, A.cav - .3, A.cav + .05), 1.6) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), qq = $('q');
+    var qi = back(P(t, A.cav + .1, A.cav + .45), 1.6) * (1 - IO(P(t, A.cavOut, A.cavOut + .35))), qq = $('q');
     qq.style.top = (ROW[1] + 18) + 'px'; qq.style.transformOrigin = '36px 18px'; qq.style.transform = 'scale(' + Math.max(.001, qi).toFixed(4) + ')'; qq.style.visibility = qi > .002 ? 'visible' : 'hidden';   // the "?" sits on the $40 cable itself
     var cv = P(t, A.cav, A.cav + .55), cvo = IO(P(t, A.cavOut, A.cavOut + .3)); $('cavt').style.clipPath = 'inset(0 ' + (100 * (1 - Math.max(cv, 0) + cvo * cv)).toFixed(2) + '% 0 0)'; $('cav').style.opacity = (SE(P(t, A.cav - .1, A.cav + .2)) * (1 - cvo)).toFixed(3);   // the scrim fades in (a dark box wiped over the lit pool is a one-frame jump); the words type in on it
     // ---- the label tile: slides in from the right edge on "certified" (0.35 s, small overshoot), links down to the $4 tag; morphs into the scan panel on "Scan" ----
@@ -1522,7 +1577,7 @@ var PF = (function(){
     tl.style.left = R[0] + 'px'; tl.style.top = R[1] + 'px'; tl.style.width = R[2].toFixed(2) + 'px'; tl.style.height = R[3].toFixed(2) + 'px'; var bk = t < A.LS ? 1 - IO(P(t, A.sig - .45, A.sig + .15)) : 0, big = (1 + .35 * bk) * (sIn > 0 && sIn < 1 ? mix(.3, 1, back(sIn, 1.3)) : 1), bdx = 77 * bk, bdy = 35 * bk, tilt = -9 * (1 - back(sIn, 1.5)) * (sIn > 0 ? 1 : 0);   // the card arrives at 64 % of the width, tilting in with an overshoot, and settles to its tile before the plugs' close-up
     if (t < A.LS) { tl.style.transformOrigin = '43px 76px'; tl.style.transform = 'translate(' + (tx + bdx).toFixed(2) + 'px,' + bdy.toFixed(2) + 'px) rotate(' + tilt.toFixed(3) + 'deg) scale(' + big.toFixed(4) + ')'; }   // the hero of 'the certified one has passed official tests': 67 % of the width, centred over the cables; it shrinks to its corner tile on 'four K' as the camera goes to the plugs
     else { tl.style.transformOrigin = (70 - R[0]).toFixed(1) + 'px ' + (480 - R[1]).toFixed(1) + 'px'; tl.style.transform = 'translateX(' + tx.toFixed(2) + 'px) scale(' + Math.max(.001, ts).toFixed(4) + ')'; }
-    tl.style.visibility = tx > 545 || ts < .02 ? 'hidden' : 'visible'; if (ts < .02) tx = 560; tl.style.opacity = (t < A.LS ? cl(sIn * 8) * (1 - SE(P(t, A.cav - .5, A.cav - .2)) * (1 - SE(P(t, A.morph - .5, A.morph - .2)))) : 1).toFixed(3);   // the tile steps out for the NO LABEL close-up (the $40 cable's beat) and is back before "Scan"   // the card fades up as it tilts in (a short 22 px slide: the safe zone stays clear)
+    tl.style.visibility = tx > 545 || ts < .02 ? 'hidden' : 'visible'; if (ts < .02) tx = 560; tl.style.opacity = (t < A.LS ? cl(sIn * 8) * (1 - SE(P(t, A.cav - .5, A.cav - .2)) * (1 - SE(P(t, A.morph - .5, A.morph - .2)))) : 1).toFixed(3);   // the tile (with its $4 badge) holds through the plug close-up, steps out for NO LABEL for the NO LABEL close-up (the $40 cable's beat) and is back before "Scan"   // the card fades up as it tilts in (a short 22 px slide: the safe zone stays clear)
     var gl = $('tglow'), gOn = (SE(P(t, A.cert + .3, A.cert + .5)) * (1 - SE(P(t, A.cert + .5, A.cert + 1.1)))) * (tx > 545 ? 0 : 1);   // one glow: the tile glow is off during the scan (the line carries it)
     gl.style.left = R[0] + 'px'; gl.style.top = R[1] + 'px'; gl.style.width = R[2].toFixed(2) + 'px'; gl.style.height = R[3].toFixed(2) + 'px'; gl.style.transformOrigin = tl.style.transformOrigin; gl.style.transform = tl.style.transform; gl.style.opacity = (.9 * gOn).toFixed(3);
     $('t4').style.opacity = (SE(P(t, A.sig - .45, A.sig - .1)) * (1 - SE(P(t, A.morph - .35, A.morph - .1)))).toFixed(3);   // the corner tile names whose label it is: $4 (owner chat: the twist never out of frame)
