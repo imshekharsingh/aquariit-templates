@@ -38,7 +38,7 @@ DRAFT 5: PASS c497990e: PACE 43 words in 16.5 s = 2.60 words/s; sentences 3.33 /
 ## Draft #1 sent back (owner chat 11 Dec: 62/81, gut 7/10)
 - Fixes asked: hero big all the way, lower half used (a row of 3 buttons and a big Tab key from about 6 s); show "keyboard users get lost" (a "?" hopping button to button); the payoff ring travels the row; FLICKER at 1.53 s (finger earlier and slower); N14 (mute the tick layer). Script and pace locked.
 - Layout limit (told to the owner chat, OK'd): the caption band (720-792) and the Instagram UI area take the bottom quarter, safe zone to 785, so the row sits in screen y 604-704 between the card (70 %+ wide) and the band.
-- LOCKED added: CLIENT-side note from the owner chat grade: the lower half carries the action from line 3 (key + row), the ring walk is on the row.
+- Kept from the grade for every next draft: the lower half carries the action from line 3 (key + row), and the ring walk is on the row.
 
 ## Builder notes (11 Dec)
 - Facts: MDN :focus-visible page source (mdn/content, read 11 Dec): "when a button is clicked using a pointing device, the focus is generally not visually indicated"; "removing focus styles makes keyboard navigation inaccessible for sighted users". Support from browser-compat-data css.selectors.focus-visible (read 11 Dec): Chrome 86, Firefox 85, Safari 15.4. Topic not done before (captions.json, topic-bank W26-4 was a backup idea only).
