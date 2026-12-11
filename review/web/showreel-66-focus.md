@@ -9,7 +9,7 @@ TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; n
 ## CLIENT
 CURRENT DRAFT: #1
 ## LOCKED
-- 1. Script (owner chat OK 11 Dec, line 2 as the owner chat wrote it): "Tap a button, and a ring sticks to it. The site draws that ring when the button has focus, and a tap gives it focus. Delete the ring, and keyboard users get lost. Change focus to focus visible in your CSS. Now taps stay clean, and Tab gets the ring."
+- 1. Script (owner chat OK 11 Dec, line 2 as the owner chat wrote it; line 1 retimed for PACE after draft 1, owner chat 11 Dec: "pick whichever passes locally"): "Tap any button, and a ring sticks around it. The site draws that ring when the button has focus, and a tap gives it focus. Delete the ring, and keyboard users get lost. Change focus to focus visible in your CSS. Now taps stay clean, and Tab gets the ring."
 - 2. Hero: the big sand "Add to bag" button with its stuck ring, problem visible on frame 0 (owner chat 11 Dec).
 - 3. The finger reads as a tap: fingertip shape, press ripple and a 4 px button dip on every touch (owner chat 11 Dec).
 - 4. Colour: terracotta #b35f48 only on the fault, focus blue #5d98f0 only on the fix, sand hero, slate ground (premium-standard Floor, lazy-v3).
