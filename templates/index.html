@@ -1845,7 +1845,7 @@
     no.addEventListener('click', function(){ ta.hidden = send.hidden = false; no.hidden = true; ta.focus(); });
     send.addEventListener('click', function(){ var v = ta.value.trim(); if (!v) { ta.focus(); return; } post('change', 'STILLS ' + name + ': Change this: ' + v, send); });
     row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); box.appendChild(msg); }
-  // ---- the draft video on a reel's page (owner chat, 11 Dec 2026): the 540x960 draft with the real voice and sound, 10 seconds on the phone, then Good or Not yet + a short note.
+  // ---- the draft video on a reel's page (owner chat, 11 Dec 2026): the full-size 1080x1920 draft with the real voice and sound, 10 seconds on the phone, then Good or Not yet + a short note.
   // Each tap is a Feedback item "DRAFT <name> #<n>: Good" / "DRAFT <name> #<n>: Not yet: <note>"; the builder waits for it, the reviewer scores every note (design/draft-check.md, studio-draft-check skill).
   function rDraft(name){ var b = document.getElementById('r-draft'); if (!b || b.getAttribute('data-reel') !== name) return;
     var list = DRAFTS[name] || []; if (!list.length) { b.hidden = true; b.textContent = ''; return; }
