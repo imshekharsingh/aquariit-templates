@@ -1,15 +1,15 @@
-# Review: showreel-66-focus (web, postOn 2026-12-11 postAt 14:00 IST, hidden until the client's Good and CRITIC: READY; otherwise Sat 12 Dec, the owner chat decides)
+# Review: showreel-66-focus (web, postOn 2026-12-12 postAt 14:00 IST, hidden until the client's Good and CRITIC: READY)
 
 WAIVED: HUE (owner chat 11 Dec: the locked web floor (W-F) sets a sand hero, so the main hue repeats; the same conflict as 65-lazy-v3. The focus-blue ring and terracotta give this reel its own accent. HARMONY must still pass.)
 
 IDEA: a shop button keeps a terracotta ring after every tap (the site styled the ring on :focus); deleting it strands keyboard users; one word, :focus-visible, keeps taps clean and Tab still gets the ring. Hero: a big sand "Add to bag" button and its ring.
-STEP: stopped after 2 drafts, both FAIL on PACE only (draft 1 run 48747237994: line 1 at 4.64 words/s; draft 2 run 48750282571: 2.90 words/s overall, limit 2.7). Nothing is in the app yet.
-NEXT: owner chat: decide on a draft 3 (cost and a 4-word cut, see "Draft 3 proposal") or hold to Sat 12 Dec
+STEP: draft 3 running (owner chat go 11 Dec: last draft; post moved to Sat 12 Dec 14:00)
+NEXT: builder: if draft 3 passes, into the app, tell the owner chat, STOP; if it fails, stop and report (no draft 4)
 TRIED AND REJECTED: a white circle as the finger (owner chat: reads as a ball; now a fingertip with ripple and dip) | "The site styled the ring for focus" (owner chat: a stranger does not know "focus"; line 2 rewritten) | a flying "-visible" token (it crossed the code text, point 21; now a small dot runs round the code) | scaled code text on the chip (unreadable; the chip shows one 24 px label) | voice.speeds 0.93 on line 1 (refused locally; popcorn 0.95 refused by the gate 11 Dec) | the split "Tap a button. A ring sticks to it." (short lines read over 4.0 words/s)
 ## CLIENT
 CURRENT DRAFT: #1
 ## LOCKED
-- 1. Script (owner chat OK 11 Dec, line 2 as the owner chat wrote it; line 1 retimed for PACE after draft 1, owner chat 11 Dec: "pick whichever passes locally"): "Tap any button, and a ring sticks around it. The site draws that ring when the button has focus, and a tap gives it focus. Delete the ring, and keyboard users get lost. Change focus to focus visible in your CSS. Now taps stay clean, and Tab gets the ring."
+- 1. Script (owner chat OK 11 Dec; line 2 in its words; draft 3 cut for PACE with the owner chat's go: line 4 names the change): "Tap any button, and a ring sticks around it. The site draws that ring when the button has focus, and a tap gives focus. Delete the ring, and keyboard users get lost. Change focus to focus visible. Taps stay clean, and Tab gets the ring."
 - 2. Hero: the big sand "Add to bag" button with its stuck ring, problem visible on frame 0 (owner chat 11 Dec).
 - 3. The finger reads as a tap: fingertip shape, press ripple and a 4 px button dip on every touch (owner chat 11 Dec).
 - 4. Colour: terracotta #b35f48 only on the fault, focus blue #5d98f0 only on the fix, sand hero, slate ground (premium-standard Floor, lazy-v3).
@@ -37,3 +37,7 @@ The artifact could not be downloaded here (the blob host is not allowed in this 
 - Cut 4 words, every line still a full sentence: line 2 "...and a tap gives it focus." -> "...and a tap gives focus." (-1); line 4 "Change focus to focus visible in your CSS." -> "Change it to focus visible." (-3). 46 words, about 2.66 words/s on the same 17.3 s span. Re-pin voice.at so the pause after line 2 is 1.15 s or less (it was 1.26).
 - N14: hits about 0.7x again and the bed back to .45 (raising the bed did not help), re-check the lab line on the draft.
 - Locked list: lines 1 and 2 keep their meaning; line 4 still names the fix on screen (the code card shows button:focus-visible).
+
+
+## Draft 3 (builder, 11 Dec, branch claude/web-66-focus-d4; owner chat go, the last draft)
+45 words (line 2 "...a tap gives focus.", line 4 "Change focus to focus visible.", line 5 without "Now"), voice.at 0.4 / 3.52 / 8.31 / 11.62 / 14.38 (pauses planned 1.15 / 1.15 / 1.15, payoff 1.5 before line 5), every effect cue x0.7 (about -3 dB) with the bed back at .45 (N14), captions 28 px (the 5-word line fits the safe zone). Local: stills clean, PREFLIGHT-ALL only HUE (waived).
