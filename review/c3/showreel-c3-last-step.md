@@ -13,7 +13,7 @@ PLAN D5 (owner chat 11 Dec, not built; about 1 draft, $5-8 estimate):
 4. The person stays on stage 6-13 s: after the fall, the figure picks itself up on the floor (0.6 s), stands at the foot of the stair, looks at the strips as they wipe on (small weight shifts), and walks back up out of shot on the landing for "Add one" (or waits at the foot and climbs on "Add one"); no empty stair.
 5. Keep: CLIENT D3 alternating gait, critic v7 fixes 1-5, the locked list, HARMONY without a waiver.
 ## CLIENT
-CURRENT DRAFT: #3
+CURRENT DRAFT: #4
 - DRAFT #3 (11 Dec): Not yet: "Can we make legs as if right and left going down the stairs look right and start to make sense, not as if one person hopping using one leg."
 - 11 Dec: "a stranger can't tell what it is about" (answered by script v2, owner chat GO).
 ## LOCKED
@@ -396,4 +396,4 @@ CLIENT D3 (Feedback #12, verbatim): "DRAFT showreel-c3-last-step #3: Not yet: Ca
 - 5 "?": in clear grid above the wall's end, 35 world px from the rail and wall top, still at 1.05 s.
 - Also: the returning hook rises from below (SAFE ZONE at 17.5 s).
 Local: SLOT, PILL, FEET scans clean; stills SAFE ZONE, OVERLAP, BAND, HOOK, TEXT FIT, EMPTY, STATIC ok; HARMONY PASS (H4 0.65, H6 0.25); PREFLIGHT-ALL PASS ab655557. Sheet review/c3/showreel-c3-last-step.d4-sheet.jpg; gait at full size review/c3/showreel-c3-last-step.d4-gait.png (1.5 / 15.0 / 15.4 s).
-
+Draft #4 (CI run 48767804133): DRAFT: PASS ab655557 (real voice). 15 pass, 0 fail; PACE 2.59; ENDING 1.6 s; HARMONY PASS (H4 0.66, H6 0.28); POP, DEAD PASS; WARN LICENCE, FLICKER (9.33-9.53 wipe, 15.33, 16.50-16.60), N14 (hits +6.6 dB over the bed, rule 6.5: the new footstep clicks), N5, N4. In the app: "draft #4 of showreel-c3-last-step is in the app". Owner chat 68/81, SENT BACK; PLAN D5 in the card.
