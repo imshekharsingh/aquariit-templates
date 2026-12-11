@@ -308,7 +308,6 @@ CRITIC: NOT READY (v2): the caption covers the "$40" price tag for about a secon
 - 5 the plug tips' contact slots ride out with the plug (gu^3, was gu^6): no plain grey shells at the loop or the start.
 - 6 (owner chat, cold read) the leader is 6 px; the corner tile carries a "$4" badge from "four K"; the 4K chip reads "$4 4K · 120 Hz ✓" through the close-ups: the $4 cable is named as the certified one at every moment from 6 s to the scan.
 - Local: PREFLIGHT-ALL PASS 0a9083ed, flicker 2.2 / jump 2.9, B2 3.63, B4 min 59, H4 0.64 / H6 0.25, SAFE ZONE ok, OVERLAP none, BAND clear.
-PREFLIGHT-ALL: PASS 7cca6a6b (showreel-tech-hdmi-price, 47 s)
 
 ## HERO OBJECT pass (client 11 Dec: "I don't find cable like HDMI ... it just lies flat"; owner chat: points 75-78) + the 6 final-critic fixes
 - The plug is now a solid generic HDMI Type-A, built in the scene and projected every frame (no brand): a metal shell with the trapezoid face
@@ -321,3 +320,5 @@ PREFLIGHT-ALL: PASS 7cca6a6b (showreel-tech-hdmi-price, 47 s)
 - Cables: the $4 one a plain matte jacket, the $40 one a visible woven braid (the irony); round shading and contact shadows as before.
 - Motion safety: the 2.6x -> 1.4x pull back runs 1.0 s (the plug's edge strobed at 0.6 s); the floor reflection rests in the close-ups; the "?" and the chip arrive once the NO LABEL framing has settled.
 - Local: PREFLIGHT-ALL PASS 7cca6a6b, flicker 3.0 / jump 2.9, B2 3.72, B4 min 59, H4 0.66 / H6 0.24, SAFE ZONE ok, OVERLAP none, BAND clear.
+PREFLIGHT-ALL: PASS 4a5e6a4d (showreel-tech-hdmi-price, 45 s)
+- Draft 15 (CI run 48736429696 @c4913c2): FAIL 7cca6a6b: FLICKER A-B-A 4.5 at 8.30 s (the 2.6x push-in in 0.7 s); all else PASS (H4 0.65, H6 0.24). Fix: the push-in runs 1.0 s.
