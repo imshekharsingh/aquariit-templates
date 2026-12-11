@@ -39,6 +39,7 @@ GRADING: `node scripts/qa/anchor-strip.mjs '<reel>#<n>' --out <dir>` (draft-3fps
 | App | create reel + post-date calendar | tonight | built, check passes, push refused (see the SPLIT block): patch being moved to session_01AYvWRiASLFdSbGuS8VLBZk to push. Check it on realistic data before telling the client | session_01AYvWRhp3z7F6HUFCNWznok |
 App fixes today: per-draft checklist (#3159), questions at top + details boxes + sent-back drafts show buttons (#3183), Today script crash fixed + "Drafts for you" + wait bar counts drafts (#3205, #3207). Open ask: old-tasks-off (turn off trig_01Eb6D2Z5bv58DJt39tiKGmw and trig_01UoGDG8fGvphSNWSZHdE7XS, still bound to the 14:40 owner chat; delete is blocked by the permission classifier).
 Spend today in this owner chat: about $18; studio daily $3.50; app tooling $2.74; critic $2.15.
+Create reel / Post date (client 11 Dec): a Feedback line `NEW REEL <channel> <date> <time>: <note>` = start a builder for that channel and date from design/builder-brief.md within the hour, then `node scripts/reel-request.mjs <id> started <reel>` (the app block says "Requested · date · starting" until then); a `SCHEDULE <reel> <date> <time>` line = run `node scripts/schedule-sync.mjs` and push captions.json.
 
 ## 3. Scheduled tasks
 Session-bound tasks fire into the owner chat session. **From 18:30 IST 11 Dec they stay on the first account, bound to session_01AYvWRiASLFdSbGuS8VLBZk** (client: the new account runs everything except the scheduled tasks); do not re-create them elsewhere. If that session is ever replaced on the same account, re-bind with create_trigger and disable the old copies. All times IST.
@@ -78,6 +79,7 @@ The 04:11 fresh-session start is disabled (a fresh session has no repo and no se
 - Only the client skips a reel before the 13:30 cut-off. A reel not clear by 21:00 IST is held and reported, never posted as is.
 
 ## 7. Lessons
+- A hand-over is not done when the file is pushed: in the SAME reply, give the client the ready-to-paste start message for the new session (sessions on two accounts cannot message each other). 11 Dec: the client had to ask twice.
 - Every check passed and the reels were still weak: judge the OBJECT and the STORY first, at full size, then the checks. Score from the full reel at 3 fps AND full-size key frames; a 180 px sheet hides a fake object.
 - A builder that pushes to a branch the pipeline already merged conflicts (lost about 40 min three times): one NEW branch per push. Before dispatching a render, check main's config and scene match the passing commit.
 - Render with parts=3 (parts=1 took about 60 min). The app's version number comes from the R2 manifest; the CRITIC line must name it (the last CRITIC line wins).

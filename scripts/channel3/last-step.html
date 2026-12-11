@@ -1770,14 +1770,14 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var w1 = 17 * sc, w2 = 13.5 * sc, s = '<g opacity="' + o.toFixed(3) + '">';
     s += '<path d="M' + f1(H[0]) + ' ' + f1(H[1]) + ' L' + f1(K[0]) + ' ' + f1(K[1]) + '" stroke="' + col + '" stroke-width="' + f1(w1) + '" stroke-linecap="round"/>';
     s += '<path d="M' + f1(K[0]) + ' ' + f1(K[1]) + ' L' + f1(Ah[0]) + ' ' + f1(Ah[1]) + '" stroke="' + col + '" stroke-width="' + f1(w2) + '" stroke-linecap="round"/>';
-    s += '<path d="M' + f1(H[0] - nx * w1 * .38) + ' ' + f1(H[1] - ny * w1 * .38) + ' L' + f1(K[0] - nx * w1 * .36) + ' ' + f1(K[1] - ny * w1 * .36) + ' L' + f1(Ah[0] - nx * w2 * .38) + ' ' + f1(Ah[1] - ny * w2 * .38) + '" stroke="#7d918e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></g>';   // the lit edge
+    s += '<path d="M' + f1(H[0] - nx * w1 * .38) + ' ' + f1(H[1] - ny * w1 * .38) + ' L' + f1(K[0] - nx * w1 * .36) + ' ' + f1(K[1] - ny * w1 * .36) + ' L' + f1(Ah[0] - nx * w2 * .38) + ' ' + f1(Ah[1] - ny * w2 * .38) + '" stroke="#90a5a2" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></g>';   // the lit edge
     return s; }
   // PLAN D5 1: one body: a trouser seat across both hip joints, a belt line, and the shirt fading out above the waist
   function pelvisSvg(hL, hT, o){ var cx = (hL[0] + hT[0]) / 2, cy = (hL[1] + hT[1]) / 2, ang = Math.atan2(hL[1] - hT[1], hL[0] - hT[0]) * 180 / Math.PI;
-    var s = '<defs><linearGradient id="torsog" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b4c4a"/><stop offset=".45" stop-color="#3b4c4a" stop-opacity=".75"/><stop offset="1" stop-color="#3b4c4a" stop-opacity="0"/></linearGradient></defs>';
+    var s = '<defs><linearGradient id="torsog" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#465755"/><stop offset=".45" stop-color="#465755" stop-opacity=".75"/><stop offset="1" stop-color="#465755" stop-opacity="0"/></linearGradient></defs>';
     s += '<g opacity="' + o.toFixed(3) + '" transform="translate(' + f1(cx) + ' ' + f1(cy) + ')">';
     s += '<rect x="-15" y="-78" width="30" height="66" rx="13" fill="url(#torsog)"/>';   // the shirt, fading out up the body
-    s += '<g transform="rotate(' + (ang * .25).toFixed(2) + ')"><rect x="-19" y="-16" width="38" height="26" rx="12" fill="#2a3a38"/><path d="M-18 -11 H18" stroke="#16201f" stroke-width="2.4" stroke-linecap="round"/><path d="M-17 -14 H17" stroke="#7d918e" stroke-width="1" opacity=".45"/></g></g>';
+    s += '<g transform="rotate(' + (ang * .25).toFixed(2) + ')"><rect x="-19" y="-16" width="38" height="26" rx="12" fill="#324341"/><path d="M-18 -11 H18" stroke="#1b2625" stroke-width="2.4" stroke-linecap="round"/><path d="M-17 -14 H17" stroke="#90a5a2" stroke-width="1" opacity=".45"/></g></g>';
     return s; }
   function figureSvg(fg){
     if (fg.o <= .001) return '';
@@ -1789,8 +1789,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     [aL, aT].forEach(function(a){ var ddx = Math.abs(hx - a[0]); hy = Math.max(hy, a[1] - Math.sqrt(Math.max(0, Lm * Lm - ddx * ddx))); });
     var off = (DF - DN) / 2, hT = [hx + off * DX, hy - off * DY], hL = [hx - off * DX, hy + off * DY];
     var g = '<defs><filter id="farf"><feColorMatrix type="matrix" values=".72 0 0 0 0  0 .74 0 0 0  0 0 .76 0 0  0 0 0 1 0"/></filter></defs>';
-    g += legSvg(hT, aT, '#18221f', fg.o, .95) + shoeSvg(fg.T, DF, fg.o, true) + RAILSVG;   // PLAN D5 2: the far leg is darker and smaller, behind the handrail
-    g += pelvisSvg(hL, hT, fg.o) + legSvg(hL, aL, '#2f403e', fg.o, 1) + shoeSvg(fg.L, DN, fg.o, false);
+    g += legSvg(hT, aT, '#1e2825', fg.o, .95) + shoeSvg(fg.T, DF, fg.o, true) + RAILSVG;   // PLAN D5 2: the far leg is darker and smaller, behind the handrail
+    g += pelvisSvg(hL, hT, fg.o) + legSvg(hL, aL, '#384947', fg.o, 1) + shoeSvg(fg.L, DN, fg.o, false);
     return g; }
   // ---------- the scene ----------
   var EL = {};
@@ -1804,7 +1804,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   function stairSvg(t, lineX, fix){
     var h = '', life = t;
     // defs: the leg cloth, the canvas, the wall's soft light, the strip's metal-and-paint finish, a soft shadow blur
-    h += '<defs><linearGradient id="leg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f403e"/><stop offset=".5" stop-color="#2a3a38" stop-opacity=".8"/><stop offset="1" stop-color="#253d3b" stop-opacity="0"/></linearGradient>' +
+    h += '<defs><linearGradient id="leg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#384947"/><stop offset=".5" stop-color="#324341" stop-opacity=".8"/><stop offset="1" stop-color="#2e4644" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="upper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf5e8"/><stop offset="1" stop-color="#e4d9c2"/></linearGradient>' +
       '<linearGradient id="wallg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2ddd1"/><stop offset="1" stop-color="#c9c2b4"/></linearGradient>' +
       '<linearGradient id="stripT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eeb95c"/><stop offset=".7" stop-color="' + SAF + '"/><stop offset="1" stop-color="' + SAFL + '"/></linearGradient>' +
@@ -1814,7 +1814,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       '<filter id="fs" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>' +
       '<linearGradient id="keyw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3b6" stop-opacity=".42"/><stop offset=".6" stop-color="#ffe3b6" stop-opacity="0"/></linearGradient>' +
       '<linearGradient id="coolw" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#1d3f47" stop-opacity="0"/><stop offset="1" stop-color="#1d3f47" stop-opacity=".34"/></linearGradient>' +
-      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81434e"/><stop offset=".1" stop-color="#6f343f"/><stop offset=".3" stop-color="#642b36"/><stop offset=".55" stop-color="#59262f"/><stop offset=".8" stop-color="#50212a"/><stop offset="1" stop-color="#471b24"/></linearGradient>'   /* critic fix 3 (owner ruling 11 Dec): a lit floor, luma 35-45 to the frame's foot with a long falloff, not a black band */ +
+      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c5853"/><stop offset=".1" stop-color="#4c4943"/><stop offset=".3" stop-color="#43403a"/><stop offset=".55" stop-color="#3b3833"/><stop offset=".8" stop-color="#35322d"/><stop offset="1" stop-color="#2e2b26"/></linearGradient>'   /* critic fix 3 (owner ruling 11 Dec): a lit floor, luma 35-45 to the frame's foot with a long falloff, not a black band */ +
       '<linearGradient id="swp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7c873" stop-opacity="0"/><stop offset=".5" stop-color="#fbe0a6" stop-opacity=".5"/><stop offset="1" stop-color="#f7c873" stop-opacity="0"/></linearGradient>' +
       '<filter id="sb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>' +
       '<clipPath id="fixclip"><rect x="-200" y="0" width="' + f1(Math.max(0, lineX + 200)) + '" height="960"/></clipPath></defs>';
@@ -1831,7 +1831,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var gy0 = p3(0, -SLAB, W + 30)[1]; h += '<rect x="-500" y="' + f1(gy0) + '" width="1540" height="' + f1(1300 - gy0) + '" fill="url(#gnd)"/>';
     h += '<path d="M-500 ' + f1(gy0 + .5) + ' H1040" stroke="#ffdcc0" stroke-width="1" opacity=".18"/>';
     var gj = ''; [30, 70, 122, 186, 262, 350, 450].forEach(function(dy, i){ gj += 'M-500 ' + f1(gy0 + dy) + ' H1040 '; }); for (var gxx = -460; gxx < 1040; gxx += 120) { var ox = (CAM[0] - 270) * -.15; gj += 'M' + f1(gxx + ox) + ' ' + f1(gy0) + ' L' + f1(gxx + ox - 120) + ' ' + f1(gy0 + 520) + ' '; }
-    h += '<path d="' + gj + '" stroke="#f0c7bd" stroke-width="1.6" opacity=".11" fill="none"/>';   /* critic fix 3: stone joints 8-10 levels over the floor, down to y 92 % */
+    h += '<path d="' + gj + '" stroke="#d5d1cb" stroke-width="1.6" opacity=".11" fill="none"/>';   /* critic fix 3: stone joints 8-10 levels over the floor, down to y 92 % */
     h += '<ellipse cx="' + f1(OX + 230) + '" cy="' + f1(OY + SLAB + 30) + '" rx="330" ry="46" fill="#000" opacity=".26" filter="url(#sb)"/>';
     // contact shadow (2 layers: a wide ambient, a tight contact) under the model, cast down-right, away from the upper-left key
     h += '<ellipse cx="' + f1(OX + 210) + '" cy="' + f1(OY + SLAB + 14) + '" rx="250" ry="26" fill="#000" opacity=".3" filter="url(#sb)"/>';

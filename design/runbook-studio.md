@@ -43,6 +43,7 @@ Why: in the week of 1-8 Dec, reels cost $25-45 each against a $15 plan and the w
    - (a) A fast deliberate slide trips the draft FLICKER jump check. Declare the move in the direction card and the owner chat waives it up front.
    - (b) The voice holds a colon about 1.7 s, so write commas, not colons.
    - (c) The gap after a short hook varies run to run. Pin voice.at for sentence 2.
+- **Create reel and Post date (client, 11 Dec 2026).** A client NEW REEL line (`NEW REEL <channel> <YYYY-MM-DD> <HH:MM>: <note>`, from the app's "+ New reel" in a channel block; stored in D1 reel_requests) = the owner chat starts a builder for that channel and date from design/builder-brief.md within the hour and marks it with `node scripts/reel-request.mjs <id> started <reel name>` (`list` shows the open ones); a `SCHEDULE <reel> <YYYY-MM-DD> <HH:MM>` line (from the Post date calendar on every reel row and reel page; D1 reel_schedule) = run `node scripts/schedule-sync.mjs` (writes postOn/postAt into templates/showreels/captions.json, the source of truth for posting), run `npm run check` and push on a claude/<topic> branch. The app shows the client's date at once; captions.json follows on the push.
 
 ## Popularity first (owner, 11 Nov 2026)
 - The goal of every change is reach and followers. A change that does not serve that waits.
