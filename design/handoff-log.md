@@ -3660,3 +3660,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 11 Dec 2026 - new-account owner chat takes the studio (session_01YGjqKKCncDTZaYfXzTnxw4, 18:15 IST)
 - owner-handover-current.md section 2 and open-items TODAY: builders now belong to this owner chat; first-account scheduled fires report only and must not start builders (double-build risk at 19:41). Client reactions since 18:00 logged: last-step #5 Good, tap-pay #1 Good, phone-tilt #3 and popcorn #7 Not yet.
+
+## 11 Dec 2026 - Turns Out last-step draft #6 in the app (builder, new account; owner chat session_01YGjqKKCncDTZaYfXzTnxw4)
+- Client chose "C Burgundy theatre"; scene recoloured, colour only (masked diff empty). DRAFT: PASS 2fe304bf, run 48786870675, in the app as draft #6. Card, CLIENT (#5 Good) and LOCKED updated.
+- HARMONY H5 is now keyed to named looks (scripts/qa/harmony.py LOOKS, colour-system section 6): only client-chosen looks go in the table; c3-burgundy 0.035-0.095 (owner chat ruling, recalibration not waiver). Alert #f0856a instead of #ff7a59 (H2 cap; owner chat ruling).
+- Lesson: pushing a claude/ branch to run a Draft gets it merged by the pipeline within minutes; anything not yet ruled on must not be on that branch.
