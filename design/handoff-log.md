@@ -3645,3 +3645,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Fix: ASKS declared next to DLATEST (before any Today drawing) and guarded. New "Drafts for you" list directly under the channel blocks (title, draft #, owner chat gut, tap opens the draft with buttons and checklist); the wait bar and subtitle count waiting drafts + open asks; Studio > Stills to check no longer lists drafts. sw.js v42. 390 px screenshot with realistic data: review/today-realistic-390.png.
 - Lessons: (1) a `var` used by early-drawn code must be declared above it, hoisting gives undefined; (2) test Today with a cached journey (localStorage 'studio-journey') AND live mocks, not only empty {} mocks.
 - Follow-up (owner chat): the Studio footer shows no time instead of "Invalid Date" when the journey has no valid `now` (only seen with my mock data). sw.js v43.
+
+## 11 Dec 2026 - owner chat hand-over at 18:00 IST (session_01AYvWRhykdyMDYDGccKVe5a, context 366k)
+- design/owner-handover-current.md section 2 rewritten: client rules of the evening (reactions = keep working; questions in the draft checklist, not chat; colour/anti-slop look reset; create-reel + calendar), live reels and builder ids, look reset and app tooling sessions.
