@@ -33,3 +33,4 @@
 | 2026-12-11 | c3 | showreel-c3-popcorn-decoy | concept + hero stills, scene build, local stills / draft loops, 3 CI drafts (1-2 FAIL PACE, 3 PASS on the owner chat GO) | about 10 at draft #1 in the app (get_session cost_usd) | budget $25-45 (client weekend test); draft #1 in the app, waiting for grade and client |
 | 2026-12-11 | web | showreel-66-focus | hero still, script, scene build, local stills / preflight loops, 3 CI drafts (all FAIL: PACE, then PACE + BULK), no render | about 20 (session usage, 3 drafts) |
 | 2026-12-11 | c3 | showreel-c3-last-step v6 | critic v5 fixes + grey on grey, 1 CI draft (PASS), 1 fresh critic subagent on render v5 | about 5-8 (estimate) |
+| 2026-12-11 | web | showreel-66-focus | hero still, script, scene build, local stills / preflight loops, 3 CI drafts (all FAIL: PACE, PACE, PACE + BULK), no render | about 18 (session usage) |
