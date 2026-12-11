@@ -3452,6 +3452,8 @@ Independent review of the final MP4: CRITIC: NOT READY (v1). F1 fails (static 0-
   MP4 frame scan: no empty pill, no A-B-A flash, loop diff 1.1. ELEMENT SOUND 0 % as on the approved version (unchanged).
 - Second pass (69-point bar): dolly eased (0.56x-1.44x, never stopped), new marks on one 2.4 weight. Sheet review/c3/showreel-c3-last-step.rescue-sheet.jpg, silent cut review/c3/showreel-c3-last-step.rescue-silent.mp4. Waiting for the owner chat's score.
 
+## 11 Dec 2026 - story clarity points 70-74 added to the bar (owner chat)
+- Client's feedback on the Turns Out stairs reel: the opening line does not tell a stranger what the reel is about, and the story and motion must go hand in hand. Added points 70-74 (premium-bar-69.md): set-up line, a picture for every line, motion that explains, a cold-viewer test, and a script-and-shot table. Ground rule 0 now says the rules are held fixed and only built on.
 ## 11 Dec 2026 - c3 last-step rescue: final state carried to main (owner chat)
 - The pipeline could not merge claude/c3-last-step-rescue-2 @ 10155b1 (earlier states of the same branch were already squashed into main as #3024/#3025, so the last push conflicted). This branch takes the rescue tip's c3 files as they are (scene c9729270, Draft 4 PASS, preflight-all PASS) so the render can be dispatched from main.
 - Lesson: a builder keeps pushing to a branch after the pipeline merged it; the next push conflicts. One new branch per push after a merge.

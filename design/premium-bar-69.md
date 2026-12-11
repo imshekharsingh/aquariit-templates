@@ -83,3 +83,12 @@ Judge in motion: a full-reel 3 fps sheet and the MP4, never one still.
 ## Added 11 Dec (owner chat, after two reels passed every check and still played like slides)
 - The full reel is judged at 3 fps by the owner chat before any draft: no 1.0 s span without a visible change, no empty black band, every label 36-40 px+.
 - "Would I keep watching past 3 s on a phone?" is asked before any score of 8+, and the score names what makes the reel alive.
+
+## Added 11 Dec (client: story and picture go hand in hand)
+Client, 11 Dec, on the Turns Out stairs reel: "there is no understanding on what we are starting to talk about ... the story correlates with what we are showing on the screen, so if the motion is not done right, even with the correct transcript, we may not target the actual understanding."
+- Point 70. The first spoken line sets up the problem for a stranger: who it happens to and what goes wrong, in everyday words, before any twist or rule. ("The last step isn't missing, it's hidden" fails: missing from what, for whom?)
+- Point 71. Every voice line has its picture: what the line names is on screen and being shown (moving, lit or pointed at) while it is said. Its start is within 0.3 s of the word. A line with no matching picture fails.
+- Point 72. The motion explains, not decorates: the camera and the animation show the cause and the effect in the order the voice tells them (problem, why, fix, result).
+- Point 73. Cold-viewer test before any draft and on the final: a reviewer who has not read the brief watches once and writes one sentence on what the reel is about. It must match the direction card's one-line point, or the reel goes back to the script stage.
+- Point 74. The script and the storyboard are written together: the direction card lists each voice line beside the shot that shows it, and the reviewer checks this table on the draft.
+
