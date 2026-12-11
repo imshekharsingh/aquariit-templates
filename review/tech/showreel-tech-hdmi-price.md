@@ -134,3 +134,14 @@ Also from the local preflight: headline moved to y 136 css and x 31 (SAFE ZONE o
   The floor light on the pulse's arrival rises over 0.14 s (it was 2 frames: a local jump 16.5) and settles in 0.4 s. The $40 tag's fall runs 0.8 s.
 - Local draft-size capture, Output QA's own flicker measure on every frame (it reproduces CI's draft 3 numbers exactly): A-B-A max 1.01 (limit 4.0),
   jump max 2.30 (limit 5.0); flash band/foot 0 px, whole max 988 px at 15.87 s (declared loop).
+
+## DRAFT 5 (CI run 48696947004 @820bf77): DRAFT: PASS 507d6f9e; then preflight fixes (draft 6 confirms the final scene)
+- Draft 5: every check PASS (pauses 1.14 / 1.50, ENDING 1.4 s, HARMONY H4 0.68, FLICKER: A-B-A max 0.49, jump max 3.05 by the same measure);
+  flash band/foot 3 px, whole max 977 px (declared loop). Draft 6 run 48699106874 was cancelled (stale before it finished).
+- Preflight-all / stills fixes after draft 5 (all measured locally): TEXT CLEAR: the strike draws in currentColor (it is the text's own mark), the
+  panel sits 8+ css under LABEL (284 css, 134 tall), the tags are data-ui (the cables' own tags), no will-change on the camera layers (the dump's
+  frame A lagged the seek); SAFE ZONE: "at one hundred / twenty hertz." split into two phrases; FLOW (tech needs 55 %+): the opening push
+  (approved) continues as a slow push to the payoff (+3.5 %, zoom anchored at y 320 css so the panel holds its place) and the camera drift is
+  12 / 7 css (about 5 s period) on the three parallax layers: continuity 42 % -> 58 %; the dropped $40 tag lands 28 css lower (clear of the caption).
+- Local: FLICKER A-B-A max 0.86, jump max 2.41; flash band/foot 0 px, whole max 1062 px at 15.80 s (declared loop); TEXT CLEAR ok; Output QA
+  preview 8 pass / 0 fail (LOOK WARN grey 19 %, LICENCE WARN).
