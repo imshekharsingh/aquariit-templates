@@ -2,11 +2,11 @@
 
 The reel card (studio-handover skill; design/client-gate.md):
 IDEA: Your phone knows which way is up because a 2 mm chip inside holds a tiny weight on springs; gravity slides it, plates sense the gap, the screen turns. Hero: the phone, then the chip and its mass on springs.
-STEP: Draft #1 FAIL (PACE, EDGES, HARMONY, FLICKER); fixed; Draft #2 (the one retry) dispatched.
-NEXT: builder puts draft #1 in the app and tells the owner chat; then STOP until the client reacts.
-TRIED AND REJECTED: draft 1 (CI run 48748725010, FAIL 82c379c3): pauses 1.58 / 1.34 / 1.46 s (now about 1.0 s, reel 18.4 s), the tilted chip on the side borders (now a ground-colour fade on the side edges in close views), a teal board and a red-purple photo off the palette and a flat value range (now a navy board, an amber and blue sunset, brighter metal, darker edges; local H4 0.66, H6 0.38 with the subject box following the hero), the lid popping back at 17.8 s (now it swings shut) | the weight sliding a few px with a sideways arrow (owner chat: too subtle; now the view turns with the phone, arrow straight down, a 30 % fall) | a reference photo beside the stills (Wikimedia 429; owner chat: skip, drawn MEMS is fine) | "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
+STEP: script v3 (6 sentences, owner chat yes 11 Dec) measured on the real voice; client's alive defaults added; Draft #3 dispatched.
+NEXT: builder puts draft #3 in the app and tells the owner chat; then STOP until the client reacts. If it fails: stop and report.
+TRIED AND REJECTED: draft 2 (CI run 48750654404, FAIL 6917e573): 4 sentences with about 1.0 s pauses = 3.01 w/s overall (the speech is 13.9 s for 51 words; with 3 pauses capped at 1.2 / 1.2 / 1.6 s the overall 2.7 cannot be met above about 41 words; a 5th sentence adds a pause) | draft 1 (CI run 48748725010, FAIL 82c379c3): pauses 1.58 / 1.34 / 1.46 s (now about 1.0 s, reel 18.4 s), the tilted chip on the side borders (now a ground-colour fade on the side edges in close views), a teal board and a red-purple photo off the palette and a flat value range (now a navy board, an amber and blue sunset, brighter metal, darker edges; local H4 0.66, H6 0.38 with the subject box following the hero), the lid popping back at 17.8 s (now it swings shut) | the weight sliding a few px with a sideways arrow (owner chat: too subtle; now the view turns with the phone, arrow straight down, a 30 % fall) | a reference photo beside the stills (Wikimedia 429; owner chat: skip, drawn MEMS is fine) | "smaller than a grain of rice" (no primary source for the rice size; we say the measured 2 mm instead) | "fingers" for the sense plates (a stranger hears hands; "plates")
 ## CLIENT
-CURRENT DRAFT: #2
+CURRENT DRAFT: #3
 ## LOCKED
 - 1. Weekend test reel revived by the client on 11 Dec (week plan row Sat 12, lane 1 "what's inside"); budget about $25-45 (owner chat brief).
 - 2. Facts only from the sources below; no brand named on screen; the chip is a generic package, not a real part's marking.
@@ -14,7 +14,9 @@ CURRENT DRAFT: #2
 - 4. Owner chat fix 1: the key moment reads from one frame: the chip view turns with the phone, the gravity arrow points DOWN on screen, the weight falls about 25 % of its width, one side's springs stretch and the other's squash, the plate gaps close and light.
 - 5. Owner chat fix 2: the weight reads heavy: dark dense metal, a soft shadow under it, overshoot and settle when it moves.
 - 6. Owner chat fix 3: one continuous move phone -> glass -> chip -> springs (zoom and push, no hard cuts), and back out to the phone turning its picture on line 4.
-- 7. Voice af_heart speed 1.0, voice.at [0.3, 4.43, 9.39, 13.23] (draft 1 PACE fix: pauses about 1.0 s); reel 18.4 s.
+- 7. Script v3 (owner chat yes 11 Dec): "Turn your phone, and the picture turns. How does the phone know which way is up? Inside sits a chip, two millimetres wide. It holds a tiny weight on springs. Tilt it, and gravity pulls the weight down. Plates feel the gap change, so the screen turns." (47 words; "gap change" kept). Every pause 1.2 s or less, no 1.6 s pause, 2.6 w/s or under. voice.at [0.3, 3.02, 6.03, 9.49, 12.29, 15.6] from the Voice check (2.34 / 2.30 / 2.84 / 2.06 / 2.66 / 2.82 s) x the 0.85 draft ratio; reel 20.0 s.
+- 8. Client default (11 Dec, via the owner chat): nothing just appears or sits still; every object enters from something on screen with a settle; the active object's rim light reacts on its word (phone on "turns" / "phone" / the last "turns", chip on "chip", weight on "weight" and when it lands); idle life in every hold (the phone breathes and sways, the weight trembles, light slides on the package and the weight); reactions in turn (springs, plates).
+- 9. The lifted lid leaves the frame toward the camera (owner chat: no parked lid).
 
 ## Sources (facts on screen and in the voice)
 - Spring and proof mass, capacitive sensing of the gap between fixed and moving fingers: Analog Devices, "Dual Axis, Low g, Fully Integrated Accelerometers" (analog.com Analog Dialogue) and "Accelerometer and Gyroscopes Sensors: Operation, Sensing, and Applications"; Murata, "MEMS basic: accelerometer" (spring, proof mass, support structure).
