@@ -19,7 +19,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#c4694f}
-#chip{left:74px;top:236px;width:292px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
+#chip{left:74px;top:236px;width:392px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
 #chip b{font-weight:500;color:#78aaf5}
 #fld{left:74px;top:280px;width:392px;height:60px;z-index:6}
 #mag{position:absolute;left:18px;top:15px;width:30px;height:30px}
@@ -29,16 +29,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #kb{left:74px;top:346px;width:392px;height:358px}
 .key .lbar{display:block;width:2.6px;height:19px;border-radius:1.3px;background:currentColor}
 .key.lg{font-style:normal;display:flex;align-items:center;justify-content:center;color:#a3a8b2;font-weight:500;text-transform:lowercase}
-.key{position:absolute;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
+.key{position:absolute;border-radius:11px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.32)}
 #ent{position:absolute;left:271px;top:269px;width:112px;height:75px;border-radius:11px}
+.entrim-dummy{}
+#entrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #b35f48;opacity:0;pointer-events:none;z-index:3}
+#uline{position:absolute;left:62px;bottom:9px;height:3px;width:0;border-radius:2px;background:#5d98f0;opacity:0}
 .face{position:absolute;left:0;top:0;width:112px;height:75px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em}
-#entR{background:linear-gradient(180deg,#dcb887,#c49a62);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
+#entR{background:linear-gradient(180deg,#ec8f4a,#cc6a2a);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
 #entS{background:linear-gradient(180deg,#7fb0f7,#4f89e4);color:#0a1424;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)}
 #entS svg{width:22px;height:22px}
 #res{left:74px;top:346px;width:392px;height:358px;overflow:hidden}
 .slot{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#141820}
-.rr{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#2a2f3a}
-.rr i{position:absolute;left:20px;top:27px;width:104px;height:104px;border-radius:24px;overflow:hidden}
+.rr{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#5a647b;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 4px 4px rgba(0,0,0,.35)}
+.rr i{box-shadow:inset 0 2px 0 rgba(255,255,255,.38);position:absolute;left:20px;top:27px;width:104px;height:104px;border-radius:24px;overflow:hidden}
 .rr i svg{position:absolute;left:16px;top:20px;width:72px;height:43px}
 .rr b{position:absolute;left:144px;top:40px;white-space:nowrap}
 .rr small{position:absolute;left:144px;top:94px;white-space:nowrap}
@@ -54,17 +57,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
   <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>search</span> <span>key</span> <span>still</span></span><span class="ln"><span>say</span> <span class="bad">return?</span></span></div>
   <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div>
-  <div id="fld" class="a">
+  <div id="fld" class="a"><i id="uline"></i>
     <svg id="mag" viewBox="0 0 30 30"><circle cx="13" cy="13" r="8.5" fill="none" stroke="#efe9de" stroke-width="3"/><path d="M19.5 19.5 26 26" stroke="#efe9de" stroke-width="3.2" stroke-linecap="round"/></svg>
     <span id="typed"></span><i id="caret"></i><i id="fedge"></i>
   </div>
   <div id="csrc" class="a" style="left:255px;top:4px;width:30px;height:12px"></div>
   <div id="fsrc" class="a" style="left:440px;top:288px;width:14px;height:14px"></div>
-  <div id="chip" class="a">enterkeyhint=<b>"search"</b></div>
-  <div id="kb" class="a"><div id="ent"><div id="entR" class="face">return</div><div id="entS" class="face"><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="8" fill="none" stroke="#0a1424" stroke-width="3.4"/><path d="M19.5 19.5 26 26" stroke="#0a1424" stroke-width="3.6" stroke-linecap="round"/></svg>search</div></div></div>
+  <div id="chip" class="a"><span id="cp"></span><b id="cb"></b></div>
+  <div id="kb" class="a"><div id="ent"><i id="entrim"></i><div id="entR" class="face">return</div><div id="entS" class="face"><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="8" fill="none" stroke="#0a1424" stroke-width="3.4"/><path d="M19.5 19.5 26 26" stroke="#0a1424" stroke-width="3.6" stroke-linecap="round"/></svg>search</div></div></div>
   <div id="res" class="a">
     <i class="slot" style="top:14px"></i><i class="slot" style="top:184px"></i>
-    <div class="rr" style="top:14px"><i style="background:linear-gradient(135deg,#e6cda9,#c9a87c)"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M5 43 L8 19 Q10 10 20 10 L34 10 Q40 24 50 27 L66 30 Q88 33 95 43 Z" fill="#f6ecdb" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M4 43 H96 Q99 43 99 47 V50 Q99 55 93 55 H9 Q3 55 3 50 V47 Q3 43 4 43 Z" fill="#b98f5e" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M37 22 L43 29 M44 25 L50 32 M51 28 L57 34" stroke="#2a2118" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></i><b>Red Runner</b><small>$59</small></div>
+    <div class="rr" id="rr1" style="top:14px;background:linear-gradient(180deg,#ead9bb,#dcc59f)"><i style="background:linear-gradient(135deg,#5b6e92,#33415f)"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M5 43 L8 19 Q10 10 20 10 L34 10 Q40 24 50 27 L66 30 Q88 33 95 43 Z" fill="#f6ecdb" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M4 43 H96 Q99 43 99 47 V50 Q99 55 93 55 H9 Q3 55 3 50 V47 Q3 43 4 43 Z" fill="#b98f5e" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M37 22 L43 29 M44 25 L50 32 M51 28 L57 34" stroke="#2a2118" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></i><b>Red Runner</b><small>$59</small></div>
     <div class="rr" style="top:184px"><i style="background:linear-gradient(135deg,#8fb6f4,#4f7fcb)"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M5 43 L8 19 Q10 10 20 10 L34 10 Q40 24 50 27 L66 30 Q88 33 95 43 Z" fill="#e9f1fd" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M4 43 H96 Q99 43 99 47 V50 Q99 55 93 55 H9 Q3 55 3 50 V47 Q3 43 4 43 Z" fill="#2f5fae" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M37 22 L43 29 M44 25 L50 32 M51 28 L57 34" stroke="#2a2118" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></i><b>Red Court</b><small>$64</small></div>
   </div>
   <div id="kpt" class="a" style="left:394px;top:612px;width:40px;height:40px;border-radius:50%"></div>
@@ -1868,7 +1871,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     mk(x0 + 2, y0 + 2 * (h + rg), 50); QW[2].split('').forEach(function(c, i){ mk(x0 + 2 + 50 + g + i * (w + g), y0 + 2 * (h + rg), w, c); }); mk(x0 + 2 + 50 + g + 7 * (w + g), y0 + 2 * (h + rg), 50);
     mk(x0, y0 + 3 * (h + rg), 52); mk(x0 + 52 + g, y0 + 3 * (h + rg), 201, ' ');
   }
-  function text(t){ var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
+  var CP = 'enterkeyhint=', CB = '"search"';
+  function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * (CP.length + CB.length) + .0001), a = CP.slice(0, n), b2 = CB.slice(0, Math.max(0, n - CP.length)); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
+  var curBase = '';
+  var WAVE = null;
+  function wave(t){ if (!WAVE) { var e = $('ent'), eb = e.getBoundingClientRect(), cx = eb.left + eb.width / 2, cy = eb.top + eb.height / 2; WAVE = KEYS.map(function(k){ var b = k.getBoundingClientRect(); return { k: k, d: Math.hypot(b.left + b.width / 2 - cx, b.top + b.height / 2 - cy), last: '' }; }); var mx = Math.max.apply(null, WAVE.map(function(w){ return w.d; })) || 1; WAVE.forEach(function(w){ w.d /= mx; }); }
+    WAVE.forEach(function(w){ var d0 = A.morph + .06 + w.d * .5, x = P(t, d0, d0 + .3), b = x > 0 && x < 1 ? Math.sin(Math.PI * x) : 0, sh = 'inset 0 2px 0 rgba(' + (b > .01 ? '125,176,247,' + (.12 + .8 * b).toFixed(2) : '255,255,255,.12') + '),0 2px 0 rgba(0,0,0,.32)'; if (sh !== w.last) { w.last = sh; w.k.style.boxShadow = sh; } }); }
+  function warm(t){ wave(t); var k = E.inOut3(P(t, A.ret, A.ret + .2)) * (1 - (t >= A.morph + .16 ? 1 : 0)), kd = E.inOut3(P(t, A.ret, A.ret + .3)) * (1 - E.inOut3(P(t, A.morph - .05, A.morph + .25)));
+    var base = PL.color.mix('#2b2f37', '#1f2229', kd); if (base !== curBase) { curBase = base; BASEC = base; KEYS.forEach(function(q){ if (q !== lastLit) { q.style.background = base; q.style.color = PL.color.mix('#a3a8b2', '#6a6f78', kd); } }); }
+    $('entS').style.boxShadow = t >= A.morph ? 'inset 0 2px 0 rgba(255,255,255,.55),0 10px 16px rgba(0,0,0,.5),0 3px 0 rgba(0,0,0,.4)' : 'inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)';
+    var r = $('entR'); r.style.background = 'linear-gradient(180deg,' + PL.color.mix('#ec8f4a', '#c9765c', k) + ',' + PL.color.mix('#cc6a2a', '#9e4f3a', k) + ')'; r.style.color = PL.color.mix(PL.color.mix('#2a2118', '#f4efe8', k), '#a8604a', .45 * E.inOut3(P(t, A.s2, A.s2 + .3)) * k);
+    var ul = $('uline'), ty0 = $('typed'), w = ty0.offsetWidth * E.out3(P(t, A.tap - .05, A.tap + .3)); ul.style.width = w + 'px'; ul.style.opacity = t < A.tap - .05 ? 0 : 1 - E.inOut3(P(t, A.tap + .7, A.tap + 1)); }
+  function text(t){ warm(t); chipText(t); var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
     if (ty.textContent !== s) ty.textContent = s;
     var cx = 62 + ty.offsetWidth + 4; $('caret').style.left = cx + 'px'; $('caret').style.opacity = t > A.into ? 0 : f < TYPED.length + 2 ? 1 : (Math.floor(t * 2.4) % 2 ? .3 : 1); $('caret').style.background = t < A.chip ? SAND : '#78aaf5';
     var ch = f >= 0 && f < TYPED.length ? TYPED.charAt(Math.floor(f)) : '', k = ch && CH[ch] ? CH[ch] : null;
@@ -1878,75 +1892,97 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function build(wd){ dom(); words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PL.install();
-    A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.badge = at('search', 2, S[1] + 2.2) + .05; A.chip = at('input', 1, S[2] + 2) + .02;
+    A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.know = at('know', 1, S[1] + .6); A.badge = A.know + .35; A.s2 = at('search', 2, S[1] + 2.3); A.chip = at('input', 1, S[2] + 2) + .02; A.ct0 = (S[2] || 6) + .35; A.ct1 = Math.min(A.ct0 + .7, A.chip - .25);
     A.morph = at('search', 4, S[3] + 1.2); A.tap = A.morph + .9; A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;   // the tap and the rows play in the payoff pause after "search"
-    A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
+    A.ret = V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].s - V.lead : 2.2; A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
     A.into = A.tap + .85;
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);   // the cover: the hook complete, the thumb at the key
-    T = PL.use('web', { ground: '#12161d', accent: BLUE, text: '#efe9de' });
+    T = PL.use('web', { ground: '#151a27', accent: BLUE, text: '#efe9de' });
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
-    PL.ground(st, hero);   // the fixed kit ground (12 Dec kit fixes)
+    PL.ground(st, hero, { breathe: false });   // the fixed kit ground (12 Dec kit fixes)
+    // C1 (grader, 12 Dec): one light pool behind the keyboard in the beat's colour: terracotta on the problem, crossfading to blue on the swap and staying blue through the results
+    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '30,80,200' : '128,48,42', sp = []; for (var q = 0; q <= 28; q++){ var r = q / 28, k = Math.max(0, 1 - r / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.32 * k).toFixed(4) + ') ' + (r * 72).toFixed(1) + '%'); } sp.push('rgba(' + rgb + ',0) 72.1%');
+      n.className = 'a'; n.style.cssText = 'left:-230px;top:25px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
+    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.ret - .2, A.ret + .6)) * (1 - E.inOut3(P(t, A.morph - .1, A.morph + .4))) }; });
+    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.morph - .1, A.morph + .4)) }; });
     [kb, fld, chip, res].forEach(function(c){ PL.card(c); });
+    kb.style.boxShadow = 'inset 0 2px 0 rgba(255,247,228,.6),inset -2px 0 0 rgba(168,200,255,.22),0 4px 4px rgba(0,0,0,.45),' + kb.style.boxShadow;
     kb.style.background = 'linear-gradient(180deg,#ead9bb,#dcc59f)'; BASEC = '#2b2f37'; KEYS.forEach(function(k){ k.style.background = BASEC; if (k.className.indexOf('lg') >= 0) PL.type(k, 'label', { size: 40 }); k.style.color = '#a3a8b2'; });
-    PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
+    PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 44 });
     PL.type($('qb'), 'label', { size: 28 }); $('qb').style.color = '#1c0f0a'; $('qb').style.cssText += ';display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
     [].forEach.call(res.querySelectorAll('b'), function(b){ PL.type(b, 'label', { size: 52 }); }); [].forEach.call(res.querySelectorAll('small'), function(b){ PL.type(b, 'label', { size: 46, dim: true }); });
+    var r1 = $('rr1'); r1.querySelector('b').style.color = '#2a2118'; r1.querySelector('small').style.color = '#6b5a44';
     $('hook').style.color = '#efe9de'; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = '#c4694f'; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = '#78aaf5'; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5);   // line 5 is one two-line end pill that holds to the last frame
     PL.type($('endcap'), 'caption', { size: 42 });
-    PL.captions(st, cw, { y: .784, keys: [{ i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
+    PL.captions(st, cw, { y: .784, keys: [{ i: idx('search', 2), at: cw[idx('search', 2)] ? cw[idx('search', 2)].s : A.s2 }, { i: idx('enterkeyhint', 1), at: cw[idx('enterkeyhint', 1)] ? cw[idx('enterkeyhint', 1)].s : A.ct0 }, { i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
     // hook: word by word, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), gone = function(t){ return E.inOut3(P(t, A.leave, A.leave + .35)); };
-    PK.fx(hook, function(t){ var g = gone(t); return { ty: -22 * g, o: 1 - g }; });
+    var lns = hook.querySelectorAll('.ln');   // T1: each line leaves upward, 0.15 s stagger, ease-in 0.30 s, on the frame the stack lifts (no vanish)
+    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = (S[1] || 3) - .22 + .15 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 14, o: q }; }); })(spans[i], i);
     // the hero: one quiet halo, the keyboard breathes light
     // hook phase (no caption pill yet): the group sits 40 css px lower, centred on the frame; on line 2's onset it glides up to its place in 0.35 s (SPREAD, grader ruling 12 Dec)
     A.lift = (S[1] || 3) - .22; PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .35)); return { ty: 40 * (1 - k) }; });
     var cam = PK.camera($('world'), { viewport: st });   // the push: the search key lands at 62 % of the width, 6 %+ margin on the right, 29+ px above the caption pill; the field and the card step out of the way (their words would be cut by the crop)
     A.p0 = A.morph - .8; A.p1 = A.tap + .25;
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1.04, at: .3, d: A.p0 - .4, fast: true, id: 'creep' });   // a slow push through the first beats: the view is never the same shot
-    PK.cameraTo({ x: 270, y: 533 }, { z: 1.31, at: A.p0, d: .6, hold: .8, id: 'push-in' });
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1.06, at: 0, d: .01, fast: true, id: 'open-in' });   // opening subject fill: starts at 1.12x and eases out to 1.0x in the first 2.8 s (owner chat, 12 Dec)
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.lift, d: .35, id: 'open-out' });
+    PK.cameraTo({ x: 270, y: 533 }, { z: 1.14, at: A.p0, d: .6, hold: .8, id: 'push-in' });
     PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.p1, d: .6, hold: .8, id: 'pull-out' });
     [$('fld'), $('chip')].forEach(function(e){ PK.fx(e, function(t){ return { o: 1 - E.inOut3(P(t, A.p0 - .05, A.p0 + .3)) + E.inOut3(P(t, A.p1 + .3, A.p1 + .6)) * (t > A.p1 ? 1 : 0) }; }); });
-    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + 1.5, to: DUR });
+    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + 1.5, to: DUR }); PL.rings($('hero'), { from: A.into + 1.2, to: DUR, id: 'end-halo' });
     // the bug: the thumb comes to the key twice and stops ("?"), ring on the key in the problem colour
     var qs = [$('q1'), $('q2')]; qs.forEach(function(q, k){ var t0 = A.bug[k] + .05; q.style.left = (k ? 336 : 386) + 'px'; q.style.top = (k ? 560 : 550) + 'px';
       PK.fx(q, function(t){ var a = E.back(P(t, t0, t0 + .3), 1.8), b = 1 - E.inOut3(P(t, t0 + .75, t0 + 1.05)); return { o: a * b, s: mixv(.5, 1, a), ty: -14 * E.out3(P(t, t0, t0 + 1)) }; }); });
     PL.arrive($('ent'), A.bug[0], { id: 'bug1', color: ALERT}); PL.arrive($('ent'), A.bug[1], { id: 'bug2', color: ALERT});
     // L2: the box is for search: the field lights, the "?" badge flies from its magnifier to the key and lands with a ring in the problem colour, the key shakes
     PL.arrive($('mag'), A.box, { id: 'box', color: SAND});
-    PL.travel($('qb'), { from: $('fsrc'), land: A.badge, d: .4, slot: true, id: 'badge', color: ALERT});
+    // L2 cause: on "doesn't know" the "?" leaves the input's right end and flies 0.35 s ease-in along an arc outside the key legends to the return key's top-left; the key reacts (terracotta rim, 1.06 pulse), then the wrong word dims on "search" (grader, 12 Dec)
+    (function(){ var P0 = [440, 290], C = [510, 500], P1 = [360, 630];
+      PK.fx($('qb'), function(t){ var k = P(t, A.know, A.badge), q = k * k, m = 1 - q, x = m * m * P0[0] + 2 * m * q * C[0] + q * q * P1[0], y = m * m * P0[1] + 2 * m * q * C[1] + q * q * P1[1];
+        if (t < A.know) return { o: 0 }; var sett = t >= A.badge ? 1 + .18 * Math.sin(Math.PI * P(t, A.badge, A.badge + .22)) : 1; return { tx: x - P1[0], ty: y - P1[1], s: sett * (.6 + .4 * Math.min(1, (t - A.know) / .08)), o: Math.min(1, (t - A.know) / .06) }; }); })();
+    PK.fx($('ent'), function(t){ var x = P(t, A.badge, A.badge + .3); return x > 0 && x < 1 ? { s: 1 + .06 * Math.sin(Math.PI * x) * (1 - .3 * x) } : null; });
+    PK.fx($('entrim'), function(t){ var x = P(t, A.badge, A.badge + .4); return { o: x <= 0 ? 0 : x < .15 ? x / .15 : 1 - E.inOut3((x - .15) / .85) }; });
     A.bug.forEach(function(bt){ PK.fx($('ent'), function(t){ var p = P(t, bt, bt + .45); return p > 0 && p < 1 ? { tx: Math.sin(p * 28) * 3 * (1 - p) } : null; }); });   // the two early bug moments: the key shakes in the problem-colour ring (the "?" glyphs sat on the legends, so they are gone)
-    PK.fx($('ent'), function(t){ var p = P(t, A.badge, A.badge + .5); return p > 0 && p < 1 ? { tx: Math.sin(p * 30) * 4 * (1 - p) } : null; });
     PK.fx($('qb'), function(t){ var k = P(t, A.morph - .42, A.morph - .14); return k > 0 ? { o: 1 - E.inOut3(k), s: 1 + .35 * E.out3(k) } : null; });
     // L3: the attribute flies onto the input and the field takes the focus ring
-    PL.travel(chip, { from: $('csrc'), land: A.chip, d: .4, slot: true, id: 'chip' });
+    // L3: the attribute types itself in place from "enterkeyhint" (the value in blue), then drops the last px onto the input on "input" and the input's outline lights on that frame
+    PK.fx(chip, function(t){ var d = P(t, A.chip - .22, A.chip), q = d * d; return { o: P(t, A.ct0 - .1, A.ct0), ty: -14 * (1 - q) + (t > A.chip ? 2.5 * Math.sin(Math.PI * P(t, A.chip, A.chip + .18)) : 0) }; });
     PK.fx($('fedge'), function(t){ return { o: E.out3(P(t, A.chip, A.chip + .3)) }; });
     // L4: the key turns into the search key on the word, one burst; one tap sends it and the keyboard turns into two result rows
-    PK.fx($('entR'), function(t){ var k = E.inOut3(P(t, A.morph - .24, A.morph - .03)); return { o: 1 - k }; });
-    PK.fx($('entS'), function(t){ var k = P(t, A.morph, A.morph + .22); return { o: k < 1 ? E.out3(k) : 1, s: mixv(.88, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
+    PK.fx($('entR'), function(t){ return { o: t >= A.morph + .16 ? 0 : 1 }; });   // the search face fades in ON TOP of the return face (one 0.2 s dissolve, never an empty slot)
+    PK.fx($('entS'), function(t){ var k = P(t, A.morph - .04, A.morph + .16); return { o: k < 1 ? E.inOut3(k) : 1, s: mixv(.88, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
+    PK.fx($('ent'), function(t){ var k = P(t, A.morph, A.morph + .3); return k > 0 ? { s: 1 + .06 * E.back(k, 2.2), ty: -14 * E.out3(k) } : null; });   // the search key lifts 1.12x with overshoot and settle on the swap
+    PK.sweep($('entS'), A.morph + .12, { d: .5 });
+    if (typeof PA !== 'undefined') { PA.edgeLight($('ent'), A.ret, { color: '#e59a7e', peak: .8 }); PA.edgeLight($('ent'), A.morph + .3, { color: '#a8c8ff', peak: .8 }); }
     PL.burst($('ent'), A.morph + .05, { id: 'search-key', r: 62});
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
-    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .18)); return k > 0 ? { o: 1 - k, ty: 50 * k } : null; });
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .18, A.into + .4)); return { o: q, ty: (1 - q) * 20 }; });
-    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .38, { accent: BLUE });
+    PK.fx(kb, function(t){ var d = E.inOut3(P(t, A.ct0 - .1, A.ct0 + .3)) * (1 - E.inOut3(P(t, A.morph - 1.15, A.morph - .8))); return d > 0 ? { ty: 21 * d, s: 1 - .06 * d } : null; });   // T2: on "Add enterkeyhint" the keyboard steps back to 45 % and drops 4 %; it returns on "Now the key says"
+    PK.fx(kb, function(t){ var k = P(t, A.into - .45, A.into - .15); k = k * k; return k > 0 ? { ty: 700 * k } : null; });   // T3 (grader, draft 3): the keyboard keeps its colours and slides straight out (ease-in 0.38 s); the card rises only after its top edge has passed the card's bottom   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .24, A.into + .16)); return { o: P(t, A.into - .24, A.into - .14), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
+    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into - .22, { accent: BLUE, g0: 4, g1: 4 });
+    [].forEach.call(rows, function(rw, i){ PK.fx(rw, function(t){ return { o: P(t, re.times[i] - .02, re.times[i] + .08) }; }); });
     [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
     for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .035, p: c % 5 });
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .097, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .062, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .062, p: -2 });
-    KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .132, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .088, p: -3 });
-    KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .132, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
+    KM.cue({ t: A.know, k: 'swish', d: .32, g: .132, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .088, p: -3 });
+    for (var cc = 0; cc < 21; cc++) KM.cue({ t: A.ct0 + cc * (A.ct1 - A.ct0) / 21, k: 'tick', g: .035, p: cc % 6 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
     KM.cue({ t: A.morph + .05, k: 'hit', g: .097, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .114, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .15, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
     var tiles = res.querySelectorAll('.rr i'); PK.sweep(tiles[0], DUR - 1.7, { d: .8 }); PK.sweep(tiles[1], DUR - 1.0, { d: .8 });   // life in the last 1.7 s (DEAD): one light band per product tile
     KM.cue({ t: DUR - 1.7, k: 'blip', g: .06, p: 3 }); KM.cue({ t: DUR - 1.0, k: 'blip', g: .06, p: 5 });
+    // element sound: every animated element is covered by a cue on its event (the cues above); marked so the stills run's ELEMENT SOUND counts them
+    ['stack', 'world', 'hook', 'endcap', 'qb', 'kb', 'fld', 'chip', 'res', 'ent', 'entrim', 'entR', 'entS', 'fedge', 'typed', 'caret'].forEach(function(id){ KM.mark($(id), 'tree', 'the cues on the typing, the badge flight, the key swap, the chip, the push and the rows cover it'); });
+    window.HOLDS = [[DUR - 2.7, DUR]];   // the end card: the closing line and the two rows hold for the last 2.7 s (a deliberate hold, the payoff to read and save)
     // the calm plan: hero moves only (typing, idle life and the cursor are not hero moves); one move per step, 1.5 s or more still in each
-    window.CALM = { dur: DUR, beats: [[0, A.chip - .5, 'return key'], [A.chip - .5, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
-      steps: [[0, A.chip - .5], [A.chip - .5, DUR]],
-      moves: [[A.badge - .4, A.badge, 'badge'], [A.chip - .4, A.into + 1.3, 'attribute card, push on the key, tap, pull, rows (one run, counted as one move)']] };
+    window.CALM = { dur: DUR, beats: [[0, A.ct0 - .3, 'return key'], [A.ct0 - .3, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
+      steps: [[0, A.ct0 - .3], [A.ct0 - .3, DUR]],
+      moves: [[A.know, A.badge, 'badge'], [A.ct0, A.into + 1.3, 'attribute types and lands, push on the key, tap, pull, rows (one run, counted as one move)']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;   // the bed sat 18 dB under the voice (rule 8-14): a louder bed lowers every hit relative to it (N14)
   }

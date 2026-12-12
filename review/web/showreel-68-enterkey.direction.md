@@ -12,3 +12,6 @@ GO: 2026-12-12 owner chat (session_01AYvWRheNKoGKoVAMxaZbj2) on the topic, the s
 9. Payoff: the attribute card stays on the input, two result rows and the line "Save this for the next search box you build." hold for the last 2.5 s | Why: something to copy and save
 
 STILLS CHECK: APPROVED (owner chat, 12 Dec, round 3; round 4 look change: stills sent 12 Dec)
+
+Kit PL: card, type, captions (pill from line 2), arrive and burst (the Enter key), rings, idle, ground
+Kit SC: rowEmbed (the two result rows)
