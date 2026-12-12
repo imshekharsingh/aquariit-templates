@@ -3891,3 +3891,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 13 Dec 2026 - 74-download draft #1: client Not yet (project thread)
 - Label ledger row AGREE (grade 7/10, client Not yet). Lesson in the review file: no reel starts from a quick-reel scene without the art-direction pass; the three layers judge, they do not design. Next: client picks rebuild / drop / decide Mon 14.
+
+## 13 Dec 2026 - 74-download v2: art-directed rebuild (project thread; client chose "Rebuild with art direction, ~$8-10" and approved the style frame)
+- Art-direction pass beside Ref 42 first: one style frame (review/web/showreel-74-download.style.png) approved by the client before any build. Scene rebuilt: browser window with a working invoice page (chart draws, live dot), a PDF viewer that grows out of Download and swallows the page, the plain code line that gains `download`, the button turns mint, the paper file flies into a Downloads tray (promise "Nothing yet" -> ring, tick, "1 file · saved").
+- Kit note for PK.fx users: an element with CSS opacity:0 never shows (fx writes opacity '' at 1), and fx overwrites transform and transform-origin (use rz and origin).
+- PREFLIGHT-ALL PASS; FLOW continuity 100 %. Next: Draft #2 into the app.

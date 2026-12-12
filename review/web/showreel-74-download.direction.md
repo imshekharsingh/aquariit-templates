@@ -1,3 +1,32 @@
+# Direction card: showreel-74-download v2 (art-directed rebuild after the client's Not yet on draft #1; web; post date set by the client after the draft; placeholder postOn 2026-12-16, hidden true)
+GO: client 13 Dec 00:47 IST ("Rebuild with art direction, ~$8-10"), style frame review/web/showreel-74-download.style.png approved by the client 13 Dec 00:52 IST ("Yes, build it").
+Pack: ref-42
+Layers (design/workflow.md "Three layers"): core C1-C16 scored by the grader; pack ref-42 targets below (report-only until Mon 21 Dec); the client's Good / Not yet is the label (design/studio/label-ledger.md).
+
+1. Hook: frame 0 shows a browser window (87 % of the frame wide) with a working invoice page: the chart draws itself 0-1.1 s, the file row with its paper icon and a violet Download button; below it the plain code `<a href="invoice.pdf">` and a dim Downloads tray ("Nothing yet"); Download is tapped at 0.35 s and 1.45 s and each tap grows a PDF viewer out of the button that swallows the page (opaque by 0.6 s, its pages scroll, the coral close button pulses) | Why: the fault fills the frame and reads by 1 s (ref-42 L9: one object changes form into the next)
+2. Pacing curve: viewer 0.4-1.2 s and 1.5-2.45 s, hook lifts at about 3.2 s, the viewer swallows the page again on "opens" (about 4.6-7.2 s), "download" types into the code line after "Add" (7.7-8.7 s), the line lands on "link", the button turns mint with one burst on "downloads" (about 11.2 s), the tap at +0.55 s lifts the file out of its slot, a 0.38 s ease-in flight to the folder, the ring fills 0.7 s, tick and "1 file · saved", end pill for the last 2.7 s | Why: a visible change every 1.2-2 s
+3. Camera: opening 1.05x, out to 1.0 with the hook lift, a creep to 1.03, a push to 1.07x on the code line from its landing, pull out before the flight so the tray is in view, slow drift to 1.04 to the end | Why: the eye follows cause then effect
+4. Light and mood: warm night ground #0f0c18 with a radial pool behind the window (coral while the viewer traps the page, crossfading to a cool teal on the fix); violet surfaces #3d2552-#30193f (hue about 272: 40+ deg from the last web reels); light lavender file row #c0a2ee; warm paper #f3dfb4; coral #e57a64 only on the problem (viewer bar, close, rim), mint #5fd6ad only on the fix (code word, button, ring, tick); support lavender #a89bff on the chart; key light warm from the top left (inset top highlight rgba(255,232,210)), cool rim rgba(168,200,255) | Why: ref-42 V1, G4, G5 (colour switches on with meaning)
+5. Type motion: hook words rise 14 px in 0.3 s each (72 px at 1080); caption pill word by word, key words opens, download, downloads in the accent on their frames; code line 38 px; window title 44 px, labels 24-34 px; end pill two lines, "download" in mint | Why: ref-42 K1/K2, crisp text
+6. Transitions: the viewer grows out of the button (scale 0.8 -> 1 with a back ease, origin at the button) and shrinks back into it; the paper icon lifts out of its slot (leaving the dashed slot) and becomes the flying file; the button's violet face turns mint in 0.24 s | Why: every object comes from something on screen (ref-42 T1-T4, T7, L9)
+7. Sound moments: blip + swish on each viewer tap, typing ticks on the code word, pop on the landing of the line, ONE accent hit on the mint flip, pop on the fix tap, swish on the flight, pop on the landing, 4 ticks as the ring fills and a blip on the tick, a resolve chord on the end | Why: every move has a quiet cause sound and no word is masked (ref-42 S2-S4, S9)
+8. Rewatch moment: the same Download tap that swallowed the page now flies the file into the folder | Why: one cause, two results
+9. Payoff: the window with the mint button and the empty dashed slot, the code line with download, the tray with the file, a full ring and "1 file · saved", "Save this for your next download button." for the last 2.7 s | Why: the promise ("Nothing yet") is paid off on screen (ref-42 L3)
+10. Lab: (a) key words 66 px pill, hook 72 px; (b) the window floats all the way, the chart dot beats, the viewer pages scroll; (c) ticks on the code word and the ring; (d) hits at most 6 dB over the bed; (e) surface hue about 272 vs the last web reels 95 / 224 / 42
+
+Pack ref-42 targets copied (design/packs/ref-42.json; MEET / MISS / NOT MEASURED from scripts/qa/pack-check.mjs, report-only):
+- transitions T1 travel ease-in about 0.30 s (the file flight 0.38 s); T2 landing overshoot about 1.5 %; T3 settle about 0.13 s; T4 stagger 33-133 ms; T7 no frame without a hero
+- sound S1 mono master; S2 effect onset 60-90 ms before the contact; S3 no effect in a key-word window; S4 10-35 % of confident effects in voice gaps; S9 no bed music, no whooshes on moves (NOT MET by any kit reel: the kit bed fills the pauses, open-items 51)
+- light G1 ground light follows the hero; G4 one accent region, 3-8 % of the frame; G5 colour switches on with meaning (violet -> mint on "downloads")
+- captions K1 key word and its visual event on the same frame; K2 caption word lights on the spoken onset
+- look V1 warm night ground, a lift behind the hero; V2 inner-alive items (chart, live dot, scrolling viewer pages, pulsing close, ring); V3 callbacks (the Download button tapped four times; the paper icon becomes the saved file)
+
+DETAIL: window = 3 traffic lights, url bar with lock, title, subtitle, live chart with dot, file row (paper icon with folded corner and lines, name, size), button with two faces; tray = folder (tab, back, front), title, status, progress ring, tick; flying file = folded corner, 4 lines, PDF badge.
+Kit PL: card (win, chip, tray), ground, type scale, word captions (key words), arrival ring (taps), burst (button flip, ring done), rings (end halo), idle (win, chip)
+Kit SC: none: one hand-built flight (a single file into a folder) needs no deal, row embed or downgrade
+STILLS CHECK: APPROVED (project thread, 13 Dec): the local sheet matches lines 1-9 (viewer swallows the page at 1-5 s, code word types, mint flip, flight, ring, tick, end pill).
+
+## v1 (draft #1, client Not yet 13 Dec 00:46 IST) kept for the record
 # Direction card: showreel-74-download (web; post date set by the client after the draft; placeholder postOn 2026-12-16, hidden true)
 GO: client 12 Dec ~23:53 IST in the project thread ("Go now, cap $25": re-check the Ref 42 pack, then one new web reel on the three-layer plan, draft into the app; the client decides when to post).
 Pack: ref-42
