@@ -1,0 +1,149 @@
+{
+ "name": "showreel-73-required",
+ "seek": "scripts/explainer/73-required.html",
+ "style": "A sign-up form on a phone: the optional email goes out empty; one attribute, required, and the browser stops the form and asks.",
+ "dur": 16.7,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your form send an empty email? An empty box is valid unless you say required. Add the required attribute to the input. Now the browser stops the form and asks. Save this for your next signup form.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 1,
+  "at": [
+   0.2,
+   3.04,
+   6.8,
+   9.84,
+   13.29
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    50,
+    400,
+    490,
+    726
+   ],
+   "subject": [
+    330,
+    540,
+    462,
+    592
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "empty"
+   },
+   "after": {
+    "say": "stops"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0b0708",
+    "#733e4d",
+    "#1d0f14"
+   ],
+   "lead": "#62e3b5",
+   "support": [
+    "#f0c274",
+    "#d79c47"
+   ],
+   "alert": "#c4694f",
+   "ink": [
+    "#e9f2ee",
+    "#c4a4ae"
+   ]
+  },
+  "subject": [
+   60,
+   410,
+   480,
+   714
+  ]
+ },
+ "caption": "Why does your form send an empty email? 👆 An input is optional unless you say otherwise, so an empty box is valid and the form goes out with email= and nothing after it.\n\nThe fix is one attribute: required. Now the browser stops the form, points at the empty box and asks for it, with no JavaScript.\n\nMDN: required is a boolean attribute; if it is present the field must be filled in before the form can be submitted. It works on input, select and textarea. Keep checking the value on the server too, because anyone can skip the browser.\n\nSave this for your next signup form.",
+ "keywords": [
+  "html required attribute",
+  "empty form field submits",
+  "form validation html",
+  "HTML form tips",
+  "html tips",
+  "web development",
+  "UI design"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#html",
+  "#webdev",
+  "#frontenddev",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required",
+   "note": "MDN required attribute (read 12 Dec 2026): a Boolean attribute which, if present, indicates that the user must specify a value for the input before the owning form can be submitted. Baseline widely available."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 16.7,
+  "beats": [
+   [
+    0,
+    6.5,
+    "optional sends empty"
+   ],
+   [
+    6.5,
+    12.0,
+    "one attribute"
+   ],
+   [
+    12.0,
+    16.7,
+    "required stops it"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.0
+   ],
+   [
+    6.0,
+    16.7
+   ]
+  ],
+  "moves": [
+   [
+    4.0,
+    4.4,
+    "arrow dot"
+   ],
+   [
+    6.9,
+    12.5,
+    "attribute types and lands, flip, tap, bubble, pull (one run, counted as one move)"
+   ]
+  ]
+ }
+}
