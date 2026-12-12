@@ -1926,9 +1926,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.burst($('ent'), A.morph + .05, { id: 'search-key', r: 62});
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
-    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .24)); return k > 0 ? { o: 1 - k, ty: 60 * k } : null; });
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .24, A.into + .5)); return { o: q, ty: (1 - q) * 20 }; });
-    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .46, { accent: BLUE });
+    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .18)); return k > 0 ? { o: 1 - k, ty: 50 * k } : null; });
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .18, A.into + .4)); return { o: q, ty: (1 - q) * 20 }; });
+    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .38, { accent: BLUE });
     [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
@@ -1942,6 +1942,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       steps: [[0, A.chip - .5], [A.chip - .5, DUR]],
       moves: [[A.badge - .4, A.badge, 'badge'], [A.chip - .4, A.into + 1.3, 'attribute card, push on the key, tap, pull, rows (one run, counted as one move)']] };
     PK.publish();
+    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .62;   // the bed sat 18 dB under the voice (rule 8-14): a louder bed lowers every hit relative to it (N14)
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = W5[0].s - .12;
     el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 8 ? '#78aaf5' : '#efe9de') : '#8d929c'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
