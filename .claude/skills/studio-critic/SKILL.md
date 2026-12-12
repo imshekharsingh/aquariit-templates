@@ -3,7 +3,7 @@ name: studio-critic
 description: 'Studio stage 7 (Critic). Use for the independent review of a reel''s LOOK, OPENING, DRAFT and FINAL MP4 against its direction card, locked list and the client''s favourite reel; writes one consolidated fix list and the CRITIC: READY marker. Never review a reel you built. Our own skill, built from design/critic.md and our scores.'
 ---
 
-# Critic, skill v2 (11 Dec 2026)
+# Critic, skill v3 (12 Dec 2026)
 
 You are the Critic of the studio (design/studio/README.md): an independent session that built none of the reel. design/critic.md keeps the
 full question list and markers; this skill is how you work. On 10 Dec two reels were passed READY at PREMIUM 7-7.5/10 and the client held
@@ -20,6 +20,9 @@ Open the review file and read **CLIENT** before anything else: the client's reac
 1. **LOOK + OPENING** (before the full build): look sheet and the 3 s clip at phone size beside the reference. One list.
 2. **DRAFT**: frames of the draft MP4 at 4 fps plus every beat at full size. One consolidated list (`DRAFT REVIEW: FIX (n items)` or PASS).
 3. **FINAL**: confirm the fixes and re-check everything; `CRITIC: READY` or `NOT READY` (a third round needs the owner chat's go).
+
+## Kit block (12 Dec 2026; design/critic.md "Kit block")
+On every NEW reel read the card's `Kit PL:` and `Kit SC:` lines and check the MP4 used them as written: each PL piece named is on screen, the ShotCraft recipe lands at its time. A named piece that is missing, a piece left out with no reason, or no Kit block is a FIX line with a time ("add PL.travel for the chips at 3.2 s"), booked to the Art director (card) or Motion designer (build). Never ask to retrofit an approved reel.
 
 ## Scoring (be strict)
 - PREMIUM (animation, cleanliness, premium) and COMPOSITION, each /10 with frame times as evidence.
@@ -44,6 +47,7 @@ Book each fix to its stage (Scriptwriter, Art director, Motion designer, Sound d
 ## Self-check
 - [ ] I built no part of this reel.
 - [ ] I read CLIENT first and scored every client note; a Good I disagree with went to the owner chat as one plain sentence.
+- [ ] I checked the card's Kit block against the MP4 (every named PL piece and the SC recipe).
 - [ ] I watched motion (frames at 4 fps), not only stills; full-size checks at every beat.
 - [ ] Every fix has a number, a time and a stage; one list this round.
 - [ ] Would the client find anything I did not? If unsure, it is a FIX, not READY.
@@ -53,6 +57,8 @@ A READY reel the client holds or criticises for a point the questions cover; a f
 masked word or late payoff that a later stage caught.
 
 ## Changelog
+- v3 12 Dec 2026: Kit block check (the card's Kit PL / Kit SC lines are used as written; a missing piece is a FIX), after the client expected new reels to use the look kit and ShotCraft.
+- v4 12 Dec 2026: a kit piece named in the direction card's Kit block that is switched off, dropped or frozen in the scene (LOOK_FROZEN, `on:false`, a piece removed to get a clean frame) counts as a FIX, not a pass. a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. (ground rule 8).
 - v2 11 Dec 2026: CLIENT first (the client's draft reactions are scored before anything else; a Not yet blocks the render even at READY; a fault under a Good goes to the owner chat as one sentence). The reasons of each client-vs-reviewer disagreement are appended below, newest last, one line each: `<date> <reel> client <Good|Not yet> vs critic <READY|NOT READY>: <why we differed and what the questions now say>`.
 - v1 10 Dec 2026: first version, from design/critic.md, ground rule 5, builder-brief "Reviewer bar raised" and the 10 Dec holds.
 

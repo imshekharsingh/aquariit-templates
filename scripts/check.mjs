@@ -203,7 +203,13 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
     postText(j, label);
     // the shared kits (scripts/channel3/kit3d.js, kit25d.js, scripts/explainer/kitmotion.js) are copied into each scene that uses them: a stale copy fails (node scripts/channel3/kit-inline.mjs <scene>)
     { const sc = j.seek && existsSync(join(root, j.seek)) ? readFileSync(join(root, j.seek), 'utf8') : '';
-      for (const k of KITS) { const cp = kitCopy(sc, k); if (cp !== null && cp !== kitText(k)) err(`${label}: its copy of the ${k.name} kit is stale; run node scripts/channel3/kit-inline.mjs ${j.seek}`); } }
+      // 12 Dec 2026: a scene a builder is mid-draft on keeps its frozen copy of the LOOK kit (never retrofit work in flight; ground rule 1) and is only reported; the builder runs kit-inline on it and removes it from this list
+      const LOOK_FROZEN = [];
+      // 12 Dec 2026 (client rule, ground rule 8: "fix it, then introduce it again"): REPORT-ONLY. A reel that is not approved (no CRITIC: READY in its review file) and has a frozen look kit (LOOK_FROZEN) or a switched-off look kit ("look": { "on": false }) is named here; switching a kit piece off is not a fix.
+      { const off = LOOK_FROZEN.includes(j.seek) ? 'LOOK_FROZEN (stale kit copy kept on purpose)' : (j.look && j.look.on === false ? 'look.on is false (the look kit is switched off)' : null);
+        if (off) { const nm = String(j.name || '').replace(/^showreel-(\d+-)?/, ''); let ready = false; try { for (const c of ['web', 'tech', 'c3']) { const f = join(root, 'review', c, j.name + '.md'), g = join(root, 'review', c, nm + '.md'); for (const x of [f, g]) if (existsSync(x) && /CRITIC: READY/.test(readFileSync(x, 'utf8'))) ready = true; } } catch {}
+          if (!ready) console.log(`note (fix and re-introduce, ground rule 8): ${label}: ${off} on a reel that is not approved yet; fix the piece in the kit and put it back in, switching it off is not a fix`); } }
+      for (const k of KITS) { const cp = kitCopy(sc, k); if (cp !== null && cp !== kitText(k)) { const m = `${label}: its copy of the ${k.name} kit is stale; run node scripts/channel3/kit-inline.mjs ${j.seek}`; if (/^look /.test(k.name) && LOOK_FROZEN.includes(j.seek)) console.log('note (look kit fixes 12 Dec, in-flight scene kept as is): ' + m); else err(m); } } }
     // Channel 3 (owner, 31 Oct 2026: true stories, every claim in two sources): the sources the app lists and copies as a comment
     if (dir === 'scripts/channel3') {
       const src = Array.isArray(j.sources) ? j.sources : [];

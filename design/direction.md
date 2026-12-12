@@ -13,6 +13,13 @@ How:
   The Tech reel and Showreel workflows refuse to render a reel that posts from 25 Nov without the APPROVED line (scripts/review-gate.mjs).
 - The critic checks that the reel delivers the card: the rewatch moment really happens, and so do the hook and payoff (critic.md question 44).
 
+## Kit block (client, 12 Dec 2026): required on every NEW reel's card
+Why: the look kit (scripts/kit/look.js, `PL`) and the ShotCraft recipes (scripts/kit/shotcraft.js, `SC`) were merged on 11 Dec, the client loves their demo stills (review/kit/lookdemo-v3-*.png, review/kit/shotcraft/*.png) and expected new reels to pick them up, but no card asked for them (design/studio/miss-log.md, 12 Dec). A new reel (card written from 12 Dec; never a reel the client already approved, ground rule 1) fills two lines before the build:
+- `Kit PL: <the pieces this reel uses, each with where>`: from card, ground, type scale, word captions, arrival ring, travel, idle, into-next. A piece left out gets `not <piece>: <reason>`. Use all that fit; leaving one out is allowed, forgetting it is not.
+- `Kit SC: <recipe, time, what it lands on>`: at least ONE ShotCraft recipe that fits the story: `deal` (parts arrive on an accelerating rhythm), `rowEmbed` (rows lay flat into a page), `downgrade` (the old value is struck, the new one springs in). Other recipes only once shown on a draft. Or `none: <one-line reason>`.
+- The scene carries both kits from `node scripts/starter.mjs` (PL and SC loaded, with a comment pointing here). The Art director picks the pieces and the recipe at the direction stage; the Motion designer builds from them; the reviewer checks the Kit block was used as written and names a missing piece as a fix (design/critic.md "Kit block").
+- Check: scripts/direction.mjs `kitWarnings` (printed by scripts/review-gate.mjs as "KIT BLOCK warning"), REPORT-ONLY until 21 Dec 2026 (design/open-items.md), like the LOOKKIT audit. The kit's own regression guard: scripts/qa/look-kit-test.mjs, look-still-test.mjs (rings inside the frame, no banding under the finish grade).
+
 ## Ledger rows (client's go, 5 Dec 2026: "our designs read generic"), every channel, from 6 Dec
 Every direction card copies ALL rows of its channel's table in design/learning-ledger.md as targets, one line each: `L-<id>: <this reel's number and frame time>` (e.g. `L-T29-7: product 57 % wide, centre y 53 % at 1.0, 6.0, 15.0 s`). A "not taken" row is copied with one line saying the reel does not drift into it. A card missing a row cannot start: the builder's stills check writes REDO, not APPROVED, and no draft or render is dispatched. Where a ledger row and an older line below disagree, the ledger row wins.
 

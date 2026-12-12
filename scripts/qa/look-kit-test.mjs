@@ -43,7 +43,7 @@ const r = await p.evaluate(() => {
   out.cv = [1.4, 1.5, 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.1].map((t) => ty(t)[4]); out.cvB = ty(1.8)[4]; out.hidden0 = (at(.5), cs(chip).visibility); out.slotO = (at(1.72), +cs(document.querySelector('[data-pl=slot]')).opacity); out.slotGone = (at(2.5), +cs(document.querySelector('[data-pl=slot]')).opacity);
   out.guide = !!document.querySelector('[data-pl=path]'); out.audit = PL.audit({ dur: 6 }); out.prob = window.PK_PROBLEMS; return out; });
 ok(r.radius === '17px' && r.border === '0px', 'card radius 34 px at 1080 (17 css px), no border', [r.radius, r.border]);
-ok(!/inset/.test(r.shadow) && /rgba\(0, 0, 0, 0\.3\)/.test(r.shadow), 'a soft drop shadow, never inset', r.shadow);
+ok(!/inset/.test(r.shadow) && /rgba\(0, 0, 0, 0\.22\)/.test(r.shadow) && (r.shadow.match(/rgba/g) || []).length === 1, 'ONE soft drop shadow (single blur, low alpha), never inset or stacked', r.shadow);
 ok(r.edges === 1 && r.edgePad === '1px', 'ONE 2 px (1 css px) edge', [r.edges, r.edgePad]);
 ok(r.top - r.body > 8 && r.top - r.body < 12, 'the edge is about +10 L over the body', [r.top, r.body]);
 ok(/^radial-gradient\(270(\.0)?px at 270px 325px/.test(r.g0), 'the ground is 50 % of the width (270 px) centred on the hero', r.g0);
@@ -54,7 +54,7 @@ ok(r.c0[0] === r.c0[1] && r.c1[0] !== r.c1[1] && r.c0[0] !== 'rgb(255, 255, 255)
 ok(r.c2[1] !== r.c3[1] && r.c3[1] === 'rgb(95, 242, 176)', 'the key word turns the accent on the frame of its visual hit (0.6 s)', [r.c2, r.c3]);
 ok(r.c4[1] !== 'rgb(95, 242, 176)' && r.c5[1] === 'rgb(95, 242, 176)', 'the second key word on its cue (2.7 s)', [r.c4, r.c5]);
 ok(Math.abs(r.pillH - 58.5) < 1.5 && r.pillTop > 680 && r.pillTop < 700, 'the pill is 117 px high at about 75 % of the height', [r.pillH, r.pillTop]);
-ok(r.r0 && r.r0.s < 1.05 && r.r0.o > .5 && r.r1.s > 1.4 && r.r1.o < .3 && r.r2.o < .01, 'the arrival ring starts 1.0x at alpha .55, grows toward 2.0x and is gone by 0.30 s', [r.r0, r.r1, r.r2]);
+ok(r.r0 && r.r0.s < 1.05 && r.r0.o > .5 && r.r1.s > 1.2 && r.r1.o < .3 && r.r2.o < .01, 'the arrival ring starts 1.0x at alpha .55, grows toward 2.0x (less when a neighbouring card is close: 12 Dec ring follow-up) and is gone by 0.30 s', [r.r0, r.r1, r.r2]);
 ok(r.r0.z === '-1', 'the ring is drawn BEHIND its neighbours (z -1)', r.r0.z);
 ok(r.hidden0 === 'hidden' && r.slotO > .8 && r.slotGone === 0, 'the part is absent before its travel, the slot is visible, then gone', [r.hidden0, r.slotO, r.slotGone]);
 ok(r.cv.every((v) => Number.isFinite(v)) && r.cv[8] === 0, 'travel values are finite and the part rests on its place', r.cv);
@@ -72,6 +72,17 @@ ok(tr.rest === 0, 'rests exactly on its place after the settle', tr.rest);
 const st = await p.evaluate(() => { const a = (id) => { window.seek(1.5); return 0; }; const L = PL.timeline().filter((x) => x.kind === 'travel'); return L.map((x) => x.t1); });
 ok(Math.abs((st[1] - st[0]) - .067) < .002, 'small parts stagger by 67 ms', st);
 await p.close();
+
+// ---- fix 12 Dec 2026: PL.travel takes an {x, y} source (screen px): no "no source" warning, the part starts at that point and lands on its place ----
+const xy = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=st style="position:absolute;left:0;top:0;width:540px;height:960px"><div id=c style="position:absolute;left:300px;top:600px;width:80px;height:50px"></div></div>
+<script>${kit}
+window.DUR = 4; PK.reset(4); PL.install(); PL.use('web'); PL.travel(document.getElementById('c'), { from: { x: 60, y: 200 }, land: 1.5, slot: false, id: 'c' });
+PK.publish(); window.seek = function(t){ PK.apply(t); }; document.documentElement.setAttribute('data-ready', 1);</script>`;
+const x2 = await open('xy.html', xy);
+const xr = await x2.evaluate(() => { const c = document.getElementById('c'), at = (t) => { window.seek(t); const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  return { warn: window.PK_PROBLEMS.filter((x) => /no source/.test(x)), start: at(1.5 - .36 + .01), end: at(2.5), place: [340, 625] }; }); await x2.close();
+ok(!xr.warn.length, 'travel with an {x, y} source has a source', xr.warn);
+ok(Math.hypot(xr.start[0] - 60, xr.start[1] - 200) < 60 && Math.hypot(xr.end[0] - xr.place[0], xr.end[1] - xr.place[1]) < 1, 'the part leaves the {x, y} point and lands on its place', xr);
 
 // ---- the audit catches every bad habit ----
 const bad = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=a style="position:absolute;left:40px;top:60px;color:#fff;font:400 20px sans-serif;transform:scale(1.05)">pure white scaled</div>
