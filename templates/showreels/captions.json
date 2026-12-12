@@ -5808,5 +5808,51 @@
    "source": "plan",
    "wordsPerS": 2.5
   }
+ },
+ "showreel-73-required": {
+  "channel": "web",
+  "postOn": "2026-12-15",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why does your form send an empty email? 👆 An input is optional unless you say otherwise, so an empty box is valid and the form goes out with email= and nothing after it.\n\nThe fix is one attribute: required. Now the browser stops the form, points at the empty box and asks for it, with no JavaScript.\n\nMDN: required is a boolean attribute; if it is present the field must be filled in before the form can be submitted. It works on input, select and textarea. Keep checking the value on the server too, because anyone can skip the browser.\n\nSave this for your next signup form.",
+  "aiLabel": false,
+  "about": "Why does your form send an empty email? An empty input is valid unless you say required; add the required attribute and the browser stops the form and asks.",
+  "concept": "one rose sign-up card on a near-black ground: the optional email goes out empty (terracotta strip), a required chip lands on its badge, the badge flips to mint required and the browser bubble stops the form",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does it send",
+    "an empty email?"
+   ],
+   "t": 2.3
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#frontenddev",
+   "#webdesign"
+  ],
+  "keywords": [
+   "html required attribute",
+   "empty form field submits",
+   "form validation html",
+   "HTML form tips",
+   "html tips",
+   "web development",
+   "UI design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a sign-up card whose optional email goes out empty, then required",
+   "hookType": "question",
+   "lengthS": 16.7,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
  }
 }
