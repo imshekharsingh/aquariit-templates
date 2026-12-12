@@ -3,7 +3,7 @@
 Paste into the other account's owner chat (or give to it at 14:30 IST):
 
 ---
-CLIENT ORDER (12 Dec 2026): start the Ref 42 study NOW if it is after 14:30 IST today (if earlier, wait). Do it as ONE Opus session titled "STUDY · Ref 42 moment-by-moment (12 Dec)", cap $20 (the client set it; stop and ask the client in the app before passing $20). No other builds start for it; tech and Turns Out work continues as before.
+CLIENT ORDER (12 Dec 2026): start the Ref 42 study NOW (client, 12 Dec 13:40 IST: the handoff account is idle, no need to wait for 14:30). Do it as ONE Opus session titled "STUDY · Ref 42 moment-by-moment (12 Dec)", cap $20 (the client set it; stop and ask the client in the app before passing $20). No other builds start for it; tech and Turns Out work continues as before.
 
 1. Read first: CLAUDE.md; design/owner-handover-current.md block 00I (on main, or branch claude/handover-final-state); design/proposals/reference-grading-2026-12-12.md (the whole brief: moments with story / objects / motion / light and colour / SOUND per moment, a design-language file, a gap audit vs 65-lazy-v3 and 68-enterkey, kit pieces proven side by side, a grading-reset proposal).
 2. Input: the Ref 42 fetch (60 fps video, lossless WAV, 30 fps frames) made by the KIT session session_01AYvWRiawj2VrLrEDBrMJX8, report in design/progress-first-account.md and the handoff log; files are in the private R2 bucket and a run artifact (never commit media). If it is not there yet, ask the first-account owner chat (session_01AYvWRiY1cmkqeUSrP7cBvR) or dispatch the fetch yourself: Owner answers workflow, action refs-study, asks {"ids":[42],"fetch":true}.
