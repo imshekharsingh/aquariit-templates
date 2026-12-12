@@ -45,7 +45,7 @@ CLIENT NOTES: 0 of 0 hold (draft #2)
 10. Facts: PASS: MDN required attribute page (read 12 Dec 2026): the user must specify a value before the owning form can be submitted; source in the config; the caption adds that the server must check too
 11. Post data: PASS: captions.json entry showreel-73-required, channel web, postOn 2026-12-15, postAt 14:00, hidden true until Output QA PASS; caption, 5 hashtags and keywords in the config
 12. Review file: PASS: this file, items 1-18 filled, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 (run 48988763118, 16.7 s, 1080x1920, R2 v/showreel-73-required.mp4): OUTPUT QA: PASS; SOUND GATE: ok -13.9 LUFS, true peak -2.3 dBTP; OWNERCHECK N14 PASS median hit offset -4 ms; N7 PASS 0.38 s; N5 WARN 0.00 (quick reel); three full-size stills checked by the builder (1.5 s hook building, 8.4 s the required chip over the card with the optional badge ringed, 15.7 s the mint required badge, the bubble and the two-line end pill): clean, text inside the frame
 14. Cuts: PASS: FLOW: cuts 0 (declared window.TRANSITIONS: opening zoom, creep, push-in, pull-out, drift)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS = the last 2.7 s end card, a deliberate hold)
 16. Continuity: PASS: AUTO FLOW: continuity 83% (the card floats 3 px / 1 px all the way, so the picture is always moving); cuts 0, dead runs none, strobes 0
@@ -67,3 +67,5 @@ Sibling 71's final render read -77 ms against -47 ms on its draft (the draft rea
 
 ## DRAFT #3 (run 48987620194, branch claude/web-quick-reel-73-sync): PASS 5c21480e (draft #2 in the app)
 All gates PASS; N14 median hit offset -4 ms on the draft (was -44 before the 40 ms cue shift, so about -34 ms expected on the final); PACE pauses 1.08 / 1.02 / 1.16 / 1.40 s; the same FLICKER / N5 / N4 / LOOKKIT WARNs as the sibling reels (explained in showreel-71-buttontype.md). This is the Draft before the one render.
+
+## RENDER #1 (run 48988763118, v1): Output QA PASS, N14 PASS -4 ms. Builder's read of the final (no reviewer, quick reel, client 12 Dec): weak spots are the bubble overlapping the lower edge of the name field (its tip sits on the email field's top edge) and a faint outline ring around the card in the last seconds; nothing blocks posting. captions.json hidden false (postOn 2026-12-15 14:00).
