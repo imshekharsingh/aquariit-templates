@@ -3763,3 +3763,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Lesson: a solid band that is right for a close view must fade with the zoom, or it pops and crops the next wide view.
 ## 12 Dec 2026 - tech tap-pay: critic d5 fixes before the one render (builder)
 - Band fades with the push (0.2 s in, 0.35 s out on the first pull-out: 0.2 s tripped OQA COLOUR hard cuts at 1.4 s), no band over the whip and the first pull-out camera lowered 52 px so the terminal no longer crosses the headline (TEXT CLEAR clean at 11 s); name line fades in the chip close-up; caption lines swap at full ink with the pill staying. Lesson: removing a scrim exposes what it hid: re-run TEXT CLEAR after it.
+
+## 12 Dec 2026 - critic, tech tap-pay gate paperwork (branch claude/tech-tap-pay-gate-signoff, from claude/tech-tap-pay-render-ready2)
+- review file: the client's Good on draft #5 recorded (owner chat), gate items 1-17 written from stills.mjs / preflight.mjs / the draft gate (13 PENDING); direction card line 6 Transitions and the owner chat's STILLS CHECK: APPROVED; config qa.textclear_ok for the owner chat's TEXT CLEAR waiver (printing 8a, copy pill). TEXT CLEAR now passes.
+- Still blocks the render: item 3 SAFE ZONE (captions at y 1604-1711, under the 1570 line, because locked line 13 puts the pill at about 86 %; the small headline line at y 219-285), item 4 BAND at 11.0 s (the lowered whip camera), and no builder PREMIUM line. Not written as PASS: they need an owner chat ruling or a builder fix.
+- Lesson: locked line 13 (pill at 86 %) conflicts with the Mandatory Gate's safe zone (y up to 1570, 81.8 %); a layout ruling must be checked against the gate's numbers before it is locked.
