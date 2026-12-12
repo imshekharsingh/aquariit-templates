@@ -117,3 +117,5 @@ FOR THE OWNER CHAT: the client said Good on draft #4 and this final is that same
 
 ## CLIENT DECISION on the final (12 Dec 2026, in chat, verbatim: "Post as is")
 - OWNER CHAT CALL 12 Dec: the client was told CRITIC: NOT READY (3 picture flaws at 9.83-9.90 s, 11.1-11.4 s and 11.4-11.6 s) and the option of a fix plus a second render (about $5-8); the client chose to post the final as it is. The flaws are accepted by the client, not fixed. captions.json: hidden false, postOn 2026-12-13, postAt 14:00. The critic's verdict above stands unchanged (it is NOT READY; this posting is the client's call).
+
+- 12 Dec 13:30 IST: client moved the post to TODAY, Sat 12 Dec 14:00 IST ("it's going out soon it means today"): captions.json postOn 2026-12-12.
