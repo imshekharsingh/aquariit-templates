@@ -9,7 +9,7 @@
 //                  REF <id> <time> <channel|-> <url|-> <file type|-> <note>; for each file a small JPEG preview (an image scaled to 720 px, a clip as
 //                  a 4x2 sheet of 8 frames spread over the whole clip; ASKS {"full": [ids]} adds time-stamped sheets of the whole clip at 1 frame a second) as a "B64 ref-<id>.jpg <base64>" log line (stderr, not the summary):
 //                  node scripts/media/from-log.mjs <run id> <dir> turns them back into files. Study each into design/references.md, then refs-done
-//   refs-study:    ASKS {"ids": [10], "reels": ["study/showreel-x-preview.mp4"], "sheets": true}: the action count (scripts/qa/action-count.py) of references (any state) and our reels, plus 2 fps sheets; "probe", "frames" [t] (native size) and "seq" [[t0,t1]] (every frame) for pixel studies; "calm": true runs scripts/qa/calm-metrics.py
+//   refs-study:    ASKS {"ids": [10], "reels": ["study/showreel-x-preview.mp4"], "sheets": true}: the action count (scripts/qa/action-count.py) of references (any state) and our reels, plus 2 fps sheets; "fetch" (full-quality copy, see below), "probe", "frames" [t] (native size) and "seq" [[t0,t1]] (every frame) for pixel studies; "calm": true runs scripts/qa/calm-metrics.py
 //                  "lab": true (owner, 28 Nov 2026) runs the reference lab instead (scripts/qa/ref-lab.py): CROP, MOVES (ease, overshoot), sound HITS by kind, the 5 KEY moments
 //                  as one 6-frame strip each (B64 lab-<label>-km<n>-t<s>.jpg) with TEXT LIFE, a SCORECARD table and GAP lines for our reels; it includes the action count and sound lines. Lab v2 (28 Nov): CAMERA (actions with the camera removed), SYNC (sound within 40/80 ms of an action), BALANCE (estimates), COLOUR and SAMENESS against the channel's last 3 reels (fetched here from captions.json postOn order), SCORECARD 2. Default off keeps the fast path
 //   refs-done:     (also "checklist", "stills", "replies", "close": true, see below) ASKS = {"ids": [3], "state": "studied" | "used", "note": "what was taken, or the reel it went into"}; the app shows the note
@@ -97,7 +97,26 @@ if (ACTION === 'refs-study') {   // owner, 28 Nov 2026: count actions per second
     // full-resolution study (11 Dec 2026, Ref 42 pixel study): "probe": true prints the streams (size, fps, audio); "frames": [t, ...] (up to 24)
     // prints native-size JPEGs <label>-f<t>.jpg; "seq": [[t0, t1], ...] (up to 4, each up to 2 s) prints every frame at "seqfps" (default 30, max 60)
     // and "seqw" px wide (default 540) as <label>-q<k>-<n>.jpg, for measuring easing curves. All as B64 lines like the sheets.
-    if (q.probe) try { console.log(`PROBE ${j.label} ` + execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels,bit_rate:format=duration,size', '-of', 'compact', src]).toString().trim().replace(/\n/g, ' | ')); } catch { console.log(`PROBE ${j.label}: failed`); }
+    if (q.probe || (q.fetch && /^ref-\d+$/.test(j.label))) try { console.log(`PROBE ${j.label} ` + execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels,bit_rate:format=duration,size', '-of', 'compact', src]).toString().trim().replace(/\n/g, ' | ')); } catch { console.log(`PROBE ${j.label}: failed`); }
+    // fetch (12 Dec 2026, tooling job): ASKS {"ids":[42],"fetch":true} keeps an app reference at full quality in out/refs/ref-<id>/ (the workflow puts it in R2 under c/refs/ and
+    // in a 3-day run artifact): ref-<id>-source.mp4 (stream copy), ref-<id>.wav (pcm_s16le, source rate), seq/ref-<id>-seq-NN.tar = every frame at 30 fps, 540 px wide, jpg, 20 s a chunk.
+    if (q.fetch && /^ref-\d+$/.test(j.label)) {
+      const { mkdirSync, copyFileSync, statSync } = await import('node:fs'), od = join('out', 'refs', j.label), sd = join(od, 'seq'); mkdirSync(sd, { recursive: true });
+      const sp = join(od, `${j.label}-source.mp4`);
+      try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-c', 'copy', sp], { stdio: 'ignore', timeout: 300000 }); } catch { copyFileSync(src, sp); }
+      console.log(`FETCH ${j.label}-source.mp4: ${statSync(sp).size} bytes`);
+      const wp = join(od, `${j.label}.wav`);
+      try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', sp, '-vn', '-c:a', 'pcm_s16le', wp], { stdio: 'ignore', timeout: 300000 }); console.log(`FETCH ${j.label}.wav: ${statSync(wp).size} bytes`); } catch { console.log(`FETCH ${j.label}: no audio track or wav failed`); }
+      let dur = 0; try { dur = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', sp]).toString()) || 0; } catch { /* unknown */ }
+      for (let k = 0; k * 20 < dur; k++) {
+        const nn = String(k + 1).padStart(2, '0'), fd = join(td, `${j.label}-seq${nn}`); mkdirSync(fd, { recursive: true });
+        try {
+          execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(k * 20), '-t', '20', '-i', sp, '-vf', 'fps=30,scale=540:-2', '-q:v', '3', join(fd, 'f%04d.jpg')], { stdio: 'ignore', timeout: 600000 });
+          execFileSync('tar', ['-cf', join(sd, `${j.label}-seq-${nn}.tar`), '-C', fd, '.'], { stdio: 'ignore' });
+          console.log(`FETCH ${j.label}-seq-${nn}.tar: ${k * 20}-${Math.min(dur, k * 20 + 20).toFixed(1)} s, ${readdirSync(fd).length} frames at 30 fps`);
+        } catch { console.log(`  (fetch chunk ${nn} ${j.label} failed)`); }
+      }
+    }
     for (const t of (Array.isArray(q.frames) ? q.frames : []).slice(0, 24).map(Number).filter((x) => x >= 0)) {
       const out = join(td, `${j.label}-f${t.toFixed(2)}.jpg`);
       try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', src, '-frames:v', '1', '-q:v', '2', out], { stdio: 'ignore', timeout: 60000 }); console.error(`B64 ${j.label}-f${t.toFixed(2)}.jpg ${readFileSync(out).toString('base64')}`); } catch { console.log(`  (frame ${t} ${j.label} failed)`); }

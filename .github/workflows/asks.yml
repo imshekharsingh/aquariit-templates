@@ -12,7 +12,7 @@ on:
         options: [read, list, tidy, add, clear, mark, unmark, feedback, feedback-done, refs, refs-done, refs-study]
         default: read
       asks:
-        description: 'add: [{"id":"x","question":"...","why":"...","kind":"yesno|done|text"}] · clear: ["x"] · mark: {"showreel-x":"ISO time"} · unmark: ["showreel-x"] · feedback-done: {"ids":[3],"note":"what was done"} · refs-done: {"ids":[3],"state":"studied|used","note":"..."} · refs: {"full":[9,10]} (whole clip, 1 frame a second) · refs-study: {"ids":[10],"reels":["study/showreel-x-preview.mp4"],"sheets":true,"lab":true}'
+        description: 'add: [{"id":"x","question":"...","why":"...","kind":"yesno|done|text"}] · clear: ["x"] · mark: {"showreel-x":"ISO time"} · unmark: ["showreel-x"] · feedback-done: {"ids":[3],"note":"what was done"} · refs-done: {"ids":[3],"state":"studied|used","note":"..."} · refs: {"full":[9,10]} (whole clip, 1 frame a second) · refs-study: {"ids":[42],"fetch":true} (full-rate source, lossless WAV, 30 fps frame tars -> R2 c/refs/ + 3-day artifact) · refs-study: {"ids":[10],"reels":["study/showreel-x-preview.mp4"],"sheets":true,"lab":true}'
         type: string
         required: false
 
@@ -46,3 +46,21 @@ jobs:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
         run: node scripts/asks.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        if: inputs.action == 'refs-study' && contains(inputs.asks, '"fetch"')
+        with:
+          node-version: 22
+      - name: Keep the fetched reference in R2
+        if: inputs.action == 'refs-study' && contains(inputs.asks, '"fetch"')
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm ci --ignore-scripts
+          find out/refs -type f | sort | while read -r f; do k="c/refs/${f#out/refs/}"; bash scripts/r2.sh put "$f" "$k" && echo "R2 $k" || exit 1; done
+      - uses: actions/upload-artifact@v4
+        if: inputs.action == 'refs-study' && contains(inputs.asks, '"fetch"')
+        with:
+          name: refs-fetch
+          path: out/refs
+          retention-days: 3
