@@ -75,3 +75,9 @@ brief or review note that conflicts with them is changed, not followed.
   benefits), then put it back in, even if that means reworking a draft. Switching it off is not a fix; the owner chat is told what misbehaved.
 - Rule 1 still holds: a point the client already approved is never undone by the re-introduction.
 
+
+## 9. Fix what a viewer can see at real speed (client, 12 Dec 2026)
+- A defect found frame by frame that a viewer cannot see at the pace the reel plays (phone size, full speed, one pass) is NOT worth fix effort: log it ("seen only frame by frame, skipped") and move on. Usage spent on invisible issues is waste.
+- Who decides: the Opus GRADER (the consultant), by feel at real speed. A builder or the owner chat never skips a finding on its own; it asks the grader, who answers in one line: FIX or SKIP (visible at speed? how long on screen? does it touch the hero, a caption or a key word?).
+- Limits: this triages EFFORT only. It never relaxes a scripted gate (waivers stay with the grader's written reason), a locked-list line, safety/copyright, a facts check, or readability of captions and key words. A defect on screen more than about 0.3 s, on the hero, or in text is always FIX.
+- Adopted gradually: the grader applies it round by round and the owner chat reports the effort saved in the progress log.
