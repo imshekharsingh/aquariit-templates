@@ -26,3 +26,14 @@ OWNER CHAT WAIVER 12 Dec: HUE 225 vs 63-tel 224. Reason: the web floor palette's
 PACE pause 1.28 s; HARMONY H4 0.19 / H6 0.12; SPREAD 52 % empty; HUE 225 vs 63-tel 224 (waived above); VARIETY 65 %; N14 +10 dB; LOOKKIT badge over text.
 Fixes for draft #2 (owner chat rulings 12 Dec): sand keyboard hero (HARMONY), stack 24 px down + taller keyboard and result rows + caption pill at 79 % (SPREAD), slow creep + push on the key (VARIETY), voice.at [0.2, 2.9, 5.9, 8.9, 12.4] and dur 15.8 (PACE), direction card with GO 12 Dec and lower hit gains (N14), badge from the field's right end (LOOKKIT), SC.rowEmbed for the rows.
 LOCAL READINGS on 31 stills (0.5 s steps, 270x480): HARMONY PASS (H4 0.71, H6 0.19), SPREAD 8 % empty (limit 10 %), VARIETY 38 % (limit 60 %).
+
+## GRADER RULINGS (12 Dec, after run 48929037112)
+EDGES: no waiver; one column W x s <= 516 css; push s recorded in LOCKED as within "about 1.4x".
+HUE: waiver recommended by the grader, recorded by the owner chat; sand is locked and carries H4; not a precedent (the next web hero takes 40 deg or more from sand).
+
+WAIVED: HUE (owner chat 12 Dec: sand keyboard 35 vs 42 deg, channel support colour, HARMONY passes)
+(the earlier 12 Dec waiver text for 225 vs 63-tel stays: OWNER CHAT WAIVER 12 Dec: HUE 225 vs 63-tel; reason above.)
+
+## LOCKED (additions, 12 Dec)
+- camera push about 1.31x (within the owner chat's "about 1.4x"; the stack is one 392 css column so the keyboard stays fully in frame and EDGES passes).
+- sand keyboard hero (HARMONY H4), one column W = 392 css, caption pill 38 px under the keyboard, hook 3 lines at 40 px, key legends 40 px at 1080, no thumb, no "?" glyph pops.
