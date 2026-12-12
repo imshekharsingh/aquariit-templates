@@ -3896,3 +3896,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Art-direction pass beside Ref 42 first: one style frame (review/web/showreel-74-download.style.png) approved by the client before any build. Scene rebuilt: browser window with a working invoice page (chart draws, live dot), a PDF viewer that grows out of Download and swallows the page, the plain code line that gains `download`, the button turns mint, the paper file flies into a Downloads tray (promise "Nothing yet" -> ring, tick, "1 file · saved").
 - Kit note for PK.fx users: an element with CSS opacity:0 never shows (fx writes opacity '' at 1), and fx overwrites transform and transform-origin (use rz and origin).
 - PREFLIGHT-ALL PASS; FLOW continuity 100 %. Next: Draft #2 into the app.
+
+## 13 Dec 2026 - 74-download draft #2 in the app (project thread)
+- Draft run 49017265956: DRAFT: PASS 59e055d0 (23 pass, 0 fail, 4 warn), draft #2 in the app. Review DRAFT #2 section, label ledger row (waiting), open-items 51 updated.
