@@ -1,0 +1,3 @@
+# web 68-enterkey: round 3 stills (1080x1920), the owner chat's last 4 points (12 Dec 2026)
+Estimated word timings still. 1 mid-typing (no thumb, solid sand cursor, hook only as the headline, no pill yet), 4b the keyboard slab dropping (nothing else under it), 4c the opaque card rising after it is gone, 5 last frame (whole closing line in one two-line pill, "build." blue, stack moved up 48 css px = 5 % of the frame).
+Exit check, every frame (30 fps) from 0.1 s before the drop to 1 s after: 0 frames where the keyboard and the results card are both above 2 % opacity (kb gone at 12.23 s, card starts 12.27 s).
