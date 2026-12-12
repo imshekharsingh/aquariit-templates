@@ -57,4 +57,7 @@ REVIEWER DRAFT: NOT RUN (quick reel, client 12 Dec: no reviewer)
 
 ## DRAFT #1 (run 48985667789, branch claude/web-quick-reel-73-required): FAIL, nothing uploaded
 POP only: the payload strip arrived in 2 frames at 1.20 s and 2.40 s (flat dark block); PACE and every other check passed. Fix for draft #2 (the one retry): the strip eases in over 0.3 s and out over 0.3 s, bug taps at 0.35 and 1.45 s.
-PREFLIGHT-ALL: PASS 7739f01e (showreel-73-required, 26 s)
+PREFLIGHT-ALL: PASS 5c21480e (showreel-73-required, 25 s)
+
+## DRAFT #2 (run 48986533792): PASS 7739f01e (draft #1 in the app); N14 on the draft -44 ms
+Sibling 71's final render read -77 ms against -47 ms on its draft (the draft reading jitters), so every cue of this scene now lands 40 ms later (KM.cue wrapper) and the Draft runs once more (draft #3) before the one render.

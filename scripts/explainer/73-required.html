@@ -1853,6 +1853,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the bug: each tap on Sign up sends the form: the strip fills and shows the data with an empty email
     var fill = 0; A.bug.forEach(function(b){ var p = t - b; if (p > .08 && p < 1.0) fill = Math.max(fill, cl(P(t, b + .1, b + .5))); });
     $('subf').style.width = (384 * fill).toFixed(1) + 'px'; }
+  // sound sync (71's render #1: median hit offset -77 ms, rule -60 to +45; reference -41): every cue of this scene lands 40 ms later than its picture event time
+  if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PL.install();
