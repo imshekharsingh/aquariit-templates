@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: v2 rebuilt on the client-approved style frame (art-directed, 13 Dec); next ONE Draft (#2), the ear and Pack report run with it.
+STEP: v2 draft #2 PASS and in the app (run 49017265956); waiting for the client's Good / Not yet. No render before a Good and a post date.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -27,7 +27,7 @@ voice.at 0.2 / 3.39 / 7.4 / 10.23 / 14.75 (pauses about 1.05 s, payoff pause abo
 Core C1-C16: scored by the grader on the draft. Pack: ref-42 (direction card). Ear and Pack report: printed by the Draft run (step "Ear and pack report"), pasted below. Label: the client's Good / Not yet goes into design/studio/label-ledger.md.
 
 ## CLIENT
-CURRENT DRAFT: #2 being built; #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
+CURRENT DRAFT: #2 in the app (waiting for the client); #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
 CLIENT NOTES: 0 of 0 hold (draft #1)
 
 ## LOCKED
@@ -68,3 +68,8 @@ GRADE (project thread, Opus, from the 2 fps strip of the preflight preview; the 
 ## CLIENT ON DRAFT #1 (13 Dec 00:46 IST): Not yet, "all this for such a basic reel?"
 LESSON (project thread): the three layers judge, they do not design. The reel was built on 73-required's quick-reel scene (one card, one badge) with no art-direction pass, so it passed every gate and still read as a template. The pack and the checks raise the floor; the ceiling needs the Opus art-direction pass (ground rule 10) and a look still beside Ref 42 BEFORE the build. Next step is the client's call (rebuild with art direction, drop, or decide Mon 14).
 PREFLIGHT-ALL: PASS 59e055d0 (showreel-74-download, 49 s)
+
+## DRAFT #2 (v2, run 49017265956, branch claude/web-74-download-d2-1797103373): DRAFT: PASS 59e055d0, draft #2 in the app (10.4 MB)
+23 pass, 0 fail, 4 warn: N14 -11 ms; WARN FLICKER (11.90 s, the mint flip), N5 0 high ticks, N4 no 180 px key word, LOOKKIT (the chart line and the dashed slot read as path lines: both are on purpose, a drawn chart and the empty slot left by the file).
+EAR AND PACK: -13.9 LUFS, true peak -2.7; near-mono (side -48 vs mid -16.5); 35 effects, 0 in a voice gap and no voice gap found (the kit bed fills the pauses: S4/S9 as on draft #1). FLAGS: 0.28 s first effect, 7.45 s loudest (+2 dB, the code typing start), 11.86 s busiest second (flip, tap, flight). PACK-CHECK 0 meet, 2 miss, 27 not measured.
+GRADE (project thread, from the local stills beside the approved style frame): gut 8/10: the hero fills the frame, every beat has a verb (viewer swallows the page, code types, flip, flight, ring), a visible promise and payoff (Nothing yet -> 1 file saved), a callback (the paper icon becomes the saved file). Weak: no big key word (N4), the end hold is long, the bed under the pauses.
