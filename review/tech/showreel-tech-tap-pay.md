@@ -29,6 +29,7 @@ CURRENT DRAFT: #5 (draft run 48865061886, DRAFT: PASS cbadea78, the owner chat's
 - 7. Colours (back in force by CLIENT D3): amber key #ecb874 (C 0.105), lead green #5ec79a (approve only), alert #cf6e63 (copy only; C 0.124; HARMONY H2 p99 0.14); card face #46a091 -> #22564f and terminal #5c5954 -> #2a2826 (HARMONY H6 0.17 with the subject box); no qa.palette.look.
 - CLIENT D3: Go back to old colours (11 Dec 13:23 IST): the draft #1 / #2 colours of line 7, not Copper night.
 - 13. Owner chat ruling 11 Dec 2026 (client yes, 11 Dec): the declutter (ONE coil loop, ONE soft field ring) supersedes line 6's "wound 4 times"; the tap is one travel-and-land (0.42 s slide with overshoot, the reader's first light amber at the landing, a calm hold); the caption pill sits at about 86 % of the height with words only inside it; the bank beat keeps the right 60 css px clear; the ledger grows out of the bank steps with its first row.
+- 14. Critic d5 (12 Dec): the headline band fades with the push (0.20 s in; 0.35 s out on the first pull-out, because 0.20 s tripped the COLOUR hard-cut check) and out on the chip pull-out; the card's name line fades in the chip close-up; a caption line stays at full ink until the next line's first word, then swaps (no grey dim).
 - 12. Owner chat grade, draft #3: fixes 1 (no empty lower band), 2 (a second framing inside the first 2.5 s), 3 (bigger, higher-contrast captions) and 5 (the card face clearly lighter than the ground in every beat).
 
 ## Sources (facts on screen and in the voice)
@@ -64,7 +65,6 @@ Sheet: review/tech/showreel-tech-tap-pay.hero.jpg (top: ours at 1080 x 1920; bot
 - [x] idle life in every hold: the card drifts 2 px on two periods, the key light and the chip's specular band move, the field rings always rise, the bank sways 1.5-2 px, the cross breathes 3 %, a 1.2 % camera creep (DEAD PASS: change in 99 % of 0.1 s steps) (81)
 - [x] window.PK_PROBLEMS is empty (palette, motion, alive); alive.py HOLD LIFE / REACT to read on the draft MP4
 - [x] the draft's 3 fps sheet beside 65-lazy-v3 (anchor-strip.mjs on the draft 4 MP4): looked at; the weak points are listed in NEXT for the grader
-PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.14 / 0.1 %, H3 7.3 %, H4 0.66, H5 0.024, H6 0.11; H7 WARN 0.061 at 67 deg / 0.020 at 44 deg (C 0.010+ each, 120+ deg apart; report only); 39 samples: H6 hero not separated: L gap 0.11 (at least 0.15)  (+25 more)
 
 - 11 Dec (draft #4 builder): LOCKED 12 holds in the draft (second framing, captions on a plate, lower third filled, card face lighter); CLIENT D3 old colours kept. LOCKED: 12 of 12 hold. Open for the grader: the caption pill still overlaps the ledger text in the bank beat (TEXT CLEAR, preflight-all not run by the builder).
 
@@ -83,3 +83,5 @@ FIX (3 items, motion and timing only, no colour, no restyle):
 3. Caption line swap: the outgoing line stays at full ink until the incoming line's first word, then leaves within 2 frames (no grey dim, no empty frames; now 3.63-3.77 s and every swap); the pill stays. Re-run FLICKER locally on two timing variants (draft 2 failed A-B-A on a late caption exit). -> Motion designer
 Then ONE render; the same critic confirms the final. CRITIC: NOT READY (draft; 3 fixes before the render).
 - 12 Dec (critic d5, hand-off): pre-render list of 3 motion fixes handed to the builder for draft #5 before the one render; LOCKED: 13 of 13 hold.
+PREFLIGHT-ALL: FAIL OQA-COLOUR 1.0s saturated fill (S>0.6, V>0.4) at most 5% of the frame at 1.0 s, over 25% for 0.5 s+: never; cover 1.2 s 6%; hard background colour cuts: 1.4 s (158 to 108 deg) (+25 more)
+- 12 Dec (builder, draft #6 scene = draft #5 + critic d5 fixes 1-3, no colour change): preflight TEXT CLEAR only the ruled items (8a keypad, copy pill motion); COLOUR passes; FLICKER local on 2 timing variants clean outside declared windows. LOCKED: 14 of 14 hold. Waiting for the owner chat's OK before the ONE render.

@@ -1392,7 +1392,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     g.globalAlpha = ta; g.fillStyle = INK; g.font = '800 ' + Math.round(w * .062) + 'px Sora'; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillText('Lumen', -w * .40, -h * .26);
     g.font = '600 ' + Math.round(w * .028) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,0.62)'; g.fillText('DEBIT', w * .27, -h * .27);
     g.font = '500 ' + Math.round(w * .046) + 'px "DM Mono"'; g.fillStyle = 'rgba(241,238,232,0.9)'; g.fillText('•••• •••• •••• 4821', -w * .40, h * .22);
-    g.font = '500 ' + Math.round(w * .03) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,0.58)'; g.fillText('A. CUSTOMER      09/29', -w * .40, h * .37);
+    g.font = '500 ' + Math.round(w * .03) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,' + (.58 * (1 - (A.nameOff || 0))) + ')'; if (!(A.nameOff >= .999)) g.fillText('A. CUSTOMER      09/29', -w * .40, h * .37);
     var hx2 = w * .27, hy = h * .24, hw = w * .13, hh = hw * .62, hg = g.createLinearGradient(hx2 + 30 * Math.sin(t * .6), hy, hx2 + hw, hy + hh);
     hg.addColorStop(0, '#d9d3c4'); hg.addColorStop(.35, '#f3e7c7'); hg.addColorStop(.6, '#b9c9c0'); hg.addColorStop(1, '#8f8a7c');
     rr(hx2, hy, hw, hh, 8); g.fillStyle = hg; g.globalAlpha = .85 * ta; g.fill(); g.globalAlpha = 1;
@@ -1569,7 +1569,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       { t: A.tap - .8, d: .38, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
       { t: A.field - .3, d: 2.3, x: 266, y: 500, z: 1.07 * ZB, e: IO },                       // push in on the card as the field reaches it
       { t: A.dive, d: A.DD, x: cw.x, y: cw.y - 2 + 70 / 6.4, e: IO, z: 6.4 },                      // the dive to the chip (declared pushThrough)
-      { t: A.go, d: .75, x: cw.x + 70, y: 530, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
+      { t: A.go, d: .75, x: cw.x + 70, y: 478, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
       { t: A.go + .55, d: .9, x: BANK.x, y: 500, z: ZB, e: IO },                       // then follow the code to the bank, now close beside the terminal (declared)
       { t: A.ret - .05, d: A.RD + .1, x: 282, y: 505, z: ZB, e: IO },                  // follow the tick back to the terminal (declared)
       { t: A.cp - .25, d: 1.15, x: BANK.x + 12, y: 516, z: 1.08 * ZB, e: IO },                // back to the bank for the copy (declared)
@@ -1617,6 +1617,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.chipWake = Math.max(bump(t, A.wake, .7), .35 * SE(P(t, A.wake, A.wake + .5)) * (1 - SE(P(t, A.go, A.go + .5))));
     A.pads = [0, 3, 1, 4, 2, 5, 6, 7].map(function(n, i){ return bump(t, A.ans + .09 * i, .45); }).map(function(v, i, arr2){ return arr2[[0, 2, 4, 1, 3, 5, 6, 7][i]]; });
     A.cardRim = ease2(t, A.tap, .6);
+    A.nameOff = SE(P(t, A.dive, A.dive + .2)) * (1 - SE(P(t, A.go, A.go + .2)));   /* the card's name line is out in the chip close-up (critic d5 fix 2) */
     A.led = [0, 1, 2, 3].map(function(i){ return Math.max(SE(P(t, A.tap, A.tap + .07 + .12 * i)) * (i === 0 ? 1 : .0), SE(P(t, A.ok + .1 + .1 * i, A.ok + .25 + .1 * i))) * (1 - SE(P(t, A.LS + .3, A.LS + .8))); });
     A.okK = P(t, A.ok, A.ok + .5) * (1 - P(t, A.LS + .2, A.LS + .7));
     A.tmRim = ease2(t, A.ok, .7); A.tmY = 4 * kick(t, A.ok);
@@ -1660,7 +1661,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var ef = SE(P(Math.log(z), Math.log(2), Math.log(5))); if (ef > .01) [0, 1].forEach(function(r2){ var gr = g.createLinearGradient(r2 ? 540 : 0, 0, r2 ? 506 : 34, 0);
       gr.addColorStop(0, 'rgba(13,12,11,' + ef + ')'); gr.addColorStop(.35, 'rgba(13,12,11,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
     // the scrim under the headline: in the close views the world sinks into the dark above 300 (no text over the hero)
-    var tsK = SE(P(Math.log(z / ZB), Math.log(1.06), Math.log(1.2))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
+    var tsK = Math.max(SE(P(t, A.bat - .25, A.bat - .05)) * (1 - SE(P(t, A.tap - .8, A.tap - .45))), SE(P(t, A.dive, A.dive + .2)) * (1 - SE(P(t, A.go, A.go + .2))));   /* the band fades in 0.20 s as a push starts and out 0.20 s as its pull-out starts (critic d5 fix 1), never switches */ if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
     // the scrim under the caption band: the terminal's keypad sinks into the dark below 690 (D6)
     // draft #4 (fix 1): no caption-band scrim; the caption sits on its own solid plate and the picture runs into the lower third
     // the subject box follows the hero (HARMONY H6): card + terminal, then the chip, then the bank
@@ -1686,13 +1687,13 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var ce = Math.min(A.LS, V.end + 1.0);
     if (ph && t < ce) ph.forEach(function(j){ var kw = KEYW[Wd[j].d.toLowerCase().replace(/[^a-z]/g, '')]; html += '<span class="pk-w' + (kw ? ' ' + kw : '') + '" data-j="' + j + '">' + Wd[j].d.replace(/</g, '') + '</span>'; });
     if (LAST.cap !== html) { $('cap').innerHTML = html; LAST.cap = html; LAST.capW = $('cap').children; }
-    var lineOut = 1 - SE(P(t, nx - .14, nx)), cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
+    var lineOut = 1, cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
     if (LAST.capR == null) { LAST.capR = getComputedStyle($('cap')).borderTopLeftRadius; $('capbg').style.borderRadius = LAST.capR; }
     [].forEach.call(LAST.capW || [], function(sp, q){ var w = Wd[+sp.dataset.j], k = E.out3(P(t, w.s, w.s + .28)), key = / (key|lead|alert)/.test(sp.className); if (!q) k0 = k;
       sp.style.opacity = (k * lineOut).toFixed(3); sp.style.transform = 'translateY(' + ((key ? 13 : 10) * (1 - k)).toFixed(2) + 'px)'; edge = mix(edge, sp.offsetLeft + sp.offsetWidth + 16, E.out3(P(t, w.s - .16, w.s - .02))); });
     edge = Math.min(cw0, edge);   /* the pill fades whole with its words, it never collapses under them (no ghost word beside it) */
     var cb = $('capbg'); cb.style.width = edge.toFixed(2) + 'px'; cb.style.height = $('cap').offsetHeight + 'px';
-    cb.style.opacity = $('cap').style.opacity = html ? ((1 - P(t, ce - .3, ce)) * (lineOut < 1 ? lineOut : Math.min(1, 4 * k0))).toFixed(3) : 0;
+    cb.style.opacity = $('cap').style.opacity = html ? ((1 - P(t, ce - .3, ce)) * (ph === PH[0] ? Math.min(1, 4 * k0) : 1)).toFixed(3) : 0;
     $('band').style.opacity = (P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3))).toFixed(3);
     PK.apply(t);
   }
