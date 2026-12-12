@@ -15,7 +15,7 @@ Money: 10 s example $17.12 (approved, spent). Rest of the reel: about $17 of $27
 | 6 | draft in the app, client Good / Not yet | IN THE APP, waiting for the client | about $1 | Draft run 48987246335: DRAFT: PASS eabba3a0, 22 pass / 0 fail / 2 warn, real voice, 19.2 s, 1080x1920, 8.7 MB, "draft #2 of showreel-70-anchor-flip is in the app" (first run failed only PACE: payoff pause 1.66 s, fixed by re-pinning voice.at to 0 / 2.84 / 6.19 / 9.81 / 13.85); owner chat grades it, client taps Good / Not yet |
 | 7 | ONE render (needs client Good + owner chat go) | not started | | |
 | 8 | Output QA + independent critic (CRITIC: READY) | not started | | |
-| 9 | captions.json postOn 2026-12-14 14:00, hidden false, on main by 13:27 Mon | not started | | held if not clear by 21:00 Sun |
+| 9 | captions.json postOn 2026-12-13 14:00 (entry exists, hidden true; hidden false only with the owner chat go), on main by 13:27 Sun | not started | | held if not clear by about 12:30 Sun |
 
 Next step: STOP and wait for the client's Good / Not yet (via the owner chat). Then, only with the owner chat's "render go": ONE render, Output QA, critic.
 Needs the client: open draft #2 in the app (Good / Not yet).
