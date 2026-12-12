@@ -33,3 +33,4 @@ One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next
 2026-12-12 10:49 IST | showreel-68-enterkey | grader list C1-C3 T1-T4 built (pools, warm cap, key dim, caption colours, hook leave, kb slide + result rise, underline, end halo); 4 stills to the grader, no draft yet | grader OK, then ONE draft
 2026-12-12 10:51 IST | showreel-68-enterkey | push 1.14x + key lift, opening ease, edges, stronger pools; stills round 2 to the grader | grader OK, then ONE draft
 2026-12-12 10:52 IST | showreel-68-enterkey | stills round 3 (cap on return onset, keycap-only dim, relight wave, edge lights) to the grader | grader GO, then ONE draft
+2026-12-12 10:53 IST | showreel-68-enterkey | grader GO: key lift 1.06 + rise 14, row 1 sand hero (H4 .73 on 13.0 still); draft #3 dispatched | grader grades the draft
