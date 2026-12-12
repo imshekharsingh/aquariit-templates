@@ -3763,3 +3763,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 12 Dec 2026 - other-account owner chat
 - open-items row 38: first account to check the c3-last-step post date on Instagram and correct it if wrong (client ask).
+
+## 12 Dec 2026 - first-account owner chat (session_01AYvWRheNKoGKoVAMxaZbj2)
+- Took over from session_01AYvWRiASLFdSbGuS8VLBZk (archived); 7 scheduled tasks and both probes bound here. Block 00F in design/owner-handover-current.md is the current state.
+- Client rules: latest kit used in every new reel; "fix and re-introduce, never drop" (even reworking a draft).
+- Lesson: a new kit piece that misbehaves in a real reel is a kit bug to fix for all reels, not a piece to switch off in one reel.
