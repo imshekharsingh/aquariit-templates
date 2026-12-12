@@ -15,7 +15,7 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--f);background:linear-gradient(180deg,#221a2e 0%,#191321 55%,#0b0910 100%)}
 .a{position:absolute}
-.pool{left:-9px;top:142px;width:558px;height:600px;z-index:-1;pointer-events:none;opacity:0}
+.pool{left:-9px;top:142px;width:558px;height:600px;z-index:-1;pointer-events:none;opacity:0;-webkit-mask-image:linear-gradient(180deg,transparent 100px,#000 124px);mask-image:linear-gradient(180deg,transparent 100px,#000 124px)}   /* fix 12: no pool light above the window's top edge (y 262) */
 #vig{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(4,2,8,.5) 100%)}
 .mote{width:3px;height:3px;border-radius:50%;background:rgba(234,154,184,.4)}
 .hw{left:34px;top:128px;font-weight:800;font-size:92px;line-height:92px;letter-spacing:-.045em;color:var(--ink);white-space:nowrap;z-index:1}
@@ -57,18 +57,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 #nubw{left:-9px;top:33px;width:16px;height:16px}
 .rimC,.rimM{left:0;top:0;width:176px;height:82px;border-radius:16px;pointer-events:none}
 .rimC{border:1.5px dashed rgba(255,106,92,.6)}
-.rimM{border:1.5px solid rgba(95,242,176,.9)}
+.rimM{border:2px solid rgba(95,242,176,.95)}
 /* the tooltip glow (fix 10): box-shadow 0 0 16px mint 22 %, as a screen-blended layer: alpha-blended over the mauve Hall card it greyed and speckled once the finish grade stretched it (the kit's grade + grain, not edited) */
-.rimG{left:0;top:0;width:176px;height:82px;border-radius:16px;pointer-events:none;box-shadow:0 0 16px rgba(95,242,176,.22);mix-blend-mode:screen}
+.rimG{left:0;top:0;width:176px;height:82px;border-radius:16px;pointer-events:none}   /* fix 1: the glow is a stack of flat rings (RINGS() in build), no blurred shadow: nothing for grain or grade to speckle */
 .sw{left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0f4 0,#ffc2d6 45%,#de5b8c 100%);box-shadow:0 0 10px rgba(234,154,184,.6),inset 0 -1px 0 rgba(110,30,70,.4)}
 #tip .t1{left:46px;top:14px;font-weight:800;font-size:19px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
 #tip .t2{left:14px;top:48px;font-family:var(--m);font-weight:500;font-size:18px;color:var(--ink2);white-space:nowrap}
 #tip .t2 u{text-decoration:none;color:var(--sup)}
 #ghost{left:370px;top:420px;width:176px;height:82px;border-radius:16px;z-index:4;pointer-events:none;border:2px solid rgba(255,106,92,.6);background:rgba(255,106,92,.08);clip-path:inset(-4px -4px -4px 108px)}
 #edge{left:474px;top:262px;width:4px;height:290px;z-index:4;background:var(--alert);border-radius:2px;box-shadow:0 0 24px rgba(255,106,92,.3);opacity:0}
-#edgeL{left:32px;top:262px;width:4px;height:290px;z-index:4;background:var(--lead);border-radius:2px;box-shadow:0 0 24px rgba(95,242,176,.3);opacity:0;mix-blend-mode:screen}
+#edgeL{left:32px;top:262px;width:6px;height:290px;z-index:4;background:var(--lead);border-radius:3px;opacity:0;clip-path:inset(0 -44px 0 -44px)}   /* fixes 1, 3: 6 px line, 40 px glow as flat rings (RINGS() in build) */
+#tedge{left:0;top:116px;width:3px;height:82px;z-index:5;border-radius:2px;pointer-events:none;opacity:0;background:#dffff0;box-shadow:0 0 0 1.5px rgba(95,242,176,.55),0 0 0 3px rgba(95,242,176,.22)}   /* fix 4: the lit 3 px rim while the tooltip is edge-on */
 #edgeLg{left:0;top:0;width:48px;height:290px;z-index:0;pointer-events:none;background:linear-gradient(270deg,rgba(95,242,176,0) 0%,rgba(95,242,176,.22) 100%);opacity:0}
-#edgeg{left:430px;top:262px;width:48px;height:290px;z-index:4;pointer-events:none;border-radius:0 26px 26px 0;background:linear-gradient(90deg,rgba(255,106,92,0) 0%,rgba(255,106,92,.22) 100%);opacity:0}
+#edgeg{left:430px;top:262px;width:48px;height:290px;z-index:4;pointer-events:none;border-radius:0 26px 26px 0;background:linear-gradient(90deg,rgba(255,106,92,0) 0%,rgba(255,106,92,.34) 100%);opacity:0}
 #scan{left:474px;top:262px;width:6px;height:56px;z-index:5;border-radius:3px;background:linear-gradient(180deg,rgba(255,200,190,0),rgba(255,230,224,.95) 60%,rgba(255,106,92,0));opacity:0}
 .ov{left:0;top:0;width:540px;height:960px;z-index:4;pointer-events:none;overflow:visible}
 #brk{left:0;top:0;height:30px;z-index:4;pointer-events:none;opacity:0}
@@ -79,14 +80,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 .ln2 .k{color:var(--ink)} .ln2 .v{color:var(--lead)}
 .ln2 .caret{display:inline-block;width:2px;height:20px;background:var(--ink);vertical-align:-4px;margin-left:1px}
 .ln2 .pr{color:var(--sup)}
-#rbk{left:0;top:454px;height:14px;z-index:4;pointer-events:none;opacity:0}
+#rbk{left:0;top:451px;height:20px;z-index:4;pointer-events:none;opacity:0}
 #rbk i{position:absolute;background:#f4efe8}
 #brace{position:absolute;white-space:pre;z-index:2;line-height:24px;color:#b9adc4}
 #fi{height:24px;pointer-events:none;opacity:0}
 #flash4{left:8px;top:108px;width:430px;height:28px;border-radius:10px;pointer-events:none;opacity:0;z-index:0}
 #lbar{left:8px;top:110px;width:3px;height:24px;border-radius:2px;background:var(--lead);box-shadow:0 0 8px rgba(95,242,176,.7);opacity:0;z-index:3}
 #ruler{left:58px;top:311px;width:420px;height:8px;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(rgba(244,239,232,.8),rgba(244,239,232,.8)) 0 0/100% 2px no-repeat,repeating-linear-gradient(90deg,rgba(244,239,232,.8) 0 1.5px,transparent 1.5px 12px) 0 2px/100% 6px no-repeat}
-#rlab{left:328px;top:300px;height:20px;padding:0 8px;border-radius:10px;background:#1c1524;white-space:nowrap;z-index:5;pointer-events:none;opacity:0;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 3px rgba(0,0,0,.5),0 8px 14px rgba(5,2,10,.5)}
+#rlab{left:284px;top:285px;height:20px;padding:0 8px;border-radius:10px;background:#1c1524;white-space:nowrap;z-index:5;pointer-events:none;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 3px rgba(0,0,0,.5),0 8px 14px rgba(5,2,10,.5)}
 #rdummy{left:0;top:0;width:2px;height:2px;opacity:0}
 #tipc{left:0;top:0;width:176px;height:82px}
 .rgx{width:34px;height:34px;border-radius:50%;pointer-events:none;opacity:0;box-sizing:border-box}
@@ -96,17 +97,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 #cph{left:20px;top:0;width:406px;height:140px;pointer-events:none}
 #cph i{position:absolute;left:0;height:8px;border-radius:4px;background:rgba(185,173,196,.30)}
 #st .pl-pill{z-index:9}
+[data-pl=cap]{display:flex!important;opacity:0}   /* fix 2: the scene owns the pill's presence (capLive): empty in pauses, words appear on their heard onset */
 </style>
 </head>
 <body>
 <div id="st">
   <div id="poolW" class="a pool"></div><div id="poolB" class="a pool"></div><div id="fspill" class="a"></div><div id="desk" class="a"></div>
   <i class="a mote" style="left:470px;top:180px"></i><i class="a mote" style="left:60px;top:610px;opacity:.6"></i><i class="a mote" style="left:500px;top:520px;opacity:.5"></i>
-  <div id="h1" class="a hw" data-hook>Clipped<i id="p1">.</i></div>
-  <div id="h2" class="a hw">Stuck<i id="p2">.</i></div>
-  <div id="h3" class="a hw">Pinned<i id="p3">.</i></div>
-  <div id="h4" class="a hw">Flipped<i id="p4">.</i></div>
-  <div id="h5" class="a hw">CSS<i id="p5">.</i></div>
+  <div id="h1" class="a hw" data-hook>Clipped<i id="p1" data-ui>.</i></div>
+  <div id="h2" class="a hw">Stuck<i id="p2" data-ui>.</i></div>
+  <div id="h3" class="a hw">Pinned<i id="p3" data-ui>.</i></div>
+  <div id="h4" class="a hw">Flipped<i id="p4" data-ui>.</i></div>
+  <div id="h5" class="a hw">CSS<i id="p5" data-ui>.</i></div>
   <div id="pairbox" class="a" style="left:162px;top:322px;width:316px;height:224px;pointer-events:none"></div>
   <div id="win" class="a" data-subject>
     <div id="edgeLg" class="a"></div><div id="grain" class="a"></div>
@@ -149,7 +151,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
           <i id="rg2" class="a rgx" style="left:111px;top:104px;border:1.5px solid rgba(234,154,184,.5)"></i>
         </div>
       </div>
-      <div id="tip" class="a" data-fit="free"><i id="nubw" class="a"><i id="nub" class="a"></i></i><div id="tipc" class="a"><span class="a sw"></span><b class="a t1">Warm white</b><span class="a t2"><u>2700 K</u> · 72 %</span></div><i id="rimC" class="a rimC" data-pl-ok="1"></i><i id="rimM" class="a rimM"></i><i id="rimG" class="a rimG"></i></div>
+      <div id="tip" class="a" data-fit="free"><i id="nubw" class="a"><i id="nub" class="a"></i></i><div id="tipc" class="a"><span class="a sw"></span><b class="a t1">Warm white</b><span class="a t2"><u>2700 K</u> · 72 %</span></div><i id="rimC" class="a rimC" data-pl-ok="1"></i><i id="rimM" class="a rimM"></i><i id="rimG" class="a rimG"></i></div><i id="tedge" class="a"></i>
     </div>
   </div>
   <div id="ghost" class="a" data-fit="free"></div>
@@ -172,7 +174,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
   </svg>
   <div id="brk" class="a"><i id="bl" style="left:0;top:4px;width:2px;height:22px"></i><i id="bm" style="left:0;top:14px;height:2px;width:0"></i><i id="br" style="left:0;top:4px;width:2px;height:22px"></i></div>
   <div id="chip" class="a">+246 px</div>
-  <div id="rbk" class="a"><i id="rl" style="left:0;top:0;width:2px;height:14px"></i><i id="rm" style="left:0;top:6px;height:2px;width:0"></i><i id="rr" style="left:0;top:0;width:2px;height:14px"></i></div>
+  <div id="rbk" class="a"><i id="rl" style="left:0;top:0;width:4px;height:20px"></i><i id="rm" style="left:0;top:8px;height:4px;width:0"></i><i id="rr" style="left:0;top:0;width:4px;height:20px"></i></div>
   <div id="ruler" class="a"></div><div id="rlab" class="a">measure()<i id="rdummy" class="a"></i></div>
   <div id="code" class="a"><div id="lit0" class="a lit" style="top:12px"></div><div id="lit1" class="a lit" style="top:36px"></div><div id="lit2" class="a lit" style="top:60px"></div><div id="lit3" class="a lit" style="top:84px"></div><div id="lit4" class="a lit" style="top:108px"></div>
     <div id="cph" class="a"><i id="ph0" style="top:20px;width:58%"></i><i id="ph1" style="top:44px;width:74%"></i><i id="ph2" style="top:68px;width:40%"></i><i id="ph3" style="top:92px;width:52%;opacity:.8"></i><i id="ph4" style="top:116px;width:28%;opacity:.8"></i><i id="phc" style="top:16px;left:0;width:2px;height:16px;border-radius:1px;background:#f4efe8"></i></div>
@@ -1968,12 +1970,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var IO2 = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k); };   // power2.inOut: the flip, the creep, the return
   // word onsets, ESTIMATES inside the Scriptwriter's real-voice line windows (re-timed 12 Dec: L1 0.00-about 2.2, L2 2.85-about 5.4, L3 LAT[2]-about 9.6, L4 10.20-about 13.26, L5 14.40-about 17.88); every time below is re-pinned to the measured voice word when
   // one is given (setVoice at the draft) and kept only if it lies within 0.6 s of its estimate (stills run on a simulated voice)
-  var LAT = [0, 2.9, 6.4, 10.2, 14.4];   // voice.at of the five lines (mirrors the config)
+  var LAT = [0, 2.9, 6.25, 10.05, 14.25];   // voice.at of the five lines (mirrors the config)
   var EST = [0, .25, .40, .62, 1.20, 1.62, 1.88, LAT[1], LAT[1] + .15, LAT[1] + .60, LAT[1] + .77, LAT[1] + 1.25, LAT[1] + 1.65, LAT[1] + 1.90,
     LAT[2], LAT[2] + .25, LAT[2] + .41, LAT[2] + .70, LAT[2] + .85, LAT[2] + 1.45, LAT[2] + 1.62, LAT[2] + 2.10, LAT[2] + 2.55,
-    10.20, 10.34, 10.48, 11.05, 11.20, 11.42, 11.85, 12.05, 12.45, 12.75,   // L4 "Add a fallback, and it flips when room runs out."
-    14.40, 14.55, 14.75, 15.30, 15.75, 16.05, 16.25, 16.75, 17.30];       // L5 "A few CSS lines, and no script measures it."
-  var ENDO = { 22: 9.37, 32: 13.26, 41: 17.60 };   // the last word of each line ends at the line's end (card F2), the others just before the next word
+    LAT[3], LAT[3] + .14, LAT[3] + .28, LAT[3] + .85, LAT[3] + 1.0, LAT[3] + 1.22, LAT[3] + 1.65, LAT[3] + 1.85, LAT[3] + 2.25, LAT[3] + 2.55,   // L4 "Add a fallback, and it flips when room runs out."
+    LAT[4], LAT[4] + .15, LAT[4] + .35, LAT[4] + .90, LAT[4] + 1.35, LAT[4] + 1.65, LAT[4] + 1.85, LAT[4] + 2.35, LAT[4] + 2.90];       // L5 "A few CSS lines, and no script measures it."
+  var ENDO = { 22: LAT[3] - .83, 32: LAT[4] - 1.14, 41: LAT[4] + 3.20 };   // the last word of each line ends at the line's end (card F2), the others just before the next word
   function eend(i){ return ENDO[i] != null ? ENDO[i] : EST[i + 1] - .05; }
   var WORDS = TEXT.split(/\s+/), V = null, T = {}, built = false, domDone = false, CW = 11.4;
   // code: property names ('p') turn rose as the light bar passes (B5a); the closing brace ('br') of line 3 hops down to slot 5 on "Add" (B4a)
@@ -1998,11 +2000,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     return S0 + SR * R + (SREST - S0 - SR) * flick(t) + SG * Q(P(t, T.glide, T.glide + .75)) + SC2 * Q(P(t, 9.25, 10)); }
   // 10-19.2 s: the card's left edge (css px of the frame; the card says px at 1080 = 2 x this). Back off 84.6 -> 50 (the breath before the run), creep 50 -> 90 until the tooltip touches the window edge (gap 0 at 90),
   // the fling 90 -> 250 carries the card under the flipping tooltip, the proof drift 250 -> 230, then the loop: scroll left 230 -> 115, accelerate right to 162 at the speed frame 0 starts with
-  function fling(t){ var u = P(t, T.lift, T.land2); if (u <= 0) return 0; if (u < 1) return Q(u); return 1 + .015 * Math.sin(Math.PI * P(t, T.land2, T.land2 + .13)); }
+  function fling(t){ var u = P(t, T.lift, T.land2); if (u <= 0) return 0; if (u < 1) return EF(u);   // fix 5: zero start slope (the card's first 60 fps step under 12 px)
+    return 1 + .015 * Math.sin(Math.PI * P(t, T.land2, T.land2 + .13)); }
   function fOf(t){ if (t <= 10) return 68 + sOf0(t);
     var F10 = 68 + sOf0(10), f = F10, u = P(t, 18.70, 19.20);
-    f += (50 - F10) * (.5 - .5 * Math.cos(Math.PI * P(t, T.add + .1, T.creep)));
-    f += 40 * IO2(P(t, T.creep, T.contact));
+    f += (38 - F10) * (.5 - .5 * Math.cos(Math.PI * P(t, T.add + .1, T.creep)));
+    f += 52 * IO2(P(t, T.creep, T.contact));   // fix 3: back off 84.6 -> 38, creep 38 -> 90 (a 52 px run, 1.4 s)
     f += 160 * fling(t);
     f -= 20 * Q(P(t, T.drift, T.drift + .6));
     f -= 60 * Q(P(t, 18.35, 18.70));
@@ -2015,12 +2018,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function tipLeft(t){ var f = fOf(t), gl = f + 212, gr = f - 192;
     if (t < T.lift) return gl;
     if (t < T.land2 + .13) return T.A0 + (T.A1 - T.A0) * flipP(t);
-    if (t < 18.30) return gr;
-    var x0 = fOf(18.30) - 192; return x0 + (370 - x0) * IO2(P(t, 18.30, 19.00)); }
+    if (t < 18.10) return gr;
+    var x0 = fOf(18.10) - 192; return x0 + (370 - x0) * (.5 - .5 * Math.cos(Math.PI * P(t, 18.10, 18.85))); }   // fix 4: the slide home leads (18.10-18.85), the turn follows (18.50-19.10), so their speeds never peak together
   // rotation of the tooltip: 0 -> 180 on the flip (13.33-13.85), 180 -> 360 on the way back; at rest it is drawn unrotated (nub mirrored): the same pixels, no mirrored text at rest
-  function rotOf(t){ if (t < T.lift) return 0; if (t < 18.35) return 180 * IO2(P(t, T.lift, T.land2)); return 180 + 180 * IO2(P(t, 18.35, 18.85)); }
-  function inFlight(t){ return (t > T.lift && t < T.land2) || (t > 18.35 && t < 18.85); }
-  function restFlipped(t){ return t >= T.land2 && t <= 18.35; }
+  function rotOf(t){ if (t < T.lift) return 0; if (t < 18.50) return 180 * IO2(P(t, T.lift, T.land2)); var k = P(t, 18.50, 19.10); return 180 + 180 * (.7 * k + .3 * (.5 - .5 * Math.cos(Math.PI * k))); }   // fix 4: the return turn takes 0.60 s, mostly even speed (peak step under 40 px per frame)
+  function inFlight(t){ return (t > T.lift && t < T.land2) || (t > 18.50 && t < 19.10); }
+  function restFlipped(t){ return t >= T.land2 && t <= 18.50; }
   function dom(){ if (domDone) return; domDone = true; }
   function colorOf(el, c){ if (el.__c !== c) { el.__c = c; el.style.color = c; } }
   function caretK(i, t){ return i < 3 ? 1 - P(t, 10, 10.2) : i === 3 ? 1 - P(t, T.flW, T.flW + .15) : 1; }
@@ -2048,7 +2051,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('m2r').setAttribute('stroke-dashoffset', (1 - d2).toFixed(4)); $('sel2').style.opacity = t < T.sel2 ? 0 : (o2 * (.55 + .45 * km)).toFixed(3);
     var cS = km <= 0 ? INK : km >= 1 ? MINT : mixc(INK, MINT, km), s2 = $('sel2'); if (s2.__c !== cS) { s2.__c = cS; s2.setAttribute('stroke', cS); }
     // the dashed travel path (socket -> arrow), drawn 7.10-7.25 from the socket, gone as the tooltip lands
-    var d3 = P(t, T.anchor - .15, T.anchor), o3 = 1 - P(t, land - .05, land + .15);
+    var d3 = P(t, T.anchor - .15, T.anchor), o3 = 1 - P(t, T.anchor + .02, T.anchor + .10);   // fix 10: the arc is gone before the tooltip leaves its pinned spot (it never crosses the tooltip's text)
+    
     $('m3p').setAttribute('stroke-dashoffset', (1 - d3).toFixed(4)); var tp = $('tether'); tp.style.opacity = t < T.anchor - .15 ? 0 : (o3 * (.55 + .45 * km)).toFixed(3);
     var cT = km <= 0 ? INK : km >= 1 ? MINT : mixc(INK, MINT, km); if (tp.__c !== cT) { tp.__c = cT; tp.setAttribute('stroke', cT); }
     tp.setAttribute('d', 'M' + (cardR).toFixed(1) + ' 461 Q' + ((cardR + nubX) / 2).toFixed(1) + ' 417 ' + nubX + ' 461');
@@ -2064,16 +2068,16 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     chip.style.left = ((bx0 + bx1) / 2 - 36).toFixed(1) + 'px'; chip.style.top = '416px';
     // the room bracket (B4b): warm white from the tooltip's right edge to the window edge, no number, shrinks with the creep to 0 at contact, coral over its last 24 px; gone in 4 frames at the lift
     var rb = $('rbk'), tR = f + 388, gR = Math.max(0, 478 - tR), rv = P(t, T.creep, T.creep + .15) * (1 - P(t, T.lift, T.lift + .07)) * (t < 11 ? 0 : 1) * P(gR, 0, 5);   // it thins out as the room runs out: no stub left at contact
-    rb.style.opacity = rv.toFixed(3); rb.style.left = tR.toFixed(1) + 'px'; rb.style.width = Math.max(2, gR).toFixed(1) + 'px'; $('rm').style.width = gR.toFixed(1) + 'px'; $('rr').style.left = Math.max(0, gR).toFixed(1) + 'px';
+    rb.style.opacity = rv.toFixed(3); rb.style.left = tR.toFixed(1) + 'px'; rb.style.width = Math.max(2, gR).toFixed(1) + 'px'; $('rm').style.width = gR.toFixed(1) + 'px'; $('rr').style.left = Math.max(0, gR - 4).toFixed(1) + 'px';
     var rc = mixc(INK, CORAL, 1 - P(gR, 0, 12)); if (rb.__c !== rc) { rb.__c = rc; [].forEach.call(rb.children, function(c){ c.style.background = rc; }); }
     // the coral edge: lit on "cut", dim between, relit on "edge", fades as the code card arrives; promise glow 0 -> 20 % from the end of the last word (T.vend);
     // after 10 s it is the room warning: 20 % -> 45 % with the creep, out within 0.20 s of the flip landing
     var edge = Math.max(Q(P(t, T.cut, T.cut + .12)) * (1 - .6 * P(t, T.off + .3, 2.7)) * (1 - P(t, 3.0, 3.4)), Q(P(t, T.edge, T.edge + .12)) * (1 - P(t, 5.9, 6.55)), .2 * P(t, T.vend, 10));
-    if (late) edge = (.2 + .25 * IO2(P(t, T.creep, T.contact))) * (1 - P(t, T.land2, T.land2 + .2));
+    if (late) edge = (.2 + .5 * IO2(P(t, T.creep, T.contact))) * (1 - P(t, T.land2, T.land2 + .2));   // fix 3: the coral room warning visibly rises 20 -> 70 % of its light with the creep
     $('edge').style.opacity = cl(edge).toFixed(3); $('edgeg').style.opacity = cl(edge * .9).toFixed(3);
     // the left window edge lights mint on the flip landing (the mirror of the coral cut edge), attack 0.12 s; out 18.10-18.40
     $('h5').style.zIndex = t < 17.95 ? 6 : 1;   // the beat's headline stays above the spot veil, and sinks behind the window in the loop
-    var el = t < T.land2 ? 0 : Q(P(t, T.land2, T.land2 + .12)) * (1 - P(t, 18.10, 18.40)); $('edgeL').style.opacity = el.toFixed(3); $('edgeLg').style.opacity = cl(el * .9).toFixed(3);
+    var el = t < T.land2 ? 0 : Q(P(t, T.land2, T.land2 + .12)) * (1 - P(t, 18.10, 18.40)); $('edgeL').style.opacity = el.toFixed(3); $('edgeLg').style.opacity = '0';
     // code: typed on its words, per character 30 ms; slots 4-5 on "fallback" and "flips" (33 ms per character, the indent is instant)
     var n0 = Math.floor(P(t, T.name + .05, T.name + .95) * codeLen[0] + 1e-6), n1 = Math.floor(P(t, T.tipW, T.stays) * codeLen[1] + 1e-6), n2 = Math.floor(P(t, T.stays, T.stays + .72) * codeLen[2] + 1e-6);
     var n3 = 8 + Math.floor(P(t, T.fb, T.fb + .76) * 23 + 1e-6), n4 = 10 + Math.floor(P(t, T.flW, T.flW + .40) * 12 + 1e-6);
@@ -2099,16 +2103,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('m4r').setAttribute('stroke-dashoffset', (1 - P(t, T.add - .2, T.add + .05)).toFixed(4)); $('sel4').style.opacity = t < T.add - .2 ? 0 : (1 - P(t, T.add + .45, T.add + .70)).toFixed(3);
     // the lane the ruler will take (selection, 15.85) draws along the row's top, then the ruler comes out of it
     $('m5p').setAttribute('stroke-dashoffset', (1 - P(t, T.rSel, T.rSel + .3)).toFixed(4)); $('sel5').style.opacity = t < T.rSel ? 0 : (1 - P(t, T.rOut, T.rOut + .15)).toFixed(3);
-    // caption "off" takes the alert colour on its heard frame (the kit's key colour is the lead mint; alert key = kit gap, reported)
-    var cp = document.querySelectorAll('[data-pl=cap] span'); for (var q = 0; q < cp.length; q++) if (/^\s*off/.test(cp[q].textContent) && t >= T.off) cp[q].style.color = CORAL;
     // frame-0 life that is not a transform: the filament, clock colon, LED; the clipped tooltip rim states
     var sn = Math.sin(2 * Math.PI * t / 1.6), br = .925 + .075 * sn, g2 = $('glow2');
     g2.setAttribute('rx', (64 * (1 + .08 * sn)).toFixed(2)); g2.setAttribute('ry', (40 * (1 + .08 * sn)).toFixed(2));   // fix 11: the bulb glow radius +-8 %, the cone alpha +-15 %, on the 1.6 s cycle (a sine: continuous, no wrap)
     g2.style.opacity = (br * (1 + .08 * P(t, land, land + .3))).toFixed(3); $('cone2').style.opacity = (.85 + .15 * sn).toFixed(3); $('bulb').style.opacity = (.82 + .18 * br).toFixed(3); $('spill').style.opacity = (.78 + .22 * br).toFixed(3); $('fspill').style.opacity = (.8 + .2 * br).toFixed(3); $('desk').style.opacity = (.75 + .25 * br).toFixed(3);   // the lamp's light on the desk breathes with its filament
     // the lamp head turns 14 deg toward its tooltip on the reaction chain (its cone swings with it, the bulb pulses 12 %), and turns back in the loop
-    var hd = 14 * Q(P(t, T.chain[1], T.chain[1] + .3)) * (1 - Q(P(t, 18.10, 18.60))), bp = Math.sin(Math.PI * P(t, T.chain[1], T.chain[1] + .3));
+    var sway = 4 * Math.sin(2 * Math.PI * (t - 4.2) / 2.4) * P(t, 4.2, 4.7) * (1 - P(t, T.land - .5, T.land - .1)), hd = sway + 14 * Q(P(t, T.chain[1], T.chain[1] + .3)) * (1 - Q(P(t, 18.10, 18.60))), bp = Math.sin(Math.PI * P(t, T.chain[1], T.chain[1] + .3));
     var hT = 'rotate(' + hd.toFixed(2) + ' 92 24)'; if (live.__hd !== hT) { live.__hd = hT; $('lhA').setAttribute('transform', hT); $('lhB').setAttribute('transform', hT); }
     $('bulb').setAttribute('rx', (9 * (1 + .12 * bp)).toFixed(2)); $('bulb').setAttribute('ry', (5 * (1 + .12 * bp)).toFixed(2));
+    // fix 4: while the tooltip is edge-on (|cos| < 0.5, full below 0.25) a lit 3 px rim stands in for it (its text is hidden, see the tipc effect)
+    var te = $('tedge'), tr_ = rotOf(t), tc_ = Math.abs(Math.cos(tr_ * Math.PI / 180)), tov = inFlight(t) ? cl((.50 - tc_) / .25) : 0;
+    if (tov > 0 || te.__v) { var fl_ = t > T.lift && t < T.land2, ex_ = fl_ ? Math.min(1, flipP(t)) : 0;
+      te.style.opacity = tov.toFixed(3); te.style.transform = 'translate(' + (tipLeft(t) - 32 + 88 - 1.5).toFixed(2) + 'px,' + (fl_ ? -45 * Math.sin(Math.PI * ex_) : 0).toFixed(2) + 'px) scaleY(' + (fl_ ? 1 + .06 * Math.sin(Math.PI * ex_) : 1).toFixed(3) + ')'; te.__v = tov > 0; }
     $('colon').style.opacity = (.35 + .65 * (.5 + .5 * Math.cos(2 * Math.PI * t))).toFixed(3);
     $('led').style.opacity = (1 - .5 * Q(P(t, T.sel1 + .1, T.sel1 + .4)) * (1 - Q(P(t, T.cut + .4, T.cut + 1.0)))).toFixed(3);
     var back = 1 - P(t, 18.30, 18.45), mint = Q(P(t, land, land + .12)) * back, wg = (.10 * Q(P(t, land, land + .3)) * (1 - P(t, 18.10, 18.40))).toFixed(3);
@@ -2122,13 +2128,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   }
   function build(wd){ dom(); V = KM.voice(TEXT, .15, wd || undefined); built = true;
     T = { sel1: .42, tipo: wt(3), cut: wt(5), off: wt(6), swap: wh(7), fl: Math.max(2.9, wh(8) - .055), cardW: wt(10), edge: wt(11), cuts: wt(12), name: wt(14), sel2: wt(18) - .5, anchor: wh(18), tipW: wt(20), stays: wt(21), glide: wh(21), glued: wt(22) };
-    var aEnd = weh(18); T.land = Math.min(7.9, Math.max(T.anchor + .35, aEnd + .09)); T.piece = Math.max(T.off + .32, weh(6) + .09); T.vend = Math.max(9.2, Math.min(9.7, weh(22) + .12));   // contact 0.35 s after the heard "anchor", and its cue (contact - 70 ms) after the word ends; the cut piece leaves after "off?" ends
+    var aEnd = weh(18); T.land = Math.min(7.9, Math.max(T.anchor + .35, aEnd + .09)); T.piece = Math.max(T.off + .32, weh(6) + .09); T.vend = Math.max(9.05, Math.min(9.55, weh(22) + .12));   // contact 0.35 s after the heard "anchor", and its cue (contact - 70 ms) after the word ends; the cut piece leaves after "off?" ends
     // ---- full reel, 10-19.2 s: every time from the heard word ----
-    T.add = wh(23); T.fb = wt(25); T.flW = wt(28); T.flH = wh(28); T.roomW = wt(30);
-    T.lift = Math.min(13.45, Math.max(weh(32) + .07, T.flH + .9)); T.contact = T.lift - .26;   // the lift is the heard end of "out." + 0.07 s, never under the word
-    T.creep = Math.max(T.flW + .35, T.contact - 1.17); T.land2 = T.lift + .52; T.chain = [T.land2 + .10, T.land2 + .20, T.land2 + .30];
-    T.cssW = wt(35); T.cssH = wh(35); T.spotEnd = Math.max(T.cssH + 1.0, wh(38) - .25); T.bar0 = T.cssH + .03; T.pt = [T.bar0, T.bar0 + .0875, T.bar0 + .175, T.bar0 + .2625, 99];
-    T.rSel = Math.max(wh(39) - .4, T.spotEnd + .05); T.rOut = Math.max(wt(38), T.rSel + .2); T.strike = Math.max(wh(39), T.rOut + .4); T.rBack = Math.max(weh(39), T.strike + .25);
+    T.add = wh(23); T.fb = wt(25); T.flW = wh(28); T.flH = wh(28); T.roomW = wt(30); T.offH = wh(6); T.nameH = wh(14); T.aH = wh(33);   // fix 2: the slot-5 typing and the caption keys sit on the heard "flips"
+    T.lift = Math.min(13.45, Math.max(weh(32) + .09, T.flH + .9)); T.contact = T.lift - .26;   // the lift is the heard end of "out." + 0.09 s, never under the word (the turn cue leads it by 70 ms)
+    T.creep = Math.max(T.flW + .15, T.contact - 1.45); T.land2 = T.lift + .52; T.chain = [T.land2 + .10, T.land2 + .20, T.land2 + .30];
+    T.cssW = wt(35); T.cssH = wh(35); T.spotEnd = T.cssH + .50; T.bar0 = T.cssH + .03; T.pt = [T.bar0, T.bar0 + .0875, T.bar0 + .175, T.bar0 + .2625, 99];
+    T.rOut = Math.max(wh(39) - .32, T.cssH + .75); T.rSel = T.rOut - .30; T.strike = Math.max(wh(39), T.rOut + .30); T.rBack = Math.max(weh(39) + .1, T.strike + .30);   // fix 9: the ruler and its label are up 0.3 s before the heard "script"; the strike is on the word
     T.drift = Math.max(wh(40), T.rBack); T.it = Math.max(wh(41), T.drift + .3);
     T.A0 = 90 + 212; T.A1 = 250 - 192; HV1 = (sOf0(.02) - sOf0(0)) / .02;   // the row's own speed at frame 0 (css px/s): the loop ends moving at it
     KM.reset(DUR); PK.reset(DUR); PL.install();
@@ -2137,6 +2143,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // scene-level cleanup for the kit leak (SC.spot veil / SC.downgrade strike left in the DOM on a rebuild): the kit fix itself goes to the first account (design/progress-other-account.md)
     [].forEach.call(st.querySelectorAll(':scope > [data-sc=veil]'), function(n){ n.parentNode.removeChild(n); });
     [].forEach.call(document.querySelectorAll('#st [data-sc=strike]'), function(n){ n.parentNode.removeChild(n); });
+    // fix 1: mint glows are stacks of flat, unblurred rings (cumulative alpha A(d) = a0 (1 - d/n)^2): no blurred layer for grain or the grade to speckle; fix 3: 40 px line glow, 16 px tooltip glow
+    var RINGS = function(rgb, a0, n, step){ var o = [], A = function(i){ var r = 1 - i / n; return a0 * r * r; }; for (var i = 1; i <= n; i++) o.push('0 0 0 ' + (i * step).toFixed(2) + 'px rgba(' + rgb + ',' + (A(i - 1) - A(i)).toFixed(4) + ')'); return o.join(','); };
+    $('rimG').style.boxShadow = RINGS('95,242,176', 1, 10, 1) + ',' + RINGS('95,242,176', .30, 16, 1); $('edgeL').style.boxShadow = RINGS('95,242,176', .9, 24, .5) + ',' + RINGS('95,242,176', .30, 80, .5);   // a lit near band (a bright rim) under the soft 16 / 40 px falloff
     // measured once: the code font's character width (the brace's hop, the line-5 flash)
     var pr = $('cprobe'); PL.type(pr, 'code', { size: 38 }); CW = pr.offsetWidth / 10 || 11.4;
     PL.use('web', { ground: '#191321', accent: MINT, text: INK });
@@ -2146,8 +2155,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       el.style.background = 'radial-gradient(ellipse 50% 48% at 50% 50%,' + sp.join(',') + ')'; }
     pool($('poolW'), '176,62,84', 1); pool($('poolB'), '38,170,132', .8);
     var pcx = function(t){ var f = 68 + sOf(t); return t < 10 ? f + 194 : (Math.min(f, tipLeft(t)) + Math.min(478, Math.max(f + 196, tipLeft(t) + 176))) / 2; };   // the pair's centre: the pool follows it with its own lag (the flip swings it left)
-    PK.fx($('poolW'), function(t){ var m = t < 10 ? (.7 + .3 * Q(P(t, 0, .6))) * (1 - P(t, T.anchor, T.anchor + .5)) : .7 * P(t, 18.30, 18.80); return { o: m, tx: (pcx(Math.max(0, t - .08)) - 270) * (.35 + .55 * P(t, T.lift, T.land2 + .4)) }; });
-    PK.fx($('poolB'), function(t){ return { o: Q(P(t, T.anchor, T.anchor + .5)) * (1 - P(t, 18.30, 18.80)), tx: (pcx(Math.max(0, t - .08)) - 270) * (.35 + .55 * P(t, T.lift, T.land2 + .4)) }; });
+    // fix 3: on the flip landing the mint pool swings to centre x 30 % (162 css px) over 0.40 s; fix 12: mint is out by 18.45 and the pools are masked under the window's top edge (css)
+    var poolTx = function(t){ return (pcx(Math.max(0, t - .08)) - 270) * (.35 + .55 * P(t, T.lift, T.land2 + .4) * (1 - P(t, 18.30, 19.2))); };
+    PK.fx($('poolW'), function(t){ var m = t < 10 ? (.7 + .3 * Q(P(t, 0, .6))) * (1 - P(t, T.anchor, T.anchor + .5)) : .7 * P(t, 18.30, 18.80); return { o: m, tx: poolTx(t) }; });
+    PK.fx($('poolB'), function(t){ var sw = Q(P(t, T.land2, T.land2 + .40)) * (1 - P(t, 18.30, 18.45)); return { o: Q(P(t, T.anchor, T.anchor + .5)) * (1 - P(t, 18.30, 18.45)), tx: mixv(poolTx(t), 162 - 270, sw) }; });
     // cards
     [win, hero, $('hall'), $('porch'), tip, code].forEach(function(c){ PL.card(c); });
     win.style.borderRadius = '26px'; win.style.background = 'linear-gradient(180deg,#2a2037 0%,#1e1729 100%)';
@@ -2201,7 +2212,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       if (inFlight(t)) { o.ry = rot; o.persp = 450; }
       return o; });
     // the content group is mirrored back while the tooltip is edge-on past 90 deg, the nub (outside the group) rides the turn to the other edge; at rest after the flip the nub is mirrored, nothing else is
-    PK.fx($('tipc'), function(t){ if (!inFlight(t)) return null; var r = rotOf(t); return r > 90 && r < 270 ? { sx: -1 } : null; });
+    PK.fx($('tipc'), function(t){ if (!inFlight(t)) return null; var r = rotOf(t), c = Math.abs(Math.cos(r * Math.PI / 180)), o = { o: cl((c - .25) / .12) }; if (r > 90 && r < 270) o.sx = -1; return o; });   // fix 4: the text is hidden while the tooltip is edge-on (|cos| < 0.25), no mirrored smear
     PK.fx($('nubw'), function(t){ return restFlipped(t) ? { tx: 178, sx: -1 } : null; });
     // the tooltip's shadow grows with its height on the flip (offset 16 -> 40 px, 60 -> 35 %) and snaps back to the 3 px contact shadow on the landing
     live.shadow = function(t){ var h = t > T.lift && t < T.land2 ? Math.sin(Math.PI * Math.min(1, flipP(t))) : 0, k = Math.round(h * 20) / 20; if (live.__sh !== k) { live.__sh = k;
@@ -2224,11 +2235,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx($('rg2'), function(t){ var u = P(t, T.chain[1], T.chain[1] + .30); return u > 0 && u < 1 ? { s: .5 + 1.0 * Q(u), o: .6 * (1 - u) } : { o: 0 }; });
     PL.arrive($('fi'), T.chain[2], { id: 'line5', color: MINT, host: code, cause: T.chain[2] });
     SC.downgrade($('h3'), $('h4'), Math.max(T.land2 - .4, T.contact), { read: 6, strikeTop: '56%', strike: MINT });
-    PK.fx($('h3'), function(t){ return { o: 1 - Q(P(t, T.land2 - .02, T.land2 + .08)) }; });   // the struck word is gone once "Flipped." has sprung
+    var dg2 = Math.max(T.land2 - .4, T.contact) + .4;
+    PK.fx($('h3'), function(t){ return { o: 1 - P(t, dg2 - .02, dg2 + .02) }; });   // the struck word is gone as "Flipped." springs
     // B5a: "Flipped." -> "CSS." on "CSS" by PL.into (old up 40 px and out in 0.15 s, new from 60 px below in 0.20 s); the code card takes the spot (SC.spot), a mint bar travels down its five lines and lands on line 5
     PL.into($('h4'), null, T.cssH - .0808, { d: .2308, rise: 20 / 960 }); PL.into(null, $('h5'), T.cssH - .035, { d: .30, rise: 30 / 960 });
-    PK.fx($('h5'), function(t){ return { o: P(t, T.cssH + .10, T.cssH + .30), ty: 150 * Q(P(t, 18.00, 18.30)) }; });   // "CSS." sinks into the window's title bar 18.00-18.30 (the reverse of the frame-0 rise)
-    SC.spot(st, code, T.cssH, { d: .35, hold: Math.max(.2, T.spotEnd - T.cssH - .35), dim: .45 });
+    PK.fx($('h5'), function(t){ return { o: P(t, T.cssH + .10, T.cssH + .30), ty: 150 * EF(P(t, 18.75, 19.05)) }; });   // fixes 5, 8: "CSS." stays to 18.75 and sinks into the title bar 18.75-19.05 on a zero-start-slope ease, so the headline band is empty for 0.45 s across the loop
+    SC.spot(st, code, T.cssH, { d: .30, hold: Math.max(.2, T.spotEnd - T.cssH - .30), dim: .45 });
     var bar = $('lbar'), bE = function(k){ return k * k * (3 - 2 * k); };
     PK.fx(bar, function(t){ if (t < T.bar0) return { o: 0 }; var u = P(t, T.bar0, T.bar0 + .35); return { ty: -96 * (1 - bE(u)), o: Math.min(1, u * 8) * (1 - cc4(t)) }; });
     function cc4(t){ return Q(P(t, 17.95, 18.2)); }
@@ -2237,7 +2249,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var rl = $('ruler'), rlab = $('rlab');
     PK.fx(rl, function(t){ if (t < T.rOut) return { o: 0 }; var u = P(t, T.rOut, T.rOut + .35), len = 420 * IN2(u) * (1 - IO2(P(t, T.rBack, T.rBack + .35)));
       return { clip: 'inset(-6px ' + (420 - len).toFixed(1) + 'px -6px 0)', o: .8, tx: -1 * Math.sin(Math.PI * P(t, T.rOut + .35, T.rOut + .47)) }; });
-    PK.fx(rlab, function(t){ return { o: P(t, T.rOut + .12, T.rOut + .3) * (1 - P(t, T.rBack + .1, T.rBack + .3)) }; });
+    PK.fx(rlab, function(t){ return { o: P(t, T.rOut + .05, T.rOut + .2) * (1 - P(t, T.rBack + .1, T.rBack + .3)) }; });
     SC.downgrade(rlab, $('rdummy'), T.strike, { read: 0, strikeTop: '50%', strike: INK });
     // B5b: the pair drifts left 20 css px on "measures" (the card carries the glued tooltip: tooltipLeft follows fOf), press + rim light on "it." (callback of "glued")
     SC.press(tip, T.it, { dip: 5 });
@@ -2249,7 +2261,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.arrive(tip, T.land, { id: 'tip-ring', color: MINT, host: win, cause: T.land });
     PL.burst($('rimM'), T.land, { id: 'land', color: MINT, r: 70, host: win });   // fix 1: the burst's +8 % pop lands on the tooltip's rim (same box), not on the whole tooltip: the travel overshoots 1.5 % and settles in 0.13 s, as locked
     SC.downgrade($('h2'), $('h3'), Math.max(T.land - .4, T.anchor), { read: 6, strikeTop: '56%', strike: MINT });
-    PK.fx($('h2'), function(t){ return { o: 1 - Q(P(t, T.land + .02, T.land + .2)) }; });   // the struck word is gone once "Pinned." has sprung
+    var dg1 = Math.max(T.land - .4, T.anchor) + .4;   // SC.downgrade: strike 0.2 s after `at`, the new word springs at `at` + 0.4 s
+    PK.fx($('h2'), function(t){ return { o: 1 - P(t, dg1 - .02, dg1 + .02) }; });   // fix 11: the struck word is gone as "Pinned." springs: never both above 0.1 on one box
     // spot: everything dims but the pair (SC.spot), released before the glide
     SC.spot(st, pair, T.anchor, { d: .35, hold: Math.max(.2, T.stays - .2 - T.anchor - .35), dim: .5 });
     // the glued pair presses 5 px and its rim swells on "glued" (SC.press, PA.edgeLight; one at a time)
@@ -2259,27 +2272,38 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.idle(hero, { from: 0, to: DUR }); PL.idle(tip, { from: 0, to: DUR }); PL.idle($('hall'), { from: 0, to: DUR }); PL.idle($('porch'), { from: 0, to: DUR }); PL.idle(win, { from: 0, to: DUR }); PL.idle(code, { from: 0, to: DUR });
     PK.fx($('dk'), function(t){ return { tx: 2 * Math.sin(t * 2.4) }; }); PK.fx($('knob'), function(t){ return { tx: -1.5 * (.5 + .5 * Math.sin(t * 1.9)) }; });
     PK.fx($('lampsvg'), function(t){ return { ty: .8 * Math.sin(t * 1.3), rz: .25 * Math.sin(t * 1.1) }; });
+    // fix 6: "Name" wakes the code card with a ring (warm white, never mint before "anchor"); "A" lifts the card on the word, it settles back before the loop
+    PL.arrive(code, T.nameH, { id: 'codewake', color: INK, host: st, cause: T.nameH });
+    PK.fx(code, function(t){ var k = Q(P(t, T.aH, T.aH + .30)) * (1 - Q(P(t, 17.6, 18.0))); return k > 0 ? { ty: -6 * k, s: 1 + .012 * k } : null; });
     // the lamp's light follows the pair: a warm lift on the card when the tooltip lands (PA.react kick on the receiver)
     if (typeof PA !== 'undefined') PA.react(hero, T.land, { cause: T.land });
     // captions: word by word on voice.at; the keys "glued", "flips" and "CSS" mint on their heard frames ("off" coral in live())
-    var cw = WORDS.map(function(w, i){ return { w: w, s: wt(i), e: Math.max(wt(i) + .2, we(i)) }; });
-    PL.captions(st, cw, { y: .772, keys: [{ word: 'glued', at: wt(22) }, { word: 'flips', at: wt(28) }, { word: 'CSS', at: wt(35) }] });
+    var cw = WORDS.map(function(w, i){ return { w: w, s: wh(i), e: Math.max(wh(i) + .2, weh(i)) }; });
+    PL.captions(st, cw, { y: .772, keys: [{ word: 'glued', at: wh(22) }, { word: 'flips', at: wh(28) }, { word: 'CSS', at: wh(35) }] });
+    CWD = cw; CAPG = []; (function(){ var k0 = 0; [].slice.call(st.querySelectorAll('[data-pl=cap]')).forEach(function(pl){ var sp = [].slice.call(pl.children); sp.forEach(function(x){ x.style.position = 'relative'; x.style.opacity = '0'; }); CAPG.push({ p: pl, sp: sp, i0: k0, n: sp.length }); k0 += sp.length; }); })();
     // sound: sound LEADS the picture by 70 ms, only in voice gaps (card section 7); true silence 9.37-10.00
     var SF = .07;
     KM.cue({ t: +(T.piece - SF).toFixed(3), k: 'tick', g: .06, x: 460 });                    // slice tick: the cut piece leaves after "off?" (gap about 2.55-2.95)
     var bl = Math.min(5.95, weh(13) + .12); KM.cue({ t: +bl.toFixed(3), k: 'blip', g: .05, p: -5, x: 400 }); KM.cue({ t: +(bl + .1).toFixed(3), k: 'blip', g: .045, p: -7, x: 400 });   // two-tone fall in the gap after "it" (L2 ends about 5.7; re-timed 12 Dec with voice.at 2.95): 0.12 s after the word, never over it
     KM.cue({ t: +(T.land - SF).toFixed(3), k: 'blip', g: .15, p: 6, x: 330, accent: true });  // droplet: leads the landing, the biggest sound in 0-10 s
     // the reel's ONE turn cue: a rising swell that starts at the lift (13.26 est.) and ends on its landing tone at landing - 70 ms (the biggest sound of the full reel), one soft tick on the Porch dip; nothing after 14.30, nothing in 17.30-17.60 +0.3 s
-    KM.cue({ t: +(T.land2 - SF).toFixed(3), k: 'swell', d: .52, g: .12, x: 230 });
+    KM.cue({ t: +(T.lift - .07).toFixed(3), k: 'move', d: .50, dir: 1, p: .85, g: .13, x: 230 });   // the TURN cue: a short air glide (about 0.5 -> 3.5 kHz) that leads the lift by 70 ms, in the gap after "out.", gone before the landing tone
     KM.cue({ t: +(T.land2 - SF).toFixed(3), k: 'blip', g: .15, p: 9, x: 200, accent: true });
     KM.cue({ t: +(T.chain[0] - SF).toFixed(3), k: 'tick', g: .045, x: 140 });
-    KM.cue({ t: 18.8, k: 'swell', d: .5, g: .05, x: 420 });   // the tooltip's return: a reverse swell 18.30-18.80 (-22 dB), true silence 18.85-19.20
+    KM.cue({ t: 18.76, k: 'swell', d: .46, g: .05, x: 420 });   // the tooltip's return: a reverse swell 18.30-18.80 (-22 dB), true silence 18.85-19.20
     PK.publish({ bed: { bpm: 100, origin: 0, gain: 0, chords: [[57, 64, 69]] }, mix: { duck: 8 } });
     [].forEach.call(document.querySelectorAll('#st *'), function(e){ if (e.__pk || e.id === 'colon' || e.closest('#ov') || /^(edge|edgeg|edgeL|edgeLg|rimC|rimM|brk|bl|bm|br|rbk|rl|rm|rr|lit0|lit1|lit2|lit3|lit4|flash4|fi|rimG|tether2|tether3|sk0|sk1|sk2|sk3|glow2|cone2|bulb|spill|fspill|desk|led|pairbox|cl0|cl1|cl2|cl3|cl4|fill|cprobe|lhA|lhB|tipc|ruler|rlab|rdummy)$/.test(e.id)) KM.mark(e, 'self', 'sound plan: effects only on arrivals and state changes in voice gaps (direction card section 7); this part moves silently under the voice'); });
     window.CALM = { dur: DUR, beats: [[0, T.swap, 'clipped'], [T.swap, T.name, 'stuck'], [T.name, T.add, 'anchor'], [T.add, T.lift, 'fallback'], [T.lift, T.cssH, 'flipped'], [T.cssH, 17.95, 'css']], steps: [[0, T.name], [T.name, T.lift], [T.lift, DUR]],
       moves: [[T.fl, T.fl + .53, 'card flick'], [T.land - .35, T.land + .13, 'tooltip lands'], [T.glide, T.glide + .75, 'pair glides'], [T.add, T.add + .43, 'brace hops'], [T.creep, T.contact, 'pair creeps'], [T.lift, T.land2 + .13, 'the flip'], [T.drift, T.drift + .6, 'proof drift'], [18.10, 19.2, 'loop']] };
   }
-  function seek(t){ t = Math.max(0, Math.min(DUR, t)); live(t); PK.apply(t); if (live.shadow) live.shadow(t); }
+  // fix 2 (captions): the pill is present only while a line is being spoken (empty at 0.00 and at 19.20, empty in the pauses); each word appears on its heard onset (0.14 s, rises 5 px), unspoken words are hidden, not dimmed
+  var CAPG = [], CWD = [];
+  function capLive(t){ for (var gi = 0; gi < CAPG.length; gi++){ var g = CAPG[gi], nx = CAPG[gi + 1], w0 = CWD[g.i0], w1 = CWD[g.i0 + g.n - 1], tEnd = Math.min(w1.e + .25, nx ? CWD[nx.i0].s + .05 : 1e9);
+      var ov = (P(t, w0.s, w0.s + .10) * (1 - P(t, tEnd - .10, tEnd))).toFixed(3); if (g.__o !== ov) { g.__o = ov; g.p.style.opacity = ov; }
+      for (var j = 0; j < g.n; j++){ var w = CWD[g.i0 + j], k = P(t, w.s, w.s + .14), e = 1 - (1 - k) * (1 - k), sp = g.sp[j], key = e.toFixed(3);
+        if (sp.__k !== key) { sp.__k = key; sp.style.opacity = key; sp.style.top = ((1 - e) * 5).toFixed(2) + 'px'; }
+        if (g.i0 + j === 6 && t >= T.offH) sp.style.color = CORAL; } } }
+  function seek(t){ t = Math.max(0, Math.min(DUR, t)); live(t); PK.apply(t); if (live.shadow) live.shadow(t); capLive(t); }
   window.DUR = DUR; window.seek = seek; window.render = seek; window.DURATION = DUR;
   window.setVoice = function(v){ if (v && v.words && v.words.length) build(v.words); };
   var go = function(){ build(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; };
