@@ -1,3 +1,7 @@
-# Progress log, first account (one line per milestone, newest last)
-- 12 Dec 2026, builder (web 68-enterkey, client request #1, Mon 14 Dec 14:00): topic enterkeyhint="search" GO from the owner chat; script CLEAR with 2 changes, timed on the real voice (Voice check runs 48918962235, 48919329924; 43 words, plan 17 s).
-- 12 Dec 2026, builder (web 68-enterkey): keyboard scene built on the look kit (scripts/explainer/68-enterkey.html), PK_PROBLEMS empty; 5 full-size stills pushed on claude/web-enterkey-stills (review/web/68-enterkey-stills/); no draft dispatched, waiting for the owner chat's check.
+# First-account progress log (web + scheduled tasks)
+One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next step>".
+
+2026-12-12 07:40 IST | web | client: web moves to the first account; tech + Turns Out stay on the other account | start the Mon 14 web builder; 67-faq waits on the client
+2026-12-12 07:55 IST | owner chat | hand-over to session_01AYvWRheNKoGKoVAMxaZbj2; 7 scheduled tasks re-bound; probes re-pointed | Mon 14 web reel (enterkeyhint) continues
+2026-12-12 10:10 IST | web 68-enterkey (builder) | topic GO, script CLEAR with 2 changes and timed on the real voice (runs 48918962235, 48919329924), keyboard scene built on the look kit, round-1 stills sent and graded about 6.5/10 | round-2 stills with the 10-point fix list to the owner chat, then ONE draft only after its go
+2026-12-12 10:50 IST | web 68-enterkey (builder) | owner chat GO for the ONE draft after round 3; one plain card shadow folded in; scene branch merged with main | npm run check, push, dispatch draft #1, draft-check flow
