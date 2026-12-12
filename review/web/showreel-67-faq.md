@@ -121,3 +121,9 @@ GRADE beside Ref 42 (= 9): 8.5/10. Detailing PASS (bevelled sand rows, code pill
 CALM: WAIVED, the mean only (line 3 for why; not a precedent). Not too wiggly: the reference meter puts it inside Ref 42 / Ref 43's motion budget; dropping the pool crossfade or the proof tap would cost a locked point for a number.
 FLICKER (ground rule 9): 9.0-9.4 s FIX (same cause as Animation). 6.83 s and 15.10 s SKIP: the hand drops away after a tap in 2-3 frames and reads as a follow-through at speed, no ghost. 11.00-11.07 s SKIP: the last fold finishing under "Change my size?". 9.9 / 10.4 / 10.6-10.7 / 11.6 s SKIP (scores under 20, row lifts).
 FIX LIST (one change): route every "faq" tag so its path never crosses text: from the code pill's right end it rises into the strip above the first row, then drops straight down the tag column (right of the question text, the column the tags land in), lowest row first so no tag passes a landed one; keep timing (0.3 s apart, 0.6 s each), press and react on landing. Check 8.9-9.6 s frame by frame at 30 fps locally (no text under any tag, FLICKER under 10 there) and LOCKED 8 of 8 before the ONE render; no fifth CI draft needed unless the owner chat wants one.
+
+## New grader ruling applied (builder, 12 Dec)
+- CALM mean: the WAIVED line (line 3) names CALM; the Draft gate reads that line, so no config change is needed.
+- ONE change: the faq tags no longer fly diagonally across the first rows' text: each tag now starts just under the code pill's right end, to the right of every row's text (rows end at x 278 css, answers at 270), and runs straight down the tag column, lowest visible row first, same timing (SC.deal accelerating gaps, 12 + 6 frame flight; no arc). Checked locally at 9.1-10.1 s: look-gate reports no tag flying over text. LOCKED 8 of 8 hold (nothing flying passes over text; labels 18 css px+).
+- SKIP (grader): flickers at 6.83 s, 15.10 s, 11.0 s.
+

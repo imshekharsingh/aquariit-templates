@@ -1976,9 +1976,9 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     var ts = SC.cues(3, A.tg0, { g0: 18, g1: 14 }), order = [2, 1, 0], land = [];
     order.forEach(function(r, k){ land[r] = ts[k] + .4; });
     land[WANT] = A.now + .75;
-    var fromOf = function(r, at){ layout(at); var b = $('tgw' + r).getBoundingClientRect(), c0 = $('code').getBoundingClientRect(); return { x: (c0.right - 30 - (b.left + b.width / 2)) * 2, y: (c0.top + c0.height / 2 - (b.top + b.height / 2)) * 2 }; };
-    order.forEach(function(r, k){ SC.deal([$('tgw' + r)], ts[k], { times: [ts[k]], from: fromOf(r, land[r] - .02), lift: 90, fly: 12, settle: 6 }); });
-    SC.deal([$('tgw' + WANT)], land[WANT] - .4, { times: [land[WANT] - .4], from: fromOf(WANT, land[WANT] + .02), lift: 90, fly: 12, settle: 6 });
+    var fromOf = function(r, at){ layout(at); var b = $('tgw' + r).getBoundingClientRect(), c0 = $('code').getBoundingClientRect(); return { x: (c0.right + 22 - (b.left + b.width / 2)) * 2, y: (c0.bottom + 4 - (b.top + b.height / 2)) * 2 }; };   // the tag leaves the code pill's right end just under the pill, in the text-free strip, and runs down the tag column (no text there: rows end at x 278, answers at 270)
+    order.forEach(function(r, k){ SC.deal([$('tgw' + r)], ts[k], { times: [ts[k]], from: fromOf(r, land[r] - .02), lift: 0, fly: 12, settle: 6 }); });
+    SC.deal([$('tgw' + WANT)], land[WANT] - .4, { times: [land[WANT] - .4], from: fromOf(WANT, land[WANT] + .02), lift: 0, fly: 12, settle: 6 });
     A.tags = land; [0, 1, 2, WANT].forEach(function(r){ SC.press($('q' + r), land[r], { dip: 4 }); PL.arrive($('tgw' + r), land[r], { color: ACC, id: 'tag' + r }); PA.react($('q' + r), land[r], { cause: land[r], amp: .03, flash: .14, id: 'q' + r + 'l' }); });
     TAPS.forEach(function(q){ if (q.t > 0 && q.t < DUR) PA.react($('q' + q.i), q.t, { cause: q.t, amp: .03, flash: .12, id: 'q' + q.i }); });
     PULSE.forEach(function(p){ PA.react($('q' + p.b), p.t1, { cause: p.t1, amp: .03, flash: .14, id: 'q' + p.b + 'p' }); });
