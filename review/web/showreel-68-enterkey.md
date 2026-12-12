@@ -47,3 +47,8 @@ TIMING (Voice check runs 48918962235, 48919329924, 48930836212, speed 1.0, alone
 4 | 5 | 1.58 | 3.16 | search
 5 | 7 | 2.12 | 3.30 | box (heard whole on 2 of 2 runs)
 SCRIPT: TIMED 12 Dec 36 words, plan 14.1 s of speech, 2.55 w/s; pauses 1.2 / 1.2 / 1.2 / 1.6 (payoff after "search": the tap and the rows); last word about 1.4 s before the end (dur 15.7); protected: return, search, box
+
+## SCRIPT v4 (owner chat CLEAR 12 Dec, after draft #4 PACE: line 4 as a 5-word line read 5.81 w/s)
+SCRIPT: Why does your search key still say return? / Your phone doesn't know this box is for search. / Add enterkeyhint equals search to the input. / Now the key says search, not return. / Save this for your next search box.
+TIMING (Voice check run 48931892329 for lines 4-5; lines 1-3 from runs 48918962235 and 48919329924; speed 1.0, alone): 4 | 7 | 2.28 s | 3.07 w/s | return; 5 | 7 | 2.14 s | 3.27 w/s | box (heard whole)
+SCRIPT: TIMED 12 Dec 37 words, plan 14.3 s of speech, 2.6 w/s; pauses 1.1 / 1.1 / 1.1 / 1.5 (payoff after "return": the tap and the rows); voice.at [0.2, 3.1, 6.3, 9.3, 12.45], dur 15.5; protected: return, search, box
