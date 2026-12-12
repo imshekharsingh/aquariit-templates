@@ -142,3 +142,9 @@ FAIL / RISK, each booked:
 Re-checked on my own full-size stills (10.35, 11.5, 13.3, 13.6, 13.95, 14.2, 15.3, 16.4, 17.4, 19.15, plus 12.77-12.93, 17.97-18.07, 18.5-18.7): the 10 s grader's empty band under the window is gone (code card on screen from frame 0; the area under the caption pill is the only empty part, 18 %); arrow nub centre and the tether meet the socket in every frame, also after the flip (left socket); landing at 13.6 (sim) reads: mint edge, burst ring, tooltip over the card to its left, "Flipped."; 19.15 matches frame 0 (cut ghost, row moving right).
 GATE: NOT READY (preflight FAIL, no real-voice draft yet). No PREFLIGHT-ALL line written (the scene will change, the fingerprint would be stale).
 LOCKED: 18 of 18 hold on the simulated voice (only config text and calm were edited; 12 and 18 depend on real pins: re-check after the Scriptwriter's pin change).
+
+## CRITIC, full reel stills round (stage 7, 12 Dec; grader, built nothing in this reel)
+Full grade: review/web/showreel-70-anchor-flip.grade.md, section "GRADE, full reel stills round (12 Dec)". CLIENT NOTES: 0 of 0 hold.
+DRAFT REVIEW (stills): FIX (13 items), gut 7.5/10 beside Ref 42 = 9; PREMIUM 7.5/7/7.5, COMPOSITION 7.5. CRITIC: NOT READY.
+HAND-OFF (Critic -> Motion designer, Art director, Scriptwriter, Sound designer, 12 Dec): one fix list of 13 in the grade file (halo, captions, range after 10 s, edge-on turn, flicker, alive, pins, loop seam, ruler label, text-clear, downgrade double, pool dome, loop swell); apply once, re-check the locked list, then a real-voice draft.
+LOCKED: 15 of 18 hold (16 loop-seam empty band, 17 ruler label not visible at its strike, 18 caption pill not at its seek(0) state at 19.20).
