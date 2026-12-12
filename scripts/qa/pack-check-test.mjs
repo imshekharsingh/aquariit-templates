@@ -17,7 +17,7 @@ const f = `review/web/${name}.direction.md`; mkdirSync('review/web', { recursive
 const earJson = `review/web/${name}.ear.json`;
 try {
   writeFileSync(f, '1. Hook: x | Why: y\nPack: ref-42\n');
-  writeFileSync(earJson, JSON.stringify({ stereo: { mono: true }, sync: { median_ms: -75 }, masking: { checked: true, effects_inside_windows: [] }, fold: { effects_sure: 10, in_gaps: 7 } }));
+  writeFileSync(earJson, JSON.stringify({ stereo: { mono: true }, sync: { median_ms: -75 }, masking: { checked: true, effects_inside_windows: [] }, fold: { effects_sure: 10, in_gaps: 2 } }));
   writeFileSync(`review/web/${name}.measure.json`, JSON.stringify({ landing_overshoot_pct: 1.4, settle_s: 0.3, stagger_ms_min: 40 }));
   const r = packReport('web', name, { ear: earJson });
   const txt = r.lines.join('\n');
