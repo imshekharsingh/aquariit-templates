@@ -33,3 +33,23 @@ RUNNER-UPS:
 - 3. `inert` on the page behind a popup : Tab focus dot jumps behind the dim layer (bug), then stays inside once `<main inert>` is set (topic-bank W27-2, backup). Risk: focus is faint on a phone, close to showreel-66-focus and 13-popup.
 
 SCOUT: DONE 12 Dec. Chosen: anchor-flip. Open issue for the owner chat: MDN and web.dev were not reachable (network), so the MDN page and the Baseline label are unconfirmed; spec source and BCD are read.
+
+## LOCKED (started by the Art director, 12 Dec; every later stage re-checks all of them)
+1. Plum ground #221a2e -> #0b0910 with a lit pool that follows the hero; never flat grey; hue 41+ deg from the last web reels (264 vs 220/223).
+2. Palette: lead mint #5ff2b0, support apricot #f4b97a, alert coral #ff6a5c, the rest neutral plum steps; HARMONY passes without a waiver.
+3. Warm key from the top left (#ffd9a8), cool rim on the right (#a8c8ff); the desk lamp is the key glow and the support colour's home in every beat.
+4. The hero is the PAIR (Desk lamp card + its tooltip), 45-80 % of the width, with the drawn details listed in the direction card section 1.
+5. Frame 0: the tooltip is already clipped at the window edge and the row is already moving.
+6. The one colour moment: mint arrives on "anchor" and nowhere before it (except the LED dot); coral leaves when the tooltip lands.
+7. The tooltip TRAVELS into the anchor socket (0.35 s, 1.5 % overshoot, 0.13 s settle), then moves WITH its card on "stays".
+8. The old group leaves as the next arrives (2.70, 6.25, 7.60 s); selection 0.3-0.6 s before each change; one travel + landing per beat.
+9. Code is typed on its spoken words and the changed line lights within 0.1 s.
+10. Effects never over a word; sound leads its picture by 60-90 ms; true silence 9.37-10.00 s.
+11. The Kit block pieces stay ON (ground rule 8).
+LOCKED: 11 of 11 hold (checked against review/web/showreel-70-anchor-flip.direction.md and the style frame, 12 Dec).
+
+## ART DIRECTOR (stage 3, 12 Dec, first 10 s only)
+Note: the review file has no `SCRIPT: TIMED` line; this stage worked from the Scriptwriter's REAL-VOICE REVISION windows in the .script.md (L2's new text is not re-timed). Producer to note.
+Card: review/web/showreel-70-anchor-flip.direction.md. Style frame: showreel-70-anchor-flip.style.png (9.10 s), side by side at 360 px: showreel-70-anchor-flip.hero.png.
+STYLE FRAME: 8/10 (round 2 of 2), HARMONY PASS (H4 0.78, H5 0.028, H6 0.51).
+LOOK: NOT APPROVED: 8/10 beside Ref 42 (= 9). Missing: the lamp's inner world is too small and quiet next to Ref 42's planet (target lamp 45 % of the card height, light spill on the window floor); the pool reads only at the window rim (raise to 20 %); code card + caption stack below the window crowds the 8.8 s still.
