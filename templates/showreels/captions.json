@@ -5670,5 +5670,51 @@
    "wordsPerS": 2.5
   },
   "hidden": true
+ },
+ "showreel-68-enterkey": {
+  "channel": "web",
+  "postOn": "2026-12-13",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "Why does your search key still say return? 👆 The keyboard cannot tell that this box is for searching, so it shows a plain return key.\n\nThe fix is one attribute on the input: enterkeyhint=\"search\". Now the Enter key says search (some phones show a magnifier icon instead of the word), and one tap sends the search. The browser and the keyboard decide the exact look, so test it on your own phone.\n\nAdd it to any text input or textarea: <input type=\"text\" enterkeyhint=\"search\">. MDN lists it as widely available across browsers since November 2021.\n\nSave it for your next search box, or send it to whoever builds your forms.",
+  "aiLabel": false,
+  "about": "Why does your search key still say return? The phone does not know the box is for search; add enterkeyhint=\"search\" to the input and the Enter key says search.",
+  "concept": "one sand keyboard in a slate frame: the Enter key says return in a search box (terracotta), a blue attribute chip lands on the input, the key turns into the blue search key and one tap sends two result rows (floor 65-lazy-v3, ref 42/43 colour and flow)",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does it say",
+    "return?"
+   ],
+   "t": 2.4
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#uidesign",
+   "#frontenddev"
+  ],
+  "keywords": [
+   "enterkeyhint search",
+   "enter key says return",
+   "mobile keyboard enter key",
+   "HTML input attributes",
+   "search box keyboard",
+   "HTML tips",
+   "UI design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a sand keyboard whose Enter key says return in a search box, then search",
+   "hookType": "question",
+   "lengthS": 15.6,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  }
  }
 }

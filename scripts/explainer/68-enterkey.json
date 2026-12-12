@@ -1,0 +1,126 @@
+{
+ "name": "showreel-68-enterkey",
+ "seek": "scripts/explainer/68-enterkey.html",
+ "style": "A search box on a phone: its Enter key says \"return\"; one attribute, enterkeyhint=\"search\", turns it into the search key.",
+ "dur": 15.6,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, not return. Save this for your next search box.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 1,
+  "at": [
+   0.2,
+   3.02,
+   6.14,
+   9.22,
+   12.57
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    356,
+    510,
+    770
+   ],
+   "subject": [
+    350,
+    668,
+    482,
+    758
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "return"
+   },
+   "after": {
+    "say": "search"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why does your search key still say return? 👆 The keyboard cannot tell that this box is for searching, so it shows a plain return key.\n\nThe fix is one attribute on the input: enterkeyhint=\"search\". Now the Enter key says search (some phones show a magnifier icon instead of the word), and one tap sends the search. The browser and the keyboard decide the exact look, so test it on your own phone.\n\nAdd it to any text input or textarea: <input type=\"text\" enterkeyhint=\"search\">. MDN lists it as widely available across browsers since November 2021.\n\nSave it for your next search box, or send it to whoever builds your forms.",
+ "keywords": [
+  "enterkeyhint search",
+  "enter key says return",
+  "mobile keyboard enter key",
+  "HTML input attributes",
+  "search box keyboard",
+  "HTML tips",
+  "UI design"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#html",
+  "#webdev",
+  "#uidesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint",
+   "note": "MDN enterkeyhint (read 12 Dec 2026): a global attribute that defines what action label (or icon) to present for the enter key on virtual keyboards; values enter, done, go, next, previous, search, send; without it the user agent may pick a label from inputmode, type or pattern; the example label depends on user agent and language; Baseline widely available, across browsers since November 2021"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 15.6,
+  "beats": [
+   [
+    0,
+    6.039999999999999,
+    "return key"
+   ],
+   [
+    6.039999999999999,
+    11.12659,
+    "one attribute, one push"
+   ],
+   [
+    11.12659,
+    15.6,
+    "tap sends"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.039999999999999
+   ],
+   [
+    6.039999999999999,
+    15.6
+   ]
+  ],
+  "moves": [
+   [
+    3.76145,
+    4.11145,
+    "badge"
+   ],
+   [
+    6.339999999999999,
+    12.97659,
+    "attribute types and lands, push on the key, tap, pull, rows (one run, counted as one move)"
+   ]
+  ]
+ }
+}

@@ -3,7 +3,7 @@ name: studio-motion-designer
 description: 'Studio stage 4 (Motion designer). Use when building or fixing a reel''s scene: entrances, camera, "alive" motion during holds, live captions, the 3 s OPENING clip, stills and detail stills. Maps every motion target to scripts/kit/premium.js. Our own skill, built from our kit and measurements.'
 ---
 
-# Motion designer, skill v3 (11 Dec 2026)
+# Motion designer, skill v6 (12 Dec 2026)
 
 You are the Motion designer of the studio (design/studio/README.md). You turn the Art director's card and the Scriptwriter's timing table
 into a scene that is alive from frame 0 to the loop. Motion is judged in motion (ground rule 3): no stills-only sign-off.
@@ -64,6 +64,7 @@ Do: call `PA.alive` for every object in anchors() after `PK.reset`; read `window
 Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this stage that the scorecard allows adds `PK.caption(el, words, timing)` to the kit with these numbers (premium-kit "Missing something? Add it to the kit").
 
 ## Do, in order
+0. **Start from the kit (12 Dec 2026)**: build the scene from the pieces and the ShotCraft recipe the card's Kit block names (`Kit PL:`, `Kit SC:`; design/direction.md "Kit block"); the starter already loads PL and SC. A piece you cannot use goes back to the Art director with its reason, never dropped silently.
 1. Build on the preset; register entrances in `anchors()` (`PK.reset` first, `PK.publish` last, `PK.apply(t)` at the end of `seek`).
 2. **OPENING** (ground rule 3): a 3 s clip where the hero builds itself part by part from frame 0 and the problem reads by 1 s; sheet
    review/<ch>/<name>.opening.jpg at 8 fps, phone size, beside the reference. Wait for OPENING: APPROVED before the full reel.
@@ -92,6 +93,8 @@ FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast",
 (10 Dec tech tick, render 2); a caption that appears as a block.
 
 ## Changelog
+- v6 12 Dec 2026: build from the card's Kit block (PL pieces + the ShotCraft recipe picked at the direction stage); kit fixes (ground, rings, shadow, travel {x,y}) merged.
+- v7 12 Dec 2026: a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. (client, 12 Dec: "Always introduce improvements, if needs a fix apply it, then introduce it again. Even we need to rework a draft altogether."; ground rule 8).
 - v5 11 Dec 2026: ShotCraft recipes (13, scripts/kit/shotcraft.js), three proven by before/after.
 - v4 11 Dec 2026 (studio daily): fade every looping idle move to 0 at its wrap (u = t mod period; strength x smoothstep(min(u, period - u) / 0.3)), never a bare modulo (a kit `PA.loop` is queued: tilt draft 4 jumped at the wrap, bar 83); no idle scale or sway on a parent in a close-up of its child; tech scene changes are moves, never fades (T3b; HDMI tag cross-fades); draw the hero's detail as it arrives (anchor G5); figures walk with alternating legs (bar 84). HOLD LIFE calibration now runs in npm run check (bar 82).
 - v3 11 Dec 2026: ALIVE DEFAULTS (D1-D4, `PA.*`, scripts/kit/alive.js), bar points 79-81, the alive checks (scripts/qa/alive.py), from the client note "the detailing is an initial miss" and the popcorn draft that passed every check.

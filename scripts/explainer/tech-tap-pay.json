@@ -45,8 +45,8 @@
    "to": 3.0
   },
   "subs": [
-   0.82,
-   0.92
+   0.745,
+   0.82
   ],
   "flicker_ok": [
    [
@@ -60,7 +60,7 @@
     "the dive to the chip (pushThrough, declared; one continuous zoom from the card to its chip)"
    ],
    [
-    10.3,
+    10.0,
     12.1,
     "the camera follows the code to the bank (matchMove, declared)"
    ],
@@ -94,7 +94,29 @@
    "support": "#c99a4a",
    "key": "#ecb874",
    "ink": "#f1eee8"
-  }
+  },
+  "textclear_ok": [
+   [
+    1.75,
+    7.0,
+    "owner chat 12 Dec 2026: printing on the card / keypad is part of the object (ruling 8a)"
+   ],
+   [
+    14.0,
+    15.0,
+    "owner chat 12 Dec 2026: printing on the card / keypad is part of the object (ruling 8a)"
+   ],
+   [
+    10.75,
+    11.25,
+    "owner chat 12 Dec 2026: the terminal keypad '0' printing at a new time in the whip (ruling 8a); no caption or headline covered"
+   ],
+   [
+    16.25,
+    16.75,
+    "owner chat 12 Dec 2026: the copy pill falling over the bank, a 0.5 s motion; no caption or headline covered"
+   ]
+  ]
  },
  "caption": "Your card has no battery, yet one tap pays. Here's what happens in that second. 💳\n\n1. The card reader sends out a radio field. A copper antenna wound inside your card catches it, and that's enough power to wake the chip.\n2. The chip answers with a one-time code (a cryptogram) made for this payment only.\n3. Your bank checks that code and approves the payment.\n4. A copied code is useless: the chip makes a new one every time, and a code never works twice.\n\nSource: EMVCo, EMV Contactless Chip and \"What is EMV Chip?\" (a one-time security code for each transaction that cannot be reused); ISO/IEC 14443 (contactless cards are powered by the reader's field). Read 11 Dec 2026. The card, the terminal and the bank are drawn by us; Lumen is an invented bank.\n\nDid you know your card has no battery? 👇 Send this to the friend who still won't tap.",
  "keywords": [
