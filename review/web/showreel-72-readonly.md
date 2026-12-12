@@ -20,6 +20,7 @@ TIMING (Voice check run 48983430733, speed 1.0, alone; "readonly" is heard as "r
 3 | 7 | 2.66 | 2.63
 4 | 9 | 2.55 | 3.53
 5 | 7 | 2.14 | 3.27
+SCRIPT: TIMED 12 Dec 41 words, plan 17.0 s, 2.4 w/s; last word about 1.4 s before the end (dur 17.0); protected: disabled, readonly, locked
 voice.at 0.2 / 3.29 / 6.92 / 10.13 / 13.64 (pauses estimated from 71's draft: pause is about the at-step minus the alone time plus 0.5 s), dur 17.0 s
 
 ## CLIENT
