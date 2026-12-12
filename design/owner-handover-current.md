@@ -3,7 +3,7 @@
 Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Fri 11 Dec 2026, 18:30 IST** (owner chat session_01AYvWRiASLFdSbGuS8VLBZk, took over at 17:57 from session_01AYvWRhykdyMDYDGccKVe5a, now archived). Earlier: 18:00 by session_01AYvWRhykdyMDYDGccKVe5a, 16:00 by session_01AYvWRk3RDU1x72TdjxFB4z.
 
 ## 000. OWNERSHIP CHANGE (client, Sat 12 Dec 07:40 IST): WEB moves to the FIRST account
-- FIRST ACCOUNT (owner chat session_01AYvWRiASLFdSbGuS8VLBZk) runs ALL WEB reels (@webin20sec) from now on: 67-faq, the Mon 14 web request (app request #1), 51-fieldsize, 52-threefixes and every new web reel. It also keeps the scheduled tasks.
+- FIRST ACCOUNT (owner chat session_01AYvWRheNKoGKoVAMxaZbj2 from 12 Dec 07:55 IST; before that session_01AYvWRiASLFdSbGuS8VLBZk) runs ALL WEB reels (@webin20sec) from now on: 67-faq, the Mon 14 web request (app request #1), 51-fieldsize, 52-threefixes and every new web reel. It also keeps the scheduled tasks.
 - OTHER ACCOUNT runs TECH (@techin20sec) and TURNS OUT (@itturns.out) only. Stop and archive any web builder you have; don't start web builders, and don't touch scripts/explainer/* web scenes or review/web/*. Log in design/progress-other-account.md as before. The first account logs web progress in design/progress-first-account.md.
 - Shared tooling (kit, gates, app) is open to both accounts, one NEW claude/ branch per change; say in your progress log when you change shared tooling.
 
