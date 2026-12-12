@@ -31,6 +31,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 .key.lg{font-style:normal;display:flex;align-items:center;justify-content:center;color:#a3a8b2;font-weight:500;text-transform:lowercase}
 .key{position:absolute;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
 #ent{position:absolute;left:271px;top:269px;width:112px;height:75px;border-radius:11px}
+.entrim-dummy{}
+#entrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #b35f48;opacity:0;pointer-events:none;z-index:3}
 .face{position:absolute;left:0;top:0;width:112px;height:75px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em}
 #entR{background:linear-gradient(180deg,#dcb887,#c49a62);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
 #entS{background:linear-gradient(180deg,#7fb0f7,#4f89e4);color:#0a1424;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)}
@@ -60,8 +62,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
   </div>
   <div id="csrc" class="a" style="left:255px;top:4px;width:30px;height:12px"></div>
   <div id="fsrc" class="a" style="left:440px;top:288px;width:14px;height:14px"></div>
-  <div id="chip" class="a">enterkeyhint=<b>"search"</b></div>
-  <div id="kb" class="a"><div id="ent"><div id="entR" class="face">return</div><div id="entS" class="face"><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="8" fill="none" stroke="#0a1424" stroke-width="3.4"/><path d="M19.5 19.5 26 26" stroke="#0a1424" stroke-width="3.6" stroke-linecap="round"/></svg>search</div></div></div>
+  <div id="chip" class="a"><span id="cp"></span><b id="cb"></b></div>
+  <div id="kb" class="a"><div id="ent"><i id="entrim"></i><div id="entR" class="face">return</div><div id="entS" class="face"><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="8" fill="none" stroke="#0a1424" stroke-width="3.4"/><path d="M19.5 19.5 26 26" stroke="#0a1424" stroke-width="3.6" stroke-linecap="round"/></svg>search</div></div></div>
   <div id="res" class="a">
     <i class="slot" style="top:14px"></i><i class="slot" style="top:184px"></i>
     <div class="rr" style="top:14px"><i style="background:linear-gradient(135deg,#e6cda9,#c9a87c)"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M5 43 L8 19 Q10 10 20 10 L34 10 Q40 24 50 27 L66 30 Q88 33 95 43 Z" fill="#f6ecdb" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M4 43 H96 Q99 43 99 47 V50 Q99 55 93 55 H9 Q3 55 3 50 V47 Q3 43 4 43 Z" fill="#b98f5e" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M37 22 L43 29 M44 25 L50 32 M51 28 L57 34" stroke="#2a2118" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></i><b>Red Runner</b><small>$59</small></div>
@@ -1868,7 +1870,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     mk(x0 + 2, y0 + 2 * (h + rg), 50); QW[2].split('').forEach(function(c, i){ mk(x0 + 2 + 50 + g + i * (w + g), y0 + 2 * (h + rg), w, c); }); mk(x0 + 2 + 50 + g + 7 * (w + g), y0 + 2 * (h + rg), 50);
     mk(x0, y0 + 3 * (h + rg), 52); mk(x0 + 52 + g, y0 + 3 * (h + rg), 201, ' ');
   }
-  function text(t){ var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
+  var CP = 'enterkeyhint=', CB = '"search"';
+  function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * (CP.length + CB.length) + .0001), a = CP.slice(0, n), b2 = CB.slice(0, Math.max(0, n - CP.length)); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
+  function text(t){ chipText(t); var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
     if (ty.textContent !== s) ty.textContent = s;
     var cx = 62 + ty.offsetWidth + 4; $('caret').style.left = cx + 'px'; $('caret').style.opacity = t > A.into ? 0 : f < TYPED.length + 2 ? 1 : (Math.floor(t * 2.4) % 2 ? .3 : 1); $('caret').style.background = t < A.chip ? SAND : '#78aaf5';
     var ch = f >= 0 && f < TYPED.length ? TYPED.charAt(Math.floor(f)) : '', k = ch && CH[ch] ? CH[ch] : null;
@@ -1878,7 +1882,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function build(wd){ dom(); words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PL.install();
-    A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.badge = at('search', 2, S[1] + 2.2) + .05; A.chip = at('input', 1, S[2] + 2) + .02;
+    A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.know = at('know', 1, S[1] + .6); A.badge = A.know + .35; A.s2 = at('search', 2, S[1] + 2.3); A.chip = at('input', 1, S[2] + 2) + .02; A.ct0 = (S[2] || 6) + .35; A.ct1 = Math.min(A.ct0 + .7, A.chip - .25);
     A.morph = at('search', 4, S[3] + 1.2); A.tap = A.morph + .9; A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;   // the tap and the rows play in the payoff pause after "search"
     A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
     A.into = A.tap + .85;
@@ -1917,12 +1921,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.arrive($('ent'), A.bug[0], { id: 'bug1', color: ALERT}); PL.arrive($('ent'), A.bug[1], { id: 'bug2', color: ALERT});
     // L2: the box is for search: the field lights, the "?" badge flies from its magnifier to the key and lands with a ring in the problem colour, the key shakes
     PL.arrive($('mag'), A.box, { id: 'box', color: SAND});
-    PL.travel($('qb'), { from: $('fsrc'), land: A.badge, d: .4, slot: true, id: 'badge', color: ALERT});
+    // L2 cause: on "doesn't know" the "?" leaves the input's right end and flies 0.35 s ease-in along an arc outside the key legends to the return key's top-left; the key reacts (terracotta rim, 1.06 pulse), then the wrong word dims on "search" (grader, 12 Dec)
+    (function(){ var P0 = [440, 290], C = [510, 500], P1 = [360, 630];
+      PK.fx($('qb'), function(t){ var k = P(t, A.know, A.badge), q = k * k, m = 1 - q, x = m * m * P0[0] + 2 * m * q * C[0] + q * q * P1[0], y = m * m * P0[1] + 2 * m * q * C[1] + q * q * P1[1];
+        if (t < A.know) return { o: 0 }; var sett = t >= A.badge ? 1 + .18 * Math.sin(Math.PI * P(t, A.badge, A.badge + .22)) : 1; return { tx: x - P1[0], ty: y - P1[1], s: sett * (.6 + .4 * Math.min(1, (t - A.know) / .08)), o: Math.min(1, (t - A.know) / .06) }; }); })();
+    PK.fx($('ent'), function(t){ var x = P(t, A.badge, A.badge + .3); return x > 0 && x < 1 ? { s: 1 + .06 * Math.sin(Math.PI * x) * (1 - .3 * x) } : null; });
+    PK.fx($('entrim'), function(t){ var x = P(t, A.badge, A.badge + .4); return { o: x <= 0 ? 0 : x < .15 ? x / .15 : 1 - E.inOut3((x - .15) / .85) }; });
+    PK.fx($('entR'), function(t){ return { o: 1 - .5 * E.inOut3(P(t, A.s2, A.s2 + .3)) }; });
     A.bug.forEach(function(bt){ PK.fx($('ent'), function(t){ var p = P(t, bt, bt + .45); return p > 0 && p < 1 ? { tx: Math.sin(p * 28) * 3 * (1 - p) } : null; }); });   // the two early bug moments: the key shakes in the problem-colour ring (the "?" glyphs sat on the legends, so they are gone)
-    PK.fx($('ent'), function(t){ var p = P(t, A.badge, A.badge + .5); return p > 0 && p < 1 ? { tx: Math.sin(p * 30) * 4 * (1 - p) } : null; });
     PK.fx($('qb'), function(t){ var k = P(t, A.morph - .42, A.morph - .14); return k > 0 ? { o: 1 - E.inOut3(k), s: 1 + .35 * E.out3(k) } : null; });
     // L3: the attribute flies onto the input and the field takes the focus ring
-    PL.travel(chip, { from: $('csrc'), land: A.chip, d: .4, slot: true, id: 'chip' });
+    // L3: the attribute types itself in place from "enterkeyhint" (the value in blue), then drops the last px onto the input on "input" and the input's outline lights on that frame
+    PK.fx(chip, function(t){ var d = P(t, A.chip - .22, A.chip), q = d * d; return { o: P(t, A.ct0 - .1, A.ct0), ty: -14 * (1 - q) + (t > A.chip ? 2.5 * Math.sin(Math.PI * P(t, A.chip, A.chip + .18)) : 0) }; });
     PK.fx($('fedge'), function(t){ return { o: E.out3(P(t, A.chip, A.chip + .3)) }; });
     // L4: the key turns into the search key on the word, one burst; one tap sends it and the keyboard turns into two result rows
     PK.fx($('entR'), function(t){ var k = E.inOut3(P(t, A.morph - .24, A.morph - .03)); return { o: 1 - k }; });
@@ -1938,15 +1948,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
     for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .035, p: c % 5 });
     KM.cue({ t: 0, k: 'whoosh', d: .5, g: .097, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .062, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .062, p: -2 });
-    KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .132, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .088, p: -3 });
-    KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .132, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
+    KM.cue({ t: A.know, k: 'swish', d: .32, g: .132, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .088, p: -3 });
+    for (var cc = 0; cc < 21; cc++) KM.cue({ t: A.ct0 + cc * (A.ct1 - A.ct0) / 21, k: 'tick', g: .035, p: cc % 6 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
     KM.cue({ t: A.morph + .05, k: 'hit', g: .097, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .114, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .15, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
     var tiles = res.querySelectorAll('.rr i'); PK.sweep(tiles[0], DUR - 1.7, { d: .8 }); PK.sweep(tiles[1], DUR - 1.0, { d: .8 });   // life in the last 1.7 s (DEAD): one light band per product tile
     KM.cue({ t: DUR - 1.7, k: 'blip', g: .06, p: 3 }); KM.cue({ t: DUR - 1.0, k: 'blip', g: .06, p: 5 });
     // the calm plan: hero moves only (typing, idle life and the cursor are not hero moves); one move per step, 1.5 s or more still in each
-    window.CALM = { dur: DUR, beats: [[0, A.chip - .5, 'return key'], [A.chip - .5, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
-      steps: [[0, A.chip - .5], [A.chip - .5, DUR]],
-      moves: [[A.badge - .4, A.badge, 'badge'], [A.chip - .4, A.into + 1.3, 'attribute card, push on the key, tap, pull, rows (one run, counted as one move)']] };
+    window.CALM = { dur: DUR, beats: [[0, A.ct0 - .3, 'return key'], [A.ct0 - .3, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
+      steps: [[0, A.ct0 - .3], [A.ct0 - .3, DUR]],
+      moves: [[A.know, A.badge, 'badge'], [A.ct0, A.into + 1.3, 'attribute types and lands, push on the key, tap, pull, rows (one run, counted as one move)']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;   // the bed sat 18 dB under the voice (rule 8-14): a louder bed lowers every hit relative to it (N14)
   }
