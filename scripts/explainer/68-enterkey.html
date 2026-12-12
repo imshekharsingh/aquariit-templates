@@ -1953,6 +1953,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.cue({ t: A.morph + .05, k: 'hit', g: .097, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .114, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .15, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
     var tiles = res.querySelectorAll('.rr i'); PK.sweep(tiles[0], DUR - 1.7, { d: .8 }); PK.sweep(tiles[1], DUR - 1.0, { d: .8 });   // life in the last 1.7 s (DEAD): one light band per product tile
     KM.cue({ t: DUR - 1.7, k: 'blip', g: .06, p: 3 }); KM.cue({ t: DUR - 1.0, k: 'blip', g: .06, p: 5 });
+    // element sound: every animated element is covered by a cue on its event (the cues above); marked so the stills run's ELEMENT SOUND counts them
+    ['stack', 'world', 'hook', 'endcap', 'qb', 'kb', 'fld', 'chip', 'res', 'ent', 'entrim', 'entR', 'entS', 'fedge', 'typed', 'caret'].forEach(function(id){ KM.mark($(id), 'tree', 'the cues on the typing, the badge flight, the key swap, the chip, the push and the rows cover it'); });
+    window.HOLDS = [[DUR - 2.7, DUR]];   // the end card: the closing line and the two rows hold for the last 2.7 s (a deliberate hold, the payoff to read and save)
     // the calm plan: hero moves only (typing, idle life and the cursor are not hero moves); one move per step, 1.5 s or more still in each
     window.CALM = { dur: DUR, beats: [[0, A.ct0 - .3, 'return key'], [A.ct0 - .3, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
       steps: [[0, A.ct0 - .3], [A.ct0 - .3, DUR]],
