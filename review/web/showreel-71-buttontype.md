@@ -44,7 +44,7 @@ CLIENT NOTES: 0 of 0 hold (draft #2)
 10. Facts: PASS: MDN <button> (page read 12 Dec 2026): type="submit" is the default for a button associated with a form; type="button" has no default behavior; source in the config; the reel never says the page reloads, only that the form is sent
 11. Post data: PASS: captions.json entry showreel-71-buttontype, channel web, postOn 2026-12-13, postAt 14:00, hidden true until Output QA PASS; caption, 5 hashtags and keywords in the config
 12. Review file: PASS: this file, items 1-18 filled, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #2 (run 48987787564, v2, 17.1 s, 1080x1920, R2 v/showreel-71-buttontype.mp4): OUTPUT QA: PASS (24 checks pass, one FLICKER WARN); SOUND GATE: ok -14.0 LUFS, true peak -2.7 dBTP; OWNERCHECK N14 PASS median hit offset -10 ms; N7 PASS 0.48 s; N5 WARN 0.00 (quick reel); three full-size stills checked by the builder (1.5 s hook and card, 8.5 s the type="button" chip over the card with the caption pill, 16.1 s the revealed password, Hide in mint and the two-line end pill): clean, no clipped text, one faint halo ring around the card in the last seconds
 14. Cuts: PASS: FLOW: cuts 0 (declared window.TRANSITIONS: opening zoom, creep, push-in, pull-out, drift)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS = the last 2.7 s end card, a deliberate hold)
 16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 0.7, 6 declared transitions; the card floats 3 px / 1 px all the way, so the picture is always moving); cuts 0, dead runs none, strobes 0
@@ -71,3 +71,5 @@ PREFLIGHT-ALL: PASS 9107ad00 (showreel-71-buttontype, 28 s)
 
 ## DRAFT #3 (run 48986766197, branch claude/web-quick-reel-71-sync): PASS 9107ad00 (draft #2 in the app)
 All gates PASS; N14 median hit offset -10 ms on the draft (was -47 before the 40 ms cue shift; the final read -77 ms on render #1, so about -37 ms expected); PACE pauses 1.14 / 1.16 / 1.16 / 1.46 s; the same FLICKER / N5 / N4 WARNs as draft #2 (explained above). This is the Draft before render #2.
+
+## RENDER #2 (run 48987787564, v2): Output QA PASS, N14 PASS -10 ms. Builder's read of the final (no reviewer, quick reel, client 12 Dec): the only weak spots are the hook's "the" caught mid-rise at 1.5 s and a faint halo ring around the card in the last seconds; nothing blocks posting. captions.json hidden false (postOn 2026-12-13 14:00).
