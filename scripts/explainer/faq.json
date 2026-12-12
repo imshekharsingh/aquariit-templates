@@ -1,7 +1,7 @@
 {
  "name": "showreel-67-faq",
  "seek": "scripts/explainer/faq.html",
- "style": "one connected scene (floor: 65-lazy-v3): a help card with five sand question rows; every answer you open stays open, the list grows past the fold, the wanted question (Can I return it?) slides out and the scroll thumb shrinks; the header becomes <details name=\"faq\">, a blue faq tag flies from it into each row; the stale answers fold, the wanted row slides back; opening one sends a blue pulse up the tags and the last open answer folds; direction card review/web/showreel-67-faq.direction.md",
+ "style": "one connected scene (draft #3, ART DIRECTION PASS 12 Dec): a slate-blue lit ground (terracotta pool while broken, blue from Now); the help card morphs into a phone page that scrolls the wanted question away (line 2) and back into the card; the wanted row 'Can I return it?' is terracotta-lit when lost and blue-lit when found; the header becomes <details name=\"faq\">, blue faq tags are dealt into the rows; the stale answers fold, opening one folds the last; direction card review/web/showreel-67-faq.direction.md",
  "dur": 18.2,
  "fps": 60,
  "blur": 3,
@@ -30,15 +30,15 @@
   "focus": {
    "demo": [
     30,
-    300,
+    302,
     482,
-    718
+    712
    ],
    "subject": [
     30,
-    300,
+    302,
     482,
-    718
+    712
    ],
    "from": 0.3,
    "to": 2
@@ -54,14 +54,14 @@
   },
   "palette": {
    "ground": [
-    "#0a0c11",
-    "#1d232c",
-    "#141820"
+    "#0a0d17",
+    "#151a27",
+    "#111621"
    ],
    "lead": "#5d98f0",
    "support": [
-    "#e4c9a5",
-    "#d6b88f",
+    "#ead9bb",
+    "#dcc59f",
     "#f0dcbf"
    ],
    "alert": "#b35f48",
@@ -71,7 +71,7 @@
    ]
   }
  },
- "caption": "Why do all the FAQ answers stay open? 📂 Open one answer, then another, and every one stays open. The page grows until the question you wanted is pushed out of sight.\n\nThe fix is one attribute. Give every <details> on the page the same name:\n\n<details name=\"faq\">\n  <summary>Can I return it?</summary>\n  Yes, free for 60 days.\n</details>\n\nThe browser groups them, so only one can be open at a time: opening one closes the other. No JavaScript (MDN).\n\n💾 Save this for your next help page, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
+ "caption": "Why do all the FAQ answers stay open? \ud83d\udcc2 Open one answer, then another, and every one stays open. The page grows until the question you wanted is pushed out of sight.\n\nThe fix is one attribute. Give every <details> on the page the same name:\n\n<details name=\"faq\">\n  <summary>Can I return it?</summary>\n  Yes, free for 60 days.\n</details>\n\nThe browser groups them, so only one can be open at a time: opening one closes the other. No JavaScript (MDN).\n\n\ud83d\udcbe Save this for your next help page, and send it to whoever builds your site.\n\nFollow for one web fix a day.",
  "keywords": [
   "details name attribute",
   "exclusive accordion",
@@ -172,5 +172,8 @@
     "camera"
    ]
   ]
+ },
+ "look": {
+  "on": true
  }
 }

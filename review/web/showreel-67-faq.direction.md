@@ -68,4 +68,5 @@ TARGETS (measurable):
 - Edges 2 px / 1 px only.
 
 STYLE FRAME (to make before the stills): 12.0 s, the found row blue-lit with its answer open, the blue pool behind the card, the code pill on top, the count "1 OPEN" in blue, the caption "closes the last one." Score it beside Ref 42 full-23.60s.jpg at 360 px; it must sit at that level (8/10+) before any build continues.
-STATUS: card ready for a builder; NO builder started (FAQ build spend not approved).
+STATUS: builder started 12 Dec (client approved $10-15, cap $15); stills + style frame pushed for the grader (branch claude/web-67-faq-d3). Kit use per piece and the reasons for PL.into / PL.rings left out: review/web/showreel-67-faq.md "Draft #3 build".
+POSITION NOTES (builder): rows are 4 at 32 px bold (the card's "label 34 px" is 34 px at 1080 = 17 css px, far below the owner chat's 34 css px+ rule, so rows use 32 css px = 64 px at 1080); the card is 452 x 410 css (84 % wide) from y 302, the caption pill (PL.captions) at 78 % of the height.
