@@ -89,6 +89,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 | 41 | Kit fix (client 12 Dec: can wait): PL.ground's accent-warmed pool is crushed by the finish grade (PF.finish); 67-faq drew its own pool layer. Fix look.js/finish.js + a still test with a warm pool under the finish grade, under $5. | 12 Dec | Mon 14 Dec | First account owner chat asks the client: start the kit fix now? |
 >>>>>>> origin/main
 | 42 | PAUSES (client 12 Dec: close what is almost complete, pause what is not about to close): no new web reel (Tue 15) until the client says yes on Mon 14; tech phone-tilt stays paused (other account); the Ref 42 study (handoff session on the other account) runs first and replaces rule-writing meanwhile, no new rules until its output is read. | 12 Dec | Tue 15 Dec | Ask the client unprompted: resume the paused reels, and what the Ref 42 study found (design/proposals/reference-grading-2026-12-12.md). |
+| 43 | web 67-faq PAUSED (client 12 Dec 13:25 IST): builder session_01AYvWRhBQrCfaRG7k6Nnch2 idle, branch claude/web-67-faq-d3 (draft #3 in the app, #4 gate result unread, tag route at 9.0-9.4 s FIX pending, spend about $10-12 of the $15 cap); does not post Mon 14. | 12 Dec | Tue 15 Dec | Ask the client: resume 67-faq (and the budget left), or drop it; what posts on Mon 14 and Tue 15 instead. |
 
 ## Closed
 - 11 Dec: open-items 5 and the "Thu 10 Dec reels" T1-T3 (web 65-lazy, tech ear-note, Turns Out map-heads-up): superseded by the client's hold of
