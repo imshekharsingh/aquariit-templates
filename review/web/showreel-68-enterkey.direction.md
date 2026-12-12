@@ -1,4 +1,4 @@
-# Direction card: showreel-68-enterkey (web, Mon 14 Dec 2026 14:00 IST)
+# Direction card: showreel-68-enterkey (web, Sun 13 Dec 2026 14:00 IST (client moved it from Mon 14, 12 Dec))
 GO: 2026-12-12 owner chat (session_01AYvWRheNKoGKoVAMxaZbj2) on the topic, the script (CLEAR) and the look; N14 ceiling applies (GO 12 Dec).
 
 1. Hook: frame 0 shows a sand keyboard whose Enter key says "return" while "red sneakers" types in a search field; the headline "Why does your search key still say return?" rises word by word from 0.15 s in the top 25 %, "return?" in the problem colour (terracotta); two "?" pops with a terracotta ring on the key at about 1.35 s and 2.3 s | Why: the fault is on screen before a word is explained
