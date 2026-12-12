@@ -135,9 +135,9 @@ var SC = (function(){
   // spot: a stage light (a dark veil with a soft round hole over the target) fades in 0.4 s; the target lifts 12 px and scales 1.03 with a shadow (spring), holds o.hold s, then presses back (6 f).
   function spot(host, target, at, o){ o = o || {}; var d = o.d == null ? .4 : o.d, hold = o.hold == null ? 1.0 : o.hold, dim = o.dim == null ? .65 : o.dim, veil = document.createElement('div'); veil.setAttribute('data-sc', 'veil');
     veil.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:' + (o.z || 5) + ';opacity:0'; host.appendChild(veil);
-    var sp = { damping: 14, stiffness: 120 }, end = at + d + hold;
+    var sp = { damping: 14, stiffness: 120 }, end = at + d + hold, tint = o.tint || '0,0,0';   // o.tint 'r,g,b': the veil's colour (12 Dec 2026: black over a sand row dims it to olive; a tint toward the card colour keeps the warm hue)
     PK.fx(veil, function(t){ var r = target.getBoundingClientRect(), h = host.getBoundingClientRect(), cx = r.left - h.left + r.width / 2, cy = r.top - h.top + r.height / 2, R = Math.max(r.width, r.height) * .75 / (host.offsetWidth ? host.offsetWidth / h.width : 1);
-      veil.style.background = 'radial-gradient(ellipse ' + R.toFixed(0) + 'px ' + (R * .8).toFixed(0) + 'px at ' + cx.toFixed(0) + 'px ' + cy.toFixed(0) + 'px,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.9) 100%)';
+      veil.style.background = 'radial-gradient(ellipse ' + R.toFixed(0) + 'px ' + (R * .8).toFixed(0) + 'px at ' + cx.toFixed(0) + 'px ' + cy.toFixed(0) + 'px,rgba(' + tint + ',0) 0%,rgba(' + tint + ',.35) 70%,rgba(' + tint + ',.9) 100%)';
       return { o: dim * (P(t, at, at + d) * (1 - P(t, end, end + .3))) }; });
     PK.fx(target, function(t){ var k = spring(t - (at + d * .5), sp) * (1 - P(t, end, end + 6 * F)); return k > 0 ? { ty: -px(12) * k, s: 1 + .03 * k } : null; });
     note('spot', at, d, true); return { t0: at, t1: end + .3, lit: at + d }; }
