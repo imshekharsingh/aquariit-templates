@@ -65,8 +65,8 @@ CURRENT DRAFT: #2 (Draft gate PASS 00bcf070, run 48933830536, 12 Dec 2026; "draf
 
 ## MANDATORY GATE (design/mandatory.md; evidence from the Draft gate run 48933830536, PASS 00bcf070, and the grader's phone-speed read; the render's own lines are pasted after the render)
 1. Topic: PASS: a phone search box whose Enter key says "return" is something every viewer has typed on; enterkeyhint was only 1 of 5 lines in the 29 Nov formfixes list reel, never a reel of its own; one fix, no list (rules-web A3), a phone annoyance seen as a user (rule 1)
-2. Frame 0: NOT PASS (waiver asked): the keyboard with its Enter key saying "return" and "red sneakers" typing at frame 0; SUBJECT FILL: 37% at frame 0 (UNDER 40%: the 392 css column is the locked width); MUTE pass
-3. Safe zone: NOT PASS (waiver asked): SAFE ZONE: OUTSIDE x 60-960, y 250-1570: 9.5 s: "p" at 950-985 x | 10.0 s: "search" at 833-1012 x (the locked 1.31x push; both for about 0.5 s); the hook, the pills and the end pill sit inside the zone; EDGES pass on the draft
+2. Frame 0: PASS: AUTO SUBJECT FILL: 48% at frame 0 (opening 1.12x easing to 1.0x over 2.8 s, owner chat 12 Dec); the keyboard with its Enter key saying "return" and "red sneakers" typing at frame 0.
+3. Safe zone: PASS: AUTO SAFE ZONE: ok (push 1.14x, the whole keyboard inside x 60-960; key lift 1.06 + rise 14 px stays inside the keyboard body).
 4. No overlap: PASS: OVERLAP: none; TEXT CLEAR ok (63 moments, every 0.25 s)
 5. Motion: PASS: DEAD none (visual change in 62 % of 0.1 s steps, 190 sound onsets); CALM pass; POP pass (no element arrives in 2 frames)
 6. Subtitles: PASS: word-by-word pill at 66 px (2-5 words, key words in the accent); the two-line end pill is 42 px at 1080 (kept so it ends above the 1574 line; accepted by the grader on the draft); every line shown and finished
@@ -79,11 +79,11 @@ CURRENT DRAFT: #2 (Draft gate PASS 00bcf070, run 48933830536, 12 Dec 2026; "draf
 13. After the render: PENDING
 14. Cuts: PASS: FLOW: cuts 0 (declared window.TRANSITIONS: camera creep, push-in, pull-out)
 15. Dead runs: PASS: FLOW: dead runs none (window.HOLDS = the last 2.7 s end card, a deliberate hold)
-16. Continuity: NOT PASS (waiver asked): FLOW: continuity 29% (UNDER 35%: the calm one-hero design: three declared camera moves, a 4.4 s still between the badge and the chip typing)
+16. Continuity: NOT PASS (waiver asked): AUTO FLOW: continuity 33% (UNDER 35%, was 29% before T1-T3: hook lines leave, keyboard slides out while the results rise, relight wave); cuts 0, dead runs none, strobes 0.
 17. Strobes: PASS: FLOW: strobes 0
 18. Element sound (web): PASS: ELEMENT SOUND: 83 of 84 animated elements have a cue (99%): ok (no cue: div)
 
 PREMIUM: animation 8/10 (the grader's phone-speed read of draft #2, 12 Dec: hook 8.5, middle 8, push 8.5, results 8; every line has a cause, a travel and a reaction), cleanliness 8/10 (one card edge, no rings or bands under the kit ground and shadow, legends on a 40 px type scale), premium 8/10 (sand keyboard hero, one light direction, drawn sneakers; the grader's overall feel 8/10)
 LOCKED: all lines hold on draft #2 (palette, one 392 css column, push 1.31x, script v4, sand keyboard, pill 38 px under the keyboard, hook 3 lines)
-PREFLIGHT-ALL: FAIL REVIEW - item 2 is missing ("2. <item>: PASS: <evidence>") (+2 more)
 LOCKED (owner chat 12 Dec): camera push 1.14x + key lift 1.12 (replaces 1.31x/about 1.4x: SAFE ZONE at speed); opening 1.12x eased to 1.0x over 2.8 s.
+PREFLIGHT-ALL: FAIL OQA-CALM 0.2s the frame outside the subtitle band changes 1.5% in 0.2 s at the median (at most 3.5%), 5.5% on average (at most 5%; the 15 Nov "too wiggly" form cut 7.0% / 8.3%); busy moments (over 10%): 0.2-0.3 s, 1.4-1.6 s, 2.8-3.1 s (+1 more)

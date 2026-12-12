@@ -35,7 +35,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #entrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #b35f48;opacity:0;pointer-events:none;z-index:3}
 #uline{position:absolute;left:62px;bottom:9px;height:3px;width:0;border-radius:2px;background:#5d98f0;opacity:0}
 .face{position:absolute;left:0;top:0;width:112px;height:75px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em}
-#entR{background:linear-gradient(180deg,#dcb887,#c49a62);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
+#entR{background:linear-gradient(180deg,#ec8f4a,#cc6a2a);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
 #entS{background:linear-gradient(180deg,#7fb0f7,#4f89e4);color:#0a1424;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)}
 #entS svg{width:22px;height:22px}
 #res{left:74px;top:346px;width:392px;height:358px;overflow:hidden}
@@ -1880,7 +1880,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function warm(t){ wave(t); var k = E.inOut3(P(t, A.ret, A.ret + .2)) * (1 - E.inOut3(P(t, A.morph - .24, A.morph - .03))), kd = E.inOut3(P(t, A.ret, A.ret + .3)) * (1 - E.inOut3(P(t, A.morph - .05, A.morph + .25)));
     var base = PL.color.mix('#2b2f37', '#1f2229', kd); if (base !== curBase) { curBase = base; BASEC = base; KEYS.forEach(function(q){ if (q !== lastLit) { q.style.background = base; q.style.color = PL.color.mix('#a3a8b2', '#6a6f78', kd); } }); }
     $('entS').style.boxShadow = t >= A.morph ? 'inset 0 2px 0 rgba(255,255,255,.55),0 10px 16px rgba(0,0,0,.5),0 3px 0 rgba(0,0,0,.4)' : 'inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)';
-    var r = $('entR'); r.style.background = 'linear-gradient(180deg,' + PL.color.mix('#dcb887', '#c9765c', k) + ',' + PL.color.mix('#c49a62', '#9e4f3a', k) + ')'; r.style.color = PL.color.mix(PL.color.mix('#2a2118', '#f4efe8', k), '#a8604a', .45 * E.inOut3(P(t, A.s2, A.s2 + .3)) * k);
+    var r = $('entR'); r.style.background = 'linear-gradient(180deg,' + PL.color.mix('#ec8f4a', '#c9765c', k) + ',' + PL.color.mix('#cc6a2a', '#9e4f3a', k) + ')'; r.style.color = PL.color.mix(PL.color.mix('#2a2118', '#f4efe8', k), '#a8604a', .45 * E.inOut3(P(t, A.s2, A.s2 + .3)) * k);
     var ul = $('uline'), ty0 = $('typed'), w = ty0.offsetWidth * E.out3(P(t, A.tap - .05, A.tap + .3)); ul.style.width = w + 'px'; ul.style.opacity = t < A.tap - .05 ? 0 : 1 - E.inOut3(P(t, A.tap + .7, A.tap + 1)); }
   function text(t){ warm(t); chipText(t); var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
     if (ty.textContent !== s) ty.textContent = s;
@@ -1899,11 +1899,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);   // the cover: the hook complete, the thumb at the key
     T = PL.use('web', { ground: '#151a27', accent: BLUE, text: '#efe9de' });
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
-    PL.ground(st, hero);   // the fixed kit ground (12 Dec kit fixes)
+    PL.ground(st, hero, { breathe: false });   // the fixed kit ground (12 Dec kit fixes)
     // C1 (grader, 12 Dec): one light pool behind the keyboard in the beat's colour: terracotta on the problem, crossfading to blue on the swap and staying blue through the results
     var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '30,80,200' : '128,48,42', sp = []; for (var q = 0; q <= 28; q++){ var r = q / 28, k = Math.max(0, 1 - r / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.32 * k).toFixed(4) + ') ' + (r * 72).toFixed(1) + '%'); } sp.push('rgba(' + rgb + ',0) 72.1%');
       n.className = 'a'; n.style.cssText = 'left:-230px;top:25px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
-    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, .2, .8)) * (1 - E.inOut3(P(t, A.morph - .1, A.morph + .4))) }; });
+    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.ret - .2, A.ret + .6)) * (1 - E.inOut3(P(t, A.morph - .1, A.morph + .4))) }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.morph - .1, A.morph + .4)) }; });
     [kb, fld, chip, res].forEach(function(c){ PL.card(c); });
     kb.style.boxShadow = 'inset 0 2px 0 rgba(255,247,228,.6),inset -2px 0 0 rgba(168,200,255,.22),0 4px 4px rgba(0,0,0,.45),' + kb.style.boxShadow;
@@ -1930,7 +1930,6 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.p0 = A.morph - .8; A.p1 = A.tap + .25;
     PK.cameraTo({ x: 270, y: 480 }, { z: 1.12, at: 0, d: .01, fast: true, id: 'open-in' });   // opening subject fill: starts at 1.12x and eases out to 1.0x in the first 2.8 s (owner chat, 12 Dec)
     PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: .02, d: 2.78, id: 'open-out' });
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1.04, at: 2.85, d: A.p0 - 3.25, fast: true, id: 'creep' });   // a slow push through the first beats: the view is never the same shot
     PK.cameraTo({ x: 270, y: 533 }, { z: 1.14, at: A.p0, d: .6, hold: .8, id: 'push-in' });
     PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.p1, d: .6, hold: .8, id: 'pull-out' });
     [$('fld'), $('chip')].forEach(function(e){ PK.fx(e, function(t){ return { o: 1 - E.inOut3(P(t, A.p0 - .05, A.p0 + .3)) + E.inOut3(P(t, A.p1 + .3, A.p1 + .6)) * (t > A.p1 ? 1 : 0) }; }); });
@@ -1963,9 +1962,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
     PK.fx(kb, function(t){ var d = E.inOut3(P(t, A.ct0 - .1, A.ct0 + .3)) * (1 - E.inOut3(P(t, A.morph - 1.15, A.morph - .8))); return d > 0 ? { ty: 21 * d, s: 1 - .06 * d } : null; });   // T2: on "Add enterkeyhint" the keyboard steps back to 45 % and drops 4 %; it returns on "Now the key says"
-    PK.fx(kb, function(t){ var k = P(t, A.into - .1, A.into + .25); k = k * k * k; return k > 0 ? { ty: 640 * k } : null; });   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .02, A.into + .35)); return { o: Math.min(1, q * 4), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
+    PK.fx(kb, function(t){ var k = P(t, A.into - .12, A.into + .3); k = k * k; return k > 0 ? { ty: 640 * k } : null; });   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .02, A.into + .35)); return { o: E.out3(P(t, A.into - .02, A.into + .3)), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
     var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .38, { accent: BLUE });
+    [].forEach.call(rows, function(rw, i){ PK.fx(rw, function(t){ return { o: E.out3(P(t, re.times[i] - .02, re.times[i] + .45)) }; }); });
     [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
