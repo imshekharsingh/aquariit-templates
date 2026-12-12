@@ -2,7 +2,7 @@
  "name": "showreel-72-readonly",
  "seek": "scripts/explainer/72-readonly.html",
  "style": "An order form on a phone: its locked promo field is disabled, so the sent data has no promo; one attribute, readonly, and the data carries it.",
- "dur": 17.0,
+ "dur": 16.0,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,16 +11,16 @@
  "cover": 1.39,
  "palette": "black",
  "voice": {
-  "text": "Why is your locked field missing from the form? A disabled input is never sent with the form. Swap disabled for readonly to keep it. Now the locked value is sent with the rest. Save this for your next locked field.",
+  "text": "Why is your locked field missing from the form? A disabled input is never sent with the form. Swap disabled for readonly to keep it. Now the locked value is sent too. Save this for your next locked field.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
   "at": [
    0.2,
    3.29,
-   6.92,
-   10.13,
-   13.64
+   6.72,
+   9.83,
+   12.89
   ]
  },
  "qa": {
@@ -105,7 +105,7 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 17.0,
+  "dur": 16.0,
   "beats": [
    [
     0,
@@ -114,12 +114,12 @@
    ],
    [
     6.5,
-    12.5,
+    11.5,
     "one attribute"
    ],
    [
-    12.5,
-    17.0,
+    11.5,
+    16.0,
     "readonly is sent"
    ]
   ],
@@ -130,7 +130,7 @@
    ],
    [
     6.0,
-    17.0
+    16.0
    ]
   ],
   "moves": [
@@ -141,7 +141,7 @@
    ],
    [
     6.9,
-    13.0,
+    12.2,
     "attribute types and lands, flip, tap, payload, pull (one run, counted as one move)"
    ]
   ]

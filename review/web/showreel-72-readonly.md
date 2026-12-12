@@ -13,14 +13,15 @@ DO NOT SAY: that readonly is safe (the caption says to check the value on the se
 SCOUT: DONE 12 Dec
 
 ## SCRIPT (quick reel, builder; no scriptwriter pass)
-SCRIPT: Why is your locked field missing from the form? / A disabled input is never sent with the form. / Swap disabled for readonly to keep it. / Now the locked value is sent with the rest. / Save this for your next locked field.
+SCRIPT: Why is your locked field missing from the form? / A disabled input is never sent with the form. / Swap disabled for readonly to keep it. / Now the locked value is sent too. / Save this for your next locked field.
 TIMING (Voice check run 48983430733, speed 1.0, alone; "readonly" is heard as "read only", fine): line | words | alone s | w/s
 1 | 9 | 2.54 | 3.54
 2 | 9 | 3.08 | 2.92
 3 | 7 | 2.66 | 2.63
-4 | 9 | 2.55 | 3.53
+4 | 7 | about 2.1 (estimated; the 9-word line read 4.84 w/s on draft #1: too dense) | -
 5 | 7 | 2.14 | 3.27
-voice.at 0.2 / 3.29 / 6.92 / 10.13 / 13.64 (pauses estimated from 71's draft: pause is about the at-step minus the alone time plus 0.5 s), dur 17.0 s
+SCRIPT: TIMED 12 Dec 39 words, plan 16.0 s, 2.4 w/s; last word about 1.4 s before the end (dur 16.0); protected: disabled, readonly, locked
+voice.at 0.2 / 3.29 / 6.72 / 9.83 / 12.89 (pauses estimated from 71's draft: pause is about the at-step minus the alone time plus 0.5 s), dur 17.0 s
 
 ## CLIENT
 OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
@@ -53,4 +54,7 @@ References used (design/references.md): R42 patterns only (kit PL: card, caption
 
 REVIEWER STILLS: NOT RUN (quick reel, client 12 Dec: no reviewer)
 REVIEWER DRAFT: NOT RUN (quick reel, client 12 Dec: no reviewer)
-PREFLIGHT-ALL: PASS 67eef400 (showreel-72-readonly, 28 s)
+
+## DRAFT #1 (run 48985121719, branch claude/web-quick-reel-72-readonly): FAIL, nothing uploaded
+PACE: line 4 "Now the locked value is sent with the rest." read 4.84 w/s (too dense) and a pause of 1.50 s (pauses 1.10 / 1.34 / 1.22 / 1.50); POP: the payload strip arrived in 2 frames at 1.20 s and 2.40 s (flat dark block). Fixes for draft #2 (the one retry): line 4 is now 7 words ("Now the locked value is sent too."), voice.at 0.2 / 3.29 / 6.72 / 9.83 / 12.89, dur 16.0; the strip eases in over 0.3 s and out over 0.3 s (bug taps at 0.35 and 1.45 s).
+PREFLIGHT-ALL: PASS 21e6d043 (showreel-72-readonly, 26 s)
