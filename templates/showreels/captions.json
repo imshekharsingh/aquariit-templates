@@ -5676,6 +5676,6 @@
   "postOn": "2026-12-14",
   "postAt": "14:00",
   "hidden": true,
-  "caption": "CHANGE: caption after the build"
+  "caption": "Why does your search key still say return? 👆 The keyboard cannot tell that this box is for searching, so it shows a plain return key.\n\nThe fix is one attribute on the input: enterkeyhint=\"search\". Now the Enter key says search (some phones show a magnifier icon instead of the word), and one tap sends the search. The browser and the keyboard decide the exact look, so test it on your own phone.\n\nAdd it to any text input or textarea: <input type=\"text\" enterkeyhint=\"search\">. MDN lists it as widely available across browsers since November 2021.\n\nSave it for your next search box, or send it to whoever builds your forms."
  }
 }
