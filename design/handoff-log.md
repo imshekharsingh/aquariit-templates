@@ -3764,6 +3764,13 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 12 Dec 2026 - look kit fixes + Kit block required for new reels (tooling job, owner chat session_01AYvWRheNKoGKoVAMxaZbj2; branch claude/kit-fixes-required)
 - scripts/kit/look.js: (1) PL.ground is a smooth 28-stop radial lift plus a fixed 0-3 level dither tile (no rings or hatch under the finish grade); (2) arrival ring / burst / halo are clamped to the target plus a margin (100 px at 1080), kept inside the frame, rays too, and fade to 0 (PL.ringScale); (3) PL.card has ONE soft shadow (0 16 40, alpha .22); (4) PL.travel takes an {x, y} source (the else-if had slipped into a comment).
 - Checks: scripts/qa/look-kit-test.mjs (travel {x,y}, one shadow), new scripts/qa/look-still-test.mjs (ring scale numbers, no ring/halo/ray box or accent pixel on the frame edge, no band over 9 px in the ground or the shadow under PF.finish; it FAILS on the old kit) and scripts/qa/kit-block-test.mjs. Before / after stills: review/kit/fix-2026-12-12/.
-- Kit block: design/direction.md, scripts/direction.mjs template and `kitWarnings` (report-only until 21 Dec, open-items 38), design/critic.md + studio-critic v3, studio-art-director v3, studio-motion-designer v6, starter loads PL + SC, miss-log 12 Dec.
+- Kit block: design/direction.md, scripts/direction.mjs template and `kitWarnings` (report-only until 21 Dec, open-items 39), design/critic.md + studio-critic v3, studio-art-director v3, studio-motion-designer v6, starter loads PL + SC, miss-log 12 Dec.
 - Left on purpose: scripts/explainer/68-enterkey.html keeps its old look-kit copy (check.mjs LOOK_FROZEN, a note not an error); its builder runs `node scripts/channel3/kit-inline.mjs scripts/explainer/68-enterkey.html` after its draft and deletes the entry. No render, no draft, no approved reel touched.
 
+## 12 Dec 2026 - other-account owner chat
+- open-items row 38: first account to check the c3-last-step post date on Instagram and correct it if wrong (client ask).
+
+## 12 Dec 2026 - first-account owner chat (session_01AYvWRheNKoGKoVAMxaZbj2)
+- Took over from session_01AYvWRiASLFdSbGuS8VLBZk (archived); 7 scheduled tasks and both probes bound here. Block 00F in design/owner-handover-current.md is the current state.
+- Client rules: latest kit used in every new reel; "fix and re-introduce, never drop" (even reworking a draft).
+- Lesson: a new kit piece that misbehaves in a real reel is a kit bug to fix for all reels, not a piece to switch off in one reel.
