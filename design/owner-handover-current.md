@@ -2,6 +2,11 @@
 
 Kept current by the owner chat at every milestone (CLAUDE.md "Owner chat"). Last updated: **Sat 12 Dec 2026, 08:45 IST** by first-account owner chat session_01AYvWRheNKoGKoVAMxaZbj2 (block 00F). Before: Fri 11 Dec 18:30 IST (owner chat session_01AYvWRiASLFdSbGuS8VLBZk, took over at 17:57 from session_01AYvWRhykdyMDYDGccKVe5a, now archived). Earlier: 18:00 by session_01AYvWRhykdyMDYDGccKVe5a, 16:00 by session_01AYvWRk3RDU1x72TdjxFB4z.
 
+## 00P. PROJECT THREAD (Sun 13 Dec ~00:30 IST; client yes 12 Dec 23:53 IST, cap $25): three-layer plan finished and one new web reel
+- Every Draft run now prints the studio-ear and Pack report by itself (draft.yml); Actions -> R2 -> `ear` runs studio-ear on any MP4 already in the app (src = R2 key, e.g. drafts/<reel>-d<n>.mp4).
+- Row 48 done: anchor-flip draft #2 measured; pack S4 corrected (gap share 10-35 %). Finding: the kit's bed fills every voice pause, so S4/S9 cannot be met by kit reels until the bed ducks in pauses (row 47 question). Pack check measures only 2 of 29 targets without a measure.json.
+- NEW: showreel-74-download (download attribute), draft #1 PASS and in the app (run 49012757034), hidden true, postOn 2026-12-16 placeholder; grade gut 7/10. Ask the client Good / Not yet (open-items 51); one fix pass left; no render before a Good and a post date.
+
 ## 000. OWNERSHIP CHANGE (client, Sat 12 Dec 07:40 IST): WEB moves to the FIRST account
 - FIRST ACCOUNT (owner chat session_01AYvWRheNKoGKoVAMxaZbj2 from 12 Dec 07:55 IST; before that session_01AYvWRiASLFdSbGuS8VLBZk) runs ALL WEB reels (@webin20sec) from now on: 67-faq, the Mon 14 web request (app request #1), 51-fieldsize, 52-threefixes and every new web reel. It also keeps the scheduled tasks.
 - OTHER ACCOUNT runs TECH (@techin20sec) and TURNS OUT (@itturns.out) only. Stop and archive any web builder you have; don't start web builders, and don't touch scripts/explainer/* web scenes or review/web/*. Log in design/progress-other-account.md as before. The first account logs web progress in design/progress-first-account.md.
