@@ -29,7 +29,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #kb{left:74px;top:346px;width:392px;height:358px}
 .key .lbar{display:block;width:2.6px;height:19px;border-radius:1.3px;background:currentColor}
 .key.lg{font-style:normal;display:flex;align-items:center;justify-content:center;color:#a3a8b2;font-weight:500;text-transform:lowercase}
-.key{position:absolute;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
+.key{position:absolute;border-radius:11px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.32)}
 #ent{position:absolute;left:271px;top:269px;width:112px;height:75px;border-radius:11px}
 .entrim-dummy{}
 #entrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #b35f48;opacity:0;pointer-events:none;z-index:3}
@@ -40,7 +40,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #entS svg{width:22px;height:22px}
 #res{left:74px;top:346px;width:392px;height:358px;overflow:hidden}
 .slot{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#141820}
-.rr{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#3a4152}
+.rr{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#3a4152;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 4px 4px rgba(0,0,0,.35)}
 .rr i{position:absolute;left:20px;top:27px;width:104px;height:104px;border-radius:24px;overflow:hidden}
 .rr i svg{position:absolute;left:16px;top:20px;width:72px;height:43px}
 .rr b{position:absolute;left:144px;top:40px;white-space:nowrap}
@@ -1876,6 +1876,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var curBase = '';
   function warm(t){ var k = E.inOut3(P(t, 1.6, 2.1)) * (1 - E.inOut3(P(t, A.morph - .24, A.morph - .03))), kd = E.inOut3(P(t, 1.6, 2.1)) * (1 - E.inOut3(P(t, A.morph - .05, A.morph + .25)));
     var base = PL.color.mix('#2b2f37', '#1d2026', kd * .8); if (base !== curBase) { curBase = base; BASEC = base; KEYS.forEach(function(q){ if (q !== lastLit) { q.style.background = base; q.style.color = PL.color.mix('#a3a8b2', '#6a6f78', kd); } }); }
+    $('entS').style.boxShadow = t >= A.morph ? 'inset 0 2px 0 rgba(255,255,255,.55),0 10px 16px rgba(0,0,0,.5),0 3px 0 rgba(0,0,0,.4)' : 'inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)';
     var r = $('entR'); r.style.background = 'linear-gradient(180deg,' + PL.color.mix('#dcb887', '#c9765c', k) + ',' + PL.color.mix('#c49a62', '#9e4f3a', k) + ')'; r.style.color = PL.color.mix('#2a2118', '#f4efe8', k);
     var ul = $('uline'), ty0 = $('typed'), w = ty0.offsetWidth * E.out3(P(t, A.tap - .05, A.tap + .3)); ul.style.width = w + 'px'; ul.style.opacity = t < A.tap - .05 ? 0 : 1 - E.inOut3(P(t, A.tap + .7, A.tap + 1)); }
   function text(t){ warm(t); chipText(t); var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
@@ -1897,10 +1898,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
     PL.ground(st, hero);   // the fixed kit ground (12 Dec kit fixes)
     // C1 (grader, 12 Dec): one light pool behind the keyboard in the beat's colour: terracotta on the problem, crossfading to blue on the swap and staying blue through the results
-    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ n.className = 'a'; n.style.cssText = 'left:-30px;top:225px;width:600px;height:600px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + (i ? 'rgba(93,152,240,.30)' : 'rgba(201,118,92,.30)') + ' 0%,' + (i ? 'rgba(93,152,240,.15)' : 'rgba(201,118,92,.15)') + ' 38%,rgba(0,0,0,0) 70%)'; st.insertBefore(n, st.firstChild); });
+    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '30,80,200' : '128,48,42', sp = []; for (var q = 0; q <= 28; q++){ var r = q / 28, k = Math.max(0, 1 - r / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.32 * k).toFixed(4) + ') ' + (r * 72).toFixed(1) + '%'); } sp.push('rgba(' + rgb + ',0) 72.1%');
+      n.className = 'a'; n.style.cssText = 'left:-230px;top:25px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, .2, .8)) * (1 - E.inOut3(P(t, A.morph - .1, A.morph + .4))) }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.morph - .1, A.morph + .4)) }; });
     [kb, fld, chip, res].forEach(function(c){ PL.card(c); });
+    kb.style.boxShadow = 'inset 0 2px 0 rgba(255,247,228,.6),inset -2px 0 0 rgba(168,200,255,.22),0 4px 4px rgba(0,0,0,.45),' + kb.style.boxShadow;
     kb.style.background = 'linear-gradient(180deg,#ead9bb,#dcc59f)'; BASEC = '#2b2f37'; KEYS.forEach(function(k){ k.style.background = BASEC; if (k.className.indexOf('lg') >= 0) PL.type(k, 'label', { size: 40 }); k.style.color = '#a3a8b2'; });
     PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
     PL.type($('qb'), 'label', { size: 28 }); $('qb').style.color = '#1c0f0a'; $('qb').style.cssText += ';display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
@@ -1921,8 +1924,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.lift = (S[1] || 3) - .22; PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .35)); return { ty: 40 * (1 - k) }; });
     var cam = PK.camera($('world'), { viewport: st });   // the push: the search key lands at 62 % of the width, 6 %+ margin on the right, 29+ px above the caption pill; the field and the card step out of the way (their words would be cut by the crop)
     A.p0 = A.morph - .8; A.p1 = A.tap + .25;
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1.04, at: .3, d: A.p0 - .4, fast: true, id: 'creep' });   // a slow push through the first beats: the view is never the same shot
-    PK.cameraTo({ x: 270, y: 533 }, { z: 1.31, at: A.p0, d: .6, hold: .8, id: 'push-in' });
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1.12, at: 0, d: .01, fast: true, id: 'open-in' });   // opening subject fill: starts at 1.12x and eases out to 1.0x in the first 2.8 s (owner chat, 12 Dec)
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: .02, d: 2.78, id: 'open-out' });
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1.04, at: 2.85, d: A.p0 - 3.25, fast: true, id: 'creep' });   // a slow push through the first beats: the view is never the same shot
+    PK.cameraTo({ x: 270, y: 533 }, { z: 1.14, at: A.p0, d: .6, hold: .8, id: 'push-in' });
     PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.p1, d: .6, hold: .8, id: 'pull-out' });
     [$('fld'), $('chip')].forEach(function(e){ PK.fx(e, function(t){ return { o: 1 - E.inOut3(P(t, A.p0 - .05, A.p0 + .3)) + E.inOut3(P(t, A.p1 + .3, A.p1 + .6)) * (t > A.p1 ? 1 : 0) }; }); });
     PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + 1.5, to: DUR }); PL.rings($('hero'), { from: A.into + 1.2, to: DUR, id: 'end-halo' });
@@ -1948,10 +1953,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // L4: the key turns into the search key on the word, one burst; one tap sends it and the keyboard turns into two result rows
     PK.fx($('entR'), function(t){ var k = E.inOut3(P(t, A.morph - .24, A.morph - .03)); return { o: 1 - k }; });
     PK.fx($('entS'), function(t){ var k = P(t, A.morph, A.morph + .22); return { o: k < 1 ? E.out3(k) : 1, s: mixv(.88, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
+    PK.fx($('ent'), function(t){ var k = P(t, A.morph, A.morph + .3); return k > 0 ? { s: 1 + .12 * E.back(k, 2.2) } : null; });   // the search key lifts 1.12x with overshoot and settle on the swap
+    PK.sweep($('entS'), A.morph + .12, { d: .5 });
     PL.burst($('ent'), A.morph + .05, { id: 'search-key', r: 62});
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
-    PK.fx(kb, function(t){ var d = E.inOut3(P(t, A.ct0 - .1, A.ct0 + .3)) * (1 - E.inOut3(P(t, A.morph - 1.15, A.morph - .8))); return d > 0 ? { bri: 1 - .1 * d, ty: 14 * d } : null; });   // T2: on "Add enterkeyhint" the keyboard steps back to 45 % and drops 4 %; it returns on "Now the key says"
+    PK.fx(kb, function(t){ var d = E.inOut3(P(t, A.ct0 - .1, A.ct0 + .3)) * (1 - E.inOut3(P(t, A.morph - 1.15, A.morph - .8))); return d > 0 ? { ty: 14 * d } : null; });   // T2: on "Add enterkeyhint" the keyboard steps back to 45 % and drops 4 %; it returns on "Now the key says"
     PK.fx(kb, function(t){ var k = P(t, A.into - .1, A.into + .25); k = k * k * k; return k > 0 ? { ty: 640 * k } : null; });   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
     PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .02, A.into + .35)); return { o: Math.min(1, q * 4), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
     var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .38, { accent: BLUE });

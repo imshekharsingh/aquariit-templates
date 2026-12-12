@@ -86,3 +86,4 @@ CURRENT DRAFT: #2 (Draft gate PASS 00bcf070, run 48933830536, 12 Dec 2026; "draf
 PREMIUM: animation 8/10 (the grader's phone-speed read of draft #2, 12 Dec: hook 8.5, middle 8, push 8.5, results 8; every line has a cause, a travel and a reaction), cleanliness 8/10 (one card edge, no rings or bands under the kit ground and shadow, legends on a 40 px type scale), premium 8/10 (sand keyboard hero, one light direction, drawn sneakers; the grader's overall feel 8/10)
 LOCKED: all lines hold on draft #2 (palette, one 392 css column, push 1.31x, script v4, sand keyboard, pill 38 px under the keyboard, hook 3 lines)
 PREFLIGHT-ALL: FAIL REVIEW - item 2 is missing ("2. <item>: PASS: <evidence>") (+2 more)
+LOCKED (owner chat 12 Dec): camera push 1.14x + key lift 1.12 (replaces 1.31x/about 1.4x: SAFE ZONE at speed); opening 1.12x eased to 1.0x over 2.8 s.
