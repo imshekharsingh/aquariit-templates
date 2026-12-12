@@ -137,8 +137,8 @@ Kit SC: anticipate (card lift 2.55-2.85 before the scroll), pop ("+118 px" chip 
 
 ## 8. LOCKED (start; copied into the review file)
 1. Plum ground #221a2e -> #0b0910 with a following lit pool; never flat grey; hue 41+ deg from the last web reels.
-2. Palette: lead mint #5ff2b0, support apricot #f4b97a, alert coral #ff6a5c; the rest neutral plum steps. HARMONY passes without a waiver.
-3. Warm key top-left (#ffd9a8), cool rim right (#a8c8ff); the desk lamp is the key glow and the support colour's home in every beat.
+2. Palette: lead mint #5ff2b0, support dusty rose #ea9ab8 (hue about 340; moved from apricot #f4b97a by the HUE gate, 12 Dec), alert coral #ff6a5c; the rest neutral plum steps. HARMONY passes without a waiver.
+3. Rose-warm key top-left (the lamp bulb glow #ffc8dc, warm rims #ffe2ec / #ffecd6), cool rim right (#a8c8ff, 120+ deg of hue apart); the desk lamp is the key glow and the support colour's home in every beat.
 4. The hero is the PAIR (lamp card + tooltip), 45-80 % of the width, with the drawn details listed in section 1.
 5. Frame 0: the tooltip is already clipped at the window edge and the row is already moving.
 6. The colour moment: mint appears on "anchor" and nowhere before it (except the LED dot); coral leaves at the landing.
@@ -147,6 +147,7 @@ Kit SC: anticipate (card lift 2.55-2.85 before the scroll), pop ("+118 px" chip 
 9. Code is typed on its spoken words (L25) and the changed line lights within 0.1 s.
 10. Effects never over a word, sound leads by 60-90 ms, true silence 9.37-10.00.
 11. Kit block pieces stay ON (ground rule 8).
+12-18. Full-reel lines: see section F10 below (they add; lines 1-11 stay).
 
 ## 9. STYLE FRAME
 Files: review/web/showreel-70-anchor-flip.hero.html (still only, not the scene), review/web/showreel-70-anchor-flip.style.png (1080 x 1920, 9.10 s),
@@ -200,3 +201,147 @@ STYLE FRAME: 8/10 (skill bar 8/10 met; round 2 of 2).
 - L-W27-10: as W30-10. L-W27-11: not taken in 0-10 s (the slow key moment belongs to the flip in L4). L-W27-12: n/a.
 
 STATUS: card ready for the Motion designer (first 10 s only). NO scene built. LOOK not approved: see section 9.
+
+## FULL REEL, extra beats 10.00-19.20 s (stage 3, Art director, 12 Dec 2026; sections 1-9 above stay as written for 0-10 s)
+Timing: the Scriptwriter's FULL REEL section (review/web/showreel-70-anchor-flip.script.md): voice.at 0 / 2.90 / 6.40 / 10.20 / 14.40, dur 19.20. L4 10.20-about 13.26
+"Add a fallback, and it flips when room runs out." L5 14.40-about 17.88 "A few CSS lines, and no script measures it." Payoff pause 13.26-14.40 (the flip lands in
+it); loop 17.90-19.20. Word onsets below are ESTIMATES (+-0.15 s; "Add" 10.20, "fallback," 10.48-10.95, "flips" 11.42-11.80, "room" 12.05, "runs" 12.45, "out." 12.75-13.26;
+"CSS" 14.75-15.25, "lines," 15.30-15.70, "no" 16.05, "script" 16.25-16.70, "measures" 16.75-17.20, "it." 17.30-17.60). The builder re-pins every event to the HEARD word
+(the scene's wh()/weh()); a picture event belongs to its word, never to the number here. Geometry in 1080 x 1920 px (the scene's css px x 2).
+Palette update (HUE gate, owner chat, applies to sections 1-7 too): the support colour is dusty rose #ea9ab8 (deep #de5b8c, dark #862c58, light #ffd6e2), not apricot
+#f4b97a; the key glow is the lamp bulb, rose-warm #ffc8dc (core #fff8ec, spill #ffaac8); warm rims #ffe2ec / #ffecd6 at 30-60 %; cool rim #a8c8ff (hue 217 vs 338 = 121 deg).
+Facts on screen: "flips" only when the default would overflow (position-try-fallbacks: flip-inline); never "Baseline", "every browser", "always flips", "no JavaScript".
+
+### F1. Geometry at 10.00 (start state, from the built 10 s)
+Window x 64-956 (5.9-88.5 %), y 524-1104 (27.3-57.5 %). Hero card 392 x 448, top 644 (33.5 %); card left 169 px; tooltip 352 x 164 glued right of the card
+(tooltip left = card left + 424), tooltip x 593-945 (right edge 87.5 %), y 840-1004 (43.8-52.3 %), right socket centre (card right edge, y 922). Code card x 64-956,
+y 1124-1404 (58.5-73.1 %), 5 slots at 48 px line height, slots 1-3 typed, 4-5 waiting skeleton bars. Caption pill centre y 77 %. Headline "Pinned." 184 px, top 256.
+Room arithmetic (why the row must move far): right side fits only while card left <= 180; the flipped (left) side fits only when card left >= 468 (tooltip left >= 84,
+20 px inside the window). So the flip is ridden by one row fling 180 -> 500 px.
+
+### F2. Per-beat table, 10.00-19.20 (one thing travels and lands per beat; the old group leaves as the next arrives)
+| beat | s | words | CAUSE | TRAVEL (the one that lands) | REACTION | LEADS | RECEDES | HOLDS (alive) |
+|---|---|---|---|---|---|---|---|---|
+| B4a "Add a fallback" | 10.00-11.30 | "Add" 10.20, "fallback," 10.48 | selection 10.00 (0.20 s before "Add", 0.48 before the typing): warm-white dashed outline (2 px, dash 8 / gap 6, #f4efe8 55 %) round slots 4-5 of the code card; on "Add" the closing `}` lifts off the end of line 3 | the `}` hops down 2 lines (arc 40 px up, 0.30 s, 10.20-10.50) and LANDS at the end of slot 5 (x 64+40+22 chars), 1.5 % overshoot, 0.13 s settle; then slot 4 bar gives way to `        position-try-fallbacks:` typed char by char 10.48-11.24 (33 ms/char) on "fallback" | the brace landing fires a small PL.arrive ring (0.6x, warm white 40 %); line 4 lights (left bar + 7 % fill) within 0.1 s of its first char; the dashed outline fades 0.15 s after the brace lands | the code card (y 58.5-73.1 %) | "Pinned." dims 100 -> 55 % (10.20-10.50) and stays in place (no empty headline band) | the pair, at the wall: the row backs off left in one slow sine drift (card 169 -> 100 px, 10.30-11.90, 6 % of the frame, the "breath before the run"); filament breath 1.6 s, clock colon 1 Hz, tooltip float +-2 px (PL.idle), socket halo (PL.rings) |
+| B4b "and it flips when room runs out" | 11.30-13.33 | "flips" 11.42, "room" 12.05, "out." 12.75-13.26 | slot 5 types `flip-inline;` in front of the brace on "flips" 11.42-11.82 (33 ms/char, value in mint: mint is already the reel's lead since 7.25, so this is no colour leak); the row turns at 11.90 and creeps RIGHT 100 -> 180 px (11.90-13.07, ease-in-out): the glued tooltip closes on the wall | a room bracket (warm white 2 px, two 12 px end ticks, NO number: "no script measures it" is the point) spans from the tooltip's right edge to the window edge (x 876-956 at 11.95) and SHRINKS with the creep to 0 px at contact 13.07 (on "out"); its colour goes #f4efe8 -> coral #ff6a5c over its last 24 px | the window's right edge coral glow rises with proximity 20 % -> 45 % (glow = 20 + 25 x (1 - gap/80 px)); at contact (gap 0) the tooltip takes SC.anticipate (scale 1 -> 0.965 over 8 f, 13.07-13.33): it breathes in against the wall; it is NOT clipped (right edge stops at 956) | the tooltip + its shrinking room (bracket) | code card dims to 70 % at 11.90 (lines 4-5 stay lit at 100 %); "Pinned." stays 55 % | lamp card glued (moves with the tooltip, 0 px lag), lamp filament, clock |
+| B4c THE FLIP (payoff pause) | 13.33-14.40 | silence (13.26-14.40) | lift on 13.33 (heard end of "out." + 0.07; never before the word ends): the row is flung right (card 180 -> 500 px, 0.52 s, cubic-bezier .22,1,.36,1, 1.5 % overshoot = 5 px, 0.13 s settle) | the tooltip crosses OVER the card, in front of it, to the card's LEFT side: see F3; lands 13.85 at x 116-468 (10.7-43.3 %), y 840-1004, glued to the new left socket (card left edge, y 922) | landing frame 13.85: the second colour event (F4), PL.burst #2, "Pinned." -> "Flipped." by SC.downgrade (period mint); then the reaction chain, 0.10 s apart (F3): Porch card 13.95, lamp head 14.05, code line 5 14.15 | the flipping tooltip | the bracket is gone at lift (it collapses into the wall in 4 f); the code card stays at 70 % until 14.15 | the card (it is the fling's carrier, then the anchor); 14.15-14.40 alive rest: halo ring decays 0.6 s, lamp head settles, filament, clock, tooltip float |
+| B5a "A few CSS lines" | 14.40-15.80 | "CSS" 14.75, "lines," 15.30 | SC.spot on the code card 14.75-15.80 (everything else dims to 35 %, the card lifts 12 px with its shadow widening, presses back at 15.80); "Flipped." -> "CSS." by PL.into on "CSS" ("Flipped." up 40 px and out in 0.15 s; "CSS." from 60 px below, 0.20 s; never both above 0.3 opacity) | a light bar (mint, 6 px wide, one line tall = 48 px, in the code card's left gutter x 80) TRAVELS down the five lines 14.78-15.13 (0.35 s, PL.travel) and LANDS on line 5 with PL.arrive (1.0 -> 2.0x, 0.30 s) | as the bar passes each line (67 ms stagger) that line lights and its property name turns rose #ea9ab8 (`anchor-name`, `position-anchor`, `position-area`, `position-try-fallbacks`): the support colour on the secondary object | the code card | the pair and the window (spot veil 35 %) | the pair, glued left: tooltip float +-2 px, socket halo, filament (under the veil, still moving) |
+| B5b "and no script measures it" | 15.80-17.90 | "no" 16.05, "script" 16.25-16.70, "measures" 16.75, "it." 17.30-17.60 | selection 15.85 (0.40 s before "script"): warm-white dashed outline draws along the window floor under the pair; on "no" a measuring RULER draws out of the tooltip's left edge along the floor (y 1060 px, 2 px #f4efe8 70 %, ticks every 24 px, a mono 36 px label `measure()` in #b9adc4 on #1c1524, its own 2-layer shadow): the old JS way trying to come in | the ruler TRAVELS out from x 116 to the window edge 956 (16.05-16.40) and lands against the edge with a 2 px tick bounce | on "script" SC.downgrade strikes the `measure()` label (6 f wipe in #f4efe8 at 16.45) and it dims; 16.70-17.05 the ruler rolls back into the tooltip's edge (it LEAVES, nothing measures); then on "measures" the row drifts left 40 px (card 500 -> 460, 16.80-17.40, Q ease) and the tooltip rides glued, 0 px lag; on "it." SC.press (5 px) + PA.edgeLight on the tooltip rim (callback of "glued" 9.05) | the ruler, then the pair | spot released 15.80 (neighbours back to 70 %); code card holds at 100 % with its lit lines | code card (caret blinks at the end of line 5), lamp, clock |
+| B6 LOOP to frame 0 | 17.90-19.20 | silence after "it." | 17.95 the code text collapses back into its skeleton bars, bottom line first (67 ms stagger, 0.25 s per line), the line lights go out, the caret returns to slot 1: the anchor CSS is gone, so the anchor goes | the tooltip TRAVELS from its left slot back to its frame-0 pinned spot (x 740-1092, 38 % past the window edge): departs 18.35, arrives 19.05, holds 3 frames; on the way it turns back rotateY 180 -> 360 deg (18.40-18.90, content swap at 270 deg) so its nub is on its left again | mint leaves in order: tether retracts into the left socket 18.10-18.30, both sockets back to ink 18.30, tooltip rim mint -> none 18.30-18.45, left window edge glow out 18.10-18.40; pool crossfades mint-plum -> coral-warm 18.30-18.80; as the tooltip crosses the window edge (about 18.85) its outside part becomes the frame-0 coral ghost (2 px #ff6a5c 60 %, fill 8 %) | the returning tooltip | "CSS." sinks into the window title bar 18.00-18.30 (the reverse of the frame-0 rise; no headline from 18.30, as at frame 0); caption pill empties 17.90-18.20 | the row: 18.10-18.70 it scrolls left (card 460 -> 230, Q ease), 18.70-19.20 it accelerates right (ease-in) to card 324 px at 19.20 moving +340 px/s = the frame-0 scroll's own start speed; neighbours back to 70 %; filament, clock |
+
+Hand-overs (old leaves as the next arrives): code (B4a) -> tooltip + bracket (B4b, code dims 11.90) -> the flip (B4c, bracket gone at lift) -> code (B5a, spot 14.75) ->
+ruler (B5b, spot off 15.80) -> pair (17.30) -> the return (B6, code collapses 17.95). No frame without a hero; at most 3 objects in focus; at most 2 chips/labels at once
+(the bracket 11.95-13.33 and the ruler label 16.05-17.05 never overlap).
+Callbacks (L2): the room bracket (callback of the "+246 px" gap bracket at 3.62, now without a number), the coral right edge (1.45 -> 4.57 -> 9.6 -> 12.6-13.85),
+the socket (right socket 7.25 -> left socket 13.85), the press (glued 9.05 -> "it." 17.30), the headline period (coral -> mint -> mint).
+
+### F3. THE FLIP (13.33-13.98) and the reaction chain
+- Cause: contact with the window edge at 13.07 (gap 0, on "out"), SC.anticipate 13.07-13.33 (the tooltip breathes in against the wall), lift 13.33 = heard end of "out." + 0.07 s.
+- Path: from x 604-956 (centre 780, 922) to x 116-468 (centre 292, 922): 488 px left, an arc 90 px UP at its middle (centre y 922 -> 832 -> 922), passing IN FRONT of the card
+  (z above it: front layer, parallax 2). Duration 0.52 s (13.33-13.85), easing power2.inOut on x, sine on the arc, the reel's slowest move on purpose (the key moment, L-W27-11).
+- The turn: rotateY 0 -> 180 deg over the travel (perspective 900 px at 1080), content swaps at 90 deg (the edge-on frame, about 13.59) so the text is never mirrored; the
+  arrow nub moves from the tooltip's left edge to its RIGHT edge (it now points right, into the left socket). Scale 1.00 -> 1.06 at mid-path -> 1.00; its shadow grows
+  (offset 16 -> 40 px, 60 -> 35 %) at mid-path and tightens to 3 px contact on landing.
+- The card counter-moves: the fling carries the card right 180 -> 500 px under it in the same 0.52 s; they cross at about 13.55 (tooltip over the card's right third).
+- Landing 13.85: 1.5 % overshoot (7 px further left), 0.13 s settle back (settled 13.98); contact shadow snaps to 3 px; the card recoils 8 px right and back (0.15 s); the
+  new left socket (card left edge, y 922; ink dot drawn at 13.33 as the tooltip lifts) turns mint with PL.arrive (1.0 -> 2.0x, 0.30 s) and the halo (PL.rings) moves
+  to it; the tether redraws socket -> nub, 3 px solid mint, in 0.10 s; the old right socket goes back to ink (mint off) in 0.10 s.
+- Reaction chain ("in turn": one nudge each, a ring where each lands, 0.10 s apart, all done before 14.30):
+  1. 13.95 Porch card (back layer, now under the landed tooltip at x 76-468): dips 6 px and darkens 70 -> 55 % as the tooltip's shadow falls on it (PA.react), a
+     warm-white 0.6x ring (#f4efe8 40 %) where the shadow lands (its top-right corner, about x 440, y 700).
+  2. 14.05 the lamp head (a drawn part of the hero: head hinge + shade + cone) turns 14 deg toward the left (it looks at its tooltip), cone swings with it, its bulb
+     pulses +12 % (a rose 0.6x ring, #ea9ab8 40 %, round the bulb): the support colour's reaction.
+  3. 14.15 code line 5 `flip-inline` flashes mint 100 % with PL.arrive (code line landing); the code card returns 70 -> 100 % with it.
+  The neighbours carry no tooltips of their own: the window has room for one 352 px tooltip beside the 392 px card, and three tooltips would break "3 objects in focus".
+- Sound lead: the reel's ONE TURN cue (0.9 -> 3.45 kHz arc, once) starts at the lift 13.33 - 0.07 = 13.26 (after "out." ends; if the heard word ends later, the lift
+  and the cue move with it) and its landing tone sits at 13.78 (contact 13.85 - 0.07), -10 dB under the voice peak, the biggest sound of the reel; one soft tick 13.88
+  (Porch dip 13.95 - 0.07) at -18 dB; nothing after 14.30 (L5 "A" at 14.40). If the measured pause is under 0.90 s, the flip shortens to 0.45 s and keeps its landing
+  0.15 s before L5; it never slips under a word.
+
+### F4. The second colour event (13.85, the flip lands) and reachable shares
+The first colour moment stays: mint on "anchor" (section 2). The second and last: THE FLIP LIGHTS THE OTHER SIDE. On the landing frame 13.85: the left socket turns
+mint + PL.arrive; the LEFT window edge (x 64) lights mint, a 4 px line full window height with a 24 px 30 % glow, attack 0.12 s (the mirror of the coral cut edge at 1.45);
+PL.burst #2 (max 2 in the reel); the ground pool swings from the right half to the left (centre x 62 % -> 30 % over 0.40 s, lag 2-4 frames behind the tooltip); the right
+edge's coral glow goes 45 % -> 0 within 0.20 s. From 13.85 to 17.95 there is no coral on screen.
+Shares, the method fixed so the numbers are reachable (the 10 s targets were counted with saturation > 0.45, which the support hex itself fails: #ea9ab8 has S 0.34):
+270 x 480 still; a pixel counts for a role if its hue is within +-20 deg of the role hex, HSV S >= 0.30 and V >= 0.50. HARMONY (scripts/qa/harmony.py) stays the gate.
+| role | 10.0-12.5 | 12.6-13.85 | 13.85-17.9 | 17.9-19.2 |
+|---|---|---|---|---|
+| mint #5ff2b0 | 0.6-2.0 % (tether, rim, socket, code values) | 0.6-2.0 % | 1.0-2.5 % (left edge line + glow, rim 3 px, tether, both code values, caption key "CSS") | falls to 0 % (LED only) by 18.45 |
+| rose #ea9ab8 / #de5b8c | 1.5-6 % (lamp shade, cone, toggle, dimmer fill, title dot, card's lower shade) | 1.5-6 % | 2-6 % (+ the four property names from 14.78) | 1.5-6 % |
+| coral #ff6a5c | 0 % | 0.2-1.0 % (right edge glow + bracket end) | 0 % | 0.3-1.0 % from 18.85 (the frame-0 ghost; equals the frame-0 value) |
+If mint reads under the floor at 14.0 s: the left edge line goes 4 -> 6 px and the rim 1.5 -> 2 css px; if rose reads under 1.5 %: the cone alpha top end +0.1.
+Never: mint before 7.25 (LED only), coral and mint glows at the same strength on one frame (13.85 crossfade only), a third accent hue.
+
+### F5. Layout of the lower third and the bands, 10.00-19.20
+- Code card stays where it is (x 5.9-88.5 %, y 58.5-73.1 %), 5 slots; no new box below the window. Slot 4 = `        position-try-fallbacks:` (31 chars), slot 5 =
+  `          flip-inline; }` (24 chars), both under the 35-char line limit at 38 px; line 3 loses its `}` at 10.20 (it hops to slot 5).
+- Band check (no band over 15 % of the frame empty for 1 s+): 12-13.3 % top margin; headline band 13.3-23 % filled by "Pinned." (55 %) / "Flipped." / "CSS."
+  except the swaps (under 0.35 s) and 18.30-19.20 (empty as frame 0; 0.90 s, under 1 s); 23-27.3 % air (4.3 %); window 27.3-57.5 %; code card 58.5-73.1 %; desk edge 73.4 %;
+  caption pill 75-79 % (it keeps the last words of L4 "runs out." dimmed through the pause 13.26-14.40, so the band 73-82 % is never empty for 1 s+); 79-82 % air (3 %).
+- The ruler (16.05-17.05) lives inside the window (floor y 1060 px = 55.2 %), not in the lower band.
+- Caption pill unchanged (PL.captions, 66 px 800, centre y 77 %, 2-5 words, word lit on its onset); key words L4 "flips" mint at 11.42, L5 "CSS" mint at 14.75.
+- Safe area: no text in the top 12 % or bottom 18 %; the right 120 px stay clear except the clipped frame-0 tooltip ghost (as at frame 0).
+
+### F6. Loop (17.90-19.20, no cut, no fade)
+At 19.20 every element is at its seek(0) state and moving as at frame 0: row card left 324 px moving right at 340 px/s; tooltip pinned at x 740-1092 (38 % past the edge),
+nub left, coral ghost outline; no mint except the LED; pool coral-warm; neighbours 70 %; no headline; code card = dim waiting config (5 skeleton bars, caret in slot 1);
+caption pill as at 0.00. Sequence in F2 B6. Sound: no cue within 0.3 s after "it." (none before 17.90); one reverse swell 18.30-18.80 at -22 dB under the voice peak (the
+tooltip's return); true silence 18.85-19.20 so frame 0's "Why" starts clean.
+
+### F7. Kit PL / Kit SC for the extra beats (every piece of section 5 stays ON for the whole 19.2 s; ground rule 8)
+Kit PL: card (window, cards, tooltip, code card, ruler label), ground (pool swings left 13.85-14.25; mint-plum -> coral-warm 18.30-18.80), type (184 "Flipped." 13.85,
+"CSS." 14.75; code 38; label 36; caption 66), captions (L4 key "flips" mint, L5 key "CSS" mint), arrive (brace 10.50 at 0.6x, left socket 13.85, code line 5 14.15,
+light bar on line 5 15.13), burst (#2 at 13.85; the reel's last), travel (brace 10.20-10.50, THE FLIP 13.33-13.85, light bar 14.78-15.13, ruler 16.05-16.40, return
+18.35-19.05), rings (socket halo moves from the right socket to the left 13.85, off 18.30), idle (filament, clock, tooltip float, neighbour cards; every hold), into
+("Flipped." -> "CSS." 14.75; "CSS." into the title bar 18.00), alive (lamp card, tooltip).
+Kit PA: react (Porch dip 13.95, lamp head 14.05), edgeLight (tooltip rim on "it." 17.30), idle.
+Kit PF: finish('web') grade + rim + soften (the extra beats are inside the soften scan: dur 19.2).
+Kit SC: anticipate (the tooltip against the wall 13.07-13.33), downgrade ("Pinned." -> "Flipped." 13.85; the `measure()` label struck 16.45), spot (code card
+14.75-15.80), press (tooltip on "it." 17.30). deal: none (no group of 3+ parts arrives together); rowEmbed: none (slots 4-5 already wait as skeleton bars from frame 0,
+dropping rows in would fight the waiting config).
+
+### F8. Measurable targets, extra beats (1080 x 1920; read on the MP4)
+| # | target | number | kit |
+|---|---|---|---|
+| T20 | room arithmetic | right-side tooltip only while card left <= 180 px; left-side only when card left >= 468 px; tooltip never past x 956 after 7.60 until 18.85 | - |
+| T21 | brace hop | 10.20-10.50, arc 40 px, 1.5 % overshoot, 0.13 s settle, ring 0.6x | PL.travel, PL.arrive |
+| T22 | code typing | slot 4 on "fallback" 10.48-11.24, slot 5 on "flips" 11.42-11.82, 33 ms/char; line lights within 0.1 s of its first char | PL.type code 38 |
+| T23 | creep + bracket | row 100 -> 180 px 11.90-13.07; bracket 80 -> 0 px, coral over its last 24 px; edge glow 20 -> 45 % with proximity; contact on "out" (+-0.10 s of its onset) | - |
+| T24 | THE FLIP | lift = heard end of "out." + 0.07 (13.33 est.), 0.52 s, arc 90 px up, rotateY 0 -> 180, swap at 90 deg, scale peak 1.06; lands x 116-468, y 840-1004; overshoot 7 px (1.5 %), settled in 0.13 s; never under a word | PL.travel, SC.anticipate |
+| T25 | fling | card 180 -> 500 px in 0.52 s, 1.5 % overshoot, settle 0.13 s; card recoil 8 px on contact | PL.travel |
+| T26 | landing frame 13.85 | in one frame: left socket mint + arrive ring, left edge 4 px mint + 24 px 30 % glow (attack 0.12 s), PL.burst #2, "Flipped." downgrade, coral 45 -> 0 % within 0.20 s, pool centre x 62 -> 30 % in 0.40 s | PL.arrive, PL.burst, SC.downgrade, PL.ground |
+| T27 | reaction chain | Porch 13.95 (6 px dip, ring), lamp head 14.05 (14 deg, rose ring), code line 5 14.15 (mint, arrive); each within 2 frames of its time; all over by 14.30 | PA.react |
+| T28 | pair span after the flip | 71.9 % (x 116-892), centre (46.7 %, 48 %); 45-80 % in every frame 10-19.2 except the loop's travel 18.35-19.05 (the frame-0 pair span) | - |
+| T29 | headlines | "Flipped." 13.85, "CSS." 14.75, 184 px 800, top 256 px, period mint; never two above 0.3 opacity; none from 18.30 | PL.type, PL.into |
+| T30 | light bar | 6 x 48 px mint, 14.78-15.13, 67 ms per line, lands on line 5 with arrive; property names rose #ea9ab8 as it passes | PL.travel |
+| T31 | ruler | out 16.05-16.40 (x 116 -> 956, y 1060), struck 16.45 (6 f), back 16.70-17.05; label mono 36 px; at most 2 labels on screen | SC.downgrade |
+| T32 | proof drift + press | card 500 -> 460 px 16.80-17.40, tooltip lag 0 px; press 5 px on "it." | SC.press, PA.edgeLight |
+| T33 | loop | at 19.20 each element within 12 px of its seek(0) box; row velocity +340 px/s (+-15 %); mean abs diff frame 19.20 vs frame 0 under 6/255; no cut, no black frame | - |
+| T34 | colour shares | F4 table (hue +-20 deg, S >= 0.30, V >= 0.50 at 270 x 480); HARMONY PASS without a waiver on every 0.5 s still 10-19.2 | qa.palette |
+| T35 | still gaps | no hold over 1.2 s 10-19.2 (the pause 13.26-14.40 holds the flip, the chain and the halo); 2.0+ picture onsets per s | PL.idle |
+| T36 | sound | TURN cue 13.26 (lift - 0.07) with landing tone 13.78; tick 13.88; nothing under a word, nothing 14.30-14.40, nothing within 0.3 s after "it."; true silence 18.85-19.20 | - |
+| T37 | empty band | no horizontal band over 15 % of the frame empty for 1 s+ (F5) | - |
+
+### F9. STYLE FRAME note, the flip (13.50 s; description only, no image this round: budget)
+Poster frame at 13.50 (one third into the hop): plum ground, pool already sliding left (centre x 50 %). The card mid-fling at x 372-764 (34.4-70.7 %), y 644-1092
+(33.5-56.9 %), lamp lit rose, cone on the face. The tooltip in FRONT of the card's right half, centre (658, 844) = (60.9 %, 44 %), turned rotateY 60 deg (apparent width
+176 px), scale 1.04, its shadow 36 px below and soft on the card face; the nub still on its left edge. Right window edge coral glow at 40 % fading; the left window edge
+still dark (it lights on the landing); the old right socket ink, the new left socket an ink dot at (372, 922). "Pinned." at 55 % top-left; code card below with lines
+4-5 lit (`flip-inline` mint); caption pill dimmed "runs out." at 77 %. One light: the rose-warm key from the lamp and the top left, cool rim on the right edges.
+Composition check for the builder's stills sheet: one hero (the turning tooltip) in x 10-90 % / y 25-70 %, 3 layers (window floor, card, tooltip) with the tooltip's
+shadow offset doubled (parallax 2), score 8/10+ beside Ref 42 strip2 (travel-land 8.63-9.10).
+
+### F10. LOCKED lines added for the full reel (copied into the review file; lines 1-11 stay)
+12. Full reel 19.2 s: L4 10.20-about 13.26, L5 14.40-about 17.88; the flip lands in the payoff pause, lifting only after "out." ends, never under a word.
+13. The tooltip flips only when room runs out: glued on the right until its edge meets the window edge (gap 0, never clipped), then it crosses OVER the card in front of it
+    (0.52 s, arc 90 px, rotateY 0 -> 180 with the swap at 90 deg, 1.5 % overshoot, 0.13 s settle) to the card's left side; the row fling 180 -> 500 px carries the card.
+14. The second (last) colour event is the landing: the left socket and left window edge light mint, PL.burst #2, pool swings left, coral out within 0.20 s; coral
+    after 7.60 only as the room warning 12.6-13.85 and the loop's frame-0 ghost.
+15. After the landing the neighbours react in turn, one nudge each with a ring, 0.10 s apart (Porch 13.95, lamp head 14.05, code line 5 14.15), all before 14.30.
+16. Code lines 4-5 (`position-try-fallbacks:` on "fallback", `flip-inline; }` on "flips") sit in the existing 5-slot code card; no band over 15 % empty for 1 s+.
+17. On-screen words keep the facts: no "Baseline", "every browser", "always", "no JavaScript"; headlines "Flipped." and "CSS."; the ruler is struck on "script".
+18. The loop returns to frame 0 by travel only (no cut, no fade): at 19.20 every element within 12 px of its seek(0) state, the row moving right at the frame-0 speed;
+    true silence 18.85-19.20; the TURN cue is used once, for the flip.
+
+STATUS (full reel): extra beats designed; NO scene built. LOOK still NOT APPROVED from section 9 (8/10); the flip style frame is a written note only (F9).

@@ -38,8 +38,8 @@ SCRIPT: TIMED 12 Dec 2026 (first 10 s, example; re-timed after the first draft, 
 
 ## LOCKED (started by the Art director, 12 Dec; every later stage re-checks all of them)
 1. Plum ground #221a2e -> #0b0910 with a lit pool that follows the hero; never flat grey; hue 41+ deg from the last web reels (264 vs 220/223).
-2. Palette: lead mint #5ff2b0, support apricot #f4b97a, alert coral #ff6a5c, the rest neutral plum steps; HARMONY passes without a waiver.
-3. Warm key from the top left (#ffd9a8), cool rim on the right (#a8c8ff); the desk lamp is the key glow and the support colour's home in every beat.
+2. Palette: lead mint #5ff2b0, support dusty rose #ea9ab8 (hue about 340; moved from apricot #f4b97a by the HUE gate, 12 Dec), alert coral #ff6a5c, the rest neutral plum steps; HARMONY passes without a waiver.
+3. Rose-warm key from the top left (the lamp bulb glow #ffc8dc, warm rims #ffe2ec / #ffecd6), cool rim on the right (#a8c8ff, 120+ deg of hue apart); the desk lamp is the key glow and the support colour's home in every beat.
 4. The hero is the PAIR (Desk lamp card + its tooltip), 45-80 % of the width, with the drawn details listed in the direction card section 1.
 5. Frame 0: the tooltip is already clipped at the window edge and the row is already moving.
 6. The one colour moment: mint arrives on "anchor" and nowhere before it (except the LED dot); coral leaves when the tooltip lands.
@@ -48,7 +48,14 @@ SCRIPT: TIMED 12 Dec 2026 (first 10 s, example; re-timed after the first draft, 
 9. Code is typed on its spoken words and the changed line lights within 0.1 s.
 10. Effects never over a word; sound leads its picture by 60-90 ms; true silence 9.37-10.00 s.
 11. The Kit block pieces stay ON (ground rule 8).
-LOCKED: 11 of 11 hold (checked against review/web/showreel-70-anchor-flip.direction.md and the style frame, 12 Dec).
+12. Full reel 19.2 s: L4 10.20-about 13.26, L5 14.40-about 17.88; the flip lands in the payoff pause, lifting only after "out." ends, never under a word.
+13. The tooltip flips only when room runs out: glued on the right until its edge meets the window edge (gap 0, never clipped), then it crosses OVER the card in front of it (0.52 s, arc 90 px, rotateY 0 -> 180 with the swap at 90 deg, 1.5 % overshoot, 0.13 s settle) to the card's left side; the row fling 180 -> 500 px carries the card.
+14. The second (last) colour event is the landing: the left socket and left window edge light mint, PL.burst #2, pool swings left, coral out within 0.20 s; coral after 7.60 only as the room warning 12.6-13.85 and the loop's frame-0 ghost.
+15. After the landing the neighbours react in turn, one nudge each with a ring, 0.10 s apart (Porch 13.95, lamp head 14.05, code line 5 14.15), all before 14.30.
+16. Code lines 4-5 (`position-try-fallbacks:` on "fallback", `flip-inline; }` on "flips") sit in the existing 5-slot code card; no band over 15 % empty for 1 s+.
+17. On-screen words keep the facts: no "Baseline", "every browser", "always", "no JavaScript"; headlines "Flipped." and "CSS."; the ruler is struck on "script".
+18. The loop returns to frame 0 by travel only (no cut, no fade): at 19.20 every element within 12 px of its seek(0) state, the row moving right at the frame-0 speed; true silence 18.85-19.20; the TURN cue is used once, for the flip.
+LOCKED: 18 of 18 hold (12 Dec, full-reel Art director pass: 1-11 re-read against the built 10 s scene and its fix passes, 2 and 3 re-worded to the rose support and rose-warm key the scene carries (#ea9ab8, bulb #ffc8dc, qa.palette.support #ea9ab8), 12-18 written into the card's FULL REEL section; nothing dropped or shrunk).
 
 ## ART DIRECTOR (stage 3, 12 Dec, first 10 s only)
 Note: the review file has no `SCRIPT: TIMED` line; this stage worked from the Scriptwriter's REAL-VOICE REVISION windows in the .script.md (L2's new text is not re-timed). Producer to note.
@@ -94,3 +101,13 @@ One pass, kit untouched (no kit piece switched off), scene-level veil cleanup ke
 Needs the owner chat: LOCKED 2 and 3 name apricot #f4b97a and the warm key #ffd9a8; the support colour is now rose by the owner's request (hue move only; the lamp is still the key glow and the support colour's home in every beat, plum ground, mint on "anchor", coral while broken). Please re-word those two lines in the card.
 Not verified here: the real voice (PACE, MUTE, SYNC, NUMBERS, SOUND), "tooltip," heard as one word, sound cues on the real voice, FLICKER on 30 fps real-voice frames. html-validate is not installed here: npm run check ran to that step (all earlier checks ok), the html-validate step itself could not run.
 LOCKED: 11 of 11 hold (stills 0, 1.0, 2.3, 3.0, 7.3, 9.0 at 1080x1920 re-read: 1 plum ground and lit pool, 2 palette roles lead mint / support (now rose) / alert coral with HARMONY PASS, 3 warm key and lamp in every beat, 4 pair 71 % with its details, 5 frame 0 clipped and moving, 6 no mint before "anchor", 7 travel into the socket then moves with its card, 8 overlaps kept, 9 code typed on its words, 10 no effect over a word and true silence at the end, 11 kit ON).
+
+## ART DIRECTOR, full reel (stage 3, 12 Dec, extra beats 10.00-19.20)
+Card: review/web/showreel-70-anchor-flip.direction.md, section "FULL REEL, extra beats 10.00-19.20 s" (F1-F10); sections 1-9 kept, LOCKED 2-3 re-worded there too.
+Worked from the Scriptwriter's FULL REEL section in the .script.md (voice.at 0 / 2.90 / 6.40 / 10.20 / 14.40, dur 19.2); the review file still carries only the 10 s SCRIPT: TIMED line (Producer to note).
+Beats: B4a "Add a fallback" (brace hops, slot 4 types), B4b "flips when room runs out" (slot 5 types, the pair creeps to the wall, room bracket shrinks to 0), B4c THE FLIP in the pause (lift 13.33, lands 13.85 on the card's left, second colour event, reaction chain to 14.15), B5a "CSS lines" (spot + light bar down the five lines, property names rose), B5b "no script" (a measure() ruler struck and rolled back, the pair drifts glued, press on "it."), B6 loop to frame 0 by travel (17.90-19.20).
+Colour shares re-set to a method they can reach (hue +-20 deg, S >= 0.30, V >= 0.50 at 270 x 480): mint 1.0-2.5 % after the flip, rose 1.5-6 %, coral 0.2-1.0 % only 12.6-13.85 and in the loop's frame-0 ghost.
+Deviation from the brief: the neighbour cards get no tooltips of their own (no room for a second 352 px tooltip in the window, and the 3-in-focus rule); the "in turn" chain is Porch card, lamp head, code line 5.
+STYLE FRAME (flip, 13.50 s): written note only (F9), no image this round (budget). LOOK: still NOT APPROVED from round 2 (8/10).
+HAND-OFF (Art director -> Motion designer, 12 Dec): full-reel beats 10.00-19.20 designed in F1-F10 with measurable targets T20-T37 and LOCKED 12-18; build from the existing scene, every kit piece ON, re-pin every time to the heard words.
+LOCKED: 18 of 18 hold.
