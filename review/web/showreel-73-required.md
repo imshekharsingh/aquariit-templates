@@ -24,6 +24,7 @@ SCRIPT: TIMED 12 Dec 39 words, plan 16.7 s, 2.3 w/s; last word about 1.4 s befor
 voice.at 0.2 / 3.04 / 6.8 / 9.84 / 13.29 (pauses about 1.0 s, payoff pause about 1.45 s, by the rule pause = at-step - alone time + 0.5 s from 71's draft), dur 16.7 s
 
 ## CLIENT
+CURRENT DRAFT: #2
 OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
 
 ## LOCKED
@@ -61,3 +62,6 @@ PREFLIGHT-ALL: PASS 5c21480e (showreel-73-required, 25 s)
 
 ## DRAFT #2 (run 48986533792): PASS 7739f01e (draft #1 in the app); N14 on the draft -44 ms
 Sibling 71's final render read -77 ms against -47 ms on its draft (the draft reading jitters), so every cue of this scene now lands 40 ms later (KM.cue wrapper) and the Draft runs once more (draft #3) before the one render.
+
+## DRAFT #3 (run 48987620194, branch claude/web-quick-reel-73-sync): PASS 5c21480e (draft #2 in the app)
+All gates PASS; N14 median hit offset -4 ms on the draft (was -44 before the 40 ms cue shift, so about -34 ms expected on the final); PACE pauses 1.08 / 1.02 / 1.16 / 1.40 s; the same FLICKER / N5 / N4 / LOOKKIT WARNs as the sibling reels (explained in showreel-71-buttontype.md). This is the Draft before the one render.
