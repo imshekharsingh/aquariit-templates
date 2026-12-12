@@ -104,3 +104,10 @@ enters that stage, and writes each stage's hand-off line before moving on. The C
 `SCOUT: DONE <date>` · `SCRIPT: TIMED <date> <words> words, <span> s, <overall> w/s` · `LOOK: APPROVED` and `STYLE FRAME: APPROVED` ·
 `OPENING: APPROVED` · `SOUND: PLACED <date> <cues> cues, protected: <words>` · `GATE: READY TO RENDER <fingerprint>` · `CRITIC: READY`.
 A stage that starts without the previous line is a Producer fault.
+
+## Style packs, the ear and the label ledger (KIT session, 12 Dec 2026)
+A reel is judged in three layers (design/packs/README.md): the style-neutral core (checked mostly by script), ONE style pack per layer (measured targets from a reference study; only ref-42 exists, Ref 43 is dropped), and the client's Good / Not yet as the label, logged beside the grader's grade in design/studio/label-ledger.md. The Art director picks the pack and writes the `Pack:` line (stage 3); the builder runs the studio-ear skill (scripts/qa/ear.py) on every draft before the grader (stage 6) and the client hears only the 3-4 flagged clips; new references follow design/packs/intake.md. The ear and the pack check are report-only until Mon 21 Dec 2026 (open-items 47). The ear cannot hear: it reads meters.
+
+### Weekly instruction in the studio daily brief (add to the daily brief text; the scheduled task itself is not edited here)
+Once a week (Sunday evening run): (1) add one row per client Good / Not yet of the week to design/studio/label-ledger.md, beside the grade given before it and the verdict on any ear flag the client heard; (2) report the AGREE share and the largest disagreement in the weekly message (Done / In progress / Need from you); (3) write a pattern of 3 or more rows as a line in design/studio/miss-log.md; (4) change no rule from fewer than 10 rows.
+

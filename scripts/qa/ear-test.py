@@ -2,8 +2,13 @@
 """Fixture test of scripts/qa/ear.py (studio-ear, 12 Dec 2026): a synthetic stereo clip with a known truth.
 Voice-like harmonic bursts (centre), a pitched 2.3->2.5 kHz plip in a gap, a noise burst in the side channel only (gone in mono),
 a plip placed on a key word, a picture event 70 ms after the gap plip. ear.py must find each and say so."""
-import importlib.util, json, os, sys, tempfile, wave
-import numpy as np
+import importlib.util, json, os, shutil, sys, tempfile, wave
+try:
+    import numpy as np
+except ImportError:
+    print('ear-test: SKIP (numpy missing)'); sys.exit(0)
+if not (shutil.which('ffmpeg') and shutil.which('ffprobe')):
+    print('ear-test: SKIP (ffmpeg missing)'); sys.exit(0)
 
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('ear', os.path.join(here, 'ear.py')); ear = importlib.util.module_from_spec(spec); spec.loader.exec_module(ear)

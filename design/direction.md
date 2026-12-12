@@ -99,3 +99,8 @@ owner's references (design/references.md), named per line. Nothing may simply ap
 - A voice line near the pace limit (render 2 read 4.55 words/s): shorter sentences, a breath after each.
 
 - (owner, 24 Nov 2026, storage-gap) The starter copies the look, light, type and pacing of the gold reel, never its hero object or layout. The critic fails a reel whose main object matches any of our last 5 reels.
+
+## Pack line (KIT session, 12 Dec 2026): style packs, REPORT-ONLY until Mon 21 Dec 2026
+Why: "premium" had silently come to mean "Ref 42's style". A reel now takes ONE style pack per layer (transitions, sound, light, captions, look), completely; the pack's measured targets (design/packs/<id>.md) are copied into the card's lines, and the style-neutral core is checked beside it (design/packs/README.md).
+- `Pack: ref-42` (every layer from the one pack), or per layer `Pack: transitions=ref-42 sound=ref-42 light=ref-42 captions=ref-42 look=ref-42`, or `Pack: none: <reason>`. Never a mix of parts of two packs inside one layer.
+- Check: `node scripts/qa/pack-check.mjs <channel> <name>` prints which targets the reel's own measurements meet (MEET / MISS / NOT MEASURED; measurements: the studio-ear json and review/<ch>/<name>.measure.json). REPORT-ONLY (WARN): it never blocks a gate. On Mon 21 Dec the owner chat decides hard or keep (design/open-items.md).

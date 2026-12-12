@@ -3851,3 +3851,9 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Lesson: a core built so both references score full by construction still rates Ref 43 lowest when read blind; and a grader reading overall L/R correlation misses Ref 43's side-channel effects: brief any re-run to read L-R separately.
 ## 12 Dec 2026 - web reel plan for 13/14 Dec (planning session, owner chat @parent)
 - design/proposals/web-reel-plan-2026-12-13.md: options A (67-faq Sun 13), B (Mon 14), C (new reel); recommendation A with fallback to B; steps, money asks, session archive list. Plan only, nothing built.
+
+## 12 Dec 2026 - style packs + studio-ear + intake + label ledger (KIT session session_01AYvWRkDLmT5SsYnSbKRdCn; branch claude/packs-intake; client approved about $5-8, hard cap $8)
+- .claude/skills/studio-ear + scripts/qa/ear.py + scripts/qa/ear-test.py (ffmpeg + numpy; report-only): loudness, true peak, stereo width, MONO FOLD-DOWN, silences, SYNC (ref-lab sound_sync), masking, FLAGS (6 s WAV + spectrogram). Tested on Ref 42 / Ref 43 audio (refs-fetch artifacts) and the 68-enterkey final; the anchor-flip 10 s draft was not reachable (UNVERIFIED). design/packs/ (README, ref-42.json/.md from existing study numbers, intake.md), scripts/qa/pack-check.mjs + test, a `Pack:` line in the direction card template, design/direction.md, studio-art-director; design/studio/label-ledger.md; workflow.md and studio README paragraphs; open-items 47-49; review/kit/packs-2026-12-12.md.
+- Nothing touched: scripts/explainer/anchor-flip.*, review/web/showreel-70-anchor-flip*, captions.json, scripts/kit/*.js, any gate's pass/fail. No renders or drafts, no installs.
+- Lesson: the CI runner has no ffmpeg (ref-lab-test skips); a QA test that needs ffmpeg must skip like it, or the whole push is refused (the first push, claude/ear-skill, failed on exactly that; its content is in this branch).
+
