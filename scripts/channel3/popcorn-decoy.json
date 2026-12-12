@@ -30,7 +30,7 @@
  },
  "experiment": {
   "id": "c3-design-series",
-  "change": "decoy pricing at a snack counter: one saffron spotlight carries the story (small -> medium -> both -> large), +50c is the brightest thing before the crowd walks after the light",
+  "change": "draft #10: one person and one tub lit at a time; the spotlight crosses the medium and rests on the large; the walkers go one at a time and each lands with an arrival ring",
   "vs": "median"
  },
  "caption": "Why do you end up buying the large popcorn? 🍿 With only a small and a large, the small often seems enough. Add a medium priced just under the large, and the large suddenly looks like a bargain.\n\n1. The medium is a decoy: almost the price of the large, for less popcorn.\n2. Next to it, the large looks cheap, so more people move up.\n3. Researchers call this the decoy (or attraction) effect, first shown by Huber, Payne and Puto in 1982.\n\nThe useful bit: cover the middle option with your hand and ask which of the other two you would buy. Later studies (Frederick, Lee and Baskin, 2014) found the effect can be weak, so it does not work on everyone, every time.\n\nSources: Huber, Payne and Puto (1982), Journal of Consumer Research 9(1); Frederick, Lee and Baskin (2014), Journal of Marketing Research. Prices are example prices; the tubs and people are drawn examples, no real cinema.\n\nWhich menu has tricked you like this? 👇 Send this to the friend who always goes large.",
@@ -134,5 +134,10 @@
  },
  "capture": {
   "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs)"
  }
 }
