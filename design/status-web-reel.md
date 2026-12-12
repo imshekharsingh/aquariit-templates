@@ -1,4 +1,4 @@
-# Status: web reel "anchor flip" (showreel-70-anchor-flip), full reel, post target SUN 13 Dec 14:00 IST (client order change 12 Dec: draft 1 in the app by about 23:00 IST Sat; render dispatched by 09:30 Sun; Output QA + critic by 12:30 Sun; captions.json on main by 13:27 Sun; HELD if not clear by 12:30 Sun)
+# Status: web reel "anchor flip" (showreel-70-anchor-flip), full reel, post target MON 14 Dec 14:00 IST (client, 12 Dec evening: moved from Sunday; captions.json postOn 2026-12-14, hidden true; hold if not clear in time, never post as is)
 
 Kept true by the other account's builder/owner chat after every stage; read by the first-account owner chat. Last update: 12 Dec (stages 1-5 done; DRAFT #3 in the app (stage 6): waiting for the client).
 
