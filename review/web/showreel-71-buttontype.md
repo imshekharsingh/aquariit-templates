@@ -23,7 +23,7 @@ TIMING (Voice check run 48981568065, speed 1.0, alone; "sign in" was heard as "s
 voice.at 0.2 / 3.36 / 6.82 / 9.84 / 13.7, dur 17.1 s (last word about 1.4 s before the end)
 
 ## CLIENT
-CURRENT DRAFT: #1
+CURRENT DRAFT: #2
 OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
 CLIENT NOTES: 0 of 0 hold (draft #1)
 (Written by the owner chat on 12 Dec, not by an independent reviewer: quick reels run without a reviewer by the client's call above; the client has left no notes on draft #1, so 0 of 0 is true. The builder did not write it.)
@@ -68,3 +68,6 @@ OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, 
 PREFLIGHT-ALL: PASS 9107ad00 (showreel-71-buttontype, 28 s)
 
 ## RENDER #1 (run 48985144301, v1, 12 Dec 20:05-20:07 IST): Output QA all PASS (one FLICKER WARN), OWNERCHECK N14 FAIL: median hit offset -77 ms (rule -60 to +45); N7 PASS 0.57 s; N5 WARN 0.00. The run failed at the owner-check step. The defect the draft could not show (the draft reads +-90 ms jitter, -47 there). Fix: every cue of the scene lands 40 ms later (KM.cue wrapper in the scene), then Draft #3 and the one allowed second render (render #2, named defect: N14 sound offset).
+
+## DRAFT #3 (run 48986766197, branch claude/web-quick-reel-71-sync): PASS 9107ad00 (draft #2 in the app)
+All gates PASS; N14 median hit offset -10 ms on the draft (was -47 before the 40 ms cue shift; the final read -77 ms on render #1, so about -37 ms expected); PACE pauses 1.14 / 1.16 / 1.16 / 1.46 s; the same FLICKER / N5 / N4 WARNs as draft #2 (explained above). This is the Draft before render #2.
