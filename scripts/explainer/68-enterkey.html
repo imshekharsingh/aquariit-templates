@@ -1877,7 +1877,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var WAVE = null;
   function wave(t){ if (!WAVE) { var e = $('ent'), eb = e.getBoundingClientRect(), cx = eb.left + eb.width / 2, cy = eb.top + eb.height / 2; WAVE = KEYS.map(function(k){ var b = k.getBoundingClientRect(); return { k: k, d: Math.hypot(b.left + b.width / 2 - cx, b.top + b.height / 2 - cy), last: '' }; }); var mx = Math.max.apply(null, WAVE.map(function(w){ return w.d; })) || 1; WAVE.forEach(function(w){ w.d /= mx; }); }
     WAVE.forEach(function(w){ var d0 = A.morph + .06 + w.d * .5, x = P(t, d0, d0 + .3), b = x > 0 && x < 1 ? Math.sin(Math.PI * x) : 0, sh = 'inset 0 2px 0 rgba(' + (b > .01 ? '125,176,247,' + (.12 + .8 * b).toFixed(2) : '255,255,255,.12') + '),0 2px 0 rgba(0,0,0,.32)'; if (sh !== w.last) { w.last = sh; w.k.style.boxShadow = sh; } }); }
-  function warm(t){ wave(t); var k = E.inOut3(P(t, A.ret, A.ret + .2)) * (1 - E.inOut3(P(t, A.morph - .24, A.morph - .03))), kd = E.inOut3(P(t, A.ret, A.ret + .3)) * (1 - E.inOut3(P(t, A.morph - .05, A.morph + .25)));
+  function warm(t){ wave(t); var k = E.inOut3(P(t, A.ret, A.ret + .2)) * (1 - (t >= A.morph + .16 ? 1 : 0)), kd = E.inOut3(P(t, A.ret, A.ret + .3)) * (1 - E.inOut3(P(t, A.morph - .05, A.morph + .25)));
     var base = PL.color.mix('#2b2f37', '#1f2229', kd); if (base !== curBase) { curBase = base; BASEC = base; KEYS.forEach(function(q){ if (q !== lastLit) { q.style.background = base; q.style.color = PL.color.mix('#a3a8b2', '#6a6f78', kd); } }); }
     $('entS').style.boxShadow = t >= A.morph ? 'inset 0 2px 0 rgba(255,255,255,.55),0 10px 16px rgba(0,0,0,.5),0 3px 0 rgba(0,0,0,.4)' : 'inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)';
     var r = $('entR'); r.style.background = 'linear-gradient(180deg,' + PL.color.mix('#ec8f4a', '#c9765c', k) + ',' + PL.color.mix('#cc6a2a', '#9e4f3a', k) + ')'; r.style.color = PL.color.mix(PL.color.mix('#2a2118', '#f4efe8', k), '#a8604a', .45 * E.inOut3(P(t, A.s2, A.s2 + .3)) * k);
@@ -1953,8 +1953,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx(chip, function(t){ var d = P(t, A.chip - .22, A.chip), q = d * d; return { o: P(t, A.ct0 - .1, A.ct0), ty: -14 * (1 - q) + (t > A.chip ? 2.5 * Math.sin(Math.PI * P(t, A.chip, A.chip + .18)) : 0) }; });
     PK.fx($('fedge'), function(t){ return { o: E.out3(P(t, A.chip, A.chip + .3)) }; });
     // L4: the key turns into the search key on the word, one burst; one tap sends it and the keyboard turns into two result rows
-    PK.fx($('entR'), function(t){ var k = E.inOut3(P(t, A.morph - .24, A.morph - .03)); return { o: 1 - k }; });
-    PK.fx($('entS'), function(t){ var k = P(t, A.morph, A.morph + .22); return { o: k < 1 ? E.out3(k) : 1, s: mixv(.88, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
+    PK.fx($('entR'), function(t){ return { o: t >= A.morph + .16 ? 0 : 1 }; });   // the search face fades in ON TOP of the return face (one 0.2 s dissolve, never an empty slot)
+    PK.fx($('entS'), function(t){ var k = P(t, A.morph - .04, A.morph + .16); return { o: k < 1 ? E.inOut3(k) : 1, s: mixv(.88, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
     PK.fx($('ent'), function(t){ var k = P(t, A.morph, A.morph + .3); return k > 0 ? { s: 1 + .06 * E.back(k, 2.2), ty: -14 * E.out3(k) } : null; });   // the search key lifts 1.12x with overshoot and settle on the swap
     PK.sweep($('entS'), A.morph + .12, { d: .5 });
     if (typeof PA !== 'undefined') { PA.edgeLight($('ent'), A.ret, { color: '#e59a7e', peak: .8 }); PA.edgeLight($('ent'), A.morph + .3, { color: '#a8c8ff', peak: .8 }); }
@@ -1962,10 +1962,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
     PK.fx(kb, function(t){ var d = E.inOut3(P(t, A.ct0 - .1, A.ct0 + .3)) * (1 - E.inOut3(P(t, A.morph - 1.15, A.morph - .8))); return d > 0 ? { ty: 21 * d, s: 1 - .06 * d } : null; });   // T2: on "Add enterkeyhint" the keyboard steps back to 45 % and drops 4 %; it returns on "Now the key says"
-    PK.fx(kb, function(t){ var k = P(t, A.into - .06, A.into + .36); k = k * k; return k > 0 ? { ty: 640 * k, o: 1 - P(t, A.into + .02, A.into + .24) } : null; });   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .14, A.into + .3)); return { o: E.out3(P(t, A.into - .14, A.into + .15)), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
-    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .04, { accent: BLUE });
-    [].forEach.call(rows, function(rw, i){ PK.fx(rw, function(t){ return { o: E.out3(P(t, re.times[i] - .02, re.times[i] + .45)) }; }); });
+    PK.fx(kb, function(t){ var k = P(t, A.into - .45, A.into - .15); k = k * k; return k > 0 ? { ty: 700 * k } : null; });   // T3 (grader, draft 3): the keyboard keeps its colours and slides straight out (ease-in 0.38 s); the card rises only after its top edge has passed the card's bottom   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .24, A.into + .16)); return { o: P(t, A.into - .24, A.into - .14), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
+    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into - .22, { accent: BLUE, g0: 4, g1: 4 });
+    [].forEach.call(rows, function(rw, i){ PK.fx(rw, function(t){ return { o: P(t, re.times[i] - .02, re.times[i] + .08) }; }); });
     [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
