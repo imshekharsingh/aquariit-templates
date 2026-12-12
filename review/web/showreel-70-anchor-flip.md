@@ -35,7 +35,7 @@ RUNNER-UPS:
 SCOUT: DONE 12 Dec. Chosen: anchor-flip. Open issue for the owner chat: MDN and web.dev were not reachable (network), so the MDN page and the Baseline label are unconfirmed; spec source and BCD are read.
 
 SCRIPT: TIMED 12 Dec 2026 (first 10 s, example; re-timed after the first draft, motion designer) 23 words, 9.5 s, 2.4 w/s overall; line lengths measured on the real voice (L1 2.24, L2 2.48, L3 2.98 s, Voice check runs 48971411578 / 48971922600 / 48972434225), voice.at 0.00 / 2.90 / 6.40; see the RE-TIMED section of showreel-70-anchor-flip.script.md
-SCRIPT: TIMED 12 Dec 2026 (full reel, 42 words, L4 and L5 timed on the real voice: Voice check runs 48976241212 and 48976486659; L1 2.24 s, L2 2.48 s, L3 2.98 s, L4 2.96 s, L5 3.38 s; voice.at 0.00 / 2.90 / 6.25 / 10.05 / 14.25; reel dur 19.2 s; see the FULL REEL section of showreel-70-anchor-flip.script.md)
+SCRIPT: TIMED 12 Dec 2026 (full reel, 42 words, L4 and L5 timed on the real voice: Voice check runs 48976241212 and 48976486659; L1 2.24 s, L2 2.48 s, L3 2.98 s, L4 2.96 s, L5 3.38 s; voice.at 0.00 / 2.84 / 6.19 / 9.81 / 13.85 (re-pinned after draft 1, run 48986221750: only PACE failed, heard pauses 1.22 / 1.16 / 1.34 / 1.66 s; each non-payoff pause must be 1.2 s or less, the payoff 1.6 s or less); reel dur 19.2 s; see the FULL REEL section of showreel-70-anchor-flip.script.md)
 
 ## LOCKED (started by the Art director, 12 Dec; every later stage re-checks all of them)
 1. Plum ground #221a2e -> #0b0910 with a lit pool that follows the hero; never flat grey; hue 41+ deg from the last web reels (264 vs 220/223).
