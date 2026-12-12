@@ -1973,12 +1973,12 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     PK.fx($('codew'), function(t){ var k = t < A.code - .45 ? .3 : t >= A.loop + .3 ? 1 - IO(P(t, A.loop + .3, A.loop + .55)) : mix(.3, 1, EASE(P(t, A.code - .4, A.code - .02))); return { s: Math.max(.01, k) }; });   // the pill grows out of the badge as it travels; shrinks at the loop
     PL.idle($('card'), { from: 0, to: DUR }); PL.idle($('code'), { from: A.code + .6, to: A.loop });
     // tags: SC.deal (accelerating, lowest visible row first), SC.press on each landing, PL.arrive ring, the row reacts
-    var ts = SC.cues(3, A.tg0, { g0: 15, g1: 11 }), order = [2, 1, 0], land = [];
-    order.forEach(function(r, k){ land[r] = ts[k] + .27; });
+    var ts = SC.cues(3, A.tg0, { g0: 18, g1: 14 }), order = [2, 1, 0], land = [];
+    order.forEach(function(r, k){ land[r] = ts[k] + .4; });
     land[WANT] = A.now + .75;
     var fromOf = function(r, at){ layout(at); var b = $('tgw' + r).getBoundingClientRect(), c0 = $('code').getBoundingClientRect(); return { x: (c0.right - 30 - (b.left + b.width / 2)) * 2, y: (c0.top + c0.height / 2 - (b.top + b.height / 2)) * 2 }; };
-    order.forEach(function(r, k){ SC.deal([$('tgw' + r)], ts[k], { times: [ts[k]], from: fromOf(r, land[r] - .02), lift: 90 }); });
-    SC.deal([$('tgw' + WANT)], land[WANT] - .27, { times: [land[WANT] - .27], from: fromOf(WANT, land[WANT] + .02), lift: 90 });
+    order.forEach(function(r, k){ SC.deal([$('tgw' + r)], ts[k], { times: [ts[k]], from: fromOf(r, land[r] - .02), lift: 90, fly: 12, settle: 6 }); });
+    SC.deal([$('tgw' + WANT)], land[WANT] - .4, { times: [land[WANT] - .4], from: fromOf(WANT, land[WANT] + .02), lift: 90, fly: 12, settle: 6 });
     A.tags = land; [0, 1, 2, WANT].forEach(function(r){ SC.press($('q' + r), land[r], { dip: 4 }); PL.arrive($('tgw' + r), land[r], { color: ACC, id: 'tag' + r }); PA.react($('q' + r), land[r], { cause: land[r], amp: .03, flash: .14, id: 'q' + r + 'l' }); });
     TAPS.forEach(function(q){ if (q.t > 0 && q.t < DUR) PA.react($('q' + q.i), q.t, { cause: q.t, amp: .03, flash: .12, id: 'q' + q.i }); });
     PULSE.forEach(function(p){ PA.react($('q' + p.b), p.t1, { cause: p.t1, amp: .03, flash: .14, id: 'q' + p.b + 'p' }); });
@@ -2130,10 +2130,10 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   function finger(t, c){
     var EX = 415, EY = 905;   // the resting hand stays clear of the right border (EDGES): the tip peeks in from the bottom
     
-    if (A.swipe != null && t >= A.swipe - .55 && t < A.swipe + 1.1) {   // the swipe on the phone page: in from the corner, the glass is pressed, the thumb drags down with the page, lifts away
+    if (A.swipe != null && t >= A.swipe - .8 && t < A.swipe + 1.2) {   // the swipe on the phone page: in from the corner, the glass is pressed, the thumb drags down with the page, lifts away
       var s = t > A.swipe + .62 ? PB : scrollS(t), p = scr(c, CARD.x + LIST.x + 340, CARD.y + LIST.y + 96 + s);
-      if (t < A.swipe) { var e = EASE(P(t, A.swipe - .55, A.swipe - .02)), q0 = scr(c, CARD.x + LIST.x + 340, CARD.y + LIST.y + 96); return [mix(EX, q0[0], 1 - (1 - e) * (1 - e)), mix(EY, q0[1], e)]; }
-      if (t > A.swipe + .75) { var l = EASE(P(t, A.swipe + .75, A.swipe + 1.1)); return [mix(p[0], EX, l * l), mix(p[1], EY, l)]; }
+      if (t < A.swipe) { var e = IO(P(t, A.swipe - .8, A.swipe - .02)), q0 = scr(c, CARD.x + LIST.x + 340, CARD.y + LIST.y + 96); return [mix(EX, q0[0], 1 - (1 - e) * (1 - e)), mix(EY, q0[1], e)]; }
+      if (t > A.swipe + .75) { var l = IO(P(t, A.swipe + .75, A.swipe + 1.2)); return [mix(p[0], EX, l * l), mix(p[1], EY, l)]; }
       return p; }
     var prev = null, next = null; TAPS.forEach(function(q){ if (q.t <= t) prev = q; else if (!next) next = q; });
     var at = function(q){ var w = rowWorld(q.i, q.t, q.x); return scr(c, w[0], w[1]); };
@@ -2141,9 +2141,9 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
       var a = at(prev), b = at(next), k = EASE(P(t, Math.max(prev.t + .25, next.t - 1.2), next.t - .06)), lift = Math.sin(Math.PI * k) * 26;
       var x = mix(a[0], b[0], k), y = mix(a[1], b[1], k) - lift; return [x, y + 3 * P(t, next.t - .08, next.t)]; }
     var fx = prev && prev.fast ? .45 : 0;
-    if (prev && t < prev.t + .8 - fx) { var pp = at(prev), l2 = EASE(P(t, prev.t + .1, prev.t + .8 - fx)); return [mix(pp[0], EX, l2 * l2), mix(pp[1], EY, l2)]; }   // back down to the bottom right corner on a curve
-    var fa = next && next.fast ? .4 : 0;
-    if (next && t >= next.t - .85 + fa) { var q = at(next), e2 = EASE(P(t, next.t - .85 + fa, next.t - .06)); return [mix(EX, q[0], 1 - (1 - e2) * (1 - e2)), mix(EY, q[1], e2) + 3 * P(t, next.t - .08, next.t)]; }   // in from the bottom right corner on a curve
+    if (prev && t < prev.t + .8 - fx) { var pp = at(prev), l2 = IO(P(t, prev.t + .1, prev.t + .8 - fx)); return [mix(pp[0], EX, l2 * l2), mix(pp[1], EY, l2)]; }   // back down to the bottom right corner on a curve
+    var fa = next && next.fast ? .55 : 0;
+    if (next && t >= next.t - 1.15 + fa) { var q = at(next), e2 = IO(P(t, next.t - 1.15 + fa, next.t - .06)); return [mix(EX, q[0], 1 - (1 - e2) * (1 - e2)), mix(EY, q[1], e2) + 3 * P(t, next.t - .08, next.t)]; }   // in from the bottom right corner on a curve
     if (!prev && next && next.t === 0) return at(next);
     return null; }
   function setHL(el, i){ var k = i < 0 ? '' : HL[i]; if (el.__k === k) return; el.__k = k; el.innerHTML = k; var u = el.querySelector('u'); if (u && HLS[i] && HLS[i] < 94) u.style.fontSize = HLS[i].toFixed(1) + 'px'; }
