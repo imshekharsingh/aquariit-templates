@@ -1962,7 +1962,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
     PK.fx(kb, function(t){ var d = E.inOut3(P(t, A.ct0 - .1, A.ct0 + .3)) * (1 - E.inOut3(P(t, A.morph - 1.15, A.morph - .8))); return d > 0 ? { ty: 21 * d, s: 1 - .06 * d } : null; });   // T2: on "Add enterkeyhint" the keyboard steps back to 45 % and drops 4 %; it returns on "Now the key says"
-    PK.fx(kb, function(t){ var k = P(t, A.into - .06, A.into + .36); k = k * k; return k > 0 ? { ty: 640 * k } : null; });   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
+    PK.fx(kb, function(t){ var k = P(t, A.into - .06, A.into + .36); k = k * k; return k > 0 ? { ty: 640 * k, o: 1 - P(t, A.into + .02, A.into + .24) } : null; });   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
     PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .14, A.into + .3)); return { o: E.out3(P(t, A.into - .14, A.into + .15)), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
     var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .04, { accent: BLUE });
     [].forEach.call(rows, function(rw, i){ PK.fx(rw, function(t){ return { o: E.out3(P(t, re.times[i] - .02, re.times[i] + .45)) }; }); });
