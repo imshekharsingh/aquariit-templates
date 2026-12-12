@@ -1,7 +1,7 @@
 {
  "name": "showreel-70-anchor-flip",
  "seek": "scripts/explainer/anchor-flip.html",
- "style": "A Lumo window: the row scrolls, the tooltip pinned to the window is cut at its edge (coral); name the card an anchor and the tooltip travels into its socket (mint) and moves with its card. First 10 s only (example).",
+ "style": "A Lumo window: the row scrolls, the tooltip pinned to the window is cut at its edge (coral); name the card an anchor and the tooltip travels into its socket (mint) and moves with its card; add a fallback and it flips over its card to the left when room runs out (second mint event). Full reel 19.2 s, loops to frame 0.",
  "dur": 19.2,
  "fps": 60,
  "blur": 3,
@@ -17,10 +17,10 @@
   "gap": 0.8,
   "at": [
    0.0,
-   2.9,
-   6.4,
-   10.2,
-   14.4
+   2.84,
+   6.19,
+   9.81,
+   13.85
   ]
  },
  "qa": {
@@ -82,7 +82,7 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 10,
+  "dur": 19.2,
   "beats": [
    [
     0,
@@ -91,40 +91,84 @@
    ],
    [
     2.9,
-    6.4,
+    6.1,
     "stuck"
    ],
    [
-    6.4,
-    10,
+    6.1,
+    10.05,
     "anchor"
+   ],
+   [
+    10.05,
+    12.674909999999999,
+    "fallback"
+   ],
+   [
+    12.674909999999999,
+    14.55972,
+    "flipped"
+   ],
+   [
+    14.55972,
+    17.95,
+    "css"
    ]
   ],
   "steps": [
    [
     0,
-    6.4
+    6.1
    ],
    [
-    6.4,
-    10
+    6.1,
+    12.674909999999999
+   ],
+   [
+    12.674909999999999,
+    19.2
    ]
   ],
   "moves": [
    [
-    3.1,
-    3.65,
+    2.9998599999999995,
+    3.5298599999999993,
     "card flick"
    ],
    [
-    7.25,
-    7.73,
+    7.13117,
+    7.6111699999999995,
     "tooltip lands"
    ],
    [
-    8.62,
-    9.37,
+    8.045469999999998,
+    8.795469999999998,
     "pair glides"
+   ],
+   [
+    10.05,
+    10.48,
+    "brace hops"
+   ],
+   [
+    11.54631,
+    12.414909999999999,
+    "pair creeps"
+   ],
+   [
+    12.674909999999999,
+    13.32491,
+    "the flip"
+   ],
+   [
+    16.6,
+    17.200000000000003,
+    "proof drift"
+   ],
+   [
+    18.1,
+    19.2,
+    "loop"
    ]
   ]
  }

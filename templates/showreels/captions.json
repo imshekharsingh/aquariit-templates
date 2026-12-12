@@ -5854,5 +5854,59 @@
    "source": "plan",
    "wordsPerS": 2.3
   }
+ },
+ "showreel-70-anchor-flip": {
+  "channel": "web",
+  "postOn": "2026-12-13",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why is your tooltip always cut off? Name the card an anchor and the tooltip stays glued to it. Add a fallback, and it flips to the other side when room runs out.\n\n1. anchor-name makes the card an anchor; position-anchor pins the tooltip to it.\n2. position-try-fallbacks: flip-inline tells the tooltip where to go when the default spot would be cut off.\n3. A few CSS lines, and no script has to measure it.\n\nWorks in current Chrome, Firefox and Safari; older browsers ignore it. Sources: the CSS anchor positioning spec (W3C CSS Working Group) and MDN browser-compat data. The Lumo app is an invented example.\n\nWhich tooltip keeps getting cut off on your site? 👇 Send this to the dev who still measures it in JavaScript.",
+  "aiLabel": false,
+  "about": "Why does your tooltip get cut off? Name the card an anchor, pin the tooltip to it, and give it a fallback: it flips to the other side when there is no room.",
+  "concept": "one plum window (invented Lumo app): the row scrolls and the tooltip is cut at the edge (coral), the card becomes an anchor and the tooltip lands in its socket (mint), the fallback flips it across the card, then the loop returns (floor 65-lazy-v3, Ref 42 look and flow)",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why is your tooltip",
+    "cut off?"
+   ],
+   "t": 1.9
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontenddev",
+   "#csstips"
+  ],
+  "keywords": [
+   "anchor positioning",
+   "tooltip cut off",
+   "CSS tooltip",
+   "position-anchor",
+   "position-try-fallbacks"
+  ],
+  "palette": "black",
+  "sources": [
+   {
+    "url": "https://raw.githubusercontent.com/w3c/csswg-drafts/main/css-anchor-position-1/Overview.bs",
+    "note": "CSS anchor positioning spec source (scout, 12 Dec 2026)"
+   },
+   {
+    "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/position-try-fallbacks.json",
+    "note": "MDN browser-compat data: position-try-fallbacks (scout, 12 Dec 2026)"
+   }
+  ],
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a rose porcelain Desk lamp card with its tooltip cut off at the window edge, then glued, then flipped",
+   "hookType": "question",
+   "lengthS": 19.2,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.35
+  }
  }
 }

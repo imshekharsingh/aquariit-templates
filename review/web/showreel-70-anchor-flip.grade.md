@@ -131,3 +131,101 @@ Booked: Motion designer 9 (1, 2, 3, 5, 6, 7, 9, 10, 11), Sound designer 1 (4), A
 
 DRAFT REVIEW (stills round, grader, 12 Dec): FIX (11 items). PREMIUM 7/8/7.5 /10, COMPOSITION 7/10; LOCKED: 8 of 11 hold. LOOK: NOT APPROVED.
 CRITIC: NOT READY (items 1-11; no MP4 yet).
+
+## GRADE, full reel stills round (12 Dec)
+Independent grader (studio-critic v4; built nothing in this reel). Full reel 19.2 s, scene scripts/explainer/anchor-flip.html, config
+review/web/showreel-70-anchor-flip.config.json, branch claude/web-full-reel-build3. Beside Ref 42 = 9 (only reference). No MP4, no sound heard.
+
+How it was read: scratch copy of scripts/showreel/stills.mjs logic at 1080 x 1920 (540 x 960, scale 2). SIM = simulated voice via setVoice
+(flow.mjs simWords: "anchor:" 7.257-7.541, "flips" 11.546, "out." 12.593-12.735, "A" 14.40, "CSS" 14.71, "script" 15.806-16.091, "it." 16.59-16.685);
+EST = no setVoice, the scene's own word estimates = the card's times (lift 13.333, landing 13.850), used for the flip and the loop because the sim
+voice puts the flip 0.5 s earlier (12.805). Stills every 0.5 s 0-19.0 (SIM), every 0.1 s 7.0-7.8 (SIM), 13.0-14.6 and 17.7-19.2 (EST); DOM boxes per
+60 fps frame 6.9-7.9 (SIM), 12.6-13.6 (SIM), 12.9-14.5 (EST), 15.6-16.9 (SIM), 17.7-19.2 (EST). 360 px side by side with Ref 42 full-8.20s.
+Shares by the card's F4 method (270 x 480, hue +-20 deg, S >= 0.30, V >= 0.50); HARMONY on 11.0, 14.0, 16.5, 18.8. Scratch files (not in git):
+/tmp/claude-0/s/397938235459/scratchpad/grade2/ (sheetA/B, sheetF, sheetL, sheetM, crop-flip, halo.png, pills.jpg, ruler.jpg, side360.jpg).
+
+CLIENT NOTES: 0 of 0 hold (no CLIENT section in the review file; no draft in the app yet).
+
+### Measured, T1-T37
+| # | measured | |
+|---|---|---|
+| T1-T4 | window x 64-956; hero 392 x 448; tooltip 352 x 164, landed y 840-1004; pair 71-72 % | PASS |
+| T5 | 184 px, top 256; dots p1/p2 box-painted (gatekeeper a) | FAIL (fix 10) |
+| T6 | code card y 58.5-73.1 %, 5 slots | PASS (ruled) |
+| T7 | pill centre 77 % (ruled); unspoken words shown at about 85 % of lit white, group on screen 0.15-0.8 s before its words (0.50 "tooltip" 0.707; 7.40 "stays" 8.195; 14.50 "lines," 14.91); key "flips" mint at 11.50 (word 11.546) | FAIL (fix 2) |
+| T8 | safe area clear | PASS |
+| T9 | landing SIM: travel from the heard "anchor" 7.257, contact about 7.63, overshoot 1-2 px, settled 7.667 | PASS |
+| T10-T11 | not re-measured; selections seen 6.75 (warm white), 10.0, 15.85 | PASS |
+| T12 | arrive rings seen (socket 7.30, Porch 14.0, line 5 14.2); burst #2 rays not seen in stills | MP4 |
+| T13 | pool follows; it also shows as a mint/grey dome above the window top 7.4-7.7 and 18.3-18.6 | PARTLY (fix 12) |
+| T14/T34 | mint 0.17-0.38 % 10-13.3 (target 0.6-2.0), 0.44-0.73 % 13.5-18.0 (target 1.0-2.5); rose 3.5-5.9 % PASS; coral 0.20 % 12.5-13.0 PASS, loop 0.05 % = frame 0 PASS | FAIL mint (fix 3) |
+| T15 | HARMONY PASS (H1 100 %, H3 9.1 %, H4 0.63, H5 0.030, H6 0.22; 4 samples 11-18.8) | PASS |
+| T16/T35 | hero core still 3.07 s from 4.2 (gatekeeper c); 10.0-13.3 reads as one held frame at 360 px (code typing + 6 % back-off + 8 % creep only) | FAIL (fix 3, 6) |
+| T17 | first change at 0.00, onsets 2+/s | PASS |
+| T18 | grey speckle halo 6-40 px round the tooltip 7.6-18.3, worst on Porch 13.85-18.3, plus banded vertical streaks of the left mint glow on Porch's left 60 px | FAIL (fix 1) |
+| T19 | 3 layers | PASS |
+| T20 | tooltip right edge 956 at contact 13.03-13.33, never past 956 until 18.80 | PASS |
+| T21-T22 | brace hop and typing seen on their words; slot 5 starts 0.15 s before the heard "flips" (picture lead) | PASS (lead noted in fix 2) |
+| T23 | contact 13.07 EST, inside "out." | PASS |
+| T24 | lift 13.333 (= 13.26 + .07), land 13.850, arc 112 px (target 90), swap at 13.600, overshoot 7 px at 13.90, settled 13.983; edge-on frames 13.583-13.617 (width 90/26/36 px) show garbled smeared text | numbers PASS, read FAIL (fix 4) |
+| T25 | card 180 -> 500, first 60 fps step +45 px at 13.350 (gatekeeper b), recoil 13 px | FAIL (fix 5) |
+| T26 | left socket mint 13.850, "Flipped." from 13.917, left edge line on; pool swing about 5 % (deviation 2) | PARTLY (fix 3) |
+| T27 | Porch ring 14.0, code line 5 14.2; lamp head 14 deg hard to read at 360 px | PASS (weak) |
+| T28 | 116-892 = 71.9 % | PASS |
+| T29 | never two above 0.3 (7.70: 0.18 / 0.23 on one box, a 3-frame double); none from 18.30 | PASS, see fix 8, 11 |
+| T30 | lines light rose as the bar passes (15.0) | PASS |
+| T31 | label visible 16.1-16.25, gone 16.3-16.55, back 16.6-16.9; strike after "script" ends (16.09); label box y 600-640 sits on the ruler line y 622-638 | FAIL (fix 9) |
+| T32 | drift and press seen | PASS |
+| T33 | card 324 = frame 0, tooltip 740-1092, ghost on; caption pill absent at 19.2 but full at 0.00 (pop at the seam); return turn peak 73 px per 60 fps frame at the edge-on frames 18.57-18.65 | FAIL (fix 2, 4) |
+| T36 | cues: none under a word (SIM); 18.80 swell to confirm it ends by 18.85 | MP4 (fix 13) |
+| T37 | headline band 13-23 % empty 18.30-19.20 and 0.00-0.45 = about 1.35 s across the loop | FAIL (fix 8) |
+
+Explicit checks: empty band under the window GONE (code card from frame 0); arrow nub meets the socket before and after the flip (nub centre y 922);
+landing clean (SIM 7.63, EST 13.85); speckle halo STILL OPEN (fix 1); the flip reads at a glance from 13.40-13.55 (in front of the card) but its
+crossing moment is the edge-on smear (fix 4); mint after its heard word: holds for "anchor" (7.30 after 7.257), early by 3 frames for the caption key
+and slot 5 on "flips"; two headlines never above 0.3 together; caption pill NOT empty in pauses 4.5-6.4 and 8.7-10.2 (SIM), empty 13.7-14.3 (EST).
+Balance 10-19.2 vs 0-10: hand-overs per beat exist (code -> bracket -> flip -> spot code -> ruler -> return), and there is a second colour event, but
+it is a 4 px line and +0.3 % mint; rose sits at 5 % in every frame from 0 to 19.2 and the new objects (bracket, ruler, light bar) are hairlines. The
+client's "too little range" is NOT answered yet: 0-10 has three moods, 10-19.2 has one.
+
+### The client's six points (beside Ref 42 = 9; a pass is 9+)
+| point | score | verdict | evidence |
+|---|---|---|---|
+| detailing | 8 | FAIL 13.60, 18.60, 16.30-16.55 | lamp card, code card and ruler ticks hold at 1:1; the edge-on tooltip is a smeared shard of text; the ruler label blinks out at its own strike |
+| animation | 7.5 | FAIL 13.35, 18.03, 18.55-18.65 | flip numbers on target (lift 13.333, land 13.850, 7 px, settled 13.983) beside Ref 42 strip2; the fling jumps 45 px in its first frame, "CSS." drops 131 px in one 30 fps step, the return turns at full speed (73 px/frame) |
+| colour choices | 7 | FAIL 10.0-19.2 | palette holds (HARMONY PASS) but mint 0.2-0.7 % against 1.0-2.5 %; the second colour event is a thin line; Ref 42's window is a saturated lit world, ours is rose on plum in every frame (side360.jpg) |
+| coming alive | 7 | FAIL 4.2-7.3, 10.0-13.3, 6.4, 14.4 | the pause chain (Porch ring, line 5) is good; 10.0-13.3 reads still at phone size; hero core still 3.07 s; no reaction on "Name" and "A" |
+| flowing in and out | 7.5 | FAIL 18.30-0.45, 0.00, 7.68-7.72 | flip, spot and ruler hand-overs work; the loop seam has an empty headline band for about 1.35 s and the caption pill pops in at 0.00; a 3-frame double headline at the 7.7 downgrade |
+| edge finish | 7 | FAIL 7.60-18.30 | bevels, rims and contact shadows hold; the grey speckle halo round the tooltip (worst on Porch 13.85-18.30) and the banded left glow on Porch break the 1:1 crop beside Ref 42 crop2 |
+Gut score beside Ref 42: 7.5/10. PREMIUM 7.5/7/7.5 (animation / cleanliness / premium), COMPOSITION 7.5/10 (t 18.30-0.45 empty band, 13.85-18.3 halo over Porch).
+What keeps it from 8: the halo and the caption words shown before they are spoken (ground rule 3b) are visible at phone size; what keeps it from 9: no colour range after 10 s.
+
+### Kit block
+All pieces ON (PK, PF, PA, PL, SC); none switched off. The tooltip glow speckle is a kit-use fault (glow over grain / grade), fixed in the scene or the
+kit, never by dropping the glow (ground rule 8). PL.burst #2 not visible in stills: confirm on the MP4; if it does not read it is a kit fix.
+
+### LOCKED re-check
+1-9 HOLD (6: mint on screen 7.30 after "anchor" 7.257; 7: SIM contact 7.63, 1-2 px, settled 7.667). 10 HOLD on placement (no cue under a word on SIM;
+not heard). 11 HOLD. 12 HOLD (lift after "out." ends: SIM 12.805 > 12.735, EST 13.333). 13 HOLD on numbers. 14 HOLD. 15 HOLD. 16 FAIL (headline band
+empty about 1.35 s across the loop, 18.30 -> 0.45). 17 FAIL (the ruler label is not visible at its strike, and the strike falls after "script" ends).
+18 FAIL (the caption pill is not in its seek(0) state at 19.20: absent at 19.2, full at 0.00).
+LOCKED: 15 of 18 hold (16, 17, 18 fail).
+
+### FIX LIST (one list, by impact on the six points; SIM times unless EST; every time re-pinned to the heard words after fix 7)
+1. Edge finish, 7.60-18.30, #tip glow (#rimG / box-shadow) and #edgeLg over the Porch card -> Motion designer (kit-use; if the cause is in the kit, fix there and tell the owner chat). Paint the 16 px mint glow so no grain or grade dither passes through it (glow layer above the finish grain pass, or a solid pre-mixed ring), and give the left edge glow gradient dithered stops or put it fully behind the window floor. Target: 1:1 crop at 9.1, 14.0 and 16.5 shows no grey speckle in the 40 px ring outside the rim (every pixel there within +-20 deg hue of mint or of the card under it), no vertical banding on Porch's left 60 px; glow stays ON.
+2. Captions, all lines, [data-pl=cap] (PL.captions) -> Motion designer (kit if the dim colour lives there). Unspoken words at T.dim (35 % white over the pill, L under 0.45) or hidden until spoken; each word lit within 1 frame of its heard onset (no 0.15 s lead), key colours on the heard onset (11.546 "flips", 14.71 "CSS"); the pill empties within 0.4 s after a line's last word (4.5-6.4, 8.7-10.2, 13.26-14.40) and is empty at 0.00 until "Why" (so 19.20 = 0.00, lock 18).
+3. Range and colour 10-19.2 -> Art director sets, Motion designer applies. Mint after the landing to 1.0-2.5 % (left edge line 4 -> 6 px with a 40 px 30 % glow, tooltip rim 2 css px, tether 3 px solid); on the landing 13.85 the pool swings to centre x 30 % over 0.40 s (deviation 2 REJECTED: the second colour event needs it); 10.0-13.3: the room bracket 4 px with 20 px ticks and the coral edge glow visibly rising 20 -> 45 %, so each 0.5 s still differs at 360 px (mean change in the window region 3/255+ per 0.5 s). Target mint 0.6-2.0 % before, 1.0-2.5 % after the flip, HARMONY still PASS.
+4. Flip and return turn, 13.58-13.62 (EST) and 18.57-18.65 (EST), #tipc -> Motion designer. While |cos(rotateY)| < 0.25 hide the content (opacity 0) and show the edge as a 3 px lit rim; the return turn takes 0.60 s with power2.inOut so the peak step is 40 px per 60 fps frame or less (now 73) and the edge-on frames are not at peak speed.
+5. FLICKER (gatekeeper b), fling 13.333 (EST; 12.83 SIM) and "CSS." sink 18.03 / 18.60 -> Motion designer. Replace cubic-bezier(.22,1,.36,1) in fling() and the "CSS." exit with an ease that starts at zero slope (IO2 or bezier .45,0,.2,1), same distance and duration. Target: first 60 fps step 12 px or less (now 45 px at 13.350; "CSS." 131 px per 30 fps step at 18.03).
+6. ALIVE (gatekeeper c), 4.2-7.3 and the words at 6.4 / 14.4 -> Motion designer. One visible mover in the pair through the "Stuck." hold (2 %+ of the hero core changing per 0.5 s: socket-gap pulse, cone sweep or 4 px pair micro travel); a reaction within 0.3 s of "Name" (code card wake ring) and of "A" (the code card lift starts on the word).
+7. PACE pins (gatekeeper d), config voice.at and scene LAT / EST -> Scriptwriter, scene LAT by the Motion designer. voice.at [0.00, 2.90, 6.25, 10.05, 14.25] (one heard gap over 1.2 s: the payoff); every picture time follows the heard words; re-check locks 10 and 12 after.
+8. Loop seam, 18.00-0.45, #h5 exit and #h1 entry -> Motion designer. "CSS." sinks 18.75-19.05 (with fix 5's ease) or "Clipped." stands at 0.00, so the headline band 13-23 % is never empty more than 0.6 s across 19.2 -> 0 (now about 1.35 s). Lock 16, T37.
+9. Ruler label, 16.05-17.05, #rlab -> Motion designer. Visible without a gap from the ruler's arrival until it rolls back; SC.downgrade strike within 2 frames of the heard "script" onset (now about 16.45, after the word ends 16.09, with the label at 0 from 16.30 to 16.55); label 8+ px clear of the ruler line (now y 600-640 on the line at 622-638) and 8+ px above the card top. Lock 17, T31.
+10. TEXT-CLEAR (gatekeeper a), 0.25-7.75 headline dots #p1 / #p2 and 7.50-8.25 the mint travel arc -> Motion designer. Paint the dots as glyph colour (or data-ui, or 8 px room); fade the arc before it reaches the tooltip's text box or end it at the socket under the tooltip.
+11. Downgrade double, 7.66-7.74 (#h2 -> #h3) -> Motion designer. The old word below 0.1 before the new one passes 0.1, or the new word rises from 60 px below, so no frame shows both words on one box (now 0.18 / 0.23 at 7.70).
+12. Pool dome, 7.4-7.7 and 18.3-18.6, #poolW / #poolB -> Motion designer. Keep the pool under the window top edge (no mint dome in the headline band) and mint out by 18.45 as F2 says.
+13. Sound, 18.80 swell and the TURN cue -> Sound designer. The reverse swell ends by 18.85 (true silence 18.85-19.20, lock 18); shape the TURN cue (0.9 -> 3.45 kHz arc), confirm on the real-voice draft that nothing sits under a word.
+Booked: Motion designer 10 (1, 2, 4, 5, 6, 8, 9, 10, 11, 12), Art director 1 (3, applied by the Motion designer), Scriptwriter 1 (7), Sound designer 1 (13).
+
+DRAFT REVIEW (full reel stills round, grader, 12 Dec): FIX (13 items). PREMIUM 7.5/7/7.5 /10, COMPOSITION 7.5/10; LOCKED: 15 of 18 hold.
+CRITIC: NOT READY (items 1-13; no MP4 yet).
