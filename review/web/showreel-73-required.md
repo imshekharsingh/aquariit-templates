@@ -54,4 +54,7 @@ References used (design/references.md): R42 patterns only (kit PL: card, caption
 
 REVIEWER STILLS: NOT RUN (quick reel, client 12 Dec: no reviewer)
 REVIEWER DRAFT: NOT RUN (quick reel, client 12 Dec: no reviewer)
-PREFLIGHT-ALL: PASS fa3a39d5 (showreel-73-required, 27 s)
+
+## DRAFT #1 (run 48985667789, branch claude/web-quick-reel-73-required): FAIL, nothing uploaded
+POP only: the payload strip arrived in 2 frames at 1.20 s and 2.40 s (flat dark block); PACE and every other check passed. Fix for draft #2 (the one retry): the strip eases in over 0.3 s and out over 0.3 s, bug taps at 0.35 and 1.45 s.
+PREFLIGHT-ALL: PASS 7739f01e (showreel-73-required, 26 s)
