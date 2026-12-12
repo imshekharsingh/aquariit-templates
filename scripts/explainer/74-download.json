@@ -1,7 +1,7 @@
 {
  "name": "showreel-74-download",
  "seek": "scripts/explainer/74-download.html",
- "style": "A file card on a phone: tapping Download opens the PDF in a viewer; one attribute, download, and the next tap saves the file to Downloads with a tick.",
+ "style": "A browser window with an invoice page: tapping Download grows a PDF viewer that swallows the page; one attribute, download, and the same tap flies the file into a Downloads tray.",
  "dur": 18.5,
  "fps": 60,
  "blur": 3,
@@ -26,16 +26,16 @@
  "qa": {
   "focus": {
    "demo": [
-    50,
-    400,
-    490,
-    726
+    34,
+    236,
+    506,
+    702
    ],
    "subject": [
-    330,
-    540,
-    462,
-    592
+    50,
+    290,
+    490,
+    524
    ],
    "from": 0.3,
    "to": 2.3
@@ -51,26 +51,27 @@
   },
   "palette": {
    "ground": [
-    "#0e0c14",
-    "#553a7a",
-    "#17142e"
+    "#0f0c18",
+    "#3d2552",
+    "#30193f"
    ],
-   "lead": "#62e3b5",
+   "lead": "#5fd6ad",
    "support": [
-    "#f0c274",
-    "#d79c47"
+    "#a89bff",
+    "#c0a2ee",
+    "#e2c993"
    ],
-   "alert": "#c4694f",
+   "alert": "#e57a64",
    "ink": [
-    "#e9f2ee",
-    "#a689d0"
+    "#efeaff",
+    "#9d94c9"
    ]
   },
   "subject": [
-   60,
-   410,
-   480,
-   714
+   34,
+   236,
+   506,
+   702
   ]
  },
  "caption": "Why does Download open the PDF instead? 👆 A plain link to a PDF is just a link, so the browser opens the file in its viewer and your user is stuck there.\n\nThe fix is one attribute: download. Now the browser downloads the file instead of opening it, with no JavaScript.\n\nMDN: download only works for same-origin URLs (and blob: or data: links); for other sites it is ignored and the link opens as usual. Browsers may still ask before saving, depending on settings. You can also give it a name: download=\"invoice-dec.pdf\".\n\nSave this for your next download button.",

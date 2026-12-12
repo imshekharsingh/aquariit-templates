@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: draft #1 PASS and in the app (run 49012757034); waiting for the client's Good / Not yet; one fix pass left (CLAUDE.md: one retry).
+STEP: v2 rebuilt on the client-approved style frame (art-directed, 13 Dec); next ONE Draft (#2), the ear and Pack report run with it.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -27,16 +27,17 @@ voice.at 0.2 / 3.39 / 7.4 / 10.23 / 14.75 (pauses about 1.05 s, payoff pause abo
 Core C1-C16: scored by the grader on the draft. Pack: ref-42 (direction card). Ear and Pack report: printed by the Draft run (step "Ear and pack report"), pasted below. Label: the client's Good / Not yet goes into design/studio/label-ledger.md.
 
 ## CLIENT
-CURRENT DRAFT: #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
+CURRENT DRAFT: #2 being built; #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
 CLIENT NOTES: 0 of 0 hold (draft #1)
 
 ## LOCKED
+- (13 Dec, client approved the style frame) the v2 look: a browser window with a working invoice page as the hero, the code line under it, the Downloads tray below; violet surfaces on a warm night ground, coral only on the problem, mint only on the fix; the file flies along a path into the folder and the ring and tick land.
 - one file card on a warm violet night ground, coral only on the problem, mint only on the fix; the Download button is the hero and is tapped three times (opens, opens, saves).
 - the viewer grows out of the button and covers the whole card; nothing of the card shows through it once open.
 
 ## MANDATORY GATE (design/mandatory.md; builder's evidence from the local stills and PREFLIGHT-ALL on 13 Dec)
 1. Topic: PASS: client-approved week plan row; not done before; one fix, no list; a real HTML rule (MDN)
-2. Frame 0: PASS: AUTO SUBJECT FILL: 33% at frame 0 (a card of 420 x 304 css plus the hook, opening 1.07x; same as 73-required); the file card and its Download button at frame 0, the first takeover at 0.35 s, the problem reads by 1 s
+2. Frame 0: PASS: AUTO SUBJECT FILL: 50% at frame 0 (v2); the file card and its Download button at frame 0, the first takeover at 0.35 s, the problem reads by 1 s
 3. Safe zone: PASS: AUTO SAFE ZONE: ok; card x 60-480 css, camera 1.07x at most
 4. No overlap: PASS: AUTO OVERLAP: none; TEXT CLEAR ok (preflight, every 0.25 s)
 5. Motion: PASS: STATIC STRETCH none; the card floats all the way, sweeps and a slow drift through the holds
@@ -50,15 +51,14 @@ CLIENT NOTES: 0 of 0 hold (draft #1)
 13. After the render: n/a: no render before the client's Good and post date
 14. Cuts: PASS: AUTO FLOW: cuts 0; FLOW cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none; FLOW dead runs none (window.HOLDS = the end card)
-16. Continuity: PASS: AUTO FLOW: continuity 91% (median step 0.9, 6 declared transitions); FLOW continuity about 78 %
+16. Continuity: PASS: AUTO FLOW: continuity 100% (median step 1.1, 6 declared transitions) (v2); FLOW continuity about 78 %
 17. Strobes: PASS: AUTO FLOW: strobes 0; FLOW strobes 0
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 68 of 70 animated elements have a cue (97%): ok; ELEMENT SOUND 67 of 69 (97 %)
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 90 of 92 animated elements have a cue (98%): ok (v2); ELEMENT SOUND 67 of 69 (97 %)
 
-PREMIUM: animation 7/10, cleanliness 8/10, premium 7/10 (the builder's own read of the stills; the grader's read follows on the draft)
+PREMIUM: animation 8/10, cleanliness 8/10, premium 8/10 (v2, the builder's own read of the stills beside the approved style frame; the grader's read follows on the draft)
 References used (design/references.md): Ref 42 through the ref-42 pack (direction card); kit PL as 73-required.
 
 REVIEWER STILLS: NOT RUN (one stills sheet checked by the builder, CLAUDE.md stage 2)
-PREFLIGHT-ALL: PASS 242aa65c (showreel-74-download, 35 s)
 
 ## DRAFT #1 (run 49012757034, branch claude/web-74-download-1797100436): DRAFT: PASS 242aa65c, draft #1 in the app (8.8 MB; push waits for the grade)
 23 pass, 0 fail, 4 warn: PACE 2.60 w/s (sentences 2.99 / 4.05 / 4.12 / 3.11 / 3.80), ENDING last word 2.0 s before the end, LOUD -13.9 LUFS / -2.8 dBTP, HARMONY H5 0.022, BULK none, SPREAD 5 %, HUE 265 deg, POP ok, VARIETY 16 %, CALM 4.8 %, MUTE ok, N14 -24 ms. WARN: FLICKER (1.17 / 1.67 / 2.27 / 3.30 s, the viewer in and out), N5 0 high ticks, N4 no 180 px key word, LOOKKIT fractional text.
@@ -67,3 +67,4 @@ GRADE (project thread, Opus, from the 2 fps strip of the preflight preview; the 
 
 ## CLIENT ON DRAFT #1 (13 Dec 00:46 IST): Not yet, "all this for such a basic reel?"
 LESSON (project thread): the three layers judge, they do not design. The reel was built on 73-required's quick-reel scene (one card, one badge) with no art-direction pass, so it passed every gate and still read as a template. The pack and the checks raise the floor; the ceiling needs the Opus art-direction pass (ground rule 10) and a look still beside Ref 42 BEFORE the build. Next step is the client's call (rebuild with art direction, drop, or decide Mon 14).
+PREFLIGHT-ALL: PASS 59e055d0 (showreel-74-download, 49 s)

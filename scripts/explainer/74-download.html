@@ -6,45 +6,66 @@
 <title>Why does Download open the PDF instead?</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec Nº 74, "Why does Download open the PDF instead?" (a plain link to a PDF opens it; the download attribute makes the browser download it).
-   Built on the look kit (PK + PL) on the three-layer plan (Pack: ref-42). One hero, the file card. Tapping Download opens a viewer that takes over the
-   card; one attribute chip types, lands on the card's badge, the badge flips from "opens" to "saves", and the next tap drops the file into Downloads
-   with a tick. Warm indigo ground, lavender card, coral only on the problem, mint only on the fix. Every frame is a pure function of t. */
+/* @webin20sec Nº 74 v2 (art-directed rebuild, 13 Dec 2026; client approved the style frame review/web/showreel-74-download.style.png):
+   "Why does Download open the PDF instead?". Hero: a browser window with a working invoice page (chart drawing, file row, Download button).
+   Problem: each tap on Download grows a PDF viewer out of the button that swallows the page (pages scroll, the close button pulses).
+   Fix: the code line `<a href="invoice.pdf" download>` types; on "downloads" the button turns mint; the next tap lifts the paper file out of
+   its slot, it flies into the Downloads tray (the "Nothing yet" promise), the ring fills and the tick lands. Warm indigo night, violet
+   surfaces, coral only on the problem, mint only on the fix, warm key light from the top left, cool rim. Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#0e0c14}
+html,body{width:540px;height:960px;overflow:hidden;background:#0f0c18}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
-#hero{left:60px;top:410px;width:420px;height:304px}
-#hook{left:34px;top:122px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#e9f2ee}
+#hero{left:34px;top:236px;width:472px;height:466px}
+#hook{left:34px;top:130px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#efeaff}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
-#hook .bad{color:#d0765b}
-#chip{left:60px;top:362px;width:420px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
-#chip b{font-weight:500;color:#62e3b5}
-#frm{left:60px;top:410px;width:420px;height:304px}
-.fld{position:absolute;left:18px;width:384px;height:72px;border-radius:15px;background:linear-gradient(180deg,#bba1e0,#a689d0);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 2px 0 rgba(0,0,0,.28);color:#2a1744}
-.fld > span{position:absolute;left:18px;top:0;line-height:72px;white-space:pre}
-#show{position:absolute;right:11px;top:16px;width:112px;height:40px;border-radius:11px}
-.face{position:absolute;left:0;top:0;width:112px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.01em}
-#shA{background:linear-gradient(180deg,#f0c274,#d79c47);color:#2a1a05;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.3)}
-#shB{background:linear-gradient(180deg,#8cf0cb,#42c79b);color:#07241a;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.3)}
-#shrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #62e3b5;opacity:0;pointer-events:none}
-#sbtn{position:absolute;left:18px;top:212px;width:384px;height:72px;border-radius:15px;background:linear-gradient(180deg,#3d2860,#30204d);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 2px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#e9f2ee;font-weight:800}
-#sbrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:18px;border:2px solid #b35f48;opacity:0;pointer-events:none}
-#sub{position:absolute;left:60px;top:398px;width:420px;height:330px;box-shadow:0 10px 24px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);border-radius:18px;background:linear-gradient(180deg,#3a3242,#2b2531);overflow:hidden;transform-origin:50% 92%;z-index:4}
-#vbar{position:absolute;left:0;top:0;right:0;height:54px;background:linear-gradient(180deg,#4a3f52,#3d3445);border-bottom:1px solid rgba(255,255,255,.08)}
-#vpage{position:absolute;left:62px;top:72px;width:296px;height:250px;border-radius:6px;background:linear-gradient(180deg,#a79e90,#958c7e);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.45)}
-#vpage i{position:absolute;left:26px;height:10px;border-radius:5px;background:#776f63}
-#vx{position:absolute;right:14px;top:11px;width:32px;height:32px;border-radius:50%;background:#d0765b;color:#2a0f08;font-weight:800;text-align:center;line-height:32px;font-size:18px}
-#subf{position:absolute;left:0;bottom:0;height:5px;width:0;background:linear-gradient(90deg,#8a4333,#d0765b)}
-#subt{position:absolute;left:18px;top:0;line-height:54px;white-space:nowrap;color:#f6e9e3;font-weight:800}
-#fic{position:absolute;left:14px;top:11px;width:40px;height:50px;border-radius:6px 14px 6px 6px;background:linear-gradient(180deg,#fbf8f3,#e6e0d6);box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(0,0,0,.3)}
-#fic b{position:absolute;left:-6px;bottom:7px;padding:0 4px;border-radius:4px;background:#d0765b;color:#fff;font:800 11px/16px Sora,system-ui,sans-serif}
-#fe > span{left:66px}
-#bub{left:96px;top:636px;width:348px;height:44px;border-radius:12px;background:linear-gradient(180deg,#4fc99c,#2f9f78);color:#04170f;font-weight:800;line-height:42px;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.4);z-index:5}
-#bubt{display:none;position:absolute;right:46px;bottom:-8px;width:18px;height:18px;background:#f6d98f;transform:rotate(45deg);border-radius:3px}
-#qb{left:445px;top:551px;width:22px;height:22px;border-radius:50%;background:#b35f48;color:#1c0f0a;font-weight:800;line-height:22px;text-align:center;font-size:14px}
-#endcap{left:50px;top:727px;width:440px;padding:6px 0 6px;border-radius:36px;background:#08071a;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
+#hook .bad{color:#f0705a}
+#win{left:34px;top:236px;width:472px;height:300px;border-radius:22px;background:linear-gradient(180deg,#3d2552,#30193f)}
+#bar{left:0;top:0;width:472px;height:44px;border-bottom:1px solid rgba(255,255,255,.07)}
+.dot{top:16px;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+#url{left:96px;top:9px;width:280px;height:26px;border-radius:9px;background:#24172f;box-shadow:inset 0 1px 2px rgba(0,0,0,.5);color:#a79fd0;font-size:12px;line-height:26px;padding-left:28px;white-space:nowrap}
+#url i{position:absolute;left:10px;top:8px;width:9px;height:10px;border-radius:2px;border:2px solid #7f76b3}
+#pg{left:16px;top:54px;width:440px;height:234px;border-radius:14px;background:linear-gradient(180deg,#48305f,#3b2650);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#h1{left:22px;top:16px;color:#efeaff;font-weight:800;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+#sb{left:22px;top:48px;color:#9d94c9;font-size:13px;white-space:nowrap}
+#chart{left:22px;top:72px;width:396px;height:54px;border-radius:12px;background:#2b1b3d;box-shadow:inset 0 1px 2px rgba(0,0,0,.45);overflow:hidden}
+#row{left:22px;top:140px;width:396px;height:76px;border-radius:14px;background:linear-gradient(180deg,#c0a2ee,#aa8bdf);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.35)}
+#slot{left:14px;top:12px;width:42px;height:52px;border-radius:6px 13px 6px 6px;border:2px dashed rgba(70,45,110,.55)}
+#ficon{left:14px;top:12px;width:42px;height:52px}
+#fn{left:70px;top:16px;color:#2a1744;font-weight:700;font-size:16px;white-space:nowrap}
+#fs{left:70px;top:41px;color:#5b4a7a;font-size:12px;white-space:nowrap}
+#sbtn{left:234px;top:14px;width:150px;height:48px;border-radius:13px}
+.bf{position:absolute;left:0;top:0;width:150px;height:48px;border-radius:13px;font-weight:800;font-size:17px;text-align:center;line-height:48px}
+#bA{background:linear-gradient(180deg,#7a62b0,#62498f);color:#f2efff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.3)}
+#bB{background:linear-gradient(180deg,#5fd6ad,#38ad86);color:#062a1d;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 rgba(0,0,0,.3),0 0 0 4px rgba(94,230,184,.22),0 0 22px rgba(94,230,184,.45)}
+#sbrim{position:absolute;left:-4px;top:-4px;width:158px;height:56px;border-radius:16px;border:2px solid #f0705a;opacity:0;pointer-events:none}
+.paper{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:10% 30% 10% 10%/8% 24% 8% 8%;background:linear-gradient(160deg,#f3dfb4,#e2c99a);box-shadow:inset 0 1px 0 #fbefd2,0 0 0 1px rgba(0,0,0,.08),0 6px 12px rgba(0,0,0,.45)}
+.dog{position:absolute;right:0;top:0;width:27%;height:22%;border-radius:0 30% 0 25%;background:linear-gradient(225deg,#cfb98c 50%,#c2ab7e 50%)}
+.pl{position:absolute;left:14%;height:6%;border-radius:3px;background:#cfc6b6}
+.pb{position:absolute;left:-12%;bottom:14%;padding:0 12%;height:22%;border-radius:6px;background:linear-gradient(180deg,#f58a6c,#e0644a);color:#fff;font-weight:800;font-size:9px;display:flex;align-items:center;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#view{left:16px;top:54px;width:440px;height:234px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#3a3242,#2b2531);box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 0 1px rgba(240,112,90,.25);transform-origin:80% 82%;z-index:4}
+#vbar{position:absolute;left:0;top:0;width:440px;height:44px;background:linear-gradient(180deg,#6e4036,#58322b);border-bottom:1px solid rgba(255,255,255,.08);z-index:2}
+#vt{position:absolute;left:16px;top:0;line-height:44px;color:#f6e9e3;font-weight:800;font-size:14px;white-space:nowrap}
+#vx{position:absolute;left:390px;top:8px;width:28px;height:28px;border-radius:50%;background:#f0705a;color:#2a0f08;font-weight:800;text-align:center;line-height:28px;font-size:16px}
+#vpg{position:absolute;left:84px;top:56px;width:272px;height:520px;border-radius:6px;background:linear-gradient(180deg,#efd9ab,#e2c993);box-shadow:inset 0 1px 0 #dccaa8,0 4px 10px rgba(0,0,0,.45)}
+#vpg i{position:absolute;left:24px;height:9px;border-radius:5px;background:#8a7554}
+#chip{left:70px;top:558px;width:400px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;white-space:nowrap;background:#0b0918}
+#chip b{font-weight:500;color:#5ee6b8}
+#tray{left:70px;top:616px;width:400px;height:86px;border-radius:26px;background:linear-gradient(180deg,#4e3470,#36234f)}
+#fold{left:24px;top:13px;width:74px;height:60px}
+#fold .t{position:absolute;left:0;top:2px;width:34px;height:16px;border-radius:7px 7px 0 0;background:#6a5ed6}
+#fold .b{position:absolute;left:0;top:10px;width:74px;height:50px;border-radius:10px;background:linear-gradient(180deg,#7b6fe0,#5a4fc4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#fold .f{position:absolute;left:0;top:22px;width:74px;height:38px;border-radius:9px;background:linear-gradient(180deg,#9a8ff2,#7569dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);z-index:3}
+#file{left:4px;top:-24px;width:64px;height:80px;z-index:2}
+#tl{left:116px;top:17px;color:#efeaff;font-weight:800;font-size:17px;white-space:nowrap}
+#tlA,#tlB{left:116px;top:46px;font-size:13px;font-weight:700;white-space:nowrap}
+#tlA{color:#8f87bb}
+#tlB{color:#9de9cd}
+#ring{left:326px;top:17px;width:52px;height:52px;border-radius:50%;background:#3a3166}
+#ring:before{content:'';position:absolute;left:5px;top:5px;width:42px;height:42px;border-radius:50%;background:#2c2552}
+#tick{left:343px;top:28px;width:14px;height:24px;border-right:4px solid #5ee6b8;border-bottom:4px solid #5ee6b8;transform:rotate(40deg);border-radius:2px}
+#endcap{left:50px;top:724px;width:440px;padding:6px 0 6px;border-radius:36px;background:#0b0918;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -53,16 +74,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0e0c14}
   <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span></span><span class="ln"><span>Download</span> <span>open</span></span><span class="ln"><span>the</span> <span class="bad">PDF</span> <span>instead?</span></span></div>
   <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div>
-  <div id="chip" class="a"><span id="cp"></span><b id="cb"></b></div>
-  <div id="frm" class="a">
-    <div id="fe" class="fld" style="top:20px"><i id="fic"><b>PDF</b></i><span id="em">invoice.pdf</span></div>
-    <div id="fp" class="fld" style="top:116px"><span id="pw">240 KB</span>
-      <div id="show"><i id="shrim"></i><div id="shA" class="face">opens</div><div id="shB" class="face">saves</div></div></div>
-    <div id="sbtn"><i id="sbrim"></i>Download</div>
+  <div id="win" class="a">
+    <div id="bar" class="a"><div class="a dot" style="left:16px;background:#f0705a"></div><div class="a dot" style="left:34px;background:#f3c15a"></div><div class="a dot" style="left:52px;background:#5ee6b8"></div><div id="url" class="a"><i></i>lumenbill.app/invoices</div></div>
+    <div id="pg" class="a">
+      <div id="h1" class="a">December invoice</div><div id="sb" class="a">Paid 12 Dec · 3 items</div>
+      <div id="chart" class="a"><svg width="396" height="54"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a89bff" stop-opacity=".45"/><stop offset="1" stop-color="#a89bff" stop-opacity="0"/></linearGradient></defs><path id="carea" d="M14 50 L70 42 L126 46 L182 30 L238 34 L294 18 L350 21 L382 12 L382 54 L14 54Z" fill="url(#cg)"/><path id="cline" d="M14 50 L70 42 L126 46 L182 30 L238 34 L294 18 L350 21 L382 12" fill="none" stroke="#b9afff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle id="cdot" cx="382" cy="12" r="5" fill="#5ee6b8"/></svg></div>
+      <div id="row" class="a"><div id="slot" class="a"></div><div id="ficon" class="a"><div class="paper"><i class="pl" style="top:22%;width:44%;background:#b9ae9c"></i><i class="pl" style="top:40%;width:62%"></i><i class="pl" style="top:56%;width:54%"></i></div><div class="dog"></div></div><div id="fn" class="a">invoice-dec.pdf</div><div id="fs" class="a">PDF · 240 KB</div>
+        <div id="sbtn" class="a"><div id="bA" class="bf">Download</div><div id="bB" class="bf">Download</div><i id="sbrim"></i></div></div>
     </div>
-  <div id="sub" class="a"><div id="vbar"><span id="subt"><span id="p1">invoice.pdf</span><span id="p2"></span></span><div id="vx">×</div></div><div id="vpage"><i style="top:26px;width:150px;background:#5e574d"></i><i style="top:56px;width:240px"></i><i style="top:78px;width:220px"></i><i style="top:100px;width:236px"></i><i style="top:132px;width:180px"></i><i style="top:154px;width:230px"></i><i style="top:186px;width:120px;background:#d0765b"></i></div><i id="subf"></i></div>
-  <div id="qb" class="a">→</div>
-  <div id="bub" class="a"><i id="bubt"></i>✓ Saved to Downloads</div>
+    <div id="view" class="a"><div id="vbar"><span id="vt">invoice-dec.pdf</span><div id="vx">×</div></div><div id="vpg"><i style="top:28px;width:130px;background:#5e574d"></i><i style="top:58px;width:220px"></i><i style="top:80px;width:200px"></i><i style="top:102px;width:214px"></i><i style="top:136px;width:170px"></i><i style="top:158px;width:210px"></i><i style="top:180px;width:190px"></i><i style="top:214px;width:110px;background:#e0644a"></i><i style="top:248px;width:220px"></i><i style="top:270px;width:200px"></i><i style="top:292px;width:214px"></i><i style="top:326px;width:170px"></i><i style="top:348px;width:210px"></i><i style="top:370px;width:190px"></i></div></div>
+  </div>
+  <div id="chip" class="a"><span id="cp"></span><b id="cb"></b></div>
+  <div id="tray" class="a"><div id="fold" class="a"><div class="t"></div><div class="b"></div><div id="file" class="a"><div class="paper"><i class="pl" style="top:22%;width:44%;background:#b9ae9c"></i><i class="pl" style="top:40%;width:62%"></i><i class="pl" style="top:54%;width:54%"></i><i class="pl" style="top:68%;width:58%"></i></div><div class="dog"></div><div class="pb">PDF</div></div><div class="f"></div></div>
+    <div id="tl" class="a">Downloads</div><div id="tlA" class="a">Nothing yet</div><div id="tlB" class="a">1 file · saved</div><div id="ring" class="a"></div><div id="tick" class="a"></div></div>
   </div>
   </div>
   <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>download</span> <span>button.</span></div>
@@ -1837,7 +1861,7 @@ var SC = (function(){
 if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
 
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
-(function(){ var O = {"rim":"#frm","soften":"#none-here"}, base = null;
+(function(){ var O = {"rim":"#win","soften":"#none-here"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
@@ -1849,97 +1873,109 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
   var TEXT = "Why does Download open the PDF instead? A plain link to a PDF just opens it in a viewer. Add the download attribute to the link. Now the browser downloads the file instead of opening it. Save this for your next download button.", DUR = 18.5, HOOK_N = 7;
-  var PWD = '', ALERT = '#b35f48', MINT = '#62e3b5', INK = '#e9f2ee';
+  var ALERT = '#e57a64', MINT = '#5fd6ad', INK = '#efeaff';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
-  var CP = '<a\u00a0', CB = 'download>';
-  function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * (CP.length + CB.length) + .0001), a = CP.slice(0, n), b2 = CB.slice(0, Math.max(0, n - CP.length)); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
-  function dots(n){ var s = ''; for (var i = 0; i < n; i++) s += '•'; return s; }
-  function stripOn(t){ var on = 0; A.bug.forEach(function(b){ on = Math.max(on, Math.min(cl(P(t, b + .08, b + .38)), 1 - cl(P(t, b + .7, b + 1.0)))); }); return on; }
+  var CP = '<a href="invoice.pdf" ', CB = 'download>';
+  function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * CB.length + .0001), a = n ? CP : '<a href="invoice.pdf">', b2 = CB.slice(0, n); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
+  // the viewer is open in these windows: each bug tap, then the long "opens it in a viewer" beat
+  function viewK(t){ var k = 0; (A.vw || []).forEach(function(w){ k = Math.max(k, Math.min(E.out3(P(t, w[0], w[0] + .3)), 1 - E.inOut3(P(t, w[1] - .3, w[1])))); }); return k; }
   function text(t){ chipText(t);
-    // the bug: each tap on Sign up sends the form: the strip fills and shows the data with an empty email
-    var fill = 0; A.bug.forEach(function(b){ var p = t - b; if (p > .08 && p < 1.0) fill = Math.max(fill, cl(P(t, b + .1, b + .5))); });
-    $('subf').style.width = (420 * fill).toFixed(1) + 'px'; }
-  // sound sync (71's render #1: median hit offset -77 ms, rule -60 to +45; reference -41): every cue of this scene lands 40 ms later than its picture event time
+    // the chart draws itself on the opening and its live dot keeps beating: the page is a working world
+    var L = 420, d = 1 - E.out3(P(t, 0, 1.1)); $('cline').setAttribute('stroke-dasharray', L); $('cline').setAttribute('stroke-dashoffset', (L * d).toFixed(1));
+    $('carea').setAttribute('opacity', (1 - d).toFixed(3)); $('cdot').setAttribute('r', (5 + 1.6 * Math.max(0, Math.sin(2 * Math.PI * t / 1.3))).toFixed(2));
+    // the viewer's pages scroll while it is open (a stuck user, a running viewer)
+    $('vpg').style.transform = 'translateY(' + (-((t * 26) % 220)).toFixed(1) + 'px)';
+    // the download ring fills after the landing
+    var r = E.inOut3(P(t, A.ring0, A.ring1)); $('ring').style.background = 'conic-gradient(' + MINT + ' 0 ' + (360 * r).toFixed(1) + 'deg,#3a3166 ' + (360 * r).toFixed(1) + 'deg 360deg)';
+    $('ring').style.boxShadow = r > 0 ? '0 0 ' + (18 * r).toFixed(1) + 'px rgba(94,230,184,' + (.55 * r).toFixed(2) + ')' : 'none'; }
+  // sound sync (as 73-required: every cue lands 40 ms after its picture event time)
   if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PL.install();
-    A.leave = Math.max((S[1] || 3) - .1, 2.2); A.sub = at('opens', 1, S[1] + 1.5); A.chip = at('link', 2, S[2] + 2) + .02; A.ct0 = (S[2] || 6) + .35; A.ct1 = Math.min(A.ct0 + .8, A.chip - .25);
-    A.morph = at('downloads', 1, S[3] + .9); A.tap = A.morph - .05; A.tap2 = A.morph + .7; A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;
-    A.ret = V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].s - V.lead : 2.2; A.bug = [.35, 1.45]; KM.bugs(A.bug, { g: .4 }); A.into = A.tap2 + .9;
-    window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);
-    T = PL.use('web', { ground: '#0e0c14', accent: MINT, text: INK });
-    var hero = $('hero'), frm = $('frm'), chip = $('chip'), hook = $('hook');
+    A.lift = (S[1] || 3) - .22; A.sub = at('opens', 1, S[1] + 1.5); A.chip = at('link', 2, S[2] + 2) + .02; A.ct0 = (S[2] || 7) + .3; A.ct1 = Math.min(A.ct0 + 1.0, A.chip - .25);
+    A.morph = at('downloads', 1, S[3] + .9); A.tap2 = A.morph + .55; A.fly0 = A.tap2 + .1; A.land = A.fly0 + .38; A.ring0 = A.land + .08; A.ring1 = A.land + .7; A.last = S[4] || 14.7;
+    A.bug = [.35, 1.45]; KM.bugs(A.bug, { g: .4 }); A.into = A.ring1 + .2;
+    A.vw = [[.4, 1.2], [1.5, 2.45], [A.sub - .15, Math.max(A.sub + 1.2, (S[2] || 7) - .2)]];
+    window.COVER = 2.0;
+    T = PL.use('web', { ground: '#0f0c18', accent: MINT, text: INK });
+    var hero = $('hero'), win = $('win'), chip = $('chip'), hook = $('hook'), tray = $('tray');
     PL.ground(st, hero, { breathe: true });
-    // one light pool behind the card in the beat's colour: terracotta on the problem, crossfading to mint on the fix
-    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '110,70,150' : '110,52,46', sp = []; for (var q = 0; q <= 28; q++){ var r = q / 28, k = Math.max(0, 1 - r / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.07 * k).toFixed(4) + ') ' + (r * 100).toFixed(1) + '%'); }
-      n.className = 'a'; n.style.cssText = 'left:-230px;top:25px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
-    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.ret - .2, A.ret + .6)) * (1 - E.inOut3(P(t, A.morph - .3, A.morph + .3))) }; });
+    // one light pool behind the window: coral while the viewer traps the page, crossfading to violet-mint on the fix
+    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '70,110,110' : '110,64,50', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.07 * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
+      n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
+    PK.fx(poolW, function(t){ return { o: Math.max(viewK(t), .35 * (1 - E.inOut3(P(t, A.morph - .3, A.morph + .3)))) }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.morph - .3, A.morph + .3)) }; });
-    [frm, chip].forEach(function(c){ PL.card(c); });
-    frm.style.boxShadow = 'inset 0 2px 0 rgba(240,226,255,.30),inset -2px 0 0 rgba(200,165,240,.2),0 4px 4px rgba(0,0,0,.45),' + frm.style.boxShadow;
-    frm.style.background = 'linear-gradient(180deg,#6b4c93,#553a7a)';
-    [$('em'), $('pw')].forEach(function(e){ PL.type(e, 'label', { size: 40 }); e.style.color = '#2a1744'; e.style.lineHeight = '72px'; }); $('pw').style.letterSpacing = '.02em';
-    PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type(chip, 'code', { size: 44 });
-    PL.type($('shA'), 'label', { size: 30 }); PL.type($('shB'), 'label', { size: 30 }); $('shA').style.color = '#2a1a05'; $('shB').style.color = '#07241a'; PL.type($('sbtn'), 'label', { size: 44 }); $('sbtn').style.color = INK; PL.type($('subt'), 'code', { size: 32 }); $('subt').style.color = '#f6e9e3'; $('subt').style.lineHeight = '72px'; $('p2').style.color = '#9af2d2'; $('p2').style.opacity = 0;
-    $('pw').style.opacity = '.6'; PL.type($('qb'), 'label', { size: 28 }); $('qb').style.color = '#1c0f0a'; $('qb').style.cssText += ';display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px';
-    $('hook').style.color = INK; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = '#d0765b'; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = MINT; });
+    [win, chip, tray].forEach(function(c){ PL.card(c); });
+    win.style.background = 'linear-gradient(180deg,#3d2552,#30193f)'; tray.style.background = 'linear-gradient(180deg,#4e3470,#36234f)'; chip.style.background = '#0b0918';
+    win.style.boxShadow = 'inset 0 1px 0 rgba(255,232,210,.35),inset 0 0 0 1px rgba(168,200,255,.14),' + win.style.boxShadow;
+    tray.style.boxShadow = 'inset 0 1px 0 rgba(255,232,210,.3),inset 0 0 0 1px rgba(168,200,255,.16),' + tray.style.boxShadow;
+    PL.type(hook, 'display', { size: 72 }); hook.style.lineHeight = '34px'; PL.type(chip, 'code', { size: 38 }); $('cp').style.color = '#cfc8f3';
+    PL.type($('h1'), 'label', { size: 44 }); PL.type($('fn'), 'label', { size: 32 }); PL.type($('sb'), 'label', { size: 26 }); PL.type($('fs'), 'label', { size: 24 }); PL.type($('tl'), 'label', { size: 34 }); PL.type($('tlA'), 'label', { size: 26 }); PL.type($('tlB'), 'label', { size: 26 });
+    [$('h1'), $('tl')].forEach(function(e){ e.style.color = INK; }); $('fn').style.color = '#2a1744'; $('sb').style.color = '#9d94c9'; $('fs').style.color = '#5b4a7a'; $('tlA').style.color = '#8f87bb'; $('tlB').style.color = '#9de9cd';
+    PL.type($('bA'), 'label', { size: 34 }); PL.type($('bB'), 'label', { size: 34 }); $('bA').style.color = '#f2efff'; $('bB').style.color = '#062a1d'; [$('bA'), $('bB')].forEach(function(b){ b.style.lineHeight = '48px'; });
+    $('hook').style.color = INK; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = MINT; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
     PL.type($('endcap'), 'caption', { size: 42 });
     var key = function(word, n, fb){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb }; };
-    PL.captions(st, cw, { y: .784, keys: [key('opens', 1, A.sub), key('download', 1, A.ct0), key('downloads', 1, A.morph)] });
+    PL.captions(st, cw, { y: .79, keys: [key('opens', 1, A.sub), key('download', 1, A.ct0), key('downloads', 1, A.morph)] });
     // hook: word by word, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), lns = hook.querySelectorAll('.ln');
-    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = (S[1] || 3) - .22 + .15 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
+    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .15 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 14, o: q }; }); })(spans[i], i);
-    A.lift = (S[1] || 3) - .22; PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .35)); return { ty: 40 * (1 - k) }; });
+    PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .5)); return { ty: 30 * (1 - k) }; });
     var cam = PK.camera($('world'), { viewport: st });
-    PK.cameraTo({ x: 270, y: 500 }, { z: 1.07, at: 0, d: .01, fast: true, id: 'open-in' });
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.lift, d: .6, id: 'open-out' });
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1.03, at: A.lift + .5, d: Math.max(.8, A.chip - .3 - (A.lift + .5)), id: 'creep' });
-    PK.cameraTo({ x: 270, y: 520 }, { z: 1.07, at: A.chip - .1, d: .6, hold: .8, id: 'push-in' });
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.tap2 + .9, d: .9, hold: .8, id: 'pull-out' });
-    PK.cameraTo({ x: 270, y: 490 }, { z: 1.05, at: A.tap2 + 1.8, d: Math.max(1, DUR - (A.tap2 + 1.8)), id: 'drift' });
-    PK.fx(chip, function(t){ var d = P(t, A.chip - .22, A.chip), q = d * d; return { o: P(t, A.ct0 - .1, A.ct0), ty: -14 * (1 - q) + (t > A.chip ? 2.5 * Math.sin(Math.PI * P(t, A.chip, A.chip + .18)) : 0) }; });
-    PL.idle(frm, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.rings($('hero'), { from: A.into + 1.2, to: DUR, id: 'end-halo' });
-    PK.fx(frm, function(t){ return { ty: 4.8 * Math.sin(2 * Math.PI * t / 2.5), tx: 2.2 * Math.sin(2 * Math.PI * t / 3.6 + 1) }; });   // the card floats a little all the way: always moving, never jumping (FLOW continuity)
-    // the bug: the thumb comes to Show twice and the form sends (ring on the button in the problem colour, the strip fills, the fields blink empty)
-    PL.arrive($('sbtn'), A.bug[0], { id: 'bug1', color: ALERT }); PL.arrive($('sbtn'), A.bug[1], { id: 'bug2', color: ALERT }); PL.arrive($('sbtn'), A.tap2, { id: 'fixtap', color: MINT }); PL.arrive($('fp'), A.tap2 + .15, { id: 'fieldring', color: MINT });
-    PK.fx($('bub'), function(t){ var k = E.out3(P(t, A.tap2 + .1, A.tap2 + .38)); return { o: k, ty: 10 * (1 - k), s: .94 + .06 * E.back(P(t, A.tap2 + .1, A.tap2 + .45), 2) }; });
-    A.bug.concat([A.tap2]).forEach(function(bt){ PK.fx($('sbtn'), function(t){ var p = P(t, bt - .04, bt + .3); return p > 0 && p < 1 ? { s: 1 - .09 * Math.sin(Math.PI * p) } : null; }); });
-    PK.fx($('sub'), function(t){ var k = 0; A.bug.forEach(function(b){ k = Math.max(k, E.out3(P(t, b + .08, b + .38))); }); var on = 0; A.bug.forEach(function(b){ on = Math.max(on, Math.min(E.inOut3(P(t, b + .06, b + .28)), 1 - E.inOut3(P(t, b + .74, b + .96)))); }); k = Math.min(k, 1 - .3 * E.inOut3(P(t, A.bug[0] + .7, A.bug[0] + .94)) * (t < A.bug[1] ? 1 : 0)); return { ty: 22 * (1 - k), s: .82 + .18 * E.back(cl(k), 1.2), o: on }; });   // the viewer grows out of the Download button and takes over the card
-    // the cause: on "submits" the arrow dot leaves Show along an arc and lands on Sign in, which takes the terracotta ring
-    (function(){ var P0 = [456, 562], C = [498, 604], P1 = [438, 658];
-      PK.fx($('qb'), function(t){ var k = P(t, A.sub, A.sub + .35), q = k * k, m = 1 - q, x = m * m * P0[0] + 2 * m * q * C[0] + q * q * P1[0], y = m * m * P0[1] + 2 * m * q * C[1] + q * q * P1[1];
-        if (t < A.sub) return { o: 0 }; var fade = 1 - E.inOut3(P(t, A.sub + .6, A.sub + .9)); return { tx: x - 456, ty: y - 562, s: .6 + .4 * Math.min(1, (t - A.sub) / .08), o: Math.min(1, (t - A.sub) / .06) * fade }; }); })();
-    PL.arrive($('sbtn'), A.sub + .35, { id: 'cause', color: ALERT });
-    PK.fx($('sbrim'), function(t){ var x = P(t, A.sub + .35, A.sub + .8); return { o: x <= 0 ? 0 : x < .15 ? x / .15 : 1 - E.inOut3((x - .15) / .85) }; });
-    PK.fx($('sbtn'), function(t){ var x = P(t, A.sub + .35, A.sub + .65); return x > 0 && x < 1 ? { s: 1 + .05 * Math.sin(Math.PI * x) } : null; });
-    // the fix: the attribute types in place (value in mint), drops onto Show, whose outline lights on that frame
-    PK.fx($('shrim'), function(t){ var up = E.out3(P(t, A.chip, A.chip + .3)), dn = 1 - E.inOut3(P(t, A.morph - .1, A.morph + .3)); return { o: up * dn }; });
-    $('shrim').style.borderColor = MINT;
-    PK.fx($('shA'), function(t){ return { o: t >= A.morph + .16 ? 0 : 1 }; });
-    PK.fx($('shB'), function(t){ var k = P(t, A.morph - .04, A.morph + .16); return { o: k < 1 ? E.inOut3(k) : 1, s: mixv(.9, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
-    PK.sweep($('shB'), A.morph + .12, { d: .5 });
-    if (typeof PA !== 'undefined') { PA.edgeLight($('show'), A.chip + .1, { color: '#8cf0cb', peak: .8 }); PA.edgeLight($('sbtn'), A.sub + .35, { color: '#e59a7e', peak: .8 }); }
-    PL.burst($('show'), A.morph + .05, { id: 'show-key', r: 62 });
-    // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .097, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .062, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .062, p: -2 });
-    KM.cue({ t: A.bug[0] + .1, k: 'tick', g: .04, p: 1 }); KM.cue({ t: A.bug[1] + .1, k: 'tick', g: .04, p: 1 });
-    KM.cue({ t: A.sub, k: 'swish', d: .32, g: .132, p: .3 }); KM.cue({ t: A.sub + .35, k: 'pop', g: .088, p: -3 });
-    for (var cc = 0; cc < 13; cc++) KM.cue({ t: A.ct0 + cc * (A.ct1 - A.ct0) / 13, k: 'tick', g: .035, p: cc % 6 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
-    KM.cue({ t: A.morph + .05, k: 'hit', g: .097, p: 2, accent: true }); KM.cue({ t: A.tap2, k: 'pop', g: .1, p: 3 }); KM.cue({ t: A.tap2 + .15, k: 'tick', g: .05, p: 2 }); KM.cue({ t: A.tap2 + .25, k: 'blip', g: .06, p: 2 });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1.05, at: 0, d: .01, fast: true, id: 'open-in' });
+    PK.cameraTo({ x: 270, y: 450 }, { z: 1, at: A.lift, d: .6, id: 'open-out' });
+    PK.cameraTo({ x: 270, y: 450 }, { z: 1.03, at: A.lift + .7, d: Math.max(.8, A.chip - .3 - (A.lift + .7)), id: 'creep', fast: true });
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1.07, at: A.chip - .1, d: .6, hold: .8, id: 'push-in' });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: A.tap2 - .35, d: .45, id: 'pull-out', fast: true });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1.04, at: A.into, d: Math.max(1, DUR - A.into), id: 'drift', fast: true });
+    PK.fx(chip, function(t){ var d = P(t, A.chip - .22, A.chip), q = d * d; return { o: E.out3(P(t, .2, .7)), ty: -12 * (1 - q) * (t > A.ct0 ? 1 : 0) + (t > A.chip ? 2.5 * Math.sin(Math.PI * P(t, A.chip, A.chip + .18)) : 0) }; });
+    PK.fx(tray, function(t){ var k = E.out3(P(t, .2, .8)); return { o: .65 + .15 * k + .2 * E.inOut3(P(t, A.fly0, A.land)), ty: 12 * (1 - k) + (t > A.land ? 3 * Math.sin(Math.PI * P(t, A.land, A.land + .25)) : 0) }; });
+    PL.idle(win, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.rings($('hero'), { from: A.into + 1.2, to: DUR, id: 'end-halo' });
+    PK.fx(win, function(t){ return { ty: 4.8 * Math.sin(2 * Math.PI * t / 2.5), tx: 2.2 * Math.sin(2 * Math.PI * t / 3.6 + 1) }; });   // the window floats a little all the way (FLOW continuity)
+    // the bug: each tap on Download grows the viewer out of the button and it swallows the page
+    PL.arrive($('sbtn'), A.bug[0], { id: 'bug1', color: ALERT }); PL.arrive($('sbtn'), A.bug[1], { id: 'bug2', color: ALERT }); PL.arrive($('sbtn'), A.sub - .2, { id: 'cause', color: ALERT }); PL.arrive($('sbtn'), A.tap2, { id: 'fixtap', color: MINT });
+    PK.fx($('view'), function(t){ var k = viewK(t); return k > 0 ? { o: Math.min(1, k * 1.6), s: .8 + .2 * E.back(k, 1.2), origin: '80% 82%' } : { o: 0 }; });
+    PK.fx($('vx'), function(t){ var k = viewK(t); return k > .9 ? { s: 1 + .1 * Math.max(0, Math.sin(2 * Math.PI * t / .7)) } : null; });
+    A.bug.concat([A.sub - .2, A.tap2]).forEach(function(bt){ PK.fx($('sbtn'), function(t){ var p = P(t, bt - .04, bt + .3); return p > 0 && p < 1 ? { s: 1 - .09 * Math.sin(Math.PI * p) } : null; }); });
+    PK.fx($('sbrim'), function(t){ var o = 0; A.bug.concat([A.sub - .2]).forEach(function(b){ var x = P(t, b, b + .5); o = Math.max(o, x <= 0 ? 0 : x < .15 ? x / .15 : 1 - E.inOut3((x - .15) / .85)); }); return { o: o }; });
+    // the fix: the attribute types under the window, lands, and on "downloads" the button turns mint with one burst
+    PK.fx($('bB'), function(t){ var k = P(t, A.morph - .04, A.morph + .2); return { o: k < 1 ? E.inOut3(k) : 1, s: mixv(.92, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
+    PK.sweep($('bB'), A.morph + .12, { d: .5 });
+    if (typeof PA !== 'undefined') { PA.edgeLight($('chip'), A.chip + .05, { color: '#8cf0cb', peak: .8 }); PA.edgeLight($('tray'), A.land, { color: '#8cf0cb', peak: .8 }); }
+    PL.burst($('sbtn'), A.morph + .05, { id: 'btn-key', r: 70 });
+    // the payoff: the paper file lifts out of its slot, flies (ease-in 0.38 s, 1.5 % overshoot) into the Downloads folder, the ring fills, the tick lands
+    PK.fx($('ficon'), function(t){ return { o: t < A.fly0 ? 1 : 0 }; });
+    PK.fx($('slot'), function(t){ return { o: t < A.fly0 ? 0 : E.out3(P(t, A.fly0, A.fly0 + .3)) }; });
+    (function(){ var S0 = { x: -23, y: -179 }, C = { x: -230, y: -70 };
+      PK.fx($('file'), function(t){ if (t < A.fly0) return { o: 0 }; var q = t < A.land ? Math.pow(P(t, A.fly0, A.land), 2) : 1, m = 1 - q;
+        var x = m * m * S0.x + 2 * m * q * C.x, y = m * m * S0.y + 2 * m * q * C.y, sc = mixv(.656, 1, E.out3(P(t, A.fly0, A.land)));
+        if (t >= A.land) { var s2 = P(t, A.land, A.land + .13); y = 2.5 * Math.sin(Math.PI * s2) + 8 * E.inOut3(P(t, A.land + .15, A.land + .6)); }
+        return { o: 1, tx: x, ty: y, s: sc, rz: mixv(0, -8, E.out3(P(t, A.fly0, A.land))) }; }); })();
+    PK.fx($('tlA'), function(t){ return { o: 1 - E.inOut3(P(t, A.ring1 - .1, A.ring1 + .15)) }; });
+    PK.fx($('tlB'), function(t){ var k = E.out3(P(t, A.ring1 - .05, A.ring1 + .3)); return { o: k, ty: 6 * (1 - k) }; });
+    PK.fx($('tick'), function(t){ var k = P(t, A.ring1, A.ring1 + .25); return { o: E.out3(k), s: mixv(.6, 1, E.back(k, 2)), rz: 40 }; });
+    PL.burst($('ring'), A.ring1 + .02, { id: 'ring-done', r: 44 });
+    // sound: soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .097, p: -.3 });
+    A.bug.forEach(function(b){ KM.cue({ t: b, k: 'blip', g: .062, p: -2 }); KM.cue({ t: b + .1, k: 'swish', d: .28, g: .07, p: -1 }); });
+    KM.cue({ t: A.sub - .2, k: 'blip', g: .062, p: -2 }); KM.cue({ t: A.sub - .1, k: 'swish', d: .3, g: .08, p: -1 });
+    for (var cc = 0; cc < 14; cc++) KM.cue({ t: A.ct0 + cc * (A.ct1 - A.ct0) / 14, k: 'tick', g: .035, p: cc % 6 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
+    KM.cue({ t: A.morph + .05, k: 'hit', g: .097, p: 2, accent: true }); KM.cue({ t: A.tap2, k: 'pop', g: .1, p: 3 }); KM.cue({ t: A.fly0, k: 'swish', d: .36, g: .1, p: 1 }); KM.cue({ t: A.land, k: 'pop', g: .1, p: 4 });
+    for (var rc = 0; rc < 4; rc++) KM.cue({ t: A.ring0 + rc * (A.ring1 - A.ring0) / 4, k: 'tick', g: .04, p: 2 + rc }); KM.cue({ t: A.ring1, k: 'blip', g: .07, p: 5 });
     KM.cue({ t: A.into + .2, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
-    [[3.6, 'fe'], [5.4, 'fp'], [A.tap2 + 1.3, 'fe'], [A.tap2 + 2.2, 'fp'], [A.tap2 + 3.1, 'fe']].forEach(function(x){ if (x[0] < DUR - 2) { PK.sweep($(x[1]), x[0], { d: .7 }); KM.cue({ t: x[0], k: 'blip', g: .04, p: 2 }); } });
-    PK.sweep($('fe'), DUR - 1.7, { d: .8 }); PK.sweep($('shB'), DUR - 1.0, { d: .8 });
+    [[3.0, 'row'], [5.3, 'h1'], [A.into + .9, 'row'], [A.into + 1.9, 'tl']].forEach(function(x){ if (x[0] < DUR - 2) { PK.sweep($(x[1]), x[0], { d: .7 }); KM.cue({ t: x[0], k: 'blip', g: .04, p: 2 }); } });
+    PK.sweep($('bB'), DUR - 1.7, { d: .8 }); PK.sweep($('tray'), DUR - 1.0, { d: .8 });
     KM.cue({ t: DUR - 1.7, k: 'blip', g: .06, p: 3 }); KM.cue({ t: DUR - 1.0, k: 'blip', g: .06, p: 5 });
-    ['bub', 'bubt', 'stack', 'world', 'hook', 'endcap', 'qb', 'frm', 'chip', 'show', 'shA', 'shB', 'shrim', 'sbtn', 'sbrim', 'sub', 'subf', 'em', 'pw', 'fp'].forEach(function(id){ KM.mark($(id), 'tree', 'the cues on the two taps, the arrow, the chip typing and the reveal cover it'); });
+    ['stack', 'world', 'hook', 'endcap', 'win', 'bar', 'pg', 'chart', 'row', 'slot', 'ficon', 'sbtn', 'bA', 'bB', 'sbrim', 'view', 'vbar', 'vx', 'vpg', 'chip', 'tray', 'fold', 'file', 'tlA', 'tlB', 'ring', 'tick', 'h1', 'tl'].forEach(function(id){ KM.mark($(id), 'tree', 'the cues on the taps, the viewer, the chip typing, the flip, the flight, the landing and the ring cover it'); });
     window.HOLDS = [[DUR - 2.7, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.ct0 - .3, 'the link opens a viewer'], [A.ct0 - .3, A.morph + .8, 'one attribute'], [A.morph + .8, DUR, 'the file downloads']],
-      steps: [[0, 6.0], [6.0, DUR]],
-      moves: [[A.sub, A.sub + .4, 'arrow dot'], [A.ct0, A.tap2 + 1.5, 'attribute types and lands, flip, tap, saved, pull (one run, counted as one move)']] };
+      steps: [[0, 6.6], [6.6, DUR]],
+      moves: [[A.sub - .2, A.sub + .3, 'viewer swallows the page'], [A.ct0, A.ring1 + .3, 'attribute types and lands, flip, tap, flight, ring (one run, counted as one move)']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
