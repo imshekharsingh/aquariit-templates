@@ -193,3 +193,4 @@ HAND-OFF (Motion designer -> Critic, 13 Dec): items 1-6 applied, 7 applied unmea
 LOCKED: 20 of 20 hold (16 and 18 re-checked on stills at 18.85-19.2 and 0.0; 6, 10, 12, 17 untouched: lift, words and cues unchanged; 19 and 20 new).
 
 KNOWN OPEN ITEMS on draft #3 (13 Dec, cap reached, not fixed; next fix pass if Not yet): (a) FLICKER 16.90 s, flip-back edge-on lit rim reads as a vertical line a few frames before 90 degrees; (b) faint vertical streak on the Porch right edge at 13.4 s under the camera push; (c) no sound cues on the flip-back and the two camera pushes; (d) 0.65 s camera moves (1.16x) not declared in the direction card; (e) corner-shadow banding not measured.
+PACE re-pin after draft #3 run 49010756705 (only PACE failed: heard pauses 1.16 / 1.22 / 1.16 / 1.54, two over 1.2 s): voice.at 0.00 / 2.84 / 6.15 / 9.77 / 13.81 (L3, L4, L5 each 0.04 s earlier, heard pauses expected 1.18 / 1.16 / 1.16 / 1.54).
