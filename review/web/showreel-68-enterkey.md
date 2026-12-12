@@ -1,5 +1,12 @@
 # showreel-68-enterkey (web, Mon 14 Dec 2026 14:00 IST; client request #1, no topic given; builder session on Sonnet; owner chat session_01AYvWRiASLFdSbGuS8VLBZk; cap $15)
 
+The reel card (studio-handover skill):
+IDEA: Why does the Enter key on a phone keyboard say "return" in a search box? One attribute, enterkeyhint="search", turns it into the blue search key; the hero is a warm-lit sand keyboard and its Enter key.
+STEP: Draft #1 (Draft gate PASS 96bd0034, run 48932803331) is in the app; the grader grades it, then the client reacts.
+NEXT: Grader grades draft #1 at phone speed; client Good / Not yet; then ONE render (needs preflight-all review items 17, 18 and the PREMIUM line, and OQA-LOOK vs gold which reads brighter because of the sand keyboard).
+TRIED AND REJECTED: left-edge fade during the push (read as a metallic sheen on the sand); a thumb circle on the keys (read as a smudge); the "?" glyph pops (landed on key legends); the kit ground with blue tint (rings under the finish grade); a 1.4x push on a 480 wide card (cropped the keyboard at the frame edge, EDGES).
+
+
 ## SCOUT
 SCOUT (12 Dec): topic enterkeyhint="search" (week plan Mon 14); frame 0 fault: keyboard Enter key says "return" in a search box; send line: add one attribute and the phone's Enter key says "search".
 FACTS: CONFIRMED enterkeyhint is a global attribute that sets the label or icon of the Enter key on virtual keyboards, values enter/done/go/next/previous/search/send; Baseline widely available since Nov 2021 = https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint (read 12 Dec).
