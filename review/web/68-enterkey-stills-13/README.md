@@ -1,0 +1,1 @@
+Full-size 1080x1920 stills of the C1-C3/T1-T4 round (grader list, 12 Dec). Times are on the pinned voice with estimated word starts inside each sentence; the fix frame is at the morph +0.15 s (about 10.1 s on the real voice), the results frame after the rows land.

@@ -33,13 +33,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #ent{position:absolute;left:271px;top:269px;width:112px;height:75px;border-radius:11px}
 .entrim-dummy{}
 #entrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #b35f48;opacity:0;pointer-events:none;z-index:3}
+#uline{position:absolute;left:62px;bottom:9px;height:3px;width:0;border-radius:2px;background:#5d98f0;opacity:0}
 .face{position:absolute;left:0;top:0;width:112px;height:75px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em}
 #entR{background:linear-gradient(180deg,#dcb887,#c49a62);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
 #entS{background:linear-gradient(180deg,#7fb0f7,#4f89e4);color:#0a1424;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)}
 #entS svg{width:22px;height:22px}
 #res{left:74px;top:346px;width:392px;height:358px;overflow:hidden}
 .slot{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#141820}
-.rr{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#2a2f3a}
+.rr{position:absolute;left:14px;right:14px;height:160px;border-radius:18px;background:#3a4152}
 .rr i{position:absolute;left:20px;top:27px;width:104px;height:104px;border-radius:24px;overflow:hidden}
 .rr i svg{position:absolute;left:16px;top:20px;width:72px;height:43px}
 .rr b{position:absolute;left:144px;top:40px;white-space:nowrap}
@@ -56,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
   <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>search</span> <span>key</span> <span>still</span></span><span class="ln"><span>say</span> <span class="bad">return?</span></span></div>
   <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div>
-  <div id="fld" class="a">
+  <div id="fld" class="a"><i id="uline"></i>
     <svg id="mag" viewBox="0 0 30 30"><circle cx="13" cy="13" r="8.5" fill="none" stroke="#efe9de" stroke-width="3"/><path d="M19.5 19.5 26 26" stroke="#efe9de" stroke-width="3.2" stroke-linecap="round"/></svg>
     <span id="typed"></span><i id="caret"></i><i id="fedge"></i>
   </div>
@@ -1872,7 +1873,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   }
   var CP = 'enterkeyhint=', CB = '"search"';
   function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * (CP.length + CB.length) + .0001), a = CP.slice(0, n), b2 = CB.slice(0, Math.max(0, n - CP.length)); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
-  function text(t){ chipText(t); var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
+  var curBase = '';
+  function warm(t){ var k = E.inOut3(P(t, 1.6, 2.1)) * (1 - E.inOut3(P(t, A.morph - .24, A.morph - .03))), kd = E.inOut3(P(t, 1.6, 2.1)) * (1 - E.inOut3(P(t, A.morph - .05, A.morph + .25)));
+    var base = PL.color.mix('#2b2f37', '#1d2026', kd * .8); if (base !== curBase) { curBase = base; BASEC = base; KEYS.forEach(function(q){ if (q !== lastLit) { q.style.background = base; q.style.color = PL.color.mix('#a3a8b2', '#6a6f78', kd); } }); }
+    var r = $('entR'); r.style.background = 'linear-gradient(180deg,' + PL.color.mix('#dcb887', '#c9765c', k) + ',' + PL.color.mix('#c49a62', '#9e4f3a', k) + ')'; r.style.color = PL.color.mix('#2a2118', '#f4efe8', k);
+    var ul = $('uline'), ty0 = $('typed'), w = ty0.offsetWidth * E.out3(P(t, A.tap - .05, A.tap + .3)); ul.style.width = w + 'px'; ul.style.opacity = t < A.tap - .05 ? 0 : 1 - E.inOut3(P(t, A.tap + .7, A.tap + 1)); }
+  function text(t){ warm(t); chipText(t); var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
     if (ty.textContent !== s) ty.textContent = s;
     var cx = 62 + ty.offsetWidth + 4; $('caret').style.left = cx + 'px'; $('caret').style.opacity = t > A.into ? 0 : f < TYPED.length + 2 ? 1 : (Math.floor(t * 2.4) % 2 ? .3 : 1); $('caret').style.background = t < A.chip ? SAND : '#78aaf5';
     var ch = f >= 0 && f < TYPED.length ? TYPED.charAt(Math.floor(f)) : '', k = ch && CH[ch] ? CH[ch] : null;
@@ -1887,9 +1893,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
     A.into = A.tap + .85;
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);   // the cover: the hook complete, the thumb at the key
-    T = PL.use('web', { ground: '#12161d', accent: BLUE, text: '#efe9de' });
+    T = PL.use('web', { ground: '#151a27', accent: BLUE, text: '#efe9de' });
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
     PL.ground(st, hero);   // the fixed kit ground (12 Dec kit fixes)
+    // C1 (grader, 12 Dec): one light pool behind the keyboard in the beat's colour: terracotta on the problem, crossfading to blue on the swap and staying blue through the results
+    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ n.className = 'a'; n.style.cssText = 'left:-30px;top:225px;width:600px;height:600px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + (i ? 'rgba(93,152,240,.30)' : 'rgba(201,118,92,.30)') + ' 0%,' + (i ? 'rgba(93,152,240,.15)' : 'rgba(201,118,92,.15)') + ' 38%,rgba(0,0,0,0) 70%)'; st.insertBefore(n, st.firstChild); });
+    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, .2, .8)) * (1 - E.inOut3(P(t, A.morph - .1, A.morph + .4))) }; });
+    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.morph - .1, A.morph + .4)) }; });
     [kb, fld, chip, res].forEach(function(c){ PL.card(c); });
     kb.style.background = 'linear-gradient(180deg,#ead9bb,#dcc59f)'; BASEC = '#2b2f37'; KEYS.forEach(function(k){ k.style.background = BASEC; if (k.className.indexOf('lg') >= 0) PL.type(k, 'label', { size: 40 }); k.style.color = '#a3a8b2'; });
     PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
@@ -1900,10 +1910,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5);   // line 5 is one two-line end pill that holds to the last frame
     PL.type($('endcap'), 'caption', { size: 42 });
-    PL.captions(st, cw, { y: .784, keys: [{ i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
+    PL.captions(st, cw, { y: .784, keys: [{ i: idx('search', 2), at: cw[idx('search', 2)] ? cw[idx('search', 2)].s : A.s2 }, { i: idx('enterkeyhint', 1), at: cw[idx('enterkeyhint', 1)] ? cw[idx('enterkeyhint', 1)].s : A.ct0 }, { i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
     // hook: word by word, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), gone = function(t){ return E.inOut3(P(t, A.leave, A.leave + .35)); };
-    PK.fx(hook, function(t){ var g = gone(t); return { ty: -22 * g, o: 1 - g }; });
+    var lns = hook.querySelectorAll('.ln');   // T1: each line leaves upward, 0.15 s stagger, ease-in 0.30 s, on the frame the stack lifts (no vanish)
+    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = (S[1] || 3) - .22 + .15 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 14, o: q }; }); })(spans[i], i);
     // the hero: one quiet halo, the keyboard breathes light
     // hook phase (no caption pill yet): the group sits 40 css px lower, centred on the frame; on line 2's onset it glides up to its place in 0.35 s (SPREAD, grader ruling 12 Dec)
@@ -1914,7 +1925,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.cameraTo({ x: 270, y: 533 }, { z: 1.31, at: A.p0, d: .6, hold: .8, id: 'push-in' });
     PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.p1, d: .6, hold: .8, id: 'pull-out' });
     [$('fld'), $('chip')].forEach(function(e){ PK.fx(e, function(t){ return { o: 1 - E.inOut3(P(t, A.p0 - .05, A.p0 + .3)) + E.inOut3(P(t, A.p1 + .3, A.p1 + .6)) * (t > A.p1 ? 1 : 0) }; }); });
-    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + 1.5, to: DUR });
+    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + 1.5, to: DUR }); PL.rings($('hero'), { from: A.into + 1.2, to: DUR, id: 'end-halo' });
     // the bug: the thumb comes to the key twice and stops ("?"), ring on the key in the problem colour
     var qs = [$('q1'), $('q2')]; qs.forEach(function(q, k){ var t0 = A.bug[k] + .05; q.style.left = (k ? 336 : 386) + 'px'; q.style.top = (k ? 560 : 550) + 'px';
       PK.fx(q, function(t){ var a = E.back(P(t, t0, t0 + .3), 1.8), b = 1 - E.inOut3(P(t, t0 + .75, t0 + 1.05)); return { o: a * b, s: mixv(.5, 1, a), ty: -14 * E.out3(P(t, t0, t0 + 1)) }; }); });
@@ -1940,8 +1951,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.burst($('ent'), A.morph + .05, { id: 'search-key', r: 62});
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
-    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .18)); return k > 0 ? { o: 1 - k, ty: 50 * k } : null; });
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .18, A.into + .4)); return { o: q, ty: (1 - q) * 20 }; });
+    PK.fx(kb, function(t){ var d = E.inOut3(P(t, A.ct0 - .1, A.ct0 + .3)) * (1 - E.inOut3(P(t, A.morph - 1.15, A.morph - .8))); return d > 0 ? { bri: 1 - .1 * d, ty: 14 * d } : null; });   // T2: on "Add enterkeyhint" the keyboard steps back to 45 % and drops 4 %; it returns on "Now the key says"
+    PK.fx(kb, function(t){ var k = P(t, A.into - .1, A.into + .25); k = k * k * k; return k > 0 ? { ty: 640 * k } : null; });   // T3: the keyboard slides down out of the frame (ease-in 0.35 s) ...
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into - .02, A.into + .35)); return { o: Math.min(1, q * 4), ty: (1 - q) * 70 }; });   // ... while the result card rises from under the input
     var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .38, { accent: BLUE });
     [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
