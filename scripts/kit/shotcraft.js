@@ -97,7 +97,6 @@ var SC = (function(){
   // downgrade: the old value is read for o.read s (18 f) after it landed, then a marker wipe (6 f, from the left) strikes it and it dims to 40 %, and the new value springs 1.18 -> 1 (damping 14).
   // oldEl must carry its own strike line child, or one is added; newEl lands at the end of the strike.
   function downgrade(oldEl, newEl, at, o){ o = o || {}; var read = (o.read == null ? 18 : o.read) * F, wipe = 6 * F, s0 = at + read, sp = { damping: 14, stiffness: 100 }, acc = o.accent || (PL.refs && PL.refs.accent) || '#5ff2b0';
-    [].forEach.call(oldEl.querySelectorAll(':scope > [data-sc=strike]'), function(n){ n.parentNode.removeChild(n); });   // 12 Dec 2026 fix: same leak for the strike line on a rebuild
     var line = document.createElement('div'); line.setAttribute('data-sc', 'strike'); line.style.cssText = 'position:absolute;left:0;right:0;top:' + (o.strikeTop || '40%') + ';height:' + Math.max(2, px(4)) + 'px;background:' + (o.strike || acc) + ';transform-origin:0 50%;pointer-events:none;border-radius:2px';
     if (getComputedStyle(oldEl).position === 'static') oldEl.style.position = 'relative'; oldEl.appendChild(line);
     PK.fx(line, function(t){ return { sx: P(t, s0, s0 + wipe), o: t >= s0 ? 1 : 0 }; });
@@ -134,8 +133,7 @@ var SC = (function(){
     note('plunge', at, d + br, true); return { t0: at, t1: a + d }; }
 
   // spot: a stage light (a dark veil with a soft round hole over the target) fades in 0.4 s; the target lifts 12 px and scales 1.03 with a shadow (spring), holds o.hold s, then presses back (6 f).
-  function spot(host, target, at, o){ o = o || {}; [].forEach.call(host.querySelectorAll(':scope > [data-sc=veil]'), function(n){ n.parentNode.removeChild(n); });   // 12 Dec 2026 fix: a rebuild (setVoice with the real voice words) left the first build's veil in the DOM, stuck dark over the whole frame
-    var d = o.d == null ? .4 : o.d, hold = o.hold == null ? 1.0 : o.hold, dim = o.dim == null ? .65 : o.dim, veil = document.createElement('div'); veil.setAttribute('data-sc', 'veil');
+  function spot(host, target, at, o){ o = o || {}; var d = o.d == null ? .4 : o.d, hold = o.hold == null ? 1.0 : o.hold, dim = o.dim == null ? .65 : o.dim, veil = document.createElement('div'); veil.setAttribute('data-sc', 'veil');
     veil.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:' + (o.z || 5) + ';opacity:0'; host.appendChild(veil);
     var sp = { damping: 14, stiffness: 120 }, end = at + d + hold;
     PK.fx(veil, function(t){ var r = target.getBoundingClientRect(), h = host.getBoundingClientRect(), cx = r.left - h.left + r.width / 2, cy = r.top - h.top + r.height / 2, R = Math.max(r.width, r.height) * .75 / (host.offsetWidth ? host.offsetWidth / h.width : 1);
