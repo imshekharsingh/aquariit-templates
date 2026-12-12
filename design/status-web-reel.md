@@ -2,7 +2,7 @@
 
 Kept true by the other account's builder/owner chat after every stage; read by the first-account owner chat. Last update: 12 Dec (stages 1-5 done; draft in the app (stage 6): waiting for the client).
 
-Money: 10 s example $17.12 (approved, spent). Rest of the reel: about $17 of $27 hard cap so far (my estimate; owner chat read $11.47 at 13:41 UTC and reads the real figure) (builder's estimate: get_session in this session shows no cost field, the owner chat's reading counts; expected $22; stop and ask the client at $21.60).
+Money: 10 s example $17.12 (approved, spent). Rest of the reel: $22.45 of $27 hard cap (owner chat's real reading, 12 Dec evening; past the $21.60 line: NO further model spend until the owner chat says) (builder's estimate: get_session in this session shows no cost field, the owner chat's reading counts; expected $22; stop and ask the client at $21.60).
 
 | # | stage | state | spend | note |
 |---|---|---|---|---|
@@ -16,6 +16,8 @@ Money: 10 s example $17.12 (approved, spent). Rest of the reel: about $17 of $27
 | 7 | ONE render (needs client Good + owner chat go) | not started | | |
 | 8 | Output QA + independent critic (CRITIC: READY) | not started | | |
 | 9 | captions.json postOn 2026-12-13 14:00 (entry exists, hidden true; hidden false only with the owner chat go), on main by 13:27 Sun | not started | | held if not clear by about 12:30 Sun |
+
+KNOWN OPEN ITEMS on draft #3 (not fixed, cap reached; they go to the next fix pass if the client says Not yet): (a) FLICKER warn at 16.90 s: the flip-back passes edge-on and the lit rim shows as a vertical line a few frames before 90 degrees; (b) faint vertical streak on the Porch right edge at 13.4 s under the camera push; (c) no sound cues on the flip-back and the two camera moves; (d) the 0.65 s camera moves (1.16x, window is 446 of 540 px wide) are not declared in the direction card; (e) item 7 corner-shadow banding not measured.
 
 Next step: STOP and wait for the client's Good / Not yet (via the owner chat). Then, only with the owner chat's "render go": ONE render, Output QA, critic.
 Needs the client: open draft #2 in the app (Good / Not yet).
