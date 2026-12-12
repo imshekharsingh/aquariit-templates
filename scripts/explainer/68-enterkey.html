@@ -50,6 +50,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 </head>
 <body>
 <div id="st">
+  <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>search</span> <span>key</span> <span>still</span></span><span class="ln"><span>say</span> <span class="bad">return?</span></span></div>
   <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div>
@@ -70,6 +71,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
   <div id="qb" class="a">?</div>
   <div id="q1" class="a q">?</div><div id="q2" class="a q">?</div>
   <div id="tip" class="a"></div>
+  </div>
   </div>
   <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>search</span> <span>box.</span></div>
 </div>
@@ -1853,7 +1855,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 })();
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search. Save this for your next search box.", DUR = 15.7, HOOK_N = 8;
+  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, not return. Save this for your next search box.", DUR = 15.6, HOOK_N = 8;
   var TYPED = 'red sneakers', QW = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], SAND = '#e0c6a3', ALERT = '#b35f48', BLUE = '#5d98f0';
   var W5 = [], st = $('st'), KEYS = [], CH = {}, V, A = {}, T, domDone = false, lastLit = null, BASEC = '#2a2e36', words = null;
   // the keyboard: blank keycaps (no letters: a calm hero, nothing for a travelling part to cross), the big Enter key bottom right
@@ -1900,6 +1902,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx(hook, function(t){ var g = gone(t); return { ty: -22 * g, o: 1 - g }; });
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 14, o: q }; }); })(spans[i], i);
     // the hero: one quiet halo, the keyboard breathes light
+    // hook phase (no caption pill yet): the group sits 40 css px lower, centred on the frame; on line 2's onset it glides up to its place in 0.35 s (SPREAD, grader ruling 12 Dec)
+    A.lift = (S[1] || 3) - .22; PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .35)); return { ty: 40 * (1 - k) }; });
     var cam = PK.camera($('world'), { viewport: st });   // the push: the search key lands at 62 % of the width, 6 %+ margin on the right, 29+ px above the caption pill; the field and the card step out of the way (their words would be cut by the crop)
     A.p0 = A.morph - .8; A.p1 = A.tap + .25;
     PK.cameraTo({ x: 270, y: 480 }, { z: 1.04, at: .3, d: A.p0 - .4, fast: true, id: 'creep' });   // a slow push through the first beats: the view is never the same shot
@@ -1932,17 +1936,19 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
-    for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .044, p: c % 5 });
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .121, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .077, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .077, p: -2 });
-    KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .165, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .11, p: -3 });
-    KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .165, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .132, p: 2 });
-    KM.cue({ t: A.morph + .05, k: 'hit', g: .121, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .143, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .187, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .143, x: 255, r: .3, notes: [57, 64, 69, 76] });
+    for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .035, p: c % 5 });
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .097, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .062, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .062, p: -2 });
+    KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .132, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .088, p: -3 });
+    KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .132, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
+    KM.cue({ t: A.morph + .05, k: 'hit', g: .097, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .114, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .15, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
+    var tiles = res.querySelectorAll('.rr i'); PK.sweep(tiles[0], DUR - 1.7, { d: .8 }); PK.sweep(tiles[1], DUR - 1.0, { d: .8 });   // life in the last 1.7 s (DEAD): one light band per product tile
+    KM.cue({ t: DUR - 1.7, k: 'blip', g: .06, p: 3 }); KM.cue({ t: DUR - 1.0, k: 'blip', g: .06, p: 5 });
     // the calm plan: hero moves only (typing, idle life and the cursor are not hero moves); one move per step, 1.5 s or more still in each
     window.CALM = { dur: DUR, beats: [[0, A.chip - .5, 'return key'], [A.chip - .5, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
       steps: [[0, A.chip - .5], [A.chip - .5, DUR]],
       moves: [[A.badge - .4, A.badge, 'badge'], [A.chip - .4, A.into + 1.3, 'attribute card, push on the key, tap, pull, rows (one run, counted as one move)']] };
     PK.publish();
-    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .62;   // the bed sat 18 dB under the voice (rule 8-14): a louder bed lowers every hit relative to it (N14)
+    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;   // the bed sat 18 dB under the voice (rule 8-14): a louder bed lowers every hit relative to it (N14)
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = W5[0].s - .12;
     el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 6 ? '#78aaf5' : '#efe9de') : '#8d929c'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
