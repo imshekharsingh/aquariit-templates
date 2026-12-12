@@ -1679,7 +1679,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       if (st === 0 && !inLoop) { var s0 = big ? .25 + .05 * jj : -.3 + .05 * jj; kj = back(P(t, s0, s0 + .32), 1.3); sp.style.opacity = cl(kj * 1.4).toFixed(3); }
       else { lt0 = swt + .22 + (big ? .03 * jj : .02 * jj);   /* the new headline rises only after the old one has left (no two headlines, draft #1 grade) */ kj = back(P(t, lt0, lt0 + .36), 1.3); sp.style.opacity = SE(P(t, lt0, lt0 + .3)).toFixed(3); }
       sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)'; });
-    $('hl').style.opacity = (st === 2 ? 1 - SE(P(t, A.go, A.go + .2)) : 1).toFixed(3);   /* the whip: "Code." leaves as the pull-out starts and the slot stays empty until "Yes." rises on its word (owner chat, 12 Dec) */
+    $('hl').style.opacity = (st === 2 ? 1 - SE(P(t, A.go, A.go + .2)) : st === 0 && !inLoop ? 1 - SE(P(t, A.bat - .4, A.bat - .25)) * (1 - SE(P(t, A.tap - .42, A.tap - .27))) : 1).toFixed(3);   /* the whip: "Code." leaves as the pull-out starts and the slot stays empty until "Yes." rises on its word (owner chat, 12 Dec) */
     var oldOn = !(st === 0 && !inLoop) && outK < 1;
     ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-8 * outK).toFixed(2) + 'px)'; });
     // ---- the live caption: each word rises in at its own spoken onset; the key word lands in its colour ----
