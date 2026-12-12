@@ -53,3 +53,12 @@ Note: the review file has no `SCRIPT: TIMED` line; this stage worked from the Sc
 Card: review/web/showreel-70-anchor-flip.direction.md. Style frame: showreel-70-anchor-flip.style.png (9.10 s), side by side at 360 px: showreel-70-anchor-flip.hero.png.
 STYLE FRAME: 8/10 (round 2 of 2), HARMONY PASS (H4 0.78, H5 0.028, H6 0.51).
 LOOK: NOT APPROVED: 8/10 beside Ref 42 (= 9). Missing: the lamp's inner world is too small and quiet next to Ref 42's planet (target lamp 45 % of the card height, light spill on the window floor); the pool reads only at the window rim (raise to 20 %); code card + caption stack below the window crowds the 8.8 s still.
+
+## MOTION DESIGNER (stage 4, 12 Dec, first 10 s only)
+Built: scripts/explainer/anchor-flip.html + .json (10 s, name showreel-70-anchor-flip). Kit ON: PK, PF, PA (react, edgeLight), PL (use, ground, card, type, captions, arrive, burst, travel, rings, idle, into), SC (anticipate, pop, downgrade, spot, press). PK_PROBLEMS = [] on the scene.
+Style-frame fixes applied: lamp ~44 % of the card height + light spill on the window floor; ground pool raised (coral-warm -> mint crossfade 7.25-7.75); code card shortened to 100 px and caption pill moved to y 77 % (own space).
+Deviations from the card (geometry made it impossible as written; ruling wanted): the glued pair cannot glide 14 % inside the window (pair 72 % of a 83 % window), so it glides 5 % + creeps 2.7 % to 87.5 %; frame-0 scroll 11 % not 18 %; row flick left on "ignores" is longer (card rests at 8 %); chip reads +246 px (real gap); "Stuck." stays until the 7.60 downgrade; Porch is the left neighbour, Hall rises in from the right.
+Sound (sound.py ran, synthesized): slice tick = piece time - 70 ms, two blips 5.48/5.58, droplet = landing - 70 ms (accent); true silence 9.37-10.00. No real voice: onsets are estimates, re-pinned by setVoice.
+Kit fix: SC.spot / SC.downgrade left their veil / strike node behind on a rebuild (stuck dark frame); fixed in scripts/kit/shotcraft.js. 68-enterkey carries a now-stale shotcraft copy (no behaviour change): run kit-inline on it.
+Kit gap: PL.captions key colour is always the lead (the coral "off" is overridden in the scene).
+LOCKED: 11 of 11 hold (draft not yet made).
