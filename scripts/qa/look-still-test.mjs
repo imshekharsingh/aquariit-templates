@@ -21,7 +21,7 @@ const page = `<!doctype html><meta charset=utf-8><body style="margin:0;backgroun
 <div id=chip style="position:absolute;left:30px;top:150px;width:90px;height:44px;border-radius:12px"></div></div>
 <script>${kit}
 window.DUR = 6; PK.reset(6); PL.install(); var g = function(i){ return document.getElementById(i); }; PL.use('web'); PL.ground(g('st'), g('hero')); PL.card(g('card'));
-PL.arrive(g('kb'), 1, { id: 'kb' }); PL.burst(g('kb'), 2, { id: 'kbb' }); PL.arrive(g('chip'), 3, { id: 'chip' }); PL.rings(g('chip'), { from: 0, to: 6, id: 'chiprings' });
+PL.card(g('hero')); PL.arrive(g('hero'), 4, { id: 'hero' }); PL.rings(g('hero'), { from: 0, to: 6, id: 'herorings' }); PL.arrive(g('kb'), 1, { id: 'kb' }); PL.burst(g('kb'), 2, { id: 'kbb' }); PL.arrive(g('chip'), 3, { id: 'chip' }); PL.rings(g('chip'), { from: 0, to: 6, id: 'chiprings' });
 PK.publish(); PF.finish('web', { dur: 6 }); window.seek = function(t){ PK.apply(t); PF.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`;
 writeFileSync(join(dir, 'p.html'), page);
 const b = await chromium.launch(), errs = [];
@@ -57,6 +57,44 @@ const run = await p.evaluate(async (b64) => { const im = new Image(); im.src = '
   return { ground: Math.max(gl.best, gu.best), shadow: Math.max(...sh) }; }, shot);
 ok(run.ground <= 9, 'the ground under the grade is smooth: no stepped band longer than 9 px', run);
 ok(run.shadow <= 9, 'the card shadow under the grade is smooth', run);
+
+// ---- (c) 12 Dec 2026 ring follow-up: ONE outline per target, and a ring never crosses into a neighbouring card ----
+// sampled every frame: (1) no two visible outlines (ring / halo) are concentric on the same target (centres within 3 px, both above alpha .05); (2) no visible outline box intersects a card that is not its own target
+const rr = await p.evaluate(() => { const dbl = [], hit = [], cards = [...document.querySelectorAll('.pl-card')].filter((c) => c.id !== 'hero').map((c) => [c, c.getBoundingClientRect()]);
+  for (let t = 0; t <= 6; t += 1 / 30) { window.seek(t); const vis = [...document.querySelectorAll('[data-pl=ring]')].map((e) => ({ e, r: e.getBoundingClientRect(), a: +getComputedStyle(e).opacity })).filter((x) => x.a > .05);
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) { const a = vis[i].r, b = vis[j].r; if (Math.abs((a.left + a.right) / 2 - (b.left + b.right) / 2) < 3 && Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < 3) dbl.push({ t: +t.toFixed(2) }); }
+    vis.forEach((x) => cards.forEach(([c, cr]) => { const r = x.r; if (r.left < cr.right - 1 && r.right > cr.left + 1 && r.top < cr.bottom - 1 && r.bottom > cr.top + 1) hit.push({ t: +t.toFixed(2), card: c.id }); })); }
+  return { dbl: dbl.slice(0, 3), hit: hit.slice(0, 3) }; });
+ok(!rr.dbl.length, 'a target never shows two concentric outlines (halo + arrival ring / burst ring)', rr.dbl);
+ok(!rr.hit.length, 'no arrival ring or halo box crosses into a neighbouring card', rr.hit);
+// ---- (d) 12 Dec 2026 camera / morph follow-up: under a camera push (scale 1.4) and with the target moving, the ring and burst sit ON the target (centre within 3 px, the target's own corner radius, inside its card), a small chip's ring is visible ----
+{ const page2 = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=vp style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden"><div id=world style="position:absolute;left:0;top:0;width:${W}px;height:${H}px">
+<div id=kbd style="position:absolute;left:30px;top:520px;width:480px;height:300px"><div id=key style="position:absolute;left:300px;top:200px;width:150px;height:70px;border-radius:14px;background:#4a8ae8"></div><div id=chip style="position:absolute;left:230px;top:30px;width:90px;height:44px;border-radius:12px;background:#888"></div></div></div></div>
+<script>${kit}
+window.DUR = 6; PK.reset(6); PL.install(); var g = function(i){ return document.getElementById(i); }; PL.use('web'); PL.card(g('kbd')); PK.camera(g('world')); PK.cameraTo({ x: 400, y: 700 }, { z: 1.4, at: .2, d: .6 });
+PK.fx(g('key'), function(t){ return t < 1 ? { s: 1 } : { s: 1.3, tx: -20 }; }); PL.burst(g('key'), 2, { id: 'k', r: 62 }); PL.arrive(g('chip'), 3, { id: 'chip' });
+PK.publish(); window.seek = function(t){ PK.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`;
+  writeFileSync(join(dir, 'p2.html'), page2); const q = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); await q.goto('file://' + join(dir, 'p2.html')); await q.waitForSelector('html[data-ready]', { state: 'attached' });
+  const cm = await q.evaluate(() => { const rc = (e) => e.getBoundingClientRect(), cx = (r) => [(r.left + r.right) / 2, (r.top + r.bottom) / 2], out = [];
+    for (const [t, id, o] of [[2.08, 'key', 0], [2.2, 'key', 0], [3.05, 'chip', 0], [3.1, 'chip', 0]]) { window.seek(t); const kb = rc(document.getElementById('kbd')), tg = rc(document.getElementById(id)), rs = [...document.querySelectorAll('[data-pl=ring]')].filter((e) => +getComputedStyle(e).opacity > .05);
+      rs.forEach((e) => { const r = rc(e), a = cx(r), c = cx(tg); out.push({ t, id, dx: Math.abs(a[0] - c[0]), dy: Math.abs(a[1] - c[1]), rad: parseFloat(getComputedStyle(e).borderTopLeftRadius), a: +getComputedStyle(e).opacity, inCard: r.left >= kb.left - 1 && r.right <= kb.right + 1 && r.top >= kb.top - 1 && r.bottom <= kb.bottom + 1 }); }); } return out; });
+  ok(cm.length >= 4 && cm.every((x) => x.dx < 3 && x.dy < 3), 'under a camera push and a moving target the ring is centred on the target (within 3 px)', cm.filter((x) => x.dx >= 3 || x.dy >= 3).slice(0, 3));
+  ok(cm.every((x) => x.rad >= 8), 'the ring takes the target\'s own rounded corners, never square', cm.filter((x) => x.rad < 8).slice(0, 2));
+  ok(cm.every((x) => x.inCard), 'the ring stays inside the card its target sits in', cm.filter((x) => !x.inCard).slice(0, 2));
+  ok(cm.filter((x) => x.id === 'chip').some((x) => x.a >= .3), 'the arrival ring on a small chip has a visible peak (alpha 0.3 or more shortly after landing)', cm.filter((x) => x.id === 'chip')); await q.close(); }
+
+// ---- (e) 12 Dec 2026: a card's shadow that falls ONTO a neighbouring card (an input 6 px above a result card, no PL.ground on the page) is smooth too: no stepped band longer than 9 px ----
+{ const page3 = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=st style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden">
+<div id=res style="position:absolute;left:40px;top:306px;width:460px;height:300px"></div><div id=inp style="position:absolute;left:40px;top:200px;width:460px;height:100px;z-index:3"></div></div>
+<script>${kit}
+window.DUR = 6; PK.reset(6); PL.install(); var g = function(i){ return document.getElementById(i); }; PL.use('web'); PL.card(g('res')); PL.card(g('inp')); PK.publish(); PF.finish('web', { dur: 6 }); window.seek = function(t){ PK.apply(t); PF.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`;
+  writeFileSync(join(dir, 'p3.html'), page3); const q = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); await q.goto('file://' + join(dir, 'p3.html')); await q.waitForSelector('html[data-ready]', { state: 'attached' });
+  const shot3 = (await q.screenshot()).toString('base64');
+  const sr = await q.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    // the result card face under the input's shadow: three columns, y 308 .. 360 (the shadow reaches about 40 px below the input)
+    const runs = [100, 270, 440].map((cx) => { let best = 0, cur = 0, last = -1; for (let y = 308; y < 372; y++) { const d = x.getImageData(cx, y, 1, 1).data, v = d[0] + d[1] + d[2]; if (v === last) cur++; else { cur = 1; last = v; } best = Math.max(best, cur); } return best; }); return Math.max(...runs); }, shot3);
+  ok(sr <= 9, 'the shadow cast onto a neighbouring card is smooth (no stepped band longer than 9 px)', sr); await q.close(); }
+
 ok(!errs.length, 'page errors: ' + errs.join('; ')); await b.close();
 if (fails.length) { console.error('FAIL look-still-test:\n - ' + fails.join('\n - ')); process.exit(1); }
 console.log('look-still-test: ok');

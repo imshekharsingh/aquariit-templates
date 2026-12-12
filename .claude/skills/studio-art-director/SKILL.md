@@ -71,5 +71,6 @@ Composition under 7 found later; a colour or look waiver the look made necessary
 
 ## Changelog
 - v3 12 Dec 2026: Kit block on the card (PL pieces + one ShotCraft recipe), required for every new reel.
+- v4 12 Dec 2026: a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. A Kit block you wrote stays in the scene; if a piece misbehaves, report it to the owner chat and get it fixed in the kit (ground rule 8).
 - v2 10 Dec 2026: colour with intent (support accent, warm/cool light), detailed drawing (6+ details on the hero) and edge finish (client note on the tech v1 final, via the owner chat).
 - v1 10 Dec 2026: first version, from ground rules 2 and 4, premium-standard Layout/Colour/Type, premium-kit presets and the 9 Dec night composition review.

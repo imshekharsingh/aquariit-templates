@@ -58,6 +58,7 @@ masked word or late payoff that a later stage caught.
 
 ## Changelog
 - v3 12 Dec 2026: Kit block check (the card's Kit PL / Kit SC lines are used as written; a missing piece is a FIX), after the client expected new reels to use the look kit and ShotCraft.
+- v4 12 Dec 2026: a kit piece named in the direction card's Kit block that is switched off, dropped or frozen in the scene (LOOK_FROZEN, `on:false`, a piece removed to get a clean frame) counts as a FIX, not a pass. a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. (ground rule 8).
 - v2 11 Dec 2026: CLIENT first (the client's draft reactions are scored before anything else; a Not yet blocks the render even at READY; a fault under a Good goes to the owner chat as one sentence). The reasons of each client-vs-reviewer disagreement are appended below, newest last, one line each: `<date> <reel> client <Good|Not yet> vs critic <READY|NOT READY>: <why we differed and what the questions now say>`.
 - v1 10 Dec 2026: first version, from design/critic.md, ground rule 5, builder-brief "Reviewer bar raised" and the 10 Dec holds.
 
