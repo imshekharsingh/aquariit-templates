@@ -83,5 +83,5 @@ FIX (3 items, motion and timing only, no colour, no restyle):
 3. Caption line swap: the outgoing line stays at full ink until the incoming line's first word, then leaves within 2 frames (no grey dim, no empty frames; now 3.63-3.77 s and every swap); the pill stays. Re-run FLICKER locally on two timing variants (draft 2 failed A-B-A on a late caption exit). -> Motion designer
 Then ONE render; the same critic confirms the final. CRITIC: NOT READY (draft; 3 fixes before the render).
 - 12 Dec (critic d5, hand-off): pre-render list of 3 motion fixes handed to the builder for draft #5 before the one render; LOCKED: 13 of 13 hold.
-PREFLIGHT-ALL: FAIL OQA-COLOUR 1.0s saturated fill (S>0.6, V>0.4) at most 5% of the frame at 1.0 s, over 25% for 0.5 s+: never; cover 1.2 s 6%; hard background colour cuts: 1.4 s (158 to 108 deg) (+25 more)
 - 12 Dec (builder, draft #6 scene = draft #5 + critic d5 fixes 1-3, no colour change): preflight TEXT CLEAR only the ruled items (8a keypad, copy pill motion); COLOUR passes; FLICKER local on 2 timing variants clean outside declared windows. LOCKED: 14 of 14 hold. Waiting for the owner chat's OK before the ONE render.
+PREFLIGHT-ALL: FAIL TEXT-CLEAR 1.75s text touches or sits over something at x 524-588, y 1416-1512 (+23 more)
