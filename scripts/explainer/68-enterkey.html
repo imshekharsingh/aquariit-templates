@@ -1872,7 +1872,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     T = PL.use('web', { ground: '#12161d', accent: BLUE, text: '#efe9de' });
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
     PL.ground(st, hero);   // the fixed kit ground (12 Dec kit fixes)
-    [kb, fld, chip, res].forEach(function(c){ PL.card(c); }); fld.style.boxShadow = '0 3px 8px rgba(0,0,0,.26)';   // the input sits 6 px above the card: the kit's wide soft shadow fell on the card's top edge and stacked lines there (owner chat, 12 Dec); a tight one stays clear res.style.background = '#222732';
+    [kb, fld, chip, res].forEach(function(c){ PL.card(c); });
     kb.style.background = 'linear-gradient(180deg,#ead9bb,#dcc59f)'; BASEC = '#2b2f37'; KEYS.forEach(function(k){ k.style.background = BASEC; });
     PL.type(hook, 'display', { size: 80 }); PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
     PL.type($('qb'), 'label', { size: 40 }); $('qb').style.color = '#1c0f0a'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
