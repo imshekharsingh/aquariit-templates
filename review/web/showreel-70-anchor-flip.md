@@ -34,6 +34,8 @@ RUNNER-UPS:
 
 SCOUT: DONE 12 Dec. Chosen: anchor-flip. Open issue for the owner chat: MDN and web.dev were not reachable (network), so the MDN page and the Baseline label are unconfirmed; spec source and BCD are read.
 
+SCRIPT: TIMED 12 Dec 2026 (first 10 s, example) 26 words, 9.37 s, 2.8 w/s overall; line lengths measured on the real voice (L1 2.02, L2 2.76, L3 3.12 s, voice.at 0.00 / 2.85 / 6.25); see the RE-TIMED L2 section of showreel-70-anchor-flip.script.md (Voice check run 48966638353)
+
 ## LOCKED (started by the Art director, 12 Dec; every later stage re-checks all of them)
 1. Plum ground #221a2e -> #0b0910 with a lit pool that follows the hero; never flat grey; hue 41+ deg from the last web reels (264 vs 220/223).
 2. Palette: lead mint #5ff2b0, support apricot #f4b97a, alert coral #ff6a5c, the rest neutral plum steps; HARMONY passes without a waiver.
@@ -62,3 +64,20 @@ Sound (sound.py ran, synthesized): slice tick = piece time - 70 ms, two blips 5.
 Kit fix: SC.spot / SC.downgrade left their veil / strike node behind on a rebuild (stuck dark frame); fixed in scripts/kit/shotcraft.js. 68-enterkey carries a now-stale shotcraft copy (no behaviour change): run kit-inline on it.
 Kit gap: PL.captions key colour is always the lead (the coral "off" is overridden in the scene).
 LOCKED: 11 of 11 hold (draft not yet made).
+
+## MOTION DESIGNER, fix pass on the grade (stage 4, 12 Dec, first 10 s only; scene scripts/explainer/anchor-flip.html, config review/web/showreel-70-anchor-flip.config.json)
+Applied once, from review/web/showreel-70-anchor-flip.grade.md (the 11 fixes; px in the grade read as 1080 px where it quotes frame positions, css px where it quotes the scene's own values). Kit untouched, every kit piece still ON, scene-level veil cleanup kept.
+1. Landing: the travel starts on the HEARD "anchor" (new T.anchor = the voice's own word time, no 0.15 s picture lead), contact 0.35 s later and never before the word ends (+90 ms); the tooltip rest top is 840 px (was 928), so its midline meets the socket (922). Measured on the simulated voice: starts 7.11, contact 7.48, overshoot 2 px, settled in under 0.13 s, card recoil 10 px kept. The kit's burst pop (+8 % scale) now lands on the tooltip's rim layer (same box), because it was the real source of the 5.5 % "overshoot".
+2. Arrow nub: its double offset is gone; centre on the tooltip's left edge at mid height; nub centre y 922 = socket centre y 922 in every frame 0-10 s (x: the nub point sits 4 px inside the socket ring).
+3. Frame 0: coral ghost of the cut part, outline 2 px #ff6a5c 60 %, fill 8 %, visible from t = 0 (it was faded in over 10 ms).
+4. Cues: tick follows the end of "off?" (+90 ms picture, -70 ms cue); landing accent = contact - 70 ms and after "anchor," ends (7.411 on the sim voice). Sound designer re-runs sound.py after the draft.
+5. Mint before "anchor" removed: selection round the card and the tether are #f4efe8 at 55 % until the heard "anchor", then #5ff2b0 over 0.10 s; socket ring ink until then; `--card` turns mint on the word; also the typing caret and line 1's highlight were mint before the word (a lock-6 leak the grade did not list): now warm white until the word.
+6. Headline swap: "Clipped." up 20 css px (40 px) and out in 0.15 s from 2.85; "Stuck." from 30 css px (60 px) below, opacity 0 to 1 over 0.20 s from 2.95; no frame with both above 0.3 (PL.into kept, tuned).
+7. Left flick: starts 2.95 (word "ignores"), 0.40 s to contact 3.35, 1.5 % overshoot, settled by 3.48; card lift 2.55-2.85.
+8. Colour amounts: lamp cone #f4b97a (about 38 % of the card face), floor spill ellipse 560 x 200 px #f4b97a 12 % at (38 %, 61 %), coral window edge 4 px with a 24 px 30 % glow, mint: solid 3 px tether from the landing, window edge glow 28 px 10 % from the landing. Shares MISS the 270 px targets: apricot 0.5 % (target 2 %), coral 0.4 % (2 %), mint 0.6 % (3 %); the values written cannot reach them (a translucent #f4b97a on porcelain stays under saturation 0.45). Needs an Art director ruling.
+9. Glide: starts on the heard "stays" (8.49 on the sim voice), not about 8.2.
+10. Tooltip glow = box-shadow 0 0 16px rgba(95,242,176,.22) on its own screen-blended layer; the grey speckle ring came from that glow alpha-blended over the mauve Hall card after the kit's finish grade + grain, not from a kit dither tile on the window host (kit not edited; flagged). Socket halo (PL.rings) is already #5ff2b0, kit default: unchanged and ON.
+11. Filament breath: bulb glow radius +-8 %, cone alpha +-15 %, on the 1.6 s sine (continuous, no wrap).
+Not seen here: PL.burst rays (confirm on the MP4).
+LOCKED: 11 of 11 hold (re-checked on the stills after the pass: 1 plum ground, 2 palette (HARMONY runs on the draft), 3 warm key and lamp in every beat, 4 pair 71 % and details, 5 frame 0 clipped 38 % and moving, 6 no mint before the word, 7 travel 0.35 s / 2 px overshoot / settles under 0.13 s then moves with its card, 8 overlaps kept, 9 code on its words, 10 no cue over a word, 11 kit ON).
+DRAFT (local, FAKE voice, motion checks only; Kokoro not installed here, so no draft.md in review/ and no sound or word check): 12 pass, 4 fail, 2 warn. PASS: HARMONY (H1 95 %, H4 0.81, H5 0.033, H6 0.42), SCRIPT (the SCRIPT: TIMED line is accepted), POP, DEAD, CALM, VARIETY, LOUD, EDGES, BLACKBG, DEMO. FAIL (look-level, not fixed here: no look change in this stage): BULK (near-white porcelain card, largest 3700 px), SPREAD (lower third of the safe zone 54 % empty, worst 75 % at 0.0 s: the empty band under the window, grade bar 24), HUE (apricot hue 35 deg vs showreel-51-fieldsize 25 deg, needs 40+), FOCUS (0.3-2.3 s the rest of the demo is as colourful as the subject). WARN: FLICKER (one-frame flicker 3.07 s), LOOKKIT (#rimC dashed guide visible at 2.27 s; "Porch" label on a fractional pixel). Real-voice draft: Actions -> Draft with the config above, from the pushed branch.
