@@ -138,7 +138,7 @@ The client's reaction on the DRAFT video (Good / Not yet, in each reel's CLIENT 
 
 | week | reels | Good + READY | Good + NOT READY | Not yet + READY | Not yet + NOT READY | agreement | reasons |
 |---|---|---|---|---|---|---|---|
-| 12-16 Dec 2026 | | | | | | | first week |
+| 12-16 Dec 2026 | | | | | | | first week; 68-enterkey: client Good (draft #4) / critic NOT READY (final, 12 Dec): swap doubled 4 frames, exit under the pill and off the edge, empty card slot (the grader skipped the swap under ground rule 9) |
 
 ## Fri 11 Dec 2026 (studio daily, 17:15 IST; misses in design/studio/miss-log.md)
 Sources: review files of the 7 live reels, design/owner-handover-current.md (meters at 14:40 and 16:00 IST), handoff log 11 Dec. Drafts are CI drafts; cost is the builder meter where the owner chat read it, else an estimate.
