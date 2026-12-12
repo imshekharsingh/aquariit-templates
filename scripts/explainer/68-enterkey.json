@@ -2,7 +2,7 @@
  "name": "showreel-68-enterkey",
  "seek": "scripts/explainer/68-enterkey.html",
  "style": "A search box on a phone: its Enter key says \"return\"; one attribute, enterkeyhint=\"search\", turns it into the search key.",
- "dur": 15.5,
+ "dur": 15.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -17,10 +17,10 @@
   "gap": 1,
   "at": [
    0.2,
-   3.1,
-   6.3,
-   9.3,
-   12.45
+   3.02,
+   6.14,
+   9.22,
+   12.57
   ]
  },
  "qa": {
@@ -82,43 +82,43 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 15.5,
+  "dur": 15.6,
   "beats": [
    [
     0,
-    7.5477599999999985,
+    7.387759999999998,
     "return key"
    ],
    [
-    7.5477599999999985,
-    11.20659,
+    7.387759999999998,
+    11.12659,
     "one attribute, one push"
    ],
    [
-    11.20659,
-    15.5,
+    11.12659,
+    15.6,
     "tap sends"
    ]
   ],
   "steps": [
    [
     0,
-    7.5477599999999985
+    7.387759999999998
    ],
    [
-    7.5477599999999985,
-    15.5
+    7.387759999999998,
+    15.6
    ]
   ],
   "moves": [
    [
-    4.550329999999999,
-    4.950329999999999,
+    4.470329999999999,
+    4.870329999999999,
     "badge"
    ],
    [
-    7.647759999999998,
-    13.05659,
+    7.487759999999998,
+    12.97659,
     "attribute card, push on the key, tap, pull, rows (one run, counted as one move)"
    ]
   ]
