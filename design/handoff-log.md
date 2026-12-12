@@ -3849,3 +3849,5 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 12 Dec 2026 - blind calibration run 2 on the 16-item core (study session session_01AYvWRjKmgvfZ6deUxceLPH; branch claude/ref-43-calibration-core)
 - design/ref-43-study/calibration-core.md: the same four MP4s re-prepared (new labels, key out of the grader folder), one fresh Opus grader on C1-C16 (C4, C16 x2) + feel. FAIL: Ref 42 16/18 feel 8, lazy-v3 15 / 7.5, 68-enterkey 13 / 6, Ref 43 9 / 5.5 (last, as in run 1 and worse). No rule, gate or app changed; no media in git.
 - Lesson: a core built so both references score full by construction still rates Ref 43 lowest when read blind; and a grader reading overall L/R correlation misses Ref 43's side-channel effects: brief any re-run to read L-R separately.
+## 12 Dec 2026 - web reel plan for 13/14 Dec (planning session, owner chat @parent)
+- design/proposals/web-reel-plan-2026-12-13.md: options A (67-faq Sun 13), B (Mon 14), C (new reel); recommendation A with fallback to B; steps, money asks, session archive list. Plan only, nothing built.
