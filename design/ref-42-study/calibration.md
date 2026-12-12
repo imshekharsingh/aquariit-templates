@@ -54,10 +54,35 @@ landing by 60-90 ms" at 8.9 s (moments.md M08). Both may be true (different mome
    2c, does this), and the score must weigh how much of the reel each device fills (a 15 s reel with one morph should not score near a reel where
    every line has one).
 3. Until then the CURRENT grading stays in force: the Opus grader beside Ref 42 on the client's six points, with the 86-point bar as the entry check.
-4. Comparison for the client: a second blind Opus grader scores the same four MP4s with the OLD method (six points + the 86-point bar); its result is
-   added below when it lands, so the owner chat can show both orders side by side.
+4. Comparison for the client: a second blind Opus grader scored the same four MP4s with the OLD method (six points + the 86-point bar); see below.
 
 ## Old method, blind (fallback comparison)
-Pending: a fresh Opus grader, the same four files relabelled W-Z in a new random order, the client's six points + bar points 1-86 + a feel grade.
+A second fresh Opus grader, the same four files relabelled in a new random order (W = 65-lazy-v3, X = Ref 43, Y = 68-enterkey, Z = Ref 42), the
+client's six points (detailing, animation, colour choices, coming alive, flowing in/out, edge finish), bar points 1-86 (bar file with the anchor
+reel's name removed) and a 1-10 feel grade. Same limits as above (could not listen; overlay visible on the two references).
+
+| reel | client | OLD: FEEL | OLD: six points (PASS / PARTLY / FAIL) | OLD: bar PASS (of points that apply) | NEW: FEEL | NEW: language /25 |
+|---|---|---|---|---|---|---|
+| Ref 42 | about 9 | **8** | 5 / 1 / 0 | 67/79 (85 %) | 8 | 20 |
+| Ref 43 | about 9 | **5** | 0 / 6 / 0 | 27/74 (36 %) | 6 | 11 |
+| 65-lazy-v3 | about 8 | **7** | 3 / 3 / 0 | 71/80 (89 %) | 7 | 18 |
+| 68-enterkey | clearly lower | **4** | 0 / 5 / 1 (coming alive FAIL) | 43/73 (59 %) | 5.5 | 14.5 |
+
+Both orders side by side:
+- Client: Ref 42 = Ref 43 (9) > lazy-v3 (8) > 68-enterkey (lower).
+- OLD method, feel and six points: Ref 42 8 > lazy-v3 7 > Ref 43 5 > 68-enterkey 4. Bar count: lazy-v3 89 % > Ref 42 85 % > 68-enterkey 59 % > Ref 43 36 %.
+- NEW method, feel: Ref 42 8 > lazy-v3 7 > Ref 43 6 > 68-enterkey 5.5. Language: Ref 42 20 > lazy-v3 18 > 68-enterkey 14.5 > Ref 43 11.
+
+Reading:
+1. Neither method reproduces the client's Ref 43. Three independent readings (11 Dec in-house 6, blind new 6, blind old 5) put it far under 9.
+   Either the graders miss what the client values in Ref 43 (its live thumbnails, glass look, motion-blurred arrivals), or the client's 9 for it
+   rests on something outside the picture (its usefulness: 5,455 saves). This is a question for the client, not something a grader can settle.
+2. On our own reels the OLD method separates better: 68-enterkey 4 vs lazy-v3 7 (client: "not premium" vs premium); the NEW language puts them only
+   3.5 of 25 apart. The six points (coming alive FAIL on 68, 3.0-9.0 s static keyboard) say what the client said.
+3. The 86-point bar as a ruler is still wrong at the top: it ranks lazy-v3 above Ref 42 and Ref 43 last (it counts defects, as grading-reset.md
+   says). As the entry check only, it is harmless.
+4. Net: the current grading (Opus grader beside Ref 42 on the six points, bar as the entry check) is the better of the two for OUR reels today. The
+   language is useful as a list of what to build (inner worlds, a dry mix with pitched arrival sounds, form changes), not yet as a score.
+5. Next (a separate job, owner chat's call): re-calibrate after the Ref 43 study adds its techniques, and ask the client what makes Ref 43 a 9.
 
 Files: none of the media is in git. Blind copies and the grader's sheets, strips and spectrograms are in the session scratchpad only.
