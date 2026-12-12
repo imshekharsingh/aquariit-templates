@@ -42,7 +42,7 @@ WAIVED: HUE LOOK (owner chat 12 Dec: HUE sand keyboard 35 vs 42 deg, a channel s
 (the earlier 12 Dec waiver text for 225 vs 63-tel stays: OWNER CHAT WAIVER 12 Dec: HUE 225 vs 63-tel; reason above.)
 
 ## LOCKED (additions, 12 Dec)
-- camera push about 1.31x (within the owner chat's "about 1.4x"; the stack is one 392 css column so the keyboard stays fully in frame and EDGES passes).
+- camera push 1.14x + search key rises 1.06 / -14 px on the swap (owner chat ruling 12 Dec, SAFE ZONE); opening 1.06x held through the hook, then 1.06 to 1.0 in one 0.35 s move with the stack lift; result row 1 is the lit sand card (HARMONY H4).
 - sand keyboard hero (HARMONY H4), one column W = 392 css, caption pill 38 px under the keyboard, hook 3 lines at 40 px, key legends 40 px at 1080, no thumb, no "?" glyph pops.
 
 ## SCRIPT v3 (owner chat CLEAR 12 Dec, after draft #3 PACE "script too dense 2.97 w/s")
@@ -87,6 +87,6 @@ CLIENT NOTES: 0 of 0 hold (draft #4; client Good, no Not yet notes) - grader 12 
 18. Element sound (web): PASS: ELEMENT SOUND: 83 of 84 animated elements have a cue (99%): ok (no cue: div)
 
 PREMIUM: animation 8/10 (the grader's phone-speed read of draft #2, 12 Dec: hook 8.5, middle 8, push 8.5, results 8; every line has a cause, a travel and a reaction), cleanliness 8/10 (one card edge, no rings or bands under the kit ground and shadow, legends on a 40 px type scale), premium 8/10 (sand keyboard hero, one light direction, drawn sneakers; the grader's overall feel 8/10)
-LOCKED: all lines hold on draft #2 (palette, one 392 css column, push 1.31x, script v4, sand keyboard, pill 38 px under the keyboard, hook 3 lines)
-LOCKED (owner chat 12 Dec): camera push 1.14x + key lift 1.12 (replaces 1.31x/about 1.4x: SAFE ZONE at speed); opening 1.12x eased to 1.0x over 2.8 s.
+LOCKED: all lines hold on draft #2 (palette, one 392 css column, push 1.14x + key rise 1.06 / -14 px, row 1 the lit sand card, script v4, sand keyboard, pill 38 px under the keyboard, hook 3 lines)
+LOCKED (owner chat 12 Dec): camera push 1.14x + search key rises 1.06 / -14 px on the swap (replaces 1.31x/about 1.4x: SAFE ZONE at speed); opening 1.06x held through the hook, then 1.0 in one 0.35 s move; result row 1 is the lit sand card (HARMONY H4).
 PREFLIGHT-ALL: PASS fd8ff85f (showreel-68-enterkey, 28 s)
