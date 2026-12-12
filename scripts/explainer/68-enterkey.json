@@ -1,0 +1,102 @@
+{
+ "name": "showreel-68-enterkey",
+ "seek": "scripts/explainer/68-enterkey.html",
+ "_starter": {
+  "gold": "showreel-46-tabwiggle",
+  "from": [
+   "scripts/explainer/tabwiggle.html",
+   "scripts/explainer/tabwiggle.json"
+  ],
+  "change": [
+   "name (next Nº)",
+   "style (one line: this reel)",
+   "voice.text (= TEXT in the scene)",
+   "qa.focus boxes if the demo moved",
+   "qa.mute \"say\" words",
+   "caption, keywords, hashtags, sources",
+   "the CHANGE: places in the scene",
+   "scripts/qa/demo-hues.json line after the render"
+  ],
+  "keep": "dur near 15 s, fps 60, blur, shutter (0.1 or less), grain (1 or less), palette black, PK (scripts/kit/premium.js) for objects and motion, the scene outside its CHANGE: places"
+ },
+ "style": "CHANGE: one line",
+ "dur": 15,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "CHANGE: Why do your tabs wiggle? The one you tap turns bold, and bold letters are wider. So it shoves its neighbours aside. The fix: hide a bold copy inside every tab. Now every tab is already wide enough, so nothing moves.",
+  "voice": "af_heart",
+  "speed": 1
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    28,
+    400,
+    512,
+    666
+   ],
+   "subject": [
+    38,
+    455,
+    502,
+    545
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "shoves"
+   },
+   "after": {
+    "say": "nothing"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "CHANGE: Why do your tabs wiggle when you tap them? 👆 You tap one, it turns bold, and every tab beside it jumps sideways.\n\nBold letters are wider than regular ones, so the bold tab needs more room and shoves its neighbours along. The fix: hide a bold copy of the label inside every tab, so each tab is always as wide as its bold self. Put the label in a data-text attribute too, then: .tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden; } Make the tab an inline-block, and use the same weight as your active tab. Watch the reel: before, every tap is a wiggle; after the fix, the count stays at 0.\n\nattr() inside content works in every browser, old ones too (MDN).\n\nSave it for your next tab bar, or send it to whoever builds your UI.",
+ "keywords": [
+  "content attr data-text bold",
+  "CSS tabs jumping",
+  "CSS layout shift on bold",
+  "bold text shifts layout",
+  "CSS typography tips",
+  "UI design",
+  "CSS tips"
+ ],
+ "hashtags": [
+  "#csstips",
+  "#css",
+  "#typography",
+  "#uidesign",
+  "#frontenddev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr",
+   "note": "MDN attr() (page source mdn/content, read 24 Nov 2026): attr() retrieves the value of an attribute of the selected element; used with a pseudo-element it returns the attribute's value on the pseudo-element's originating element; MDN's own example is ::after { display: block; content: ... attr(cite) ... }"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/types/attr.json",
+   "note": "MDN BCD css.types.attr (read 24 Nov 2026): attr() with content since Chrome 2, Firefox 1, Safari 3.1, Edge 12"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::after",
+   "note": "MDN ::after (page source, read 24 Nov 2026): creates a pseudo-element that is the last child of the selected element, used with the content property; it is inline by default (so the copy needs display: block to count as its own line)"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ }
+}
