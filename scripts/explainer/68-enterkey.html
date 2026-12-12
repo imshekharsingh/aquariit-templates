@@ -1853,13 +1853,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 })();
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this for the next search box you build.", DUR = 15.8, HOOK_N = 8;
+  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this, for the next search box you build.", DUR = 15.8, HOOK_N = 8;
   var TYPED = 'red sneakers', QW = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], SAND = '#e0c6a3', ALERT = '#b35f48', BLUE = '#5d98f0';
   var W5 = [], st = $('st'), KEYS = [], CH = {}, V, A = {}, T, domDone = false, lastLit = null, BASEC = '#2a2e36', words = null;
   // the keyboard: blank keycaps (no letters: a calm hero, nothing for a travelling part to cross), the big Enter key bottom right
   function dom(){ if (domDone) return; domDone = true;
-    var kb = $('kb'), g = 7, w = (456 - 9 * g) / 10, h = 81, y0 = 14, x0 = 12, rg = 10;
-    function mk(left, top, wd, ch){ var k = document.createElement('i'); k.className = 'key'; if (ch === 'l') { k.className = 'key lg'; var bar = document.createElement('b'); bar.className = 'lbar'; k.appendChild(bar); } else if (ch && ch !== ' ') { k.textContent = ch; k.className = 'key lg'; } k.style.cssText = 'left:' + left.toFixed(1) + 'px;top:' + top + 'px;width:' + wd.toFixed(1) + 'px;height:' + h + 'px'; kb.insertBefore(k, $('ent')); KEYS.push(k); if (ch) CH[ch] = k; return k; }
+    var kb = $('kb'), g = 7, w = 39, h = 81, y0 = 14, x0 = 14, rg = 10;
+    function mk(left, top, wd, ch){ var k = document.createElement('i'); k.className = 'key'; if (ch === 'l') { k.className = 'key lg'; var bar = document.createElement('b'); bar.className = 'lbar'; k.appendChild(bar); } else if (ch && ch !== ' ') { k.textContent = ch; k.className = 'key lg'; } k.style.cssText = 'left:' + Math.round(left) + 'px;top:' + top + 'px;width:' + Math.round(wd) + 'px;height:' + h + 'px'; kb.insertBefore(k, $('ent')); KEYS.push(k); if (ch) CH[ch] = k; return k; }
     QW[0].split('').forEach(function(c, i){ mk(x0 + i * (w + g), y0, w, c); });
     QW[1].split('').forEach(function(c, i){ mk(x0 + (w + g) / 2 + i * (w + g), y0 + h + rg, w, c); });
     mk(x0 + 4, y0 + 2 * (h + rg), 58); QW[2].split('').forEach(function(c, i){ mk(x0 + 4 + 58 + g + i * (w + g), y0 + 2 * (h + rg), w, c); }); mk(x0 + 4 + 58 + g + 7 * (w + g), y0 + 2 * (h + rg), 58);
@@ -1902,7 +1902,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cam = PK.camera($('world'), { viewport: st });   // the push: the search key lands at 62 % of the width, 6 %+ margin on the right, 29+ px above the caption pill; the field and the card step out of the way (their words would be cut by the crop)
     A.p0 = A.morph - .8; A.p1 = A.tap + .25;
     PK.cameraTo({ x: 270, y: 480 }, { z: 1.04, at: .3, d: A.p0 - .4, fast: true, id: 'creep' });   // a slow push through the first beats: the view is never the same shot
-    PK.cameraTo({ x: 388, y: 568 }, { z: 1.4, at: A.p0, d: .6, hold: .8, id: 'push-in' });
+    PK.cameraTo({ x: 388, y: 547 }, { z: 1.4, at: A.p0, d: .6, hold: .8, id: 'push-in' });
     PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.p1, d: .6, hold: .8, id: 'pull-out' });
     [$('fld'), $('chip')].forEach(function(e){ PK.fx(e, function(t){ return { o: 1 - E.inOut3(P(t, A.p0 - .05, A.p0 + .3)) + E.inOut3(P(t, A.p1 + .3, A.p1 + .6)) * (t > A.p1 ? 1 : 0) }; }); });
     PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + 1.5, to: DUR });
@@ -1925,17 +1925,17 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.burst($('ent'), A.morph + .05, { id: 'search-key', r: 62});
     PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
-    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .3)); return k > 0 ? { o: 1 - k, ty: 70 * k } : null; });
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .26, A.into + .56)); return { o: q, ty: (1 - q) * 20 }; });
-    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .5, { accent: BLUE });
+    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .24)); return k > 0 ? { o: 1 - k, ty: 60 * k } : null; });
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .24, A.into + .5)); return { o: q, ty: (1 - q) * 20 }; });
+    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .46, { accent: BLUE });
     [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
-    for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .08, p: c % 5 });
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .14, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .14, p: -2 });
-    KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .3, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .2, p: -3 });
-    KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .3, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .24, p: 2 });
-    KM.cue({ t: A.morph + .05, k: 'hit', g: .22, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .26, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .34, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .26, x: 255, r: .3, notes: [57, 64, 69, 76] });
+    for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .044, p: c % 5 });
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .121, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .077, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .077, p: -2 });
+    KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .165, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .11, p: -3 });
+    KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .165, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .132, p: 2 });
+    KM.cue({ t: A.morph + .05, k: 'hit', g: .121, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .143, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .187, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .143, x: 255, r: .3, notes: [57, 64, 69, 76] });
     // the calm plan: hero moves only (typing, idle life and the cursor are not hero moves); one move per step, 1.5 s or more still in each
     window.CALM = { dur: DUR, beats: [[0, A.chip - .5, 'return key'], [A.chip - .5, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
       steps: [[0, A.chip - .5], [A.chip - .5, DUR]],

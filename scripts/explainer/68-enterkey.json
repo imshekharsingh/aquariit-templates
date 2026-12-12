@@ -11,7 +11,7 @@
  "cover": 1.39,
  "palette": "black",
  "voice": {
-  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this for the next search box you build.",
+  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this, for the next search box you build.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
