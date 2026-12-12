@@ -3785,3 +3785,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 12 Dec 2026 - Turns Out popcorn-decoy draft #10 (builder, owner chat session_01YGjqKLTNUhbY28UNdDQEpt; branch claude/c3-popcorn-decoy-d10)
 - Owner's ruling: one person and one tub lit at a time, the spotlight rests on the large tub; Ref 42 one thing travels and lands per beat. scripts/channel3/popcorn-decoy.html: beam crosses the medium onto the large alone, walkers go one at a time, one person lit, PL.arrive ring per landing. Latest alive + look + shotcraft kits inlined (kit-inline), config "look" on; direction card has Kit PL / Kit SC lines.
 - Lesson: a scene built before the kit blocks has no markers; add the begin/end lines, run kit-inline, then use at least one PL piece (here arrive) and name the rest as "not <piece>: reason".
+
+## 12 Dec 2026 - Turns Out popcorn-decoy draft #11 (builder; branch claude/c3-popcorn-decoy-d10, owner chat list after the 7/10 grade)
+- scripts/channel3/popcorn-decoy.html: ending equals frame 0 (people walk out, large and camera back to frame 0), beam holds on the medium then swings to the large with +50¢ held first, one lit tag at a time, clear arrival ring above the tub, people 2.0x with feet raised and the large's POP band moved up, quiet head-and-shoulders outlines, lamp under the rail, tag labels 36 px, pill bottom 1560.
+- Lesson: layout limits that pull in opposite directions (heads below the POP print, legs above the caption pill) are solved by shrinking the figure and moving the print, not by moving either end alone.

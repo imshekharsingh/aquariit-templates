@@ -72,9 +72,9 @@ body:not(.ctx) #topband{display:none}
 .stv .h2{margin-top:2px;font:400 42px/1 'Instrument Serif',Georgia,serif;color:#f5eee0}
 #dial,#ttl,#topband,#hook{display:none!important}
 #band{left:0;top:724px;width:540px;height:60px}
-#cap{left:15px;top:738px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
+#cap{left:15px;top:732px;width:510px;min-height:44px;text-align:center;font:600 34px/1.1 'Inter Tight','Space Grotesk',var(--f);letter-spacing:-.01em;color:#0f1e1d;z-index:40;white-space:nowrap}
 #cap span{display:inline-block;margin:0 .12em;padding-bottom:3px;background-image:linear-gradient(#8f5d04,#8f5d04);background-repeat:no-repeat;background-position:0 100%;transform-origin:50% 80%}
-#capbg{left:0;top:730px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
+#capbg{left:0;top:724px;height:56px;border-radius:28px;background:#faf7f1;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(15,30,29,.12),0 2px 3px rgba(0,10,12,.45),0 10px 24px rgba(0,10,12,.4);z-index:39;opacity:0;pointer-events:none}
 #front{left:-300px;top:-200px;width:1700px;height:1400px;background:radial-gradient(42% 30% at 25.5% 31%,#253d3b,#142828 62%,#071718 100%)}
 #front::before{content:'';position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
 #front::after{content:'';position:absolute;inset:0;background:radial-gradient(30% 22% at 25% 30%,rgba(246,220,180,.07),transparent 75%),radial-gradient(45% 40% at 32% 40%,transparent 55%,rgba(0,8,10,.35) 100%)}
@@ -2234,7 +2234,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     { a: 130, b: 462, c: 130, col: '#5f6d66', hair: '#6a4a38', hold: 0 },
     { a: 220, b: 378, c: 378, col: '#73817a', hair: '#583828', hold: 1 }
   ];
-  var PS = 2.6;   // owner chat grade D8: bigger people (1.3x: at 1.5x heads cover DECOY and the row loses its gaps, locked 4/5)
+  var PS = 2.0;   // owner chat grade D8: bigger people (1.3x: at 1.5x heads cover DECOY and the row loses its gaps, locked 4/5)
   var PS0 = 2.0;   // owner chat draft #6: people carry the story, stepping forward into the lower third   // owner chat draft #1 grade: people about 3x bigger in area in the wide shots
   // ---------- voice anchors ----------
   function anchors(words){
@@ -2246,7 +2246,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     A.s5 = fb(st[4], 15.55); A.cover = fb(at('cover'), A.s5 + .6); A.choose = fb(at('choose'), A.cover + 1.0); A.again = fb(at('again'), A.choose + .4);
     A.enter = A.only - .1;                                  // people step up under the small, one by one
     A.part = A.medium - .05;                                // the small and large part, the medium slides out
-    A.cmp = A.decoy + .45; A.shift = A.decoy + 1.7;   // PLAN D8: the beam crosses onto the medium/large pair, +50c is the brightest thing for 0.8 s+, then the walk                                // the crowd hops to the large (the key moment)
+    A.cmp = A.decoy + 1.0; A.shift = A.cmp + 1.2;   // D11: the beam holds on the medium with DECOY alone 0.65 s, swings to the large (0.4 s), +50c full 0.85 s before the first walker leaves   // PLAN D8: the beam crosses onto the medium/large pair, +50c is the brightest thing for 0.8 s+, then the walk                                // the crowd hops to the large (the key moment)
     A.back = A.choose - .05;                                // three hop back
     A.loop = DUR - .6;
     MOVES = [
@@ -2256,13 +2256,13 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       [A.priced - .1, .9, 355, 383, 1.3, 'inOut3'],         // in on the medium and large tags: $6.50 vs $7 and +50c read big (the small dims back)
       [A.s4 - .15, .8, 310, 445, .92, 'inOut3'],            // wide for DECOY
       [A.cover - .3, 1.0, 310, 445, .92, 'inOut3'],         // wide for the ticket and the walk back
-      [A.loop, .6, 390, 400, 1.15, 'inOut3'] ];             // home: frame 0's close-up on the large
+      [A.loop, .6, 394, 400, 1.15, 'inOut3'] ];             // home: frame 0's close-up on the large
     var c = function(o){ KM.cue(o); }, S = DT.S;
     // KIT PL (12 Dec, direction card "Kit PL"): the arrival ring on the large tub as each walker lands (one thing travels and lands per beat), saffron on the c3 tokens
     if (typeof PL !== 'undefined' && window.PL_ON) { PL.use('c3', { accent: '#e3ad4b', ground: '#0a1d1e' });
-      var wd = document.getElementById('world'), lz = document.getElementById('lz'); if (!lz && wd) { lz = document.createElement('div'); lz.id = 'lz'; lz.style.cssText = 'position:absolute;left:' + (432 - 78) + 'px;top:' + (BASE - 186) + 'px;width:156px;height:186px;border-radius:14px;pointer-events:none;opacity:0'; wd.appendChild(lz); }
+      var wd = document.getElementById('world'), lz = document.getElementById('lz'); if (!lz && wd) { lz = document.createElement('div'); lz.id = 'lz'; lz.style.cssText = 'position:absolute;left:' + (432 - 90) + 'px;top:' + (BASE - 186 - 18) + 'px;width:180px;height:218px;border-radius:30px;pointer-events:none;opacity:0'; wd.appendChild(lz); }
       if (lz && !document.querySelector('[data-pl=ground]')) PL.ground(document.getElementById('vp'), lz, { lift: 1.2, warm: .27 });   // KIT PL ground: the lift follows the lit large tub
-      if (lz) [4, 3, 2].forEach(function(i){ PL.arrive(lz, hopT(i, 'b') + WALK, { id: 'large-landing-' + i }); }); }
+      if (lz) [4, 3, 2].forEach(function(i){ var r = PL.arrive(lz, hopT(i, 'b') + WALK, { id: 'large-landing-' + i, alpha: 1, to: 1.3 }); if (r && r.ring) { r.ring.style.zIndex = 6; r.ring.style.borderWidth = '3px'; } }); }   // D11: a clear full ring above the tub at each landing
     S.sting(0);
     c({ t: .06, k: 'swish', d: .3, g: .08, x: 400, r: .3 }); S.land(.55, 400, 0); c({ t: .58, k: 'rustle', d: .2, g: .07, x: 400 });   // the reach and the tub in hand
     S.whoosh(2.4, 270, .25);
@@ -2287,8 +2287,8 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
   }
   function enterT(i){ return A.enter - .2 + (4 - i) * .32; }
   var ENTER = .9;
-  function hopT(i, ph){ var order = ph === 'b' ? [4, 3, 2] : [3, 2]; var k = order.indexOf(i); return (ph === 'b' ? A.shift : A.back) + Math.max(0, k) * (ph === 'b' ? .62 : .24); }
-  var WALK = .75;   // D10: one walker at a time, each lands before the next leaves (Ref 42: one thing travels and lands per beat)
+  function hopT(i, ph){ var order = ph === 'b' ? [4, 3, 2] : [3, 2]; var k = order.indexOf(i); return (ph === 'b' ? A.shift : A.back) + Math.max(0, k) * (ph === 'b' ? .5 : .24); }
+  var WALK = .65;   // D10: one walker at a time, each lands before the next leaves (Ref 42: one thing travels and lands per beat)
   // ---------- PLAN D8: the theatre spotlight (one warm beam from the rig) carries the story; it moves once per beat ----------
   function beam(t){ var X = tubX(t), x = X.l, rx = 100, k = 1, m = function(t0, d, x2, r2){ var q = IO(P(t, t0, t0 + d)); x = mix(x, x2, q); rx = mix(rx, r2, q); };
     m(A.enter - .4, 1.0, X.s, 96);                                   // "small seems enough": the light rests on the small, the queue stands in it
@@ -2300,7 +2300,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     x += 7 * Math.sin(t * 1.1); rx *= 1 + .05 * Math.sin(t * 1.7);   // idle life in every hold: the operator's hand on the lamp
     return { x: x, rx: rx, k: k }; }
   function litAt(B, x){ var d = Math.abs(x - B.x) / B.rx; return B.k * (1 - E.inOut3(cl((d - .55) / .6))); }
-  function beamSvg(B, t){ var LX = 270, LY = RAIL - 26, fy = 716, br = 1 + .03 * Math.sin(t * 2.3), ang = Math.atan2(B.x - LX, fy - LY);
+  function beamSvg(B, t){ var LX = 270, LY = RAIL + 16, fy = 716, br = 1 + .03 * Math.sin(t * 2.3), ang = Math.atan2(B.x - LX, fy - LY);
     var boost = 1 + .35 * IO(P(t, A.decoy - .3, A.decoy)) * (1 - IO(P(t, A.shift + .7, A.shift + 1.2)));   // 11-14 s: the swing is the brightest moving thing
     var cx = function(y){ return mix(LX, B.x, (y - LY) / (fy - LY)); }, cw = function(y, w){ return mix(9, B.rx * w, (y - LY) / (fy - LY)); };
     var g = '<defs><linearGradient id="bmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b4" stop-opacity=".55"/><stop offset=".35" stop-color="#e3ad4b" stop-opacity=".22"/><stop offset="1" stop-color="#e3ad4b" stop-opacity=".34"/></linearGradient>' +
@@ -2333,12 +2333,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var g = '<clipPath id="c' + id + '"><path d="' + path + '"/></clipPath>';
     if (o.glow > .002) g += '<ellipse cx="' + f1(cx) + '" cy="' + f1(top + H * .35) + '" rx="' + f1(W * 1.05) + '" ry="' + f1(H * .95) + '" fill="url(#glow)" opacity="' + o.glow.toFixed(3) + '"/>';
     g += '<ellipse cx="' + f1(cx) + '" cy="' + (BASE + 2) + '" rx="' + f1(bw * .75 * (1 - lift / 60)) + '" ry="9" fill="url(#cs)" opacity="' + (1 - lift / 30).toFixed(3) + '"/>';
-    var fl = o.fill == null ? 1 : o.fill, br = 1 + .012 * Math.sin(o.t * 2.1 + id);   // the dome fills up (0.3 -> overshoot -> 1) and breathes as the kernels settle
+    var LB = id === 3 ? .2 : .38, fl = o.fill == null ? 1 : o.fill, br = 1 + .012 * Math.sin(o.t * 2.1 + id);   // the dome fills up (0.3 -> overshoot -> 1) and breathes as the kernels settle
     g += '<g transform="translate(' + f1(cx) + ',' + f1(top) + ')"><g transform="translate(0,' + f1((1 - fl) * W * .34) + ') scale(' + (.86 + .14 * fl).toFixed(3) + ',' + (fl * br).toFixed(3) + ')">' + kernels(id, W) + '</g>' + (o.pop || '') + '</g>';
     var st = '', ns = 7; for (var i = 0; i < ns; i += 2) { var u0 = i / ns, u1 = (i + 1) / ns; st += '<path d="M' + f1(x0 + W * u0) + ',' + f1(top) + ' L' + f1(x0 + W * u1) + ',' + f1(top) + ' L' + f1(b0 + bw * u1) + ',' + f1(base) + ' L' + f1(b0 + bw * u0) + ',' + f1(base) + 'Z" fill="#a4553c"/>'; }
     g += '<path d="' + path + '" fill="#f1e6d0"/><g clip-path="url(#c' + id + ')">' + st + '<rect x="' + f1(x0) + '" y="' + f1(top) + '" width="' + f1(W) + '" height="' + f1(H) + '" fill="url(#cyl)"/>' +
-      '<rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="#f6eedd"/><rect x="' + f1(x0) + '" y="' + f1(top + H * .38) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="url(#cyl)"/>' +
-      '<text x="' + f1(cx) + '" y="' + f1(top + H * .5 + W * .06) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="' + f1(W * .15) + '" fill="#7a3a26" letter-spacing="1">POP</text>' + (o.band || '') + '</g>';
+      '<rect x="' + f1(x0) + '" y="' + f1(top + H * LB) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="#f6eedd"/><rect x="' + f1(x0) + '" y="' + f1(top + H * LB) + '" width="' + f1(W) + '" height="' + f1(H * .24) + '" fill="url(#cyl)"/>' +
+      '<text x="' + f1(cx) + '" y="' + f1(top + H * (LB + .12) + W * .06) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="' + f1(W * .15) + '" fill="#7a3a26" letter-spacing="1">POP</text>' + (o.band || '') + '</g>';
     g += '<path d="M' + f1(x0 - 2) + ',' + f1(top) + ' L' + f1(x1 + 2) + ',' + f1(top) + '" stroke="#fff7e8" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>';
     g += '<path d="M' + f1(x0 + 1) + ',' + f1(top + 2) + ' L' + f1(b0 + 5) + ',' + f1(base - 4) + '" stroke="#fff7e8" stroke-width="1.2" opacity=".5"/>';   // the lit-side rim (key upper left)
     return g; }
@@ -2347,7 +2347,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     g += '<rect x="' + f1(cx - w / 2 + 2) + '" y="' + (y + 5) + '" width="' + w + '" height="' + h + '" rx="14" fill="#000" opacity=".32"/>';
     if (o.ring > .002) g += '<rect x="' + f1(cx - w / 2 - 6) + '" y="' + (y - 6) + '" width="' + (w + 12) + '" height="' + (h + 12) + '" rx="19" fill="none" stroke="' + o.rc + '" stroke-width="3" opacity="' + o.ring.toFixed(3) + '"/>';
     g += '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + PILL + '"/>' + (o.lit > .002 ? '<rect x="' + f1(cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="#efd59c" opacity="' + (.75 * Math.min(1, o.lit)).toFixed(3) + '"/>' : '') + '<path d="M' + f1(cx - w / 2 + 14) + ' ' + (y + 1) + ' L' + f1(cx + w / 2 - 14) + ' ' + (y + 1) + '" stroke="#fff" stroke-width="1"/>';
-    g += '<text x="' + f1(cx) + '" y="' + (y + 21) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="12.5" letter-spacing="2" fill="#56635f">' + size + '</text>';
+    g += '<text x="' + f1(cx) + '" y="' + (y + 21) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="17" letter-spacing="1.5" fill="#56635f">' + size + '</text>';
     g += '<text x="' + f1(cx) + '" y="' + (y + 62) + '" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="' + (price.length > 3 ? 37 : 43) + '" fill="' + INK + '" style="font-variant-numeric:tabular-nums">' + price + '</text>';
     return g + '</g>'; }
   function swing(t, t0, amp){ var k = t - t0; return k <= 0 ? 0 : amp * Math.sin(k * 9) * Math.exp(-k * 3.2); }
@@ -2366,7 +2366,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var torso = function(){ return 'M' + f1(x - 19) + ',' + f1(y + 64) + ' L' + f1(x - 19) + ',' + f1(y + 40) + ' Q' + f1(x - 19) + ',' + f1(y + 18) + ' ' + f1(x) + ',' + f1(y + 18) + ' Q' + f1(x + 19) + ',' + f1(y + 18) + ' ' + f1(x + 19) + ',' + f1(y + 40) + ' L' + f1(x + 19) + ',' + f1(y + 64) + 'Z'; };
     var sw = st == null ? 0 : 6 * Math.sin(Math.PI * st * 4), lift = st == null ? 0 : 3 * Math.abs(Math.sin(Math.PI * st * 4));
     var leg = function(dx, up){ return 'M' + f1(x + dx - 6) + ',' + f1(y + 62) + ' L' + f1(x + dx + 6) + ',' + f1(y + 62) + ' L' + f1(x + dx + 5) + ',' + f1(y + 95 - up) + ' L' + f1(x + dx - 5) + ',' + f1(y + 95 - up) + 'Z'; };
-    if (ghost > .002) return '<g opacity="' + (.6 * ghost).toFixed(3) + '" fill="none" stroke="#89a17c" stroke-width="2" stroke-dasharray="5 4"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14"/><path d="' + torso() + '"/><path d="' + leg(-8, 0) + '"/><path d="' + leg(8, 0) + '"/></g>';
+    if (ghost > .002) return '<g opacity="' + (.35 * ghost).toFixed(3) + '" fill="none" stroke="#89a17c" stroke-width="1" stroke-dasharray="4 3"><circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="14"/><path d="' + torso() + '"/></g>';
     var g = '<ellipse cx="' + f1(x) + '" cy="' + f1(y + 100) + '" rx="24" ry="4.5" fill="#000" opacity=".4"/>';
     [[-8 - sw, sw > 0 ? lift : 0], [8 + sw, sw < 0 ? lift : 0]].forEach(function(l){ g += '<path d="' + leg(l[0], l[1]) + '" fill="#2c3534"/><path d="M' + f1(x + l[0] - 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 7) + ',' + f1(y + 100 - l[1]) + ' L' + f1(x + l[0] + 6) + ',' + f1(y + 94 - l[1]) + ' L' + f1(x + l[0] - 6) + ',' + f1(y + 94 - l[1]) + 'Z" fill="#1b1917"/>'; });
     g += '<path d="' + torso() + '" fill="' + p.col + '"/>';
@@ -2407,17 +2407,17 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     var ringM = IO(P(t, A.decoy, A.decoy + .3)) * (1 - coverK), ringL = glow;
     var idle = function(i){ return 1.2 * Math.sin(t * 1.3 + i * 1.7); };
     var sk = OUT(P(t, 3.35, 4.05)) * (1 - IO(P(t, A.loop, A.loop + .45))), dimS = 1 - IO(P(t, A.priced - .45, A.priced - .1)) * (1 - IO(P(t, A.s4 + .62, A.s4 + .92))), sop = cl(sk * 3) * dimS;   // the small rises out of the counter (its tag drops from the rail) and sinks back for the loop
-    var litL = OUT(P(t, 1.0, 1.35)) * (1 - IO(P(t, A.only, A.only + .3))) + OUT(P(t, A.shift + .9, A.shift + 1.25)) * (1 - IO(P(t, A.back + .3, A.back + .6)));
-    var litS = OUT(P(t, A.small2, A.small2 + .35)) * (1 - IO(P(t, A.shift + .2, A.shift + .5))) + OUT(P(t, A.back + .9, A.back + 1.25)) * (1 - IO(P(t, A.loop, A.loop + .3)));
+    var litL = OUT(P(t, 1.0, 1.35)) * (1 - IO(P(t, A.only, A.only + .3))) + OUT(P(t, A.cmp + .3, A.cmp + .6)) * (1 - IO(P(t, A.back + .3, A.back + .6)));
+    var litS = OUT(P(t, A.small2, A.small2 + .35)) * (1 - IO(P(t, A.decoy - .35, A.decoy - .05))) + OUT(P(t, A.back + .9, A.back + 1.25)) * (1 - IO(P(t, A.loop, A.loop + .3)));
     var ringS = litS;
     var tags = '<g transform="translate(0,' + f1(-70 * (1 - sk)) + ')">' + tag(X.s, 'SMALL', '$3', idle(0) + swing(t, 4.0, 5) + swing(t, A.enter + .3, 4) + swing(t, A.part, 5), { op: sop, ring: ringS, rc: SAF, lit: ringS }) + '</g>' + tag(X.l, 'LARGE', '$7', idle(2) + swing(t, .5, 9) + swing(t, A.part, 5) + swing(t, A.cheap, 3), { ring: litL, rc: SAF, lit: litL });
-    var mup = IO(P(t, A.loop, A.loop + .45)); if (t >= A.priced - .05 && mup < .999) tags += '<g transform="translate(0,' + f1(-70 * (1 - dropK) - 70 * mup) + ')">' + tag(X.m, 'MEDIUM', '$6.50', idle(1) + swing(t, A.priced + .35, 8), { op: mop * (1 - mup), ring: ringM, rc: RED }) + '</g>';
+    var mup = IO(P(t, A.loop, A.loop + .45)); if (t >= A.priced - .05 && mup < .999) tags += '<g transform="translate(0,' + f1(-70 * (1 - dropK) - 70 * mup) + ')">' + tag(X.m, 'MEDIUM', '$6.50', idle(1) + swing(t, A.priced + .35, 8), { op: mop * (1 - mup), ring: ringM * (1 - IO(P(t, A.cmp, A.cmp + .3))), rc: RED }) + '</g>';
     var tick = 0 * BACK(P(t, A.enough, A.enough + .35), 1.8) * (1 - IO(P(t, A.s3 - .2, A.s3 + .1)));
     if (tick > .002) { var tx0 = X.s + 52, ty0 = TAGY - 2; tags += '<g transform="translate(' + f1(tx0) + ' ' + ty0 + ') scale(' + Math.max(0, tick).toFixed(3) + ')"><circle r="17" fill="#000" opacity=".3" cx="2" cy="3"/><circle r="17" fill="' + CREAM + '"/><path d="M-7 0 L-2 6 L8 -6" stroke="' + INK + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
     // the +50¢ bracket between the medium and large tags, drawn on "under"
-    var bk = OUT(P(t, A.cmp, A.cmp + .35)) * (1 - IO(P(t, A.shift + .9, A.shift + 1.3))), bpop = BACK(P(t, A.cmp + .15, A.cmp + .55), 1.8);
-    if (bk > .002) { tags += '<!--BK-->'; var y0 = TAGY + 92, xa = X.m + 10, xb = xa + (X.l - 10 - xa) * bk; tags += '<path d="M' + f1(xa) + ' ' + (y0 - 8) + ' L' + f1(xa) + ' ' + y0 + ' L' + f1(xb) + ' ' + y0 + (bk > .98 ? ' L' + f1(xb) + ' ' + (y0 - 8) : '') + '" stroke="' + SAF + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-      '<g opacity="' + cl(bk * 2 - 1).toFixed(3) + '" transform="translate(' + f1(X.l - 22) + ' ' + (y0 + 46) + ') scale(' + (.6 + .4 * bpop).toFixed(3) + ')"><ellipse rx="135" ry="66" fill="url(#bmP)"/><rect x="-92" y="-42" width="184" height="84" rx="42" fill="#000" opacity=".35" transform="translate(3,6)"/><rect x="-92" y="-42" width="184" height="84" rx="42" fill="#fffaf0" stroke="' + SAF + '" stroke-width="4"/><path d="M-70,-40 H70" stroke="#fff" stroke-width="2" opacity=".9"/><text x="0" y="22" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="58" fill="' + INK + '" style="font-variant-numeric:tabular-nums">+50¢</text></g>'; }
+    var bfade = 1 - IO(P(t, A.shift + .3, A.shift + .6)), bk = bfade < .002 ? 0 : OUT(P(t, A.cmp, A.cmp + .35)), bpop = BACK(P(t, A.cmp + .15, A.cmp + .55), 1.8);
+    if (bk > .002) { tags += '<!--BK--><g opacity="' + bfade.toFixed(3) + '">'; var y0 = TAGY + 92, xa = X.m + 10, xb = xa + (X.l - 10 - xa) * bk; tags += '<path d="M' + f1(xa) + ' ' + (y0 - 8) + ' L' + f1(xa) + ' ' + y0 + ' L' + f1(xb) + ' ' + y0 + (bk > .98 ? ' L' + f1(xb) + ' ' + (y0 - 8) : '') + '" stroke="' + SAF + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<g opacity="' + cl(bk * 2 - 1).toFixed(3) + '" transform="translate(' + f1(X.l - 22) + ' ' + (y0 + 46) + ') scale(' + (.6 + .4 * bpop).toFixed(3) + ')"><ellipse rx="135" ry="66" fill="url(#bmP)"/><rect x="-92" y="-42" width="184" height="84" rx="42" fill="#000" opacity=".35" transform="translate(3,6)"/><rect x="-92" y="-42" width="184" height="84" rx="42" fill="#fffaf0" stroke="' + SAF + '" stroke-width="4"/><path d="M-70,-40 H70" stroke="#fff" stroke-width="2" opacity=".9"/><text x="0" y="22" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="58" fill="' + INK + '" style="font-variant-numeric:tabular-nums">+50¢</text></g></g>'; }
     // tubs: the medium sits behind the large until it slides out
     var lift = 6 * IO(P(t, A.shift + .3, A.shift + 1.0)) * (1 - coverK) + (glow > .5 ? 1.5 * breathe : 0);
     var pk = function(){ return ''; }, pk0 = function(id, x, t0){ var k = t - t0; if (k < 0 || k > .9) return ''; var y = -48 * Math.sin(Math.PI * Math.min(1, k / .7)); return '<g transform="translate(' + f1(x) + ',' + f1(y - 8) + ') rotate(' + Math.round(k * 400) + ')" opacity="' + (k > .7 ? 1 - (k - .7) / .2 : 1).toFixed(3) + '"><circle r="5.5" fill="url(#kern)"/><circle cx="3.5" cy="-2" r="4" fill="url(#kern)"/></g>'; };
@@ -2429,10 +2429,10 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       if (u < dur) y2 = fy + (ly - fy) * (u / dur) * (u / dur); else { var b = u - dur; y2 = ly - 18 * Math.abs(Math.sin(b * 7)) * Math.exp(-b * 5); }
       tubs += '<g transform="translate(' + f1(xx) + ',' + f1(y2) + ') rotate(' + Math.round(u * 300 + k[2] * 40) + ')" opacity="' + (1 - IO(P(t, 3.0, 3.6))).toFixed(3) + '"><circle r="5" fill="url(#kern)"/><circle cx="3.2" cy="-2" r="3.6" fill="url(#kern)"/></g>'; });
     var band = ringM > .002 ? '<g opacity="' + Math.min(1, ringM * 1.3).toFixed(3) + '"><rect x="' + f1(X.m - 48) + '" y="' + f1(BASE - 170 + 22 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" width="96" height="38" rx="19" fill="' + RED + '"/><text x="' + f1(X.m) + '" y="' + f1(BASE - 170 + 46 - 10 * (1 - BACK(P(t, A.decoy, A.decoy + .3), 2))) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="2" fill="' + PILL + '">DECOY</text></g>' : '';
-    if (t >= A.part) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, glow: .9 * litAt(BM, X.m) * (1 - coverK), settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
+    if (t >= A.part && t < A.loop + .5) tubs += '<g>' + tub(2, X.m, 134, 170, { t: t, band: band, glow: .9 * litAt(BM, X.m) * (1 - coverK), settle: settleK(A.part + .85), fill: fillK(A.part + .6, .7), pop: pk(2, 14, A.part + .9) + pk(2, -10, A.priced + .5) + idlePops(2, 134, A.part + 1.2) }) + '</g>';
     if (sk > .002 && dimS > .002) tubs += '<g opacity="' + dimS.toFixed(3) + '" clip-path="url(#ctc)"><g transform="translate(0,' + f1(160 * (1 - sk)) + ')">' + tub(1, X.s, 112 + 8 * (1 - IO(P(t, A.part, A.part + .8))), 134, { t: t, settle: settleK(4.05), fill: fillK(3.9, .7), pop: pk(1, 10, 4.3) + pk(1, 8, A.enough + .1) + pk(1, -16, A.back + .6) + idlePops(1, 112, 4.6) }) + '</g></g>';
-    var lin = OUT(P(t, 0, .45)), liftT = 0, lsc = 1 + .12 * liftT, lxx = X.l + 26 * (1 - lin); TAKE = { x: lxx, lift: 48 * liftT, sc: lsc };
-    tubs += '<g transform="translate(' + f1(lxx) + ' ' + BASE + ') scale(' + lsc.toFixed(3) + ') translate(' + f1(-lxx) + ' ' + (-BASE) + ')">' + tub(3, lxx, 156, 186, { t: t, lift: lift + 48 * liftT, settle: settleK(.45) + settleK(3.0), fill: fillK(0, .9), glow: Math.max(glow, .9 * litAt(BM, lxx)), pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) }) + '</g>';
+    var lin = OUT(P(t, 0, .45)), liftT = 0, lsc = 1 + .12 * liftT, lxx = X.l + 26 * (1 - lin) + 26 * IO(P(t, A.loop, A.loop + .5)); TAKE = { x: lxx, lift: 48 * liftT, sc: lsc };
+    tubs += '<g transform="translate(' + f1(lxx) + ' ' + BASE + ') scale(' + lsc.toFixed(3) + ') translate(' + f1(-lxx) + ' ' + (-BASE) + ')">' + tub(3, lxx, 156, 186, { t: t, lift: lift + 48 * liftT, settle: settleK(.45) + settleK(3.0), fill: .3 + (fillK(0, .9) - .3) * (1 - IO(P(t, A.loop, A.loop + .5))), glow: Math.max(glow, .9 * litAt(BM, lxx)), pop: pk(3, 12, .3) + pk(3, -24, .55) + pk(3, -20, A.shift + 1.1) + pk(3, 26, A.cheap + .1) + idlePops(3, 156, 1.0) }) + '</g>';
     // the ticket covers the medium on "cover"
     var tk = '';
     var ck = coverK * (1 - IO(P(t, A.loop, A.loop + .4))); if (ck > .002) { var tx = X.m, ty = mix(BASE + 120, BASE - 122, ck), r = -3 + 3 * (1 - ck);
@@ -2441,11 +2441,12 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
         '<text x="0" y="-10" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="56" fill="' + REDT + '" transform="rotate(-6)">sold</text><text x="4" y="44" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="56" fill="' + REDT + '" transform="rotate(-6)">out</text>' +
         '</g></g>'; }
     // people: enter (phase a), hop to b, hop back to c; outlines where someone left
-    var ppl = '', gh = '', y = 670, sc = function(x, sz, inner){ return '<g transform="translate(' + f1(x) + ' ' + (y + 100) + ') scale(' + sz.toFixed(3) + ') translate(' + f1(-x) + ' ' + (-y - 100) + ')">' + inner + '</g>'; };
+    var ppl = '', gh = '', y = 600, sc = function(x, sz, inner){ return '<g transform="translate(' + f1(x) + ' ' + (y + 100) + ') scale(' + sz.toFixed(3) + ') translate(' + f1(-x) + ' ' + (-y - 100) + ')">' + inner + '</g>'; };
     var partK = IO(P(t, A.part, A.part + .8));
     PEOPLE.forEach(function(p, i){ if (i === 1) return; var x, yy = y, hold = 0, ke = i === 0 ? 1 : P(t, enterT(i), enterT(i) + ENTER), enter = ke > 0 ? 1 : 0, ent = 0;
       x = i <= 1 ? mix(p.a, p.b, partK) : p.a; yy = y + 1.6 * Math.sin(t * 1.5 + i * 1.3); x += 1.4 * Math.sin(t * .9 + i * 2.1); if (i >= 2) { var qs = P(t, A.enough - .1 + (4 - i) * .18, A.enough + .45 + (4 - i) * .18); x += 14 * IO(qs) * (1 - IO(P(t, A.shift - .3, A.shift))); if (qs > 0 && qs < 1) yy -= 4 * Math.abs(Math.sin(Math.PI * qs * 2)); }   // weight shifts in the holds
-      if (i === 0 && t < 1.1) { var k0 = P(t, 0, 1.1); x = mix(520, 395, IO(k0)); yy = y - 5 * Math.abs(Math.sin(Math.PI * k0 * 4)); st = k0 < 1 ? k0 : null; }
+      if (i === 0 && t < 1.1) { var k0 = P(t, 0, 1.1); x = mix(520, 480, IO(k0)); yy = y - 5 * Math.abs(Math.sin(Math.PI * k0 * 4)); st = k0 < 1 ? k0 : null; }
+      if (i === 0 && t >= 1.1 && t < A.part) x = mix(480, 395, IO(P(t, 2.35, 3.45))) + 1.4 * Math.sin(t * .9);   // D11: stands right of the POP print, steps back into the row on the pull-back
       if (i > 0 && ke < 1) { x = mix(-70, p.a, IO(ke)); yy = y - 5 * Math.abs(Math.sin(Math.PI * ke * 4)); st = ke; }   // walks in from the left, four steps
       var hb = hopT(i, 'b'), hc = hopT(i, 'c'), walks = i >= 2, kb = walks ? P(t, hb, hb + WALK) : 0, kc = walks && p.c !== p.b ? P(t, hc, hc + WALK * .9) : 0;
       var step = function(k){ return -5 * Math.abs(Math.sin(Math.PI * k * 4)); }, st = null;   // four steps, a little bounce each
@@ -2460,8 +2461,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
         ppl += '<polyline points="' + pts.join(' ').replace(/,([0-9.]+)/g, function(m, v){ return ',' + f1(+v + 38); }) + '" stroke="' + SAF + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="' + (.85 * (1 - cl((k - .75) / .25))).toFixed(3) + '"/>'; });
       // holding a tub: person 0 from frame 0; walkers 4 and 2 pick one up on arriving at the large; 2 puts it down on the walk back
       if (i === 0) hold = 0; else if (0 && p.hold && kb >= 1) hold = OUT(P(t, hb + WALK, hb + WALK + .35)) * (kc > 0 ? 1 - cl(kc * 3) : 1);
-      if (t >= A.loop) { var lk = IO(P(t, A.loop, A.loop + .5)); if (i === 0) { x = mix(x, 395, lk); hold = 1; } }
-      if (i > 0 && t >= A.loop) enter *= 1 - IO(P(t, A.loop, A.loop + .35));
+      if (t >= A.loop) { var lk = P(t, A.loop, A.loop + .55), lq = IO(lk); if (i === 0) { x = mix(x, 520, lq); yy = y - 5 * Math.abs(Math.sin(Math.PI * lk * 4)) * (lk < 1 ? 1 : 0); st = lk < 1 ? lk : null; } else { x = mix(x, -70, lq); yy = y - 5 * Math.abs(Math.sin(Math.PI * lk * 4)) * (lk < 1 ? 1 : 0); st = lk < 1 ? lk : null; } }   // D11: the people WALK out (right edge for the taker, left for the rest) so the last frame is frame 0; no fade, no held tub
       var fsc = PS * (i === 0 ? mix(1.25, 1, IO(P(t, 2.35, 3.45))) : 1); if (i === 0 && t >= A.loop) fsc = PS * mix(1, 1.25, IO(P(t, A.loop, A.loop + .55)));   // frame 0: the taker stands closer to camera
       var armsTaker = '';
       if (i === 0) { var gr = 0;
@@ -2473,7 +2473,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
       if (t >= A.cmp && t < A.back - .2) { var wi = [4, 3, 2].indexOf(i), nx = wi >= 0 && wi < 2 ? hopT([4, 3, 2][wi + 1], 'b') : null; p._lit = wi < 0 ? 0 : IO(P(t, hb + WALK * .55, hb + WALK)) * (nx == null ? 1 : 1 - IO(P(t, nx + .1, nx + .45))) * BM.k; }   // D10: ONE person lit at a time: the one who has just landed in the light
      if (enter > .001) ppl += '<g opacity="' + Math.min(1, enter * 2).toFixed(3) + '">' + sc(x, fsc, person(x, yy, p, hold, 0, st, 1)) + '</g>' + armsTaker; });
     // a reach arm at frame 0 (person 0 lifts the tub from the counter): the held tub rises out of the large tub's side
-    h += tubs + '<g opacity="' + (1 - .3 * cl(bk)).toFixed(3) + '">' + tags.split('<!--BK-->')[0] + '</g>' + (tags.split('<!--BK-->')[1] || '') + tk + gh + ppl;   // tags hang in front of the tubs (the lifted large never hides its price)
+    h += gh + tubs + '<g opacity="' + (1 - .3 * cl(bk)).toFixed(3) + '">' + tags.split('<!--BK-->')[0] + '</g>' + (tags.split('<!--BK-->')[1] || '') + tk + ppl;   // tags hang in front of the tubs (the lifted large never hides its price)
     return h; }
   function cam(t){ var c = [390, 400, 1.15];
     MOVES.forEach(function(m){ var k = P(t, m[0], m[0] + m[1]), e = E[m[5]](k); if (k > 0) c = [mix(c[0], m[2], e), mix(c[1], m[3], e), mix(c[2], m[4], e)]; });
