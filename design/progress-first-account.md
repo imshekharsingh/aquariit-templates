@@ -37,3 +37,4 @@ One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next
 2026-12-12 11:10 IST | showreel-68-enterkey | preflight-all PASS (CALM/FLOW fixed per grader: opening hold + one move, rows land with the card); draft #3 dispatched | grader grades it
 2026-12-12 11:17 IST | showreel-68-enterkey | draft #3 PASS (run 48937523709), in the app | grader grades it
 2026-12-12 11:20 IST | showreel-68-enterkey | grader draft-3 list (3 joins: keyboard out then card, row-2 strip, one-move swap) built, preflight-all PASS fd8ff85f | owner chat money OK for draft #4
+2026-12-12 11:27 IST | showreel-68-enterkey | draft #4 PASS (run 48938398775), in the app | grader checks the three joins
