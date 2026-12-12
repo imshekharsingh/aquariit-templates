@@ -22,7 +22,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#12151b}
 #hook .bad{color:#c4694f}
 #chip{left:30px;top:236px;width:292px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
 #chip b{font-weight:500;color:#78aaf5}
-#fld{left:30px;top:280px;width:480px;height:60px}
+#fld{left:30px;top:280px;width:480px;height:60px;z-index:6}
 #mag{position:absolute;left:18px;top:15px;width:30px;height:30px}
 #typed{position:absolute;left:62px;top:0;line-height:60px;white-space:pre}
 #caret{position:absolute;top:17px;width:3px;height:26px;border-radius:2px;background:#78aaf5}
@@ -60,6 +60,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#12151b}
     <div class="rr" style="top:14px"><i style="background:linear-gradient(135deg,#e6cda9,#c9a87c)"></i><b>Red Runner</b><small>$59</small></div>
     <div class="rr" style="top:124px"><i style="background:linear-gradient(135deg,#8fb6f4,#4f7fcb)"></i><b>Red Court</b><small>$64</small></div>
   </div>
+  <div id="kpt" class="a" style="left:414px;top:594px;width:40px;height:40px;border-radius:50%"></div>
   <div id="qb" class="a">?</div>
   <div id="q1" class="a q">?</div><div id="q2" class="a q">?</div>
   <div id="tip" class="a"></div>
@@ -1692,7 +1693,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the bug: the thumb comes to the key twice and stops ("?"), ring on the key in the problem colour
     var qs = [$('q1'), $('q2')]; qs.forEach(function(q, k){ var t0 = A.taps[k].t + .3; q.style.left = (k ? 336 : 386) + 'px'; q.style.top = (k ? 506 : 498) + 'px';
       PK.fx(q, function(t){ var a = E.back(P(t, t0, t0 + .3), 1.8), b = 1 - E.inOut3(P(t, t0 + .75, t0 + 1.05)); return { o: a * b, s: mixv(.5, 1, a), ty: -14 * E.out3(P(t, t0, t0 + 1)) }; }); });
-    PL.arrive($('ent'), A.taps[0].t + .3, { id: 'bug1', color: ALERT }); PL.arrive($('ent'), A.taps[1].t + .3, { id: 'bug2', color: ALERT });
+    PL.arrive($('kpt'), A.taps[0].t + .3, { id: 'bug1', color: ALERT }); PL.arrive($('kpt'), A.taps[1].t + .3, { id: 'bug2', color: ALERT });
     // L2: the box is for search: the field lights, the "?" badge flies from its magnifier to the key and lands with a ring in the problem colour, the key shakes
     PL.arrive($('mag'), A.box, { id: 'box', color: SAND });
     PL.travel($('qb'), { from: $('mag'), land: A.badge, d: .4, slot: true, id: 'badge', color: ALERT });
@@ -1704,9 +1705,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // L4: the key turns into the search key on the word, one burst; one tap sends it and the keyboard turns into two result rows
     PK.fx($('entR'), function(t){ var k = E.inOut3(P(t, A.morph - .05, A.morph + .3)); return { o: 1 - k, s: mixv(1, .9, k) }; });
     PK.fx($('entS'), function(t){ var k = E.out3(P(t, A.morph - .05, A.morph + .3)); return { o: k, s: mixv(.9, 1, E.back(P(t, A.morph - .05, A.morph + .35), 2)) }; });
-    PL.burst($('ent'), A.morph + .05, { id: 'search-key', r: 62 });
-    PL.arrive($('ent'), A.tap, { id: 'tap' });
-    PL.into(kb, res, A.into, { d: .4 });
+    PL.burst($('kpt'), A.morph + .05, { id: 'search-key', r: 62 });
+    PL.arrive($('kpt'), A.tap, { id: 'tap' });
+    PL.into(kb, res, A.into, { d: .4, stagger: .22 });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
     for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .08, p: c % 5 });
