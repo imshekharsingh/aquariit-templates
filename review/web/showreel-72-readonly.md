@@ -53,4 +53,4 @@ References used (design/references.md): R42 patterns only (kit PL: card, caption
 
 REVIEWER STILLS: NOT RUN (quick reel, client 12 Dec: no reviewer)
 REVIEWER DRAFT: NOT RUN (quick reel, client 12 Dec: no reviewer)
-PREFLIGHT-ALL: PASS 67eef400 (showreel-72-readonly, 26 s)
+PREFLIGHT-ALL: PASS 67eef400 (showreel-72-readonly, 28 s)
