@@ -2,7 +2,7 @@
  "name": "showreel-72-readonly",
  "seek": "scripts/explainer/72-readonly.html",
  "style": "An order form on a phone: its locked promo field is disabled, so the sent data has no promo; one attribute, readonly, and the data carries it.",
- "dur": 17.1,
+ "dur": 17.0,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -17,25 +17,25 @@
   "gap": 1,
   "at": [
    0.2,
-   3.36,
-   6.82,
-   9.84,
-   13.7
+   3.29,
+   6.92,
+   10.13,
+   13.64
   ]
  },
  "qa": {
   "focus": {
    "demo": [
     50,
-    390,
+    400,
     490,
-    716
+    726
    ],
    "subject": [
     330,
-    530,
+    540,
     462,
-    582
+    592
    ],
    "from": 0.3,
    "to": 2.3
@@ -51,26 +51,26 @@
   },
   "palette": {
    "ground": [
-    "#0a0812",
-    "#43378a",
-    "#1a1530"
+    "#0a0709",
+    "#643b6c",
+    "#1b0d22"
    ],
    "lead": "#62e3b5",
    "support": [
-    "#f4bf66",
-    "#da963b"
+    "#f0c274",
+    "#d79c47"
    ],
    "alert": "#c4694f",
    "ink": [
     "#e9f2ee",
-    "#a9a4c4"
+    "#b9a4c4"
    ]
   },
   "subject": [
    60,
-   400,
+   410,
    480,
-   704
+   714
   ]
  },
  "caption": "Why is your locked field missing from the form? 👆 A disabled input is never sent with its form, so the promo code you showed locked never reaches the server.\n\nThe fix is one attribute: swap disabled for readonly. A read-only field still can't be edited, but it is sent with the rest of the form.\n\nMDN: disabled controls are not submitted with the form; read-only controls still work and are still focusable. Use readonly for a value the user should see but not change, and check it on the server too, because anyone can edit it in the browser.\n\nSave this for your next locked field.",
@@ -105,22 +105,22 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 17.1,
+  "dur": 17.0,
   "beats": [
    [
     0,
-    6.0,
-    "show sends the form"
+    6.5,
+    "disabled is not sent"
    ],
    [
-    6.0,
-    12.0,
+    6.5,
+    12.5,
     "one attribute"
    ],
    [
-    12.0,
-    17.1,
-    "it only shows"
+    12.5,
+    17.0,
+    "readonly is sent"
    ]
   ],
   "steps": [
@@ -130,19 +130,19 @@
    ],
    [
     6.0,
-    17.1
+    17.0
    ]
   ],
   "moves": [
    [
-    3.9,
-    4.3,
-    "arrow dot"
+    4.1,
+    4.5,
+    "cross dot"
    ],
    [
-    6.3,
-    12.2,
-    "attribute types and lands, tap, reveal, pull (one run, counted as one move)"
+    6.9,
+    13.0,
+    "attribute types and lands, flip, tap, payload, pull (one run, counted as one move)"
    ]
   ]
  }

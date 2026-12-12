@@ -11,32 +11,32 @@
    types, lands on the field's badge, the badge flips from disabled to readonly and the data carries the promo. Deep teal ground, cool paper card, terracotta only on the problem, mint only on
    the fix. One simple idea, one thing travels and lands in every beat. Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#0a0812}
+html,body{width:540px;height:960px;overflow:hidden;background:#0a0709}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
-#hero{left:60px;top:400px;width:420px;height:304px}
+#hero{left:60px;top:410px;width:420px;height:304px}
 #hook{left:34px;top:122px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#e9f2ee}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#d0765b}
-#chip{left:60px;top:352px;width:420px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
+#chip{left:60px;top:362px;width:420px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
 #chip b{font-weight:500;color:#62e3b5}
-#frm{left:60px;top:400px;width:420px;height:304px}
-.fld{position:absolute;left:18px;width:384px;height:72px;border-radius:15px;background:linear-gradient(180deg,#dcd5f8,#c6bcf0);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 2px 0 rgba(0,0,0,.28);color:#1a1440}
+#frm{left:60px;top:410px;width:420px;height:304px}
+.fld{position:absolute;left:18px;width:384px;height:72px;border-radius:15px;background:linear-gradient(180deg,#e9b2ef,#d99fe3);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 2px 0 rgba(0,0,0,.28);color:#3a1240}
 .fld > span{position:absolute;left:18px;top:0;line-height:72px;white-space:pre}
 #show{position:absolute;right:11px;top:16px;width:112px;height:40px;border-radius:11px}
 .face{position:absolute;left:0;top:0;width:112px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.01em}
-#shA{background:linear-gradient(180deg,#f4bf66,#da963b);color:#2a1a05;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.3)}
+#shA{background:linear-gradient(180deg,#f0c274,#d79c47);color:#2a1a05;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.3)}
 #shB{background:linear-gradient(180deg,#8cf0cb,#42c79b);color:#07241a;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.3)}
 #shrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #b35f48;opacity:0;pointer-events:none}
-#sbtn{position:absolute;left:18px;top:212px;width:384px;height:72px;border-radius:15px;background:linear-gradient(180deg,#3d3182,#2f2569);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 2px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#e9f2ee;font-weight:800}
+#sbtn{position:absolute;left:18px;top:212px;width:384px;height:72px;border-radius:15px;background:linear-gradient(180deg,#52215f,#411a4d);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 2px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#e9f2ee;font-weight:800}
 #sbrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:18px;border:2px solid #b35f48;opacity:0;pointer-events:none}
-#sub{position:absolute;left:78px;top:612px;width:384px;height:72px;border-radius:15px;background:#241a22;overflow:hidden}
+#sub{position:absolute;left:78px;top:622px;width:384px;height:72px;box-shadow:0 4px 6px rgba(0,0,0,.4);border-radius:15px;background:#2a1624;overflow:hidden}
 #subf{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#8a4333,#c4694f)}
 #subt{position:absolute;left:18px;top:0;line-height:72px;white-space:nowrap;color:#f6e9e3;font-weight:800}
 #kpt{}
-#qb{left:384px;top:541px;width:22px;height:22px;border-radius:50%;background:#b35f48;color:#1c0f0a;font-weight:800;line-height:22px;text-align:center;font-size:14px}
-#endcap{left:50px;top:723px;width:440px;padding:6px 0 6px;border-radius:36px;background:#06100e;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
+#qb{left:384px;top:551px;width:22px;height:22px;border-radius:50%;background:#b35f48;color:#1c0f0a;font-weight:800;line-height:22px;text-align:center;font-size:14px}
+#endcap{left:50px;top:727px;width:440px;padding:6px 0 6px;border-radius:36px;background:#06100e;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1839,13 +1839,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why is your locked field missing from the form? A disabled input is never sent with the form. Swap disabled for readonly to keep it. Now the locked value is sent with the rest. Save this for your next locked field.", DUR = 17.1, HOOK_N = 9;
+  var TEXT = "Why is your locked field missing from the form? A disabled input is never sent with the form. Swap disabled for readonly to keep it. Now the locked value is sent with the rest. Save this for your next locked field.", DUR = 17.0, HOOK_N = 9;
   var PWD = '', ALERT = '#b35f48', MINT = '#62e3b5', INK = '#e9f2ee';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   var CP = '<input\u00a0', CB = 'readonly>';
   function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * (CP.length + CB.length) + .0001), a = CP.slice(0, n), b2 = CB.slice(0, Math.max(0, n - CP.length)); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
   function dots(n){ var s = ''; for (var i = 0; i < n; i++) s += '•'; return s; }
-  function stripOn(t){ var on = t >= A.tap2 ? 1 : 0; A.bug.forEach(function(b){ var p = t - b; if (p > .08 && p < .85) on = 1; }); return on; }
+  function stripOn(t){ var on = cl(P(t, A.tap2 + .08, A.tap2 + .2)); A.bug.forEach(function(b){ on = Math.max(on, Math.min(cl(P(t, b + .08, b + .2)), 1 - cl(P(t, b + .73, b + .85)))); }); return on; }
   function text(t){ chipText(t);
     // the bug: each tap on Place order sends the form: the payload strip shows the data and the promo is not in it
     var strip = 0, fill = 0;
@@ -1855,7 +1855,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var p2 = $('p2'), o2 = full ? '1' : '0'; if (p2.style.opacity !== o2) p2.style.opacity = o2;
     var bg = full ? 'linear-gradient(90deg,#1c6e57,#3bb792)' : 'linear-gradient(90deg,#8a4333,#c4694f)'; if ($('subf').style.background !== bg) $('subf').style.background = bg;
     // the promo field: dimmed while disabled, lit while readonly
-    var k = E.inOut3(P(t, A.morph, A.morph + .35)), fp = $('fp'), top = PL.color.mix('#8a85ab', '#dcd5f8', k), bot = PL.color.mix('#78729b', '#c6bcf0', k), g = 'linear-gradient(180deg,' + top + ',' + bot + ')';
+    var k = E.inOut3(P(t, A.morph, A.morph + .35)), fp = $('fp'), top = PL.color.mix('#9a7d9f', '#e9b2ef', k), bot = PL.color.mix('#876c8c', '#d99fe3', k), g = 'linear-gradient(180deg,' + top + ',' + bot + ')';
     if (fp.style.background !== g) fp.style.background = g; var po = (.55 + .45 * k).toFixed(2); if ($('pw').style.opacity !== po) $('pw').style.opacity = po; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -1864,18 +1864,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.morph = at('sent', 2, S[3] + 1.4); A.tap = A.morph - .05; A.tap2 = A.morph + .85; A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;
     A.ret = V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].s - V.lead : 2.2; A.bug = [.4, 1.6]; KM.bugs(A.bug, { g: .4 }); A.into = A.tap2 + .9;
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);
-    T = PL.use('web', { ground: '#0a0812', accent: MINT, text: INK });
+    T = PL.use('web', { ground: '#0a0709', accent: MINT, text: INK });
     var hero = $('hero'), frm = $('frm'), chip = $('chip'), hook = $('hook');
     PL.ground(st, hero, { breathe: true });
     // one light pool behind the card in the beat's colour: terracotta on the problem, crossfading to mint on the fix
-    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '90,70,200' : '128,48,42', sp = []; for (var q = 0; q <= 28; q++){ var r = q / 28, k = Math.max(0, 1 - r / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.07 * k).toFixed(4) + ') ' + (r * 100).toFixed(1) + '%'); }
+    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '150,70,170' : '128,48,42', sp = []; for (var q = 0; q <= 28; q++){ var r = q / 28, k = Math.max(0, 1 - r / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.07 * k).toFixed(4) + ') ' + (r * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:25px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.ret - .2, A.ret + .6)) * (1 - E.inOut3(P(t, A.morph - .3, A.morph + .3))) }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.morph - .3, A.morph + .3)) }; });
     [frm, chip].forEach(function(c){ PL.card(c); });
-    frm.style.boxShadow = 'inset 0 2px 0 rgba(225,215,255,.30),inset -2px 0 0 rgba(190,170,255,.2),0 4px 4px rgba(0,0,0,.45),' + frm.style.boxShadow;
-    frm.style.background = 'linear-gradient(180deg,#5d4cab,#43378a)';
-    [$('em'), $('pw')].forEach(function(e){ PL.type(e, 'label', { size: 40 }); e.style.color = '#1a1440'; e.style.lineHeight = '72px'; }); $('pw').style.letterSpacing = '.06em';
+    frm.style.boxShadow = 'inset 0 2px 0 rgba(255,220,250,.30),inset -2px 0 0 rgba(230,160,240,.2),0 4px 4px rgba(0,0,0,.45),' + frm.style.boxShadow;
+    frm.style.background = 'linear-gradient(180deg,#7f4a86,#643b6c)';
+    [$('em'), $('pw')].forEach(function(e){ PL.type(e, 'label', { size: 40 }); e.style.color = '#3a1240'; e.style.lineHeight = '72px'; }); $('pw').style.letterSpacing = '.06em';
     PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type(chip, 'code', { size: 44 });
     PL.type($('shA'), 'label', { size: 30 }); PL.type($('shB'), 'label', { size: 30 }); $('shA').style.color = '#2a1a05'; $('shB').style.color = '#07241a'; PL.type($('sbtn'), 'label', { size: 44 }); $('sbtn').style.color = INK; PL.type($('subt'), 'code', { size: 32 }); $('subt').style.color = '#f6e9e3'; $('subt').style.lineHeight = '72px'; $('p2').style.color = '#9af2d2'; $('p2').style.opacity = 0;
     PL.type($('qb'), 'label', { size: 28 }); $('qb').style.color = '#1c0f0a'; $('qb').style.cssText += ';display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px';
@@ -1906,9 +1906,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.bug.concat([A.tap2]).forEach(function(bt){ PK.fx($('sbtn'), function(t){ var p = P(t, bt - .04, bt + .3); return p > 0 && p < 1 ? { s: 1 - .09 * Math.sin(Math.PI * p) } : null; }); });
     PK.fx($('sub'), function(t){ var k = 0; A.bug.concat([A.tap2]).forEach(function(b){ k = Math.max(k, E.out3(P(t, b + .08, b + .28))); }); return { ty: 8 * (1 - k), o: stripOn(t) }; });
     // the cause: on "submits" the arrow dot leaves Show along an arc and lands on Sign in, which takes the terracotta ring
-    (function(){ var P0 = [395, 552], C = [520, 590], P1 = [438, 648];
+    (function(){ var P0 = [395, 562], C = [520, 600], P1 = [438, 658];
       PK.fx($('qb'), function(t){ var k = P(t, A.sub, A.sub + .35), q = k * k, m = 1 - q, x = m * m * P0[0] + 2 * m * q * C[0] + q * q * P1[0], y = m * m * P0[1] + 2 * m * q * C[1] + q * q * P1[1];
-        if (t < A.sub) return { o: 0 }; var fade = 1 - E.inOut3(P(t, A.sub + .6, A.sub + .9)); return { tx: x - 395, ty: y - 552, s: .6 + .4 * Math.min(1, (t - A.sub) / .08), o: Math.min(1, (t - A.sub) / .06) * fade }; }); })();
+        if (t < A.sub) return { o: 0 }; var fade = 1 - E.inOut3(P(t, A.sub + .6, A.sub + .9)); return { tx: x - 395, ty: y - 562, s: .6 + .4 * Math.min(1, (t - A.sub) / .08), o: Math.min(1, (t - A.sub) / .06) * fade }; }); })();
     PL.arrive($('fp'), A.sub + .35, { id: 'cause', color: ALERT });
     PK.fx($('sbrim'), function(t){ var x = P(t, A.sub + .35, A.sub + .8); return { o: x <= 0 ? 0 : x < .15 ? x / .15 : 1 - E.inOut3((x - .15) / .85) }; });
     PK.fx($('sbtn'), function(t){ var x = P(t, A.sub + .35, A.sub + .65); return x > 0 && x < 1 ? { s: 1 + .05 * Math.sin(Math.PI * x) } : null; });
