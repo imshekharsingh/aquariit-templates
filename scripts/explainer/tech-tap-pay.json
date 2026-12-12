@@ -60,7 +60,7 @@
     "the dive to the chip (pushThrough, declared; one continuous zoom from the card to its chip)"
    ],
    [
-    10.3,
+    10.0,
     12.1,
     "the camera follows the code to the bank (matchMove, declared)"
    ],
