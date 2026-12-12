@@ -3884,3 +3884,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Direction card with `Pack: ref-42` and the pack's targets; voice timed on the real voice (Voice check 49010951031); captions.json entry hidden true, postOn 2026-12-16 placeholder (the client picks the date after the draft).
 - Local: PREFLIGHT-ALL PASS; FLOW continuity 91 %; known WARN: ALIVE REACT 3 of 5 key words. Next: ONE Draft (its run prints the ear and Pack report), then the draft in the app for the client's Good / Not yet. No render.
 - Nothing touched: anchor-flip files, gates, kit.
+
+## 13 Dec 2026 - 74-download draft #1 in the app (project thread)
+- Draft run 49012757034: DRAFT: PASS 242aa65c (23 pass, 0 fail, 4 warn), draft #1 in the app; the ear and Pack report ran inside the Draft run for the first time.
+- Review file DRAFT #1 section, label ledger row (waiting), open-items 51, hand-over 00P. Grade gut 7/10 (no app grade posted: the app host is not reachable from this container).

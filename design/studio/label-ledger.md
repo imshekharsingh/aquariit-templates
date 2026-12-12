@@ -35,3 +35,4 @@ Of the rows with both a grade on the 10-point scale and a client reaction: 4 AGR
 
 ## Weekly (the instruction is in design/studio/README.md, studio daily brief)
 Once a week the owner chat (or the daily loop) adds the week's client Good / Not yet rows beside the grade and the ear-flag reactions, reports the AGREE share and the biggest disagreement in the weekly message (Done / In progress / Need from you), and writes any pattern as a line in design/studio/miss-log.md. No rule is changed from fewer than 10 rows.
+| 13 Dec | 74-download, draft #1 (first reel on the three-layer plan) | project-thread Opus grader: gut 7/10 (from a 2 fps strip) | waiting | pending | ref-42 (report-only: 0 meet, 2 miss, 27 not measured) | review/web/showreel-74-download.md "DRAFT #1" |
