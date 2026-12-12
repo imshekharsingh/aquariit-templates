@@ -3888,3 +3888,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 13 Dec 2026 - 74-download draft #1 in the app (project thread)
 - Draft run 49012757034: DRAFT: PASS 242aa65c (23 pass, 0 fail, 4 warn), draft #1 in the app; the ear and Pack report ran inside the Draft run for the first time.
 - Review file DRAFT #1 section, label ledger row (waiting), open-items 51, hand-over 00P. Grade gut 7/10 (no app grade posted: the app host is not reachable from this container).
+
+## 13 Dec 2026 - 74-download draft #1: client Not yet (project thread)
+- Label ledger row AGREE (grade 7/10, client Not yet). Lesson in the review file: no reel starts from a quick-reel scene without the art-direction pass; the three layers judge, they do not design. Next: client picks rebuild / drop / decide Mon 14.

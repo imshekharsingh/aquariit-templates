@@ -27,7 +27,7 @@ voice.at 0.2 / 3.39 / 7.4 / 10.23 / 14.75 (pauses about 1.05 s, payoff pause abo
 Core C1-C16: scored by the grader on the draft. Pack: ref-42 (direction card). Ear and Pack report: printed by the Draft run (step "Ear and pack report"), pasted below. Label: the client's Good / Not yet goes into design/studio/label-ledger.md.
 
 ## CLIENT
-CURRENT DRAFT: #1 (in the app, waiting for the client)
+CURRENT DRAFT: #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
 CLIENT NOTES: 0 of 0 hold (draft #1)
 
 ## LOCKED
@@ -64,3 +64,6 @@ PREFLIGHT-ALL: PASS 242aa65c (showreel-74-download, 35 s)
 23 pass, 0 fail, 4 warn: PACE 2.60 w/s (sentences 2.99 / 4.05 / 4.12 / 3.11 / 3.80), ENDING last word 2.0 s before the end, LOUD -13.9 LUFS / -2.8 dBTP, HARMONY H5 0.022, BULK none, SPREAD 5 %, HUE 265 deg, POP ok, VARIETY 16 %, CALM 4.8 %, MUTE ok, N14 -24 ms. WARN: FLICKER (1.17 / 1.67 / 2.27 / 3.30 s, the viewer in and out), N5 0 high ticks, N4 no 180 px key word, LOOKKIT fractional text.
 EAR AND PACK (report only, printed by the Draft run): -13.9 LUFS, LRA 1.3, true peak -2.8; side -47.7 vs mid -16.5 dBFS (near-mono; S1 MISS by the -45 dB line); 31 confident effects, 0 in a voice gap, and NO voice gap of 250 ms+ found at all: the kit's bed fills the pauses, so S4 reads 0 and S9 "no bed music" is not met (Ref 42 has no bed). FLAGS for the client's ears: 4.63 s widest effect, 7.45 s loudest (+2 dB vs voice, the chip typing start, not a section turn), 12.72 s busiest second (4 effects). PACK-CHECK: 0 meet, 2 miss, 27 not measured.
 GRADE (project thread, Opus, from the 2 fps strip of the preflight preview; the draft MP4 cannot be downloaded in this container): gut 7/10 beside Ref 42 = 9. Clear story, clean edges, every beat has a cause; weak: (1) the hero is small (33 % fill) and the lower 40 % sits empty until the end pill, (2) the last 5 s hold one frame with only the float and drift, (3) no big key word (N4), the viewer's in and out flickers (FLICKER warns). Core: C3 yes (the viewer's own tap), C5 yes, C14 yes (the opened viewer is the before), C6 one form change (badge) only, C16 yes (icon, size, badge, toast). Fix pass if the client says Not yet: card 15-20 % bigger and lower, a big "download" word on the flip, the end hold shortened by about 1 s, the bed ducked in the pauses (S4/S9).
+
+## CLIENT ON DRAFT #1 (13 Dec 00:46 IST): Not yet, "all this for such a basic reel?"
+LESSON (project thread): the three layers judge, they do not design. The reel was built on 73-required's quick-reel scene (one card, one badge) with no art-direction pass, so it passed every gate and still read as a template. The pack and the checks raise the floor; the ceiling needs the Opus art-direction pass (ground rule 10) and a look still beside Ref 42 BEFORE the build. Next step is the client's call (rebuild with art direction, drop, or decide Mon 14).
