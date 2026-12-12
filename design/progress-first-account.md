@@ -11,3 +11,4 @@ One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next
 2026-12-12 08:25 IST | kit | client loved the kit stills and wanted them in new reels; tooling session fixed 4 look-kit defects and made a Kit PL/SC block required (claude/kit-fixes-required, about $2.2) | merge; 68-enterkey re-inlines the fixed kit
 2026-12-12 08:40 IST | web 68-enterkey | owner rulings for draft #2 (sand keyboard, push on Enter, rowEmbed rows, HUE waived as channel lead); client rule "fix and re-introduce, never drop": every switched-off kit piece goes back in | full-size stills (a)-(e), then draft #2
 2026-12-12 08:40 IST | kit | follow-up session_01AYvWRgzku4H3MZC8AhRH9S: ring double outline + writes the re-introduce rule into rules/workflow/skills/critic | merge, report
+2026-12-12 08:55 IST | c3-last-step | Instagram confirms posted Fri 11 Dec (reach 1150), marked at its Instagram time by the post check (run 48923704987); open-items 38 closed | none
