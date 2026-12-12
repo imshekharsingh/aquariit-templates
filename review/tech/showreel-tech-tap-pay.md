@@ -16,6 +16,7 @@ CURRENT DRAFT: #5 (draft run 48865061886, DRAFT: PASS cbadea78, the owner chat's
 - DRAFT #1 (11 Dec 18:03 IST): Good
 - DRAFT #3 (11 Dec 13:23 IST): Not yet: Go back to old colours (with a YES to draft #4 at about $6-8)
 - OWNER CHAT GRADE draft #3 (11 Dec): 66/81, gut 7/10, sent back: fixes 1, 2, 3 stand, plus 5: the card face goes dark brown after about 1 s and sinks into the ground; keep it clearly lighter than the ground in every beat
+- CLIENT 12 Dec 2026 (relayed by the new owner chat in chat): Good to the lighter warm-grey terminal and lighter teal card seen at 4.0 s (frame review/tech/tap-pay-d7/4.0s.jpg).
 ## LOCKED
 - 1. Week plan row Sun 13 (lane 3 everyday tech), weekend test; budget $30 (owner chat brief).
 - 2. Invented bank "Lumen", our own three-arc wave mark, no real network mark, fictional card number; terminal brand-free ("Corner Café" is the invented shop).
@@ -84,7 +85,7 @@ FIX (3 items, motion and timing only, no colour, no restyle):
 3. Caption line swap: the outgoing line stays at full ink until the incoming line's first word, then leaves within 2 frames (no grey dim, no empty frames; now 3.63-3.77 s and every swap); the pill stays. Re-run FLICKER locally on two timing variants (draft 2 failed A-B-A on a late caption exit). -> Motion designer
 Then ONE render; the same critic confirms the final. CRITIC: NOT READY (draft; 3 fixes before the render).
 - 12 Dec (critic d5, hand-off): pre-render list of 3 motion fixes handed to the builder for draft #5 before the one render; LOCKED: 13 of 13 hold.
-- 12 Dec (builder, draft #6 scene = draft #5 + critic d5 fixes 1-3, no colour change): preflight TEXT CLEAR only the ruled items (8a keypad, copy pill motion); COLOUR passes; FLICKER local on 2 timing variants clean outside declared windows. LOCKED: 14 of 14 hold. Waiting for the owner chat's OK before the ONE render.
+- 12 Dec (builder, draft #6 scene = draft #5 + critic d5 fixes 1-3, no colour change): preflight TEXT CLEAR only the ruled items (8a keypad, copy pill motion); COLOUR passes; FLICKER local on 2 timing variants clean outside declared windows. LOCKED: 15 of 15 hold. Waiting for the owner chat's OK before the ONE render.
 
 ## MANDATORY GATE (critic, 12 Dec 2026, on the render-ready scene of claude/tech-tap-pay-render-ready2: stills.mjs, preflight.mjs, the draft #5 gate record, full-size stills at 0.25-1.8 s and 11.1-11.8 s)
 1. Topic: PASS: a card with no battery that pays reads in 1 s (frame 0 shows the card over the "$12.40 / TAP CARD" terminal); not done before on any channel; tech rules scored in the draft rounds (lane 3 everyday tech, invented bank, real-media WARN only).
@@ -111,3 +112,4 @@ PREMIUM: animation 7/10 (the tap travel-and-land, the code rising out of the chi
 - 12 Dec (builder, at the new owner chat's request): OVERLAP WAIVER EXTENSION, for the critic to fold into item 4: TEXT CLEAR 10.75-11.25 s, the terminal keypad '0' at x 394-476, y 1554-1648 (1080), is terminal printing at a new time during the whip (ruling 8a: printing on the object is part of the object; no caption or headline is covered). Ruling text from the owner chat, WAIVED: owner chat 12 Dec 2026. The builder does not write item 4 itself.
 PREFLIGHT-ALL: FAIL REVIEW - item 3 is FAIL: fix the reel (or swap the topic) before it is rendered or called ready (+2 more)
 - 12 Dec (builder, critic re-judge list 1-5): #hl top 131 css (y 262, letters rise to y 252); the caption stays out from the whip start until line 4's first word swaps in (phrase index, no old-line return); the wide subject box bottom is clamped to 715 css so stills.mjs prints "SAFE ZONE: ok", "BAND: clear"; qa.textclear_ok has 10.75-11.25 s (owner chat granted, keypad 0, ruling 8a); locked line 7 now carries the real hexes. preflight-all TEXT CLEAR ok, COLOUR ok, HARMONY ok (local H4 median 0.62). LOCKED 14 of 14 hold.
+- 15. CLIENT D8 (12 Dec 2026, Good, relayed by the owner chat): the lighter warm-grey terminal (#c4bfb4 -> #6a6660) and lighter teal card (#80ddcc -> #41968a) are approved; no more colour changes before the render.
