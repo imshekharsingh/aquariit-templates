@@ -3798,3 +3798,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 12 Dec 2026 - Turns Out popcorn-decoy draft #10 (builder, owner chat session_01YGjqKLTNUhbY28UNdDQEpt; branch claude/c3-popcorn-decoy-d10)
 - Owner's ruling: one person and one tub lit at a time, the spotlight rests on the large tub; Ref 42 one thing travels and lands per beat. scripts/channel3/popcorn-decoy.html: beam crosses the medium onto the large alone, walkers go one at a time, one person lit, PL.arrive ring per landing. Latest alive + look + shotcraft kits inlined (kit-inline), config "look" on; direction card has Kit PL / Kit SC lines.
 - Lesson: a scene built before the kit blocks has no markers; add the begin/end lines, run kit-inline, then use at least one PL piece (here arrive) and name the rest as "not <piece>: reason".
+
+## 12 Dec 2026 - grader, 68-enterkey CLIENT NOTES on draft #4
+- review/web/showreel-68-enterkey.md: CLIENT NOTES 6 of 6 hold (draft #4), the client's six points graded beside Ref 42; it unblocks the review gate for the ONE render. CRITIC: READY is left to an independent critic session.
