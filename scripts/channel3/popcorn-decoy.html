@@ -2261,6 +2261,7 @@ KM.WORLDS.turnsout = { c: { ink: '#0b0d16', dim: '#9aa1b8', acc: '#ffb35a', red:
     // KIT PL (12 Dec, direction card "Kit PL"): the arrival ring on the large tub as each walker lands (one thing travels and lands per beat), saffron on the c3 tokens
     if (typeof PL !== 'undefined' && window.PL_ON) { PL.use('c3', { accent: '#e3ad4b', ground: '#0a1d1e' });
       var wd = document.getElementById('world'), lz = document.getElementById('lz'); if (!lz && wd) { lz = document.createElement('div'); lz.id = 'lz'; lz.style.cssText = 'position:absolute;left:' + (432 - 78) + 'px;top:' + (BASE - 186) + 'px;width:156px;height:186px;border-radius:14px;pointer-events:none;opacity:0'; wd.appendChild(lz); }
+      if (lz && !document.querySelector('[data-pl=ground]')) PL.ground(document.getElementById('vp'), lz, { lift: 1.2, warm: .27 });   // KIT PL ground: the lift follows the lit large tub
       if (lz) [4, 3, 2].forEach(function(i){ PL.arrive(lz, hopT(i, 'b') + WALK, { id: 'large-landing-' + i }); }); }
     S.sting(0);
     c({ t: .06, k: 'swish', d: .3, g: .08, x: 400, r: .3 }); S.land(.55, 400, 0); c({ t: .58, k: 'rustle', d: .2, g: .07, x: 400 });   // the reach and the tub in hand
