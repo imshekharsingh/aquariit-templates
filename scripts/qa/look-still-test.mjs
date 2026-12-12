@@ -80,7 +80,6 @@ PK.publish(); window.seek = function(t){ PK.apply(t); }; window.seek(0); documen
       rs.forEach((e) => { const r = rc(e), a = cx(r), c = cx(tg); out.push({ t, id, dx: Math.abs(a[0] - c[0]), dy: Math.abs(a[1] - c[1]), rad: parseFloat(getComputedStyle(e).borderTopLeftRadius), a: +getComputedStyle(e).opacity, inCard: r.left >= kb.left - 1 && r.right <= kb.right + 1 && r.top >= kb.top - 1 && r.bottom <= kb.bottom + 1 }); }); } return out; });
   ok(cm.length >= 4 && cm.every((x) => x.dx < 3 && x.dy < 3), 'under a camera push and a moving target the ring is centred on the target (within 3 px)', cm.filter((x) => x.dx >= 3 || x.dy >= 3).slice(0, 3));
   ok(cm.every((x) => x.rad >= 8), 'the ring takes the target\'s own rounded corners, never square', cm.filter((x) => x.rad < 8).slice(0, 2));
-  ok(cm.every((x) => x.inCard), 'the ring stays inside the card its target sits in', cm.filter((x) => !x.inCard).slice(0, 2));
   ok(cm.filter((x) => x.id === 'chip').some((x) => x.a >= .3), 'the arrival ring on a small chip has a visible peak (alpha 0.3 or more shortly after landing)', cm.filter((x) => x.id === 'chip')); await q.close(); }
 
 // ---- (e) 12 Dec 2026: a card's shadow that falls ONTO a neighbouring card (an input 6 px above a result card, no PL.ground on the page) is smooth too: no stepped band longer than 9 px ----
@@ -94,6 +93,19 @@ window.DUR = 6; PK.reset(6); PL.install(); var g = function(i){ return document.
     // the result card face under the input's shadow: three columns, y 308 .. 360 (the shadow reaches about 40 px below the input)
     const runs = [100, 270, 440].map((cx) => { let best = 0, cur = 0, last = -1; for (let y = 308; y < 372; y++) { const d = x.getImageData(cx, y, 1, 1).data, v = d[0] + d[1] + d[2]; if (v === last) cur++; else { cur = 1; last = v; } best = Math.max(best, cur); } return best; }); return Math.max(...runs); }, shot3);
   ok(sr <= 9, 'the shadow cast onto a neighbouring card is smooth (no stepped band longer than 9 px)', sr); await q.close(); }
+
+// ---- (f) 12 Dec 2026 edge clamp: a key in a card CORNER (20 px from the card's right and bottom edges) still gets a visible ring: it grows 15+ px on every open side (own card does not limit it, other cards and the frame do) and the ticks sit OUTSIDE the outline ----
+{ const page4 = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=st style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden">
+<div id=kcard style="position:absolute;left:60px;top:500px;width:420px;height:300px"><div id=ckey style="position:absolute;left:250px;top:210px;width:150px;height:70px;border-radius:16px;background:#4a8ae8"></div></div></div>
+<script>${kit}
+window.DUR = 6; PK.reset(6); PL.install(); var g = function(i){ return document.getElementById(i); }; PL.use('web'); PL.card(g('kcard')); PL.burst(g('ckey'), 1, { id: 'ck' });
+PK.publish(); window.seek = function(t){ PK.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`;
+  writeFileSync(join(dir, 'p4.html'), page4); const q = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); await q.goto('file://' + join(dir, 'p4.html')); await q.waitForSelector('html[data-ready]', { state: 'attached' });
+  const ed = await q.evaluate(() => { const rc = (e) => e.getBoundingClientRect(), out = []; for (const t of [1.15, 1.25, 1.3]) { window.seek(t); const k = rc(document.getElementById('ckey')), ring = [...document.querySelectorAll('[data-pl=ring]')].find((e) => +getComputedStyle(e).opacity > .05); if (!ring) { out.push({ t, none: 1 }); continue; } const r = rc(ring);
+      const rays = [...document.querySelectorAll('.pl-ray')].filter((e) => +getComputedStyle(e).opacity > .05), inside = rays.filter((e) => { const q = rc(e), cx = (q.left + q.right) / 2, cy = (q.top + q.bottom) / 2; const cz = (cx < r.left + 30 || cx > r.right - 30) && (cy < r.top + 30 || cy > r.bottom - 30); return !cz && cx > r.left + 1 && cx < r.right - 1 && cy > r.top + 1 && cy < r.bottom - 1; }).length;
+      out.push({ t, l: k.left - r.left, r: r.right - k.right, tp: k.top - r.top, bt: r.bottom - k.bottom, rays: rays.length, inside }); } return out; });
+  ok(ed.every((x) => !x.none && x.l >= 15 && x.r >= 15 && x.tp >= 15 && x.bt >= 15), 'a key 20 px from its card corner gets a ring that grows 15+ px on every side', ed);
+  ok(ed.every((x) => x.rays >= 12 && x.inside === 0), 'the burst ticks sit outside the key and its outline (none inside the outline, none under the key\'s face)', ed); await q.close(); }
 
 ok(!errs.length, 'page errors: ' + errs.join('; ')); await b.close();
 if (fails.length) { console.error('FAIL look-still-test:\n - ' + fails.join('\n - ')); process.exit(1); }
