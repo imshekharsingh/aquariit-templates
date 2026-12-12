@@ -2,7 +2,7 @@
  "name": "showreel-68-enterkey",
  "seek": "scripts/explainer/68-enterkey.html",
  "style": "A search box on a phone: its Enter key says \"return\"; one attribute, enterkeyhint=\"search\", turns it into the search key.",
- "dur": 15.8,
+ "dur": 15.7,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,16 +11,16 @@
  "cover": 1.39,
  "palette": "black",
  "voice": {
-  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this for the next search box you build.",
+  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search. Save this for your next search box.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
   "at": [
    0.2,
-   2.9,
-   5.9,
-   8.9,
-   12.4
+   3.34,
+   6.58,
+   9.7,
+   12.6
   ]
  },
  "qa": {
@@ -45,7 +45,7 @@
     "say": "return"
    },
    "after": {
-    "say": "sends"
+    "say": "search"
    },
    "span": 1.5
   }
@@ -82,43 +82,43 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 15.8,
+  "dur": 15.7,
   "beats": [
    [
     0,
-    7.147759999999998,
+    7.827759999999998,
     "return key"
    ],
    [
-    7.147759999999998,
-    10.89575,
+    7.827759999999998,
+    11.606589999999999,
     "one attribute, one push"
    ],
    [
-    10.89575,
-    15.8,
+    11.606589999999999,
+    15.7,
     "tap sends"
    ]
   ],
   "steps": [
    [
     0,
-    7.147759999999998
+    7.827759999999998
    ],
    [
-    7.147759999999998,
-    15.8
+    7.827759999999998,
+    15.7
    ]
   ],
   "moves": [
    [
-    4.350329999999999,
-    4.750329999999999,
+    4.790329999999998,
+    5.1903299999999986,
     "badge"
    ],
    [
-    7.247759999999998,
-    12.74575,
+    7.9277599999999975,
+    13.456589999999998,
     "attribute card, push on the key, tap, pull, rows (one run, counted as one move)"
    ]
   ]
