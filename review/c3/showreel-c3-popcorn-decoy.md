@@ -148,3 +148,4 @@ Draft #10 (CI run 48928346179, branch claude/c3-popcorn-decoy-d10): DRAFT: PASS 
 5. Lamp hangs under the rail (clear of the headline all reel); tag labels 36 px at 1080; caption pill bottom 1560.
 Stills (full size, simulated voice, 0 / 12.0 / 12.4 / 13.6 / 15.1 / 18.0 / 18.55 s): SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; LOOKKIT WARN remains for the quiet dashed outlines (locked 4 asks for them).
 LOCKED: all hold; 8 (people size): 2.0x is the draft #6 size, the owner chat's heads and legs points need it.
+Draft #11 (CI run 48929953043, branch claude/c3-popcorn-decoy-d10): DRAFT: PASS 8449f330. "draft #11 of showreel-c3-popcorn-decoy is in the app" (push waits for the grade). draft.md 8449f330 to be committed by a session that can fetch run artifacts. STOPPED for the client's Good / Not yet.
