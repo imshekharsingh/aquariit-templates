@@ -2,7 +2,7 @@
  "name": "showreel-68-enterkey",
  "seek": "scripts/explainer/68-enterkey.html",
  "style": "A search box on a phone: its Enter key says \"return\"; one attribute, enterkeyhint=\"search\", turns it into the search key.",
- "dur": 15.7,
+ "dur": 15.5,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,16 +11,16 @@
  "cover": 1.39,
  "palette": "black",
  "voice": {
-  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search. Save this for your next search box.",
+  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, not return. Save this for your next search box.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
   "at": [
    0.2,
-   3.34,
-   6.58,
-   9.7,
-   12.6
+   3.1,
+   6.3,
+   9.3,
+   12.45
   ]
  },
  "qa": {
@@ -82,43 +82,43 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 15.7,
+  "dur": 15.5,
   "beats": [
    [
     0,
-    7.827759999999998,
+    7.5477599999999985,
     "return key"
    ],
    [
-    7.827759999999998,
-    11.606589999999999,
+    7.5477599999999985,
+    11.20659,
     "one attribute, one push"
    ],
    [
-    11.606589999999999,
-    15.7,
+    11.20659,
+    15.5,
     "tap sends"
    ]
   ],
   "steps": [
    [
     0,
-    7.827759999999998
+    7.5477599999999985
    ],
    [
-    7.827759999999998,
-    15.7
+    7.5477599999999985,
+    15.5
    ]
   ],
   "moves": [
    [
-    4.790329999999998,
-    5.1903299999999986,
+    4.550329999999999,
+    4.950329999999999,
     "badge"
    ],
    [
-    7.9277599999999975,
-    13.456589999999998,
+    7.647759999999998,
+    13.05659,
     "attribute card, push on the key, tap, pull, rows (one run, counted as one move)"
    ]
   ]
