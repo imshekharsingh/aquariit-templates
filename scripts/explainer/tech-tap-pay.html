@@ -1565,8 +1565,8 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var cw = cardPt(CARD, CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2); A.chipW = cw;
     A.cams = [
       { t: .05, d: A.tap + .3, x: 270, y: 512, z: 1.04 * ZB, e: SE },
-      { t: A.bat - .25, d: .45, x: 285, y: 650, z: 1.75 * ZB / 1.2, e: IO },             // draft #4 (fix 2): a second framing, a push onto the card on 'battery' for the x-ray (the card framed high, clear of the caption)
-      { t: A.tap - .8, d: .38, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
+      { t: A.bat - .1, d: .35, x: 285, y: 650, z: 1.75 * ZB / 1.2, e: IO },             // draft #4 (fix 2): a second framing, a push onto the card on 'battery' for the x-ray (the card framed high, clear of the caption)
+      { t: A.tap - .72, d: .3, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
       { t: A.field - .3, d: 2.3, x: 266, y: 500, z: 1.07 * ZB, e: IO },                       // push in on the card as the field reaches it
       { t: A.dive, d: A.DD, x: cw.x, y: cw.y - 2 + 70 / 6.4, e: IO, z: 6.4 },                      // the dive to the chip (declared pushThrough)
       { t: A.go, d: .75, x: cw.x + 70, y: 478, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
@@ -1661,7 +1661,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var ef = SE(P(Math.log(z), Math.log(2), Math.log(5))); if (ef > .01) [0, 1].forEach(function(r2){ var gr = g.createLinearGradient(r2 ? 540 : 0, 0, r2 ? 506 : 34, 0);
       gr.addColorStop(0, 'rgba(13,12,11,' + ef + ')'); gr.addColorStop(.35, 'rgba(13,12,11,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
     // the scrim under the headline: in the close views the world sinks into the dark above 300 (no text over the hero)
-    var tsK = Math.max(SE(P(t, A.bat - .25, A.bat - .05)) * (1 - SE(P(t, A.tap - .8, A.tap - .45))), SE(P(t, A.dive, A.dive + .2)) * (1 - SE(P(t, A.go, A.go + .2))));   /* the band fades in 0.20 s as a push starts and out 0.20 s as its pull-out starts (critic d5 fix 1), never switches */ if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
+    var tsK = Math.max(SE(P(t, A.bat - .1, A.bat + .1)) * (1 - SE(P(t, A.tap - .72, A.tap - .42))), SE(P(t, A.dive, A.dive + .2)) * (1 - SE(P(t, A.go, A.go + .2))));   /* the band fades in 0.20 s as a push starts and out 0.20 s as its pull-out starts (critic d5 fix 1), never switches */ if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
     // the scrim under the caption band: the terminal's keypad sinks into the dark below 690 (D6)
     // draft #4 (fix 1): no caption-band scrim; the caption sits on its own solid plate and the picture runs into the lower third
     // the subject box follows the hero (HARMONY H6): card + terminal, then the chip, then the bank
@@ -1676,11 +1676,11 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       $('hsB').innerHTML = letters(HS[prev]); $('hbB').innerHTML = letters(HB[prev]); $('hbB').className = 'hb ' + HC[prev] + (HB[prev].length > 9 ? ' sm' : ''); }
     var nS = $('hsA').children.length;
     LAST.hl.forEach(function(sp, j){ var big = j >= nS, jj = big ? j - nS : j, kj, lt0;
-      if (st === 0 && !inLoop) { var s0 = big ? .25 + .05 * jj : -.3 + .05 * jj; kj = back(P(t, s0, s0 + .32), 1.3); sp.style.opacity = cl(kj * 1.4).toFixed(3); }
+      if (st === 0 && !inLoop) { var s0 = big ? .05 + .02 * jj : -.3 + .03 * jj; kj = back(P(t, s0, s0 + .32), 1.3); sp.style.opacity = cl(kj * 1.4).toFixed(3); }
       else { lt0 = swt + .22 + (big ? .03 * jj : .02 * jj);   /* the new headline rises only after the old one has left (no two headlines, draft #1 grade) */ kj = back(P(t, lt0, lt0 + .36), 1.3); sp.style.opacity = SE(P(t, lt0, lt0 + .3)).toFixed(3); }
       sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)'; });
-    $('hl').style.opacity = (st === 2 ? 1 - SE(P(t, A.go, A.go + .2)) : st === 0 && !inLoop ? 1 - SE(P(t, A.bat - .4, A.bat - .25)) * (1 - SE(P(t, A.tap - .42, A.tap - .27))) : 1).toFixed(3);   /* the whip: "Code." leaves as the pull-out starts and the slot stays empty until "Yes." rises on its word (owner chat, 12 Dec) */
-    var oldOn = !(st === 0 && !inLoop) && outK < 1;
+    $('hl').style.opacity = (st === 2 ? 1 - SE(P(t, A.go, A.go + .2)) : st === 0 && !inLoop ? 1 - SE(P(t, A.bat - .25, A.bat - .1)) * (1 - SE(P(t, A.tap - .42, A.tap - .27))) : 1).toFixed(3);   /* the whip: "Code." leaves as the pull-out starts and the slot stays empty until "Yes." rises on its word (owner chat, 12 Dec) */
+    var oldOn = !(st === 0 && !inLoop) && st !== 3 && outK < 1;   /* after the whip's empty slot only the new headline rises, never the old one back (critic d5b) */
     ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-8 * outK).toFixed(2) + 'px)'; });
     // ---- the live caption: each word rises in at its own spoken onset; the key word lands in its colour ----
     var Wd = V.words, ph = null, nx = 1e9, html = '', i;
