@@ -25,6 +25,8 @@ voice.at 0.2 / 3.36 / 6.82 / 9.84 / 13.7, dur 17.1 s (last word about 1.4 s befo
 ## CLIENT
 CURRENT DRAFT: #1
 OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
+CLIENT NOTES: 0 of 0 hold (draft #1)
+(Written by the owner chat on 12 Dec, not by an independent reviewer: quick reels run without a reviewer by the client's call above; the client has left no notes on draft #1, so 0 of 0 is true. The builder did not write it.)
 
 ## LOCKED
 - the sign-in card on a deep teal ground, terracotta only on the problem, mint only on the fix; the Show button is the hero; type="button" chip above the card.
