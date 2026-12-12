@@ -56,7 +56,6 @@ References used (design/references.md): R42 patterns only (kit PL: card, caption
 
 REVIEWER STILLS: NOT RUN (quick reel, client 12 Dec: no reviewer)
 REVIEWER DRAFT: NOT RUN (quick reel, client 12 Dec: no reviewer)
-PREFLIGHT-ALL: PASS eb96c3ca (showreel-71-buttontype, 29 s)
 
 ## DRAFT #1 (run 48983300415, branch claude/web-quick-reel-71-buttontype): FAIL, nothing uploaded
 PACE only: pauses 1.16 / 1.26 / 1.12 / 1.48 s (limit 1.2 s, one payoff pause up to 1.6 s). Fix for draft #2 (the one retry): voice.at 0.2 / 3.36 / 6.72 / 9.74 / 13.6 (pauses 1.16 / 1.16 / 1.12 / 1.48). Also fixed before the retry: the "Submitting" strip was invisible (kit fx owns opacity), it now shows on both bug taps.
@@ -66,3 +65,6 @@ SCRIPT: TIMED 12 Dec 40 words, 15.4 s of speech, 2.60 w/s overall (draft #2 PACE
 ## DRAFT #2 (run 48984148540, branch claude/web-quick-reel-71-pace): PASS eb96c3ca
 All gates PASS; WARNs explained: FLICKER (one-frame A B A over 4.0 at 0.83 / 3.27 / 5.70 / 12.73 / 14.53 / 15.80 s: the card's 3 px float and the light sweeps on the 30 fps draft; not seen as flicker in the stills; read again on the render's final), N5 (0.00 high ticks a second: the quick reel keeps the kit's ticks on typing and taps only), N4 (key words are 66-80 px at 1080, the kit's hook and pill sizes; a quick reel, no art-director pass), SCRIPT (the TIMED line is above).
 OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
+PREFLIGHT-ALL: PASS 9107ad00 (showreel-71-buttontype, 28 s)
+
+## RENDER #1 (run 48985144301, v1, 12 Dec 20:05-20:07 IST): Output QA all PASS (one FLICKER WARN), OWNERCHECK N14 FAIL: median hit offset -77 ms (rule -60 to +45); N7 PASS 0.57 s; N5 WARN 0.00. The run failed at the owner-check step. The defect the draft could not show (the draft reads +-90 ms jitter, -47 there). Fix: every cue of the scene lands 40 ms later (KM.cue wrapper in the scene), then Draft #3 and the one allowed second render (render #2, named defect: N14 sound offset).
