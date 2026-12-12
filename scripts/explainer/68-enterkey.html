@@ -11,40 +11,42 @@
    not know the box is for search), the attribute chip flies onto the input, the key turns into the blue search key with one burst, one tap sends it and the
    keyboard turns into two result rows. Slate ground, sand light material, terracotta only on the problem, focus blue only on the fix. Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#12151b}
+html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
-#hero{left:30px;top:356px;width:480px;height:303px}
-#hook{left:34px;top:120px;width:472px;font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.02em;color:#efe9de}
+#hero{left:30px;top:308px;width:480px;height:303px}
+#hook{left:34px;top:112px;width:472px;font-weight:800;font-size:40px;line-height:1.02;letter-spacing:-.02em;color:#efe9de}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#c4694f}
-#chip{left:30px;top:236px;width:292px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
+#chip{left:30px;top:188px;width:292px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
 #chip b{font-weight:500;color:#78aaf5}
-#fld{left:30px;top:280px;width:480px;height:60px;z-index:6}
+#fld{left:30px;top:232px;width:480px;height:60px;z-index:6}
 #mag{position:absolute;left:18px;top:15px;width:30px;height:30px}
 #typed{position:absolute;left:62px;top:0;line-height:60px;white-space:pre}
-#caret{position:absolute;top:17px;width:3px;height:26px;border-radius:2px;background:#78aaf5}
+#caret{position:absolute;top:15px;width:4px;height:30px;border-radius:2px;background:#78aaf5}
 #fedge{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:17px;border:2px solid #5d98f0}
-#kb{left:30px;top:356px;width:480px;height:303px}
+#kb{left:30px;top:308px;width:480px;height:303px}
 .key{position:absolute;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
 #ent{position:absolute;left:340px;top:227px;width:128px;height:62px}
 .face{position:absolute;left:0;top:0;width:128px;height:62px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em}
 #entR{background:linear-gradient(180deg,#ecd6b6,#d9bd96);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
 #entS{background:linear-gradient(180deg,#7fb0f7,#4f89e4);color:#0a1424;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)}
 #entS svg{width:22px;height:22px}
-#res{left:30px;top:356px;width:480px;height:236px}
+#res{left:30px;top:308px;width:480px;height:236px}
 .rr{position:absolute;left:14px;right:14px;height:96px}
 .rr i{position:absolute;left:0;top:12px;width:72px;height:72px;border-radius:16px}
 .rr b{position:absolute;left:92px;top:18px;white-space:nowrap}
 .rr small{position:absolute;left:92px;top:54px;white-space:nowrap}
-#qb{left:352px;top:566px;width:32px;height:32px;border-radius:50%;background:#b35f48;color:#1c0f0a;font-weight:800;font-size:20px;line-height:32px;text-align:center}
+#qb{left:352px;top:518px;width:32px;height:32px;border-radius:50%;background:#b35f48;color:#1c0f0a;font-weight:800;font-size:20px;line-height:32px;text-align:center}
+#endcap{left:50px;top:668px;width:440px;padding:12px 0 14px;border-radius:36px;background:#070b11;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
 #tip{left:0;top:0;width:46px;height:46px;border-radius:50%;background:rgba(239,233,222,.20);border:2px solid rgba(239,233,222,.72);opacity:0}
 .q{font-weight:800;font-size:54px;line-height:1;color:#c4694f;font-style:italic}
 </style>
 </head>
 <body>
 <div id="st">
+  <div id="dith" class="a" style="left:0;top:0;width:540px;height:960px;z-index:1;pointer-events:none;background:url(data:image/png;base64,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)"></div>
   <div id="hero" class="a"></div>
   <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>search</span> <span>key</span> <span>still</span></span><span class="ln"><span>say</span> <span class="bad">return?</span></span></div>
   <div id="fld" class="a">
@@ -58,9 +60,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#12151b}
     <div class="rr" style="top:14px"><i style="background:linear-gradient(135deg,#e6cda9,#c9a87c)"></i><b>Red Runner</b><small>$59</small></div>
     <div class="rr" style="top:124px"><i style="background:linear-gradient(135deg,#8fb6f4,#4f7fcb)"></i><b>Red Court</b><small>$64</small></div>
   </div>
-  <div id="kpt" class="a" style="left:414px;top:594px;width:40px;height:40px;border-radius:50%"></div>
+  <div id="kpt" class="a" style="left:414px;top:546px;width:40px;height:40px;border-radius:50%"></div>
   <div id="qb" class="a">?</div>
   <div id="q1" class="a q">?</div><div id="q2" class="a q">?</div>
+  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>the</span> <span>next</span><br><span>search</span> <span>box</span> <span>you</span> <span>build.</span></div>
   <div id="tip" class="a"></div>
 </div>
 <script>
@@ -1639,7 +1642,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
   var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this for the next search box you build.", DUR = 16.5, HOOK_N = 8;
   var TYPED = 'red sneakers', QW = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], SAND = '#e0c6a3', ALERT = '#b35f48', BLUE = '#5d98f0';
-  var st = $('st'), KEYS = [], CH = {}, V, A = {}, T, domDone = false, lastLit = null, BASEC = '#262b35', words = null;
+  var W5 = [], st = $('st'), KEYS = [], CH = {}, V, A = {}, T, domDone = false, lastLit = null, BASEC = '#262b35', words = null;
   // the keyboard: blank keycaps (no letters: a calm hero, nothing for a travelling part to cross), the big Enter key bottom right
   function dom(){ if (domDone) return; domDone = true;
     var kb = $('kb'), g = 7, w = (456 - 9 * g) / 10, h = 62, y0 = 14, x0 = 12, rg = 9;
@@ -1651,11 +1654,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   }
   function text(t){ var f = (t - .12) * 11, n = cl(Math.floor(f) + 1, 0, TYPED.length), s = TYPED.slice(0, n), ty = $('typed');
     if (ty.textContent !== s) ty.textContent = s;
-    var cx = 62 + ty.offsetWidth + 4; $('caret').style.left = cx + 'px'; $('caret').style.opacity = t > A.into ? 0 : (Math.floor(t * 2.4) % 2 ? .15 : .95).toFixed(2);
+    var cx = 62 + ty.offsetWidth + 4; $('caret').style.left = cx + 'px'; $('caret').style.opacity = t > A.into ? 0 : f < TYPED.length + 2 ? 1 : (Math.floor(t * 2.4) % 2 ? .3 : 1); $('caret').style.background = t < A.chip ? SAND : '#78aaf5';
     var ch = f >= 0 && f < TYPED.length ? TYPED.charAt(Math.floor(f)) : '', k = ch && CH[ch] ? CH[ch] : null;
     if (lastLit && lastLit !== k) { lastLit.style.background = BASEC; lastLit.style.transform = ''; lastLit = null; }
     if (k) { var q = 1 - (f - Math.floor(f)); k.style.background = PL.color.mix(BASEC, SAND, .55 * q); k.style.transform = 'translateY(' + (3 * Math.sin(Math.PI * (1 - q))).toFixed(2) + 'px) scale(' + (1 - .06 * Math.sin(Math.PI * (1 - q))).toFixed(3) + ')'; lastLit = k; } }
-  function tip(t){ var best = null, S0 = [330, 505], H = [432, 560], PR = [436, 608], tp = $('tip');
+  function tip(t){ var best = null, S0 = [330, 457], H = [432, 512], PR = [436, 560], tp = $('tip');
     A.taps.forEach(function(e){ var p = t - e.t; if (p < -.45 || p > .7) return; var x, y, s = 1, o = cl((p + .45) / .15) * (1 - cl((p - .5) / .2));
       if (e.kind === 'h') { if (p < 0) { var k = E.inOut3(P(p, -.45, 0)); x = mixv(S0[0], H[0], k); y = mixv(S0[1], H[1], k); } else if (p < .25) { x = H[0] + Math.sin(p * 44) * 5 * (1 - p / .25); y = H[1]; } else { var k2 = E.inOut3(P(p, .25, .7)); x = mixv(H[0], S0[0], k2); y = mixv(H[1], S0[1], k2); } }
       else { if (p < -.05) { var k3 = E.inOut3(P(p, -.45, -.05)); x = mixv(S0[0], PR[0], k3); y = mixv(S0[1], PR[1], k3); } else if (p < .1) { x = PR[0]; y = PR[1]; s = mixv(1, .8, E.out3(P(p, -.05, .02))); } else { x = PR[0]; y = PR[1] - 30 * E.inOut3(P(p, .1, .45)); o = cl((p + .45) / .15) * (1 - cl((p - .2) / .25)); } }
@@ -1666,33 +1669,34 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.reset(DUR); PK.reset(DUR); PL.install();
     A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.badge = at('search', 2, S[1] + 2.2) + .05; A.chip = at('input', 1, S[2] + 2) + .02;
     A.morph = at('search', 4, S[3] + 1.2); A.tap = at('tap', 1, S[3] + 2.2); A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;
-    A.taps = [{ t: .5, kind: 'h' }, { t: 1.62, kind: 'h' }, { t: A.tap, kind: 'p' }];
-    A.into = A.tap + .5;
+    A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
+    A.into = A.tap + .5; window.SCENE_A_OUT = function(){ return { into: A.into, tap: A.tap }; };
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);   // the cover: the hook complete, the thumb at the key
     T = PL.use('web', { ground: '#12161d', accent: BLUE, text: '#efe9de' });
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
-    PL.ground(st, hero, { warm: .12 });
+    // no PL.ground: its blue lift under the finish grade drew a dark disc with rings (the grade lifts grey material only); the hero is lit by its own warm shadow
     [kb, fld, chip, res].forEach(function(c){ PL.card(c); }); res.style.background = '#222732';
-    kb.style.boxShadow = kb.style.boxShadow + ', 0 0 90px 8px rgba(224,198,163,.09)';   // the warm light of the hero (leaves with the keyboard)
+    kb.style.boxShadow = kb.style.boxShadow + ', 0 0 56px 0 rgba(224,198,163,.05)';   // the warm light of the hero (leaves with the keyboard)
     BASEC = PL.color.dL('#1b2029', 10); KEYS.forEach(function(k){ k.style.background = BASEC; });
-    PL.type(hook, 'display', { size: 88 }); PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
+    PL.type(hook, 'display', { size: 80 }); PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
     PL.type($('qb'), 'label', { size: 40 }); $('qb').style.color = '#1c0f0a'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
     [].forEach.call(res.querySelectorAll('b'), function(b){ PL.type(b, 'label', { size: 44 }); }); [].forEach.call(res.querySelectorAll('small'), function(b){ PL.type(b, 'label', { size: 40, dim: true }); });
     $('hook').style.color = '#efe9de'; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = '#c4694f'; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = '#78aaf5'; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
-    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
-    cw[cw.length - 1].e = DUR + 1;
-    PL.captions(st, cw, { keys: [{ i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }, { i: idx('build', 1), at: cw[idx('build', 1)] ? cw[idx('build', 1)].s : A.last + 2 }].filter(function(k){ return k.i >= 0; }) });
+    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
+    var n5 = cw.length - 9; W5 = cw.slice(n5); cw = cw.slice(0, n5);   // line 5 is one two-line end pill that holds to the last frame
+    PL.type($('endcap'), 'caption', { size: 60 });
+    PL.captions(st, cw, { keys: [{ i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
     // hook: word by word, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), gone = function(t){ return E.inOut3(P(t, A.leave, A.leave + .35)); };
     PK.fx(hook, function(t){ var g = gone(t); return { ty: -22 * g, o: 1 - g }; });
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 14, o: q }; }); })(spans[i], i);
     // the hero: one quiet halo, the keyboard breathes light
-    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + .8, to: DUR });
+    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + .9, to: DUR });
     // the bug: the thumb comes to the key twice and stops ("?"), ring on the key in the problem colour
-    var qs = [$('q1'), $('q2')]; qs.forEach(function(q, k){ var t0 = A.taps[k].t + .3; q.style.left = (k ? 336 : 386) + 'px'; q.style.top = (k ? 506 : 498) + 'px';
+    var qs = [$('q1'), $('q2')]; qs.forEach(function(q, k){ var t0 = A.bug[k] + .05; q.style.left = (k ? 336 : 386) + 'px'; q.style.top = (k ? 458 : 450) + 'px';
       PK.fx(q, function(t){ var a = E.back(P(t, t0, t0 + .3), 1.8), b = 1 - E.inOut3(P(t, t0 + .75, t0 + 1.05)); return { o: a * b, s: mixv(.5, 1, a), ty: -14 * E.out3(P(t, t0, t0 + 1)) }; }); });
-    PL.arrive($('kpt'), A.taps[0].t + .3, { id: 'bug1', color: ALERT }); PL.arrive($('kpt'), A.taps[1].t + .3, { id: 'bug2', color: ALERT });
+    PL.arrive($('kpt'), A.bug[0], { id: 'bug1', color: ALERT }); PL.arrive($('kpt'), A.bug[1], { id: 'bug2', color: ALERT });
     // L2: the box is for search: the field lights, the "?" badge flies from its magnifier to the key and lands with a ring in the problem colour, the key shakes
     PL.arrive($('mag'), A.box, { id: 'box', color: SAND });
     PL.travel($('qb'), { from: $('mag'), land: A.badge, d: .4, slot: true, id: 'badge', color: ALERT });
@@ -1707,18 +1711,20 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.burst($('kpt'), A.morph + .05, { id: 'search-key', r: 62 });
     PL.arrive($('kpt'), A.tap, { id: 'tap' });
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
-    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .32)); return k > 0 ? { o: 1 - k, ty: 26 * k } : null; });
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .18, A.into + .62)); return { o: q, ty: (1 - q) * 34 }; });
+    PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .3)); return k > 0 ? { o: 1 - k, ty: 70 * k } : null; });
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .34, A.into + .78)); return { o: q, ty: (1 - q) * 34 }; });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
     for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .08, p: c % 5 });
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3, p: -.3 }); KM.cue({ t: A.taps[0].t, k: 'blip', g: .14, p: -2 }); KM.cue({ t: A.taps[1].t, k: 'blip', g: .14, p: -2 });
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .14, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .14, p: -2 });
     KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .3, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .2, p: -3 });
     KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .3, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .24, p: 2 });
     KM.cue({ t: A.morph + .05, k: 'hit', g: .4, p: 2 }); KM.cue({ t: A.tap, k: 'pop', g: .26, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .34, p: .5 }); KM.cue({ t: A.into + .5, k: 'resolve', g: .38, x: 255, r: .3, notes: [57, 64, 69, 76] });
     PK.publish();
   }
-  function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); tip(t); PK.apply(t); }
+  function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = W5[0].s - .12;
+    el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 8 ? '#78aaf5' : '#efe9de') : '#8d929c'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+  function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); tip(t); endcap(t); PK.apply(t); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { build(v.words); } };
   var go = function(){ build(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; };
