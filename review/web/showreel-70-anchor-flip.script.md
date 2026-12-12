@@ -76,3 +76,6 @@ First 10 s windows (REAL line lengths, pauses 0.8 s, onsets inside a line ESTIMA
 - L3 6.25-9.37 ("anchor" about 7.25, "glued" about 9.05)
 - true silence 9.37-10.00; the 10 s cut sits at 10.00. voice.at = [0.00, 2.85, 6.25] (ESTIMATE for L2 end).
 No SCRIPT: TIMED line yet (the example has no render).
+
+## RE-TIMED L2 (12 Dec, Voice check run 48966638353, real voice)
+L1 2.02 s, L2 "It ignores its card, so the edge cuts it." 2.76 s (every word conf >= 0.92), L3 3.12 s (all key words conf >= 0.91; "tooltip" still heard as "tool tip", conf 0.39-0.45, say.json check open). With voice.at [0.00, 2.85, 6.25]: L2 ends 5.61, pause to L3 0.64 s, L3 ends 9.37, true silence 0.63 s to the 10.00 cut. Line lengths are measured; onsets of single words inside the lines are still the estimates above. SCRIPT: TIMED (first 10 s, example only; no full-reel timing, no render).
