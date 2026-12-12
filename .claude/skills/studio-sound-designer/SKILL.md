@@ -49,3 +49,6 @@ Reason: the 11 Dec ring reel (66-focus) ran +9.3 dB hits over the bed on all 11 
 ## Changelog
 - 12 Dec 2026: N14 ceiling and draft FAIL added (above).- v1 10 Dec 2026: first version, from premium-standard Sound and Sound detail, direction Lab line (c)-(d) and the 10 Dec masked-word lesson.
 - 11 Dec 2026 (studio daily): N14's level now reads only the hits matched to the cue file's effect cues (ref-lab.py `effect_level`, LEVEL line); the all-hits figure that voice syllables dominated is report only. Read the LEVEL line before changing any cue for N14; cut only the loud impacts.
+
+## Ear check (12 Dec 2026)
+Run the studio-ear skill (`python3 scripts/qa/ear.py <draft.mp4> --words ... --events ...`) on every draft: it reads protected-window masking, cue lead/lag, mono fold-down and flags 3-4 moments for the client's ears. It cannot hear; report-only until Mon 21 Dec.
