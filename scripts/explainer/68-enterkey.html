@@ -14,57 +14,63 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
-#hero{left:30px;top:308px;width:480px;height:303px}
-#hook{left:34px;top:112px;width:472px;font-weight:800;font-size:40px;line-height:1.02;letter-spacing:-.02em;color:#efe9de}
+#hero{left:30px;top:322px;width:480px;height:382px}
+#hook{left:34px;top:122px;width:472px;font-weight:800;font-size:40px;line-height:1.02;letter-spacing:-.02em;color:#efe9de}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#c4694f}
-#chip{left:30px;top:188px;width:292px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
+#chip{left:30px;top:212px;width:292px;height:36px;display:flex;align-items:center;padding:0 14px;white-space:nowrap}
 #chip b{font-weight:500;color:#78aaf5}
-#fld{left:30px;top:232px;width:480px;height:60px;z-index:6}
+#fld{left:30px;top:256px;width:480px;height:60px;z-index:6}
 #mag{position:absolute;left:18px;top:15px;width:30px;height:30px}
 #typed{position:absolute;left:62px;top:0;line-height:60px;white-space:pre}
 #caret{position:absolute;top:15px;width:4px;height:30px;border-radius:2px;background:#78aaf5}
 #fedge{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:17px;border:2px solid #5d98f0}
-#kb{left:30px;top:308px;width:480px;height:303px}
+#kb{left:30px;top:322px;width:480px;height:382px}
+.key.lg{font-style:normal;display:flex;align-items:center;justify-content:center;color:#a3a8b2;font-weight:500;text-transform:lowercase}
 .key{position:absolute;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
-#ent{position:absolute;left:340px;top:227px;width:128px;height:62px}
-.face{position:absolute;left:0;top:0;width:128px;height:62px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em}
-#entR{background:linear-gradient(180deg,#ecd6b6,#d9bd96);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
+#ent{position:absolute;left:340px;top:287px;width:128px;height:81px;border-radius:11px}
+.face{position:absolute;left:0;top:0;width:128px;height:81px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em}
+#entR{background:linear-gradient(180deg,#dcb887,#c49a62);color:#2a2118;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 rgba(0,0,0,.35)}
 #entS{background:linear-gradient(180deg,#7fb0f7,#4f89e4);color:#0a1424;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.35)}
 #entS svg{width:22px;height:22px}
-#res{left:30px;top:308px;width:480px;height:236px}
-.rr{position:absolute;left:14px;right:14px;height:96px}
-.rr i{position:absolute;left:0;top:12px;width:72px;height:72px;border-radius:16px}
-.rr b{position:absolute;left:92px;top:18px;white-space:nowrap}
-.rr small{position:absolute;left:92px;top:54px;white-space:nowrap}
-#qb{left:352px;top:518px;width:32px;height:32px;border-radius:50%;background:#b35f48;color:#1c0f0a;font-weight:800;font-size:20px;line-height:32px;text-align:center}
-#endcap{left:50px;top:668px;width:440px;padding:12px 0 14px;border-radius:36px;background:#070b11;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
-#tip{left:0;top:0;width:46px;height:46px;border-radius:50%;background:rgba(239,233,222,.20);border:2px solid rgba(239,233,222,.72);opacity:0}
-.q{font-weight:800;font-size:54px;line-height:1;color:#c4694f;font-style:italic}
+#res{left:30px;top:322px;width:480px;height:382px;overflow:hidden}
+.slot{position:absolute;left:14px;right:14px;height:166px;border-radius:18px;background:#141820}
+.rr{position:absolute;left:14px;right:14px;height:166px;border-radius:18px;background:#2a2f3a}
+.rr i{position:absolute;left:26px;top:28px;width:112px;height:112px;border-radius:24px;overflow:hidden}
+.rr i svg{position:absolute;left:17px;top:22px;width:78px;height:47px}
+.rr b{position:absolute;left:168px;top:42px;white-space:nowrap}
+.rr small{position:absolute;left:168px;top:98px;white-space:nowrap}
+#qb{left:376px;top:615px;width:26px;height:26px;border-radius:50%;background:#b35f48;color:#1c0f0a;font-weight:800;font-size:16px;line-height:26px;text-align:center}
+#endcap{left:50px;top:723px;width:440px;padding:6px 0 6px;border-radius:36px;background:#070b11;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
+#tip{left:0;top:0;width:46px;height:46px;border-radius:50%;background:rgba(28,26,30,.22);border:2px solid rgba(28,26,30,.7);opacity:0}
+.q{display:none;font-weight:800;font-size:54px;line-height:1;color:#c4694f;font-style:italic}
 </style>
 </head>
 <body>
 <div id="st">
-  <div id="dith" class="a" style="left:0;top:0;width:540px;height:960px;z-index:1;pointer-events:none;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGF0lEQVR4nK2a0ZIjOwhD3T39/7/s+7DjXKIcCbK1rppKx8YgMAgnk2vv/bN+x3Vda6219t5vz3XNzdE4cqqb3p+5ul5xVFyd/arT2T7PDxlKjrngOMfIARpVh8NBMjUoUx+qzKOgyQiBSqfh9jv5iZ4zX51NGaY63P5rrfWTUurbYCQHJk7S+6mdVMKkf621bpe6e+83xXpi5FCdOyCcLOmuwF2Q1Dk6ICodCtR1XesmZR34KkMgdC1lRlcSClixqrPVZuKFl8611o8qUCDdKwGhYCQ5CkhKbZJNcpZ81y8HuA0dodEJkKzKTMis4wS1N+WAN7m994+L3LcGoiHT4xPJ0khEne4R5Mda608bJAfP+9ReJr2WRtfvnazLpK57OR0fbbAKuVOj5+RUypZpq3LY6l5XLuq07rnPg70oQEtxkdeMcS116lx9TWXa3Q1ch1trrcexu1PsIlnfO3DpLkB6da7qcC1uUpZvvq7fNujaiEsxnZucQiJCx+xqK3UJ2tMF4lGHJxunpJMyI90nOr6pz4lfuha6lnQB54CWRHWAANa6UxkCp04lTG5oIFyAFceLBFNtKYlNwH+0m2HKT8iyrrtDUF+OXP3be//5MEQ9PjlX5yiyiRecHgWcusGEL3Td3WOu/fuN0KTu6AT/5lJDJaHrSd7h0mdaUx13SiEC7/pwBUr9XwedZAU65Qg9YcWg+jWrbqfQvXen53q5A6TgqRMo+LqmGBLr11d9flJqOWcJtAbD9X0X1BSsVAKp1dZ5VwpvHEDOdbXmatkR4LftzKU9lW3XqdTO3vuTAzTdtAU65888sbc6r1mmc06v2k58RfVONj44QAGk+qrruqapnFpjAqp6U5k5P8ifo+chkA6wc1od0efuXkCnmvijS3Fq1Vj/V/lStHOmY/HzqiybAuP4xemcYCXMGogqbz8OO6JRsO5EHNi0xzmQ5lOXIrxq/+mAkEJSOgHuZB0Jq76Js7ovOX9d8o2Qc1IBud5b61f3kW4NAjlBMl3gU7mq/LXkO8EEesK8VUcin7pOHSbV8OTu4ThFcd50ytTPU51TzyVdpMc5SQ7WOZ1P9e8y7JUBarg75cmpufkuO9SZCTaXFU5HnXsqsNS2iFW/6cV0YvRM+okUU5fpRs3Ij3+MEBtTPSUS67Ln6Jg45E4+ZVZ9VUxa7q+rsNtAqapgKWMcKKeD5ChLqDN0GaJ73rCvwgFJSQrEN/U34Rfdl7LF1TbJ07P9TpD6KskqeNqTAkJOO+buWlvKLpLZe///32HXW795r6Amfdh1g8T00wwgf1TPPWkpdUMiRhrO8W5QILXeq6xz2t1fzjz+Rkj7twNMsgSUdLjWNyHRlE1UeorxbW0JCbqIJUL6VyTngkP7nKzT77C/vhPUhTSc4w5QWnOB6Bx2dwBHnM7u4xyYGEigddSarPYm3EGYJsHXvTTiVTj1TzKiYNR5Wp+ye8dD3XABsx+GFFwF4U5HnXTgp0TrDidxTxecj8Bu+JXYFFAqF9VHAXH3Cgrc9CD02ek5Mo8uqMMuIKnP0l5teQ446SGnU9alw9Cyupb8ULJjTRrpBFNppXaputVpdzjujlBH3fOogDvprm5TN3CgnE7SfU6va3WJLGkOfyLjNlMrUofIYJchKtfZ0r1ajpMDOOP1abBrY1Q/asRlTxopixyWg7diqnPJH9V104KC0ecaaQ0MOVDB1ffT/p9KgEiSDqvuq2tPBelYuKs9dVyD5vq4yiW7iYB1jWxTue1d/j2uDqUo6omo4eQUga62ktNEyC4TCbvOrwWfBtXglFQm9a7gCSA5SjrUZuoopPeMj98H1GimtKdTq8o1M4hHXN0qZ5AON586S7X18nXDV2IUlGlNq7HJfgVW936zh2x3ezEDSBmRXcoAAqN76HToRNWuKwHC23HBXReTg/W1a5HqtBp3rO2IbFLLRJCEQ+2+vhTt2k0qkdSGOjJKQUt3hW5Og0m611qfvw9QMtKh7U8N6mlO+nR9pv0km064a8dV/p4IppRPl6H63qVomtO/Kqv7iPT0IMmP+I8RGtpnac4xOHWPai/tc4FSzOkwafwHquMj4LFaDusAAAAASUVORK5CYII=)"></div>
-  <div id="hero" class="a"></div>
   <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>search</span> <span>key</span> <span>still</span></span><span class="ln"><span>say</span> <span class="bad">return?</span></span></div>
+  <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
+  <div id="hero" class="a"></div>
   <div id="fld" class="a">
     <svg id="mag" viewBox="0 0 30 30"><circle cx="13" cy="13" r="8.5" fill="none" stroke="#efe9de" stroke-width="3"/><path d="M19.5 19.5 26 26" stroke="#efe9de" stroke-width="3.2" stroke-linecap="round"/></svg>
     <span id="typed"></span><i id="caret"></i><i id="fedge"></i>
   </div>
   <div id="csrc" class="a" style="left:255px;top:4px;width:30px;height:12px"></div>
+  <div id="fsrc" class="a" style="left:474px;top:264px;width:14px;height:14px"></div>
   <div id="chip" class="a">enterkeyhint=<b>"search"</b></div>
   <div id="kb" class="a"><div id="ent"><div id="entR" class="face">return</div><div id="entS" class="face"><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="8" fill="none" stroke="#0a1424" stroke-width="3.4"/><path d="M19.5 19.5 26 26" stroke="#0a1424" stroke-width="3.6" stroke-linecap="round"/></svg>search</div></div></div>
   <div id="res" class="a">
-    <div class="rr" style="top:14px"><i style="background:linear-gradient(135deg,#e6cda9,#c9a87c)"></i><b>Red Runner</b><small>$59</small></div>
-    <div class="rr" style="top:124px"><i style="background:linear-gradient(135deg,#8fb6f4,#4f7fcb)"></i><b>Red Court</b><small>$64</small></div>
+    <i class="slot" style="top:14px"></i><i class="slot" style="top:194px"></i>
+    <div class="rr" style="top:14px"><i style="background:linear-gradient(135deg,#e6cda9,#c9a87c)"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M5 43 L8 19 Q10 10 20 10 L34 10 Q40 24 50 27 L66 30 Q88 33 95 43 Z" fill="#f6ecdb" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M4 43 H96 Q99 43 99 47 V50 Q99 55 93 55 H9 Q3 55 3 50 V47 Q3 43 4 43 Z" fill="#b98f5e" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M37 22 L43 29 M44 25 L50 32 M51 28 L57 34" stroke="#2a2118" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></i><b>Red Runner</b><small>$59</small></div>
+    <div class="rr" style="top:194px"><i style="background:linear-gradient(135deg,#8fb6f4,#4f7fcb)"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M5 43 L8 19 Q10 10 20 10 L34 10 Q40 24 50 27 L66 30 Q88 33 95 43 Z" fill="#e9f1fd" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M4 43 H96 Q99 43 99 47 V50 Q99 55 93 55 H9 Q3 55 3 50 V47 Q3 43 4 43 Z" fill="#2f5fae" stroke="#2a2118" stroke-width="1.25" stroke-linejoin="round"/><path d="M37 22 L43 29 M44 25 L50 32 M51 28 L57 34" stroke="#2a2118" stroke-width="1.25" stroke-linecap="round" fill="none"/></svg></i><b>Red Court</b><small>$64</small></div>
   </div>
-  <div id="kpt" class="a" style="left:414px;top:546px;width:40px;height:40px;border-radius:50%"></div>
+  <div id="kpt" class="a" style="left:414px;top:629px;width:40px;height:40px;border-radius:50%"></div>
   <div id="qb" class="a">?</div>
   <div id="q1" class="a q">?</div><div id="q2" class="a q">?</div>
-  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>the</span> <span>next</span><br><span>search</span> <span>box</span> <span>you</span> <span>build.</span></div>
   <div id="tip" class="a"></div>
+  </div>
+  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>the</span> <span>next</span><br><span>search</span> <span>box</span> <span>you</span> <span>build.</span></div>
 </div>
 <script>
 (function(){
@@ -1367,7 +1373,7 @@ var PL = (function(){
   var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var IN2 = function(k){ return k * k; }, OUT2 = function(k){ return 1 - (1 - k) * (1 - k); }, IO = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var FPS = 30, HOLD = 1.2;   // a reaction starts within 2 frames; no hold over 1.2 s outside the end card (R42-5)
-  var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], BURSTS = 0, installed = false, made = 0;
+  var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], RWIN = [], RINGS = [], BURSTS = 0, installed = false, made = 0;
   var CH = {   // channel tokens: each channel keeps its own palette (design/rules-web.md, rules-tech.md, rules-c3.md); a reel overrides any of them in PL.use
     web: { ground: '#0e1016', accent: '#5ff2b0', text: '#efece6', font: "'Sora','Plus Jakarta Sans',system-ui,sans-serif", mono: "'DM Mono',ui-monospace,monospace" },
     tech: { ground: '#0b0e13', accent: '#f0a65a', text: '#efece6', font: "'Plus Jakarta Sans','Inter',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" },
@@ -1422,7 +1428,8 @@ var PL = (function(){
   function card(e, o){ need(); o = o || {}; css(); var body = o.body || T.body, r = Math.max(32, Math.min(36, o.r || 34)), top = dL(body, 10), bot = dL(body, 4), w = Math.max(1 / dpr(), snap(2 * U()));
     if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
     e.classList.add('pl-card'); e.style.background = body; e.style.borderRadius = px(r); e.style.border = '0'; e.style.outline = '0';
-    e.style.boxShadow = '0 ' + px(18) + ' ' + px(40) + ' rgba(0,0,0,.30)';   // soft drop shadow only: no inset, no second ring, no neon
+    e.style.boxShadow = '0 ' + px(16) + ' ' + px(40) + ' rgba(0,0,0,.22)';   // ONE soft drop shadow (single blur, low alpha: fixed 12 Dec 2026, the stacked-looking .30 banded on a dark ground); no inset, no second ring, no neon. PL.ground adds the dither that keeps it smooth
+    if (o.dither !== false && e.offsetParent && e.offsetParent !== document.documentElement) dither(e.offsetParent);   // 12 Dec 2026: the fixed grain tile goes over the card's host even with no PL.ground on the page, so the shadow that lands on a neighbouring card is dithered, not stepped
     var edge = mk('div', e, { 'data-pl': 'edge', class: 'pl-edge' }, true);
     edge.style.borderRadius = 'inherit'; edge.style.padding = w + 'px'; edge.style.background = 'linear-gradient(180deg,' + top + ' 0%,' + mixC(top, bot, .55) + ' 22%,' + bot + ' 100%)';
     return { edge: edge, top: top, bot: bot }; }
@@ -1432,11 +1439,24 @@ var PL = (function(){
     var n = mk('div', host, { 'data-pl': 'ground' }, true), lg = lab(T.ground)[0], k20 = Math.max(1.15, Math.min(1.25, o.lift || 1.2)), lift = dL(T.ground, Math.max(lg * (k20 - 1), o.minL == null ? 7 : o.minL)), warm = mixC(lift, T.accent, Math.max(.25, Math.min(.30, o.warm == null ? .27 : o.warm)));
     n.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:-2;pointer-events:none;background:' + T.ground;
     GROUNDS.push({ n: n, host: host, hero: hero, lift: lift, warm: warm, r: Math.max(.45, Math.min(.55, o.r || .5)), breathe: o.breathe !== false, peak: o.peak == null ? 1 : o.peak, base: rect(hero.nodeType ? hero : host) });
+    if (o.dither !== false) dither(host);
     apply(0); return n; }
+  // 12 Dec 2026 fix: the lift is a SMOOTH radial falloff sampled at 28 stops (smoothstep, no stepped 24 / 52 / 80 % stops), neutral-to-warm, never darker than the ground,
+  // plus a fixed 1-2 level dither (the grain tile below, laid over the frame once) so the 8-bit steps that the finish grade stretches into rings and a hatch cannot show.
+  function smooth(k){ k = cl(k); return k * k * (3 - 2 * k); }
+  function groundGradient(g, R, x, y){ var N = 28, st = [], top = g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm;
+    for (var i = 0; i <= N; i++){ var r = i / N, a = smooth(r / .5), b = smooth((r - .22) / .78), c = mixC(mixC(top, g.lift, a), T.ground, b); st.push(c + ' ' + (r * 100).toFixed(1) + '%'); }
+    return 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + st.join(',') + ')'; }
   function groundAt(g, t){ var h = g.hero, hr, hh = rect(g.host);
     if (h && h.nodeType) hr = rect(h); else if (h) hr = { x: hh.x + h.x * hh.w, y: hh.y + h.y * hh.h, w: 0, h: 0 }; else hr = { x: hh.x + hh.w / 2, y: hh.y + hh.h / 2, w: 0, h: 0 };
     var x = (hr.x + hr.w / 2 - hh.x) * unit(g.host), y = (hr.y + hr.h / 2 - hh.y) * unit(g.host), R = g.r * frameW() * (g.breathe ? 1 + .025 * Math.sin(t * 2 * Math.PI / 3.6) : 1);
-    g.n.style.background = 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + (g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm) + ' 0%,' + mixC(g.warm, g.lift, .55) + ' 24%,' + g.lift + ' 52%,' + mixC(g.lift, T.ground, .6) + ' 80%,' + T.ground + ' 100%)'; }
+    g.n.style.background = groundGradient(g, R, x, y); }
+  var GRAIN = null;   // a 128 px tile of fixed noise (a linear congruential sequence: no Math.random), white at alpha 0-3 of 255: 0-2.8 levels of dither (the grade's tone curve stretches one level to about two, so less does not hide a step)
+  function grainURL(){ if (GRAIN) return GRAIN; var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d'), im = g.createImageData(128, 128), s = 1234567, i;
+    for (i = 0; i < 128 * 128; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = 255; im.data[i * 4 + 3] = Math.round((s >>> 24) / 255 * 3); }
+    g.putImageData(im, 0, 0); GRAIN = c.toDataURL('image/png'); return GRAIN; }
+  function dither(host){ if (host.querySelector(':scope > [data-pl=grain]')) return null; var n = mk('div', host, { 'data-pl': 'grain' });
+    n.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:40;pointer-events:none;background:url(' + grainURL() + ');background-size:' + (128 / dpr()).toFixed(3) + 'px'; return n; }
 
   // ---------- type scale: display, label, code, caption ----------
   var SCALE = { display: { px: 120, w: 800, mono: false, ls: '-.02em', lh: 1.04 }, label: { px: 34, w: 500, mono: false, ls: '0', lh: 1.2 },
@@ -1480,27 +1500,54 @@ var PL = (function(){
   // a point of `of` (element centre, or { x, y } client px) in the local css px of host
   function centre(host, of){ var a = rect(host), u = unit(host), p = of && of.nodeType ? (function(){ var b = rect(of); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; })() : of; return { x: (p.x - a.x) * u, y: (p.y - a.y) * u }; }
   function ringBox(host, target, o){ var p = centre(host, target), u = unit(host), w, h, rad;
-    if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); rad = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0; if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }
+    if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); var rs = getComputedStyle(target).borderTopLeftRadius; rad = /%/.test(rs) ? parseFloat(rs) / 100 * Math.min(w, h) : (parseFloat(rs) || 0); if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }   // the ring takes the target's own corner radius (a key-shaped ring, never square corners)
     else { w = h = 2 * (o && o.r || 28 * U() * 2); rad = '50%'; } return { p: p, w: w, h: h, rad: rad }; }
-  function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringBox(host, target, o), col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U()));
-    isolate(host);
-    var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
-    var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> 2.0x in 0.30 s power2.out, alpha .55 -> 0
-    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) return { o: 0 }; var k = OUT2(p); return { s: mix(1, o.to || 2, k), o: a0 * (1 - k) }; });
-    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
+  // 12 Dec 2026 fix: a ring grows to the target plus a small margin (never a flat 2.0x: on a big target that wrapped a whole keyboard past both frame edges) and always stays inside the frame.
+  // ringScale(box { cx, cy, w, h }, frame { x0, y0, x1, y1 } (same space as the box), want, margin) -> the largest scale <= want with the grown box 1 px inside the frame and at most `margin` past the target
+  function ringScale(b, f, want, margin){ var m = Math.max(b.w, b.h) || 1, s = Math.min(want || 2, 1 + 2 * margin / m);
+    s = Math.min(s, 2 * Math.min(b.cx - f.x0 - 1, f.x1 - 1 - b.cx) / (b.w || 1), 2 * Math.min(b.cy - f.y0 - 1, f.y1 - 1 - b.cy) / (b.h || 1)); return Math.max(1, s); }
+  function frameIn(host){ var a = rect(host), u = unit(host); return { x0: -a.x * u, y0: -a.y * u, x1: (frameW() - a.x) * u, y1: (frameH() - a.y) * u }; }
+  // the box itself is held inside the frame too (a target wider than the frame is cut back to it); sc is the grown scale for this ring
+  function ringFit(host, B, want, margin, target){ var f = frameIn(host), c = target && target.nodeType && target.parentElement ? target.parentElement.closest('.pl-card') : null;
+    if (c && host.contains(c)) { var cr = rect(c), a = rect(host), uu = unit(host); f = { x0: Math.max(f.x0, (cr.x - a.x) * uu + 1), y0: Math.max(f.y0, (cr.y - a.y) * uu + 1), x1: Math.min(f.x1, (cr.x + cr.w - a.x) * uu - 1), y1: Math.min(f.y1, (cr.y + cr.h - a.y) * uu - 1) }; }   // a ring on a part inside a card stays inside that card
+    var x0 = Math.max(B.p.x - B.w / 2, f.x0 + 1), x1 = Math.min(B.p.x + B.w / 2, f.x1 - 1), y0 = Math.max(B.p.y - B.h / 2, f.y0 + 1), y1 = Math.min(B.p.y + B.h / 2, f.y1 - 1);
+    B.p = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; B.w = Math.max(2, x1 - x0); B.h = Math.max(2, y1 - y0); B.rmax = Math.min(B.p.x - f.x0, f.x1 - B.p.x, B.p.y - f.y0, f.y1 - B.p.y); B.sc = ringScale({ cx: B.p.x, cy: B.p.y, w: B.w, h: B.h }, f, want, margin == null ? 100 * U() * unit(host) : margin); return B; }
+  // 12 Dec 2026 (ring follow-up): a ring never crosses into a neighbouring card. The cards in the host (and its children) other than the target are the obstacles: the grown ring box is shrunk until it
+  // clears them by 2 px (never below 1.0x: a target that touches a card keeps its own outline), and the tick-ray radius stops at the nearest card. The ring is never drawn behind another element's face.
+  function neighbours(host, target){ var seen = [], out = []; var add = function(e){ if (!e || e === target || seen.indexOf(e) >= 0) return; seen.push(e);
+      if (target && target.nodeType && (e.contains(target) || target.contains(e))) return; var a = e.getAttribute && e.getAttribute('data-pl'); if (a) return; if (e.tagName === 'SCRIPT' || e.tagName === 'STYLE') return;
+      var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return; var r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return; out.push(r); };
+    [].slice.call(host.querySelectorAll('.pl-card')).forEach(add); [].slice.call(host.children).forEach(add); return out; }
+  function clearOf(host, target, B){ if (!(target && target.nodeType)) return B; var a = rect(host), u = unit(host), N = neighbours(host, target).map(function(r){ return { x0: (r.left - a.x) * u, y0: (r.top - a.y) * u, x1: (r.right - a.x) * u, y1: (r.bottom - a.y) * u }; }); if (!N.length) return B;
+    var gap = 2, hit = function(s){ var x0 = B.p.x - B.w * s / 2 - gap, x1 = B.p.x + B.w * s / 2 + gap, y0 = B.p.y - B.h * s / 2 - gap, y1 = B.p.y + B.h * s / 2 + gap; return N.some(function(n){ return x0 < n.x1 && x1 > n.x0 && y0 < n.y1 && y1 > n.y0; }); };
+    if (hit(B.sc)) { var lo = 1, hi = B.sc; for (var i = 0; i < 14; i++) { var m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; } B.sc = lo; }
+    var near = Infinity; N.forEach(function(n){ var dx = Math.max(n.x0 - B.p.x, 0, B.p.x - n.x1), dy = Math.max(n.y0 - B.p.y, 0, B.p.y - n.y1); near = Math.min(near, Math.sqrt(dx * dx + dy * dy)); }); B.rmax = Math.max(4, Math.min(B.rmax, near - gap)); return B; }
+  // 12 Dec 2026 (camera / morph fix): a ring is measured against its target on EVERY frame of its window, in the host's own css px (centre() divides out the camera zoom), so it stays on the target
+  // when the target moves, morphs or sits in a camera-scaled layer; it was measured once at build time and drew a stale, offset, square-cornered box under a camera push.
+  function live(host, target, o, want){ var m = { t: null, B: null }; return function(t){ if (m.t !== t) { m.B = clearOf(host, target, ringFit(host, ringBox(host, target, o), want, o.margin, target)); m.t = t; } return m.B; }; }
+  function place(n, B){ n.style.left = (B.p.x - B.w / 2).toFixed(1) + 'px'; n.style.top = (B.p.y - B.h / 2).toFixed(1) + 'px'; n.style.width = B.w.toFixed(1) + 'px'; n.style.height = B.h.toFixed(1) + 'px'; n.style.borderRadius = B.rad; }
+  function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B, LB;
+    isolate(host); LB = live(host, target, o, o.to || 2); B = LB(-1);
+    var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + w2 + 'px solid ' + col + ';opacity:0'; place(ring, B);
+    var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> grows in 0.30 s power2.out; the alpha falls from .55 to 0 as (1 - p)^1.2 (a small chip still shows a visible ring at its peak, 12 Dec)
+    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) { ring.style.opacity = '0'; return; } var k = OUT2(p), b = LB(t); place(ring, b); ring.style.transform = 'scale(' + mix(1, b.sc, k).toFixed(5) + ')'; ring.style.opacity = (a0 * Math.pow(1 - p, 1.2)).toFixed(3); });   // fades to 0 at 0.30 s: no line is left
+    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + d }); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
     if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
     return { t0: at, t1: at + d, ring: ring }; }
-  function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringBox(host, target, o), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
+  function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, LB = live(host, target, o, 2.3), B = LB(-1), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
     isolate(host); BURSTS++; if (BURSTS > 2) WARN.push('burst at ' + at.toFixed(2) + ' s: a third tick-ray burst (1-2 big beats only; use PL.arrive for the rest)');
-    var r0 = Math.max(B.w, B.h) / 2, d = .30, gone = .47, len = 14 * U() * 2 / 2, th = Math.max(1 / dpr(), snap(3 * U())), box = mk('div', host, { 'data-pl': 'burst' }, true);
+    var d = .30, gone = .47, len = 14 * U() * 2 / 2, th = Math.max(1 / dpr(), snap(3 * U())), box = mk('div', host, { 'data-pl': 'burst' }, true);
     box.style.cssText = 'position:absolute;left:' + B.p.x.toFixed(1) + 'px;top:' + B.p.y.toFixed(1) + 'px;width:0;height:0;pointer-events:none;z-index:-1';
+    if (target.nodeType) fx(target, function(t){ var u2 = t - at; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the hero pops about +8 % for 2 frames, then settles (registered first: the ring measures the popped target)
     var rays = []; for (var i = 0; i < n; i++) { var r = document.createElement('div'); r.className = 'pl-ray'; r.style.cssText = 'width:' + len.toFixed(1) + 'px;height:' + th + 'px;margin-top:' + (-th / 2) + 'px;background:' + col + ';border-radius:' + th + 'px;opacity:0'; box.appendChild(r); rays.push(r); }
-    rays.forEach(function(r, i){ var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
-      fx(r, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; var k = OUT2(p), rad = mix(r0 * 1.04, r0 * 2.3, k); return { tx: c * rad, ty: s * rad, rz: a, o: 1 - P(t, at + d * .35, at + gone) }; }); });
-    var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0';
-    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; return { s: mix(1, 2.3, OUT2(p)), o: .7 * (1 - P(t, at + d * .35, at + gone)) }; });
-    if (target.nodeType) fx(target, function(t){ var u2 = t - at; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the hero pops about +8 % for 2 frames, then settles
-    cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
+    RINGS.push(function(t){ var p = P(t, at, at + d), on = t >= at && t < at + gone, b = on ? LB(t) : null; if (b) { box.style.left = b.p.x.toFixed(1) + 'px'; box.style.top = b.p.y.toFixed(1) + 'px'; }
+      rays.forEach(function(r, i){ if (!on) { r.style.opacity = '0'; return; } var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), sc = mix(1, b.sc, OUT2(p)), hw = b.w * sc / 2, hh = b.h * sc / 2;
+        // the ticks sit evenly ON the ring's own outline (a rounded-rect radius at this angle, ends inside the outline), so a wide key gets ticks all round, not only above and below
+        var rad = Math.max(2, Math.pow(Math.pow(Math.abs(c) / hw, 4) + Math.pow(Math.abs(s) / hh, 4), -.25) - len - 1);
+        r.style.transform = 'translate(' + (c * rad).toFixed(2) + 'px,' + (s * rad).toFixed(2) + 'px) rotate(' + a.toFixed(3) + 'deg)'; r.style.opacity = (1 - P(t, at + d * .35, at + gone)).toFixed(3); }); });
+    var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0'; place(ring, B);
+    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) { ring.style.opacity = '0'; return; } var b = LB(t); place(ring, b); ring.style.transform = 'scale(' + mix(1, b.sc, OUT2(p)).toFixed(5) + ')'; ring.style.opacity = (.7 * (1 - P(t, at + d * .35, at + gone))).toFixed(3); });
+    if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + gone }); cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
 
   // the boxes of the visible text on the page now (not inside `skip`): a travelling part must not cross them
@@ -1511,7 +1558,8 @@ var PL = (function(){
     list.forEach(function(e, i){ var id = o.id ? o.id + (list.length > 1 ? i : '') : idOf(e), d = o.d == null ? .36 : o.d, st = o.stagger == null ? .067 : o.stagger, t1 = o.land != null ? o.land + i * st : (o.at || 0) + i * st + d, t0 = t1 - d, settle = o.settle == null ? .13 : o.settle, over = o.over == null ? .015 : o.over;
       if (!o.fast && (d < .30 || d > .40)) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: ' + d + ' s is outside 0.30-0.40 s');
       var src = Array.isArray(o.from) ? o.from[i] || o.from[0] : o.from, a = rect(e), u = unit(e), sx, sy;
-      if (src && src.nodeType) { var b = rect(src); sx = b.x + b.w / 2; sy = b.y + b.h / 2; if (list.length > 1 && !Array.isArray(o.from)) { sx += (i - (list.length - 1) / 2) * a.w * 1.1; sy = b.y + b.h * .85; } }   // parts leave from separate points one part-width apart, never stacked else if (src && src.x != null) { sx = src.x; sy = src.y; }
+      if (src && src.nodeType) { var b = rect(src); sx = b.x + b.w / 2; sy = b.y + b.h / 2; if (list.length > 1 && !Array.isArray(o.from)) { sx += (i - (list.length - 1) / 2) * a.w * 1.1; sy = b.y + b.h * .85; } }   // parts leave from separate points one part-width apart, never stacked
+      else if (src && src.x != null) { sx = src.x; sy = src.y; }   // an {x, y} source (screen px): fixed 12 Dec 2026 (the else-if had slipped into the comment above, so an {x, y} source warned "no source")
       if (sx == null) { WARN.push('travel ' + id + ': no source on screen (a part flies out of something visible, never pops in)'); sx = a.x + a.w / 2; sy = a.y + a.h / 2 - 1; }
       var S = { x: (sx - (a.x + a.w / 2)) * u, y: (sy - (a.y + a.h / 2)) * u }, dist = Math.hypot(S.x, S.y), frac = dist / u / frameW();
       if (frac < .12) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: only ' + (frac * 100).toFixed(1) + ' % of the frame width (a travel is 25-40 %; 12 % is the least)');
@@ -1543,10 +1591,14 @@ var PL = (function(){
     else { WARN.push('idle ' + id + ': a part with text needs a card edge (PL.card) to shimmer, or its own life (a counter, a scroll, a cursor); text never drifts or scales'); }
     cover(id, from, to, 'idle', to); LOG.push({ kind: 'idle', t0: from, t1: to, id: id }); return { t0: from, t1: to, kind: kind }; }
   // rings: ONE quiet hairline halo 54 px out that pulses behind a hero (client: never a stack of resting outlines): the hero's own idle life
+  // ONE outline at a time (12 Dec 2026): while an arrival ring or burst plays on the same target, its resting halo steps out (gone 0.06 s before, back over 0.3 s after) so the target never shows two close outlines
+  function yieldTo(el, t){ var k = 1; RWIN.forEach(function(w){ if (w.el !== el) return; var a = t < w.t0 - .06 ? 1 : t <= w.t1 + .1 ? 0 : P(t, w.t1 + .1, w.t1 + .4); k = Math.min(k, a); }); return k; }
   function rings(hero, o){ need(); o = o || {}; var host = o.host || hero.offsetParent || document.body, B = ringBox(host, hero, o), col = o.color || T.accent, from = o.from || 0, to = o.to == null ? dur(o) : o.to, gap = 54 * U() * 2 / 2, id = o.id || idOf(hero) + '-rings'; isolate(host);
-    for (var i = 0; i < 1; i++) (function(i){ var pad = gap * (i + 1), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
+    var FR = frameIn(host), room = Math.min(B.p.x - B.w / 2 - FR.x0, FR.x1 - B.p.x - B.w / 2, B.p.y - B.h / 2 - FR.y0, FR.y1 - B.p.y - B.h / 2) - 2;   // the halo stays inside the frame: on a hero near an edge it sits closer (12 Dec 2026 fix)
+    if (room < 4) { WARN.push('rings ' + id + ': no room for a halo inside the frame (skipped)'); return { t0: from, t1: from }; }
+    for (var i = 0; i < 1; i++) (function(i){ var pad = Math.min(gap * (i + 1), room), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
       n.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2 - pad).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2 - pad).toFixed(1) + 'px;width:' + (B.w + 2 * pad).toFixed(1) + 'px;height:' + (B.h + 2 * pad).toFixed(1) + 'px;border-radius:' + (B.rad === '50%' ? '50%' : (parseFloat(B.rad) + pad).toFixed(1) + 'px') + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
-      fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * (.16 + .08 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
+      fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * yieldTo(hero, t) * (.16 + .08 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
     cover(id, from, to, 'rings', to); LOG.push({ kind: 'rings', t0: from, t1: to, id: id }); return { t0: from, t1: to }; }
 
   // into: "transform into the next": the old group rises 15 % of the height with ease-in while the next group rises into place (overlapped, never an empty frame)
@@ -1567,8 +1619,8 @@ var PL = (function(){
       for (var i = 0; i < sp.length; i++){ if (sp[i][0] - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to ' + sp[i][0].toFixed(2) + ' s (a hold is 1.2 s at most; add PL.idle)'); at = Math.max(at, sp[i][1]); }
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
-  function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); }
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; BURSTS = 0; }
+  function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); for (i = 0; i < RINGS.length; i++) RINGS[i](t); }   // rings last: PK.apply has already written the targets' transforms and the camera
+  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
@@ -1623,10 +1675,162 @@ var PL = (function(){
     merge(); window.PL_PROBLEMS = problems; window.PL_AUDIT = audit; css(); }
   var PL = { use: use, card: card, ground: ground, type: type, captions: captions, arrive: arrive, burst: burst, travel: travel, idle: idle, rings: rings, into: into, alive: alive,
     problems: problems, audit: audit, apply: apply, timeline: function(){ return LOG.slice().sort(function(a, b){ return a.t0 - b.t0; }); }, reset: reset, install: install, refs: null,
-    color: { dL: dL, scaleL: scaleL, mix: mixC, lab: lab, rgb: rgb, hex: hex }, SCALE: SCALE };
+    ringScale: ringScale, color: { dL: dL, scaleL: scaleL, mix: mixC, lab: lab, rgb: rgb, hex: hex }, SCALE: SCALE };
   return PL;
 })();
 /*look:end*/
+/*shotcraft:begin*/
+// ---- ShotCraft recipes (scripts/kit/shotcraft.js, 11 Dec 2026; design/gold.md "ShotCraft recipes", .claude/skills/studio-motion-designer) ----
+// 13 motion recipes learned from Video ShotCraft (github.com/Vincentwei1021/video-shotcraft, Apache-2.0, (c) its authors: see scripts/kit/scripts/kit/NOTICE-shotcraft.md). We took the
+// NUMBERS and the method of its shot recipe cards (timings in frames at 30 fps, springs, stagger curves, overshoot, hold), not its Remotion code, its looks or its media:
+// every helper below is our own small function on the premium kit (PK) and the look kit (PL), in OUR units (1080-wide px, seconds), a pure function of t
+// (no random, no Date.now). Nothing happens until a scene calls SC. Own file and markers (shotcraft), so scenes built before it never change.
+// Needs PK (premium.js) and PL (look.js) before it. Every helper takes `at` in reel seconds and returns { t0, t1, ... } so a caller can chain and cue sound.
+//   SC.spring(t, o)               damped spring 0 -> 1 (t in seconds from its start; o: { damping, stiffness (100), mass (1) }): overshoot when under-damped
+//   SC.cues(n, at, o)             n start times that ACCELERATE (card: deck-deal-flyin): gap g0 (4 f) shrinking to g1 (0.2 f): t_k = at + k*g0 - k(k-1)/2 * (g0-g1)/(n-2)
+//   SC.anticipate(el, at, o)      the breath before a big move (text-as-mask, deck-deal-flyin): scale 1 -> 0.965 over 8 f (+ a press back of o.back px), held until at+d, then free
+//   SC.press(el, at, o)           the weight of a landing (card-stack): a 5 px sine dip over 9 f
+//   SC.deal(els, at, o)           hard-accelerating deal (deck-deal-flyin): each part flies 8 f along an arc (+110 px lift, scale peak 1.06), settles 4 f with a 1.15 overshoot curve, press 2 f
+//   SC.rowEmbed(rows, at, o)      rows drop from the air and lay flat into the page (row-embed): rotateX 16 deg -> 0, y -120 px -> 0, scale 1.06 -> .995 -> 1, a 2 px accent seam on the bottom edge
+//   SC.fill(items, at, o)         a detail builds field by field (product-card-progressive-assemble): a lead cursor jumps first, same-kind fields 3 f apart, new kinds 10-20 f, rise 10-26 px expo-out 14 f
+//   SC.pop(el, at, o)             small parts pop 0.4 -> 1 on a spring (damping 13); only for small parts, a big part popped reads cheap
+//   SC.downgrade(oldEl, newEl, at, o) the old value is read first, then struck (6 f marker wipe from the left, 18 f later) and dims; the new value springs 1.18 -> 1 (damping 14)
+//   SC.fan(els, at, o)            a stack opens into a fan (card-stack): k * 6.5 deg and k * dx about origin 50 % 130 %, spring damping 20 / stiffness 95: one soft overshoot
+//   SC.floatDrop(els, at, o)      words float above the surface with a same-shape soft shadow, then drop in turn and land (graze-face-tour): shadow blur, offset and alpha shrink with height, zero on landing
+//   SC.lockup(icon, letters, tag, at, o) the end card: an icon shrinks 5.4x -> 1 with a 6 % brake, slides aside, letters slide in 0.016 s apart, the tag fades last (logo-shrink-wordmark-lockup)
+//   SC.plunge(el, at, o)          "into the next": the scene scales in log space as t^1.8 over 24 f, origin pinned INSIDE a solid part, with the breath first (text-as-mask)
+//   SC.spot(host, target, at, o)  the stage light: everything dims to 35 % but ONE target, which lifts 12 px with a shadow, holds, then presses back (spotlight-hero-card)
+//   SC.problems()                 registration checks (a span under 0.2 s that is not marked fast, a cue gap under 0.2 frame, a target that never lands exactly); PL.install merges nothing: call from the scene
+var SC = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var F = 1 / 30, WARN = [], REG = [];
+  var U = function(){ return (document.documentElement.clientWidth || 540) / 1080; };
+  var bez = function(x1, y1, x2, y2){ return function(k){ if (k <= 0) return 0; if (k >= 1) return 1; var lo = 0, hi = 1, m, x;   // cubic bezier by bisection (y may leave 0..1: overshoot)
+      for (var i = 0; i < 28; i++) { m = (lo + hi) / 2; x = 3 * (1 - m) * (1 - m) * m * x1 + 3 * (1 - m) * m * m * x2 + m * m * m; if (x < k) lo = m; else hi = m; }
+      return 3 * (1 - m) * (1 - m) * m * y1 + 3 * (1 - m) * m * m * y2 + m * m * m; }; };
+  var OUT3 = function(k){ return 1 - Math.pow(1 - k, 3); }, EXPO = function(k){ return k >= 1 ? 1 : 1 - Math.pow(2, -10 * k); };
+  var list = function(x){ return x == null ? [] : x.nodeType ? [x] : Array.prototype.slice.call(x); };
+  var px = function(v){ return v * U(); };
+  function note(kind, at, d, fast){ REG.push({ kind: kind, at: at, d: d }); if (d < .2 && !fast) WARN.push(kind + ' at ' + at + ' s lasts ' + d.toFixed(2) + ' s: under 0.2 s reads as a flash (pass fast: true for a deliberate cut)'); }
+
+  // spring 0 -> 1, damped harmonic oscillator at rest at 1 (mass m, stiffness k, damping c; t in seconds). Remotion's spring has the same physics, so the cards' numbers carry over.
+  function spring(t, o){ o = o || {}; if (t <= 0) return 0; var c = o.damping == null ? 12 : o.damping, k = o.stiffness == null ? 100 : o.stiffness, m = o.mass || 1;
+    var w0 = Math.sqrt(k / m), z = c / (2 * Math.sqrt(k * m)), e;
+    if (z < 1) { var wd = w0 * Math.sqrt(1 - z * z); e = Math.exp(-z * w0 * t); return 1 - e * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t)); }
+    if (z === 1) { e = Math.exp(-w0 * t); return 1 - e * (1 + w0 * t); }
+    var s = w0 * Math.sqrt(z * z - 1), r1 = -z * w0 + s, r2 = -z * w0 - s; return 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1); }
+  function settleAt(o, eps){ var t = 0; while (t < 6 && Math.abs(1 - spring(t, o)) > (eps || .01)) t += F; return t; }   // when a spring is within 1 % of rest and stays
+
+  // accelerating cue times (deck-deal-flyin: gap 4 f shrinking to 0.2 f): the k-th start is at + k*g0 - k(k-1)/2 * step
+  function cues(n, at, o){ o = o || {}; var g0 = (o.g0 == null ? 4 : o.g0) * F, g1 = (o.g1 == null ? .2 : o.g1) * F, out = [], step = n > 2 ? (g0 - g1) / (n - 2) : 0;   // gap_k = g0 - k*step, so the last gap (k = n-2) is g1
+    for (var k = 0; k < n; k++) out.push(+(at + k * g0 - k * (k - 1) / 2 * step).toFixed(4));
+    if (g1 < .2 * F - 1e-9) WARN.push('cues: gap ' + (g1 / F).toFixed(2) + ' f is under 0.2 f (two parts on one frame)'); return out; }
+
+  // the breath before a big move: 1 -> 0.965 in 8 f (swift), held, released at `release` (default at + d). A press back of o.back px (deck-deal: 48 px at 1080 for a deck) is optional.
+  function anticipate(el, at, o){ o = o || {}; var d = o.d == null ? 8 * F : o.d, amt = o.amount == null ? .035 : o.amount, back = px(o.back || 0), rel = o.release == null ? at + d : o.release, ez = bez(.4, 0, .2, 1);
+    note('anticipate', at, d, true);
+    PK.fx(el, function(t){ var k = ez(P(t, at, at + d)) * (1 - P(t, rel, rel + .12)); return k ? { s: 1 - amt * k, ty: back * k } : null; });
+    return { t0: at, t1: at + d, release: rel }; }
+
+  // landing weight: a sine dip of o.dip px (5, never over 10: over 10 reads as a trampoline) over 9 f, starting at the landing frame
+  function press(el, at, o){ o = o || {}; var dip = Math.min(10, o.dip == null ? 5 : o.dip), d = (o.d == null ? 9 : o.d) * F; note('press', at, d, true);
+    PK.fx(el, function(t){ var k = P(t, at, at + d); return k > 0 && k < 1 ? { ty: px(dip) * Math.sin(Math.PI * k) } : null; }); return { t0: at, t1: at + d }; }
+
+  // deal: parts fly in order, each starting later by an accelerating gap. From a point (o.from: {x, y} px at 1080) or straight down (default from below the frame).
+  function deal(els, at, o){ o = o || {}; els = list(els); var n = els.length, ts = o.times || cues(n, at, o), fly = (o.fly == null ? 8 : o.fly) * F, set = (o.settle == null ? 4 : o.settle) * F, prs = (o.press == null ? 2 : o.press) * F,
+      lift = px(o.lift == null ? 110 : o.lift), peak = o.peak == null ? 1.06 : o.peak, e1 = bez(.3, 0, .2, 1), e2 = bez(.3, 0, .25, 1.15), from = o.from || { x: 0, y: 900 };
+    els.forEach(function(el, i){ var a = ts[i], b = a + fly, c = b + set, dx = px(from.x || 0), dy = px(from.y || 0);
+      PK.fx(el, function(t){ if (t < a) return { o: 0 }; var k1 = e1(P(t, a, b)), k2 = e2(P(t, b, c)), p = t < b ? k1 : 1, back = t < b ? 1 - k1 : t < c ? 1 - k2 : 0;   // path 1 -> 0 (flight), then the overshoot 0 -> -x -> 0
+        var arc = Math.sin(Math.PI * P(t, a, b)) * lift * (t < b ? 1 : 0), pr = P(t, c, c + prs), sc = (t < b ? mix(.9, peak, Math.sin(Math.PI * P(t, a, b) * .5)) : mix(peak, 1, k2)) * (t >= c ? mix(.996, 1, pr) : 1);
+        return { tx: dx * back, ty: dy * back - arc, s: sc, o: 1 }; });
+      note('deal', a, fly + set + prs, true); });
+    return { t0: ts[0], t1: ts[n - 1] + fly + set + prs, times: ts }; }
+
+  // rows laid into a page: each drops from the air (rotateX 16 deg, y -120 px, scale 1.06) with a late-strong curve, lands at 0.995, presses back to 1 in 4 f, and a 2 px accent seam
+  // lights the bottom edge for 8 f (it opens from the centre in 5 f). The page must show the slot (an empty row patch) before the row lands: the caller draws it.
+  function rowEmbed(rows, at, o){ o = o || {}; rows = list(rows); var n = rows.length, gap0 = (o.g0 == null ? 10 : o.g0) * F, gap1 = (o.g1 == null ? 7 : o.g1) * F, fly = 12 * F, ts = [], q = at, air = px(o.air == null ? 120 : o.air), ez = bez(.5, 0, .8, .75),
+      acc = o.accent || (PL.refs && PL.refs.accent) || '#5ff2b0';
+    for (var k = 0; k < n; k++) { ts.push(q); q += mix(gap0, gap1, n > 1 ? k / (n - 1) : 0); }
+    rows.forEach(function(el, i){ var a = ts[i], b = a + fly, prs = 4 * F, seam = document.createElement('div'); seam.setAttribute('data-sc', 'seam');
+      seam.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:' + Math.max(1, px(2)) + 'px;pointer-events:none;opacity:0;z-index:3;background:linear-gradient(90deg,transparent,' + acc + ' 25%,' + acc + ' 75%,transparent);transform-origin:50% 50%';
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; el.appendChild(seam);
+      PK.fx(el, function(t){ if (t < a) return { o: 0 }; var k = ez(P(t, a, b)), air_ = 1 - k, s = t < b ? mix(1.06, .995, k) : mix(.995, 1, P(t, b, b + prs));
+        return { o: 1, persp: 900 * U(), ty: -air * air_, rx: 16 * air_, s: s }; });
+      PK.fx(seam, function(t){ var o_ = t < b ? 0 : P(t, b, b + 5 * F) * (1 - P(t, b + 5 * F, b + 13 * F)); return { o: o_, sx: .15 + .85 * P(t, b, b + 5 * F) }; });
+      note('rowEmbed', a, fly + prs, true); });
+    return { t0: ts[0], t1: ts[n - 1] + fly + 13 * F, times: ts }; }
+
+  // fields fill in: o.kinds[i] says what the item is (any string); items of one kind follow 3 f apart, a new kind waits 10-20 f (a jump of kind is a beat). Each item rises o.rise px
+  // (10-26, bigger for bigger type) and settles expo-out in 14 f. o.cursor: an element that jumps to the field about to fill (6 f swift in-out, 1 field ahead).
+  function fill(items, at, o){ o = o || {}; items = list(items); var kinds = o.kinds || [], rise = px(o.rise == null ? 18 : Math.max(10, Math.min(26, o.rise))), d = 14 * F, ts = [], q = at, cur = o.cursor, jump = 6 * F, ez = bez(.4, 0, .2, 1);
+    items.forEach(function(el, i){ if (i) q += (kinds[i] === kinds[i - 1] ? 3 : 10 + 10 * ((i * 7) % 3) / 2) * F; ts.push(q); });
+    items.forEach(function(el, i){ var a = ts[i]; PK.fx(el, function(t){ if (t < a) return { o: 0 }; var k = EXPO(P(t, a, a + d)); return { o: cl(k * 1.4), ty: rise * (1 - k) }; }); note('fill', a, d, true); });
+    if (cur) { var pos = items.map(function(el){ var r = el.getBoundingClientRect(), h = cur.offsetParent ? cur.offsetParent.getBoundingClientRect() : { left: 0, top: 0 }; return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height }; });
+      var c0 = { x: cur.offsetLeft, y: cur.offsetTop };
+      PK.fx(cur, function(t){ var i = 0; for (var j = 0; j < ts.length; j++) if (t >= ts[j] - jump) i = j; var prev = pos[Math.max(0, i - 1)], now = pos[i], k = i ? ez(P(t, ts[i] - jump - 2 * F, ts[i] - 2 * F)) : 1, p = { x: mix(prev.x, now.x, k), y: mix(prev.y, now.y, k) };
+        return { tx: p.x - c0.x, ty: p.y - c0.y, o: t >= ts[0] - jump - .05 && t <= ts[ts.length - 1] + .4 ? 1 : 0 }; }); }
+    return { t0: ts[0], t1: ts[ts.length - 1] + d, times: ts }; }
+
+  // pop 0.4 -> 1 on a spring (damping 13): for pills and chips; the part is invisible before `at`
+  function pop(el, at, o){ o = o || {}; var sp = { damping: o.damping || 13, stiffness: o.stiffness || 100 }, from = o.from == null ? .4 : o.from; note('pop', at, settleAt(sp), true);
+    PK.fx(el, function(t){ if (t < at) return { o: 0 }; var k = spring(t - at, sp); return { o: cl(k * 3), s: mix(from, 1, k) }; }); return { t0: at, t1: at + settleAt(sp) }; }
+
+  // downgrade: the old value is read for o.read s (18 f) after it landed, then a marker wipe (6 f, from the left) strikes it and it dims to 40 %, and the new value springs 1.18 -> 1 (damping 14).
+  // oldEl must carry its own strike line child, or one is added; newEl lands at the end of the strike.
+  function downgrade(oldEl, newEl, at, o){ o = o || {}; var read = (o.read == null ? 18 : o.read) * F, wipe = 6 * F, s0 = at + read, sp = { damping: 14, stiffness: 100 }, acc = o.accent || (PL.refs && PL.refs.accent) || '#5ff2b0';
+    var line = document.createElement('div'); line.setAttribute('data-sc', 'strike'); line.style.cssText = 'position:absolute;left:0;right:0;top:' + (o.strikeTop || '40%') + ';height:' + Math.max(2, px(4)) + 'px;background:' + (o.strike || acc) + ';transform-origin:0 50%;pointer-events:none;border-radius:2px';
+    if (getComputedStyle(oldEl).position === 'static') oldEl.style.position = 'relative'; oldEl.appendChild(line);
+    PK.fx(line, function(t){ return { sx: P(t, s0, s0 + wipe), o: t >= s0 ? 1 : 0 }; });
+    PK.fx(oldEl, function(t){ return { o: mix(1, .4, P(t, s0 + wipe, s0 + wipe + .2)) }; });
+    PK.fx(newEl, function(t){ var a = s0 + wipe; if (t < a) return { o: 0 }; var k = spring(t - a, sp); return { o: cl(k * 3), s: mix(1.18, 1, k), origin: '0 50%' }; }); note('downgrade', s0, wipe, true);
+    return { t0: at, strike: s0, t1: s0 + wipe + settleAt(sp) }; }
+
+  // fan: els[0] is the bottom of the stack, the middle one is the hub. Angle k*deg and shift k*dx about origin 50% 130% on a spring (damping 20 / stiffness 95: one soft overshoot).
+  function fan(els, at, o){ o = o || {}; els = list(els); var n = els.length, mid = (n - 1) / 2, deg = o.deg == null ? 6.5 : o.deg, dx = px(o.dx == null ? 70 : o.dx), sp = { damping: o.damping || 20, stiffness: o.stiffness || 95 };
+    if (n * deg > 60) WARN.push('fan: ' + n + ' parts x ' + deg + ' deg = ' + (n * deg) + ' deg: over 60 deg the end parts leave the frame (lower deg to 4-5 above 11 parts)');
+    els.forEach(function(el, i){ var k = i - mid; PK.fx(el, function(t){ var s = spring(t - at, sp); return { rz: k * deg * s, tx: k * dx * s, origin: '50% 130%' }; }); }); note('fan', at, settleAt(sp), true);
+    return { t0: at, t1: at + settleAt(sp) }; }
+
+  // floatDrop: o.shadow is a CSS var driven per part: --sc-h (float height, px), the part's own box-shadow should read `0 calc(var(--sc-h) * .5px) calc(var(--sc-h) * 1px) rgba(0,0,0,calc(var(--sc-a) * .35))`
+  // (the helper sets the shadow itself when o.shadowOn is not false). The drop is gravity (accelerating) and the land is soft; starts are staggered along `order` (0.2..0.85 of the span) with the falls OVERLAPPING.
+  function floatDrop(els, at, o){ o = o || {}; els = list(els); var n = els.length, hgt = o.height == null ? 150 : o.height, span = o.span == null ? .8 : o.span, fall = o.fall == null ? .45 : o.fall, ez = bez(.55, 0, .75, .95);
+    els.forEach(function(el, i){ var a = at + mix(.2, .85, n > 1 ? i / (n - 1) : 0) * span; if (o.shadowOn !== false) { el.style.boxShadow = '0 calc(var(--sc-h,0) * .5px) calc(var(--sc-h,0) * 1px) rgba(0,0,0,calc(var(--sc-a,0) * .35))'; }
+      PK.fx(el, function(t){ var k = ez(P(t, a, a + fall)), h = px(hgt) * (1 - k); return { o: 1, ty: -h, s: 1 + .06 * (1 - k), vars: { '--sc-h': h.toFixed(2), '--sc-a': (1 - k).toFixed(3) } }; }); note('floatDrop', a, fall, true); });
+    return { t0: at, t1: at + span + fall }; }
+
+  // lockup: icon from `from` x (5.4x scale, reading as a full-frame form) shrinks to 1 over 0.1-1.2 s with a 6 % brake at 0.26-0.37, slides by o.shift px at 0.34-0.47 s to make room, letters
+  // slide in from the right (stagger (0.7-0.46)/n s, each 0.10 s), the tag fades 0.72-0.84 s. All times are seconds after `at`.
+  function lockup(icon, letters, tag, at, o){ o = o || {}; letters = list(letters); var n = letters.length, shift = px(o.shift == null ? 90 : o.shift), st = n ? (.7 - .46) / n : 0, ez = bez(.6, 0, .2, 1), brake = bez(.3, 0, .3, 1);
+    PK.fx(icon, function(t){ var u = t - at; if (u < 0) return { o: 0 }; var k = ez(P(u, .1, 1.2)), s = mix(5.4, 1, k) * (1 + .06 * Math.sin(Math.PI * P(u, .26, .37)) * (u < .4 ? 1 : 0)), sl = brake(P(u, .34, .47));
+      return { o: 1, s: Math.max(1, s), tx: -shift * sl }; });
+    letters.forEach(function(el, i){ var a = at + .46 + i * st; PK.fx(el, function(t){ var k = OUT3(P(t, a, a + .1)); return { o: k, tx: px(24) * (1 - k) }; }); });
+    if (tag) PK.fx(tag, function(t){ return { o: P(t, at + .72, at + .84) }; });
+    note('lockup', at, .84, true); return { t0: at, t1: at + .84, letters: letters.map(function(_, i){ return +(at + .46 + i * st).toFixed(3); } ) }; }
+
+  // plunge: wrap the scene (el) and scale it so each frame is bigger than the last: S = s0 * (S1/s0)^(k^1.8) over 24 f after the breath (8 f, 1 -> .965). o.origin must lie INSIDE a solid part, or the
+  // plunge shows the ground. The scene is gone (o: 0) at the end unless o.keep; the next scene is the caller's.
+  function plunge(el, at, o){ o = o || {}; var S1 = o.to || 24, s0 = .965, br = 8 * F, a = at + br, d = (o.d == null ? 24 : o.d) * F, org = o.origin || '50% 50%', ez = bez(.4, 0, .2, 1);
+    PK.fx(el, function(t){ if (t < at) return null; if (t < a) return { s: 1 - .035 * ez(P(t, at, a)), origin: org }; var k = P(t, a, a + d), s = s0 * Math.pow(S1 / s0, Math.pow(k, 1.8)); return { s: s, origin: org, o: o.keep || k < 1 ? 1 : 0 }; });
+    note('plunge', at, d + br, true); return { t0: at, t1: a + d }; }
+
+  // spot: a stage light (a dark veil with a soft round hole over the target) fades in 0.4 s; the target lifts 12 px and scales 1.03 with a shadow (spring), holds o.hold s, then presses back (6 f).
+  function spot(host, target, at, o){ o = o || {}; var d = o.d == null ? .4 : o.d, hold = o.hold == null ? 1.0 : o.hold, dim = o.dim == null ? .65 : o.dim, veil = document.createElement('div'); veil.setAttribute('data-sc', 'veil');
+    veil.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:' + (o.z || 5) + ';opacity:0'; host.appendChild(veil);
+    var sp = { damping: 14, stiffness: 120 }, end = at + d + hold;
+    PK.fx(veil, function(t){ var r = target.getBoundingClientRect(), h = host.getBoundingClientRect(), cx = r.left - h.left + r.width / 2, cy = r.top - h.top + r.height / 2, R = Math.max(r.width, r.height) * .75 / (host.offsetWidth ? host.offsetWidth / h.width : 1);
+      veil.style.background = 'radial-gradient(ellipse ' + R.toFixed(0) + 'px ' + (R * .8).toFixed(0) + 'px at ' + cx.toFixed(0) + 'px ' + cy.toFixed(0) + 'px,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.9) 100%)';
+      return { o: dim * (P(t, at, at + d) * (1 - P(t, end, end + .3))) }; });
+    PK.fx(target, function(t){ var k = spring(t - (at + d * .5), sp) * (1 - P(t, end, end + 6 * F)); return k > 0 ? { ty: -px(12) * k, s: 1 + .03 * k } : null; });
+    note('spot', at, d, true); return { t0: at, t1: end + .3, lit: at + d }; }
+
+  function problems(){ return WARN.slice(); }
+  function reset(){ WARN = []; REG = []; }
+  function timeline(){ return REG.slice(); }
+  return { spring: spring, settleAt: settleAt, cues: cues, anticipate: anticipate, press: press, deal: deal, rowEmbed: rowEmbed, fill: fill, pop: pop, downgrade: downgrade, fan: fan,
+    floatDrop: floatDrop, lockup: lockup, plunge: plunge, spot: spot, problems: problems, reset: reset, timeline: timeline };
+})();
+/*shotcraft:end*/
 if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
 
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
@@ -1640,13 +1844,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 })();
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this for the next search box you build.", DUR = 16.5, HOOK_N = 8;
+  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this for the next search box you build.", DUR = 15.8, HOOK_N = 8;
   var TYPED = 'red sneakers', QW = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], SAND = '#e0c6a3', ALERT = '#b35f48', BLUE = '#5d98f0';
-  var W5 = [], st = $('st'), KEYS = [], CH = {}, V, A = {}, T, domDone = false, lastLit = null, BASEC = '#262b35', words = null;
+  var W5 = [], st = $('st'), KEYS = [], CH = {}, V, A = {}, T, domDone = false, lastLit = null, BASEC = '#2a2e36', words = null;
   // the keyboard: blank keycaps (no letters: a calm hero, nothing for a travelling part to cross), the big Enter key bottom right
   function dom(){ if (domDone) return; domDone = true;
-    var kb = $('kb'), g = 7, w = (456 - 9 * g) / 10, h = 62, y0 = 14, x0 = 12, rg = 9;
-    function mk(left, top, wd, ch){ var k = document.createElement('i'); k.className = 'key'; k.style.cssText = 'left:' + left.toFixed(1) + 'px;top:' + top + 'px;width:' + wd.toFixed(1) + 'px;height:' + h + 'px'; kb.insertBefore(k, $('ent')); KEYS.push(k); if (ch) CH[ch] = k; return k; }
+    var kb = $('kb'), g = 7, w = (456 - 9 * g) / 10, h = 81, y0 = 14, x0 = 12, rg = 10;
+    function mk(left, top, wd, ch){ var k = document.createElement('i'); k.className = 'key'; if (ch && ch !== ' ') { k.textContent = ch; k.className = 'key lg'; } k.style.cssText = 'left:' + left.toFixed(1) + 'px;top:' + top + 'px;width:' + wd.toFixed(1) + 'px;height:' + h + 'px'; kb.insertBefore(k, $('ent')); KEYS.push(k); if (ch) CH[ch] = k; return k; }
     QW[0].split('').forEach(function(c, i){ mk(x0 + i * (w + g), y0, w, c); });
     QW[1].split('').forEach(function(c, i){ mk(x0 + (w + g) / 2 + i * (w + g), y0 + h + rg, w, c); });
     mk(x0 + 4, y0 + 2 * (h + rg), 58); QW[2].split('').forEach(function(c, i){ mk(x0 + 4 + 58 + g + i * (w + g), y0 + 2 * (h + rg), w, c); }); mk(x0 + 4 + 58 + g + 7 * (w + g), y0 + 2 * (h + rg), 58);
@@ -1656,74 +1860,77 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (ty.textContent !== s) ty.textContent = s;
     var cx = 62 + ty.offsetWidth + 4; $('caret').style.left = cx + 'px'; $('caret').style.opacity = t > A.into ? 0 : f < TYPED.length + 2 ? 1 : (Math.floor(t * 2.4) % 2 ? .3 : 1); $('caret').style.background = t < A.chip ? SAND : '#78aaf5';
     var ch = f >= 0 && f < TYPED.length ? TYPED.charAt(Math.floor(f)) : '', k = ch && CH[ch] ? CH[ch] : null;
-    if (lastLit && lastLit !== k) { lastLit.style.background = BASEC; lastLit.style.transform = ''; lastLit = null; }
-    if (k) { var q = 1 - (f - Math.floor(f)); k.style.background = PL.color.mix(BASEC, SAND, .55 * q); k.style.transform = 'translateY(' + (3 * Math.sin(Math.PI * (1 - q))).toFixed(2) + 'px) scale(' + (1 - .06 * Math.sin(Math.PI * (1 - q))).toFixed(3) + ')'; lastLit = k; } }
-  function tip(t){ var best = null, S0 = [330, 457], H = [432, 512], PR = [436, 560], tp = $('tip');
-    A.taps.forEach(function(e){ var p = t - e.t; if (p < -.45 || p > .7) return; var x, y, s = 1, o = cl((p + .45) / .15) * (1 - cl((p - .5) / .2));
-      if (e.kind === 'h') { if (p < 0) { var k = E.inOut3(P(p, -.45, 0)); x = mixv(S0[0], H[0], k); y = mixv(S0[1], H[1], k); } else if (p < .25) { x = H[0] + Math.sin(p * 44) * 5 * (1 - p / .25); y = H[1]; } else { var k2 = E.inOut3(P(p, .25, .7)); x = mixv(H[0], S0[0], k2); y = mixv(H[1], S0[1], k2); } }
-      else { if (p < -.05) { var k3 = E.inOut3(P(p, -.45, -.05)); x = mixv(S0[0], PR[0], k3); y = mixv(S0[1], PR[1], k3); } else if (p < .1) { x = PR[0]; y = PR[1]; s = mixv(1, .8, E.out3(P(p, -.05, .02))); } else { x = PR[0]; y = PR[1] - 30 * E.inOut3(P(p, .1, .45)); o = cl((p + .45) / .15) * (1 - cl((p - .2) / .25)); } }
-      if (!best || o > best.o) best = { x: x, y: y, s: s, o: o }; });
-    if (best) { tp.style.left = (best.x - 23).toFixed(1) + 'px'; tp.style.top = (best.y - 23).toFixed(1) + 'px'; tp.style.opacity = best.o.toFixed(3); tp.style.transform = 'scale(' + best.s.toFixed(3) + ')'; } else tp.style.opacity = 0; }
+    if (lastLit && lastLit !== k) { lastLit.style.background = BASEC; lastLit.style.transform = ''; lastLit.style.color = '#a3a8b2'; lastLit = null; }
+    if (k) { var q = 1 - (f - Math.floor(f)); k.style.background = PL.color.mix(BASEC, '#cdb48c', .6 * q); k.style.transform = 'translateY(' + (3 * Math.sin(Math.PI * (1 - q))).toFixed(2) + 'px) scale(' + (1 - .06 * Math.sin(Math.PI * (1 - q))).toFixed(3) + ')'; k.style.color = '#2a2118'; lastLit = k; } }
+  function tip(t){ $('tip').style.opacity = 0; }   // no thumb: the key's press-dip and the arrival ring show the tap (owner chat, 12 Dec)
   function build(wd){ dom(); words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PL.install();
     A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.badge = at('search', 2, S[1] + 2.2) + .05; A.chip = at('input', 1, S[2] + 2) + .02;
     A.morph = at('search', 4, S[3] + 1.2); A.tap = at('tap', 1, S[3] + 2.2); A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;
     A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
-    A.into = A.tap + .5;
+    A.into = A.tap + .85;
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);   // the cover: the hook complete, the thumb at the key
     T = PL.use('web', { ground: '#12161d', accent: BLUE, text: '#efe9de' });
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
-    // no PL.ground: its blue lift under the finish grade drew a dark disc with rings (the grade lifts grey material only); the hero is lit by its own warm shadow
-    [kb, fld, chip, res].forEach(function(c){ PL.card(c); }); res.style.background = '#222732';
-    [kb, fld, chip, res].forEach(function(c){ c.style.boxShadow = '0 12px 26px rgba(0,0,0,.30)'; });   // ONE plain shadow: the kit card's stepped blur showed contour lines (owner chat, 12 Dec)
-    BASEC = PL.color.dL('#1b2029', 10); KEYS.forEach(function(k){ k.style.background = BASEC; });
+    PL.ground(st, hero);   // the fixed kit ground (12 Dec kit fixes)
+    [kb, fld, chip, res].forEach(function(c){ PL.card(c); });
+    kb.style.background = 'linear-gradient(180deg,#ead9bb,#dcc59f)'; BASEC = '#2b2f37'; KEYS.forEach(function(k){ k.style.background = BASEC; if (k.className.indexOf('lg') >= 0) PL.type(k, 'label', { size: 40 }); k.style.color = '#a3a8b2'; });
     PL.type(hook, 'display', { size: 80 }); PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
-    PL.type($('qb'), 'label', { size: 40 }); $('qb').style.color = '#1c0f0a'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
-    [].forEach.call(res.querySelectorAll('b'), function(b){ PL.type(b, 'label', { size: 44 }); }); [].forEach.call(res.querySelectorAll('small'), function(b){ PL.type(b, 'label', { size: 40, dim: true }); });
+    PL.type($('qb'), 'label', { size: 32 }); $('qb').style.color = '#1c0f0a'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
+    [].forEach.call(res.querySelectorAll('b'), function(b){ PL.type(b, 'label', { size: 52 }); }); [].forEach.call(res.querySelectorAll('small'), function(b){ PL.type(b, 'label', { size: 46, dim: true }); });
     $('hook').style.color = '#efe9de'; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = '#c4694f'; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = '#78aaf5'; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var n5 = cw.length - 9; W5 = cw.slice(n5); cw = cw.slice(0, n5);   // line 5 is one two-line end pill that holds to the last frame
-    PL.type($('endcap'), 'caption', { size: 60 });
-    PL.captions(st, cw, { keys: [{ i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
+    PL.type($('endcap'), 'caption', { size: 42 });
+    PL.captions(st, cw, { y: .784, keys: [{ i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
     // hook: word by word, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), gone = function(t){ return E.inOut3(P(t, A.leave, A.leave + .35)); };
     PK.fx(hook, function(t){ var g = gone(t); return { ty: -22 * g, o: 1 - g }; });
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 14, o: q }; }); })(spans[i], i);
     // the hero: one quiet halo, the keyboard breathes light
-    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + .9, to: DUR });
+    var cam = PK.camera($('world'), { viewport: st });   // the push: the search key lands at 62 % of the width, 6 %+ margin on the right, 29+ px above the caption pill; the field and the card step out of the way (their words would be cut by the crop)
+    A.p0 = A.morph - .8; A.p1 = A.tap + .25;
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1.04, at: .3, d: A.p0 - .4, fast: true, id: 'creep' });   // a slow push through the first beats: the view is never the same shot
+    PK.cameraTo({ x: 388, y: 568 }, { z: 1.4, at: A.p0, d: .6, hold: .8, id: 'push-in' });
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.p1, d: .6, hold: .8, id: 'pull-out' });
+    [$('fld'), $('chip')].forEach(function(e){ PK.fx(e, function(t){ return { o: 1 - E.inOut3(P(t, A.p0 - .05, A.p0 + .3)) + E.inOut3(P(t, A.p1 + .3, A.p1 + .6)) * (t > A.p1 ? 1 : 0) }; }); });
+    PL.idle(kb, { from: 0, to: A.into }); PL.idle(fld, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.idle(res, { from: A.into + 1.5, to: DUR });
     // the bug: the thumb comes to the key twice and stops ("?"), ring on the key in the problem colour
-    var qs = [$('q1'), $('q2')]; qs.forEach(function(q, k){ var t0 = A.bug[k] + .05; q.style.left = (k ? 336 : 386) + 'px'; q.style.top = (k ? 458 : 450) + 'px';
+    var qs = [$('q1'), $('q2')]; qs.forEach(function(q, k){ var t0 = A.bug[k] + .05; q.style.left = (k ? 336 : 386) + 'px'; q.style.top = (k ? 560 : 550) + 'px';
       PK.fx(q, function(t){ var a = E.back(P(t, t0, t0 + .3), 1.8), b = 1 - E.inOut3(P(t, t0 + .75, t0 + 1.05)); return { o: a * b, s: mixv(.5, 1, a), ty: -14 * E.out3(P(t, t0, t0 + 1)) }; }); });
-    PL.arrive($('kpt'), A.bug[0], { id: 'bug1', color: ALERT }); PL.arrive($('kpt'), A.bug[1], { id: 'bug2', color: ALERT });
+    PL.arrive($('ent'), A.bug[0], { id: 'bug1', color: ALERT}); PL.arrive($('ent'), A.bug[1], { id: 'bug2', color: ALERT});
     // L2: the box is for search: the field lights, the "?" badge flies from its magnifier to the key and lands with a ring in the problem colour, the key shakes
-    PL.arrive($('mag'), A.box, { id: 'box', color: SAND });
-    PL.travel($('qb'), { from: $('mag'), land: A.badge, d: .4, slot: true, id: 'badge', color: ALERT });
+    PL.arrive($('mag'), A.box, { id: 'box', color: SAND});
+    PL.travel($('qb'), { from: $('fsrc'), land: A.badge, d: .4, slot: true, id: 'badge', color: ALERT});
+    A.bug.forEach(function(bt){ PK.fx($('ent'), function(t){ var p = P(t, bt, bt + .45); return p > 0 && p < 1 ? { tx: Math.sin(p * 28) * 3 * (1 - p) } : null; }); });   // the two early bug moments: the key shakes in the problem-colour ring (the "?" glyphs sat on the legends, so they are gone)
     PK.fx($('ent'), function(t){ var p = P(t, A.badge, A.badge + .5); return p > 0 && p < 1 ? { tx: Math.sin(p * 30) * 4 * (1 - p) } : null; });
     PK.fx($('qb'), function(t){ var k = P(t, A.morph - .42, A.morph - .14); return k > 0 ? { o: 1 - E.inOut3(k), s: 1 + .35 * E.out3(k) } : null; });
     // L3: the attribute flies onto the input and the field takes the focus ring
-    PL.travel(chip, { from: $('csrc'), land: A.chip, d: .4, slot: true, id: 'chip', react: false });
+    PL.travel(chip, { from: $('csrc'), land: A.chip, d: .4, slot: true, id: 'chip' });
     PK.fx($('fedge'), function(t){ return { o: E.out3(P(t, A.chip, A.chip + .3)) }; });
     // L4: the key turns into the search key on the word, one burst; one tap sends it and the keyboard turns into two result rows
     PK.fx($('entR'), function(t){ var k = E.inOut3(P(t, A.morph - .24, A.morph - .03)); return { o: 1 - k }; });
     PK.fx($('entS'), function(t){ var k = P(t, A.morph, A.morph + .22); return { o: k < 1 ? E.out3(k) : 1, s: mixv(.88, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
-    PL.burst($('kpt'), A.morph + .05, { id: 'search-key', r: 62 });
-    PL.arrive($('kpt'), A.tap, { id: 'tap' });
+    PL.burst($('ent'), A.morph + .05, { id: 'search-key', r: 62});
+    PL.arrive($('ent'), A.tap, { id: 'tap'});
     PK.fx($('ent'), function(t){ var p = t - A.tap; if (p < -.05 || p > .45) return null; var dn = E.out3(P(p, -.04, .04)), up = E.out3(P(p, .1, .32)); return { s: 1 - .07 * dn * (1 - up) + (p > .1 ? .02 * Math.sin(Math.PI * P(p, .1, .4)) : 0) }; });
     PK.fx(kb, function(t){ var k = E.inOut3(P(t, A.into, A.into + .3)); return k > 0 ? { o: 1 - k, ty: 70 * k } : null; });
-    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .34, A.into + .78)); return { o: q, ty: (1 - q) * 34 }; });
+    PK.fx(res, function(t){ var q = E.out3(P(t, A.into + .26, A.into + .56)); return { o: q, ty: (1 - q) * 20 }; });
+    var rows = res.querySelectorAll('.rr'), slots = res.querySelectorAll('.slot'), re = SC.rowEmbed(rows, A.into + .5, { accent: BLUE });
+    [].forEach.call(slots, function(sl, i){ PK.fx(sl, function(t){ return { o: 1 - E.inOut3(P(t, re.times[i] + .42, re.times[i] + .6)) }; }); });
     PK.fx($('qb'), function(){ return null; });
     // sound: the soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
     for (var c = 0; c < TYPED.length; c++) KM.cue({ t: .12 + c / 11, k: 'tick', g: .08, p: c % 5 });
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .3, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .14, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .14, p: -2 });
+    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .22, p: -.3 }); KM.cue({ t: A.bug[0], k: 'blip', g: .14, p: -2 }); KM.cue({ t: A.bug[1], k: 'blip', g: .14, p: -2 });
     KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .3, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .2, p: -3 });
     KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .3, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .24, p: 2 });
-    KM.cue({ t: A.morph + .05, k: 'hit', g: .4, p: 2 }); KM.cue({ t: A.tap, k: 'pop', g: .26, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .34, p: .5 }); KM.cue({ t: A.into + .5, k: 'resolve', g: .38, x: 255, r: .3, notes: [57, 64, 69, 76] });
+    KM.cue({ t: A.morph + .05, k: 'hit', g: .22, p: 2, accent: true }); KM.cue({ t: A.tap, k: 'pop', g: .26, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .34, p: .5 }); KM.cue({ t: A.into + .9, k: 'resolve', g: .26, x: 255, r: .3, notes: [57, 64, 69, 76] });
     // the calm plan: hero moves only (typing, idle life and the cursor are not hero moves); one move per step, 1.5 s or more still in each
-    window.CALM = { dur: DUR, beats: [[0, A.chip - .5, 'return key'], [A.chip - .5, A.morph - .3, 'one attribute'], [A.morph - .3, DUR, 'search key and send']],
-      steps: [[0, A.chip - .5], [A.chip - .5, A.morph - .3], [A.morph - .3, DUR]],
-      moves: [[A.badge - .4, A.badge, 'badge'], [A.chip - .4, A.chip, 'attribute card'], [A.morph - .24, A.into + .78, 'search key, tap and rows (one run, counted as one move)']] };
+    window.CALM = { dur: DUR, beats: [[0, A.chip - .5, 'return key'], [A.chip - .5, A.tap + .3, 'one attribute, one push'], [A.tap + .3, DUR, 'tap sends']],
+      steps: [[0, A.chip - .5], [A.chip - .5, DUR]],
+      moves: [[A.badge - .4, A.badge, 'badge'], [A.chip - .4, A.into + 1.3, 'attribute card, push on the key, tap, pull, rows (one run, counted as one move)']] };
     PK.publish();
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = W5[0].s - .12;
