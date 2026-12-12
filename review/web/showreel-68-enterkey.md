@@ -62,4 +62,4 @@ SCRIPT: TIMED 12 Dec 37 words, plan 14.3 s of speech, 2.6 w/s; pauses 1.1 / 1.1 
 PREFLIGHT-ALL: FAIL OQA-LOOK - vs gold showreel-46-tabwiggle: bright 0.213 (gold 0.098), background 0.100 (0.067), dark 24% (68%), grey 18% (2%), contrast 0.220 (0.144); washed-out frames 0 of 31 (none s): brightness 0.213 vs gold 0.098 (at most 0.188 (+18 more)
 
 ## CLIENT
-CURRENT DRAFT: #1 (Draft gate PASS 96bd0034, run 48932803331 on claude/web-enterkey-d2c, 12 Dec 2026; in the app: "draft #1 of showreel-68-enterkey is in the app")
+CURRENT DRAFT: #2 (Draft gate PASS 00bcf070, run 48933830536, 12 Dec 2026; "draft #2 of showreel-68-enterkey is in the app"; draft #1 was graded 7.5 by the grader: middle sagged, fixed in #2)
