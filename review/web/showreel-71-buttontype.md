@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A <button> inside a <form> is a submit button by default, so a "Show password" button sends the whole form; type="button" fixes it. The hero is a cool-paper sign-in card on a deep teal ground.
-STEP: scene built, local stills sheet checked; next preflight-all, then ONE Draft.
+STEP: draft #1 failed PACE (pause 1.26 s); at fixed, the Submitting strip made visible; draft #2 (the one retry) dispatched.
 NEXT: Draft gate PASS, then the one render (parts=3), Output QA, three full-size stills checked, captions.json hidden false only after Output QA PASS.
 TRIED AND REJECTED: nothing yet
 
@@ -53,4 +53,7 @@ References used (design/references.md): R42 patterns only (kit PL: card, caption
 
 REVIEWER STILLS: NOT RUN (quick reel, client 12 Dec: no reviewer)
 REVIEWER DRAFT: NOT RUN (quick reel, client 12 Dec: no reviewer)
-PREFLIGHT-ALL: PASS 1df50ce3 (showreel-71-buttontype, 27 s)
+PREFLIGHT-ALL: PASS eb96c3ca (showreel-71-buttontype, 29 s)
+
+## DRAFT #1 (run 48983300415, branch claude/web-quick-reel-71-buttontype): FAIL, nothing uploaded
+PACE only: pauses 1.16 / 1.26 / 1.12 / 1.48 s (limit 1.2 s, one payoff pause up to 1.6 s). Fix for draft #2 (the one retry): voice.at 0.2 / 3.36 / 6.72 / 9.74 / 13.6 (pauses 1.16 / 1.16 / 1.12 / 1.48). Also fixed before the retry: the "Submitting" strip was invisible (kit fx owns opacity), it now shows on both bug taps.

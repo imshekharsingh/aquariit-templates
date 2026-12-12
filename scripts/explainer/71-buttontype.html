@@ -31,7 +31,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#060d0c}
 #shrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:14px;border:2px solid #b35f48;opacity:0;pointer-events:none}
 #sbtn{position:absolute;left:18px;top:212px;width:384px;height:72px;border-radius:15px;background:linear-gradient(180deg,#2f7266,#245f54);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 2px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#e9f2ee;font-weight:800}
 #sbrim{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;border-radius:18px;border:2px solid #b35f48;opacity:0;pointer-events:none}
-#sub{position:absolute;left:78px;top:612px;width:384px;height:72px;border-radius:15px;background:#2b1b18;overflow:hidden;opacity:0}
+#sub{position:absolute;left:78px;top:612px;width:384px;height:72px;border-radius:15px;background:#2b1b18;overflow:hidden}
 #subf{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#8a4333,#c4694f)}
 #subt{position:absolute;left:18px;top:0;line-height:72px;white-space:nowrap;color:#f6e9e3;font-weight:800}
 #kpt{}
@@ -1845,12 +1845,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var CP = 'type=', CB = '"button"';
   function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * (CP.length + CB.length) + .0001), a = CP.slice(0, n), b2 = CB.slice(0, Math.max(0, n - CP.length)); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
   function dots(n){ var s = ''; for (var i = 0; i < n; i++) s += '•'; return s; }
+  function stripOn(t){ var on = 0; A.bug.forEach(function(b){ var p = t - b; if (p > .08 && p < .9) on = 1; }); return on; }
   function text(t){ chipText(t);
     // the bug: each tap on Show sends the form: the strip fills, the fields blink empty, then the page is back
     var blank = false, strip = 0, fill = 0;
     A.bug.forEach(function(b){ var p = t - b; if (p > .14 && p < .86) blank = true; if (p > .08 && p < .95) { strip = 1; fill = Math.max(fill, cl(P(t, b + .1, b + .6))); } });
     var o = blank ? '0' : '1'; if ($('em').style.opacity !== o) { $('em').style.opacity = o; $('pw').style.opacity = o; }
-    $('sub').style.opacity = strip; $('subf').style.width = (384 * fill).toFixed(1) + 'px';
+    $('subf').style.width = (384 * fill).toFixed(1) + 'px';
     // the fix: one tap reveals the password, letter by letter, nothing sends
     var r = Math.floor(cl(P(t, A.morph + .08, A.morph + .62)) * PWD.length + .0001), s = PWD.slice(0, r) + dots(PWD.length - r) + (r < PWD.length ? '' : '');
     if ($('pw').textContent !== s) $('pw').textContent = s; }
@@ -1874,7 +1875,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     frm.style.background = 'linear-gradient(180deg,#2f7562,#215b4c)';
     [$('em'), $('pw')].forEach(function(e){ PL.type(e, 'label', { size: 40 }); e.style.color = '#0c2a22'; e.style.lineHeight = '72px'; }); $('pw').style.letterSpacing = '.06em';
     PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type(chip, 'code', { size: 44 });
-    PL.type($('shA'), 'label', { size: 36 }); PL.type($('shB'), 'label', { size: 36 }); $('shA').style.color = '#2a1a05'; $('shB').style.color = '#07241a'; PL.type($('sbtn'), 'label', { size: 44 }); $('sbtn').style.color = INK; PL.type($('subt'), 'label', { size: 38 }); $('subt').style.color = '#f6e9e3';
+    PL.type($('shA'), 'label', { size: 36 }); PL.type($('shB'), 'label', { size: 36 }); $('shA').style.color = '#2a1a05'; $('shB').style.color = '#07241a'; PL.type($('sbtn'), 'label', { size: 44 }); $('sbtn').style.color = INK; PL.type($('subt'), 'label', { size: 38 }); $('subt').style.color = '#f6e9e3'; $('subt').style.lineHeight = '72px';
     PL.type($('qb'), 'label', { size: 28 }); $('qb').style.color = '#1c0f0a'; $('qb').style.cssText += ';display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px';
     $('hook').style.color = INK; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = '#d0765b'; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = MINT; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
@@ -1901,7 +1902,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the bug: the thumb comes to Show twice and the form sends (ring on the button in the problem colour, the strip fills, the fields blink empty)
     PL.arrive($('show'), A.bug[0], { id: 'bug1', color: ALERT }); PL.arrive($('show'), A.bug[1], { id: 'bug2', color: ALERT });
     A.bug.forEach(function(bt){ PK.fx($('show'), function(t){ var p = P(t, bt - .04, bt + .3); return p > 0 && p < 1 ? { s: 1 - .09 * Math.sin(Math.PI * p) } : null; }); });
-    PK.fx($('sub'), function(t){ var k = 0; A.bug.forEach(function(b){ k = Math.max(k, E.out3(P(t, b + .08, b + .28))); }); return { ty: 8 * (1 - k) }; });
+    PK.fx($('sub'), function(t){ var k = 0; A.bug.forEach(function(b){ k = Math.max(k, E.out3(P(t, b + .08, b + .28))); }); return { ty: 8 * (1 - k), o: stripOn(t) }; });
     // the cause: on "submits" the arrow dot leaves Show along an arc and lands on Sign in, which takes the terracotta ring
     (function(){ var P0 = [409, 552], C = [520, 590], P1 = [438, 648];
       PK.fx($('qb'), function(t){ var k = P(t, A.sub, A.sub + .35), q = k * k, m = 1 - q, x = m * m * P0[0] + 2 * m * q * C[0] + q * q * P1[0], y = m * m * P0[1] + 2 * m * q * C[1] + q * q * P1[1];
