@@ -10,43 +10,43 @@
    review/web/showreel-70-anchor-flip.direction.md. One window (Lumo) is the stage; the hero is the PAIR: the Desk lamp card and its tooltip. The row scrolls, the tooltip is
    pinned to the window and gets cut at its edge (coral), then it travels into the card's anchor socket (mint) and moves with its card. Plum ground, apricot lamp light,
    coral only while broken, mint only from "anchor". Every frame is a pure function of t. */
-:root{--f:'Sora','Inter',system-ui,sans-serif;--m:'DM Mono','DejaVu Sans Mono',ui-monospace,monospace;--lead:#5ff2b0;--sup:#f4b97a;--alert:#ff6a5c;--ink:#f4efe8;--ink2:#b9adc4;--ink3:#7d7189;--tip:#15101c}
+:root{--f:'Sora','Inter',system-ui,sans-serif;--m:'DM Mono','DejaVu Sans Mono',ui-monospace,monospace;--lead:#5ff2b0;--sup:#ea9ab8;--alert:#ff6a5c;--ink:#f4efe8;--ink2:#b9adc4;--ink3:#7d7189;--tip:#15101c}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--f);background:linear-gradient(180deg,#221a2e 0%,#191321 55%,#0b0910 100%)}
 .a{position:absolute}
 .pool{left:-9px;top:142px;width:558px;height:600px;z-index:-1;pointer-events:none;opacity:0}
 #vig{left:0;top:0;width:540px;height:960px;z-index:6;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(4,2,8,.5) 100%)}
-.mote{width:3px;height:3px;border-radius:50%;background:rgba(244,185,122,.4)}
+.mote{width:3px;height:3px;border-radius:50%;background:rgba(234,154,184,.4)}
 .hw{left:34px;top:128px;font-weight:800;font-size:92px;line-height:92px;letter-spacing:-.045em;color:var(--ink);white-space:nowrap;z-index:1}
 .hw i{font-style:normal}
 #win{left:32px;top:262px;width:446px;height:290px;border-radius:26px;overflow:hidden;z-index:3;background:linear-gradient(180deg,#2a2037 0%,#1e1729 100%)}
 #bar{left:0;top:0;width:446px;height:42px;border-bottom:1px solid rgba(0,0,0,.35);box-shadow:0 1px 0 rgba(255,255,255,.05);z-index:3}
 #bar i.d{position:absolute;top:16px;width:10px;height:10px;border-radius:50%;background:#4a3d58;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-#bar i.on{background:var(--sup);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 6px rgba(244,185,122,.5)}
+#bar i.on{background:var(--sup);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 6px rgba(234,154,184,.5)}
 #ttl{left:68px;top:0;line-height:42px;font-weight:500;font-size:18px;color:var(--ink2);white-space:nowrap}
 #clk{right:16px;top:0;line-height:42px;font-family:var(--m);font-weight:500;font-size:18px;color:var(--ink3)}
 #grain{left:0;top:42px;width:446px;height:248px;opacity:.2;mix-blend-mode:overlay;pointer-events:none;z-index:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
 #row{left:0;top:42px;width:446px;height:248px;overflow:visible}
-#floor{left:0;top:0;width:446px;height:248px;background:radial-gradient(ellipse 60% 70% at 40% 58%,rgba(244,185,122,.10) 0%,rgba(244,185,122,0) 80%)}
+#floor{left:0;top:0;width:446px;height:248px;background:radial-gradient(ellipse 60% 70% at 40% 58%,rgba(234,154,184,.10) 0%,rgba(234,154,184,0) 80%)}
 #strip{left:0;top:0;width:446px;height:248px;overflow:visible;z-index:1}
-#spill{left:-62px;top:-34px;width:392px;height:330px;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 56%,rgba(255,200,130,.34) 0%,rgba(244,185,122,.16) 42%,rgba(244,185,122,0) 100%)}
+#spill{left:-62px;top:-34px;width:392px;height:330px;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 56%,rgba(255,170,200,.34) 0%,rgba(234,154,184,.16) 42%,rgba(234,154,184,0) 100%)}
 .cd{width:196px;border-radius:22px}
-.back{background:linear-gradient(180deg,#6f5d70 0%,#574658 100%);height:216px;top:30px;box-shadow:inset 0 1px 0 rgba(255,236,214,.3),inset -1px 0 0 rgba(168,200,255,.22),0 12px 24px rgba(8,3,14,.5)}
+.back{background:linear-gradient(180deg,#5f5666 0%,#4a4153 100%);height:216px;top:30px;box-shadow:inset 0 1px 0 rgba(255,236,214,.3),inset -1px 0 0 rgba(168,200,255,.22),0 12px 24px rgba(8,3,14,.5)}
 .back b{position:absolute;left:16px;top:14px;font-weight:800;font-size:18px;color:#d9c8d0;opacity:.75}
-#hero{left:36px;top:18px;height:224px;background:linear-gradient(180deg,#f6ebdd 0%,#e6d3bd 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(150,110,80,.18),inset -1px 0 0 rgba(168,200,255,.35),0 3px 3px rgba(20,8,20,.45),0 18px 34px rgba(8,3,14,.55)}
+#hero{left:36px;top:18px;height:224px;background:linear-gradient(165deg,#e6b4c6 0%,#cd96ac 42%,#a56e87 100%);box-shadow:inset 0 2px 0 rgba(255,226,236,.62),inset 0 -16px 26px rgba(120,36,84,.26),inset 14px 0 22px rgba(255,200,220,.12),inset -1px 0 0 rgba(168,200,255,.35),0 3px 3px rgba(20,8,20,.45),0 18px 34px rgba(8,3,14,.55)}
 #hero .hd{left:16px;top:14px;height:26px;width:164px}
 .led{left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--lead);box-shadow:0 0 0 2px rgba(47,191,134,.25),0 0 8px rgba(95,242,176,.9)}
 #hero .nm{left:19px;top:0;line-height:26px;font-weight:800;font-size:18px;color:#2b1f2c;letter-spacing:-.01em;white-space:nowrap}
-.tog{left:124px;top:2px;width:40px;height:22px;border-radius:11px;background:linear-gradient(180deg,#e6a464,#f4b97a);box-shadow:inset 0 1px 2px rgba(120,60,20,.45)}
+.tog{left:124px;top:2px;width:40px;height:22px;border-radius:11px;background:linear-gradient(180deg,#de5b8c,#ea9ab8);box-shadow:inset 0 1px 2px rgba(110,30,70,.45)}
 #knob{left:20px;top:2px;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#fffaf2,#eadfd0);box-shadow:0 1px 2px rgba(60,30,20,.45),inset 0 1px 0 #fff}
-.seam{left:12px;top:48px;width:172px;height:2px;border-top:1px solid rgba(120,84,60,.22);border-bottom:1px solid rgba(255,255,255,.7)}
+.seam{left:12px;top:48px;width:172px;height:2px;border-top:1px solid rgba(120,50,90,.22);border-bottom:1px solid rgba(255,255,255,.7)}
 #lampsvg{left:6px;top:52px;width:184px;height:128px;overflow:visible}
-.dim{left:18px;top:194px;width:114px;height:8px;border-radius:4px;background:#cdb9a2;box-shadow:inset 0 1px 2px rgba(90,60,40,.4)}
-#fill{left:0;top:0;height:8px;width:72%;border-radius:4px;background:linear-gradient(90deg,#d98b4a,#f4b97a)}
+.dim{left:18px;top:194px;width:114px;height:8px;border-radius:4px;background:#c58aa3;box-shadow:inset 0 1px 2px rgba(90,60,40,.4)}
+#fill{left:0;top:0;height:8px;width:72%;border-radius:4px;background:linear-gradient(90deg,#c9558a,#ea9ab8)}
 #dk{left:72%;top:-6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:linear-gradient(180deg,#fffaf2,#e7d9c7);box-shadow:0 2px 3px rgba(60,30,20,.45),inset 0 1px 0 #fff,0 0 0 1px rgba(150,110,80,.25)}
 .pct{right:14px;top:184px;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;color:#2b1f2c;white-space:nowrap}
-.pct small{font-size:14px;color:#7a6658}
+.pct small{font-size:14px;color:#7a4a60}
 .screw{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#c8b8a6 45%,#8c7a68 100%);box-shadow:0 1px 0 rgba(255,255,255,.6)}
 .sk{left:188px;top:132px;width:16px;height:16px;border-radius:50%;z-index:3}
 #sk0{background:#15101c;box-shadow:0 0 0 1.5px rgba(125,113,137,.7),inset 0 1px 0 rgba(255,255,255,.1)}
@@ -60,7 +60,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 .rimM{border:1.5px solid rgba(95,242,176,.9)}
 /* the tooltip glow (fix 10): box-shadow 0 0 16px mint 22 %, as a screen-blended layer: alpha-blended over the mauve Hall card it greyed and speckled once the finish grade stretched it (the kit's grade + grain, not edited) */
 .rimG{left:0;top:0;width:176px;height:82px;border-radius:16px;pointer-events:none;box-shadow:0 0 16px rgba(95,242,176,.22);mix-blend-mode:screen}
-.sw{left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6e6 0,#ffd9a8 45%,#e9a35f 100%);box-shadow:0 0 10px rgba(244,185,122,.6),inset 0 -1px 0 rgba(120,60,20,.4)}
+.sw{left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0f4 0,#ffc2d6 45%,#de5b8c 100%);box-shadow:0 0 10px rgba(234,154,184,.6),inset 0 -1px 0 rgba(110,30,70,.4)}
 #tip .t1{left:46px;top:14px;font-weight:800;font-size:19px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
 #tip .t2{left:14px;top:48px;font-family:var(--m);font-weight:500;font-size:18px;color:var(--ink2);white-space:nowrap}
 #tip .t2 u{text-decoration:none;color:var(--sup)}
@@ -72,18 +72,21 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 #brk{left:0;top:0;height:30px;z-index:4;pointer-events:none;opacity:0}
 #brk i{position:absolute;background:var(--alert)}
 #chip{left:0;top:0;height:26px;padding:0 10px;border-radius:13px;font-family:var(--m);font-weight:500;font-size:16px;line-height:26px;color:#ffb3aa;background:#150d17;box-shadow:inset 0 0 0 1.5px rgba(255,106,92,.7);white-space:nowrap;z-index:5;opacity:0}
-#code{left:32px;top:568px;width:446px;height:100px;border-radius:20px;padding:14px 20px;z-index:2;background:linear-gradient(180deg,#1f1828 0%,#17111e 100%)}
+#code{left:32px;top:562px;width:446px;height:140px;border-radius:20px;padding:14px 20px;z-index:2;background:linear-gradient(180deg,#1f1828 0%,#17111e 100%)}
 .ln2{position:relative;height:24px;font-family:var(--m);font-weight:500;font-size:19px;line-height:24px;color:var(--ink2);white-space:pre;z-index:1}
 .ln2 .k{color:var(--ink)} .ln2 .v{color:var(--lead)}
 .ln2 .caret{display:inline-block;width:2px;height:20px;background:var(--ink);vertical-align:-4px;margin-left:1px}
 .lit{left:8px;width:430px;height:28px;border-radius:10px;background:rgba(244,239,232,.07);box-shadow:inset 2px 0 0 rgba(244,239,232,.55);opacity:0}
-#fspill{left:65px;top:536px;width:280px;height:100px;z-index:0;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(244,185,122,.12) 0%,rgba(244,185,122,.06) 50%,rgba(244,185,122,0) 100%)}
+#fspill{left:10px;top:690px;width:520px;height:150px;z-index:0;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 40%,rgba(234,154,184,.40) 0%,rgba(234,154,184,.20) 45%,rgba(234,154,184,0) 100%)}
+#desk{left:30px;top:705px;width:480px;height:2px;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,205,225,0) 0%,rgba(255,205,225,.34) 22%,rgba(255,205,225,.34) 78%,rgba(255,205,225,0) 100%)}
+#cph{left:20px;top:0;width:406px;height:140px;pointer-events:none}
+#cph i{position:absolute;left:0;height:8px;border-radius:4px;background:rgba(185,173,196,.30)}
 #st .pl-pill{z-index:9}
 </style>
 </head>
 <body>
 <div id="st">
-  <div id="poolW" class="a pool"></div><div id="poolB" class="a pool"></div><div id="fspill" class="a"></div>
+  <div id="poolW" class="a pool"></div><div id="poolB" class="a pool"></div><div id="fspill" class="a"></div><div id="desk" class="a"></div>
   <i class="a mote" style="left:470px;top:180px"></i><i class="a mote" style="left:60px;top:610px;opacity:.6"></i><i class="a mote" style="left:500px;top:520px;opacity:.5"></i>
   <div id="h1" class="a hw" data-hook>Clipped<i id="p1">.</i></div>
   <div id="h2" class="a hw">Stuck<i id="p2">.</i></div>
@@ -104,9 +107,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
           <div class="a seam"></div>
           <svg id="lampsvg" class="a" viewBox="0 0 160 108">
             <defs>
-              <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1da" stop-opacity="1"/><stop offset=".35" stop-color="#ffd9a8" stop-opacity=".6"/><stop offset="1" stop-color="#f4b97a" stop-opacity="0"/></radialGradient>
-              <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4b97a" stop-opacity=".95"/><stop offset=".55" stop-color="#f4b97a" stop-opacity=".62"/><stop offset="1" stop-color="#f4b97a" stop-opacity=".3"/></linearGradient>
-              <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c58e"/><stop offset=".55" stop-color="#e0904c"/><stop offset="1" stop-color="#b8662f"/></linearGradient>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffc8dc" stop-opacity="1"/><stop offset=".35" stop-color="#ffc2d6" stop-opacity=".6"/><stop offset="1" stop-color="#ea9ab8" stop-opacity="0"/></radialGradient>
+              <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ea9ab8" stop-opacity=".95"/><stop offset=".55" stop-color="#ea9ab8" stop-opacity=".62"/><stop offset="1" stop-color="#ea9ab8" stop-opacity=".3"/></linearGradient>
+              <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6e2"/><stop offset=".55" stop-color="#de5b8c"/><stop offset="1" stop-color="#862c58"/></linearGradient>
               <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d6a5c"/><stop offset=".5" stop-color="#e2d3c0"/><stop offset="1" stop-color="#6e5c50"/></linearGradient>
             </defs>
             <path id="cone2" d="M84 52 L128 60 L200 144 L-30 144 Z" fill="url(#cone)"/>
@@ -118,10 +121,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
             <circle cx="48" cy="46" r="5.5" fill="#efe3d4" stroke="#7d6a5c" stroke-width="1.5"/><path d="M45.5 46h5" stroke="#7d6a5c" stroke-width="1.3"/>
             <circle cx="92" cy="24" r="4.5" fill="#efe3d4" stroke="#7d6a5c" stroke-width="1.3"/>
             <path d="M94 22 L112 30 L128 60 Q106 64 84 52 Z" fill="url(#shade)"/>
-            <path d="M94 22 L112 30" stroke="#fff3e0" stroke-width="2" stroke-linecap="round"/>
-            <path d="M84 52 Q106 64 128 60" stroke="#8f4c22" stroke-width="1.5" fill="none"/>
-            <path d="M100 30 L106 52" stroke="rgba(120,60,20,.35)" stroke-width="1"/>
-            <ellipse id="bulb" cx="106" cy="58" rx="9" ry="5" fill="#fff8ec"/>
+            <path d="M94 22 L112 30" stroke="#fff0f5" stroke-width="2" stroke-linecap="round"/>
+            <path d="M84 52 Q106 64 128 60" stroke="#7d2a52" stroke-width="1.5" fill="none"/>
+            <path d="M100 30 L106 52" stroke="rgba(110,30,70,.35)" stroke-width="1"/>
+            <ellipse id="bulb" cx="106" cy="58" rx="9" ry="5" fill="#fff0f5"/>
           </svg>
           <span class="a screw" style="left:10px;top:208px"></span><span class="a screw" style="left:178px;top:208px"></span>
           <div class="a dim"><i id="fill" class="a"></i><s id="dk" class="a"></s></div>
@@ -129,7 +132,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
           <i id="sk0" class="a sk"></i><i id="sk1" class="a sk"></i>
         </div>
       </div>
-      <div id="tip" class="a" data-fit="free"><i id="nubw" class="a"><i id="nub" class="a"></i></i><span class="a sw"></span><b class="a t1">Warm white</b><span class="a t2"><u>2700 K</u> · 72 %</span><i id="rimC" class="a rimC"></i><i id="rimM" class="a rimM"></i><i id="rimG" class="a rimG"></i></div>
+      <div id="tip" class="a" data-fit="free"><i id="nubw" class="a"><i id="nub" class="a"></i></i><span class="a sw"></span><b class="a t1">Warm white</b><span class="a t2"><u>2700 K</u> · 72 %</span><i id="rimC" class="a rimC" data-pl-ok="1"></i><i id="rimM" class="a rimM"></i><i id="rimG" class="a rimG"></i></div>
     </div>
   </div>
   <div id="ghost" class="a" data-fit="free"></div>
@@ -148,6 +151,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
   <div id="brk" class="a"><i id="bl" style="left:0;top:4px;width:2px;height:22px"></i><i id="bm" style="left:0;top:14px;height:2px;width:0"></i><i id="br" style="left:0;top:4px;width:2px;height:22px"></i></div>
   <div id="chip" class="a">+246 px</div>
   <div id="code" class="a"><div id="lit0" class="a lit" style="top:12px"></div><div id="lit1" class="a lit" style="top:36px"></div><div id="lit2" class="a lit" style="top:60px"></div>
+    <div id="cph" class="a"><i id="ph0" style="top:20px;width:58%"></i><i id="ph1" style="top:44px;width:74%"></i><i id="ph2" style="top:68px;width:40%"></i><i id="ph3" style="top:92px;width:52%;opacity:.8"></i><i id="ph4" style="top:116px;width:28%;opacity:.8"></i><i id="phc" style="top:16px;left:0;width:2px;height:16px;border-radius:1px;background:#f4efe8"></i></div>
     <div id="cl0" class="ln2"></div><div id="cl1" class="ln2"></div><div id="cl2" class="ln2"></div></div>
   <div id="vig" class="a"></div>
 </div>
@@ -1932,25 +1936,27 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 })();
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your tooltip get cut off? It ignores its card, so the edge cuts it. Name the card an anchor, and the tooltip stays glued.", DUR = 10;
-  var WINSH = '', CORAL = '#ff6a5c', MINT = '#5ff2b0', APR = '#f4b97a', INK = '#f4efe8';
+  var TEXT = "Why is your tooltip always cut off? It ignores its card; edges cut it. Name the card an anchor: the tooltip stays glued.", DUR = 10;
+  var WINSH = '', CORAL = '#ff6a5c', MINT = '#5ff2b0', APR = '#ea9ab8', INK = '#f4efe8';
   // the reel's ONE easing family: cubic-bezier(.22,1,.36,1); QO is the same curve with its 1.5-2 % overshoot (card 3.00, pair 8.62)
   var Q = PK.ease(.22, 1, .36, 1), QO = PK.ease(.22, 1.3, .36, 1), IN2 = function(k){ return k * k; };
-  // word onsets, ESTIMATES inside the Scriptwriter's real-voice line windows (L1 0.00-2.02, L2 2.85-5.45, L3 6.25-9.37); every time below is re-pinned to the measured voice word when
+  // word onsets, ESTIMATES inside the Scriptwriter's real-voice line windows (re-timed 12 Dec: L1 0.00-about 2.2, L2 2.85-about 5.4, L3 LAT[2]-about 9.6); every time below is re-pinned to the measured voice word when
   // one is given (setVoice at the draft) and kept only if it lies within 0.6 s of its estimate (stills run on a simulated voice)
-  var EST = [0, .30, .52, .72, 1.20, 1.45, 1.70, 2.85, 3.00, 3.45, 3.62, 4.10, 4.35, 4.57, 4.92, 5.25, 6.25, 6.50, 6.66, 6.95, 7.25, 7.80, 7.98, 8.12, 8.62, 9.05];
+  var LAT = [0, 2.9, 6.4];   // voice.at of the three lines (mirrors the config)
+  var EST = [0, .25, .40, .62, 1.20, 1.62, 1.88, LAT[1], LAT[1] + .15, LAT[1] + .60, LAT[1] + .77, LAT[1] + 1.25, LAT[1] + 1.65, LAT[1] + 1.90,
+    LAT[2], LAT[2] + .25, LAT[2] + .41, LAT[2] + .70, LAT[2] + .85, LAT[2] + 1.45, LAT[2] + 1.62, LAT[2] + 2.10, LAT[2] + 2.55];
   var WORDS = TEXT.split(/\s+/), V = null, T = {}, built = false, domDone = false;
   var CODE = [[['.card', 'k'], [' { anchor-name: ', ''], ['--card', 'v1'], ['; }', '']], [['.tip', 'k'], ['  { position-anchor: ', ''], ['--card', 'v'], [';', '']], [['        position-area: right; }', '']]];
   var codeLen = CODE.map(function(l){ return l.reduce(function(a, s){ return a + s[0].length; }, 0); }), codeHtml = ['', '', ''];
   // heard onset (the voice's own word time, no picture lead): the landing, the colour moment, the glide and the cues that must not sit on a word are tied to it (grader fixes 1, 5, 9)
   function wh(i){ var w = V && V.words && V.words[i], x = w ? w.s - V.lead : null; return x != null && Math.abs(x - EST[i]) < .6 ? w.s : EST[i]; }
-  function weh(i){ var w = V && V.words && V.words[i], x = w ? w.s - V.lead : null; return x != null && Math.abs(x - EST[i]) < .6 ? w.e : (i < 25 ? EST[i + 1] - .05 : 9.37); }
+  function weh(i){ var w = V && V.words && V.words[i], x = w ? w.s - V.lead : null; return x != null && Math.abs(x - EST[i]) < .6 ? w.e : (i < 22 ? EST[i + 1] - .05 : 9.37); }
   var EF = PK.ease(.45, 0, .2, 1);   // the left flick: 0.40 s into contact, 1.5 % overshoot, settled in 0.13 s (fix 7; was a 0.25 s whip)
   function flick(t){ var u = P(t, T.fl, T.fl + .40); if (u <= 0) return 0; if (u < 1) return EF(u); return 1 + .015 * Math.sin(Math.PI * P(t, T.fl + .40, T.fl + .53)); }
   var hx = function(h){ return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; };
   function mixc(a, b, k){ var A = hx(a), B = hx(b); return 'rgb(' + A.map(function(v, i){ return Math.round(v + (B[i] - v) * k); }).join(',') + ')'; }
   function wt(i){ var w = V && V.words && V.words[i], x = w ? w.s - V.lead : null; return x != null && Math.abs(x - EST[i]) < .6 ? x : EST[i]; }
-  function we(i){ var w = V && V.words && V.words[i], x = w ? w.e - V.lead : null; return x != null && Math.abs(x - (i < 25 ? EST[i + 1] - .05 : 9.37)) < .6 ? x : (i < 25 ? EST[i + 1] - .05 : 9.37); }
+  function we(i){ var w = V && V.words && V.words[i], x = w ? w.e - V.lead : null; return x != null && Math.abs(x - (i < 22 ? EST[i + 1] - .05 : 9.37)) < .6 ? x : (i < 22 ? EST[i + 1] - .05 : 9.37); }
   // the row scroll: card left in the frame is 68 + s css px. Frame 0: 162 (30 %) already mid-scroll right; flick left on "ignores"; rest at 43 (8 %); the pair glides right on "stays"
   var S0 = 94, SR = 60, SREST = -25, SG = 27, SC2 = 14.6;
   function sOf(t){ var q0 = Q(.3 / 1.9), R = (Q(P(t, -.3, 1.6)) - q0) / (1 - q0);
@@ -1990,13 +1996,17 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('bm').style.width = bw.toFixed(1) + 'px'; $('br').style.left = Math.max(0, bw).toFixed(1) + 'px';
     var chip = $('chip'), gap = Math.round((bx1 - bx0) * 2); if (t > T.cardW - .1) chip.textContent = '+' + (t < T.cardW + .6 ? Math.round(gap * Q(bd)) : gap) + ' px';
     chip.style.left = ((bx0 + bx1) / 2 - 36).toFixed(1) + 'px'; chip.style.top = '416px';
-    // the coral edge: lit on "cut", dim between, relit on "edge", fades as the code card arrives; promise glow 0 -> 20 % from 9.37
-    var edge = Math.max(Q(P(t, T.cut, T.cut + .12)) * (1 - .6 * P(t, T.off + .3, 2.7)) * (1 - P(t, 3.0, 3.4)), Q(P(t, T.edge, T.edge + .12)) * (1 - P(t, 5.9, 6.55)), .2 * P(t, 9.37, 10));
+    // the coral edge: lit on "cut", dim between, relit on "edge", fades as the code card arrives; promise glow 0 -> 20 % from the end of the last word (T.vend)
+    var edge = Math.max(Q(P(t, T.cut, T.cut + .12)) * (1 - .6 * P(t, T.off + .3, 2.7)) * (1 - P(t, 3.0, 3.4)), Q(P(t, T.edge, T.edge + .12)) * (1 - P(t, 5.9, 6.55)), .2 * P(t, T.vend, 10));
     $('edge').style.opacity = cl(edge).toFixed(3); $('edgeg').style.opacity = cl(edge * .9).toFixed(3);
     // code: typed on its words, per character 30 ms
     var n0 = Math.floor(P(t, T.name + .05, T.name + .95) * codeLen[0] + 1e-6), n1 = Math.floor(P(t, T.tipW, T.stays) * codeLen[1] + 1e-6), n2 = Math.floor(P(t, T.stays, T.stays + .72) * codeLen[2] + 1e-6);
     setCode(0, t >= T.name + .05 ? Math.max(1, n0) : 0, t); setCode(1, t >= T.tipW ? Math.max(1, n1) : 0, t); setCode(2, t >= T.stays ? Math.max(1, n2) : 0, t);
     if (n0 >= codeLen[0] && codeHtml[0].indexOf('caret') > 0) setCode(0, codeLen[0] + 0, t);
+    // the waiting placeholder: skeleton bars + caret on line 1, each bar gives way to its typed line, the caret hands over to the typing caret
+    var ph = [P(t, T.name + .05, T.name + .2), P(t, T.tipW, T.tipW + .15), P(t, T.stays, T.stays + .15)];
+    for (var pi = 0; pi < 3; pi++) $('ph' + pi).style.opacity = (1 - ph[pi]).toFixed(3);
+    $('phc').style.opacity = (ph[0] > 0 ? 0 : .35 + .65 * (.5 + .5 * Math.cos(t * 6.5))).toFixed(3);
     // changed line lit within 0.1 s of its first character; the next line takes it over
     var l0 = P(t, T.name + .05, T.name + .15) * (1 - P(t, T.tipW, T.tipW + .1)), l1 = P(t, T.tipW, T.tipW + .1) * (1 - P(t, T.stays, T.stays + .1)), l2 = P(t, T.stays, T.stays + .1);
     $('lit0').style.opacity = l0.toFixed(3); var lc = km <= 0 ? 0 : km >= 1 ? 1 : km;
@@ -2006,7 +2016,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // frame-0 life that is not a transform: the filament, clock colon, LED; the clipped tooltip rim states
     var sn = Math.sin(2 * Math.PI * t / 1.6), br = .925 + .075 * sn, g2 = $('glow2');
     g2.setAttribute('rx', (64 * (1 + .08 * sn)).toFixed(2)); g2.setAttribute('ry', (40 * (1 + .08 * sn)).toFixed(2));   // fix 11: the bulb glow radius +-8 %, the cone alpha +-15 %, on the 1.6 s cycle (a sine: continuous, no wrap)
-    g2.style.opacity = (br * (1 + .08 * P(t, land, land + .3))).toFixed(3); $('cone2').style.opacity = (.85 + .15 * sn).toFixed(3); $('bulb').style.opacity = (.82 + .18 * br).toFixed(3); $('spill').style.opacity = (.78 + .22 * br).toFixed(3);
+    g2.style.opacity = (br * (1 + .08 * P(t, land, land + .3))).toFixed(3); $('cone2').style.opacity = (.85 + .15 * sn).toFixed(3); $('bulb').style.opacity = (.82 + .18 * br).toFixed(3); $('spill').style.opacity = (.78 + .22 * br).toFixed(3); $('fspill').style.opacity = (.8 + .2 * br).toFixed(3); $('desk').style.opacity = (.75 + .25 * br).toFixed(3);   // the lamp's light on the desk breathes with its filament
     $('colon').style.opacity = (.35 + .65 * (.5 + .5 * Math.cos(2 * Math.PI * t))).toFixed(3);
     $('led').style.opacity = (1 - .5 * Q(P(t, T.sel1 + .1, T.sel1 + .4)) * (1 - Q(P(t, T.cut + .4, T.cut + 1.0)))).toFixed(3);
     var mint = Q(P(t, land, land + .12)), wg = (.10 * Q(P(t, land, land + .3))).toFixed(3);
@@ -2016,8 +2026,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   }
   function build(wd){ dom(); V = KM.voice(TEXT, .15, wd || undefined); built = true;
     ['off', 'cut', 'tooltip', 'ignores', 'edge', 'anchor', 'stays', 'glued'].forEach(function(k){ });
-    T = { sel1: .42, tipo: wt(3), cut: wt(5), off: wt(6), swap: wh(7), fl: Math.max(2.9, wh(8) - .055), cardW: wt(10), edge: wt(13), cuts: wt(14), name: wt(16), sel2: wt(20) - .5, anchor: wh(20), tipW: wt(23), stays: wt(24), glide: wh(24), glued: wt(25) };
-    var aEnd = weh(20); T.land = Math.min(7.9, Math.max(T.anchor + .35, aEnd + .09)); T.piece = Math.max(T.off + .32, weh(6) + .09);   // contact 0.35 s after the heard "anchor", and its cue (contact - 70 ms) after the word ends; the cut piece leaves after "off?" ends
+    T = { sel1: .42, tipo: wt(3), cut: wt(5), off: wt(6), swap: wh(7), fl: Math.max(2.9, wh(8) - .055), cardW: wt(10), edge: wt(11), cuts: wt(12), name: wt(14), sel2: wt(18) - .5, anchor: wh(18), tipW: wt(20), stays: wt(21), glide: wh(21), glued: wt(22) };
+    var aEnd = weh(18); T.land = Math.min(7.9, Math.max(T.anchor + .35, aEnd + .09)); T.piece = Math.max(T.off + .32, weh(6) + .09); T.vend = Math.max(9.2, Math.min(9.7, weh(22) + .12));   // contact 0.35 s after the heard "anchor", and its cue (contact - 70 ms) after the word ends; the cut piece leaves after "off?" ends
     KM.reset(DUR); PK.reset(DUR); PL.install();
     var st = $('st'), win = $('win'), hero = $('hero'), tip = $('tip'), strip = $('strip'), code = $('code'), pair = $('pairbox');
     window.COVER = 1.9;
@@ -2033,13 +2043,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [win, hero, $('hall'), $('porch'), tip, code].forEach(function(c){ PL.card(c); });
     win.style.borderRadius = '26px'; win.style.background = 'linear-gradient(180deg,#2a2037 0%,#1e1729 100%)';
     win.style.boxShadow = 'inset 0 1px 0 rgba(255,236,214,.16),inset 0 0 0 1px rgba(255,255,255,.04),0 2px 4px rgba(0,0,0,.55),0 26px 50px rgba(5,2,10,.65),-1px 0 0 rgba(255,217,168,.10),1px 0 0 rgba(168,200,255,.14)'; WINSH = win.style.boxShadow;
-    hero.style.borderRadius = '22px'; hero.style.background = 'linear-gradient(180deg,#f6ebdd 0%,#e6d3bd 100%)';
-    hero.style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(150,110,80,.18),inset -1px 0 0 rgba(168,200,255,.35),0 3px 3px rgba(20,8,20,.45),0 18px 34px rgba(8,3,14,.55)';
-    [$('hall'), $('porch')].forEach(function(c){ c.style.borderRadius = '22px'; c.style.background = 'linear-gradient(180deg,#6f5d70 0%,#574658 100%)'; });
+    hero.style.borderRadius = '22px'; hero.style.background = 'linear-gradient(165deg,#e6b4c6 0%,#cd96ac 42%,#a56e87 100%)';
+    hero.style.boxShadow = 'inset 0 2px 0 rgba(255,226,236,.62),inset 0 -16px 26px rgba(120,36,84,.26),inset 14px 0 22px rgba(255,200,220,.12),inset -1px 0 0 rgba(168,200,255,.35),0 3px 3px rgba(20,8,20,.45),0 18px 34px rgba(8,3,14,.55)';
+    [$('hall'), $('porch')].forEach(function(c){ c.style.borderRadius = '22px'; c.style.background = 'linear-gradient(180deg,#5f5666 0%,#4a4153 100%)'; });
     tip.style.borderRadius = '16px'; tip.style.background = 'linear-gradient(180deg,#221a2b 0%,#15101c 100%)'; tip.style.boxShadow = 'inset 0 1px 0 rgba(255,236,214,.18),0 3px 4px rgba(0,0,0,.6),0 16px 28px rgba(5,2,10,.6)';
     code.style.borderRadius = '20px'; code.style.background = 'linear-gradient(180deg,#1f1828 0%,#17111e 100%)'; code.style.boxShadow = 'inset 0 1px 0 rgba(255,236,214,.12),0 2px 3px rgba(0,0,0,.5),0 16px 30px rgba(5,2,10,.55)';
     // type (sizes in 1080 px)
-    ['h1', 'h2', 'h3'].forEach(function(id){ PL.type($(id), 'display', { size: 184 }); $(id).style.lineHeight = '92px'; $(id).style.letterSpacing = '-.045em'; });
+    ['h1', 'h2', 'h3'].forEach(function(id){ PL.type($(id), 'display', { size: 184 }); $(id).style.lineHeight = '92px'; $(id).style.letterSpacing = '-.045em';
+      // BULK fix: the headline ink is a blush gradient (a near-white sliver only along the cap line), not a flat near-white
+      $(id).style.backgroundImage = 'linear-gradient(180deg,#f9ecec 0%,#f6e3e6 14%,#ecb9ca 24%,#e6adc2 100%)'; $(id).style.webkitBackgroundClip = 'text'; $(id).style.backgroundClip = 'text'; $(id).style.color = 'transparent'; });
     PL.type($('ttl'), 'label', { size: 36 }); $('ttl').style.color = '#b9adc4'; $('ttl').style.lineHeight = '42px'; $('ttl').style.fontWeight = 500; $('clk').style.lineHeight = '42px'; PL.type($('clk'), 'code', { size: 36 }); $('clk').style.color = '#7d7189'; $('clk').style.lineHeight = '42px';
     PL.type(hero.querySelector('.nm'), 'label', { size: 36 }); hero.querySelector('.nm').style.color = '#2b1f2c'; hero.querySelector('.nm').style.fontWeight = 800;
     PL.type(tip.querySelector('.t1'), 'label', { size: 38 }); tip.querySelector('.t1').style.fontWeight = 800; PL.type(tip.querySelector('.t2'), 'code', { size: 36 }); tip.querySelector('.t2').style.color = '#b9adc4'; tip.querySelector('.t2 u').style.color = APR;
@@ -2064,7 +2076,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the scan line down the window edge on "cuts" (0.25 s)
     PK.fx($('scan'), function(t){ var k = P(t, T.cuts, T.cuts + .25); return k > 0 && k < 1 ? { ty: (290 - 56) * k, o: Math.sin(Math.PI * k) } : { o: 0 }; });
     // ---- B3: the code card rises out of the window's bottom edge (it grows from behind the window), mint selection on the card, the tooltip lands ----
-    PK.fx(code, function(t){ var k = Q(P(t, T.name, T.name + .35)); return { ty: -112 * (1 - k), o: t < T.name ? 0 : 1 }; });
+    PK.fx(code, function(t){ return { o: .72 + .28 * Q(P(t, T.name - .1, T.name + .3)) }; });   // 12 Dec spread fix: the config card waits in the lower third from frame 0 (dim, a caret blinking on its empty first line) and wakes on "anchor"-line words
     var tr = PL.travel(tip, { from: { x: 458, y: 461 }, land: T.land, d: .35, arc: -.25, hidden: false, avoid: false, id: 'tip-land', react: false, slot: false, color: MINT });
     PK.fx(tip, function(t){ var tsc = t < tr.t1 ? mixv(.94, 1, IN2(P(t, tr.t0, tr.t1))) : 1; return { s: (1 / tsc) * (1 + .03 * Math.sin(Math.PI * P(t, tr.t0, tr.t1))) }; });   // the tooltip keeps its own size: only a 3 % lift in flight
     PK.fx(tip, function(t){ return t >= T.land ? { tx: sOf(t) - SREST } : null; });   // glued: it moves WITH its card (0 px lag)
@@ -2084,21 +2096,21 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     SC.press(tip, T.glued, { dip: 5 });
     if (typeof PA !== 'undefined') PA.edgeLight(tip, T.glued, { color: MINT, peak: .8 });
     // inner life in every hold: the filament breath, glow, spill, clock colon and LED are in live(t); idle on the cards, the slider knob and the toggle knob drift 2 px
-    PL.idle(hero, { from: 0, to: DUR }); PL.idle(tip, { from: 0, to: DUR }); PL.idle($('hall'), { from: 0, to: DUR }); PL.idle($('porch'), { from: 0, to: DUR }); PL.idle(win, { from: 0, to: DUR }); PL.idle(code, { from: T.name + .4, to: DUR });
+    PL.idle(hero, { from: 0, to: DUR }); PL.idle(tip, { from: 0, to: DUR }); PL.idle($('hall'), { from: 0, to: DUR }); PL.idle($('porch'), { from: 0, to: DUR }); PL.idle(win, { from: 0, to: DUR }); PL.idle(code, { from: 0, to: DUR });
     PK.fx($('dk'), function(t){ return { tx: 2 * Math.sin(t * 2.4) }; }); PK.fx($('knob'), function(t){ return { tx: -1.5 * (.5 + .5 * Math.sin(t * 1.9)) }; });
     PK.fx($('lampsvg'), function(t){ return { ty: .8 * Math.sin(t * 1.3), rz: .25 * Math.sin(t * 1.1) }; });
     // the lamp's light follows the pair: a warm lift on the card when the tooltip lands (PA.react kick on the receiver)
     if (typeof PA !== 'undefined') PA.react(hero, T.land, { cause: T.land });
     // captions: word by word on voice.at; the key "glued" mint on its heard frame ("off" coral in live())
     var cw = WORDS.map(function(w, i){ return { w: w, s: wt(i), e: Math.max(wt(i) + .2, we(i)) }; });
-    PL.captions(st, cw, { y: .772, keys: [{ word: 'glued', at: wt(25) }] });
+    PL.captions(st, cw, { y: .772, keys: [{ word: 'glued', at: wt(22) }] });
     // sound: sound LEADS the picture by 70 ms, only in voice gaps (card section 7); true silence 9.37-10.00
     var SF = .07;
-    KM.cue({ t: +(T.piece - SF).toFixed(3), k: 'tick', g: .06, x: 460 });                    // slice tick: the cut piece leaves at 2.02 (gap 2.02-2.85)
-    KM.cue({ t: +(5.48).toFixed(3), k: 'blip', g: .05, p: -5, x: 400 }); KM.cue({ t: 5.58, k: 'blip', g: .045, p: -7, x: 400 });   // two-tone fall: the shudder settles in the gap 5.45-6.25
+    KM.cue({ t: +(T.piece - SF).toFixed(3), k: 'tick', g: .06, x: 460 });                    // slice tick: the cut piece leaves after "off?" (gap about 2.55-2.95)
+    var bl = Math.min(5.95, weh(13) + .12); KM.cue({ t: +bl.toFixed(3), k: 'blip', g: .05, p: -5, x: 400 }); KM.cue({ t: +(bl + .1).toFixed(3), k: 'blip', g: .045, p: -7, x: 400 });   // two-tone fall in the gap after "it" (L2 ends about 5.7; re-timed 12 Dec with voice.at 2.95): 0.12 s after the word, never over it
     KM.cue({ t: +(T.land - SF).toFixed(3), k: 'blip', g: .15, p: 6, x: 330, accent: true });  // droplet: leads the landing, the biggest sound in 0-10 s
     PK.publish({ bed: { bpm: 100, origin: 0, gain: 0, chords: [[57, 64, 69]] }, mix: { duck: 8 } });
-    [].forEach.call(document.querySelectorAll('#st *'), function(e){ if (e.__pk || e.id === 'colon' || e.closest('#ov') || /^(edge|edgeg|rimC|rimM|brk|bl|bm|br|lit0|lit1|lit2|rimG|tether2|sk0|sk1|glow2|cone2|bulb|spill|led|pairbox|cl0|cl1|cl2|fill)$/.test(e.id)) KM.mark(e, 'self', 'sound plan: effects only on arrivals and state changes in voice gaps (direction card section 7); this part moves silently under the voice'); });
+    [].forEach.call(document.querySelectorAll('#st *'), function(e){ if (e.__pk || e.id === 'colon' || e.closest('#ov') || /^(edge|edgeg|rimC|rimM|brk|bl|bm|br|lit0|lit1|lit2|rimG|tether2|sk0|sk1|glow2|cone2|bulb|spill|fspill|desk|led|pairbox|cl0|cl1|cl2|fill)$/.test(e.id)) KM.mark(e, 'self', 'sound plan: effects only on arrivals and state changes in voice gaps (direction card section 7); this part moves silently under the voice'); });
     window.CALM = { dur: DUR, beats: [[0, T.swap, 'clipped'], [T.swap, T.name, 'stuck'], [T.name, DUR, 'anchor']], steps: [[0, T.name], [T.name, DUR]],
       moves: [[T.fl, T.fl + .53, 'card flick'], [T.land - .35, T.land + .13, 'tooltip lands'], [T.glide, T.glide + .75, 'pair glides']] };
   }

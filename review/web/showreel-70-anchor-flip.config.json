@@ -11,20 +11,20 @@
  "cover": 1.9,
  "palette": "black",
  "voice": {
-  "text": "Why does your tooltip get cut off? It ignores its card, so the edge cuts it. Name the card an anchor, and the tooltip stays glued.",
+  "text": "Why is your tooltip always cut off? It ignores its card; edges cut it. Name the card an anchor: the tooltip stays glued.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 0.8,
   "at": [
    0.0,
-   2.85,
-   6.25
+   2.9,
+   6.4
   ]
  },
  "qa": {
   "palette": {
    "lead": "#5ff2b0",
-   "support": "#f4b97a",
+   "support": "#ea9ab8",
    "alert": "#ff6a5c"
   },
   "focus": {
@@ -35,9 +35,9 @@
     552
    ],
    "subject": [
-    43,
+    162,
     322,
-    239,
+    478,
     546
    ],
    "from": 0.3,
@@ -53,7 +53,7 @@
    "span": 1.5
   }
  },
- "caption": "EXAMPLE (first 10 s of the reel, no post): Why does your tooltip get cut off?",
+ "caption": "EXAMPLE (first 10 s of the reel, no post): Why is your tooltip always cut off?",
  "keywords": [
   "anchor positioning",
   "tooltip cut off",
@@ -84,16 +84,16 @@
   "beats": [
    [
     0,
-    2.7,
+    2.9,
     "clipped"
    ],
    [
-    2.7,
-    6.25,
+    2.9,
+    6.4,
     "stuck"
    ],
    [
-    6.25,
+    6.4,
     10,
     "anchor"
    ]
@@ -101,17 +101,17 @@
   "steps": [
    [
     0,
-    6.25
+    6.4
    ],
    [
-    6.25,
+    6.4,
     10
    ]
   ],
   "moves": [
    [
-    3.0,
-    3.5,
+    3.1,
+    3.65,
     "card flick"
    ],
    [
