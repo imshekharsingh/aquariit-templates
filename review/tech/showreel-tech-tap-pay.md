@@ -137,4 +137,4 @@ PREMIUM 7/7/7 /10 (animation 7: the tap travel-and-land and the code rising out 
 LOCKED: 15 of 15 hold (4: $12.40 / TAP CARD readable at 0.0 s; 8b: no headline over the screen text; 9: one headline at a time in the whip; 13: pill bottom 1560 < 1570; 14: the band fades in 0.20 s with the push and out over 0.30 s on the first pull-out, COLOUR passes in output QA; 15 / CLIENT D8: colours unchanged).
 Every item of the draft round is cleared: no fix left before the render; the same critic confirms the final MP4 (item 13). DRAFT REVIEW: PASS, cleared for the ONE render
 - 12 Dec (critic round 3, hand-off): hook and whip fixed, 8b holds, items 3, 4 and 12 PASS; the reel goes to the builder for the ONE render; LOCKED: 15 of 15 hold.
-PREFLIGHT-ALL: PASS 4dac0416 (showreel-tech-tap-pay, 44 s)
+PREFLIGHT-ALL: PASS 14823207 (showreel-tech-tap-pay, 42 s)
