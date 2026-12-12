@@ -64,7 +64,7 @@ SCRIPT: TIMED 12 Dec 37 words, plan 14.3 s of speech, 2.6 w/s; pauses 1.1 / 1.1 
 12 Dec: client: "Let's finalise draft 4" = Good (owner chat call, verbatim in chat). YES to the ONE render (about $5-8, past the cap, approved).
 CURRENT DRAFT: #4 (Draft gate PASS fd8ff85f, run 48938398775, 12 Dec; in the app)
 DRAFT #4 (2026-12-12): Good (client: "Let's finalise draft 4", owner chat call, verbatim in chat)
-CLIENT NOTES: 6 of 6 hold (draft #4) - grader 12 Dec, beside Ref 42 at 4 fps full cut + 20-30 fps on the joins, run 48938398775: detailing PASS, animation PASS, colour choices PASS, coming alive PASS, flow in/out PASS (kb->results 11.0-12.1 s, row 2 entry, swap 9.75-9.9 s), edges PASS; ground rule 9 skip: about 2 frames of mauve blend at the swap (0.07 s, not readable at speed).
+CLIENT NOTES: 0 of 0 hold (draft #4; client Good, no Not yet notes) - grader 12 Dec, client six points 6 of 6 PASS: beside Ref 42 at 4 fps full cut + 20-30 fps on the joins, run 48938398775: detailing PASS, animation PASS, colour choices PASS, coming alive PASS, flow in/out PASS (kb->results 11.0-12.1 s, row 2 entry, swap 9.75-9.9 s), edges PASS; ground rule 9 skip: about 2 frames of mauve blend at the swap (0.07 s, not readable at speed).
 
 ## MANDATORY GATE (design/mandatory.md; evidence from the Draft gate run 48933830536, PASS 00bcf070, and the grader's phone-speed read; the render's own lines are pasted after the render)
 1. Topic: PASS: a phone search box whose Enter key says "return" is something every viewer has typed on; enterkeyhint was only 1 of 5 lines in the 29 Nov formfixes list reel, never a reel of its own; one fix, no list (rules-web A3), a phone annoyance seen as a user (rule 1)
