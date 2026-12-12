@@ -16,14 +16,14 @@ on:
     inputs:
       action:
         type: choice
-        options: [check, copy, move, site, faststart, promote, cover]
+        options: [check, copy, move, site, faststart, promote, cover, ear]
         default: check
       src:
-        description: promote only, name without .mp4 (e.g. study/showreel-x-r3-preview)
+        description: promote only, name without .mp4 (e.g. study/showreel-x-r3-preview); ear only, the R2 key of the MP4 (e.g. drafts/showreel-x-d2.mp4)
         type: string
         default: ''
       dst:
-        description: promote and cover, the reel's name (e.g. showreel-x)
+        description: promote and cover, the reel's name (e.g. showreel-x); ear only, optional channel/name for the Pack check (e.g. web/showreel-x)
         type: string
         default: ''
       backup:
@@ -91,6 +91,24 @@ jobs:
             for t in 1 2 3; do timeout 420 sh -c 'sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg' && break; done; command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg"; exit 1; }
           fi
           bash scripts/r2.sh cover "$C_NAME" "$C_JSON"
+      - name: Ear
+        # studio-ear on an MP4 already in R2 (a draft in the app or a final), report in this log only; nothing is written back (open-items 48, 12 Dec 2026)
+        if: inputs.action == 'ear'
+        timeout-minutes: 20
+        env:
+          E_KEY: ${{ inputs.src }}
+          E_REEL: ${{ inputs.dst }}
+        run: |
+          case "$E_KEY" in drafts/*.mp4|v/*.mp4) ;; *) echo "::error::src must be an R2 key under drafts/ or v/ ending .mp4"; exit 1;; esac
+          if ! command -v ffmpeg >/dev/null; then
+            for t in 1 2 3; do timeout 420 sh -c 'sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg' && break; done; command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg"; exit 1; }
+          fi
+          python3 -c 'import numpy' 2>/dev/null || pip install --quiet numpy
+          bash scripts/r2.sh get "$E_KEY" in.mp4
+          n=$(basename "$E_KEY" .mp4)
+          python3 scripts/qa/ear.py in.mp4 --label "$n" --out ear --no-clips
+          echo '--- ear.json'; cat "ear/$n-ear.json"
+          if [ -n "$E_REEL" ]; then node scripts/qa/pack-check.mjs "${E_REEL%%/*}" "${E_REEL#*/}" --ear "ear/$n-ear.json"; fi
       - name: Faststart
         if: inputs.action == 'faststart'
         env:
