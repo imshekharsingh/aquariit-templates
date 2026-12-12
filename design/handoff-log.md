@@ -3827,3 +3827,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Render run 48940931799 v1 judged at 3 fps + 60 fps on the swap and 10 fps on the exit and rows. LOCKED 6 of 7 (keyboard x 96-981 at the push vs the card's 60-960: note only). Six client points: detailing, animation, colour PASS; coming alive, flow in/out, edge finish below Ref 42.
 - FIX (3, picture only): swap 9.83-9.90 s shows "return" and "search" stacked; keyboard exits under the pill and off the bottom edge 11.1-11.4 s; empty card slot 11.4-11.6 s. The client's Good on draft #4 stands; the owner chat has one sentence to put to the client (fix + render 2, or post as is).
 - Lesson: a ground-rule-9 skip at draft time ("not readable at speed") still fails bar 40 on the final; flag it at the draft round, not after the render.
+
+## 12 Dec 2026 - grader (second account), web 67-faq draft #3 CALM and flicker ruling
+- review/web/showreel-67-faq.md: WAIVED line now HUE CALM (CALM = the mean only, 5.4 % vs 5 %; median 2.4 % passes; calm-metrics.py 5.9 % / p90 17.6 % sits inside Ref 42 / 43's CALM-1 budget; not a precedent). Grade 8.5/10 beside Ref 42; one FIX: the "faq" tags cross row text 9.0-9.4 s (locked 8), route them down the tag column. Flickers at 6.83, 11.0 and 15.10 s SKIP (hand follow-through, fold end).
+- Lesson: a pixel-mean gate built for whole-frame wiggle (15 Nov) reads story beats as wiggle; check the reference meter (calm-metrics.py) before cutting a locked beat to pass it.
