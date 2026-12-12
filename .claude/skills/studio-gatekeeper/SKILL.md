@@ -38,3 +38,6 @@ line; a fingerprint mismatch.
 ## Changelog
 - v1 10 Dec 2026: first version, from runbook-reels "Stages of a reel" and "Preflight", the 10 Dec lessons (merge brought speed 0.9 back,
   TEXT-CLEAR after the draft, render refused on GRADE before the waiver, blocked artifact host).
+
+## Ear step (12 Dec 2026)
+After the Draft passes, the builder runs the studio-ear skill (scripts/qa/ear.py) before the reviewer/grader; its report and flags go in the review file. Report-only (WARN) until Mon 21 Dec; it never blocks a gate.
