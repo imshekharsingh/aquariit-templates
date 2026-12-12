@@ -5716,5 +5716,51 @@
    "source": "plan",
    "wordsPerS": 2.7
   }
+ },
+ "showreel-71-buttontype": {
+  "channel": "web",
+  "postOn": "2026-12-13",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why does your Show button submit the whole form? 👆 A <button> inside a <form> is a submit button unless you say otherwise, so one tap on Show sends the form.\n\nThe fix is one attribute: type=\"button\". Now Show only shows the password and nothing is sent. Say it on every button that is not meant to submit.\n\nSave this for your next login form.",
+  "aiLabel": false,
+  "about": "Why does your Show button submit the whole form? A button inside a form submits it by default; add type=\"button\" and it only shows the password.",
+  "concept": "one cool-paper sign-in card on a deep teal ground: the Show button sends the whole form (terracotta, fields blink empty), a mint type=\"button\" chip lands on it and one tap only shows the password",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does Show",
+    "submit the form?"
+   ],
+   "t": 2.5
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#frontenddev",
+   "#webdesign"
+  ],
+  "keywords": [
+   "button type button",
+   "html button submits form",
+   "show password button",
+   "HTML form tips",
+   "html tips",
+   "web development",
+   "UI design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a sign-in card whose Show button submits the form, then only shows the password",
+   "hookType": "question",
+   "lengthS": 15.6,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
  }
 }

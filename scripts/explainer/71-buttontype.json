@@ -1,0 +1,149 @@
+{
+ "name": "showreel-71-buttontype",
+ "seek": "scripts/explainer/71-buttontype.html",
+ "style": "A sign-in form on a phone: its Show button sends the whole form (the fields blink empty); one attribute, type=\"button\", makes it only show the password.",
+ "dur": 17.1,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your Show button submit the whole form? A button inside a form submits it by default. Add type equals button to stop it. Now it only shows the password, nothing sends. Save this for your next login form.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 1,
+  "at": [
+   0.2,
+   3.36,
+   6.82,
+   9.84,
+   13.7
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    50,
+    390,
+    490,
+    716
+   ],
+   "subject": [
+    358,
+    530,
+    462,
+    582
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "submit"
+   },
+   "after": {
+    "say": "shows"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0b1715",
+    "#1a4a3f",
+    "#0d1d1a"
+   ],
+   "lead": "#62e3b5",
+   "support": [
+    "#f4bf66",
+    "#da963b"
+   ],
+   "alert": "#c4694f",
+   "ink": [
+    "#e9f2ee",
+    "#9fb0aa"
+   ]
+  },
+  "subject": [
+   60,
+   400,
+   480,
+   704
+  ]
+ },
+ "caption": "Why does your Show button submit the whole form? 👆 A <button> inside a <form> is a submit button unless you say otherwise, so one tap on Show sends the form.\n\nThe fix is one attribute: type=\"button\". Now Show only shows the password and nothing is sent. Say it on every button that is not meant to submit.\n\nSave this for your next login form.",
+ "keywords": [
+  "button type button",
+  "html button submits form",
+  "show password button",
+  "HTML form tips",
+  "html tips",
+  "web development",
+  "UI design"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#html",
+  "#webdev",
+  "#frontenddev",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
+   "note": "MDN <button> (read 12 Dec 2026): type=\"submit\" submits the form data and is the default if the attribute is not specified for buttons associated with a <form>, or if the attribute is an empty or invalid value; type=\"button\" has no default behavior and does nothing when pressed by default. Baseline widely available."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 17.1,
+  "beats": [
+   [
+    0,
+    6.0,
+    "show sends the form"
+   ],
+   [
+    6.0,
+    12.0,
+    "one attribute"
+   ],
+   [
+    12.0,
+    17.1,
+    "it only shows"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.0
+   ],
+   [
+    6.0,
+    17.1
+   ]
+  ],
+  "moves": [
+   [
+    3.9,
+    4.3,
+    "arrow dot"
+   ],
+   [
+    6.3,
+    12.2,
+    "attribute types and lands, tap, reveal, pull (one run, counted as one move)"
+   ]
+  ]
+ }
+}
