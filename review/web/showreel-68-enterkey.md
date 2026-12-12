@@ -38,7 +38,7 @@ LOCAL READINGS on 31 stills (0.5 s steps, 270x480): HARMONY PASS (H4 0.71, H6 0.
 EDGES: no waiver; one column W x s <= 516 css; push s recorded in LOCKED as within "about 1.4x".
 HUE: waiver recommended by the grader, recorded by the owner chat; sand is locked and carries H4; not a precedent (the next web hero takes 40 deg or more from sand).
 
-WAIVED: HUE (owner chat 12 Dec: sand keyboard 35 vs 42 deg, channel support colour, HARMONY passes)
+WAIVED: HUE LOOK (owner chat 12 Dec: HUE sand keyboard 35 vs 42 deg, a channel support colour; LOOK sand keyboard brighter than the dark gold: a locked point that passes HARMONY; not a precedent)
 (the earlier 12 Dec waiver text for 225 vs 63-tel stays: OWNER CHAT WAIVER 12 Dec: HUE 225 vs 63-tel; reason above.)
 
 ## LOCKED (additions, 12 Dec)
