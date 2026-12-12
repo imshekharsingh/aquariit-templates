@@ -27,6 +27,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
 #caret{position:absolute;top:15px;width:4px;height:30px;border-radius:2px;background:#78aaf5}
 #fedge{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:17px;border:2px solid #5d98f0}
 #kb{left:30px;top:322px;width:480px;height:382px}
+.key .lbar{display:block;width:2.6px;height:19px;border-radius:1.3px;background:currentColor}
 .key.lg{font-style:normal;display:flex;align-items:center;justify-content:center;color:#a3a8b2;font-weight:500;text-transform:lowercase}
 .key{position:absolute;border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 0 rgba(0,0,0,.32)}
 #ent{position:absolute;left:340px;top:287px;width:128px;height:81px;border-radius:11px}
@@ -1850,7 +1851,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // the keyboard: blank keycaps (no letters: a calm hero, nothing for a travelling part to cross), the big Enter key bottom right
   function dom(){ if (domDone) return; domDone = true;
     var kb = $('kb'), g = 7, w = (456 - 9 * g) / 10, h = 81, y0 = 14, x0 = 12, rg = 10;
-    function mk(left, top, wd, ch){ var k = document.createElement('i'); k.className = 'key'; if (ch && ch !== ' ') { k.textContent = ch; k.className = 'key lg'; } k.style.cssText = 'left:' + left.toFixed(1) + 'px;top:' + top + 'px;width:' + wd.toFixed(1) + 'px;height:' + h + 'px'; kb.insertBefore(k, $('ent')); KEYS.push(k); if (ch) CH[ch] = k; return k; }
+    function mk(left, top, wd, ch){ var k = document.createElement('i'); k.className = 'key'; if (ch === 'l') { k.className = 'key lg'; var bar = document.createElement('b'); bar.className = 'lbar'; k.appendChild(bar); } else if (ch && ch !== ' ') { k.textContent = ch; k.className = 'key lg'; } k.style.cssText = 'left:' + left.toFixed(1) + 'px;top:' + top + 'px;width:' + wd.toFixed(1) + 'px;height:' + h + 'px'; kb.insertBefore(k, $('ent')); KEYS.push(k); if (ch) CH[ch] = k; return k; }
     QW[0].split('').forEach(function(c, i){ mk(x0 + i * (w + g), y0, w, c); });
     QW[1].split('').forEach(function(c, i){ mk(x0 + (w + g) / 2 + i * (w + g), y0 + h + rg, w, c); });
     mk(x0 + 4, y0 + 2 * (h + rg), 58); QW[2].split('').forEach(function(c, i){ mk(x0 + 4 + 58 + g + i * (w + g), y0 + 2 * (h + rg), w, c); }); mk(x0 + 4 + 58 + g + 7 * (w + g), y0 + 2 * (h + rg), 58);
