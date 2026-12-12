@@ -61,7 +61,7 @@ TIMING (Voice check run 48931892329 for lines 4-5; lines 1-3 from runs 489189622
 SCRIPT: TIMED 12 Dec 37 words, plan 14.3 s of speech, 2.6 w/s; pauses 1.1 / 1.1 / 1.1 / 1.5 (payoff after "return": the tap and the rows); voice.at [0.2, 3.1, 6.3, 9.3, 12.45], dur 15.5; protected: return, search, box
 
 ## CLIENT
-CURRENT DRAFT: #2 (Draft gate PASS 00bcf070, run 48933830536, 12 Dec 2026; "draft #2 of showreel-68-enterkey is in the app"; draft #1 was graded 7.5 by the grader: middle sagged, fixed in #2)
+CURRENT DRAFT: #3 (Draft gate PASS, run 48937523709, 12 Dec; in the app, waits for the grade)
 
 ## MANDATORY GATE (design/mandatory.md; evidence from the Draft gate run 48933830536, PASS 00bcf070, and the grader's phone-speed read; the render's own lines are pasted after the render)
 1. Topic: PASS: a phone search box whose Enter key says "return" is something every viewer has typed on; enterkeyhint was only 1 of 5 lines in the 29 Nov formfixes list reel, never a reel of its own; one fix, no list (rules-web A3), a phone annoyance seen as a user (rule 1)
