@@ -1670,13 +1670,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.badge = at('search', 2, S[1] + 2.2) + .05; A.chip = at('input', 1, S[2] + 2) + .02;
     A.morph = at('search', 4, S[3] + 1.2); A.tap = at('tap', 1, S[3] + 2.2); A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;
     A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
-    A.into = A.tap + .5; window.SCENE_A_OUT = function(){ return { into: A.into, tap: A.tap }; };
+    A.into = A.tap + .5;
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);   // the cover: the hook complete, the thumb at the key
     T = PL.use('web', { ground: '#12161d', accent: BLUE, text: '#efe9de' });
     var hero = $('hero'), kb = $('kb'), fld = $('fld'), chip = $('chip'), res = $('res'), hook = $('hook');
     // no PL.ground: its blue lift under the finish grade drew a dark disc with rings (the grade lifts grey material only); the hero is lit by its own warm shadow
     [kb, fld, chip, res].forEach(function(c){ PL.card(c); }); res.style.background = '#222732';
-    kb.style.boxShadow = kb.style.boxShadow + ', 0 0 56px 0 rgba(224,198,163,.05)';   // the warm light of the hero (leaves with the keyboard)
+    [kb, fld, chip, res].forEach(function(c){ c.style.boxShadow = '0 12px 26px rgba(0,0,0,.30)'; });   // ONE plain shadow: the kit card's stepped blur showed contour lines (owner chat, 12 Dec)
     BASEC = PL.color.dL('#1b2029', 10); KEYS.forEach(function(k){ k.style.background = BASEC; });
     PL.type(hook, 'display', { size: 80 }); PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
     PL.type($('qb'), 'label', { size: 40 }); $('qb').style.color = '#1c0f0a'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
