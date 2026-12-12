@@ -110,6 +110,7 @@ def owner_checks(m, channel, mode):
         bad = []
         if not -60 <= m['sync_ms'] <= 45: bad.append(f'hit offset {m["sync_ms"]:+.0f} ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice)')
         if m.get('loud_db') is not None and m['loud_db'] > 6.5: bad.append(f'hits {m["loud_db"]:+.1f} dB over the bed (rule at most 6.5)')
+        if (m.get('accents') or 0) > 2: bad.append(f'{m["accents"]} cues marked accent (at most 2 may reach +8 dB; 12 Dec 2026)')
         L.append(f'OWNERCHECK N14 {hard if bad else "PASS"}: ' + ('; '.join(bad) if bad else f'median hit offset {m["sync_ms"]:+.0f} ms, level inside the rule') + ' (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)')
     else:
         L.append('OWNERCHECK N14 not measured: no audio hits or no actions')
@@ -151,6 +152,12 @@ def main():
                 prev_cw = lab.video_colour(prev)
             except Exception as e:
                 print(f'LAB ground hue: previous reel unreadable ({type(e).__name__})')
+        try:   # accent hits (12 Dec 2026): the cue file next to the video says which cues are marked "accent"; more than 2 break N14
+            import json, re
+            cf = re.sub(r'(\.silent)?\.mp4$', '', video) + '.cues.json'
+            m['accents'] = sum(1 for c in json.load(open(cf)).get('cues', []) if c.get('accent')) if os.path.exists(cf) else None
+        except Exception:
+            m['accents'] = None
         out = lines_for(m, prev_cw, m.get('_colour'), label) + owner_checks(m, label, opt('--mode', 'WARN'))
     except Exception as e:
         out = [f'LAB all: not measured (lab failed: {type(e).__name__}: {e})'] + [f'LAB {n}: not measured (lab failed)' for n in ('keyword jump', 'still gap', 'ticks', 'sound timing', 'hits over bed', 'effects against voice', 'bed under voice', 'ground hue')]

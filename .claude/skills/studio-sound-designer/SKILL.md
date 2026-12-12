@@ -17,7 +17,7 @@ You are the Sound designer of the studio (design/studio/README.md). Sound makes 
 | what | target |
 |---|---|
 | cue offset vs its picture event | median -60 to +45 ms on the FINAL (N14; the draft reading jitters about 90 ms and only reports) |
-| hit level | at most 6.5 dB over the bed (refs +3 to +6 dB); effects level with the voice |
+| hit level | at most 6.5 dB over the bed (refs +3 to +6 dB); effects level with the voice; the mixer holds each hit at +6.0 (accent cues up to +8.0, at most 2 a reel) |
 | loudness | -14 LUFS +-1; true peak -1 dBTP or lower |
 | hero cue | 3 layers: transient 2-8 kHz under 30 ms; body 80-400 Hz; tail 150-400 ms |
 | repeats | vary pitch +-1 to 3 semitones and level +-2 dB (no machine-gun ticks) |
@@ -43,6 +43,9 @@ You are the Sound designer of the studio (design/studio/README.md). Sound makes 
 ## Faults booked to this stage
 A masked or clipped word; N5, N14, SOUND, LOUD or MUTE fails; a cue off its picture event; a hit the reviewer calls harsh or missing.
 
+## N14 ceiling (12 Dec 2026)
+Reason: the 11 Dec ring reel (66-focus) ran +9.3 dB hits over the bed on all 11 drafts and was only stopped at the final render. For reels whose direction card GO is dated 12 Dec or later, scripts/showreel/sound.py lowers any effect hit that would read over +6.0 dB over the bed (scripts/showreel/ceiling.py, same measure as the lab; the CEILING line in sound.log says how many and by how much), and N14's level is a FAIL on the draft. Mark at most 2 cues `"accent": true` for the payoff (up to +8.0 dB); a third is held to +6.0 and the lab fails more than 2. Do not fight the ceiling with louder g: if the CEILING line says "bed beats over", the bed's own beats are what keep N14 over, so lower the bed or pick a softer bed (the effects are already at the floor there). Older reels with a client Good are untouched (`mix.ceiling: false` or SOUND_CEILING=off also turns it off).
+
 ## Changelog
-- v1 10 Dec 2026: first version, from premium-standard Sound and Sound detail, direction Lab line (c)-(d) and the 10 Dec masked-word lesson.
+- 12 Dec 2026: N14 ceiling and draft FAIL added (above).- v1 10 Dec 2026: first version, from premium-standard Sound and Sound detail, direction Lab line (c)-(d) and the 10 Dec masked-word lesson.
 - 11 Dec 2026 (studio daily): N14's level now reads only the hits matched to the cue file's effect cues (ref-lab.py `effect_level`, LEVEL line); the all-hits figure that voice syllables dominated is report only. Read the LEVEL line before changing any cue for N14; cut only the loud impacts.

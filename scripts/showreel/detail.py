@@ -32,7 +32,7 @@ def merge(cues, kinds=KINDS, key='k'):
     for c in sorted(cues, key=lambda c: float(c['t'])):
         if c.get(key) in kinds:
             if last is not None and float(c['t']) - float(last['t']) < BEAT_S:
-                last['g'] = max(last.get('g', 1), c.get('g', 1)); continue
+                last['g'] = max(last.get('g', 1), c.get('g', 1)); last['accent'] = bool(last.get('accent') or c.get('accent')); continue
             c = dict(c); last = c
         out.append(c)
     while True:
