@@ -8,12 +8,13 @@ REPEAT CHECK: only one line of the 29 Nov five-fixes list reel (showreel-53-form
 REFERENCE: Ref 42 / Ref 43 feel (one thing travels and lands per beat, one warm-lit hero, calm).
 SCOUT: DONE 12 Dec
 
-## SCRIPT
-SCRIPT: Why does your search key still say return? / The keyboard can't tell this box is for searching. / Add enterkeyhint equals search to the input. / Now the key says search, and one tap shows the results. / Save this for the next search box you build.
-TIMING (Voice check run 48918962235, speed 1.0, alone): line | words | alone s | w/s | key word
-1 | 8 | 2.20 | 3.64 | return (heard whole, conf 0.53)
-2 | 9 | 2.84 | 3.17 | searching
-3 | 7 | 2.60 | 2.69 | search (heard "enter key hint", ok)
-4 | 11 | 3.30 | 3.33 | search
-5 | 9 | 2.48 | 3.63 | build (heard whole, 2 of 2 runs; third run goes into the draft voice check)
-SCRIPT: TIMED 12 Dec 44 words, plan 17.0 s, 2.6 w/s; last word 1.4 s before the end; protected: return, search, build
+## SCRIPT (CLEAR with 2 changes from the owner chat, 12 Dec)
+SCRIPT: Why does your search key still say return? / Your phone doesn't know this box is for search. / Add enterkeyhint equals search to the input. / Now the key says search, and one tap sends it. / Save this for the next search box you build.
+TIMING (Voice check runs 48918962235 and 48919329924, speed 1.0, alone): line | words | alone s | w/s | key word
+1 | 8 | 2.20 | 3.64 | return (heard whole)
+2 | 9 | 2.58 | 3.49 | search
+3 | 7 | 2.60 | 2.69 | search (heard "enter key hint")
+4 | 10 | 2.92 | 3.42 | search
+5 | 9 | 2.48 | 3.63 | build (heard whole on 4 of 4 runs)
+SCRIPT: TIMED 12 Dec 43 words, plan 17.0 s, 2.5 w/s; last word 1.4 s before the end; protected: return, search, build
+FACT NOTE: enterkeyhint sets the label or icon of the Enter key on virtual keyboards (MDN, HTML spec "enterkeyhint" attribute, developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/enterkeyhint). The key only submits; the page shows the results. The label is the browser's: Android often shows a magnifier icon, not the word. So the keyboard on screen is our own invented one and shows the word.

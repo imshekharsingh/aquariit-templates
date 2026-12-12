@@ -29,7 +29,7 @@
  "cover": 1.39,
  "palette": "black",
  "voice": {
-  "text": "CHANGE: Why do your tabs wiggle? The one you tap turns bold, and bold letters are wider. So it shoves its neighbours aside. The fix: hide a bold copy inside every tab. Now every tab is already wide enough, so nothing moves.",
+  "text": "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this for the next search box you build.",
   "voice": "af_heart",
   "speed": 1
  },
