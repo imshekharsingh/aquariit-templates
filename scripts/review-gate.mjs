@@ -10,7 +10,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cardProblems, DIRECTION_FROM } from './direction.mjs';
+import { cardProblems, kitWarnings, DIRECTION_FROM, KIT_FROM } from './direction.mjs';
 import { resolveReel, reelHash } from './showreel/resolve.mjs';
 import { storyProblems, NEW_CHECKS_FROM } from './story-gate.mjs';
 import { clientGateRender } from './client-gate.mjs';
@@ -93,6 +93,8 @@ export const reviewProblems = (name, e, { render = false, today = todayIST(), pr
   if (render && preflight && e.postOn >= NEW_CHECKS_FROM) { const sg = storyProblems(name, e); sg.warns.forEach((w) => console.warn('STORY GATE warning: ' + w)); out.push(...sg.fails); }
   // the direction card (owner, 24 Nov 2026; design/direction.md): filled lines whenever it exists; before the render also APPROVED by the stills check
   if (e.postOn >= DIRECTION_FROM) out.push(...cardProblems(e.channel, name, { render }));
+  // KIT block (12 Dec 2026): a new reel's card names its look-kit pieces and one ShotCraft recipe; REPORT-ONLY until 21 Dec 2026 (never blocks)
+  if (e.postOn >= KIT_FROM) kitWarnings(e.channel, name).forEach((w) => console.warn('KIT BLOCK warning: ' + w));
   return out;
 };
 

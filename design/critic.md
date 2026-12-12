@@ -12,6 +12,9 @@ Before any other question, open the reel's review file and read its **CLIENT** s
 3. If the client said **Good** and you still find a fault (a miss in the questions below, a measured number off the card), do not overrule and do not hide it: write ONE plain sentence for the owner chat in the review file, `FOR THE OWNER CHAT: <what I see, at what time, and why it matters>`, and send it. The client then decides. Their Good stays on the record; your fault stays in the fix list.
 4. Count the week: every reel where your verdict and the client's differ (client Good vs NOT READY, client Not yet vs READY) goes into the scorecard line and, with its reason, into the studio-critic skill's changelog (design/studio/scorecard.md "Client vs reviewer").
 
+## Kit block (client, 12 Dec 2026; design/direction.md "Kit block"), every NEW reel, every round
+Read the card's `Kit PL:` and `Kit SC:` lines and check the reel used them as written: each named PL piece is on screen (card, ground, type scale, word captions, arrival ring, travel into a slot, idle life, into-next) and the named ShotCraft recipe lands at its time. A piece or recipe the card names but the reel lacks, a piece left out without its reason, or a missing Kit block is a FIX line ("add PL.<piece> at <t>", "Kit SC: <recipe> not on screen"), booked to the Art director (card) or the Motion designer (build). A reel the client already approved is never retrofitted.
+
 ## First-second checklist (owner yes 1 Dec 2026; design/references.md "First second (1 Dec 2026)"; rule A7 in every design/rules-*.md)
 Score on the frames at 0, 0.5, 1, 2 and 3 s of the REAL MP4, one line each with the time you looked at. Items F1-F3 must be yes; at least 5 of 7 yes, else NOT READY with an EXACT FIX.
 F1. Does the picture change in the first 0.5 s and again by 1 s (a number counting, an object moving), not a still frame with a title?

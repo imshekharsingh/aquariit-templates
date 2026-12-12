@@ -1,0 +1,62 @@
+// Regression guard for the look kit's finish (scripts/kit/look.js), added 12 Dec 2026 after four defects showed up in the first real reel built on it (web 68-enterkey):
+//   1. PL.ground under the finish grade was a dark disc with rings and a hatch  -> BANDING check on a ground + card page WITH PF.finish (the real grade)
+//   2. a ring / halo on a big target wrapped it and ran off both frame edges   -> EDGE check: no ring / ray box and no accent pixel touches the frame edge
+//   3. PL.card shadow banded                                                   -> BANDING check below a card
+//   4. PL.travel ignored an {x, y} source                                      -> in look-kit-test.mjs (unit), ring scale unit tests here
+// Cheap: one page, 540x960, a handful of screenshots (about 3 s). Needs Playwright's Chromium (SKIP, said aloud, without it). LOOK_JS=<path> tests another copy of the kit.
+import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createRequire } from 'node:module';
+let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { console.log('look-still-test: SKIP (no playwright)'); process.exit(0); }
+const read = (f) => readFileSync(f.startsWith('/') ? f : new URL('../kit/' + f, import.meta.url), 'utf8');
+const kit = [read('premium.js'), read('finish.js'), read(process.env.LOOK_JS || 'look.js')].join('\n').replace(/<\/script/gi, '<\\/script');
+const dir = mkdtempSync(join(tmpdir(), 'lookstill-')), fails = [], ok = (c, m, x) => { if (!c) fails.push(m + (x === undefined ? '' : ' ' + JSON.stringify(x))); };
+const W = 540, H = 960;
+// a big keyboard-like target (500 px of 540 wide), a hero tile, a card, the finish grade ON: the situation that broke
+const page = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#0e1016"><div id=st style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden">
+<div id=hero style="position:absolute;left:195px;top:230px;width:150px;height:150px"></div>
+<div id=card style="position:absolute;left:50px;top:420px;width:440px;height:150px"></div>
+<div id=kb style="position:absolute;left:20px;top:620px;width:500px;height:260px;border-radius:24px"></div>
+<div id=chip style="position:absolute;left:30px;top:150px;width:90px;height:44px;border-radius:12px"></div></div>
+<script>${kit}
+window.DUR = 6; PK.reset(6); PL.install(); var g = function(i){ return document.getElementById(i); }; PL.use('web'); PL.ground(g('st'), g('hero')); PL.card(g('card'));
+PL.arrive(g('kb'), 1, { id: 'kb' }); PL.burst(g('kb'), 2, { id: 'kbb' }); PL.arrive(g('chip'), 3, { id: 'chip' }); PL.rings(g('chip'), { from: 0, to: 6, id: 'chiprings' });
+PK.publish(); PF.finish('web', { dur: 6 }); window.seek = function(t){ PK.apply(t); PF.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`;
+writeFileSync(join(dir, 'p.html'), page);
+const b = await chromium.launch(), errs = [];
+const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); p.on('pageerror', (e) => errs.push(e.message));
+await p.goto('file://' + join(dir, 'p.html')); await p.waitForSelector('html[data-ready]', { state: 'attached' });
+
+// ---- ring scale (pure numbers) ----
+const rs = await p.evaluate(() => ({ big: PL.ringScale({ cx: 270, cy: 750, w: 500, h: 260 }, { x0: 0, y0: 0, x1: 540, y1: 960 }, 2, 40),
+  small: PL.ringScale({ cx: 270, cy: 300, w: 60, h: 60 }, { x0: 0, y0: 0, x1: 540, y1: 960 }, 2, 40), edge: PL.ringScale({ cx: 40, cy: 300, w: 60, h: 60 }, { x0: 0, y0: 0, x1: 540, y1: 960 }, 2, 40) }));
+ok(rs.big > 1 && rs.big * 500 / 2 <= 270 - 1 && rs.big * 500 - 500 <= 2 * 40 + 1e-6, 'a ring on a big target grows by the margin only and stays in the frame', rs);
+ok(Math.abs(rs.small - 2) < 1e-9, 'a small target still gets the full 2.0x', rs); ok(rs.edge < 1.34 && rs.edge >= 1, 'a target near an edge is clamped so the ring stays inside', rs);
+
+// ---- (a) EDGE: the DOM boxes of every visible ring / ray stay inside the frame at every sampled time, and no accent pixel touches the frame edge ----
+const boxes = await p.evaluate(() => { const out = []; for (let t = 0; t <= 6; t += 1 / 30) { window.seek(t);
+  document.querySelectorAll('[data-pl=ring],[data-pl=burst] > div').forEach((e) => { const cs = getComputedStyle(e), r = e.getBoundingClientRect(); if (+cs.opacity < .02) return; if (r.left < -.5 || r.top < -.5 || r.right > 540.5 || r.bottom > 960.5) out.push({ t: +t.toFixed(2), id: e.getAttribute('data-pl') || 'ray', r: [r.left, r.top, r.right, r.bottom].map(Math.round) }); }); } return out.slice(0, 4); });
+ok(!boxes.length, 'no ring, halo or ray leaves the frame', boxes);
+const edgePixels = async (t) => { await p.evaluate((t) => window.seek(t), t); const buf = (await p.screenshot()).toString('base64');
+  return p.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); let n = 0; const chk = (px, py) => { const d = x.getImageData(px, py, 1, 1).data; if (d[1] - d[0] > 22 && d[1] > 50) n++; };
+    for (let i = 0; i < c.width; i++) { chk(i, 0); chk(i, c.height - 1); } for (let j = 0; j < c.height; j++) { chk(0, j); chk(c.width - 1, j); } return n; }, buf); };
+let edgeN = 0; for (const t of [1.05, 1.12, 2.05, 2.12, 2.2, 3.05, 3.12]) edgeN += await edgePixels(t);
+ok(edgeN === 0, 'no ring or halo pixel touches the frame edge (7 stills at the arrival peaks)', edgeN);
+ok((await p.evaluate(() => (window.seek(1.5), [...document.querySelectorAll('[data-pl=ring]')].every((e) => +getComputedStyle(e).opacity < .3)))), 'the arrival ring has faded out 0.5 s after it landed (no lingering line)');
+
+// ---- (b) BANDING: along the radial line of the ground and below a card, UNDER the finish grade ----
+// a banded gradient has long runs of one 8-bit value; a smooth, dithered one has none. runs = the longest run of identical G values along the line (540 px frame, 1 px per sample)
+await p.evaluate(() => window.seek(.2)); const shot = (await p.screenshot()).toString('base64');
+const run = await p.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const longest = (pts, from, to) => { let best = 0, cur = 0, last = -1, lumi = []; for (let i = from; i < to; i++) { const d = x.getImageData(pts(i)[0], pts(i)[1], 1, 1).data, v = d[0] + d[1] + d[2]; lumi.push(v); if (v === last) cur++; else { cur = 1; last = v; } best = Math.max(best, cur); } return { best, lumi }; };
+  // ground: the lit zone only (the far ground is crushed to the grade's black point on purpose), where the lift fades slowly: a 150 px line at 145 px above the hero centre (270, 305), and one at 245 px above it
+  const gl = longest((i) => [270 - i, 160], 0, 150), gu = longest((i) => [270 - i, 60], 0, 150);
+  // card shadow: straight down from the card bottom (y 570) over the 28 px it reaches, three columns
+  const sh = [100, 270, 440].map((cx) => longest((i) => [cx, 571 + i], 0, 30).best);
+  return { ground: Math.max(gl.best, gu.best), shadow: Math.max(...sh) }; }, shot);
+ok(run.ground <= 9, 'the ground under the grade is smooth: no stepped band longer than 9 px', run);
+ok(run.shadow <= 9, 'the card shadow under the grade is smooth', run);
+ok(!errs.length, 'page errors: ' + errs.join('; ')); await b.close();
+if (fails.length) { console.error('FAIL look-still-test:\n - ' + fails.join('\n - ')); process.exit(1); }
+console.log('look-still-test: ok');

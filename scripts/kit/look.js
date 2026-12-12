@@ -95,7 +95,7 @@ var PL = (function(){
   function card(e, o){ need(); o = o || {}; css(); var body = o.body || T.body, r = Math.max(32, Math.min(36, o.r || 34)), top = dL(body, 10), bot = dL(body, 4), w = Math.max(1 / dpr(), snap(2 * U()));
     if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
     e.classList.add('pl-card'); e.style.background = body; e.style.borderRadius = px(r); e.style.border = '0'; e.style.outline = '0';
-    e.style.boxShadow = '0 ' + px(18) + ' ' + px(40) + ' rgba(0,0,0,.30)';   // soft drop shadow only: no inset, no second ring, no neon
+    e.style.boxShadow = '0 ' + px(16) + ' ' + px(40) + ' rgba(0,0,0,.22)';   // ONE soft drop shadow (single blur, low alpha: fixed 12 Dec 2026, the stacked-looking .30 banded on a dark ground); no inset, no second ring, no neon. PL.ground adds the dither that keeps it smooth
     var edge = mk('div', e, { 'data-pl': 'edge', class: 'pl-edge' }, true);
     edge.style.borderRadius = 'inherit'; edge.style.padding = w + 'px'; edge.style.background = 'linear-gradient(180deg,' + top + ' 0%,' + mixC(top, bot, .55) + ' 22%,' + bot + ' 100%)';
     return { edge: edge, top: top, bot: bot }; }
@@ -105,11 +105,24 @@ var PL = (function(){
     var n = mk('div', host, { 'data-pl': 'ground' }, true), lg = lab(T.ground)[0], k20 = Math.max(1.15, Math.min(1.25, o.lift || 1.2)), lift = dL(T.ground, Math.max(lg * (k20 - 1), o.minL == null ? 7 : o.minL)), warm = mixC(lift, T.accent, Math.max(.25, Math.min(.30, o.warm == null ? .27 : o.warm)));
     n.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:-2;pointer-events:none;background:' + T.ground;
     GROUNDS.push({ n: n, host: host, hero: hero, lift: lift, warm: warm, r: Math.max(.45, Math.min(.55, o.r || .5)), breathe: o.breathe !== false, peak: o.peak == null ? 1 : o.peak, base: rect(hero.nodeType ? hero : host) });
+    if (o.dither !== false) dither(host);
     apply(0); return n; }
+  // 12 Dec 2026 fix: the lift is a SMOOTH radial falloff sampled at 28 stops (smoothstep, no stepped 24 / 52 / 80 % stops), neutral-to-warm, never darker than the ground,
+  // plus a fixed 1-2 level dither (the grain tile below, laid over the frame once) so the 8-bit steps that the finish grade stretches into rings and a hatch cannot show.
+  function smooth(k){ k = cl(k); return k * k * (3 - 2 * k); }
+  function groundGradient(g, R, x, y){ var N = 28, st = [], top = g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm;
+    for (var i = 0; i <= N; i++){ var r = i / N, a = smooth(r / .5), b = smooth((r - .22) / .78), c = mixC(mixC(top, g.lift, a), T.ground, b); st.push(c + ' ' + (r * 100).toFixed(1) + '%'); }
+    return 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + st.join(',') + ')'; }
   function groundAt(g, t){ var h = g.hero, hr, hh = rect(g.host);
     if (h && h.nodeType) hr = rect(h); else if (h) hr = { x: hh.x + h.x * hh.w, y: hh.y + h.y * hh.h, w: 0, h: 0 }; else hr = { x: hh.x + hh.w / 2, y: hh.y + hh.h / 2, w: 0, h: 0 };
     var x = (hr.x + hr.w / 2 - hh.x) * unit(g.host), y = (hr.y + hr.h / 2 - hh.y) * unit(g.host), R = g.r * frameW() * (g.breathe ? 1 + .025 * Math.sin(t * 2 * Math.PI / 3.6) : 1);
-    g.n.style.background = 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + (g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm) + ' 0%,' + mixC(g.warm, g.lift, .55) + ' 24%,' + g.lift + ' 52%,' + mixC(g.lift, T.ground, .6) + ' 80%,' + T.ground + ' 100%)'; }
+    g.n.style.background = groundGradient(g, R, x, y); }
+  var GRAIN = null;   // a 128 px tile of fixed noise (a linear congruential sequence: no Math.random), white at alpha 0-3 of 255: 0-2.8 levels of dither (the grade's tone curve stretches one level to about two, so less does not hide a step)
+  function grainURL(){ if (GRAIN) return GRAIN; var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d'), im = g.createImageData(128, 128), s = 1234567, i;
+    for (i = 0; i < 128 * 128; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = 255; im.data[i * 4 + 3] = Math.round((s >>> 24) / 255 * 3); }
+    g.putImageData(im, 0, 0); GRAIN = c.toDataURL('image/png'); return GRAIN; }
+  function dither(host){ if (host.querySelector(':scope > [data-pl=grain]')) return null; var n = mk('div', host, { 'data-pl': 'grain' });
+    n.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:40;pointer-events:none;background:url(' + grainURL() + ');background-size:' + (128 / dpr()).toFixed(3) + 'px'; return n; }
 
   // ---------- type scale: display, label, code, caption ----------
   var SCALE = { display: { px: 120, w: 800, mono: false, ls: '-.02em', lh: 1.04 }, label: { px: 34, w: 500, mono: false, ls: '0', lh: 1.2 },
@@ -155,23 +168,31 @@ var PL = (function(){
   function ringBox(host, target, o){ var p = centre(host, target), u = unit(host), w, h, rad;
     if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); rad = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0; if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }
     else { w = h = 2 * (o && o.r || 28 * U() * 2); rad = '50%'; } return { p: p, w: w, h: h, rad: rad }; }
-  function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringBox(host, target, o), col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U()));
-    isolate(host);
+  // 12 Dec 2026 fix: a ring grows to the target plus a small margin (never a flat 2.0x: on a big target that wrapped a whole keyboard past both frame edges) and always stays inside the frame.
+  // ringScale(box { cx, cy, w, h }, frame { x0, y0, x1, y1 } (same space as the box), want, margin) -> the largest scale <= want with the grown box 1 px inside the frame and at most `margin` past the target
+  function ringScale(b, f, want, margin){ var m = Math.max(b.w, b.h) || 1, s = Math.min(want || 2, 1 + 2 * margin / m);
+    s = Math.min(s, 2 * Math.min(b.cx - f.x0 - 1, f.x1 - 1 - b.cx) / (b.w || 1), 2 * Math.min(b.cy - f.y0 - 1, f.y1 - 1 - b.cy) / (b.h || 1)); return Math.max(1, s); }
+  function frameIn(host){ var a = rect(host), u = unit(host); return { x0: -a.x * u, y0: -a.y * u, x1: (frameW() - a.x) * u, y1: (frameH() - a.y) * u }; }
+  // the box itself is held inside the frame too (a target wider than the frame is cut back to it); sc is the grown scale for this ring
+  function ringFit(host, B, want, margin){ var f = frameIn(host), x0 = Math.max(B.p.x - B.w / 2, f.x0 + 1), x1 = Math.min(B.p.x + B.w / 2, f.x1 - 1), y0 = Math.max(B.p.y - B.h / 2, f.y0 + 1), y1 = Math.min(B.p.y + B.h / 2, f.y1 - 1);
+    B.p = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; B.w = Math.max(2, x1 - x0); B.h = Math.max(2, y1 - y0); B.rmax = Math.min(B.p.x - f.x0, f.x1 - B.p.x, B.p.y - f.y0, f.y1 - B.p.y); B.sc = ringScale({ cx: B.p.x, cy: B.p.y, w: B.w, h: B.h }, f, want, margin == null ? 100 * U() * unit(host) : margin); return B; }
+  function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B;
+    isolate(host); B = ringFit(host, ringBox(host, target, o), o.to || 2, o.margin);
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> 2.0x in 0.30 s power2.out, alpha .55 -> 0
-    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) return { o: 0 }; var k = OUT2(p); return { s: mix(1, o.to || 2, k), o: a0 * (1 - k) }; });
+    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) return { o: 0 }; var k = OUT2(p); return { s: mix(1, B.sc, k), o: a0 * (1 - k) }; });   // fades to 0 at 0.30 s: no line is left
     var id = o.id || (target.nodeType ? idOf(target) : 'ring'); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
     if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
     return { t0: at, t1: at + d, ring: ring }; }
-  function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringBox(host, target, o), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
+  function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringFit(o.host || (target.nodeType ? target.offsetParent : null) || document.body, ringBox(o.host || (target.nodeType ? target.offsetParent : null) || document.body, target, o), 2.3, o.margin), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
     isolate(host); BURSTS++; if (BURSTS > 2) WARN.push('burst at ' + at.toFixed(2) + ' s: a third tick-ray burst (1-2 big beats only; use PL.arrive for the rest)');
     var r0 = Math.max(B.w, B.h) / 2, d = .30, gone = .47, len = 14 * U() * 2 / 2, th = Math.max(1 / dpr(), snap(3 * U())), box = mk('div', host, { 'data-pl': 'burst' }, true);
     box.style.cssText = 'position:absolute;left:' + B.p.x.toFixed(1) + 'px;top:' + B.p.y.toFixed(1) + 'px;width:0;height:0;pointer-events:none;z-index:-1';
     var rays = []; for (var i = 0; i < n; i++) { var r = document.createElement('div'); r.className = 'pl-ray'; r.style.cssText = 'width:' + len.toFixed(1) + 'px;height:' + th + 'px;margin-top:' + (-th / 2) + 'px;background:' + col + ';border-radius:' + th + 'px;opacity:0'; box.appendChild(r); rays.push(r); }
     rays.forEach(function(r, i){ var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
-      fx(r, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; var k = OUT2(p), rad = mix(r0 * 1.04, r0 * 2.3, k); return { tx: c * rad, ty: s * rad, rz: a, o: 1 - P(t, at + d * .35, at + gone) }; }); });
+      fx(r, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; var k = OUT2(p), rad = mix(Math.min(r0 * 1.04, B.rmax - len - 2), Math.min(r0 * B.sc, B.rmax - len - 2), k); return { tx: c * rad, ty: s * rad, rz: a, o: 1 - P(t, at + d * .35, at + gone) }; }); });
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0';
-    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; return { s: mix(1, 2.3, OUT2(p)), o: .7 * (1 - P(t, at + d * .35, at + gone)) }; });
+    fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; return { s: mix(1, B.sc, OUT2(p)), o: .7 * (1 - P(t, at + d * .35, at + gone)) }; });
     if (target.nodeType) fx(target, function(t){ var u2 = t - at; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the hero pops about +8 % for 2 frames, then settles
     cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
@@ -184,7 +205,8 @@ var PL = (function(){
     list.forEach(function(e, i){ var id = o.id ? o.id + (list.length > 1 ? i : '') : idOf(e), d = o.d == null ? .36 : o.d, st = o.stagger == null ? .067 : o.stagger, t1 = o.land != null ? o.land + i * st : (o.at || 0) + i * st + d, t0 = t1 - d, settle = o.settle == null ? .13 : o.settle, over = o.over == null ? .015 : o.over;
       if (!o.fast && (d < .30 || d > .40)) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: ' + d + ' s is outside 0.30-0.40 s');
       var src = Array.isArray(o.from) ? o.from[i] || o.from[0] : o.from, a = rect(e), u = unit(e), sx, sy;
-      if (src && src.nodeType) { var b = rect(src); sx = b.x + b.w / 2; sy = b.y + b.h / 2; if (list.length > 1 && !Array.isArray(o.from)) { sx += (i - (list.length - 1) / 2) * a.w * 1.1; sy = b.y + b.h * .85; } }   // parts leave from separate points one part-width apart, never stacked else if (src && src.x != null) { sx = src.x; sy = src.y; }
+      if (src && src.nodeType) { var b = rect(src); sx = b.x + b.w / 2; sy = b.y + b.h / 2; if (list.length > 1 && !Array.isArray(o.from)) { sx += (i - (list.length - 1) / 2) * a.w * 1.1; sy = b.y + b.h * .85; } }   // parts leave from separate points one part-width apart, never stacked
+      else if (src && src.x != null) { sx = src.x; sy = src.y; }   // an {x, y} source (screen px): fixed 12 Dec 2026 (the else-if had slipped into the comment above, so an {x, y} source warned "no source")
       if (sx == null) { WARN.push('travel ' + id + ': no source on screen (a part flies out of something visible, never pops in)'); sx = a.x + a.w / 2; sy = a.y + a.h / 2 - 1; }
       var S = { x: (sx - (a.x + a.w / 2)) * u, y: (sy - (a.y + a.h / 2)) * u }, dist = Math.hypot(S.x, S.y), frac = dist / u / frameW();
       if (frac < .12) WARN.push('travel ' + id + ' at ' + t0.toFixed(2) + ' s: only ' + (frac * 100).toFixed(1) + ' % of the frame width (a travel is 25-40 %; 12 % is the least)');
@@ -217,7 +239,9 @@ var PL = (function(){
     cover(id, from, to, 'idle', to); LOG.push({ kind: 'idle', t0: from, t1: to, id: id }); return { t0: from, t1: to, kind: kind }; }
   // rings: ONE quiet hairline halo 54 px out that pulses behind a hero (client: never a stack of resting outlines): the hero's own idle life
   function rings(hero, o){ need(); o = o || {}; var host = o.host || hero.offsetParent || document.body, B = ringBox(host, hero, o), col = o.color || T.accent, from = o.from || 0, to = o.to == null ? dur(o) : o.to, gap = 54 * U() * 2 / 2, id = o.id || idOf(hero) + '-rings'; isolate(host);
-    for (var i = 0; i < 1; i++) (function(i){ var pad = gap * (i + 1), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
+    var FR = frameIn(host), room = Math.min(B.p.x - B.w / 2 - FR.x0, FR.x1 - B.p.x - B.w / 2, B.p.y - B.h / 2 - FR.y0, FR.y1 - B.p.y - B.h / 2) - 2;   // the halo stays inside the frame: on a hero near an edge it sits closer (12 Dec 2026 fix)
+    if (room < 4) { WARN.push('rings ' + id + ': no room for a halo inside the frame (skipped)'); return { t0: from, t1: from }; }
+    for (var i = 0; i < 1; i++) (function(i){ var pad = Math.min(gap * (i + 1), room), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
       n.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2 - pad).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2 - pad).toFixed(1) + 'px;width:' + (B.w + 2 * pad).toFixed(1) + 'px;height:' + (B.h + 2 * pad).toFixed(1) + 'px;border-radius:' + (B.rad === '50%' ? '50%' : (parseFloat(B.rad) + pad).toFixed(1) + 'px') + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
       fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * (.16 + .08 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
     cover(id, from, to, 'rings', to); LOG.push({ kind: 'rings', t0: from, t1: to, id: id }); return { t0: from, t1: to }; }
@@ -296,6 +320,6 @@ var PL = (function(){
     merge(); window.PL_PROBLEMS = problems; window.PL_AUDIT = audit; css(); }
   var PL = { use: use, card: card, ground: ground, type: type, captions: captions, arrive: arrive, burst: burst, travel: travel, idle: idle, rings: rings, into: into, alive: alive,
     problems: problems, audit: audit, apply: apply, timeline: function(){ return LOG.slice().sort(function(a, b){ return a.t0 - b.t0; }); }, reset: reset, install: install, refs: null,
-    color: { dL: dL, scaleL: scaleL, mix: mixC, lab: lab, rgb: rgb, hex: hex }, SCALE: SCALE };
+    ringScale: ringScale, color: { dL: dL, scaleL: scaleL, mix: mixC, lab: lab, rgb: rgb, hex: hex }, SCALE: SCALE };
   return PL;
 })();

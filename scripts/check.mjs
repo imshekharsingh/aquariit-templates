@@ -203,7 +203,9 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
     postText(j, label);
     // the shared kits (scripts/channel3/kit3d.js, kit25d.js, scripts/explainer/kitmotion.js) are copied into each scene that uses them: a stale copy fails (node scripts/channel3/kit-inline.mjs <scene>)
     { const sc = j.seek && existsSync(join(root, j.seek)) ? readFileSync(join(root, j.seek), 'utf8') : '';
-      for (const k of KITS) { const cp = kitCopy(sc, k); if (cp !== null && cp !== kitText(k)) err(`${label}: its copy of the ${k.name} kit is stale; run node scripts/channel3/kit-inline.mjs ${j.seek}`); } }
+      // 12 Dec 2026: a scene a builder is mid-draft on keeps its frozen copy of the LOOK kit (never retrofit work in flight; ground rule 1) and is only reported; the builder runs kit-inline on it and removes it from this list
+      const LOOK_FROZEN = ['scripts/explainer/68-enterkey.html'];
+      for (const k of KITS) { const cp = kitCopy(sc, k); if (cp !== null && cp !== kitText(k)) { const m = `${label}: its copy of the ${k.name} kit is stale; run node scripts/channel3/kit-inline.mjs ${j.seek}`; if (/^look /.test(k.name) && LOOK_FROZEN.includes(j.seek)) console.log('note (look kit fixes 12 Dec, in-flight scene kept as is): ' + m); else err(m); } } }
     // Channel 3 (owner, 31 Oct 2026: true stories, every claim in two sources): the sources the app lists and copies as a comment
     if (dir === 'scripts/channel3') {
       const src = Array.isArray(j.sources) ? j.sources : [];

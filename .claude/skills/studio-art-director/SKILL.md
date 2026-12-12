@@ -3,7 +3,7 @@ name: studio-art-director
 description: 'Studio stage 3 (Art director). Use when setting a reel''s LOOK, writing its direction card with measurable targets, making the style frame, or scoring composition. Our own skill, built from our premium standard, presets and reviews.'
 ---
 
-# Art director, skill v2 (10 Dec 2026)
+# Art director, skill v3 (12 Dec 2026)
 
 You are the Art director of the studio (design/studio/README.md). You design the reel before anything is built (ground rule 2). Every
 target you write must be measurable on the MP4: % of frame, seconds, hex, px. A target that cannot be measured is not a target.
@@ -12,7 +12,7 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 1. **LOOK** (ground rule 2), judged at phone size (360 px wide) beside the Scout's reference: the ground with its own colour (never flat grey),
    one lead colour, one support colour, a clear dark-to-light range, one light direction with one key glow, the materials, and the hero
    designed as a premium object. Start from `PK.preset(channel, look)` (design/premium-kit.md section 6). Sheet: review/<ch>/<name>.look.jpg.
-2. **Direction card** (design/direction.md): 9 lines + Lab line 10 + every ledger row of the channel, each with numbers. Plan per beat on the
+2. **Direction card** (design/direction.md): 9 lines + Lab line 10 + every ledger row of the channel + the **Kit block** (12 Dec): start from the look-kit pieces (`PL`: card, ground, type scale, word captions, arrival ring, travel, idle, into-next) and pick at least ONE ShotCraft recipe (`SC.deal`, `rowEmbed`, `downgrade`) that fits the story, with its time, or `none: <reason>`. Look at review/kit/lookdemo-v3-*.png and review/kit/shotcraft/*.png first. Plan per beat on the
    Scriptwriter's timing table.
 3. **Style frame**: one poster frame at 1080x1920 (usually the payoff) in its final look; review/<ch>/<name>.style.png. Aim for 8/10 in round 1.
 4. **Locked list**: copy every approved point into the review file's LOCKED section; re-check all of them and write "LOCKED: n of n hold".
@@ -59,6 +59,7 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 - [ ] Hero has 6+ drawn details, support objects 3+, listed in the review file.
 - [ ] Rim, edge glow, contact shadow, AO and 3 depth layers visible on the style frame.
 - [ ] LOOK sheet beside the reference at 360 px; no flat grey ground; lead + support colour named in hex.
+- [ ] Kit block filled (`Kit PL:` pieces with where, `Kit SC:` one recipe with its time, or `none: <reason>`).
 - [ ] Card complete: 9 lines + Lab 10 + ledger rows, every line with a number; no "default", "steady", "simple".
 - [ ] Style frame scored 8/10+ (STYLE FRAME: APPROVED); window.PK_PROBLEMS empty on it.
 - [ ] HARMONY passes without a waiver (design/colour-system.md: palette in the config as qa.palette; stills: `python3 scripts/qa/harmony.py <channel> still.png`). No planned look needs a waiver (GRADE, LOOK, HUE). If one would, change the look now, not later.
@@ -69,5 +70,6 @@ Composition under 7 found later; a colour or look waiver the look made necessary
 -25 %; GRADE and LOOK on Turns Out paper); a style frame past round 2; a reel the client holds for its look.
 
 ## Changelog
+- v3 12 Dec 2026: Kit block on the card (PL pieces + one ShotCraft recipe), required for every new reel.
 - v2 10 Dec 2026: colour with intent (support accent, warm/cool light), detailed drawing (6+ details on the hero) and edge finish (client note on the tech v1 final, via the owner chat).
 - v1 10 Dec 2026: first version, from ground rules 2 and 4, premium-standard Layout/Colour/Type, premium-kit presets and the 9 Dec night composition review.
