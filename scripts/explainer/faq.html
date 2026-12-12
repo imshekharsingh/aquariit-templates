@@ -1926,7 +1926,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR); PK.reset(DUR); SC.reset();
     [].forEach.call(document.querySelectorAll('[data-sc]'), function(e){ e.remove(); });   // anchors() runs twice (page load, then the real voice): SC leaves its veil and strike lines in the DOM, PL cleans its own
-    var S = V.starts(), i; A.s1 = S[1] != null ? S[1] : W('open', 3); A.s2 = S[2] != null ? S[2] : W('give', 1); A.s3 = S[3] != null ? S[3] : W('now', 1); A.s4 = S[4] != null ? S[4] : W('the', 3); A.end = V.end - V.lead; A.loop = DUR - .6;
+    var S = V.starts(), i; A.s1 = S[1] != null ? S[1] : W('open', 3); A.s2 = S[2] != null ? S[2] : W('give', 1); A.s3 = S[3] != null ? S[3] : W('now', 1); A.s4 = S[4] != null ? S[4] : W('the', 3); A.end = V.end - V.lead; A.loop = DUR - .9;
     var m = document.createElement('span'); document.body.appendChild(m);
     HLS = HL.map(function(h){ m.innerHTML = h.replace(/<s>.*?<\/s>/, '').replace(/<\/?u>/g, ''); m.style.cssText = "position:absolute;left:-999px;white-space:pre;font:800 94px/100px 'Sora';letter-spacing:-.05em"; var w = m.getBoundingClientRect().width; return w > 446 ? 94 * 446 / w : 94; }); m.remove();
     // L1: the fault on frame 0 (one answer open, the finger opens a second): every answer stays open
