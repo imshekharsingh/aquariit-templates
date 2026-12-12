@@ -5721,7 +5721,7 @@
   "channel": "web",
   "postOn": "2026-12-13",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why does your Show button submit the whole form? 👆 A <button> inside a <form> is a submit button unless you say otherwise, so one tap on Show sends the form.\n\nThe fix is one attribute: type=\"button\". Now Show only shows the password and nothing is sent. Say it on every button that is not meant to submit.\n\nSave this for your next login form.",
   "aiLabel": false,
   "about": "Why does your Show button submit the whole form? A button inside a form submits it by default; add type=\"button\" and it only shows the password.",
