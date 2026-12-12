@@ -61,7 +61,9 @@ TIMING (Voice check run 48931892329 for lines 4-5; lines 1-3 from runs 489189622
 SCRIPT: TIMED 12 Dec 37 words, plan 14.3 s of speech, 2.6 w/s; pauses 1.1 / 1.1 / 1.1 / 1.5 (payoff after "return": the tap and the rows); voice.at [0.2, 3.1, 6.3, 9.3, 12.45], dur 15.5; protected: return, search, box
 
 ## CLIENT
-CURRENT DRAFT: #4 (Draft gate PASS, run 48938398775, 12 Dec; in the app, waits for the grade)
+12 Dec: client: "Let's finalise draft 4" = Good (owner chat call, verbatim in chat). YES to the ONE render (about $5-8, past the cap, approved).
+CURRENT DRAFT: #4 (Draft gate PASS fd8ff85f, run 48938398775, 12 Dec; in the app)
+DRAFT #4 (2026-12-12): Good (client: "Let's finalise draft 4", owner chat call, verbatim in chat)
 
 ## MANDATORY GATE (design/mandatory.md; evidence from the Draft gate run 48933830536, PASS 00bcf070, and the grader's phone-speed read; the render's own lines are pasted after the render)
 1. Topic: PASS: a phone search box whose Enter key says "return" is something every viewer has typed on; enterkeyhint was only 1 of 5 lines in the 29 Nov formfixes list reel, never a reel of its own; one fix, no list (rules-web A3), a phone annoyance seen as a user (rule 1)
@@ -86,4 +88,4 @@ CURRENT DRAFT: #4 (Draft gate PASS, run 48938398775, 12 Dec; in the app, waits f
 PREMIUM: animation 8/10 (the grader's phone-speed read of draft #2, 12 Dec: hook 8.5, middle 8, push 8.5, results 8; every line has a cause, a travel and a reaction), cleanliness 8/10 (one card edge, no rings or bands under the kit ground and shadow, legends on a 40 px type scale), premium 8/10 (sand keyboard hero, one light direction, drawn sneakers; the grader's overall feel 8/10)
 LOCKED: all lines hold on draft #2 (palette, one 392 css column, push 1.31x, script v4, sand keyboard, pill 38 px under the keyboard, hook 3 lines)
 LOCKED (owner chat 12 Dec): camera push 1.14x + key lift 1.12 (replaces 1.31x/about 1.4x: SAFE ZONE at speed); opening 1.12x eased to 1.0x over 2.8 s.
-PREFLIGHT-ALL: PASS fd8ff85f (showreel-68-enterkey, 27 s)
+PREFLIGHT-ALL: PASS fd8ff85f (showreel-68-enterkey, 28 s)
