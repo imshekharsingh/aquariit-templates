@@ -75,3 +75,8 @@ brief or review note that conflicts with them is changed, not followed.
   benefits), then put it back in, even if that means reworking a draft. Switching it off is not a fix; the owner chat is told what misbehaved.
 - Rule 1 still holds: a point the client already approved is never undone by the re-introduction.
 
+
+## 10. Every reel starts with an Opus art-direction pass (client, 12 Dec 2026: "use it from now, I don't want any further garbage")
+- Before any builder writes a scene, the Opus grader runs studio-art-director for that reel: look, palette (ground with colour and light, lead + support), the ONE colour moment, the hero designed as a premium object, how each beat hands over to the next (old group leaves as the next arrives), and a style frame/comp beside Ref 42 (Ref 42 and 43 = 9, lazy-v3 = 8; never ask the client for a reference). Output: measurable targets in the direction card (hex, px, seconds) plus the Kit PL / Kit SC block.
+- The builder works to that card. The grader grades every still sheet and draft beside Ref 42 against the client's six points (detailing, animation, colour choices, coming alive, flowing in and out, edge finish), each PASS/FAIL with a time; anything below Ref 42 level goes back before the client sees it.
+- Cost about $1-2 per reel (client approved 12 Dec). The owner chat checks a builder's real spend against its session record (get_session usage cost), not its own report.
