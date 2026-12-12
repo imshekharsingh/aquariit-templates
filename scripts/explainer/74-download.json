@@ -1,0 +1,149 @@
+{
+ "name": "showreel-74-download",
+ "seek": "scripts/explainer/74-download.html",
+ "style": "A file card on a phone: tapping Download opens the PDF in a viewer; one attribute, download, and the next tap saves the file to Downloads with a tick.",
+ "dur": 18.5,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.39,
+ "palette": "black",
+ "voice": {
+  "text": "Why does Download open the PDF instead? A plain link to a PDF just opens it in a viewer. Add the download attribute to the link. Now the browser downloads the file instead of opening it. Save this for your next download button.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 1,
+  "at": [
+   0.2,
+   3.39,
+   7.4,
+   10.23,
+   14.75
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    50,
+    400,
+    490,
+    726
+   ],
+   "subject": [
+    330,
+    540,
+    462,
+    592
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "opens"
+   },
+   "after": {
+    "say": "downloads"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0e0c14",
+    "#553a7a",
+    "#17142e"
+   ],
+   "lead": "#62e3b5",
+   "support": [
+    "#f0c274",
+    "#d79c47"
+   ],
+   "alert": "#c4694f",
+   "ink": [
+    "#e9f2ee",
+    "#a689d0"
+   ]
+  },
+  "subject": [
+   60,
+   410,
+   480,
+   714
+  ]
+ },
+ "caption": "Why does Download open the PDF instead? 👆 A plain link to a PDF is just a link, so the browser opens the file in its viewer and your user is stuck there.\n\nThe fix is one attribute: download. Now the browser downloads the file instead of opening it, with no JavaScript.\n\nMDN: download only works for same-origin URLs (and blob: or data: links); for other sites it is ignored and the link opens as usual. Browsers may still ask before saving, depending on settings. You can also give it a name: download=\"invoice-dec.pdf\".\n\nSave this for your next download button.",
+ "keywords": [
+  "html download attribute",
+  "link opens pdf instead of downloading",
+  "force file download html",
+  "HTML link tips",
+  "html tips",
+  "web development",
+  "UI design"
+ ],
+ "hashtags": [
+  "#htmltips",
+  "#html",
+  "#webdev",
+  "#frontenddev",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+   "note": "MDN <a> element, download attribute (read 13 Dec 2026): causes the browser to treat the linked URL as a download; only works for same-origin URLs, same-origin blob: and data: schemes, otherwise ignored; browsers may prompt or save automatically."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 18.5,
+  "beats": [
+   [
+    0,
+    7.0,
+    "the link opens a viewer"
+   ],
+   [
+    7.0,
+    13.2,
+    "one attribute"
+   ],
+   [
+    13.2,
+    18.5,
+    "the file downloads"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.6
+   ],
+   [
+    6.6,
+    18.5
+   ]
+  ],
+  "moves": [
+   [
+    4.6,
+    5.0,
+    "arrow dot"
+   ],
+   [
+    7.4,
+    14.2,
+    "attribute types and lands, flip, tap, saved, pull (one run, counted as one move)"
+   ]
+  ]
+ }
+}
