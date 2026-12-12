@@ -1896,9 +1896,9 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   var QS = ['Shipping time?', 'Change my size?', 'Ship abroad?', 'Can I return it?'];
   var AS = ['Two days, free over $40.', 'Yes, within 30 days.', 'To 40 countries.', 'Yes, free for 60 days.'];
   var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-  var SAND = ['#ead9bb', '#dcc59f'], TERRA = ['#c9765c', '#9e4f3a'], BLUEL = ['#7fb0f7', '#4f89e4'];
+  var SAND = ['#ead9bb', '#dcc59f'], TERRA = ['#c9765c', '#9e4f3a'], BLUEL = ['#86b3f0', '#5b8fdc'];
   (function build(){ var h = '<div id="pg0" class="a"><svg viewBox="0 0 24 24" fill="none" stroke="#8d94a5" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search help</span></div><div id="pg1" class="a">POPULAR QUESTIONS</div>';
-    QS.forEach(function(q, i){ h += '<div class="it" id="it' + i + '"><div class="an" id="an' + i + '"><span>' + AS[i].replace(/\$/g, '&#36;') + '</span></div><div class="q" id="q' + i + '"><div class="qt" id="qt' + i + '">' + q + '</div>' + (i === WANT ? '<i id="lt" style="background:linear-gradient(180deg,#c9765c,#9e4f3a);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)"></i><i id="lb" style="background:linear-gradient(180deg,#7fb0f7,#4f89e4);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)"></i>' : '') + '<div class="tgw" id="tgw' + i + '"><div class="tg" id="tg' + i + '">faq</div></div><div class="ch" id="ch' + i + '">' + CHEV + '</div></div></div>'; });
+    QS.forEach(function(q, i){ h += '<div class="it" id="it' + i + '"><div class="an" id="an' + i + '"><span>' + AS[i].replace(/\$/g, '&#36;') + '</span></div><div class="q" id="q' + i + '"><div class="qt" id="qt' + i + '">' + q + '</div>' + (i === WANT ? '<i id="lt" style="background:linear-gradient(180deg,#c9765c,#9e4f3a);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)"></i><i id="lb" style="background:linear-gradient(180deg,#86b3f0,#5b8fdc);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)"></i>' : '') + '<div class="tgw" id="tgw' + i + '"><div class="tg" id="tg' + i + '">faq</div></div><div class="ch" id="ch' + i + '">' + CHEV + '</div></div></div>'; });
     h += '<div id="pulse" class="a"></div>'; $('sc').innerHTML = h;
     $('code').innerHTML = '<span id="ctx" class="a" style="left:12px;top:0;white-space:pre"></span>'; })();
   var HL = [
@@ -1910,11 +1910,11 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   var V, PH, A = {}, TAPS = [], TOG = [], PULSE = [], HLT = [], HLS = [], O0 = [1, 0, 0, 0];
   function W(w, n){ return V.at(w, n); }
   // ---- the camera: one connected scene, a slow drift that never stops (periodic: the last frame = frame 0) ----
-  function cam(t){ var z = 1 - .07 * phoneK(t); return { x: 256 + 14 / z, y: 302 + 182 / z, z: z }; }   // the phone beat pulls back to 0.93 about the card's top: 32 px of air above the caption pill, and the page visibly runs on   // a still frame: text stays on whole device pixels (LOOKKIT); the life is in the objects (idle edge, rows, tags, the phone page)
+  function cam(t){ var z = 1 - .06 * phoneK(t); return { x: 256 + 14 / z, y: 302 + 182 / z, z: z }; }   // the phone beat pulls back to 0.93 about the card's top: 32 px of air above the caption pill, and the page visibly runs on   // a still frame: text stays on whole device pixels (LOOKKIT); the life is in the objects (idle edge, rows, tags, the phone page)
   function scr(c, wx, wy){ return [(wx - c.x) * c.z + 270, (wy - c.y) * c.z + 484]; }
   // ---- the phone page (line 2): the card morphs into a phone body, the page scrolls under the thumb, the card comes back ----
-  function phoneK(t){ return IO(P(t, A.mph0, A.mph0 + .75)) * (1 - IO(P(t, A.back0, A.back0 + .65))); }
-  function scrollS(t){ return PB * E.out3(P(t, A.swipe, A.swipe + .62)) * (1 - IO(P(t, A.back0, A.back0 + .45))); }
+  function phoneK(t){ return IO(P(t, A.mph0, A.mph0 + .9)) * (1 - IO(P(t, A.back0, A.back0 + .8))); }
+  function scrollS(t){ return PB * E.out3(P(t, A.swipe, A.swipe + .72)) * (1 - IO(P(t, A.back0, A.back0 + .45))); }
   // ---- the answers: each opens or folds in 0.7 s on its toggle; the state at t is the chain of toggles before it ----
   function openAt(i, t){ var v = O0[i], from = v;
     for (var j = 0; j < TOG.length; j++) { var g = TOG[j]; if (g.i !== i || t < g.t) continue; var k = EASE(P(t, g.t, g.t + .7)); from = v; v = mix(from, g.v, k); }
@@ -1935,8 +1935,8 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     KM.bugs([.05, 1.65], { g: .3 });
     // L2: the page keeps growing: the card becomes a phone page; a third answer opens, the wanted row ("Can I return it?") goes terracotta and slides out under the glass; the page scrolls under the thumb
     A.grow = W('growing', 1); A.qst = W('question', 1); A.lose = W('slides', 1); A.place = A.lose;
-    A.mph0 = Math.max(A.s1 - .1, 2.5, A.grow - .8); A.tap4 = Math.max(A.mph0 + .95, A.qst + .3, A.lose - .75); TAPS.push({ t: A.tap4, i: 2 }); TOG.push({ i: 2, t: A.tap4, v: 1 });
-    A.swipe = Math.max(A.tap4 + .85, A.lose - .05); A.back0 = A.swipe + .62; A.qm = A.lose + .45;
+    A.mph0 = Math.max(A.s1 - .1, 2.5, A.grow - .8); A.tap4 = Math.max(A.mph0 + 1.05, A.qst + .3, A.lose - .75); TAPS.push({ t: A.tap4, i: 2 }); TOG.push({ i: 2, t: A.tap4, v: 1 });
+    A.swipe = Math.max(A.tap4 + .85, A.lose - .05); A.back0 = A.swipe + .8; A.qm = A.lose + .45;
     // L3: the card is back; the header becomes <details name="faq"> (the code pill travels out of the count badge, typed on "details" and "name"); a blue tag flies from name="faq" into each row
     A.code = Math.max(A.s2 - .05, A.back0 + .8); A.det = Math.max(W('details', 1) - .05, A.code + .75); A.nm = Math.max(W('name', 1) - .1, A.det + .4);
     A.tg0 = A.nm + .3;
@@ -1993,7 +1993,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     PL.arrive($('qm'), A.qm + .2, { color: RED, id: 'qm' });
     // one burst on the wanted row when it turns blue (the one big beat of the reel); the stage light on it for the proof; rowEmbed lays the page block into the phone page as it scrolls in
     PL.burst($('q' + WANT), A.op + .02, { color: ACC, id: 'found', r: 40 });
-    SC.spot($('card'), $('q' + WANT), A.spot, { d: .4, hold: 1.0, dim: .42, z: 5, tint: '29,35,49' });
+    SC.spot($('card'), $('q' + WANT), A.spot, { d: .4, hold: .7, dim: .3, z: 5, tint: '29,35,49' });
     SC.rowEmbed([$('pg1'), $('pg0')], A.swipe + .05, { accent: ACC });
     // edge light on the word that makes an object active, one at a time
     PA.edgeLight($('q0'), A.stays - .05, { color: REDQ, id: 'q0' });
@@ -2005,9 +2005,9 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     KM.cue({ t: 1.65, k: 'pop', g: .18, p: -1 });
     var swT = []; TOG.forEach(function(g){ if (g.t > .05 && swT.every(function(x){ return Math.abs(x - g.t) > .3; })) swT.push(g.t); });
     swT.forEach(function(x){ KM.cue({ t: x + .05, k: 'swish', d: .45, g: .16, p: .2 }); });
-    KM.transition('sharedElement', A.mph0, .75); KM.cue({ t: A.mph0, k: 'swish', d: .6, g: .16, p: -.4 });
+    KM.transition('sharedElement', A.mph0, .9); KM.cue({ t: A.mph0, k: 'swish', d: .6, g: .16, p: -.4 });
     KM.cue({ t: A.swipe, k: 'move', d: .6, g: .2, dir: -1, x: 255, x2: 255, r: .25 });
-    KM.transition('sharedElement', A.back0, .65); KM.cue({ t: A.back0, k: 'swish', d: .6, g: .16, p: .5 });
+    KM.transition('sharedElement', A.back0, .8); KM.cue({ t: A.back0, k: 'swish', d: .6, g: .16, p: .5 });
     KM.cue({ t: A.qm + .2, k: 'pop', g: .14, p: -2 });
     KM.cue({ t: A.code - .4, k: 'swish', d: .5, g: .16, p: .4 });
     KM.cue({ t: ts[0], k: 'swish', d: .6, g: .18, p: .6 }); KM.cue({ t: land[0], k: 'resolve', g: .26, x: 330, r: .3, notes: [57, 64, 69, 76] });
@@ -2036,7 +2036,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     $('world').style.transform = 'translate(' + (270 - c.x * c.z).toFixed(2) + 'px,' + (484 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(4) + ')';
     var fixK = IO(P(t, A.now - .1, A.now + .4)) * (1 - IO(P(t, A.loop, DUR))), ctr = scr(c, CARD.x + CARD.w / 2, CARD.y + CARD.h / 2 + 10), R = 470;
     if (!GRN) { var gr = document.querySelector('[data-pl=grain]'); GRN = gr ? getComputedStyle(gr).backgroundImage : 'none'; }
-    $('pool').style.background = poolGrad(ctr[0], ctr[1], R, '179,95,72', .32 * (1 - fixK)) + ',' + poolGrad(ctr[0], ctr[1], R, '93,152,240', .34 * fixK) + ',' + GRN; $('pool').style.backgroundSize = 'auto,auto,64px 64px';   // the pool carries its own copy of the kit's dither tile on top of the kit's (a steep pool bands under the finish grade)
+    $('pool').style.background = poolGrad(ctr[0], ctr[1], R, '179,95,72', .32 * (1 - fixK)) + ',' + poolGrad(ctr[0], ctr[1], R, '93,152,240', .3 * fixK) + ',' + GRN; $('pool').style.backgroundSize = 'auto,auto,64px 64px';   // the pool carries its own copy of the kit's dither tile on top of the kit's (a steep pool bands under the finish grade)
     // ---- the phone page: bezel, island and home bar grow out of the card; the page scrolls under the thumb ----
     var pk = phoneK(t), sy = scrollS(t);
     $('card').style.borderRadius = mix(17, 25, pk).toFixed(2) + 'px';
@@ -2125,7 +2125,8 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   }
   function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function finger(t, c){
-    var EX = 560, EY = 860;
+    var EX = 440, EY = 905;   // the resting hand stays clear of the right border (EDGES): the tip peeks in from the bottom
+    
     if (A.swipe != null && t >= A.swipe - .55 && t < A.swipe + 1.1) {   // the swipe on the phone page: in from the corner, the glass is pressed, the thumb drags down with the page, lifts away
       var s = t > A.swipe + .62 ? PB : scrollS(t), p = scr(c, CARD.x + LIST.x + 340, CARD.y + LIST.y + 96 + s);
       if (t < A.swipe) { var e = EASE(P(t, A.swipe - .55, A.swipe - .02)), q0 = scr(c, CARD.x + LIST.x + 340, CARD.y + LIST.y + 96); return [mix(EX, q0[0], 1 - (1 - e) * (1 - e)), mix(EY, q0[1], e)]; }
