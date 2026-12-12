@@ -68,3 +68,10 @@ brief or review note that conflicts with them is changed, not followed.
 ## 7. Results are measured
 - Every week the reach audit compares the reels made under these rules with the ones before (skip in the first 3 s, reach, sends). What does not move
   the numbers is dropped; what does is kept in the workflow.
+
+## 8. Fix the piece, then put it back (client, 12 Dec 2026)
+- Client, verbatim: "Always introduce improvements, if needs a fix apply it, then introduce it again. Even we need to rework a draft altogether."
+- When a new kit piece or improvement misbehaves in a reel, we never switch it off to get a clean frame. We fix the piece (in the kit, so every reel
+  benefits), then put it back in, even if that means reworking a draft. Switching it off is not a fix; the owner chat is told what misbehaved.
+- Rule 1 still holds: a point the client already approved is never undone by the re-introduction.
+

@@ -21,7 +21,7 @@ const page = `<!doctype html><meta charset=utf-8><body style="margin:0;backgroun
 <div id=chip style="position:absolute;left:30px;top:150px;width:90px;height:44px;border-radius:12px"></div></div>
 <script>${kit}
 window.DUR = 6; PK.reset(6); PL.install(); var g = function(i){ return document.getElementById(i); }; PL.use('web'); PL.ground(g('st'), g('hero')); PL.card(g('card'));
-PL.arrive(g('kb'), 1, { id: 'kb' }); PL.burst(g('kb'), 2, { id: 'kbb' }); PL.arrive(g('chip'), 3, { id: 'chip' }); PL.rings(g('chip'), { from: 0, to: 6, id: 'chiprings' });
+PL.card(g('hero')); PL.arrive(g('hero'), 4, { id: 'hero' }); PL.rings(g('hero'), { from: 0, to: 6, id: 'herorings' }); PL.arrive(g('kb'), 1, { id: 'kb' }); PL.burst(g('kb'), 2, { id: 'kbb' }); PL.arrive(g('chip'), 3, { id: 'chip' }); PL.rings(g('chip'), { from: 0, to: 6, id: 'chiprings' });
 PK.publish(); PF.finish('web', { dur: 6 }); window.seek = function(t){ PK.apply(t); PF.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`;
 writeFileSync(join(dir, 'p.html'), page);
 const b = await chromium.launch(), errs = [];
@@ -57,6 +57,16 @@ const run = await p.evaluate(async (b64) => { const im = new Image(); im.src = '
   return { ground: Math.max(gl.best, gu.best), shadow: Math.max(...sh) }; }, shot);
 ok(run.ground <= 9, 'the ground under the grade is smooth: no stepped band longer than 9 px', run);
 ok(run.shadow <= 9, 'the card shadow under the grade is smooth', run);
+
+// ---- (c) 12 Dec 2026 ring follow-up: ONE outline per target, and a ring never crosses into a neighbouring card ----
+// sampled every frame: (1) no two visible outlines (ring / halo) are concentric on the same target (centres within 3 px, both above alpha .05); (2) no visible outline box intersects a card that is not its own target
+const rr = await p.evaluate(() => { const dbl = [], hit = [], cards = [...document.querySelectorAll('.pl-card')].filter((c) => c.id !== 'hero').map((c) => [c, c.getBoundingClientRect()]);
+  for (let t = 0; t <= 6; t += 1 / 30) { window.seek(t); const vis = [...document.querySelectorAll('[data-pl=ring]')].map((e) => ({ e, r: e.getBoundingClientRect(), a: +getComputedStyle(e).opacity })).filter((x) => x.a > .05);
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) { const a = vis[i].r, b = vis[j].r; if (Math.abs((a.left + a.right) / 2 - (b.left + b.right) / 2) < 3 && Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < 3) dbl.push({ t: +t.toFixed(2) }); }
+    vis.forEach((x) => cards.forEach(([c, cr]) => { const r = x.r; if (r.left < cr.right - 1 && r.right > cr.left + 1 && r.top < cr.bottom - 1 && r.bottom > cr.top + 1) hit.push({ t: +t.toFixed(2), card: c.id }); })); }
+  return { dbl: dbl.slice(0, 3), hit: hit.slice(0, 3) }; });
+ok(!rr.dbl.length, 'a target never shows two concentric outlines (halo + arrival ring / burst ring)', rr.dbl);
+ok(!rr.hit.length, 'no arrival ring or halo box crosses into a neighbouring card', rr.hit);
 ok(!errs.length, 'page errors: ' + errs.join('; ')); await b.close();
 if (fails.length) { console.error('FAIL look-still-test:\n - ' + fails.join('\n - ')); process.exit(1); }
 console.log('look-still-test: ok');
