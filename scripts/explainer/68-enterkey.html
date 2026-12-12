@@ -1720,6 +1720,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.cue({ t: A.badge - .3, k: 'swish', d: .32, g: .3, p: .3 }); KM.cue({ t: A.badge, k: 'pop', g: .2, p: -3 });
     KM.cue({ t: A.chip - .3, k: 'swish', d: .32, g: .3, p: -.3 }); KM.cue({ t: A.chip, k: 'pop', g: .24, p: 2 });
     KM.cue({ t: A.morph + .05, k: 'hit', g: .4, p: 2 }); KM.cue({ t: A.tap, k: 'pop', g: .26, p: 4 }); KM.cue({ t: A.into, k: 'swish', d: .4, g: .34, p: .5 }); KM.cue({ t: A.into + .5, k: 'resolve', g: .38, x: 255, r: .3, notes: [57, 64, 69, 76] });
+    // the calm plan: hero moves only (typing, idle life and the cursor are not hero moves); one move per step, 1.5 s or more still in each
+    window.CALM = { dur: DUR, beats: [[0, A.chip - .5, 'return key'], [A.chip - .5, A.morph - .3, 'one attribute'], [A.morph - .3, DUR, 'search key and send']],
+      steps: [[0, A.chip - .5], [A.chip - .5, A.morph - .3], [A.morph - .3, DUR]],
+      moves: [[A.badge - .4, A.badge, 'badge'], [A.chip - .4, A.chip, 'attribute card'], [A.morph - .24, A.into + .78, 'search key, tap and rows (one run, counted as one move)']] };
     PK.publish();
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = W5[0].s - .12;
