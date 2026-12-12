@@ -3878,3 +3878,9 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - studio-ear on drafts/showreel-70-anchor-flip-d2.mp4 via Actions -> R2 -> ear (run 49010081814); pack-check run locally with that ear json and a temporary Pack line (the direction file was restored unchanged).
 - design/packs/ref-42.json: S4 corrected (gap share 10-35 %, the meter read 16 % on Ref 42 and 22 % on anchor-flip); S1 note added (anchor-flip near-mono). open-items 48 updated. 27 of 29 pack targets are NOT MEASURED without a measure.json: open.
 - Nothing touched: any reel file, gates, kit.
+
+## 13 Dec 2026 - new web reel showreel-74-download on the three-layer plan (project thread, client yes 12 Dec ~23:53 IST, cap $25)
+- Topic from the approved week plan (web Sun 13, the download attribute), fact from MDN <a> (same-origin only, browsers may prompt: in the caption). Scene built from 73-required's scene (same kit; new objects, story and colours): file card, a viewer that grows out of Download and takes over the card, the `<a download>` chip, badge opens -> saves, "Saved to Downloads" toast.
+- Direction card with `Pack: ref-42` and the pack's targets; voice timed on the real voice (Voice check 49010951031); captions.json entry hidden true, postOn 2026-12-16 placeholder (the client picks the date after the draft).
+- Local: PREFLIGHT-ALL PASS; FLOW continuity 91 %; known WARN: ALIVE REACT 3 of 5 key words. Next: ONE Draft (its run prints the ear and Pack report), then the draft in the app for the client's Good / Not yet. No render.
+- Nothing touched: anchor-flip files, gates, kit.

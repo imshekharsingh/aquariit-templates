@@ -5908,5 +5908,51 @@
    "source": "plan",
    "wordsPerS": 2.35
   }
+ },
+ "showreel-74-download": {
+  "channel": "web",
+  "postOn": "2026-12-16",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why does Download open the PDF instead? 👆 A plain link to a PDF is just a link, so the browser opens the file in its viewer and your user is stuck there.\n\nThe fix is one attribute: download. Now the browser downloads the file instead of opening it, with no JavaScript.\n\nMDN: download only works for same-origin URLs (and blob: or data: links); for other sites it is ignored and the link opens as usual. Browsers may still ask before saving, depending on settings. You can also give it a name: download=\"invoice-dec.pdf\".\n\nSave this for your next download button.",
+  "aiLabel": false,
+  "about": "Why does Download open the PDF instead? A plain link to a PDF opens it in a viewer; the download attribute makes the browser download the file.",
+  "concept": "one lavender file card on a warm indigo night: Download opens a viewer that takes over the card; one attribute, download, and the same tap saves the file",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does Download",
+    "open the PDF?"
+   ],
+   "t": 2.2
+  },
+  "hashtags": [
+   "#htmltips",
+   "#html",
+   "#webdev",
+   "#frontenddev",
+   "#webdesign"
+  ],
+  "keywords": [
+   "html download attribute",
+   "link opens pdf instead of downloading",
+   "force file download html",
+   "HTML link tips",
+   "html tips",
+   "web development",
+   "UI design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a file card whose Download button opens a viewer, then saves the file",
+   "hookType": "question",
+   "lengthS": 18.5,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
  }
 }

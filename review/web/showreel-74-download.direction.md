@@ -1,0 +1,26 @@
+# Direction card: showreel-74-download (web; post date set by the client after the draft; placeholder postOn 2026-12-16, hidden true)
+GO: client 12 Dec ~23:53 IST in the project thread ("Go now, cap $25": re-check the Ref 42 pack, then one new web reel on the three-layer plan, draft into the app; the client decides when to post).
+Pack: ref-42
+Layers (design/workflow.md "Three layers"): core C1-C16 scored by the grader; pack ref-42 targets below (report-only until Mon 21 Dec); the client's Good / Not yet is the label (design/studio/label-ledger.md).
+
+1. Hook: frame 0 shows a lavender file card (PDF icon, invoice.pdf, 240 KB with a sand "opens" badge, a Download button) on a warm indigo night ground; the headline "Why does Download open the PDF instead?" rises word by word from 0.15 s in the top 25 % of the frame, "PDF" in the problem colour (coral #d0765b); Download is tapped at 0.35 s and 1.45 s and each tap grows a dark PDF viewer out of the button that takes over the whole card (fully opaque by 0.65 s, the problem reads by 1 s) | Why: the fault is happening on frame 0 and fills the card, so the problem reads by 1 s
+2. Pacing curve: one change every 1.2-2 s: the two viewer takeovers 0.35-1.3 s and 1.45-2.4 s, hook lifts away at the start of line 2, an arrow dot flies from the "opens" badge to Download on "opens", the chip `<a download>` types after "Add", lands on the badge on "link", the badge flips to a mint "saves" with one burst on "downloads", the next tap shows "Saved to Downloads" over the button, the end pill for the last 2.5 s | Why: a visible change every 1.2-2 s keeps skip in the first 3 s low (reach audit)
+3. Camera: opening 1.07x held through the hook, then 1.0, a slow creep to 1.03, one push to 1.07x on the card from the chip landing (0.6 s, eased), pull out after the fix tap, slow drift to 1.05 | Why: a second view for VARIETY; the eye lands on the badge
+4. Light and mood: warm violet night ground #0e0c14 with a radial pool behind the hero (coral on the problem, crossfading to indigo-violet on the fix); ONE mid-tone hero (card #6b4c93 to #553a7a, lavender fields); coral only on the problem, mint #62e3b5 only on the fix; one accent region per frame | Why: its own colour day (OQA HUE) and the ref-42 look layer (V1, G4, G5)
+5. Type motion: hook words rise 14 px in 0.3 s each; caption pill word by word (key words opens, download, downloads in the accent on their frames: pack K1/K2); line 5 one two-line end pill ("download" in mint) | Why: one caption place, crisp text, key words on their frames
+6. Transitions: the viewer grows out of the button (scale 0.72 -> 1 with a small back ease, 0.3 s) and shrinks back into it; the opens face turns into the saves face in 0.2 s (never an empty slot); the toast rises out of the button on the fix tap | Why: cause then reaction, every object comes from something on screen (ref-42 T1-T4, T7)
+7. Sound moments: blips and a tick on each tap, swish + pop on the arrow dot, typing ticks on the chip, ONE accent hit on the flip to "saves", pop and blip on the toast, a resolve chord on the end; no bed whooshes on moves beyond the opening one; effects on events, not inside key words | Why: every move has a quiet cause sound and no word is masked (ref-42 S2-S4, S9)
+8. Rewatch moment: the badge flips from "opens" to a mint "saves" and the same tap that opened a viewer now drops the file into Downloads | Why: the same tap with two results is the satisfying beat to replay
+9. Payoff: the chip stays above the card, the toast reads "Saved to Downloads" and "Save this for your next download button." holds for the last 2.5 s | Why: something to copy and save
+10. Lab: (a) key words 66 px pill at 1080, hook 80 px; (b) the card floats all the way, sweeps through the holds; (c) ticks on the chip and each tap; (d) hits at most 6 dB over the bed; (e) violet card hue about 285 vs the last web reels (rose 350 on 73)
+
+Pack ref-42 targets copied (design/packs/ref-42.json; MEET / MISS / NOT MEASURED from scripts/qa/pack-check.mjs, report-only):
+- transitions T1 travel ease-in about 0.30 s; T2 landing overshoot about 1.5 %; T3 settle about 0.13 s; T4 stagger 33-133 ms; T7 no frame without a hero
+- sound S1 mono master; S2 effect onset 60-90 ms before the contact; S3 no effect in a key-word window; S4 10-35 % of confident effects in voice gaps (on events); S9 no bed music, no whooshes on moves
+- light G1 ground light follows the hero; G4 one accent region, 3-8 % of the frame; G5 colour switches on with meaning (opens sand -> saves mint on "downloads")
+- captions K1 key word and its visual event on the same frame; K2 caption word lights on the spoken onset
+- look V1 warm night ground, warm lift behind the hero; V2 inner-alive items in the hero (badge, chip caret, toast); V3 callbacks (the Download button is tapped three times: opens, opens, saves)
+
+Kit PL: card (frm, chip), ground, type scale, word captions (key words), arrival ring (taps, field), burst (badge flip), rings (end halo), idle (card, chip)
+Kit SC: none: one badge changing state and one toast need no list, rows or downgrade recipe
+STILLS CHECK: APPROVED (builder, project thread, 13 Dec): the local stills sheets match lines 1-9: hook and the viewer takeover at 0.35-2.4 s, arrow dot, chip, flip, toast, end pill.
