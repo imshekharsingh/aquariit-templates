@@ -54,6 +54,9 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 | ambient occlusion | a soft darkening (10-20 %) where parts meet: under lids, in seams, at the base of buttons |
 | depth | 3 layers with parallax 1 : 1.5 : 2; the back layer 20-35 % darker or softer in colour (never CSS blur on outlines) |
 
+## Style pack (12 Dec 2026; design/packs/README.md; report-only until Mon 21 Dec)
+Pick ONE style pack per layer (transitions, sound, light, captions, look) and take it completely; never mix parts of two packs. Copy the pack's targets for each layer (design/packs/<id>.md: the numbers, MEASURED or INFERRED) into the card's matching lines, write `Pack: <id>` (or per layer, or `none: <reason>`) on the card, and name the pack's kit presets in the Kit block. The style-neutral story layer (hook, one idea per line, payoff, callback) is yours above the pack: the pack decides how each beat is shown, never what it is. A pack target the scene cannot meet is written on the card as a reason, never dropped silently.
+
 ## Self-check (all must be yes before the Motion designer starts)
 - [ ] Palette in hex with lead, support (second accent) and alert; warm key and cool fill named.
 - [ ] Hero has 6+ drawn details, support objects 3+, listed in the review file.

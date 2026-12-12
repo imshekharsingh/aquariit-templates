@@ -37,6 +37,9 @@ Kit (12 Dec 2026, design/direction.md "Kit block"; required for every NEW reel):
 Kit PL: TODO (name each PL piece this reel uses: ${KIT_PL.join(', ')}; for a piece left out write "not <piece>: <reason>")
 Kit SC: TODO (at least ONE recipe that fits the story, with its time: ${KIT_SC.join(', ')}; or "none: <one-line reason>")
 
+Pack (12 Dec 2026, design/packs/README.md; REPORT-ONLY until Mon 21 Dec 2026): ONE style pack per layer, taken completely, its targets copied into the lines above.
+Pack: TODO (e.g. "ref-42", or per layer "transitions=ref-42 sound=ref-42 light=ref-42 captions=ref-42 look=ref-42", or "none: <reason>"; check: node scripts/qa/pack-check.mjs ${channel} ${name})
+
 STILLS CHECK: PENDING
 `;
 
