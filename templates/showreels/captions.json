@@ -5857,7 +5857,7 @@
  },
  "showreel-70-anchor-flip": {
   "channel": "web",
-  "postOn": "2026-12-13",
+  "postOn": "2026-12-14",
   "postAt": "14:00",
   "hidden": true,
   "caption": "Why is your tooltip always cut off? Name the card an anchor and the tooltip stays glued to it. Add a fallback, and it flips to the other side when room runs out.\n\n1. anchor-name makes the card an anchor; position-anchor pins the tooltip to it.\n2. position-try-fallbacks: flip-inline tells the tooltip where to go when the default spot would be cut off.\n3. A few CSS lines, and no script has to measure it.\n\nWorks in current Chrome, Firefox and Safari; older browsers ignore it. Sources: the CSS anchor positioning spec (W3C CSS Working Group) and MDN browser-compat data. The Lumo app is an invented example.\n\nWhich tooltip keeps getting cut off on your site? 👇 Send this to the dev who still measures it in JavaScript.",
