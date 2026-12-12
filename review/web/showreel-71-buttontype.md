@@ -19,10 +19,11 @@ TIMING (Voice check run 48981568065, speed 1.0, alone; "sign in" was heard as "s
 2 | 9 | 2.86 | 3.15
 3 | 7 | 2.42 | 2.89
 4 | 8 | 2.86 | 2.80
-5 | 7 | about 2.0 | (login form, rechecked on the draft)
+5 | 7 | about 2.0 | (login form, rechecked on the draft: heard whole)
 voice.at 0.2 / 3.36 / 6.82 / 9.84 / 13.7, dur 17.1 s (last word about 1.4 s before the end)
 
 ## CLIENT
+CURRENT DRAFT: #1
 OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
 
 ## LOCKED
@@ -57,3 +58,9 @@ PREFLIGHT-ALL: PASS eb96c3ca (showreel-71-buttontype, 29 s)
 
 ## DRAFT #1 (run 48983300415, branch claude/web-quick-reel-71-buttontype): FAIL, nothing uploaded
 PACE only: pauses 1.16 / 1.26 / 1.12 / 1.48 s (limit 1.2 s, one payoff pause up to 1.6 s). Fix for draft #2 (the one retry): voice.at 0.2 / 3.36 / 6.72 / 9.74 / 13.6 (pauses 1.16 / 1.16 / 1.12 / 1.48). Also fixed before the retry: the "Submitting" strip was invisible (kit fx owns opacity), it now shows on both bug taps.
+
+SCRIPT: TIMED 12 Dec 40 words, 15.4 s of speech, 2.60 w/s overall (draft #2 PACE: 3.98 / 3.88 / 3.80 / 3.64 / 3.85 w/s per line, pauses 1.16 / 1.16 / 1.12 / 1.48 s); last word ends 15.4 s, 1.7 s before the end (dur 17.1)
+
+## DRAFT #2 (run 48984148540, branch claude/web-quick-reel-71-pace): PASS eb96c3ca
+All gates PASS; WARNs explained: FLICKER (one-frame A B A over 4.0 at 0.83 / 3.27 / 5.70 / 12.73 / 14.53 / 15.80 s: the card's 3 px float and the light sweeps on the 30 fps draft; not seen as flicker in the stills; read again on the render's final), N5 (0.00 high ticks a second: the quick reel keeps the kit's ticks on typing and taps only), N4 (key words are 66-80 px at 1080, the kit's hook and pill sizes; a quick reel, no art-director pass), SCRIPT (the TIMED line is above).
+OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
