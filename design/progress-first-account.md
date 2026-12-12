@@ -49,3 +49,4 @@ One line per milestone: "YYYY-MM-DD HH:MM IST | <reel> | <what happened> | <next
 2026-12-12 13:25 IST | web 67-faq | client: pause faq now; builder and grader told to stop and push their records; open-items 43, resume review Tue 15 Dec | none until Tue 15
 2026-12-12 13:30 IST | Ref 42 study | client: "Let's do it" (study by the other account's handoff session); cap set at $10 by the owner chat, written in handover 00I; direct message to the other account failed, so the file is the channel | other account starts the study when the fetch is on
 2026-12-12 13:35 IST | Ref 42 study | client set the study cap at $20 (was $10) | other account starts the study when the fetch is on
+2026-12-12 13:32 IST | Ref 42 / 43 fetch | both fetched (runs 48949590906, 48949753402; R2 c/refs/ref-42 and ref-43; 60 fps hevc, WAV); tooling #3516 merged; study start prompt written (client: other account starts after 14:30 IST, cap $20) | other account starts the study
