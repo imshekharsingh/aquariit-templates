@@ -1,8 +1,8 @@
 # Review: showreel-c3-popcorn-decoy (c3, postOn 2026-12-13 postAt 14:00 IST; moved from Sat 12 by the owner chat, 11 Dec)
 
 IDEA: a cheap-looking "medium" popcorn priced just under the large is a decoy that pulls people from the small to the large; hero = three striped paper popcorn tubs with hanging price tags, the crowd at the counter is the key moment.
-STEP: draft #11 (12 Dec; owner chat's one consolidated list after the owner chat's grade 7/10 on draft #10) being built; draft #10 (DRAFT PASS b3082543) is in the app, ungraded by the client.
-NEXT: draft #11 PASS -> in the app, message the owner chat, STOP for the client's Good / Not yet; no render without the owner chat's word.
+STEP: draft #12 (12 Dec; owner chat's 4-item list after the 7.5/10 grade on draft #11; client yes, session cap $11) being built; draft #11 (DRAFT PASS 8449f330) is in the app.
+NEXT: draft #12 PASS -> in the app, message the owner chat, STOP for the client's Good / Not yet; no render without the owner chat's word.
 TRIED AND REJECTED: a blank white card over the medium (owner chat draft #6: a drawn sign instead) | a second small tub beside the taker's head while the large stays on the counter (read as two tubs, owner chat draft #4) | voice speed 0.95 to slow the lines (PACE refuses any speed under 1.0, Draft 2) | hook "Why do you always pick the medium popcorn?" (week plan wording; in the decoy effect the medium is the option almost nobody picks, it pushes people to the large, so the hook would teach the wrong thing) | real statistics on screen (the effect is real but its size is disputed in later studies, so prices and crowd are drawn examples, no percentages) | red-striped tubs on the burgundy ground (the stripes sink into the ground; cream paper with gold stripes reads on burgundy, builder 11 Dec) | +50¢ pill centred between the medium and large (it covered DECOY on the medium; it sits on the large's side instead, builder draft #8) | people 1.5x in front of the counter (heads cover DECOY and POP, row loses its gaps) | caption crossing the walkers' shins at 12-15 s (owner chat: it would shrink locked 10, ground rule 0) | Burgundy theatre look (draft #8; the client 11 Dec 13:23 IST: "Go back to old colours")
 ## CLIENT
 CURRENT DRAFT: #8
@@ -149,3 +149,11 @@ Draft #10 (CI run 48928346179, branch claude/c3-popcorn-decoy-d10): DRAFT: PASS 
 Stills (full size, simulated voice, 0 / 12.0 / 12.4 / 13.6 / 15.1 / 18.0 / 18.55 s): SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear; LOOKKIT WARN remains for the quiet dashed outlines (locked 4 asks for them).
 LOCKED: all hold; 8 (people size): 2.0x is the draft #6 size, the owner chat's heads and legs points need it.
 Draft #11 (CI run 48929953043, branch claude/c3-popcorn-decoy-d10): DRAFT: PASS 8449f330. "draft #11 of showreel-c3-popcorn-decoy is in the app" (push waits for the grade). draft.md 8449f330 to be committed by a session that can fetch run artifacts. STOPPED for the client's Good / Not yet.
+
+## Draft #12 (builder, 12 Dec; owner chat's 4 items after the 7.5/10 grade; client yes, cap $11)
+1. Arrival marker: the rectangle around the walkers is gone; PL.arrive now pulses a ring around the $7 tag at each landing (above the tag, 3 px saffron, grows 1.35x); it encloses no person.
+2. 11.9-12.4 s: under the beam at the medium only the taker is lit (the second person's light is held back from DECOY - 0.4 s to the swing).
+3. 18.2-18.4 s: the $3 tag, the $6.50 tag and the small tub SLIDE out to the left (0.5 s, no fade, no rise into the rail); the medium tub slides behind the large as before; last frame still equals frame 0.
+4. POP bands raised on the small (0.05 of the height) and the medium (0.14), as on the large (0.2): heads sit below the print at 3.5-13 s; the DECOY stamp covers the medium's print once it lands (the decoy is the story).
+Full-size stills 4.5 / 8.8 / 12.0 / 12.2 / 14.7 / 15.2 / 18.1 / 18.25 / 18.4 / 18.55 s checked; SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear.
+LOCKED: all hold (builder's check).

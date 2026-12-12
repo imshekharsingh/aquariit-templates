@@ -3789,3 +3789,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 12 Dec 2026 - Turns Out popcorn-decoy draft #11 (builder; branch claude/c3-popcorn-decoy-d10, owner chat list after the 7/10 grade)
 - scripts/channel3/popcorn-decoy.html: ending equals frame 0 (people walk out, large and camera back to frame 0), beam holds on the medium then swings to the large with +50¢ held first, one lit tag at a time, clear arrival ring above the tub, people 2.0x with feet raised and the large's POP band moved up, quiet head-and-shoulders outlines, lamp under the rail, tag labels 36 px, pill bottom 1560.
 - Lesson: layout limits that pull in opposite directions (heads below the POP print, legs above the caption pill) are solved by shrinking the figure and moving the print, not by moving either end alone.
+
+## 12 Dec 2026 - Turns Out popcorn-decoy draft #12 (builder; branch claude/c3-popcorn-decoy-d10, owner chat's 4 items)
+- popcorn-decoy.html: arrival pulse rings the $7 tag instead of boxing the people; one person lit at the medium; the small tub and the $3 / $6.50 tags slide off at the loop (no fade); POP bands raised on the small and medium tubs.
+- Lesson: a marker that must "land" on an object should ring the object itself, never a box that also holds the people standing in front of it.
