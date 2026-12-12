@@ -167,7 +167,7 @@ var PL = (function(){
   // a point of `of` (element centre, or { x, y } client px) in the local css px of host
   function centre(host, of){ var a = rect(host), u = unit(host), p = of && of.nodeType ? (function(){ var b = rect(of); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; })() : of; return { x: (p.x - a.x) * u, y: (p.y - a.y) * u }; }
   function ringBox(host, target, o){ var p = centre(host, target), u = unit(host), w, h, rad;
-    if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); var rs = getComputedStyle(target).borderTopLeftRadius; rad = /%/.test(rs) ? parseFloat(rs) / 100 * Math.min(w, h) : (parseFloat(rs) || 0); if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }   // the ring takes the target's own corner radius (a key-shaped ring, never square corners)
+    if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); var rs = getComputedStyle(target).borderTopLeftRadius; rad = /%/.test(rs) ? parseFloat(rs) / 100 * Math.min(w, h) : (parseFloat(rs) || 0); if (!rad && target.firstElementChild) { var rc = getComputedStyle(target.firstElementChild).borderTopLeftRadius; rad = /%/.test(rc) ? parseFloat(rc) / 100 * Math.min(w, h) : (parseFloat(rc) || 0); }  if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }   // the ring takes the target's own corner radius (a key-shaped ring, never square corners)
     else { w = h = 2 * (o && o.r || 28 * U() * 2); rad = '50%'; } return { p: p, w: w, h: h, rad: rad }; }
   // 12 Dec 2026 fix: a ring grows to the target plus a small margin (never a flat 2.0x: on a big target that wrapped a whole keyboard past both frame edges) and always stays inside the frame.
   // ringScale(box { cx, cy, w, h }, frame { x0, y0, x1, y1 } (same space as the box), want, margin) -> the largest scale <= want with the grown box 1 px inside the frame and at most `margin` past the target
@@ -175,29 +175,37 @@ var PL = (function(){
     s = Math.min(s, 2 * Math.min(b.cx - f.x0 - 1, f.x1 - 1 - b.cx) / (b.w || 1), 2 * Math.min(b.cy - f.y0 - 1, f.y1 - 1 - b.cy) / (b.h || 1)); return Math.max(1, s); }
   function frameIn(host){ var a = rect(host), u = unit(host); return { x0: -a.x * u, y0: -a.y * u, x1: (frameW() - a.x) * u, y1: (frameH() - a.y) * u }; }
   // the box itself is held inside the frame too (a target wider than the frame is cut back to it); sc is the grown scale for this ring
-  function ringFit(host, B, want, margin, target){ var f = frameIn(host), c = target && target.nodeType && target.parentElement ? target.parentElement.closest('.pl-card') : null;
-    if (c && host.contains(c)) { var cr = rect(c), a = rect(host), uu = unit(host); f = { x0: Math.max(f.x0, (cr.x - a.x) * uu + 1), y0: Math.max(f.y0, (cr.y - a.y) * uu + 1), x1: Math.min(f.x1, (cr.x + cr.w - a.x) * uu - 1), y1: Math.min(f.y1, (cr.y + cr.h - a.y) * uu - 1) }; }   // a ring on a part inside a card stays inside that card
-    var x0 = Math.max(B.p.x - B.w / 2, f.x0 + 1), x1 = Math.min(B.p.x + B.w / 2, f.x1 - 1), y0 = Math.max(B.p.y - B.h / 2, f.y0 + 1), y1 = Math.min(B.p.y + B.h / 2, f.y1 - 1);
-    B.p = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; B.w = Math.max(2, x1 - x0); B.h = Math.max(2, y1 - y0); B.rmax = Math.min(B.p.x - f.x0, f.x1 - B.p.x, B.p.y - f.y0, f.y1 - B.p.y); B.sc = ringScale({ cx: B.p.x, cy: B.p.y, w: B.w, h: B.h }, f, want, margin == null ? 100 * U() * unit(host) : margin); return B; }
-  // 12 Dec 2026 (ring follow-up): a ring never crosses into a neighbouring card. The cards in the host (and its children) other than the target are the obstacles: the grown ring box is shrunk until it
-  // clears them by 2 px (never below 1.0x: a target that touches a card keeps its own outline), and the tick-ray radius stops at the nearest card. The ring is never drawn behind another element's face.
+  // 12 Dec 2026 (edge clamp): the ring GROWS PER SIDE. Each side grows up to the margin (the same reach as before: (scale - 1) x half-size, at most `margin` px), stops 1 px inside the FRAME and stops 2 px short of any OTHER card;
+  // the card the target sits in does not limit it (a key 20 px from its keyboard's edge still gets a full ring). B.e = { l, r, t, b } is the final growth per side in the host's css px; B.p/w/h is the target's own box.
+  function ringFit(host, B, want, margin){ var f = frameIn(host), x0 = Math.max(B.p.x - B.w / 2, f.x0 + 1), x1 = Math.min(B.p.x + B.w / 2, f.x1 - 1), y0 = Math.max(B.p.y - B.h / 2, f.y0 + 1), y1 = Math.min(B.p.y + B.h / 2, f.y1 - 1);
+    B.p = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; B.w = Math.max(2, x1 - x0); B.h = Math.max(2, y1 - y0); B.f = f; margin = margin == null ? 100 * U() * unit(host) : margin;
+    var s0 = Math.min(want || 2, 1 + 2 * margin / (Math.max(B.w, B.h) || 1)), ex = (s0 - 1) * B.w / 2, ey = (s0 - 1) * B.h / 2;
+    B.e = { l: Math.max(0, Math.min(ex, x0 - f.x0 - 1)), r: Math.max(0, Math.min(ex, f.x1 - 1 - x1)), t: Math.max(0, Math.min(ey, y0 - f.y0 - 1)), b: Math.max(0, Math.min(ey, f.y1 - 1 - y1)) }; return B; }
+  // other cards in the host (not the target, nothing that holds it or sits inside it) are the obstacles
   function neighbours(host, target){ var seen = [], out = []; var add = function(e){ if (!e || e === target || seen.indexOf(e) >= 0) return; seen.push(e);
       if (target && target.nodeType && (e.contains(target) || target.contains(e))) return; var a = e.getAttribute && e.getAttribute('data-pl'); if (a) return; if (e.tagName === 'SCRIPT' || e.tagName === 'STYLE') return;
       var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return; var r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return; out.push(r); };
     [].slice.call(host.querySelectorAll('.pl-card')).forEach(add); [].slice.call(host.children).forEach(add); return out; }
   function clearOf(host, target, B){ if (!(target && target.nodeType)) return B; var a = rect(host), u = unit(host), N = neighbours(host, target).map(function(r){ return { x0: (r.left - a.x) * u, y0: (r.top - a.y) * u, x1: (r.right - a.x) * u, y1: (r.bottom - a.y) * u }; }); if (!N.length) return B;
-    var gap = 2, hit = function(s){ var x0 = B.p.x - B.w * s / 2 - gap, x1 = B.p.x + B.w * s / 2 + gap, y0 = B.p.y - B.h * s / 2 - gap, y1 = B.p.y + B.h * s / 2 + gap; return N.some(function(n){ return x0 < n.x1 && x1 > n.x0 && y0 < n.y1 && y1 > n.y0; }); };
-    if (hit(B.sc)) { var lo = 1, hi = B.sc; for (var i = 0; i < 14; i++) { var m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; } B.sc = lo; }
-    var near = Infinity; N.forEach(function(n){ var dx = Math.max(n.x0 - B.p.x, 0, B.p.x - n.x1), dy = Math.max(n.y0 - B.p.y, 0, B.p.y - n.y1); near = Math.min(near, Math.sqrt(dx * dx + dy * dy)); }); B.rmax = Math.max(4, Math.min(B.rmax, near - gap)); return B; }
+    var gap = 2, L = B.p.x - B.w / 2, R = B.p.x + B.w / 2, T = B.p.y - B.h / 2, Bo = B.p.y + B.h / 2, e = B.e;
+    // per side: a card that overlaps the target's span on the other axis and lies beyond that side stops the growth at its edge
+    N.forEach(function(n){ var ovY = n.y0 < Bo && n.y1 > T, ovX = n.x0 < R && n.x1 > L;
+      if (ovY && n.x0 >= R - 1) e.r = Math.max(0, Math.min(e.r, n.x0 - R - gap)); if (ovY && n.x1 <= L + 1) e.l = Math.max(0, Math.min(e.l, L - n.x1 - gap));
+      if (ovX && n.y0 >= Bo - 1) e.b = Math.max(0, Math.min(e.b, n.y0 - Bo - gap)); if (ovX && n.y1 <= T + 1) e.t = Math.max(0, Math.min(e.t, T - n.y1 - gap)); });
+    // a card at a diagonal: shrink all four together until the grown box clears it
+    var hit = function(k){ var x0 = L - e.l * k - gap, x1 = R + e.r * k + gap, y0 = T - e.t * k - gap, y1 = Bo + e.b * k + gap; return N.some(function(n){ return x0 < n.x1 && x1 > n.x0 && y0 < n.y1 && y1 > n.y0; }); };
+    if (hit(1)) { var lo = 0, hi = 1; for (var i = 0; i < 14; i++) { var m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; } e.l *= lo; e.r *= lo; e.t *= lo; e.b *= lo; } return B; }
+  // the ring box and the tick-ray reach at progress k (0 -> 1): the target's box grown by k x its per-side growth, the corner radius grown with it
+  function ringAt(B, k){ var e = B.e, w = B.w + (e.l + e.r) * k, h = B.h + (e.t + e.b) * k, cx = B.p.x + (e.r - e.l) * k / 2, cy = B.p.y + (e.b - e.t) * k / 2, g = (e.l + e.r + e.t + e.b) / 4 * k, rad = B.rad === '50%' ? '50%' : (parseFloat(B.rad) + g).toFixed(1) + 'px'; return { p: { x: cx, y: cy }, w: w, h: h, rad: rad }; }
   // 12 Dec 2026 (camera / morph fix): a ring is measured against its target on EVERY frame of its window, in the host's own css px (centre() divides out the camera zoom), so it stays on the target
   // when the target moves, morphs or sits in a camera-scaled layer; it was measured once at build time and drew a stale, offset, square-cornered box under a camera push.
-  function live(host, target, o, want){ var m = { t: null, B: null }; return function(t){ if (m.t !== t) { m.B = clearOf(host, target, ringFit(host, ringBox(host, target, o), want, o.margin, target)); m.t = t; } return m.B; }; }
+  function live(host, target, o, want){ var m = { t: null, B: null }; return function(t){ if (m.t !== t) { m.B = clearOf(host, target, ringFit(host, ringBox(host, target, o), want, o.margin)); m.t = t; } return m.B; }; }
   function place(n, B){ n.style.left = (B.p.x - B.w / 2).toFixed(1) + 'px'; n.style.top = (B.p.y - B.h / 2).toFixed(1) + 'px'; n.style.width = B.w.toFixed(1) + 'px'; n.style.height = B.h.toFixed(1) + 'px'; n.style.borderRadius = B.rad; }
   function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B, LB;
     isolate(host); LB = live(host, target, o, o.to || 2); B = LB(-1);
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + w2 + 'px solid ' + col + ';opacity:0'; place(ring, B);
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> grows in 0.30 s power2.out; the alpha falls from .55 to 0 as (1 - p)^1.2 (a small chip still shows a visible ring at its peak, 12 Dec)
-    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) { ring.style.opacity = '0'; return; } var k = OUT2(p), b = LB(t); place(ring, b); ring.style.transform = 'scale(' + mix(1, b.sc, k).toFixed(5) + ')'; ring.style.opacity = (a0 * Math.pow(1 - p, 1.2)).toFixed(3); });   // fades to 0 at 0.30 s: no line is left
+    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (a0 * Math.pow(1 - p, 1.2)).toFixed(3); });   // fades to 0 at 0.30 s: no line is left
     var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + d }); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
     if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
     return { t0: at, t1: at + d, ring: ring }; }
@@ -207,13 +215,13 @@ var PL = (function(){
     box.style.cssText = 'position:absolute;left:' + B.p.x.toFixed(1) + 'px;top:' + B.p.y.toFixed(1) + 'px;width:0;height:0;pointer-events:none;z-index:-1';
     if (target.nodeType) fx(target, function(t){ var u2 = t - at; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the hero pops about +8 % for 2 frames, then settles (registered first: the ring measures the popped target)
     var rays = []; for (var i = 0; i < n; i++) { var r = document.createElement('div'); r.className = 'pl-ray'; r.style.cssText = 'width:' + len.toFixed(1) + 'px;height:' + th + 'px;margin-top:' + (-th / 2) + 'px;background:' + col + ';border-radius:' + th + 'px;opacity:0'; box.appendChild(r); rays.push(r); }
-    RINGS.push(function(t){ var p = P(t, at, at + d), on = t >= at && t < at + gone, b = on ? LB(t) : null; if (b) { box.style.left = b.p.x.toFixed(1) + 'px'; box.style.top = b.p.y.toFixed(1) + 'px'; }
-      rays.forEach(function(r, i){ if (!on) { r.style.opacity = '0'; return; } var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), sc = mix(1, b.sc, OUT2(p)), hw = b.w * sc / 2, hh = b.h * sc / 2;
-        // the ticks sit evenly ON the ring's own outline (a rounded-rect radius at this angle, ends inside the outline), so a wide key gets ticks all round, not only above and below
-        var rad = Math.max(2, Math.pow(Math.pow(Math.abs(c) / hw, 4) + Math.pow(Math.abs(s) / hh, 4), -.25) - len - 1);
+    RINGS.push(function(t){ var p = P(t, at, at + d), on = t >= at && t < at + gone, L0 = on ? LB(t) : null, b = on ? ringAt(L0, OUT2(p)) : null; if (b) { box.style.left = b.p.x.toFixed(1) + 'px'; box.style.top = b.p.y.toFixed(1) + 'px'; }
+      rays.forEach(function(r, i){ if (!on) { r.style.opacity = '0'; return; } var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), hw = b.w / 2, hh = b.h / 2, f = L0.f;
+        // the ticks sit evenly OUTSIDE the ring's outline (a rounded-rect radius at this angle), pointing away from it, and never leave the frame
+        var rad = Math.pow(Math.pow(Math.abs(c) / hw, 4) + Math.pow(Math.abs(s) / hh, 4), -.25) + 2 * U(), room = Math.min(c > 0 ? (f.x1 - 1 - b.p.x) / c : c < 0 ? (b.p.x - f.x0 - 1) / -c : 1e9, s > 0 ? (f.y1 - 1 - b.p.y) / s : s < 0 ? (b.p.y - f.y0 - 1) / -s : 1e9); rad = Math.max(2, Math.min(rad, room - len));
         r.style.transform = 'translate(' + (c * rad).toFixed(2) + 'px,' + (s * rad).toFixed(2) + 'px) rotate(' + a.toFixed(3) + 'deg)'; r.style.opacity = (1 - P(t, at + d * .35, at + gone)).toFixed(3); }); });
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0'; place(ring, B);
-    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) { ring.style.opacity = '0'; return; } var b = LB(t); place(ring, b); ring.style.transform = 'scale(' + mix(1, b.sc, OUT2(p)).toFixed(5) + ')'; ring.style.opacity = (.7 * (1 - P(t, at + d * .35, at + gone))).toFixed(3); });
+    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (.7 * (1 - P(t, at + d * .35, at + gone))).toFixed(3); });
     if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + gone }); cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
 

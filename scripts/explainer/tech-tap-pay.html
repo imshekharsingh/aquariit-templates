@@ -16,17 +16,17 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#0d0c0b;color:#f1eee8;font-family:var(--f);-webkit-font-smoothing:antialiased}
 .a{position:absolute}
 #scene{left:0;top:0;width:540px;height:960px}
-#hl{left:31px;top:112px;width:490px;height:160px}
+#hl{left:31px;top:131px;width:490px;height:160px}
 .hs{position:absolute;left:2px;top:0;font:600 24px/30px var(--f);letter-spacing:-.01em;color:rgba(241,238,232,.78);white-space:nowrap}
 .hb{position:absolute;left:0;top:34px;font:700 54px/64px var(--f);letter-spacing:-.025em;color:#f1eee8;white-space:nowrap}
 .hb.sm{font-size:54px;line-height:64px}.hb.k,.hb.l,.hb.a{color:#f1eee8}
 .lt{display:inline-block;white-space:pre}
-#cap{left:31px;top:798px;z-index:9;background:transparent!important;box-shadow:none!important}
+#cap{left:31px;top:722px;z-index:9;background:transparent!important;box-shadow:none!important}
 #cap{font-size:38px!important;padding:7px 18px 7px!important}
-#capbg{left:31px;top:798px;z-index:8;width:34px;background:rgba(36,33,30,.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
+#capbg{left:31px;top:722px;z-index:8;width:34px;background:rgba(36,33,30,.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);opacity:0}
 #cap .pk-w{opacity:0;color:#f1eee8;font-weight:800}
 #cap .pk-w.key,#cap .pk-w.lead,#cap .pk-w.alert{color:#ecb874}
-#band{left:0;top:792px;width:540px;height:70px;background:transparent}
+#band{left:0;top:716px;width:540px;height:70px;background:transparent}
 </style>
 </head>
 <body>
@@ -1333,7 +1333,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
 
   // ---- the ground (screen space): graphite with a warm amber key pool from above; it drifts with the camera (parallax 0.3) ----
   function ground(t, cam){ var ox = (cam.x - 270) * .3 * cam.z, bg = g.createRadialGradient(270, 470, 30, 270, 480, 720);
-    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(1, '#0c0805'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+    bg.addColorStop(0, '#2c2519'); bg.addColorStop(.42, '#1c160f'); bg.addColorStop(.8, '#0d0905'); bg.addColorStop(1, '#050301'); g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
     var px = 270 - (ox % 540) * .0 + 16 * Math.sin(TAU * t / 9), pool = g.createRadialGradient(px, 600, 4, px, 600, 320); pool.addColorStop(0, 'rgba(242,184,102,0.15)'); pool.addColorStop(1, 'rgba(242,184,102,0)');
     g.fillStyle = pool; g.fillRect(0, 0, 540, 960);
     // the back layer: a faint floor line grid that slides with the camera at 0.4 (depth on every pan)
@@ -1363,7 +1363,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     ell(p.x + 8, p.y + 70 * (p.s || 1), w * .52, 34, .42 * (1 - .4 * (A.lift || 0))); ell(p.x + 8, p.y + 60, w * .36, 20, .3);
     g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
     rr(-w / 2 + 3, -h / 2 + th * .7, w, h, r); g.fillStyle = '#081512'; g.fill();                      // the edge (thickness)
-    var f = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); f.addColorStop(0, '#46a091'); f.addColorStop(.45, '#32796f'); f.addColorStop(1, '#22564f');
+    var f = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); f.addColorStop(0, '#80ddcc'); f.addColorStop(.45, '#5db8a8'); f.addColorStop(1, '#41968a');
     rr(-w / 2, -h / 2, w, h, r); g.fillStyle = f; g.fill();
     g.save(); rr(-w / 2, -h / 2, w, h, r); g.clip();
     g.globalAlpha = .05 * (1 - xr); g.strokeStyle = '#fff'; g.lineWidth = 1; for (var i = -h; i < h; i += 5) { g.beginPath(); g.moveTo(-w / 2, i); g.lineTo(w / 2, i + 14); g.stroke(); } g.globalAlpha = 1;
@@ -1392,7 +1392,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     g.globalAlpha = ta; g.fillStyle = INK; g.font = '800 ' + Math.round(w * .062) + 'px Sora'; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillText('Lumen', -w * .40, -h * .26);
     g.font = '600 ' + Math.round(w * .028) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,0.62)'; g.fillText('DEBIT', w * .27, -h * .27);
     g.font = '500 ' + Math.round(w * .046) + 'px "DM Mono"'; g.fillStyle = 'rgba(241,238,232,0.9)'; g.fillText('•••• •••• •••• 4821', -w * .40, h * .22);
-    g.font = '500 ' + Math.round(w * .03) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,0.58)'; g.fillText('A. CUSTOMER      09/29', -w * .40, h * .37);
+    g.font = '500 ' + Math.round(w * .03) + 'px Sora'; g.fillStyle = 'rgba(241,238,232,' + (.58 * (1 - (A.nameOff || 0))) + ')'; if (!(A.nameOff >= .999)) g.fillText('A. CUSTOMER      09/29', -w * .40, h * .37);
     var hx2 = w * .27, hy = h * .24, hw = w * .13, hh = hw * .62, hg = g.createLinearGradient(hx2 + 30 * Math.sin(t * .6), hy, hx2 + hw, hy + hh);
     hg.addColorStop(0, '#d9d3c4'); hg.addColorStop(.35, '#f3e7c7'); hg.addColorStop(.6, '#b9c9c0'); hg.addColorStop(1, '#8f8a7c');
     rr(hx2, hy, hw, hh, 8); g.fillStyle = hg; g.globalAlpha = .85 * ta; g.fill(); g.globalAlpha = 1;
@@ -1434,7 +1434,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     ell(TM.x + 10, TM.y + h * .5, w * .62, 40, .7);
     g.save(); g.translate(TM.x, TM.y + (A.tmY || 0));
     rr(-w / 2 + 12, -h / 2 + 9, w, h, r); g.fillStyle = '#0b0b0a'; g.fill();
-    var b = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); b.addColorStop(0, '#5c5954'); b.addColorStop(.5, '#3f3c39'); b.addColorStop(1, '#2a2826');
+    var b = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); b.addColorStop(0, '#c4bfb4'); b.addColorStop(.5, '#9d988f'); b.addColorStop(1, '#6a6660');
     rr(-w / 2, -h / 2, w, h, r); g.fillStyle = b; g.fill();
     rr(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, r); g.strokeStyle = 'rgba(255,236,205,0.28)'; g.lineWidth = 1.6; g.stroke();
     var kl = g.createRadialGradient(-w * .15 + 20 * Math.sin(t / 3), -h * .45, 4, -w * .15, -h * .45, w * .9); kl.addColorStop(0, 'rgba(242,184,102,0.20)'); kl.addColorStop(1, 'rgba(242,184,102,0)');
@@ -1523,7 +1523,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     g.restore(); }
 
   // ---- the camera: a chain of eased moves (x, y = the world point at screen (270, 520); z = zoom, eased in log) ----
-  var SCR = { x: 270, y: 530 }, ZB = 1.1;   // draft #4 (fix 1): the hero sits 70 px lower and 20 % bigger in every wide view, so the picture runs into the lower third
+  var SCR = { x: 270, y: 490 }, ZB = .97;   // draft #4 (fix 1): the hero sits 70 px lower and 20 % bigger in every wide view, so the picture runs into the lower third
   function camAt(t){ var c = { x: 270, y: 520, z: ZB }; (A.cams || []).forEach(function(m){ var k = (m.e || IO)(P(t, m.t, m.t + m.d)); if (k <= 0) return;
       c.x = mix(c.x, m.x, k); c.y = mix(c.y, m.y, k); c.z = Math.exp(mix(Math.log(c.z), Math.log(m.z), k)); });
     // a slow creep under every hold (never fully still), off in the loop's last frame
@@ -1556,7 +1556,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     // LINE 3: the dive to the chip (starts in the pause); the pads light in turn on "answers"; the code rises out of the chip on "code"; "$12.40 only" on "payment"
     A.dive = Math.max(A.wake + .9, (S[2] || 7.25) - .55); A.DD = 1.0; A.ans = Math.max(A.dive + A.DD, at('answers', 1, 7.9) - .05); A.code = Math.max(A.ans + .6, at('code', 1, 8.6) - .1);
     // LINE 4: the camera follows the code to the bank (from the end of line 3); the bank checks it on "checks"; "approves": the code turns green, the tick flies back
-    A.go = Math.max(A.code + 1.0, (S[3] || 11.08) - .45); A.GD = 1.45; A.arrive = A.go + A.GD; A.chk = Math.max(A.arrive + .05, at('checks', 1, 11.6) - .05);
+    A.go = Math.max(A.code + 1.0, (S[3] || 11.08) - .9); A.GD = 1.45; A.arrive = A.go + A.GD; A.chk = Math.max(A.arrive + .05, at('checks', 1, 11.6) - .05);
     A.appr = Math.max(A.chk + .55, at('approves', 1, 12.4) - .05); A.ret = A.appr + .55; A.RD = 1.0; A.ok = A.ret + A.RD;
     // LINE 5: back to the bank; the copy is lifted out of the trail on "copied"; it hits the door on "useless" and is refused; "twice": the USED row lights
     A.cp = Math.max(A.ok + .6, at('copied', 1, 15.0) - .15); A.cfly = A.cp + .38; A.CF = .85; A.hit = Math.max(A.cfly + A.CF, at('useless', 1, 16.0) - .1);
@@ -1565,11 +1565,11 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var cw = cardPt(CARD, CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2); A.chipW = cw;
     A.cams = [
       { t: .05, d: A.tap + .3, x: 270, y: 512, z: 1.04 * ZB, e: SE },
-      { t: A.bat - .25, d: .45, x: 285, y: 650, z: 1.75 * ZB / 1.2, e: IO },             // draft #4 (fix 2): a second framing, a push onto the card on 'battery' for the x-ray (the card framed high, clear of the caption)
-      { t: A.tap - .8, d: .38, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
+      { t: A.bat - .1, d: .35, x: 285, y: 650, z: 1.75 * ZB / 1.2, e: IO },             // draft #4 (fix 2): a second framing, a push onto the card on 'battery' for the x-ray (the card framed high, clear of the caption)
+      { t: A.tap - .72, d: .3, x: 270, y: 512, z: 1.04 * ZB, e: IO },                  // then back out for the tap (the amount readable again)
       { t: A.field - .3, d: 2.3, x: 266, y: 500, z: 1.07 * ZB, e: IO },                       // push in on the card as the field reaches it
       { t: A.dive, d: A.DD, x: cw.x, y: cw.y - 2 + 70 / 6.4, e: IO, z: 6.4 },                      // the dive to the chip (declared pushThrough)
-      { t: A.go, d: .75, x: cw.x + 70, y: 530, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
+      { t: A.go, d: .75, x: cw.x + 70, y: 478, z: 1.45 * 1.1, e: IO },                         // pull back out of the chip onto the card first (no empty frame, draft #1 grade)
       { t: A.go + .55, d: .9, x: BANK.x, y: 500, z: ZB, e: IO },                       // then follow the code to the bank, now close beside the terminal (declared)
       { t: A.ret - .05, d: A.RD + .1, x: 282, y: 505, z: ZB, e: IO },                  // follow the tick back to the terminal (declared)
       { t: A.cp - .25, d: 1.15, x: BANK.x + 12, y: 516, z: 1.08 * ZB, e: IO },                // back to the bank for the copy (declared)
@@ -1617,6 +1617,7 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     A.chipWake = Math.max(bump(t, A.wake, .7), .35 * SE(P(t, A.wake, A.wake + .5)) * (1 - SE(P(t, A.go, A.go + .5))));
     A.pads = [0, 3, 1, 4, 2, 5, 6, 7].map(function(n, i){ return bump(t, A.ans + .09 * i, .45); }).map(function(v, i, arr2){ return arr2[[0, 2, 4, 1, 3, 5, 6, 7][i]]; });
     A.cardRim = ease2(t, A.tap, .6);
+    A.nameOff = SE(P(t, A.dive, A.dive + .2)) * (1 - SE(P(t, A.go, A.go + .2)));   /* the card's name line is out in the chip close-up (critic d5 fix 2) */
     A.led = [0, 1, 2, 3].map(function(i){ return Math.max(SE(P(t, A.tap, A.tap + .07 + .12 * i)) * (i === 0 ? 1 : .0), SE(P(t, A.ok + .1 + .1 * i, A.ok + .25 + .1 * i))) * (1 - SE(P(t, A.LS + .3, A.LS + .8))); });
     A.okK = P(t, A.ok, A.ok + .5) * (1 - P(t, A.LS + .2, A.LS + .7));
     A.tmRim = ease2(t, A.ok, .7); A.tmY = 4 * kick(t, A.ok);
@@ -1660,14 +1661,14 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
     var ef = SE(P(Math.log(z), Math.log(2), Math.log(5))); if (ef > .01) [0, 1].forEach(function(r2){ var gr = g.createLinearGradient(r2 ? 540 : 0, 0, r2 ? 506 : 34, 0);
       gr.addColorStop(0, 'rgba(13,12,11,' + ef + ')'); gr.addColorStop(.35, 'rgba(13,12,11,' + (ef * .9) + ')'); gr.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = gr; g.fillRect(r2 ? 506 : 0, 0, 34, 960); });
     // the scrim under the headline: in the close views the world sinks into the dark above 300 (no text over the hero)
-    var tsK = SE(P(Math.log(z / ZB), Math.log(1.06), Math.log(1.2))); if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
+    var tsK = Math.max(SE(P(t, A.bat - .1, A.bat + .1)) * (1 - SE(P(t, A.tap - .72, A.tap - .42))), SE(P(t, A.dive, A.dive + .2)) * (1 - SE(P(t, A.go, A.go + .2))));   /* the band fades in 0.20 s as a push starts and out 0.20 s as its pull-out starts (critic d5 fix 1), never switches */ if (tsK > .01) { var sc1 = g.createLinearGradient(0, 0, 0, 330); sc1.addColorStop(0, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(.87, 'rgba(13,12,11,' + tsK + ')'); sc1.addColorStop(1, 'rgba(13,12,11,0)'); g.fillStyle = sc1; g.fillRect(0, 0, 540, 330); }
     // the scrim under the caption band: the terminal's keypad sinks into the dark below 690 (D6)
     // draft #4 (fix 1): no caption-band scrim; the caption sits on its own solid plate and the picture runs into the lower third
     // the subject box follows the hero (HARMONY H6): card + terminal, then the chip, then the bank
     var sb = $('subj').style, bxs; if (z > 2.2) { var c0 = toScr(cam, A.chipW.x, A.chipW.y); bxs = [c0.x - 180, c0.y - 160, c0.x + 180, c0.y + 160]; }
     else if (cam.x > 800) { var b1 = toScr(cam, BANK.x, BANK.y); bxs = [b1.x - 190 * z, b1.y - 140 * z, b1.x + 190 * z, b1.y + 240 * z]; }
-    else bxs = [50, 300, 490, 780];
-    sb.left = Math.max(0, bxs[0]).toFixed(1) + 'px'; sb.top = Math.max(0, bxs[1]).toFixed(1) + 'px'; sb.width = (Math.min(540, bxs[2]) - Math.max(0, bxs[0])).toFixed(1) + 'px'; sb.height = (Math.min(860, bxs[3]) - Math.max(0, bxs[1])).toFixed(1) + 'px';
+    else bxs = [50, 250, 490, 715];
+    sb.left = Math.max(0, bxs[0]).toFixed(1) + 'px'; sb.top = Math.max(0, bxs[1]).toFixed(1) + 'px'; sb.width = (Math.min(540, bxs[2]) - Math.max(0, bxs[0])).toFixed(1) + 'px'; sb.height = (Math.min(715, bxs[3]) - Math.max(0, bxs[1])).toFixed(1) + 'px';
     // ---- the headline slot (one small line + one big word), swapped as a sequence, never two stacked ----
     var S = A.s, sw = [0, (S[1] || 4) - .25, A.code - .2, A.chk - .1, A.cp - .05], st = t >= A.LS ? 0 : t >= sw[4] ? 4 : t >= sw[3] ? 3 : t >= sw[2] ? 2 : t >= sw[1] ? 1 : 0, swt = t >= A.LS ? A.LS : sw[st], prev = (st + 4) % 5;
     var inLoop = t >= A.LS, outK = (st === 0 && !inLoop) ? 1 : SE(P(t, swt, swt + .2));
@@ -1675,24 +1676,26 @@ if (typeof PA !== 'undefined') PA.install();   // the scene draws on one canvas:
       $('hsB').innerHTML = letters(HS[prev]); $('hbB').innerHTML = letters(HB[prev]); $('hbB').className = 'hb ' + HC[prev] + (HB[prev].length > 9 ? ' sm' : ''); }
     var nS = $('hsA').children.length;
     LAST.hl.forEach(function(sp, j){ var big = j >= nS, jj = big ? j - nS : j, kj, lt0;
-      if (st === 0 && !inLoop) { var s0 = big ? .25 + .05 * jj : -.3 + .05 * jj; kj = back(P(t, s0, s0 + .32), 1.3); sp.style.opacity = cl(kj * 1.4).toFixed(3); }
+      if (st === 0 && !inLoop) { var s0 = big ? .05 + .02 * jj : -.3 + .03 * jj; kj = back(P(t, s0, s0 + .32), 1.3); sp.style.opacity = cl(kj * 1.4).toFixed(3); }
       else { lt0 = swt + .22 + (big ? .03 * jj : .02 * jj);   /* the new headline rises only after the old one has left (no two headlines, draft #1 grade) */ kj = back(P(t, lt0, lt0 + .36), 1.3); sp.style.opacity = SE(P(t, lt0, lt0 + .3)).toFixed(3); }
       sp.style.transform = 'translateY(' + ((big ? 16 : -5) * (1 - kj)).toFixed(2) + 'px)'; });
-    var oldOn = !(st === 0 && !inLoop) && outK < 1;
+    $('hl').style.opacity = (st === 2 ? 1 - SE(P(t, A.go, A.go + .2)) : st === 0 && !inLoop ? 1 - SE(P(t, A.bat - .25, A.bat - .1)) * (1 - SE(P(t, A.tap - .42, A.tap - .27))) : 1).toFixed(3);   /* the whip: "Code." leaves as the pull-out starts and the slot stays empty until "Yes." rises on its word (owner chat, 12 Dec) */
+    var oldOn = !(st === 0 && !inLoop) && st !== 3 && outK < 1;   /* after the whip's empty slot only the new headline rises, never the old one back (critic d5b) */
     ['hsB', 'hbB'].forEach(function(id){ var e = $(id); e.style.visibility = oldOn ? 'visible' : 'hidden'; e.style.opacity = (1 - outK).toFixed(3); e.style.transform = 'translateY(' + (-8 * outK).toFixed(2) + 'px)'; });
     // ---- the live caption: each word rises in at its own spoken onset; the key word lands in its colour ----
     var Wd = V.words, ph = null, nx = 1e9, html = '', i;
     for (i = 0; i < PH.length; i++) if (t >= Wd[PH[i][0]].s - .02 && (i === PH.length - 1 || t < Wd[PH[i + 1][0]].s - .02)) { ph = PH[i]; nx = i < PH.length - 1 ? Wd[PH[i + 1][0]].s - .02 : 1e9; }
     var ce = Math.min(A.LS, V.end + 1.0);
+    function phIdx(tt){ var q = null; for (var m = 0; m < PH.length; m++) if (tt >= Wd[PH[m][0]].s - .02) q = m; return q; }
     if (ph && t < ce) ph.forEach(function(j){ var kw = KEYW[Wd[j].d.toLowerCase().replace(/[^a-z]/g, '')]; html += '<span class="pk-w' + (kw ? ' ' + kw : '') + '" data-j="' + j + '">' + Wd[j].d.replace(/</g, '') + '</span>'; });
     if (LAST.cap !== html) { $('cap').innerHTML = html; LAST.cap = html; LAST.capW = $('cap').children; }
-    var lineOut = 1 - SE(P(t, nx - .14, nx)), cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
+    var lineOut = 1, cw0 = $('cap').offsetWidth, edge = 34, k0 = 0;
     if (LAST.capR == null) { LAST.capR = getComputedStyle($('cap')).borderTopLeftRadius; $('capbg').style.borderRadius = LAST.capR; }
     [].forEach.call(LAST.capW || [], function(sp, q){ var w = Wd[+sp.dataset.j], k = E.out3(P(t, w.s, w.s + .28)), key = / (key|lead|alert)/.test(sp.className); if (!q) k0 = k;
       sp.style.opacity = (k * lineOut).toFixed(3); sp.style.transform = 'translateY(' + ((key ? 13 : 10) * (1 - k)).toFixed(2) + 'px)'; edge = mix(edge, sp.offsetLeft + sp.offsetWidth + 16, E.out3(P(t, w.s - .16, w.s - .02))); });
     edge = Math.min(cw0, edge);   /* the pill fades whole with its words, it never collapses under them (no ghost word beside it) */
     var cb = $('capbg'); cb.style.width = edge.toFixed(2) + 'px'; cb.style.height = $('cap').offsetHeight + 'px';
-    cb.style.opacity = $('cap').style.opacity = html ? ((1 - P(t, ce - .3, ce)) * (lineOut < 1 ? lineOut : Math.min(1, 4 * k0))).toFixed(3) : 0;
+    cb.style.opacity = $('cap').style.opacity = html ? ((1 - P(t, ce - .3, ce)) * ((ph === PH[0] || (t >= A.go && t < A.go + 1.6)) ? Math.min(1, 4 * k0) : 1) * (1 - SE(P(t, A.go - .15, A.go)) * ((t < A.go + .9 || phIdx(t) === phIdx(A.go - .15)) ? 1 : 0))).toFixed(3) : 0;
     $('band').style.opacity = (P(t, .3, .42) * (1 - P(t, A.end + 1, A.end + 1.3))).toFixed(3);
     PK.apply(t);
   }
