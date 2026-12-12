@@ -561,7 +561,7 @@ var PL = (function(){
   var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var IN2 = function(k){ return k * k; }, OUT2 = function(k){ return 1 - (1 - k) * (1 - k); }, IO = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var FPS = 30, HOLD = 1.2;   // a reaction starts within 2 frames; no hold over 1.2 s outside the end card (R42-5)
-  var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], BURSTS = 0, installed = false, made = 0;
+  var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], RWIN = [], BURSTS = 0, installed = false, made = 0;
   var CH = {   // channel tokens: each channel keeps its own palette (design/rules-web.md, rules-tech.md, rules-c3.md); a reel overrides any of them in PL.use
     web: { ground: '#0e1016', accent: '#5ff2b0', text: '#efece6', font: "'Sora','Plus Jakarta Sans',system-ui,sans-serif", mono: "'DM Mono',ui-monospace,monospace" },
     tech: { ground: '#0b0e13', accent: '#f0a65a', text: '#efece6', font: "'Plus Jakarta Sans','Inter',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" },
@@ -697,15 +697,25 @@ var PL = (function(){
   // the box itself is held inside the frame too (a target wider than the frame is cut back to it); sc is the grown scale for this ring
   function ringFit(host, B, want, margin){ var f = frameIn(host), x0 = Math.max(B.p.x - B.w / 2, f.x0 + 1), x1 = Math.min(B.p.x + B.w / 2, f.x1 - 1), y0 = Math.max(B.p.y - B.h / 2, f.y0 + 1), y1 = Math.min(B.p.y + B.h / 2, f.y1 - 1);
     B.p = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; B.w = Math.max(2, x1 - x0); B.h = Math.max(2, y1 - y0); B.rmax = Math.min(B.p.x - f.x0, f.x1 - B.p.x, B.p.y - f.y0, f.y1 - B.p.y); B.sc = ringScale({ cx: B.p.x, cy: B.p.y, w: B.w, h: B.h }, f, want, margin == null ? 100 * U() * unit(host) : margin); return B; }
+  // 12 Dec 2026 (ring follow-up): a ring never crosses into a neighbouring card. The cards in the host (and its children) other than the target are the obstacles: the grown ring box is shrunk until it
+  // clears them by 2 px (never below 1.0x: a target that touches a card keeps its own outline), and the tick-ray radius stops at the nearest card. The ring is never drawn behind another element's face.
+  function neighbours(host, target){ var seen = [], out = []; var add = function(e){ if (!e || e === target || seen.indexOf(e) >= 0) return; seen.push(e);
+      if (target && target.nodeType && (e.contains(target) || target.contains(e))) return; var a = e.getAttribute && e.getAttribute('data-pl'); if (a) return; if (e.tagName === 'SCRIPT' || e.tagName === 'STYLE') return;
+      var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return; var r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return; out.push(r); };
+    [].slice.call(host.querySelectorAll('.pl-card')).forEach(add); [].slice.call(host.children).forEach(add); return out; }
+  function clearOf(host, target, B){ if (!(target && target.nodeType)) return B; var a = rect(host), u = unit(host), N = neighbours(host, target).map(function(r){ return { x0: (r.left - a.x) * u, y0: (r.top - a.y) * u, x1: (r.right - a.x) * u, y1: (r.bottom - a.y) * u }; }); if (!N.length) return B;
+    var gap = 2, hit = function(s){ var x0 = B.p.x - B.w * s / 2 - gap, x1 = B.p.x + B.w * s / 2 + gap, y0 = B.p.y - B.h * s / 2 - gap, y1 = B.p.y + B.h * s / 2 + gap; return N.some(function(n){ return x0 < n.x1 && x1 > n.x0 && y0 < n.y1 && y1 > n.y0; }); };
+    if (hit(B.sc)) { var lo = 1, hi = B.sc; for (var i = 0; i < 14; i++) { var m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; } B.sc = lo; }
+    var near = Infinity; N.forEach(function(n){ var dx = Math.max(n.x0 - B.p.x, 0, B.p.x - n.x1), dy = Math.max(n.y0 - B.p.y, 0, B.p.y - n.y1); near = Math.min(near, Math.sqrt(dx * dx + dy * dy)); }); B.rmax = Math.max(4, Math.min(B.rmax, near - gap)); return B; }
   function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B;
-    isolate(host); B = ringFit(host, ringBox(host, target, o), o.to || 2, o.margin);
+    isolate(host); B = clearOf(host, target, ringFit(host, ringBox(host, target, o), o.to || 2, o.margin));
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> 2.0x in 0.30 s power2.out, alpha .55 -> 0
     fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) return { o: 0 }; var k = OUT2(p); return { s: mix(1, B.sc, k), o: a0 * (1 - k) }; });   // fades to 0 at 0.30 s: no line is left
-    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
+    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + d }); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
     if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
     return { t0: at, t1: at + d, ring: ring }; }
-  function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = ringFit(o.host || (target.nodeType ? target.offsetParent : null) || document.body, ringBox(o.host || (target.nodeType ? target.offsetParent : null) || document.body, target, o), 2.3, o.margin), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
+  function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, B = clearOf(o.host || (target.nodeType ? target.offsetParent : null) || document.body, target, ringFit(o.host || (target.nodeType ? target.offsetParent : null) || document.body, ringBox(o.host || (target.nodeType ? target.offsetParent : null) || document.body, target, o), 2.3, o.margin)), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
     isolate(host); BURSTS++; if (BURSTS > 2) WARN.push('burst at ' + at.toFixed(2) + ' s: a third tick-ray burst (1-2 big beats only; use PL.arrive for the rest)');
     var r0 = Math.max(B.w, B.h) / 2, d = .30, gone = .47, len = 14 * U() * 2 / 2, th = Math.max(1 / dpr(), snap(3 * U())), box = mk('div', host, { 'data-pl': 'burst' }, true);
     box.style.cssText = 'position:absolute;left:' + B.p.x.toFixed(1) + 'px;top:' + B.p.y.toFixed(1) + 'px;width:0;height:0;pointer-events:none;z-index:-1';
@@ -715,7 +725,7 @@ var PL = (function(){
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2).toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px;border-radius:' + B.rad + ';border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0';
     fx(ring, function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) return { o: 0 }; return { s: mix(1, B.sc, OUT2(p)), o: .7 * (1 - P(t, at + d * .35, at + gone)) }; });
     if (target.nodeType) fx(target, function(t){ var u2 = t - at; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the hero pops about +8 % for 2 frames, then settles
-    cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
+    if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + gone }); cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
 
   // the boxes of the visible text on the page now (not inside `skip`): a travelling part must not cross them
@@ -759,12 +769,14 @@ var PL = (function(){
     else { WARN.push('idle ' + id + ': a part with text needs a card edge (PL.card) to shimmer, or its own life (a counter, a scroll, a cursor); text never drifts or scales'); }
     cover(id, from, to, 'idle', to); LOG.push({ kind: 'idle', t0: from, t1: to, id: id }); return { t0: from, t1: to, kind: kind }; }
   // rings: ONE quiet hairline halo 54 px out that pulses behind a hero (client: never a stack of resting outlines): the hero's own idle life
+  // ONE outline at a time (12 Dec 2026): while an arrival ring or burst plays on the same target, its resting halo steps out (gone 0.06 s before, back over 0.3 s after) so the target never shows two close outlines
+  function yieldTo(el, t){ var k = 1; RWIN.forEach(function(w){ if (w.el !== el) return; var a = t < w.t0 - .06 ? 1 : t <= w.t1 + .1 ? 0 : P(t, w.t1 + .1, w.t1 + .4); k = Math.min(k, a); }); return k; }
   function rings(hero, o){ need(); o = o || {}; var host = o.host || hero.offsetParent || document.body, B = ringBox(host, hero, o), col = o.color || T.accent, from = o.from || 0, to = o.to == null ? dur(o) : o.to, gap = 54 * U() * 2 / 2, id = o.id || idOf(hero) + '-rings'; isolate(host);
     var FR = frameIn(host), room = Math.min(B.p.x - B.w / 2 - FR.x0, FR.x1 - B.p.x - B.w / 2, B.p.y - B.h / 2 - FR.y0, FR.y1 - B.p.y - B.h / 2) - 2;   // the halo stays inside the frame: on a hero near an edge it sits closer (12 Dec 2026 fix)
     if (room < 4) { WARN.push('rings ' + id + ': no room for a halo inside the frame (skipped)'); return { t0: from, t1: from }; }
     for (var i = 0; i < 1; i++) (function(i){ var pad = Math.min(gap * (i + 1), room), n = mk('div', host, { 'data-pl': 'ring' }, true), w2 = Math.max(1 / dpr(), snap(2 * U()));
       n.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;left:' + (B.p.x - B.w / 2 - pad).toFixed(1) + 'px;top:' + (B.p.y - B.h / 2 - pad).toFixed(1) + 'px;width:' + (B.w + 2 * pad).toFixed(1) + 'px;height:' + (B.h + 2 * pad).toFixed(1) + 'px;border-radius:' + (B.rad === '50%' ? '50%' : (parseFloat(B.rad) + pad).toFixed(1) + 'px') + ';border:' + w2 + 'px solid ' + col + ';opacity:0';
-      fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * (.16 + .08 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
+      fx(n, function(t){ if (t < from || t > to) return { o: 0 }; var env = IO(P(t, from, from + .6)) * (1 - IO(P(t, to - .6, to))), ph = (t - from) / 2.4 - i * .18; return { s: 1 + .018 * Math.sin(ph * 2 * Math.PI), o: env * yieldTo(hero, t) * (.16 + .08 * Math.sin(ph * 2 * Math.PI)) }; }); })(i);
     cover(id, from, to, 'rings', to); LOG.push({ kind: 'rings', t0: from, t1: to, id: id }); return { t0: from, t1: to }; }
 
   // into: "transform into the next": the old group rises 15 % of the height with ease-in while the next group rises into place (overlapped, never an empty frame)
@@ -786,7 +798,7 @@ var PL = (function(){
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
   function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); }
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; BURSTS = 0; }
+  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; BURSTS = 0; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);

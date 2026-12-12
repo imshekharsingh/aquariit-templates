@@ -94,6 +94,7 @@ FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast",
 
 ## Changelog
 - v6 12 Dec 2026: build from the card's Kit block (PL pieces + the ShotCraft recipe picked at the direction stage); kit fixes (ground, rings, shadow, travel {x,y}) merged.
+- v7 12 Dec 2026: a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. (client, 12 Dec: "Always introduce improvements, if needs a fix apply it, then introduce it again. Even we need to rework a draft altogether."; ground rule 8).
 - v5 11 Dec 2026: ShotCraft recipes (13, scripts/kit/shotcraft.js), three proven by before/after.
 - v4 11 Dec 2026 (studio daily): fade every looping idle move to 0 at its wrap (u = t mod period; strength x smoothstep(min(u, period - u) / 0.3)), never a bare modulo (a kit `PA.loop` is queued: tilt draft 4 jumped at the wrap, bar 83); no idle scale or sway on a parent in a close-up of its child; tech scene changes are moves, never fades (T3b; HDMI tag cross-fades); draw the hero's detail as it arrives (anchor G5); figures walk with alternating legs (bar 84). HOLD LIFE calibration now runs in npm run check (bar 82).
 - v3 11 Dec 2026: ALIVE DEFAULTS (D1-D4, `PA.*`, scripts/kit/alive.js), bar points 79-81, the alive checks (scripts/qa/alive.py), from the client note "the detailing is an initial miss" and the popcorn draft that passed every check.

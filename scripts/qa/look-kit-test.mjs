@@ -54,7 +54,7 @@ ok(r.c0[0] === r.c0[1] && r.c1[0] !== r.c1[1] && r.c0[0] !== 'rgb(255, 255, 255)
 ok(r.c2[1] !== r.c3[1] && r.c3[1] === 'rgb(95, 242, 176)', 'the key word turns the accent on the frame of its visual hit (0.6 s)', [r.c2, r.c3]);
 ok(r.c4[1] !== 'rgb(95, 242, 176)' && r.c5[1] === 'rgb(95, 242, 176)', 'the second key word on its cue (2.7 s)', [r.c4, r.c5]);
 ok(Math.abs(r.pillH - 58.5) < 1.5 && r.pillTop > 680 && r.pillTop < 700, 'the pill is 117 px high at about 75 % of the height', [r.pillH, r.pillTop]);
-ok(r.r0 && r.r0.s < 1.05 && r.r0.o > .5 && r.r1.s > 1.4 && r.r1.o < .3 && r.r2.o < .01, 'the arrival ring starts 1.0x at alpha .55, grows toward 2.0x and is gone by 0.30 s', [r.r0, r.r1, r.r2]);
+ok(r.r0 && r.r0.s < 1.05 && r.r0.o > .5 && r.r1.s > 1.2 && r.r1.o < .3 && r.r2.o < .01, 'the arrival ring starts 1.0x at alpha .55, grows toward 2.0x (less when a neighbouring card is close: 12 Dec ring follow-up) and is gone by 0.30 s', [r.r0, r.r1, r.r2]);
 ok(r.r0.z === '-1', 'the ring is drawn BEHIND its neighbours (z -1)', r.r0.z);
 ok(r.hidden0 === 'hidden' && r.slotO > .8 && r.slotGone === 0, 'the part is absent before its travel, the slot is visible, then gone', [r.hidden0, r.slotO, r.slotGone]);
 ok(r.cv.every((v) => Number.isFinite(v)) && r.cv[8] === 0, 'travel values are finite and the part rests on its place', r.cv);
