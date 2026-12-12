@@ -76,6 +76,26 @@ with tempfile.TemporaryDirectory() as tmp:
     kept = [c for c in detail.merge(many) if c['k'] == 'tick']; ts = sorted(c['t'] for c in kept)
     check(max(sum(1 for u in ts if a <= u < a + 1) for a in ts) <= 3, f'a steady 0.31 s stagger is thinned to at most 3 a second (14 -> {len(kept)})')
 
+    # (5) N14 ceiling (12 Dec 2026): loud effects (fx_db -2) sit well over the bed with the ceiling off and under 6.0 dB with it on; up to 2 "accent" cues may reach 8.0, a third is held
+    import ceiling
+    loud = [{'k': 'tick', 't': t, 'g': 1} for t in (1.0, 2.5, 4.0, 5.2)]
+    def levels_of(cs, **mixkw):
+        C = {'dur': 6.0, 'cues': cs, 'bed': {'bpm': 100, 'origin': 0, 'chords': [[45, 57, 64, 67, 71]], 'soft': True}, 'mix': {'fx_db': 2, **mixkw}}   # a quiet bed, no voice: the bed is what the hits are measured against
+        cp, op = os.path.join(tmp, 'c5.json'), os.path.join(tmp, 'o5.wav'); json.dump(C, open(cp, 'w'))
+        env = dict(os.environ); env.pop('SFX_SAMPLES', None); env.pop('SOUND_CEILING', None)
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'sound.py'), cp, op], capture_output=True, text=True, env=env)
+        with wave.open(op) as w: y = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, 2).T / 32767
+        return ceiling.levels(y, [c['t'] for c in cs]), r.stdout
+    off, _ = levels_of(loud, ceiling=False)
+    on, out = levels_of(loud)
+    check(max(off) > 6.5, f'without the ceiling the loud effects read over 6.5 dB ({max(off):+.1f} dB)')
+    check(max(on) <= ceiling.CAP_DB + .3 and 'CEILING:' in out, f'with the ceiling every hit is held to 6.0 dB over the bed ({max(on):+.1f} dB): ' + [l for l in out.splitlines() if l.startswith('CEILING')][0][:120])
+    acc = [dict(c, accent=True) for c in loud[:3]]
+    lv_a, out_a = levels_of(acc + loud[3:])
+    check(6.5 < max(lv_a[:2]) <= ceiling.ACCENT_CAP_DB + .3 and lv_a[2] <= ceiling.CAP_DB + .3 and lv_a[3] <= ceiling.CAP_DB + .3 and 'extra held' in out_a,
+          f'two accents may reach 8.0 dB, the third is held to 6.0 ({", ".join(f"{x:+.1f}" for x in lv_a)} dB; levels of cues 1-4)')
+    check(not ceiling.enabled({'mix': {'ceiling': False}}, None) and ceiling.enabled({}, None) and not ceiling.new_reel('scripts/explainer/focus.json'), 'the ceiling is on for a bare cue file, off when the reel says so, and off for a reel started before 12 Dec (66-focus)')
+
 # (4) the gate
 vox = voice_band(6.0)[None]
 dense = [(1.0 + i * .2, .02) for i in range(5)]
