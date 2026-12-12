@@ -1,0 +1,162 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- showreel-70-anchor-flip STYLE FRAME (art director, 12 Dec 2026): the poster at 9.10 s ("stays glued"), 540 x 960 css = 1080 x 1920 at DPR 2.
+     A still only: not the scene. Palette and positions are the direction card's (review/web/showreel-70-anchor-flip.direction.md). -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --f:'Sora','Inter',system-ui,sans-serif; --m:'DM Mono','DejaVu Sans Mono',ui-monospace,monospace;
+ --g0:#221a2e; --g1:#191321; --g2:#0b0910;            /* plum ground: top, mid, edge */
+ --lead:#5ff2b0; --lead-d:#2fbf86;                      /* mint: the anchor, the fix */
+ --sup:#f4b97a;  --sup-d:#d98b4a;                       /* apricot: lamp light, warm key */
+ --alert:#ff6a5c;                                       /* coral: the cut (not used at 9.1 s) */
+ --ink:#f4efe8; --ink2:#b9adc4; --ink3:#7d7189;         /* warm white and plum greys */
+ --por0:#f6ebdd; --por1:#e6d3bd;                        /* porcelain card body, top-lit */
+ --win0:#2a2037; --win1:#1e1729;                        /* window body */
+ --tip:#15101c;                                         /* tooltip ink */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--g2);font-family:var(--f)}
+/* ground: plum vertical gradient + a lit pool behind the hero (mint after the fix) + a warm key from the top left + vignette */
+#ground{position:absolute;inset:0;background:
+  radial-gradient(ellipse 66% 30% at 46% 41%, rgba(95,242,176,.26) 0%, rgba(95,242,176,.09) 48%, rgba(95,242,176,0) 78%),
+  radial-gradient(ellipse 70% 40% at 18% 14%, rgba(255,217,168,.10) 0%, rgba(255,217,168,0) 70%),
+  radial-gradient(ellipse 95% 60% at 48% 44%, #34264a 0%, rgba(42,30,56,0) 72%),
+  linear-gradient(180deg,var(--g0) 0%,var(--g1) 55%,var(--g2) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(4,2,8,.55) 100%)}
+/* back layer: soft dust motes (drawn, no blur filter) */
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(244,185,122,.35)}
+
+/* headline: top left, below the top 12 %, keyword 92 css = 184 px at 1080 */
+#hl{position:absolute;left:34px;top:120px;font:800 92px/1 var(--f);letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
+#hl i{font-style:normal;color:var(--lead)}
+#tag{position:absolute;left:38px;top:96px;font:500 18px/1 var(--m);letter-spacing:.08em;color:var(--ink3)}
+
+/* the Lumo window: 6-88.5 % wide, y 25-56 % */
+#win{position:absolute;left:32px;top:262px;width:446px;height:290px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(180deg,var(--win0) 0%,var(--win1) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,236,214,.16),inset 0 0 0 1px rgba(255,255,255,.04),
+   0 2px 4px rgba(0,0,0,.55),0 26px 50px rgba(5,2,10,.65),-1px 0 0 rgba(255,217,168,.10),1px 0 0 rgba(168,200,255,.14),0 0 28px 2px rgba(95,242,176,.10)}
+#bar{position:absolute;left:0;right:0;top:0;height:42px;border-bottom:1px solid rgba(0,0,0,.35);
+  box-shadow:0 1px 0 rgba(255,255,255,.05);display:flex;align-items:center;padding:0 16px;gap:7px}
+#bar i{width:10px;height:10px;border-radius:50%;background:#4a3d58;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+#bar i.on{background:var(--sup);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 6px rgba(244,185,122,.5)}
+#bar b{margin-left:12px;font:500 18px var(--f);color:var(--ink2);letter-spacing:.01em}
+#bar em{margin-left:auto;font:500 18px var(--m);color:var(--ink3);font-style:normal}
+#row{position:absolute;left:0;top:42px;right:0;bottom:0;background:radial-gradient(ellipse 60% 70% at 52% 52%, rgba(95,242,176,.13) 0%, rgba(95,242,176,.04) 50%, rgba(95,242,176,0) 80%),radial-gradient(ellipse 40% 50% at 28% 60%, rgba(255,217,168,.10) 0%, rgba(255,217,168,0) 80%)}
+/* frosted grain on the window body */
+#grain{position:absolute;inset:42px 0 0 0;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
+
+/* cards (porcelain, top-lit): hero at full value, neighbours are the back layer (30 % darker) */
+.card{position:absolute;top:18px;width:196px;height:224px;border-radius:22px;
+  background:linear-gradient(180deg,var(--por0) 0%,var(--por1) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(150,110,80,.18),inset -1px 0 0 rgba(168,200,255,.35),
+   0 3px 3px rgba(20,8,20,.45),0 18px 34px rgba(8,3,14,.55)}
+.card.back{background:linear-gradient(180deg,#6f5d70 0%,#574658 100%);box-shadow:inset 0 1px 0 rgba(255,236,214,.30),inset -1px 0 0 rgba(168,200,255,.22),0 12px 24px rgba(8,3,14,.5)}
+.card.back b{font:800 18px var(--f);color:#d9c8d0;opacity:.75}
+.card .hd{position:absolute;left:16px;right:14px;top:14px;height:26px;display:flex;align-items:center;gap:8px}
+.led{width:9px;height:9px;border-radius:50%;background:var(--lead);box-shadow:0 0 0 2px rgba(47,191,134,.25),0 0 8px rgba(95,242,176,.9)}
+.card .hd b{font:800 18px var(--f);color:#2b1f2c;letter-spacing:-.01em}
+.tog{position:relative;margin-left:auto;width:40px;height:22px;border-radius:11px;background:linear-gradient(180deg,#e6a464,#f4b97a);
+  box-shadow:inset 0 1px 2px rgba(120,60,20,.45)}
+.tog::after{content:'';position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(180deg,#fffaf2,#eadfd0);box-shadow:0 1px 2px rgba(60,30,20,.45),inset 0 1px 0 #fff}
+.seam{position:absolute;left:12px;right:12px;top:48px;height:2px;border-top:1px solid rgba(120,84,60,.22);border-bottom:1px solid rgba(255,255,255,.7)}
+.lamp{position:absolute;left:18px;top:56px;width:160px;height:108px}
+.dim{position:absolute;left:18px;right:64px;top:190px;height:8px;border-radius:4px;background:#cdb9a2;box-shadow:inset 0 1px 2px rgba(90,60,40,.4)}
+.dim i{position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:4px;background:linear-gradient(90deg,var(--sup-d),var(--sup))}
+.dim s{position:absolute;left:72%;top:-6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:linear-gradient(180deg,#fffaf2,#e7d9c7);
+  box-shadow:0 2px 3px rgba(60,30,20,.45),inset 0 1px 0 #fff,0 0 0 1px rgba(150,110,80,.25)}
+.pct{position:absolute;right:14px;top:180px;font:800 22px var(--f);font-variant-numeric:tabular-nums;color:#2b1f2c}
+.pct small{font-size:14px;color:#7a6658}
+.screw{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#c8b8a6 45%,#8c7a68 100%);box-shadow:0 1px 0 rgba(255,255,255,.6)}
+/* the anchor socket on the card's right edge: mint once named */
+#sock{position:absolute;left:222px;top:150px;width:16px;height:16px;border-radius:50%;background:var(--tip);
+  box-shadow:0 0 0 2px var(--lead),0 0 10px 2px rgba(95,242,176,.45)}
+#sock::after{content:'';position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--lead)}
+#ring{position:absolute;left:206px;top:134px;width:48px;height:48px;border-radius:50%;border:2px solid rgba(95,242,176,.35)}
+/* the tooltip: ink pill, mint rim + edge glow, arrow nub pointing at the socket */
+#tip{position:absolute;left:248px;top:118px;width:176px;height:82px;border-radius:16px;
+  background:linear-gradient(180deg,#221a2b 0%,var(--tip) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,236,214,.18),0 0 0 1.5px rgba(95,242,176,.85),0 0 16px 2px rgba(95,242,176,.22),
+   0 3px 4px rgba(0,0,0,.6),0 16px 28px rgba(5,2,10,.6)}
+#tip::before{content:'';position:absolute;left:-9px;top:32px;width:16px;height:16px;transform:rotate(45deg);
+  background:#1c1524;box-shadow:-1.5px 1.5px 0 0 rgba(95,242,176,.85);border-radius:3px 0 3px 3px}
+#tip .sw{position:absolute;left:14px;top:16px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff6e6 0,#ffd9a8 45%,#e9a35f 100%);box-shadow:0 0 10px rgba(244,185,122,.6),inset 0 -1px 0 rgba(120,60,20,.4)}
+#tip b{position:absolute;left:46px;top:15px;font:800 19px var(--f);color:var(--ink);letter-spacing:-.01em}
+#tip span{position:absolute;left:14px;top:50px;font:500 18px var(--m);color:var(--ink2)}
+#tip span u{text-decoration:none;color:var(--sup)}
+
+/* code card under the window: 3 mono lines at 19 css (38 px) */
+#code{position:absolute;left:32px;top:568px;width:446px;height:110px;border-radius:20px;padding:16px 20px;
+  background:linear-gradient(180deg,#1f1828 0%,#17111e 100%);
+  box-shadow:inset 0 1px 0 rgba(255,236,214,.12),0 2px 3px rgba(0,0,0,.5),0 16px 30px rgba(5,2,10,.55)}
+#code p{font:500 19px/26px var(--m);color:var(--ink2);white-space:pre}
+#code .k{color:var(--ink)} #code .v{color:var(--lead)} #code .c{color:var(--ink3)}
+#code .lit{position:absolute;left:8px;right:8px;top:42px;height:52px;border-radius:12px;background:rgba(95,242,176,.07);box-shadow:inset 2px 0 0 var(--lead)}
+.caret{display:inline-block;width:2px;height:20px;background:var(--lead);vertical-align:-3px;margin-left:1px}
+
+/* caption pill: centre y 75 %, 33 css (66 px) 800, darker than the ground */
+#cap{position:absolute;left:50%;top:691px;transform:translateX(-50%);height:58px;padding:0 26px;border-radius:29px;
+  background:#0c0812;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(255,255,255,.04);
+  display:flex;align-items:center;gap:10px;font:800 33px var(--f);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+#cap .key{color:var(--lead)}
+</style></head><body>
+<div id="ground"></div>
+<i class="mote" style="left:470px;top:180px"></i><i class="mote" style="left:60px;top:610px;opacity:.6"></i><i class="mote" style="left:500px;top:520px;opacity:.5"></i>
+<div id="vig"></div>
+
+<div id="hl">Pinned<i>.</i></div>
+
+<div id="win">
+ <div id="bar"><i class="on"></i><i></i><i></i><b>Lumo · Living room</b><em>21:04</em></div>
+ <div id="grain"></div>
+ <div id="row">
+  <!-- left neighbour (back layer, clipped by the window) -->
+  <div class="card back" style="left:-176px;top:30px;height:216px"></div>
+  <!-- right neighbour (back layer, under the tooltip, clipped by the window edge) -->
+  <div class="card back" style="left:262px;top:30px;height:216px"><div class="hd"><b>Hall</b></div><svg style="position:absolute;left:60px;top:70px;opacity:.55" width="70" height="80" viewBox="0 0 70 80"><path d="M35 0v22" stroke="#d9c8d0" stroke-width="2"/><path d="M18 40 Q35 14 52 40 Z" fill="#cdb6c4"/><circle cx="35" cy="44" r="6" fill="#f4d9b8"/></svg></div>
+  <!-- HERO card: Desk lamp -->
+  <div class="card" style="left:36px">
+   <div class="hd"><span class="led"></span><b>Desk lamp</b><span class="tog"></span></div>
+   <div class="seam"></div>
+   <svg class="lamp" viewBox="0 0 160 108">
+    <defs>
+     <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1da" stop-opacity="1"/><stop offset=".35" stop-color="#ffd9a8" stop-opacity=".55"/><stop offset="1" stop-color="#f4b97a" stop-opacity="0"/></radialGradient>
+     <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".55"/><stop offset="1" stop-color="#f4b97a" stop-opacity="0"/></linearGradient>
+     <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c58e"/><stop offset=".55" stop-color="#e0904c"/><stop offset="1" stop-color="#b8662f"/></linearGradient>
+     <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d6a5c"/><stop offset=".5" stop-color="#e2d3c0"/><stop offset="1" stop-color="#6e5c50"/></linearGradient>
+    </defs>
+    <path d="M86 52 L126 60 L156 108 L58 108 Z" fill="url(#cone)"/>
+    <ellipse cx="106" cy="62" rx="40" ry="26" fill="url(#glow)"/>
+    <ellipse cx="34" cy="103" rx="28" ry="3.5" fill="rgba(60,30,30,.32)"/>
+    <path d="M12 102 Q34 88 56 102 Z" fill="#2c2030"/><path d="M18 97 Q34 90 50 97" stroke="rgba(255,236,214,.45)" stroke-width="1.5" fill="none"/>
+    <path d="M34 96 L48 46 L92 24" stroke="url(#arm)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 94 L50 46" stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"/>
+    <circle cx="48" cy="46" r="5.5" fill="#efe3d4" stroke="#7d6a5c" stroke-width="1.5"/><path d="M45.5 46h5" stroke="#7d6a5c" stroke-width="1.3"/>
+    <circle cx="92" cy="24" r="4.5" fill="#efe3d4" stroke="#7d6a5c" stroke-width="1.3"/>
+    <path d="M94 22 L112 30 L128 60 Q106 64 84 52 Z" fill="url(#shade)"/>
+    <path d="M94 22 L112 30" stroke="#fff3e0" stroke-width="2" stroke-linecap="round"/>
+    <path d="M84 52 Q106 64 128 60" stroke="#8f4c22" stroke-width="1.5" fill="none"/>
+    <path d="M100 30 L106 52" stroke="rgba(120,60,20,.35)" stroke-width="1"/>
+    <ellipse cx="106" cy="58" rx="9" ry="5" fill="#fff8ec"/>
+   </svg>
+   <span class="screw" style="left:10px;top:208px"></span><span class="screw" style="left:178px;top:208px"></span>
+   <div class="dim"><i></i><s></s></div>
+   <div class="pct">72<small>%</small></div>
+  </div>
+  <div id="ring"></div><div id="sock"></div>
+  <!-- the tooltip, glued to the socket -->
+  <div id="tip"><span class="sw"></span><b>Warm white</b><span><u>2700 K</u> · 72 %</span></div>
+ </div>
+</div>
+
+<div id="code"><div class="lit"></div>
+<p><span class="k">.card</span> { anchor-name: <span class="v">--card</span>; }</p>
+<p><span class="k">.tip</span>  { position-anchor: <span class="v">--card</span>;</p>
+<p>        position-area: right; }<span class="caret"></span></p>
+</div>
+
+<div id="cap"><span>stays</span><span class="key">glued.</span></div>
+</body></html>
