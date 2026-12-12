@@ -1,0 +1,131 @@
+{
+ "name": "showreel-70-anchor-flip",
+ "seek": "scripts/explainer/anchor-flip.html",
+ "style": "A Lumo window: the row scrolls, the tooltip pinned to the window is cut at its edge (coral); name the card an anchor and the tooltip travels into its socket (mint) and moves with its card. First 10 s only (example).",
+ "dur": 19.2,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.9,
+ "palette": "black",
+ "voice": {
+  "text": "Why is your tooltip always cut off? It ignores its card; edges cut it. Name the card an anchor: the tooltip stays glued. Add a fallback, and it flips when room runs out. A few CSS lines, and no script measures it.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 0.8,
+  "at": [
+   0.0,
+   2.9,
+   6.4,
+   10.2,
+   14.4
+  ]
+ },
+ "qa": {
+  "palette": {
+   "lead": "#5ff2b0",
+   "support": "#ea9ab8",
+   "alert": "#ff6a5c"
+  },
+  "focus": {
+   "demo": [
+    32,
+    262,
+    478,
+    552
+   ],
+   "subject": [
+    162,
+    322,
+    478,
+    546
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "cut"
+   },
+   "after": {
+    "say": "glued"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Why is your tooltip always cut off? Name the card an anchor, give it a fallback: it flips when room runs out. (full reel, post text not final)",
+ "keywords": [
+  "anchor positioning",
+  "tooltip cut off",
+  "CSS tooltip",
+  "position-anchor"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign"
+ ],
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/w3c/csswg-drafts/main/css-anchor-position-1/Overview.bs",
+   "note": "CSS anchor positioning spec source (scout, 12 Dec 2026)"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 10,
+  "beats": [
+   [
+    0,
+    2.9,
+    "clipped"
+   ],
+   [
+    2.9,
+    6.4,
+    "stuck"
+   ],
+   [
+    6.4,
+    10,
+    "anchor"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.4
+   ],
+   [
+    6.4,
+    10
+   ]
+  ],
+  "moves": [
+   [
+    3.1,
+    3.65,
+    "card flick"
+   ],
+   [
+    7.25,
+    7.73,
+    "tooltip lands"
+   ],
+   [
+    8.62,
+    9.37,
+    "pair glides"
+   ]
+  ]
+ }
+}
