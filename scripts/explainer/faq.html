@@ -1922,7 +1922,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   function tops(o, t){ var y = 0, T = []; for (var i = 0; i < NQ; i++) { T.push(y); y += ROWH + GAP + ANS * o[i]; }
     if (t != null) for (i = 2; i < NQ; i++) { var d = 0; for (var j = 0; j < i - 1; j++) d += ANS * (openAt(j, t - .05 * (i - j - 1)) - o[j]); T[i] += d; }   // a staggered push: rows further below follow 0.05 s per row later (OQA CALM)
     return { T: T, H: y }; }
-  function rowWorld(i, t){ var o = [0, 1, 2, 3].map(function(j){ return openAt(j, t); }), L = tops(o, t); return [CARD.x + LIST.x + TAPX, CARD.y + LIST.y + L.T[i] + ROWH / 2 + scrollS(t)]; }
+  function rowWorld(i, t, x){ var o = [0, 1, 2, 3].map(function(j){ return openAt(j, t); }), L = tops(o, t); return [CARD.x + LIST.x + (x == null ? TAPX : x), CARD.y + LIST.y + L.T[i] + ROWH / 2 + scrollS(t)]; }
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR); PK.reset(DUR); SC.reset();
     [].forEach.call(document.querySelectorAll('[data-sc]'), function(e){ e.remove(); });   // anchors() runs twice (page load, then the real voice): SC leaves its veil and strike lines in the DOM, PL cleans its own
@@ -1946,7 +1946,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     TAPS.push({ t: A.op, i: WANT }); TOG.push({ i: WANT, t: A.op, v: 1 }, { i: 1, t: A.cl, v: 0 }); PULSE = [{ t0: A.op + .05, t1: A.cl, a: WANT, b: 1 }];
     // L5: proof: the stage light on the wanted row, then two quick taps show it again: one opens, the last closes (the pulse runs along the tags), the end state is frame 0's
     A.js = W('javascript', 1); A.spot = Math.max(A.cl + .5, A.s4 - .35); A.b1 = A.spot + 1.5; A.b2 = A.b1 + 1.15;
-    TAPS.push({ t: A.b1, i: 0 }); TOG.push({ i: 0, t: A.b1, v: 1 }, { i: WANT, t: A.b1, v: 0 });   // one tap (OQA CALM): it opens the first answer, the wanted one folds, and the state is frame 0's
+    TAPS.push({ t: A.b1, i: 0, x: 290, fast: 1 }); TOG.push({ i: 0, t: A.b1, v: 1 }, { i: WANT, t: A.b1, v: 0 });   // one tap (OQA CALM): it opens the first answer, the wanted one folds, and the state is frame 0's
     PULSE.push({ t0: A.b1 + .05, t1: A.b1 + .6, a: 0, b: WANT });
     A.sweep = A.js - .05;
     TAPS.push({ t: DUR, i: 1 });   // the loop: the first answer is already open; the finger glides to row 2
@@ -2115,7 +2115,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     var dp = 0; TAPS.forEach(function(q){ dp = Math.max(dp, P(t, q.t - .18, q.t) * (1 - P(t, q.t + .1, q.t + .4))); });   // soft contact shadow on the row under the fingertip while it presses
     $('fsh').style.opacity = fp ? dp.toFixed(3) : '0'; if (fp) { $('fsh').style.left = (fp[0] - 23 + 4).toFixed(1) + 'px'; $('fsh').style.top = (fp[1] + 6).toFixed(1) + 'px'; }
     var rp = null; TAPS.forEach(function(q){ if (t >= q.t && t < q.t + .55) rp = q; }); var rk, rr, rpt;
-    if (rp) { rk = P(t, rp.t, rp.t + .55); rpt = scr(c, rowWorld(rp.i, rp.t)[0], rowWorld(rp.i, rp.t)[1]); } else if (t < .01 || t > DUR - .02) { rk = 0; rpt = scr(c, rowWorld(1, 0)[0], rowWorld(1, 0)[1]); }
+    if (rp) { rk = P(t, rp.t, rp.t + .55); rpt = scr(c, rowWorld(rp.i, rp.t, rp.x)[0], rowWorld(rp.i, rp.t, rp.x)[1]); } else if (t < .01 || t > DUR - .02) { rk = 0; rpt = scr(c, rowWorld(1, 0)[0], rowWorld(1, 0)[1]); }
     if (rpt) { rr = mix(12, 30, EASE(rk)); $('ripple').style.left = (rpt[0] - rr).toFixed(1) + 'px'; $('ripple').style.top = (rpt[1] - rr).toFixed(1) + 'px'; $('ripple').style.width = $('ripple').style.height = (2 * rr).toFixed(1) + 'px'; $('ripple').style.opacity = ((1 - rk) * .5).toFixed(3); }
     else $('ripple').style.opacity = 0;
     // ---- the headline: one at a time; the old one leaves before the new one is over half in ----
@@ -2136,12 +2136,14 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
       if (t > A.swipe + .75) { var l = EASE(P(t, A.swipe + .75, A.swipe + 1.1)); return [mix(p[0], EX, l * l), mix(p[1], EY, l)]; }
       return p; }
     var prev = null, next = null; TAPS.forEach(function(q){ if (q.t <= t) prev = q; else if (!next) next = q; });
-    var at = function(q){ var w = rowWorld(q.i, q.t); return scr(c, w[0], w[1]); };
-    if (prev && next && next.t - prev.t < 4) {   // glide from one row to the next with a small lift (0.8-1.2 s, then it hovers: no exit and re-entry, OQA CALM)
+    var at = function(q){ var w = rowWorld(q.i, q.t, q.x); return scr(c, w[0], w[1]); };
+    if (prev && next && next.t - prev.t < 4 && !prev.fast) {   // glide from one row to the next with a small lift (0.8-1.2 s, then it hovers: no exit and re-entry, OQA CALM)
       var a = at(prev), b = at(next), k = EASE(P(t, Math.max(prev.t + .25, next.t - 1.2), next.t - .06)), lift = Math.sin(Math.PI * k) * 26;
       var x = mix(a[0], b[0], k), y = mix(a[1], b[1], k) - lift; return [x, y + 3 * P(t, next.t - .08, next.t)]; }
-    if (prev && t < prev.t + .8) { var pp = at(prev), l2 = EASE(P(t, prev.t + .15, prev.t + .8)); return [mix(pp[0], EX, l2 * l2), mix(pp[1], EY, l2)]; }   // back down to the bottom right corner on a curve
-    if (next && t >= next.t - .85) { var q = at(next), e2 = EASE(P(t, next.t - .85, next.t - .06)); return [mix(EX, q[0], 1 - (1 - e2) * (1 - e2)), mix(EY, q[1], e2) + 3 * P(t, next.t - .08, next.t)]; }   // in from the bottom right corner on a curve
+    var fx = prev && prev.fast ? .45 : 0;
+    if (prev && t < prev.t + .8 - fx) { var pp = at(prev), l2 = EASE(P(t, prev.t + .1, prev.t + .8 - fx)); return [mix(pp[0], EX, l2 * l2), mix(pp[1], EY, l2)]; }   // back down to the bottom right corner on a curve
+    var fa = next && next.fast ? .4 : 0;
+    if (next && t >= next.t - .85 + fa) { var q = at(next), e2 = EASE(P(t, next.t - .85 + fa, next.t - .06)); return [mix(EX, q[0], 1 - (1 - e2) * (1 - e2)), mix(EY, q[1], e2) + 3 * P(t, next.t - .08, next.t)]; }   // in from the bottom right corner on a curve
     if (!prev && next && next.t === 0) return at(next);
     return null; }
   function setHL(el, i){ var k = i < 0 ? '' : HL[i]; if (el.__k === k) return; el.__k = k; el.innerHTML = k; var u = el.querySelector('u'); if (u && HLS[i] && HLS[i] < 94) u.style.fontSize = HLS[i].toFixed(1) + 'px'; }
