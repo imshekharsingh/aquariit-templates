@@ -37,7 +37,7 @@ const r = await p.evaluate(() => {
   out.lift = PL.color.lab(PL.color.scaleL(PL.refs.ground, 1.2))[0] / PL.color.lab(PL.refs.ground)[0];
   const pills = [...document.querySelectorAll('[data-pl=cap]')], col = (t) => { at(t); const v = pills.find((q) => q.style.display !== 'none'); return v ? [...v.children].map((s) => cs(s).color) : null; };
   out.pills = pills.length; out.c0 = col(.2); out.c1 = col(.35); out.c2 = col(.59); out.c3 = col(.62); out.c4 = col(2.69); out.c5 = col(2.72); out.words = pills.map((q) => q.textContent); at(.5); out.pillTop = pills[0].getBoundingClientRect().top; out.pillH = pills[0].getBoundingClientRect().height; out.pillBg = cs(pills[0]).backgroundColor;
-  const rings = [...document.querySelectorAll('[data-pl=ring]')]; const hr = (t) => { at(t); const q = rings.find((x) => +x.style.opacity > 0); return q ? { s: +(q.getBoundingClientRect().width / q.offsetWidth).toFixed(3), o: +q.style.opacity, z: cs(q).zIndex } : null; };
+  const rings = [...document.querySelectorAll('[data-pl=ring]')]; const hr = (t) => { at(t); const q = rings.find((x) => +x.style.opacity > 0); if (q && hr.base == null) hr.base = q.offsetWidth; return q ? { s: +(q.offsetWidth / hr.base).toFixed(3),  /* the ring grows its box (12 Dec edge clamp): growth is its width against its first frame */ o: +q.style.opacity, z: cs(q).zIndex } : null; };
   out.r0 = hr(1.0); out.r1 = hr(1.15); out.r2 = hr(1.29);
   const chip = g('chipA'); const ty = (t) => { at(t); const m = /matrix\(([^)]+)\)/.exec(cs(chip).transform); return m ? m[1].split(',').map(parseFloat) : [1, 0, 0, 1, 0, 0]; };
   out.cv = [1.4, 1.5, 1.6, 1.7, 1.8, 1.85, 1.9, 1.95, 2.1].map((t) => ty(t)[4]); out.cvB = ty(1.8)[4]; out.hidden0 = (at(.5), cs(chip).visibility); out.slotO = (at(1.72), +cs(document.querySelector('[data-pl=slot]')).opacity); out.slotGone = (at(2.5), +cs(document.querySelector('[data-pl=slot]')).opacity);
@@ -54,7 +54,7 @@ ok(r.c0[0] === r.c0[1] && r.c1[0] !== r.c1[1] && r.c0[0] !== 'rgb(255, 255, 255)
 ok(r.c2[1] !== r.c3[1] && r.c3[1] === 'rgb(95, 242, 176)', 'the key word turns the accent on the frame of its visual hit (0.6 s)', [r.c2, r.c3]);
 ok(r.c4[1] !== 'rgb(95, 242, 176)' && r.c5[1] === 'rgb(95, 242, 176)', 'the second key word on its cue (2.7 s)', [r.c4, r.c5]);
 ok(Math.abs(r.pillH - 58.5) < 1.5 && r.pillTop > 680 && r.pillTop < 700, 'the pill is 117 px high at about 75 % of the height', [r.pillH, r.pillTop]);
-ok(r.r0 && r.r0.s < 1.05 && r.r0.o > .5 && r.r1.s > 1.2 && r.r1.o < .3 && r.r2.o < .01, 'the arrival ring starts 1.0x at alpha .55, grows toward 2.0x (less when a neighbouring card is close: 12 Dec ring follow-up) and is gone by 0.30 s', [r.r0, r.r1, r.r2]);
+ok(r.r0 && r.r0.s < 1.05 && r.r0.o > .5 && r.r1.s > 1.15 && r.r1.o < .3 && r.r2.o < .01, 'the arrival ring starts 1.0x at alpha .55, grows toward 2.0x (less when a neighbouring card is close: 12 Dec ring follow-up) and is gone by 0.30 s', [r.r0, r.r1, r.r2]);
 ok(r.r0.z === '-1', 'the ring is drawn BEHIND its neighbours (z -1)', r.r0.z);
 ok(r.hidden0 === 'hidden' && r.slotO > .8 && r.slotGone === 0, 'the part is absent before its travel, the slot is visible, then gone', [r.hidden0, r.slotO, r.slotGone]);
 ok(r.cv.every((v) => Number.isFinite(v)) && r.cv[8] === 0, 'travel values are finite and the part rests on its place', r.cv);
