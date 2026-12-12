@@ -3760,3 +3760,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 12 Dec 2026 - critic, tech tap-pay draft #5 pre-render review (branch claude/tech-tap-pay-critic-d5)
 - review/tech/showreel-tech-tap-pay.md: DRAFT REVIEW of draft #5 (cbadea78): the owner chat's three points checked at 30 fps (band pops and terminal crop in the whip, soft "CUSTOMER" in the close-up, grey caption fade all true; the top band itself is locked 8b), TEXT CLEAR on the real draft (6 items, all printing, ruled copy pill or plate-on-object), LOCKED 13 of 13 hold; FIX (3 items, motion only) before the one render.
 - Lesson: a solid band that is right for a close view must fade with the zoom, or it pops and crops the next wide view.
+
+## 12 Dec 2026 - other-account owner chat
+- open-items row 38: first account to check the c3-last-step post date on Instagram and correct it if wrong (client ask).
