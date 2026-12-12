@@ -26,6 +26,8 @@ voice.at 0.2 / 3.04 / 6.8 / 9.84 / 13.29 (pauses about 1.0 s, payoff pause about
 ## CLIENT
 CURRENT DRAFT: #2
 OWNER CHAT CALL 2026-12-12: client chose quick reels without the full workflow, post as is (client 12 Dec)
+CLIENT NOTES: 0 of 0 hold (draft #2)
+(Written by the owner chat on 12 Dec, not by an independent reviewer: quick reels run without a reviewer by the client's call above; the client has left no notes on draft #2, so 0 of 0 is true. The builder did not write it.)
 
 ## LOCKED
 - the order card on a dark teal ground, terracotta only on the problem, mint only on the fix; the promo field's badge is the hero.
