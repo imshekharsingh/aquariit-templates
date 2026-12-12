@@ -1892,7 +1892,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   var h2 = function(c){ var n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   var mixH = function(a, b, k){ var x = h2(a), y = h2(b); return '#' + x.map(function(v, i){ return ('0' + Math.round(v + (y[i] - v) * k).toString(16)).slice(-2); }).join(''); };
   // ---- the help card (world px; at z 1 the world is the screen) ----
-  var CARD = { x: 30, y: 302, w: 452, h: 410 }, LIST = { x: 14, y: 54, h: 344 }, ROWH = 64, GAP = 7, ANS = 40, NQ = 4, WANT = 3, TAPX = 392, PB = 100;   // PB: the page block above the first row (search field + label), revealed by the swipe
+  var CARD = { x: 30, y: 302, w: 452, h: 410 }, LIST = { x: 14, y: 54, h: 344 }, ROWH = 64, GAP = 7, ANS = 40, NQ = 4, WANT = 3, TAPX = 370, PB = 100;   // PB: the page block above the first row (search field + label), revealed by the swipe
   var QS = ['Shipping time?', 'Change my size?', 'Ship abroad?', 'Can I return it?'];
   var AS = ['Two days, free over $40.', 'Yes, within 30 days.', 'To 40 countries.', 'Yes, free for 60 days.'];
   var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1910,7 +1910,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   var V, PH, A = {}, TAPS = [], TOG = [], PULSE = [], HLT = [], HLS = [], O0 = [1, 0, 0, 0];
   function W(w, n){ return V.at(w, n); }
   // ---- the camera: one connected scene, a slow drift that never stops (periodic: the last frame = frame 0) ----
-  function cam(t){ var z = 1 - .06 * phoneK(t); return { x: 256 + 14 / z, y: 302 + 182 / z, z: z }; }   // the phone beat pulls back to 0.93 about the card's top: 32 px of air above the caption pill, and the page visibly runs on   // a still frame: text stays on whole device pixels (LOOKKIT); the life is in the objects (idle edge, rows, tags, the phone page)
+  function cam(t){ return { x: 270, y: 484, z: 1 }; }   // a still frame; in the phone beat the PHONE gets shorter by 30 px (32 px of air above the caption pill) instead of the whole world scaling (OQA CALM)   // the phone beat pulls back to 0.93 about the card's top: 32 px of air above the caption pill, and the page visibly runs on   // a still frame: text stays on whole device pixels (LOOKKIT); the life is in the objects (idle edge, rows, tags, the phone page)
   function scr(c, wx, wy){ return [(wx - c.x) * c.z + 270, (wy - c.y) * c.z + 484]; }
   // ---- the phone page (line 2): the card morphs into a phone body, the page scrolls under the thumb, the card comes back ----
   function phoneK(t){ return IO(P(t, A.mph0, A.mph0 + .9)) * (1 - IO(P(t, A.back0, A.back0 + .8))); }
@@ -1946,8 +1946,8 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     TAPS.push({ t: A.op, i: WANT }); TOG.push({ i: WANT, t: A.op, v: 1 }, { i: 1, t: A.cl, v: 0 }); PULSE = [{ t0: A.op + .05, t1: A.cl, a: WANT, b: 1 }];
     // L5: proof: the stage light on the wanted row, then two quick taps show it again: one opens, the last closes (the pulse runs along the tags), the end state is frame 0's
     A.js = W('javascript', 1); A.spot = Math.max(A.cl + .5, A.s4 - .35); A.b1 = A.spot + 1.5; A.b2 = A.b1 + 1.15;
-    TAPS.push({ t: A.b1, i: 2 }, { t: A.b2, i: 0 }); TOG.push({ i: 2, t: A.b1, v: 1 }, { i: WANT, t: A.b1, v: 0 }, { i: 0, t: A.b2, v: 1 }, { i: 2, t: A.b2, v: 0 });
-    PULSE.push({ t0: A.b1 + .05, t1: A.b1 + .55, a: 2, b: WANT }, { t0: A.b2 + .05, t1: A.b2 + .55, a: 0, b: 2 });
+    TAPS.push({ t: A.b1, i: 0 }); TOG.push({ i: 0, t: A.b1, v: 1 }, { i: WANT, t: A.b1, v: 0 });   // one tap (OQA CALM): it opens the first answer, the wanted one folds, and the state is frame 0's
+    PULSE.push({ t0: A.b1 + .05, t1: A.b1 + .6, a: 0, b: WANT });
     A.sweep = A.js - .05;
     TAPS.push({ t: DUR, i: 1 });   // the loop: the first answer is already open; the finger glides to row 2
     TOG.sort(function(a, b){ return a.t - b.t; });
@@ -2042,6 +2042,9 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     $('card').style.borderRadius = mix(17, 25, pk).toFixed(2) + 'px';
     $('bez').style.opacity = pk.toFixed(3); $('bez').style.transform = 'scale(' + (.965 + .035 * pk).toFixed(4) + ')';
     $('isl').style.opacity = IO(P(pk, .35, 1)).toFixed(3); $('hbar').style.opacity = (.9 * IO(P(pk, .45, 1))).toFixed(3);
+    var shr = 30 * pk, listH = LIST.h - shr, trackH = 332 - shr;
+    $('cardw').style.height = $('card').style.height = (CARD.h - shr).toFixed(2) + 'px'; $('bez').style.height = (424 - shr).toFixed(2) + 'px'; $('list').style.height = listH.toFixed(2) + 'px';
+    $('fold').style.top = (384 - shr).toFixed(2) + 'px'; $('hbar').style.top = (399 - shr).toFixed(2) + 'px'; $('track').style.height = trackH.toFixed(2) + 'px'; $('qm').style.top = (380 - shr).toFixed(2) + 'px';
     $('sc').style.transform = 'translateY(' + sy.toFixed(2) + 'px)';
     // ---- the rows: open fractions, tops, answers, chevrons, the press dip, the colour moment ----
     var o = [0, 1, 2, 3].map(function(j){ return openAt(j, t); }), L = tops(o, t), dip = [0, 0, 0, 0, 0];
@@ -2075,10 +2078,10 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
       $('tgw' + i).style.visibility = t >= A.loop + .34 + i * .04 ? 'hidden' : '';
     }
     // ---- the fold and the scroll thumb: the page grows, the thumb shrinks (terracotta while the list runs past the fold) ----
-    var Hn = L.H - GAP + PB * pk, over = Hn > LIST.h + 1, th = 332 * Math.min(1, LIST.h / Hn), fixed = t >= A.now && t < A.loop + .3;
-    $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.top = Math.min(332 - th, 332 * Math.max(0, PB * pk - sy) / Hn).toFixed(1) + 'px';
+    var Hn = L.H - GAP + PB * pk, over = Hn > listH + 1, th = trackH * Math.min(1, listH / Hn), fixed = t >= A.now && t < A.loop + .3;
+    $('thumb').style.height = th.toFixed(1) + 'px'; $('thumb').style.top = Math.min(trackH - th, trackH * Math.max(0, PB * pk - sy) / Hn).toFixed(1) + 'px';
     $('thumb').style.background = fixed ? 'rgba(141,185,250,.7)' : over ? RED : 'rgba(255,255,255,.22)';
-    $('fold').style.opacity = cl((L.H - GAP + sy - LIST.h) / 20).toFixed(3);
+    $('fold').style.opacity = cl((L.H - GAP + sy - listH) / 20).toFixed(3);
     // ---- the header: the title gives way to the code pill (typed on "details" and "name"), and comes back at the loop ----
     var tk = EASE(P(t, A.code - .7, A.code - .35)) * (1 - EASE(P(t, A.loop + .2, A.loop + .5)));
     $('ht').style.transform = 'translateY(' + (-26 * tk).toFixed(2) + 'px)'; $('ht').style.clipPath = 'inset(0 0 ' + (100 * tk).toFixed(1) + '% 0)'; $('ht').style.opacity = (1 - tk).toFixed(3);
@@ -2108,7 +2111,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
     // ---- the finger: glides row to row between close taps; on line 2 it swipes the page; a ripple on every tap ----
     var fp = finger(t, c), fe = $('fing');
     fe.style.opacity = fp ? 1 : 0;
-    if (fp) { fe.style.left = (fp[0] - 46).toFixed(1) + 'px'; fe.style.top = (fp[1] - 8).toFixed(1) + 'px'; fe.style.transform = 'rotate(-6deg) scale(' + (.72 + .08 * c.z).toFixed(3) + ')'; }
+    if (fp) { fe.style.left = (fp[0] - 46).toFixed(1) + 'px'; fe.style.top = (fp[1] - 8).toFixed(1) + 'px'; fe.style.transform = 'rotate(-2deg) scale(' + (.72 + .08 * c.z).toFixed(3) + ')'; }
     var dp = 0; TAPS.forEach(function(q){ dp = Math.max(dp, P(t, q.t - .18, q.t) * (1 - P(t, q.t + .1, q.t + .4))); });   // soft contact shadow on the row under the fingertip while it presses
     $('fsh').style.opacity = fp ? dp.toFixed(3) : '0'; if (fp) { $('fsh').style.left = (fp[0] - 23 + 4).toFixed(1) + 'px'; $('fsh').style.top = (fp[1] + 6).toFixed(1) + 'px'; }
     var rp = null; TAPS.forEach(function(q){ if (t >= q.t && t < q.t + .55) rp = q; }); var rk, rr, rpt;
@@ -2125,7 +2128,7 @@ if (typeof PL !== 'undefined') PL.install();   // KIT (12 Dec 2026): PL and SC a
   }
   function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function finger(t, c){
-    var EX = 440, EY = 905;   // the resting hand stays clear of the right border (EDGES): the tip peeks in from the bottom
+    var EX = 415, EY = 905;   // the resting hand stays clear of the right border (EDGES): the tip peeks in from the bottom
     
     if (A.swipe != null && t >= A.swipe - .55 && t < A.swipe + 1.1) {   // the swipe on the phone page: in from the corner, the glass is pressed, the thumb drags down with the page, lifts away
       var s = t > A.swipe + .62 ? PB : scrollS(t), p = scr(c, CARD.x + LIST.x + 340, CARD.y + LIST.y + 96 + s);
