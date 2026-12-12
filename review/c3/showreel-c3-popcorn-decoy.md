@@ -157,3 +157,4 @@ Draft #11 (CI run 48929953043, branch claude/c3-popcorn-decoy-d10): DRAFT: PASS 
 4. POP bands raised on the small (0.05 of the height) and the medium (0.14), as on the large (0.2): heads sit below the print at 3.5-13 s; the DECOY stamp covers the medium's print once it lands (the decoy is the story).
 Full-size stills 4.5 / 8.8 / 12.0 / 12.2 / 14.7 / 15.2 / 18.1 / 18.25 / 18.4 / 18.55 s checked; SAFE ZONE ok, OVERLAP none, BAND clear, HOOK clear.
 LOCKED: all hold (builder's check).
+Draft #12 (CI run 48931044580, branch claude/c3-popcorn-decoy-d10): DRAFT: PASS cec8b48f. "draft #12 of showreel-c3-popcorn-decoy is in the app" (push waits for the grade). draft.md cec8b48f to be committed by a session that can fetch run artifacts. STOPPED for the client's Good / Not yet.
