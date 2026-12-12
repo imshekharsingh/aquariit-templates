@@ -37,3 +37,13 @@ WAIVED: HUE (owner chat 12 Dec: sand keyboard 35 vs 42 deg, channel support colo
 ## LOCKED (additions, 12 Dec)
 - camera push about 1.31x (within the owner chat's "about 1.4x"; the stack is one 392 css column so the keyboard stays fully in frame and EDGES passes).
 - sand keyboard hero (HARMONY H4), one column W = 392 css, caption pill 38 px under the keyboard, hook 3 lines at 40 px, key legends 40 px at 1080, no thumb, no "?" glyph pops.
+
+## SCRIPT v3 (owner chat CLEAR 12 Dec, after draft #3 PACE "script too dense 2.97 w/s")
+SCRIPT: Why does your search key still say return? / Your phone doesn't know this box is for search. / Add enterkeyhint equals search to the input. / Now the key says search. / Save this for your next search box.
+TIMING (Voice check runs 48918962235, 48919329924, 48930836212, speed 1.0, alone): line | words | alone s | w/s | key word
+1 | 8 | 2.20 | 3.64 | return
+2 | 9 | 2.58 | 3.49 | search
+3 | 7 | 2.60 | 2.69 | search
+4 | 5 | 1.58 | 3.16 | search
+5 | 7 | 2.12 | 3.30 | box (heard whole on 2 of 2 runs)
+SCRIPT: TIMED 12 Dec 36 words, plan 14.1 s of speech, 2.55 w/s; pauses 1.2 / 1.2 / 1.2 / 1.6 (payoff after "search": the tap and the rows); last word about 1.4 s before the end (dur 15.7); protected: return, search, box

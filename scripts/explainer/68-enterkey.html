@@ -71,7 +71,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#161a22}
   <div id="q1" class="a q">?</div><div id="q2" class="a q">?</div>
   <div id="tip" class="a"></div>
   </div>
-  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>the</span> <span>next</span><br><span>search</span> <span>box</span> <span>you</span> <span>build.</span></div>
+  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>search</span> <span>box.</span></div>
 </div>
 <script>
 (function(){
@@ -1853,7 +1853,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 })();
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search, and one tap sends it. Save this, for the next search box you build.", DUR = 15.8, HOOK_N = 8;
+  var TEXT = "Why does your search key still say return? Your phone doesn't know this box is for search. Add enterkeyhint equals search to the input. Now the key says search. Save this for your next search box.", DUR = 15.7, HOOK_N = 8;
   var TYPED = 'red sneakers', QW = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], SAND = '#e0c6a3', ALERT = '#b35f48', BLUE = '#5d98f0';
   var W5 = [], st = $('st'), KEYS = [], CH = {}, V, A = {}, T, domDone = false, lastLit = null, BASEC = '#2a2e36', words = null;
   // the keyboard: blank keycaps (no letters: a calm hero, nothing for a travelling part to cross), the big Enter key bottom right
@@ -1877,7 +1877,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PL.install();
     A.leave = Math.max((S[1] || 3) - .1, 2.2); A.box = at('box', 1, S[1] + 1.2); A.badge = at('search', 2, S[1] + 2.2) + .05; A.chip = at('input', 1, S[2] + 2) + .02;
-    A.morph = at('search', 4, S[3] + 1.2); A.tap = at('tap', 1, S[3] + 2.2); A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;
+    A.morph = at('search', 4, S[3] + 1.2); A.tap = A.morph + .9; A.last = S[4] || 13.6; A.end = V.end || DUR - 1.5;   // the tap and the rows play in the payoff pause after "search"
     A.bug = [1.35, 2.3]; A.taps = [{ t: A.tap, kind: 'p' }];
     A.into = A.tap + .85;
     window.COVER = +Math.min(A.leave - .05, (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].e - V.lead : 2) + .3).toFixed(2);   // the cover: the hook complete, the thumb at the key
@@ -1892,7 +1892,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('hook').style.color = '#efe9de'; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = '#c4694f'; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = '#78aaf5'; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
-    var n5 = cw.length - 9; W5 = cw.slice(n5); cw = cw.slice(0, n5);   // line 5 is one two-line end pill that holds to the last frame
+    var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5);   // line 5 is one two-line end pill that holds to the last frame
     PL.type($('endcap'), 'caption', { size: 42 });
     PL.captions(st, cw, { y: .784, keys: [{ i: idx('search', 3), at: cw[idx('search', 3)] ? cw[idx('search', 3)].s : A.morph }, { i: idx('tap', 1), at: cw[idx('tap', 1)] ? cw[idx('tap', 1)].s : A.tap }].filter(function(k){ return k.i >= 0; }) });
     // hook: word by word, then it lifts away before the first sentence
@@ -1945,7 +1945,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .62;   // the bed sat 18 dB under the voice (rule 8-14): a louder bed lowers every hit relative to it (N14)
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = W5[0].s - .12;
-    el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 8 ? '#78aaf5' : '#efe9de') : '#8d929c'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 6 ? '#78aaf5' : '#efe9de') : '#8d929c'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); tip(t); endcap(t); PK.apply(t); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { build(v.words); } };
