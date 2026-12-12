@@ -1887,7 +1887,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [kb, fld, chip, res].forEach(function(c){ PL.card(c); });
     kb.style.background = 'linear-gradient(180deg,#ead9bb,#dcc59f)'; BASEC = '#2b2f37'; KEYS.forEach(function(k){ k.style.background = BASEC; if (k.className.indexOf('lg') >= 0) PL.type(k, 'label', { size: 40 }); k.style.color = '#a3a8b2'; });
     PL.type(hook, 'display', { size: 80 }); hook.style.lineHeight = '38px'; PL.type($('typed'), 'label', { size: 44 }); $('typed').style.lineHeight = '60px'; PL.type(chip, 'code', { size: 40 });
-    PL.type($('qb'), 'label', { size: 28 }); $('qb').style.color = '#1c0f0a'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
+    PL.type($('qb'), 'label', { size: 28 }); $('qb').style.color = '#1c0f0a'; $('qb').style.cssText += ';display:flex;align-items:center;justify-content:center;line-height:1;padding-top:1px'; PL.type($('entR'), 'label', { size: 40 }); $('entR').style.color = '#2a2118'; PL.type($('entS'), 'label', { size: 40 }); $('entS').style.color = '#0a1424';
     [].forEach.call(res.querySelectorAll('b'), function(b){ PL.type(b, 'label', { size: 52 }); }); [].forEach.call(res.querySelectorAll('small'), function(b){ PL.type(b, 'label', { size: 46, dim: true }); });
     $('hook').style.color = '#efe9de'; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = '#c4694f'; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = '#78aaf5'; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
