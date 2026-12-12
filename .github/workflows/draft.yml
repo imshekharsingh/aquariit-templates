@@ -81,6 +81,19 @@ jobs:
           { echo '### Draft'; echo; echo '```'; grep -E '^(PASS|FAIL|WARN|SKIP|DRAFT|LAB|[0-9]+ pass|VOICE|FRAMES|SOUND|OUTPUT)' draft.log | cut -c1-260; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           grep -E '^FAIL ' draft.log | head -8 | sed 's/%/%25/g' | while IFS= read -r l; do echo "::error title=Draft::$l"; done
           exit $rc
+      - name: Ear and pack report (report only, never fails the draft)
+        # three-layer plan (design/workflow.md "Three layers", open-items 47): the studio-ear meters and the Pack check run on every draft
+        # by themselves, so no builder has to remember the ear step. Report-only until the Mon 21 Dec 2026 decision.
+        if: always()
+        continue-on-error: true
+        run: |
+          ch=$(basename "$(dirname "$CFG")"); case "$ch" in web|tech|c3) ;; *) ch=web;; esac
+          for f in out/draft/*/*.mp4; do case "$f" in *.silent.mp4) continue;; esac; [ -f "$f" ] || continue
+            n=$(basename "$f" .mp4); o="out/draft/$n/ear"
+            python3 scripts/qa/ear.py "$f" --label "$n" --out "$o" --no-clips | tee "$o.log"
+            node scripts/qa/pack-check.mjs "$ch" "$n" --ear "$o/$n-ear.json" | tee -a "$o.log"
+            { echo "### Ear and pack: $n (report only)"; echo; echo '```'; cut -c1-200 "$o.log" | head -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
       - name: Draft video to the app (Good / Not yet on the client's phone)
         # owner chat, 11 Dec 2026 (design/draft-check.md): after a PASS the full-size 1080x1920 draft with the real voice goes to the app (R2 drafts/, the reel's page, one push).
         # A failed upload never fails the draft; the builder then reads the line and sends it by hand (node scripts/draft-upload.mjs <reel> <file>).
@@ -98,6 +111,7 @@ jobs:
             review/**/*.draft.md
             out/draft/**/*.draft.md
             out/draft/**/*.mp4
+            out/draft/**/ear/*
             out/draft/**/oqa.txt
             out/draft/**/sound.log
           if-no-files-found: ignore

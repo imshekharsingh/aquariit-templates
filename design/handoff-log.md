@@ -3867,3 +3867,14 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 12 Dec 2026 - owner chat hand-over and studio daily pause (new owner chat, Sonnet)
 - Re-bind of the 8 scheduled tasks and 2 probes to the new owner chat verified (the old chat created the copies because the new one sits at the session depth limit; new owner chats must be started from a shallower session or by the client). Client decided: studio daily PAUSED (open-items 50, resume Mon 14). Client asked for a grader pass on the anchor-flip draft #2 (ending and screen use); a grader session is still to be started from a shallower session.
 - Nothing touched: scripts, kit, gates, any reel files.
+
+## 12 Dec 2026 - ear and pack report run by the workflows (project thread, open-items 47/48)
+- Client yes (12 Dec ~23:53 IST, cap $25 for this job and one new web reel on the three-layer plan).
+- draft.yml: new step "Ear and pack report" after the Draft step: scripts/qa/ear.py (--no-clips) and scripts/qa/pack-check.mjs on every draft MP4, report in the run summary and the artifact; continue-on-error, never fails a draft (report-only until Mon 21 Dec).
+- r2.yml: new action `ear` (src = R2 key under drafts/ or v/, dst = optional channel/name): runs studio-ear on an MP4 already in the app, report in the log only. Used for open-items 48 (anchor-flip draft #2), because this cloud container cannot reach the app or download Actions artifacts.
+- Nothing touched: gates, kit, any reel files.
+
+## 12 Dec 2026 - Ref 42 pack re-check on anchor-flip draft #2 (project thread, open-items 48)
+- studio-ear on drafts/showreel-70-anchor-flip-d2.mp4 via Actions -> R2 -> ear (run 49010081814); pack-check run locally with that ear json and a temporary Pack line (the direction file was restored unchanged).
+- design/packs/ref-42.json: S4 corrected (gap share 10-35 %, the meter read 16 % on Ref 42 and 22 % on anchor-flip); S1 note added (anchor-flip near-mono). open-items 48 updated. 27 of 29 pack targets are NOT MEASURED without a measure.json: open.
+- Nothing touched: any reel file, gates, kit.
