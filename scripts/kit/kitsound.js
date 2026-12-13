@@ -7,6 +7,7 @@
 //                   into -> a soft swish as the old set makes room
 //   PB.act / relay  tap -> touch · pop -> pop · nudge -> tick · glow -> a high soft blip · emit -> a short shimmer · scan -> a breath of air · scroll -> rustle
 //                   blink -> one tick on its first blink
+//   PB.spot         spot -> air as it jumps forward + a touch as it settles · PB.draw -> a short pencil-and-paper rustle while the parts arrive
 //   PL.arrive       a ring on its own (not already a deal or travel landing) -> a blip
 // Clean, not busy: a cue the scene placed by hand within 0.12 s wins (the auto one is dropped); beats come before acts; at most 3 element sounds in any
 // second (the detail bus merges and checks the same: scripts/showreel/detail.py, 4 a second fails); air sounds (move, swish, shimmer) 0.6 s apart at least;
@@ -17,9 +18,9 @@
 // It also marks the world and the act actors for ELEMENT SOUND (the world drifts under the bed and the room tone; an actor rides its act's cue), and every
 // element a beat or act moves, so scenes no longer list them by hand (kit TODO from reel 75).
 // Act light (client, 13 Dec 2026: "edges do not glow as the objects start to play"): when an object starts to play (a deal or travel landing, the newborn of a
-// become, or its first act after 1.5 s at rest) a coloured rim light swells on its edge with the sound: drawn OUTSIDE the box (2 px ring + 12 px glow, 30 %
-// alpha, in 0.15 s, out by 0.55 s), so it never sits on text; the colour is the reel's accent, pushed to a saturated, darker tone if it is near-white (BULK);
-// one light per object per 1.2 s and never on a box over 45 % of the frame (CALM). Off per object: data-ps-light="off"; for the reel: PS.on({ light: false }).
+// become, or its first act after 2.5 s at rest) a coloured rim light swells on its edge with the sound: the object's own box-shadow, OUTSIDE the box (1 px rim +
+// 16 px glow, 30 % alpha, in 0.22 s, out over 0.6 s), so it never sits on text and rides every move of the object; the colour is the reel's accent, pushed to a saturated, darker tone if it is near-white (BULK);
+// one light per object per 3 s and never on a box over 45 % of the frame (CALM). Off per object: data-ps-light="off"; for the reel: PS.on({ light: false }).
 // Report: window.CUES.moments = { n, m, miss } -> sound.py prints "SOUND MOMENTS: n of m on-screen moments carry a sound" (in the draft report).
 // Options: PS.on({ g, tone, keyDb, keys: [extra key times], off: ['emit', ...] kinds to leave silent }) · PS.off() for a scene that places all sound by hand.
 // Needs PK (premium.js); reads PB (beats.js), PL (look.js) and KM (web kit) when they are there. Pure function of the plan: no random, no Date.now.
@@ -50,7 +51,11 @@ var PS = (function(){
         out.push({ t: t, kind: 'travel', id: c.id, pri: 3, cues: [{ t: t - d, k: 'move', d: d + .04, g: .12 * g, dir: 1, x: src, x2: x }, rw === 'burst' ? { t: t - .04, k: 'hit', g: .1 * g, p: 4, accent: true, x: x } : { t: t - .04, k: rw === 'pop' ? 'pop' : 'snap', g: 1 * g, p: tune(t, 72, 2), x: x }] }); }
       else if (c.kind === 'into') out.push({ t: t, kind: 'into', id: c.id, pri: 3, cues: [{ t: t + .12, k: 'swish', d: .45, g: .32 * g, x: 270 }] });
       else if (c.kind === 'tap') out.push({ t: t, kind: 'tap', id: c.id, pri: 2, cues: [{ t: t - .02, k: 'touch', g: .8 * g, x: x }] });
-      else if (c.kind === 'pop') out.push({ t: t, kind: 'pop', id: c.id, pri: 2, cues: [{ t: t, k: 'pop', g: .7 * g, p: tune(t, 72, 3), x: x }] }); });
+      else if (c.kind === 'pop') out.push({ t: t, kind: 'pop', id: c.id, pri: 2, cues: [{ t: t, k: 'pop', g: .7 * g, p: tune(t, 72, 3), x: x }] });
+      else if (c.kind === 'spot') out.push({ t: t, kind: 'spot', id: c.id, pri: 2, cues: [{ t: t - .04, k: 'move', d: .3, g: .12 * g, dir: 1, x: x }, { t: (c.until || t + 1) + .38, k: 'touch', g: .6 * g, x: x }] }); });
+    // a card DRAWN part by part (PB.draw) sounds like it is drawn: a short pencil-and-paper rustle while its parts arrive (one per card, after the landing's own pop)
+    (typeof PB !== 'undefined' && PB.drawn ? PB.drawn() : []).forEach(function(d, i){ if (d.parts < 2) return; var e = el(d.id), t = d.at + .28;
+      out.push({ t: t, kind: 'draw', id: d.id, pri: 1, cues: [{ t: t, k: 'rustle', d: Math.max(.25, Math.min(.6, d.t1 - d.at - .2)), g: .35 * g, p: i % 3, x: xOf(e) }] }); });
     var seen = {};
     acts.forEach(function(a){ var e = el(a.id), x = xOf(e), t = a.t0, n = seen[a.kind + a.id] = (seen[a.kind + a.id] || 0) + 1;
       if (a.kind === 'nudge') out.push({ t: t, kind: 'nudge', id: a.id, pri: 1, cues: [{ t: t, k: 'tick', g: .55 * g, p: n % 3, x: x }] });
@@ -75,27 +80,31 @@ var PS = (function(){
     if (s < .2) return 'rgb(95,214,173)';   /* grey or white: the kit's mint, never a white glow (BULK) */
     if (mx > .82) { var k = .82 / mx; r = r.map(function(v){ return Math.round(v * k); }); } return 'rgb(' + r.join(',') + ')'; }
   function lightColor(){ var c = OPT.lightColor || ACCENT; if (!c && typeof PK !== 'undefined' && PK.current && PK.current()) { var pal = PK.current().palette || {}; c = pal.lead || pal.accent; } return safeColor(c || '#5fd6ad'); }
-  var LIT = [], ACCENT = null;
-  function light(e, at, col){ if (!e || !e.parentElement || e.getAttribute('data-ps-light') === 'off' || e.getAttribute('data-pl') === 'world') return false;
+  var LIT = [], LITS = [], ACCENT = null;
+  // the light is the object's OWN box-shadow (fixed 13 Dec 2026, client: "edges with animation are a bit flickery"): the old ring was a separate div, a child at
+  // z-index -1 (it dropped behind the parent's backdrop whenever the object's transform switched off, so parts of the edge blinked out frame to frame) or, on a
+  // clipping box, a sibling measured once at publish (it stayed put while the object rose, scaled or bounced: the edge slid off). A shadow is painted by the
+  // object itself, outside its own clip, so it rides every move exactly. One soft 1 px rim + a wide glow (no hard 2 px line to shimmer on a tilted card),
+  // in 0.22 s, out over 0.6 s; one light per object per 3 s.
+  function shade(e, col, a){ return '0 0 0 1px ' + col.replace('rgb(', 'rgba(').replace(')', ',' + (a * .9).toFixed(3) + ')') + ',0 0 16px 3px ' + col.replace('rgb(', 'rgba(').replace(')', ',' + (a * .7).toFixed(3) + ')'); }
+  function light(e, at, col){ if (!e || !e.parentElement || e.getAttribute('data-ps-light') === 'off' || e.getAttribute('data-pl') === 'world' || e instanceof SVGElement) return false;
     var a = e.getBoundingClientRect(), W = document.documentElement.clientWidth || 540, H = document.documentElement.clientHeight || 960;
     if (a.width * a.height < 900 || a.width * a.height > .45 * W * H) return false;
-    if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 1.2; })) return false; LIT.push([e, at]);
-    var cs = getComputedStyle(e), rad = parseFloat(cs.borderTopLeftRadius) || 0, al = OPT.lightAlpha, inside = cs.overflow === 'visible' && !/^(IMG|SVG|INPUT|CANVAS)$/i.test(e.tagName);
-    var d = document.createElement('div'); d.setAttribute('data-pl', 'actor'); d.setAttribute('data-ps', 'light');
-    var ring = 'position:absolute;pointer-events:none;border-radius:' + (rad + 2) + 'px;opacity:0;box-shadow:0 0 0 2px ' + col + ',0 0 12px 2px ' + col;
-    if (inside) {   // a child ring 2 px outside the edge: it rides the object's own moves (the landing, the forward lift), as PA.edgeLight does
-      if (cs.position === 'static') e.style.position = 'relative'; d.style.cssText = ring + ';left:-2px;top:-2px;right:-2px;bottom:-2px;z-index:-1'; e.appendChild(d); }
-    else { var host = e.parentElement, b = host.getBoundingClientRect(), u = host.offsetWidth && b.width ? host.offsetWidth / b.width : 1;   // the object clips its overflow: a sibling ring on its box
-      d.style.cssText = ring + ';left:' + ((a.left - b.left) * u - 2).toFixed(1) + 'px;top:' + ((a.top - b.top) * u - 2).toFixed(1) + 'px;width:' + (a.width * u + 4).toFixed(1) + 'px;height:' + (a.height * u + 4).toFixed(1) + 'px;z-index:3'; host.appendChild(d); }
-    PK.fx(d, function(t){ if (t < at || t > at + .55) return { o: 0 }; var k = t < at + .15 ? (t - at) / .15 : 1 - (t - at - .15) / .4; k = k * k * (3 - 2 * k); return { o: al * k }; });
+    if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 3; })) return false; LIT.push([e, at]);
+    var mine = LIT.filter(function(x){ return x[0] === e; }).map(function(x){ return x[1]; }), al = OPT.lightAlpha;
+    if (e.__psBase == null) { var b0 = e.style.boxShadow; e.__psBase = b0 && b0 !== 'none' ? b0 : ''; }
+    e.style.boxShadow = 'var(--ps-light, 0 0 0 0 transparent)' + (e.__psBase ? ',' + e.__psBase : '');
+    if (!e.__psLit) { e.__psLit = 1; LITS.push(e); PK.fx(e, function(t){ var k = 0; e.__psAt.forEach(function(s){ var q = t < s || t > s + .82 ? 0 : t < s + .22 ? (t - s) / .22 : 1 - (t - s - .22) / .6; if (q > k) k = q; });
+      k = k * k * (3 - 2 * k); return { vars: { '--ps-light': k > .004 ? shade(e, e.__psCol, e.__psA * k) : '0 0 0 0 transparent' } }; }); }
+    e.__psAt = mine; e.__psCol = col; e.__psA = al;
     return true; }
   function lights(){ if (!OPT.light || typeof document === 'undefined') return; LIT = [];
-    [].forEach.call(document.querySelectorAll('[data-ps=light]'), function(n){ n.remove(); });
+    LITS.forEach(function(e){ e.__psAt = []; });
     var col = lightColor(), last = {};
     (typeof PB !== 'undefined' && PB.cues ? PB.cues() : []).forEach(function(c){ if (c.kind === 'into') return; (c.id || '').split(' ').forEach(function(i){ var e = el(i); if (!e) return;
       light(e, c.kind === 'become' ? c.t + .25 : Math.max(0, c.t - .04), col); last[i] = c.t; }); });
     (typeof PB !== 'undefined' && PB.acts ? PB.acts() : []).slice().sort(function(a, b){ return a.t0 - b.t0; }).forEach(function(a){ var e = el(a.id); if (!e) return;
-      var rest = last[a.id] == null || a.t0 - last[a.id] >= 1.5; last[a.id] = a.t1; if (!rest || a.kind === 'glow') return;
+      var rest = last[a.id] == null || a.t0 - last[a.id] >= 2.5; last[a.id] = a.t1; if (!rest || a.kind === 'glow') return;
       light(e, a.kind === 'tap' ? a.t0 + .3 : a.t0, col); }); }
   function apply(){ var C = window.CUES; if (!ON || !C || !C.cues) return; var cues = C.cues, mine = [], ms = moments();
     var hand = cues.filter(function(c){ return c.k !== 'voice'; }).map(function(c){ return +c.t; });
@@ -117,7 +126,7 @@ var PS = (function(){
     var miss = ms.filter(function(m){ return !m.cued; }).sort(function(a, b){ return a.t - b.t; });
     REPORT = C.moments = { n: ms.length - miss.length, m: ms.length, added: mine.length, miss: miss.slice(0, 8).map(function(m){ return m.kind + ' ' + (m.id || '') + ' ' + m.t.toFixed(2) + ' s'; }) }; }
   function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PS_ON = true;
-    var r0 = PK.reset; PK.reset = function(){ KEYS = []; TRAV = []; REPORT = null; return r0.apply(this, arguments); };
+    var r0 = PK.reset; PK.reset = function(){ KEYS = []; TRAV = []; REPORT = null; LITS.forEach(function(e){ e.__psLit = 0; e.style.boxShadow = e.__psBase || ''; e.__psBase = null; }); LITS = []; return r0.apply(this, arguments); };
     var p0 = PK.publish; PK.publish = function(){ if (ON) { lights(); mark(); } var r = p0.apply(this, arguments); apply(); return r; };
     if (typeof PL !== 'undefined' && PL.captions && !PL.captions.__ps) { var c0 = PL.captions; PL.captions = function(host, words, o){ var K = o && o.keys;
       if (Array.isArray(K)) K.forEach(function(k){ if (k && k.at != null) KEYS.push(+k.at); }); else if (K) for (var w in K) if (K[w] != null && typeof K[w] !== 'object') KEYS.push(+K[w]);
