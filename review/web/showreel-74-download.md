@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: v3 draft #3 PASS and in the app (run 49067506846); waiting for the client's Good / Not yet. No render before a Good and a post date.
+STEP: v3.1 draft #4 PASS and in the app (run 49069550038); waiting for the client's Good / Not yet. No render before a Good and a post date.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -84,4 +84,10 @@ Kit fix found while building: the beat planner's header comment held its own mar
 
 ## DRAFT #3 (v3, run 49067506846, branch claude/web-74-download-v3): DRAFT: PASS c88ac324, draft #3 in the app (14.3 MB; push waits for the grade)
 24 pass, 0 fail, 4 warn: FLICKER (0.43-0.53 s, 5.23-5.53 s: the deal-in and the small viewer), N5 0 high ticks, N4 no 180 px key word, LOOKKIT (tok2 passes over ">" at 8.53 s; text scaled at rest by the 1.04x camera). MOTION PASS. -14.0 LUFS, true peak -2.6. Pack ref-42: T9-T13 meet, 2 miss (S4/S9 as on every kit reel).
+
+## CLIENT ON DRAFT #3 (13 Dec 10:19 IST): "Looks good but it should look more relevant on the expectations and more cleaner journey of the elements as they come to screen and go away from it, can you run a check once?"
+Frame-by-frame check of every entrance and exit (handoff-log 13 Dec "clean journey"): the deal replayed its flight (kit bug), the card was dealt over the button, the become showed an empty dim box and a bullseye ring, the invoice card blinked out, the save card rose through the leaving tray, two caption pills overlapped at the end. All fixed in the kit and the scene.
+
+## DRAFT #4 (v3.1, run 49069550038 re-run after a speech-model download rate limit, branch claude/kit-clean-journey): DRAFT: PASS 6dafe3f8, draft #4 in the app (13.9 MB)
+24 pass, 0 fail, 4 warn: FLICKER down from 67.7 / 76.0 to 9.8 / 20.3 / 14.7 (the deal fix), N5, N4, LOOKKIT (token passes ">" at 8.53 s; camera zoom on text). MOTION PASS.
 
