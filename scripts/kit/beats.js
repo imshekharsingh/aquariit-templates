@@ -48,20 +48,23 @@ var PB = (function(){
     if (sel < .3 || sel > .6) WARN.push('become ' + idOf(B) + ' at ' + at.toFixed(2) + ' s: selection ' + sel + ' s before the change (0.3-0.6 s, Ref 42 L10)');
     var ra = rect(A), rb = rect(B), u = unit(B), dx = (ra.x + ra.w / 2 - (rb.x + rb.w / 2)) * u, dy = (ra.y + ra.h / 2 - (rb.y + rb.h / 2)) * u, sx = ra.w / Math.max(1, rb.w), sy = ra.h / Math.max(1, rb.h);
     var spr = { damping: b.damping == null ? 16 : b.damping, stiffness: b.stiffness == null ? 160 : b.stiffness }, ez = PK.ease ? PK.ease(.4, 0, .2, 1) : OUT3;
-    // review round 1 (13 Dec, v3.2): no see-through stack and no squashed text in a hand-over. A's parts empty out just before the change, B covers A's box
-    // solid in 0.15 s (A behind it stays opaque until then), B morphs as a plain shape and its parts arrive once the shape is 80 % settled.
+    // review rounds 1-3 (13 Dec): no see-through stack, no squashed text, no blank box. A's parts empty out just before the change; A's plain shape then
+    // morphs onto B's box (a shape can stretch, text cannot) while B, with its parts, grows EVENLY inside it from the change on (uniform scale from the
+    // size that fits A). A stays solid behind B the whole time, so nothing is seen through; A goes once B has covered it.
     var partsA = parts(A).filter(function(e){ return list(b.leave).indexOf(e) < 0; });
-    partsA.forEach(function(e){ PK.fx(e, function(t){ if (t < at - .12) return null; return { o: 1 - OUT3(P(t, at - .12, at)) }; }); });
-    PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at + .15) return { o: 0 }; var k = ez(P(t, at - sel, at - sel + .2)); return { s: 1 + .025 * k, bri: 1 + .08 * k }; });   // the lift that marks it
-    PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > d + .75) return null; var k = SC.spring(Math.max(0, u2 - .15), spr);   // it holds the old box until it is solid, then springs
-      return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // 0.15 s on the old box (A, already emptied, stays opaque behind it): OQA POP never sees 80 % of a change in 2 frames
-    var settle = .15; for (var w = 0; w < 2; w += .01) if (SC.spring(w, spr) >= .8) { settle = .15 + w; break; }
-    var inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .067;
-    inner.forEach(function(e, i){ var t0 = at + settle + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
+    partsA.forEach(function(e){ PK.fx(e, function(t){ if (t < at - .08) return null; return { o: 1 - OUT3(P(t, at - .08, at + .02)) }; }); });   /* empty for 2 frames at most */
+    var s0 = Math.max(.2, Math.min(sx, sy)), mx = -dx / u * unit(A), my = -dy / u * unit(A), ex = 1 / sx, ey = 1 / sy, kAt = function(t){ return SC.spring(Math.max(0, t - at), spr); };
+    var done = .6; for (var w = 0; w < 3; w += .01) if (SC.spring(w, spr) >= .97) { done = w; break; }
+    PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at + done + .12) return { o: 0 }; var k0 = ez(P(t, at - sel, at - sel + .2)), lift = { s: 1 + .025 * k0, bri: 1 + .08 * k0 };
+      if (t < at) return lift; var k = kAt(t); return { tx: mx * k, ty: my * k, sx: (1 + .025) * mix(1, ex, k), sy: (1 + .025) * mix(1, ey, k), origin: '50% 50%', bri: 1 + .08 * (1 - k), o: 1 - cl((t - at - done) / .12) }; });
+    PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > done + .3) return null; var k = kAt(t);
+      return { tx: dx * (1 - k), ty: dy * (1 - k), s: mix(s0, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // even scale: the text inside is never squashed; 0.15 s fade over solid A (OQA POP safe)
+    var settle = 0, inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .04;
+    inner.forEach(function(e, i){ var t0 = at + .05 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 6 * (1 - k) }; }); });   // the parts come with the shape: no blank box
     // the old object's companions LEAVE (never vanish on one frame, never a see-through layer over the new object): up 48 px and gone in 0.22 s from the change
     list(b.leave).forEach(function(e, i){ var t0 = at - .08 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .22); if (k >= 1) return { o: 0 }; return { ty: -48 * k * k, s: 1 - .04 * k, o: 1 - OUT3(k) }; }); });
     CUES.push({ t: +at.toFixed(3), kind: 'become', id: idOf(B) });
-    return { t0: at - sel, t1: at + settle + .15 + inner.length * st }; }
+    return { t0: at - sel, t1: at + Math.max(done, .2 + inner.length * st) }; }
 
   // travel: a visible arc (PL.travel: ease-in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, path clear of text) that stays inside the frame, then a reward
   function travel(b){ var d = b.d == null ? .34 : b.d, land = b.land != null ? b.land : b.at + d, r = PL.travel(b.el, { from: b.from, land: land, d: d, id: b.id });
@@ -77,9 +80,16 @@ var PB = (function(){
     return { t0: land - d, t1: land + .13, land: land }; }
 
   // into: the old set leaves first (up and out, PL.into), the new one rises in from 0.6 d, while the old is past half-way and fading: never an empty frame, never two sets in one place
-  function into(b){ var d = b.d == null ? .38 : b.d; PL.into(b.out, null, b.at, { d: d });
-    list(b.out).forEach(function(e, i){ var t0 = b.at + i * .067; PK.fx(e, function(t){ return t < t0 + d * .3 ? null : { o: 1 - OUT3(P(t, t0 + d * .3, t0 + d * .65)) }; }); }); /* the old set is clear before the new one is half in: no ghost of one set through the other */
-    var r = PL.into(null, b['in'], b.at + d * .15 + .067 * Math.max(0, list(b.out).length - 1), { d: d });   /* the new set starts rising at 0.6 d (PL.into adds 0.45 d), while the old one is past half-way up: no empty frame between sets (review round 1, 13 Dec) */ r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
+  function into(b){ var d = b.d == null ? .38 : b.d, at = b.at, outs = list(b.out), ins = list(b['in']);
+    // review round 3 (13 Dec): the old set COLLAPSES into the new one. Each old object drifts 45 % of the way to the new set's centre and shrinks to 0.7 while
+    // it stays solid for 0.12 s, then fades by 0.3 s; the new set grows evenly from 0.75 at the same centre from 0.12 s, solid by 0.27 s, and springs home.
+    // No empty frame, no set seen through another (the new set is in front), nothing rises behind a caption.
+    var cIn = ins.map(rect).reduce(function(a, r){ return { x: a.x + (r.x + r.w / 2) / ins.length, y: a.y + (r.y + r.h / 2) / ins.length }; }, { x: 0, y: 0 });
+    outs.forEach(function(e, i){ var r0 = rect(e), u = unit(e), mx = (cIn.x - (r0.x + r0.w / 2)) * u * .45, my = (cIn.y - (r0.y + r0.h / 2)) * u * .45, t0 = at + i * .04;
+      PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .3); if (k >= 1) return { o: 0 }; var q = k * k; return { tx: mx * q, ty: my * q, s: 1 - .3 * q, o: 1 - SM(P(t, t0 + .04, t0 + .2)) }; }); });
+    var spr = { damping: 18, stiffness: 190 }, t1 = at + .1;
+    ins.forEach(function(e){ PK.fx(e, function(t){ if (t < t1) return { o: 0 }; var u2 = t - t1; if (u2 > 1.2) return null; var k = SC.spring(u2, spr); return { s: mix(.75, 1, k), origin: '50% 50%', o: SM(cl(u2 / .14)) }; }); });
+    var r = { t0: at, t1: at + .9 }; r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
 
 
   // ---------- the living world (client, 13 Dec 2026: "design it as a world where many things are moving, out of which the hero elements come forward, get the job
@@ -100,8 +110,16 @@ var PB = (function(){
     else if (kind === 'arrow') d.style.cssText = b + 'width:' + 26 * sz + 'px;height:' + 30 * sz + 'px;background:' + c.accent + ';clip-path:polygon(35% 0,65% 0,65% 50%,100% 50%,50% 100%,0 50%,35% 50%)';
     else d.style.cssText = b + 'width:' + 10 * sz + 'px;height:' + 10 * sz + 'px;border-radius:50%;background:' + c.accent;
     return d; }
+  // playful life (client, 13 Dec 11:52 IST: "the world in the background can be a bit more playful"): every piece tilts and sways; now and then (its own 2.6-5.2 s
+  // beat) a window or file hops with a squash, a cursor clicks, a chip wiggles; arrows bounce like a download hint. Small and soft so the hero still leads.
+  function playful(kind, t, ph, P, sz, play){ var r = { ty: 0, rz: 0, sx: 1, sy: 1 }; if (!play) return r; if (kind === 'dot') { r.sx = r.sy = 1 + .25 * play * Math.max(0, Math.sin(2 * Math.PI * t / 2.2 + ph)); return r; }
+    r.rz = 6 * play * Math.sin(2 * Math.PI * t / (4 + ph) + ph); var c = ((t + ph / 6.28 * P) % P + P) % P, p = c / .5, hop = p < 1 ? Math.sin(Math.PI * p) : 0;
+    if (kind === 'arrow') { r.ty = 7 * sz * play * Math.abs(Math.sin(Math.PI * t / .9 + ph)); r.rz = 0; return r; }
+    if (kind === 'cursor') { var k = p < 1 ? Math.sin(Math.PI * p) : 0; r.sx = r.sy = 1 - .18 * play * k; r.rz = -10 * play * k; return r; }
+    if (kind === 'chip') { r.rz += 14 * play * hop * Math.sin(p * Math.PI * 4); return r; }
+    r.ty = -14 * sz * play * hop; r.sy = 1 + .07 * play * hop; r.sx = 1 - .05 * play * hop; var land = c >= .5 && c < .7 ? Math.sin(Math.PI * (c - .5) / .2) : 0; r.sy -= .06 * play * land; r.sx += .06 * play * land; return r; }
   function world(host, o){ need(); o = o || {}; var kinds = o.kinds || ['win', 'file', 'chip', 'cursor', 'arrow', 'dot'], c = o.colors || { surface: '#251c38', line: '#3d3159', paper: '#4a3f52', accent: '#2f5a4e' };
-    var cols = o.cols || 4, rows = o.rows || 6, W = host.offsetWidth || 540, H = host.offsetHeight || 960, al = o.alpha || [.16, .24, .34], sp = o.speed || [5, 9, 14], seed = o.seed || 7, sc = o.scale || 1;
+    var cols = o.cols || 4, rows = o.rows || 6, W = host.offsetWidth || 540, H = host.offsetHeight || 960, al = o.alpha || [.16, .24, .34], sp = o.speed || [5, 9, 14], seed = o.seed || 7, sc = o.scale || 1, play = o.play == null ? 1 : o.play;
     var box = document.createElement('div'); box.setAttribute('data-pl', 'world'); box.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;pointer-events:none;z-index:-1;overflow:hidden';
     // quiet bands (fractions of H): the world fades out there so it never sits behind headline type or on the frame's outer edge (TEXT CLEAR, OQA EDGES, 13 Dec)
     var q = [[0, .05], [.95, 1]].concat(o.quiet || []).sort(function(a, b){ return a[0] - b[0]; }), st = [], pc = function(v){ return (Math.max(0, Math.min(1, v)) * 100).toFixed(1) + '%'; };
@@ -113,11 +131,11 @@ var PB = (function(){
     for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++){ var i = r * cols + q, h1 = hash(i + seed), h2 = hash(i * 3.7 + seed), h3 = hash(i * 9.1 + seed), dep = Math.floor(h3 * 3), sz = [.6, .8, 1][dep] * sc;
       var kind = kinds[Math.floor(hash(i * 5.3 + seed) * kinds.length)], el = piece(kind, c, sz), x0 = (q + .15 + .7 * h1) * W / cols - 30 * sz, y0 = (r + .1 + .8 * h2) * H / rows - 20 * sz;
       el.style.left = x0.toFixed(1) + 'px'; el.style.top = y0.toFixed(1) + 'px'; el.style.opacity = al[dep]; box.appendChild(el);
-      (function(el, x0, y0, v, ph, amp, pw, ph2){ PK.fx(el, function(t){ var y = y0 - v * t, w = ((y + 80) % span + span) % span - 80, tx = amp * Math.sin(2 * Math.PI * t / 7 + ph), o = 1;
+      (function(el, x0, y0, v, ph, amp, pw, ph2, kind, hp, sz){ PK.fx(el, function(t){ var y = y0 - v * t, w = ((y + 80) % span + span) % span - 80, tx = amp * Math.sin(2 * Math.PI * t / 7 + ph), o = 1, pl = playful(kind, t, ph, hp, sz, play);
         // clearance (review round 1, 13 Dec): while a hero is on screen, a piece within 28 px of its box fades out, so nothing behind it reads as a leg, a handle or a tail
         CLR.forEach(function(f){ var k = SM(P(t, f[0] - .3, f[0] + .4)) * (1 - SM(P(t, f[1], f[1] + .6)));   /* slow (0.7 s, eased both ends): a fade the eye does not catch (OQA POP, CALM) */ if (k <= 0) return;
           f[2].forEach(function(r){ var px = x0 + tx, gx = Math.max(r.x - px - pw, px - r.x - r.w, 0), gy = Math.max(r.y - w - ph2, w - r.y - r.h, 0), g = Math.max(gx, gy); if (g < 28) o = Math.min(o, 1 - .75 * k * (1 - g / 28)); }); });
-        return o < 1 ? { ty: w - y0, tx: tx, o: Math.max(0, o) } : { ty: w - y0, tx: tx }; }); })(el, x0, y0, sp[dep], h1 * 6.28, 6 + 6 * dep, el.offsetWidth || 40 * sz, el.offsetHeight || 30 * sz);
+        var out = { ty: w - y0 + pl.ty, tx: tx, rz: pl.rz, sx: pl.sx, sy: pl.sy }; if (o < 1) out.o = Math.max(0, o); return out; }); })(el, x0, y0, sp[dep], h1 * 6.28, 6 + 6 * dep, el.offsetWidth || 40 * sz, el.offsetHeight || 30 * sz, kind, 2.6 + 2.6 * hash(i * 7.7 + seed), sz);
       WORLD.items.push(el); }
     PK.fx(box, function(t){ var k = 0; FWD.forEach(function(w){ k = Math.max(k, OUT3(P(t, w[0], w[0] + .3)) * (1 - OUT3(P(t, w[1], w[1] + .45)))); }); return k > 0 ? { o: 1 - .3 * k } : null; });
     return box; }
