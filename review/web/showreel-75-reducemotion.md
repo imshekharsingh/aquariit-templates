@@ -26,7 +26,7 @@ SCRIPT: TIMED 13 Dec 39 words, plan 18.3 s, 2.1 w/s; every word heard as written
 voice.at 0.2 / 3.1 / 7.2 / 10.7 / 14.0 (draft run 49089856309 on the real voice: pauses were 0.74 / 1.48 / 1.44 / 1.30 s, PACE failed the 1.48; moved to about 1.0-1.1 s), dur 18.3 s (client 12:41: full 20 s allowed when it helps)
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 (13 Dec 2026, run 49091559042, PASS 71ad329f, in the app)
 
 ## LOCKED
 - the channel theme: a night ground with a living world, coral only on the problem, mint only on the fix, one card set at a time turning into the next.
@@ -74,3 +74,26 @@ What keeps it from 8: the code hold and the end hold keep every act inside one c
 CRITIC: NOT READY (must-fix 1-3: caption over the toggle 13.5-14.6 s, code card at the frame edge 9.5-11.25 s, one-object code hold; fixes go in before the one render)
 HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec): draft round 1 judged on the local preview, 21/30, better than 74; NOT READY until fixes 1-3 are in; I confirm the final on the same list. LOCKED: 1 of 2 hold.
 PREFLIGHT-ALL: PASS 71ad329f (showreel-75-reducemotion, 41 s)
+
+## DRAFT REVIEW (critic, round 2, draft #1)
+Checked on the local scene at the draft's fingerprint (71ad329f; the CI MP4 cannot be downloaded here, the picture is deterministic; preview word times, so sound and exact word sync are not judged: the EAR and LAB lines are read from the draft report). Frames at 540x960: 4 fps over the whole reel, 12 beats at full size, 30 fps strips at 6.80-7.30, 8.55-9.05, 10.60-11.10 and 13.60-14.10 s; element boxes read from the DOM at 8.5-13.6 s; change per 0.25 s at 180x320 above the caption band. Sheets: /mnt/project-files/reel-75/round2/sheet-4fps.jpg, beats-360.jpg, strips-30fps.jpg.
+CLIENT NOTES: 0 of 0 hold (draft #1; no formal client note lines in CLIENT, only CURRENT DRAFT #1)
+Round-1 must-fix:
+- 1 (caption over the toggle 13.5-14.6 s): NO, in part. The toggle card is now whole and "Respected" reads (13.0-13.75 s), but its bottom edge sits at y 684-686 of 960 and the two-line caption pill's top at y 684 (pixel rows: card ground ends 683, pill rim 684): 0 px clear at 13.0 s, a 1-2 px overlap at 13.3-13.6 s. Target was 3 %+ (29 px of 960) clear.
+- 2 (code card at the frame edge): YES. Card 43-496 of 540 at 9.0-10.0 s (8.0 % / 8.1 % clear), 38-502 at the 10.4 s peak (7.0 % each side), centred within 0.2 %; push now 1.03x.
+- 3 (one-object code hold): YES in kind, NO in size. A second story-named actor, the "Reduce Motion: On" pill (x 291-497, y 229-278 of 540x960), is dealt at 7.75 s, nudges and glows violet on "prefers" (8.25-8.75 s) and glows mint with a pop as the query lands (9.0-9.5 s), overlapping the code card's glow. But it is 1.9 % of the frame, its change is 1.0-1.6 % of the frame per 0.25 s (target 4-8 %), the nudge is 6 deg (target 15 deg+), its label is about 12 px at 360, and the card's Kit cast line still lists the code hold without it.
+Round-1 fixes 4-6: 4 YES ("Respected" 44 px at 1080, on screen 12.0-13.8 s; status line 40 px); 5 YES (page card edges drawn by 10.77 s, first tile shell by 10.9 s, no floating title); 6 YES (no "dizzy?" ghost at 3.25 s; rose tile #efb0c6 about 30 deg from coral #f0705a).
+Kit block: card, ground, type scale, word captions, arrival ring (4.25-4.5 s tap, query landing 9.0 s), rings (15.0-17.0 s), idle all on screen; SC deal at its words. Text fit: chip on code line 2, centred, "{" clear (9.25-10.0 s) PASS.
+DRAFT REVIEW (critic, 13 Dec, round 2, draft #1): COMPOSITION 7/10 (0.0, 2.5, 10.0, 13.0, 15.5 s), MOTION 7/10 (0.25-2.0, 5.5-6.25, 8.25-10.0, 10.6-11.1, 13.6-14.1, 15-18.3 s), CLARITY 8/10 (4.0, 9.25, 12.0, 13.0 s) = 22/30
+VS 74: better than 74's 20/30 (C7 M6 Cl7 on its draft #8): hero at frame 0, code 4 lines in a centred card with 7-8 % air, two story objects act in every hold including the code hold, "Respected" readable; held under 8 by the toggle touching the caption pill at 13.0-13.6 s and a second actor too small to read at phone size.
+DRAFT REVIEW: FIX (6 items; 1-2 must-fix before the render, 3 cheap polish before the render, 4-6 carry to next reel)
+1. 13.0-13.75 s: the toggle2 card bottom (y 684-686 of 960) touches the caption pill top (y 684). Target: 29 px+ (3 %) clear: lift #page2 to top 225 and #tog2 to top 556 (bottom 652), or shorten #page2 by 30 px; keep the hook band clear. -> Motion designer (scene)
+2. 7.75-10.5 s: the "Reduce Motion: On" pill is too small to act as the second object. Target: label 44 px at 1080 (pill about 260x60 css), nudge 15 deg+ on "prefers", the mint pop to 1.2x on the landing, so its change reads 4 %+ of the frame per 0.25 s at 9.0-9.5 s; name it in the card's Kit cast line (code hold). -> Motion designer (build), Art director (card line)
+3. 8.88-9.0 s: the query chip flies over "THE CSS" and "@media" on its travel (draft LOOKKIT WARN): route it in from the right of line 1 or lift it above the tag. -> Motion designer (scene)
+4. Carry: keyword size, the largest word 138 px at 1080 (2.5x median) against 180 px+ and 4x (N4 WARN); make the hook's "dizzy?" or "swinging" the giant word on the next reel. -> Art director
+5. Carry: still gap 1.9 s (LAB; my 4 fps read is lowest at 3.75-4.75 s, 2.2-2.9 % change) and N5 ticks 12 % of actions; give the setting beat a second act and a high tick on small changes. -> Motion designer, Sound designer
+6. Final check: re-read FLICKER at 10.70 s and MOTION M1 at 6.83-6.87 s on the render at 30 fps (the local 30 fps strips show a clean become, no A-B-A frame). -> Critic (final)
+LOCKED: 2 of 2 hold (theme holds; several in play in every hold now holds at 8.25-10.0 s, thinly, fix 2)
+What keeps it from 8: the end of the fix beat crowds the caption, and the code hold's second actor is a corner chip, so the world still does not react across the frame.
+CRITIC: NOT READY (draft #1): the toggle card touches the caption at 13-13.6 s and the setting chip in the code scene is too small to read on a phone. Detail: fixes 1-2 must go in before the one render, 3 is cheap polish; I confirm the final on this list.
+HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, round 2): draft #1 22/30, better than 74; must-fix 1-2 (toggle clear of the caption by 29 px+, the Reduce Motion chip bigger with 15 deg+ acts and in the Kit cast line), polish 3; LOCKED: 2 of 2 hold.
