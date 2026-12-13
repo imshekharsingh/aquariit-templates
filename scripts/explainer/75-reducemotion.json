@@ -2,7 +2,7 @@
  "name": "showreel-75-reducemotion",
  "seek": "scripts/explainer/75-reducemotion.html",
  "style": "A shop page whose three product tiles swing while the phone's Reduce Motion setting is on; one media query, prefers-reduced-motion, and the same page fades its tiles in gently.",
- "dur": 19.3,
+ "dur": 18.3,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -18,9 +18,9 @@
   "at": [
    0.2,
    3.1,
-   7.6,
-   11.6,
-   15.0
+   7.2,
+   10.7,
+   14.0
   ]
  },
  "qa": {
@@ -58,8 +58,8 @@
    "lead": "#5fd6ad",
    "support": [
     "#c3a6ff",
-    "#e7a9ef",
-    "#f5a3c0",
+    "#e2b0ea",
+    "#efb0c6",
     "#cfb0ea"
    ],
    "alert": "#f0705a",
@@ -107,62 +107,62 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 19.3,
+  "dur": 18.3,
   "beats": [
    [
     0,
-    7.6,
+    7.2,
     "the page swings, the setting is ignored"
    ],
    [
-    7.6,
-    11.6,
+    7.2,
+    10.7,
     "one media query"
    ],
    [
-    11.6,
-    19.3,
+    10.7,
+    18.3,
     "the same page, calm"
    ]
   ],
   "steps": [
    [
     0,
-    4.2
+    4.0
    ],
    [
-    4.2,
-    7.7
+    4.0,
+    7.25
    ],
    [
-    7.7,
-    12.45
+    7.25,
+    11.4
    ],
    [
-    12.45,
-    19.3,
+    11.4,
+    18.3,
     "loop"
    ]
   ],
   "moves": [
    [
     0.2,
-    2.3,
+    1.9,
     "the hook swing burst"
    ],
    [
-    5.9,
-    7.6,
+    5.6,
+    7.2,
     "the keeps-swinging burst"
    ],
    [
-    8.2,
-    10.9,
+    7.8,
+    9.8,
     "the query arrives and lands"
    ],
    [
-    12.5,
-    15.0,
+    11.5,
+    13.8,
     "the same page fades in calmly (one run)"
    ]
   ]
