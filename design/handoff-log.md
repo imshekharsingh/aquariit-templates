@@ -3942,3 +3942,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 13 Dec 2026 - round 5 fixes on 74-download (project thread)
 - Draft #7 (v4) PASS acf8d305 in the app, run 49081871477. Critic round 5: 6/6/7 NOT READY (label off the button centre, code one line, cheap end hold, code hold reads still).
 - Kit: tap = fingertip + ripple (arrow optional), emit = radial spark burst, new acts scroll and glow, become newborn grows from 70 % at most; MOTION M7 visible-change floor. Scene v4.1: fixes 1-5 and 9. Local PREFLIGHT-ALL PASS d4e63e14. Draft #8 from claude/kit-round5-fixes.
+
+## 13 Dec 2026 - quick web reels taken out of the app (owner chat, client request)
+- Client: "take out quick reels from the app". captions.json: 71-buttontype and 73-required set hidden true (72-readonly was already hidden). Nothing deleted: reels, MP4s and review files stay; to bring one back set "hidden": false. 71 had not been posted. Web has no reel on Sun 13, Mon 14 or Tue 15 until the client decides (open-items 46).
+- Nothing touched: scripts, kit, gates, any other reel. npm run check: all parts pass up to html-validate, which is missing in this container (same on a clean main).
