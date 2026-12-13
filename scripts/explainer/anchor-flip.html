@@ -93,7 +93,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b0910}
 #rdummy{left:0;top:0;width:2px;height:2px;opacity:0}
 #tipc{left:0;top:0;width:176px;height:82px}
 .rgx{width:34px;height:34px;border-radius:50%;pointer-events:none;opacity:0;box-sizing:border-box}
-.lit{left:8px;width:430px;height:24px;border-radius:9px;background:rgba(244,239,232,.04);box-shadow:inset 2px 0 0 rgba(244,239,232,.55);opacity:0}
+.lit{left:8px;width:430px;height:18px;margin-top:3px;border-radius:9px;background:rgba(244,239,232,.04);box-shadow:inset 2px 0 0 rgba(244,239,232,.55);opacity:0}
 #fspill{left:10px;top:690px;width:520px;height:150px;z-index:0;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 40%,rgba(234,154,184,.40) 0%,rgba(234,154,184,.20) 45%,rgba(234,154,184,0) 100%)}
 #desk{left:30px;top:705px;width:480px;height:2px;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,205,225,0) 0%,rgba(255,205,225,.34) 22%,rgba(255,205,225,.34) 78%,rgba(255,205,225,0) 100%)}
 #cph{left:20px;top:0;width:406px;height:140px;pointer-events:none}
@@ -2117,14 +2117,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var hT = 'rotate(' + hd.toFixed(2) + ' 92 24)'; if (live.__hd !== hT) { live.__hd = hT; $('lhA').setAttribute('transform', hT); $('lhB').setAttribute('transform', hT); }
     $('bulb').setAttribute('rx', (9 * (1 + .12 * bp)).toFixed(2)); $('bulb').setAttribute('ry', (5 * (1 + .12 * bp)).toFixed(2));
     // fix 4: while the tooltip is edge-on (|cos| < 0.5, full below 0.25) a lit 3 px rim stands in for it (its text is hidden, see the tipc effect)
-    var te = $('tedge'), tr_ = rotOf(t), tc_ = Math.abs(Math.cos(tr_ * Math.PI / 180)), tov = inFlight(t) ? cl((.50 - tc_) / .25) : 0;
-    if (tov > 0 || te.__v) { var ex_ = arcK(t), fl_ = ex_ > 0;
-      te.style.opacity = tov.toFixed(3); te.style.transform = 'translate(' + (tipLeft(t) - 32 + 88 - 1.5).toFixed(2) + 'px,' + (fl_ ? -45 * Math.sin(Math.PI * ex_) : 0).toFixed(2) + 'px) scaleY(' + (fl_ ? 1 + .06 * Math.sin(Math.PI * ex_) : 1).toFixed(3) + ')'; te.__v = tov > 0; }
+    // 13 Dec: no edge-on stand-in bar (#tedge stays at opacity 0)
     $('colon').style.opacity = (.35 + .65 * (.5 + .5 * Math.cos(2 * Math.PI * t))).toFixed(3);
     $('led').style.opacity = (1 - .5 * Q(P(t, T.sel1 + .1, T.sel1 + .4)) * (1 - Q(P(t, T.cut + .4, T.cut + 1.0)))).toFixed(3);
     var back = 1 - P(t, 18.30, 18.45), mint = Q(P(t, land, land + .12)) * back, wg = (.10 * Q(P(t, land, land + .3)) * (1 - P(t, T.fb2, T.fb2 + .30))).toFixed(3);
     if (live.__wg !== wg) { live.__wg = wg; $('win').style.boxShadow = WINSH + ',0 0 28px rgba(95,242,176,' + wg + ')'; }   // fix 8: mint window edge glow 28 px at 10 % from the landing   // rim coral-dashed -> solid mint on the landing frame
-    $('rimM').style.opacity = mint.toFixed(3); $('rimG').style.opacity = mint.toFixed(3); $('rimC').style.opacity = late ? '0' : (Q(P(t, T.off + .25, T.off + .5)) * (1 - mint)).toFixed(3);
+    $('rimM').style.opacity = mint.toFixed(3); $('rimG').style.opacity = (mint * (inFlight(t) ? Math.pow(Math.abs(Math.cos(rotOf(t) * Math.PI / 180)), 1.5) : 1)).toFixed(3); $('rimC').style.opacity = late ? '0' : (Q(P(t, T.off + .25, T.off + .5)) * (1 - mint)).toFixed(3);
     // sockets: the right one is mint from "anchor" until the flip, then ink; the left one is an ink dot from the lift, mint on the landing, ink again at 18.30; both are gone by 18.75 (frame 0 has none)
     var fade = 1 - P(t, 18.45, 18.75);
     var k2 = Q(P(t, T.fb2e - .1, T.fb2e + .1)), bk3 = 1 - P(t, T.fb2 - .05, T.fb2 + .15);
@@ -2158,8 +2156,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [].forEach.call(document.querySelectorAll('#st [data-sc=strike]'), function(n){ n.parentNode.removeChild(n); });
     // fix 1: mint glows are stacks of flat, unblurred rings (cumulative alpha A(d) = a0 (1 - d/n)^2): no blurred layer for grain or the grade to speckle; fix 3: 40 px line glow, 16 px tooltip glow
     var RINGS = function(rgb, a0, n, step, minD){ var o = [], A = function(i){ var r = 1 - i / n; return a0 * r * r; }; for (var i = 1; i <= n; i++) { var dl = A(i - 1) - A(i); if (dl >= (minD || 0)) o.push('0 0 0 ' + (i * step).toFixed(2) + 'px rgba(' + rgb + ',' + dl.toFixed(4) + ')'); } return o.join(','); };   // fix d3 (3): rings under minD alpha are left out (their rounding was the grey speckle ring outside the glow)
-    $('rimG').style.boxShadow = RINGS('95,242,176', 1, 10, 1, .012) + ',' + RINGS('95,242,176', .30, 16, 1, .012); var LG = function(a0, n, off){ var o = []; for (var i = 1; i <= n; i++) { var r0 = 1 - (i - 1) / n, r1 = 1 - i / n, dl = a0 * (r0 * r0 - r1 * r1); if (dl >= .012) o.push((off ? '-' + i + 'px 0 0 0' : 'inset ' + i + 'px 0 0 0') + ' rgba(95,242,176,' + dl.toFixed(4) + ')'); } return o.join(','); };
-    $('edgeL').style.boxShadow = 'inset 3px 0 0 0 rgba(95,242,176,.95),' + LG(.55, 20, 0) + ',' + LG(.5, 22, 1);   // fix d3 (6): the left mint edge is the window's own left border (a crescent that follows its 26 px corners), an inner and an outer glow, no strip   // a lit near band (a bright rim) under the soft 16 / 40 px falloff
+    $('rimG').style.boxShadow = RINGS('95,242,176', .60, 6, 1, .02) + ',' + RINGS('95,242,176', .16, 12, 1, .02); var LG = function(a0, n, off){ var o = []; for (var i = 1; i <= n; i++) { var r0 = 1 - (i - 1) / n, r1 = 1 - i / n, dl = a0 * (r0 * r0 - r1 * r1); if (dl >= .012) o.push((off ? '-' + i + 'px 0 0 0' : 'inset ' + i + 'px 0 0 0') + ' rgba(95,242,176,' + dl.toFixed(4) + ')'); } return o.join(','); };
+    $('edgeL').style.boxShadow = 'inset 4px 0 0 0 rgba(95,242,176,.95),-4px 0 0 0 rgba(95,242,176,.95),' + LG(.55, 20, 0) + ',' + LG(.5, 22, 1);   // fix d3 (6): the left mint edge is the window's own left border (a crescent that follows its 26 px corners), an inner and an outer glow, no strip   // a lit near band (a bright rim) under the soft 16 / 40 px falloff
     // measured once: the code font's character width (the brace's hop, the line-5 flash)
     var pr = $('cprobe'); PL.type(pr, 'code', { size: 38 }); CW = pr.offsetWidth / 10 || 11.4;
     PL.use('web', { ground: '#191321', accent: MINT, text: INK });
@@ -2170,9 +2168,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     pool($('poolW'), '176,62,84', 1); pool($('poolB'), '38,170,132', .8);
     var pcx = function(t){ var f = 68 + sOf(t); return t < 10 ? f + 194 : (Math.min(f, tipLeft(t)) + Math.min(478, Math.max(f + 196, tipLeft(t) + 176))) / 2; };   // the pair's centre: the pool follows it with its own lag (the flip swings it left)
     // fix 3: on the flip landing the mint pool swings to centre x 30 % (162 css px) over 0.40 s; fix 12: mint is out by 18.45 and the pools are masked under the window's top edge (css)
-    var poolTx = function(t){ return (pcx(Math.max(0, t - .08)) - 270) * (.35 + .55 * P(t, T.lift, T.land2 + .4) * (1 - P(t, 18.30, 19.2))); };
+    var poolTx = function(t){ return (pcx(Math.max(0, t - .10)) - 270) * (.35 + .55 * P(t, T.lift, T.land2 + .4) * (1 - P(t, 18.30, 19.2))); };
     PK.fx($('poolW'), function(t){ var m = t < 10 ? (.7 + .3 * Q(P(t, 0, .6))) * (1 - P(t, T.anchor, T.anchor + .5)) : .7 * P(t, 18.30, 18.80); return { o: m, tx: poolTx(t) }; });
-    PK.fx($('poolB'), function(t){ var sw = Q(P(t, T.land2, T.land2 + .40)) * (1 - Q(P(t, T.fb2, T.fb2 + .45))) * (1 - P(t, 18.30, 18.45)); return { o: Q(P(t, T.anchor, T.anchor + .5)) * (1 - P(t, 18.30, 18.45)), tx: mixv(poolTx(t), 162 - 270, sw) }; });
+    PK.fx($('poolB'), function(t){ var sw = Q(P(t, T.land2, T.land2 + .40)) * (1 - Q(P(t, T.fb2, T.fb2 + .45))) * (1 - P(t, 18.30, 18.45)); var tl_ = Math.max(0, t - .10), swF = tl_ < T.lift ? 0 : tl_ < T.fb2 ? cl(flipP(tl_)) : 1 - cl(flip2P(tl_)), sw2 = swF;   // 13 Dec S2: the pool follows the tooltip centre with a 3-frame lag through both flips, +20 % for 0.4 s at each landing
+      var lb_ = 1 + .2 * (Math.sin(Math.PI * P(t, T.land2, T.land2 + .4)) + Math.sin(Math.PI * P(t, T.fb2e, T.fb2e + .4)));
+      return { o: Q(P(t, T.anchor, T.anchor + .5)) * (1 - P(t, 18.30, 18.45)) * lb_, tx: mixv(poolTx(t), 162 - 270, sw2) }; });
+    PK.fx($('fspill'), function(t){ var tl_ = Math.max(0, t - .10), swF = tl_ < T.lift ? 0 : tl_ < T.fb2 ? cl(flipP(tl_)) : 1 - cl(flip2P(tl_)); return { tx: (162 - 270) * .6 * Math.max(swF, tl_ > T.land2 && tl_ < T.fb2 ? 1 : 0) * (1 - P(t, 18.30, 18.45)) }; });
     // cards
     [win, hero, $('hall'), $('porch'), tip, code].forEach(function(c){ PL.card(c); });
     win.style.borderRadius = '26px'; win.style.background = 'linear-gradient(180deg,#2a2037 0%,#1e1729 100%)';
@@ -2219,19 +2220,25 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx($('scan'), function(t){ var k = P(t, T.cuts, T.cuts + .25); return k > 0 && k < 1 ? { ty: (290 - 56) * k, o: Math.sin(Math.PI * k) } : { o: 0 }; });
     // ---- B3: the code card rises out of the window's bottom edge (it grows from behind the window), mint selection on the card, the tooltip lands ----
     PK.fx(code, function(t){ return { o: .72 + .28 * Q(P(t, T.name - .1, T.name + .3)) }; });   // 12 Dec spread fix: the config card waits in the lower third from frame 0 (dim, a caret blinking on its empty first line) and wakes on "anchor"-line words
+    var tg_ = document.createElement('i'); tg_.id = 'tghost'; tg_.className = 'a'; tg_.style.cssText = 'left:' + (T.A1 - 32) + 'px;top:116px;width:176px;height:82px;box-sizing:border-box;border-radius:16px;border:1.5px dashed rgba(244,239,232,.35);pointer-events:none;opacity:0'; tip.parentNode.insertBefore(tg_, tip);
+    PK.fx(tg_, function(t){ return { o: P(t, T.fb, T.fb + .3) * (1 - P(t, T.land2, T.land2 + .25)) }; });   // 13 Dec S3: the promise on "fallback", the flip lands in it, it fades on the landing (ink, no mint)
     var tr = PL.travel(tip, { from: { x: 458, y: 461 }, land: T.land, d: .35, arc: -.25, hidden: false, avoid: false, id: 'tip-land', react: false, slot: false, color: MINT });
     PK.fx(tip, function(t){ var tsc = t < tr.t1 ? mixv(.94, 1, IN2(P(t, tr.t0, tr.t1))) : 1; return { s: (1 / tsc) * (1 + .03 * Math.sin(Math.PI * P(t, tr.t0, tr.t1))) }; });   // the tooltip keeps its own size: only a 3 % lift in flight
     // glued: it moves WITH its card (0 px lag); on the flip it crosses OVER the card to the card's left (13.33-13.85: arc 90 px up, rotateY 0 -> 180 with the swap at 90 deg, scale 1.06 at mid-path), and returns to its frame-0 spot in the loop
     PK.fx(tip, function(t){ if (t < T.land) return null; var tl = tipLeft(t), o = { tx: tl - 255 }, ex = arcK(t), rot = rotOf(t);
       if (ex > 0) { o.ty = -45 * Math.sin(Math.PI * ex); o.s = 1 + .06 * Math.sin(Math.PI * ex); }
-      if (inFlight(t)) { o.ry = rot; o.persp = 450; }
+      if (inFlight(t)) { o.ry = rot; o.persp = 1200; }
       return o; });
     // the content group is mirrored back while the tooltip is edge-on past 90 deg, the nub (outside the group) rides the turn to the other edge; at rest after the flip the nub is mirrored, nothing else is
-    PK.fx($('tipc'), function(t){ if (!inFlight(t)) return null; var r = rotOf(t), c = Math.abs(Math.cos(r * Math.PI / 180)), o = { o: cl((c - .25) / .12) }; if (r > 90 && r < 270) o.sx = -1; return o; });   // fix 4: the text is hidden while the tooltip is edge-on (|cos| < 0.25), no mirrored smear
+    PK.fx($('tipc'), function(t){ if (!inFlight(t)) return null; var r = rotOf(t), c = Math.abs(Math.cos(r * Math.PI / 180)), o = { o: cl((c - .10) / .08) }; if (r > 90 && r < 270) o.sx = -1; return o; });   // fix 4: the text is hidden while the tooltip is edge-on (|cos| < 0.25), no mirrored smear
     PK.fx($('nubw'), function(t){ return restFlipped(t) ? { tx: 178, sx: -1 } : null; });
     // the tooltip's shadow grows with its height on the flip (offset 16 -> 40 px, 60 -> 35 %) and snaps back to the 3 px contact shadow on the landing
     live.shadow = function(t){ var h = Math.sin(Math.PI * arcK(t)), k = Math.round(h * 20) / 20; if (live.__sh !== k) { live.__sh = k;
-      tip.style.boxShadow = live.SHD(k); } };
+      tip.style.boxShadow = live.SHD(Math.min(k, .35)); }
+      var fc = inFlight(t) ? Math.round((1 - Math.abs(Math.cos(rotOf(t) * Math.PI / 180))) * 40) / 40 : 0;   // 13 Dec M2d: the face lightens toward #3a2c45 while edge-on
+      if (live.__fc !== fc) { live.__fc = fc; tip.style.background = fc ? 'linear-gradient(180deg,' + mixc('#221a2b', '#3a2c45', fc) + ' 0%,' + mixc('#15101c', '#3a2c45', fc) + ' 100%)' : 'linear-gradient(180deg,#221a2b 0%,#15101c 100%)'; }
+      var CEz = Math.min(T.land2 + .85, T.cssH - .06), zh = Math.max(P(t, CEz - 1.95, CEz - 1.7) * (1 - P(t, CEz - .5, CEz - .3)), P(t, T.strike - .05, T.strike + .15) * (1 - P(t, 18.10 + .35, 18.10 + .6))), go = (1 - .5 * zh).toFixed(3);   // 13 Dec M4: the cards' grain at half alpha while the camera is in (zoom over 1.02)
+      if (live.__go !== go) { live.__go = go; [].forEach.call(document.querySelectorAll('#hall,#porch'), function(c){ var h_ = c.offsetParent; [].forEach.call(h_ ? h_.querySelectorAll(':scope > [data-pl=grain]') : [], function(g){ g.style.opacity = go; }); }); } };
     SC.anticipate(tip, T.contact, { d: .26, back: 0 });   // the tooltip breathes in against the wall (13.07-13.33): it is not clipped, it has no room
     // B4a: the closing brace lifts off the end of line 3, hops down two lines (arc 20 css px up, 0.30 s, 1.5 % overshoot, 0.13 s settle) and lands at the end of slot 5; the dashed selection round slots 4-5 comes first
     PK.fx(br_, function(t){ if (t < T.add) return { o: 0 }; var u = P(t, T.add, T.add + .30), e = u < 1 ? Q(u) : 1 + .015 * Math.sin(Math.PI * P(t, T.add + .30, T.add + .43));
@@ -2256,7 +2263,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx($('h3'), function(t){ return { o: 1 - P(t, dg2 - .02, dg2 + .02) }; });   // the struck word is gone as "Flipped." springs
     // B5a: "Flipped." -> "CSS." on "CSS" by PL.into (old up 40 px and out in 0.15 s, new from 60 px below in 0.20 s); the code card takes the spot (SC.spot), a mint bar travels down its five lines and lands on line 5
     PL.into($('h4'), null, T.cssH - .0808, { d: .2308, rise: 20 / 960 }); PL.into(null, $('h5'), T.cssH - .035, { d: .30, rise: 30 / 960 });
-    PK.fx($('h5'), function(t){ return { o: P(t, T.cssH + .10, T.cssH + .30), ty: 150 * EF(P(t, 18.75, 19.05)) }; });   // fixes 5, 8: "CSS." stays to 18.75 and sinks into the title bar 18.75-19.05 on a zero-start-slope ease, so the headline band is empty for 0.45 s across the loop
+    PK.fx($('h5'), function(t){ return { o: P(t, T.cssH + .10, T.cssH + .30) * (1 - P(t, 18.55, 19.05)), ty: 150 * EF(P(t, 18.55, 19.05)) }; });   // fixes 5, 8: "CSS." stays to 18.75 and sinks into the title bar 18.75-19.05 on a zero-start-slope ease, so the headline band is empty for 0.45 s across the loop
     SC.spot(st, code, T.cssH, { d: .30, hold: Math.max(.2, T.spotEnd - T.cssH - .30), dim: .45 });
     VPS = [];   // a rebuild starts the list again
     VPS.push(vpin(st.lastElementChild, st, code));
@@ -2312,6 +2319,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.cue({ t: +(T.lift - .07).toFixed(3), k: 'move', d: .50, dir: 1, p: .85, g: .13, x: 230 });   // the TURN cue: a short air glide (about 0.5 -> 3.5 kHz) that leads the lift by 70 ms, in the gap after "out.", gone before the landing tone
     KM.cue({ t: +(T.land2 - SF).toFixed(3), k: 'blip', g: .15, p: 9, x: 200, accent: true });
     KM.cue({ t: +(T.chain[0] - SF).toFixed(3), k: 'tick', g: .045, x: 140 });
+    KM.cue({ t: +(T.fb2e - SF).toFixed(3), k: 'blip', g: .12, p: 17.4, x: 200 });   // 13 Dec S1: the flip-back droplet (about 2.4 kHz), contact minus 70 ms
+    KM.cue({ t: +T.fb2e.toFixed(3), k: 'blip', g: .05, p: .4, x: 270 }); KM.cue({ t: +(T.fb2e + .1).toFixed(3), k: 'blip', g: .05, p: -1.6, x: 270 });   // the card pulse tone pair (900 / 800 Hz)
     KM.cue({ t: 18.76, k: 'swell', d: .46, g: .05, x: 420 });   // the tooltip's return: a reverse swell 18.30-18.80 (-22 dB), true silence 18.85-19.20
     PK.publish({ bed: { bpm: 100, origin: 0, gain: 0, chords: [[57, 64, 69]] }, mix: { duck: 8 } });
     [].forEach.call(document.querySelectorAll('#st *'), function(e){ if (e.__pk || e.id === 'colon' || e.closest('#ov') || /^(edge|edgeg|edgeL|edgeLg|rimC|rimM|brk|bl|bm|br|rbk|rl|rm|rr|lit0|lit1|lit2|lit3|lit4|flash4|fi|rimG|tether2|tether3|sk0|sk1|sk2|sk3|glow2|cone2|bulb|spill|fspill|desk|led|pairbox|cl0|cl1|cl2|cl3|cl4|fill|cprobe|lhA|lhB|tipc|ruler|rlab|rdummy|world|pdark)$/.test(e.id)) KM.mark(e, 'self', 'sound plan: effects only on arrivals and state changes in voice gaps (direction card section 7); this part moves silently under the voice'); });
