@@ -1972,7 +1972,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var IO2 = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k); };   // power2.inOut: the flip, the creep, the return
   // word onsets, ESTIMATES inside the Scriptwriter's real-voice line windows (re-timed 12 Dec: L1 0.00-about 2.2, L2 2.85-about 5.4, L3 LAT[2]-about 9.6, L4 10.20-about 13.26, L5 14.40-about 17.88); every time below is re-pinned to the measured voice word when
   // one is given (setVoice at the draft) and kept only if it lies within 0.6 s of its estimate (stills run on a simulated voice)
-  var LAT = [0, 2.84, 6.19, 9.81, 13.85];   // voice.at of the five lines (mirrors the config)
+  var LAT = [0, 2.84, 6.15, 9.77, 13.81];   // voice.at of the five lines (mirrors the config)
   var EST = [0, .25, .40, .62, 1.20, 1.62, 1.88, LAT[1], LAT[1] + .15, LAT[1] + .60, LAT[1] + .77, LAT[1] + 1.25, LAT[1] + 1.65, LAT[1] + 1.90,
     LAT[2], LAT[2] + .25, LAT[2] + .41, LAT[2] + .70, LAT[2] + .85, LAT[2] + 1.45, LAT[2] + 1.62, LAT[2] + 2.10, LAT[2] + 2.55,
     LAT[3], LAT[3] + .14, LAT[3] + .28, LAT[3] + .85, LAT[3] + 1.0, LAT[3] + 1.22, LAT[3] + 1.65, LAT[3] + 1.85, LAT[3] + 2.25, LAT[3] + 2.55,   // L4 "Add a fallback, and it flips when room runs out."

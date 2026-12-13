@@ -191,3 +191,12 @@ TEXT-CLEAR: passes (it first failed 15.75-17.25 s with the window 7 px over code
 RESIDUAL: (a) FLICKER 16.90 s: the lit edge-on rim shows as a vertical line mid-face a few frames before 90 degrees; a slower mid-turn or a narrower rim ramp is the next try. (b) The flip back and the camera pushes carry no sound cues (cue:false); the Sound designer's call. (c) Camera moves are 0.65 s, not declared fast; direction card F11 not added. (d) Real voice not run: times follow T from the heard words (SIM numbers above).
 HAND-OFF (Motion designer -> Critic, 13 Dec): items 1-6 applied, 7 applied unmeasured; draft #3 needs the real-voice run.
 LOCKED: 20 of 20 hold (16 and 18 re-checked on stills at 18.85-19.2 and 0.0; 6, 10, 12, 17 untouched: lift, words and cues unchanged; 19 and 20 new).
+<<<<<<< HEAD
+=======
+
+KNOWN OPEN ITEMS on draft #3 (13 Dec, cap reached, not fixed; next fix pass if Not yet): (a) FLICKER 16.90 s, flip-back edge-on lit rim reads as a vertical line a few frames before 90 degrees; (b) faint vertical streak on the Porch right edge at 13.4 s under the camera push; (c) no sound cues on the flip-back and the two camera pushes; (d) 0.65 s camera moves (1.16x) not declared in the direction card; (e) corner-shadow banding not measured.
+PACE re-pin after draft #3 run 49010756705 (only PACE failed: heard pauses 1.16 / 1.22 / 1.16 / 1.54, two over 1.2 s): voice.at 0.00 / 2.84 / 6.15 / 9.77 / 13.81 (L3, L4, L5 each 0.04 s earlier, heard pauses expected 1.18 / 1.16 / 1.16 / 1.54).
+>>>>>>> claude/web-full-reel-d3d
+
+CLIENT NOTES (draft #3, 13 Dec): 0 of 2 hold. Client verbatim: "some flicker and the anchor object still shows a heavy edge as it flips; overall layout should bring better finish, not much alive compared to Ref 42".
+DRAFT REVIEW (critic, 13 Dec): NOT READY, premium 7 / 5.5 / 6.5, composition 6.5, LOCKED 19 of 20 (lock 19 fails on the 17.20 s black tile = capture fault, fixed in scripts/showreel/seek.mjs). Fix list M1-M5 and S1-S3 applied in ONE pass for draft #4; S4-S7 KNOWN (neighbour inner worlds, travelling token, floor reflection / screen use, living headline periods).
