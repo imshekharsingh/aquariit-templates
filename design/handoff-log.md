@@ -3917,3 +3917,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 13 Dec 2026 - 74-download draft #3 in the app (project thread)
 - Draft run 49067506846: DRAFT: PASS c88ac324 (24 pass, 0 fail, 4 warn), MOTION PASS, pack T9-T13 meet. Review DRAFT #3, label ledger rows (#2 DISAGREE on motion, #3 waiting), open-items 51.
+
+## 13 Dec 2026 - 74-download draft #4 in the app (project thread)
+- Run 49069550038 (first attempt failed on a Hugging Face rate limit in OUTPUT QA; re-run passed): DRAFT: PASS 6dafe3f8, MOTION PASS, FLICKER much lower. Review, label ledger, open-items 51.
+
