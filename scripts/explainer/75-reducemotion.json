@@ -1,0 +1,156 @@
+{
+ "name": "showreel-75-reducemotion",
+ "seek": "scripts/explainer/75-reducemotion.html",
+ "style": "A shop page whose three product tiles swing while the phone's Reduce Motion setting is on; one media query, prefers-reduced-motion, and the same page fades its tiles in gently.",
+ "dur": 19.3,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why do pages make people dizzy? Their phone has Reduce Motion on, but the page keeps swinging. Wrap the animation in prefers reduced motion. Now the same page fades in gently instead. Save this for your next landing page.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 1,
+  "at": [
+   0.2,
+   3.1,
+   7.6,
+   11.6,
+   15.0
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    250,
+    510,
+    720
+   ],
+   "subject": [
+    40,
+    262,
+    500,
+    582
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "swinging"
+   },
+   "after": {
+    "say": "gently"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0a171c",
+    "#143038",
+    "#0f252c"
+   ],
+   "lead": "#5fd6ad",
+   "support": [
+    "#c3a6ff",
+    "#e7a9ef",
+    "#f5a3c0",
+    "#cfb0ea"
+   ],
+   "alert": "#f0705a",
+   "ink": [
+    "#eaf6f4",
+    "#8fb3b0"
+   ]
+  },
+  "subject": [
+   30,
+   250,
+   510,
+   720
+  ]
+ },
+ "caption": "Why do pages make people dizzy? 🌀 Some people turn on Reduce Motion in their phone settings because big moving animations make them feel sick. Your page can't see that setting unless you ask.\n\nThe fix is one media query: @media (prefers-reduced-motion: reduce). Inside it, swap the swing and zoom for a gentle fade (or no animation at all).\n\nMDN: prefers-reduced-motion detects if a user has enabled a setting on their device to minimize non-essential motion. On iPhone it's Settings > Accessibility > Motion; Android calls it Remove animations.\n\nSave this for your next landing page.",
+ "keywords": [
+  "prefers-reduced-motion",
+  "css reduce motion media query",
+  "accessible animation css",
+  "motion sickness web animation",
+  "reduce motion iphone website",
+  "respect reduce motion setting",
+  "css animation accessibility"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#a11y",
+  "#frontenddev",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+   "note": "MDN prefers-reduced-motion (read 13 Dec 2026): detects if a user has enabled a setting on their device to minimize the amount of non-essential motion; values no-preference and reduce; iOS Settings > Accessibility > Motion, Android 9+ Remove animations."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 19.3,
+  "beats": [
+   [
+    0,
+    7.6,
+    "the page swings, the setting is ignored"
+   ],
+   [
+    7.6,
+    11.6,
+    "one media query"
+   ],
+   [
+    11.6,
+    19.3,
+    "the same page, calm"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    7.6
+   ],
+   [
+    7.6,
+    19.3
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    7.5,
+    "the swinging page (the problem, one run)"
+   ],
+   [
+    8.2,
+    10.6,
+    "the query arrives and lands"
+   ],
+   [
+    12.0,
+    15.0,
+    "the calm fade-ins (one run)"
+   ]
+  ]
+ }
+}
