@@ -120,6 +120,11 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
 // filter or scale at rest, pure white text and a third weight; reels without the block SKIP (nothing changes for reels built before 11 Dec)
 { const k = spawnSync('node', ['scripts/qa/look-gate.mjs', cfgPath], { cwd: root, encoding: 'utf8', timeout: 240000, env }), m = (k.stdout || '').match(/OWNERCHECK (LOOKKIT) (PASS|WARN|FAIL|SKIP): (.*)/);
   rows.push(m ? { check: m[1], st: m[2], msg: m[3] } : { check: 'LOOKKIT', st: 'SKIP', msg: `not measured (${(k.stderr || '').trim().split('\n').pop() || 'no output'})` }); }
+// MOTION (13 Dec 2026; scripts/qa/motion-grammar.mjs, scripts/kit/beats.js): how one moment turns into the next, read from the scene DOM on ANY reel: a see-through
+// crossfade or an in-place fade of a big object, a flight that leaves the frame, a landing with no reward, a frame 0 that already shows everything, one set held over 9 s.
+// REPORT-ONLY until Sun 20 Dec 2026 (design/open-items.md row 52): WARN, never FAIL. Its numbers go to <work>/motion.json for the pack report (motion.*).
+{ const k = spawnSync('node', ['scripts/qa/motion-grammar.mjs', cfgPath, '--out', join(work, 'motion.json')], { cwd: root, encoding: 'utf8', timeout: 240000, env }), m = (k.stdout || '').match(/OWNERCHECK (MOTION) (PASS|WARN|FAIL|SKIP): (.*)/);
+  rows.push(m ? { check: m[1], st: m[2] === 'FAIL' ? 'WARN' : m[2], msg: m[3] } : { check: 'MOTION', st: 'SKIP', msg: `not measured (${(k.stderr || '').trim().split('\n').pop() || 'no output'})` }); }
 // Waivers (owner chat, 4 Dec 2026): a line 'WAIVED: CHECK CHECK ... (who, why)' in review/<channel>/<name>.md turns exactly those named
 // checks from FAIL into WARN, so a judged, deliberate design choice (e.g. a calm base vs the saturation checks) does not block the draft gate.
 { const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m)) : null;
