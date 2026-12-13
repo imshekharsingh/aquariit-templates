@@ -26,14 +26,18 @@ PK.reset(DUR); PB.install(); PL.install(); PL.use('web');
 ${script}
 PK.publish(); window.seek = function(t){ PK.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`);
   writeFileSync(join(dir, name + '.json'), JSON.stringify({ name, seek: f, dur: 14 })); return join(dir, name + '.json'); };
-const good = page('good', `PB.world($('st'), { cols: 5, rows: 8, scale: 1.3, seed: 3 });
+const good = page('good', `PB.style('glide'); PB.world($('st'), { cols: 5, rows: 8, scale: 1.3, seed: 3 });
 PB.plan([
   { kind: 'deal', at: .3, els: [$('tA'), $('tB'), $('tC')] },
   { kind: 'become', at: 3, from: $('tB'), to: $('win'), inner: [$('wbar')], leave: [$('tA'), $('tC')] },
   { kind: 'deal', at: 4.2, els: [$('slot')] },
   { kind: 'travel', at: 6, el: $('file'), from: $('win'), slot: $('slot'), reward: 'burst' },
   { kind: 'into', at: 9, out: [$('win'), $('slot'), $('file')], 'in': [$('end')] }
-], { dur: DUR });`);
+], { dur: DUR });
+PB.relay([{ kind: 'pop', el: $('tA') }, { kind: 'nudge', el: $('tC') }, { kind: 'tap', el: $('tB') }], { from: .9, until: 2.95, loop: true });
+PB.relay([{ kind: 'pop', el: $('win') }, { kind: 'tap', el: $('win') }, { kind: 'nudge', el: $('win') }], { from: 3.8, until: 5.9, loop: true });
+PB.relay([{ kind: 'pop', el: $('slot') }, { kind: 'emit', el: $('slot'), n: 4 }, { kind: 'scan', el: $('win') }], { from: 6.6, until: 8.9, loop: true });
+PB.relay([{ kind: 'pop', el: $('end') }, { kind: 'tap', el: $('end') }, { kind: 'emit', el: $('end'), kind2: 1 }, { kind: 'nudge', el: $('end') }], { from: 9.4, until: 13.8, loop: true });`);
 const bad = page('bad', `PK.fx($('win'), function(t){ var k = Math.min(1, Math.max(0, (t - 2) / .5)); return { o: k }; });   // fades in in place over the tiles
 PK.fx($('file'), function(t){ var k = Math.min(1, Math.max(0, (t - 6) / .4)); return { tx: -180 * k - 200 * Math.sin(Math.PI * k), ty: -300 * k }; });   // leaves the frame on the way, lands with nothing
 PK.fx($('end'), function(){ return { o: 0 }; }); PK.fx($('win'), function(t){ return t >= 9 ? { o: 0 } : null; });   // blinks out
@@ -49,18 +53,23 @@ ok(x.m && x.m.findings.M3.length > 0, 'old-way scene: M3 landing with no reward 
 ok(x.m && x.m.findings.M4.length > 0, 'old-way scene: M4 everything at 0 s flagged', x.m && x.m.findings);
 ok(x.m && x.m.findings.M5.length > 0, 'old-way scene: M5 one set held flagged', x.m && x.m.findings);
 ok(g.m && g.m.sparse_moments === 0, 'planned scene with PB.world: M6 no sparse moment', g.m && [g.m.coverage_mean, g.m.findings.M6]);
+ok(g.m && g.m.lonely_holds === 0, 'planned scene with relays: M7 no lonely hold', g.m && g.m.findings.M7);
+ok(x.m && x.m.findings.M7.length > 0, 'old-way scene: M7 lonely holds flagged', x.m && x.m.findings.M7);
 ok(x.m && x.m.findings.M6.length > 0, 'old-way scene (no world): M6 sparse frames flagged', x.m && x.m.findings.M6);
 const b = await chromium.launch(), probs = {};
 for (const n of ['good', 'bad']) { const p = await b.newPage({ viewport: { width: 540, height: 960 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto('file://' + join(dir, n + '.html')); await p.waitForSelector('html[data-ready]', { state: 'attached' }); probs[n] = await p.evaluate(() => ({ pb: PB.problems(), cues: PB.cues(), all: window.PK_PROBLEMS }));
+  await p.goto('file://' + join(dir, n + '.html')); await p.waitForSelector('html[data-ready]', { state: 'attached' }); probs[n] = await p.evaluate(() => { const r = { pb: PB.problems(), cues: PB.cues(), all: window.PK_PROBLEMS, style: window.PB_STYLE, acts: PB.acts().length, actors: document.querySelectorAll('[data-pl=actor]').length }; PK.reset(14); r.after = document.querySelectorAll('[data-pl=actor]').length; return r; });
   ok(!errs.length, n + ': no page error', errs); await p.close(); }
 await b.close();
 ok(probs.good.pb.length === 0, 'planned scene: no plan problem', probs.good.pb);
 ok(probs.good.cues.length >= 6, 'planned scene: cues for the sound designer (3 deals, become, slot, travel, into)', probs.good.cues);
 ok(probs.good.all.filter((s) => /^PB:|become|deal at/.test(s)).length === 0, 'planned scene: PK_PROBLEMS carries no plan problem', probs.good.all);
+ok(probs.good.style === 'glide', 'PB.style sets the motion palette', probs.good.style);
+ok(probs.good.acts >= 6 && probs.good.actors > 0, 'PB.relay chains acts with kit actors', [probs.good.acts, probs.good.actors]);
+ok(probs.good.after === 0, 'a rebuild (PK.reset) removes the last build\'s actors', probs.good.after);
 ok(probs.bad.pb.some((s) => /no reward/.test(s)), 'plan rule: a travel with no reward is reported', probs.bad.pb);
 ok(probs.bad.pb.some((s) => /no form change/.test(s)), 'plan rule: no form change for over 9 s is reported', probs.bad.pb);
 ok(probs.bad.pb.some((s) => /no world layer/.test(s)), 'plan rule: a plan with no PB.world is reported', probs.bad.pb);
 ok(probs.bad.all.some((s) => /no reward/.test(s)), 'plan problems are merged into window.PK_PROBLEMS', probs.bad.all.slice(0, 5));
 if (fails.length) { console.error('beats-kit-test: FAIL\n  ' + fails.join('\n  ')); process.exit(1); }
-console.log('beats-kit-test: PASS (planned scene passes MOTION with no finding; the old way is flagged on M1-M6; the world fills the frame; plan rules and cues work)');
+console.log('beats-kit-test: PASS (planned scene passes MOTION with no finding; the old way is flagged on M1-M7; styles and relays work; the world fills the frame; plan rules and cues work)');

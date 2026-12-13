@@ -30,11 +30,12 @@ var PB = (function(){
   var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
-  function reset(){ BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; }
+  function reset(){ BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+    if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
   // deal: in reading order (top to bottom, then left to right) unless b.order === false; a short rise (80 px at 1080) so a part never crosses the next one's place
-  function deal(b){ var els = list(b.els); if (b.order !== false) els = els.map(function(e){ return { e: e, r: rect(e) }; }).sort(function(p, q){ return Math.abs(p.r.y - q.r.y) > 8 ? p.r.y - q.r.y : p.r.x - q.r.x; }).map(function(x){ return x.e; }); var r = SC.deal(els, b.at, { from: b.from || { x: 0, y: 80 }, lift: b.lift == null ? 40 : b.lift, g0: b.g0, g1: b.g1 }), fly = 8 * F;
+  function deal(b){ var els = list(b.els); if (b.order !== false) els = els.map(function(e){ return { e: e, r: rect(e) }; }).sort(function(p, q){ return Math.abs(p.r.y - q.r.y) > 8 ? p.r.y - q.r.y : p.r.x - q.r.x; }).map(function(x){ return x.e; }); var r = SC.deal(els, b.at, { from: b.from || sty().deal, lift: b.lift == null ? 40 : b.lift, g0: b.g0, g1: b.g1 }), fly = 8 * F;
     els.forEach(function(e, i){ var a0 = r.times[i]; PK.fx(e, function(t){ return t >= a0 && t < a0 + .12 ? { o: (t - a0) / .12 } : null; }); });   // eased in over 0.12 s (OQA POP: never 80 % of a change in 2 frames)
     els.forEach(function(e, i){ var land = r.times[i] + fly; if (b.ring !== false) PL.arrive(e, land, { id: idOf(e) }); CUES.push({ t: +land.toFixed(3), kind: 'deal', id: idOf(e) }); });
     if (els.length > 1) { var g = (r.times[1] - r.times[0]) * 1000; if (g < 33 - .5 || g > 133.5) WARN.push('deal at ' + b.at.toFixed(2) + ' s: first stagger ' + g.toFixed(0) + ' ms (33-133 ms, pack ref-42 T4)'); }
@@ -47,21 +48,25 @@ var PB = (function(){
   function become(b){ var A = b.from, B = b.to, at = b.at, sel = b.select == null ? .4 : b.select, d = b.d == null ? .42 : b.d;
     if (sel < .3 || sel > .6) WARN.push('become ' + idOf(B) + ' at ' + at.toFixed(2) + ' s: selection ' + sel + ' s before the change (0.3-0.6 s, Ref 42 L10)');
     var ra = rect(A), rb = rect(B), u = unit(B), dx = (ra.x + ra.w / 2 - (rb.x + rb.w / 2)) * u, dy = (ra.y + ra.h / 2 - (rb.y + rb.h / 2)) * u, sx = ra.w / Math.max(1, rb.w), sy = ra.h / Math.max(1, rb.h);
-    var spr = { damping: b.damping == null ? 16 : b.damping, stiffness: b.stiffness == null ? 160 : b.stiffness }, ez = PK.ease ? PK.ease(.4, 0, .2, 1) : OUT3;
-    // review round 1 (13 Dec, v3.2): no see-through stack and no squashed text in a hand-over. A's parts empty out just before the change, B covers A's box
-    // solid in 0.15 s (A behind it stays opaque until then), B morphs as a plain shape and its parts arrive once the shape is 80 % settled.
-    var partsA = parts(A).filter(function(e){ return list(b.leave).indexOf(e) < 0; });
-    partsA.forEach(function(e){ PK.fx(e, function(t){ if (t < at - .12) return null; return { o: 1 - OUT3(P(t, at - .12, at)) }; }); });
-    PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at + .15) return { o: 0 }; var k = ez(P(t, at - sel, at - sel + .2)); return { s: 1 + .025 * k, bri: 1 + .08 * k }; });   // the lift that marks it
-    PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > d + .75) return null; var k = SC.spring(Math.max(0, u2 - .15), spr);   // it holds the old box until it is solid, then springs
-      return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // 0.15 s on the old box (A, already emptied, stays opaque behind it): OQA POP never sees 80 % of a change in 2 frames
-    var settle = .15; for (var w = 0; w < 2; w += .01) if (SC.spring(w, spr) >= .8) { settle = .15 + w; break; }
-    var inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .067;
-    inner.forEach(function(e, i){ var t0 = at + settle + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
+    var spr = { damping: b.damping == null ? sty().spring.damping : b.damping, stiffness: b.stiffness == null ? sty().spring.stiffness : b.stiffness }, ez = PK.ease ? PK.ease(.4, 0, .2, 1) : OUT3;
+    // review rounds 1-3 (13 Dec): no see-through stack, no squashed text, no blank box. A's parts empty out just before the change; A's plain shape then
+    // morphs onto B's box (a shape can stretch, text cannot) while B, with its parts, grows EVENLY inside it from the change on (uniform scale from the
+    // size that fits A). A stays solid behind B the whole time, so nothing is seen through; A goes once B has covered it.
+    var partsA = parts(A).filter(function(e){ if (list(b.leave).indexOf(e) >= 0) return false; var r = rect(e), iw = Math.max(0, Math.min(r.x + r.w, ra.x + ra.w) - Math.max(r.x, ra.x)), ih = Math.max(0, Math.min(r.y + r.h, ra.y + ra.h) - Math.max(r.y, ra.y)); return iw * ih < .92 * ra.w * ra.h; });   /* a child that IS the body (covers 92 %+ of the box, counting only the part inside it: a button's face) stays (round 4) */
+    partsA.forEach(function(e){ PK.fx(e, function(t){ if (t < at - .08) return null; return { o: 1 - OUT3(P(t, at - .08, at + .02)) }; }); });   /* empty for 2 frames at most */
+    var s0 = Math.max(.2, Math.min(sx, sy)), mx = -dx / u * unit(A), my = -dy / u * unit(A), ex = 1 / sx, ey = 1 / sy, kAt = function(t){ return SC.spring(Math.max(0, t - at), spr); };
+    var done = .6; for (var w = 0; w < 3; w += .01) if (SC.spring(w, spr) >= .97) { done = w; break; }
+    var inside = .2; for (var w2 = 0; w2 < 3; w2 += .01) if (SC.spring(w2, spr) >= .85) { inside = w2; break; }   /* the old shape fades only once it is (nearly) inside the new box: no see-through rim (round 4) */
+    PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at + inside + .15) return { o: 0 }; var k0 = ez(P(t, at - sel, at - sel + .2)), lift = { s: 1 + .025 * k0, bri: 1 + .08 * k0 };
+      if (t < at) return lift; var k = kAt(t); var lf = 1 + .025 * (1 - k); return { tx: mx * k, ty: my * k, sx: lf * mix(1, ex, k) * (1 - .03 * k), sy: lf * mix(1, ey, k) * (1 - .03 * k), origin: '50% 50%', bri: 1 + .08 * (1 - k), o: 1 - SM(P(t, at + inside, at + inside + .15)) }; });   /* once the new object is solid in front, the old shape fades behind it while it shrinks: no frame of it is left around the new one */   /* ends 3 % inside the new box: no rim of the old shape is left around it (round 3) */
+    PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > done + .3) return null; var k = kAt(t);
+      return { tx: dx * (1 - k), ty: dy * (1 - k), s: mix(s0, 1, k), origin: '50% 50%', o: u2 > 0 ? 1 : 0 }; });   /* solid from its first frame: it starts small inside the old shape, so the frame changes little (OQA POP) and nothing is seen through it (round 3) */   // even scale: the text inside is never squashed; 0.15 s fade over solid A (OQA POP safe)
+    var settle = 0, inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .04;
+    inner.forEach(function(e, i){ var t0 = at + .05 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 6 * (1 - k) }; }); });   // the parts come with the shape: no blank box
     // the old object's companions LEAVE (never vanish on one frame, never a see-through layer over the new object): up 48 px and gone in 0.22 s from the change
-    list(b.leave).forEach(function(e, i){ var t0 = at - .08 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .22); if (k >= 1) return { o: 0 }; return { ty: -48 * k * k, s: 1 - .04 * k, o: 1 - OUT3(k) }; }); });
+    list(b.leave).forEach(function(e, i){ var t0 = at - .08 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .22); if (k >= 1) return { o: 0 }; return { ty: -90 * k * k, s: 1 - .35 * k * k, o: 1 - SM(P(k, .55, 1)) }; }); });   /* leaves solid (shrinks and moves away), fades only in its last 0.1 s (round 3) */
     CUES.push({ t: +at.toFixed(3), kind: 'become', id: idOf(B) });
-    return { t0: at - sel, t1: at + settle + .15 + inner.length * st }; }
+    return { t0: at - sel, t1: at + Math.max(done, .2 + inner.length * st) }; }
 
   // travel: a visible arc (PL.travel: ease-in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, path clear of text) that stays inside the frame, then a reward
   function travel(b){ var d = b.d == null ? .34 : b.d, land = b.land != null ? b.land : b.at + d, r = PL.travel(b.el, { from: b.from, land: land, d: d, id: b.id });
@@ -77,9 +82,16 @@ var PB = (function(){
     return { t0: land - d, t1: land + .13, land: land }; }
 
   // into: the old set leaves first (up and out, PL.into), the new one rises in from 0.6 d, while the old is past half-way and fading: never an empty frame, never two sets in one place
-  function into(b){ var d = b.d == null ? .38 : b.d; PL.into(b.out, null, b.at, { d: d });
-    list(b.out).forEach(function(e, i){ var t0 = b.at + i * .067; PK.fx(e, function(t){ return t < t0 + d * .3 ? null : { o: 1 - OUT3(P(t, t0 + d * .3, t0 + d * .65)) }; }); }); /* the old set is clear before the new one is half in: no ghost of one set through the other */
-    var r = PL.into(null, b['in'], b.at + d * .15 + .067 * Math.max(0, list(b.out).length - 1), { d: d });   /* the new set starts rising at 0.6 d (PL.into adds 0.45 d), while the old one is past half-way up: no empty frame between sets (review round 1, 13 Dec) */ r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
+  function into(b){ var d = b.d == null ? .38 : b.d, at = b.at, outs = list(b.out), ins = list(b['in']);
+    // review round 3 (13 Dec): the old set COLLAPSES into the new one. Each old object drifts 45 % of the way to the new set's centre and shrinks to 0.7 while
+    // it stays solid for 0.12 s, then fades by 0.3 s; the new set grows evenly from 0.75 at the same centre from 0.12 s, solid by 0.27 s, and springs home.
+    // No empty frame, no set seen through another (the new set is in front), nothing rises behind a caption.
+    var cIn = ins.map(rect).reduce(function(a, r){ return { x: a.x + (r.x + r.w / 2) / ins.length, y: a.y + (r.y + r.h / 2) / ins.length }; }, { x: 0, y: 0 });
+    outs.forEach(function(e, i){ var r0 = rect(e), u = unit(e), mx = (cIn.x - (r0.x + r0.w / 2)) * u * .9, my = (cIn.y - (r0.y + r0.h / 2)) * u * .9, t0 = at + i * .04;
+      PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .3); if (k >= 1) return { o: 0 }; var q = k * k; return { tx: mx * q, ty: my * q, s: 1 - .65 * q, o: 1 - SM(P(t, t0 + .14, t0 + .28)) }; }); });   /* solid while it collapses behind the new set, gone by 0.28 s */
+    var spr = { damping: sty().spring.damping + 1, stiffness: sty().spring.stiffness + 10 }, t1 = at + .06;
+    ins.forEach(function(e){ PK.fx(e, function(t){ if (t < t1) return { o: 0 }; var u2 = t - t1; if (u2 > 1.2) return null; var k = SC.spring(u2, spr); return { s: mix(.2, 1, k), origin: '50% 50%', o: u2 > 0 ? 1 : 0 }; }); });   /* born small and solid at the centre, in front of the collapsing set (round 3): never half see-through */
+    var r = { t0: at, t1: at + .9 }; r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
 
 
   // ---------- the living world (client, 13 Dec 2026: "design it as a world where many things are moving, out of which the hero elements come forward, get the job
@@ -100,8 +112,16 @@ var PB = (function(){
     else if (kind === 'arrow') d.style.cssText = b + 'width:' + 26 * sz + 'px;height:' + 30 * sz + 'px;background:' + c.accent + ';clip-path:polygon(35% 0,65% 0,65% 50%,100% 50%,50% 100%,0 50%,35% 50%)';
     else d.style.cssText = b + 'width:' + 10 * sz + 'px;height:' + 10 * sz + 'px;border-radius:50%;background:' + c.accent;
     return d; }
+  // playful life (client, 13 Dec 11:52 IST: "the world in the background can be a bit more playful"): every piece tilts and sways; now and then (its own 2.6-5.2 s
+  // beat) a window or file hops with a squash, a cursor clicks, a chip wiggles; arrows bounce like a download hint. Small and soft so the hero still leads.
+  function playful(kind, t, ph, P, sz, play){ var r = { ty: 0, rz: 0, sx: 1, sy: 1 }; if (!play) return r; if (kind === 'dot') { r.sx = r.sy = 1 + .25 * play * Math.max(0, Math.sin(2 * Math.PI * t / 2.2 + ph)); return r; }
+    r.rz = 12 * play * Math.sin(2 * Math.PI * t / (2.6 + ph * .4) + ph); var c = ((t + ph / 6.28 * P) % P + P) % P, p = c / .5, hop = p < 1 ? Math.sin(Math.PI * p) : 0;
+    if (kind === 'arrow') { r.ty = 7 * sz * play * Math.abs(Math.sin(Math.PI * t / .9 + ph)); r.rz = 0; return r; }
+    if (kind === 'cursor') { var k = p < 1 ? Math.sin(Math.PI * p) : 0; r.sx = r.sy = 1 - .18 * play * k; r.rz = -10 * play * k; return r; }
+    if (kind === 'chip') { r.rz += 14 * play * hop * Math.sin(p * Math.PI * 4); return r; }
+    r.ty = -26 * sz * play * hop; r.sy = 1 + .07 * play * hop; r.sx = 1 - .05 * play * hop; var land = c >= .5 && c < .7 ? Math.sin(Math.PI * (c - .5) / .2) : 0; r.sy -= .06 * play * land; r.sx += .06 * play * land; return r; }
   function world(host, o){ need(); o = o || {}; var kinds = o.kinds || ['win', 'file', 'chip', 'cursor', 'arrow', 'dot'], c = o.colors || { surface: '#251c38', line: '#3d3159', paper: '#4a3f52', accent: '#2f5a4e' };
-    var cols = o.cols || 4, rows = o.rows || 6, W = host.offsetWidth || 540, H = host.offsetHeight || 960, al = o.alpha || [.16, .24, .34], sp = o.speed || [5, 9, 14], seed = o.seed || 7, sc = o.scale || 1;
+    var cols = o.cols || 4, rows = o.rows || 6, W = host.offsetWidth || 540, H = host.offsetHeight || 960, al = o.alpha || [.16, .24, .34], sp = o.speed || [5, 9, 14], seed = o.seed || 7, sc = o.scale || 1, play = o.play == null ? sty().play : o.play, dv = o.drift || sty().drift, dn = Math.hypot(dv[0], dv[1]) || 1, ux = dv[0] / dn, uy = -dv[1] / dn, spanX = W + 160;
     var box = document.createElement('div'); box.setAttribute('data-pl', 'world'); box.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;pointer-events:none;z-index:-1;overflow:hidden';
     // quiet bands (fractions of H): the world fades out there so it never sits behind headline type or on the frame's outer edge (TEXT CLEAR, OQA EDGES, 13 Dec)
     var q = [[0, .05], [.95, 1]].concat(o.quiet || []).sort(function(a, b){ return a[0] - b[0]; }), st = [], pc = function(v){ return (Math.max(0, Math.min(1, v)) * 100).toFixed(1) + '%'; };
@@ -113,11 +133,11 @@ var PB = (function(){
     for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++){ var i = r * cols + q, h1 = hash(i + seed), h2 = hash(i * 3.7 + seed), h3 = hash(i * 9.1 + seed), dep = Math.floor(h3 * 3), sz = [.6, .8, 1][dep] * sc;
       var kind = kinds[Math.floor(hash(i * 5.3 + seed) * kinds.length)], el = piece(kind, c, sz), x0 = (q + .15 + .7 * h1) * W / cols - 30 * sz, y0 = (r + .1 + .8 * h2) * H / rows - 20 * sz;
       el.style.left = x0.toFixed(1) + 'px'; el.style.top = y0.toFixed(1) + 'px'; el.style.opacity = al[dep]; box.appendChild(el);
-      (function(el, x0, y0, v, ph, amp, pw, ph2){ PK.fx(el, function(t){ var y = y0 - v * t, w = ((y + 80) % span + span) % span - 80, tx = amp * Math.sin(2 * Math.PI * t / 7 + ph), o = 1;
+      (function(el, x0, y0, v, ph, amp, pw, ph2, kind, hp, sz){ PK.fx(el, function(t){ var y = y0 - uy * v * t, w = ((y + 80) % span + span) % span - 80, xx = x0 + ux * v * t, xw = ((xx + 80) % spanX + spanX) % spanX - 80, tx = xw - x0 + amp * Math.sin(2 * Math.PI * t / 7 + ph), o = 1, pl = playful(kind, t, ph, hp, sz, play);
         // clearance (review round 1, 13 Dec): while a hero is on screen, a piece within 28 px of its box fades out, so nothing behind it reads as a leg, a handle or a tail
         CLR.forEach(function(f){ var k = SM(P(t, f[0] - .3, f[0] + .4)) * (1 - SM(P(t, f[1], f[1] + .6)));   /* slow (0.7 s, eased both ends): a fade the eye does not catch (OQA POP, CALM) */ if (k <= 0) return;
-          f[2].forEach(function(r){ var px = x0 + tx, gx = Math.max(r.x - px - pw, px - r.x - r.w, 0), gy = Math.max(r.y - w - ph2, w - r.y - r.h, 0), g = Math.max(gx, gy); if (g < 28) o = Math.min(o, 1 - .75 * k * (1 - g / 28)); }); });
-        return o < 1 ? { ty: w - y0, tx: tx, o: Math.max(0, o) } : { ty: w - y0, tx: tx }; }); })(el, x0, y0, sp[dep], h1 * 6.28, 6 + 6 * dep, el.offsetWidth || 40 * sz, el.offsetHeight || 30 * sz);
+          f[2].forEach(function(r){ var px = x0 + tx, gx = Math.max(r.x - px - pw, px - r.x - r.w, 0), gy = Math.max(r.y - w - ph2, w - r.y - r.h, 0), g = Math.max(gx, gy); if (g < 28) o = Math.min(o, 1 - k * (1 - g / 28)); }); });
+        var out = { ty: w - y0 + pl.ty, tx: tx, rz: pl.rz, sx: pl.sx, sy: pl.sy }; if (o < 1) out.o = Math.max(0, o); return out; }); })(el, x0, y0, sp[dep], h1 * 6.28, 6 + 6 * dep, el.offsetWidth || 40 * sz, el.offsetHeight || 30 * sz, kind, 1.8 + 1.8 * hash(i * 7.7 + seed), sz);
       WORLD.items.push(el); }
     PK.fx(box, function(t){ var k = 0; FWD.forEach(function(w){ k = Math.max(k, OUT3(P(t, w[0], w[0] + .3)) * (1 - OUT3(P(t, w[1], w[1] + .45)))); }); return k > 0 ? { o: 1 - .3 * k } : null; });
     return box; }
@@ -152,6 +172,69 @@ var PB = (function(){
     var arrivals = BEATS.filter(function(b){ return b.kind === 'deal' || b.kind === 'become' || b.kind === 'travel' || b.kind === 'into'; }).length;
     if (arrivals < Math.ceil(dur / 6)) WARN.push('PB: ' + arrivals + ' arrivals in ' + dur.toFixed(1) + ' s (one per 6 s at least: things arrive, they are not all there from frame 0)'); }
 
+
+  // ---------- styles, acts and relay (client, 13 Dec 2026 12:41 IST, on 74-download draft #6: "keep more than one element moving on the screen with the
+  // relevance, like Ref 42: before one fades out, another one plays around ... but the same strategy must not spill over to all the other reels: work with
+  // combinations so things look newer every time") ----------
+  // PB.style(name): a MOTION PALETTE for the whole reel: the springs of become / into, the deal direction, the world's drift and how playful it is. One per reel;
+  // the starter picks the one used least recently (design/kit-styles.json), so two reels in a row never share it.
+  var STYLES = {
+    crisp:  { spring: { damping: 16, stiffness: 160 }, deal: { x: 0, y: 80 },    drift: [0, -1],   play: 1,   acts: 'tap scan pop' },
+    bouncy: { spring: { damping: 11, stiffness: 150 }, deal: { x: 0, y: 120 },   drift: [.45, -1], play: 1.3, acts: 'pop emit nudge' },
+    glide:  { spring: { damping: 21, stiffness: 120 }, deal: { x: -150, y: 0 },  drift: [1, -.25], play: .8,  acts: 'scan tap emit' },
+    paper:  { spring: { damping: 15, stiffness: 185 }, deal: { x: 0, y: -100 },  drift: [0, .8],   play: 1,   acts: 'nudge pop tap' } };
+  var STYLE = null;
+  function style(name){ var k = STYLES[name] ? name : 'crisp'; STYLE = Object.assign({ name: k }, STYLES[k]); window.PB_STYLE = k; return STYLE; }
+  var sty = function(){ return STYLE || STYLES.crisp; };
+
+  // PB.act(kind, at, o): one small supporting move on a prop (o.el), so a hold is never one thing moving alone. Kinds (o.d sets the length where it has one):
+  //   tap    a dark pointer with a light rim glides in on an arc (its tip lands at o.fx, o.fy of the target: default its lower right, clear of the label) (from o.from = {x, y} px offset, default from lower right), presses the target at `at` (target dips 5 %), drifts off
+  //   scan   a soft highlight sweeps across a line of text or a card (left to right, o.d 0.7 s; o.color)
+  //   pop    the target swells 12 % and settles (o.d 0.4 s): "look here"
+  //   nudge  a small wiggle (5 deg, 3 swings in o.d 0.5 s): "this one is wrong" / "try me"
+  //   blink  a text caret blinks at o.x px inside the target until o.until (a slot waiting to be filled)
+  //   emit   o.n (5) small pieces (o.kind: 'dot' | 'file' | 'spark') rise and fan out of the target and fade (o.d 1.0 s): something was produced or saved
+  // Returns { t0, t1 }. Every act is a pure function of t, drawn with kit actors ([data-pl=actor]) inside the target's own parent, so the camera carries them.
+  var ACTS = [];
+  function actor(parent, css){ var d = document.createElement('div'); d.setAttribute('data-pl', 'actor'); d.style.cssText = 'position:absolute;pointer-events:none;' + css; parent.appendChild(d); return d; }
+  function boxIn(el, host){ var a = el.getBoundingClientRect(), b = host.getBoundingClientRect(), u = unit(host); return { x: (a.left - b.left) * u, y: (a.top - b.top) * u, w: a.width * u, h: a.height * u }; }
+  var ACTLEN = { tap: .95, scan: .7, pop: .4, nudge: .5, blink: 1.2, emit: 1.0 };
+  function act(kind, at, o){ need(); o = o || {}; var el = o.el, r = { kind: kind, t0: at, t1: at + (o.d || ACTLEN[kind] || .5) };
+    if (!el) { WARN.push('act ' + kind + ' at ' + at.toFixed(2) + ' s: no target (o.el)'); return r; }
+    if (kind === 'tap') { var host = o.host || el.parentElement, b = boxIn(el, host), tx = b.x + b.w * (o.fx == null ? .8 : o.fx), ty = b.y + b.h * (o.fy == null ? .72 : o.fy), fr = o.from || { x: 110, y: 150 }, t0 = at - .45, t1 = at + .5;
+      var c = actor(host, 'left:0;top:0;width:28px;height:40px;z-index:60;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))');   // the shape lives in a child: PK.fx owns the actor's clip
+      var arrow = 'clip-path:polygon(0 0,100% 64%,58% 66%,78% 100%,62% 100%,42% 70%,0 92%)';   // a DARK pointer with a light rim: a white one reads as a blob (OQA BULK) and covers labels
+      c.innerHTML = '<i style="position:absolute;left:0;top:0;width:100%;height:100%;background:' + (o.color || '#f4f1ff') + ';' + arrow + '"></i><i style="position:absolute;left:2.4px;top:4.6px;width:82%;height:80%;background:#1a1426;' + arrow + '"></i>';
+      PK.fx(c, function(t){ if (t < t0 || t > t1) return { o: 0 }; var k = OUT3(P(t, t0, at)), arc = -40 * Math.sin(Math.PI * k), pr = P(t, at, at + .14), lv = P(t, at + .18, t1);
+        return { tx: tx + fr.x * (1 - k) + 30 * lv, ty: ty + fr.y * (1 - k) + arc * (fr.x ? 1 : 0) + 36 * lv * lv, s: 1 - .16 * Math.sin(Math.PI * pr), o: cl((t - t0) / .12) * (1 - SM(lv)) }; });
+      if (o.press !== false) PK.fx(el, function(t){ var p = P(t, at - .02, at + .22); return p > 0 && p < 1 ? { s: 1 - .05 * Math.sin(Math.PI * p) } : null; });
+      if (o.ring) PL.arrive(el, at + .02, { id: idOf(el) + '-tap' + at.toFixed(1), color: o.ring === true ? undefined : o.ring });
+      r.t0 = t0; r.t1 = t1; CUES.push({ t: +at.toFixed(3), kind: 'tap', id: idOf(el) }); }
+    else if (kind === 'scan') { var d = o.d || .7, w0 = el.offsetWidth, bw = Math.max(40, w0 * .34);
+      var bar = actor(el, 'left:0;top:8%;height:84%;width:' + bw + 'px;z-index:5;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,0),' + (o.color || 'rgba(255,255,255,.42)') + ',rgba(255,255,255,0))');
+      PK.fx(bar, function(t){ if (t < at || t > at + d) return { o: 0 }; var k = SM(P(t, at, at + d)); return { tx: k * (w0 - bw), o: Math.sin(Math.PI * k) }; }); }
+    else if (kind === 'pop') { var dp = o.d || .4, amp = o.amp || .12; PK.fx(el, function(t){ var p = P(t, at, at + dp); return p > 0 && p < 1 ? { s: 1 + amp * Math.sin(Math.PI * p) * (1 - .3 * p) } : null; }); CUES.push({ t: +at.toFixed(3), kind: 'pop', id: idOf(el) }); }
+    else if (kind === 'nudge') { var dn = o.d || .5; PK.fx(el, function(t){ var p = P(t, at, at + dn); return p > 0 && p < 1 ? { rz: (o.deg || 5) * Math.sin(6 * Math.PI * p) * (1 - p), origin: '50% 50%' } : null; }); }
+    else if (kind === 'blink') { var until = o.until || at + 1.2, cx = o.x == null ? 6 : o.x, ch = el.offsetHeight * .64;
+      var car = actor(el, 'left:' + cx + 'px;top:' + (el.offsetHeight * .18).toFixed(1) + 'px;width:3px;height:' + ch.toFixed(1) + 'px;border-radius:2px;z-index:6;background:' + (o.color || '#2a1744'));
+      PK.fx(car, function(t){ if (t < at || t > until) return { o: 0 }; return { o: ((t - at) % .9) < .5 ? 1 : 0 }; }); r.t1 = until; }
+    else if (kind === 'emit') { var host2 = el.parentElement, b2 = boxIn(el, host2), n = o.n || 5, de = o.d || 1, col = o.color || '#5fd6ad';
+      for (var i = 0; i < n; i++) (function(i){ var a = (i / Math.max(1, n - 1) - .5) * 1.6, h = hash(i * 3.3 + at), sz = o.kind === 'file' ? [16, 20] : [9, 9], t0 = at + i * .07;
+        var pc = actor(host2, 'left:' + (b2.x + b2.w / 2 - sz[0] / 2).toFixed(1) + 'px;top:' + (b2.y + b2.h * .25).toFixed(1) + 'px;width:' + sz[0] + 'px;height:' + sz[1] + 'px;z-index:55;border-radius:' + (o.kind === 'file' ? '3px 6px 3px 3px' : '50%') + ';background:' + (o.kind === 'spark' ? 'none' : o.kind === 'file' ? '#efd9ab' : col));
+        if (o.kind === 'spark') pc.innerHTML = '<i style="position:absolute;inset:0;background:' + col + ';clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)"></i>';
+        PK.fx(pc, function(t){ if (t < t0 || t > t0 + de) return { o: 0 }; var k = P(t, t0, t0 + de), q = OUT3(k); return { tx: Math.sin(a) * (70 + 40 * h) * q, ty: -(60 + 50 * h) * q - Math.cos(a) * 10 * q, rz: 90 * a * q, s: 1 - .3 * k, o: cl(k / .1) * (1 - SM(P(k, .55, 1))) }; }); })(i);
+      r.t1 = at + de + .07 * n; }
+    else WARN.push('act kind "' + kind + '" is unknown (tap, scan, pop, nudge, blink, emit)');
+    ACTS.push({ kind: kind, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), id: idOf(el) }); return r; }
+
+  // PB.relay(steps, o): acts in a chain where the next starts before the last ends (o.overlap of its length, default 0.35), from o.from; with o.until the
+  // chain repeats (o.loop true) until then. Steps: [{ kind, el, ...act options }]. "Before one fades out, another one plays" (Ref 42).
+  function relay(steps, o){ o = o || {}; var t = o.from || 0, ov = o.overlap == null ? .35 : o.overlap, out = [], i = 0, guard = 0;
+    while (steps.length && guard++ < 60) { var st = steps[i % steps.length], len = st.d || ACTLEN[st.kind] || .5, lead = st.kind === 'tap' ? .45 : 0;
+      if (o.until != null && t + len > o.until + 1e-6) break; out.push(act(st.kind, t + lead, Object.assign({}, st))); t += len * (1 - ov) + (st.gap || 0); i++;
+      if (i >= steps.length && !o.loop) break; }
+    return out; }
+
   function problems(){ return WARN.slice(); }
   function merge(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), g0 = d && d.get; if (g0 && g0.__pb) return;
     var g = function(){ return (g0 ? g0.call(window) : PK.problems()).concat(problems()); }; g.__pb = 1; if (g0 && g0.__pl) g.__pl = 1; if (g0 && g0.__pa) g.__pa = 1;
@@ -160,5 +243,5 @@ var PB = (function(){
     var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
-  return { world: world, forward: forward, clear: clear, plan: plan, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+  return { world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
 })();

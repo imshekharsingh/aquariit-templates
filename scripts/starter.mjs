@@ -78,6 +78,12 @@ const mark = (src, anchor, note, file) => {
 };
 const gold = { name: { tech: 'showreel-tech-ai-memory', tech3d: 'showreel-tech-gold3d-sample', web: 'showreel-46-tabwiggle', c3: 'showreel-c3-grey-text' }[ch] };   // = scripts/qa/gold.json
 const TODO = 'CHANGE: ';
+// Motion style rotation (client, 13 Dec 2026: each reel should feel new, never one formula; design/kit-styles.json, design/gold.md "Acts, relays and styles"):
+// pick the style used least recently (never used first), record it, and name it in the scene's beats line. PB.reset clears the style, so the scene calls PB.style() in anchors() after PK.reset.
+const styleFile = join(root, 'design/kit-styles.json');
+const STY = (() => { const k = JSON.parse(readFileSync(styleFile, 'utf8')); const last = (s) => { const u = k.used.filter((r) => r.style === s); return u.length ? u[u.length - 1].date + '#' + k.used.lastIndexOf(u[u.length - 1]) : ''; };
+  const pick = [...k.rotation].sort((a, b) => (last(a) > last(b) ? 1 : last(a) < last(b) ? -1 : 0))[0]; return { k, pick }; })();
+const LOOKS = LOOK.replace("PB.install();", `PB.install();   // STYLE (rotation, design/kit-styles.json): this reel's motion style is '${STY.pick}': call PB.style('${STY.pick}') in anchors() right after PK.reset, then PB.world, PB.plan and the supporting cast (PB.act / PB.relay: at least 2 objects acting in every hold; MOTION M7)\n`);
 
 if (ch === 'tech') {
   const F = 'techkit/scenes/ai-memory-r4.html'; let h = rd(F);
@@ -99,7 +105,7 @@ if (ch === 'tech') {
 `, F);
   // the clean look: the scene's own motion-blur shutter from 1/50 s (0.6 frame at 30 fps) to 0.1 frame; the premium kit in the main script
   if (!h.includes('SHUT = 1 / 50')) { console.error('starter: SHUT = 1 / 50 not found in ' + F); process.exit(1); }
-  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH + ALIVE + LOOK);
+  h = h.replace('SHUT = 1 / 50', 'SHUT = 0.1 / 30').replace(/\n<script>\n/, '\n<script>' + PREMIUM + FINISH + ALIVE + LOOKS);
   h = mark(h, 'window.render(0);\n})();', '', F).replace('window.render(0);\n})();', 'window.render(0);\n' + FCALL('tech', { rim: [], soften: [] }, true) + '})();');   // tech draws on a canvas: the grade only
   put(`techkit/scenes/${slug}.html`, h); inline(`techkit/scenes/${slug}.html`);
   const t = JSON.parse(rd('techreel/topics/ai-memory.json')), r4 = JSON.parse(rd('techreel/previews/ai-memory-r4.json'));
@@ -162,7 +168,7 @@ if (ch === 'web') {
 `, F);
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${TODO}hook</title>`);
   { const ends = ['/*kitmotion:end*/', '/*kitsfx:end*/', '/*kithook:end*/'].map((m) => [m, h.indexOf(m)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]);   // the premium kit after the last kit block
-    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + ALIVE + LOOK + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
+    if (!ends.length) { console.error('starter: no kit block in ' + F); process.exit(1); } const at = ends[0][1] + ends[0][0].length; h = h.slice(0, at) + PREMIUM + FINISH + ALIVE + LOOKS + FCALL('web', { rim: '#ph', soften: '#vp [id]' }) + h.slice(at); }
   put(`scripts/explainer/${slug}.html`, h); inline(`scripts/explainer/${slug}.html`);
   const c = JSON.parse(rd('scripts/explainer/tabwiggle.json'));
   const keep = ['dur', 'fps', 'blur', 'shutter', 'grain', 'vignette', 'cover', 'palette', 'voice', 'qa', 'caption', 'keywords', 'hashtags', 'sources'];
@@ -207,4 +213,7 @@ if (ch === 'c3') {
 { const name = ch === 'tech' || ch === 'tech3d' ? `showreel-tech-${slug}` : ch === 'c3' ? `showreel-c3-${slug}` : `showreel-NN-${slug}`;
   put(cardPath(ch === 'tech3d' ? 'tech' : ch, name), cardTemplate(ch === 'tech3d' ? 'tech' : ch, name));
   if (ch === 'web') console.log(`  (web: rename ${cardPath(ch, name)} with the reel's Nº once it has one)`); }
+{ const name = ch === 'tech' || ch === 'tech3d' ? `showreel-tech-${slug}` : ch === 'c3' ? `showreel-c3-${slug}` : `showreel-NN-${slug}`;
+  STY.k.used.push({ reel: name, style: STY.pick, date: new Date().toISOString().slice(0, 10) }); writeFileSync(styleFile, JSON.stringify(STY.k, null, 1) + '\n');
+  console.log(`  motion style: ${STY.pick} (least recently used; recorded in design/kit-styles.json)`); }
 console.log(`starter: ${ch} ${slug} from gold ${gold.name}. Fill every "CHANGE:" (grep -n CHANGE: on the new files), delete "_starter", then the captions.json entry and review file.`);

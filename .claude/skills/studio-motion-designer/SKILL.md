@@ -90,11 +90,17 @@ Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this 
 ## ShotCraft recipes (11 Dec 2026; scripts/kit/shotcraft.js `SC`, credit scripts/kit/NOTICE-shotcraft.md)
 When a beat needs weight, rhythm or an arrival cue, start from a recipe, then show the before/after on your own draft: `SC.deal`/`SC.cues` (a rhythm that speeds up, not even gaps), `SC.rowEmbed` (rows lay flat, accent seam), `SC.downgrade` (strike, then the new value springs once), `SC.anticipate` + `SC.press` (breath before and weight after a big move), `SC.fan`, `SC.fill`, `SC.pop` (small parts only), `SC.floatDrop`, `SC.lockup` (end card), `SC.plunge` (into the next), `SC.spot`. Proven so far: deal, rowEmbed, downgrade (review/kit/shotcraft/). One big recipe per reel (plunge, deal): the calm rules (CALM-1..8) still apply.
 
+## Cast, relays and style (13 Dec 2026; design/gold.md "Acts, relays and styles")
+- `PB.style('<x>')` right after PK.reset: the style the starter picked (design/kit-styles.json). It sets springs, deal direction, world drift and act tempo.
+- After PB.plan, walk every hold of 1.2 s+ and ask what a person's eye would do there; give it a `PB.relay` of `PB.act` steps the voice names (tap the button it says, scan the line it reads, pop the value that changed, nudge, blink a caret, emit on the payoff). Two to three objects act at once; the next starts before the last ends. Never the same relay recipe as the last reel.
+- Labels in chips, buttons and code lines: PL.type centres one-line faces; a chip on a code line sits on that line. TEXT FIT and MOTION M7 run in every draft report; fix any finding before the draft.
+
 ## Faults booked to this stage
 FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast", "jumps", "pops", "sits still"; a payoff that draws late
 (10 Dec tech tick, render 2); a caption that appears as a block.
 
 ## Changelog
+- v9 13 Dec 2026: cast (PB.act / PB.relay), style rotation (PB.style) and text fit, from the client's "before one fades out, another one plays around ... look newer every time" and "position of all the texts" on 74-download.
 - v8 13 Dec 2026: living world (PB.world, hero forward and settle, MOTION M6 SPARSE), from the client's "design it as a world where many things are moving" on 74-download.
 - v7 13 Dec 2026: beat planner (PB) and the MOTION check, from the client's "I expect our kit to make those calls" on 74-download draft #2.
 - v6 12 Dec 2026: build from the card's Kit block (PL pieces + the ShotCraft recipe picked at the direction stage); kit fixes (ground, rings, shadow, travel {x,y}) merged.
