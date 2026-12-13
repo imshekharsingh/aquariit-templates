@@ -53,4 +53,4 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 16. Continuity: PASS: AUTO FLOW: continuity 88% (median step 1.4, 5 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-0.9 s
 18. Element sound (web): PASS: AUTO ELEMENT SOUND: 181 of 183 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue)
-PREFLIGHT-ALL: PASS bf91be99 (showreel-75-reducemotion, 49 s)
+PREFLIGHT-ALL: PASS 571433fc (showreel-75-reducemotion, 45 s)

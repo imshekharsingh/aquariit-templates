@@ -2254,8 +2254,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, n.getAttribute('data-pl') === 'world' ? 'tree' : 'self', n.getAttribute('data-pl') === 'world' ? 'the living world drifts under the bed' : 'an act actor: its act carries the cue'); });
     window.HOLDS = [[DUR - 2.7, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.bec2, 'the page swings, the setting is ignored'], [A.bec2, A.bec3, 'one media query'], [A.bec3, DUR, 'the same page, calm']],
-      steps: [[0, 7.4], [7.4, DUR]],
-      moves: [[0, A.bec2 - .1, 'the swinging page (the problem, one run)'], [A.ct0, A.chip + .4, 'the query arrives and lands'], [A.bec3 + .4, A.into, 'the calm fade-ins (one run)']] };
+      steps: [[0, 4.2], [4.2, 7.7], [7.7, 12.45], [12.45, DUR, 'loop']],
+      moves: [[.2, 2.3, 'the hook swing burst'], [A.swing - .6, A.swing + 1.1, 'the keeps-swinging burst'], [A.ct0, A.chip + .1, 'the query arrives and lands'], [A.bec3 + .85, A.into, 'the same page fades in calmly (one run)']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
