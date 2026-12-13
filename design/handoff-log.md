@@ -3904,3 +3904,9 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Client: "Still don't get the feel of Ref 42", then "I expect our kit to make those calls"; chose "Kit first, then reel, ~$16-20".
 - New: scripts/kit/beats.js (PB.plan: deal / become / travel / into / hold; plan rules; cues), inlined by kit-inline.mjs, loaded by starter.mjs. scripts/qa/motion-grammar.mjs (MOTION M1-M5, any scene) in scripts/draft.mjs (WARN only) with motion.json for pack-check --motion; pack ref-42 T9-T13; scripts/qa/beats-kit-test.mjs in npm run check. Docs: gold.md "Beat planner", direction.md `Kit PB:`, art-director v5, motion-designer v7, open-items row 52 (review 20 Dec), review/kit/beats-2026-12-13.md.
 - Next: rebuild showreel-74-download on PB (draft #3).
+
+## 13 Dec 2026 - 74-download v3 on the beat planner (project thread)
+- Rebuilt scripts/explainer/74-download.html on PB.plan: five sets joined by become / travel / into (direction card v3, "Kit PB:" line). Local PREFLIGHT-ALL PASS c88ac324, MOTION PASS.
+- Kit fixes: beats.js header held its own markers (a second kit-inline broke a scene); become hand-over 0.15 s (OQA POP), inner parts at 30 %; travel reward 'pop'. motion-grammar: double exposure needs a solid object that stays through the fade; nested flights count once; reward window -0.25 s. Draft #2 still flags on all five.
+- Next: draft #3 (draft.yml), then the client's Good / Not yet.
+

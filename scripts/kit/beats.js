@@ -12,13 +12,13 @@
 //   PB.plan(beats, o)    beats: [{ kind, at, word, ... }] in time order (o: { dur, endCard })
 //     { kind: 'deal',   at, els, from: {x, y} px at 1080 (default a short rise from 160 px below, inside the frame), ring: true }
 //     { kind: 'become', at, from: elA, to: elB, inner: [parts of B] (default its children), select: 0.4 (s of breath before; 0.3-0.6), d: 0.42 }
-//     { kind: 'travel', at | land, el, from: el | {x, y}, slot: el, reward: 'burst' | 'ring' | 'none', d: 0.34 }
+//     { kind: 'travel', at | land, el, from: el | {x, y}, slot: el, reward: 'burst' | 'ring' | 'pop' (a slot inside text) | 'none', d: 0.34 }
 //     { kind: 'into',   at, out: [els], in: [els] }
 //     { kind: 'hold',   at, until }      (a planned calm; checked for length only)
 //   PB.cues()            landing / contact times for the sound designer: [{ t, kind, id }] (place the cue 0.06 s before: pack ref-42 S2)
 //   PB.timeline()        the planned beats with their real t0 / t1 (for the direction card's beat table)
 //   PB.problems()        plan rules (also merged into window.PK_PROBLEMS by PB.install())
-// Own file and markers (/*beats:begin*/ ... /*beats:end*/), so scenes built before it never change.
+// Own file and its own markers in the scene (beats:begin / beats:end), so scenes built before it never change.
 var PB = (function(){
   var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
   var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
@@ -38,23 +38,25 @@ var PB = (function(){
     return { t0: r.t0, t1: r.t1 }; }
 
   // become: the old object breathes (selection, 0.3-0.6 s before), then on `at` the new object takes over ITS box, fully solid, and springs into its own;
-  // the old one is hidden on that frame (the new one covers it exactly, so no frame shows two half-objects). Inner parts of the new one arrive inside it.
+  // the old one is hidden on that frame (the new one is solid within 0.15 s on the old box, so no frame shows two half-objects in two places). Inner parts of the new one arrive inside it.
   function become(b){ var A = b.from, B = b.to, at = b.at, sel = b.select == null ? .4 : b.select, d = b.d == null ? .42 : b.d;
     if (sel < .3 || sel > .6) WARN.push('become ' + idOf(B) + ' at ' + at.toFixed(2) + ' s: selection ' + sel + ' s before the change (0.3-0.6 s, Ref 42 L10)');
     var ra = rect(A), rb = rect(B), u = unit(B), dx = (ra.x + ra.w / 2 - (rb.x + rb.w / 2)) * u, dy = (ra.y + ra.h / 2 - (rb.y + rb.h / 2)) * u, sx = ra.w / Math.max(1, rb.w), sy = ra.h / Math.max(1, rb.h);
     var spr = { damping: b.damping == null ? 16 : b.damping, stiffness: b.stiffness == null ? 160 : b.stiffness }, ez = PK.ease ? PK.ease(.4, 0, .2, 1) : OUT3;
     PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at) return { o: 0 }; var k = ez(P(t, at - sel, at - sel + .2)); return { s: 1 + .025 * k, bri: 1 + .08 * k }; });   // the lift that marks it
     PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > d + .6) return null; var k = SC.spring(u2, spr);
-      return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: 1 }; });
+      return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // a 0.15 s hand-over on the old box (OQA POP: never 80 % of a change in 2 frames)
     var inner = b.inner === false ? [] : list(b.inner || B.children), st = .067;
-    inner.forEach(function(e, i){ var t0 = at + d * .55 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .22)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
+    inner.forEach(function(e, i){ var t0 = at + d * .3 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .22)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
     PL.arrive(B, at + d * .8, { id: idOf(B) }); CUES.push({ t: +at.toFixed(3), kind: 'become', id: idOf(B) });
-    return { t0: at - sel, t1: at + d + (inner.length ? .55 * d + inner.length * st : 0) }; }
+    return { t0: at - sel, t1: at + d + (inner.length ? .3 * d + inner.length * st : 0) }; }
 
   // travel: a visible arc (PL.travel: ease-in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, path clear of text) that stays inside the frame, then a reward
   function travel(b){ var d = b.d == null ? .34 : b.d, land = b.land != null ? b.land : b.at + d, r = PL.travel(b.el, { from: b.from, land: land, d: d, id: b.id });
     var rw = b.reward || 'ring', tgt = b.slot || b.el;
-    if (rw === 'burst') PL.burst(tgt, land, { id: idOf(tgt) }); else if (rw === 'ring') PL.arrive(tgt, land, { id: idOf(tgt) }); else WARN.push('travel ' + idOf(b.el) + ' lands at ' + land.toFixed(2) + ' s with no reward (Ref 42 L11/L19: a burst or a ring on every landing)');
+    if (rw === 'burst') PL.burst(tgt, land, { id: idOf(tgt) }); else if (rw === 'ring') PL.arrive(tgt, land, { id: idOf(tgt) });
+    else if (rw === 'pop') PK.fx(b.el, function(t){ var u2 = t - land; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the landed part pops 8 % (no rays or ring: for a slot inside text)
+    else WARN.push('travel ' + idOf(b.el) + ' lands at ' + land.toFixed(2) + ' s with no reward (Ref 42 L11/L19: a burst or a ring on every landing)');
     if (b.slot) SC.press(b.slot, land);
     var a = rect(b.el), f = document.documentElement, W = f.clientWidth, H = f.clientHeight, src = b.from && b.from.nodeType ? rect(b.from) : b.from ? { x: b.from.x, y: b.from.y, w: 0, h: 0 } : null;
     if (src && (src.x < -2 || src.y < -2 || src.x + src.w > W + 2 || src.y + src.h > H + 2)) WARN.push('travel ' + idOf(b.el) + ' at ' + (land - d).toFixed(2) + ' s starts outside the frame (the whole flight is seen)');

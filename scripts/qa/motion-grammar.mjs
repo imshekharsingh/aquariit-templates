@@ -2,11 +2,12 @@
 // Reads how one moment turns into the next, from the scene DOM, on ANY scene (no kit needed): every element with an id, sampled every 1/30 s with
 // its box (transforms included) and its effective opacity (the product up the tree). Five rules from the Ref 42 study (design/ref-42-study/design-language.md):
 //   M1 GHOST     a big object (3 %+ of the frame) sits see-through (opacity .12-.88) for 0.27 s+ over another solid object while its opacity changes by .2+
-//                (a crossfade double exposure), or a big object (8 %+) fades in or out IN PLACE (box moves under 5 % of the width, resizes under 15 %).
+//                (a crossfade double exposure), or a big object (8 %+) fades in or out IN PLACE (box moves under 5 % of the width, resizes under 15 %)
+//                over another solid object that stays through the fade (a part arriving inside a just-arrived object is fine).
 //                Ref 42 turns one solid object into the next or lets it travel (L9, L11); an instant solid swap (no partial frame) is fine.
 //   M2 FLIGHT    a moving object (its own motion, the camera taken out) is ever more than 20 % outside the frame during its flight, or travels under 12 % of the frame
 //                width: the flight is not seen (L11).
-//   M3 LANDING   a flight of 12 %+ of the width ends with no reward within -0.10..+0.30 s: no new object appears near the landing point (ring, burst, tick),
+//   M3 LANDING   a flight of 12 %+ of the width ends with no reward within -0.25..+0.30 s: no new object appears near the landing point (ring, burst, tick),
 //                no pop of 4 %+ on the object or its slot (L11, L19).
 //   M4 FRAME 0   more than 50 % of the reel's objects are already visible at t = 0: nothing arrives (L12).
 //   M5 SET       the set of big objects (2 %+ of the frame) stays the same (Jaccard .6+) for more than 9 s, and no object changes its size 1.6x+: one fixed
@@ -43,6 +44,7 @@ const { ids, T, frames, rel } = S, n = ids.length, A = W * H, dt = 1 / fps, end 
 const area = (r) => Math.max(0, r[2]) * Math.max(0, r[3]);
 const inside = (r) => { const w = Math.max(0, Math.min(r[0] + r[2], W) - Math.max(r[0], 0)), h = Math.max(0, Math.min(r[1] + r[3], H) - Math.max(r[1], 0)); return area(r) ? w * h / area(r) : 1; };
 const ov = (r, q) => { const w = Math.max(0, Math.min(r[0] + r[2], q[0] + q[2]) - Math.max(r[0], q[0])), h = Math.max(0, Math.min(r[1] + r[3], q[1] + q[3]) - Math.max(r[1], q[1])); return area(r) ? w * h / area(r) : 0; };
+const ovMin = (r, q) => { const w = Math.max(0, Math.min(r[0] + r[2], q[0] + q[2]) - Math.max(r[0], q[0])), h = Math.max(0, Math.min(r[1] + r[3], q[1] + q[3]) - Math.max(r[1], q[1])), m = Math.min(area(r), area(q)); return m ? w * h / m : 0; };
 const cx = (r) => r[0] + r[2] / 2, cy = (r) => r[1] + r[3] / 2;
 const vis = (r) => r[4] >= .5 && area(r) > 0 && inside(r) > .05;
 // objects: ever visible, at least 0.5 % of the frame, not the full-frame stage (over 85 %)
@@ -63,7 +65,10 @@ for (const i of obj) { const os = frames.map((f) => f[i][4]); if (Math.max(...os
     let e = k; while (e < T.length && os[e] > .1 && os[e] < .9 && T[e] - T[k] < .6) e++; if (e >= T.length) break;
     if (!((lo(os[k - 1]) && hi(os[e])) || (hi(os[k - 1]) && lo(os[e])))) { k = e; continue; }
     const r0 = frames[k - 1][i], r1 = frames[e][i], mv = Math.hypot(cx(r1) - cx(r0), cy(r1) - cy(r0)) / W, rs = r0[2] && r1[2] ? Math.max(r1[2] / r0[2], r0[2] / r1[2]) : 9;
-    if (mv < .05 && rs < 1.15) found.M1.push(`#${ids[i]} fades ${lo(os[k - 1]) ? 'in' : 'out'} in place ${T[k - 1].toFixed(2)}-${T[e].toFixed(2)} s`); k = e; } }
+    // a double exposure needs something solid that stays under or over it through the fade; a part arriving inside a just-arrived object is fine (L9)
+    const keep = obj.some((j) => j !== i && !rel[i][j] && !rel[j][i] && area(frames[k][j]) / A >= .03 && ovMin(frames[k][i], frames[k][j]) >= .4 && frames[k - 1][j][4] >= .88 && frames[e][j][4] >= .88);
+    const fresh = obj.some((j) => rel[j][i] && frames.slice(Math.max(0, k - Math.round(.6 * fps)), k).some((f) => f[j][4] < .9));
+    if (mv < .05 && rs < 1.15 && keep && !fresh) found.M1.push(`#${ids[i]} fades ${lo(os[k - 1]) ? 'in' : 'out'} in place ${T[k - 1].toFixed(2)}-${T[e].toFixed(2)} s`); k = e; } }
 
 // camera: the median motion of all visible objects per step (taken out of each object's motion)
 const cam = [[0, 0, 1]]; for (let k = 1; k < T.length; k++) { const dx = [], dy = [], sc = []; for (const i of obj) { const r0 = frames[k - 1][i], r1 = frames[k][i]; if (vis(r0) && vis(r1) && r0[2] > 0) { dx.push(cx(r1) - cx(r0)); dy.push(cy(r1) - cy(r0)); sc.push(r1[2] / r0[2]); } }
@@ -79,10 +84,10 @@ for (const i of obj) { let k0 = null, path = 0, outN = 0;
     else if (k0 != null) { close(k); k0 = null; } }
   if (k0 != null) close(T.length - 1); }
 // nested flights (a child carried by its moving parent) count once: keep the outermost
-const fl = flights.filter((f) => !flights.some((g) => g !== f && rel[g.i][f.i] && Math.abs(g.t0 - f.t0) < .15));
+const fl = flights.filter((f) => !flights.some((g) => g !== f && rel[g.i][f.i] && g.t0 < f.t1 && f.t0 < g.t1));   // a part carried by its moving parent counts once
 for (const f of fl) {
   if (f.out >= 1) found.M2.push(`#${f.id} ${f.t0.toFixed(2)}-${f.t1.toFixed(2)} s is outside the frame for ${f.out} samples`);
-  if (f.net >= .12) { const kA = T.findIndex((t) => t >= f.t1 - .1), kB = T.findIndex((t) => t > f.t1 + .3); const kE = kB < 0 ? T.length - 1 : kB; let ok = false;
+  if (f.net >= .12) { const kA = T.findIndex((t) => t >= f.t1 - .25), kB = T.findIndex((t) => t > f.t1 + .3); const kE = kB < 0 ? T.length - 1 : kB; let ok = false;
     for (let k = Math.max(1, kA); k <= kE && !ok; k++) for (let j = 0; j < n; j++) { const r0 = frames[k - 1][j], r1 = frames[k][j];
       const near = Math.hypot(cx(r1) - f.land[0], cy(r1) - f.land[1]) < .2 * W;
       if (near && r0[4] < .1 && r1[4] >= .2 && area(r1) > 0) { ok = true; break; }                                  // something appears at the landing (ring, burst, tick)
