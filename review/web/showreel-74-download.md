@@ -56,7 +56,7 @@ CLIENT NOTES: 0 of 0 hold (draft #1)
 10. Facts: PASS: MDN <a> download (read 13 Dec 2026); same-origin limit and prompts in the caption
 11. Post data: PASS: captions.json showreel-74-download, channel web, postOn 2026-12-16 (placeholder), postAt 14:00, hidden true
 12. Review file: PASS: this file, reel card at the top
-13. After the render: n/a: no render before the client's Good and post date
+13. After the render: PASS: render #1 (run 49087382630, 18.5 s, 1080x1920, v1 checks passed): SOUND GATE: ok -13.9 LUFS, true peak -1.7 dBTP; SOUND DETAIL 10 element sounds, density ok; pacing 2.60 w/s, 0 of 5 sentences flagged; every word heard (download 0.56 once). Same config and scene fingerprint as draft #8 (5d21c77d), which the critic confirmed READY; the contact sheet cannot be downloaded in the session.
 14. Cuts: PASS: AUTO FLOW: cuts 0; FLOW cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none; FLOW dead runs none (window.HOLDS = the end card)
 16. Continuity: PASS: AUTO FLOW: continuity 100% (median step 1.1, 6 declared transitions) (v2); FLOW continuity about 78 %
@@ -333,3 +333,6 @@ Scored on the three formal Not yet notes only (CLIENT D1-D3, the gate's unit), f
 - CLIENT D2 (Ref 42 motion: one object becomes the next, solid hand-overs, a world that keeps moving): PASS. 1.1-1.4 s the viewer grows out of the solid button; 3.5 s the viewer hands over to the code card and parks top right; 7.5-9.3 s the "download" chip travels into the code; 12.7-13.0 s the code card goes into the button set; 14.5 s the tray becomes the save card. The world pieces drift in every frame. Polish only: the button's wings either side of the new viewer at 1.3 s.
 - CLIENT D3 (clean journey: arrives, does its job, leaves cleanly; relevant to expectations): PASS. No see-through exits or double exposure at the joins (12.7-13.0 s into reads as one card swallowing the set); each object leaves by moving or becoming, none fades out in place; every object is the topic's own (invoice, viewer, HTML link, Downloads tray, save). Clarity nit, not journey: the lone ">" on the empty slot line at 4.5-8.9 s.
 CLIENT NOTES: 3 of 3 hold (draft #8)
+
+## RENDER (13 Dec 2026)
+Render #1 run 49087382630: v1 checks passed. Unhidden for today, postOn 2026-12-13 18:00 IST (client 13:56 IST: "this draft 8 will be posted later today"); the client taps Post now in the app.

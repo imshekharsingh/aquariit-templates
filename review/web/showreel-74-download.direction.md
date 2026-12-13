@@ -1,5 +1,5 @@
 # Direction card: showreel-74-download v3 (rebuilt on the beat planner after the client's "still don't get the feel of Ref 42" on draft #2; web; placeholder postOn 2026-12-16, hidden true)
-GO: client 13 Dec 09:36 IST in the project thread ("Kit first, then reel, ~$16-20"). Look unchanged from the approved style frame (review/web/showreel-74-download.style.png); the MOTION is new (review/kit/beats-2026-12-13.md).
+GO: owner, 2026-12-13 (client 13 Dec 09:36 IST in the project thread) ("Kit first, then reel, ~$16-20"). Look unchanged from the approved style frame (review/web/showreel-74-download.style.png); the MOTION is new (review/kit/beats-2026-12-13.md).
 Pack: ref-42
 Layers (design/workflow.md "Three layers"): core C1-C16 scored by the grader; pack ref-42 targets below (report-only until Mon 21 Dec); the client's Good / Not yet is the label (design/studio/label-ledger.md).
 

@@ -1,5 +1,5 @@
 # Direction card: showreel-75-reducemotion (web; post Mon 14 Dec 14:00 IST, client 13 Dec 13:56 IST)
-GO: client 13 Dec 13:41 IST in the project thread ("create one more reel with bit of improvements ... equally good or better") and 13:56 IST ("the other reel that we are making will go out tomorrow").
+GO: owner, 2026-12-13 (client 13 Dec 13:41 IST in the project thread ("create one more reel with bit of improvements ... equally good or better") and 13:56 IST ("the other reel that we are making will go out tomorrow")).
 Pack: ref-42
 
 1. Hook: frame 0 already holds the shop page landing (dealt from -0.3 s) and "Why" rising; the three tiles swing together in a first burst to 1.8 s, the headline ends on coral "dizzy?" | Why: the problem is on screen before the question ends
