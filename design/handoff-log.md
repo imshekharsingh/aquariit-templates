@@ -3912,3 +3912,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 13 Dec 2026 - 74-download draft #3 in the app (project thread)
 - Draft run 49067506846: DRAFT: PASS c88ac324 (24 pass, 0 fail, 4 warn), MOTION PASS, pack T9-T13 meet. Review DRAFT #3, label ledger rows (#2 DISAGREE on motion, #3 waiting), open-items 51.
+
+## 13 Dec 2026 - web full reel anchor-flip PAUSED (handoff session, owner chat session_01YGjqKLTNUhbY28UNdDQEpt)
+- Built scene to 19.2 s, drafts #2-#4 in the app (#4 DRAFT: PASS 9f3f85c4), real cost $26.04 of $34. design/status-web-reel.md lists the known open items. No render. Shared tooling changed once with approval: scripts/showreel/seek.mjs (two animation frames after window.seek, #3625).
+- Lesson: the owner chat's real-cost reading (get_session of a session shows its cost only while idle) ran 15-20 % above the builder's estimate each time; plan stage budgets against the owner's reading, and run the pace pins check (every heard pause at most 1.2 s, one payoff up to 1.6 s) on the first draft by hand before dispatch.
