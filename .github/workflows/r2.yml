@@ -10,13 +10,14 @@ name: R2
 #   promote: make a kept render the reel the app plays (src, dst, backup inputs; scripts/r2.sh promote): the old dst is backed up first
 #   cover: a designed cover for a reel (dst = the reel's name; recipe = its "cover" in captions.json, or the cover input as JSON;
 #          scripts/cover.mjs, scripts/r2.sh cover): the automatic cover is kept once as c/study/<name>-cover-auto.jpg
+#   grade: post the studio grade of a draft to the app (src = draft n, dst = reel name, cover = the draft-grade.mjs arguments after the n, e.g. --score 20/30 --gut 7/10 --verdict "..." --weak "a|b"); sessions cannot reach the app (13 Dec 2026)
 #   faststart: reels in the app whose full MP4 has its moov atom after mdat get it moved first (-c copy, no re-encode)
 on:
   workflow_dispatch:
     inputs:
       action:
         type: choice
-        options: [check, copy, move, site, faststart, promote, cover, ear]
+        options: [check, copy, move, site, faststart, promote, cover, ear, grade]
         default: check
       src:
         description: promote only, name without .mp4 (e.g. study/showreel-x-r3-preview); ear only, the R2 key of the MP4 (e.g. drafts/showreel-x-d2.mp4)
@@ -109,6 +110,19 @@ jobs:
           python3 scripts/qa/ear.py in.mp4 --label "$n" --out ear --no-clips
           echo '--- ear.json'; cat "ear/$n-ear.json"
           if [ -n "$E_REEL" ]; then node scripts/qa/pack-check.mjs "${E_REEL%%/*}" "${E_REEL#*/}" --ear "ear/$n-ear.json"; fi
+      - name: Grade
+        # the studio grade of a draft, shown under its video in the app and kept after posting (client 13 Dec 2026: "add the grade in the app so we know we are making progress")
+        if: inputs.action == 'grade'
+        timeout-minutes: 5
+        env:
+          STAGE_KEY: ${{ secrets.STAGE_KEY }}
+          G_N: ${{ inputs.src }}
+          G_REEL: ${{ inputs.dst }}
+          G_ARGS: ${{ inputs.cover }}
+        run: |
+          case "$G_N" in [0-9]|[0-9][0-9]) ;; *) echo "::error::src must be the draft number"; exit 1;; esac
+          printf '%s' "$G_ARGS" > g.args
+          node -e 'const fs=require("fs"),{spawnSync}=require("child_process");const a=fs.readFileSync("g.args","utf8").match(/"[^"]*"|\S+/g)||[];const r=spawnSync(process.execPath,["scripts/draft-grade.mjs",process.env.G_REEL,process.env.G_N,...a.map(x=>x.replace(/^"|"$/g,""))],{stdio:"inherit"});process.exit(r.status??1)'
       - name: Faststart
         if: inputs.action == 'faststart'
         env:
