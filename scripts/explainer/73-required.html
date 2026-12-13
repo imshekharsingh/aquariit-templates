@@ -1738,7 +1738,7 @@ var SC = (function(){
   function deal(els, at, o){ o = o || {}; els = list(els); var n = els.length, ts = o.times || cues(n, at, o), fly = (o.fly == null ? 8 : o.fly) * F, set = (o.settle == null ? 4 : o.settle) * F, prs = (o.press == null ? 2 : o.press) * F,
       lift = px(o.lift == null ? 110 : o.lift), peak = o.peak == null ? 1.06 : o.peak, e1 = bez(.3, 0, .2, 1), e2 = bez(.3, 0, .25, 1.15), from = o.from || { x: 0, y: 900 };
     els.forEach(function(el, i){ var a = ts[i], b = a + fly, c = b + set, dx = px(from.x || 0), dy = px(from.y || 0);
-      PK.fx(el, function(t){ if (t < a) return { o: 0 }; var k1 = e1(P(t, a, b)), k2 = e2(P(t, b, c)), p = t < b ? k1 : 1, back = t < b ? 1 - k1 : t < c ? 1 - k2 : 0;   // path 1 -> 0 (flight), then the overshoot 0 -> -x -> 0
+      PK.fx(el, function(t){ if (t < a) return { o: 0 }; var k1 = e1(P(t, a, b)), k2 = e2(P(t, b, c)), p = t < b ? k1 : 1, back = t < b ? 1 - k1 : t < c ? -.06 * Math.sin(Math.PI * P(t, b, c)) : 0;   // path 1 -> 0 (flight), then the overshoot 0 -> -6 % -> 0 (fixed 13 Dec 2026: it was 1 - k2, which replayed the flight from the start: a jump back mid-landing, the draft FLICKER on 74-download)
         var arc = Math.sin(Math.PI * P(t, a, b)) * lift * (t < b ? 1 : 0), pr = P(t, c, c + prs), sc = (t < b ? mix(.9, peak, Math.sin(Math.PI * P(t, a, b) * .5)) : mix(peak, 1, k2)) * (t >= c ? mix(.996, 1, pr) : 1);
         return { tx: dx * back, ty: dy * back - arc, s: sc, o: 1 }; });
       note('deal', a, fly + set + prs, true); });

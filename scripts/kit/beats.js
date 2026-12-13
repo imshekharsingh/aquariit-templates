@@ -10,8 +10,8 @@
 //   a form change (become or into) at least once per 9 s (Ref 42: 9 in 80 s)                                                  L9 / pack ref-42 T5
 // Needs PK (premium.js), PL (look.js) and SC (shotcraft.js) before it. Every frame stays a pure function of t (no random, no Date.now).
 //   PB.plan(beats, o)    beats: [{ kind, at, word, ... }] in time order (o: { dur, endCard })
-//     { kind: 'deal',   at, els, from: {x, y} px at 1080 (default a short rise from 160 px below, inside the frame), ring: true }
-//     { kind: 'become', at, from: elA, to: elB, inner: [parts of B] (default its children), select: 0.4 (s of breath before; 0.3-0.6), d: 0.42 }
+//     { kind: 'deal',   at, els, from: {x, y} px at 1080 (default a short rise from 80 px below, in reading order), ring: true }
+//     { kind: 'become', at, from: elA, to: elB, inner: [parts of B] (default its children), leave: [the old set's other objects], select: 0.4 (0.3-0.6), d: 0.42 }
 //     { kind: 'travel', at | land, el, from: el | {x, y}, slot: el, reward: 'burst' | 'ring' | 'pop' (a slot inside text) | 'none', d: 0.34 }
 //     { kind: 'into',   at, out: [els], in: [els] }
 //     { kind: 'hold',   at, until }      (a planned calm; checked for length only)
@@ -32,24 +32,28 @@ var PB = (function(){
   function reset(){ BEATS = []; CUES = []; WARN = []; }
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
-  function deal(b){ var els = list(b.els), r = SC.deal(els, b.at, { from: b.from || { x: 0, y: 160 }, lift: b.lift == null ? 60 : b.lift, g0: b.g0, g1: b.g1 }), fly = 8 * F;
+  // deal: in reading order (top to bottom, then left to right) unless b.order === false; a short rise (80 px at 1080) so a part never crosses the next one's place
+  function deal(b){ var els = list(b.els); if (b.order !== false) els = els.map(function(e){ return { e: e, r: rect(e) }; }).sort(function(p, q){ return Math.abs(p.r.y - q.r.y) > 8 ? p.r.y - q.r.y : p.r.x - q.r.x; }).map(function(x){ return x.e; }); var r = SC.deal(els, b.at, { from: b.from || { x: 0, y: 80 }, lift: b.lift == null ? 40 : b.lift, g0: b.g0, g1: b.g1 }), fly = 8 * F;
+    els.forEach(function(e, i){ var a0 = r.times[i]; PK.fx(e, function(t){ return t >= a0 && t < a0 + .12 ? { o: (t - a0) / .12 } : null; }); });   // eased in over 0.12 s (OQA POP: never 80 % of a change in 2 frames)
     els.forEach(function(e, i){ var land = r.times[i] + fly; if (b.ring !== false) PL.arrive(e, land, { id: idOf(e) }); CUES.push({ t: +land.toFixed(3), kind: 'deal', id: idOf(e) }); });
     if (els.length > 1) { var g = (r.times[1] - r.times[0]) * 1000; if (g < 33 - .5 || g > 133.5) WARN.push('deal at ' + b.at.toFixed(2) + ' s: first stagger ' + g.toFixed(0) + ' ms (33-133 ms, pack ref-42 T4)'); }
     return { t0: r.t0, t1: r.t1 }; }
 
   // become: the old object breathes (selection, 0.3-0.6 s before), then on `at` the new object takes over ITS box, fully solid, and springs into its own;
-  // the old one is hidden on that frame (the new one is solid within 0.15 s on the old box, so no frame shows two half-objects in two places). Inner parts of the new one arrive inside it.
+  // the old one is hidden on that frame (the new one is solid within 0.15 s on the old box, and the old one stays under it until then: no frame shows the ground through either); no ring: the change itself is the reward. Inner parts of the new one arrive inside it.
   function become(b){ var A = b.from, B = b.to, at = b.at, sel = b.select == null ? .4 : b.select, d = b.d == null ? .42 : b.d;
     if (sel < .3 || sel > .6) WARN.push('become ' + idOf(B) + ' at ' + at.toFixed(2) + ' s: selection ' + sel + ' s before the change (0.3-0.6 s, Ref 42 L10)');
     var ra = rect(A), rb = rect(B), u = unit(B), dx = (ra.x + ra.w / 2 - (rb.x + rb.w / 2)) * u, dy = (ra.y + ra.h / 2 - (rb.y + rb.h / 2)) * u, sx = ra.w / Math.max(1, rb.w), sy = ra.h / Math.max(1, rb.h);
     var spr = { damping: b.damping == null ? 16 : b.damping, stiffness: b.stiffness == null ? 160 : b.stiffness }, ez = PK.ease ? PK.ease(.4, 0, .2, 1) : OUT3;
-    PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at) return { o: 0 }; var k = ez(P(t, at - sel, at - sel + .2)); return { s: 1 + .025 * k, bri: 1 + .08 * k }; });   // the lift that marks it
-    PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > d + .6) return null; var k = SC.spring(u2, spr);
+    PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at + .15) return { o: 0 }; var k = ez(P(t, at - sel, at - sel + .2)); return { s: 1 + .025 * k, bri: 1 + .08 * k }; });   // the lift that marks it
+    PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > d + .75) return null; var k = SC.spring(Math.max(0, u2 - .15), spr);   // it holds the old box until it is solid, then springs
       return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // a 0.15 s hand-over on the old box (OQA POP: never 80 % of a change in 2 frames)
     var inner = b.inner === false ? [] : list(b.inner || B.children), st = .067;
-    inner.forEach(function(e, i){ var t0 = at + d * .3 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .22)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
-    PL.arrive(B, at + d * .8, { id: idOf(B) }); CUES.push({ t: +at.toFixed(3), kind: 'become', id: idOf(B) });
-    return { t0: at - sel, t1: at + d + (inner.length ? .3 * d + inner.length * st : 0) }; }
+    inner.forEach(function(e, i){ var t0 = at + .1 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
+    // the old object's companions LEAVE (never vanish on one frame): up 24 px, 0.97x, gone in 0.28 s from the change (Ref 42 L14: exits make room)
+    list(b.leave).forEach(function(e, i){ var t0 = at - .05 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .28); if (k >= 1) return { o: 0 }; var q = k * k; return { ty: -24 * q, s: 1 - .03 * q, o: 1 - q }; }); });
+    CUES.push({ t: +at.toFixed(3), kind: 'become', id: idOf(B) });
+    return { t0: at - sel, t1: at + .15 + d + inner.length * st }; }
 
   // travel: a visible arc (PL.travel: ease-in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, path clear of text) that stays inside the frame, then a reward
   function travel(b){ var d = b.d == null ? .34 : b.d, land = b.land != null ? b.land : b.at + d, r = PL.travel(b.el, { from: b.from, land: land, d: d, id: b.id });
@@ -64,7 +68,8 @@ var PB = (function(){
     CUES.push({ t: +land.toFixed(3), kind: 'travel', id: idOf(b.el) });
     return { t0: land - d, t1: land + .13, land: land }; }
 
-  function into(b){ var r = PL.into(b.out, b['in'], b.at, { d: b.d }); CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
+  // into: the old set leaves first (up and out, PL.into), the new one arrives once the old is past half-way, so no frame shows two half-sets in one place
+  function into(b){ var d = b.d == null ? .38 : b.d; PL.into(b.out, null, b.at, { d: d }); var r = PL.into(null, b['in'], b.at + d * .6 + .067 * Math.max(0, list(b.out).length - 1), { d: d });   /* after the last staggered exit */ r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
 
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
