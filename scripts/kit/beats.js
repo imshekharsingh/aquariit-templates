@@ -54,7 +54,8 @@ var PB = (function(){
     // size that fits A). A stays solid behind B the whole time, so nothing is seen through; A goes once B has covered it.
     var partsA = parts(A).filter(function(e){ if (list(b.leave).indexOf(e) >= 0) return false; var r = rect(e), iw = Math.max(0, Math.min(r.x + r.w, ra.x + ra.w) - Math.max(r.x, ra.x)), ih = Math.max(0, Math.min(r.y + r.h, ra.y + ra.h) - Math.max(r.y, ra.y)); return iw * ih < .92 * ra.w * ra.h; });   /* a child that IS the body (covers 92 %+ of the box, counting only the part inside it: a button's face) stays (round 4) */
     partsA.forEach(function(e){ PK.fx(e, function(t){ if (t < at - .08) return null; return { o: 1 - OUT3(P(t, at - .08, at + .02)) }; }); });   /* empty for 2 frames at most */
-    var s0 = Math.max(.2, Math.min(sx, sy)), mx = -dx / u * unit(A), my = -dy / u * unit(A), ex = 1 / sx, ey = 1 / sy, kAt = function(t){ return SC.spring(Math.max(0, t - at), spr); };
+    var s0 = Math.max(.2, Math.min(sx, sy, .7)),   /* round 5: when the old object is bigger both ways the newborn still grows from 70 % (from 100 % it popped in one frame, OQA POP) */
+        mx = -dx / u * unit(A), my = -dy / u * unit(A), ex = 1 / sx, ey = 1 / sy, kAt = function(t){ return SC.spring(Math.max(0, t - at), spr); };
     var done = .6; for (var w = 0; w < 3; w += .01) if (SC.spring(w, spr) >= .97) { done = w; break; }
     var inside = .2; for (var w2 = 0; w2 < 3; w2 += .01) if (SC.spring(w2, spr) >= .85) { inside = w2; break; }   /* the old shape fades only once it is (nearly) inside the new box: no see-through rim (round 4) */
     PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at + inside + .15) return { o: 0 }; var k0 = ez(P(t, at - sel, at - sel + .2)), lift = { s: 1 + .025 * k0, bri: 1 + .08 * k0 };
@@ -188,20 +189,35 @@ var PB = (function(){
   var sty = function(){ return STYLE || STYLES.crisp; };
 
   // PB.act(kind, at, o): one small supporting move on a prop (o.el), so a hold is never one thing moving alone. Kinds (o.d sets the length where it has one):
-  //   tap    a dark pointer with a light rim glides in on an arc (its tip lands at o.fx, o.fy of the target: default its lower right, clear of the label) (from o.from = {x, y} px offset, default from lower right), presses the target at `at` (target dips 5 %), drifts off
+  //   tap    a fingertip (default; o.size 46 px) settles on o.fx, o.fy of the target (default its lower right, clear of the label), presses at `at` and a ripple opens (o.ring colours it and adds the arrival ring); o.look 'arrow' = the old dark pointer gliding in from o.from
   //   scan   a soft highlight sweeps across a line of text or a card (left to right, o.d 0.7 s; o.color)
   //   pop    the target swells 12 % and settles (o.d 0.4 s): "look here"
   //   nudge  a small wiggle (5 deg, 3 swings in o.d 0.5 s): "this one is wrong" / "try me"
   //   blink  a text caret blinks at o.x px inside the target until o.until (a slot waiting to be filled)
-  //   emit   o.n (5) small pieces (o.kind: 'dot' | 'file' | 'spark') rise and fan out of the target and fade (o.d 1.0 s): something was produced or saved
+  //   emit   o.n (5) pieces (o.kind: 'spark' default | 'dot' | 'file') burst all round o.fx, o.fy of the target (uneven size and reach, o.reach 80 px) and fade (o.d 1.0 s); o.fan = an arc angle instead (rise and fan out)
+  //   scroll content inside a window moves by o.dy (-40 px) over o.d 1.1 s and settles (o.back: returns): a page being read
+  //   glow   a halo (o.color) swells round the target and fades over o.d 0.8 s: "look here", bigger than a pop on a phone
   // Returns { t0, t1 }. Every act is a pure function of t, drawn with kit actors ([data-pl=actor]) inside the target's own parent, so the camera carries them.
   var ACTS = [];
   function actor(parent, css){ var d = document.createElement('div'); d.setAttribute('data-pl', 'actor'); d.style.cssText = 'position:absolute;pointer-events:none;' + css; parent.appendChild(d); return d; }
   function boxIn(el, host){ var a = el.getBoundingClientRect(), b = host.getBoundingClientRect(), u = unit(host); return { x: (a.left - b.left) * u, y: (a.top - b.top) * u, w: a.width * u, h: a.height * u }; }
-  var ACTLEN = { tap: .95, scan: .7, pop: .4, nudge: .5, blink: 1.2, emit: 1.0 };
+  var ACTLEN = { tap: .95, scan: .7, pop: .4, nudge: .5, blink: 1.2, emit: 1.0, scroll: 1.1, glow: .8 };
   function act(kind, at, o){ need(); o = o || {}; var el = o.el, r = { kind: kind, t0: at, t1: at + (o.d || ACTLEN[kind] || .5) };
     if (!el) { WARN.push('act ' + kind + ' at ' + at.toFixed(2) + ' s: no target (o.el)'); return r; }
     if (kind === 'tap') { var host = o.host || el.parentElement, b = boxIn(el, host), tx = b.x + b.w * (o.fx == null ? .8 : o.fx), ty = b.y + b.h * (o.fy == null ? .72 : o.fy), fr = o.from || { x: 110, y: 150 }, t0 = at - .45, t1 = at + .5;
+      if (o.look !== 'arrow') {   // round 5 (13 Dec): a phone reel is touched, not clicked: a fingertip settles on the point, presses, and a ripple opens (a desktop arrow read cheap)
+        var fz = o.size || 46, col0 = o.color || '#f4f1ff', ft = actor(host, 'left:' + (tx - fz / 2).toFixed(1) + 'px;top:' + (ty - fz / 2).toFixed(1) + 'px;width:' + fz + 'px;height:' + fz + 'px;z-index:60');
+        ft.innerHTML = '<i style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.75),rgba(255,255,255,.32) 55%,rgba(255,255,255,.12));box-shadow:0 0 0 2px rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.35)"></i>';
+        var rp = actor(host, 'left:' + (tx - fz / 2).toFixed(1) + 'px;top:' + (ty - fz / 2).toFixed(1) + 'px;width:' + fz + 'px;height:' + fz + 'px;z-index:59');
+        rp.innerHTML = '<i style="position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px ' + (o.ring && o.ring !== true ? o.ring : col0) + '"></i>';
+        var tA = at - .3, tB = at + .45;
+        PK.fx(ft, function(t){ if (t < tA || t > tB) return { o: 0 }; var k = OUT3(P(t, tA, at)), pr = P(t, at, at + .14), lv = P(t, at + .16, tB);
+          return { s: (1.7 - .7 * k) * (1 - .18 * Math.sin(Math.PI * pr)) * (1 + .25 * lv), o: k * .95 * (1 - SM(lv)), tx: fr.x * .25 * (1 - k), ty: fr.y * .25 * (1 - k) }; });
+        PK.fx(rp, function(t){ var k = P(t, at + .04, at + .6); return k <= 0 || k >= 1 ? { o: 0 } : { s: 1 + 2.2 * OUT3(k), o: .9 * (1 - k) }; });
+        if (o.press !== false) PK.fx(el, function(t){ var p = P(t, at - .02, at + .22); return p > 0 && p < 1 ? { s: 1 - .05 * Math.sin(Math.PI * p) } : null; });
+        if (o.ring) PL.arrive(el, at + .02, { id: idOf(el) + '-tap' + at.toFixed(1), color: o.ring === true ? undefined : o.ring });
+        r.t0 = tA; r.t1 = at + .6; CUES.push({ t: +at.toFixed(3), kind: 'tap', id: idOf(el) }); }
+      else {
       var c = actor(host, 'left:0;top:0;width:28px;height:40px;z-index:60;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))');   // the shape lives in a child: PK.fx owns the actor's clip
       var arrow = 'clip-path:polygon(0 0,100% 64%,58% 66%,78% 100%,62% 100%,42% 70%,0 92%)';   // a DARK pointer with a light rim: a white one reads as a blob (OQA BULK) and covers labels
       c.innerHTML = '<i style="position:absolute;left:0;top:0;width:100%;height:100%;background:' + (o.color || '#f4f1ff') + ';' + arrow + '"></i><i style="position:absolute;left:2.4px;top:4.6px;width:82%;height:80%;background:#1a1426;' + arrow + '"></i>';
@@ -209,7 +225,7 @@ var PB = (function(){
         return { tx: tx + fr.x * (1 - k) + 30 * lv, ty: ty + fr.y * (1 - k) + arc * (fr.x ? 1 : 0) + 36 * lv * lv, s: 1 - .16 * Math.sin(Math.PI * pr), o: cl((t - t0) / .12) * (1 - SM(lv)) }; });
       if (o.press !== false) PK.fx(el, function(t){ var p = P(t, at - .02, at + .22); return p > 0 && p < 1 ? { s: 1 - .05 * Math.sin(Math.PI * p) } : null; });
       if (o.ring) PL.arrive(el, at + .02, { id: idOf(el) + '-tap' + at.toFixed(1), color: o.ring === true ? undefined : o.ring });
-      r.t0 = t0; r.t1 = t1; CUES.push({ t: +at.toFixed(3), kind: 'tap', id: idOf(el) }); }
+      r.t0 = t0; r.t1 = t1; CUES.push({ t: +at.toFixed(3), kind: 'tap', id: idOf(el) }); } }
     else if (kind === 'scan') { var d = o.d || .7, w0 = el.offsetWidth, bw = Math.max(40, w0 * .34);
       var bar = actor(el, 'left:0;top:8%;height:84%;width:' + bw + 'px;z-index:5;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,0),' + (o.color || 'rgba(255,255,255,.42)') + ',rgba(255,255,255,0))');
       PK.fx(bar, function(t){ if (t < at || t > at + d) return { o: 0 }; var k = SM(P(t, at, at + d)); return { tx: k * (w0 - bw), o: Math.sin(Math.PI * k) }; }); }
@@ -219,12 +235,20 @@ var PB = (function(){
       var car = actor(el, 'left:' + cx + 'px;top:' + (el.offsetHeight * .18).toFixed(1) + 'px;width:3px;height:' + ch.toFixed(1) + 'px;border-radius:2px;z-index:6;background:' + (o.color || '#2a1744'));
       PK.fx(car, function(t){ if (t < at || t > until) return { o: 0 }; return { o: ((t - at) % .9) < .5 ? 1 : 0 }; }); r.t1 = until; }
     else if (kind === 'emit') { var host2 = el.parentElement, b2 = boxIn(el, host2), n = o.n || 5, de = o.d || 1, col = o.color || '#5fd6ad';
-      for (var i = 0; i < n; i++) (function(i){ var a = (i / Math.max(1, n - 1) - .5) * 1.6, h = hash(i * 3.3 + at), sz = o.kind === 'file' ? [16, 20] : [9, 9], t0 = at + i * .07;
-        var pc = actor(host2, 'left:' + (b2.x + b2.w / 2 - sz[0] / 2).toFixed(1) + 'px;top:' + (b2.y + b2.h * .25).toFixed(1) + 'px;width:' + sz[0] + 'px;height:' + sz[1] + 'px;z-index:55;border-radius:' + (o.kind === 'file' ? '3px 6px 3px 3px' : '50%') + ';background:' + (o.kind === 'spark' ? 'none' : o.kind === 'file' ? '#efd9ab' : col));
-        if (o.kind === 'spark') pc.innerHTML = '<i style="position:absolute;inset:0;background:' + col + ';clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)"></i>';
-        PK.fx(pc, function(t){ if (t < t0 || t > t0 + de) return { o: 0 }; var k = P(t, t0, t0 + de), q = OUT3(k); return { tx: Math.sin(a) * (70 + 40 * h) * q, ty: -(60 + 50 * h) * q - Math.cos(a) * 10 * q, rz: 90 * a * q, s: 1 - .3 * k, o: cl(k / .1) * (1 - SM(P(k, .55, 1))) }; }); })(i);
+      var ek = o.kind || 'spark', ox = b2.x + b2.w * (o.fx == null ? .5 : o.fx), oy = b2.y + b2.h * (o.fy == null ? .25 : o.fy), burst = o.fan == null;   // round 5: a burst all round the contact point with uneven sizes and reach (equal dots on an arc read as a loading spinner)
+      for (var i = 0; i < n; i++) (function(i){ var h = hash(i * 3.3 + at), a = burst ? (i / n) * 2 * Math.PI + (h - .5) * .9 : (i / Math.max(1, n - 1) - .5) * o.fan, z = ek === 'file' ? 1 : .7 + .9 * hash(i * 7.1 + at), sz = ek === 'file' ? [16, 20] : [Math.round(14 * z), Math.round(14 * z)], t0 = at + (burst ? .02 * i : i * .07);
+        var pc = actor(host2, 'left:' + (ox - sz[0] / 2).toFixed(1) + 'px;top:' + (oy - sz[1] / 2).toFixed(1) + 'px;width:' + sz[0] + 'px;height:' + sz[1] + 'px;z-index:55;border-radius:' + (ek === 'file' ? '3px 6px 3px 3px' : '50%') + ';background:' + (ek === 'spark' ? 'none' : ek === 'file' ? '#efd9ab' : col));
+        if (ek === 'spark') pc.innerHTML = '<i style="position:absolute;inset:0;background:' + col + ';clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)"></i>';
+        PK.fx(pc, function(t){ if (t < t0 || t > t0 + de) return { o: 0 }; var k = P(t, t0, t0 + de), q = OUT3(k), reach = (o.reach || 80) * (.6 + .7 * h);
+          if (burst) return { tx: Math.cos(a) * reach * q, ty: Math.sin(a) * reach * q + 18 * k * k, rz: 140 * (h - .5) * q, s: 1 - .5 * k, o: cl(k / .08) * (1 - SM(P(k, .5, 1))) };
+          return { tx: Math.sin(a) * (70 + 40 * h) * q, ty: -(60 + 50 * h) * q - Math.cos(a) * 10 * q, rz: 90 * a * q, s: 1 - .3 * k, o: cl(k / .1) * (1 - SM(P(k, .55, 1))) }; }); })(i);
       r.t1 = at + de + .07 * n; }
-    else WARN.push('act kind "' + kind + '" is unknown (tap, scan, pop, nudge, blink, emit)');
+    else if (kind === 'scroll') { var dsr = o.d || 1.1, dy = o.dy == null ? -40 : o.dy;   // content inside a window scrolls by dy and settles (o.back: it returns)
+      PK.fx(el, function(t){ var k = P(t, at, at + dsr); if (k <= 0) return null; var e = o.back ? Math.sin(Math.PI * SM(k)) : OUT3(k); return { ty: dy * e }; }); }
+    else if (kind === 'glow') { var dg = o.d || .8, gcol = o.color || '#8cf0cb', gb = boxIn(el, el.parentElement), gr = getComputedStyle(el).borderRadius;   // a halo swells round the object and fades: "look here"
+      var halo = actor(el.parentElement, 'left:' + gb.x.toFixed(1) + 'px;top:' + gb.y.toFixed(1) + 'px;width:' + gb.w.toFixed(1) + 'px;height:' + gb.h.toFixed(1) + 'px;z-index:4;border-radius:' + gr + ';box-shadow:0 0 0 3px ' + gcol + ',0 0 18px 3px ' + gcol);   /* a wide halo on a big card read as a flash (OQA CALM) */
+      PK.fx(halo, function(t){ var k = P(t, at, at + dg); return k <= 0 || k >= 1 ? { o: 0 } : { s: 1 + .05 * OUT3(k), o: .8 * Math.sin(Math.PI * k) }; }); }
+    else WARN.push('act kind "' + kind + '" is unknown (tap, scan, pop, nudge, blink, emit, scroll, glow)');
     ACTS.push({ kind: kind, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), id: idOf(el) }); return r; }
 
   // PB.relay(steps, o): acts in a chain where the next starts before the last ends (o.overlap of its length, default 0.35), from o.from; with o.until the
