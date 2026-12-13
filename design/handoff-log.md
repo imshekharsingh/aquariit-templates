@@ -3929,3 +3929,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 13 Dec 2026 - two review rounds on 74-download v3.2/v3.3 (project thread)
 - Client asked for review rounds so the kit and workflow learn. Round 1 (critic): 5/5/6 of 10, 16 fixes. Fixed in the kit (become/into hand-overs, world clearance, caption key colour), scene (sizes, coral "opens", chip slot) and workflow (MOTION double exposure, story coverage). Round 2: 6/5/6, not ready; must-fix: become blank box, into see-through, ground ring banding, square outline on the mint button, text measured after set scale. Draft #5 run 49073140887 passed (v3.2). Next round waits for the client's go on cost.
+
+## 13 Dec 2026 - review rounds 3-5 on 74-download (project thread)
+- Client: "Go for a few more rounds" (11:50 IST, cap ~$20 stated by us) and "the world can be a bit more playful" (11:52). Critic rounds 3 and 4 (6/5/7, 6/6/7): fixed become (even grow inside the old shape, solid births, body child kept), into (collapse behind a solid newborn), world play and brightness, ground bullseye, rim square outline, on-screen text sizes, MOTION layer order. Open polish: code card on 2-3 lines, hero change every 1.2 s in holds, visible forward step, button dealt first. Draft #6 from claude/kit-review-round3.
