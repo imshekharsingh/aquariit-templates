@@ -2328,11 +2328,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   strip('strip1', 7, 180, 176, STEP, 'ph'); strip('strip2', 7, 180, 176, STEP, 'ph'); strip('bstrip', 5, 120, 100, MSTEP, 'mp'); dots('dots1'); dots('dots2');
   // POS1(t): the broken carousel: one fast flick throws it from photo 1 to 7 (the hook), a second flick throws it back (on "flies"); a fling with a short overshoot
   function fling(t, t0, a, b){ var d = .95, k = P(t, t0, t0 + d); if (k <= 0) return a; var e = 1 - Math.pow(1 - k, 3.2), o = Math.sin(Math.PI * P(t, t0 + d * .62, t0 + d + .25)) * .12 * (b > a ? 1 : -1); return a + (b - a) * e + o; }
-  function pos1(t){ return t < A.fly ? fling(t, A.f1, 0, 6) : fling(t, A.fly, 6, 0); }
+  function pos1(t){ return t < A.fly ? fling(t, A.f1, 0, 6) + .2 * Math.sin(Math.PI * P(t, A.f1 + 1.6, A.f1 + 2.5)) + .12 * Math.sin(Math.PI * P(t, A.f1 + 3.3, A.f1 + 4.0)) : fling(t, A.fly, 6, 0); }   // between flicks the thumb pushes on and the strip bounces at its end (still stuck on 7)
   function skipped(t){ var p = pos1(t); return t < A.f1 ? 0 : t < A.fly ? Math.max(0, Math.min(5, Math.floor(p + .5) - 1 + (p > 5.5 ? 0 : 0))) : Math.max(0, Math.min(5, Math.floor(6 - p + .5) - 1)); }
   // POS2(t): the fixed carousel steps exactly one photo per flick (glide spring: a 3 % overshoot, settled in .5 s)
   function pos2(t){ var p = 0; for (var k = 0; k < A.steps.length; k++){ var q = P(t, A.steps[k], A.steps[k] + .42); if (q > 0) p += 1 - Math.pow(1 - q, 3) + .06 * Math.sin(Math.PI * Math.min(1, q * 1.4)) * (1 - q); } return p; }
-  function posM(t){ var p = 0, t0 = A.into + .6; if (t < t0) return 0; var n = Math.floor((t - t0) / 1.2), r = (t - t0) - n * 1.2, q = P(r, 0, .45); p = Math.min(n, 3) + (n < 3 ? 1 - Math.pow(1 - q, 3) : 0); return p; }
+  function posM(t){ var p = 0, t0 = A.into + .6; if (t < t0) return 0; var n = Math.floor((t - t0) / .9), r = (t - t0) - n * .9, q = P(r, 0, .45), sq = function(m){ var k = m % 8; return k <= 4 ? k : 8 - k; }; p = sq(n) + (sq(n + 1) - sq(n)) * (1 - Math.pow(1 - q, 3)); return p; }   // the save card's strip keeps stepping one photo at a time, there and back, to the last frame
   function text(t){ var c = $('cnt'); if (!c || !A.steps) return; var s = String(skipped(t)); if (c.textContent !== s) c.textContent = s; var b = $('bign'); if (b && b.textContent !== s) b.textContent = s;
     var n2 = String(Math.min(7, Math.round(pos2(t)) + 1)), b2 = $('bign2'); if (b2 && b2.textContent !== n2) b2.textContent = n2; }
   if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
@@ -2351,9 +2351,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
     // this reel's motion palette: GLIDE (design/kit-styles.json rotation; 74 crisp, 75 bouncy). Its sideways deal and drift follow the carousel's own direction
-    PB.style('glide');
+    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2 });   // edge light kept, softer: the draw-in already spends the CALM budget
     // the living world: little photo windows, price chips and dots drifting sideways on the glide; quiet over the headline band
-    PB.world(st, { kinds: ['win', 'chip', 'dot', 'win', 'file', 'dot'], cols: 5, rows: 7, scale: 1.25, quiet: [[.13, .27]], speed: [.8, 1.2, 1.7], alpha: [.22, .3, .36], seed: 76, colors: { surface: '#3a1a2a', line: '#552a3e', paper: '#5a3446', accent: '#1f5a4c' } });
+    PB.world(st, { kinds: ['win', 'chip', 'dot', 'win', 'file', 'dot'], cols: 5, rows: 7, scale: 1.25, quiet: [[.13, .27]], speed: [.7, 1, 1.4], alpha: [.18, .24, .3], seed: 76, colors: { surface: '#3a1a2a', line: '#552a3e', paper: '#5a3446', accent: '#1f5a4c' } });
     // a coral pool while the flick skips, a mint pool from the fix on
     var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,120,105' : '130,60,44', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.08 * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
@@ -2408,11 +2408,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [].forEach.call($('dots1').children, function(d){ d.style.background = '#ff9f7a'; }); [].forEach.call($('dots2').children, function(d){ d.style.background = MINT; });
     [$('e1'), $('e2'), $('e3')].forEach(function(d, i){ d.style.background = MINT; PK.fx(d, function(t){ var on = Math.max(0, 1 - Math.abs(Math.min(2, posM(t)) - i) * 1.6); return { s: 1 + .35 * on, o: .4 + .6 * on }; }); });
     // the photo under the centre lifts a little as it lands (the reaction where the flick ends)
-    [].forEach.call($('strip1').children, function(p, i){ PK.fx(p, function(t){ var on = Math.max(0, 1 - Math.abs(pos1(t) - i) * 1.2), still = 1 - Math.min(1, Math.abs(pos1(t + .05) - pos1(t)) * 8); return { s: 1 + .04 * on * still }; }); });
     [].forEach.call($('strip2').children, function(p, i){ PK.fx(p, function(t){ var on = Math.max(0, 1 - Math.abs(pos2(t) - i) * 1.2); return { s: 1 + .05 * on }; }); });
     var swipe = function(el, t0, d, x0, x1, y){ PK.fx(el, function(t){ var k = P(t, t0, t0 + d), o = Math.sin(Math.PI * Math.min(1, P(t, t0 - .12, t0 + d + .15))); return { tx: mixv(x0, x1, E.out3(k)), ty: y, o: .95 * o }; }); };
     var fing = $('fing'), fing2 = $('fing2');
-    PK.fx(fing, function(t){ var g = function(t0, a, b){ var k = P(t, t0 - .1, t0 + .3), o = Math.sin(Math.PI * P(t, t0 - .25, t0 + .45)); return o > 0 ? { tx: mixv(a, b, E.out3(k)), ty: 168, o: .9 * o } : null; }; return g(A.f1, 360, 110) || g(A.fly, 110, 360) || { o: 0 }; });
+    PK.fx(fing, function(t){ var g = function(t0, a, b){ var k = P(t, t0 - .1, t0 + .3), o = Math.sin(Math.PI * P(t, t0 - .25, t0 + .45)); return o > 0 ? { tx: mixv(a, b, E.out3(k)), ty: 168, o: .9 * o } : null; }; return g(A.f1, 360, 110) || g(A.f1 + 1.75, 280, 220) || g(A.f1 + 3.45, 270, 220) || g(A.fly, 110, 360) || { o: 0 }; });
     PK.fx(fing2, function(t){ for (var k = 0; k < A.steps.length; k++){ var t0 = A.steps[k], q = P(t, t0 - .1, t0 + .2), o = Math.sin(Math.PI * P(t, t0 - .25, t0 + .35)); if (o > 0) return { tx: mixv(330, 220, E.out3(q)), ty: 168, o: .9 * o }; } return { o: 0 }; });
     // ===== THE EMPTY TOP BAND (client 13 Dec 21:34 IST: "elements jump forward, play their part, step aside, settle down") =====
     // the giant count lives in the band the headline leaves: drawn in once the headline has gone, it JUMPS forward as the second flick counts again
@@ -2423,12 +2422,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PB.draw(big, A.big0, { body: false }); PK.fx(big, function(t){ if (t < A.big0) return { o: 0 }; var k = P(t, A.bec2 - .45, A.bec2 - .15); return k > 0 ? { o: 1 - k, s: 1 - .1 * k } : null; });
     PB.spot(big, A.fly - .05, A.fly + 1.05, { s: 1.08, dy: 8 });
     PB.draw(big2, A.big2, { body: false }); PK.fx(big2, function(t){ if (t < A.big2) return { o: 0 }; var k = P(t, A.into - .25, A.into + .05); return k > 0 ? { o: 1 - k, s: 1 - .1 * k } : null; });
-    A.steps.forEach(function(sk){ PB.spot(big2, sk + .35, sk + .75, { s: 1.06, dy: 6 }); });
-    PB.act('glow', A.f1 + .9, { el: page, color: 'rgba(255,138,92,.6)', d: .9 });
+    if (A.steps[1]) PB.spot(big2, A.steps[1] + .35, A.steps[1] + .8, { s: 1.08, dy: 6 });   // the giant number jumps forward once, on "next"
+    
     PB.act('emit', A.f1 + 1.7, { el: $('cnt'), n: 6, fx: .5, fy: .5, reach: 60, color: ALERT });   // quiet stretches get a second actor (76 critic round 1, item 9): the counter sparks as it hits 5, the card nudges
 
     PB.act('nudge', A.chip + 1.2, { el: $('rm'), deg: 10, d: .6 });
-    PB.act('pop', A.f1 + 2.1, { el: $('cnt'), amp: .14 }); PB.act('scan', A.f1 + 2.6, { el: $('vp1'), color: 'rgba(255,190,170,.5)', d: .7 }); PB.act('glow', A.f1 + 3.3, { el: tog, color: 'rgba(255,138,92,.55)', d: .8 });   // between the two flicks the damage is re-read: the counter pops, a light runs over the strip, the counter card glows
+    PB.act('pop', A.f1 + 2.1, { el: $('cnt'), amp: .14 }); PB.act('scan', A.f1 + 2.6, { el: $('vp1'), color: 'rgba(255,190,170,.5)', d: .7 });    // between the two flicks the damage is re-read: the counter pops, a light runs over the strip, the counter card glows
     PK.fx($('cnt'), function(t){ var s = 0, k; for (k = 1; k <= 5; k++){ var tk = A.f1 + .1 + k * .11; s = Math.max(s, Math.sin(Math.PI * P(t, tk, tk + .16))); } return { s: 1 + .12 * s }; });
     PB.act('nudge', A.fly + 1.3, { el: tog, deg: 4 });
     // code: the slot waits, the line asks to go in; the SKIPPED 5 chip waits beside it and answers as the line lands
@@ -2444,9 +2443,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.steps.forEach(function(s, k){ PB.act('pop', s + .45, { el: $('cnt2'), amp: .1 }); });
     PK.fx($('tgs2'), function(t){ var k = E.out3(P(t, A.tog2 + .4, A.tog2 + .7)); return { o: k, tx: -8 * (1 - k) }; });
     if (A.steps[1]) PB.act('emit', A.steps[1] + .45, { el: $('vp2'), n: 6, fx: .5, fy: .5, reach: 80, color: MINT });
-    PB.act('glow', A.steps[0] + .5, { el: page2, color: 'rgba(140,240,203,.6)', d: .9 });
+    
     // end: the save card's mini strip keeps stepping one photo at a time, its dots step with it, the card glows
-    PB.act('glow', A.into + .9, { el: badge, color: 'rgba(140,240,203,.7)', d: 1 }); 
+     
     PK.fx(tok, function(t){ return t >= A.chip - .34 ? { o: 0 } : null; });   // the dealt line hands over to its travelling copy
     PL.arrive(tog, A.fly + .95, { id: 'skipped', color: ALERT });
     PL.arrive(tok2, A.chip, { id: 'line-in', color: MINT });
@@ -2455,12 +2454,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [badge].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 1.2 * Math.sin(2 * Math.PI * t / 3.4 + i) }; }); });
     PL.rings(badge, { from: A.into + 1.2, to: DUR, id: 'end-halo' });
     PB.draw(badge, A.into + .05, { body: false, span: .8 });
-    PB.relay([{ kind: 'pop', el: $('bvp'), amp: .04 }, { kind: 'glow', el: $('bcode'), color: 'rgba(140,240,203,.7)', d: .8 }], { from: A.into + 2.1, until: DUR - .3, loop: true, overlap: .2 });   // the end hold keeps the fix alive: the strip steps, the code line answers   // the save card's parts draw in one after another as it rises
+    PB.act('glow', A.into + .9, { el: badge, color: 'rgba(140,240,203,.7)', d: 1 }); PB.act('glow', A.f1 + .9, { el: page, color: 'rgba(255,138,92,.6)', d: .9 });
+    PB.relay([{ kind: 'pop', el: $('bvp'), amp: .04 }], { from: A.into + 2.1, until: DUR - .3, loop: true, overlap: .2 });   // the end hold keeps the fix alive: the strip steps, the code line answers   // the save card's parts draw in one after another as it rises
     PK.camera($('world'), { viewport: st });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: 0, d: .01, fast: true, id: 'open-in' });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: .2, d: Math.max(.8, A.ct0 - .6), id: 'creep-out', fast: true });
-    PK.cameraTo({ x: 270, y: 490 }, { z: 1.03, at: A.ct0 - .3, d: .6, hold: Math.max(.2, A.chip + .3 - (A.ct0 + .3)), id: 'push-in' });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: A.bec3 - .3, d: .5, id: 'pull-out', fast: true });
     var step = 0; PB.cues().forEach(function(c){ if (c.kind === 'deal') KM.cue({ t: c.t - .06, k: 'pop', g: .085, p: 1 + (step++ % 4) }); else if (c.kind === 'become') KM.cue({ t: c.t - .06, k: 'blip', g: .075, p: c.t < A.bec3 ? -2 : 3 }); });
     [A.f1, A.fly].forEach(function(f){ KM.cue({ t: f - .02, k: 'blip', g: .062, p: -2 }); for (var k = 1; k <= 5; k++) KM.cue({ t: f + .1 + k * .11, k: 'pop', g: .04, p: -1 + k * .5 }); });
     A.steps.forEach(function(s, k){ KM.cue({ t: s + .4, k: 'pop', g: .07, p: 2 + k }); });

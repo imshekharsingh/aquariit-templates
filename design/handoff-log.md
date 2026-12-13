@@ -3983,3 +3983,4 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 13 Dec 2026 - kit draw-in and spot; 76 rebuilt on it (Web reel auto-build thread)
 - Client Not yet on 76 draft #1: elements alive and drawn from 0 s, empty space used by elements that step forward and back; chose kit first (~$10-14), go 22:04 IST.
 - scripts/kit/beats.js: PB.draw + plan { draw: true } (body wipe + parts in reading order), PB.spot (jump forward / others aside / settle). Rule: design/gold.md "Draw-in and spot". 76 carries kit sound (PS) and the draw-in; giant count in the top band. Local PREFLIGHT-ALL PASS 2ad8fe01.
+- Rebuild draft 49136293748 failed CALM median 3.5 % only; big card glows were the cause (gold.md note). Fixed locally (3.4 / 4.6 %), continuity 89 % via story motion; next draft from claude/76-drawin-calm.
