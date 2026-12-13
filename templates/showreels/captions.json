@@ -5911,8 +5911,8 @@
  },
  "showreel-74-download": {
   "channel": "web",
-  "postOn": "2026-12-16",
-  "postAt": "14:00",
+  "postOn": "2026-12-13",
+  "postAt": "18:00",
   "hidden": true,
   "caption": "Why does Download open the PDF instead? 👆 A plain link to a PDF is just a link, so the browser opens the file in its viewer and your user is stuck there.\n\nThe fix is one attribute: download. Now the browser downloads the file instead of opening it, with no JavaScript.\n\nMDN: download only works for same-origin URLs (and blob: or data: links); for other sites it is ignored and the link opens as usual. Browsers may still ask before saving, depending on settings. You can also give it a name: download=\"invoice-dec.pdf\".\n\nSave this for your next download button.",
   "aiLabel": false,
