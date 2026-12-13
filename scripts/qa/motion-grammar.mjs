@@ -75,6 +75,16 @@ for (const i of obj) { const os = frames.map((f) => f[i][4]); if (Math.max(...os
     const hand = obj.some((j) => j !== i && !rel[i][j] && !rel[j][i] && ovMin(frames[e][i], frames[e][j]) >= .9 && Math.max(area(frames[e][i]), area(frames[e][j])) / Math.max(1, Math.min(area(frames[e][i]), area(frames[e][j]))) < 1.3 && frames.slice(e, e + Math.round(.1 * fps) + 1).some((f) => f[j][4] <= .1));
     if (mv < .05 && rs < 1.15 && keep && !fresh && !hand) found.M1.push(`#${ids[i]} fades ${lo(os[k - 1]) ? 'in' : 'out'} in place ${T[k - 1].toFixed(2)}-${T[e].toFixed(2)} s`); k = e; } }
 
+// M1 double exposure (review round 1 on 74-download v3.2, 13 Dec): two big unrelated objects half-visible in the same place at once (both opacity .15-.85,
+// overlapping 40 %+ of the smaller), or one half-visible over a solid one whose parts still show through it, for 2+ samples: one set seen through another, a see-through hand-over or a ghosted swap, however short
+{ const seen = new Set();
+  for (let a = 0; a < obj.length; a++) for (let b2 = a + 1; b2 < obj.length; b2++) { const i = obj[a], j = obj[b2]; if (rel[i][j] || rel[j][i]) continue; let run = 0, t0 = 0;
+    for (let k = 0; k <= T.length; k++) { const fi = k < T.length && frames[k][i], fj = k < T.length && frames[k][j];
+      const big = fi && area(fi) / A >= .03 && area(fj) / A >= .03 && ovMin(fi, fj) >= .4, half = (f) => f[4] > .15 && f[4] < .85;
+      // the parts (text, icons) of a solid object show through a half-visible one laid over it: a see-through swap (v3.2 at 9.25 s: two code lines and a label at once)
+      const through = (x, y, f, g) => half(f) && g[4] >= .85 && ids.some((_, c) => rel[y][c] && frames[k][c][4] >= .3 && area(frames[k][c]) && ovMin(frames[k][c], f) >= .5);
+      const both = big && ((half(fi) && half(fj)) || through(i, j, fi, fj) || through(j, i, fj, fi));
+      if (both) { if (!run) t0 = T[k]; run++; } else { if (run >= 2 && !seen.has(i + '|' + j)) { seen.add(i + '|' + j); found.M1.push(`#${ids[i]} and #${ids[j]} double exposure ${t0.toFixed(2)}-${T[k - 1].toFixed(2)} s (one solid object at a time: the old one leaves or becomes the next)`); } run = 0; } } } }
 // M1 (13 Dec, client: "a cleaner journey as elements come and go"): a big object (3 %+) that VANISHES on one frame with nothing solid covering it
 for (const i of obj) { const os = frames.map((f) => f[i][4]);
   for (let k = 1; k < T.length; k++) { if (!(os[k - 1] >= .9 && os[k] <= .1)) continue; const r = frames[k - 1][i]; if (area(r) / A < .03 || inside(r) < .3) continue;
@@ -125,17 +135,18 @@ if (held > 9 + 1e-6) found.M5.push(`one set from ${heldAt.toFixed(2)} s for ${he
 // M6 SPARSE (client, 13 Dec: "at times there is not much on the screen, it looks really tiny"): every 0.5 s, the share of the safe area (y 12-82 %) covered by
 // anything visible (objects and world pieces, opacity .1+, not the full-frame stage) on a 27 x 34 grid; under 35 % for 2+ samples in a row (0.5 s+) is a sparse frame. The end card and the first 0.5 s (the opening deal builds the frame) are left out.
 const all2 = ids.map((_, i) => i).filter((i) => S.paints[i]).filter((i) => { let big = 0; for (const f of frames) big = Math.max(big, area(f[i]) / A); return big >= .0008 && big < .85; });
-const sparse = []; let covSum = 0, covN = 0;
+const sparse = []; let covSum = 0, covN = 0, heroSum = 0;   // hero share: the same grid without the world pieces (review round 1: the world must not hide a small hero)
 for (let k = Math.round(.5 * fps); k < T.length; k += Math.round(.5 * fps)) { if (T[k] > end) break; const G = new Uint8Array(27 * 34); let c = 0;
   for (const i of all2) { const r = frames[k][i]; if (r[4] < .1 || !area(r)) continue; const x0 = Math.max(0, Math.floor(r[0] / W * 27)), x1 = Math.min(26, Math.floor((r[0] + r[2]) / W * 27)), y0 = Math.max(0, Math.floor((r[1] / H - .12) / .7 * 34)), y1 = Math.min(33, Math.floor(((r[1] + r[3]) / H - .12) / .7 * 34));
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!G[y * 27 + x]) { G[y * 27 + x] = 1; c++; } }
+  { const H2 = new Uint8Array(27 * 34); let c2 = 0; for (const i of all2) { if (/^world~/.test(ids[i])) continue; const r = frames[k][i]; if (r[4] < .1 || !area(r)) continue; const x0 = Math.max(0, Math.floor(r[0] / W * 27)), x1 = Math.min(26, Math.floor((r[0] + r[2]) / W * 27)), y0 = Math.max(0, Math.floor((r[1] / H - .12) / .7 * 34)), y1 = Math.min(33, Math.floor(((r[1] + r[3]) / H - .12) / .7 * 34)); for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!H2[y * 27 + x]) { H2[y * 27 + x] = 1; c2++; } } heroSum += c2 / H2.length; }
   const share = c / G.length; covSum += share; covN++; if (share < .35) sparse.push(T[k]); }
 // a single sparse sample inside a hand-over (the old set left, the new one landing) is a transition; a frame that STAYS sparse (2+ samples in a row, 0.5 s+) is flagged
 const stay = sparse.filter((t, i) => sparse.some((u) => Math.abs(u - t - .5) < .01 || Math.abs(t - u - .5) < .01));
 if (stay.length) found.M6 = [`${stay.length} of ${covN} moments cover under 35 % of the safe area (first ${stay[0].toFixed(1)} s) for 0.5 s or more: a sparse frame reads tiny; add the living world (PB.world)`]; else found.M6 = [];
 const res = { objects: obj.length, visible_at_0_share: +share0.toFixed(3), arrivals, ghosts: found.M1.length, flights: fl.length, flights_hidden: found.M2.length, landings_unrewarded: found.M3.length,
-  set_changes: changes.length, coverage_mean: covN ? +(covSum / covN).toFixed(3) : null, sparse_moments: stay.length, sparse_samples: sparse.length, set_changes_per_10s: +(changes.length / Math.max(1, end) * 10).toFixed(2), longest_set_s: +held.toFixed(2), findings: found, planned: !!S.plan };
+  set_changes: changes.length, coverage_mean: covN ? +(covSum / covN).toFixed(3) : null, story_coverage_mean: covN ? +(heroSum / covN).toFixed(3) : null, sparse_moments: stay.length, sparse_samples: sparse.length, set_changes_per_10s: +(changes.length / Math.max(1, end) * 10).toFixed(2), longest_set_s: +held.toFixed(2), findings: found, planned: !!S.plan };
 if (out) writeFileSync(out, JSON.stringify({ motion: res }, null, 1) + '\n');
 const all = Object.entries(found).flatMap(([k, v]) => v.map((x) => `${k} ${x}`)), st = all.length ? 'WARN' : 'PASS';
 console.log(`OWNERCHECK MOTION ${st}: ${all.length ? all.slice(0, 8).join('; ') + (all.length > 8 ? ` (+${all.length - 8} more)` : '') : `no ghost crossfade, every flight seen and rewarded, ${arrivals} of ${obj.length} objects arrive after 0 s, longest set ${held.toFixed(1)} s`} (motion grammar, Ref 42 L9-L14; report-only until 20 Dec)`);
-console.log(`MOTION NUMBERS: objects ${obj.length}, at 0 s ${(share0 * 100).toFixed(0)} %, ghosts ${found.M1.length}, flights ${fl.length} (hidden ${found.M2.length}, no reward ${found.M3.length}), set changes ${changes.length} (${res.set_changes_per_10s} per 10 s), longest set ${held.toFixed(1)} s`);
+console.log(`MOTION NUMBERS: objects ${obj.length}, at 0 s ${(share0 * 100).toFixed(0)} %, ghosts ${found.M1.length}, flights ${fl.length} (hidden ${found.M2.length}, no reward ${found.M3.length}), set changes ${changes.length} (${res.set_changes_per_10s} per 10 s), coverage ${res.coverage_mean != null ? Math.round(res.coverage_mean * 100) : "-"} % (story without the world ${res.story_coverage_mean != null ? Math.round(res.story_coverage_mean * 100) : "-"} %), longest set ${held.toFixed(1)} s`);

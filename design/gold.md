@@ -190,6 +190,11 @@ are moving and out of which the hero elements are doing their job as coming forw
   dims to 70 %; `forward: false` on a beat skips it; `PB.forward(els, t0, t1)` for a hand-made moment. Text is never scaled for this.
 - Quiet bands: the world fades out on the outer 5 % top and bottom and in any `quiet: [[y0, y1]]` band (fractions), so it never sits behind headline type
   (TEXT CLEAR) or on the frame edge (OQA EDGES). On 74-download: `cols: 5, rows: 7, scale: 1.3, quiet: [[.13, .29]]` (the headline band).
+- Review rounds 1-2 on v3.2 (13 Dec, critic, 16 + 5 fixes) taught the kit: a become empties the old object's parts first and covers its box solid in 0.15 s (no
+  see-through swap, no squashed text: B morphs as a plain shape, its parts arrive once it settles; OPEN: that leaves a blank box 0.3 s, round 2 must-fix);
+  an into clears the old set before the new is half in; world pieces keep 28 px off a hero's box until its set changes (they read as legs); caption keys
+  take their own colour (the problem word in the alert colour). MOTION M1 now flags a double exposure (two half-visible objects, or a solid object's
+  parts showing through a half-visible one) and prints story coverage without the world (74 v3.3: 41 % vs 55 % with it). Measure text after set scale.
 - Checks: PB.problems() warns "no world layer"; draft check MOTION M6 SPARSE flags a frame under 35 % of the safe area for 0.5 s or more (the first 0.5 s and
   the end card are left out; a single sample inside a hand-over is a transition). Regression guard: scripts/qa/beats-kit-test.mjs.
 - Measured 13 Dec: showreel-74-download draft #2 is flagged on all five (6 ghosts, 1 hidden flight, 1 landing with no reward, 57 % on screen at 0 s,
