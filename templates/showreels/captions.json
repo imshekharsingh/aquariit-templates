@@ -5574,18 +5574,18 @@
   "channel": "tech",
   "postOn": "2026-12-13",
   "postAt": "14:00",
-  "format": "explainer",
+  "format": "xray",
   "device": "home",
   "aiLabel": false,
   "style": {
    "lengthS": 19.1,
    "wordsPerS": 2.46,
    "shotChanges": 0,
-   "hookType": "statement",
+   "hookType": "claim",
    "look": "dark",
    "hero": "an invented contactless card and a payment terminal, then the card's chip and the one-time code",
    "firstSecondTension": "yes",
-   "payoff": "surprising fact",
+   "payoff": "fact",
    "source": "plan"
   },
   "cover": {
