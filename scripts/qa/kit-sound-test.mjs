@@ -43,8 +43,10 @@ PK.publish(); window.seek = function(t){ PK.apply(t); }; window.seek(0); documen
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 540, height: 960 } }), errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
 const load = async (script) => { const f = join(dir, 'k' + Math.random().toString(36).slice(2) + '.html'); writeFileSync(f, html(script)); await p.goto('file://' + f); await p.waitForFunction(() => document.documentElement.dataset.ready);
-  return p.evaluate(() => { const L = [...document.querySelectorAll('[data-ps=light]')].map((n) => { const r = n.getBoundingClientRect(); return { sh: n.style.boxShadow, a: r.width * r.height }; });
-    let amax = 0; for (let t = 0; t < 14; t += 1 / 30) { window.seek(t); document.querySelectorAll('[data-ps=light]').forEach((n) => { amax = Math.max(amax, +getComputedStyle(n).opacity); }); }
+  return p.evaluate(() => { const E = [...document.querySelectorAll('*')].filter((n) => /--ps-light/.test(n.style.boxShadow)), M = new Map();   // the light is the object's own shadow (13 Dec 2026)
+    let amax = 0; for (let t = 0; t < 14; t += 1 / 30) { window.seek(t); E.forEach((n) => { const v = n.style.getPropertyValue('--ps-light'), m = v.match(/rgba\([^)]*,\s*([\d.]+)\)/); const a = m ? +m[1] / .9 : 0;
+      if (a > (M.get(n) || { a: -1 }).a) M.set(n, { a, sh: v }); amax = Math.max(amax, a); }); }
+    const L = E.map((n) => { const r = n.getBoundingClientRect(); return { sh: (M.get(n) || {}).sh || '', a: r.width * r.height }; });
     return { C: window.CUES, L, amax, world: [...document.querySelectorAll('[data-pl=world]')].every((n) => n.closest('[data-sfx]')), actors: [...document.querySelectorAll('[data-pl=actor]')].every((n) => n.getAttribute('data-sfx') || n.closest('[data-sfx=tree]')), pbc: PB.cues() }; }); };
 const r = await load('');
 ok(!errs.length, 'page errors', errs);

@@ -2045,7 +2045,7 @@ var PB = (function(){
     PK.fx(el, function(t){ var k = OUT3(P(t, at, at + .3)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 + (s1 - 1) * k, ty: dy * k } : null; });
     var z0 = el.style.zIndex; PK.fx(el, function(t){ el.style.zIndex = t >= at && t < until + .45 ? '6' : z0; return null; });
     list(o.aside).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, at, at + .35)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 - .05 * k, bri: 1 - .15 * k, tx: (o.dx || 0) * k } : null; }); });
-    CUES.push({ t: +at.toFixed(3), kind: 'pop', id: idOf(el) }); return { t0: at, t1: until + .45 }; }
+    CUES.push({ t: +at.toFixed(3), kind: 'spot', id: idOf(el), until: +until.toFixed(3) }); return { t0: at, t1: until + .45 }; }
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
