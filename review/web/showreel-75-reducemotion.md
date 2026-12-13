@@ -22,8 +22,8 @@ TIMING (Voice check run 49087951481, speed 1.0, alone): line | words | alone s |
 3 | 7 | 3.22 | 2.17
 4 | 8 | 2.60 | 3.08
 5 | 7 | 2.28 | 3.07
-SCRIPT: TIMED 13 Dec 39 words, plan 19.3 s, 2.0 w/s; every word heard as written ("Reduce" heard as "reduced" at 0.5, the caption shows the setting's name); protected: swinging, prefers, gently
-voice.at 0.2 / 3.1 / 7.6 / 11.6 / 15.0 (pauses about 0.8-1.0 s), dur 19.3 s (client 12:41: full 20 s allowed when it helps)
+SCRIPT: TIMED 13 Dec 39 words, plan 18.3 s, 2.1 w/s; every word heard as written ("Reduce" heard as "reduced" at 0.5, the caption shows the setting's name); protected: swinging, prefers, gently
+voice.at 0.2 / 3.1 / 7.2 / 10.7 / 14.0 (draft run 49089856309 on the real voice: pauses were 0.74 / 1.48 / 1.44 / 1.30 s, PACE failed the 1.48; moved to about 1.0-1.1 s), dur 18.3 s (client 12:41: full 20 s allowed when it helps)
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -53,4 +53,24 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 16. Continuity: PASS: AUTO FLOW: continuity 88% (median step 1.4, 5 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-0.9 s
 18. Element sound (web): PASS: AUTO ELEMENT SOUND: 181 of 183 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue)
-PREFLIGHT-ALL: PASS 571433fc (showreel-75-reducemotion, 45 s)
+
+## DRAFT REVIEW (critic, round 1)
+Checked on the local preview out/preflight/showreel-75-reducemotion/preview.mp4 (same picture as the draft now building; fake voice, so sound and exact word sync are not judged): contact sheet at 4 fps, 14 beats at 360 px, 2x crops at 10.5, 13.0, 14.0, 17.5 s, and visible change per 0.25 s at 180x320 above the caption band. Sheets: /mnt/project-files/reel-75/sheet-4fps.jpg, beats-360.jpg. No HAND-OFF line from the previous stage was in this file; reviewed on the owner chat's brief.
+CLIENT NOTES: 0 of 0 hold (no draft in the app yet)
+DRAFT REVIEW (critic, 13 Dec, round 1): COMPOSITION 7/10 (0.1, 2.5, 9.8, 14.0, 15.5 s), MOTION 7/10 (1.0-2.25, 5.25-7.5, 9.5-11.25, 11.5-12.0, 15-19.3 s), CLARITY 7/10 (4.0, 9.8, 13.0, 14.0 s) = 21/30
+Several in play at 360 px: YES in the hook (0.25-3.0 s: three tiles swing out of phase while the headline rises word by word, change 9-19 %), the setting (4.5-7.5 s: fingertip ring on the switch, coral frame, second swing burst, 13-21 %), the fix (12.25-13.0 s: tiles fade in one after another, mint tap, 11-18 %) and the end (15-19.3 s: switch tap ring, three small tiles cycling, sparks, glow, 4.5-10 %, above 74's 3.3 %). NO in the code hold (9.5-11.25 s): only the code card acts (chip glow, line scan, card glow), everything inside one card, nothing else on screen.
+Kit block: PL card, ground (coral pool 5.5 s, mint 12.5-14 s), type scale, word captions (swinging coral, prefers and gently mint), arrival ring (4.75 s tap, 9.5 s landing), rings (17.0 s), idle: all on screen. SC deal: page at frame 0, query on "prefers", toggle2 on "same" land; toggle dealt at 3.0 s, 0.9 s before "Reduce" (polish only).
+TEXT FIT: chip on code line 2, its own line, centred in its pill, "{" clear of it (9.8 s) PASS; code is valid (@media (prefers-reduced-motion) matches reduce); 4 lines, card about 30 % of the frame height PASS; "Reduce Motion" label and switch on one line (4.0 s) PASS; misses in fixes 1, 2, 4.
+VS 74: better: the hero is on screen at frame 0, the code is 4 lines at about 30 % of the frame (74: 3 lines, 26 %), the hook and setting holds show 2-3 story objects acting at once and the end hold moves 4.5-10 % per 0.25 s (74: 3.3 %, one act after another), with a new bouncy style and teal ground; it is not further ahead because the code hold is still one card alone and two text placements slip (caption over the toggle at 14.0 s, the code card at the frame edge at 10.5 s).
+FIX (6 items; 1-3 must-fix before the render):
+1. 13.5-14.6 s: the caption pill "Save this for your next landing page." covers the lower half of the Reduce Motion toggle card (the switch half hidden, the "Respected" line gone). Target: the toggle card fully visible with 3 %+ of the frame height clear between its bottom edge and the pill top, or the page and toggle pair lifted 6 % before line 5 starts. -> Motion designer (scene)
+2. 9.5-11.25 s: on the 1.05x push the code card's glow border sits 1-3 % from the left and right frame edges (about 4 px of 360 at 10.5 s). Target: 5 %+ clear on each side at peak push (card width 90 % of the frame at most), the card centred within 1 % of the width. -> Motion designer (scene)
+3. 9.5-11.25 s (LOCKED 2): the code hold has one object acting. Target: a second story-named act at least 30 % of the frame from the card, overlapping the card's glow by 0.2-0.4 s, e.g. the Reduce Motion toggle parked small below the card giving one mint pulse as the query lands, or the three tile thumbnails waiting under the card nudging once; 24 px+ or 15 deg+, visible change 4-8 % per 0.25 s from it. Name it in the card's Kit cast line. -> Art director (card), Motion designer (build)
+4. 12.5-14.5 s: the payoff word "Respected" on the toggle status line is about 11 px at 360 (33 px at 1080) and hidden from 13.5 s. Target: 40 px+ at 1080, mint, on screen from its slide-in to the into at 14.6 s. The "On, in phone settings" status line at 3.9-7.5 s to 36 px+ as well. -> Motion designer (scene)
+5. 11.5-12.1 s: on the become from code to page, "Summer drop" floats on the ground with the card edges not yet drawn and no tiles or toggle for about 0.6 s (change jumps 37-47 % at 11.25-11.5 s). Target: card edges drawn within 0.15 s of the title, the first tile shell visible by 11.9 s, no frame where text floats without its card. -> Motion designer (scene)
+6. Polish: 3.25 s a lone coral "dizzy?" ghost stays top left after the rest of the headline has gone (one frame at 4 fps); let it leave with its lines. The third tile (rose) stays on the calm page and save card: confirm its hue is 20 deg+ from the coral of "dizzy?" so coral stays on the problem only (LOCKED 1). -> Motion designer (scene), Art director (card)
+LOCKED: 1 of 2 hold (theme holds; "several in play in every hold" misses at 9.5-11.25 s, fix 3)
+What keeps it from 8: the code hold and the end hold keep every act inside one card, so the frame never shows the world reacting across its width; and two text placements slip.
+CRITIC: NOT READY (must-fix 1-3: caption over the toggle 13.5-14.6 s, code card at the frame edge 9.5-11.25 s, one-object code hold; fixes go in before the one render)
+HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec): draft round 1 judged on the local preview, 21/30, better than 74; NOT READY until fixes 1-3 are in; I confirm the final on the same list. LOCKED: 1 of 2 hold.
+PREFLIGHT-ALL: PASS 71ad329f (showreel-75-reducemotion, 41 s)
