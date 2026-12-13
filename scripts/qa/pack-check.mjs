@@ -1,5 +1,5 @@
 // Style-pack check (12 Dec 2026; design/packs/README.md): REPORT-ONLY (WARN) until Mon 21 Dec 2026, like the Kit block. Never blocks, never exits non-zero for a miss.
-//   node scripts/qa/pack-check.mjs <channel> <name> [--ear file.json] [--measure file.json]
+//   node scripts/qa/pack-check.mjs <channel> <name> [--ear file.json] [--measure file.json] [--motion file.json]
 // Reads review/<channel>/<name>.direction.md for a "Pack:" line ("Pack: ref-42", or per layer "Pack: sound=ref-42 light=ref-42 ..."), loads design/packs/<id>.json and prints,
 // per target of each chosen layer, whether the reel's OWN measurements meet it: MEET / MISS / NOT MEASURED (a target is never guessed).
 // Measurements: ear = the studio-ear json (scripts/qa/ear.py: review/<channel>/<name>.ear/*-ear.json), measure = review/<channel>/<name>.measure.json (any
@@ -46,7 +46,7 @@ export const evaluate = (target, data) => {
 };
 export const loadPack = (id) => { const f = join(root, 'design', 'packs', `${id}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; };
 
-export const packReport = (channel, name, { ear, measure } = {}) => {
+export const packReport = (channel, name, { ear, measure, motion } = {}) => {
   const card = join(root, 'review', channel, `${name}.direction.md`), out = [];
   if (!existsSync(card)) return { lines: [`PACK: no direction card at review/${channel}/${name}.direction.md (nothing to check)`], counts: {} };
   const sel = parsePackLine(readFileSync(card, 'utf8'));
@@ -55,10 +55,11 @@ export const packReport = (channel, name, { ear, measure } = {}) => {
   const dir = join(root, 'review', channel, `${name}.ear`);
   const earFile = ear || (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('-ear.json')).map((f) => join(dir, f))[0] : null);
   const mFile = measure || join(root, 'review', channel, `${name}.measure.json`);
-  const data = derive({ ear: earFile && existsSync(earFile) ? JSON.parse(readFileSync(earFile, 'utf8')) : undefined, measure: existsSync(mFile) ? JSON.parse(readFileSync(mFile, 'utf8')) : undefined });
+  const data = derive({ ear: earFile && existsSync(earFile) ? JSON.parse(readFileSync(earFile, 'utf8')) : undefined, measure: existsSync(mFile) ? JSON.parse(readFileSync(mFile, 'utf8')) : undefined,
+    motion: motion && existsSync(motion) ? JSON.parse(readFileSync(motion, 'utf8')).motion : undefined });   // motion = scripts/qa/motion-grammar.mjs --out (13 Dec 2026)
   const counts = { MEET: 0, MISS: 0, 'NOT MEASURED': 0 };
   const ids = [...new Set(Object.values(sel.layers))];
-  out.push(`PACK ${ids.join(', ')} for ${channel}/${name} (report-only until ${PACK_UNTIL}); ear file: ${earFile && existsSync(earFile) ? earFile : 'none'}; measure file: ${existsSync(mFile) ? mFile : 'none'}`);
+  out.push(`PACK ${ids.join(', ')} for ${channel}/${name} (report-only until ${PACK_UNTIL}); ear file: ${earFile && existsSync(earFile) ? earFile : 'none'}; measure file: ${existsSync(mFile) ? mFile : 'none'}; motion file: ${motion && existsSync(motion) ? motion : 'none'}`);
   for (const [layer, id] of Object.entries(sel.layers)) {
     const pack = loadPack(id);
     if (!pack || !pack.layers[layer]) { out.push(`  PACK warning: pack "${id}" or its layer "${layer}" does not exist (design/packs/)`); continue; }
@@ -75,7 +76,7 @@ export const packReport = (channel, name, { ear, measure } = {}) => {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const a = process.argv.slice(2), flag = (n) => { const i = a.indexOf(n); return i >= 0 ? a.splice(i, 2)[1] : undefined; };
-  const ear = flag('--ear'), measure = flag('--measure'); const [channel, name] = a;
-  if (!channel || !name) { console.error('Usage: node scripts/qa/pack-check.mjs <channel> <name> [--ear f.json] [--measure f.json]'); process.exit(2); }
-  packReport(channel, name, { ear, measure }).lines.forEach((l) => console.log(l));
+  const ear = flag('--ear'), measure = flag('--measure'), motion = flag('--motion'); const [channel, name] = a;
+  if (!channel || !name) { console.error('Usage: node scripts/qa/pack-check.mjs <channel> <name> [--ear f.json] [--measure f.json] [--motion f.json]'); process.exit(2); }
+  packReport(channel, name, { ear, measure, motion }).lines.forEach((l) => console.log(l));
 }
