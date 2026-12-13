@@ -3910,3 +3910,5 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Kit fixes: beats.js header held its own markers (a second kit-inline broke a scene); become hand-over 0.15 s (OQA POP), inner parts at 30 %; travel reward 'pop'. motion-grammar: double exposure needs a solid object that stays through the fade; nested flights count once; reward window -0.25 s. Draft #2 still flags on all five.
 - Next: draft #3 (draft.yml), then the client's Good / Not yet.
 
+## 13 Dec 2026 - 74-download draft #3 in the app (project thread)
+- Draft run 49067506846: DRAFT: PASS c88ac324 (24 pass, 0 fail, 4 warn), MOTION PASS, pack T9-T13 meet. Review DRAFT #3, label ledger rows (#2 DISAGREE on motion, #3 waiting), open-items 51.
