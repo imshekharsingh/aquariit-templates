@@ -132,6 +132,10 @@ var PL = (function(){
     e.classList.add('pl-t'); e.style.fontFamily = s.mono ? T.mono : T.font; e.style.fontWeight = s.w; e.style.fontSize = px(o.size || s.px); e.style.letterSpacing = s.ls; e.style.lineHeight = s.lh;
     e.style.color = o.accent ? T.accent : o.dim ? T.dim : T.text; e.style.filter = 'none'; e.style.textShadow = 'none';
     ['left', 'top'].forEach(function(k){ var v = parseFloat(e.style[k]); if (!isNaN(v) && /px$/.test(e.style[k])) e.style[k] = snap(v) + 'px'; });   // an absolute box sits on whole device pixels
+    // a one-line PILL, CHIP or BUTTON FACE (its own fill or border, a fixed height under 2.4 lines): the text is centred in it by setting the line height to the
+    // box's inner height. The type scale's line height put "download" 17-25 % high in its chips on 74-download (client, 13 Dec; TEXT FIT F1, F4)
+    var cs = getComputedStyle(e), fpx = parseFloat(cs.fontSize), ih = e.clientHeight, fill = (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && !/, 0\)$/.test(cs.backgroundColor)) || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0;
+    if (o.center !== false && fill && ih > 0 && ih < 2.4 * fpx * (parseFloat(s.lh) || 1.2) && !e.querySelector('br') && e.children.length === 0) { e.style.lineHeight = ih + 'px'; e.style.paddingTop = '0px'; e.style.paddingBottom = '0px'; }
     return e; }
 
   // ---------- captions (R42-1) ----------
