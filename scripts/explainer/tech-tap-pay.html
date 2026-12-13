@@ -1137,7 +1137,7 @@ var PF = (function(){
   function rim(els, o){ o = o || {}; els = typeof els === 'string' ? [].slice.call(document.querySelectorAll(els)) : [].concat(els);
     var F = frame(); els.forEach(function(e){ if (!e || !e.getBoundingClientRect) return;
       // a square wrapper around a rounded face (a button whose face is its first child) takes the face's radius, or the rim draws a square outline (review round 2, 13 Dec)
-      var cs0 = getComputedStyle(e); if (!parseFloat(cs0.borderTopLeftRadius) && e.firstElementChild) { var fr = getComputedStyle(e.firstElementChild).borderTopLeftRadius; if (parseFloat(fr)) e.style.borderRadius = fr; }
+      var cs0 = getComputedStyle(e); if (!parseFloat(cs0.borderTopLeftRadius)) { var er = e.getBoundingClientRect(); [].some.call(e.children, function(ch){ var cr = ch.getBoundingClientRect(), fr = getComputedStyle(ch).borderTopLeftRadius; if (cr.width * cr.height >= .9 * er.width * er.height && parseFloat(fr)) { e.style.borderRadius = fr; return true; } }); }   /* the face is the child that fills it, not always the first one */
       var r = e.getBoundingClientRect(), cx = (r.left + r.width / 2) / F.w, cy = (r.top + r.height / 2) / F.h;
       var dx = KEY[0] - cx, dy = (KEY[1] - cy) * F.h / F.w, n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;   // unit vector to the key
       var a = o.alpha == null ? .26 : o.alpha, c = rgbOf(o), sh = o.shadow == null ? .45 : o.shadow;

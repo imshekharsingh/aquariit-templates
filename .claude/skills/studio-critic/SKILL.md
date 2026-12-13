@@ -24,6 +24,9 @@ Open the review file and read **CLIENT** before anything else: the client's reac
 ## Kit block (12 Dec 2026; design/critic.md "Kit block")
 On every NEW reel read the card's `Kit PL:` and `Kit SC:` lines and check the MP4 used them as written: each PL piece named is on screen, the ShotCraft recipe lands at its time. A named piece that is missing, a piece left out with no reason, or no Kit block is a FIX line with a time ("add PL.travel for the chips at 3.2 s"), booked to the Art director (card) or Motion designer (build). Never ask to retrofit an approved reel.
 
+## Cast, variety and text fit (13 Dec 2026)
+In motion, check every hold: are 2-3 relevant objects acting with overlap (MOTION M7 in the draft report), or is one thing moving alone? Is each act named by the story, or decoration? Does the style and relay combination differ from the channel's last reel? Read the TEXT FIT row and look at every chip, button and code line at 2x: centred, on its line, not touching its edge. Each miss is a FIX with its time.
+
 ## Scoring (be strict)
 - PREMIUM (animation, cleanliness, premium) and COMPOSITION, each /10 with frame times as evidence.
 - Compare frame by frame with the client's favourite for the channel (tech: mini-ports 7 Dec). Score 7 only when the edges AND the motion
@@ -57,6 +60,7 @@ A READY reel the client holds or criticises for a point the questions cover; a f
 masked word or late payoff that a later stage caught.
 
 ## Changelog
+- v4 13 Dec 2026: cast, variety and text-fit check, from the client's 12:41 note on 74-download.
 - v3 12 Dec 2026: Kit block check (the card's Kit PL / Kit SC lines are used as written; a missing piece is a FIX), after the client expected new reels to use the look kit and ShotCraft.
 - v4 12 Dec 2026: a kit piece named in the direction card's Kit block that is switched off, dropped or frozen in the scene (LOOK_FROZEN, `on:false`, a piece removed to get a clean frame) counts as a FIX, not a pass. a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. (ground rule 8).
 - v2 11 Dec 2026: CLIENT first (the client's draft reactions are scored before anything else; a Not yet blocks the render even at READY; a fault under a Good goes to the owner chat as one sentence). The reasons of each client-vs-reviewer disagreement are appended below, newest last, one line each: `<date> <reel> client <Good|Not yet> vs critic <READY|NOT READY>: <why we differed and what the questions now say>`.

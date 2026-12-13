@@ -1155,7 +1155,7 @@ var PF = (function(){
   function rim(els, o){ o = o || {}; els = typeof els === 'string' ? [].slice.call(document.querySelectorAll(els)) : [].concat(els);
     var F = frame(); els.forEach(function(e){ if (!e || !e.getBoundingClientRect) return;
       // a square wrapper around a rounded face (a button whose face is its first child) takes the face's radius, or the rim draws a square outline (review round 2, 13 Dec)
-      var cs0 = getComputedStyle(e); if (!parseFloat(cs0.borderTopLeftRadius) && e.firstElementChild) { var fr = getComputedStyle(e.firstElementChild).borderTopLeftRadius; if (parseFloat(fr)) e.style.borderRadius = fr; }
+      var cs0 = getComputedStyle(e); if (!parseFloat(cs0.borderTopLeftRadius)) { var er = e.getBoundingClientRect(); [].some.call(e.children, function(ch){ var cr = ch.getBoundingClientRect(), fr = getComputedStyle(ch).borderTopLeftRadius; if (cr.width * cr.height >= .9 * er.width * er.height && parseFloat(fr)) { e.style.borderRadius = fr; return true; } }); }   /* the face is the child that fills it, not always the first one */
       var r = e.getBoundingClientRect(), cx = (r.left + r.width / 2) / F.w, cy = (r.top + r.height / 2) / F.h;
       var dx = KEY[0] - cx, dy = (KEY[1] - cy) * F.h / F.w, n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;   // unit vector to the key
       var a = o.alpha == null ? .26 : o.alpha, c = rgbOf(o), sh = o.shadow == null ? .45 : o.shadow;
@@ -1454,6 +1454,10 @@ var PL = (function(){
     e.classList.add('pl-t'); e.style.fontFamily = s.mono ? T.mono : T.font; e.style.fontWeight = s.w; e.style.fontSize = px(o.size || s.px); e.style.letterSpacing = s.ls; e.style.lineHeight = s.lh;
     e.style.color = o.accent ? T.accent : o.dim ? T.dim : T.text; e.style.filter = 'none'; e.style.textShadow = 'none';
     ['left', 'top'].forEach(function(k){ var v = parseFloat(e.style[k]); if (!isNaN(v) && /px$/.test(e.style[k])) e.style[k] = snap(v) + 'px'; });   // an absolute box sits on whole device pixels
+    // a one-line PILL, CHIP or BUTTON FACE (its own fill or border, a fixed height under 2.4 lines): the text is centred in it by setting the line height to the
+    // box's inner height. The type scale's line height put "download" 17-25 % high in its chips on 74-download (client, 13 Dec; TEXT FIT F1, F4)
+    var cs = getComputedStyle(e), fpx = parseFloat(cs.fontSize), ih = e.clientHeight, fill = (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && !/, 0\)$/.test(cs.backgroundColor)) || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0;
+    if (o.center !== false && fill && ih > 0 && ih < 2.4 * fpx * (parseFloat(s.lh) || 1.2) && !e.querySelector('br') && e.children.length === 0) { e.style.lineHeight = ih + 'px'; e.style.paddingTop = '0px'; e.style.paddingBottom = '0px'; }
     return e; }
 
   // ---------- captions (R42-1) ----------

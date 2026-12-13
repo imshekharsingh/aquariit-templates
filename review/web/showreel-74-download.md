@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: draft #6 PASS 9391feea in the app (run 49077933562). Client 12:41 IST: text positions + overlapping motion with variety, $50; v4 on branch claude/kit-text-fit.
+STEP: v4 (style crisp, supporting cast in every hold, text fit) on claude/kit-text-fit; draft #7 next, then a critic round on it. Client 12:41 IST: text positions + overlapping motion with variety, $50 bucket.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 

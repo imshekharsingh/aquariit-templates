@@ -59,6 +59,9 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 ## Style pack (12 Dec 2026; design/packs/README.md; report-only until Mon 21 Dec)
 Pick ONE style pack per layer (transitions, sound, light, captions, look) and take it completely; never mix parts of two packs. Copy the pack's targets for each layer (design/packs/<id>.md: the numbers, MEASURED or INFERRED) into the card's matching lines, write `Pack: <id>` (or per layer, or `none: <reason>`) on the card, and name the pack's kit presets in the Kit block. The style-neutral story layer (hook, one idea per line, payoff, callback) is yours above the pack: the pack decides how each beat is shown, never what it is. A pack target the scene cannot meet is written on the card as a reason, never dropped silently.
 
+## Cast and style on the card (13 Dec 2026)
+Write `Kit cast:` (design/direction.md): the rotation style and, per hold of 1.2 s+, the acts that keep 2-3 relevant objects alive (story-named only), plus which labels sit in chips or on code lines. Plan the combination so it differs from the channel's last reel (which acts, which objects, which order).
+
 ## Self-check (all must be yes before the Motion designer starts)
 - [ ] Palette in hex with lead, support (second accent) and alert; warm key and cool fill named.
 - [ ] Hero has 6+ drawn details, support objects 3+, listed in the review file.
@@ -75,6 +78,7 @@ Composition under 7 found later; a colour or look waiver the look made necessary
 -25 %; GRADE and LOOK on Turns Out paper); a style frame past round 2; a reel the client holds for its look.
 
 ## Changelog
+- v7 13 Dec 2026: the Kit cast line (style rotation, acts per hold, text in chips), from the client's 12:41 note on 74-download.
 - v6 13 Dec 2026: the world on the card and style frame (PB.world), from the client's living-world note on 74-download.
 - v5 13 Dec 2026: `Kit PB:` beat list on the card (beat planner), from the client's Ref 42 motion note on 74-download draft #2.
 - v3 12 Dec 2026: Kit block on the card (PL pieces + one ShotCraft recipe), required for every new reel.
