@@ -2265,7 +2265,7 @@ var PS = (function(){
     if (a.width * a.height < 900 || a.width * a.height > .45 * W * H) return false;
     if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 3; })) return false; LIT.push([e, at]);
     var mine = LIT.filter(function(x){ return x[0] === e; }).map(function(x){ return x[1]; }), al = OPT.lightAlpha;
-    if (e.__psBase == null) { var b0 = e.style.boxShadow; e.__psBase = b0 && b0 !== 'none' ? b0 : ''; }
+    if (e.__psBase == null) { var b0 = e.style.boxShadow || getComputedStyle(e).boxShadow; e.__psBase = b0 && b0 !== 'none' ? b0 : ''; e.__psInline = e.style.boxShadow; }   // keep the object's own shadow, inline or from its class (a class shadow lost = a flat block: POP)
     e.style.boxShadow = 'var(--ps-light, 0 0 0 0 transparent)' + (e.__psBase ? ',' + e.__psBase : '');
     if (!e.__psLit) { e.__psLit = 1; LITS.push(e); PK.fx(e, function(t){ var k = 0; e.__psAt.forEach(function(s){ var q = t < s || t > s + .82 ? 0 : t < s + .22 ? (t - s) / .22 : 1 - (t - s - .22) / .6; if (q > k) k = q; });
       k = k * k * (3 - 2 * k); return { vars: { '--ps-light': k > .004 ? shade(e, e.__psCol, e.__psA * k) : '0 0 0 0 transparent' } }; }); }
@@ -2274,7 +2274,8 @@ var PS = (function(){
   function lights(){ if (!OPT.light || typeof document === 'undefined') return; LIT = [];
     LITS.forEach(function(e){ e.__psAt = []; });
     var col = lightColor(), last = {};
-    (typeof PB !== 'undefined' && PB.cues ? PB.cues() : []).forEach(function(c){ if (c.kind === 'into') return; (c.id || '').split(' ').forEach(function(i){ var e = el(i); if (!e) return;
+    (typeof PB !== 'undefined' && PB.cues ? PB.cues() : []).forEach(function(c){ if (c.kind === 'into' || c.kind === 'become') { (c.id || '').split(' ').forEach(function(i){ last[i] = c.t; }); return; }   // a become already draws its newborn in part by part: no rim on top (76 draft 13 Dec: POP at the newborn)
+    (c.id || '').split(' ').forEach(function(i){ var e = el(i); if (!e) return;
       light(e, c.kind === 'become' ? c.t + .25 : Math.max(0, c.t - .04), col); last[i] = c.t; }); });
     (typeof PB !== 'undefined' && PB.acts ? PB.acts() : []).slice().sort(function(a, b){ return a.t0 - b.t0; }).forEach(function(a){ var e = el(a.id); if (!e) return;
       var rest = last[a.id] == null || a.t0 - last[a.id] >= 2.5; last[a.id] = a.t1; if (!rest || a.kind === 'glow') return;
@@ -2299,7 +2300,7 @@ var PS = (function(){
     var miss = ms.filter(function(m){ return !m.cued; }).sort(function(a, b){ return a.t - b.t; });
     REPORT = C.moments = { n: ms.length - miss.length, m: ms.length, added: mine.length, miss: miss.slice(0, 8).map(function(m){ return m.kind + ' ' + (m.id || '') + ' ' + m.t.toFixed(2) + ' s'; }) }; }
   function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PS_ON = true;
-    var r0 = PK.reset; PK.reset = function(){ KEYS = []; TRAV = []; REPORT = null; LITS.forEach(function(e){ e.__psLit = 0; e.style.boxShadow = e.__psBase || ''; e.__psBase = null; }); LITS = []; return r0.apply(this, arguments); };
+    var r0 = PK.reset; PK.reset = function(){ KEYS = []; TRAV = []; REPORT = null; LITS.forEach(function(e){ e.__psLit = 0; e.style.boxShadow = e.__psInline || ''; e.__psBase = null; }); LITS = []; return r0.apply(this, arguments); };
     var p0 = PK.publish; PK.publish = function(){ if (ON) { lights(); mark(); } var r = p0.apply(this, arguments); apply(); return r; };
     if (typeof PL !== 'undefined' && PL.captions && !PL.captions.__ps) { var c0 = PL.captions; PL.captions = function(host, words, o){ var K = o && o.keys;
       if (Array.isArray(K)) K.forEach(function(k){ if (k && k.at != null) KEYS.push(+k.at); }); else if (K) for (var w in K) if (K[w] != null && typeof K[w] !== 'object') KEYS.push(+K[w]);
