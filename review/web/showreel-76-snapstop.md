@@ -4,7 +4,7 @@ The reel card (studio-handover skill):
 IDEA: A carousel with scroll snap still lets one fast flick pass over its snap points, so a swipe flies from photo 1 to photo 7. One line on each photo, scroll-snap-stop: always, and the scroll container must stop at the next one. Hero: a berry-night shop carousel of seven numbered photos; a flick flies 1 -> 7 while the SKIPPED counter ticks to 5 and the dots light in turn; the carousel becomes its CSS card and the line travels into its slot while the "Skipped: 5" chip waits and turns "Skipped: 0"; the card becomes the same carousel stepping one photo per flick; the save card keeps a mini strip stepping.
 CLIENT'S WORDS: "With each passing reel we should have some kind of improvement ... not monotonous but one theme for this channel"; "more than one elements in play ... adds value"; "bring the usage down ... do not compromise on the quality" (13 Dec); 19:12 IST: 5 web reels a week, each build capped at about $15, stop at the draft for Good.
 IMPROVEMENTS OVER 75 (75's lessons, design/gold.md "Reel 75 lessons"): card gaps set at 20 px+ at rest before the first draft (page/counter 20, page2/tog2 20); SPREAD and CALM read locally before the first draft (SPREAD 7-9 %, CALM mean 4.4 %); cause and reaction counted on screen (dots light as each photo passes, the counter ticks per skipped photo); a new motion style (glide) and a new ground hue (berry, 335).
-STEP: local PREFLIGHT-ALL PASS 2ebdbe13; Draft #1 next.
+STEP: draft #1 FAILED on the real voice and at full size (PACE line 4, HARMONY chroma 0.152, BULK sun discs and fingertip, POP 6.93 s on the pale code card); fixed with critic round 1 must-fix 1-5; local PREFLIGHT-ALL PASS 61e35e85; draft #2 next.
 NEXT: Draft PASS -> in the app -> critic -> grade and cost in the app -> client Good -> render -> post Tue 15 Dec 14:00 IST.
 TRIED AND REJECTED: peach/amber photos (OQA HUE 0 deg from 51-fieldsize), apricot code card (same hue family), counter card dealt on line 2 (SPREAD 14 % empty), world speed 1.2-3 and bobbing cards (CALM median 4.4 %), a bright strip vanishing on the become (OQA POP 6.93 s: the photos now dim during the selection).
 
@@ -15,7 +15,7 @@ DO NOT SAY: that every carousel skips (only a fast flick on a snapping container
 SCOUT: DONE 13 Dec
 
 ## SCRIPT
-SCRIPT: Why does one swipe skip five photos? / It snaps, but one fast flick flies right past them. / Add scroll snap stop, always, to each photo. / Now each flick stops on the next one. / Save this for your next product gallery.
+SCRIPT: Why does one swipe skip five photos? / It snaps, but one fast flick flies right past them. / Add scroll snap stop, always, to each photo. / Now every flick stops right on the next photo. / Save this for your next product gallery.
 TIMING (Voice check run 49123116092, speed 1.0, alone): line | words | alone s | w/s
 1 | 7 | 2.32 | 3.02
 2 | 10 | 3.28 | 3.05
@@ -23,7 +23,7 @@ TIMING (Voice check run 49123116092, speed 1.0, alone): line | words | alone s |
 4 | 8 | 2.30 | 3.48
 5 | 7 | 2.40 | 2.92
 SCRIPT: TIMED 13 Dec 40 words, plan 18.6 s, 2.2 w/s; every word heard as written (lowest confidence "scroll" 0.65, "always" 0.72; the code card shows the words); protected: flies, always, next
-voice.at 0.2 / 3.1 / 7.0 / 10.6 / 14.0 (pauses about 0.6-1.2 s), dur 18.6 s
+voice.at 0.2 / 3.1 / 7.0 / 10.4 / 13.8, dur 18.6 s. Draft #1 (run 49125481621) on the real voice: line 4 "Now each flick stops on the next one." ran 4.65 w/s and the pauses before lines 4-5 were 1.48 / 1.56 s (PACE): line 4 rewritten longer (9 words) and lines 4-5 moved 0.2 s earlier.
 
 ## CLIENT
 CURRENT DRAFT: none yet (draft #1 next)
@@ -36,7 +36,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 
 ## MANDATORY GATE (design/mandatory.md; builder's evidence from the local stills and PREFLIGHT-ALL on 13 Dec)
 1. Topic: PASS: topic bank W25-5; not built before (33 was the snap itself); one fix; a real CSS property (MDN)
-2. Frame 0: PASS: AUTO SUBJECT FILL: 49% at frame 0; the carousel and its counter are already landing at frame 0, the first flick starts at 0.25 s, the problem reads by 1 s (photo 7 and the counter)
+2. Frame 0: PASS: AUTO SUBJECT FILL: 52% at frame 0; the carousel and its counter are already landing at frame 0, the first flick starts at 0.25 s, the problem reads by 1 s (photo 7 and the counter)
 3. Safe zone: PASS: AUTO SAFE ZONE: ok; cards x 40-500 css, nothing in the top 12 % but the headline band; camera 1.03x at most
 4. No overlap: PASS: AUTO OVERLAP: none; TEXT CLEAR ok (preflight, every 0.25 s); the line now waits under the code card and rises into line 3, so it never crosses the code text (75's carried polish)
 5. Motion: PASS: two fling bursts, dots and counter react in turn, one-photo steps, the world drifts; CALM within limits locally (median 3.4 %, mean 4.4 %)
@@ -50,7 +50,38 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 86% (median step 1.5, 5 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.3, 5 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-1.0 s
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 170 of 172 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
-PREFLIGHT-ALL: PASS 2ebdbe13 (showreel-76-snapstop, 41 s)
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 191 of 193 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
+
+## DRAFT REVIEW (critic, round 1)
+Checked on the local preview out/preflight/showreel-76-snapstop/preview.mp4 (360x640, 10 fps, fake voice timings, so sound and exact word sync are not judged): the 4 fps contact sheet (/mnt/project-files/reel-76/sheet-4fps.jpg), 10 fps strips at 0.0-1.0, 6.8-7.8, 10.1-11.1 and 13.0-14.2 s, full-size scene seeks (540x960) at 0, 0.35, 1.0, 7.05, 8.5, 9.5, 10.55, 12.4, 13.3, 13.6 and 17.5 s with DOM boxes, pixel contrast on the code card at 9.5 s, and visible change per 0.25 s at 180x320 above the caption band. Previous hand-off in this file: PREFLIGHT-ALL: PASS 2ebdbe13 (no draft run yet; judged on the owner chat's brief).
+CLIENT NOTES: 0 of 0 hold (no draft in the app yet)
+First second: F1 yes (strip flies from 0.25 s, again by 1.0 s), F2 yes (counter 0 -> 1 at 0.35 s, 5 by 1.0 s), F3 yes (photo 7 and "5 photos skipped" read on mute), F4 no (largest word 72 px at 1080, hook; no 130 px+ word), F5 no (about 15 words at 1.0 s), F6 yes, F7 yes: 5 of 7.
+Kit block: PL card, ground (faint warm pool 0-7 s, mint glow 11-14 s), type scale, word captions (flies coral 5.0 s, always mint 8.25 s), arrival ring (counter 0.0 and 3.75-4.25 s, line landing 9.0 s), rings (end halo 15-17.5 s), idle (caret 8.0 s, badge strip) all on screen; SC deal: page and counter landing at frame 0, line dealt on "scroll" (8.0 s), tog2 on "flick" (11.0 s). PASS.
+Cast and variety: hook 4 actors (fingertip, strip, dots, counter; change 11-15 % per 0.25 s); code hold 2 actors (Skipped chip nudges coral, turns mint "0" as the line lands, 8.25-9.5 s); fix hold 4 (fingertip, strip, dots, sparks); end hold mini strip + dots + halo (2-9 %). Thin: 2.0-2.75 s (0.1-1.4 %) and 5.75-6.25 s (0.3-0.4 %) only a light scan moves. Style glide and berry 325 deg differ from 75 (bouncy, teal). TEXT FIT: line chip on code line 3, its own line, text centred (9.5 s); Skipped pill and counter digits centred: PASS.
+DRAFT REVIEW (critic, 13 Dec, round 1): COMPOSITION 6/10 (1.0, 7.05, 9.5, 13.3, 17.5 s), MOTION 7/10 (0.25-1.5, 2.0-2.75, 4.5-5.25, 6.8-7.3, 10.25-11.0, 11.5-12.75, 15-18.3 s), CLARITY 7/10 (0.0, 1.0, 9.5, 12.4, 13.3 s) = 20/30
+VS 75: the hook is stronger than 75's (the fault is counted on screen: photo 7 lands while the counter ticks to 5 and the dots light in turn, by 1.0 s), the code card sits with 8 % air each side and has a real second actor from the start (75 needed two rounds for that). It scores below 75's 21-22 because the code card is a pale pink slab with low-contrast code that breaks the dark card system, and 75's own round-1 fault 1 (caption over the lower card) and carry items 1 (29 px caption clearance) and 4 (giant word) are back.
+DRAFT REVIEW: FIX (9 items; 1-5 must-fix before the draft goes to the app)
+1. 13.0-14.2 s: the two-line caption pill (#endcap top y 684 of 960) covers the bottom of the counter card (#tog2 bottom y 692): 8 px overlap, "Next photo, every time" 10 px from the pill. Target (75 carry 1): 29 px+ (3 %) of ground between #tog2 bottom and the pill top at every frame 13.0-14.6 s, e.g. #page2 top 254 -> 226 and #tog2 top 596 -> 560 (bottom 656), page/counter gap kept 12 px+. -> Motion designer (scene)
+2. 7.3-10.5 s: the code card is a pale pink slab (#ad628d-#b86e99) with dark mauve text: code lines about 3.1:1, the comment "/* one flick, one photo */" 2.65:1 (premium-standard: 4.5:1 body, 3:1 for 24 px+), and it is the one light card in a reel of dark berry glass cards, so it reads as a giant photo. Target: the code card on the reel's dark card surface (like #page/#tog, about #2a1220), code text 7:1+, the comment 4.5:1+, the mint line chip unchanged; check HUE/FOCUS stay PASS. -> Art director (card), Motion designer (scene)
+3. 7.75-8.0 s and 9.4-9.6 s: the line scan is a white soft blob that sits on "snap-align" and hides it for about 0.3 s each time. Target: the scan as a thin band (4 css px or less, 25 % opacity at most) crossing a whole line in 0.5-0.7 s, never parked on a word; no code word below 4.5:1 in any frame. -> Motion designer (scene)
+4. 11.0-14.6 s: the fix counter shows "One flick / Next photo, every time / 0": the 0 has no unit, while the card's payoff line 9 asks for "Skipped 0" (mint) and the hook counter said "Photos skipped". Target: the status line reads "Photos skipped" (or the pill "Skipped 0"), 36 px+ at 1080, on screen 11.0-14.6 s. -> Motion designer (scene)
+5. 0.0-1.5 s: frame 0 shows only "Why"; the question is built word by word until 1.5 s (critic question 42). Target: the whole question "Why does one swipe skip five photos?" on screen at frame 0, unspoken words at 35-45 % opacity lighting up on their words, "five photos?" coral. -> Motion designer (scene)
+6. Hook: no giant word (F4 no; 75 carry 4 not applied). Target: one word or number 130 px+ at 1080 and 3x+ the body, e.g. the Skipped counter digit 64 -> 140 px at 1080 while it ticks 0.25-1.5 s, or "five photos?" at 130 px. -> Art director
+7. 0.25-0.6 s and 11.5-12.6 s: the fingertip is a soft white disc about 28 css px over the photo (question 18). Target: a slim ring (2-3 px stroke, 34-40 px across) that leaves the photo visible. -> Motion designer (scene)
+8. 7.0-7.15 s and 10.5-10.65 s: on both becomes the code card is a blank slab with no text for 0.15 s, and at 7.05 s the old counter card shows through it as a ghost ("One fast flick 5" under the pink); OQA ALIVE ENTRANCE flags 10.6 s as an instant arrival. Target: the outgoing card gone (opacity 0) before the incoming card passes 50 %, and the first code line ("THE CSS", ".photo {") readable within 0.1 s of the slab filling. -> Motion designer (scene)
+9. 2.0-2.75 s and 5.75-6.25 s: only the light scan moves (0.1-1.4 % change per 0.25 s). Target: a second named act in each, 3-6 % change, e.g. photo 7 settles with a 6 px overshoot and the skipped dots 2-6 blink once coral in turn. -> Motion designer (scene)
+LOCKED: 2 of 2 hold (theme: night ground, coral only on the problem (counter, "five photos?", Skipped 5), mint only on the fix, one card set turning into the next; several in play in every hold, thinly at 2.0-2.75 and 5.75-6.25 s, fix 9)
+What keeps it from 8 (and from 75's 22): the code beat, the middle fifth of the reel, looks like a different design (light slab, faint code, a smear on the key word), and the end of the fix beat crowds the caption again.
+CRITIC: NOT READY (must-fix 1-5: caption over the counter card 13.0-14.2 s, code card contrast and dark surface 7.3-10.5 s, scan blob on the code 7.75-8.0 and 9.4-9.6 s, the fix counter's missing "skipped" unit 11.0-14.6 s, the whole hook question at frame 0)
+HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, round 1): judged on the local preview, 20/30 (C6 M7 Cl7), below 75's 21-22; NOT READY until fixes 1-5 are in, 6-9 before the render if cheap; I confirm the draft on this list. LOCKED: 2 of 2 hold. The client is most likely to react to the pale pink code card at 7.3-10.5 s.
+PREFLIGHT-ALL: PASS 61e35e85 (showreel-76-snapstop, 42 s)
+
+## ROUND 1 FIXES (builder, 13 Dec, before draft #2)
+1. Caption gap: #page2/#tog2 at 222/574, tog2 86 px tall: tog2 bottom 662-671 px vs the pill top 729 (58 px+ clear at 12.5-13.6 s, measured in the scene); hook counter card 88 px tall and the opening camera 1.01x: bottom ~716-727 vs 729 at 4 s (tight; SPREAD fails 12-14 % when the set is lifted higher, so the hook set stays here).
+2. Code card on the dark card surface (#4a1f3a -> #3a172d), code text #fbeef2 / #e3c2d2, comment #c0a0b2 (about 6:1).
+3. Kit fix (scripts/kit/beats.js PB.act scan): on a line of text the light is a 3 px band under the words, never a wash over them (ground rule 8: fixed in the kit, re-inlined here).
+4. Fix counter labelled "Photos skipped" (mint) like the problem counter.
+5. The whole question is on screen, dimmed to 28 %, from frame 0; each word lights as it is spoken.
+Also from draft #1's full-size fails: photos 14 % toward grey (HARMONY chroma), sun discs at 26 % (BULK), fingertip as a 3 px ring (BULK, critic item 7), extra second-actor acts in the quiet stretches (critic item 9: counter sparks, card nudges, chip nudges, card glows).

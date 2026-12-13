@@ -2064,7 +2064,7 @@ var PB = (function(){
 
   // PB.act(kind, at, o): one small supporting move on a prop (o.el), so a hold is never one thing moving alone. Kinds (o.d sets the length where it has one):
   //   tap    a fingertip (default; o.size 46 px) settles on o.fx, o.fy of the target (default its lower right, clear of the label), presses at `at` and a ripple opens (o.ring colours it and adds the arrival ring); o.look 'arrow' = the old dark pointer gliding in from o.from
-  //   scan   a soft highlight sweeps across a line of text or a card (left to right, o.d 0.7 s; o.color)
+  //   scan   a soft highlight sweeps across a line of text or a card (left to right, o.d 0.7 s; o.color); on a line of text a 3 px band under the words, never a wash over them (o.line forces either)
   //   pop    the target swells 12 % and settles (o.d 0.4 s): "look here"
   //   nudge  a small wiggle (5 deg, 3 swings in o.d 0.5 s): "this one is wrong" / "try me"
   //   blink  a text caret blinks at o.x px inside the target until o.until (a slot waiting to be filled)
@@ -2101,7 +2101,9 @@ var PB = (function(){
       if (o.ring) PL.arrive(el, at + .02, { id: idOf(el) + '-tap' + at.toFixed(1), color: o.ring === true ? undefined : o.ring });
       r.t0 = t0; r.t1 = t1; CUES.push({ t: +at.toFixed(3), kind: 'tap', id: idOf(el) }); } }
     else if (kind === 'scan') { var d = o.d || .7, w0 = el.offsetWidth, bw = Math.max(40, w0 * .34);
-      var bar = actor(el, 'left:0;top:8%;height:84%;width:' + bw + 'px;z-index:5;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,0),' + (o.color || 'rgba(255,255,255,.42)') + ',rgba(255,255,255,0))');
+      /* 76 critic round 1 (13 Dec): a wash over a text line read as a white blob hiding the words at phone size; on a line of text (or o.line) the light runs as a thin 3 px band under the words */
+      var onText = o.line != null ? o.line : (el.offsetHeight < 90 && (el.textContent || '').trim().length > 0);
+      var bar = actor(el, (onText ? 'left:0;bottom:1px;height:3px;' : 'left:0;top:8%;height:84%;') + 'width:' + bw + 'px;z-index:5;border-radius:' + (onText ? 2 : 8) + 'px;background:linear-gradient(90deg,rgba(255,255,255,0),' + (o.color || 'rgba(255,255,255,.42)') + ',rgba(255,255,255,0))');
       PK.fx(bar, function(t){ if (t < at || t > at + d) return { o: 0 }; var k = SM(P(t, at, at + d)); return { tx: k * (w0 - bw), o: Math.sin(Math.PI * k) }; }); }
     else if (kind === 'pop') { var dp = o.d || .4, amp = o.amp || .12; PK.fx(el, function(t){ var p = P(t, at, at + dp); return p > 0 && p < 1 ? { s: 1 + amp * Math.sin(Math.PI * p) * (1 - .3 * p) } : null; }); CUES.push({ t: +at.toFixed(3), kind: 'pop', id: idOf(el) }); }
     else if (kind === 'nudge') { var dn = o.d || .5; PK.fx(el, function(t){ var p = P(t, at, at + dn); return p > 0 && p < 1 ? { rz: (o.deg || 5) * Math.sin(6 * Math.PI * p) * (1 - p), origin: '50% 50%' } : null; }); }
