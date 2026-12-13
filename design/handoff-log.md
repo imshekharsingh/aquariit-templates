@@ -3938,3 +3938,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Kit: PL.type centres one-line pills/chips/buttons; finish rim takes a covering child's radius; PB.act (tap, scan, pop, nudge, blink, emit) + PB.relay (overlapping chains); PB.style (crisp, bouncy, glide, paper); PB.reset removes actors (orphans froze after setVoice). Checks: scripts/qa/text-fit.mjs (TEXT FIT in every draft report, report-only to 20 Dec, open-items row 53) and MOTION M7 LONELY HOLD.
 - Workflow: starter picks the least recently used style (design/kit-styles.json) and names it in the scene; direction card gains `Kit PB` and `Kit cast` lines; gold.md "Acts, relays and styles"; skills motion-designer v9, art-director v7, critic v4. Stale finish/look copies re-inlined in older scenes (popcorn-decoy: finish block only).
 - 74-download v4 (crisp): supporting cast in every hold (0 lonely holds, 3.4 acting per moment), "download" chip centred on its code line; local PREFLIGHT-ALL PASS, TEXT FIT PASS. Draft #7 from claude/kit-text-fit.
+
+## 13 Dec 2026 - round 5 fixes on 74-download (project thread)
+- Draft #7 (v4) PASS acf8d305 in the app, run 49081871477. Critic round 5: 6/6/7 NOT READY (label off the button centre, code one line, cheap end hold, code hold reads still).
+- Kit: tap = fingertip + ripple (arrow optional), emit = radial spark burst, new acts scroll and glow, become newborn grows from 70 % at most; MOTION M7 visible-change floor. Scene v4.1: fixes 1-5 and 9. Local PREFLIGHT-ALL PASS d4e63e14. Draft #8 from claude/kit-round5-fixes.

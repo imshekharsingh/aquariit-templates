@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: v4 (style crisp, supporting cast in every hold, text fit) on claude/kit-text-fit; draft #7 next, then a critic round on it. Client 12:41 IST: text positions + overlapping motion with variety, $50 bucket.
+STEP: draft #7 PASS acf8d305 in the app (run 49081871477, v4). Round 5 (6/6/7, NOT READY) fixes on claude/kit-round5-fixes (v4.1): label centred, code on 3 lines, fingertip taps, spark bursts, readable acts in every hold; local PREFLIGHT-ALL PASS d4e63e14, TEXT FIT PASS, MOTION 0 lonely holds. Draft #8 next.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -249,3 +249,52 @@ CRITIC: NOT READY, not ready for draft #6. Must fix: 1, 2, 3 (the first become i
 HAND-OFF (Critic -> owner chat / Motion designer / Art director, 13 Dec): round 4 list above (8 fixes: kit 1, 2, 5, 6; scene 3, 4, 7; workflow 8). LOCKED: 3 of 3 hold.
 
 ## DRAFT #6 (v3.6, run 49077933562, branch claude/kit-review-round3): DRAFT: PASS 9391feea, in the app (14 MB). MOTION WARN one frame (btn/vpg 1.27-1.30 s).
+
+## REVIEW ROUND 5 (v4, critic)
+Critic session, 13 Dec 2026, DRAFT round 5 (the client approved more rounds). Judged from the local preview /tmp/v4/preview.mp4 (360x640, 10 fps, picture as the draft; its voice is fake, so sound is not judged) at 4 fps with a per-frame change count, and from the scene (scripts/explainer/74-download.html at commit a5377262, 540x960 at 2x, window.seek; boxes and opacity read from the DOM at 1.13-1.50 s, 9.17-9.30 s, 11.0 s and 16.0 s). Local scene timing uses estimated words, so scene times after 12 s differ from the preview (the preview's end card lands at 14.5 s). Contact sheets: /mnt/project-files/download-reel/review5/ (preview-4fps, scene-key-times, become1, zoom-code-2x, zoom-button-end-2x). Checks run here: TEXT FIT PASS; MOTION WARN (M1 #btn/#vpg 1.27-1.30 s; acting 2.85 per moment, lonely holds 0, longest set 6.1 s). Built nothing in this reel. There is still no builder hand-off line after round 4; the change list came in the brief that started this session.
+CLIENT NOTES: 4 of 9 hold (drafts #2-#6, 11:52 and 12:41 IST): "one object becomes the next" PASS at phone speed (become 1 now grows out of the solid button and nothing of the world shows through it; polish in item 6); "cleaner journey in and out" PASS; "relevant to expectations" PASS; "never looks tiny" FAIL (the code card is still one line, 91 x 18 % of the frame, 3.5-9.2 s); "living world, hero forward and settles" FAIL (the forward step cannot be seen at 360 px; unchanged since round 1); "world a bit more playful" (11:52) FAIL (1-2.5 % of pixels change per 0.25 s in the holds at 5.25-7.0 and 15.0-18.5 s); "every text positioned properly, the download text looks off" (12:41) FAIL (the "download" pill over the mint button sits 39 css px left of the button's centre at 10.0-13.0 s; the code chip sits 3 css px from the closing quote with no space); "more than one relevant element moving with overlap, like Ref 42" (12:41) FAIL in two of six holds (5.25-7.25 s and 15.0-18.5 s read as still; the chip hold 7.5-9.0 s and the tray hold 10.0-12.5 s meet it); "variety per reel, never one formula" (12:41) PASS (PB.style crisp, recorded first in design/kit-styles.json; nothing yet to compare against). "Result first" (12:41) n/a: read as how the studio reports to the client; if it was meant for the reel, the owner chat asks, because the approved plan opens on the problem.
+DRAFT REVIEW (critic, 13 Dec, round 5): COMPOSITION 6/10 (t 4.0, 6.0, 11.0, 16.0: the code card is still a thin bar for 6 s, and the "download" pill is off the button's axis; the save card 61 % wide and the end pill are centred), MOTION 6/10 (t 1.27, 6.0, 8.5, 16.0: become 1 is no longer a dissolve and the chip hold is the best hold in the reel, but the cast in the code hold and the end hold cannot be seen on a phone, and the end acts read cheap), CLARITY 7/10 (t 9.0, 11.0, 16.0: text sizes as round 4, all chips, buttons and pills centred inside their own box (TEXT FIT PASS; checked at 2x), but the code reads `"invoice.pdf"download` with no space); LOCKED: 3 of 3 hold.
+What keeps it from 8: the end hold (the frame seen longest) is a still card with five small dots and a desktop arrow tapping it; the code card is a thin bar for 6 s; the "download" label floats off the button's axis.
+
+ROUND 4 ITEMS (status, with evidence)
+1. KIT become: PARTLY. Become 1 (1.13-1.50 s): the button body stays solid (FIXED N11) and the viewer is opacity 1 from its first frame at 1.17 s (FIXED N9). Left: the viewer is an empty dark plate at 1.17-1.23 s (its page at 0 until 1.27 s, then 0.49 and 0.78 at 1.27-1.30 s: MOTION M1 WARN); the invoice card fades in place (0.98 / 0.66 / 0.11 at 1.20 / 1.23 / 1.27 s); the button stays wider than the viewer, so violet "wings" show on both sides of it for about 8 frames (1.20-1.45 s; at 1.27 s the button is 383 css px wide, the viewer 297). Become 3: a lavender rim of the code card around the mint button for 4 frames (9.20-9.30 s; code 490 x 171 vs button 480 x 120 at 9.20 s). Both read as morphs at phone speed.
+2. KIT world plays at 360 px: OPEN. 1.7-2.4 % of pixels change per 0.25 s at 5.25-7.0 s and 0.8-2.6 % at 15.0-18.5 s (target 4-8 %).
+3. SCENE code card 2-3 lines: OPEN (91 x 18 %, one line, 3.5-9.2 s).
+4. SCENE change in the hero every 1.2 s: PARTLY. The cast now acts in every hold (DOM), but the code-line scans (5.25-7.0 s) cannot be seen at 360 px, and the end hold's acts are small and one after another.
+5. KIT forward visible at 360 px: OPEN.
+6. KIT ground + SCENE hero at frame 0: OPEN. 0.0-0.25 s: "Why" and the lifted ground oval only; card and button arrive at about 0.3-0.5 s.
+7. SCENE button first + coral tap ring: PARTLY. A cursor now taps the button twice (story-named, good); no coral ring on the taps.
+8. WORKFLOW MOTION: PARTLY. It now flags 1.27-1.30 s; M7 counts acts in the DOM and printed "lonely holds 0" while 5.25-7.0 and 15.0-18.5 s read as still.
+
+CAST CHECK (client 12:41; skill v4)
+- 0-1.15 s: cursor taps, card and button dealt: relevant, overlapping. PASS.
+- 1.5-3.0 s: viewer bar scan, close-button nudge, page scroll: relevant. PASS (quiet).
+- 3.5-7.4 s: code-line scans and a tag pop, then the small viewer on "opens": relevant, but at 5.25-7.25 s nothing reads as moving at 360 px. FAIL.
+- 7.5-9.0 s: the chip pops, nudges, the caret blinks in the slot, the chip travels and lands: relevant, overlapping. PASS (best hold).
+- 10.0-12.5 s: tap, file flight, ring fills, tick sparks: relevant. PASS.
+- 14.75-18.5 s: bookmark pop, 5 equal mint dots in an arc, a desktop arrow taps the bookmark, a 5 deg tilt: acts follow one another rather than overlap; the dots read as a loading indicator or cheap confetti, the arrow is a desktop pointer on a phone save action, the tilt reads as a glitch. FAIL (decoration, not premium).
+- Variety: PB.style crisp is the first row in kit-styles.json; the direction card's "Kit PB:" line does not yet name the style or the cast.
+
+TEXT FIT at 2x (TEXT FIT PASS, my own look)
+- Chips, buttons, caption pills, "Save it" and the end pill: centred in their own boxes, on their lines, clear of the edges. PASS.
+- dl2 "download" pill above the mint button (10.0-13.0 s): its centre is x 229 css, the button's 268: 39 css px (7 % of the frame) off the axis and not flush with the button's left edge either (61 px in). This is the "download text looks off". TEXT FIT cannot see it: it only checks text inside its own box. FAIL.
+- Code chip (8.9-9.2 s): centred and on its line, but 3 css px after the closing quote, so the line reads `"invoice.pdf"download` (real HTML has a space). FAIL (minor).
+- 3.0-3.25 s: the leaving headline ("the PDF instead?") and the caption "A plain link to a" are on screen together for 2 frames. Polish.
+
+DRAFT REVIEW: FIX (10 items)
+1. SCENE: centre the dl2 "download" pill on the mint button (centre x 268 +/- 2 css, now 229) or seat it on the button's top edge as the attribute's badge, 10.0-13.0 s. -> Art director. WORKFLOW: TEXT FIT gets F5 (a label stacked above or below an object is centred on it within 2 % of the frame width, or flush with one edge) so this is caught. -> Gatekeeper
+2. SCENE: one code space (10+ css px at the 42 px code size) between the closing quote and the chip, 8.9-9.2 s; target reads `<a href="invoice.pdf" download>`. -> Motion designer
+3. SCENE: code card on 2-3 lines at 25 %+ of the frame height (now 91 x 18 %, one line), 3.5-9.2 s (open since round 1). -> Art director
+4. KIT (PB.act emit, tap) + SCENE: the end hold 14.75-18.5 s carries 2-3 story acts that overlap and read at 360 px: 4-8 % of pixels changing per 0.25 s (now 0.8-2.6 %). Replace the 5 equal dots with a story act (for example the saved file drops into the bookmark and a "1 saved" counter ticks, or one mint ring sweeps out from the contact); replace the desktop arrow with the kit's touch ring; drop the 5 deg tilt. Kit: emit sparks of mixed size and life that burst from the contact point, never an even arc of equal dots. -> Motion designer
+5. SCENE: the code hold 5.25-7.25 s gets 2 acts that read at 360 px with overlap (for example the small viewer's page scrolls while its close button pulses coral, and `href` lights as "just opens" is said); now 1.7-2.4 % change. WORKFLOW: MOTION M7 also needs a visible-change floor (3 % of pixels per 0.25 s in the hold) so a DOM-only act does not count. -> Motion designer, Gatekeeper
+6. KIT (become), polish: become 1 at 1.17-1.45 s: the old button shrinks to the viewer's width (no wings over 1 frame; now 8), the viewer's page at opacity 1 from its first frame (now 0 / 0.49 / 0.78), the invoice card leaves moving (up and out) rather than fading in place at 1.20-1.27 s. Target: MOTION M1 clean. Same rim rule at become 3, 9.20-9.30 s. -> Motion designer
+7. SCENE + KIT (PL.ground): a hero on screen at frame 0 (now 0.3-0.5 s) and no empty ground oval at 0.0-0.25 s. -> Motion designer
+8. KIT (PB.plan forward): forward step visible at 360 px (world to 50 %, deeper hero shadow). -> Motion designer
+9. SCENE: a coral ring on each problem tap (1.6x the button, alpha 0.5+) at about 0.55 and 1.15 s. -> Motion designer
+10. CARD: the direction card's "Kit PB:" line names PB.style crisp and the cast (PB.act / PB.relay per hold) as built. -> Art director
+Kit block: PL card, ground, type scale, captions, rings and idle on screen; SC deal, small viewer, token and tray land; PB world, style, act and relay on. No piece switched off.
+CRITIC: NOT READY. Must fix: 1, 2, 3, 4, 5 (the off-axis "download" pill and the missing code space the client flagged; the thin code bar; the two holds that still read as one thing on a phone, with the end hold's cheap dots and pointer). 6-10 are needed for 8/10.
+HAND-OFF (Critic -> owner chat / Motion designer / Art director / Gatekeeper, 13 Dec): round 5 list above (10 fixes: kit 4, 6, 7, 8; scene 1-5, 7, 9; card 10; workflow 1, 5). LOCKED: 3 of 3 hold.
+
+## BUILDER HAND-OFF after round 5 (v4.1, claude/kit-round5-fixes)
+Fixed: 1 "download" label centred on the mint button (#dl2 left 100); 2 code space: the slot now starts line 2 after an indent; 3 code card 3 lines (250 px, 26 % of the frame); 4 end hold: fingertip tap with a mint ripple, sparks burst from the touch, card glow, bookmark pop, overlapping (kit: tap = fingertip, emit = radial burst); 5 code hold: 3-line read scan, mini page scrolls while it glows coral, slot answers the chip (kit: scroll, glow; M7 visible-change floor 1.2 %); 9 coral ripples on both problem taps. Kit: become newborn grows from 70 % at most (OQA POP). World speed 3-8 (OQA CALM). Open: 6 (become 1 polish), 7 (hero at frame 0), 8 (forward step), 10 (card line).
