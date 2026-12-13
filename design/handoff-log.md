@@ -3953,3 +3953,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 13 Dec 2026 - owner chat hand-over block 00M (owner chat, Sonnet)
 - Added block 00M to design/owner-handover-current.md: live state, task ids, paused studio daily, quick reels hidden, 74 and 75 status. Nothing else touched.
+
+## 13 Dec 2026 - 76-snapstop built to draft #1 (Web reel auto-build run, project thread)
+- Post day Tue 15 Dec (Mon 14 has 75). Topic bank W25-5: "Why does one swipe skip five photos?" scroll-snap-stop: always (MDN + browser-compat-data read 13 Dec). Script timed on the real voice (voice check 49123116092).
+- Scene scripts/explainer/76-snapstop.html built from 75's structure: glide style (kit-styles row), berry night ground, seven numbered photos that fly 1 -> 7 with dots and a SKIPPED counter reacting in turn, code card with the line rising into its slot from below (no flight over code text), stepping carousel, save card with a mini strip and the code line. Local PREFLIGHT-ALL PASS, CALM median 3.4 / mean 4.5 %, SPREAD 6 %, HUE 325. captions.json postOn 2026-12-15 hidden true; demo-hues.json line.
+- Lessons: SPREAD counts flat card interiors as empty (fill the lower third with text or parts, not a bigger plain card); a bright part that vanishes on a become fails OQA POP (dim it during the selection); calm-check CALM PLAN needs 1.5 s+ still per config step.
