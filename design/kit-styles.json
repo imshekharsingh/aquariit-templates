@@ -1,7 +1,21 @@
 {
  "_note": "Motion style rotation (client, 13 Dec 2026: 'the same strategy doesn't spill over to all reels ... a combination of things so they look newer every time'). scripts/starter.mjs picks the least recently used style for each new reel, prints it, writes the PB.style line note into the scene and records it here. A builder may pick another style with a reason on the direction card (Kit PB line); add the row by hand then. Styles live in scripts/kit/beats.js STYLES.",
- "rotation": ["crisp", "bouncy", "glide", "paper"],
+ "rotation": [
+  "crisp",
+  "bouncy",
+  "glide",
+  "paper"
+ ],
  "used": [
-  { "reel": "showreel-74-download", "style": "crisp", "date": "2026-12-13" }
+  {
+   "reel": "showreel-74-download",
+   "style": "crisp",
+   "date": "2026-12-13"
+  },
+  {
+   "reel": "showreel-75-reducemotion",
+   "style": "bouncy",
+   "date": "2026-12-13"
+  }
  ]
 }
