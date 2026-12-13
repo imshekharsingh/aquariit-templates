@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: v3 (rebuilt on the beat planner, scripts/kit/beats.js) PREFLIGHT-ALL PASS c88ac324 and MOTION PASS locally; draft #3 next. No render before a Good and a post date.
+STEP: v3 draft #3 PASS and in the app (run 49067506846); waiting for the client's Good / Not yet. No render before a Good and a post date.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -81,3 +81,7 @@ Motion read (review/kit/beats-2026-12-13.md): five gaps, none of them colour (hi
 ## V3 (beat planner rebuild, branch claude/web-74-download-v3)
 Built from PB.plan (direction card "Kit PB:"). Local: PREFLIGHT-ALL PASS c88ac324; MOTION PASS (0 ghosts, 16 flights seen and rewarded, 3 % of objects on screen at 0 s, longest set 4.5 s); SAFE ok; OVERLAP none; FLOW continuity 78 %; ELEMENT SOUND 72/74. LOOKKIT WARN: text scaled at rest by the camera zoom (1.04x) and the button breath.
 Kit fix found while building: the beat planner's header comment held its own markers, so a second kit-inline broke the scene; fixed in scripts/kit/beats.js. Become now hands over in 0.15 s on the old box (OQA POP) and inner parts start at 30 % of the move; travel reward 'pop' for a slot inside text (TEXT CLEAR).
+
+## DRAFT #3 (v3, run 49067506846, branch claude/web-74-download-v3): DRAFT: PASS c88ac324, draft #3 in the app (14.3 MB; push waits for the grade)
+24 pass, 0 fail, 4 warn: FLICKER (0.43-0.53 s, 5.23-5.53 s: the deal-in and the small viewer), N5 0 high ticks, N4 no 180 px key word, LOOKKIT (tok2 passes over ">" at 8.53 s; text scaled at rest by the 1.04x camera). MOTION PASS. -14.0 LUFS, true peak -2.6. Pack ref-42: T9-T13 meet, 2 miss (S4/S9 as on every kit reel).
+
