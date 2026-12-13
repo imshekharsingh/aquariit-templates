@@ -153,4 +153,7 @@ FIX (0 items).
 What keeps it from 8: unchanged from the draft #2 confirm (the world reacts inside one card at a time; second actor's change under 3 % of the frame).
 CRITIC: READY (draft #4, 22/30; the render may go once the client's reaction to draft #4 is not a Not yet; sound and the last word are judged by ear on the final MP4)
 HAND-OFF (Critic -> owner chat / Gatekeeper, 13 Dec, confirm on draft #4): overshoot fix holds (minimum 8.3 px at the toggle's landing, 19-26 px at rest, #page2 clear of the chip, headline and safe top); 22/30; no fixes; READY for the one render pending the client's draft #4 reaction; LOCKED: 2 of 2 hold.
-PREFLIGHT-ALL: PASS f922ac3a (showreel-75-reducemotion, 51 s)
+PREFLIGHT-ALL: PASS 5d1d2278 (showreel-75-reducemotion, 46 s)
+
+## RENDER #1 (13 Dec 2026, run 49103196679): FAILED Output QA BULK
+OQA BULK: FAIL solid near-white shapes over 150 px for 0.5 s+: 0.0-7.5 s, 11.5-14.0 s (largest 347 px at 7.0 s). The draft-size check passed (none); the render reads the pastel tiles, code card and switch knobs whiter. Fix (builder): tiles, code card x0.86 (code card x0.8), knob #b9ccd4 -> #98aab2, tile image circle .3 -> .18 white; local near-white core at S<0.3 dropped 14748 -> 578 px. Next: draft #5, client Good, render #2.
