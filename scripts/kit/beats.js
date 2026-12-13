@@ -64,7 +64,7 @@ var PB = (function(){
     PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > done + .3) return null; var k = kAt(t);
       return { tx: dx * (1 - k), ty: dy * (1 - k), s: mix(s0, 1, k), origin: '50% 50%', o: u2 > 0 ? 1 : 0 }; });   /* solid from its first frame: it starts small inside the old shape, so the frame changes little (OQA POP) and nothing is seen through it (round 3) */   // even scale: the text inside is never squashed; 0.15 s fade over solid A (OQA POP safe)
     var settle = 0, inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .04;
-    if (b.draw != null ? b.draw : OPT.draw) drawParts(B, at - .03, { body: false, span: .7 }); else
+    if (b.draw != null ? b.draw : OPT.draw) drawParts(B, at - .12, { body: false, span: .6, stagger: .04 }); else   /* 76 draft: from at - .03 the newborn showed an empty flat block for 2 frames (OQA POP 10.07 s); its first parts now land with the shape */
     inner.forEach(function(e, i){ var t0 = at + .05 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 6 * (1 - k) }; }); });   // the parts come with the shape: no blank box
     // the old object's companions LEAVE (never vanish on one frame, never a see-through layer over the new object): up 48 px and gone in 0.22 s from the change
     list(b.leave).forEach(function(e, i){ var t0 = at - .08 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .22); if (k >= 1) return { o: 0 }; return { ty: -90 * k * k, s: 1 - .35 * k * k, o: 1 - SM(P(k, .55, 1)) }; }); });   /* leaves solid (shrinks and moves away), fades only in its last 0.1 s (round 3) */
