@@ -158,3 +158,15 @@ PREFLIGHT-ALL: PASS 5d1d2278 (showreel-75-reducemotion, 46 s)
 ## RENDER #1 (13 Dec 2026, run 49103196679): FAILED Output QA BULK
 OQA BULK: FAIL solid near-white shapes over 150 px for 0.5 s+: 0.0-7.5 s, 11.5-14.0 s (largest 347 px at 7.0 s). The draft-size check passed (none); the render reads the pastel tiles, code card and switch knobs whiter. Fix (builder): tiles, code card x0.86 (code card x0.8), knob #b9ccd4 -> #98aab2, tile image circle .3 -> .18 white; local near-white core at S<0.3 dropped 14748 -> 578 px. Next: draft #5, client Good, render #2.
 CURRENT DRAFT: #5 (13 Dec 2026, run 49106974550, PASS 5d1d2278, in the app): colour-only change from #4 (BULK fix), same motion and story.
+DRAFT #5 (13 Dec 2026 17:51 IST): Good (client in the project thread: "yes", answering "reply Good here")
+
+## CONFIRM ON DRAFT #5 (critic)
+Checked on the local scene (uncommitted tree, colour-only diff from #4: tiles, #e1-#e3, #code, #kn/#kn2, tile circle .3 -> .18; no position, timing or motion line changed), frames at 10 fps, viewed at 4.0, 9.3 and 12.5 s; WCAG contrast of the code text against the new #code gradient.
+CLIENT NOTES: 0 of 0 hold (draft #5; CLIENT holds only the CURRENT DRAFT and DRAFT #n reaction lines, no formal client note lines; draft #5 reaction: Good)
+Colours: the toned tiles (#c297c9 / #b5a3db / #ce97aa tops) still read as three distinct pastel products on the dark page card at 4.0 and 12.5 s, hue order unchanged, the rose tile still apart from the coral of "dizzy?" (LOCKED 1). The knob #98aab2 still reads clearly against the mint track (12.5 s). The code card is now a mid mauve (#a48bb9 -> #977cae) and sits closer to the world's depth, a gain against the near-white slab of #4.
+Code legibility: code lines #2a1638 on the card 5.5:1 top, 4.6:1 bottom (was 8.7 / 6.7): pass at 20 px DM Mono, readable at 9.3 s; the mint (prefers-reduced-motion) slot unaffected. The "THE CSS" tag #6e5682 drops to 2.1 / 1.8:1 (was 3.3 / 2.6): faint at phone size (9.3 s), a label, not story text.
+CONFIRM REVIEW (critic, 13 Dec, draft #5): COMPOSITION 7/10 (4.0, 9.3, 12.5 s), MOTION 7/10 (unchanged from #4), CLARITY 8/10 (8.5, 9.3, 13.0, 13.5 s) = 22/30; LOCKED: 2 of 2 hold
+FIX (1 item, polish, not blocking): 1. 9.1-11.0 s #ctag colour #6e5682 -> a darker plum with 3:1+ on #977cae (e.g. #4a3560), colour only, no BULK effect -> Motion designer (carry to the next reel if it would cost a render).
+What keeps it from 8: unchanged from the draft #2 confirm (the world reacts inside one card at a time; second actor's change under 3 % of the frame).
+CRITIC: READY (draft #5, 22/30; client Good on #5; render #2 may go; sound and the last word are judged by ear on the final MP4)
+HAND-OFF (Critic -> owner chat / Gatekeeper, 13 Dec, confirm on draft #5): toned colours read well, code text 4.6-5.5:1 legible; one optional polish (THE CSS tag contrast 1.8-2.1:1); 22/30; READY for render #2; LOCKED: 2 of 2 hold.
