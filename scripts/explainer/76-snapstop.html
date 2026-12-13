@@ -24,7 +24,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#ff8a5c}
 #page{left:40px;top:290px;width:460px;height:310px;border-radius:28px}
-#page2{left:40px;top:222px;width:460px;height:330px;border-radius:28px}
+#page2{left:40px;top:218px;width:460px;height:316px;border-radius:28px}
 #h1,#h1b{left:26px;top:20px;color:#fbeef2;font-weight:800;font-size:22px;white-space:nowrap}
 #sb,#sbb{left:26px;top:56px;color:#c39aab;font-size:20px;white-space:nowrap}
 .vp{position:absolute;left:20px;top:98px;width:420px;height:176px;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.18)}
@@ -67,6 +67,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #bmt{left:0;top:250px;width:360px;text-align:center;color:#fbeef2;font-weight:800;font-size:28px;white-space:nowrap}
 #rm{left:226px;top:244px;width:254px;height:58px;border-radius:29px;background:#3a1420;color:#fbeef2;font-weight:700;font-size:22px;line-height:58px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,138,92,.4)}
 #fing,#fing2{left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(255,246,240,.12);border:3px solid rgba(255,246,240,.85);box-shadow:0 4px 10px rgba(0,0,0,.3);pointer-events:none}
+#big,#big2{left:0;top:124px;width:540px;height:86px;text-align:center;white-space:nowrap;font-weight:800}
+#big b,#big2 b{display:inline-block;font-size:75px;line-height:86px;vertical-align:middle}
+#big i,#big2 i{display:inline-block;font-style:normal;font-size:22px;line-height:86px;vertical-align:middle;margin-left:14px;color:#fbeef2}
 #endcap{left:40px;top:684px;width:460px;padding:14px 0 14px;border-radius:36px;background:#12070c;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
 </style>
 </head>
@@ -86,6 +89,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
   <div id="page2" class="a"><div id="h1b" class="a">New arrivals</div><div id="sbb" class="a">lumo.store · swipe</div>
     <div id="vp2" class="vp"><div id="strip2" class="strip"></div></div><div id="dots2" class="dots"></div><div id="fing2" class="a"></div></div>
   <div id="tog2" class="a"><div id="tgl2" class="a">One flick</div><div id="tgs2" class="a">Photos skipped</div><div id="cnt2" class="a">0</div></div>
+  <div id="big" class="a" data-ps-light="off"><b id="bign">5</b><i id="bigl">skipped</i></div><div id="big2" class="a" data-ps-light="off"><b id="bign2">1</b><i id="bigl2">photo, of 7</i></div>
   <div id="badge" class="a"><div id="bvp" class="a"><div id="bstrip" class="a"></div></div><div id="e1" class="et"></div><div id="e2" class="et"></div><div id="e3" class="et"></div><div id="bmt" class="a">Save it</div><div id="bcode" class="a">scroll-snap-stop: always;</div></div>
   </div>
   <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>product</span> <span>gallery.</span></div>
@@ -1897,13 +1901,14 @@ var PB = (function(){
   var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
-  function reset(){ BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+  function reset(){ DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
     if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
   // deal: in reading order (top to bottom, then left to right) unless b.order === false; a short rise (80 px at 1080) so a part never crosses the next one's place
   function deal(b){ var els = list(b.els); if (b.order !== false) els = els.map(function(e){ return { e: e, r: rect(e) }; }).sort(function(p, q){ return Math.abs(p.r.y - q.r.y) > 8 ? p.r.y - q.r.y : p.r.x - q.r.x; }).map(function(x){ return x.e; }); var r = SC.deal(els, b.at, { from: b.from || sty().deal, lift: b.lift == null ? 40 : b.lift, g0: b.g0, g1: b.g1 }), fly = 8 * F;
     els.forEach(function(e, i){ var a0 = r.times[i]; PK.fx(e, function(t){ return t >= a0 && t < a0 + .12 ? { o: (t - a0) / .12 } : null; }); });   // eased in over 0.12 s (OQA POP: never 80 % of a change in 2 frames)
+    if (b.draw != null ? b.draw : OPT.draw) els.forEach(function(e, i){ drawParts(e, r.times[i], typeof b.draw === 'object' ? b.draw : {}); });   // drawn, part by part (PB.draw)
     els.forEach(function(e, i){ var land = r.times[i] + fly; if (b.ring !== false) PL.arrive(e, land, { id: idOf(e) }); CUES.push({ t: +land.toFixed(3), kind: 'deal', id: idOf(e) }); });
     if (els.length > 1) { var g = (r.times[1] - r.times[0]) * 1000; if (g < 33 - .5 || g > 133.5) WARN.push('deal at ' + b.at.toFixed(2) + ' s: first stagger ' + g.toFixed(0) + ' ms (33-133 ms, pack ref-42 T4)'); }
     return { t0: r.t0, t1: r.t1 }; }
@@ -1930,6 +1935,7 @@ var PB = (function(){
     PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > done + .3) return null; var k = kAt(t);
       return { tx: dx * (1 - k), ty: dy * (1 - k), s: mix(s0, 1, k), origin: '50% 50%', o: u2 > 0 ? 1 : 0 }; });   /* solid from its first frame: it starts small inside the old shape, so the frame changes little (OQA POP) and nothing is seen through it (round 3) */   // even scale: the text inside is never squashed; 0.15 s fade over solid A (OQA POP safe)
     var settle = 0, inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .04;
+    if (b.draw != null ? b.draw : OPT.draw) drawParts(B, at - .03, { body: false, span: .7 }); else
     inner.forEach(function(e, i){ var t0 = at + .05 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 6 * (1 - k) }; }); });   // the parts come with the shape: no blank box
     // the old object's companions LEAVE (never vanish on one frame, never a see-through layer over the new object): up 48 px and gone in 0.22 s from the change
     list(b.leave).forEach(function(e, i){ var t0 = at - .08 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .22); if (k >= 1) return { o: 0 }; return { ty: -90 * k * k, s: 1 - .35 * k * k, o: 1 - SM(P(k, .55, 1)) }; }); });   /* leaves solid (shrinks and moves away), fades only in its last 0.1 s (round 3) */
@@ -2013,6 +2019,30 @@ var PB = (function(){
   function forward(els, t0, t1){ list(els).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, t0, t0 + .3)) * (1 - OUT3(P(t, t1, t1 + .45))); return k > 0 ? { ty: -8 * k } : null; }); }); FWD.push([t0, t1]); }
   // clearance: the world keeps 28 px off a hero's box from its beat until its set changes (review round 1, 13 Dec: pieces behind a button read as legs)
   function clear(els, t0, t1){ var hb = WORLD ? WORLD.box.getBoundingClientRect() : { left: 0, top: 0 }; CLR.push([t0, t1, list(els).map(function(e){ var r = rect(e); return { x: r.x - hb.left, y: r.y - hb.top, w: r.w, h: r.h }; })]); }
+  // PB.draw(el, at, o) (client 13 Dec 21:34 IST on reel 76: "elements should come alive from zero second and each detail should be observed as we progress ... all the
+  // elements in it as if being drawn"): the card is DRAWN, not dropped: its body wipes in top to bottom (0.3 s) while its parts arrive one after another in reading
+  // order (rise 10 px, a picture or shape also grows from 90 %; text only rises, never scales). Parts = children, opened up when a child covers 30 %+ of the card
+  // (a viewport, a strip) or holds 4+ similar pieces (a dot row); parts clipped out of view are skipped. o.stagger 0.06 s, o.span 0.9 s at most, o.body false keeps the body.
+  function drawParts(root, at, o){ o = o || {}; var R = rect(root), area = Math.max(1, R.w * R.h), out = [];
+    var vis = function(e){ var r = rect(e); return r.w > 1 && r.h > 1 && r.x < R.x + R.w && r.x + r.w > R.x && r.y < R.y + R.h && r.y + r.h > R.y; };
+    (function walk(e, depth){ [].slice.call(e.children).forEach(function(c){ var pl = c.getAttribute('data-pl'); if (pl && pl !== 'part') return; var r = rect(c), kids = [].slice.call(c.children).filter(function(k){ return !k.getAttribute('data-pl'); }), txt = [].some.call(c.childNodes, function(n){ return n.nodeType === 3 && n.textContent.trim(); });
+      if (depth < 3 && kids.length && !txt && (r.w * r.h > .3 * area || kids.length >= 4)) walk(c, depth + 1); else if (vis(c)) out.push(c); }); })(root, 0);
+    out = out.map(function(e){ return { e: e, r: rect(e) }; }).sort(function(p, q){ return Math.abs(p.r.y - q.r.y) > 8 ? p.r.y - q.r.y : p.r.x - q.r.x; }).map(function(x){ return x.e; });
+    var st = Math.min(o.stagger || .06, (o.span || .9) / Math.max(1, out.length)), t1 = at;
+    out.forEach(function(e, i){ var t0 = at + .08 + i * st, isText = (e.textContent || '').trim().length > 0 && !e.children.length; t1 = Math.max(t1, t0 + .3);
+      PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = P(t, t0, t0 + .3); if (k >= 1) return null; var q = 1 - Math.pow(1 - k, 3), b = q + .06 * Math.sin(Math.PI * q) * (1 - k);
+        return isText ? { o: Math.min(1, k / .5), ty: 10 * (1 - b) } : { o: Math.min(1, k / .5), ty: 10 * (1 - b), s: .9 + .1 * b }; }); });
+    if (o.body !== false) { var rad = parseFloat(getComputedStyle(root).borderRadius) || 0; PK.fx(root, function(t){ var k = P(t, at, at + .3); if (k >= 1) return null; var q = 1 - Math.pow(1 - k, 3); return { clip: 'inset(0 0 ' + (100 * (1 - Math.max(.04, q))).toFixed(2) + '% 0 round ' + rad + 'px)' }; }); }
+    DRAWN.push({ id: idOf(root), at: +at.toFixed(3), parts: out.length, t1: +t1.toFixed(3) }); return { t0: at, t1: t1, parts: out.length }; }
+  var DRAWN = [];
+  // PB.spot(el, at, until, o): the empty-space answer (client 13 Dec 21:34 IST: "elements jump forward, play their part and step aside, settle down"): el JUMPS forward
+  // (1.06x, up 14 px, over its neighbours) at `at`, plays until `until`, then settles back (0.45 s); o.aside = the others step aside meanwhile (0.95x, 85 % light, o.dx px
+  // sideways, default 0) and return when it settles. o.s, o.dy tune the jump.
+  function spot(el, at, until, o){ o = o || {}; var s1 = o.s || 1.06, dy = o.dy == null ? -14 : o.dy;
+    PK.fx(el, function(t){ var k = OUT3(P(t, at, at + .3)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 + (s1 - 1) * k, ty: dy * k } : null; });
+    var z0 = el.style.zIndex; PK.fx(el, function(t){ el.style.zIndex = t >= at && t < until + .45 ? '6' : z0; return null; });
+    list(o.aside).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, at, at + .35)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 - .05 * k, bri: 1 - .15 * k, tx: (o.dx || 0) * k } : null; }); });
+    CUES.push({ t: +at.toFixed(3), kind: 'pop', id: idOf(el) }); return { t0: at, t1: until + .45 }; }
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
@@ -2136,10 +2166,142 @@ var PB = (function(){
     var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
-  return { world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+  return { draw: function(el, at, o){ need(); return drawParts(el, at, o); }, drawn: function(){ return DRAWN.slice(); }, spot: spot, world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
 })();
 /*beats:end*/
 if (typeof PB !== 'undefined') PB.install();   // BEATS (13 Dec 2026, scripts/kit/beats.js): the story beats are planned in build() with PB.plan (design/gold.md "Beat planner")
+/*kitsound:begin*/
+// Kit sound (PS), 13 Dec 2026 (client, on reel 75: "On the audio, I don't see much happening there. We should get more done with audio elements, such as
+// sounds as things happen on the screen without breaking the audio apart"). Reel 75 had 8 sounds for 9 hand-placed cues in 18 s (0.67 a second): the kit's
+// beats and acts moved things on screen but cued nothing, so every sound was placed by hand and most moments stayed silent.
+// This piece listens to the kit itself. At PK.publish it reads every planned moment from the SAME timing the picture uses and adds a matching cue:
+//   PB.plan beats   deal -> a tuned pop per landing (a stagger climbs the bed's chord) · become -> soft air into the change + a touch on it
+//                   travel -> air that follows the flight across the stereo field + a landing (snap; 'burst' = the accent hit; 'pop' = a small pop)
+//                   into -> a soft swish as the old set makes room
+//   PB.act / relay  tap -> touch · pop -> pop · nudge -> tick · glow -> a high soft blip · emit -> a short shimmer · scan -> a breath of air · scroll -> rustle
+//                   blink -> one tick on its first blink
+//   PL.arrive       a ring on its own (not already a deal or travel landing) -> a blip
+// Clean, not busy: a cue the scene placed by hand within 0.12 s wins (the auto one is dropped); beats come before acts; at most 3 element sounds in any
+// second (the detail bus merges and checks the same: scripts/showreel/detail.py, 4 a second fails); air sounds (move, swish, shimmer) 0.6 s apart at least;
+// a looped act sounds again on the same object only after 2.5 s (a relay on repeat is a pattern, not a drone).
+// Under the voice: element sounds go on the detail bus (FX_DB, 17 dB under the voice's speech peak); every effect that starts on a KEY word (the caption keys
+// PL.captions was given) is ducked a further key_db (6 dB) by the mixer (mix.keys). A soft room tone (mix.tone, dB under the voice's speech peak) sits under
+// everything so the gaps between phrases never drop to digital silence.
+// It also marks the world and the act actors for ELEMENT SOUND (the world drifts under the bed and the room tone; an actor rides its act's cue), and every
+// element a beat or act moves, so scenes no longer list them by hand (kit TODO from reel 75).
+// Act light (client, 13 Dec 2026: "edges do not glow as the objects start to play"): when an object starts to play (a deal or travel landing, the newborn of a
+// become, or its first act after 1.5 s at rest) a coloured rim light swells on its edge with the sound: drawn OUTSIDE the box (2 px ring + 12 px glow, 30 %
+// alpha, in 0.15 s, out by 0.55 s), so it never sits on text; the colour is the reel's accent, pushed to a saturated, darker tone if it is near-white (BULK);
+// one light per object per 1.2 s and never on a box over 45 % of the frame (CALM). Off per object: data-ps-light="off"; for the reel: PS.on({ light: false }).
+// Report: window.CUES.moments = { n, m, miss } -> sound.py prints "SOUND MOMENTS: n of m on-screen moments carry a sound" (in the draft report).
+// Options: PS.on({ g, tone, keyDb, keys: [extra key times], off: ['emit', ...] kinds to leave silent }) · PS.off() for a scene that places all sound by hand.
+// Needs PK (premium.js); reads PB (beats.js), PL (look.js) and KM (web kit) when they are there. Pure function of the plan: no random, no Date.now.
+// Own file and its own markers in the scene (kitsound:begin / kitsound:end), so scenes built before it never change.
+var PS = (function(){
+  var TRAV = [];   // the travel beats as the scene wrote them (reward, source, length): PB.timeline keeps only their times
+  var OPT = { g: 1, tone: -38, keyDb: 6, gap: .12, off: [], light: true, lightAlpha: .3 }, ON = true, KEYS = [], installed = false, REPORT = null;
+  var DETAIL = { tick: 1, blip: 1, snap: 1, touch: 1, tap: 1, click: 1, pop: 1, rustle: 1 }, AIRK = { move: 1, swish: 1, shimmer: 1, whoosh: 1, swell: 1 };
+  var BEAT_S = .25, MAX_1S = 3, AIR_S = .6, REP_S = 2.5;
+  function on(o){ ON = true; if (o) for (var k in o) OPT[k] = o[k]; install(); return PS; }
+  function off(){ ON = false; return PS; }
+  function el(id){ if (!id || id.charAt(0) !== '#' || typeof document === 'undefined') return null; try { return document.querySelector(id.split(' ')[0]); } catch (e) { return null; } }
+  function xOf(e){ if (!e || !e.getBoundingClientRect) return 270; var r = e.getBoundingClientRect(), W = (document.documentElement.clientWidth || 540); return Math.max(30, Math.min(510, (r.left + r.width / 2) / W * 540)); }
+  function sizeOf(e){ if (!e) return 'medium'; var w = e.offsetWidth || 0, h = e.offsetHeight || 0, a = w * h; return a < 4000 ? 'small' : a < 45000 ? 'medium' : 'large'; }
+  // a tuned pitch: the nearest chord tone of the bed at t in a register around base (midi), climbing with deg; p = semitones from base
+  function tune(t, base, deg){ var C = window.CUES, bd = C && C.bed; if (!bd || !bd.chords || !bd.bpm) return [0, 3, 5, 7, 10][deg % 5];
+    var bar = 240 / bd.bpm, i = Math.floor((t - (bd.origin || 0)) / bar), ch = bd.chords[((i % bd.chords.length) + bd.chords.length) % bd.chords.length], ns = [];
+    ch.forEach(function(m){ for (var q = m - 48; q <= base + 12; q += 12) if (q >= base - 2 && ns.indexOf(q) < 0) ns.push(q); }); ns.sort(function(a, b){ return a - b; });
+    return ns.length ? ns[deg % ns.length] - base : 0; }
+  // the moments the kit planned, each with its sound(s): { t, kind, id, pri (3 beat, 2 contact, 1 support), cues: [...] }
+  function moments(){ var out = [], dealN = 0, g = OPT.g;
+    var pb = typeof PB !== 'undefined' && PB.cues ? PB.cues() : [], acts = typeof PB !== 'undefined' && PB.acts ? PB.acts() : [], pl = typeof PL !== 'undefined' && PL.timeline ? PL.timeline() : [];
+    pb.forEach(function(c){ var e = el(c.id), x = xOf(e), t = c.t;
+      if (c.kind === 'deal') { var big = sizeOf(e) === 'large'; out.push({ t: t, kind: 'deal', id: c.id, pri: 3, cues: [{ t: t - .06, k: big ? 'snap' : 'pop', g: .9 * g, p: tune(t, 72, dealN++), x: x }] }); }
+      else if (c.kind === 'become') out.push({ t: t, kind: 'become', id: c.id, pri: 3, cues: [{ t: t - .14, k: 'move', d: .34, g: .1 * g, dir: 1, x: x, r: .2 }, { t: t - .02, k: 'touch', g: 1 * g, x: x }] });
+      else if (c.kind === 'travel') { var b = TRAV.filter(function(q){ return Math.abs(q.land - t) < .02; })[0], d = b ? Math.max(.25, b.d) : .34, rw = b && b.reward || 'ring';
+        var src = b && b.from && b.from.nodeType ? xOf(b.from) : x;
+        out.push({ t: t, kind: 'travel', id: c.id, pri: 3, cues: [{ t: t - d, k: 'move', d: d + .04, g: .12 * g, dir: 1, x: src, x2: x }, rw === 'burst' ? { t: t - .04, k: 'hit', g: .1 * g, p: 4, accent: true, x: x } : { t: t - .04, k: rw === 'pop' ? 'pop' : 'snap', g: 1 * g, p: tune(t, 72, 2), x: x }] }); }
+      else if (c.kind === 'into') out.push({ t: t, kind: 'into', id: c.id, pri: 3, cues: [{ t: t + .12, k: 'swish', d: .45, g: .32 * g, x: 270 }] });
+      else if (c.kind === 'tap') out.push({ t: t, kind: 'tap', id: c.id, pri: 2, cues: [{ t: t - .02, k: 'touch', g: .8 * g, x: x }] });
+      else if (c.kind === 'pop') out.push({ t: t, kind: 'pop', id: c.id, pri: 2, cues: [{ t: t, k: 'pop', g: .7 * g, p: tune(t, 72, 3), x: x }] }); });
+    var seen = {};
+    acts.forEach(function(a){ var e = el(a.id), x = xOf(e), t = a.t0, n = seen[a.kind + a.id] = (seen[a.kind + a.id] || 0) + 1;
+      if (a.kind === 'nudge') out.push({ t: t, kind: 'nudge', id: a.id, pri: 1, cues: [{ t: t, k: 'tick', g: .55 * g, p: n % 3, x: x }] });
+      else if (a.kind === 'glow') out.push({ t: t, kind: 'glow', id: a.id, pri: 1, cues: [{ t: t + .05, k: 'blip', g: .5 * g, p: tune(t, 81, n), x: x }] });
+      else if (a.kind === 'emit') out.push({ t: t, kind: 'emit', id: a.id, pri: 2, cues: [{ t: t, k: 'shimmer', g: .45 * g, p: tune(t, 76, n) % 12, x: x }] });
+      else if (a.kind === 'scan') out.push({ t: t, kind: 'scan', id: a.id, pri: 1, cues: [{ t: t + Math.min(.35, (a.t1 - a.t0) / 2), k: 'swish', d: Math.max(.3, Math.min(.7, a.t1 - a.t0)), g: .16 * g, x: x }] });
+      else if (a.kind === 'scroll') out.push({ t: t, kind: 'scroll', id: a.id, pri: 1, cues: [{ t: t, k: 'rustle', d: Math.min(.6, a.t1 - a.t0), g: .6 * g, p: 0, x: x }] });
+      else if (a.kind === 'blink') out.push({ t: t, kind: 'blink', id: a.id, pri: 1, cues: [{ t: t, k: 'tick', g: .45 * g, p: 5, x: x }] }); });
+    var landed = out.filter(function(m){ return m.kind === 'deal' || m.kind === 'travel' || m.kind === 'tap'; });
+    pl.forEach(function(r){ if (r.kind !== 'arrive') return; if (landed.some(function(m){ return Math.abs(m.t - r.t0) < .1; })) return;
+      var e = el(r.id); out.push({ t: r.t0, kind: 'arrive', id: r.id, pri: 2, cues: [{ t: r.t0 - .04, k: 'blip', g: .7 * g, p: tune(r.t0, 81, 1), x: xOf(e) }] }); });
+    return out.filter(function(m){ return (OPT.off || []).indexOf(m.kind) < 0; }).sort(function(a, b){ return b.pri - a.pri || a.t - b.t; }); }
+  function mark(){ var K = typeof KM !== 'undefined' && KM && KM.mark ? KM.mark : function(n, mode){ if (n.getAttribute('data-sfx') !== 'tree') n.setAttribute('data-sfx', mode); };
+    if (typeof document === 'undefined') return;
+    [].forEach.call(document.querySelectorAll('[data-pl=world]'), function(n){ K(n, 'tree', 'kit sound: the living world drifts under the bed and the room tone'); });
+    [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ K(n, 'self', 'kit sound: an act actor rides its act\'s cue'); });
+    var ids = []; if (typeof PB !== 'undefined') { (PB.cues ? PB.cues() : []).forEach(function(c){ (c.id || '').split(' ').forEach(function(i){ ids.push(i); }); }); (PB.acts ? PB.acts() : []).forEach(function(a){ ids.push(a.id); }); }
+    ids.forEach(function(i){ var e = el(i); if (e) K(e, 'tree', 'kit sound: its beat or act carries the cue'); }); }
+  // ---------- act light ----------
+  function rgbOf(c){ var d = document.createElement('i'); d.style.color = c; document.body.appendChild(d); var m = getComputedStyle(d).color.match(/[\d.]+/g) || [95, 214, 173]; d.remove(); return m.slice(0, 3).map(Number); }
+  function safeColor(c){ var r = rgbOf(c), mx = Math.max.apply(null, r) / 255, mn = Math.min.apply(null, r) / 255, s = mx ? (mx - mn) / mx : 0;
+    if (s < .2) return 'rgb(95,214,173)';   /* grey or white: the kit's mint, never a white glow (BULK) */
+    if (mx > .82) { var k = .82 / mx; r = r.map(function(v){ return Math.round(v * k); }); } return 'rgb(' + r.join(',') + ')'; }
+  function lightColor(){ var c = OPT.lightColor || ACCENT; if (!c && typeof PK !== 'undefined' && PK.current && PK.current()) { var pal = PK.current().palette || {}; c = pal.lead || pal.accent; } return safeColor(c || '#5fd6ad'); }
+  var LIT = [], ACCENT = null;
+  function light(e, at, col){ if (!e || !e.parentElement || e.getAttribute('data-ps-light') === 'off' || e.getAttribute('data-pl') === 'world') return false;
+    var a = e.getBoundingClientRect(), W = document.documentElement.clientWidth || 540, H = document.documentElement.clientHeight || 960;
+    if (a.width * a.height < 900 || a.width * a.height > .45 * W * H) return false;
+    if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 1.2; })) return false; LIT.push([e, at]);
+    var cs = getComputedStyle(e), rad = parseFloat(cs.borderTopLeftRadius) || 0, al = OPT.lightAlpha, inside = cs.overflow === 'visible' && !/^(IMG|SVG|INPUT|CANVAS)$/i.test(e.tagName);
+    var d = document.createElement('div'); d.setAttribute('data-pl', 'actor'); d.setAttribute('data-ps', 'light');
+    var ring = 'position:absolute;pointer-events:none;border-radius:' + (rad + 2) + 'px;opacity:0;box-shadow:0 0 0 2px ' + col + ',0 0 12px 2px ' + col;
+    if (inside) {   // a child ring 2 px outside the edge: it rides the object's own moves (the landing, the forward lift), as PA.edgeLight does
+      if (cs.position === 'static') e.style.position = 'relative'; d.style.cssText = ring + ';left:-2px;top:-2px;right:-2px;bottom:-2px;z-index:-1'; e.appendChild(d); }
+    else { var host = e.parentElement, b = host.getBoundingClientRect(), u = host.offsetWidth && b.width ? host.offsetWidth / b.width : 1;   // the object clips its overflow: a sibling ring on its box
+      d.style.cssText = ring + ';left:' + ((a.left - b.left) * u - 2).toFixed(1) + 'px;top:' + ((a.top - b.top) * u - 2).toFixed(1) + 'px;width:' + (a.width * u + 4).toFixed(1) + 'px;height:' + (a.height * u + 4).toFixed(1) + 'px;z-index:3'; host.appendChild(d); }
+    PK.fx(d, function(t){ if (t < at || t > at + .55) return { o: 0 }; var k = t < at + .15 ? (t - at) / .15 : 1 - (t - at - .15) / .4; k = k * k * (3 - 2 * k); return { o: al * k }; });
+    return true; }
+  function lights(){ if (!OPT.light || typeof document === 'undefined') return; LIT = [];
+    [].forEach.call(document.querySelectorAll('[data-ps=light]'), function(n){ n.remove(); });
+    var col = lightColor(), last = {};
+    (typeof PB !== 'undefined' && PB.cues ? PB.cues() : []).forEach(function(c){ if (c.kind === 'into') return; (c.id || '').split(' ').forEach(function(i){ var e = el(i); if (!e) return;
+      light(e, c.kind === 'become' ? c.t + .25 : Math.max(0, c.t - .04), col); last[i] = c.t; }); });
+    (typeof PB !== 'undefined' && PB.acts ? PB.acts() : []).slice().sort(function(a, b){ return a.t0 - b.t0; }).forEach(function(a){ var e = el(a.id); if (!e) return;
+      var rest = last[a.id] == null || a.t0 - last[a.id] >= 1.5; last[a.id] = a.t1; if (!rest || a.kind === 'glow') return;
+      light(e, a.kind === 'tap' ? a.t0 + .3 : a.t0, col); }); }
+  function apply(){ var C = window.CUES; if (!ON || !C || !C.cues) return; var cues = C.cues, mine = [], ms = moments();
+    var hand = cues.filter(function(c){ return c.k !== 'voice'; }).map(function(c){ return +c.t; });
+    var detT = cues.filter(function(c){ return DETAIL[c.k]; }).map(function(c){ return +c.t; }), airT = cues.filter(function(c){ return AIRK[c.k]; }).map(function(c){ return +c.t; });
+    var near = function(arr, t, w){ return arr.some(function(u){ return Math.abs(u - t) < w; }); }, crowd = function(t){ for (var a = t - 1; a <= t; a += .05) { var n = detT.filter(function(u){ return u >= a && u < a + 1; }).length; if (n >= MAX_1S) return true; } return false; };
+    var REP = {};   // a looped act (a relay on repeat) sounds on its first pass and then at most every REP_S on the same object: a pattern, not a drone
+    ms.forEach(function(m){ m.cued = near(hand, m.t, .3); if (m.cued) return;   // the scene already sounds this moment (a hand cue within 0.3 s): leave it
+      var rk = m.kind + ' ' + m.id; if (m.pri < 3 && REP[rk] != null && m.t - REP[rk] < REP_S) return; REP[rk] = m.t;
+      var ok = []; m.cues.forEach(function(c){ if (c.t < 0 || c.t >= C.dur) return; if (near(hand, c.t, OPT.gap)) return;
+        if (DETAIL[c.k]) { if (near(detT, c.t, BEAT_S) || crowd(c.t)) return; detT.push(c.t); }
+        else if (AIRK[c.k]) { if (near(airT, c.t, AIR_S)) return; airT.push(c.t); }
+        c.t = +c.t.toFixed(3); c.kit = m.kind; c.kid = m.id; ok.push(c); });
+      if (ok.length) { m.cued = true; mine = mine.concat(ok); } });
+    // a moment whose own cue was dropped for density still carries the sound of the beat it sits in (a folded cue within 0.3 s)
+    var all = hand.concat(mine.map(function(c){ return c.t; })); ms.forEach(function(m){ if (!m.cued) m.cued = near(all, m.t, .3); });
+    C.cues = cues.concat(mine).sort(function(a, b){ return a.t - b.t; });
+    var keys = KEYS.concat(OPT.keys || []).filter(function(t){ return isFinite(t); }).map(function(t){ return +(+t).toFixed(3); });
+    C.mix = Object.assign({ duck: 8 }, C.mix || {}); if (OPT.tone != null) C.mix.tone = OPT.tone; if (keys.length) { C.mix.keys = keys; C.mix.key_db = OPT.keyDb; }
+    var miss = ms.filter(function(m){ return !m.cued; }).sort(function(a, b){ return a.t - b.t; });
+    REPORT = C.moments = { n: ms.length - miss.length, m: ms.length, added: mine.length, miss: miss.slice(0, 8).map(function(m){ return m.kind + ' ' + (m.id || '') + ' ' + m.t.toFixed(2) + ' s'; }) }; }
+  function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PS_ON = true;
+    var r0 = PK.reset; PK.reset = function(){ KEYS = []; TRAV = []; REPORT = null; return r0.apply(this, arguments); };
+    var p0 = PK.publish; PK.publish = function(){ if (ON) { lights(); mark(); } var r = p0.apply(this, arguments); apply(); return r; };
+    if (typeof PL !== 'undefined' && PL.captions && !PL.captions.__ps) { var c0 = PL.captions; PL.captions = function(host, words, o){ var K = o && o.keys;
+      if (Array.isArray(K)) K.forEach(function(k){ if (k && k.at != null) KEYS.push(+k.at); }); else if (K) for (var w in K) if (K[w] != null && typeof K[w] !== 'object') KEYS.push(+K[w]);
+      return c0.apply(this, arguments); }; PL.captions.__ps = 1; }
+    if (typeof PB !== 'undefined' && PB.plan && !PB.plan.__ps) { var q0 = PB.plan; PB.plan = function(beats){ (beats || []).forEach(function(b){ if (b && b.kind === 'travel') { var d = b.d == null ? .34 : b.d; TRAV.push({ land: b.land != null ? b.land : b.at + d, d: d, reward: b.reward || 'ring', from: b.from }); } }); return q0.apply(this, arguments); }; PB.plan.__ps = 1; }
+    if (typeof PL !== 'undefined' && PL.use && !PL.use.__ps) { var u0 = PL.use; PL.use = function(){ var T = u0.apply(this, arguments); if (T && T.accent) ACCENT = T.accent; return T; }; PL.use.__ps = 1; }
+    window.PS_REPORT = function(){ return REPORT; }; }
+  return { on: on, off: off, install: install, moments: moments, report: function(){ return REPORT; }, keys: function(){ return KEYS.slice(); } };
+})();
+/*kitsound:end*/
+if (typeof PS !== 'undefined') PS.install();
 if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
 
 
@@ -2169,9 +2331,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function pos1(t){ return t < A.fly ? fling(t, A.f1, 0, 6) : fling(t, A.fly, 6, 0); }
   function skipped(t){ var p = pos1(t); return t < A.f1 ? 0 : t < A.fly ? Math.max(0, Math.min(5, Math.floor(p + .5) - 1 + (p > 5.5 ? 0 : 0))) : Math.max(0, Math.min(5, Math.floor(6 - p + .5) - 1)); }
   // POS2(t): the fixed carousel steps exactly one photo per flick (glide spring: a 3 % overshoot, settled in .5 s)
-  function pos2(t){ var p = 0; for (var k = 0; k < A.steps.length; k++){ var q = P(t, A.steps[k], A.steps[k] + .5); if (q > 0) p += 1 - Math.pow(1 - q, 3) + .06 * Math.sin(Math.PI * Math.min(1, q * 1.4)) * (1 - q); } return p; }
+  function pos2(t){ var p = 0; for (var k = 0; k < A.steps.length; k++){ var q = P(t, A.steps[k], A.steps[k] + .42); if (q > 0) p += 1 - Math.pow(1 - q, 3) + .06 * Math.sin(Math.PI * Math.min(1, q * 1.4)) * (1 - q); } return p; }
   function posM(t){ var p = 0, t0 = A.into + .6; if (t < t0) return 0; var n = Math.floor((t - t0) / 1.2), r = (t - t0) - n * 1.2, q = P(r, 0, .45); p = Math.min(n, 3) + (n < 3 ? 1 - Math.pow(1 - q, 3) : 0); return p; }
-  function text(t){ var c = $('cnt'); if (!c || !A.steps) return; var s = String(skipped(t)); if (c.textContent !== s) c.textContent = s; }
+  function text(t){ var c = $('cnt'); if (!c || !A.steps) return; var s = String(skipped(t)); if (c.textContent !== s) c.textContent = s; var b = $('bign'); if (b && b.textContent !== s) b.textContent = s;
+    var n2 = String(Math.min(7, Math.round(pos2(t)) + 1)), b2 = $('bign2'); if (b2 && b2.textContent !== n2) b2.textContent = n2; }
   if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -2180,7 +2343,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.f1 = .25; A.lift = (S[1] || 3.0) - .22; A.tog = (S[1] || 3.0) + .1; A.fly = at('flies', 1, A.tog + 1.7) - .15;
     A.bec2 = (S[2] || 6.9) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('always', 1, A.bec2 + 1.6) + .1);
     A.bec3 = (S[3] || 10.6) + .05; A.tog2 = A.bec3 + .7; A.nxt = at('next', 1, A.bec3 + 1.6); A.into = (S[4] || 14.2) - .2;
-    A.steps = []; for (var sk = 0, s0 = A.bec3 + .95; sk < 4 && s0 + .5 < A.into - .15; sk++, s0 += Math.max(.9, (A.into - .2 - (A.bec3 + .95)) / 4)) A.steps.push(sk === 1 ? Math.max(s0, A.nxt - .1) : s0);
+    A.steps = []; for (var sk = 0, s0 = A.bec3 + .95; sk < 3 && s0 + .45 < A.into - .15; sk++, s0 += Math.max(1.05, (A.into - .2 - (A.bec3 + .95)) / 4)) A.steps.push(sk === 1 ? Math.max(s0, A.nxt - .1) : s0);
     window.COVER = 1.4;
     T = PL.use('web', { ground: '#1a0b12', accent: MINT, text: INK });
     var hero = $('hero'), page = $('page'), tog = $('tog'), code = $('code'), tok = $('tok'), page2 = $('page2'), tog2 = $('tog2'), badge = $('badge'), hook = $('hook');
@@ -2232,7 +2395,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       { kind: 'become', at: A.bec3, from: code, to: page2, inner: [$('h1b'), $('sbb')], leave: [$('rm')], select: .4, word: 'Now' },  // set 3: the CSS becomes the same carousel, stepping
       { kind: 'deal', at: A.tog2, els: [tog2], from: { x: -110, y: 0 }, word: 'flick' },                              // the counter, now 0
       { kind: 'into', at: A.into, out: [page2, tog2], 'in': [badge], rise: .05, word: 'Save' }                         // the save card
-    ], { dur: DUR, endCard: 2.5 });
+    ], { dur: DUR, endCard: 2.5, draw: true });   // every dealt card and every become is DRAWN part by part (PB.draw, client 13 Dec 21:34 IST)
 
     // ===== THE CAST (several relevant things in play, cause and reaction in sequence) =====
     // problem: the strip FLIES (fling with a short overshoot), each dot lights as its photo passes the centre, the counter ticks per skipped photo, a fingertip throws each flick
@@ -2251,30 +2414,39 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var fing = $('fing'), fing2 = $('fing2');
     PK.fx(fing, function(t){ var g = function(t0, a, b){ var k = P(t, t0 - .1, t0 + .3), o = Math.sin(Math.PI * P(t, t0 - .25, t0 + .45)); return o > 0 ? { tx: mixv(a, b, E.out3(k)), ty: 168, o: .9 * o } : null; }; return g(A.f1, 360, 110) || g(A.fly, 110, 360) || { o: 0 }; });
     PK.fx(fing2, function(t){ for (var k = 0; k < A.steps.length; k++){ var t0 = A.steps[k], q = P(t, t0 - .1, t0 + .2), o = Math.sin(Math.PI * P(t, t0 - .25, t0 + .35)); if (o > 0) return { tx: mixv(330, 220, E.out3(q)), ty: 168, o: .9 * o }; } return { o: 0 }; });
+    // ===== THE EMPTY TOP BAND (client 13 Dec 21:34 IST: "elements jump forward, play their part, step aside, settle down") =====
+    // the giant count lives in the band the headline leaves: drawn in once the headline has gone, it JUMPS forward as the second flick counts again
+    // (the carousel steps aside), settles, and leaves as the carousel becomes code; on the fix the giant photo number steps 1, 2, 3 with each flick
+    var big = $('big'), big2 = $('big2'); PL.type($('bign'), 'display', { size: 150 }); PL.type($('bign2'), 'display', { size: 150 }); PL.type($('bigl'), 'label', { size: 44 }); PL.type($('bigl2'), 'label', { size: 44 });
+    $('bign').style.color = ALERT; $('bign2').style.color = MINT; $('bigl').style.color = '#e8c4d2'; $('bigl2').style.color = '#cdeee2';
+    A.big0 = A.lift + .6; A.big2 = A.bec3 + .45;
+    PB.draw(big, A.big0, { body: false }); PK.fx(big, function(t){ if (t < A.big0) return { o: 0 }; var k = P(t, A.bec2 - .45, A.bec2 - .15); return k > 0 ? { o: 1 - k, s: 1 - .1 * k } : null; });
+    PB.spot(big, A.fly - .05, A.fly + 1.05, { s: 1.08, dy: 8 });
+    PB.draw(big2, A.big2, { body: false }); PK.fx(big2, function(t){ if (t < A.big2) return { o: 0 }; var k = P(t, A.into - .25, A.into + .05); return k > 0 ? { o: 1 - k, s: 1 - .1 * k } : null; });
+    A.steps.forEach(function(sk){ PB.spot(big2, sk + .35, sk + .75, { s: 1.06, dy: 6 }); });
     PB.act('glow', A.f1 + .9, { el: page, color: 'rgba(255,138,92,.6)', d: .9 });
-    PB.act('emit', A.f1 + 1.7, { el: $('cnt'), n: 6, fx: .5, fy: .5, reach: 60, color: ALERT }); PB.act('nudge', A.f1 + 2.3, { el: tog, deg: 4 }); PB.act('pop', A.f1 + 3.3, { el: $('cnt'), amp: .14 });   // quiet stretches get a second actor (76 critic round 1, item 9): the counter sparks as it hits 5, the card nudges
-    PB.act('emit', A.fly + 1.2, { el: $('cnt'), n: 6, fx: .5, fy: .5, reach: 60, color: ALERT }); PB.act('pop', A.chip + 1.3, { el: $('rm'), amp: .1 }); PB.act('glow', A.bec3 - .95, { el: tok2, color: 'rgba(140,240,203,.8)', d: .8 });
-    if (A.steps.length) { PB.act('nudge', A.steps[A.steps.length - 1] + .9, { el: tog2, deg: 3 }); PB.act('glow', A.steps[A.steps.length - 1] + .6, { el: page2, color: 'rgba(140,240,203,.55)', d: .9 }); }
-    PB.act('nudge', A.chip + .9, { el: $('rm'), deg: 10, d: .6 }); PB.act('nudge', A.chip + 2.1, { el: $('rm'), deg: -8, d: .6 });
+    PB.act('emit', A.f1 + 1.7, { el: $('cnt'), n: 6, fx: .5, fy: .5, reach: 60, color: ALERT });   // quiet stretches get a second actor (76 critic round 1, item 9): the counter sparks as it hits 5, the card nudges
+
+    PB.act('nudge', A.chip + 1.2, { el: $('rm'), deg: 10, d: .6 });
     PB.act('pop', A.f1 + 2.1, { el: $('cnt'), amp: .14 }); PB.act('scan', A.f1 + 2.6, { el: $('vp1'), color: 'rgba(255,190,170,.5)', d: .7 }); PB.act('glow', A.f1 + 3.3, { el: tog, color: 'rgba(255,138,92,.55)', d: .8 });   // between the two flicks the damage is re-read: the counter pops, a light runs over the strip, the counter card glows
     PK.fx($('cnt'), function(t){ var s = 0, k; for (k = 1; k <= 5; k++){ var tk = A.f1 + .1 + k * .11; s = Math.max(s, Math.sin(Math.PI * P(t, tk, tk + .16))); } return { s: 1 + .12 * s }; });
-    PB.relay([{ kind: 'nudge', el: tog, deg: 4 }, { kind: 'glow', el: page, color: 'rgba(255,138,92,.6)', d: .8 }], { from: A.fly + 1.2, until: A.bec2 - .3, overlap: .3, loop: true });
+    PB.act('nudge', A.fly + 1.3, { el: tog, deg: 4 });
     // code: the slot waits, the line asks to go in; the SKIPPED 5 chip waits beside it and answers as the line lands
     PB.act('blink', A.ct0 + .2, { el: $('c3'), x: $('cslot').offsetLeft + 4, until: A.chip - .3, color: INK });
-    PB.relay([{ kind: 'glow', el: tok, color: 'rgba(140,240,203,.85)', d: .8 }, { kind: 'pop', el: tok, amp: .1 }], { from: A.ct0 + .45, until: A.chip - .4, overlap: .35, loop: true });
+    PB.act('glow', A.ct0 + .45, { el: tok, color: 'rgba(140,240,203,.85)', d: .8 });
     PB.act('scan', A.ct0 + .3, { el: $('c2'), color: 'rgba(255,255,255,.7)', d: .6 });
     PB.act('nudge', A.ct0 + .1, { el: $('rm'), deg: 16, d: .6 }); PB.act('glow', A.ct0 + .5, { el: $('rm'), color: 'rgba(255,138,92,.8)', d: .8 });
     PK.fx($('rm'), function(t){ var k = P(t, A.chip + .05, A.chip + .2); if (k > 0 && $('rm').textContent !== (k > .5 ? 'Skipped: 0' : 'Skipped: 5')) $('rm').textContent = k > .5 ? 'Skipped: 0' : 'Skipped: 5'; $('rm').style.color = k > .5 ? '#9de9cd' : INK; return null; });
     PK.fx($('c5'), function(t){ var k = E.out3(P(t, A.chip + .35, A.chip + .75)); return { o: k, tx: -10 * (1 - k) }; });   // the rule reads out once the line is in: fills the card's lower half with the meaning
     PB.act('glow', A.chip + .05, { el: $('rm'), color: 'rgba(140,240,203,.9)', d: .9 }); PB.act('pop', A.chip + .1, { el: $('rm'), amp: .12 });
-    PB.relay([{ kind: 'scan', el: $('c3'), color: 'rgba(95,214,173,.55)', d: .7 }, { kind: 'scan', el: $('c2'), color: 'rgba(255,255,255,.5)', d: .7 }], { from: A.chip + .25, until: A.bec3 - .1, overlap: .4 });
+    PB.act('scan', A.chip + .25, { el: $('c3'), color: 'rgba(95,214,173,.55)', d: .7 });
     // fix: each flick steps one photo; the counter stays 0 and pops on every landing, sparks from the landed photo on the key word
     A.steps.forEach(function(s, k){ PB.act('pop', s + .45, { el: $('cnt2'), amp: .1 }); });
     PK.fx($('tgs2'), function(t){ var k = E.out3(P(t, A.tog2 + .4, A.tog2 + .7)); return { o: k, tx: -8 * (1 - k) }; });
     if (A.steps[1]) PB.act('emit', A.steps[1] + .45, { el: $('vp2'), n: 6, fx: .5, fy: .5, reach: 80, color: MINT });
     PB.act('glow', A.steps[0] + .5, { el: page2, color: 'rgba(140,240,203,.6)', d: .9 });
     // end: the save card's mini strip keeps stepping one photo at a time, its dots step with it, the card glows
-    PB.act('glow', A.into + .9, { el: badge, color: 'rgba(140,240,203,.7)', d: 1 }); PB.relay([{ kind: 'pop', el: $('bvp'), amp: .04 }], { from: A.into + 2.1, until: DUR - .3, loop: true, overlap: .1 });
+    PB.act('glow', A.into + .9, { el: badge, color: 'rgba(140,240,203,.7)', d: 1 }); 
     PK.fx(tok, function(t){ return t >= A.chip - .34 ? { o: 0 } : null; });   // the dealt line hands over to its travelling copy
     PL.arrive(tog, A.fly + .95, { id: 'skipped', color: ALERT });
     PL.arrive(tok2, A.chip, { id: 'line-in', color: MINT });
@@ -2282,12 +2454,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [[code, A.bec2 + .7, A.bec3], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
     [badge].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 1.2 * Math.sin(2 * Math.PI * t / 3.4 + i) }; }); });
     PL.rings(badge, { from: A.into + 1.2, to: DUR, id: 'end-halo' });
+    PB.draw(badge, A.into + .05, { body: false, span: .8 });
+    PB.relay([{ kind: 'pop', el: $('bvp'), amp: .04 }, { kind: 'glow', el: $('bcode'), color: 'rgba(140,240,203,.7)', d: .8 }], { from: A.into + 2.1, until: DUR - .3, loop: true, overlap: .2 });   // the end hold keeps the fix alive: the strip steps, the code line answers   // the save card's parts draw in one after another as it rises
     PK.camera($('world'), { viewport: st });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1.01, at: 0, d: .01, fast: true, id: 'open-in' });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: 0, d: .01, fast: true, id: 'open-in' });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: .2, d: Math.max(.8, A.ct0 - .6), id: 'creep-out', fast: true });
     PK.cameraTo({ x: 270, y: 490 }, { z: 1.03, at: A.ct0 - .3, d: .6, hold: Math.max(.2, A.chip + .3 - (A.ct0 + .3)), id: 'push-in' });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: A.bec3 - .3, d: .5, id: 'pull-out', fast: true });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1.01, at: A.bec3 + .3, d: Math.max(1, DUR - A.bec3 - .3), id: 'drift', fast: true });
     var step = 0; PB.cues().forEach(function(c){ if (c.kind === 'deal') KM.cue({ t: c.t - .06, k: 'pop', g: .085, p: 1 + (step++ % 4) }); else if (c.kind === 'become') KM.cue({ t: c.t - .06, k: 'blip', g: .075, p: c.t < A.bec3 ? -2 : 3 }); });
     [A.f1, A.fly].forEach(function(f){ KM.cue({ t: f - .02, k: 'blip', g: .062, p: -2 }); for (var k = 1; k <= 5; k++) KM.cue({ t: f + .1 + k * .11, k: 'pop', g: .04, p: -1 + k * .5 }); });
     A.steps.forEach(function(s, k){ KM.cue({ t: s + .4, k: 'pop', g: .07, p: 2 + k }); });

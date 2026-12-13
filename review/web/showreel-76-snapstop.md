@@ -36,7 +36,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 
 ## MANDATORY GATE (design/mandatory.md; builder's evidence from the local stills and PREFLIGHT-ALL on 13 Dec)
 1. Topic: PASS: topic bank W25-5; not built before (33 was the snap itself); one fix; a real CSS property (MDN)
-2. Frame 0: PASS: AUTO SUBJECT FILL: 52% at frame 0; the carousel and its counter are already landing at frame 0, the first flick starts at 0.25 s, the problem reads by 1 s (photo 7 and the counter)
+2. Frame 0: PASS: AUTO SUBJECT FILL: 49% at frame 0; the carousel and its counter are already landing at frame 0, the first flick starts at 0.25 s, the problem reads by 1 s (photo 7 and the counter)
 3. Safe zone: PASS: AUTO SAFE ZONE: ok; cards x 40-500 css, nothing in the top 12 % but the headline band; camera 1.03x at most
 4. No overlap: PASS: AUTO OVERLAP: none; TEXT CLEAR ok (preflight, every 0.25 s); the line now waits under the code card and rises into line 3, so it never crosses the code text (75's carried polish)
 5. Motion: PASS: two fling bursts, dots and counter react in turn, one-photo steps, the world drifts; CALM within limits locally (median 3.4 %, mean 4.4 %)
@@ -50,9 +50,9 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 89% (median step 1.4, 5 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 87% (median step 1.4, 4 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-1.0 s
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 215 of 217 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 221 of 223 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
 
 ## DRAFT REVIEW (critic, round 1)
 Checked on the local preview out/preflight/showreel-76-snapstop/preview.mp4 (360x640, 10 fps, fake voice timings, so sound and exact word sync are not judged): the 4 fps contact sheet (/mnt/project-files/reel-76/sheet-4fps.jpg), 10 fps strips at 0.0-1.0, 6.8-7.8, 10.1-11.1 and 13.0-14.2 s, full-size scene seeks (540x960) at 0, 0.35, 1.0, 7.05, 8.5, 9.5, 10.55, 12.4, 13.3, 13.6 and 17.5 s with DOM boxes, pixel contrast on the code card at 9.5 s, and visible change per 0.25 s at 180x320 above the caption band. Previous hand-off in this file: PREFLIGHT-ALL: PASS 2ebdbe13 (no draft run yet; judged on the owner chat's brief).
@@ -84,7 +84,6 @@ HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, round 1): judged on th
 4. Fix counter labelled "Photos skipped" (mint) like the problem counter.
 5. The whole question is on screen, dimmed to 28 %, from frame 0; each word lights as it is spoken.
 Also from draft #1's full-size fails: photos 14 % toward grey (HARMONY chroma), sun discs at 26 % (BULK), fingertip as a 3 px ring (BULK, critic item 7), extra second-actor acts in the quiet stretches (critic item 9: counter sparks, card nudges, chip nudges, card glows).
-PREFLIGHT-ALL: PASS 27540dd9 (showreel-76-snapstop, 45 s)
 
 ## DRAFT #2 (builder)
 Draft #2 run 49127292862 FAILED 61e35e85: PACE one pause 1.28 s (pauses 1.16, 1.22, 1.28, 1.12; at most one over 1.2 s) and HARMONY H6 hero separation (L gap 0.10, need 0.15: the dark code card and save card sat on the ground's value). BULK, POP and CALM (2.9 / 3.7 %) now pass. Fixes for draft #3: voice.at 0.2 / 3.1 / 6.9 / 10.15 / 13.6 (each pause about 1.1-1.2 s); code card and save card on a lighter berry (#733563 -> #622a54, code text ~7:1, comment ~5:1); local H6 L gap 0.185 / OKLab 0.204 (harmony.measure on the scene's frames). Local PREFLIGHT-ALL PASS 27540dd9.
@@ -93,3 +92,9 @@ Draft #2 run 49127292862 FAILED 61e35e85: PACE one pause 1.28 s (pauses 1.16, 1.
 DRAFT: PASS 27540dd9 (run 49128446040): PACE, LOUD -14.0, HARMONY (H6 0.20), SPREAD 7 %, CALM 3.3 / 4.3 % pass; WARN FLICKER, N4, N5, LOOKKIT, MOTION. In the app as draft #1, grade posted (20/30, gut 7/10, status waiting).
 CURRENT DRAFT: #1 in the app (13 Dec 2026, run 49128446040, PASS 27540dd9). Waiting for the client's Good / Not yet.
 BEFORE THE RENDER (after Good): render-size preflight (coordinator note 13 Dec 21:02 IST) reads SPREAD 10.2 % at render size and #page2 / #tog2 within 4.6 css px at 13.10 s (target 8+): move #page2 up ~10 px and fill y 59-82 % around 7-10.5 s, then review-gate, render on main, item 13, unhide for Tue 15 Dec 14:00 IST.
+PREFLIGHT-ALL: PASS 2ad8fe01 (showreel-76-snapstop, 39 s)
+
+## REBUILD (client 13 Dec 21:34 IST Not yet on draft #1 in the app: "elements should come alive from zero second ... as if being drawn ... empty spaces ... jump forward, play their part and step aside"; chose kit first, go 22:04 IST)
+- Kit: PB.draw / plan { draw: true } (every dealt card and become drawn part by part) and PB.spot (jump forward, play, settle; others step aside), design/gold.md "Draw-in and spot". Kit sound (PS) added to the scene: every beat and act sounds, edge light on landings.
+- Scene: plan draw on; the save card drawn as it rises; a giant count in the empty top band (150 px at 1080): coral "5 skipped" drawn after the headline leaves, jumps forward as the second flick counts, fades as the carousel becomes code; mint "1 / 2 / 3 photo, of 7" steps and jumps with each flick of the fix; camera creep and drift removed, looped relays cut to single acts to pay for the motion (CALM); #page2 218 / 316 px tall (render-size card gap PASS).
+- Local PREFLIGHT-ALL PASS 2ad8fe01 (RENDER-SIZE BULK, SPREAD 6.6 %, CARDS pass); CALM 3.6 / 4.7 % local; H6 0.185; FLOW continuity 87 %; ELEMENT SOUND 221 of 223. Sheet: /mnt/project-files/reel-76/rebuild-sheet.jpg
