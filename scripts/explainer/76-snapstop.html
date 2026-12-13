@@ -2474,7 +2474,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [A.f1, A.fly].forEach(function(f, j){ KM.cue({ t: f - .02, k: 'touch', g: .07, p: j ? 2 : 0 });   // the thumb flicks
       KM.cue({ t: f + .22, k: 'whoosh', d: .55, g: .055, p: j ? -.3 : .2 });   // the strip rushes
       pass.forEach(function(q, k){ KM.cue({ t: f + q, k: 'tick', g: .036 + .004 * k, p: (j ? 5 - k : k) * .6 }); });   // five photos fly past: five ticks (the count you hear)
-      KM.cue({ t: f + .74, k: 'low', g: .05, p: 0 }); });   // it slams into the end
+      KM.cue({ t: f + .74, k: 'thud', g: .05, p: 0 }); });   // it slams into the end
     A.steps.forEach(function(s, k){ KM.cue({ t: s + .02, k: 'move', d: .3, g: .05, dir: 1 }); KM.cue({ t: s + .3, k: 'snap', g: .075, p: 2 + k }); });   // one flick: a short glide, then the magnet click of the stop
     for (var mt = A.into + .6 + .9 * 2 + .4, mk = 0; mt < DUR - .5; mt += 1.8, mk++) KM.cue({ t: mt, k: 'tick', g: .03, p: 3 + (mk % 2) * 2 });   // the saved strip steps on its own: a soft click on every other stop
     KM.cue({ t: A.chip - .06, k: 'hit', g: .097, p: 4, accent: true });
