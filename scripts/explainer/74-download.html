@@ -1904,13 +1904,14 @@ var PB = (function(){
   var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
-  function reset(){ BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+  function reset(){ DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
     if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
   // deal: in reading order (top to bottom, then left to right) unless b.order === false; a short rise (80 px at 1080) so a part never crosses the next one's place
   function deal(b){ var els = list(b.els); if (b.order !== false) els = els.map(function(e){ return { e: e, r: rect(e) }; }).sort(function(p, q){ return Math.abs(p.r.y - q.r.y) > 8 ? p.r.y - q.r.y : p.r.x - q.r.x; }).map(function(x){ return x.e; }); var r = SC.deal(els, b.at, { from: b.from || sty().deal, lift: b.lift == null ? 40 : b.lift, g0: b.g0, g1: b.g1 }), fly = 8 * F;
     els.forEach(function(e, i){ var a0 = r.times[i]; PK.fx(e, function(t){ return t >= a0 && t < a0 + .12 ? { o: (t - a0) / .12 } : null; }); });   // eased in over 0.12 s (OQA POP: never 80 % of a change in 2 frames)
+    if (b.draw != null ? b.draw : OPT.draw) els.forEach(function(e, i){ drawParts(e, r.times[i], typeof b.draw === 'object' ? b.draw : {}); });   // drawn, part by part (PB.draw)
     els.forEach(function(e, i){ var land = r.times[i] + fly; if (b.ring !== false) PL.arrive(e, land, { id: idOf(e) }); CUES.push({ t: +land.toFixed(3), kind: 'deal', id: idOf(e) }); });
     if (els.length > 1) { var g = (r.times[1] - r.times[0]) * 1000; if (g < 33 - .5 || g > 133.5) WARN.push('deal at ' + b.at.toFixed(2) + ' s: first stagger ' + g.toFixed(0) + ' ms (33-133 ms, pack ref-42 T4)'); }
     return { t0: r.t0, t1: r.t1 }; }
@@ -1937,6 +1938,7 @@ var PB = (function(){
     PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > done + .3) return null; var k = kAt(t);
       return { tx: dx * (1 - k), ty: dy * (1 - k), s: mix(s0, 1, k), origin: '50% 50%', o: u2 > 0 ? 1 : 0 }; });   /* solid from its first frame: it starts small inside the old shape, so the frame changes little (OQA POP) and nothing is seen through it (round 3) */   // even scale: the text inside is never squashed; 0.15 s fade over solid A (OQA POP safe)
     var settle = 0, inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .04;
+    if (b.draw != null ? b.draw : OPT.draw) drawParts(B, at - .03, { body: false, span: .7 }); else
     inner.forEach(function(e, i){ var t0 = at + .05 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 6 * (1 - k) }; }); });   // the parts come with the shape: no blank box
     // the old object's companions LEAVE (never vanish on one frame, never a see-through layer over the new object): up 48 px and gone in 0.22 s from the change
     list(b.leave).forEach(function(e, i){ var t0 = at - .08 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .22); if (k >= 1) return { o: 0 }; return { ty: -90 * k * k, s: 1 - .35 * k * k, o: 1 - SM(P(k, .55, 1)) }; }); });   /* leaves solid (shrinks and moves away), fades only in its last 0.1 s (round 3) */
@@ -2020,6 +2022,30 @@ var PB = (function(){
   function forward(els, t0, t1){ list(els).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, t0, t0 + .3)) * (1 - OUT3(P(t, t1, t1 + .45))); return k > 0 ? { ty: -8 * k } : null; }); }); FWD.push([t0, t1]); }
   // clearance: the world keeps 28 px off a hero's box from its beat until its set changes (review round 1, 13 Dec: pieces behind a button read as legs)
   function clear(els, t0, t1){ var hb = WORLD ? WORLD.box.getBoundingClientRect() : { left: 0, top: 0 }; CLR.push([t0, t1, list(els).map(function(e){ var r = rect(e); return { x: r.x - hb.left, y: r.y - hb.top, w: r.w, h: r.h }; })]); }
+  // PB.draw(el, at, o) (client 13 Dec 21:34 IST on reel 76: "elements should come alive from zero second and each detail should be observed as we progress ... all the
+  // elements in it as if being drawn"): the card is DRAWN, not dropped: its body wipes in top to bottom (0.3 s) while its parts arrive one after another in reading
+  // order (rise 10 px, a picture or shape also grows from 90 %; text only rises, never scales). Parts = children, opened up when a child covers 30 %+ of the card
+  // (a viewport, a strip) or holds 4+ similar pieces (a dot row); parts clipped out of view are skipped. o.stagger 0.06 s, o.span 0.9 s at most, o.body false keeps the body.
+  function drawParts(root, at, o){ o = o || {}; var R = rect(root), area = Math.max(1, R.w * R.h), out = [];
+    var vis = function(e){ var r = rect(e); return r.w > 1 && r.h > 1 && r.x < R.x + R.w && r.x + r.w > R.x && r.y < R.y + R.h && r.y + r.h > R.y; };
+    (function walk(e, depth){ [].slice.call(e.children).forEach(function(c){ var pl = c.getAttribute('data-pl'); if (pl && pl !== 'part') return; var r = rect(c), kids = [].slice.call(c.children).filter(function(k){ return !k.getAttribute('data-pl'); }), txt = [].some.call(c.childNodes, function(n){ return n.nodeType === 3 && n.textContent.trim(); });
+      if (depth < 3 && kids.length && !txt && (r.w * r.h > .3 * area || kids.length >= 4)) walk(c, depth + 1); else if (vis(c)) out.push(c); }); })(root, 0);
+    out = out.map(function(e){ return { e: e, r: rect(e) }; }).sort(function(p, q){ return Math.abs(p.r.y - q.r.y) > 8 ? p.r.y - q.r.y : p.r.x - q.r.x; }).map(function(x){ return x.e; });
+    var st = Math.min(o.stagger || .06, (o.span || .9) / Math.max(1, out.length)), t1 = at;
+    out.forEach(function(e, i){ var t0 = at + .08 + i * st, isText = (e.textContent || '').trim().length > 0 && !e.children.length; t1 = Math.max(t1, t0 + .3);
+      PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = P(t, t0, t0 + .3); if (k >= 1) return null; var q = 1 - Math.pow(1 - k, 3), b = q + .06 * Math.sin(Math.PI * q) * (1 - k);
+        return isText ? { o: Math.min(1, k / .5), ty: 10 * (1 - b) } : { o: Math.min(1, k / .5), ty: 10 * (1 - b), s: .9 + .1 * b }; }); });
+    if (o.body !== false) { var rad = parseFloat(getComputedStyle(root).borderRadius) || 0; PK.fx(root, function(t){ var k = P(t, at, at + .3); if (k >= 1) return null; var q = 1 - Math.pow(1 - k, 3); return { clip: 'inset(0 0 ' + (100 * (1 - Math.max(.04, q))).toFixed(2) + '% 0 round ' + rad + 'px)' }; }); }
+    DRAWN.push({ id: idOf(root), at: +at.toFixed(3), parts: out.length, t1: +t1.toFixed(3) }); return { t0: at, t1: t1, parts: out.length }; }
+  var DRAWN = [];
+  // PB.spot(el, at, until, o): the empty-space answer (client 13 Dec 21:34 IST: "elements jump forward, play their part and step aside, settle down"): el JUMPS forward
+  // (1.06x, up 14 px, over its neighbours) at `at`, plays until `until`, then settles back (0.45 s); o.aside = the others step aside meanwhile (0.95x, 85 % light, o.dx px
+  // sideways, default 0) and return when it settles. o.s, o.dy tune the jump.
+  function spot(el, at, until, o){ o = o || {}; var s1 = o.s || 1.06, dy = o.dy == null ? -14 : o.dy;
+    PK.fx(el, function(t){ var k = OUT3(P(t, at, at + .3)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 + (s1 - 1) * k, ty: dy * k } : null; });
+    var z0 = el.style.zIndex; PK.fx(el, function(t){ el.style.zIndex = t >= at && t < until + .45 ? '6' : z0; return null; });
+    list(o.aside).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, at, at + .35)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 - .05 * k, bri: 1 - .15 * k, tx: (o.dx || 0) * k } : null; }); });
+    CUES.push({ t: +at.toFixed(3), kind: 'pop', id: idOf(el) }); return { t0: at, t1: until + .45 }; }
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
@@ -2143,7 +2169,7 @@ var PB = (function(){
     var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
-  return { world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+  return { draw: function(el, at, o){ need(); return drawParts(el, at, o); }, drawn: function(){ return DRAWN.slice(); }, spot: spot, world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
 })();
 /*beats:end*/
 if (typeof PB !== 'undefined') PB.install();   // BEATS (13 Dec 2026, scripts/kit/beats.js): the story beats are planned in build() with PB.plan (design/gold.md "Beat planner")
