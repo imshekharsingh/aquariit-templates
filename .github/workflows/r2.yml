@@ -10,7 +10,7 @@ name: R2
 #   promote: make a kept render the reel the app plays (src, dst, backup inputs; scripts/r2.sh promote): the old dst is backed up first
 #   cover: a designed cover for a reel (dst = the reel's name; recipe = its "cover" in captions.json, or the cover input as JSON;
 #          scripts/cover.mjs, scripts/r2.sh cover): the automatic cover is kept once as c/study/<name>-cover-auto.jpg
-#   grade: post the studio grade of a draft to the app (src = draft n, dst = reel name, cover = the draft-grade.mjs arguments after the n, e.g. --score 20/30 --gut 7/10 --verdict "..." --weak "a|b"); sessions cannot reach the app (13 Dec 2026)
+#   grade: post the studio grade of a draft to the app (src = draft n, dst = reel name, cover = the draft-grade.mjs arguments after the n, e.g. --score 36/50 --gut 7/10 --verdict "..." --weak "a|b"); sessions cannot reach the app (13 Dec 2026)
 #   faststart: reels in the app whose full MP4 has its moov atom after mdat get it moved first (-c copy, no re-encode)
 on:
   workflow_dispatch:

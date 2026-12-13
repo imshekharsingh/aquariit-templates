@@ -8,6 +8,16 @@ footage, copy, art, characters or a near-identical look of that one piece (desig
 with the reverse-any-video skill (.claude/skills/) into a pattern card (its format is in that skill).
 Kits: kitmotion.js (KM, web), kitsfx.js (web element sound and entrances), kit25d.js (Kt, Turns Out), techreel/ (make.py, scenes/).
 
+## Daily reference study (client, 13 Dec 2026; procedure design/ref-study.md)
+One line per studied pattern, newest last: `RS-<ref id>-<n> <pattern, measured> -> <kit piece with values | default changed | MISSING: todo line>`.
+A direction card's `Ref patterns:` line names these ids (design/direction.md); the critic finds each in the draft. Patterns only; never a grading anchor.
+Seeded from the 13 Dec Ref 42 motion read (/mnt/project-files/download-reel/motion-read-ref42.md; kit built the same day):
+- RS-42-1 a short visible arc into a dashed slot, burst on contact (8.63-9.10 s) -> PB.plan `travel` (in frame, landing reward); MOTION M2, M3
+- RS-42-2 one solid object becomes the next (card sheds its frame into a window, the window spawns an icon, 7.20-8.27 s) -> PB.plan `become`; MOTION M1
+- RS-42-3 parts dealt into empty space 2-4 frames apart (dock fill 2.37-4.33 s) -> PB.plan `deal` / SC.deal; MOTION M4
+- RS-42-4 warm light in the ground follows the hero; halos and bursts reward arrivals -> PL.ground (follows the hero), PL.arrive, PL.burst
+- RS-42-5 the set changes form about once per 9-10 s (9 in 80 s) -> PB.plan rule: a become or into at least every 9 s; MOTION M5
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 

@@ -12,7 +12,11 @@
 //    the frame with and without the text, 8 px of room, text against text).
 // 4. REVIEW LINT: the review file's items filled, the direction card APPROVED, a PREMIUM line (all three scores 7+), the CRITIC lines in the exact
 //    "CRITIC: READY" / "CRITIC: NOT READY" form.
-// 5. One line: "PREFLIGHT-ALL: PASS <fingerprint>" or "PREFLIGHT-ALL: FAIL <check> <time> <what>". --write puts it in the review file;
+// 5. RENDER SIZE (13 Dec 2026; client picked "Fix 1-3 now"): web and Turns Out scenes probed at 1080x1920 (scripts/showreel/render-size.mjs) and
+//    judged with a margin (scripts/qa/render-size.py): BULK (cores over 120 px, render fails at 150), SPREAD (over 9 %, render fails at 10 %; web only)
+//    and CARDS (8 css px+ between opaque cards at every 1/30 s frame, through the landing overshoot). Reel 75 passed all three on its preview
+//    and draft and failed them on render #1 or in the critic's frame probe.
+// 6. One line: "PREFLIGHT-ALL: PASS <fingerprint>" or "PREFLIGHT-ALL: FAIL <check> <time> <what>". --write puts it in the review file;
 //    scripts/review-gate.mjs refuses render 1 without a PASS whose fingerprint matches the config and scene (reels posting from 27 Nov 2026).
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, copyFileSync } from 'node:fs';
@@ -93,6 +97,22 @@ const textClear = async () => {
   else if (!/^TEXT CLEAR: ok/.test(line)) fail('TEXT-CLEAR', '-', line);
 };
 
+// ---- 5: render size (BULK, SPREAD, CARDS with a margin) ----
+const renderSize = async () => {
+  if (kind !== 'web' && kind !== 'c3') return;
+  const dir = join(work, 'render-size'), t0 = Date.now(), words = join(work, 'words.json');
+  if (!existsSync(words)) writeFileSync(words, JSON.stringify({ words: simWords(cfg).words }));
+  const pr = await run('node', ['scripts/showreel/render-size.mjs', cfgPath, dir], { env: { VOICE_WORDS: words } });
+  if (pr.code || !existsSync(join(dir, 'cards.json'))) { fail('RENDER-SIZE', '-', 'the probe did not run: ' + pr.out.trim().split('\n').slice(-2).join(' | ')); return; }
+  const q = await run('python3', ['scripts/qa/render-size.py', dir, '--channel', kind, '--config', cfgPath]);
+  for (const l of q.out.split('\n').filter((x) => /^RENDER-SIZE /.test(x))) {
+    log(l); const m = l.match(/^RENDER-SIZE (\S+): FAIL (.*)$/);
+    if (m) { const tm = (m[2].match(/at (\d+(?:\.\d+)?) s\b/) || m[2].match(/(\d+(?:\.\d+)?)-\d+(?:\.\d+)? s\b/) || [])[1]; fail('RENDER-SIZE-' + m[1], tm ? tm + 's' : '-', m[2].slice(0, 220)); }
+  }
+  if (!/^RENDER-SIZE /m.test(q.out)) fail('RENDER-SIZE', '-', 'no result: ' + q.out.trim().slice(-200));
+  log(`RENDER SIZE: probed at 1080x1920 in ${Math.round((Date.now() - t0) / 1000)} s`);
+};
+
 // ---- 4: review-file lint ----
 const lint = () => {
   const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')), e = caps[name];
@@ -117,9 +137,9 @@ const lint = () => {
 log(`PREFLIGHT-ALL for ${name} (${kind}, ${cfgPath})`);
 lint();
 const quick = argv.includes('--only-textclear');   // while fixing a scene: just step 3 (a PASS is never written from it)
-await Promise.all([quick ? null : previewAndQa(), textClear()]);
+await Promise.all([quick ? null : previewAndQa(), textClear(), quick ? null : renderSize()]);
 const secs = Math.round((Date.now() - T0) / 1000), hash = reelHash(r);
-const order = ['PREVIEW', 'OQA', 'TEXT-CLEAR', 'REVIEW'], rank = (c) => { const i = order.findIndex((o) => c.startsWith(o)); return i < 0 ? 9 : i; };
+const order = ['PREVIEW', 'OQA', 'RENDER-SIZE', 'TEXT-CLEAR', 'REVIEW'], rank = (c) => { const i = order.findIndex((o) => c.startsWith(o)); return i < 0 ? 9 : i; };
 // Waivers (owner chat, 4 Dec 2026): 'WAIVED: CHECK ... (who, why)' in the review file drops exactly those Output QA checks (OQA-<CHECK>) from the fails.
 { const rf = join(root, 'review', r.kind, `${name}.md`); const wl = existsSync(rf) ? readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m) : null;
   // 10 Dec 2026 (ground rule 4): HARMONY cannot be waived; a VIBRANCY waiver maps to nothing (scripts/qa/oqa_waivers.py NO_WAIVER)
