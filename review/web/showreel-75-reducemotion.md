@@ -141,3 +141,15 @@ HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, confirm on draft #3): 
 
 ## DRAFT #4 (builder)
 #page2 top 236 -> 224 (critic confirm on #3: the toggle overshoot covered the page edge by 2.9 px at 11.43-11.53 s; now about 9 px clear at the overshoot and about 20-26 px once landed).
+CURRENT DRAFT: #4 (13 Dec 2026, run 49096975382, PASS f922ac3a, in the app)
+
+## CONFIRM ON DRAFT #4 (critic)
+Checked on the local scene at the draft's fingerprint f922ac3a (the CI MP4 cannot be downloaded; the picture is deterministic), with the simulated words shifted to the real voice's sentence starts (0.2 / 3.2 / 7.4 / 10.9 / 14.1 s; the local overshoot lands about 0.15-0.2 s later than on the MP4, the shape is the same): DOM boxes of #page2, #tog2 and every visible element and text line above #page2 every 1/30 s over 10.6-14.8 s with opacity, frames at 2x at 11.10, 11.67 and 12.50 s. Only #page2 top changed (236 -> 224); #tog2 stays at 564, so the caption clearance from the draft #2 confirm is untouched.
+CLIENT NOTES: 0 of 0 hold (draft #4; CLIENT holds only the CURRENT DRAFT lines, no formal client note lines)
+Fix 1 of the draft #3 confirm (page/toggle gap 8 px+ at every frame while both cards are on): HOLDS. Toggle overshoot (local 11.63-11.70 s, = MP4 about 11.43-11.53 s): 13.1, 8.3 (minimum), 8.8 css px; it no longer touches the page card's edge (frame 11.67 s: a clear dark seam under the page card's glow). At rest 11.80-13.75 s: 19-26 px (12.50 s: 23 px). The 13.9-14.0 s overlap is the 'into' exit (page card fading 0.98 -> 0.12), accepted as before. Margin note: the overshoot minimum is 8.3 px, at the 8 px target, not the 9 px+ the fix estimated; it passes.
+Above #page2: no visible text over it in any probed frame (the hook has left; the Reduce Motion chip #rm is fading out at 10.90 s at opacity 0.36 and is gone by 11.00 s, before the page card rises into its band). The page card's 'become' arrival overshoots up to top 188 css (19.6 % of frame) at 11.10 s, well below the safe top and clear of everything; only background world pieces sit above it. Settled top 231-235 css (24 %). Nothing else in the frame moved or got worse.
+CONFIRM REVIEW (critic, 13 Dec, draft #4): COMPOSITION 7/10 (11.67, 12.50, 13.5 s), MOTION 7/10 (7.8-8.4, 9.1-9.5, 11.43-11.6, 15-18.3 s), CLARITY 8/10 (8.5, 9.3, 13.0, 13.5 s) = 22/30; LOCKED: 2 of 2 hold
+FIX (0 items).
+What keeps it from 8: unchanged from the draft #2 confirm (the world reacts inside one card at a time; second actor's change under 3 % of the frame).
+CRITIC: READY (draft #4, 22/30; the render may go once the client's reaction to draft #4 is not a Not yet; sound and the last word are judged by ear on the final MP4)
+HAND-OFF (Critic -> owner chat / Gatekeeper, 13 Dec, confirm on draft #4): overshoot fix holds (minimum 8.3 px at the toggle's landing, 19-26 px at rest, #page2 clear of the chip, headline and safe top); 22/30; no fixes; READY for the one render pending the client's draft #4 reaction; LOCKED: 2 of 2 hold.
