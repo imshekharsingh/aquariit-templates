@@ -50,9 +50,9 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 87% (median step 1.4, 4 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 89% (median step 1.8, 2 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-1.0 s
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 221 of 223 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 210 of 212 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
 
 ## DRAFT REVIEW (critic, round 1)
 Checked on the local preview out/preflight/showreel-76-snapstop/preview.mp4 (360x640, 10 fps, fake voice timings, so sound and exact word sync are not judged): the 4 fps contact sheet (/mnt/project-files/reel-76/sheet-4fps.jpg), 10 fps strips at 0.0-1.0, 6.8-7.8, 10.1-11.1 and 13.0-14.2 s, full-size scene seeks (540x960) at 0, 0.35, 1.0, 7.05, 8.5, 9.5, 10.55, 12.4, 13.3, 13.6 and 17.5 s with DOM boxes, pixel contrast on the code card at 9.5 s, and visible change per 0.25 s at 180x320 above the caption band. Previous hand-off in this file: PREFLIGHT-ALL: PASS 2ebdbe13 (no draft run yet; judged on the owner chat's brief).
@@ -92,9 +92,10 @@ Draft #2 run 49127292862 FAILED 61e35e85: PACE one pause 1.28 s (pauses 1.16, 1.
 DRAFT: PASS 27540dd9 (run 49128446040): PACE, LOUD -14.0, HARMONY (H6 0.20), SPREAD 7 %, CALM 3.3 / 4.3 % pass; WARN FLICKER, N4, N5, LOOKKIT, MOTION. In the app as draft #1, grade posted (20/30, gut 7/10, status waiting).
 CURRENT DRAFT: #1 in the app (13 Dec 2026, run 49128446040, PASS 27540dd9). Waiting for the client's Good / Not yet.
 BEFORE THE RENDER (after Good): render-size preflight (coordinator note 13 Dec 21:02 IST) reads SPREAD 10.2 % at render size and #page2 / #tog2 within 4.6 css px at 13.10 s (target 8+): move #page2 up ~10 px and fill y 59-82 % around 7-10.5 s, then review-gate, render on main, item 13, unhide for Tue 15 Dec 14:00 IST.
-PREFLIGHT-ALL: PASS 2ad8fe01 (showreel-76-snapstop, 39 s)
 
 ## REBUILD (client 13 Dec 21:34 IST Not yet on draft #1 in the app: "elements should come alive from zero second ... as if being drawn ... empty spaces ... jump forward, play their part and step aside"; chose kit first, go 22:04 IST)
 - Kit: PB.draw / plan { draw: true } (every dealt card and become drawn part by part) and PB.spot (jump forward, play, settle; others step aside), design/gold.md "Draw-in and spot". Kit sound (PS) added to the scene: every beat and act sounds, edge light on landings.
 - Scene: plan draw on; the save card drawn as it rises; a giant count in the empty top band (150 px at 1080): coral "5 skipped" drawn after the headline leaves, jumps forward as the second flick counts, fades as the carousel becomes code; mint "1 / 2 / 3 photo, of 7" steps and jumps with each flick of the fix; camera creep and drift removed, looped relays cut to single acts to pay for the motion (CALM); #page2 218 / 316 px tall (render-size card gap PASS).
 - Local PREFLIGHT-ALL PASS 2ad8fe01 (RENDER-SIZE BULK, SPREAD 6.6 %, CARDS pass); CALM 3.6 / 4.7 % local; H6 0.185; FLOW continuity 87 %; ELEMENT SOUND 221 of 223. Sheet: /mnt/project-files/reel-76/rebuild-sheet.jpg
+PREFLIGHT-ALL: PASS e7a6d9cc (showreel-76-snapstop, 38 s)
+- Rebuild draft (run 49136293748) FAILED CALM median 3.5 % (all else passed; SOUND MOMENTS 34 of 38, 18 element sounds). Cause found by elimination: the large card glows (PB.act glow on page, tog, page2) set the median, not the world, the draw-in or the camera. Kept 2 glows (page in the hook, save card); camera push/pull removed; the giant fix number jumps once (on "next"); edge light 20 %. Continuity kept at 89 % by motion that tells the story: the strip bounces at its end when the thumb pushes on between flicks (still stuck on 7), and the save card's strip steps there and back to the last frame. Local CALM 3.4 / 4.6 %, PREFLIGHT-ALL PASS e7a6d9cc.
