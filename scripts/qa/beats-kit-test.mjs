@@ -1,7 +1,7 @@
 // Test of the beat planner (scripts/kit/beats.js) and the MOTION check (scripts/qa/motion-grammar.mjs), 13 Dec 2026:
 //   a scene planned with PB (deal -> become -> travel with a reward -> into) passes MOTION with no finding and PB reports no plan problem;
 //   the same objects animated the old way (all on screen at 0 s, an in-place crossfade, a flight that leaves the frame and lands with nothing, one set
-//   for the whole reel) is flagged on M1, M2, M3, M4 and M5; and the plan rules fire (a travel with no reward, no form change for over 9 s).
+//   for the whole reel) is flagged on M1, M2, M3, M4, M5 and M6 (no world: sparse); and the plan rules fire (a travel with no reward, no form change for over 9 s).
 // Needs Playwright's Chromium (SKIP, said aloud, without it).
 import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -26,7 +26,8 @@ PK.reset(DUR); PB.install(); PL.install(); PL.use('web');
 ${script}
 PK.publish(); window.seek = function(t){ PK.apply(t); }; window.seek(0); document.documentElement.setAttribute('data-ready', 1);</script>`);
   writeFileSync(join(dir, name + '.json'), JSON.stringify({ name, seek: f, dur: 14 })); return join(dir, name + '.json'); };
-const good = page('good', `PB.plan([
+const good = page('good', `PB.world($('st'), { cols: 5, rows: 8, scale: 1.3, seed: 3 });
+PB.plan([
   { kind: 'deal', at: .3, els: [$('tA'), $('tB'), $('tC')] },
   { kind: 'become', at: 3, from: $('tB'), to: $('win'), inner: [$('wbar')], leave: [$('tA'), $('tC')] },
   { kind: 'deal', at: 4.2, els: [$('slot')] },
@@ -47,6 +48,8 @@ ok(x.m && x.m.findings.M2.length > 0, 'old-way scene: M2 flight outside the fram
 ok(x.m && x.m.findings.M3.length > 0, 'old-way scene: M3 landing with no reward flagged', x.m && x.m.findings);
 ok(x.m && x.m.findings.M4.length > 0, 'old-way scene: M4 everything at 0 s flagged', x.m && x.m.findings);
 ok(x.m && x.m.findings.M5.length > 0, 'old-way scene: M5 one set held flagged', x.m && x.m.findings);
+ok(g.m && g.m.sparse_moments === 0, 'planned scene with PB.world: M6 no sparse moment', g.m && [g.m.coverage_mean, g.m.findings.M6]);
+ok(x.m && x.m.findings.M6.length > 0, 'old-way scene (no world): M6 sparse frames flagged', x.m && x.m.findings.M6);
 const b = await chromium.launch(), probs = {};
 for (const n of ['good', 'bad']) { const p = await b.newPage({ viewport: { width: 540, height: 960 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('file://' + join(dir, n + '.html')); await p.waitForSelector('html[data-ready]', { state: 'attached' }); probs[n] = await p.evaluate(() => ({ pb: PB.problems(), cues: PB.cues(), all: window.PK_PROBLEMS }));
@@ -57,6 +60,7 @@ ok(probs.good.cues.length >= 6, 'planned scene: cues for the sound designer (3 d
 ok(probs.good.all.filter((s) => /^PB:|become|deal at/.test(s)).length === 0, 'planned scene: PK_PROBLEMS carries no plan problem', probs.good.all);
 ok(probs.bad.pb.some((s) => /no reward/.test(s)), 'plan rule: a travel with no reward is reported', probs.bad.pb);
 ok(probs.bad.pb.some((s) => /no form change/.test(s)), 'plan rule: no form change for over 9 s is reported', probs.bad.pb);
+ok(probs.bad.pb.some((s) => /no world layer/.test(s)), 'plan rule: a plan with no PB.world is reported', probs.bad.pb);
 ok(probs.bad.all.some((s) => /no reward/.test(s)), 'plan problems are merged into window.PK_PROBLEMS', probs.bad.all.slice(0, 5));
 if (fails.length) { console.error('beats-kit-test: FAIL\n  ' + fails.join('\n  ')); process.exit(1); }
-console.log('beats-kit-test: PASS (planned scene passes MOTION with no finding; the old way is flagged on M1-M5; plan rules and cues work)');
+console.log('beats-kit-test: PASS (planned scene passes MOTION with no finding; the old way is flagged on M1-M6; the world fills the frame; plan rules and cues work)');

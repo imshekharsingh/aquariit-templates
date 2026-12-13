@@ -13,6 +13,7 @@
 //   M4 FRAME 0   more than 50 % of the reel's objects are already visible at t = 0: nothing arrives (L12).
 //   M5 SET       the set of big objects (2 %+ of the frame) stays the same (Jaccard .6+) for more than 9 s, and no object changes its size 1.6x+: one fixed
 //                set (L9: Ref 42 changes form once per 9-10 s; pack ref-42 T5).
+//   M6 SPARSE    under 35 % of the safe area covered for 0.5 s or more (sampled every 0.5 s): the frame reads tiny (client, 13 Dec; PB.world fills it).
 // Prints one "OWNERCHECK MOTION <PASS|WARN|SKIP>: ..." line and writes the numbers to --out <file.json> (the pack report reads them as motion.*).
 // REPORT-ONLY until Sun 20 Dec 2026 (design/open-items.md row 52): WARN never blocks a draft; the studio moves it to FAIL on that date or extends it.
 //   node scripts/qa/motion-grammar.mjs scripts/explainer/<slug>.json [--out f.json] [--fps 30]
@@ -37,7 +38,8 @@ const S = await p.evaluate(async ({ dur, fps }) => {
   for (let t = 0; t <= dur + 1e-6; t += 1 / fps) { await seek(t); T.push(+t.toFixed(3));
     frames.push(els.map((e) => { const r = e.getBoundingClientRect(); return [+r.left.toFixed(1), +r.top.toFixed(1), +r.width.toFixed(1), +r.height.toFixed(1), +effO(e).toFixed(3)]; })); }
   const rel = els.map((e) => els.map((f) => e !== f && e.contains(f)));
-  return { ids: els.map((e, i) => e.id || (e.getAttribute('data-pl') + '~' + i)), pl: els.map((e) => !e.id && e.hasAttribute('data-pl')), T, frames, rel, endCard: window.PL_END_CARD || 0, plan: window.PB_PLAN ? window.PB_PLAN() : null };
+  const paints = els.map((e) => { const cs = getComputedStyle(e); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none' || cs.clipPath !== 'none' || /^(svg|img|canvas|path)$/i.test(e.tagName) || Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim()); });
+  return { paints, ids: els.map((e, i) => e.id || (e.getAttribute('data-pl') + '~' + i)), pl: els.map((e) => !e.id && e.hasAttribute('data-pl')), T, frames, rel, endCard: window.PL_END_CARD || 0, plan: window.PB_PLAN ? window.PB_PLAN() : null };
 }, { dur, fps });
 await b.close();
 
@@ -50,7 +52,7 @@ const cx = (r) => r[0] + r[2] / 2, cy = (r) => r[1] + r[3] / 2;
 const vis = (r) => r[4] >= .5 && area(r) > 0 && inside(r) > .05;
 // objects: ever visible, at least 0.5 % of the frame, not the full-frame stage (over 85 %)
 const obj = []; for (let i = 0; i < n; i++) { if (S.pl[i]) continue; let ok = false, big = 0; for (const f of frames) { const r = f[i]; if (vis(r)) { ok = true; big = Math.max(big, area(r) / A); } } if (ok && big >= .005 && big < .85) obj.push(i); }
-const found = { M1: [], M2: [], M3: [], M4: [], M5: [] };
+const found = { M1: [], M2: [], M3: [], M4: [], M5: [], M6: [] };
 
 // M1 ghost: see-through big object over another solid big object, opacity moving, for 0.27 s+
 for (const i of obj) { const os = frames.map((f) => f[i][4]); if (Math.max(...os) - Math.min(...os) < .05) continue;   // a constant dim layer is a design choice
@@ -120,8 +122,19 @@ for (let k = 1; k < T.length && T[k] <= end; k++) { const s0 = big(k0), s1 = big
 if (Math.min(end, T[T.length - 1]) - T[k0] > held) { held = Math.min(end, T[T.length - 1]) - T[k0]; heldAt = T[k0]; }
 if (held > 9 + 1e-6) found.M5.push(`one set from ${heldAt.toFixed(2)} s for ${held.toFixed(1)} s (9 s at most)`);
 
+// M6 SPARSE (client, 13 Dec: "at times there is not much on the screen, it looks really tiny"): every 0.5 s, the share of the safe area (y 12-82 %) covered by
+// anything visible (objects and world pieces, opacity .1+, not the full-frame stage) on a 27 x 34 grid; under 35 % for 2+ samples in a row (0.5 s+) is a sparse frame. The end card and the first 0.5 s (the opening deal builds the frame) are left out.
+const all2 = ids.map((_, i) => i).filter((i) => S.paints[i]).filter((i) => { let big = 0; for (const f of frames) big = Math.max(big, area(f[i]) / A); return big >= .0008 && big < .85; });
+const sparse = []; let covSum = 0, covN = 0;
+for (let k = Math.round(.5 * fps); k < T.length; k += Math.round(.5 * fps)) { if (T[k] > end) break; const G = new Uint8Array(27 * 34); let c = 0;
+  for (const i of all2) { const r = frames[k][i]; if (r[4] < .1 || !area(r)) continue; const x0 = Math.max(0, Math.floor(r[0] / W * 27)), x1 = Math.min(26, Math.floor((r[0] + r[2]) / W * 27)), y0 = Math.max(0, Math.floor((r[1] / H - .12) / .7 * 34)), y1 = Math.min(33, Math.floor(((r[1] + r[3]) / H - .12) / .7 * 34));
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (!G[y * 27 + x]) { G[y * 27 + x] = 1; c++; } }
+  const share = c / G.length; covSum += share; covN++; if (share < .35) sparse.push(T[k]); }
+// a single sparse sample inside a hand-over (the old set left, the new one landing) is a transition; a frame that STAYS sparse (2+ samples in a row, 0.5 s+) is flagged
+const stay = sparse.filter((t, i) => sparse.some((u) => Math.abs(u - t - .5) < .01 || Math.abs(t - u - .5) < .01));
+if (stay.length) found.M6 = [`${stay.length} of ${covN} moments cover under 35 % of the safe area (first ${stay[0].toFixed(1)} s) for 0.5 s or more: a sparse frame reads tiny; add the living world (PB.world)`]; else found.M6 = [];
 const res = { objects: obj.length, visible_at_0_share: +share0.toFixed(3), arrivals, ghosts: found.M1.length, flights: fl.length, flights_hidden: found.M2.length, landings_unrewarded: found.M3.length,
-  set_changes: changes.length, set_changes_per_10s: +(changes.length / Math.max(1, end) * 10).toFixed(2), longest_set_s: +held.toFixed(2), findings: found, planned: !!S.plan };
+  set_changes: changes.length, coverage_mean: covN ? +(covSum / covN).toFixed(3) : null, sparse_moments: stay.length, sparse_samples: sparse.length, set_changes_per_10s: +(changes.length / Math.max(1, end) * 10).toFixed(2), longest_set_s: +held.toFixed(2), findings: found, planned: !!S.plan };
 if (out) writeFileSync(out, JSON.stringify({ motion: res }, null, 1) + '\n');
 const all = Object.entries(found).flatMap(([k, v]) => v.map((x) => `${k} ${x}`)), st = all.length ? 'WARN' : 'PASS';
 console.log(`OWNERCHECK MOTION ${st}: ${all.length ? all.slice(0, 8).join('; ') + (all.length > 8 ? ` (+${all.length - 8} more)` : '') : `no ghost crossfade, every flight seen and rewarded, ${arrivals} of ${obj.length} objects arrive after 0 s, longest set ${held.toFixed(1)} s`} (motion grammar, Ref 42 L9-L14; report-only until 20 Dec)`);

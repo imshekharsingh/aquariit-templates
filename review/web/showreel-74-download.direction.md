@@ -24,7 +24,7 @@ Pack ref-42 targets copied (design/packs/ref-42.json; report-only):
 DETAIL: invoice card = title, subtitle, file row (paper icon with folded corner and lines, name, size); viewer = coral bar, title, pulsing close, scrolling tan page with a coral line; code card = tag, code line, slot; tray = folder (tab, back, front), title, status, progress ring, tick; save card = mint bookmark, label
 Kit PL: card (page, code, tray, badge, mini), ground (follows the hero marker), type scale, word captions (key words), arrival ring (taps, deals), burst (file landing), rings (end halo), idle (page, code, tray, badge)
 Kit SC: deal (via PB deal: button + card at 0.12 s, small viewer on "opens", token on "Add", tray on "browser")
-Kit PB: deal @0.12 (Download), become @1.15 (open), become @line2+0.15 (link), deal @opens, deal @Add, travel -> slot @link (pop), become @Now, deal @browser, travel -> folder @downloads+0.5 (burst), into @Save
+Kit PB: world: win, file, chip, cursor, arrow, dot; 5 x 7, scale 1.3, quiet [.13, .29] (v3.2, 13 Dec, client's living-world note); deal @0.12 (Download), become @1.15 (open), become @line2+0.15 (link), deal @opens, deal @Add, travel -> slot @link (pop), become @Now, deal @browser, travel -> folder @downloads+0.5 (burst), into @Save
 STILLS CHECK: APPROVED (project thread, 13 Dec): the local sheet matches lines 1-9; PREFLIGHT-ALL PASS c88ac324; MOTION PASS (0 ghosts, 16 flights seen and rewarded, 3 % on screen at 0 s, longest set 4.5 s).
 
 ## v2 (draft #2, client 13 Dec 09:31 IST: "Still don't get the feel of Ref 42") kept for the record

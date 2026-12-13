@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: v3.1 draft #4 PASS and in the app (run 49069550038); waiting for the client's Good / Not yet. No render before a Good and a post date.
+STEP: v3.2 (living world) built on branch claude/kit-living-world, local PREFLIGHT-ALL PASS 0a1c392b, MOTION PASS (coverage 52 %, no sparse moment); draft #5 next. No render before a Good and a post date.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -91,3 +91,11 @@ Frame-by-frame check of every entrance and exit (handoff-log 13 Dec "clean journ
 ## DRAFT #4 (v3.1, run 49069550038 re-run after a speech-model download rate limit, branch claude/kit-clean-journey): DRAFT: PASS 6dafe3f8, draft #4 in the app (13.9 MB)
 24 pass, 0 fail, 4 warn: FLICKER down from 67.7 / 76.0 to 9.8 / 20.3 / 14.7 (the deal fix), N5, N4, LOOKKIT (token passes ">" at 8.53 s; camera zoom on text). MOTION PASS.
 
+
+## CLIENT ON DRAFT #4 (13 Dec 11:03 IST, via the owner chat): "What works best for the animation at each stage, I'm okay with it ... at times when there are not much to show on the screen, it looks really tiny ... design it as a world where many things are moving and out of which the hero elements are doing their job as coming forward, get the job done and just settle down ... whatsoever changes we are incorporating, we should go to Git as well." Good job.
+- Read: motion choices at each stage are ours. Measured on draft #4: 18 of 33 moments under 35 % of the safe area (mean 36 %).
+
+## V3.2 LIVING WORLD (branch claude/kit-living-world)
+- Kit: PB.world (topic pieces at three depths, always drifting, quiet bands), hero forward and settle in PB.plan, MOTION M6 SPARSE; rule in design/gold.md "Living world"; skills motion-designer v8, art-director v6.
+- Scene: PB.world(st, { kinds: win, file, chip, cursor, arrow, dot; cols 5, rows 7, scale 1.3, quiet [[.13, .29]], seed 74 }). Sets and timing unchanged (LOCKED holds: the client's v3 layout).
+- Local: PREFLIGHT-ALL PASS 0a1c392b; MOTION PASS, coverage 52 %, 0 sparse moments; LOOKKIT WARN as draft #4 (text scaled by the camera push).
