@@ -11,7 +11,7 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Why does one swipe skip five photos? It snaps, but one fast flick flies right past them. Add scroll snap stop, always, to each photo. Now each flick stops on the next one. Save this for your next product gallery.",
+  "text": "Why does one swipe skip five photos? It snaps, but one fast flick flies right past them. Add scroll snap stop, always, to each photo. Now every flick stops right on the next photo. Save this for your next product gallery.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
@@ -19,8 +19,8 @@
    0.2,
    3.1,
    7.0,
-   10.6,
-   14.0
+   10.4,
+   13.8
   ]
  },
  "qa": {
@@ -57,10 +57,10 @@
    ],
    "lead": "#5fd6ad",
    "support": [
-    "#ec8fb8",
-    "#d98ad0",
-    "#c995e3",
-    "#cf86b8"
+    "#e491b6",
+    "#d38dca",
+    "#c697db",
+    "#4a1f3a"
    ],
    "alert": "#ff8a5c",
    "ink": [
