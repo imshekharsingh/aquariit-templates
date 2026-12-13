@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: v3.2 (living world) built on branch claude/kit-living-world, local PREFLIGHT-ALL PASS 0a1c392b, MOTION PASS (coverage 52 %, no sparse moment); draft #5 next. No render before a Good and a post date.
+STEP: draft #6 PASS 9391feea in the app (run 49077933562, after critic rounds 1-4 and a round 5 fix pass); waiting for the client's Good / Not yet. No render before a Good and a post date.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -171,3 +171,5 @@ DRAFT REVIEW: FIX (11 items)
 Kit block: PL card, ground, type scale, captions (per-key colour now on), arrival ring, burst, rings and idle are on screen; SC deal, small viewer, token and tray land; PB world on. No piece is switched off.
 CRITIC: NOT READY, not ready for draft #6. Must fix: 1, 2, 3, 5, 6 (the empty plates, the see-through exits, the ground bullseye, the square outline, the text size on screen). 4, 7, 8, 9 and 10 are needed for 8/10. Round 2 of 2 is used: a third round needs the owner chat's go.
 HAND-OFF (Critic -> owner chat / Motion designer / Art director, 13 Dec): round 2 list above (11 fixes: kit 1-5, 10; scene 6-9; workflow 11). LOCKED: 3 of 3 hold.
+
+## DRAFT #6 (v3.6, run 49077933562, branch claude/kit-review-round3): DRAFT: PASS 9391feea, in the app (14 MB). MOTION WARN one frame (btn/vpg 1.27-1.30 s, the old shape fading behind the viewer).
