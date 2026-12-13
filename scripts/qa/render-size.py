@@ -21,7 +21,6 @@ CARDS   every pair of cards both at opacity .9+ (a card that fades under .9 with
 """
 import json, os, sys, glob
 import numpy as np
-from PIL import Image
 
 BULK_V, BULK_S, BULK_K, BULK_PX = .82, .2, 7, 120          # Output QA: 150 px
 SPR_Y, SPR_K, SPR_DL, SPR_FRAC, SPR_MAX = (.589, .818), 8, 14, .02, .09   # Output QA: .10
@@ -48,6 +47,7 @@ def spread(a):
 
 
 def stills_checks(d, meta):
+    from PIL import Image   # only the stills need it (the pipeline's check job has numpy, not Pillow)
     rows = []
     for t, f in meta['stills']:
         a = np.asarray(Image.open(os.path.join(d, f)).convert('RGB').resize((270, 480), Image.BOX))
