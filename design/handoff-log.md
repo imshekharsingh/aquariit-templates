@@ -3964,3 +3964,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Fixed: line 4 "Now every flick stops right on the next photo.", voice.at 10.4/13.8; photos 14 % greyer; sun discs 26 %; fingertip ring; dark code card (contrast ~6:1+); fix counter labelled; whole hook dimmed from frame 0; set spacing vs the caption pill; second-actor acts in quiet stretches.
 - Kit: PB.act scan on a text line is a 3 px band under the words (no wash over text); re-inlined in 74, 75, 76.
 - Lesson: local preview passes do not cover PACE (real voice), HARMONY chroma, BULK and POP at full size; check photo chroma, near-white discs over ~40 px css and pale cards born on a become before the first draft.
+
+## 13 Dec 2026 - 76-snapstop draft #3 (Web reel auto-build run, project thread)
+- Draft #2 (run 49127292862) failed PACE (one pause 1.28 s) and HARMONY H6 (dark code/save cards too close to the ground's value). voice.at tightened to 6.9 / 10.15 / 13.6; code and save cards on #733563. Lesson: H6 can be read before a draft with scripts/qa/harmony.py measure() on frames.mjs frames, box = qa.subject (median L gap 0.15+).
