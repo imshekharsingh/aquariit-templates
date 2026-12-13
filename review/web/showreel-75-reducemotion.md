@@ -124,3 +124,20 @@ CARRY TO NEXT REEL:
 What keeps it from 8: the cards of the fix set touch, and the world still reacts inside one card at a time rather than across the frame.
 CRITIC: NOT READY (draft #2): the shop page card and the Reduce Motion card touch at 11.9-13.75 s. Detail: confirm fix 1 above (#page2 10 px shorter or higher, seam 8 px+); must-fix 1-2 of round 2 landed; once the seam is in and PREFLIGHT-ALL passes I confirm on the frames and write READY, no third review round.
 HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, confirm on draft #2): round-2 must-fix 1-2 landed (toggle 20-24 px clear of the caption, chip 44 px and readable); one new must-fix before the render: page/toggle seam 0-2 px at 11.9-13.75 s -> 8 px+; 22/30, better than 74; LOCKED: 2 of 2 hold.
+
+## DRAFT #3
+CURRENT DRAFT: #3 (13 Dec 2026, run 49095757226, PASS 88a700dd, in the app): #page2 height 320 -> 308 so it clears the toggle card by 20 css px (critic confirm on #2).
+
+## CONFIRM ON DRAFT #3 (critic)
+Checked on the local scene at the draft's fingerprint 88a700dd (the CI MP4 cannot be downloaded; the picture is deterministic): DOM boxes of #page2 and #tog2 every 1/30 s over 10.6-14.8 s with their opacity, frames at 2x at 11.47, 11.60, 12.25 and 13.75 s. Only #page2 height changed (320 -> 308); its tile foot is now 17-18 css px (12.25 s), clean; nothing else in the frame moved.
+CLIENT NOTES: 0 of 0 hold (draft #3; CLIENT holds only the CURRENT DRAFT lines, no formal client note lines)
+Fix 1 of the draft #2 confirm (page/toggle seam 8 px+ at every frame 10.8-14.6 s): PARTLY. The draft #3 note's "20 css px" is not what renders: #page2 sits at its 'become' position (top 245-248, bottom 553-556 css, not 544). Settled seam (both cards fully on, 11.60-13.70 s): 7.4 px at 11.60 s, 8-10 px 11.63-12.3 s, 10-14 px 12.3-13.70 s (pixel check at 12.25 and 13.75 s agrees). Miss: the toggle's deal-in overshoots upward and overlaps the page card's bottom edge by up to 2.9 css px at 11.43-11.53 s (4 frames at 30 fps, #tog2 top 551.3-556.9 against #page2 bottom 553.4-555.3, toggle opacity 1), then 7.4 px at 11.57-11.60 s. At phone speed it reads as the toggle bumping into the page card as it lands. The overlap at 13.80-13.90 s is the 'into' exit (page card fading 0.8 -> 0.1 while both collapse): accepted as a transition.
+CONFIRM REVIEW (critic, 13 Dec, draft #3): COMPOSITION 7/10 (11.47, 12.25, 13.5 s), MOTION 7/10 (7.8-8.4, 9.1-9.5, 11.43-11.6, 15-18.3 s), CLARITY 8/10 (8.5, 9.3, 13.0, 13.5 s) = 22/30; LOCKED: 2 of 2 hold
+FIX (1 item, must-fix before the render):
+1. 11.43-11.60 s: #tog2's deal overshoot touches/overlaps #page2 (-2.9 px to 7.4 px). Target unchanged: 8 px+ css at every frame 10.8-14.6 s. Simplest: #page2 top 236 -> 224 (12 px higher; settled seam then 19-26 px, overshoot 9 px+), keeping #tog2 at 564 for the caption clearance; or cap the deal's upward overshoot at 0 px. Re-run PREFLIGHT-ALL and the draft gate; I re-measure with the same 1/30 s DOM probe. -> Motion designer (scene)
+What keeps it from 8: unchanged from the draft #2 confirm (the world reacts inside one card at a time; second actor's change under 3 % of the frame).
+CRITIC: NOT READY (draft #3): the Reduce Motion card still bumps into the shop page card as it lands (11.43-11.53 s, up to 3 px overlap). Detail: fix 1 above (#page2 top 236 -> 224, or no upward overshoot); the settled gap 8-14 px now holds 11.63-13.70 s. A further round needs the owner chat's go (ground rule 5); the check is a 1/30 s DOM probe, not a new review.
+HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, confirm on draft #3): settled seam fixed (8-14 px 11.63-13.70 s) but the toggle's landing overshoot overlaps the page card by up to 2.9 px at 11.43-11.53 s; one-line fix #page2 top 236 -> 224; 22/30; LOCKED: 2 of 2 hold.
+
+## DRAFT #4 (builder)
+#page2 top 236 -> 224 (critic confirm on #3: the toggle overshoot covered the page edge by 2.9 px at 11.43-11.53 s; now about 9 px clear at the overshoot and about 20-26 px once landed).
