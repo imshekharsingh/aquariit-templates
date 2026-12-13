@@ -14,6 +14,7 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
    designed as a premium object. Start from `PK.preset(channel, look)` (design/premium-kit.md section 6). Sheet: review/<ch>/<name>.look.jpg.
 2. **Direction card** (design/direction.md): 9 lines + Lab line 10 + every ledger row of the channel + the **Kit block** (12 Dec): start from the look-kit pieces (`PL`: card, ground, type scale, word captions, arrival ring, travel, idle, into-next) and pick at least ONE ShotCraft recipe (`SC.deal`, `rowEmbed`, `downgrade`) that fits the story, with its time, or `none: <reason>`. Look at review/kit/lookdemo-v3-*.png and review/kit/shotcraft/*.png first. Plan per beat on the
    Scriptwriter's timing table.
+2b. **Beats (13 Dec 2026)**: add `Kit PB:` to the card: the story beats as deal / become / travel / into / hold with time and word (design/gold.md "Beat planner"). Plan how each moment turns into the next before the look: a form change at least once per 9 s, things arrive rather than wait on screen, every travel lands with a reward. A style frame is one moment; the client judges the moves between moments.
 3. **Style frame**: one poster frame at 1080x1920 (usually the payoff) in its final look; review/<ch>/<name>.style.png. Aim for 8/10 in round 1.
 4. **Locked list**: copy every approved point into the review file's LOCKED section; re-check all of them and write "LOCKED: n of n hold".
 
@@ -73,6 +74,7 @@ Composition under 7 found later; a colour or look waiver the look made necessary
 -25 %; GRADE and LOOK on Turns Out paper); a style frame past round 2; a reel the client holds for its look.
 
 ## Changelog
+- v5 13 Dec 2026: `Kit PB:` beat list on the card (beat planner), from the client's Ref 42 motion note on 74-download draft #2.
 - v3 12 Dec 2026: Kit block on the card (PL pieces + one ShotCraft recipe), required for every new reel.
 - v4 12 Dec 2026: a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. A Kit block you wrote stays in the scene; if a piece misbehaves, report it to the owner chat and get it fixed in the kit (ground rule 8).
 - v2 10 Dec 2026: colour with intent (support accent, warm/cool light), detailed drawing (6+ details on the hero) and edge finish (client note on the tech v1 final, via the owner chat).

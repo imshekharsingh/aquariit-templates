@@ -159,6 +159,23 @@ Render v1 (26 Nov 2026, Actions run "Tech reel · gold3d-sample (preview)", abou
 Render v3 (the final sample, 26 Nov 2026): 18.4 s, six voice lines, Output QA PASS (only HERO warns: no subject box). v2 failed PACE on one 10-word line (4.63 words/s), v3 shortened it. gold.json "tech3d" now holds the v3 numbers (bright 0.19x, bg 0.13, dark 41 %, contrast 0.23). File: R2 study/showreel-tech-gold3d-sample-v3-preview.mp4 (app: Studio log, "3D kit sample reel").
 Render v4 (critic NOT READY, 6.5 / 7 / 7.5) and v5 (26 Nov 2026, critic READY): v5 fixed v4's six faults (a camera move in the opening, the hub floating between apps and wall so all eight tools stay whole, the push-in pulled back so the app names are whole, the tangle outside the wall, a small turn home in the last 2 s, no small sub-line) and has much less glow (owner). The scene: techkit/scenes/gold3d-sample.html; its no-render layout check: techkit/check-gold3d.cjs. Render 5 failed only on loudness (the mux loop, fixed in techkit/make.py); render 6 is the v5 video.
 
+## Beat planner (client, 13 Dec 2026): the kit makes the motion calls (scripts/kit/beats.js, global `PB`)
+Why: on showreel-74-download draft #2 the client said "still don't get the feel of Ref 42", then "I expect our kit to make those calls". The motion read
+(review/kit/beats-2026-12-13.md) found five gaps, none of them colour: a hidden flight with no landing reward, a see-through crossfade instead of one object
+becoming the next, nothing arriving (everything on screen from frame 0), no reward light, and one fixed set for 18 s. The pieces (PL.arrive, PL.travel,
+PL.burst, PL.into, SC.deal) were all in the scene; the judgement of WHEN to use them was not. The planner holds that judgement.
+- The scene lists its story beats in anchors() after PK.reset: `PB.plan([{ kind, at, word, ... }], { dur })`, kinds `deal` (new things arrive into empty
+  space, 33-133 ms apart, a ring on each), `become` (a breath on the old object 0.3-0.6 s before, then the new one starts on the old box, solid, springs
+  into its own; its parts arrive inside it), `travel` (visible arc inside the frame, then a burst or a ring, the slot presses), `into` (the old set makes
+  room as the next arrives), `hold` (planned calm). Starter scenes load it (`/*beats:begin*/`) and call `PB.install()`.
+- Plan rules (PB.problems, merged into window.PK_PROBLEMS): the first change by 1.0 s; a form change (become or into) at least once per 9 s; a reward on
+  every travel; no more than 3 beats in any 2 s; one arrival per 6 s at least. `PB.cues()` gives the landing times for the sound designer (cue 0.06 s before).
+- Draft check MOTION (scripts/qa/motion-grammar.mjs; reads the DOM of ANY scene, planned or not): M1 see-through crossfade or in-place fade of a big
+  object, M2 a flight more than 20 % outside the frame, M3 a landing with no reward, M4 more than half the objects on screen at 0 s, M5 one set held over
+  9 s. REPORT-ONLY until Sun 20 Dec 2026 (open-items row 52). Its numbers feed pack ref-42 targets T9-T13. Regression guard: scripts/qa/beats-kit-test.mjs.
+- Measured 13 Dec: showreel-74-download draft #2 is flagged on all five (6 ghosts, 1 hidden flight, 1 landing with no reward, 57 % on screen at 0 s,
+  one set for 16 s); 72-readonly and 73-required on M5 only (one set for 11.7 s and 14.2 s).
+
 ## Look kit (client, 11 Dec 2026): Ref 42's qualities as DEFAULTS (scripts/kit/look.js, global `PL`)
 Source: design/references.md "Ref 42" (R42-1..5, measured numbers) and review/refs/ref-42/. We take its RULES, never its look: no indigo + orange pair, no mascot, no copied UI.
 Each channel keeps its own palette (rules-web.md, rules-tech.md, rules-c3.md); `PL.use(channel, { ground, accent })` sets it. Existing reels are unchanged: the kit has its own

@@ -91,7 +91,8 @@ jobs:
           for f in out/draft/*/*.mp4; do case "$f" in *.silent.mp4) continue;; esac; [ -f "$f" ] || continue
             n=$(basename "$f" .mp4); o="out/draft/$n/ear"
             python3 scripts/qa/ear.py "$f" --label "$n" --out "$o" --no-clips | tee "$o.log"
-            node scripts/qa/pack-check.mjs "$ch" "$n" --ear "$o/$n-ear.json" | tee -a "$o.log"
+            m=""; [ -f "out/draft/$n/motion.json" ] && m="--motion out/draft/$n/motion.json"
+            node scripts/qa/pack-check.mjs "$ch" "$n" --ear "$o/$n-ear.json" $m | tee -a "$o.log"
             { echo "### Ear and pack: $n (report only)"; echo; echo '```'; cut -c1-200 "$o.log" | head -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
       - name: Draft video to the app (Good / Not yet on the client's phone)
