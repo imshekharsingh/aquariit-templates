@@ -47,7 +47,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 10. Facts: PASS: MDN prefers-reduced-motion (read 13 Dec 2026); Android naming in the caption
 11. Post data: PASS: captions.json showreel-75-reducemotion, channel web, postOn 2026-12-17 placeholder until the draft is Good, then Mon 14 Dec 14:00 IST; hidden true
 12. Review file: PASS: this file, reel card at the top
-13. After the render: n/a: no render yet
+13. After the render: PASS: render #2 (run 49109660685, 18.3 s, 1080x1920, draft #5 PASS 5d1d2278): SOUND GATE: ok -14.0 LUFS, true peak -2.9 dBTP; SOUND DETAIL 8 element sounds, density ok; OUTPUT QA: PASS (BULK, CALM, HUE, SPREAD, HARMONY all pass)
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
 16. Continuity: PASS: AUTO FLOW: continuity 88% (median step 1.4, 5 declared transitions); one world, one camera, sets turn into each other
@@ -170,3 +170,6 @@ FIX (1 item, polish, not blocking): 1. 9.1-11.0 s #ctag colour #6e5682 -> a dark
 What keeps it from 8: unchanged from the draft #2 confirm (the world reacts inside one card at a time; second actor's change under 3 % of the frame).
 CRITIC: READY (draft #5, 22/30; client Good on #5; render #2 may go; sound and the last word are judged by ear on the final MP4)
 HAND-OFF (Critic -> owner chat / Gatekeeper, 13 Dec, confirm on draft #5): toned colours read well, code text 4.6-5.5:1 legible; one optional polish (THE CSS tag contrast 1.8-2.1:1); 22/30; READY for render #2; LOCKED: 2 of 2 hold.
+
+## RENDER
+Render #2 (13 Dec 2026, run 49109660685): OUTPUT QA PASS, SOUND GATE ok -14.0 LUFS / -2.9 dBTP. Render #1 (run 49103196679) failed BULK, fixed in draft #5. Unhidden for 14 Dec 14:00 IST.
