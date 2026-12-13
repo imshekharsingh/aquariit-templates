@@ -3950,3 +3950,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 13 Dec 2026 - 74 finalized, reel 75 (reduce motion) built to draft #4 (project thread)
 - 74-download: render passed (run 49087382630), unhidden for 13 Dec 18:00 IST; grade 20/30 with cost posted in the app via the new r2.yml action `grade` (sessions cannot reach the site). Grade and cost per reel: design/grade-ledger.md.
 - 75-reducemotion (bouncy style, "Reduce Motion: On" chip as second actor): critic rounds 21 -> 22/30 (above 74). Drafts #1-#3 PASS in the app; #4 fixes the toggle overshoot touching the page card. Lessons in design/gold.md "Reel 75 lessons". Next: client Good, render, post 14 Dec 14:00 IST.
+
+## 13 Dec 2026 - owner chat hand-over block 00M (owner chat, Sonnet)
+- Added block 00M to design/owner-handover-current.md: live state, task ids, paused studio daily, quick reels hidden, 74 and 75 status. Nothing else touched.
