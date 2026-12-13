@@ -129,6 +129,10 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
 // chip or button that carries it, inside it, with air, and on its line of code. REPORT-ONLY until Sun 20 Dec 2026 (design/open-items.md row 53): WARN, never FAIL.
 { const k = spawnSync('node', ['scripts/qa/text-fit.mjs', cfgPath, '--out', join(work, 'textfit.json')], { cwd: root, encoding: 'utf8', timeout: 240000, env }), m = (k.stdout || '').match(/OWNERCHECK (TEXT FIT) (PASS|WARN|FAIL|SKIP): (.*)/);
   rows.push(m ? { check: m[1], st: m[2] === 'FAIL' ? 'WARN' : m[2], msg: m[3] } : { check: 'TEXT FIT', st: 'SKIP', msg: `not measured (${(k.stderr || '').trim().split('\n').pop() || 'no output'})` }); }
+// SOUND MOMENTS (client, 13 Dec 2026: "sounds as things happen on the screen"; scripts/kit/kitsound.js): how many of the kit's on-screen moments (beats, acts, rings)
+// carry a sound, from sound.py's line. Report only: PASS at 80 %+, else WARN; SKIP on a scene without the kit sound.
+{ const sl = existsSync(soundLog) ? readFileSync(soundLog, 'utf8') : '', m = sl.match(/^SOUND MOMENTS: (\d+) of (\d+) (.*)$/m);
+  rows.push(m ? { check: 'SOUND MOMENTS', st: +m[1] >= .8 * +m[2] ? 'PASS' : 'WARN', msg: `${m[1]} of ${m[2]} ${m[3]}`.slice(0, 240) } : { check: 'SOUND MOMENTS', st: 'SKIP', msg: 'the scene has no kit sound (scripts/kit/kitsound.js)' }); }
 // Waivers (owner chat, 4 Dec 2026): a line 'WAIVED: CHECK CHECK ... (who, why)' in review/<channel>/<name>.md turns exactly those named
 // checks from FAIL into WARN, so a judged, deliberate design choice (e.g. a calm base vs the saturation checks) does not block the draft gate.
 { const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m)) : null;

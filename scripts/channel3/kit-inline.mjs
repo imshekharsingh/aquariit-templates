@@ -9,6 +9,7 @@
 // The alive kit (scripts/kit/alive.js, 11 Dec 2026; new reels from scripts/starter.mjs) sits right after the finish kit, /*alive:begin*/ ... /*alive:end*/.
 // The look kit (scripts/kit/look.js, 11 Dec 2026; Ref 42 defaults; new reels from scripts/starter.mjs) sits right after the alive kit, /*look:begin*/ ... /*look:end*/.
 // The beat planner (scripts/kit/beats.js, 13 Dec 2026; new reels from scripts/starter.mjs) sits right after the shotcraft kit, /*beats:begin*/ ... /*beats:end*/.
+// Kit sound (scripts/kit/kitsound.js, 13 Dec 2026; new reels from scripts/starter.mjs) sits right after the beat planner, /*kitsound:begin*/ ... /*kitsound:end*/.
 // Usage: node scripts/channel3/kit-inline.mjs <scene.html> [more scenes]
 import { readFileSync, writeFileSync } from 'node:fs';
 export const KITS = [{ file: 'kit3d.js', begin: '<script>/*kit:begin*/', end: '/*kit:end*/</script>', skip: 8, name: '3D' }, { file: 'kit25d.js', begin: '/*kit25:begin*/', end: '/*kit25:end*/', skip: 0, name: '2.5D' },
@@ -23,7 +24,8 @@ export const KITS = [{ file: 'kit3d.js', begin: '<script>/*kit:begin*/', end: '/
   { file: '../kit/alive.js', begin: '/*alive:begin*/', end: '/*alive:end*/', skip: 0, name: 'alive (scripts/kit/alive.js: flow-in, edge light, idle life, react; design/premium-kit.md section 8)' },
   { file: '../kit/look.js', begin: '/*look:begin*/', end: '/*look:end*/', skip: 0, name: 'look (scripts/kit/look.js: card, ground, type, captions, arrival, travel, idle; design/references.md R42)' },
   { file: '../kit/shotcraft.js', begin: '/*shotcraft:begin*/', end: '/*shotcraft:end*/', skip: 0, name: 'shotcraft (scripts/kit/shotcraft.js: 13 recipes from Video ShotCraft, Apache-2.0; scripts/kit/NOTICE-shotcraft.md)' },
-  { file: '../kit/beats.js', begin: '/*beats:begin*/', end: '/*beats:end*/', skip: 0, name: 'beats (scripts/kit/beats.js: the beat planner, deal / become / travel / into from Ref 42 L9-L15; 13 Dec 2026)' }];   // 11 Dec 2026: its own file and markers, so scenes built before it never change   // task 22, 28 Nov 2026   // task 16, 28 Nov 2026   // 8 Nov 2026: size-matched sound + entrance variants
+  { file: '../kit/beats.js', begin: '/*beats:begin*/', end: '/*beats:end*/', skip: 0, name: 'beats (scripts/kit/beats.js: the beat planner, deal / become / travel / into from Ref 42 L9-L15; 13 Dec 2026)' },
+  { file: '../kit/kitsound.js', begin: '/*kitsound:begin*/', end: '/*kitsound:end*/', skip: 0, name: 'kit sound (scripts/kit/kitsound.js: a sound and an edge light on every beat and act, room tone, key-word duck; 13 Dec 2026)' }];   // 11 Dec 2026: its own file and markers, so scenes built before it never change   // task 22, 28 Nov 2026   // task 16, 28 Nov 2026   // 8 Nov 2026: size-matched sound + entrance variants
 export function kitText(k){ return readFileSync(new URL('./' + k.file, import.meta.url), 'utf8').trim().replace(/<\/script/gi, '<\\/script'); }
 // the kit's copy in a scene (null when the scene has none)
 export function kitCopy(html, k){ const a = html.indexOf(k.begin), b = html.indexOf(k.end); return a < 0 || b < a ? null : html.slice(a + k.begin.length, b).trim(); }

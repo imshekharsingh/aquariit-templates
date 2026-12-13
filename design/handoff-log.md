@@ -3974,3 +3974,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 13 Dec 2026 - 76-snapstop draft in the app, waiting for Good (Web reel auto-build run, project thread)
 - Draft run 49128446040 PASS 27540dd9, in the app as draft #1; grade 20/30, gut 7/10, cost ~$14-17 posted (r2 grade run 49129600160); ledger row added. Render prep after Good is in the review file (SPREAD at render size, page2/tog2 gap).
+
+## 13 Dec 2026 - kit sound: a sound and an edge light on every on-screen moment (project thread, client "Yes, ~$5-8")
+- Client: "On the audio, I don't see much happening there ... sounds as things happen on the screen without breaking the audio apart", then "edges do not glow as the objects start to play".
+- New kit piece scripts/kit/kitsound.js (global PS, own markers kitsound:begin/end, in kit-inline KITS and the starter after the beat planner): at PK.publish every PB beat, PB act and lone PL ring gets a matching cue from the same timing; hand cues win; density rules (3 a second, air 0.6 s apart, a looped act every 2.5 s); room tone (mix.tone -38) and a 6 dB deeper duck on caption key words (mix.keys) in sound.py; coloured edge light when an object starts to play; marks world/actor/moved nodes for ELEMENT SOUND. Draft report: SOUND MOMENTS line and report-only row. Rule: design/gold.md "Kit sound".
+- Reel 75 copy: element sounds 8 -> 17, 31 of 36 moments sounded; other checks identical to the original. 74/75/76 scenes unchanged (no markers). Tests: kit-sound-test.mjs (npm run check), mixer-test.py (6).
