@@ -191,3 +191,25 @@ TEXT-CLEAR: passes (it first failed 15.75-17.25 s with the window 7 px over code
 RESIDUAL: (a) FLICKER 16.90 s: the lit edge-on rim shows as a vertical line mid-face a few frames before 90 degrees; a slower mid-turn or a narrower rim ramp is the next try. (b) The flip back and the camera pushes carry no sound cues (cue:false); the Sound designer's call. (c) Camera moves are 0.65 s, not declared fast; direction card F11 not added. (d) Real voice not run: times follow T from the heard words (SIM numbers above).
 HAND-OFF (Motion designer -> Critic, 13 Dec): items 1-6 applied, 7 applied unmeasured; draft #3 needs the real-voice run.
 LOCKED: 20 of 20 hold (16 and 18 re-checked on stills at 18.85-19.2 and 0.0; 6, 10, 12, 17 untouched: lift, words and cues unchanged; 19 and 20 new).
+<<<<<<< HEAD
+=======
+
+KNOWN OPEN ITEMS on draft #3 (13 Dec, cap reached, not fixed; next fix pass if Not yet): (a) FLICKER 16.90 s, flip-back edge-on lit rim reads as a vertical line a few frames before 90 degrees; (b) faint vertical streak on the Porch right edge at 13.4 s under the camera push; (c) no sound cues on the flip-back and the two camera pushes; (d) 0.65 s camera moves (1.16x) not declared in the direction card; (e) corner-shadow banding not measured.
+PACE re-pin after draft #3 run 49010756705 (only PACE failed: heard pauses 1.16 / 1.22 / 1.16 / 1.54, two over 1.2 s): voice.at 0.00 / 2.84 / 6.15 / 9.77 / 13.81 (L3, L4, L5 each 0.04 s earlier, heard pauses expected 1.18 / 1.16 / 1.16 / 1.54).
+>>>>>>> claude/web-full-reel-d3d
+
+CLIENT NOTES (draft #3, 13 Dec): 0 of 2 hold. Client verbatim: "some flicker and the anchor object still shows a heavy edge as it flips; overall layout should bring better finish, not much alive compared to Ref 42".
+DRAFT REVIEW (critic, 13 Dec): NOT READY, premium 7 / 5.5 / 6.5, composition 6.5, LOCKED 19 of 20 (lock 19 fails on the 17.20 s black tile = capture fault, fixed in scripts/showreel/seek.mjs). Fix list M1-M5 and S1-S3 applied in ONE pass for draft #4; S4-S7 KNOWN (neighbour inner worlds, travelling token, floor reflection / screen use, living headline periods).
+
+## MOTION DESIGNER, fix pass on draft #3 (13 Dec)
+Scene scripts/explainer/anchor-flip.html only (config, seek.mjs, kit files untouched; every kit piece ON). Local fake-voice draft, 1080x1920 30 fps: 16 pass, 0 fail, 2 warn, PK_PROBLEMS [], no console errors. FLICKER 16.90 / 17.20 / 18.87 gone; remaining warns FLICKER 3.07 s and 18.70 s (not fixed, check on the real-voice draft) and LOOKKIT (#tghost dashed outline is the asked S3 guide; "Porch" fractional px as before).
+M2 edge-on: #tedge removed, perspective 450 -> 1200, text fade (c-.10)/.08, face mixed toward #3a2c45 by (1-c), rimG x c^1.5 and shadow k capped .35. Every frame at 30 fps over both flip windows read (fake-voice flip 12.40-12.92 and 16.65-17.17): no bar, no text-less slab; the one edge-on frame shows a thin lighter slab with text slivers. Real-voice windows (12.6-13.0, 16.8-17.0) not re-read.
+M3 glow: rimG rings .60 x 6 + .16 x 12 (1 px steps), rimM 2 px kept. Mint share (270x480, hue 153 +-20, sat .30, val .50) was 0.66-0.69 % -> left window line raised 6 -> 8 px (inset 4 + outer 4): now 1.02 / 0.91 / 0.92 / 1.05 % at 13.4 / 14.0 / 15.0 / 16.0 s: borderline, under 1.0 % at two samples.
+M4 Porch/Hall: both cards already carried an opaque gradient fill and edge; grain overlay on their host now at 50 % alpha only while camera zoom > 1.02 (not off; lock 11 holds). Local seek at 13.4 s: no streak seen in the code-line probe; right-edge streak itself not re-measured.
+M5 "CSS." sink 18.55-19.05 on EF with opacity 1 -> 0 alongside; full-frame mean diff 19.13 s vs 0.00 s = 3.15 (CSS position check left to the real-voice draft).
+TEXT-CLEAR: failed at HEAD too (13.25-13.75, code line 3 touching line 4's row fill); fixed by .lit height 24 -> 18 px with a 3 px top margin; now ok (77 moments).
+S1 cues: droplet blip p 17.4 (about 2.4 kHz, g .12) at flip-back contact minus 70 ms (fake voice 17.10 s); tone pair 900 / 800 Hz (g .05) at 17.17 / 17.27 s; no camera cues, turn cue not reused. Masking not checked on the real voice words.
+S2: ground pool and lamp floor spill track the tooltip with a 0.10 s lag through both flips; pool +20 % for 0.4 s at each landing.
+S3: dashed #f4efe8 35 % outline 176 x 82, 1.5 px, drawn on "fallback", faded over 0.25 s on the landing; no mint.
+HAND-OFF (Motion designer -> Critic, 13 Dec): fix pass applied; real-voice draft needed.
+LOCKED: 20 of 20 hold (11 grain kept; 13 and 14 as above, 14 borderline; 18 turn cue unchanged; 19 no black tile in the 30 fps windows; 6 mint free until the landing).
