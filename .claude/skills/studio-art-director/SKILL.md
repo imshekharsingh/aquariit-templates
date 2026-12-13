@@ -15,6 +15,7 @@ target you write must be measurable on the MP4: % of frame, seconds, hex, px. A 
 2. **Direction card** (design/direction.md): 9 lines + Lab line 10 + every ledger row of the channel + the **Kit block** (12 Dec): start from the look-kit pieces (`PL`: card, ground, type scale, word captions, arrival ring, travel, idle, into-next) and pick at least ONE ShotCraft recipe (`SC.deal`, `rowEmbed`, `downgrade`) that fits the story, with its time, or `none: <reason>`. Look at review/kit/lookdemo-v3-*.png and review/kit/shotcraft/*.png first. Plan per beat on the
    Scriptwriter's timing table.
 2b. **Beats (13 Dec 2026)**: add `Kit PB:` to the card: the story beats as deal / become / travel / into / hold with time and word (design/gold.md "Beat planner"). Plan how each moment turns into the next before the look: a form change at least once per 9 s, things arrive rather than wait on screen, every travel lands with a reward. A style frame is one moment; the client judges the moves between moments.
+2c. **World (13 Dec 2026, client)**: design the world the story lives in, not one object on a ground: name its pieces (things of the topic), density and the quiet bands on the card's `Kit PB:` line, and show them on the style frame at three depths. The hero comes forward from the world for its job and settles back (design/gold.md "Living world").
 3. **Style frame**: one poster frame at 1080x1920 (usually the payoff) in its final look; review/<ch>/<name>.style.png. Aim for 8/10 in round 1.
 4. **Locked list**: copy every approved point into the review file's LOCKED section; re-check all of them and write "LOCKED: n of n hold".
 
@@ -74,6 +75,7 @@ Composition under 7 found later; a colour or look waiver the look made necessary
 -25 %; GRADE and LOOK on Turns Out paper); a style frame past round 2; a reel the client holds for its look.
 
 ## Changelog
+- v6 13 Dec 2026: the world on the card and style frame (PB.world), from the client's living-world note on 74-download.
 - v5 13 Dec 2026: `Kit PB:` beat list on the card (beat planner), from the client's Ref 42 motion note on 74-download draft #2.
 - v3 12 Dec 2026: Kit block on the card (PL pieces + one ShotCraft recipe), required for every new reel.
 - v4 12 Dec 2026: a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. A Kit block you wrote stays in the scene; if a piece misbehaves, report it to the owner chat and get it fixed in the kit (ground rule 8).

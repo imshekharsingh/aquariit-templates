@@ -3921,3 +3921,8 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 13 Dec 2026 - 74-download draft #4 in the app (project thread)
 - Run 49069550038 (first attempt failed on a Hugging Face rate limit in OUTPUT QA; re-run passed): DRAFT: PASS 6dafe3f8, MOTION PASS, FLICKER much lower. Review, label ledger, open-items 51.
 
+
+## 13 Dec 2026 - living world in the kit, 74-download v3.2 (project thread)
+- Client (11:03 IST): frames with little on them look tiny; design a world where many things move and the hero comes forward, does its job, settles back; keep every learning in Git.
+- Kit: PB.world (topic pieces at three depths, always drifting, quiet bands over headline and frame edge), PB.forward and auto-forward per beat in PB.plan, "no world layer" plan warning; MOTION M6 SPARSE (under 35 % of the safe area for 0.5 s+). beats-kit-test covers both. Rule: design/gold.md "Living world"; skills motion-designer v8, art-director v6; direction.md Kit PB world; starter note.
+- 74-download v3.2: world 5 x 7, scale 1.3, quiet [.13, .29]; local PREFLIGHT-ALL PASS 0a1c392b, MOTION PASS (coverage 36 % -> 52 %). Draft #5 dispatched from claude/kit-living-world.

@@ -15,6 +15,7 @@
 //     { kind: 'travel', at | land, el, from: el | {x, y}, slot: el, reward: 'burst' | 'ring' | 'pop' (a slot inside text) | 'none', d: 0.34 }
 //     { kind: 'into',   at, out: [els], in: [els] }
 //     { kind: 'hold',   at, until }      (a planned calm; checked for length only)
+//   PB.world(host, o)    the living world behind the story (call before PB.plan): topic pieces at three depths, always drifting; dims to 70 % while a hero is forward
 //   PB.cues()            landing / contact times for the sound designer: [{ t, kind, id }] (place the cue 0.06 s before: pack ref-42 S2)
 //   PB.timeline()        the planned beats with their real t0 / t1 (for the direction card's beat table)
 //   PB.problems()        plan rules (also merged into window.PK_PROBLEMS by PB.install())
@@ -29,7 +30,7 @@ var PB = (function(){
   var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
-  function reset(){ BEATS = []; CUES = []; WARN = []; }
+  function reset(){ BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; }
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
   // deal: in reading order (top to bottom, then left to right) unless b.order === false; a short rise (80 px at 1080) so a part never crosses the next one's place
@@ -71,13 +72,55 @@ var PB = (function(){
   // into: the old set leaves first (up and out, PL.into), the new one arrives once the old is past half-way, so no frame shows two half-sets in one place
   function into(b){ var d = b.d == null ? .38 : b.d; PL.into(b.out, null, b.at, { d: d }); var r = PL.into(null, b['in'], b.at + d * .6 + .067 * Math.max(0, list(b.out).length - 1), { d: d });   /* after the last staggered exit */ r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
 
+
+  // ---------- the living world (client, 13 Dec 2026: "design it as a world where many things are moving, out of which the hero elements come forward, get the job
+  // done and settle down"; "at times there is not much on the screen and it looks really tiny") ----------
+  // PB.world(host, o): a back layer of pieces that belong to the topic (o.kinds: 'win' mini browser window, 'file' paper, 'chip' pill, 'cursor', 'arrow' download
+  // arrow, 'dot'), spread evenly over the frame on a jittered grid (o.cols x o.rows, one piece a cell), at three depths (size 0.6 / 0.8 / 1.0, alpha o.alpha
+  // [.16, .24, .34]) drifting up at 5 / 9 / 14 px a second with a slow sway: the frame is never empty and never still. No text, no blur, deterministic (seeded).
+  // o.quiet: extra [y0, y1] bands (fractions) kept clear of the world, e.g. the headline band; the outer 5 % top and bottom are always quiet.
+  // While a beat's hero is FORWARD (PB.plan does it for every beat: it lifts 8 px for its beat and settles back), the world dims to 70 %.
+  var WORLD = null, FWD = [];
+  function hash(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function piece(kind, c, sz){ var d = document.createElement('div'), b = 'position:absolute;pointer-events:none;'; d.setAttribute('data-pl', 'world');
+    if (kind === 'win') { d.style.cssText = b + 'width:' + 84 * sz + 'px;height:' + 60 * sz + 'px;border-radius:' + 9 * sz + 'px;background:' + c.surface + ';box-shadow:inset 0 0 0 1px ' + c.line;
+      d.innerHTML = '<i style="position:absolute;left:0;top:0;right:0;height:' + 12 * sz + 'px;border-radius:' + 9 * sz + 'px ' + 9 * sz + 'px 0 0;background:' + c.line + '"></i>' + [0, 1].map(function(k){ return '<i style="position:absolute;left:' + 10 * sz + 'px;top:' + (22 + k * 12) * sz + 'px;width:' + (k ? 40 : 58) * sz + 'px;height:' + 5 * sz + 'px;border-radius:3px;background:' + c.line + '"></i>'; }).join(''); }
+    else if (kind === 'file') { d.style.cssText = b + 'width:' + 34 * sz + 'px;height:' + 44 * sz + 'px;border-radius:' + 4 * sz + 'px ' + 12 * sz + 'px ' + 4 * sz + 'px ' + 4 * sz + 'px;background:' + c.paper + ';box-shadow:inset 0 0 0 1px ' + c.line; }
+    else if (kind === 'chip') d.style.cssText = b + 'width:' + 70 * sz + 'px;height:' + 20 * sz + 'px;border-radius:' + 10 * sz + 'px;background:' + c.surface + ';box-shadow:inset 0 0 0 1px ' + c.accent;
+    else if (kind === 'cursor') d.style.cssText = b + 'width:' + 18 * sz + 'px;height:' + 26 * sz + 'px;background:' + c.line + ';clip-path:polygon(0 0,100% 64%,58% 66%,78% 100%,62% 100%,42% 70%,0 92%)';
+    else if (kind === 'arrow') d.style.cssText = b + 'width:' + 26 * sz + 'px;height:' + 30 * sz + 'px;background:' + c.accent + ';clip-path:polygon(35% 0,65% 0,65% 50%,100% 50%,50% 100%,0 50%,35% 50%)';
+    else d.style.cssText = b + 'width:' + 10 * sz + 'px;height:' + 10 * sz + 'px;border-radius:50%;background:' + c.accent;
+    return d; }
+  function world(host, o){ need(); o = o || {}; var kinds = o.kinds || ['win', 'file', 'chip', 'cursor', 'arrow', 'dot'], c = o.colors || { surface: '#251c38', line: '#3d3159', paper: '#4a3f52', accent: '#2f5a4e' };
+    var cols = o.cols || 4, rows = o.rows || 6, W = host.offsetWidth || 540, H = host.offsetHeight || 960, al = o.alpha || [.16, .24, .34], sp = o.speed || [5, 9, 14], seed = o.seed || 7, sc = o.scale || 1;
+    var box = document.createElement('div'); box.setAttribute('data-pl', 'world'); box.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;pointer-events:none;z-index:-1;overflow:hidden';
+    // quiet bands (fractions of H): the world fades out there so it never sits behind headline type or on the frame's outer edge (TEXT CLEAR, OQA EDGES, 13 Dec)
+    var q = [[0, .05], [.95, 1]].concat(o.quiet || []).sort(function(a, b){ return a[0] - b[0]; }), st = [], pc = function(v){ return (Math.max(0, Math.min(1, v)) * 100).toFixed(1) + '%'; };
+    q.forEach(function(b){ st.push('#000 ' + pc(b[0] - .03), 'transparent ' + pc(b[0]), 'transparent ' + pc(b[1]), '#000 ' + pc(b[1] + .03)); });
+    var m = 'linear-gradient(to bottom,' + st.join(',') + ')'; box.style.webkitMaskImage = m; box.style.maskImage = m;
+    [].forEach.call(host.querySelectorAll(':scope > [data-pl=world]'), function(n){ n.remove(); });   // a rebuild (setVoice) replaces the world
+    host.insertBefore(box, host.firstChild); WORLD = { box: box, items: [] };
+    var span = H + 160;
+    for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++){ var i = r * cols + q, h1 = hash(i + seed), h2 = hash(i * 3.7 + seed), h3 = hash(i * 9.1 + seed), dep = Math.floor(h3 * 3), sz = [.6, .8, 1][dep] * sc;
+      var kind = kinds[Math.floor(hash(i * 5.3 + seed) * kinds.length)], el = piece(kind, c, sz), x0 = (q + .15 + .7 * h1) * W / cols - 30 * sz, y0 = (r + .1 + .8 * h2) * H / rows - 20 * sz;
+      el.style.left = x0.toFixed(1) + 'px'; el.style.top = y0.toFixed(1) + 'px'; el.style.opacity = al[dep]; box.appendChild(el);
+      (function(el, y0, v, ph, amp){ PK.fx(el, function(t){ var y = y0 - v * t, w = ((y + 80) % span + span) % span - 80; return { ty: w - y0, tx: amp * Math.sin(2 * Math.PI * t / 7 + ph) }; }); })(el, y0, sp[dep], h1 * 6.28, 6 + 6 * dep);
+      WORLD.items.push(el); }
+    PK.fx(box, function(t){ var k = 0; FWD.forEach(function(w){ k = Math.max(k, OUT3(P(t, w[0], w[0] + .3)) * (1 - OUT3(P(t, w[1], w[1] + .45)))); }); return k > 0 ? { o: 1 - .3 * k } : null; });
+    return box; }
+  // the hero of a beat comes FORWARD for its job (lifts 8 px with the world dimming behind it) and settles back after it: text is never scaled
+  function forward(els, t0, t1){ list(els).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, t0, t0 + .3)) * (1 - OUT3(P(t, t1, t1 + .45))); return k > 0 ? { ty: -8 * k } : null; }); }); FWD.push([t0, t1]); }
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
       prev = at;
       r = b.kind === 'deal' ? deal(b) : b.kind === 'become' ? become(b) : b.kind === 'travel' ? travel(b) : b.kind === 'into' ? into(b) : b.kind === 'hold' ? { t0: b.at, t1: b.until } : null;
       if (!r) { WARN.push('beat kind "' + b.kind + '" is unknown (deal, become, travel, into, hold)'); return; }
-      BEATS.push({ kind: b.kind, word: b.word || null, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), at: +at.toFixed(3) }); });
+      BEATS.push({ kind: b.kind, word: b.word || null, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), at: +at.toFixed(3), hero: b.kind === 'deal' ? b.els : b.kind === 'become' ? b.to : b.kind === 'travel' ? (b.slot || b.el) : b.kind === 'into' ? b['in'] : null, still: b.forward === false }); });
+    // every beat's hero comes forward from its start until the next beat starts (at most 2.5 s), then settles back
+    BEATS.forEach(function(x, i){ if (!x.hero || x.still || x.kind === 'hold') return; var nx = BEATS[i + 1], end = Math.min(x.t1 + 2.5, nx ? Math.max(x.t1, nx.t0) : x.t1 + 1.5); forward(x.hero, x.kind === 'become' ? x.at : x.t0, end); });
+    BEATS.forEach(function(x){ delete x.hero; delete x.still; });
+    if (!WORLD) WARN.push('PB: no world layer (PB.world): a frame with only the hero reads tiny; the world keeps it full and moving (client, 13 Dec)');
     check(); return BEATS.slice(); }
 
   // the plan rules (the calls a builder used to make by hand)
@@ -101,5 +144,5 @@ var PB = (function(){
     var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
-  return { plan: plan, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+  return { world: world, forward: forward, plan: plan, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
 })();

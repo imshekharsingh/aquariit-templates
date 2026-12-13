@@ -65,6 +65,7 @@ Kit gap: C1-C4 are hand-built per scene today. The first daily upgrade for this 
 
 ## Do, in order
 0a. **Plan the beats (13 Dec 2026)**: write the card's `Kit PB:` beat list as `PB.plan([...])` (scripts/kit/beats.js; design/gold.md "Beat planner") and let it pick the move: things arrive (deal), one solid object becomes the next (become, never a see-through crossfade), a travel stays in the frame and lands with a reward, the set changes at least once per 9 s (become or into). Read `PB.problems()` and run `node scripts/qa/motion-grammar.mjs <config>` before the draft: MOTION PASS is the target (report-only until 20 Dec).
+0b. **Living world (13 Dec 2026, client)**: before the plan, `PB.world(stage, {...})` with pieces of the topic at three depths, always drifting, with `quiet` bands over the headline; the frame is never a small object on an empty ground (MOTION M6: under 35 % of the safe area for 0.5 s+). Each beat's hero comes forward for its job and settles back (PB.plan does it). Design rule: many things move in the world; one hero at a time does the job (design/gold.md "Living world").
 0. **Start from the kit (12 Dec 2026)**: build the scene from the pieces and the ShotCraft recipe the card's Kit block names (`Kit PL:`, `Kit SC:`; design/direction.md "Kit block"); the starter already loads PL and SC. A piece you cannot use goes back to the Art director with its reason, never dropped silently.
 1. Build on the preset; register entrances in `anchors()` (`PK.reset` first, `PK.publish` last, `PK.apply(t)` at the end of `seek`).
 2. **OPENING** (ground rule 3): a 3 s clip where the hero builds itself part by part from frame 0 and the problem reads by 1 s; sheet
@@ -94,6 +95,7 @@ FLICKER, POP, DEAD, ELEMENTS, CALM or N7 on a draft; a reviewer note "too fast",
 (10 Dec tech tick, render 2); a caption that appears as a block.
 
 ## Changelog
+- v8 13 Dec 2026: living world (PB.world, hero forward and settle, MOTION M6 SPARSE), from the client's "design it as a world where many things are moving" on 74-download.
 - v7 13 Dec 2026: beat planner (PB) and the MOTION check, from the client's "I expect our kit to make those calls" on 74-download draft #2.
 - v6 12 Dec 2026: build from the card's Kit block (PL pieces + the ShotCraft recipe picked at the direction stage); kit fixes (ground, rings, shadow, travel {x,y}) merged.
 - v7 12 Dec 2026: a kit piece or improvement that misbehaves is reported to the owner chat and fixed in the kit, then re-introduced; switching it off is not a fix. (client, 12 Dec: "Always introduce improvements, if needs a fix apply it, then introduce it again. Even we need to rework a draft altogether."; ground rule 8).
