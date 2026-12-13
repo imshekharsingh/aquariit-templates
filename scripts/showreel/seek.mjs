@@ -54,6 +54,7 @@ for (let i = F0; i < F1; i++) {
   for (let j = 0; j < K; j++) {   // K sub-frames spread over the open shutter, centred on the frame's time
     const t = Math.min(DUR, Math.max(0, (i + (K > 1 ? SH * (j / (K - 1) - .5) : 0)) / FPS));
     await p.evaluate((t) => window.seek(t), t);
+    await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));   // 13 Dec 2026 (owner chat): two frames so Chrome has painted every 256 px tile of this seek (a black tile at 17.20 s of showreel-70-anchor-flip draft #3)
     const jpg = await p.screenshot({ type: 'jpeg', quality: PREVIEW ? 85 : 95 });
     if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
   }
