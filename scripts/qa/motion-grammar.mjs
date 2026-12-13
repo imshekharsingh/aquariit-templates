@@ -73,7 +73,10 @@ for (const i of obj) { const os = frames.map((f) => f[i][4]); if (Math.max(...os
     const fresh = obj.some((j) => rel[j][i] && frames.slice(Math.max(0, k - Math.round(.6 * fps)), k).some((f) => f[j][4] < .9));
     // a hand-over: the solid object under it has the same box and is gone within 0.1 s of the fade's end (one object becoming the next, PB become)
     const hand = obj.some((j) => j !== i && !rel[i][j] && !rel[j][i] && ovMin(frames[e][i], frames[e][j]) >= .9 && Math.max(area(frames[e][i]), area(frames[e][j])) / Math.max(1, Math.min(area(frames[e][i]), area(frames[e][j]))) < 1.3 && frames.slice(e, e + Math.round(.1 * fps) + 1).some((f) => f[j][4] <= .1));
-    if (mv < .05 && rs < 1.15 && keep && !fresh && !hand) found.M1.push(`#${ids[i]} fades ${lo(os[k - 1]) ? 'in' : 'out'} in place ${T[k - 1].toFixed(2)}-${T[e].toFixed(2)} s`); k = e; } }
+    // a become (PB, round 3): the old shape fades out fully covered by the solid new object in front of it, or the new object arrives over the old shape that leaves within 0.6 s
+    const hidden = obj.some((j) => j > i && !rel[i][j] && !rel[j][i] && frames[k][j][4] >= .88 && ovMin(frames[k][i], frames[k][j]) >= .9);
+    const over = lo(os[k - 1]) && obj.some((j) => j < i && !rel[i][j] && !rel[j][i] && frames[k][j][4] >= .88 && ovMin(frames[k][i], frames[k][j]) >= .4 && frames.slice(k, k + Math.round(.6 * fps)).some((f) => f[j][4] < .1));
+    if (mv < .05 && rs < 1.15 && keep && !fresh && !hand && !hidden && !over) found.M1.push(`#${ids[i]} fades ${lo(os[k - 1]) ? 'in' : 'out'} in place ${T[k - 1].toFixed(2)}-${T[e].toFixed(2)} s`); k = e; } }
 
 // M1 double exposure (review round 1 on 74-download v3.2, 13 Dec): two big unrelated objects half-visible in the same place at once (both opacity .15-.85,
 // overlapping 40 %+ of the smaller), or one half-visible over a solid one whose parts still show through it, for 2+ samples: one set seen through another, a see-through hand-over or a ghosted swap, however short
@@ -81,8 +84,9 @@ for (const i of obj) { const os = frames.map((f) => f[i][4]); if (Math.max(...os
   for (let a = 0; a < obj.length; a++) for (let b2 = a + 1; b2 < obj.length; b2++) { const i = obj[a], j = obj[b2]; if (rel[i][j] || rel[j][i]) continue; let run = 0, t0 = 0;
     for (let k = 0; k <= T.length; k++) { const fi = k < T.length && frames[k][i], fj = k < T.length && frames[k][j];
       const big = fi && area(fi) / A >= .03 && area(fj) / A >= .03 && ovMin(fi, fj) >= .4, half = (f) => f[4] > .15 && f[4] < .85;
-      // the parts (text, icons) of a solid object show through a half-visible one laid over it: a see-through swap (v3.2 at 9.25 s: two code lines and a label at once)
-      const through = (x, y, f, g) => half(f) && g[4] >= .85 && ids.some((_, c) => rel[y][c] && frames[k][c][4] >= .3 && area(frames[k][c]) && ovMin(frames[k][c], f) >= .5);
+      // the parts (text, icons) of a solid object show through a half-visible one laid over it (a half one BEHIND a solid one that covers 90 %+ of it is unseen: document order is the layer order): a see-through swap (v3.2 at 9.25 s: two code lines and a label at once)
+      const unseen = (x, f) => obj.some((z) => z > x && !rel[x][z] && !rel[z][x] && frames[k][z][4] >= .85 && ovMin(f, frames[k][z]) >= .9);
+      const through = (x, y, f, g) => half(f) && g[4] >= .85 && !unseen(x, f) && ids.some((_, c) => rel[y][c] && frames[k][c][4] >= .3 && area(frames[k][c]) && ovMin(frames[k][c], f) >= .5);
       const both = big && ((half(fi) && half(fj)) || through(i, j, fi, fj) || through(j, i, fj, fi));
       if (both) { if (!run) t0 = T[k]; run++; } else { if (run >= 2 && !seen.has(i + '|' + j)) { seen.add(i + '|' + j); found.M1.push(`#${ids[i]} and #${ids[j]} double exposure ${t0.toFixed(2)}-${T[k - 1].toFixed(2)} s (one solid object at a time: the old one leaves or becomes the next)`); } run = 0; } } } }
 // M1 (13 Dec, client: "a cleaner journey as elements come and go"): a big object (3 %+) that VANISHES on one frame with nothing solid covering it
