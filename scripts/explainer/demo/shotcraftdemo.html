@@ -677,12 +677,12 @@ var PL = (function(){
       var next = groups[gi + 1], t0 = g[0].s - pre, t1 = g[g.length - 1].e + .35; if (next) t1 = Math.min(t1, next[0].s - pre); if (gi > 0) t0 = Math.max(t0, groups[gi - 1][groups[gi - 1].length - 1].s);   // the old group is gone before the next one shows
       var sw = g.map(function(w){ var k = null; keys.forEach(function(q){ if ((q.i != null && W[q.i] === w) || (q.word != null && strip(q.word) === strip(w.w) && !q.used)) k = k || q; });
         if (k && k.at != null) { k.used = true; if (Math.abs(k.at - w.s) > .15) WARN.push('captions: key word "' + w.w + '" switches at ' + (+k.at).toFixed(2) + ' s but is spoken at ' + w.s.toFixed(2) + ' s (the visual hit and the word land within a few frames)'); }
-        return { t: k && k.at != null ? k.at : w.s, key: !!k }; });
+        return { t: k && k.at != null ? k.at : w.s, key: !!k, col: k && k.color }; });   // a key may carry its own colour: the problem word in the alert colour, the fix in the accent (review round 1, 13 Dec)
       list.push({ pill: pill, spans: spans, sw: sw, t0: t0, t1: t1, on: null, cols: [] }); });
     keys.forEach(function(q){ if (!q.used) WARN.push('captions: key word "' + (q.word != null ? q.word : '#' + q.i) + '" is not in the voice words'); });
     CAPS.push({ groups: list }); NODES.push(probe); probe.style.display = 'none'; apply(0); return { groups: groups.length, pills: list.map(function(g){ return g.pill; }) }; }
   function capsAt(t){ CAPS.forEach(function(c){ c.groups.forEach(function(g){ var on = t >= g.t0 && t < g.t1; if (on !== g.on) { g.pill.style.display = on ? 'flex' : 'none'; g.on = on; }
-      if (on) g.spans.forEach(function(s, j){ var q = g.sw[j], col = t + 1e-6 >= q.t ? (q.key ? T.accent : T.text) : T.dim; if (g.cols[j] !== col) { s.style.color = col; g.cols[j] = col; } }); }); }); }
+      if (on) g.spans.forEach(function(s, j){ var q = g.sw[j], col = t + 1e-6 >= q.t ? (q.key ? q.col || T.accent : T.text) : T.dim; if (g.cols[j] !== col) { s.style.color = col; g.cols[j] = col; } }); }); }); }
 
   // ---------- motion ----------
   // a point of `of` (element centre, or { x, y } client px) in the local css px of host

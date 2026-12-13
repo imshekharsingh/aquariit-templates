@@ -23,14 +23,14 @@
 var PB = (function(){
   var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
   var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
-  var OUT3 = function(k){ return 1 - Math.pow(1 - k, 3); };
+  var OUT3 = function(k){ return 1 - Math.pow(1 - k, 3); }, SM = function(k){ return k * k * (3 - 2 * k); };
   var F = 1 / 30, BEATS = [], CUES = [], WARN = [], installed = false, OPT = {};
   var list = function(x){ return x == null ? [] : x.nodeType ? [x] : Array.prototype.slice.call(x); };
   var rect = function(e){ var r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
   var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
-  function reset(){ BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; }
+  function reset(){ BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; }
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
   // deal: in reading order (top to bottom, then left to right) unless b.order === false; a short rise (80 px at 1080) so a part never crosses the next one's place
@@ -42,19 +42,26 @@ var PB = (function(){
 
   // become: the old object breathes (selection, 0.3-0.6 s before), then on `at` the new object takes over ITS box, fully solid, and springs into its own;
   // the old one is hidden on that frame (the new one is solid within 0.15 s on the old box, and the old one stays under it until then: no frame shows the ground through either); no ring: the change itself is the reward. Inner parts of the new one arrive inside it.
+  function parts(el){ [].slice.call(el.childNodes).forEach(function(n){ if (n.nodeType === 3 && n.textContent.trim()) { var sp = document.createElement('span'); sp.setAttribute('data-pl', 'part'); n.parentNode.insertBefore(sp, n); sp.appendChild(n); } });
+    return [].slice.call(el.children).filter(function(e){ return e.getAttribute('data-pl') !== 'world'; }); }
   function become(b){ var A = b.from, B = b.to, at = b.at, sel = b.select == null ? .4 : b.select, d = b.d == null ? .42 : b.d;
     if (sel < .3 || sel > .6) WARN.push('become ' + idOf(B) + ' at ' + at.toFixed(2) + ' s: selection ' + sel + ' s before the change (0.3-0.6 s, Ref 42 L10)');
     var ra = rect(A), rb = rect(B), u = unit(B), dx = (ra.x + ra.w / 2 - (rb.x + rb.w / 2)) * u, dy = (ra.y + ra.h / 2 - (rb.y + rb.h / 2)) * u, sx = ra.w / Math.max(1, rb.w), sy = ra.h / Math.max(1, rb.h);
     var spr = { damping: b.damping == null ? 16 : b.damping, stiffness: b.stiffness == null ? 160 : b.stiffness }, ez = PK.ease ? PK.ease(.4, 0, .2, 1) : OUT3;
+    // review round 1 (13 Dec, v3.2): no see-through stack and no squashed text in a hand-over. A's parts empty out just before the change, B covers A's box
+    // solid in 0.15 s (A behind it stays opaque until then), B morphs as a plain shape and its parts arrive once the shape is 80 % settled.
+    var partsA = parts(A).filter(function(e){ return list(b.leave).indexOf(e) < 0; });
+    partsA.forEach(function(e){ PK.fx(e, function(t){ if (t < at - .12) return null; return { o: 1 - OUT3(P(t, at - .12, at)) }; }); });
     PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at + .15) return { o: 0 }; var k = ez(P(t, at - sel, at - sel + .2)); return { s: 1 + .025 * k, bri: 1 + .08 * k }; });   // the lift that marks it
     PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > d + .75) return null; var k = SC.spring(Math.max(0, u2 - .15), spr);   // it holds the old box until it is solid, then springs
-      return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // a 0.15 s hand-over on the old box (OQA POP: never 80 % of a change in 2 frames)
-    var inner = b.inner === false ? [] : list(b.inner || B.children), st = .067;
-    inner.forEach(function(e, i){ var t0 = at + .1 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
-    // the old object's companions LEAVE (never vanish on one frame): up 24 px, 0.97x, gone in 0.28 s from the change (Ref 42 L14: exits make room)
-    list(b.leave).forEach(function(e, i){ var t0 = at - .05 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .28); if (k >= 1) return { o: 0 }; var q = k * k; return { ty: -24 * q, s: 1 - .03 * q, o: 1 - q }; }); });
+      return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // 0.15 s on the old box (A, already emptied, stays opaque behind it): OQA POP never sees 80 % of a change in 2 frames
+    var settle = .15; for (var w = 0; w < 2; w += .01) if (SC.spring(w, spr) >= .8) { settle = .15 + w; break; }
+    var inner = b.inner === false ? [] : list(b.inner || parts(B)), st = .067;
+    inner.forEach(function(e, i){ var t0 = at + settle + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .15)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
+    // the old object's companions LEAVE (never vanish on one frame, never a see-through layer over the new object): up 48 px and gone in 0.22 s from the change
+    list(b.leave).forEach(function(e, i){ var t0 = at - .08 + i * st; PK.fx(e, function(t){ if (t < t0) return null; var k = P(t, t0, t0 + .22); if (k >= 1) return { o: 0 }; return { ty: -48 * k * k, s: 1 - .04 * k, o: 1 - OUT3(k) }; }); });
     CUES.push({ t: +at.toFixed(3), kind: 'become', id: idOf(B) });
-    return { t0: at - sel, t1: at + .15 + d + inner.length * st }; }
+    return { t0: at - sel, t1: at + settle + .15 + inner.length * st }; }
 
   // travel: a visible arc (PL.travel: ease-in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, path clear of text) that stays inside the frame, then a reward
   function travel(b){ var d = b.d == null ? .34 : b.d, land = b.land != null ? b.land : b.at + d, r = PL.travel(b.el, { from: b.from, land: land, d: d, id: b.id });
@@ -69,8 +76,10 @@ var PB = (function(){
     CUES.push({ t: +land.toFixed(3), kind: 'travel', id: idOf(b.el) });
     return { t0: land - d, t1: land + .13, land: land }; }
 
-  // into: the old set leaves first (up and out, PL.into), the new one arrives once the old is past half-way, so no frame shows two half-sets in one place
-  function into(b){ var d = b.d == null ? .38 : b.d; PL.into(b.out, null, b.at, { d: d }); var r = PL.into(null, b['in'], b.at + d * .6 + .067 * Math.max(0, list(b.out).length - 1), { d: d });   /* after the last staggered exit */ r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
+  // into: the old set leaves first (up and out, PL.into), the new one rises in from 0.6 d, while the old is past half-way and fading: never an empty frame, never two sets in one place
+  function into(b){ var d = b.d == null ? .38 : b.d; PL.into(b.out, null, b.at, { d: d });
+    list(b.out).forEach(function(e, i){ var t0 = b.at + i * .067; PK.fx(e, function(t){ return t < t0 + d * .3 ? null : { o: 1 - OUT3(P(t, t0 + d * .3, t0 + d * .65)) }; }); }); /* the old set is clear before the new one is half in: no ghost of one set through the other */
+    var r = PL.into(null, b['in'], b.at + d * .15 + .067 * Math.max(0, list(b.out).length - 1), { d: d });   /* the new set starts rising at 0.6 d (PL.into adds 0.45 d), while the old one is past half-way up: no empty frame between sets (review round 1, 13 Dec) */ r.t0 = b.at; CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
 
 
   // ---------- the living world (client, 13 Dec 2026: "design it as a world where many things are moving, out of which the hero elements come forward, get the job
@@ -80,7 +89,7 @@ var PB = (function(){
   // [.16, .24, .34]) drifting up at 5 / 9 / 14 px a second with a slow sway: the frame is never empty and never still. No text, no blur, deterministic (seeded).
   // o.quiet: extra [y0, y1] bands (fractions) kept clear of the world, e.g. the headline band; the outer 5 % top and bottom are always quiet.
   // While a beat's hero is FORWARD (PB.plan does it for every beat: it lifts 8 px for its beat and settles back), the world dims to 70 %.
-  var WORLD = null, FWD = [];
+  var WORLD = null, FWD = [], CLR = [];
   function hash(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function piece(kind, c, sz){ var d = document.createElement('div'), b = 'position:absolute;pointer-events:none;'; d.setAttribute('data-pl', 'world');
     if (kind === 'win') { d.style.cssText = b + 'width:' + 84 * sz + 'px;height:' + 60 * sz + 'px;border-radius:' + 9 * sz + 'px;background:' + c.surface + ';box-shadow:inset 0 0 0 1px ' + c.line;
@@ -104,12 +113,18 @@ var PB = (function(){
     for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++){ var i = r * cols + q, h1 = hash(i + seed), h2 = hash(i * 3.7 + seed), h3 = hash(i * 9.1 + seed), dep = Math.floor(h3 * 3), sz = [.6, .8, 1][dep] * sc;
       var kind = kinds[Math.floor(hash(i * 5.3 + seed) * kinds.length)], el = piece(kind, c, sz), x0 = (q + .15 + .7 * h1) * W / cols - 30 * sz, y0 = (r + .1 + .8 * h2) * H / rows - 20 * sz;
       el.style.left = x0.toFixed(1) + 'px'; el.style.top = y0.toFixed(1) + 'px'; el.style.opacity = al[dep]; box.appendChild(el);
-      (function(el, y0, v, ph, amp){ PK.fx(el, function(t){ var y = y0 - v * t, w = ((y + 80) % span + span) % span - 80; return { ty: w - y0, tx: amp * Math.sin(2 * Math.PI * t / 7 + ph) }; }); })(el, y0, sp[dep], h1 * 6.28, 6 + 6 * dep);
+      (function(el, x0, y0, v, ph, amp, pw, ph2){ PK.fx(el, function(t){ var y = y0 - v * t, w = ((y + 80) % span + span) % span - 80, tx = amp * Math.sin(2 * Math.PI * t / 7 + ph), o = 1;
+        // clearance (review round 1, 13 Dec): while a hero is on screen, a piece within 28 px of its box fades out, so nothing behind it reads as a leg, a handle or a tail
+        CLR.forEach(function(f){ var k = SM(P(t, f[0] - .3, f[0] + .4)) * (1 - SM(P(t, f[1], f[1] + .6)));   /* slow (0.7 s, eased both ends): a fade the eye does not catch (OQA POP, CALM) */ if (k <= 0) return;
+          f[2].forEach(function(r){ var px = x0 + tx, gx = Math.max(r.x - px - pw, px - r.x - r.w, 0), gy = Math.max(r.y - w - ph2, w - r.y - r.h, 0), g = Math.max(gx, gy); if (g < 28) o = Math.min(o, 1 - .75 * k * (1 - g / 28)); }); });
+        return o < 1 ? { ty: w - y0, tx: tx, o: Math.max(0, o) } : { ty: w - y0, tx: tx }; }); })(el, x0, y0, sp[dep], h1 * 6.28, 6 + 6 * dep, el.offsetWidth || 40 * sz, el.offsetHeight || 30 * sz);
       WORLD.items.push(el); }
     PK.fx(box, function(t){ var k = 0; FWD.forEach(function(w){ k = Math.max(k, OUT3(P(t, w[0], w[0] + .3)) * (1 - OUT3(P(t, w[1], w[1] + .45)))); }); return k > 0 ? { o: 1 - .3 * k } : null; });
     return box; }
   // the hero of a beat comes FORWARD for its job (lifts 8 px with the world dimming behind it) and settles back after it: text is never scaled
   function forward(els, t0, t1){ list(els).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, t0, t0 + .3)) * (1 - OUT3(P(t, t1, t1 + .45))); return k > 0 ? { ty: -8 * k } : null; }); }); FWD.push([t0, t1]); }
+  // clearance: the world keeps 28 px off a hero's box from its beat until its set changes (review round 1, 13 Dec: pieces behind a button read as legs)
+  function clear(els, t0, t1){ var hb = WORLD ? WORLD.box.getBoundingClientRect() : { left: 0, top: 0 }; CLR.push([t0, t1, list(els).map(function(e){ var r = rect(e); return { x: r.x - hb.left, y: r.y - hb.top, w: r.w, h: r.h }; })]); }
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
@@ -119,6 +134,7 @@ var PB = (function(){
       BEATS.push({ kind: b.kind, word: b.word || null, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), at: +at.toFixed(3), hero: b.kind === 'deal' ? b.els : b.kind === 'become' ? b.to : b.kind === 'travel' ? (b.slot || b.el) : b.kind === 'into' ? b['in'] : null, still: b.forward === false }); });
     // every beat's hero comes forward from its start until the next beat starts (at most 2.5 s), then settles back
     BEATS.forEach(function(x, i){ if (!x.hero || x.still || x.kind === 'hold') return; var nx = BEATS[i + 1], end = Math.min(x.t1 + 2.5, nx ? Math.max(x.t1, nx.t0) : x.t1 + 1.5); forward(x.hero, x.kind === 'become' ? x.at : x.t0, end); });
+    BEATS.forEach(function(x, i){ if (!x.hero || x.kind === 'hold') return; var t0 = x.kind === 'become' ? x.at : x.t0, nx = null; for (var j = i + 1; j < BEATS.length; j++) if (BEATS[j].kind === 'become' || BEATS[j].kind === 'into') { nx = BEATS[j]; break; } clear(x.hero, t0, nx ? nx.t0 + .3 : (OPT.dur || 60)); });
     BEATS.forEach(function(x){ delete x.hero; delete x.still; });
     if (!WORLD) WARN.push('PB: no world layer (PB.world): a frame with only the hero reads tiny; the world keeps it full and moving (client, 13 Dec)');
     check(); return BEATS.slice(); }
@@ -144,5 +160,5 @@ var PB = (function(){
     var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
-  return { world: world, forward: forward, plan: plan, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+  return { world: world, forward: forward, clear: clear, plan: plan, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
 })();
