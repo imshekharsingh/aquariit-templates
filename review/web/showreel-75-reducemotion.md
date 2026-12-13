@@ -22,7 +22,7 @@ TIMING (Voice check run 49087951481, speed 1.0, alone): line | words | alone s |
 3 | 7 | 3.22 | 2.17
 4 | 8 | 2.60 | 3.08
 5 | 7 | 2.28 | 3.07
-SCRIPT: TIMED 13 Dec 39 words, plan 19.3 s; every word heard as written ("Reduce" heard as "reduced" at 0.5, the caption shows the setting's name); protected: swinging, prefers, gently
+SCRIPT: TIMED 13 Dec 39 words, plan 19.3 s, 2.0 w/s; every word heard as written ("Reduce" heard as "reduced" at 0.5, the caption shows the setting's name); protected: swinging, prefers, gently
 voice.at 0.2 / 3.1 / 7.6 / 11.6 / 15.0 (pauses about 0.8-1.0 s), dur 19.3 s (client 12:41: full 20 s allowed when it helps)
 
 ## CLIENT
