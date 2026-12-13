@@ -195,6 +195,12 @@ are moving and out of which the hero elements are doing their job as coming forw
   an into clears the old set before the new is half in; world pieces keep 28 px off a hero's box until its set changes (they read as legs); caption keys
   take their own colour (the problem word in the alert colour). MOTION M1 now flags a double exposure (two half-visible objects, or a solid object's
   parts showing through a half-visible one) and prints story coverage without the world (74 v3.3: 41 % vs 55 % with it). Measure text after set scale.
+- Review rounds 3-5 (13 Dec, client "go for a few more rounds"; "the world can be a bit more playful"): become = the old object's parts (not its body:
+  a child covering 92 %+ of it stays) empty for 2 frames, its plain shape morphs onto the new box while the new object, solid from its first frame, grows
+  EVENLY inside it (text never squashed); the old shape fades behind once 85 % inside. Leave = shrink and move away solid, fade in the last 0.1 s. Into =
+  the old set collapses to the new set's centre behind it while the new set is born small and solid in front (no half-see-through set). World play: tilt
+  12 deg, hops 26 px with squash, cursor clicks, chip wiggles, arrow bounce, 1.8-3.6 s beats, opacity 36-58 %; pieces fade within 28 px of a hero until
+  its set changes. Ground pool one hue (a mint centre on violet read as a bullseye). Text sizes are judged as measured on screen at 1080.
 - Checks: PB.problems() warns "no world layer"; draft check MOTION M6 SPARSE flags a frame under 35 % of the safe area for 0.5 s or more (the first 0.5 s and
   the end card are left out; a single sample inside a hand-over is a transition). Regression guard: scripts/qa/beats-kit-test.mjs.
 - Measured 13 Dec: showreel-74-download draft #2 is flagged on all five (6 ghosts, 1 hidden flight, 1 landing with no reward, 57 % on screen at 0 s,
