@@ -50,9 +50,9 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.3, 5 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 89% (median step 1.4, 5 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-1.0 s
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 191 of 193 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 215 of 217 animated elements have a cue (99%): ok; every planner cue has a sound (PB.cues -> KM.cue); flick ticks and step pops; world and actors marked
 
 ## DRAFT REVIEW (critic, round 1)
 Checked on the local preview out/preflight/showreel-76-snapstop/preview.mp4 (360x640, 10 fps, fake voice timings, so sound and exact word sync are not judged): the 4 fps contact sheet (/mnt/project-files/reel-76/sheet-4fps.jpg), 10 fps strips at 0.0-1.0, 6.8-7.8, 10.1-11.1 and 13.0-14.2 s, full-size scene seeks (540x960) at 0, 0.35, 1.0, 7.05, 8.5, 9.5, 10.55, 12.4, 13.3, 13.6 and 17.5 s with DOM boxes, pixel contrast on the code card at 9.5 s, and visible change per 0.25 s at 180x320 above the caption band. Previous hand-off in this file: PREFLIGHT-ALL: PASS 2ebdbe13 (no draft run yet; judged on the owner chat's brief).
@@ -76,7 +76,6 @@ LOCKED: 2 of 2 hold (theme: night ground, coral only on the problem (counter, "f
 What keeps it from 8 (and from 75's 22): the code beat, the middle fifth of the reel, looks like a different design (light slab, faint code, a smear on the key word), and the end of the fix beat crowds the caption again.
 CRITIC: NOT READY (must-fix 1-5: caption over the counter card 13.0-14.2 s, code card contrast and dark surface 7.3-10.5 s, scan blob on the code 7.75-8.0 and 9.4-9.6 s, the fix counter's missing "skipped" unit 11.0-14.6 s, the whole hook question at frame 0)
 HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, round 1): judged on the local preview, 20/30 (C6 M7 Cl7), below 75's 21-22; NOT READY until fixes 1-5 are in, 6-9 before the render if cheap; I confirm the draft on this list. LOCKED: 2 of 2 hold. The client is most likely to react to the pale pink code card at 7.3-10.5 s.
-PREFLIGHT-ALL: PASS 61e35e85 (showreel-76-snapstop, 42 s)
 
 ## ROUND 1 FIXES (builder, 13 Dec, before draft #2)
 1. Caption gap: #page2/#tog2 at 222/574, tog2 86 px tall: tog2 bottom 662-671 px vs the pill top 729 (58 px+ clear at 12.5-13.6 s, measured in the scene); hook counter card 88 px tall and the opening camera 1.01x: bottom ~716-727 vs 729 at 4 s (tight; SPREAD fails 12-14 % when the set is lifted higher, so the hook set stays here).
@@ -85,3 +84,7 @@ PREFLIGHT-ALL: PASS 61e35e85 (showreel-76-snapstop, 42 s)
 4. Fix counter labelled "Photos skipped" (mint) like the problem counter.
 5. The whole question is on screen, dimmed to 28 %, from frame 0; each word lights as it is spoken.
 Also from draft #1's full-size fails: photos 14 % toward grey (HARMONY chroma), sun discs at 26 % (BULK), fingertip as a 3 px ring (BULK, critic item 7), extra second-actor acts in the quiet stretches (critic item 9: counter sparks, card nudges, chip nudges, card glows).
+PREFLIGHT-ALL: PASS 27540dd9 (showreel-76-snapstop, 45 s)
+
+## DRAFT #2 (builder)
+Draft #2 run 49127292862 FAILED 61e35e85: PACE one pause 1.28 s (pauses 1.16, 1.22, 1.28, 1.12; at most one over 1.2 s) and HARMONY H6 hero separation (L gap 0.10, need 0.15: the dark code card and save card sat on the ground's value). BULK, POP and CALM (2.9 / 3.7 %) now pass. Fixes for draft #3: voice.at 0.2 / 3.1 / 6.9 / 10.15 / 13.6 (each pause about 1.1-1.2 s); code card and save card on a lighter berry (#733563 -> #622a54, code text ~7:1, comment ~5:1); local H6 L gap 0.185 / OKLab 0.204 (harmony.measure on the scene's frames). Local PREFLIGHT-ALL PASS 27540dd9.

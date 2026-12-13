@@ -55,7 +55,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #cslot{display:inline-block;vertical-align:middle;position:relative;top:-7px;width:330px;height:40px;margin:0 4px 0 0;border-radius:10px}
 #tok,#tok2{left:120px;top:630px;width:330px;height:40px;border-radius:10px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:18px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
 #badge{left:90px;top:290px;width:360px;height:376px;border-radius:40px}
-#bvp{left:50px;top:52px;width:260px;height:120px;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.2)}
+#bvp{left:50px;top:52px;width:260px;height:120px;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.12)}
 #bstrip{left:0;top:0;width:800px;height:120px}
 .mp{position:absolute;top:10px;width:120px;height:100px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .mp b{position:absolute;left:10px;top:8px;width:34px;height:34px;border-radius:10px;background:rgba(36,10,20,.72);color:#fbeef2;font-weight:800;font-size:20px;line-height:34px;text-align:center}
@@ -2197,7 +2197,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))) }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)) }; });
     [page, tog, code, page2, tog2, badge].forEach(function(c){ PL.card(c); });
-    page.style.background = page2.style.background = 'linear-gradient(180deg,#3a1a2a,#2c1220)'; tog.style.background = tog2.style.background = badge.style.background = 'linear-gradient(180deg,#43202f,#331725)'; code.style.background = 'linear-gradient(180deg,#4a1f3a,#3a172d)';
+    page.style.background = page2.style.background = 'linear-gradient(180deg,#3a1a2a,#2c1220)'; tog.style.background = tog2.style.background = 'linear-gradient(180deg,#43202f,#331725)'; badge.style.background = 'linear-gradient(180deg,#733563,#622a54)'; code.style.background = 'linear-gradient(180deg,#733563,#622a54)';
     [page, page2, tog, tog2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(255,226,214,.28),inset 0 0 0 1px rgba(255,190,210,.14),' + c.style.boxShadow; });
     code.style.boxShadow = 'inset 0 1px 0 rgba(255,226,240,.3),inset 0 0 0 1px rgba(140,240,203,.18),' + code.style.boxShadow;
     // the new line's landing place = the slot on the code's third line (measured, so the font decides it)
@@ -2205,9 +2205,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
     PL.type(hook, 'display', { size: 72 }); hook.style.lineHeight = '34px';
     [['h1', 46], ['h1b', 46], ['sb', 36], ['sbb', 36], ['tgl', 44], ['tgl2', 44], ['tgs', 40], ['tgs2', 40], ['rm', 44], ['ctag', 36], ['bmt', 56], ['cnt', 64], ['cnt2', 64]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
-    ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c5').style.color = '#c0a0b2'; PL.type(tok, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 32 }); PL.type(tok2, 'code', { size: 36 });
+    ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c5').style.color = '#dcc0d0'; PL.type(tok, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 32 }); PL.type(tok2, 'code', { size: 36 });
     [$('h1'), $('h1b'), $('tgl'), $('tgl2'), $('bmt'), hook].forEach(function(e){ e.style.color = INK; }); $('sb').style.color = $('sbb').style.color = '#c39aab'; $('tgs').style.color = '#c39aab'; $('tgs2').style.color = '#9de9cd';
-    ['c1', 'c3', 'c4'].forEach(function(id){ $(id).style.color = INK; }); $('c2').style.color = '#e3c2d2'; $('ctag').style.color = '#c39aab'; tok.style.color = MINT; tok2.style.color = MINT; $('cnt').style.color = ALERT; $('cnt2').style.color = MINT;
+    ['c1', 'c3', 'c4'].forEach(function(id){ $(id).style.color = INK; }); $('c2').style.color = '#f0d6e2'; $('ctag').style.color = '#e0bccd'; tok.style.color = MINT; tok2.style.color = MINT; $('cnt').style.color = ALERT; $('cnt2').style.color = MINT;
     [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; });
     // captions: the sentences after the hook, key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
