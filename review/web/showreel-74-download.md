@@ -29,12 +29,19 @@ Core C1-C16: scored by the grader on the draft. Pack: ref-42 (direction card). E
 ## CLIENT
 CURRENT DRAFT: #3 (v3) next; #2: client 13 Dec 09:31 IST "Still don't get the feel of Ref 42" (then "We should rebuild the reel but I expect our kit to make those calls"); #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
 CLIENT NOTES: 0 of 0 hold (draft #1)
+- DRAFT #1 (13 Dec 00:46 IST): Not yet: all this for such a basic reel?
+- DRAFT #2 (13 Dec 09:31 IST): Not yet: Still don't get the feel of Ref 42, can you read the motion and identify?
+- DRAFT #3 (13 Dec 10:19 IST): Not yet: Looks good but it should look more relevant on the expectations and more cleaner journey of the elements as they come to screen and go away from it
+(The builder wrote these three reactions in the gate's format on 13 Dec after draft #8; they were recorded in prose sections below.)
 
 ## LOCKED
 - (13 Dec, client approved the style frame) the v2 look: a browser window with a working invoice page as the hero, the code line under it, the Downloads tray below; violet surfaces on a warm night ground, coral only on the problem, mint only on the fix; the file flies along a path into the folder and the ring and tick land.
   13 Dec 09:36 IST: the client chose the v3 rebuild ("Kit first, then reel"), which keeps the approved colours, materials and objects (invoice, button, viewer, code, tray, paper file) but replaces the one-window layout with sets that turn into each other (the client's Ref 42 motion note). The colours, coral-problem / mint-fix and the file flying into the folder still hold.
 - one file card on a warm violet night ground, coral only on the problem, mint only on the fix; the Download button is the hero and is tapped three times (opens, opens, saves).
 - the viewer grows out of the button and covers the whole card; nothing of the card shows through it once open.
+- CLIENT D1: the reel is designed, not basic: an art-directed look and a story with more than one idea on screen.
+- CLIENT D2: Ref 42's motion: one object becomes the next, solid hand-overs, a world that keeps moving.
+- CLIENT D3: a clean journey: every element arrives, does its job and leaves cleanly; relevant to what the viewer expects.
 
 ## MANDATORY GATE (design/mandatory.md; builder's evidence from the local stills and PREFLIGHT-ALL on 13 Dec)
 1. Topic: PASS: client-approved week plan row; not done before; one fix, no list; a real HTML rule (MDN)
