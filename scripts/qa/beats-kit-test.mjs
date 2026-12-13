@@ -13,9 +13,9 @@ const kit = ['premium.js', 'look.js', 'shotcraft.js', 'beats.js'].map((f) => rea
 const dir = mkdtempSync(join(tmpdir(), 'beats-')), fails = [];
 const ok = (c, m, x) => { if (!c) fails.push(m + (x === undefined ? '' : ' ' + JSON.stringify(x))); };
 const body = `<div id=st style="position:absolute;left:0;top:0;width:540px;height:960px">
-<div id=tA style="position:absolute;left:60px;top:300px;width:120px;height:120px;background:#6a5acd;border-radius:24px"></div>
-<div id=tB style="position:absolute;left:210px;top:300px;width:120px;height:120px;background:#6a5acd;border-radius:24px"></div>
-<div id=tC style="position:absolute;left:360px;top:300px;width:120px;height:120px;background:#6a5acd;border-radius:24px"></div>
+<div id=tA style="position:absolute;left:60px;top:300px;width:140px;height:140px;background:#6a5acd;border-radius:24px"></div>
+<div id=tB style="position:absolute;left:200px;top:300px;width:140px;height:140px;background:#6a5acd;border-radius:24px"></div>
+<div id=tC style="position:absolute;left:350px;top:300px;width:140px;height:140px;background:#6a5acd;border-radius:24px"></div>
 <div id=win style="position:absolute;left:40px;top:260px;width:460px;height:300px;background:#3b3570;border-radius:30px"><div id=wbar style="position:absolute;left:20px;top:16px;width:200px;height:24px;background:#8a80d0;border-radius:12px"></div></div>
 <div id=slot style="position:absolute;left:200px;top:700px;width:140px;height:110px;background:#2a2550;border-radius:22px"></div>
 <div id=file style="position:absolute;left:225px;top:712px;width:90px;height:86px;background:#e2c993;border-radius:14px"></div>

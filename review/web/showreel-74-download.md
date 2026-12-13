@@ -2,7 +2,7 @@
 
 The reel card (studio-handover skill):
 IDEA: A plain link to a PDF opens it in the browser's viewer; the download attribute makes the browser download the file. The hero is a lavender file card whose Download button first grows a viewer that takes over the card, then, with the attribute, drops the file into Downloads.
-STEP: v2 draft #2 PASS and in the app (run 49017265956); waiting for the client's Good / Not yet. No render before a Good and a post date.
+STEP: v3 (rebuilt on the beat planner, scripts/kit/beats.js) PREFLIGHT-ALL PASS c88ac324 and MOTION PASS locally; draft #3 next. No render before a Good and a post date.
 NEXT: Draft PASS -> draft #1 in the app -> the client's Good / Not yet (label ledger row) -> the client picks a post date; no render before that.
 TRIED AND REJECTED: indigo card hue 245 (OQA HUE: 21 deg from 63-tel), near-white fields and viewer page (OQA BULK), saturated ground pool (HARMONY H5); toast over the file name (covered "invoice.pdf"): moved over the button.
 
@@ -27,11 +27,12 @@ voice.at 0.2 / 3.39 / 7.4 / 10.23 / 14.75 (pauses about 1.05 s, payoff pause abo
 Core C1-C16: scored by the grader on the draft. Pack: ref-42 (direction card). Ear and Pack report: printed by the Draft run (step "Ear and pack report"), pasted below. Label: the client's Good / Not yet goes into design/studio/label-ledger.md.
 
 ## CLIENT
-CURRENT DRAFT: #2 in the app (waiting for the client); #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
+CURRENT DRAFT: #3 (v3) next; #2: client 13 Dec 09:31 IST "Still don't get the feel of Ref 42" (then "We should rebuild the reel but I expect our kit to make those calls"); #1: client Not yet (13 Dec 00:46 IST: "Not yet, all this for such a basic reel?")
 CLIENT NOTES: 0 of 0 hold (draft #1)
 
 ## LOCKED
 - (13 Dec, client approved the style frame) the v2 look: a browser window with a working invoice page as the hero, the code line under it, the Downloads tray below; violet surfaces on a warm night ground, coral only on the problem, mint only on the fix; the file flies along a path into the folder and the ring and tick land.
+  13 Dec 09:36 IST: the client chose the v3 rebuild ("Kit first, then reel"), which keeps the approved colours, materials and objects (invoice, button, viewer, code, tray, paper file) but replaces the one-window layout with sets that turn into each other (the client's Ref 42 motion note). The colours, coral-problem / mint-fix and the file flying into the folder still hold.
 - one file card on a warm violet night ground, coral only on the problem, mint only on the fix; the Download button is the hero and is tapped three times (opens, opens, saves).
 - the viewer grows out of the button and covers the whole card; nothing of the card shows through it once open.
 
@@ -73,3 +74,10 @@ PREFLIGHT-ALL: PASS 59e055d0 (showreel-74-download, 49 s)
 23 pass, 0 fail, 4 warn: N14 -11 ms; WARN FLICKER (11.90 s, the mint flip), N5 0 high ticks, N4 no 180 px key word, LOOKKIT (the chart line and the dashed slot read as path lines: both are on purpose, a drawn chart and the empty slot left by the file).
 EAR AND PACK: -13.9 LUFS, true peak -2.7; near-mono (side -48 vs mid -16.5); 35 effects, 0 in a voice gap and no voice gap found (the kit bed fills the pauses: S4/S9 as on draft #1). FLAGS: 0.28 s first effect, 7.45 s loudest (+2 dB, the code typing start), 11.86 s busiest second (flip, tap, flight). PACK-CHECK 0 meet, 2 miss, 27 not measured.
 GRADE (project thread, from the local stills beside the approved style frame): gut 8/10: the hero fills the frame, every beat has a verb (viewer swallows the page, code types, flip, flight, ring), a visible promise and payoff (Nothing yet -> 1 file saved), a callback (the paper icon becomes the saved file). Weak: no big key word (N4), the end hold is long, the bed under the pauses.
+
+## CLIENT ON DRAFT #2 (13 Dec 09:31 IST): "Still don't get the feel of Ref 42, can you read the motion and identify?"
+Motion read (review/kit/beats-2026-12-13.md): five gaps, none of them colour (hidden flight with no landing reward, see-through viewer crossfade, nothing arrives, no reward light, one set for 18 s). Client: "We should rebuild the reel but I expect our kit to make those calls"; chose "Kit first, then reel, ~$16-20". Kit: PB beat planner + draft check MOTION (PR #3626). MOTION on draft #2: WARN on all five.
+
+## V3 (beat planner rebuild, branch claude/web-74-download-v3)
+Built from PB.plan (direction card "Kit PB:"). Local: PREFLIGHT-ALL PASS c88ac324; MOTION PASS (0 ghosts, 16 flights seen and rewarded, 3 % of objects on screen at 0 s, longest set 4.5 s); SAFE ok; OVERLAP none; FLOW continuity 78 %; ELEMENT SOUND 72/74. LOOKKIT WARN: text scaled at rest by the camera zoom (1.04x) and the button breath.
+Kit fix found while building: the beat planner's header comment held its own markers, so a second kit-inline broke the scene; fixed in scripts/kit/beats.js. Become now hands over in 0.15 s on the old box (OQA POP) and inner parts start at 30 % of the move; travel reward 'pop' for a slot inside text (TEXT CLEAR).

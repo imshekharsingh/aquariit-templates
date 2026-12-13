@@ -1,4 +1,34 @@
-# Direction card: showreel-74-download v2 (art-directed rebuild after the client's Not yet on draft #1; web; post date set by the client after the draft; placeholder postOn 2026-12-16, hidden true)
+# Direction card: showreel-74-download v3 (rebuilt on the beat planner after the client's "still don't get the feel of Ref 42" on draft #2; web; placeholder postOn 2026-12-16, hidden true)
+GO: client 13 Dec 09:36 IST in the project thread ("Kit first, then reel, ~$16-20"). Look unchanged from the approved style frame (review/web/showreel-74-download.style.png); the MOTION is new (review/kit/beats-2026-12-13.md).
+Pack: ref-42
+Layers (design/workflow.md "Three layers"): core C1-C16 scored by the grader; pack ref-42 targets below (report-only until Mon 21 Dec); the client's Good / Not yet is the label (design/studio/label-ledger.md).
+
+1. Hook: frame 0 is the empty warm night with the headline rising word by word; the big violet Download button (59 % of the width) and the invoice card are dealt in at 0.12 s and 0.25 s; the first tap at 0.55 s rings coral, the second at 1.15 s turns the button into the PDF viewer that fills 89 % of the width | Why: the bug is seen by 0.6 s and again before 2 s, and the eye never has to find a new object
+2. Pacing curve: five sets joined by moves: button + card (0-1.15 s), viewer (1.15 s to line 2), the link's code (line 2 + 0.15 s), the attribute arriving and landing (line 3), the mint button + Downloads tray (line 4 + 0.05 s), the save card (line 5 - 0.2 s); the longest set 4.5 s | Why: Ref 42 changes form instead of holding one set (L9), 9 s at most
+3. Camera: opening 1.04x easing to 1.0, a push to 1.06x on the code card while the attribute arrives and lands, pull out on the change to the button, slow drift to 1.04 to the end | Why: the eye follows cause then effect
+4. Light and mood: warm night ground #0f0c18; the light lives in the ground and follows the hero of each set (button, viewer, code, button, tray, save card); coral pool while the viewer traps the page, teal-mint pool from the fix; violet surfaces, lavender code card, tan paper | Why: Ref 42 L16, colour switches on with meaning
+5. Type motion: hook words rise 14 px in 0.3 s each (72 px at 1080); caption pill word by word, key words opens, download, downloads in the accent on their frames; code 42 px; button 44 px; end pill two lines with "download" in mint | Why: one caption place, crisp text
+6. Transitions: every change is one solid object becoming the next (PB become: a breath on the old one 0.35-0.55 s before, the new one takes over its box in 0.15 s and springs into its own, its parts arrive inside it); the token and the file TRAVEL along visible arcs inside the frame; the last set makes room for the save card (into) | Why: no see-through crossfade, no hidden flight (MOTION M1-M3)
+7. Sound moments: a stepped pop on every dealt arrival (pitch +1..+4), a blip on each become (low on the problem, high on the fix), a hit as the token lands, the fix tap pop, ONE accent hit on the file landing, 4 ticks as the ring fills, a resolve on the save card; every cue 0.06 s before its contact (PB.cues) | Why: pack S2, sounds mark arrivals
+8. Rewatch moment: the same Download button that became the viewer comes back mint and its tap flies the file into the folder | Why: one cause, two results
+9. Payoff: the mint button and the tray with the file, a full ring and "1 file · saved", then the save card with the bookmark and "Save this for your next download button." for the last 2.7 s | Why: the "Nothing yet" promise is kept, then one action
+10. Lab: (a) key words 66 px pill, hook 72 px; (b) every set floats 4.4 px, the viewer pages scroll, the close button pulses; (c) pops step in pitch; (d) hits at most 6 dB over the bed; (e) surface hue about 272
+
+Pack ref-42 targets copied (design/packs/ref-42.json; report-only):
+- transitions T1 travel ease-in 0.34-0.38 s; T2 landing overshoot about 1.5 %; T3 settle 0.13 s; T4 stagger 133 ms (deal); T7 no frame without a hero; T9 no ghost (MOTION 0); T10 every flight seen (0 hidden); T11 every landing rewarded (0); T12 at most half on screen at 0 s (3 %); T13 longest set 4.5 s
+- sound S1 mono; S2 cues 0.06 s before contact; S3 no effect in a key-word window; S4 10-35 % in voice gaps; S9 no bed music (NOT MET by any kit reel, open-items 48)
+- light G1 ground follows the hero (marker per set); G2 bursts on the file landing; G4 one accent region; G5 violet -> mint on "Now"
+- captions K1 key word on its visual event; K2 caption word on the spoken onset
+- look V1 warm night ground, lift behind the hero; V2 inner-alive items (scrolling pages, pulsing close, ring); V3 callbacks (the Download button returns; the paper file is saved)
+
+DETAIL: invoice card = title, subtitle, file row (paper icon with folded corner and lines, name, size); viewer = coral bar, title, pulsing close, scrolling tan page with a coral line; code card = tag, code line, slot; tray = folder (tab, back, front), title, status, progress ring, tick; save card = mint bookmark, label
+Kit PL: card (page, code, tray, badge, mini), ground (follows the hero marker), type scale, word captions (key words), arrival ring (taps, deals), burst (file landing), rings (end halo), idle (page, code, tray, badge)
+Kit SC: deal (via PB deal: button + card at 0.12 s, small viewer on "opens", token on "Add", tray on "browser")
+Kit PB: deal @0.12 (Download), become @1.15 (open), become @line2+0.15 (link), deal @opens, deal @Add, travel -> slot @link (pop), become @Now, deal @browser, travel -> folder @downloads+0.5 (burst), into @Save
+STILLS CHECK: APPROVED (project thread, 13 Dec): the local sheet matches lines 1-9; PREFLIGHT-ALL PASS c88ac324; MOTION PASS (0 ghosts, 16 flights seen and rewarded, 3 % on screen at 0 s, longest set 4.5 s).
+
+## v2 (draft #2, client 13 Dec 09:31 IST: "Still don't get the feel of Ref 42") kept for the record
+# Direction card (v2): showreel-74-download v2 (art-directed rebuild after the client's Not yet on draft #1; web; post date set by the client after the draft; placeholder postOn 2026-12-16, hidden true)
 GO: client 13 Dec 00:47 IST ("Rebuild with art direction, ~$8-10"), style frame review/web/showreel-74-download.style.png approved by the client 13 Dec 00:52 IST ("Yes, build it").
 Pack: ref-42
 Layers (design/workflow.md "Three layers"): core C1-C16 scored by the grader; pack ref-42 targets below (report-only until Mon 21 Dec); the client's Good / Not yet is the label (design/studio/label-ledger.md).

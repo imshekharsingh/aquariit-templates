@@ -6,65 +6,70 @@
 <title>Why does Download open the PDF instead?</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec Nº 74 v2 (art-directed rebuild, 13 Dec 2026; client approved the style frame review/web/showreel-74-download.style.png):
-   "Why does Download open the PDF instead?". Hero: a browser window with a working invoice page (chart drawing, file row, Download button).
-   Problem: each tap on Download grows a PDF viewer out of the button that swallows the page (pages scroll, the close button pulses).
-   Fix: the code line `<a href="invoice.pdf" download>` types; on "downloads" the button turns mint; the next tap lifts the paper file out of
-   its slot, it flies into the Downloads tray (the "Nothing yet" promise), the ring fills and the tick lands. Warm indigo night, violet
-   surfaces, coral only on the problem, mint only on the fix, warm key light from the top left, cool rim. Every frame is a pure function of t. */
+/* @webin20sec Nº 74 v3 (13 Dec 2026, built on the beat planner scripts/kit/beats.js after the client's "still don't get the feel of Ref 42"):
+   "Why does Download open the PDF instead?". Same approved look (style frame review/web/showreel-74-download.style.png: warm indigo night,
+   violet surfaces, tan paper, coral only on the problem, mint only on the fix), new MOTION: three sets that turn into each other.
+   1 an invoice card and a big Download button are dealt in; the tap and the button BECOMES the PDF viewer that fills the frame;
+   2 the viewer BECOMES the code card <a href="invoice.pdf">; a small viewer is dealt out of it on "opens";
+   3 the "download" token is dealt in and TRAVELS into the dashed slot in the code with a burst;
+   4 the code card BECOMES the mint Download button, the Downloads tray is dealt in, the tap lifts the paper file out and it TRAVELS into the
+     folder with a burst, the ring fills; 5 the set makes room for the end card (into). Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#0f0c18}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
-#hero{left:34px;top:236px;width:472px;height:466px}
+#hero{left:250px;top:440px;width:40px;height:40px}
 #hook{left:34px;top:130px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#efeaff}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#f0705a}
-#win{left:34px;top:236px;width:472px;height:300px;border-radius:22px;background:linear-gradient(180deg,#3d2552,#30193f)}
-#bar{left:0;top:0;width:472px;height:44px;border-bottom:1px solid rgba(255,255,255,.07)}
-.dot{top:16px;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
-#url{left:96px;top:9px;width:280px;height:26px;border-radius:9px;background:#24172f;box-shadow:inset 0 1px 2px rgba(0,0,0,.5);color:#a79fd0;font-size:12px;line-height:26px;padding-left:28px;white-space:nowrap}
-#url i{position:absolute;left:10px;top:8px;width:9px;height:10px;border-radius:2px;border:2px solid #7f76b3}
-#pg{left:16px;top:54px;width:440px;height:234px;border-radius:14px;background:linear-gradient(180deg,#48305f,#3b2650);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-#h1{left:22px;top:16px;color:#efeaff;font-weight:800;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
-#sb{left:22px;top:48px;color:#9d94c9;font-size:13px;white-space:nowrap}
-#chart{left:22px;top:72px;width:396px;height:54px;border-radius:12px;background:#2b1b3d;box-shadow:inset 0 1px 2px rgba(0,0,0,.45);overflow:hidden}
-#row{left:22px;top:140px;width:396px;height:76px;border-radius:14px;background:linear-gradient(180deg,#c0a2ee,#aa8bdf);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.35)}
-#slot{left:14px;top:12px;width:42px;height:52px;border-radius:6px 13px 6px 6px;border:2px dashed rgba(70,45,110,.55)}
-#ficon{left:14px;top:12px;width:42px;height:52px}
-#fn{left:70px;top:16px;color:#2a1744;font-weight:700;font-size:16px;white-space:nowrap}
-#fs{left:70px;top:41px;color:#5b4a7a;font-size:12px;white-space:nowrap}
-#sbtn{left:234px;top:14px;width:150px;height:48px;border-radius:13px}
-.bf{position:absolute;left:0;top:0;width:150px;height:48px;border-radius:13px;font-weight:800;font-size:17px;text-align:center;line-height:48px}
-#bA{background:linear-gradient(180deg,#7a62b0,#62498f);color:#f2efff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.3)}
-#bB{background:linear-gradient(180deg,#5fd6ad,#38ad86);color:#062a1d;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 rgba(0,0,0,.3),0 0 0 4px rgba(94,230,184,.22),0 0 22px rgba(94,230,184,.45)}
-#sbrim{position:absolute;left:-4px;top:-4px;width:158px;height:56px;border-radius:16px;border:2px solid #f0705a;opacity:0;pointer-events:none}
-.paper{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:10% 30% 10% 10%/8% 24% 8% 8%;background:linear-gradient(160deg,#f3dfb4,#e2c99a);box-shadow:inset 0 1px 0 #fbefd2,0 0 0 1px rgba(0,0,0,.08),0 6px 12px rgba(0,0,0,.45)}
+#page{left:50px;top:290px;width:440px;height:210px;border-radius:24px;background:linear-gradient(180deg,#3d2552,#30193f)}
+#h1{left:24px;top:20px;color:#efeaff;font-weight:800;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+#sb{left:24px;top:54px;color:#9d94c9;font-size:13px;white-space:nowrap}
+#row{left:20px;top:100px;width:400px;height:86px;border-radius:16px;background:linear-gradient(180deg,#c0a2ee,#aa8bdf);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.35)}
+#ficon{left:16px;top:12px;width:50px;height:62px}
+#fn{left:82px;top:18px;color:#2a1744;font-weight:700;font-size:16px;white-space:nowrap}
+#fs{left:82px;top:48px;color:#5b4a7a;font-size:12px;white-space:nowrap}
+#btn{left:110px;top:540px;width:320px;height:86px}
+#btn2{left:110px;top:440px;width:320px;height:86px}
+.bf{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:24px;font-weight:800;font-size:17px;text-align:center;line-height:86px}
+.bA{background:linear-gradient(180deg,#7a62b0,#62498f);color:#f2efff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.3),0 12px 26px rgba(0,0,0,.4)}
+.bB{background:linear-gradient(180deg,#5fd6ad,#38ad86);color:#062a1d;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 rgba(0,0,0,.3),0 0 0 5px rgba(94,230,184,.18),0 0 30px rgba(94,230,184,.4)}
+#dl2{left:70px;top:-60px;width:180px;height:36px;border-radius:18px;background:#0b0918;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:16px;line-height:36px;text-align:center}
+.paper{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:10% 30% 10% 10%/8% 24% 8% 8%;background:linear-gradient(160deg,#f3dfb4,#e2c99a);box-shadow:inset 0 1px 0 #fbefd2,0 0 0 1px rgba(0,0,0,.08),0 6px 12px rgba(0,0,0,.35)}
 .dog{position:absolute;right:0;top:0;width:27%;height:22%;border-radius:0 30% 0 25%;background:linear-gradient(225deg,#cfb98c 50%,#c2ab7e 50%)}
 .pl{position:absolute;left:14%;height:6%;border-radius:3px;background:#cfc6b6}
-.pb{position:absolute;left:-12%;bottom:14%;padding:0 12%;height:22%;border-radius:6px;background:linear-gradient(180deg,#f58a6c,#e0644a);color:#fff;font-weight:800;font-size:9px;display:flex;align-items:center;box-shadow:0 2px 0 rgba(0,0,0,.25)}
-#view{left:16px;top:54px;width:440px;height:234px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#3a3242,#2b2531);box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 0 1px rgba(240,112,90,.25);transform-origin:80% 82%;z-index:4}
-#vbar{position:absolute;left:0;top:0;width:440px;height:44px;background:linear-gradient(180deg,#6e4036,#58322b);border-bottom:1px solid rgba(255,255,255,.08);z-index:2}
-#vt{position:absolute;left:16px;top:0;line-height:44px;color:#f6e9e3;font-weight:800;font-size:14px;white-space:nowrap}
-#vx{position:absolute;left:390px;top:8px;width:28px;height:28px;border-radius:50%;background:#f0705a;color:#2a0f08;font-weight:800;text-align:center;line-height:28px;font-size:16px}
-#vpg{position:absolute;left:84px;top:56px;width:272px;height:520px;border-radius:6px;background:linear-gradient(180deg,#efd9ab,#e2c993);box-shadow:inset 0 1px 0 #dccaa8,0 4px 10px rgba(0,0,0,.45)}
-#vpg i{position:absolute;left:24px;height:9px;border-radius:5px;background:#8a7554}
-#chip{left:70px;top:558px;width:400px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;white-space:nowrap;background:#0b0918}
-#chip b{font-weight:500;color:#5ee6b8}
-#tray{left:70px;top:616px;width:400px;height:86px;border-radius:26px;background:linear-gradient(180deg,#4e3470,#36234f)}
-#fold{left:24px;top:13px;width:74px;height:60px}
+#view{left:30px;top:296px;width:480px;height:400px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#3a3242,#2b2531);box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 1px rgba(240,112,90,.25)}
+#vbar{position:absolute;left:0;top:0;width:480px;height:56px;background:linear-gradient(180deg,#6e4036,#58322b);border-bottom:1px solid rgba(255,255,255,.08);z-index:2}
+#vt{position:absolute;left:20px;top:0;line-height:56px;color:#f6e9e3;font-weight:800;font-size:16px;white-space:nowrap}
+#vx{position:absolute;left:404px;top:12px;width:32px;height:32px;border-radius:50%;background:#f0705a;color:#2a0f08;font-weight:800;text-align:center;line-height:32px;font-size:18px}
+#vpg{position:absolute;left:94px;top:76px;width:292px;height:620px;border-radius:8px;background:linear-gradient(180deg,#efd9ab,#e2c993);box-shadow:inset 0 1px 0 #dccaa8,0 4px 10px rgba(0,0,0,.45)}
+#vpg i{position:absolute;left:26px;height:10px;border-radius:5px;background:#8a7554}
+#code{left:30px;top:470px;width:480px;height:170px;border-radius:24px;background:linear-gradient(180deg,#c0a2ee,#aa8bdf)}
+#ctag{left:24px;top:18px;color:#5b4a7a;font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+#cl{left:22px;top:66px;width:440px;height:60px;white-space:nowrap;font-family:'DM Mono',monospace;color:#2a1744;font-size:21px;line-height:60px}
+#cslot{display:inline-block;vertical-align:middle;width:126px;height:42px;margin:0 2px;border-radius:10px}
+#tok,#tok2{left:70px;top:380px;width:126px;height:42px;border-radius:10px;background:#1d3a33;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:21px;line-height:42px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
+#mini{left:350px;top:300px;width:150px;height:120px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#3a3242,#2b2531);box-shadow:0 8px 18px rgba(0,0,0,.5),0 0 0 1px rgba(240,112,90,.3)}
+#mbar{position:absolute;left:0;top:0;width:150px;height:24px;background:linear-gradient(180deg,#6e4036,#58322b)}
+#mx{position:absolute;left:124px;top:5px;width:14px;height:14px;border-radius:50%;background:#f0705a}
+#mpg{position:absolute;left:34px;top:34px;width:82px;height:110px;border-radius:4px;background:linear-gradient(180deg,#efd9ab,#e2c993)}
+#tray{left:70px;top:590px;width:400px;height:96px;border-radius:28px;background:linear-gradient(180deg,#4e3470,#36234f)}
+#fold{left:24px;top:16px;width:74px;height:64px}
 #fold .t{position:absolute;left:0;top:2px;width:34px;height:16px;border-radius:7px 7px 0 0;background:#6a5ed6}
-#fold .b{position:absolute;left:0;top:10px;width:74px;height:50px;border-radius:10px;background:linear-gradient(180deg,#7b6fe0,#5a4fc4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-#fold .f{position:absolute;left:0;top:22px;width:74px;height:38px;border-radius:9px;background:linear-gradient(180deg,#9a8ff2,#7569dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);z-index:3}
-#file{left:4px;top:-24px;width:64px;height:80px;z-index:2}
-#tl{left:116px;top:17px;color:#efeaff;font-weight:800;font-size:17px;white-space:nowrap}
-#tlA,#tlB{left:116px;top:46px;font-size:13px;font-weight:700;white-space:nowrap}
+#fold .b{position:absolute;left:0;top:10px;width:74px;height:54px;border-radius:10px;background:linear-gradient(180deg,#7b6fe0,#5a4fc4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#fold .f{position:absolute;left:0;top:26px;width:74px;height:38px;border-radius:9px;background:linear-gradient(180deg,#9a8ff2,#7569dc);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);z-index:3}
+#file{left:5px;top:-26px;width:64px;height:80px;z-index:2}
+#tl{left:116px;top:20px;color:#efeaff;font-weight:800;font-size:17px;white-space:nowrap}
+#tlA,#tlB{left:116px;top:52px;font-size:13px;font-weight:700;white-space:nowrap}
 #tlA{color:#8f87bb}
 #tlB{color:#9de9cd}
-#ring{left:326px;top:17px;width:52px;height:52px;border-radius:50%;background:#3a3166}
+#ring{left:326px;top:22px;width:52px;height:52px;border-radius:50%;background:#3a3166}
 #ring:before{content:'';position:absolute;left:5px;top:5px;width:42px;height:42px;border-radius:50%;background:#2c2552}
-#tick{left:343px;top:28px;width:14px;height:24px;border-right:4px solid #5ee6b8;border-bottom:4px solid #5ee6b8;transform:rotate(40deg);border-radius:2px}
+#tick{left:343px;top:33px;width:14px;height:24px;border-right:4px solid #5ee6b8;border-bottom:4px solid #5ee6b8;transform:rotate(40deg);border-radius:2px}
+#badge{left:170px;top:400px;width:200px;height:240px;border-radius:30px;background:linear-gradient(180deg,#4e3470,#36234f)}
+#bm{left:62px;top:46px;width:76px;height:110px;background:linear-gradient(180deg,#5fd6ad,#38ad86);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);border-radius:8px}
+#bmt{left:0;top:178px;width:200px;text-align:center;color:#efeaff;font-weight:800;font-size:16px;white-space:nowrap}
 #endcap{left:50px;top:724px;width:440px;padding:6px 0 6px;border-radius:36px;background:#0b0918;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
 </style>
 </head>
@@ -72,22 +77,20 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0f0c18}
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span></span><span class="ln"><span>Download</span> <span>open</span></span><span class="ln"><span>the</span> <span class="bad">PDF</span> <span>instead?</span></span></div>
+  </div>
   <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div>
-  <div id="win" class="a">
-    <div id="bar" class="a"><div class="a dot" style="left:16px;background:#f0705a"></div><div class="a dot" style="left:34px;background:#f3c15a"></div><div class="a dot" style="left:52px;background:#5ee6b8"></div><div id="url" class="a"><i></i>lumenbill.app/invoices</div></div>
-    <div id="pg" class="a">
-      <div id="h1" class="a">December invoice</div><div id="sb" class="a">Paid 12 Dec · 3 items</div>
-      <div id="chart" class="a"><svg width="396" height="54"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a89bff" stop-opacity=".45"/><stop offset="1" stop-color="#a89bff" stop-opacity="0"/></linearGradient></defs><path id="carea" d="M14 50 L70 42 L126 46 L182 30 L238 34 L294 18 L350 21 L382 12 L382 54 L14 54Z" fill="url(#cg)"/><path id="cline" d="M14 50 L70 42 L126 46 L182 30 L238 34 L294 18 L350 21 L382 12" fill="none" stroke="#b9afff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle id="cdot" cx="382" cy="12" r="5" fill="#5ee6b8"/></svg></div>
-      <div id="row" class="a"><div id="slot" class="a"></div><div id="ficon" class="a"><div class="paper"><i class="pl" style="top:22%;width:44%;background:#b9ae9c"></i><i class="pl" style="top:40%;width:62%"></i><i class="pl" style="top:56%;width:54%"></i></div><div class="dog"></div></div><div id="fn" class="a">invoice-dec.pdf</div><div id="fs" class="a">PDF · 240 KB</div>
-        <div id="sbtn" class="a"><div id="bA" class="bf">Download</div><div id="bB" class="bf">Download</div><i id="sbrim"></i></div></div>
-    </div>
-    <div id="view" class="a"><div id="vbar"><span id="vt">invoice-dec.pdf</span><div id="vx">×</div></div><div id="vpg"><i style="top:28px;width:130px;background:#5e574d"></i><i style="top:58px;width:220px"></i><i style="top:80px;width:200px"></i><i style="top:102px;width:214px"></i><i style="top:136px;width:170px"></i><i style="top:158px;width:210px"></i><i style="top:180px;width:190px"></i><i style="top:214px;width:110px;background:#e0644a"></i><i style="top:248px;width:220px"></i><i style="top:270px;width:200px"></i><i style="top:292px;width:214px"></i><i style="top:326px;width:170px"></i><i style="top:348px;width:210px"></i><i style="top:370px;width:190px"></i></div></div>
-  </div>
-  <div id="chip" class="a"><span id="cp"></span><b id="cb"></b></div>
-  <div id="tray" class="a"><div id="fold" class="a"><div class="t"></div><div class="b"></div><div id="file" class="a"><div class="paper"><i class="pl" style="top:22%;width:44%;background:#b9ae9c"></i><i class="pl" style="top:40%;width:62%"></i><i class="pl" style="top:54%;width:54%"></i><i class="pl" style="top:68%;width:58%"></i></div><div class="dog"></div><div class="pb">PDF</div></div><div class="f"></div></div>
+  <div id="page" class="a"><div id="h1" class="a">December invoice</div><div id="sb" class="a">lumenbill.app · paid 12 Dec</div>
+    <div id="row" class="a"><div id="ficon" class="a"><div class="paper"><i class="pl" style="top:22%;width:44%;background:#b9ae9c"></i><i class="pl" style="top:40%;width:62%"></i><i class="pl" style="top:56%;width:54%"></i></div><div class="dog"></div></div><div id="fn" class="a">invoice-dec.pdf</div><div id="fs" class="a">PDF · 240 KB</div></div></div>
+  <div id="btn" class="a"><div id="bA" class="bf bA">Download</div></div>
+  <div id="view" class="a"><div id="vbar"><span id="vt">invoice-dec.pdf</span><div id="vx">×</div></div><div id="vpg"><i style="top:30px;width:140px;background:#5e574d"></i><i style="top:62px;width:236px"></i><i style="top:86px;width:214px"></i><i style="top:110px;width:228px"></i><i style="top:146px;width:180px"></i><i style="top:170px;width:224px"></i><i style="top:194px;width:204px"></i><i style="top:230px;width:118px;background:#e0644a"></i><i style="top:266px;width:236px"></i><i style="top:290px;width:214px"></i><i style="top:314px;width:228px"></i><i style="top:350px;width:180px"></i><i style="top:374px;width:224px"></i><i style="top:398px;width:204px"></i><i style="top:434px;width:236px"></i><i style="top:458px;width:214px"></i><i style="top:494px;width:180px"></i><i style="top:518px;width:224px"></i></div></div>
+  <div id="code" class="a"><div id="ctag" class="a">THE LINK</div><div id="cl" class="a"><span id="cpre">&lt;a href="invoice.pdf"</span><span id="cslot"></span><span id="cend">&gt;</span></div></div>
+  <div id="mini" class="a"><div id="mbar"><div id="mx"></div></div><div id="mpg"></div></div>
+  <div id="tok" class="a">download</div>
+  <div id="btn2" class="a"><div id="bB" class="bf bB">Download</div><div id="dl2" class="a">download</div></div>
+  <div id="tray" class="a"><div id="fold" class="a"><div class="t"></div><div class="b"></div><div id="file" class="a"><div class="paper"><i class="pl" style="top:22%;width:44%;background:#b9ae9c"></i><i class="pl" style="top:40%;width:62%"></i><i class="pl" style="top:56%;width:54%"></i></div><div class="dog"></div></div><div class="f"></div></div>
     <div id="tl" class="a">Downloads</div><div id="tlA" class="a">Nothing yet</div><div id="tlB" class="a">1 file · saved</div><div id="ring" class="a"></div><div id="tick" class="a"></div></div>
-  </div>
+  <div id="badge" class="a"><div id="bm" class="a"></div><div id="bmt" class="a">Save it</div></div>
   </div>
   <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>download</span> <span>button.</span></div>
 </div>
@@ -1858,10 +1861,113 @@ var SC = (function(){
     floatDrop: floatDrop, lockup: lockup, plunge: plunge, spot: spot, problems: problems, reset: reset, timeline: timeline };
 })();
 /*shotcraft:end*/
+/*beats:begin*/
+// Beat planner (PB), 13 Dec 2026 (client, 13 Dec, on showreel-74-download draft #2: "I expect our kit to make those calls"). Learned from the Ref 42 study
+// (design/ref-42-study/design-language.md L9-L15, L19) and the motion read of 13 Dec (review/kit/beats-2026-12-13.md): Ref 42 feels alive because of
+// HOW one moment turns into the next, not because of its colours. The scene lists its story beats; the planner picks the move for each and enforces the
+// calls a builder used to make (or forget) by hand:
+//   a new object ARRIVES into empty space (dealt in, one after another, 33-133 ms apart; never on screen from frame 0)      L12
+//   a change of state is ONE SOLID OBJECT BECOMING THE NEXT (a breath on the old one 0.3-0.6 s before, then the new one starts on the old box,
+//     fully opaque, and springs into its own box; its inner parts arrive inside it): never a see-through crossfade         L9, L10
+//   something that goes somewhere TRAVELS a visible arc inside the frame and LANDS with a reward (burst on 1-2 big beats, an arrival ring otherwise)  L11, L19
+//   the old set MAKES ROOM as the next arrives in the same move (PL.into)                                                     L14
+//   a form change (become or into) at least once per 9 s (Ref 42: 9 in 80 s)                                                  L9 / pack ref-42 T5
+// Needs PK (premium.js), PL (look.js) and SC (shotcraft.js) before it. Every frame stays a pure function of t (no random, no Date.now).
+//   PB.plan(beats, o)    beats: [{ kind, at, word, ... }] in time order (o: { dur, endCard })
+//     { kind: 'deal',   at, els, from: {x, y} px at 1080 (default a short rise from 160 px below, inside the frame), ring: true }
+//     { kind: 'become', at, from: elA, to: elB, inner: [parts of B] (default its children), select: 0.4 (s of breath before; 0.3-0.6), d: 0.42 }
+//     { kind: 'travel', at | land, el, from: el | {x, y}, slot: el, reward: 'burst' | 'ring' | 'pop' (a slot inside text) | 'none', d: 0.34 }
+//     { kind: 'into',   at, out: [els], in: [els] }
+//     { kind: 'hold',   at, until }      (a planned calm; checked for length only)
+//   PB.cues()            landing / contact times for the sound designer: [{ t, kind, id }] (place the cue 0.06 s before: pack ref-42 S2)
+//   PB.timeline()        the planned beats with their real t0 / t1 (for the direction card's beat table)
+//   PB.problems()        plan rules (also merged into window.PK_PROBLEMS by PB.install())
+// Own file and its own markers in the scene (beats:begin / beats:end), so scenes built before it never change.
+var PB = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var OUT3 = function(k){ return 1 - Math.pow(1 - k, 3); };
+  var F = 1 / 30, BEATS = [], CUES = [], WARN = [], installed = false, OPT = {};
+  var list = function(x){ return x == null ? [] : x.nodeType ? [x] : Array.prototype.slice.call(x); };
+  var rect = function(e){ var r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+  var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
+  var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
+  function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
+  function reset(){ BEATS = []; CUES = []; WARN = []; }
+
+  // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
+  function deal(b){ var els = list(b.els), r = SC.deal(els, b.at, { from: b.from || { x: 0, y: 160 }, lift: b.lift == null ? 60 : b.lift, g0: b.g0, g1: b.g1 }), fly = 8 * F;
+    els.forEach(function(e, i){ var land = r.times[i] + fly; if (b.ring !== false) PL.arrive(e, land, { id: idOf(e) }); CUES.push({ t: +land.toFixed(3), kind: 'deal', id: idOf(e) }); });
+    if (els.length > 1) { var g = (r.times[1] - r.times[0]) * 1000; if (g < 33 - .5 || g > 133.5) WARN.push('deal at ' + b.at.toFixed(2) + ' s: first stagger ' + g.toFixed(0) + ' ms (33-133 ms, pack ref-42 T4)'); }
+    return { t0: r.t0, t1: r.t1 }; }
+
+  // become: the old object breathes (selection, 0.3-0.6 s before), then on `at` the new object takes over ITS box, fully solid, and springs into its own;
+  // the old one is hidden on that frame (the new one is solid within 0.15 s on the old box, so no frame shows two half-objects in two places). Inner parts of the new one arrive inside it.
+  function become(b){ var A = b.from, B = b.to, at = b.at, sel = b.select == null ? .4 : b.select, d = b.d == null ? .42 : b.d;
+    if (sel < .3 || sel > .6) WARN.push('become ' + idOf(B) + ' at ' + at.toFixed(2) + ' s: selection ' + sel + ' s before the change (0.3-0.6 s, Ref 42 L10)');
+    var ra = rect(A), rb = rect(B), u = unit(B), dx = (ra.x + ra.w / 2 - (rb.x + rb.w / 2)) * u, dy = (ra.y + ra.h / 2 - (rb.y + rb.h / 2)) * u, sx = ra.w / Math.max(1, rb.w), sy = ra.h / Math.max(1, rb.h);
+    var spr = { damping: b.damping == null ? 16 : b.damping, stiffness: b.stiffness == null ? 160 : b.stiffness }, ez = PK.ease ? PK.ease(.4, 0, .2, 1) : OUT3;
+    PK.fx(A, function(t){ if (t < at - sel) return null; if (t >= at) return { o: 0 }; var k = ez(P(t, at - sel, at - sel + .2)); return { s: 1 + .025 * k, bri: 1 + .08 * k }; });   // the lift that marks it
+    PK.fx(B, function(t){ if (t < at) return { o: 0 }; var u2 = t - at; if (u2 > d + .6) return null; var k = SC.spring(u2, spr);
+      return { tx: dx * (1 - k), ty: dy * (1 - k), sx: mix(sx, 1, k), sy: mix(sy, 1, k), origin: '50% 50%', o: cl(u2 / .15) }; });   // a 0.15 s hand-over on the old box (OQA POP: never 80 % of a change in 2 frames)
+    var inner = b.inner === false ? [] : list(b.inner || B.children), st = .067;
+    inner.forEach(function(e, i){ var t0 = at + d * .3 + i * st; PK.fx(e, function(t){ if (t < t0) return { o: 0 }; var k = OUT3(P(t, t0, t0 + .22)); return k >= 1 ? null : { o: k, ty: 8 * (1 - k) }; }); });
+    PL.arrive(B, at + d * .8, { id: idOf(B) }); CUES.push({ t: +at.toFixed(3), kind: 'become', id: idOf(B) });
+    return { t0: at - sel, t1: at + d + (inner.length ? .3 * d + inner.length * st : 0) }; }
+
+  // travel: a visible arc (PL.travel: ease-in 0.30-0.40 s, 1.5 % overshoot, 0.13 s settle, path clear of text) that stays inside the frame, then a reward
+  function travel(b){ var d = b.d == null ? .34 : b.d, land = b.land != null ? b.land : b.at + d, r = PL.travel(b.el, { from: b.from, land: land, d: d, id: b.id });
+    var rw = b.reward || 'ring', tgt = b.slot || b.el;
+    if (rw === 'burst') PL.burst(tgt, land, { id: idOf(tgt) }); else if (rw === 'ring') PL.arrive(tgt, land, { id: idOf(tgt) });
+    else if (rw === 'pop') PK.fx(b.el, function(t){ var u2 = t - land; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the landed part pops 8 % (no rays or ring: for a slot inside text)
+    else WARN.push('travel ' + idOf(b.el) + ' lands at ' + land.toFixed(2) + ' s with no reward (Ref 42 L11/L19: a burst or a ring on every landing)');
+    if (b.slot) SC.press(b.slot, land);
+    var a = rect(b.el), f = document.documentElement, W = f.clientWidth, H = f.clientHeight, src = b.from && b.from.nodeType ? rect(b.from) : b.from ? { x: b.from.x, y: b.from.y, w: 0, h: 0 } : null;
+    if (src && (src.x < -2 || src.y < -2 || src.x + src.w > W + 2 || src.y + src.h > H + 2)) WARN.push('travel ' + idOf(b.el) + ' at ' + (land - d).toFixed(2) + ' s starts outside the frame (the whole flight is seen)');
+    if (a.x < 0 || a.y < 0 || a.x + a.w > W || a.y + a.h > H) WARN.push('travel ' + idOf(b.el) + ' lands partly outside the frame');
+    CUES.push({ t: +land.toFixed(3), kind: 'travel', id: idOf(b.el) });
+    return { t0: land - d, t1: land + .13, land: land }; }
+
+  function into(b){ var r = PL.into(b.out, b['in'], b.at, { d: b.d }); CUES.push({ t: +b.at.toFixed(3), kind: 'into', id: list(b['in']).map(idOf).join(' ') }); return r; }
+
+  function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
+    beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
+      if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
+      prev = at;
+      r = b.kind === 'deal' ? deal(b) : b.kind === 'become' ? become(b) : b.kind === 'travel' ? travel(b) : b.kind === 'into' ? into(b) : b.kind === 'hold' ? { t0: b.at, t1: b.until } : null;
+      if (!r) { WARN.push('beat kind "' + b.kind + '" is unknown (deal, become, travel, into, hold)'); return; }
+      BEATS.push({ kind: b.kind, word: b.word || null, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), at: +at.toFixed(3) }); });
+    check(); return BEATS.slice(); }
+
+  // the plan rules (the calls a builder used to make by hand)
+  function check(){ var dur = OPT.dur || window.DUR || window.DURATION || 15, end = dur - (OPT.endCard != null ? OPT.endCard : window.PL_END_CARD || 0);
+    var moves = BEATS.filter(function(b){ return b.kind !== 'hold'; });
+    if (!moves.length) { WARN.push('PB: no beats planned'); return; }
+    if (moves[0].t0 > 1.0) WARN.push('PB: the first change of the picture starts at ' + moves[0].t0.toFixed(2) + ' s (by 1.0 s: the hook moves)');
+    var forms = BEATS.filter(function(b){ return b.kind === 'become' || b.kind === 'into'; }).map(function(b){ return b.at; }), pts = [0].concat(forms, [end]), gap = 0, g0 = 0;
+    for (var i = 1; i < pts.length; i++) if (pts[i] - pts[i - 1] > gap) { gap = pts[i] - pts[i - 1]; g0 = pts[i - 1]; }
+    if (gap > 9 + 1e-6) WARN.push('PB: no form change from ' + g0.toFixed(2) + ' s for ' + gap.toFixed(1) + ' s (one per 9 s at most: a become or an into; Ref 42 L9, pack T5)');
+    for (i = 0; i < moves.length; i++) { var n = moves.filter(function(b){ return b.t0 >= moves[i].t0 && b.t0 < moves[i].t0 + 2; }).length;
+      if (n > 3) { WARN.push('PB: ' + n + ' beats start within 2 s of ' + moves[i].t0.toFixed(2) + ' s (busy, then rest: 3 at most; Ref 42 L15)'); break; } }
+    var arrivals = BEATS.filter(function(b){ return b.kind === 'deal' || b.kind === 'become' || b.kind === 'travel' || b.kind === 'into'; }).length;
+    if (arrivals < Math.ceil(dur / 6)) WARN.push('PB: ' + arrivals + ' arrivals in ' + dur.toFixed(1) + ' s (one per 6 s at least: things arrive, they are not all there from frame 0)'); }
+
+  function problems(){ return WARN.slice(); }
+  function merge(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), g0 = d && d.get; if (g0 && g0.__pb) return;
+    var g = function(){ return (g0 ? g0.call(window) : PK.problems()).concat(problems()); }; g.__pb = 1; if (g0 && g0.__pl) g.__pl = 1; if (g0 && g0.__pa) g.__pa = 1;
+    try { Object.defineProperty(window, 'PK_PROBLEMS', { configurable: true, enumerable: true, get: g, set: function(v){ Object.defineProperty(window, 'PK_PROBLEMS', { value: v, writable: true, configurable: true, enumerable: true }); } }); } catch (_) {} }
+  function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PB_ON = true;
+    var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
+    ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
+    merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
+  return { plan: plan, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+})();
+/*beats:end*/
+if (typeof PB !== 'undefined') PB.install();   // BEATS (13 Dec 2026, scripts/kit/beats.js): the story beats are planned in build() with PB.plan (design/gold.md "Beat planner")
 if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
 
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
-(function(){ var O = {"rim":"#win","soften":"#none-here"}, base = null;
+(function(){ var O = {"rim":"#hero","soften":"#none-here"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
@@ -1875,46 +1981,49 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var TEXT = "Why does Download open the PDF instead? A plain link to a PDF just opens it in a viewer. Add the download attribute to the link. Now the browser downloads the file instead of opening it. Save this for your next download button.", DUR = 18.5, HOOK_N = 7;
   var ALERT = '#e57a64', MINT = '#5fd6ad', INK = '#efeaff';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
-  var CP = '<a href="invoice.pdf" ', CB = 'download>';
-  function chipText(t){ if (A.ct0 == null) return; var n = Math.floor(cl(P(t, A.ct0, A.ct1)) * CB.length + .0001), a = n ? CP : '<a href="invoice.pdf">', b2 = CB.slice(0, n); if ($('cp').textContent !== a) $('cp').textContent = a; if ($('cb').textContent !== b2) $('cb').textContent = b2; }
-  // the viewer is open in these windows: each bug tap, then the long "opens it in a viewer" beat
-  function viewK(t){ var k = 0; (A.vw || []).forEach(function(w){ k = Math.max(k, Math.min(E.out3(P(t, w[0], w[0] + .3)), 1 - E.inOut3(P(t, w[1] - .3, w[1])))); }); return k; }
-  function text(t){ chipText(t);
-    // the chart draws itself on the opening and its live dot keeps beating: the page is a working world
-    var L = 420, d = 1 - E.out3(P(t, 0, 1.1)); $('cline').setAttribute('stroke-dasharray', L); $('cline').setAttribute('stroke-dashoffset', (L * d).toFixed(1));
-    $('carea').setAttribute('opacity', (1 - d).toFixed(3)); $('cdot').setAttribute('r', (5 + 1.6 * Math.max(0, Math.sin(2 * Math.PI * t / 1.3))).toFixed(2));
-    // the viewer's pages scroll while it is open (a stuck user, a running viewer)
-    $('vpg').style.transform = 'translateY(' + (-((t * 26) % 220)).toFixed(1) + 'px)';
+  function text(t){
+    // the viewer's pages scroll while it is open (a stuck user, a running viewer); the small viewer's page too
+    $('vpg').style.transform = 'translateY(' + (-((t * 30) % 236)).toFixed(1) + 'px)';
+    $('mpg').style.transform = 'translateY(' + (-((t * 14) % 40)).toFixed(1) + 'px)';
     // the download ring fills after the landing
     var r = E.inOut3(P(t, A.ring0, A.ring1)); $('ring').style.background = 'conic-gradient(' + MINT + ' 0 ' + (360 * r).toFixed(1) + 'deg,#3a3166 ' + (360 * r).toFixed(1) + 'deg 360deg)';
     $('ring').style.boxShadow = r > 0 ? '0 0 ' + (18 * r).toFixed(1) + 'px rgba(94,230,184,' + (.55 * r).toFixed(2) + ')' : 'none'; }
-  // sound sync (as 73-required: every cue lands 40 ms after its picture event time)
   if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    KM.reset(DUR); PK.reset(DUR); PL.install();
-    A.lift = (S[1] || 3) - .22; A.sub = at('opens', 1, S[1] + 1.5); A.chip = at('link', 2, S[2] + 2) + .02; A.ct0 = (S[2] || 7) + .3; A.ct1 = Math.min(A.ct0 + 1.0, A.chip - .25);
-    A.morph = at('downloads', 1, S[3] + .9); A.tap2 = A.morph + .55; A.fly0 = A.tap2 + .1; A.land = A.fly0 + .38; A.ring0 = A.land + .08; A.ring1 = A.land + .7; A.last = S[4] || 14.7;
-    A.bug = [.35, 1.45]; KM.bugs(A.bug, { g: .4 }); A.into = A.ring1 + .2;
-    A.vw = [[.4, 1.2], [1.5, 2.45], [A.sub - .15, Math.max(A.sub + 1.2, (S[2] || 7) - .2)]];
+    KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install();
+    A.bug = [.55, 1.15]; KM.bugs(A.bug, { g: .4 });
+    A.lift = (S[1] || 3.4) - .22; A.bec1 = A.bug[1]; A.bec2 = (S[1] || 3.4) + .15; A.sub = at('opens', 1, A.bec2 + 1.5); A.miniOut = (S[2] || 7.4) - .15;
+    A.ct0 = (S[2] || 7.4) + .2; A.chip = Math.max(A.ct0 + .9, at('link', 2, (S[2] || 7.4) + 2)); A.bec3 = (S[3] || 10.2) + .05; A.trayIn = A.bec3 + .55;
+    A.morph = Math.max(A.trayIn + .5, at('downloads', 1, A.bec3 + 1)); A.land = A.morph + .5; A.ring0 = A.land + .08; A.ring1 = A.land + .7; A.into = (S[4] || 14.7) - .2;
     window.COVER = 2.0;
     T = PL.use('web', { ground: '#0f0c18', accent: MINT, text: INK });
-    var hero = $('hero'), win = $('win'), chip = $('chip'), hook = $('hook'), tray = $('tray');
+    var hero = $('hero'), page = $('page'), btn = $('btn'), view = $('view'), code = $('code'), mini = $('mini'), tok = $('tok'), btn2 = $('btn2'), tray = $('tray'), badge = $('badge'), hook = $('hook');
+    // the light lives in the ground and follows the hero of each set (Ref 42 L16): an invisible marker moves to the hero's centre
+    var HC = [[0, 270, 583], [A.bec1, 270, 496], [A.bec2, 270, 555], [A.bec3, 270, 483], [A.morph, 270, 638], [A.into, 270, 520]];
+    PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true });
-    // one light pool behind the window: coral while the viewer traps the page, crossfading to violet-mint on the fix
-    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '70,110,110' : '110,64,50', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.07 * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
+    // the coral pool while the viewer traps the page, the mint pool from the fix on
+    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '70,110,110' : '110,64,50', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.08 * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
-    PK.fx(poolW, function(t){ return { o: Math.max(viewK(t), .35 * (1 - E.inOut3(P(t, A.morph - .3, A.morph + .3)))) }; });
-    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.morph - .3, A.morph + .3)) }; });
-    [win, chip, tray].forEach(function(c){ PL.card(c); });
-    win.style.background = 'linear-gradient(180deg,#3d2552,#30193f)'; tray.style.background = 'linear-gradient(180deg,#4e3470,#36234f)'; chip.style.background = '#0b0918';
-    win.style.boxShadow = 'inset 0 1px 0 rgba(255,232,210,.35),inset 0 0 0 1px rgba(168,200,255,.14),' + win.style.boxShadow;
-    tray.style.boxShadow = 'inset 0 1px 0 rgba(255,232,210,.3),inset 0 0 0 1px rgba(168,200,255,.16),' + tray.style.boxShadow;
-    PL.type(hook, 'display', { size: 72 }); hook.style.lineHeight = '34px'; PL.type(chip, 'code', { size: 38 }); $('cp').style.color = '#cfc8f3';
-    PL.type($('h1'), 'label', { size: 44 }); PL.type($('fn'), 'label', { size: 32 }); PL.type($('sb'), 'label', { size: 26 }); PL.type($('fs'), 'label', { size: 24 }); PL.type($('tl'), 'label', { size: 34 }); PL.type($('tlA'), 'label', { size: 26 }); PL.type($('tlB'), 'label', { size: 26 });
-    [$('h1'), $('tl')].forEach(function(e){ e.style.color = INK; }); $('fn').style.color = '#2a1744'; $('sb').style.color = '#9d94c9'; $('fs').style.color = '#5b4a7a'; $('tlA').style.color = '#8f87bb'; $('tlB').style.color = '#9de9cd';
-    PL.type($('bA'), 'label', { size: 34 }); PL.type($('bB'), 'label', { size: 34 }); $('bA').style.color = '#f2efff'; $('bB').style.color = '#062a1d'; [$('bA'), $('bB')].forEach(function(b){ b.style.lineHeight = '48px'; });
-    $('hook').style.color = INK; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; }); [].forEach.call(chip.querySelectorAll('b'), function(b){ b.style.color = MINT; });
+    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.bec1 - .2, A.bec1 + .3)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))) }; });
+    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)) }; });
+    [page, code, tray, badge, mini].forEach(function(c){ PL.card(c); });
+    page.style.background = 'linear-gradient(180deg,#3d2552,#30193f)'; tray.style.background = 'linear-gradient(180deg,#4e3470,#36234f)'; badge.style.background = 'linear-gradient(180deg,#4e3470,#36234f)'; code.style.background = 'linear-gradient(180deg,#c0a2ee,#aa8bdf)';
+    mini.style.background = 'linear-gradient(180deg,#3a3242,#2b2531)';
+    [page, tray, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(255,232,210,.32),inset 0 0 0 1px rgba(168,200,255,.15),' + c.style.boxShadow; });
+    code.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(168,200,255,.2),' + code.style.boxShadow;
+    // the token's landing place = the dashed slot in the code line (measured, so the font decides it)
+    var tok2 = $('tok2') || (function(){ var n = tok.cloneNode(true); n.id = 'tok2'; code.appendChild(n); return n; })(), cs = $('cslot').getBoundingClientRect(), cr = code.getBoundingClientRect();
+    tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
+    PL.type(hook, 'display', { size: 72 }); hook.style.lineHeight = '34px';
+    PL.type($('h1'), 'label', { size: 44 }); PL.type($('sb'), 'label', { size: 26 }); PL.type($('fn'), 'label', { size: 32 }); PL.type($('fs'), 'label', { size: 24 });
+    PL.type($('tl'), 'label', { size: 34 }); PL.type($('tlA'), 'label', { size: 26 }); PL.type($('tlB'), 'label', { size: 26 }); PL.type($('ctag'), 'label', { size: 24 }); PL.type($('bmt'), 'label', { size: 32 });
+    PL.type($('cl'), 'code', { size: 42 }); PL.type(tok, 'code', { size: 42 }); PL.type(tok2, 'code', { size: 42 }); tok2.style.color = MINT; PL.type($('dl2'), 'code', { size: 32 }); PL.type($('vt'), 'label', { size: 32 });
+    PL.type($('bA'), 'label', { size: 44 }); PL.type($('bB'), 'label', { size: 44 }); [$('bA'), $('bB')].forEach(function(b){ b.style.lineHeight = '86px'; });
+    [$('h1'), $('tl'), $('bmt'), hook].forEach(function(e){ e.style.color = INK; }); $('fn').style.color = '#2a1744'; $('sb').style.color = '#9d94c9'; $('fs').style.color = '#5b4a7a'; $('tlA').style.color = '#8f87bb'; $('tlB').style.color = '#9de9cd';
+    $('bA').style.color = '#f2efff'; $('bB').style.color = '#062a1d'; $('cl').style.color = '#2a1744'; tok.style.color = MINT; $('dl2').style.color = MINT; $('ctag').style.color = '#5b4a7a'; $('vt').style.color = '#f6e9e3'; $('vt').style.lineHeight = '56px';
+    [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; });
     // captions: the sentences after the hook, the key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
@@ -1926,56 +2035,62 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .15 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 14, o: q }; }); })(spans[i], i);
     PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .5)); return { ty: 30 * (1 - k) }; });
-    var cam = PK.camera($('world'), { viewport: st });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1.05, at: 0, d: .01, fast: true, id: 'open-in' });
-    PK.cameraTo({ x: 270, y: 450 }, { z: 1, at: A.lift, d: .6, id: 'open-out' });
-    PK.cameraTo({ x: 270, y: 450 }, { z: 1.03, at: A.lift + .7, d: Math.max(.8, A.chip - .3 - (A.lift + .7)), id: 'creep', fast: true });
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1.07, at: A.chip - .1, d: .6, hold: .8, id: 'push-in' });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: A.tap2 - .35, d: .45, id: 'pull-out', fast: true });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1.04, at: A.into, d: Math.max(1, DUR - A.into), id: 'drift', fast: true });
-    PK.fx(chip, function(t){ var d = P(t, A.chip - .22, A.chip), q = d * d; return { o: E.out3(P(t, .2, .7)), ty: -12 * (1 - q) * (t > A.ct0 ? 1 : 0) + (t > A.chip ? 2.5 * Math.sin(Math.PI * P(t, A.chip, A.chip + .18)) : 0) }; });
-    PK.fx(tray, function(t){ var k = E.out3(P(t, .2, .8)); return { o: .65 + .15 * k + .2 * E.inOut3(P(t, A.fly0, A.land)), ty: 12 * (1 - k) + (t > A.land ? 3 * Math.sin(Math.PI * P(t, A.land, A.land + .25)) : 0) }; });
-    PL.idle(win, { from: 0, to: DUR }); PL.idle(chip, { from: A.chip + .5, to: DUR }); PL.rings($('hero'), { from: A.into + 1.2, to: DUR, id: 'end-halo' });
-    PK.fx(win, function(t){ return { ty: 4.8 * Math.sin(2 * Math.PI * t / 2.5), tx: 2.2 * Math.sin(2 * Math.PI * t / 3.6 + 1) }; });   // the window floats a little all the way (FLOW continuity)
-    // the bug: each tap on Download grows the viewer out of the button and it swallows the page
-    PL.arrive($('sbtn'), A.bug[0], { id: 'bug1', color: ALERT }); PL.arrive($('sbtn'), A.bug[1], { id: 'bug2', color: ALERT }); PL.arrive($('sbtn'), A.sub - .2, { id: 'cause', color: ALERT }); PL.arrive($('sbtn'), A.tap2, { id: 'fixtap', color: MINT });
-    PK.fx($('view'), function(t){ var k = viewK(t); return k > 0 ? { o: Math.min(1, k * 1.6), s: .8 + .2 * E.back(k, 1.2), origin: '80% 82%' } : { o: 0 }; });
-    PK.fx($('vx'), function(t){ var k = viewK(t); return k > .9 ? { s: 1 + .1 * Math.max(0, Math.sin(2 * Math.PI * t / .7)) } : null; });
-    A.bug.concat([A.sub - .2, A.tap2]).forEach(function(bt){ PK.fx($('sbtn'), function(t){ var p = P(t, bt - .04, bt + .3); return p > 0 && p < 1 ? { s: 1 - .09 * Math.sin(Math.PI * p) } : null; }); });
-    PK.fx($('sbrim'), function(t){ var o = 0; A.bug.concat([A.sub - .2]).forEach(function(b){ var x = P(t, b, b + .5); o = Math.max(o, x <= 0 ? 0 : x < .15 ? x / .15 : 1 - E.inOut3((x - .15) / .85)); }); return { o: o }; });
-    // the fix: the attribute types under the window, lands, and on "downloads" the button turns mint with one burst
-    PK.fx($('bB'), function(t){ var k = P(t, A.morph - .04, A.morph + .2); return { o: k < 1 ? E.inOut3(k) : 1, s: mixv(.92, 1, E.back(P(t, A.morph, A.morph + .35), 2)) }; });
-    PK.sweep($('bB'), A.morph + .12, { d: .5 });
-    if (typeof PA !== 'undefined') { PA.edgeLight($('chip'), A.chip + .05, { color: '#8cf0cb', peak: .8 }); PA.edgeLight($('tray'), A.land, { color: '#8cf0cb', peak: .8 }); }
-    PL.burst($('sbtn'), A.morph + .05, { id: 'btn-key', r: 70 });
-    // the payoff: the paper file lifts out of its slot, flies (ease-in 0.38 s, 1.5 % overshoot) into the Downloads folder, the ring fills, the tick lands
-    PK.fx($('ficon'), function(t){ return { o: t < A.fly0 ? 1 : 0 }; });
-    PK.fx($('slot'), function(t){ return { o: t < A.fly0 ? 0 : E.out3(P(t, A.fly0, A.fly0 + .3)) }; });
-    (function(){ var S0 = { x: -23, y: -179 }, C = { x: -230, y: -70 };
-      PK.fx($('file'), function(t){ if (t < A.fly0) return { o: 0 }; var q = t < A.land ? Math.pow(P(t, A.fly0, A.land), 2) : 1, m = 1 - q;
-        var x = m * m * S0.x + 2 * m * q * C.x, y = m * m * S0.y + 2 * m * q * C.y, sc = mixv(.656, 1, E.out3(P(t, A.fly0, A.land)));
-        if (t >= A.land) { var s2 = P(t, A.land, A.land + .13); y = 2.5 * Math.sin(Math.PI * s2) + 8 * E.inOut3(P(t, A.land + .15, A.land + .6)); }
-        return { o: 1, tx: x, ty: y, s: sc, rz: mixv(0, -8, E.out3(P(t, A.fly0, A.land))) }; }); })();
+
+    // ===== THE BEATS (scripts/kit/beats.js): the planner picks each move; the direction card's "Kit PB:" line is this list =====
+    PB.plan([
+      { kind: 'deal', at: .12, els: [btn, page], word: 'Download' },                                       // set 1 arrives: the button, then the invoice card
+      { kind: 'become', at: A.bec1, from: btn, to: view, inner: [$('vbar'), $('vpg')], select: .55, damping: 22, word: 'open' },   // the tap: the button becomes the PDF viewer
+      { kind: 'become', at: A.bec2, from: view, to: code, inner: [$('ctag'), $('cl')], select: .4, word: 'link' },    // set 2: the viewer becomes the link's code
+      { kind: 'deal', at: A.sub, els: [mini], from: { x: -200, y: 300 }, word: 'opens' },                // a small viewer is dealt out of the link: it opens a viewer
+      { kind: 'deal', at: A.ct0, els: [tok], from: { x: 0, y: -110 }, word: 'Add' },                       // set 3: the attribute arrives above its slot
+      { kind: 'travel', land: A.chip, el: tok2, from: tok, slot: $('cslot'), reward: 'pop', word: 'link' },   // and travels into the slot
+      { kind: 'become', at: A.bec3, from: code, to: btn2, inner: [$('dl2')], select: .35, word: 'Now' },    // set 4: the fixed code becomes the fixed button
+      { kind: 'deal', at: A.trayIn, els: [tray], from: { x: 0, y: 220 }, word: 'browser' },               // the Downloads tray arrives with its empty promise
+      { kind: 'travel', land: A.land, el: $('file'), from: (function(){ var r = btn2.getBoundingClientRect(); return { x: r.left + 40, y: r.top + r.height / 2 }; })(), slot: $('fold'), reward: 'burst', d: .38, word: 'downloads' },   // the tap: the file flies into the folder
+      { kind: 'into', at: A.into, out: [btn2, tray], 'in': [badge], word: 'Save' }                          // set 5 makes room for the save card
+    ], { dur: DUR, endCard: 2.5 });
+    // the parts that leave with their set (hidden from the frame the next object covers them)
+    PK.fx(page, function(t){ return t >= A.bec1 ? { o: 0 } : null; });   // the viewer covers the frame from the change on: no double exposure
+    PK.fx(mini, function(t){ var k = P(t, A.miniOut, A.miniOut + .28); return k <= 0 ? null : k >= 1 ? { o: 0 } : { s: 1 - .8 * (k * k * k), o: 1 - (k * k * k), origin: '0% 100%' }; });   // it shrinks back into the link
+    PK.fx(tok, function(t){ return t >= A.chip - .34 ? { o: 0 } : null; });
+    PK.fx($('cslot'), function(t){ var k = P(t, A.ct0 - .2, A.ct0 + .5); return { bri: 1 + .5 * Math.sin(Math.PI * k) }; });   // the empty slot lights as "Add" is said
+    // the bug: the first tap presses the button with a coral ring; the second tap opens the viewer (the become)
+    PL.arrive(btn, A.bug[0], { id: 'bug1', color: ALERT });
+    A.bug.forEach(function(bt){ PK.fx(btn, function(t){ var p = P(t, bt - .04, bt + .26); return p > 0 && p < 1 ? { s: 1 - .07 * Math.sin(Math.PI * p) } : null; }); });
+    PK.fx($('vx'), function(t){ return t > A.bec1 + .5 && t < A.bec2 ? { s: 1 + .12 * Math.max(0, Math.sin(2 * Math.PI * t / .7)) } : null; });
+    PK.fx($('mx'), function(t){ return t > A.sub + .4 ? { s: 1 + .2 * Math.max(0, Math.sin(2 * Math.PI * t / .7)) } : null; });
+    PL.arrive(mini, A.sub + .35, { id: 'opens', color: ALERT });
+    // the fix tap on the mint button, the folder takes the file, the ring fills, the tick lands
+    PL.arrive(btn2, A.morph, { id: 'fixtap', color: MINT });
+    PK.fx(btn2, function(t){ var p = P(t, A.morph - .04, A.morph + .26); return p > 0 && p < 1 ? { s: 1 - .07 * Math.sin(Math.PI * p) } : null; });
+    PK.sweep($('bB'), A.bec3 + .6, { d: .5 });
     PK.fx($('tlA'), function(t){ return { o: 1 - E.inOut3(P(t, A.ring1 - .1, A.ring1 + .15)) }; });
     PK.fx($('tlB'), function(t){ var k = E.out3(P(t, A.ring1 - .05, A.ring1 + .3)); return { o: k, ty: 6 * (1 - k) }; });
     PK.fx($('tick'), function(t){ var k = P(t, A.ring1, A.ring1 + .25); return { o: E.out3(k), s: mixv(.6, 1, E.back(k, 2)), rz: 40 }; });
-    PL.burst($('ring'), A.ring1 + .02, { id: 'ring-done', r: 44 });
-    // sound: soft cues on the motion events (the mixer caps each hit 6 dB over the bed)
-    KM.cue({ t: 0, k: 'whoosh', d: .5, g: .097, p: -.3 });
-    A.bug.forEach(function(b){ KM.cue({ t: b, k: 'blip', g: .062, p: -2 }); KM.cue({ t: b + .1, k: 'swish', d: .28, g: .07, p: -1 }); });
-    KM.cue({ t: A.sub - .2, k: 'blip', g: .062, p: -2 }); KM.cue({ t: A.sub - .1, k: 'swish', d: .3, g: .08, p: -1 });
-    for (var cc = 0; cc < 14; cc++) KM.cue({ t: A.ct0 + cc * (A.ct1 - A.ct0) / 14, k: 'tick', g: .035, p: cc % 6 }); KM.cue({ t: A.chip, k: 'pop', g: .106, p: 2 });
-    KM.cue({ t: A.morph + .05, k: 'hit', g: .097, p: 2, accent: true }); KM.cue({ t: A.tap2, k: 'pop', g: .1, p: 3 }); KM.cue({ t: A.fly0, k: 'swish', d: .36, g: .1, p: 1 }); KM.cue({ t: A.land, k: 'pop', g: .1, p: 4 });
+    PL.arrive($('ring'), A.ring1 + .02, { id: 'ring-done', color: MINT });
+    if (typeof PA !== 'undefined') { PA.edgeLight(code, A.chip + .05, { color: '#8cf0cb', peak: .8 }); PA.edgeLight(tray, A.land, { color: '#8cf0cb', peak: .8 }); }
+    // rests stay alive: every card floats a little in its own set; the camera drifts and pushes in on the slot
+    [[page, 0, A.bec1], [code, A.bec2 + .7, A.bec3], [tray, A.trayIn + .5, A.into], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
+    // every set floats a little the whole time it is on screen (FLOW continuity; the old window float, per set)
+    [page, view, code, mini, btn2, tray, badge].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 4.4 * Math.sin(2 * Math.PI * t / 2.5 + i), tx: 2 * Math.sin(2 * Math.PI * t / 3.6 + 1 + i) }; }); });
+    PL.rings(badge, { from: A.into + 1.2, to: DUR, id: 'end-halo' });
+    PK.camera($('world'), { viewport: st });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1.04, at: 0, d: .01, fast: true, id: 'open-in' });
+    PK.cameraTo({ x: 270, y: 460 }, { z: 1, at: .2, d: Math.max(.8, A.ct0 - .4 - .2), id: 'creep-out', fast: true });
+    PK.cameraTo({ x: 270, y: 540 }, { z: 1.06, at: A.ct0 - .3, d: .6, hold: Math.max(.2, A.chip + .3 - (A.ct0 + .3)), id: 'push-in' });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: A.bec3 - .3, d: .5, id: 'pull-out', fast: true });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1.04, at: A.bec3 + .3, d: Math.max(1, DUR - A.bec3 - .3), id: 'drift', fast: true });
+    // sound: a pitched cue on every arrival and landing from the planner (PB.cues), the one accent on the fix landing, one resolve on the save card
+    var step = 0; PB.cues().forEach(function(c){ if (c.kind === 'deal') KM.cue({ t: c.t - .06, k: 'pop', g: .085, p: 1 + (step++ % 4) }); else if (c.kind === 'become') KM.cue({ t: c.t - .06, k: 'blip', g: .075, p: c.t < A.bec3 ? -2 : 3 }); });
+    KM.cue({ t: A.bug[0] - .02, k: 'blip', g: .062, p: -2 });
+    KM.cue({ t: A.chip - .06, k: 'hit', g: .095, p: 2 }); KM.cue({ t: A.morph - .02, k: 'pop', g: .1, p: 3 }); KM.cue({ t: A.land - .06, k: 'hit', g: .097, p: 4, accent: true });
     for (var rc = 0; rc < 4; rc++) KM.cue({ t: A.ring0 + rc * (A.ring1 - A.ring0) / 4, k: 'tick', g: .04, p: 2 + rc }); KM.cue({ t: A.ring1, k: 'blip', g: .07, p: 5 });
-    KM.cue({ t: A.into + .2, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
-    [[3.0, 'row'], [5.3, 'h1'], [A.into + .9, 'row'], [A.into + 1.9, 'tl']].forEach(function(x){ if (x[0] < DUR - 2) { PK.sweep($(x[1]), x[0], { d: .7 }); KM.cue({ t: x[0], k: 'blip', g: .04, p: 2 }); } });
-    PK.sweep($('bB'), DUR - 1.7, { d: .8 }); PK.sweep($('tray'), DUR - 1.0, { d: .8 });
-    KM.cue({ t: DUR - 1.7, k: 'blip', g: .06, p: 3 }); KM.cue({ t: DUR - 1.0, k: 'blip', g: .06, p: 5 });
-    ['stack', 'world', 'hook', 'endcap', 'win', 'bar', 'pg', 'chart', 'row', 'slot', 'ficon', 'sbtn', 'bA', 'bB', 'sbrim', 'view', 'vbar', 'vx', 'vpg', 'chip', 'tray', 'fold', 'file', 'tlA', 'tlB', 'ring', 'tick', 'h1', 'tl'].forEach(function(id){ KM.mark($(id), 'tree', 'the cues on the taps, the viewer, the chip typing, the flip, the flight, the landing and the ring cover it'); });
+    KM.cue({ t: A.into + .25, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
+    ['stack', 'world', 'hook', 'endcap', 'page', 'row', 'ficon', 'btn', 'bA', 'view', 'vbar', 'vx', 'vpg', 'code', 'cl', 'cslot', 'tok', 'tok2', 'mini', 'btn2', 'bB', 'dl2', 'tray', 'fold', 'file', 'tlA', 'tlB', 'ring', 'tick', 'badge', 'h1', 'tl'].forEach(function(id){ KM.mark($(id), 'tree', 'the planner cues (deals, becomes, travels), the taps, the landing and the ring cover it'); });
     window.HOLDS = [[DUR - 2.7, DUR]];
-    window.CALM = { dur: DUR, beats: [[0, A.ct0 - .3, 'the link opens a viewer'], [A.ct0 - .3, A.morph + .8, 'one attribute'], [A.morph + .8, DUR, 'the file downloads']],
+    window.CALM = { dur: DUR, beats: [[0, A.bec2, 'the button opens a viewer'], [A.bec2, A.bec3, 'the link and one attribute'], [A.bec3, DUR, 'the file downloads']],
       steps: [[0, 6.6], [6.6, DUR]],
-      moves: [[A.sub - .2, A.sub + .3, 'viewer swallows the page'], [A.ct0, A.ring1 + .3, 'attribute types and lands, flip, tap, flight, ring (one run, counted as one move)']] };
+      moves: [[A.bec1 - .3, A.bec1 + .6, 'the button becomes the viewer'], [A.ct0, A.chip + .4, 'the attribute arrives and lands'], [A.morph - .1, A.ring1 + .3, 'tap, flight, ring (one run, counted as one move)']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
