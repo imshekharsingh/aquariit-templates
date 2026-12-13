@@ -1,0 +1,9 @@
+# Grade ledger (client, 13 Dec 2026: "grade them ... add the grade in the app so it can be checked even if the reel is posted, so we know we are actually making progress")
+
+One row per graded draft, newest last. Studio grade = the independent critic's COMPOSITION + MOTION + CLARITY (each /10, so /30) on that draft, plus the builder's gut /10 against the lazy-v3 anchor (8/10). The same grade is posted to the app under the draft's video (`gh workflow` R2 -> action grade, which runs scripts/draft-grade.mjs). Each new reel aims to beat the channel's last row; a lower score needs its reason in the review file.
+
+| date | reel | draft | studio /30 (C+M+Cl) | gut | note |
+|---|---|---|---|---|---|
+| 2026-12-13 | showreel-74-download | #6 | 19 (6+6+7) | 7/10 | critic round 4 on v3.5 |
+| 2026-12-13 | showreel-74-download | #7 | 19 (6+6+7) | 7/10 | critic round 5 on v4: cast added, text fit; end hold cheap |
+| 2026-12-13 | showreel-74-download | #8 | 20 (7+6+7) | 7/10 | critic confirm: READY; client Good 13:41 IST. Weakest: one thing acting at a time on a phone, quiet end hold |
