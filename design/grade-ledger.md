@@ -7,6 +7,6 @@ One row per graded draft, newest last. Cost (client, 13 Dec 13:57 IST: "the over
 | 2026-12-13 | showreel-74-download | #6 | 19 (6+6+7) | 7/10 | see #8 | critic round 4 on v3.5 |
 | 2026-12-13 | showreel-74-download | #7 | 19 (6+6+7) | 7/10 | see #8 | critic round 5 on v4: cast added, text fit; end hold cheap |
 | 2026-12-13 | showreel-74-download | #8 | 20 (7+6+7) | 7/10 | ~$100-125 all in: reel ~$35-45, kit and workflow ~$65-80 (beat planner, world, cast, styles, checks); Actions ~85 min | critic confirm: READY; client Good 13:41 IST. Weakest: one thing acting at a time on a phone, quiet end hold |
-
 | 2026-12-13 | showreel-75-reducemotion | #4 | 22 (7+7+8) | 7/10 | ~$24-30 reel only (kit reused, $0 kit); Actions ~55 min (4 drafts in the app + 3 failed builds) | critic READY on #4; beats 74 by 2. Cost over the ~$15 target: 3 spacing fixes found one draft at a time; next reel measures card gaps at the overshoot and SPREAD in preflight before the first draft |
+
 Target from 75 on: reel work under ~$15 per reel with the grade at or above the channel's last row (the kit is now in place; new kit work is booked separately).

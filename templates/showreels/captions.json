@@ -5957,7 +5957,7 @@
  },
  "showreel-75-reducemotion": {
   "channel": "web",
-  "postOn": "2026-12-17",
+  "postOn": "2026-12-14",
   "postAt": "14:00",
   "hidden": true,
   "caption": "Why do pages make people dizzy? 🌀 Some people turn on Reduce Motion in their phone settings because big moving animations make them feel sick. Your page can't see that setting unless you ask.\n\nThe fix is one media query: @media (prefers-reduced-motion: reduce). Inside it, swap the swing and zoom for a gentle fade (or no animation at all).\n\nMDN: prefers-reduced-motion detects if a user has enabled a setting on their device to minimize non-essential motion. On iPhone it's Settings > Accessibility > Motion; Android calls it Remove animations.\n\nSave this for your next landing page.",
