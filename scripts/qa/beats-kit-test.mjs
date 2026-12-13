@@ -28,21 +28,21 @@ PK.publish(); window.seek = function(t){ PK.apply(t); }; window.seek(0); documen
   writeFileSync(join(dir, name + '.json'), JSON.stringify({ name, seek: f, dur: 14 })); return join(dir, name + '.json'); };
 const good = page('good', `PB.plan([
   { kind: 'deal', at: .3, els: [$('tA'), $('tB'), $('tC')] },
-  { kind: 'become', at: 3, from: $('tB'), to: $('win'), inner: [$('wbar')] },
+  { kind: 'become', at: 3, from: $('tB'), to: $('win'), inner: [$('wbar')], leave: [$('tA'), $('tC')] },
   { kind: 'deal', at: 4.2, els: [$('slot')] },
   { kind: 'travel', at: 6, el: $('file'), from: $('win'), slot: $('slot'), reward: 'burst' },
   { kind: 'into', at: 9, out: [$('win'), $('slot'), $('file')], 'in': [$('end')] }
-], { dur: DUR });
-PK.fx($('tA'), function(t){ return t >= 2.9 ? { o: 0 } : null; }); PK.fx($('tC'), function(t){ return t >= 2.9 ? { o: 0 } : null; });`);
+], { dur: DUR });`);
 const bad = page('bad', `PK.fx($('win'), function(t){ var k = Math.min(1, Math.max(0, (t - 2) / .5)); return { o: k }; });   // fades in in place over the tiles
 PK.fx($('file'), function(t){ var k = Math.min(1, Math.max(0, (t - 6) / .4)); return { tx: -180 * k - 200 * Math.sin(Math.PI * k), ty: -300 * k }; });   // leaves the frame on the way, lands with nothing
-PK.fx($('end'), function(){ return { o: 0 }; });
+PK.fx($('end'), function(){ return { o: 0 }; }); PK.fx($('win'), function(t){ return t >= 9 ? { o: 0 } : null; });   // blinks out
 PB.plan([{ kind: 'travel', at: 11, el: $('end'), from: $('slot'), reward: 'none' }], { dur: DUR });   // #end stays hidden: only the plan rule is tested here`);
 const run = (cfg) => { const k = spawnSync('node', [new URL('./motion-grammar.mjs', import.meta.url).pathname, cfg, '--out', cfg + '.motion.json'], { encoding: 'utf8', env: { ...process.env, PW_FROM: new URL('../../node_modules/', import.meta.url).pathname } });
   return { line: (k.stdout || '') + (k.stderr || ''), m: (() => { try { return JSON.parse(readFileSync(cfg + '.motion.json', 'utf8')).motion; } catch { return null; } })() }; };
 const g = run(good), x = run(bad);
 ok(g.m && /OWNERCHECK MOTION PASS/.test(g.line), 'planned scene: MOTION PASS', g.line.slice(0, 400));
-ok(x.m && x.m.findings.M1.length > 0, 'old-way scene: M1 ghost / in-place fade flagged', x.m && x.m.findings);
+ok(x.m && x.m.findings.M1.some((f) => /fades in in place/.test(f)), 'old-way scene: M1 in-place fade flagged', x.m && x.m.findings);
+ok(x.m && x.m.findings.M1.some((f) => /win vanishes/.test(f)), 'old-way scene: M1 a tile that blinks out is flagged', x.m && x.m.findings);
 ok(x.m && x.m.findings.M2.length > 0, 'old-way scene: M2 flight outside the frame flagged', x.m && x.m.findings);
 ok(x.m && x.m.findings.M3.length > 0, 'old-way scene: M3 landing with no reward flagged', x.m && x.m.findings);
 ok(x.m && x.m.findings.M4.length > 0, 'old-way scene: M4 everything at 0 s flagged', x.m && x.m.findings);

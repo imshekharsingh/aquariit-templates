@@ -168,6 +168,11 @@ PL.burst, PL.into, SC.deal) were all in the scene; the judgement of WHEN to use 
   space, 33-133 ms apart, a ring on each), `become` (a breath on the old object 0.3-0.6 s before, then the new one starts on the old box, solid, springs
   into its own; its parts arrive inside it), `travel` (visible arc inside the frame, then a burst or a ring, the slot presses), `into` (the old set makes
   room as the next arrives), `hold` (planned calm). Starter scenes load it (`/*beats:begin*/`) and call `PB.install()`.
+- Clean journey (client, 13 Dec on draft #3: "a cleaner journey of the elements as they come to screen and go away"): deals run in reading order with a short
+  80 px rise and a 0.12 s fade-in (no part crosses the next one's place); a become holds the old box until the new object is solid (0.15 s), then springs, and its
+  parts arrive at once (no empty box); the old set's other objects LEAVE with it (`leave: [...]`: up 24 px and out in 0.28 s), never blink out; an into lets the old
+  set finish leaving before the new one arrives; no ring on a become (the change is the reward). Kit bug fixed the same day: SC.deal replayed its flight in the
+  settle phase (a jump back mid-landing, the FLICKER warning on draft #3). MOTION M1 now also flags a big object that vanishes on one frame with nothing covering it.
 - Plan rules (PB.problems, merged into window.PK_PROBLEMS): the first change by 1.0 s; a form change (become or into) at least once per 9 s; a reward on
   every travel; no more than 3 beats in any 2 s; one arrival per 6 s at least. `PB.cues()` gives the landing times for the sound designer (cue 0.06 s before).
 - Draft check MOTION (scripts/qa/motion-grammar.mjs; reads the DOM of ANY scene, planned or not): M1 see-through crossfade or in-place fade of a big

@@ -3910,5 +3910,10 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Kit fixes: beats.js header held its own markers (a second kit-inline broke a scene); become hand-over 0.15 s (OQA POP), inner parts at 30 %; travel reward 'pop'. motion-grammar: double exposure needs a solid object that stays through the fade; nested flights count once; reward window -0.25 s. Draft #2 still flags on all five.
 - Next: draft #3 (draft.yml), then the client's Good / Not yet.
 
+## 13 Dec 2026 - clean journey: kit and 74-download v3.1 (project thread)
+- Client on draft #3: "Looks good but ... more cleaner journey of the elements as they come to screen and go away", then "Continue working on draft check".
+- Frame-by-frame strips of every entrance and exit found: SC.deal replayed its flight while settling (jump back; draft FLICKER), the card dealt over the button, the become showed an empty dim box and a bullseye ring, the invoice card blinked out, the save card rose through the leaving tray, two caption pills overlapped at the end, the finish rim sat on the invisible hero marker (a dark square), the full-strength ground centre read as a bullseye.
+- Fixed in scripts/kit/shotcraft.js (deal settle), scripts/kit/beats.js (reading order, fade-in, solid hand-over, leave, into order, no become ring), scripts/qa/motion-grammar.mjs (M1 vanish; hand-over and settling parts not counted), design/gold.md; scene: leave [page], rim #btn2, ground peak .35, end pill clears the caption pill. PREFLIGHT-ALL PASS 6dafe3f8, MOTION PASS. Cost ledger: /mnt/project-files/download-reel/cost-ledger.md (client asked to track usage).
+
 ## 13 Dec 2026 - 74-download draft #3 in the app (project thread)
 - Draft run 49067506846: DRAFT: PASS c88ac324 (24 pass, 0 fail, 4 warn), MOTION PASS, pack T9-T13 meet. Review DRAFT #3, label ledger rows (#2 DISAGREE on motion, #3 waiting), open-items 51.
