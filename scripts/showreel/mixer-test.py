@@ -2,7 +2,8 @@
 """Calm-mix test (owner, 29 Nov 2026): a synthetic reel (one 300-3400 Hz voice band, three tick cues at known times, a crowd of cues in one
 beat) goes through scripts/showreel/sound.py. Checks: (1) each effect's audible onset is within 10 ms of (cue time - 20 ms); (2) effects sit
 UNDER the voice (median 8-24 dB under its speech peak) and a per-reel fx_db moves them; (3) a beat of 6 cues in 0.2 s becomes one sound and
-no second holds over 3 sounds; (4) the gate fails 5 onsets in 1 s and a too-loud level, and passes the calm mix. Runs in about 10 s.
+no second holds over 3 sounds; (4) the gate fails 5 onsets in 1 s and a too-loud level, and passes the calm mix; (6) kit sound: a room tone
+fills the gaps, an effect on a key word is ducked deeper, the moment count is printed. Runs in about 10 s.
   python3 scripts/showreel/mixer-test.py"""
 import json, os, subprocess, sys, tempfile, wave
 try:
@@ -95,6 +96,33 @@ with tempfile.TemporaryDirectory() as tmp:
     check(6.5 < max(lv_a[:2]) <= ceiling.ACCENT_CAP_DB + .3 and lv_a[2] <= ceiling.CAP_DB + .3 and lv_a[3] <= ceiling.CAP_DB + .3 and 'extra held' in out_a,
           f'two accents may reach 8.0 dB, the third is held to 6.0 ({", ".join(f"{x:+.1f}" for x in lv_a)} dB; levels of cues 1-4)')
     check(not ceiling.enabled({'mix': {'ceiling': False}}, None) and ceiling.enabled({}, None) and not ceiling.new_reel('scripts/explainer/focus.json'), 'the ceiling is on for a bare cue file, off when the reel says so, and off for a reel started before 12 Dec (66-focus)')
+
+    # (6) kit sound (13 Dec 2026, scripts/kit/kitsound.js): a room tone fills the voice's gaps, and an effect on a key word is ducked about key_db more
+    def gap_db(y, v):   # the mix's RMS in the voice's silent blocks, against the voice's speech peak
+        blk = int(.01 * SR); m = np.abs(y).max(0); nb = min(len(m), len(v)) // blk
+        vb = np.abs(v[:nb * blk]).reshape(nb, blk).max(1); yb = np.sqrt(np.mean(y[:, :nb * blk].reshape(2, nb, blk) ** 2, axis=(0, 2)))
+        quiet = vb < .01 * vb.max(); return 20 * np.log10(max(float(np.median(yb[quiet])), 1e-9) / detail.speech_peaks(v[None])[2])
+    def run_mix(cs, mix, silent=False):
+        nar = os.path.join(tmp, 'v6.wav'); vv = (voice_band(6.0) * 32767 * (0 if silent else 1)).astype('<i2')
+        with wave.open(nar, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(vv.tobytes())
+        cp, op = os.path.join(tmp, 'c6.json'), os.path.join(tmp, 'o6.wav'); json.dump({'dur': 6.0, 'cues': cs, 'mix': mix}, open(cp, 'w'))
+        env = dict(os.environ); env.pop('SFX_SAMPLES', None)
+        rr = subprocess.run([sys.executable, os.path.join(HERE, 'sound.py'), cp, op, nar], capture_output=True, text=True, env=env)
+        with wave.open(op) as w: yy = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, 2).T / 32767
+        return rr, yy, vv / 32767
+    _, y0, v0 = run_mix([], {'duck': 8})
+    r6, y6, v6 = run_mix([], {'duck': 8, 'tone': -38})
+    g0, g6 = gap_db(y0, v0), gap_db(y6, v6)
+    check(g0 < -70 and -52 <= g6 <= -32 and 'ROOM TONE: -38 dB' in r6.stdout, f'a room tone (mix.tone -38) fills the gaps between phrases: {g6:.1f} dB vs the speech peak (none: {g0:.1f} dB)')
+    tk = [{'k': 'tick', 't': t, 'g': 1} for t in (1.0, 2.5, 4.0)]
+    ra, ya, _ = run_mix(tk, {'duck': 8}, silent=True)   # the voice muted, so only the effects are measured
+    rb, yb, _ = run_mix(tk, {'duck': 8, 'keys': [2.45], 'key_db': 6}, silent=True)
+    lvl = lambda y, t: float(np.abs(y[:, int((t - .03) * SR):int((t + .12) * SR)]).max())
+    da = 20 * np.log10(lvl(yb, 2.5) / lvl(ya, 2.5)); dn = 20 * np.log10(lvl(yb, 4.0) / lvl(ya, 4.0))
+    check('KEY DUCK: 1 of 3' in rb.stdout and da < -2.5 and abs(dn) < 1.0, f'an effect on a key word is ducked deeper (key 2.45 s: {da:+.1f} dB at 2.5 s, {dn:+.1f} dB at 4.0 s off the key)')
+    cp = os.path.join(tmp, 'c7.json'); json.dump({'dur': 6.0, 'cues': tk, 'moments': {'n': 5, 'm': 6, 'added': 2, 'miss': ['nudge #a 3.00 s']}}, open(cp, 'w'))
+    r7 = subprocess.run([sys.executable, os.path.join(HERE, 'sound.py'), cp, os.path.join(tmp, 'o7.wav')], capture_output=True, text=True)
+    check('SOUND MOMENTS: 5 of 6 on-screen moments carry a sound (83%)' in r7.stdout, 'the kit\'s moment count is printed for the draft report')
 
 # (4) the gate
 vox = voice_band(6.0)[None]

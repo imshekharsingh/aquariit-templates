@@ -19,6 +19,12 @@
 #   r (0-1) sends it to a short room reverb (a tail on transitions). A cue without them sounds as before.
 # Optional "mix" block: { duck: dB the bed drops under the voice (sidechain-style, attack/release in s), room: room length in s }.
 #   Without "mix" the bed ducks the old way, so earlier reels render the same.
+# Kit sound (13 Dec 2026, scripts/kit/kitsound.js; client: "sounds as things happen on the screen without breaking the audio apart"). Optional, only when set:
+#   mix.tone: dB (e.g. -38): a soft room tone (warm noise, 70 Hz-1.6 kHz, slow breath) at that RMS under the voice's speech peak, half-ducked under the voice,
+#     so a gap between phrases never drops to digital silence. Prints "ROOM TONE: ...".
+#   mix.keys: [t, ...] key-word times, mix.key_db (default 6): every effect stem that starts from 0.15 s before to 0.40 s after a key word is ducked key_db more.
+#     Prints "KEY DUCK: ...".
+#   moments: { n, m, added, miss } from the kit: prints "SOUND MOMENTS: n of m on-screen moments carry a sound" (the draft report shows it).
 # The element-detail bus (8 Nov 2026, scripts/showreel/detail.py): tick, blip, snap, touch, tap, click, pop and rustle cues get their own
 #   level against the voice (peaks 10-16 dB under its speech peak), a 250 Hz high-pass and a transient lift, no voice duck; cues closer
 #   than 60 ms merge. Prints "SOUND DETAIL: n of m element cues audible ..." and fails under 80% (design/mandatory.md item 8).
@@ -310,6 +316,27 @@ def soft_bed(n, bar, origin, chords):
     return pan(z, 0) * .95
 
 
+def room_tone(n, seed=91):
+    """A soft room tone, RMS 1: seeded noise shaped warm (high-pass 70 Hz, a gentle 1/f tilt, low-pass 1.6 kHz), a slow breath, slightly wide."""
+    r = np.random.default_rng(seed); x = r.standard_normal((2, n)); x[1] = .7 * x[0] + .3 * x[1]
+    L = 1 << int(np.ceil(np.log2(n + 1))); fr = np.fft.rfftfreq(L, 1 / SR)
+    h = 1 / np.sqrt(1 + (70 / np.maximum(fr, 1e-3)) ** 4) / np.sqrt(1 + (fr / 1600) ** 4) / np.sqrt(np.maximum(fr, 20) / 200)
+    y = np.fft.irfft(np.fft.rfft(x, L) * h, L)[:, :n]
+    tt = np.arange(n) / SR; y *= 1 + .12 * np.sin(2 * np.pi * .09 * tt) + .06 * np.sin(2 * np.pi * .23 * tt + 1.1)
+    return y / (np.sqrt(np.mean(y ** 2)) + 1e-12)
+
+
+def key_duck(stems, keys, db=6.0, before=.15, after=.40):
+    """Ducks every effect stem whose start falls in a key word's window by db (stems change in place). Returns how many were ducked."""
+    f, n = 10 ** (-float(db) / 20), 0
+    for st in stems:
+        t = float(st['t'])
+        if any(k - before <= t <= k + after for k in keys):
+            st['s'] = st['s'] * f; n += 1
+            if st['peak'] is not None: st['peak'] *= f
+    return n
+
+
 def reverb(x, sec=1.4, mix=.18):
     n = int(sec * SR); ir = rng.standard_normal((2, n)) * env_exp(n, sec / 5); ir[:, :int(.012 * SR)] = 0
     L = 1 << int(np.ceil(np.log2(x.shape[1] + n)))
@@ -372,13 +399,22 @@ def main(cues_path, out_path, narration=None):
         s = _detail(s, k, g, t)
         stems.append({'bus': bus, 's': s, 't': t, 'c': c, 'peak': hits[-1][1] if k in detail.KINDS else None})
     det0 = det; vox = vox[:, :n]
+    M = C.get('mix')
+    keys = [float(k) for k in ((M or {}).get('keys') or [])]
+    if keys and not LEGACY:
+        kd = float((M or {}).get('key_db', 6)); nd = key_duck(stems, keys, kd)
+        print(f'KEY DUCK: {nd} of {len(stems)} effects start on one of {len(keys)} key words, ducked {kd:.0f} dB more')
     B = C.get('bed')
     b = bed(dur, B['bpm'], B['origin'], B['chords'], B.get('soft', False)) if B else np.zeros((2, n))
     if B and B.get('lift') is not None:   # the bed lifts into the payoff (Turns Out quality bar, point 7): +5 dB over 1.5 s from 'lift'
         k = np.clip((np.arange(n) / SR - float(B['lift'])) / 1.5, 0, 1); b = b * (1 + .78 * k * k * (3 - 2 * k))
     for d0, d1, db in (B or {}).get('dips') or []:   # a dip (7 Dec 2026, premium-standard Sound): the bed drops db from d0 to d1 with 60 ms ramps, the near silence before a reveal
         tt = np.arange(n) / SR; k = np.clip(np.minimum((tt - float(d0)) / .06, (float(d1) - tt) / .06), 0, 1); b = b * (1 - (1 - 10 ** (-float(db) / 20)) * k)
-    M = C.get('mix')
+    tone = None
+    if M and M.get('tone') is not None:   # kit sound: the room tone under everything, half-ducked under the voice
+        ref = detail.speech_peaks(vox)[2] or .9
+        tone = room_tone(n) * ref * 10 ** (float(M['tone']) / 20)
+        print(f"ROOM TONE: {float(M['tone']):.0f} dB under the voice's speech peak (RMS), half-ducked under the voice")
     if M:   # sample 2: sidechain-style ducking (attack / release) instead of the smoothed level below
         duck = sidechain(vox, n, M.get('duck', 9), M.get('attack', .02), M.get('release', .3))
     else:
@@ -391,6 +427,7 @@ def main(cues_path, out_path, narration=None):
         sfx_, det_, wet_ = sfx_[:, :n], det_[:, :n], wet_[:, :n]
         mix = B.get('gain', .5) * b * duck + .75 * reverb(sfx_) + 1.0 * vox if B else .75 * reverb(sfx_) + 1.0 * vox
         mix = mix + det_   # the detail bus: its own level against the voice, no voice duck
+        if tone is not None: mix = mix + tone * np.sqrt(duck)   # half the bed's duck (in dB) under the voice
         if np.abs(wet_).max() > 0: mix = mix + .45 * room(wet_, (M or {}).get('room', .55))   # the room tail on transitions (cues with r)
         return np.tanh(1.3 * mix) * .8
     scale = [1.0] * len(stems)
@@ -400,6 +437,10 @@ def main(cues_path, out_path, narration=None):
     hits = [(st['t'], st['peak'] * sc) for st, sc in zip(stems, scale) if st['peak'] is not None]
     line, ok = detail.gate(hits, vox, raw)
     print(line)
+    mo = C.get('moments')
+    if mo and mo.get('m'):
+        pct = round(100 * mo['n'] / mo['m'])
+        print(f"SOUND MOMENTS: {mo['n']} of {mo['m']} on-screen moments carry a sound ({pct}%), {mo.get('added', 0)} kit cues added" + (f"; silent: {', '.join(mo['miss'])}" if mo.get('miss') else ''))
     samples.report()
     mix = assemble(scale)
     fade = int(.004 * SR); mix[:, :fade] *= np.linspace(0, 1, fade); mix[:, -fade:] *= np.linspace(1, 0, fade)
