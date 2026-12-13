@@ -3946,3 +3946,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 ## 13 Dec 2026 - quick web reels taken out of the app (owner chat, client request)
 - Client: "take out quick reels from the app". captions.json: 71-buttontype and 73-required set hidden true (72-readonly was already hidden). Nothing deleted: reels, MP4s and review files stay; to bring one back set "hidden": false. 71 had not been posted. Web has no reel on Sun 13, Mon 14 or Tue 15 until the client decides (open-items 46).
 - Nothing touched: scripts, kit, gates, any other reel. npm run check: all parts pass up to html-validate, which is missing in this container (same on a clean main).
+
+## 13 Dec 2026 - 74 finalized, reel 75 (reduce motion) built to draft #4 (project thread)
+- 74-download: render passed (run 49087382630), unhidden for 13 Dec 18:00 IST; grade 20/30 with cost posted in the app via the new r2.yml action `grade` (sessions cannot reach the site). Grade and cost per reel: design/grade-ledger.md.
+- 75-reducemotion (bouncy style, "Reduce Motion: On" chip as second actor): critic rounds 21 -> 22/30 (above 74). Drafts #1-#3 PASS in the app; #4 fixes the toggle overshoot touching the page card. Lessons in design/gold.md "Reel 75 lessons". Next: client Good, render, post 14 Dec 14:00 IST.
