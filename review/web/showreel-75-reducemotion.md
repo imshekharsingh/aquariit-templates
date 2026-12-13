@@ -157,3 +157,4 @@ PREFLIGHT-ALL: PASS 5d1d2278 (showreel-75-reducemotion, 46 s)
 
 ## RENDER #1 (13 Dec 2026, run 49103196679): FAILED Output QA BULK
 OQA BULK: FAIL solid near-white shapes over 150 px for 0.5 s+: 0.0-7.5 s, 11.5-14.0 s (largest 347 px at 7.0 s). The draft-size check passed (none); the render reads the pastel tiles, code card and switch knobs whiter. Fix (builder): tiles, code card x0.86 (code card x0.8), knob #b9ccd4 -> #98aab2, tile image circle .3 -> .18 white; local near-white core at S<0.3 dropped 14748 -> 578 px. Next: draft #5, client Good, render #2.
+CURRENT DRAFT: #5 (13 Dec 2026, run 49106974550, PASS 5d1d2278, in the app): colour-only change from #4 (BULK fix), same motion and story.
