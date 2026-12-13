@@ -88,3 +88,8 @@ PREFLIGHT-ALL: PASS 27540dd9 (showreel-76-snapstop, 45 s)
 
 ## DRAFT #2 (builder)
 Draft #2 run 49127292862 FAILED 61e35e85: PACE one pause 1.28 s (pauses 1.16, 1.22, 1.28, 1.12; at most one over 1.2 s) and HARMONY H6 hero separation (L gap 0.10, need 0.15: the dark code card and save card sat on the ground's value). BULK, POP and CALM (2.9 / 3.7 %) now pass. Fixes for draft #3: voice.at 0.2 / 3.1 / 6.9 / 10.15 / 13.6 (each pause about 1.1-1.2 s); code card and save card on a lighter berry (#733563 -> #622a54, code text ~7:1, comment ~5:1); local H6 L gap 0.185 / OKLab 0.204 (harmony.measure on the scene's frames). Local PREFLIGHT-ALL PASS 27540dd9.
+
+## DRAFT #3 (builder) = draft #1 in the app
+DRAFT: PASS 27540dd9 (run 49128446040): PACE, LOUD -14.0, HARMONY (H6 0.20), SPREAD 7 %, CALM 3.3 / 4.3 % pass; WARN FLICKER, N4, N5, LOOKKIT, MOTION. In the app as draft #1, grade posted (20/30, gut 7/10, status waiting).
+CURRENT DRAFT: #1 in the app (13 Dec 2026, run 49128446040, PASS 27540dd9). Waiting for the client's Good / Not yet.
+BEFORE THE RENDER (after Good): render-size preflight (coordinator note 13 Dec 21:02 IST) reads SPREAD 10.2 % at render size and #page2 / #tog2 within 4.6 css px at 13.10 s (target 8+): move #page2 up ~10 px and fill y 59-82 % around 7-10.5 s, then review-gate, render on main, item 13, unhide for Tue 15 Dec 14:00 IST.

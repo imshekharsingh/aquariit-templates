@@ -3971,3 +3971,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - Daily reference study: design/ref-study.md (one new reference per run, ~$5 cap, cheap exit when none), design/references.md "Daily reference study" with RS ids (seeded RS-42-1..5 from the Ref 42 motion read), direction card `Ref patterns:` line (starter template, report-only KIT BLOCK warning, kit-block-test), critic question 52 reads it. Project scheduled task "Reference study" daily 18:47 IST; open-items row 54 (review Sun 27 Dec). Web auto-build prompt points at both.
 ## 13 Dec 2026 - 76-snapstop draft #3 (Web reel auto-build run, project thread)
 - Draft #2 (run 49127292862) failed PACE (one pause 1.28 s) and HARMONY H6 (dark code/save cards too close to the ground's value). voice.at tightened to 6.9 / 10.15 / 13.6; code and save cards on #733563. Lesson: H6 can be read before a draft with scripts/qa/harmony.py measure() on frames.mjs frames, box = qa.subject (median L gap 0.15+).
+
+## 13 Dec 2026 - 76-snapstop draft in the app, waiting for Good (Web reel auto-build run, project thread)
+- Draft run 49128446040 PASS 27540dd9, in the app as draft #1; grade 20/30, gut 7/10, cost ~$14-17 posted (r2 grade run 49129600160); ledger row added. Render prep after Good is in the review file (SPREAD at render size, page2/tog2 gap).
