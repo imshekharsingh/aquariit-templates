@@ -6000,5 +6000,51 @@
    "source": "plan",
    "wordsPerS": 2.3
   }
+ },
+ "showreel-76-snapstop": {
+  "channel": "web",
+  "postOn": "2026-12-15",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why does one swipe skip five photos? 📸 Your carousel snaps to each photo, but a fast flick is allowed to fly past the snap points, so one swipe can jump from photo 1 to photo 7.\n\nThe fix is one line on each photo: scroll-snap-stop: always. Now the scroll container must stop at the next snap point, so every flick lands on the very next photo.\n\nMDN: scroll-snap-stop defines whether the scroll container may \"pass over\" snap positions; with always it must not. Works in Chrome 75+, Safari 15+ and Firefox 103+.\n\nSave this for your next product gallery.",
+  "aiLabel": false,
+  "about": "Why does one swipe skip five photos? A fast flick passes the snap points; scroll-snap-stop: always makes every flick stop on the next photo.",
+  "concept": "a berry-night shop carousel where one flick flies from photo 1 to 7 while a skipped counter ticks to 5; one CSS line, scroll-snap-stop: always, and each flick steps one photo",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does one swipe",
+    "skip five photos?"
+   ],
+   "t": 2.2
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontenddev",
+   "#webdesign",
+   "#ux"
+  ],
+  "keywords": [
+   "scroll-snap-stop",
+   "scroll-snap-stop always",
+   "carousel skips slides css",
+   "css scroll snap carousel",
+   "swipe one slide at a time css",
+   "product gallery carousel css",
+   "css only carousel"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop carousel that flies past photos, then steps one at a time",
+   "hookType": "question",
+   "lengthS": 18.6,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.2
+  }
  }
 }
