@@ -23,6 +23,9 @@ export const kitWarnings = (channel, name) => {
   else if (/TODO/.test(pl[1]) || !KIT_PL.some((k) => pl[1].toLowerCase().includes(k))) out.push(`${p}: "Kit PL:" names no look-kit piece (${KIT_PL.join(', ')})`);
   if (!sc) out.push(`${p}: no "Kit SC:" line (one ShotCraft recipe: ${KIT_SC.join(', ')}; or "none: <reason>")`);
   else if (/TODO/.test(sc[1]) || !(KIT_SC.some((k) => sc[1].includes(k)) || /^none:\s*\S.{9,}/i.test(sc[1]))) out.push(`${p}: "Kit SC:" names no ShotCraft recipe (${KIT_SC.join(', ')}) and gives no "none: <reason>"`);
+  // Ref patterns (client, 13 Dec 2026: "ref studies are thorough ... and followed in reels"): a card from the starter carries the line; left at TODO it is reported
+  const rp = txt.match(/^\s*Ref patterns:\s*(.*)$/m);
+  if (rp && (/TODO/.test(rp[1]) || rp[1].trim().length < 12)) out.push(`${p}: "Ref patterns:" is not filled (the studied patterns this reel uses, by id from design/references.md "Daily reference study", e.g. "RS-44-2 travel arc into slot @3.1"; or "none: <reason>")`);
   return out;
 };
 export const cardPath = (channel, name) => `review/${channel}/${name}.direction.md`;
@@ -38,6 +41,9 @@ Kit PL: TODO (name each PL piece this reel uses: ${KIT_PL.join(', ')}; for a pie
 Kit SC: TODO (at least ONE recipe that fits the story, with its time: ${KIT_SC.join(', ')}; or "none: <one-line reason>")
 Kit PB: TODO (beats "kind @ time (word)", e.g. "deal @0.3 (Download), become @3.4 (opens), into @15.2 (Save)"; world: <kinds>, <cols x rows>, quiet <bands>; design/gold.md "Beat planner")
 Kit cast: TODO (motion style from the starter's rotation, design/kit-styles.json; then per hold who acts, e.g. "style bouncy; hold 3.1-4.7: scan bar + nudge chip; hold 13-16: pop badge, emit, tap" (PB.act / PB.relay, at least 2 objects acting, MOTION M7); text fit plan: which labels sit in chips or code lines)
+
+Ref patterns (13 Dec 2026, design/references.md "Daily reference study"): the studied reference patterns this reel uses, each by id with where it lands; the critic finds each one in the draft. Patterns, never the reference's look; the grade is not measured against any reference.
+Ref patterns: TODO (e.g. "RS-44-2 travel arc into a visible slot @3.1 (download chip); RS-44-4 burst on landing @3.5"; or "none: <reason>")
 
 Pack (12 Dec 2026, design/packs/README.md; REPORT-ONLY until Mon 21 Dec 2026): ONE style pack per layer, taken completely, its targets copied into the lines above.
 Pack: TODO (e.g. "ref-42", or per layer "transitions=ref-42 sound=ref-42 light=ref-42 captions=ref-42 look=ref-42", or "none: <reason>"; check: node scripts/qa/pack-check.mjs ${channel} ${name})
