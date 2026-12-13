@@ -73,7 +73,6 @@ LOCKED: 1 of 2 hold (theme holds; "several in play in every hold" misses at 9.5-
 What keeps it from 8: the code hold and the end hold keep every act inside one card, so the frame never shows the world reacting across its width; and two text placements slip.
 CRITIC: NOT READY (must-fix 1-3: caption over the toggle 13.5-14.6 s, code card at the frame edge 9.5-11.25 s, one-object code hold; fixes go in before the one render)
 HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec): draft round 1 judged on the local preview, 21/30, better than 74; NOT READY until fixes 1-3 are in; I confirm the final on the same list. LOCKED: 1 of 2 hold.
-PREFLIGHT-ALL: PASS 71ad329f (showreel-75-reducemotion, 41 s)
 
 ## DRAFT REVIEW (critic, round 2, draft #1)
 Checked on the local scene at the draft's fingerprint (71ad329f; the CI MP4 cannot be downloaded here, the picture is deterministic; preview word times, so sound and exact word sync are not judged: the EAR and LAB lines are read from the draft report). Frames at 540x960: 4 fps over the whole reel, 12 beats at full size, 30 fps strips at 6.80-7.30, 8.55-9.05, 10.60-11.10 and 13.60-14.10 s; element boxes read from the DOM at 8.5-13.6 s; change per 0.25 s at 180x320 above the caption band. Sheets: /mnt/project-files/reel-75/round2/sheet-4fps.jpg, beats-360.jpg, strips-30fps.jpg.
@@ -142,6 +141,7 @@ HAND-OFF (Critic -> owner chat / Motion designer, 13 Dec, confirm on draft #3): 
 ## DRAFT #4 (builder)
 #page2 top 236 -> 224 (critic confirm on #3: the toggle overshoot covered the page edge by 2.9 px at 11.43-11.53 s; now about 9 px clear at the overshoot and about 20-26 px once landed).
 CURRENT DRAFT: #4 (13 Dec 2026, run 49096975382, PASS f922ac3a, in the app)
+DRAFT #4 (13 Dec 2026 16:44 IST): Good (client in the project thread: "Good and I can say better than 74")
 
 ## CONFIRM ON DRAFT #4 (critic)
 Checked on the local scene at the draft's fingerprint f922ac3a (the CI MP4 cannot be downloaded; the picture is deterministic), with the simulated words shifted to the real voice's sentence starts (0.2 / 3.2 / 7.4 / 10.9 / 14.1 s; the local overshoot lands about 0.15-0.2 s later than on the MP4, the shape is the same): DOM boxes of #page2, #tog2 and every visible element and text line above #page2 every 1/30 s over 10.6-14.8 s with opacity, frames at 2x at 11.10, 11.67 and 12.50 s. Only #page2 top changed (236 -> 224); #tog2 stays at 564, so the caption clearance from the draft #2 confirm is untouched.
@@ -153,3 +153,4 @@ FIX (0 items).
 What keeps it from 8: unchanged from the draft #2 confirm (the world reacts inside one card at a time; second actor's change under 3 % of the frame).
 CRITIC: READY (draft #4, 22/30; the render may go once the client's reaction to draft #4 is not a Not yet; sound and the last word are judged by ear on the final MP4)
 HAND-OFF (Critic -> owner chat / Gatekeeper, 13 Dec, confirm on draft #4): overshoot fix holds (minimum 8.3 px at the toggle's landing, 19-26 px at rest, #page2 clear of the chip, headline and safe top); 22/30; no fixes; READY for the one render pending the client's draft #4 reaction; LOCKED: 2 of 2 hold.
+PREFLIGHT-ALL: PASS f922ac3a (showreel-75-reducemotion, 51 s)
