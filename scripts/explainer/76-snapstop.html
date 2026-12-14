@@ -2432,7 +2432,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.COVER = 1.4;
     T = PL.use('web', { ground: '#1a0b12', accent: MINT, text: INK });
     var hero = $('hero'), page = $('page'), tog = $('tog'), code = $('code'), tok = $('tok'), page2 = $('page2'), tog2 = $('tog2'), badge = $('badge'), hook = $('hook');
-    var HC = [[0, 270, 470], [A.tog, 270, 520], [A.bec2 - .3, 270, 330], [A.bec3 - .05, 270, 500], [A.into, 270, 498]];   /* the light pools just under the hero (it also keeps the lower third from reading as empty ground: SPREAD) */   // the ground light FOLLOWS the carousel (Ref 42: the warm light lives behind the hero, wherever it goes)
+    var HC = [[0, 270, 470], [A.tog, 270, 520], [A.bec2 - .3, 270, 330], [A.bec3 - .05, 270, 500], [A.into, 270, 498], [DUR - .8, 270, 470]];   /* loop: the light goes home to frame 0's spot (critic #8) */   /* the light pools just under the hero (it also keeps the lower third from reading as empty ground: SPREAD) */   // the ground light FOLLOWS the carousel (Ref 42: the warm light lives behind the hero, wherever it goes)
     var heroY = function(t){ var y = HC[0][2]; for (var i = 1; i < HC.length; i++) y = mixv(y, HC[i][2], E.inOut3(P(t, HC[i][0], HC[i][0] + .45))); return y; };
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
@@ -2445,7 +2445,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,120,105' : '130,60,44', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + ((i ? .13 : .1) * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))), ty: heroY(t) - 460 }; });
-    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)), ty: heroY(t) - 460 }; });
+    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)) * (1 - E.inOut3(P(t, DUR - .8, DUR - .2))), ty: heroY(t) - 460 }; });
     [page, tog, code, page2, tog2, badge].forEach(function(c){ PL.card(c); });
     page.style.background = page2.style.background = 'linear-gradient(180deg,#3a1a2a,#2c1220)'; tog.style.background = tog2.style.background = 'linear-gradient(180deg,#43202f,#331725)'; badge.style.background = 'linear-gradient(180deg,#733563,#622a54)'; code.style.background = 'linear-gradient(180deg,#733563,#622a54)';
     [page, page2, tog, tog2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(255,226,214,.28),inset 0 0 0 1px rgba(255,190,210,.14),' + c.style.boxShadow; });
@@ -2482,7 +2482,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     fs.style.cssText += ';left:0;top:' + FT + 'px;width:' + FW + 'px;height:' + FH + 'px;overflow:hidden;border-radius:0;background:#12070c;z-index:3';
     var fss = $('fss') || (function(){ var n = document.createElement('div'); n.id = 'fss'; n.className = 'a'; n.style.cssText = 'left:0;top:0;width:100%;height:100%'; fs.appendChild(n);
       for (var i = 0; i < 7; i++){ var ph = document.createElement('div'); ph.className = 'fsp'; ph.style.cssText = 'position:absolute;top:0;height:100%;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,' + mixh(PHC[i % 7], '#1a0b12', .38) + ',' + mixh(PHC[(i + 3) % 7], '#1a0b12', .5) + ')';
-        ph.innerHTML = '<div style="position:absolute;right:16%;top:12%;width:22%;padding-top:22%;border-radius:50%;background:rgba(255,236,230,.16)"></div><div style="position:absolute;left:-12%;top:58%;width:124%;height:70%;border-radius:50%;background:rgba(40,12,22,.32)"></div>'
+        ph.innerHTML = '<div class="fslit" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;background:linear-gradient(160deg,' + PHC[i % 7] + ',' + PHC[(i + 3) % 7] + ')"></div><div style="position:absolute;left:312px;top:90px;width:132px;height:132px;border-radius:50%;background:rgba(255,236,230,.26)"></div><div style="position:absolute;left:-90px;top:336px;width:720px;height:420px;border-radius:50%;background:rgba(60,18,30,.22)"></div>'
           + '<b style="position:absolute;left:42px;top:60px;width:138px;height:138px;border-radius:42px;background:rgba(36,10,20,.72);color:#fbeef2;font:800 84px/138px Sora,system-ui,sans-serif;text-align:center">' + (i + 1) + '</b>'
           + '<div style="position:absolute;left:28px;right:28px;bottom:30px;height:96px;border-radius:24px;background:rgba(26,7,14,.74);color:#fbeef2;font:700 22px/1 Sora,system-ui,sans-serif"><span style="position:absolute;left:22px;top:22px">' + ['Linen tote', 'Clay mug', 'Desk lamp', 'Wool scarf', 'Oak tray', 'Glass vase', 'Canvas cap'][i] + '</span><span style="position:absolute;left:22px;top:56px;color:#e0bccd;font-weight:600;font-size:19px">$' + [48, 22, 64, 39, 31, 27, 25][i] + '</span><span style="position:absolute;right:18px;top:24px;width:118px;height:48px;border-radius:24px;background:#5a2a40;text-align:center;line-height:48px;font-size:19px">Add</span></div>'
           + (i === 3 ? '<div id="psst" style="position:absolute;left:12%;top:50%;width:76%;text-align:center;color:#fbeef2;font:700 21px/1.25 Sora,system-ui,sans-serif;white-space:nowrap"><div style="margin:0 auto 8px;width:46px;height:46px;border-radius:50%;background:#ffd36b;position:relative"><i style="position:absolute;left:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;right:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;left:15px;top:29px;width:16px;height:6px;border-radius:0 0 8px 8px;background:#3a1420"></i></div>psst, you skipped me</div>' : '');
@@ -2500,22 +2500,23 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // so its 138 px number chip lands exactly as the card's 46 px chip; the label bars are gone before it is a third of the way down. The loop is the same
     // move in reverse onto the save card's photo window.
     [].forEach.call(fss.children, function(ph, i){ ph.style.left = (i * (FW + 18)) + 'px'; ph.style.width = FW + 'px'; });
-    var bars = [].map.call(fss.children, function(ph){ return ph.children[3]; });
+    var bars = [].map.call(fss.children, function(ph){ return ph.children[4]; });
+    var lits = [].map.call(fss.children, function(ph){ return ph.children[0]; }), lit = function(k){ var v = E.inOut3(P(k, .45, .95)).toFixed(3); lits.forEach(function(l){ l.style.opacity = v; }); };   /* 76 critic #8: the full screen turns into the card's own photo (same colours, sun, hill, chip) before it lands, so the hand-over is one picture */
     var onto = function(R, k){ var sc = 1 + (R.w / FW - 1) * k, cx = FW / 2, cy = FT + FH / 2, inset = Math.max(0, (FH - R.h / (R.w / FW)) / 2) * k;
       // the clip goes back through the compositor (it owns clip-path and clears a direct write every frame: critic on #7)
       return { tx: (R.x + R.w / 2 - cx) * k, ty: (R.y + R.h / 2 - cy) * k, s: sc, clip: 'inset(' + inset.toFixed(1) + 'px 0 round ' + (26 + (16 / (R.w / FW) - 26) * k).toFixed(1) + 'px)' }; };
     fs.style.borderRadius = '0'; fs.style.transformOrigin = '50% 50%';
     PK.fx(fs, function(t){
       if (t < A.fsIn + .62) { var k = E.inOut3(P(t, A.fsIn, A.fsIn + .5)); fss.style.transform = 'translateX(' + (-pos1(t) * (FW + 18)).toFixed(1) + 'px)';
-        bars.forEach(function(b){ b.style.opacity = (1 - P(k, 0, .3)).toFixed(3); }); var m = onto(vpR(t), k); m.o = 1 - P(t, A.fsIn + .42, A.fsIn + .52); return m; }
+        bars.forEach(function(b){ b.style.opacity = (1 - P(k, 0, .3)).toFixed(3); }); lit(k); var m = onto(vpR(t), k); m.o = t < A.fsIn + .5 ? 1 : 0; return m; }   /* landed exactly on the identical card photo: cut in one frame */
       if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0 + .22, DUR - .02)), Bv = $('bvp').getBoundingClientRect(), Sv = st.getBoundingClientRect(), R2 = { x: Bv.left - Sv.left + Bv.width / 2 - 60, y: Bv.top - Sv.top + Bv.height / 2 - 50, w: 120, h: 100 };
-        fss.style.transform = 'translateX(0px)'; bars.forEach(function(b){ b.style.opacity = P(q, .7, 1).toFixed(3); }); var m2 = onto(R2, 1 - q); m2.o = P(t, A.loop0 + .12, A.loop0 + .46); return m2; }   /* after the save card is gone: nothing shows through */
+        fss.style.transform = 'translateX(0px)'; bars.forEach(function(b){ b.style.opacity = P(q, .7, 1).toFixed(3); }); lit(1 - q); var m2 = onto(R2, 1 - q); var o2 = P(t, A.loop0 + .3, A.loop0 + .62); m2.o = o2 * o2 * (3 - 2 * o2); return m2; }   /* after the save card is gone: nothing shows through */
       return { o: 0 }; });
     // the viewer's thumb flicks the whole screen (and is back where frame 0 has it on the last frame)
     var thumb = function(t){ var k = P(t, A.f1 - .05, A.f1 + .35), o = Math.sin(Math.PI * P(t, A.f1 - .2, A.f1 + .5)); return o > 0 ? { tx: mixv(400, 90, E.out3(k)), ty: 330, o: .9 * o } : null; };
     PK.fx($('fsf'), function(t){ if (t >= DUR - .3) { var w = thumb(0); w.o *= P(t, DUR - .3, DUR - .04); return w; } return thumb(t) || { o: 0 }; });
     // the loop: the save card's text and the end caption are gone before the photo is half grown; the question returns in its frame-0 state, no blink
-    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = P(t, A.loop0, A.loop0 + .38); return k > 0 ? { o: 1 - k } : null; }); });
+    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = P(t, A.loop0, A.loop0 + .32); return k > 0 ? { o: 1 - k } : null; }); });
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     // ONE OBJECT CARRIES THE STORY (client 14 Dec, "flow and transitions closer to Ref 42"; PB.carry): the carousel never leaves. It steps up and back while the
@@ -2612,6 +2613,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.camera($('world'), { viewport: st });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: 0, d: .01, fast: true, id: 'open-in' });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: .2, d: Math.max(.8, A.ct0 - .6), id: 'creep-out', fast: true });
+    PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.loop0, d: .74, id: 'loop-home', fast: true, cue: false });   /* 76 critic #8: frame 0 has the camera at rest (480); the loop's last frame returns there */
     // sound pass (client 13 Dec 23:24 IST, "sound elements seem limited"): the deals and becomes are left to the kit (PS tunes each pop to the bed and gives a become
     // its air + touch); the hand cues are only what the kit cannot know: the flick itself, the photos rushing past, the hard stop at the end, and each snap.
     var pass = [1, 2, 3, 4, 5].map(function(i){ var e = (i + .5) / 6; return .95 * (1 - Math.pow(1 - e, 1 / 3.2)); });   // when each photo passes the middle (fling ease)
@@ -2634,7 +2636,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .3, W5[0].s - 1.4));
-    A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .38)).toFixed(3) : 0;   /* fades out as the loop hands the frame back to the opening */ for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .32)).toFixed(3) : 0;   /* fades out as the loop hands the frame back to the opening */ for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
