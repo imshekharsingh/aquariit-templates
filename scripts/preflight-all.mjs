@@ -16,6 +16,9 @@
 //    judged with a margin (scripts/qa/render-size.py): BULK (cores over 120 px, render fails at 150), SPREAD (over 9 %, render fails at 10 %; web only)
 //    and CARDS (8 css px+ between opaque cards at every 1/30 s frame, through the landing overshoot). Reel 75 passed all three on its preview
 //    and draft and failed them on render #1 or in the critic's frame probe.
+// 5b. TEXT SIZE (client, 14 Dec 2026: "the text gets really small" when a card steps up): every visible text measured as DRAWN (font-size x on-screen
+//    scale, 1080 frame) every 0.25 s; under 36 px for 0.5 s+ fails (scripts/qa/text-size.mjs). EDGE STACK (client, 14 Dec: doubled edges "evident at
+//    multiple places"): a card with two outlines at once (edge light, glow halo, rim, ring) for 0.2 s+ fails (scripts/qa/edge-stack.mjs). Web and Turns Out.
 // 6. One line: "PREFLIGHT-ALL: PASS <fingerprint>" or "PREFLIGHT-ALL: FAIL <check> <time> <what>". --write puts it in the review file;
 //    scripts/review-gate.mjs refuses render 1 without a PASS whose fingerprint matches the config and scene (reels posting from 27 Nov 2026).
 import { spawn, spawnSync } from 'node:child_process';
@@ -113,6 +116,19 @@ const renderSize = async () => {
   log(`RENDER SIZE: probed at 1080x1920 in ${Math.round((Date.now() - t0) / 1000)} s`);
 };
 
+// ---- 5b: text size as drawn (through carries and scales) ----
+const textSize = async () => {
+  if (kind !== 'web' && kind !== 'c3') return;
+  const q = await run('node', ['scripts/qa/text-size.mjs', cfgPath]), l = (q.out.match(/OWNERCHECK TEXT SIZE .*/) || [''])[0];
+  log(l ? l.replace(/^OWNERCHECK /, '') : 'TEXT SIZE: no result');
+  if (!l) fail('TEXT-SIZE', '-', 'the probe did not run: ' + q.out.trim().split('\n').slice(-2).join(' | '));
+  else if (/ FAIL: /.test(l)) for (const x of l.replace(/^.*? FAIL: /, '').replace(/ \(floor.*$/, '').split('; ')) fail('TEXT-SIZE', ((x.match(/at ([\d.]+)-/) || [])[1] || '-') + 's', x.slice(0, 200) + ' (36 px+ as drawn)');
+  const e = await run('node', ['scripts/qa/edge-stack.mjs', cfgPath]), m = (e.out.match(/OWNERCHECK EDGE STACK .*/) || [''])[0];
+  log(m ? m.replace(/^OWNERCHECK /, '') : 'EDGE STACK: no result');
+  if (!m) fail('EDGE-STACK', '-', 'the probe did not run: ' + e.out.trim().split('\n').slice(-2).join(' | '));
+  else if (/ FAIL: /.test(m)) for (const x of m.replace(/^.*? FAIL: /, '').replace(/ \(one edge.*$/, '').split('; ')) fail('EDGE-STACK', ((x.match(/at ([\d.]+)-/) || [])[1] || '-') + 's', x.slice(0, 200) + ' (one edge per object at a time)');
+};
+
 // ---- 4: review-file lint ----
 const lint = () => {
   const caps = JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8')), e = caps[name];
@@ -137,7 +153,7 @@ const lint = () => {
 log(`PREFLIGHT-ALL for ${name} (${kind}, ${cfgPath})`);
 lint();
 const quick = argv.includes('--only-textclear');   // while fixing a scene: just step 3 (a PASS is never written from it)
-await Promise.all([quick ? null : previewAndQa(), textClear(), quick ? null : renderSize()]);
+await Promise.all([quick ? null : previewAndQa(), textClear(), quick ? null : renderSize(), quick ? null : textSize()]);
 const secs = Math.round((Date.now() - T0) / 1000), hash = reelHash(r);
 const order = ['PREVIEW', 'OQA', 'RENDER-SIZE', 'TEXT-CLEAR', 'REVIEW'], rank = (c) => { const i = order.findIndex((o) => c.startsWith(o)); return i < 0 ? 9 : i; };
 // Waivers (owner chat, 4 Dec 2026): 'WAIVED: CHECK ... (who, why)' in the review file drops exactly those Output QA checks (OQA-<CHECK>) from the fails.

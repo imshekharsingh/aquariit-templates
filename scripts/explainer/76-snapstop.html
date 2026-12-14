@@ -26,7 +26,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #page{left:40px;top:290px;width:460px;height:310px;border-radius:28px}
 #page2{left:40px;top:218px;width:460px;height:316px;border-radius:28px}
 #h1,#h1b{left:26px;top:20px;color:#fbeef2;font-weight:800;font-size:22px;white-space:nowrap}
-#sb,#sbb{left:26px;top:56px;color:#c39aab;font-size:20px;white-space:nowrap}
+#sb,#sbb{left:26px;top:56px;color:#c39aab;font-size:22px;white-space:nowrap}
 .vp{position:absolute;left:20px;top:98px;width:420px;height:176px;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.18)}
 .strip{position:absolute;left:0;top:0;width:1400px;height:176px}
 .ph{position:absolute;top:0;width:180px;height:176px;border-radius:16px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #cnt,#cnt2{left:316px;top:12px;width:84px;height:68px;border-radius:34px;font-weight:800;font-size:34px;line-height:68px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
 #cnt{background:#4a1d24;color:#ff8a5c}
 #cnt2{background:#12382f;color:#5fd6ad}
-#code{left:50px;top:400px;width:440px;height:318px;border-radius:26px}
+#code{left:50px;top:410px;width:440px;height:318px;border-radius:26px}
 #ctag{left:24px;top:16px;color:#5a2448;font-size:21px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 #c1,#c2,#c3,#c4,#c5{left:22px;width:400px;height:50px;white-space:pre;font-family:'DM Mono',monospace;color:#3a160c;font-size:20px;line-height:50px}
 #c1{top:56px}
@@ -63,7 +63,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #e1{left:148px}
 #e2{left:172px}
 #e3{left:196px}
-#bcode{left:30px;top:308px;width:300px;height:40px;border-radius:10px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:16px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
+#bcode{left:30px;top:308px;width:300px;height:40px;border-radius:10px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:18px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
 #bmt{left:0;top:250px;width:360px;text-align:center;color:#fbeef2;font-weight:800;font-size:28px;white-space:nowrap}
 #rm{left:270px;top:408px;width:204px;height:40px;border-radius:20px;background:#3a1420;color:#fbeef2;font-weight:700;font-size:22px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,138,92,.4)}
 #fing,#fing2{left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(255,246,240,.12);border:3px solid rgba(255,246,240,.85);box-shadow:0 4px 10px rgba(0,0,0,.3);pointer-events:none}
@@ -1309,6 +1309,7 @@ var PA = (function(){
     ring.setAttribute('data-pa', 'rim'); ring.style.cssText = 'position:absolute;left:-2px;right:-2px;top:-2px;bottom:-2px;pointer-events:none;border-radius:' + (r + 2) + 'px;border:1px solid ' + col + ';box-shadow:0 0 ' + (o.glow || 10) + 'px 0 ' + col + ';opacity:0';
     var peak = o.peak == null ? .85 : o.peak;
     fx(ring, function(t){ if (t < at || t > end) return { o: 0 }; return { o: peak * IO(P(t, at, at + att)) * (1 - IO(P(t, at + att + hold, end))) }; });
+    (window.PEDGE = window.PEDGE || []).push({ el: e, t0: at, t1: end, kind: 'rim' });
     cover(id, at, end, 'edgeLight'); LOG.push({ kind: 'edgeLight', t0: +at.toFixed(3), t1: +end.toFixed(3), hold: +end.toFixed(3), id: id });
     return { t0: at, t1: end }; }
 
@@ -1341,7 +1342,7 @@ var PA = (function(){
       for (var i = 0; i < sp.length; i++){ if (sp[i][0] - at > g) out.push(id + ': no life from ' + at.toFixed(2) + ' s to ' + sp[i][0].toFixed(2) + ' s (a hold is 1.5 s at most; add PA.idle or an edge light)'); at = Math.max(at, sp[i][1]); }
       if (r.until - at > g) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; EDGES = []; LOG = []; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'rim'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; EDGES = []; LOG = []; }
   // PK.publish and PK.preset redefine window.PK_PROBLEMS, so the merge is made again after each of them
   function merge(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), g0 = d && d.get; if (g0 && g0.__pa) return;
     var g = function(){ return (g0 ? g0.call(window) : PK.problems()).concat(problems()); }; g.__pa = 1;
@@ -1568,7 +1569,7 @@ var PL = (function(){
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + w2 + 'px solid ' + col + ';opacity:0'; place(ring, B);
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> grows in 0.30 s power2.out; the alpha falls from .55 to 0 as (1 - p)^1.2 (a small chip still shows a visible ring at its peak, 12 Dec)
     RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (a0 * Math.pow(1 - p, 1.2)).toFixed(3); });   // fades to 0 at 0.30 s: no line is left
-    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + d }); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
+    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) { RWIN.push({ el: target, t0: at, t1: at + d }); (window.PEDGE = window.PEDGE || []).push({ el: target, t0: at, t1: at + d, kind: 'ring' }); } cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
     if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
     return { t0: at, t1: at + d, ring: ring }; }
   function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, LB = live(host, target, o, 2.3), B = LB(-1), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
@@ -1584,7 +1585,7 @@ var PL = (function(){
         r.style.transform = 'translate(' + (c * rad).toFixed(2) + 'px,' + (s * rad).toFixed(2) + 'px) rotate(' + a.toFixed(3) + 'deg)'; r.style.opacity = (1 - P(t, at + d * .35, at + gone)).toFixed(3); }); });
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0'; place(ring, B);
     RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (.7 * (1 - P(t, at + d * .35, at + gone))).toFixed(3); });
-    if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + gone }); cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
+    if (target.nodeType) { RWIN.push({ el: target, t0: at, t1: at + gone }); (window.PEDGE = window.PEDGE || []).push({ el: target, t0: at, t1: at + gone, kind: 'ring' }); } cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
 
   // the boxes of the visible text on the page now (not inside `skip`): a travelling part must not cross them
@@ -1657,7 +1658,7 @@ var PL = (function(){
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
   function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); for (i = 0; i < RINGS.length; i++) RINGS[i](t); }   // rings last: PK.apply has already written the targets' transforms and the camera
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'ring'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
@@ -1902,7 +1903,7 @@ var PB = (function(){
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
   var PATHS = [];
-  function reset(){ PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'glow'; }); PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
     if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
@@ -2164,9 +2165,16 @@ var PB = (function(){
       r.t1 = at + de + .07 * n; }
     else if (kind === 'scroll') { var dsr = o.d || 1.1, dy = o.dy == null ? -40 : o.dy;   // content inside a window scrolls by dy and settles (o.back: it returns)
       PK.fx(el, function(t){ var k = P(t, at, at + dsr); if (k <= 0) return null; var e = o.back ? Math.sin(Math.PI * SM(k)) : OUT3(k); return { ty: dy * e }; }); }
-    else if (kind === 'glow') { var dg = o.d || .8, gcol = o.color || '#8cf0cb', gb = boxIn(el, el.parentElement), gr = getComputedStyle(el).borderRadius;   // a halo swells round the object and fades: "look here"
-      var halo = actor(el.parentElement, 'left:' + gb.x.toFixed(1) + 'px;top:' + gb.y.toFixed(1) + 'px;width:' + gb.w.toFixed(1) + 'px;height:' + gb.h.toFixed(1) + 'px;z-index:4;border-radius:' + gr + ';box-shadow:0 0 0 3px ' + gcol + ',0 0 18px 3px ' + gcol);   /* a wide halo on a big card read as a flash (OQA CALM) */
-      PK.fx(halo, function(t){ var k = P(t, at, at + dg); return k <= 0 || k >= 1 ? { o: 0 } : { s: 1 + .05 * OUT3(k), o: .8 * Math.sin(Math.PI * k) }; }); }
+    else if (kind === 'glow') { var dg = o.d || .8, gcol = o.color || '#8cf0cb', gr = getComputedStyle(el).borderRadius, inside = getComputedStyle(el).overflow === 'visible', halo;   // a halo swells round the object and fades: "look here"
+      // fixed 14 Dec 2026 (client, phone screenshot of 76's save card: "these edges"): the halo was a sibling measured once and grew 5 %, so a dark gap opened
+      // between the card and its ring and the ring stayed put while the card moved: a double outline. Now it HUGS the edge (no growth) and, where the object
+      // does not clip, it is the object's own child, so it rides every move. One edge: a 2 px rim + a soft glow, never a ring standing off the card.
+      var ring = 'border-radius:' + gr + ';box-shadow:0 0 0 2px ' + gcol + ',0 0 16px 2px ' + gcol;
+      if (inside) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; halo = actor(el, 'left:0;top:0;right:0;bottom:0;z-index:4;' + ring); }
+      else { var gb = boxIn(el, el.parentElement); halo = actor(el.parentElement, 'left:' + gb.x.toFixed(1) + 'px;top:' + gb.y.toFixed(1) + 'px;width:' + gb.w.toFixed(1) + 'px;height:' + gb.h.toFixed(1) + 'px;z-index:4;' + ring); }   /* a wide halo on a big card read as a flash (OQA CALM) */
+      PK.fx(halo, function(t){ var k = P(t, at, at + dg); return k <= 0 || k >= 1 ? { o: 0 } : { o: .8 * Math.sin(Math.PI * k) }; });
+      (window.PEDGE = window.PEDGE || []).push({ el: el, t0: at, t1: at + dg, kind: 'glow' });   // ONE EDGE AT A TIME: the kit sound's edge light stands aside while this owns the edge
+    }
     else WARN.push('act kind "' + kind + '" is unknown (tap, scan, pop, nudge, blink, emit, scroll, glow)');
     ACTS.push({ kind: kind, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), id: idOf(el) }); return r; }
 
@@ -2285,7 +2293,12 @@ var PS = (function(){
   function light(e, at, col){ if (!e || !e.parentElement || e.getAttribute('data-ps-light') === 'off' || e.getAttribute('data-pl') === 'world' || e instanceof SVGElement) return false;
     var a = e.getBoundingClientRect(), W = document.documentElement.clientWidth || 540, H = document.documentElement.clientHeight || 960;
     if (a.width * a.height < 900 || a.width * a.height > .45 * W * H) return false;
-    if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 3; })) return false; LIT.push([e, at]);
+    if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 3; })) return false;
+    // ONE EDGE AT A TIME (client 14 Dec 2026: "edges ... evident at multiple places"; 76 #4 stacked this light on a glow halo, a PA rim or an arrive ring on the same
+    // card for 0.1-0.7 s, which reads as a doubled, muddy outline): when another kit piece owns the object's edge in [at - .3, at + 1.1] (PB glow, PA.edgeLight,
+    // PL.arrive / PL.burst rings register in window.PEDGE) the designed edge wins and this light stands aside.
+    if ((window.PEDGE || []).some(function(x){ return x.el === e && x.t0 < at + 1.1 && x.t1 > at - .3; })) return false;
+    LIT.push([e, at]);
     var mine = LIT.filter(function(x){ return x[0] === e; }).map(function(x){ return x[1]; }), al = OPT.lightAlpha;
     if (e.__psBase == null) { var b0 = e.style.boxShadow || getComputedStyle(e).boxShadow; e.__psBase = b0 && b0 !== 'none' ? b0 : ''; e.__psInline = e.style.boxShadow; }   // keep the object's own shadow, inline or from its class (a class shadow lost = a flat block: POP)
     e.style.boxShadow = 'var(--ps-light, 0 0 0 0 transparent)' + (e.__psBase ? ',' + e.__psBase : '');
@@ -2401,8 +2414,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var tok2 = $('tok2') || (function(){ var n = tok.cloneNode(true); n.id = 'tok2'; code.appendChild(n); return n; })(), cs = $('cslot').getBoundingClientRect(), cr = code.getBoundingClientRect();
     tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
     PL.type(hook, 'display', { size: 72 }); hook.style.lineHeight = '34px';
-    [['h1', 46], ['h1b', 46], ['sb', 36], ['sbb', 36], ['tgl', 44], ['tgl2', 44], ['tgs', 40], ['tgs2', 40], ['rm', 44], ['ctag', 36], ['bmt', 56], ['cnt', 64], ['cnt2', 64]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
-    ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c5').style.color = '#dcc0d0'; PL.type(tok, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 32 }); PL.type(tok2, 'code', { size: 36 });
+    [['h1', 46], ['h1b', 46], ['sb', 42], ['sbb', 42], ['tgl', 44], ['tgl2', 44], ['tgs', 40], ['tgs2', 40], ['rm', 44], ['ctag', 36], ['bmt', 56], ['cnt', 64], ['cnt2', 64]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
+    ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c5').style.color = '#dcc0d0'; PL.type(tok, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 36 }); PL.type(tok2, 'code', { size: 36 });
     [$('h1'), $('h1b'), $('tgl'), $('tgl2'), $('bmt'), hook].forEach(function(e){ e.style.color = INK; }); $('sb').style.color = $('sbb').style.color = '#c39aab'; $('tgs').style.color = '#c39aab'; $('tgs2').style.color = '#9de9cd';
     ['c1', 'c3', 'c4'].forEach(function(id){ $(id).style.color = INK; }); $('c2').style.color = '#f0d6e2'; $('ctag').style.color = '#e0bccd'; tok.style.color = MINT; tok2.style.color = MINT; $('cnt').style.color = ALERT; $('cnt2').style.color = MINT;
     [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; });
@@ -2422,7 +2435,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ONE OBJECT CARRIES THE STORY (client 14 Dec, "flow and transitions closer to Ref 42"; PB.carry): the carousel never leaves. It steps up and back while the
     // code comes in under it, the fix line flies out of the code ONTO it along a dashed arc, then it grows back, fixed, and finally folds into the save card.
     page2.style.display = 'none'; tok.style.display = 'none'; if ($('fing2').parentNode !== page) page.appendChild($('fing2'));
-    PB.carry(page, [[A.bec2 - .3, { s: .72, ty: -156 }], [A.bec3 - .05, { s: 1, ty: -72 }]]);   // up and smaller for the code beat (top 140), back to full size above the fixed counter (top 218)
+    var CS = .86, CTY = -186;   // text stays 36 px+ on the 1080 frame while carried (client 14 Dec: "the text gets really small" when the card steps up; at .72 the chip read 22 px)
+    PB.carry(page, [[A.bec2 - .3, { s: CS, ty: CTY }], [A.bec3 - .05, { s: 1, ty: -72 }]]);   // up and smaller for the code beat (top 140), back to full size above the fixed counter (top 218)
     PB.plan([
       { kind: 'deal', at: -.3, els: [page], word: 'swipe' },   /* already landing at frame 0: the carousel is the hero from the first frame */
       { kind: 'deal', at: -.45, els: [tog], from: { x: -110, y: 0 }, word: 'swipe' },                                  // the SKIPPED counter is there from the start, so it counts the first flick
@@ -2440,15 +2454,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // THE FIX FLIES ONTO THE CAROUSEL (Ref 42 strip 2: a visible dashed arc into a waiting slot, ease-in, a burst on contact, on the key word's frame)
     var pchip = $('pchip') || (function(){ var n = document.createElement('div'); n.id = 'pchip'; n.className = 'a'; n.textContent = 'snap-stop: always'; page.appendChild(n); return n; })();
     var fly = $('fly') || (function(){ var n = document.createElement('div'); n.id = 'fly'; n.className = 'a'; n.textContent = 'snap-stop: always'; page.parentNode.appendChild(n); return n; })();
-    [pchip, fly].forEach(function(n){ n.style.cssText += ';width:200px;height:34px;border-radius:9px;background:#14332f;color:' + MINT + ";font-family:'DM Mono',monospace;font-size:15px;line-height:34px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)"; });
-    pchip.style.left = '236px'; pchip.style.top = '16px'; fly.style.left = '-100px'; fly.style.top = '-17px'; fly.setAttribute('data-ps-light', 'off');
+    [pchip, fly].forEach(function(n){ n.style.cssText += ';width:236px;height:42px;border-radius:10px;background:#14332f;color:' + MINT + ";font-family:'DM Mono',monospace;font-size:21px;line-height:42px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)"; });
+    pchip.style.left = '212px'; pchip.style.top = '12px'; fly.style.left = '-118px'; fly.style.top = '-21px'; fly.setAttribute('data-ps-light', 'off');
     A.land = A.chip - .1; A.fly0 = A.land - .36;   // lands on the frame "always" is spoken (the caption key word turns mint on the same frame)
     var src = { x: code.offsetLeft + tok2.offsetLeft + tok2.offsetWidth - 20, y: code.offsetTop + tok2.offsetTop + tok2.offsetHeight / 2 },
-        dst = { x: page.offsetLeft + 230 + (236 + 100 - 230) * .72, y: page.offsetTop - 156 + (16 + 17) * .72 };
+        dst = { x: page.offsetLeft + 230 + (212 + 118 - 230) * CS, y: page.offsetTop + CTY + (12 + 21) * CS };
     var arc = PB.path(page.parentNode, src, dst, A.fly0, A.land, { color: MINT, arc: .36 });
-    PK.fx(fly, function(t){ if (t < A.fly0 - .02 || t >= A.land) return { o: 0 }; var q = P(t, A.fly0, A.land); q = q * q; var p = arc(q); return { tx: p.x, ty: p.y, s: 1 - .28 * q, o: 1 }; });
+    PK.fx(fly, function(t){ if (t < A.fly0 - .02 || t >= A.land) return { o: 0 }; var q = P(t, A.fly0, A.land); q = q * q; var p = arc(q); return { tx: p.x, ty: p.y, s: 1 - (1 - CS) * q, o: 1 }; });
     PK.fx(pchip, function(t){ return { o: t >= A.land ? 1 : 0, s: 1 + .08 * Math.sin(Math.PI * P(t, A.land, A.land + .25)) }; });
-    PL.burst(pchip, A.land, { color: MINT, rays: 18, id: 'fix-lands' });
+    PL.arrive(pchip, A.land, { color: MINT, id: 'fix-lands' });   // a ring, not a ray burst: on the full-size chip the rays crossed the card's title (TEXT CLEAR, 14 Dec)
     // the ripple: the fix runs through the photos, one after another (2 frames apart), then the counter on the code corner reads 0
     [].forEach.call($('strip1').children, function(ph, i){ var t0 = A.land + .08 + .067 * i; PK.fx(ph, function(t){ return { s: 1 + .06 * Math.sin(Math.PI * P(t, t0, t0 + .3)) }; }); });
     // the key word of the hook gets its picture on the same frame: "five" -> a burst on the counter
@@ -2488,7 +2502,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // code: the slot waits, the line asks to go in; the SKIPPED 5 chip waits beside it and answers as the line lands
     PB.act('glow', A.ct0 + .45, { el: tok2, color: 'rgba(140,240,203,.85)', d: .8 });
     PB.act('scan', A.ct0 + .3, { el: $('c2'), color: 'rgba(255,255,255,.7)', d: .6 });
-    PB.act('nudge', A.ct0 + .1, { el: $('rm'), deg: 16, d: .6 }); PB.act('glow', A.ct0 + .5, { el: $('rm'), color: 'rgba(255,138,92,.8)', d: .8 });
+    PB.act('nudge', A.ct0 + .1, { el: $('rm'), deg: 16, d: .6 });
     PK.fx($('rm'), function(t){ var k = P(t, A.chip + .05, A.chip + .2); if (k > 0 && $('rm').textContent !== (k > .5 ? 'Skipped: 0' : 'Skipped: 5')) $('rm').textContent = k > .5 ? 'Skipped: 0' : 'Skipped: 5'; $('rm').style.color = k > .5 ? '#9de9cd' : INK; return null; });
        // the rule reads out once the line is in: fills the card's lower half with the meaning
     PB.act('glow', A.chip + .05, { el: $('rm'), color: 'rgba(140,240,203,.9)', d: .9 }); PB.act('pop', A.chip + .1, { el: $('rm'), amp: .12 });
@@ -2501,10 +2515,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // end: the save card's mini strip keeps stepping one photo at a time, its dots step with it, the card glows
      
     PL.arrive(tog, A.fly + .95, { id: 'skipped', color: ALERT });
-    if (typeof PA !== 'undefined') { PA.edgeLight(code, A.chip + .05, { color: '#8cf0cb', peak: .8 }); PA.edgeLight(page, A.bec3 + .5, { color: '#8cf0cb', peak: .7 }); }
+    // (14 Dec) the PA rims on code and page are gone: each stacked on the kit's own edge light (two outlines on one card). One edge per object at a time.
     [[code, A.bec2 + .7, A.bec3], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
     [badge].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 1.2 * Math.sin(2 * Math.PI * t / 3.4 + i) }; }); });
-    PL.rings(badge, { from: A.into + 1.2, to: DUR, id: 'end-halo' });
+    // no end halo ring (client 14 Dec, phone screenshot: the ring + glow + shadow stacked into three outlines around the save card): ONE edge, the card's own glow
     PB.draw(badge, A.into + .05, { body: false, span: .8 });
     PB.act('glow', A.into + .9, { el: badge, color: 'rgba(140,240,203,.7)', d: 1 }); PB.act('glow', A.f1 + .9, { el: page, color: 'rgba(255,138,92,.6)', d: .9 });
     PB.relay([{ kind: 'pop', el: $('bvp'), amp: .04 }], { from: A.into + 2.1, until: DUR - .3, loop: true, overlap: .2 });   // the end hold keeps the fix alive: the strip steps, the code line answers   // the save card's parts draw in one after another as it rises

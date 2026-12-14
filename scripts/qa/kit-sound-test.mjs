@@ -44,10 +44,11 @@ const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 540,
 p.on('pageerror', (e) => errs.push(e.message));
 const load = async (script) => { const f = join(dir, 'k' + Math.random().toString(36).slice(2) + '.html'); writeFileSync(f, html(script)); await p.goto('file://' + f); await p.waitForFunction(() => document.documentElement.dataset.ready);
   return p.evaluate(() => { const E = [...document.querySelectorAll('*')].filter((n) => /--ps-light/.test(n.style.boxShadow)), M = new Map();   // the light is the object's own shadow (13 Dec 2026)
-    let amax = 0; for (let t = 0; t < 14; t += 1 / 30) { window.seek(t); E.forEach((n) => { const v = n.style.getPropertyValue('--ps-light'), m = v.match(/rgba\([^)]*,\s*([\d.]+)\)/); const a = m ? +m[1] / .9 : 0;
+    let amax = 0, stack = 0; for (let t = 0; t < 14; t += 1 / 30) { window.seek(t); E.forEach((n) => { const v = n.style.getPropertyValue('--ps-light'), m = v.match(/rgba\([^)]*,\s*([\d.]+)\)/); const a = m ? +m[1] / .9 : 0;
+      if (a > .02 && (window.PEDGE || []).some((x) => x.el === n && t >= x.t0 && t <= x.t1)) stack++;
       if (a > (M.get(n) || { a: -1 }).a) M.set(n, { a, sh: v }); amax = Math.max(amax, a); }); }
     const L = E.map((n) => { const r = n.getBoundingClientRect(); return { sh: (M.get(n) || {}).sh || '', a: r.width * r.height }; });
-    return { C: window.CUES, L, amax, world: [...document.querySelectorAll('[data-pl=world]')].every((n) => n.closest('[data-sfx]')), actors: [...document.querySelectorAll('[data-pl=actor]')].every((n) => n.getAttribute('data-sfx') || n.closest('[data-sfx=tree]')), pbc: PB.cues() }; }); };
+    return { C: window.CUES, L, amax, stack, world: [...document.querySelectorAll('[data-pl=world]')].every((n) => n.closest('[data-sfx]')), actors: [...document.querySelectorAll('[data-pl=actor]')].every((n) => n.getAttribute('data-sfx') || n.closest('[data-sfx=tree]')), pbc: PB.cues() }; }); };
 const r = await load('');
 ok(!errs.length, 'page errors', errs);
 const C = r.C, kitc = C.cues.filter((c) => c.kit), DET = new Set(['tick', 'blip', 'snap', 'touch', 'tap', 'click', 'pop', 'rustle']), AIR = new Set(['move', 'swish', 'shimmer']);
@@ -62,7 +63,8 @@ ok(!repBad, 'a looped act sounds again on one object only after 2.5 s', repBad);
 ok(C.moments && C.moments.m >= 15 && C.moments.n / C.moments.m >= .8, 'the moment count is set and 80 %+ carry a sound', C.moments);
 ok(C.mix.tone === -38 && C.mix.duck === 8 && C.mix.keys && C.mix.keys.includes(1.55) && C.mix.key_db === 6, 'the mix block carries the room tone and the caption key words', C.mix);
 ok(r.world && r.actors, 'the world and the act actors are marked for ELEMENT SOUND');
-ok(r.L.length >= 5, 'objects starting to play get an edge light', r.L.length);
+ok(r.L.length >= 3, 'objects starting to play get an edge light (fewer since 14 Dec: it stands aside where a glow, rim or ring owns the edge)', r.L.length);
+ok(r.stack === 0, 'one edge at a time: the edge light never shows while a PB glow, PA rim or PL ring owns the same object (client 14 Dec)', r.stack);
 ok(r.L.every((l) => !/255, 255, 255|#fff|white/i.test(l.sh)), 'the edge light is never white (a white accent falls back to a coloured one)', r.L.map((l) => l.sh)[0]);
 ok(r.L.every((l) => l.a < .45 * 540 * 960), 'no edge light on a box over 45 % of the frame');
 ok(r.amax > .2 && r.amax <= .301, 'the edge light peaks at 30 % alpha', r.amax);

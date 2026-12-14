@@ -31,7 +31,7 @@ var PB = (function(){
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
   var PATHS = [];
-  function reset(){ PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'glow'; }); PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
     if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
@@ -293,9 +293,16 @@ var PB = (function(){
       r.t1 = at + de + .07 * n; }
     else if (kind === 'scroll') { var dsr = o.d || 1.1, dy = o.dy == null ? -40 : o.dy;   // content inside a window scrolls by dy and settles (o.back: it returns)
       PK.fx(el, function(t){ var k = P(t, at, at + dsr); if (k <= 0) return null; var e = o.back ? Math.sin(Math.PI * SM(k)) : OUT3(k); return { ty: dy * e }; }); }
-    else if (kind === 'glow') { var dg = o.d || .8, gcol = o.color || '#8cf0cb', gb = boxIn(el, el.parentElement), gr = getComputedStyle(el).borderRadius;   // a halo swells round the object and fades: "look here"
-      var halo = actor(el.parentElement, 'left:' + gb.x.toFixed(1) + 'px;top:' + gb.y.toFixed(1) + 'px;width:' + gb.w.toFixed(1) + 'px;height:' + gb.h.toFixed(1) + 'px;z-index:4;border-radius:' + gr + ';box-shadow:0 0 0 3px ' + gcol + ',0 0 18px 3px ' + gcol);   /* a wide halo on a big card read as a flash (OQA CALM) */
-      PK.fx(halo, function(t){ var k = P(t, at, at + dg); return k <= 0 || k >= 1 ? { o: 0 } : { s: 1 + .05 * OUT3(k), o: .8 * Math.sin(Math.PI * k) }; }); }
+    else if (kind === 'glow') { var dg = o.d || .8, gcol = o.color || '#8cf0cb', gr = getComputedStyle(el).borderRadius, inside = getComputedStyle(el).overflow === 'visible', halo;   // a halo swells round the object and fades: "look here"
+      // fixed 14 Dec 2026 (client, phone screenshot of 76's save card: "these edges"): the halo was a sibling measured once and grew 5 %, so a dark gap opened
+      // between the card and its ring and the ring stayed put while the card moved: a double outline. Now it HUGS the edge (no growth) and, where the object
+      // does not clip, it is the object's own child, so it rides every move. One edge: a 2 px rim + a soft glow, never a ring standing off the card.
+      var ring = 'border-radius:' + gr + ';box-shadow:0 0 0 2px ' + gcol + ',0 0 16px 2px ' + gcol;
+      if (inside) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; halo = actor(el, 'left:0;top:0;right:0;bottom:0;z-index:4;' + ring); }
+      else { var gb = boxIn(el, el.parentElement); halo = actor(el.parentElement, 'left:' + gb.x.toFixed(1) + 'px;top:' + gb.y.toFixed(1) + 'px;width:' + gb.w.toFixed(1) + 'px;height:' + gb.h.toFixed(1) + 'px;z-index:4;' + ring); }   /* a wide halo on a big card read as a flash (OQA CALM) */
+      PK.fx(halo, function(t){ var k = P(t, at, at + dg); return k <= 0 || k >= 1 ? { o: 0 } : { o: .8 * Math.sin(Math.PI * k) }; });
+      (window.PEDGE = window.PEDGE || []).push({ el: el, t0: at, t1: at + dg, kind: 'glow' });   // ONE EDGE AT A TIME: the kit sound's edge light stands aside while this owns the edge
+    }
     else WARN.push('act kind "' + kind + '" is unknown (tap, scan, pop, nudge, blink, emit, scroll, glow)');
     ACTS.push({ kind: kind, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), id: idOf(el) }); return r; }
 
