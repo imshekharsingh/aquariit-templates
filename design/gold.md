@@ -308,3 +308,20 @@ the others are tested only. A reel uses a recipe only with its own before/after.
 - PB.carry(el, [[t, { s, tx, ty }], ...]): ONE hero stays on stage and changes size and place (0.45 s, ease in-out, no overshoot) while the parts around it come and go. A carry counts as a form change for the 9 s rule. Use it in place of card-set swaps (become) when the reel is about one object being fixed. It breaks the card-swap sameness of 74/75. 76 is the first reel to use it: the carousel steps up for the code, takes the fix, then grows back.
 - PB.path(host, from, to, t0, t1, o) draws the dashed arc a part flies along (Ref 42 strip 2) and returns pos(q). Fly it ease-in (q*q), land it on the key word's frame with PL.burst, and bend the arc away from text: a guide over text counts for TEXT CLEAR.
 - Hand-overs: the old part leaves with an ease-in (down 60 px, fade over 0.32 s) WHILE the next one arrives, so the lower third is never empty (SPREAD) and two solid sets never overlap (M1 ghosts 0). The ground light pool sits just UNDER the hero: it follows the hero and keeps the lower third from reading as flat ground.
+
+## Score, colour story, open and loop (14 Dec 2026)
+Client on 76 #5: "colour is one thing, audio is still monotonous, sound elements way below expectation". Found: every reel played the same 10 recorded
+sounds (kenney.nl refuses the runner), one 4-chord loop the whole way (loudness range 1.3 LU), the same plum ground start to end.
+- **Sound library**: scripts/sound/fetch-samples.sh now takes 50 CC0 Sonic Pi takes (elec_ pings and blips, tabla woods, hats, swooshes, glass, vinyl
+  rewinds, bells); samples.py lists 3-4 different takes per kind. New kinds: `chime` (signature ping), `zap` (a fast pass, effects bus), `rewind`.
+- **Score**: `PS.on({ score: [[t, 'tense'], [t, 'lift'], [t, 'resolve']] })` -> sound.py score_bed: tense = minor pad + a building 8th pulse, lift =
+  major + four on the floor + a 16th arpeggio, resolve = held chord, no drums. The kit adds the signatures: a swell into the lift, the bed drops 12 dB
+  for the 0.28 s before it (the held breath), hit + chime on it; the resolve chord + a soft chime on the resolve. Put the lift on the fix's key word.
+- **Pitch climb**: 3+ same-kind detail sounds (or zaps) within 0.6 s of each other climb a scale (tuned cues play full semitones).
+- **SOUND VARIETY** row in every draft: 12+ distinct takes, 4+ kinds in every 5 s, a score in 2+ parts.
+- **Colour story**: `PL.grade([[t, 'warm'], [t, 'fix'], [t, 'calm']])` moves the whole ground (and its glow) with the story. Grounds stay as dark as
+  the old one (SPREAD reads luminance; HARMONY H4/H5): a brighter teal ground hid the world parts and failed SPREAD.
+- **Open beat**: `{ kind: 'open', at, d }` in PB.plan for a full-frame opening the scene draws itself (76: the reel IS the broken carousel, then shrinks
+  into the card). qa.calm_open (<= 1.8 s) and qa.calm_loop (<= 0.8 s) leave a declared opening and loop out of CALM; move qa.focus.from past the open.
+- **Loop + pause bait**: the last ~0.5 s zooms back to frame 0 (same photo, warm ground, the question); one skipped photo hides a detail only a pause
+  catches, and the fixed carousel later shows it. Say it in the post text ("Did you spot what you skipped?").

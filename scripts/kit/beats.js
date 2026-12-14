@@ -196,8 +196,8 @@ var PB = (function(){
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
       prev = at;
-      r = b.kind === 'deal' ? deal(b) : b.kind === 'become' ? become(b) : b.kind === 'travel' ? travel(b) : b.kind === 'into' ? into(b) : b.kind === 'hold' ? { t0: b.at, t1: b.until } : null;
-      if (!r) { WARN.push('beat kind "' + b.kind + '" is unknown (deal, become, travel, into, hold)'); return; }
+      r = b.kind === 'deal' ? deal(b) : b.kind === 'become' ? become(b) : b.kind === 'travel' ? travel(b) : b.kind === 'into' ? into(b) : b.kind === 'hold' ? { t0: b.at, t1: b.until } : b.kind === 'open' ? { t0: b.at, t1: b.at + (b.d || 1) } : null;   /* open (14 Dec 2026): a full-frame opening act the scene draws itself (76: the whole screen is the broken carousel); it counts as the first change of the picture, no hero */
+      if (!r) { WARN.push('beat kind "' + b.kind + '" is unknown (deal, become, travel, into, hold, open)'); return; }
       BEATS.push({ kind: b.kind, word: b.word || null, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), at: +at.toFixed(3), hero: b.kind === 'deal' ? b.els : b.kind === 'become' ? b.to : b.kind === 'travel' ? (b.slot || b.el) : b.kind === 'into' ? b['in'] : null, still: b.forward === false }); });
     // every beat's hero comes forward from its start until the next beat starts (at most 2.5 s), then settles back
     BEATS.forEach(function(x, i){ if (!x.hero || x.still || x.kind === 'hold') return; var nx = BEATS[i + 1], end = Math.min(x.t1 + 2.5, nx ? Math.max(x.t1, nx.t0) : x.t1 + 1.5); forward(x.hero, x.kind === 'become' ? x.at : x.t0, end); });

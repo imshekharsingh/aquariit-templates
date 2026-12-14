@@ -30,7 +30,14 @@ done
 SP=https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/v4.5.1/etc/samples
 if ! ls "$D"/*/*.wav >/dev/null 2>&1 && curl -fsSL --retry 3 -m 60 -o "$T/sp-README.md" "$SP/README.md" && grep -q "Creative Commons 0" "$T/sp-README.md"; then
   mkdir -p "$D/sonic-pi"; n=0
-  for f in perc_snap perc_snap2 drum_cymbal_pedal drum_tom_hi_soft drum_tom_mid_soft drum_tom_lo_soft drum_bass_soft perc_swash perc_swoosh perc_bell; do
+  # 14 Dec 2026 (client: "audio is still monotonous, sound elements way below expectation"): the ten sounds below were ALL the recorded sounds every reel
+  # used (kenney.nl refuses the runner). Widened to 50: recorded UI-like blips and pings (elec_), soft woods and skins (tabla_), hats, airy swooshes, glass,
+  # vinyl rewinds and a few bells, so each kind has 3-4 distinct takes. Still CC0 under the same README line.
+  for f in perc_snap perc_snap2 drum_cymbal_pedal drum_tom_hi_soft drum_tom_mid_soft drum_tom_lo_soft drum_bass_soft perc_swash perc_swoosh perc_bell \
+           elec_tick elec_plip elec_twip elec_blip elec_blip2 elec_ping elec_pop elec_wood elec_flip elec_chime elec_bell elec_triangle elec_bong \
+           drum_cymbal_closed drum_cymbal_soft drum_splash_soft drum_snare_soft perc_door perc_till ambi_swoosh ambi_dark_woosh ambi_glass_rub \
+           vinyl_rewind vinyl_backspin vinyl_scratch misc_cineboom hat_tap hat_snap hat_gem hat_zap hat_star bd_pure bd_zum bass_hit_c \
+           tabla_ke1 tabla_te1 tabla_na tabla_tun1; do
     curl -fsSL --retry 3 -m 60 -o "$T/$f.flac" "$SP/$f.flac" && ffmpeg -nostdin -loglevel error -y -i "$T/$f.flac" -ac 1 -ar 48000 -c:a pcm_s16le "$D/sonic-pi/$f.wav" && n=$((n + 1))
   done
   cp "$T/sp-README.md" "$D/sonic-pi/LICENSE-README.md"

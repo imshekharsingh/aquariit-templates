@@ -18,7 +18,7 @@
 import numpy as np
 
 SR = 48000
-KINDS = {'tick', 'blip', 'snap', 'touch', 'tap', 'click', 'pop', 'rustle'}
+KINDS = {'tick', 'blip', 'snap', 'touch', 'tap', 'click', 'pop', 'rustle'}   # zap (14 Dec) stays on the effects bus: fast passes are texture, not counted details
 TARGET_DB = FX_DB = -17.0
 SPREAD_DB, HPF_HZ, LPF_HZ = 2.0, 250.0, 4500.0
 BEAT_S, MAX_PER_S, MAX_ONSETS_1S, LOUD_DB = .30, 3, 4, -8.0

@@ -222,7 +222,21 @@ def air(s, tail=True):
     return out
 
 
-NEW_KINDS = {'rustle': rustle, 'move': move, 'touch': touch, 'snap': snap, 'blip': blip, 'swell': swell, 'resolve': resolve}
+def chime(g=1, p=0, r=None):   # 14 Dec 2026: a bright bell-like ping for a signature moment (the fix lands, the save card); recorded: elec_chime / triangle
+    n = int(.9 * SR); tt = np.arange(n) / SR; f = 880 * 2 ** (p / 12)
+    return (np.sin(2 * np.pi * f * tt) + .35 * np.sin(2 * np.pi * f * 2.76 * tt) * env_exp(n, .12)) * env_exp(n, .35) * np.clip(tt / .002, 0, 1) * g * .35
+
+
+def zap(g=1, p=0, r=None):   # a short bright air tick (a photo flying past); recorded: hat_zap / hat_star / hat_gem
+    r = r or np.random.default_rng(6); n = int(.08 * SR); x = np.diff(r.standard_normal(n + 1)) * env_exp(n, .012)
+    return x / (np.abs(x).max() + 1e-9) * g * .4
+
+
+def rewind(d=.8, g=1, p=0, r=None):   # a tape spin-back (the reel itself rushing past); recorded: vinyl_backspin / vinyl_rewind
+    return move(d, g, p, -1, r)
+
+
+NEW_KINDS = {'rustle': rustle, 'move': move, 'touch': touch, 'snap': snap, 'blip': blip, 'swell': swell, 'resolve': resolve, 'chime': chime, 'zap': zap, 'rewind': rewind}
 
 
 def place(s, x, x2=None):   # stereo from the element's place on screen (540 px wide); gentle, never hard left or right
@@ -294,6 +308,61 @@ def bed(dur, bpm, origin, chords, soft=False):
     nz = np.diff(rng.standard_normal(n + 1)) * .5
     hat = nz * np.exp(-hs / .025) * np.where(hi % 2 == 1, .16, .06)
     out += pan(hat, .25)
+    return out
+
+
+SCORE_CHORDS = {   # 14 Dec 2026 (client: "audio is still monotonous"): default chord sets per mood (midi; first note is the bass)
+    'tense':   [[45, 57, 60, 64], [41, 57, 60, 65], [43, 55, 58, 62], [40, 55, 59, 64]],
+    'lift':    [[48, 60, 64, 67, 71], [53, 60, 65, 69, 72], [55, 62, 67, 71, 74], [45, 60, 64, 69, 72]],
+    'resolve': [[41, 57, 60, 64, 69], [48, 55, 64, 67, 72]],
+}
+
+
+def _pluck(n, f, dec=.12):
+    tt = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * tt) + .45 * np.sin(4 * np.pi * f * tt) * np.exp(-tt / (dec * .4)) + .2 * np.sin(6 * np.pi * f * tt) * np.exp(-tt / (dec * .25))) * np.exp(-tt / dec) * np.clip(tt / .002, 0, 1)
+
+
+def score_bed(dur, bpm, origin, score):
+    """A score in parts instead of one loop (14 Dec 2026): bed.score = [[t, mood, chords?], ...], mood tense | lift | resolve.
+    tense: minor pad + a muted 8th-note pulse that builds through the part + quiet 16th hats (unease, forward motion)
+    lift: major pad + kick on every beat + a bright 16th arpeggio of the chord tones + open hats on the offbeat (the fix: energy, brightness)
+    resolve: a held major chord, no drums, the pulse gone (the payoff settles). Parts cross over in 0.25 s; a lift comes in hard (60 ms)."""
+    n = int(dur * SR); tt = np.arange(n) / SR; beat = 60 / bpm; hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    parts = sorted([[float(x[0]), x[1], x[2] if len(x) > 2 and x[2] else SCORE_CHORDS.get(x[1], SCORE_CHORDS['tense'])] for x in score])
+    out = np.zeros((2, n))
+    for i, (t0, mood, chords) in enumerate(parts):
+        t1 = parts[i + 1][0] if i + 1 < len(parts) else dur + 1
+        fi = .06 if mood == 'lift' else .25
+        w = np.clip(np.minimum((tt - t0) / fi + 1, (t1 - tt) / .25 + .5), 0, 1); w = w * w * (3 - 2 * w)
+        if not w.any(): continue
+        if mood == 'resolve':
+            layer = soft_bed(n, 4 * beat, t0, chords) * 1.15
+        else:
+            layer = bed(dur, bpm, origin, chords)
+            bar = 4 * beat; ph = (tt - origin) / bar; bi = np.floor(ph).astype(int)
+            pulse = np.zeros(n); step = beat / 2 if mood == 'tense' else beat / 4
+            k0 = int(np.floor((t0 - origin) / step)); k1 = int(np.ceil((min(t1, dur) - origin) / step))
+            for k in range(k0, k1):
+                ts = origin + k * step
+                if ts < t0 - 1e-6 or ts >= min(t1, dur): continue
+                b = int(np.floor((ts - origin) / bar)); ch = chords[b % len(chords)]
+                if mood == 'tense': m = ch[0] + 12 if k % 2 == 0 else ch[0] + 19; f = hz(m); dec = .07; amp = .10 * (.55 + .45 * min(1, (ts - t0) / max(.5, t1 - t0)))   # builds
+                else: up = ch[1:] + [x + 12 for x in ch[1:]]; m = up[k % len(up)] + 12; f = hz(m); dec = .11; amp = .085
+                i0 = int(ts * SR); L = min(int(.4 * SR), n - i0)
+                if L > 0: pulse[i0:i0 + L] += _pluck(L, f, dec) * amp
+            layer = layer + pan(pulse, -.2 if mood == 'tense' else .2)
+            if mood == 'lift':   # four on the floor + an open hat on the offbeat
+                for k in range(int(np.floor((t0 - origin) / beat)), int(np.ceil((min(t1, dur) - origin) / beat))):
+                    ts = origin + k * beat
+                    if ts < t0 - 1e-6 or ts >= min(t1, dur): continue
+                    i0 = int(ts * SR); L = min(int(.25 * SR), n - i0)
+                    if L <= 0: continue
+                    q = np.arange(L) / SR; kick = np.sin(2 * np.pi * (50 + 120 * np.exp(-q / .025)) * q) * np.exp(-q / .14) * .32
+                    layer[:, i0:i0 + L] += pan(kick, 0)
+                    j0 = int((ts + beat / 2) * SR); L2 = min(int(.12 * SR), n - j0)
+                    if L2 > 0: oh = np.diff(rng.standard_normal(L2 + 1)) * np.exp(-np.arange(L2) / SR / .06) * .07; layer[:, j0:j0 + L2] += pan(oh, .3)
+        out += layer * w
     return out
 
 
@@ -378,11 +447,11 @@ def main(cues_path, out_path, narration=None):
         bus = sfx if LEGACY or k not in detail.KINDS else det
         if k in NEW_KINDS:   # sample 2 kinds: own seeded noise, stereo from x, room send r
             kw = {'r': _rng(t, k)}
-            if k in ('move', 'swell', 'rustle'): kw['d'] = c.get('d', 1 if k == 'swell' else .5)
+            if k in ('move', 'swell', 'rustle', 'rewind'): kw['d'] = c.get('d', 1 if k == 'swell' else .5)
             if k == 'move': kw['dir'] = c.get('dir', 1)
             if k == 'resolve' and c.get('notes'): kw['notes'] = c['notes']
             s = NEW_KINDS[k](g=g, p=p, **kw)
-            if not c.get('synth'): s = samples.swap(k, s, t, p)   # synth: true keeps the tuned synthesized sound (21 Nov 2026: the fallback pack's blip is a tom drum)
+            if not c.get('synth'): s = samples.swap(k, s, t, p, bool(c.get('tuned')))   # synth: true keeps the tuned synthesized sound (21 Nov 2026: the fallback pack's blip is a tom drum)
             if k == 'swell': t -= kw['d']   # ends on the cue
             s = place(s, c.get('x', 270), c.get('x2'))
             if k in AIR: s = air(s, k != 'swell')
@@ -393,7 +462,7 @@ def main(cues_path, out_path, narration=None):
         elif k == 'riser': s = riser(c.get('d', 1), g, p); t -= c.get('d', 1)   # ends on the cue
         elif k == 'boom': s = hit(g, p, True)
         else: s = {'hit': hit, 'pop': pop, 'tick': tick, 'click': click, 'shimmer': shimmer, 'tap': tap, 'thud': thud}[k](g, p)
-        if not c.get('synth'): s = samples.swap(k, s, t, p)
+        if not c.get('synth'): s = samples.swap(k, s, t, p, bool(c.get('tuned')))
         if c.get('x') is not None: s = place(s, c['x'], c.get('x2'))
         if k in AIR: s = air(s, k != 'riser')
         s = _detail(s, k, g, t)
@@ -405,7 +474,10 @@ def main(cues_path, out_path, narration=None):
         kd = float((M or {}).get('key_db', 6)); nd = key_duck(stems, keys, kd)
         print(f'KEY DUCK: {nd} of {len(stems)} effects start on one of {len(keys)} key words, ducked {kd:.0f} dB more')
     B = C.get('bed')
-    b = bed(dur, B['bpm'], B['origin'], B['chords'], B.get('soft', False)) if B else np.zeros((2, n))
+    if B and B.get('score'):   # a score in parts (14 Dec 2026): tense -> lift -> resolve
+        b = score_bed(dur, B['bpm'], B['origin'], B['score']); print('SCORE: ' + ' -> '.join(f"{x[1]} {float(x[0]):.2f} s" for x in sorted(B['score'], key=lambda x: float(x[0]))))
+    else:
+        b = bed(dur, B['bpm'], B['origin'], B['chords'], B.get('soft', False)) if B else np.zeros((2, n))
     if B and B.get('lift') is not None:   # the bed lifts into the payoff (Turns Out quality bar, point 7): +5 dB over 1.5 s from 'lift'
         k = np.clip((np.arange(n) / SR - float(B['lift'])) / 1.5, 0, 1); b = b * (1 + .78 * k * k * (3 - 2 * k))
     for d0, d1, db in (B or {}).get('dips') or []:   # a dip (7 Dec 2026, premium-standard Sound): the bed drops db from d0 to d1 with 60 ms ramps, the near silence before a reveal
@@ -442,6 +514,16 @@ def main(cues_path, out_path, narration=None):
         pct = round(100 * mo['n'] / mo['m'])
         print(f"SOUND MOMENTS: {mo['n']} of {mo['m']} on-screen moments carry a sound ({pct}%), {mo.get('added', 0)} kit cues added" + (f"; silent: {', '.join(mo['miss'])}" if mo.get('miss') else ''))
     samples.report()
+    # SOUND VARIETY (14 Dec 2026, client: "audio is still monotonous, sound elements way below expectation"): distinct recorded takes, the fewest distinct
+    # kinds in any 5 s of the reel, the pitch range of tuned cues and the score's parts. Report row in the draft (PASS: 12+ takes, 4+ kinds in every 5 s, a
+    # score in 2+ parts); WARN otherwise.
+    fx = [(float(st['t']), st['c']['k']) for st in stems]
+    takes = len({(k, f) for _, k, f in samples.TAKES}) if samples.TAKES else len({k for _, k in fx})
+    wins = [len({k for t, k in fx if a <= t < a + 5}) for a in np.arange(0, max(.1, dur - 4.99), 1.0)] or [0]
+    tp = [float(st['c'].get('p', 0)) for st in stems if st['c'].get('tuned')]
+    parts = len((B or {}).get('score') or []) or 1
+    vok = takes >= 12 and min(wins) >= 4 and parts >= 2
+    print(f"SOUND VARIETY: {'ok' if vok else 'low'}: {takes} distinct sound takes, {min(wins)}-{max(wins)} kinds in any 5 s, tuned pitch range {(max(tp) - min(tp)) if tp else 0:.0f} semitones over {len(tp)} cues, score in {parts} part{'s' if parts > 1 else ''}")
     mix = assemble(scale)
     fade = int(.004 * SR); mix[:, :fade] *= np.linspace(0, 1, fade); mix[:, -fade:] *= np.linspace(1, 0, fade)
     pcm = (np.clip(mix, -1, 1) * 32767).astype('<i2').T.copy()

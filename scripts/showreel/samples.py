@@ -14,26 +14,32 @@ SR = 48000
 DIR = os.environ.get('SFX_SAMPLES', '')
 # kind -> file patterns (<pack>/<name>.wav), most fitting first; the first 4 matches are the kind's set
 MAP = {
-    'tick':   ['interface-sounds/tick_*', 'ui-audio/click*', 'interface-sounds/click_*', 'sonic-pi/perc_snap2', 'sonic-pi/drum_cymbal_pedal'],
-    'click':  ['interface-sounds/click_*', 'ui-audio/click*', 'ui-audio/mouseclick*', 'sonic-pi/perc_snap2', 'sonic-pi/perc_snap'],
-    'tap':    ['ui-audio/mouseclick*', 'ui-audio/mouserelease*', 'impact-sounds/impactwood_light_*', 'sonic-pi/perc_snap2', 'sonic-pi/drum_cymbal_pedal'],
-    'touch':  ['ui-audio/mouserelease*', 'ui-audio/mouseclick*', 'impact-sounds/impactwood_light_*', 'sonic-pi/drum_cymbal_pedal', 'sonic-pi/perc_snap2'],
-    'snap':   ['ui-audio/switch*', 'interface-sounds/switch_*', 'impact-sounds/impactmetal_light_*', 'sonic-pi/perc_snap', 'sonic-pi/perc_snap2'],
-    'blip':   ['impact-sounds/impactwood_light_*', 'impact-sounds/impactplate_light_*', 'interface-sounds/tick_*', 'sonic-pi/drum_tom_hi_soft', 'sonic-pi/drum_tom_mid_soft'],
-    'pop':    ['impact-sounds/impactwood_light_*', 'impact-sounds/impactgeneric_light_*', 'impact-sounds/impactplank_medium_*', 'sonic-pi/drum_tom_hi_soft', 'sonic-pi/drum_tom_mid_soft'],
-    'thud':   ['impact-sounds/impactsoft_medium_*', 'impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactplank_medium_*', 'sonic-pi/drum_tom_lo_soft', 'sonic-pi/drum_tom_mid_soft', 'sonic-pi/drum_bass_soft'],
-    'low':    ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactsoft_medium_*', 'impact-sounds/impactplank_medium_*', 'sonic-pi/drum_tom_lo_soft', 'sonic-pi/drum_bass_soft'],
-    'hit':    ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactwood_heavy_*', 'impact-sounds/impactplank_medium_*', 'sonic-pi/drum_bass_soft', 'sonic-pi/drum_tom_lo_soft'],
-    'boom':   ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactwood_heavy_*', 'sonic-pi/drum_bass_soft', 'sonic-pi/drum_tom_lo_soft'],
-    'kick':   ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactsoft_medium_*', 'sonic-pi/drum_bass_soft', 'sonic-pi/drum_tom_lo_soft'],
-    'bell':   ['impact-sounds/impactglass_light_*', 'impact-sounds/impactbell_heavy_*', 'sonic-pi/perc_bell'],
-    'rustle': ['rpg-audio/bookflip*', 'rpg-audio/bookopen*', 'rpg-audio/bookplace*', 'rpg-audio/cloth*', 'sonic-pi/perc_swash'],
-    'whoosh': ['rpg-audio/cloth*', 'rpg-audio/clothbelt*', 'sonic-pi/perc_swoosh', 'sonic-pi/perc_swash'],
-    'swish':  ['rpg-audio/cloth*', 'rpg-audio/clothbelt*', 'sonic-pi/perc_swoosh', 'sonic-pi/perc_swash'],
-    'move':   ['rpg-audio/cloth*', 'rpg-audio/clothbelt*', 'sonic-pi/perc_swoosh', 'sonic-pi/perc_swash'],
+    # 14 Dec 2026: the sonic-pi takes widened from 10 to 50 (scripts/sound/fetch-samples.sh); each kind lists 3-4 DIFFERENT recorded takes so a run of the
+    # same kind never repeats one sound (kenney packs, when the runner can reach them, still come first)
+    'tick':   ['interface-sounds/tick_*', 'ui-audio/click*', 'sonic-pi/elec_tick', 'sonic-pi/tabla_te1', 'sonic-pi/hat_tap', 'sonic-pi/perc_snap2'],
+    'click':  ['interface-sounds/click_*', 'ui-audio/click*', 'sonic-pi/elec_plip', 'sonic-pi/elec_flip', 'sonic-pi/hat_tap', 'sonic-pi/perc_snap2'],
+    'tap':    ['ui-audio/mouseclick*', 'impact-sounds/impactwood_light_*', 'sonic-pi/tabla_ke1', 'sonic-pi/elec_flip', 'sonic-pi/elec_plip', 'sonic-pi/perc_snap2'],
+    'touch':  ['ui-audio/mouserelease*', 'impact-sounds/impactwood_light_*', 'sonic-pi/tabla_ke1', 'sonic-pi/elec_plip', 'sonic-pi/drum_cymbal_pedal', 'sonic-pi/elec_flip'],
+    'snap':   ['ui-audio/switch*', 'interface-sounds/switch_*', 'sonic-pi/perc_snap', 'sonic-pi/elec_twip', 'sonic-pi/tabla_na', 'sonic-pi/perc_snap2'],
+    'blip':   ['impact-sounds/impactglass_light_*', 'interface-sounds/tick_*', 'sonic-pi/elec_ping', 'sonic-pi/elec_blip', 'sonic-pi/elec_blip2', 'sonic-pi/elec_pop'],
+    'pop':    ['impact-sounds/impactwood_light_*', 'impact-sounds/impactgeneric_light_*', 'sonic-pi/elec_pop', 'sonic-pi/elec_wood', 'sonic-pi/tabla_na', 'sonic-pi/drum_tom_hi_soft'],
+    'thud':   ['impact-sounds/impactsoft_medium_*', 'impact-sounds/impactplank_medium_*', 'sonic-pi/bd_pure', 'sonic-pi/drum_tom_lo_soft', 'sonic-pi/elec_bong', 'sonic-pi/drum_tom_mid_soft'],
+    'low':    ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactsoft_medium_*', 'sonic-pi/bd_pure', 'sonic-pi/drum_bass_soft', 'sonic-pi/bass_hit_c'],
+    'hit':    ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactwood_heavy_*', 'sonic-pi/bass_hit_c', 'sonic-pi/drum_bass_soft', 'sonic-pi/bd_zum', 'sonic-pi/drum_tom_lo_soft'],
+    'boom':   ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactwood_heavy_*', 'sonic-pi/bass_hit_c', 'sonic-pi/drum_bass_soft'],
+    'kick':   ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactsoft_medium_*', 'sonic-pi/bd_pure', 'sonic-pi/drum_bass_soft'],
+    'bell':   ['impact-sounds/impactglass_light_*', 'impact-sounds/impactbell_heavy_*', 'sonic-pi/elec_bell', 'sonic-pi/perc_bell', 'sonic-pi/elec_chime'],
+    'chime':  ['sonic-pi/elec_chime', 'sonic-pi/elec_triangle', 'sonic-pi/elec_bell', 'sonic-pi/perc_bell'],
+    'zap':    ['sonic-pi/hat_zap', 'sonic-pi/hat_star', 'sonic-pi/hat_gem', 'sonic-pi/drum_cymbal_closed'],
+    'rewind': ['sonic-pi/vinyl_backspin', 'sonic-pi/vinyl_rewind'],
+    'rustle': ['rpg-audio/bookflip*', 'rpg-audio/bookopen*', 'rpg-audio/cloth*', 'sonic-pi/perc_swash', 'sonic-pi/vinyl_scratch'],
+    'whoosh': ['rpg-audio/cloth*', 'rpg-audio/clothbelt*', 'sonic-pi/ambi_swoosh', 'sonic-pi/perc_swoosh', 'sonic-pi/ambi_dark_woosh', 'sonic-pi/perc_swash'],
+    'swish':  ['rpg-audio/cloth*', 'rpg-audio/clothbelt*', 'sonic-pi/perc_swoosh', 'sonic-pi/ambi_swoosh', 'sonic-pi/perc_swash'],
+    'move':   ['rpg-audio/cloth*', 'rpg-audio/clothbelt*', 'sonic-pi/perc_swoosh', 'sonic-pi/ambi_swoosh', 'sonic-pi/perc_swash'],
 }
 SHIFT = {'boom': -5, 'low': -2, 'kick': -3}   # semitones, so the deep kinds stay deep
 _files, _cache, USED, WHY = None, {}, {}, ''
+TAKES = []   # (t, kind, file) per swapped cue: the SOUND VARIETY line counts distinct recorded takes
 
 
 def _index():
@@ -68,13 +74,14 @@ def has(kind):
     return kind in _index()
 
 
-def swap(kind, s, t=0.0, p=0):
+def swap(kind, s, t=0.0, p=0, tuned=False):
     """The recorded version of a synthesized sound s (mono or (2, n)): same peak level per channel, its peak at the same place."""
     fl = _index().get(kind)
     if not fl: return s
     r = np.random.default_rng(abs(int(round(t * 1000))) * 7919 + sum(map(ord, kind)))
-    a = _load(fl[int(r.integers(len(fl)))])
-    semis = SHIFT.get(kind, 0) + r.uniform(-1, 1) + float(np.clip(p, -12, 12)) * .1
+    fi = fl[int(r.integers(len(fl)))]; TAKES.append((t, kind, fi)); a = _load(fi)
+    # tuned (14 Dec 2026, kit pitch climb): the cue's pitch is played in full semitones (a run of ticks climbs a scale); untuned cues keep the old +-1 drift
+    semis = SHIFT.get(kind, 0) + (r.uniform(-.25, .25) + float(np.clip(p, -12, 12)) if tuned else r.uniform(-1, 1) + float(np.clip(p, -12, 12)) * .1)
     rate = 2 ** (semis / 12)
     a = np.interp(np.arange(0, len(a) - 1, rate), np.arange(len(a)), a) * 10 ** (r.uniform(-1.5, 1.5) / 20)
     s = np.asarray(s, float); two = s.ndim == 2; ch = s if two else s[None]

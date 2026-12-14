@@ -1073,6 +1073,13 @@ def calm_series(G, fps, band, css_w=540):
 
 def calm_check(G, fps, mp4, qa):
     e = calm_series(G, fps, qa.get('band') or T['calm_band'])
+    # qa.calm_open (14 Dec 2026, client picked "the reel itself becomes the broken carousel" for 76): a declared full-frame OPENING act (the whole screen is the
+    # demo for its first second or so) is left out of CALM, at most 1.8 s from frame 0. "Too wiggly" was drift and shake on held frames, never one deliberate move.
+    co = min(1.8, float(qa.get('calm_open') or 0)); lag = max(1, int(round(.2 * fps)))
+    if co > 0 and len(e): e = e[max(0, int(np.ceil(co * fps)) - lag):]
+    # qa.calm_loop: the last <= 0.8 s, when a declared LOOP hands the frame back to the opening (the same reel, 14 Dec 2026)
+    cl_ = min(.8, float(qa.get('calm_loop') or 0))
+    if cl_ > 0 and len(e) > int(cl_ * fps): e = e[:len(e) - int(np.ceil(cl_ * fps))]
     if not len(e): line('CALM', 'SKIP', 'no frames'); return
     med, mean = float(np.median(e)), float(e.mean())
     bad = med > T['calm_med'] or mean > T['calm_mean']

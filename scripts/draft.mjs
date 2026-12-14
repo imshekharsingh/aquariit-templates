@@ -133,6 +133,9 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
 // carry a sound, from sound.py's line. Report only: PASS at 80 %+, else WARN; SKIP on a scene without the kit sound.
 { const sl = existsSync(soundLog) ? readFileSync(soundLog, 'utf8') : '', m = sl.match(/^SOUND MOMENTS: (\d+) of (\d+) (.*)$/m);
   rows.push(m ? { check: 'SOUND MOMENTS', st: +m[1] >= .8 * +m[2] ? 'PASS' : 'WARN', msg: `${m[1]} of ${m[2]} ${m[3]}`.slice(0, 240) } : { check: 'SOUND MOMENTS', st: 'SKIP', msg: 'the scene has no kit sound (scripts/kit/kitsound.js)' }); }
+// SOUND VARIETY (client, 14 Dec 2026: "audio is still monotonous"; scripts/showreel/sound.py): distinct recorded takes, kinds in every 5 s, tuned pitch range, score parts. Report only.
+{ const sl = existsSync(soundLog) ? readFileSync(soundLog, 'utf8') : '', m = sl.match(/^SOUND VARIETY: (ok|low): (.*)$/m);
+  rows.push(m ? { check: 'SOUND VARIETY', st: m[1] === 'ok' ? 'PASS' : 'WARN', msg: m[2].slice(0, 240) } : { check: 'SOUND VARIETY', st: 'SKIP', msg: 'no variety line from the mixer' }); }
 // Waivers (owner chat, 4 Dec 2026): a line 'WAIVED: CHECK CHECK ... (who, why)' in review/<channel>/<name>.md turns exactly those named
 // checks from FAIL into WARN, so a judged, deliberate design choice (e.g. a calm base vs the saturation checks) does not block the draft gate.
 { const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m)) : null;

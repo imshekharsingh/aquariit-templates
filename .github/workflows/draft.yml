@@ -66,7 +66,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/cc0-sounds
-          key: cc0-sounds-kenney-v1
+          key: cc0-sounds-v2
       - name: Recorded sound samples
         continue-on-error: true
         run: |
