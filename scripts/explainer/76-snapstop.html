@@ -2432,7 +2432,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.COVER = 1.4;
     T = PL.use('web', { ground: '#1a0b12', accent: MINT, text: INK });
     var hero = $('hero'), page = $('page'), tog = $('tog'), code = $('code'), tok = $('tok'), page2 = $('page2'), tog2 = $('tog2'), badge = $('badge'), hook = $('hook');
-    var HC = [[0, 270, 470], [A.tog, 270, 520], [A.bec2 - .3, 270, 330], [A.bec3 - .05, 270, 500], [A.into, 270, 498], [DUR - .8, 270, 470]];   /* loop: the light goes home to frame 0's spot (critic #8) */   /* the light pools just under the hero (it also keeps the lower third from reading as empty ground: SPREAD) */   // the ground light FOLLOWS the carousel (Ref 42: the warm light lives behind the hero, wherever it goes)
+    var HC = [[0, 270, 470], [A.tog, 270, 520], [A.bec2 - .3, 270, 330], [A.bec3 - .05, 270, 500], [A.into, 270, 498], [DUR - .47, 270, 470]];   /* loop: the light goes home to frame 0's spot (critic #8) */   /* the light pools just under the hero (it also keeps the lower third from reading as empty ground: SPREAD) */   // the ground light FOLLOWS the carousel (Ref 42: the warm light lives behind the hero, wherever it goes)
     var heroY = function(t){ var y = HC[0][2]; for (var i = 1; i < HC.length; i++) y = mixv(y, HC[i][2], E.inOut3(P(t, HC[i][0], HC[i][0] + .45))); return y; };
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
@@ -2445,7 +2445,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,120,105' : '130,60,44', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + ((i ? .13 : .1) * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))), ty: heroY(t) - 460 }; });
-    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)) * (1 - E.inOut3(P(t, DUR - .8, DUR - .2))), ty: heroY(t) - 460 }; });
+    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)) * (1 - E.inOut3(P(t, DUR - .42, DUR - .03))), ty: heroY(t) - 460 }; });
     [page, tog, code, page2, tog2, badge].forEach(function(c){ PL.card(c); });
     page.style.background = page2.style.background = 'linear-gradient(180deg,#3a1a2a,#2c1220)'; tog.style.background = tog2.style.background = 'linear-gradient(180deg,#43202f,#331725)'; badge.style.background = 'linear-gradient(180deg,#733563,#622a54)'; code.style.background = 'linear-gradient(180deg,#733563,#622a54)';
     [page, page2, tog, tog2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(255,226,214,.28),inset 0 0 0 1px rgba(255,190,210,.14),' + c.style.boxShadow; });
@@ -2478,7 +2478,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // shows it (the payoff of the fix). The last half second zooms back out to this first frame: the reel loops seamlessly.
     var mixh = function(a, b, k){ var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = [16, 8, 0].map(function(sh){ var u = x >> sh & 255, v = y >> sh & 255; return Math.round(u + (v - u) * k); }); return 'rgb(' + c.join(',') + ')'; };
     var FW = 540, FT = 284, FH = 576;
-    var fs = $('fs') || (function(){ var n = document.createElement('div'); n.id = 'fs'; n.className = 'a'; n.setAttribute('data-ps-light', 'off'); st.insertBefore(n, $('endcap')); return n; })();
+    var fs = $('fs') || (function(){ var n = document.createElement('div'); n.id = 'fs'; n.className = 'a'; n.setAttribute('data-ps-light', 'off'); n.setAttribute('data-ui', '');   /* the photos' chips and labels are the carousel's own UI (text clear) */ st.insertBefore(n, $('endcap')); return n; })();
     fs.style.cssText += ';left:0;top:' + FT + 'px;width:' + FW + 'px;height:' + FH + 'px;overflow:hidden;border-radius:0;background:#12070c;z-index:3';
     var fss = $('fss') || (function(){ var n = document.createElement('div'); n.id = 'fss'; n.className = 'a'; n.style.cssText = 'left:0;top:0;width:100%;height:100%'; fs.appendChild(n);
       for (var i = 0; i < 7; i++){ var ph = document.createElement('div'); ph.className = 'fsp'; ph.style.cssText = 'position:absolute;top:0;height:100%;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,' + mixh(PHC[i % 7], '#1a0b12', .38) + ',' + mixh(PHC[(i + 3) % 7], '#1a0b12', .5) + ')';
@@ -2494,7 +2494,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // geometry: full frame (under the question) <-> the card's photo window
     var vpR = function(t){ var vp = $('vp1'); return { x: page.offsetLeft + vp.offsetLeft + X0 - STEP * pos1(t) + 6 * STEP, y: page.offsetTop + vp.offsetTop, w: 180, h: 176 }; };   // lands exactly on photo 7 of the card (where the flick left it); computed, not measured (the strip moves in the same frame)   // lands exactly on photo 7 of the card (where the flick left it)
     var box = function(k, R){ return { x: R.x * k, y: FT + (R.y - FT) * k, w: FW + (R.w - FW) * k, h: FH + (R.h - FH) * k, r: 26 * (1 - k) + 16 * k }; };
-    A.loop0 = DUR - .8;
+    A.loop0 = DUR - .62;
+    // the save card's photo window from layout offsets (never a measured rect: that reads whatever transform the last frame left, so a seek drew it in two places)
+    var boxR2 = function(){ var e = $('bvp'), x = e.offsetWidth / 2, y = e.offsetHeight / 2; while (e && e !== st) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x - 60, y: y - 50, w: 120, h: 100 }; };
     // ONE OBJECT (critic on #6: the box shrank while its number chip and label bar stayed full size, so two "7"s and two edges showed at 1.5-1.7 s): the full
     // screen keeps its own size and SCALES as one object onto photo 7 of the card (uniform scale to the photo's width, a clip-path trims the extra height),
     // so its 138 px number chip lands exactly as the card's 46 px chip; the label bars are gone before it is a third of the way down. The loop is the same
@@ -2509,14 +2511,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx(fs, function(t){
       if (t < A.fsIn + .62) { var k = E.inOut3(P(t, A.fsIn, A.fsIn + .5)); fss.style.transform = 'translateX(' + (-pos1(t) * (FW + 18)).toFixed(1) + 'px)';
         bars.forEach(function(b){ b.style.opacity = (1 - P(k, 0, .3)).toFixed(3); }); lit(k); var m = onto(vpR(t), k); m.o = t < A.fsIn + .5 ? 1 : 0; return m; }   /* landed exactly on the identical card photo: cut in one frame */
-      if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0 + .22, DUR - .02)), Bv = $('bvp').getBoundingClientRect(), Sv = st.getBoundingClientRect(), R2 = { x: Bv.left - Sv.left + Bv.width / 2 - 60, y: Bv.top - Sv.top + Bv.height / 2 - 50, w: 120, h: 100 };
-        fss.style.transform = 'translateX(0px)'; bars.forEach(function(b){ b.style.opacity = P(q, .7, 1).toFixed(3); }); lit(1 - q); var m2 = onto(R2, 1 - q); var o2 = P(t, A.loop0 + .3, A.loop0 + .62); m2.o = o2 * o2 * (3 - 2 * o2); return m2; }   /* after the save card is gone: nothing shows through */
+      if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0 + .2, DUR - .02)), R2 = boxR2();
+        fss.style.transform = 'translateX(0px)'; bars.forEach(function(b){ b.style.opacity = P(q, .7, 1).toFixed(3); }); lit(1 - q); var m2 = onto(R2, 1 - q); var o2 = P(t, A.loop0 + .22, A.loop0 + .5); m2.o = o2 * o2 * (3 - 2 * o2); return m2; }   /* after the save card is gone: nothing shows through */
       return { o: 0 }; });
     // the viewer's thumb flicks the whole screen (and is back where frame 0 has it on the last frame)
     var thumb = function(t){ var k = P(t, A.f1 - .05, A.f1 + .35), o = Math.sin(Math.PI * P(t, A.f1 - .2, A.f1 + .5)); return o > 0 ? { tx: mixv(400, 90, E.out3(k)), ty: 330, o: .9 * o } : null; };
     PK.fx($('fsf'), function(t){ if (t >= DUR - .3) { var w = thumb(0); w.o *= P(t, DUR - .3, DUR - .04); return w; } return thumb(t) || { o: 0 }; });
     // the loop: the save card's text and the end caption are gone before the photo is half grown; the question returns in its frame-0 state, no blink
-    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = P(t, A.loop0, A.loop0 + .32); return k > 0 ? { o: 1 - k } : null; }); });
+    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = P(t, A.loop0, A.loop0 + .24); return k > 0 ? { o: 1 - k } : null; }); });
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     // ONE OBJECT CARRIES THE STORY (client 14 Dec, "flow and transitions closer to Ref 42"; PB.carry): the carousel never leaves. It steps up and back while the
@@ -2636,7 +2638,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .3, W5[0].s - 1.4));
-    A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .32)).toFixed(3) : 0;   /* fades out as the loop hands the frame back to the opening */ for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .24)).toFixed(3) : 0;   /* fades out as the loop hands the frame back to the opening */ for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
