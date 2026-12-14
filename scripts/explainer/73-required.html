@@ -1545,7 +1545,9 @@ var PL = (function(){
   // when the target moves, morphs or sits in a camera-scaled layer; it was measured once at build time and drew a stale, offset, square-cornered box under a camera push.
   function live(host, target, o, want){ var m = { t: null, B: null }; return function(t){ if (m.t !== t) { m.B = clearOf(host, target, ringFit(host, ringBox(host, target, o), want, o.margin)); m.t = t; } return m.B; }; }
   function place(n, B){ n.style.left = (B.p.x - B.w / 2).toFixed(1) + 'px'; n.style.top = (B.p.y - B.h / 2).toFixed(1) + 'px'; n.style.width = B.w.toFixed(1) + 'px'; n.style.height = B.h.toFixed(1) + 'px'; n.style.borderRadius = B.rad; }
-  function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B, LB;
+  // 14 Dec 2026 (critic on 76 #6, client 14 Dec "edges ... evident at multiple places"): the arrival ring used to grow up to ~50 css px off the card, a second
+  // outline standing in the air for 0.3 s. Now it is a pulse that HUGS the edge: at most 6 css px out (o.margin to override, for a free-standing dot or icon).
+  function arrive(target, at, o){ need(); o = o || {}; if (o.margin == null && target && target.nodeType) o.margin = 12 * U() * unit(o.host || target.offsetParent || document.body); var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B, LB;
     isolate(host); LB = live(host, target, o, o.to || 2); B = LB(-1);
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + w2 + 'px solid ' + col + ';opacity:0'; place(ring, B);
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> grows in 0.30 s power2.out; the alpha falls from .55 to 0 as (1 - p)^1.2 (a small chip still shows a visible ring at its peak, 12 Dec)

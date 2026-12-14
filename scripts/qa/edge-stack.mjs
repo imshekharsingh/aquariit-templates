@@ -2,7 +2,8 @@
 // On 76 #4 a card could carry the kit sound's edge light, a PB glow halo, a PA rim and a PL arrive ring at once, each drawn a few px apart: a doubled, muddy
 // outline for 0.1-0.7 s at a time. Every 0.1 s this check takes every visible opaque card (an element with an id and a painted background, 2,000 css px2+)
 // and counts the outline layers on it: its own --ps-light edge light, plus any see-through element with a border or an outer shadow whose box hugs the
-// card (inside 3 px, outside 45 px). Two layers or more on one card for 0.2 s+ fails. (An expanding arrive ripple alone is one layer and passes.)
+// card (inside 3 px, outside 80 px). Two layers or more on one card for 0.2 s+ fails, and so does one outline standing more than 12 css px off the card on any side (a
+// second outline in the air; critic on 76 #6, 14 Dec).
 // Usage: node scripts/qa/edge-stack.mjs <config.json> [--step 0.1]
 // Prints OWNERCHECK EDGE STACK PASS | FAIL: <card> <layers> at <t> s ...
 import { readFileSync } from 'node:fs';
@@ -29,7 +30,8 @@ for (let i = 0; i * step <= end + 1e-6; i++) { const t = +(i * step).toFixed(3);
       const L = []; const v = c.style.getPropertyValue('--ps-light'); if (v && !/transparent/.test(v) && /rgba\([^)]*,\s*0?\.[1-9]|rgba\([^)]*,\s*1\)/.test(v)) L.push('edge light');
       for (const n of lines) { if (n === c || n.contains(c) || (c.contains(n) && !n.matches('[data-pa=rim],[data-pl=actor],[data-pl=ring]'))) continue; if (vis(n) < .08) continue;
         const q = n.getBoundingClientRect(); if (q.width < 30) continue; const g = [A.left - q.left, A.top - q.top, q.right - A.right, q.bottom - A.bottom];
-        if (Math.min(...g) < -3 || Math.max(...g) > 45) continue; L.push(n.getAttribute('data-pl') || n.getAttribute('data-pa') || n.id || n.tagName.toLowerCase()); }
+        if (Math.min(...g) < -3 || Math.max(...g) > 80) continue; const nm = n.getAttribute('data-pl') || n.getAttribute('data-pa') || n.id || n.tagName.toLowerCase();
+        if (Math.max(...g) > 12 && vis(n) >= .15) out.push(['#' + c.id, nm + ' floats ' + Math.round(Math.max(...g)) + ' px off the edge']); L.push(nm); }
       if (L.length >= 2) out.push(['#' + c.id, L.join(' + ')]); }
     return out; }, t);
   const now = {}; for (const [who, what] of r) { now[who] = what; if (prev[who] && !found[who + t]) { const k = Object.keys(found).find((x) => x.startsWith(who + '@') && found[x].to >= +(t - step - 1e-6).toFixed(3)); if (k) found[k].to = t; else found[who + '@' + t] = { who, what, from: +(t - step).toFixed(2), to: t }; } }
