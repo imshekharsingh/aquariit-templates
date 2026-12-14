@@ -127,6 +127,9 @@ const textSize = async () => {
   log(m ? m.replace(/^OWNERCHECK /, '') : 'EDGE STACK: no result');
   if (!m) fail('EDGE-STACK', '-', 'the probe did not run: ' + e.out.trim().split('\n').slice(-2).join(' | '));
   else if (/ FAIL: /.test(m)) for (const x of m.replace(/^.*? FAIL: /, '').replace(/ \(one edge.*$/, '').split('; ')) fail('EDGE-STACK', ((x.match(/at ([\d.]+)-/) || [])[1] || '-') + 's', x.slice(0, 200) + ' (one edge per object at a time)');
+  // COLOUR ROLES (kit round, 14 Dec 2026): frame vs content colour families, one big accent at a time. Report only until 28 Dec 2026 (open-items).
+  const c = await run('node', ['scripts/qa/colour-roles.mjs', cfgPath]), cr = (c.out.match(/OWNERCHECK COLOUR ROLES .*/) || [''])[0];
+  log(cr ? cr.replace(/^OWNERCHECK /, '') : 'COLOUR ROLES: no result');
 };
 
 // ---- 4: review-file lint ----

@@ -1402,7 +1402,7 @@ var PL = (function(){
   var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var IN2 = function(k){ return k * k; }, OUT2 = function(k){ return 1 - (1 - k) * (1 - k); }, IO = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var FPS = 30, HOLD = 1.2;   // a reaction starts within 2 frames; no hold over 1.2 s outside the end card (R42-5)
-  var GRADE = [];   // PL.grade parts: [{ t, base, lift, warm, mood }]
+  var GRADE = [], CARDS = [];   // CARDS: PL.card frames; under a PL.grade their rim takes the mood's glow (14 Dec kit round: the mood shift reached only the ground)   // PL.grade parts: [{ t, base, lift, warm, mood }]
   var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], RWIN = [], RINGS = [], BURSTS = 0, installed = false, made = 0;
   var CH = {   // channel tokens: each channel keeps its own palette (design/rules-web.md, rules-tech.md, rules-c3.md); a reel overrides any of them in PL.use
     web: { ground: '#0e1016', accent: '#5ff2b0', text: '#efece6', font: "'Sora','Plus Jakarta Sans',system-ui,sans-serif", mono: "'DM Mono',ui-monospace,monospace" },
@@ -1462,6 +1462,7 @@ var PL = (function(){
     if (o.dither !== false && e.offsetParent && e.offsetParent !== document.documentElement) dither(e.offsetParent);   // 12 Dec 2026: the fixed grain tile goes over the card's host even with no PL.ground on the page, so the shadow that lands on a neighbouring card is dithered, not stepped
     var edge = mk('div', e, { 'data-pl': 'edge', class: 'pl-edge' }, true);
     edge.style.borderRadius = 'inherit'; edge.style.padding = w + 'px'; edge.style.background = 'linear-gradient(180deg,' + top + ' 0%,' + mixC(top, bot, .55) + ' 22%,' + bot + ' 100%)';
+    CARDS.push({ edge: edge, top: top, bot: bot, mood: o.mood == null ? .32 : +o.mood });
     return { edge: edge, top: top, bot: bot }; }
 
   // ---------- ground: one component, follows the hero ----------
@@ -1481,11 +1482,11 @@ var PL = (function(){
   // (L* 4-5, BLACKBG) and glows sit at 27 % over the lift, so HARMONY and CALM see a hue change, not a flash.
   var MOODS = { warm: { ground: '#1a0b12', glow: '#ff7a59' }, fix: { ground: '#040f0c', glow: '#5fd6ad' }, calm: { ground: '#070b13', glow: '#6f9fd6' } };   // grounds as dark as the old single one (L* ~4-5, chroma low: HARMONY H4/H5, SPREAD reads luminance so world parts must stay visible on every ground)
   function grade(parts, o){ need(); o = o || {}; GRADE = (parts || []).map(function(x){ var m = typeof x[1] === 'string' ? MOODS[x[1]] || MOODS.warm : x[1], lg = lab(m.ground)[0], lift = dL(m.ground, Math.max(lg * .2, 7));
-      return { t: +x[0], d: x[2] != null ? +x[2] : (x[1] === 'fix' ? .35 : o.d || .6), base: m.ground, lift: lift, warm: mixC(lift, m.glow, .27), mood: typeof x[1] === 'string' ? x[1] : 'custom' }; }).sort(function(a, b){ return a.t - b.t; });
+      return { t: +x[0], d: x[2] != null ? +x[2] : (x[1] === 'fix' ? .35 : o.d || .6), base: m.ground, lift: lift, warm: mixC(lift, m.glow, .27), glow: m.glow, mood: typeof x[1] === 'string' ? x[1] : 'custom' }; }).sort(function(a, b){ return a.t - b.t; });
     GRADE.forEach(function(g){ cover('grade', g.t, g.t + g.d, 'grade'); LOG.push({ kind: 'grade', t0: +g.t.toFixed(3), t1: +(g.t + g.d).toFixed(3), id: g.mood }); });
     window.PL_GRADE = GRADE.map(function(g){ return [g.t, g.mood, g.base]; }); return GRADE; }
-  function gradeAt(t){ if (!GRADE.length) return null; var c = { base: GRADE[0].base, lift: GRADE[0].lift, warm: GRADE[0].warm };
-    for (var i = 1; i < GRADE.length; i++){ var g = GRADE[i], k = smooth(P(t, g.t, g.t + g.d)); if (k <= 0) break; c = { base: mixC(c.base, g.base, k), lift: mixC(c.lift, g.lift, k), warm: mixC(c.warm, g.warm, k) }; }
+  function gradeAt(t){ if (!GRADE.length) return null; var c = { base: GRADE[0].base, lift: GRADE[0].lift, warm: GRADE[0].warm, glow: GRADE[0].glow };
+    for (var i = 1; i < GRADE.length; i++){ var g = GRADE[i], k = smooth(P(t, g.t, g.t + g.d)); if (k <= 0) break; c = { base: mixC(c.base, g.base, k), lift: mixC(c.lift, g.lift, k), warm: mixC(c.warm, g.warm, k), glow: mixC(c.glow, g.glow, k) }; }
     return c; }
   function groundGradient(g, R, x, y, gc){ var N = 28, st = [], lift = gc ? gc.lift : g.lift, warm = gc ? gc.warm : g.warm, base = gc ? gc.base : T.ground, top = g.peak < 1 ? mixC(lift, warm, g.peak) : warm;
     for (var i = 0; i <= N; i++){ var r = i / N, a = smooth(r / .5), b = smooth((r - .22) / .78), c = mixC(mixC(top, lift, a), base, b); st.push(c + ' ' + (r * 100).toFixed(1) + '%'); }
@@ -1493,7 +1494,9 @@ var PL = (function(){
   function groundAt(g, t){ var h = g.hero, hr, hh = rect(g.host);
     if (h && h.nodeType) hr = rect(h); else if (h) hr = { x: hh.x + h.x * hh.w, y: hh.y + h.y * hh.h, w: 0, h: 0 }; else hr = { x: hh.x + hh.w / 2, y: hh.y + hh.h / 2, w: 0, h: 0 };
     var x = (hr.x + hr.w / 2 - hh.x) * unit(g.host), y = (hr.y + hr.h / 2 - hh.y) * unit(g.host), R = g.r * frameW() * (g.breathe ? 1 + .025 * Math.sin(t * 2 * Math.PI / 3.6) : 1);
-    var gc = gradeAt(t); g.n.style.background = groundGradient(g, R, x, y, gc); if (gc && g.host && g.host.style) g.host.style.backgroundColor = gc.base; }
+    var gc = gradeAt(t); g.n.style.background = groundGradient(g, R, x, y, gc); if (gc && g.host && g.host.style) g.host.style.backgroundColor = gc.base;
+    if (gc && gc.glow) CARDS.forEach(function(c){ if (!c.mood) return; var tp = mixC(c.top, gc.glow, c.mood), bt = mixC(c.bot, gc.glow, c.mood * .4);   // the card's rim carries the mood (top edge most): frames and ground change together
+      c.edge.style.background = 'linear-gradient(180deg,' + tp + ' 0%,' + mixC(tp, bt, .55) + ' 22%,' + bt + ' 100%)'; }); }
   var GRAIN = null;   // a 128 px tile of fixed noise (a linear congruential sequence: no Math.random), white at alpha 0-3 of 255: 0-2.8 levels of dither (the grade's tone curve stretches one level to about two, so less does not hide a step)
   function grainURL(){ if (GRAIN) return GRAIN; var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d'), im = g.createImageData(128, 128), s = 1234567, i;
     for (i = 0; i < 128 * 128; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = 255; im.data[i * 4 + 3] = Math.round((s >>> 24) / 255 * 3); }
@@ -1677,7 +1680,7 @@ var PL = (function(){
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
   function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); for (i = 0; i < RINGS.length; i++) RINGS[i](t); }   // rings last: PK.apply has already written the targets' transforms and the camera
-  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'ring'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; GRADE = []; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'ring'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; GRADE = []; CARDS = []; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);

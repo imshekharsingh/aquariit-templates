@@ -136,6 +136,9 @@ for (const l of lab) { const m = l.match(/^OWNERCHECK (N\d+) (PASS|WARN|FAIL): (
 // SOUND VARIETY (client, 14 Dec 2026: "audio is still monotonous"; scripts/showreel/sound.py): distinct recorded takes, kinds in every 5 s, tuned pitch range, score parts. Report only.
 { const sl = existsSync(soundLog) ? readFileSync(soundLog, 'utf8') : '', m = sl.match(/^SOUND VARIETY: (ok|low): (.*)$/m);
   rows.push(m ? { check: 'SOUND VARIETY', st: m[1] === 'ok' ? 'PASS' : 'WARN', msg: m[2].slice(0, 240) } : { check: 'SOUND VARIETY', st: 'SKIP', msg: 'no variety line from the mixer' }); }
+// BED LEVEL (kit round, 14 Dec 2026; scripts/showreel/sound.py): the bed under the voice and in its gaps against the speech level. Report only.
+{ const sl = existsSync(soundLog) ? readFileSync(soundLog, 'utf8') : '', m = sl.match(/^BED LEVEL: (ok|off|skip): (.*)$/m);
+  rows.push(m ? { check: 'BED LEVEL', st: m[1] === 'ok' ? 'PASS' : m[1] === 'skip' ? 'SKIP' : 'WARN', msg: m[2].slice(0, 240) } : { check: 'BED LEVEL', st: 'SKIP', msg: 'no bed line from the mixer' }); }
 // Waivers (owner chat, 4 Dec 2026): a line 'WAIVED: CHECK CHECK ... (who, why)' in review/<channel>/<name>.md turns exactly those named
 // checks from FAIL into WARN, so a judged, deliberate design choice (e.g. a calm base vs the saturation checks) does not block the draft gate.
 { const rf = join(root, 'review', kind, `${name}.md`); const wl = existsSync(rf) ? (readFileSync(rf, 'utf8').match(/^WAIVED: ([A-Z0-9 ]+?)\s*\((.+)\)\s*$/m)) : null;

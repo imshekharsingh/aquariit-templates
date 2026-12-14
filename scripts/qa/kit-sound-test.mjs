@@ -58,8 +58,12 @@ ok(!kitc.some((c) => Math.abs(c.t - .44) < .12) && C.cues.some((c) => c.hand), '
 const det = C.cues.filter((c) => DET.has(c.k)).map((c) => c.t).sort((a, b) => a - b), dens = Math.max(...det.map((a) => det.filter((u) => u >= a && u < a + 1).length));
 ok(dens <= 3, 'at most 3 element sounds in any second', dens);
 const air = C.cues.filter((c) => AIR.has(c.k)).map((c) => c.t).sort((a, b) => a - b); ok(air.every((t, i) => !i || t - air[i - 1] >= .6 - 1e-6), 'air sounds 0.6 s apart', air);
-const reps = {}; let repBad = 0; kitc.filter((c) => !/deal|become|travel|into/.test(c.kit)).forEach((c) => { const k = c.kit + c.k + c.kid; if (reps[k] != null && c.t - reps[k] < 2.4 && c.kit !== 'arrive') repBad++; reps[k] = c.t; });
-ok(!repBad, 'a looped act sounds again on one object only after 2.5 s', repBad);
+// 14 Dec kit round: inside 2.5 s a looped act keeps a SOFT rhythm (a third of the level, at most every 0.8 s) instead of going silent
+const reps = {}, softs = {}; let repBad = 0, softN = 0; kitc.filter((c) => !/deal|become|travel|into/.test(c.kit)).forEach((c) => { const k = c.kit + c.k + c.kid;
+  if (c.soft) { softN++; if (softs[k] != null && c.t - softs[k] < .8 - 1e-6) repBad++; softs[k] = c.t; return; }
+  if (reps[k] != null && c.t - reps[k] < 2.4 && c.kit !== 'arrive') repBad++; reps[k] = c.t; });
+ok(!repBad, 'a looped act sounds full again only after 2.5 s, softly in between (0.8 s+ apart)', repBad);
+ok(softN > 0 && kitc.filter((c) => c.soft).every((c) => c.g <= .4), 'looped acts keep a soft rhythm at a third of the level', softN);
 ok(C.moments && C.moments.m >= 15 && C.moments.n / C.moments.m >= .8, 'the moment count is set and 80 %+ carry a sound', C.moments);
 ok(C.mix.tone === -38 && C.mix.duck === 8 && C.mix.keys && C.mix.keys.includes(1.55) && C.mix.key_db === 6, 'the mix block carries the room tone and the caption key words', C.mix);
 ok(r.world && r.actors, 'the world and the act actors are marked for ELEMENT SOUND');

@@ -232,11 +232,17 @@ def zap(g=1, p=0, r=None):   # a short bright air tick (a photo flying past); re
     return x / (np.abs(x).max() + 1e-9) * g * .4
 
 
+def spark(g=1, p=0, r=None):   # 14 Dec 2026: a bright glint for a small act (a glow, a blink, a small card landing): energy above 2 kHz (N5 high ticks); recorded: hat_gem / hat_star / triangle
+    n = int(.14 * SR); tt = np.arange(n) / SR; f = 3520 * 2 ** (float(np.clip(p, -12, 12)) / 24)
+    x = (np.sin(2 * np.pi * f * tt) + .5 * np.sin(2 * np.pi * f * 1.5 * tt)) * env_exp(n, .03) * np.clip(tt / .001, 0, 1)
+    return x / (np.abs(x).max() + 1e-9) * g * .55
+
+
 def rewind(d=.8, g=1, p=0, r=None):   # a tape spin-back (the reel itself rushing past); recorded: vinyl_backspin / vinyl_rewind
     return move(d, g, p, -1, r)
 
 
-NEW_KINDS = {'rustle': rustle, 'move': move, 'touch': touch, 'snap': snap, 'blip': blip, 'swell': swell, 'resolve': resolve, 'chime': chime, 'zap': zap, 'rewind': rewind}
+NEW_KINDS = {'rustle': rustle, 'move': move, 'touch': touch, 'snap': snap, 'blip': blip, 'swell': swell, 'resolve': resolve, 'chime': chime, 'zap': zap, 'rewind': rewind, 'spark': spark}
 
 
 def place(s, x, x2=None):   # stereo from the element's place on screen (540 px wide); gentle, never hard left or right
@@ -524,6 +530,20 @@ def main(cues_path, out_path, narration=None):
     parts = len((B or {}).get('score') or []) or 1
     vok = takes >= 12 and min(wins) >= 4 and parts >= 2
     print(f"SOUND VARIETY: {'ok' if vok else 'low'}: {takes} distinct sound takes, {min(wins)}-{max(wins)} kinds in any 5 s, tuned pitch range {(max(tp) - min(tp)) if tp else 0:.0f} semitones over {len(tp)} cues, score in {parts} part{'s' if parts > 1 else ''}")
+    # BED LEVEL (14 Dec 2026, kit round): the bed under the voice and in the voice's gaps, in dB against the speech level (RMS of the loud voice frames).
+    # The 76 review: a bed loud enough to fill pauses masks the cues; too quiet and the reel sounds empty. ok: -24..-12 under the voice, -18..-6 in the gaps.
+    if B and float(np.abs(vox).max()) < 1e-4:
+        print('BED LEVEL: skip: no voice in this mix (fake voice) to measure the bed against')
+    elif B:
+        fr = 2400; nb = n // fr
+        def rms(x): return np.sqrt((x[:, :nb * fr].reshape(2, nb, fr) ** 2).mean(axis=(0, 2)) + 1e-12)
+        vr, br = rms(vox), rms(B.get('gain', .5) * b * duck)
+        sp = vr > np.percentile(vr, 60) * .5 if vr.max() > 0 else np.zeros(nb, bool); ref = float(np.median(vr[sp])) if sp.any() else 1.0
+        under = 20 * np.log10(float(np.median(br[sp])) / ref) if sp.any() else 0.0; gap = 20 * np.log10(float(np.median(br[~sp])) / ref) if (~sp).any() else under
+        bok = -24 <= under <= -12 and -18 <= gap <= -6
+        print(f"BED LEVEL: {'ok' if bok else 'off'}: the bed sits {under:+.1f} dB under the voice and {gap:+.1f} dB in its gaps (against the speech level; ok -24..-12 and -18..-6)")
+    hi = [st for st in stems if st['c']['k'] in ('spark', 'zap', 'chime')]
+    print(f"HIGH TICKS: {len(hi) / max(dur, .1):.2f} bright cues a second ({len(hi)}: spark, zap, chime; N5 wants 0.15+ a second)")
     mix = assemble(scale)
     fade = int(.004 * SR); mix[:, :fade] *= np.linspace(0, 1, fade); mix[:, -fade:] *= np.linspace(1, 0, fade)
     pcm = (np.clip(mix, -1, 1) * 32767).astype('<i2').T.copy()

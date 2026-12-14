@@ -30,6 +30,7 @@ MAP = {
     'kick':   ['impact-sounds/impactsoft_heavy_*', 'impact-sounds/impactsoft_medium_*', 'sonic-pi/bd_pure', 'sonic-pi/drum_bass_soft'],
     'bell':   ['impact-sounds/impactglass_light_*', 'impact-sounds/impactbell_heavy_*', 'sonic-pi/elec_bell', 'sonic-pi/perc_bell', 'sonic-pi/elec_chime'],
     'chime':  ['sonic-pi/elec_chime', 'sonic-pi/elec_triangle', 'sonic-pi/elec_bell', 'sonic-pi/perc_bell'],
+    'spark':  ['sonic-pi/hat_gem', 'sonic-pi/hat_star', 'sonic-pi/elec_triangle', 'sonic-pi/hat_snap'],   # 14 Dec: bright glints for small acts (N5)
     'zap':    ['sonic-pi/hat_zap', 'sonic-pi/hat_star', 'sonic-pi/hat_gem', 'sonic-pi/drum_cymbal_closed'],
     'rewind': ['sonic-pi/vinyl_backspin', 'sonic-pi/vinyl_rewind'],
     'rustle': ['rpg-audio/bookflip*', 'rpg-audio/bookopen*', 'rpg-audio/cloth*', 'sonic-pi/perc_swash', 'sonic-pi/vinyl_scratch'],
