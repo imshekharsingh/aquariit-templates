@@ -325,3 +325,11 @@ sounds (kenney.nl refuses the runner), one 4-chord loop the whole way (loudness 
   into the card). qa.calm_open (<= 1.8 s) and qa.calm_loop (<= 0.8 s) leave a declared opening and loop out of CALM; move qa.focus.from past the open.
 - **Loop + pause bait**: the last ~0.5 s zooms back to frame 0 (same photo, warm ground, the question); one skipped photo hides a detail only a pause
   catches, and the fixed carousel later shows it. Say it in the post text ("Did you spot what you skipped?").
+
+## Colour roles and a sound that keeps moving (kit round, 14 Dec 2026; client: "75 was better with colour definitions", "audio still monotonous")
+- **Two families, not one.** Card FRAMES and the CONTENT inside them sit in different colour families (30 deg+ of hue apart when both are coloured). 75 read clearly: teal frames over warm photos and a mint accent. 76 put frames, photos and accent in one plum-pink family, so nothing stood apart. `scripts/qa/colour-roles.mjs` (preflight row COLOUR ROLES, report only until 28 Dec 2026) measures it every 0.5 s and also flags two or more big saturated accent hues at once (one big accent per act).
+- **The mood reaches the cards.** Under `PL.grade`, every `PL.card` rim now takes the mood's glow (top edge 32 %, bottom 13 %; `PL.card(e, { mood: 0 })` opts out), so a mood change reads on the objects, not only on the ground.
+- **Bright sounds on small acts.** New kind `spark` (CC0 hat_gem / hat_star / triangle, synth fallback above 2 kHz): every other glow, every blink and every small card landing glints. N5 asks 0.15+ bright hits a second; 76 had 0. Mixer line HIGH TICKS.
+- **A frame early.** Taps, pops, nudges and blinks start one frame (LEAD .033 s) before the picture: the ear hears an attack late.
+- **Loops keep a soft rhythm.** A looped act inside REP_S (2.5 s) still sounds, at a third of the level, at most every 0.8 s (detail and spark cues only), instead of going silent after its first pass.
+- **Bed level.** Mixer line and draft row BED LEVEL (report only): the bed -24..-12 dB under the voice and -18..-6 dB in its gaps, against the speech level.

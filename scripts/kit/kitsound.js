@@ -30,7 +30,7 @@ var PS = (function(){
   var TRAV = [];   // the travel beats as the scene wrote them (reward, source, length): PB.timeline keeps only their times
   var OPT = { g: 1, tone: -38, keyDb: 6, gap: .12, off: [], light: true, lightAlpha: .3 }, ON = true, KEYS = [], installed = false, REPORT = null;
   var DETAIL = { tick: 1, blip: 1, snap: 1, touch: 1, tap: 1, click: 1, pop: 1, rustle: 1 }, AIRK = { move: 1, swish: 1, shimmer: 1, whoosh: 1, swell: 1 };
-  var BEAT_S = .25, MAX_1S = 3, AIR_S = .6, REP_S = 2.5;
+  var BEAT_S = .25, MAX_1S = 3, AIR_S = .6, REP_S = 2.5, SOFT_S = .8, LEAD = .033;   // LEAD: contact sounds start one frame early (the ear hears an attack late; 14 Dec)
   function on(o){ ON = true; if (o) for (var k in o) OPT[k] = o[k]; install(); return PS; }
   function off(){ ON = false; return PS; }
   function el(id){ if (!id || id.charAt(0) !== '#' || typeof document === 'undefined') return null; try { return document.querySelector(id.split(' ')[0]); } catch (e) { return null; } }
@@ -46,14 +46,16 @@ var PS = (function(){
   function moments(){ var out = [], dealN = 0, g = OPT.g;
     var pb = typeof PB !== 'undefined' && PB.cues ? PB.cues() : [], acts = typeof PB !== 'undefined' && PB.acts ? PB.acts() : [], pl = typeof PL !== 'undefined' && PL.timeline ? PL.timeline() : [];
     pb.forEach(function(c){ var e = el(c.id), x = xOf(e), t = c.t;
-      if (c.kind === 'deal') { var big = sizeOf(e) === 'large'; out.push({ t: t, kind: 'deal', id: c.id, pri: 3, cues: [{ t: t - .06, k: big ? 'snap' : 'pop', g: .9 * g, p: tune(t, 72, dealN++), x: x }] }); }
+      if (c.kind === 'deal') { var sz = sizeOf(e), big = sz === 'large', cs = [{ t: t - .06, k: big ? 'snap' : 'pop', g: .9 * g, p: tune(t, 72, dealN++), x: x }];
+        if (sz === 'small') cs.push({ t: t - .02, k: 'spark', g: .3 * g, p: tune(t, 88, dealN), x: x });   // a small thing landing also glints (bright, high band)
+        out.push({ t: t, kind: 'deal', id: c.id, pri: 3, cues: cs }); }
       else if (c.kind === 'become') out.push({ t: t, kind: 'become', id: c.id, pri: 3, cues: [{ t: t - .14, k: 'move', d: .34, g: .1 * g, dir: 1, x: x, r: .2 }, { t: t - .02, k: 'touch', g: 1 * g, x: x }] });
       else if (c.kind === 'travel') { var b = TRAV.filter(function(q){ return Math.abs(q.land - t) < .02; })[0], d = b ? Math.max(.25, b.d) : .34, rw = b && b.reward || 'ring';
         var src = b && b.from && b.from.nodeType ? xOf(b.from) : x;
         out.push({ t: t, kind: 'travel', id: c.id, pri: 3, cues: [{ t: t - d, k: 'move', d: d + .04, g: .12 * g, dir: 1, x: src, x2: x }, rw === 'burst' ? { t: t - .04, k: 'hit', g: .1 * g, p: 4, accent: true, x: x } : { t: t - .04, k: rw === 'pop' ? 'pop' : 'snap', g: 1 * g, p: tune(t, 72, 2), x: x }] }); }
       else if (c.kind === 'into') out.push({ t: t, kind: 'into', id: c.id, pri: 3, cues: [{ t: t + .12, k: 'swish', d: .45, g: .32 * g, x: 270 }] });
-      else if (c.kind === 'tap') out.push({ t: t, kind: 'tap', id: c.id, pri: 2, cues: [{ t: t - .02, k: 'touch', g: .8 * g, x: x }] });
-      else if (c.kind === 'pop') out.push({ t: t, kind: 'pop', id: c.id, pri: 2, cues: [{ t: t, k: 'pop', g: .7 * g, p: tune(t, 72, 3), x: x }] });
+      else if (c.kind === 'tap') out.push({ t: t, kind: 'tap', id: c.id, pri: 2, cues: [{ t: t - LEAD, k: 'touch', g: .8 * g, x: x }] });
+      else if (c.kind === 'pop') out.push({ t: t, kind: 'pop', id: c.id, pri: 2, cues: [{ t: t - LEAD, k: 'pop', g: .7 * g, p: tune(t, 72, 3), x: x }] });
       else if (c.kind === 'carry') out.push({ t: t, kind: 'carry', id: c.id, pri: 2, cues: [{ t: t + .05, k: 'move', d: .45, g: .1 * g, dir: 1, x: x }] });
       else if (c.kind === 'spot') out.push({ t: t, kind: 'spot', id: c.id, pri: 2, cues: [{ t: t - .04, k: 'move', d: .3, g: .12 * g, dir: 1, x: x }, { t: (c.until || t + 1) + .38, k: 'touch', g: .6 * g, x: x }] }); });
     // a card DRAWN part by part (PB.draw) sounds like it is drawn: a short pencil-and-paper rustle while its parts arrive (one per card, after the landing's own pop)
@@ -61,12 +63,12 @@ var PS = (function(){
       out.push({ t: t, kind: 'draw', id: d.id, pri: 1, cues: [{ t: t, k: 'rustle', d: Math.max(.25, Math.min(.6, d.t1 - d.at - .2)), g: .35 * g, p: i % 3, x: xOf(e) }] }); });
     var seen = {};
     acts.forEach(function(a){ var e = el(a.id), x = xOf(e), t = a.t0, n = seen[a.kind + a.id] = (seen[a.kind + a.id] || 0) + 1;
-      if (a.kind === 'nudge') out.push({ t: t, kind: 'nudge', id: a.id, pri: 1, cues: [{ t: t, k: 'tick', g: .55 * g, p: n % 3, x: x }] });
-      else if (a.kind === 'glow') out.push({ t: t, kind: 'glow', id: a.id, pri: 1, cues: [{ t: t + .05, k: 'blip', g: .5 * g, p: tune(t, 81, n), x: x }] });
+      if (a.kind === 'nudge') out.push({ t: t, kind: 'nudge', id: a.id, pri: 1, cues: [{ t: t - LEAD, k: 'tick', g: .55 * g, p: n % 3, x: x }] });
+      else if (a.kind === 'glow') out.push({ t: t, kind: 'glow', id: a.id, pri: 1, cues: [{ t: t + .02, k: n % 2 ? 'spark' : 'blip', g: .5 * g, p: tune(t, 81, n), x: x }] });   // every other glow a bright spark (N5 high ticks)
       else if (a.kind === 'emit') out.push({ t: t, kind: 'emit', id: a.id, pri: 2, cues: [{ t: t, k: 'shimmer', g: .45 * g, p: tune(t, 76, n) % 12, x: x }] });
       else if (a.kind === 'scan') out.push({ t: t, kind: 'scan', id: a.id, pri: 1, cues: [{ t: t + Math.min(.35, (a.t1 - a.t0) / 2), k: 'swish', d: Math.max(.3, Math.min(.7, a.t1 - a.t0)), g: .16 * g, x: x }] });
       else if (a.kind === 'scroll') out.push({ t: t, kind: 'scroll', id: a.id, pri: 1, cues: [{ t: t, k: 'rustle', d: Math.min(.6, a.t1 - a.t0), g: .6 * g, p: 0, x: x }] });
-      else if (a.kind === 'blink') out.push({ t: t, kind: 'blink', id: a.id, pri: 1, cues: [{ t: t, k: 'tick', g: .45 * g, p: 5, x: x }] }); });
+      else if (a.kind === 'blink') out.push({ t: t, kind: 'blink', id: a.id, pri: 1, cues: [{ t: t - LEAD, k: 'spark', g: .4 * g, p: 5, x: x }] }); });
     var landed = out.filter(function(m){ return m.kind === 'deal' || m.kind === 'travel' || m.kind === 'tap'; });
     pl.forEach(function(r){ if (r.kind !== 'arrive') return; if (landed.some(function(m){ return Math.abs(m.t - r.t0) < .1; })) return;
       var e = el(r.id); out.push({ t: r.t0, kind: 'arrive', id: r.id, pri: 2, cues: [{ t: r.t0 - .04, k: 'blip', g: .7 * g, p: tune(r.t0, 81, 1), x: xOf(e) }] }); });
@@ -132,7 +134,7 @@ var PS = (function(){
   // a run of the same element sound (3+ within 0.6 s of each other: ticks as photos fly past, a stagger of pops) climbs a scale instead of repeating one
   // pitch: tuned cues, played in full semitones by the mixer (scripts/showreel/samples.py swap tuned)
   var CLIMB = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
-  function climb(cues){ var by = {}; cues.forEach(function(c){ if ((!DETAIL[c.k] && c.k !== 'zap') || c.k === 'rustle' || c.tuned === false) return; (by[c.k] = by[c.k] || []).push(c); });
+  function climb(cues){ var by = {}; cues.forEach(function(c){ if ((!DETAIL[c.k] && c.k !== 'zap' && c.k !== 'spark') || c.k === 'rustle' || c.tuned === false) return; (by[c.k] = by[c.k] || []).push(c); });
     var runs = 0; for (var k in by) { var L = by[k].sort(function(a, b){ return a.t - b.t; }), run = [];
       var flush = function(){ if (run.length >= 3) { runs++; var p0 = run[0].p || 0; run.forEach(function(c, i){ c.p = p0 + CLIMB[Math.min(i, CLIMB.length - 1)]; c.tuned = true; }); } run = []; };
       L.forEach(function(c){ if (run.length && c.t - run[run.length - 1].t > .6) flush(); run.push(c); }); flush(); }
@@ -141,9 +143,12 @@ var PS = (function(){
     var hand = cues.filter(function(c){ return c.k !== 'voice'; }).map(function(c){ return +c.t; });
     var detT = cues.filter(function(c){ return DETAIL[c.k]; }).map(function(c){ return +c.t; }), airT = cues.filter(function(c){ return AIRK[c.k]; }).map(function(c){ return +c.t; });
     var near = function(arr, t, w){ return arr.some(function(u){ return Math.abs(u - t) < w; }); }, crowd = function(t){ for (var a = t - 1; a <= t; a += .05) { var n = detT.filter(function(u){ return u >= a && u < a + 1; }).length; if (n >= MAX_1S) return true; } return false; };
-    var REP = {};   // a looped act (a relay on repeat) sounds on its first pass and then at most every REP_S on the same object: a pattern, not a drone
+    var REP = {}, REPS = {};   // a looped act (a relay on repeat) sounds on its first pass and then at most every REP_S on the same object: a pattern, not a drone
     ms.forEach(function(m){ m.cued = near(hand, m.t, .3); if (m.cued) return;   // the scene already sounds this moment (a hand cue within 0.3 s): leave it
-      var rk = m.kind + ' ' + m.id; if (m.pri < 3 && REP[rk] != null && m.t - REP[rk] < REP_S) return; REP[rk] = m.t;
+      // a looped act keeps a SOFT rhythm to its end (14 Dec, 76 review: the save card's loop went silent after its first pass): inside REP_S it still sounds,
+      // at a third of the level and at most every SOFT_S, so the pattern is felt without a drone
+      var rk = m.kind + ' ' + m.id, soft = false; if (m.pri < 3 && REP[rk] != null && m.t - REP[rk] < REP_S) { if (REPS[rk] != null && m.t - REPS[rk] < SOFT_S) return; REPS[rk] = m.t; soft = true; } else REP[rk] = m.t;
+      if (soft) m.cues = m.cues.filter(function(c){ return DETAIL[c.k] || c.k === 'spark'; }).map(function(c){ return Object.assign({}, c, { g: (c.g || 1) * .35, soft: true }); });
       var ok = []; m.cues.forEach(function(c){ if (c.t < 0 || c.t >= C.dur) return; if (near(hand, c.t, OPT.gap)) return;
         if (DETAIL[c.k]) { if (near(detT, c.t, BEAT_S) || crowd(c.t)) return; detT.push(c.t); }
         else if (AIRK[c.k]) { if (near(airT, c.t, AIR_S)) return; airT.push(c.t); }
