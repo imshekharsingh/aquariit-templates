@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #cnt,#cnt2{left:316px;top:12px;width:84px;height:68px;border-radius:34px;font-weight:800;font-size:34px;line-height:68px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
 #cnt{background:#4a1d24;color:#ff8a5c}
 #cnt2{background:#12382f;color:#5fd6ad}
-#code{left:50px;top:360px;width:440px;height:330px;border-radius:26px}
+#code{left:50px;top:400px;width:440px;height:318px;border-radius:26px}
 #ctag{left:24px;top:16px;color:#5a2448;font-size:21px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 #c1,#c2,#c3,#c4,#c5{left:22px;width:400px;height:50px;white-space:pre;font-family:'DM Mono',monospace;color:#3a160c;font-size:20px;line-height:50px}
 #c1{top:56px}
@@ -65,7 +65,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#1a0b12}
 #e3{left:196px}
 #bcode{left:30px;top:308px;width:300px;height:40px;border-radius:10px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:16px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
 #bmt{left:0;top:250px;width:360px;text-align:center;color:#fbeef2;font-weight:800;font-size:28px;white-space:nowrap}
-#rm{left:226px;top:244px;width:254px;height:58px;border-radius:29px;background:#3a1420;color:#fbeef2;font-weight:700;font-size:22px;line-height:58px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,138,92,.4)}
+#rm{left:270px;top:408px;width:204px;height:40px;border-radius:20px;background:#3a1420;color:#fbeef2;font-weight:700;font-size:22px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,138,92,.4)}
 #fing,#fing2{left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(255,246,240,.12);border:3px solid rgba(255,246,240,.85);box-shadow:0 4px 10px rgba(0,0,0,.3);pointer-events:none}
 #big,#big2{left:0;top:124px;width:540px;height:86px;text-align:center;white-space:nowrap;font-weight:800}
 #big b,#big2 b{display:inline-block;font-size:75px;line-height:86px;vertical-align:middle}
@@ -1901,7 +1901,8 @@ var PB = (function(){
   var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
-  function reset(){ DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+  var PATHS = [];
+  function reset(){ PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
     if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
@@ -2043,6 +2044,25 @@ var PB = (function(){
     var z0 = el.style.zIndex; PK.fx(el, function(t){ el.style.zIndex = t >= at && t < until + .45 ? '6' : z0; return null; });
     list(o.aside).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, at, at + .35)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 - .05 * k, bri: 1 - .15 * k, tx: (o.dx || 0) * k } : null; }); });
     CUES.push({ t: +at.toFixed(3), kind: 'spot', id: idOf(el), until: +until.toFixed(3) }); return { t0: at, t1: until + .45 }; }
+  // PB.carry(el, poses, o) (client 14 Dec, "flow and transitions closer to Ref 42"): ONE object carries the story instead of card sets swapping (Ref 42: the chat
+  // becomes a window, the window an icon; the frame keeps one hero). poses = [[t, { s, tx, ty }], ...] in time order; from each t the object glides to that pose
+  // in o.d (0.45 s, ease in-out, no overshoot) and holds it; o.origin (default 'top center'). The parts around it come and go (deal / leave) while it stays.
+  function carry(el, poses, o){ o = o || {}; var d = o.d || .45, org = o.origin || '50% 0%';
+    PK.fx(el, function(t){ var s = 1, tx = 0, ty = 0; poses.forEach(function(q){ var k = SM(P(t, q[0], q[0] + d)), v = q[1]; s = s + ((v.s == null ? 1 : v.s) - s) * k; tx = tx + ((v.tx || 0) - tx) * k; ty = ty + ((v.ty || 0) - ty) * k; });
+      return { s: s, tx: tx, ty: ty, origin0: org }; });
+    poses.forEach(function(q){ CUES.push({ t: +q[0].toFixed(3), kind: 'carry', id: idOf(el) }); }); return poses; }
+  // PB.path(host, from, to, t0, t1, o) (Ref 42 L11, strip 2: a part travels along a VISIBLE dashed arc to its slot): draws the dashed quadratic arc from `from`
+  // to `to` (host px) that fades in o.lead (0.12 s) before t0 and away by t1 + o.tail (0.25 s; keep it short: a guide over text counts for TEXT CLEAR), and returns pos(q) on that arc (q 0..1) so the flyer follows the line it draws.
+  // o.arc (0.22) bends it sideways, o.color (accent), o.width (2 css px).
+  function path(host, from, to, t0, t1, o){ o = o || {}; var ar = o.arc == null ? .22 : o.arc, dx = to.x - from.x, dy = to.y - from.y, C = { x: from.x + dx / 2 - dy * ar, y: from.y + dy / 2 + dx * ar };
+    var pos = function(q){ var m = 1 - q; return { x: m * m * from.x + 2 * m * q * C.x + q * q * to.x, y: m * m * from.y + 2 * m * q * C.y + q * q * to.y }; };
+    var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
+    sv.setAttribute('data-pl', 'path'); sv.setAttribute('data-pl-ok', '1'); sv.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5;opacity:0';
+    pa.setAttribute('d', 'M' + from.x.toFixed(1) + ' ' + from.y.toFixed(1) + ' Q' + C.x.toFixed(1) + ' ' + C.y.toFixed(1) + ' ' + to.x.toFixed(1) + ' ' + to.y.toFixed(1));
+    pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', o.color || '#5fd6ad'); pa.setAttribute('stroke-width', String(o.width || 2)); pa.setAttribute('stroke-dasharray', '7 7'); pa.setAttribute('stroke-linecap', 'round');
+    sv.appendChild(pa); host.appendChild(sv); PATHS.push(sv);
+    var lead = o.lead == null ? .12 : o.lead, tail = o.tail == null ? .25 : o.tail; PK.fx(sv, function(t){ var k = SM(P(t, t0 - lead, t0)) * (1 - SM(P(t, t1, t1 + tail))); return { o: .75 * k }; });
+    CUES.push({ t: +t1.toFixed(3), kind: 'pop', id: idOf(sv) }); return pos; }
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
@@ -2062,9 +2082,9 @@ var PB = (function(){
     var moves = BEATS.filter(function(b){ return b.kind !== 'hold'; });
     if (!moves.length) { WARN.push('PB: no beats planned'); return; }
     if (moves[0].t0 > 1.0) WARN.push('PB: the first change of the picture starts at ' + moves[0].t0.toFixed(2) + ' s (by 1.0 s: the hook moves)');
-    var forms = BEATS.filter(function(b){ return b.kind === 'become' || b.kind === 'into'; }).map(function(b){ return b.at; }), pts = [0].concat(forms, [end]), gap = 0, g0 = 0;
+    var forms = BEATS.filter(function(b){ return b.kind === 'become' || b.kind === 'into'; }).map(function(b){ return b.at; }).concat(CUES.filter(function(c){ return c.kind === 'carry'; }).map(function(c){ return c.t; })).sort(function(a, b){ return a - b; }), pts = [0].concat(forms, [end]), gap = 0, g0 = 0;   // a carry (the hero changes size and place, the set around it changes) is a form change too
     for (var i = 1; i < pts.length; i++) if (pts[i] - pts[i - 1] > gap) { gap = pts[i] - pts[i - 1]; g0 = pts[i - 1]; }
-    if (gap > 9 + 1e-6) WARN.push('PB: no form change from ' + g0.toFixed(2) + ' s for ' + gap.toFixed(1) + ' s (one per 9 s at most: a become or an into; Ref 42 L9, pack T5)');
+    if (gap > 9 + 1e-6) WARN.push('PB: no form change from ' + g0.toFixed(2) + ' s for ' + gap.toFixed(1) + ' s (one per 9 s at most: a become, an into or a carry; Ref 42 L9, pack T5)');
     for (i = 0; i < moves.length; i++) { var n = moves.filter(function(b){ return b.t0 >= moves[i].t0 && b.t0 < moves[i].t0 + 2; }).length;
       if (n > 3) { WARN.push('PB: ' + n + ' beats start within 2 s of ' + moves[i].t0.toFixed(2) + ' s (busy, then rest: 3 at most; Ref 42 L15)'); break; } }
     var arrivals = BEATS.filter(function(b){ return b.kind === 'deal' || b.kind === 'become' || b.kind === 'travel' || b.kind === 'into'; }).length;
@@ -2166,7 +2186,7 @@ var PB = (function(){
     var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
-  return { draw: function(el, at, o){ need(); return drawParts(el, at, o); }, drawn: function(){ return DRAWN.slice(); }, spot: spot, world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+  return { draw: function(el, at, o){ need(); return drawParts(el, at, o); }, drawn: function(){ return DRAWN.slice(); }, spot: spot, carry: carry, path: path, world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
 })();
 /*beats:end*/
 if (typeof PB !== 'undefined') PB.install();   // BEATS (13 Dec 2026, scripts/kit/beats.js): the story beats are planned in build() with PB.plan (design/gold.md "Beat planner")
@@ -2180,6 +2200,7 @@ if (typeof PB !== 'undefined') PB.install();   // BEATS (13 Dec 2026, scripts/ki
 //                   into -> a soft swish as the old set makes room
 //   PB.act / relay  tap -> touch · pop -> pop · nudge -> tick · glow -> a high soft blip · emit -> a short shimmer · scan -> a breath of air · scroll -> rustle
 //                   blink -> one tick on its first blink
+//   PB.carry        carry -> soft air as the hero glides to its next pose
 //   PB.spot         spot -> air as it jumps forward + a touch as it settles · PB.draw -> a short pencil-and-paper rustle while the parts arrive
 //   PL.arrive       a ring on its own (not already a deal or travel landing) -> a blip
 // Clean, not busy: a cue the scene placed by hand within 0.12 s wins (the auto one is dropped); beats come before acts; at most 3 element sounds in any
@@ -2225,6 +2246,7 @@ var PS = (function(){
       else if (c.kind === 'into') out.push({ t: t, kind: 'into', id: c.id, pri: 3, cues: [{ t: t + .12, k: 'swish', d: .45, g: .32 * g, x: 270 }] });
       else if (c.kind === 'tap') out.push({ t: t, kind: 'tap', id: c.id, pri: 2, cues: [{ t: t - .02, k: 'touch', g: .8 * g, x: x }] });
       else if (c.kind === 'pop') out.push({ t: t, kind: 'pop', id: c.id, pri: 2, cues: [{ t: t, k: 'pop', g: .7 * g, p: tune(t, 72, 3), x: x }] });
+      else if (c.kind === 'carry') out.push({ t: t, kind: 'carry', id: c.id, pri: 2, cues: [{ t: t + .05, k: 'move', d: .45, g: .1 * g, dir: 1, x: x }] });
       else if (c.kind === 'spot') out.push({ t: t, kind: 'spot', id: c.id, pri: 2, cues: [{ t: t - .04, k: 'move', d: .3, g: .12 * g, dir: 1, x: x }, { t: (c.until || t + 1) + .38, k: 'touch', g: .6 * g, x: x }] }); });
     // a card DRAWN part by part (PB.draw) sounds like it is drawn: a short pencil-and-paper rustle while its parts arrive (one per card, after the landing's own pop)
     (typeof PB !== 'undefined' && PB.drawn ? PB.drawn() : []).forEach(function(d, i){ if (d.parts < 2) return; var e = el(d.id), t = d.at + .28;
@@ -2316,7 +2338,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
-(function(){ var O = {"rim":"#page2","soften":"#none-here"}, base = null;
+(function(){ var O = {"rim":"#page","soften":"#none-here"}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
@@ -2339,6 +2361,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // POS1(t): the broken carousel: one fast flick throws it from photo 1 to 7 (the hook), a second flick throws it back (on "flies"); a fling with a short overshoot
   function fling(t, t0, a, b){ var d = .95, k = P(t, t0, t0 + d); if (k <= 0) return a; var e = 1 - Math.pow(1 - k, 3.2), o = Math.sin(Math.PI * P(t, t0 + d * .62, t0 + d + .25)) * .12 * (b > a ? 1 : -1); return a + (b - a) * e + o; }
   function pos1(t){ return t < A.fly ? fling(t, A.f1, 0, 6) + .2 * Math.sin(Math.PI * P(t, A.f1 + 1.6, A.f1 + 2.5)) + .12 * Math.sin(Math.PI * P(t, A.f1 + 3.3, A.f1 + 4.0)) : fling(t, A.fly, 6, 0); }   // between flicks the thumb pushes on and the strip bounces at its end (still stuck on 7)
+  function posA(t){ return t < A.bec3 ? pos1(t) : pos2(t); }   // ONE carousel: broken until the code beat ends, fixed after
   function skipped(t){ var p = pos1(t); return t < A.f1 ? 0 : t < A.fly ? Math.max(0, Math.min(5, Math.floor(p + .5) - 1 + (p > 5.5 ? 0 : 0))) : Math.max(0, Math.min(5, Math.floor(6 - p + .5) - 1)); }
   // POS2(t): the fixed carousel steps exactly one photo per flick (glide spring: a 3 % overshoot, settled in .5 s)
   function pos2(t){ var p = 0; for (var k = 0; k < A.steps.length; k++){ var q = P(t, A.steps[k], A.steps[k] + .42); if (q > 0) p += 1 - Math.pow(1 - q, 3) + .06 * Math.sin(Math.PI * Math.min(1, q * 1.4)) * (1 - q); } return p; }
@@ -2357,7 +2380,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.COVER = 1.4;
     T = PL.use('web', { ground: '#1a0b12', accent: MINT, text: INK });
     var hero = $('hero'), page = $('page'), tog = $('tog'), code = $('code'), tok = $('tok'), page2 = $('page2'), tog2 = $('tog2'), badge = $('badge'), hook = $('hook');
-    var HC = [[0, 270, 470], [A.tog, 270, 520], [A.bec2, 270, 520], [A.bec3, 270, 500], [A.into, 270, 498]];
+    var HC = [[0, 270, 470], [A.tog, 270, 520], [A.bec2 - .3, 270, 330], [A.bec3 - .05, 270, 500], [A.into, 270, 498]];   /* the light pools just under the hero (it also keeps the lower third from reading as empty ground: SPREAD) */   // the ground light FOLLOWS the carousel (Ref 42: the warm light lives behind the hero, wherever it goes)
+    var heroY = function(t){ var y = HC[0][2]; for (var i = 1; i < HC.length; i++) y = mixv(y, HC[i][2], E.inOut3(P(t, HC[i][0], HC[i][0] + .45))); return y; };
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
     // this reel's motion palette: GLIDE (design/kit-styles.json rotation; 74 crisp, 75 bouncy). Its sideways deal and drift follow the carousel's own direction
@@ -2367,8 +2391,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // a coral pool while the flick skips, a mint pool from the fix on
     var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,120,105' : '130,60,44', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.08 * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
-    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))) }; });
-    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)) }; });
+    PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))), ty: heroY(t) - 460 }; });
+    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)), ty: heroY(t) - 460 }; });
     [page, tog, code, page2, tog2, badge].forEach(function(c){ PL.card(c); });
     page.style.background = page2.style.background = 'linear-gradient(180deg,#3a1a2a,#2c1220)'; tog.style.background = tog2.style.background = 'linear-gradient(180deg,#43202f,#331725)'; badge.style.background = 'linear-gradient(180deg,#733563,#622a54)'; code.style.background = 'linear-gradient(180deg,#733563,#622a54)';
     [page, page2, tog, tog2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(255,226,214,.28),inset 0 0 0 1px rgba(255,190,210,.14),' + c.style.boxShadow; });
@@ -2395,30 +2419,51 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .5)); return { ty: 30 * (1 - k) }; });
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
+    // ONE OBJECT CARRIES THE STORY (client 14 Dec, "flow and transitions closer to Ref 42"; PB.carry): the carousel never leaves. It steps up and back while the
+    // code comes in under it, the fix line flies out of the code ONTO it along a dashed arc, then it grows back, fixed, and finally folds into the save card.
+    page2.style.display = 'none'; tok.style.display = 'none'; if ($('fing2').parentNode !== page) page.appendChild($('fing2'));
+    PB.carry(page, [[A.bec2 - .3, { s: .72, ty: -156 }], [A.bec3 - .05, { s: 1, ty: -72 }]]);   // up and smaller for the code beat (top 140), back to full size above the fixed counter (top 218)
     PB.plan([
-      { kind: 'deal', at: -.3, els: [page], word: 'swipe' },   /* already landing at frame 0: the carousel is the hero from the first frame */            // set 1: the shop carousel, the first flick already thrown
+      { kind: 'deal', at: -.3, els: [page], word: 'swipe' },   /* already landing at frame 0: the carousel is the hero from the first frame */
       { kind: 'deal', at: -.45, els: [tog], from: { x: -110, y: 0 }, word: 'swipe' },                                  // the SKIPPED counter is there from the start, so it counts the first flick
-      { kind: 'become', at: A.bec2, from: page, to: code, inner: [$('ctag'), $('c1'), $('c2'), $('c3'), $('c4')], leave: [tog], select: .4, word: 'Add' },   // set 2: the carousel becomes its CSS
-      { kind: 'deal', at: A.bec2 + .45, els: [$('rm')], from: { x: 60, y: 0 }, word: 'Add' },   /* the damage stays in view while the CSS fixes it (second actor in the code hold) */
-      { kind: 'deal', at: A.ct0, els: [tok], from: { x: 0, y: 90 }, word: 'scroll' },                                // the new line arrives under the card, clear of the code text, then rises into its slot
-      { kind: 'travel', land: A.chip, el: tok2, from: tok, slot: $('cslot'), reward: 'pop', word: 'always' },         // and travels into it
-      { kind: 'become', at: A.bec3, from: code, to: page2, inner: [$('h1b'), $('sbb')], leave: [$('rm')], select: .4, word: 'Now' },  // set 3: the CSS becomes the same carousel, stepping
-      { kind: 'deal', at: A.tog2, els: [tog2], from: { x: -110, y: 0 }, word: 'flick' },                              // the counter, now 0
-      { kind: 'into', at: A.into, out: [page2, tog2], 'in': [badge], rise: .05, word: 'Save' }                         // the save card
+      { kind: 'deal', at: A.bec2, els: [code], from: { x: 0, y: 80 }, word: 'Add' },   /* rises while the counter drops away: the lower third is never empty (SPREAD) */                               // the code rises in under the carousel as the counter drops away
+      { kind: 'deal', at: A.bec2 + .5, els: [$('rm')], from: { x: 40, y: 0 }, word: 'Add' },                             // the damage chip rides the code card's corner
+      { kind: 'deal', at: A.ct0, els: [tok2], from: { x: 0, y: 30 }, word: 'scroll' },                                  // the new line writes itself into its slot
+      { kind: 'deal', at: A.bec3 - .05, els: [tog2], from: { x: -110, y: 0 }, word: 'Now' },   /* slides in as the code drops away (hand-over) */                                // the counter, now 0
+      { kind: 'into', at: A.into, out: [page, tog2], 'in': [badge], rise: .05, word: 'Save' }                           // the carousel folds into the save card
     ], { dur: DUR, endCard: 2.5, draw: true });   // every dealt card and every become is DRAWN part by part (PB.draw, client 13 Dec 21:34 IST)
 
+    // clean hand-overs (Ref 42: the old part leaves with an ease-in while the next settles; never two solid sets): the counter drops away as the code rises,
+    // the code and its chip drop away before the carousel grows back
+    var leave = function(el, t0, dy){ PK.fx(el, function(t){ var k = P(t, t0, t0 + .32); k = k * k; return k > 0 ? { ty: dy * k, o: 1 - k, s: 1 - .04 * k } : null; }); };
+    leave(tog, A.bec2 - .25, 60); leave(code, A.bec3 - .42, 60); leave($('rm'), A.bec3 - .42, 60);
+    // THE FIX FLIES ONTO THE CAROUSEL (Ref 42 strip 2: a visible dashed arc into a waiting slot, ease-in, a burst on contact, on the key word's frame)
+    var pchip = $('pchip') || (function(){ var n = document.createElement('div'); n.id = 'pchip'; n.className = 'a'; n.textContent = 'snap-stop: always'; page.appendChild(n); return n; })();
+    var fly = $('fly') || (function(){ var n = document.createElement('div'); n.id = 'fly'; n.className = 'a'; n.textContent = 'snap-stop: always'; page.parentNode.appendChild(n); return n; })();
+    [pchip, fly].forEach(function(n){ n.style.cssText += ';width:200px;height:34px;border-radius:9px;background:#14332f;color:' + MINT + ";font-family:'DM Mono',monospace;font-size:15px;line-height:34px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)"; });
+    pchip.style.left = '236px'; pchip.style.top = '16px'; fly.style.left = '-100px'; fly.style.top = '-17px'; fly.setAttribute('data-ps-light', 'off');
+    A.land = A.chip - .1; A.fly0 = A.land - .36;   // lands on the frame "always" is spoken (the caption key word turns mint on the same frame)
+    var src = { x: code.offsetLeft + tok2.offsetLeft + tok2.offsetWidth - 20, y: code.offsetTop + tok2.offsetTop + tok2.offsetHeight / 2 },
+        dst = { x: page.offsetLeft + 230 + (236 + 100 - 230) * .72, y: page.offsetTop - 156 + (16 + 17) * .72 };
+    var arc = PB.path(page.parentNode, src, dst, A.fly0, A.land, { color: MINT, arc: .36 });
+    PK.fx(fly, function(t){ if (t < A.fly0 - .02 || t >= A.land) return { o: 0 }; var q = P(t, A.fly0, A.land); q = q * q; var p = arc(q); return { tx: p.x, ty: p.y, s: 1 - .28 * q, o: 1 }; });
+    PK.fx(pchip, function(t){ return { o: t >= A.land ? 1 : 0, s: 1 + .08 * Math.sin(Math.PI * P(t, A.land, A.land + .25)) }; });
+    PL.burst(pchip, A.land, { color: MINT, rays: 18, id: 'fix-lands' });
+    // the ripple: the fix runs through the photos, one after another (2 frames apart), then the counter on the code corner reads 0
+    [].forEach.call($('strip1').children, function(ph, i){ var t0 = A.land + .08 + .067 * i; PK.fx(ph, function(t){ return { s: 1 + .06 * Math.sin(Math.PI * P(t, t0, t0 + .3)) }; }); });
+    // the key word of the hook gets its picture on the same frame: "five" -> a burst on the counter
+    var w5 = V.words[5] ? V.words[5].s - V.lead : 1.4; PL.burst($('cnt'), w5, { color: ALERT, rays: 14, id: 'five' });
     // ===== THE CAST (several relevant things in play, cause and reaction in sequence) =====
     // problem: the strip FLIES (fling with a short overshoot), each dot lights as its photo passes the centre, the counter ticks per skipped photo, a fingertip throws each flick
-    PK.fx($('strip1'), function(t){ return { tx: X0 - STEP * pos1(t) }; });
-    PK.fx($('vp1'), function(t){ return { o: 1 - .8 * E.inOut3(P(t, A.bec2 - .5, A.bec2 - .1)) }; });   // the photos dim as the page is selected, so the become never drops a bright strip in one frame (OQA POP)
-    PK.fx($('strip2'), function(t){ return { tx: X0 - STEP * pos2(t) }; });
+    PK.fx($('strip1'), function(t){ return { tx: X0 - STEP * posA(t) }; });
+        PK.fx($('strip2'), function(t){ return { tx: X0 - STEP * pos2(t) }; });
     PK.fx($('bstrip'), function(t){ return { tx: MX0 - MSTEP * posM(t) }; });
-    [].forEach.call($('dots1').children, function(d, i){ PK.fx(d, function(t){ var on = Math.max(0, 1 - Math.abs(pos1(t) - i) * 1.6); return { sx: 1 + 1.4 * on, o: .55 + .45 * on }; }); });
+    [].forEach.call($('dots1').children, function(d, i){ PK.fx(d, function(t){ var on = Math.max(0, 1 - Math.abs(posA(t) - i) * 1.6), c = t >= A.land ? MINT : '#ff9f7a'; if (d.style.background !== c) d.style.background = c; return { sx: 1 + 1.4 * on, o: .55 + .45 * on }; }); });   // the dots turn mint the moment the fix lands
     [].forEach.call($('dots2').children, function(d, i){ PK.fx(d, function(t){ var on = Math.max(0, 1 - Math.abs(pos2(t) - i) * 1.6); return { sx: 1 + 1.4 * on, o: .55 + .45 * on }; }); });
     [].forEach.call($('dots1').children, function(d){ d.style.background = '#ff9f7a'; }); [].forEach.call($('dots2').children, function(d){ d.style.background = MINT; });
     [$('e1'), $('e2'), $('e3')].forEach(function(d, i){ d.style.background = MINT; PK.fx(d, function(t){ var on = Math.max(0, 1 - Math.abs(Math.min(2, posM(t)) - i) * 1.6); return { s: 1 + .35 * on, o: .4 + .6 * on }; }); });
     // the photo under the centre lifts a little as it lands (the reaction where the flick ends)
-    [].forEach.call($('strip2').children, function(p, i){ PK.fx(p, function(t){ var on = Math.max(0, 1 - Math.abs(pos2(t) - i) * 1.2); return { s: 1 + .05 * on }; }); });
+    [].forEach.call($('strip1').children, function(p, i){ PK.fx(p, function(t){ if (t < A.bec3) return null; var on = Math.max(0, 1 - Math.abs(pos2(t) - i) * 1.2); return { s: 1 + .05 * on }; }); });
     var swipe = function(el, t0, d, x0, x1, y){ PK.fx(el, function(t){ var k = P(t, t0, t0 + d), o = Math.sin(Math.PI * Math.min(1, P(t, t0 - .12, t0 + d + .15))); return { tx: mixv(x0, x1, E.out3(k)), ty: y, o: .95 * o }; }); };
     var fing = $('fing'), fing2 = $('fing2');
     PK.fx(fing, function(t){ var g = function(t0, a, b){ var k = P(t, t0 - .1, t0 + .3), o = Math.sin(Math.PI * P(t, t0 - .25, t0 + .45)); return o > 0 ? { tx: mixv(a, b, E.out3(k)), ty: 168, o: .9 * o } : null; }; return g(A.f1, 360, 110) || g(A.f1 + 1.75, 280, 220) || g(A.f1 + 3.45, 270, 220) || g(A.fly, 110, 360) || { o: 0 }; });
@@ -2434,19 +2479,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PB.draw(big2, A.big2, { body: false }); PK.fx(big2, function(t){ if (t < A.big2) return { o: 0 }; var k = P(t, A.into - .25, A.into + .05); return k > 0 ? { o: 1 - k, s: 1 - .1 * k } : null; });
     if (A.steps[1]) PB.spot(big2, A.steps[1] + .35, A.steps[1] + .8, { s: 1.08, dy: 6 });   // the giant number jumps forward once, on "next"
     
-    PB.act('emit', A.f1 + 1.7, { el: $('cnt'), n: 6, fx: .5, fy: .5, reach: 60, color: ALERT });   // quiet stretches get a second actor (76 critic round 1, item 9): the counter sparks as it hits 5, the card nudges
+   // quiet stretches get a second actor (76 critic round 1, item 9): the counter sparks as it hits 5, the card nudges
 
     PB.act('nudge', A.chip + 1.2, { el: $('rm'), deg: 10, d: .6 });
     PB.act('pop', A.f1 + 2.1, { el: $('cnt'), amp: .14 }); PB.act('scan', A.f1 + 2.6, { el: $('vp1'), color: 'rgba(255,190,170,.5)', d: .7 });    // between the two flicks the damage is re-read: the counter pops, a light runs over the strip, the counter card glows
     PK.fx($('cnt'), function(t){ var s = 0, k; for (k = 1; k <= 5; k++){ var tk = A.f1 + .1 + k * .11; s = Math.max(s, Math.sin(Math.PI * P(t, tk, tk + .16))); } return { s: 1 + .12 * s }; });
     PB.act('nudge', A.fly + 1.3, { el: tog, deg: 4 });
     // code: the slot waits, the line asks to go in; the SKIPPED 5 chip waits beside it and answers as the line lands
-    PB.act('blink', A.ct0 + .2, { el: $('c3'), x: $('cslot').offsetLeft + 4, until: A.chip - .3, color: INK });
-    PB.act('glow', A.ct0 + .45, { el: tok, color: 'rgba(140,240,203,.85)', d: .8 });
+    PB.act('glow', A.ct0 + .45, { el: tok2, color: 'rgba(140,240,203,.85)', d: .8 });
     PB.act('scan', A.ct0 + .3, { el: $('c2'), color: 'rgba(255,255,255,.7)', d: .6 });
     PB.act('nudge', A.ct0 + .1, { el: $('rm'), deg: 16, d: .6 }); PB.act('glow', A.ct0 + .5, { el: $('rm'), color: 'rgba(255,138,92,.8)', d: .8 });
     PK.fx($('rm'), function(t){ var k = P(t, A.chip + .05, A.chip + .2); if (k > 0 && $('rm').textContent !== (k > .5 ? 'Skipped: 0' : 'Skipped: 5')) $('rm').textContent = k > .5 ? 'Skipped: 0' : 'Skipped: 5'; $('rm').style.color = k > .5 ? '#9de9cd' : INK; return null; });
-    PK.fx($('c5'), function(t){ var k = E.out3(P(t, A.chip + .35, A.chip + .75)); return { o: k, tx: -10 * (1 - k) }; });   // the rule reads out once the line is in: fills the card's lower half with the meaning
+       // the rule reads out once the line is in: fills the card's lower half with the meaning
     PB.act('glow', A.chip + .05, { el: $('rm'), color: 'rgba(140,240,203,.9)', d: .9 }); PB.act('pop', A.chip + .1, { el: $('rm'), amp: .12 });
     PB.act('scan', A.chip + .25, { el: $('c3'), color: 'rgba(95,214,173,.55)', d: .7 });
     // fix: each flick steps one photo; the counter stays 0 and pops on every landing, sparks from the landed photo on the key word
@@ -2456,10 +2500,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     
     // end: the save card's mini strip keeps stepping one photo at a time, its dots step with it, the card glows
      
-    PK.fx(tok, function(t){ return t >= A.chip - .34 ? { o: 0 } : null; });   // the dealt line hands over to its travelling copy
     PL.arrive(tog, A.fly + .95, { id: 'skipped', color: ALERT });
-    PL.arrive(tok2, A.chip, { id: 'line-in', color: MINT });
-    if (typeof PA !== 'undefined') { PA.edgeLight(code, A.chip + .05, { color: '#8cf0cb', peak: .8 }); PA.edgeLight(page2, A.bec3 + .5, { color: '#8cf0cb', peak: .7 }); }
+    if (typeof PA !== 'undefined') { PA.edgeLight(code, A.chip + .05, { color: '#8cf0cb', peak: .8 }); PA.edgeLight(page, A.bec3 + .5, { color: '#8cf0cb', peak: .7 }); }
     [[code, A.bec2 + .7, A.bec3], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
     [badge].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 1.2 * Math.sin(2 * Math.PI * t / 3.4 + i) }; }); });
     PL.rings(badge, { from: A.into + 1.2, to: DUR, id: 'end-halo' });

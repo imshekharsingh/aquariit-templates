@@ -303,3 +303,8 @@ viewers past 3 s, it replaces its channel's gold (gold.json, this file and the s
 `SC.press`, `SC.deal`, `SC.rowEmbed` (+ accent seam), `SC.fill`, `SC.pop`, `SC.downgrade` (strike, then the new value springs), `SC.fan`, `SC.floatDrop`, `SC.lockup`, `SC.plunge`, `SC.spot`.
 Own markers (/*shotcraft:begin*/ in scripts/channel3/kit-inline.mjs), so no scene changes until one inlines it. Proven by before/after: deal, rowEmbed, downgrade (review/kit/shotcraft/README.md);
 the others are tested only. A reel uses a recipe only with its own before/after. Test: scripts/qa/shotcraft-test.mjs.
+
+## Carry and visible path (client 14 Dec 2026: "flow and transitions closer to Ref 42", "avoid monotony")
+- PB.carry(el, [[t, { s, tx, ty }], ...]): ONE hero stays on stage and changes size and place (0.45 s, ease in-out, no overshoot) while the parts around it come and go. A carry counts as a form change for the 9 s rule. Use it in place of card-set swaps (become) when the reel is about one object being fixed. It breaks the card-swap sameness of 74/75. 76 is the first reel to use it: the carousel steps up for the code, takes the fix, then grows back.
+- PB.path(host, from, to, t0, t1, o) draws the dashed arc a part flies along (Ref 42 strip 2) and returns pos(q). Fly it ease-in (q*q), land it on the key word's frame with PL.burst, and bend the arc away from text: a guide over text counts for TEXT CLEAR.
+- Hand-overs: the old part leaves with an ease-in (down 60 px, fade over 0.32 s) WHILE the next one arrives, so the lower third is never empty (SPREAD) and two solid sets never overlap (M1 ghosts 0). The ground light pool sits just UNDER the hero: it follows the hero and keeps the lower third from reading as flat ground.

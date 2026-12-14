@@ -7,6 +7,7 @@
 //                   into -> a soft swish as the old set makes room
 //   PB.act / relay  tap -> touch · pop -> pop · nudge -> tick · glow -> a high soft blip · emit -> a short shimmer · scan -> a breath of air · scroll -> rustle
 //                   blink -> one tick on its first blink
+//   PB.carry        carry -> soft air as the hero glides to its next pose
 //   PB.spot         spot -> air as it jumps forward + a touch as it settles · PB.draw -> a short pencil-and-paper rustle while the parts arrive
 //   PL.arrive       a ring on its own (not already a deal or travel landing) -> a blip
 // Clean, not busy: a cue the scene placed by hand within 0.12 s wins (the auto one is dropped); beats come before acts; at most 3 element sounds in any
@@ -52,6 +53,7 @@ var PS = (function(){
       else if (c.kind === 'into') out.push({ t: t, kind: 'into', id: c.id, pri: 3, cues: [{ t: t + .12, k: 'swish', d: .45, g: .32 * g, x: 270 }] });
       else if (c.kind === 'tap') out.push({ t: t, kind: 'tap', id: c.id, pri: 2, cues: [{ t: t - .02, k: 'touch', g: .8 * g, x: x }] });
       else if (c.kind === 'pop') out.push({ t: t, kind: 'pop', id: c.id, pri: 2, cues: [{ t: t, k: 'pop', g: .7 * g, p: tune(t, 72, 3), x: x }] });
+      else if (c.kind === 'carry') out.push({ t: t, kind: 'carry', id: c.id, pri: 2, cues: [{ t: t + .05, k: 'move', d: .45, g: .1 * g, dir: 1, x: x }] });
       else if (c.kind === 'spot') out.push({ t: t, kind: 'spot', id: c.id, pri: 2, cues: [{ t: t - .04, k: 'move', d: .3, g: .12 * g, dir: 1, x: x }, { t: (c.until || t + 1) + .38, k: 'touch', g: .6 * g, x: x }] }); });
     // a card DRAWN part by part (PB.draw) sounds like it is drawn: a short pencil-and-paper rustle while its parts arrive (one per card, after the landing's own pop)
     (typeof PB !== 'undefined' && PB.drawn ? PB.drawn() : []).forEach(function(d, i){ if (d.parts < 2) return; var e = el(d.id), t = d.at + .28;

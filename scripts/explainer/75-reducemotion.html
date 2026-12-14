@@ -1890,7 +1890,8 @@ var PB = (function(){
   var unit = function(e){ var r = e.getBoundingClientRect(), w = e.offsetWidth || r.width; return r.width ? w / r.width : 1; };
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
-  function reset(){ DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+  var PATHS = [];
+  function reset(){ PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
     if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
@@ -2032,6 +2033,25 @@ var PB = (function(){
     var z0 = el.style.zIndex; PK.fx(el, function(t){ el.style.zIndex = t >= at && t < until + .45 ? '6' : z0; return null; });
     list(o.aside).forEach(function(e){ PK.fx(e, function(t){ var k = OUT3(P(t, at, at + .35)) * (1 - OUT3(P(t, until, until + .45))); return k > 0 ? { s: 1 - .05 * k, bri: 1 - .15 * k, tx: (o.dx || 0) * k } : null; }); });
     CUES.push({ t: +at.toFixed(3), kind: 'spot', id: idOf(el), until: +until.toFixed(3) }); return { t0: at, t1: until + .45 }; }
+  // PB.carry(el, poses, o) (client 14 Dec, "flow and transitions closer to Ref 42"): ONE object carries the story instead of card sets swapping (Ref 42: the chat
+  // becomes a window, the window an icon; the frame keeps one hero). poses = [[t, { s, tx, ty }], ...] in time order; from each t the object glides to that pose
+  // in o.d (0.45 s, ease in-out, no overshoot) and holds it; o.origin (default 'top center'). The parts around it come and go (deal / leave) while it stays.
+  function carry(el, poses, o){ o = o || {}; var d = o.d || .45, org = o.origin || '50% 0%';
+    PK.fx(el, function(t){ var s = 1, tx = 0, ty = 0; poses.forEach(function(q){ var k = SM(P(t, q[0], q[0] + d)), v = q[1]; s = s + ((v.s == null ? 1 : v.s) - s) * k; tx = tx + ((v.tx || 0) - tx) * k; ty = ty + ((v.ty || 0) - ty) * k; });
+      return { s: s, tx: tx, ty: ty, origin0: org }; });
+    poses.forEach(function(q){ CUES.push({ t: +q[0].toFixed(3), kind: 'carry', id: idOf(el) }); }); return poses; }
+  // PB.path(host, from, to, t0, t1, o) (Ref 42 L11, strip 2: a part travels along a VISIBLE dashed arc to its slot): draws the dashed quadratic arc from `from`
+  // to `to` (host px) that fades in o.lead (0.12 s) before t0 and away by t1 + o.tail (0.25 s; keep it short: a guide over text counts for TEXT CLEAR), and returns pos(q) on that arc (q 0..1) so the flyer follows the line it draws.
+  // o.arc (0.22) bends it sideways, o.color (accent), o.width (2 css px).
+  function path(host, from, to, t0, t1, o){ o = o || {}; var ar = o.arc == null ? .22 : o.arc, dx = to.x - from.x, dy = to.y - from.y, C = { x: from.x + dx / 2 - dy * ar, y: from.y + dy / 2 + dx * ar };
+    var pos = function(q){ var m = 1 - q; return { x: m * m * from.x + 2 * m * q * C.x + q * q * to.x, y: m * m * from.y + 2 * m * q * C.y + q * q * to.y }; };
+    var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
+    sv.setAttribute('data-pl', 'path'); sv.setAttribute('data-pl-ok', '1'); sv.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5;opacity:0';
+    pa.setAttribute('d', 'M' + from.x.toFixed(1) + ' ' + from.y.toFixed(1) + ' Q' + C.x.toFixed(1) + ' ' + C.y.toFixed(1) + ' ' + to.x.toFixed(1) + ' ' + to.y.toFixed(1));
+    pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', o.color || '#5fd6ad'); pa.setAttribute('stroke-width', String(o.width || 2)); pa.setAttribute('stroke-dasharray', '7 7'); pa.setAttribute('stroke-linecap', 'round');
+    sv.appendChild(pa); host.appendChild(sv); PATHS.push(sv);
+    var lead = o.lead == null ? .12 : o.lead, tail = o.tail == null ? .25 : o.tail; PK.fx(sv, function(t){ var k = SM(P(t, t0 - lead, t0)) * (1 - SM(P(t, t1, t1 + tail))); return { o: .75 * k }; });
+    CUES.push({ t: +t1.toFixed(3), kind: 'pop', id: idOf(sv) }); return pos; }
   function plan(beats, o){ need(); OPT = o || {}; var prev = -1;
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
@@ -2051,9 +2071,9 @@ var PB = (function(){
     var moves = BEATS.filter(function(b){ return b.kind !== 'hold'; });
     if (!moves.length) { WARN.push('PB: no beats planned'); return; }
     if (moves[0].t0 > 1.0) WARN.push('PB: the first change of the picture starts at ' + moves[0].t0.toFixed(2) + ' s (by 1.0 s: the hook moves)');
-    var forms = BEATS.filter(function(b){ return b.kind === 'become' || b.kind === 'into'; }).map(function(b){ return b.at; }), pts = [0].concat(forms, [end]), gap = 0, g0 = 0;
+    var forms = BEATS.filter(function(b){ return b.kind === 'become' || b.kind === 'into'; }).map(function(b){ return b.at; }).concat(CUES.filter(function(c){ return c.kind === 'carry'; }).map(function(c){ return c.t; })).sort(function(a, b){ return a - b; }), pts = [0].concat(forms, [end]), gap = 0, g0 = 0;   // a carry (the hero changes size and place, the set around it changes) is a form change too
     for (var i = 1; i < pts.length; i++) if (pts[i] - pts[i - 1] > gap) { gap = pts[i] - pts[i - 1]; g0 = pts[i - 1]; }
-    if (gap > 9 + 1e-6) WARN.push('PB: no form change from ' + g0.toFixed(2) + ' s for ' + gap.toFixed(1) + ' s (one per 9 s at most: a become or an into; Ref 42 L9, pack T5)');
+    if (gap > 9 + 1e-6) WARN.push('PB: no form change from ' + g0.toFixed(2) + ' s for ' + gap.toFixed(1) + ' s (one per 9 s at most: a become, an into or a carry; Ref 42 L9, pack T5)');
     for (i = 0; i < moves.length; i++) { var n = moves.filter(function(b){ return b.t0 >= moves[i].t0 && b.t0 < moves[i].t0 + 2; }).length;
       if (n > 3) { WARN.push('PB: ' + n + ' beats start within 2 s of ' + moves[i].t0.toFixed(2) + ' s (busy, then rest: 3 at most; Ref 42 L15)'); break; } }
     var arrivals = BEATS.filter(function(b){ return b.kind === 'deal' || b.kind === 'become' || b.kind === 'travel' || b.kind === 'into'; }).length;
@@ -2155,7 +2175,7 @@ var PB = (function(){
     var r0 = PK.reset; PK.reset = function(){ reset(); return r0.apply(this, arguments); };
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PB_PROBLEMS = problems; window.PB_PLAN = function(){ return BEATS.slice(); }; window.PB_CUES = function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }; }
-  return { draw: function(el, at, o){ need(); return drawParts(el, at, o); }, drawn: function(){ return DRAWN.slice(); }, spot: spot, world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
+  return { draw: function(el, at, o){ need(); return drawParts(el, at, o); }, drawn: function(){ return DRAWN.slice(); }, spot: spot, carry: carry, path: path, world: world, forward: forward, clear: clear, plan: plan, style: style, styles: function(){ return Object.keys(STYLES); }, act: act, relay: relay, acts: function(){ return ACTS.slice(); }, cues: function(){ return CUES.slice().sort(function(a, b){ return a.t - b.t; }); }, timeline: function(){ return BEATS.slice(); }, problems: problems, reset: reset, install: install };
 })();
 /*beats:end*/
 if (typeof PB !== 'undefined') PB.install();   // BEATS (13 Dec 2026, scripts/kit/beats.js): the story beats are planned in build() with PB.plan (design/gold.md "Beat planner")

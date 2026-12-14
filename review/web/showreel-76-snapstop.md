@@ -99,8 +99,8 @@ BEFORE THE RENDER (after Good): render-size preflight (coordinator note 13 Dec 2
 - Local PREFLIGHT-ALL PASS 2ad8fe01 (RENDER-SIZE BULK, SPREAD 6.6 %, CARDS pass); CALM 3.6 / 4.7 % local; H6 0.185; FLOW continuity 87 %; ELEMENT SOUND 221 of 223. Sheet: /mnt/project-files/reel-76/rebuild-sheet.jpg
 - Rebuild draft (run 49136293748) FAILED CALM median 3.5 % (all else passed; SOUND MOMENTS 34 of 38, 18 element sounds). Cause found by elimination: the large card glows (PB.act glow on page, tog, page2) set the median, not the world, the draw-in or the camera. Kept 2 glows (page in the hook, save card); camera push/pull removed; the giant fix number jumps once (on "next"); edge light 20 %. Continuity kept at 89 % by motion that tells the story: the strip bounces at its end when the thumb pushes on between flicks (still stuck on 7), and the save card's strip steps there and back to the last frame. Local CALM 3.4 / 4.6 %, PREFLIGHT-ALL PASS e7a6d9cc.
 - Draft run 49140060591 FAILED POP 10.07 s only (CALM 3.3 / 4.4 % now passes): the become into #page2 showed an empty flat card for 2 frames because the draw-in started its parts after the shape. Kit fix: a drawn become starts its parts 0.12 s before the change (stagger 0.04 s), so the newborn lands with its title and first photo. Local PREFLIGHT-ALL PASS 5e36262a.
-PREFLIGHT-ALL: PASS b2871c7d (showreel-76-snapstop, 36 s)
 
 
 ## Draft #2 note and fix (13 Dec 23:24 IST)
 Client on app draft #2: sound elements limited, edges flicker a bit while animating. Found and fixed in the kit (edge light is now the object's own shadow; spot and draw-in sounds) and in the scene (flick whoosh, five passing ticks, slam, snap clicks; deals and becomes sounded by the kit). Local PREFLIGHT-ALL PASS b2871c7d, CALM 3.3/4.5. Next: draft #3.
+PREFLIGHT-ALL: PASS a0f239a1 (showreel-76-snapstop, 46 s)
