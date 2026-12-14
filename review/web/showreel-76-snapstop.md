@@ -222,6 +222,21 @@ HAND-OFF (Critic -> owner chat / Motion designer, 14 Dec, draft #8): 36/50 (S8 L
 ROUND FIXES on #8 (14 Dec, builder): 1. the full screen turns into the card's own photo (same gradient, sun, hill and chip geometry) as it lands, then cuts in one frame at 1.70 s (no crossfade of two pictures); 2. loop: the save card and end line are gone (.32 s) before photo 1 starts fading in (loop0+.3 to +.62); 3. loop join: the hero light and its ground glow go home to frame 0's spot and the teal pool fades out, so the last frame differs from frame 0 on 0.18 % of pixels locally (was 0.88 %; the rest is world floaters). Preflight PASS 28c56156. Draft #9 first try (run 49245277552) FAILED SPREAD 10 %: loop tightened (loop0 DUR-.62), loop target from layout offsets; preflight PASS 0a09577c.
 PREFLIGHT-ALL: PASS 0a09577c (showreel-76-snapstop, 52 s)
 
+## CLIENT (the client's Not yet notes so far, from the project thread; scored by the critic each round)
+- DRAFT #1 (13 Dec 2026 21:34 IST): Not yet: "Elements should come alive from zero second ... as if being drawn ... empty spaces ... jump forward, play their part and step aside"
+- DRAFT #2 (13 Dec 2026 23:24 IST): Not yet: "Sound elements seem to be limited and edges do not offer right finish..."
+- DRAFT #3 (14 Dec 2026 10:00 IST): Not yet: "Can we go one more round on 76?..." (flow and transitions closer to Ref 42, avoid monotony)
+- DRAFT #4 (14 Dec 2026 10:50 IST): Not yet: "I think we need to look at this part because I have highlighted it few times but you haven't been able to catch it..." (doubled card edges)
+- DRAFT #4 (14 Dec 2026 11:02 IST): Not yet: "Also, I believe the texts as they move, they get quite smaller to be looked at."
+- DRAFT #5 (14 Dec 2026 12:04 IST): Not yet: "I see colour as one thing and audio is still monotonous and sound elements are still way below expectation."
+LOCKED (from the client's notes):
+- CLIENT D1: alive from 0 s, drawn part by part, empty space used by elements that step forward and settle
+- CLIENT D2: sound on the moments, edges finished
+- CLIENT D3: flow closer to Ref 42, one hero, overlapping hand-overs
+- CLIENT D4: one clean outline per card, never doubled or floating
+- CLIENT D4: text 36 px+ as drawn on a phone
+- CLIENT D5: richer sound and colour
+
 CURRENT DRAFT: #9 (14 Dec 2026, run 49248739685, PASS 0a09577c, in the app): draft #8 with the critic's #8 fixes (one-picture opening hand-over, loop fades in sequence, the light goes home so the last frame matches frame 0; loop target from layout offsets).
 
 ## DRAFT REVIEW (critic, draft #9)
@@ -248,3 +263,4 @@ POLISH (not blocking; none a viewer notices at phone speed):
 LOCKED: 2 of 2 hold (night ground with a living world, coral only on the problem, mint only on the fix, one card set turning into the next; several elements in play in every hold)
 CRITIC: READY (draft #9): all three #8 must-fixes hold on screen (one-picture opening landing 1.40-1.80 s; loop hand-over in sequence 18.00-18.23 s with nothing through photo 1; hero and headline land on frame 0, join 0.62 % from the floaters only); 37/50, no layer under 7; the client's Good or Not yet on #9 still decides the render.
 HAND-OFF (Critic -> owner chat / Gatekeeper, 14 Dec, draft #9): 37/50 (S8 L7 M7 So7 C8), CLIENT NOTES 6 of 6, LOCKED 2 of 2; READY on fingerprint 0a09577c, polish 1-2 optional before the one render (a scene change means a new fingerprint and a re-check of the loop). I confirm the final MP4 on this list.
+DRAFT #9 (14 Dec 2026 15:02 IST): Good (client in the project thread: "Good")
