@@ -221,3 +221,5 @@ HAND-OFF (Critic -> owner chat / Motion designer, 14 Dec, draft #8): 36/50 (S8 L
 
 ROUND FIXES on #8 (14 Dec, builder): 1. the full screen turns into the card's own photo (same gradient, sun, hill and chip geometry) as it lands, then cuts in one frame at 1.70 s (no crossfade of two pictures); 2. loop: the save card and end line are gone (.32 s) before photo 1 starts fading in (loop0+.3 to +.62); 3. loop join: the hero light and its ground glow go home to frame 0's spot and the teal pool fades out, so the last frame differs from frame 0 on 0.18 % of pixels locally (was 0.88 %; the rest is world floaters). Preflight PASS 28c56156. Draft #9 first try (run 49245277552) FAILED SPREAD 10 %: loop tightened (loop0 DUR-.62), loop target from layout offsets; preflight PASS 0a09577c.
 PREFLIGHT-ALL: PASS 0a09577c (showreel-76-snapstop, 52 s)
+
+CURRENT DRAFT: #9 (14 Dec 2026, run 49248739685, PASS 0a09577c, in the app): draft #8 with the critic's #8 fixes (one-picture opening hand-over, loop fades in sequence, the light goes home so the last frame matches frame 0; loop target from layout offsets).
