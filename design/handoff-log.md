@@ -4006,3 +4006,5 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 - 14 Dec 2026, 76 draft #9 first try FAIL SPREAD 10 % (the slower loop left the lower third empty for ~0.5 s). Loop tightened (loop0 DUR-.62, card .24 s, photo fades in from loop0+.22, light home in the last .47 s); the loop target is now taken from layout offsets (a measured rect read the previous frame's transform, so TEXT CLEAR's two pictures of one moment differed). Preflight PASS 0a09577c, SPREAD 8.6 % local (CI ~1 % higher), join 0.22 %.
 
 - 14 Dec 2026, 76 draft #9: critic READY 37/50 (6 of 6 client notes), client Good 15:02 IST. Client Not yet notes #1-#5 written into the review file with CLIENT D lines (the gate counts them; D<n> = the draft number). Review gate PASS; render on main next.
+
+- 14 Dec 2026, 76 render #1 (run 49257119327) of draft #9: OUTPUT QA PASS, -14.0 LUFS / -2.7 dBTP. Item 13 written, captions 76 unhidden for Tue 15 Dec 14:00 IST. Reel cost ~$82-92 all in (render included).
