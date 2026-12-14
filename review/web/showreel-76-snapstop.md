@@ -186,3 +186,5 @@ HAND-OFF (Critic -> owner chat / Motion designer, 14 Dec, draft #7): 36/50 (S8 L
 1. The open/loop trim now goes through the compositor (fx clip), so one photo edge with round corners in every frame (1.43-1.70 s, 18.2-18.6 s).
 2. Loop: the save card is gone by 18.23 s before photo 1 appears (18.21-18.29 s), and photo 1 grows from a fixed 120x100 box at the save window centre (no jump with the stepping strip). The remaining join difference is the drifting world (floaters), not the hero.
 PREFLIGHT-ALL: PASS 3e992630 (showreel-76-snapstop, 52 s)
+
+CURRENT DRAFT: #8 (14 Dec 2026, run 49241555866, PASS 3e992630, in the app): draft #7 with the critic's #7 fixes (open/loop trim returned through the compositor clip, loop photo from a fixed box after the save card is gone) and a slower loop hand-over (first #8 try, run 49239131117, failed POP at 18.13 s: the photo faded in over 0.08 s; now the save card and end line fade over .38 s and photo 1 over .34 s).
