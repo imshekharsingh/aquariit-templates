@@ -92,7 +92,12 @@ var PS = (function(){
   function light(e, at, col){ if (!e || !e.parentElement || e.getAttribute('data-ps-light') === 'off' || e.getAttribute('data-pl') === 'world' || e instanceof SVGElement) return false;
     var a = e.getBoundingClientRect(), W = document.documentElement.clientWidth || 540, H = document.documentElement.clientHeight || 960;
     if (a.width * a.height < 900 || a.width * a.height > .45 * W * H) return false;
-    if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 3; })) return false; LIT.push([e, at]);
+    if (LIT.some(function(x){ return x[0] === e && Math.abs(x[1] - at) < 3; })) return false;
+    // ONE EDGE AT A TIME (client 14 Dec 2026: "edges ... evident at multiple places"; 76 #4 stacked this light on a glow halo, a PA rim or an arrive ring on the same
+    // card for 0.1-0.7 s, which reads as a doubled, muddy outline): when another kit piece owns the object's edge in [at - .3, at + 1.1] (PB glow, PA.edgeLight,
+    // PL.arrive / PL.burst rings register in window.PEDGE) the designed edge wins and this light stands aside.
+    if ((window.PEDGE || []).some(function(x){ return x.el === e && x.t0 < at + 1.1 && x.t1 > at - .3; })) return false;
+    LIT.push([e, at]);
     var mine = LIT.filter(function(x){ return x[0] === e; }).map(function(x){ return x[1]; }), al = OPT.lightAlpha;
     if (e.__psBase == null) { var b0 = e.style.boxShadow || getComputedStyle(e).boxShadow; e.__psBase = b0 && b0 !== 'none' ? b0 : ''; e.__psInline = e.style.boxShadow; }   // keep the object's own shadow, inline or from its class (a class shadow lost = a flat block: POP)
     e.style.boxShadow = 'var(--ps-light, 0 0 0 0 transparent)' + (e.__psBase ? ',' + e.__psBase : '');

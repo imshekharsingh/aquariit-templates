@@ -103,4 +103,4 @@ BEFORE THE RENDER (after Good): render-size preflight (coordinator note 13 Dec 2
 
 ## Draft #2 note and fix (13 Dec 23:24 IST)
 Client on app draft #2: sound elements limited, edges flicker a bit while animating. Found and fixed in the kit (edge light is now the object's own shadow; spot and draw-in sounds) and in the scene (flick whoosh, five passing ticks, slam, snap clicks; deals and becomes sounded by the kit). Local PREFLIGHT-ALL PASS b2871c7d, CALM 3.3/4.5. Next: draft #3.
-PREFLIGHT-ALL: PASS a0f239a1 (showreel-76-snapstop, 46 s)
+PREFLIGHT-ALL: PASS ce300c4d (showreel-76-snapstop, 49 s)

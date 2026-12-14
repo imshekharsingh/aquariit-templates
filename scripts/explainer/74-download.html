@@ -1312,6 +1312,7 @@ var PA = (function(){
     ring.setAttribute('data-pa', 'rim'); ring.style.cssText = 'position:absolute;left:-2px;right:-2px;top:-2px;bottom:-2px;pointer-events:none;border-radius:' + (r + 2) + 'px;border:1px solid ' + col + ';box-shadow:0 0 ' + (o.glow || 10) + 'px 0 ' + col + ';opacity:0';
     var peak = o.peak == null ? .85 : o.peak;
     fx(ring, function(t){ if (t < at || t > end) return { o: 0 }; return { o: peak * IO(P(t, at, at + att)) * (1 - IO(P(t, at + att + hold, end))) }; });
+    (window.PEDGE = window.PEDGE || []).push({ el: e, t0: at, t1: end, kind: 'rim' });
     cover(id, at, end, 'edgeLight'); LOG.push({ kind: 'edgeLight', t0: +at.toFixed(3), t1: +end.toFixed(3), hold: +end.toFixed(3), id: id });
     return { t0: at, t1: end }; }
 
@@ -1344,7 +1345,7 @@ var PA = (function(){
       for (var i = 0; i < sp.length; i++){ if (sp[i][0] - at > g) out.push(id + ': no life from ' + at.toFixed(2) + ' s to ' + sp[i][0].toFixed(2) + ' s (a hold is 1.5 s at most; add PA.idle or an edge light)'); at = Math.max(at, sp[i][1]); }
       if (r.until - at > g) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; EDGES = []; LOG = []; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'rim'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; EDGES = []; LOG = []; }
   // PK.publish and PK.preset redefine window.PK_PROBLEMS, so the merge is made again after each of them
   function merge(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), g0 = d && d.get; if (g0 && g0.__pa) return;
     var g = function(){ return (g0 ? g0.call(window) : PK.problems()).concat(problems()); }; g.__pa = 1;
@@ -1571,7 +1572,7 @@ var PL = (function(){
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + w2 + 'px solid ' + col + ';opacity:0'; place(ring, B);
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> grows in 0.30 s power2.out; the alpha falls from .55 to 0 as (1 - p)^1.2 (a small chip still shows a visible ring at its peak, 12 Dec)
     RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (a0 * Math.pow(1 - p, 1.2)).toFixed(3); });   // fades to 0 at 0.30 s: no line is left
-    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + d }); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
+    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) { RWIN.push({ el: target, t0: at, t1: at + d }); (window.PEDGE = window.PEDGE || []).push({ el: target, t0: at, t1: at + d, kind: 'ring' }); } cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
     if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
     return { t0: at, t1: at + d, ring: ring }; }
   function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, LB = live(host, target, o, 2.3), B = LB(-1), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
@@ -1587,7 +1588,7 @@ var PL = (function(){
         r.style.transform = 'translate(' + (c * rad).toFixed(2) + 'px,' + (s * rad).toFixed(2) + 'px) rotate(' + a.toFixed(3) + 'deg)'; r.style.opacity = (1 - P(t, at + d * .35, at + gone)).toFixed(3); }); });
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0'; place(ring, B);
     RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (.7 * (1 - P(t, at + d * .35, at + gone))).toFixed(3); });
-    if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + gone }); cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
+    if (target.nodeType) { RWIN.push({ el: target, t0: at, t1: at + gone }); (window.PEDGE = window.PEDGE || []).push({ el: target, t0: at, t1: at + gone, kind: 'ring' }); } cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
 
   // the boxes of the visible text on the page now (not inside `skip`): a travelling part must not cross them
@@ -1660,7 +1661,7 @@ var PL = (function(){
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
   function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); for (i = 0; i < RINGS.length; i++) RINGS[i](t); }   // rings last: PK.apply has already written the targets' transforms and the camera
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'ring'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
@@ -1905,7 +1906,7 @@ var PB = (function(){
   var idOf = function(e){ return e && e.id ? '#' + e.id : e && e.nodeType ? e.tagName.toLowerCase() : 'beat'; };
   function need(){ if (typeof PK === 'undefined' || typeof PL === 'undefined' || typeof SC === 'undefined') throw new Error('PB needs PK, PL and SC loaded first'); }
   var PATHS = [];
-  function reset(){ PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'glow'; }); PATHS.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); PATHS = []; DRAWN = []; BEATS = []; CUES = []; WARN = []; WORLD = null; FWD = []; CLR = []; ACTS = []; STYLE = null;
     if (typeof document !== 'undefined') [].forEach.call(document.querySelectorAll('[data-pl=actor]'), function(n){ n.remove(); }); }   // a rebuild (setVoice on the real voice) must not leave the last build's cursors and bars frozen on screen
 
   // deal: the parts are hidden until their turn, fly in on an accelerating stagger (SC.deal) and each gets an arrival ring on landing
@@ -2167,9 +2168,16 @@ var PB = (function(){
       r.t1 = at + de + .07 * n; }
     else if (kind === 'scroll') { var dsr = o.d || 1.1, dy = o.dy == null ? -40 : o.dy;   // content inside a window scrolls by dy and settles (o.back: it returns)
       PK.fx(el, function(t){ var k = P(t, at, at + dsr); if (k <= 0) return null; var e = o.back ? Math.sin(Math.PI * SM(k)) : OUT3(k); return { ty: dy * e }; }); }
-    else if (kind === 'glow') { var dg = o.d || .8, gcol = o.color || '#8cf0cb', gb = boxIn(el, el.parentElement), gr = getComputedStyle(el).borderRadius;   // a halo swells round the object and fades: "look here"
-      var halo = actor(el.parentElement, 'left:' + gb.x.toFixed(1) + 'px;top:' + gb.y.toFixed(1) + 'px;width:' + gb.w.toFixed(1) + 'px;height:' + gb.h.toFixed(1) + 'px;z-index:4;border-radius:' + gr + ';box-shadow:0 0 0 3px ' + gcol + ',0 0 18px 3px ' + gcol);   /* a wide halo on a big card read as a flash (OQA CALM) */
-      PK.fx(halo, function(t){ var k = P(t, at, at + dg); return k <= 0 || k >= 1 ? { o: 0 } : { s: 1 + .05 * OUT3(k), o: .8 * Math.sin(Math.PI * k) }; }); }
+    else if (kind === 'glow') { var dg = o.d || .8, gcol = o.color || '#8cf0cb', gr = getComputedStyle(el).borderRadius, inside = getComputedStyle(el).overflow === 'visible', halo;   // a halo swells round the object and fades: "look here"
+      // fixed 14 Dec 2026 (client, phone screenshot of 76's save card: "these edges"): the halo was a sibling measured once and grew 5 %, so a dark gap opened
+      // between the card and its ring and the ring stayed put while the card moved: a double outline. Now it HUGS the edge (no growth) and, where the object
+      // does not clip, it is the object's own child, so it rides every move. One edge: a 2 px rim + a soft glow, never a ring standing off the card.
+      var ring = 'border-radius:' + gr + ';box-shadow:0 0 0 2px ' + gcol + ',0 0 16px 2px ' + gcol;
+      if (inside) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; halo = actor(el, 'left:0;top:0;right:0;bottom:0;z-index:4;' + ring); }
+      else { var gb = boxIn(el, el.parentElement); halo = actor(el.parentElement, 'left:' + gb.x.toFixed(1) + 'px;top:' + gb.y.toFixed(1) + 'px;width:' + gb.w.toFixed(1) + 'px;height:' + gb.h.toFixed(1) + 'px;z-index:4;' + ring); }   /* a wide halo on a big card read as a flash (OQA CALM) */
+      PK.fx(halo, function(t){ var k = P(t, at, at + dg); return k <= 0 || k >= 1 ? { o: 0 } : { o: .8 * Math.sin(Math.PI * k) }; });
+      (window.PEDGE = window.PEDGE || []).push({ el: el, t0: at, t1: at + dg, kind: 'glow' });   // ONE EDGE AT A TIME: the kit sound's edge light stands aside while this owns the edge
+    }
     else WARN.push('act kind "' + kind + '" is unknown (tap, scan, pop, nudge, blink, emit, scroll, glow)');
     ACTS.push({ kind: kind, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), id: idOf(el) }); return r; }
 

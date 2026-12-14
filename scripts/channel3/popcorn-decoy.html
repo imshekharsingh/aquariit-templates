@@ -1447,6 +1447,7 @@ var PA = (function(){
     ring.setAttribute('data-pa', 'rim'); ring.style.cssText = 'position:absolute;left:-2px;right:-2px;top:-2px;bottom:-2px;pointer-events:none;border-radius:' + (r + 2) + 'px;border:1px solid ' + col + ';box-shadow:0 0 ' + (o.glow || 10) + 'px 0 ' + col + ';opacity:0';
     var peak = o.peak == null ? .85 : o.peak;
     fx(ring, function(t){ if (t < at || t > end) return { o: 0 }; return { o: peak * IO(P(t, at, at + att)) * (1 - IO(P(t, at + att + hold, end))) }; });
+    (window.PEDGE = window.PEDGE || []).push({ el: e, t0: at, t1: end, kind: 'rim' });
     cover(id, at, end, 'edgeLight'); LOG.push({ kind: 'edgeLight', t0: +at.toFixed(3), t1: +end.toFixed(3), hold: +end.toFixed(3), id: id });
     return { t0: at, t1: end }; }
 
@@ -1479,7 +1480,7 @@ var PA = (function(){
       for (var i = 0; i < sp.length; i++){ if (sp[i][0] - at > g) out.push(id + ': no life from ' + at.toFixed(2) + ' s to ' + sp[i][0].toFixed(2) + ' s (a hold is 1.5 s at most; add PA.idle or an edge light)'); at = Math.max(at, sp[i][1]); }
       if (r.until - at > g) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; EDGES = []; LOG = []; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'rim'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; EDGES = []; LOG = []; }
   // PK.publish and PK.preset redefine window.PK_PROBLEMS, so the merge is made again after each of them
   function merge(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), g0 = d && d.get; if (g0 && g0.__pa) return;
     var g = function(){ return (g0 ? g0.call(window) : PK.problems()).concat(problems()); }; g.__pa = 1;
@@ -1626,6 +1627,10 @@ var PL = (function(){
     e.classList.add('pl-t'); e.style.fontFamily = s.mono ? T.mono : T.font; e.style.fontWeight = s.w; e.style.fontSize = px(o.size || s.px); e.style.letterSpacing = s.ls; e.style.lineHeight = s.lh;
     e.style.color = o.accent ? T.accent : o.dim ? T.dim : T.text; e.style.filter = 'none'; e.style.textShadow = 'none';
     ['left', 'top'].forEach(function(k){ var v = parseFloat(e.style[k]); if (!isNaN(v) && /px$/.test(e.style[k])) e.style[k] = snap(v) + 'px'; });   // an absolute box sits on whole device pixels
+    // a one-line PILL, CHIP or BUTTON FACE (its own fill or border, a fixed height under 2.4 lines): the text is centred in it by setting the line height to the
+    // box's inner height. The type scale's line height put "download" 17-25 % high in its chips on 74-download (client, 13 Dec; TEXT FIT F1, F4)
+    var cs = getComputedStyle(e), fpx = parseFloat(cs.fontSize), ih = e.clientHeight, fill = (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && !/, 0\)$/.test(cs.backgroundColor)) || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0;
+    if (o.center !== false && fill && ih > 0 && ih < 2.4 * fpx * (parseFloat(s.lh) || 1.2) && !e.querySelector('br') && e.children.length === 0) { e.style.lineHeight = ih + 'px'; e.style.paddingTop = '0px'; e.style.paddingBottom = '0px'; }
     return e; }
 
   // ---------- captions (R42-1) ----------
@@ -1650,18 +1655,18 @@ var PL = (function(){
       var next = groups[gi + 1], t0 = g[0].s - pre, t1 = g[g.length - 1].e + .35; if (next) t1 = Math.min(t1, next[0].s - pre); if (gi > 0) t0 = Math.max(t0, groups[gi - 1][groups[gi - 1].length - 1].s);   // the old group is gone before the next one shows
       var sw = g.map(function(w){ var k = null; keys.forEach(function(q){ if ((q.i != null && W[q.i] === w) || (q.word != null && strip(q.word) === strip(w.w) && !q.used)) k = k || q; });
         if (k && k.at != null) { k.used = true; if (Math.abs(k.at - w.s) > .15) WARN.push('captions: key word "' + w.w + '" switches at ' + (+k.at).toFixed(2) + ' s but is spoken at ' + w.s.toFixed(2) + ' s (the visual hit and the word land within a few frames)'); }
-        return { t: k && k.at != null ? k.at : w.s, key: !!k }; });
+        return { t: k && k.at != null ? k.at : w.s, key: !!k, col: k && k.color }; });   // a key may carry its own colour: the problem word in the alert colour, the fix in the accent (review round 1, 13 Dec)
       list.push({ pill: pill, spans: spans, sw: sw, t0: t0, t1: t1, on: null, cols: [] }); });
     keys.forEach(function(q){ if (!q.used) WARN.push('captions: key word "' + (q.word != null ? q.word : '#' + q.i) + '" is not in the voice words'); });
     CAPS.push({ groups: list }); NODES.push(probe); probe.style.display = 'none'; apply(0); return { groups: groups.length, pills: list.map(function(g){ return g.pill; }) }; }
   function capsAt(t){ CAPS.forEach(function(c){ c.groups.forEach(function(g){ var on = t >= g.t0 && t < g.t1; if (on !== g.on) { g.pill.style.display = on ? 'flex' : 'none'; g.on = on; }
-      if (on) g.spans.forEach(function(s, j){ var q = g.sw[j], col = t + 1e-6 >= q.t ? (q.key ? T.accent : T.text) : T.dim; if (g.cols[j] !== col) { s.style.color = col; g.cols[j] = col; } }); }); }); }
+      if (on) g.spans.forEach(function(s, j){ var q = g.sw[j], col = t + 1e-6 >= q.t ? (q.key ? q.col || T.accent : T.text) : T.dim; if (g.cols[j] !== col) { s.style.color = col; g.cols[j] = col; } }); }); }); }
 
   // ---------- motion ----------
   // a point of `of` (element centre, or { x, y } client px) in the local css px of host
   function centre(host, of){ var a = rect(host), u = unit(host), p = of && of.nodeType ? (function(){ var b = rect(of); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; })() : of; return { x: (p.x - a.x) * u, y: (p.y - a.y) * u }; }
   function ringBox(host, target, o){ var p = centre(host, target), u = unit(host), w, h, rad;
-    if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); var rs = getComputedStyle(target).borderTopLeftRadius; rad = /%/.test(rs) ? parseFloat(rs) / 100 * Math.min(w, h) : (parseFloat(rs) || 0); if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }   // the ring takes the target's own corner radius (a key-shaped ring, never square corners)
+    if (target && target.nodeType) { var b = rect(target); w = b.w * unit(host); h = b.h * unit(host); var rs = getComputedStyle(target).borderTopLeftRadius; rad = /%/.test(rs) ? parseFloat(rs) / 100 * Math.min(w, h) : (parseFloat(rs) || 0); if (!rad && target.firstElementChild) { var rc = getComputedStyle(target.firstElementChild).borderTopLeftRadius; rad = /%/.test(rc) ? parseFloat(rc) / 100 * Math.min(w, h) : (parseFloat(rc) || 0); }  if (rad >= Math.min(w, h) / 2 - 1) rad = '50%'; else rad += 'px'; }   // the ring takes the target's own corner radius (a key-shaped ring, never square corners)
     else { w = h = 2 * (o && o.r || 28 * U() * 2); rad = '50%'; } return { p: p, w: w, h: h, rad: rad }; }
   // 12 Dec 2026 fix: a ring grows to the target plus a small margin (never a flat 2.0x: on a big target that wrapped a whole keyboard past both frame edges) and always stays inside the frame.
   // ringScale(box { cx, cy, w, h }, frame { x0, y0, x1, y1 } (same space as the box), want, margin) -> the largest scale <= want with the grown box 1 px inside the frame and at most `margin` past the target
@@ -1669,30 +1674,38 @@ var PL = (function(){
     s = Math.min(s, 2 * Math.min(b.cx - f.x0 - 1, f.x1 - 1 - b.cx) / (b.w || 1), 2 * Math.min(b.cy - f.y0 - 1, f.y1 - 1 - b.cy) / (b.h || 1)); return Math.max(1, s); }
   function frameIn(host){ var a = rect(host), u = unit(host); return { x0: -a.x * u, y0: -a.y * u, x1: (frameW() - a.x) * u, y1: (frameH() - a.y) * u }; }
   // the box itself is held inside the frame too (a target wider than the frame is cut back to it); sc is the grown scale for this ring
-  function ringFit(host, B, want, margin, target){ var f = frameIn(host), c = target && target.nodeType && target.parentElement ? target.parentElement.closest('.pl-card') : null;
-    if (c && host.contains(c)) { var cr = rect(c), a = rect(host), uu = unit(host); f = { x0: Math.max(f.x0, (cr.x - a.x) * uu + 1), y0: Math.max(f.y0, (cr.y - a.y) * uu + 1), x1: Math.min(f.x1, (cr.x + cr.w - a.x) * uu - 1), y1: Math.min(f.y1, (cr.y + cr.h - a.y) * uu - 1) }; }   // a ring on a part inside a card stays inside that card
-    var x0 = Math.max(B.p.x - B.w / 2, f.x0 + 1), x1 = Math.min(B.p.x + B.w / 2, f.x1 - 1), y0 = Math.max(B.p.y - B.h / 2, f.y0 + 1), y1 = Math.min(B.p.y + B.h / 2, f.y1 - 1);
-    B.p = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; B.w = Math.max(2, x1 - x0); B.h = Math.max(2, y1 - y0); B.rmax = Math.min(B.p.x - f.x0, f.x1 - B.p.x, B.p.y - f.y0, f.y1 - B.p.y); B.sc = ringScale({ cx: B.p.x, cy: B.p.y, w: B.w, h: B.h }, f, want, margin == null ? 100 * U() * unit(host) : margin); return B; }
-  // 12 Dec 2026 (ring follow-up): a ring never crosses into a neighbouring card. The cards in the host (and its children) other than the target are the obstacles: the grown ring box is shrunk until it
-  // clears them by 2 px (never below 1.0x: a target that touches a card keeps its own outline), and the tick-ray radius stops at the nearest card. The ring is never drawn behind another element's face.
+  // 12 Dec 2026 (edge clamp): the ring GROWS PER SIDE. Each side grows up to the margin (the same reach as before: (scale - 1) x half-size, at most `margin` px), stops 1 px inside the FRAME and stops 2 px short of any OTHER card;
+  // the card the target sits in does not limit it (a key 20 px from its keyboard's edge still gets a full ring). B.e = { l, r, t, b } is the final growth per side in the host's css px; B.p/w/h is the target's own box.
+  function ringFit(host, B, want, margin){ var f = frameIn(host), x0 = Math.max(B.p.x - B.w / 2, f.x0 + 1), x1 = Math.min(B.p.x + B.w / 2, f.x1 - 1), y0 = Math.max(B.p.y - B.h / 2, f.y0 + 1), y1 = Math.min(B.p.y + B.h / 2, f.y1 - 1);
+    B.p = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; B.w = Math.max(2, x1 - x0); B.h = Math.max(2, y1 - y0); B.f = f; margin = margin == null ? 100 * U() * unit(host) : margin;
+    var s0 = Math.min(want || 2, 1 + 2 * margin / (Math.max(B.w, B.h) || 1)), ex = (s0 - 1) * B.w / 2, ey = (s0 - 1) * B.h / 2;
+    B.e = { l: Math.max(0, Math.min(ex, x0 - f.x0 - 1)), r: Math.max(0, Math.min(ex, f.x1 - 1 - x1)), t: Math.max(0, Math.min(ey, y0 - f.y0 - 1)), b: Math.max(0, Math.min(ey, f.y1 - 1 - y1)) }; return B; }
+  // other cards in the host (not the target, nothing that holds it or sits inside it) are the obstacles
   function neighbours(host, target){ var seen = [], out = []; var add = function(e){ if (!e || e === target || seen.indexOf(e) >= 0) return; seen.push(e);
       if (target && target.nodeType && (e.contains(target) || target.contains(e))) return; var a = e.getAttribute && e.getAttribute('data-pl'); if (a) return; if (e.tagName === 'SCRIPT' || e.tagName === 'STYLE') return;
       var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return; var r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return; out.push(r); };
     [].slice.call(host.querySelectorAll('.pl-card')).forEach(add); [].slice.call(host.children).forEach(add); return out; }
   function clearOf(host, target, B){ if (!(target && target.nodeType)) return B; var a = rect(host), u = unit(host), N = neighbours(host, target).map(function(r){ return { x0: (r.left - a.x) * u, y0: (r.top - a.y) * u, x1: (r.right - a.x) * u, y1: (r.bottom - a.y) * u }; }); if (!N.length) return B;
-    var gap = 2, hit = function(s){ var x0 = B.p.x - B.w * s / 2 - gap, x1 = B.p.x + B.w * s / 2 + gap, y0 = B.p.y - B.h * s / 2 - gap, y1 = B.p.y + B.h * s / 2 + gap; return N.some(function(n){ return x0 < n.x1 && x1 > n.x0 && y0 < n.y1 && y1 > n.y0; }); };
-    if (hit(B.sc)) { var lo = 1, hi = B.sc; for (var i = 0; i < 14; i++) { var m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; } B.sc = lo; }
-    var near = Infinity; N.forEach(function(n){ var dx = Math.max(n.x0 - B.p.x, 0, B.p.x - n.x1), dy = Math.max(n.y0 - B.p.y, 0, B.p.y - n.y1); near = Math.min(near, Math.sqrt(dx * dx + dy * dy)); }); B.rmax = Math.max(4, Math.min(B.rmax, near - gap)); return B; }
+    var gap = 2, L = B.p.x - B.w / 2, R = B.p.x + B.w / 2, T = B.p.y - B.h / 2, Bo = B.p.y + B.h / 2, e = B.e;
+    // per side: a card that overlaps the target's span on the other axis and lies beyond that side stops the growth at its edge
+    N.forEach(function(n){ var ovY = n.y0 < Bo && n.y1 > T, ovX = n.x0 < R && n.x1 > L;
+      if (ovY && n.x0 >= R - 1) e.r = Math.max(0, Math.min(e.r, n.x0 - R - gap)); if (ovY && n.x1 <= L + 1) e.l = Math.max(0, Math.min(e.l, L - n.x1 - gap));
+      if (ovX && n.y0 >= Bo - 1) e.b = Math.max(0, Math.min(e.b, n.y0 - Bo - gap)); if (ovX && n.y1 <= T + 1) e.t = Math.max(0, Math.min(e.t, T - n.y1 - gap)); });
+    // a card at a diagonal: shrink all four together until the grown box clears it
+    var hit = function(k){ var x0 = L - e.l * k - gap, x1 = R + e.r * k + gap, y0 = T - e.t * k - gap, y1 = Bo + e.b * k + gap; return N.some(function(n){ return x0 < n.x1 && x1 > n.x0 && y0 < n.y1 && y1 > n.y0; }); };
+    if (hit(1)) { var lo = 0, hi = 1; for (var i = 0; i < 14; i++) { var m = (lo + hi) / 2; if (hit(m)) hi = m; else lo = m; } e.l *= lo; e.r *= lo; e.t *= lo; e.b *= lo; } return B; }
+  // the ring box and the tick-ray reach at progress k (0 -> 1): the target's box grown by k x its per-side growth, the corner radius grown with it
+  function ringAt(B, k){ var e = B.e, w = B.w + (e.l + e.r) * k, h = B.h + (e.t + e.b) * k, cx = B.p.x + (e.r - e.l) * k / 2, cy = B.p.y + (e.b - e.t) * k / 2, g = (e.l + e.r + e.t + e.b) / 4 * k, rad = B.rad === '50%' ? '50%' : (parseFloat(B.rad) + g).toFixed(1) + 'px'; return { p: { x: cx, y: cy }, w: w, h: h, rad: rad }; }
   // 12 Dec 2026 (camera / morph fix): a ring is measured against its target on EVERY frame of its window, in the host's own css px (centre() divides out the camera zoom), so it stays on the target
   // when the target moves, morphs or sits in a camera-scaled layer; it was measured once at build time and drew a stale, offset, square-cornered box under a camera push.
-  function live(host, target, o, want){ var m = { t: null, B: null }; return function(t){ if (m.t !== t) { m.B = clearOf(host, target, ringFit(host, ringBox(host, target, o), want, o.margin, target)); m.t = t; } return m.B; }; }
+  function live(host, target, o, want){ var m = { t: null, B: null }; return function(t){ if (m.t !== t) { m.B = clearOf(host, target, ringFit(host, ringBox(host, target, o), want, o.margin)); m.t = t; } return m.B; }; }
   function place(n, B){ n.style.left = (B.p.x - B.w / 2).toFixed(1) + 'px'; n.style.top = (B.p.y - B.h / 2).toFixed(1) + 'px'; n.style.width = B.w.toFixed(1) + 'px'; n.style.height = B.h.toFixed(1) + 'px'; n.style.borderRadius = B.rad; }
   function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B, LB;
     isolate(host); LB = live(host, target, o, o.to || 2); B = LB(-1);
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + w2 + 'px solid ' + col + ';opacity:0'; place(ring, B);
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> grows in 0.30 s power2.out; the alpha falls from .55 to 0 as (1 - p)^1.2 (a small chip still shows a visible ring at its peak, 12 Dec)
-    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) { ring.style.opacity = '0'; return; } var k = OUT2(p), b = LB(t); place(ring, b); ring.style.transform = 'scale(' + mix(1, b.sc, k).toFixed(5) + ')'; ring.style.opacity = (a0 * Math.pow(1 - p, 1.2)).toFixed(3); });   // fades to 0 at 0.30 s: no line is left
-    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + d }); cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
+    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || p >= 1) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (a0 * Math.pow(1 - p, 1.2)).toFixed(3); });   // fades to 0 at 0.30 s: no line is left
+    var id = o.id || (target.nodeType ? idOf(target) : 'ring'); if (target.nodeType) { RWIN.push({ el: target, t0: at, t1: at + d }); (window.PEDGE = window.PEDGE || []).push({ el: target, t0: at, t1: at + d, kind: 'ring' }); } cover(id, at, at + d, 'arrive'); LOG.push({ kind: 'arrive', t0: +at.toFixed(3), t1: +(at + d).toFixed(3), id: id });
     if (o.cause != null && at - o.cause > 2 / FPS + 1e-6) WARN.push('arrive ' + id + ' at ' + at.toFixed(2) + ' s: starts ' + (at - o.cause).toFixed(2) + ' s after its cause (0-2 frames)');
     return { t0: at, t1: at + d, ring: ring }; }
   function burst(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, LB = live(host, target, o, 2.3), B = LB(-1), n = o.rays || 24, col = o.color || T.accent, u = U() * 2 / 2, id = o.id || 'burst';
@@ -1701,14 +1714,14 @@ var PL = (function(){
     box.style.cssText = 'position:absolute;left:' + B.p.x.toFixed(1) + 'px;top:' + B.p.y.toFixed(1) + 'px;width:0;height:0;pointer-events:none;z-index:-1';
     if (target.nodeType) fx(target, function(t){ var u2 = t - at; if (u2 < 0 || u2 > .3) return null; return { s: 1 + .08 * (u2 < .066 ? u2 / .066 : Math.exp(-(u2 - .066) * 14)) }; });   // the hero pops about +8 % for 2 frames, then settles (registered first: the ring measures the popped target)
     var rays = []; for (var i = 0; i < n; i++) { var r = document.createElement('div'); r.className = 'pl-ray'; r.style.cssText = 'width:' + len.toFixed(1) + 'px;height:' + th + 'px;margin-top:' + (-th / 2) + 'px;background:' + col + ';border-radius:' + th + 'px;opacity:0'; box.appendChild(r); rays.push(r); }
-    RINGS.push(function(t){ var p = P(t, at, at + d), on = t >= at && t < at + gone, b = on ? LB(t) : null; if (b) { box.style.left = b.p.x.toFixed(1) + 'px'; box.style.top = b.p.y.toFixed(1) + 'px'; }
-      rays.forEach(function(r, i){ if (!on) { r.style.opacity = '0'; return; } var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), sc = mix(1, b.sc, OUT2(p)), hw = b.w * sc / 2, hh = b.h * sc / 2;
-        // the ticks sit evenly ON the ring's own outline (a rounded-rect radius at this angle, ends inside the outline), so a wide key gets ticks all round, not only above and below
-        var rad = Math.max(2, Math.pow(Math.pow(Math.abs(c) / hw, 4) + Math.pow(Math.abs(s) / hh, 4), -.25) - len - 1);
+    RINGS.push(function(t){ var p = P(t, at, at + d), on = t >= at && t < at + gone, L0 = on ? LB(t) : null, b = on ? ringAt(L0, OUT2(p)) : null; if (b) { box.style.left = b.p.x.toFixed(1) + 'px'; box.style.top = b.p.y.toFixed(1) + 'px'; }
+      rays.forEach(function(r, i){ if (!on) { r.style.opacity = '0'; return; } var a = i * 360 / n, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), hw = b.w / 2, hh = b.h / 2, f = L0.f;
+        // the ticks sit evenly OUTSIDE the ring's outline (a rounded-rect radius at this angle), pointing away from it, and never leave the frame
+        var rad = Math.pow(Math.pow(Math.abs(c) / hw, 4) + Math.pow(Math.abs(s) / hh, 4), -.25) + 2 * U(), room = Math.min(c > 0 ? (f.x1 - 1 - b.p.x) / c : c < 0 ? (b.p.x - f.x0 - 1) / -c : 1e9, s > 0 ? (f.y1 - 1 - b.p.y) / s : s < 0 ? (b.p.y - f.y0 - 1) / -s : 1e9); rad = Math.max(2, Math.min(rad, room - len));
         r.style.transform = 'translate(' + (c * rad).toFixed(2) + 'px,' + (s * rad).toFixed(2) + 'px) rotate(' + a.toFixed(3) + 'deg)'; r.style.opacity = (1 - P(t, at + d * .35, at + gone)).toFixed(3); }); });
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + Math.max(1 / dpr(), snap(2 * U())) + 'px solid ' + col + ';opacity:0'; place(ring, B);
-    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) { ring.style.opacity = '0'; return; } var b = LB(t); place(ring, b); ring.style.transform = 'scale(' + mix(1, b.sc, OUT2(p)).toFixed(5) + ')'; ring.style.opacity = (.7 * (1 - P(t, at + d * .35, at + gone))).toFixed(3); });
-    if (target.nodeType) RWIN.push({ el: target, t0: at, t1: at + gone }); cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
+    RINGS.push(function(t){ var p = P(t, at, at + d); if (t < at || t >= at + gone) { ring.style.opacity = '0'; return; } var b = ringAt(LB(t), OUT2(p)); place(ring, b); ring.style.opacity = (.7 * (1 - P(t, at + d * .35, at + gone))).toFixed(3); });
+    if (target.nodeType) { RWIN.push({ el: target, t0: at, t1: at + gone }); (window.PEDGE = window.PEDGE || []).push({ el: target, t0: at, t1: at + gone, kind: 'ring' }); } cover(id, at, at + gone, 'burst'); LOG.push({ kind: 'burst', t0: +at.toFixed(3), t1: +(at + gone).toFixed(3), id: id });
     return { t0: at, t1: at + gone }; }
 
   // the boxes of the visible text on the page now (not inside `skip`): a travelling part must not cross them
@@ -1781,7 +1794,7 @@ var PL = (function(){
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
   function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); for (i = 0; i < RINGS.length; i++) RINGS[i](t); }   // rings last: PK.apply has already written the targets' transforms and the camera
-  function reset(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'ring'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
