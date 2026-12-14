@@ -1578,7 +1578,9 @@ var PL = (function(){
   // when the target moves, morphs or sits in a camera-scaled layer; it was measured once at build time and drew a stale, offset, square-cornered box under a camera push.
   function live(host, target, o, want){ var m = { t: null, B: null }; return function(t){ if (m.t !== t) { m.B = clearOf(host, target, ringFit(host, ringBox(host, target, o), want, o.margin)); m.t = t; } return m.B; }; }
   function place(n, B){ n.style.left = (B.p.x - B.w / 2).toFixed(1) + 'px'; n.style.top = (B.p.y - B.h / 2).toFixed(1) + 'px'; n.style.width = B.w.toFixed(1) + 'px'; n.style.height = B.h.toFixed(1) + 'px'; n.style.borderRadius = B.rad; }
-  function arrive(target, at, o){ need(); o = o || {}; var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B, LB;
+  // 14 Dec 2026 (critic on 76 #6, client 14 Dec "edges ... evident at multiple places"): the arrival ring used to grow up to ~50 css px off the card, a second
+  // outline standing in the air for 0.3 s. Now it is a pulse that HUGS the edge: at most 6 css px out (o.margin to override, for a free-standing dot or icon).
+  function arrive(target, at, o){ need(); o = o || {}; if (o.margin == null && target && target.nodeType) o.margin = 12 * U() * unit(o.host || target.offsetParent || document.body); var host = o.host || (target.nodeType ? target.offsetParent : null) || document.body, col = o.color || T.accent, w2 = Math.max(1 / dpr(), snap(2 * U())), B, LB;
     isolate(host); LB = live(host, target, o, o.to || 2); B = LB(-1);
     var ring = mk('div', host, { 'data-pl': 'ring' }, true); ring.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;z-index:-1;border:' + w2 + 'px solid ' + col + ';opacity:0'; place(ring, B);
     var d = .30, a0 = o.alpha == null ? .55 : o.alpha;   // R42-2: 1.0x -> grows in 0.30 s power2.out; the alpha falls from .55 to 0 as (1 - p)^1.2 (a small chip still shows a visible ring at its peak, 12 Dec)
@@ -2465,9 +2467,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.captions(st, cw, { y: .79, keys: [Object.assign(key('flies', 1, A.fly), { color: ALERT }), key('always', 1, A.chip), key('next', 1, A.nxt)] });
     // hook: word by word, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), lns = hook.querySelectorAll('.ln');
-    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3) * (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .4)); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
-    for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 6, o: .28 + .72 * q }; });   /* the whole question is there, dimmed, from frame 0; each word lights as it is spoken (76 critic round 1) */ })(spans[i], i);
-    PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .5)); return { ty: 30 * (1 - k) }; });
+    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; if (t >= A.loop0) { var r = E.inOut3(P(t, A.loop0 + .15, DUR - .04)); return { ty: 0, o: r }; } return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
+    for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t >= (A.loop0 || 99) + .15 ? 0 : t, s0, s0 + .3)); return { ty: (1 - q) * 6, o: .28 + .72 * q }; });   /* the whole question is there, dimmed, from frame 0; each word lights as it is spoken (76 critic round 1) */ })(spans[i], i);
+    PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .5)) * (t >= A.loop0 ? 0 : 1); return { ty: 30 * (1 - k) }; });   /* at the loop it is back where frame 0 has it */
 
     // ===== THE OPENING: THE REEL ITSELF IS THE BROKEN CAROUSEL (client 14 Dec, "let's go with both") =====
     // For the first second the whole screen under the question IS the shop carousel: one flick and five full-screen photos rush past the viewer's own
@@ -2481,7 +2483,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var fss = $('fss') || (function(){ var n = document.createElement('div'); n.id = 'fss'; n.className = 'a'; n.style.cssText = 'left:0;top:0;width:100%;height:100%'; fs.appendChild(n);
       for (var i = 0; i < 7; i++){ var ph = document.createElement('div'); ph.className = 'fsp'; ph.style.cssText = 'position:absolute;top:0;height:100%;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,' + mixh(PHC[i % 7], '#1a0b12', .38) + ',' + mixh(PHC[(i + 3) % 7], '#1a0b12', .5) + ')';
         ph.innerHTML = '<div style="position:absolute;right:16%;top:12%;width:22%;padding-top:22%;border-radius:50%;background:rgba(255,236,230,.16)"></div><div style="position:absolute;left:-12%;top:58%;width:124%;height:70%;border-radius:50%;background:rgba(40,12,22,.32)"></div>'
-          + '<b style="position:absolute;left:28px;top:24px;width:96px;height:96px;border-radius:28px;background:rgba(30,8,16,.72);color:#fbeef2;font:800 56px/96px Sora,system-ui,sans-serif;text-align:center">' + (i + 1) + '</b>'
+          + '<b style="position:absolute;left:42px;top:60px;width:138px;height:138px;border-radius:42px;background:rgba(36,10,20,.72);color:#fbeef2;font:800 84px/138px Sora,system-ui,sans-serif;text-align:center">' + (i + 1) + '</b>'
           + '<div style="position:absolute;left:28px;right:28px;bottom:30px;height:96px;border-radius:24px;background:rgba(26,7,14,.74);color:#fbeef2;font:700 22px/1 Sora,system-ui,sans-serif"><span style="position:absolute;left:22px;top:22px">' + ['Linen tote', 'Clay mug', 'Desk lamp', 'Wool scarf', 'Oak tray', 'Glass vase', 'Canvas cap'][i] + '</span><span style="position:absolute;left:22px;top:56px;color:#e0bccd;font-weight:600;font-size:19px">$' + [48, 22, 64, 39, 31, 27, 25][i] + '</span><span style="position:absolute;right:18px;top:24px;width:118px;height:48px;border-radius:24px;background:#5a2a40;text-align:center;line-height:48px;font-size:19px">Add</span></div>'
           + (i === 3 ? '<div id="psst" style="position:absolute;left:12%;top:50%;width:76%;text-align:center;color:#fbeef2;font:700 21px/1.25 Sora,system-ui,sans-serif;white-space:nowrap"><div style="margin:0 auto 8px;width:46px;height:46px;border-radius:50%;background:#ffd36b;position:relative"><i style="position:absolute;left:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;right:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;left:15px;top:29px;width:16px;height:6px;border-radius:0 0 8px 8px;background:#3a1420"></i></div>psst, you skipped me</div>' : '');
         n.appendChild(ph); }
@@ -2493,18 +2495,27 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var vpR = function(t){ var vp = $('vp1'); return { x: page.offsetLeft + vp.offsetLeft + X0 - STEP * pos1(t) + 6 * STEP, y: page.offsetTop + vp.offsetTop, w: 180, h: 176 }; };   // lands exactly on photo 7 of the card (where the flick left it); computed, not measured (the strip moves in the same frame)   // lands exactly on photo 7 of the card (where the flick left it)
     var box = function(k, R){ return { x: R.x * k, y: FT + (R.y - FT) * k, w: FW + (R.w - FW) * k, h: FH + (R.h - FH) * k, r: 26 * (1 - k) + 16 * k }; };
     A.loop0 = DUR - .55;
-    var setBox = function(B){ fs.style.left = B.x.toFixed(1) + 'px'; fs.style.top = B.y.toFixed(1) + 'px'; fs.style.width = B.w.toFixed(1) + 'px'; fs.style.height = B.h.toFixed(1) + 'px'; fs.style.borderRadius = B.r.toFixed(1) + 'px';
-      [].forEach.call(fss.children, function(ph, i){ ph.style.left = (i * (B.w + 18)) + 'px'; ph.style.width = B.w + 'px'; }); };
-    PK.fx(fs, function(t){ var R = vpR(t);
-      if (t < A.fsIn + .55) { var k = E.inOut3(P(t, A.fsIn, A.fsIn + .5)); setBox(box(k, R)); var w = parseFloat(fs.style.width) + 18; fss.style.transform = 'translateX(' + (-pos1(t) * w).toFixed(1) + 'px)'; return { o: 1 - E.inOut3(P(t, A.fsIn + .3, A.fsIn + .55)) }; }
-      if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0, DUR - .05)), Bv = $('bvp').getBoundingClientRect(), Sv = st.getBoundingClientRect(), R2 = { x: Bv.left - Sv.left, y: Bv.top - Sv.top, w: Bv.width, h: Bv.height };
-        setBox(box(1 - q, R2)); fss.style.transform = 'translateX(0px)'; return { o: Math.min(1, q * 3) }; }
-      return { o: 0 }; });
-    // the viewer's thumb flicks the whole screen
-    PK.fx($('fsf'), function(t){ var k = P(t, A.f1 - .05, A.f1 + .35), o = Math.sin(Math.PI * P(t, A.f1 - .2, A.f1 + .5)); return o > 0 ? { tx: mixv(400, 90, E.out3(k)), ty: 330, o: .9 * o } : { o: 0 }; });
-    // the loop: the save card, the end caption and the world hand the frame back to the opening (the question comes back dimmed, as on frame 0)
-    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = E.inOut3(P(t, A.loop0, A.loop0 + .35)); return k > 0 ? { o: 1 - k } : null; }); });
-    PK.fx(hook, function(t){ var k = E.inOut3(P(t, A.loop0 + .1, DUR - .05)); return k > 0 ? { o: k } : null; });
+    // ONE OBJECT (critic on #6: the box shrank while its number chip and label bar stayed full size, so two "7"s and two edges showed at 1.5-1.7 s): the full
+    // screen keeps its own size and SCALES as one object onto photo 7 of the card (uniform scale to the photo's width, a clip-path trims the extra height),
+    // so its 138 px number chip lands exactly as the card's 46 px chip; the label bars are gone before it is a third of the way down. The loop is the same
+    // move in reverse onto the save card's photo window.
+    [].forEach.call(fss.children, function(ph, i){ ph.style.left = (i * (FW + 18)) + 'px'; ph.style.width = FW + 'px'; });
+    var bars = [].map.call(fss.children, function(ph){ return ph.children[3]; });
+    var onto = function(R, k){ var sc = 1 + (R.w / FW - 1) * k, cx = FW / 2, cy = FT + FH / 2, inset = Math.max(0, (FH - R.h / (R.w / FW)) / 2) * k;
+      fs.style.clipPath = 'inset(' + inset.toFixed(1) + 'px 0 round ' + (26 + (16 / (R.w / FW) - 26) * k).toFixed(1) + 'px)';
+      return { tx: (R.x + R.w / 2 - cx) * k, ty: (R.y + R.h / 2 - cy) * k, s: sc }; };
+    fs.style.borderRadius = '0'; fs.style.transformOrigin = '50% 50%';
+    PK.fx(fs, function(t){
+      if (t < A.fsIn + .62) { var k = E.inOut3(P(t, A.fsIn, A.fsIn + .5)); fss.style.transform = 'translateX(' + (-pos1(t) * (FW + 18)).toFixed(1) + 'px)';
+        bars.forEach(function(b){ b.style.opacity = (1 - P(k, 0, .3)).toFixed(3); }); var m = onto(vpR(t), k); m.o = 1 - P(t, A.fsIn + .42, A.fsIn + .52); return m; }
+      if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0 + .1, DUR - .04)), Bv = $('bvp').getBoundingClientRect(), Sv = st.getBoundingClientRect(), R2 = { x: Bv.left - Sv.left, y: Bv.top - Sv.top, w: Bv.width, h: Bv.height };
+        fss.style.transform = 'translateX(0px)'; bars.forEach(function(b){ b.style.opacity = P(q, .7, 1).toFixed(3); }); var m2 = onto(R2, 1 - q); m2.o = P(t, A.loop0 + .1, A.loop0 + .2); return m2; }
+      fs.style.clipPath = ''; return { o: 0 }; });
+    // the viewer's thumb flicks the whole screen (and is back where frame 0 has it on the last frame)
+    var thumb = function(t){ var k = P(t, A.f1 - .05, A.f1 + .35), o = Math.sin(Math.PI * P(t, A.f1 - .2, A.f1 + .5)); return o > 0 ? { tx: mixv(400, 90, E.out3(k)), ty: 330, o: .9 * o } : null; };
+    PK.fx($('fsf'), function(t){ if (t >= DUR - .3) { var w = thumb(0); w.o *= P(t, DUR - .3, DUR - .04); return w; } return thumb(t) || { o: 0 }; });
+    // the loop: the save card's text and the end caption are gone before the photo is half grown; the question returns in its frame-0 state, no blink
+    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = E.inOut3(P(t, A.loop0, A.loop0 + .22)); return k > 0 ? { o: 1 - k } : null; }); });
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     // ONE OBJECT CARRIES THE STORY (client 14 Dec, "flow and transitions closer to Ref 42"; PB.carry): the carousel never leaves. It steps up and back while the
@@ -2623,7 +2634,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .3, W5[0].s - 1.4));
-    A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .35)).toFixed(3) : 0;   /* fades out as the loop hands the frame back to the opening */ for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .2)).toFixed(3) : 0;   /* fades out as the loop hands the frame back to the opening */ for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
