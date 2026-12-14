@@ -47,7 +47,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 10. Facts: PASS: MDN scroll-snap-stop and browser-compat-data (read 13 Dec 2026)
 11. Post data: PASS: captions.json showreel-76-snapstop, channel web, postOn 2026-12-15 14:00, hidden true until the client's Good and the render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: pending (after the client's Good)
+13. After the render: PASS: render #1 (run 49257119327, 18.6 s, 1080x1920, draft #9 PASS 0a09577c): SOUND GATE: ok -14.0 LUFS, true peak -2.7 dBTP; SOUND DETAIL 15 element sounds, density ok; pacing 2.66 words/s, 0 of 5 sentences flagged; OUTPUT QA: PASS
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
 16. Continuity: PASS: AUTO FLOW: continuity 89% (median step 1.8, 2 declared transitions); one world, one camera, sets turn into each other
@@ -264,3 +264,6 @@ LOCKED: 2 of 2 hold (night ground with a living world, coral only on the problem
 CRITIC: READY (draft #9): all three #8 must-fixes hold on screen (one-picture opening landing 1.40-1.80 s; loop hand-over in sequence 18.00-18.23 s with nothing through photo 1; hero and headline land on frame 0, join 0.62 % from the floaters only); 37/50, no layer under 7; the client's Good or Not yet on #9 still decides the render.
 HAND-OFF (Critic -> owner chat / Gatekeeper, 14 Dec, draft #9): 37/50 (S8 L7 M7 So7 C8), CLIENT NOTES 6 of 6, LOCKED 2 of 2; READY on fingerprint 0a09577c, polish 1-2 optional before the one render (a scene change means a new fingerprint and a re-check of the loop). I confirm the final MP4 on this list.
 DRAFT #9 (14 Dec 2026 15:02 IST): Good (client in the project thread: "Good")
+
+## RENDER
+Render #1 (14 Dec 2026, run 49257119327) of draft #9 (PASS 0a09577c, client Good 15:02 IST, critic READY 37/50): OUTPUT QA PASS, SOUND GATE ok -14.0 LUFS / -2.7 dBTP. Unhidden for Tue 15 Dec 14:00 IST.
