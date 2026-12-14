@@ -222,4 +222,45 @@ HAND-OFF (Critic -> owner chat / Motion designer, 14 Dec, draft #8): 36/50 (S8 L
 ROUND FIXES on #8 (14 Dec, builder): 1. the full screen turns into the card's own photo (same gradient, sun, hill and chip geometry) as it lands, then cuts in one frame at 1.70 s (no crossfade of two pictures); 2. loop: the save card and end line are gone (.32 s) before photo 1 starts fading in (loop0+.3 to +.62); 3. loop join: the hero light and its ground glow go home to frame 0's spot and the teal pool fades out, so the last frame differs from frame 0 on 0.18 % of pixels locally (was 0.88 %; the rest is world floaters). Preflight PASS 28c56156. Draft #9 first try (run 49245277552) FAILED SPREAD 10 %: loop tightened (loop0 DUR-.62), loop target from layout offsets; preflight PASS 0a09577c.
 PREFLIGHT-ALL: PASS 0a09577c (showreel-76-snapstop, 52 s)
 
+## CLIENT (the client's Not yet notes so far, from the project thread; scored by the critic each round)
+- DRAFT #1 (13 Dec 2026 21:34 IST): Not yet: "Elements should come alive from zero second ... as if being drawn ... empty spaces ... jump forward, play their part and step aside"
+- DRAFT #2 (13 Dec 2026 23:24 IST): Not yet: "Sound elements seem to be limited and edges do not offer right finish..."
+- DRAFT #3 (14 Dec 2026 10:00 IST): Not yet: "Can we go one more round on 76?..." (flow and transitions closer to Ref 42, avoid monotony)
+- DRAFT #4 (14 Dec 2026 10:50 IST): Not yet: "I think we need to look at this part because I have highlighted it few times but you haven't been able to catch it..." (doubled card edges)
+- DRAFT #4 (14 Dec 2026 11:02 IST): Not yet: "Also, I believe the texts as they move, they get quite smaller to be looked at."
+- DRAFT #5 (14 Dec 2026 12:04 IST): Not yet: "I see colour as one thing and audio is still monotonous and sound elements are still way below expectation."
+LOCKED (from the client's notes):
+- CLIENT D1: alive from 0 s, drawn part by part, empty space used by elements that step forward and settle
+- CLIENT D2: sound on the moments, edges finished
+- CLIENT D3: flow closer to Ref 42, one hero, overlapping hand-overs
+- CLIENT D4: one clean outline per card, never doubled or floating
+- CLIENT D4: text 36 px+ as drawn on a phone
+- CLIENT D5: richer sound and colour
+
 CURRENT DRAFT: #9 (14 Dec 2026, run 49248739685, PASS 0a09577c, in the app): draft #8 with the critic's #8 fixes (one-picture opening hand-over, loop fades in sequence, the light goes home so the last frame matches frame 0; loop target from layout offsets).
+
+## DRAFT REVIEW (critic, draft #9)
+Checked 14 Dec by an independent session that built nothing in this reel, on the scene at fingerprint 0a09577c (recomputed with reelHash; it matches DRAFT #9, run 49248739685). Window.seek frames at 30 fps (540x960) over 1.20-1.90 s and 17.80-18.567 s plus frame 0 (fresh page and in sequence: identical), 2x crops at 1.567-1.733 s, DOM box, opacity and computed clip-path of the opening layer (#fs) per frame at 1.33-1.80 s, opacity of #badge, #endcap and #fs per frame at 17.87-18.37 s, the pixel difference between the last frame (18.567 s) and frame 0, a seek-order check (18.333 s fresh, in sequence and after 10.0 s: under 0.01 % apart), and a 4.3 fps sheet over the whole cut (no change against #8 at 2.0-17.8 s). Sound judged on the draft report's meters only. Previous hand-off: CURRENT DRAFT #9 (PASS 0a09577c, in the app). No client reaction on #9 yet.
+Must-fixes from draft #8:
+1. Opening landing 1.60-1.73 s: HOLDS. The layer scales as one object (scale 0.95 -> 0.333, clip inset 1.8 -> 24 px, round 28 -> 48 px) and turns into the card's own pink photo while it shrinks (1.43-1.53 s); one "7", one sun disc, one bottom edge in every frame 1.40-1.80 s. Per-frame change in the photo band 1.55-1.80 s: 8.0 / 6.9 / 3.9 / 2.9 / 1.5 / 2.2 / 4.2 % (target under 15 %; was 81 %); the one-frame hand-over at 1.700 s changes 1.5 % (the card photo sits 1-2 px off the layer, not visible at phone size).
+2. Loop hand-over 18.00-18.20 s: HOLDS. The save card and end line fade 18.00-18.23 s (opacity .92 -> 0); photo 1 starts at 18.233 s (opacity .04) after the card is at 0. No strip chip, edge or dot shows through photo 1 in any frame.
+3. Loop join: HOLDS ON SCREEN, measured target missed by a little. Last frame vs frame 0: 0.62 % of pixels change by 25+ levels (target under 0.5 %; was 1.30 %), mean 0.54 (a normal frame 0.46). Photo 1, its chip, label bar and the headline match (the dimmed words read p99 111 on the last frame and on frame 1; frame 0's own 135 is frame 0's state, not a join step). What is left is the drifting world only: the top floater card about 20 css px left (x 283 -> 263) and the mint dots 7-25 css px (397 -> 372 at the top, 140 -> 133 at the bottom), dim cards on the dark ground in the top and bottom bands while photo 1 has already settled (last two steps 5.9 % and 1.8 %). Not a fault a viewer sees at phone speed; polish item 1.
+Client notes (draft #6 list, re-scored on #9):
+1. Card edges, one clean outline, never doubled or floating: PASS. One edge at the opening (1.40-1.80 s) and the loop (18.00-18.567 s); the counter ring hugs its card; nothing else changed.
+2. Text 36 px+ as drawn: PASS (only the open and loop code changed; TEXT FIT PASS in the draft report).
+3. Alive from 0 s, drawn part by part, empty space used: PASS (frame 0 the full-screen carousel with the thumb; the flick runs from 0.1 s).
+4. Flow closer to Ref 42, one hero, overlapping hand-overs: PASS (4 fps sheet unchanged from #8 at 2.0-17.8 s).
+5. Sound richer, colour richer: PASS on meters only: LOUD -14.0 LUFS / -2.9 dBTP, SOUND VARIETY 30 takes, SOUND MOMENTS 37 of 43, HARMONY PASS (H3 19.2 %). N5 WARN (0 high ticks) still open.
+6. The two ideas land: PASS. The opening reads as one photo landing on the card; the loop hands back from the save card to photo 1 in sequence and the hero lands on frame 0 exactly.
+CLIENT NOTES: 6 of 6 hold (draft #9)
+Kit block and cast: unchanged from #8 (PL card, ground, type scale, word captions, arrival ring hugging the edge, idle; SC deals as written); every hold has 2+ actors; TEXT FIT PASS. REF PATTERNS n/a (no `Ref patterns:` line on the card).
+DRAFT REVIEW (critic, 14 Dec, draft #9): GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7, CLARITY 8 = 37/50 (STORY and CLARITY unchanged from #6-#8; LOOK 7: the end grade still repeats reel 75's ground and a grey haze sits round the growing photo 1 at 18.13-18.33 s; MOTION 7: both showcase joins are one object now (1.40-1.80 s, 18.00-18.567 s), kept from 8 by the haze, the floaters' 20 px step at the join and the flick's FLICKER WARN at 0.17-0.83 s; SOUND meters only); PREMIUM 8/8/7 /10; REF PATTERNS n/a; LOCKED: 2 of 2 hold
+What keeps it from 8: the loop's last 0.35 s passes through a grey fog (18.13-18.33 s, photo 1 grey and grainy at 18.267 s) before it turns pink, and the end grade repeats reel 75.
+POLISH (not blocking; none a viewer notices at phone speed):
+1. 18.30-18.567 s: return the world floaters to their frame-0 positions by the last frame (top card about 20 css px, mint dots 7-25 css px), to take the join under 0.5 % (now 0.62 %). -> Motion designer
+2. 18.13-18.33 s: the teal pool fading on the dark ground reads as a grey haze round photo 1, and photo 1 is grey and grainy at 18.233-18.267 s; let photo 1 fade in already in its pink. -> Motion designer
+3. Carried: slot outline round the line chip 8.6-8.8 s; photo 4 face cropped at the window edge 12.2-13.2 s; "photo, of 7" wording; faint "five" dial past the counter pill 1.98-2.05 s; N5 high ticks 0; end grade close to 75.
+LOCKED: 2 of 2 hold (night ground with a living world, coral only on the problem, mint only on the fix, one card set turning into the next; several elements in play in every hold)
+CRITIC: READY (draft #9): all three #8 must-fixes hold on screen (one-picture opening landing 1.40-1.80 s; loop hand-over in sequence 18.00-18.23 s with nothing through photo 1; hero and headline land on frame 0, join 0.62 % from the floaters only); 37/50, no layer under 7; the client's Good or Not yet on #9 still decides the render.
+HAND-OFF (Critic -> owner chat / Gatekeeper, 14 Dec, draft #9): 37/50 (S8 L7 M7 So7 C8), CLIENT NOTES 6 of 6, LOCKED 2 of 2; READY on fingerprint 0a09577c, polish 1-2 optional before the one render (a scene change means a new fingerprint and a re-check of the loop). I confirm the final MP4 on this list.
+DRAFT #9 (14 Dec 2026 15:02 IST): Good (client in the project thread: "Good")
