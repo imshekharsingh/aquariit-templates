@@ -2502,20 +2502,20 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [].forEach.call(fss.children, function(ph, i){ ph.style.left = (i * (FW + 18)) + 'px'; ph.style.width = FW + 'px'; });
     var bars = [].map.call(fss.children, function(ph){ return ph.children[3]; });
     var onto = function(R, k){ var sc = 1 + (R.w / FW - 1) * k, cx = FW / 2, cy = FT + FH / 2, inset = Math.max(0, (FH - R.h / (R.w / FW)) / 2) * k;
-      fs.style.clipPath = 'inset(' + inset.toFixed(1) + 'px 0 round ' + (26 + (16 / (R.w / FW) - 26) * k).toFixed(1) + 'px)';
-      return { tx: (R.x + R.w / 2 - cx) * k, ty: (R.y + R.h / 2 - cy) * k, s: sc }; };
+      // the clip goes back through the compositor (it owns clip-path and clears a direct write every frame: critic on #7)
+      return { tx: (R.x + R.w / 2 - cx) * k, ty: (R.y + R.h / 2 - cy) * k, s: sc, clip: 'inset(' + inset.toFixed(1) + 'px 0 round ' + (26 + (16 / (R.w / FW) - 26) * k).toFixed(1) + 'px)' }; };
     fs.style.borderRadius = '0'; fs.style.transformOrigin = '50% 50%';
     PK.fx(fs, function(t){
       if (t < A.fsIn + .62) { var k = E.inOut3(P(t, A.fsIn, A.fsIn + .5)); fss.style.transform = 'translateX(' + (-pos1(t) * (FW + 18)).toFixed(1) + 'px)';
         bars.forEach(function(b){ b.style.opacity = (1 - P(k, 0, .3)).toFixed(3); }); var m = onto(vpR(t), k); m.o = 1 - P(t, A.fsIn + .42, A.fsIn + .52); return m; }
-      if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0 + .1, DUR - .04)), Bv = $('bvp').getBoundingClientRect(), Sv = st.getBoundingClientRect(), R2 = { x: Bv.left - Sv.left, y: Bv.top - Sv.top, w: Bv.width, h: Bv.height };
-        fss.style.transform = 'translateX(0px)'; bars.forEach(function(b){ b.style.opacity = P(q, .7, 1).toFixed(3); }); var m2 = onto(R2, 1 - q); m2.o = P(t, A.loop0 + .1, A.loop0 + .2); return m2; }
-      fs.style.clipPath = ''; return { o: 0 }; });
+      if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0 + .16, DUR - .04)), Bv = $('bvp').getBoundingClientRect(), Sv = st.getBoundingClientRect(), R2 = { x: Bv.left - Sv.left + Bv.width / 2 - 60, y: Bv.top - Sv.top + Bv.height / 2 - 50, w: 120, h: 100 };
+        fss.style.transform = 'translateX(0px)'; bars.forEach(function(b){ b.style.opacity = P(q, .7, 1).toFixed(3); }); var m2 = onto(R2, 1 - q); m2.o = P(t, A.loop0 + .16, A.loop0 + .24); return m2; }   /* after the save card is gone: nothing shows through */
+      return { o: 0 }; });
     // the viewer's thumb flicks the whole screen (and is back where frame 0 has it on the last frame)
     var thumb = function(t){ var k = P(t, A.f1 - .05, A.f1 + .35), o = Math.sin(Math.PI * P(t, A.f1 - .2, A.f1 + .5)); return o > 0 ? { tx: mixv(400, 90, E.out3(k)), ty: 330, o: .9 * o } : null; };
     PK.fx($('fsf'), function(t){ if (t >= DUR - .3) { var w = thumb(0); w.o *= P(t, DUR - .3, DUR - .04); return w; } return thumb(t) || { o: 0 }; });
     // the loop: the save card's text and the end caption are gone before the photo is half grown; the question returns in its frame-0 state, no blink
-    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = E.inOut3(P(t, A.loop0, A.loop0 + .22)); return k > 0 ? { o: 1 - k } : null; }); });
+    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = E.inOut3(P(t, A.loop0, A.loop0 + .18)); return k > 0 ? { o: 1 - k } : null; }); });
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     // ONE OBJECT CARRIES THE STORY (client 14 Dec, "flow and transitions closer to Ref 42"; PB.carry): the carousel never leaves. It steps up and back while the

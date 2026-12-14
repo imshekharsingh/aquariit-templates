@@ -133,11 +133,56 @@ FOR THE OWNER CHAT: The client said Good on draft #6, but the reel's two new sho
 LOCKED: 2 of 2 hold (night ground with a living world, coral only on the problem, mint only on the fix, one card set turning into the next; several elements in play in every hold)
 CRITIC: NOT READY (draft #6): 1. one object at the opening shrink 1.40-1.75 s (doubled "7" and edges); 2. arrival ring floating off the counter card 2.03-2.30 s (fix the kit ring); 3. seamless loop 18.05-18.60 s (headline blink and one-frame pop at the join, photo 1 over the save card)
 HAND-OFF (Critic -> owner chat / Motion designer, 14 Dec, draft #6): 36/50 (S8 L7 M6 So7 C8), CLIENT NOTES 4 of 6, LOCKED 2 of 2; NOT READY on 3 small must-fixes in the opening shrink, the counter ring and the loop; client Good vs critic NOT READY goes to the scorecard; I confirm the final on this list. The client is most likely to react to the loop pop (every replay shows it).
-PREFLIGHT-ALL: PASS 11634ce4 (showreel-76-snapstop, 50 s)
 
 ## ROUND FIXES on #6 (builder, 14 Dec)
 1. Opening: the full screen scales as one object onto photo 7 (138 px chip lands as the card's 46 px chip), label bars gone by a third of the way, layer gone at 1.72 s.
 2. Kit PL.arrive ring hugs the edge (<= 6 css px out); EDGE STACK now fails any outline 12+ px off a card (caught 4 rings on #6's scene).
 3. Loop: badge text and caption gone by 18.27 s, photo 1 grows from 18.15 s as one object, the question holds its frame-0 state (no blink), the thumb is back; last frame vs frame 0: 0.7 % of pixels change (a normal frame 0.4 %).
-PREFLIGHT-ALL: PASS 11634ce4 (local, after the fixes)
 
+
+CURRENT DRAFT: #7 (14 Dec 2026, run 49235324620, PASS 11634ce4, in the app): draft #6 with the critic's 3 must-fixes (opening shrink as one object, counter ring hugs the edge, seamless loop).
+
+## DRAFT REVIEW (critic, draft #7)
+Checked 14 Dec by an independent session that built nothing in this reel, on the scene at fingerprint 11634ce4 (recomputed with reelHash; it matches DRAFT #7, run 49235324620). Window.seek frames at 30 fps over 1.30-1.85, 1.95-2.40 and 17.95-18.567 s, plus frame 0. Full-size (1080x1920) crops at 1.40-1.70, 1.98-2.18, 18.22-18.32 and 18.567 s. DOM boxes of the opening layer (#fs) against the card's photo 7 per frame, and the pixel difference between the last frame and frame 0. A 4 fps sheet over the whole cut to check for regressions (none). Tools: EDGE STACK PASS, TEXT SIZE PASS. The draft report's own WARN MOTION ("#page and #fs double exposure 1.67-1.70 s") agrees with fix 1 below. Sound is judged on meters only. Previous hand-off: CURRENT DRAFT #7 (PASS 11634ce4, in the app). No client reaction on #7 yet.
+Must-fixes from draft #6:
+1. Opening shrink 1.40-1.75 s: PARTLY HOLDS. The layer now scales as one object and there is one "7" in every frame; the label bars are gone by 1.43 s. Still two edges:
+   - 1.60-1.70 s (4 frames): the layer lands 192 css px tall on a 176 px photo, at #fs 380-572 against photo 7 at 390-565. While it fades (opacity .87/.53/.20), a second photo edge shows 10 css px above and 7 px below, and the sun disc doubles.
+   - 1.43-1.53 s (4 frames): square dark corners poke out behind the rounded photo's top corners.
+   Cause: the clip-path that onto() writes to fs.style never reaches the screen. The kit compositor owns clip-path and clears it every frame (`s.clipPath = c.clip || ''`), so inline clipPath reads '' at every frame checked.
+2. Counter arrival ring 2.03-2.30 s: HOLDS. A mint rim sits on the card edge (2.02-2.12 s) and nothing floats off the card. Only a faint "five" burst dial pokes past the pill (2.05 s; polish, below).
+3. Seamless loop 18.05-18.60 s: PARTLY HOLDS.
+   - Fixed: the question returns in its frame-0 state with no blink (the "Why" box matches frame 0 exactly). "Save it", the code chip and the caption are gone by 18.25 s, before photo 1 is half grown. Photo 1 grows as one object.
+   - Still wrong: the last frame differs from frame 0 on 1.28 % of pixels by 25+ levels (mean 1.78). A normal frame is 0.08-0.45 % (mean 0.09-0.52), and the target was under 0.5 %. The builder's 0.7 % is not what I measure at 540x960.
+   - What changes at the join: the dimmed words "does one swipe skip" are brighter on the last frame (p99 159 against 135 on frame 0), and the background floaters jump about 18 css px.
+   - Also 18.18-18.22 s: photo 1 fades in over the save card's strip, so the "3"/"4" chips and dots show through it. 18.22-18.25 s: the same square dark corners as the opening, at its bottom (same clip-path cause).
+Client notes (draft #6 list, re-scored on #7):
+1. Card edges: one clean outline, never doubled or floating: FAIL, now only on the two joins (1.43-1.53 and 1.60-1.70 s; 18.18-18.25 s). The counter ring is fixed.
+2. Text 36 px+ as drawn: PASS (TEXT SIZE PASS; nothing changed outside the open, loop and ring).
+3. Alive from 0 s, drawn part by part, empty space used: PASS. Frame 0 is the full-screen carousel with the thumb; the flick starts at 0.1 s.
+4. Flow closer to Ref 42, one hero, overlapping hand-overs: PASS (the 4 fps sheet matches #6 at 2.5-18.0 s).
+5. Sound richer, colour richer: PASS on meters only. LOUD -13.9 LUFS / -2.6 dBTP; SOUND VARIETY 30 takes; SOUND MOMENTS 37 of 43; HARMONY H3 19.4 %. The N5 WARN (0 high ticks) is still open.
+6. The two ideas land: FAIL on the loop only. The opening now reads as one photo landing on the card (its edge fault is counted in note 1). The loop is close: the step at the join is about 3x a normal frame, and photo 1 ghosts over the strip for 2 frames.
+CLIENT NOTES: 4 of 6 hold (draft #7)
+DRAFT REVIEW (critic, 14 Dec, draft #7): GRADE: STORY 8, LOOK 7, MOTION 6, SOUND 7, CLARITY 8 = 36/50. Evidence by layer, against the reel's own card:
+- STORY and CLARITY: unchanged from #6.
+- LOOK 7: the end grade still repeats reel 75's ground.
+- MOTION 6: the ring is fixed and both joins are much closer, but the one-object rule still breaks for 3-4 frames at 1.60-1.70 s and 18.18-18.25 s, and the join step is 1.28 %.
+- SOUND: meters only.
+PREMIUM 8/7/7 /10; REF PATTERNS n/a; LOCKED: 2 of 2 hold
+FIX (2 items, both small and in the open/loop code; one cause for most of it):
+1. 1.43-1.70 s and 18.18-18.25 s: return the clip from the fx function instead of writing fs.style.clipPath. The kit compositor owns clip-path, so set m.clip = 'inset(...)' in onto(). The layer is then trimmed to 176 px tall on photo 7, with the rounded corners the card has. Target: one photo edge and one sun disc in every frame 1.40-1.75 s and 18.15-18.60 s; no square corner. -> Motion designer
+2. 18.15-18.567 s loop:
+   - Hide the save card's strip (photo window) under photo 1 before photo 1 is 30 % opaque, so no "3"/"4" chips show through.
+   - Bring the dimmed headline words to frame 0's brightness: whatever lifts them from p99 135 to 159 (grade or line opacity) must be gone by the last frame.
+   - Return the background floaters to their frame-0 positions by the last frame.
+   Target: last frame vs frame 0 under 0.5 % of pixels by 25+ levels (now 1.28 %). -> Motion designer
+NEXT REEL (polish, not blocking): the faint "five" burst dial reaches past the counter pill and card at 1.98-2.05 s; N5 high ticks 0; the #6 list still applies (slot outline on the line row at 8.6-8.8 s, photo 4 face cropped at the window edge, "photo, of 7" wording, end grade close to 75).
+FOR THE OWNER CHAT: Draft #7 fixed the floating ring, and the opening and loop are much cleaner. Two joins still show a double edge for about a tenth of a second (1.6-1.7 s and 18.2 s), because the code that trims the shrinking photo never reaches the screen. The loop also still has a small visible step at the join. The fixes are about two lines; a further draft is your call (it would be round 3).
+LOCKED: 2 of 2 hold (night ground with a living world, coral only on the problem, mint only on the fix, one card set turning into the next; several elements in play in every hold)
+CRITIC: NOT READY (draft #7): 1. opening and loop joins still double the photo edge for 3-4 frames (1.43-1.70 s, 18.18-18.25 s): the layer's clip-path is overwritten by the kit compositor, return it as the fx clip; 2. loop join 1.28 % against a 0.5 % target (dimmed headline words brighter, floaters jump about 18 px, the save strip shows through photo 1 at 18.18-18.22 s)
+HAND-OFF (Critic -> owner chat / Motion designer, 14 Dec, draft #7): 36/50 (S8 L7 M6 So7 C8), CLIENT NOTES 4 of 6, LOCKED 2 of 2. Must-fix 2 (ring) holds; 1 and 3 partly hold, with 2 small fixes left (clip through the compositor; loop join under 0.5 %). A third round needs the owner chat's go. I confirm on this list.
+
+## ROUND FIXES on #7 (builder, 14 Dec)
+1. The open/loop trim now goes through the compositor (fx clip), so one photo edge with round corners in every frame (1.43-1.70 s, 18.2-18.6 s).
+2. Loop: the save card is gone by 18.23 s before photo 1 appears (18.21-18.29 s), and photo 1 grows from a fixed 120x100 box at the save window centre (no jump with the stepping strip). The remaining join difference is the drifting world (floaters), not the hero.
+PREFLIGHT-ALL: PASS a014c517 (showreel-76-snapstop, 49 s)
