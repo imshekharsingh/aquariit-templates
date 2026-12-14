@@ -1399,6 +1399,7 @@ var PL = (function(){
   var P = function(t, a, b){ return b <= a ? (t >= a ? 1 : 0) : cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var IN2 = function(k){ return k * k; }, OUT2 = function(k){ return 1 - (1 - k) * (1 - k); }, IO = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var FPS = 30, HOLD = 1.2;   // a reaction starts within 2 frames; no hold over 1.2 s outside the end card (R42-5)
+  var GRADE = [];   // PL.grade parts: [{ t, base, lift, warm, mood }]
   var T = null, NODES = [], REG = {}, WARN = [], LOG = [], GROUNDS = [], CAPS = [], FLY = [], RWIN = [], RINGS = [], BURSTS = 0, installed = false, made = 0;
   var CH = {   // channel tokens: each channel keeps its own palette (design/rules-web.md, rules-tech.md, rules-c3.md); a reel overrides any of them in PL.use
     web: { ground: '#0e1016', accent: '#5ff2b0', text: '#efece6', font: "'Sora','Plus Jakarta Sans',system-ui,sans-serif", mono: "'DM Mono',ui-monospace,monospace" },
@@ -1470,13 +1471,26 @@ var PL = (function(){
   // 12 Dec 2026 fix: the lift is a SMOOTH radial falloff sampled at 28 stops (smoothstep, no stepped 24 / 52 / 80 % stops), neutral-to-warm, never darker than the ground,
   // plus a fixed 1-2 level dither (the grain tile below, laid over the frame once) so the 8-bit steps that the finish grade stretches into rings and a hatch cannot show.
   function smooth(k){ k = cl(k); return k * k * (3 - 2 * k); }
-  function groundGradient(g, R, x, y){ var N = 28, st = [], top = g.peak < 1 ? mixC(g.lift, g.warm, g.peak) : g.warm;
-    for (var i = 0; i <= N; i++){ var r = i / N, a = smooth(r / .5), b = smooth((r - .22) / .78), c = mixC(mixC(top, g.lift, a), T.ground, b); st.push(c + ' ' + (r * 100).toFixed(1) + '%'); }
+  // PL.grade(parts, o) (14 Dec 2026, client: "colour is one thing" that feels monotonous): a COLOUR STORY. The ground (the whole frame behind the cards and
+  // its light pool round the hero) changes mood with the story instead of one hue from start to end: parts [[t, mood], ...], mood 'warm' (the problem: a
+  // deep plum-coral ground, a coral glow), 'fix' (the fix lands: deep teal, a mint glow), 'calm' (the payoff: deep blue-teal, a soft cool glow), or
+  // { ground: '#hex', glow: '#hex' }. Each change crosses over in o.d (default .6 s; a 'fix' comes in faster, .35 s, on its key word). Grounds stay dark
+  // (L* 4-5, BLACKBG) and glows sit at 27 % over the lift, so HARMONY and CALM see a hue change, not a flash.
+  var MOODS = { warm: { ground: '#1a0b12', glow: '#ff7a59' }, fix: { ground: '#040f0c', glow: '#5fd6ad' }, calm: { ground: '#070b13', glow: '#6f9fd6' } };   // grounds as dark as the old single one (L* ~4-5, chroma low: HARMONY H4/H5, SPREAD reads luminance so world parts must stay visible on every ground)
+  function grade(parts, o){ need(); o = o || {}; GRADE = (parts || []).map(function(x){ var m = typeof x[1] === 'string' ? MOODS[x[1]] || MOODS.warm : x[1], lg = lab(m.ground)[0], lift = dL(m.ground, Math.max(lg * .2, 7));
+      return { t: +x[0], d: x[2] != null ? +x[2] : (x[1] === 'fix' ? .35 : o.d || .6), base: m.ground, lift: lift, warm: mixC(lift, m.glow, .27), mood: typeof x[1] === 'string' ? x[1] : 'custom' }; }).sort(function(a, b){ return a.t - b.t; });
+    GRADE.forEach(function(g){ cover('grade', g.t, g.t + g.d, 'grade'); LOG.push({ kind: 'grade', t0: +g.t.toFixed(3), t1: +(g.t + g.d).toFixed(3), id: g.mood }); });
+    window.PL_GRADE = GRADE.map(function(g){ return [g.t, g.mood, g.base]; }); return GRADE; }
+  function gradeAt(t){ if (!GRADE.length) return null; var c = { base: GRADE[0].base, lift: GRADE[0].lift, warm: GRADE[0].warm };
+    for (var i = 1; i < GRADE.length; i++){ var g = GRADE[i], k = smooth(P(t, g.t, g.t + g.d)); if (k <= 0) break; c = { base: mixC(c.base, g.base, k), lift: mixC(c.lift, g.lift, k), warm: mixC(c.warm, g.warm, k) }; }
+    return c; }
+  function groundGradient(g, R, x, y, gc){ var N = 28, st = [], lift = gc ? gc.lift : g.lift, warm = gc ? gc.warm : g.warm, base = gc ? gc.base : T.ground, top = g.peak < 1 ? mixC(lift, warm, g.peak) : warm;
+    for (var i = 0; i <= N; i++){ var r = i / N, a = smooth(r / .5), b = smooth((r - .22) / .78), c = mixC(mixC(top, lift, a), base, b); st.push(c + ' ' + (r * 100).toFixed(1) + '%'); }
     return 'radial-gradient(circle ' + R.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,' + st.join(',') + ')'; }
   function groundAt(g, t){ var h = g.hero, hr, hh = rect(g.host);
     if (h && h.nodeType) hr = rect(h); else if (h) hr = { x: hh.x + h.x * hh.w, y: hh.y + h.y * hh.h, w: 0, h: 0 }; else hr = { x: hh.x + hh.w / 2, y: hh.y + hh.h / 2, w: 0, h: 0 };
     var x = (hr.x + hr.w / 2 - hh.x) * unit(g.host), y = (hr.y + hr.h / 2 - hh.y) * unit(g.host), R = g.r * frameW() * (g.breathe ? 1 + .025 * Math.sin(t * 2 * Math.PI / 3.6) : 1);
-    g.n.style.background = groundGradient(g, R, x, y); }
+    var gc = gradeAt(t); g.n.style.background = groundGradient(g, R, x, y, gc); if (gc && g.host && g.host.style) g.host.style.backgroundColor = gc.base; }
   var GRAIN = null;   // a 128 px tile of fixed noise (a linear congruential sequence: no Math.random), white at alpha 0-3 of 255: 0-2.8 levels of dither (the grade's tone curve stretches one level to about two, so less does not hide a step)
   function grainURL(){ if (GRAIN) return GRAIN; var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d'), im = g.createImageData(128, 128), s = 1234567, i;
     for (i = 0; i < 128 * 128; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = 255; im.data[i * 4 + 3] = Math.round((s >>> 24) / 255 * 3); }
@@ -1658,7 +1672,7 @@ var PL = (function(){
       if (r.until - at > HOLD) out.push(id + ': no life from ' + at.toFixed(2) + ' s to the end (' + r.until.toFixed(2) + ' s)'); }
     return out; }
   function apply(t){ for (var i = 0; i < GROUNDS.length; i++) groundAt(GROUNDS[i], t); capsAt(t); for (i = 0; i < RINGS.length; i++) RINGS[i](t); }   // rings last: PK.apply has already written the targets' transforms and the camera
-  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'ring'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; }
+  function reset(){ if (typeof window !== 'undefined' && window.PEDGE) window.PEDGE = window.PEDGE.filter(function(x){ return x.kind !== 'ring'; }); NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; REG = {}; WARN = []; LOG = []; GROUNDS = []; CAPS = []; FLY = []; RWIN = []; RINGS = []; BURSTS = 0; GRADE = []; }
 
   // ---------- the DOM audit (the draft gate): holds, visible guides, text under a filter or scale at rest, pure white, weights ----------
   function audit(o){ o = o || {}; var seek = window.seek || window.render; if (!seek) return ['audit: the scene has no window.seek(t)']; var D = o.dur || dur(o), step = o.step || 1 / 15, endCard = o.endCard != null ? o.endCard : (window.PL_END_CARD != null ? window.PL_END_CARD : 2), out = [], i, n = Math.floor(D / step);
@@ -1712,7 +1726,7 @@ var PL = (function(){
     ['publish', 'preset'].forEach(function(k){ var f0 = PK[k]; if (!f0) return; PK[k] = function(){ var r = f0.apply(this, arguments); merge(); return r; }; });
     merge(); window.PL_PROBLEMS = problems; window.PL_AUDIT = audit; css(); }
   var PL = { use: use, card: card, ground: ground, type: type, captions: captions, arrive: arrive, burst: burst, travel: travel, idle: idle, rings: rings, into: into, alive: alive,
-    problems: problems, audit: audit, apply: apply, timeline: function(){ return LOG.slice().sort(function(a, b){ return a.t0 - b.t0; }); }, reset: reset, install: install, refs: null,
+    grade: grade, problems: problems, audit: audit, apply: apply, timeline: function(){ return LOG.slice().sort(function(a, b){ return a.t0 - b.t0; }); }, reset: reset, install: install, refs: null,
     ringScale: ringScale, color: { dL: dL, scaleL: scaleL, mix: mixC, lab: lab, rgb: rgb, hex: hex }, SCALE: SCALE };
   return PL;
 })();
@@ -2068,8 +2082,8 @@ var PB = (function(){
     beats.forEach(function(b){ var at = b.at != null ? b.at : b.land, r;
       if (at < prev - 1e-6) WARN.push('beat ' + b.kind + ' at ' + at + ' s is out of time order');
       prev = at;
-      r = b.kind === 'deal' ? deal(b) : b.kind === 'become' ? become(b) : b.kind === 'travel' ? travel(b) : b.kind === 'into' ? into(b) : b.kind === 'hold' ? { t0: b.at, t1: b.until } : null;
-      if (!r) { WARN.push('beat kind "' + b.kind + '" is unknown (deal, become, travel, into, hold)'); return; }
+      r = b.kind === 'deal' ? deal(b) : b.kind === 'become' ? become(b) : b.kind === 'travel' ? travel(b) : b.kind === 'into' ? into(b) : b.kind === 'hold' ? { t0: b.at, t1: b.until } : b.kind === 'open' ? { t0: b.at, t1: b.at + (b.d || 1) } : null;   /* open (14 Dec 2026): a full-frame opening act the scene draws itself (76: the whole screen is the broken carousel); it counts as the first change of the picture, no hero */
+      if (!r) { WARN.push('beat kind "' + b.kind + '" is unknown (deal, become, travel, into, hold, open)'); return; }
       BEATS.push({ kind: b.kind, word: b.word || null, t0: +r.t0.toFixed(3), t1: +r.t1.toFixed(3), at: +at.toFixed(3), hero: b.kind === 'deal' ? b.els : b.kind === 'become' ? b.to : b.kind === 'travel' ? (b.slot || b.el) : b.kind === 'into' ? b['in'] : null, still: b.forward === false }); });
     // every beat's hero comes forward from its start until the next beat starts (at most 2.5 s), then settles back
     BEATS.forEach(function(x, i){ if (!x.hero || x.still || x.kind === 'hold') return; var nx = BEATS[i + 1], end = Math.min(x.t1 + 2.5, nx ? Math.max(x.t1, nx.t0) : x.t1 + 1.5); forward(x.hero, x.kind === 'become' ? x.at : x.t0, end); });
@@ -2238,8 +2252,9 @@ var PS = (function(){
   function xOf(e){ if (!e || !e.getBoundingClientRect) return 270; var r = e.getBoundingClientRect(), W = (document.documentElement.clientWidth || 540); return Math.max(30, Math.min(510, (r.left + r.width / 2) / W * 540)); }
   function sizeOf(e){ if (!e) return 'medium'; var w = e.offsetWidth || 0, h = e.offsetHeight || 0, a = w * h; return a < 4000 ? 'small' : a < 45000 ? 'medium' : 'large'; }
   // a tuned pitch: the nearest chord tone of the bed at t in a register around base (midi), climbing with deg; p = semitones from base
+  function chordsAt(bd, t){ var sc = bd.score, cs = bd.chords; if (sc && sc.length) sc.forEach(function(x){ if (t >= x[0] - 1e-6 && x[2]) cs = x[2]; }); return cs; }
   function tune(t, base, deg){ var C = window.CUES, bd = C && C.bed; if (!bd || !bd.chords || !bd.bpm) return [0, 3, 5, 7, 10][deg % 5];
-    var bar = 240 / bd.bpm, i = Math.floor((t - (bd.origin || 0)) / bar), ch = bd.chords[((i % bd.chords.length) + bd.chords.length) % bd.chords.length], ns = [];
+    var cs = chordsAt(bd, t), bar = 240 / bd.bpm, i = Math.floor((t - (bd.origin || 0)) / bar), ch = cs[((i % cs.length) + cs.length) % cs.length], ns = [];
     ch.forEach(function(m){ for (var q = m - 48; q <= base + 12; q += 12) if (q >= base - 2 && ns.indexOf(q) < 0) ns.push(q); }); ns.sort(function(a, b){ return a - b; });
     return ns.length ? ns[deg % ns.length] - base : 0; }
   // the moments the kit planned, each with its sound(s): { t, kind, id, pri (3 beat, 2 contact, 1 support), cues: [...] }
@@ -2315,7 +2330,29 @@ var PS = (function(){
     (typeof PB !== 'undefined' && PB.acts ? PB.acts() : []).slice().sort(function(a, b){ return a.t0 - b.t0; }).forEach(function(a){ var e = el(a.id); if (!e) return;
       var rest = last[a.id] == null || a.t0 - last[a.id] >= 2.5; last[a.id] = a.t1; if (!rest || a.kind === 'glow') return;
       light(e, a.kind === 'tap' ? a.t0 + .3 : a.t0, col); }); }
-  function apply(){ var C = window.CUES; if (!ON || !C || !C.cues) return; var cues = C.cues, mine = [], ms = moments();
+  // ---------- the score (14 Dec 2026, client: "audio is still monotonous") ----------
+  // PS.on({ score: [[t, 'tense'], [t, 'lift'], [t, 'resolve']] }): the bed plays in parts that follow the story (scripts/showreel/sound.py score_bed) instead of one
+  // loop, and each change gets its signature: into a LIFT a swell that ends on it, the bed drops away for the last 0.28 s (the held breath before the key
+  // word), then a hit + a bright chime ON it; into a RESOLVE the resolve chord blooms and a soft chime rings. Chord sets per mood mirror sound.py SCORE_CHORDS
+  // so tuned element sounds sit in the part's key.
+  var SCORE_CHORDS = { tense: [[45, 57, 60, 64], [41, 57, 60, 65], [43, 55, 58, 62], [40, 55, 59, 64]], lift: [[48, 60, 64, 67, 71], [53, 60, 65, 69, 72], [55, 62, 67, 71, 74], [45, 60, 64, 69, 72]], resolve: [[41, 57, 60, 64, 69], [48, 55, 64, 67, 72]] };
+  function score(C){ var sc = OPT.score; if (!sc || !sc.length || !C.bed) return [];
+    C.bed.score = sc.map(function(x){ return [+(+x[0]).toFixed(3), x[1], x[2] || SCORE_CHORDS[x[1]] || SCORE_CHORDS.tense]; }).sort(function(a, b){ return a[0] - b[0]; });
+    var add = [], dips = C.bed.dips = (C.bed.dips || []).slice();
+    C.bed.score.forEach(function(x){ var t = x[0]; if (t < .3) return;
+      if (x[1] === 'lift') { add.push({ t: t, k: 'swell', d: 1.1, g: .5 * OPT.g, x: 270, sig: 'lift' }, { t: t - .02, k: 'hit', g: .1 * OPT.g, p: 4, accent: true, x: 270, sig: 'lift' }, { t: t + .01, k: 'chime', g: .5 * OPT.g, p: 0, x: 300, r: .35, sig: 'lift' }); dips.push([+(t - .28).toFixed(3), +(t - .02).toFixed(3), 12]); }
+      else if (x[1] === 'resolve') { var ch = x[2][0]; add.push({ t: t + .05, k: 'resolve', g: .114 * OPT.g, x: 255, r: .3, notes: ch.slice(1).concat([ch[1] + 12]).slice(0, 4), sig: 'resolve' }, { t: t + .3, k: 'chime', g: .3 * OPT.g, p: 7, x: 240, r: .4, sig: 'resolve' }); }
+      else if (x[1] === 'tense') add.push({ t: t - .05, k: 'rewind', d: .7, g: .2 * OPT.g, x: 270, sig: 'tense' }); });
+    return add; }
+  // a run of the same element sound (3+ within 0.6 s of each other: ticks as photos fly past, a stagger of pops) climbs a scale instead of repeating one
+  // pitch: tuned cues, played in full semitones by the mixer (scripts/showreel/samples.py swap tuned)
+  var CLIMB = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
+  function climb(cues){ var by = {}; cues.forEach(function(c){ if ((!DETAIL[c.k] && c.k !== 'zap') || c.k === 'rustle' || c.tuned === false) return; (by[c.k] = by[c.k] || []).push(c); });
+    var runs = 0; for (var k in by) { var L = by[k].sort(function(a, b){ return a.t - b.t; }), run = [];
+      var flush = function(){ if (run.length >= 3) { runs++; var p0 = run[0].p || 0; run.forEach(function(c, i){ c.p = p0 + CLIMB[Math.min(i, CLIMB.length - 1)]; c.tuned = true; }); } run = []; };
+      L.forEach(function(c){ if (run.length && c.t - run[run.length - 1].t > .6) flush(); run.push(c); }); flush(); }
+    return runs; }
+  function apply(){ var C = window.CUES; if (!ON || !C || !C.cues) return; var sig = score(C); C.cues = C.cues.concat(sig.filter(function(c){ return !C.cues.some(function(h){ return h.k !== 'voice' && h.k === c.k && Math.abs(h.t - c.t) < .3; }); })); var cues = C.cues, mine = [], ms = moments();
     var hand = cues.filter(function(c){ return c.k !== 'voice'; }).map(function(c){ return +c.t; });
     var detT = cues.filter(function(c){ return DETAIL[c.k]; }).map(function(c){ return +c.t; }), airT = cues.filter(function(c){ return AIRK[c.k]; }).map(function(c){ return +c.t; });
     var near = function(arr, t, w){ return arr.some(function(u){ return Math.abs(u - t) < w; }); }, crowd = function(t){ for (var a = t - 1; a <= t; a += .05) { var n = detT.filter(function(u){ return u >= a && u < a + 1; }).length; if (n >= MAX_1S) return true; } return false; };
@@ -2329,11 +2366,11 @@ var PS = (function(){
       if (ok.length) { m.cued = true; mine = mine.concat(ok); } });
     // a moment whose own cue was dropped for density still carries the sound of the beat it sits in (a folded cue within 0.3 s)
     var all = hand.concat(mine.map(function(c){ return c.t; })); ms.forEach(function(m){ if (!m.cued) m.cued = near(all, m.t, .3); });
-    C.cues = cues.concat(mine).sort(function(a, b){ return a.t - b.t; });
+    C.cues = cues.concat(mine).sort(function(a, b){ return a.t - b.t; }); var runs = climb(C.cues);
     var keys = KEYS.concat(OPT.keys || []).filter(function(t){ return isFinite(t); }).map(function(t){ return +(+t).toFixed(3); });
     C.mix = Object.assign({ duck: 8 }, C.mix || {}); if (OPT.tone != null) C.mix.tone = OPT.tone; if (keys.length) { C.mix.keys = keys; C.mix.key_db = OPT.keyDb; }
     var miss = ms.filter(function(m){ return !m.cued; }).sort(function(a, b){ return a.t - b.t; });
-    REPORT = C.moments = { n: ms.length - miss.length, m: ms.length, added: mine.length, miss: miss.slice(0, 8).map(function(m){ return m.kind + ' ' + (m.id || '') + ' ' + m.t.toFixed(2) + ' s'; }) }; }
+    REPORT = C.moments = { n: ms.length - miss.length, m: ms.length, added: mine.length, climbs: runs, score: (C.bed && C.bed.score || []).length, miss: miss.slice(0, 8).map(function(m){ return m.kind + ' ' + (m.id || '') + ' ' + m.t.toFixed(2) + ' s'; }) }; }
   function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PS_ON = true;
     var r0 = PK.reset; PK.reset = function(){ KEYS = []; TRAV = []; REPORT = null; LITS.forEach(function(e){ e.__psLit = 0; e.style.boxShadow = e.__psInline || ''; e.__psBase = null; }); LITS = []; return r0.apply(this, arguments); };
     var p0 = PK.publish; PK.publish = function(){ if (ON) { lights(); mark(); } var r = p0.apply(this, arguments); apply(); return r; };
@@ -2386,7 +2423,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install();
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
-    A.f1 = .25; A.lift = (S[1] || 3.0) - .22; A.tog = (S[1] || 3.0) + .1; A.fly = at('flies', 1, A.tog + 1.7) - .15;
+    A.f1 = .15; A.fsIn = 1.2; A.lift = (S[1] || 3.0) - .22; A.tog = (S[1] || 3.0) + .1; A.fly = at('flies', 1, A.tog + 1.7) - .15;
     A.bec2 = (S[2] || 6.9) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('always', 1, A.bec2 + 1.6) + .1);
     A.bec3 = (S[3] || 10.6) + .05; A.tog2 = A.bec3 + .7; A.nxt = at('next', 1, A.bec3 + 1.6); A.into = (S[4] || 14.2) - .2;
     A.steps = []; for (var sk = 0, s0 = A.bec3 + .95; sk < 3 && s0 + .45 < A.into - .15; sk++, s0 += Math.max(1.05, (A.into - .2 - (A.bec3 + .95)) / 4)) A.steps.push(sk === 1 ? Math.max(s0, A.nxt - .1) : s0);
@@ -2397,12 +2434,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var heroY = function(t){ var y = HC[0][2]; for (var i = 1; i < HC.length; i++) y = mixv(y, HC[i][2], E.inOut3(P(t, HC[i][0], HC[i][0] + .45))); return y; };
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
+    if (PL.grade) PL.grade([[0, 'warm'], [A.chip - .1, 'fix'], [A.into, 'calm'], [DUR - .5, 'warm', .45]]);   /* back to the opening's warm ground for the loop */   // COLOUR STORY (14 Dec): plum-coral while it skips, deep teal the frame 'always' lands, calm blue-teal on the save card
     // this reel's motion palette: GLIDE (design/kit-styles.json rotation; 74 crisp, 75 bouncy). Its sideways deal and drift follow the carousel's own direction
-    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2 });   // edge light kept, softer: the draw-in already spends the CALM budget
+    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.chip - .1, 'lift'], [A.into, 'resolve']] });   // the score (14 Dec): tense while it skips, lifts on 'always', resolves on the save card   // edge light kept, softer: the draw-in already spends the CALM budget
     // the living world: little photo windows, price chips and dots drifting sideways on the glide; quiet over the headline band
     PB.world(st, { kinds: ['win', 'chip', 'dot', 'win', 'file', 'dot'], cols: 5, rows: 7, scale: 1.25, quiet: [[.13, .27]], speed: [.7, 1, 1.4], alpha: [.18, .24, .3], seed: 76, colors: { surface: '#3a1a2a', line: '#552a3e', paper: '#5a3446', accent: '#1f5a4c' } });
     // a coral pool while the flick skips, a mint pool from the fix on
-    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,120,105' : '130,60,44', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + (.08 * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
+    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,120,105' : '130,60,44', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + ((i ? .13 : .1) * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))), ty: heroY(t) - 460 }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)), ty: heroY(t) - 460 }; });
@@ -2427,9 +2465,46 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.captions(st, cw, { y: .79, keys: [Object.assign(key('flies', 1, A.fly), { color: ALERT }), key('always', 1, A.chip), key('next', 1, A.nxt)] });
     // hook: word by word, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), lns = hook.querySelectorAll('.ln');
-    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
+    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3) * (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .4)); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 6, o: .28 + .72 * q }; });   /* the whole question is there, dimmed, from frame 0; each word lights as it is spoken (76 critic round 1) */ })(spans[i], i);
     PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .5)); return { ty: 30 * (1 - k) }; });
+
+    // ===== THE OPENING: THE REEL ITSELF IS THE BROKEN CAROUSEL (client 14 Dec, "let's go with both") =====
+    // For the first second the whole screen under the question IS the shop carousel: one flick and five full-screen photos rush past the viewer's own
+    // thumb (they feel the bug before it is explained), it slams onto photo 7, then the screen shrinks INTO the carousel window of the card, which
+    // draws in around it. Photo 4 hides a small detail ("psst, you skipped me") that only a pause catches; the fixed carousel later stops on photo 4 and
+    // shows it (the payoff of the fix). The last half second zooms back out to this first frame: the reel loops seamlessly.
+    var mixh = function(a, b, k){ var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = [16, 8, 0].map(function(sh){ var u = x >> sh & 255, v = y >> sh & 255; return Math.round(u + (v - u) * k); }); return 'rgb(' + c.join(',') + ')'; };
+    var FW = 540, FT = 284, FH = 576;
+    var fs = $('fs') || (function(){ var n = document.createElement('div'); n.id = 'fs'; n.className = 'a'; n.setAttribute('data-ps-light', 'off'); st.insertBefore(n, $('endcap')); return n; })();
+    fs.style.cssText += ';left:0;top:' + FT + 'px;width:' + FW + 'px;height:' + FH + 'px;overflow:hidden;border-radius:0;background:#12070c;z-index:3';
+    var fss = $('fss') || (function(){ var n = document.createElement('div'); n.id = 'fss'; n.className = 'a'; n.style.cssText = 'left:0;top:0;width:100%;height:100%'; fs.appendChild(n);
+      for (var i = 0; i < 7; i++){ var ph = document.createElement('div'); ph.className = 'fsp'; ph.style.cssText = 'position:absolute;top:0;height:100%;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,' + mixh(PHC[i % 7], '#1a0b12', .38) + ',' + mixh(PHC[(i + 3) % 7], '#1a0b12', .5) + ')';
+        ph.innerHTML = '<div style="position:absolute;right:16%;top:12%;width:22%;padding-top:22%;border-radius:50%;background:rgba(255,236,230,.16)"></div><div style="position:absolute;left:-12%;top:58%;width:124%;height:70%;border-radius:50%;background:rgba(40,12,22,.32)"></div>'
+          + '<b style="position:absolute;left:28px;top:24px;width:96px;height:96px;border-radius:28px;background:rgba(30,8,16,.72);color:#fbeef2;font:800 56px/96px Sora,system-ui,sans-serif;text-align:center">' + (i + 1) + '</b>'
+          + '<div style="position:absolute;left:28px;right:28px;bottom:30px;height:96px;border-radius:24px;background:rgba(26,7,14,.74);color:#fbeef2;font:700 22px/1 Sora,system-ui,sans-serif"><span style="position:absolute;left:22px;top:22px">' + ['Linen tote', 'Clay mug', 'Desk lamp', 'Wool scarf', 'Oak tray', 'Glass vase', 'Canvas cap'][i] + '</span><span style="position:absolute;left:22px;top:56px;color:#e0bccd;font-weight:600;font-size:19px">$' + [48, 22, 64, 39, 31, 27, 25][i] + '</span><span style="position:absolute;right:18px;top:24px;width:118px;height:48px;border-radius:24px;background:#5a2a40;text-align:center;line-height:48px;font-size:19px">Add</span></div>'
+          + (i === 3 ? '<div id="psst" style="position:absolute;left:12%;top:50%;width:76%;text-align:center;color:#fbeef2;font:700 21px/1.25 Sora,system-ui,sans-serif;white-space:nowrap"><div style="margin:0 auto 8px;width:46px;height:46px;border-radius:50%;background:#ffd36b;position:relative"><i style="position:absolute;left:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;right:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;left:15px;top:29px;width:16px;height:6px;border-radius:0 0 8px 8px;background:#3a1420"></i></div>psst, you skipped me</div>' : '');
+        n.appendChild(ph); }
+      var f = document.createElement('div'); f.id = 'fsf'; f.className = 'a'; f.style.cssText = 'left:0;top:0;width:64px;height:64px;border-radius:50%;background:rgba(255,236,236,.5);box-shadow:0 0 0 6px rgba(255,236,236,.14);opacity:0'; fs.appendChild(f);
+      return n; })();
+    // the same hidden face sits small on photo 4 of the in-card strip: the fixed carousel stops on it at the end of the steps
+    var p4 = $('strip1').children[3]; if (p4 && !p4.querySelector('.hid')) { var hf = document.createElement('div'); hf.className = 'hid'; hf.style.cssText = 'position:absolute;left:66px;top:96px;width:48px;height:48px;border-radius:50%;background:#ffd36b'; hf.innerHTML = '<i style="position:absolute;left:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;right:12px;top:16px;width:6px;height:8px;border-radius:3px;background:#3a1420"></i><i style="position:absolute;left:16px;top:30px;width:16px;height:6px;border-radius:0 0 8px 8px;background:#3a1420"></i>'; p4.appendChild(hf); }
+    // geometry: full frame (under the question) <-> the card's photo window
+    var vpR = function(t){ var vp = $('vp1'); return { x: page.offsetLeft + vp.offsetLeft + X0 - STEP * pos1(t) + 6 * STEP, y: page.offsetTop + vp.offsetTop, w: 180, h: 176 }; };   // lands exactly on photo 7 of the card (where the flick left it); computed, not measured (the strip moves in the same frame)   // lands exactly on photo 7 of the card (where the flick left it)
+    var box = function(k, R){ return { x: R.x * k, y: FT + (R.y - FT) * k, w: FW + (R.w - FW) * k, h: FH + (R.h - FH) * k, r: 26 * (1 - k) + 16 * k }; };
+    A.loop0 = DUR - .55;
+    var setBox = function(B){ fs.style.left = B.x.toFixed(1) + 'px'; fs.style.top = B.y.toFixed(1) + 'px'; fs.style.width = B.w.toFixed(1) + 'px'; fs.style.height = B.h.toFixed(1) + 'px'; fs.style.borderRadius = B.r.toFixed(1) + 'px';
+      [].forEach.call(fss.children, function(ph, i){ ph.style.left = (i * (B.w + 18)) + 'px'; ph.style.width = B.w + 'px'; }); };
+    PK.fx(fs, function(t){ var R = vpR(t);
+      if (t < A.fsIn + .55) { var k = E.inOut3(P(t, A.fsIn, A.fsIn + .5)); setBox(box(k, R)); var w = parseFloat(fs.style.width) + 18; fss.style.transform = 'translateX(' + (-pos1(t) * w).toFixed(1) + 'px)'; return { o: 1 - E.inOut3(P(t, A.fsIn + .3, A.fsIn + .55)) }; }
+      if (t >= A.loop0) { var q = E.inOut3(P(t, A.loop0, DUR - .05)), Bv = $('bvp').getBoundingClientRect(), Sv = st.getBoundingClientRect(), R2 = { x: Bv.left - Sv.left, y: Bv.top - Sv.top, w: Bv.width, h: Bv.height };
+        setBox(box(1 - q, R2)); fss.style.transform = 'translateX(0px)'; return { o: Math.min(1, q * 3) }; }
+      return { o: 0 }; });
+    // the viewer's thumb flicks the whole screen
+    PK.fx($('fsf'), function(t){ var k = P(t, A.f1 - .05, A.f1 + .35), o = Math.sin(Math.PI * P(t, A.f1 - .2, A.f1 + .5)); return o > 0 ? { tx: mixv(400, 90, E.out3(k)), ty: 330, o: .9 * o } : { o: 0 }; });
+    // the loop: the save card, the end caption and the world hand the frame back to the opening (the question comes back dimmed, as on frame 0)
+    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = E.inOut3(P(t, A.loop0, A.loop0 + .35)); return k > 0 ? { o: 1 - k } : null; }); });
+    PK.fx(hook, function(t){ var k = E.inOut3(P(t, A.loop0 + .1, DUR - .05)); return k > 0 ? { o: k } : null; });
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     // ONE OBJECT CARRIES THE STORY (client 14 Dec, "flow and transitions closer to Ref 42"; PB.carry): the carousel never leaves. It steps up and back while the
@@ -2438,8 +2513,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var CS = .86, CTY = -186;   // text stays 36 px+ on the 1080 frame while carried (client 14 Dec: "the text gets really small" when the card steps up; at .72 the chip read 22 px)
     PB.carry(page, [[A.bec2 - .3, { s: CS, ty: CTY }], [A.bec3 - .05, { s: 1, ty: -72 }]]);   // up and smaller for the code beat (top 140), back to full size above the fixed counter (top 218)
     PB.plan([
-      { kind: 'deal', at: -.3, els: [page], word: 'swipe' },   /* already landing at frame 0: the carousel is the hero from the first frame */
-      { kind: 'deal', at: -.45, els: [tog], from: { x: -110, y: 0 }, word: 'swipe' },                                  // the SKIPPED counter is there from the start, so it counts the first flick
+      { kind: 'open', at: A.f1, d: A.fsIn + .5 - A.f1, word: 'Why' },   /* the reel itself is the broken carousel: the full-screen flick, then it shrinks into the card */
+      { kind: 'deal', at: A.fsIn + .1, els: [page], from: { x: 0, y: 0 }, word: 'swipe' },   /* the card draws in AROUND the full screen as it shrinks into its photo window (the opening) */
+      { kind: 'deal', at: A.fsIn + .55, els: [tog], from: { x: -110, y: 0 }, word: 'swipe' },                                  // the SKIPPED counter is there from the start, so it counts the first flick
       { kind: 'deal', at: A.bec2, els: [code], from: { x: 0, y: 80 }, word: 'Add' },   /* rises while the counter drops away: the lower third is never empty (SPREAD) */                               // the code rises in under the carousel as the counter drops away
       { kind: 'deal', at: A.bec2 + .5, els: [$('rm')], from: { x: 40, y: 0 }, word: 'Add' },                             // the damage chip rides the code card's corner
       { kind: 'deal', at: A.ct0, els: [tok2], from: { x: 0, y: 30 }, word: 'scroll' },                                  // the new line writes itself into its slot
@@ -2520,7 +2596,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [badge].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 1.2 * Math.sin(2 * Math.PI * t / 3.4 + i) }; }); });
     // no end halo ring (client 14 Dec, phone screenshot: the ring + glow + shadow stacked into three outlines around the save card): ONE edge, the card's own glow
     PB.draw(badge, A.into + .05, { body: false, span: .8 });
-    PB.act('glow', A.into + .9, { el: badge, color: 'rgba(140,240,203,.7)', d: 1 }); PB.act('glow', A.f1 + .9, { el: page, color: 'rgba(255,138,92,.6)', d: .9 });
+    PB.act('glow', A.into + .9, { el: badge, color: 'rgba(140,240,203,.7)', d: 1 });
     PB.relay([{ kind: 'pop', el: $('bvp'), amp: .04 }], { from: A.into + 2.1, until: DUR - .3, loop: true, overlap: .2 });   // the end hold keeps the fix alive: the strip steps, the code line answers   // the save card's parts draw in one after another as it rises
     PK.camera($('world'), { viewport: st });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: 0, d: .01, fast: true, id: 'open-in' });
@@ -2530,12 +2606,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var pass = [1, 2, 3, 4, 5].map(function(i){ var e = (i + .5) / 6; return .95 * (1 - Math.pow(1 - e, 1 / 3.2)); });   // when each photo passes the middle (fling ease)
     [A.f1, A.fly].forEach(function(f, j){ KM.cue({ t: f - .02, k: 'touch', g: .07, p: j ? 2 : 0 });   // the thumb flicks
       KM.cue({ t: f + .22, k: 'whoosh', d: .55, g: .055, p: j ? -.3 : .2 });   // the strip rushes
-      pass.forEach(function(q, k){ KM.cue({ t: f + q, k: 'tick', g: .036 + .004 * k, p: (j ? 5 - k : k) * .6 }); });   // five photos fly past: five ticks (the count you hear)
+      pass.forEach(function(q, k){ KM.cue({ t: f + q, k: 'zap', g: .05 + .006 * k, p: 0, x: j ? 160 + 50 * k : 380 - 50 * k }); });   // five photos fly past: five bright zaps that climb a scale and sweep across the stereo field (the count you hear)
       KM.cue({ t: f + .74, k: 'thud', g: .05, p: 0 }); });   // it slams into the end
     A.steps.forEach(function(s, k){ KM.cue({ t: s + .02, k: 'move', d: .3, g: .05, dir: 1 }); KM.cue({ t: s + .3, k: 'snap', g: .075, p: 2 + k }); });   // one flick: a short glide, then the magnet click of the stop
     for (var mt = A.into + .6 + .9 * 2 + .4, mk = 0; mt < DUR - .5; mt += 1.8, mk++) KM.cue({ t: mt, k: 'tick', g: .03, p: 3 + (mk % 2) * 2 });   // the saved strip steps on its own: a soft click on every other stop
-    KM.cue({ t: A.chip - .06, k: 'hit', g: .097, p: 4, accent: true });
-    KM.cue({ t: A.into + .25, k: 'resolve', g: .114, x: 255, r: .3, notes: [57, 64, 69, 76] });
+    // (14 Dec) the hit on 'always' and the resolve chord now come from the kit's score signatures (PS score: lift at the landing, resolve at the save card)
+    KM.cue({ t: A.fsIn + .02, k: 'move', d: .5, g: .06, dir: -1, x: 270 });   // the screen shrinks into the card
+    KM.cue({ t: A.loop0 + .05, k: 'rewind', d: .5, g: .05, x: 270 });   // the loop: the reel spins back to its first frame
     ['stack', 'world', 'hook', 'endcap', 'page', 'strip1', 'dots1', 'fing', 'tog', 'cnt', 'code', 'c1', 'c2', 'c3', 'c4', 'cslot', 'tok', 'tok2', 'rm', 'page2', 'strip2', 'dots2', 'fing2', 'tog2', 'cnt2', 'badge', 'bstrip', 'e1', 'e2', 'e3', 'h1', 'h1b'].forEach(function(id){ KM.mark($(id), 'tree', 'the planner cues (deals, becomes, travels), the flick ticks, the step pops, the landing and the ring cover it'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, n.getAttribute('data-pl') === 'world' ? 'tree' : 'self', n.getAttribute('data-pl') === 'world' ? 'the living world drifts under the bed' : 'an act actor: its act carries the cue'); });
     window.HOLDS = [[DUR - 2.7, DUR]];
@@ -2546,7 +2623,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .3, W5[0].s - 1.4));
-    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .35)).toFixed(3) : 0;   /* fades out as the loop hands the frame back to the opening */ for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#a08c94'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;

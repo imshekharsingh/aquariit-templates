@@ -37,8 +37,9 @@ var PS = (function(){
   function xOf(e){ if (!e || !e.getBoundingClientRect) return 270; var r = e.getBoundingClientRect(), W = (document.documentElement.clientWidth || 540); return Math.max(30, Math.min(510, (r.left + r.width / 2) / W * 540)); }
   function sizeOf(e){ if (!e) return 'medium'; var w = e.offsetWidth || 0, h = e.offsetHeight || 0, a = w * h; return a < 4000 ? 'small' : a < 45000 ? 'medium' : 'large'; }
   // a tuned pitch: the nearest chord tone of the bed at t in a register around base (midi), climbing with deg; p = semitones from base
+  function chordsAt(bd, t){ var sc = bd.score, cs = bd.chords; if (sc && sc.length) sc.forEach(function(x){ if (t >= x[0] - 1e-6 && x[2]) cs = x[2]; }); return cs; }
   function tune(t, base, deg){ var C = window.CUES, bd = C && C.bed; if (!bd || !bd.chords || !bd.bpm) return [0, 3, 5, 7, 10][deg % 5];
-    var bar = 240 / bd.bpm, i = Math.floor((t - (bd.origin || 0)) / bar), ch = bd.chords[((i % bd.chords.length) + bd.chords.length) % bd.chords.length], ns = [];
+    var cs = chordsAt(bd, t), bar = 240 / bd.bpm, i = Math.floor((t - (bd.origin || 0)) / bar), ch = cs[((i % cs.length) + cs.length) % cs.length], ns = [];
     ch.forEach(function(m){ for (var q = m - 48; q <= base + 12; q += 12) if (q >= base - 2 && ns.indexOf(q) < 0) ns.push(q); }); ns.sort(function(a, b){ return a - b; });
     return ns.length ? ns[deg % ns.length] - base : 0; }
   // the moments the kit planned, each with its sound(s): { t, kind, id, pri (3 beat, 2 contact, 1 support), cues: [...] }
@@ -114,7 +115,29 @@ var PS = (function(){
     (typeof PB !== 'undefined' && PB.acts ? PB.acts() : []).slice().sort(function(a, b){ return a.t0 - b.t0; }).forEach(function(a){ var e = el(a.id); if (!e) return;
       var rest = last[a.id] == null || a.t0 - last[a.id] >= 2.5; last[a.id] = a.t1; if (!rest || a.kind === 'glow') return;
       light(e, a.kind === 'tap' ? a.t0 + .3 : a.t0, col); }); }
-  function apply(){ var C = window.CUES; if (!ON || !C || !C.cues) return; var cues = C.cues, mine = [], ms = moments();
+  // ---------- the score (14 Dec 2026, client: "audio is still monotonous") ----------
+  // PS.on({ score: [[t, 'tense'], [t, 'lift'], [t, 'resolve']] }): the bed plays in parts that follow the story (scripts/showreel/sound.py score_bed) instead of one
+  // loop, and each change gets its signature: into a LIFT a swell that ends on it, the bed drops away for the last 0.28 s (the held breath before the key
+  // word), then a hit + a bright chime ON it; into a RESOLVE the resolve chord blooms and a soft chime rings. Chord sets per mood mirror sound.py SCORE_CHORDS
+  // so tuned element sounds sit in the part's key.
+  var SCORE_CHORDS = { tense: [[45, 57, 60, 64], [41, 57, 60, 65], [43, 55, 58, 62], [40, 55, 59, 64]], lift: [[48, 60, 64, 67, 71], [53, 60, 65, 69, 72], [55, 62, 67, 71, 74], [45, 60, 64, 69, 72]], resolve: [[41, 57, 60, 64, 69], [48, 55, 64, 67, 72]] };
+  function score(C){ var sc = OPT.score; if (!sc || !sc.length || !C.bed) return [];
+    C.bed.score = sc.map(function(x){ return [+(+x[0]).toFixed(3), x[1], x[2] || SCORE_CHORDS[x[1]] || SCORE_CHORDS.tense]; }).sort(function(a, b){ return a[0] - b[0]; });
+    var add = [], dips = C.bed.dips = (C.bed.dips || []).slice();
+    C.bed.score.forEach(function(x){ var t = x[0]; if (t < .3) return;
+      if (x[1] === 'lift') { add.push({ t: t, k: 'swell', d: 1.1, g: .5 * OPT.g, x: 270, sig: 'lift' }, { t: t - .02, k: 'hit', g: .1 * OPT.g, p: 4, accent: true, x: 270, sig: 'lift' }, { t: t + .01, k: 'chime', g: .5 * OPT.g, p: 0, x: 300, r: .35, sig: 'lift' }); dips.push([+(t - .28).toFixed(3), +(t - .02).toFixed(3), 12]); }
+      else if (x[1] === 'resolve') { var ch = x[2][0]; add.push({ t: t + .05, k: 'resolve', g: .114 * OPT.g, x: 255, r: .3, notes: ch.slice(1).concat([ch[1] + 12]).slice(0, 4), sig: 'resolve' }, { t: t + .3, k: 'chime', g: .3 * OPT.g, p: 7, x: 240, r: .4, sig: 'resolve' }); }
+      else if (x[1] === 'tense') add.push({ t: t - .05, k: 'rewind', d: .7, g: .2 * OPT.g, x: 270, sig: 'tense' }); });
+    return add; }
+  // a run of the same element sound (3+ within 0.6 s of each other: ticks as photos fly past, a stagger of pops) climbs a scale instead of repeating one
+  // pitch: tuned cues, played in full semitones by the mixer (scripts/showreel/samples.py swap tuned)
+  var CLIMB = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
+  function climb(cues){ var by = {}; cues.forEach(function(c){ if ((!DETAIL[c.k] && c.k !== 'zap') || c.k === 'rustle' || c.tuned === false) return; (by[c.k] = by[c.k] || []).push(c); });
+    var runs = 0; for (var k in by) { var L = by[k].sort(function(a, b){ return a.t - b.t; }), run = [];
+      var flush = function(){ if (run.length >= 3) { runs++; var p0 = run[0].p || 0; run.forEach(function(c, i){ c.p = p0 + CLIMB[Math.min(i, CLIMB.length - 1)]; c.tuned = true; }); } run = []; };
+      L.forEach(function(c){ if (run.length && c.t - run[run.length - 1].t > .6) flush(); run.push(c); }); flush(); }
+    return runs; }
+  function apply(){ var C = window.CUES; if (!ON || !C || !C.cues) return; var sig = score(C); C.cues = C.cues.concat(sig.filter(function(c){ return !C.cues.some(function(h){ return h.k !== 'voice' && h.k === c.k && Math.abs(h.t - c.t) < .3; }); })); var cues = C.cues, mine = [], ms = moments();
     var hand = cues.filter(function(c){ return c.k !== 'voice'; }).map(function(c){ return +c.t; });
     var detT = cues.filter(function(c){ return DETAIL[c.k]; }).map(function(c){ return +c.t; }), airT = cues.filter(function(c){ return AIRK[c.k]; }).map(function(c){ return +c.t; });
     var near = function(arr, t, w){ return arr.some(function(u){ return Math.abs(u - t) < w; }); }, crowd = function(t){ for (var a = t - 1; a <= t; a += .05) { var n = detT.filter(function(u){ return u >= a && u < a + 1; }).length; if (n >= MAX_1S) return true; } return false; };
@@ -128,11 +151,11 @@ var PS = (function(){
       if (ok.length) { m.cued = true; mine = mine.concat(ok); } });
     // a moment whose own cue was dropped for density still carries the sound of the beat it sits in (a folded cue within 0.3 s)
     var all = hand.concat(mine.map(function(c){ return c.t; })); ms.forEach(function(m){ if (!m.cued) m.cued = near(all, m.t, .3); });
-    C.cues = cues.concat(mine).sort(function(a, b){ return a.t - b.t; });
+    C.cues = cues.concat(mine).sort(function(a, b){ return a.t - b.t; }); var runs = climb(C.cues);
     var keys = KEYS.concat(OPT.keys || []).filter(function(t){ return isFinite(t); }).map(function(t){ return +(+t).toFixed(3); });
     C.mix = Object.assign({ duck: 8 }, C.mix || {}); if (OPT.tone != null) C.mix.tone = OPT.tone; if (keys.length) { C.mix.keys = keys; C.mix.key_db = OPT.keyDb; }
     var miss = ms.filter(function(m){ return !m.cued; }).sort(function(a, b){ return a.t - b.t; });
-    REPORT = C.moments = { n: ms.length - miss.length, m: ms.length, added: mine.length, miss: miss.slice(0, 8).map(function(m){ return m.kind + ' ' + (m.id || '') + ' ' + m.t.toFixed(2) + ' s'; }) }; }
+    REPORT = C.moments = { n: ms.length - miss.length, m: ms.length, added: mine.length, climbs: runs, score: (C.bed && C.bed.score || []).length, miss: miss.slice(0, 8).map(function(m){ return m.kind + ' ' + (m.id || '') + ' ' + m.t.toFixed(2) + ' s'; }) }; }
   function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PS_ON = true;
     var r0 = PK.reset; PK.reset = function(){ KEYS = []; TRAV = []; REPORT = null; LITS.forEach(function(e){ e.__psLit = 0; e.style.boxShadow = e.__psInline || ''; e.__psBase = null; }); LITS = []; return r0.apply(this, arguments); };
     var p0 = PK.publish; PK.publish = function(){ if (ON) { lights(); mark(); } var r = p0.apply(this, arguments); apply(); return r; };

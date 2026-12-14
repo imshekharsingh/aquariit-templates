@@ -8,7 +8,7 @@ import json, os, re, numpy as np
 
 CAP_DB, ACCENT_CAP_DB, MAX_ACCENTS = 6.0, 8.0, 2
 N14_FROM = '2026-12-12'   # reels whose direction card GO line is dated on or after this get the ceiling by default (and the draft FAIL); scripts/draft.mjs holds the same date
-SLOW = {'swell', 'whoosh', 'resolve', 'swish', 'riser', 'voice'}   # the lab leaves slow attacks out of N14 (ref-lab.py SLOW_CUES); the ceiling does too
+SLOW = {'swell', 'whoosh', 'resolve', 'swish', 'riser', 'voice', 'rewind'}   # the lab leaves slow attacks out of N14 (ref-lab.py SLOW_CUES); the ceiling does too
 GROUP_S = .2   # effects starting within this of an over-cap hit come down with it
 FLOOR_DB = -12.0   # never lower one cue by more than this: a hit the voice sits on top of is left alone rather than silenced
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
