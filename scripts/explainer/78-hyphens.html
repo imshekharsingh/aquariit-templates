@@ -19,7 +19,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
 #hero{left:250px;top:440px;width:40px;height:40px}
-#hook{left:34px;top:136px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#eef3fb}
+#hook{left:34px;top:138px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#eef3fb}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#ff8a5c}
@@ -36,8 +36,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 .meter{position:absolute;left:300px;top:100px;width:134px}
 .mb{position:absolute;left:0;height:12px;border-radius:6px;background:#ff8a5c}
 .mt{position:absolute;left:300px;top:66px;color:#9fb0c8;font-size:18px;white-space:nowrap}
-#tog{left:60px;top:640px;width:420px;height:88px;border-radius:26px}
-#tog2{left:60px;top:640px;width:420px;height:88px;border-radius:26px}
+#tog{left:60px;top:628px;width:420px;height:88px;border-radius:26px}
+#tog2{left:60px;top:628px;width:420px;height:88px;border-radius:26px}
 #tgl,#tgl2{left:26px;top:16px;color:#eef3fb;font-weight:800;font-size:22px;white-space:nowrap}
 #tgs,#tgs2{left:26px;top:54px;font-size:19px;font-weight:700;white-space:nowrap}
 #tgs{color:#9fb0c8}
@@ -57,14 +57,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 #cslot{display:inline-block;vertical-align:middle;position:relative;top:-7px;width:150px;height:40px;margin:0 2px;border-radius:10px}
 #tok,#tok2{left:300px;top:272px;width:150px;height:40px;border-radius:10px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:18px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
 #rm{left:40px;top:268px;width:230px;height:46px;border-radius:23px;background:#3e1f14;color:#eef3fb;font-weight:700;font-size:22px;line-height:46px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,138,92,.4)}
-#badge{left:90px;top:250px;width:360px;height:380px;border-radius:40px}
-#bcol{left:55px;top:44px;width:250px}
-.bl{position:relative;height:30px;margin-bottom:6px;border-radius:8px;font-weight:500;font-size:22px;line-height:30px;color:#eef3fb;white-space:nowrap;text-align:justify;text-align-last:justify}
-.bl.last{text-align-last:left}
-#bmt{left:0;top:236px;width:360px;text-align:center;color:#eef3fb;font-weight:800;font-size:28px;white-space:nowrap}
-#bcode{left:50px;top:296px;width:260px;height:44px;border-radius:12px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:20px;line-height:44px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
+#badge{left:90px;top:288px;width:360px;height:370px;border-radius:40px}
+#bcol{left:50px;top:34px;width:270px}
+.bl{position:relative;height:30px;margin-bottom:4px;font-weight:500;font-size:22px;line-height:30px;color:#eef3fb;white-space:nowrap;text-align:left}
+#bmt{left:0;top:246px;width:360px;text-align:center;color:#eef3fb;font-weight:800;font-size:28px;white-space:nowrap}
+#bcode{left:50px;top:302px;width:260px;height:44px;border-radius:12px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:20px;line-height:44px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
 #bar,#bar2{left:16px;top:100px;width:4px;height:32px;border-radius:2px;background:#e07a56}
 #bar2{background:#08694f}
+#bsplit{left:50px;top:188px;width:176px;height:40px;border-radius:20px;background:#12382f;color:#9de9cd;font-weight:700;font-size:19px;line-height:40px;text-align:center;white-space:nowrap}
+#bsplit b{color:#5fd6ad;font-weight:800;display:inline-block}
+#bmet{left:240px;top:190px;width:80px;height:36px}
+#bmet i{position:absolute;left:0;height:6px;border-radius:3px;background:#08694f;transform-origin:0 50%}
 #endcap{left:40px;top:684px;width:460px;padding:14px 0 14px;border-radius:36px;background:#05080f;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
 </style>
 </head>
@@ -84,7 +87,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
   <div id="page2" class="a"><div id="h1b" class="a">Trail notes</div><div id="sbb" class="a">packwell.blog · review</div>
     <div id="col2" class="col"></div><div id="mt2" class="mt">gap per line</div><div id="met2" class="meter"></div><div id="bar2" class="a"></div></div>
   <div id="tog2" class="a"><div id="tgl2" class="a">lang="en"</div><div id="tgs2" class="a">Words split</div><div id="cnt2" class="a">0</div></div>
-  <div id="badge" class="a"><div id="bcol" class="a"><div class="bl">Our waterproof back-</div><div class="bl">pack is unbelievably</div><div class="bl">lightweight.</div></div><div id="bmt" class="a">Save it</div><div id="bcode" class="a">&lt;html lang="en"&gt;</div></div>
+  <div id="badge" class="a"><div id="bcol" class="a"><div class="bl">Our waterproof back-</div><div class="bl">pack is unbelievably</div><div class="bl">lightweight and extra-</div><div class="bl">ordinarily comfortable.</div></div><div id="bsplit" class="a">Words split <b id="bn">0</b></div><div id="bmet" class="a"><i></i><i></i><i></i><i></i></div><div id="bmt" class="a">Save it</div><div id="bcode" class="a">&lt;html lang="en"&gt;</div></div>
   </div>
   <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>blog</span> <span>layout.</span></div>
 </div>
@@ -2402,7 +2405,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, but no word ever splits. It needs the page language, so add a lang attribute to your html tag. Now long words split with a hyphen, and the gaps close. Save this for your next blog layout.", DUR = 19.3, HOOK_N = 7;
+  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, yet no word splits. It needs a language: add a lang attribute to your html tag. Now long words split, and the gaps close. Save this for your next blog layout.", DUR = 19.2, HOOK_N = 7;
   var ALERT = '#ff8a5c', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#9fb0c8', DARK = '#0d1a2e', TEAL = '#08694f', CORAL = '#e07a56';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   // ===== THE BLURB: one set of word pieces, two layouts (pure functions of t) =====
@@ -2425,14 +2428,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var g = []; for (var k = 0; k < row.length - 1; k++) if (row[k + 1][0] - row[k][1] > 14) g.push([row[k][1] + 3, row[k + 1][0] - 3]); if (n === 1 && !last) g.push([row[0][1] + 6, CW]);
       gaps.push(g); fill.push(g.reduce(function(s, q){ return s + q[1] - q[0]; }, 0)); });
     return { at: out, gaps: gaps, fill: fill }; }
-  // the column: one span per piece (absolutely placed), the gap marks of the broken layout, a hyphen per fixed line that ends in a split
+  // the column: one span per piece (relative blocks of height 0 inside the one positioned column, so every check reads them as ONE paragraph), the gap marks of the broken layout, a hyphen per fixed line that ends in a split
   function column(host, withHy){ host.innerHTML = ''; host.style.height = (BROKEN.length * LH) + 'px'; var c = { pc: [], gp: [], hy: [] };
-    PIECES.forEach(function(p, i){ var s = document.createElement('span'); s.className = 'pc'; s.textContent = p; s.style.cssText = 'position:absolute;left:0;top:0;height:' + LH + 'px;white-space:pre;font:' + FONT + ';line-height:' + LH + 'px;color:' + DARK; host.appendChild(s); c.pc.push(s); });
+    PIECES.forEach(function(p, i){ var s = document.createElement('span'); s.className = 'pc'; s.textContent = p; s.style.cssText = 'position:relative;display:block;width:max-content;left:0;top:0;height:0;white-space:pre;font:' + FONT + ';line-height:' + LH + 'px;color:' + DARK; host.appendChild(s); c.pc.push(s); });
     var B = lay(BROKEN); B.gaps.forEach(function(g, li){ c.gp[li] = g.map(function(q){ var d = document.createElement('div'); d.className = 'gp'; d.style.left = q[0].toFixed(1) + 'px'; d.style.top = (li * LH + 5) + 'px'; d.style.width = (q[1] - q[0]).toFixed(1) + 'px'; host.appendChild(d); return d; }); });
-    if (withHy) FIXED.forEach(function(L, li){ var F = lay(FIXED), h = F.at['hy' + li]; if (!h) return; var d = document.createElement('span'); d.className = 'hy'; d.textContent = '-'; d.style.cssText = 'position:absolute;left:' + (h.x + 3).toFixed(1) + 'px;top:' + (li * LH + 6) + 'px;height:20px;font:800 22px Sora,system-ui,sans-serif;line-height:20px;color:' + TEAL; host.appendChild(d); c.hy.push({ el: d, line: li }); });
+    if (withHy) FIXED.forEach(function(L, li){ var F = lay(FIXED), h = F.at['hy' + li]; if (!h) return; var d = document.createElement('span'); d.className = 'hy'; d.textContent = '-'; d.style.cssText = 'position:relative;display:block;width:max-content;left:' + (h.x + 3).toFixed(1) + 'px;top:' + (li * LH + 6) + 'px;height:0;font:800 22px Sora,system-ui,sans-serif;line-height:20px;color:' + TEAL; host.appendChild(d); c.hy.push({ el: d, line: li }); });
     return c; }
   function meter(host, n){ host.innerHTML = ''; host.style.height = (n * LH) + 'px'; var b = []; for (var i = 0; i < n; i++){ var d = document.createElement('div'); d.className = 'mb'; d.style.top = (i * LH + 10) + 'px'; d.style.width = '134px'; d.style.transformOrigin = '0 50%'; host.appendChild(d); b.push(d); } return b; }
-  function text(t){ var c = $('cnt2'); if (!c || A.hyT == null) return; var n = 0; A.hyT.forEach(function(x){ if (t >= x) n++; }); var s = String(n); if (c.textContent !== s) c.textContent = s; }
+  function text(t){ var bn = $('bn'); if (bn && A.bn) { var v = String(A.bn(t)); if (bn.textContent !== v) bn.textContent = v; } var c = $('cnt2'); if (!c || A.hyT == null) return; var n = 0; A.hyT.forEach(function(x){ if (t >= x) n++; }); var s = String(n); if (c.textContent !== s) c.textContent = s; }
   if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -2440,7 +2443,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
     A.lift = (S[1] || 3.2) - .22; A.tog = (S[1] || 3.2) + .1; A.nos = at('splits', 1, A.tog + 2.6);
     A.bec2 = (S[2] || 7.3) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('lang', 1, A.bec2 + 2.2) + .1);
-    A.bec3 = (S[3] || 12.6) + .05; A.tog2 = A.bec3 + .55; A.split = Math.max(A.bec3 + .75, at('split', 1, A.bec3 + .9) - .05); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[4] || 16.5) - .6;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
+    A.bec3 = (S[3] || 12.6) + .05; A.tog2 = A.bec3 + .55; A.split = Math.max(A.bec3 + .6, at('split', 1, A.bec3 + .8) - .15); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[4] || 14.9) - .6;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
     window.COVER = 1.4;
     T = PL.use('web', { ground: '#0a0f1a', accent: MINT, text: INK });
     var hero = $('hero'), page = $('page'), tog = $('tog'), code = $('code'), tok = $('tok'), page2 = $('page2'), tog2 = $('tog2'), badge = $('badge'), hook = $('hook');
@@ -2468,7 +2471,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
     PL.type(hook, 'display', { size: 72 }); hook.style.lineHeight = '34px';
     [['h1', 46], ['h1b', 46], ['sb', 40], ['sbb', 40], ['tgl', 44], ['tgl2', 44], ['tgs', 40], ['tgs2', 40], ['rm', 44], ['ctag', 36], ['bmt', 56], ['cnt', 64], ['cnt2', 64], ['mt1', 36], ['mt2', 36]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
-    ['c1', 'c3', 'c4', 'c5', 'c6', 'c7'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c7').style.color = '#2f4f7a'; PL.type(tok, 'code', { size: 36 }); PL.type(tok2, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 40 });
+    ['c1', 'c3', 'c4', 'c5', 'c6', 'c7'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c7').style.color = '#1f3a60'; PL.type(tok, 'code', { size: 36 }); PL.type(tok2, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 40 });
     [$('tgl'), $('tgl2'), hook].forEach(function(e){ e.style.color = INK; }); [$('h1'), $('h1b'), $('bmt')].forEach(function(e){ e.style.color = DARK; }); [$('sb'), $('sbb'), $('mt1'), $('mt2')].forEach(function(e){ e.style.color = '#2f4f7a'; }); $('tgs').style.color = SUB; [].forEach.call($('bcol').children, function(l){ l.style.color = DARK; }); $('tgs2').style.color = '#9de9cd';
     ['c1', 'c3', 'c4', 'c6'].forEach(function(id){ $(id).style.color = '#0d1a2e'; }); $('c5').style.color = '#0d1a2e'; $('ctag').style.color = '#24406a'; tok.style.color = MINT; tok2.style.color = MINT; $('cnt').style.color = ALERT; $('cnt2').style.color = MINT;
     [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; });
@@ -2476,35 +2479,37 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var B = lay(BROKEN), F = lay(FIXED), c1 = column($('col1'), false), c2 = column($('col2'), true), m1 = meter($('met1'), BROKEN.length), m2 = meter($('met2'), BROKEN.length);
     var place = function(c, k){ c.pc.forEach(function(s, i){ var b = B.at[i], f = F.at[i], q = typeof k === 'function' ? k(i) : k; s.style.left = '0px'; s.__x = mixv(b.x, f.x, q); s.__y = mixv(b.l, f.l, q) * LH; }); };
     // the bar that reads the lines (cause): each line it reaches answers (its gaps flare coral, its meter bar grows)
-    var PASS1 = [.2, .16], scan2 = function(t){ var t0 = A.tog + .35, per = .42, n = BROKEN.length, cyc = n * per + .5; if (t < t0 || t >= A.bec2 - .35) return null; var r = (t - t0) % cyc; return r < n * per ? r / per : null; };
+    var PASS1 = [.2, .16], scan2 = function(t){ var t0 = A.tog + .35, per = .36, n = BROKEN.length, cyc = n * per + .15;   /* back-to-back passes up to the become (critic #1: the hold went still) */ if (t < t0 || t >= A.bec2 - .35) return null; var r = (t - t0) % cyc; return r < n * per ? r / per : null; };
     A.reach1 = BROKEN.map(function(_, i){ return PASS1[0] + PASS1[1] * i; });
     PK.fx($('bar'), function(t){ var p = t < A.reach1[6] + .2 ? (t - PASS1[0]) / PASS1[1] : scan2(t); if (p == null || p < 0) return { o: 0 }; p = Math.min(BROKEN.length - 1, p); return { ty: (Math.floor(p) + E.out3(p % 1 > .7 ? (p % 1 - .7) / .3 : 0)) * LH, o: 1 }; });
     c1.gp.forEach(function(g, li){ g.forEach(function(d){ PK.fx(d, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .18)), p = scan2(t), hit = 0; if (p != null) hit = Math.max(0, 1 - Math.abs(p - li - .2) * 2.2); return { o: k * (.55 + .45 * hit), sy: 1 + .25 * hit }; }); }); });
     m1.forEach(function(b, li){ var w = Math.min(1, B.fill[li] / 120); b.style.background = CORAL; PK.fx(b, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .3)), p = scan2(t), hit = p != null ? Math.max(0, 1 - Math.abs(p - li - .2) * 2.2) : 0; return { sx: Math.max(.02, w * k * (1 + .06 * hit)), o: .5 + .5 * k }; }); });
     c1.pc.forEach(function(s){ PK.fx(s, function(t){ return { tx: s.__x, ty: s.__y }; }); }); place(c1, 0);
     // the fix: the bar reads the lines again and each line REFLOWS as it is reached: the words step up into their even lines, a split word parts and its mint hyphen drops in
-    var FL = FIXED.map(function(_, li){ return A.split + .3 * li; }); A.hyT = [];
+    var FL = FIXED.map(function(_, li){ return A.split + .24 * li; }); A.hyT = [];
     var when = function(i){ var li = F.at[i].l; return FL[li]; };
     // a word that stays on its line slides to its new place (crisp: the overshoot only sideways); a word that changes line lifts out (0.12 s) and lands on
     // its new line (0.2 s) only after it is gone, so two words never pass through each other (stills OVERLAP)
-    c2.pc.forEach(function(s, i){ var b = B.at[i], f = F.at[i], t0 = when(i) + .04 * (i % 3), same = b.l === f.l; PK.fx(s, function(t){
-      if (same) { var q = P(t, t0, t0 + .38), k = q <= 0 ? 0 : 1 - Math.pow(1 - q, 3) + .05 * Math.sin(Math.PI * Math.min(1, q * 1.3)) * (1 - q); return { tx: mixv(b.x, f.x, k), ty: b.l * LH }; }
-      var a = P(t, t0, t0 + .12), c = E.out3(P(t, t0 + .14, t0 + .34)); if (a < 1) return { tx: b.x, ty: b.l * LH, o: 1 - a, s: 1 - .08 * a };
-      return { tx: f.x, ty: f.l * LH, o: c, s: .92 + .08 * c }; }); });
+    // every word STEPS to its new place (no fade): one that stays on its line slides; one that changes line rises on a short arc (lifted 10 px, 0.3 s,
+    // crisp sideways settle), the upper rows leaving first so a rising word finds its path clear (critic #1)
+    c2.pc.forEach(function(s, i){ var b = B.at[i], f = F.at[i], t0 = when(i) + (b.l - f.l) * .08 + .03 * (i % 2), same = b.l === f.l; PK.fx(s, function(t){
+      var q = P(t, t0, t0 + (same ? .38 : .3)), k = q <= 0 ? 0 : 1 - Math.pow(1 - q, 3) + .05 * Math.sin(Math.PI * Math.min(1, q * 1.3)) * (1 - q), ky = q <= 0 ? 0 : 1 - Math.pow(1 - q, 2.2);
+      if (same) return { tx: mixv(b.x, f.x, k), ty: b.l * LH };
+      return { tx: mixv(b.x, f.x, k), ty: mixv(b.l, f.l, ky) * LH - 10 * Math.sin(Math.PI * q), s: 1 + .04 * Math.sin(Math.PI * q) }; }); });
     c2.gp.forEach(function(g, li){ g.forEach(function(d){ PK.fx(d, function(t){ var t0 = FL[Math.min(FIXED.length - 1, Math.floor(li * FIXED.length / BROKEN.length))]; return { o: .55 * (1 - P(t, t0, t0 + .25)) }; }); }); });
     c2.hy.forEach(function(h){ var t0 = FL[h.line] + .3; A.hyT.push(t0); PK.fx(h.el, function(t){ var q = P(t, t0, t0 + .3); return { o: E.out3(Math.min(1, q * 1.6)), ty: -5 * (1 - E.out3(q)), s: 1 + .25 * Math.sin(Math.PI * q) }; }); });
     m2.forEach(function(b, li){ var w0 = Math.min(1, B.fill[li] / 120), w1 = li < FIXED.length ? Math.max(.04, F.fill[li] / 120) : 0, t0 = FL[Math.min(FIXED.length - 1, li)] + .1;
       PK.fx(b, function(t){ var k = E.out3(P(t, t0, t0 + .4)); var c = k > .5 ? TEAL : CORAL; if (b.style.background !== c) b.style.background = c; return { sx: Math.max(.02, mixv(w0, w1, k)), o: li < FIXED.length ? 1 : 1 - k }; }); });
-    PK.fx($('bar2'), function(t){ if (t < A.split - .15 || t > FL[FL.length - 1] + .6) return { o: 0 }; var p = Math.max(0, (t - A.split) / .3); return { ty: Math.min(5, p) * LH, o: 1 - P(t, FL[FL.length - 1] + .35, FL[FL.length - 1] + .6) }; });
+    PK.fx($('bar2'), function(t){ if (t < A.split - .15 || t > FL[FL.length - 1] + .6) return { o: 0 }; var p = Math.max(0, (t - A.split) / .24); return { ty: Math.min(5, p) * LH, o: 1 - P(t, FL[FL.length - 1] + .35, FL[FL.length - 1] + .6) }; });
     // captions: the sentences after the hook, key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
     PL.type($('endcap'), 'caption', { size: 62 });
     var key = function(word, n, fb){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb }; };
-    PL.captions(st, cw, { y: .80, keys: [Object.assign(key('splits', 1, A.nos), { color: ALERT }), key('lang', 1, A.chip), key('hyphen', 1, A.hy)] });
+    PL.captions(st, cw, { y: .80, keys: [Object.assign(key('splits', 1, A.nos), { color: ALERT }), key('lang', 1, A.chip), key('split', 1, A.split)] });
     // hook: the whole question dimmed from frame 0, each word lights as it is spoken, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), lns = hook.querySelectorAll('.ln');
-    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
+    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -3 * g, o: 1 - g } : null; }); })(lns[li], li);
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 6, o: .28 + .72 * q }; }); })(spans[i], i);
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
@@ -2532,14 +2537,19 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PB.relay([{ kind: 'scan', el: $('c5'), color: 'rgba(255,255,255,.7)', d: .6 }, { kind: 'scan', el: $('c4'), color: 'rgba(255,255,255,.6)', d: .6 }], { from: A.ct0 + .3, until: A.chip - .3, overlap: .4 });
     PB.act('nudge', A.ct0 + .1, { el: $('rm'), deg: 14, d: .6 }); PB.act('glow', A.ct0 + .6, { el: $('rm'), color: 'rgba(255,138,92,.7)', d: .8 });
     PB.act('glow', A.chip + .05, { el: $('rm'), color: 'rgba(140,240,203,.9)', d: .9 }); PB.act('pop', A.chip + .1, { el: $('rm'), amp: .12 });
-    PB.relay([{ kind: 'scan', el: $('c1'), color: 'rgba(95,214,173,.55)', d: .7 }, { kind: 'scan', el: $('c5'), color: 'rgba(95,214,173,.55)', d: .7 }], { from: A.chip + .25, until: A.bec3 - .1, overlap: .4 });
+    PB.relay([{ kind: 'scan', el: $('c1'), color: 'rgba(95,214,173,.55)', d: .7 }, { kind: 'glow', el: tok2, color: 'rgba(140,240,203,.85)', d: .7 }, { kind: 'scan', el: $('c5'), color: 'rgba(95,214,173,.55)', d: .7 }, { kind: 'pop', el: $('rm'), amp: .1 }, { kind: 'nudge', el: $('rm'), deg: 8 }], { from: A.chip + .25, until: A.bec3 - .1, overlap: .3, loop: true });   // now lang and hyphens: auto work together, read on a loop up to the change (dead run on #2's timing)
     // fix: the counter ticks with each hyphen; then the even blurb is read once more and glows
     A.hyT.forEach(function(t0){ PB.act('pop', t0 + .02, { el: $('cnt2'), amp: .14 }); });
     PB.act('glow', FL[FL.length - 1] + .7, { el: page2, color: 'rgba(140,240,203,.55)', d: .9 });
     PB.relay([{ kind: 'pop', el: $('cnt2'), amp: .1 }, { kind: 'nudge', el: tog2, deg: 3 }], { from: FL[FL.length - 1] + 1.2, until: A.into - .1, overlap: .2, loop: true });
     // end: the save card's hyphens keep dropping in while the code chip pulses and the card glows
-    var bh = []; [].forEach.call($('bcol').children, function(l, i){ l.innerHTML = l.textContent.replace(/-$/, '<span class="hy">-</span>'); if (i === 2) l.className = 'bl last'; var h = l.querySelector('.hy'); if (h) bh.push(h); });
-    bh.forEach(function(h, i){ PK.fx(h, function(t){ var t0 = A.into + .4; if (t < t0) return { o: 0 }; var c = 1.6, ph = ((t - t0 - i * .4) % c + c) % c / c, q = P(ph, 0, .2); return { o: t < t0 + i * .4 ? 0 : 1, ty: -10 * (1 - E.out3(q)), s: 1 + .4 * Math.sin(Math.PI * q) }; }); });
+    var bh = []; [].forEach.call($('bcol').children, function(l, i){ l.innerHTML = l.textContent.replace(/-$/, '<span class="hy">-</span>'); var h = l.querySelector('.hy'); if (h) bh.push(h); });
+    // end (critic #1): both hyphens drop in turn on a loop, the mint counter counts them (pop on each), the mini meter's bars stay short and pulse as each lands
+    var BC = 1.8, bT = function(i){ return A.into + .45 + i * .55; }, bOn = function(t, i){ var t0 = bT(i); if (t < t0) return -1; return ((t - t0) % BC) / BC; };
+    bh.forEach(function(h, i){ PK.fx(h, function(t){ var ph = bOn(t, i); if (ph < 0) return { o: 0 }; var q = P(ph, 0, .14), out = P(ph, .86, 1); return { o: 1 - out, ty: -12 * (1 - E.out3(q)), s: 1 + .35 * Math.sin(Math.PI * q) }; }); });
+    A.bn = function(t){ var n = 0; for (var i = 0; i < bh.length; i++){ var ph = bOn(t, i); if (ph >= 0 && ph < .86) n++; } return n; };
+    bh.forEach(function(h, i){ PB.act('pop', bT(i) + .05, { el: $('bn'), amp: .25 }); PB.act('pop', bT(i) + .05 + BC, { el: $('bn'), amp: .25 }); });
+    [].forEach.call($('bmet').children, function(m, i){ m.style.top = (i * 10) + 'px'; m.style.width = '80px'; var w = [.22, .3, .18, .26][i]; PK.fx(m, function(t){ var hit = 0; bh.forEach(function(_, j){ var ph = bOn(t, j); if (ph >= 0) hit = Math.max(hit, Math.sin(Math.PI * P(ph, .02, .22))); }); return { sx: w * (1 + .5 * hit) }; }); });
     PB.relay([{ kind: 'glow', el: $('bcode'), color: 'rgba(140,240,203,.85)', d: .8 }, { kind: 'pop', el: $('bcode'), amp: .08 }, { kind: 'glow', el: badge, color: 'rgba(140,240,203,.6)', d: .9 }], { from: A.into + .5, until: DUR - .3, loop: true, overlap: .45 });
     PK.fx(tok, function(t){ return t >= A.chip - .34 ? { o: 0 } : null; });
     [[page, 0, A.bec2], [code, A.bec2 + .7, A.bec3], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
@@ -2547,7 +2557,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.camera($('world'), { viewport: st });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1.02, at: 0, d: .01, fast: true, id: 'open-in' });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: .2, d: Math.max(.8, A.ct0 - .6), id: 'creep-out', fast: true });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1.03, at: A.ct0 - .3, d: .6, hold: Math.max(.2, A.chip + .3 - (A.ct0 + .3)), id: 'push-in' });
+    PK.cameraTo({ x: 270, y: 470 }, { z: 1.015, at: A.ct0 - .3, d: .6, hold: Math.max(.2, A.chip + .3 - (A.ct0 + .3)), id: 'push-in' });
     PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: A.bec3 - .3, d: .5, id: 'pull-out', fast: true });
     // hand cues only for what the kit cannot see: the reading bar's passes, each reflowed line and each hyphen
     KM.cue({ t: PASS1[0] - .02, k: 'zap', g: .07, p: 2 });

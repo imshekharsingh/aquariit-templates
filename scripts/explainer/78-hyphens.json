@@ -1,8 +1,8 @@
 {
  "name": "showreel-78-hyphens",
  "seek": "scripts/explainer/78-hyphens.html",
- "style": "A narrow justified product blurb with giant gaps while hyphens: auto sits unused in its CSS; one lang attribute on the html tag, and the same blurb reflows line by line: three long words split with a mint hyphen and the gaps close.",
- "dur": 19.3,
+ "style": "A narrow justified product blurb with giant gaps while hyphens: auto sits unused in its CSS; one lang attribute on the html tag, and the same blurb reflows line by line: two long words split with a hyphen and the gaps close.",
+ "dur": 19.2,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,16 +11,16 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Why does your text leave giant gaps? You set hyphens to auto, but no word ever splits. It needs the page language, so add a lang attribute to your html tag. Now long words split with a hyphen, and the gaps close. Save this for your next blog layout.",
+  "text": "Why does your text leave giant gaps? You set hyphens to auto, yet no word splits. It needs a language: add a lang attribute to your html tag. Now long words split, and the gaps close. Save this for your next blog layout.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
   "at": [
    0.2,
-   3.1,
-   7.1,
-   12.3,
-   16.5
+   3.12,
+   6.62,
+   11.32,
+   14.92
   ]
  },
  "qa": {
@@ -45,7 +45,7 @@
     "say": "splits"
    },
    "after": {
-    "say": "hyphen"
+    "say": "close"
    },
    "span": 1.5
   },
@@ -106,21 +106,21 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 19.3,
+  "dur": 19.2,
   "beats": [
    [
     0,
-    7.2,
+    6.7,
     "justified text with giant gaps, no word splits"
    ],
    [
-    7.2,
-    12.35,
+    6.7,
+    11.37,
     "one lang attribute"
    ],
    [
-    12.35,
-    19.3,
+    11.37,
+    19.2,
     "the same blurb, split and even"
    ]
   ],
@@ -131,15 +131,15 @@
    ],
    [
     3.2,
-    7.05
+    6.55
    ],
    [
-    7.05,
-    13
+    6.55,
+    12.0
    ],
    [
-    13,
-    19.3,
+    12.0,
+    19.2,
     "loop"
    ]
   ],
@@ -150,13 +150,13 @@
     "the first reading pass"
    ],
    [
-    7.65,
-    9.7,
+    7.2,
+    9.2,
     "lang arrives and lands"
    ],
    [
-    13.1,
-    15.4,
+    12.0,
+    14.2,
     "the blurb reflows line by line"
    ]
   ]
