@@ -4,7 +4,7 @@ The reel card (studio-handover skill):
 IDEA: A long article is slow to open because the browser lays out and paints every section, even the ones far below the screen. One line on each section, content-visibility: auto, and the browser skips the off-screen ones until they come close to the viewport. Hero: an olive-night article of twelve numbered sections with a page map; the reel opens AS the article full screen while all twelve are drawn (DRAWN 12), then one line flies onto it and only the three on screen are drawn, each new one as it scrolls in.
 CLIENT'S WORDS: "elements come alive from 0 s and are drawn in part by part ... more happening on screen" (13 Dec 21:34 IST); "flow and transitions closer to Ref 42, avoid monotony" (14 Dec); the client is not a designer and leaves visual richness and the premise to the studio (14 Dec); 5 web reels a week, each build capped at about $15, stop at the draft for Good.
 IMPROVEMENTS OVER 76 (76's lessons): built on 76's proven structure (the reel opens as the broken thing full screen, one object carries the story, the fix flies on a dashed arc, the save card zooms back to frame 0); TEXT SIZE, EDGE STACK and RENDER SIZE read before the first draft; a new motion style (paper) and a new colour day (olive night, slate frames, sand content, sky fix); own PL.grade moods instead of the kit's berry default; demo-hues.json now lists 74 and 76 inside "reels" (they sat outside it, so HUE compared every new reel with 62-64).
-STEP: draft run 49670145863 FAILED PACE: line 4 "Now it only draws what you can see." ran 5.26 w/s on the real voice (8 words); rewritten to 10 words, dur 19.3 s; draft again.
+STEP: draft #2 in the app (run 49676136807 PASS 33c0e1ef), waiting for Good. Earlier: draft run 49670145863 FAILED PACE: line 4 "Now it only draws what you can see." ran 5.26 w/s on the real voice (8 words); rewritten to 10 words, dur 19.3 s; draft again.
 NEXT: Draft PASS -> in the app -> critic -> grade and cost in the app -> client Good -> render -> post Wed 16 Dec 14:00 IST.
 TRIED AND REJECTED: 50-word script (LENGTH 20.3 s over 19.5: lines 2 and 4 cut), sand-tile hue 45 next to 62-clamp 42 in the stale hue list (list fixed, not the colour), a burst ring on the counter (EDGE STACK: floated 44 px off the pill), chip text 18 px (31 px as drawn when carried at .86: now 21 px).
 
@@ -26,7 +26,7 @@ SCRIPT: TIMED 14 Dec 42 words (line 4 lengthened after draft run 49670145863), p
 voice.at 0.2 / 3.3 / 7.7 / 11.5 / 15.3, dur 19.3 s (gaps about 0.6 s; last word about 1.75 s before the end).
 
 ## CLIENT
-CURRENT DRAFT: none yet (draft #1 next)
+CURRENT DRAFT: #2 (16 Dec 2026, run 49676136807, PASS 33c0e1ef, in the app; grade 36/50 gut 8 posted). Draft #1 = run 49672793715 PASS bcdc7fd1. Waiting for the client's Good / Not yet.
 
 ## LOCKED
 - the channel theme: a night ground with a living world, coral only on the problem, one fix colour only on the fix, one card set at a time turning into the next.
