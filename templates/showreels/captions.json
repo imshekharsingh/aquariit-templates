@@ -6092,5 +6092,51 @@
    "source": "plan",
    "wordsPerS": 2.2
   }
+ },
+ "showreel-78-hyphens": {
+  "channel": "web",
+  "postOn": "2026-12-17",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why does your text leave giant gaps? 📰 You set hyphens: auto on a narrow, justified column, but the browser never splits a single word, so long words leave holes in every line.\n\nThe fix is one attribute on your html tag:\n\n<html lang=\"en\">\n\nThe browser only hyphenates when it knows the language of the text. With lang set, long words split at the right syllable with a hyphen, and the gaps close up.\n\nMDN: browsers will only hyphenate if the lang attribute is present and the right hyphenation dictionary is available. hyphens is Baseline, widely available since September 2023.\n\nSave this for your next blog layout.",
+  "aiLabel": false,
+  "about": "Why does your text leave giant gaps? hyphens: auto does nothing until the page says its language: add lang=\"en\" to the html tag and long words split with a hyphen.",
+  "concept": "a navy-night product blurb with giant justified gaps that a reading bar measures line by line; one lang attribute and the same words reflow, splitting with hyphens",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your text",
+    "leave giant gaps?"
+   ],
+   "t": 2.2
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#html",
+   "#frontenddev",
+   "#webdesign"
+  ],
+  "keywords": [
+   "css hyphens auto",
+   "hyphens auto not working",
+   "html lang attribute",
+   "justified text gaps css",
+   "text-align justify hyphens",
+   "css hyphenation",
+   "long words break css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a justified text column whose gaps are measured, then reflows with hyphens",
+   "hookType": "question",
+   "lengthS": 19.3,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  }
  }
 }
