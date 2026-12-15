@@ -5987,7 +5987,7 @@
    "reduce motion iphone website",
    "respect reduce motion setting",
    "css animation accessibility"
- ],
+  ],
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
@@ -6040,6 +6040,52 @@
    "hero": "a shop carousel that flies past photos, then steps one at a time",
    "hookType": "question",
    "lengthS": 18.6,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.2
+  }
+ },
+ "showreel-77-cvis": {
+  "channel": "web",
+  "postOn": "2026-12-16",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why does your long page open so slowly? 🐢 The browser lays out and paints every section, even the ones far below the screen that nobody has scrolled to yet.\n\nThe fix is one line on each section: content-visibility: auto. Now the browser skips the rendering work for sections that are off screen and draws each one as it comes close to the viewport. Pair it with contain-intrinsic-size: auto 500px so the page keeps its height and the scroll bar does not jump.\n\nMDN: with content-visibility: auto, painting of a section's content is skipped until it comes close to the viewport, which helps both load and interactions. Baseline 2024: works in current Chrome, Safari and Firefox.\n\nSave this for your next long article.",
+  "aiLabel": false,
+  "about": "Why does your long page open so slowly? The browser draws every section, even far below the screen; content-visibility: auto skips the off-screen ones until they scroll in.",
+  "concept": "an olive-night long article where the browser draws all twelve sections before showing the first three (DRAWN 12), then one CSS line and only the sections on screen are drawn, each new one as it scrolls in",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Why does your long page",
+    "open so slowly?"
+   ],
+   "t": 2.2
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#webperf",
+   "#frontenddev",
+   "#webdesign"
+  ],
+  "keywords": [
+   "content-visibility",
+   "content-visibility auto",
+   "css long page performance",
+   "speed up long page css",
+   "contain-intrinsic-size",
+   "css rendering performance",
+   "lazy render sections css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a long article that draws every section, then only what is on screen",
+   "hookType": "question",
+   "lengthS": 18.4,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,

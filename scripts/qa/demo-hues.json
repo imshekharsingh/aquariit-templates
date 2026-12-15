@@ -103,10 +103,18 @@
   "showreel-64-otp": {
    "hue": 95,
    "world": "black, lime accent"
-  }
- },
+  },
+  "showreel-74-download": {
+   "hue": 265,
+   "world": "warm violet night, lavender fields, mint fix (Output QA HUE 265 on its draft)"
+  },
   "showreel-76-snapstop": {
    "hue": 325,
    "world": "berry night, rose-violet photos, mint accent"
+  },
+  "showreel-77-cvis": {
+   "hue": 45,
+   "world": "olive night, sand-lime sections, sky-blue fix"
   }
+ }
 }

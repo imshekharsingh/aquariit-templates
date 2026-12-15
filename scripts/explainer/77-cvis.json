@@ -1,0 +1,172 @@
+{
+ "name": "showreel-77-cvis",
+ "seek": "scripts/explainer/77-cvis.html",
+ "style": "A long article where the browser draws all twelve sections, far below the screen too, before the first three show (DRAWN 12); one CSS line, content-visibility: auto, and only the sections on screen are drawn, each new one as it scrolls in.",
+ "dur": 18.4,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your long page open so slowly? The browser draws every section, even far below the screen. Add content visibility, auto, to each section. Now it only draws what you can see. Save this for your next long article.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 1,
+  "at": [
+   0.2,
+   3.3,
+   7.7,
+   11.5,
+   14.35
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    250,
+    510,
+    720
+   ],
+   "subject": [
+    40,
+    262,
+    500,
+    582
+   ],
+   "from": 1.8,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "below"
+   },
+   "after": {
+    "say": "see"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#12110a",
+    "#2c2a17",
+    "#221f10"
+   ],
+   "lead": "#6cc8ff",
+   "support": [
+    "#d8c56f",
+    "#c7cf72",
+    "#e0b866",
+    "#5c4f22"
+   ],
+   "alert": "#ff7a5c",
+   "ink": [
+    "#f6f1dc",
+    "#bdb48e"
+   ]
+  },
+  "subject": [
+   30,
+   250,
+   510,
+   720
+  ],
+  "calm_open": 1.8,
+  "calm_loop": 0.6
+ },
+ "caption": "Why does your long page open so slowly? 🐢 The browser lays out and paints every section, even the ones far below the screen that nobody has scrolled to yet.\n\nThe fix is one line on each section: content-visibility: auto. Now the browser skips the rendering work for sections that are off screen and draws each one as it comes close to the viewport. Pair it with contain-intrinsic-size: auto 500px so the page keeps its height and the scroll bar does not jump.\n\nMDN: with content-visibility: auto, painting of a section's content is skipped until it comes close to the viewport, which helps both load and interactions. Baseline 2024: works in current Chrome, Safari and Firefox.\n\nSave this for your next long article.",
+ "keywords": [
+  "content-visibility",
+  "content-visibility auto",
+  "css long page performance",
+  "speed up long page css",
+  "contain-intrinsic-size",
+  "css rendering performance",
+  "lazy render sections css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#webperf",
+  "#frontenddev",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility",
+   "note": "MDN content-visibility (read 14 Dec 2026): auto turns on layout, style and paint containment and, if the element is not relevant to the user, skips its contents; example: when a section is out of the viewport the painting of its content is skipped until it comes close to the viewport, which helps both load and interactions. Pairs with contain-intrinsic-size: auto 500px. Baseline 2024 (newly available since September 2024)."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 18.4,
+  "beats": [
+   [
+    0,
+    7.8,
+    "every section is drawn"
+   ],
+   [
+    7.8,
+    11.55,
+    "one CSS line"
+   ],
+   [
+    11.55,
+    18.4,
+    "only what you can see"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    5.0
+   ],
+   [
+    5.0,
+    8.2
+   ],
+   [
+    8.2,
+    12.2
+   ],
+   [
+    12.2,
+    18.4,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.15,
+    1.15,
+    "the browser draws all twelve sections"
+   ],
+   [
+    5.2,
+    6.2,
+    "the hidden sections flash"
+   ],
+   [
+    8.25,
+    9.6,
+    "the line arrives and lands"
+   ],
+   [
+    12.45,
+    14.0,
+    "the page scrolls, one section drawn per swipe"
+   ]
+  ]
+ }
+}
