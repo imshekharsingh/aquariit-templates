@@ -2,7 +2,7 @@
  "name": "showreel-77-cvis",
  "seek": "scripts/explainer/77-cvis.html",
  "style": "A long article where the browser draws all twelve sections, far below the screen too, before the first three show (DRAWN 12); one CSS line, content-visibility: auto, and only the sections on screen are drawn, each new one as it scrolls in.",
- "dur": 18.4,
+ "dur": 19.3,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,7 +11,7 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Why does your long page open so slowly? The browser draws every section, even far below the screen. Add content visibility, auto, to each section. Now it only draws what you can see. Save this for your next long article.",
+  "text": "Why does your long page open so slowly? The browser draws every section, even far below the screen. Add content visibility, auto, to each section. Now it only draws the sections you can actually see. Save this for your next long article.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
@@ -20,7 +20,7 @@
    3.3,
    7.7,
    11.5,
-   14.35
+   15.3
   ]
  },
  "qa": {
@@ -109,7 +109,7 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 18.4,
+  "dur": 19.3,
   "beats": [
    [
     0,
@@ -123,7 +123,7 @@
    ],
    [
     11.55,
-    18.4,
+    19.3,
     "only what you can see"
    ]
   ],
@@ -142,7 +142,7 @@
    ],
    [
     12.2,
-    18.4,
+    19.3,
     "loop"
    ]
   ],
@@ -164,7 +164,7 @@
    ],
    [
     12.45,
-    14.0,
+    15.0,
     "the page scrolls, one section drawn per swipe"
    ]
   ]

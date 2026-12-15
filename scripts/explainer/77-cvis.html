@@ -44,7 +44,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:#12110a}
 #tog{left:60px;top:628px;width:420px;height:96px;border-radius:26px}
 #tbar{left:26px;top:76px;width:368px;height:10px}
 #tbar i{position:absolute;top:0;width:26px;height:10px;border-radius:4px;background:#3a3a30}
-#tog2{left:60px;top:574px;width:420px;height:86px;border-radius:26px}
+#tog2{left:60px;top:602px;width:420px;height:100px;border-radius:26px}
+#tbar2{left:26px;top:84px;width:368px;height:10px}
+#tbar2 i{position:absolute;top:0;width:26px;height:10px;border-radius:4px;background:#3a3a30}
 #tgl,#tgl2{left:26px;top:16px;color:#f6f1dc;font-weight:800;font-size:22px;white-space:nowrap}
 #tgs,#tgs2{left:26px;top:52px;font-size:19px;font-weight:700;white-space:nowrap}
 #tgs{color:#bdb48e}
@@ -91,7 +93,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#12110a}
   <div id="code" class="a"><div id="ctag" class="a">THE CSS</div><div id="c1" class="a">.section {</div><div id="c2" class="a">  padding: 24px;</div><div id="c3" class="a">  <span id="cslot"></span></div><div id="c4" class="a">}</div><div id="c5" class="a">/* skip what is off screen */</div></div>
   <div id="tok" class="a">content-visibility: auto;</div>
   <div id="rm" class="a">Drawn: 12</div>
-  <div id="tog2" class="a"><div id="tgl2" class="a">Same page</div><div id="tgs2" class="a">Sections drawn</div><div id="cnt2" class="a">3</div></div>
+  <div id="tog2" class="a"><div id="tgl2" class="a">Same page</div><div id="tgs2" class="a">Sections drawn</div><div id="cnt2" class="a">3</div><div id="tbar2" class="a"></div></div>
   <div id="big" class="a" data-ps-light="off"><b id="bign">12</b><i id="bigl">drawn</i></div><div id="big2" class="a" data-ps-light="off"><b id="bign2">3</b><i id="bigl2">drawn, of 12</i></div>
   <div id="badge" class="a"><div id="bvp" class="a"><div id="bstrip" class="a"></div></div><div id="bmt" class="a">Save it</div><div id="bcode" class="a">content-visibility: auto;</div></div>
   </div>
@@ -2411,7 +2413,7 @@ if (typeof PL !== 'undefined') PL.install();
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your long page open so slowly? The browser draws every section, even far below the screen. Add content visibility, auto, to each section. Now it only draws what you can see. Save this for your next long article.", DUR = 18.4, HOOK_N = 8;
+  var TEXT = "Why does your long page open so slowly? The browser draws every section, even far below the screen. Add content visibility, auto, to each section. Now it only draws the sections you can actually see. Save this for your next long article.", DUR = 19.3, HOOK_N = 8;
   var ALERT = '#ff7a5c', LEAD = '#6cc8ff', INK = '#f6f1dc', SUB = '#bdb48e', GROUND = '#12110a';
   var PHC = ['#d8c56f', '#c7cf72', '#e0b866', '#b9c97a', '#d6bf7c', '#cbd388', '#e3c582', '#c2cc6e', '#dcb874', '#bfcf86', '#d9c46a', '#c9c879'];
   var NAMES = ['Intro', 'Setup', 'Tools', 'Layout', 'Colour', 'Type', 'Motion', 'Images', 'Forms', 'Tests', 'Speed', 'Wrap up'];
@@ -2423,7 +2425,7 @@ if (typeof PL !== 'undefined') PL.install();
   tiles('strip1', N, SSTEP, ST0);
   (function(){ var m = $('map'); if (m.querySelectorAll('i').length) return; for (var i = 0; i < N; i++){ var e = document.createElement('i'); e.style.top = (4 + i * PIP) + 'px'; m.insertBefore(e, $('brk')); } })();
   (function(){ var s = $('bstrip'); if (s.children.length) return; for (var i = 0; i < 7; i++){ var p = document.createElement('div'); p.className = 'mp'; p.style.top = (6 + i * MSTEP) + 'px'; p.style.background = 'linear-gradient(160deg,' + PHC[i] + ',' + PHC[(i + 5) % 12] + ')'; p.innerHTML = '<b></b><em></em>'; s.appendChild(p); } })();
-  (function(){ var b = $('tbar'); if (b.children.length) return; for (var i = 0; i < N; i++){ var e = document.createElement('i'); e.style.left = (i * 31) + 'px'; b.appendChild(e); } })();
+  (function(){ ['tbar', 'tbar2'].forEach(function(id){ var b = $(id); if (b.children.length) return; for (var i = 0; i < N; i++){ var e = document.createElement('i'); e.style.left = (i * 31) + 'px'; b.appendChild(e); } }); })();
   var pips = function(){ return $('map').querySelectorAll('i'); };
   // the opening: the browser draws the whole page, top to bottom, far past the screen (the full-screen stack rushes down to section 12 and back up)
   function posO(t){ var a = E.inOut3(P(t, A.f1, A.f1 + .62)) * 9, b = E.inOut3(P(t, A.f1 + .7, A.fsIn - .02)); return a * (1 - b) - .15 * Math.sin(Math.PI * P(t, A.fsIn - .1, A.fsIn + .25)); }
@@ -2445,7 +2447,7 @@ if (typeof PL !== 'undefined') PL.install();
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
     A.f1 = .15; A.fsIn = 1.2; A.lift = (S[1] || 3.0) - .22; A.tog = (S[1] || 3.0) + .1; A.fly = at('below', 1, A.tog + 2.2) - .1;
     A.bec2 = (S[2] || 7.7) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('auto', 1, A.bec2 + 1.6) + .1);
-    A.bec3 = (S[3] || 11.5) + .05; A.tog2 = A.bec3 + .7; A.nxt = at('see', 1, A.bec3 + 1.8); A.into = (S[4] || 14.35) - .2;
+    A.bec3 = (S[3] || 11.5) + .05; A.tog2 = A.bec3 + .7; A.nxt = at('see', 1, A.bec3 + 1.8); A.into = (S[4] || 15.3) - .2;
     A.steps = []; for (var sk = 0, s0 = A.bec3 + .95; sk < 3 && s0 + .5 < A.into - .15; sk++, s0 += Math.max(1.05, (A.into - .2 - (A.bec3 + .95)) / 3.4)) A.steps.push(sk === 1 ? Math.max(s0, A.nxt - .1) : s0);
     A.land = A.chip - .1; A.fly0 = A.land - .36; A.loop0 = DUR - .62;
     window.COVER = 1.4;
@@ -2542,7 +2544,7 @@ if (typeof PL !== 'undefined') PL.install();
       { kind: 'into', at: A.into, out: [page, tog2], 'in': [badge], rise: .05, word: 'Save' }
     ], { dur: DUR, endCard: 2.5, draw: true });
     var leave = function(el, t0, dy){ PK.fx(el, function(t){ var k = P(t, t0, t0 + .32); k = k * k; return k > 0 ? { ty: dy * k, o: 1 - k, s: 1 - .04 * k } : null; }); };
-    leave(tog, A.bec2 - .25, 60); leave(code, A.bec3 - .42, 60); leave($('rm'), A.bec3 - .42, 60);
+    leave(tog, A.bec2 - .25, 60); leave(tog2, A.into - .4, 50); leave(code, A.bec3 - .42, 60); leave($('rm'), A.bec3 - .42, 60);
     // THE FIX FLIES ONTO THE PAGE (a visible dashed arc into a waiting slot under the title, ease-in, a ring on contact, on the key word's frame)
     var pchip = $('pchip') || (function(){ var n = document.createElement('div'); n.id = 'pchip'; n.className = 'a'; n.textContent = 'content-visibility: auto'; page.appendChild(n); return n; })();
     var fly = $('fly') || (function(){ var n = document.createElement('div'); n.id = 'fly'; n.className = 'a'; n.textContent = 'content-visibility: auto'; page.parentNode.appendChild(n); return n; })();
@@ -2572,6 +2574,7 @@ if (typeof PL !== 'undefined') PL.install();
         else { var off = A.land + .08 + .06 * i; on = i < 3 || shown(i, t) > .5; c = i < 3 ? LEAD : (shown(i, t) > .5 ? LEAD : (t >= off ? PIPC : ALERT)); }
         if (d.style.background !== c) d.style.background = c; return { sx: s, o: o }; }); });
     [].forEach.call($('tbar').children, function(d, i){ PK.fx(d, function(t){ var c = t >= drawnAt(i) ? (i >= 3 && t >= A.fly + .07 * (i - 3) ? ALERT : DRAWN) : '#3a3a30'; if (d.style.background !== c) d.style.background = c; return null; }); });   // the counter card's own row: one block per section drawn
+    [].forEach.call($('tbar2').children, function(d, i){ PK.fx(d, function(t){ var c = shown(i, t) > .5 ? LEAD : '#33404d'; if (d.style.background !== c) d.style.background = c; return null; }); });   // the fixed counter's row: only the sections drawn so far light up
     PK.fx($('brk'), function(t){ return { ty: PIP * posA(t) }; });
     // the section that just scrolled in lifts a little as it is drawn (the reaction where the swipe ends)
     var fing = $('fing');
@@ -2617,7 +2620,7 @@ if (typeof PL !== 'undefined') PL.install();
     for (var mt = A.into + .6 + .9 * 2 + .4, mk = 0; mt < DUR - .5; mt += 1.8, mk++) KM.cue({ t: mt, k: 'tick', g: .03, p: 3 + (mk % 2) * 2 });
     KM.cue({ t: A.fsIn + .02, k: 'move', d: .5, g: .06, dir: -1, x: 270 });
     KM.cue({ t: A.loop0 + .05, k: 'rewind', d: .5, g: .05, x: 270 });
-    ['stack', 'world', 'hook', 'endcap', 'page', 'strip1', 'map', 'brk', 'fing', 'tog', 'cnt', 'code', 'c1', 'c2', 'c3', 'c4', 'cslot', 'tok', 'tok2', 'rm', 'tog2', 'cnt2', 'badge', 'bstrip', 'h1', 'fs', 'fss', 'fsf', 'fscan', 'tbar'].forEach(function(id){ KM.mark($(id), 'tree', 'the planner cues (deals, becomes, travels), the drawing zaps, the scroll snaps, the landing and the ring cover it'); });
+    ['stack', 'world', 'hook', 'endcap', 'page', 'strip1', 'map', 'brk', 'fing', 'tog', 'cnt', 'code', 'c1', 'c2', 'c3', 'c4', 'cslot', 'tok', 'tok2', 'rm', 'tog2', 'cnt2', 'badge', 'bstrip', 'h1', 'fs', 'fss', 'fsf', 'fscan', 'tbar', 'tbar2'].forEach(function(id){ KM.mark($(id), 'tree', 'the planner cues (deals, becomes, travels), the drawing zaps, the scroll snaps, the landing and the ring cover it'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, n.getAttribute('data-pl') === 'world' ? 'tree' : 'self', n.getAttribute('data-pl') === 'world' ? 'the living world drifts under the bed' : 'an act actor: its act carries the cue'); });
     window.HOLDS = [[DUR - 2.7, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.bec2, 'every section is drawn'], [A.bec2, A.bec3, 'one CSS line'], [A.bec3, DUR, 'only what you can see']],
@@ -2626,7 +2629,7 @@ if (typeof PL !== 'undefined') PL.install();
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
-  function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .3, W5[0].s - 1.4));
+  function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .3, A.into + .15));   // after the fixed counter has gone (TEXT CLEAR)
     A.endA = a; el.style.opacity = t >= a ? (1 - P(t, A.loop0 || 99, (A.loop0 || 99) + .24)).toFixed(3) : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? LEAD : INK) : '#9a937a'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
