@@ -1,0 +1,164 @@
+{
+ "name": "showreel-78-hyphens",
+ "seek": "scripts/explainer/78-hyphens.html",
+ "style": "A narrow justified product blurb with giant gaps while hyphens: auto sits unused in its CSS; one lang attribute on the html tag, and the same blurb reflows line by line: three long words split with a mint hyphen and the gaps close.",
+ "dur": 19.3,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.4,
+ "palette": "black",
+ "voice": {
+  "text": "Why does your text leave giant gaps? You set hyphens to auto, but no word ever splits. It needs the page language, so add a lang attribute to your html tag. Now long words split with a hyphen, and the gaps close. Save this for your next blog layout.",
+  "voice": "af_heart",
+  "speed": 1,
+  "gap": 1,
+  "at": [
+   0.2,
+   3.1,
+   7.1,
+   12.3,
+   16.5
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    250,
+    510,
+    720
+   ],
+   "subject": [
+    40,
+    262,
+    500,
+    640
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "splits"
+   },
+   "after": {
+    "say": "hyphen"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#0a0f1a",
+    "#1a2742",
+    "#131d33"
+   ],
+   "lead": "#5fd6ad",
+   "support": [
+    "#7fa9dc",
+    "#6e98cc",
+    "#1f2c48"
+   ],
+   "alert": "#ff8a5c",
+   "ink": [
+    "#eef3fb",
+    "#9fb0c8"
+   ]
+  },
+  "subject": [
+   30,
+   250,
+   510,
+   720
+  ]
+ },
+ "caption": "Why does your text leave giant gaps? 📰 You set hyphens: auto on a narrow, justified column, but the browser never splits a single word, so long words leave holes in every line.\n\nThe fix is one attribute on your html tag:\n\n<html lang=\"en\">\n\nThe browser only hyphenates when it knows the language of the text. With lang set, long words split at the right syllable with a hyphen, and the gaps close up.\n\nMDN: browsers will only hyphenate if the lang attribute is present and the right hyphenation dictionary is available. hyphens is Baseline, widely available since September 2023.\n\nSave this for your next blog layout.",
+ "keywords": [
+  "css hyphens auto",
+  "hyphens auto not working",
+  "html lang attribute",
+  "justified text gaps css",
+  "text-align justify hyphens",
+  "css hyphenation",
+  "long words break css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#html",
+  "#frontenddev",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hyphens",
+   "note": "MDN hyphens (read 16 Dec 2026): \"Browsers will only hyphenate if this attribute [lang] is present and the appropriate hyphenation dictionary is available.\" auto: the browser is free to break words at hyphenation points. Baseline widely available since September 2023."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 19.3,
+  "beats": [
+   [
+    0,
+    7.2,
+    "justified text with giant gaps, no word splits"
+   ],
+   [
+    7.2,
+    12.35,
+    "one lang attribute"
+   ],
+   [
+    12.35,
+    19.3,
+    "the same blurb, split and even"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.2
+   ],
+   [
+    3.2,
+    7.05
+   ],
+   [
+    7.05,
+    13
+   ],
+   [
+    13,
+    19.3,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.2,
+    1.4,
+    "the first reading pass"
+   ],
+   [
+    7.65,
+    9.7,
+    "lang arrives and lands"
+   ],
+   [
+    13.1,
+    15.4,
+    "the blurb reflows line by line"
+   ]
+  ]
+ }
+}
