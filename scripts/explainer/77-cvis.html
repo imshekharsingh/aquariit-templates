@@ -2457,7 +2457,7 @@ if (typeof PL !== 'undefined') PL.install();
     var heroY = function(t){ var y = HC[0][2]; for (var i = 1; i < HC.length; i++) y = mixv(y, HC[i][2], E.inOut3(P(t, HC[i][0], HC[i][0] + .45))); return y; };
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
-    var MW = { ground: '#13110a', glow: '#ff8a4c' }, MF = { ground: '#05101a', glow: '#6cc8ff' }, MC = { ground: '#0e1009', glow: '#c9d27e' };   // this reel's own moods (olive night, not the kit's berry default)
+    var MW = { ground: '#13110a', glow: '#ff8a4c' }, MF = { ground: '#05101a', glow: '#6cc8ff' }, MC = { ground: '#0e1009', glow: '#7d8448' };   // this reel's own moods (olive night, not the kit's berry default)
     if (PL.grade) PL.grade([[0, MW], [A.chip - .1, MF], [A.into, MC], [DUR - .5, MW, .45]]);   // COLOUR STORY: warm while every section is drawn, cool the frame the fix lands, calm on the save card, warm again for the loop
     PB.style('paper'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.chip - .1, 'lift'], [A.into, 'resolve']] });   // motion palette PAPER (rotation: 74 crisp, 75 bouncy, 76 glide); the score: tense, lift on 'auto', resolve on the save card
     // the living world: little page windows, text lines and dots drifting on the paper style; quiet over the headline band
@@ -2490,7 +2490,7 @@ if (typeof PL !== 'undefined') PL.install();
     var spans = hook.querySelectorAll('.ln > span'), lns = hook.querySelectorAll('.ln');
     for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; if (t >= A.loop0) { var r = E.inOut3(P(t, A.loop0 + .15, DUR - .04)); return { ty: 0, o: r }; } return g > 0 ? { ty: -30 * g, o: 1 - g } : null; }); })(lns[li], li);
     for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t >= (A.loop0 || 99) + .15 ? 0 : t, s0, s0 + .3)); return { ty: (1 - q) * 6, o: .28 + .72 * q }; }); })(spans[i], i);
-    PK.fx($('stack'), function(t){ var k = E.inOut3(P(t, A.lift, A.lift + .5)) * (t >= A.loop0 ? 0 : 1); return { ty: 30 * (1 - k) }; });
+       // (no 30 px drop on the question: its third line sat on the page's top edge, critic #1)
 
     // ===== THE OPENING: THE REEL ITSELF IS THE SLOW PAGE =====
     // For the first second the whole screen under the question IS the article: a tap opens it, and the browser draws all twelve sections, rushing
@@ -2525,7 +2525,7 @@ if (typeof PL !== 'undefined') PL.install();
     // the viewer's tap opens the article (and is back where frame 0 has it on the last frame)
     var thumb = function(t){ var o = Math.sin(Math.PI * P(t, A.f1 - .25, A.f1 + .3)), k = P(t, A.f1 - .25, A.f1); return o > 0 ? { tx: 238, ty: mixv(250, 222, E.out3(k)), s: 1 - .12 * Math.sin(Math.PI * P(t, A.f1 - .05, A.f1 + .15)), o: .9 * o } : null; };
     PK.fx($('fsf'), function(t){ if (t >= DUR - .3) { var w = thumb(0) || { tx: 238, ty: 250, o: 0 }; w.o = (w.o || 0) * P(t, DUR - .3, DUR - .04); return w; } return thumb(t) || { o: 0 }; });
-    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = P(t, A.loop0, A.loop0 + .24); return k > 0 ? { o: 1 - k } : null; }); });
+    [badge].forEach(function(e){ PK.fx(e, function(t){ var k = P(t, A.loop0 + .22, A.loop0 + .46); return k > 0 ? { o: 1 - k } : null; }); });   // the save card stays until the full screen has grown over it (critic #1: the ground light bloomed through the gap)
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     // ONE OBJECT CARRIES THE STORY (PB.carry): the page never leaves. It steps up and back while the code comes in under it, the fix line flies out of
@@ -2588,6 +2588,13 @@ if (typeof PL !== 'undefined') PL.install();
     PB.draw(big2, A.big2, { body: false }); PK.fx(big2, function(t){ if (t < A.big2) return { o: 0 }; var k = P(t, A.into - .25, A.into + .05); return k > 0 ? { o: 1 - k, s: 1 - .1 * k } : null; });
     if (A.steps[1]) PB.spot(big2, A.steps[1] + .35, A.steps[1] + .8, { s: 1.08, dy: 6 });
     // second actors in every hold
+    // line 2 holds (critic #1: the page sat still 2.0-7.6 s): the page itself keeps acting while the counter and the giant count answer
+    PB.act('scan', A.fsIn + 1.0, { el: $('vp1'), color: 'rgba(255,230,170,.4)', d: .7 });
+    PB.act('nudge', A.tog + .35, { el: page, deg: 2, d: .6 });
+    PB.act('pop', A.tog + 1.1, { el: $('brk'), amp: .12 });
+    PB.act('pop', A.tog + 1.25, { el: $('vp1'), amp: .012 });
+    PB.act('pop', A.fly + 1.5, { el: $('brk'), amp: .12 });
+    PB.act('pop', A.bec2 - .9, { el: $('vp1'), amp: .012 });
     PB.act('pop', A.tog + .9, { el: $('cnt'), amp: .14 }); PB.act('scan', A.fly + .1, { el: $('map'), color: 'rgba(255,160,130,.55)', d: .7 });
     PB.act('nudge', A.fly + 1.0, { el: tog, deg: 4 });
     PB.act('scan', A.tog + 1.5, { el: $('vp1'), color: 'rgba(255,230,170,.45)', d: .7 });

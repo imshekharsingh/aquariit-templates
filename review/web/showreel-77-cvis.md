@@ -55,3 +55,36 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.8, 3 declared transitions); one world, one camera, one page carries the story
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-1.0 s
 18. Element sound (web): PASS: AUTO ELEMENT SOUND: 311 of 313 animated elements have a cue (99%): ok; full-screen opening marked as one tree
+
+## DRAFT REVIEW (critic, draft #1)
+Independent critic session, 15 Dec 2026; built nothing in this reel. Draft run 49672793715 PASS, fingerprint bcdc7fd1, branch claude/web-77-pace. The draft MP4 could not be downloaded here, so the picture was judged from the scene at the draft's real voice timing (scripts/explainer/77-cvis.html with words.json through window.setVoice, 540x960 seeks; 30 fps strips at 0.2-1.85 s, 8.2-9.65 s, 14.9-15.6 s, 18.6-19.3 s vs frame 0) and the silent preview at 4 fps. Sound is scored from the draft log lines only (not heard).
+Paperwork: no Gatekeeper hand-off line (DRAFT: PASS run/fingerprint) and no `SOUND: PLACED` line are written in this file; the run id and fingerprint came from the owner chat's brief. The direction card has no `Kit SC:` line (it has Kit PB, checked instead).
+CLIENT NOTES: 0 of 0 hold (draft #1; no client reaction recorded yet)
+DRAFT REVIEW (critic, 15 Dec): GRADE: STORY 7, LOOK 7, MOTION 6, SOUND 7, CLARITY 7 = 34/50 (vs its card; weakest: MOTION, 2.0-7.6 s, the page card sits still while only the counter bar, the giant 12 and the small pips change; ALIVE hold 2.93 s); PREMIUM animation 6 / cleanliness 7 / premium 6; REF PATTERNS: 3 of 3 on screen (RS-42-1 dashed arc 8.83-9.2 s, its contact ring too faint to read at phone size; RS-42-3 sections 8-12 drawn about 2 frames apart 0.73-0.90 s; RS-42-4 ground light pools under the page from 1.5 s); LOCKED: 2 of 3 hold
+- STORY 7: the hook names the picture (the long page opening, 0-2.1 s); one idea per line; "12 drawn" -> "3 drawn, of 12" lands on line 4 (12.4 s); the pip map behaves two ways (all coral 5.1-6.6 s, sky one by one 12.4-13.8 s). Card miss: the payoff counter stops at 5 (13.8 s); the card says 3, 4, 5, 6.
+- LOOK 7: olive night, slate cards, sand tiles; coral only on the problem, sky only on the fix (blue grade on "auto" from 9.3 s). Holds back from 8: a column of centred UI cards in the upper middle; the save card (15.3-18.9 s) fills only about 35 % of the width with the top 40 % of the frame empty.
+- MOTION 6: a strong opening rush (0.15-1.1 s) and a clean arc flight (8.83-9.2 s), but the hero is still from 2.0 to 7.6 s apart from the counter fill (2.0-3.3), the giant 12 (3.5) and the pips (5.1-6.6); the cast's "light scan over the screen" and "counter card nudge" are not visible; a pale bloom on the loop (18.87-19.05 s); the line lands about 0.27 s after "auto" (lit 8.93 s, lands 9.20 s).
+- SOUND 7 (log only, not heard): PACE ok 2.46 w/s; N5 0.05 high ticks/s; 28 takes; BED LEVEL warn, bed -6 dB under the voice (judge by ear on the final).
+- CLARITY 7: one focus per beat and the captions are readable; but the hook's third line "so slowly?" is sliced by the page's top edge from 0 to 1.5 s (frame 0 included); the key code line is small sky on olive (8.6 s); the number chips sit about 28 % low beside the tile titles (TEXT FIT warn, visible at 2x).
+LOCKED re-check: 1 theme (night ground, drifting world, coral on the problem, sky on the fix, one card set turning into the next): HOLDS. 2 several story elements in every hold: FAILS at 3.6-5.0 s and 6.6-7.6 s (page still, caption only moving). 3 drawn in part by part from 0 s: HOLDS (placeholders drawn as the scan passes from 0.15 s).
+FIX (12 items):
+1. MUST-FIX: 2.0-7.6 s, no still gap over 1.5 s on the hero: run the card's cast on line 2 (a light scan down the screen window on "every section" 4.2-4.8 s, the page card nudging as "12 drawn" steps forward, the nine hidden pips flashing coral one after another with the coral scan over the map through 5.1-7.0 s) so 2-3 objects act at once in every hold -> Motion designer
+2. MUST-FIX: 0.0-1.5 s, the hook line 3 "so slowly?" is cut through by the full-screen page's top edge (frame 0 shows half a coral line): keep line 3 at opacity 0 until it lights (1.65 s) or start the page at 16 %+ of the height so the question is never sliced -> Motion designer
+3. MUST-FIX: 18.87-19.05 s, a pale grey-white bloom covers about half the frame for 5 frames as the save card zooms back; cap the glow at the card's resting brightness so the loop reads as a zoom into frame 0, not a flash -> Motion designer
+4. nice: 0.47-0.70 s, sections 3-7 pass under the scan as dashed placeholders (the FLICKER warn): draw each as the scan line crosses it -> Motion designer
+5. nice: land the line by 9.0 s (now 9.20 s, "auto" lights 8.93 s) and make the contact ring readable at phone size (RS-42-1) -> Motion designer
+6. nice: step the payoff counter to 6 by 14.6 s as the card says (now stops at 5, 13.8 s), or correct the card -> Motion designer
+7. nice: number chips 28 % low beside the tile titles: centre each chip on its title line (all tiles, from 1.0 s) -> Motion designer
+8. nice: save card 15.3-18.9 s: scale to about 55-60 % of the width, or use the empty top 40 % -> Art director
+9. nice: 8.93-8.97 s, the flying line crosses "padding: 24px;" for 2 frames: lift its path about 20 px -> Motion designer
+10. nice: 15.10-15.17 s, the save card grows over a still-legible page (the M1 double exposure): fade the page tiles under it 2-3 frames sooner -> Motion designer
+11. nice: 8.3-9.0 s, raise the code line "content-visibility: auto;" in contrast (sky on olive reads dim at phone size) -> Art director
+12. nice: BED LEVEL warn (bed -6 dB under the voice): confirm by ear that "below", "auto" and "see" are clear on the final -> Sound designer
+CRITIC: NOT READY (draft #1): MOTION 6 under 7 and LOCKED 2 of 3 (hero still 2.0-7.6 s), plus the sliced hook line at frame 0-1.5 s and the bloom flash on the loop 18.87-19.05 s; fix 1-3 before the one render.
+HAND-OFF from the critic (to the Producer, 15 Dec): NOT READY, 34/50, LOCKED: 2 of 3 hold; the thing the client is most likely to react to: the 2-7.6 s stretch where the page just sits there.
+
+## ROUND FIXES on #1 (builder, 16 Dec)
+1. Hold life on line 2: light scans over the screen window and the map, a page nudge, bracket pops and small window pops spread over 2.0-7.6 s (local ALIVE HOLD LIFE 1.9 s at most, was 2.7; CALM mean 4.8 %, median 2.5 %).
+2. The question no longer drops 30 px before it lifts away, so its third line sits clear of the page's top edge from frame 0.
+3. Loop bloom: the save card now stays until the full screen has grown over it, and the calm mood's glow is darker, so no pale pool shows at 18.9-19.0 s.
+Local PREFLIGHT-ALL PASS 33c0e1ef. Nice-to-haves 4-12 left for a later round (cost cap).
