@@ -1,7 +1,7 @@
 # Storyboard first (client, 16 Dec 2026): every reel, every channel
 
 Why: reel 78 (35/50 after ~$40-48) was built by patching an old scene and running fix loops; nobody designed the scenes before code.
-Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These four rules sit above the build steps in CLAUDE.md.
+Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These rules sit above the build steps in CLAUDE.md.
 
 1. STORYBOARD BEFORE CODE. The builder writes review/<channel>/<name>.storyboard.md before any scene file is touched:
    the idea in one line; the world (one world, node positions in css px); a frame table (5-6 frames: time matched to voice.at, voice line,
@@ -23,3 +23,13 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    /mnt/project-files/cable-hf-test/look-sheet.md. The builder never judges its own finish from contact sheets: an independent critic checks
    1:1 / 2x crops of every object and every join (plug, cable, port, edges, overlaps) on the full-size frames and steps frame by frame through
    every move. Nothing goes to the client until that check says READY; at the cap, report the critic's verdict instead of showing the video.
+
+6. THREE LOOK SAMPLES BEFORE ANY DRAFT (client, 16 Dec 2026 ~21:45 IST, every channel: web, Tech, Turns Out). After the scene is built and the local
+   checks pass, and BEFORE the first draft run, the builder puts ONE look board in the app: the same 3 moments (the fault ~1.5 s, the middle,
+   the payoff) in 3 genuinely different colour/look directions side by side, labelled A/B/C with one line each and the studio's pick.
+   One of the three is always the client's last approved look (the safe option). Stills, not videos (~20 min, ~$1-3).
+   The client picks (he judges visuals; sound stays the studio's call). Then a 5 s silent opening clip in the picked look, then the draft.
+   Nightly builds stop at the board and wait for the pick; no draft is run on an unpicked look.
+   Why: 79-aspect 16 Dec: "dial down colour" read as desaturate-all gave a muddy one-family look the client rejected after ~$19 of build;
+   premium = a few clearly separated colours with clean light/dark contrast, chosen with the client on real frames, never inside the build.
+   Tool used: palette swaps of the scene into temp copies + seek(t) stills (see /mnt/project-files/aspect-reel/colour-boards-ABC.jpg).
