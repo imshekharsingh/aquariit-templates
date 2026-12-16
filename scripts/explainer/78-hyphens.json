@@ -1,7 +1,7 @@
 {
  "name": "showreel-78-hyphens",
  "seek": "scripts/explainer/78-hyphens.html",
- "style": "A calm told story: a justified blog blurb full of gaps on a phone; hyphens: auto sits there and nothing splits; the turn is the missing language; lang lands in the html tag and the same blurb reflows, long words split with a hyphen and the gaps close.",
+ "style": "One tall world, one camera: the gappy justified paragraph on a phone at the bottom, a wire up through its CSS rule to the html tag. The camera climbs after the coral fault, the EN dictionary lands in the html tag as lang=\"en\", and a mint pulse dives back down carrying the counter; long words split and the gaps close.",
  "dur": 22,
  "fps": 60,
  "blur": 3,
@@ -27,19 +27,19 @@
  "qa": {
   "focus": {
    "demo": [
-    30,
-    250,
-    510,
-    720
+    40,
+    120,
+    500,
+    760
    ],
    "subject": [
-    40,
-    262,
-    500,
-    640
+    70,
+    240,
+    470,
+    735
    ],
-   "from": 4.4,
-   "to": 7.6
+   "from": 0.3,
+   "to": 2.9
   },
   "mute": {
    "before": {
@@ -69,10 +69,24 @@
    ]
   },
   "subject": [
-   30,
-   250,
-   510,
-   720
+   60,
+   240,
+   480,
+   735
+  ],
+  "calm_moves": [
+   [
+    3.05,
+    4.3
+   ],
+   [
+    6.75,
+    8
+   ],
+   [
+    13.72,
+    15.1
+   ]
   ]
  },
  "caption": "Justified text full of gaps on a phone? hyphens: auto only works when the page says its language. 📰\n\nOn a narrow, justified column the browser stretches the spaces, because it never splits a long word on its own. You set hyphens: auto and still nothing splits.\n\nThe fix is one attribute on your html tag:\n\n<html lang=\"en\">\n\nWith lang set, the browser picks the right hyphenation dictionary, long words split at a syllable with a hyphen, and the gaps close up.\n\nMDN: browsers will only hyphenate if the lang attribute is present and the right hyphenation dictionary is available. hyphens is Baseline, widely available since September 2023.\n\nSend this to whoever builds your blog.",
@@ -111,54 +125,68 @@
   "beats": [
    [
     0,
-    7.199999999999999,
-    "justified text with giant gaps, no word splits"
+    6.8,
+    "justified text with giant gaps, hyphens: auto does nothing"
    ],
    [
-    7.199999999999999,
-    14.49,
-    "one lang attribute"
+    6.8,
+    13.74,
+    "the html tag gets its language"
    ],
    [
-    14.49,
+    13.74,
     22,
-    "the same blurb, split and even"
+    "the same paragraph, split and even"
    ]
   ],
   "steps": [
    [
     0,
-    3.5400000000000005
+    3.0900000000000003
    ],
    [
-    3.5400000000000005,
-    7.049999999999999
+    3.0900000000000003,
+    6.8
    ],
    [
-    7.049999999999999,
-    15.15916
+    6.8,
+    10.29
    ],
    [
-    15.15916,
+    10.29,
+    13.74
+   ],
+   [
+    13.74,
     22,
     "loop"
    ]
   ],
   "moves": [
    [
-    1.6400000000000003,
-    2.4400000000000004,
-    "the full-screen page steps back into its card"
+    3.0900000000000003,
+    3.99,
+    "camera climbs to the rule"
    ],
    [
-    7.749999999999999,
+    6.8,
+    7.7,
+    "camera climbs to the root"
+   ],
+   [
+    10.29,
     11.299719999999999,
-    "lang arrives and lands"
+    "push in, EN lands as lang"
    ],
    [
-    15.17916,
-    17.07916,
-    "the blurb reflows line by line"
+    13.74,
+    14.84,
+    "dive back to the phone"
+   ],
+   [
+    15.22916,
+    17.22916,
+    "the paragraph reflows"
    ]
   ]
  },
