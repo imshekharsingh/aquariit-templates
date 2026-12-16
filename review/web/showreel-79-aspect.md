@@ -55,4 +55,17 @@ FIX LIST: 1 MUST 17.6-18.1 second tap misses (tip on the stars, ~45 css above th
 LOCKED: 3 of 4 hold (text 36 px+ / one outline fails at 14.2-14.6 and on the card rim)
 GRADE: STORY 7, LOOK 6, MOTION 6, SOUND 7, CLARITY 7 = 33/50 (critic, scene before draft #1)
 CRITIC: NOT READY (scene before draft #1): under 40, held at the cap; the client chooses a fix round or skip.
-PREFLIGHT-ALL: PASS 912f2f54 (showreel-79-aspect, 110 s)
+
+## DRAFT REVIEW (critic, round 2, 16 Dec, draft #2: run 49889651891 PASS 912f2f54; judged on the local silent film 540x960 at 4 fps + full-size crops; CI MP4 not downloadable here)
+CLIENT NOTES: 0 of 0 hold (draft #2; no client reaction yet)
+DRAFT REVIEW (critic, 16 Dec): GRADE: STORY 8, LOOK 6, MOTION 6, SOUND 7 (NOT HEARD: provisional, from the cue plan; silent film), CLARITY 7 = 34/50 (true wrong tap into the zoom sheet 0.5-3.5, ruler replay 4.5-7.4, Moved 0 px proof 17.5-20; faults below; vs its card); PREMIUM 6/6/7 /10; REF PATTERNS: none named on the card; LOCKED: 4 of 4 hold
+FIX (6 items):
+1. 0.25-0.57 #photo grey and see-through as it snaps in (CI MOTION + FLICKER 0.37-0.53, 1.20): full opacity from its first frame, grow by clip/height only -> Motion designer
+2. 17.0-17.5 #photo/#drop: a second photo strip sits over the "Kestrel" bar while the photo in #frame lands grey and noisy: drop only inside #frame (clip to the slot), full colour on landing -> Motion designer
+3. 7.7-8.3 #win opens empty with a #field mini card drawn inside it; 9-13 s the #field row overlaps the window's bottom edge: #field under #win, row top >= window bottom + 12 css, first code line typed by 8.0 -> Motion designer
+4. 14.9-15.3 #card reload: "Add to cart" sits on the #field row (y ~560-600 css): move the row below the card's bottom (<= 712 css) or fade it out for the reload -> Motion designer
+5. 5.0-6.0 #rnum ruler chip ("2 px", "12 px") covers the end of #ttl "Trail Runner 2": put the chip on #ruler outside the card's right edge -> Art director
+6. 19.2-19.5 #btn label roll spills ("Added ✓" outside #btn, CI TEXT FIT): overflow hidden, label centred; and 3.33-4.0 the key word "jumps" shows white during the rewind (CI FLICKER 3.33-3.40): make it coral and on the shove, rewind after -> Motion designer
+CRITIC: NOT READY (draft #2): 34/50 under 40; LOOK and MOTION under 7.
+HAND-OFF (critic, 16 Dec): draft #2 graded 34/50 NOT READY, 6 fixes booked to Motion designer (5) and Art director (1); sound not heard; nothing committed.
+PREFLIGHT-ALL: PASS 85618dd5 (showreel-79-aspect, 117 s)
