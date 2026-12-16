@@ -22,7 +22,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 #hook{left:34px;top:138px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#eef3fb}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
-#hook .bad{color:#ff8a5c}
+#hook .bad{color:#f49674}
 #page{left:40px;top:262px;width:460px;height:336px;border-radius:28px}
 #page2{left:40px;top:250px;width:460px;height:340px;border-radius:28px}
 #h1,#h1b{left:26px;top:20px;color:#eef3fb;font-weight:800;font-size:23px;white-space:nowrap}
@@ -31,10 +31,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 .ln2{position:relative;height:32px;font-weight:500;font-size:24px;line-height:32px;white-space:nowrap;text-align:justify;text-align-last:justify;color:#eef3fb}
 .ln2.last{text-align-last:left}
 .ln2 s{text-decoration:none;display:inline-block}
-.gp{position:absolute;top:5px;height:22px;border-radius:7px;background:rgba(214,110,78,.5)}
+.gp{position:absolute;top:5px;height:22px;border-radius:7px;background:rgba(205,120,95,.5)}
 .hy{display:inline-block;color:#08694f;font-weight:800}
 .meter{position:absolute;left:300px;top:100px;width:134px}
-.mb{position:absolute;left:0;height:12px;border-radius:6px;background:#ff8a5c}
+.mb{position:absolute;left:0;height:12px;border-radius:6px;background:#e08a6c}
 .mt{position:absolute;left:300px;top:66px;color:#9fb0c8;font-size:18px;white-space:nowrap}
 #tog{left:60px;top:628px;width:420px;height:88px;border-radius:26px}
 #tog2{left:60px;top:628px;width:420px;height:88px;border-radius:26px}
@@ -43,7 +43,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 #tgs{color:#9fb0c8}
 #tgs2{color:#9de9cd}
 #cnt,#cnt2{left:316px;top:12px;width:84px;height:68px;border-radius:34px;font-weight:800;font-size:34px;line-height:68px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
-#cnt{background:#3e1f14;color:#ff8a5c}
+#cnt{background:#3e1f14;color:#f49674}
 #cnt2{background:#12382f;color:#5fd6ad}
 #code{left:40px;top:350px;width:460px;height:380px;border-radius:26px}
 #ctag{left:24px;top:16px;font-size:21px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
@@ -62,7 +62,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 .bl{position:relative;height:30px;margin-bottom:4px;font-weight:500;font-size:22px;line-height:30px;color:#eef3fb;white-space:nowrap;text-align:left}
 #bmt{left:0;top:246px;width:360px;text-align:center;color:#eef3fb;font-weight:800;font-size:28px;white-space:nowrap}
 #bcode{left:50px;top:302px;width:260px;height:44px;border-radius:12px;background:#14332f;color:#5fd6ad;font-family:'DM Mono',monospace;font-size:20px;line-height:44px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(94,230,184,.35)}
-#bar,#bar2{left:16px;top:100px;width:4px;height:32px;border-radius:2px;background:#e07a56}
+#bar,#bar2{left:16px;top:100px;width:4px;height:32px;border-radius:2px;background:#d98a6e}
 #bar2{background:#08694f}
 #bsplit{left:50px;top:188px;width:176px;height:40px;border-radius:20px;background:#12382f;color:#9de9cd;font-weight:700;font-size:19px;line-height:40px;text-align:center;white-space:nowrap}
 #bsplit b{color:#5fd6ad;font-weight:800;display:inline-block}
@@ -2406,7 +2406,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
   var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, yet no word splits. It needs a language: add a lang attribute to your html tag. Now long words split, and the gaps close. Save this for your next blog layout.", DUR = 19.0, HOOK_N = 7;
-  var ALERT = '#ff8a5c', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#9fb0c8', DARK = '#0d1a2e', TEAL = '#08694f', CORAL = '#e07a56';
+  var ALERT = '#f49674', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#9fb0c8', DARK = '#0d1a2e', TEAL = '#08694f', CORAL = '#d98a6e';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   // ===== THE BLURB: one set of word pieces, two layouts (pure functions of t) =====
   // BROKEN = what the browser does without lang (no word may split: 7 justified lines, giant gaps); FIXED = with lang="en" (3 words split, 5 even lines).
