@@ -6131,12 +6131,12 @@
    "firstSecondTension": "yes",
    "hero": "a justified text column whose gaps are measured, then reflows with hyphens",
    "hookType": "question",
-   "lengthS": 24.2,
+   "lengthS": 22.0,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.2
+   "wordsPerS": 2.4
   }
  },
  "showreel-tech-usb-cable": {
