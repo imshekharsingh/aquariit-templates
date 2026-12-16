@@ -6190,5 +6190,57 @@
    "payoff": "tip",
    "source": "plan"
   }
+ },
+ "showreel-tech-azure-outage": {
+  "channel": "tech",
+  "postOn": "2026-12-18",
+  "postAt": "20:30",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Instagram and IndiGo both broke on Monday. Here's what failed inside the cloud. ✈️\n\nOn 14 Dec, IndiGo's reservation and check-in systems went down when part of Microsoft's Azure cloud failed. Microsoft says the Host Agent, the software that manages the servers behind Azure Storage, stopped running or failed to start in some storage clusters, and the failure spread to virtual machines and databases.\n\nIndiGo moved to backup check-in. India's civil aviation ministry said 287 of 2,253 flights were cancelled that day, affecting 51,264 passengers.\n\nThe same morning, Instagram, Facebook and WhatsApp also went down. Meta said only that \"an internal system issue disrupted some services\". The two outages are not known to be linked.\n\nSources: Microsoft Azure status history (incident YG6T-SK8); India's Ministry of Civil Aviation via Reuters, AeroTime and The Next Web; Meta's statement via TechRepublic.\n\nSave this for the next time an app goes down.",
+  "about": "Instagram and IndiGo broke on Monday 14 Dec. IndiGo's side: an Azure storage program (the Host Agent) stopped, servers and databases froze, 287 of 2,253 flights were cancelled.",
+  "concept": "a departures board flips to CANCELLED; a boarding pass rises, pops an Azure cloud that opens into a storage rack; a drive slides out, its host-agent gear stutters, cracks and won't restart; the world freezes; 287 counts in",
+  "cover": {
+   "t": 1.0,
+   "lines": [
+    "Monday broke",
+    "Instagram and IndiGo."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#indigo",
+   "#microsoftazure",
+   "#cloudcomputing",
+   "#technews",
+   "#outage"
+  ],
+  "keywords": [
+   "indigo flights cancelled azure outage",
+   "microsoft azure outage december 2026",
+   "instagram down monday",
+   "why did indigo cancel flights",
+   "azure host agent storage failure",
+   "cloud outage explained",
+   "meta outage instagram whatsapp"
+  ],
+  "palette": "black",
+  "format": "xray",
+  "device": "phone",
+  "refs": [
+   "ref 29 (design/refs-report-2026-12-05.md)",
+   "showreel-78-hyphens (scene structure)"
+  ],
+  "style": {
+   "lengthS": 19.4,
+   "wordsPerS": 2.6,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "an iPhone copying videos over USB-C, two look-alike cables",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  }
 }

@@ -1,0 +1,148 @@
+{
+ "name": "showreel-tech-azure-outage",
+ "seek": "scripts/explainer/tech-azure-outage.html",
+ "style": "Tech news in the layers format told the web way (client 16 Dec). A still camera and one hero spot: a departures board flipping to CANCELLED (frame 0, with a generic feed phone that can't refresh and Meta's own words), a boarding pass rises from it, an Azure cloud pops out of the pass and opens into a storage rack, one drive slides out and the host agent (a gear) pops from it, stutters, cracks and fails to restart; the glossy tiles around freeze one by one; the board returns and 287 counts in; the cracked gear sits small, tied to the board. Motion style glide, kit sound score tense -> resolve.",
+ "dur": 25,
+ "max_len": 25,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.0,
+ "palette": "black",
+ "voice": {
+  "text": "Monday broke Instagram and IndiGo. IndiGo's check-in runs on Microsoft's Azure cloud, on shared storage servers. Deep inside, the small program that keeps those servers running stopped. With storage gone, the servers and databases built on it froze. Check-in moved to backup, and two hundred eighty seven flights were cancelled. One hidden layer failed, and a whole airline stopped.",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   2.75,
+   7.85,
+   12.3,
+   16.4,
+   21.25
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    60,
+    230,
+    480,
+    560
+   ],
+   "subject": [
+    60,
+    230,
+    480,
+    560
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "stopped"
+   },
+   "after": {
+    "say": "backup"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#10142a",
+    "#151a36",
+    "#0b0d19"
+   ],
+   "product": [
+    "#1d2442",
+    "#232a4a",
+    "#3a4266"
+   ],
+   "lead": "#f49674",
+   "support": [
+    "#8fcbff",
+    "#3f78e0",
+    "#ffd27a",
+    "#c7d1f6",
+    "#7fe0b0",
+    "#6f7cff",
+    "#ffc46b",
+    "#ff8fc0",
+    "#7fe0d0",
+    "#c4a6ff",
+    "#b7ec7f",
+    "#b9cff2"
+   ],
+   "alert": "#f49674",
+   "ink": [
+    "#eef1f6",
+    "#c9d6ee",
+    "#8e9cb8"
+   ]
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "flicker_ok": [
+   [
+    2.4,
+    3.4,
+    "declared hand-over: the boarding pass rises out of the board as the board steps back and the hook and feed phone slide off"
+   ],
+   [
+    9.5,
+    12.6,
+    "declared: the gear stutters (a 3 px shake), cracks and throws sparks; the restart arrow spins twice"
+   ],
+   [
+    16.0,
+    18.5,
+    "declared: the board flaps flip to CANCELLED in a quick run and 287 counts up"
+   ]
+  ]
+ },
+ "caption": "Instagram and IndiGo both broke on Monday. Here's what failed inside the cloud. ✈️\n\nOn 14 Dec, IndiGo's reservation and check-in systems went down when part of Microsoft's Azure cloud failed. Microsoft says the Host Agent, the software that manages the servers behind Azure Storage, stopped running or failed to start in some storage clusters, and the failure spread to virtual machines and databases.\n\nIndiGo moved to backup check-in. India's civil aviation ministry said 287 of 2,253 flights were cancelled that day, affecting 51,264 passengers.\n\nThe same morning, Instagram, Facebook and WhatsApp also went down. Meta said only that \"an internal system issue disrupted some services\". The two outages are not known to be linked.\n\nSources: Microsoft Azure status history (incident YG6T-SK8); India's Ministry of Civil Aviation via Reuters, AeroTime and The Next Web; Meta's statement via TechRepublic.\n\nSave this for the next time an app goes down.",
+ "keywords": [
+  "indigo flights cancelled azure outage",
+  "microsoft azure outage december 2026",
+  "instagram down monday",
+  "why did indigo cancel flights",
+  "azure host agent storage failure",
+  "cloud outage explained",
+  "meta outage instagram whatsapp"
+ ],
+ "hashtags": [
+  "#indigo",
+  "#microsoftazure",
+  "#cloudcomputing",
+  "#technews",
+  "#outage"
+ ],
+ "sources": [
+  {
+   "url": "https://www.techrepublic.com/article/news-microsoft-azure-storage-outage-indigo/",
+   "note": "Azure Service Health YG6T-SK8: storage disruption ~17:20 UTC 13 Dec to ~04:30 UTC 14 Dec; Host Agent 'unexpectedly stopped running or failed to start'; some storage clusters; spread to VMs and databases; IndiGo 287 of 2,253 cancelled, 51,264 passengers (ministry)."
+  },
+  {
+   "url": "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage/amp",
+   "note": "Ministry of Civil Aviation: 287 cancelled (12.7 % of 2,253), 51,264 passengers affected."
+  },
+  {
+   "url": "https://www.techrepublic.com/article/news-meta-outage-instagram-whatsapp-facebook/",
+   "note": "Meta (Andy Stone): 'an internal system issue disrupted some services'; not a cyberattack; 14 Dec."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ }
+}
