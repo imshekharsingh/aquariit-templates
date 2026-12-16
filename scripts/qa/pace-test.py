@@ -23,5 +23,6 @@ r = pace(calm, 3.0, [.5, 2.2]); t(r and r[-1][1] == 'FAIL' and 'pause' in r[-1][
 r = pace(calm, 3.0, [1.4, 1.5]); t(r and r[-1][1] == 'FAIL', 'two long pauses fail (one payoff pause only)')
 r = pace(calm, 3.0, [.5, 1.5]); t(r and r[-1][1] == 'PASS', 'one payoff pause of 1.5 s passes')
 r = pace(['Maybe it is just the tip.'] + calm[1:], 3.0, [.5, .5]); t(r and r[-1][1] == 'PASS', 'a short line at a natural rate passes')
-r = pace(calm, 3.0, [.5, .8], speeds=(.95,)); t(r and r[0][1] == 'FAIL', 'a slowed voice (0.95) fails: cut words instead')
+r = pace(calm, 2.6, [.5, .8], speeds=(.9,)); t(r and r[-1][1] == 'PASS' and r[0][1] != 'FAIL', 'a calm slowed voice (0.9) passes (16 Dec rules: slow the voice, do not cut words)')
+r = pace(calm, 3.0, [.5, .8], speeds=(.8,)); t(r and r[0][1] == 'FAIL', 'a voice slowed below 0.85 fails')
 sys.exit(1 if bad else 0)
