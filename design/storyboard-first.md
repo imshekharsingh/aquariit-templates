@@ -33,3 +33,8 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    Why: 79-aspect 16 Dec: "dial down colour" read as desaturate-all gave a muddy one-family look the client rejected after ~$19 of build;
    premium = a few clearly separated colours with clean light/dark contrast, chosen with the client on real frames, never inside the build.
    Tool used: palette swaps of the scene into temp copies + seek(t) stills (see /mnt/project-files/aspect-reel/colour-boards-ABC.jpg).
+   In the app (16 Dec 2026): ONE picture per look (that look's moments side by side, same order in every look, ~1620x960 JPEG), then
+   `node scripts/look-board.mjs board <spec.json>` (2-4 looks, exactly one "safe": true = the last approved look, "pick" = the studio's pick; spec format in the script head).
+   The client taps a look (optional note) or "None of these" (with a note). Read the answer with `node scripts/look-board.mjs status <reel>`:
+   WAITING -> stop; NONE -> new board; PICKED X -> 5 s silent clip in look X, `node scripts/look-board.mjs clip <reel> <board n> <clip.mp4>`, stop;
+   CLIP GOOD -> run the draft; CLIP NOT YET -> new clip. The board folds away on the reel's page once a draft is uploaded. Test: scripts/qa/app-look-test.mjs.

@@ -1218,9 +1218,9 @@ async function journey(env) {
 // The repo is public, so nothing goes to the GitHub releases any more. v/<name> = MP4 and review PNG (an R2 lifecycle rule deletes them
 // 15 days after upload), c/<name> = cover, config json and the minutes meter (kept). Range requests are answered so phones can seek.
 // /api/showreels lists a reel while its MP4 or its cover is there: after 15 days only the cover (and the post text) remain.
-const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026)
+const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026)
 const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg', json: 'application/json; charset=utf-8', png: 'image/png' };
-const reelKey = (name) => name.startsWith('drafts/') ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
+const reelKey = (name) => (name.startsWith('drafts/') || name.startsWith('looks/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
 async function listAll(bucket, prefix) {
   const out = [];
   let cursor;
@@ -1382,6 +1382,100 @@ async function draftsApi(request, env, p, url) {
   }
   return jres({ error: 'not-found' }, 404);
 }
+// ---- Look board and 5 s clip in the app (client, 16 Dec 2026; design/storyboard-first.md rule 6): before any draft, every channel. The builder puts ONE board
+// in the app: the same 3 moments in 2 to 4 look directions (A/B/C), one line each, one of them the last approved look (safe), and the studio's pick. The client
+// taps one (or "None of these" with a note); then a 5 s silent opening clip in the picked look gets Good / Not yet; then the draft. Nothing here changes drafts.
+// POST /api/looks/board (STAGE_KEY) JSON {reel, ch?, moments?, pick, options: [{id: A-D, line, safe?, img: base64 JPEG/PNG}]} -> board n (the next free), images
+//   looks/<reel>-b<n>-<a-d>.<jpg|png> and looks/<reel>-b<n>.json (written last), then the "look" push.
+// POST /api/looks/clip?reel=<name>&n=<board> (STAGE_KEY, body = the MP4, at most 40 MB) -> looks/<reel>-b<n>-c<m>.mp4 and the "look" push.
+// GET /api/looks?reel=<name> (signed in or STAGE_KEY): that reel's boards newest first, each with its clips (newest first) and the client's answers;
+// GET /api/looks: the newest board of each reel from the last 7 days. The answers are the client's Feedback items, read here so a builder needs no other call:
+//   "LOOK <reel> #<n>: <A-D>" (+ " — <note>") or "LOOK <reel> #<n>: None: <note>";  "CLIP <reel> #<n>.<m>: Good" or "CLIP <reel> #<n>.<m>: Not yet: <note>". Newest counts.
+const LOOK_IDS = ['A', 'B', 'C', 'D'], LOOK_IMG_MAX = 6 * 1048576, LOOK_CLIP_MAX = 40 * 1048576;
+const LOOK_JSON = /^looks\/(showreel-[a-z0-9-]{1,60})-b(\d{1,3})\.json$/, LOOK_CLIP = /^looks\/(showreel-[a-z0-9-]{1,60})-b(\d{1,3})-c(\d{1,3})\.mp4$/, LOOK_IMG = /^looks\/(showreel-[a-z0-9-]{1,60})-b(\d{1,3})-([a-d])\.(jpg|png)$/;
+const LOOK_RX = /^LOOK (showreel-[a-z0-9-]{1,60}) #(\d{1,3}): (A|B|C|D|None)(?:(?: — |: )([\s\S]*))?$/, CLIP_RX = /^CLIP (showreel-[a-z0-9-]{1,60}) #(\d{1,3})\.(\d{1,3}): (Good|Not yet)(?:: ([\s\S]*))?$/;
+// the client's answers, oldest first so the newest wins: { reel: { boards: { n: {v, note, at} }, clips: { 'n.m': {v, note, at} } } }
+export function lookReacts(rows) {
+  const out = {}, put = (r) => (out[r] = out[r] || { boards: {}, clips: {} });
+  for (const f of (rows || []).slice().sort((a, b) => (String(a.created || '') < String(b.created || '') ? -1 : 1))) {
+    const t = String(f.body || f.text || '').split('\n')[0].trim();
+    let m = LOOK_RX.exec(t); if (m) { put(m[1]).boards[+m[2]] = { v: m[3], note: (m[4] || '').trim() || null, at: f.created || '' }; continue; }
+    m = CLIP_RX.exec(t); if (m) put(m[1]).clips[+m[2] + '.' + +m[3]] = { v: m[4] === 'Good' ? 'good' : 'notyet', note: (m[5] || '').trim() || null, at: f.created || '' };
+  }
+  return out;
+}
+async function lookFeedback(env, reel) {
+  try { const db = await fbDb(env); if (!db) return {};
+    const q = reel ? db.prepare("SELECT body, created FROM owner_feedback WHERE body LIKE ?1 OR body LIKE ?2").bind(`LOOK ${reel} #%`, `CLIP ${reel} #%`)
+      : db.prepare("SELECT body, created FROM owner_feedback WHERE (body LIKE 'LOOK showreel-%' OR body LIKE 'CLIP showreel-%') AND created >= ?1").bind(new Date(Date.now() - 8 * 864e5).toISOString());
+    return lookReacts((await q.all()).results || []);
+  } catch { return {}; }
+}
+function lookBoards(objs, metas, reacts) {   // objs: R2 list rows under looks/; metas: { 'reel#n': board json }
+  const boards = new Map(), files = new Map();
+  for (const o of objs) { let m = LOOK_IMG.exec(o.key); if (m) { files.set(`${m[1]}#${m[2]}#${m[3]}`, `/reels/${o.key}?v=${o.uploaded.getTime()}`); continue; }
+    m = LOOK_CLIP.exec(o.key); if (m) { const k = `${m[1]}#${+m[2]}`; (files.get(k + '#clips') || files.set(k + '#clips', []).get(k + '#clips')).push({ m: +m[3], video: `/reels/${o.key}?v=${o.uploaded.getTime()}`, at: o.uploaded.toISOString() }); continue; }
+    m = LOOK_JSON.exec(o.key); if (m && metas[`${m[1]}#${+m[2]}`]) boards.set(`${m[1]}#${+m[2]}`, { reel: m[1], n: +m[2], at: o.uploaded.toISOString() }); }
+  return [...boards.values()].map((b) => { const j = metas[`${b.reel}#${b.n}`] || {}, rx = reacts[b.reel] || { boards: {}, clips: {} };
+    const clips = (files.get(`${b.reel}#${b.n}#clips`) || []).sort((x, y) => y.m - x.m).map((c) => ({ ...c, react: rx.clips[b.n + '.' + c.m] || null }));
+    return { ...b, ch: j.ch || null, moments: j.moments || [], pick: j.pick || null, options: (j.options || []).map((o) => ({ id: o.id, line: o.line, safe: !!o.safe, img: files.get(`${b.reel}#${b.n}#${o.id.toLowerCase()}`) || null })),
+      react: rx.boards[b.n] || null, clips }; });
+}
+async function looksApi(request, env, p, url) {
+  if (!env.REELS) return jres({ error: 'no-store' }, 503);
+  const reel = (url.searchParams.get('reel') || '').trim();
+  if (request.method === 'GET' && p === '/api/looks') {
+    if (reel && !DRAFT_REEL.test(reel)) return jres({ error: 'bad-request' }, 400);
+    const objs = await listAll(env.REELS, 'looks/' + (reel ? reel + '-b' : '')), metas = {};
+    let heads = objs.map((o) => [o, LOOK_JSON.exec(o.key)]).filter(([, m]) => m && (!reel || m[1] === reel));
+    if (!reel) { const newest = new Map(); for (const [o, m] of heads) if (Date.now() - o.uploaded.getTime() < 7 * 864e5 && (!newest.has(m[1]) || +newest.get(m[1])[1][2] < +m[2])) newest.set(m[1], [o, m]); heads = [...newest.values()]; }
+    await Promise.all(heads.map(async ([o, m]) => { try { const x = await env.REELS.get(o.key); if (x) metas[`${m[1]}#${+m[2]}`] = await x.json(); } catch { /* a broken board is left out */ } }));
+    const keep = new Set(heads.map(([, m]) => `${m[1]}#${+m[2]}`));
+    const list = lookBoards(objs, metas, await lookFeedback(env, reel)).filter((b) => keep.has(`${b.reel}#${b.n}`)).sort((a, b) => (reel ? b.n - a.n : a.at < b.at ? 1 : -1));
+    return jres({ boards: list });
+  }
+  if (request.method === 'POST' && p === '/api/looks/board') {   // STAGE_KEY only (checked by the caller)
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    const r = b && typeof b.reel === 'string' ? b.reel.trim() : '', opts = b && Array.isArray(b.options) ? b.options : [];
+    if (!DRAFT_REEL.test(r) || opts.length < 2 || opts.length > 4) return jres({ error: 'bad-request', need: 'reel and 2 to 4 options' }, 400);
+    const ids = new Set(), clean = [];
+    for (const o of opts) {
+      const id = o && typeof o.id === 'string' ? o.id.trim().toUpperCase() : '', line = o && nStr(o.line, 200);
+      if (!LOOK_IDS.includes(id) || ids.has(id) || !line || !line.trim() || typeof o.img !== 'string') return jres({ error: 'bad-request', need: 'options with a unique id A-D, a line (up to 200 characters) and img (base64 JPEG or PNG)', at: id || null }, 400);
+      let bin; try { const s64 = o.img.replace(/^data:image\/[a-z]+;base64,/, ''); if (s64.length > LOOK_IMG_MAX * 1.37) throw 0; bin = Uint8Array.from(atob(s64), (c) => c.charCodeAt(0)); } catch { return jres({ error: 'bad-request', need: 'img as base64, at most 6 MB', at: id }, 400); }
+      const png = bin[0] === 0x89 && bin[1] === 0x50, jpg = bin[0] === 0xff && bin[1] === 0xd8;
+      if (!(png || jpg) || bin.length > LOOK_IMG_MAX) return jres({ error: 'bad-request', need: 'img must be a JPEG or PNG of at most 6 MB', at: id }, 400);
+      ids.add(id); clean.push({ id, line: line.trim(), safe: o.safe === true, bin, ext: png ? 'png' : 'jpg' });
+    }
+    if (clean.filter((o) => o.safe).length !== 1) return jres({ error: 'bad-request', need: 'exactly one option marked safe: the last approved look (design/storyboard-first.md rule 6)' }, 400);
+    const pick = typeof b.pick === 'string' ? b.pick.trim().toUpperCase() : '';
+    if (!ids.has(pick)) return jres({ error: 'bad-request', need: "pick: the studio's pick, one of the option ids" }, 400);
+    const ch = ['web', 'tech', 'c3'].includes(b.ch) ? b.ch : null, moments = (Array.isArray(b.moments) ? b.moments : []).map((x) => nStr(String(x), 60)).filter(Boolean).slice(0, 4);
+    const have = (await listAll(env.REELS, `looks/${r}-b`)).map((o) => LOOK_JSON.exec(o.key)).filter((m) => m && m[1] === r), n = Math.max(0, ...have.map((m) => +m[2])) + 1;
+    for (const o of clean) await env.REELS.put(`looks/${r}-b${n}-${o.id.toLowerCase()}.${o.ext}`, o.bin, { httpMetadata: { contentType: o.ext === 'png' ? 'image/png' : 'image/jpeg' } });
+    await env.REELS.put(`looks/${r}-b${n}.json`, JSON.stringify({ reel: r, n, ch, moments, pick, options: clean.map((o) => ({ id: o.id, line: o.line, safe: o.safe })), at: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json' } });
+    let push;
+    try { const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, r, caps[r] || {});
+      push = db ? await sendType(env, db, 'look', `look:${r}:${n}`, { title: 'Pick a look', body: `${title}. ${clean.length} looks side by side: tap the one you want.`, url: '/#reel=' + r, tag: 'look-' + r }) : { skipped: 'no-db' };
+    } catch { push = { skipped: 'error' }; }
+    return jres({ ok: true, reel: r, n, options: clean.length, push });
+  }
+  if (request.method === 'POST' && p === '/api/looks/clip') {   // STAGE_KEY only (checked by the caller)
+    const n = Number(url.searchParams.get('n'));
+    if (!DRAFT_REEL.test(reel) || !Number.isInteger(n) || n < 1) return jres({ error: 'bad-request', need: 'reel and n (the board)' }, 400);
+    if (!(await env.REELS.head(`looks/${reel}-b${n}.json`))) return jres({ error: 'no-such-board' }, 404);
+    const buf = new Uint8Array(await request.arrayBuffer());
+    if (buf.length < 1024 || buf.length > LOOK_CLIP_MAX || String.fromCharCode(...buf.slice(4, 8)) !== 'ftyp') return jres({ error: 'bad-request', need: 'an MP4 under 40 MB' }, 400);
+    const have = (await listAll(env.REELS, `looks/${reel}-b${n}-c`)).map((o) => LOOK_CLIP.exec(o.key)).filter((m) => m && m[1] === reel && +m[2] === n), m = Math.max(0, ...have.map((x) => +x[3])) + 1;
+    await env.REELS.put(`looks/${reel}-b${n}-c${m}.mp4`, buf, { httpMetadata: { contentType: 'video/mp4' } });
+    let push;
+    try { const db = await notifyDb(env), caps = await captionsOf(env).catch(() => ({})), title = await reelTitle(env, reel, caps[reel] || {});
+      push = db ? await sendType(env, db, 'look', `clip:${reel}:${n}:${m}`, { title: 'A 5 second clip is waiting', body: `${title}. The opening in the look you picked: Good or Not yet.`, url: '/#reel=' + reel, tag: 'look-' + reel }) : { skipped: 'no-db' };
+    } catch { push = { skipped: 'error' }; }
+    return jres({ ok: true, reel, n, m, mb: Math.round(buf.length / 104857.6) / 10, push });
+  }
+  return jres({ error: 'not-found' }, 404);
+}
 async function reelFile(request, env, name) {
   if (!env.REELS) return null;
   const key = reelKey(name), head = request.method === 'HEAD', range = request.headers.get('Range');
@@ -1540,6 +1634,9 @@ export default {
     const signedIn = await authed(request, env);
     if (p === '/api/probe-feedback') return (await stageKeyOk(request, env)) ? probeFeedbackApi(request, env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only, read-only
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
+    if (p === '/api/looks' || p.startsWith('/api/looks/')) {   // look boards and clips (16 Dec 2026): writes STAGE_KEY only; reads signed in or STAGE_KEY (a builder reads the client's pick)
+      const ok = request.method === 'POST' ? await stageKeyOk(request, env) : request.method === 'GET' && p === '/api/looks' && (signedIn || (await stageKeyOk(request, env)));
+      return ok ? looksApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders }); }
     if ((p === '/api/drafts/upload' || p === '/api/drafts/grade' || p === '/api/drafts/checks') && request.method === 'POST') return (await stageKeyOk(request, env)) ? draftsApi(request, env, p, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/stage' && request.method === 'POST') return (await stageKeyOk(request, env)) ? stageApi(request, env, p, ctx) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
     if (p === '/api/reel-requests' || p === '/api/reel-schedule' || p.startsWith('/api/reel-requests/')) return reelRequestApi(request, env, p);   // signed-in primary (the client) or STAGE_KEY, decided inside
