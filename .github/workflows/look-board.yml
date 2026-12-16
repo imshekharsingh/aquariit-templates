@@ -4,6 +4,7 @@ name: Look board
 # Why a workflow: build sessions cannot reach the app host (network policy) and hold no app key; this job has STAGE_KEY.
 # Commit the files under review/<ch>/looks/<reel>/ (spec.json + one picture per look; the clip MP4 after the pick), then dispatch:
 #   gh api -X POST repos/<owner>/<repo>/actions/workflows/look-board.yml/dispatches -f ref=main -f 'inputs[cmd]=board' -f 'inputs[arg]=review/c3/looks/<reel>/spec.json'
+#   cmd=pick   arg="<reel> <board n> <A-D|None> [note]" (a pick the client said in chat)
 #   cmd=clip   arg="<reel> <board n> review/<ch>/looks/<reel>/clip.mp4"      cmd=status   arg=<reel>
 # files_ref: the branch or commit holding the files when they are not on main yet (default main). The result line is in the run log and the job summary.
 run-name: "Look board · ${{ inputs.cmd }} · ${{ inputs.arg }}"
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: board, clip or status
+        description: board, clip, pick or status
         default: status
       arg:
         description: "board: spec.json path · clip: <reel> <board n> <file.mp4> · status: <reel>"
@@ -44,7 +45,7 @@ jobs:
           CMD: ${{ inputs.cmd }}
           ARG: ${{ inputs.arg }}
         run: |
-          case "$CMD" in board|clip|status) ;; *) echo "cmd must be board, clip or status"; exit 2;; esac
+          case "$CMD" in board|clip|pick|status) ;; *) echo "cmd must be board, clip, pick or status"; exit 2;; esac
           # shellcheck disable=SC2086
           node scripts/look-board.mjs "$CMD" $ARG | tee out.txt
           { echo '### Look board'; cat out.txt; } >> "$GITHUB_STEP_SUMMARY"

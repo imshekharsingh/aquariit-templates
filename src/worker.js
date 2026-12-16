@@ -1465,6 +1465,16 @@ async function looksApi(request, env, p, url) {
     } catch { push = { skipped: 'error' }; }
     return jres({ ok: true, reel: r, n, options: clean.length, push });
   }
+  if (request.method === 'POST' && p === '/api/looks/pick') {   // STAGE_KEY only: the client's pick said in chat, recorded so the board stops asking (16 Dec 2026). Same Feedback text the app sends.
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    const r = b && typeof b.reel === 'string' ? b.reel.trim() : '', n = b && Number(b.n), v = b && typeof b.v === 'string' ? b.v.trim() : '', note = b && nStr(b.note, 300);
+    if (!DRAFT_REEL.test(r) || !Number.isInteger(n) || n < 1 || !/^(A|B|C|D|None)$/.test(v)) return jres({ error: 'bad-request', need: 'reel, n, v (A-D or None)' }, 400);
+    if (!(await env.REELS.head(`looks/${r}-b${n}.json`))) return jres({ error: 'no-such-board' }, 404);
+    const db = await fbDb(env); if (!db) return jres({ error: 'db-unavailable' }, 503);
+    const said = ((note || '').trim() ? note.trim() + ' ' : '') + '(said in chat)', text = `LOOK ${r} #${n}: ${v === 'None' ? 'None: ' + said : v + ' \u2014 ' + said}`;
+    await db.prepare('INSERT INTO owner_feedback (created, channel, body, priority) VALUES (?1, ?2, ?3, NULL)').bind(new Date().toISOString(), null, text).run();
+    return jres({ ok: true, reel: r, n, v });
+  }
   if (request.method === 'POST' && p === '/api/looks/clip') {   // STAGE_KEY only (checked by the caller)
     const n = Number(url.searchParams.get('n'));
     if (!DRAFT_REEL.test(reel) || !Number.isInteger(n) || n < 1) return jres({ error: 'bad-request', need: 'reel and n (the board)' }, 400);
