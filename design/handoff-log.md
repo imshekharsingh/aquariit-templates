@@ -4113,3 +4113,4 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - POST /api/looks/pick (STAGE_KEY) writes the same Feedback text the app sends, marked "(said in chat)"; `look-board.mjs pick <reel> <n> <A-D|None> [note]`, also as cmd=pick in the Look board workflow. First use: lift buttons board #1 = C (Daylight), client in the Turns Out thread.
 - 16 Dec ~01:00 IST 17 Dec: render v1 run 49868676039 checks passed (OUTPUT QA PASS, -14.0 LUFS); item 13 + RENDER written; captions still hidden until the client confirms the post slot.
 - 17 Dec ~00:50 IST: client chose "Hold it for now" for the outage reel's post slot: stays hidden, open-items 62 (ask again Thu 17 Dec 12:00 IST).
+- 17 Dec ~00:55 IST: client "My bad, make it available in app": outage reel captions hidden false (postOn 18 Dec, postAt 20:30 IST); posting stays a manual Post now tap; open-items 62 updated.

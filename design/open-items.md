@@ -32,7 +32,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 ## Waiting on the client (decide)
 | # | item | since | review date | owner chat's recommendation |
 |---|---|---|---|---|
-| 62 | Tech showreel-tech-azure-outage ("Monday broke Instagram and IndiGo"): render v1 passed (run 49868676039), HELD hidden by the client's card choice 16 Dec 00:48 IST 17 Dec ("Hold it for now"). | 17 Dec | Thu 17 Dec 12:00 IST | Ask for a slot: Fri 18 Dec 14:00 IST (the studio's daily slot) while the outage is still news; it ages fast after the weekend. |
+| 62 | Tech showreel-tech-azure-outage ("Monday broke Instagram and IndiGo"): render v1 passed (run 49868676039); unhidden 17 Dec ~00:55 IST on the client's word ("make it available in app"); in the app with Post now, slot on file Fri 18 Dec 20:30 IST. | 17 Dec | Thu 17 Dec 12:00 IST | Confirm the slot (keep Fri 18 Dec 20:30 IST or move to 14:00 IST) and that he taps Post now; it ages fast after the weekend. |
 
 ## Running now
 
