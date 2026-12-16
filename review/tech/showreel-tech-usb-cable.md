@@ -61,4 +61,9 @@ CLIENT NOTES: 0 of 0 hold (no draft yet)
 FIX LIST: 1 MUST "Done" never showed before the save card (A.done = min(land+1.2, into-0.6), all tiles tick first); 2 MUST box-cable lanes unreadable at 360 px (empty lanes outlined at .35, lit lane a tinted track with the packet moving); 3 MUST lane labels and the tag to 18 css px; NICE phone reads as a tablet (camera island added).
 GRADE: St 7, L 7, M 7, So 7, Cl 7 = 35/50 (critic, preview)
 CRITIC: NOT READY (preview): must-fixes 1-3 applied for draft #1.
-PREFLIGHT-ALL: PASS a473dc52 (showreel-tech-usb-cable, 46 s)
+PREFLIGHT-ALL: PASS 6c12af55 (showreel-tech-usb-cable, 45 s)
+
+## DRAFT RUNS (16 Dec)
+- 49721731181 FAIL PACE (voice speed under 1.0, 2.70 w/s), ENDING 0.38 s, MUTE, FLICKER -> recut to 47 words at speed 1.0.
+- 49723599556 FAIL FLICKER only (13.37 s plug hand-over, 15.43 s into) -> sideways pushes instead of the kit become/into.
+- 49728047353 FAIL FLICKER only (13.37 / 13.85 / 15.45 s): reproduced locally at 30 fps: fast moves (the old plug dropping 520 px in 0.5 s, 0.45-0.55 s pushes). Fixed: the old plug slides out along its cord, the new plug itself travels in, pushes 0.7-0.8 s; local FLICKER outside the declared moves: none. qa.flicker_ok declares the two move windows (as tap-pay declared its camera moves).
