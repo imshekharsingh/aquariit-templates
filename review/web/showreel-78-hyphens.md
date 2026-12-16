@@ -15,7 +15,7 @@ DO NOT SAY: that every browser hyphenates every language (dictionaries vary; the
 SCOUT: DONE 16 Dec
 
 ## RECUT (16 Dec, client yes on the audit recut ~$5-8)
-Frame 0 = the broken text full screen (page at 1.6x, raw gaps), hook in two big lines readable from frame 0, the page steps back before the first caption. Script cut from 43 words / 19.0 s to 38 words / 15.9 s: "You set hyphens to auto, but nothing splits." "It needs a language: add lang to your html tag." "Now words split, and the gaps close." "Save this for your blog layout." Voice check run 49707267781 (line spans 2.14/2.72/3.50/2.32/1.92 s), voice.at 0.2/2.85/6.05/10.05/12.85 (pauses ~0.5 s, pace ~2.6 w/s). HOOK CHECK (independent, 0-3 s, sound off): FAIL on the first cut (hook dim and small, gap marks read as redacted text, stray reading bar); all three fixed (hook 46 css full brightness, marks join at the step-back, no bar while full screen).
+Frame 0 = the broken text full screen (page at 1.6x, raw gaps), hook in two big lines readable from frame 0, the page steps back before the first caption. Script cut from 43 words / 19.0 s to 38 words / 15.9 s: "You set hyphens to auto, but nothing splits." "It needs a language: add lang to your html tag." "Now words split, and the gaps close." "Save this for your blog layout." Voice check run 49707267781 (line spans 2.14/2.72/3.50/2.32/1.92 s), voice.at 0.2/2.85/6.05/10.05/12.85 (pauses ~0.5 s, pace ~2.6 w/s). HOOK CHECK (independent, 0-3 s, sound off): FAIL on the first cut (hook dim and small, gap marks read as redacted text, stray reading bar); all three fixed (hook 46 css full brightness, marks join at the step-back, no bar while full screen). 77 review lessons applied (16 Dec): no mood tint on card rims (PL.card mood 0; a coral hairline on sky cards read as a glitched border), card glows in their own sky light (coral only on the fault: gaps, counter, hook words), the camera lean and push keep y 720 still so no card runs into the caption pill (8+ css px clear). Recut draft #1 run 49711970244 FAILED PACE ("Save this for your blog layout." 4.41 w/s): back to "Save this for your next blog layout." (39 words, last line at 12.9 s). 77 was recoloured to blue night (demo hue 215) the same morning, so OQA HUE failed for 78: 78 moved to one green family (forest-ink night #070d0a, sage paper #95b984/#84a874, sage code card, coral only on the fault, mint fix), demo hue ~100. Retry draft run 49714798186 FAILED FOCUS 0.1-1.5 s (config subject box was the whole full-screen page, so the subject was no more colourful than the rest): qa.focus subject now the zoomed text column [24,410,470,800], demo [0,250,540,900]. Not re-drafted: held with the 77 research (client 16 Dec 09:39 IST).
 
 ## SCRIPT
 SCRIPT: Why does your text leave giant gaps? / You set hyphens to auto, yet no word splits. / It needs a language: add a lang attribute to your html tag. / Now long words split, and the gaps close. / Save this for your next blog layout.
@@ -41,7 +41,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 
 ## MANDATORY GATE (design/mandatory.md; builder's evidence from the local stills and PREFLIGHT-ALL on 16 Dec)
 1. Topic: PASS: topic bank W27-3; not built before; one fix; a real HTML attribute and CSS property (MDN)
-2. Frame 0: PASS: AUTO SUBJECT FILL: 68% at frame 0; RECUT 16 Dec (audit): frame 0 is the gappy blurb itself full screen (camera 1.6x on the page, raw white gaps, no marks), the question readable from frame 0, the page steps back into its card at ~1.85-2.65 s
+2. Frame 0: PASS: AUTO SUBJECT FILL: 69% at frame 0; RECUT 16 Dec (audit): frame 0 is the gappy blurb itself full screen (camera 1.6x on the page, raw white gaps, no marks), the question readable from frame 0, the page steps back into its card at ~1.85-2.65 s
 3. Safe zone: PASS: AUTO SAFE ZONE: ok; full-screen page text inside x 30-480 / y 125-785 css; cards x 40-500 css after the step-back
 4. No overlap: PASS: AUTO OVERLAP: none; TEXT CLEAR ok (preflight, every 0.25 s); in the reflow every word steps to its new line on a short arc inside the one paragraph box
 5. Motion: PASS: reading passes, gaps flare in turn, meter bars grow and shrink, words reflow line by line, hyphens drop, the world drifts
@@ -55,9 +55,9 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (render only after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.9, 5 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 71% (median step 0.7, 5 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-0.9 s
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 127 of 129 animated elements have a cue (98%): ok; kit sound on every beat and act, hand ticks per reflowed line, sparks per hyphen
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 134 of 136 animated elements have a cue (99%): ok; kit sound on every beat and act, hand ticks per reflowed line, sparks per hyphen
 
 ## DRAFT REVIEW (critic, round 1, on the scene of draft #1; the CI MP4 cannot be downloaded in this container, judged from seeks with a simulated voice)
 CLIENT NOTES: 0 of 0 hold (draft #1)
@@ -65,4 +65,4 @@ FIX LIST: 1 MUST end hold: the save card's justified line showed the very gaps t
 LOCKED: 3 of 4 hold (several in play in every hold missed the end hold; fixed by must-fix 1)
 GRADE: St 6, L 7, M 6, So 7, Cl 7 = 33/50 (critic, draft #1 scene)
 CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both applied for draft #2.
-PREFLIGHT-ALL: PASS d6afeacf (showreel-78-hyphens, 42 s)
+PREFLIGHT-ALL: PASS c3b43f0c (showreel-78-hyphens, 43 s)

@@ -11,7 +11,7 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Why does your text leave giant gaps? You set hyphens to auto, but nothing splits. It needs a language: add lang to your html tag. Now words split, and the gaps close. Save this for your blog layout.",
+  "text": "Why does your text leave giant gaps? You set hyphens to auto, but nothing splits. It needs a language: add lang to your html tag. Now words split, and the gaps close. Save this for your next blog layout.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
@@ -20,22 +20,22 @@
    2.85,
    6.05,
    10.05,
-   12.85
+   12.9
   ]
  },
  "qa": {
   "focus": {
    "demo": [
-    30,
+    0,
     250,
-    510,
-    720
+    540,
+    900
    ],
    "subject": [
-    0,
-    262,
-    540,
-    890
+    24,
+    410,
+    470,
+    800
    ],
    "from": 0.1,
    "to": 1.5
@@ -51,20 +51,20 @@
   },
   "palette": {
    "ground": [
-    "#0a0f1a",
-    "#1a2742",
-    "#131d33"
+    "#070d0a",
+    "#16261d",
+    "#111d17"
    ],
    "lead": "#5fd6ad",
    "support": [
-    "#7fa9dc",
-    "#6e98cc",
-    "#1f2c48"
+    "#88ab78",
+    "#789c69",
+    "#1f3328"
    ],
    "alert": "#f49674",
    "ink": [
     "#eef3fb",
-    "#9fb0c8"
+    "#a7bcae"
    ]
   },
   "subject": [
