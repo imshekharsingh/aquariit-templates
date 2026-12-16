@@ -4,8 +4,8 @@ The reel card (studio-handover skill):
 IDEA: a photo that loads late shoves the button under your thumb; aspect-ratio reserves the image's box before it loads, so nothing moves. One glossy shop card is the hero (Ref 42 grammar: still camera, one hero spot, each owner grows out of the last).
 CLIENT'S WORDS: 16 Dec: 40-45/50 every reel; motion as one journey, never "lies flat, does something, goes away"; a told, mature story; storyboard judged before code (design/storyboard-first.md); Ref 42 grammar + richness (illustrated glossy hero, colourful small tiles, warm ground light).
 IMPROVEMENTS OVER 78: a fault the viewer felt on their own phone (topic test), the broken result by 0.45 s, a true replay with a ruler and a ghost, the fix shown as a reload into the reserved box (nothing slides), the same tap landing.
-STEP: board v1.1 (critic projected 36 -> 41-42 with its 6 changes), new scene scripts/explainer/79-aspect.html, local checks.
-NEXT: preflight-all PASS -> draft run -> critic round -> grade in the app -> client Good / Not yet.
+STEP: board v1.1 (critic projected 36 -> 41-42), new scene, PREFLIGHT-ALL PASS 2eda714e; critic round 1 on the scene 33/50 NOT READY; draft run 49830320818 stopped at the SCRIPT line format (fixed). HELD at the ~$15 cap, client asked.
+NEXT: the client's call: one fix round on the 5 must-fixes, or skip Thu 17.
 TRIED AND REJECTED: a "Sponsored" strip under the button as the wrong-tap target (the shoved button's old spot is the photo, so the tap would not land there: critic board round 1).
 
 ## SCOUT
@@ -16,7 +16,7 @@ SCOUT: DONE 16 Dec
 
 ## SCRIPT
 SCRIPT: You go to tap Add to cart, and the whole page jumps. / A photo loaded late, and it shoved your button down. / The browser never knew how tall that photo was. / So tell it up front: aspect ratio, four by three. / Now the space is saved before it loads, and nothing moves. / Send this to whoever built your shop.
-SCRIPT: TIMED 16 Dec on the real voice (voice check run 49822908409, speed .9): 3.28 / 3.28 / 3.18 / 3.74 / 3.80 / 2.20 s (2.7-3.7 w/s), 55 words; voice.at 0.2 / 4.0 / 7.85 / 11.6 / 15.9 / 20.2, DUR 24.5.
+SCRIPT: TIMED 16 Dec 55 words, 22.2 s, 2.48 w/s (on the real voice (voice check run 49822908409, speed .9): 3.28 / 3.28 / 3.18 / 3.74 / 3.80 / 2.20 s (2.7-3.7 w/s), 55 words; voice.at 0.2 / 4.0 / 7.85 / 11.6 / 15.9 / 20.2, DUR 24.5).
 
 ## CLIENT
 CURRENT DRAFT: none yet.
@@ -49,3 +49,10 @@ PREMIUM: animation 7/10, cleanliness 7/10, premium 7/10 (the builder's own read 
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
 18. Element sound (web): PASS: AUTO ELEMENT SOUND: 130 of 130 animated elements have a cue (100%): ok; kit sound on every beat
 PREFLIGHT-ALL: PASS 2eda714e (showreel-79-aspect, 113 s)
+
+## DRAFT REVIEW (critic, round 1, 16 Dec ~21:00 IST, on the scene before any draft; local frame-exact full-size renders)
+CLIENT NOTES: 0 of 0 hold (no draft yet)
+FIX LIST: 1 MUST 17.6-18.1 second tap misses (tip on the stars, ~45 css above the button): tip on A.btnY at the tap | 2 MUST 14.0-15.2 code-to-card hand-over: window shrinks over the title (text ~10 css), arc dots cross the token, card squashes to scaleY .02: close the window by 13.9, trail under the token, reload as a row flip (never scale text under .6) | 3 MUST premium finish: drop the card's 16 px dark outer rim (reads as a second outline), ground glow contour rings at 6.0 / 15.0 s (one blurred radial + grain) | 4 MUST 7.7-14.0 ~6 s of dark code window, lower frame empty: window top ~520 css so the coral slot line stays visible, a second actor on "how tall" | 5 MUST ~3.4 s key word "jumps" lands on the rewind: real-speed shove 3.35-3.6 or key word on "shoved" | 6 NICE ruler line through its pill; tiles over the take-away code from 20 s; 4 / 3 chip 5 css past the card edge
+LOCKED: 3 of 4 hold (text 36 px+ / one outline fails at 14.2-14.6 and on the card rim)
+GRADE: STORY 7, LOOK 6, MOTION 6, SOUND 7, CLARITY 7 = 33/50 (critic, scene before draft #1)
+CRITIC: NOT READY (scene before draft #1): under 40, held at the cap; the client chooses a fix round or skip.
