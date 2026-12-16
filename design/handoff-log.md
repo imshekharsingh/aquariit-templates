@@ -4105,3 +4105,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - .github/workflows/look-board.yml runs scripts/look-board.mjs board|clip|status with STAGE_KEY, files from review/<ch>/looks/<reel>/ (or files_ref). First use: Turns Out lift-buttons board (review/c3/looks/showreel-c3-lift-buttons/, silent sample videos + stills; A graphite, B spruce = safe + studio pick, C daylight).
 - Rule 6 now asks for sample VIDEOS: boards take a silent MP4 per look (video, at most 15 MB) shown in the card; a pick then leads to the draft.
 - 16 Dec 23:38 IST: client Good on draft #3 (in the thread; app buttons missing, fixed in thread "Add look-board step to the app"). Review gate PASS; render dispatched on main.
+
+## 16 Dec 2026 ~23:45 IST: draft Good / Not yet show while a draft is ungraded
+- Client: "I no longer see Good or Not yet in the app". Cause: buttons showed only on drafts the owner chat graded "waiting", and sessions cannot reach the app to grade (POST /api/drafts/grade), so every draft sat at "Being graded". Now an ungraded newest draft also gets the buttons and counts in the Waiting on you bar.

@@ -1585,7 +1585,7 @@
       b.appendChild(el('span', 'pill2 act', st.k === 'clip' ? 'Clip' : 'Look')); b.appendChild(el('span', 'chev', '\u203a')); b.addEventListener('click', function(){ openReel(bd.reel); }); l.appendChild(b); }); }   // draft reactions {reel: {n: {v, at}}}, each reel's drafts (newest first), the newest draft of each live reel
   try { DREACT = JSON.parse(localStorage.getItem('studio-draft-react') || '{}') || {}; } catch (e) { DREACT = {}; }
   function dSave(){ try { localStorage.setItem('studio-draft-react', JSON.stringify(DREACT)); } catch (e) {} }
-  function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && st.k === 'waiting'; }); }   // graded 8/10 or better and not yet answered
+  function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && (st.k === 'waiting' || st.k === 'grading'); }); }   // graded 8/10 or better and not yet answered
   function dPending(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st.k === 'waiting' || st.k === 'grading'; }); }   // a sent-back draft needs no tap
   function hasDraft(name){ return (DRAFTS[name] || []).length > 0 || DLATEST.some(function(d){ return d.reel === name; }); }
   function setReact(name, v){ REACT[name] = { v: v, at: new Date().toISOString() }; try { localStorage.setItem('studio-stills-react', JSON.stringify(REACT)); } catch (e) {} }
@@ -1936,7 +1936,8 @@
     var rx = (DREACT[name] || {})[d.n];
     // client 11 Dec: the Good / Not yet buttons show ONLY when the owner chat has graded the draft "Waiting on you" (or the client already answered)
     // client 11 Dec evening: "Why do I not see it all in app?": a SENT-BACK draft also shows the buttons, the checklist and the details boxes
-    if (!rx && !(ds && (ds.k === 'waiting' || ds.k === 'sent-back'))) { b.appendChild(el('p', 'mute', ds && ds.k === 'sent-back' ? 'Nothing for you to do: the owner chat sent this draft back. You will be asked when a draft is ready for you.' : ds && ds.k === 'replaced' ? 'A newer draft replaced this one.' : 'Nothing for you to do yet: the owner chat is grading this draft.')); }
+    // client 16 Dec 23:38 IST: "I no longer see Good or Not yet": drafts sat ungraded (sessions cannot reach the app to grade), so the buttons also show while a draft is being graded
+    if (!rx && !(ds && (ds.k === 'waiting' || ds.k === 'sent-back' || ds.k === 'grading'))) { b.appendChild(el('p', 'mute', ds && ds.k === 'sent-back' ? 'Nothing for you to do: the owner chat sent this draft back. You will be asked when a draft is ready for you.' : ds && ds.k === 'replaced' ? 'A newer draft replaced this one.' : 'Nothing for you to do yet: the owner chat is grading this draft.')); }
     else { b.appendChild(el('p', 'mute', 'Small size, real voice and sound. Does it feel right? Your tap goes to the builder and the reviewer.'));
     var box = el('div', 'rreact'); b.appendChild(box);
     if (rx) { var p = el('p', 'rsaid', rx.v === 'good' ? 'You said: Good.' : 'You said: Not yet. The builder reads it first.'), ch2 = el('button', 'jmore', 'Change my answer'); ch2.type = 'button';
@@ -1951,7 +1952,7 @@
       no.addEventListener('click', function(){ ta.hidden = send.hidden = false; no.hidden = true; ta.focus(); });
       send.addEventListener('click', function(){ var t = ta.value.trim(); if (!t) { ta.focus(); return; } post('notyet', 'DRAFT ' + name + ' #' + d.n + ': Not yet: ' + t, send); });
       row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); } }
-    if (rx || (ds && ds.k === 'waiting')) rAsks(b, name);
+    if (rx || (ds && (ds.k === 'waiting' || ds.k === 'grading'))) rAsks(b, name);
     if (list.length > 1) { var ul = el('ul', 'vlist'); list.slice(1).forEach(function(o){ var li = el('li'); li.appendChild(el('span', 'dstat replaced', 'Draft #' + o.n + ' · ' + draftStatus(o, d.n, null).t)); var a = el('a', null, 'Play'); a.href = o.video; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); ul.appendChild(li); }); b.appendChild(ul); } }
   // the draft's CHECKLIST (client, 11 Dec 2026): Good / Not yet, then one card per question, then ONE Send for the reaction and the answers together (one Feedback item, text built by draftCheckText)
   function rChecks(box, name, k, d){ var ans = {}, verdict = '', note = '', send = el('button', 'btn dcsend', 'Send'), msg = el('p', 'rsaid dcmsg'); send.type = 'button';
