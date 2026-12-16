@@ -1,0 +1,9 @@
+{
+ "name": "showreel-c3-lift-buttons",
+ "note": "Fact sources for the Turns Out lift-buttons reel (16 Dec 2026), fetched by the Sources workflow because sessions cannot reach these hosts.",
+ "sources": [
+  {"title": "Icon Usability (Nielsen Norman Group)", "url": "https://www.nngroup.com/articles/icon-usability/", "note": "icons alone are ambiguous; a text label should sit next to the icon"},
+  {"title": "ADA guide, chapter 4: elevators and platform lifts (US Access Board)", "url": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/", "note": "door open and door close buttons, their symbols and tactile labels"},
+  {"title": "Elevator door close and open buttons (Wikipedia, for orientation only)", "url": "https://en.wikipedia.org/wiki/Elevator", "note": "door open / door close buttons and symbols"}
+ ]
+}
