@@ -747,7 +747,7 @@
     </div>
     <details class="prof" id="prof" hidden><summary>Profile</summary></details>
     <h1 id="title">Showreels</h1>
-    <div class="lede" id="lede"><p>Tap a cover to play. Copy the post text, save the video, post it, then tap <b>I posted it</b>.</p><details class="how"><summary>How posting works</summary><p>Up next shows each reel with its time to post (Turns Out 14:00, web 19:00, tech 20:30 IST). Paste its sources as the first comment when it has them. I posted it moves it to the Posted list below; a reminder comes at each time. Save the cover too, then on Instagram: Edit cover → Add from camera roll. Turns Out reels have no date: post them when you choose.</p></details></div>
+    <div class="lede" id="lede"><p>Tap a cover to play. Copy the post text, save the video, post it, then tap <b>I posted it</b>.</p><details class="how"><summary>How posting works</summary><p>Up next shows each reel with its time to post (on each reel). Paste its sources as the first comment when it has them. I posted it moves it to the Posted list below; a reminder comes at each time. Save the cover too, then on Instagram: Edit cover → Add from camera roll.</p></details></div>
     <section class="tsec" id="r-ready"><h2 class="lbl">Ready to post</h2><div id="t-ready"></div></section>
     <div id="list"><p class="empty">Loading…</p></div>
   </section>
@@ -1827,7 +1827,8 @@
   // 6 Dec 2026 (owner: "inconvenient to check stills"): each sheet is a row that opens its reel page, where the sheet sits beside the video with
   // Looks good / Change this. A reel leaves this list once the owner reacted to its newest sheet. It never stops the builder: a reaction is a note, not a gate.
   var ST = [];
-  function stPending(){ return ST.filter(function(x){ var r = reactOf(x.name); return !hasDraft(x.name) && (!r || (x.at && r.at < x.at)); }); }   // a reel with a draft video is reacted to on the video
+  // 16 Dec 2026 (client: clean up what we no longer use): the client reacts on the look board and the draft now, never on a stills sheet; the list stays empty and hidden
+  function stPending(){ return []; }
   function stRender(){ var D = [], L = stPending(),   // drafts moved to "Drafts for you" at the top of Today (11 Dec 2026)
       N = D.length + L.length, box = document.getElementById('stills-list'); box.textContent = '';
     document.getElementById('stills').hidden = !N; document.getElementById('stills-n').textContent = N ? '(' + N + ')' : '';
@@ -1869,19 +1870,8 @@
       im.onload = function(){ b.hidden = false; }; im.onerror = function(){ b.hidden = true; b.textContent = ''; };
       a.appendChild(im); b.appendChild(a); b.appendChild(el('div', 'rreact')); }
     var box = b.querySelector('.rreact'); if (!box) return; box.textContent = '';
-    if (hasDraft(name)) { box.appendChild(el('p', 'rsaid', 'Your reaction goes on the draft video above.')); return; }   // the buttons moved to the draft video (11 Dec 2026)
-    var rx = reactOf(name);
-    if (rx) { var p = el('p', 'rsaid', rx.v === 'good' ? 'You said: looks good.' : 'You asked for a change. The builder reads it first.'), ch2 = el('button', 'jmore', 'Change my answer'); ch2.type = 'button';
-      ch2.addEventListener('click', function(){ delete REACT[name]; rStills(name); }); p.appendChild(ch2); box.appendChild(p); return; }
-    var row = el('div', 'row'), ok2 = el('button', 'btn', 'Looks good'), no = el('button', 'btn g', 'Change this'), ta = document.createElement('textarea'), send = el('button', 'btn', 'Send'), msg = el('p', 'msg');
-    ok2.type = no.type = send.type = 'button'; ta.hidden = send.hidden = true; ta.placeholder = 'What should change? (the builder reads this first)'; ta.setAttribute('aria-label', 'What should change');
-    function post(v, text, btn){ btn.disabled = true;
-      fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ channel: k, text: text }) })
-        .then(function(r){ if (!r.ok) throw 0; setReact(name, v); rStills(name); stRender(); }).catch(function(){ btn.disabled = false; btn.textContent = 'Try again'; }); }
-    ok2.addEventListener('click', function(){ post('good', 'STILLS ' + name + ': Looks good. Keep going.', ok2); });
-    no.addEventListener('click', function(){ ta.hidden = send.hidden = false; no.hidden = true; ta.focus(); });
-    send.addEventListener('click', function(){ var v = ta.value.trim(); if (!v) { ta.focus(); return; } post('change', 'STILLS ' + name + ': Change this: ' + v, send); });
-    row.appendChild(ok2); row.appendChild(no); box.appendChild(row); box.appendChild(ta); box.appendChild(send); box.appendChild(msg); }
+    box.appendChild(el('p', 'rsaid', 'The builder\u2019s plan. You react on the look board and the draft above, not here.')); return;   // 16 Dec 2026: no stills buttons (look boards replaced them)
+  }
   // ---- the look board on a reel's page (client, 16 Dec 2026; design/storyboard-first.md rule 6): 2-4 looks of the same moments, tap one (an optional note), or
   // "None of these" with a note; then the 5 s silent clip in the picked look with Good / Not yet. Each answer is one Feedback item (lookText / clipText); the server
   // reads them back into the board, so the builder and every device see the same answer. Once a draft is made after the board, the board folds away.
