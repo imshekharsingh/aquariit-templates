@@ -69,3 +69,15 @@ FIX (6 items):
 CRITIC: NOT READY (draft #2): 34/50 under 40; LOOK and MOTION under 7.
 HAND-OFF (critic, 16 Dec): draft #2 graded 34/50 NOT READY, 6 fixes booked to Motion designer (5) and Art director (1); sound not heard; nothing committed.
 PREFLIGHT-ALL: PASS 85618dd5 (showreel-79-aspect, 117 s)
+
+## DRAFT REVIEW (critic, round 2, 16 Dec, draft #3: run 49897928753 PASS 85618dd5; judged on the local silent film 540x960 at 4 fps + full-size 2x seeks at 0.3-0.6, 1.5-3.4, 5.2-5.8, 7.8-8.3, 10.9-11.3, 14.9-15.3, 17.1-17.5, 19.2-19.5, 21.5, 23.5 s; CI MP4 not downloadable here)
+CLIENT NOTES: 0 of 0 hold (draft #3; no client reaction yet)
+ROUND-1 FIXES: 2 (#drop strip) LANDED, 4 (button off the #field row) LANDED, 5 (ruler chip outside the card) LANDED, 6a ("Added ✓" centred) LANDED; 1 PARTLY (photo opaque now, but a flat sand band at 0.40 then the whole illustration pops in at ~0.45; CI FLICKER 0.37-0.53 still), 3 PARTLY (code typed by 8.0, but the #field row top ~630 css still sits under the window bottom ~690 css 7.8-11.1 s), 6b PARTLY ("jumps" coral now, still lands ~3.5 s on the rewind, CI FLICKER 3.33-3.40 still)
+DRAFT REVIEW (critic, 16 Dec): GRADE: STORY 8, LOOK 7, MOTION 6, SOUND 7 (NOT HEARD: provisional, silent film), CLARITY 7 = 35/50 (wrong tap 0.45, ruler replay 4.5-7.4, 4 / 3 lands 15.0, same tap "Added ✓" 17.5-19.5 tell the story; faults below; vs its card); PREMIUM 6/7/7 /10; REF PATTERNS: none named on the card; KIT PL ground, grade, word captions on screen; LOCKED: 2 of 4 hold ("several elements in every hold" fails 1.25-3.6; "text 36 px+" fails mid-flip 10.9-11.3)
+FIX (4 items):
+1. 1.25-3.6 s the zoom sheet holds 2.3 s with only a gleam moving (still gap over 1.5 s, one actor), and the key word "jumps" lands ~3.5 s as the sheet leaves: close the sheet by 2.4 s, use 2.4-3.6 for a real-speed shove (button drops ~45 css under the touch dot) so "jumps" lands on the drop in coral, then rewind; removes the dim pulse at 3.33-3.40 -> Motion designer
+2. 10.9-11.3 s the row flip squashes code text to ~0.2 height (".product img {", "aspect-ratio" unreadable for 3+ frames): never scale text under .6 (rows swap by clip or crossfade) -> Motion designer
+3. 7.7-15.0 s the dimmed card behind the window reads grainy, its text eroded (noise over brightness .7): dim by brightness/blur only, no grain on text; window 8.0-11.0 is ~60% empty below one code line: fit the window to its lines (~150 css) and drop the #field row to top >= window bottom + 12 css or fade it -> Art director (card), Motion designer (build)
+4. 0.37-0.53 s photo arrives as a flat sand band then the illustration pops in one frame (CI FLICKER 0.37-0.53, 1.20): reveal the illustration with the band (clip grow over 4-5 frames, no content swap), and smooth the zoom-sheet entrance at 1.20 -> Motion designer
+CRITIC: NOT READY (draft #3): 35/50 under 40; MOTION under 7; LOCKED 2 of 4.
+HAND-OFF (critic, 16 Dec): draft #3 graded 35/50 NOT READY (round 2 of 2), 4 fixes (Motion designer 4, Art director 1 shared); sound not heard; a further round needs the owner chat's go; nothing committed.
