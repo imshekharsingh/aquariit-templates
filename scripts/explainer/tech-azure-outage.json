@@ -103,6 +103,21 @@
     16.0,
     18.5,
     "declared: the board flaps flip to CANCELLED in a quick run and 287 counts up"
+   ],
+   [
+    18.2,
+    19.5,
+    "the 287 counter counts up: its digits step every frame on purpose"
+   ],
+   [
+    3.7,
+    4.8,
+    "declared hand-over: the boarding pass steps back and up while the cloud opens under it (a fast scaled move)"
+   ],
+   [
+    8.4,
+    9.3,
+    "declared: the host-agent gear rises out of the drive and spins up"
    ]
   ]
  },
