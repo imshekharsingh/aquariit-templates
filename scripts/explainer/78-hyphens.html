@@ -2532,13 +2532,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- sound: one cue per on-screen event (HyperFrames recipe), each placed on its beat ----
     A.bug = [.4, 1.2]; KM.bugs(A.bug, { g: .3 });
     var C = function(t, k, g, p){ KM.cue({ t: t, k: k, g: g, p: p || 0 }); };
-    C(A.chip, 'pop', .1, 2); C(A.chipIn, 'swish', .06, 1); C(A.ico + .05, 'pop', .1, 3); C(A.win + .05, 'swell', .08, 0); C(A.type + .1, 'underline', .07, 2);
+    C(A.chip, 'pop', .1, 2); C(A.chipIn, 'swish', .06, 1); C(A.ico + .05, 'pop', .1, 3); C(A.win + .05, 'swell', .08, 0); C(A.type + .1, 'shimmer', .07, 2);
     C(A.lift, 'swish', .07, 2); C(A.tryS + .35, 'thud', .1, -3); C(A.cnt, 'click', .08, -1); C(A.fold, 'rewind', .07, 0); C(A.globe + .05, 'pop', .1, 1);
     C(A.qm, 'blip', .08, -2); [0, 1, 2].forEach(function(i){ C(A.lang0 + i * .25, 'tick', .07, 3 + i); }); C(A.book, 'swish', .06, -1); C(A.book + .25, 'click', .06, 4);
     C(A.wob, 'zap', .06, -2); C(A.morph + .05, 'whoosh', .08, 0); C(A.arc, 'shimmer', .06, 3); C(A.land, 'chime', .12, 4); C(A.unlock, 'click', .07, 5); C(A.open, 'resolve', .08, 2);
     C(A.badge + .3, 'swish', .07, 1); C(A.fwd + .65, 'snap', .08, 2);
     A.FT.forEach(function(t0, r){ if (r < Math.max(A.nA, A.nB)) C(t0 + .14, 'tick', .05, 2 + r); }); A.hys.forEach(function(h, i){ C(A.FT[h.r] + .34, 'spark', .07, 5 + i * 2); });
-    C(A.close, 'pop', .1, 3); C(A.s4 - .05, 'blip', .06, 4); C(A.land + .55, 'tick', .05, 6); C(A.hop2, 'blip', .06, 5); C(A.send, 'whoosh', .09, 2); C(A.take, 'swell', .07, 1); C(A.take + .35, 'underline', .06, 3);
+    C(A.close, 'pop', .1, 3); C(A.s4 - .05, 'blip', .06, 4); C(A.land + .55, 'tick', .05, 6); C(A.hop2, 'blip', .06, 5); C(A.send, 'whoosh', .09, 2); C(A.take, 'swell', .07, 1); C(A.take + .35, 'shimmer', .06, 3);
     ['stack', 'world', 'hook', 'card', 'bag', 'ico', 'win', 'globe', 'book', 'qm', 'tok', 'chip', 'word', 'cnt', 'plane', 'take', 'bks', 'glow', 'floor', 'pool', 'blight', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move in the hero spot has its own cue (scene sound list); idle life sits under the bed'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     // ---- the plan for the gates: what each stretch is, and the fast hero-spot changes (Ref 42 pace) declared as moves ----
