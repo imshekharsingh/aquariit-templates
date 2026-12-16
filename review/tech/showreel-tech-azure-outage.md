@@ -26,6 +26,11 @@ SCRIPT: TIMED 16 Dec 2026 59 words, 24.2 s, 2.4 w/s overall (2.7 w/s while speak
 ## CLIENT
 CURRENT DRAFT: none yet
 
+## DRAFTS (builder, 16 Dec)
+Draft runs 49809301247 (no SCRIPT TIMED line), 49810323515, 49817312745, 49828486853, 49832591211 failed FLICKER only; 49836874116 PASS 51208159 = draft #1 in the app (critic 38/50: STORY 8, LOOK 7, MOTION 8, SOUND 7 unheard, CLARITY 8).
+Client on draft #1 (16 Dec 2026 21:37 IST, project thread): "Render it with any fixes worth addressing and if any minor improvements". Fixes for draft #2: payoff board arrives small (no longer covers the icons), board leaves before the pass lands, gear rises only after 287 has moved up, payoff jolt removed, clock tile 10 px further out. Draft #2 goes to the client for Good before the render.
+
+
 ## LOCKED
 - numbers only from Microsoft / the ministry / Meta's own words (client 16 Dec 18:06).
 - one hero spot, objects arrive and turn into the next; no cuts or fades; lively world around it (client 16 Dec 18:06, 18:24).
@@ -51,4 +56,4 @@ CURRENT DRAFT: none yet
 17. Strobes: PASS: AUTO FLOW: strobes 0
 18. Element sound: PASS: AUTO ELEMENT SOUND
 PREMIUM: animation 8/10 (t 8.6 gear pops out of the drive), cleanliness 8/10 (t 12.8 tiles freeze, one outline each), premium 8/10 (t 18.6 287 lands) (builder, local stills; the critic grades the draft)
-PREFLIGHT-ALL: PASS 51208159 (showreel-tech-azure-outage, 66 s)
+PREFLIGHT-ALL: PASS 88e87392 (showreel-tech-azure-outage, 78 s)
