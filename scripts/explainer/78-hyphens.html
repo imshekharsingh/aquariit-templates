@@ -2568,9 +2568,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.fold == null) return;
     var c = $('card');
     // light on the ground follows the story: warm coral pool, teal once lang lands, sky at the end
-    var mood = t < A.land ? 0 : t < A.close + .4 ? 1 : 2, gl = [[232, 120, 90], [95, 214, 173], [127, 169, 220]][mood], warm = .14 + .035 * Math.sin(t * 2.2);
+    var mood = t < A.land ? 0 : t < A.close + .4 ? 1 : 2, gl = [[232, 120, 90], [95, 214, 173], [127, 169, 220]][mood], warm = .1 + .03 * Math.sin(t * 2.2);
     $('glow').style.background = 'radial-gradient(circle at 50% 46%,rgba(' + gl + ',' + warm.toFixed(3) + ') 0%,rgba(' + gl + ',.08) 30%,rgba(20,24,44,0) 60%)';
-    $('pool').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',' + (.15 + .03 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(' + gl + ',0))';
+    $('pool').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',' + (.11 + .02 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(' + gl + ',0))';
     // 1. the hero card: column narrowing at frame 0 (real CSS justify), steps back behind each tool, comes forward for the fix, steps up for the take-away
     var w = mix(440, 340, io(P(t, -1.6, 1.0))) + 4 * Math.sin(Math.PI * 2 * P(t, 1.2, 2.5));
     var sb = io(P(t, A.back0, A.back0 + .45)) * (1 - io(P(t, A.fwd, A.fwd + .65))), se = io(P(t, A.end0, A.end0 + .6)), s = mix(mix(1, .88, sb), .9, se);
@@ -2580,7 +2580,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     c.style.filter = sb > .001 ? 'brightness(' + mix(1, .84, sb).toFixed(3) + ') saturate(' + mix(1, .65, sb).toFixed(3) + ') blur(' + (1.6 * sb).toFixed(2) + 'px)' : '';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0'; $('sunc').setAttribute('r', (60 + 5 * Math.sin(t * 2)).toFixed(1));
     var cb = c.getBoundingClientRect(); $('floor').style.top = (cb.bottom - 16).toFixed(1) + 'px'; $('floor').style.left = (cb.left + cb.width / 2 - 200).toFixed(1) + 'px';
-    $('floor').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',.3),rgba(' + gl + ',0))';
+    $('floor').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',.22),rgba(' + gl + ',0))';
     // the paragraph: A until the flip, then row bands (A row folds shut, B row opens in the same band)
     var flipping = t >= A.flip0 - .02; $('paraA').style.visibility = flipping ? 'hidden' : 'visible'; $('bandsA').style.display = $('bandsB').style.display = flipping ? 'block' : 'none';
     if (flipping) for (var r = 0; r < NB; r++){ var t0 = A.FT[r], tA = A.flip0 - .02, ka = P(t, tA, tA + .14), kb = P(t, t0 + .14, t0 + .34), eb = 1 - Math.pow(1 - kb, 3) + .06 * Math.sin(Math.PI * kb) * (1 - kb);
