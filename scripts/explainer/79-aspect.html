@@ -2548,7 +2548,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .79, keys: [key('shoved', 1, A.ghost, ALERT), key('late', 1, A.drop, ALERT), key('tall', 1, A.tall, ALERT), key('three', 1, A.land), key('moves', 1, A.tap2), key('send', 1, A.send)] });
+    PL.captions(st, cw, { y: .79, keys: [key('jumps', 1, A.snap, ALERT), key('shoved', 1, A.ghost, ALERT), key('late', 1, A.drop, ALERT), key('tall', 1, A.tall, ALERT), key('three', 1, A.land), key('moves', 1, A.tap2), key('send', 1, A.send)] });
     // ---- sound: one cue per story beat, at most 4 a second ----
     KM.bugs([.25, .9], { g: .3 });
     var C = function(t, k, g, p){ KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -2606,7 +2606,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('info').style.visibility = t > A.rl0 && t < A.rl0 + .42 ? 'hidden' : 'visible';
     $('slot').style.height = h.toFixed(1) + 'px'; $('info').style.top = (78 + h).toFixed(1) + 'px'; $('btn').style.top = (162 + h).toFixed(1) + 'px';
     $('skel').style.opacity = (h < 6 && !reserved ? 1 : 0); $('skel').style.background = t > A.fold && t < A.rl0 ? 'rgba(240,138,110,' + (.7 + .3 * Math.sin(t * 8)).toFixed(3) + ')' : '#c49a68';
-    var ph = reserved ? (t < A.drop2 ? 0 : P(t, A.drop2, A.drop2 + .3)) : (t < A.rew ? .2 + .8 * io(P(t, A.snap + .05, A.snap + .45)) : 1); $('slot').style.opacity = ph.toFixed(3);
+    var ph = reserved ? (t < A.drop2 ? 0 : P(t, A.drop2, A.drop2 + .3)) : 1; $('slot').style.opacity = ph > 0 ? 1 : 0; $('slot').style.clipPath = ph < 1 ? 'inset(0 0 ' + ((1 - io(ph)) * 100).toFixed(1) + '% 0)' : '';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     [].forEach.call(document.querySelectorAll('.sunc'), function(n){ n.setAttribute('r', (58 + 5 * Math.sin(t * 2)).toFixed(1)); });
     [].forEach.call(document.querySelectorAll('.ls'), function(n){ n.setAttribute('x', (-60 + ((t * 90) % 300)).toFixed(1)); });
@@ -2639,14 +2639,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var cx0 = 150, cy0 = cb.top - 70; cd.style.opacity = (appear(cu) * (1 - co)).toFixed(3); cd.style.visibility = cu > 0 && co < 1 ? 'visible' : 'hidden';
     cd.style.transform = 'translate(' + (cx0 - 42).toFixed(1) + 'px,' + (mix(K(180, 66).y - 20, cy0, back(cu)) - 42 + 4 * Math.sin(t * 3)).toFixed(1) + 'px) scale(' + (mix(.3, 1, out(cu)) * (1 - .4 * co) + .12 * pop(t, (k2 > 0 ? A.drop2 : A.drop) - .05)).toFixed(3) + ')';
     var dp = $('drop'), kd1 = P(t, A.drop, A.grow0), kd2 = P(t, A.drop2, A.drop2 + .3), kd = t < A.th2 ? kd1 : kd2, dt = K(12, 66);
-    dp.style.visibility = kd > 0 && kd < 1 ? 'visible' : 'hidden'; var de = io(kd);
+    dp.style.visibility = kd > 0 && kd < 1 && t < A.th2 ? 'visible' : 'hidden'; var de = io(kd);
     dp.style.transform = 'translate(' + mix(cx0 - 336 * .14, dt.x, de).toFixed(1) + 'px,' + mix(cy0, dt.y, de).toFixed(1) + 'px) scale(' + (mix(.28, s, de)).toFixed(3) + ',' + (mix(.28, s * .12, de)).toFixed(3) + ')';
     dp.style.opacity = (appear(kd) * (1 - P(kd, .85, 1))).toFixed(3);
     var showR = t > A.grow0 && t < A.fold + .3, ru = $('ruler'), rn = $('rnum'), ra = K(360, 66), rb = K(360, 66 + h), guess = t > A.tall - .3 && t < A.css + .1;
     var gh = guess ? Math.min(100, 12 + guessH(t)) : rb.y - ra.y; ru.style.visibility = (showR && h > 2) || guess ? 'visible' : 'hidden'; ru.style.left = (ra.x + 4).toFixed(1) + 'px'; ru.style.top = ra.y.toFixed(1) + 'px'; ru.style.height = Math.max(6, gh).toFixed(1) + 'px';
     var rnk = P(t, A.grow0 + .1, A.grow0 + .35), mvk = P(t, A.mv, A.mv + .3);
     rn.style.visibility = showR && rnk > 0 ? 'visible' : 'hidden'; rn.style.opacity = (appear(rnk) * (1 - P(t, A.fold, A.fold + .25))).toFixed(3); rn.textContent = Math.round(h) + ' px';
-    rn.style.transform = 'translate(' + (ra.x - 118).toFixed(1) + 'px,' + Math.max(ra.y + 6, rb.y - 56).toFixed(1) + 'px) scale(' + mix(.6, 1, back(rnk)).toFixed(3) + ')';
+    rn.style.transform = 'translate(' + (cb.left + 4).toFixed(1) + 'px,' + (cb.top - 58).toFixed(1) + 'px) scale(' + mix(.6, 1, back(rnk)).toFixed(3) + ')';
     var mv = $('moved'); mv.style.visibility = mvk > 0 ? 'visible' : 'hidden'; mv.style.opacity = appear(mvk).toFixed(3);
     var mvp = K(24, 66 + SH - 60); mv.style.transform = 'translate(' + mvp.x.toFixed(1) + 'px,' + mvp.y.toFixed(1) + 'px) scale(' + (mix(.6, 1, back(mvk)) * s / (s || 1) + .12 * pop(t, A.tap2 + .1)).toFixed(3) + ')';
     var gk = P(t, A.ghost - .2, A.ghost + .1), go = P(t, A.fold, A.fold + .2); $('ghost').style.opacity = (gk * (1 - go) * (h > 30 ? 1 : 0)).toFixed(3); $('ghost').style.visibility = gk > 0 && go < 1 && h > 30 ? 'visible' : 'hidden';
@@ -2684,6 +2684,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     bd.style.left = '256px'; bd.style.top = '76px'; bd.style.transform = 'scale(' + (mix(.4, 1, back(bk)) + .15 * pop(t, A.drop2 + .2)).toFixed(3) + ')';
     // 7. the tap that lands: button presses, label rolls to Added, the cart badge pops 1
     var kp = P(t, A.tap2, A.tap2 + .25), press = t > A.tap2 - .03 && t < A.tap2 + .18 ? 1 : 0; $('btn').style.transform = 'scale(' + (1 - .04 * press).toFixed(3) + ')';
+    $('lb1').style.visibility = kp >= 1 ? 'hidden' : 'visible'; $('lb2').style.visibility = kp > 0 ? 'visible' : 'hidden';
     $('lb1').style.transform = 'translateY(' + (-64 * io(kp)).toFixed(1) + 'px)'; $('lb2').style.transform = 'translateY(' + (64 - 64 * io(kp)).toFixed(1) + 'px)';
     $('btn').style.background = kp > .5 ? 'linear-gradient(180deg,#3d9c80,#2a7560)' : 'linear-gradient(180deg,#5458b0,#3b3e86)';
     var cbk = P(t, A.tap2 + .2, A.tap2 + .45); $('cbad').style.opacity = appear(cbk).toFixed(3); $('cbad').style.transform = 'scale(' + (mix(.2, 1, back(cbk)) + .1 * Math.sin(t * 3) * (cbk >= 1 ? 1 : 0)).toFixed(3) + ')';
@@ -2803,7 +2804,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
    const L=k=>mix(mix(mix(f0[k],f1[k],w1),f2[k],w2),f3[k],w3);
    const x=L('x'),y=L('y'),s=L('s'),o=L('o'), phv=L('ph'), frv=L('fr');
    p.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${((1-w3)*(p.d-.5)*10*w1*(1-w2)).toFixed(2)}deg)`;
-   p.e.style.opacity=o.toFixed(3); p.e.style.visibility=o<.03?'hidden':'visible'; p.e.style.zIndex=(i<6&&w2>.5&&w3<.5)?13:0; p.e.style.filter=s<.7?`blur(${((.7-s)*5).toFixed(2)}px)`:'';
+   p.e.style.opacity=o.toFixed(3); p.e.style.visibility=o<.03?'hidden':'visible'; p.e.style.filter=s<.7?`blur(${((.7-s)*5).toFixed(2)}px)`:'';
    const inF2=w2*(1-w3); p.ph.style.transform=`scaleY(${mix(1,phv,inF2).toFixed(3)})`; p.ph.style.opacity=mix(1,phv,w3).toFixed(3);
    p.fr.style.opacity=(w3*frv*(g?1:0)).toFixed(3);
   });
