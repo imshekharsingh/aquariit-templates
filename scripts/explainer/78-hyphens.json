@@ -2,7 +2,7 @@
  "name": "showreel-78-hyphens",
  "seek": "scripts/explainer/78-hyphens.html",
  "style": "A calm told story: a justified blog blurb full of gaps on a phone; hyphens: auto sits there and nothing splits; the turn is the missing language; lang lands in the html tag and the same blurb reflows, long words split with a hyphen and the gaps close.",
- "dur": 24.2,
+ "dur": 22,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,17 +11,17 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Your justified text is full of gaps on a phone. You even set hyphens to auto, and still nothing splits. Here's the catch: the browser doesn't know your language. Add lang to your html tag. Now long words split, and the gaps close up. Send this to whoever builds your blog.",
+  "text": "On a phone, your justified text is full of gaps. You set hyphens to auto, and still, nothing splits. Here's the catch: the browser doesn't know your language. Add a lang attribute to your html tag. Now, long words split, and the gaps close up. Send this to whoever builds your blog.",
   "voice": "af_heart",
-  "speed": 0.85,
+  "speed": 1,
   "gap": 1,
   "at": [
    0.2,
-   4.2,
-   8.8,
-   12.9,
-   16.5,
-   20.5
+   3.74,
+   7.5,
+   10.94,
+   14.59,
+   18.13
   ]
  },
  "qa": {
@@ -107,57 +107,57 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 24.2,
+  "dur": 22,
   "beats": [
    [
     0,
-    8.75,
+    7.449999999999999,
     "justified text with giant gaps, no word splits"
    ],
    [
-    8.75,
-    16.400000000000002,
+    7.449999999999999,
+    14.49,
     "one lang attribute"
    ],
    [
-    16.400000000000002,
-    24.2,
+    14.49,
+    22,
     "the same blurb, split and even"
    ]
   ],
   "steps": [
    [
     0,
-    4
+    3.5400000000000005
    ],
    [
-    4,
-    8.6
+    3.5400000000000005,
+    7.299999999999999
    ],
    [
-    8.6,
-    16.9296
+    7.299999999999999,
+    15.15916
    ],
    [
-    16.9296,
-    24.2,
+    15.15916,
+    22,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.75,
-    3.55,
+    2.29,
+    3.09,
     "the full-screen page steps back into its card"
    ],
    [
-    9.3,
-    13.177399999999999,
+    7.999999999999999,
+    11.299719999999999,
     "lang arrives and lands"
    ],
    [
-    16.9496,
-    18.849600000000002,
+    15.17916,
+    17.07916,
     "the blurb reflows line by line"
    ]
   ]

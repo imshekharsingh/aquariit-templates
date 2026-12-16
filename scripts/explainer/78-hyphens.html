@@ -74,7 +74,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 <body>
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px">
-  <div id="hook" class="a" data-hook><span class="ln"><span>Your</span> <span>justified</span> <span>text</span> <span>is</span></span><span class="ln"><span class="bad">full</span> <span class="bad">of</span> <span class="bad">gaps</span> <span>on</span> <span>a</span> <span>phone.</span></span></div>
+  <div id="hook" class="a" data-hook><span class="ln"><span>On</span> <span>a</span> <span>phone,</span> <span>your</span> <span>justified</span></span><span class="ln"><span>text</span> <span>is</span> <span class="bad">full</span> <span class="bad">of</span> <span class="bad">gaps.</span></span></div>
   </div>
   <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div>
@@ -2405,7 +2405,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Your justified text is full of gaps on a phone. You even set hyphens to auto, and still nothing splits. Here's the catch: the browser doesn't know your language. Add lang to your html tag. Now long words split, and the gaps close up. Send this to whoever builds your blog.", DUR = 24.2, HOOK_N = 10;
+  var TEXT = "On a phone, your justified text is full of gaps. You set hyphens to auto, and still, nothing splits. Here's the catch: the browser doesn't know your language. Add a lang attribute to your html tag. Now, long words split, and the gaps close up. Send this to whoever builds your blog.", DUR = 22.0, HOOK_N = 10;
   var ALERT = '#f49674', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#9fb0c8', DARK = '#0d1a2e', TEAL = '#08694f', CORAL = '#d98a6e';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   // ===== THE BLURB: one set of word pieces, two layouts (pure functions of t) =====
@@ -2469,7 +2469,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // lang's landing place = the slot in the html tag (measured, so the font decides it)
     var tok2 = $('tok2') || (function(){ var n = tok.cloneNode(true); n.id = 'tok2'; code.appendChild(n); return n; })(), cs = $('cslot').getBoundingClientRect(), cr = code.getBoundingClientRect();
     tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
-    PL.type(hook, 'display', { size: 74 }); hook.style.lineHeight = '38px';   /* hook check 16 Dec: as big as the zoomed body text, two lines */
+    PL.type(hook, 'display', { size: 68 }); hook.style.lineHeight = '36px';   /* hook check 16 Dec: as big as the zoomed body text, two lines */
     [['h1', 46], ['h1b', 46], ['sb', 40], ['sbb', 40], ['tgl', 44], ['tgl2', 44], ['tgs', 40], ['tgs2', 40], ['rm', 44], ['ctag', 36], ['bmt', 56], ['cnt', 64], ['cnt2', 64], ['mt1', 36], ['mt2', 36]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
     ['c1', 'c3', 'c4', 'c5', 'c6', 'c7'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c7').style.color = '#1f3a60'; PL.type(tok, 'code', { size: 36 }); PL.type(tok2, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 40 });
     [$('tgl'), $('tgl2'), hook].forEach(function(e){ e.style.color = INK; }); [$('h1'), $('h1b'), $('bmt')].forEach(function(e){ e.style.color = DARK; }); [$('sb'), $('sbb'), $('mt1'), $('mt2')].forEach(function(e){ e.style.color = '#2f4f7a'; }); $('tgs').style.color = SUB; [].forEach.call($('bcol').children, function(l){ l.style.color = DARK; }); $('tgs2').style.color = '#9de9cd';
