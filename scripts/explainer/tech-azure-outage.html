@@ -29,6 +29,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e1a;font-famil
 .bh i{font-style:normal;color:#8e9cb8;font-weight:600;font-size:19px;margin-left:10px}
 .nt .bh,.nt .row span.c,.nt .row span.tm,.nt .t1,.nt .t2,.nt #pst,.nt .stub b{visibility:hidden}
 .ni .bh i{visibility:hidden}
+#board .bh,#board .row span.c,#board .row span.tm,#pass .t1,#pass .t2,#pass #pst,#pass .stub b{opacity:var(--to,1)}
+#board .bh i{opacity:var(--ti,1)}
 .row{position:absolute;left:18px;width:384px;height:38px;border-radius:10px;background:rgba(255,255,255,.04);font-family:'DM Mono',monospace;font-size:24px;line-height:38px;color:#c9d6ee}
 .row .c{position:absolute;left:16px}.row .tm{position:absolute;left:150px;color:#8e9cb8}
 .row .s{position:absolute;right:8px;height:30px;top:4px;line-height:30px;padding:0 7px;border-radius:8px;font-size:24px;text-align:center}
@@ -2443,7 +2445,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var bk = function(q){ var c = 1.6; return q <= 0 ? 0 : q >= 1 ? 1 : 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2); };
   var mix = function(a, b, k){ return a + (b - a) * k; };
   function jolt(t, t0){ var k = t - t0; return k < 0 || k > .7 ? 0 : Math.sin(k * 18) * Math.exp(-k * 6) * 1.6; }
-  var TEXT = "Monday broke Instagram and IndiGo. IndiGo's check-in runs on Microsoft's Azure cloud, on shared storage servers. Deep inside, the small program that keeps those servers running stopped. With storage gone, the servers and databases built on it froze. Check-in fell back to backup, and two hundred eighty seven flights were cancelled. One hidden layer failed, and a whole airline stopped.";
+  var TEXT = "Monday broke Instagram and IndiGo. IndiGo's check-in runs on Microsoft's Azure cloud, on shared storage servers. Deep inside, the small program that keeps those servers running stopped. With storage gone, the servers and databases built on it froze. Check-in moved to backup, and two hundred eighty seven flights were cancelled. One hidden layer failed, and a whole airline stopped.";
   var DUR = 25, END_N = 9, END_HOLD = 1.6, COR = '#f49674', OK = '#7fe0b0', INK = '#eef1f6';
   var st = $('st'), V, T = {}, W5 = [], EV = [], words = null, ready = false;
   // board rows: cities and times only (no real flight numbers: the numbers on screen are the ministry's, nothing invented)
@@ -2512,19 +2514,19 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- 1: the departures board, already flipping at frame 0 ----
     var bOut = io(P(t, T.pass, T.pass + .5)), bIn = io(P(t, T.board, T.board + .55)), bEnd = io(P(t, T.end, T.end + .6)), bUp = io(P(t, T.n287 - .3, T.n287 + .3));
     var bs = t < T.board ? mix(1, .62, bOut) : mix(.62, 1, bIn) * (1 - .22 * bUp) * (1 - .15 * bEnd), by = t < T.board ? mix(0, -120, bOut) : mix(-120, 0, bIn) + mix(0, -110, bUp) + mix(0, -40, bEnd), bo = t < T.board ? 1 - P(t, T.pass, T.pass + .45) : 1 - P(t, T.end, T.end + .5);
-    $('board').classList.toggle('nt', (t >= T.pass && t < T.board) || bs < .76); $('board').classList.toggle('ni', bs < .97); show($('board'), bo, 270, 380 + by + 3 * Math.sin(t * 1.3), bs * (1 + .04 * (1 - io(P(t, 0, T.pass))) + .02 * jolt(t, T.n287 + .9)), .6 * Math.sin(t * .9) + 1.2 * jolt(t, T.n287 + .9));
+    var bto = Math.max(0, Math.min(1, (bs - .78) / .14)), bti = Math.max(0, Math.min(1, (bs - .97) / .03)); $('board').style.setProperty('--to', bto.toFixed(3)); $('board').style.setProperty('--ti', bti.toFixed(3)); $('board').classList.toggle('nt', bto <= .001); $('board').classList.toggle('ni', bti <= .001); show($('board'), bo, 270, 380 + by + 3 * Math.sin(t * 1.3), bs * (1 + .04 * (1 - io(P(t, 0, T.pass))) + .02 * jolt(t, T.n287 + .9)), .6 * Math.sin(t * .9) + 1.2 * jolt(t, T.n287 + .9));
     var nC = t < T.board ? Math.min(3, 1 + Math.floor((t + .3) / .55)) : Math.min(4, 3 + Math.floor((t - T.board) / .18) + 1);
-    RS.forEach(function(s, k){ var c = k < nC, fl = t < T.board ? (.55 * (k - 1) - .3) : T.board + .18 * (k - 3), q = P(t, fl, fl + .16); var txt = $('board').classList.contains('nt') ? '' : c ? 'CANCELLED' : 'ON TIME'; if (s.textContent !== txt) s.textContent = txt; s.style.color = c ? COR : '#8e9cb8'; s.style.background = c ? '#2a130c' : 'rgba(255,255,255,.04)'; s.style.transform = 'scaleY(' + (c && q < 1 ? Math.max(.05, Math.abs(1 - 2 * q)) : 1) + ')'; });
+    RS.forEach(function(s, k){ var f0 = .55 * (k - 1) - .3, f1 = T.board, pay = t >= T.board - .01, fl = k < 3 && !pay ? f0 : f1, fq = (k < 3 && !pay) || (k === 3 && pay), c = k < 3 ? (pay || t >= f0 + .08) : (k === 3 && t >= f1 + .08), q = fq ? P(t, fl, fl + .16) : 1; var txt = $('board').classList.contains('nt') ? '' : c ? 'CANCELLED' : 'ON TIME'; if (s.textContent !== txt) s.textContent = txt; s.style.color = c ? COR : '#8e9cb8'; s.style.background = c ? '#2a130c' : 'rgba(255,255,255,.04)'; s.style.transform = 'scaleY(' + (q > 0 && q < 1 ? Math.max(.05, Math.abs(1 - 2 * q)) : 1) + ')'; });
     // the feed phone (generic, no logo) and Meta's own words, overlapping at frame 0; they leave as the pass rises
     var fo = io(P(t, T.pass - .25, T.pass + .3)); show($('feed'), 1 - P(t, T.pass + .2, T.pass + .3), 260 * fo, -6 * Math.sin(t * 1.6), 1 + .06 * jolt(t, .45), -6 + 4 * fo);
     $('spin').style.transform = 'rotate(' + (t * 400) + 'deg)';
     var mq = bk(P(t, .7, 1.05)); show($('metachip'), Math.min(1, P(t, .7, .8)) * (1 - fo), -300 * fo, 8 * (1 - Math.min(1, mq)), .7 + .3 * Math.min(1, mq));
     var ho = io(P(t, T.pass - .1, T.pass + .45)); show($('hook'), 1 - P(t, T.pass + .35, T.pass + .45), 0, -300 * ho, 1);
     // ---- 2: the boarding pass rises out of the board into the hero spot ----
-    var pIn = bk(P(t, T.pass, T.pass + .5)), pOut = io(P(t, T.cloud, T.cloud + .5)), pBack = bk(P(t, T.back, T.back + .5)), pEnd = io(P(t, T.board, T.board + .5)), px = 270, py, ps, po;
+    var pIn = bk(P(t, T.pass, T.pass + .5)), pOut = io(P(t, T.cloud, T.cloud + .8)), pBack = bk(P(t, T.back, T.back + .5)), pEnd = io(P(t, T.board, T.board + .5)), px = 270, py, ps, po;
     if (t < T.back){ py = mix(340, 380, Math.min(1, pIn)) + mix(0, -210, pOut); ps = mix(.3, 1, Math.min(1.05, pIn)) * mix(1, .42, pOut); po = P(t, T.pass, T.pass + .1) * (1 - P(t, T.rack + .3, T.rack + .6)); }
     else { py = mix(170, 380, Math.min(1, pBack)) + mix(0, -200, pEnd); px = mix(270, 420, pEnd); ps = mix(.42, 1, Math.min(1.05, pBack)) * mix(1, .36, pEnd); po = P(t, T.back, T.back + .1) * (1 - P(t, T.n287 - .2, T.n287 + .1)); }
-    $('pass').classList.toggle('nt', ps < .92 || (t >= T.cloud && t < T.back)); show($('pass'), po, px, py + 2 * Math.sin(t * 2.4), ps, 0);
+    var pto = Math.max(0, Math.min(1, (ps - .86) / .12)) * (t < T.back ? 1 - P(t, T.cloud - .2, T.cloud) : 1); $('pass').style.setProperty('--to', pto.toFixed(3)); $('pass').classList.toggle('nt', pto <= .001); show($('pass'), po, px, py + 2 * Math.sin(t * 2.4), ps, 0);
     $('pspin').style.transform = 'rotate(' + (t * 420) + 'deg)'; var bkp = t >= T.paper, pt = bkp ? 'backup check-in' : 'checking in…'; if ($('pst').textContent !== pt) $('pst').textContent = pt; $('pst').style.color = bkp ? '#8a2f55' : '#3c4266'; $('pspin').style.visibility = bkp ? 'hidden' : 'visible'; $('pst').style.left = bkp ? '106px' : '142px';
     var pq = bk(P(t, T.paper, T.paper + .45)); $('paper').style.transform = 'translateY(' + (-50 * (1 - Math.min(1, pq))) + 'px) scaleY(' + Math.max(.01, Math.min(1.05, pq)) + ')'; $('paper').style.visibility = t >= T.paper ? 'visible' : 'hidden';
     // ---- 3: the Azure cloud pops out of the pass, then opens into the rack ----
@@ -2534,17 +2536,17 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- 4: the storage rack grows out of the opening cloud; light runs along its bays while it works ----
     var rIn = bk(P(t, T.rack + .05, T.rack + .55)), rBack = io(P(t, T.back, T.back + .5)), dK = io(P(t, T.drive, T.drive + .5)), ro = P(t, T.rack + .05, T.rack + .15) * (1 - P(t, T.back + .2, T.back + .5));
     show($('rack'), ro, 270, 380 - 40 * dK - rBack * 80, mix(.3, 1, Math.min(1.05, rIn)) * mix(1, .82, dK) * (1 - .5 * rBack) * (1 + .03 * jolt(t, T.stop)), 0);
-    LEDS.forEach(function(l, k){ var dead = t >= T.ice0 + (k % 3) * .06 + Math.floor(k / 3) * .22, on = Math.sin(t * (9 + k % 5) + k * 1.9) > -.1; l.style.background = dead ? COR : on ? OK : '#2a3152'; l.style.boxShadow = dead || on ? '0 0 8px ' + (dead ? COR : OK) : 'none'; });
-    STRK.forEach(function(s, k){ var run = t < T.stop; var x = ((t * (180 + 30 * k) + k * 90) % 300) - 20; s.style.left = (run ? x : 30 + k * 31) + 'px'; s.style.opacity = run ? 1 : 0; });
+    LEDS.forEach(function(l, k){ var dead = t >= T.ice0 + (k % 3) * .06 + Math.floor(k / 3) * .22, on = Math.max(0, Math.min(1, .5 + 1.6 * Math.sin(t * (4 + k % 4) + k * 1.9))); l.style.background = dead ? COR : OK; l.style.opacity = dead ? 1 : (.25 + .75 * on).toFixed(3); l.style.boxShadow = '0 0 8px ' + (dead ? COR : OK); });
+    STRK.forEach(function(s, k){ var run = t < T.stop; var x = ((t * (180 + 30 * k) + k * 90) % 300) - 20; s.style.left = (run ? x : 30 + k * 31) + 'px'; s.style.opacity = run ? Math.max(0, Math.min(1, (x + 20) / 50, (280 - x) / 50)).toFixed(3) : 0; });
     $('frost').style.opacity = (P(t, T.ice0, T.froze) * .9).toFixed(3);
     // ---- 5: one drive slides out toward us; the host agent (a gear) pops out of it ----
     var dIn = bk(P(t, T.drive, T.drive + .5)), dBack = io(P(t, T.back, T.back + .4)), dov = P(t, T.drive, T.drive + .1) * (1 - P(t, T.back + .1, T.back + .4));
     show($('drive'), dov, 270, mix(400, 520, Math.min(1, dIn)), mix(.5, 1, Math.min(1.05, dIn)) * (1 - .4 * dBack), 0);
     $('dled').style.background = t >= T.stop ? COR : (Math.sin(t * 14) > 0 ? OK : '#3a4266');
-    var gIn = bk(P(t, T.gear, T.gear + .45)), gEnd = io(P(t, T.end, T.end + .6)), shake = t >= T.stut && t < T.stop ? 3 * Math.sin(t * 60) : 0;
+    var gIn = bk(P(t, T.gear, T.gear + .6)), gEnd = io(P(t, T.end, T.end + .6)), shake = t >= T.stut && t < T.stop ? 3 * Math.sin(t * 60) : 0;
     var rot = (t < T.stut ? t * 220 : t < T.stop ? T.stut * 220 + (t - T.stut) * 60 : T.stut * 220 + (T.stop - T.stut) * 60) + (t > T.end + .6 ? 7 * Math.sin((t - T.end - .6) * 5.2) * Math.min(1, (t - T.end - .6) * 2) : 0);
-    var go = Math.min(1, P(t, T.gear, T.gear + .1) * (1 - P(t, T.back, T.back + .3)) + P(t, T.end, T.end + .2));
-    var gy = t < T.end ? mix(520, 330, Math.min(1, gIn)) : mix(330, 470, gEnd), gs = t < T.end ? mix(.3, 1, Math.min(1.08, gIn)) * (1 + .12 * jolt(t, T.stop)) : mix(.4, .8, gEnd);
+    var go = Math.min(1, P(t, T.gear, T.gear + .25) * (1 - P(t, T.back, T.back + .3)) + P(t, T.end, T.end + .2));
+    var gy = t < T.end ? mix(520, 330, io(P(t, T.gear, T.gear + .6))) : mix(330, 470, gEnd), gs = t < T.end ? mix(.3, 1, Math.min(1.08, gIn)) * (1 + .12 * jolt(t, T.stop)) : mix(.4, .8, gEnd);
     show($('gear'), go, 270 + shake, gy, gs, 0); $('gg').setAttribute('transform', 'rotate(' + rot.toFixed(1) + ')'); $('gg').setAttribute('fill', t >= T.stop ? COR : '#ffd27a');
     $('gdisc').style.background = t >= T.stop ? 'radial-gradient(circle,rgba(244,150,116,.35),rgba(244,150,116,0) 70%)' : 'radial-gradient(circle,rgba(255,210,122,.35),rgba(255,210,122,0) 70%)';
     var ck = P(t, T.stop, T.stop + .25), cp = $('crack').querySelector('path'); $('crack').style.opacity = ck; cp.setAttribute('stroke-dasharray', '140'); cp.setAttribute('stroke-dashoffset', (140 * (1 - ck)).toFixed(1));
