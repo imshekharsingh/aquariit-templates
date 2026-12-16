@@ -51,4 +51,4 @@ CURRENT DRAFT: none yet
 17. Strobes: PASS: AUTO FLOW: strobes 0
 18. Element sound: PASS: AUTO ELEMENT SOUND
 PREMIUM: animation 8/10 (t 8.6 gear pops out of the drive), cleanliness 8/10 (t 12.8 tiles freeze, one outline each), premium 8/10 (t 18.6 287 lands) (builder, local stills; the critic grades the draft)
-PREFLIGHT-ALL: PASS d4045ffd (showreel-tech-azure-outage, 66 s)
+PREFLIGHT-ALL: PASS 7aed5b16 (showreel-tech-azure-outage, 68 s)
