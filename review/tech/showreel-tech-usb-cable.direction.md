@@ -20,3 +20,5 @@ Kit SC: deal (via PB deal: phone and panel before frame 0, look-alike cable on "
 Kit PB: deal @-0.9 (phone), deal @-0.8 (panel), become @line2+0.05 (cable), become @line3-0.05 (port), deal @line4-0.1 (Use), travel (gigabits), become (done), into @line5-0.55 (Same); world: chip, dot, win, file; 5 x 7, scale 1.2, speed .8-1.5, quiet [.10, .25] [.72, .82]; draw: true
 Kit cast: style glide (rotation pick was bouncy; a calm told story, 16 Dec research, so glide). Holds: crawl = time-left glow + bar scan + pop relay; cable = plug glow + amber lane pop/scan + number nudge; port = 20x pop + phone glow + lane scan; race = speed chip pop + phone glow; save card = chips glow in turn.
 STILLS CHECK: APPROVED (builder, 16 Dec): local sheets match lines 1-9 (0-19.6 s).
+
+## v2 (16 Dec afternoon): scene rebuilt from the storyboard (board v2). Targets that changed: one camera journey into the cable (2 dives, 2 pull-backs, 1 loupe), voice speed 0.88, 24.9 s, captions y .79, hero box tracked by data-subject.

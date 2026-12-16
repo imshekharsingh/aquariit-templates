@@ -6,94 +6,114 @@
 <title>iPhone copying slow? Blame the cable.</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* @techin20sec (16 Dec 2026, Wed post, built in the "Wed 16 tech reel" project thread): "iPhone copying slow? Blame the cable."
-   Lane 2 (same look, different thing). Ref 29 L2 look: one graphite set, one lit product (an iPhone lying on its side, our own drawing), a cool blue
-   key (tap-pay was amber 35 deg), amber for the slow cable, mint for the fast one. Built on the newest kit (beats, living world, draw-in, kit sound,
-   score) with motion style GLIDE (a calm told story, 16 Dec research).
-   The story, one continuous camera: frame 0 is mid-fault (videos copying, the bar crawling, 18 min left); the camera glides down the cable to its
-   plug and the top panel becomes an x-ray of the box cable (1 of 5 lanes lit, 480 Mb/s); it glides back to the phone's port (5 lanes, 10 Gb/s, 20x);
-   a look-alike cable with a 10 Gb/s tag slides in, the old plug pulls away down, the new one travels into the port, the copy races to Done; the set
-   makes room for the save card: two plugs, same look, different speed. Every frame is a pure function of t. */
+/* @techin20sec (16 Dec 2026, Wed): "iPhone copying slow? Blame the cable." Scene v2, built new from the storyboard
+   (review/tech/showreel-tech-usb-cable.storyboard.md, board v2). One world, one camera that travels INTO the cable:
+   frame 0 is mid-fault (an iPhone on its side copying 214 videos, the bar crawling, 18 min left, data dots crawling down the cord);
+   the camera dives into the cord, the jacket parts and we are inside the box cable: power wires and ONE amber USB 2 pair, video tiles
+   crawling single file, no SuperSpeed pairs; the jacket closes, the camera backs out to the phone's port and a loupe opens on the
+   port face: its D+/D- pins are lit amber, its four SuperSpeed pins light mint (about 20x); a look-alike cable comes in along the desk,
+   the old one slides out and rests, the new plug seats; the camera dives again: SuperSpeed pairs, tiles streaming about 20x faster;
+   it backs all the way out to the phone (Done) and the two cables side by side. Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:#090b0e}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
 #hero{left:250px;top:500px;width:40px;height:40px}
-#hook{left:40px;top:132px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#eef1f6}
-#hook .ln{display:block;white-space:nowrap}
-#hook .ln > span{display:inline-block;transform-origin:0 80%}
-#hook .bad{color:#f0a65a}
-.card{border-radius:26px}
-#panel,#panel2{left:60px;top:240px;width:420px;height:186px}
-#pt,#pt2{left:24px;top:18px;color:#eef1f6;font-weight:800;font-size:22px;white-space:nowrap}
-#ps,#ps2{left:24px;top:52px;color:#9aa6b6;font-size:19px;white-space:nowrap}
-.track{position:absolute;left:24px;top:94px;width:372px;height:18px;border-radius:9px;background:#0b0e12;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
-.fill{position:absolute;left:0;top:0;height:18px;width:372px;border-radius:9px;transform-origin:0 50%}
-#pl,#pl2{left:24px;top:130px;font-weight:700;font-size:20px;white-space:nowrap}
-#pr,#pr2{right:24px;top:126px;height:36px;padding:0 14px;border-radius:18px;font-family:'DM Mono',monospace;font-size:18px;line-height:36px;white-space:nowrap}
-#lanes,#lanes2{left:60px;top:240px;width:420px;height:186px}
-#lt,#lt2{left:24px;top:18px;font-size:18px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
-#lbig,#lbig2{left:22px;top:46px;font-weight:800;font-size:66px;line-height:70px;letter-spacing:-.03em;white-space:nowrap}
-#lunit,#lunit2{left:24px;top:122px;font-weight:700;font-size:21px;white-space:nowrap}
-.lanes{position:absolute;left:272px;top:50px;width:124px;height:126px}
-.ln5{position:absolute;left:0;width:124px;height:18px;border-radius:9px}
-#x20{left:116px;top:54px;width:96px;height:44px;border-radius:22px;background:#12382f;color:#5ec79a;font-weight:800;font-size:24px;line-height:44px;text-align:center;white-space:nowrap}
-#phone{left:40px;top:470px;width:360px;height:178px;border-radius:40px}
+#world{left:0;top:0;width:540px;height:960px}
+#hook{left:36px;top:130px;width:470px;font-weight:800;color:#eef1f6;letter-spacing:-.02em}
+#hook .ln{display:block;white-space:nowrap;line-height:1}
+#hook .big{font-size:92px;line-height:.98;color:#f0a65a}
+/* the phone, on its side, port on the right */
+#phone{left:40px;top:400px;width:360px;height:178px;border-radius:40px}
 #scr{left:8px;top:8px;width:344px;height:162px;border-radius:33px;background:#07090c;overflow:hidden}
-.tile{position:absolute;width:48px;height:66px;border-radius:9px}
-.chk{position:absolute;right:3px;bottom:3px;width:16px;height:16px;border-radius:8px;background:#5ec79a}
-#port{left:394px;top:547px;width:8px;height:24px;border-radius:5px;background:#05070a}
-.plug{width:96px;height:26px}
-.tip{position:absolute;left:0;top:4px;width:30px;height:18px;border-radius:7px;background:linear-gradient(180deg,#bfc4ca,#7f868f 60%,#a3a9b1)}
-.boot{position:absolute;left:26px;top:0;width:70px;height:26px;border-radius:9px;background:linear-gradient(180deg,#cdd1d6,#a9aeb4)}
-.cord{position:absolute;left:90px;top:-230px;width:240px;height:520px;overflow:visible}
-#plug{left:384px;top:546px}
-#plug2{left:384px;top:546px}
-#p2a{left:300px;top:434px}
-#tag{left:-100px;top:-1px;width:86px;height:28px;border-radius:14px;background:#12382f;color:#5ec79a;font-family:'DM Mono',monospace;font-size:18px;line-height:28px;text-align:center;white-space:nowrap}
-#badge{left:50px;top:282px;width:440px;height:410px;border-radius:40px}
-#bt{left:0;top:34px;width:440px;text-align:center;font-weight:800;font-size:28px;white-space:nowrap}
-.bp{position:absolute;left:72px;width:296px;height:110px}
-.bp .plug{position:absolute;left:0;top:30px;transform:scale(1.5);transform-origin:0 50%}
-.bspd{position:absolute;left:166px;top:4px;height:44px;padding:0 16px;border-radius:22px;font-family:'DM Mono',monospace;font-size:22px;line-height:44px;white-space:nowrap}
-.blab{position:absolute;left:168px;top:58px;font-size:18px;font-weight:700;white-space:nowrap}
-#bp1{top:112px}
-.bm{position:absolute;left:0;top:70px;width:296px;height:12px;border-radius:6px;background:#141920;box-shadow:inset 0 0 0 1px rgba(160,180,210,.12)}
-.bm i{position:absolute;left:0;top:0;width:296px;height:12px;border-radius:6px;transform-origin:0 50%}
-#bp2{top:262px}
-#bs{left:0;top:382px;width:440px;text-align:center;font-weight:700;font-size:20px;white-space:nowrap}
-#spd{left:62px;top:654px;width:438px;height:70px}
-#smt{left:0;top:54px;width:438px;height:12px;border-radius:6px;background:#141920;box-shadow:inset 0 0 0 1px rgba(160,180,210,.12)}
-#smf{left:0;top:0;width:438px;height:12px;border-radius:6px;transform-origin:0 50%}
-#sl{left:0;top:12px;font-size:19px;font-weight:700;white-space:nowrap}
-#sv,#sv2{left:128px;top:2px;font-weight:800;font-size:32px;line-height:44px;white-space:nowrap}
-#spk{left:362px;top:6px;width:88px;height:40px;overflow:visible}
-#endcap{left:40px;top:702px;width:460px;padding:14px 0 14px;border-radius:36px;background:#05070a;border:1px solid rgba(255,255,255,.09);text-align:center;opacity:0;white-space:nowrap}
+.th{position:absolute;top:10px;width:44px;height:44px;border-radius:8px}
+.chk{position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:7px;background:#5ec79a}
+#sheet{left:22px;top:62px;width:316px;height:92px;border-radius:18px;background:#141920}
+#s1{left:16px;top:10px;font-weight:700;font-size:19px;color:#eef1f6;white-space:nowrap}
+#strk{left:16px;top:42px;width:284px;height:10px;border-radius:5px;background:#0b0e12}
+#sfill{left:0;top:0;width:284px;height:10px;border-radius:5px;transform-origin:0 50%}
+#s2{left:16px;top:60px;font-weight:700;font-size:19px;white-space:nowrap}
+#pct{right:16px;top:60px;font-family:'DM Mono',monospace;font-size:18px;color:#9aa6b6;white-space:nowrap}
+#port{left:397px;top:481px;width:7px;height:16px;border-radius:4px;background:#030405}
+/* the cables: tip in the port, boot, cord running right to the Mac */
+.cab{width:1200px;height:24px}
+.tip{position:absolute;left:0;top:4px;width:30px;height:16px;border-radius:6px;background:linear-gradient(180deg,#9ea4ab,#5f666e 60%,#868c94)}
+.boot{position:absolute;left:24px;top:0;width:60px;height:24px;border-radius:8px;background:linear-gradient(180deg,#a7adb5,#7b818a 55%,#5f656e)}
+.cord{position:absolute;left:82px;top:6px;width:1118px;height:12px;background:linear-gradient(180deg,#5d636c,#9aa0a8 50%,#5d636c)}
+#cabA{left:376px;top:477px}
+#cabB{left:376px;top:477px}
+#tagB{left:24px;top:-34px;height:28px;padding:0 10px;border-radius:14px;background:#12382f;color:#5ec79a;font-family:'DM Mono',monospace;font-size:18px;line-height:28px;white-space:nowrap}
+/* the port loupe (screen space): the receptacle face, 12 contacts of row A */
+#loupe{left:200px;top:80px;width:340px;height:340px;border-radius:170px;background:radial-gradient(circle at 50% 40%,#151a21,#0a0d11 70%);box-shadow:inset 0 0 0 3px #3a4048,0 20px 50px rgba(0,0,0,.6)}
+#shell{left:40px;top:124px;width:260px;height:96px;border-radius:48px;background:#05070a;box-shadow:inset 0 0 0 5px #4a5059,inset 0 0 0 7px #23272d}
+#tongue{left:36px;top:30px;width:188px;height:36px;border-radius:8px;background:#20252c}
+.pin{position:absolute;top:3px;width:11px;height:12px;border-radius:2px;background:#3d434b}
+#lss{left:0;top:56px;width:340px;text-align:center;font-weight:700;font-size:18px;color:#5ec79a;white-space:nowrap}
+#lu2{left:0;top:246px;width:340px;text-align:center;font-weight:700;font-size:18px;color:#f0a65a;white-space:nowrap}
+#lead{left:0;top:0;width:340px;height:340px;overflow:visible}
+#ptx{left:236px;top:600px;width:300px;height:130px}
+#pbig{left:0;top:0;background:#090b0e;box-shadow:0 0 0 12px #090b0e;border-radius:12px;font-weight:800;font-size:66px;line-height:70px;letter-spacing:-.03em;color:#5ec79a;white-space:nowrap}
+#psub{left:2px;top:96px;background:#090b0e;box-shadow:0 0 0 8px #090b0e;border-radius:8px;font-weight:700;font-size:20px;color:#9aa6b6;white-space:nowrap}
+#x20{left:-186px;top:118px;width:120px;height:52px;border-radius:26px;background:#12382f;color:#5ec79a;font-weight:800;font-size:28px;line-height:52px;text-align:center;white-space:nowrap}
+/* inside the cables (screen space, revealed when the jacket parts) */
+.inside{left:0;top:0;width:540px;height:960px;overflow:hidden}
+.cav{position:absolute;left:0;top:200px;width:540px;height:600px;background:linear-gradient(180deg,#0d1116,#07090c 30%,#07090c 70%,#0d1116)}
+.foil{position:absolute;left:0;width:540px;height:14px;background:repeating-linear-gradient(115deg,#2a3038 0 6px,#1a1f26 6px 12px)}
+.itag{position:absolute;left:44px;top:220px;font-weight:700;font-size:18px;letter-spacing:.08em;color:#9aa6b6;white-space:nowrap}
+.ibig{position:absolute;left:42px;top:256px;font-weight:800;font-size:66px;line-height:70px;letter-spacing:-.03em;white-space:nowrap}
+.tube{position:absolute;left:-20px;width:580px;height:22px;border-radius:11px;background:linear-gradient(180deg,#2a2f36,#59606a 45%,#2a2f36)}
+.wlab{position:absolute;font-weight:700;font-size:18px;white-space:nowrap}
+.ss{position:absolute;left:-20px;width:580px;height:40px;border-radius:20px;background:repeating-linear-gradient(115deg,#252b33 0 7px,#1b2027 7px 14px)}
+.ssw{position:absolute;left:0;width:580px;height:8px;border-radius:4px}
+.tl{position:absolute;left:0;width:30px;height:40px;border-radius:7px}
+.dot{position:absolute;left:0;width:12px;height:6px;border-radius:3px;background:#bff3dc}
+.half{left:0;top:0;width:600px;height:600px;transform-origin:0 0}
+#jt{background:linear-gradient(180deg,#101215 0%,#2c3138 80%,#8d939b 88%,#b3b9c1 97%,#7d838c 100%)}
+#jb{background:linear-gradient(180deg,#7d838c 0%,#b3b9c1 3%,#8d939b 12%,#2c3138 20%,#101215 100%)}
+.lab{height:36px;padding:0 14px;border-radius:18px;font-family:'DM Mono',monospace;font-size:18px;line-height:36px;white-space:nowrap}
+#labA{left:290px;top:598px;background:#3a2614;color:#f0a65a}
+#refl{filter:blur(6px);left:40px;top:588px;width:360px;height:170px;border-radius:40px 40px 0 0;opacity:.42;pointer-events:none}
+.edge{top:0;width:30px;height:960px;background:linear-gradient(90deg,#090b0e,rgba(9,11,14,.85) 40%,rgba(9,11,14,0));pointer-events:none}
+#endt{left:44px;top:150px;width:460px}
+.er{display:flex;align-items:baseline;gap:16px;height:78px}
+.en{font-weight:800;font-size:60px;letter-spacing:-.03em;white-space:nowrap}
+.el{font-weight:700;font-size:20px;color:#9aa6b6;white-space:nowrap}
+#endcap{left:40px;top:700px;width:460px;padding:14px 0 14px;border-radius:36px;background:#b9cff2;box-shadow:0 14px 40px rgba(0,0,0,.5);text-align:center;opacity:0;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="st">
-  <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px">
-  <div id="hook" class="a" data-hook><span class="ln"><span>iPhone</span> <span>copying</span> <span>slow?</span></span><span class="ln"><span>Blame</span> <span>the</span> <span class="bad">cable.</span></span></div>
-  </div>
-  <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
+  <div id="world" class="a">
   <div id="hero" class="a"></div>
-  <div id="panel" class="a card"><div id="pt" class="a">Copying to Mac</div><div id="ps" class="a">214 videos · 38.6 GB</div><div class="track"><div id="fill" class="fill"></div></div><div id="pl" class="a">About 18 min left</div><div id="pr" class="a">USB 2</div></div>
-  <div id="lanes" class="a card"><div id="lt" class="a">BOX CABLE</div><div id="lbig" class="a">480</div><div id="lunit" class="a">Mb/s · USB 2</div><div id="lv1" class="lanes"></div></div>
-  <div id="lanes2" class="a card"><div id="lt2" class="a">iPHONE PRO PORT</div><div id="lbig2" class="a">10</div><div id="lunit2" class="a">Gb/s · USB 3</div><div id="x20" class="a">20×</div><div id="lv2" class="lanes"></div></div>
-  <div id="panel2" class="a card"><div id="pt2" class="a">Copying to Mac</div><div id="ps2" class="a">214 videos · 38.6 GB</div><div class="track"><div id="fill2" class="fill"></div></div><div id="pl2" class="a">About 1 min left</div><div id="pr2" class="a">10 Gb/s</div></div>
-  <div id="plug" class="a plug"><svg class="cord" viewBox="0 0 240 520"><path d="M0 243 C 50 243, 80 248, 100 268 S 125 330, 150 380" fill="none" stroke="#b9bdc2" stroke-width="13" stroke-linecap="round"/></svg><div class="boot"></div><div class="tip"></div></div>
-  <div id="plug2" class="a plug"><svg class="cord" viewBox="0 0 240 520"><path d="M0 243 C 60 243, 140 243, 240 243" fill="none" stroke="#b9bdc2" stroke-width="13" stroke-linecap="round"/></svg><div class="boot"></div><div class="tip"></div></div>
-  <div id="phone" class="a"><div id="scr" class="a"></div></div>
+  <div id="cabA" class="a cab"><div class="cord" id="cordA"></div><div class="boot"></div><div class="tip"></div></div>
+  <div id="cabB" class="a cab"><div class="cord"></div><div class="boot"></div><div class="tip"></div><div id="tagB" class="a">10 Gb/s</div></div>
+  <div id="refl" class="a"></div>
+  <div id="phone" class="a"><div id="scr" class="a"><div id="sheet" class="a"><div id="s1" class="a">Copying 214 videos</div><div id="strk" class="a"><div id="sfill" class="a"></div></div><div id="s2" class="a">18 min left</div><div id="pct" class="a">3%</div></div></div></div>
   <div id="port" class="a"></div>
-  <div id="spd" class="a"><div id="sl" class="a">Speed limit</div><div id="sv" class="a">60 MB/s</div><div id="sv2" class="a">1,250 MB/s</div><div id="smt" class="a"><div id="smf" class="a"></div></div><svg id="spk" class="a" viewBox="0 0 110 40" preserveAspectRatio="none"><path id="spa" d="" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div id="p2a" class="a plug"><svg class="cord" viewBox="0 0 240 520"><path d="M0 243 C 60 243, 140 243, 240 243" fill="none" stroke="#b9bdc2" stroke-width="13" stroke-linecap="round"/></svg><div class="boot"></div><div class="tip"></div><div id="tag" class="a">10 Gb/s</div></div>
-  <div id="badge" class="a"><div id="bt" class="a">Same plug. Same look.</div>
-    <div id="bp1" class="bp"><div class="plug"><div class="boot"></div><div class="tip"></div></div><div class="bspd" id="bs1">480 Mb/s</div><div class="bm"><i id="bf1"></i></div></div>
-    <div id="bp2" class="bp"><div class="plug"><div class="boot"></div><div class="tip"></div></div><div class="bspd" id="bs2">10 Gb/s</div><div class="bm"><i id="bf2"></i></div></div>
-    <div id="bs" class="a">Check the cable first.</div></div>
+  <div id="labA" class="a lab">480 Mb/s</div>
   </div>
-  <div id="endcap" class="a"><span>Same</span> <span>look,</span> <span>different</span> <span>speed:</span><br><span>check</span> <span>the</span> <span>cable.</span></div>
+  <div id="hook" class="a" data-hook><span class="ln">iPhone copying slow?</span><span class="ln">Blame the</span><span class="ln big">cable.</span></div>
+  <div id="in1" class="a inside"><div class="cav"></div><div class="foil" style="top:200px"></div><div class="foil" style="top:786px"></div>
+    <div class="itag">BOX CABLE · USB 2</div><div class="ibig" id="big1">480 Mb/s</div>
+    <div class="tube" style="top:340px"></div><div class="tube" style="top:372px"></div><div class="wlab" style="left:400px;top:316px;color:#9aa6b6">power</div>
+    <svg class="a" id="tw1" style="left:-20px;top:420px;width:580px;height:60px" viewBox="0 0 580 60"></svg><div class="wlab" style="left:356px;top:488px;color:#f0a65a">USB 2 pair</div>
+    <svg class="a" id="fil1" style="left:-20px;top:520px;width:580px;height:250px" viewBox="0 0 580 250"></svg><div class="wlab" id="nopairs" style="left:160px;top:620px;width:220px;height:40px;line-height:40px;border-radius:20px;background:#07090c;box-shadow:0 0 0 14px #07090c;text-align:center;color:#9aa6b6">no SuperSpeed pairs</div>
+    <div id="tl1" class="a" style="left:0;top:0;width:540px;height:960px"></div></div>
+  <div id="in2" class="a inside"><div class="cav"></div><div class="foil" style="top:200px"></div><div class="foil" style="top:786px"></div>
+    <div class="itag">10 Gb/s CABLE · USB 3</div><div class="ibig" id="big2">10 Gb/s</div>
+    <div class="tube" style="top:340px"></div><div class="tube" style="top:372px"></div>
+    <svg class="a" id="tw2" style="left:-20px;top:402px;width:580px;height:60px" viewBox="0 0 580 60"></svg><div class="wlab" style="left:420px;top:318px;color:#9aa6b6">USB 2 pair</div>
+    <div class="ss" style="top:490px" id="ss1"></div><div class="ss" style="top:552px"></div><div class="ss" style="top:614px" id="ss3"></div><div class="ss" style="top:676px"></div>
+    <div class="wlab" style="left:330px;top:464px;color:#5ec79a">SuperSpeed pairs</div>
+    <div id="tl2" class="a" style="left:0;top:0;width:540px;height:960px"></div></div>
+  <div id="jt" class="a half"></div>
+  <div id="jb" class="a half"></div>
+  <div id="edL" class="a edge" style="left:0"></div><div id="edR" class="a edge" style="right:0;transform:scaleX(-1)"></div>
+  <div id="loupe" class="a"><svg id="lead" class="a" viewBox="0 0 340 340"><path id="ld1" d="M170 84 L112 150" stroke-width="3" fill="none" stroke-linecap="round"/><path id="ld2" d="M170 84 L230 150" stroke-width="3" fill="none" stroke-linecap="round"/><path id="ld3" d="M170 234 L171 196" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div id="lss" class="a">SuperSpeed pins</div><div id="shell" class="a"><div id="tongue" class="a"></div></div><div id="lu2" class="a">USB 2 pins</div></div>
+  <div id="ptx" class="a"><div id="pbig" class="a">10 Gb/s</div><div id="psub" class="a">iPhone Pro port · USB 3</div><div id="x20" class="a">20×</div></div>
+  <div id="subj" class="a" data-subject style="left:0;top:0;width:100px;height:100px;pointer-events:none"></div>
+  <div id="endt" class="a"><div class="er"><span class="en" id="en1">480 Mb/s</span><span class="el" id="el1">box cable</span></div><div class="er"><span class="en" id="en2">10 Gb/s</span><span class="el" id="el2">USB 3 cable</span></div></div>
+  <div id="endcap" class="a"><span>Same</span> <span>look,</span> <span>different</span> <span>speed,</span><br><span>so</span> <span>check</span> <span>the</span> <span>cable</span> <span>first.</span></div>
 </div>
 <script>
 (function(){
@@ -2408,157 +2428,171 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   else new MutationObserver(function(m, ob){ if (document.documentElement.hasAttribute('data-ready')) { ob.disconnect(); ready(); } }).observe(document.documentElement, { attributes: true });
 })();
 
-
-
+  // ================= SCENE v2: one world, one camera that travels into the cable (board v2) =================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "You're copying videos from your iPhone, and the bar crawls. The cable from the box looks fine, but it only does USB 2. Your iPhone Pro's port is about twenty times faster. A cable marked ten gigabits finishes in minutes. Same look, different speed: check the cable.", DUR = 19.4, HOOK_N = 0;
-  var ALERT = '#f0a65a', MINT = '#5ec79a', INK = '#eef1f6', SUB = '#9aa6b6', KEY = '#6fa8ff', DARK = '#1a1f26';
-  var W5 = [], st = $('st'), V, A = {}, words = null;
-  // the copy's progress: a crawl on the box cable (USB 2), a race once the 10 Gb/s cable is in
-  var crawl = function(t){ return .035 + .0045 * Math.max(0, t); };
-  var race = function(t){ var p0 = crawl(A.land); return t < A.land + .15 ? crawl(t) : mixv(p0, 1, E.inOut3(P(t, A.land + .15, A.done))); };
-  var TILE = [['#bccde4', '#5a7cab'], ['#a9c8f2', '#3d5a85'], ['#c3d2e6', '#6a8ab5'], ['#f0a65a', '#7a4a22'], ['#88b4ee', '#33507a'], ['#a9c8f2', '#3f5f8c'],
-              ['#b4d0f6', '#45648f'], ['#c6d4e7', '#7090ba'], ['#5ec79a', '#1f5a48'], ['#b5c9e3', '#4f6f9a'], ['#a3c3f0', '#3a5882'], ['#c0cfe5', '#5f80ac']];
-  function text(t){ var d = t >= A.done, s = d ? 'Done' : 'About 1 min left'; var e = $('pl2'); if (e && e.textContent !== s) e.textContent = s; }
+  var TEXT = "You plug in your iPhone to copy videos, and the bar crawls. The box cable looks fine, but it's only USB 2. Your iPhone Pro's port is about twenty times faster. Use a cable marked ten gigabits, and the same copy takes a couple of minutes. Same look, different speed, so check the cable first.";
+  var DUR = 24.9, END_N = 9, END_HOLD = 2.6;
+  var ALERT = '#f0a65a', MINT = '#5ec79a', INK = '#eef1f6', SUB = '#9aa6b6', KEY = '#6fa8ff';
+  var st = $('st'), V, A = {}, words = null, W5 = [], CAMK = [];
+  var CORD_Y = 489, CORD_X = 458, CORD_H = 12;   // the cord in world px (cabA/cabB top 477 + 6 + 6; boot ends at 376 + 82)
+  var TILE = [['#bccde4', '#5a7cab'], ['#a9c8f2', '#3d5a85'], ['#c3d2e6', '#6a8ab5'], ['#88b4ee', '#33507a'], ['#b4d0f6', '#45648f'], ['#a3c3f0', '#3a5882']];
+  // the copy: a crawl on the box cable, a race once the 10 Gb/s cable is in
+  var crawl = function(t){ return .03 + .0015 * Math.max(0, t); };
+  var prog = function(t){ if (!(A.seat < 90) || t < A.seat + .1) return crawl(t); return mixv(crawl(A.seat + .1), 1, E.inOut3(P(t, A.seat + .1, A.done))); };
+  // ONE camera: keys of centre x, y and zoom; zoom is interpolated on a log scale (even speed through a dive), every move eased
+  function cam(t){ var x = CAMK[0][1], y = CAMK[0][2], lz = Math.log(CAMK[0][3]);
+    for (var i = 1; i < CAMK.length; i++){ var k = CAMK[i], q = P(t, k[0], k[0] + k[4]); if (q <= 0) break; q = (k[5] || E.inOut3)(q); x = mixv(x, k[1], q); y = mixv(y, k[2], q); lz = mixv(lz, Math.log(k[3]), q); }
+    return { x: x, y: y, z: Math.exp(lz) }; }
+  var scr = function(wx, wy, t){ var c = cam(t); return { x: 270 + c.z * (wx - c.x), y: 480 + c.z * (wy - c.y), z: c.z }; };
+  // the jacket band: the cord drawn in screen space so it can grow past the frame, then part into the cut-away lips (no cut, no fade)
+  function band(t){ var g = 0, open = 0, on = false;
+    [[A.d1, A.o1, A.c1, A.b1], [A.d2, A.o2, A.c2, A.b2]].forEach(function(d){ if (t < d[0] || t > d[3] + 1.1) return; on = true;
+      var c = cam(t), gin = E.inOut3(P(t, d[0] + .25, d[0] + 1.3)), gout = E.inOut3(P(t, d[3], d[3] + 1.1)), G = Math.log(1150 / (CORD_H * 2.2));
+      g = Math.exp(G * gin * (1 - gout)); open = (.5 - .5 * Math.cos(Math.PI * P(t, d[1], d[1] + 1.0))) * (1 - (.5 - .5 * Math.cos(Math.PI * P(t, d[2], d[2] + 1.0)))); });
+    if (!on) return null; var c = cam(t), H = CORD_H * c.z * g, yS = 480 + c.z * (CORD_Y - c.y), xL = Math.min(0, 270 + c.z * (CORD_X - c.x));
+    xL = 270 + c.z * (CORD_X - c.x); yS = mixv(yS, 480, Math.min(1, (g - 1) / 6)); return { H: H, y: yS, x: xL, open: open }; }
+  function text(t){ var p = prog(t), done = t >= A.done, s = done ? 'Done' : t >= A.seat ? 'About 1 min left' : '18 min left', e = $('s2'), c = done || t >= A.seat ? MINT : ALERT;
+    if (e.textContent !== s) e.textContent = s; if (e.style.color !== c) e.style.color = c; var pc = Math.min(100, Math.floor(p * 100)) + '%', q = $('pct'); if (q.textContent !== pc) q.textContent = pc; }
   if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
+  function sine(n, amp, per, ph, y0){ var d = ''; for (var x = 0; x <= 580; x += 4) d += (x ? 'L' : 'M') + x + ' ' + (y0 + amp * Math.sin(2 * Math.PI * x / per + ph)).toFixed(1); return d; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install();
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
-    A.lift = (S[1] || 4.6) - .22; A.swap = (S[1] || 4.6) + .05; A.port = (S[2] || 9) - .05;
-    A.p2in = (S[3] || 12.6) - .1; A.land = Math.max(A.p2in + 1.4, at('gigabits', 1, A.p2in + 1.5) + .05); A.pull = A.land - .55; A.race = A.land + .12;
-    A.into = (S[4] || 16.7) - .55; A.done = Math.min(A.land + 1.2, A.into - .6);
-    window.COVER = 1.0;
+    var s1 = S[1] || 4.8, s2 = S[2] || 9.3, s3 = S[3] || 13.4, s4 = S[4] || 19.8;
+    A.d1 = Math.max(s1 - .55, at('crawls', 1, s1 - .7) + .25); A.o1 = A.d1 + 1.0;            // dive 1: into the box cable
+    A.c1 = s2 - 1.5; A.b1 = A.c1 + .8;                                                    // the jacket closes, the camera backs out to the port
+    A.lp = s2 - .1; A.pins = at('twenty', 1, s2 + 2.2) - .15; A.chip = Math.max(A.pins + .3, s2 + 2.4);
+    A.back = s3 - 1.0; A.out = s3 - .4; A.inB = s3 - .3;
+    A.seat = Math.max(A.inB + 1.8, at('marked', 1, s3 + 1) + .05); A.rest = A.out + 1.0;
+    A.d2 = A.seat + .3; A.o2 = A.d2 + 1.0;                                                   // dive 2: into the 10 Gb/s cable
+    A.c2 = s4 - 1.7; A.b2 = A.c2 + .8; A.done = A.b2 + 1.4;
+    window.COVER = 1.4;
     var T = PL.use('tech', { ground: '#090b0e', accent: MINT, text: INK, font: "'Sora',system-ui,sans-serif", mono: "'DM Mono',monospace" });
-    var hero = $('hero'), panel = $('panel'), lanes = $('lanes'), lanes2 = $('lanes2'), panel2 = $('panel2'), phone = $('phone'), port = $('port'), plug = $('plug'), plug2 = $('plug2'), p2a = $('p2a'), badge = $('badge'), hook = $('hook');
-    // the hero light follows the story: the phone, the plug, the port, the new plug, the save card
-    var HC = [[0, 220, 559], [A.swap, 420, 559], [A.port, 380, 559], [A.land, 410, 559], [A.into, 270, 480]];
-    PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .6)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 520 }; });
+    var world = $('world'), hero = $('hero'), phone = $('phone'), cabA = $('cabA'), cabB = $('cabB'), in1 = $('in1'), in2 = $('in2'), jt = $('jt'), jb = $('jb'), loupe = $('loupe'), ptx = $('ptx'), hook = $('hook');
+    var IOUT = function(q){ return q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; };
+    CAMK = [[-1, 228, 470, 1.32, 0],
+      [.1, 232, 474, 1.34, Math.max(1, A.d1 - .15)],                 // frame 1: a slow lean right, down the cord toward the plug
+      [A.d1, 600, CORD_Y, 2.2, 1.3, IOUT],                            // dive into the cord
+      [A.b1, 424, 498, 2.3, 1.5],                                     // back out of the cord, along it to the port
+      [A.b1 + 1.5, 420, 500, 2.42, Math.max(.6, A.back - A.b1 - 1.5)],    // lean on the port while its pins light
+      [A.back, 262, 520, 1.12, 1.9],                                   // pull back for the swap
+      [A.back + 1.9, 268, 516, 1.15, Math.max(.4, A.d2 - A.back - 1.9)], // follow the new plug in
+      [A.d2, 600, CORD_Y, 2.2, 1.3, IOUT],                            // dive into the new cord
+      [A.b2, 262, 500, 1.1, 1.8],                                     // back all the way out: the phone, both cables
+      [A.b2 + 1.8, 264, 498, 1.13, Math.max(1, DUR - A.b2 - 1.8)]];
+    PK.fx(world, function(t){ var c = cam(t); return { tx: 270 - c.z * c.x, ty: 480 - c.z * c.y, s: c.z, origin: '0 0' }; });
+    // the hero light follows the story: the phone, the plug, the port, the new plug, both cables
+    var HC = [[0, 220, 489], [A.d1 - .6, 440, 489], [A.b1, 395, 489], [A.back, 420, 520], [A.b2 + .6, 300, 540]];
+    PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .7)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 520 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
-    // T6 topic grade: a cool blue key on graphite while the copy crawls, mint the frame the fast cable lands, blue again on the save card
-    if (PL.grade) PL.grade([[0, { ground: '#090b0e', glow: KEY }], [A.land - .1, { ground: '#08100e', glow: MINT }, .35], [A.into, { ground: '#090b0f', glow: KEY }]]);
-    // motion style GLIDE (not the rotation's pick, bouncy): a calm told story (16 Dec research); bouncy overshoots read as a gag
-    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.land - .1, 'lift'], [A.into, 'resolve']] });
-    PB.world(st, { kinds: ['chip', 'dot', 'win', 'dot', 'chip', 'file'], cols: 5, rows: 7, scale: 1.2, quiet: [[.10, .25], [.72, .82]], speed: [.8, 1.1, 1.5], alpha: [.14, .2, .26], seed: 79, colors: { surface: '#161b22', line: '#222a34', paper: '#232b36', accent: '#1d3a5a' } });
-    // the product's own key: a blue pool under the phone, mint once the fast cable is in
-    var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,140,110' : '70,110,170', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + ((i ? .12 : .11) * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
-      n.className = 'a'; n.style.cssText = 'left:-230px;top:20px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
-    PK.fx(poolW, function(t){ return { o: 1 - E.inOut3(P(t, A.land - .2, A.land + .4)) }; });
-    PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.land - .2, A.land + .4)) }; });
-    [panel, lanes, lanes2, panel2, badge].forEach(function(c){ PL.card(c, { mood: 0 }); c.style.background = 'linear-gradient(180deg,#1c222a,#151a20)'; c.style.boxShadow = 'inset 0 1px 0 rgba(220,232,250,.14),inset 0 0 0 1px rgba(160,180,210,.10),' + c.style.boxShadow; });
-    // the product: titanium frame, black glass, a top key light on its upper edge
-    phone.style.background = 'linear-gradient(170deg,#4a5059,#2a2e34 45%,#353a41)'; phone.style.boxShadow = 'inset 0 2px 0 rgba(200,220,255,.35),inset 0 -2px 0 rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.55),0 -6px 30px rgba(111,168,255,.10)';
-    // the phone's screen: 12 video thumbnails being copied, each ticks off as it lands on the Mac
-    var scr = $('scr'), tiles = []; scr.innerHTML = ''; var isl = document.createElement('div'); isl.style.cssText = 'position:absolute;left:6px;top:48px;width:12px;height:60px;border-radius:6px;background:#020304;box-shadow:inset 0 0 0 1px rgba(120,140,170,.18)'; scr.appendChild(isl);   // the camera island: an iPhone on its side, not a tablet
-    TILE.forEach(function(c, i){ var d = document.createElement('div'), ck = document.createElement('div'); d.className = 'tile'; d.style.left = (26 + (i % 6) * 52) + 'px'; d.style.top = (9 + Math.floor(i / 6) * 72) + 'px'; d.style.background = 'linear-gradient(160deg,' + c[0] + ',' + c[1] + ')'; ck.className = 'chk'; d.appendChild(ck); scr.appendChild(d); tiles.push({ d: d, ck: ck }); });
-    // a tile is done when the copy passes its share; the first is done before frame 0 (mid-fault: the copy is already running)
-    var tileT = tiles.map(function(_, i){ if (i === 0) return -1; var f = (i + 1) / 12.5; for (var t = A.land; t < A.done + .1; t += .02) if (race(t) >= f) return t; return A.done; });
-    tiles.forEach(function(x, i){ PK.fx(x.ck, function(t){ var q = P(t, tileT[i], tileT[i] + .22); return { s: q <= 0 ? .001 : 1 + .3 * Math.sin(Math.PI * q) * (1 - q) , o: q <= 0 ? 0 : 1 }; });
-      PK.fx(x.d, function(t){ var q = P(t, tileT[i] - .08, tileT[i] + .2); return { bri: 1 + .25 * Math.sin(Math.PI * q) }; }); });
-    // the two progress bars
-    $('fill').style.background = 'linear-gradient(90deg,#c9823f,' + ALERT + ')'; $('fill2').style.background = 'linear-gradient(90deg,#3d9f7a,' + MINT + ')';
-    PK.fx($('fill'), function(t){ return { sx: crawl(t) }; }); PK.fx($('fill2'), function(t){ return { sx: race(t) }; });
-    $('pr').style.background = '#3a2614'; $('pr').style.color = ALERT; $('pr2').style.background = '#12382f'; $('pr2').style.color = MINT;
-    $('pl').style.color = ALERT; $('pl2').style.color = MINT;
-    // the speed row (fills the lower third with the number the story is about): the box cable's limit, then the new cable's, rolled like a counter; a live speed trace beside it
-    $('sl').style.color = SUB; $('sv').style.color = ALERT; $('sv2').style.color = MINT; PL.type($('sl'), 'label', { size: 38 }); PL.type($('sv'), 'display', { size: 64 }); PL.type($('sv2'), 'display', { size: 64 });
-    PK.fx($('sv'), function(t){ var q = E.in3 ? E.in3(P(t, A.land - .05, A.land + .15)) : P(t, A.land - .05, A.land + .15); return { ty: -26 * q, o: 1 - q }; });
-    PK.fx($('sv2'), function(t){ var q = E.out3(P(t, A.land + .15, A.land + .45)); return { ty: 26 * (1 - q), o: q }; });
-    var smf = $('smf'); PK.fx(smf, function(t){ var q = E.inOut3(P(t, A.land + .05, A.land + .7)), c = q > .5 ? MINT : ALERT; if (smf.style.background !== c) smf.style.background = c; return { sx: mixv(60 / 1250 + .005 * Math.sin(t * 4), 1, q) }; });   // the share of the port's top speed the cable allows: 5 % -> 100 %
-    $('bf1').style.background = ALERT; $('bf2').style.background = MINT;   // the save card's two speed bars: 480 Mb/s is 5 % of 10 Gb/s
-    PK.fx($('bf1'), function(t){ return { sx: .048 }; }); PK.fx($('bf2'), function(t){ var q = E.inOut3(P(t, A.into + .7, A.into + 1.5)); return { sx: Math.max(.048, q) }; });
-    var spa = $('spa'); PK.fx($('spk'), function(t){ var pts = [], hi = t >= A.land; for (var x = 0; x <= 110; x += 5){ var on = (t - A.land) * 260 > 110 - x, w = Math.sin(x * .31 + t * 5.3) * .5 + Math.sin(x * .17 - t * 3.1) * .5, y = on ? 9 + 3 * w : 33 + 2 * w; pts.push((x ? 'L' : 'M') + x + ' ' + y.toFixed(1)); }
-      var d = pts.join(' '); if (spa.getAttribute('d') !== d) spa.setAttribute('d', d); var c = hi ? MINT : ALERT; if (spa.getAttribute('stroke') !== c) spa.setAttribute('stroke', c); return null; });
-    // the lane x-rays: five lanes, the box cable lights one (USB 2), the port lights all five
-    var lane = function(host, lit, col){ host.innerHTML = ''; var r = []; for (var i = 0; i < 5; i++){ var d = document.createElement('div'); d.className = 'ln5'; d.style.top = (i * 27) + 'px'; d.style.background = i < lit ? (col === ALERT ? '#4a2c12' : '#14453a') : DARK; d.style.boxShadow = i < lit ? 'inset 0 0 0 1.5px ' + col : 'inset 0 0 0 1.5px rgba(160,180,210,.35)'; host.appendChild(d); r.push(d); } return r; };
-    // data flowing through the lit lanes: one slow amber packet on the box cable, quick mint packets on the port
-    var flow = function(host, lanes, n, per, col){ lanes.forEach(function(d, i){ for (var j = 0; j < n; j++){ var k = document.createElement('div'); k.className = 'a'; k.style.cssText = 'left:0;top:' + (parseFloat(d.style.top) + 4) + 'px;width:22px;height:10px;border-radius:5px;background:' + col + ';box-shadow:0 0 8px ' + col; host.appendChild(k); (function(k, ph){ PK.fx(k, function(t){ var u = ((t / per + ph) % 1 + 1) % 1; return { tx: u * 102, o: Math.min(1, u * 6, (1 - u) * 6) }; }); })(k, j / n + i * .21); } }); };
-    var L1 = lane($('lv1'), 1, ALERT), L2 = lane($('lv2'), 5, MINT);
-    flow($('lv1'), [L1[0]], 1, 2.6, '#ffe2bf'); flow($('lv2'), L2, 2, .55, '#d8fff0');
-    L2.forEach(function(d, i){ PK.fx(d, function(t){ var q = E.out3(P(t, A.port + .35 + .12 * i, A.port + .6 + .12 * i)); return { sx: Math.max(.04, q) }; }); d.style.transformOrigin = '0 50%'; });
-    PL.type(hook, 'display', { size: 74 }); hook.style.lineHeight = '37px';
-    [['pt', 44], ['pt2', 44], ['ps', 38], ['ps2', 38], ['pl', 40], ['pl2', 40], ['lt', 36], ['lt2', 36], ['lunit', 42], ['lunit2', 42], ['x20', 48], ['bt', 56], ['bs', 40]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
-    ['pr', 'pr2', 'tag', 'bs1', 'bs2'].forEach(function(id){ PL.type($(id), 'code', { size: id[0] === 'b' ? 44 : 36 }); });
-    PL.type($('lbig'), 'display', { size: 132 }); PL.type($('lbig2'), 'display', { size: 132 });
-    [$('pt'), $('pt2'), $('bt'), hook].forEach(function(e){ e.style.color = INK; }); [$('ps'), $('ps2'), $('lt'), $('lt2'), $('bs')].forEach(function(e){ e.style.color = SUB; });
-    $('lbig').style.color = ALERT; $('lunit').style.color = ALERT; $('lbig2').style.color = MINT; $('lunit2').style.color = MINT; $('lbig').style.lineHeight = $('lbig2').style.lineHeight = '70px';
-    $('bs1').style.background = '#3a2614'; $('bs1').style.color = ALERT; $('bs2').style.background = '#12382f'; $('bs2').style.color = MINT; $('bt').style.color = INK; $('bs').style.color = INK;
-    [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; });
-    // captions: every spoken sentence but the last (the last sits in the end pill)
-    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
-    var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
+    if (PL.grade) PL.grade([[0, { ground: '#090b0e', glow: KEY }], [A.o1, { ground: '#0c0b0a', glow: ALERT }, .4], [A.b1, { ground: '#090b0e', glow: KEY }, .4], [A.o2, { ground: '#08100e', glow: MINT }, .4], [A.b2 + .8, { ground: '#090b0f', glow: KEY }, .5]]);
+    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.seat - .1, 'lift'], [A.b2 + .6, 'resolve']] });
+    PB.world(st, { kinds: ['chip', 'dot', 'win', 'dot', 'chip', 'file'], cols: 5, rows: 7, scale: 1.2, quiet: [[.09, .31], [.75, .84]], speed: [.8, 1.1, 1.5], alpha: [.12, .18, .24], seed: 83, colors: { surface: '#161b22', line: '#222a34', paper: '#232b36', accent: '#1d3a5a' } });
+    // ---- the product: titanium frame, black glass, top key light ----
+    phone.style.background = 'linear-gradient(170deg,#4a5059,#2a2e34 45%,#353a41)'; phone.style.boxShadow = 'inset 0 2px 0 rgba(200,220,255,.35),inset 0 -2px 0 rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.55)';
+    $('refl').style.background = 'linear-gradient(180deg,rgba(9,11,14,.1),rgba(9,11,14,.55) 60%,#090b0e 100%),linear-gradient(90deg,transparent 22px,' + TILE.map(function(c, i){ return c[1] + ' ' + (30 + i * 53) + 'px,' + c[1] + ' ' + (70 + i * 53) + 'px,transparent ' + (72 + i * 53) + 'px,transparent ' + (83 + i * 53) + 'px'; }).join(',') + '),linear-gradient(180deg,#2a2e34,#14171b)';
+    var sc = $('scr'); [].forEach.call(sc.querySelectorAll('.th,.isl'), function(n){ n.remove(); });
+    var isl = document.createElement('div'); isl.className = 'isl'; isl.style.cssText = 'position:absolute;left:6px;top:52px;width:10px;height:58px;border-radius:5px;background:#020304;box-shadow:inset 0 0 0 1px rgba(120,140,170,.18)'; sc.appendChild(isl);
+    var thumbs = TILE.map(function(c, i){ var d = document.createElement('div'), k = document.createElement('div'); d.className = 'th'; d.style.left = (24 + i * 53) + 'px'; d.style.background = 'linear-gradient(160deg,' + c[0] + ',' + c[1] + ')'; k.className = 'chk'; d.appendChild(k); sc.appendChild(d); return { d: d, k: k }; });
+    var thT = thumbs.map(function(_, i){ if (!i) return -1; var f = (i + 1) / 6.4; for (var t = A.seat; t < A.done + .1; t += .02) if (prog(t) >= f) return t; return A.done; });
+    thumbs.forEach(function(x, i){ PK.fx(x.k, function(t){ var q = P(t, thT[i], thT[i] + .22); return { s: q <= 0 ? .001 : 1 + .3 * Math.sin(Math.PI * q) * (1 - q), o: q <= 0 ? 0 : 1 }; }); });
+    $('sfill').style.background = 'linear-gradient(90deg,#c9823f,' + ALERT + ')';
+    PK.fx($('sfill'), function(t){ var p = prog(t), m = t >= A.seat; var c = m ? 'linear-gradient(90deg,#3d9f7a,' + MINT + ')' : 'linear-gradient(90deg,#c9823f,' + ALERT + ')'; if ($('sfill').style.background.indexOf(m ? '61, 159' : '201, 130') < 0) $('sfill').style.background = c; return { sx: p, origin: '0 50%' }; });
+    PL.type($('s1'), 'label', { size: 38 }); PL.type($('s2'), 'label', { size: 38 }); PL.type($('pct'), 'code', { size: 36 }); $('s1').style.color = INK; $('pct').style.color = SUB;
+    // ---- the cables: data crawling down the old cord (frame 1), streaming down the new one (frame 5) ----
+    var dots = function(host, n, sp, gap, col, from, to){ for (var i = 0; i < n; i++){ var d = document.createElement('div'); d.className = 'a'; d.style.cssText = 'left:90px;top:9px;width:10px;height:6px;border-radius:3px;background:' + col; host.appendChild(d);
+      (function(d, i){ PK.fx(d, function(t){ var u = ((t * sp + i * gap) % (n * gap) + n * gap) % (n * gap); var o = Math.min(1, u / 20) * (1 - P(t, to - .3, to)) * P(t, from, from + .3); return { tx: Math.round(u), o: o }; }); })(d, i); } };
+    dots(cabA, 10, 30, 60, '#ffd29e', -1, A.d1 - .05); dots(cabB, 16, 150, 36, '#c8f5e2', A.b2 + .9, DUR + 1);
+    PK.fx(cabA, function(t){ var a = E.inOut3(P(t, A.out, A.out + .55)), b = E.inOut3(P(t, A.out + .3, A.out + .95)); return { tx: 40 * a, ty: 120 * b }; });   /* unplugs along its cord, then rests on the desk below */
+    PK.fx(cabB, function(t){ var a = E.inOut3(P(t, A.inB, A.inB + 1.6)), s = E.inOut3(P(t, A.seat - .3, A.seat)), u = t - A.seat; return { tx: mixv(700, 36, a) - 36 * s, s: u > 0 && u < .3 ? 1 + .04 * Math.sin(Math.PI * u / .3) : 1 }; });
+    PK.fx($('labA'), function(t){ var q = E.out3(P(t, A.rest, A.rest + .5)); return { ty: 14 * (1 - q), o: q }; });
+    PL.type($('labA'), 'code', { size: 36 }); PL.type($('tagB'), 'code', { size: 36 });
+    // ---- inside the box cable: power, ONE amber USB 2 pair with tiles crawling, no SuperSpeed pairs ----
+    $('tw1').innerHTML = '<path d="' + sine(0, 9, 60, 0, 30) + '" stroke="#c9823f" stroke-width="6" fill="none"/><path d="' + sine(0, 9, 60, Math.PI, 30) + '" stroke="' + ALERT + '" stroke-width="6" fill="none"/>';
+    $('tw2').innerHTML = '<path d="' + sine(0, 9, 60, 0, 30) + '" stroke="#5a3f25" stroke-width="6" fill="none"/><path d="' + sine(0, 9, 60, Math.PI, 30) + '" stroke="#6b4a2a" stroke-width="6" fill="none"/>';
+    var fl = ''; for (var f = 0; f < 7; f++) fl += '<path d="' + sine(0, 5, 140 + f * 9, f * 1.3, 18 + f * 34) + '" stroke="' + (f % 2 ? '#1f252d' : '#262d36') + '" stroke-width="6" fill="none"/>'; $('fil1').innerHTML = fl;
+    var tl1 = $('tl1'), tl2 = $('tl2'); tl1.innerHTML = ''; tl2.innerHTML = '';
+    var mkTile = function(host, i, y, w, h){ var d = document.createElement('div'), c = TILE[i % TILE.length]; d.className = 'tl'; d.style.top = y + 'px'; d.style.width = w + 'px'; d.style.height = h + 'px'; d.style.background = 'linear-gradient(160deg,' + c[0] + ',' + c[1] + ')'; d.style.boxShadow = '0 0 0 2px #07090c'; host.appendChild(d); return d; };
+    var T1 = { n: 5, sp: 40, gap: 140 }, T2 = { n: 18, sp: 220, gap: 36 };
+    for (var i = 0; i < T1.n; i++) (function(d, i){ PK.fx(d, function(t){ var L = T1.n * T1.gap, u = ((t * T1.sp + i * T1.gap) % L + L) % L; return { tx: Math.round(u - 80) }; }); })(mkTile(tl1, i, 430, 30, 40), i);
+    for (var j = 0; j < T2.n; j++) (function(d, i){ PK.fx(d, function(t){ var L = T2.n * T2.gap, u = ((t * T2.sp + i * T2.gap) % L + L) % L; return { tx: Math.round(u - 54) }; }); })(mkTile(tl2, j, 493, 28, 34), j);
+    // the SuperSpeed pairs: TX (tiles out to the Mac) and RX lit mint, the two spare pairs dim
+    [].forEach.call(in2.querySelectorAll('.ss'), function(s, k){ s.innerHTML = ''; var lit = k === 0 || k === 2; [11, 23].forEach(function(y){ var w = document.createElement('div'); w.className = 'ssw'; w.style.top = y + 'px'; w.style.background = lit ? (y < 20 ? MINT : '#3d9f7a') : '#26332f'; s.appendChild(w); }); });
+    for (var r = 0; r < 7; r++) (function(d, i){ d.style.top = '631px'; PK.fx(d, function(t){ var L = 7 * 90, u = ((-t * 120 + i * 90) % L + L) % L; return { tx: Math.round(u - 40) }; }); })(tl2.appendChild(Object.assign(document.createElement('div'), { className: 'dot' })), r);
+    // the inside views show only while the jacket covers the frame, and drift like a slow push (one camera)
+    [[in1, A.o1 - .02, A.c1 + 1.0], [in2, A.o2 - .02, A.c2 + 1.0]].forEach(function(x){ PK.fx(x[0], function(t){ var b = band(t); if (t < x[1] || t >= x[2] || !b || b.y - b.H / 2 > 196 || b.y + b.H / 2 < 804) return { o: 0 }; var q = P(t, x[1], x[2]); return { s: 1 + .05 * q, tx: -10 * q, origin: '50% 45%' }; }); });
+    PK.fx(jt, function(t){ var b = band(t); if (!b) return { o: 0 }; return { tx: b.x, ty: b.y - b.H / 2 - 280 * b.open, sx: (600 - b.x) / 600, sy: Math.max(.0005, b.H / 2 / 600), origin: '0 0' }; });
+    PK.fx(jb, function(t){ var b = band(t); if (!b) return { o: 0 }; return { tx: b.x, ty: b.y + 320 * b.open, sx: (600 - b.x) / 600, sy: Math.max(.0005, b.H / 2 / 600), origin: '0 0' }; });
+    // ---- the port loupe: grows out of the port, the SuperSpeed pins light, then it folds back into the port ----
+    var tg = $('tongue'), pins = []; tg.innerHTML = ''; for (var p = 0; p < 12; p++){ var e = document.createElement('div'); e.className = 'pin'; e.style.left = (8 + p * 14.8).toFixed(1) + 'px'; tg.appendChild(e); pins.push(e); }
+    [5, 6].forEach(function(k){ pins[k].style.background = ALERT; });
+    [1, 2, 9, 10].forEach(function(k, n){ var t0 = A.pins + .1 * n; PK.fx(pins[k], function(t){ var q = P(t, t0, t0 + .2); if (pins[k].style.background !== (q > .5 ? 'rgb(94, 199, 154)' : 'rgb(61, 67, 75)')) pins[k].style.background = q > .5 ? MINT : '#3d434b'; return { s: 1 + .25 * Math.sin(Math.PI * q) }; }); });
+    $('ld1').setAttribute('stroke', MINT); $('ld2').setAttribute('stroke', MINT); $('ld3').setAttribute('stroke', ALERT);
+    ['ld1', 'ld2'].forEach(function(id){ PK.fx($(id), function(t){ return { o: E.out3(P(t, A.pins, A.pins + .4)) }; }); }); PK.fx($('lss'), function(t){ var q = E.out3(P(t, A.pins, A.pins + .4)); return { o: q, ty: 8 * (1 - q) }; });
+    var grow = function(el, cx, cy, t0, t1){ PK.fx(el, function(t){ var k = E.inOut3(P(t, t0, t0 + .6)) * (1 - E.inOut3(P(t, t1, t1 + .6))); if (k <= 0) return { o: 0 }; var p = scr(400, CORD_Y, t);
+      return { tx: (p.x - cx) * (1 - k), ty: (p.y - cy) * (1 - k), s: .04 + .96 * k, o: Math.min(1, k * 6), origin: '50% 50%' }; }); };
+    grow(loupe, 370, 250, A.lp, A.back); grow(ptx, 386, 665, A.b1 + .3, A.back - .1);
+    PK.fx($('x20'), function(t){ var q = E.inOut3(P(t, A.chip, A.chip + 1.2)), p = scr(400, CORD_Y, t); return q <= 0 ? { o: 0 } : q < .25 ? { o: q * 4, tx: (p.x - 110) * (1 - q), ty: (p.y - 744) * (1 - q), s: .5 + .5 * q } : { tx: (p.x - 110) * (1 - q), ty: (p.y - 744) * (1 - q), s: .5 + .5 * q }; });
+    PL.type($('pbig'), 'display', { size: 132 }); PL.type($('psub'), 'label', { size: 40 }); PL.type($('x20'), 'label', { size: 56 }); PL.type($('lss'), 'label', { size: 36 }); PL.type($('lu2'), 'label', { size: 36 });
+    $('pbig').style.color = MINT; $('psub').style.color = SUB; $('lss').style.color = MINT; $('lu2').style.color = ALERT;
+    [].forEach.call(document.querySelectorAll('.itag,.wlab'), function(e){ PL.type(e, 'label', { size: 36 }); });
+    [].forEach.call(document.querySelectorAll('.ibig'), function(e){ PL.type(e, 'display', { size: 132 }); e.style.lineHeight = '70px'; });
+    $('big1').style.color = ALERT; $('big2').style.color = MINT; $('pbig').style.lineHeight = '70px';
+    $('en1').style.color = ALERT; $('en2').style.color = MINT; PL.type($('en1'), 'display', { size: 120 }); PL.type($('en2'), 'display', { size: 120 }); PL.type($('el1'), 'label', { size: 40 }); PL.type($('el2'), 'label', { size: 40 });
+    [].forEach.call(document.querySelectorAll('#endt .er'), function(r, i){ PK.fx(r, function(t){ var q = E.out3(P(t, A.b2 + 1.2 + .25 * i, A.b2 + 1.7 + .25 * i)); return q <= 0 ? { o: 0 } : { ty: 24 * (1 - q), o: q }; }); });
+    // ---- hook: readable from frame 0, it rides up and out as the camera dives (a move, not a fade) ----
+    PL.type(hook, 'display', { size: 68 }); hook.style.color = INK; var big = hook.querySelector('.big'); big.style.fontSize = '92px'; big.style.color = ALERT;
+    PK.fx(hook, function(t){ if (t > A.b1) return { o: 0 }; var b = band(t); return b && b.y - b.H / 2 < 100 && b.x < 20 ? { o: 0 } : null; });   /* the jacket swallows it as the camera dives (no slide, no fade) */
+    // ---- captions: every sentence but the last (the last is the end pill) ----
+    var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z0-9]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
+    var n5 = cw.length - END_N; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
     PL.type($('endcap'), 'caption', { size: 56 });
     var key = function(word, n, fb){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb }; };
-    PL.captions(st, cw, { y: .79, keys: [Object.assign(key('crawls', 1, 2), { color: ALERT }), Object.assign(key('usb', 1, A.swap + 1), { color: ALERT }), key('twenty', 1, A.port + 1), key('marked', 1, A.land - .5)] });
-    // hook: on screen and readable from frame 0 (it is not spoken: the first line says the same thing), it lifts away before the second sentence
-    var lns = hook.querySelectorAll('.ln');
-    for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -3 * g, o: 1 - g } : null; }); })(lns[li], li);
-
-    // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
+    PL.captions(st, cw, { y: .79, keys: [Object.assign(key('crawls', 1, 3), { color: ALERT }), Object.assign(key('usb', 1, s1 + 3), { color: ALERT }), Object.assign(key('twenty', 1, A.pins), { color: MINT }), Object.assign(key('gigabits', 1, A.seat), { color: MINT })] });
+    // ===== THE BEATS (kit planner: the phone is dealt before frame 0, the old cable's speed label lands as it rests) =====
     PB.plan([
-      { kind: 'deal', at: -.9, els: [phone], word: 'You' },    /* landed before frame 0: frame 0 IS the copy crawling (16 Dec cold open) */
-      { kind: 'deal', at: -.8, els: [panel], word: 'copy' },
-      { kind: 'become', at: A.swap, from: panel, to: lanes, inner: [$('lt'), $('lbig'), $('lunit'), $('lv1')], select: .4, word: 'cable' },          // the copy panel becomes the x-ray of the box cable
-      { kind: 'become', at: A.port, from: lanes, to: lanes2, inner: [$('lt2'), $('lbig2'), $('lunit2'), $('lv2'), $('x20')], select: .4, word: 'port' },  // and the x-ray of the phone's port
-      { kind: 'deal', at: A.p2in, els: [p2a], from: { x: 260, y: 0 }, word: 'cable' }                                                                  // the look-alike cable slides in from the right edge
-    ], { dur: DUR, endCard: 2.8, draw: true });
-
-    // two sideways pushes (L3d / T3b a: moves, never fades; the kit's become and into emptied the cards for two frames here and read as FLICKER on the draft):
-    // the port card slides out right as the copy panel slides in from the left; then the whole set slides out left as the save card slides in from the right
-    var push = function(t, t0, d){ return E.inOut3(P(t, t0, t0 + d)); };
-    PK.fx(lanes2, function(t){ var q = push(t, A.race, .7); return q >= 1 ? { tx: 620, o: 0 } : q > 0 ? { tx: 620 * q } : null; });   /* parked off frame, out of the save card's way */
-    PK.fx(panel2, function(t){ var q = push(t, A.race, .7), out = push(t, A.into, .8); return { tx: -620 * (1 - q) - 620 * out }; });
-    [phone, port, $('spd')].forEach(function(e){ PK.fx(e, function(t){ var out = push(t, A.into, .8); return out > 0 ? { tx: -620 * out } : null; }); });
-    PK.fx(badge, function(t){ var q = push(t, A.into, .8); return q <= 0 ? { tx: 620, o: 0 } : { tx: 620 * (1 - q) }; });   /* waits off frame and out of the checks until its push */
-    KM.cue({ t: A.race - .02, k: 'whoosh', g: .07, p: 1 }); KM.cue({ t: A.into - .02, k: 'whoosh', g: .08, p: -1 });
-    // the old plug pulls away DOWN out of frame as the new one comes in (T3b b: a move, never a fade)
-    PK.fx(plug, function(t){ var q = E.inOut3(P(t, A.pull - .2, A.pull + .6)); return { tx: 300 * q }; });   /* the old plug slides out along its own cord (a fast drop down read as FLICKER at 30 fps) */
-    // the new plug itself travels into the port (no hand-over between two copies: the draft read that swap as a one-frame FLICKER); at the landing the identical plug2 takes its place
-    var P2 = { dx: 384 - 300, dy: 546 - 434 };
-    PK.fx(p2a, function(t){ if (t >= A.land) return { o: 0 }; var q = E.inOut3(P(t, A.land - .45, A.land)); return q > 0 ? { tx: P2.dx * q, ty: P2.dy * q - 18 * Math.sin(Math.PI * q) } : null; });
-    PK.fx($('tag'), function(t){ var q = P(t, A.land - .45, A.land - .25); return q > 0 ? { o: 1 - q } : null; });
-    PK.fx(plug2, function(t){ if (t < A.land) return { o: 0 }; var u2 = t - A.land, out = E.inOut3(P(t, A.into, A.into + .8)); return { s: u2 < .3 ? 1 + .06 * Math.sin(Math.PI * u2 / .3) : 1, tx: -780 * out }; });
-    KM.cue({ t: A.land - .02, k: 'snap', g: .09, p: 0 });
-
-    // ===== THE CAST (two to three things in play in every hold, one leading) =====
-    PB.relay([{ kind: 'glow', el: $('pr'), color: 'rgba(240,166,90,.6)', d: .8 }, { kind: 'scan', el: $('fill').parentNode, color: 'rgba(255,220,180,.5)', d: .9 }, { kind: 'pop', el: $('pl'), amp: .06 }], { from: .1, until: A.swap - .3, overlap: .35, loop: true });   // the crawl: the bar barely moves, the time left glows
-    PB.relay([{ kind: 'glow', el: plug, color: 'rgba(240,166,90,.55)', d: .8 }, { kind: 'pop', el: L1[0], amp: .1 }, { kind: 'scan', el: L1[0], color: 'rgba(255,220,180,.7)', d: .6 }, { kind: 'nudge', el: $('lbig'), deg: 3 }], { from: A.swap + .6, until: A.port - .3, overlap: .35, loop: true });   // one lane works, four sit dark
-    PB.relay([{ kind: 'pop', el: $('x20'), amp: .12 }, { kind: 'glow', el: $('x20'), color: 'rgba(94,199,154,.7)', d: .9 }, { kind: 'scan', el: L2[2], color: 'rgba(200,255,230,.6)', d: .6 }], { from: A.port + 1.2, until: A.p2in - .1, overlap: .35, loop: true });   // the port could do 20x
-    PB.act('glow', A.p2in + .6, { el: $('tag'), color: 'rgba(94,199,154,.8)', d: .8 });
-    PB.act('pop', A.done + .02, { el: $('pl2'), amp: .14 });
-    PB.relay([{ kind: 'pop', el: $('pr2'), amp: .1 }, { kind: 'glow', el: $('sv2'), color: 'rgba(94,199,154,.6)', d: .8 }], { from: A.done + .25, until: A.into - .1, overlap: .3, loop: true });
-    PB.relay([{ kind: 'glow', el: $('bs2'), color: 'rgba(94,199,154,.8)', d: .8 }, { kind: 'pop', el: $('bs2'), amp: .08 }, { kind: 'glow', el: $('bs1'), color: 'rgba(240,166,90,.6)', d: .8 }], { from: A.into + .6, until: DUR - .3, overlap: .4, loop: true });
-    [[panel, 0, A.swap], [lanes, A.swap + .5, A.port], [lanes2, A.port + .5, A.race], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
-    [phone].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 1.5 * Math.sin(2 * Math.PI * t / 3.2 + i) }; }); });
-
-    // ===== ONE CAMERA JOURNEY: along the cable to the plug, back to the port, out to the save card =====
-    PK.camera($('world'), { viewport: st, focal: [270, 480], x: 270, y: 480 });
-    PK.cameraTo({ x: 262, y: 480 }, { z: 1.06, at: -.05, d: .01, fast: true, id: 'open-in' });                        // frame 0: a little close, already mid-copy
-    PK.cameraTo({ x: 272, y: 484 }, { z: 1.08, at: .1, d: Math.max(1, A.swap - .4), id: 'lean' });                    // a slow lean while the bar crawls
-    PK.cameraTo({ x: 278, y: 488 }, { z: 1.06, at: A.swap - .2, d: .7, id: 'to-plug' });                               // glide down the cable to its plug
-    PK.cameraTo({ x: 278, y: 490 }, { z: 1.08, at: A.swap + .55, d: Math.max(.8, A.port - .8 - A.swap), id: 'lean-plug' });          // keep leaning in on the plug while the one lane works
-    PK.cameraTo({ x: 258, y: 480 }, { z: 1.1, at: A.port - .2, d: .7, id: 'to-port' });
-    PK.cameraTo({ x: 254, y: 478 }, { z: 1.13, at: A.port + .55, d: Math.max(.8, A.p2in - .7 - A.port), id: 'lean-port' });           // and on the port while its five lanes run                                // back to the phone's port
-    PK.cameraTo({ x: 284, y: 482 }, { z: 1.06, at: A.p2in - .1, d: .6, id: 'to-new' });                                 // meet the new cable
-    PK.cameraTo({ x: 270, y: 480 }, { z: 1, at: A.into - .3, d: .7, id: 'pull-out' });
-    PK.cameraTo({ x: 270, y: 476 }, { z: 1.03, at: A.into + .5, d: Math.max(1, DUR - A.into - .6), id: 'end-lean' });                                   // pull back for the save card
-    // hand cues only for what the kit cannot see: the plug pulling out, the race's tiles
-    KM.cue({ t: A.pull - .02, k: 'whoosh', g: .08, p: -2 });
-    tileT.forEach(function(t0, i){ if (t0 > 0) KM.cue({ t: t0 - .02, k: i % 3 ? 'tick' : 'spark', g: .06, p: 2 + i }); });
-    ['stack', 'world', 'hook', 'endcap', 'panel', 'fill', 'pr', 'pl', 'lanes', 'lbig', 'lv1', 'lanes2', 'lbig2', 'lv2', 'x20', 'panel2', 'fill2', 'pl2', 'pr2', 'phone', 'scr', 'port', 'plug', 'plug2', 'p2a', 'tag', 'badge', 'bp1', 'bp2', 'bs1', 'bs2', 'spd', 'sv', 'sv2', 'spk', 'smf'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'the planner cues (deals, becomes, travel), the plug whoosh, the tile ticks and the ring cover it'); });
+      { kind: 'deal', at: -.9, els: [phone], word: 'You' },
+      { kind: 'deal', at: -.85, els: [cabA], word: 'plug' }
+    ], { dur: DUR, endCard: END_HOLD, draw: true });
+    // ===== THE CAST (something alive in every hold) =====
+    PB.relay([{ kind: 'glow', el: $('s2'), color: 'rgba(240,166,90,.6)', d: .8 }, { kind: 'scan', el: $('strk'), color: 'rgba(255,220,180,.5)', d: .9 }], { from: .2, until: A.d1 - .3, overlap: .35, loop: true });
+    PB.relay([{ kind: 'glow', el: $('tw1'), color: 'rgba(240,166,90,.6)', d: .8 }, { kind: 'scan', el: $('tw1'), color: 'rgba(255,220,180,.6)', d: .9 }], { from: A.o1 + .4, until: A.c1 - .1, overlap: .4, loop: true });
+    PB.relay([{ kind: 'pop', el: $('x20'), amp: .1 }, { kind: 'glow', el: $('pbig'), color: 'rgba(94,199,154,.55)', d: .9 }], { from: A.chip + .6, until: A.back - .1, overlap: .35, loop: true });
+    PB.act('glow', A.inB + .9, { el: $('tagB'), color: 'rgba(94,199,154,.8)', d: .8 });
+    PB.relay([{ kind: 'glow', el: $('ss1'), color: 'rgba(94,199,154,.55)', d: .8 }, { kind: 'scan', el: $('ss1'), color: 'rgba(200,255,230,.6)', d: .9 }], { from: A.o2 + .4, until: A.c2 - .1, overlap: .4, loop: true });
+    PB.act('pop', A.done + .02, { el: $('s2'), amp: .14 });
+    PB.relay([{ kind: 'glow', el: $('tagB'), color: 'rgba(94,199,154,.7)', d: .8 }, { kind: 'glow', el: $('labA'), color: 'rgba(240,166,90,.55)', d: .8 }], { from: A.done + .3, until: DUR - .2, overlap: .4, loop: true });
+    PK.fx(phone, function(t){ return { ty: 1.2 * Math.sin(2 * Math.PI * t / 3.4) }; });
+    // ===== SOUND the kit cannot see: the dives, the plug, the tiles =====
+    KM.cue({ t: A.d1 - .02, k: 'whoosh', g: .07, p: 1 }); KM.cue({ t: A.b1 - .02, k: 'whoosh', g: .06, p: -1 });
+    KM.cue({ t: A.d2 - .02, k: 'whoosh', g: .07, p: 2 }); KM.cue({ t: A.b2 - .02, k: 'whoosh', g: .06, p: -2 });
+    KM.cue({ t: A.out - .02, k: 'whoosh', g: .05, p: -3 }); KM.cue({ t: A.seat - .02, k: 'snap', g: .09, p: 0 });
+    for (var tc = Math.ceil((A.o1 + .3) * 2) / 2; tc < A.c1; tc += 3.5) KM.cue({ t: tc, k: 'tick', g: .03, p: -4 });
+    for (var tq = A.o2 + .3; tq < A.c2; tq += .5) KM.cue({ t: tq, k: 'tick', g: .02, p: 5 });
+    [1, 2, 9, 10].forEach(function(k, n){ KM.cue({ t: A.pins + .1 * n - .02, k: 'tick', g: .04, p: 3 + n }); });
+    KM.cue({ t: A.chip - .02, k: 'spark', g: .05, p: 4 });
+    thT.forEach(function(t0, i){ if (t0 > A.b2 + .2) KM.cue({ t: t0 - .02, k: i % 2 ? 'tick' : 'spark', g: .05, p: 2 + i }); });
+    ['world', 'hook', 'endcap', 'endt', 'phone', 'scr', 'sheet', 'sfill', 's2', 'cabA', 'cabB', 'tagB', 'labA', 'in1', 'in2', 'tl1', 'tl2', 'jt', 'jb', 'loupe', 'ptx', 'x20', 'pbig', 'tongue', 'port'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'the dives, the plug moves, the pins, the tiles and the ring carry cues'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, n.getAttribute('data-pl') === 'world' ? 'tree' : 'self', n.getAttribute('data-pl') === 'world' ? 'the living world drifts under the bed' : 'an act actor: its act carries the cue'); });
-    window.HOLDS = [[DUR - 2.8, DUR]];
-    window.CALM = { dur: DUR, beats: [[0, A.swap, 'the copy crawls on the box cable'], [A.swap, A.p2in, 'the box cable is USB 2, the port is 20x faster'], [A.p2in, A.into, 'a 10 Gb/s cable goes in, the copy races'], [A.into, DUR, 'same look, different speed']],
-      steps: [[0, A.swap - .05], [A.swap - .05, A.port - .1], [A.port - .1, A.p2in - .15], [A.p2in - .15, A.into - .1], [A.into - .1, DUR, 'loop']],
-      moves: [[A.swap - .2, A.swap + .5, 'the camera glides to the plug'], [A.port - .2, A.port + .5, 'the camera glides back to the port'], [A.pull, A.land + .1, 'the old plug pulls away, the new one travels in'], [A.land + .15, A.done, 'the copy races'], [A.race, A.race + .7, 'the port card slides out, the copy slides in'], [A.into, A.into + .8, 'the set slides out, the save card slides in']] };
+    window.HOLDS = [[DUR - END_HOLD, DUR]];
+    window.CALM = { dur: DUR, beats: [[0, A.d1, 'the copy crawls on the box cable'], [A.d1, A.b1, 'inside the box cable: one USB 2 pair'], [A.b1, A.back, 'the port could do 20x'], [A.back, A.d2, 'a 10 Gb/s cable goes in'], [A.d2, A.b2, 'inside it: SuperSpeed pairs, tiles stream'], [A.b2, DUR, 'same look, different speed']],
+      steps: [[0, A.d1], [A.d1, A.b1], [A.b1, A.back], [A.back, A.d2], [A.d2, A.b2], [A.b2, DUR, 'loop']],
+      moves: [[A.d1, A.o1 + .5, 'the camera dives into the cord, the jacket parts'], [A.c1, A.b1 + 1.5, 'the jacket closes, the camera backs out to the port'], [A.lp, A.lp + .6, 'the loupe opens out of the port'], [A.back, A.back + 1.9, 'the camera pulls back, the loupe folds into the port'], [A.out, A.seat, 'the old cable slides out and rests, the new one slides in and seats'], [A.d2, A.o2 + .5, 'the camera dives into the new cord'], [A.c2, A.b2 + 1.8, 'the camera backs all the way out']] };
+    // the hero box for the checks (data-subject): the phone's videos in the world, the working pair inside each cable, the plug at the port
+    var WB = function(t, l, tp, r, b){ var p = scr(l, tp, t), q = scr(r, b, t); return [p.x, p.y, q.x, q.y]; };
+    PK.fx($('subj'), function(t){ var bx = t < A.d1 + .5 ? WB(t, 62, 414, 382, 466) : t < A.c1 + 1 ? [40, 422, 500, 478] : t < A.back + .9 ? WB(t, 398, 475, 462, 503) : t < A.d2 + .5 ? WB(t, 62, 414, 382, 466) : t < A.c2 + 1 ? [40, 488, 500, 532] : WB(t, 62, 414, 382, 466);
+      return { tx: bx[0], ty: bx[1], sx: Math.max(.01, (bx[2] - bx[0]) / 100), sy: Math.max(.01, (bx[3] - bx[1]) / 100), origin: '0 0' }; });
+    window.TRANSITIONS = [[+A.d1.toFixed(2), +(A.o1 + .5).toFixed(2), 'zoom'], [+A.c1.toFixed(2), +(A.b1 + 1.5).toFixed(2), 'zoom'], [+A.d2.toFixed(2), +(A.o2 + .5).toFixed(2), 'zoom'], [+A.c2.toFixed(2), +(A.b2 + 1.8).toFixed(2), 'zoom']];
+    window.__A = A;
     PK.publish();
-    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .8;
+    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;
   }
-  function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .05, W5[0].s - 1.4, (A.into || 0) + .3));
-    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 6 ? MINT : INK) : '#8e98a6'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+  function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .05, W5[0].s - 1.2, (A.b2 || 0) + 1.0));
+    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 7 ? '#14603f' : '#0b0e12') : '#4a5870'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
-  window.DUR = DUR; window.PL_END_CARD = 2.8; window.seek = seek; window.render = seek; window.DURATION = DUR;
+  window.DUR = DUR; window.PL_END_CARD = END_HOLD; window.seek = seek; window.render = seek; window.DURATION = DUR;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { build(v.words); } };
   var go = function(){ build(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; };
   (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 2500); })]) : Promise.resolve()).then(go);
