@@ -51,21 +51,21 @@
   },
   "palette": {
    "ground": [
-    "#12110a",
-    "#2c2a17",
-    "#221f10"
+    "#0b1420",
+    "#30486a",
+    "#283d5a"
    ],
-   "lead": "#6cc8ff",
+   "lead": "#5fd6ad",
    "support": [
-    "#d8c56f",
-    "#c7cf72",
-    "#e0b866",
-    "#5c4f22"
+    "#e3c093",
+    "#dcb487",
+    "#d8ad86",
+    "#34506f"
    ],
-   "alert": "#ff7a5c",
+   "alert": "#f0705a",
    "ink": [
-    "#f6f1dc",
-    "#bdb48e"
+    "#eef3f8",
+    "#9fb2c6"
    ]
   },
   "subject": [

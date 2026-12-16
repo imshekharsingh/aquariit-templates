@@ -88,3 +88,7 @@ HAND-OFF from the critic (to the Producer, 15 Dec): NOT READY, 34/50, LOCKED: 2 
 2. The question no longer drops 30 px before it lifts away, so its third line sits clear of the page's top edge from frame 0.
 3. Loop bloom: the save card now stays until the full screen has grown over it, and the calm mood's glow is darker, so no pale pool shows at 18.9-19.0 s.
 Local PREFLIGHT-ALL PASS 33c0e1ef. Nice-to-haves 4-12 left for a later round (cost cap).
+
+## CLIENT NOTE on draft #2 and fix (16 Dec)
+DRAFT #2 (16 Dec 2026): Not yet: "I don't like the finish and colour combination here ... glitched borders at the edges. Last reels we finalised looked richer"; "75 looked colour-wise better than 76".
+CLIENT D2: one colour family (75 logic: blue-night frame family, ONE warm sand content family, coral only on the problem, mint only on the fix); card rims no longer take the mood tint (PL.card mood 0: the tint drew a coral hairline on blue cards); the "Drawn" chip sits inside the code card; tiles carry a small photo thumbnail and soft light instead of flat bars; tile window close to the card colour (no dark ring); the full-screen header is gone before the shrink. Local PREFLIGHT-ALL PASS b3619f82 (COLOUR ROLES PASS, HARMONY PASS). Draft #3 next.
