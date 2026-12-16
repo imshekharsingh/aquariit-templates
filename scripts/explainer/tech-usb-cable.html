@@ -93,7 +93,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#090b0e}
     <div id="bp2" class="bp"><div class="plug"><div class="boot"></div><div class="tip"></div></div><div class="bspd" id="bs2">10 Gb/s</div><div class="bm"><i id="bf2"></i></div></div>
     <div id="bs" class="a">Check the cable first.</div></div>
   </div>
-  <div id="endcap" class="a"><span>Same</span> <span>look,</span> <span>different</span> <span>speed,</span><br><span>so</span> <span>check</span> <span>the</span> <span>cable</span> <span>first.</span></div>
+  <div id="endcap" class="a"><span>Same</span> <span>look,</span> <span>different</span> <span>speed:</span><br><span>check</span> <span>the</span> <span>cable.</span></div>
 </div>
 <script>
 (function(){
@@ -2411,7 +2411,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "You plug in your iPhone to copy videos, and the bar crawls. The cable from the box looks fine, but it's only USB 2. Your iPhone Pro's port is about twenty times faster. Use a cable marked ten gigabits, and it's done in minutes. Same look, different speed, so check the cable first.", DUR = 20, HOOK_N = 0;
+  var TEXT = "You're copying videos from your iPhone, and the bar crawls. The cable from the box looks fine, but it only does USB 2. Your iPhone Pro's port is about twenty times faster. A cable marked ten gigabits finishes in minutes. Same look, different speed: check the cable.", DUR = 19.4, HOOK_N = 0;
   var ALERT = '#f0a65a', MINT = '#5ec79a', INK = '#eef1f6', SUB = '#9aa6b6', KEY = '#6fa8ff', DARK = '#1a1f26';
   var W5 = [], st = $('st'), V, A = {}, words = null;
   // the copy's progress: a crawl on the box cable (USB 2), a race once the 10 Gb/s cable is in
@@ -2486,7 +2486,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; });
     // captions: every spoken sentence but the last (the last sits in the end pill)
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
-    var n5 = cw.length - 9; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
+    var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
     PL.type($('endcap'), 'caption', { size: 56 });
     var key = function(word, n, fb){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb }; };
     PL.captions(st, cw, { y: .79, keys: [Object.assign(key('crawls', 1, 2), { color: ALERT }), Object.assign(key('usb', 1, A.swap + 1), { color: ALERT }), key('twenty', 1, A.port + 1), key('marked', 1, A.land - .5)] });
@@ -2500,7 +2500,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       { kind: 'deal', at: -.8, els: [panel], word: 'copy' },
       { kind: 'become', at: A.swap, from: panel, to: lanes, inner: [$('lt'), $('lbig'), $('lunit'), $('lv1')], select: .4, word: 'cable' },          // the copy panel becomes the x-ray of the box cable
       { kind: 'become', at: A.port, from: lanes, to: lanes2, inner: [$('lt2'), $('lbig2'), $('lunit2'), $('lv2'), $('x20')], select: .4, word: 'port' },  // and the x-ray of the phone's port
-      { kind: 'deal', at: A.p2in, els: [p2a], from: { x: 260, y: 0 }, word: 'Use' },                                                                  // the look-alike cable slides in from the right edge
+      { kind: 'deal', at: A.p2in, els: [p2a], from: { x: 260, y: 0 }, word: 'cable' },                                                                  // the look-alike cable slides in from the right edge
       { kind: 'travel', land: A.land, el: plug2, from: p2a, slot: port, reward: 'pop', d: .45, word: 'gigabits' },                                       // and travels into the port
       { kind: 'become', at: A.race, from: lanes2, to: panel2, inner: [$('pt2'), $('ps2'), $('pl2'), $('pr2')], select: .4, word: 'done' },         // the port card becomes the copy again: racing
       { kind: 'into', at: A.into, out: [panel2, phone, plug2, port, $('spd')], 'in': [badge], rise: .05, word: 'Same' }
@@ -2508,7 +2508,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
     // the old plug pulls away DOWN out of frame as the new one comes in (T3b b: a move, never a fade)
     PK.fx(plug, function(t){ var q = E.in3 ? E.in3(P(t, A.pull, A.pull + .5)) : Math.pow(P(t, A.pull, A.pull + .5), 3); return { tx: 40 * q, ty: 520 * q, rz: 8 * q }; });
-    PK.fx(p2a, function(t){ return t >= A.land - .45 ? { o: 0 } : null; });
+    PK.fx(p2a, function(t){ return t >= A.land - .4 ? { o: 0 } : null; });   /* plug2 sits on it from land - .45: no one-frame gap (FLICKER) */
 
     // ===== THE CAST (two to three things in play in every hold, one leading) =====
     PB.relay([{ kind: 'glow', el: $('pr'), color: 'rgba(240,166,90,.6)', d: .8 }, { kind: 'scan', el: $('fill').parentNode, color: 'rgba(255,220,180,.5)', d: .9 }, { kind: 'pop', el: $('pl'), amp: .06 }], { from: .1, until: A.swap - .3, overlap: .35, loop: true });   // the crawl: the bar barely moves, the time left glows
@@ -2545,7 +2545,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .8;
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .05, W5[0].s - 1.4, (A.into || 0) + .3));
-    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 7 ? MINT : INK) : '#8e98a6'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 6 ? MINT : INK) : '#8e98a6'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.8; window.seek = seek; window.render = seek; window.DURATION = DUR;
