@@ -138,6 +138,11 @@
     13.3,
     13.8,
     "declared: the tiles freeze one by one on \"servers\" (each stops dead and frosts over)"
+   ],
+   [
+    12.45,
+    12.9,
+    "declared: the restart arrow gives up and the freeze starts (LEDs turn coral row by row)"
    ]
   ]
  },
