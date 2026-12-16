@@ -1,0 +1,51 @@
+# showreel-79-aspect (web; Web reel auto-build run, Wed 16 Dec 20:10 IST; posts Thu 17 Dec 14:00 IST after the client's Good)
+
+The reel card (studio-handover skill):
+IDEA: a photo that loads late shoves the button under your thumb; aspect-ratio reserves the image's box before it loads, so nothing moves. One glossy shop card is the hero (Ref 42 grammar: still camera, one hero spot, each owner grows out of the last).
+CLIENT'S WORDS: 16 Dec: 40-45/50 every reel; motion as one journey, never "lies flat, does something, goes away"; a told, mature story; storyboard judged before code (design/storyboard-first.md); Ref 42 grammar + richness (illustrated glossy hero, colourful small tiles, warm ground light).
+IMPROVEMENTS OVER 78: a fault the viewer felt on their own phone (topic test), the broken result by 0.45 s, a true replay with a ruler and a ghost, the fix shown as a reload into the reserved box (nothing slides), the same tap landing.
+STEP: board v1.1 (critic projected 36 -> 41-42 with its 6 changes), new scene scripts/explainer/79-aspect.html, local checks.
+NEXT: preflight-all PASS -> draft run -> critic round -> grade in the app -> client Good / Not yet.
+TRIED AND REJECTED: a "Sponsored" strip under the button as the wrong-tap target (the shoved button's old spot is the photo, so the tap would not land there: critic board round 1).
+
+## SCOUT
+SCOUT (16 Dec): topic = image loads late and shoves the button (aspect-ratio), set for the next web reel by the 16 Dec weekly audit (layout-jump winner theme; never built: 65-lazy was loading="lazy").
+FACTS: CONFIRMED MDN aspect-ratio (read 16 Dec 2026): "The aspect-ratio CSS property allows you to define the desired width-to-height ratio of an element's box."; for a replaced element like <img>, a given ratio is used until the content loads; Baseline widely available since September 2021.
+DO NOT SAY: that aspect-ratio makes a photo load faster; that it fixes every layout shift.
+SCOUT: DONE 16 Dec
+
+## SCRIPT
+SCRIPT: You go to tap Add to cart, and the whole page jumps. / A photo loaded late, and it shoved your button down. / The browser never knew how tall that photo was. / So tell it up front: aspect ratio, four by three. / Now the space is saved before it loads, and nothing moves. / Send this to whoever built your shop.
+SCRIPT: TIMED 16 Dec on the real voice (voice check run 49822908409, speed .9): 3.28 / 3.28 / 3.18 / 3.74 / 3.80 / 2.20 s (2.7-3.7 w/s), 55 words; voice.at 0.2 / 4.0 / 7.85 / 11.6 / 15.9 / 20.2, DUR 24.5.
+
+## CLIENT
+CURRENT DRAFT: none yet.
+
+## LOCKED
+- the channel theme: a night ground with a living world, coral only on the problem, mint only on the fix.
+- several story elements in play at once in every hold (client 13 Dec 13:41).
+- text measured as drawn stays 36 px+ at 1080; one outline per card (client 14 Dec).
+- Ref 42 grammar: still camera, one hero spot, things grow out of each other; never a slideshow of static cards (client 16 Dec).
+
+PREMIUM: animation 7/10, cleanliness 7/10, premium 7/10 (the builder's own read of the local stills; the critic's read follows on the draft)
+
+## MANDATORY GATE (design/mandatory.md; builder's evidence from the local stills and PREFLIGHT-ALL on 16 Dec)
+1. Topic: PASS: weekly audit 16 Dec (layout jumps); not built before; one fix; a real CSS property (MDN)
+2. Frame 0: PASS: AUTO SUBJECT FILL: 48% at frame 0; the shop card finished, the thumb mid-descent, hook on at 0.0; the photo snaps in at 0.25 s and the thumb lands on it at 0.45 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; card x 90-450, y 186-674 css; hook y 56-160; tiles x 18-524
+4. No overlap: PASS: AUTO OVERLAP: none; TEXT CLEAR (preflight, every 0.25 s)
+5. Motion: PASS: snap, wrong tap, zoom sheet, rewind, slow replay with ruler and ghost, window out of the slot line, row flip to CSS, token on an arc, card reload, photo lands, tap lands, take-away
+6. Subtitles: PASS: word-by-word pill, key words jumps / late / tall (coral), three / moves (mint)
+7. Voice: PASS: AUTO voice fits (24.5 s); 6 timed sentences, 55 words (SCRIPT section)
+8. Sound: PASS: one cue per story beat, at most 4 a second; PS score tense -> lift -> resolve; bed .7
+9. Payoff: PASS: the same tap lands (Added, cart 1) and the take-away code card, end hold 2.1 s
+10. Facts: PASS: MDN aspect-ratio (read 16 Dec 2026)
+11. Post data: PASS: captions.json showreel-79-aspect, channel web, postOn 2026-12-17 14:00, hidden true until the client's Good
+12. Review file: PASS: this file, reel card at the top
+13. After the render: pending
+14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change grows out of the hero spot
+15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
+16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 1.1, 5 declared transitions); one card, one camera
+17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 130 of 130 animated elements have a cue (100%): ok; kit sound on every beat
+PREFLIGHT-ALL: PASS 2eda714e (showreel-79-aspect, 113 s)

@@ -6242,5 +6242,41 @@
    "payoff": "tip",
    "source": "plan"
   }
+ },
+ "showreel-79-aspect": {
+  "channel": "web",
+  "postOn": "2026-12-17",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Page jumps right as you tap? A late-loading image shoved your button. One CSS line keeps it still. 📸\n\nThe browser doesn't know how tall a photo is until it arrives, so it gives it no space. When the photo finally loads, everything under it gets pushed down, and your tap lands on the wrong thing.\n\nThe fix: tell the browser the image's shape up front.\n\n.product img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\n\nNow the box is reserved before the photo loads, and nothing moves.\n\nMDN: aspect-ratio sets the preferred width-to-height ratio of an element's box. Baseline, widely available since September 2021.\n\nSend this to whoever built your shop.",
+  "aiLabel": false,
+  "about": "aspect-ratio reserves an image box before the photo loads, so a late photo cannot shove the button under your thumb",
+  "concept": "Ref 42 grammar: one glossy shop card; the late photo shoves Add to cart, slow replay with a ruler, the img tag gets aspect-ratio 4 / 3, the card reloads with the box reserved and the tap lands",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Page jumps",
+    "as you tap?"
+   ],
+   "t": 0.6
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#webdesign",
+   "#ux"
+  ],
+  "keywords": [
+   "css aspect-ratio",
+   "layout shift images",
+   "page jumps when images load",
+   "cumulative layout shift fix",
+   "image placeholder css",
+   "reserve space for images",
+   "prevent layout shift"
+  ],
+  "palette": "black",
+  "style": "bouncy"
  }
 }
