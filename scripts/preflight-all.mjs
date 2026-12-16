@@ -71,6 +71,8 @@ const previewAndQa = async () => {
   const total = +(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', silent], { encoding: 'utf8' }).stdout) || 20;
   const mux = await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, ...(voice ? ['-i', voice] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-t', String(total), mp4]);
   if (mux.code) { fail('PREVIEW', '-', 'mux failed: ' + mux.out.slice(-200)); return; }
+  // seek.mjs wrote the subject box next to the silent file; Output QA reads <preview>.subject*.json (16 Dec: HARMONY H6 read the default zone without this)
+  for (const f of readdirSync(work).filter((x) => /^preview-silent\.subject\d+\.json$/.test(x))) copyFileSync(join(work, f), join(work, f.replace('preview-silent', 'preview')));
   log(`PREVIEW: ${mp4} (360x640, 10 fps, ${total.toFixed(1)} s, ${voice ? 'real voice' : 'silent: fake voice timings'}) built in ${Math.round((Date.now() - t0) / 1000)} s`);
   const qa = await run('python3', ['scripts/qa/output-qa.py', mp4, cfgPath, '--fails', join(work, 'oqa-fails.txt')], { env: { OQA_PREVIEW: '1' } });
   writeFileSync(join(work, 'oqa.txt'), qa.out);

@@ -4,7 +4,12 @@
   "crisp",
   "bouncy",
   "glide",
-  "paper"
+  "paper",
+  {
+   "reel": "showreel-tech-azure-outage",
+   "style": "glide",
+   "date": "2026-12-16"
+  }
  ],
  "used": [
   {
