@@ -1,7 +1,7 @@
 {
  "reel": "showreel-80-anchor-flip",
  "ch": "web",
- "pick": "C",
+ "pick": "B",
  "moments": [
   "0.5 s: the menu sliced by the edge",
   "13 s: the code ties it to its button",
@@ -17,13 +17,13 @@
   },
   {
    "id": "B",
-   "line": "Daylight studio: warm paper ground, white window, cobalt menu, tangerine fault",
+   "line": "Ref 42 indigo night (your 9/10 reference): navy glass window, warm rose lift behind it, orange dots, one orange at a time",
    "img": "board-B.jpg",
    "video": "sample-B.mp4"
   },
   {
    "id": "C",
-   "line": "Cobalt glass: deep blue ground, frosted glass window, the sunset photo and mint fix stand out most",
+   "line": "Spruce and saffron (last approved Turns Out look): deep spruce ground, cream window, saffron fix, rose fault",
    "img": "board-C.jpg",
    "video": "sample-C.mp4"
   }

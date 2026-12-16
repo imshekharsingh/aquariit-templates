@@ -72,18 +72,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 #base{left:0;top:184px;width:540px;text-align:center}
 #base div{display:inline-block}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
-/* LOOK B: daylight studio (cream paper ground, white window, cobalt menu, tangerine fault) */
-body[data-look=B] #st{background:linear-gradient(180deg,#f3ece2 0%,#ebe2d4 55%,#ded2c0 100%)}
-body[data-look=B] #win{background:linear-gradient(180deg,#ffffff,#f4f0ea);box-shadow:0 0 0 1px rgba(60,40,20,.08),0 30px 60px rgba(90,60,30,.22),0 8px 16px rgba(90,60,30,.12)}
-body[data-look=B] #menu,body[data-look=B] #code{background:linear-gradient(180deg,#2c3f9e,#1f2d78)}
-body[data-look=B] #dots{background:linear-gradient(180deg,#2c3f9e,#1f2d78)}
-body[data-look=B] #hook{color:#2a1a10} body[data-look=B] #lbl{color:#16865f;text-shadow:none}
-body[data-look=B] #hook b{color:#e2552f}
-/* LOOK C: cobalt glass (deep blue ground, frosted glass window, lime fix accent) */
-body[data-look=C] #st{background:radial-gradient(120% 80% at 50% 35%,#1d3fa8 0%,#10246a 45%,#070f33 100%)}
-body[data-look=C] #win{background:linear-gradient(180deg,rgba(220,232,255,.92),rgba(186,204,246,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 1px rgba(255,255,255,.3),0 34px 64px rgba(0,8,40,.6)}
-body[data-look=C] #menu,body[data-look=C] #code{background:linear-gradient(180deg,#0d1640,#080e2c)}
-body[data-look=C] #nm,body[data-look=C] #wtt{color:#10204a} body[data-look=C] #nm2{color:#3a4f86}
+/* LOOK B: Ref 42 indigo night (design/ref-42-study/moments.md: ground #111320 -> #0c0c14, lift warmed to #683e48, glossy navy window, one orange at a time) */
+body[data-look=B] #st{background:linear-gradient(180deg,#111320 0%,#16172c 50%,#0c0c14 100%)}
+body[data-look=B] #win{background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(170,180,255,.14),0 34px 64px rgba(0,0,0,.6)}
+body[data-look=B] #wtt,body[data-look=B] #nm{color:#ecede9} body[data-look=B] #wbar{border-bottom-color:rgba(255,255,255,.08)} body[data-look=B] .ch{background:rgba(255,255,255,.08)}
+body[data-look=B] #menu,body[data-look=B] #code{background:linear-gradient(180deg,#3b3f7a,#2a2d5e)} body[data-look=B] #dots{background:linear-gradient(180deg,#e58c6c,#c24c32)}
+body[data-look=B] #hook b,body[data-look=B] .bad{color:#f0a487} body[data-look=B] #cutl{background:#da7657} body[data-look=B] #ghost{border-color:rgba(218,118,87,.95)} body[data-look=B] #rul{border-color:#da7657}
+/* LOOK C: spruce and saffron (the client's last approved Turns Out look, 16 Dec): deep spruce ground, cream window, spruce menu, saffron fix, rose fault */
+body[data-look=C] #st{background:linear-gradient(180deg,#123630 0%,#0d2723 50%,#06130f 100%)}
+body[data-look=C] #win{background:linear-gradient(180deg,#f6eedc,#e6d6b4);box-shadow:inset 0 1px 0 rgba(255,252,240,.6),0 0 0 1px rgba(255,245,220,.16),0 34px 64px rgba(0,0,0,.55)}
+body[data-look=C] #menu,body[data-look=C] #code{background:linear-gradient(180deg,#1b443b,#112e28)} body[data-look=C] #dots{background:linear-gradient(180deg,#1b443b,#112e28)}
+body[data-look=C] #hook b,body[data-look=C] .bad{color:#f28a9c} body[data-look=C] #cutl{background:#e8607a} body[data-look=C] #ghost{border-color:rgba(232,96,122,.95)} body[data-look=C] #rul{border-color:#e8607a}
+body[data-look=C] #lbl,body[data-look=C] .good,body[data-look=C] #tok,body[data-look=C] .mt{color:#f7cc6e} body[data-look=C] #rul2{border-color:#f2b43b}
+body[data-look=C] .good,body[data-look=C] #tok{background:linear-gradient(180deg,#3b3216,#2a230e)} body[data-look=C] #lbl{text-shadow:0 0 24px rgba(242,180,59,.35)}
 </style>
 </head>
 <body data-look="A">
@@ -2455,7 +2456,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var back = function(k){ var c = 1.70158 * 1.1; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
   var appear = function(k){ return cl(k / .25, 0, 1); };
   var TEXT = "You tap the three dots, and half the menu is cut off. It always opens to the right, even with no room. Now CSS can tie a menu to its button: anchor positioning. Add one fallback, flip inline, and it opens where there's room. Every big browser has it. No menu falls off the screen again.";
-  var ALERT = '#f08a6e', MINT = '#5fd6ad', INK = '#f6ece0';
+  var LKG = new URLSearchParams(location.search).get('look') || document.body.dataset.look || 'A';
+  var LOOKS = { A: { fx: '95,214,173', fx2: FX2, bad: BAD, fix: '#5fd6ad', alert: '#f08a6e' },   // A: last approved web set (79 look C)
+    B: { fx: '95,214,173', fx2: FX2, bad: '218,118,87', fix: '#5fd6ad', alert: '#da7657' },   // B: Ref 42 indigo night (one orange at a time)
+    C: { fx: '242,180,59', fx2: '247,204,110', bad: '232,96,122', fix: '#f2b43b', alert: '#e8607a' } }[LKG] || {};   // C: spruce and saffron (last approved Turns Out look)
+  var FX = LOOKS.fx, FX2 = LOOKS.fx2, BAD = LOOKS.bad;
+  var ALERT = LOOKS.alert, MINT = LOOKS.fix, INK = '#f6ece0';
   var st = $('st'), V, A = {}, DUR = 25.0, T;
   // menu geometry (screen css px): the dots' right edge x 302 / left edge 250; menu 180 x 172 from y 328; window right edge 390
   var MX = 302, MXL = 250, MY = 328, MW = 180, MH = 172, EDGE = 390;
@@ -2480,7 +2486,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install(); tiles();
-    var LK0 = document.body.dataset.look || 'A'; T = PL.use('web', { ground: LK0 === 'B' ? '#e9dfcf' : LK0 === 'C' ? '#0d1f5e' : '#140e14', accent: MINT, text: INK });
+    var LK0 = document.body.dataset.look || 'A'; T = PL.use('web', { ground: LK0 === 'B' ? '#111320' : LK0 === 'C' ? '#0d2723' : '#140e14', accent: MINT, text: INK });
     S = [S[0] || .2, S[1] || 4.6, S[2] || 8.85, S[3] || 14.6, S[4] || 19.75];
     // ---- beats (storyboard v2; each on a voice word) ----
     A.open = -.3; A.cut = .3; A.ghost = at('half', 1, 1.6) - .1; A.fold1 = S[1] - .75;
@@ -2495,8 +2501,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- colour story: coral light while the menu is cut, mint once it flips, warm gold at the end ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
     var LK = document.body.dataset.look || 'A', GR = { A: [['#120f1c', '#e8845c'], ['#0b1216', '#5fd6ad'], ['#130f0b', '#d8c09a']],   // A: warm plum night (last approved set)
-      B: [['#e9dfcf', '#f4b48c'], ['#e2e8de', '#9fe0c6'], ['#ece2d2', '#f2cf9a']],   // B: daylight studio, warm paper
-      C: [['#0d1f5e', '#5a86ff'], ['#0b2152', '#5fd6ad'], ['#101c55', '#8fb0ff']] }[LK] || [];   // C: cobalt glass
+      B: [['#111320', '#683e48'], ['#0e1424', '#3f7f74'], ['#121326', '#683e48']],   // B: Ref 42 indigo night, lift warmed to #683e48
+      C: [['#0d2723', '#7a4a3c'], ['#0e2a24', '#c9922e'], ['#0d2622', '#d8b26a']] }[LK] || [];   // C: spruce night, saffron light
     if (PL.grade) PL.grade([[0, { ground: GR[0][0], glow: GR[0][1] }], [A.flip0 - .1, { ground: GR[1][0], glow: GR[1][1] }, .35], [A.end0, { ground: GR[2][0], glow: GR[2][1] }]]);
     PB.style('bouncy'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.flip0 - .1, 'lift'], [A.br, 'resolve']] });
     // ---- captions ----
@@ -2532,7 +2538,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       o2 = out(P(t, A.re + i * .06, A.re + i * .06 + .22)), f3 = io(P(t, A.loop + (2 - i) * .07, A.loop + (2 - i) * .07 + .25));
     return t < A.re ? o1 * (1 - f1) : o2 * (1 - f3); }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.flip0 == null) return;
-    var mood = t < A.flip0 ? 0 : t < A.end0 ? 1 : 2, gl = [[232, 132, 92], [95, 214, 173], [240, 170, 120]][mood], warm = .08 + .02 * Math.sin(t * 2.2);
+    var mood = t < A.flip0 ? 0 : t < A.end0 ? 1 : 2, gl = [LKG === 'C' ? [232, 96, 122] : LKG === 'B' ? [104, 62, 72] : [232, 132, 92], FX.split(',').map(Number), [240, 170, 120]][mood], warm = .08 + .02 * Math.sin(t * 2.2);
     $('glow').style.background = 'radial-gradient(circle at 40% 42%,rgba(' + gl + ',' + warm.toFixed(3) + ') 0%,rgba(' + gl + ',.07) 30%,rgba(24,16,10,0) 60%)';
     $('pool').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',' + (.11 + .02 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(' + gl + ',0))';
     // 1. the window: idle drift, tiny tilt; sheen and photo life
@@ -2541,7 +2547,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     $('sunh').setAttribute('r', (54 + 5 * Math.sin(t * 2)).toFixed(1)); $('stk').setAttribute('x', (150 + 30 * Math.sin(t * .8)).toFixed(1));
     var dpu = pop(t, .0) + pop(t, A.re - .05) + .6 * pop(t, A.tie); $('dots').style.transform = 'scale(' + (1 + .08 * dpu).toFixed(3) + ')';
-    $('dots').style.boxShadow = t > A.tie ? '0 0 0 3px rgba(95,214,173,' + (.55 + .25 * Math.sin(t * 4)).toFixed(3) + '),0 6px 12px rgba(0,0,0,.3)' : '';
+    $('dots').style.boxShadow = t > A.tie ? '0 0 0 3px rgba(' + FX + ',' + (.55 + .25 * Math.sin(t * 4)).toFixed(3) + '),0 6px 12px rgba(0,0,0,.3)' : '';
     // 2. the menu: unfolds right (clipped at the window edge), folds, reopens, then FLIPS left about the dots (never shows mirrored text)
     var mn = $('menu'), cp = $('clip'), fA = P(t, A.flip0, A.flipM), fB = P(t, A.flipM, A.flip1), left = t >= A.flipM;
     var ang = !left ? 90 * fA * fA : -90 * (1 - back(fB));
@@ -2552,7 +2558,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var mh = 16 + 52 * (rk[0] + rk[1] + rk[2]);
     mn.style.height = mh.toFixed(1) + 'px'; mn.style.visibility = anyOpen > .02 ? 'visible' : 'hidden';
     mn.style.transform = 'perspective(800px) rotateY(' + ang.toFixed(2) + 'deg) scale(' + mix(.6, 1, out(anyOpen)).toFixed(3) + ')';
-    mn.style.boxShadow = t > A.flip1 - .1 ? 'inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(95,214,173,' + (.7 + .2 * Math.sin(t * 3)).toFixed(3) + '),0 0 26px rgba(95,214,173,.35),0 22px 40px rgba(0,0,0,.5)' : '';
+    mn.style.boxShadow = t > A.flip1 - .1 ? 'inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(' + FX + ',' + (.7 + .2 * Math.sin(t * 3)).toFixed(3) + '),0 0 26px rgba(' + FX + ',.35),0 22px 40px rgba(0,0,0,.5)' : '';
     [0, 1, 2].forEach(function(i){ var r = $('r' + i); r.style.opacity = appear(rk[i]).toFixed(3); r.style.transform = 'scaleX(' + Math.max(.001, out(rk[i])).toFixed(3) + ') translateY(' + (Math.sin(t * 2 + i) * .8).toFixed(2) + 'px)';
       r.style.transformOrigin = left ? '100% 50%' : '0 50%'; });
     var sv = P(t, A.save, A.save + .25) * (1 - P(t, A.loop - .3, A.loop)); $('r1').style.background = 'rgba(244,210,122,' + (.22 * sv).toFixed(3) + ')';
@@ -2611,18 +2617,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function fx(t, dx, dy){ var cv = $('fx'), x = cv.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 540, 960);
     var mint = t > A.flip0;
     for (var i = 0; i < 16; i++){ var life = 1.6, ph = ((t + rnd(i) * life) % life) / life, gx = 40 + rnd(i + 9) * 460, gy = 250 + rnd(i + 19) * 360;
-      var a = (1 - ph) * Math.min(1, ph * 5) * .7; x.fillStyle = (mint ? 'rgba(127,240,207,' : 'rgba(255,170,120,') + (.5 * a).toFixed(3) + ')'; x.beginPath(); x.arc(gx + 6 * Math.sin(ph * 6 + i), gy - ph * 60, 1.4 + 1.2 * rnd(i + 3), 0, 7); x.fill(); }
+      var a = (1 - ph) * Math.min(1, ph * 5) * .7; x.fillStyle = (mint ? 'rgba(' + FX2 + ',' : 'rgba(255,170,120,') + (.5 * a).toFixed(3) + ')'; x.beginPath(); x.arc(gx + 6 * Math.sin(ph * 6 + i), gy - ph * 60, 1.4 + 1.2 * rnd(i + 3), 0, 7); x.fill(); }
     // the tap ripple on the dots (frame 0 is mid-ripple: the tap was at -0.3 s), then the second tap
     [[-.3, .7], [A.re - .1, .6]].forEach(function(r){ var k = P(t, r[0], r[0] + r[1]); if (k > 0 && k < 1){ x.strokeStyle = 'rgba(246,236,224,' + (.8 * (1 - k)).toFixed(3) + ')'; x.lineWidth = 3; x.beginPath(); x.arc(276 + dx, 304 + dy, 22 + 46 * out(k), 0, 7); x.stroke(); } });
-    burst(x, t, A.cut, EDGE + dx, MY + 86 + dy, '240,138,110', 12, 50); burst(x, t, A.cut2, EDGE + dx, MY + 86 + dy, '240,138,110', 12, 50); burst(x, t, A.flip1, MXL - 90 + dx, MY + 86 + dy, '127,240,207', 16, 110);
+    burst(x, t, A.cut, EDGE + dx, MY + 86 + dy, BAD, 12, 50); burst(x, t, A.cut2, EDGE + dx, MY + 86 + dy, BAD, 12, 50); burst(x, t, A.flip1, MXL - 90 + dx, MY + 86 + dy, FX2, 16, 110);
     // the mint tether: from the dots' centre to the menu's corner, springing out on "tie", a knot at each end
     var tk = P(t, A.tie, A.tie + .4), tko = P(t, A.loop - .3, A.loop); if (tk > 0 && tko < 1){ var left = t >= A.flipM, x0 = 276 + dx, y0 = 322 + dy, x1 = (left ? MXL - 10 : MX + 10) + dx, y1 = MY + 6 + dy;
       var sag = 22 * Math.sin(Math.PI * Math.min(1, tk)) * (1 - tk) + 10 + 3 * Math.sin(t * 3), mx = (x0 + x1) / 2, my = Math.max(y0, y1) + sag;
-      x.strokeStyle = 'rgba(95,214,173,' + (.95 * appear(tk) * (1 - tko)).toFixed(3) + ')'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(x0, y0);
+      x.strokeStyle = 'rgba(' + FX + ',' + (.95 * appear(tk) * (1 - tko)).toFixed(3) + ')'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(x0, y0);
       x.quadraticCurveTo(mix(x0, mx, out(tk)), mix(y0, my, out(tk)), mix(x0, x1, out(tk)), mix(y0, y1, out(tk))); x.stroke();
       x.fillStyle = x.strokeStyle; [[x0, y0], [mix(x0, x1, out(tk)), mix(y0, y1, out(tk))]].forEach(function(p){ x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fill(); }); }
     // the dashed arc draws first, then flip-inline rides it
-    if (A.arcP && t > A.lift - .1 && t < A.land){ var k = P(t, A.lift - .1, A.lift + .2), fadeA = 1 - P(t, A.land - .12, A.land), q = A.arcP; x.fillStyle = 'rgba(127,240,207,' + (.85 * fadeA).toFixed(3) + ')';
+    if (A.arcP && t > A.lift - .1 && t < A.land){ var k = P(t, A.lift - .1, A.lift + .2), fadeA = 1 - P(t, A.land - .12, A.land), q = A.arcP; x.fillStyle = 'rgba(' + FX2 + ',' + (.85 * fadeA).toFixed(3) + ')';
       for (var u = 0; u <= Math.min(k, (A.tokE || 0) - .06); u += .035){ var bx = (1 - u) * (1 - u) * q[0] + 2 * (1 - u) * u * q[2] + u * u * q[4], by = (1 - u) * (1 - u) * q[1] + 2 * (1 - u) * u * q[3] + u * u * q[5]; x.beginPath(); x.arc(bx, by, 2.6, 0, 7); x.fill(); } }
   }
   function burst(x, t, t0, cx, cy, rgb, n, R){ var k = P(t, t0, t0 + .45); if (k <= 0 || k >= 1) return; for (var i = 0; i < n; i++){ var a = i / n * 6.283 + .3, r0 = R * .6 + R * .55 * out(k), r1 = r0 - 12 * (1 - k);
