@@ -56,7 +56,7 @@ if (Array.isArray(v.at)) {
   // had sentences up to ~4.4). The fix is a shorter sentence or a split, never a slower voice.speeds value.
   const nw = (i) => parts[i].split(/\s+/).filter(Boolean).length;
   const fast = rates.filter(([r, i]) => nw(i) > 6 && r > 4.5), quick = rates.filter(([r, i]) => nw(i) <= 6 && r > 4), top = rates.reduce((a, b) => (b[0] > a[0] ? b : a));
-  const slow = Array.isArray(v.speeds) ? v.speeds.filter((x) => x && +x < .95) : []; if (slow.length || speed < .95) console.log(`SENTENCE PACE: WARNING: voice slowed below 0.95 (${[speed, ...slow].join(', ')}); use natural speed 1.0 and shorter sentences`);
+  const slow = Array.isArray(v.speeds) ? v.speeds.filter((x) => x && +x < .85) : []; if (slow.length || speed < .85) console.log(`SENTENCE PACE: WARNING: voice slowed below 0.85 (${[speed, ...slow].join(', ')}); the 16 Dec rules allow 0.85-1.0`);
   console.log(`SENTENCE PACE: fastest ${top[0].toFixed(1)} words/s (sentence ${top[1] + 1}, "${parts[top[1]].slice(0, 30)}"): ${fast.length ? 'FAIL: over 4.5 words/s: ' + fast.map(([r, i]) => `sentence ${i + 1} ("${parts[i].slice(0, 30)}") ${r.toFixed(1)}`).join('; ') + ' (shorten or split the sentence; keep speed 1.0)' : 'ok'}${quick.length ? '; WARNING short line(s) quick: ' + quick.map(([r, i]) => `sentence ${i + 1} ${r.toFixed(1)}`).join(', ') : ''}`);
   if (fast.length) process.exitCode = 1;
   if (Array.isArray(v.speeds) && v.speeds.length !== sentences) { console.log(`PREFLIGHT voice: voice.speeds has ${v.speeds.length} values for ${sentences} sentences`); process.exitCode = 1; }

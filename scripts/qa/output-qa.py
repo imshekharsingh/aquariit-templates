@@ -69,7 +69,7 @@ FB = {   # the owner-feedback.md lines each check guards
 # horrible measured 54% saturated fill all through; the dark web reel 2%.
 # 7 Dec 2026 (client: "not rushed or too squeezed, and not too much pause"): overall at most 2.7 words/s, a short line over 4.0 now FAILS,
 # natural voice speed only (cut words, never slow the voice), and the pause between sentences 0.25-1.2 s with one payoff pause up to 1.6 s.
-T = dict(full_wps=4.5, short_wps=4.0, short_words=6, min_overall=2.0, max_overall=2.7, min_speed=1.0, gap_min=.25, gap_max=1.2, gap_payoff=1.6, stray_p=.5,
+T = dict(full_wps=4.5, short_wps=4.0, short_words=6, min_overall=2.0, max_overall=2.7, min_speed=.85, gap_min=.25, gap_max=1.2, gap_payoff=1.6, stray_p=.5,
          sat_s=.6, sat_v=.4, sat_frac=.25, hue_jump=45, ring_sat=.12,
          edge_frac=.06, edge_dist=48, edge_secs=1.0,
          ocr_conf=70, num_win=1.0, num_pre=2.0, num_step=.25, num_conf=80, num_still=4.0, num_h=.03, num_said=.5, sync_win=1.0, sync_pre=.5, sync_conf=50, sync_ratio=.8,
@@ -324,7 +324,7 @@ def ending_check(text, heard, dur):
 
 def voice_checks(text, speeds, heard):
     slow = [s for s in speeds if s < T['min_speed']]
-    if slow: line('PACE', 'FAIL', f'voice speed {min(slow)} in the config (natural speed is 1.0; at least {T["min_speed"]})')
+    if slow: line('PACE', 'FAIL', f'voice speed {min(slow)} in the config (16 Dec rules: a calm voice may be slowed to {T["min_speed"]}, no lower)')
     if heard is None:
         line('PACE', 'SKIP', 'no recogniser on this runner (faster-whisper): per-sentence pace not measured'); return
     script = plain(text); want = vwords(script)
