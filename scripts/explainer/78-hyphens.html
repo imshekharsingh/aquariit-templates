@@ -87,7 +87,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
   <div id="page2" class="a"><div id="h1b" class="a">Trail notes</div><div id="sbb" class="a">packwell.blog · review</div>
     <div id="col2" class="col"></div><div id="mt2" class="mt">gap per line</div><div id="met2" class="meter"></div><div id="bar2" class="a"></div></div>
   <div id="tog2" class="a"><div id="tgl2" class="a">lang="en"</div><div id="tgs2" class="a">Words split</div><div id="cnt2" class="a">0</div></div>
-  <div id="badge" class="a"><div id="bcol" class="a"><div class="bl">Our waterproof back-</div><div class="bl">pack is unbelievably</div><div class="bl">lightweight and extra-</div><div class="bl">ordinarily comfortable.</div></div><div id="bsplit" class="a">Words split <b id="bn">0</b></div><div id="bmet" class="a"><i></i><i></i><i></i><i></i></div><div id="bmt" class="a">Send it</div><div id="bcode" class="a">&lt;html lang="en"&gt;</div></div>
+  <div id="badge" class="a"><div id="bcol" class="a"><div class="bl">Our waterproof back-</div><div class="bl">pack is unbelievably</div><div class="bl">lightweight and extra-</div><div class="bl">ordinarily comfortable.</div></div><div id="bsplit" class="a">Words split <b id="bn">0</b></div><div id="bmet" class="a"><i></i><i></i><i></i><i></i></div><div id="bmt" class="a">Fixed by lang</div><div id="bcode" class="a">&lt;html lang="en"&gt;</div></div>
   </div>
   <div id="endcap" class="a"><span>Send</span> <span>this</span> <span>to</span> <span>whoever</span><br><span>builds</span> <span>your</span> <span>blog.</span></div>
 </div>
@@ -2441,7 +2441,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install();
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
-    A.lift = (S[1] || 3.2) - .22; A.z0 = (S[1] || 2.6) - 1.3; A.z1 = A.z0 + .8;   /* the full-screen page steps back into its card before the first caption */ A.tog = (S[1] || 3.2) + .1; A.nos = at('splits', 1, A.tog + 2.6);
+    A.lift = (S[1] || 3.2) - .22; A.z0 = (S[1] || 2.6) - 1.95; A.z1 = A.z0 + .8;   /* the full-screen page steps back into its card before the first caption */ A.tog = (S[1] || 3.2) + .1; A.nos = at('splits', 1, A.tog + 2.6);
     A.bec2 = (S[2] || 7.3) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('lang', 1, A.bec2 + 2.2) + .1);
     A.bec3 = (S[4] || 15.6) + .05; A.tog2 = A.bec3 + .2; A.split = Math.max(A.bec3 + .6, at('split', 1, A.bec3 + .8) - .15); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[5] || 19.0) - .9;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
     window.COVER = 1.4;
@@ -2462,10 +2462,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var heroY = function(t){ var y = HC[0][2]; for (var i = 1; i < HC.length; i++) y = mixv(y, HC[i][2], E.inOut3(P(t, HC[i][0], HC[i][0] + .45))); return y; };
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))), ty: heroY(t) - 460 }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)), ty: heroY(t) - 460 }; });
-    [page, tog, code, page2, tog2, badge].forEach(function(c){ PL.card(c, { mood: 0 }); });   /* no mood tint on the rims: a coral hairline on a sky card read as a glitched border (77 review, 16 Dec) */
+    [page, tog, code, page2, tog2, badge].forEach(function(c){ PL.card(c, { mood: 0, body: (c === tog || c === tog2) ? '#1b2741' : (c === code ? '#76a0d4' : '#86aadc') }); });   /* the rim is built from the card's own colour: a navy-built rim on a sky card drew a dark hairline (doubled edge in the becomes, 16 Dec) */   /* no mood tint on the rims: a coral hairline on a sky card read as a glitched border (77 review, 16 Dec) */
     page.style.background = page2.style.background = 'linear-gradient(180deg,#8fb2e2,#7ea3d6)'; tog.style.background = tog2.style.background = 'linear-gradient(180deg,#1f2c48,#17223a)'; badge.style.background = 'linear-gradient(180deg,#8fb2e2,#7ea3d6)'; code.style.background = 'linear-gradient(180deg,#7fa9dc,#6e98cc)';
-    [tog, tog2].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(214,230,255,.26),inset 0 0 0 1px rgba(160,190,240,.14),' + c.style.boxShadow; }); [page, page2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(235,244,255,.5),inset 0 0 0 1px rgba(20,40,80,.18),' + c.style.boxShadow; });
-    code.style.boxShadow = 'inset 0 1px 0 rgba(235,244,255,.5),inset 0 0 0 1px rgba(20,40,80,.18),' + code.style.boxShadow;
+    [tog, tog2].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(214,230,255,.26),inset 0 0 0 1px rgba(160,190,240,.14),' + c.style.boxShadow; }); [page, page2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(235,244,255,.5),' + c.style.boxShadow; });
+    code.style.boxShadow = 'inset 0 1px 0 rgba(235,244,255,.5),' + code.style.boxShadow;
     // lang's landing place = the slot in the html tag (measured, so the font decides it)
     var tok2 = $('tok2') || (function(){ var n = tok.cloneNode(true); n.id = 'tok2'; code.appendChild(n); return n; })(), cs = $('cslot').getBoundingClientRect(), cr = code.getBoundingClientRect();
     tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
@@ -2479,10 +2479,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var B = lay(BROKEN), F = lay(FIXED), c1 = column($('col1'), false), c2 = column($('col2'), true), m1 = meter($('met1'), BROKEN.length), m2 = meter($('met2'), BROKEN.length);
     var place = function(c, k){ c.pc.forEach(function(s, i){ var b = B.at[i], f = F.at[i], q = typeof k === 'function' ? k(i) : k; s.style.left = '0px'; s.__x = mixv(b.x, f.x, q); s.__y = mixv(b.l, f.l, q) * LH; }); };
     // the bar that reads the lines (cause): each line it reaches answers (its gaps flare coral, its meter bar grows)
-    var PASS1 = [-.2, .17], scan2 = function(t){ var t0 = A.tog + .35, per = .36, n = BROKEN.length, cyc = n * per + .15;   /* back-to-back passes up to the become (critic #1: the hold went still) */ if (t < t0 || t >= A.bec2 - .35) return null; var r = (t - t0) % cyc; return r < n * per ? r / per : null; };
+    var PASS1 = [.1, .19], scan2 = function(t){ var t0 = A.tog + .35, per = .36, n = BROKEN.length, cyc = n * per + .15;   /* back-to-back passes up to the become (critic #1: the hold went still) */ if (t < t0 || t >= A.bec2 - .35) return null; var r = (t - t0) % cyc; return r < n * per ? r / per : null; };
     A.reach1 = BROKEN.map(function(_, i){ return PASS1[0] + PASS1[1] * i; });
-    PK.fx($('bar'), function(t){ var p = t < A.reach1[6] + .2 ? (t - PASS1[0]) / PASS1[1] : scan2(t); if (p == null || p < 0 || (t < A.z1 && t < A.reach1[6] + .2)) return { o: 0 };   /* no reading bar on the full-screen page (hook check 16 Dec) */ p = Math.min(BROKEN.length - 1, p); return { ty: (Math.floor(p) + E.out3(p % 1 > .7 ? (p % 1 - .7) / .3 : 0)) * LH, o: 1 }; });
-    c1.gp.forEach(function(g, li){ g.forEach(function(d){ PK.fx(d, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .18)), p = scan2(t), hit = 0; if (p != null) hit = Math.max(0, 1 - Math.abs(p - li - .2) * 2.2); return { o: k * (.55 + .45 * hit) * E.inOut3(P(t, A.z0 + .3, A.z1)), sy: 1 + .25 * hit }; }); }); });   /* hook check 16 Dec: raw white gaps while full screen, the marks come in with the step-back */
+    PK.fx($('bar'), function(t){ var p = t < A.reach1[6] + .2 ? (t - PASS1[0]) / PASS1[1] : scan2(t); if (p == null || p < 0) return { o: 0 };   /* critic 16 Dec: the bar reads the lines from frame 0 (the fault is acted, not shown still) */   /* no reading bar on the full-screen page (hook check 16 Dec) */ p = Math.min(BROKEN.length - 1, p); return { ty: (Math.floor(p) + E.out3(p % 1 > .7 ? (p % 1 - .7) / .3 : 0)) * LH, o: 1 }; });
+    c1.gp.forEach(function(g, li){ g.forEach(function(d){ PK.fx(d, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .18)), p = scan2(t), hit = 0; if (p != null) hit = Math.max(0, 1 - Math.abs(p - li - .2) * 2.2); var r = A.reach1[li], flash = t >= r ? .85 * (1 - E.inOut3(P(t, r + .2, r + .75))) : 0; return { o: Math.max(flash * (1 - P(t, A.z0, A.z0 + .3)), k * (.55 + .45 * hit) * E.inOut3(P(t, A.z0 + .3, A.z1))), sy: 1 + .25 * hit }; }); }); });   /* full screen: each gap flashes coral as the bar reaches it, then the raw white gap stays (hook check + critic, 16 Dec) */   /* hook check 16 Dec: raw white gaps while full screen, the marks come in with the step-back */
     m1.forEach(function(b, li){ var w = Math.min(1, B.fill[li] / 120); b.style.background = CORAL; PK.fx(b, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .3)), p = scan2(t), hit = p != null ? Math.max(0, 1 - Math.abs(p - li - .2) * 2.2) : 0; return { sx: Math.max(.02, w * k * (1 + .06 * hit)), o: .5 + .5 * k }; }); });
     c1.pc.forEach(function(s){ PK.fx(s, function(t){ return { tx: s.__x, ty: s.__y }; }); }); place(c1, 0);
     // the fix: the bar reads the lines again and each line REFLOWS as it is reached: the words step up into their even lines, a split word parts and its mint hyphen drops in
@@ -2495,7 +2495,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     c2.pc.forEach(function(s, i){ var b = B.at[i], f = F.at[i], t0 = when(i) + (b.l - f.l) * .08 + .03 * (i % 2), same = b.l === f.l; PK.fx(s, function(t){
       var q = P(t, t0, t0 + (same ? .38 : .3)), k = q <= 0 ? 0 : 1 - Math.pow(1 - q, 3) + .05 * Math.sin(Math.PI * Math.min(1, q * 1.3)) * (1 - q), ky = q <= 0 ? 0 : 1 - Math.pow(1 - q, 2.2);
       if (same) return { tx: mixv(b.x, f.x, k), ty: b.l * LH };
-      return { tx: mixv(b.x, f.x, k), ty: mixv(b.l, f.l, ky) * LH - 10 * Math.sin(Math.PI * q), s: 1 + .04 * Math.sin(Math.PI * q) }; }); });
+      return { tx: mixv(b.x, f.x, k), ty: mixv(b.l, f.l, ky) * LH - 4 * Math.sin(Math.PI * q), s: 1 + .04 * Math.sin(Math.PI * q) }; }); });
     c2.gp.forEach(function(g, li){ g.forEach(function(d){ PK.fx(d, function(t){ var t0 = FL[Math.min(FIXED.length - 1, Math.floor(li * FIXED.length / BROKEN.length))]; return { o: .55 * (1 - P(t, t0, t0 + .25)) }; }); }); });
     c2.hy.forEach(function(h){ var t0 = FL[h.line] + .3; A.hyT.push(t0); PK.fx(h.el, function(t){ var q = P(t, t0, t0 + .3); return { o: E.out3(Math.min(1, q * 1.6)), ty: -5 * (1 - E.out3(q)), s: 1 + .25 * Math.sin(Math.PI * q) }; }); });
     m2.forEach(function(b, li){ var w0 = Math.min(1, B.fill[li] / 120), w1 = li < FIXED.length ? Math.max(.04, F.fill[li] / 120) : 0, t0 = FL[Math.min(FIXED.length - 1, li)] + .1;
@@ -2517,11 +2517,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       { kind: 'deal', at: A.z1 - .3, els: [tog], from: { x: -110, y: 0 }, word: 'gaps' },   /* the counter arrives as the page steps back (frame 0 is the page alone, full screen) */   /* the counter is there from the start, reading 0 while the first pass lights the gaps (SPREAD: the lower third is never empty) */
       { kind: 'deal', at: -.9, els: [page], word: 'Why' },   /* landed before frame 0: frame 0 IS the gappy page, full screen (16 Dec audit) */
                             // hyphens: auto is on, and the counter reads 0
-      { kind: 'become', at: A.bec2, from: page, to: code, inner: [$('ctag'), $('c1'), $('c3'), $('c4'), $('c5'), $('c6'), $('c7')], leave: [tog], select: .4, word: 'needs' },   // the blurb becomes its code
+      { kind: 'become', at: A.bec2, from: page, to: code, inner: [$('ctag'), $('c1'), $('c3'), $('c4'), $('c5'), $('c6'), $('c7')], leave: [tog], select: .4, draw: false, word: 'needs' },   // the blurb becomes its code (no traced outline on the newborn: with the old shape behind it read as a doubled edge, 16 Dec)
       { kind: 'deal', at: A.bec2 + .45, els: [$('rm')], from: { x: -60, y: 0 }, word: 'language' },
       { kind: 'deal', at: A.ct0, els: [tok], from: { x: 0, y: -80 }, word: 'add' },                                // lang="en" arrives above the tag
       { kind: 'travel', land: A.chip, el: tok2, from: tok, slot: $('cslot'), reward: 'pop', word: 'lang' },         // and travels into it
-      { kind: 'become', at: A.bec3, from: code, to: page2, inner: [$('h1b'), $('sbb'), $('mt2')], leave: [$('rm')], select: .4, word: 'Now' },  // the code becomes the same blurb
+      { kind: 'become', at: A.bec3, from: code, to: page2, inner: [$('h1b'), $('sbb'), $('mt2')], leave: [$('rm')], select: .4, draw: false, word: 'Now' },  // the code becomes the same blurb
       { kind: 'deal', at: A.tog2, els: [tog2], from: { x: -110, y: 0 }, word: 'long' },
       { kind: 'into', at: A.into, out: [page2, tog2], 'in': [badge], rise: .05, word: 'Save' }
     ], { dur: DUR, endCard: 2.5, draw: true });
@@ -2556,6 +2556,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.camera($('world'), { viewport: st, focal: [270, 262], x: 270, y: 262 });   // the focal point is the page card's top edge: it stays put while the full-screen page steps back (it never runs into the question)
     // THE OPENING (16 Dec audit): frame 0 is the broken thing full screen, the blurb read on a phone at 1.6x with its gaps flaring line by line; at A.z0 it steps back into its card
     PK.cameraTo({ x: 216, y: 262 }, { z: 1.6, at: -.05, d: .01, fast: true, id: 'open-in' });
+    PK.cameraTo({ x: 216, y: 262 }, { z: 1.54, at: .05, d: Math.max(.5, A.z0 - .1), id: 'open-drift' });   // a slow drift while the bar reads the gaps (critic 16 Dec)
     PK.cameraTo({ x: 270, y: 262 }, { z: 1, at: A.z0, d: A.z1 - A.z0, id: 'step-back' });
     PK.cameraTo({ x: 270, y: 273.2 }, { z: 1.025, at: A.z1 + .1, d: Math.max(1, A.bec2 - .4 - A.z1 - .1), id: 'lean-in' });   // the lean and the push keep y 720 still (the cards grow upward, never into the caption pill); a slow lean in while the counter refuses (stills: dead run 3.1-5.6 s)
     [$('mt1'), $('met1')].forEach(function(e){ PK.fx(e, function(t){ return { o: E.inOut3(P(t, A.z1 - .25, A.z1 + .15)) }; }); });   // the meter's label and bars join as the page steps back (at 1.6x they sat past the frame's right edge: SAFE ZONE)
