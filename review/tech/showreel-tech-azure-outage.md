@@ -29,6 +29,7 @@ CURRENT DRAFT: none yet
 ## DRAFTS (builder, 16 Dec)
 Draft runs 49809301247 (no SCRIPT TIMED line), 49810323515, 49817312745, 49828486853, 49832591211 failed FLICKER only; 49836874116 PASS 51208159 = draft #1 in the app (critic 38/50: STORY 8, LOOK 7, MOTION 8, SOUND 7 unheard, CLARITY 8).
 Client on draft #1 (16 Dec 2026 21:37 IST, project thread): "Render it with any fixes worth addressing and if any minor improvements". Fixes for draft #2: payoff board arrives small (no longer covers the icons), board leaves before the pass lands, gear rises only after 287 has moved up, payoff jolt removed, clock tile 10 px further out. Draft #2 goes to the client for Good before the render.
+Draft #2: run 49843256198 PASS 88e87392, in the app. Client 16 Dec 22:09 IST on #2: "I like this video"; asked for polish and a radiant edge glow if it suits. Draft #3: soft glow in each hero object's own hue (board, rack, pass, drive, cloud, gear), rack and gear glow turn coral at the stop, frozen tile rings glow coral. Draft #3 goes to the client for Good before the render.
 
 
 ## LOCKED
@@ -56,4 +57,4 @@ Client on draft #1 (16 Dec 2026 21:37 IST, project thread): "Render it with any 
 17. Strobes: PASS: AUTO FLOW: strobes 0
 18. Element sound: PASS: AUTO ELEMENT SOUND
 PREMIUM: animation 8/10 (t 8.6 gear pops out of the drive), cleanliness 8/10 (t 12.8 tiles freeze, one outline each), premium 8/10 (t 18.6 287 lands) (builder, local stills; the critic grades the draft)
-PREFLIGHT-ALL: PASS 88e87392 (showreel-tech-azure-outage, 78 s)
+PREFLIGHT-ALL: PASS bdeacad8 (showreel-tech-azure-outage, 76 s)
