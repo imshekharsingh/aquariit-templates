@@ -6138,5 +6138,57 @@
    "source": "plan",
    "wordsPerS": 2.2
   }
+ },
+ "showreel-tech-usb-cable": {
+  "channel": "tech",
+  "postOn": "2026-12-16",
+  "postAt": "20:30",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "iPhone copying videos slowly over USB-C? 🐢 Check the cable, not the phone.\n\nThe USB-C cable that comes in the box charges fine, but it only moves data at USB 2 speed (480 Mb/s).\n\niPhone 15 Pro and every later Pro model have a USB 3 port that can move data at up to 10 Gb/s, about 20 times faster, but only with a USB 3 cable that supports 10 Gb/s.\n\nThe two cables look the same. Look for 10Gbps (or higher) on the cable or its box before a big copy.\n\nSource: Apple Support, \"Charge and connect with the USB-C connector on your iPhone\" (support.apple.com/105099); USB-IF: USB 2.0 Hi-Speed is 480 Mb/s.\n\nSave this for your next big video copy.",
+  "about": "iPhone copying videos slowly over USB-C? The cable in the box only does USB 2 (480 Mb/s); iPhone Pro ports do up to 10 Gb/s with a 10 Gb/s cable.",
+  "concept": "an iPhone copying 214 videos crawls on the box cable; x-rays show one lane lit in the cable and five in the port; a look-alike 10 Gb/s cable goes in and the copy races to Done",
+  "cover": {
+   "t": 1.0,
+   "lines": [
+    "iPhone copying slow?",
+    "Blame the cable."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#iphone",
+   "#usbc",
+   "#techtips",
+   "#iphonetips",
+   "#apple"
+  ],
+  "keywords": [
+   "iphone transfer slow usb c",
+   "iphone 15 pro usb 3 cable",
+   "iphone 17 pro transfer speed",
+   "usb c cable 10gbps",
+   "iphone copy videos to mac slow",
+   "usb 2 vs usb 3 cable",
+   "iphone usb c data transfer"
+  ],
+  "palette": "black",
+  "format": "xray",
+  "device": "phone",
+  "refs": [
+   "ref 29 (design/refs-report-2026-12-05.md)",
+   "showreel-78-hyphens (scene structure)"
+  ],
+  "style": {
+   "lengthS": 20,
+   "wordsPerS": 2.6,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "an iPhone copying videos over USB-C, two look-alike cables",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  }
 }
