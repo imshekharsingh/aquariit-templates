@@ -4041,3 +4041,7 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 16 Dec 2026, 78-hyphens snippet round (client on draft #6)
 Client asked for real code at the fix moment and globe lines kept inside the globe. Globe now opens into an index.html window (doctype, html + lang slot, head, body); EN lands as lang="en" inside the tag; meridians clipped; end card cleared of the hidden word chip and the A tile; draft #7 close-up faults fixed (sheen seam, doubled slot outline, readout, rays, book, plane). Preflight-all PASS 1801def4. Branch claude/78-ref42-snippet.
+
+## 16 Dec 2026 ~17:30 IST: storyboard-first rule 5 (look sheet + full-size critic), cable tests v5/v6
+- design/storyboard-first.md: new rule 5 (client 16 Dec, after the v4 wire defects): art-director look sheet per hero object before code; an independent critic checks 1:1/2x crops of every object and join before anything reaches the client.
+- Cable motion tests v5/v6 (project files /mnt/project-files/cable-hf-test/: look-sheet.md, test-v6.html, critic-v5/, critic-v6/): critic round 1 NOT READY 4/10, round 2 NOT READY 5/10 (9 of 12 faults fixed; left: second plug enters the Mac deck corner, phone plug under the loupe after 6.2 s, loupe mostly empty 2.7-3.6 s). Stopped at the round's cap. Cable reel still HELD.
