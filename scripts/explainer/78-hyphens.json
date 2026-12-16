@@ -1,8 +1,8 @@
 {
  "name": "showreel-78-hyphens",
  "seek": "scripts/explainer/78-hyphens.html",
- "style": "A narrow justified product blurb with giant gaps while hyphens: auto sits unused in its CSS; one lang attribute on the html tag, and the same blurb reflows line by line: two long words split with a hyphen and the gaps close.",
- "dur": 15.9,
+ "style": "A calm told story: a justified blog blurb full of gaps on a phone; hyphens: auto sits there and nothing splits; the turn is the missing language; lang lands in the html tag and the same blurb reflows, long words split with a hyphen and the gaps close.",
+ "dur": 24.2,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,34 +11,35 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Why does your text leave giant gaps? You set hyphens to auto, but nothing splits. It needs a language: add lang to your html tag. Now words split, and the gaps close. Save this for your next blog layout.",
+  "text": "Your justified text is full of gaps on a phone. You even set hyphens to auto, and still nothing splits. Here's the catch: the browser doesn't know your language. Add lang to your html tag. Now long words split, and the gaps close up. Send this to whoever builds your blog.",
   "voice": "af_heart",
-  "speed": 1,
+  "speed": 0.85,
   "gap": 1,
   "at": [
    0.2,
-   2.85,
-   6.05,
-   10.05,
-   12.9
+   4.2,
+   8.8,
+   12.9,
+   16.5,
+   20.5
   ]
  },
  "qa": {
   "focus": {
    "demo": [
-    0,
+    30,
     250,
-    540,
-    900
+    510,
+    720
    ],
    "subject": [
-    24,
-    410,
-    470,
-    800
+    40,
+    262,
+    500,
+    640
    ],
-   "from": 0.1,
-   "to": 1.5
+   "from": 4.4,
+   "to": 7.6
   },
   "mute": {
    "before": {
@@ -51,20 +52,20 @@
   },
   "palette": {
    "ground": [
-    "#070d0a",
-    "#16261d",
-    "#111d17"
+    "#0a0f1a",
+    "#1a2742",
+    "#131d33"
    ],
    "lead": "#5fd6ad",
    "support": [
-    "#88ab78",
-    "#789c69",
-    "#1f3328"
+    "#7fa9dc",
+    "#6e98cc",
+    "#1f2c48"
    ],
    "alert": "#f49674",
    "ink": [
     "#eef3fb",
-    "#a7bcae"
+    "#9fb0c8"
    ]
   },
   "subject": [
@@ -74,7 +75,7 @@
    720
   ]
  },
- "caption": "Why does your text leave giant gaps? 📰 You set hyphens: auto on a narrow, justified column, but the browser never splits a single word, so long words leave holes in every line.\n\nThe fix is one attribute on your html tag:\n\n<html lang=\"en\">\n\nThe browser only hyphenates when it knows the language of the text. With lang set, long words split at the right syllable with a hyphen, and the gaps close up.\n\nMDN: browsers will only hyphenate if the lang attribute is present and the right hyphenation dictionary is available. hyphens is Baseline, widely available since September 2023.\n\nSave this for your next blog layout.",
+ "caption": "Justified text full of gaps on a phone? hyphens: auto only works when the page says its language. 📰\n\nOn a narrow, justified column the browser stretches the spaces, because it never splits a long word on its own. You set hyphens: auto and still nothing splits.\n\nThe fix is one attribute on your html tag:\n\n<html lang=\"en\">\n\nWith lang set, the browser picks the right hyphenation dictionary, long words split at a syllable with a hyphen, and the gaps close up.\n\nMDN: browsers will only hyphenate if the lang attribute is present and the right hyphenation dictionary is available. hyphens is Baseline, widely available since September 2023.\n\nSend this to whoever builds your blog.",
  "keywords": [
   "css hyphens auto",
   "hyphens auto not working",
@@ -86,9 +87,9 @@
  ],
  "hashtags": [
   "#css",
-  "#webdev",
   "#html",
-  "#frontenddev",
+  "#webdev",
+  "#frontend",
   "#webdesign"
  ],
  "sources": [
@@ -106,59 +107,60 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 15.9,
+  "dur": 24.2,
   "beats": [
    [
     0,
-    5.999999999999999,
+    8.75,
     "justified text with giant gaps, no word splits"
    ],
    [
-    5.999999999999999,
-    9.950000000000001,
+    8.75,
+    16.400000000000002,
     "one lang attribute"
    ],
    [
-    9.950000000000001,
-    15.9,
+    16.400000000000002,
+    24.2,
     "the same blurb, split and even"
    ]
   ],
   "steps": [
    [
     0,
-    2.6500000000000004
+    4
    ],
    [
-    2.6500000000000004,
-    5.849999999999999
+    4,
+    8.6
    ],
    [
-    5.849999999999999,
-    10.430000000000001
+    8.6,
+    16.9296
    ],
    [
-    10.430000000000001,
-    15.9,
+    16.9296,
+    24.2,
     "loop"
    ]
   ],
   "moves": [
    [
-    1.7000000000000002,
-    2.5,
+    2.75,
+    3.55,
     "the full-screen page steps back into its card"
    ],
    [
-    6.549999999999999,
-    7.749999999999998,
+    9.3,
+    13.177399999999999,
     "lang arrives and lands"
    ],
    [
-    10.450000000000001,
-    12.35,
+    16.9496,
+    18.849600000000002,
     "the blurb reflows line by line"
    ]
   ]
- }
+ },
+ "max_len": 25
 }
