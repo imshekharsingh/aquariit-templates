@@ -8,14 +8,14 @@
 <style>
 /* @webin20sec Nº 78 (16 Dec 2026, Web reel auto-build for Thu 17 Dec): "Why does your text leave giant gaps?" hyphens: auto needs lang.
    Built on the 74-76 kit (beats, living world, cast, draw-in, kit sound) with this reel's own combination: motion style CRISP (design/kit-styles.json
-   rotation; 77 took paper; its quick, exact settle suits text snapping into place), a navy night with a sky-blue demo (hue ~210, 40+ deg from 75, 76 and 77 olive), a sky code card.
+   rotation; 77 took paper; its quick, exact settle suits text snapping into place), a forest-ink night with a sage paper demo (16 Dec: 77 was recoloured to blue night 215, so 78 moved off blue), a sage code card.
    The cast: a narrow justified product blurb whose gaps light coral as a reading bar passes each line, a gap meter beside it whose bars grow line by
    line (cause and reaction), and a "Words split" counter stuck at 0. 1 the blurb with giant gaps; 2 the counter stays 0 while hyphens: auto sits in
    the CSS; 3 the blurb becomes the code card, lang="en" travels into the html tag; 4 the code becomes the same blurb, the reading bar passes again and
    each long word splits with a mint hyphen as it is reached, the meter bars shrink, the counter ticks to 3; 5 the set makes room for the save card.
    Every frame is a pure function of t. */
 *{box-sizing:border-box;margin:0}
-html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
+html,body{width:540px;height:960px;overflow:hidden;background:#070d0a}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
 #hero{left:250px;top:440px;width:40px;height:40px}
@@ -26,7 +26,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 #page{left:40px;top:262px;width:460px;height:336px;border-radius:28px}
 #page2{left:40px;top:250px;width:460px;height:340px;border-radius:28px}
 #h1,#h1b{left:26px;top:20px;color:#eef3fb;font-weight:800;font-size:23px;white-space:nowrap}
-#sb,#sbb{left:26px;top:56px;color:#9fb0c8;font-size:21px;white-space:nowrap}
+#sb,#sbb{left:26px;top:56px;color:#a7bcae;font-size:21px;white-space:nowrap}
 .col{position:absolute;left:26px;top:100px;width:260px}
 .ln2{position:relative;height:32px;font-weight:500;font-size:24px;line-height:32px;white-space:nowrap;text-align:justify;text-align-last:justify;color:#eef3fb}
 .ln2.last{text-align-last:left}
@@ -35,19 +35,19 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 .hy{display:inline-block;color:#08694f;font-weight:800}
 .meter{position:absolute;left:300px;top:100px;width:134px}
 .mb{position:absolute;left:0;height:12px;border-radius:6px;background:#e08a6c}
-.mt{position:absolute;left:300px;top:66px;color:#9fb0c8;font-size:18px;white-space:nowrap}
+.mt{position:absolute;left:300px;top:66px;color:#a7bcae;font-size:18px;white-space:nowrap}
 #tog{left:60px;top:643px;width:420px;height:88px;border-radius:26px}
 #tog2{left:60px;top:643px;width:420px;height:88px;border-radius:26px}
 #tgl,#tgl2{left:26px;top:16px;color:#eef3fb;font-weight:800;font-size:22px;white-space:nowrap}
 #tgs,#tgs2{left:26px;top:54px;font-size:19px;font-weight:700;white-space:nowrap}
-#tgs{color:#9fb0c8}
+#tgs{color:#a7bcae}
 #tgs2{color:#9de9cd}
 #cnt,#cnt2{left:316px;top:12px;width:84px;height:68px;border-radius:34px;font-weight:800;font-size:34px;line-height:68px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
 #cnt{background:#3e1f14;color:#f49674}
 #cnt2{background:#12382f;color:#5fd6ad}
 #code{left:40px;top:346px;width:460px;height:385px;border-radius:26px}
 #ctag{left:24px;top:16px;font-size:21px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
-#c1,#c2,#c3,#c4,#c5,#c6,#c7{left:22px;width:420px;height:50px;white-space:pre;font-family:'DM Mono',monospace;color:#0d1a2e;font-size:20px;line-height:50px}
+#c1,#c2,#c3,#c4,#c5,#c6,#c7{left:22px;width:420px;height:50px;white-space:pre;font-family:'DM Mono',monospace;color:#13241a;font-size:20px;line-height:50px}
 #c1{top:56px}
 #c3{top:106px}
 #c4{top:156px}
@@ -89,7 +89,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
   <div id="tog2" class="a"><div id="tgl2" class="a">lang="en"</div><div id="tgs2" class="a">Words split</div><div id="cnt2" class="a">0</div></div>
   <div id="badge" class="a"><div id="bcol" class="a"><div class="bl">Our waterproof back-</div><div class="bl">pack is unbelievably</div><div class="bl">lightweight and extra-</div><div class="bl">ordinarily comfortable.</div></div><div id="bsplit" class="a">Words split <b id="bn">0</b></div><div id="bmet" class="a"><i></i><i></i><i></i><i></i></div><div id="bmt" class="a">Save it</div><div id="bcode" class="a">&lt;html lang="en"&gt;</div></div>
   </div>
-  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span><br><span>blog</span> <span>layout.</span></div>
+  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>blog</span> <span>layout.</span></div>
 </div>
 <script>
 (function(){
@@ -2405,8 +2405,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, but nothing splits. It needs a language: add lang to your html tag. Now words split, and the gaps close. Save this for your blog layout.", DUR = 15.9, HOOK_N = 7;
-  var ALERT = '#f49674', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#9fb0c8', DARK = '#0d1a2e', TEAL = '#08694f', CORAL = '#d98a6e';
+  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, but nothing splits. It needs a language: add lang to your html tag. Now words split, and the gaps close. Save this for your next blog layout.", DUR = 15.9, HOOK_N = 7;
+  var ALERT = '#f49674', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#a7bcae', DARK = '#13241a', TEAL = '#08694f', CORAL = '#d98a6e';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   // ===== THE BLURB: one set of word pieces, two layouts (pure functions of t) =====
   // BROKEN = what the browser does without lang (no word may split: 7 justified lines, giant gaps); FIXED = with lang="en" (3 words split, 5 even lines).
@@ -2445,17 +2445,17 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.bec2 = (S[2] || 7.3) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('lang', 1, A.bec2 + 2.2) + .1);
     A.bec3 = (S[3] || 12.6) + .05; A.tog2 = A.bec3 + .2; A.split = Math.max(A.bec3 + .6, at('split', 1, A.bec3 + .8) - .15); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[4] || 14.9) - .62;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
     window.COVER = 1.4;
-    T = PL.use('web', { ground: '#0a0f1a', accent: MINT, text: INK });
+    T = PL.use('web', { ground: '#070d0a', accent: MINT, text: INK });
     var hero = $('hero'), page = $('page'), tog = $('tog'), code = $('code'), tok = $('tok'), page2 = $('page2'), tog2 = $('tog2'), badge = $('badge'), hook = $('hook');
     var HC = [[0, 270, 470], [A.tog, 270, 520], [A.bec2, 270, 520], [A.bec3, 270, 470], [A.into, 270, 480]];
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .45)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 460 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
     // COLOUR STORY: a coral-lit navy while the gaps gape, deep teal the frame lang lands, a calm sky-blue night on the save card
-    if (PL.grade) PL.grade([[0, { ground: '#0b0e1b', glow: '#ff8a5c' }], [A.chip - .1, { ground: '#05110f', glow: MINT }, .35], [A.into, { ground: '#090f1c', glow: '#7fa9dc' }]]);
+    if (PL.grade) PL.grade([[0, { ground: '#090d0a', glow: '#ff8a5c' }], [A.chip - .1, { ground: '#05110f', glow: MINT }, .35], [A.into, { ground: '#070c09', glow: '#88ab78' }]]);
     // this reel's motion palette: CRISP (design/kit-styles.json rotation; 75 bouncy, 76 glide, 77 paper). Text snapping into exact place is a crisp motion
     PB.style('crisp'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.chip - .1, 'lift'], [A.into, 'resolve']] });
     // the living world: little pages, chips and cursors drifting; quiet over the headline band
-    PB.world(st, { kinds: ['file', 'chip', 'dot', 'win', 'cursor', 'dot'], cols: 5, rows: 7, scale: 1.25, quiet: [[.13, .27], [.75, .84]], speed: [.8, 1.2, 1.7], alpha: [.18, .24, .3], seed: 78, colors: { surface: '#16203a', line: '#243354', paper: '#2a3a5c', accent: '#1f5a4c' } });
+    PB.world(st, { kinds: ['file', 'chip', 'dot', 'win', 'cursor', 'dot'], cols: 5, rows: 7, scale: 1.25, quiet: [[.13, .27], [.75, .84]], speed: [.8, 1.2, 1.7], alpha: [.18, .24, .3], seed: 78, colors: { surface: '#16261d', line: '#243a2c', paper: '#2c4434', accent: '#1f5a4c' } });
     // a coral pool while the gaps gape, a mint pool from the fix on
     var poolW = document.createElement('div'), poolB = document.createElement('div'); [poolW, poolB].forEach(function(n, i){ var rgb = i ? '60,120,105' : '130,66,44', sp = []; for (var q = 0; q <= 28; q++){ var rr = q / 28, k = Math.max(0, 1 - rr / .72); k = Math.pow(k, 1.35); sp.push('rgba(' + rgb + ',' + ((i ? .12 : .09) * k).toFixed(4) + ') ' + (rr * 100).toFixed(1) + '%'); }
       n.className = 'a'; n.style.cssText = 'left:-230px;top:-40px;width:1000px;height:1000px;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,' + sp.join(',') + ')'; st.insertBefore(n, st.firstChild); });
@@ -2463,17 +2463,17 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx(poolW, function(t){ return { o: E.inOut3(P(t, A.tog - .2, A.tog + .4)) * (1 - E.inOut3(P(t, A.bec3 - .2, A.bec3 + .3))), ty: heroY(t) - 460 }; });
     PK.fx(poolB, function(t){ return { o: E.inOut3(P(t, A.bec3 - .2, A.bec3 + .4)), ty: heroY(t) - 460 }; });
     [page, tog, code, page2, tog2, badge].forEach(function(c){ PL.card(c, { mood: 0 }); });   /* no mood tint on the rims: a coral hairline on a sky card read as a glitched border (77 review, 16 Dec) */
-    page.style.background = page2.style.background = 'linear-gradient(180deg,#8fb2e2,#7ea3d6)'; tog.style.background = tog2.style.background = 'linear-gradient(180deg,#1f2c48,#17223a)'; badge.style.background = 'linear-gradient(180deg,#8fb2e2,#7ea3d6)'; code.style.background = 'linear-gradient(180deg,#7fa9dc,#6e98cc)';
-    [tog, tog2].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(214,230,255,.26),inset 0 0 0 1px rgba(160,190,240,.14),' + c.style.boxShadow; }); [page, page2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(235,244,255,.5),inset 0 0 0 1px rgba(20,40,80,.18),' + c.style.boxShadow; });
-    code.style.boxShadow = 'inset 0 1px 0 rgba(235,244,255,.5),inset 0 0 0 1px rgba(20,40,80,.18),' + code.style.boxShadow;
+    page.style.background = page2.style.background = 'linear-gradient(180deg,#95b984,#84a874)'; tog.style.background = tog2.style.background = 'linear-gradient(180deg,#1f3328,#17271f)'; badge.style.background = 'linear-gradient(180deg,#95b984,#84a874)'; code.style.background = 'linear-gradient(180deg,#88ab78,#789c69)';
+    [tog, tog2].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(220,240,215,.26),inset 0 0 0 1px rgba(170,215,175,.14),' + c.style.boxShadow; }); [page, page2, badge].forEach(function(c){ c.style.boxShadow = 'inset 0 1px 0 rgba(240,250,230,.5),inset 0 0 0 1px rgba(25,50,30,.18),' + c.style.boxShadow; });
+    code.style.boxShadow = 'inset 0 1px 0 rgba(240,250,230,.5),inset 0 0 0 1px rgba(25,50,30,.18),' + code.style.boxShadow;
     // lang's landing place = the slot in the html tag (measured, so the font decides it)
     var tok2 = $('tok2') || (function(){ var n = tok.cloneNode(true); n.id = 'tok2'; code.appendChild(n); return n; })(), cs = $('cslot').getBoundingClientRect(), cr = code.getBoundingClientRect();
     tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
     PL.type(hook, 'display', { size: 92 }); hook.style.lineHeight = '44px';   /* hook check 16 Dec: as big as the zoomed body text, two lines */
     [['h1', 46], ['h1b', 46], ['sb', 40], ['sbb', 40], ['tgl', 44], ['tgl2', 44], ['tgs', 40], ['tgs2', 40], ['rm', 44], ['ctag', 36], ['bmt', 56], ['cnt', 64], ['cnt2', 64], ['mt1', 36], ['mt2', 36]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
-    ['c1', 'c3', 'c4', 'c5', 'c6', 'c7'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c7').style.color = '#1f3a60'; PL.type(tok, 'code', { size: 36 }); PL.type(tok2, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 40 });
-    [$('tgl'), $('tgl2'), hook].forEach(function(e){ e.style.color = INK; }); [$('h1'), $('h1b'), $('bmt')].forEach(function(e){ e.style.color = DARK; }); [$('sb'), $('sbb'), $('mt1'), $('mt2')].forEach(function(e){ e.style.color = '#2f4f7a'; }); $('tgs').style.color = SUB; [].forEach.call($('bcol').children, function(l){ l.style.color = DARK; }); $('tgs2').style.color = '#9de9cd';
-    ['c1', 'c3', 'c4', 'c6'].forEach(function(id){ $(id).style.color = '#0d1a2e'; }); $('c5').style.color = '#0d1a2e'; $('ctag').style.color = '#24406a'; tok.style.color = MINT; tok2.style.color = MINT; $('cnt').style.color = ALERT; $('cnt2').style.color = MINT;
+    ['c1', 'c3', 'c4', 'c5', 'c6', 'c7'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c7').style.color = '#2a4a30'; PL.type(tok, 'code', { size: 36 }); PL.type(tok2, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 40 });
+    [$('tgl'), $('tgl2'), hook].forEach(function(e){ e.style.color = INK; }); [$('h1'), $('h1b'), $('bmt')].forEach(function(e){ e.style.color = DARK; }); [$('sb'), $('sbb'), $('mt1'), $('mt2')].forEach(function(e){ e.style.color = '#3b5a40'; }); $('tgs').style.color = SUB; [].forEach.call($('bcol').children, function(l){ l.style.color = DARK; }); $('tgs2').style.color = '#9de9cd';
+    ['c1', 'c3', 'c4', 'c6'].forEach(function(id){ $(id).style.color = '#13241a'; }); $('c5').style.color = '#13241a'; $('ctag').style.color = '#2c4f34'; tok.style.color = MINT; tok2.style.color = MINT; $('cnt').style.color = ALERT; $('cnt2').style.color = MINT;
     [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; });
     // the two columns and their gap meters
     var B = lay(BROKEN), F = lay(FIXED), c1 = column($('col1'), false), c2 = column($('col2'), true), m1 = meter($('met1'), BROKEN.length), m2 = meter($('met2'), BROKEN.length);
@@ -2503,7 +2503,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx($('bar2'), function(t){ if (t < A.split - .15 || t > FL[FL.length - 1] + .6) return { o: 0 }; var p = Math.max(0, (t - A.split) / .24); return { ty: Math.min(5, p) * LH, o: 1 - P(t, FL[FL.length - 1] + .35, FL[FL.length - 1] + .6) }; });
     // captions: the sentences after the hook, key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
-    var n5 = cw.length - 6; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
+    var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
     PL.type($('endcap'), 'caption', { size: 62 });
     var key = function(word, n, fb){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb }; };
     PL.captions(st, cw, { y: .80, keys: [Object.assign(key('splits', 1, A.nos), { color: ALERT }), key('lang', 1, A.chip), key('split', 1, A.split)] });
@@ -2527,14 +2527,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     ], { dur: DUR, endCard: 2.5, draw: true });
 
     // ===== THE CAST (two to three things in play in every hold, one leading) =====
-    PB.act('glow', 1.5, { el: page, color: 'rgba(200,224,255,.5)', d: .9 });   /* one family: the cards glow in their own sky light; coral stays on the fault itself (gaps, counter, hook words) */
+    PB.act('glow', 1.5, { el: page, color: 'rgba(225,245,210,.5)', d: .9 });   /* one family: the cards glow in their own sky light; coral stays on the fault itself (gaps, counter, hook words) */
     PB.relay([{ kind: 'nudge', el: $('cnt'), deg: 10 }, { kind: 'pop', el: $('cnt'), amp: .12 }], { from: A.nos - .1, until: A.bec2 - .35, overlap: .3, loop: true });   // the counter refuses: still 0
-    PB.act('glow', A.tog + 1.2, { el: tog, color: 'rgba(170,200,245,.45)', d: .8 });
+    PB.act('glow', A.tog + 1.2, { el: tog, color: 'rgba(185,220,175,.45)', d: .8 });
     // code: the slot waits in the html tag, lang asks to go in, hyphens: auto is already there (read twice); after the landing the counter chip answers
-    PB.act('blink', A.ct0 + .2, { el: $('c1'), x: $('cslot').offsetLeft + 4, until: A.chip - .3, color: '#0d1a2e' });
+    PB.act('blink', A.ct0 + .2, { el: $('c1'), x: $('cslot').offsetLeft + 4, until: A.chip - .3, color: '#13241a' });
     PB.relay([{ kind: 'glow', el: tok, color: 'rgba(140,240,203,.85)', d: .8 }, { kind: 'pop', el: tok, amp: .1 }], { from: A.ct0 + .45, until: A.chip - .4, overlap: .35, loop: true });
     PB.relay([{ kind: 'scan', el: $('c5'), color: 'rgba(255,255,255,.7)', d: .6 }, { kind: 'scan', el: $('c4'), color: 'rgba(255,255,255,.6)', d: .6 }], { from: A.ct0 + .3, until: A.chip - .3, overlap: .4 });
-    PB.act('nudge', A.ct0 + .1, { el: $('rm'), deg: 14, d: .6 }); PB.act('glow', A.ct0 + .6, { el: $('rm'), color: 'rgba(170,200,245,.6)', d: .8 });
+    PB.act('nudge', A.ct0 + .1, { el: $('rm'), deg: 14, d: .6 }); PB.act('glow', A.ct0 + .6, { el: $('rm'), color: 'rgba(185,220,175,.6)', d: .8 });
     PB.act('glow', A.chip + .05, { el: $('rm'), color: 'rgba(140,240,203,.9)', d: .9 }); PB.act('pop', A.chip + .1, { el: $('rm'), amp: .12 });
     PB.relay([{ kind: 'scan', el: $('c1'), color: 'rgba(95,214,173,.55)', d: .7 }, { kind: 'glow', el: tok2, color: 'rgba(140,240,203,.85)', d: .7 }, { kind: 'scan', el: $('c5'), color: 'rgba(95,214,173,.55)', d: .7 }, { kind: 'pop', el: $('rm'), amp: .1 }, { kind: 'nudge', el: $('rm'), deg: 8 }], { from: A.chip + .25, until: A.bec3 - .1, overlap: .3, loop: true });   // now lang and hyphens: auto work together, read on a loop up to the change (dead run on #2's timing)
     // fix: the counter ticks with each hyphen; then the even blurb is read once more and glows
@@ -2576,7 +2576,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .05, W5[0].s - 1.4, (A.into || 0) + .3));
-    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 4 ? MINT : INK) : '#8d97a8'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#93a096'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
