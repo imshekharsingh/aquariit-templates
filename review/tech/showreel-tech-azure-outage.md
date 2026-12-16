@@ -54,7 +54,7 @@ CLIENT NOTES: 0 of 0 hold (draft #3)
 10. Facts: PASS: Microsoft Azure status (YG6T-SK8), Ministry of Civil Aviation, Meta statement (read 16 Dec 2026)
 11. Post data: PASS: captions.json showreel-tech-azure-outage, channel tech, postOn 2026-12-18, hidden true until the client's Good and the render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: pending (render only after the client's Good)
+13. After the render: PASS: render #1 (run 49868676039, 25.0 s, 1080x1920, draft #3 PASS bdeacad8): SOUND GATE: ok -14.0 LUFS, true peak -2.9 dBTP; SOUND DETAIL 13 element sounds, density ok; pacing 2.55 words/s, 0 of 6 sentences flagged; OUTPUT QA: PASS
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 1.1, 6 declared transitions)
@@ -62,3 +62,5 @@ CLIENT NOTES: 0 of 0 hold (draft #3)
 18. Element sound: PASS: AUTO ELEMENT SOUND
 PREMIUM: animation 8/10 (t 8.6 gear pops out of the drive), cleanliness 8/10 (t 12.8 tiles freeze, one outline each), premium 8/10 (t 18.6 287 lands) (builder, local stills; the critic grades the draft)
 PREFLIGHT-ALL: PASS bdeacad8 (showreel-tech-azure-outage, 76 s)
+
+RENDER: v1 run 49868676039 (16 Dec 2026), checks passed; scheduled hidden false for Fri 18 Dec 2026 20:30 IST.
