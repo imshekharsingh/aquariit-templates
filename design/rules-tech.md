@@ -188,6 +188,15 @@ ZONE, OVERLAP, SUBTITLES, CAPTIONS, FLOW (techkit/preflight.mjs), PREFLIGHT voic
   channel palette's alert and lead (design/colour-system.md section 4); the light is the product's own top key. The finish layer on tech is the GRADE
   only (tech grade; the scene draws on a canvas): no dissolves, because T3b (moves, never fades) stays.
 
+## L3. Life layer on the tech look (client, 16 Dec 2026: "web reels are adding more life, which I find missing in tech reels"; "colour should complement the object's finish, not overwrite it fully"; test: /mnt/project-files/cable-hf-test/ v1-v3)
+Why: L2 set a calm product-shot look and nothing for life, and the 13-16 Dec "come alive" work went only into the web kit. Keep L2's look (graphite, one lit product, small accents, moves not fades) and add the web grammar (design/references.md Ref 42) inside it:
+- **E1. One event every ~0.5 s, from frame 0.** The product's OWN parts react (a plug jolts as data leaves, a screen number or file name ticks over in a row flip, a strap or cable sways, a light sweeps along metal). No 1.5 s stretch without an event; no idle stretch where only the camera push moves.
+- **E2. Grey UI comes out of the product and goes back into it** (a mono chip pops out of the screen with a small overshoot, wobbles, tucks back in), never floating coloured icon tiles and never pieces "weirdly connected" to the object.
+- **E3. Colour lives on the finish.** Real materials keep their own colours (white cable, titanium, red/black conductors); an accent is a light under or on them (a warm glow under the active pair), never a coat of paint over the object. One warm or cool key per topic (L2 T6), no glows on frames, no bursts.
+- **E4. One hero spot, the next object grows out of the last** (a loupe grows out of the cable, the cutaway opens part by part), still camera with a slow push.
+- **E5. The payoff moves most** (empty lanes fill with fast pulses); every event has its own small sound (tick, jolt, glass ting, quick bright run on the payoff), music minor to major at the fix.
+Check on the stills sheet: count events in 0-3 s (6+), name the material colour of the hero (not repainted), no coloured tiles.
+
 ## L2. Tech look v2 (owner, 5 Dec 2026, on app reference 29: "This is exactly how I expect our Tech channel to look like, our audio kit is good we don't need that"; study: design/references.md "R-ref 5 Dec 2026", targets: design/refs-report-2026-12-05.md "Ref 29")
 Where this contradicts L (colour world), L0's look or the per-reel ground hue change, THIS wins for the look; A1-A8 (length 17-19 s, real product, one fix, first second) stay. Sound: our audio kit stays as it is.
 - **T1. Graphite set, one lit product.** Ground #131414 to #252727 with a soft lighter area behind the product (saturation 15 % or less over the frame); ONE product, matte, lit from above, 55-60 % of the frame width, its centre at y 52-55 %. Colour comes from light and from at most two small accents (a link green, an amber caveat), not from coloured tiles. Sameness against the last tech reel is read on the accent and the product, not the ground.
