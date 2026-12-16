@@ -1,0 +1,31 @@
+{
+ "reel": "showreel-80-anchor-flip",
+ "ch": "web",
+ "pick": "C",
+ "moments": [
+  "0.5 s: the menu sliced by the edge",
+  "13 s: the code ties it to its button",
+  "17.5 s: flipped to the side with room"
+ ],
+ "options": [
+  {
+   "id": "A",
+   "line": "Warm plum night (last approved web look): peach window, sunset photo, glossy colour tiles",
+   "safe": true,
+   "img": "board-A.jpg",
+   "video": "sample-A.mp4"
+  },
+  {
+   "id": "B",
+   "line": "Daylight studio: warm paper ground, white window, cobalt menu, tangerine fault",
+   "img": "board-B.jpg",
+   "video": "sample-B.mp4"
+  },
+  {
+   "id": "C",
+   "line": "Cobalt glass: deep blue ground, frosted glass window, the sunset photo and mint fix stand out most",
+   "img": "board-C.jpg",
+   "video": "sample-C.mp4"
+  }
+ ]
+}

@@ -6195,7 +6195,7 @@
   "channel": "tech",
   "postOn": "2026-12-18",
   "postAt": "20:30",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Instagram and IndiGo both broke on Monday. Here's what failed inside the cloud. ✈️\n\nOn 14 Dec, IndiGo's reservation and check-in systems went down when part of Microsoft's Azure cloud failed. Microsoft says the Host Agent, the software that manages the servers behind Azure Storage, stopped running or failed to start in some storage clusters, and the failure spread to virtual machines and databases.\n\nIndiGo moved to backup check-in. India's civil aviation ministry said 287 of 2,253 flights were cancelled that day, affecting 51,264 passengers.\n\nThe same morning, Instagram, Facebook and WhatsApp also went down. Meta said only that \"an internal system issue disrupted some services\". The two outages are not known to be linked.\n\nSources: Microsoft Azure status history (incident YG6T-SK8); India's Ministry of Civil Aviation via Reuters, AeroTime and The Next Web; Meta's statement via TechRepublic.\n\nSave this for the next time an app goes down.",
   "about": "Instagram and IndiGo broke on Monday 14 Dec. IndiGo's side: an Azure storage program (the Host Agent) stopped, servers and databases froze, 287 of 2,253 flights were cancelled.",
@@ -6275,6 +6275,42 @@
    "image placeholder css",
    "reserve space for images",
    "prevent layout shift"
+  ],
+  "palette": "black",
+  "style": "bouncy"
+ },
+ "showreel-80-anchor-flip": {
+  "channel": "web",
+  "postOn": "2026-12-18",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Menu cut off at the edge of your screen? CSS anchor positioning flips it to the side with room. 📱\n\nA menu that always opens to the right gets sliced when its button sits near the edge.\n\nTie the menu to its button and give it one fallback:\n\n.dots { anchor-name: --dots; }\n.menu {\n  position: fixed;\n  position-anchor: --dots;\n  position-area: right span-bottom;\n  position-try-fallbacks: flip-inline;\n}\n\nNo room on the right? It opens on the left.\n\nMDN: position-try-fallbacks gives an anchor-positioned element fallback positions; flip-inline mirrors it to the other side of its anchor. Baseline 2026.\n\nSend this to a front-end friend.",
+  "aiLabel": false,
+  "about": "CSS anchor positioning ties a menu to its button and position-try-fallbacks: flip-inline opens it on the side with room, so it is never cut off at the screen edge",
+  "concept": "Ref 42 grammar: one glossy app window; the three-dots menu opens right and the window edge slices it, twice; code card rises, a mint tether ties menu to button, flip-inline rides in and the menu flips left, whole",
+  "cover": {
+   "accent": 1,
+   "lines": [
+    "Menu cut off",
+    "at the edge?"
+   ],
+   "t": 1.2
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#javascript"
+  ],
+  "keywords": [
+   "css anchor positioning",
+   "dropdown menu cut off",
+   "position-try-fallbacks",
+   "flip-inline css",
+   "tooltip off screen fix",
+   "popover positioning css",
+   "anchor-name position-anchor"
   ],
   "palette": "black",
   "style": "bouncy"

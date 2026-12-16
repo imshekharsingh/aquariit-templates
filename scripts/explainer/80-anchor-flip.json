@@ -1,0 +1,241 @@
+{
+ "name": "showreel-80-anchor-flip",
+ "seek": "scripts/explainer/80-anchor-flip.html",
+ "style": "Ref 42 grammar: still camera, one hero spot. A glossy app window holds a sunset post; its three-dots menu opens to the right and the window edge slices it in half (coral), twice; a code card rises out of the window, a mint tether ties the menu to its button, the flip-inline token rides in and the menu turns like a page to the left, whole; invented browser tiles get mint checks.",
+ "dur": 25,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.2,
+ "palette": "black",
+ "voice": {
+  "text": "You tap the three dots, and half the menu is cut off. It always opens to the right, even with no room. Now CSS can tie a menu to its button: anchor positioning. Add one fallback, flip inline, and it opens where there's room. Every big browser has it. No menu falls off the screen again.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1,
+  "at": [
+   0.2,
+   4.6,
+   8.8,
+   14.45,
+   19.5
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    230,
+    482,
+    620
+   ],
+   "subject": [
+    30,
+    230,
+    390,
+    620
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "cut"
+   },
+   "after": {
+    "say": "room"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#151124",
+    "#110e1d",
+    "#09080f",
+    "#120f1c"
+   ],
+   "lead": "#5fd6ad",
+   "support": [
+    "#f2c9a8",
+    "#e3a885",
+    "#2a2c55",
+    "#1a1c36",
+    "#24264a",
+    "#181a33",
+    "#2e3160",
+    "#1d1f3e",
+    "#3a2a62",
+    "#a8507c",
+    "#e8a676",
+    "#6e3c68",
+    "#46264e",
+    "#4a6296",
+    "#1e2d4e",
+    "#f6d08a",
+    "#f8dca0",
+    "#2a1e40",
+    "#31224a",
+    "#a993e0",
+    "#6a58b4",
+    "#79c4ee",
+    "#4682cc",
+    "#f4d27a",
+    "#d29c48",
+    "#f2a0b8",
+    "#c4506e",
+    "#7fe6c6",
+    "#2aa585",
+    "#f2b48a",
+    "#b9b4dc",
+    "#6b4426",
+    "#8a5a3a"
+   ],
+   "alert": "#f08a6e",
+   "ink": [
+    "#f6ece0",
+    "#2a1a10",
+    "#e6e2f6"
+   ]
+  },
+  "subject": [
+   30,
+   230,
+   390,
+   620
+  ],
+  "calm_moves": [
+   [
+    0,
+    0.7
+   ],
+   [
+    3.8,
+    4.4
+   ],
+   [
+    4.9,
+    5.5
+   ],
+   [
+    9.2,
+    9.8
+   ],
+   [
+    16,
+    16.7
+   ],
+   [
+    19.9,
+    21.4
+   ]
+  ]
+ },
+ "caption": "Menu cut off at the edge of your screen? CSS anchor positioning flips it to the side with room. 📱\n\nA menu that always opens to the right gets sliced when its button sits near the edge.\n\nTie the menu to its button and give it one fallback:\n\n.dots { anchor-name: --dots; }\n.menu {\n  position: fixed;\n  position-anchor: --dots;\n  position-area: right span-bottom;\n  position-try-fallbacks: flip-inline;\n}\n\nNo room on the right? It opens on the left.\n\nMDN: position-try-fallbacks gives an anchor-positioned element fallback positions; flip-inline mirrors it to the other side of its anchor. Baseline 2026.\n\nSend this to a front-end friend.",
+ "keywords": [
+  "css anchor positioning",
+  "dropdown menu cut off",
+  "position-try-fallbacks",
+  "flip-inline css",
+  "tooltip off screen fix",
+  "popover positioning css",
+  "anchor-name position-anchor"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#javascript"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position-try-fallbacks",
+   "note": "MDN position-try-fallbacks (read 17 Dec 2026): \"enables you to specify a list of one or more alternative position try fallback options for anchor-positioned elements\"; flip-inline \"Flips the element's position along the inline axis so that it appears the same distance away from the anchor but on the opposite side of it.\" Baseline 2026, newly available since January 2026."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25,
+ "calm": {
+  "dur": 25,
+  "beats": [
+   [
+    0,
+    8.05,
+    "the menu opens to the right and the window edge cuts it, twice"
+   ],
+   [
+    8.05,
+    15.974568181818182,
+    "CSS ties the menu to its button; the fallback token rides in"
+   ],
+   [
+    15.974568181818182,
+    25,
+    "the menu flips to the room side; every browser has it"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.4677954545454535
+   ],
+   [
+    4.4677954545454535,
+    8.05
+   ],
+   [
+    8.05,
+    15.474568181818182
+   ],
+   [
+    15.474568181818182,
+    19.701181818181816
+   ],
+   [
+    19.701181818181816,
+    23.4
+   ],
+   [
+    23.4,
+    25,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    0.4,
+    "the menu unfolds into the edge"
+   ],
+   [
+    4.517795454545454,
+    5.067795454545453,
+    "the menu reopens and is cut again"
+   ],
+   [
+    8.721693181818182,
+    9.221693181818182,
+    "the code card rises out of the window"
+   ],
+   [
+    15.524568181818182,
+    16.524568181818182,
+    "the token rides in and the menu flips"
+   ],
+   [
+    19.801181818181817,
+    21.001181818181816,
+    "the browser checks arc in"
+   ]
+  ]
+ }
+}
