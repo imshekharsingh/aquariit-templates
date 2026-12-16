@@ -38,7 +38,7 @@ ok('a sent-back draft is not in the "needs you" list', /st\.k === 'waiting' \|\|
 ok('an ungraded draft reads "Being graded by owner chat", never blank', draftStatus(gd(4, null), 4, null).t === 'Being graded by owner chat');
 ok('a draft graded 8+ and not tapped is "Waiting on you"; Good / Not yet come from the client tap', draftStatus(gd(4, { gut: '8/10', status: 'waiting' }), 4, null).t === 'Waiting on you' && draftStatus(gd(4, { status: 'waiting' }), 4, { v: 'good' }).t === 'Good');
 ok('the Today top has the Waiting on you bar with its empty line, above the lede', /id="wait-bar"/.test(html) && html.indexOf('id="wait-bar"') < html.indexOf('id="t-sub"') && /Nothing waiting on you/.test(html) && /function waitBar\(/.test(html) && /wfRender\(\)\{ waitBar\(\)/.test(html.replace(/function wfRender\(\)\{/, 'wfRender(){')));
-ok('the bar lists only waiting drafts, one tap opens the reel', /st && st\.k === 'waiting'/.test(html) && /b\.addEventListener\('click', function\(\)\{ openReel\(d\.reel\)/.test(html));
+ok('the bar lists waiting and ungraded drafts (16 Dec 2026), one tap opens the reel', /st && \(st\.k === 'waiting' \|\| st\.k === 'grading'\)/.test(html) && /b\.addEventListener\('click', function\(\)\{ openReel\(d\.reel\)/.test(html));
 ok('the Draft step of a waiting reel is highlighted with the words, and a reel with no draft says so', /x\.k === 'draft' && it\.wf\.draft/.test(html) && /el\('em', null, 'Waiting on you'\)/.test(html) && /Draft: not yet/.test(html) && /\.wfs i\.you b/.test(html));
 ok('phone: the bar buttons are 44 px tall and the bar wraps (no fixed width)', /\.waitbar button\{[^}]*min-height:44px/.test(html) && !/\.waitbar\{[^}]*width:\d+px/.test(html));
 
