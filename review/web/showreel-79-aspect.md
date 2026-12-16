@@ -55,4 +55,4 @@ FIX LIST: 1 MUST 17.6-18.1 second tap misses (tip on the stars, ~45 css above th
 LOCKED: 3 of 4 hold (text 36 px+ / one outline fails at 14.2-14.6 and on the card rim)
 GRADE: STORY 7, LOOK 6, MOTION 6, SOUND 7, CLARITY 7 = 33/50 (critic, scene before draft #1)
 CRITIC: NOT READY (scene before draft #1): under 40, held at the cap; the client chooses a fix round or skip.
-PREFLIGHT-ALL: PASS 2b573ab2 (showreel-79-aspect, 112 s)
+PREFLIGHT-ALL: PASS 912f2f54 (showreel-79-aspect, 110 s)

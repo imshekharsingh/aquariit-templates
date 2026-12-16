@@ -97,7 +97,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0c0806}
     <div id="bar" class="a"><div id="shop" class="a">Kestrel</div><div id="cart" class="a"><svg viewBox="0 0 24 24"><path d="M2 4h3l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7H6.2" fill="none" stroke="#f2d3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="#f2d3b0"/><circle cx="17" cy="20" r="1.6" fill="#f2d3b0"/></svg><div id="cbad" class="a">1</div></div></div>
     <div id="skel"></div><canvas id="frame"></canvas>
     <div id="slot" class="a"><svg class="shoe" id="photo" width="336" height="252" viewBox="0 0 336 252"><defs>
-<linearGradient id="sky_a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d3a8"/><stop offset=".62" stop-color="#e6bf90"/><stop offset="1" stop-color="#c19e78"/></linearGradient>
+<linearGradient id="sky_a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7deb6"/><stop offset=".62" stop-color="#ecc797"/><stop offset="1" stop-color="#c19e78"/></linearGradient>
 <radialGradient id="sun_a" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8"/><stop offset=".45" stop-color="#f6d08a" stop-opacity=".45"/><stop offset="1" stop-color="#f6d08a" stop-opacity="0"/></radialGradient>
 <linearGradient id="up_a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a78"/><stop offset=".6" stop-color="#26325a"/><stop offset="1" stop-color="#182040"/></linearGradient>
 <linearGradient id="so_a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd7b6"/><stop offset="1" stop-color="#cbb08c"/></linearGradient>
@@ -126,7 +126,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0c0806}
   </div>
   <div id="ruler" class="a"></div>
   <div id="drop" class="a"><svg class="shoe" width="336" height="252" viewBox="0 0 336 252"><defs>
-<linearGradient id="sky_b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d3a8"/><stop offset=".62" stop-color="#e6bf90"/><stop offset="1" stop-color="#c19e78"/></linearGradient>
+<linearGradient id="sky_b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7deb6"/><stop offset=".62" stop-color="#ecc797"/><stop offset="1" stop-color="#c19e78"/></linearGradient>
 <radialGradient id="sun_b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8"/><stop offset=".45" stop-color="#f6d08a" stop-opacity=".45"/><stop offset="1" stop-color="#f6d08a" stop-opacity="0"/></radialGradient>
 <linearGradient id="up_b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a78"/><stop offset=".6" stop-color="#26325a"/><stop offset="1" stop-color="#182040"/></linearGradient>
 <linearGradient id="so_b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd7b6"/><stop offset="1" stop-color="#cbb08c"/></linearGradient>
@@ -150,7 +150,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0c0806}
   <div id="cloud" class="a"><svg viewBox="0 0 48 48"><path d="M14 34h21a8 8 0 0 0 1-15.9A11 11 0 0 0 14.6 16 9 9 0 0 0 14 34z" fill="#fff"/><path d="M24 22v12M19 29l5 5 5-5" fill="none" stroke="#3563c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div id="scrim" class="a"></div>
   <div id="zoom" class="a"><svg class="shoe" width="336" height="252" viewBox="0 0 336 252"><defs>
-<linearGradient id="sky_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d3a8"/><stop offset=".62" stop-color="#e6bf90"/><stop offset="1" stop-color="#c19e78"/></linearGradient>
+<linearGradient id="sky_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7deb6"/><stop offset=".62" stop-color="#ecc797"/><stop offset="1" stop-color="#c19e78"/></linearGradient>
 <radialGradient id="sun_c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8"/><stop offset=".45" stop-color="#f6d08a" stop-opacity=".45"/><stop offset="1" stop-color="#f6d08a" stop-opacity="0"/></radialGradient>
 <linearGradient id="up_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a78"/><stop offset=".6" stop-color="#26325a"/><stop offset="1" stop-color="#182040"/></linearGradient>
 <linearGradient id="so_c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd7b6"/><stop offset="1" stop-color="#cbb08c"/></linearGradient>
@@ -2578,7 +2578,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function guessH(t){ var gs = [12, 70, 30, 100, 50, 86]; if (t < A.tall - .3) return 12; var gi = Math.floor((t - A.tall + .3) / .32); return mix(gs[gi % 6], gs[(gi + 1) % 6], out(cl(((t - A.tall + .3) % .32) / .12, 0, 1))); }
   function pop(t, t0){ var k = t - t0; return k < 0 || k > .5 ? 0 : Math.sin(Math.PI * k / .5); }
   function slotH(t){ if (t >= A.rl0 + .14) return SH;
-    if (t < A.snap) return 0; if (t < A.rew + .2) return SH * out(P(t, A.snap, A.snap + .36));
+    if (t < A.snap) return 0; if (t < A.rew + .2) return SH * io(P(t, A.snap, A.snap + .4));
     if (t < A.grow0) return SH * (1 - io(P(t, A.rew + .2, A.rew + .55)));
     if (t < A.fold) return SH * io(P(t, A.grow0, A.grow1));
     return SH * (1 - io(P(t, A.fold, A.fold + .35))); }
@@ -2606,7 +2606,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('info').style.visibility = t > A.rl0 && t < A.rl0 + .42 ? 'hidden' : 'visible';
     $('slot').style.height = h.toFixed(1) + 'px'; $('info').style.top = (78 + h).toFixed(1) + 'px'; $('btn').style.top = (162 + h).toFixed(1) + 'px';
     $('skel').style.opacity = (h < 6 && !reserved ? 1 : 0); $('skel').style.background = t > A.fold && t < A.rl0 ? 'rgba(240,138,110,' + (.7 + .3 * Math.sin(t * 8)).toFixed(3) + ')' : '#c49a68';
-    var ph = reserved ? (t < A.drop2 ? 0 : P(t, A.drop2, A.drop2 + .3)) : 1; $('slot').style.opacity = ph.toFixed(3);
+    var ph = reserved ? (t < A.drop2 ? 0 : P(t, A.drop2, A.drop2 + .3)) : (t < A.rew ? .2 + .8 * io(P(t, A.snap + .05, A.snap + .45)) : 1); $('slot').style.opacity = ph.toFixed(3);
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     [].forEach.call(document.querySelectorAll('.sunc'), function(n){ n.setAttribute('r', (58 + 5 * Math.sin(t * 2)).toFixed(1)); });
     [].forEach.call(document.querySelectorAll('.ls'), function(n){ n.setAttribute('x', (-60 + ((t * 90) % 300)).toFixed(1)); });
