@@ -17,7 +17,7 @@ ok('Good is read per draft number', dr['showreel-x-y'] && dr['showreel-x-y']['1'
 ok('the newest reaction on a draft counts', dr['showreel-x-y']['2'].v === 'good' && dr['showreel-x-y']['2'].at === '2026-12-12T11:00:00Z');
 ok('Not yet is read', draftReacts([{ text: 'DRAFT showreel-a #3: Not yet: slower', created: 'x' }])['showreel-a']['3'].v === 'notyet');
 ok('a stills reaction or a reel without the showreel- name is not a draft reaction', Object.keys(dr).join() === 'showreel-x-y');
-ok('page: the draft video sits above the video and the stills; the stills lose their buttons when a draft exists', html.indexOf("id = 'r-draft'") > 0 && html.indexOf("id = 'r-draft'") < html.indexOf("stb.id = 'r-stills'") && /function rDraft\(/.test(html) && /if \(hasDraft\(name\)\)/.test(html));
+ok('page: the draft video sits above the video and the stills; the stills carry no buttons (16 Dec 2026)', html.indexOf("id = 'r-draft'") > 0 && html.indexOf("id = 'r-draft'") < html.indexOf("stb.id = 'r-stills'") && /function rDraft\(/.test(html) && /You react on the look board and the draft above/.test(html));
 ok('Good and Not yet post the exact Feedback texts', /'DRAFT ' \+ name \+ ' #' \+ d\.n \+ ': Good'/.test(html) && /': Not yet: ' \+ t/.test(html));
 ok('Today lists a reel whose newest draft has no reaction', /function dPending\(/.test(html) && /dLoadAll\(\)/.test(html));
 ok('the notification switch is listed', /\['draft', 'A draft video is waiting/.test(html));
