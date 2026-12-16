@@ -1,7 +1,7 @@
 {
  "name": "showreel-78-hyphens",
  "seek": "scripts/explainer/78-hyphens.html",
- "style": "One tall world, one camera: the gappy justified paragraph on a phone at the bottom, a wire up through its CSS rule to the html tag. The camera climbs after the coral fault, the EN dictionary lands in the html tag as lang=\"en\", and a mint pulse dives back down carrying the counter; long words split and the gaps close.",
+ "style": "Ref 42 grammar: still camera, one hero spot. A glossy blog card with an illustrated backpack holds the fault; a code window opens out of its { } icon, folds into a browser globe that can't pick a language, morphs into the html tag where EN lands as lang=\"en\"; the tag shrinks onto the card and the rows flip in place with real soft hyphens.",
  "dur": 22,
  "fps": 60,
  "blur": 3,
@@ -33,10 +33,10 @@
     740
    ],
    "subject": [
-    70,
-    240,
-    470,
-    660
+    60,
+    190,
+    480,
+    690
    ],
    "from": 0.3,
    "to": 2.9
@@ -52,41 +52,33 @@
   },
   "palette": {
    "ground": [
-    "#0a0f1a",
-    "#1a2742",
-    "#131d33"
+    "#0a0e1b",
+    "#0c1022",
+    "#07090f"
    ],
    "lead": "#5fd6ad",
    "support": [
-    "#7fa9dc",
-    "#6e98cc",
-    "#1f2c48"
+    "#9dbce6",
+    "#86a9d9",
+    "#4682cc",
+    "#5fb0e0",
+    "#e8a64e",
+    "#a8507c",
+    "#7a3f73",
+    "#6a58b4",
+    "#1b2338"
    ],
    "alert": "#f49674",
    "ink": [
     "#eef3fb",
-    "#9fb0c8"
+    "#0d1a2e"
    ]
   },
   "subject": [
    60,
-   240,
+   190,
    480,
-   660
-  ],
-  "calm_moves": [
-   [
-    3.05,
-    4.3
-   ],
-   [
-    6.75,
-    8
-   ],
-   [
-    13.72,
-    15.1
-   ]
+   690
   ]
  },
  "caption": "Justified text full of gaps on a phone? hyphens: auto only works when the page says its language. 📰\n\nOn a narrow, justified column the browser stretches the spaces, because it never splits a long word on its own. You set hyphens: auto and still nothing splits.\n\nThe fix is one attribute on your html tag:\n\n<html lang=\"en\">\n\nWith lang set, the browser picks the right hyphenation dictionary, long words split at a syllable with a hyphen, and the gaps close up.\n\nMDN: browsers will only hyphenate if the lang attribute is present and the right hyphenation dictionary is available. hyphens is Baseline, widely available since September 2023.\n\nSend this to whoever builds your blog.",
