@@ -4080,3 +4080,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - Topic: lift doors closing, you hit the wrong one: open <|> and close >|< are the same three shapes turned around; fix = the word OPEN beside the symbol. Source NN/g "Icon Usability" (Sources run 49836770356): "text labels are necessary to communicate the meaning and reduce ambiguity". Voice sample run 49836864020 (speed .9, 3.3 w/s, clear).
 - Storyboard review/c3/showreel-c3-lift-buttons.storyboard.md: critic v1 35, v2 38, v2.1 takes the 4 changes (projected ~44). Lesson: open and close symbols are each mirror-symmetric, so "flip across an axis" does nothing; spin each triangle 180 deg in place.
 - Per the client's 16 Dec 21:08 IST rule (samples before any full draft): 5.4 s silent look sample review/c3/showreel-c3-lift-buttons.sample-v1.html (MP4 + stills in the project files, lift-buttons/). No captions.json entry yet: added at the full build after the client's OK on the look.
+
+## 16 Dec 2026 ~21:50 IST: rule 6 in design/storyboard-first.md (client): 3 look samples before any draft
+- Every channel: after the scene passes local checks, one A/B/C look board (same 3 moments, 3 directions, one = the last approved look) goes to the app; the client picks; 5 s silent opening clip; then the draft. Nightly builds stop at the board.
