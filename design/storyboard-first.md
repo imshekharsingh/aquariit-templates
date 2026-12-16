@@ -35,3 +35,8 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    premium = a few clearly separated colours with clean light/dark contrast, chosen with the client on real motion, never inside the build.
    Tool used: palette/world swaps of the scene into temp copies (an injected layer + a per-frame __post(t) hook) filmed by seek(t); see
    /mnt/project-files/aspect-reel/world-*.mp4. App step: node scripts/look-board.mjs (thread "Add look-board step to the app").
+   In the app: `node scripts/look-board.mjs board <spec.json>`: per look a "video" (the silent sample MP4, at most 15 MB) and an "img" (a still, the poster),
+   exactly one "safe": true and the studio's "pick" (spec format in the script head). The client taps a look (optional note) or "None of these" (with a note).
+   `node scripts/look-board.mjs status <reel>`: WAITING -> stop; NONE -> new samples; PICKED X -> the draft in look X. (The 5 s clip step is optional now.)
+   Sessions cannot reach the app host: commit the files under review/<ch>/looks/<reel>/ and run the command through the "Look board" workflow
+   (.github/workflows/look-board.yml, dispatch with gh api; cmd board|clip|status, arg as above, files_ref for an unmerged branch). The result is in the run log.

@@ -4101,3 +4101,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 16 Dec 2026 ~22:55 IST: storyboard-first rule 6 = three short silent sample VIDEOS (not stills), every channel
 - Client 22:48 IST: "Samples are much helpful not the stills". A/B/C options are silent sample videos (whole reel or 0-12 s) in different worlds and colours; one is the last approved look. Web 79-aspect world samples: dark stage / café table / daylight studio.
+## 16 Dec 2026 ~22:45 IST: "Look board" workflow (sessions cannot reach the app)
+- .github/workflows/look-board.yml runs scripts/look-board.mjs board|clip|status with STAGE_KEY, files from review/<ch>/looks/<reel>/ (or files_ref). First use: Turns Out lift-buttons board (review/c3/looks/showreel-c3-lift-buttons/, silent sample videos + stills; A graphite, B spruce = safe + studio pick, C daylight).
+- Rule 6 now asks for sample VIDEOS: boards take a silent MP4 per look (video, at most 15 MB) shown in the card; a pick then leads to the draft.

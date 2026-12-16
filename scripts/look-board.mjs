@@ -5,8 +5,10 @@
 // spec.json (paths are relative to the spec file):
 //   { "reel": "showreel-79-aspect", "ch": "web", "pick": "B", "moments": ["the fault 1.5 s", "the middle", "the payoff"],
 //     "options": [ { "id": "A", "line": "Last approved: espresso + sand", "safe": true, "img": "board-a.jpg" }, { "id": "B", "line": "...", "img": "board-b.jpg" }, ... ] }
-//   Each img is ONE JPEG/PNG (at most 6 MB, ~1620x960 JPEG is right): that look's moments side by side, in the same order in every option.
+//   Each img is ONE JPEG/PNG (at most 6 MB): that look's moments side by side, or the poster of its sample. Since 16 Dec 22:48 IST (rule 6) each look also
+//   carries "video": its SILENT SAMPLE MP4 (540x960, at most 15 MB); the client watches the samples and picks, then the draft (the clip step is optional).
 // STATUS lines: "STATUS <reel> board #n: WAITING for the pick" | "PICKED B (note)" | "NONE: <note>" (make a new board) | "CLIP #m WAITING" | "CLIP #m GOOD" (make the draft) | "CLIP #m NOT YET: <note>"
+// From a session: the app host is not reachable; run it through .github/workflows/look-board.yml (Actions -> Look board).
 // The key: in a workflow set env STAGE_KEY (header X-Stage-Key); in a session the network proxy adds the Authorization header for the app host. Never printed.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -27,7 +29,7 @@ export function statusLine(reel, boards) {
   if (!rx) return `${at} WAITING for the pick (${(bd.options || []).map((o) => o.id).join('/')}, studio pick ${bd.pick})`;
   if (rx.v === 'None') return `${at} NONE: ${rx.note || 'none of these'} -> make a new board`;
   const picked = `PICKED ${rx.v}${rx.note ? ' (' + rx.note + ')' : ''}`;
-  if (!c || String(rx.at || '') > String(c.at || '')) return `${at} ${picked} -> make the 5 s clip`;
+  if (!c || String(rx.at || '') > String(c.at || '')) return `${at} ${picked} -> ${(bd.options || []).some((o) => o.video) ? 'make the draft' : 'make the 5 s clip'}`;
   if (!c.react) return `${at} ${picked}, CLIP #${c.m} WAITING`;
   return c.react.v === 'good' ? `${at} ${picked}, CLIP #${c.m} GOOD -> make the draft` : `${at} ${picked}, CLIP #${c.m} NOT YET: ${c.react.note || ''} -> make a new clip`;
 }
@@ -37,7 +39,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const spec = JSON.parse(readFileSync(f, 'utf8')), base = dirname(resolve(f));
     if (!REEL.test(spec.reel || '')) { console.error('spec.reel must look like showreel-79-aspect'); process.exit(2); }
     const body = { reel: spec.reel, ch: spec.ch, pick: spec.pick, moments: spec.moments || [], options: (spec.options || []).map((o) => { const p = resolve(base, o.img || '');
-      if (!o.img || !existsSync(p)) { console.error(`option ${o.id}: picture ${o.img} is missing`); process.exit(2); } return { id: o.id, line: o.line, safe: o.safe === true, img: readFileSync(p).toString('base64') }; }) };
+      const v = o.video ? resolve(base, o.video) : null;
+      if ((!o.img && !v) || (o.img && !existsSync(p)) || (v && !existsSync(v))) { console.error(`option ${o.id}: picture ${o.img || '-'} or video ${o.video || '-'} is missing`); process.exit(2); }
+      return { id: o.id, line: o.line, safe: o.safe === true, ...(o.img ? { img: readFileSync(p).toString('base64') } : {}), ...(v ? { video: readFileSync(v).toString('base64') } : {}) }; }) };
     const dir = mkdtempSync(join(tmpdir(), 'look-')), tmp = join(dir, 'board.json'); writeFileSync(tmp, JSON.stringify(body));
     const r = call('POST', '/api/looks/board', 'application/json', tmp); rmSync(dir, { recursive: true, force: true });
     if (r.code !== 200 || !r.j.n) fail('board', r);

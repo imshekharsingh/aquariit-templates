@@ -555,7 +555,7 @@
   .lkopt{padding:10px;border:1.5px solid var(--line);border-radius:14px}.lkopt.on{border-color:var(--act);box-shadow:0 0 0 2px var(--actbg)}.lkopt.picked{border-color:var(--ok)}
   .lkhd{display:flex;gap:10px;align-items:baseline}.lkid{font:800 1.4rem/1 system-ui,sans-serif}.lkline{font-size:.9rem;overflow-wrap:anywhere}
   .lktags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lktag{padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute);font:650 .72rem/1.5 system-ui,sans-serif}.lktag.pick{background:var(--actbg);color:var(--act)}.lktag.you{background:var(--okbg);color:var(--ok)}
-  .lkimg{display:block;margin-top:8px}.lkimg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+  .lkvid{display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px;background:#000}.lkimg{display:block;margin-top:8px}.lkimg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
   .lkopt .btn,.lknone{width:100%;min-height:48px;margin-top:8px}.lkopt .btn.on,.lknone.on{background:var(--act);color:#fff;border-color:var(--act)}
   #r-look textarea{display:block;width:100%;min-height:64px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:400 16px/1.4 system-ui,sans-serif;resize:vertical}
   #r-look .dcsend{width:100%;margin-top:8px}.lkclip{margin-top:14px}.lkdone summary{cursor:pointer}
@@ -1496,7 +1496,7 @@
   function lookStatus(bd){ if (!bd) return null; var rx = bd.react, c = (bd.clips || [])[0] || null;
     if (!rx) return { k: 'pick', t: 'Pick a look: ' + (bd.options || []).map(function(o){ return o.id; }).join(', '), c: 'act', wait: true };
     if (rx.v === 'None') return { k: 'none', t: 'None of these: a new board is in progress', c: 'bad' };
-    if (!c || String(rx.at || '') > String(c.at || '')) return { k: 'picked', t: 'You picked ' + rx.v + '. The 5 s clip is in progress', c: 'ok' };   // a pick made after the clip waits for a new clip
+    if (!c || String(rx.at || '') > String(c.at || '')) return { k: 'picked', t: 'You picked ' + rx.v + ((bd.options || []).some(function(o){ return o.video; }) ? '. The draft is next' : '. The 5 s clip is in progress'), c: 'ok' };   // sample videos (16 Dec 22:48 IST): the pick leads straight to the draft   // a pick made after the clip waits for a new clip
     if (!c.react) return { k: 'clip', t: '5 s clip in look ' + rx.v + ' is waiting on you', c: 'act', wait: true, clip: c.m };
     if (c.react.v === 'good') return { k: 'clip-good', t: 'Look ' + rx.v + ', clip Good. The draft is next', c: 'ok' };
     return { k: 'clip-notyet', t: 'Clip Not yet: a new clip is in progress', c: 'act' }; }
@@ -1884,7 +1884,7 @@
     var bd = list[0], k = bd.ch || b.getAttribute('data-ch'), st = lookStatus(bd), done = lookDone(bd), host = b, rx = bd.react, key = name + '#' + bd.n; b.hidden = false; b.textContent = '';
     if (done) { var fold = el('details', 'lkdone'); fold.appendChild(el('summary', 'lbl', 'Look board #' + bd.n + (rx && rx.v !== 'None' ? ' · you picked ' + rx.v : ''))); b.appendChild(fold); host = fold; }
     else { host.appendChild(el('h2', 'lbl', 'Pick a look · board #' + bd.n)); host.appendChild(el('div', 'dstat ' + (st.wait ? 'waiting' : st.c === 'ok' ? 'good' : st.c === 'bad' ? 'sent-back' : 'notyet'), st.t)); }
-    host.appendChild(el('p', 'mute', ((bd.moments || []).length ? 'The same moments in each look: ' + bd.moments.join(' · ') + '. ' : 'The same moments in each look. ') + 'Judge the colour and the look only; sound is the studio’s job. Tap a picture to see it full size.'));
+    host.appendChild(el('p', 'mute', ((bd.moments || []).length ? 'The same moments in each look: ' + bd.moments.join(' · ') + '. ' : 'The same moments in each look. ') + 'Judge the colour and the look only; sound is the studio’s job. ' + ((bd.options || []).some(function(o){ return o.video; }) ? 'Each sample plays silent.' : 'Tap a picture to see it full size.')));
     var canPick = !done && (!rx || LCHANGE[key]), sel = '', grid = el('div', 'lkgrid'), ta = document.createElement('textarea'), send = el('button', 'btn dcsend', 'Send'), msg = el('p', 'rsaid dcmsg'), btns = [];
     send.type = 'button'; ta.hidden = send.hidden = true; ta.rows = 2; ta.maxLength = 600;
     var upd = function(){ btns.forEach(function(x){ var on = x.id === sel; x.b.setAttribute('aria-pressed', on ? 'true' : 'false'); x.b.classList.toggle('on', on); if (x.card) x.card.classList.toggle('on', on); });
@@ -1895,7 +1895,8 @@
       hd.appendChild(el('b', 'lkid', o.id)); hd.appendChild(el('span', 'lkline', o.line));
       if (o.safe) tags.appendChild(el('span', 'lktag', 'Last approved look')); if (bd.pick === o.id) tags.appendChild(el('span', 'lktag pick', 'Studio’s pick')); if (rx && rx.v === o.id) tags.appendChild(el('span', 'lktag you', 'Your pick'));
       card.appendChild(hd); if (tags.children.length) card.appendChild(tags);
-      if (o.img) { var a = el('a', 'lkimg'), im = document.createElement('img'); a.href = o.img; a.target = '_blank'; a.rel = 'noopener'; im.src = o.img; im.alt = 'Look ' + o.id + ': ' + o.line; im.loading = 'lazy'; a.appendChild(im); card.appendChild(a); }
+      if (o.video) { var vv = document.createElement('video'); vv.className = 'lkvid'; vv.controls = true; vv.muted = true; vv.loop = true; vv.setAttribute('playsinline', ''); vv.preload = 'metadata'; if (o.img) vv.poster = o.img; vv.src = o.video; vv.setAttribute('aria-label', 'Look ' + o.id + ' sample: ' + o.line); card.appendChild(vv); }   // the silent sample video (rule 6, 16 Dec 22:48 IST)
+      else if (o.img) { var a = el('a', 'lkimg'), im = document.createElement('img'); a.href = o.img; a.target = '_blank'; a.rel = 'noopener'; im.src = o.img; im.alt = 'Look ' + o.id + ': ' + o.line; im.loading = 'lazy'; a.appendChild(im); card.appendChild(a); }
       else card.appendChild(el('p', 'mute', 'Picture missing.'));
       if (canPick) { var pb = el('button', 'btn g', 'Pick ' + o.id); pb.type = 'button'; pb.addEventListener('click', function(){ sel = sel === o.id ? '' : o.id; upd(); }); card.appendChild(pb); btns.push({ id: o.id, b: pb, card: card }); }
       grid.appendChild(card); });

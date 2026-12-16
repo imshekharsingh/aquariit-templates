@@ -83,5 +83,12 @@ ok('the clip MP4 is served', (await get(l.boards[0].clips[0].video)).headers.get
 const { statusLine } = await import('../look-board.mjs');
 ok('look-board status: GOOD -> make the draft', /board #2: PICKED C \(a little warmer\), CLIP #2 GOOD -> make the draft/.test(statusLine('showreel-t-one', l.boards)));
 ok('look-board status: waiting, none, no board', /WAITING for the pick/.test(statusLine('x', [{ n: 1, options: [{ id: 'A' }], pick: 'A' }])) && /NONE: too dark -> make a new board/.test(statusLine('x', [{ n: 1, react: { v: 'None', note: 'too dark' } }])) && /NO BOARD/.test(statusLine('x', [])));
+r = await post('/api/looks/board', { reel: 'showreel-t-vid', pick: 'A', options: [{ id: 'A', line: 'a', safe: true, img: jpg, video: Buffer.from(mp4()).toString('base64') }, { id: 'B', line: 'b', video: Buffer.from(mp4()).toString('base64') }] });
+ok('sample videos (rule 6, 16 Dec 22:48 IST): a look may carry a video, with or without a poster', r.s === 200 && store.has('looks/showreel-t-vid-b1-a.mp4') && store.has('looks/showreel-t-vid-b1-b.mp4') && store.has('looks/showreel-t-vid-b1-a.jpg'));
+ok('a video that is not an MP4 is refused', (await post('/api/looks/board', { reel: 'showreel-t-vid', pick: 'A', options: [{ id: 'A', line: 'a', safe: true, video: jpg }, { id: 'B', line: 'b', img: jpg }] })).s === 400);
+{ const lv = await (await get('/api/looks?reel=showreel-t-vid')).json(), o = lv.boards[0].options;
+  ok('the list gives each look its video and poster', /^\/reels\/looks\/showreel-t-vid-b1-a\.mp4\?v=\d+$/.test(o[0].video) && /-b1-a\.jpg/.test(o[0].img) && o[1].img === null && /-b1-b\.mp4/.test(o[1].video) && (await get(o[0].video)).headers.get('Content-Type') === 'video/mp4');
+  ok('with sample videos a pick leads to the draft', lookStatus({ options: o, react: { v: 'A', at: '1' }, clips: [] }).t === 'You picked A. The draft is next' && /PICKED A -> make the draft/.test(statusLine('x', [{ n: 1, options: o, react: { v: 'A', at: '1' }, clips: [] }]))); }
+ok('page: a look with a video plays it silent in the card', /vv\.muted = true; vv\.loop = true/.test(html));
 ok('drafts still work beside looks (old prefix untouched)', (await post('/api/drafts/upload?reel=showreel-t-one', mp4(), K, 'video/mp4')).j.n === 1);
 console.log(bad ? `APP LOOK TEST: ${bad} FAILED` : 'APP LOOK TEST: all passed'); process.exit(bad ? 1 : 0);
