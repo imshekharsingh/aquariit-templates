@@ -30,6 +30,10 @@ CURRENT DRAFT: none yet
 Draft runs 49809301247 (no SCRIPT TIMED line), 49810323515, 49817312745, 49828486853, 49832591211 failed FLICKER only; 49836874116 PASS 51208159 = draft #1 in the app (critic 38/50: STORY 8, LOOK 7, MOTION 8, SOUND 7 unheard, CLARITY 8).
 Client on draft #1 (16 Dec 2026 21:37 IST, project thread): "Render it with any fixes worth addressing and if any minor improvements". Fixes for draft #2: payoff board arrives small (no longer covers the icons), board leaves before the pass lands, gear rises only after 287 has moved up, payoff jolt removed, clock tile 10 px further out. Draft #2 goes to the client for Good before the render.
 Draft #2: run 49843256198 PASS 88e87392, in the app. Client 16 Dec 22:09 IST on #2: "I like this video"; asked for polish and a radiant edge glow if it suits. Draft #3: soft glow in each hero object's own hue (board, rack, pass, drive, cloud, gear), rack and gear glow turn coral at the stop, frozen tile rings glow coral. Draft #3 goes to the client for Good before the render.
+Draft #3: run 49850303244 PASS bdeacad8, in the app.
+CURRENT DRAFT: #3 (16 Dec 2026, run 49850303244, PASS bdeacad8, in the app)
+DRAFT #3 (16 Dec 2026 23:38 IST): Good (client in the project thread: "anyway this is good now, render it")
+CLIENT NOTES: 0 of 0 hold (draft #3)
 
 
 ## LOCKED
