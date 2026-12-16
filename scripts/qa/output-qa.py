@@ -1080,6 +1080,13 @@ def calm_check(G, fps, mp4, qa):
     # qa.calm_loop: the last <= 0.8 s, when a declared LOOP hands the frame back to the opening (the same reel, 14 Dec 2026)
     cl_ = min(.8, float(qa.get('calm_loop') or 0))
     if cl_ > 0 and len(e) > int(cl_ * fps): e = e[:len(e) - int(np.ceil(cl_ * fps))]
+    # qa.calm_moves (16 Dec 2026 rules, rule 3: one continuous camera journey, every section change a camera move): the declared camera journey moves
+    # ([t0, t1] each, at most 4, each at most 1.4 s) are left out like calm_open: a deliberate full-frame move is not wiggle
+    mv = [m for m in (qa.get('calm_moves') or []) if isinstance(m, list) and len(m) == 2 and 0 < m[1] - m[0] <= 1.4][:4]
+    if mv and len(e):
+        keep = np.ones(len(e), bool)
+        for a, b in mv: keep[max(0, int(a * fps) - lag):int(np.ceil(b * fps)) + 1] = False
+        e = e[keep[:len(e)]]
     if not len(e): line('CALM', 'SKIP', 'no frames'); return
     med, mean = float(np.median(e)), float(e.mean())
     bad = med > T['calm_med'] or mean > T['calm_mean']
