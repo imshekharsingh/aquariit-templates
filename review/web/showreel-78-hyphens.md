@@ -32,7 +32,7 @@ SCRIPT: TIMED 16 Dec, re-cut after draft #1: the real voice read 3.3-4.3 w/s (se
 voice.at 0.2 / 2.87 / 6.37 / 11.07 / 14.67, dur 19.0 s (draft #2 run 49677360234 failed PACE: pauses 1.30 / 1.14 / 1.14 / 1.46, two over 1.2 s; lines 2-5 moved 0.25 s earlier, so 1.05 / 1.14 / 1.14 / 1.46 payoff, 2.63 w/s).
 
 ## CLIENT
-CURRENT DRAFT: #1 (16 Dec 2026, run 49681142532, PASS 776149bb, in the app; earlier runs 49674223144, 49677360234, 49679421248 failed PACE / PACE / HARMONY and never reached the app)
+CURRENT DRAFT: #3 (16 Dec 2026, story rebuild, run 49728517864 PASS d7606b43, in the app, grade 35/50 posted (r2 grade run 49730081411); shown under the 40 bar at the client's request). Earlier: #1 (16 Dec 2026, run 49681142532, PASS 776149bb, in the app; earlier runs 49674223144, 49677360234, 49679421248 failed PACE / PACE / HARMONY and never reached the app)
 
 ## LOCKED
 - the channel theme: a night ground with a living world, coral only on the problem, mint only on the fix, one card set at a time turning into the next.
