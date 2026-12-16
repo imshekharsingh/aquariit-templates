@@ -32,14 +32,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#090b0e}
 #pl,#pl2{left:24px;top:130px;font-weight:700;font-size:20px;white-space:nowrap}
 #pr,#pr2{right:24px;top:126px;height:36px;padding:0 14px;border-radius:18px;font-family:'DM Mono',monospace;font-size:18px;line-height:36px;white-space:nowrap}
 #lanes,#lanes2{left:60px;top:240px;width:420px;height:186px}
-#lt,#lt2{left:24px;top:18px;font-size:16px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+#lt,#lt2{left:24px;top:18px;font-size:18px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 #lbig,#lbig2{left:22px;top:46px;font-weight:800;font-size:66px;line-height:70px;letter-spacing:-.03em;white-space:nowrap}
 #lunit,#lunit2{left:24px;top:122px;font-weight:700;font-size:21px;white-space:nowrap}
 .lanes{position:absolute;left:272px;top:50px;width:124px;height:126px}
 .ln5{position:absolute;left:0;width:124px;height:18px;border-radius:9px}
 #x20{left:116px;top:54px;width:96px;height:44px;border-radius:22px;background:#12382f;color:#5ec79a;font-weight:800;font-size:24px;line-height:44px;text-align:center;white-space:nowrap}
 #phone{left:40px;top:470px;width:360px;height:178px;border-radius:40px}
-#scr{left:11px;top:11px;width:338px;height:156px;border-radius:30px;background:#07090c;overflow:hidden}
+#scr{left:8px;top:8px;width:344px;height:162px;border-radius:33px;background:#07090c;overflow:hidden}
 .tile{position:absolute;width:48px;height:66px;border-radius:9px}
 .chk{position:absolute;right:3px;bottom:3px;width:16px;height:16px;border-radius:8px;background:#5ec79a}
 #port{left:394px;top:547px;width:8px;height:24px;border-radius:5px;background:#05070a}
@@ -50,7 +50,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#090b0e}
 #plug{left:384px;top:546px}
 #plug2{left:384px;top:546px}
 #p2a{left:300px;top:434px}
-#tag{left:-100px;top:-1px;width:86px;height:28px;border-radius:14px;background:#12382f;color:#5ec79a;font-family:'DM Mono',monospace;font-size:15px;line-height:28px;text-align:center;white-space:nowrap}
+#tag{left:-100px;top:-1px;width:86px;height:28px;border-radius:14px;background:#12382f;color:#5ec79a;font-family:'DM Mono',monospace;font-size:18px;line-height:28px;text-align:center;white-space:nowrap}
 #badge{left:50px;top:282px;width:440px;height:410px;border-radius:40px}
 #bt{left:0;top:34px;width:440px;text-align:center;font-weight:800;font-size:28px;white-space:nowrap}
 .bp{position:absolute;left:72px;width:296px;height:110px}
@@ -2416,10 +2416,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var W5 = [], st = $('st'), V, A = {}, words = null;
   // the copy's progress: a crawl on the box cable (USB 2), a race once the 10 Gb/s cable is in
   var crawl = function(t){ return .035 + .0045 * Math.max(0, t); };
-  var race = function(t){ var p0 = crawl(A.land); return t < A.land + .15 ? crawl(t) : mixv(p0, 1, E.inOut3(P(t, A.land + .15, A.land + 2.3))); };
+  var race = function(t){ var p0 = crawl(A.land); return t < A.land + .15 ? crawl(t) : mixv(p0, 1, E.inOut3(P(t, A.land + .15, A.done))); };
   var TILE = [['#bccde4', '#5a7cab'], ['#a9c8f2', '#3d5a85'], ['#c3d2e6', '#6a8ab5'], ['#f0a65a', '#7a4a22'], ['#88b4ee', '#33507a'], ['#a9c8f2', '#3f5f8c'],
               ['#b4d0f6', '#45648f'], ['#c6d4e7', '#7090ba'], ['#5ec79a', '#1f5a48'], ['#b5c9e3', '#4f6f9a'], ['#a3c3f0', '#3a5882'], ['#c0cfe5', '#5f80ac']];
-  function text(t){ var d = t >= A.land + 2.3, s = d ? 'Done' : 'About 1 min left'; var e = $('pl2'); if (e && e.textContent !== s) e.textContent = s; }
+  function text(t){ var d = t >= A.done, s = d ? 'Done' : 'About 1 min left'; var e = $('pl2'); if (e && e.textContent !== s) e.textContent = s; }
   if (!KM.__cs) { KM.__cs = 1; var cue0 = KM.cue; KM.cue = function(o){ var q = {}, k; for (k in o) q[k] = o[k]; q.t = (q.t || 0) + .04; return cue0.call(KM, q); }; }
   function build(wd){ words = wd || words;
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
@@ -2427,7 +2427,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
     A.lift = (S[1] || 4.6) - .22; A.swap = (S[1] || 4.6) + .05; A.port = (S[2] || 9) - .05;
     A.p2in = (S[3] || 12.6) - .1; A.land = Math.max(A.p2in + 1.4, at('gigabits', 1, A.p2in + 1.5) + .05); A.pull = A.land - .55; A.race = A.land + .12;
-    A.into = (S[4] || 16.7) - .55;
+    A.into = (S[4] || 16.7) - .55; A.done = Math.min(A.land + 1.2, A.into - .6);
     window.COVER = 1.0;
     var T = PL.use('tech', { ground: '#090b0e', accent: MINT, text: INK, font: "'Sora',system-ui,sans-serif", mono: "'DM Mono',monospace" });
     var hero = $('hero'), panel = $('panel'), lanes = $('lanes'), lanes2 = $('lanes2'), panel2 = $('panel2'), phone = $('phone'), port = $('port'), plug = $('plug'), plug2 = $('plug2'), p2a = $('p2a'), badge = $('badge'), hook = $('hook');
@@ -2449,10 +2449,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the product: titanium frame, black glass, a top key light on its upper edge
     phone.style.background = 'linear-gradient(170deg,#4a5059,#2a2e34 45%,#353a41)'; phone.style.boxShadow = 'inset 0 2px 0 rgba(200,220,255,.35),inset 0 -2px 0 rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.55),0 -6px 30px rgba(111,168,255,.10)';
     // the phone's screen: 12 video thumbnails being copied, each ticks off as it lands on the Mac
-    var scr = $('scr'), tiles = []; scr.innerHTML = '';
-    TILE.forEach(function(c, i){ var d = document.createElement('div'), ck = document.createElement('div'); d.className = 'tile'; d.style.left = (14 + (i % 6) * 53) + 'px'; d.style.top = (9 + Math.floor(i / 6) * 72) + 'px'; d.style.background = 'linear-gradient(160deg,' + c[0] + ',' + c[1] + ')'; ck.className = 'chk'; d.appendChild(ck); scr.appendChild(d); tiles.push({ d: d, ck: ck }); });
+    var scr = $('scr'), tiles = []; scr.innerHTML = ''; var isl = document.createElement('div'); isl.style.cssText = 'position:absolute;left:6px;top:48px;width:12px;height:60px;border-radius:6px;background:#020304;box-shadow:inset 0 0 0 1px rgba(120,140,170,.18)'; scr.appendChild(isl);   // the camera island: an iPhone on its side, not a tablet
+    TILE.forEach(function(c, i){ var d = document.createElement('div'), ck = document.createElement('div'); d.className = 'tile'; d.style.left = (26 + (i % 6) * 52) + 'px'; d.style.top = (9 + Math.floor(i / 6) * 72) + 'px'; d.style.background = 'linear-gradient(160deg,' + c[0] + ',' + c[1] + ')'; ck.className = 'chk'; d.appendChild(ck); scr.appendChild(d); tiles.push({ d: d, ck: ck }); });
     // a tile is done when the copy passes its share; the first is done before frame 0 (mid-fault: the copy is already running)
-    var tileT = tiles.map(function(_, i){ if (i === 0) return -1; var f = (i + 1) / 13; for (var t = A.land; t < A.land + 2.6; t += .02) if (race(t) >= f) return t; return A.land + 2.3; });
+    var tileT = tiles.map(function(_, i){ if (i === 0) return -1; var f = (i + 1) / 12.5; for (var t = A.land; t < A.done + .1; t += .02) if (race(t) >= f) return t; return A.done; });
     tiles.forEach(function(x, i){ PK.fx(x.ck, function(t){ var q = P(t, tileT[i], tileT[i] + .22); return { s: q <= 0 ? .001 : 1 + .3 * Math.sin(Math.PI * q) * (1 - q) , o: q <= 0 ? 0 : 1 }; });
       PK.fx(x.d, function(t){ var q = P(t, tileT[i] - .08, tileT[i] + .2); return { bri: 1 + .25 * Math.sin(Math.PI * q) }; }); });
     // the two progress bars
@@ -2470,7 +2470,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var spa = $('spa'); PK.fx($('spk'), function(t){ var pts = [], hi = t >= A.land; for (var x = 0; x <= 110; x += 5){ var on = (t - A.land) * 260 > 110 - x, w = Math.sin(x * .31 + t * 5.3) * .5 + Math.sin(x * .17 - t * 3.1) * .5, y = on ? 9 + 3 * w : 33 + 2 * w; pts.push((x ? 'L' : 'M') + x + ' ' + y.toFixed(1)); }
       var d = pts.join(' '); if (spa.getAttribute('d') !== d) spa.setAttribute('d', d); var c = hi ? MINT : ALERT; if (spa.getAttribute('stroke') !== c) spa.setAttribute('stroke', c); return null; });
     // the lane x-rays: five lanes, the box cable lights one (USB 2), the port lights all five
-    var lane = function(host, lit, col){ host.innerHTML = ''; var r = []; for (var i = 0; i < 5; i++){ var d = document.createElement('div'); d.className = 'ln5'; d.style.top = (i * 27) + 'px'; d.style.background = i < lit ? col : DARK; if (i >= lit) d.style.boxShadow = 'inset 0 0 0 1px rgba(160,180,210,.16)'; host.appendChild(d); r.push(d); } return r; };
+    var lane = function(host, lit, col){ host.innerHTML = ''; var r = []; for (var i = 0; i < 5; i++){ var d = document.createElement('div'); d.className = 'ln5'; d.style.top = (i * 27) + 'px'; d.style.background = i < lit ? (col === ALERT ? '#4a2c12' : '#14453a') : DARK; d.style.boxShadow = i < lit ? 'inset 0 0 0 1.5px ' + col : 'inset 0 0 0 1.5px rgba(160,180,210,.35)'; host.appendChild(d); r.push(d); } return r; };
     // data flowing through the lit lanes: one slow amber packet on the box cable, quick mint packets on the port
     var flow = function(host, lanes, n, per, col){ lanes.forEach(function(d, i){ for (var j = 0; j < n; j++){ var k = document.createElement('div'); k.className = 'a'; k.style.cssText = 'left:0;top:' + (parseFloat(d.style.top) + 4) + 'px;width:22px;height:10px;border-radius:5px;background:' + col + ';box-shadow:0 0 8px ' + col; host.appendChild(k); (function(k, ph){ PK.fx(k, function(t){ var u = ((t / per + ph) % 1 + 1) % 1; return { tx: u * 102, o: Math.min(1, u * 6, (1 - u) * 6) }; }); })(k, j / n + i * .21); } }); };
     var L1 = lane($('lv1'), 1, ALERT), L2 = lane($('lv2'), 5, MINT);
@@ -2515,7 +2515,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PB.relay([{ kind: 'glow', el: plug, color: 'rgba(240,166,90,.55)', d: .8 }, { kind: 'pop', el: L1[0], amp: .1 }, { kind: 'scan', el: L1[0], color: 'rgba(255,220,180,.7)', d: .6 }, { kind: 'nudge', el: $('lbig'), deg: 3 }], { from: A.swap + .6, until: A.port - .3, overlap: .35, loop: true });   // one lane works, four sit dark
     PB.relay([{ kind: 'pop', el: $('x20'), amp: .12 }, { kind: 'glow', el: $('x20'), color: 'rgba(94,199,154,.7)', d: .9 }, { kind: 'scan', el: L2[2], color: 'rgba(200,255,230,.6)', d: .6 }], { from: A.port + 1.2, until: A.p2in - .1, overlap: .35, loop: true });   // the port could do 20x
     PB.act('glow', A.p2in + .6, { el: $('tag'), color: 'rgba(94,199,154,.8)', d: .8 });
-    PB.relay([{ kind: 'pop', el: $('pr2'), amp: .1 }, { kind: 'glow', el: $('sv2'), color: 'rgba(94,199,154,.6)', d: .8 }], { from: A.land + 2.4, until: A.into - .1, overlap: .3, loop: true });
+    PB.act('pop', A.done + .02, { el: $('pl2'), amp: .14 });
+    PB.relay([{ kind: 'pop', el: $('pr2'), amp: .1 }, { kind: 'glow', el: $('sv2'), color: 'rgba(94,199,154,.6)', d: .8 }], { from: A.done + .25, until: A.into - .1, overlap: .3, loop: true });
     PB.relay([{ kind: 'glow', el: $('bs2'), color: 'rgba(94,199,154,.8)', d: .8 }, { kind: 'pop', el: $('bs2'), amp: .08 }, { kind: 'glow', el: $('bs1'), color: 'rgba(240,166,90,.6)', d: .8 }], { from: A.into + .6, until: DUR - .3, overlap: .4, loop: true });
     [[panel, 0, A.swap], [lanes, A.swap + .5, A.port], [lanes2, A.port + .5, A.race], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
     [phone].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 1.5 * Math.sin(2 * Math.PI * t / 3.2 + i) }; }); });
@@ -2539,7 +2540,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.HOLDS = [[DUR - 2.8, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.swap, 'the copy crawls on the box cable'], [A.swap, A.p2in, 'the box cable is USB 2, the port is 20x faster'], [A.p2in, A.into, 'a 10 Gb/s cable goes in, the copy races'], [A.into, DUR, 'same look, different speed']],
       steps: [[0, A.swap - .05], [A.swap - .05, A.port - .1], [A.port - .1, A.p2in - .15], [A.p2in - .15, A.into - .1], [A.into - .1, DUR, 'loop']],
-      moves: [[A.swap - .2, A.swap + .5, 'the camera glides to the plug'], [A.port - .2, A.port + .5, 'the camera glides back to the port'], [A.pull, A.land + .1, 'the old plug pulls away, the new one travels in'], [A.land + .15, A.land + 2.3, 'the copy races']] };
+      moves: [[A.swap - .2, A.swap + .5, 'the camera glides to the plug'], [A.port - .2, A.port + .5, 'the camera glides back to the port'], [A.pull, A.land + .1, 'the old plug pulls away, the new one travels in'], [A.land + .15, A.done, 'the copy races']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .8;
   }
