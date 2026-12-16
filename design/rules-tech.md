@@ -188,6 +188,14 @@ ZONE, OVERLAP, SUBTITLES, CAPTIONS, FLOW (techkit/preflight.mjs), PREFLIGHT voic
   channel palette's alert and lead (design/colour-system.md section 4); the light is the product's own top key. The finish layer on tech is the GRADE
   only (tech grade; the scene draws on a canvas): no dissolves, because T3b (moves, never fades) stays.
 
+## L4. Layers format (client, 16 Dec 2026: "content more at the layers, not on top of the physical object ... delivering with a better intellectual approach"; test evidence: /mnt/project-files/cable-hf-test/ critic rounds, the cutaway passed, every physical exterior failed)
+Every tech reel explains HOW IT WORKS INSIDE, not what the product looks like. Structure:
+1. **Everyday moment, 1-2 s, simple and finished at frame 0** (the copy bar crawling on the phone screen, the battery %, the spinning wheel). Flat, screen-level, no realistic device exterior needed (keeps the audit's topic test: a fault the viewer has felt).
+2. **Dive into the layers in one continuous move**: object -> part -> layer -> signal (through the port, into the cable's cross-section, onto the data lane). Each layer grows out of the last (L3 E4); never a cut.
+3. **The explanation lives in the layers**: true structure and true proportions (real conductors, pins, cells, packets), labelled once, light on the part that matters (E3). One protagonist travels through them (e.g. one video file as a light block), so the hero still moves around the screen.
+4. **The fix is shown in the same layer** (the lanes that open, the cell that cools), then one line on what to do, back out to the everyday moment.
+Why: code-drawn structure reaches the premium bar where drawn product exteriors do not; "now I get it" is what gets saved and shared. Facts in the layers are checked against a primary source (standard or vendor doc) like any on-screen fact.
+
 ## L3. Life layer on the tech look (client, 16 Dec 2026: "web reels are adding more life, which I find missing in tech reels"; "colour should complement the object's finish, not overwrite it fully"; test: /mnt/project-files/cable-hf-test/ v1-v3)
 Why: L2 set a calm product-shot look and nothing for life, and the 13-16 Dec "come alive" work went only into the web kit. Keep L2's look (graphite, one lit product, small accents, moves not fades) and add the web grammar (design/references.md Ref 42) inside it:
 - **E1. One event every ~0.5 s, from frame 0.** The product's OWN parts react (a plug jolts as data leaves, a screen number or file name ticks over in a row flip, a strap or cable sways, a light sweeps along metal). No 1.5 s stretch without an event; no idle stretch where only the camera push moves.

@@ -4045,3 +4045,7 @@ Client asked for real code at the fix moment and globe lines kept inside the glo
 ## 16 Dec 2026 ~17:30 IST: storyboard-first rule 5 (look sheet + full-size critic), cable tests v5/v6
 - design/storyboard-first.md: new rule 5 (client 16 Dec, after the v4 wire defects): art-director look sheet per hero object before code; an independent critic checks 1:1/2x crops of every object and join before anything reaches the client.
 - Cable motion tests v5/v6 (project files /mnt/project-files/cable-hf-test/: look-sheet.md, test-v6.html, critic-v5/, critic-v6/): critic round 1 NOT READY 4/10, round 2 NOT READY 5/10 (9 of 12 faults fixed; left: second plug enters the Mac deck corner, phone plug under the loupe after 6.2 s, loupe mostly empty 2.7-3.6 s). Stopped at the round's cap. Cable reel still HELD.
+
+## 16 Dec 2026 ~17:40 IST: tech LAYERS format (rules-tech L4) + cable reel board v3.1
+- design/rules-tech.md: new L4 "Layers format" (client 16 Dec 17:09 IST "let's try"): everyday moment 1-2 s, one continuous dive object -> part -> layer -> signal, explanation in true structure with one travelling protagonist, fix in the same layer.
+- review/tech/showreel-tech-usb-cable.storyboard.md: board v3 (layers; follow IMG_4127 through port -> cross-section -> lane), critic projected 37 REVISE, v3.1 applies the 6 changes -> 40 projected. Warm key ruled for this reel (supersedes the cool-key locked line). Build waits for the client's money go.
