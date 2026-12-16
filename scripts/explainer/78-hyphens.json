@@ -2,7 +2,7 @@
  "name": "showreel-78-hyphens",
  "seek": "scripts/explainer/78-hyphens.html",
  "style": "A narrow justified product blurb with giant gaps while hyphens: auto sits unused in its CSS; one lang attribute on the html tag, and the same blurb reflows line by line: two long words split with a hyphen and the gaps close.",
- "dur": 19.2,
+ "dur": 19.0,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -17,10 +17,10 @@
   "gap": 1,
   "at": [
    0.2,
-   3.12,
-   6.62,
-   11.32,
-   14.92
+   2.87,
+   6.37,
+   11.07,
+   14.67
   ]
  },
  "qa": {
@@ -106,40 +106,40 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 19.2,
+  "dur": 19.0,
   "beats": [
    [
     0,
-    6.7,
+    6.45,
     "justified text with giant gaps, no word splits"
    ],
    [
-    6.7,
-    11.37,
+    6.45,
+    11.12,
     "one lang attribute"
    ],
    [
-    11.37,
-    19.2,
+    11.12,
+    19.0,
     "the same blurb, split and even"
    ]
   ],
   "steps": [
    [
     0,
-    3.2
+    3.0
    ],
    [
-    3.2,
-    6.55
+    3.0,
+    6.3
    ],
    [
-    6.55,
-    12.0
+    6.3,
+    11.75
    ],
    [
-    12.0,
-    19.2,
+    11.75,
+    19.0,
     "loop"
    ]
   ],
@@ -150,13 +150,13 @@
     "the first reading pass"
    ],
    [
-    7.2,
-    9.2,
+    6.95,
+    8.95,
     "lang arrives and lands"
    ],
    [
-    12.0,
-    14.2,
+    11.75,
+    13.95,
     "the blurb reflows line by line"
    ]
   ]
