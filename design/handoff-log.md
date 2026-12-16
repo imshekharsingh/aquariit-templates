@@ -4112,3 +4112,7 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 16 Dec 2026 ~23:55 IST: a pick said in chat is recorded in the app
 - POST /api/looks/pick (STAGE_KEY) writes the same Feedback text the app sends, marked "(said in chat)"; `look-board.mjs pick <reel> <n> <A-D|None> [note]`, also as cmd=pick in the Look board workflow. First use: lift buttons board #1 = C (Daylight), client in the Turns Out thread.
 - 16 Dec ~01:00 IST 17 Dec: render v1 run 49868676039 checks passed (OUTPUT QA PASS, -14.0 LUFS); item 13 + RENDER written; captions still hidden until the client confirms the post slot.
+
+## 17 Dec 2026 ~01:15 IST: Turns Out lift-buttons full build (look C Daylight, client go 00:48 IST)
+- New scene scripts/explainer/c3-lift-buttons.html (kit head from tech-azure-outage, own scene from sample v3), config .json ("engine": "design", voice.at 0.2/4.3/8.3/12.3/15.8, dur 19.4, speed .9; Voice check 49882845405), captions.json hidden postOn 17 Dec 14:00, review + direction files.
+- Local preflight: everything passes except OQA LOOK (bright look vs the dark c3 gold reel). Waiver asked of the client (auto mode would not let the builder write it on the owner chat's OK alone). No draft run yet.
