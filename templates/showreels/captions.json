@@ -6097,7 +6097,7 @@
   "channel": "web",
   "postOn": "2026-12-16",
   "postAt": "20:30",
-  "hidden": true,
+  "hidden": false,
   "caption": "Justified text full of gaps on a phone? hyphens: auto only works when the page says its language. 📰\n\nOn a narrow, justified column the browser stretches the spaces, because it never splits a long word on its own. You set hyphens: auto and still nothing splits.\n\nThe fix is one attribute on your html tag:\n\n<html lang=\"en\">\n\nWith lang set, the browser picks the right hyphenation dictionary, long words split at a syllable with a hyphen, and the gaps close up.\n\nMDN: browsers will only hyphenate if the lang attribute is present and the right hyphenation dictionary is available. hyphens is Baseline, widely available since September 2023.\n\nSend this to whoever builds your blog.",
   "aiLabel": false,
   "about": "Justified text full of gaps on a phone? hyphens: auto does nothing until the page says its language: add lang=\"en\" to the html tag and long words split with a hyphen.",

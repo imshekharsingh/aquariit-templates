@@ -59,7 +59,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 10. Facts: PASS: MDN hyphens (read 16 Dec 2026)
 11. Post data: PASS: captions.json showreel-78-hyphens, channel web, postOn 2026-12-17 14:00, hidden true until the client's Good and the render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: pending (render only after the client's Good)
+13. After the render: PASS: render #1 (run 49807297954, 22.0 s, 1080x1920, draft #8 PASS 13ad19a8): SOUND GATE: ok -13.9 LUFS, true peak -2.7 dBTP; OUTPUT QA: PASS
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
 16. Continuity: PASS: AUTO FLOW: continuity 61% (median step 0.7, 6 declared transitions); one world, one camera, sets turn into each other
@@ -82,4 +82,4 @@ Round on draft #7: client asks all land (index.html snippet with EN landing as l
 CLIENT NOTES: 1 of 1 hold (draft #8)
 GRADE: STORY 8, LOOK 7, MOTION 6, SOUND 7, CLARITY 7 = 35/50 (critic, d9 scene; before the last joins)
 CRITIC: NOT READY (draft #8 scene before the last joins): MOTION 6; the client chose to post with an owner override.
-
+Render #1 (16 Dec 2026, run 49807297954) of draft #8 (PASS 13ad19a8, client OWNER OVERRIDE for 20:30 IST, critic 35/50 NOT READY before the last joins): OUTPUT QA PASS, SOUND GATE ok -13.9 LUFS / -2.7 dBTP. Unhidden for Wed 16 Dec 20:30 IST.
