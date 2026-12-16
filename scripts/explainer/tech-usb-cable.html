@@ -39,7 +39,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#090b0e}
 .cab{width:1200px;height:24px}
 .tip{position:absolute;left:0;top:4px;width:30px;height:16px;border-radius:6px;background:linear-gradient(180deg,#9ea4ab,#5f666e 60%,#868c94)}
 .boot{position:absolute;left:24px;top:0;width:60px;height:24px;border-radius:8px;background:linear-gradient(180deg,#a7adb5,#7b818a 55%,#5f656e)}
-.cord{position:absolute;left:82px;top:6px;width:1118px;height:12px;background:linear-gradient(180deg,#5d636c,#9aa0a8 50%,#5d636c)}
+.cord{position:absolute;left:82px;top:6px;width:1118px;height:12px;background:linear-gradient(180deg,#2a2f36,#9aa0a8 50%,#2a2f36)}
 #cabA{left:376px;top:477px}
 #cabB{left:376px;top:477px}
 #tagB{left:24px;top:-34px;height:28px;padding:0 10px;border-radius:14px;background:#12382f;color:#5ec79a;font-family:'DM Mono',monospace;font-size:18px;line-height:28px;white-space:nowrap}
@@ -61,15 +61,15 @@ html,body{width:540px;height:960px;overflow:hidden;background:#090b0e}
 .foil{position:absolute;left:0;width:540px;height:14px;background:repeating-linear-gradient(115deg,#2a3038 0 6px,#1a1f26 6px 12px)}
 .itag{position:absolute;left:44px;top:220px;font-weight:700;font-size:18px;letter-spacing:.08em;color:#9aa6b6;white-space:nowrap}
 .ibig{position:absolute;left:42px;top:256px;font-weight:800;font-size:66px;line-height:70px;letter-spacing:-.03em;white-space:nowrap}
-.tube{position:absolute;left:-20px;width:580px;height:22px;border-radius:11px;background:linear-gradient(180deg,#2a2f36,#59606a 45%,#2a2f36)}
+.tube{position:absolute;left:-20px;width:580px;height:22px;border-radius:11px;background:linear-gradient(180deg,#2a2f36,#c8cdd4 45%,#2a2f36)}
 .wlab{position:absolute;font-weight:700;font-size:18px;white-space:nowrap}
-.ss{position:absolute;left:-20px;width:580px;height:40px;border-radius:20px;background:repeating-linear-gradient(115deg,#252b33 0 7px,#1b2027 7px 14px)}
+.ss{position:absolute;left:-20px;width:580px;height:40px;border-radius:20px;background:repeating-linear-gradient(115deg,#4a525c 0 7px,#262c34 7px 14px)}
 .ssw{position:absolute;left:0;width:580px;height:8px;border-radius:4px}
 .tl{position:absolute;left:0;width:30px;height:40px;border-radius:7px}
 .dot{position:absolute;left:0;width:12px;height:6px;border-radius:3px;background:#bff3dc}
 .half{left:0;top:0;width:600px;height:600px;transform-origin:0 0}
-#jt{background:linear-gradient(180deg,#101215 0%,#2c3138 80%,#8d939b 88%,#b3b9c1 97%,#7d838c 100%)}
-#jb{background:linear-gradient(180deg,#7d838c 0%,#b3b9c1 3%,#8d939b 12%,#2c3138 20%,#101215 100%)}
+#jt{background:repeating-linear-gradient(115deg,rgba(190,200,215,.09) 0 5px,rgba(0,0,0,0) 5px 13px),linear-gradient(180deg,#0b0d10 0%,#161a1f 70%,#2a2f36 88%,#b8bec6 96%,#7d838c 100%)}
+#jb{background:repeating-linear-gradient(115deg,rgba(190,200,215,.09) 0 5px,rgba(0,0,0,0) 5px 13px),linear-gradient(180deg,#7d838c 0%,#b8bec6 4%,#2a2f36 12%,#161a1f 30%,#0b0d10 100%)}
 .lab{height:36px;padding:0 14px;border-radius:18px;font-family:'DM Mono',monospace;font-size:18px;line-height:36px;white-space:nowrap}
 #labA{left:290px;top:598px;background:#3a2614;color:#f0a65a}
 #refl{filter:blur(6px);left:40px;top:588px;width:360px;height:170px;border-radius:40px 40px 0 0;opacity:.42;pointer-events:none}
@@ -102,7 +102,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#090b0e}
   <div id="in2" class="a inside"><div class="cav"></div><div class="foil" style="top:200px"></div><div class="foil" style="top:786px"></div>
     <div class="itag">10 Gb/s CABLE · USB 3</div><div class="ibig" id="big2">10 Gb/s</div>
     <div class="tube" style="top:340px"></div><div class="tube" style="top:372px"></div>
-    <svg class="a" id="tw2" style="left:-20px;top:402px;width:580px;height:60px" viewBox="0 0 580 60"></svg><div class="wlab" style="left:420px;top:318px;color:#9aa6b6">USB 2 pair</div>
+    <svg class="a" id="tw2" style="left:-20px;top:402px;width:580px;height:60px" viewBox="0 0 580 60"></svg><div class="wlab" id="u2b" style="left:40px;top:466px;color:#9aa6b6">USB 2 pair</div>
     <div class="ss" style="top:490px" id="ss1"></div><div class="ss" style="top:552px"></div><div class="ss" style="top:614px" id="ss3"></div><div class="ss" style="top:676px"></div>
     <div class="wlab" style="left:330px;top:464px;color:#5ec79a">SuperSpeed pairs</div>
     <div id="tl2" class="a" style="left:0;top:0;width:540px;height:960px"></div></div>
@@ -2431,13 +2431,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   // ================= SCENE v2: one world, one camera that travels into the cable (board v2) =================
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
   var TEXT = "You plug in your iPhone to copy videos, and the bar crawls. The box cable looks fine, but it's only USB 2. Your iPhone Pro's port is about twenty times faster. Use a cable marked ten gigabits, and the same copy takes a couple of minutes. Same look, different speed, so check the cable first.";
-  var DUR = 24.9, END_N = 9, END_HOLD = 2.6;
+  var DUR = 23.6, END_N = 9, END_HOLD = 2.6;
   var ALERT = '#f0a65a', MINT = '#5ec79a', INK = '#eef1f6', SUB = '#9aa6b6', KEY = '#6fa8ff';
   var st = $('st'), V, A = {}, words = null, W5 = [], CAMK = [];
   var CORD_Y = 489, CORD_X = 458, CORD_H = 12;   // the cord in world px (cabA/cabB top 477 + 6 + 6; boot ends at 376 + 82)
-  var TILE = [['#bccde4', '#5a7cab'], ['#a9c8f2', '#3d5a85'], ['#c3d2e6', '#6a8ab5'], ['#88b4ee', '#33507a'], ['#b4d0f6', '#45648f'], ['#a3c3f0', '#3a5882']];
+  var TILE = [['#b4cbeb', '#7d9cc6'], ['#a6c6f2', '#5f7fab'], ['#b2c8e8', '#88a6cc'], ['#98bff2', '#55729c'], ['#acc9f2', '#6a88b0'], ['#aecbf3', '#5d7ba5']];
   // the copy: a crawl on the box cable, a race once the 10 Gb/s cable is in
-  var crawl = function(t){ return .03 + .0015 * Math.max(0, t); };
+  var crawl = function(t){ return .03 + .003 * Math.max(0, t); };
   var prog = function(t){ if (!(A.seat < 90) || t < A.seat + .1) return crawl(t); return mixv(crawl(A.seat + .1), 1, E.inOut3(P(t, A.seat + .1, A.done))); };
   // ONE camera: keys of centre x, y and zoom; zoom is interpolated on a log scale (even speed through a dive), every move eased
   function cam(t){ var x = CAMK[0][1], y = CAMK[0][2], lz = Math.log(CAMK[0][3]);
@@ -2459,14 +2459,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install();
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
-    var s1 = S[1] || 4.8, s2 = S[2] || 9.3, s3 = S[3] || 13.4, s4 = S[4] || 19.8;
+    var s1 = S[1] || 4.8, s2 = S[2] || 9.3, s3 = S[3] || 13.55, s4 = S[4] || 19.1;
     A.d1 = Math.max(s1 - .55, at('crawls', 1, s1 - .7) + .25); A.o1 = A.d1 + 1.0;            // dive 1: into the box cable
     A.c1 = s2 - 1.5; A.b1 = A.c1 + .8;                                                    // the jacket closes, the camera backs out to the port
     A.lp = s2 - .1; A.pins = at('twenty', 1, s2 + 2.2) - .15; A.chip = Math.max(A.pins + .3, s2 + 2.4);
     A.back = s3 - 1.0; A.out = s3 - .4; A.inB = s3 - .3;
-    A.seat = Math.max(A.inB + 1.8, at('marked', 1, s3 + 1) + .05); A.rest = A.out + 1.0;
+    A.seat = Math.max(A.inB + 1.5, at('marked', 1, s3 + 1) + .05); A.rest = A.out + 1.0;
     A.d2 = A.seat + .3; A.o2 = A.d2 + 1.0;                                                   // dive 2: into the 10 Gb/s cable
-    A.c2 = s4 - 1.7; A.b2 = A.c2 + .8; A.done = A.b2 + 1.4;
+    A.c2 = s4 - 1.6; A.b2 = A.c2 + .8; A.done = A.b2 + 1.8;
     window.COVER = 1.4;
     var T = PL.use('tech', { ground: '#090b0e', accent: MINT, text: INK, font: "'Sora',system-ui,sans-serif", mono: "'DM Mono',monospace" });
     var world = $('world'), hero = $('hero'), phone = $('phone'), cabA = $('cabA'), cabB = $('cabB'), in1 = $('in1'), in2 = $('in2'), jt = $('jt'), jb = $('jb'), loupe = $('loupe'), ptx = $('ptx'), hook = $('hook');
@@ -2479,15 +2479,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       [A.back, 262, 520, 1.12, 1.9],                                   // pull back for the swap
       [A.back + 1.9, 268, 516, 1.15, Math.max(.4, A.d2 - A.back - 1.9)], // follow the new plug in
       [A.d2, 600, CORD_Y, 2.2, 1.3, IOUT],                            // dive into the new cord
-      [A.b2, 262, 500, 1.1, 1.8],                                     // back all the way out: the phone, both cables
-      [A.b2 + 1.8, 264, 498, 1.13, Math.max(1, DUR - A.b2 - 1.8)]];
+      [A.b2, 264, 500, 1.1, 1.8],                                     // back all the way out: the phone, both cables
+      [A.b2 + 1.8, 268, 500, 1.16, Math.max(1, DUR - A.b2 - 1.8)]];
     PK.fx(world, function(t){ var c = cam(t); return { tx: 270 - c.z * c.x, ty: 480 - c.z * c.y, s: c.z, origin: '0 0' }; });
     // the hero light follows the story: the phone, the plug, the port, the new plug, both cables
     var HC = [[0, 220, 489], [A.d1 - .6, 440, 489], [A.b1, 395, 489], [A.back, 420, 520], [A.b2 + .6, 300, 540]];
     PK.fx(hero, function(t){ var x = HC[0][1], y = HC[0][2]; for (var i = 1; i < HC.length; i++){ var k = E.inOut3(P(t, HC[i][0], HC[i][0] + .7)); x = mixv(x, HC[i][1], k); y = mixv(y, HC[i][2], k); } return { tx: x - 270, ty: y - 520 }; });
     PL.ground(st, hero, { breathe: true, peak: 0 });
     if (PL.grade) PL.grade([[0, { ground: '#090b0e', glow: KEY }], [A.o1, { ground: '#0c0b0a', glow: ALERT }, .4], [A.b1, { ground: '#090b0e', glow: KEY }, .4], [A.o2, { ground: '#08100e', glow: MINT }, .4], [A.b2 + .8, { ground: '#090b0f', glow: KEY }, .5]]);
-    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.seat - .1, 'lift'], [A.b2 + .6, 'resolve']] });
+    PB.style('glide'); if (typeof PS !== 'undefined') PS.on({ lightAlpha: .2, score: [[0, 'tense'], [A.seat + .4, 'lift'], [A.b2 + .6, 'resolve']] });
     PB.world(st, { kinds: ['chip', 'dot', 'win', 'dot', 'chip', 'file'], cols: 5, rows: 7, scale: 1.2, quiet: [[.09, .31], [.75, .84]], speed: [.8, 1.1, 1.5], alpha: [.12, .18, .24], seed: 83, colors: { surface: '#161b22', line: '#222a34', paper: '#232b36', accent: '#1d3a5a' } });
     // ---- the product: titanium frame, black glass, top key light ----
     phone.style.background = 'linear-gradient(170deg,#4a5059,#2a2e34 45%,#353a41)'; phone.style.boxShadow = 'inset 0 2px 0 rgba(200,220,255,.35),inset 0 -2px 0 rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.55)';
@@ -2503,9 +2503,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- the cables: data crawling down the old cord (frame 1), streaming down the new one (frame 5) ----
     var dots = function(host, n, sp, gap, col, from, to){ for (var i = 0; i < n; i++){ var d = document.createElement('div'); d.className = 'a'; d.style.cssText = 'left:90px;top:9px;width:10px;height:6px;border-radius:3px;background:' + col; host.appendChild(d);
       (function(d, i){ PK.fx(d, function(t){ var u = ((t * sp + i * gap) % (n * gap) + n * gap) % (n * gap); var o = Math.min(1, u / 20) * (1 - P(t, to - .3, to)) * P(t, from, from + .3); return { tx: Math.round(u), o: o }; }); })(d, i); } };
-    dots(cabA, 10, 30, 60, '#ffd29e', -1, A.d1 - .05); dots(cabB, 16, 150, 36, '#c8f5e2', A.b2 + .9, DUR + 1);
+    dots(cabA, 10, 30, 60, '#ffd29e', -1, A.d1 - .05); dots(cabA, 6, 24, 90, '#ffd29e', A.rest + .6, DUR + 1); dots(cabB, 16, 150, 36, '#c8f5e2', A.b2 + .9, DUR + 1);
     PK.fx(cabA, function(t){ var a = E.inOut3(P(t, A.out, A.out + .55)), b = E.inOut3(P(t, A.out + .3, A.out + .95)); return { tx: 40 * a, ty: 120 * b }; });   /* unplugs along its cord, then rests on the desk below */
-    PK.fx(cabB, function(t){ var a = E.inOut3(P(t, A.inB, A.inB + 1.6)), s = E.inOut3(P(t, A.seat - .3, A.seat)), u = t - A.seat; return { tx: mixv(700, 36, a) - 36 * s, s: u > 0 && u < .3 ? 1 + .04 * Math.sin(Math.PI * u / .3) : 1 }; });
+    PK.fx(cabB, function(t){ var a = E.inOut3(P(t, A.inB, A.inB + 1.35)), s = E.inOut3(P(t, A.seat - .3, A.seat)), u = t - A.seat; return { tx: mixv(700, 36, a) - 36 * s, s: u > 0 && u < .3 ? 1 + .04 * Math.sin(Math.PI * u / .3) : 1 }; });
     PK.fx($('labA'), function(t){ var q = E.out3(P(t, A.rest, A.rest + .5)); return { ty: 14 * (1 - q), o: q }; });
     PL.type($('labA'), 'code', { size: 36 }); PL.type($('tagB'), 'code', { size: 36 });
     // ---- inside the box cable: power, ONE amber USB 2 pair with tiles crawling, no SuperSpeed pairs ----
@@ -2541,6 +2541,12 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('big1').style.color = ALERT; $('big2').style.color = MINT; $('pbig').style.lineHeight = '70px';
     $('en1').style.color = ALERT; $('en2').style.color = MINT; PL.type($('en1'), 'display', { size: 120 }); PL.type($('en2'), 'display', { size: 120 }); PL.type($('el1'), 'label', { size: 40 }); PL.type($('el2'), 'label', { size: 40 });
     [].forEach.call(document.querySelectorAll('#endt .er'), function(r, i){ PK.fx(r, function(t){ var q = E.out3(P(t, A.b2 + 1.2 + .25 * i, A.b2 + 1.7 + .25 * i)); return q <= 0 ? { o: 0 } : { ty: 24 * (1 - q), o: q }; }); });
+    // PL.type resets colour: set the role colours after it
+    [].forEach.call(document.querySelectorAll('.wlab'), function(e){ e.style.color = SUB; });
+    [].forEach.call(in1.querySelectorAll('.wlab'), function(e){ if (/USB 2/.test(e.textContent)) e.style.color = ALERT; }); $('u2b').style.color = '#b07a45';
+    [].forEach.call(in2.querySelectorAll('.wlab'), function(e){ if (/SuperSpeed/.test(e.textContent)) e.style.color = MINT; });
+    [].forEach.call(document.querySelectorAll('.itag'), function(e){ e.style.color = SUB; });
+    $('labA').style.color = ALERT; $('tagB').style.color = MINT; $('en1').style.color = ALERT; $('en2').style.color = MINT; $('el1').style.color = SUB; $('el2').style.color = SUB; $('lss').style.color = MINT; $('lu2').style.color = ALERT; $('pct').style.color = SUB;
     // ---- hook: readable from frame 0, it rides up and out as the camera dives (a move, not a fade) ----
     PL.type(hook, 'display', { size: 68 }); hook.style.color = INK; var big = hook.querySelector('.big'); big.style.fontSize = '92px'; big.style.color = ALERT;
     PK.fx(hook, function(t){ if (t > A.b1) return { o: 0 }; var b = band(t); return b && b.y - b.H / 2 < 100 && b.x < 20 ? { o: 0 } : null; });   /* the jacket swallows it as the camera dives (no slide, no fade) */
@@ -2562,17 +2568,16 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PB.act('glow', A.inB + .9, { el: $('tagB'), color: 'rgba(94,199,154,.8)', d: .8 });
     PB.relay([{ kind: 'glow', el: $('ss1'), color: 'rgba(94,199,154,.55)', d: .8 }, { kind: 'scan', el: $('ss1'), color: 'rgba(200,255,230,.6)', d: .9 }], { from: A.o2 + .4, until: A.c2 - .1, overlap: .4, loop: true });
     PB.act('pop', A.done + .02, { el: $('s2'), amp: .14 });
-    PB.relay([{ kind: 'glow', el: $('tagB'), color: 'rgba(94,199,154,.7)', d: .8 }, { kind: 'glow', el: $('labA'), color: 'rgba(240,166,90,.55)', d: .8 }], { from: A.done + .3, until: DUR - .2, overlap: .4, loop: true });
     PK.fx(phone, function(t){ return { ty: 1.2 * Math.sin(2 * Math.PI * t / 3.4) }; });
     // ===== SOUND the kit cannot see: the dives, the plug, the tiles =====
     KM.cue({ t: A.d1 - .02, k: 'whoosh', g: .07, p: 1 }); KM.cue({ t: A.b1 - .02, k: 'whoosh', g: .06, p: -1 });
     KM.cue({ t: A.d2 - .02, k: 'whoosh', g: .07, p: 2 }); KM.cue({ t: A.b2 - .02, k: 'whoosh', g: .06, p: -2 });
     KM.cue({ t: A.out - .02, k: 'whoosh', g: .05, p: -3 }); KM.cue({ t: A.seat - .02, k: 'snap', g: .09, p: 0 });
-    for (var tc = Math.ceil((A.o1 + .3) * 2) / 2; tc < A.c1; tc += 3.5) KM.cue({ t: tc, k: 'tick', g: .03, p: -4 });
-    for (var tq = A.o2 + .3; tq < A.c2; tq += .5) KM.cue({ t: tq, k: 'tick', g: .02, p: 5 });
+    for (var tc = A.o1 + .4; tc < A.c1; tc += 1.2) KM.cue({ t: tc, k: 'tick', g: .025, p: -4 });
+    for (var tq = A.o2 + .3; tq < A.c2; tq += .6) KM.cue({ t: tq, k: 'tick', g: .018, p: 5 });
     [1, 2, 9, 10].forEach(function(k, n){ KM.cue({ t: A.pins + .1 * n - .02, k: 'tick', g: .04, p: 3 + n }); });
     KM.cue({ t: A.chip - .02, k: 'spark', g: .05, p: 4 });
-    thT.forEach(function(t0, i){ if (t0 > A.b2 + .2) KM.cue({ t: t0 - .02, k: i % 2 ? 'tick' : 'spark', g: .05, p: 2 + i }); });
+    thT.forEach(function(t0, i){ if (t0 > A.b2 + .2 && i === thT.length - 1) KM.cue({ t: t0 - .02, k: 'spark', g: .04, p: 2 + i }); });
     ['world', 'hook', 'endcap', 'endt', 'phone', 'scr', 'sheet', 'sfill', 's2', 'cabA', 'cabB', 'tagB', 'labA', 'in1', 'in2', 'tl1', 'tl2', 'jt', 'jb', 'loupe', 'ptx', 'x20', 'pbig', 'tongue', 'port'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'the dives, the plug moves, the pins, the tiles and the ring carry cues'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, n.getAttribute('data-pl') === 'world' ? 'tree' : 'self', n.getAttribute('data-pl') === 'world' ? 'the living world drifts under the bed' : 'an act actor: its act carries the cue'); });
     window.HOLDS = [[DUR - END_HOLD, DUR]];
