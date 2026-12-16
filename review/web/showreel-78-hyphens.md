@@ -14,6 +14,9 @@ FACTS: CONFIRMED MDN hyphens (read 16 Dec 2026): "Hyphenation rules are language
 DO NOT SAY: that every browser hyphenates every language (dictionaries vary; the post text says "the right dictionary"); per-language support numbers (not re-read on browser-compat-data this run).
 SCOUT: DONE 16 Dec
 
+## RECUT (16 Dec, client yes on the audit recut ~$5-8)
+Frame 0 = the broken text full screen (page at 1.6x, raw gaps), hook in two big lines readable from frame 0, the page steps back before the first caption. Script cut from 43 words / 19.0 s to 38 words / 15.9 s: "You set hyphens to auto, but nothing splits." "It needs a language: add lang to your html tag." "Now words split, and the gaps close." "Save this for your blog layout." Voice check run 49707267781 (line spans 2.14/2.72/3.50/2.32/1.92 s), voice.at 0.2/2.85/6.05/10.05/12.85 (pauses ~0.5 s, pace ~2.6 w/s). HOOK CHECK (independent, 0-3 s, sound off): FAIL on the first cut (hook dim and small, gap marks read as redacted text, stray reading bar); all three fixed (hook 46 css full brightness, marks join at the step-back, no bar while full screen).
+
 ## SCRIPT
 SCRIPT: Why does your text leave giant gaps? / You set hyphens to auto, yet no word splits. / It needs a language: add a lang attribute to your html tag. / Now long words split, and the gaps close. / Save this for your next blog layout.
 TIMING (Voice check run 49669689118, speed 1.0, on the longer first wording of lines 2-4; every word of the final lines was heard there): line | words | alone s | w/s
@@ -38,8 +41,8 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 
 ## MANDATORY GATE (design/mandatory.md; builder's evidence from the local stills and PREFLIGHT-ALL on 16 Dec)
 1. Topic: PASS: topic bank W27-3; not built before; one fix; a real HTML attribute and CSS property (MDN)
-2. Frame 0: PASS: AUTO SUBJECT FILL: 58% at frame 0; the blurb and its counter are already landing at frame 0 and drawn part by part, the reading bar starts at 0.2 s, every gap is lit by 1.2 s
-3. Safe zone: PASS: AUTO SAFE ZONE: ok; cards x 40-500 css, nothing in the top 12 % but the headline band; camera 1.03x at most
+2. Frame 0: PASS: AUTO SUBJECT FILL: 68% at frame 0; RECUT 16 Dec (audit): frame 0 is the gappy blurb itself full screen (camera 1.6x on the page, raw white gaps, no marks), the question readable from frame 0, the page steps back into its card at ~1.85-2.65 s
+3. Safe zone: PASS: AUTO SAFE ZONE: ok; full-screen page text inside x 30-480 / y 125-785 css; cards x 40-500 css after the step-back
 4. No overlap: PASS: AUTO OVERLAP: none; TEXT CLEAR ok (preflight, every 0.25 s); in the reflow every word steps to its new line on a short arc inside the one paragraph box
 5. Motion: PASS: reading passes, gaps flare in turn, meter bars grow and shrink, words reflow line by line, hyphens drop, the world drifts
 6. Subtitles: PASS: word-by-word pill with key words splits (coral), lang, hyphen (mint); two-line end pill 62 px at 1080
@@ -52,9 +55,9 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (render only after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 77% (median step 0.7, 4 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.9, 5 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-0.9 s
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 144 of 146 animated elements have a cue (99%): ok; kit sound on every beat and act, hand ticks per reflowed line, sparks per hyphen
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 127 of 129 animated elements have a cue (98%): ok; kit sound on every beat and act, hand ticks per reflowed line, sparks per hyphen
 
 ## DRAFT REVIEW (critic, round 1, on the scene of draft #1; the CI MP4 cannot be downloaded in this container, judged from seeks with a simulated voice)
 CLIENT NOTES: 0 of 0 hold (draft #1)
@@ -62,4 +65,4 @@ FIX LIST: 1 MUST end hold: the save card's justified line showed the very gaps t
 LOCKED: 3 of 4 hold (several in play in every hold missed the end hold; fixed by must-fix 1)
 GRADE: St 6, L 7, M 6, So 7, Cl 7 = 33/50 (critic, draft #1 scene)
 CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both applied for draft #2.
-PREFLIGHT-ALL: PASS 776149bb (showreel-78-hyphens, 56 s)
+PREFLIGHT-ALL: PASS d6afeacf (showreel-78-hyphens, 42 s)

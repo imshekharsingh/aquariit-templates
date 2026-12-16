@@ -19,7 +19,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 #st{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:'Sora',system-ui,sans-serif}
 .a{position:absolute}
 #hero{left:250px;top:440px;width:40px;height:40px}
-#hook{left:34px;top:138px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#eef3fb}
+#hook{left:34px;top:133px;width:472px;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em;color:#eef3fb}
 #hook .ln{display:block;white-space:nowrap}
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .bad{color:#f49674}
@@ -74,7 +74,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 <body>
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px">
-  <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span></span><span class="ln"><span>text</span> <span>leave</span></span><span class="ln"><span class="bad">giant</span> <span class="bad">gaps?</span></span></div>
+  <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>text</span></span><span class="ln"><span>leave</span> <span class="bad">giant</span> <span class="bad">gaps?</span></span></div>
   </div>
   <div id="world" class="a" style="left:0;top:0;width:540px;height:960px">
   <div id="hero" class="a"></div>
@@ -89,7 +89,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
   <div id="tog2" class="a"><div id="tgl2" class="a">lang="en"</div><div id="tgs2" class="a">Words split</div><div id="cnt2" class="a">0</div></div>
   <div id="badge" class="a"><div id="bcol" class="a"><div class="bl">Our waterproof back-</div><div class="bl">pack is unbelievably</div><div class="bl">lightweight and extra-</div><div class="bl">ordinarily comfortable.</div></div><div id="bsplit" class="a">Words split <b id="bn">0</b></div><div id="bmet" class="a"><i></i><i></i><i></i><i></i></div><div id="bmt" class="a">Save it</div><div id="bcode" class="a">&lt;html lang="en"&gt;</div></div>
   </div>
-  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span> <span>next</span><br><span>blog</span> <span>layout.</span></div>
+  <div id="endcap" class="a"><span>Save</span> <span>this</span> <span>for</span> <span>your</span><br><span>blog</span> <span>layout.</span></div>
 </div>
 <script>
 (function(){
@@ -2405,7 +2405,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, yet no word splits. It needs a language: add a lang attribute to your html tag. Now long words split, and the gaps close. Save this for your next blog layout.", DUR = 19.0, HOOK_N = 7;
+  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, but nothing splits. It needs a language: add lang to your html tag. Now words split, and the gaps close. Save this for your blog layout.", DUR = 15.9, HOOK_N = 7;
   var ALERT = '#f49674', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#9fb0c8', DARK = '#0d1a2e', TEAL = '#08694f', CORAL = '#d98a6e';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   // ===== THE BLURB: one set of word pieces, two layouts (pure functions of t) =====
@@ -2441,7 +2441,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     V = KM.voice(TEXT, .15, words || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
     KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install();
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
-    A.lift = (S[1] || 3.2) - .22; A.tog = (S[1] || 3.2) + .1; A.nos = at('splits', 1, A.tog + 2.6);
+    A.lift = (S[1] || 3.2) - .22; A.z0 = (S[1] || 2.6) - 1.0; A.z1 = A.z0 + .8;   /* the full-screen page steps back into its card before the first caption */ A.tog = (S[1] || 3.2) + .1; A.nos = at('splits', 1, A.tog + 2.6);
     A.bec2 = (S[2] || 7.3) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('lang', 1, A.bec2 + 2.2) + .1);
     A.bec3 = (S[3] || 12.6) + .05; A.tog2 = A.bec3 + .55; A.split = Math.max(A.bec3 + .6, at('split', 1, A.bec3 + .8) - .15); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[4] || 14.9) - .5;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
     window.COVER = 1.4;
@@ -2469,7 +2469,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // lang's landing place = the slot in the html tag (measured, so the font decides it)
     var tok2 = $('tok2') || (function(){ var n = tok.cloneNode(true); n.id = 'tok2'; code.appendChild(n); return n; })(), cs = $('cslot').getBoundingClientRect(), cr = code.getBoundingClientRect();
     tok2.style.left = (cs.left - cr.left).toFixed(1) + 'px'; tok2.style.top = (cs.top - cr.top).toFixed(1) + 'px'; tok2.style.width = cs.width.toFixed(1) + 'px'; tok2.style.height = cs.height.toFixed(1) + 'px'; tok2.style.lineHeight = cs.height.toFixed(1) + 'px';
-    PL.type(hook, 'display', { size: 72 }); hook.style.lineHeight = '34px';
+    PL.type(hook, 'display', { size: 92 }); hook.style.lineHeight = '44px';   /* hook check 16 Dec: as big as the zoomed body text, two lines */
     [['h1', 46], ['h1b', 46], ['sb', 40], ['sbb', 40], ['tgl', 44], ['tgl2', 44], ['tgs', 40], ['tgs2', 40], ['rm', 44], ['ctag', 36], ['bmt', 56], ['cnt', 64], ['cnt2', 64], ['mt1', 36], ['mt2', 36]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
     ['c1', 'c3', 'c4', 'c5', 'c6', 'c7'].forEach(function(id){ PL.type($(id), 'code', { size: 40 }); }); $('c7').style.color = '#1f3a60'; PL.type(tok, 'code', { size: 36 }); PL.type(tok2, 'code', { size: 36 }); PL.type($('bcode'), 'code', { size: 40 });
     [$('tgl'), $('tgl2'), hook].forEach(function(e){ e.style.color = INK; }); [$('h1'), $('h1b'), $('bmt')].forEach(function(e){ e.style.color = DARK; }); [$('sb'), $('sbb'), $('mt1'), $('mt2')].forEach(function(e){ e.style.color = '#2f4f7a'; }); $('tgs').style.color = SUB; [].forEach.call($('bcol').children, function(l){ l.style.color = DARK; }); $('tgs2').style.color = '#9de9cd';
@@ -2479,10 +2479,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var B = lay(BROKEN), F = lay(FIXED), c1 = column($('col1'), false), c2 = column($('col2'), true), m1 = meter($('met1'), BROKEN.length), m2 = meter($('met2'), BROKEN.length);
     var place = function(c, k){ c.pc.forEach(function(s, i){ var b = B.at[i], f = F.at[i], q = typeof k === 'function' ? k(i) : k; s.style.left = '0px'; s.__x = mixv(b.x, f.x, q); s.__y = mixv(b.l, f.l, q) * LH; }); };
     // the bar that reads the lines (cause): each line it reaches answers (its gaps flare coral, its meter bar grows)
-    var PASS1 = [.2, .16], scan2 = function(t){ var t0 = A.tog + .35, per = .36, n = BROKEN.length, cyc = n * per + .15;   /* back-to-back passes up to the become (critic #1: the hold went still) */ if (t < t0 || t >= A.bec2 - .35) return null; var r = (t - t0) % cyc; return r < n * per ? r / per : null; };
+    var PASS1 = [-.2, .17], scan2 = function(t){ var t0 = A.tog + .35, per = .36, n = BROKEN.length, cyc = n * per + .15;   /* back-to-back passes up to the become (critic #1: the hold went still) */ if (t < t0 || t >= A.bec2 - .35) return null; var r = (t - t0) % cyc; return r < n * per ? r / per : null; };
     A.reach1 = BROKEN.map(function(_, i){ return PASS1[0] + PASS1[1] * i; });
-    PK.fx($('bar'), function(t){ var p = t < A.reach1[6] + .2 ? (t - PASS1[0]) / PASS1[1] : scan2(t); if (p == null || p < 0) return { o: 0 }; p = Math.min(BROKEN.length - 1, p); return { ty: (Math.floor(p) + E.out3(p % 1 > .7 ? (p % 1 - .7) / .3 : 0)) * LH, o: 1 }; });
-    c1.gp.forEach(function(g, li){ g.forEach(function(d){ PK.fx(d, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .18)), p = scan2(t), hit = 0; if (p != null) hit = Math.max(0, 1 - Math.abs(p - li - .2) * 2.2); return { o: k * (.55 + .45 * hit), sy: 1 + .25 * hit }; }); }); });
+    PK.fx($('bar'), function(t){ var p = t < A.reach1[6] + .2 ? (t - PASS1[0]) / PASS1[1] : scan2(t); if (p == null || p < 0 || (t < A.z1 && t < A.reach1[6] + .2)) return { o: 0 };   /* no reading bar on the full-screen page (hook check 16 Dec) */ p = Math.min(BROKEN.length - 1, p); return { ty: (Math.floor(p) + E.out3(p % 1 > .7 ? (p % 1 - .7) / .3 : 0)) * LH, o: 1 }; });
+    c1.gp.forEach(function(g, li){ g.forEach(function(d){ PK.fx(d, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .18)), p = scan2(t), hit = 0; if (p != null) hit = Math.max(0, 1 - Math.abs(p - li - .2) * 2.2); return { o: k * (.55 + .45 * hit) * E.inOut3(P(t, A.z0 + .3, A.z1)), sy: 1 + .25 * hit }; }); }); });   /* hook check 16 Dec: raw white gaps while full screen, the marks come in with the step-back */
     m1.forEach(function(b, li){ var w = Math.min(1, B.fill[li] / 120); b.style.background = CORAL; PK.fx(b, function(t){ var k = E.out3(P(t, A.reach1[li], A.reach1[li] + .3)), p = scan2(t), hit = p != null ? Math.max(0, 1 - Math.abs(p - li - .2) * 2.2) : 0; return { sx: Math.max(.02, w * k * (1 + .06 * hit)), o: .5 + .5 * k }; }); });
     c1.pc.forEach(function(s){ PK.fx(s, function(t){ return { tx: s.__x, ty: s.__y }; }); }); place(c1, 0);
     // the fix: the bar reads the lines again and each line REFLOWS as it is reached: the words step up into their even lines, a split word parts and its mint hyphen drops in
@@ -2503,19 +2503,19 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx($('bar2'), function(t){ if (t < A.split - .15 || t > FL[FL.length - 1] + .6) return { o: 0 }; var p = Math.max(0, (t - A.split) / .24); return { ty: Math.min(5, p) * LH, o: 1 - P(t, FL[FL.length - 1] + .35, FL[FL.length - 1] + .6) }; });
     // captions: the sentences after the hook, key words on the frame of their visual hit
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }).slice(HOOK_N), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
-    var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
+    var n5 = cw.length - 6; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
     PL.type($('endcap'), 'caption', { size: 62 });
     var key = function(word, n, fb){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb }; };
     PL.captions(st, cw, { y: .80, keys: [Object.assign(key('splits', 1, A.nos), { color: ALERT }), key('lang', 1, A.chip), key('split', 1, A.split)] });
     // hook: the whole question dimmed from frame 0, each word lights as it is spoken, then it lifts away before the first sentence
     var spans = hook.querySelectorAll('.ln > span'), lns = hook.querySelectorAll('.ln');
     for (var li = 0; li < lns.length; li++) (function(ln, k){ var a0 = A.lift + .08 * k; PK.fx(ln, function(t){ var g = P(t, a0, a0 + .3); g = g * g * g; return g > 0 ? { ty: -3 * g, o: 1 - g } : null; }); })(lns[li], li);
-    for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 6, o: .28 + .72 * q }; }); })(spans[i], i);
+    for (var i = 0; i < spans.length; i++) (function(sp, k){ var s0 = k === 0 ? -.3 : (V.words[k] ? V.words[k].s - V.lead : k * .3); PK.fx(sp, function(t){ var q = E.out3(P(t, s0, s0 + .3)); return { ty: (1 - q) * 4, o: .82 + .18 * q }; }); })(spans[i], i);   /* hook check 16 Dec: readable from frame 0, the spoken word only brightens */
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     PB.plan([
-      { kind: 'deal', at: -.45, els: [tog], from: { x: -110, y: 0 }, word: 'Why' },   /* the counter is there from the start, reading 0 while the first pass lights the gaps (SPREAD: the lower third is never empty) */
-      { kind: 'deal', at: -.3, els: [page], word: 'Why' },   /* already landing at frame 0, its gaps flaring line by line by 1 s */
+      { kind: 'deal', at: A.z1 - .2, els: [tog], from: { x: -110, y: 0 }, word: 'gaps' },   /* the counter arrives as the page steps back (frame 0 is the page alone, full screen) */   /* the counter is there from the start, reading 0 while the first pass lights the gaps (SPREAD: the lower third is never empty) */
+      { kind: 'deal', at: -.9, els: [page], word: 'Why' },   /* landed before frame 0: frame 0 IS the gappy page, full screen (16 Dec audit) */
                             // hyphens: auto is on, and the counter reads 0
       { kind: 'become', at: A.bec2, from: page, to: code, inner: [$('ctag'), $('c1'), $('c3'), $('c4'), $('c5'), $('c6'), $('c7')], leave: [tog], select: .4, word: 'needs' },   // the blurb becomes its code
       { kind: 'deal', at: A.bec2 + .45, els: [$('rm')], from: { x: -60, y: 0 }, word: 'language' },
@@ -2530,7 +2530,6 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PB.act('glow', 1.5, { el: page, color: 'rgba(255,138,92,.55)', d: .9 });
     PB.relay([{ kind: 'nudge', el: $('cnt'), deg: 10 }, { kind: 'pop', el: $('cnt'), amp: .12 }], { from: A.nos - .1, until: A.bec2 - .35, overlap: .3, loop: true });   // the counter refuses: still 0
     PB.act('glow', A.tog + 1.2, { el: tog, color: 'rgba(255,138,92,.5)', d: .8 });
-    PK.fx(tog, function(t){ var k = P(t, (S[1] || 3.1) - .45, (S[1] || 3.1) - .1); k = 1 - Math.pow(1 - k, 3); return { ty: 44 * (1 - k) }; });   // the counter waits low while the hook plays (the caption band is empty) and steps up as the first caption arrives (SPREAD)
     // code: the slot waits in the html tag, lang asks to go in, hyphens: auto is already there (read twice); after the landing the counter chip answers
     PB.act('blink', A.ct0 + .2, { el: $('c1'), x: $('cslot').offsetLeft + 4, until: A.chip - .3, color: '#0d1a2e' });
     PB.relay([{ kind: 'glow', el: tok, color: 'rgba(140,240,203,.85)', d: .8 }, { kind: 'pop', el: tok, amp: .1 }], { from: A.ct0 + .45, until: A.chip - .4, overlap: .35, loop: true });
@@ -2554,11 +2553,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PK.fx(tok, function(t){ return t >= A.chip - .34 ? { o: 0 } : null; });
     [[page, 0, A.bec2], [code, A.bec2 + .7, A.bec3], [badge, A.into + .7, DUR]].forEach(function(x){ PL.idle(x[0], { from: x[1], to: x[2] }); });
     [code, page2, tog2, badge].forEach(function(c, i){ PK.fx(c, function(t){ return { ty: 2 * Math.sin(2 * Math.PI * t / 2.8 + i), tx: 1 * Math.sin(2 * Math.PI * t / 3.6 + 1 + i) }; }); });
-    PK.camera($('world'), { viewport: st });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1.02, at: 0, d: .01, fast: true, id: 'open-in' });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: .2, d: Math.max(.8, A.ct0 - .6), id: 'creep-out', fast: true });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1.015, at: A.ct0 - .3, d: .6, hold: Math.max(.2, A.chip + .3 - (A.ct0 + .3)), id: 'push-in' });
-    PK.cameraTo({ x: 270, y: 470 }, { z: 1, at: A.bec3 - .3, d: .5, id: 'pull-out', fast: true });
+    PK.camera($('world'), { viewport: st, focal: [270, 262], x: 270, y: 262 });   // the focal point is the page card's top edge: it stays put while the full-screen page steps back (it never runs into the question)
+    // THE OPENING (16 Dec audit): frame 0 is the broken thing full screen, the blurb read on a phone at 1.6x with its gaps flaring line by line; at A.z0 it steps back into its card
+    PK.cameraTo({ x: 216, y: 262 }, { z: 1.6, at: -.05, d: .01, fast: true, id: 'open-in' });
+    PK.cameraTo({ x: 270, y: 262 }, { z: 1, at: A.z0, d: A.z1 - A.z0, id: 'step-back' });
+    PK.cameraTo({ x: 270, y: 258 }, { z: 1.025, at: A.z1 + .1, d: Math.max(1, A.bec2 - .4 - A.z1 - .1), id: 'lean-in' });   // a slow lean in while the counter refuses (stills: dead run 3.1-5.6 s)
+    [$('mt1'), $('met1')].forEach(function(e){ PK.fx(e, function(t){ return { o: E.inOut3(P(t, A.z1 - .25, A.z1 + .15)) }; }); });   // the meter's label and bars join as the page steps back (at 1.6x they sat past the frame's right edge: SAFE ZONE)
+    PK.cameraTo({ x: 270, y: 255 }, { z: 1.015, at: A.ct0 - .3, d: .6, hold: Math.max(.2, A.chip + .3 - (A.ct0 + .3)), id: 'push-in' });
+    PK.cameraTo({ x: 270, y: 262 }, { z: 1, at: A.bec3 - .3, d: .5, id: 'pull-out', fast: true });
     // hand cues only for what the kit cannot see: the reading bar's passes, each reflowed line and each hyphen
     KM.cue({ t: PASS1[0] - .02, k: 'zap', g: .07, p: 2 });
     FL.forEach(function(t0, i){ KM.cue({ t: t0 - .02, k: 'tick', g: .06, p: 2 + i }); });
@@ -2568,13 +2570,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, n.getAttribute('data-pl') === 'world' ? 'tree' : 'self', n.getAttribute('data-pl') === 'world' ? 'the living world drifts under the bed' : 'an act actor: its act carries the cue'); });
     window.HOLDS = [[DUR - 2.7, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.bec2, 'justified text with giant gaps, no word splits'], [A.bec2, A.bec3, 'one lang attribute'], [A.bec3, DUR, 'the same blurb, split and even']],
-      steps: [[0, 3.0], [3.0, A.bec2 - .15], [A.bec2 - .15, A.bec3 + .65], [A.bec3 + .65, DUR, 'loop']],
-      moves: [[.2, 1.6, 'the first reading pass'], [A.ct0, A.chip + .1, 'lang arrives and lands'], [A.split - .1, FL[FL.length - 1] + .6, 'the blurb reflows line by line']] };
+      steps: [[0, (S[1] || 2.6) - .05], [(S[1] || 2.6) - .05, A.bec2 - .15], [A.bec2 - .15, A.split - .12], [A.split - .12, DUR, 'loop']],
+      moves: [[A.z0, A.z1, 'the full-screen page steps back into its card'], [A.ct0, A.chip + .1, 'lang arrives and lands'], [A.split - .1, FL[FL.length - 1] + .6, 'the blurb reflows line by line']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .9;
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) + .3, W5[0].s - 1.4, (A.into || 0) + .45));
-    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 5 ? MINT : INK) : '#8d97a8'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
+    A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 4 ? MINT : INK) : '#8d97a8'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
