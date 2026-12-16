@@ -48,7 +48,6 @@ PREMIUM: animation 7/10, cleanliness 7/10, premium 7/10 (the builder's own read 
 16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 1.1, 5 declared transitions); one card, one camera
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes
 18. Element sound (web): PASS: AUTO ELEMENT SOUND: 130 of 130 animated elements have a cue (100%): ok; kit sound on every beat
-PREFLIGHT-ALL: PASS 2eda714e (showreel-79-aspect, 113 s)
 
 ## DRAFT REVIEW (critic, round 1, 16 Dec ~21:00 IST, on the scene before any draft; local frame-exact full-size renders)
 CLIENT NOTES: 0 of 0 hold (no draft yet)
@@ -56,3 +55,4 @@ FIX LIST: 1 MUST 17.6-18.1 second tap misses (tip on the stars, ~45 css above th
 LOCKED: 3 of 4 hold (text 36 px+ / one outline fails at 14.2-14.6 and on the card rim)
 GRADE: STORY 7, LOOK 6, MOTION 6, SOUND 7, CLARITY 7 = 33/50 (critic, scene before draft #1)
 CRITIC: NOT READY (scene before draft #1): under 40, held at the cap; the client chooses a fix round or skip.
+PREFLIGHT-ALL: PASS 2b573ab2 (showreel-79-aspect, 112 s)

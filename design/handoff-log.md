@@ -4111,6 +4111,10 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 16 Dec 2026 ~23:55 IST: a pick said in chat is recorded in the app
 - POST /api/looks/pick (STAGE_KEY) writes the same Feedback text the app sends, marked "(said in chat)"; `look-board.mjs pick <reel> <n> <A-D|None> [note]`, also as cmd=pick in the Look board workflow. First use: lift buttons board #1 = C (Daylight), client in the Turns Out thread.
+
+## 17 Dec 2026 ~01:20 IST: web 79-aspect, hero A + moving background pieces (client "better, let's make draft")
+- Path tonight: 3 new worlds (cutting mat / daylight app / cobalt studio) rejected as "weird choices"; back to Ref 42 + look C; hero grades A/B/C as videos, client picked A (navy glass card, sand product-shot photo, calm orange button); side tiles replaced by a 75-style field of mini shop cards that changes role per section (feed behind the hero that lurches at the jump / drift in the replay / row under the code window whose photo boxes guess heights / calm grid where photos drop into reserved frames). Drawn thumb replaced by a touch dot (screen-recording style). Ref 42 orbit ring with ticks.
+- Scene changes ride window.__post(t) after seek (seekP wrapper). Gate fixes: snap eased to .36 s (POP), mood glow blended (hard colour cut), reserved-frame shimmer navy (BULK), focus boxes widened to the zoom sheet. PREFLIGHT-ALL PASS 2b573ab2. Samples in /mnt/project-files/aspect-reel/.
 ## 17 Dec 2026 ~01:00 IST: web Fri 18 Dec = 80-anchor-flip (new scene, look board)
 - Client 17 Dec 00:27 IST: "pick this up as Friday web reel" (anchor-flip). Built from scratch, not from showreel-70: storyboard v1 critic 33/50 -> v2 with its six changes (half-cut geometry, complete valid CSS incl. position: fixed and position-area, flip without mirrored text, L5 "No menu falls off the screen again.", checks above the window, tile roles) projected 40/50.
 - Facts: MDN position-try-fallbacks (flip-inline definition; Baseline 2026 newly available). Script timed on Voice check samples 49878507674 / 49879683732 (speed .88).
