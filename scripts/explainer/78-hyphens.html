@@ -2583,13 +2583,13 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('floor').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',.3),rgba(' + gl + ',0))';
     // the paragraph: A until the flip, then row bands (A row folds shut, B row opens in the same band)
     var flipping = t >= A.flip0 - .02; $('paraA').style.visibility = flipping ? 'hidden' : 'visible'; $('bandsA').style.display = $('bandsB').style.display = flipping ? 'block' : 'none';
-    if (flipping) for (var r = 0; r < NB; r++){ var t0 = A.FT[r], tA = A.FT[Math.min(r, Math.max(A.nB - 1, 0))] - (r >= A.nB ? .14 : 0), ka = P(t, tA, tA + .14), kb = P(t, t0 + .14, t0 + .34), eb = 1 - Math.pow(1 - kb, 3) + .06 * Math.sin(Math.PI * kb) * (1 - kb);
+    if (flipping) for (var r = 0; r < NB; r++){ var t0 = A.FT[r], tA = A.flip0 - .02, ka = P(t, tA, tA + .14), kb = P(t, t0 + .14, t0 + .34), eb = 1 - Math.pow(1 - kb, 3) + .06 * Math.sin(Math.PI * kb) * (1 - kb);
       $('bandsA').children[r].style.transform = 'scaleY(' + Math.max(.001, 1 - ka * ka).toFixed(3) + ')'; $('bandsA').children[r].style.visibility = ka >= 1 ? 'hidden' : 'visible';
       $('bandsB').children[r].style.transform = 'scaleY(' + Math.max(.001, eb).toFixed(3) + ')'; $('bandsB').children[r].style.visibility = kb <= 0 ? 'hidden' : 'visible'; }
     var w4 = $('w7'); w4.style.opacity = t >= A.lift && t < A.fold + .3 ? .25 : 1;
     drawGaps(t);
     // the badge (lang="en") lives on the card's photo from the moment the tag lands there; the readout pops off the paragraph on "close up" and docks on the photo
-    var kb2 = P(t, A.badge + .45, A.badge + .6); $('badge').style.opacity = (t >= A.badge + .5 ? 1 : 0); $('badge').style.transform = 'scale(' + (mix(.6, 1, back(kb2)) + .22 * pop(t, A.s4 - .05)).toFixed(3) + ')';
+    var kb2 = P(t, A.badge + .45, A.badge + .6); $('badge').style.opacity = P(t, A.badge + .4, A.badge + .6).toFixed(3); $('badge').style.transform = 'scale(' + (mix(.6, 1, back(kb2)) + .22 * pop(t, A.s4 - .05)).toFixed(3) + ')';
     var kr = P(t, A.close, A.close + .35), kd = io(P(t, A.close + 1.1, A.close + 1.6)); $('readout').style.opacity = appear(kr).toFixed(3);
     $('readout').style.transformOrigin = '100% 50%'; $('readout').style.transform = 'scale(' + (mix(.5, 1.12, back(kr)) - .12 * kd).toFixed(3) + ')';
     // the backpack: breaks out of the photo, bobs, zip pull swings, light sweeps; hops on the gap chip and on "close up", shakes "no" on the failed split
@@ -2619,7 +2619,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var sxx = t < A.fold ? mix(.12, 1, Math.min(back(k2), 1.03)) : mix(1, .12, fq), syy = t < A.fold ? mix(.1, 1, out(k2)) : mix(1, .1, fq);
     wn.style.opacity = (t < A.fold ? (k2 > 0 ? 1 : 0) : (fq < .72 ? 1 : 0)).toFixed(3);
     wn.style.transform = 'translate(' + wx.toFixed(1) + 'px,' + wy.toFixed(1) + 'px) scale(' + sxx.toFixed(3) + ',' + syy.toFixed(3) + ')';
-    ['l1', 'l2', 'l3', 'l4'].forEach(function(id, i){ var a0 = A.win + .16 + i * .07, qq = out(P(t, a0, a0 + .25)); $(id).style.opacity = qq.toFixed(3); $(id).style.transform = 'translateX(' + (12 * (1 - qq)).toFixed(1) + 'px)'; });
+    ['l1', 'l2', 'l3', 'l4'].forEach(function(id, i){ var a0 = A.win + .02 + i * .07, qq = out(P(t, a0, a0 + .25)); $(id).style.opacity = qq.toFixed(3); $(id).style.transform = 'translateX(' + (12 * (1 - qq)).toFixed(1) + 'px)'; });
     var lit = P(t, A.type, A.type + .2) * mix(1, .4, P(t, A.type + 1.6, A.type + 2)); var sp3 = $('l3').querySelector('span'); sp3.style.background = 'rgba(244,150,116,' + (.22 * lit).toFixed(3) + ')';
     // 4. the long word lifts out of the paragraph (from behind the window), lands in the window, tries to split and fails; the counter arrives: still 0
     var wd = $('word'), kl = P(t, A.lift, A.lift + .4), src = w4.getBoundingClientRect(), el = back(kl), wdx = 70, wdy = 564;
@@ -2641,20 +2641,20 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var bdg = $('badge').getBoundingClientRect(), gcx = 270, gcy = 500;
     if (t >= A.badge){ gcx = mix(270, bdg.left + bdg.width / 2, tq); gcy = mix(500, bdg.top + bdg.height / 2, tq); gscale = mix(1, Math.max(.15, bdg.width / 440), tq); }
     gb.style.width = gw.toFixed(1) + 'px'; gb.style.height = gh.toFixed(1) + 'px'; gb.style.left = (gcx - gw / 2).toFixed(1) + 'px'; gb.style.top = (gcy - gh / 2).toFixed(1) + 'px'; gb.style.borderRadius = mix(75, 26, mq).toFixed(1) + 'px';
-    gb.style.opacity = (kg > 0 ? 1 : 0) * (t >= A.badge + .5 ? 0 : 1); gb.style.visibility = kg > 0 && t < A.badge + .5 ? 'visible' : 'hidden';
+    gb.style.opacity = ((kg > 0 ? 1 : 0) * (1 - P(t, A.badge + .4, A.badge + .6))).toFixed(3); gb.style.visibility = kg > 0 && t < A.badge + .6 ? 'visible' : 'hidden';
     gb.style.transform = 'scale(' + (gscale * (1 + .04 * Math.sin(Math.PI * Math.min(1, km * 2)))).toFixed(3) + ') rotate(' + wobR.toFixed(2) + 'deg)';
     gb.style.background = mq > 0 ? 'linear-gradient(180deg,#1f2a44,#151d31)' : 'none'; gb.style.boxShadow = mq > 0 ? 'inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(160,185,230,.16),0 22px 46px rgba(0,0,0,.5)' : '0 24px 50px rgba(20,40,120,.45)';
-    $('gsv').style.opacity = (km > 0 ? 0 : 1); $('gsv').style.left = ((gw - 150) / 2).toFixed(1) + 'px'; $('gsv').style.top = ((gh - 150) / 2).toFixed(1) + 'px';
+    $('gsv').style.opacity = (1 - P(t, A.morph + .04, A.morph + .2)).toFixed(3); $('gsv').style.left = ((gw - 150) / 2).toFixed(1) + 'px'; $('gsv').style.top = ((gh - 150) / 2).toFixed(1) + 'px';
     var sph = t * 1.6; $('me1').setAttribute('rx', (58 * Math.abs(Math.sin(sph))).toFixed(1)); $('me2').setAttribute('rx', (58 * Math.abs(Math.cos(sph))).toFixed(1));
-    $('tagt').style.opacity = P(t, A.morph + .08, A.morph + .2).toFixed(3); $('tagt').style.transform = 'scale(' + (gw / 440).toFixed(3) + ',' + (gh / 250).toFixed(3) + ')'; $('tagt').style.transformOrigin = '0 0';
-    ['h1', 'h2', 'h3', 'h4'].forEach(function(id, i){ var a0 = A.morph + .14 + i * .06, qq = out(P(t, a0, a0 + .22)); $(id).style.opacity = qq.toFixed(3); $(id).style.transform = 'translateX(' + (12 * (1 - qq)).toFixed(1) + 'px)'; });
+    $('tagt').style.opacity = P(t, A.morph, A.morph + .08).toFixed(3); $('tagt').style.transform = 'scale(' + (gw / 440).toFixed(3) + ',' + (gh / 250).toFixed(3) + ')'; $('tagt').style.transformOrigin = '0 0';
+    ['h1', 'h2', 'h3', 'h4'].forEach(function(id, i){ var a0 = A.morph + .04 + i * .06, qq = out(P(t, a0, a0 + .22)); $(id).style.opacity = qq.toFixed(3); $(id).style.transform = 'translateX(' + (12 * (1 - qq)).toFixed(1) + 'px)'; });
     var lot = P(t, A.arc, A.arc + .35) * (1 - P(t, A.land - .1, A.land)); $('slot').style.boxShadow = 'inset 0 0 0 2px rgba(244,150,116,' + ((.25 + .55 * lot * (.6 + .4 * Math.sin(t * 9))) * (1 - P(t, A.land - .12, A.land - .02))).toFixed(3) + ')';
     $('slot').style.background = 'rgba(244,150,116,' + (.08 * lot).toFixed(3) + ')';
     var qm = $('qm'), kq = P(t, A.qm, A.qm + .3), qb = pop(t, A.wob + .4); qm.style.opacity = (appear(kq) * (1 - P(t, A.morph, A.morph + .2))).toFixed(3);
     qm.style.transform = 'translate(' + (424 + 6 * Math.sin(t * 1.4)).toFixed(1) + 'px,' + (352 - 6 * qb + 4 * Math.sin(t * 2)).toFixed(1) + 'px) scale(' + (mix(.3, 1, back(kq)) * (1 + .15 * qb)).toFixed(3) + ')';
     var bk = $('book'), kbk = P(t, A.book, A.book + .35), unl = P(t, A.unlock, A.unlock + .25), opn = P(t, A.open, A.open + .5), bin = io(P(t, A.badge - .2, A.badge + .3));
     bk.style.opacity = (appear(kbk) * (1 - bin)).toFixed(3);
-    bk.style.transform = 'translate(' + mix(560, 426, out(kbk)).toFixed(1) + 'px,' + (568 + 30 * bin).toFixed(1) + 'px) rotate(' + (mix(12, -4, out(kbk)) + (t > A.wob && t < A.wob + .6 ? 4 * Math.sin((t - A.wob) * 30) * (1 - (t - A.wob) / .6) : 0)).toFixed(2) + 'deg) scale(' + mix(1, .2, bin).toFixed(3) + ')'; bk.style.visibility = bin >= .98 ? 'hidden' : 'visible';
+    bk.style.transform = 'translate(' + mix(560, 426, out(kbk)).toFixed(1) + 'px,' + (568 + 30 * bin).toFixed(1) + 'px) rotate(' + (mix(12, -4, out(kbk)) + (t > A.wob && t < A.wob + .6 ? 4 * Math.sin((t - A.wob) * 30) * (1 - (t - A.wob) / .6) : 0)).toFixed(2) + 'deg) scale(' + mix(1, .2, bin).toFixed(3) + ')'; bk.style.visibility = bin >= .6 ? 'hidden' : 'visible';
     $('lock').style.transform = 'translateY(' + (-30 * out(unl)).toFixed(1) + 'px) rotate(' + (-30 * unl).toFixed(1) + 'deg)'; $('lock').style.opacity = (1 - unl).toFixed(3);
     $('lock').style.boxShadow = t > A.book + .3 && t < A.book + .6 ? '0 0 0 3px rgba(255,255,255,.5)' : 'none';
     $('bcv').style.transform = 'rotateY(' + (-160 * io(opn)).toFixed(1) + 'deg)'; $('bcv').style.opacity = io(opn) > .55 ? 0 : 1;
@@ -2664,7 +2664,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var ax0 = en[0] + 33, ay0 = en[1] + 33, ax1 = sr.left + sr.width / 2, ay1 = sr.top + sr.height / 2, axc = (ax0 + ax1) / 2 - 20, ayc = Math.min(ay0, ay1) - 150;
     A.arcP = [ax0, ay0, axc, ayc, ax1, ay1];
     var rq = io(kr2), bx = (1 - rq) * (1 - rq) * ax0 + 2 * (1 - rq) * rq * axc + rq * rq * ax1, by = (1 - rq) * (1 - rq) * ay0 + 2 * (1 - rq) * rq * ayc + rq * rq * ay1;
-    var ride = t >= A.ride; tk.style.opacity = (ride ? appear(P(t, A.ride, A.ride + .2)) * (t >= A.badge + .5 ? 0 : 1) : 0).toFixed(3);
+    var ride = t >= A.ride; tk.style.opacity = (ride ? appear(P(t, A.ride, A.ride + .2)) * (1 - P(t, A.badge + .4, A.badge + .6)) : 0).toFixed(3);
     tk.style.transform = 'translate(' + (bx - 67).toFixed(1) + 'px,' + (by - 20).toFixed(1) + 'px) scale(' + (t < A.land ? mix(.45, 1, rq) : (1 + .12 * pop(t, A.land) + .08 * pop(t, A.land + .55) + .06 * pop(t, A.land + 1.0)) * (t >= A.badge ? gscale : 1)).toFixed(3) + ')';
     tk.style.boxShadow = 'inset 0 1px 0 rgba(180,255,230,.35),0 0 0 ' + (8 * P(t, A.land, A.land + .15)).toFixed(1) + 'px rgba(127,240,207,' + (P(t, A.land, A.land + .15) >= 1 ? 0 : .4 * (1 - P(t, A.land, A.land + .15))).toFixed(3) + ')';
     // tiles: orbit the hero, jolt on the fault beats, three fly in as language tiles (EN rides away as the token; FR/DE dim and go home), pop in turn before the fix
@@ -2678,7 +2678,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
         if (i === 0 && t > A.land + .3) o = P(t, A.land + .7, A.land + 1.0);
         if (i !== 0 && t > A.land && t < A.land + .7) o = mix(1, .55, Math.sin(Math.PI * P(t, A.land, A.land + .7)));
         if (t > A.wob && t < A.wob + .6) ox += 5 * Math.sin((t - A.wob) * 40) * (1 - (t - A.wob) / .6); }
-      var tq3 = io(P(t, A.take - .25, A.take + .25)); if (i >= 2) oy += (i === 3 ? 66 : -96) * tq3; if (i === 3) ox += 24 * tq3;   // A tile drops below the take-away card, never over it
+      var tq3 = io(P(t, A.take - .25, A.take + .25)); if (i >= 2) oy += (i === 3 ? 66 : -96) * tq3; if (i === 3) ox -= 16 * tq3;   // A tile drops below the take-away card, never over it
       if (t >= A.send) { var hq = pop(t, A.send + .1 + i * .08); sc2 += .15 * hq; }
       d.style.opacity = o.toFixed(3); d.style.transform = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px) rotate(' + (8 * Math.sin(ph * .8) + j * 10 * (i % 2 ? 1 : -1)).toFixed(1) + 'deg) scale(' + sc2.toFixed(3) + ')'; });
     [].forEach.call($('gts').children, function(d, i){ var ph = t * .5 + i * 2.1, j2 = jolt(t, A.chip) + jolt(t, A.close) * .8; d.style.transform = 'translate(' + (8 * Math.sin(ph)).toFixed(1) + 'px,' + (-6 * Math.cos(ph * 1.2) - 10 * j2).toFixed(1) + 'px) rotate(' + (10 * Math.sin(ph * .7)).toFixed(1) + 'deg)'; });
@@ -2696,7 +2696,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function drawGaps(t){ var cv = $('gaps'), c = $('card'), p = $('paraA'); var W = c.offsetWidth, H = c.offsetHeight; if (cv.width !== W * 2 || cv.height !== H * 2){ cv.width = W * 2; cv.height = H * 2; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
     var x = cv.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, W, H); var sp = [].slice.call(p.children), pr = c.getBoundingClientRect(), s = pr.width / W, best = 0, bx = null, p0 = p.getBoundingClientRect();
     for (var i = 0; i < sp.length - 1; i++){ var a = sp[i].getBoundingClientRect(), b = sp[i + 1].getBoundingClientRect(); if (Math.abs(a.top - b.top) > 4) continue; var g = (b.left - a.right) / s; if (g < 12) continue;
-      var row = Math.round((a.top - p0.top) / s / LH), f = t >= A.flip0 ? 1 - P(t, A.FT[row] - .05, A.FT[row] + .14) : 1; if (f <= 0) continue;
+      var row = Math.round((a.top - p0.top) / s / LH), f = t >= A.flip0 - .05 ? 1 - P(t, A.flip0 - .05, A.flip0 + .12) : 1; if (f <= 0) continue;
       var gx = (a.right - pr.left) / s + 2, gy = (a.top - pr.top) / s + 6, gw = g - 4, gh = (a.height / s - 12) * f, al = Math.min(.55, .12 + g / 90) * (.85 + .15 * Math.sin(t * 5 + i));
       x.fillStyle = 'rgba(222,104,72,' + al.toFixed(3) + ')'; x.beginPath(); x.roundRect(gx, gy + (a.height / s - 12) * (1 - f) / 2, gw, gh, 7); x.fill();
       if (g > best){ best = g; bx = { x: a.right + (b.left - a.right) / 2, y: a.top + a.height / 2 }; } }
@@ -2713,7 +2713,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       var a = (1 - ph) * Math.min(1, ph * 5) * fade; x.fillStyle = (mint ? 'rgba(127,240,207,' : 'rgba(255,160,120,') + (.7 * a).toFixed(3) + ')'; x.beginPath(); x.arc(gx + 6 * Math.sin(ph * 6 + i), gy - ph * 60, 1.6 + 1.4 * rnd(i + 3), 0, 7); x.fill(); }
     var wg = A.wg || { x: 270, y: 420 };
     burst(x, t, A.chip, wg.x, wg.y, '255,150,110', 10, 70); burst(x, t, A.ico + .1, 270, 500, '127,178,255', 10, 60); 
-    burst(x, t, A.globe + .2, 270, 500, '127,178,255', 12, 110); burst(x, t, A.land, A.arcP ? A.arcP[4] : 330, A.arcP ? A.arcP[5] : 380, '127,240,207', 14, 130);
+    burst(x, t, A.globe + .2, 270, 500, '127,178,255', 12, 110); 
      burst(x, t, A.close, cr.left + cr.width / 2, cr.top + cr.height * .6, '127,240,207', 14, 120); 
     // the dashed arc draws first, then EN rides it
     if (A.arcP && t > A.arc && t < A.land){ var k = P(t, A.arc, A.arc + .35), fadeA = 1 - P(t, A.land - .12, A.land), q = A.arcP; x.fillStyle = 'rgba(255,224,138,' + (.85 * fadeA).toFixed(3) + ')';
