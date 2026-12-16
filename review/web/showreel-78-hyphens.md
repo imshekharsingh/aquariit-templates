@@ -15,7 +15,7 @@ DO NOT SAY: that every browser hyphenates every language (dictionaries vary; the
 SCOUT: DONE 16 Dec
 
 ## RECUT (16 Dec, client yes on the audit recut ~$5-8)
-Frame 0 = the broken text full screen (page at 1.6x, raw gaps), hook in two big lines readable from frame 0, the page steps back before the first caption. Script cut from 43 words / 19.0 s to 38 words / 15.9 s: "You set hyphens to auto, but nothing splits." "It needs a language: add lang to your html tag." "Now words split, and the gaps close." "Save this for your blog layout." Voice check run 49707267781 (line spans 2.14/2.72/3.50/2.32/1.92 s), voice.at 0.2/2.85/6.05/10.05/12.85 (pauses ~0.5 s, pace ~2.6 w/s). HOOK CHECK (independent, 0-3 s, sound off): FAIL on the first cut (hook dim and small, gap marks read as redacted text, stray reading bar); all three fixed (hook 46 css full brightness, marks join at the step-back, no bar while full screen).
+Frame 0 = the broken text full screen (page at 1.6x, raw gaps), hook in two big lines readable from frame 0, the page steps back before the first caption. Script cut from 43 words / 19.0 s to 38 words / 15.9 s: "You set hyphens to auto, but nothing splits." "It needs a language: add lang to your html tag." "Now words split, and the gaps close." "Save this for your blog layout." Voice check run 49707267781 (line spans 2.14/2.72/3.50/2.32/1.92 s), voice.at 0.2/2.85/6.05/10.05/12.85 (pauses ~0.5 s, pace ~2.6 w/s). HOOK CHECK (independent, 0-3 s, sound off): FAIL on the first cut (hook dim and small, gap marks read as redacted text, stray reading bar); all three fixed (hook 46 css full brightness, marks join at the step-back, no bar while full screen). 77 review lessons applied (16 Dec): no mood tint on card rims (PL.card mood 0; a coral hairline on sky cards read as a glitched border), card glows in their own sky light (coral only on the fault: gaps, counter, hook words), the camera lean and push keep y 720 still so no card runs into the caption pill (8+ css px clear).
 
 ## SCRIPT
 SCRIPT: Why does your text leave giant gaps? / You set hyphens to auto, yet no word splits. / It needs a language: add a lang attribute to your html tag. / Now long words split, and the gaps close. / Save this for your next blog layout.
@@ -55,9 +55,9 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (render only after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 73% (median step 0.9, 5 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 74% (median step 0.8, 5 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-0.9 s
-18. Element sound (web): PASS: AUTO ELEMENT SOUND: 127 of 129 animated elements have a cue (98%): ok; kit sound on every beat and act, hand ticks per reflowed line, sparks per hyphen
+18. Element sound (web): PASS: AUTO ELEMENT SOUND: 136 of 138 animated elements have a cue (99%): ok; kit sound on every beat and act, hand ticks per reflowed line, sparks per hyphen
 
 ## DRAFT REVIEW (critic, round 1, on the scene of draft #1; the CI MP4 cannot be downloaded in this container, judged from seeks with a simulated voice)
 CLIENT NOTES: 0 of 0 hold (draft #1)
@@ -65,4 +65,4 @@ FIX LIST: 1 MUST end hold: the save card's justified line showed the very gaps t
 LOCKED: 3 of 4 hold (several in play in every hold missed the end hold; fixed by must-fix 1)
 GRADE: St 6, L 7, M 6, So 7, Cl 7 = 33/50 (critic, draft #1 scene)
 CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both applied for draft #2.
-PREFLIGHT-ALL: PASS d6afeacf (showreel-78-hyphens, 42 s)
+PREFLIGHT-ALL: PASS 698be00d (showreel-78-hyphens, 42 s)
