@@ -2,7 +2,7 @@
  "name": "showreel-78-hyphens",
  "seek": "scripts/explainer/78-hyphens.html",
  "style": "A narrow justified product blurb with giant gaps while hyphens: auto sits unused in its CSS; one lang attribute on the html tag, and the same blurb reflows line by line: two long words split with a hyphen and the gaps close.",
- "dur": 19.0,
+ "dur": 15.9,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -11,16 +11,16 @@
  "cover": 1.4,
  "palette": "black",
  "voice": {
-  "text": "Why does your text leave giant gaps? You set hyphens to auto, yet no word splits. It needs a language: add a lang attribute to your html tag. Now long words split, and the gaps close. Save this for your next blog layout.",
+  "text": "Why does your text leave giant gaps? You set hyphens to auto, but nothing splits. It needs a language: add lang to your html tag. Now words split, and the gaps close. Save this for your blog layout.",
   "voice": "af_heart",
   "speed": 1,
   "gap": 1,
   "at": [
    0.2,
-   2.87,
-   6.37,
-   11.07,
-   14.67
+   2.85,
+   6.05,
+   10.05,
+   12.85
   ]
  },
  "qa": {
@@ -32,13 +32,13 @@
     720
    ],
    "subject": [
-    40,
+    0,
     262,
-    500,
-    640
+    540,
+    890
    ],
-   "from": 0.3,
-   "to": 2.3
+   "from": 0.1,
+   "to": 1.5
   },
   "mute": {
    "before": {
@@ -106,57 +106,57 @@
   "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
  },
  "calm": {
-  "dur": 19.0,
+  "dur": 15.9,
   "beats": [
    [
     0,
-    6.45,
+    5.999999999999999,
     "justified text with giant gaps, no word splits"
    ],
    [
-    6.45,
-    11.12,
+    5.999999999999999,
+    9.950000000000001,
     "one lang attribute"
    ],
    [
-    11.12,
-    19.0,
+    9.950000000000001,
+    15.9,
     "the same blurb, split and even"
    ]
   ],
   "steps": [
    [
     0,
-    3.0
+    2.6500000000000004
    ],
    [
-    3.0,
-    6.3
+    2.6500000000000004,
+    5.849999999999999
    ],
    [
-    6.3,
-    11.75
+    5.849999999999999,
+    10.430000000000001
    ],
    [
-    11.75,
-    19.0,
+    10.430000000000001,
+    15.9,
     "loop"
    ]
   ],
   "moves": [
    [
-    0.2,
-    1.4,
-    "the first reading pass"
+    1.7000000000000002,
+    2.5,
+    "the full-screen page steps back into its card"
    ],
    [
-    6.95,
-    8.95,
+    6.549999999999999,
+    7.749999999999998,
     "lang arrives and lands"
    ],
    [
-    11.75,
-    13.95,
+    10.450000000000001,
+    12.35,
     "the blurb reflows line by line"
    ]
   ]
