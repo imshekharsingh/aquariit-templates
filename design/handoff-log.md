@@ -4084,3 +4084,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 16 Dec 2026 ~21:50 IST: rule 6 in design/storyboard-first.md (client): 3 look samples before any draft
 - Every channel: after the scene passes local checks, one A/B/C look board (same 3 moments, 3 directions, one = the last approved look) goes to the app; the client picks; 5 s silent opening clip; then the draft. Nightly builds stop at the board.
 - 16 Dec ~22:00 IST: client on draft #1 "render it with any fixes worth addressing": draft #2 fixes (payoff board arrives small, board leaves before the pass, gear rises after 287 moves up, no payoff jolt). PREFLIGHT-ALL: PASS 88e87392. Render waits for the client's Good on draft #2.
+
+## 16 Dec 2026 ~22:20 IST: web 79-aspect look C (client pick from the A/B/C board)
+- Client 22:06 IST picked C (warm Ref 42 set: plum night ground, peach card, sunset photo, navy shoe, glossy colour tiles); applied to the scene, qa.palette updated. PREFLIGHT-ALL: PASS d58a75ca. Silent opening clip + full sample in /mnt/project-files/aspect-reel/ (aspect-opening-C-5s.mp4, aspect-sample-C.mp4).
