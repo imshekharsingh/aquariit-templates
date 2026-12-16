@@ -68,7 +68,7 @@ FIX LIST: 1 MUST end hold: the save card's justified line showed the very gaps t
 LOCKED: 3 of 4 hold (several in play in every hold missed the end hold; fixed by must-fix 1)
 GRADE: St 6, L 7, M 6, So 7, Cl 7 = 33/50 (critic, draft #1 scene)
 CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both applied for draft #2.
-PREFLIGHT-ALL: PASS c884bd46 (showreel-78-hyphens, 42 s)
 
 ## FROM-SCRATCH REBUILD (16 Dec ~12:00-14:30 IST, client 11:58 IST: build today's from scratch, design first)
 New scene from the storyboard (review/web/showreel-78-hyphens.storyboard.md, critic projected 38 as written, 42-43 with its 6 changes, all taken in). One tall world (phone / CSS rule / html tag joined by a wire), one camera: climbs after the coral fault, EN dictionary lands as lang="en", mint pulse dives back carrying the counter chip, the paragraph reflows on the same phone as frame 0. Same timed script (52 words, speed 1). Local: calm PASS, stills SAFE/OVERLAP/FLOW ok, preflight-all PASS c884bd46. Gate alignment in this change: OQA CALM leaves out declared camera journey moves (qa.calm_moves, each <=1.4 s, at most 4; 16 Dec rule 3).
+PREFLIGHT-ALL: PASS 74c7dd4c (showreel-78-hyphens, 48 s)

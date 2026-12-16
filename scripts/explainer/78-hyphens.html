@@ -23,11 +23,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 #wire{left:268px;top:600px;width:4px;height:1000px;border-radius:2px;background:linear-gradient(180deg,rgba(120,150,205,.2),rgba(120,150,205,.38) 50%,rgba(120,150,205,.2))}
 #wlit{left:268px;top:600px;width:4px;height:1000px;border-radius:2px;background:#5fd6ad;transform-origin:50% 0}
 .pulse{left:262px;width:16px;height:16px;border-radius:8px}
-#phone{left:60px;top:1600px;width:420px;height:495px;border-radius:46px;background:linear-gradient(180deg,#141b2b,#0c111c);box-shadow:inset 0 0 0 1px rgba(150,178,226,.22),0 30px 60px rgba(0,0,0,.45)}
-#page{left:10px;top:10px;width:400px;height:475px;border-radius:37px;background:linear-gradient(180deg,#8fb2e2,#7ea3d6);overflow:hidden}
+#phone{left:60px;top:1600px;width:420px;height:420px;border-radius:46px;background:linear-gradient(180deg,#141b2b,#0c111c);box-shadow:inset 0 0 0 1px rgba(150,178,226,.22),0 30px 60px rgba(0,0,0,.45)}
+#page{left:10px;top:10px;width:400px;height:400px;border-radius:37px;background:linear-gradient(180deg,#8fb2e2,#7ea3d6);overflow:hidden}
 #ph1{left:24px;top:44px;font-weight:800;white-space:nowrap;color:#0d1a2e}
-#ph2{left:24px;top:84px;white-space:nowrap;color:#2f4f7a}
-#col{left:24px;top:124px;width:352px;height:336px}
+#ph2{right:24px;top:52px;white-space:nowrap;color:#2f4f7a}
+#col{left:24px;top:96px;width:352px;height:300px}
 .pc{position:absolute;left:0;top:0;white-space:pre;color:#0d1a2e}
 .gp{position:absolute;height:30px;border-radius:9px;background:rgba(214,110,80,.42)}
 .rv{position:absolute;width:10px;border-radius:5px;background:rgba(214,110,80,.34)}
@@ -55,7 +55,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
 .bk b{position:absolute;left:0;top:28px;width:120px;text-align:center;color:#eef3fb;font-weight:800}
 .bk i{position:absolute;left:0;top:90px;width:120px;text-align:center;font-style:normal;color:#9fb0c8;font-weight:700}
 #bk1{left:82px}#bk2{left:210px}#bk3{left:338px}
-#endcap{left:40px;top:676px;width:460px;padding:14px 0 14px;border-radius:36px;background:#05080f;border:1px solid rgba(255,255,255,.09);text-align:center;white-space:nowrap}
+#gapr{left:110px;top:2030px;width:320px;height:50px;border-radius:25px;background:#141b2b;box-shadow:inset 0 0 0 1px rgba(150,178,226,.18)}
+#gpl{left:24px;top:13px;white-space:nowrap;font-weight:700;color:#9fb0c8}
+#gpv{right:24px;top:5px;white-space:nowrap;font-weight:800;color:#f49674;text-align:right}
+#endcap{left:40px;top:670px;width:460px;padding:14px 0 14px;border-radius:36px;background:#05080f;border:1px solid rgba(255,255,255,.09);text-align:center;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -71,7 +74,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0f1a}
   <div id="rule" class="a"><div id="rl" class="a lbl">style.css</div><div id="r1" class="a cd">p {</div><div id="r2" class="a cd">  text-align: justify;</div><div id="r3" class="a cd">  <i>hyphens: auto;</i></div><div id="r4" class="a cd">}</div>
     <div id="strip" class="a"><div id="sa" class="a">unbeliev</div><div id="sb2" class="a">ably</div><div id="sp" class="a">-</div></div></div>
   <div id="hook" class="a" data-hook><span class="ln">Justified text</span><span class="ln">full of <span class="bad">gaps?</span></span></div>
-  <div id="phone" class="a"><div id="page" class="a"><div id="ph1" class="a">Trail notes</div><div id="ph2" class="a">packwell.blog · gear review</div><div id="col" class="a"><div id="bar" class="a"></div></div></div></div>
+  <div id="phone" class="a"><div id="page" class="a"><div id="ph1" class="a">Trail notes</div><div id="ph2" class="a">packwell.blog</div><div id="col" class="a"><div id="bar" class="a"></div></div></div></div>
+  <div id="gapr" class="a"><div id="gpl" class="a">Widest gap</div><div id="gpv" class="a">27 spaces</div></div>
   <div id="chip" class="a"><div id="chl" class="a">Words split</div><div id="chn" class="a">0</div></div>
   <div id="cpu" class="a pulse"></div><div id="cpu2" class="a pulse"></div><div id="mpu" class="a pulse"></div>
   </div>
@@ -2396,10 +2400,10 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   // ===== THE WORLD (css px of the 540 wide world; the camera puts world point (x, y) at screen (270, 262)) =====
   // ROOT y 400-800 (html card + the dictionaries), RULE y 960-1320 (the CSS card, its test strip and the counter chip), PHONE y 1600-2095, the wire x 270 joins them
-  var CAM = { page: 1622, rule: 847, root: 352 }, X0 = 270, WIRE = { root: 600, rule0: 960, rule1: 1320, phone: 1600 };
+  var CAM = { open: 1592, page: 1622, rule: 863, root: 347 }, X0 = 270, WIRE = { root: 600, rule0: 960, rule1: 1320, phone: 1600 };
   // ===== THE PARAGRAPH: one set of word pieces, two layouts (no word may split / words split at their syllables) =====
   var CW = 352, LH = 42, FONT = "500 30px Sora, system-ui, sans-serif";
-  var WORDS = [['Our'], ['water', 'proof'], ['back', 'pack'], ['is'], ['un', 'believ', 'ably'], ['light', 'weight'], ['and'], ['extra', 'ordi', 'narily'], ['comfort', 'able,'], ['even'], ['on'], ['long'], ['moun', 'tain'], ['hikes.']];
+  var WORDS = [['This'], ['water', 'proof'], ['back', 'pack'], ['is'], ['un', 'believ', 'ably'], ['light', 'weight'], ['and'], ['extra', 'ordi', 'narily'], ['comfort', 'able'], ['on'], ['long,'], ['steep'], ['moun', 'tain'], ['hikes.']];   /* critic #4: chosen so the fixed lines justify at 2.0-2.3x a space (one line 4.2x), no gappy line in the payoff */
   var PIECES = [], WOF = []; WORDS.forEach(function(w, wi){ w.forEach(function(p){ PIECES.push(p); WOF.push(wi); }); });
   var MW = null;
   function measure(){ if (MW) return MW; var m = document.createElement('span'); m.style.cssText = 'position:absolute;left:-2000px;top:0;white-space:pre;font:' + FONT; st.appendChild(m);
@@ -2445,7 +2449,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // type sizes (1080 px; every label 40+ so it is 20 css px+ at its smallest zoom)
     PL.type(hook, 'display', { size: 84 }); hook.style.lineHeight = '46px';
     [['ph1', 56], ['ph2', 40], ['rl', 40], ['ol', 40], ['chl', 40], ['chn', 64], ['shl', 40], ['qm', 64]].forEach(function(x){ PL.type($(x[0]), 'label', { size: x[1] }); });
-    ['r1', 'r2', 'r3', 'r4', 'o1'].forEach(function(id){ PL.type($(id), 'code', { size: 52 }); }); PL.type($('o2'), 'code', { size: 66 }); PL.type(tok, 'code', { size: 44 });
+    ['r1', 'r2', 'r3', 'r4', 'o1'].forEach(function(id){ PL.type($(id), 'code', { size: 52 }); }); PL.type($('o2'), 'code', { size: 66 }); PL.type(tok, 'code', { size: 52 });
     [].forEach.call(document.querySelectorAll('.bk b'), function(b){ PL.type(b, 'label', { size: 72 }); b.style.color = INK; }); [].forEach.call(document.querySelectorAll('.bk i'), function(b){ PL.type(b, 'label', { size: 40 }); b.style.color = SUB; });
     ['sa', 'sb2', 'sp'].forEach(function(id){ PL.type($(id), 'label', { size: 60 }); }); $('sa').style.color = $('sb2').style.color = INK; $('sp').style.color = ALERT;
     hook.style.color = INK; [].forEach.call(hook.querySelectorAll('.bad'), function(b){ b.style.color = ALERT; }); $('ph1').style.color = DARK; $('ph2').style.color = '#2f4f7a'; $('rl').style.color = $('ol').style.color = '#24406a';
@@ -2463,23 +2467,29 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     rivers(B).forEach(function(r){ var d = document.createElement('div'); d.className = 'rv'; d.style.left = r.x.toFixed(1) + 'px'; d.style.top = (r.l * LH + 21) + 'px'; d.style.height = LH + 'px'; col.insertBefore(d, col.firstChild); rvs.push({ el: d, l: r.l }); });
     var hys = []; Object.keys(F.hy).forEach(function(li){ var h = document.createElement('span'); h.className = 'hy'; h.textContent = '-'; h.style.font = '800 30px Sora, system-ui, sans-serif'; h.style.lineHeight = LH + 'px'; h.style.left = F.hy[li].toFixed(1) + 'px'; h.style.top = (li * LH) + 'px'; h.style.color = TEAL; col.appendChild(h); hys.push({ el: h, l: +li }); });
     A.nB = B.n; A.nF = F.n;
+    // the widest gap on screen, in spaces (a line with one word counts its empty rest): it counts down as the lines reflow, coral to mint
+    var widest = function(G, L){ var m = 0; G.gaps.forEach(function(g, li){ g.forEach(function(q){ m = Math.max(m, (q[1] - q[0] + 6) / M.sp); }); }); return Math.round(m); };
+    var Fg = F.gaps.map(function(g, li){ return li === F.n - 1 ? [] : g; }), w0 = widest(B), w1 = Math.max(1, Math.round(Math.max.apply(null, [1].concat([].concat.apply([], F.gaps.slice(0, F.n - 1).map(function(g){ return g.map(function(q){ return (q[1] - q[0] + 6) / M.sp; }); }))))));
+    PL.type($('gpl'), 'label', { size: 40 }); PL.type($('gpv'), 'label', { size: 56 });
+    A.gapv = function(t){ var k = P(t, A.split, A.split + .12 * A.nF + .3); return Math.round(mixv(w0, w1, k)); };
+    PK.fx($('gpv'), function(t){ var v = A.gapv(t), txt = v + (v === 1 ? ' space' : ' spaces'), c = t >= A.split + .12 * A.nF + .3 ? MINT : ALERT; var e = $('gpv'); if (e.textContent !== txt) e.textContent = txt; if (e.style.color !== c) e.style.color = c; return null; });
+    PK.fx($('gapr'), function(t){ var a = (A.endA || DUR) - .35; return { o: 1 - P(t, a, a + .25) }; });
     // the reading bar: mid-pass at frame 0 (it is on line 2 already), reads the broken lines until the fault drains up the wire
     var PER = .36, bar = $('bar'), nB = B.n, phase = function(t){ return (t + 2 * PER) / PER; };
-    PK.fx(bar, function(t){ if (t > A.c1 - .05 && t < A.split - .2) return { o: 0 }; if (t >= A.split - .2) { var p2 = (t - (A.split - .2)) / .26; if (p2 > A.nF + .4 && t < A.e0 + .6) return { o: 0 }; if (t >= A.e0 + .6) { var p3 = ((t - A.e0 - .6) % 2.4) / .3; if (p3 > A.nF) return { o: 0 }; return { ty: p3 * LH + 4, o: 1 }; } return { ty: Math.min(A.nF - 1, p2) * LH + 4, o: 1 }; }
+    PK.fx(bar, function(t){ if (t > A.c1 - .05 && t < A.split - .2) return { o: 0 }; if (t >= A.split - .2) { var p2 = (t - (A.split - .2)) / .12; if (p2 > A.nF + .4 && t < A.e0 + .6) return { o: 0 }; if (t >= A.e0 + .6) { var p3 = ((t - A.e0 - .6) % 2.4) / .3; if (p3 > A.nF) return { o: 0 }; return { ty: p3 * LH + 4, o: 1 }; } return { ty: Math.min(A.nF - 1, p2) * LH + 4, o: 1 }; }
       var p = phase(t) % (nB + .8); if (p > nB) return { o: 0 }; return { ty: p * LH + 4, o: 1 - P(t, A.c1 - .3, A.c1 - .05) }; });
     PK.fx(bar, function(t){ var c = t >= A.split - .2 ? TEAL : CORAL; if (bar.style.background !== c) bar.style.background = c; return null; });
     // each gap flares as the bar reaches its line; before the climb the gaps and rivers drain upward (bottom line first) into the wire
     var drain = function(li, t){ var t0 = A.c1 - .55 + (nB - 1 - li) * .05; return E.inOut3(P(t, t0, t0 + .3)); };
-    var close = function(li, t){ var lf = Math.min(A.nF - 1, Math.floor(li * A.nF / nB)), t0 = A.split + .26 * lf; return Math.max(.5 * E.inOut3(P(t, A.d0 + .8, A.d0 + 1.0)), E.inOut3(P(t, t0, t0 + .3))); };
+    var close = function(li, t){ var lf = Math.min(A.nF - 1, Math.floor(li * A.nF / nB)), t0 = A.split + .12 * lf; return Math.max(.5 * E.inOut3(P(t, A.d0 + .8, A.d0 + 1.0)), E.inOut3(P(t, t0, t0 + .3))); };
     var flare = function(li, t){ if (t > A.c1) return 0; var p = phase(t) % (nB + .8), d = p - li; return d >= 0 && d < 1.2 ? Math.sin(Math.PI * d / 1.2) : 0; };
     gps.forEach(function(g){ PK.fx(g.el, function(t){ var f = flare(g.l, t), dr = drain(g.l, t), c = close(g.l, t); return { o: (.75 + .25 * f + .25 * Math.sin(Math.PI * dr)) * (1 - c), sy: 1 + .12 * f }; }); });
     rvs.forEach(function(r){ PK.fx(r.el, function(t){ var dr = drain(r.l, t), c = close(r.l, t), w = .5 + .5 * Math.sin(2 * Math.PI * (t * .9 - r.l * .14)); return { o: (.55 + .35 * w + .3 * Math.sin(Math.PI * dr)) * (1 - c) }; }); });
     // the fix: line by line the words step into their even lines (a word that stays on its line slides; one that changes line hops), the hyphens drop in
-    var FT = []; for (var li2 = 0; li2 < F.n; li2++) FT.push(A.split + .26 * li2); A.hyT = [];
+    var FT = []; for (var li2 = 0; li2 < F.n; li2++) FT.push(A.split + .12 * li2); A.hyT = [];
     pcs.forEach(function(s, i){ var b = B.at[i], f = F.at[i], t0 = FT[f.l], same = b.l === f.l; PK.fx(s, function(t){
       if (same) { var q = P(t, t0, t0 + .38), k = q <= 0 ? 0 : 1 - Math.pow(1 - q, 3) + .05 * Math.sin(Math.PI * Math.min(1, q * 1.3)) * (1 - q); return { tx: mixv(b.x, f.x, k), ty: b.l * LH }; }
-      if (t < t0 + .12) { var q1 = P(t, t0, t0 + .12); return { tx: b.x, ty: b.l * LH - 3 * q1, o: 1 - q1, s: 1 - .15 * q1 }; }
-      var q2 = P(t, t0 + .12, t0 + .32), e2 = E.out3(q2); return { tx: f.x, ty: f.l * LH - 8 * (1 - e2), o: Math.min(1, q2 * 1.6), s: .9 + .1 * e2 + .03 * Math.sin(Math.PI * q2) }; }); });
+      var q2 = P(t, t0, t0 + .34), e2 = E.inOut3(q2); return { tx: mixv(b.x, f.x, e2), ty: mixv(b.l, f.l, e2) * LH - 16 * Math.sin(Math.PI * q2), s: 1 - .04 * Math.sin(Math.PI * q2) }; }); });   /* critic #4: a word that changes line stays whole and steps on a short arc (no fade, no blank row) */
     hys.forEach(function(h){ var t0 = FT[h.l] + .3; A.hyT.push(t0); PK.fx(h.el, function(t){ var q = P(t, t0, t0 + .3); return { o: E.out3(Math.min(1, q * 1.6)), ty: -6 * (1 - E.out3(q)), s: 1 + .3 * Math.sin(Math.PI * q) }; }); });
     A.hyT.sort(function(a, b){ return a - b; }); var lastFix = FT[FT.length - 1] + .6;
     // ===== THE WIRE AND ITS PULSES =====
@@ -2504,7 +2514,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ===== THE ROOT: the slot waits; the coral ? on 'language'; the dictionaries shake; EN flies into the slot as lang="en" =====
     PK.fx($('qm'), function(t){ var a = A.lang - .1, q = E.out3(P(t, a, a + .3)), out = P(t, A.land - .5, A.land - .3); return { o: q * (1 - out), s: .7 + .3 * q + .06 * Math.sin(2 * Math.PI * (t - a) / 1.1) * (q > .99 ? 1 : 0), ty: -6 * (1 - q) }; });
     PK.fx(slot, function(t){ var lit = P(t, A.c2 + .75, A.c2 + 1.0) * (1 - P(t, A.land - .2, A.land)); var g = .35 + .3 * Math.sin(2 * Math.PI * t / 1.2); slot.style.boxShadow = 'inset 0 0 0 2px rgba(' + (lit > .01 ? '214,110,80,' + (.3 + .5 * lit * g).toFixed(3) : '13,26,46,.22') + ')'; return null; });
-    bks.forEach(function(b, i){ PK.fx(b, function(t){ var q = P(t, A.lang + .05 + i * .07, A.lang + .55 + i * .07); var sh = q > 0 && q < 1 ? 5 * Math.sin(q * Math.PI * 5) * (1 - q) : 0; var dim = i ? E.inOut3(P(t, A.land, A.land + .4)) : 0; return { rot: sh, o: 1 - .45 * dim, ty: 4 * dim }; }); });
+    bks.forEach(function(b, i){ PK.fx(b, function(t){ var q = P(t, A.lang + .05 + i * .07, A.lang + .55 + i * .07); var sh = q > 0 && q < 1 ? 5 * Math.sin(q * Math.PI * 5) * (1 - q) : 0; var dim = i ? E.inOut3(P(t, A.land, A.land + .5)) : 0; return { rot: sh, o: 1 - .45 * dim, ty: 4 * dim, tx: -64 * dim }; }); });   /* FR and DE close the gap EN left (critic #4) */
     PK.fx(bks[0], function(t){ var t0 = A.land - .38; if (t < t0 - .25) return null; var up = E.out3(P(t, t0 - .25, t0)); return { ty: -14 * up, o: t >= t0 ? 0 : 1 }; });
     // hook: on from frame 0; it rises away as the camera starts to climb
     PK.fx(hook, function(t){ var g = P(t, A.c1 - .15, A.c1 + .2); g = g * g; return g > 0 ? { ty: -16 * g, o: 1 - g } : null; });
@@ -2513,7 +2523,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var n5 = cw.length - 7; W5 = cw.slice(n5); cw = cw.slice(0, n5); A.e4 = cw.length ? cw[cw.length - 1].e + .1 : 0;
     PL.type($('endcap'), 'caption', { size: 62 }); A.endA = W5.length ? Math.min(W5[0].s - .05, Math.max(A.e4 - .1, W5[0].s - 1.4)) : DUR - 3;
     var key = function(word, n, fb){ var i = idx(word, n); return { i: i, at: cw[i] ? cw[i].s : fb }; };
-    PL.captions(st, cw, { y: .80, keys: [Object.assign(key('splits', 1, A.try2), { color: ALERT }), key('lang', 1, A.land), key('split', 1, A.split)] });
+    PL.captions(st, cw, { y: .79, keys: [Object.assign(key('splits', 1, A.try2), { color: ALERT }), key('lang', 1, A.land), key('split', 1, A.split)] });
 
     // ===== THE BEATS (scripts/kit/beats.js; the direction card's "Kit PB:" line is this list) =====
     PB.plan([
@@ -2525,14 +2535,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     ], { dur: DUR, endCard: 2.5, draw: true });
 
     // ===== THE CAST (two to three things alive in every hold, one leading) =====
-    PB.relay([{ kind: 'nudge', el: chip, deg: 8 }, { kind: 'pop', el: $('chn'), amp: .14 }], { from: A.try1 + .3, until: A.c2 - .2, overlap: .3, loop: true });   // the counter refuses: still 0
+    PB.relay([{ kind: 'nudge', el: chip, deg: 3 }, { kind: 'pop', el: chip, amp: .06 }], { from: A.try1 + .3, until: A.c2 - .2, overlap: .3, loop: true });   // the counter refuses: still 0
     PB.act('scan', A.c1 + .75, { el: $('r3'), color: 'rgba(255,255,255,.75)', d: .7 });                                            // hyphens: auto, said and lit
     PB.act('glow', A.c1 + 1.6, { el: $('r3'), color: 'rgba(244,150,116,.55)', d: .9 });
     PB.relay([{ kind: 'scan', el: bks[0], color: 'rgba(244,150,116,.5)', d: .6 }, { kind: 'scan', el: bks[1], color: 'rgba(244,150,116,.5)', d: .6 }, { kind: 'scan', el: bks[2], color: 'rgba(244,150,116,.5)', d: .6 }], { from: A.c2 + .9, until: A.lang + .9, overlap: .35, loop: true });
     PB.act('scan', A.c2 + 1.2, { el: $('o2'), color: 'rgba(255,255,255,.6)', d: .7 });
     PB.act('glow', A.land + .1, { el: root, color: 'rgba(140,240,203,.6)', d: .9 }); PB.act('pop', A.land + .15, { el: tok, amp: .1 });
     PB.relay([{ kind: 'glow', el: tok, color: 'rgba(140,240,203,.85)', d: .7 }, { kind: 'scan', el: $('o2'), color: 'rgba(95,214,173,.5)', d: .7 }], { from: A.land + .5, until: A.d0 - .1, overlap: .3, loop: true });
-    A.hyT.forEach(function(t0){ PB.act('pop', t0 + .02, { el: $('chn'), amp: .16 }); });
+    A.hyT.forEach(function(t0){ PB.act('pop', t0 + .02, { el: chip, amp: .08 }); });
     PB.act('glow', lastFix + .2, { el: $('page'), color: 'rgba(140,240,203,.45)', d: .9 });
     // end: the mint bar reads the even lines on a loop, the chip pops at each pass
     A.loopN = function(t){ return t >= A.e0 + .6 ? hys.length : 0; };
@@ -2540,8 +2550,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.idle(rule, { from: A.c1 + 1, to: A.c2 }); PL.idle(root, { from: A.c2 + 1, to: A.p0 });
     PK.fx(phone, function(t){ return { ty: 2 * Math.sin(2 * Math.PI * t / 3.1), tx: 1 * Math.sin(2 * Math.PI * t / 3.9 + 1) }; });
     // ===== THE CAMERA (one continuous journey; the storyboard's frame table) =====
-    PK.camera($('world'), { viewport: st, focal: [270, 262], x: X0, y: CAM.page });
-    PK.cameraTo({ x: X0, y: CAM.page - 10 }, { z: 1.05, at: 0, d: A.c1 - .1, id: 'drift-in', fast: true });                       // frame 1: already drifting in toward the worst rows
+    PK.camera($('world'), { viewport: st, focal: [270, 262], x: X0, y: CAM.open });   // frame 0 sits 30 px lower than the end view (no captions yet, so the phone and its gap readout fill the lower third)
+    PK.cameraTo({ x: X0, y: CAM.open - 10 }, { z: 1.05, at: 0, d: A.c1 - .1, id: 'drift-in', fast: true });                       // frame 1: already drifting in toward the worst rows
     PK.cameraTo({ x: X0, y: CAM.rule }, { z: 1, at: A.c1, d: .9, id: 'climb-rule' });                                    // follow the coral fault up the wire
     PK.cameraTo({ x: X0, y: CAM.rule - 6 }, { z: 1.025, at: A.c1 + 1.0, d: A.c2 - A.c1 - 1.1, id: 'rule-drift', fast: true });
     PK.cameraTo({ x: X0, y: CAM.root }, { z: 1, at: A.c2, d: .9, id: 'climb-root' });                                    // on up to the root
@@ -2567,6 +2577,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) - .1, W5[0].s - 1.4));
     for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 0 ? MINT : INK) : '#8d97a8'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); text(t); endcap(t); PK.apply(t);
+    if (A.d0 != null) { var w0 = A.d0 + .2, w1 = A.d0 + 1.15, k = t > w0 - .2 && t < w1 + .2 ? 1 - Math.min(P(t, w0 - .12, w0), 1 - P(t, w1, w1 + .12)) : 1;   /* critic #4: the caption steps aside while the phone dives through its band */
+      [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ if (k < 1) { p.style.opacity = k.toFixed(3); p.__dv = 1; } else if (p.__dv) { p.style.opacity = ''; p.__dv = 0; } }); }
     if (A.endA != null && t >= A.endA) [].forEach.call(document.querySelectorAll('[data-pl=cap]'), function(p){ p.style.opacity = '0'; }); }
   window.DUR = DUR; window.PL_END_CARD = 2.5; window.seek = seek; window.render = seek; window.DURATION = DUR;
   window.setVoice = function(v){ if (v && v.words && v.words.length) { build(v.words); } };
