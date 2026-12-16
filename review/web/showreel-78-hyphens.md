@@ -4,7 +4,7 @@ The reel card (studio-handover skill):
 IDEA: hyphens: auto does nothing unless the page says its language: browsers only hyphenate when the lang attribute is present. A narrow justified product blurb shows giant gaps; one attribute, <html lang="en">, and the same blurb reflows: long words split with a hyphen and the gaps close. Hero: a navy-night blurb card whose 7 lines are read by a bar, gaps flaring coral and a gap meter growing; it becomes its code card, lang="en" travels into the html tag; the code becomes the same blurb, which reflows line by line into 6 even lines with two mint hyphens; the save card keeps the hyphens dropping in.
 CLIENT'S WORDS: "With each passing reel we should have some kind of improvement"; "more than one elements in play"; "elements come alive from zero second ... drawn part by part" (13 Dec); 14 Dec: the client is not a designer, visual richness and the premise are the studio's calls; 19:12 IST 13 Dec: 5 web reels a week, about $15 a build, stop at the draft for Good.
 IMPROVEMENTS OVER 76: a new kind of motion for the channel (text reflow: 16 word pieces with two layouts, each line reflowing as the bar reaches it); a data actor (the gap meter) that measures the problem and then the fix; built lean on 75's structure with the newest kit (draw-in, kit sound, colour story).
-STEP: draft #1 (run 49674223144) FAILED PACE (real voice faster: pause 1.40 s, overall 2.70 w/s); critic round 1 NOT READY 33/50 (2 must-fix). Script trimmed to 43 words, both must-fixes and polish 6-11 applied; local PREFLIGHT-ALL PASS; draft #2 next.
+STEP: draft #1 (run 49674223144) FAILED PACE (real voice faster: pause 1.40 s, overall 2.70 w/s); critic round 1 NOT READY 33/50 (2 must-fix). Script trimmed to 43 words, both must-fixes and polish 6-11 applied; draft #2 (run 49677360234) failed PACE on one pause; lines 2-5 moved 0.25 s earlier; draft #3 next.
 NEXT: Draft PASS -> in the app -> critic -> grade and cost in the app -> client Good -> render -> post Thu 17 Dec 14:00 IST.
 TRIED AND REJECTED: a 24 px blurb in a 240 px column (the measured words overflowed and overlapped); a 5-line fixed text with three splits (needed a 280 px column, broken gaps then too small to read as a problem); counter card under the page at y 654 (sat under the caption pill).
 
@@ -23,7 +23,7 @@ TIMING (Voice check run 49669689118, speed 1.0, on the longer first wording of l
 4 | 13 (first wording) | 4.08 | 3.19
 5 | 7 | 2.14 | 3.27
 SCRIPT: TIMED 16 Dec, re-cut after draft #1: the real voice read 3.3-4.3 w/s (sentences 0.0 s 3.85, 3.1 s 3.79, 7.1 s 3.33, 12.4 s 4.07, 16.5 s 4.32) so 49 words could not stay under 2.7 w/s overall with pauses under 1.2 s; now 43 words (every word already heard in voice check 49669689118 and draft #1), planned pauses 1.1 / 1.1 / 1.1 / 1.5 (payoff), ~2.65 w/s; protected: splits, lang, split
-voice.at 0.2 / 3.12 / 6.62 / 11.32 / 14.92, dur 19.2 s.
+voice.at 0.2 / 2.87 / 6.37 / 11.07 / 14.67, dur 19.0 s (draft #2 run 49677360234 failed PACE: pauses 1.30 / 1.14 / 1.14 / 1.46, two over 1.2 s; lines 2-5 moved 0.25 s earlier, so 1.05 / 1.14 / 1.14 / 1.46 payoff, 2.63 w/s).
 
 ## CLIENT
 CURRENT DRAFT: none in the app yet (draft #1 run 49674223144 failed PACE; draft #2 next)
@@ -52,7 +52,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 13. After the render: pending (render only after the client's Good)
 14. Cuts: PASS: AUTO FLOW: cuts 0; every change is a become, travel or into
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
-16. Continuity: PASS: AUTO FLOW: continuity 72% (median step 0.6, 4 declared transitions); one world, one camera, sets turn into each other
+16. Continuity: PASS: AUTO FLOW: continuity 77% (median step 0.7, 4 declared transitions); one world, one camera, sets turn into each other
 17. Strobes: PASS: AUTO FLOW: strobes 0; no flashes; glows rise and fall over 0.8-0.9 s
 18. Element sound (web): PASS: AUTO ELEMENT SOUND: 144 of 146 animated elements have a cue (99%): ok; kit sound on every beat and act, hand ticks per reflowed line, sparks per hyphen
 
@@ -62,4 +62,4 @@ FIX LIST: 1 MUST end hold: the save card's justified line showed the very gaps t
 LOCKED: 3 of 4 hold (several in play in every hold missed the end hold; fixed by must-fix 1)
 GRADE: St 6, L 7, M 6, So 7, Cl 7 = 33/50 (critic, draft #1 scene)
 CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both applied for draft #2.
-PREFLIGHT-ALL: PASS 97dac745 (showreel-78-hyphens, 54 s)
+PREFLIGHT-ALL: PASS 841b73c9 (showreel-78-hyphens, 62 s)

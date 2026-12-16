@@ -2405,7 +2405,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
 
   var $ = function(id){ return document.getElementById(id); }, P = KM.P, E = KM.ease, cl = KM.cl, mixv = function(a, b, k){ return a + (b - a) * k; };
-  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, yet no word splits. It needs a language: add a lang attribute to your html tag. Now long words split, and the gaps close. Save this for your next blog layout.", DUR = 19.2, HOOK_N = 7;
+  var TEXT = "Why does your text leave giant gaps? You set hyphens to auto, yet no word splits. It needs a language: add a lang attribute to your html tag. Now long words split, and the gaps close. Save this for your next blog layout.", DUR = 19.0, HOOK_N = 7;
   var ALERT = '#ff8a5c', MINT = '#5fd6ad', INK = '#eef3fb', SUB = '#9fb0c8', DARK = '#0d1a2e', TEAL = '#08694f', CORAL = '#e07a56';
   var W5 = [], st = $('st'), V, A = {}, T, words = null;
   // ===== THE BLURB: one set of word pieces, two layouts (pure functions of t) =====
@@ -2443,7 +2443,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
     A.lift = (S[1] || 3.2) - .22; A.tog = (S[1] || 3.2) + .1; A.nos = at('splits', 1, A.tog + 2.6);
     A.bec2 = (S[2] || 7.3) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('lang', 1, A.bec2 + 2.2) + .1);
-    A.bec3 = (S[3] || 12.6) + .05; A.tog2 = A.bec3 + .55; A.split = Math.max(A.bec3 + .6, at('split', 1, A.bec3 + .8) - .15); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[4] || 14.9) - .6;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
+    A.bec3 = (S[3] || 12.6) + .05; A.tog2 = A.bec3 + .55; A.split = Math.max(A.bec3 + .6, at('split', 1, A.bec3 + .8) - .15); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[4] || 14.9) - .5;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
     window.COVER = 1.4;
     T = PL.use('web', { ground: '#0a0f1a', accent: MINT, text: INK });
     var hero = $('hero'), page = $('page'), tog = $('tog'), code = $('code'), tok = $('tok'), page2 = $('page2'), tog2 = $('tog2'), badge = $('badge'), hook = $('hook');
