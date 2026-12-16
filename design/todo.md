@@ -149,3 +149,8 @@ Sources: design/webin20sec.md "Automation roadmap", design/channel3.md, the Resu
 - Tooling, later (4 Dec): the Draft's N14 sound reading jumps about 90 ms between near-identical builds (same scene, cue shift only: +27, -49, -65 ms), so it measures its own jitter; the draft-to-final offset is unreliable too. Output QA on the real MP4 is the truth. Look at lab-lines N14 (median over speech syllables and hits) when tooling time exists.
 
 - 12 Dec 2026 (builder web 68-enterkey): kit bug in scripts/kit/look.js line 187: `PL.travel` ignores a `{ x, y }` `from` because `else if (src && src.x != null) { ... }` sits at the end of a `//` comment on the same line, so it never runs and the part reports "no source on screen". Workaround in 68-enterkey: `from` an invisible element. Fix needs the kit and its inlined copies (kit-inline.mjs); not a tooling job today (owner chat).
+
+- 2026-12-16 (dated, Ref 44 study, review/refs/ref-44/motion-read.md), MISSING kit pieces for the next kit session (ask the client first if over ~$5):
+  #1 PA.react option `tilt`: a rotate kick (~4 deg) that settles in 0.5 s on a spring, for a part that just became solid (RS-44-1).
+  #2 PB.plan kind `undeal`: parts leave in REVERSE reading order, 2 f apart, each sinking ~12 px and fading in 6 f (RS-44-2; Ref 44 5.17-5.40 s).
+  #3 PB.plan kind `bend` (or a PK.morph path mode): a straight pill bends at a point into a tick (or any 2-segment shape) over 0.6-0.7 s ease-in-out, its inner parts ride the arms and are swallowed at the joint; then PK.drawOn fills from the joint outward (RS-44-3).

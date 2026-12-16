@@ -4049,3 +4049,6 @@ Client asked for real code at the fix moment and globe lines kept inside the glo
 ## 16 Dec 2026 ~17:40 IST: tech LAYERS format (rules-tech L4) + cable reel board v3.1
 - design/rules-tech.md: new L4 "Layers format" (client 16 Dec 17:09 IST "let's try"): everyday moment 1-2 s, one continuous dive object -> part -> layer -> signal, explanation in true structure with one travelling protagonist, fix in the same layer.
 - review/tech/showreel-tech-usb-cable.storyboard.md: board v3 (layers; follow IMG_4127 through port -> cross-section -> lane), critic projected 37 REVISE, v3.1 applies the 6 changes -> 40 projected. Warm key ruled for this reel (supersedes the cool-key locked line). Build waits for the client's money go.
+
+## 16 Dec 2026 ~18:55 IST: daily reference study, Ref 44
+- Ref 44 (owner upload 16 Dec, verification-code card UI reel) studied: refs-study probe/sheets/lab beside 76-snapstop, then 4 seqs at 30 fps. review/refs/ref-44/motion-read.md + 5 small JPEGs; RS-44-1..6 in design/references.md "Daily reference study"; 3 MISSING kit pieces (tilt react, undeal, bend) dated in design/todo.md. No kit code changed. Marked studied in the app.
