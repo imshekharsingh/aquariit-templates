@@ -71,4 +71,4 @@ CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both appli
 
 ## FROM-SCRATCH REBUILD (16 Dec ~12:00-14:30 IST, client 11:58 IST: build today's from scratch, design first)
 New scene from the storyboard (review/web/showreel-78-hyphens.storyboard.md, critic projected 38 as written, 42-43 with its 6 changes, all taken in). One tall world (phone / CSS rule / html tag joined by a wire), one camera: climbs after the coral fault, EN dictionary lands as lang="en", mint pulse dives back carrying the counter chip, the paragraph reflows on the same phone as frame 0. Same timed script (52 words, speed 1). Local: calm PASS, stills SAFE/OVERLAP/FLOW ok, preflight-all PASS c884bd46. Gate alignment in this change: OQA CALM leaves out declared camera journey moves (qa.calm_moves, each <=1.4 s, at most 4; 16 Dec rule 3).
-PREFLIGHT-ALL: PASS a483e31f (showreel-78-hyphens, 52 s)
+PREFLIGHT-ALL: PASS 223087f5 (showreel-78-hyphens, 50 s)
