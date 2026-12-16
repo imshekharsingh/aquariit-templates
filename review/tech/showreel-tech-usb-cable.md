@@ -15,14 +15,15 @@ DO NOT SAY: that non-Pro iPhones get faster with a better cable (they are USB 2)
 SCOUT: DONE 16 Dec
 
 ## SCRIPT
-SCRIPT: You plug in your iPhone to copy videos, and the bar crawls. / The cable from the box looks fine, but it's only USB 2. / Your iPhone Pro's port is about twenty times faster. / Use a cable marked ten gigabits, and it's done in minutes. / Same look, different speed, so check the cable first.
+SCRIPT: You're copying videos from your iPhone, and the bar crawls. / The cable from the box looks fine, but it only does USB 2. / Your iPhone Pro's port is about twenty times faster. / A cable marked ten gigabits finishes in minutes. / Same look, different speed: check the cable.
+RECUT after draft run 49721731181 (FAIL PACE: voice speed under 1.0 and 2.70 w/s; ENDING 0.38 s): 53 -> 47 words, speed 1.0, gap 1.1, dur 19.4 s (preflight caps 20 s).
 TIMING (Voice check run 49721020820, speed 0.9, every word heard): line | words | alone s | w/s
 1 | 12 | 4.18 | 2.87
 2 | 12 | 4.10 | 2.93 (heard "USB too": the voice says two)
 3 | 9 | 3.56 | 2.53
 4 | 11 | 3.64 | 3.02
 5 | 9 | 3.50 | 2.57
-SCRIPT: TIMED 16 Dec 2026 52 words, 19.3 s, 2.7 w/s overall (draft reads ~1.25x the sample: lines ~2.7-3.3 s at speeds .9 / .9 / .86 / .9 / .92, pauses ~1.0 s), voice.at 0.2 / 4.55 / 8.85 / 12.85 / 16.8, dur 20 s.
+SCRIPT: TIMED 16 Dec 2026 47 words, 17.9 s, 2.63 w/s overall (Voice check run 49721020820 at speed 0.9 and draft run 49721731181 at speed .86-.92: lines 3.0-4.0 w/s there, ~10 % faster at speed 1.0), voice.at 0.2 / 4.25 / 8.5 / 12.35 / 15.9, dur 19.4 s, ending ~1.2 s.
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -42,7 +43,7 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 4. No overlap: PASS: AUTO OVERLAP: none
 5. Motion: PASS: bar crawls then races, lane packets flow, thumbnails tick, plug swap, camera glides
 6. Subtitles: PASS: word-by-word pill with key words; two-line end pill
-7. Voice: PASS: AUTO VOICE: fits; 5 sentences, 52 words, slowed per line
+7. Voice: PASS: AUTO VOICE: fits; 5 sentences, 47 words, speed 1.0
 8. Sound: PASS: kit cues on every beat and act, score tense/lift/resolve, whoosh on the plug pull, tile ticks in the race
 9. Payoff: PASS: the copy reaches Done, then the save card for the last 2.8 s
 10. Facts: PASS: Apple Support 105099, USB-IF (read 16 Dec 2026)
@@ -60,4 +61,4 @@ CLIENT NOTES: 0 of 0 hold (no draft yet)
 FIX LIST: 1 MUST "Done" never showed before the save card (A.done = min(land+1.2, into-0.6), all tiles tick first); 2 MUST box-cable lanes unreadable at 360 px (empty lanes outlined at .35, lit lane a tinted track with the packet moving); 3 MUST lane labels and the tag to 18 css px; NICE phone reads as a tablet (camera island added).
 GRADE: St 7, L 7, M 7, So 7, Cl 7 = 35/50 (critic, preview)
 CRITIC: NOT READY (preview): must-fixes 1-3 applied for draft #1.
-PREFLIGHT-ALL: PASS 5623ab01 (showreel-tech-usb-cable, 46 s)
+PREFLIGHT-ALL: PASS 29ba8f3d (showreel-tech-usb-cable, 43 s)
