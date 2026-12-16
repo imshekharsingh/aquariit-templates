@@ -2462,8 +2462,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('pl').style.color = ALERT; $('pl2').style.color = MINT;
     // the speed row (fills the lower third with the number the story is about): the box cable's limit, then the new cable's, rolled like a counter; a live speed trace beside it
     $('sl').style.color = SUB; $('sv').style.color = ALERT; $('sv2').style.color = MINT; PL.type($('sl'), 'label', { size: 38 }); PL.type($('sv'), 'display', { size: 64 }); PL.type($('sv2'), 'display', { size: 64 });
-    PK.fx($('sv'), function(t){ var q = E.inOut3(P(t, A.land - .05, A.land + .3)); return { ty: -26 * q, o: 1 - q }; });
-    PK.fx($('sv2'), function(t){ var q = E.out3(P(t, A.land + .05, A.land + .4)); return { ty: 26 * (1 - q), o: q }; });
+    PK.fx($('sv'), function(t){ var q = E.in3 ? E.in3(P(t, A.land - .05, A.land + .15)) : P(t, A.land - .05, A.land + .15); return { ty: -26 * q, o: 1 - q }; });
+    PK.fx($('sv2'), function(t){ var q = E.out3(P(t, A.land + .15, A.land + .45)); return { ty: 26 * (1 - q), o: q }; });
     var smf = $('smf'); PK.fx(smf, function(t){ var q = E.inOut3(P(t, A.land + .05, A.land + .7)), c = q > .5 ? MINT : ALERT; if (smf.style.background !== c) smf.style.background = c; return { sx: mixv(60 / 1250 + .005 * Math.sin(t * 4), 1, q) }; });   // the share of the port's top speed the cable allows: 5 % -> 100 %
     $('bf1').style.background = ALERT; $('bf2').style.background = MINT;   // the save card's two speed bars: 480 Mb/s is 5 % of 10 Gb/s
     PK.fx($('bf1'), function(t){ return { sx: .048 }; }); PK.fx($('bf2'), function(t){ var q = E.inOut3(P(t, A.into + .7, A.into + 1.5)); return { sx: Math.max(.048, q) }; });
@@ -2501,11 +2501,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       { kind: 'become', at: A.swap, from: panel, to: lanes, inner: [$('lt'), $('lbig'), $('lunit'), $('lv1')], select: .4, word: 'cable' },          // the copy panel becomes the x-ray of the box cable
       { kind: 'become', at: A.port, from: lanes, to: lanes2, inner: [$('lt2'), $('lbig2'), $('lunit2'), $('lv2'), $('x20')], select: .4, word: 'port' },  // and the x-ray of the phone's port
       { kind: 'deal', at: A.p2in, els: [p2a], from: { x: 260, y: 0 }, word: 'cable' },                                                                  // the look-alike cable slides in from the right edge
-      { kind: 'travel', land: A.land, el: plug2, from: p2a, slot: port, reward: 'pop', d: .45, word: 'gigabits' },                                       // and travels into the port
-      { kind: 'become', at: A.race, from: lanes2, to: panel2, inner: [$('pt2'), $('ps2'), $('pl2'), $('pr2')], select: .4, word: 'done' },         // the port card becomes the copy again: racing
-      { kind: 'into', at: A.into, out: [panel2, phone, plug2, port, $('spd')], 'in': [badge], rise: .05, word: 'Same' }
+      { kind: 'travel', land: A.land, el: plug2, from: p2a, slot: port, reward: 'pop', d: .45, word: 'gigabits' }                                       // and travels into the port
     ], { dur: DUR, endCard: 2.8, draw: true });
 
+    // two sideways pushes (L3d / T3b a: moves, never fades; the kit's become and into emptied the cards for two frames here and read as FLICKER on the draft):
+    // the port card slides out right as the copy panel slides in from the left; then the whole set slides out left as the save card slides in from the right
+    var push = function(t, t0, d){ return E.inOut3(P(t, t0, t0 + d)); };
+    PK.fx(lanes2, function(t){ var q = push(t, A.race, .45); return q >= 1 ? { tx: 620, o: 0 } : q > 0 ? { tx: 620 * q } : null; });   /* parked off frame, out of the save card's way */
+    PK.fx(panel2, function(t){ var q = push(t, A.race, .45), out = push(t, A.into, .55); return { tx: -620 * (1 - q) - 760 * out }; });
+    [phone, port, $('spd')].forEach(function(e){ PK.fx(e, function(t){ var out = push(t, A.into, .55); return out > 0 ? { tx: -760 * out } : null; }); });
+    PK.fx(plug2, function(t){ var out = push(t, A.into, .55); return out > 0 ? { tx: -900 * out } : null; });
+    PK.fx(badge, function(t){ var q = push(t, A.into, .55); return { tx: 640 * (1 - q) }; });
+    KM.cue({ t: A.race - .02, k: 'whoosh', g: .07, p: 1 }); KM.cue({ t: A.into - .02, k: 'whoosh', g: .08, p: -1 });
     // the old plug pulls away DOWN out of frame as the new one comes in (T3b b: a move, never a fade)
     PK.fx(plug, function(t){ var q = E.in3 ? E.in3(P(t, A.pull, A.pull + .5)) : Math.pow(P(t, A.pull, A.pull + .5), 3); return { tx: 40 * q, ty: 520 * q, rz: 8 * q }; });
     PK.fx(p2a, function(t){ return t >= A.land - .4 ? { o: 0 } : null; });   /* plug2 sits on it from land - .45: no one-frame gap (FLICKER) */
@@ -2540,7 +2547,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.HOLDS = [[DUR - 2.8, DUR]];
     window.CALM = { dur: DUR, beats: [[0, A.swap, 'the copy crawls on the box cable'], [A.swap, A.p2in, 'the box cable is USB 2, the port is 20x faster'], [A.p2in, A.into, 'a 10 Gb/s cable goes in, the copy races'], [A.into, DUR, 'same look, different speed']],
       steps: [[0, A.swap - .05], [A.swap - .05, A.port - .1], [A.port - .1, A.p2in - .15], [A.p2in - .15, A.into - .1], [A.into - .1, DUR, 'loop']],
-      moves: [[A.swap - .2, A.swap + .5, 'the camera glides to the plug'], [A.port - .2, A.port + .5, 'the camera glides back to the port'], [A.pull, A.land + .1, 'the old plug pulls away, the new one travels in'], [A.land + .15, A.done, 'the copy races']] };
+      moves: [[A.swap - .2, A.swap + .5, 'the camera glides to the plug'], [A.port - .2, A.port + .5, 'the camera glides back to the port'], [A.pull, A.land + .1, 'the old plug pulls away, the new one travels in'], [A.land + .15, A.done, 'the copy races'], [A.race, A.race + .45, 'the port card slides out, the copy slides in'], [A.into, A.into + .55, 'the set slides out, the save card slides in']] };
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .8;
   }

@@ -61,4 +61,4 @@ CLIENT NOTES: 0 of 0 hold (no draft yet)
 FIX LIST: 1 MUST "Done" never showed before the save card (A.done = min(land+1.2, into-0.6), all tiles tick first); 2 MUST box-cable lanes unreadable at 360 px (empty lanes outlined at .35, lit lane a tinted track with the packet moving); 3 MUST lane labels and the tag to 18 css px; NICE phone reads as a tablet (camera island added).
 GRADE: St 7, L 7, M 7, So 7, Cl 7 = 35/50 (critic, preview)
 CRITIC: NOT READY (preview): must-fixes 1-3 applied for draft #1.
-PREFLIGHT-ALL: PASS 29ba8f3d (showreel-tech-usb-cable, 43 s)
+PREFLIGHT-ALL: PASS a473dc52 (showreel-tech-usb-cable, 46 s)
