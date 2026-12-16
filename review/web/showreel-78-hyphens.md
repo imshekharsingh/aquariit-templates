@@ -4,8 +4,8 @@ The reel card (studio-handover skill):
 IDEA: hyphens: auto does nothing unless the page says its language: browsers only hyphenate when the lang attribute is present. A narrow justified product blurb shows giant gaps; one attribute, <html lang="en">, and the same blurb reflows: long words split with a hyphen and the gaps close. Hero: a navy-night blurb card whose 7 lines are read by a bar, gaps flaring coral and a gap meter growing; it becomes its code card, lang="en" travels into the html tag; the code becomes the same blurb, which reflows line by line into 6 even lines with two mint hyphens; the save card keeps the hyphens dropping in.
 CLIENT'S WORDS: "With each passing reel we should have some kind of improvement"; "more than one elements in play"; "elements come alive from zero second ... drawn part by part" (13 Dec); 14 Dec: the client is not a designer, visual richness and the premise are the studio's calls; 19:12 IST 13 Dec: 5 web reels a week, about $15 a build, stop at the draft for Good.
 IMPROVEMENTS OVER 76: a new kind of motion for the channel (text reflow: 16 word pieces with two layouts, each line reflowing as the bar reaches it); a data actor (the gap meter) that measures the problem and then the fix; built lean on 75's structure with the newest kit (draw-in, kit sound, colour story).
-STEP: draft #1 (run 49674223144) FAILED PACE (real voice faster: pause 1.40 s, overall 2.70 w/s); critic round 1 NOT READY 33/50 (2 must-fix). Script trimmed to 43 words, both must-fixes and polish 6-11 applied; draft #2 (run 49677360234) failed PACE on one pause; lines 2-5 moved 0.25 s earlier; draft #3 (run 49679421248) PASSED PACE but failed HARMONY H2 by a hair (chroma p99 0.151, cap 0.15): coral softened (#ff8a5c -> #f49674 on the hook, counter and bars); draft #4 next.
-NEXT: Draft PASS -> in the app -> critic -> grade and cost in the app -> client Good -> render -> post Thu 17 Dec 14:00 IST.
+STEP: app draft #1 (run 49681142532, DRAFT PASS 776149bb) in the app with grade 35/50 (builder, after critic round 1 at 33/50 and both must-fixes); waiting for the client's Good.
+NEXT: client Good -> add "DRAFT #1 (date): Good" -> review-gate -> render on main -> item 13 + keywords -> unhide for Thu 17 Dec 14:00 IST.
 TRIED AND REJECTED: a 24 px blurb in a 240 px column (the measured words overflowed and overlapped); a 5-line fixed text with three splits (needed a 280 px column, broken gaps then too small to read as a problem); counter card under the page at y 654 (sat under the caption pill).
 
 ## SCOUT
@@ -26,7 +26,7 @@ SCRIPT: TIMED 16 Dec, re-cut after draft #1: the real voice read 3.3-4.3 w/s (se
 voice.at 0.2 / 2.87 / 6.37 / 11.07 / 14.67, dur 19.0 s (draft #2 run 49677360234 failed PACE: pauses 1.30 / 1.14 / 1.14 / 1.46, two over 1.2 s; lines 2-5 moved 0.25 s earlier, so 1.05 / 1.14 / 1.14 / 1.46 payoff, 2.63 w/s).
 
 ## CLIENT
-CURRENT DRAFT: none in the app yet (draft #1 run 49674223144 failed PACE; draft #2 next)
+CURRENT DRAFT: #1 (16 Dec 2026, run 49681142532, PASS 776149bb, in the app; earlier runs 49674223144, 49677360234, 49679421248 failed PACE / PACE / HARMONY and never reached the app)
 
 ## LOCKED
 - the channel theme: a night ground with a living world, coral only on the problem, mint only on the fix, one card set at a time turning into the next.
