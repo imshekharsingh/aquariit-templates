@@ -1,0 +1,222 @@
+{
+ "name": "showreel-79-aspect",
+ "seek": "scripts/explainer/79-aspect.html",
+ "style": "Ref 42 grammar: still camera, one hero spot. A glossy shop card (illustrated blue trail shoe) holds the fault: its photo snaps in late and shoves Add to cart under your thumb; slow replay with a ruler and a ghost; the empty slot opens into the img tag, the window turns into CSS, 4 / 3 rides down into the card, the card reloads with the box reserved, the photo lands, nothing moves and the tap lands.",
+ "dur": 24.5,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.6,
+ "palette": "black",
+ "voice": {
+  "text": "You go to tap Add to cart, and the whole page jumps. A photo loaded late, and it shoved your button down. The browser never knew how tall that photo was. So tell it up front: aspect ratio, four by three. Now the space is saved before it loads, and nothing moves. Send this to whoever built your shop.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1,
+  "at": [
+   0.2,
+   4,
+   7.85,
+   11.6,
+   15.9,
+   20.2
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    60,
+    150,
+    480,
+    700
+   ],
+   "subject": [
+    80,
+    180,
+    460,
+    690
+   ],
+   "from": 0.3,
+   "to": 2.9
+  },
+  "mute": {
+   "before": {
+    "say": "jumps"
+   },
+   "after": {
+    "say": "moves"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#140e0a",
+    "#110c08",
+    "#0a0705"
+   ],
+   "lead": "#5fd6ad",
+   "support": [
+    "#e7c79a",
+    "#d6ae7c",
+    "#7682c6",
+    "#56619c",
+    "#5a74b4",
+    "#8aa0d0",
+    "#7fb6ea",
+    "#d9a7b4",
+    "#f2b48a",
+    "#b97f8c",
+    "#8e5a6a",
+    "#f0c879",
+    "#f2c886",
+    "#d49650",
+    "#f0a8bc",
+    "#9cc6f0",
+    "#a86b45",
+    "#2a1d13"
+   ],
+   "alert": "#f08a6e",
+   "ink": [
+    "#f6ece0",
+    "#2a1a10"
+   ]
+  },
+  "subject": [
+   80,
+   180,
+   460,
+   690
+  ],
+  "calm_moves": [
+   [
+    0.25,
+    1.5
+   ],
+   [
+    3.3,
+    3.95
+   ],
+   [
+    7.3,
+    8.1
+   ],
+   [
+    13.7,
+    14.9
+   ]
+  ]
+ },
+ "caption": "Page jumps right as you tap? A late-loading image shoved your button. One CSS line keeps it still. 📸\n\nThe browser doesn't know how tall a photo is until it arrives, so it gives it no space. When the photo finally loads, everything under it gets pushed down, and your tap lands on the wrong thing.\n\nThe fix: tell the browser the image's shape up front.\n\n.product img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\n\nNow the box is reserved before the photo loads, and nothing moves.\n\nMDN: aspect-ratio sets the preferred width-to-height ratio of an element's box. Baseline, widely available since September 2021.\n\nSend this to whoever built your shop.",
+ "keywords": [
+  "css aspect-ratio",
+  "layout shift images",
+  "page jumps when images load",
+  "cumulative layout shift fix",
+  "image placeholder css",
+  "reserve space for images",
+  "prevent layout shift"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#webdesign",
+  "#ux"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/Web/CSS/aspect-ratio",
+   "note": "MDN aspect-ratio (read 16 Dec 2026): \"The aspect-ratio CSS property allows you to define the desired width-to-height ratio of an element's box.\" For a replaced element like <img>, a given ratio is used until the content loads. Baseline widely available since September 2021."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "calm": {
+  "dur": 24.5,
+  "beats": [
+   [
+    0,
+    7.3,
+    "the late photo shoves the button under the thumb; slow replay with a ruler"
+   ],
+   [
+    7.3,
+    14.94,
+    "the img tag has no height; aspect-ratio 4 / 3 rides into the card"
+   ],
+   [
+    14.94,
+    24.5,
+    "the box is reserved, the photo lands, nothing moves, the tap lands"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.35
+   ],
+   [
+    3.35,
+    7.3
+   ],
+   [
+    7.3,
+    11.1
+   ],
+   [
+    11.1,
+    14.94
+   ],
+   [
+    14.94,
+    19.85
+   ],
+   [
+    19.85,
+    24.5,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    1.0,
+    1.4,
+    "the photo opens as a zoom sheet"
+   ],
+   [
+    3.35,
+    3.9,
+    "the card rewinds"
+   ],
+   [
+    7.3,
+    7.9,
+    "the slot opens into the code window"
+   ],
+   [
+    13.9,
+    14.9,
+    "4 / 3 rides into the card"
+   ],
+   [
+    14.94,
+    15.36,
+    "the card reloads with the box reserved"
+   ],
+   [
+    19.85,
+    20.45,
+    "the card steps up for the take-away"
+   ]
+  ]
+ },
+ "max_len": 25
+}
