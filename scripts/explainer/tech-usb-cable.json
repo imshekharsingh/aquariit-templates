@@ -1,0 +1,125 @@
+{
+ "name": "showreel-tech-usb-cable",
+ "seek": "scripts/explainer/tech-usb-cable.html",
+ "style": "Ref 29 L2 look, lane 2 (same look, different thing): one graphite set with a cool blue key, an iPhone lying on its side (our own drawing) copying 214 videos to a Mac over the cable from the box; frame 0 is mid-fault (the bar crawls, 18 min left). One camera journey: it glides to the plug and the panel becomes an x-ray of the box cable (1 of 5 lanes lit, 480 Mb/s, USB 2); it glides back to the port (5 lanes, 10 Gb/s, 20x); a look-alike cable tagged 10 Gb/s slides in, the old plug pulls away down, the new one travels into the port and the copy races to Done; the set makes room for the save card: two plugs, same look, different speed. Motion style glide, kit sound score tense / lift / resolve.",
+ "dur": 20,
+ "max_len": 20,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.0,
+ "palette": "black",
+ "voice": {
+  "text": "You plug in your iPhone to copy videos, and the bar crawls. The cable from the box looks fine, but it's only USB 2. Your iPhone Pro's port is about twenty times faster. Use a cable marked ten gigabits, and it's done in minutes. Same look, different speed, so check the cable first.",
+  "voice": "af_heart",
+  "speed": 0.92,
+  "speeds": [
+   0.9,
+   0.9,
+   0.86,
+   0.9,
+   0.92
+  ],
+  "gap": 0.9,
+  "at": [
+   0.2,
+   4.5,
+   8.8,
+   12.3,
+   16.3
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    30,
+    230,
+    510,
+    640
+   ],
+   "subject": [
+    30,
+    230,
+    510,
+    640
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "crawls"
+   },
+   "after": {
+    "say": "first"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#090b0e",
+    "#151a20",
+    "#1c222a"
+   ],
+   "product": [
+    "#4a5059",
+    "#2a2e34"
+   ],
+   "lead": "#5ec79a",
+   "support": [
+    "#6fa8ff",
+    "#9aa6b6",
+    "#3d5a80",
+    "#cfe2fb"
+   ],
+   "alert": "#f0a65a",
+   "ink": [
+    "#eef1f6",
+    "#9aa6b6"
+   ]
+  },
+  "subject": [
+   40,
+   470,
+   400,
+   648
+  ]
+ },
+ "caption": "iPhone copying videos slowly over USB-C? 🐢 Check the cable, not the phone.\n\nThe USB-C cable that comes in the box charges fine, but it only moves data at USB 2 speed (480 Mb/s).\n\niPhone 15 Pro and every later Pro model have a USB 3 port that can move data at up to 10 Gb/s, about 20 times faster, but only with a USB 3 cable that supports 10 Gb/s.\n\nThe two cables look the same. Look for 10Gbps (or higher) on the cable or its box before a big copy.\n\nSource: Apple Support, \"Charge and connect with the USB-C connector on your iPhone\" (support.apple.com/105099); USB-IF: USB 2.0 Hi-Speed is 480 Mb/s.\n\nSave this for your next big video copy.",
+ "keywords": [
+  "iphone transfer slow usb c",
+  "iphone 15 pro usb 3 cable",
+  "iphone 17 pro transfer speed",
+  "usb c cable 10gbps",
+  "iphone copy videos to mac slow",
+  "usb 2 vs usb 3 cable",
+  "iphone usb c data transfer"
+ ],
+ "hashtags": [
+  "#iphone",
+  "#usbc",
+  "#techtips",
+  "#iphonetips",
+  "#apple"
+ ],
+ "sources": [
+  {
+   "url": "https://support.apple.com/105099",
+   "note": "Apple Support (read 16 Dec 2026): iPhone 15 Pro, 16 Pro, 17 Pro (and later Pro models) support USB 3.2 Gen 2 speeds up to 10Gbit/s with an optional USB 3 cable; footnote: \"The USB-C cable that comes with your iPhone supports charging and USB 2 speeds.\" For USB 3 speeds use a compliant USB 3 cable that supports 10Gbit/s."
+  },
+  {
+   "url": "https://www.usb.org/usb-20",
+   "note": "USB-IF: USB 2.0 Hi-Speed signalling rate 480 Mb/s. 10 Gb/s / 480 Mb/s = 20.8, said as 'about twenty times'."
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ }
+}
