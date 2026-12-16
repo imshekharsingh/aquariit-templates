@@ -33,7 +33,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0d17}
 .band .para{left:0;right:0}
 #bandsA,#bandsB{position:absolute;left:26px;right:26px;top:166px}
 #gaps,#hyc{position:absolute;left:0;top:0;pointer-events:none}
-#sheen{position:absolute;inset:0;border-radius:30px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.10) 100%)}
+#sheen{position:absolute;inset:0;border-radius:30px;pointer-events:none;background-repeat:no-repeat!important;background-size:300% 100%!important;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.10) 100%)}
 #badge{right:24px;top:24px;height:38px;padding:0 14px;border-radius:19px;background:linear-gradient(180deg,#1a4a40,#103229);color:#7ff0cf;font-family:'DM Mono',monospace;font-size:22px;line-height:38px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(180,255,230,.35),0 8px 18px rgba(0,0,0,.35);transform-origin:100% 50%}
 #readout{right:24px;top:104px;height:40px;padding:0 14px;border-radius:20px;background:#141b2b;color:#c4d0e2;font-weight:700;font-size:21px;line-height:40px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(150,178,226,.25),0 10px 22px rgba(0,0,0,.4)}
 #readout b{color:#f49674;font-weight:800}#readout i{font-style:normal;color:#7ff0cf;font-weight:800}
@@ -62,8 +62,14 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0d17}
 /* scene 3-4: globe, language tiles, dictionary, the html tag */
 #globe{z-index:12;left:195px;top:425px;width:150px;height:150px;border-radius:75px;overflow:hidden;transform-origin:50% 50%}
 #gsv{position:absolute;left:0;top:0}
-#tagt{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:30px;color:#c9d6ee;white-space:nowrap}
-#slot{display:inline-block;width:170px;height:52px;margin:0 8px;border-radius:12px;position:relative}
+#tagt{position:absolute;left:0;top:0;width:440px;height:250px}
+#tbar{left:0;top:0;width:440px;height:44px;border-bottom:1px solid rgba(160,185,230,.12);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
+#tbar i{position:absolute;top:16px;width:12px;height:12px;border-radius:6px}
+#tbt{left:0;right:0;top:11px;text-align:center;font-size:19px;font-weight:700;color:#8e9cb8}
+.hl{left:26px;font-family:'DM Mono',monospace;font-size:24px;color:#c9d6ee;white-space:pre}
+.hl em{font-style:normal}.dim{color:#6f7c98}
+#h1{top:60px}#h2{top:102px;line-height:44px;height:44px}#h3{top:150px}#h4{top:188px}
+#slot{display:inline-block;vertical-align:middle;width:150px;height:40px;margin:0 6px 0 10px;border-radius:10px;position:relative;top:-2px}
 #qm{z-index:14;left:0;top:0;width:60px;height:60px;border-radius:30px;background:linear-gradient(180deg,#ffb093,#d97a5c);color:#2a130c;font-weight:800;font-size:34px;text-align:center;line-height:60px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 12px 24px rgba(0,0,0,.4)}
 #book{z-index:13;left:0;top:0;width:84px;height:104px;perspective:400px}
 #bpg{position:absolute;inset:0;border-radius:6px 12px 12px 6px;background:linear-gradient(180deg,#d9cba6,#c4b287);box-shadow:0 14px 26px rgba(0,0,0,.45)}
@@ -73,7 +79,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0d17}
 #lock{position:absolute;left:30px;top:66px;width:26px;height:22px;border-radius:5px;background:#2a1538}
 #lock:before{content:'';position:absolute;left:5px;top:-12px;width:16px;height:14px;border:3px solid #2a1538;border-bottom:0;border-radius:9px 9px 0 0}
 #blight{z-index:11;left:0;top:0;width:260px;height:260px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,226,150,.5),rgba(127,240,207,.2) 55%,rgba(127,240,207,0))}
-#tok{z-index:16;left:0;top:0;width:170px;height:52px;border-radius:12px;background:linear-gradient(180deg,#1a4a40,#103229);color:#7ff0cf;font-family:'DM Mono',monospace;font-size:26px;line-height:52px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(180,255,230,.35)}
+#tok{z-index:16;left:0;top:0;width:150px;height:40px;border-radius:10px;background:linear-gradient(180deg,#1a4a40,#103229);color:#7ff0cf;font-family:'DM Mono',monospace;font-size:22px;line-height:40px;text-align:center;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(180,255,230,.35)}
 /* tiles */
 .tile{position:absolute;width:66px;height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.22),0 14px 28px rgba(0,0,0,.45)}
 .tile::after{content:"";position:absolute;left:6px;right:6px;top:4px;height:46%;border-radius:16px 16px 60% 60%;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0))}
@@ -132,8 +138,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0d17}
     <div id="l1" class="a cl"><em class="sel">p</em> {</div><div id="l2" class="a cl">  <em class="pr">text-align</em>: <em class="va">justify</em>;</div><div id="l3" class="a cl">  <span><em class="pr">hyphens</em>: <em class="va">auto</em>;</span></div><div id="l4" class="a cl">}</div></div>
   <div id="globe" class="a"><svg id="gsv" width="150" height="150" viewBox="0 0 150 150"><defs>
 <radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9cc8ff"/><stop offset=".5" stop-color="#4f80c8"/><stop offset="1" stop-color="#23468f"/></radialGradient></defs>
-<circle cx="75" cy="75" r="75" fill="url(#gb)"/><g id="mer" fill="none" stroke="#d8e8ff" stroke-opacity=".45" stroke-width="3"><ellipse cx="75" cy="75" rx="30" ry="72"/><ellipse cx="75" cy="75" rx="58" ry="72"/><path d="M5 52 H145 M3 75 H147 M5 98 H145"/></g>
-<ellipse cx="52" cy="38" rx="30" ry="16" fill="#fff" opacity=".35"/></svg><div id="tagt">&lt;html<span id="slot"></span>&gt;</div></div>
+<clipPath id="gclip"><circle cx="75" cy="75" r="72"/></clipPath><circle cx="75" cy="75" r="75" fill="url(#gb)"/><g clip-path="url(#gclip)" fill="none" stroke="#d8e8ff" stroke-opacity=".45" stroke-width="3"><ellipse id="me1" cx="75" cy="75" rx="30" ry="72"/><ellipse id="me2" cx="75" cy="75" rx="58" ry="72"/><path d="M5 52 H145 M3 75 H147 M5 98 H145"/></g>
+<ellipse cx="52" cy="38" rx="30" ry="16" fill="#fff" opacity=".35"/></svg><div id="tagt"><div id="tbar" class="a"><i style="left:18px;background:#eb4e57"></i><i style="left:38px;background:#e8bb46"></i><i style="left:58px;background:#5ddb91"></i><div id="tbt" class="a">index.html</div></div><div id="h1" class="a hl dim">&lt;!doctype html&gt;</div><div id="h2" class="a hl">&lt;<em class="sel">html</em><span id="slot"></span>&gt;</div><div id="h3" class="a hl dim">  &lt;head&gt;…&lt;/head&gt;</div><div id="h4" class="a hl dim">  &lt;body&gt;…</div></div></div>
   <div id="blight" class="a"></div>
   <div id="book" class="a"><div id="bpg"><b style="top:22px"></b><b style="top:36px"></b><b style="top:50px"></b><b style="top:64px"></b><b style="top:78px"></b></div><div id="bcv"><span>EN</span><div id="lock"></div></div></div>
   <div id="qm" class="a">?</div>
@@ -141,7 +147,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0d17}
   <div id="chip" class="a">27 spaces</div>
   <div id="word" class="a"><s id="wa">extra</s><span id="hy">-</span><s id="wb">ordinarily</s></div>
   <div id="cnt" class="a">Words split<b>0</b></div>
-  <div id="plane" class="a tile" style="background:linear-gradient(160deg,#7cc4ff,#3f7fe0)"><svg viewBox="0 0 24 24"><path d="M3 11.5L21 4l-6.5 17-3-7.2z" fill="#fff"/><path d="M11.5 13.8L21 4" stroke="#3f7fe0" stroke-width="1.6"/></svg></div>
+  <div id="plane" class="a tile" style="width:78px;height:78px;border-radius:24px;background:linear-gradient(160deg,#7cc4ff,#3f7fe0)"><svg viewBox="0 0 24 24"><path d="M3 11.5L21 4l-6.5 17-3-7.2z" fill="#fff"/><path d="M11.5 13.8L21 4" stroke="#3f7fe0" stroke-width="1.6"/></svg></div>
   <div id="take" class="a"><div id="tk1" class="a">&lt;html lang="en"&gt;</div><div id="tkl" class="a"></div><div id="tk2" class="a">p { hyphens: auto; }</div></div>
   </div>
   <div id="bks" data-ui style="position:absolute;left:0;top:0;width:540px;height:960px;z-index:9;pointer-events:none"></div>
@@ -2476,7 +2482,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     a.innerHTML = PW.map(function(w, i){ return '<span id="w' + i + '">' + w.join('') + '</span>'; }).join(' ');
     b.innerHTML = PW.map(function(w, i){ return w.map(function(p, j){ return '<span data-w="' + i + '" data-j="' + j + '">' + p + '</span>'; }).join('&shy;'); }).join(' '); }
   // the four glossy tiles round the hero: x, y, colours, glyph, blurred (far), and in scene 3 the language they turn into
-  var TL = [[22, 300, '#79c4ee,#4682cc', '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z" fill="#fff"/>', 0, 'EN', [46, 458]],
+  var TL = [[22, 300, '#79c4ee,#4682cc', '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z" fill="#fff"/>', 0, 'EN', [40, 300]],
     [452, 404, '#a993e0,#6a58b4', '<path d="M20 4C10 4 5 10 5 19M5 19c6 0 12-3 13-11M9 15l5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>', 1, 'FR', [428, 458]],
     [22, 560, '#7fe6c6,#2aa585', '<path d="M3 19l6-10 4 6 3-4 5 8z" fill="#fff"/>', 1, '', null],
     [452, 620, '#f4d27a,#d29c48', '<path d="M5 19L11 5h2l6 14M7.6 13.5h8.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>', 0, 'DE', [237, 648]]];
@@ -2531,7 +2537,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     PL.captions(st, cw, { y: .79, keys: [key('gaps', 1, 2.3, ALERT), key('splits', 1, A.cnt, ALERT), key('language', 1, A.wob, ALERT), key('lang', 1, A.land), key('split', 1, A.split), key('send', 1, A.send)] });
     // ---- sound: one cue per on-screen event (HyperFrames recipe), each placed on its beat ----
     A.bug = [.4, 1.2]; KM.bugs(A.bug, { g: .3 });
-    var C = function(t, k, g, p){ KM.cue({ t: t, k: k, g: g, p: p || 0 }); };
+    var C = function(t, k, g, p){ KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
     C(A.chip, 'pop', .1, 2); C(A.chipIn, 'swish', .06, 1); C(A.ico + .05, 'pop', .1, 3); C(A.win + .05, 'swell', .08, 0); C(A.type + .1, 'shimmer', .07, 2);
     C(A.lift, 'swish', .07, 2); C(A.tryS + .35, 'thud', .1, -3); C(A.cnt, 'click', .08, -1); C(A.fold, 'rewind', .07, 0); C(A.globe + .05, 'pop', .1, 1);
     C(A.qm, 'blip', .08, -2); [0, 1, 2].forEach(function(i){ C(A.lang0 + i * .25, 'tick', .07, 3 + i); }); C(A.book, 'swish', .06, -1); C(A.book + .25, 'click', .06, 4);
@@ -2572,7 +2578,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     c.style.height = (166 + NB * LH * 0 + Math.max(t < A.flip0 ? A.nA : mix(A.nA, A.nB, P(t, A.flip0, A.FT[NB - 1] + .3)), 1) * LH + 24).toFixed(1) + 'px';
     c.style.transform = 'scale(' + s.toFixed(4) + ') perspective(900px) rotateX(' + (3 * Math.sin(t * .9)).toFixed(2) + 'deg) rotateY(' + (-6 + 4 * Math.sin(t * .6)).toFixed(2) + 'deg)';
     c.style.filter = sb > .001 ? 'brightness(' + mix(1, .84, sb).toFixed(3) + ') saturate(' + mix(1, .65, sb).toFixed(3) + ') blur(' + (1.6 * sb).toFixed(2) + 'px)' : '';
-    $('sheen').style.backgroundPosition = (t * 20) + 'px 0'; $('sunc').setAttribute('r', (60 + 5 * Math.sin(t * 2)).toFixed(1));
+    $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0'; $('sunc').setAttribute('r', (60 + 5 * Math.sin(t * 2)).toFixed(1));
     var cb = c.getBoundingClientRect(); $('floor').style.top = (cb.bottom - 16).toFixed(1) + 'px'; $('floor').style.left = (cb.left + cb.width / 2 - 200).toFixed(1) + 'px';
     $('floor').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',.3),rgba(' + gl + ',0))';
     // the paragraph: A until the flip, then row bands (A row folds shut, B row opens in the same band)
@@ -2585,7 +2591,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the badge (lang="en") lives on the card's photo from the moment the tag lands there; the readout pops off the paragraph on "close up" and docks on the photo
     var kb2 = P(t, A.fwd + .55, A.fwd + .75); $('badge').style.opacity = appear(kb2).toFixed(3); $('badge').style.transform = 'scale(' + (mix(.6, 1, back(kb2)) + .22 * pop(t, A.s4 - .05)).toFixed(3) + ')';
     var kr = P(t, A.close, A.close + .35), kd = io(P(t, A.close + 1.1, A.close + 1.6)); $('readout').style.opacity = appear(kr).toFixed(3);
-    $('readout').style.transform = 'translate(' + mix(-70, 0, kd).toFixed(1) + 'px,' + mix(-30, 0, kd).toFixed(1) + 'px) scale(' + (mix(.5, 1.18, back(kr)) - .18 * kd).toFixed(3) + ')';
+    $('readout').style.transformOrigin = '100% 50%'; $('readout').style.transform = 'scale(' + (mix(.5, 1.12, back(kr)) - .12 * kd).toFixed(3) + ')';
     // the backpack: breaks out of the photo, bobs, zip pull swings, light sweeps; hops on the gap chip and on "close up", shakes "no" on the failed split
     var ks = cb.width / c.offsetWidth, bg = $('bag'); bg.style.transformOrigin = '0 0';
     bg.style.transform = 'translate(' + (cb.left + 18 * ks).toFixed(1) + 'px,' + (cb.top + (-22 - 2 * Math.sin(t * 2.4)) * ks).toFixed(1) + 'px) scale(' + ks.toFixed(3) + ') rotate(' + (-4 + 2 * Math.sin(t * 1.3) + hopR(t)).toFixed(2) + 'deg) translateY(' + hopY(t).toFixed(1) + 'px)';
@@ -2619,27 +2625,30 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var wd = $('word'), kl = P(t, A.lift, A.lift + .4), src = w4.getBoundingClientRect(), el = back(kl), wdx = 56, wdy = 564;
     var wq = P(t, A.fold - .1, A.fold + .15);   // word and counter slip back into the window as it folds
     wd.style.opacity = (appear(kl) * (1 - wq)).toFixed(3); wd.style.transform = 'translate(' + mix(src.left - 18, wdx, el).toFixed(1) + 'px,' + mix(src.top - 12, wdy, el).toFixed(1) + 'px) scale(' + (mix(.62, 1, out(kl)) * (1 - .5 * wq)).toFixed(3) + ')';
+    wd.style.visibility = (appear(kl) * (1 - wq)) > .001 ? 'visible' : 'hidden';
     var tr = P(t, A.tryS, A.tryS + .55), part = Math.sin(Math.PI * Math.min(1, tr * 1.5)), fail = tr > .62 ? Math.sin((tr - .62) * 42) * (1 - tr) * 8 : 0;
     $('wa').style.transform = 'translateX(' + (-10 * part).toFixed(1) + 'px)'; $('wb').style.transform = 'translateX(' + (10 * part + fail).toFixed(1) + 'px)';
     $('hy').style.opacity = (part > .5 ? (part - .5) * 2 : 0).toFixed(3); $('hy').style.transform = 'translateX(-5px) translateY(' + (-6 * part).toFixed(1) + 'px)';
     wd.style.boxShadow = tr > .55 && tr < 1 ? '0 0 0 3px rgba(244,150,116,.7),0 12px 28px rgba(0,0,0,.4)' : 'inset 0 2px 0 #fff,0 14px 30px rgba(0,0,0,.45)';
     var kc = P(t, A.cnt, A.cnt + .3), ec = back(kc), cn = $('cnt'); cn.style.opacity = (appear(kc) * (1 - wq)).toFixed(3);
+    cn.style.visibility = (appear(kc) * (1 - wq)) > .001 ? 'visible' : 'hidden';
     cn.style.transform = 'translate(' + mix(470, 302, ec).toFixed(1) + 'px,' + wdy + 'px) rotate(' + (t > A.cnt + .3 ? 3 * Math.sin((t - A.cnt - .3) * 14) * Math.exp(-(t - A.cnt - .3) * 4) : 0).toFixed(2) + 'deg)';
     cn.style.boxShadow = 'inset 0 0 0 1px rgba(244,150,116,.35),0 0 0 ' + (10 * P(t, A.cnt + .3, A.cnt + .8)).toFixed(1) + 'px rgba(244,150,116,' + (.35 * (1 - P(t, A.cnt + .3, A.cnt + .8))).toFixed(3) + ')';
     // 5. the globe (out of the flipping icon) with a coral ?, the tiles turn into EN / FR / DE round it, the dictionary stays shut; it wobbles on "language"
     var gb = $('globe'), kg = P(t, A.globe + .15, A.globe + .45), km = P(t, A.morph, A.morph + .42), mq = io(km), wob = P(t, A.wob, A.wob + .6);
     var kt = P(t, A.badge, A.badge + .55), tq = io(kt);   // the tag shrinks onto the card's photo as the badge
-    var gw = mix(150, 400, mq), gh = mix(150, 84, mq), gscale = (t < A.morph ? mix(.2, 1, Math.max(back(kg), 0)) : 1), wobR = wob > 0 && wob < 1 ? 7 * Math.sin(wob * Math.PI * 4) * (1 - wob) : 0;
+    var gw = mix(150, 440, mq), gh = mix(150, 250, mq), gscale = (t < A.morph ? mix(.2, 1, Math.max(back(kg), 0)) : 1), wobR = wob > 0 && wob < 1 ? 7 * Math.sin(wob * Math.PI * 4) * (1 - wob) : 0;
     var bdg = $('badge').getBoundingClientRect(), gcx = 270, gcy = 500;
-    if (t >= A.badge){ gcx = mix(270, bdg.left + bdg.width / 2, tq); gcy = mix(500, bdg.top + bdg.height / 2, tq); gscale = mix(1, Math.max(.2, bdg.width / 400), tq); }
-    gb.style.width = gw.toFixed(1) + 'px'; gb.style.height = gh.toFixed(1) + 'px'; gb.style.left = (gcx - gw / 2).toFixed(1) + 'px'; gb.style.top = (gcy - gh / 2).toFixed(1) + 'px'; gb.style.borderRadius = (gh / 2).toFixed(1) + 'px';
+    if (t >= A.badge){ gcx = mix(270, bdg.left + bdg.width / 2, tq); gcy = mix(500, bdg.top + bdg.height / 2, tq); gscale = mix(1, Math.max(.15, bdg.width / 440), tq); }
+    gb.style.width = gw.toFixed(1) + 'px'; gb.style.height = gh.toFixed(1) + 'px'; gb.style.left = (gcx - gw / 2).toFixed(1) + 'px'; gb.style.top = (gcy - gh / 2).toFixed(1) + 'px'; gb.style.borderRadius = mix(75, 26, mq).toFixed(1) + 'px';
     gb.style.opacity = (appear(kg) * (1 - P(t, A.badge + .45, A.badge + .55))).toFixed(3);
     gb.style.transform = 'scale(' + (gscale * (1 + .04 * Math.sin(Math.PI * Math.min(1, km * 2)))).toFixed(3) + ') rotate(' + wobR.toFixed(2) + 'deg)';
     gb.style.background = mq > 0 ? 'linear-gradient(180deg,#1f2a44,#151d31)' : 'none'; gb.style.boxShadow = mq > 0 ? 'inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(160,185,230,.16),0 22px 46px rgba(0,0,0,.5)' : '0 24px 50px rgba(20,40,120,.45)';
-    $('gsv').style.opacity = (1 - P(t, A.morph, A.morph + .2)).toFixed(3); $('gsv').style.transform = 'scale(' + mix(1, 2.4, mq).toFixed(3) + ',' + mix(1, .6, mq).toFixed(3) + ')'; $('gsv').style.transformOrigin = '0 0';
-    $('mer').setAttribute('transform', 'translate(' + (((t * 18) % 30) - 15).toFixed(1) + ',0)');
-    $('tagt').style.opacity = P(t, A.morph + .25, A.morph + .42).toFixed(3);
-    var lot = P(t, A.arc, A.arc + .35) * (1 - P(t, A.land - .1, A.land)); $('slot').style.boxShadow = 'inset 0 0 0 2px rgba(244,150,116,' + (.25 + .55 * lot * (.6 + .4 * Math.sin(t * 9))).toFixed(3) + ')';
+    $('gsv').style.opacity = (1 - P(t, A.morph, A.morph + .16)).toFixed(3); $('gsv').style.left = ((gw - 150) / 2).toFixed(1) + 'px'; $('gsv').style.top = ((gh - 150) / 2).toFixed(1) + 'px';
+    var sph = t * 1.6; $('me1').setAttribute('rx', (58 * Math.abs(Math.sin(sph))).toFixed(1)); $('me2').setAttribute('rx', (58 * Math.abs(Math.cos(sph))).toFixed(1));
+    $('tagt').style.opacity = P(t, A.morph + .22, A.morph + .42).toFixed(3); $('tagt').style.transform = 'scale(' + (gw / 440).toFixed(3) + ',' + (gh / 250).toFixed(3) + ')'; $('tagt').style.transformOrigin = '0 0';
+    ['h1', 'h2', 'h3', 'h4'].forEach(function(id, i){ var a0 = A.morph + .3 + i * .07, qq = out(P(t, a0, a0 + .22)); $(id).style.opacity = qq.toFixed(3); $(id).style.transform = 'translateX(' + (12 * (1 - qq)).toFixed(1) + 'px)'; });
+    var lot = P(t, A.arc, A.arc + .35) * (1 - P(t, A.land - .1, A.land)); $('slot').style.boxShadow = 'inset 0 0 0 2px rgba(244,150,116,' + ((.25 + .55 * lot * (.6 + .4 * Math.sin(t * 9))) * (1 - P(t, A.land - .12, A.land - .02))).toFixed(3) + ')';
     $('slot').style.background = 'rgba(244,150,116,' + (.08 * lot).toFixed(3) + ')';
     var qm = $('qm'), kq = P(t, A.qm, A.qm + .3), qb = pop(t, A.wob + .4); qm.style.opacity = (appear(kq) * (1 - P(t, A.morph, A.morph + .2))).toFixed(3);
     qm.style.transform = 'translate(' + (424 + 6 * Math.sin(t * 1.4)).toFixed(1) + 'px,' + (352 - 6 * qb + 4 * Math.sin(t * 2)).toFixed(1) + 'px) scale(' + (mix(.3, 1, back(kq)) * (1 + .15 * qb)).toFixed(3) + ')';
@@ -2648,7 +2657,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     bk.style.transform = 'translate(' + mix(mix(560, 426, out(kbk)), 270, bin).toFixed(1) + 'px,' + mix(568, 500, bin).toFixed(1) + 'px) rotate(' + (mix(12, -4, out(kbk)) + (t > A.wob && t < A.wob + .6 ? 4 * Math.sin((t - A.wob) * 30) * (1 - (t - A.wob) / .6) : 0)).toFixed(2) + 'deg) scale(' + mix(1, .3, bin).toFixed(3) + ')';
     $('lock').style.transform = 'translateY(' + (-30 * out(unl)).toFixed(1) + 'px) rotate(' + (-30 * unl).toFixed(1) + 'deg)'; $('lock').style.opacity = (1 - unl).toFixed(3);
     $('lock').style.boxShadow = t > A.book + .3 && t < A.book + .6 ? '0 0 0 3px rgba(255,255,255,.5)' : 'none';
-    $('bcv').style.transform = 'rotateY(' + (-160 * io(opn)).toFixed(1) + 'deg)';
+    $('bcv').style.transform = 'rotateY(' + (-160 * io(opn)).toFixed(1) + 'deg)'; $('bcv').style.opacity = io(opn) > .55 ? 0 : 1;
     var bl = $('blight'); bl.style.opacity = (Math.min(1, out(opn) * 1.3) * (1 - bin) * (.85 + .15 * Math.sin(t * 5))).toFixed(3); bl.style.width = bl.style.height = (260 + 60 * out(opn)).toFixed(0) + 'px'; bl.style.transform = 'translate(' + (426 + 42 - 130).toFixed(1) + 'px,' + (568 + 52 - 130).toFixed(1) + 'px)';
     // the token: EN rides the dashed arc into the slot and lands as lang="en"; it rides down with the tag onto the card
     var tk = $('tok'), sr = $('slot').getBoundingClientRect(), kr2 = P(t, A.ride, A.land), en = TL[0][6];
@@ -2656,24 +2665,25 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.arcP = [ax0, ay0, axc, ayc, ax1, ay1];
     var rq = io(kr2), bx = (1 - rq) * (1 - rq) * ax0 + 2 * (1 - rq) * rq * axc + rq * rq * ax1, by = (1 - rq) * (1 - rq) * ay0 + 2 * (1 - rq) * rq * ayc + rq * rq * ay1;
     var ride = t >= A.ride; tk.style.opacity = (ride ? appear(P(t, A.ride, A.ride + .2)) * (1 - P(t, A.badge + .45, A.badge + .55)) : 0).toFixed(3);
-    tk.style.transform = 'translate(' + (bx - 85).toFixed(1) + 'px,' + (by - 26).toFixed(1) + 'px) scale(' + (t < A.land ? mix(.45, 1, rq) : (1 + .12 * pop(t, A.land) + .08 * pop(t, A.land + .55) + .06 * pop(t, A.land + 1.0)) * (t >= A.badge ? gscale : 1)).toFixed(3) + ')';
+    tk.style.transform = 'translate(' + (bx - 75).toFixed(1) + 'px,' + (by - 20).toFixed(1) + 'px) scale(' + (t < A.land ? mix(.45, 1, rq) : (1 + .12 * pop(t, A.land) + .08 * pop(t, A.land + .55) + .06 * pop(t, A.land + 1.0)) * (t >= A.badge ? gscale : 1)).toFixed(3) + ')';
     tk.style.boxShadow = 'inset 0 1px 0 rgba(180,255,230,.35),0 0 0 ' + (12 * P(t, A.land, A.land + .5)).toFixed(1) + 'px rgba(127,240,207,' + (.5 * (1 - P(t, A.land, A.land + .5))).toFixed(3) + ')';
     // tiles: orbit the hero, jolt on the fault beats, three fly in as language tiles (EN rides away as the token; FR/DE dim and go home), pop in turn before the fix
     [].forEach.call($('bks').children, function(d, i){ var b = TL[i], ph = t * .35 + i * 1.7, dx = b[0] + 33 - 270, dy = b[1] + 33 - 480, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
       var j = jolt(t, A.chip) + jolt(t, A.tryS + .3) * .8 + jolt(t, A.unlock) * .5, pp = pop(t, [2.0, 1.45, 4.0, 3.0][i]) + pop(t, A.badge - .45 + i * .12);
       var ox = ux * j * 16 + 6 * Math.sin(ph) - uy * 8 * Math.sin(t * .5 + i), oy = uy * j * 16 - 7 * Math.cos(ph * 1.3) + ux * 8 * Math.sin(t * .5 + i), o = 1, sc2 = 1 + .22 * pp, lg = d.querySelector('.lg');
       if (b[6]){ var kin = back(P(t, A.lang0 + (i === 3 ? 2 : i) * .25, A.lang0 + (i === 3 ? 2 : i) * .25 + .4)), home = io(P(t, A.land + .25, A.land + .7)), ang = t * .4 + i;
-        var ox2 = b[6][0] - b[0] + 5 * Math.cos(ang), oy2 = b[6][1] - b[1] + 5 * Math.sin(ang); var st2 = t < A.land + .25 ? kin : 1 - home;
+        var ox2 = b[6][0] - b[0] + 5 * Math.cos(ang), oy2 = b[6][1] - b[1] + 5 * Math.sin(ang); var homeA = i === 0 ? home : io(P(t, A.morph, A.morph + .4)); var st2 = (i === 0 ? t < A.land + .25 : t < A.morph) ? kin : 1 - homeA;
         ox = mix(ox, ox2, st2); oy = mix(oy, oy2, st2); var lo = cl(st2 * 1.6 - .3, 0, 1), sv = d.querySelector('svg'); if (lg){ lg.style.opacity = lo.toFixed(3); lg.style.visibility = lo <= .01 ? 'hidden' : 'visible'; } sv.style.opacity = (1 - lo).toFixed(3); sv.style.visibility = lo >= .99 ? 'hidden' : 'visible';
         d.style.filter = st2 > .3 ? 'none' : ''; if (i === 0 && t >= A.ride) o = 1 - P(t, A.ride, A.ride + .12);   // EN becomes the riding token
         if (i === 0 && t > A.land + .3) o = P(t, A.land + .7, A.land + 1.0);
         if (i !== 0 && t > A.land && t < A.land + .7) o = mix(1, .55, Math.sin(Math.PI * P(t, A.land, A.land + .7)));
         if (t > A.wob && t < A.wob + .6) ox += 5 * Math.sin((t - A.wob) * 40) * (1 - (t - A.wob) / .6); }
+      if (i >= 2) oy += (i === 3 ? 122 : -96) * io(P(t, A.take - .25, A.take + .25));   // A tile drops below the take-away card, never over it
       if (t >= A.send) { var hq = pop(t, A.send + .1 + i * .08); sc2 += .15 * hq; }
       d.style.opacity = o.toFixed(3); d.style.transform = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px) rotate(' + (8 * Math.sin(ph * .8) + j * 10 * (i % 2 ? 1 : -1)).toFixed(1) + 'deg) scale(' + sc2.toFixed(3) + ')'; });
     [].forEach.call($('gts').children, function(d, i){ var ph = t * .5 + i * 2.1, j2 = jolt(t, A.chip) + jolt(t, A.close) * .8; d.style.transform = 'translate(' + (8 * Math.sin(ph)).toFixed(1) + 'px,' + (-6 * Math.cos(ph * 1.2) - 10 * j2).toFixed(1) + 'px) rotate(' + (10 * Math.sin(ph * .7)).toFixed(1) + 'deg)'; });
     // 6. the paper plane peels off the card and loops out toward the viewer; the take-away card rises; its line draws under lang
-    var pl = $('plane'), kp = P(t, A.send - .1, A.send + .8), pq = out(kp), px0 = cb.right - 70, py0 = cb.top + 14;
+    var pl = $('plane'), kp = P(t, A.send - .1, A.send + 1.2), pq = out(kp), px0 = cb.right - 70, py0 = cb.top + 14;
     var pxx = mix(px0, -160, pq) + 80 * Math.sin(Math.PI * pq), pyy = mix(py0, -140, pq) - 40 * Math.sin(Math.PI * pq);
     pl.style.opacity = (kp > 0 && kp < 1 ? 1 : 0).toFixed(3); pl.style.zIndex = kp < .15 ? 4 : 24;
     pl.style.transform = 'translate(' + pxx.toFixed(1) + 'px,' + pyy.toFixed(1) + 'px) scale(' + mix(.6, 1.8, io(kp)).toFixed(3) + ') rotate(' + (20 - 60 * pq).toFixed(1) + 'deg)';
@@ -2702,7 +2712,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     for (var i = 0; i < 22; i++){ var life = 1.4, ph = ((t + rnd(i) * life) % life) / life, gx = cr.left + 30 + rnd(i + 9) * (cr.width - 60), gy = cr.top + 80 + rnd(i + 19) * (cr.height - 110);
       var a = (1 - ph) * Math.min(1, ph * 5) * fade; x.fillStyle = (mint ? 'rgba(127,240,207,' : 'rgba(255,160,120,') + (.7 * a).toFixed(3) + ')'; x.beginPath(); x.arc(gx + 6 * Math.sin(ph * 6 + i), gy - ph * 60, 1.6 + 1.4 * rnd(i + 3), 0, 7); x.fill(); }
     var wg = A.wg || { x: 270, y: 420 };
-    burst(x, t, A.chip, wg.x, wg.y, '255,150,110', 10, 70); burst(x, t, A.ico + .1, 270, 500, '127,178,255', 10, 60); burst(x, t, A.tryS + .3, 160, 590, '244,150,116', 12, 80);
+    burst(x, t, A.chip, wg.x, wg.y, '255,150,110', 10, 70); burst(x, t, A.ico + .1, 270, 500, '127,178,255', 10, 60); 
     burst(x, t, A.globe + .2, 270, 500, '127,178,255', 12, 110); burst(x, t, A.land, A.arcP ? A.arcP[4] : 330, A.arcP ? A.arcP[5] : 380, '127,240,207', 14, 90);
     burst(x, t, A.fwd + .62, cr.right - 80, cr.top + 40, '127,240,207', 10, 60); burst(x, t, A.close, cr.left + cr.width / 2, cr.top + cr.height * .6, '127,240,207', 14, 120); burst(x, t, A.take + .3, 270, 600, '127,240,207', 12, 120);
     // the dashed arc draws first, then EN rides it

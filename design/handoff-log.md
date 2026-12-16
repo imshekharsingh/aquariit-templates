@@ -4038,3 +4038,6 @@ App: the Good / Not yet buttons now show only when the owner chat graded a draft
 
 ## 16 Dec 2026 ~16:25 IST: tech life layer rule + cable motion tests v1-v3
 - design/rules-tech.md: new L3 "Life layer on the tech look" (client 16 Dec: tech lacks the web reels' life; colour must complement the finish). Tests (not in the repo, project files): /mnt/project-files/cable-hf-test/ test-v1/v2/v3.html + MP4s; v3 = graphite look + life layer. Cable reel (showreel-tech-usb-cable) still HELD; full build only on the client's go.
+
+## 16 Dec 2026, 78-hyphens snippet round (client on draft #6)
+Client asked for real code at the fix moment and globe lines kept inside the globe. Globe now opens into an index.html window (doctype, html + lang slot, head, body); EN lands as lang="en" inside the tag; meridians clipped; end card cleared of the hidden word chip and the A tile; draft #7 close-up faults fixed (sheen seam, doubled slot outline, readout, rays, book, plane). Preflight-all PASS 1801def4. Branch claude/78-ref42-snippet.
