@@ -65,4 +65,4 @@ FIX LIST: 1 MUST end hold: the save card's justified line showed the very gaps t
 LOCKED: 3 of 4 hold (several in play in every hold missed the end hold; fixed by must-fix 1)
 GRADE: St 6, L 7, M 6, So 7, Cl 7 = 33/50 (critic, draft #1 scene)
 CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both applied for draft #2.
-PREFLIGHT-ALL: FAIL REVIEW - line 4 "Light and mood: <choice> | Why: <reason>" is missing
+PREFLIGHT-ALL: PASS c3b43f0c (showreel-78-hyphens, 43 s)
