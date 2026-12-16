@@ -42,7 +42,7 @@ const dur = kind === 'kit' ? null : kind === 'pil' ? +(cfg.dur || 20) : +cfg.dur
 // LENGTH (owner, 1 Dec 2026): 15-19 s reels reached 1,000+, 20-30 s reels stopped at about 125 on all three channels; nothing over 18 s.
 // a reel's config may carry "max_len" (owner, 2 Dec 2026: full sentences matter more than length, up to 20 s; showreel-57-inputzoom); every other reel keeps 18 s
 // owner, 5 Dec 2026: reels may run a little longer, aim 17-19 s, hard limit 19.5 s (one-week test, then reach and 3 s hold are compared)
-const maxLen = Math.min(20, +cfg.max_len || 19.5);
+const maxLen = Math.min(25, +cfg.max_len || 19.5);   // 16 Dec 2026 audit rules (client-approved research): web stories run 20-25 s at ~2.3 words/s, so a config may carry max_len up to 25
 if (dur && dur > maxLen) fail('LENGTH', dur, `the reel is ${dur} s; the limit is ${maxLen} s (aim 17-19 s): cut words, not pace`);
 
 // ---- 1 + 2: preview, then Output QA on it ----
