@@ -19,3 +19,13 @@ One row per graded draft, newest last. Cost (client, 13 Dec 13:57 IST: "the over
 | 2026-12-16 | showreel-78-hyphens | #1 (app) | 35/50 (St 7, L 7, M 7, So 7, Cl 7; builder after critic round 1 at 33/50) | 7/10 | ~$16-19 reel (kit reused; critic subagent ~$2 inside); Actions ~45 min (4 draft runs: PACE twice, HARMONY H2 0.151 once) | Web reel auto-build run (resumed after the usage limit). New motion for the channel: a text reflow (words step to their new lines) and a gap meter. Over the ~$15 target: the real voice reads 3.3-4.3 w/s, so a 49-word script could not meet 2.7 w/s overall with pauses under 1.2 s; next reel: plan 40-44 words and pauses of 1.1 s from the start |
 
 Target from 75 on: reel work under ~$15 per reel with the grade at or above the channel's last row in the same scale (the first /50 row of a channel is its new baseline) (the kit is now in place; new kit work is booked separately).
+
+## Reach after posting (daily audit run, from 16 Dec 2026)
+
+Grade vs what Instagram did with the reel. Source: the "Instagram collect" run log (AUDIT_REELS and the early/later reach lines). "24 h" is the nearest reading after 24 h (hours in brackets). Skip = share who left in the first 3 s; hold = average watch as a share of the reel. The audit's finding (16 Dec): the grade does not predict reach; skip in 3 s does.
+
+| reel | grade (last row) | posted IST | 24 h reach | 72 h reach | skip 3 s | hold | saves / shares per 1,000 |
+|---|---|---|---|---|---|---|---|
+| showreel-74-download | 20/30 | 13 Dec 16:50 | 401 (33 h) | 404 (65 h) | 62 % | 29 % | 7.4 / 2.5 |
+| showreel-75-reducemotion | 22/30 | 14 Dec 12:49 | 424 (37 h) | pending (17 Dec 12:49) | 63 % | 30 % | 9.4 / 0 |
+| showreel-76-snapstop | 37/50 | 15 Dec 14:12 | pending (16 Dec 14:12; 465 at 19 h) | pending | 50 % | 32 % | 24 / 0 |
