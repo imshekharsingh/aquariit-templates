@@ -24,7 +24,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e1a;font-famil
 .hero{left:0;top:0;transform-origin:0 0}
 .card{position:absolute;border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(170,190,240,.14),0 30px 60px rgba(0,0,0,.55)}
 .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07) 100%)}
-#board .card{left:-210px;top:-150px;width:420px;height:300px;background:linear-gradient(180deg,#3a4574,#2c355c)}
+#board .card{left:-210px;top:-150px;width:420px;height:300px;background:linear-gradient(180deg,#3a4574,#2c355c);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1px rgba(170,190,240,.16),0 0 48px rgba(120,150,255,.34),0 30px 60px rgba(0,0,0,.55)}
 .bh{position:absolute;left:24px;top:18px;font-weight:800;font-size:24px;color:#eef1f6}
 .bh i{font-style:normal;color:#8e9cb8;font-weight:600;font-size:19px;margin-left:10px}
 .nt .bh,.nt .row span.c,.nt .row span.tm,.nt .t1,.nt .t2,.nt #pst,.nt .stub b{visibility:hidden}
@@ -44,7 +44,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e1a;font-famil
 .cn{background:#1b2140;color:#c9d6ee;box-shadow:inset 0 0 0 1px rgba(160,185,230,.25),0 10px 24px rgba(0,0,0,.4)}
 .cb{background:#0f2447;color:#8fcbff;box-shadow:inset 0 0 0 1px rgba(127,178,255,.35),0 10px 24px rgba(0,0,0,.4)}
 .cc{background:#2a130c;color:#f49674;box-shadow:inset 0 0 0 1px rgba(244,150,116,.4),0 10px 24px rgba(0,0,0,.4)}
-#pass .card{left:-160px;top:-74px;width:320px;height:148px;background:linear-gradient(180deg,#a9b6e6,#8e9fda);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 26px 50px rgba(0,0,0,.5)}
+#pass .card{left:-160px;top:-74px;width:320px;height:148px;background:linear-gradient(180deg,#a9b6e6,#8e9fda);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 0 34px rgba(160,180,255,.32),0 26px 50px rgba(0,0,0,.5)}
 #pass .stub{position:absolute;left:0;top:0;width:86px;height:148px;border-radius:28px 0 0 28px;background:linear-gradient(180deg,#5560a8,#424c8e)}
 #pass .stub b{position:absolute;left:0;width:86px;top:44px;text-align:center;color:#fff;font-size:30px}
 #pass .t1{position:absolute;left:106px;top:22px;font-weight:800;font-size:24px;color:#1a1d33}
@@ -55,21 +55,24 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e1a;font-famil
 #paper{left:-130px;top:60px;width:260px;height:120px;border-radius:6px;background:linear-gradient(180deg,#e0c09c,#cba57f);box-shadow:0 18px 30px rgba(0,0,0,.4);transform-origin:50% 0;z-index:-1}
 #paper i{position:absolute;left:20px;height:8px;border-radius:4px;background:#b9b2a4}
 #cloud{width:0;height:0}
-#cloud .ic{position:absolute;left:-70px;top:-62px;width:140px;height:124px;border-radius:36px;background:linear-gradient(180deg,#7fb2ff 0%,#3f78e0 55%,#2852b8 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(10,30,90,.45),0 22px 40px rgba(20,40,120,.5)}
+#cloud .ic{position:absolute;left:-70px;top:-62px;width:140px;height:124px;border-radius:36px;background:linear-gradient(180deg,#7fb2ff 0%,#3f78e0 55%,#2852b8 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(10,30,90,.45),0 0 44px rgba(90,150,255,.42),0 22px 40px rgba(20,40,120,.5)}
 #cloud .ic::after{content:"";position:absolute;left:8px;right:8px;top:5px;height:44%;border-radius:30px 30px 60% 60%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
 #cloud svg{position:absolute;left:-44px;top:-34px;width:88px;height:64px;z-index:2}
 .ring{position:absolute;border-radius:50%;border:2px solid rgba(127,178,255,.3)}
-#rack .card{left:-170px;top:-150px;width:340px;height:300px;background:linear-gradient(180deg,#3a4574,#2c355c)}
+#rack .card{left:-170px;top:-150px;width:340px;height:300px;background:linear-gradient(180deg,#3a4574,#2c355c);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1px rgba(170,190,240,.16),0 0 48px rgba(120,150,255,.34),0 30px 60px rgba(0,0,0,.55);transition:none}
+#rack.hot .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1px rgba(244,150,116,.28),0 0 48px rgba(244,150,116,.34),0 30px 60px rgba(0,0,0,.55)}
 .bay{position:absolute;left:22px;width:296px;height:40px;border-radius:9px;background:linear-gradient(180deg,#3a4266,#2a3152);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .bay i{position:absolute;top:15px;width:10px;height:10px;border-radius:5px}
 .bay u{position:absolute;left:16px;top:12px;width:150px;height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 6px,transparent 6px 10px)}
 #drive{z-index:5}
-#drive .card{left:-128px;top:-30px;width:256px;height:60px;border-radius:12px;background:linear-gradient(180deg,#a6b6e2,#7686b8);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 20px 36px rgba(0,0,0,.5)}
+#drive .card{left:-128px;top:-30px;width:256px;height:60px;border-radius:12px;background:linear-gradient(180deg,#a6b6e2,#7686b8);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 0 30px rgba(160,180,255,.3),0 20px 36px rgba(0,0,0,.5)}
 #drive .card u{position:absolute;left:16px;top:20px;width:150px;height:20px;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(30,36,60,.45) 0 6px,transparent 6px 10px)}
 #dled{position:absolute;right:22px;top:23px;width:14px;height:14px;border-radius:7px}
 #gear{z-index:6}
 #gear .disc{position:absolute;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;box-shadow:0 18px 34px rgba(0,0,0,.5)}
 #gear svg{position:absolute;left:-62px;top:-62px;width:124px;height:124px}
+#gsvg{filter:drop-shadow(0 0 10px rgba(255,210,122,.55))}
+#gear.hot #gsvg{filter:drop-shadow(0 0 12px rgba(244,150,116,.6))}
 #crack{position:absolute;left:-62px;top:-62px;width:124px;height:124px}
 #retry{left:-44px;top:-44px;width:88px;height:88px;border-radius:44px;background:linear-gradient(180deg,#f7a27f,#d9663f);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 10px 20px rgba(0,0,0,.4);color:#fff;font-size:56px;line-height:88px;text-align:center;font-weight:800;z-index:7}
 #big{left:0;top:0;width:540px;text-align:center;z-index:20}
@@ -81,7 +84,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e1a;font-famil
 .tile svg{width:30px;height:30px;position:relative;z-index:1}
 #tiles{filter:saturate(.7)}
 #cloud .ic{filter:saturate(.6)}
-.tile .fr{position:absolute;inset:0;border-radius:19px;border:3px solid #f49674;opacity:0;z-index:3}
+.tile .fr{position:absolute;inset:0;border-radius:19px;border:3px solid #f49674;box-shadow:0 0 14px rgba(244,150,116,.45);opacity:0;z-index:3}
 .tile .ice{position:absolute;inset:0;border-radius:19px;background:linear-gradient(160deg,rgba(140,180,255,.42),rgba(110,150,230,.12));opacity:0;z-index:2}
 .tile b{position:absolute;bottom:-32px;left:50%;transform:translateX(-50%);font-size:18px;font-weight:700;color:#c9d6ee;white-space:nowrap}
 #endline{left:0;top:0;z-index:4}
@@ -2547,7 +2550,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var rot = (t < T.stut ? t * 220 : t < T.stop ? T.stut * 220 + (t - T.stut) * 60 : T.stut * 220 + (T.stop - T.stut) * 60) + (t > T.end + .6 ? 7 * Math.sin((t - T.end - .6) * 5.2) * Math.min(1, (t - T.end - .6) * 2) : 0);
     var go = Math.min(1, P(t, T.gear, T.gear + .25) * (1 - P(t, T.back, T.back + .3)) + P(t, T.end + .45, T.end + .65));
     var gy = t < T.end ? mix(520, 330, io(P(t, T.gear, T.gear + .6))) : 610 + 30 * (1 - gEnd), gs = t < T.end ? mix(.3, 1, Math.min(1.08, gIn)) * (1 + .12 * jolt(t, T.stop)) : mix(.5, 1.3, gEnd);
-    show($('gear'), go, 270 + shake, gy, gs, 0); $('gg').setAttribute('transform', 'rotate(' + rot.toFixed(1) + ')'); $('gg').setAttribute('fill', t >= T.stop ? COR : '#ffd27a');
+    show($('gear'), go, 270 + shake, gy, gs, 0); $('gg').setAttribute('transform', 'rotate(' + rot.toFixed(1) + ')'); $('gg').setAttribute('fill', t >= T.stop ? COR : '#ffd27a'); $('gear').classList.toggle('hot', t >= T.stop); $('rack').classList.toggle('hot', t >= T.stop - .05);
     $('gdisc').style.background = t >= T.stop ? 'radial-gradient(circle,rgba(244,150,116,.35),rgba(244,150,116,0) 70%)' : 'radial-gradient(circle,rgba(255,210,122,.35),rgba(255,210,122,0) 70%)';
     var ck = P(t, T.stop, T.stop + .25), cp = $('crack').querySelector('path'); $('crack').style.opacity = ck; cp.setAttribute('stroke-dasharray', '140'); cp.setAttribute('stroke-dashoffset', (140 * (1 - ck)).toFixed(1));
     SPK.forEach(function(s, k){ var q = t < T.end ? P(t, T.stop, T.stop + .55) : P(t, T.end + 1.6, T.end + 2.15), a = k * Math.PI / 4 + .3; s.style.opacity = q > 0 && q < 1 ? (1 - q).toFixed(2) : 0; s.style.transform = 'translate(' + (Math.cos(a) * 95 * o3(q)).toFixed(1) + 'px,' + (Math.sin(a) * 95 * o3(q) + 30 * q * q).toFixed(1) + 'px)'; });
