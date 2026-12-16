@@ -4,8 +4,8 @@ The reel card (studio-handover skill):
 IDEA: hyphens: auto does nothing unless the page says its language: browsers only hyphenate when the lang attribute is present. A narrow justified product blurb shows giant gaps; one attribute, <html lang="en">, and the same blurb reflows: long words split with a hyphen and the gaps close. Hero: a navy-night blurb card whose 7 lines are read by a bar, gaps flaring coral and a gap meter growing; it becomes its code card, lang="en" travels into the html tag; the code becomes the same blurb, which reflows line by line into 6 even lines with two mint hyphens; the save card keeps the hyphens dropping in.
 CLIENT'S WORDS: "With each passing reel we should have some kind of improvement"; "more than one elements in play"; "elements come alive from zero second ... drawn part by part" (13 Dec); 14 Dec: the client is not a designer, visual richness and the premise are the studio's calls; 19:12 IST 13 Dec: 5 web reels a week, about $15 a build, stop at the draft for Good.
 IMPROVEMENTS OVER 76: a new kind of motion for the channel (text reflow: 16 word pieces with two layouts, each line reflowing as the bar reaches it); a data actor (the gap meter) that measures the problem and then the fix; built lean on 75's structure with the newest kit (draw-in, kit sound, colour story).
-STEP: app draft #1 (run 49681142532, DRAFT PASS 776149bb) in the app with grade 35/50 (builder, after critic round 1 at 33/50 and both must-fixes); waiting for the client's Good.
-NEXT: client Good -> add "DRAFT #1 (date): Good" -> review-gate -> render on main -> item 13 + keywords -> unhide for Thu 17 Dec 14:00 IST.
+STEP: app draft #8 (run 49802101116, DRAFT PASS 13ad19a8; Ref 42 rebuild + the client's html snippet + the critic's must-fix joins); critic 35/50 NOT READY on the scene before the last joins; client chose to post tonight 20:30 IST with an OWNER OVERRIDE (16 Dec ~17:57 IST).
+NEXT: render 1 on main -> item 13 + RENDER -> unhide (postOn 16 Dec, postAt 20:30) -> client taps Post now.
 TRIED AND REJECTED: a 24 px blurb in a 240 px column (the measured words overflowed and overlapped); a 5-line fixed text with three splits (needed a 280 px column, broken gaps then too small to read as a problem); counter card under the page at y 654 (sat under the caption pill).
 
 ## SCOUT
@@ -32,13 +32,17 @@ SCRIPT: TIMED 16 Dec, re-cut after draft #1: the real voice read 3.3-4.3 w/s (se
 voice.at 0.2 / 2.87 / 6.37 / 11.07 / 14.67, dur 19.0 s (draft #2 run 49677360234 failed PACE: pauses 1.30 / 1.14 / 1.14 / 1.46, two over 1.2 s; lines 2-5 moved 0.25 s earlier, so 1.05 / 1.14 / 1.14 / 1.46 payoff, 2.63 w/s).
 
 ## CLIENT
-CURRENT DRAFT: #3 (16 Dec 2026, story rebuild, run 49728517864 PASS d7606b43, in the app, grade 35/50 posted (r2 grade run 49730081411); shown under the 40 bar at the client's request). Earlier: #1 (16 Dec 2026, run 49681142532, PASS 776149bb, in the app; earlier runs 49674223144, 49677360234, 49679421248 failed PACE / PACE / HARMONY and never reached the app)
+CURRENT DRAFT: #8 (16 Dec 2026, Ref 42 rebuild, run 49802101116 PASS 13ad19a8, in the app). Earlier drafts #4-#7 of the same day: camera-journey build (#5, 38/50, "a slideshow"), Ref 42 rebuild #6 (critic 33/50), snippet round #7 (run 49786040516 PASS 1801def4, critic 35/50).
+- DRAFT #6 (16 Dec 2026): Not yet: when we suggest the fix, show the code there (an html snippet with the tags, EN landing as lang="en" in the html tag line), fitting the current video; keep the globe's crossed lines inside the globe.
+- OWNER CHAT CALL 16 Dec 2026: the client watched draft #7 and wrote in the reel thread "Make it ready, work on any fixes for final render if feasible", then chose "Tonight 20:30 IST" and "Yes, post it at 20:30" with an owner override at about 36/50; draft #8 = #7 plus the critic's must-fix joins.
+OWNER OVERRIDE: post render 1 (16 Dec 2026)
 
 ## LOCKED
 - the channel theme: a night ground with a living world, coral only on the problem, mint only on the fix, one card set at a time turning into the next.
 - several story elements in play at once in every hold (client 13 Dec 13:41).
 - elements come alive from 0 s and are drawn part by part (client 13 Dec 21:34 IST).
 - text measured as drawn stays 36 px+ at 1080; one outline per card (client 14 Dec).
+- CLIENT D6: the fix moment shows real code: an index.html snippet (doctype, html with lang, head, body), EN lands as lang="en" inside the html tag; globe lines stay inside the globe.
 
 PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read of the local stills; the critic's read follows on the draft)
 
@@ -71,4 +75,11 @@ CRITIC: NOT READY (draft #1): must-fix 1 end hold, must-fix 2 reflow; both appli
 
 ## FROM-SCRATCH REBUILD (16 Dec ~12:00-14:30 IST, client 11:58 IST: build today's from scratch, design first)
 New scene from the storyboard (review/web/showreel-78-hyphens.storyboard.md, critic projected 38 as written, 42-43 with its 6 changes, all taken in). One tall world (phone / CSS rule / html tag joined by a wire), one camera: climbs after the coral fault, EN dictionary lands as lang="en", mint pulse dives back carrying the counter chip, the paragraph reflows on the same phone as frame 0. Same timed script (52 words, speed 1). Local: calm PASS, stills SAFE/OVERLAP/FLOW ok, preflight-all PASS c884bd46. Gate alignment in this change: OQA CALM leaves out declared camera journey moves (qa.calm_moves, each <=1.4 s, at most 4; 16 Dec rule 3).
-PREFLIGHT-ALL: PASS 223087f5 (showreel-78-hyphens, 50 s)
+PREFLIGHT-ALL: PASS 13ad19a8 (showreel-78-hyphens, 94 s)
+
+## DRAFT REVIEW (critic, 16 Dec, close-up rounds on the Ref 42 rebuild; local frame-exact renders, sound from the pipeline lines)
+Round on draft #7: client asks all land (index.html snippet with EN landing as lang="en" at 11.4 s; meridians clipped inside the globe at 9.0 s; end card clean at 21.0 s); 16 joins listed. Re-check after the fixes (d9): 9 of 16 fixed in full, the rest half; the builder then fixed the reflow (old rows fold together before the new rows open), globe-to-window morph, landing rays, badge cross-fade, A tile edge, book exit, first code line from the window's first frame (not re-graded).
+CLIENT NOTES: 1 of 1 hold (draft #8)
+GRADE: STORY 8, LOOK 7, MOTION 6, SOUND 7, CLARITY 7 = 35/50 (critic, d9 scene; before the last joins)
+CRITIC: NOT READY (draft #8 scene before the last joins): MOTION 6; the client chose to post with an owner override.
+
