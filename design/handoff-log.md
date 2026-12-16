@@ -4108,3 +4108,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 16 Dec 2026 ~23:45 IST: draft Good / Not yet show while a draft is ungraded
 - Client: "I no longer see Good or Not yet in the app". Cause: buttons showed only on drafts the owner chat graded "waiting", and sessions cannot reach the app to grade (POST /api/drafts/grade), so every draft sat at "Being graded". Now an ungraded newest draft also gets the buttons and counts in the Waiting on you bar.
+
+## 16 Dec 2026 ~23:55 IST: a pick said in chat is recorded in the app
+- POST /api/looks/pick (STAGE_KEY) writes the same Feedback text the app sends, marked "(said in chat)"; `look-board.mjs pick <reel> <n> <A-D|None> [note]`, also as cmd=pick in the Look board workflow. First use: lift buttons board #1 = C (Daylight), client in the Turns Out thread.

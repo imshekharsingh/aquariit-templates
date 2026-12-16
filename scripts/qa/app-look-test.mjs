@@ -90,5 +90,7 @@ ok('a video that is not an MP4 is refused', (await post('/api/looks/board', { re
   ok('the list gives each look its video and poster', /^\/reels\/looks\/showreel-t-vid-b1-a\.mp4\?v=\d+$/.test(o[0].video) && /-b1-a\.jpg/.test(o[0].img) && o[1].img === null && /-b1-b\.mp4/.test(o[1].video) && (await get(o[0].video)).headers.get('Content-Type') === 'video/mp4');
   ok('with sample videos a pick leads to the draft', lookStatus({ options: o, react: { v: 'A', at: '1' }, clips: [] }).t === 'You picked A. The draft is next' && /PICKED A -> make the draft/.test(statusLine('x', [{ n: 1, options: o, react: { v: 'A', at: '1' }, clips: [] }]))); }
 ok('page: a look with a video plays it silent in the card', /vv\.muted = true; vv\.loop = true/.test(html));
+ok('a pick said in chat: STAGE_KEY only, recorded as the same Feedback text and read back', (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 1, v: 'B' }, {})).s === 401 && (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 9, v: 'B' })).s === 404 && (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 1, v: 'E' })).s === 400
+  && (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 1, v: 'B' })).s === 200 && (await (await get('/api/looks?reel=showreel-t-vid')).json()).boards[0].react.v === 'B');
 ok('drafts still work beside looks (old prefix untouched)', (await post('/api/drafts/upload?reel=showreel-t-one', mp4(), K, 'video/mp4')).j.n === 1);
 console.log(bad ? `APP LOOK TEST: ${bad} FAILED` : 'APP LOOK TEST: all passed'); process.exit(bad ? 1 : 0);
