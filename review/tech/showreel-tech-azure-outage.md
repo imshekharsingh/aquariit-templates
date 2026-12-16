@@ -21,7 +21,7 @@ TIMING (Voice check run 49801553265, speed 0.9, every word heard): line | words 
 4 | 11 | 4.20
 5 | 14 | 4.84
 6 | 9 | 3.38
-SCRIPT: TIMED 16 Dec 2026 60 words at speed 1.0 (natural), voice.at 0.2 / 2.75 / 7.85 / 12.3 / 16.4 / 21.1, dur 25 s.
+SCRIPT: TIMED 16 Dec 2026 59 words, 24.2 s, 2.4 w/s overall (2.7 w/s while speaking), speed 1.0, voice.at 0.2 / 2.75 / 7.85 / 12.3 / 16.4 / 21.25, dur 25 s (Voice check 49801553265).
 
 ## CLIENT
 CURRENT DRAFT: none yet
