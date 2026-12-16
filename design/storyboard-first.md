@@ -24,17 +24,14 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    1:1 / 2x crops of every object and every join (plug, cable, port, edges, overlaps) on the full-size frames and steps frame by frame through
    every move. Nothing goes to the client until that check says READY; at the cap, report the critic's verdict instead of showing the video.
 
-6. THREE LOOK SAMPLES BEFORE ANY DRAFT (client, 16 Dec 2026 ~21:45 IST, every channel: web, Tech, Turns Out). After the scene is built and the local
-   checks pass, and BEFORE the first draft run, the builder puts ONE look board in the app: the same 3 moments (the fault ~1.5 s, the middle,
-   the payoff) in 3 genuinely different colour/look directions side by side, labelled A/B/C with one line each and the studio's pick.
-   One of the three is always the client's last approved look (the safe option). Stills, not videos (~20 min, ~$1-3).
-   The client picks (he judges visuals; sound stays the studio's call). Then a 5 s silent opening clip in the picked look, then the draft.
-   Nightly builds stop at the board and wait for the pick; no draft is run on an unpicked look.
+6. THREE LOOK SAMPLES (SHORT VIDEOS) BEFORE ANY DRAFT (client, 16 Dec 2026, every channel: web, Tech, Turns Out). After the scene is built and the local
+   checks pass, and BEFORE the first draft run, the builder puts THREE SILENT SAMPLE VIDEOS in the app (client 16 Dec 22:48 IST: "samples are much
+   more helpful, not the stills"): the same scene in 3 genuinely different directions (world and colour, not three shades of one idea), labelled
+   A/B/C with one line each and the studio's pick. One of the three is always the client's last approved look (the safe option).
+   Each sample: the whole reel or at least 0-12 s, 30 fps, 540x960, no sound (frames stepped with seek(t), ffmpeg), ~10 min, ~$1-3 for all three.
+   The client picks (he judges visuals; sound stays the studio's call). Then the draft. Nightly builds stop at the samples and wait for the pick;
+   no draft is run on an unpicked look. Vary the WORLD across reels (dark stage, real scene, daylight studio, full-bleed UI, macro), not only hue.
    Why: 79-aspect 16 Dec: "dial down colour" read as desaturate-all gave a muddy one-family look the client rejected after ~$19 of build;
-   premium = a few clearly separated colours with clean light/dark contrast, chosen with the client on real frames, never inside the build.
-   Tool used: palette swaps of the scene into temp copies + seek(t) stills (see /mnt/project-files/aspect-reel/colour-boards-ABC.jpg).
-   In the app (16 Dec 2026): ONE picture per look (that look's moments side by side, same order in every look, ~1620x960 JPEG), then
-   `node scripts/look-board.mjs board <spec.json>` (2-4 looks, exactly one "safe": true = the last approved look, "pick" = the studio's pick; spec format in the script head).
-   The client taps a look (optional note) or "None of these" (with a note). Read the answer with `node scripts/look-board.mjs status <reel>`:
-   WAITING -> stop; NONE -> new board; PICKED X -> 5 s silent clip in look X, `node scripts/look-board.mjs clip <reel> <board n> <clip.mp4>`, stop;
-   CLIP GOOD -> run the draft; CLIP NOT YET -> new clip. The board folds away on the reel's page once a draft is uploaded. Test: scripts/qa/app-look-test.mjs.
+   premium = a few clearly separated colours with clean light/dark contrast, chosen with the client on real motion, never inside the build.
+   Tool used: palette/world swaps of the scene into temp copies (an injected layer + a per-frame __post(t) hook) filmed by seek(t); see
+   /mnt/project-files/aspect-reel/world-*.mp4. App step: node scripts/look-board.mjs (thread "Add look-board step to the app").

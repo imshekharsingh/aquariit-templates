@@ -4098,3 +4098,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 16 Dec 2026 ~22:35 IST: app clean-up (client: "clean up what's no longer needed or we don't use today")
 - Stills sheets are read-only on the reel page (no Looks good / Change this) and "Stills to check" under Studio stays empty: look boards and drafts replaced them. Stale "How posting works" times and the "Turns Out has no date" line removed. Tests updated (app-queue, app-draft).
+
+## 16 Dec 2026 ~22:55 IST: storyboard-first rule 6 = three short silent sample VIDEOS (not stills), every channel
+- Client 22:48 IST: "Samples are much helpful not the stills". A/B/C options are silent sample videos (whole reel or 0-12 s) in different worlds and colours; one is the last approved look. Web 79-aspect world samples: dark stage / café table / daylight studio.
