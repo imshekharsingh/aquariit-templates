@@ -2577,7 +2577,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       steps: [[0, (S[1] || 2.6) - .05], [(S[1] || 2.6) - .05, A.bec2 - .15], [A.bec2 - .15, A.split - .12], [A.split - .12, DUR, 'loop']],
       moves: [[A.z0, A.z1, 'the full-screen page steps back into its card'], [A.ct0, A.chip + .1, 'lang arrives and lands'], [A.split - .1, FL[FL.length - 1] + .6, 'the blurb reflows line by line']] };
     PK.publish();
-    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .6;   /* the 16 Dec rules: a quieter bed (.5 put the hits 7 dB over it: N14) */
+    if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;   /* the 16 Dec rules: a quieter bed (.5 put the hits 7 dB over it: N14) */
   }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((A.e4 || 0) - .1, W5[0].s - 1.4, (A.into || 0) + .3));
     A.endA = a; el.style.opacity = t >= a ? 1 : 0; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 0 ? MINT : INK) : '#8d97a8'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
