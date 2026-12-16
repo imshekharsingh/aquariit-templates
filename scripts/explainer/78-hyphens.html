@@ -2544,7 +2544,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     C(A.wob, 'zap', .06, -2); C(A.morph + .05, 'whoosh', .08, 0); C(A.arc, 'shimmer', .06, 3); C(A.land, 'chime', .12, 4); C(A.unlock, 'click', .07, 5); C(A.unlock + .02, 'tick', .05, 7); C(A.open, 'resolve', .08, 2);
     C(A.badge + .3, 'swish', .07, 1); C(A.fwd + .65, 'snap', .08, 2);
     A.FT.forEach(function(t0, r){ if (r < Math.max(A.nA, A.nB)) C(t0 + .14, 'tick', .05, 2 + r); }); A.hys.forEach(function(h, i){ C(A.FT[h.r] + .34, 'spark', .07, 5 + i * 2); });
-    C(A.close, 'pop', .1, 3); C(A.s4 - .05, 'blip', .06, 4); C(A.land + .55, 'tick', .05, 6); C(A.hop2, 'blip', .06, 5); C(A.send, 'whoosh', .09, 2); C(A.take, 'swell', .07, 1); C(A.take + .35, 'shimmer', .06, 3);
+    C(A.close, 'pop', .1, 3); C(A.s4 - .05, 'blip', .06, 4); C(A.land + .55, 'tick', .05, 6); C(A.hop2, 'blip', .06, 5); C(A.send, 'whoosh', .09, 2); C(A.take - .05, 'swell', .045, 1); C(at('blog', 1, A.take + .6) + .5, 'shimmer', .05, 3);   // the last word stays clear
     ['stack', 'world', 'hook', 'card', 'bag', 'ico', 'win', 'globe', 'book', 'qm', 'tok', 'chip', 'word', 'cnt', 'plane', 'take', 'bks', 'glow', 'floor', 'pool', 'blight', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move in the hero spot has its own cue (scene sound list); idle life sits under the bed'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     // ---- the plan for the gates: what each stretch is, and the fast hero-spot changes (Ref 42 pace) declared as moves ----
@@ -2568,7 +2568,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.fold == null) return;
     var c = $('card');
     // light on the ground follows the story: warm coral pool, teal once lang lands, sky at the end
-    var mood = t < A.land ? 0 : t < A.close + .4 ? 1 : 2, gl = [[232, 120, 90], [95, 214, 173], [127, 169, 220]][mood], warm = .16 + .04 * Math.sin(t * 2.2);
+    var mood = t < A.land ? 0 : t < A.close + .4 ? 1 : 2, gl = [[232, 120, 90], [95, 214, 173], [127, 169, 220]][mood], warm = .14 + .035 * Math.sin(t * 2.2);
     $('glow').style.background = 'radial-gradient(circle at 50% 46%,rgba(' + gl + ',' + warm.toFixed(3) + ') 0%,rgba(' + gl + ',.08) 30%,rgba(20,24,44,0) 60%)';
     $('pool').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',' + (.15 + .03 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(' + gl + ',0))';
     // 1. the hero card: column narrowing at frame 0 (real CSS justify), steps back behind each tool, comes forward for the fix, steps up for the take-away
