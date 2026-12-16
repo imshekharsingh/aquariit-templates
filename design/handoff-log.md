@@ -4087,3 +4087,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 16 Dec 2026 ~22:20 IST: web 79-aspect look C (client pick from the A/B/C board)
 - Client 22:06 IST picked C (warm Ref 42 set: plum night ground, peach card, sunset photo, navy shoe, glossy colour tiles); applied to the scene, qa.palette updated. PREFLIGHT-ALL: PASS d58a75ca. Silent opening clip + full sample in /mnt/project-files/aspect-reel/ (aspect-opening-C-5s.mp4, aspect-sample-C.mp4).
+## 16 Dec 2026 ~22:10 IST: all three channels daily from 17 Dec (client), new nightly build tasks
+- Client 16 Dec 22:06 IST: reels on web, Tech and Turns Out all 7 days; A/B/C look board before every draft. New project tasks: Web 20:10, Tech 20:40, Turns Out 21:10 IST nightly builds (storyboard 40+ first, stop at the look board for his pick, then 5 s clip, then draft; caps $15 / $10 / $10) and the 09:41 daily audit (adds usage watch and a weekly market study per channel). The old auto-build and audit tasks are switched off (fresh-thread tasks can't be edited from a session).
+- CLAUDE.md channels line, rules-tech A5, runbook-studio, slots.json note and open-items 62 updated. Thu 17 Dec Tech run stops at once (Fri 18 already has a hand-built tech reel).
