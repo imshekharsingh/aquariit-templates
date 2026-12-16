@@ -37,7 +37,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0b1420}
 .sec b{position:absolute;left:8px;top:7px;width:36px;height:36px;border-radius:11px;background:rgba(30,26,8,.74);color:#eef3f8;font-weight:800;font-size:21px;line-height:36px;text-align:center}
 .sec span{position:absolute;left:54px;top:5px;color:#2a1c10;font-weight:800;font-size:22px;white-space:nowrap}
 .sec em{position:absolute;left:54px;top:36px;width:150px;height:6px;border-radius:3px;background:rgba(60,38,18,.28);box-shadow:0 0 0 0 transparent,64px 0 0 -1px rgba(60,38,18,.16)}
-.sec u{position:absolute;right:10px;top:8px;width:56px;height:36px;border-radius:9px;background:radial-gradient(circle at 68% 34%,rgba(255,244,220,.75) 0 16%,transparent 17%),linear-gradient(180deg,#8fb7d6 0%,#b9c9d6 55%,#7f9a76 56%,#6b8763 100%);box-shadow:inset 0 0 0 1px rgba(40,28,14,.18)}
+.sec u{position:absolute;right:10px;top:8px;width:56px;height:36px;border-radius:9px;background:radial-gradient(circle at 68% 34%,rgba(255,240,215,.5) 0 16%,transparent 17%),linear-gradient(180deg,#8fb7d6 0%,#b9c9d6 55%,#7f9a76 56%,#6b8763 100%);box-shadow:inset 0 0 0 1px rgba(40,28,14,.18)}
 #map{left:394px;top:98px;width:46px;height:176px;border-radius:12px;background:rgba(0,0,0,.2)}
 #map i{position:absolute;left:9px;width:28px;height:9px;border-radius:4px;background:#24364a}
 #brk{left:3px;top:2px;width:40px;height:44px;border-radius:9px;box-shadow:0 0 0 2px rgba(246,241,220,.75)}
@@ -2428,7 +2428,7 @@ if (typeof PL !== 'undefined') PL.install();
   (function(){ ['tbar', 'tbar2'].forEach(function(id){ var b = $(id); if (b.children.length) return; for (var i = 0; i < N; i++){ var e = document.createElement('i'); e.style.left = (i * 31) + 'px'; b.appendChild(e); } }); })();
   var pips = function(){ return $('map').querySelectorAll('i'); };
   // the opening: the browser draws the whole page, top to bottom, far past the screen (the full-screen stack rushes down to section 12 and back up)
-  function posO(t){ var a = E.inOut3(P(t, A.f1, A.f1 + .62)) * 9, b = E.inOut3(P(t, A.f1 + .7, A.fsIn - .02)); return a * (1 - b) - .15 * Math.sin(Math.PI * P(t, A.fsIn - .1, A.fsIn + .25)); }
+  function posO(t){ var a = E.inOut3(P(t, A.f1, A.f1 + .55)) * 9, b = (function(k){ return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; })(P(t, A.f1 + .58, A.fsIn - .02));   /* the return is slower and softer (draft POP 0.90 s) */ return a * (1 - b) - .15 * Math.sin(Math.PI * P(t, A.fsIn - .1, A.fsIn + .25)); }
   function drawnAt(i){ return A.f1 + .05 + .055 * i; }   // section i is drawn as the scan passes it (all twelve inside 0.7 s: the counter climbs to 12)
   function drawn0(t){ if (t >= (A.loop0 || 99)) t = 0; var n = 0; for (var i = 0; i < N; i++) if (t >= drawnAt(i)) n++; return n; }
   // POS2(t): the fixed page scrolls one section per swipe (paper: a soft settle, no bounce)
