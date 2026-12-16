@@ -4111,3 +4111,7 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 16 Dec 2026 ~23:55 IST: a pick said in chat is recorded in the app
 - POST /api/looks/pick (STAGE_KEY) writes the same Feedback text the app sends, marked "(said in chat)"; `look-board.mjs pick <reel> <n> <A-D|None> [note]`, also as cmd=pick in the Look board workflow. First use: lift buttons board #1 = C (Daylight), client in the Turns Out thread.
+## 17 Dec 2026 ~01:00 IST: web Fri 18 Dec = 80-anchor-flip (new scene, look board)
+- Client 17 Dec 00:27 IST: "pick this up as Friday web reel" (anchor-flip). Built from scratch, not from showreel-70: storyboard v1 critic 33/50 -> v2 with its six changes (half-cut geometry, complete valid CSS incl. position: fixed and position-area, flip without mirrored text, L5 "No menu falls off the screen again.", checks above the window, tile roles) projected 40/50.
+- Facts: MDN position-try-fallbacks (flip-inline definition; Baseline 2026 newly available). Script timed on Voice check samples 49878507674 / 49879683732 (speed .88).
+- New scene scripts/explainer/80-anchor-flip.html (+ .json, calm block written, captions.json hidden true, postOn 2026-12-18). Looks A (warm plum, last approved, safe) / B (daylight studio) / C (cobalt glass, studio pick) via body[data-look] and per-look PL.grade; silent 30 fps samples in review/web/looks/showreel-80-anchor-flip/. STOP for the client's pick; no draft yet. Spend so far about $4-6 (estimate).
