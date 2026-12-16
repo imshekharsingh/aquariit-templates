@@ -8,6 +8,10 @@ description: 'Builder step after every Draft: put the draft video in the app, te
 Why: the client cannot judge motion from stills, and no model here can watch video in real time or hear sound. The client's 10 seconds on the DRAFT VIDEO on a phone is
 the strongest check we have (design/draft-check.md). The gate that enforces it before the render: design/client-gate.md (scripts/client-gate.mjs). Hand-overs: studio-handover.
 
+## Before any draft: the look board and 5 s clip (client, 16 Dec 2026, every channel)
+No draft runs on an unpicked look. `node scripts/look-board.mjs board <spec.json>` -> stop; `status <reel>` reads the pick; then `clip <reel> <n> <clip.mp4>` -> stop;
+draft only after `CLIP #m GOOD`. Rules: design/storyboard-first.md rule 6.
+
 ## Before the client sees it: the anchor strip (11 Dec 2026, design/anchor-lazy-v3.md)
 Run `node scripts/qa/anchor-strip.mjs <draft.mp4> --keys <key-word times>` on your own draft first and tick the checklist it prints: any item below web 65-lazy-v3 is yours to fix before you
 report. The owner chat grades the same way with a gut score (lazy-v3 = 8/10; below 8 goes back to the builder, design/draft-check.md).

@@ -1,0 +1,56 @@
+// Put a LOOK BOARD or a 5 s CLIP in the app, and read the client's answer (client, 16 Dec 2026; design/storyboard-first.md rule 6). Every channel, before any draft.
+//   node scripts/look-board.mjs board <spec.json>            the board: 2-4 looks of the same moments, one marked safe (the last approved look), the studio's pick
+//   node scripts/look-board.mjs clip <reel> <board n> <file.mp4>   the 5 s silent opening clip in the picked look (at most 40 MB)
+//   node scripts/look-board.mjs status <reel>                 the newest board and what the client said: prints one STATUS line (below) and exits 0
+// spec.json (paths are relative to the spec file):
+//   { "reel": "showreel-79-aspect", "ch": "web", "pick": "B", "moments": ["the fault 1.5 s", "the middle", "the payoff"],
+//     "options": [ { "id": "A", "line": "Last approved: espresso + sand", "safe": true, "img": "board-a.jpg" }, { "id": "B", "line": "...", "img": "board-b.jpg" }, ... ] }
+//   Each img is ONE JPEG/PNG (at most 6 MB, ~1620x960 JPEG is right): that look's moments side by side, in the same order in every option.
+// STATUS lines: "STATUS <reel> board #n: WAITING for the pick" | "PICKED B (note)" | "NONE: <note>" (make a new board) | "CLIP #m WAITING" | "CLIP #m GOOD" (make the draft) | "CLIP #m NOT YET: <note>"
+// The key: in a workflow set env STAGE_KEY (header X-Stage-Key); in a session the network proxy adds the Authorization header for the app host. Never printed.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { dirname, resolve, join } from 'node:path';
+import { tmpdir } from 'node:os';
+const [cmd, ...rest] = process.argv.slice(2), host = process.env.STAGE_HOST || 'templates.aquariit.com', REEL = /^showreel-[a-z0-9-]{1,60}$/;
+const usage = () => { console.error('Usage: node scripts/look-board.mjs board <spec.json> | clip <reel> <board n> <file.mp4> | status <reel>'); process.exit(2); };
+function call(method, path, type, file) {
+  const r = spawnSync('curl', ['-sS', '--connect-timeout', '15', '--max-time', '600', '--retry', '2', '-w', '\n%{http_code}', '-X', method, ...(type ? ['-H', 'Content-Type: ' + type] : []),
+    ...(process.env.STAGE_KEY ? ['-H', 'X-Stage-Key: ' + process.env.STAGE_KEY] : []), ...(file ? ['--data-binary', '@' + file] : []), `https://${host}${path}`], { encoding: 'utf8', maxBuffer: 8 << 20 });
+  const out = (r.stdout || '').trim().split('\n'), code = +out.pop() || 0; let j = {}; try { j = JSON.parse(out.join('\n')); } catch { /* not JSON */ }
+  return { code, j };
+}
+const fail = (what, r) => { console.error(`${what} failed (${r.code ? 'HTTP ' + r.code : 'no connection'}${r.code === 401 ? ': STAGE_KEY is not set up' : ''}${r.j && r.j.need ? ': ' + r.j.need : ''})`); process.exit(1); };
+export function statusLine(reel, boards) {
+  const bd = (boards || [])[0]; if (!bd) return `STATUS ${reel}: NO BOARD yet`;
+  const at = `STATUS ${reel} board #${bd.n}:`, rx = bd.react, c = (bd.clips || [])[0];
+  if (!rx) return `${at} WAITING for the pick (${(bd.options || []).map((o) => o.id).join('/')}, studio pick ${bd.pick})`;
+  if (rx.v === 'None') return `${at} NONE: ${rx.note || 'none of these'} -> make a new board`;
+  const picked = `PICKED ${rx.v}${rx.note ? ' (' + rx.note + ')' : ''}`;
+  if (!c || String(rx.at || '') > String(c.at || '')) return `${at} ${picked} -> make the 5 s clip`;
+  if (!c.react) return `${at} ${picked}, CLIP #${c.m} WAITING`;
+  return c.react.v === 'good' ? `${at} ${picked}, CLIP #${c.m} GOOD -> make the draft` : `${at} ${picked}, CLIP #${c.m} NOT YET: ${c.react.note || ''} -> make a new clip`;
+}
+if (import.meta.url === `file://${process.argv[1]}`) {
+  if (cmd === 'board') {
+    const f = rest[0]; if (!f || !existsSync(f)) usage();
+    const spec = JSON.parse(readFileSync(f, 'utf8')), base = dirname(resolve(f));
+    if (!REEL.test(spec.reel || '')) { console.error('spec.reel must look like showreel-79-aspect'); process.exit(2); }
+    const body = { reel: spec.reel, ch: spec.ch, pick: spec.pick, moments: spec.moments || [], options: (spec.options || []).map((o) => { const p = resolve(base, o.img || '');
+      if (!o.img || !existsSync(p)) { console.error(`option ${o.id}: picture ${o.img} is missing`); process.exit(2); } return { id: o.id, line: o.line, safe: o.safe === true, img: readFileSync(p).toString('base64') }; }) };
+    const dir = mkdtempSync(join(tmpdir(), 'look-')), tmp = join(dir, 'board.json'); writeFileSync(tmp, JSON.stringify(body));
+    const r = call('POST', '/api/looks/board', 'application/json', tmp); rmSync(dir, { recursive: true, force: true });
+    if (r.code !== 200 || !r.j.n) fail('board', r);
+    console.log(`look board #${r.j.n} of ${spec.reel} is in the app (${r.j.options} looks; push: ${r.j.push && r.j.push.sent != null ? r.j.push.sent + ' sent' : (r.j.push && r.j.push.skipped) || 'none'}). Stop here until the client picks: node scripts/look-board.mjs status ${spec.reel}`);
+  } else if (cmd === 'clip') {
+    const [reel, n, file] = rest; if (!REEL.test(reel || '') || !/^\d+$/.test(n || '') || !file) usage();
+    if (!existsSync(file) || statSync(file).size < 1024) { console.error(`clip not sent: ${file} is missing or empty`); process.exit(1); }
+    const r = call('POST', `/api/looks/clip?reel=${reel}&n=${n}`, 'video/mp4', file);
+    if (r.code !== 200 || !r.j.m) fail('clip', r);
+    console.log(`5 s clip #${r.j.m} of ${reel} (board #${n}) is in the app (${r.j.mb} MB). Stop here until the client says Good or Not yet.`);
+  } else if (cmd === 'status') {
+    const reel = rest[0]; if (!REEL.test(reel || '')) usage();
+    const r = call('GET', `/api/looks?reel=${reel}`); if (r.code !== 200) fail('status', r);
+    console.log(statusLine(reel, r.j.boards));
+  } else usage();
+}

@@ -4085,6 +4085,10 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - Every channel: after the scene passes local checks, one A/B/C look board (same 3 moments, 3 directions, one = the last approved look) goes to the app; the client picks; 5 s silent opening clip; then the draft. Nightly builds stop at the board.
 - 16 Dec ~22:00 IST: client on draft #1 "render it with any fixes worth addressing": draft #2 fixes (payoff board arrives small, board leaves before the pass, gear rises after 287 moves up, no payoff jolt). PREFLIGHT-ALL: PASS 88e87392. Render waits for the client's Good on draft #2.
 
+## 16 Dec 2026 ~22:20 IST: app look-board step (client: samples before drafts, every channel)
+- Worker: /api/looks (board POST with 2-4 base64 pictures, exactly one safe look and the studio's pick; clip POST MP4 <= 40 MB; GET with the client's answers read from Feedback "LOOK <reel> #<n>: B" / "CLIP <reel> #<n>.<m>: Good"). Private R2 prefix looks/, served under /reels/looks/. New push type "look" (src/notify.js + Settings switch).
+- App: reel page shows the board above the draft (one card per look, Pick A/B/C, None of these with a note, then the silent clip with Good / Not yet); Today: wait bar, "Looks for you", Look step lit "Waiting on you". Board folds away once a draft exists. Drafts unchanged.
+- Builders: scripts/look-board.mjs board|clip|status (status prints WAITING / PICKED X / NONE / CLIP GOOD). Docs: storyboard-first rule 6, runbook-reels, studio-draft-check skill. Test: scripts/qa/app-look-test.mjs (in npm run check). Checked in a real browser at phone size against a local Worker.
 ## 16 Dec 2026 ~22:20 IST: web 79-aspect look C (client pick from the A/B/C board)
 - Client 22:06 IST picked C (warm Ref 42 set: plum night ground, peach card, sunset photo, navy shoe, glossy colour tiles); applied to the scene, qa.palette updated. PREFLIGHT-ALL: PASS d58a75ca. Silent opening clip + full sample in /mnt/project-files/aspect-reel/ (aspect-opening-C-5s.mp4, aspect-sample-C.mp4).
 ## 16 Dec 2026 ~22:10 IST: all three channels daily from 17 Dec (client), new nightly build tasks
