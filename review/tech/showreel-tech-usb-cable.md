@@ -16,7 +16,13 @@ SCOUT: DONE 16 Dec
 
 ## SCRIPT
 SCRIPT: You plug in your iPhone to copy videos, and the bar crawls. / The cable from the box looks fine, but it's only USB 2. / Your iPhone Pro's port is about twenty times faster. / Use a cable marked ten gigabits, and it's done in minutes. / Same look, different speed, so check the cable first.
-52 words, voice speeds .9 / .9 / .86 / .9 / .92, at 0.2 / 4.5 / 8.8 / 12.3 / 16.3, dur 20 s; timed on the draft's real voice.
+TIMING (Voice check run 49721020820, speed 0.9, every word heard): line | words | alone s | w/s
+1 | 12 | 4.18 | 2.87
+2 | 12 | 4.10 | 2.93 (heard "USB too": the voice says two)
+3 | 9 | 3.56 | 2.53
+4 | 11 | 3.64 | 3.02
+5 | 9 | 3.50 | 2.57
+SCRIPT: TIMED 16 Dec 2026 52 words, 19.3 s, 2.7 w/s overall (draft reads ~1.25x the sample: lines ~2.7-3.3 s at speeds .9 / .9 / .86 / .9 / .92, pauses ~1.0 s), voice.at 0.2 / 4.55 / 8.85 / 12.85 / 16.8, dur 20 s.
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -48,4 +54,10 @@ PREMIUM: animation 8/10, cleanliness 8/10, premium 7/10 (the builder's own read 
 16. Continuity: PASS: AUTO FLOW: continuity 76% (9 declared transitions)
 17. Strobes: PASS: AUTO FLOW: strobes 0
 18. Element sound: PASS: AUTO ELEMENT SOUND: 99 %
-PREFLIGHT-ALL: PASS de2a3438 (showreel-tech-usb-cable, 42 s)
+
+## PREVIEW REVIEW (critic, round 1, on the local preview; no real voice yet)
+CLIENT NOTES: 0 of 0 hold (no draft yet)
+FIX LIST: 1 MUST "Done" never showed before the save card (A.done = min(land+1.2, into-0.6), all tiles tick first); 2 MUST box-cable lanes unreadable at 360 px (empty lanes outlined at .35, lit lane a tinted track with the packet moving); 3 MUST lane labels and the tag to 18 css px; NICE phone reads as a tablet (camera island added).
+GRADE: St 7, L 7, M 7, So 7, Cl 7 = 35/50 (critic, preview)
+CRITIC: NOT READY (preview): must-fixes 1-3 applied for draft #1.
+PREFLIGHT-ALL: PASS 5623ab01 (showreel-tech-usb-cable, 46 s)
