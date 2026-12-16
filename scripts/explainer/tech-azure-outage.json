@@ -133,6 +133,11 @@
     22.25,
     22.95,
     "declared: the broken gear throws one burst of sparks at the end"
+   ],
+   [
+    13.3,
+    13.8,
+    "declared: the tiles freeze one by one on \"servers\" (each stops dead and frosts over)"
    ]
   ]
  },
