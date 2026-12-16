@@ -18,7 +18,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e1a;font-famil
 #floor{position:absolute;left:50px;top:600px;width:440px;height:80px;border-radius:50%;pointer-events:none}
 .a{position:absolute;will-change:transform}
 .m{font-family:'DM Mono',monospace}
-#hook{left:38px;top:62px;color:#eef1f6;font-weight:800;font-size:40px;line-height:46px;letter-spacing:-.02em;z-index:40}
+#hook{left:38px;top:62px;transform-origin:0 0;color:#eef1f6;font-weight:800;font-size:40px;line-height:46px;letter-spacing:-.02em;z-index:40}
 #hook b{color:#f49674;display:block;font-size:46px;line-height:52px}
 /* hero objects: all centred on the hero spot (270,380) */
 .hero{left:0;top:0;transform-origin:0 0}
@@ -75,13 +75,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0e1a;font-famil
 #big{left:0;top:0;width:540px;text-align:center;z-index:20}
 #big b{display:block;font-weight:800;font-size:150px;line-height:150px;letter-spacing:-.04em;color:#f49674;text-shadow:0 18px 40px rgba(240,120,80,.35)}
 #big span{display:block;font-weight:700;font-size:24px;color:#f3c7b5;margin-top:6px}
-#big em{display:block;font-style:normal;font-family:'DM Mono',monospace;font-size:20px;color:#c9d6ee;margin-top:8px}
+#big em{display:block;font-style:normal;font-family:'DM Mono',monospace;font-size:23px;color:#c9d6ee;margin-top:8px}
 .tile{position:absolute;width:62px;height:62px;border-radius:19px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.22),0 14px 28px rgba(0,0,0,.45)}
 .tile::after{content:"";position:absolute;left:6px;right:6px;top:4px;height:46%;border-radius:16px 16px 60% 60%;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0))}
 .tile svg{width:30px;height:30px;position:relative;z-index:1}
 #tiles{filter:saturate(.7)}
 #cloud .ic{filter:saturate(.6)}
-.tile .fr{position:absolute;inset:-5px;border-radius:23px;border:3px solid #f49674;opacity:0}
+.tile .fr{position:absolute;inset:0;border-radius:19px;border:3px solid #f49674;opacity:0;z-index:3}
 .tile .ice{position:absolute;inset:0;border-radius:19px;background:linear-gradient(160deg,rgba(140,180,255,.42),rgba(110,150,230,.12));opacity:0;z-index:2}
 .tile b{position:absolute;bottom:-32px;left:50%;transform:translateX(-50%);font-size:18px;font-weight:700;color:#c9d6ee;white-space:nowrap}
 #endline{left:0;top:0;z-index:4}
@@ -2477,7 +2477,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     T.rack = Math.max(T.cloud + 1.0, at('storage', 1, s1 + 3.4) - .25); T.drive = s2 + .05; T.gear = Math.max(T.drive + .6, at('small', 1, s2 + 1.2) - .2);
     T.stop = at('stopped', 1, s2 + 3.4); T.stut = Math.max(T.gear + .7, T.stop - .75); T.r1 = T.stop + .4; T.r2 = T.stop + .9;
     T.ice0 = Math.max(T.r2 + .5, s3 + .1); T.srv = Math.max(T.ice0 + .3, at('servers', 3, s3 + 1.3)); T.dbs = Math.max(T.srv + .45, at('databases', 1, s3 + 2.1)); T.froze = at('froze', 1, s3 + 3.0);
-    T.back = s4 - .15; T.paper = Math.max(T.back + .45, at('backup', 1, s4 + 1.0) - .1); T.board = T.paper + .75; T.n287 = Math.max(T.board + .5, at('two', 1, s4 + 1.9) - .1); T.canc = at('cancelled', 1, s4 + 3.9);
+    T.back = s4 - .15; T.paper = Math.max(T.back + .45, at('backup', 1, s4 + 1.0) - .1); T.board = T.paper + .75; T.n287 = Math.max(T.board + .5, at('two', 1, s4 + 1.9) - .1); T.land = Math.max(T.n287 + .6, at('seven', 1, s4 + 2.8) + .15); T.canc = at('cancelled', 1, s4 + 3.9);
     T.end = s5 - .25; T.grounded = T.canc - .2;
     EV = [.45, T.pass, T.cloud, T.az, T.rack, T.drive, T.gear, T.stop, T.ice0, T.srv, T.dbs, T.paper, T.board, T.n287, T.canc, T.end];
     window.COVER = 1.0;
@@ -2520,8 +2520,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // the feed phone (generic, no logo) and Meta's own words, overlapping at frame 0; they leave as the pass rises
     var fo = io(P(t, T.pass - .25, T.pass + .3)); show($('feed'), 1 - P(t, T.pass + .2, T.pass + .3), 260 * fo, -6 * Math.sin(t * 1.6), 1 + .06 * jolt(t, .45), -6 + 4 * fo);
     $('spin').style.transform = 'rotate(' + (t * 400) + 'deg)';
-    var mq = bk(P(t, .7, 1.05)); show($('metachip'), Math.min(1, P(t, .7, .8)) * (1 - fo), -300 * fo, 8 * (1 - Math.min(1, mq)), .7 + .3 * Math.min(1, mq));
-    var ho = io(P(t, T.pass - .1, T.pass + .45)); show($('hook'), 1 - P(t, T.pass + .35, T.pass + .45), 0, -300 * ho, 1);
+    var mq = bk(P(t, .7, 1.05)); show($('metachip'), Math.min(1, P(t, .7, .9)) * (1 - P(t, T.pass - .3, T.pass + .05)), 0, 8 * (1 - Math.min(1, mq)), .7 + .3 * Math.min(1, mq));
+    var ho = io(P(t, T.pass - .1, T.pass + .45)); show($('hook'), 1 - P(t, T.pass + .1, T.pass + .5), 0, -36 * ho, 1 - .3 * ho);
     // ---- 2: the boarding pass rises out of the board into the hero spot ----
     var pIn = bk(P(t, T.pass, T.pass + .5)), pOut = io(P(t, T.cloud, T.cloud + .8)), pBack = bk(P(t, T.back, T.back + .5)), pEnd = io(P(t, T.board, T.board + .5)), px = 270, py, ps, po;
     if (t < T.back){ py = mix(340, 380, Math.min(1, pIn)) + mix(0, -210, pOut); ps = mix(.3, 1, Math.min(1.05, pIn)) * mix(1, .42, pOut); po = P(t, T.pass, T.pass + .1) * (1 - P(t, T.rack + .3, T.rack + .6)); }
@@ -2536,30 +2536,30 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- 4: the storage rack grows out of the opening cloud; light runs along its bays while it works ----
     var rIn = bk(P(t, T.rack + .05, T.rack + .55)), rBack = io(P(t, T.back, T.back + .5)), dK = io(P(t, T.drive, T.drive + .5)), ro = P(t, T.rack + .05, T.rack + .15) * (1 - P(t, T.back - .25, T.back + .05));
     show($('rack'), ro, 270, 380 - 40 * dK - rBack * 80, mix(.3, 1, Math.min(1.05, rIn)) * mix(1, .82, dK) * (1 - .5 * rBack) * (1 + .03 * jolt(t, T.stop)), 0);
-    LEDS.forEach(function(l, k){ var dead = t >= T.ice0 + (k % 3) * .06 + Math.floor(k / 3) * .22, on = Math.max(0, Math.min(1, .5 + 1.6 * Math.sin(t * (4 + k % 4) + k * 1.9))); l.style.background = dead ? COR : OK; l.style.opacity = dead ? 1 : (.25 + .75 * on).toFixed(3); l.style.boxShadow = '0 0 8px ' + (dead ? COR : OK); });
+    LEDS.forEach(function(l, k){ var td = T.ice0 + (k % 3) * .06 + Math.floor(k / 3) * .22, dead = t >= td, on = Math.max(0, Math.min(1, .5 + 1.6 * Math.sin(t * (4 + k % 4) + k * 1.9))); l.style.background = dead ? COR : OK; l.style.opacity = (dead ? P(t, td, td + .15) : (.25 + .75 * on) * (1 - P(t, td - .15, td))).toFixed(3); l.style.boxShadow = '0 0 8px ' + (dead ? COR : OK); });
     STRK.forEach(function(s, k){ var run = t < T.stop; var x = ((t * (180 + 30 * k) + k * 90) % 300) - 20; s.style.left = (run ? x : 30 + k * 31) + 'px'; s.style.opacity = run ? Math.max(0, Math.min(1, (x + 20) / 50, (280 - x) / 50)).toFixed(3) : 0; });
     $('frost').style.opacity = (P(t, T.ice0, T.froze) * .9).toFixed(3);
     // ---- 5: one drive slides out toward us; the host agent (a gear) pops out of it ----
-    var dIn = bk(P(t, T.drive, T.drive + .5)), dBack = io(P(t, T.back, T.back + .4)), dov = P(t, T.drive, T.drive + .1) * (1 - P(t, T.back + .1, T.back + .4));
+    var dIn = bk(P(t, T.drive, T.drive + .7)), dBack = io(P(t, T.back, T.back + .4)), dov = P(t, T.drive, T.drive + .25) * (1 - P(t, T.back + .1, T.back + .4));
     show($('drive'), dov, 270, mix(400, 520, Math.min(1, dIn)), mix(.5, 1, Math.min(1.05, dIn)) * (1 - .4 * dBack), 0);
-    $('dled').style.background = t >= T.stop ? COR : (Math.sin(t * 14) > 0 ? OK : '#3a4266');
+    $('dled').style.background = t >= T.stop ? COR : OK; $('dled').style.opacity = t >= T.stop ? 1 : (.3 + .7 * Math.max(0, Math.min(1, .5 + 1.6 * Math.sin(t * 5)))).toFixed(3);
     var gIn = bk(P(t, T.gear, T.gear + .6)), gEnd = io(P(t, T.end, T.end + .6)), shake = t >= T.stut && t < T.stop ? 3 * Math.sin(t * 60) : 0;
     var rot = (t < T.stut ? t * 220 : t < T.stop ? T.stut * 220 + (t - T.stut) * 60 : T.stut * 220 + (T.stop - T.stut) * 60) + (t > T.end + .6 ? 7 * Math.sin((t - T.end - .6) * 5.2) * Math.min(1, (t - T.end - .6) * 2) : 0);
     var go = Math.min(1, P(t, T.gear, T.gear + .25) * (1 - P(t, T.back, T.back + .3)) + P(t, T.end, T.end + .2));
-    var gy = t < T.end ? mix(520, 330, io(P(t, T.gear, T.gear + .6))) : 610 + 30 * (1 - gEnd), gs = t < T.end ? mix(.3, 1, Math.min(1.08, gIn)) * (1 + .12 * jolt(t, T.stop)) : mix(.4, .8, gEnd);
+    var gy = t < T.end ? mix(520, 330, io(P(t, T.gear, T.gear + .6))) : 610 + 30 * (1 - gEnd), gs = t < T.end ? mix(.3, 1, Math.min(1.08, gIn)) * (1 + .12 * jolt(t, T.stop)) : mix(.5, 1.3, gEnd);
     show($('gear'), go, 270 + shake, gy, gs, 0); $('gg').setAttribute('transform', 'rotate(' + rot.toFixed(1) + ')'); $('gg').setAttribute('fill', t >= T.stop ? COR : '#ffd27a');
     $('gdisc').style.background = t >= T.stop ? 'radial-gradient(circle,rgba(244,150,116,.35),rgba(244,150,116,0) 70%)' : 'radial-gradient(circle,rgba(255,210,122,.35),rgba(255,210,122,0) 70%)';
     var ck = P(t, T.stop, T.stop + .25), cp = $('crack').querySelector('path'); $('crack').style.opacity = ck; cp.setAttribute('stroke-dasharray', '140'); cp.setAttribute('stroke-dashoffset', (140 * (1 - ck)).toFixed(1));
-    SPK.forEach(function(s, k){ var q = P(t, T.stop, T.stop + .55), a = k * Math.PI / 4 + .3; s.style.opacity = q > 0 && q < 1 ? (1 - q).toFixed(2) : 0; s.style.transform = 'translate(' + (Math.cos(a) * 95 * o3(q)).toFixed(1) + 'px,' + (Math.sin(a) * 95 * o3(q) + 30 * q * q).toFixed(1) + 'px)'; });
+    SPK.forEach(function(s, k){ var q = t < T.end ? P(t, T.stop, T.stop + .55) : P(t, T.end + 1.6, T.end + 2.15), a = k * Math.PI / 4 + .3; s.style.opacity = q > 0 && q < 1 ? (1 - q).toFixed(2) : 0; s.style.transform = 'translate(' + (Math.cos(a) * 95 * o3(q)).toFixed(1) + 'px,' + (Math.sin(a) * 95 * o3(q) + 30 * q * q).toFixed(1) + 'px)'; });
     var rq = Math.max(t < T.r1 + .5 ? P(t, T.r1, T.r1 + .4) : 0, t < T.r2 + .5 ? P(t, T.r2, T.r2 + .4) : 0), ron = t >= T.r1 - .15 && t < T.ice0 + .2;
     show($('retry'), ron ? Math.min(1, P(t, T.r1 - .15, T.r1)) * (1 - P(t, T.ice0, T.ice0 + .2)) : 0, 384 + 5 * Math.sin(t * 38) * (P(t, T.r1 + .4, T.r1 + .5) - P(t, T.r2 - .05, T.r2) + P(t, T.r2 + .4, T.r2 + .5)), 244 + 6 * Math.sin(t * 3), .9 + .15 * Math.sin(Math.PI * rq), rq * 360);
     // ---- the payoff: 287 counts in (the ministry's figure), then "of 2,253 . 51,264 passengers" ----
-    var nq = io(P(t, T.n287, T.n287 + .9)), nn = String(Math.round(287 * nq)); if ($('bign').textContent !== nn) $('bign').textContent = nn;
-    var bigo = P(t, T.n287, T.n287 + .1), bgs = bk(P(t, T.n287, T.n287 + .5)), be = io(P(t, T.end, T.end + .6)); show($('big'), bigo, 0, mix(436 + 16 * (1 - Math.min(1, bgs)), 270, be), (.85 + .15 * Math.min(1.04, bgs)) * mix(1, .8, be), 0);
-    $('big').querySelector('em').style.opacity = P(t, T.canc - .6, T.canc - .3) * (1 - P(t, T.end - .1, T.end + .15)); $('big').querySelector('em').style.visibility = t < T.end + .15 ? 'visible' : 'hidden';
+    var nq = io(P(t, T.n287, T.land)), nn = '287'; if ($('bign').textContent !== nn) $('bign').textContent = nn;
+    var bigo = P(t, T.n287, T.n287 + .1), bgs = bk(P(t, T.n287, T.n287 + .5)), be = io(P(t, T.end, T.end + .6)); show($('big'), bigo, 0, mix(436 + 16 * (1 - Math.min(1, bgs)), 236, be), (.85 + .15 * Math.min(1.04, bgs)) * mix(1, .8, be), 0);
+    $('big').querySelector('em').style.opacity = P(t, T.land + .2, T.land + .45); var bsp = $('big').querySelector('span'); bsp.style.opacity = P(t, T.land, T.land + .2); bsp.style.visibility = t >= T.land ? 'visible' : 'hidden'; $('bign').style.filter = t < T.land && t > T.n287 ? 'blur(' + (7 * (1 - nq)).toFixed(2) + 'px)' : 'none'; $('bign').style.transform = 'scale(' + (1 + .5 * (1 - nq)).toFixed(3) + ')';
     chip(t, 'c1', T.az, T.rack - .05, 150, 520); chip(t, 'c2', T.rack + .3, T.drive - .05, 175, 590); chip(t, 'c3', T.gear + .6, T.stut, 118, 600); chip(t, 'c4', T.stop + .05, T.ice0 + .2, 214, 600);
     chip(t, 'c5', T.srv, T.back, 40, 168); chip(t, 'c6', T.dbs, T.back, 236, 168); chip(t, 'c7', T.paper + .3, T.board, 170, 640);
-    var el = io(P(t, T.end + .6, T.end + 1.2)), ep = $('elp'); ep.setAttribute('d', 'M270 554 C 270 532, 270 506, 270 484'); ep.setAttribute('stroke-dasharray', '80'); ep.setAttribute('stroke-dashoffset', (80 * (1 - el)).toFixed(1)); $('endline').style.visibility = t >= T.end + .6 ? 'visible' : 'hidden';
+    var el = io(P(t, T.end + .6, T.end + 1.2)), ep = $('elp'); ep.setAttribute('d', 'M270 526 C 270 512, 270 498, 270 484'); ep.setAttribute('stroke-dasharray', '50'); ep.setAttribute('stroke-dashoffset', (50 * (1 - el)).toFixed(1)); $('endline').style.visibility = t >= T.end + .6 ? 'visible' : 'hidden';
     // ---- the world around the hero: tiles drift and jolt on events; when storage dies they freeze one by one; the plane is grounded ----
     tiles.forEach(function(x, k){ var o = [3, 5, 4, 6, 7, 0, 1, 2][k] * .28, fz = P(t, T.ice0 + o, T.ice0 + o + .25), thaw = P(t, T.end + .8, T.end + 1.4); fz = fz * (1 - thaw * (k === 5 || k === 6 ? 0 : 1));
       var tf = t < T.ice0 ? t : T.ice0 + (t - T.ice0) * (1 - fz), ph = tf * .85 + k * 1.7, j = 0; EV.forEach(function(e){ j += jolt(t, e) * (1 - fz); });
@@ -2574,7 +2574,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     $('cam').style.transform = 'translate(' + cx.toFixed(2) + 'px,0) scale(' + cs.toFixed(4) + ')';
     if (el >= 1) { ep.setAttribute('stroke-dasharray', '12 9'); ep.setAttribute('stroke-dashoffset', (-(t - T.end - 1.2) * 34).toFixed(1)); }
     // the hero box for the checks (data-subject): the object in the hero spot
-    var bx = t < T.pass ? [60, 230, 480, 530] : t < T.cloud ? [110, 306, 430, 454] : t < T.rack ? [195, 315, 345, 445] : t < T.drive ? [100, 230, 440, 530] : t < T.gear ? [120, 490, 420, 550] : t < T.back ? [205, 265, 335, 395] : t < T.board ? [110, 306, 430, 454] : t < T.end + .3 ? [105, 153, 435, 387] : [212, 552, 328, 668];
+    var bx = t < T.pass ? [60, 230, 480, 530] : t < T.cloud ? [110, 306, 430, 454] : t < T.rack ? [195, 315, 345, 445] : t < T.drive ? [100, 230, 440, 530] : t < T.gear ? [120, 490, 420, 550] : t < T.back ? [205, 265, 335, 395] : t < T.board ? [110, 306, 430, 454] : t < T.end + .3 ? [105, 153, 435, 387] : [190, 530, 350, 690];
     var sj = $('subj').style; sj.transform = 'translate(' + bx[0] + 'px,' + bx[1] + 'px) scale(' + ((bx[2] - bx[0]) / 100) + ',' + ((bx[3] - bx[1]) / 100) + ')'; sj.transformOrigin = '0 0'; }
   function endcap(t){ var el = $('endcap'), sp = el.querySelectorAll('span'), j; if (!W5.length) return; var a = Math.min(W5[0].s - .05, Math.max((T.e4 || 0) + .05, W5[0].s - 1.0));
     T.endA = a; var eq = P(t, a, a + .35); el.style.opacity = eq.toFixed(3); el.style.transform = 'translateY(' + (14 * (1 - o3(eq))).toFixed(1) + 'px) scale(' + (.94 + .06 * o3(eq)).toFixed(3) + ')'; for (j = 0; j < sp.length; j++) { var on = W5[j] && t + 1e-6 >= W5[j].s, c = on ? (j === 7 || j === 8 ? '#9a3a1c' : '#0b0e12') : '#4a5870'; if (sp[j].style.color !== c) sp[j].style.color = c; } }
