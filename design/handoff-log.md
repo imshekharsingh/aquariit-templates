@@ -4084,3 +4084,7 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 16 Dec 2026 ~21:50 IST: rule 6 in design/storyboard-first.md (client): 3 look samples before any draft
 - Every channel: after the scene passes local checks, one A/B/C look board (same 3 moments, 3 directions, one = the last approved look) goes to the app; the client picks; 5 s silent opening clip; then the draft. Nightly builds stop at the board.
 - 16 Dec ~22:00 IST: client on draft #1 "render it with any fixes worth addressing": draft #2 fixes (payoff board arrives small, board leaves before the pass, gear rises after 287 moves up, no payoff jolt). PREFLIGHT-ALL: PASS 88e87392. Render waits for the client's Good on draft #2.
+
+## 16 Dec 2026 ~22:10 IST: all three channels daily from 17 Dec (client), new nightly build tasks
+- Client 16 Dec 22:06 IST: reels on web, Tech and Turns Out all 7 days; A/B/C look board before every draft. New project tasks: Web 20:10, Tech 20:40, Turns Out 21:10 IST nightly builds (storyboard 40+ first, stop at the look board for his pick, then 5 s clip, then draft; caps $15 / $10 / $10) and the 09:41 daily audit (adds usage watch and a weekly market study per channel). The old auto-build and audit tasks are switched off (fresh-thread tasks can't be edited from a session).
+- CLAUDE.md channels line, rules-tech A5, runbook-studio, slots.json note and open-items 62 updated. Thu 17 Dec Tech run stops at once (Fri 18 already has a hand-built tech reel).
