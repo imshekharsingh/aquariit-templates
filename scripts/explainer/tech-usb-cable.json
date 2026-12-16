@@ -2,8 +2,8 @@
  "name": "showreel-tech-usb-cable",
  "seek": "scripts/explainer/tech-usb-cable.html",
  "style": "Scene v2 from the storyboard (review/tech/showreel-tech-usb-cable.storyboard.md). Ref 29 L2 look: one graphite desk, a cool blue key, an iPhone on its side (our own drawing) copying 214 videos to a Mac; frame 0 is mid-fault (the bar crawls, 18 min left, data dots crawling down the cord). One camera that travels INTO the cable: it dives into the cord, the jacket parts and we are inside the box cable (power wires, ONE amber USB 2 pair with video tiles crawling, no SuperSpeed pairs); it backs out to the port, a loupe opens on the port face (D+/D- lit amber, the four SuperSpeed pins light mint, 20x); a look-alike 10 Gb/s cable comes in along the desk, the old one unplugs and rests, the new plug seats; the camera dives again (SuperSpeed pairs, tiles streaming about 20x faster) and backs all the way out to Done and the two cables side by side. Motion style glide, kit sound score tense / lift / resolve.",
- "dur": 24.9,
- "max_len": 24.9,
+ "dur": 23.6,
+ "max_len": 23.6,
  "fps": 60,
  "blur": 3,
  "shutter": 0.1,
@@ -20,8 +20,8 @@
    0.2,
    4.8,
    9.3,
-   13.4,
-   19.8
+   13.55,
+   19.1
   ]
  },
  "qa": {
@@ -79,28 +79,23 @@
   ],
   "flicker_ok": [
    [
-    4.2,
+    4.0,
     5.6,
     "declared zoom-through (storyboard frame 1->2): the camera dives into the cord over 1.3 s and the jacket grows over the frame and the hook; everything sweeps outward, smooth in the final render's motion blur"
    ],
    [
-    8.5,
+    8.3,
     10.0,
     "declared pull-back (frame 2->3): the jacket closes and shrinks back into the cord while the camera backs out to the port; the phone sweeps in from the left"
    ],
    [
-    11.65,
-    13.1,
-    "declared: the 20x chip travels out of the port along the cable (storyboard change 3)"
+    11.5,
+    16.4,
+    "declared moves: the 20x chip travels out of the port (storyboard change 3), the camera pulls back 1.9 s while the cables swap along the desk, the new plug seats and the camera dives into the new cord (same zoom-through as frame 1->2)"
    ],
    [
-    14.85,
-    16.6,
-    "declared: the new plug seats, then the camera dives into the new cord (same zoom-through as frame 1->2)"
-   ],
-   [
-    18.5,
-    20.8,
+    17.3,
+    19.9,
     "declared pull-back (frame 4->5): the camera backs all the way out of the new cord to the phone and both cables; the resting old cable enters at the right"
    ]
   ]

@@ -23,6 +23,7 @@ TIMING (Voice check run 49738177962, speed 0.88, every word heard): line | words
 4 | 15 | 4.93 | 3.04
 5 | 9 | 3.53 | 2.55
 SCRIPT: TIMED 16 Dec 2026 55 words, 19.9 s, 2.76 w/s overall (Voice check run 49738177962 at speed 0.88), voice.at 0.2 / 4.8 / 9.3 / 13.4 / 19.8, dur 24.9 s, ending ~1.5 s.
+RETIMED after draft run 49744867945 (real voice 2.9-3.4 w/s, PACE: pause 2.02 s): voice.at 0.2 / 4.8 / 9.3 / 13.55 / 19.1, dur 23.6 s (one payoff pause ~1.4 s after line 2, the rest 0.8-1.2 s).
 
 ## CLIENT
 CURRENT DRAFT: none yet (v2)
@@ -60,3 +61,7 @@ Preview critic 35/50 NOT READY; draft runs 49721731181 (PACE, ENDING, MUTE, FLIC
 Stills sheet and PREFLIGHT-ALL: TEXT SIZE, EDGE STACK, BULK, SPREAD 6.5 %, CARDS, TEXT CLEAR, EDGES, POP pass. HARMONY reads H6 0.07 locally only because preflight's preview names its recorded subject box preview-silent.subject0.json next to preview.mp4 (Output QA looks for preview.subject*.json and falls back to the hero zone); with the recorded box (data-subject tracks the phone's videos, the working pair inside each cable, the plug) HARMONY PASS H4 0.62, H6 0.45. FLICKER on a local 30 fps draft-mode render: hits only inside the declared zoom-through windows (qa.flicker_ok).
 
 ## DRAFT RUNS v2 (16 Dec)
+PREFLIGHT-ALL: FAIL OQA-HARMONY - (H1 100 %, H2 p99 0.13 / 0.0 %, H3 4.0 %, H4 0.64, H5 0.016, H6 0.07; H7 WARN 0.024 at 239 deg / 0.018 at 258 deg (C 0.010+ each, 120+ deg apart; report only); 48 samples: H6 hero not separated: L gap 0.07 (at least 0.15 (+3 more)
+- 49744867945 (draft #1 of v2) FAIL PACE (pause 2.02 s before the last line) and FLICKER (13.47 s A-B-A 4.5 in the pull-back to the swap, 14.83 s jump 9.2 at the seat, just outside the declared window); HARMONY PASS H4 0.62 / H6 0.45 with the recorded hero box; LOUD -13.9 LUFS PASS.
+CRITIC (draft #1 v2, on the local 30 fps render): STORY 7, LOOK 6, MOTION 6, SOUND 6 (provisional), CLARITY 7 = 32/50 NOT READY. MUST 1 grey jacket slabs brightest on screen; 2 end still 6.8 s, numbers not amber/mint; 3 crawl not seen 0-4 s; 4 end pings, stacked lift at the seat, one crawl tick. Projected ~40 with 1-4.
+FIX ROUND (the one allowed): dark textured jacket with a lit rim, brighter wires; PL.type was resetting label colours (now set after it); end: slow amber data on the resting cord, mint stream on the new one, camera push 1.10 -> 1.16, end relay pings removed; bar crawl doubled; lift after the snap; crawl ticks every 1.2 s; Done once the wide settles; "USB 2 pair" beside its pair; retimed (above); flicker windows on the real beat times.
