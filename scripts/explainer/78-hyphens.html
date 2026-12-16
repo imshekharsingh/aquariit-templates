@@ -2442,7 +2442,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install();
     A.bug = [.5, 1.3]; KM.bugs(A.bug, { g: .4 });
     A.lift = (S[1] || 3.2) - .22; A.z0 = (S[1] || 2.6) - 1.95; A.z1 = A.z0 + .8;   /* the full-screen page steps back into its card before the first caption */ A.tog = (S[1] || 3.2) + .1; A.nos = at('splits', 1, A.tog + 2.6);
-    A.bec2 = (S[2] || 7.3) + .1; A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('lang', 1, A.bec2 + 2.2) + .1);
+    A.bec2 = (S[2] || 7.3) - .15;   /* the code lines are in as 'the catch' is said (critic #3) */ A.ct0 = A.bec2 + .55; A.chip = Math.max(A.ct0 + 1.1, at('lang', 1, A.bec2 + 2.2) + .1);
     A.bec3 = (S[4] || 15.6) + .05; A.tog2 = A.bec3 + .2; A.split = Math.max(A.bec3 + .6, at('split', 1, A.bec3 + .8) - .15); A.hy = at('hyphen', 1, A.split + .9); A.into = (S[5] || 19.0) - .9;   /* the counter card is gone before the end pill rises (TEXT CLEAR) */
     window.COVER = 1.4;
     T = PL.use('web', { ground: '#0a0f1a', accent: MINT, text: INK });
@@ -2520,8 +2520,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       { kind: 'deal', at: -.9, els: [page], word: 'Why' },   /* landed before frame 0: frame 0 IS the gappy page, full screen (16 Dec audit) */
                             // hyphens: auto is on, and the counter reads 0
       { kind: 'become', at: A.bec2, from: page, to: code, inner: [$('ctag'), $('c1'), $('c3'), $('c4'), $('c5'), $('c6'), $('c7')], leave: [tog], select: .4, draw: false, word: 'needs' },   // the blurb becomes its code (no traced outline on the newborn: with the old shape behind it read as a doubled edge, 16 Dec)
-      { kind: 'deal', at: A.bec2 + .45, els: [$('rm')], from: { x: -60, y: 0 }, word: 'language' },
-      { kind: 'deal', at: A.ct0, els: [tok], from: { x: 0, y: -80 }, word: 'add' },                                // lang="en" arrives above the tag
+      { kind: 'deal', at: A.bec2 + .45, els: [$('rm')], from: { x: -60, y: 0 }, draw: false, ring: false, word: 'language' },   /* chips arrive whole (critic #3: the draw-in clip cut them with a hard edge) */
+      { kind: 'deal', at: A.ct0, els: [tok], from: { x: 0, y: -80 }, draw: false, ring: false, word: 'add' },                                // lang="en" arrives above the tag
       { kind: 'travel', land: A.chip, el: tok2, from: tok, slot: $('cslot'), reward: 'pop', word: 'lang' },         // and travels into it
       { kind: 'become', at: A.bec3, from: code, to: page2, inner: [$('h1b'), $('sbb'), $('mt2')], leave: [$('rm')], select: .4, draw: false, word: 'Now' },  // the code becomes the same blurb
       { kind: 'deal', at: A.tog2, els: [tog2], from: { x: -110, y: 0 }, word: 'long' },
@@ -2546,10 +2546,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // end: the save card's hyphens keep dropping in while the code chip pulses and the card glows
     var bh = []; [].forEach.call($('bcol').children, function(l, i){ l.innerHTML = l.textContent.replace(/-$/, '<span class="hy">-</span>'); var h = l.querySelector('.hy'); if (h) bh.push(h); });
     // end (critic #1): both hyphens drop in turn on a loop, the mint counter counts them (pop on each), the mini meter's bars stay short and pulse as each lands
-    var BC = 1.8, bT = function(i){ return A.into + .45 + i * .55; }, bOn = function(t, i){ var t0 = bT(i); if (t < t0) return -1; return ((t - t0) % BC) / BC; };
+    var BC = 2.4, bT = function(i){ return A.into - .5 + i * .3; }   /* critic #3: the save card lands with both hyphens in and the counter at 2, then they keep dropping in on a loop */, bOn = function(t, i){ var t0 = bT(i); if (t < t0) return -1; return ((t - t0) % BC) / BC; };
     bh.forEach(function(h, i){ PK.fx(h, function(t){ var ph = bOn(t, i); if (ph < 0) return { o: 0 }; var q = P(ph, 0, .14), out = P(ph, .86, 1); return { o: 1 - out, ty: -12 * (1 - E.out3(q)), s: 1 + .35 * Math.sin(Math.PI * q) }; }); });
     A.bn = function(t){ var n = 0; for (var i = 0; i < bh.length; i++){ var ph = bOn(t, i); if (ph >= 0 && ph < .86) n++; } return n; };
-    bh.forEach(function(h, i){ PB.act('pop', bT(i) + .05, { el: $('bn'), amp: .25 }); PB.act('pop', bT(i) + .05 + BC, { el: $('bn'), amp: .25 }); });
+    bh.forEach(function(h, i){ PB.act('pop', bT(i) + .05 + BC, { el: $('bn'), amp: .25 }); PB.act('pop', bT(i) + .05 + 2 * BC, { el: $('bn'), amp: .25 }); });
+    [$('col2'), $('met2'), $('mt2'), $('h1b'), $('sbb')].forEach(function(e){ PK.fx(e, function(t){ var k = P(t, A.into - .2, A.into + .02); return k > 0 ? { o: 1 - k } : null; }); });   // the blurb's text is gone before the save card lands on it (critic #3: cut words under the card)
     [].forEach.call($('bmet').children, function(m, i){ m.style.top = (i * 10) + 'px'; m.style.width = '80px'; var w = [.22, .3, .18, .26][i]; PK.fx(m, function(t){ var hit = 0; bh.forEach(function(_, j){ var ph = bOn(t, j); if (ph >= 0) hit = Math.max(hit, Math.sin(Math.PI * P(ph, .02, .22))); }); return { sx: w * (1 + .5 * hit) }; }); });
     PB.relay([{ kind: 'glow', el: $('bcode'), color: 'rgba(140,240,203,.85)', d: .8 }, { kind: 'pop', el: $('bcode'), amp: .08 }, { kind: 'glow', el: badge, color: 'rgba(140,240,203,.6)', d: .9 }], { from: A.into + .5, until: DUR - .3, loop: true, overlap: .45 });
     PK.fx(tok, function(t){ return t >= A.chip - .34 ? { o: 0 } : null; });
