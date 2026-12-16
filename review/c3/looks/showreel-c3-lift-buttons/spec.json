@@ -1,0 +1,31 @@
+{
+ "reel": "showreel-c3-lift-buttons",
+ "ch": "c3",
+ "pick": "B",
+ "moments": [
+  "0.5 s: the wrong button",
+  "1.6 s: the answer, the lift leaves",
+  "4.75 s: the same shapes, turned"
+ ],
+ "options": [
+  {
+   "id": "A",
+   "line": "Graphite and amber: dark steel lift, warm lobby light, calm blue fix",
+   "img": "board-A.jpg",
+   "video": "sample-A.mp4"
+  },
+  {
+   "id": "B",
+   "line": "Spruce and saffron (last approved Turns Out look): deep spruce doors, cream plate, saffron fix",
+   "safe": true,
+   "img": "board-B.jpg",
+   "video": "sample-B.mp4"
+  },
+  {
+   "id": "C",
+   "line": "Daylight stone: bright lift, dark bronze plate, teal fix",
+   "img": "board-C.jpg",
+   "video": "sample-C.mp4"
+  }
+ ]
+}
