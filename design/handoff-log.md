@@ -4209,3 +4209,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~15:00 IST: app stale views (client: "feels like something was cached")
 - API answers were already no-store and the service worker never caches /api; the stale feel came from the page's own copies. Now: a tap kept on the phone only bridges 15 min (the server's Feedback list is the truth), the saved journey is shown only if under 30 min old, Feedback re-reads on resume, an open reel page re-reads drafts and the look board on resume and every minute. Service worker v45 drops old shells.
+
+## 17 Dec 2026 ~15:15 IST: app one track per reel (week 1, step 1)
+- Each reel row in the channel blocks shows its samples state ("Samples: Pick a look: A, B, C" / "You picked B ...") above the draft line, and the draft line says "after your pick" / "being built in look B". "Looks for you" now lists only reels without a row (no captions entry yet). The Look step is lit "Waiting on you" as before.

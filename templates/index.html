@@ -1594,7 +1594,8 @@
   function lWaiting(){ return LLATEST.filter(function(bd){ var st = lookStatus(bd); return st && st.wait && !lookDone(bd) && waitOpen(reelInfo(bd.reel, bd.at)); }); }
   function lookYou(name){ return lWaiting().some(function(bd){ return bd.reel === name; }); }
   function lLoadAll(){ return fetch('/api/looks', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ LLATEST = (j && j.boards) || []; if (typeof wfRender === 'function') wfRender(); }, function(){}); }
-  function lForRender(){ var sec = document.getElementById('l-for'); if (!sec) return; var l = document.getElementById('l-for-list'), w = lWaiting(); l.textContent = ''; sec.hidden = !w.length; document.getElementById('l-for-h').textContent = w.length > 1 ? 'Looks for you · ' + w.length : 'Looks for you';
+  function lForRender(){ var sec = document.getElementById('l-for'); if (!sec) return; var l = document.getElementById('l-for-list'), inRows = {}; ((jLast && jLast.reels) || []).forEach(function(r){ inRows[r.name] = 1; });
+    var w = lWaiting().filter(function(bd){ return !inRows[bd.reel]; });   // a reel with a row in the channel blocks shows its samples there (17 Dec 2026); this list keeps only reels not scheduled yet l.textContent = ''; sec.hidden = !w.length; document.getElementById('l-for-h').textContent = w.length > 1 ? 'Looks for you · ' + w.length : 'Looks for you';
     w.forEach(function(bd){ var st = lookStatus(bd), b = el('button', 'trow qrow'), th = el('span', 'qth'), m = el('span', 'm'), o = (bd.options || []).filter(function(x){ return x.img; })[0]; b.type = 'button'; b.setAttribute('data-look', bd.reel);
       if (o) th.style.backgroundImage = 'url("' + o.img + '")'; else th.appendChild(chDot(bd.ch || chOfName(bd.reel))); b.appendChild(th);
       m.appendChild(el('span', 'n', TITLES[bd.reel] || label({ name: bd.reel }))); m.appendChild(el('span', 's', st.k === 'clip' ? '5 s clip in look ' + bd.react.v + ' · tap to watch, then Good or Not yet' : 'Board #' + bd.n + ' · ' + (bd.options || []).length + ' looks · tap to pick one')); b.appendChild(m);
@@ -1658,7 +1659,11 @@
         var lyou = lookYou(it.r.name);   // a look board or 5 s clip waiting on the client lights the Look step (16 Dec 2026)
         it.wf.steps.forEach(function(x){ var you = (x.k === 'draft' && it.wf.draft && it.wf.draft.status && it.wf.draft.status.k === 'waiting') || (x.k === 'look' && lyou), i = el('i', (you && x.s === 'wait' ? 'now' : x.s) + (you ? ' you' : '')); i.appendChild(el('b', null, x.s === 'done' ? '✓' : x.s === 'fail' ? '!' : '')); i.appendChild(document.createTextNode(x.l)); if (you) i.appendChild(el('em', null, 'Waiting on you')); if (x.s === 'now') i.setAttribute('aria-current', 'step'); s.appendChild(i); }); b.appendChild(s);
         var d = it.wf.draft; if (d && d.score) b.appendChild(el('div', 'wx', 'Draft #' + d.n + ' · grade ' + d.score));
-        if (d && d.status) { var ds = el('div', 'dstat ' + d.status.k, 'Draft #' + d.n + ': ' + d.status.t); if (d.status.why) ds.appendChild(el('small', null, d.status.why)); b.appendChild(ds); } else b.appendChild(el('div', 'dstat none', 'Draft: not yet'));
+        // ONE TRACK (client 17 Dec 2026: samples belong in the reel's workflow, not in a separate section): the newest look board's state sits on the reel's own row, above the draft line
+        var lb = LLATEST.filter(function(x){ return x.reel === it.r.name; })[0] || null, lst = lb && !lookDone(lb) ? lookStatus(lb) : null;
+        if (lst) b.appendChild(el('div', 'dstat ' + (lst.wait ? 'waiting' : lst.c === 'bad' ? 'sent-back' : 'grading'), 'Samples: ' + lst.t));
+        if (d && d.status) { var ds = el('div', 'dstat ' + d.status.k, 'Draft #' + d.n + ': ' + d.status.t); if (d.status.why) ds.appendChild(el('small', null, d.status.why)); b.appendChild(ds); }
+        else b.appendChild(el('div', 'dstat none', lst && lst.k === 'picked' ? 'Draft: being built in look ' + lb.react.v : lst && lst.wait ? 'Draft: after your pick' : 'Draft: not yet'));
         b.addEventListener('click', function(){ openReel(it.r.name); }); wrap.appendChild(b); wrap.appendChild(pdControl(it.r.name, c[0])); l.appendChild(wrap); });
       sec.appendChild(l); box.appendChild(sec); }); }
   function tEmpty(k, text){ var d = el('div', 'trow off'), m = el('span', 'm'); d.appendChild(chDot(k)); m.appendChild(el('span', 'n', text)); m.appendChild(el('span', 's', CH[k].name)); d.appendChild(m); return d; }
