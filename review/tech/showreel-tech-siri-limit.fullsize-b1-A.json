@@ -1,0 +1,209 @@
+{
+ "reel": "showreel-tech-siri-limit",
+ "ch": "tech",
+ "tag": "b1-A",
+ "kind": "video",
+ "src": "b1-A.mp4",
+ "src_sha": "5fb886ec9d078b29c32cf405da28a3b739f55de91aa6f070866107920504b6bf",
+ "dur": 25,
+ "dir": "/mnt/project-files/fullsize/showreel-tech-siri-limit/b1-A",
+ "sheet": "review/tech/showreel-tech-siri-limit.fullsize-b1-A.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 0.3,
+   "file": "t000.30.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1.5,
+   "file": "t001.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10.5,
+   "file": "t010.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14.5,
+   "file": "t014.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19.5,
+   "file": "t019.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22.5,
+   "file": "t022.50.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 24,
+   "file": "t024.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-17T15:46:47.152Z",
+ "notes": {
+  "feel": "one tall world, one camera: Mac panel paused (0-3 s, jolts at 1.3/2.6 s) -> dive into the Mac (4-7 s) -> track up the fibre -> rack gauges (8-17 s) -> tilt to the Mac where the timer ticks (15-16 s) -> midnight refill (17-19 s) -> back to the Mac, Done (21-24 s). Weak spots for the draft: the chip beat 4-7 s is thin, the rack holds ~9-13 s with only LED life, lower third empty 0-3 s",
+  "clutter": "low: never more than 3 pieces in frame; capsule 'plan Saturday' sits just above the caption band 9-20 s; caption touches the Mac base during the 20-21 s pull-back",
+  "colour": "navy ground #151a36 + silver Mac + coral pause + mint refill: clean separation, but the same family as yesterday's outages reel",
+  "side": "timer capsule = small ask that still works; iPhone gauge = second device with its own allowance; clock = reset; gate = pause; no decorative tiles"
+ },
+ "verdict": "send",
+ "spend": "~$7 of $10",
+ "noted": "2026-12-17T15:47:32.392Z"
+}

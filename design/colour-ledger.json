@@ -6,7 +6,8 @@
     { "scene": "80-anchor-flip.html", "set": "m1-onyx-amber", "hero": "#2b2824", "ground": "#100e0b", "date": "2026-12-18", "note": "client pick, look board 3 (17 Dec)" }
   ],
   "tech": [
-    { "scene": "tech-azure-outage.html", "set": "own (seed)", "hero": "#4682cc", "ground": "#151a36", "date": "2026-12-17" }
+    { "scene": "tech-azure-outage.html", "set": "own (seed)", "hero": "#4682cc", "ground": "#151a36", "date": "2026-12-17" },
+    { "scene": "tech-siri-limit.html", "set": "m1-onyx-amber", "hero": "#2b2824", "ground": "#100e0b", "date": "2026-12-18", "note": "studio pick on look board 1 (A navy-coral = last approved look, B onyx-amber, C light studio); update to the client pick" }
   ],
   "c3": [
     { "scene": "c3-lift-buttons.html", "set": "own (seed)", "hero": null, "ground": "#d9d4ca", "date": "2026-12-17" }

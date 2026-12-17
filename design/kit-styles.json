@@ -46,6 +46,15 @@
    "reel": "showreel-79-aspect",
    "style": "bouncy",
    "date": "2026-12-16"
+  },
+  {
+   "reel": "showreel-NN-tech-siri-limit",
+   "style": {
+    "reel": "showreel-tech-azure-outage",
+    "style": "glide",
+    "date": "2026-12-16"
+   },
+   "date": "2026-12-17"
   }
  ]
 }
