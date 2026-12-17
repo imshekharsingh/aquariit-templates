@@ -1,0 +1,284 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;800&family=Caveat:wght@700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000}
+.a{position:absolute}
+#cam{position:absolute;inset:0;overflow:hidden;transform-origin:270px 420px}
+#facade{left:0;top:0;width:540px;height:960px}
+#facTex{left:0;top:0;width:540px;height:960px;opacity:.5;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,.035) 2px 38px)}
+#pave{left:0;top:900px;width:540px;height:60px}
+#spill{left:20px;top:880px;width:500px;height:120px;border-radius:50%;opacity:0;filter:blur(10px)}
+#sill{left:28px;top:896px;width:484px;height:12px;border-radius:3px}
+/* interior seen through the door */
+#inside{left:54px;top:184px;width:432px;height:702px;overflow:hidden}
+#wall{left:-40px;top:-40px;width:512px;height:782px}
+.shelf{left:20px;width:470px;height:10px;border-radius:3px}
+.loaf{height:30px;border-radius:16px 16px 8px 8px}
+#counter{left:-10px;top:470px;width:460px;height:240px;border-radius:10px 10px 0 0}
+#counterTop{left:-10px;top:462px;width:460px;height:14px;border-radius:6px}
+.lamp{top:-20px;width:2px;height:96px}
+.shade{width:70px;height:34px;border-radius:36px 36px 6px 6px}
+.bulb{width:40px;height:16px;border-radius:50%}
+.lpool{width:240px;height:110px;border-radius:50%;filter:blur(14px)}
+#inBlur{left:0;top:0;width:432px;height:702px;filter:blur(2.6px)}
+#inDim{left:0;top:0;width:432px;height:702px}
+/* the door */
+#door{left:40px;top:170px;width:460px;height:730px;transform-origin:0 50%}
+#frame{left:0;top:0;width:460px;height:730px;border-radius:4px;padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#glass{left:14px;top:14px;width:432px;height:702px;overflow:hidden}
+#tint{inset:0}
+.refl{top:-200px;height:1100px;transform:rotate(24deg)}
+#rim{inset:0;border-radius:1px}
+#spec{left:0;top:0;width:432px;height:2px}
+#name{left:0;top:42px;width:432px;text-align:center;font:400 36px/40px 'Instrument Serif';letter-spacing:.06em}
+#nameSub{left:0;top:84px;width:432px;text-align:center;font:500 13px/16px 'DM Mono';letter-spacing:.3em}
+#handle{left:384px;top:296px;width:16px;height:180px;border-radius:8px}
+#handleSh{left:396px;top:300px;width:10px;height:180px;border-radius:6px;filter:blur(5px)}
+#smudge{left:196px;top:166px;width:96px;height:72px;border-radius:50%}
+#ring{left:0;top:0;width:432px;height:702px;overflow:visible}
+.drop{border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%}
+.dash{position:absolute;width:22px;height:8px;border-radius:4px}
+.leaf{position:absolute;width:22px;height:22px}
+#bandU{left:0;top:175px;width:432px;height:22px}
+#bandL{left:0;top:382px;width:432px;height:22px}
+.glint{position:absolute;top:-10px;width:60px;height:42px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(4px);mix-blend-mode:screen}
+.mark{position:absolute;width:12px;height:12px;border-radius:50%}
+/* front layer */
+#cup{left:62px;top:792px;width:104px;height:112px}
+#lid{left:0;top:0;width:96px;height:22px}
+#steam{left:0;top:0;width:120px;height:140px;overflow:visible}
+/* tape */
+#tape{left:6px;top:150px;width:44px;height:760px;overflow:hidden}
+#tapeBody{left:0;top:0;width:44px;height:760px}
+#tapeCase{left:-8px;top:118px;width:66px;height:58px;border-radius:12px}
+.tag{left:0;top:0;padding:0 16px;height:48px;border-radius:24px;font:800 30px/48px 'Inter Tight';white-space:nowrap}
+#pencil{left:0;top:0;width:30px;height:250px;transform-origin:15px 0}
+/* hook + captions */
+#hook{left:0;top:34px;width:540px;text-align:center;font-family:'Instrument Serif'}
+#h1{font-size:46px;line-height:50px}
+#h2{font-size:72px;line-height:76px}
+#h2 em{font-style:italic}
+#cap{left:30px;top:720px;width:480px;text-align:center}
+#capIn{display:inline-block;border-radius:20px;padding:10px 22px;font:600 31px/40px 'Inter Tight';box-shadow:0 8px 20px rgba(0,0,0,.28)}
+#capIn u{text-decoration:none;border-bottom:3px solid}
+#endl{left:0;top:712px;width:540px;text-align:center;opacity:0}#endl span{display:inline-block;padding:6px 30px;border-radius:24px;font:600 56px/70px 'Inter Tight'}
+#vig{inset:0;pointer-events:none}
+#sweep{left:-300px;top:-100px;width:260px;height:1200px;transform:rotate(16deg);mix-blend-mode:screen;opacity:0;filter:blur(18px)}
+</style></head><body>
+<div id="cam">
+ <div id="facade" class="a"></div><div id="facTex" class="a"></div>
+ <div id="pave" class="a"></div><div id="spill" class="a"></div>
+ <div id="inside" class="a"><div id="inBlur" class="a">
+  <div id="wall" class="a"></div>
+  <div id="l1" class="a lamp" style="left:110px"></div><div id="l2" class="a lamp" style="left:320px"></div>
+  <div id="p1" class="a lpool" style="left:0;top:110px"></div><div id="p2" class="a lpool" style="left:200px;top:110px"></div>
+  <div id="sh1" class="a shade" style="left:76px;top:70px"></div><div id="sh2" class="a shade" style="left:286px;top:70px"></div>
+  <div id="b1" class="a bulb" style="left:91px;top:96px"></div><div id="b2" class="a bulb" style="left:301px;top:96px"></div>
+  <div class="a shelf" style="top:250px"></div><div class="a shelf" style="top:345px"></div>
+  <div id="loaves" class="a" style="left:0;top:0;width:432px;height:470px"></div>
+  <div id="counterTop" class="a"></div><div id="counter" class="a"></div>
+ </div><div id="inDim" class="a"></div></div>
+ <div id="door" class="a">
+  <div id="frame" class="a"></div>
+  <div id="glass" class="a">
+   <div id="tint" class="a"></div>
+   <div id="r1" class="a refl" style="left:40px;width:90px"></div><div id="r2" class="a refl" style="left:200px;width:36px"></div><div id="r3" class="a refl" style="left:300px;width:140px"></div>
+   <div id="name" class="a">Fern &amp; Crumb</div><div id="nameSub" class="a">BAKERY · EST 1931</div>
+   <div id="smudge" class="a"></div>
+   <div id="drops" class="a" style="inset:0"></div>
+   <div id="bandU" class="a"></div><div id="bandL" class="a"></div>
+   <div id="marks" class="a" style="inset:0"></div>
+   <svg id="ring" class="a" viewBox="0 0 432 702"><ellipse id="ringE" cx="0" cy="0" rx="1" ry="1" fill="none" stroke-width="3" opacity="0"/>
+    <path id="ringP" d="M 296 196 C 300 160 250 148 222 152 C 186 158 176 196 196 226 C 214 252 276 250 292 226 C 300 214 302 204 298 192" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
+   <div id="rim" class="a"></div><div id="spec" class="a"></div>
+  </div>
+  <div id="handleSh" class="a"></div><div id="handle" class="a"></div>
+ </div>
+ <div id="sweep" class="a"></div>
+ <div id="tape" class="a"><div id="tapeBody" class="a"></div></div><div id="tapeCase" class="a"></div>
+ <div id="tagU" class="a tag">1.4–1.6 m</div><div id="tagL" class="a tag">0.85–1.0 m</div>
+ <div id="cup" class="a"><svg width="104" height="112" viewBox="0 0 104 112" style="position:absolute;left:0;top:0;overflow:visible">
+  <path id="cupBody" d="M14 22 L90 22 L80 108 Q52 114 24 108 Z"/><path id="cupSleeve" d="M19 50 L85 50 L81 82 L23 82 Z"/>
+  <ellipse id="cupTop" cx="52" cy="22" rx="38" ry="7"/><ellipse id="coffee" cx="52" cy="23" rx="33" ry="5"/>
+  <path id="cupHi" d="M24 28 L30 100" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/></svg>
+  <svg id="steam" class="a" viewBox="0 0 120 140" style="left:-8px;top:-130px;width:120px;height:140px"><path id="st1" d="M48 130 C 30 100 66 86 48 56 C 34 34 58 20 50 4" fill="none" stroke-width="5" stroke-linecap="round"/><path id="st2" d="M70 130 C 56 104 86 90 70 62 C 58 42 78 30 72 14" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+ </div>
+ <div id="lid" class="a"><svg width="96" height="22" viewBox="0 0 96 22"><path id="lidP" d="M4 14 Q4 4 18 4 L78 4 Q92 4 92 14 L92 18 L4 18 Z"/><rect id="lidR" x="0" y="15" width="96" height="6" rx="3"/></svg></div>
+ <svg id="pencil" class="a" viewBox="0 0 30 250"><polygon id="pTip" points="15,0 7,26 23,26"/><polygon points="15,0 12,9 18,9" fill="#2a2620"/><rect id="pBody" x="7" y="26" width="16" height="190" rx="2"/><rect id="pHi" x="9" y="26" width="5" height="190"/><rect x="7" y="216" width="16" height="10" fill="#b7b2a6"/><rect x="7" y="226" width="16" height="22" rx="4" fill="#e7a2a0"/></svg>
+ <div id="vig" class="a"></div>
+</div>
+<div id="hook" class="a"><div id="h1">You walked into</div><div id="h2">the <em id="hg">glass.</em></div></div>
+<div id="cap" class="a"><span id="capIn"></span></div>
+<div id="endl" class="a"><span id="endS">Now you know.</span></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), ei=x=>x*x*x, eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const TH={
+ A:{name:'A  Evening bakery (Ref 42 indigo + ember)',facade:'linear-gradient(180deg,#191a31 0%,#16172c 50%,#0f1020 100%)',pave:'linear-gradient(180deg,#22223a,#0c0c14)',
+    wall:'radial-gradient(70% 55% at 50% 30%,#f0b48a 0%,#d9785a 38%,#7a3524 75%,#3a1810 100%)',shelf:'#4a2416',loaf:['#e6a565','#c9824a','#a86232'],counter:'linear-gradient(180deg,#5c2a1a,#2e140c)',counterTop:'#f3e9df',
+    lamp:'#2a1108',shade:'linear-gradient(180deg,#ffd2bf,#d9785a)',bulb:'#fff1e8',lpool:'rgba(255,214,170,.75)',inDim:'rgba(10,8,20,0)',
+    frame:'linear-gradient(180deg,#3a3b52 0%,#25263f 50%,#1b1c30 100%)',frameRim:'#ffd2bf',tint:'rgba(140,160,220,.10)',refl:'rgba(170,185,255,.16)',rim:'rgba(150,220,215,.55)',
+    nameC:'#e9b277',handle:'linear-gradient(90deg,#6b5a52,#ffd2bf 40%,#c9a58f 60%,#4a3a34)',fix:'#8fe3e8',fixGlow:'143,227,232',alert:'#ff5a3c',ink:'#ecede9',hookG:'#ff6a4a',
+    capBg:'rgba(12,12,22,.84)',capInk:'#ecede9',cup:'#f3e9df',sleeve:'#da7657',lidC:'#f3e9df',coffee:'#5a2e16',steam:'rgba(255,240,230,.55)',pen:'#ff5a3c',penHi:'#ff8a70',
+    tape:'linear-gradient(90deg,#d9b44a,#f5d777 50%,#c69c34)',tapeInk:'#2a1108',tapeCase:'linear-gradient(180deg,#3a3b52,#1b1c30)',tagBg:'#8fe3e8',tagInk:'#0c1022',
+    spill:'rgba(255,190,140,.55)',sweep:'rgba(255,200,160,.0)',vig:'radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,8,.5) 100%)',dusk:true},
+ B:{name:'B  Daylight stone (last approved Turns Out look)',facade:'linear-gradient(180deg,#e9e5dc 0%,#e0dbd1 55%,#d2ccc1 100%)',pave:'linear-gradient(180deg,#c9c3b8,#b3ad a2)'.replace(' a2','a2'),
+    wall:'radial-gradient(70% 55% at 50% 30%,#fffaf0 0%,#f1e6d2 45%,#d6c7ad 100%)',shelf:'#8a6d4a',loaf:['#d79b58','#bf7f3c','#9e6128'],counter:'linear-gradient(180deg,#9a7a55,#6e5236)',counterTop:'#fbf7ef',
+    lamp:'#2b2621',shade:'linear-gradient(180deg,#3a332d,#1e1a17)',bulb:'#fff6dc',lpool:'rgba(255,236,190,.7)',inDim:'rgba(255,255,255,0)',
+    frame:'linear-gradient(180deg,#3a332d 0%,#2b2621 50%,#1e1a17 100%)',frameRim:'#e2c9a0',tint:'rgba(200,225,230,.16)',refl:'rgba(255,255,255,.34)',rim:'rgba(110,170,160,.7)',
+    nameC:'#a8823c',handle:'linear-gradient(90deg,#1e1a17,#c9a56b 40%,#8d6a3c 60%,#1e1a17)',fix:'#1f8a74',fixGlow:'31,138,116',alert:'#cf3b25',ink:'#17150F',hookG:'#cf3b25',
+    capBg:'rgba(255,255,255,.93)',capInk:'#17150F',cup:'#ffffff',sleeve:'#a8823c',lidC:'#2b2621',coffee:'#5a3a1e',steam:'rgba(120,110,100,.45)',pen:'#cf3b25',penHi:'#e0614c',
+    tape:'linear-gradient(90deg,#e0b83c,#f8dc6a 50%,#c99f2a)',tapeInk:'#17150F',tapeCase:'linear-gradient(180deg,#3a332d,#1e1a17)',tagBg:'#1f8a74',tagInk:'#ffffff',
+    spill:'rgba(255,230,170,.6)',sweep:'rgba(255,255,255,.9)',vig:'radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,0) 62%,rgba(60,50,40,.16) 100%)'},
+ C:{name:'C  Teal and gold shopfront (Ref 41)',facade:'linear-gradient(180deg,#1d6a63 0%,#155550 55%,#0f3f3b 100%)',pave:'linear-gradient(180deg,#1a2a28,#0a1110)',
+    wall:'radial-gradient(70% 55% at 50% 30%,#fff3dc 0%,#f2d9a8 45%,#b98a4a 100%)',shelf:'#6b4a24',loaf:['#e2a55c','#c8853e','#a5652a'],counter:'linear-gradient(180deg,#0e4440,#082a27)',counterTop:'#e7f2f0',
+    lamp:'#0e2f2c',shade:'linear-gradient(180deg,#f7c766,#c98a1c)',bulb:'#fff8e6',lpool:'rgba(255,230,170,.75)',inDim:'rgba(0,0,0,0)',
+    frame:'linear-gradient(180deg,#1a2a28 0%,#132120 50%,#0a1110 100%)',frameRim:'#f2aa30',tint:'rgba(190,230,225,.12)',refl:'rgba(230,255,250,.26)',rim:'rgba(150,215,205,.65)',
+    nameC:'#f2aa30',handle:'linear-gradient(90deg,#5a3c0c,#ffd88a 40%,#e0a03a 60%,#5a3c0c)',fix:'#155550',fixGlow:'21,85,80',alert:'#ff5a3c',ink:'#e9f3f1',hookG:'#ff7a5c',
+    capBg:'rgba(8,28,26,.86)',capInk:'#e9f3f1',cup:'#e7f2f0',sleeve:'#2a8f86',lidC:'#e7f2f0',coffee:'#5a3a1e',steam:'rgba(240,255,250,.5)',pen:'#ff5a3c',penHi:'#ff8a70',
+    tape:'linear-gradient(90deg,#d9a02a,#f7cf62 50%,#b8841c)',tapeInk:'#0e2f2c',tapeCase:'linear-gradient(180deg,#1a2a28,#0a1110)',tagBg:'#f2aa30',tagInk:'#0e2f2c',
+    spill:'rgba(255,220,150,.55)',sweep:'rgba(255,255,240,.8)',vig:'radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,0) 58%,rgba(0,10,8,.42) 100%)'}};
+const th=TH[(location.hash||'#A').slice(1)]||TH.A;
+// ---- build static pieces ----
+function S(id,css){Object.assign($(id).style,css)}
+S('facade',{background:th.facade});S('pave',{background:th.pave});S('wall',{background:th.wall});
+document.querySelectorAll('.shelf').forEach(e=>e.style.background=th.shelf);
+S('counter',{background:th.counter});S('counterTop',{background:th.counterTop});
+['l1','l2'].forEach(i=>S(i,{background:th.lamp}));['sh1','sh2'].forEach(i=>S(i,{background:th.shade}));['b1','b2'].forEach(i=>S(i,{background:th.bulb,boxShadow:'0 0 26px 10px '+th.bulb}));
+['p1','p2'].forEach(i=>S(i,{background:'radial-gradient(closest-side,'+th.lpool+',rgba(0,0,0,0))'}));
+S('frame',{background:th.frame,boxShadow:'inset 0 1.5px 0 '+th.frameRim+', inset 1px 0 0 rgba(255,255,255,.08), 0 0 0 rgba(0,0,0,0)'});
+S('tint',{background:th.tint});['r1','r2','r3'].forEach(i=>S(i,{background:'linear-gradient(90deg,rgba(0,0,0,0),'+th.refl+',rgba(0,0,0,0))'}));
+S('rim',{boxShadow:'inset 0 0 0 3.5px '+th.rim+', inset 0 0 18px rgba(255,255,255,.06)'});
+S('spec',{background:'linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85) 20%,rgba(255,255,255,.85) 80%,rgba(255,255,255,0))'});
+S('name',{color:th.nameC});S('nameSub',{color:th.nameC});S('handle',{background:th.handle});S('handleSh',{background:'rgba(0,0,0,.35)'});
+S('smudge',{background:'radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,255,255,.36) 50%,rgba(255,255,255,.12) 78%,rgba(255,255,255,0))',boxShadow:'inset 0 -3px 8px rgba(0,0,0,.10)',filter:'blur(1px)'});
+$('ringP').setAttribute('stroke',th.alert);$('ringE').setAttribute('stroke','rgba(255,255,255,.9)');
+S('hook',{color:th.ink,textShadow:th.dusk||th.ink!=='#17150F'?'0 2px 18px rgba(0,0,0,.45)':'none'});S('hg',{color:th.hookG});
+S('capIn',{background:th.capBg,color:th.capInk});S('endS',{color:th.capInk,background:th.capBg});
+$('cupBody').setAttribute('fill',th.cup);$('cupSleeve').setAttribute('fill',th.sleeve);$('cupTop').setAttribute('fill',th.cup);$('coffee').setAttribute('fill',th.coffee);$('cupHi').setAttribute('stroke','#ffffff');
+$('lidP').setAttribute('fill',th.lidC);$('lidR').setAttribute('fill',th.lidC);
+$('st1').setAttribute('stroke',th.steam);$('st2').setAttribute('stroke',th.steam);
+$('pTip').setAttribute('fill','#e8c99a');$('pBody').setAttribute('fill',th.pen);$('pHi').setAttribute('fill',th.penHi);
+S('tapeBody',{background:th.tape});S('tapeCase',{background:th.tapeCase,boxShadow:'inset 0 1.5px 0 rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.4)'});
+['tagU','tagL'].forEach(i=>S(i,{background:th.tagBg,color:th.tagInk,boxShadow:'0 8px 20px rgba(0,0,0,.35)'}));
+S('spill',{background:'radial-gradient(closest-side,'+th.spill+',rgba(0,0,0,0))'});S('sweep',{background:'linear-gradient(90deg,rgba(255,255,255,0),'+th.sweep+',rgba(255,255,255,0))'});
+S('vig',{background:th.vig});
+// loaves
+(function(){const I=$('inBlur');for(let i=0;i<5;i++){const d=document.createElement('div');d.className='a';d.style.cssText=`left:${34+i*58}px;top:440px;width:46px;height:24px;border-radius:24px 24px 6px 6px;background:linear-gradient(180deg,${th.loaf[0]},${th.loaf[1]});box-shadow:inset 0 2px 0 rgba(255,255,255,.35)`;I.appendChild(d)}
+ const dome=document.createElement('div');dome.className='a';dome.style.cssText=`left:322px;top:388px;width:86px;height:78px;border-radius:44px 44px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.08));box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)`;I.appendChild(dome);
+ const cake=document.createElement('div');cake.className='a';cake.style.cssText=`left:336px;top:426px;width:58px;height:38px;border-radius:6px;background:linear-gradient(180deg,${th.counterTop},${th.loaf[0]})`;I.appendChild(cake);
+ const menu=document.createElement('div');menu.className='a';menu.style.cssText=`left:150px;top:150px;width:132px;height:56px;border-radius:6px;background:${th.shelf};opacity:.9`;I.appendChild(menu)})();
+(function(){const L=$('loaves');const rows=[[218,[30,92,150,214,282,344]],[313,[44,112,176,240,300,362]]];let k=0;
+ for(const [y,xs] of rows) for(const x of xs){const d=document.createElement('div');d.className='a loaf';const w=48+(k*13%18);
+  d.style.cssText+=`left:${x}px;top:${y}px;width:${w}px;background:linear-gradient(180deg,${th.loaf[0]},${th.loaf[k%3]} 60%,${th.loaf[2]});box-shadow:inset 0 2px 0 rgba(255,255,255,.35)`;L.appendChild(d);k++}})();
+// tape ticks
+(function(){const T=$('tapeBody');const px=702/2.1/1000*1; // ~334 px per m on the glass (door 730 for ~2.1 m)
+ for(let mm=0;mm<=2100;mm+=50){const y=886-170-mm*0.3476+0; const big=mm%100===0;const d=document.createElement('div');
+  d.style.cssText=`position:absolute;left:0;top:${750-mm*0.3476}px;width:${big?18:9}px;height:2px;background:${th.tapeInk}`;T.appendChild(d);
+  if(mm%500===0&&mm>0){const n=document.createElement('div');n.textContent=(mm/1000).toFixed(1);n.style.cssText=`position:absolute;left:19px;top:${741-mm*0.3476}px;font:500 13px/16px 'DM Mono';color:${th.tapeInk}`;T.appendChild(n)}}})();
+// bands
+function band(id,kind){const B=$(id);const x0=(432-406)/2;const out=[];for(let i=0;i<13;i++){const d=document.createElement('div');
+ if(kind==='dot'&&i%6===0){d.className='leaf';d.innerHTML=`<svg viewBox="0 0 22 22" width="22" height="22"><path d="M11 1 C 20 6 20 16 11 21 C 2 16 2 6 11 1 Z" fill="${th.fix}" opacity=".95"/><path d="M11 4 L11 19" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/></svg>`}
+ else{d.className=kind==='dot'?'dot':'dash';d.style.background=th.fix;d.style.boxShadow='inset 0 1px 0 rgba(255,255,255,.55), 0 0 10px rgba('+th.fixGlow+',.35)';}
+ d.style.left=(x0+i*32)+'px';d.style.top=(kind==='dash'?7:0)+'px';B.appendChild(d);out.push(d)}
+ const g=document.createElement('div');g.className='glint';B.appendChild(g);return {els:out,g}}
+const BU=band('bandU','dot'), BL=band('bandL','dash');
+// A2 pencil sketch marks (4 dots right of the smudge)
+const MK=[];for(let i=0;i<4;i++){const m=document.createElement('div');m.className='mark';m.style.cssText+=`left:${318+i*26}px;top:180px;background:${th.fix};box-shadow:0 0 8px rgba(${th.fixGlow},.6)`;$('marks').appendChild(m);MK.push(m)}
+// drops
+const DR=[];[[110,520,10],[134,548,7],[160,506,8],[96,572,6],[188,540,5]].forEach(([x,y,r])=>{const d=document.createElement('div');d.className='a drop';d.style.cssText+=`left:${x}px;top:${y}px;width:${r}px;height:${r*1.25}px;background:${th.coffee};opacity:.75`;$('drops').appendChild(d);DR.push([d,x,y,r])});
+// voice (planned times; pinned later from voicecheck)
+const LINES=[[0.2,'You walked straight into a glass door.'],[3.2,"It's not your fault. Clean glass is almost invisible."],[7.0,"Turns out, that's why shop doors wear those stickers."],[10.6,"In England, the rules ask for marks at two heights, so the glass can't hide."],[15.6,'Now you know what those dots are for.']];
+const ENDS=[2.7,6.6,9.8,15.0,17.6];const KEY={invisible:1,stickers:1,heights:1,dots:1,hide:1};
+function caption(t){const ci=$('capIn');if(t<3.2||t>17.4){ci.style.opacity=0;return}ci.style.opacity=1;
+ let li=0;for(let i=0;i<LINES.length;i++)if(t>=LINES[i][0])li=i;const w=LINES[li][1].split(' ');const a=LINES[li][0],b=ENDS[li];
+ const wi=Math.min(w.length-1,Math.floor(cl((t-a)/(b-a))*w.length));const off=Math.floor(wi/4)*4;
+ ci.innerHTML=w.slice(off,off+4).map((x,k)=>{const raw=x.replace(/[^a-z]/gi,'').toLowerCase();const s=k+off===wi;return s?`<u style="border-color:${th.fix}">${x}</u>`:(KEY[raw]&&k+off<wi?`<span style="color:${th.capInk}">${x}</span>`:x)}).join(' ')}
+// glass anchor in page coords
+const GX=54,GY=184;
+function seek(t){
+ // camera: breathe + recoil 0.9 + push in beat 5
+ const rec=Math.sin(seg(t,0,1.1)*Math.PI)*.025*(1-seg(t,0,1.1));
+ const push=eo(seg(t,15.7,16.6))*.06*(1-eio(seg(t,18.7,19.2)));
+ const br=Math.sin(t*1.3)*.004;
+ $('cam').style.transform=`scale(${1+br-rec+push}) translateY(${Math.sin(t*1.9)*1.5}px)`;
+ // impact: shudder + ring (clock starts .4 s into the bump)
+ const sh=t<.18?Math.sin(t*90)*3*(1-t/.18):0;
+ const sw=eio(seg(t,16.6,17.1))*(1-eio(seg(t,18.6,19.0)));
+ $('door').style.transform=`perspective(1400px) translateX(${sh}px) rotateY(${-62*sw}deg)`;
+ const rk=seg(t,0,.7);const E=$('ringE');E.setAttribute('cx',246);E.setAttribute('cy',196);E.setAttribute('rx',30+150*eo(rk));E.setAttribute('ry',24+110*eo(rk));E.setAttribute('opacity',(1-rk)*.9);
+ // smudge: on from 0, wiped by the band edge at ~8.8
+ const wipe=seg(t,8.6,9.0);$('smudge').style.opacity=(1-wipe)*(1-seg(t,18.9,19.2))+seg(t,18.9,19.2);
+ // visibility of glass: beat 2 vanish 4.0-4.8, back 6.4-7.8
+ const gone=eio(seg(t,3.8,4.6))*(1-eio(seg(t,6.4,7.8)));const vis=1-.9*gone;
+ ['r1','r2','r3'].forEach((i,k)=>{$(i).style.opacity=vis;$(i).style.transform=`rotate(24deg) translateX(${(t*6+k*30)%40-20+gone*260}px)`});
+ $('tint').style.opacity=vis;$('rim').style.opacity=.25+.75*vis;$('spec').style.opacity=.3+.7*vis;$('frame').style.opacity=1;
+ $('name').style.opacity=$('nameSub').style.opacity=.15+.85*vis;
+ // vanish cue: daylight sweep (B,C) or lamp out-shine (A)
+ if(th.dusk){const k=gone;$('inDim').style.background=`rgba(255,220,180,${.10*k})`;$('inBlur').style.filter=`blur(${2.6-1.6*k}px) brightness(${1+.25*k})`}
+ else{const s=seg(t,3.6,5.0);S('sweep',{opacity:Math.sin(s*Math.PI)*.85,transform:`rotate(16deg) translateX(${s*1100}px)`});$('inBlur').style.filter=`blur(${2.6-1.6*gone}px)`}
+ // lamps sway
+ const sway=Math.sin((t-2.7)*5)*Math.exp(-Math.max(0,t-2.7)*1.4)*(t>2.7?6:0)+Math.sin(t*1.1)*1.2;
+ [['sh1','b1','l1','p1',76,91,110],['sh2','b2','l2','p2',286,301,320]].forEach(([s,b,l,p,sx,bx,lx])=>{$(s).style.transform=`translateX(${sway}px)`;$(b).style.transform=`translateX(${sway}px)`;$(l).style.transform=`skewX(${-sway*.6}deg)`;
+  $(b).style.opacity=.85+.15*Math.sin(t*7+sx)});
+ // coffee drops run down 0-2.2
+ DR.forEach(([d,x,y,r],i)=>{const k=eo(seg(t,0,2.2+i*.2));d.style.transform=`translateY(${k*(60+i*14)}px) scaleY(${1+k*.6})`;d.style.opacity=.75*(1-seg(t,8.6,9.2))+.75*seg(t,18.9,19.2)});
+ // lid: popped, flies and lands at 1.4, snaps back at 9.6
+ const lf=seg(t,-0.45,1.4);const back9=eio(seg(t,9.5,9.85))*(1-seg(t,18.8,19.0));
+ let lx=62+4+lf*150, ly=792-30-Math.sin(lf*Math.PI)*90+lf*(905-792+30-20)*lf, lr=lf*260;
+ if(t>=1.4){lx=216;ly=885;lr=180+Math.sin((t-1.4)*16)*8*Math.exp(-(t-1.4)*5)}
+ const hx=66,hy=787;lx=lx+(hx-lx)*back9;ly=ly+(hy-ly)*back9;lr=lr*(1-back9);
+ $('lid').style.transform=`translate(${lx}px,${ly}px) rotate(${lr}deg)`;
+ // cup wobble at impact and lid back
+ $('cup').style.transform=`rotate(${Math.sin(t*14)*4*Math.exp(-t*2)+Math.sin((t-9.6)*16)*3*(t>9.6?Math.exp(-(t-9.6)*4):0)}deg)`;$('cup').style.transformOrigin='50% 100%';
+ $('coffee').setAttribute('opacity',1);
+ // steam 17.0+
+ const stm=seg(t,16.9,17.5)*(1-seg(t,18.7,19.1));['st1','st2'].forEach((i,k)=>{const L=$(i);L.style.strokeDasharray='160';L.style.strokeDashoffset=160*(1-stm)+((t*40+k*30)%160)*stm*.0;L.style.opacity=stm*(.7+.3*Math.sin(t*3+k));L.style.transform=`translateX(${Math.sin(t*2+k)*4}px)`});
+ // A2 pencil marks 0.6-1.0, fade 3.1-3.5
+ MK.forEach((m,i)=>{const k=seg(t,.6+i*.1,.7+i*.1);m.style.transform=`scale(${back(k)})`;m.style.opacity=k*(1-seg(t,3.1,3.5))});
+ // ring: 30 % drawn at 0, done .4; fades when the smudge is wiped
+ const RL=$('ringP').getTotalLength();const rp=.3+.7*eo(seg(t,0,.4));$('ringP').style.strokeDasharray=RL;$('ringP').style.strokeDashoffset=RL*(1-rp);$('ringP').style.opacity=1-seg(t,8.5,8.8);
+ // band U: pencil wipe 8.4-8.85 (lands on "stickers" ~9.3 with pop)
+ const wU=seg(t,8.4,8.9), wL=seg(t,12.4,12.85);
+ BU.els.forEach((d,i)=>{const k=seg(t,8.4+i*.035,8.6+i*.035);d.style.transform=`scale(${k>0?back(k):0}) translateY(${Math.sin(t*2+i)*.4}px)`;d.style.opacity=k>0?(1-seg(t,18.8,19.1)):0;
+  const pulse=Math.max(0,1-Math.abs(t-13.6-i*.02)/.2);d.style.filter=`brightness(${1+.6*pulse})`});
+ BL.els.forEach((d,i)=>{const k=seg(t,12.4+i*.035,12.6+i*.035);d.style.transform=`scale(${k>0?back(k):0})`;d.style.opacity=k>0?(1-seg(t,18.8,19.1)):0;
+  const pulse=Math.max(0,1-Math.abs(t-13.6-i*.02)/.2);d.style.filter=`brightness(${1+.6*pulse})`});
+ const gl=(B,a)=>{const k=seg(t,a,a+.6);B.g.style.left=(-60+k*500)+'px';B.g.style.opacity=k>0&&k<1?1:0};
+ if(t<12)gl(BU,9.0);else if(t<15)gl(BU,13.5);else gl(BU,16.1);
+ if(t<15)gl(BL,13.0);else gl(BL,16.25);
+ // tape drop 10.8 (overshoot), retract 14.4
+ const td=back(seg(t,10.8,11.25))*(1-ei(seg(t,14.4,14.7)));$('tape').style.clipPath=`inset(0 0 ${100-100*cl(td,0,1.06)}% 0)`;
+ $('tape').style.opacity=td>0?1:0;$('tapeCase').style.opacity=seg(t,10.6,10.8)*(1-seg(t,14.7,14.9));$('tapeCase').style.transform=`translateY(${(1-eo(seg(t,10.6,10.8)))*-80}px) rotate(${Math.sin((t-14.4)*30)*4*(t>14.4&&t<14.8?1:0)}deg)`;
+ // tags fly from the tape onto the bands (K2-style token act)
+ const tg=(id,a,ty,yb)=>{const k=eo(seg(t,a,a+.37));const fx=20, fy=ty, tx=GX+426-$(id).offsetWidth, tyy=yb;const x=fx+(tx-fx)*k, y=fy+(tyy-fy)*k-Math.sin(k*Math.PI)*60;
+  $(id).style.transform=`translate(${x}px,${y}px) scale(${.7+.3*k})`;$(id).style.opacity=seg(t,a-.05,a)*(1-seg(t,16.2,16.5))};
+ tg('tagU',11.4,GY+186-20,GY+175-58);tg('tagL',13.0,GY+393-20,GY+382-58);
+ // pencil path
+ const P={x:GX,y:GY};let px,py,rot=-24,vis2=1;const RP=$('ringP');
+ if(t<.45){const pt=RP.getPointAtLength(RL*rp);px=P.x+pt.x;py=P.y+pt.y}
+ else if(t<.6){const k=eio(seg(t,.45,.6));px=P.x+298+(318-298)*k;py=P.y+192-6*k}
+ else if(t<1.05){const k=seg(t,.6,1.05);px=P.x+324+k*78;py=P.y+186-Math.abs(Math.sin(k*Math.PI*4))*10}
+ else if(t<1.6){const k=eio(seg(t,1.05,1.6));px=P.x+402+k*200;py=P.y+186-k*320;rot=-24+k*20}
+ else if(t<5.6){vis2=0;px=600;py=-200}
+ else if(t<6.1){const k=eio(seg(t,5.6,6.1));px=620-(620-270)*k;py=760+40*(1-k)}           // underline "invisible" in the pill
+ else if(t<6.4){const k=seg(t,6.1,6.4);px=200+k*150;py=770}
+ else if(t<8.4){const k=eio(seg(t,6.6,8.4));px=350+(GX+10-350)*k;py=770+(GY+186-770)*k}
+ else if(t<8.9){px=GX+10+wU*412;py=GY+186+Math.sin(wU*20)*3}
+ else if(t<12.4){const k=eio(seg(t,9.0,12.4));px=GX+422+(GX+10-GX-422)*k;py=GY+186+(GY+393-GY-186)*k;rot=-24+Math.sin(k*Math.PI)*10}
+ else if(t<12.9){px=GX+10+wL*412;py=GY+393+Math.sin(wL*20)*3}
+ else {const k=eio(seg(t,13.0,13.6));px=GX+422+k*200;py=GY+393-k*400;if(k>=1)vis2=0}
+ $('pencil').style.transform=`translate(${px-15}px,${py}px) rotate(${180-rot}deg) scale(.78)`;$('pencil').style.opacity=vis2;
+ // hook stays; nudges on the bump
+ $('hook').style.transform=`translateY(${Math.sin(seg(t,0,.5)*Math.PI)*-4}px)`;$('hook').style.opacity=1;
+ caption(t);
+ // end line + warm spill on the door swing
+ $('endl').style.opacity=seg(t,17.4,17.7)*(1-seg(t,18.9,19.2));$('endl').style.transform=`translateY(${(1-eo(seg(t,17.4,17.8)))*20}px)`;
+ $('spill').style.opacity=sw*.9;$('inBlur').style.filter+=` brightness(${1+.2*sw})`;
+}
+window.seek=seek;document.fonts.ready.then(()=>{seek(0);window.__ready=true});
+</script></body></html>

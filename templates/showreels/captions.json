@@ -6427,5 +6427,54 @@
    "payoff": "tip",
    "source": "plan"
   }
+ },
+ "showreel-c3-glass-door": {
+  "channel": "c3",
+  "engine": "design",
+  "postOn": "2026-12-18",
+  "postAt": "14:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Walked into a glass door? 🚪 It's not your fault: clean glass is almost invisible.\n\nThat's why shop doors carry those dots and stripes. In England, the building rules ask for marks on glass doors at two heights: one band around 1.4 to 1.6 m, where your eyes are, and one around 0.85 to 1.0 m.\n\nSource: UK Approved Document K, Section 7 \"Manifestation of glazing\" (read Dec 2026). The bakery and its door are a drawn example.\n\nEver walked into one? One word: yes or no 👇 Send this to the friend who has.",
+  "about": "You walk into a shop's clean glass door; it's not your fault, clear glass is almost invisible, which is why the rules ask for marks on glass doors at two heights (UK Approved Document K, Section 7).",
+  "concept": "POV at a bakery's glass door, mid-bump; the glass vanishes in a daylight sweep; a pencil unrolls a band of dot stickers, a tape measure drops and two height tags land on two bands; the door swings open",
+  "cover": {
+   "t": 0.5,
+   "lines": [
+    "You walked into",
+    "the glass."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#designtips",
+   "#everydaydesign",
+   "#glassdoor",
+   "#hiddendetails",
+   "#turnsout"
+  ],
+  "keywords": [
+   "glass door stickers",
+   "why glass doors have dots",
+   "walked into glass door",
+   "glass door safety marks",
+   "manifestation on glazing",
+   "everyday design hidden reason"
+  ],
+  "palette": "black",
+  "refs": [
+   "Ref 42 grammar (still camera, one hero spot)",
+   "look board #1 B Daylight stone (client 17 Dec)"
+  ],
+  "style": {
+   "lengthS": 20.6,
+   "wordsPerS": 2.6,
+   "shotChanges": 0,
+   "hookType": "statement",
+   "look": "light",
+   "hero": "a bakery's clean glass door you just walked into, which gets a band of dot stickers at two heights",
+   "firstSecondTension": "yes",
+   "payoff": "fact"
+  }
  }
 }
