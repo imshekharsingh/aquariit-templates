@@ -2452,11 +2452,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PS !== 'undefined') PS.on({ lightAlpha: .12, score: [[0, 'tense'], [T.lbl, 'lift'], [T.press, 'resolve']] });
     // ---- sound: one cue per event ----
     var C = function(t, k, g, p){ KM.cue({ t: Math.max(0, t - .02), k: k, g: g, p: p || 0 }); };
-    C(.05, 'click', .07, -1); C(.3, 'underline', .04, 0); C(.62, 'underline', .04, 1); C(1.08, 'tap', .04, 2); C(1.28, 'tap', .04, 1);
+    C(.05, 'click', .07, -1); C(.3, 'rustle', .04, 0); C(.62, 'rustle', .04, 1); C(1.08, 'tap', .04, 2); C(1.28, 'tap', .04, 1);
     C(T.shut - .05, 'thud', .1, -4); C(T.shut + .3, 'whoosh', .04, -2); T.floors.forEach(function(f, i){ C(f, 'tick', .04, i); });
     C(2.45, 'snap', .05, 0); C(T.lift, 'swish', .06, 0); C(T.turn, 'click', .06, 2); C(T.unturn, 'click', .05, 0); C(T.drop, 'pop', .05, -1);
     C(T.back, 'chime', .04, 2); C(T.back + .1, 'whoosh', .05, 0); C(T.erase, 'rustle', .05, 0); C(T.retry2, 'tick', .04, -1); C(T.retry2 + .7, 'tick', .04, -2);
-    C(T.word, 'underline', .05, 1); C(T.close, 'underline', .04, 0); C(T.open, 'chime', .05, 3); C(T.note, 'rustle', .05, 1);
+    C(T.word, 'rustle', .05, 1); C(T.close, 'rustle', .04, 0); C(T.open, 'chime', .05, 3); C(T.note, 'rustle', .05, 1);
     C(T.press, 'click', .07, 2); C(T.press + .1, 'whoosh', .06, 1); C(T.press + .3, 'resolve', .05, 0);
     ['st', 'plateW', 'doors', 'bigC', 'note', 'pencil', 'hook', 'lO', 'lC'].forEach(function(id){ if ($(id)) KM.mark($(id)); });
     // ---- captions (kit pill, key words coloured) ----

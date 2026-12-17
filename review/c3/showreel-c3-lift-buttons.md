@@ -54,4 +54,4 @@ CURRENT DRAFT: none yet
 19. Journey: PASS: engine design, one live artboard changed in place (no scene journey)
 20. Depth: PASS: engine design: doors back layer, plate, symbol disc and pencil front layer
 PREMIUM: animation 8/10 (t 6.9 the triangles turn), cleanliness 8/10 (t 1.5 OPEN pencilled), premium 8/10 (t 16.3 doors bounce open) (builder)
-PREFLIGHT-ALL: PASS f6385deb (showreel-c3-lift-buttons, 64 s)
+PREFLIGHT-ALL: PASS b445e4e0 (showreel-c3-lift-buttons, 77 s)
