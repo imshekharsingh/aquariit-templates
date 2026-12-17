@@ -4234,3 +4234,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 17 Dec ~15:40 IST web 79-aspect Good + comment-question rule
 - Client tapped Good on 79 draft #9 (app #6, 34/50 shown as is on his call). draft.md transcribed from run 50014892812 log (DRAFT: PASS 94ebe52e), CLIENT lines + critic round 7 written; review gate PASS. Caption gets the comment question.
 - New rule, all channels (client 17 Dec): caption comment question line before the send/save line; end card may show it as quiet text (only exception to the 21 Oct no-CTA rule); no "DM us"; contact lives in the bio. design/runbook-reels.md, rules-tech P4, critic 0c.
+
+## 17 Dec 2026 ~16:10 IST: anchor-flip draft #2 lost its kit installs to a comment
+- Client picked onyx-amber (board 3); draft #2 (run 50025648840) is in the app at 34/50. Its critic found the payoff browser tiles missing: a `// ?pc=none ...` comment inserted mid-line before `PB.install(); PL.install(); tiles();` swallowed all three (same gotcha as 77's code card). Fixed (comment moved to the end); saved row uses the accent when the hero is dark (the onyx hero tinted it khaki). PREFLIGHT-ALL PASS 14d1340c. Draft #3 waits for the client's OK. Lesson: never put a // comment mid-line in a statement chain; probe the scene's DOM (children counts) after any one-line edit.
