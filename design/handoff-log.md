@@ -4156,3 +4156,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - 17 Dec ~11:25 IST: draft #4 run 49980371944 FAILED PACE 2.70 w/s (borderline TTS) -> line 1 "You tap Add to cart" (-2 words). Critic round 3 on the scene 37/50 NOT READY (3 notes): jolt on "jumps" 26 (button drops ~40 css), stepped-back card dimmed by an overlay (#cdim) not a filter (filter showed grain), height chip and box fade instead of squash. PREFLIGHT-ALL PASS 39bea974. Draft #5.
 - 17 Dec ~11:30 IST: critic round 4 on draft #5's scene 38/50 NOT READY (reload fold squashed text to .15 for 2 frames; jolt only 25 css). Fixes: fold max 62 deg (sy floor .45), jolt 42. PREFLIGHT-ALL PASS 1a24fc20. Draft #6 pushed while #5 still runs, to make the 14:00 slot.
 - 17 Dec ~11:55 IST: drafts #5 and #6 PASS (#6 = 1a24fc20 in the app). Critic round 5 38/50 NOT READY (jump lands 41 css; reload fold still .42 for one frame; market strip blocked: dribbble not reachable here). Plateau at 38: put to the client.
+
+## 17 Dec 2026 ~11:55 IST: Turns Out lift-buttons draft #1 Good
+- Draft run 49986666088 PASS ce9f31e5 (18.6 s, voice .85, at 0.2/3.7/7.5/11.5/14.95) = app draft #1; critic r3 38/50. Client tapped Good 11:49 IST (Feedback 34, read via asks.yml action feedback). CLIENT lines written, review gate PASS. Next: one render on main, unhide for 14:00 IST.
