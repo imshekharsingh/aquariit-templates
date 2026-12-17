@@ -4206,3 +4206,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~14:40 IST: app "Tools we tried" panel
 - Today > Studio > Tools we tried: one card per entry of design/tool-pocs.json (kit thread), served by GET /api/pocs (bundled at deploy). Card: name, plain status pill (Adopted / In part / Not adopted / Blocked), date + decision, before / after; tap for status, what we tried, cost, evidence. New entries show after the next merge.
+
+## 17 Dec 2026 ~15:00 IST: app stale views (client: "feels like something was cached")
+- API answers were already no-store and the service worker never caches /api; the stale feel came from the page's own copies. Now: a tap kept on the phone only bridges 15 min (the server's Feedback list is the truth), the saved journey is shown only if under 30 min old, Feedback re-reads on resume, an open reel page re-reads drafts and the look board on resume and every minute. Service worker v45 drops old shells.

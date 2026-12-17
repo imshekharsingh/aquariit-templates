@@ -1600,6 +1600,9 @@
       m.appendChild(el('span', 'n', TITLES[bd.reel] || label({ name: bd.reel }))); m.appendChild(el('span', 's', st.k === 'clip' ? '5 s clip in look ' + bd.react.v + ' · tap to watch, then Good or Not yet' : 'Board #' + bd.n + ' · ' + (bd.options || []).length + ' looks · tap to pick one')); b.appendChild(m);
       b.appendChild(el('span', 'pill2 act', st.k === 'clip' ? 'Clip' : 'Look')); b.appendChild(el('span', 'chev', '\u203a')); b.addEventListener('click', function(){ openReel(bd.reel); }); l.appendChild(b); }); }   // draft reactions {reel: {n: {v, at}}}, each reel's drafts (newest first), the newest draft of each live reel
   try { DREACT = JSON.parse(localStorage.getItem('studio-draft-react') || '{}') || {}; } catch (e) { DREACT = {}; }
+  // client 17 Dec 2026 ("at times I see Good / Not yet, at times not; feels cached"): a tap kept on this phone only bridges the minutes until the server's
+  // Feedback list confirms it. Older local answers are dropped on open, so the phone never hides buttons on the strength of an old local copy.
+  (function(){ var cut = new Date(Date.now() - 15 * 60e3).toISOString(); Object.keys(DREACT).forEach(function(r){ Object.keys(DREACT[r] || {}).forEach(function(n){ if (!DREACT[r][n] || String(DREACT[r][n].at || '') < cut) delete DREACT[r][n]; }); if (!Object.keys(DREACT[r] || {}).length) delete DREACT[r]; }); })();
   function dSave(){ try { localStorage.setItem('studio-draft-react', JSON.stringify(DREACT)); } catch (e) {} }
   function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && (st.k === 'waiting' || st.k === 'grading') && waitOpen(reelInfo(d.reel, d.at))
     && !LLATEST.some(function(bd){ return bd.reel === d.reel && String(bd.at || '') > String(d.at || ''); }); }); }   // closed reels and drafts superseded by a newer look board drop out (17 Dec 2026)   // graded 8/10 or better and not yet answered
@@ -2040,7 +2043,7 @@
   function jSchedule(){ clearTimeout(jTimer); if ((sec !== 'today' && sec !== 'reel') || document.hidden) return;
     var live = jLast && (jLast.reels || []).some(function(r){ return r.live; }); jTimer = setTimeout(jLoad, live ? 60000 : 300000); }
   // the last journey shows at once from this device (21 Nov 2026: "Journey takes time in populating"); the fresh one replaces it when it lands
-  try { var jc = JSON.parse(localStorage.getItem('studio-journey') || 'null'); if (jc && jc.reels) { jLast = jc; } } catch (e) {}
+  try { var jc = JSON.parse(localStorage.getItem('studio-journey') || 'null'); if (jc && jc.reels && (!jc.builtAt || Date.now() - Date.parse(jc.builtAt) < 30 * 60e3)) { jLast = jc; } } catch (e) {}   // 17 Dec 2026: a copy older than 30 min is not shown (it read as stale data)
   // a refresh does not redraw an open reel page while its video plays or a note is being typed (6 Dec 2026: the stills note box was wiped)
   function rBusy(){ var pg = document.getElementById('reel-page'), v = pg.querySelector('video'), t = pg.querySelector('textarea');
     return !!((v && !v.paused && !v.ended) || (t && !t.hidden && t.value.trim()) || pg.querySelector('.pdform')); }
@@ -2049,7 +2052,9 @@
     return fetch('/api/journey', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(j){ jLast = j; jAt = Date.now(); jShow(); try { localStorage.setItem('studio-journey', JSON.stringify(j)); } catch (e) {} }, function(){ if (!jLast) jNote.textContent = 'Could not load the status right now. Try again in a minute.'; else tRender(); })
       .then(rqLoad).then(jSchedule); }
-  document.addEventListener('visibilitychange', function(){ if (document.hidden) { clearTimeout(jTimer); clearTimeout(sTimer); } else if (sec === 'today' || sec === 'reel') { if (sec === 'today') sLoad(); if (Date.now() - jAt > 60000) jLoad(); else jSchedule(); } });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) { clearTimeout(jTimer); clearTimeout(sTimer); } else if (sec === 'today' || sec === 'reel') { if (sec === 'today') sLoad(); if (sec === 'reel' && reelName) { rDraftLoad(reelName); rLookLoad(reelName); } if (Date.now() - jAt > 60000) jLoad(); else jSchedule(); } });
+  // 17 Dec 2026: an open reel page re-reads its drafts and look board every minute (and on resume, above), so a new draft or a recorded answer shows without a manual refresh
+  setInterval(function(){ if (!document.hidden && sec === 'reel' && reelName) { rDraftLoad(reelName); rLookLoad(reelName); } }, 60000);
   go(sec);
   // "Needs you": each item has buttons that fit it (Yes / No, Done, or a short reply); the reply is stored and the item leaves the list.
   // Task 12 (owner, 27 Nov 2026): the list sits at the top of Today, and an ask about a reel or a preview shows its cover and name; a tap plays it right there.
@@ -2126,6 +2131,7 @@
     fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ text: v, channel: fbCh || null }) })
       .then(function(r){ if (!r.ok) throw 0; fbText.value = ''; fbSend.disabled = false; fbSend.textContent = 'Send'; fbLoad(); }).catch(function(){ fbSend.disabled = false; fbSend.textContent = 'Try again'; }); });
   fbLoad();
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) fbLoad(); });   // 17 Dec 2026: answers given on another device (or recorded from chat) show on resume
   // References: a link or a file (screenshot, short clip) with an optional note; Claude runs study the new ones and reply with a state and a note
   var refList = document.getElementById('ref-list'), refUrl = document.getElementById('ref-url'), refFile = document.getElementById('ref-file'), refNote = document.getElementById('ref-note'),
     refSend = document.getElementById('ref-send'), refMsg = document.getElementById('ref-msg'), refN = document.getElementById('ref-n'), refFname = document.getElementById('ref-fname'), refCh = '';
