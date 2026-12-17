@@ -4150,3 +4150,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - Same session ~11:20 IST: K2 code that acts shipped (scripts/kit/codeact.js, PT.act / PT.lines; kit-inline block codeact; starter head; required in kit-upgrades.json; test scripts/qa/codeact-kit-test.mjs; before/after on 79-aspect in /mnt/project-files/kit-upgrades/). storyboard-first 7b now points to it.
 ## 17 Dec 2026 ~10:30 IST: Tech topic mix (client)
 - design/rules-tech.md "TOPIC MIX": AI story every 2nd-3rd day (checked against the last 2 Tech reels), global news angle, a chosen region now and then. Read by the 20:40 Tech nightly build.
+
+## 17 Dec 2026 ~10:40 IST: Turns Out lift-buttons critic round 2 fixes
+- Critic r2 37/50 NOT READY, 3 MUSTs fixed: symbol-to-disc swap is one opaque disc (no double cross-fade), sticky note stays solid while it curls away, disc sits above the note and the note slides up-right while the disc is lifted (text clear). Stray underline dot at frame 0 hidden. PREFLIGHT-ALL PASS 97dd4cf6 (one flaky TEXT CLEAR at 10.25 s on the caption pill passed on re-run). Next: real-voice draft, critic confirm, client Good.
