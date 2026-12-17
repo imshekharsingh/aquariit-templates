@@ -21,17 +21,17 @@
  "dur": 20.6,
  "max_len": 21,
  "voice": {
-  "text": "You walked straight into a glass door. No, it's not your fault. Clean glass is almost invisible. Turns out, that's why shop doors carry those stickers. In England, the rules ask for marks at two heights, so the glass can't hide. Now you know what those dots are for.",
+  "text": "You walked straight into a glass door. No, it's really not your fault. Clean glass is almost invisible. Turns out, that's why shop doors carry those stickers. In England, the rules ask for marks at two heights, so the glass can't hide. Now you know what those dots are for.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
   "at": [
    0.2,
-   3.0,
+   2.9,
    5.05,
    7.85,
    11.6,
-   17.3
+   17.2
   ]
  },
  "qa": {
