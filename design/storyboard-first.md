@@ -40,3 +40,16 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    `node scripts/look-board.mjs status <reel>`: WAITING -> stop; NONE -> new samples; PICKED X -> the draft in look X. (The 5 s clip step is optional now.)
    Sessions cannot reach the app host: commit the files under review/<ch>/looks/<reel>/ and run the command through the "Look board" workflow
    (.github/workflows/look-board.yml, dispatch with gh api; cmd board|clip|status, arg as above, files_ref for an unmerged branch). The result is in the run log.
+7. NO MONOTONY: ROLES AND CODE THAT ACTS (client, 17 Dec 2026 on 80-anchor-flip: "not much happening", "code is a flat thing lying there",
+   "the non-hero elements are doing the same job", "each reel looks almost the same"; open-items 63). The board adds two lines, and the critic
+   FAILS the board (back to the board, no code) if either is missing:
+   a. `Roles:` every non-hero element with its job in THIS story (part of the hero's content, a second victim of the fault, the result, depth from
+      the real context). No decorative orbit tiles. Name the last 3 reels of the channel and their side-element jobs: none may repeat.
+   b. `Code acts:` (web, and any reel showing code or a setting) per code line, the token that leaves the line and what it does to the object
+      (e.g. a `--name` tag flies onto the element it names; a property draws its effect on the object; the line lights while it acts and dims
+      after). A line that types and sits is a FAIL. Model: scripts/explainer/80-anchor-flip.html (tags, tether knot, position-area 3x3 grid).
+   A reusable kit piece for (b) (code line -> action) is a to-do (design/todo.md), not build work: until it exists, each scene wires it itself.
+8. HOOK WORDS (daily study 17 Dec, from our own 30-day numbers): the hook line and the frame-0 caption name what YOU did and what went wrong,
+   in plain words: "You pulled. The sign said push." / "Why does your search key still say return?" (skip 32-40 %, 1,100-1,300 reach). No code
+   word, property name or design term before 3 s (hyphens: auto, Reduce Motion, all caps: skip 56-63 %, ~130-425 reach); the term arrives after
+   the turn. Board line `Hook:` with the exact words; the critic checks: second person, a physical action, the wrong result, zero jargon.
