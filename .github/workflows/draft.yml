@@ -95,6 +95,18 @@ jobs:
             node scripts/qa/pack-check.mjs "$ch" "$n" --ear "$o/$n-ear.json" $m | tee -a "$o.log"
             { echo "### Ear and pack: $n (report only)"; echo; echo '```'; cut -c1-200 "$o.log" | head -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
+      - name: Full-size frames in the log (ground rules 12; sessions cannot download artifacts)
+        # The builder's full-size look needs the frames of THIS exact file, and cloud sessions cannot download artifacts (the blob host is blocked).
+        # So the frames are shot here (scripts/qa/fullsize.mjs shoot: one per second at 1080x1920, record bound to the mp4's sha256) and printed as
+        # B64 chunks; the session runs: node scripts/qa/fullsize.mjs from-log <this run id>, opens every frame, notes, commits the record.
+        if: success()
+        continue-on-error: true
+        run: |
+          ch=$(basename "$(dirname "$CFG")"); case "$ch" in web|tech|c3) ;; *) ch=web;; esac
+          for f in out/draft/*/*.mp4; do case "$f" in *.silent.mp4) continue;; esac; [ -f "$f" ] || continue
+            n=$(basename "$f" .mp4)
+            FULLSIZE_ROOT=out/fullsize node scripts/qa/fullsize.mjs shoot "$f" "$n" "run${{ github.run_id }}" --ch "$ch" --q 5 && node scripts/qa/fullsize.mjs log "review/$ch/$n.fullsize-run${{ github.run_id }}.json"
+          done
       - name: Draft video to the app (Good / Not yet on the client's phone)
         # owner chat, 11 Dec 2026 (design/draft-check.md): after a PASS the full-size 1080x1920 draft with the real voice goes to the app (R2 drafts/, the reel's page, one push).
         # FULL-SIZE LOOK (client, 17 Dec 2026, design/ground-rules.md 12): scripts/draft-upload.mjs refuses a file nobody has looked at full size, so a fresh

@@ -4182,3 +4182,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec ~13:30 IST: web 80-anchor-flip fix round part 1 (client notes on draft #1)
 - Background posts now 5 small soft far-back cards (scale .5-.8 of a 120 px card, blur 2-4 px, periodic drift so the loop joins); 12-14 s gap filled (menu bumps the edge again, fallback line typed sooner); window folds its action row while the code card shows and the card grows line by line (24 px clear above and below); loop: menu folds and reopens cut to the right with the hook back, light blends back to frame-0 mood. PREFLIGHT-ALL PASS f0f0eb4b. HELD for the kit thread's colour (PC) + edge pieces, then full-size gate, draft #2.
+
+## 17 Dec 2026 ~13:30 IST: full-size gate works from cloud sessions
+- Cloud sessions cannot download artifacts (blob host 403), so `fullsize.mjs fetch` failed for drafts. The Draft workflow now shoots the draft's full-size frames (record bound to its sha256) and prints them as B64 chunks; `node scripts/qa/fullsize.mjs from-log <run id>` rebuilds frames, sheet and record in the session. Test extended (fullsize-test).

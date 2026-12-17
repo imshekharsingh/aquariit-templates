@@ -102,7 +102,7 @@ brief or review note that conflicts with them is changed, not followed.
   "the idea is to have a world working around it, but now you're saying that you will take it out."
 - a) Nothing reaches the client (look-board sample, 5 s clip, draft) until its builder has opened full-size frames of THAT exact file, one per second plus
   every key moment, at 1080 x 1920, and written in plain words what it saw: overall feel, clutter, colour harmony, side-element quality, spend so far.
-  Tool and gate: `scripts/qa/fullsize.mjs` (shoot -> look -> note --verdict send). `scripts/draft-upload.mjs` and `scripts/look-board.mjs` (board, clip)
+  Tool and gate: `scripts/qa/fullsize.mjs` (shoot -> look -> note --verdict send; for a draft, the Draft workflow shoots it and the session runs from-log <run id>). `scripts/draft-upload.mjs` and `scripts/look-board.mjs` (board, clip)
   refuse a file without that record, a re-rendered file needs a new one, and a spend over the cap needs the client's yes first. The critic opens the
   same sheet before any score (design/critic.md "First look"). A critic number never replaces the builder's own look. Test: scripts/qa/fullsize-test.mjs.
 - b) A lesson fixes execution; it never reverses a standing direction. Before writing any new rule, starter note or fix list item, check it against
