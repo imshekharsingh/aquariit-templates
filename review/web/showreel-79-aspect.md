@@ -44,7 +44,7 @@ PREMIUM: animation 7/10, cleanliness 7/10, premium 7/10 (the builder's own read 
 10. Facts: PASS: MDN aspect-ratio (read 16 Dec 2026)
 11. Post data: PASS: captions.json showreel-79-aspect, channel web, postOn 2026-12-17 14:00, hidden true until the client's Good
 12. Review file: PASS: this file, reel card at the top
-13. After the render: pending
+13. After the render: PASS: render #1 (run 50027857789, 24.5 s, 1080x1920, draft #9 PASS 94ebe52e, client Good 17 Dec ~15:32 IST): OQA LOUD -13.9 LUFS, true peak -2.5 dBTP; OUTPUT QA: PASS; issue #3863 checks passed; keywords css aspect-ratio / layout shift images in captions.json
 14. Cuts: PASS: AUTO FLOW: cuts 0; no cuts; every change grows out of the hero spot
 15. Dead runs: PASS: AUTO FLOW: dead runs none; window.HOLDS = the end card only
 16. Continuity: PASS: AUTO FLOW: continuity 92% (median step 1.1, 5 declared transitions); one card, one camera

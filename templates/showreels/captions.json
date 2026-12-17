@@ -6248,8 +6248,8 @@
  "showreel-79-aspect": {
   "channel": "web",
   "postOn": "2026-12-17",
-  "postAt": "14:00",
-  "hidden": true,
+  "postAt": "18:30",
+  "hidden": false,
   "caption": "Page jumps right as you tap? A late-loading image shoved your button. One CSS line keeps it still. 📸\n\nThe browser doesn't know how tall a photo is until it arrives, so it gives it no space. When the photo finally loads, everything under it gets pushed down, and your tap lands on the wrong thing.\n\nThe fix: tell the browser the image's shape up front.\n\n.product img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\n\nNow the box is reserved before the photo loads, and nothing moves.\n\nMDN: aspect-ratio sets the preferred width-to-height ratio of an element's box. Baseline, widely available since September 2021.\n\nHas a page ever jumped right as you tapped? Tell us below.\n\nSend this to whoever built your shop.",
   "aiLabel": false,
   "about": "aspect-ratio reserves an image box before the photo loads, so a late photo cannot shove the button under your thumb",
@@ -6279,7 +6279,17 @@
    "prevent layout shift"
   ],
   "palette": "black",
-  "style": "bouncy"
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a glossy shop card whose late photo shoves Add to cart, then reloads into a reserved 4:3 box",
+   "hookType": "claim",
+   "lengthS": 24.5,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  }
  },
  "showreel-80-anchor-flip": {
   "channel": "web",

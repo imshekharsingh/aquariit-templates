@@ -4237,3 +4237,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~16:10 IST: anchor-flip draft #2 lost its kit installs to a comment
 - Client picked onyx-amber (board 3); draft #2 (run 50025648840) is in the app at 34/50. Its critic found the payoff browser tiles missing: a `// ?pc=none ...` comment inserted mid-line before `PB.install(); PL.install(); tiles();` swallowed all three (same gotcha as 77's code card). Fixed (comment moved to the end); saved row uses the accent when the hero is dark (the onyx hero tinted it khaki). PREFLIGHT-ALL PASS 14d1340c. Draft #3 waits for the client's OK. Lesson: never put a // comment mid-line in a statement chain; probe the scene's DOM (children counts) after any one-line edit.
+
+## 17 Dec ~17:15 IST web 79-aspect rendered and unhidden
+- Render #1 run 50027857789 OUTPUT QA PASS (-13.9 LUFS), issue #3863. Item 13 PASS; captions unhidden, postAt 18:30 today (14:00 slot missed), style record object added (captions "style" was the kit string "bouncy"; kit style stays in design/kit-styles.json). Client posts with Post now.
