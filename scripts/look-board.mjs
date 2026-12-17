@@ -9,6 +9,8 @@
 //     "options": [ { "id": "A", "line": "Last approved: espresso + sand", "safe": true, "img": "board-a.jpg" }, { "id": "B", "line": "...", "img": "board-b.jpg" }, ... ] }
 //   Each img is ONE JPEG/PNG (at most 6 MB): that look's moments side by side, or the poster of its sample. Since 16 Dec 22:48 IST (rule 6) each look also
 //   carries "video": its SILENT SAMPLE MP4 (540x960, at most 15 MB); the client watches the samples and picks, then the draft (the clip step is optional).
+// status also prints one DRAFT line: the newest draft in the app and the client's Good / Not yet on it.
+// WAITING builds: while a STATUS or DRAFT line says WAITING, check again every ~10 min (send_later), so a tap is seen within minutes.
 // STATUS lines: "STATUS <reel> board #n: WAITING for the pick" | "PICKED B (note)" | "NONE: <note>" (make a new board) | "CLIP #m WAITING" | "CLIP #m GOOD" (make the draft) | "CLIP #m NOT YET: <note>"
 // From a session: the app host is not reachable; run it through .github/workflows/look-board.yml (Actions -> Look board).
 // The key: in a workflow set env STAGE_KEY (header X-Stage-Key); in a session the network proxy adds the Authorization header for the app host. Never printed.
@@ -35,6 +37,11 @@ export function statusLine(reel, boards) {
   if (!c || String(rx.at || '') > String(c.at || '')) return `${at} ${picked} -> ${(bd.options || []).some((o) => o.video) ? 'make the draft' : 'make the 5 s clip'}`;
   if (!c.react) return `${at} ${picked}, CLIP #${c.m} WAITING`;
   return c.react.v === 'good' ? `${at} ${picked}, CLIP #${c.m} GOOD -> make the draft` : `${at} ${picked}, CLIP #${c.m} NOT YET: ${c.react.note || ''} -> make a new clip`;
+}
+export function draftLine(reel, d) {   // DRAFT <reel> #n: WAITING | GOOD -> render | NOT YET: <note> -> fix and make the next draft
+  if (!d) return `DRAFT ${reel}: none in the app`;
+  if (!d.react) return `DRAFT ${reel} #${d.n}: WAITING for Good / Not yet`;
+  return d.react.v === 'good' ? `DRAFT ${reel} #${d.n}: GOOD -> render` : `DRAFT ${reel} #${d.n}: NOT YET: ${d.react.note || ''} -> fix and make the next draft`;
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (cmd === 'board') {
@@ -72,6 +79,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else if (cmd === 'status') {
     const reel = rest[0]; if (!REEL.test(reel || '')) usage();
     const r = call('GET', `/api/looks?reel=${reel}`); if (r.code !== 200) fail('status', r);
-    console.log(statusLine(reel, r.j.boards));
+    console.log(statusLine(reel, r.j.boards)); console.log(draftLine(reel, r.j.draft));
   } else usage();
 }
