@@ -4159,3 +4159,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~11:55 IST: Turns Out lift-buttons draft #1 Good
 - Draft run 49986666088 PASS ce9f31e5 (18.6 s, voice .85, at 0.2/3.7/7.5/11.5/14.95) = app draft #1; critic r3 38/50. Client tapped Good 11:49 IST (Feedback 34, read via asks.yml action feedback). CLIENT lines written, review gate PASS. Next: one render on main, unhide for 14:00 IST.
+
+## 17 Dec 2026 ~12:15 IST: critic First look + fewer side pieces (cart-button #6: 38/50 by the critic, visually bad to the client)
+- design/critic.md "First look": whole frames at 1080 and 360 px before any score; clutter / ghosting / ground rings / clash / noise / first feel; any yes caps LOOK 5, CLARITY 6. Starter head note: PB.world only with a job, at most 8 quiet pieces; side objects = 2-4 named cast pieces. kit-upgrades.md log.

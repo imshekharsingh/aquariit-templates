@@ -14,6 +14,18 @@ Client: "I hope we are not grading our reels compared to a particular ref but th
 - CLARITY /10: one focus per frame, the key word or line big and readable at phone size, TEXT CLEAR and TEXT FIT, nothing touching (question 47).
 Write ONE line per round: `GRADE: STORY n, LOOK n, MOTION n, SOUND n, CLARITY n = N/50 (vs its card; weakest: <layer, time, what, fix>)`, each number with the frame times it rests on. Under 7 on any layer = CRITIC: NOT READY. The grade goes to design/grade-ledger.md and to the app (scripts/draft-grade.mjs --score N/50). Rows before 13 Dec evening are /30 (COMPOSITION + MOTION + CLARITY) and stay as they are. The PREMIUM line (animation, cleanliness, premium) stays for the review lint; it reads off the same evidence.
 
+## First look (17 Dec 2026, after cart-button draft #6 graded 38/50 that the client found visually bad): before ANY score, every draft and final
+Look at 3 whole frames (one per section) at FULL size (1080 x 1920, 100 %) and at phone size (360 px wide), as a viewer would, before reading any check.
+Answer each in one line; ANY yes caps LOOK at 5 and CLARITY at 6 (so the draft cannot reach 40) and goes first in the fix list:
+1. CLUTTER: more than 4 side pieces or chips competing at once, or background pieces that read as something they are not (faces, figures, robots, text).
+2. GHOSTING: a doubled outline, a see-through copy, a trail or a fading duplicate on any object.
+3. GROUND: rings, bands, blotches or a muddy patch on the ground at full size.
+4. CLASH: two large panels in hues that fight (e.g. a warm brown code window on a navy card), or more than one hot colour.
+5. NOISE: grain, texture or tiles that read as dirt or noise at phone size.
+6. FIRST FEEL: would a stranger call this frame clean and premium in one second? If not, name the one thing that spoils it.
+Write `FIRST LOOK: clean | n issues (<item, time, what>)` above the GRADE line. Side elements default to the 2-4 named cast pieces of the storyboard
+Roles line; a generic world layer needs a job on the board (starter head note). Rule checks passing never override a first-look yes.
+
 ## Market cap (client, 17 Dec 2026; ground rules 11): every layer, every draft and final
 Client: "It should look out of its boundary to make sure that the grading is done from the real world experience, not what we have as certain set of rules."
 1. Before scoring, put the reel's frames next to TWO outside top pieces for each layer (design/kit-upgrades.md section 1 and the library it grows; never our
