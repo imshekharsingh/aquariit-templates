@@ -1,14 +1,14 @@
 # showreel-80-anchor-flip (web, post Fri 18 Dec 14:00 IST)
 
 ## REEL CARD (studio-handover)
-- Idea: the three-dots menu opens to the right and the window edge slices it in half, twice; CSS anchor positioning ties it to its button and
+IDEA: the three-dots menu opens to the right and the window edge slices it in half, twice; CSS anchor positioning ties it to its button and
   position-try-fallbacks: flip-inline flips it to the side with room.
-- Client's words: 17 Dec 00:27 IST "pick this up as Friday web reel" (anchor-flip, earlier built on the other account as showreel-70, paused 13 Dec).
+CLIENT'S WORDS: 17 Dec 00:27 IST "pick this up as Friday web reel" (anchor-flip, earlier built on the other account as showreel-70, paused 13 Dec).
 - Built as a NEW scene from scratch (storyboard-first rule 2): scripts/explainer/80-anchor-flip.html; storyboard v2 (critic projected 33 -> 40/50).
 - Locked: see LOCKED (look B picked on board 2; code must act; side elements get different jobs).
-- Tried and rejected: showreel-70's tooltip/card world (small hero, stalled ending; draft #2 grade 7/10, 12 Dec).
-- Current step: client picked B (board 2) and saw the livelier silent sample (17 Dec 09:27 IST note on monotony fixed); 09:44 IST "Let's make the draft": preflight-all + real-voice draft #1.
-- Next: draft in the picked look -> independent critic 40+/50 at full size -> client Good -> one render -> Output QA -> unhide for Fri 18 Dec 14:00.
+TRIED AND REJECTED: showreel-70's tooltip/card world (small hero, stalled ending; draft #2 grade 7/10, 12 Dec).
+STEP: client Good on draft #4 (33/50, run 50063233598, DRAFT: PASS 900e70d5) on 17 Dec; review gate PASS; one render on main.
+NEXT: render -> Output QA -> item 13 + RENDER line -> unhide for Fri 18 Dec 14:00 IST.
 
 ## CLIENT
 CURRENT DRAFT: #4 (17 Dec 2026, draft run 50063233598, DRAFT: PASS 900e70d5, in the app ~19:45 IST as app draft #4; studio grade 33/50 posted)
