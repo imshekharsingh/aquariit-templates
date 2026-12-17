@@ -15,8 +15,8 @@ DO NOT SAY: that aspect-ratio makes a photo load faster; that it fixes every lay
 SCOUT: DONE 16 Dec
 
 ## SCRIPT
-SCRIPT: You go to tap Add to cart, and the whole page jumps. / A photo loaded late, and it shoved your button down. / The browser never knew how tall that photo was. / So tell it up front: aspect ratio, four by three. / Now the space is saved before it loads, and nothing moves. / Send this to whoever built your shop.
-SCRIPT: TIMED 16 Dec 55 words, 22.2 s, 2.48 w/s (on the real voice (voice check run 49822908409, speed .9): 3.28 / 3.28 / 3.18 / 3.74 / 3.80 / 2.20 s (2.7-3.7 w/s), 55 words; voice.at 0.2 / 4.0 / 7.85 / 11.6 / 15.9 / 20.2, DUR 24.5).
+SCRIPT: You tap Add to cart, and the whole page jumps. / A photo loaded late, and it shoved your button down. / The browser never knew how tall that photo was. / So tell it up front: aspect ratio, four by three. / Now the space is saved before it loads, and nothing moves. / Send this to whoever built your shop.
+SCRIPT: TIMED 16 Dec 53 words, 22.2 s, 2.39 w/s (on the real voice (voice check run 49822908409, speed .9): 3.28 / 3.28 / 3.18 / 3.74 / 3.80 / 2.20 s (2.7-3.7 w/s), 55 words; voice.at 0.2 / 4.0 / 7.85 / 11.6 / 15.9 / 20.2, DUR 24.5).
 
 ## CLIENT
 CURRENT DRAFT: none yet.
@@ -80,4 +80,16 @@ FIX (4 items):
 4. 0.37-0.53 s photo arrives as a flat sand band then the illustration pops in one frame (CI FLICKER 0.37-0.53, 1.20): reveal the illustration with the band (clip grow over 4-5 frames, no content swap), and smooth the zoom-sheet entrance at 1.20 -> Motion designer
 CRITIC: NOT READY (draft #3): 35/50 under 40; MOTION under 7; LOCKED 2 of 4.
 HAND-OFF (critic, 16 Dec): draft #3 graded 35/50 NOT READY (round 2 of 2), 4 fixes (Motion designer 4, Art director 1 shared); sound not heard; a further round needs the owner chat's go; nothing committed.
-PREFLIGHT-ALL: PASS 1b4a2f4c (showreel-79-aspect, 106 s)
+
+## DRAFT REVIEW (critic, round 3, 17 Dec, draft #4: run 49980371944 on claude/web-79-round3; judged on the local silent film 540x960 at 4 fps + 10 fps motion diff + full-size 2x seeks at 0.33-0.53 (every frame), 1.2-3.8, 7.8, 8.2, 9.5, 10.8-11.3 (every frame), 13.0, 14.5-15.1, 16.8-17.2, 19.3-20.0, 22.0 s; CI MP4 not downloadable here; no builder hand-off line for draft #4 in this file, only PREFLIGHT-ALL 1b4a2f4c)
+CLIENT NOTES: 0 of 0 hold (draft #4; no client reaction in CLIENT yet)
+ROUND-2 FIXES: 4 (photo pop) LANDED: the photo opens from its middle with the illustration in every frame 0.37-0.53, zoom-sheet entrance at 1.20 smooth; 2 (code squash) LANDED for the code: rows crossfade at full height 10.93-11.13, but the "height: ?" pill and dashed box squash to ~0.25 height at 10.87 (1-2 frames); 1 (zoom hold) PARTLY: sheet 1.2-2.6 s (1.4 s, was 2.3), "jumps" coral at 3.57 on a card jolt, but the jolt is ~10 css (asked ~45 css), so it reads as a nudge, not a jump; 3 (grainy card + empty window) PARTLY: window fitted to its lines, bottom ~635 css, field row ~10 css under it, no blur; the stepped-back card still carries a hatch grain over its glass and text 8.0-14.6 s (absent at 7.8 undimmed)
+DRAFT REVIEW (critic, 17 Dec): GRADE: STORY 8, LOOK 7, MOTION 7, SOUND 7 (NOT HEARD: provisional, silent film), CLARITY 8 = 37/50 (wrong tap 0.45, ruler 0 -> 252 px 4.5-7.4, fitted code window 8-13, 4 / 3 arc 14.5, reload into the 4:3 box 15-17, Moved 0 px + Added 19.3; no still gap >= 0.8 s at 10 fps; vs its card); PREMIUM 7/7/7 /10; REF PATTERNS: none named on the card; KIT PL ground, grade, word captions on screen; PB open @0, deal (take-away 20.0) on screen; LOCKED: 3 of 4 hold ("text 36 px+" fails 10.87 s on the squashed "height: ?" pill)
+What keeps it from 40: LOOK and MOTION at 7 (dirty stepped-back card; the "jumps" beat is a nudge), and sound not yet heard.
+FIX (3 items):
+1. 3.50-3.75 s the "jumps" jolt is ~10 css: drop the button ~40-45 css under where the tap landed (whole card shoves, then the rewind), so the word lands on a visible jump -> Motion designer
+2. 8.0-14.6 s stepped-back card shows a hatch grain over glass and text: dim by brightness only, grain off while stepped back (keep the locked navy glass as at 7.8) -> Art director (card), Motion designer (build)
+3. 10.83-10.90 s the "height: ?" pill and dashed box squash to ~0.25 height: fade them out at full height like the code rows (never scale text under .6) -> Motion designer
+CRITIC: NOT READY (draft #4): 37/50 under 40; all four round-2 fixes in or partly in; LOCKED 3 of 4.
+HAND-OFF (critic, 17 Dec): draft #4 graded 37/50 NOT READY (round 3), 3 fixes (Motion designer 3, Art director 1 shared); sound not heard; nothing committed.
+PREFLIGHT-ALL: PASS 39bea974 (showreel-79-aspect, 103 s)
