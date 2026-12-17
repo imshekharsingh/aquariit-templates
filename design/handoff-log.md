@@ -4185,3 +4185,10 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~13:30 IST: full-size gate works from cloud sessions
 - Cloud sessions cannot download artifacts (blob host 403), so `fullsize.mjs fetch` failed for drafts. The Draft workflow now shoots the draft's full-size frames (record bound to its sha256) and prints them as B64 chunks; `node scripts/qa/fullsize.mjs from-log <run id>` rebuilds frames, sheet and record in the session. Test extended (fullsize-test).
+
+## 17 Dec 2026 ~14:00 IST: web 79-aspect: full-size pass fixes before draft #8
+- Full-size look at draft #7 (scene shot at 1080x1920, all frames opened) found 8-bit rings in the dark radial ground and floor glow, and a still end hold.
+- Ground: a normal-blend grain layer (#dz, opacity .11, noise centred on the ground value) sits over bg/glow/pool/floor and under every card: rings gone at 10x contrast, no visible grain at normal view. Overlay-blend grain does not dither near-black.
+- End act: the four row cards brighten and their buttons are pressed one by one and turn mint (cards never move).
+- Window floor reflection (#wrefl: soft sand fade + two lit lip lines under whichever of #win/#take shows) fills the empty band above the caption pill (SPREAD 9.9 -> 7.9 %). A smooth gradient alone does not count for SPREAD; it needs edges.
+- PREFLIGHT-ALL PASS 55a2b2b8. Next: draft #8, `fullsize.mjs from-log`, note, critic, look-board cmd=draft.
