@@ -2859,14 +2859,14 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
   var eo = function(x){ return 1 - Math.pow(1 - x, 3); }, ei = function(x){ return x * x * x; }, eio = function(x){ return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   var back = function(x){ var c = 1.7; return x <= 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   var TEXT = "You walked straight into a glass door. No, it's not your fault. Clean glass is almost invisible. Turns out, that's why shop doors carry those stickers. In England, the rules ask for marks at two heights, so the glass can't hide. Now you know what those dots are for.";
-  var DUR = 20.6, END_HOLD = 1.4, ALERT = '#cf3b25', FIX = '#1f8a74';
+  var DUR = 20.6, END_HOLD = 1.4, ALERT = '#c4452f', FIX = '#1f8a74';
   var th = {facade:'linear-gradient(180deg,#e9e5dc 0%,#e0dbd1 55%,#d2ccc1 100%)',pave:'linear-gradient(180deg,#8f877b,#4e463c)',
     wall:'radial-gradient(70% 55% at 50% 30%,#fffaf0 0%,#f1e6d2 45%,#d6c7ad 100%)',shelf:'#3e2c1c',loaf:['#d79b58','#bf7f3c','#9e6128'],counter:'linear-gradient(180deg,#7a5c3e,#2a1d12)',counterTop:'#fbf7ef',
     lamp:'#2b2621',shade:'linear-gradient(180deg,#3a332d,#1e1a17)',bulb:'#fff6dc',lpool:'rgba(255,236,190,.7)',
     frame:'linear-gradient(180deg,#3a332d 0%,#2b2621 50%,#1e1a17 100%)',frameRim:'#e2c9a0',tint:'rgba(200,225,230,.16)',refl:'rgba(255,255,255,.34)',rim:'rgba(110,170,160,.7)',
     nameC:'#a8823c',handle:'linear-gradient(90deg,#1e1a17,#c9a56b 40%,#8d6a3c 60%,#1e1a17)',fix:FIX,fixGlow:'31,138,116',alert:ALERT,ink:'#17150F',hookG:ALERT,
     capBg:'rgba(255,255,255,.93)',capInk:'#17150F',cup:'#ffffff',sleeve:'#a8823c',lidC:'#2b2621',coffee:'#5a3a1e',steam:'rgba(120,110,100,.45)',pen:ALERT,penHi:'#e0614c',
-    tape:'linear-gradient(90deg,#e0b83c,#f8dc6a 50%,#c99f2a)',tapeInk:'#17150F',tapeCase:'linear-gradient(180deg,#3a332d,#1e1a17)',tagBg:FIX,tagInk:'#ffffff',
+    tape:'linear-gradient(90deg,#d8b450,#f0d77a 50%,#c39f3c)',tapeInk:'#17150F',tapeCase:'linear-gradient(180deg,#3a332d,#1e1a17)',tagBg:FIX,tagInk:'#ffffff',
     spill:'rgba(255,230,170,.6)',sweep:'rgba(255,255,255,.9)',vig:'radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,0) 62%,rgba(43,33,24,.34) 100%)'};
   var V, T = {}, GX = 54, GY = 250, BU, BL, MK = [], DR = [], RL = 0, built = false;
   function S(id, css){ var e = $(id); if (e) for (var k in css) e.style[k] = css[k]; }
@@ -2952,8 +2952,8 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     var push = eo(seg(t, T.push, T.push + .9)) * .035 * (1 - eio(seg(t, T.loop - .1, DUR)));
     var rec = Math.sin(seg(t, 0, 1.1) * Math.PI) * .025 * (1 - seg(t, 0, 1.1));
     var z2 = eio(seg(t, T.cap, T.cap + .8)) * (1 - eio(seg(t, T.wipeU - .7, T.wipeU + .1))), z4 = 0;
-    $('cam').style.transformOrigin = (270 + 30 * z2 - 120 * z4).toFixed(1) + 'px ' + (460 + 0 * z2 + 140 * z4).toFixed(1) + 'px';
-    $('cam').style.transform = 'scale(' + (1 + Math.sin(t * 1.3) * .004 - rec + push + .42 * z2 + .28 * z4).toFixed(4) + ') translateY(' + (Math.sin(t * 1.9) * 1.5).toFixed(2) + 'px)';
+    $('cam').style.transformOrigin = (270 + 30 * z2 - 120 * z4).toFixed(1) + 'px ' + (460 + 60 * z2 + 140 * z4).toFixed(1) + 'px';
+    $('cam').style.transform = 'scale(' + (1 + Math.sin(t * 1.3) * .004 - rec + push + .2 * z2 + .28 * z4).toFixed(4) + ') translateY(' + (Math.sin(t * 1.9) * 1.5).toFixed(2) + 'px)';
     var sh = t < .18 ? Math.sin(t * 90) * 3 * (1 - t / .18) : 0, sw = eio(seg(t, T.swing, T.swing + .5)) * (1 - eio(seg(t, T.loop - .3, DUR - .05)));
     $('door').style.transform = 'perspective(1400px) translateX(' + sh.toFixed(2) + 'px) rotateY(' + (-46 * sw).toFixed(2) + 'deg)';
     var rk = seg(t, 0, .7), E2 = $('ringE'); E2.setAttribute('cx', 246); E2.setAttribute('cy', 196); E2.setAttribute('rx', (30 + 150 * eo(rk)).toFixed(1)); E2.setAttribute('ry', (24 + 110 * eo(rk)).toFixed(1)); E2.setAttribute('opacity', ((1 - rk) * .9).toFixed(3));
@@ -2966,7 +2966,7 @@ if (typeof PL !== 'undefined') PL.install();   // PL.use(channel, { accent, grou
     $('sign').style.opacity = sg > 0 ? 1 : 0; $('sign').style.transform = 'translateY(' + ((1 - back(sg)) * -300).toFixed(1) + 'px) rotate(' + (sgs + Math.sin(t * 1.4) * .6).toFixed(2) + 'deg)';
     var ok = seg(t, 1.1, 1.5); $('ouch').style.clipPath = 'inset(0 ' + (100 - 100 * ok).toFixed(1) + '% 0 0)'; $('ouch').style.opacity = (1 - seg(t, T.marksOut, T.marksOut + .4) + seg(t, T.loop, DUR)).toFixed(3); $('ouch').style.transform = 'rotate(-6deg)';
     var sk = seg(t, T.vanish - .2, T.vanish + 1.2); S('sweep', { opacity: (Math.sin(sk * Math.PI) * .85).toFixed(3), transform: 'rotate(16deg) translateX(' + (sk * 1100).toFixed(1) + 'px)' });
-    $('inBlur').style.filter = 'blur(' + (2.6 - 1.6 * gone).toFixed(2) + 'px) brightness(' + (1 + .2 * sw).toFixed(3) + ')';
+    $('inBlur').style.filter = 'blur(' + Math.max(.8, 2.6 - 1.6 * gone - 1.2 * z2).toFixed(2) + 'px) brightness(' + (1 + .2 * sw).toFixed(3) + ')';
     var sway = (t > 2.7 ? Math.sin((t - 2.7) * 5) * Math.exp(-(t - 2.7) * 1.4) * 6 : 0) + Math.sin(t * 1.1) * 1.2;
     ['sh1', 'sh2', 'b1', 'b2'].forEach(function(i){ $(i).style.transform = 'translateX(' + sway.toFixed(2) + 'px)'; }); ['l1', 'l2'].forEach(function(i){ $(i).style.transform = 'skewX(' + (-sway * .6).toFixed(2) + 'deg)'; });
     DR.forEach(function(d, i){ var k = eo(seg(t, 0, 2.2 + i * .2)); d.style.transform = 'translateY(' + (k * (60 + i * 14)).toFixed(1) + 'px) scaleY(' + (1 + k * .6).toFixed(3) + ')'; d.style.opacity = (.75 * (1 - seg(t, T.smudgeOff - .2, T.smudgeOff + .4)) + .75 * lp).toFixed(3); });
