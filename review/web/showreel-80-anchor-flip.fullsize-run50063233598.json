@@ -1,0 +1,168 @@
+{
+ "reel": "showreel-80-anchor-flip",
+ "ch": "web",
+ "tag": "run50063233598",
+ "kind": "video",
+ "src": "showreel-80-anchor-flip.mp4",
+ "src_sha": "3ad9baa9fe5971dd774abc1fd83d812bca570249aafa8d88a112abfb038b939a",
+ "dur": 24,
+ "dir": "/mnt/project-files/fullsize/showreel-80-anchor-flip/run50063233598",
+ "sheet": "review/web/showreel-80-anchor-flip.fullsize-run50063233598.jpg",
+ "frames": [
+  {
+   "t": 0,
+   "file": "t000.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 1,
+   "file": "t001.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 2,
+   "file": "t002.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 3,
+   "file": "t003.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 4,
+   "file": "t004.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 5,
+   "file": "t005.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 6,
+   "file": "t006.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 7,
+   "file": "t007.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 8,
+   "file": "t008.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 9,
+   "file": "t009.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 10,
+   "file": "t010.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 11,
+   "file": "t011.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 12,
+   "file": "t012.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 13,
+   "file": "t013.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 14,
+   "file": "t014.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 15,
+   "file": "t015.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 16,
+   "file": "t016.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 17,
+   "file": "t017.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 18,
+   "file": "t018.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 19,
+   "file": "t019.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 20,
+   "file": "t020.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 21,
+   "file": "t021.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 22,
+   "file": "t022.00.jpg",
+   "h": 1920,
+   "w": 1080
+  },
+  {
+   "t": 23,
+   "file": "t023.00.jpg",
+   "h": 1920,
+   "w": 1080
+  }
+ ],
+ "made": "2026-12-17T13:45:37.645Z",
+ "notes": {
+  "feel": "Onyx-amber pick held; 12-14 s menu bumps the edge twice before flip-inline; payoff now ticks tiles in one by one and the menu closes and reopens on the left on 'falls'; clean loop",
+  "clutter": "Room 88 px pill leaves as the code rises; room 220 px sits inside the full window with the action chips stepped aside; tether bows round the dots; one outline at a time",
+  "colour": "Onyx window, sand menu, amber dots; fix words in mint; ground stays clean dark to the end",
+  "side": "Five small soft feed posts jolt on the cuts and scroll a notch on the flip; particles keep off the menu text"
+ },
+ "verdict": "send",
+ "from_run": 50063233598,
+ "spend": "~$36-40 of $15 (client ok: last fix round approved via card 17 Dec 18:44 IST)",
+ "noted": "2026-12-17T13:45:54.358Z"
+}
