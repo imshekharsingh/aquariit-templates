@@ -48,6 +48,28 @@
     "say": "refills"
    },
    "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#cdcbd2",
+    "#c5c3ca",
+    "#b5b3bb"
+   ],
+   "product": [
+    "#c9c8ce",
+    "#a8a7af",
+    "#8e8c95",
+    "#75737c",
+    "#2a2733"
+   ],
+   "lead": "#c2187a",
+   "support": [
+    "#12a86b",
+    "#1c1a22",
+    "#cbcacf"
+   ],
+   "alert": "#c2187a",
+   "ink": "#1c1a22"
   }
  },
  "caption": "Siri paused on your Mac? Big AI asks now have a daily limit per device. ⏸️\n\nSome Apple Intelligence and Siri AI requests run on Apple's servers (Private Cloud Compute), and Apple now gives each device its own daily allowance for them. Use it up and the advanced requests pause; simple ones, like setting a timer, still work. The allowance resets around midnight in your time zone, and your iPhone, iPad and Mac each have their own. An iCloud+ plan raises it (2 TB: up to 5x, per Apple).\n\nHas Siri paused on you yet? Yes or no.\n\nSource: Apple Support, \"Learn about iCloud+ with Apple Intelligence and Siri AI\" (14 Dec 2026).",
