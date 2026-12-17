@@ -14,9 +14,9 @@ DO NOT SAY: that it is the law everywhere; anything about children or wheelchair
 SCOUT: DONE 17 Dec
 
 ## SCRIPT
-SCRIPT: You walked straight into a glass door. / No, it's not your fault. / Clean glass is almost invisible. / Turns out, that's why shop doors carry those stickers. / In England, the rules ask for marks at two heights, so the glass can't hide. / Now you know what those dots are for.
+SCRIPT: You walked straight into a glass door. / No, it's really not your fault. / Clean glass is almost invisible. / Turns out, that's why shop doors carry those stickers. / In England, the rules ask for marks at two heights, so the glass can't hide. / Now you know what those dots are for.
 TIMING (Voice check sample run 50106034905, speed 0.85, every word heard; "wear" heard as "were", so "carry"): spans 2.28 / 3.80 (lines 2+3) / 3.12 / 5.06 / 2.42 s.
-SCRIPT: TIMED 17 Dec 2026 49 words, 19.5 s, 2.5 w/s overall (draft 50121163736: "It's not your fault." 4.26 w/s, a short line must stay under 4.0: now "No, it's not your fault.", later lines +0.3 s), speed 0.85 (spans from Voice check 50106034905: 2.28 / 3.80 lines 2+3 / 3.12 / 5.06 / 2.42 s), voice.at 0.2 / 3.0 / 5.05 / 7.85 / 11.6 / 17.3, dur 20.6 s (16 Dec rules: 20-25 s allowed).
+SCRIPT: TIMED 17 Dec 2026 50 words, 19.5 s, 2.5 w/s overall (draft 50121163736: "It's not your fault." 4.26 w/s, a short line must stay under 4.0: now "No, it's not your fault.", later lines +0.3 s), speed 0.85 (spans from Voice check 50106034905: 2.28 / 3.80 lines 2+3 / 3.12 / 5.06 / 2.42 s), voice.at 0.2 / 2.9 / 5.05 / 7.85 / 11.6 / 17.2, dur 20.6 s (16 Dec rules: 20-25 s allowed). (draft 50144998811: line 2 read at 4.17 w/s and pauses 1.26/1.24 s on a voice that read it at 3.79 in run 50130365579: now "No, it's really not your fault.", at 2.9 and 17.2)
 
 ## CLIENT
 CURRENT DRAFT: none yet
@@ -51,6 +51,6 @@ CLIENT NOTES: 0 of 0 hold
 20. Depth: PASS: engine design: bakery back layer (blurred), the door, the cup and pencil front layer
 PREMIUM: animation 8/10 (t 5.6 the glass vanishes), cleanliness 8/10 (t 9.3 the stickers land), premium 8/10 (t 18.5 the door swings open) (builder)
 
-PREFLIGHT-ALL: PASS 198d90fa (showreel-c3-glass-door, 76 s)
+PREFLIGHT-ALL: PASS 61adebde (showreel-c3-glass-door, 70 s)
 
 DRAFT REVIEW 17 Dec 2026 (draft run 50130365579, PASS 668df416): critic 29/50 NOT READY (end ghosting + cream doorway, vanish not real 5.5-7.2 s, tags do not fly from the tape, tape taller than the door, hits +8.3 dB, half-dot leaves, pill touches handle, caption ", where your eyes are" not in ADK s7). Held from the client; asked: one fix round over the cap or skip Fri 18 Dec.
