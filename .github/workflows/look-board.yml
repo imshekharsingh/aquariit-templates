@@ -5,6 +5,8 @@ name: Look board
 # Commit the files under review/<ch>/looks/<reel>/ (spec.json + one picture per look; the clip MP4 after the pick), then dispatch:
 #   gh api -X POST repos/<owner>/<repo>/actions/workflows/look-board.yml/dispatches -f ref=main -f 'inputs[cmd]=board' -f 'inputs[arg]=review/c3/looks/<reel>/spec.json'
 #   cmd=pick   arg="<reel> <board n> <A-D|None> [note]" (a pick the client said in chat)
+#   cmd=draft  arg="<reel> <Draft run id>"  sends that run's draft MP4 to the app ONLY if review/<ch>/<reel>.fullsize-<tag>.json (scripts/qa/fullsize.mjs)
+#              was made from that exact file, noted, verdict send (design/ground-rules.md 12). The Draft workflow no longer sends on its own.
 #   cmd=clip-answer   arg="<reel> <board n> <clip m> <good|notyet> [note]" (a clip answer said in chat)
 #   cmd=clip   arg="<reel> <board n> review/<ch>/looks/<reel>/clip.mp4"      cmd=status   arg=<reel>
 # files_ref: the branch or commit holding the files when they are not on main yet (default main). The result line is in the run log and the job summary.
@@ -13,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: board, clip, pick, clip-answer or status
+        description: board, clip, draft, pick, clip-answer or status
         default: status
       arg:
         description: "board: spec.json path · clip: <reel> <board n> <file.mp4> · status: <reel>"
@@ -25,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   look:
@@ -43,10 +46,20 @@ jobs:
       - name: Run
         env:
           STAGE_KEY: ${{ secrets.STAGE_KEY }}
+          GH_TOKEN: ${{ github.token }}
           CMD: ${{ inputs.cmd }}
           ARG: ${{ inputs.arg }}
         run: |
-          case "$CMD" in board|clip|pick|clip-answer|status) ;; *) echo "cmd must be board, clip, pick, clip-answer or status"; exit 2;; esac
-          # shellcheck disable=SC2086
-          node scripts/look-board.mjs "$CMD" $ARG | tee out.txt
+          case "$CMD" in board|clip|draft|pick|clip-answer|status) ;; *) echo "cmd must be board, clip, draft, pick, clip-answer or status"; exit 2;; esac
+          set -o pipefail
+          if [ "$CMD" = draft ]; then
+            # shellcheck disable=SC2086
+            set -- $ARG; reel="$1"; run="$2"
+            node scripts/qa/fullsize.mjs fetch "$run" out/fetched
+            f=$(find out/fetched -name "$reel.mp4" | head -1); [ -n "$f" ] || { echo "no $reel.mp4 in run $run" | tee out.txt; exit 1; }
+            node scripts/draft-upload.mjs --strict "$reel" "$f" 2>&1 | tee out.txt
+          else
+            # shellcheck disable=SC2086
+            node scripts/look-board.mjs "$CMD" $ARG 2>&1 | tee out.txt
+          fi
           { echo '### Look board'; cat out.txt; } >> "$GITHUB_STEP_SUMMARY"

@@ -97,7 +97,9 @@ jobs:
           done
       - name: Draft video to the app (Good / Not yet on the client's phone)
         # owner chat, 11 Dec 2026 (design/draft-check.md): after a PASS the full-size 1080x1920 draft with the real voice goes to the app (R2 drafts/, the reel's page, one push).
-        # A failed upload never fails the draft; the builder then reads the line and sends it by hand (node scripts/draft-upload.mjs <reel> <file>).
+        # FULL-SIZE LOOK (client, 17 Dec 2026, design/ground-rules.md 12): scripts/draft-upload.mjs refuses a file nobody has looked at full size, so a fresh
+        # draft is NOT sent from here. The builder fetches it (node scripts/qa/fullsize.mjs fetch <run id>), shoots and opens its full-size frames, notes them,
+        # commits the record, then sends it with the Look board workflow: cmd=draft arg="<reel> <this run id>". A refusal never fails the draft.
         if: success()
         continue-on-error: true
         env:
