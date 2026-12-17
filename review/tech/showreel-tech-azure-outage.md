@@ -63,4 +63,4 @@ CLIENT NOTES: 0 of 0 hold (draft #3)
 PREMIUM: animation 8/10 (t 8.6 gear pops out of the drive), cleanliness 8/10 (t 12.8 tiles freeze, one outline each), premium 8/10 (t 18.6 287 lands) (builder, local stills; the critic grades the draft)
 PREFLIGHT-ALL: PASS bdeacad8 (showreel-tech-azure-outage, 76 s)
 
-RENDER: v1 run 49868676039 (16 Dec 2026), checks passed; unhidden 17 Dec 2026 ~00:55 IST on the client's word ("make it available in app"); slot on file Fri 18 Dec 20:30 IST; posting stays a manual Post now tap in the app.
+RENDER: v1 run 49868676039 (16 Dec 2026), checks passed; unhidden 17 Dec 2026 ~00:55 IST on the client's word ("make it available in app"); slot Thu 17 Dec 14:00 IST (client 09:28 IST: posts today, daily plan); posting stays a manual Post now tap in the app.
