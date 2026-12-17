@@ -4240,3 +4240,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec ~17:15 IST web 79-aspect rendered and unhidden
 - Render #1 run 50027857789 OUTPUT QA PASS (-13.9 LUFS), issue #3863. Item 13 PASS; captions unhidden, postAt 18:30 today (14:00 slot missed), style record object added (captions "style" was the kit string "bouncy"; kit style stays in design/kit-styles.json). Client posts with Post now.
+
+## 17 Dec ~19:15 IST: web 80-anchor-flip draft #4 fix round (client yes on card)
+Draft #3 critic 35/50. Fixed in the scene: two menu "tries" at the edge fill 12-14 s; browser tiles spread .55 s apart + menu folds and reopens on "falls" fill 20-22.6 s; tether bows round the dots; room 88 px pill + ruler leave as the code card rises, code card leaves before room 220 px (window back to full height, action chips step aside); particles fade off the menu and title row; anchor/flip/room key words mint; flip-inline token lands above the menu edge, its dotted path skips the code text; feed jolts on the cuts and scrolls a notch on the flip. PREFLIGHT PASS 900e70d5. Branch claude/web-80-fix4. Lesson again: never paste a `//` comment mid-line.
