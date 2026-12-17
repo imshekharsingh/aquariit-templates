@@ -4141,3 +4141,4 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~10:00 IST: Turns Out lift-buttons draft (look C Daylight)
 - Re-applied the lift build on a fresh branch from main (claude/c3-lift-build conflicted with main in captions.json; PR 3799 left unmerged). Client waived OQA LOOK on the decision card (17 Dec 09:46 IST); WAIVED line in the review file. PREFLIGHT-ALL: PASS f6385deb. Next: draft run, independent critic (40+ before the client sees it).
+- 17 Dec ~10:55 IST: client chose one more round (~$6-8). Round 3 fixes: zoom closes by zoom+1.3 s, card + feed jolt on the word "jumps" (coral key there), photo reveals from its middle at the snap, code rows fade and keep 60 % height while flipping, no blur on the stepped-back card, window fitted to its lines (226 px), field row under it, calm_moves updated. PREFLIGHT-ALL PASS 1b4a2f4c. Draft #4.

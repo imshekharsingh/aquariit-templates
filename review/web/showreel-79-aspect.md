@@ -68,7 +68,6 @@ FIX (6 items):
 6. 19.2-19.5 #btn label roll spills ("Added ✓" outside #btn, CI TEXT FIT): overflow hidden, label centred; and 3.33-4.0 the key word "jumps" shows white during the rewind (CI FLICKER 3.33-3.40): make it coral and on the shove, rewind after -> Motion designer
 CRITIC: NOT READY (draft #2): 34/50 under 40; LOOK and MOTION under 7.
 HAND-OFF (critic, 16 Dec): draft #2 graded 34/50 NOT READY, 6 fixes booked to Motion designer (5) and Art director (1); sound not heard; nothing committed.
-PREFLIGHT-ALL: PASS 85618dd5 (showreel-79-aspect, 117 s)
 
 ## DRAFT REVIEW (critic, round 2, 16 Dec, draft #3: run 49897928753 PASS 85618dd5; judged on the local silent film 540x960 at 4 fps + full-size 2x seeks at 0.3-0.6, 1.5-3.4, 5.2-5.8, 7.8-8.3, 10.9-11.3, 14.9-15.3, 17.1-17.5, 19.2-19.5, 21.5, 23.5 s; CI MP4 not downloadable here)
 CLIENT NOTES: 0 of 0 hold (draft #3; no client reaction yet)
@@ -81,3 +80,4 @@ FIX (4 items):
 4. 0.37-0.53 s photo arrives as a flat sand band then the illustration pops in one frame (CI FLICKER 0.37-0.53, 1.20): reveal the illustration with the band (clip grow over 4-5 frames, no content swap), and smooth the zoom-sheet entrance at 1.20 -> Motion designer
 CRITIC: NOT READY (draft #3): 35/50 under 40; MOTION under 7; LOCKED 2 of 4.
 HAND-OFF (critic, 16 Dec): draft #3 graded 35/50 NOT READY (round 2 of 2), 4 fixes (Motion designer 4, Art director 1 shared); sound not heard; a further round needs the owner chat's go; nothing committed.
+PREFLIGHT-ALL: PASS 1b4a2f4c (showreel-79-aspect, 106 s)
