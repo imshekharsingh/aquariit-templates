@@ -3,7 +3,7 @@
  "seek": "scripts/explainer/c3-lift-buttons.html",
  "engine": "design",
  "style": "Turns Out lift buttons, look C Daylight stone (client pick 16 Dec). Still camera, one hero: a dark bronze lift button plate on bright stone lift doors; frame 0 mid-fault (doors closing, the close button lit under a red pencil ring, OPEN pencilled under the other by 1 s); the doors shut and the lift leaves (floors tick up); the close symbol lifts into a big disc and its two triangles turn into open; the lift comes back, the pencil erases the label on 'alone' and both buttons pulse while the doors close again; OPEN written in teal and 'close' in cream on 'word'; the taped sticky note peels away; OPEN lights and the doors bounce open. No hand drawn. Kit sound score tense -> lift -> resolve.",
- "dur": 19.4,
+ "dur": 18.6,
  "max_len": 19.5,
  "fps": 60,
  "blur": 3,
@@ -15,14 +15,14 @@
  "voice": {
   "text": "The lift doors are closing, and you hit the wrong button. Open and close are the same shapes, turned around. Turns out, a symbol alone is easy to misread. It needs a word, right next to it: open. Now nobody has to stop and guess.",
   "voice": "af_heart",
-  "speed": 0.8,
+  "speed": 0.85,
   "gap": 1.0,
   "at": [
    0.2,
-   4.3,
-   8.3,
-   12.3,
-   15.8
+   3.8,
+   7.5,
+   11.6,
+   15.0
   ]
  },
  "qa": {
@@ -92,23 +92,23 @@
    ],
    [
     1.3,
-    4.1,
+    3.7,
     "declared: dark bands slide down the shut door seam and the floor display ticks (the lift leaves)"
    ],
    [
-    3.9,
+    3.3,
     4.6,
     "declared hand-over: the floor indicator drops in above the doors as the hook steps away and the symbol lifts"
    ]
   ],
   "textclear_ok": [
    [
-    9.0,
+    8.1,
     10.0,
     "declared: the pencil's eraser rubs out the pencilled OPEN on 'alone' (it must touch the word)"
    ],
    [
-    3.95,
+    3.35,
     4.55,
     "capture artefact: the with/without-text frames differ over the whole frame during the plate's step-back blur; the only flagged spot is the bottom 2 px row (y 1914-1918), no text there"
    ],
