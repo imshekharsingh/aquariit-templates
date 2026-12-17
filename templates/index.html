@@ -1503,6 +1503,10 @@
   // the Feedback texts the server reads back (one line; a note never adds a line)
   function lookText(reel, n, v, note){ var t = String(note || '').trim().replace(/\s+/g, ' ').slice(0, 600); return 'LOOK ' + reel + ' #' + n + ': ' + (v === 'None' ? 'None: ' + (t || 'none of these') : v + (t ? ' — ' + t : '')); }
   function clipText(reel, n, m, v, note){ var t = String(note || '').trim().replace(/\s+/g, ' ').slice(0, 600); return 'CLIP ' + reel + ' #' + n + '.' + m + ': ' + (v === 'good' ? 'Good' : 'Not yet: ' + (t || 'see the clip')); }
+  // WAITING ON YOU (client 17 Dec 2026, screenshot of 9 stale rows): only an ACTIVE reel's newest open step counts. info = { posted, day (IST post date or ''), today, ageH (hours since the item) }.
+  // Posted, dropped or past its post day = closed; a reel with no date counts for 48 h. A draft older than the reel's newest look board is superseded by that board.
+  function waitOpen(info){ if (!info || info.posted) return false; if (info.day) return info.day >= info.today; return info.ageH < 48; }
+  function shortName(name){ var t = String(name || '').replace(/^showreel-(tech-|c3-)?(\d+-)?/, '').replace(/-v\d+$/, '').replace(/-/g, ' '); return t ? t.charAt(0).toUpperCase() + t.slice(1) : name; }
   // TODAY-END
   // REQ-START (scripts/qa/app-requests-test.mjs runs this block without a browser)
   // Create reel (client, 11 Dec 2026): the default day is the channel's next free slot by its cadence: Web daily, Tech Mon/Wed/Fri, Turns Out Tue/Thu/Sat.
@@ -1575,7 +1579,9 @@
   var DREACT = {}, DRAFTS = {}, DLATEST = [];
   var LOOKS = {}, LLATEST = [], LCHANGE = {};   // look boards (16 Dec 2026): each reel's boards (newest first), the newest board of each reel, boards whose answer is being changed
   function lookDone(bd){ return DLATEST.concat(DRAFTS[bd.reel] || []).some(function(d){ return d.reel === bd.reel && String(d.at || '') > String(bd.at || ''); }); }   // a draft after the board: the look step is over
-  function lWaiting(){ return LLATEST.filter(function(bd){ var st = lookStatus(bd); return st && st.wait && !lookDone(bd); }); }
+  function reelInfo(name, at){ var r = jLast ? (jLast.reels || []).filter(function(x){ return x.name === name; })[0] : null, c = DATA && DATA.c ? DATA.c[name] || {} : {};
+    return { posted: !!(ticks[name] || (r && r.state && r.state.k === 'posted')), day: (r && r.day) || c.postOn || '', today: jLast && jLast.today || istToday(), ageH: (Date.now() - Date.parse(at || 0)) / 36e5 }; }
+  function lWaiting(){ return LLATEST.filter(function(bd){ var st = lookStatus(bd); return st && st.wait && !lookDone(bd) && waitOpen(reelInfo(bd.reel, bd.at)); }); }
   function lookYou(name){ return lWaiting().some(function(bd){ return bd.reel === name; }); }
   function lLoadAll(){ return fetch('/api/looks', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ LLATEST = (j && j.boards) || []; if (typeof wfRender === 'function') wfRender(); }, function(){}); }
   function lForRender(){ var sec = document.getElementById('l-for'); if (!sec) return; var l = document.getElementById('l-for-list'), w = lWaiting(); l.textContent = ''; sec.hidden = !w.length; document.getElementById('l-for-h').textContent = w.length > 1 ? 'Looks for you · ' + w.length : 'Looks for you';
@@ -1585,7 +1591,8 @@
       b.appendChild(el('span', 'pill2 act', st.k === 'clip' ? 'Clip' : 'Look')); b.appendChild(el('span', 'chev', '\u203a')); b.addEventListener('click', function(){ openReel(bd.reel); }); l.appendChild(b); }); }   // draft reactions {reel: {n: {v, at}}}, each reel's drafts (newest first), the newest draft of each live reel
   try { DREACT = JSON.parse(localStorage.getItem('studio-draft-react') || '{}') || {}; } catch (e) { DREACT = {}; }
   function dSave(){ try { localStorage.setItem('studio-draft-react', JSON.stringify(DREACT)); } catch (e) {} }
-  function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && (st.k === 'waiting' || st.k === 'grading'); }); }   // graded 8/10 or better and not yet answered
+  function dWaiting(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st && (st.k === 'waiting' || st.k === 'grading') && waitOpen(reelInfo(d.reel, d.at))
+    && !LLATEST.some(function(bd){ return bd.reel === d.reel && String(bd.at || '') > String(d.at || ''); }); }); }   // closed reels and drafts superseded by a newer look board drop out (17 Dec 2026)   // graded 8/10 or better and not yet answered
   function dPending(){ return DLATEST.filter(function(d){ var st = draftStatus(d, d.n, (DREACT[d.reel] || {})[d.n]); return st.k === 'waiting' || st.k === 'grading'; }); }   // a sent-back draft needs no tap
   function hasDraft(name){ return (DRAFTS[name] || []).length > 0 || DLATEST.some(function(d){ return d.reel === name; }); }
   function setReact(name, v){ REACT[name] = { v: v, at: new Date().toISOString() }; try { localStorage.setItem('studio-stills-react', JSON.stringify(REACT)); } catch (e) {} }
@@ -1613,11 +1620,11 @@
     if (!list.length && !q && !lw.length) { bar.className = 'waitbar none'; bar.textContent = 'Nothing waiting on you'; return; }
     bar.className = 'waitbar'; bar.appendChild(el('h2', null, 'Waiting on you (' + (list.length + q + lw.length) + ')'));
     lw.forEach(function(bd){ var st = lookStatus(bd), c = CH[bd.ch || chOfName(bd.reel)], b = el('button'); b.type = 'button'; b.setAttribute('data-look', bd.reel);   // look boards and 5 s clips (16 Dec 2026)
-      b.appendChild(document.createTextNode((TITLES[bd.reel] || label({ name: bd.reel })) + (st.k === 'clip' ? ' · 5 s clip' : ' · pick a look'))); b.appendChild(el('small', null, (c ? c.name + ' · ' : '') + (st.k === 'clip' ? 'tap to watch and answer' : 'tap to pick A, B or C')));
+      b.appendChild(document.createTextNode(shortName(bd.reel) + (st.k === 'clip' ? ' · 5 s clip' : ' · pick a look'))); b.appendChild(el('small', null, (c ? c.name + ' · ' : '') + (st.k === 'clip' ? 'tap to watch and answer' : 'tap to pick A, B or C')));
       b.addEventListener('click', function(){ openReel(bd.reel); }); bar.appendChild(b); });
     if (q) { var qb = el('button'); qb.type = 'button'; qb.appendChild(document.createTextNode(q + (q === 1 ? ' question' : ' questions') + ' for you')); qb.appendChild(el('small', null, 'tap to answer below')); qb.addEventListener('click', function(){ document.getElementById('needs').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); bar.appendChild(qb); }
     list.forEach(function(d){ var r = rs.filter(function(y){ return y.name === d.reel; })[0], c = CH[(r && r.ch) || ''] ? CH[r.ch].name : '', b = el('button'); b.type = 'button'; b.setAttribute('data-reel', d.reel);
-      b.appendChild(document.createTextNode((TITLES[d.reel] || (r && r.title) || label({ name: d.reel })) + ' · draft #' + d.n)); if (c) b.appendChild(el('small', null, c + ' · tap to watch and answer'));
+      var inf = reelInfo(d.reel, d.at); b.appendChild(document.createTextNode(shortName(d.reel) + ' · draft #' + d.n)); b.appendChild(el('small', null, (c || CH[chOfName(d.reel)].name) + (inf.day ? ' · posts ' + wfDay(inf.day) : '') + ' · tap to watch and answer'));
       b.addEventListener('click', function(){ openReel(d.reel); }); bar.appendChild(b); }); }
   function dForRender(){ var sec = document.getElementById('d-for'); if (!sec) return; var l = document.getElementById('d-for-list'), w = dWaiting(); l.textContent = ''; sec.hidden = !w.length; document.getElementById('d-for-h').textContent = w.length > 1 ? 'Drafts for you · ' + w.length : 'Drafts for you';
     w.forEach(function(d){ var b = el('button', 'trow qrow'), th = el('span', 'qth'), m = el('span', 'm'), cv = coverOf(d.reel), gut = d.grade && d.grade.gut; b.type = 'button'; b.setAttribute('data-draft', d.reel);

@@ -42,6 +42,12 @@ ok('the bar lists waiting and ungraded drafts (16 Dec 2026), one tap opens the r
 ok('the Draft step of a waiting reel is highlighted with the words, and a reel with no draft says so', /x\.k === 'draft' && it\.wf\.draft/.test(html) && /el\('em', null, 'Waiting on you'\)/.test(html) && /Draft: not yet/.test(html) && /\.wfs i\.you b/.test(html));
 ok('phone: the bar buttons are 44 px tall and the bar wraps (no fixed width)', /\.waitbar button\{[^}]*min-height:44px/.test(html) && !/\.waitbar\{[^}]*width:\d+px/.test(html));
 
+// WAITING ON YOU, stale rows (client 17 Dec 2026): only active reels, newest open step, readable names
+const { waitOpen, shortName } = new Function(html.slice(a, b) + '; return { waitOpen, shortName };')();
+ok('posted, or past its post day, is closed; today or later is open; no date counts for 48 h', !waitOpen({ posted: true, day: '2026-12-17', today: '2026-12-17' }) && !waitOpen({ day: '2026-12-13', today: '2026-12-17' }) && waitOpen({ day: '2026-12-17', today: '2026-12-17' }) && waitOpen({ day: '', today: '2026-12-17', ageH: 3 }) && !waitOpen({ day: '', today: '2026-12-17', ageH: 60 }));
+ok('short names: showreel-80-anchor-flip -> Anchor flip, showreel-tech-tap-pay -> Tap pay', shortName('showreel-80-anchor-flip') === 'Anchor flip' && shortName('showreel-tech-tap-pay') === 'Tap pay' && shortName('showreel-c3-lift-buttons') === 'Lift buttons');
+ok('the wait lists drop closed reels and drafts older than a newer look board', /waitOpen\(reelInfo\(d\.reel, d\.at\)\)/.test(html) && /bd\.reel === d\.reel && String\(bd\.at/.test(html) && /waitOpen\(reelInfo\(bd\.reel, bd\.at\)\)/.test(html));
+
 // CHECKLIST (client, 11 Dec 2026): composer, page, CLI
 const { draftCheckText } = new Function(html.slice(a, b) + '; return { draftCheckText };')();
 const ck = [{ id: 'd2-flicker', kind: 'fixed', text: 'x' }, { id: 'n14', kind: 'yesno', text: 'y' }, { id: 'popcorn', kind: 'choice', text: 'z', options: ['Rebuild', 'Skip Sunday'] }, { id: 'notes', kind: 'text', text: 'w' }, { id: 'unanswered', kind: 'yesno', text: 'v' }];
