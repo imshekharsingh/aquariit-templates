@@ -2,6 +2,7 @@
 //   node scripts/look-board.mjs board <spec.json>            the board: 2-4 looks of the same moments, one marked safe (the last approved look), the studio's pick
 //   node scripts/look-board.mjs clip <reel> <board n> <file.mp4>   the 5 s silent opening clip in the picked look (at most 40 MB)
 //   node scripts/look-board.mjs pick <reel> <board n> <A-D|None> [note]   the client's pick said in chat (the board stops asking)
+//   node scripts/look-board.mjs clip-answer <reel> <board n> <clip m> <good|notyet> [note]   a clip answer said in chat
 //   node scripts/look-board.mjs status <reel>                 the newest board and what the client said: prints one STATUS line (below) and exits 0
 // spec.json (paths are relative to the spec file):
 //   { "reel": "showreel-79-aspect", "ch": "web", "pick": "B", "moments": ["the fault 1.5 s", "the middle", "the payoff"],
@@ -17,7 +18,7 @@ import { dirname, resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { gate } from './qa/fullsize.mjs';
 const [cmd, ...rest] = process.argv.slice(2), host = process.env.STAGE_HOST || 'templates.aquariit.com', REEL = /^showreel-[a-z0-9-]{1,60}$/;
-const usage = () => { console.error('Usage: node scripts/look-board.mjs board <spec.json> | clip <reel> <board n> <file.mp4> | pick <reel> <n> <A-D|None> [note] | status <reel>'); process.exit(2); };
+const usage = () => { console.error('Usage: node scripts/look-board.mjs board <spec.json> | clip <reel> <board n> <file.mp4> | pick <reel> <n> <A-D|None> [note] | clip-answer <reel> <n> <m> <good|notyet> [note] | status <reel>'); process.exit(2); };
 function call(method, path, type, file) {
   const r = spawnSync('curl', ['-sS', '--connect-timeout', '15', '--max-time', '600', '--retry', '2', '-w', '\n%{http_code}', '-X', method, ...(type ? ['-H', 'Content-Type: ' + type] : []),
     ...(process.env.STAGE_KEY ? ['-H', 'X-Stage-Key: ' + process.env.STAGE_KEY] : []), ...(file ? ['--data-binary', '@' + file] : []), `https://${host}${path}`], { encoding: 'utf8', maxBuffer: 8 << 20 });
@@ -63,6 +64,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const dir = mkdtempSync(join(tmpdir(), 'look-')), tmp = join(dir, 'pick.json'); writeFileSync(tmp, JSON.stringify({ reel, n: +n, v, note: note.join(' ') }));
     const r = call('POST', '/api/looks/pick', 'application/json', tmp); rmSync(dir, { recursive: true, force: true }); if (r.code !== 200) fail('pick', r);
     console.log(`pick ${v} recorded on board #${n} of ${reel} (said in chat)`);
+  } else if (cmd === 'clip-answer') {   // the client's answer on a clip said in chat: clip-answer <reel> <board n> <clip m> <good|notyet> [note]
+    const [reel, n, m, v, ...note] = rest; if (!REEL.test(reel || '') || !/^\d+$/.test(n || '') || !/^\d+$/.test(m || '') || !/^(good|notyet)$/.test(v || '')) usage();
+    const dir = mkdtempSync(join(tmpdir(), 'look-')), tmp = join(dir, 'ans.json'); writeFileSync(tmp, JSON.stringify({ reel, n: +n, m: +m, v, note: note.join(' ') }));
+    const r = call('POST', '/api/looks/clip-answer', 'application/json', tmp); rmSync(dir, { recursive: true, force: true }); if (r.code !== 200) fail('clip-answer', r);
+    console.log(`clip #${m} of board #${n} of ${reel}: ${v} recorded (said in chat)`);
   } else if (cmd === 'status') {
     const reel = rest[0]; if (!REEL.test(reel || '')) usage();
     const r = call('GET', `/api/looks?reel=${reel}`); if (r.code !== 200) fail('status', r);

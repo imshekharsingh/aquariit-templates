@@ -7,6 +7,7 @@ name: Look board
 #   cmd=pick   arg="<reel> <board n> <A-D|None> [note]" (a pick the client said in chat)
 #   cmd=draft  arg="<reel> <Draft run id>"  sends that run's draft MP4 to the app ONLY if review/<ch>/<reel>.fullsize-<tag>.json (scripts/qa/fullsize.mjs)
 #              was made from that exact file, noted, verdict send (design/ground-rules.md 12). The Draft workflow no longer sends on its own.
+#   cmd=clip-answer   arg="<reel> <board n> <clip m> <good|notyet> [note]" (a clip answer said in chat)
 #   cmd=clip   arg="<reel> <board n> review/<ch>/looks/<reel>/clip.mp4"      cmd=status   arg=<reel>
 # files_ref: the branch or commit holding the files when they are not on main yet (default main). The result line is in the run log and the job summary.
 run-name: "Look board · ${{ inputs.cmd }} · ${{ inputs.arg }}"
@@ -14,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: board, clip, draft, pick or status
+        description: board, clip, draft, pick, clip-answer or status
         default: status
       arg:
         description: "board: spec.json path · clip: <reel> <board n> <file.mp4> · status: <reel>"
@@ -49,7 +50,7 @@ jobs:
           CMD: ${{ inputs.cmd }}
           ARG: ${{ inputs.arg }}
         run: |
-          case "$CMD" in board|clip|draft|pick|status) ;; *) echo "cmd must be board, clip, draft, pick or status"; exit 2;; esac
+          case "$CMD" in board|clip|draft|pick|clip-answer|status) ;; *) echo "cmd must be board, clip, draft, pick, clip-answer or status"; exit 2;; esac
           set -o pipefail
           if [ "$CMD" = draft ]; then
             # shellcheck disable=SC2086

@@ -92,5 +92,7 @@ ok('a video that is not an MP4 is refused', (await post('/api/looks/board', { re
 ok('page: a look with a video plays it silent in the card', /vv\.muted = true; vv\.loop = true/.test(html));
 ok('a pick said in chat: STAGE_KEY only, recorded as the same Feedback text and read back', (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 1, v: 'B' }, {})).s === 401 && (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 9, v: 'B' })).s === 404 && (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 1, v: 'E' })).s === 400
   && (await post('/api/looks/pick', { reel: 'showreel-t-vid', n: 1, v: 'B' })).s === 200 && (await (await get('/api/looks?reel=showreel-t-vid')).json()).boards[0].react.v === 'B');
+ok('a clip answer said in chat: STAGE_KEY only, checked against the clip, read back', (await post('/api/looks/clip-answer', { reel: 'showreel-t-one', n: 2, m: 1, v: 'good' }, {})).s === 401 && (await post('/api/looks/clip-answer', { reel: 'showreel-t-one', n: 2, m: 9, v: 'good' })).s === 404
+  && (await post('/api/looks/clip-answer', { reel: 'showreel-t-one', n: 2, m: 1, v: 'good' })).s === 200 && (await (await get('/api/looks?reel=showreel-t-one')).json()).boards[0].clips[1].react.v === 'good');
 ok('drafts still work beside looks (old prefix untouched)', (await post('/api/drafts/upload?reel=showreel-t-one', mp4(), K, 'video/mp4')).j.n === 1);
 console.log(bad ? `APP LOOK TEST: ${bad} FAILED` : 'APP LOOK TEST: all passed'); process.exit(bad ? 1 : 0);
