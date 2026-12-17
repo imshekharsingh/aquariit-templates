@@ -65,6 +65,7 @@ F7. Is the proof of the point (the result number or picture) visible by 3 s?
 0c. Clear script (client, 9 Dec): reading only the voice lines, would a stranger understand the problem, the fix and the result on one listen? Any fragment, comma list or squeezed line = NOT READY.
 0. Does the reel pass every line of design/safety.md (plagiarism, controversy, disrespect, sentiment, licences, Instagram rules, maps, brands)?
 0b. AI label (owner, 24 Nov 2026): is the reel's "aiLabel" in captions.json right? It must be true when anything looks realistic enough to pass as real footage (a photoreal object, a real-looking person, place or screen recording, a voice that could pass as a real person's), false for flat or clearly drawn graphics. A wrong or missing value = not ready.
+0c. Comment question (client, 17 Dec 2026; design/runbook-reels.md): does the caption carry one easy question answerable in a word, tied to the reel's moment, just before the send/save line, with no "DM us" or "follow"? If the end card shows it, is it quiet text designed into the card (no voice, no brand card)? Missing = a FIX line, booked to the builder.
 1. Frame 0: does it make a stranger stop? Is the hook readable in under 1 s at phone size?
 2. Does every frame make sense on its own: nothing cut at the frame edges, no stray marks, nothing overlapping, nothing that looks broken?
 3. Does what is on screen match what the voice says at that moment (numbers, names, colours, counts)? Never more or less than the claim.

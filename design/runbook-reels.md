@@ -89,6 +89,7 @@ Channel briefs: web design/rules-web.md, tech design/rules-tech.md ("Channel bri
 - Post text: one block the owner copies whole, no labels: caption, a blank line, the first 6 keywords joined by " · ", a blank line, the
   5 hashtags. Keywords and hashtags are chosen for reach (what people search for this kind of reel, most specific first, niche tags only).
 - Reels end on the reel itself: no brand card, sign-off or call to action in the video (owner, 21 Oct). Captions may invite a save or a send.
+- **Comment question, every channel (client, 17 Dec 2026; owner: each nightly builder writes it, the critic checks it):** every caption carries ONE easy question the viewer can answer in a word, tied to the moment in the reel ("Has a page ever jumped right as you tapped?"), as the line just before the send/save line. Never "DM us", "follow for more" or a claimed viewer ask. The end card may show the same question as quiet on-screen text (no voice line, no brand card): the only exception to the 21 Oct no-call-to-action rule, designed into the end card from the storyboard, never patched on after a draft. Client and brand contact lives in the profile bio and contact button, not in reels.
 - Every @webin20sec reel config carries a "tip" block (title, why, code, demo, source, reel link once posted) with its live demo in
   scripts/tips/demos.mjs: it becomes an entry on the public page /tips/ (scripts/build-tips.mjs; npm run check fails if the page is stale).
   /tips/ is the only public path (src/worker.js PUBLIC): static, no data, no API calls.

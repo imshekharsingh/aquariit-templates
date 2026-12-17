@@ -4227,3 +4227,7 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec ~15:25 IST web 79-aspect draft #9 sent as is
 - Client chose "Show #9 in the app, stop here" (critic r7 34/50, below bar). Full-size record run50014892812 re-noted verdict send with client ok; sent via look-board cmd=draft. Waiting Good / Not yet; no more fix rounds without his yes.
+
+## 17 Dec ~15:40 IST web 79-aspect Good + comment-question rule
+- Client tapped Good on 79 draft #9 (app #6, 34/50 shown as is on his call). draft.md transcribed from run 50014892812 log (DRAFT: PASS 94ebe52e), CLIENT lines + critic round 7 written; review gate PASS. Caption gets the comment question.
+- New rule, all channels (client 17 Dec): caption comment question line before the send/save line; end card may show it as quiet text (only exception to the 21 Oct no-CTA rule); no "DM us"; contact lives in the bio. design/runbook-reels.md, rules-tech P4, critic 0c.

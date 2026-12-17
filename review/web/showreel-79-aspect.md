@@ -19,7 +19,9 @@ SCRIPT: You tap Add to cart, and the whole page jumps. / A photo loaded late, an
 SCRIPT: TIMED 16 Dec 53 words, 22.2 s, 2.39 w/s (on the real voice (voice check run 49822908409, speed .9): 3.28 / 3.28 / 3.18 / 3.74 / 3.80 / 2.20 s (2.7-3.7 w/s), 55 words; voice.at 0.2 / 4.0 / 7.85 / 11.6 / 15.9 / 20.2, DUR 24.5).
 
 ## CLIENT
-CURRENT DRAFT: none yet.
+CURRENT DRAFT: #9 (17 Dec 2026, draft run 50014892812, DRAFT: PASS 94ebe52e, in the app ~15:23 IST as app draft #6; studio grade 34/50 posted)
+DRAFT #9 (17 Dec 2026): Good (client tapped Good in the app ~15:32 IST, after choosing "Show #9 in the app, stop here" at 15:21 IST; note: flow could be livelier, carry into next reels)
+CLIENT NOTES: 0 of 0 hold (draft #9) (no Not yet notes in the app on this reel)
 
 ## LOCKED
 - the channel theme: a night ground with a living world, coral only on the problem, mint only on the fix.
@@ -115,3 +117,8 @@ FIX (2 items):
 CRITIC: NOT READY (draft #6): 38/50 under 40 and no market strip; round-4 note 2 landed, note 1 partly; LOCKED 3 of 4.
 HAND-OFF (critic, 17 Dec): draft #6 graded 38/50 NOT READY (round 5), 2 fixes (Motion designer 1, owner chat 1); sound not heard; market cap could not be run (no outside frames here); nothing committed.
 PREFLIGHT-ALL: PASS 94ebe52e (showreel-79-aspect, 117 s)
+
+## DRAFT REVIEW (critic, round 7, 17 Dec, draft #9: run 50014892812 PASS 94ebe52e; judged on the 25 full-size frames rebuilt from the Draft log, record review/web/showreel-79-aspect.fullsize-run50014892812.json)
+CLIENT NOTES: 0 of 0 hold (draft #9; no Not yet notes on this reel)
+DRAFT REVIEW (critic, 17 Dec): 34/50 NOT READY. Fixed since round 6: chips off the photo edges, one tile row with one job per act, smooth ground. Still open: dimmed Add to cart reads mauve-brown and the code window tan 8-14 s; tiles tuck under the window bottom and the pill during the 5.8-6.2 s and 14.4 s shoves; 14.2-14.8 s rays, ~8 deg tilt with an empty body, 4/3 chip fades and returns; bracket stub at 5 s; arrow through "Runner"; two grey reflection bars; end card tilted; underline not exactly on "4 / 3"; no market strip (review/market/ missing).
+CRITIC: NOT READY (draft #9): 34/50 under 40. Client chose "Show #9 in the app, stop here" (17 Dec 15:21 IST) and tapped Good (~15:32 IST): rendered as is on the client's call.
