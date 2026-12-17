@@ -72,7 +72,7 @@ last 8 were phone, charger or battery topics. The two richest early kit reels ar
 - **P2. A curiosity gap**: the first line asks or shows something the reel only explains at the end (why it glows green, why it dies at 30%).
 - **P3. The payoff closes the gap and loops**: the last line answers the first, and the last frame returns to the opening picture (same
   framing), so the replay feels seamless.
-- **P4. A comment question**: the caption's first or last line asks one easy question the viewer can answer in a word (and the end card may
+- **P4. A comment question** (all channels from 17 Dec: design/runbook-reels.md "Comment question"): the caption's first or last line asks one easy question the viewer can answer in a word (and the end card may
   show it). Never claim a viewer asked (owner, 21 Nov).
 
 ### X. Three formats, each with its own look, pacing and length (replaces the three-format F1 rotation)
