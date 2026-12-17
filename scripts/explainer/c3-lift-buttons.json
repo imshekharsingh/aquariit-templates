@@ -15,7 +15,7 @@
  "voice": {
   "text": "The lift doors are closing, and you hit the wrong button. Open and close are the same shapes, turned around. Turns out, a symbol alone is easy to misread. It needs a word, right next to it: open. Now nobody has to stop and guess.",
   "voice": "af_heart",
-  "speed": 0.9,
+  "speed": 0.8,
   "gap": 1.0,
   "at": [
    0.2,
@@ -114,8 +114,8 @@
    ],
    [
     0.0,
-    0.55,
-    "the closing door edges pass behind the opaque kit caption pill in the first half second (nothing touches the words)"
+    1.35,
+    "the closing door edges pass behind the opaque kit caption pill while the doors close (0-1.35 s; nothing touches the words, the pill is opaque)"
    ]
   ]
  },
