@@ -21,17 +21,17 @@
  "dur": 20.6,
  "max_len": 21,
  "voice": {
-  "text": "You walked straight into a glass door. It's not your fault. Clean glass is almost invisible. Turns out, that's why shop doors carry those stickers. In England, the rules ask for marks at two heights, so the glass can't hide. Now you know what those dots are for.",
+  "text": "You walked straight into a glass door. No, it's not your fault. Clean glass is almost invisible. Turns out, that's why shop doors carry those stickers. In England, the rules ask for marks at two heights, so the glass can't hide. Now you know what those dots are for.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": 0.6,
   "at": [
    0.2,
    3.0,
-   4.75,
-   7.55,
-   11.3,
-   17.0
+   5.05,
+   7.85,
+   11.6,
+   17.3
   ]
  },
  "qa": {
@@ -131,7 +131,7 @@
    ]
   ]
  },
- "caption": "Walked into a glass door? 🚪 It's not your fault: clean glass is almost invisible.\n\nThat's why shop doors carry those dots and stripes. In England, the building rules ask for marks on glass doors at two heights: one band around 1.4 to 1.6 m, where your eyes are, and one around 0.85 to 1.0 m.\n\nSource: UK Approved Document K, Section 7 \"Manifestation of glazing\" (read Dec 2026). The bakery and its door are a drawn example.\n\nEver walked into one? One word: yes or no 👇 Send this to the friend who has.",
+ "caption": "Walked into a glass door? 🚪 No, it's not your fault: clean glass is almost invisible.\n\nThat's why shop doors carry those dots and stripes. In England, the building rules ask for marks on glass doors at two heights: one band around 1.4 to 1.6 m, where your eyes are, and one around 0.85 to 1.0 m.\n\nSource: UK Approved Document K, Section 7 \"Manifestation of glazing\" (read Dec 2026). The bakery and its door are a drawn example.\n\nEver walked into one? One word: yes or no 👇 Send this to the friend who has.",
  "keywords": [
   "glass door stickers",
   "why glass doors have dots",
