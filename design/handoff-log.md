@@ -4201,3 +4201,5 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - 13-14 s: the code window slides down and fades at full height (no squash); the 4 / 3 token arcs outside the card's right edge and lands right of the title; smaller landing burst; reload fold 26 deg (was 62).
 - Arrow ends at the button's top edge in the gap between price and stars; no orphan guess bracket; 4 / 3 badge and "Moved 0 px" sit 16 px inside the photo. Floor reflection also under the hero card.
 - PREFLIGHT-ALL PASS 94ebe52e. Lesson: SPREAD at 59-82 % needs something with edges in the band right above the caption pill in every act; a clean field must still visit that band.
+## 17 Dec 2026 ~14:25 IST: outside-tool POC file
+- design/tool-pocs.json (HyperFrames, frontend-design tells audit, Design plugin, Codesign, posts.design, HeyGen connector: tried / before / after / cost / decision). Critic First look item 7 TEMPLATE TELLS. App thread asked to show it.
