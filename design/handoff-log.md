@@ -4159,3 +4159,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~11:55 IST: Turns Out lift-buttons draft #1 Good
 - Draft run 49986666088 PASS ce9f31e5 (18.6 s, voice .85, at 0.2/3.7/7.5/11.5/14.95) = app draft #1; critic r3 38/50. Client tapped Good 11:49 IST (Feedback 34, read via asks.yml action feedback). CLIENT lines written, review gate PASS. Next: one render on main, unhide for 14:00 IST.
+
+## 17 Dec 2026 ~12:30 IST: Waiting on you shows only active reels
+- Client screenshot: 9 stale rows (posted, dropped, old reels, a draft superseded by a new look board). Cause: since 16 Dec ungraded drafts count as waiting, and the list never checked whether a reel was still active. Now a row needs an active reel (not posted, post day today or later, or no date and under 48 h), the newest open step only, and a draft older than the reel's newest look board drops out. Short readable names plus the post day.
