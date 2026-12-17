@@ -2835,8 +2835,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.ty = [A.code + .25, A.code + .6]; A.ty.push(Math.max(A.code + .95, A.tie - .45)); A.ty.push(A.ty[2] + .75); A.ty.push(Math.min(at('fallback', 1, S[3] + .6) - .2, A.ty[3] + 1.35)); A.ty.push(at('flip', 1, S[3] + 1.4) - .45);
     A.tag1 = A.ty[0] + .3; A.tag2 = A.ty[2] + .3; A.tieT = Math.max(A.tie, A.tag2 + .4); A.grid = A.ty[3] + .15; A.bump = A.ty[3] + .8; A.park = A.fold1 + .05;
     A.lift = at('flip', 1, S[3] + 1.4) + .05; A.land = A.lift + .45; A.flip0 = A.land; A.flipM = A.flip0 + .3; A.flip1 = A.flipM + .5;
-    A.rul2 = at('room', 2, S[3] + 3.6) - .25;
-    A.save = S[4] - .6; A.bm = A.save + .25; A.br = at('browser', 1, S[4] + .5) - .1; A.base = A.br + 1.35; A.end0 = DUR - 1.6; A.loop = DUR - .95; A.re2 = A.loop + .45;   // loop: the menu folds, then reopens to the right, cut, as in frame 0
+    A.rul2 = at('room', 2, S[3] + 3.6) - .25; A.try1 = A.ty[4] + .55; A.try2 = Math.min(A.try1 + .95, A.lift - .6);   // the gap before flip-inline: the menu tries bottom right twice and hits the edge
+    A.save = S[4] - .6; A.bm = A.save + .25; A.br = at('browser', 1, S[4] + .5) - .1; A.base = A.br + 1.7; A.dip = Math.min(Math.max(at('falls', 1, A.base + .9) - .15, A.base + .5), DUR - 2.2); A.end0 = DUR - 1.6; A.loop = DUR - .95; A.re2 = A.loop + .45;   // loop: the menu folds, then reopens to the right, cut, as in frame 0
     window.COVER = 1.2;
     // ---- colour story: coral light while the menu is cut, mint once it flips, warm gold at the end ----
     PL.ground(st, $('hero'), { breathe: true, peak: 0 });
@@ -2848,7 +2848,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .785, keys: [key('cut', 1, A.cut, ALERT), key('always', 1, A.re, ALERT), key('anchor', 1, A.lbl), key('flip', 1, A.flip0), key('room', 2, A.rul2), key('again', 1, A.end0)] });
+    PL.captions(st, cw, { y: .785, keys: [key('cut', 1, A.cut, ALERT), key('always', 1, A.re, ALERT), key('anchor', 1, A.lbl, MINT), key('flip', 1, A.flip0, MINT), key('room', 2, A.rul2, MINT), key('again', 1, A.end0)] });
     // ---- sound: cues on story beats, at most 4 a second ----
     KM.bugs([0, .6], { g: .3 });
     var C = function(t, k, g, p){ if (t >= 0) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -2856,7 +2856,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     C(A.re - .05, 'tap', .07, 2); C(A.cut2, 'snap', .09, -1); C(A.arrow, 'pop', .07, 1); [0, 1, 2].forEach(function(i){ C(A.rul + i * .18, 'tick', .05, 2 + i); }); C(A.pile, 'thud', .06, -3);
     C(A.code, 'swell', .07, 0); C(A.ty[1], 'tick', .04, 3); C(A.tieT, 'spark', .07, 3); C(A.tag1 + .4, 'tick', .05, 4); C(A.tag2 + .35, 'tick', .05, 4); C(A.grid, 'shimmer', .05, 2); C(A.lbl, 'chime', .07, 4); C(A.ty[3], 'tick', .04, 3);
     C(A.lift - .05, 'shimmer', .06, 3); C(A.lift + .1, 'swish', .07, 2); C(A.flip0, 'whoosh', .08, 1); C(A.flip1, 'chime', .09, 5); C(A.rul2, 'blip', .06, 4);
-    C(A.bm + .1, 'pop', .07, 3); [0, 1, 2, 3].forEach(function(i){ C(A.br + .3 * i + .2, 'blip', .05, 3 + i); }); C(A.base, 'resolve', .07, 3); C(A.loop, 'rewind', .05, 0); C(A.re2, 'snap', .06, -1); C(A.bump, 'thud', .06, -2);
+    C(A.bm + .1, 'pop', .07, 3); [0, 1, 2, 3].forEach(function(i){ C(A.br + .55 * i + .2, 'blip', .05, 3 + i); }); C(A.base, 'resolve', .07, 3); C(A.loop, 'rewind', .05, 0); C(A.re2, 'snap', .06, -1); C(A.bump, 'thud', .06, -2); C(A.try1, 'thud', .05, -2); C(A.try2, 'thud', .05, -3); C(A.dip, 'swish', .06, 1); C(A.dip + .45, 'pop', .06, 3);
     ['stack', 'world', 'hook', 'lbl', 'win', 'menu', 'clip', 'ghost', 'cutl', 'arrow', 'rul', 'rn', 'rul2', 'rn2', 'code', 'tok', 'bks', 'brs', 'base', 'glow', 'pool', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move in the hero spot has its own cue'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     KM.declare(A.cut - .05, A.cut + .3, 'the window edge slices the menu: the fault itself'); KM.declare(A.fold1, A.fold1 + .45, 'the menu folds back into the dots');
@@ -2874,7 +2874,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
         hsvC = function(S, V){ var c = V * S, x = c * (1 - Math.abs(hh % 2 - 1)), m = V - c, q = [[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(hh) % 6]; return 'rgb(' + q.map(function(v){ return Math.round((v + m) * 255); }).join(',') + ')'; };
       A.mrow = [1,3,5].map(function(i){ return parseInt((mx0 < .3 ? cs.accent : hx).substr(i, 2), 16); }).join(',');   // a dark hero (onyx) would tint the row khaki: use the accent then   // the saved row lights in the hero's hue (gold over the pale tint went olive)
       var mn = document.getElementById('menu'); mn.style.background = 'linear-gradient(180deg,' + hsvC(.27, .92) + ',' + hsvC(.31, .86) + ')'; if (PC.polish) PC.polish(mn, 'surface'); }
-    PK.publish();
+    PK.publish(); window.__A = A;
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;
   }
 
@@ -2885,14 +2885,15 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function rowK(t, i){ var o1 = out(P(t, A.open + i * .1, A.open + i * .1 + .3)), f1 = io(P(t, A.fold1 + (2 - i) * .07, A.fold1 + (2 - i) * .07 + .25)),
       o2 = out(P(t, A.re + i * .06, A.re + i * .06 + .22)), f3 = io(P(t, A.loop + (2 - i) * .07, A.loop + (2 - i) * .07 + .25));
     var o3 = out(P(t, A.re2 + i * .06, A.re2 + i * .06 + .22));
-    return t < A.re ? o1 * (1 - f1) : t < A.re2 ? o2 * (1 - f3) : o3; }
+    var dk = A.dip == null ? 0 : io(P(t, A.dip + (2 - i) * .05, A.dip + (2 - i) * .05 + .22)) * (1 - out(P(t, A.dip + .4 + i * .06, A.dip + .62 + i * .06)));   // on "falls": folds and opens again, on the room side
+    return t < A.re ? o1 * (1 - f1) : t < A.re2 ? o2 * (1 - f3) * (1 - dk) : o3; }
   function seek(t){ t = Math.max(0, Math.min(DUR, t)); PK.apply(t); if (A.flip0 == null) return;
     var g0 = LKG === 'C' ? [232, 96, 122] : LKG === 'B' ? [104, 62, 72] : [232, 132, 92], g1 = FX.split(',').map(Number), gm = P(t, A.flip0 - .1, A.flip0 + .4) * (1 - P(t, A.loop, A.re2 + .3)),   // mint after the flip, blends back to the frame-0 light for the loop
       gl = g0.map(function(v, j){ return Math.round(v + (g1[j] - v) * gm); }), warm = .08 + .02 * Math.sin(t * 2.2);
     $('glow').style.background = 'radial-gradient(circle at 40% 42%,rgba(' + gl + ',' + warm.toFixed(3) + ') 0%,rgba(' + gl + ',.07) 30%,rgba(24,16,10,0) 60%)';
     $('pool').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',' + (.11 + .02 * Math.sin(t * 1.7)).toFixed(3) + '),rgba(' + gl + ',0))';
     // 1. the window: idle drift, tiny tilt; sheen and photo life
-    var wk = io(P(t, A.code - .35, A.code + .25)) * (1 - io(P(t, A.save - .2, A.save + .4))), up = -42 * wk, wn = $('win'); wn.style.height = (390 - 56 * wk).toFixed(1) + 'px'; $('chips').style.opacity = (1 - Math.min(1, wk * 1.6)).toFixed(3); var dx = 3 * Math.sin(t * .7), dy = 3 * Math.sin(t * 1.1) + up;
+    var wk = io(P(t, A.code - .35, A.code + .25)) * (1 - io(P(t, A.rul2 - .45, A.rul2 + .15))), up = -42 * wk, wn = $('win'); wn.style.height = (390 - 56 * wk).toFixed(1) + 'px'; var rq = P(t, A.rul2 + .1, A.rul2 + .35) * (1 - P(t, A.save - .3, A.save)); $('chips').style.opacity = ((1 - Math.min(1, wk * 1.6)) * (1 - rq)).toFixed(3); var dx = 3 * Math.sin(t * .7), dy = 3 * Math.sin(t * 1.1) + up;
     wn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) perspective(1000px) rotateX(' + (1.2 * Math.sin(t * .9)).toFixed(2) + 'deg) rotateY(' + (1.5 * Math.sin(t * .6)).toFixed(2) + 'deg)';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     $('sunh').setAttribute('r', (54 + 5 * Math.sin(t * 2)).toFixed(1)); $('stk').setAttribute('x', (150 + 30 * Math.sin(t * .8)).toFixed(1));
@@ -2902,10 +2903,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var mn = $('menu'), cp = $('clip'), fA = P(t, A.flip0, A.flipM), fB = P(t, A.flipM, A.flip1), left = t >= A.flipM && t < A.re2;
     var ang = t >= A.re2 ? 0 : !left ? 90 * fA * fA : -90 * (1 - io(fB));
     cp.style.overflow = left ? 'visible' : 'hidden'; cp.style.width = left ? '540px' : EDGE + 'px';
-    mn.style.left = (left ? MXL - MW : MX + 9 * pop(t, A.bump)) + dx.toFixed(1) * 1 + 'px'; mn.style.top = (MY + dy) + 'px';
+    mn.style.left = (left ? MXL - MW : MX + 9 * (pop(t, A.bump) + pop(t, A.try1) + pop(t, A.try2))) + dx.toFixed(1) * 1 + 'px'; mn.style.top = (MY + dy) + 'px';
     mn.style.transformOrigin = left ? '100% 0' : '0 0';
     var rk = [0, 1, 2].map(function(i){ return rowK(t, i); }), anyOpen = Math.max(rk[0], rk[1], rk[2]);
     var mh = 16 * Math.min(1, anyOpen * 4) + 52 * (rk[0] + rk[1] + rk[2]);   // no empty bar left when the rows fold
+    A.mr = [(left ? MXL - MW : MX) + dx, (left ? MXL : MX + MW) + dx, MY + dy, MY + dy + mh, 30 + dx, 392 + dx, 228 + dy, MY + dy];
     mn.style.height = mh.toFixed(1) + 'px'; mn.style.visibility = anyOpen > .06 ? 'visible' : 'hidden';
     mn.style.transform = 'perspective(800px) rotateY(' + ang.toFixed(2) + 'deg) scale(' + mix(.6, 1, out(anyOpen)).toFixed(3) + ')';
     mn.style.boxShadow = t > A.flip1 - .1 && t < A.loop ? 'inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(' + FX + ',' + (.7 + .2 * Math.sin(t * 3)).toFixed(3) + '),0 0 26px rgba(' + FX + ',.35),0 22px 40px rgba(0,0,0,.5)' : '';
@@ -2913,7 +2915,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       r.style.transformOrigin = left ? '100% 50%' : '0 50%'; });
     var sv = P(t, A.save, A.save + .25) * (1 - P(t, A.loop - .3, A.loop)); $('r1').style.background = 'rgba(' + (A.mrow || '242,170,48') + ',' + (.3 * sv).toFixed(3) + ')';
     // 3. the cut: coral edge light where the menu crosses x 390, and the dashed ghost of the missing half (from "half" until the flip)
-    var cutOn = !left && anyOpen > .6 && (t < A.flip0 + .1 || t >= A.re2) ? 1 : 0, flare = 1 + 1.2 * (pop(t, A.cut) + pop(t, A.cut2) + pop(t, A.bump));
+    var cutOn = !left && anyOpen > .6 && (t < A.flip0 + .1 || t >= A.re2) ? 1 : 0, flare = 1 + 1.2 * (pop(t, A.cut) + pop(t, A.cut2) + pop(t, A.bump) + pop(t, A.try1) + pop(t, A.try2));
     var cu = $('cutl'); cu.style.opacity = (cutOn * Math.min(1, .7 * flare) * (t >= A.re2 ? 1 : 1 - P(t, A.flip0, A.flip0 + .15))).toFixed(3); cu.style.visibility = cutOn ? 'visible' : 'hidden';
     cu.style.top = (MY + dy).toFixed(1) + 'px'; cu.style.height = mh.toFixed(1) + 'px'; cu.style.left = (EDGE - 4 + dx).toFixed(1) + 'px';
     var gk = P(t, A.ghost, A.ghost + .35) * (t < A.fold1 ? 1 : t < A.cut2 ? 0 : 1) * (1 - P(t, A.flip0 + .15, A.flip0 + .5)) * (1 - P(t, A.grid + .3, A.grid + .6)), gh = $('ghost');   // the grid's lit cell takes over the ghost: one outline at a time
@@ -2923,7 +2925,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var ak = P(t, A.arrow, A.arrow + .3), ao = P(t, A.hookOut, A.hookOut + .3), ar = $('arrow');
     ar.style.visibility = ak > 0 && ao < 1 ? 'visible' : 'hidden'; ar.style.opacity = (appear(ak) * (1 - ao)).toFixed(3);
     ar.style.transform = 'translate(' + (236 + dx).toFixed(1) + 'px,' + (mix(300, 236, back(ak)) + dy).toFixed(1) + 'px) scale(' + mix(.5, 1, back(ak)).toFixed(3) + ')';
-    var rk1 = P(t, A.rul, A.rul + .6), ro1 = P(t, A.flip0 - .2, A.flip0), ru = $('rul'), rn = $('rn');
+    var rk1 = P(t, A.rul, A.rul + .6), ro1 = P(t, A.code - .35, A.code), ru = $('rul'), rn = $('rn');
     ru.style.visibility = rk1 > 0 && ro1 < 1 ? 'visible' : 'hidden'; ru.style.left = (MX + dx).toFixed(1) + 'px'; ru.style.top = (512 + dy).toFixed(1) + 'px'; ru.style.width = (88 * out(rk1)).toFixed(1) + 'px'; ru.style.opacity = (1 - ro1).toFixed(3);
     var rnk = P(t, A.rul + .35, A.rul + .6); rn.style.visibility = rnk > 0 && ro1 < 1 ? 'visible' : 'hidden'; rn.style.opacity = (appear(rnk) * (1 - ro1)).toFixed(3);
     rn.style.transform = 'translate(' + (262 + dx).toFixed(1) + 'px,' + (534 + dy).toFixed(1) + 'px) scale(' + mix(.6, 1, back(rnk)).toFixed(3) + ')';
@@ -2936,7 +2938,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var lk = P(t, A.lbl, A.lbl + .35), lo = P(t, A.lblOut, A.lblOut + .3), lb = $('lbl'); lb.style.visibility = lk > 0 && lo < 1 ? 'visible' : 'hidden';
     lb.style.opacity = (appear(lk) * (1 - lo)).toFixed(3); lb.style.transform = 'translateY(' + (mix(24, 0, out(lk)) - 12 * lo).toFixed(1) + 'px) scale(' + mix(.8, 1, back(lk)).toFixed(3) + ')';
     // 6. the code card rises out of the window's bottom edge; lines type in on their words; scrolls one line when line 6 arrives
-    var ck = P(t, A.code, A.code + .5), co = io(P(t, A.save - .2, A.save + .3)), cd = $('code');
+    var ck = P(t, A.code, A.code + .5), co = io(P(t, A.rul2 - .5, A.rul2)), cd = $('code');
     cd.style.visibility = ck > 0 && co < 1 ? 'visible' : 'hidden'; var nl = 1; A.ty.forEach(function(v, i){ if (i > 0) nl += out(P(t, v - .12, v + .1)); }); cd.style.height = (16 + 24 * nl).toFixed(1) + 'px';   // grows with each typed line, never an empty slab
     var act = P(t, A.grid, A.grid + .3) * (1 - P(t, A.grid + 1.1, A.grid + 1.5)) + P(t, A.lift, A.lift + .2) * (1 - P(t, A.flip1, A.flip1 + .4));
     cd.style.transform = 'translateY(' + (mix(-60, 0, out(ck)) + 40 * co - 8 * act).toFixed(1) + 'px) perspective(900px) rotateX(' + (5 + 2 * Math.sin(t * 1.1)).toFixed(2) + 'deg) rotateY(' + (2.5 * Math.sin(t * .7)).toFixed(2) + 'deg) scaleY(' + Math.max(.02, Math.min(1.02, back(ck))).toFixed(3) + ') scale(' + (1 - .03 * act).toFixed(3) + ')'; cd.style.opacity = (1 - co).toFixed(3);
@@ -2962,14 +2964,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var tq = P(t, A.bm, A.bm + .35), to = P(t, A.loop - .3, A.loop), ts = $('toast'); ts.style.visibility = tq > 0 && to < 1 ? 'visible' : 'hidden'; ts.style.opacity = (appear(tq) * (1 - to)).toFixed(3);
     ts.style.transform = 'translateY(' + (mix(40, 0, back(tq)) + 2 * Math.sin(t * 1.6)).toFixed(1) + 'px)';
     // the feed behind keeps scrolling (depth from the real context)
-    [[.55,3.4,.2,-5],[.7,2.6,.28,-8],[.62,3,.32,-7],[.8,2.2,.4,-10],[.5,3.8,.18,-4]].forEach(function(q, i){ var e = $('fd' + i), w = Math.sin(2 * Math.PI * 2 * t / DUR + i * 1.7) * 3;   // small far-back posts: each its own depth (scale, blur, speed), never near hero size
-      e.style.transform = 'translate(' + w.toFixed(1) + 'px,' + (3 * q[3] * Math.sin(2 * Math.PI * t / DUR + i)).toFixed(1) + 'px) scale(' + q[0] + ')'; e.style.filter = 'blur(' + q[1] + 'px) saturate(.75)'; e.style.opacity = q[2]; });
+    [[.55,3.4,.2,-5],[.7,2.6,.28,-8],[.62,3,.32,-7],[.8,2.2,.4,-10],[.5,3.8,.18,-4]].forEach(function(q, i){ var e = $('fd' + i), jt = jolt(t, A.cut) + jolt(t, A.cut2) + jolt(t, A.try1) + jolt(t, A.try2), w = Math.sin(2 * Math.PI * 2 * t / DUR + i * 1.7) * 3 + 4 * jt * (i % 2 ? -1 : 1), sc2 = -26 * io(P(t, A.flip0, A.flip1 + .3)) * (1 - io(P(t, A.loop, A.re2 + .3)));   // small far-back posts: each its own depth (scale, blur, speed), never near hero size
+      e.style.transform = 'translate(' + w.toFixed(1) + 'px,' + (3 * q[3] * Math.sin(2 * Math.PI * t / DUR + i) + sc2).toFixed(1) + 'px) scale(' + q[0] + ')'; e.style.filter = 'blur(' + q[1] + 'px) saturate(.75)'; e.style.opacity = q[2]; });
     var ty = A.ty;
     [0, 1, 2, 3, 4, 5].forEach(function(i){ var k = P(t, ty[i], ty[i] + .3), el = $('c' + i); el.style.visibility = k > 0 ? 'visible' : 'hidden'; el.style.opacity = appear(k).toFixed(3);
       el.style.clipPath = 'inset(0 ' + (100 - 100 * out(k)).toFixed(1) + '% 0 0)'; });
     $('c5v').style.opacity = t >= A.lift && t < A.land + .3 ? .25 : 1;
     // 7. the flip-inline token lifts out of line 6 and rides a dashed arc into the menu's corner, landing as the flip starts
-    var tk = $('tok'), kt = P(t, A.lift, A.land), src = { x: 140, y: 542 + 8 + 5 * 24 + 12 }, dst = { x: MX + 10, y: MY + 4 };
+    var tk = $('tok'), kt = P(t, A.lift, A.land), src = { x: 140, y: 542 + 8 + 5 * 24 + 12 }, dst = { x: MX + 96, y: MY - 14 };
     var ax = 470, ay = 420; A.arcP = [src.x, src.y, ax, ay, dst.x, dst.y]; var e = io(kt); A.tokE = e;
     var bx = (1 - e) * (1 - e) * src.x + 2 * (1 - e) * e * ax + e * e * dst.x, by = (1 - e) * (1 - e) * src.y + 2 * (1 - e) * e * ay + e * e * dst.y;
     tk.style.visibility = kt > 0 && kt < 1 ? 'visible' : 'hidden'; tk.style.transform = 'translate(' + (bx - 70).toFixed(1) + 'px,' + (by - 20).toFixed(1) + 'px) scale(' + mix(1, .7, e).toFixed(3) + ')';
@@ -2981,7 +2983,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       d.style.opacity = op.toFixed(3); d.style.transform = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px) rotate(' + (8 * Math.sin(p * .8)).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')'; });
     // 9. the browser checks arc in above the window, one by one, and the Baseline chip lands under them
     var bxs = [118, 210, 302, 394], bys = [150, 128, 128, 150];
-    [].forEach.call($('brs').children, function(d, i){ var k = P(t, A.br + .3 * i, A.br + .3 * i + .35), ko = P(t, A.loop - .2, A.loop + .2), c = d.querySelector('.ck'), kc = P(t, A.br + .3 * i + .25, A.br + .3 * i + .45);
+    [].forEach.call($('brs').children, function(d, i){ var k = P(t, A.br + .55 * i, A.br + .55 * i + .35), ko = P(t, A.loop - .2, A.loop + .2), c = d.querySelector('.ck'), kc = P(t, A.br + .55 * i + .25, A.br + .55 * i + .45);
       d.style.visibility = k > 0 && ko < 1 ? 'visible' : 'hidden'; d.style.opacity = (appear(k) * (1 - ko)).toFixed(3);
       var sx = MXL - 26, sy = MY + 20, ee = out(k); d.style.transform = 'translate(' + (mix(sx, bxs[i] - 28, ee)).toFixed(1) + 'px,' + (mix(sy, bys[i] - 28, ee) - 40 * Math.sin(Math.PI * k) + 3 * Math.sin(t * 2 + i)).toFixed(1) + 'px) scale(' + mix(.3, 1, back(k)).toFixed(3) + ')';
       c.style.transform = 'scale(' + mix(0, 1, back(kc)).toFixed(3) + ')'; });
@@ -2992,13 +2994,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   function fx(t, dx, dy){ var cv = $('fx'), x = cv.getContext('2d'); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 540, 960);
     var mint = t > A.flip0;
     for (var i = 0; i < 16; i++){ var life = 1.6, ph = ((t + rnd(i) * life) % life) / life, gx = 40 + rnd(i + 9) * 460, gy = 250 + rnd(i + 19) * 360;
-      var a = (1 - ph) * Math.min(1, ph * 5) * .7; x.fillStyle = (mint ? 'rgba(' + FX2 + ',' : 'rgba(255,170,120,') + (.5 * a).toFixed(3) + ')'; x.beginPath(); x.arc(gx + 6 * Math.sin(ph * 6 + i), gy - ph * 60, 1.4 + 1.2 * rnd(i + 3), 0, 7); x.fill(); }
+      var a = (1 - ph) * Math.min(1, ph * 5) * .7, px0 = gx + 6 * Math.sin(ph * 6 + i), py0 = gy - ph * 60;
+      if (A.mr){ var q = A.mr, d1 = Math.max(q[0] - px0, px0 - q[1], q[2] - py0, py0 - q[3]), d2 = Math.max(q[4] - px0, px0 - q[5], q[6] - py0, py0 - q[7]); a *= Math.max(0, Math.min(1, (Math.max(d1, 0) - 6) / 16)) * Math.max(0, Math.min(1, (Math.max(d2, 0) - 6) / 16)); } x.fillStyle = (mint ? 'rgba(' + FX2 + ',' : 'rgba(255,170,120,') + (.5 * a).toFixed(3) + ')'; x.beginPath(); x.arc(gx + 6 * Math.sin(ph * 6 + i), gy - ph * 60, 1.4 + 1.2 * rnd(i + 3), 0, 7); x.fill(); }
     // the tap ripple on the dots (frame 0 is mid-ripple: the tap was at -0.3 s), then the second tap
     [[-.3, .7], [A.re - .1, .6]].forEach(function(r){ var k = P(t, r[0], r[0] + r[1]); if (k > 0 && k < 1){ x.strokeStyle = 'rgba(246,236,224,' + (.8 * (1 - k)).toFixed(3) + ')'; x.lineWidth = 3; x.beginPath(); x.arc(276 + dx, 304 + dy, 22 + 46 * out(k), 0, 7); x.stroke(); } });
     burst(x, t, A.cut, EDGE + dx, MY + 86 + dy, BAD, 12, 50); burst(x, t, A.cut2, EDGE + dx, MY + 86 + dy, BAD, 12, 50); burst(x, t, A.flip1, MXL - 90 + dx, MY + 86 + dy, FX2, 16, 110);
     // the mint tether: from the dots' centre to the menu's corner, springing out on "tie", a knot at each end
     var tk = P(t, A.tieT, A.tieT + .4), tko = P(t, A.loop - .3, A.loop); if (tk > 0 && tko < 1 && A.tag1P && A.tag2P){ var left = t >= A.flipM, x0 = A.tag1P.x, y0 = A.tag1P.y + 15, x1 = (left ? MXL - 10 : MX + 10) + dx, y1 = MY + 6 + dy;
-      var sag = 22 * Math.sin(Math.PI * Math.min(1, tk)) * (1 - tk) + 10 + 3 * Math.sin(t * 3), mx = (x0 + x1) / 2, my = Math.max(y0, y1) + sag;
+      var sag = 22 * Math.sin(Math.PI * Math.min(1, tk)) * (1 - tk) + 3 * Math.sin(t * 3), mx = (left ? MXL - 44 : MX + 44) + dx, my = y0 + 8 + .4 * sag;   // bows round the side of the dots
       x.strokeStyle = 'rgba(' + FX + ',' + (.95 * appear(tk) * (1 - tko)).toFixed(3) + ')'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(x0, y0);
       x.quadraticCurveTo(mix(x0, mx, out(tk)), mix(y0, my, out(tk)), mix(x0, x1, out(tk)), mix(y0, y1, out(tk))); x.stroke();
       x.fillStyle = x.strokeStyle; [[x0, y0], [mix(x0, x1, out(tk)), mix(y0, y1, out(tk))]].forEach(function(p){ x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fill(); }); }
@@ -3015,7 +3018,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       if (t < A.flip0) x.fillText('bottom right', 436 + dx, T1 - 11); x.restore(); }
     // the dashed arc draws first, then flip-inline rides it
     if (A.arcP && t > A.lift - .1 && t < A.land){ var k = P(t, A.lift - .1, A.lift + .2), fadeA = 1 - P(t, A.land - .12, A.land), q = A.arcP; x.fillStyle = 'rgba(' + FX2 + ',' + (.85 * fadeA).toFixed(3) + ')';
-      for (var u = 0; u <= Math.min(k, (A.tokE || 0) - .06); u += .035){ var bx = (1 - u) * (1 - u) * q[0] + 2 * (1 - u) * u * q[2] + u * u * q[4], by = (1 - u) * (1 - u) * q[1] + 2 * (1 - u) * u * q[3] + u * u * q[5]; x.beginPath(); x.arc(bx, by, 2.6, 0, 7); x.fill(); } }
+      for (var u = 0; u <= Math.min(k, (A.tokE || 0) - .06); u += .035){ var bx = (1 - u) * (1 - u) * q[0] + 2 * (1 - u) * u * q[2] + u * u * q[4], by = (1 - u) * (1 - u) * q[1] + 2 * (1 - u) * u * q[3] + u * u * q[5]; if (by > 528) continue; x.beginPath(); x.arc(bx, by, 2.6, 0, 7); x.fill(); } }
   }
   function burst(x, t, t0, cx, cy, rgb, n, R){ var k = P(t, t0, t0 + .45); if (k <= 0 || k >= 1) return; for (var i = 0; i < n; i++){ var a = i / n * 6.283 + .3, r0 = R * .6 + R * .55 * out(k), r1 = r0 - 12 * (1 - k);
     x.strokeStyle = 'rgba(' + rgb + ',' + (.9 * (1 - k)).toFixed(3) + ')'; x.lineWidth = 3 * (1 - k) + 1; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.lineTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); x.stroke(); } }

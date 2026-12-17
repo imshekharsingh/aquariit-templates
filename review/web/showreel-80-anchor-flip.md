@@ -66,4 +66,4 @@ FIX (6 items):
 CRITIC: NOT READY (draft #1): 34/50 under 40; LOOK and MOTION under 7; LOCKED 4 of 6.
 HAND-OFF (critic, 17 Dec): draft #1 graded 34/50 NOT READY (round 1 of 2), 6 fixes (Motion designer 4, Art director 3, shared items counted once each); sound not heard; nothing committed.
 WAIVED: HUE (owner chat 17 Dec 15:20 IST: client picked colour set B onyx-amber on look board 3; HUE is only 5 deg from 79-aspect, which is held and not posted, so nothing on the feed repeats; if 79 posts next to 80, 79 changes colour)
-PREFLIGHT-ALL: PASS 14d1340c (showreel-80-anchor-flip, 123 s)
+PREFLIGHT-ALL: PASS 900e70d5 (showreel-80-anchor-flip, 117 s)
