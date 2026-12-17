@@ -52,3 +52,5 @@ CLIENT NOTES: 0 of 0 hold
 PREMIUM: animation 8/10 (t 5.6 the glass vanishes), cleanliness 8/10 (t 9.3 the stickers land), premium 8/10 (t 18.5 the door swings open) (builder)
 
 PREFLIGHT-ALL: PASS 668df416 (showreel-c3-glass-door, 74 s)
+
+DRAFT REVIEW 17 Dec 2026 (draft run 50130365579, PASS 668df416): critic 29/50 NOT READY (end ghosting + cream doorway, vanish not real 5.5-7.2 s, tags do not fly from the tape, tape taller than the door, hits +8.3 dB, half-dot leaves, pill touches handle, caption ", where your eyes are" not in ADK s7). Held from the client; asked: one fix round over the cap or skip Fri 18 Dec.
