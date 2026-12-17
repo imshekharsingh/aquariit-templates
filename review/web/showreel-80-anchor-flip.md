@@ -51,5 +51,5 @@ PREMIUM: animation 7/10, cleanliness 7/10, premium 7/10 (the builder's own read 
 
 ## SCRIPT
 SCRIPT: You tap the three dots, and half the menu is cut off. / It always opens to the right, even with no room. / Now CSS can tie a menu to its button: anchor positioning. / Add one fallback, flip inline, and it opens where there's room. / Every big browser has it. No menu falls off the screen again.
-SCRIPT: TIMED 17 Dec 56 words, 25.0 s, 2.24 w/s (Voice check sample runs 49878507674 and 49879683732, af_heart speed .88: spans 3.46 / 3.26 / 4.82 / 4.20 / 4.34 s; voice.at 0.2 / 4.6 / 8.8 / 14.45 / 19.5)
-PREFLIGHT-ALL: PASS 65dd3968 (showreel-80-anchor-flip, 118 s)
+SCRIPT: TIMED 17 Dec 56 words, 25.0 s, 2.24 w/s (Voice check sample runs 49878507674 and 49879683732, af_heart speed .88: spans 3.46 / 3.26 / 4.82 / 4.20 / 4.34 s; voice.at 0.2 / 4.6 / 8.8 / 14.45 / 19.5 / 21.4)
+PREFLIGHT-ALL: PASS 955a6903 (showreel-80-anchor-flip, 106 s)
