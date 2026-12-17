@@ -1,4 +1,5 @@
 # showreel-c3-glass-door (c3; Turns Out nightly build thread, 17 Dec 2026; posts Fri 18 Dec 14:00 IST after the client's Good)
+WAIVED: LOOK (client 17 Dec 2026 23:18 IST on the decision card "Let look B through two checks it fails only because it repeats the lift look?": chose "Yes, let B through"; the bright Daylight look B is his look-board pick; every other check stays strict)
 
 The reel card (studio-handover skill):
 IDEA: you walk straight into a shop's clean glass door; it's not your fault, clear glass is almost invisible; that's why the rules ask for marks on glass doors at two heights.
@@ -49,3 +50,5 @@ CLIENT NOTES: 0 of 0 hold
 19. Journey: PASS: engine design, one live artboard changed in place (no scene journey)
 20. Depth: PASS: engine design: bakery back layer (blurred), the door, the cup and pencil front layer
 PREMIUM: animation 8/10 (t 5.6 the glass vanishes), cleanliness 8/10 (t 9.3 the stickers land), premium 8/10 (t 18.5 the door swings open) (builder)
+
+PREFLIGHT-ALL: PASS cb1a0bea (showreel-c3-glass-door, 85 s)
