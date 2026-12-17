@@ -1,6 +1,11 @@
 # @techin20sec rulebook (the gate every tech reel passes before its one render)
 
 
+## TOPIC MIX (client, 17 Dec 2026 10:23 IST; read before picking any Tech topic)
+- Topics come from the week's tech news (16 Dec), chosen for a GLOBAL audience: no India-first framing by default (reach is IN, US, DE, ID, GB). Now and then pick one region on purpose (Europe, US, South-East Asia, India) for variety; never the same region twice in a row.
+- AI every 2nd or 3rd day: look at the last 2 Tech reels in captions.json; if neither was an AI story, tonight's is. An AI story shows one concrete thing people use or decide (a new feature, a price, a limit, an outage, what a model can or can't do) with a primary source; no hype, no "AI will change everything", no real people's faces.
+- Every topic still passes the layers format (L4) and the decision test: it helps a buying or usage decision, or explains news people are already talking about.
+
 ## FIRST: the 1 Dec 2026 audit rules (owner, 1 Dec 2026; these override any older line below)
 Evidence, last 7 reels per channel: reels that kept more than half the viewers past 3 s and ran 15-19 s reached about 1,000+;
 reels that lost 55%+ in the first 3 s, or ran 20-30 s, stopped at Instagram's first test (about 125).

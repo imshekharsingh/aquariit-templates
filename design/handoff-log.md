@@ -4141,3 +4141,5 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~10:00 IST: Turns Out lift-buttons draft (look C Daylight)
 - Re-applied the lift build on a fresh branch from main (claude/c3-lift-build conflicted with main in captions.json; PR 3799 left unmerged). Client waived OQA LOOK on the decision card (17 Dec 09:46 IST); WAIVED line in the review file. PREFLIGHT-ALL: PASS f6385deb. Next: draft run, independent critic (40+ before the client sees it).
+## 17 Dec 2026 ~10:30 IST: Tech topic mix (client)
+- design/rules-tech.md "TOPIC MIX": AI story every 2nd-3rd day (checked against the last 2 Tech reels), global news angle, a chosen region now and then. Read by the 20:40 Tech nightly build.
