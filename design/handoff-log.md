@@ -4224,3 +4224,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~16:00 IST: "+ New reel" removed from the app (client: not used)
 - The "+ New reel" button and its sheet are gone from every channel block (templates/index.html; .wfnew CSS dropped). Open or older reel requests still show as "Requested" rows, and the Post date control is unchanged. app-requests-test checks the button is absent; runbook-studio.md notes it. Service worker v46.
+
+## 17 Dec ~15:25 IST web 79-aspect draft #9 sent as is
+- Client chose "Show #9 in the app, stop here" (critic r7 34/50, below bar). Full-size record run50014892812 re-noted verdict send with client ok; sent via look-board cmd=draft. Waiting Good / Not yet; no more fix rounds without his yes.
