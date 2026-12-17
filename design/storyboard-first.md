@@ -37,6 +37,8 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    /mnt/project-files/aspect-reel/world-*.mp4. App step: node scripts/look-board.mjs (thread "Add look-board step to the app").
    In the app: `node scripts/look-board.mjs board <spec.json>`: per look a "video" (the silent sample MP4, at most 15 MB) and an "img" (a still, the poster),
    exactly one "safe": true and the studio's "pick" (spec format in the script head). The client taps a look (optional note) or "None of these" (with a note).
+   COLOUR (17 Dec, kit K3): the three samples are three different PC colour sets (scripts/kit/colour.js: PC.use, data-pc roles), none within 30 deg of
+   the channel's last 3 reels (design/colour-ledger.json, npm run check 5d); the picked set's line goes in the ledger.
    FULL-SIZE LOOK FIRST (ground rules 12): `node scripts/qa/fullsize.mjs shoot <sample.mp4> <reel> b<n>-<A|B|C>` per sample, open every frame, `note ... --verdict send`,
    commit the records; `look-board.mjs board` and `clip` refuse any sample without one.
    `node scripts/look-board.mjs status <reel>`: WAITING -> stop; NONE -> new samples; PICKED X -> the draft in look X. (The 5 s clip step is optional now.)

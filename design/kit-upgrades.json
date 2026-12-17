@@ -1,5 +1,5 @@
 {
-  "_doc": "Kit pieces every NEW scene must carry (design/kit-upgrades.md, ground rules 9, 17 Dec 2026). npm run check (scripts/check.mjs 5c) fails a scene in scripts/explainer, scripts/channel3 or techkit/scenes that has the kit head (/*kitsound:begin*/) but lacks a required piece's block or install call, unless the scene is listed in 'before' (built before the piece existed; never add a new scene there). The daily audit adds each new piece here the day it ships, with the starter line that puts it in.",
+  "_doc": "Kit pieces every NEW scene must carry (design/kit-upgrades.md, ground rules 9, 17 Dec 2026). npm run check (scripts/check.mjs 5c) fails a scene in scripts/explainer, scripts/channel3 or techkit/scenes that has the kit head (/*kitsound:begin*/) but lacks a required piece's block or install call, unless the scene is listed in 'before' (built before the piece existed; never add a new scene there). The daily audit adds each new piece here the day it ships, with the starter line that puts it in. A piece with a 'call' also needs that call in the scene (K3: PC.use, the reel's colour set).",
   "required": [
     {
       "id": "K1",
@@ -16,6 +16,15 @@
       "block": "/*codeact:begin*/",
       "install": "PT.install()",
       "since": "2026-12-17"
+    },
+    {
+      "id": "K3",
+      "name": "colour design + edge polish",
+      "file": "scripts/kit/colour.js",
+      "block": "/*colour:begin*/",
+      "install": "PC.install()",
+      "call": "PC.use(",
+      "since": "2026-12-17"
     }
   ],
   "before": {
@@ -30,6 +39,16 @@
       "tech-usb-cable.html"
     ],
     "K2": [
+      "76-snapstop.html",
+      "77-cvis.html",
+      "78-hyphens.html",
+      "79-aspect.html",
+      "80-anchor-flip.html",
+      "c3-lift-buttons.html",
+      "tech-azure-outage.html",
+      "tech-usb-cable.html"
+    ],
+    "K3": [
       "76-snapstop.html",
       "77-cvis.html",
       "78-hyphens.html",
