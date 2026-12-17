@@ -6193,8 +6193,8 @@
  },
  "showreel-tech-azure-outage": {
   "channel": "tech",
-  "postOn": "2026-12-18",
-  "postAt": "20:30",
+  "postOn": "2026-12-17",
+  "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
   "caption": "Instagram and IndiGo both broke on Monday. Here's what failed inside the cloud. ✈️\n\nOn 14 Dec, IndiGo's reservation and check-in systems went down when part of Microsoft's Azure cloud failed. Microsoft says the Host Agent, the software that manages the servers behind Azure Storage, stopped running or failed to start in some storage clusters, and the failure spread to virtual machines and databases.\n\nIndiGo moved to backup check-in. India's civil aviation ministry said 287 of 2,253 flights were cancelled that day, affecting 51,264 passengers.\n\nThe same morning, Instagram, Facebook and WhatsApp also went down. Meta said only that \"an internal system issue disrupted some services\". The two outages are not known to be linked.\n\nSources: Microsoft Azure status history (incident YG6T-SK8); India's Ministry of Civil Aviation via Reuters, AeroTime and The Next Web; Meta's statement via TechRepublic.\n\nSave this for the next time an app goes down.",
