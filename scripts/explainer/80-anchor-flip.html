@@ -2824,7 +2824,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(new URLSearchParams(location.search).get('pc') || document.body.dataset.pc || 'r41-teal-gold'); PB.install(); PL.install(); tiles();
+    KM.reset(DUR); PK.reset(DUR); var pcId = new URLSearchParams(location.search).get('pc') || document.body.dataset.pc || 'r41-teal-gold'; if (typeof PC !== 'undefined' && pcId !== 'none') PC.use(pcId);   // ?pc=none = the board 2 own colours (the last approved look, for the look board's safe option) PB.install(); PL.install(); tiles();
     var LK0 = document.body.dataset.look || 'A'; T = PL.use('web', { ground: LK0 === 'B' ? '#111320' : LK0 === 'C' ? '#0d2723' : '#140e14', accent: MINT, text: INK });
     S = [S[0] || .2, S[1] || 4.6, S[2] || 8.85, S[3] || 14.6, S[4] || 19.75];
     // ---- beats (storyboard v2; each on a voice word) ----

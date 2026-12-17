@@ -25,6 +25,13 @@
    "line": "Graphite and cobalt (from Ref 40): cobalt window, lime only for the action; the boldest and loudest",
    "img": "board3-r40-graphite-cobalt.jpg",
    "video": "sample3-r40-graphite-cobalt.mp4"
+  },
+  {
+   "id": "D",
+   "line": "Your board 2 pick, indigo night, with today's fixes: the safe choice, but it keeps the same colour feel as our last reels",
+   "safe": true,
+   "img": "board3-own-indigo.jpg",
+   "video": "sample3-own-indigo.mp4"
   }
  ]
 }
