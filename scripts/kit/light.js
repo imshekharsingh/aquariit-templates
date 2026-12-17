@@ -53,7 +53,7 @@ var PX = (function(){
   function okEl(e){ if (!e || !e.parentElement || !(e instanceof HTMLElement) || SKIP[e.tagName.toUpperCase()]) return false;
     if (e.getAttribute('data-px') === 'off' || e.closest('[data-px=off]') || e.closest('[data-pl=world]') || e.closest('.pl-pill')) return false;
     // the kits' own drawing (rings, halos, sweeps, pills, rays, dither) is never cast: only the scene's objects catch the light
-    if (e.hasAttribute('data-pl') || e.hasAttribute('data-pk') || /(^|\s)(px|pl|pk|pb|ps|pa|pf|sc)-/.test(e.getAttribute('class') || '')) return false;
+    if (e.hasAttribute('data-pl') || e.hasAttribute('data-pk') || /(^|\s)(px|pl|pk|pb|ps|pa|pf|pt|sc)-/.test(e.getAttribute('class') || '')) return false;
     return true; }
   // sizes from layout (offsetWidth / offsetHeight), not the screen box: at publish most objects are still hidden or scaled to their entrance pose
   function boxOf(e){ return { w: e.offsetWidth || 0, h: e.offsetHeight || 0 }; }

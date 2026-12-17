@@ -40,8 +40,8 @@ moving the world, non-hero elements"), then by cost. Each lands ON by default (s
 | Rank | Piece | Fixes | Status |
 |---|---|---|---|
 | K1 | **Scene light** (scripts/kit/light.js, PX): catch light on every side object's edge facing the hero, falling off with distance; a wave of light on every landing and key word that lights the cast in order of distance; follows a finger or token with PX.follow | G1, G6 (part), edge polish, glow, world, non-hero | **SHIPPED 17 Dec**: ON in every new scene (all 3 channels), test scripts/qa/light-kit-test.mjs, before/after on 80-anchor-flip: /mnt/project-files/kit-upgrades/K1-scene-light-before-after.mp4 |
-| K2 | **Code acts** (PB.codeAct): each code line's token leaves the line, flies to the object it names and draws its effect; the line lights while it acts, dims after | G7, open-items 63 | next (18 Dec audit) |
-| K3 | **Cast roles** (PC.cast): side objects as a system around the hero (hairline links from the hero, a role preset each: receiver, second victim, result, context, counter), phased rhythm for repeats; the storyboard `Roles:` line maps to presets; a role ledger fails a repeat of the channel's last 3 reels | G2, open-items 63 | 19 Dec |
+| K2 | **Code that acts** (scripts/kit/codeact.js, PT): PT.act(line, { at, target }): the line lights, its token lifts, flies a visible arc to the object it names and pins there as a tag (or melts in); the line dims when the next leads; each landing sends a scene-light wave and a tick/pop; PT.lines reports a line that types and sits | G7, open-items 63 | **SHIPPED 17 Dec**: in every new scene's head (one call per line), test scripts/qa/codeact-kit-test.mjs, before/after on 79-aspect: /mnt/project-files/kit-upgrades/K2-code-acts-before-after.mp4 |
+| K3 | **Cast roles** (PC.cast): side objects as a system around the hero (hairline links from the hero, a role preset each: receiver, second victim, result, context, counter), phased rhythm for repeats; the storyboard `Roles:` line maps to presets; a role ledger fails a repeat of the channel's last 3 reels | G2, open-items 63 | next (18 Dec audit) |
 | K4 | **Form light**: body gradient across each form from the key side, bevel highlight, contact shadow; the hero gets a bloom (the one hot object) | G4, G3 | 20 Dec |
 | K5 | **Atmosphere**: three depth planes, far plane -25 % contrast, -15-30 % saturation, 4-8 px soften; ground vignette; parallax tied to camera moves | G5, moving world | 21 Dec |
 | K6 | **World reacts**: world paths (traces, grid lines) carry the hero's light outward on landings | G1, moving world | 22 Dec |
@@ -72,4 +72,4 @@ After K10 the audit re-studies the market (section 1 sources + new ones) and re-
 A kit piece that misbehaves in a reel is fixed in the kit and put back (ground rules 8), never switched off to pass.
 
 ## 6. Log
-- 17 Dec 2026: study (section 1-2), list (section 3), tools (section 4); K1 scene light shipped and required for new scenes; ground rules 9 and 11, critic "Market cap".
+- 17 Dec 2026: study (section 1-2), list (section 3), tools (section 4); K1 scene light and K2 code that acts shipped and required for new scenes; ground rules 9 and 11, critic "Market cap".
