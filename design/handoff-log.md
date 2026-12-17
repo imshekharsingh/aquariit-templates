@@ -4197,3 +4197,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~14:25 IST: outside-tool POC file
 - design/tool-pocs.json (HyperFrames, frontend-design tells audit, Design plugin, Codesign, posts.design, HeyGen connector: tried / before / after / cost / decision). Critic First look item 7 TEMPLATE TELLS. App thread asked to show it.
+
+## 17 Dec 2026 ~14:40 IST: app "Tools we tried" panel
+- Today > Studio > Tools we tried: one card per entry of design/tool-pocs.json (kit thread), served by GET /api/pocs (bundled at deploy). Card: name, plain status pill (Adopted / In part / Not adopted / Blocked), date + decision, before / after; tap for status, what we tried, cost, evidence. New entries show after the next merge.
