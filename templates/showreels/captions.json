@@ -6375,5 +6375,57 @@
    "firstSecondTension": "yes",
    "payoff": "tip"
   }
+ },
+ "showreel-tech-siri-limit": {
+  "channel": "tech",
+  "postOn": "2026-12-18",
+  "postAt": "14:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Siri paused on your Mac? Big AI asks now have a daily limit per device. ⏸️\n\nSome Apple Intelligence and Siri AI requests run on Apple's servers (Private Cloud Compute), and Apple now gives each device its own daily allowance for them. Use it up and the advanced requests pause; simple ones, like setting a timer, still work. The allowance resets around midnight in your time zone, and your iPhone, iPad and Mac each have their own. An iCloud+ plan raises it (2 TB: up to 5x, per Apple).\n\nHas Siri paused on you yet? Yes or no.\n\nSource: Apple Support, \"Learn about iCloud+ with Apple Intelligence and Siri AI\" (14 Dec 2026).",
+  "about": "Siri paused on your Mac? Some Apple Intelligence and Siri AI requests run on Apple's servers and each device now gets a daily allowance; simple asks still work, it resets around midnight, and every device has its own (Apple Support 127901, 14 Dec 2026).",
+  "concept": "a Mac's answer panel pauses mid-word; the ask drops into the Mac and climbs one fibre to a server rack; a 'daily · per device' tag unfolds into Mac and iPhone gauges; the Mac gauge runs out and a gate shuts; a timer still works; midnight refills it and the Mac finishes the answer",
+  "cover": {
+   "t": 0.4,
+   "lines": [
+    "You asked.",
+    "Siri paused."
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#siri",
+   "#appleintelligence",
+   "#macbook",
+   "#technews",
+   "#ai"
+  ],
+  "keywords": [
+   "siri daily limit",
+   "apple intelligence usage limit",
+   "siri ai paused",
+   "siri limit resets midnight",
+   "icloud plus siri ai limit",
+   "private cloud compute limit",
+   "mac siri not working"
+  ],
+  "palette": "black",
+  "format": "quickmyth",
+  "device": "laptop",
+  "refs": [
+   "showreel-tech-azure-outage (last approved Tech look)",
+   "Ref 42 (one hero spot, objects grow out of the last)"
+  ],
+  "style": {
+   "lengthS": 22.5,
+   "wordsPerS": 2.3,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a MacBook's Siri answer panel and one ask travelling to Apple's servers",
+   "firstSecondTension": "yes",
+   "payoff": "tip",
+   "source": "plan"
+  }
  }
 }

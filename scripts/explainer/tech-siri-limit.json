@@ -1,0 +1,86 @@
+{
+ "name": "showreel-tech-siri-limit",
+ "seek": "scripts/explainer/tech-siri-limit.html",
+ "style": "Tech news in the layers format (L4): the Mac's answer panel paused mid-word, the ask drops into the Mac and climbs one fibre to Apple's servers, a 'daily · per device' tag unfolds into two allowance gauges (Mac, iPhone), the Mac's runs out and a gate shuts, a timer still works on the Mac, midnight refills it, the Mac finishes the answer. One tall world, one camera; look picked on the A/B/C board.",
+ "dur": 25,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 0.4,
+ "palette": "black",
+ "voice": {
+  "text": "You asked Siri on your Mac, and it just paused. It's not broken. Big asks leave your Mac for Apple's servers. Now each device gets a daily allowance there. Use it up, and big asks wait. A timer still works. It refills around midnight. And your iPhone has its own.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   4.0,
+   8.9,
+   13.0,
+   17.8
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    40,
+    370,
+    500,
+    720
+   ],
+   "subject": [
+    30,
+    370,
+    510,
+    730
+   ],
+   "from": 0.3,
+   "to": 2.3
+  },
+  "mute": {
+   "before": {
+    "say": "paused"
+   },
+   "after": {
+    "say": "refills"
+   },
+   "span": 1.5
+  }
+ },
+ "caption": "Siri paused on your Mac? Big AI asks now have a daily limit per device. ⏸️\n\nSome Apple Intelligence and Siri AI requests run on Apple's servers (Private Cloud Compute), and Apple now gives each device its own daily allowance for them. Use it up and the advanced requests pause; simple ones, like setting a timer, still work. The allowance resets around midnight in your time zone, and your iPhone, iPad and Mac each have their own. An iCloud+ plan raises it (2 TB: up to 5x, per Apple).\n\nHas Siri paused on you yet? Yes or no.\n\nSource: Apple Support, \"Learn about iCloud+ with Apple Intelligence and Siri AI\" (14 Dec 2026).",
+ "keywords": [
+  "siri daily limit",
+  "apple intelligence usage limit",
+  "siri ai paused",
+  "siri limit resets midnight",
+  "icloud plus siri ai limit",
+  "private cloud compute limit",
+  "mac siri not working"
+ ],
+ "hashtags": [
+  "#siri",
+  "#appleintelligence",
+  "#macbook",
+  "#technews",
+  "#ai"
+ ],
+ "sources": [
+  {
+   "fact": "daily usage limits per device per feature category; advanced requests paused; simple requests like a timer still work; resets around midnight local; iCloud+ 2 TB up to 5x",
+   "url": "https://support.apple.com/en-us/127901",
+   "read": "2026-12-17"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ },
+ "max_len": 25
+}

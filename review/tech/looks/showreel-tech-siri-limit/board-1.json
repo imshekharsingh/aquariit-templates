@@ -1,0 +1,7 @@
+{ "reel": "showreel-tech-siri-limit", "ch": "tech", "pick": "B",
+  "moments": ["the fault 0.5 s", "the allowance gauges ~11 s", "the midnight refill ~19 s"],
+  "options": [
+    { "id": "A", "line": "Last approved Tech look (Monday outages): navy stage, silver Mac, coral for the pause. Safe, but the same colours as yesterday's reel.", "safe": true, "img": "b1-A.jpg", "video": "b1-A.mp4" },
+    { "id": "B", "line": "Studio pick. Dark metal (Market M1 onyx-amber): space-black Mac, warm amber for the pause, mint for the refill. Most premium, clean contrast.", "img": "b1-B.jpg", "video": "b1-B.mp4" },
+    { "id": "C", "line": "Light studio (your 5 Dec light references): daylight white world, magenta for the pause, green for the refill. A real change of world for Tech.", "img": "b1-C.jpg", "video": "b1-C.mp4" }
+  ] }
