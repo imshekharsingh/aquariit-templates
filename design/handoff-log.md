@@ -4254,3 +4254,6 @@ Draft #3 critic 35/50. Fixed in the scene: two menu "tries" at the edge fill 12-
 ## 17 Dec 2026 ~23:25 IST: Turns Out glass-door draft prep (look B, for Fri 18 Dec)
 - Scene scripts/explainer/c3-glass-door.html on the starter head (K1-K3), config .json (dur 20.6, voice speed .85, at 0.2/3.0/4.75/7.55/11.3/17.0; voicecheck 50106034905), captions entry hidden postOn 18 Dec 14:00, reel card + direction card, colour-ledger line.
 - Client 23:18 IST (decision card) let look B through the two checks it fails only because it repeats the lift look: WAIVED: LOOK in the review file, and check 5d now honours a ledger line "waived": "client <date time> ..." (that one test only). PREFLIGHT-ALL PASS cb1a0bea. Next: draft run, full-size frames, one critic round (40+), grade, app for Good / Not yet. Spend ~$13-15 of $20.
+
+## 17 Dec 2026 ~22:20 IST: reel cap $20 on every channel
+- Client (Turns Out thread, 22:17 IST): "Keep $20 for all the reels". CLAUDE.md and runbook-studio.md now say $20 per reel on web, Tech and Turns Out; it overrides the $15 / $10 written in the nightly task prompts (which sessions can't edit).
