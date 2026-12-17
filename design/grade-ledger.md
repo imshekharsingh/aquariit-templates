@@ -31,5 +31,6 @@ Grade vs what Instagram did with the reel. Source: the "Instagram collect" run l
 | reel | grade (last row) | posted IST | 24 h reach | 72 h reach | skip 3 s | hold | saves / shares per 1,000 |
 |---|---|---|---|---|---|---|---|
 | showreel-74-download | 20/30 | 13 Dec 16:50 | 401 (33 h) | 404 (65 h) | 62 % | 29 % | 7.4 / 2.5 |
-| showreel-75-reducemotion | 22/30 | 14 Dec 12:49 | 424 (37 h) | pending (17 Dec 12:49) | 63 % | 30 % | 9.4 / 0 |
-| showreel-76-snapstop | 37/50 | 15 Dec 14:12 | pending (16 Dec 14:12; 465 at 19 h) | pending | 50 % | 32 % | 24 / 0 |
+| showreel-75-reducemotion | 22/30 | 14 Dec 12:49 | 424 (37 h) | 425 (66 h) | 63 % | 30 % | 9.4 / 0 |
+| showreel-76-snapstop | 37/50 | 15 Dec 14:12 | 551 (31 h) | pending (18 Dec 14:12; 555 at 41 h) | 50 % | 32 % | 24 / 0 |
+| showreel-78-hyphens | 38/50 (#5, critic; not in the rows above) | 16 Dec 20:09 | pending (17 Dec 20:09; 239 at 11 h, slow start) | pending | 59 % | 32 % | 13 / 4.2 |

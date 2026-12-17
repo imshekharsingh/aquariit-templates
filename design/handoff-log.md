@@ -4133,3 +4133,11 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec ~10:30 IST: web 80-anchor-flip draft #1 prep (client "Let's make the draft")
 - Look B tuned for the gates: window/menu hue moved to violet-indigo ~259 deg (HUE: 78 sat at 215), sand menu as the one light object (BULK-safe, S >= .2), brighter sunset photo + darker ground (HARMONY H4), menu page-turn eased over .8 s (POP), grid label off the cell line (TEXT CLEAR). Direction card + gate items written; post text says position-area: bottom right. PREFLIGHT-ALL PASS 65dd3968. Next: Draft workflow, independent critic 40+, client Good, one render.
+## 17 Dec 2026 ~10:30 IST: daily audit and design study
+- Numbers (Instagram collect run 49950183356): ALARM + ESCALATE web (median 555, 78-hyphens 239 at 11 h, skip 59 %) and tech (median 130; no tech post since 12 Dec, so the escalation is already answered by the news-topic layers format: outage reel posts today). Turns Out: no alarm; winners 1,100-1,300 at skip 30-40 %, losers ~130 at skip 54-63 %.
+- grade-ledger "Reach after posting": 75 72 h, 76 24 h, new 78 row.
+- storyboard-first.md rule 7 (open-items 63: Roles line + Code acts line, critic fails the board without them) and rule 8 (hook words: you + action + wrong result, no jargon before 3 s). todo P1: PB.codeAct kit piece (ask first, ~$4-6).
+- 17 Dec 09:42 IST: client posted the outage reel on @techin20sec (Post now, early instead of 14:00); open-items 62 closed. 24 h / 72 h reach go to the grade ledger via the daily audit (grade 38/50, draft #3).
+
+## 17 Dec 2026 ~10:00 IST: Turns Out lift-buttons draft (look C Daylight)
+- Re-applied the lift build on a fresh branch from main (claude/c3-lift-build conflicted with main in captions.json; PR 3799 left unmerged). Client waived OQA LOOK on the decision card (17 Dec 09:46 IST); WAIVED line in the review file. PREFLIGHT-ALL: PASS f6385deb. Next: draft run, independent critic (40+ before the client sees it).

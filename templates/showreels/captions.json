@@ -6314,5 +6314,52 @@
   ],
   "palette": "black",
   "style": "bouncy"
+ },
+ "showreel-c3-lift-buttons": {
+  "channel": "c3",
+  "engine": "design",
+  "postOn": "2026-12-17",
+  "postAt": "14:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Which one opens the lift door? 🛗 Open and close are the same shapes, turned around.\n\nThe two lift buttons use the same three shapes: two triangles and a bar. Close points the triangles in, open points them out. In a hurry, that is easy to misread.\n\nThe fix: put the word right next to the symbol. Usability research says icons on their own are ambiguous, and a text label beside them makes the meaning clear.\n\nSource: Nielsen Norman Group, \"Icon Usability\" (read Dec 2026). The lift, panel and note are drawn examples.\n\nWhich button do you always get wrong? 👇 Send this to someone who has closed the door on a friend.",
+  "about": "Lift door buttons: open and close are the same shapes turned around, so people press the wrong one; a word next to the symbol fixes it (NN/g Icon Usability).",
+  "concept": "a dark bronze lift button plate on bright stone doors; the doors shut on the wrong press; the close symbol lifts and turns into open; OPEN is written beside the button and the doors bounce open",
+  "cover": {
+   "t": 1.0,
+   "lines": [
+    "Which one",
+    "opens the door?"
+   ],
+   "accent": 1
+  },
+  "hashtags": [
+   "#designtips",
+   "#uxdesign",
+   "#elevator",
+   "#everydaydesign",
+   "#iconography"
+  ],
+  "keywords": [
+   "lift door buttons",
+   "elevator open close button",
+   "door open symbol",
+   "icon usability",
+   "design flaw everyday",
+   "why lift buttons confuse"
+  ],
+  "palette": "black",
+  "refs": [
+   "Ref 42 grammar (still camera, one hero spot)",
+   "look board C Daylight stone (client 16 Dec)"
+  ],
+  "style": {
+   "lengthS": 18.6,
+   "wordsPerS": 2.6,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a lift button plate"
+  }
  }
 }

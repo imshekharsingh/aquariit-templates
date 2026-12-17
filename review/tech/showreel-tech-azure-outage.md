@@ -64,3 +64,4 @@ PREMIUM: animation 8/10 (t 8.6 gear pops out of the drive), cleanliness 8/10 (t 
 PREFLIGHT-ALL: PASS bdeacad8 (showreel-tech-azure-outage, 76 s)
 
 RENDER: v1 run 49868676039 (16 Dec 2026), checks passed; unhidden 17 Dec 2026 ~00:55 IST on the client's word ("make it available in app"); slot Thu 17 Dec 14:00 IST (client 09:28 IST: posts today, daily plan); posting stays a manual Post now tap in the app.
+POSTED: 17 Dec 2026 09:42 IST by the client (Post now in the app).

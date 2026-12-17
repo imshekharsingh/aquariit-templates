@@ -1,0 +1,152 @@
+{
+ "name": "showreel-c3-lift-buttons",
+ "seek": "scripts/explainer/c3-lift-buttons.html",
+ "engine": "design",
+ "style": "Turns Out lift buttons, look C Daylight stone (client pick 16 Dec). Still camera, one hero: a dark bronze lift button plate on bright stone lift doors; frame 0 mid-fault (doors closing, the close button lit under a red pencil ring, OPEN pencilled under the other by 1 s); the doors shut and the lift leaves (floors tick up); the close symbol lifts into a big disc and its two triangles turn into open; the lift comes back, the pencil erases the label on 'alone' and both buttons pulse while the doors close again; OPEN written in teal and 'close' in cream on 'word'; the taped sticky note peels away; OPEN lights and the doors bounce open. No hand drawn. Kit sound score tense -> lift -> resolve.",
+ "dur": 19.4,
+ "max_len": 19.5,
+ "fps": 60,
+ "blur": 3,
+ "shutter": 0.1,
+ "grain": 1,
+ "vignette": false,
+ "cover": 1.0,
+ "palette": "black",
+ "voice": {
+  "text": "The lift doors are closing, and you hit the wrong button. Open and close are the same shapes, turned around. Turns out, a symbol alone is easy to misread. It needs a word, right next to it: open. Now nobody has to stop and guess.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": 1.0,
+  "at": [
+   0.2,
+   4.3,
+   8.3,
+   12.3,
+   15.8
+  ]
+ },
+ "qa": {
+  "focus": {
+   "demo": [
+    70,
+    334,
+    470,
+    664
+   ],
+   "subject": [
+    70,
+    334,
+    470,
+    664
+   ],
+   "from": 0.0,
+   "to": 1.5
+  },
+  "mute": {
+   "before": {
+    "say": "wrong"
+   },
+   "after": {
+    "say": "open"
+   },
+   "span": 1.5
+  },
+  "palette": {
+   "ground": [
+    "#d9d4ca",
+    "#e6e2d9",
+    "#c9c3b8"
+   ],
+   "product": [
+    "#2b2621",
+    "#3a332d",
+    "#1e1a17"
+   ],
+   "lead": "#1f8a74",
+   "support": [
+    "#f6e7a6",
+    "#fff4e2",
+    "#8d9196"
+   ],
+   "alert": "#c44b36",
+   "ink": [
+    "#17150F",
+    "#fff4e2",
+    "#e9e2d4"
+   ]
+  },
+  "subs": [
+   0.74,
+   0.84
+  ],
+  "flicker_ok": [
+   [
+    0.0,
+    1.35,
+    "declared: the doors slide shut behind the panel and shudder once"
+   ],
+   [
+    1.4,
+    2.0,
+    "declared: the pencil flicks off the frame after tapping OPEN"
+   ],
+   [
+    1.3,
+    4.1,
+    "declared: dark bands slide down the shut door seam and the floor display ticks (the lift leaves)"
+   ],
+   [
+    3.9,
+    4.6,
+    "declared hand-over: the floor indicator drops in above the doors as the hook steps away and the symbol lifts"
+   ]
+  ],
+  "textclear_ok": [
+   [
+    9.0,
+    10.0,
+    "declared: the pencil's eraser rubs out the pencilled OPEN on 'alone' (it must touch the word)"
+   ],
+   [
+    3.95,
+    4.55,
+    "capture artefact: the with/without-text frames differ over the whole frame during the plate's step-back blur; the only flagged spot is the bottom 2 px row (y 1914-1918), no text there"
+   ],
+   [
+    0.0,
+    0.55,
+    "the closing door edges pass behind the opaque kit caption pill in the first half second (nothing touches the words)"
+   ]
+  ]
+ },
+ "caption": "Which one opens the lift door? 🛗 Open and close are the same shapes, turned around.\n\nThe two lift buttons use the same three shapes: two triangles and a bar. Close points the triangles in, open points them out. In a hurry, that is easy to misread.\n\nThe fix: put the word right next to the symbol. Usability research says icons on their own are ambiguous, and a text label beside them makes the meaning clear.\n\nSource: Nielsen Norman Group, \"Icon Usability\" (read Dec 2026). The lift, panel and note are drawn examples.\n\nWhich button do you always get wrong? 👇 Send this to someone who has closed the door on a friend.",
+ "keywords": [
+  "lift door buttons",
+  "elevator open close button",
+  "door open symbol",
+  "icon usability",
+  "design flaw everyday",
+  "why lift buttons confuse"
+ ],
+ "hashtags": [
+  "#designtips",
+  "#uxdesign",
+  "#elevator",
+  "#everydaydesign",
+  "#iconography"
+ ],
+ "sources": [
+  {
+   "url": "https://www.nngroup.com/articles/icon-usability/",
+   "note": "text labels are necessary to communicate the meaning of icons and reduce ambiguity; a text label must be present alongside an icon"
+  }
+ ],
+ "capture": {
+  "noGpu": true
+ },
+ "look": {
+  "on": true,
+  "kit": "scripts/kit/look.js",
+  "note": "draft gate LOOKKIT (scripts/qa/look-gate.mjs); delete this block to turn the look kit off for this reel"
+ }
+}
