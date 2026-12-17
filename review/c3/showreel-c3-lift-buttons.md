@@ -45,9 +45,9 @@ CLIENT NOTES: 0 of 0 hold (draft #1) (critic round 3, 17 Dec 2026: no Not yet no
 8. Sound: PASS: one cue per event, score tense -> lift -> resolve
 9. Payoff: PASS: OPEN beside the button, note peels away, doors bounce open
 10. Facts: PASS: NN/g Icon Usability (read 16 Dec 2026)
-11. Post data: PASS: captions.json showreel-c3-lift-buttons, channel c3, postOn 2026-12-17, hidden true until the client's Good and the render
+11. Post data: PASS: captions.json showreel-c3-lift-buttons, channel c3, postOn 2026-12-17, hidden lifted 17 Dec after the client's Good and render #1 (slot 14:00 IST today)
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PENDING
+13. After the render: PASS: render #1 (run 49991600122, 18.6 s, 1080x1920, draft #1 PASS ce9f31e5, client Good 17 Dec 11:49 IST): SOUND GATE: ok -14.0 LUFS, true peak -2.1 dBTP; SOUND DETAIL 17 element sounds, density ok; OUTPUT QA: PASS; keywords lift door buttons / elevator open close button in captions.json
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: AUTO FLOW: continuity 98% (median step 1.4, 3 declared transitions)
