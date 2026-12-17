@@ -161,3 +161,12 @@ research are all Claude's to improve every day without waiting to be asked. The 
   action `add` and `asks` = `[{"id":"short-id","question":"plain English","why":"why it matters","kind":"yesno|done|text","channel":"web|tech|c3"}]`
   (format in scripts/asks.mjs).
 - The "Instagram collect" workflow reads all three accounts nightly and at about 10:53 IST.
+
+## Kit upgrade of the day (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md): part of the 09:41 audit, every day
+1. Take the next open piece in design/kit-upgrades.md section 3 (re-rank first if the day's numbers or the critic's market caps point elsewhere).
+2. Build it as its own kit file or block, ON by default: add it to scripts/channel3/kit-inline.mjs, the starter head (scripts/starter.mjs) and
+   design/kit-upgrades.json "required" (list the scenes already in flight under "before"), with a qa test in npm run check.
+3. Film a before/after of the same moments of the newest scene (silent, 30 fps, side by side) into /mnt/project-files/kit-upgrades/<K>-<name>.mp4.
+4. Add 2 outside top pieces to design/kit-upgrades.md section 1 (the market library the critic's Market cap uses).
+5. Mark the piece SHIPPED with the clip path; the owner chat shows the clip to the client. No piece shipped = say so to the client, with the reason.
+Cost: inside the audit's cap; a piece that needs more than about $5 is asked first (CLAUDE.md Money).

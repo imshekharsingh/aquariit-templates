@@ -223,6 +223,14 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
   for (const f of existsSync(D) ? readdirSync(D).filter((x) => x.endsWith('.html')) : []) { const sc = readFileSync(join(D, f), 'utf8');
     for (const k of KITS) { const cp = kitCopy(sc, k); if (cp !== null && cp !== kitText(k)) err(`scripts/explainer/demo/${f}: its copy of the ${k.name} kit is stale; run node scripts/channel3/kit-inline.mjs scripts/explainer/demo/${f}`); } } }
 
+// 5c. kit upgrades are not optional (client 17 Dec 2026: "it should actually show up in the reels we are making"; ground rules 9, design/kit-upgrades.md):
+// every scene with the kit head carries every required piece (design/kit-upgrades.json), unless it was built before that piece existed
+{ const KU = JSON.parse(readFileSync(join(root, 'design/kit-upgrades.json'), 'utf8'));
+  for (const d of ['scripts/explainer', 'scripts/channel3', 'techkit/scenes']) { const D = join(root, d); if (!existsSync(D)) continue;
+    for (const f of readdirSync(D).filter((x) => x.endsWith('.html'))) { const sc = readFileSync(join(D, f), 'utf8'); if (!sc.includes('/*kitsound:begin*/')) continue;
+      for (const k of KU.required) { if ((KU.before[k.id] || []).includes(f)) continue;
+        if (!sc.includes(k.block) || !sc.includes(k.install)) err(`${d}/${f}: missing the required kit piece ${k.id} ${k.name} (${k.file}): add ${k.block} ... and ${k.install} after the kit sound block (node scripts/starter.mjs puts it in), then node scripts/channel3/kit-inline.mjs ${d}/${f}. Kit upgrades are not optional (design/kit-upgrades.md)`); } } } }
+
 // 6. every ffmpeg command that writes a delivered MP4 puts the moov atom first (owner, 6 Nov 2026: reels were slow to start in the app because
 // the sound remux dropped +faststart). A command writes an MP4 when a *.mp4 argument is not an input (-i), or when it encodes AAC (the final mux).
 {

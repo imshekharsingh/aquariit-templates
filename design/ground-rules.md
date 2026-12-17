@@ -75,8 +75,24 @@ brief or review note that conflicts with them is changed, not followed.
   benefits), then put it back in, even if that means reworking a draft. Switching it off is not a fix; the owner chat is told what misbehaved.
 - Rule 1 still holds: a point the client already approved is never undone by the re-introduction.
 
+## 9. Improvements are not optional, and every owner answers for them (client, 17 Dec 2026)
+- Client, 17 Dec: "it should actually show up in the reels we are making. It's not like we study, we keep it aside, and reel is still getting built
+  from what's already there. That's not gonna work." / "Improvements are not to be compromised at all ... none of the agents or workflow owners should
+  be spared if they are not doing the job right. They need to be accounted for."
+- A study, audit or review finding is DONE only when it is a kit piece in design/kit-upgrades.md that is ON by default in the next nightly builds
+  (starter head + design/kit-upgrades.json, enforced by npm run check). A rule in a document that no reel can see is not an improvement.
+- The daily audit ships one visible kit piece a day from the ranked list, with a before/after clip; the owner chat shows it to the client.
+- Every new scene carries every required piece. A build names the pieces it used and what each does in its story (`Kit pieces:` on the storyboard).
+- Owners and what they answer for: design/kit-upgrades.md section 5. A miss is written under the owner's name in the handoff log and told to the client.
 
 ## 10. Every reel starts with an Opus art-direction pass (client, 12 Dec 2026: "use it from now, I don't want any further garbage")
 - Before any builder writes a scene, the Opus grader runs studio-art-director for that reel: look, palette (ground with colour and light, lead + support), the ONE colour moment, the hero designed as a premium object, how each beat hands over to the next (old group leaves as the next arrives), and a style frame/comp beside Ref 42 (Ref 42 and 43 = 9, lazy-v3 = 8; never ask the client for a reference). Output: measurable targets in the direction card (hex, px, seconds) plus the Kit PL / Kit SC block.
 - The builder works to that card. The grader grades every still sheet and draft beside Ref 42 against the client's six points (detailing, animation, colour choices, coming alive, flowing in and out, edge finish), each PASS/FAIL with a time; anything below Ref 42 level goes back before the client sees it.
 - Cost about $1-2 per reel (client approved 12 Dec). The owner chat checks a builder's real spend against its session record (get_session usage cost), not its own report.
+
+## 11. Grades look outside our own rules (client, 17 Dec 2026)
+- Client, 17 Dec: "grades should not be limited to its own potential. I don't want grading to be done on poor marking mechanism because our system is
+  only capable of certain aspects. It should look out of its boundary to make sure that the grading is done from the real world experience."
+- So every layer of the grade is capped by a side-by-side with two outside top pieces (design/critic.md "Market cap"). Our own checks can lower a
+  score, never raise it past what the market comparison allows. This adds to the 13 Dec layered grade (the card score stays); it replaces only its
+  sentence that a reference is never the yardstick of a number.
