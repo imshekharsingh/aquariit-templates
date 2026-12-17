@@ -15,6 +15,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { gate } from './qa/fullsize.mjs';
 const [cmd, ...rest] = process.argv.slice(2), host = process.env.STAGE_HOST || 'templates.aquariit.com', REEL = /^showreel-[a-z0-9-]{1,60}$/;
 const usage = () => { console.error('Usage: node scripts/look-board.mjs board <spec.json> | clip <reel> <board n> <file.mp4> | pick <reel> <n> <A-D|None> [note] | status <reel>'); process.exit(2); };
 function call(method, path, type, file) {
@@ -42,6 +43,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const body = { reel: spec.reel, ch: spec.ch, pick: spec.pick, moments: spec.moments || [], options: (spec.options || []).map((o) => { const p = resolve(base, o.img || '');
       const v = o.video ? resolve(base, o.video) : null;
       if ((!o.img && !v) || (o.img && !existsSync(p)) || (v && !existsSync(v))) { console.error(`option ${o.id}: picture ${o.img || '-'} or video ${o.video || '-'} is missing`); process.exit(2); }
+      // FULL-SIZE LOOK (client, 17 Dec 2026, design/ground-rules.md 12): every sample video was looked at full size, frame by frame, before it goes
+      if (!v) { console.error(`option ${o.id}: a look board is short VIDEO samples (storyboard-first rule 6), add "video"`); process.exit(2); }
+      const why = gate(spec.reel, v); if (why) { console.error(`option ${o.id} NOT sent: ${why}`); process.exit(2); }
       return { id: o.id, line: o.line, safe: o.safe === true, ...(o.img ? { img: readFileSync(p).toString('base64') } : {}), ...(v ? { video: readFileSync(v).toString('base64') } : {}) }; }) };
     const dir = mkdtempSync(join(tmpdir(), 'look-')), tmp = join(dir, 'board.json'); writeFileSync(tmp, JSON.stringify(body));
     const r = call('POST', '/api/looks/board', 'application/json', tmp); rmSync(dir, { recursive: true, force: true });
@@ -50,6 +54,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else if (cmd === 'clip') {
     const [reel, n, file] = rest; if (!REEL.test(reel || '') || !/^\d+$/.test(n || '') || !file) usage();
     if (!existsSync(file) || statSync(file).size < 1024) { console.error(`clip not sent: ${file} is missing or empty`); process.exit(1); }
+    { const why = gate(reel, file); if (why) { console.error(`clip NOT sent: ${why}`); process.exit(1); } }
     const r = call('POST', `/api/looks/clip?reel=${reel}&n=${n}`, 'video/mp4', file);
     if (r.code !== 200 || !r.j.m) fail('clip', r);
     console.log(`5 s clip #${r.j.m} of ${reel} (board #${n}) is in the app (${r.j.mb} MB). Stop here until the client says Good or Not yet.`);
