@@ -3444,7 +3444,7 @@
   ]
  },
  "showreel-51-fieldsize": {
-  "postOn": "2026-12-20",
+  "postOn": "2099-01-01",
   "postAt": "19:00",
   "caption": "Why can't you see what you just typed? 👆 The text box stays two lines tall, so every new line pushes an older one out of sight. You scroll up to check what you wrote.\n\nThe fix: one line of CSS.\n\ntextarea { field-sizing: content; }\n\nThe box now grows with its text and shrinks back when it is empty. Add a max-height and it stops growing and scrolls only when it really has to. Chrome 123, Safari 26.2, Firefox 152.\n\n💾 Save this for your next chat box or comment field, and send it to whoever still fights textarea heights with JavaScript.",
   "keywords": [
@@ -3484,10 +3484,11 @@
    "payoff": "fact",
    "source": "plan"
   },
-  "hidden": true
+  "hidden": true,
+  "hold": "Parked 17 Dec 2026: a 29 Nov backup on the old kit, never posted; its 20 Dec date was only a placeholder and showed it as scheduled. Nightly builds make the daily web reel now."
  },
  "showreel-52-threefixes": {
-  "postOn": "2026-12-21",
+  "postOn": "2099-01-01",
   "postAt": "19:00",
   "caption": "Why does your UI wiggle? 👆 Three one-line fixes for the jumps people notice on a phone.\n\n1) Numbers that shift as digits change: font-variant-numeric: tabular-nums; gives every digit the same width.\n\n2) A tab bar that jumps when the active tab turns bold: add a hidden bold copy to each tab, .tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden }, so a tab is always as wide as its bold self.\n\n3) A button that is shoved down when a photo loads: img { aspect-ratio: 16 / 9; } reserves the space before it arrives.\n\nSupport (MDN browser-compat-data): tabular-nums Chrome 52, Firefox 34, Safari 9.1; aspect-ratio Chrome 88, Firefox 89, Safari 15; attr() in content works everywhere. (Tabular figures need a font that has them.)\n\n💾 Save this list for your next UI review, and send it to whoever keeps shipping jumpy tabs.",
   "keywords": [
@@ -3527,7 +3528,8 @@
    "payoff": "fact",
    "source": "plan"
   },
-  "hidden": true
+  "hidden": true,
+  "hold": "Parked 17 Dec 2026: superseded 29 Nov by showreel-53-formfixes, never rendered; its 21 Dec date was only a placeholder."
  },
  "showreel-53-formfixes": {
   "postOn": "2026-11-29",

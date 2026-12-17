@@ -4218,3 +4218,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~15:30 IST: waiting builds hear the client within minutes
 - GET /api/looks?reel= also returns the newest draft in the app and the client's Good / Not yet on it; `look-board.mjs status` prints a DRAFT line beside STATUS. studio-draft-check skill: while waiting, run the Look board workflow cmd=status every ~10 min (send_later). Gap seen 17 Dec: lift Good at 11:49 IST noticed 30 min later.
+
+## 17 Dec 2026 ~15:40 IST: two old queue reels parked
+- showreel-51-fieldsize (29 Nov backup, old kit, never posted) and showreel-52-threefixes (superseded 29 Nov, never rendered) had placeholder dates 20 / 21 Dec that made the app show them as scheduled ("Ready, Sun 20 Dec 19:00"). Parked at 2099-01-01 with a hold note, like the other parked reels.
