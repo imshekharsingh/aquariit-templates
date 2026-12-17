@@ -48,7 +48,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 .row span{position:absolute;left:52px;top:0;font-weight:800;font-size:22px;line-height:52px;color:#f6ece0;white-space:nowrap}
 #r0{top:8px}#r1{top:60px}#r2{top:112px}
 #cutl{left:386px;top:328px;width:8px;height:172px;border-radius:4px;background:#f08a6e;filter:blur(1px);box-shadow:0 0 18px 4px rgba(240,138,110,.7)}
-#ghost{left:390px;top:328px;width:92px;height:172px;border:3px dashed rgba(240,138,110,.95);border-left:0;border-radius:0 22px 22px 0;background:rgba(240,138,110,.06)}
+#ghost{left:390px;top:328px;width:92px;height:172px;border:3px dashed rgba(240,138,110,.95);border-left:0;border-radius:0 22px 22px 0;background:rgba(10,12,14,.18)}
 /* readouts */
 .chip{z-index:22;height:42px;padding:0 14px;border-radius:21px;font-weight:800;font-size:20px;line-height:42px;white-space:nowrap}
 .bad{background:#2e130b;color:#f6a08a;box-shadow:inset 0 0 0 1px rgba(240,138,110,.45),0 10px 22px rgba(0,0,0,.4)}
@@ -57,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 #rul{z-index:16;left:0;top:0;height:14px;border:3px solid #f08a6e;border-top:0;border-radius:0 0 6px 6px}
 #rul2{z-index:16;left:0;top:0;height:14px;border:3px solid #5fd6ad;border-top:0;border-radius:0 0 6px 6px}
 /* the code card: rises out of the window's bottom edge */
-#code{z-index:12;left:30px;top:548px;width:480px;height:160px;border-radius:24px;background:linear-gradient(180deg,#24264a,#181a33);overflow:hidden;transform-origin:50% 0;
+#code{z-index:12;left:30px;top:542px;width:480px;height:160px;border-radius:24px;background:linear-gradient(180deg,#24264a,#181a33);overflow:hidden;transform-origin:50% 0;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(170,180,255,.14),0 24px 48px rgba(0,0,0,.55)}
 #lines{left:0;top:0;width:480px}
 .cl{left:20px;font-family:'DM Mono',monospace;font-size:20px;line-height:24px;color:#e6e2f6;white-space:pre}
@@ -112,7 +112,7 @@ body[data-look=C] .good,body[data-look=C] #tok{background:linear-gradient(180deg
     <div id="av" class="a"></div><div id="nm" class="a">Lake trip</div>
     <div id="dots" class="a"><i style="left:10px"></i><i style="left:22px"></i><i style="left:34px"></i></div>
     <div id="photo" class="a"><svg width="328" height="200" viewBox="0 0 328 200"><defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6cc0"/><stop offset=".55" stop-color="#e7909e"/><stop offset="1" stop-color="#f8cf96"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bd8"/><stop offset=".5" stop-color="#f2a3ae"/><stop offset="1" stop-color="#fde2b0"/></linearGradient>
 <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8"/><stop offset=".42" stop-color="#f6d08a" stop-opacity=".5"/><stop offset="1" stop-color="#f6d08a" stop-opacity="0"/></radialGradient>
 <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a92c8"/><stop offset="1" stop-color="#34467a"/></linearGradient>
 <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6d08a" stop-opacity="0"/><stop offset=".5" stop-color="#f6d08a" stop-opacity=".8"/><stop offset="1" stop-color="#f6d08a" stop-opacity="0"/></linearGradient></defs>
@@ -2453,10 +2453,334 @@ var PS = (function(){
 })();
 /*kitsound:end*/
 if (typeof PS !== 'undefined') PS.install();
+/*light:begin*/
+// ---- Scene light (PX), scripts/kit/light.js, 17 Dec 2026; design/kit-upgrades.md K1 ----
+// Client, 17 Dec: "colour combination, edge polishing, glow on the edges, defining the world, moving the world, effectively working even with the
+// non-hero elements" and "it should actually show up in the reels we are making". Market study (design/kit-upgrades.md, 17 Dec): in top motion pieces
+// the hero is the light source of its world. Its light lands on everything around it: the edge of each neighbour that FACES the hero catches its
+// colour, brighter when close, and when something happens a wave of that light runs outward and each neighbour's edge flashes as the wave reaches it
+// (cause, travel, reaction). Our kit lit each object on its own (PF rim from a fixed key, PS act light on its own beat), so side elements looked
+// pasted on a ground instead of living in one lit world.
+// ON BY DEFAULT: PX.install() (the starter's kit head) wires itself to PK.publish and PK.apply. A scene does nothing else: the hero is found
+// (PX.hero(el), else data-hero="1", else PL.ground's / PL.rings' hero, else the largest kit-driven object), the cast is every other visible object with
+// a body (a background or a border) between 0.3 % and 45 % of the frame, and every PB beat landing (deal, travel, become, spot) and caption key word
+// sends a wave from where it happens. Its own file and markers (light:begin / light:end, filled by node scripts/channel3/kit-inline.mjs), so scenes
+// built before it never change.
+// Clean, not busy (ground rules 3 "restraint"): the catch light is a hairline ring OUTSIDE the content (masked to the border box, never over text), a
+// gradient that fades to nothing on the far side; one wave at least 0.7 s after the last; a cast object whose edge another kit piece owns at that moment
+// (window.PEDGE: PA.edgeLight, PB glow, PL rings) stands aside (one edge at a time). Every frame is a pure function of t (positions are read after
+// PK.apply has written the frame), no random, no Date.now.
+//   PX.install()           once, after PK (and PL / PB / PS when present)
+//   PX.on(o)               o: { off: true, color, alpha (rest catch light, .16-.5, default .42), flash (wave peak, default .9), speed (wave speed in 1080-px
+//                            per second, default 1500), width (ring width in 1080 px, default 4), reach (fall-off distance in 1080 px, default 720),
+//                            gap (s between waves, default .7), ring (true: a faint ground ring shows the wave travelling, default true) }
+//   PX.hero(el)            name the hero (the light source at rest)
+//   PX.follow(el, from, to) the light source is el between from and to (a finger, a travelling token): the edges turn to follow it
+//   PX.pulse(at, from)     an extra wave at time at, from an element (default the hero)
+//   PX.cast(els)           add objects to the cast (auto-discovery misses SVG shapes and images: wrap them, or add their box here)
+//   PX.report()            { hero, cast, waves, skipped } (also window.PX_REPORT); PX.problems() merges into window.PK_PROBLEMS
+//   PX.sizes({ dur, step }) SIZE ORDER (client 17 Dec on 80-anchor-flip: "background objects are almost same size as hero object which pulls away
+//                            better visual experience"): seeks the reel every step (.25 s) and returns every cast object that, while visible, reaches
+//                            more than OPT.size (.45) of the hero's on-screen area: [{ id, ratio, t }]. Top reels hold side objects at roughly a
+//                            quarter to a third of the hero (Ref 42 tiles under 3 % of the frame against a hero near 20 %). scripts/qa/kit-gate.mjs
+//                            runs it in every draft (also window.PX_SIZES).
+// 17 Dec 12:40 IST: rest light .42 -> .55, wave .9 -> .95, ring 4 -> 5 px (client: edge polish "doesn't feel like it" at phone size).
+// Off for one object: data-px="off". Off for the reel: PX.on({ off: true }) (ground rules 8: fix the piece instead, and say why on the direction card).
+var PX = (function(){
+  var cl = function(v, a, b){ a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var OPT = { off: false, color: null, alpha: .55, flash: .95, speed: 1500, width: 5, reach: 720, gap: .7, ring: true, size: .45 };
+  var installed = false, HERO = null, ACCENT = null, FOLLOW = [], EXTRA = [], MANUAL = [], CAST = [], WAVES = [], NODES = [], RINGS = [], WARN = [], REPORT = null, KEYS = [], live = false;
+  function frameW(){ return document.documentElement.clientWidth || 540; }
+  function frameH(){ return document.documentElement.clientHeight || 960; }
+  function U(){ return frameW() / 1080; }
+  function rect(e){ var r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }
+  function css(){ if (document.getElementById('px-css')) return; var s = document.createElement('style'); s.id = 'px-css';
+    s.textContent = '.px-edge{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:3;box-sizing:border-box;border-radius:inherit;opacity:0;' +
+      '-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}' +
+      '.px-ring{position:absolute;left:0;top:0;pointer-events:none;border-radius:50%;box-sizing:border-box;opacity:0;z-index:0}';
+    (document.head || document.documentElement).appendChild(s); }
+  // ---------- colour ----------
+  function hex(c){ if (!c) return null; c = String(c).trim(); var m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (m) { var h = m[1]; if (h.length === 3) h = h.replace(/./g, function(x){ return x + x; }); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+    m = c.match(/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/i); return m ? [+m[1], +m[2], +m[3]] : null; }
+  // the light is the accent lifted toward white (a light, not paint): 30 % to white, and at least mid-bright so it reads on a dark ground
+  function lightRGB(){ var c = hex(OPT.color) || hex(ACCENT) || (typeof PL !== 'undefined' && PL.refs && hex(PL.refs.accent)) || [255, 196, 120];
+    var k = .3, r = c.map(function(v){ return Math.round(v + (255 - v) * k); }), L = .2126 * r[0] + .7152 * r[1] + .0722 * r[2];
+    if (L < 150) { var u = (150 - L) / (255 - L); r = r.map(function(v){ return Math.round(v + (255 - v) * u); }); } return r; }
+  // ---------- discovery ----------
+  var SKIP = { IMG: 1, SVG: 1, CANVAS: 1, INPUT: 1, VIDEO: 1, BR: 1, HR: 1, TEXTAREA: 1, SELECT: 1, IFRAME: 1, SCRIPT: 1, STYLE: 1 };
+  function hasBody(e){ var s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return false;
+    var bg = hex(s.backgroundColor), a = /rgba/.test(s.backgroundColor) ? +(s.backgroundColor.match(/,\s*([\d.]+)\)$/) || [0, 1])[1] : (bg ? 1 : 0);
+    return a > .05 || (s.backgroundImage && s.backgroundImage !== 'none') || parseFloat(s.borderTopWidth) > 0 || /pl-card/.test(e.className || ''); }
+  function okEl(e){ if (!e || !e.parentElement || !(e instanceof HTMLElement) || SKIP[e.tagName.toUpperCase()]) return false;
+    if (e.getAttribute('data-px') === 'off' || e.closest('[data-px=off]') || e.closest('[data-pl=world]') || e.closest('.pl-pill')) return false;
+    // the kits' own drawing (rings, halos, sweeps, pills, rays, dither) is never cast: only the scene's objects catch the light
+    if (e.hasAttribute('data-pl') || e.hasAttribute('data-pk') || /(^|\s)(px|pl|pk|pb|ps|pa|pf|pt|pc|sc)-/.test(e.getAttribute('class') || '')) return false;
+    return true; }
+  // sizes from layout (offsetWidth / offsetHeight), not the screen box: at publish most objects are still hidden or scaled to their entrance pose
+  function boxOf(e){ return { w: e.offsetWidth || 0, h: e.offsetHeight || 0 }; }
+  function sizeOk(r){ var A = frameW() * frameH(), a = r.w * r.h; return a >= .003 * A && a <= .45 * A; }
+  function stageOf(){ var h = HERO && HERO.isConnected ? HERO : document.querySelector('[data-hero]'), s = h && h.offsetParent;
+    while (s && s.offsetParent && s.offsetParent !== document.body && s.offsetParent !== document.documentElement) s = s.offsetParent;
+    return s && s !== document.documentElement ? s : document.body; }
+  function candidates(){ var root = stageOf(), all = [].slice.call(root.querySelectorAll('*')), out = [];
+    all.forEach(function(e){ if (!okEl(e)) return; var s = getComputedStyle(e); if (s.display === 'none' || s.position === 'fixed') return;
+      if (!sizeOk(boxOf(e)) || !hasBody(e)) return; out.push(e); });
+    return out; }
+  function findHero(C){ if (HERO && HERO.isConnected && sizeOk(boxOf(HERO))) return HERO;
+    var h = document.querySelector('[data-hero="1"],[data-hero=true]'); if (h && sizeOk(boxOf(h))) return h;
+    // PL.ground's hero is often an empty anchor box: then the largest object that overlaps it, else the largest object on the stage
+    var anchor = HERO && HERO.isConnected ? HERO.getBoundingClientRect() : null, best = null, ba = 0, bestIn = null, bi = 0;
+    C.forEach(function(e){ var b = boxOf(e), a = b.w * b.h; if (a > ba) { ba = a; best = e; }
+      if (anchor) { var r = e.getBoundingClientRect(), cx = anchor.left + anchor.width / 2, cy = anchor.top + anchor.height / 2; if (cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom && a > bi) { bi = a; bestIn = e; } } });
+    return bestIn || best; }
+  function discover(hero, C){ var out = [], seen = new Set(MANUAL);
+    MANUAL.concat(C).forEach(function(e){ if (!okEl(e) || e === hero || out.indexOf(e) >= 0) return;
+      if (!seen.has(e) && hero && (e.contains(hero) || hero.contains(e))) return; out.push(e); });
+    // nested cast: keep the outer object only (a card and its own chip would draw two rings on one shape); the hero's own parts are the light, not cast
+    return out.filter(function(e){ return seen.has(e) || !out.some(function(o){ return o !== e && o.contains(e); }); }); }
+  // ---------- waves ----------
+  function srcAt(t){ for (var i = FOLLOW.length - 1; i >= 0; i--) { var f = FOLLOW[i]; if (t >= f.from && t <= f.to && f.el.isConnected) return f.el; } return HERO; }
+  function plan(){ var ms = [];
+    (typeof PB !== 'undefined' && PB.cues ? PB.cues() : []).forEach(function(c){ if (c.kind === 'into') return; var id = (c.id || '').split(' ')[0], e = null;
+      try { e = id && id.charAt(0) === '#' ? document.querySelector(id) : null; } catch (x) { e = null; } ms.push({ t: +c.t, from: e || HERO, kind: c.kind }); });
+    KEYS.forEach(function(t){ ms.push({ t: +t, from: HERO, kind: 'key' }); });
+    EXTRA.forEach(function(p){ ms.push({ t: +p.at, from: p.from || HERO, kind: 'pulse' }); });
+    ms.sort(function(a, b){ return a.t - b.t; }); var out = [];
+    ms.forEach(function(m){ if (!isFinite(m.t) || m.t < .05) return; if (out.length && m.t - out[out.length - 1].t < OPT.gap) return; out.push(m); });
+    return out; }
+  // ---------- build at publish ----------
+  function clear(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; CAST = []; RINGS = []; WAVES = []; WARN = []; live = false; }
+  function build(){ clear(); if (OPT.off || typeof document === 'undefined') { REPORT = { off: true }; window.PX_REPORT = REPORT; return; } css();
+    var C = candidates(); HERO = findHero(C); var cast = discover(HERO, C), skipped = 0;
+    cast.forEach(function(e){ if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
+      var n = document.createElement('i'); n.className = 'px-edge'; e.appendChild(n); NODES.push(n); CAST.push({ e: e, n: n }); });
+    WAVES = plan();
+    if (OPT.ring && HERO) WAVES.forEach(function(w){ var host = (w.from && w.from.offsetParent) || (HERO && HERO.offsetParent) || document.body;
+      if (host === document.documentElement) host = document.body; var r = document.createElement('i'); r.className = 'px-ring'; host.insertBefore(r, host.firstChild); NODES.push(r); RINGS.push({ n: r, w: w, host: host }); });
+    if (!HERO) WARN.push('PX: no hero found: mark it with data-hero="1" or PX.hero(el), or the world has no light source');
+    if (HERO && !CAST.length) WARN.push('PX: the hero has no cast: no other object with a body between 0.3 % and 45 % of the frame (side elements with no job? storyboard rule 7 Roles)');
+    REPORT = { waveAt: WAVES.map(function(w){ return +w.t.toFixed(2); }), hero: HERO ? (HERO.id ? '#' + HERO.id : HERO.tagName.toLowerCase()) : null, cast: CAST.length, waves: WAVES.length, skipped: skipped,
+      castIds: CAST.slice(0, 12).map(function(c){ return c.e.id ? '#' + c.e.id : c.e.tagName.toLowerCase() + (c.e.className ? '.' + String(c.e.className).split(' ')[0] : ''); }) };
+    window.PX_REPORT = REPORT; live = true; }
+  // ---------- every frame, after PK.apply wrote the picture ----------
+  var EO = function(k){ return 1 - Math.pow(1 - k, 3); };
+  function owned(e, t){ return (window.PEDGE || []).some(function(x){ return x.el === e && t >= x.t0 - .05 && t <= x.t1 + .1; }); }
+  function frame(t){ if (!live || OPT.off) return; var src = srcAt(t); if (!src || !src.isConnected) return;
+    var u = U(), S = rect(src), rgb = lightRGB(), col = function(a){ return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a.toFixed(3) + ')'; };
+    var reach = OPT.reach * u, sp = OPT.speed * u, wpx = Math.max(1, Math.round(OPT.width * u * (window.devicePixelRatio || 1)) / (window.devicePixelRatio || 1));
+    // the hero's own presence fades the cast's light in with it (no light from a hero that is not on screen yet)
+    var so = parseFloat(getComputedStyle(src).opacity); if (!isFinite(so)) so = 1; var srcVis = src.style.visibility === 'hidden' ? 0 : so;
+    CAST.forEach(function(c){ var e = c.e, n = c.n, R = rect(e), vis = e.style.visibility === 'hidden' ? 0 : 1;
+      if (!vis || R.w < 2 || owned(e, t)) { n.style.opacity = '0'; return; }
+      var dx = S.cx - R.cx, dy = S.cy - R.cy, d = Math.hypot(dx, dy), ang = (Math.atan2(-dx, dy) * 180 / Math.PI + 360) % 360;   // the gradient runs AWAY from the light (CSS: 0deg points up, 90deg right), so its bright 0 % stop sits on the edge facing it
+      var near = 1 / (1 + Math.pow(d / reach, 2)), rest = OPT.alpha * near * srcVis, fl = 0;
+      WAVES.forEach(function(w){ var f = w.from && w.from.isConnected ? w.from : src, F = rect(f), dd = Math.hypot(F.cx - R.cx, F.cy - R.cy), ta = w.t + dd / sp, q = t - ta;
+        if (q < 0 || q > .7) return; var k = q < .1 ? EO(q / .1) : 1 - EO((q - .1) / .6); k *= (.55 + .45 / (1 + Math.pow(dd / reach, 2))); if (k > fl) fl = k; });
+      var a = cl(rest + (OPT.flash - rest) * fl, 0, .95);
+      if (a < .01) { n.style.opacity = '0'; return; }
+      n.style.padding = wpx + 'px';
+      n.style.background = 'linear-gradient(' + ang.toFixed(1) + 'deg,' + col(1) + ' 0%,' + col(.55) + ' 22%,' + col(0) + ' 58%)';
+      n.style.opacity = a.toFixed(3); });
+    RINGS.forEach(function(g){ var w = g.w, q = t - w.t, n = g.n; if (q < 0 || q > 1.1) { n.style.opacity = '0'; return; }
+      var f = w.from && w.from.isConnected ? w.from : src, F = rect(f), H = g.host.getBoundingClientRect(), rad = 40 * u + sp * q, k = q < .12 ? q / .12 : 1 - EO((q - .12) / .98);
+      n.style.width = n.style.height = (2 * rad).toFixed(1) + 'px'; n.style.transform = 'translate(' + (F.cx - H.left - rad).toFixed(1) + 'px,' + (F.cy - H.top - rad).toFixed(1) + 'px)';
+      n.style.border = Math.max(1, 2 * u).toFixed(2) + 'px solid ' + col(1); n.style.opacity = (.14 * k * srcVis).toFixed(3); }); }
+  // ---------- public ----------
+  function on(o){ for (var k in (o || {})) OPT[k] = o[k]; return OPT; }
+  function hero(e){ HERO = e; }
+  function follow(e, from, to){ if (e) FOLLOW.push({ el: e, from: +from || 0, to: to == null ? 1e9 : +to }); }
+  function pulse(at, from){ EXTRA.push({ at: at, from: from || null }); }
+  function cast(els){ (els && els.length != null ? [].slice.call(els) : [els]).forEach(function(e){ if (e && MANUAL.indexOf(e) < 0) MANUAL.push(e); }); }
+  function problems(){ return WARN.slice(); }
+  function vis(e){ var a = 1; for (var x = e; x && x.nodeType === 1; x = x.parentElement) { var st = getComputedStyle(x); if (st.display === 'none' || st.visibility === 'hidden') return 0; a *= parseFloat(st.opacity); if (!(a > 0)) return 0; } return a; }
+  function idOf(e){ return e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''); }
+  function sizes(o){ o = o || {}; var sk = window.seek || window.render; if (!sk || !live || !HERO) return [];
+    var dur = o.dur || window.DUR || window.DURATION || 15, step = o.step || .25, back = window.PK_T == null ? 0 : window.PK_T, FW = frameW(), FH = frameH(), worst = new Map();
+    var inF = function(r){ return Math.max(0, Math.min(r.right, FW) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, FH) - Math.max(r.top, 0)); };
+    try { for (var t = 0; t <= dur + 1e-6; t += step) { sk(+t.toFixed(3)); if (vis(HERO) < .3) continue; var ha = inF(HERO.getBoundingClientRect()); if (ha < 1) continue;
+      CAST.forEach(function(c){ if (vis(c.e) < .15) return; var a = inF(c.e.getBoundingClientRect()), q = a / ha, k = idOf(c.e), w = worst.get(k); if (!w || q > w.ratio) worst.set(k, { id: k, ratio: +q.toFixed(2), t: +t.toFixed(2) }); }); } }
+    finally { sk(back); }
+    return Array.from(worst.values()).filter(function(w){ return w.ratio > OPT.size; }).sort(function(a, b){ return b.ratio - a.ratio; }); }
+  window.PX_SIZES = sizes;
+  function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PX_ON = true;
+    var r0 = PK.reset; PK.reset = function(){ clear(); FOLLOW = []; EXTRA = []; MANUAL = []; KEYS = []; HERO = null; return r0.apply(this, arguments); };
+    var p0 = PK.publish; PK.publish = function(){ var r = p0.apply(this, arguments); try { build(); } catch (x) { WARN.push('PX build failed: ' + x.message); } return r; };
+    // positions are read after the WHOLE frame is drawn: a scene moves its own elements in seek(t) after PK.apply, so the light also runs from a
+    // wrapper round window.seek / window.render (made on the first frame; PF.finish wraps the same way and the two chain in either order)
+    var safe = function(t){ try { frame(t); } catch (x) { if (WARN.indexOf('PX frame: ' + x.message) < 0) WARN.push('PX frame: ' + x.message); } };
+    var wrap = function(){ var b = window.seek; if (!b || b.__px) return; var w = function(t){ var r = b.apply(this, arguments); safe(t == null ? window.PK_T : Math.max(0, Math.min(window.DUR || 1e9, t))); return r; }; w.__px = 1;
+      var r0 = window.render; window.seek = w; if (r0 === b) window.render = w; };
+    var a0 = PK.apply; PK.apply = function(t){ var r = a0.apply(this, arguments); wrap(); safe(t); return r; };
+    // merge into window.PK_PROBLEMS (the same getter chain PA uses), after PK.publish so it wraps whatever getter is there by then
+    var merge = function(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), gp = d && d.get; if (gp && gp.__px) return;
+      var g = function(){ return (gp ? gp.call(window) : PK.problems()).concat(WARN); }; g.__px = 1;
+      try { Object.defineProperty(window, 'PK_PROBLEMS', { configurable: true, enumerable: true, get: g, set: function(v){ Object.defineProperty(window, 'PK_PROBLEMS', { value: v, writable: true, configurable: true, enumerable: true }); } }); } catch (_) {} };
+    var p1 = PK.publish; PK.publish = function(){ var r = p1.apply(this, arguments); merge(); return r; };
+    if (typeof PL !== 'undefined') {
+      if (PL.use && !PL.use.__px) { var u0 = PL.use; PL.use = function(){ var T = u0.apply(this, arguments); if (T && T.accent) ACCENT = T.accent; return T; }; PL.use.__px = 1; }
+      if (PL.ground && !PL.ground.__px) { var g0 = PL.ground; PL.ground = function(host, h){ if (h && h.nodeType && !HERO) HERO = h; return g0.apply(this, arguments); }; PL.ground.__px = 1; }
+      if (PL.rings && !PL.rings.__px) { var g1 = PL.rings; PL.rings = function(h){ if (h && h.nodeType && !HERO) HERO = h; return g1.apply(this, arguments); }; PL.rings.__px = 1; }
+      if (PL.captions && !PL.captions.__px) { var c0 = PL.captions; PL.captions = function(host, words, o){ var K = o && o.keys;
+        if (Array.isArray(K)) K.forEach(function(k){ if (k && k.at != null) KEYS.push(+k.at); }); else if (K) for (var w in K) if (K[w] != null && typeof K[w] !== 'object') KEYS.push(+K[w]);
+        return c0.apply(this, arguments); }; PL.captions.__px = 1; } }
+    window.PX_REPORT_FN = function(){ return REPORT; }; }
+  return { on: on, install: install, hero: hero, follow: follow, pulse: pulse, cast: cast, report: function(){ return REPORT; }, problems: problems, frame: frame, build: build, sizes: sizes };
+})();
+/*light:end*/
+if (typeof PX !== 'undefined') PX.install();
+/*colour:begin*/
+// ---- Colour design + edge polish (PC), scripts/kit/colour.js, 17 Dec 2026; design/kit-upgrades.md K3 ----
+// Client, 17 Dec on 80-anchor-flip: "Hero object colour grading should be done better, it gives same feel across all our reels", "Not sure if there's
+// any colour design learning done yet", "Not sure if edge polishing and improvements are introduced yet" and "I want colour and edge aspects covered
+// for all reels". The learning existed (design/references.md: Ref 42's one warm accent + one cool ground with light on the ground, Ref 40's four
+// colour roles, Ref 41's golden-ratio roles, the light-ground references with one magenta accent) but no kit piece carried it, so every reel fell
+// back to the same dark violet ground and the same peach / navy card.
+// What it does:
+//   1. COLOUR SETS. Each set is a full colour design taken from a reference the client rated high or a market piece (design/kit-upgrades.md
+//      section 1): ground (top, middle, bottom), the light the hero throws on the ground, the hero's material (top, bottom, rim, specular, ink),
+//      a surface for secondary panels, one accent with an area budget, text. PC.golden(main) makes a set from any main colour by Ref 41's rule.
+//      A reel names its set once: PC.use('r40-graphite-cobalt'). design/colour-ledger.json keeps which set each reel used; npm run check
+//      (scripts/check.mjs 5d) fails a new scene whose set is within 30 deg of hue of any of its channel's last 3 reels (no more "same feel").
+//   2. ROLES. Elements carry data-pc="ground | hero | surface | accent | ink | text | soft": the kit paints them from the set at PK.publish
+//      (backgrounds as the set's gradients, text colours, SVG fills for [data-pc] shapes). Everything else keeps its own colour.
+//   3. EDGE POLISH on the hero and surfaces (market study M1-M4: every premium object has a lit edge, a specular line and a tinted contact
+//      shadow; ours had flat fills): a 1.5 px specular line along the top edge (fades out at the corners), a hairline rim in the set's rim colour,
+//      an inner shade along the bottom, a contact shadow tinted with the ground (never grey-black), and the hero's light on the ground (Ref 42:
+//      "colour with depth: light on the ground, not a neon edge"), a soft radial pool that follows the hero every frame. Side objects get their
+//      lit edge from PX (scripts/kit/light.js), which takes the set's accent as its light colour.
+// ON BY DEFAULT through the starter head; a scene with no PC.use call keeps its own colours (only edge polish on [data-pc=hero], if any).
+// Every frame is a pure function of t (the pool reads the hero's box after the frame is drawn), no random.
+//   PC.install()                 once, after PK (and PL / PX when present)
+//   PC.use(id | set, o)          pick the set (call in anchors() after PK.reset); o: { polish: true, pool: true, spec: .5 (specular line alpha) }
+//   PC.golden(mainHex, o)        a set from one main colour (Ref 41): accent = hue - 137.5 deg at B 95; light = S x .382; dark = B x .382;
+//                                ground tinted with the main hue; o.light: true = a light ground (refs' light studio)
+//   PC.sets                      the named sets;  PC.set()  the set in use (also window.PC_SET for the draft gate)
+//   PC.polish(el, level)         edge polish on any element: 'hero' (full) or 'surface' (quiet)
+// Also: the web finish grade's lift is held at .5 in scenes with this kit (grey streaks and rings at 2.1, see LIFT below).
+var PC = (function(){
+  // ---------- the sets (each names where it comes from) ----------
+  var SETS = {
+    'r42-indigo-ember': { from: 'Ref 42 (client 9/10): one warm accent + one cool ground, the hero lights the ground', hue: 18,
+      ground: ['#111320', '#16172c', '#0c0c14'], lift: '#683e48', hero: ['#d9785a', '#9e3a26'], rim: '#ffd2bf', spec: '#fff1e8', ink: '#2a1108',
+      paper: '#f3e9df', surface: ['#25263f', '#1b1c30'], accent: '#da7657', text: '#ecede9', soft: '#8a8aa0', shadow: '#05050c' },
+    'r40-graphite-cobalt': { from: 'Ref 40 (8/10): four colour roles, cobalt panel, lime only for the action, paper text', hue: 229,
+      ground: ['#121416', '#0e1011', '#08090a'], lift: '#1d2f7a', hero: ['#3456e6', '#1a2f9e'], rim: '#b9c8ff', spec: '#eef2ff', ink: '#f3f1e6',
+      paper: '#efede1', surface: ['#1d2024', '#15171a'], accent: '#67e11b', text: '#efede1', soft: '#7d8188', shadow: '#000000' },
+    'r41-teal-gold': { from: 'Ref 41 (7/10, the colour rule the client asked for): golden-ratio roles from one main, tinted neutrals', hue: 175,
+      ground: ['#14211f', '#111b1a', '#0a1110'], lift: '#0e4440', hero: ['#2a8f86', '#155550'], rim: '#bfe9e4', spec: '#ffffff', ink: '#0e2f2c',
+      paper: '#e7f2f0', surface: ['#1a2a28', '#132120'], accent: '#f2aa30', text: '#e9f3f1', soft: '#6f8f8b', shadow: '#040908' },
+    'light-studio-magenta': { from: 'Reference set of 5 Dec (4 light-ground refs, 45-70 % light ground, one magenta accent 1-6 %)', hue: 322, light: true,
+      ground: ['#f4f3f6', '#eae9ee', '#dcdbe3'], lift: '#f6dbe9', hero: ['#ffffff', '#efedf3'], rim: '#ffffff', spec: '#ffffff', ink: '#1c1a22',
+      paper: '#ffffff', surface: ['#ffffff', '#f3f2f6'], accent: '#c2187a', text: '#1c1a22', soft: '#77737f', shadow: '#2a2440' },
+    'm1-onyx-amber': { from: 'Market M1 (Dribbble "Secure Chip": dark metal object, one warm glow from inside)', hue: 38,
+      ground: ['#15130f', '#100e0b', '#080706'], lift: '#5a3a12', hero: ['#2b2824', '#191714'], rim: '#ffc46b', spec: '#ffe3b0', ink: '#f4ead8',
+      paper: '#f2eadb', surface: ['#201d19', '#171512'], accent: '#ffb23e', text: '#f1ebe0', soft: '#857c6f', shadow: '#000000' }
+  };
+  var CUR = null, OPT = { polish: true, pool: true, spec: .5 }, installed = false, POOL = null, HERO = null, NODES = [], WARN = [], ROLES = [];
+  // ---------- colour maths ----------
+  function rgb(h){ h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(function(c){ return c + c; }).join(''); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function hex(c){ return '#' + c.map(function(v){ return ('0' + Math.round(Math.max(0, Math.min(255, v))).toString(16)).slice(-2); }).join(''); }
+  function rgba(h, a){ var c = rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function toHsb(h){ var c = rgb(h).map(function(v){ return v / 255; }), mx = Math.max.apply(0, c), mn = Math.min.apply(0, c), d = mx - mn, H = 0;
+    if (d) H = mx === c[0] ? ((c[1] - c[2]) / d) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; H = (H * 60 + 360) % 360; return [H, mx ? d / mx : 0, mx]; }
+  function fromHsb(H, S, B){ H = ((H % 360) + 360) % 360; var C = B * S, X = C * (1 - Math.abs((H / 60) % 2 - 1)), m = B - C, r;
+    r = H < 60 ? [C, X, 0] : H < 120 ? [X, C, 0] : H < 180 ? [0, C, X] : H < 240 ? [0, X, C] : H < 300 ? [X, 0, C] : [C, 0, X]; return hex(r.map(function(v){ return (v + m) * 255; })); }
+  function lum(h){ var c = rgb(h).map(function(v){ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+  function inkOn(bg, s){ return lum(bg) > .32 ? (lum(s.ink) < .2 ? s.ink : '#16141c') : (lum(s.text) > .5 ? s.text : '#f2f1ec'); }
+  function origLight(e){ var st = getComputedStyle(e), m = (st.backgroundImage + ' ' + st.backgroundColor).match(/rgba?\(([^)]+)\)/); if (!m) return false; var p = m[1].split(/[\s,\/]+/).map(parseFloat); if (p.length > 3 && p[3] < .3) return false; return hex(p.slice(0, 3)) && lum(hex(p.slice(0, 3))) > .35; }
+  function mix(a, b, k){ var A = rgb(a), B = rgb(b); return hex(A.map(function(v, i){ return v + (B[i] - v) * k; })); }
+  // Ref 41: four roles from one main by fixed ratios
+  function golden(main, o){ o = o || {}; var m = toHsb(main), H = m[0], S = m[1], B = m[2];
+    var accent = fromHsb(H - 137.5, Math.max(.55, S), .95), light = fromHsb(H, S * .382, Math.min(1, B + (1 - B) * .6)), dark = fromHsb(H, S, B * .382);
+    if (o.light) return { from: 'Ref 41 golden-ratio roles from ' + main + ' on a light ground', hue: Math.round(H), light: true,
+      ground: [fromHsb(H, .04, .97), fromHsb(H, .05, .93), fromHsb(H, .07, .87)], lift: fromHsb(H, .14, .97), hero: ['#ffffff', fromHsb(H, .05, .95)], rim: '#ffffff', spec: '#ffffff', ink: dark,
+      surface: ['#ffffff', fromHsb(H, .04, .96)], paper: '#ffffff', accent: accent, text: fromHsb(H, .5, .14), soft: fromHsb(H, .12, .5), shadow: fromHsb(H, .5, .2) };
+    return { from: 'Ref 41 golden-ratio roles from ' + main, hue: Math.round(H),
+      ground: [fromHsb(H, Math.min(.45, S * .5), .14), fromHsb(H, Math.min(.4, S * .45), .11), fromHsb(H, Math.min(.35, S * .4), .06)], lift: dark,
+      hero: [main, dark], rim: fromHsb(H, S * .25, 1), spec: '#ffffff', ink: dark, surface: [fromHsb(H, S * .3, .17), fromHsb(H, S * .3, .13)], paper: fromHsb(H, .06, .96),
+      accent: accent, text: fromHsb(H, .06, .95), soft: fromHsb(H, .15, .58), shadow: fromHsb(H, .5, .03) }; }
+  // ---------- edge polish ----------
+  function polish(e, level){ if (!e || !e.style) return; var s = CUR || SETS['r42-indigo-ember'], hero = level !== 'surface', light = !!s.light;
+    var sh = [
+      'inset 0 ' + (hero ? 1.5 : 1) + 'px 0 ' + rgba(s.spec, hero ? OPT.spec * (light ? .9 : .7) : .14),       // specular top line
+      'inset 0 -' + (hero ? 2 : 1) + 'px 0 ' + rgba(s.shadow, light ? .06 : (hero ? .22 : .18)),               // inner shade along the bottom
+      '0 0 0 1px ' + rgba(s.rim, hero ? (light ? .9 : .28) : (light ? .7 : .08)),                               // hairline rim
+      '0 ' + (hero ? 26 : 14) + 'px ' + (hero ? 54 : 30) + 'px -' + (hero ? 14 : 10) + 'px ' + rgba(s.shadow, light ? .22 : .62)   // tinted contact shadow
+    ];
+    if (hero) sh.push('0 0 70px -18px ' + rgba(s.lift, light ? .35 : .55));                                     // the hero's own light, close in
+    e.style.setProperty('box-shadow', sh.join(','), 'important');
+    if (hero && !e.querySelector(':scope > i.pc-spec')) {   // the specular sweep along the top edge: bright in the middle, gone at the corners
+      if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
+      var n = document.createElement('i'); n.className = 'pc-spec'; n.setAttribute('aria-hidden', 'true');
+      n.style.cssText = 'position:absolute;left:12%;right:12%;top:0;height:2px;pointer-events:none;z-index:3;border-radius:2px;background:linear-gradient(90deg,' + rgba(s.spec, 0) + ',' + rgba(s.spec, OPT.spec * 1.4) + ' 50%,' + rgba(s.spec, 0) + ')';
+      e.appendChild(n); NODES.push(n); } }
+  // ---------- paint the roles ----------
+  function grad(a){ return 'linear-gradient(180deg,' + a[0] + ' 0%,' + (a.length > 2 ? a[1] + ' 48%,' + a[2] : a[1]) + ' 100%)'; }
+  function paint(){ if (!CUR || typeof document === 'undefined') return; var s = CUR, root = document.documentElement;
+    var vars = { ground: s.ground[1], lift: s.lift, 'hero-top': s.hero[0], 'hero-bottom': s.hero[1], rim: s.rim, ink: s.ink, surface: s.surface[0], accent: s.accent, text: s.text, soft: s.soft, shadow: s.shadow };
+    for (var k in vars) root.style.setProperty('--pc-' + k, vars[k]);
+    ROLES = [].slice.call(document.querySelectorAll('[data-pc]')).map(function(e){ return { e: e, r: e.getAttribute('data-pc'), paper: e.getAttribute('data-pc') === 'surface' && origLight(e) }; });
+    roles(true);
+    if (OPT.pool && HERO) { var host = HERO.offsetParent || document.body; POOL = document.createElement('i'); POOL.className = 'pc-pool'; POOL.setAttribute('aria-hidden', 'true');
+      POOL.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;border-radius:50%;z-index:0;opacity:0;background:radial-gradient(closest-side,' + rgba(s.lift, s.light ? .9 : .85) + ',' + rgba(s.lift, 0) + ')';
+      host.insertBefore(POOL, host.firstChild); NODES.push(POOL); }
+    if (typeof PX !== 'undefined' && PX.on && !PX.on().color) PX.on({ color: s.light ? s.accent : mix(s.accent, s.rim, .35) });
+    window.PC_SET = { id: s.id || null, hue: s.hue, from: s.from }; }
+  // the roles are painted at publish AND every frame (a scene that writes its own colours in seek(t) cannot undo the set)
+  function roles(first){ var s = CUR; if (!s) return; ROLES.forEach(function(o){ var e = o.e, r = o.r, svg = e instanceof SVGElement;
+      var set = function(p, v){ if (e.style.getPropertyValue(p) !== v || e.style.getPropertyPriority(p) !== 'important') e.style.setProperty(p, v, 'important'); };
+      if (r === 'ground') set('background', grad(s.ground));
+      else if (r === 'hero') { if (svg) set('fill', s.hero[1]); else set('background', grad(s.hero)); set('color', inkOn(s.hero[1], s)); if (first) { if (OPT.polish && !svg) polish(e, 'hero'); HERO = HERO || e; } }
+      else if (r === 'surface') { var bg = o.paper ? [s.paper, mix(s.paper, s.shadow, .07)] : s.surface; if (svg) set('fill', bg[0]); else set('background', grad(bg)); if (!o.paper) set('color', s.text); if (first && OPT.polish && !svg) polish(e, 'surface'); }
+      else if (r === 'accent') { if (svg) set('fill', s.accent); else set('background', 'linear-gradient(180deg,' + mix(s.accent, '#ffffff', .12) + ',' + s.accent + ')'); set('color', inkOn(s.accent, s)); }
+      else if (r === 'lift') set('background', 'radial-gradient(closest-side,' + rgba(s.lift, s.light ? .55 : .42) + ',' + rgba(s.lift, 0) + ')');
+      else if (r === 'ink' || r === 'text' || r === 'soft') { var c = r === 'soft' ? s.soft : r === 'text' ? s.text : null;
+        if (!c) { var host = e.closest('[data-pc=hero],[data-pc=surface],[data-pc=accent]'), hr = host && host.getAttribute('data-pc'); c = hr === 'hero' ? inkOn(s.hero[1], s) : hr === 'surface' ? (ROLES.some(function(q){ return q.e === host && q.paper; }) ? inkOn(s.paper, s) : s.text) : hr === 'accent' ? inkOn(s.accent, s) : s.ink; }
+        if (svg) set('fill', c); else set('color', c); }
+      else if (r === 'accent-text') { if (svg) set('fill', s.accent); else set('color', s.accent); } }); }
+  // the light pool follows the hero, after the whole frame is drawn
+  function frame(){ if (CUR) roles(false); if (!POOL || !HERO || !HERO.isConnected) return; var h = HERO.getBoundingClientRect(), H = POOL.parentNode.getBoundingClientRect();
+    var st = getComputedStyle(HERO), o = parseFloat(st.opacity); if (st.visibility === 'hidden' || st.display === 'none') o = 0; if (!isFinite(o)) o = 1;
+    for (var x = HERO.parentElement; x && x !== POOL.parentNode && x.nodeType === 1; x = x.parentElement) o *= parseFloat(getComputedStyle(x).opacity) || 0;
+    var w = h.width * 1.9, ht = h.height * .9, cx = h.left + h.width / 2 - H.left, by = h.bottom - H.top;
+    POOL.style.width = w.toFixed(1) + 'px'; POOL.style.height = ht.toFixed(1) + 'px';
+    POOL.style.transform = 'translate(' + (cx - w / 2).toFixed(1) + 'px,' + (by - ht * .55).toFixed(1) + 'px)'; POOL.style.opacity = (.75 * o).toFixed(3); }
+  function clear(){ NODES.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); NODES = []; POOL = null; HERO = null; ROLES = []; }
+  // ---------- public ----------
+  function use(id, o){ for (var k in (o || {})) OPT[k] = o[k]; var s = typeof id === 'string' ? SETS[id] : id;
+    if (!s) { WARN.push('PC: no colour set "' + id + '" (sets: ' + Object.keys(SETS).join(', ') + ', or PC.golden(hex))'); return null; }
+    CUR = Object.assign({ id: typeof id === 'string' ? id : (s.id || 'golden-' + s.hue) }, s); return CUR; }
+  // the web finish grade's mid lift (finish.js GRADES.web lift 2.1) lifts low-chroma darks into grey streaks, rings and smudges (found by the
+  // anchor-flip build, 17 Dec: the ground rings, the grey blocks over faint translucent fills the client called noisy and muddy). Scenes with
+  // this kit grade at lift .5 (no visible loss); finish.js itself stays as it is so reels already built and drafted keep their fingerprint.
+  var LIFT = .5;
+  function install(){ if (installed || typeof PK === 'undefined') return; installed = true; window.PC_ON = true;
+    if (typeof PF !== 'undefined' && PF.grades && PF.grades.web && PF.grades.web.lift > LIFT) PF.grades.web.lift = LIFT;
+    var r0 = PK.reset; PK.reset = function(){ clear(); CUR = null; OPT = { polish: true, pool: true, spec: .5 }; return r0.apply(this, arguments); };
+    var p0 = PK.publish; PK.publish = function(){ var r = p0.apply(this, arguments); try { clear(); paint(); if (!CUR) { var h = document.querySelector('[data-pc=hero]'); if (h) polish(h, 'hero'); } } catch (x) { WARN.push('PC paint failed: ' + x.message); } return r; };
+    // the look kit's ground and colour story take the set (call PC.use right after PK.reset, before PL.use / PL.ground / PL.grade)
+    if (typeof PL !== 'undefined') {
+      if (PL.use && !PL.use.__pc) { var u0 = PL.use; PL.use = function(ch, o){ if (CUR) { o = Object.assign({}, o || {}, { ground: CUR.ground[1], accent: CUR.accent, text: CUR.text }); } return u0.call(this, ch, o); }; PL.use.__pc = 1; }
+      if (PL.ground && !PL.ground.__pc) { var g0 = PL.ground; PL.ground = function(host, h, o){ if (CUR) o = Object.assign({}, o || {}, { lift: mix(CUR.ground[1], CUR.lift, .5), warm: CUR.lift }); return g0.call(this, host, h, o); }; PL.ground.__pc = 1; }
+      if (PL.grade && !PL.grade.__pc) { var d0 = PL.grade; PL.grade = function(parts, o){ if (CUR && parts) { var n = parts.length; parts = parts.map(function(x, i){ var y = x.slice(), k = n > 2 && i === n - 2 ? .22 : n === 2 && i === 1 ? .16 : 0;
+          y[1] = { ground: mix(CUR.ground[1], CUR.lift, k), glow: CUR.lift }; return y; }); } return d0.call(this, parts, o); }; PL.grade.__pc = 1; } }
+    var safe = function(){ try { frame(); } catch (x) { if (WARN.indexOf('PC frame: ' + x.message) < 0) WARN.push('PC frame: ' + x.message); } };
+    var wrap = function(){ var b = window.seek; if (!b || b.__pc) return; var w = function(){ var r = b.apply(this, arguments); safe(); return r; }; w.__pc = 1; for (var k in b) w[k] = b[k];
+      var r1 = window.render; window.seek = w; if (r1 === b) window.render = w; };
+    var a0 = PK.apply; PK.apply = function(){ var r = a0.apply(this, arguments); wrap(); safe(); return r; };
+    var merge = function(){ var d = Object.getOwnPropertyDescriptor(window, 'PK_PROBLEMS'), gp = d && d.get; if (gp && gp.__pc) return;
+      var g = function(){ return (gp ? gp.call(window) : PK.problems()).concat(WARN); }; g.__pc = 1;
+      try { Object.defineProperty(window, 'PK_PROBLEMS', { configurable: true, enumerable: true, get: g, set: function(v){ Object.defineProperty(window, 'PK_PROBLEMS', { value: v, writable: true, configurable: true, enumerable: true }); } }); } catch (_) {} };
+    var p1 = PK.publish; PK.publish = function(){ var r = p1.apply(this, arguments); merge(); return r; }; }
+  return { install: install, use: use, golden: golden, polish: polish, sets: SETS, set: function(){ return CUR; }, problems: function(){ return WARN.slice(); }, _hsb: toHsb };
+})();
+/*colour:end*/
+if (typeof PC !== 'undefined') PC.install();
 if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { accent, ground }) first, then PL.ground / PL.card / PL.type / PL.captions(words, { keys: { word: cueTime } }) and the motion helpers in anchors() after PK.reset (design/gold.md "Look kit")
 
 // CHANGE: the finish layer's hero (rim) and dissolve list (soften) if the hero or the stage moved; grade: {...} overrides one number of the channel grade.
-(function(){ var O = {"rim":"#win","soften":"#none-here"}, base = null;
+(function(){ var O = {"rim":"#win","soften":"#none-here","grade":{"lift":0.5}}, base = null;
   function on(){ base = base || window.seek || window.render; if (!base) return; PF.reset(); var keep = window.seek, r0 = window.render; window.seek = base;
     PF.finish('web', Object.assign({}, O, { dur: O.dur || window.DUR || window.DURATION || 15 })); var w = function(t){ var r = base(t); PF.apply(t); return r; };
     window.seek = w; if (r0 === base || r0 === keep) window.render = w; w(0); }
@@ -2500,7 +2824,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    KM.reset(DUR); PK.reset(DUR); PB.install(); PL.install(); tiles();
+    KM.reset(DUR); PK.reset(DUR); if (typeof PC !== 'undefined') PC.use(new URLSearchParams(location.search).get('pc') || document.body.dataset.pc || 'r41-teal-gold'); PB.install(); PL.install(); tiles();
     var LK0 = document.body.dataset.look || 'A'; T = PL.use('web', { ground: LK0 === 'B' ? '#111320' : LK0 === 'C' ? '#0d2723' : '#140e14', accent: MINT, text: INK });
     S = [S[0] || .2, S[1] || 4.6, S[2] || 8.85, S[3] || 14.6, S[4] || 19.75];
     // ---- beats (storyboard v2; each on a voice word) ----
@@ -2542,6 +2866,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     window.CALM = { dur: DUR, beats: [[0, A.hookOut, 'the menu opens to the right and the window edge cuts it, twice'], [A.hookOut, A.flip0, 'CSS ties the menu to its button; the fallback token rides in'], [A.flip0, DUR, 'the menu flips to the room side; every browser has it']],
       steps: [[0, A.re - .15], [A.re - .15, A.hookOut], [A.hookOut, A.lift - .05], [A.lift - .05, A.br - .1], [A.br - .1, A.end0], [A.end0, DUR, 'loop']],
       moves: [[A.cut - .3, A.cut + .1, 'the menu unfolds into the edge'], [A.re - .1, A.cut2 + .1, 'the menu reopens and is cut again'], [A.code, A.code + .5, 'the code card rises out of the window'], [A.lift, A.flip1, 'the token rides in and the menu flips'], [A.br, A.br + 1.2, 'the browser checks arc in']] };
+    ['st:ground','win:hero','code:surface','toast:surface','dots:accent','nm:ink','wtt:ink','glow:lift','pool:lift'].forEach(function(x){ var p = x.split(':'), e = document.getElementById(p[0]); if (e) e.setAttribute('data-pc', p[1]); }); if (typeof PX !== 'undefined' && PX.hero) PX.hero(document.getElementById('win'));
+    // the menu is the one light object: a pale tint of the hero's own hue (BULK: near-white cores over 150 px read as a blob, S >= .2 keeps it a colour;
+    // FOCUS: a tint of the accent would add a 4th hue to the hero zone), quiet edge polish
+    if (typeof PC !== 'undefined' && PC.set && PC.set()){ var cs = PC.set(), hx = cs.hero[0], rr = parseInt(hx.substr(1, 2), 16) / 255, gg = parseInt(hx.substr(3, 2), 16) / 255, bb = parseInt(hx.substr(5, 2), 16) / 255,
+        mx0 = Math.max(rr, gg, bb), mn0 = Math.min(rr, gg, bb), d0 = mx0 - mn0, hh = d0 === 0 ? 0 : mx0 === rr ? ((gg - bb) / d0 + 6) % 6 : mx0 === gg ? (bb - rr) / d0 + 2 : (rr - gg) / d0 + 4,
+        hsvC = function(S, V){ var c = V * S, x = c * (1 - Math.abs(hh % 2 - 1)), m = V - c, q = [[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(hh) % 6]; return 'rgb(' + q.map(function(v){ return Math.round((v + m) * 255); }).join(',') + ')'; };
+      A.mrow = [1,3,5].map(function(i){ return parseInt(hx.substr(i, 2), 16); }).join(',');   // the saved row lights in the hero's hue (gold over the pale tint went olive)
+      var mn = document.getElementById('menu'); mn.style.background = 'linear-gradient(180deg,' + hsvC(.27, .92) + ',' + hsvC(.31, .86) + ')'; if (PC.polish) PC.polish(mn, 'surface'); }
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;
   }
@@ -2573,18 +2905,18 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     mn.style.left = (left ? MXL - MW : MX + 9 * pop(t, A.bump)) + dx.toFixed(1) * 1 + 'px'; mn.style.top = (MY + dy) + 'px';
     mn.style.transformOrigin = left ? '100% 0' : '0 0';
     var rk = [0, 1, 2].map(function(i){ return rowK(t, i); }), anyOpen = Math.max(rk[0], rk[1], rk[2]);
-    var mh = 16 + 52 * (rk[0] + rk[1] + rk[2]);
-    mn.style.height = mh.toFixed(1) + 'px'; mn.style.visibility = anyOpen > .02 ? 'visible' : 'hidden';
+    var mh = 16 * Math.min(1, anyOpen * 4) + 52 * (rk[0] + rk[1] + rk[2]);   // no empty bar left when the rows fold
+    mn.style.height = mh.toFixed(1) + 'px'; mn.style.visibility = anyOpen > .06 ? 'visible' : 'hidden';
     mn.style.transform = 'perspective(800px) rotateY(' + ang.toFixed(2) + 'deg) scale(' + mix(.6, 1, out(anyOpen)).toFixed(3) + ')';
     mn.style.boxShadow = t > A.flip1 - .1 && t < A.loop ? 'inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(' + FX + ',' + (.7 + .2 * Math.sin(t * 3)).toFixed(3) + '),0 0 26px rgba(' + FX + ',.35),0 22px 40px rgba(0,0,0,.5)' : '';
     [0, 1, 2].forEach(function(i){ var r = $('r' + i); r.style.opacity = appear(rk[i]).toFixed(3); r.style.transform = 'scaleX(' + Math.max(.001, out(rk[i])).toFixed(3) + ') translateY(' + (Math.sin(t * 2 + i) * .8).toFixed(2) + 'px)';
       r.style.transformOrigin = left ? '100% 50%' : '0 50%'; });
-    var sv = P(t, A.save, A.save + .25) * (1 - P(t, A.loop - .3, A.loop)); $('r1').style.background = 'rgba(244,210,122,' + (.22 * sv).toFixed(3) + ')';
+    var sv = P(t, A.save, A.save + .25) * (1 - P(t, A.loop - .3, A.loop)); $('r1').style.background = 'rgba(' + (A.mrow || '242,170,48') + ',' + (.3 * sv).toFixed(3) + ')';
     // 3. the cut: coral edge light where the menu crosses x 390, and the dashed ghost of the missing half (from "half" until the flip)
     var cutOn = !left && anyOpen > .6 && (t < A.flip0 + .1 || t >= A.re2) ? 1 : 0, flare = 1 + 1.2 * (pop(t, A.cut) + pop(t, A.cut2) + pop(t, A.bump));
     var cu = $('cutl'); cu.style.opacity = (cutOn * Math.min(1, .7 * flare) * (t >= A.re2 ? 1 : 1 - P(t, A.flip0, A.flip0 + .15))).toFixed(3); cu.style.visibility = cutOn ? 'visible' : 'hidden';
     cu.style.top = (MY + dy).toFixed(1) + 'px'; cu.style.height = mh.toFixed(1) + 'px'; cu.style.left = (EDGE - 4 + dx).toFixed(1) + 'px';
-    var gk = P(t, A.ghost, A.ghost + .35) * (t < A.fold1 ? 1 : t < A.cut2 ? 0 : 1) * (1 - P(t, A.flip0 + .15, A.flip0 + .5)), gh = $('ghost');
+    var gk = P(t, A.ghost, A.ghost + .35) * (t < A.fold1 ? 1 : t < A.cut2 ? 0 : 1) * (1 - P(t, A.flip0 + .15, A.flip0 + .5)) * (1 - P(t, A.grid + .3, A.grid + .6)), gh = $('ghost');   // the grid's lit cell takes over the ghost: one outline at a time
     gh.style.visibility = gk > 0 && !(t > A.fold1 && t < A.cut2) ? 'visible' : 'hidden'; gh.style.opacity = gk.toFixed(3);
     gh.style.left = (EDGE + dx).toFixed(1) + 'px'; gh.style.top = (MY + dy).toFixed(1) + 'px'; gh.style.height = (16 + 52 * 3).toFixed(1) + 'px'; gh.style.transform = 'scaleX(' + Math.max(.001, out(P(t, A.ghost, A.ghost + .35))).toFixed(3) + ')'; gh.style.transformOrigin = '0 50%';
     // 4. readouts: "always right", the coral room ruler (88 px), later the mint room ruler (220 px)
@@ -2607,14 +2939,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var ck = P(t, A.code, A.code + .5), co = io(P(t, A.save - .2, A.save + .3)), cd = $('code');
     cd.style.visibility = ck > 0 && co < 1 ? 'visible' : 'hidden'; var nl = 1; A.ty.forEach(function(v, i){ if (i > 0) nl += out(P(t, v - .12, v + .1)); }); cd.style.height = (16 + 24 * nl).toFixed(1) + 'px';   // grows with each typed line, never an empty slab
     var act = P(t, A.grid, A.grid + .3) * (1 - P(t, A.grid + 1.1, A.grid + 1.5)) + P(t, A.lift, A.lift + .2) * (1 - P(t, A.flip1, A.flip1 + .4));
-    cd.style.transform = 'translateY(' + (mix(-60, 0, out(ck)) + 40 * co + 6 * act).toFixed(1) + 'px) perspective(900px) rotateX(' + (5 + 2 * Math.sin(t * 1.1)).toFixed(2) + 'deg) rotateY(' + (2.5 * Math.sin(t * .7)).toFixed(2) + 'deg) scaleY(' + Math.max(.02, Math.min(1.02, back(ck))).toFixed(3) + ') scale(' + (1 - .03 * act).toFixed(3) + ')'; cd.style.opacity = (1 - co).toFixed(3);
+    cd.style.transform = 'translateY(' + (mix(-60, 0, out(ck)) + 40 * co - 8 * act).toFixed(1) + 'px) perspective(900px) rotateX(' + (5 + 2 * Math.sin(t * 1.1)).toFixed(2) + 'deg) rotateY(' + (2.5 * Math.sin(t * .7)).toFixed(2) + 'deg) scaleY(' + Math.max(.02, Math.min(1.02, back(ck))).toFixed(3) + ') scale(' + (1 - .03 * act).toFixed(3) + ')'; cd.style.opacity = (1 - co).toFixed(3);
     cd.style.filter = act > .01 ? 'brightness(' + (1 - .28 * act).toFixed(3) + ')' : '';
     var li = -1; A.ty.forEach(function(v, i){ if (t >= v) li = i; }); var hl = $('hl'), hk2 = li < 0 ? 0 : P(t, A.ty[li], A.ty[li] + .25);
     hl.style.visibility = li >= 0 ? 'visible' : 'hidden'; hl.style.top = (8 + 24 * li).toFixed(1) + 'px'; hl.style.background = 'rgba(' + FX + ',' + (.08 + .1 * (1 - hk2)).toFixed(3) + ')';
     // the --dots name tags: one leaves line 1 and clips onto the dots, one leaves line 3 and clips onto the menu
-    var cdy = mix(-60, 0, out(ck)) + 40 * co + 6 * act, left2 = t >= A.flipM;
-    [[ 'tag1', A.tag1, { x: 30 + 20 + 21 * 12 + 36, y: 548 + 8 + 12 + cdy }, function(){ return { x: 276 + dx, y: 262 + dy }; }],
-     [ 'tag2', A.tag2, { x: 30 + 20 + 19 * 12 + 36, y: 548 + 56 + 12 + cdy }, function(){ return { x: (left2 ? MXL - 44 : MX + 44) + dx, y: MY - 14 + dy }; }]].forEach(function(g){
+    var cdy = mix(-60, 0, out(ck)) + 40 * co - 8 * act, left2 = t >= A.flipM;
+    [[ 'tag1', A.tag1, { x: 30 + 20 + 21 * 12 + 36, y: 542 + 8 + 12 + cdy }, function(){ return { x: 276 + dx, y: 262 + dy }; }],
+     [ 'tag2', A.tag2, { x: 30 + 20 + 19 * 12 + 36, y: 542 + 56 + 12 + cdy }, function(){ return { x: (left2 ? MXL - 44 : MX + 44) + dx, y: MY - 14 + dy }; }]].forEach(function(g){
       var el = $(g[0]), k = P(t, g[1], g[1] + .42), ko = P(t, A.loop - .3, A.loop), d = g[3](), e2 = io(k), arcY = -70 * Math.sin(Math.PI * k);
       var x = mix(g[2].x, d.x, e2), y = mix(g[2].y, d.y, e2) + arcY; A[g[0] + 'P'] = { x: x, y: y };
       el.style.visibility = k > 0 && ko < 1 ? 'visible' : 'hidden'; el.style.opacity = (appear(k) * (1 - ko)).toFixed(3);
@@ -2637,7 +2969,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       el.style.clipPath = 'inset(0 ' + (100 - 100 * out(k)).toFixed(1) + '% 0 0)'; });
     $('c5v').style.opacity = t >= A.lift && t < A.land + .3 ? .25 : 1;
     // 7. the flip-inline token lifts out of line 6 and rides a dashed arc into the menu's corner, landing as the flip starts
-    var tk = $('tok'), kt = P(t, A.lift, A.land), src = { x: 140, y: 548 + 8 + 5 * 24 + 12 }, dst = { x: MX + 10, y: MY + 4 };
+    var tk = $('tok'), kt = P(t, A.lift, A.land), src = { x: 140, y: 542 + 8 + 5 * 24 + 12 }, dst = { x: MX + 10, y: MY + 4 };
     var ax = 470, ay = 420; A.arcP = [src.x, src.y, ax, ay, dst.x, dst.y]; var e = io(kt); A.tokE = e;
     var bx = (1 - e) * (1 - e) * src.x + 2 * (1 - e) * e * ax + e * e * dst.x, by = (1 - e) * (1 - e) * src.y + 2 * (1 - e) * e * ay + e * e * dst.y;
     tk.style.visibility = kt > 0 && kt < 1 ? 'visible' : 'hidden'; tk.style.transform = 'translate(' + (bx - 70).toFixed(1) + 'px,' + (by - 20).toFixed(1) + 'px) scale(' + mix(1, .7, e).toFixed(3) + ')';
@@ -2676,8 +3008,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
       x.save(); x.setLineDash([6, 7]); x.lineWidth = 2; x.strokeStyle = 'rgba(236,237,233,' + (.38 * ga * out(gk)).toFixed(3) + ')'; var ext = out(gk);
       [[L0, T0 - 40, L0, T0 - 40 + 260 * ext], [L1, T0 - 40, L1, T0 - 40 + 260 * ext], [44 + dx, T0, 44 + dx + 440 * ext, T0], [44 + dx, T1, 44 + dx + 440 * ext, T1]].forEach(function(l){ x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke(); });
       var fk = io(P(t, A.flip0, A.flip1)), cx0 = mix(L1, 70 + dx, fk), cw = 180, cy0 = T1, ch = 178, col = t >= A.flipM ? FX : BAD, ck2 = P(t, A.grid + .3, A.grid + .6);
-      x.setLineDash([]); x.fillStyle = 'rgba(' + col + ',' + (.16 * ga * ck2).toFixed(3) + ')'; x.fillRect(cx0, cy0, cw, ch);
-      x.setLineDash([8, 6]); x.lineDashOffset = -t * 20; x.lineWidth = 3; x.strokeStyle = 'rgba(' + col + ',' + (.9 * ga * ck2).toFixed(3) + ')'; x.strokeRect(cx0, cy0, cw, ch);
+      x.setLineDash([]); x.fillStyle = 'rgba(' + col + ',' + (.07 * ga * ck2).toFixed(3) + ')'; x.fillRect(cx0, cy0, cw, ch);
+      var sk = 1 - P(t, A.flip1 - .15, A.flip1 + .2);   // once the menu lands in the mirrored cell its own ring is the one outline: the dashed cell stroke steps aside, the tint stays
+      x.setLineDash([8, 6]); x.lineDashOffset = -t * 20; x.lineWidth = 3; x.strokeStyle = 'rgba(' + col + ',' + (.9 * ga * ck2 * sk).toFixed(3) + ')'; if (sk > .01) x.strokeRect(cx0, cy0, cw, ch);
       x.setLineDash([]); x.font = "500 18px 'DM Mono', monospace"; x.fillStyle = 'rgba(' + col + ',' + (.95 * ga * ck2).toFixed(3) + ')'; x.textAlign = 'center';
       if (t < A.flip0) x.fillText('bottom right', 436 + dx, T1 - 11); x.restore(); }
     // the dashed arc draws first, then flip-inline rides it

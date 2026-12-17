@@ -1,0 +1,30 @@
+{
+ "reel": "showreel-80-anchor-flip",
+ "ch": "web",
+ "pick": "A",
+ "moments": [
+  "0-8 s: the menu sliced by the edge",
+  "11-16 s: the code ties it to its button",
+  "17-22 s: flipped to the side with room, then the loop"
+ ],
+ "options": [
+  {
+   "id": "A",
+   "line": "Teal and gold (studio pick, from Ref 41's colour rule): teal glass window, gold dots, sand menu; orange only for the fault, mint for the fix",
+   "img": "board3-r41-teal-gold.jpg",
+   "video": "sample3-r41-teal-gold.mp4"
+  },
+  {
+   "id": "B",
+   "line": "Onyx and amber (from the top market piece M1): dark metal window, one warm amber glow; richest, but the warm pool leans brown",
+   "img": "board3-m1-onyx-amber.jpg",
+   "video": "sample3-m1-onyx-amber.mp4"
+  },
+  {
+   "id": "C",
+   "line": "Graphite and cobalt (from Ref 40): cobalt window, lime only for the action; the boldest and loudest",
+   "img": "board3-r40-graphite-cobalt.jpg",
+   "video": "sample3-r40-graphite-cobalt.mp4"
+  }
+ ]
+}
