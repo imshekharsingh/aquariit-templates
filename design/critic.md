@@ -14,6 +14,17 @@ Client: "I hope we are not grading our reels compared to a particular ref but th
 - CLARITY /10: one focus per frame, the key word or line big and readable at phone size, TEXT CLEAR and TEXT FIT, nothing touching (question 47).
 Write ONE line per round: `GRADE: STORY n, LOOK n, MOTION n, SOUND n, CLARITY n = N/50 (vs its card; weakest: <layer, time, what, fix>)`, each number with the frame times it rests on. Under 7 on any layer = CRITIC: NOT READY. The grade goes to design/grade-ledger.md and to the app (scripts/draft-grade.mjs --score N/50). Rows before 13 Dec evening are /30 (COMPOSITION + MOTION + CLARITY) and stay as they are. The PREMIUM line (animation, cleanliness, premium) stays for the review lint; it reads off the same evidence.
 
+## Market cap (client, 17 Dec 2026; ground rules 11): every layer, every draft and final
+Client: "It should look out of its boundary to make sure that the grading is done from the real world experience, not what we have as certain set of rules."
+1. Before scoring, put the reel's frames next to TWO outside top pieces for each layer (design/kit-upgrades.md section 1 and the library it grows; never our
+   own gold or the client's refs alone): LOOK and CLARITY at the same kind of moment (a hero on screen), MOTION over the same kind of move (an arrival,
+   a change of state), SOUND against a reel with audio when one is in the library. Save the strip as review/<ch>/<name>.market-<round>.jpg.
+2. For each layer write a MARKET CAP: 10 = would sit in a top motion feed unchanged; 8 = one named thing visibly below (say it, with the time);
+   6 = clearly amateur next to them; 4 = not comparable. The layer score is the LOWER of the card score and the cap.
+3. Each cap under 9 names the gap and the kit piece that closes it (design/kit-upgrades.md section 3, or a new line there): the grade feeds the kit.
+4. Write: `MARKET: LOOK cap n (vs M1, M4: <what>), MOTION cap n (...), ...` beside the GRADE line. A grade without its market strip counts for nothing.
+Note: this replaces the 13 Dec sentence "a reference reel ... is NEVER the yardstick of a score" for the cap only; the card score is still read vs its card.
+
 ## Client first (owner chat, 11 Dec 2026; design/client-gate.md)
 Before any other question, open the reel's review file and read its **CLIENT** section: every reaction the client gave on a DRAFT video in the app (`DRAFT <name> #<n>: Good` or `Not yet: <note>`), verbatim, with draft number and date, and the LOCKED lines `CLIENT D<n>: ...` that came from them.
 1. **Score every client note first**, PASS or FAIL with the frame time and the number you measured, on the current draft (or on the final when confirming it). Write ONE line: `CLIENT NOTES: n of n hold (draft #<n>)` (`0 of 0 hold` when the client has given no note). The render gate (scripts/review-gate.mjs) refuses a covered reel without it, and refuses it when n is not n of n.

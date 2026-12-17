@@ -4141,3 +4141,8 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~10:00 IST: Turns Out lift-buttons draft (look C Daylight)
 - Re-applied the lift build on a fresh branch from main (claude/c3-lift-build conflicted with main in captions.json; PR 3799 left unmerged). Client waived OQA LOOK on the decision card (17 Dec 09:46 IST); WAIVED line in the review file. PREFLIGHT-ALL: PASS f6385deb. Next: draft run, independent critic (40+ before the client sees it).
+
+## 17 Dec 2026 ~10:45 IST: kit upgrades from the market (client: study must show up in the reels), K1 scene light
+- Market study (Dribbble motion pieces M1-M4 frame by frame, YouTube Shorts shelf, our measured refs, a hierarchy guide; IG/YT video does not play here) -> gaps G1-G9 and ranked kit list K1-K10 + tools T1-T7 in design/kit-upgrades.md.
+- K1 scene light shipped: scripts/kit/light.js (PX), kit-inline block light, starter head (PX.install, ON by default for web, Tech, Turns Out), test scripts/qa/light-kit-test.mjs in npm run check, before/after on 80-anchor-flip in /mnt/project-files/kit-upgrades/. 80-anchor-flip and c3-lift-buttons (in flight) are NOT retrofitted (listed under "before").
+- Enforcement: design/kit-upgrades.json + check.mjs 5c (a new scene with the kit head must carry every required piece). Ground rules 9 (improvements not optional, owners accountable) and 11 (grades look outside), critic.md "Market cap", storyboard-first rule 9 (Kit pieces line), runbook-daily "Kit upgrade of the day", CLAUDE.md line, open-items 64.

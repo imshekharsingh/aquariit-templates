@@ -53,3 +53,7 @@ Client 16 Dec 11:58 IST: "you always do it, make sure it doesn't happen". These 
    in plain words: "You pulled. The sign said push." / "Why does your search key still say return?" (skip 32-40 %, 1,100-1,300 reach). No code
    word, property name or design term before 3 s (hyphens: auto, Reduce Motion, all caps: skip 56-63 %, ~130-425 reach); the term arrives after
    the turn. Board line `Hook:` with the exact words; the critic checks: second person, a physical action, the wrong result, zero jargon.
+9. KIT PIECES (client, 17 Dec 2026; ground rules 9, design/kit-upgrades.md). The board names every required kit piece (design/kit-upgrades.json) and
+   what it does in THIS story, line `Kit pieces:` (e.g. "K1 scene light: the menu is the light, the code card and chips catch it; waves on the cut and
+   the flip"). The critic fails a board without it. The scene starts from the starter head, so every required piece is ON; npm run check fails a new
+   scene that lacks one. A piece that looks wrong is fixed in the kit (ground rules 8), never switched off.

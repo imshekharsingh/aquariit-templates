@@ -1,0 +1,75 @@
+# Kit upgrades: the ranked list (client, 17 Dec 2026)
+
+Client, 17 Dec 09:50-10:19 IST: "2 and 3 are our most important points, and it should actually show up in the reels we are making. It's not like we
+study, we keep it aside, and reel is still getting built from what's already there. That's not gonna work." Improvements are not to be compromised;
+every agent and workflow owner is accountable. Grading must look outside our own rules (design/critic.md "Market cap"). Skills and tools that help are
+part of the same study (section 4).
+
+This file is the ONE list. A study that does not become a kit piece in this list, and a kit piece that is not ON by default in the next nightly builds,
+counts as not done (ground rules 9). Required pieces are enforced by `npm run check` through design/kit-upgrades.json.
+
+## 1. What the market study looked at (17 Dec 2026)
+Sources, studied frame by frame where the video played (patterns only, never a copy; design/safety.md):
+- M1 "Secure Chip" feature animation (Vivid Motion, Dribbble, 30k views): a lit chip in a dark circuit world.
+- M2 "3D Animation Loop" (Vivid Motion, 44k): warm cream ground, orange coins tumbling on three pillars.
+- M3 "Glow Button Hover" (Aaron Iker, 287k): a dark button whose border light follows the pointer.
+- M4 "Bento Grid, Smooth Motion" (Dymas Alfin, 2k): an AI-product grid, one hot tile among glass tiles.
+- M5 the YouTube Shorts "UI motion design" shelf, Dec 2026 (thumbnails only: playback is blocked in our cloud browser), e.g. a glassy phone with
+  floating app chips (91k views).
+- M6 our measured references: Ref 42 (client 9/10, design/ref-42-study), Ref 43, Ref 27, Ref 29, Ref 30 (design/references.md).
+- M7 published guides: visual hierarchy in motion (artofstyleframe.com): secondary elements -20-30 % contrast, about -15 % saturation, 4-8 px defocus.
+Limits, said plainly: Instagram and YouTube video does not play in this container or the cloud browser (proxy and "Video unavailable"), so motion was
+read from Dribbble's own players and our lab-measured references. Closing it: section 4, T6.
+
+## 2. What the best pieces do that our reels do not (the gaps)
+| # | Technique seen | Where | Our reels until today |
+|---|---|---|---|
+| G1 | The hero is the LIGHT of its world: its colour lands on the ground and on the facing edge of every neighbour; when it acts, light runs outward and the world lights up in turn | M1 traces, M4 tiles, M3 | each object lit on its own (PF rim from a fixed key, PS act light per object): side elements look pasted on a ground |
+| G2 | Side elements form ONE system with the hero: linked by thin lines, the same family repeated in a phased rhythm, each with a job | M4, M2, M1 | PB.world drifts generic tiles; the client: "non-hero elements doing the same job" (open-items 63) |
+| G3 | ONE hot colour (the hero, a gradient with bloom); everything else neutral glass with a 1 px top hairline and a clear value range | M4, M1 | several saturated accents compete; "dial down colour" read as desaturate-all (79) |
+| G4 | Form light: a gradient across every form (light side to shadow side), a bright bevel edge, contact shadows | M2, M1 | flat card bodies with one hairline |
+| G5 | Depth by atmosphere: far things lose contrast and saturation and soften; the ground falls off into a vignette | M1, M7 | world tiles only dimmed |
+| G6 | The light FOLLOWS the cause: an edge brightens where the pointer or token is | M3 | rims fixed to the key side |
+| G7 | Code and settings ACT on the object (the token leaves the line and does the thing) | Ref 30, Ref 42 | "the code is a flat thing lying there" (client 17 Dec) |
+| G8 | Section changes by light (a sweep or reveal across the hero), not by a slide | M4, Ref 42 | dissolves and slides |
+| G9 | Layout differs reel to reel (hero zone, grid, framing), the grammar stays | M4 vs M2 vs M1 | the same frame plan in most reels ("each reel looks almost the same") |
+
+## 3. The ranked kit pieces (the 09:41 audit builds the next one each day)
+Ranked by how much of the client's 17 Dec list each one fixes on screen ("colour combination, edge polishing, glow on the edges, defining the world,
+moving the world, non-hero elements"), then by cost. Each lands ON by default (starter head + kit-upgrades.json), with a test and a before/after clip.
+| Rank | Piece | Fixes | Status |
+|---|---|---|---|
+| K1 | **Scene light** (scripts/kit/light.js, PX): catch light on every side object's edge facing the hero, falling off with distance; a wave of light on every landing and key word that lights the cast in order of distance; follows a finger or token with PX.follow | G1, G6 (part), edge polish, glow, world, non-hero | **SHIPPED 17 Dec**: ON in every new scene (all 3 channels), test scripts/qa/light-kit-test.mjs, before/after on 80-anchor-flip: /mnt/project-files/kit-upgrades/K1-scene-light-before-after.mp4 |
+| K2 | **Code acts** (PB.codeAct): each code line's token leaves the line, flies to the object it names and draws its effect; the line lights while it acts, dims after | G7, open-items 63 | next (18 Dec audit) |
+| K3 | **Cast roles** (PC.cast): side objects as a system around the hero (hairline links from the hero, a role preset each: receiver, second victim, result, context, counter), phased rhythm for repeats; the storyboard `Roles:` line maps to presets; a role ledger fails a repeat of the channel's last 3 reels | G2, open-items 63 | 19 Dec |
+| K4 | **Form light**: body gradient across each form from the key side, bevel highlight, contact shadow; the hero gets a bloom (the one hot object) | G4, G3 | 20 Dec |
+| K5 | **Atmosphere**: three depth planes, far plane -25 % contrast, -15-30 % saturation, 4-8 px soften; ground vignette; parallax tied to camera moves | G5, moving world | 21 Dec |
+| K6 | **World reacts**: world paths (traces, grid lines) carry the hero's light outward on landings | G1, moving world | 22 Dec |
+| K7 | **Colour budget audit**: one hot hue + problem accent + fix accent, cast neutral; measured in the PK audit; palette family rotates from approved looks | G3 | 23 Dec |
+| K8 | **Light reveals**: a section change by a light sweep across the hero | G8 | 24 Dec |
+| K9 | **Auto follow light**: PX.follow wired to taps and PB travel tokens with no scene code | G6 | 26 Dec |
+| K10 | **Layout rotation**: 6 frame plans (hero zone, grid) rotated per channel like design/kit-styles.json, checked against the last 3 reels | G9 | 27 Dec |
+After K10 the audit re-studies the market (section 1 sources + new ones) and re-ranks; the list never runs dry.
+
+## 4. Tools and skills (ranked with the pieces; client 17 Dec: "explore certain skills ... make it part of the studio design")
+| Rank | Tool | What it adds | Cost / who acts |
+|---|---|---|---|
+| T1 | HyperFrames (in use since 16 Dec; design/hyperframes.md) | motion tests and samples before a build | in use |
+| T2 | Anthropic "Design" plugin (design-critique skill) | a second, independent design critique next to our critic on every look board | free; the client installs it from the plugin directory |
+| T3 | Codesign (IMG.LY plugin: animate, judge, video export, local) | an outside design engine and a "judge" to cross-check our grade | free, community plugin; one test sample first |
+| T4 | posts.design (plugin) | breakdowns of launch videos from 1,000+ brands: a ready real-world benchmark library for the market cap | account needed; free 100 credits, breakdowns need a paid plan: a money ask |
+| T5 | frontend-design and canvas-design skills (already here) | look sheets and style frames with a stated design direction | in use from today in the art-director stage |
+| T6 | Video access for the study | YouTube / Instagram do not play here | the client either adds 1-2 top reels a week to app References (works today) or allows the video hosts in the environment |
+| T7 | Connector search | finding MCP connectors (Figma, Lottie, stock sound) | the client turns on "connector suggestions" in Claude settings; until then we cannot search the registry |
+
+## 5. Who answers for what (ground rules 9)
+| Owner | Must do, every time | Checked by | If missed |
+|---|---|---|---|
+| Nightly builds (web 20:10, Tech 20:40, Turns Out 21:10) | start from the starter head (every required piece ON), write `Kit pieces:` on the storyboard with each piece and what it does in THIS reel | npm run check (missing piece = fail); critic reads the line | the board fails; the miss goes in the handoff log under the build's name |
+| Daily audit 09:41 | ships ONE piece from section 3 (code, test, starter line, kit-upgrades.json, a before/after clip in /mnt/project-files/kit-upgrades/), adds 2 market pieces to the library | the owner chat reads the clip before telling the client | a day without a shipped piece is reported to the client as a miss, with the reason |
+| Critic | grades every layer against the card AND two market pieces (design/critic.md "Market cap"); names the kit piece a gap needs | the owner chat checks the strip exists | a grade without its market strip counts for nothing |
+| Owner chat | tells the client each day which piece shipped and shows the clip | the client | the client is never the one who finds a missing upgrade |
+A kit piece that misbehaves in a reel is fixed in the kit and put back (ground rules 8), never switched off to pass.
+
+## 6. Log
+- 17 Dec 2026: study (section 1-2), list (section 3), tools (section 4); K1 scene light shipped and required for new scenes; ground rules 9 and 11, critic "Market cap".
