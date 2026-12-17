@@ -72,6 +72,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0a0810}
 #base{left:0;top:184px;width:540px;text-align:center}
 #base div{display:inline-block}
 #fx{position:absolute;left:0;top:0;width:540px;height:960px;pointer-events:none;z-index:28}
+/* 17 Dec (client: "not much happening", "code is a flat thing lying there", "side elements do the same job"): actors with jobs */
+#feed{left:0;top:0;width:540px;height:960px;pointer-events:none}
+.fd{position:absolute;width:380px;height:250px;border-radius:30px;filter:blur(3px);opacity:.5;background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.fd i{position:absolute;left:18px;top:56px;right:18px;bottom:22px;border-radius:18px;background:linear-gradient(180deg,#3a2a62,#a8507c 60%,#e8a676)}
+.fd b{position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:13px;background:#a993e0}
+.tag{z-index:24;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(180deg,#1a4a40,#103229);color:#7ff0cf;font-family:'DM Mono',monospace;font-size:18px;line-height:30px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(180,255,230,.35),0 8px 16px rgba(0,0,0,.45)}
+.ic{z-index:23;width:34px;height:34px;border-radius:11px;box-shadow:inset 0 2px 0 rgba(255,255,255,.42),0 6px 12px rgba(0,0,0,.35)}
+.ic svg{position:absolute;left:8px;top:8px;width:18px;height:18px}
+#hl{left:8px;width:464px;height:24px;border-radius:8px}
+#toast{z-index:21;left:120px;top:640px;height:48px;padding:0 18px 0 54px;border-radius:24px;background:linear-gradient(180deg,#3b3f7a,#2a2d5e);color:#ecede9;font-weight:800;font-size:22px;line-height:48px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 28px rgba(0,0,0,.45)}
+#toast b{position:absolute;left:8px;top:7px;width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,#f4d27a,#d29c48);box-shadow:inset 0 2px 0 rgba(255,255,255,.42)}
+#toast b svg{position:absolute;left:8px;top:8px;width:18px;height:18px}
 /* LOOK B: Ref 42 indigo night (design/ref-42-study/moments.md: ground #111320 -> #0c0c14, lift warmed to #683e48, glossy navy window, one orange at a time) */
 body[data-look=B] #st{background:linear-gradient(180deg,#111320 0%,#16172c 50%,#0c0c14 100%)}
 body[data-look=B] #win{background:linear-gradient(180deg,#2a2f62,#1e2148);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(170,180,255,.14),0 34px 64px rgba(0,0,0,.6)}
@@ -87,10 +99,11 @@ body[data-look=C] #lbl,body[data-look=C] .good,body[data-look=C] #tok,body[data-
 body[data-look=C] .good,body[data-look=C] #tok{background:linear-gradient(180deg,#3b3216,#2a230e)} body[data-look=C] #lbl{text-shadow:0 0 24px rgba(242,180,59,.35)}
 </style>
 </head>
-<body data-look="A">
+<body data-look="B">
 <div id="st">
   <div id="stack" class="a" style="left:0;top:0;width:540px;height:960px"><div id="hero" class="a"></div></div>
   <div id="glow"></div><div id="pool"></div><div id="gts"></div>
+  <div id="feed" class="a"><div class="fd" id="fd0" style="left:120px;top:-150px"><b></b><i></i></div><div class="fd" id="fd1" style="left:150px;top:660px"><b></b><i></i></div></div>
   <div id="hook" class="a" data-hook>Your menu got <b>cut off.</b></div>
   <div id="lbl" class="a">anchor positioning</div>
   <div id="world" class="a" data-ui style="left:0;top:0;width:540px;height:960px">
@@ -123,15 +136,17 @@ body[data-look=C] .good,body[data-look=C] #tok{background:linear-gradient(180deg
   <div id="arrow" class="a chip bad">→ always right</div>
   <div id="rul" class="a"></div><div id="rn" class="a chip bad mono">room: 88 px</div>
   <div id="rul2" class="a"></div><div id="rn2" class="a chip good mono">room: 220 px</div>
-  <div id="code" class="a"><div id="lines" class="a">
+  <div id="code" class="a"><div id="hl" class="a"></div><div id="lines" class="a">
     <div id="c0" class="a cl" style="top:8px"><em class="se">.dots</em> { <em class="pr">anchor-name</em>: <em class="mt">--dots</em>; }</div>
     <div id="c1" class="a cl" style="top:32px"><em class="se">.menu</em> { <em class="pr">position</em>: <em class="va">fixed</em>;</div>
     <div id="c2" class="a cl" style="top:56px">  <em class="pr">position-anchor</em>: <em class="mt">--dots</em>;</div>
-    <div id="c3" class="a cl" style="top:80px">  <em class="pr">position-area</em>: <em class="va">right span-bottom</em>;</div>
+    <div id="c3" class="a cl" style="top:80px">  <em class="pr">position-area</em>: <em class="va">bottom right</em>;</div>
     <div id="c4" class="a cl" style="top:104px">  <em class="pr">position-try-fallbacks</em>:</div>
     <div id="c5" class="a cl" style="top:128px">    <em class="mt" id="c5v">flip-inline</em>; }</div>
   </div></div>
   <div id="tok" class="a">flip-inline</div>
+  <div id="tag1" class="a tag">--dots</div><div id="tag2" class="a tag">--dots</div><div id="ic0" class="a ic" style="background:linear-gradient(160deg,#79c4ee,#4682cc)"><svg viewBox="0 0 24 24"><path d="M3 11.5L21 4l-6.5 17-3-7.2z" fill="#fff"/></svg></div><div id="ic1" class="a ic" style="background:linear-gradient(160deg,#f4d27a,#d29c48)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="#fff"/></svg></div><div id="ic2" class="a ic" style="background:linear-gradient(160deg,#f2a0b8,#c4506e)"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M4 20L20 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  <div id="toast" class="a"><b><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="#fff"/></svg></b>Saved to Trips</div>
   <div id="bks" style="position:absolute;left:0;top:0;width:540px;height:960px;z-index:9;pointer-events:none"></div>
   <div id="brs" style="position:absolute;left:0;top:0;width:540px;height:960px;z-index:20;pointer-events:none"></div>
   <div id="base" class="a"><div id="bchip" class="chip good">Baseline 2026</div></div>
@@ -2465,7 +2480,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
   var st = $('st'), V, A = {}, DUR = 25.0, T;
   // menu geometry (screen css px): the dots' right edge x 302 / left edge 250; menu 180 x 172 from y 328; window right edge 390
   var MX = 302, MXL = 250, MY = 328, MW = 180, MH = 172, EDGE = 390;
-  var TL = [[412, 248, '#f4d27a,#d29c48', '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#ffffff"/>'],
+  var TL0 = [[412, 248, '#f4d27a,#d29c48', '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#ffffff"/>'],
     [446, 530, '#79c4ee,#4682cc', '<path d="M7 18h10a5 5 0 0 0 .6-9.96A6.5 6.5 0 0 0 5.2 9.5 4.3 4.3 0 0 0 7 18z" fill="#ffffff"/>'],
     [438, 640, '#a993e0,#6a58b4', '<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z M10 19a2 2 0 0 0 4 0" fill="#ffffff"/>'],
     [34, 596, '#7fe6c6,#2aa585', '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'],
@@ -2476,7 +2491,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     ['#f2a0b8,#c4506e', '<path d="M3 14c3-6 6 6 9 0s6 6 9 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
     ['#a993e0,#6a58b4', '<circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>']];
   var CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#06352a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function tiles(){ var h = $('bks'); h.innerHTML = ''; TL.forEach(function(b, i){ var d = document.createElement('div'); d.className = 'tile'; d.id = 'tl' + i;
+  function tiles(){ var h = $('bks'); h.innerHTML = ''; [].forEach(function(b, i){ var d = document.createElement('div'); d.className = 'tile'; d.id = 'tl' + i;
       d.style.cssText = 'left:' + b[0] + 'px;top:' + b[1] + 'px;background:linear-gradient(160deg,' + b[2] + ')'; d.innerHTML = '<svg viewBox="0 0 24 24">' + b[3] + '</svg>'; h.appendChild(d); });
     var g = $('brs'); g.innerHTML = ''; BR.forEach(function(b, i){ var d = document.createElement('div'); d.className = 'tile bt'; d.id = 'br' + i;
       d.style.cssText = 'left:0;top:0;width:56px;height:56px;background:linear-gradient(160deg,' + b[0] + ')'; d.innerHTML = '<svg viewBox="0 0 24 24">' + b[1] + '</svg><div class="ck">' + CK + '</div>'; g.appendChild(d); });
@@ -2493,7 +2508,8 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     A.re = Math.max(A.fold1 + .7, at('always', 1, 5.0)); A.cut2 = A.re + .35; A.arrow = A.re + .45; A.rul = at('room', 1, 6.8) - .25; A.pile = A.rul + .8;
     A.hookOut = S[2] - .6; A.code = at('css', 1, S[2] + .4) - .15; A.tie = at('tie', 1, S[2] + 1.2) - .05;
     A.lbl = at('anchor', 1, S[2] + 3.4) - .05; A.lblOut = A.lbl + 2.0;
-    A.ty = [A.code + .3, A.code + 1.0, A.tie + .5, A.tie + 1.3]; A.ty.push(at('fallback', 1, S[3] + .6) - .2); A.ty.push(at('flip', 1, S[3] + 1.4) - .45);
+    A.ty = [A.code + .25, A.code + .6]; A.ty.push(Math.max(A.code + .95, A.tie - .45)); A.ty.push(A.ty[2] + .75); A.ty.push(at('fallback', 1, S[3] + .6) - .2); A.ty.push(at('flip', 1, S[3] + 1.4) - .45);
+    A.tag1 = A.ty[0] + .3; A.tag2 = A.ty[2] + .3; A.tieT = Math.max(A.tie, A.tag2 + .4); A.grid = A.ty[3] + .15; A.park = A.fold1 + .05;
     A.lift = at('flip', 1, S[3] + 1.4) + .05; A.land = A.lift + .45; A.flip0 = A.land; A.flipM = A.flip0 + .25; A.flip1 = A.flipM + .3;
     A.rul2 = at('room', 2, S[3] + 3.6) - .25;
     A.save = S[4] - .6; A.bm = A.save + .25; A.br = at('browser', 1, S[4] + .5) - .1; A.base = A.br + 1.35; A.end0 = DUR - 1.6; A.loop = DUR - .55;
@@ -2514,9 +2530,9 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var C = function(t, k, g, p){ if (t >= 0) KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
     C(.02, 'tap', .07, 2); C(A.cut, 'snap', .09, -1); C(A.ghost, 'blip', .06, -2); C(A.fold1, 'rewind', .07, 0);
     C(A.re - .05, 'tap', .07, 2); C(A.cut2, 'snap', .09, -1); C(A.arrow, 'pop', .07, 1); [0, 1, 2].forEach(function(i){ C(A.rul + i * .18, 'tick', .05, 2 + i); }); C(A.pile, 'thud', .06, -3);
-    C(A.code, 'swell', .07, 0); C(A.ty[1], 'tick', .04, 3); C(A.tie, 'spark', .07, 3); C(A.lbl, 'chime', .07, 4); C(A.ty[3], 'tick', .04, 3);
+    C(A.code, 'swell', .07, 0); C(A.ty[1], 'tick', .04, 3); C(A.tieT, 'spark', .07, 3); C(A.tag1 + .4, 'tick', .05, 4); C(A.tag2 + .35, 'tick', .05, 4); C(A.grid, 'shimmer', .05, 2); C(A.lbl, 'chime', .07, 4); C(A.ty[3], 'tick', .04, 3);
     C(A.lift - .05, 'shimmer', .06, 3); C(A.lift + .1, 'swish', .07, 2); C(A.flip0, 'whoosh', .08, 1); C(A.flip1, 'chime', .09, 5); C(A.rul2, 'blip', .06, 4);
-    C(A.bm, 'pop', .07, 3); [0, 1, 2, 3].forEach(function(i){ C(A.br + .3 * i + .2, 'blip', .05, 3 + i); }); C(A.base, 'resolve', .07, 3); C(A.loop, 'rewind', .05, 0);
+    C(A.bm + .1, 'pop', .07, 3); [0, 1, 2, 3].forEach(function(i){ C(A.br + .3 * i + .2, 'blip', .05, 3 + i); }); C(A.base, 'resolve', .07, 3); C(A.loop, 'rewind', .05, 0);
     ['stack', 'world', 'hook', 'lbl', 'win', 'menu', 'clip', 'ghost', 'cutl', 'arrow', 'rul', 'rn', 'rul2', 'rn2', 'code', 'tok', 'bks', 'brs', 'base', 'glow', 'pool', 'fx'].forEach(function(id){ if ($(id)) KM.mark($(id), 'tree', 'every move in the hero spot has its own cue'); });
     [].forEach.call(st.querySelectorAll('[data-pl=world],[data-pl=actor]'), function(n){ KM.mark(n, 'tree', 'kit layer'); });
     KM.declare(A.cut - .05, A.cut + .3, 'the window edge slices the menu: the fault itself'); KM.declare(A.fold1, A.fold1 + .45, 'the menu folds back into the dots');
@@ -2588,8 +2604,32 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // 6. the code card rises out of the window's bottom edge; lines type in on their words; scrolls one line when line 6 arrives
     var ck = P(t, A.code, A.code + .5), co = io(P(t, A.save - .2, A.save + .3)), cd = $('code');
     cd.style.visibility = ck > 0 && co < 1 ? 'visible' : 'hidden';
-    cd.style.transform = 'translateY(' + (mix(-60, 0, out(ck)) + 40 * co).toFixed(1) + 'px) scaleY(' + Math.max(.02, Math.min(1.02, back(ck))).toFixed(3) + ')'; cd.style.opacity = (1 - co).toFixed(3);
-    var ty = [A.ty[0], A.ty[0] + .35, A.ty[2], A.ty[3], A.ty[4], A.ty[5]];
+    var act = P(t, A.grid, A.grid + .3) * (1 - P(t, A.grid + 1.1, A.grid + 1.5)) + P(t, A.lift, A.lift + .2) * (1 - P(t, A.flip1, A.flip1 + .4));
+    cd.style.transform = 'translateY(' + (mix(-60, 0, out(ck)) + 40 * co + 6 * act).toFixed(1) + 'px) perspective(900px) rotateX(' + (5 + 2 * Math.sin(t * 1.1)).toFixed(2) + 'deg) rotateY(' + (2.5 * Math.sin(t * .7)).toFixed(2) + 'deg) scaleY(' + Math.max(.02, Math.min(1.02, back(ck))).toFixed(3) + ') scale(' + (1 - .03 * act).toFixed(3) + ')'; cd.style.opacity = (1 - co).toFixed(3);
+    cd.style.filter = act > .01 ? 'brightness(' + (1 - .28 * act).toFixed(3) + ')' : '';
+    var li = -1; A.ty.forEach(function(v, i){ if (t >= v) li = i; }); var hl = $('hl'), hk2 = li < 0 ? 0 : P(t, A.ty[li], A.ty[li] + .25);
+    hl.style.visibility = li >= 0 ? 'visible' : 'hidden'; hl.style.top = (8 + 24 * li).toFixed(1) + 'px'; hl.style.background = 'rgba(' + FX + ',' + (.08 + .1 * (1 - hk2)).toFixed(3) + ')';
+    // the --dots name tags: one leaves line 1 and clips onto the dots, one leaves line 3 and clips onto the menu
+    var cdy = mix(-60, 0, out(ck)) + 40 * co + 6 * act, left2 = t >= A.flipM;
+    [[ 'tag1', A.tag1, { x: 30 + 20 + 21 * 12 + 36, y: 562 + 8 + 12 + cdy }, function(){ return { x: 276 + dx, y: 262 + dy }; }],
+     [ 'tag2', A.tag2, { x: 30 + 20 + 19 * 12 + 36, y: 562 + 56 + 12 + cdy }, function(){ return { x: (left2 ? MXL - 44 : MX + 44) + dx, y: MY - 14 + dy }; }]].forEach(function(g){
+      var el = $(g[0]), k = P(t, g[1], g[1] + .42), ko = P(t, A.loop - .3, A.loop), d = g[3](), e2 = io(k), arcY = -70 * Math.sin(Math.PI * k);
+      var x = mix(g[2].x, d.x, e2), y = mix(g[2].y, d.y, e2) + arcY; A[g[0] + 'P'] = { x: x, y: y };
+      el.style.visibility = k > 0 && ko < 1 ? 'visible' : 'hidden'; el.style.opacity = (appear(k) * (1 - ko)).toFixed(3);
+      var sh2 = g[0] === 'tag2' ? io(P(t, A.tieT + .3, A.tieT + .6)) : 0; if (sh2 >= 1) el.style.visibility = 'hidden';
+      el.style.transform = 'translate(' + (x - 36).toFixed(1) + 'px,' + (y - 15).toFixed(1) + 'px) scale(' + ((mix(.8, 1, out(k)) + .15 * pop(t, g[1] + .42) + .1 * pop(t, A.tieT)) * (1 - .85 * sh2)).toFixed(3) + ')'; });
+    // the menu icons are actors: when the menu folds they hop out and wait above the edge, then dive back in on the second tap
+    var pk = P(t, A.park, A.park + .35), dv = [0, 1, 2].map(function(i){ return P(t, A.re + .02 + i * .06, A.re + .3 + i * .06); });
+    [0, 1, 2].forEach(function(i){ var el = $('ic' + i), on = pk > 0 && dv[i] < 1, sx = MX + 33 + dx, sy = MY + 8 + 52 * i + 26 + dy, px = 318 + 46 * i + dx, py = 254 + 6 * Math.sin(t * 3 + i) + dy;
+      var x = mix(sx, px, out(pk)), y = mix(sy, py, out(pk)) - 30 * Math.sin(Math.PI * pk); x = mix(x, sx, io(dv[i])); y = mix(y, sy, io(dv[i]));
+      el.style.visibility = on ? 'visible' : 'hidden'; el.style.transform = 'translate(' + (x - 17).toFixed(1) + 'px,' + (y - 17).toFixed(1) + 'px) rotate(' + (on ? 10 * Math.sin(t * 2.4 + i) * (1 - dv[i]) : 0).toFixed(1) + 'deg)';
+      var rb = $('r' + i).querySelector('b'); rb.style.visibility = on ? 'hidden' : 'visible'; });
+    // the toast: the result of the Save tap
+    var tq = P(t, A.bm, A.bm + .35), to = P(t, A.loop - .3, A.loop), ts = $('toast'); ts.style.visibility = tq > 0 && to < 1 ? 'visible' : 'hidden'; ts.style.opacity = (appear(tq) * (1 - to)).toFixed(3);
+    ts.style.transform = 'translateY(' + (mix(40, 0, back(tq)) + 2 * Math.sin(t * 1.6)).toFixed(1) + 'px)';
+    // the feed behind keeps scrolling (depth from the real context)
+    $('fd0').style.transform = 'translateY(' + (-6 * t).toFixed(1) + 'px)'; $('fd1').style.transform = 'translateY(' + (-6 * t).toFixed(1) + 'px)';
+    var ty = A.ty;
     [0, 1, 2, 3, 4, 5].forEach(function(i){ var k = P(t, ty[i], ty[i] + .3), el = $('c' + i); el.style.visibility = k > 0 ? 'visible' : 'hidden'; el.style.opacity = appear(k).toFixed(3);
       el.style.clipPath = 'inset(0 ' + (100 - 100 * out(k)).toFixed(1) + '% 0 0)'; });
     $('c5v').style.opacity = t >= A.lift && t < A.land + .3 ? .25 : 1;
@@ -2622,11 +2662,21 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     [[-.3, .7], [A.re - .1, .6]].forEach(function(r){ var k = P(t, r[0], r[0] + r[1]); if (k > 0 && k < 1){ x.strokeStyle = 'rgba(246,236,224,' + (.8 * (1 - k)).toFixed(3) + ')'; x.lineWidth = 3; x.beginPath(); x.arc(276 + dx, 304 + dy, 22 + 46 * out(k), 0, 7); x.stroke(); } });
     burst(x, t, A.cut, EDGE + dx, MY + 86 + dy, BAD, 12, 50); burst(x, t, A.cut2, EDGE + dx, MY + 86 + dy, BAD, 12, 50); burst(x, t, A.flip1, MXL - 90 + dx, MY + 86 + dy, FX2, 16, 110);
     // the mint tether: from the dots' centre to the menu's corner, springing out on "tie", a knot at each end
-    var tk = P(t, A.tie, A.tie + .4), tko = P(t, A.loop - .3, A.loop); if (tk > 0 && tko < 1){ var left = t >= A.flipM, x0 = 276 + dx, y0 = 322 + dy, x1 = (left ? MXL - 10 : MX + 10) + dx, y1 = MY + 6 + dy;
+    var tk = P(t, A.tieT, A.tieT + .4), tko = P(t, A.loop - .3, A.loop); if (tk > 0 && tko < 1 && A.tag1P && A.tag2P){ var left = t >= A.flipM, x0 = A.tag1P.x, y0 = A.tag1P.y + 15, x1 = (left ? MXL - 10 : MX + 10) + dx, y1 = MY + 6 + dy;
       var sag = 22 * Math.sin(Math.PI * Math.min(1, tk)) * (1 - tk) + 10 + 3 * Math.sin(t * 3), mx = (x0 + x1) / 2, my = Math.max(y0, y1) + sag;
       x.strokeStyle = 'rgba(' + FX + ',' + (.95 * appear(tk) * (1 - tko)).toFixed(3) + ')'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(x0, y0);
       x.quadraticCurveTo(mix(x0, mx, out(tk)), mix(y0, my, out(tk)), mix(x0, x1, out(tk)), mix(y0, y1, out(tk))); x.stroke();
       x.fillStyle = x.strokeStyle; [[x0, y0], [mix(x0, x1, out(tk)), mix(y0, y1, out(tk))]].forEach(function(p){ x.beginPath(); x.arc(p[0], p[1], 5, 0, 7); x.fill(); }); }
+    // position-area: the 3x3 grid around the anchor draws in with line 4; the bottom-right cell lights (it runs past the window edge);
+    // on flip-inline the lit cell mirrors to bottom-left with the menu
+    var gk = P(t, A.grid, A.grid + .45), go = P(t, A.save - .3, A.save + .1); if (gk > 0 && go < 1){ var ga = (1 - go), L0 = 250 + dx, L1 = 302 + dx, T0 = 286 + dy, T1 = 322 + dy;
+      x.save(); x.setLineDash([6, 7]); x.lineWidth = 2; x.strokeStyle = 'rgba(236,237,233,' + (.38 * ga * out(gk)).toFixed(3) + ')'; var ext = out(gk);
+      [[L0, T0 - 40, L0, T0 - 40 + 260 * ext], [L1, T0 - 40, L1, T0 - 40 + 260 * ext], [44 + dx, T0, 44 + dx + 440 * ext, T0], [44 + dx, T1, 44 + dx + 440 * ext, T1]].forEach(function(l){ x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke(); });
+      var fk = io(P(t, A.flip0, A.flip1)), cx0 = mix(L1, 70 + dx, fk), cw = 180, cy0 = T1, ch = 178, col = t >= A.flipM ? FX : BAD, ck2 = P(t, A.grid + .3, A.grid + .6);
+      x.setLineDash([]); x.fillStyle = 'rgba(' + col + ',' + (.16 * ga * ck2).toFixed(3) + ')'; x.fillRect(cx0, cy0, cw, ch);
+      x.setLineDash([8, 6]); x.lineDashOffset = -t * 20; x.lineWidth = 3; x.strokeStyle = 'rgba(' + col + ',' + (.9 * ga * ck2).toFixed(3) + ')'; x.strokeRect(cx0, cy0, cw, ch);
+      x.setLineDash([]); x.font = "500 18px 'DM Mono', monospace"; x.fillStyle = 'rgba(' + col + ',' + (.95 * ga * ck2).toFixed(3) + ')'; x.textAlign = 'center';
+      if (t < A.flip0) x.fillText('bottom right', 436 + dx, T1 - 8); x.restore(); }
     // the dashed arc draws first, then flip-inline rides it
     if (A.arcP && t > A.lift - .1 && t < A.land){ var k = P(t, A.lift - .1, A.lift + .2), fadeA = 1 - P(t, A.land - .12, A.land), q = A.arcP; x.fillStyle = 'rgba(' + FX2 + ',' + (.85 * fadeA).toFixed(3) + ')';
       for (var u = 0; u <= Math.min(k, (A.tokE || 0) - .06); u += .035){ var bx = (1 - u) * (1 - u) * q[0] + 2 * (1 - u) * u * q[2] + u * u * q[4], by = (1 - u) * (1 - u) * q[1] + 2 * (1 - u) * u * q[3] + u * u * q[5]; x.beginPath(); x.arc(bx, by, 2.6, 0, 7); x.fill(); } }
