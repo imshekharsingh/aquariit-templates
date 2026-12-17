@@ -4195,6 +4195,12 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 ## 17 Dec 2026 ~13:45 IST: web finish grade lift held at .5 in new scenes
 - Anchor-flip thread found the grey streaks / rings / muddy smudges come from finish.js GRADES.web lift 2.1. colour.js (K3, every new scene and anchor-flip's drop-in) sets PF.grades.web.lift to .5 at install; finish.js itself is untouched so 24 already-built scenes keep their inline copy and draft fingerprints. colour-kit-test checks it.
 
+## 17 Dec 2026 ~15:15 IST: web 79-aspect: critic round 6 fixes (draft #8 was 34/50)
+- Field: ONE row of four whole cards that moves into each act's free band (above the caption pill while the hero is short, below it while the hero is tall; the jump shoves it down), never behind the hero, never cut by the frame; slate tile buttons (mint at the end act); the 6 extra lane cards are gone.
+- No rust: the dimmed card desaturates its button (saturate) under a lighter navy dim; the hook sits above the scrim. Act-1 glow is a cool mauve, orbit ring line off, grain lighter (.gr .035, #dz .09).
+- 13-14 s: the code window slides down and fades at full height (no squash); the 4 / 3 token arcs outside the card's right edge and lands right of the title; smaller landing burst; reload fold 26 deg (was 62).
+- Arrow ends at the button's top edge in the gap between price and stars; no orphan guess bracket; 4 / 3 badge and "Moved 0 px" sit 16 px inside the photo. Floor reflection also under the hero card.
+- PREFLIGHT-ALL PASS 94ebe52e. Lesson: SPREAD at 59-82 % needs something with edges in the band right above the caption pill in every act; a clean field must still visit that band.
 ## 17 Dec 2026 ~14:25 IST: outside-tool POC file
 - design/tool-pocs.json (HyperFrames, frontend-design tells audit, Design plugin, Codesign, posts.design, HeyGen connector: tried / before / after / cost / decision). Critic First look item 7 TEMPLATE TELLS. App thread asked to show it.
 
