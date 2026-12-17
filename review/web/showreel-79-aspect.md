@@ -103,7 +103,6 @@ FIX (2 items):
 2. 3.05-3.15 s the jolt drops the card 25 css: deepen to ~40 css (top 183 -> ~223) keeping the bounce and rewind -> Motion designer
 CRITIC: NOT READY (draft #5): 38/50 under 40; round-3 notes 2 and 3 landed, 1 partly; LOCKED 3 of 4.
 HAND-OFF (critic, 17 Dec): draft #5 graded 38/50 NOT READY (round 4), 2 fixes (Motion designer 2); sound not heard; nothing committed.
-PREFLIGHT-ALL: PASS 1a24fc20 (showreel-79-aspect, 103 s)
 
 ## DRAFT REVIEW (critic, round 5, 17 Dec, draft #6: run 49987822607 on claude/web-79-round4; judged on the local silent film /mnt/project-files/aspect-reel/draft6/79-draft6-silent-local.mp4 at 2 and 30 fps + Playwright 2x seeks of the scene every 1/30 s through 2.9-3.5 and 14.0-14.9 s; no builder hand-off line for draft #6 in this file, only PREFLIGHT-ALL 1a24fc20 and handoff-log 17 Dec ~11:30)
 CLIENT NOTES: 0 of 0 hold (draft #6; no client reaction in CLIENT yet)
@@ -115,3 +114,4 @@ FIX (2 items):
 2. Market strip: save 2+ frames each of M1-M4 (hero moment and an arrival) under review/market/ so a critic session can build the strip; then re-run the cap on this draft -> owner chat / 09:41 audit
 CRITIC: NOT READY (draft #6): 38/50 under 40 and no market strip; round-4 note 2 landed, note 1 partly; LOCKED 3 of 4.
 HAND-OFF (critic, 17 Dec): draft #6 graded 38/50 NOT READY (round 5), 2 fixes (Motion designer 1, owner chat 1); sound not heard; market cap could not be run (no outside frames here); nothing committed.
+PREFLIGHT-ALL: PASS c5b26565 (showreel-79-aspect, 130 s)
