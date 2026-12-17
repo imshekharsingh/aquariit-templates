@@ -4192,3 +4192,5 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - End act: the four row cards brighten and their buttons are pressed one by one and turn mint (cards never move).
 - Window floor reflection (#wrefl: soft sand fade + two lit lip lines under whichever of #win/#take shows) fills the empty band above the caption pill (SPREAD 9.9 -> 7.9 %). A smooth gradient alone does not count for SPREAD; it needs edges.
 - PREFLIGHT-ALL PASS 55a2b2b8. Next: draft #8, `fullsize.mjs from-log`, note, critic, look-board cmd=draft.
+## 17 Dec 2026 ~13:45 IST: web finish grade lift held at .5 in new scenes
+- Anchor-flip thread found the grey streaks / rings / muddy smudges come from finish.js GRADES.web lift 2.1. colour.js (K3, every new scene and anchor-flip's drop-in) sets PF.grades.web.lift to .5 at install; finish.js itself is untouched so 24 already-built scenes keep their inline copy and draft fingerprints. colour-kit-test checks it.
