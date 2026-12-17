@@ -57,7 +57,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:#0c0806}
 #drop{z-index:14;left:0;top:0;width:336px;height:252px;border-radius:18px;overflow:hidden;transform-origin:50% 0}
 #thumb{z-index:24;left:0;top:0;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
 /* the code window */
-#win{z-index:12;left:60px;top:410px;width:420px;height:280px;border-radius:26px;background:linear-gradient(180deg,#2a1d13,#1e150e);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,210,170,.12),0 26px 56px rgba(0,0,0,.55);transform-origin:50% 0;overflow:hidden}
+#win{z-index:12;left:60px;top:410px;width:420px;height:226px;border-radius:26px;background:linear-gradient(180deg,#2a1d13,#1e150e);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,210,170,.12),0 26px 56px rgba(0,0,0,.55);transform-origin:50% 0;overflow:hidden}
 #wbar{left:0;top:0;right:0;height:44px;border-bottom:1px solid rgba(255,210,170,.12);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
 #wbar i{position:absolute;top:16px;width:12px;height:12px;border-radius:6px}
 .wt{left:0;right:0;top:11px;text-align:center;font-size:19px;font-weight:700;color:#b9a08a;transform-origin:50% 50%}
@@ -2532,7 +2532,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     T = PL.use('web', { ground: '#140e0a', accent: MINT, text: INK });
     S = [S[0] || .2, S[1] || 4.0, S[2] || 7.85, S[3] || 11.6, S[4] || 15.9, S[5] || 20.2];
     // ---- beats (storyboard v1.1; each on a voice word) ----
-    A.snap = .25; A.tap = .45; A.wrong = .55; A.zoom = 1.0; A.hookOut = Math.max(2.6, S[1] - 1.0); A.rew = S[1] - .65;
+    A.snap = .25; A.tap = .45; A.wrong = .55; A.zoom = 1.0; A.hookOut = Math.max(2.6, S[1] - 1.0); A.rew = S[1] - .65; A.jw = at('jumps', 1, S[1] - .7); A.zc = Math.min(A.rew, A.zoom + 1.3);
     A.replay = S[1] - .05; A.cloud = at('photo', 1, S[1] + .3) - .35; A.drop = A.cloud + .4; A.grow0 = A.drop + .45; A.grow1 = Math.max(A.grow0 + 1.2, at('down', 1, S[1] + 2.9) + .05);
     A.ghost = at('shoved', 1, S[1] + 1.9) - .05;
     A.fold = S[2] - .55; A.win = S[2] - .2; A.brw = at('browser', 1, S[2] + .2) - .05; A.wob = at('knew', 1, S[2] + 1.1); A.tall = at('tall', 1, S[2] + 1.6) - .1;
@@ -2548,7 +2548,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     // ---- captions ----
     var cw = V.words.map(function(w){ return { w: w.d || w.w, s: w.s - V.lead, e: w.e - V.lead }; }), idx = function(word, nth){ var n = nth, k = -1; cw.forEach(function(w, i){ if (k < 0 && w.w.replace(/[^a-z]/gi, '').toLowerCase() === word && --n === 0) k = i; }); return k; };
     var key = function(word, n, fb, col){ var i = idx(word, n), o = { i: i, at: cw[i] ? cw[i].s : fb }; if (col) o.color = col; return o; };
-    PL.captions(st, cw, { y: .79, keys: [key('jumps', 1, A.snap, ALERT), key('shoved', 1, A.ghost, ALERT), key('late', 1, A.drop, ALERT), key('tall', 1, A.tall, ALERT), key('three', 1, A.land), key('moves', 1, A.tap2), key('send', 1, A.send)] });
+    PL.captions(st, cw, { y: .79, keys: [key('jumps', 1, A.jw, ALERT), key('shoved', 1, A.ghost, ALERT), key('late', 1, A.drop, ALERT), key('tall', 1, A.tall, ALERT), key('three', 1, A.land), key('moves', 1, A.tap2), key('send', 1, A.send)] });
     // ---- sound: one cue per story beat, at most 4 a second ----
     KM.bugs([.25, .9], { g: .3 });
     var C = function(t, k, g, p){ KM.cue({ t: t, k: k, g: Math.min(g, .08), p: p || 0 }); };
@@ -2601,16 +2601,16 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var s = mix(mix(1, .9, sb), .82, se), top = mix(CT, 116, se);
     var rlA = P(t, A.rl0, A.rl0 + .14), rlB = P(t, A.rl0 + .14, A.rl0 + .4), ang = t < A.rl0 ? 0 : t < A.rl0 + .14 ? 88 * rlA * rlA : -88 * (1 - out(rlB)) + 6 * Math.sin(Math.PI * rlB) * (1 - rlB), sy = Math.max(.03, Math.cos(ang * Math.PI / 180));
     c.style.top = top.toFixed(1) + 'px'; c.style.height = (246 + h).toFixed(1) + 'px';
-    c.style.transform = 'translate(' + (6 * Math.sin(t * .7)).toFixed(1) + 'px,' + (4 * Math.sin(t * 1.3)).toFixed(1) + 'px) scale(' + s.toFixed(4) + ') perspective(900px) rotateX(' + (1.5 * Math.sin(t * 1.1) + ang).toFixed(2) + 'deg) rotateY(' + (-2 + 3 * Math.sin(t * .8)).toFixed(2) + 'deg)';
-    c.style.filter = sb > .001 ? 'brightness(' + mix(1, .7, sb).toFixed(3) + ') saturate(' + mix(1, .7, sb).toFixed(3) + ') blur(' + (1.4 * sb).toFixed(2) + 'px)' : '';
+    c.style.transform = 'translate(' + (6 * Math.sin(t * .7)).toFixed(1) + 'px,' + (4 * Math.sin(t * 1.3) + 10 * jolt(t, A.jw)).toFixed(1) + 'px) scale(' + s.toFixed(4) + ') perspective(900px) rotateX(' + (1.5 * Math.sin(t * 1.1) + ang).toFixed(2) + 'deg) rotateY(' + (-2 + 3 * Math.sin(t * .8)).toFixed(2) + 'deg)';
+    c.style.filter = sb > .001 ? 'brightness(' + mix(1, .62, sb).toFixed(3) + ') saturate(' + mix(1, .8, sb).toFixed(3) + ')' : '';
     $('info').style.visibility = t > A.rl0 && t < A.rl0 + .42 ? 'hidden' : 'visible';
-    $('slot').style.height = h.toFixed(1) + 'px'; $('info').style.top = (78 + h).toFixed(1) + 'px'; $('btn').style.top = (162 + h).toFixed(1) + 'px';
+    $('slot').style.height = h.toFixed(1) + 'px'; $('photo').style.transform = t < A.rew + .55 ? 'translateY(' + ((h - SH) / 2).toFixed(1) + 'px)' : ''; $('info').style.top = (78 + h).toFixed(1) + 'px'; $('btn').style.top = (162 + h).toFixed(1) + 'px';
     $('skel').style.opacity = (h < 6 && !reserved ? 1 : 0); $('skel').style.background = t > A.fold && t < A.rl0 ? 'rgba(240,138,110,' + (.7 + .3 * Math.sin(t * 8)).toFixed(3) + ')' : '#c49a68';
     var ph = reserved ? (t < A.drop2 ? 0 : P(t, A.drop2, A.drop2 + .3)) : 1; $('slot').style.opacity = ph > 0 ? 1 : 0; $('slot').style.clipPath = ph < 1 ? 'inset(0 0 ' + ((1 - io(ph)) * 100).toFixed(1) + '% 0)' : '';
     $('sheen').style.backgroundPosition = (50 + 50 * Math.sin(t * .4)).toFixed(1) + '% 0';
     [].forEach.call(document.querySelectorAll('.sunc'), function(n){ n.setAttribute('r', (58 + 5 * Math.sin(t * 2)).toFixed(1)); });
     [].forEach.call(document.querySelectorAll('.ls'), function(n){ n.setAttribute('x', (-60 + ((t * 90) % 300)).toFixed(1)); });
-    var swx = 6 * Math.sin(t * .7), swy = 4 * Math.sin(t * 1.3), K = function(cx, cy){ return { x: 270 + swx + (cx - 180) * s, y: top + swy + cy * s * sy }; };   // a point on the card in screen px
+    var swx = 6 * Math.sin(t * .7), swy = 4 * Math.sin(t * 1.3) + 10 * jolt(t, A.jw), K = function(cx, cy){ return { x: 270 + swx + (cx - 180) * s, y: top + swy + cy * s * sy }; };   // a point on the card in screen px
     A.btnY = K(180, 162 + SH + 32).y; var cb = { left: 270 + swx - 180 * s, top: top + swy, width: 360 * s, height: (246 + h) * s * sy }; cb.right = cb.left + cb.width; cb.bottom = cb.top + cb.height;
     $('floor').style.top = (cb.bottom - 16).toFixed(1) + 'px'; $('floor').style.left = (270 - 200).toFixed(1) + 'px'; $('floor').style.background = 'radial-gradient(closest-side,rgba(' + gl + ',.2),rgba(' + gl + ',0))';
     // the reserved 4:3 frame: mint dashes and a skeleton shimmer until the photo lands in it
@@ -2628,7 +2628,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var kw = P(t, A.wrong, A.wrong + .3), kwz = io(P(t, A.zoom, A.zoom + .4)), kwo = P(t, A.rew - .1, A.rew + .15), wr = $('wrong');
     wr.style.opacity = (appear(kw) * (1 - kwo)).toFixed(3); wr.style.visibility = kw > 0 && kwo < 1 ? 'visible' : 'hidden';
     wr.style.transform = 'translate(' + mix(300, 290, kwz).toFixed(1) + 'px,' + mix(392, 190, kwz).toFixed(1) + 'px) scale(' + mix(.5, 1, back(kw)).toFixed(3) + ')';
-    var sl = K(12, 66), zq = io(P(t, A.zoom, A.zoom + .4)) * (1 - io(P(t, A.rew, A.rew + .3))), zs = mix(s, 420 / 336, zq), zm = $('zoom');
+    var sl = K(12, 66), zq = io(P(t, A.zoom, A.zoom + .4)) * (1 - io(P(t, A.zc, A.zc + .35))), zs = mix(s, 420 / 336, zq), zm = $('zoom');
     zm.style.visibility = zq > .001 ? 'visible' : 'hidden'; zm.style.transform = 'translate(' + mix(sl.x, 60, zq).toFixed(1) + 'px,' + mix(sl.y, 236, zq).toFixed(1) + 'px) scale(' + zs.toFixed(4) + ')';
     $('scrim').style.opacity = (.6 * zq).toFixed(3); $('scrim').style.visibility = zq > .001 ? 'visible' : 'hidden';
     var zx = $('zx'), kx = P(t, A.zoom + .35, A.zoom + .6); zx.style.opacity = (appear(kx) * zq).toFixed(3); zx.style.visibility = kx > 0 && zq > .01 ? 'visible' : 'hidden'; zx.style.transform = 'translate(' + (60 + 420 * zq - 58).toFixed(1) + 'px,' + (250).toFixed(1) + 'px) scale(' + mix(.5, 1, back(kx)).toFixed(3) + ')';
@@ -2658,14 +2658,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     wn.style.transform = 'translate(' + wtx.toFixed(1) + 'px,' + wty.toFixed(1) + 'px) scale(' + (wsx * wsc).toFixed(3) + ',' + (wsy * wsc).toFixed(3) + ')'; wn.style.opacity = (1 - P(kwc, .7, 1)).toFixed(3);
     var fA = P(t, A.css, A.css + .14), shutA = Math.max(.001, 1 - fA * fA);
     ['wt1', 'h1', 'mbox', 'hq'].forEach(function(id){ $(id).style.visibility = fA >= 1 ? 'hidden' : 'visible'; });
-    $('wt1').style.transform = 'scaleY(' + shutA.toFixed(3) + ')'; $('h1').style.transform = 'scaleY(' + shutA.toFixed(3) + ')';
-    var hl1 = out(P(t, A.win + .15, A.win + .4)); $('h1').style.opacity = hl1.toFixed(3);
+    var shV = Math.max(.6, shutA); $('wt1').style.transform = 'scaleY(' + shV.toFixed(3) + ')'; $('h1').style.transform = 'scaleY(' + shV.toFixed(3) + ')'; $('wt1').style.opacity = shutA.toFixed(3);
+    var hl1 = out(P(t, A.win + .15, A.win + .4)); $('h1').style.opacity = (hl1 * shutA).toFixed(3);
     // "how tall?": the mini box in the window keeps guessing a height (0 / 70 / 30 / 100 px ...), the coral chip asks
     var gs = [12, 70, 30, 100, 50, 86], gi = t < A.tall - .3 ? 0 : Math.floor((t - A.tall + .3) / .32), mh = t < A.tall - .3 ? 12 : mix(gs[gi % 6], gs[(gi + 1) % 6], out(cl(((t - A.tall + .3) % .32) / .12, 0, 1)));
     A.mh = mh; var mbk = out(P(t, A.win + .3, A.win + .55)); $('mbox').style.height = mh.toFixed(1) + 'px'; $('mbox').style.opacity = mbk.toFixed(3); $('mbox').style.transform = 'scaleY(' + shutA.toFixed(3) + ')';
     var hqk = P(t, A.tall - .2, A.tall + .1); $('hq').style.opacity = appear(hqk).toFixed(3); $('hq').style.top = (112 + mh / 2 - 22).toFixed(1) + 'px'; $('hq').style.transform = 'scale(' + mix(.5, 1, back(hqk)).toFixed(3) + ',' + (mix(.5, 1, back(hqk)) * shutA).toFixed(3) + ') rotate(' + (3 * Math.sin(t * 5)).toFixed(2) + 'deg)';
     var openB = function(i){ var k = P(t, A.css + .14 + i * .08, A.css + .36 + i * .08); return { k: k, s: Math.max(.001, 1 - Math.pow(1 - k, 3) + .06 * Math.sin(Math.PI * k) * (1 - k)) }; };
-    ['wt2', 'c1', 'c2', 'c3', 'c4'].forEach(function(id, i){ var o = openB(i); $(id).style.visibility = o.k > 0 ? 'visible' : 'hidden'; $(id).style.transform = 'scaleY(' + o.s.toFixed(3) + ')'; });
+    ['wt2', 'c1', 'c2', 'c3', 'c4'].forEach(function(id, i){ var o = openB(i); $(id).style.visibility = o.k > 0 ? 'visible' : 'hidden'; $(id).style.transform = 'scaleY(' + (.6 + .4 * o.s).toFixed(3) + ')'; $(id).style.opacity = Math.min(1, o.k * 1.4).toFixed(3); });
     var lit = P(t, A.asp, A.asp + .2); $('c3').querySelector('span').style.background = 'rgba(95,214,173,' + (.2 * lit).toFixed(3) + ')';
     $('c3v').style.opacity = t >= A.lift && t < A.wclose + .5 ? .25 : 1;
     // the browser tile: pops beside the window on "browser", shrugs on "never knew", leaves with the window
@@ -2793,11 +2793,11 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
  const prev=window.__post; window.__post=function(t){ prev(t); const A=window.__A||{};
   P.forEach((p,i)=>{
    // 1 the shop feed behind the hero: lurches down when the photo lands late
-   const col=i%3,row=Math.floor(i/3); const f0={x:28+col*186+(row%2)*24, y:[-120,280,480,676][Math.min(row,3)]-t*4+kick(t,A.snap)*80, s:1.25, o:row>3?0:.17, ph:1, fr:0};
+   const col=i%3,row=Math.floor(i/3); const f0={x:28+col*186+(row%2)*24, y:[-120,280,480,676][Math.min(row,3)]-t*4+(kick(t,A.snap)+kick(t,A.jw)*.4)*80, s:1.25, o:row>3?0:.17, ph:1, fr:0};
    // 2 replay: the feed comes apart and drifts, smaller, at different depths
    const yy=((p.ry*.78-t*p.sp)%760+760)%760+40; const f1={x:p.rx+Math.sin(t*.4+p.q)*10, y:yy+kick(t,A.grow0)*60*(.4+p.d), s:.5+.35*p.d, o:.10+.18*p.d, ph:1, fr:0};
    // 3 the browser has no height: a row of cards slides under the caption, their photo boxes keep guessing a height
-   const bx=((i*118-t*34)%708+708)%708-90; const f2= i<6 ? {x:bx, y:622, s:.9, o:.42, ph:Math.abs(Math.sin(t*2.4+i*1.1)), fr:0} : {x:f1.x,y:f1.y,s:f1.s*.8,o:.05,ph:1,fr:0};
+   const bx=((i*118-t*34)%708+708)%708-90; const f2= i<6 ? {x:bx, y:641, s:.72, o:.42, ph:Math.abs(Math.sin(t*2.4+i*1.1)), fr:0} : {x:f1.x,y:f1.y,s:f1.s*.8,o:.05,ph:1,fr:0};
    // 4 fixed: cards settle into a calm grid with reserved 4:3 frames; photos drop in one by one and nothing moves
    const g=i<4; const gx=[10,476,150,330][i%4], gy=i<2?700:800; const land=(A.land||14.7)+1.0+i*.32; const f3= g ? {x:gx, y:gy, s:.55, o:.36, ph:Pq(t,land,land+.45), fr:1-Pq(t,land+.3,land+.75)} : {x:f1.x,y:f1.y,s:f1.s*.8,o:0,ph:1,fr:0};
    const st_=i*.03, w1=io(Pq(t,3.6+st_,4.4+st_)), w2=io(Pq(t,7.5+st_,8.3+st_)), w3=io(Pq(t,14.8+st_,15.6+st_));
