@@ -54,8 +54,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#d9d4ca;font-famil
 #pill{display:inline-block;background:transparent;padding:0 14px 0 6px;margin-right:4px;line-height:104px;height:104px;vertical-align:middle}
 #pill em{font-size:92px;color:#c44b36;font-style:italic;position:relative;top:-10px}
 #pencil{left:0;top:0;width:34px;height:300px;transform-origin:17px 0;z-index:30;filter:drop-shadow(5px 7px 4px rgba(30,22,15,.38))}
-#bigDisc{left:120px;top:349px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#1a1a1a 0 60%,#0e0e0e 66%,#8d9196 67%,#f1f2f4 71%,#a3a7ac 76%,#5d6166 79%,#c8cbcf 80%,rgba(0,0,0,0) 81%);box-shadow:0 30px 60px rgba(40,30,20,.4)}
-#bigC{left:150px;top:427px;width:240px;height:144px;overflow:visible;filter:drop-shadow(0 0 14px rgba(255,244,226,.6))}
+#bigDisc{z-index:25;left:120px;top:349px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#1a1a1a 0 60%,#0e0e0e 66%,#8d9196 67%,#f1f2f4 71%,#a3a7ac 76%,#5d6166 79%,#c8cbcf 80%,rgba(0,0,0,0) 81%);box-shadow:0 30px 60px rgba(40,30,20,.4)}
+#bigC{z-index:26;left:150px;top:427px;width:240px;height:144px;overflow:visible;filter:drop-shadow(0 0 14px rgba(255,244,226,.6))}
 #note{left:336px;top:302px;width:132px;height:108px;transform-origin:50% 0;background:linear-gradient(170deg,#f6e7a6,#ecd88a);box-shadow:0 10px 18px rgba(40,30,20,.3),inset 0 -8px 12px rgba(150,120,40,.15);padding:16px 10px 0 14px;font:700 29px/29px 'Caveat';color:#2b2418;z-index:20}
 #note:before{content:'';position:absolute;left:34px;top:-12px;width:56px;height:22px;background:rgba(240,236,226,.75);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 #subj{left:0;top:0;width:100px;height:100px;pointer-events:none}
@@ -2520,7 +2520,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     var lw = t < T.word ? w1 * (1 - er) : w2; $('lO').style.clipPath = 'inset(0 ' + (100 - lw * 100).toFixed(1) + '% 0 0)'; $('lO').style.visibility = lift > .3 ? 'hidden' : 'visible';
     $('lO').style.color = t < T.word ? '#a39b90' : FIX; $('lO').style.transform = 'rotate(' + (-4 + Math.sin(t * 2.3) * .8).toFixed(2) + 'deg)';
     $('lC').style.clipPath = 'inset(0 ' + (100 - wc * 100).toFixed(1) + '% 0 0)'; $('lC').style.transform = 'rotate(' + (3 + Math.sin(t * 2.1 + 1) * .7).toFixed(2) + 'deg)';
-    var uk = t < T.word ? o3(P(t, 1.0, 1.14)) * (1 - er) : o3(P(t, T.open, T.open + .2)); $('ul').style.visibility = lift > .3 ? 'hidden' : 'visible'; $('ulP').style.strokeDasharray = ulLen; $('ulP').style.strokeDashoffset = (ulLen * (1 - uk)).toFixed(1);
+    var uk = t < T.word ? o3(P(t, 1.0, 1.14)) * (1 - er) : o3(P(t, T.open, T.open + .2)); $('ul').style.visibility = (lift > .3 || uk < .01) ? 'hidden' : 'visible'; $('ulP').style.strokeDasharray = ulLen; $('ulP').style.strokeDashoffset = (ulLen * (1 - uk)).toFixed(1);
     $('ulP').setAttribute('stroke', t < T.word ? '#a39b90' : FIX);
     // ---- the pencil: rings, writes, taps, leaves; comes back with the eraser end on "alone"; writes OPEN and CLOSE on "word" ----
     var pt, px = -200, py = -200, rot = 152, po = 1, sc = 1.15 * (1 - .1 * lift), PX = function(x){ return 270 + (P2.x + x - 270) * sc; }, PY = function(y){ return 507 + (P2.y + 8 + y - 507) * sc; };
@@ -2538,14 +2538,14 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     show($('pencil'), po, px - 17, py, .7, rot + 180);
     // ---- the symbol lifts into a big disc and turns: open and close are the same shapes ----
     var bo = lift > .001 ? 1 : 0, fx = 379 - 120, fy = 514 - 72, s = .417 + (1 - .417) * lift;
-    $('sCh').style.opacity = (1 - lift).toFixed(3);
+    $('sCh').style.opacity = lift > .001 ? '0' : '1';
     show($('bigC'), bo, (fx - 150) * (1 - lift), (fy - 427) * (1 - lift), s, 0);
-    show($('bigDisc'), lift, (379 - 270) * (1 - lift), 15 * (1 - lift), .652 + .348 * lift, 0);
+    show($('bigDisc'), lift > .001 ? 1 : 0, (379 - 270) * (1 - lift), 15 * (1 - lift), .652 + .348 * lift, 0);
     var sp1 = bk(P(t, T.turn, T.turn + .37)) - bk(P(t, T.unturn, T.unturn + .37)), sp2 = bk(P(t, T.turn + .08, T.turn + .45)) - bk(P(t, T.unturn + .08, T.unturn + .45));
     $('cL').style.transform = 'rotate(' + (180 * sp1).toFixed(1) + 'deg)'; $('cR').style.transform = 'rotate(' + (180 * sp2).toFixed(1) + 'deg)';
     // ---- the sticky note someone taped up: lands, flutters in the shaft air, peels away once the button says it ----
     var nk = P(t, 2.4, 2.75), nOut = io(P(t, T.note, T.note + .8)), sw = t > 2.75 ? Math.sin((t - 2.75) * 5) * Math.exp(-Math.max(0, t - 2.75) * 2) * 4 : 0;
-    show($('note'), nk > 0 ? Math.min(P(t, 2.4, 2.5), 1 - P(t, T.note + .55, T.note + .8)) : 0, (1 - o3(nk)) * 10 + nOut * 8, -(1 - o3(nk)) * 70 - nOut * 46, 1 - .06 * lift, 6 + (1 - o3(nk)) * 18 + sw + nOut * 16);
+    show($('note'), nk > 0 ? Math.min(P(t, 2.4, 2.5), 1 - P(t, T.note + .72, T.note + .8)) : 0, (1 - o3(nk)) * 10 + nOut * 8 + lift * 10, -(1 - o3(nk)) * 70 - nOut * 46 - lift * 30, 1 - .06 * lift, 6 + (1 - o3(nk)) * 18 + sw + nOut * 16);
     $('note').style.transform += ' skewX(' + (Math.sin(t * 7.3) * 1.6 * (t > 2.75 && t < T.note ? 1 : 0)).toFixed(2) + 'deg) skewY(' + (-14 * nOut).toFixed(2) + 'deg) scaleY(' + (1 - .32 * nOut).toFixed(3) + ')';
     $('note').style.filter = 'drop-shadow(0 ' + (6 + 10 * nOut).toFixed(1) + 'px ' + (6 + 8 * nOut).toFixed(1) + 'px rgba(40,30,20,.3))';
     // ---- the camera: almost still; it breathes, and leans in a little on the answer ----
