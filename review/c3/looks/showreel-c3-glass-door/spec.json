@@ -1,0 +1,7 @@
+{ "reel": "showreel-c3-glass-door", "ch": "c3", "pick": "A",
+  "moments": ["the bump, 0-1 s", "the stickers land, 9 s", "two heights, 13 s"],
+  "options": [
+    { "id": "A", "line": "Evening bakery: indigo street, warm lit shop, pale cyan stickers (Ref 42 colours). Studio pick: the lit inside makes 'you see straight through it' obvious.", "img": "poster-A.jpg", "video": "gd-A.mp4" },
+    { "id": "B", "line": "Daylight stone: your last approved Turns Out look (lift buttons), bronze frame, teal stickers.", "safe": true, "img": "poster-B.jpg", "video": "gd-B.mp4" },
+    { "id": "C", "line": "Teal and gold shopfront: painted street front, gold-lit bakery, deep teal stickers (Ref 41 colours).", "img": "poster-C.jpg", "video": "gd-C.mp4" }
+  ] }
