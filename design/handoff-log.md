@@ -4162,3 +4162,5 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 
 ## 17 Dec 2026 ~12:15 IST: critic First look + fewer side pieces (cart-button #6: 38/50 by the critic, visually bad to the client)
 - design/critic.md "First look": whole frames at 1080 and 360 px before any score; clutter / ghosting / ground rings / clash / noise / first feel; any yes caps LOOK 5, CLARITY 6. Starter head note: PB.world only with a job, at most 8 quiet pieces; side objects = 2-4 named cast pieces. kit-upgrades.md log.
+## 17 Dec 2026 ~12:30 IST: Waiting on you shows only active reels
+- Client screenshot: 9 stale rows (posted, dropped, old reels, a draft superseded by a new look board). Cause: since 16 Dec ungraded drafts count as waiting, and the list never checked whether a reel was still active. Now a row needs an active reel (not posted, post day today or later, or no date and under 48 h), the newest open step only, and a draft older than the reel's newest look board drops out. Short readable names plus the post day.
