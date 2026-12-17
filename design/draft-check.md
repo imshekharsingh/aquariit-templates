@@ -12,7 +12,8 @@ Client, 11 Dec 2026: "Yes, always send the full size because that's important. E
 ## What the app does (built)
 - FULL-SIZE LOOK GATE (client, 17 Dec 2026, design/ground-rules.md 12): `scripts/draft-upload.mjs` refuses any file without a full-size record made from that exact
   file (scripts/qa/fullsize.mjs: one frame per second + key moments at 1080 x 1920, opened by the builder, noted feel / clutter / colour / side elements / spend,
-  verdict send). So the Draft workflow no longer sends a fresh draft by itself: fetch it (`node scripts/qa/fullsize.mjs fetch <run id>`), shoot, look, note,
+  verdict send). So the Draft workflow no longer sends a fresh draft by itself. It shoots the draft's full-size frames itself and prints them in its log
+  (cloud sessions cannot download artifacts); the builder runs `node scripts/qa/fullsize.mjs from-log <run id>` (frames + sheet + record), looks, notes,
   commit `review/<ch>/<reel>.fullsize-d<n>.json` + `.jpg`, then dispatch the Look board workflow with `cmd=draft arg="<reel> <run id>"` (files_ref = the branch).
 - (Before 17 Dec) After a Draft PASS the Draft workflow ran `node scripts/draft-upload.mjs <reel> <file.mp4>` (needs the secret STAGE_KEY in the workflow, nothing in a session: the
   network proxy adds it). The Worker stores it in the private R2 bucket as `drafts/<reel>-d<n>.mp4` (n = the next free number), serves it at `/reels/drafts/...` to the

@@ -2,7 +2,11 @@
 // If you're not doing that, it's already a biggest gap." Nothing (look-board sample, 5 s clip, draft) reaches the client until the builder has looked at
 // full-size frames of THAT exact file: one per second plus every key moment, at 1080 x 1920, and written what it saw (feel, clutter, colour, side elements).
 //
-//   node scripts/qa/fullsize.mjs fetch <draft run id> [dir]                 download a Draft workflow artifact (gh api) so the session can look at the mp4
+//   node scripts/qa/fullsize.mjs from-log <Draft run id>                    CLOUD SESSIONS (cannot download artifacts): the Draft workflow shoots the
+//        full-size frames of the draft itself and prints them in its log; this rebuilds the frames, the contact sheet and the record (bound to the
+//        draft's sha256) locally as review/<ch>/<reel>.fullsize-run<id>.json, ready to open and note
+//   node scripts/qa/fullsize.mjs fetch <draft run id> [dir]                 download a Draft workflow artifact (gh api; works in CI, NOT in a cloud session)
+//   node scripts/qa/fullsize.mjs log <record.json>                          print a record's frames as B64 chunks (the Draft workflow's step)
 //   node scripts/qa/fullsize.mjs shoot <video.mp4 | scene.html> <reel> <tag> [--dur S] [--at 1.2,3.4] [--ch web|tech|c3]
 //        frames at 0, 1, 2 ... s and at each key moment, FULL SIZE 1080 x 1920 JPEG, into /mnt/project-files/fullsize/<reel>/<tag>/ (shared, outlives the
 //        session), plus the phone-size contact sheet review/<ch>/<reel>.fullsize-<tag>.jpg and the record review/<ch>/<reel>.fullsize-<tag>.json (sha256 of
@@ -79,9 +83,9 @@ async function shootPage(page, out, ts) {
     const name = `t${t.toFixed(2).padStart(6, '0')}.jpg`; await pg.screenshot({ path: join(out, name), type: 'jpeg', quality: 88 }); fr.push({ t, file: name }); }
   await b.close(); return fr;
 }
-function shootVideo(video, out, ts) {
+function shootVideo(video, out, ts, q = '3') {
   return ts.map((t) => { const name = `t${t.toFixed(2).padStart(6, '0')}.jpg`;
-    spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', video, '-frames:v', '1', '-q:v', '3', join(out, name)]); return { t, file: name }; });
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i', video, '-frames:v', '1', '-q:v', String(q), join(out, name)]); return { t, file: name }; });
 }
 function sheet(out, frames, dst) {   // phone-size contact sheet: 360 px wide tiles, 6 per row, time stamped
   const list = join(out, '.list.txt'); writeFileSync(list, frames.map((f) => `file '${join(out, f.file)}'`).join('\n'));
@@ -103,6 +107,30 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const d = spawnSync('gh', ['api', `repos/${repo}/actions/artifacts/${art.id}/zip`], { maxBuffer: 1 << 30 }); writeFileSync(z, d.stdout);
     spawnSync('unzip', ['-o', '-q', z, '-d', dir]); rmSync(z, { force: true });
     console.log(`draft artifact of run ${id} in ${dir}:`); spawnSync('sh', ['-c', `find '${dir}' -name '*.mp4' ! -name '*.silent.mp4'`], { stdio: 'inherit' });
+  } else if (cmd === 'log') {   // B64 <reel>|<tag>|<file> <i>/<n> <chunk>  (60 000-character chunks keep every log line short)
+    const rp = a[0]; if (!rp || !existsSync(rp)) usage(); const rec = JSON.parse(readFileSync(rp, 'utf8'));
+    for (const f of rec.frames) { const b = readFileSync(join(rec.dir, f.file)).toString('base64'), C = 60000, n = Math.ceil(b.length / C);
+      for (let i = 0; i < n; i++) console.log(`B64 ${rec.reel}|${rec.tag}|${f.file} ${i + 1}/${n} ${b.slice(i * C, (i + 1) * C)}`); }
+    console.log('FULLSIZE_JSON ' + JSON.stringify({ ...rec, dir: null, sheet: null }));
+  } else if (cmd === 'from-log') {
+    const id = a[0]; if (!/^\d+$/.test(id || '')) usage();
+    const repo = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates';
+    const gh = (p) => { const r = spawnSync('gh', ['api', p], { maxBuffer: 1 << 30 }); if (r.status !== 0) { console.error(`gh api ${p}: ${(r.stderr || '').toString().trim()}`); process.exit(1); } return r.stdout.toString(); };
+    const logs = opt('file') ? [readFileSync(opt('file'), 'utf8')] : (JSON.parse(gh(`repos/${repo}/actions/runs/${id}/jobs`)).jobs || []).map((j) => gh(`repos/${repo}/actions/jobs/${j.id}/logs`));   // --file: a saved log (test)
+    let recs = [], parts = {};
+    for (const log of logs) {
+      for (const l of log.split('\n')) { let m = l.match(/B64 (showreel-[a-z0-9-]+)\|([a-z0-9-]+)\|(t[0-9.]+\.jpg) (\d+)\/(\d+) ([A-Za-z0-9+/=]+)\s*$/i);
+        if (m) { const k = `${m[1]}|${m[2]}|${m[3]}`; (parts[k] = parts[k] || { n: +m[5], c: [] }).c[+m[4] - 1] = m[6]; continue; }
+        const i = l.indexOf('FULLSIZE_JSON '); if (i >= 0 && !/\$\(|'FULLSIZE_JSON/.test(l)) { try { recs.push(JSON.parse(l.slice(i + 14))); } catch { /* cut line */ } } } }
+    if (!recs.length) { console.error(`no full-size frames in run ${id}'s log (a Draft run from 17 Dec 2026 or later that passed?)`); process.exit(1); }
+    for (const rec of recs) { const out = join(ROOT, rec.reel, rec.tag); mkdirSync(out, { recursive: true }); let miss = 0;
+      for (const f of rec.frames) { const p = parts[`${rec.reel}|${rec.tag}|${f.file}`]; if (!p || p.c.length !== p.n || p.c.some((x) => !x)) { miss++; continue; } writeFileSync(join(out, f.file), Buffer.from(p.c.join(''), 'base64')); }
+      rec.frames = rec.frames.filter((f) => existsSync(join(out, f.file))).map((f) => ({ ...f, ...jpgSize(join(out, f.file)) }));
+      const sh = `review/${rec.ch}/${rec.reel}.fullsize-${rec.tag}.jpg`; mkdirSync(dirname(sh), { recursive: true });
+      rec.dir = out; rec.sheet = sheet(out, rec.frames, sh) ? sh : null; rec.made = new Date().toISOString(); rec.notes = {}; rec.verdict = null; rec.from_run = +id;
+      const rp = `review/${rec.ch}/${rec.reel}.fullsize-${rec.tag}.json`; writeFileSync(rp, JSON.stringify(rec, null, 1) + '\n');
+      console.log(`${rec.frames.length} full-size frames of ${rec.reel} (draft run ${id}${miss ? `, ${miss} frame(s) cut from the log` : ''}) in ${out}/; sheet ${sh}; record ${rp}`);
+      console.log(`NOW open every frame at full size, then: node scripts/qa/fullsize.mjs note ${rp} --feel "..." --clutter "..." --colour "..." --side "..." --spend "~$n of $cap" --verdict send|fix; commit the record and sheet; send with the Look board workflow cmd=draft arg="${rec.reel} ${id}"`); }
   } else if (cmd === 'shoot') {
     const [src, reel, tag] = a; if (!src || !existsSync(src) || !REEL.test(reel || '') || !/^[a-z0-9-]{1,30}$/i.test(tag || '')) usage();
     const ch = chOf(reel, opt('ch')), at = (opt('at') || '').split(',').filter(Boolean).map(Number);
@@ -111,7 +139,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (/\.html?$/.test(src)) { if (!dur) { console.error('a page needs --dur <seconds>'); process.exit(2); } kind = 'page'; frames = await shootPage(src, out, times(dur, at)); }
     else { const v = probe(src); dur = dur || v.dur; kind = 'video';
       if (v.w < W || v.h < H) { console.error(`${src} is ${v.w} x ${v.h}: below full size ${W} x ${H}. Render the sample at full size, or shoot its page (scene.html --dur S): half-size hides what the client sees.`); process.exit(1); }
-      frames = shootVideo(src, out, times(dur, at)); }
+      frames = shootVideo(src, out, times(dur, at), opt('q') || '3'); }
     frames = frames.filter((f) => existsSync(join(out, f.file))).map((f) => ({ ...f, ...jpgSize(join(out, f.file)) }));
     const sh = `review/${ch}/${reel}.fullsize-${tag}.jpg`; mkdirSync(dirname(sh), { recursive: true });
     const ok = sheet(out, frames, sh);
