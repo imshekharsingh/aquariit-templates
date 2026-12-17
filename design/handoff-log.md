@@ -4247,3 +4247,6 @@ Draft #3 critic 35/50. Fixed in the scene: two menu "tries" at the edge fill 12-
 ## 17 Dec 2026 ~21:45 IST: Tech nightly build, Fri 18 Dec reel showreel-tech-siri-limit (stopped at the look board)
 - AI story: Apple Support 127901 (14 Dec 2026) daily Siri AI / Apple Intelligence limits per device. Hero MacBook (device laptop, format quickmyth: rotation after azure-outage). Board critic 33 -> v1.1 projected 40 (12 changes, overclaims removed). New scene scripts/explainer/tech-siri-limit.html (starter head, own body; ?look=A|B|C). Voicecheck 50085831022; config speed .88, at 0.2/4.0/8.9/13.0/17.8. captions hidden, postOn 18 Dec 14:00.
 - Look board 1: A navy-coral (last approved Tech look), B onyx-amber (studio pick), C light studio; 25 s full-size samples, full-size records noted send. Colour-ledger line = B until the pick. Waiting for the client's pick; no draft before it.
+
+## 17 Dec 2026 ~22:20 IST: reel cap $20 on every channel
+- Client (Turns Out thread, 22:17 IST): "Keep $20 for all the reels". CLAUDE.md and runbook-studio.md now say $20 per reel on web, Tech and Turns Out; it overrides the $15 / $10 written in the nightly task prompts (which sessions can't edit).

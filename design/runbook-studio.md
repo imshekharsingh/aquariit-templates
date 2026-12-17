@@ -123,6 +123,7 @@ Any running work that is not a channel reel (the 3D kit, an app or tooling fix) 
 - Models and side work (owner, 24 Nov 2026, weekly limit low): Fable budget: claude-fable-5-2 only for daily reel builds and their critics (about 3 + 3 a day, lean, at most 2 renders), never side programs, previews, kit studies, owner chat, tooling or cleanups; on a limit the job continues on claude-opus-5-5; the 26 Nov switch to sonnet/opus stands. Improvement lab paused; no preview studies, no kit programs; one reel per channel a day.
 - Usage (owner, 18 Nov 2026): build sessions (daily run, Turns Out, tooling) run on the cheaper model (claude-sonnet-5-5); the critic and
   the Owner chat stay on the default model. At most 2 renders per reel. 18 Nov cost about $50 (long sessions, 3 renders, media blocks).
+- Reel cap (client, 17 Dec 2026): $20 per reel on every channel (web, Tech, Turns Out); it overrides the $15 / $10 written in the nightly task prompts.
 - A normal day is about $10-15 (daily run $5-8, Turns Out about $4). The weekly limit resets Wednesday 04:30 IST and the 5-hour limit is
   shared by all sessions: don't start heavy work in parallel. Experiments (new formats, big app changes) are M/L tasks.
 - Token budget, every session: read only the CLAUDE.md sections and design/ files the task needs; grep or read a line range instead of whole
