@@ -24,7 +24,9 @@ TIMING (Voice check run 49882845405, speed 0.9, every word heard): line | words 
 SCRIPT: TIMED 17 Dec 2026 45 words, 16.7 s, 2.7 w/s overall, speed 0.85 (floor), voice.at 0.2 / 3.7 / 7.5 / 11.5 / 14.95 (draft 10941790 real pauses 1.22/0.90/1.28/1.12 s, nudged), dur 18.6 s; from real draft 22fbf5f8 at 0.9 (lines 2.64/2.56/2.62/2.24/1.58 s), projected real pauses ~1.0/1.0/1.2 (payoff before "It needs a word" ~1.3)/1.0 s (Voice check 49882845405, draft run 49978078882).
 
 ## CLIENT
-CURRENT DRAFT: none yet
+CURRENT DRAFT: #1 (17 Dec 2026, draft run 49986666088, DRAFT: PASS ce9f31e5, in the app ~11:45 IST)
+DRAFT #1 (17 Dec 2026): Good (client tapped Good in the app, Feedback 34, 06:19 UTC = 11:49 IST)
+CLIENT NOTES: 0 of 0 hold (draft #1) (critic round 3, 17 Dec 2026: no Not yet notes on this reel)
 
 ## LOCKED
 - look C Daylight stone (client 16 Dec 23:44 IST): bright stone doors, dark bronze plate, teal fix, vermilion fault.
