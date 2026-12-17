@@ -4131,3 +4131,6 @@ Client watched draft #7 (html snippet round, critic 35/50) and asked "make it re
 - open-items 63 (HIGH): monotony as today's kit improvement for the 09:41 audit (code line -> action kit piece; storyboard check that non-hero roles differ from the last 3 reels).
 - 17 Dec ~09:35 IST: client "this will go out today": outage reel postOn 2026-12-17, postAt 14:00 IST; he taps Post now.
 - 17 Dec 09:42 IST: client posted the outage reel on @techin20sec (Post now, early instead of 14:00); open-items 62 closed. 24 h / 72 h reach go to the grade ledger via the daily audit (grade 38/50, draft #3).
+
+## 17 Dec 2026 ~10:00 IST: Turns Out lift-buttons draft (look C Daylight)
+- Re-applied the lift build on a fresh branch from main (claude/c3-lift-build conflicted with main in captions.json; PR 3799 left unmerged). Client waived OQA LOOK on the decision card (17 Dec 09:46 IST); WAIVED line in the review file. PREFLIGHT-ALL: PASS f6385deb. Next: draft run, independent critic (40+ before the client sees it).
