@@ -65,4 +65,4 @@ FIX (6 items):
 6. NICE (motion clean-up): 8.0-8.4 the hook and the "always right" chip only fade out (card line 6: no fades) and the chip text clips to "always righ" at 8.0: fold the chip into the code card as line 4's value; 16.2 the cut-ghost area turns grainy streaked grey (x 780-915, y 570-900 px at 2x): flat dark; 16.4-16.6 the menu labels squash to ~0.46 width mid-turn (never under .6); 24.5-24.7 the "Hide" row falls out below the menu -> Motion designer
 CRITIC: NOT READY (draft #1): 34/50 under 40; LOOK and MOTION under 7; LOCKED 4 of 6.
 HAND-OFF (critic, 17 Dec): draft #1 graded 34/50 NOT READY (round 1 of 2), 6 fixes (Motion designer 4, Art director 3, shared items counted once each); sound not heard; nothing committed.
-PREFLIGHT-ALL: PASS f0f0eb4b (showreel-80-anchor-flip, 105 s)
+PREFLIGHT-ALL: PASS 4bedcb68 (showreel-80-anchor-flip, 117 s)
