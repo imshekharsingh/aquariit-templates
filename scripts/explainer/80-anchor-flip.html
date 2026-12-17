@@ -2824,7 +2824,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
 
   function build(wd){
     V = KM.voice(TEXT, .15, wd || undefined); var S = V.starts(), at = function(w, n, fb){ var x = V.at(w, n); return x < 90 ? x : fb; };
-    KM.reset(DUR); PK.reset(DUR); var pcId = new URLSearchParams(location.search).get('pc') || document.body.dataset.pc || 'r41-teal-gold'; if (typeof PC !== 'undefined' && pcId !== 'none') PC.use(pcId);   // ?pc=none = the board 2 own colours (the last approved look, for the look board's safe option) PB.install(); PL.install(); tiles();
+    KM.reset(DUR); PK.reset(DUR); var pcId = new URLSearchParams(location.search).get('pc') || document.body.dataset.pc || 'r41-teal-gold'; if (typeof PC !== 'undefined' && pcId !== 'none') PC.use(pcId); PB.install(); PL.install(); tiles();   // ?pc=none = the board 2 own colours (the last approved look, for the look board's safe option)
     var LK0 = document.body.dataset.look || 'A'; T = PL.use('web', { ground: LK0 === 'B' ? '#111320' : LK0 === 'C' ? '#0d2723' : '#140e14', accent: MINT, text: INK });
     S = [S[0] || .2, S[1] || 4.6, S[2] || 8.85, S[3] || 14.6, S[4] || 19.75];
     // ---- beats (storyboard v2; each on a voice word) ----
@@ -2872,7 +2872,7 @@ if (typeof PL !== 'undefined') PL.install();   // CHANGE: PL.use(channel, { acce
     if (typeof PC !== 'undefined' && PC.set && PC.set()){ var cs = PC.set(), hx = cs.hero[0], rr = parseInt(hx.substr(1, 2), 16) / 255, gg = parseInt(hx.substr(3, 2), 16) / 255, bb = parseInt(hx.substr(5, 2), 16) / 255,
         mx0 = Math.max(rr, gg, bb), mn0 = Math.min(rr, gg, bb), d0 = mx0 - mn0, hh = d0 === 0 ? 0 : mx0 === rr ? ((gg - bb) / d0 + 6) % 6 : mx0 === gg ? (bb - rr) / d0 + 2 : (rr - gg) / d0 + 4,
         hsvC = function(S, V){ var c = V * S, x = c * (1 - Math.abs(hh % 2 - 1)), m = V - c, q = [[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(hh) % 6]; return 'rgb(' + q.map(function(v){ return Math.round((v + m) * 255); }).join(',') + ')'; };
-      A.mrow = [1,3,5].map(function(i){ return parseInt(hx.substr(i, 2), 16); }).join(',');   // the saved row lights in the hero's hue (gold over the pale tint went olive)
+      A.mrow = [1,3,5].map(function(i){ return parseInt((mx0 < .3 ? cs.accent : hx).substr(i, 2), 16); }).join(',');   // a dark hero (onyx) would tint the row khaki: use the accent then   // the saved row lights in the hero's hue (gold over the pale tint went olive)
       var mn = document.getElementById('menu'); mn.style.background = 'linear-gradient(180deg,' + hsvC(.27, .92) + ',' + hsvC(.31, .86) + ')'; if (PC.polish) PC.polish(mn, 'surface'); }
     PK.publish();
     if (window.CUES && window.CUES.bed) window.CUES.bed.gain = .7;
